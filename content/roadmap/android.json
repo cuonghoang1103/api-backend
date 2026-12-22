@@ -774,7 +774,7 @@
   "body": "ConstraintLayout trong Compose cho phép đặt các phần tử theo **ràng buộc tương quan** với nhau hoặc với khung cha, hữu ích với bố cục phức tạp mà lồng nhiều Row/Column sẽ rối.\n\nCần thêm thư viện `androidx.constraintlayout:constraintlayout-compose`.\n\n### Ý chính\n- Tạo tham chiếu bằng `createRefs()`, rồi gắn ràng buộc qua `Modifier.constrainAs(ref) { ... }`.\n- Ràng buộc kiểu `top.linkTo(other.bottom, margin = 8.dp)`, `start.linkTo(parent.start)`.\n- Có **guideline**, **barrier** và **chain** để căn nhóm phần tử.\n- Dùng khi bố cục phẳng với nhiều quan hệ; với giao diện đơn giản, Row/Column/Box gọn hơn và thường đủ.\n\n```kotlin\nConstraintLayout(Modifier.fillMaxWidth()) {\n    val (avatar, name) = createRefs()\n    Image(\n        painterResource(R.drawable.ic_user), null,\n        Modifier.size(48.dp).constrainAs(avatar) {\n            top.linkTo(parent.top); start.linkTo(parent.start)\n        }\n    )\n    Text(\"Nguyễn An\", Modifier.constrainAs(name) {\n        start.linkTo(avatar.end, margin = 12.dp)\n        centerVerticallyTo(avatar)\n    })\n}\n```\n\n### Lỗi hay gặp\n- Thiếu ràng buộc ở một trục nên phần tử nằm sai chỗ.\n- Dùng ConstraintLayout cho mọi thứ dù Row/Column đã đủ, khiến code khó đọc.\n- Quên thêm dependency riêng của Compose."
  },
  "Giao diện & Điều hướng › TextField — ô nhập liệu": {
-  "body": "TextField là ô nhập văn bản của Compose, ví dụ để nhập tên đăng nhập, mật khẩu, nội dung tìm kiếm. Điểm cốt lõi: nó **không tự giữ nội dung**; bạn giữ giá trị trong state và nó chỉ hiển thị giá trị đó.\n\n### Ý chính\n- Hai tham số then chốt: `value` (chuỗi hiện tại) và `onValueChange` (nhận chuỗi mới để bạn cập nhật state).\n- Biến thể: `TextField`, `OutlinedTextField`.\n- Tùy chỉnh: `label`, `placeholder`, `leadingIcon/trailingIcon`, `singleLine`, `isError` + `supportingText`.\n- `KeyboardOptions` chọn kiểu bàn phím (`KeyboardType.Email`, `Number`, `Password`) và hành động phím Enter (`ImeAction`).\n- Mật khẩu: `visualTransformation = PasswordVisualTransformation()`.\n\n```kotlin\nvar email by rememberSaveable { mutableStateOf(\"\") }\nOutlinedTextField(\n    value = email,\n    onValueChange = { email = it },\n    label = { Text(\"Email\") },\n    singleLine = true,\n    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),\n    isError = email.isNotEmpty() && !email.contains(\"@\"),\n    supportingText = { if (email.isNotEmpty() && !email.contains(\"@\")) Text(\"Email không hợp lệ\") }\n)\n```\n\n### Lỗi hay gặp\n- Không cập nhật state trong `onValueChange` nên gõ phím mà chữ không hiện.\n- Dùng `remember` thay vì `rememberSaveable`, mất chữ khi xoay màn hình.\n- Kiểm tra dữ liệu chỉ ở UI mà không kiểm lại ở logic/server."
+  "body": "TextField là ô nhập văn bản của Compose, ví dụ để nhập tên đăng nhập, mật khẩu, nội dung tìm kiếm. Điểm cốt lõi: nó **không tự giữ nội dung**; bạn giữ giá trị trong state và nó chỉ hiển thị giá trị đó.\n\n### Ý chính\n- Hai tham số then chốt: `value` (chuỗi hiện tại) và `onValueChange` (nhận chuỗi mới để bạn cập nhật state).\n- Biến thể: `TextField`, `OutlinedTextField`.\n- Tuỳ chỉnh: `label`, `placeholder`, `leadingIcon/trailingIcon`, `singleLine`, `isError` + `supportingText`.\n- `KeyboardOptions` chọn kiểu bàn phím (`KeyboardType.Email`, `Number`, `Password`) và hành động phím Enter (`ImeAction`).\n- Mật khẩu: `visualTransformation = PasswordVisualTransformation()`.\n\n```kotlin\nvar email by rememberSaveable { mutableStateOf(\"\") }\nOutlinedTextField(\n    value = email,\n    onValueChange = { email = it },\n    label = { Text(\"Email\") },\n    singleLine = true,\n    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),\n    isError = email.isNotEmpty() && !email.contains(\"@\"),\n    supportingText = { if (email.isNotEmpty() && !email.contains(\"@\")) Text(\"Email không hợp lệ\") }\n)\n```\n\n### Lỗi hay gặp\n- Không cập nhật state trong `onValueChange` nên gõ phím mà chữ không hiện.\n- Dùng `remember` thay vì `rememberSaveable`, mất chữ khi xoay màn hình.\n- Kiểm tra dữ liệu chỉ ở UI mà không kiểm lại ở logic/server."
  },
  "Giao diện & Điều hướng › Button — nút bấm và các biến thể": {
   "body": "Button là thành phần tương tác cơ bản: người dùng bấm để thực hiện một hành động. Compose Material 3 có nhiều biến thể để thể hiện mức độ quan trọng của hành động.\n\n### Các biến thể\n- `Button`: hành động chính, nền đặc.\n- `FilledTonalButton`: nổi bật vừa phải.\n- `OutlinedButton`: hành động phụ, viền.\n- `TextButton`: hành động ít quan trọng (như \"Huỷ\").\n- `IconButton`: nút chỉ có biểu tượng; `FloatingActionButton`: hành động chính của màn hình.\n\n### Ý chính\n- Bắt buộc có `onClick`; nội dung nút là một lambda composable (có thể gồm `Icon` + `Text`).\n- `enabled = false` để vô hiệu hoá; thể hiện trạng thái đang xử lý bằng cách đổi nhãn hoặc hiện vòng quay.\n- Tuỳ biến màu bằng tham số `colors = ButtonDefaults.buttonColors(...)`.\n- Vùng bấm nên tối thiểu khoảng 48dp để dễ chạm.\n\n```kotlin\nvar dangGui by remember { mutableStateOf(false) }\nButton(\n    onClick = { dangGui = true },\n    enabled = !dangGui\n) {\n    if (dangGui) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)\n    else Text(\"Gửi\")\n}\n```\n\n### Lỗi hay gặp\n- Cho phép bấm liên tục khi đang xử lý, gây gửi trùng.\n- Dùng nhiều nút \"chính\" trên cùng một màn hình làm mất trọng tâm.\n- Làm nút quá nhỏ khó chạm trên màn cảm ứng."
@@ -1044,7 +1044,7 @@
    {
     "href": "/courses/oop-with-java-lab/learn?lessonSlug=lab211-f26-repository-service",
     "ten": "B.3 — repository & service: dữ liệu và nghiệp vụ",
-    "nguon": "OOP with Java Lab · Fall 2026 · B — Kiến trúc 9 package của",
+    "nguon": "OOP with Java Lab · Fall 2026 · B",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "LAB211"
@@ -1057,7 +1057,7 @@
    {
     "href": "/courses/oop-with-java-lab/learn?lessonSlug=lab211-f26-oop-bon-tinh-chat",
     "ten": "C.1 — 4 tính chất OOP, chỉ thẳng vào source của bạn",
-    "nguon": "OOP with Java Lab · Fall 2026 · C — OOP, SOLID và Design Pat",
+    "nguon": "OOP with Java Lab · Fall 2026 · C",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "LAB211"
@@ -1179,7 +1179,7 @@
    {
     "href": "/courses/oop-with-java-lab/learn?lessonSlug=lab211-f26-repository-service",
     "ten": "B.3 — repository & service: dữ liệu và nghiệp vụ",
-    "nguon": "OOP with Java Lab · Fall 2026 · B — Kiến trúc 9 package của",
+    "nguon": "OOP with Java Lab · Fall 2026 · B",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "LAB211"
@@ -1208,7 +1208,7 @@
    {
     "href": "/courses/oop-with-java-lab/learn?lessonSlug=lab211-f26-design-pattern",
     "ten": "C.4 — Design Pattern: 5 mẫu thầy thật sự dạy",
-    "nguon": "OOP with Java Lab · Fall 2026 · C — OOP, SOLID và Design Pat",
+    "nguon": "OOP with Java Lab · Fall 2026 · C",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "LAB211"
@@ -1811,7 +1811,7 @@
    {
     "href": "/courses/software-testing/learn?lessonSlug=swt301-lab1-static-analysis",
     "ten": "Lab 1.9 — Công cụ phân tích tĩnh: PVS-Studio, SonarQube, ESLint, PMD, FindBugs/SpotBugs",
-    "nguon": "Software Testing · Lab 1 (tài liệu FLM) — Review code & phâ",
+    "nguon": "Software Testing · Lab 1",
     "kieu": "lab",
     "academy": true,
     "ma": "SWT301"
@@ -1837,7 +1837,7 @@
    {
     "href": "/courses/software-testing/learn?lessonSlug=swt301-lab1-static-analysis",
     "ten": "Lab 1.9 — Công cụ phân tích tĩnh: PVS-Studio, SonarQube, ESLint, PMD, FindBugs/SpotBugs",
-    "nguon": "Software Testing · Lab 1 (tài liệu FLM) — Review code & phâ",
+    "nguon": "Software Testing · Lab 1",
     "kieu": "lab",
     "academy": true,
     "ma": "SWT301"

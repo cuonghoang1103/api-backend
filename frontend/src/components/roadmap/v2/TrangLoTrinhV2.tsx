@@ -15,7 +15,7 @@ import {
   type Lang,
   type LoaiLoTrinh,
 } from './chuDanhSachV2';
-import { chiaNhom, goiYBatDau, khopTim, nhomTuUrl } from './nhomLoTrinhV2';
+import { chiaNhom, goiYBatDau, khopTim, nhomTuUrl, theoNgonNgu } from './nhomLoTrinhV2';
 import { MucDangHocLoTrinhV2, TheLoTrinhV2 } from './TheLoTrinhV2';
 
 const LUOI_THE = 'grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4';
@@ -66,7 +66,7 @@ export default function TrangLoTrinhV2({
     ghiLoaiLenUrl(next);
   }, []);
 
-  const all = useMemo(() => [...role, ...skill], [role, skill]);
+  const all = useMemo(() => [...role, ...skill].map((r) => theoNgonNgu(r, lang)), [role, skill, lang]);
 
   const thongKeTong = useMemo(
     () => ({

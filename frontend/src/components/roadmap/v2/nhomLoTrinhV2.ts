@@ -6,7 +6,13 @@ import type { RoadmapListItemT, RoadmapNhomT } from '@/lib/api';
 
 export const THU_TU_NHOM: readonly RoadmapNhomT[] = ['nen-tang', 'nghe', 'ky-nang', 'di-lam', 'san-pham'];
 
-type Muc = Pick<RoadmapListItemT, 'slug' | 'title' | 'type' | 'description' | 'nhom'>;
+type Muc = Pick<RoadmapListItemT, 'slug' | 'title' | 'type' | 'description' | 'nhom' | 'titleEn' | 'descriptionEn'>;
+
+/** Tên và mô tả theo ngôn ngữ đang xem; bản kia vẫn giữ lại để ô tìm khớp cả hai. Chưa dịch ⇒ tiếng Việt. */
+export function theoNgonNgu<T extends Muc>(r: T, lang: 'vi' | 'en'): T {
+  if (lang !== 'en' || !r.titleEn) return r;
+  return { ...r, title: r.titleEn, description: r.descriptionEn ?? r.description, titleEn: r.title, descriptionEn: r.description };
+}
 
 export const nhomCua = (r: Pick<Muc, 'type' | 'nhom'>): RoadmapNhomT => r.nhom ?? (r.type === 'role' ? 'nghe' : 'ky-nang');
 
@@ -50,7 +56,7 @@ const TU_KHAC: Record<string, string> = {
 export function khopTim(r: Muc, cau: string): boolean {
   const tu = chuanHoaTim(cau).split(' ').filter(Boolean);
   if (!tu.length) return true;
-  const kho = chuanHoaTim(`${r.title} ${r.slug.replace(/-/g, ' ')} ${r.slug} ${r.description ?? ''} ${TU_KHAC[r.slug] ?? ''}`);
+  const kho = chuanHoaTim(`${r.title} ${r.slug.replace(/-/g, ' ')} ${r.slug} ${r.description ?? ''} ${r.titleEn ?? ''} ${r.descriptionEn ?? ''} ${TU_KHAC[r.slug] ?? ''}`);
   return tu.every((t) => kho.includes(t));
 }
 

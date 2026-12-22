@@ -1,0 +1,432 @@
+{
+ "_": {
+  "ten": "Java",
+  "moTa": "The full Java path for enterprise work: syntax and the JVM, OOP in full, exceptions, functional programming and streams, collections and generics, concurrency, I/O, modern Java, databases, Spring, build tools and testing."
+ },
+ "_chang": {
+  "Nền tảng": {
+   "ten": "Foundations",
+   "tenNgan": "Foundations"
+  },
+  "OOP toàn diện": {
+   "ten": "OOP in Full",
+   "tenNgan": "OOP in Full"
+  },
+  "Exception Handling": {
+   "ten": "Exception Handling",
+   "tenNgan": "Exception Handling"
+  },
+  "Functional Programming": {
+   "ten": "Functional Programming",
+   "tenNgan": "Functional Programming"
+  },
+  "Collections & Generics": {
+   "ten": "Collections & Generics",
+   "tenNgan": "Collections & Generics"
+  },
+  "Concurrency & I/O": {
+   "ten": "Concurrency & I/O",
+   "tenNgan": "Concurrency & I/O"
+  },
+  "Database & Web Framework": {
+   "ten": "Database & Web Framework",
+   "tenNgan": "Database & Web Framework"
+  },
+  "Build Tools & Testing": {
+   "ten": "Build Tools & Testing",
+   "tenNgan": "Build Tools & Testing"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Nền tảng › Cú pháp cơ bản & JVM": {
+  "ten": "Basic Syntax and the JVM",
+  "moTa": "Variables, data types, operators, and control flow, plus the JVM, JRE and JDK, and \"write once, run anywhere\"."
+ },
+ "Nền tảng › Arrays & Type Casting": {
+  "ten": "Arrays & Type Casting",
+  "moTa": "Fixed-size arrays; explicit casting (narrowing) vs implicit casting (widening)."
+ },
+ "Nền tảng › Lifecycle of a Program": {
+  "ten": "Lifecycle of a Program",
+  "moTa": "Compile (.java to .class bytecode), then the JVM loads and runs it. This is different from a purely interpreted language."
+ },
+ "Nền tảng › Câu lệnh điều kiện (Conditionals)": {
+  "ten": "Conditionals",
+  "moTa": "Learn to control program flow with if/else, switch and the ternary operator. This is the foundation for writing branching logic in every application."
+ },
+ "Nền tảng › Vòng lặp (Loops)": {
+  "ten": "Loops",
+  "moTa": "Get a firm grip on the for, while, do-while and for-each (enhanced for) loops to iterate over data. Loops are the essential tool for automating repeated operations."
+ },
+ "Nền tảng › Biến và phạm vi (Variables and Scopes)": {
+  "ten": "Variables and Scopes",
+  "moTa": "Understand the kinds of variables (local, instance, static), naming rules, and the scope of a variable in each code block. A variable's scope decides where in the code it can be accessed."
+ },
+ "Nền tảng › Toán tử và lớp Math (Math Operations)": {
+  "ten": "Math Operations",
+  "moTa": "Use arithmetic, comparison, logical and bitwise operators confidently, along with the Math utility class for more advanced calculations such as sqrt, pow and random."
+ },
+ "Nền tảng › Method Chaining (Chaining phương thức)": {
+  "ten": "Method Chaining",
+  "moTa": "A technique of calling several methods in a row on the same object in one statement, which keeps code short and easier to read."
+ },
+ "Nền tảng › Vòng đời đối tượng (Object Lifecycle)": {
+  "ten": "Object Lifecycle",
+  "moTa": "Follow an object's life from creation through a constructor, to use, to the point where it becomes eligible for garbage collection. Knowing the lifecycle helps you manage memory effectively and avoid memory leaks."
+ },
+ "Nền tảng › Packages": {
+  "ten": "Packages",
+  "moTa": "A package is the mechanism for grouping related classes, avoiding name conflicts and controlling access. It is how real codebases are organized in every Java project."
+ },
+ "Nền tảng › Initializer Block & Constructor Chaining": {
+  "ten": "Initializer Block & Constructor Chaining",
+  "moTa": "An instance initializer block runs after the super() constructor and before the constructor body. Together with the static initializer, it is the basis for understanding the order of initialization in a class hierarchy."
+ },
+ "Nền tảng › Pass by Value / Pass by Reference": {
+  "ten": "Pass by Value / Pass by Reference",
+  "moTa": "Java always passes arguments by value: for primitives it passes a copy of the value, and for objects it passes a copy of the reference. Understanding this avoids subtle bugs related to changing an object's state."
+ },
+ "Nền tảng › Documentation & Javadoc": {
+  "ten": "Documentation & Javadoc",
+  "moTa": "Javadoc is the standard tool for generating API documentation from comments in source code. Writing proper Javadoc for public classes and methods is a required convention when you build a library or shared API, so others can integrate without reading the source."
+ },
+ "Nền tảng › Cú pháp cơ bản (Basic Syntax)": {
+  "ten": "Basic Syntax",
+  "moTa": "Get a firm grip on the structure of a Java program (the class and the main method), naming rules, comments, and standard coding conventions. Use it from the moment you write your first line of Java."
+ },
+ "Nền tảng › Kiểu dữ liệu (Data Types)": {
+  "ten": "Data Types",
+  "moTa": "Tell primitive types (byte, int, double...) from reference types (Object, String...). Understand default values, value ranges and overflow so you avoid calculation errors."
+ },
+ "Nền tảng › Chuỗi & Phương thức xử lý chuỗi (Strings)": {
+  "ten": "Strings and String Methods",
+  "moTa": "Work with the String, StringBuilder and StringBuffer classes and common string methods such as concat, substring, split and replace. Use them when you handle text and the input and output of a program."
+ },
+ "Nền tảng › Thuộc tính & Phương thức (Attributes & Methods)": {
+  "ten": "Attributes and Methods",
+  "moTa": "Declare a class's attributes (fields) and methods, and understand access modifiers, static, final, and how to pass parameters and return values. It is the foundation for building every class in Java."
+ },
+ "Nền tảng › Nền tảng OOP (Basics of OOP)": {
+  "ten": "Basics of OOP",
+  "moTa": "Understand the four core principles of object-oriented programming: encapsulation, inheritance, polymorphism and abstraction. Apply them when you design any object-oriented system."
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "ten": "Stage Practice: Foundations",
+  "moTa": "You can do the main work of the \"Foundations\" stage on your own."
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "ten": "Stage Check: Foundations",
+  "moTa": "You know which parts of \"Foundations\" you have mastered and which to revisit."
+ },
+ "OOP toàn diện › Classes, Objects & Attributes": {
+  "ten": "Classes, Objects & Attributes",
+  "moTa": "A class is the template, an object is an instance, plus attributes and methods."
+ },
+ "OOP toàn diện › Encapsulation & Access Specifiers": {
+  "ten": "Encapsulation & Access Specifiers",
+  "moTa": "private/protected/public, getters and setters: hide implementation details."
+ },
+ "OOP toàn diện › Inheritance & Abstraction": {
+  "ten": "Inheritance & Abstraction",
+  "moTa": "extends inherits; an abstract class sets a template and cannot be instantiated."
+ },
+ "OOP toàn diện › Interfaces & Polymorphism": {
+  "ten": "Interfaces & Polymorphism",
+  "moTa": "Implement several interfaces, method overloading and overriding, and polymorphism."
+ },
+ "OOP toàn diện › Static / Final Keyword": {
+  "ten": "Static / Final Keyword",
+  "moTa": "static binds to the class instead of an instance; final locks a value or blocks inheritance and overriding."
+ },
+ "OOP toàn diện › Enums & Records": {
+  "ten": "Enums & Records",
+  "moTa": "Enum: a typed set of constants. Record (Java 16+): an immutable data class with a generated constructor and equals."
+ },
+ "OOP toàn diện › Static Binding và Dynamic Binding": {
+  "ten": "Static Binding and Dynamic Binding",
+  "moTa": "Static binding happens at compile time based on the reference type, while dynamic binding happens at run time based on the object's actual type. Understanding this mechanism lets you explain exactly how polymorphism behaves."
+ },
+ "OOP toàn diện › Nested Classes (Lớp lồng nhau)": {
+  "ten": "Nested Classes",
+  "moTa": "Java lets you declare a class inside another class. Know the differences between a static nested class, a member inner class, a local class and an anonymous class so you can organize code cleanly and control the access scope."
+ },
+ "OOP toàn diện › Annotations": {
+  "ten": "Annotations",
+  "moTa": "Annotations attach metadata to classes, methods and fields, and they are how Spring, JUnit, Lombok and most modern frameworks work. You need to understand how to declare them, meta-annotations, and annotation processing."
+ },
+ "OOP toàn diện › Java Modules (Project Jigsaw)": {
+  "ten": "Java Modules (Project Jigsaw)",
+  "moTa": "The module system lets you group packages into modules with explicit names, exports and requires. It gives stronger encapsulation than package-private, shrinks applications with jlink, and has been the foundation of the Java platform since Java 9."
+ },
+ "OOP toàn diện › Nạp chồng & Ghi đè phương thức (Overloading / Overriding)": {
+  "ten": "Overloading and Overriding",
+  "moTa": "Tell overloading (the same name with different parameters in one class) from overriding (the same signature in a subclass). Learn the rules for the @Override annotation to avoid mistakes and keep your code correct."
+ },
+ "OOP toàn diện › Thực hành chặng: OOP toàn diện": {
+  "ten": "Stage Practice: OOP in Full",
+  "moTa": "You can do the main work of the \"OOP in Full\" stage on your own."
+ },
+ "OOP toàn diện › Kiểm tra chặng: OOP toàn diện": {
+  "ten": "Stage Check: OOP in Full",
+  "moTa": "You know which parts of \"OOP in Full\" you have mastered and which to revisit."
+ },
+ "Exception Handling › try/catch/finally": {
+  "ten": "try/catch/finally",
+  "moTa": "Checked exceptions (you must handle them) vs unchecked ones (RuntimeException)."
+ },
+ "Exception Handling › Custom Exceptions": {
+  "ten": "Custom Exceptions",
+  "moTa": "Define your own exceptions that extend Exception or RuntimeException for business contexts."
+ },
+ "Exception Handling › Thực hành chặng: Exception Handling": {
+  "ten": "Stage Practice: Exception Handling",
+  "moTa": "You can do the main work of the \"Exception Handling\" stage on your own."
+ },
+ "Exception Handling › Kiểm tra chặng: Exception Handling": {
+  "ten": "Stage Check: Exception Handling",
+  "moTa": "You know which parts of \"Exception Handling\" you have mastered and which to revisit."
+ },
+ "Functional Programming › Lambda Expressions": {
+  "ten": "Lambda Expressions",
+  "moTa": "(x) -> x*2: an anonymous function with shorter code than an anonymous class."
+ },
+ "Functional Programming › Functional Interfaces": {
+  "ten": "Functional Interfaces",
+  "moTa": "An interface with one abstract method (Function/Predicate/Consumer/Supplier), the target type for a lambda."
+ },
+ "Functional Programming › Stream API": {
+  "ten": "Stream API",
+  "moTa": "map/filter/collect/reduce: process collections in a declarative style."
+ },
+ "Functional Programming › Optional": {
+  "ten": "Optional",
+  "moTa": "Wraps a value that may be null, so the code is forced to check instead of hitting a surprise NullPointerException."
+ },
+ "Functional Programming › Functional Composition & High Order Functions": {
+  "ten": "Functional Composition & High Order Functions",
+  "moTa": "Compose functions with andThen and compose, and know when to use BiFunction and UnaryOperator. Higher-order functions take or return functions, and combined with method references they give short, readable, reusable code for data processing."
+ },
+ "Functional Programming › Thực hành chặng: Functional Programming": {
+  "ten": "Stage Practice: Functional Programming",
+  "moTa": "You can do the main work of the \"Functional Programming\" stage on your own."
+ },
+ "Functional Programming › Kiểm tra chặng: Functional Programming": {
+  "ten": "Stage Check: Functional Programming",
+  "moTa": "You know which parts of \"Functional Programming\" you have mastered and which to revisit."
+ },
+ "Collections & Generics › List / Set / Map": {
+  "ten": "List / Set / Map",
+  "moTa": "ArrayList/LinkedList, HashSet/TreeSet, HashMap/TreeMap: the standard collections framework."
+ },
+ "Collections & Generics › Generics": {
+  "ten": "Generics",
+  "moTa": "List<T> is a parameterized type that catches type errors at compile time instead of run time."
+ },
+ "Collections & Generics › Iterator & Queue/Deque": {
+  "ten": "Iterator & Queue/Deque",
+  "moTa": "Traverse a collection safely (avoiding ConcurrentModificationException); Queue/Deque for FIFO and LIFO."
+ },
+ "Collections & Generics › Array vs ArrayList": {
+  "ten": "Array vs ArrayList",
+  "moTa": "An array has a fixed size and is faster for primitives; an ArrayList is more flexible and grows automatically, but is a bit slower because of boxing and unboxing. Knowing which to choose helps you tune real-world performance."
+ },
+ "Collections & Generics › Stack": {
+  "ten": "Stack",
+  "moTa": "A stack is a last-in-first-out structure that Java implements on top of Vector. Use it for recursion, undo/redo and expression evaluation. Know both the classic Stack and the modern Deque (ArrayDeque) to choose the right one for each problem."
+ },
+ "Collections & Generics › Thực hành chặng: Collections & Generics": {
+  "ten": "Stage Practice: Collections & Generics",
+  "moTa": "You can do the main work of the \"Collections & Generics\" stage on your own."
+ },
+ "Collections & Generics › Kiểm tra chặng: Collections & Generics": {
+  "ten": "Stage Check: Collections & Generics",
+  "moTa": "You know which parts of \"Collections & Generics\" you have mastered and which to revisit."
+ },
+ "Concurrency & I/O › Threads & ExecutorService": {
+  "ten": "Threads & ExecutorService",
+  "moTa": "Manual threads; an ExecutorService manages a thread pool more safely."
+ },
+ "Concurrency & I/O › synchronized & volatile": {
+  "ten": "Synchronized & Volatile",
+  "moTa": "Lock shared data; volatile guarantees visibility between threads."
+ },
+ "Concurrency & I/O › Virtual Threads (Project Loom)": {
+  "ten": "Virtual Threads (Project Loom)",
+  "moTa": "Lightweight threads managed by the JVM (Java 21+): millions of threads without the cost of OS threads."
+ },
+ "Concurrency & I/O › File & I/O Operations": {
+  "ten": "File & I/O Operations",
+  "moTa": "java.nio.file, and try-with-resources, which closes streams and file handles automatically."
+ },
+ "Concurrency & I/O › Concurrency": {
+  "ten": "Concurrency",
+  "moTa": "Race conditions, deadlocks and starvation are the core problems of multithreaded programming. Use ReentrantLock, Semaphore and CompletableFuture to control access to resources and avoid common concurrency errors."
+ },
+ "Concurrency & I/O › Java Memory Model": {
+  "ten": "Java Memory Model",
+  "moTa": "The Java Memory Model defines happens-before rules that guarantee data visibility between threads. Knowing memory barriers, happens-before and happens-after helps you avoid subtle bugs in memory synchronization."
+ },
+ "Concurrency & I/O › Networking": {
+  "ten": "Networking",
+  "moTa": "Socket programming for TCP/UDP, and the HttpClient API (Java 11+) for HTTP/2 and WebSocket, help you build distributed applications and microservices. Knowing how to handle connections, timeouts and exceptions in networking code is an essential skill."
+ },
+ "Concurrency & I/O › Cryptography": {
+  "ten": "Cryptography",
+  "moTa": "The Java Cryptography Architecture (JCA) provides APIs for symmetric encryption (AES), asymmetric encryption (RSA), hashing and digital signatures. Use SecureRandom, KeyStore and Bouncy Castle to protect sensitive data in enterprise applications."
+ },
+ "Concurrency & I/O › Date and Time API": {
+  "ten": "Date and Time API",
+  "moTa": "The java.time API (Java 8+), with LocalDateTime, ZonedDateTime, Instant, Duration and Period, replaces the outdated Date and Calendar classes. Knowing how to tell the kinds of time apart and handle time zones correctly avoids common bugs in internationalized applications."
+ },
+ "Concurrency & I/O › Regular Expressions": {
+  "ten": "Regular Expressions",
+  "moTa": "The Pattern and Matcher classes in java.util.regex support powerful regular expressions for validating, extracting and replacing text. Knowing how to write efficient regexes and avoid catastrophic backtracking keeps string processing fast and safe."
+ },
+ "Concurrency & I/O › Từ khóa volatile": {
+  "ten": "The Volatile Keyword",
+  "moTa": "Understand what the volatile keyword does: it guarantees a variable's visibility between threads by reading and writing it directly in main memory instead of the CPU cache. Use it when several threads read the same variable and you do not need atomic compound actions."
+ },
+ "Concurrency & I/O › Thực hành chặng: Concurrency & I/O": {
+  "ten": "Stage Practice: Concurrency & I/O",
+  "moTa": "You can do the main work of the \"Concurrency & I/O\" stage on your own."
+ },
+ "Concurrency & I/O › Kiểm tra chặng: Concurrency & I/O": {
+  "ten": "Stage Check: Concurrency & I/O",
+  "moTa": "You know which parts of \"Concurrency & I/O\" you have mastered and which to revisit."
+ },
+ "Database & Web Framework › JDBC": {
+  "ten": "JDBC",
+  "moTa": "The standard API for connecting to a database, and the basis of every Java ORM (Hibernate and JPA are both built on JDBC)."
+ },
+ "Database & Web Framework › Spring Boot": {
+  "ten": "Spring Boot",
+  "moTa": "Auto-configuration, dependency injection, REST controllers, and starters: the enterprise standard."
+ },
+ "Database & Web Framework › Spring Data JPA / Hibernate": {
+  "ten": "Spring Data JPA / Hibernate",
+  "moTa": "Repositories, entities, relationships and queries: the most popular ORM in the Java ecosystem."
+ },
+ "Database & Web Framework › REST API": {
+  "ten": "REST API",
+  "moTa": "Controllers, DTOs, validation, and centralized error handling."
+ },
+ "Database & Web Framework › Web Frameworks": {
+  "ten": "Web Frameworks",
+  "moTa": "Besides Spring Boot, the Java ecosystem has other frameworks such as Jakarta EE, Vert.x and Micronaut. Understanding the overall picture helps you choose the right framework for each kind of project, from microservices to monoliths."
+ },
+ "Database & Web Framework › Play Framework": {
+  "ten": "Play Framework",
+  "moTa": "Play is a full-stack, stateless, web-friendly framework for Java and Scala, with hot reload and Netty. It suits teams that need high reactive performance, especially those already comfortable with Scala."
+ },
+ "Database & Web Framework › Quarkus": {
+  "ten": "Quarkus",
+  "moTa": "Quarkus is a Kubernetes-native Java framework optimized for GraalVM native images: very fast startup and low memory, which suits serverless and cloud-native work. It is an alternative to Spring Boot when you value a small footprint and speed."
+ },
+ "Database & Web Framework › Dependency Injection": {
+  "ten": "Dependency Injection",
+  "moTa": "Dependency injection separates business logic from creating its dependencies, giving loosely coupled, easily testable code. Understanding how the Spring IoC container manages beans through constructor, setter and field injection is the foundation for using Spring well."
+ },
+ "Database & Web Framework › Database Access": {
+  "ten": "Database Access",
+  "moTa": "Connection pooling (HikariCP) and transaction management with @Transactional propagation and isolation levels tune the performance of data access. Understand how an ORM such as JPA/Hibernate maps objects to relations, and when to use a native query."
+ },
+ "Database & Web Framework › EBean": {
+  "ten": "EBean",
+  "moTa": "EBean is a lightweight ORM with the Active Record pattern, which lets you run queries directly on an entity. It integrates automatically with JDBC and supports an L2 cache and stateless queries, unlike traditional JPA/Hibernate. It suits applications that need a simple ORM."
+ },
+ "Database & Web Framework › Logging Frameworks": {
+  "ten": "Logging Frameworks",
+  "moTa": "Java Util Logging (JUL) is the logging engine built into the JDK, while SLF4J is a standard facade that lets you swap implementations easily (Logback, Log4j2). Learn the log levels (TRACE to ERROR) and configure appenders to suit the environment."
+ },
+ "Database & Web Framework › Logback và Log4j2": {
+  "ten": "Logback and Log4j2",
+  "moTa": "Logback and Log4j2 are the two most popular logging implementations for Java, each with its own strengths. Logback has automatic configuration and built-in filters; Log4j2 has a plugin architecture and supports asynchronous processing through async appenders."
+ },
+ "Database & Web Framework › Javalin": {
+  "ten": "Javalin",
+  "moTa": "Javalin is a minimal web framework for Java and Kotlin that gives you routing, JSON serialization and WebSocket in just a few lines. When a project does not need full Spring Boot, Javalin is enough to build a REST API quickly with very low overhead."
+ },
+ "Database & Web Framework › Thực hành chặng: Database & Web Framework": {
+  "ten": "Stage Practice: Database & Web Framework",
+  "moTa": "You can do the main work of the \"Database & Web Framework\" stage on your own."
+ },
+ "Database & Web Framework › Kiểm tra chặng: Database & Web Framework": {
+  "ten": "Stage Check: Database & Web Framework",
+  "moTa": "You know which parts of \"Database & Web Framework\" you have mastered and which to revisit."
+ },
+ "Build Tools & Testing › Maven / Gradle": {
+  "ten": "Maven / Gradle",
+  "moTa": "Manage dependencies and the build lifecycle. Maven declares them in XML; Gradle is more flexible (Groovy/Kotlin DSL)."
+ },
+ "Build Tools & Testing › JUnit 5": {
+  "ten": "JUnit 5",
+  "moTa": "The standard test framework: @Test, assertions, and parameterized tests."
+ },
+ "Build Tools & Testing › Mockito": {
+  "ten": "Mockito",
+  "moTa": "Mock dependencies so unit tests stay separate from a real database or service."
+ },
+ "Build Tools & Testing › Maven": {
+  "ten": "Maven",
+  "moTa": "Maven uses a POM to declare dependencies, plugins and the build lifecycle. Although many newer build tools exist, Maven is still the standard in enterprises and most open-source Java projects."
+ },
+ "Build Tools & Testing › Gradle": {
+  "ten": "Gradle",
+  "moTa": "Gradle uses a DSL (Groovy or Kotlin) instead of rigid XML like Maven, so build scripts can contain logic. It is the default choice for Android and for many modern projects with complex builds."
+ },
+ "Build Tools & Testing › SLF4J": {
+  "ten": "SLF4J",
+  "moTa": "SLF4J is the standard logging facade, so an application does not depend on a specific implementation (log4j, logback). You change the logging engine by changing a dependency, with no code change."
+ },
+ "Build Tools & Testing › TinyLog": {
+  "ten": "TinyLog",
+  "moTa": "TinyLog is a lightweight logging library with no external dependencies, suited to Android or environments that need a small footprint. The syntax is simple and enough for most cases."
+ },
+ "Build Tools & Testing › Test Doubles (Stubs, Mocks, Fakes, Dummies)": {
+  "ten": "Test Doubles (Stubs, Mocks, Fakes, Dummies)",
+  "moTa": "Test doubles are objects that stand in for real ones in tests: a stub returns hard-coded values, a mock verifies interactions, a fake has simple logic, and a dummy just fills a parameter. Telling them apart helps you write accurate tests and avoid overusing mocks."
+ },
+ "Build Tools & Testing › TestNG": {
+  "ten": "TestNG",
+  "moTa": "TestNG offers abilities that JUnit 5 lacks or has only recently added: parallel execution with a thread pool, dependent tests with @dependsOnMethods, and test grouping. It is an alternative worth considering for projects with complex testing needs."
+ },
+ "Build Tools & Testing › REST Assured": {
+  "ten": "REST Assured",
+  "moTa": "REST Assured provides a Java DSL for testing REST APIs right in your test code. Instead of Postman, you verify the HTTP status code, response body and headers inside a JUnit test, and it runs in your CI/CD pipeline."
+ },
+ "Build Tools & Testing › JMeter": {
+  "ten": "JMeter",
+  "moTa": "JMeter simulates many concurrent users sending requests to an endpoint and measures throughput, latency and error rate. It is the standard tool for finding bottlenecks before production, fundamentally different from unit tests, which only check logic."
+ },
+ "Build Tools & Testing › Cucumber-JVM": {
+  "ten": "Cucumber-JVM",
+  "moTa": "Cucumber-JVM lets you write feature files in Gherkin (Given-When-Then) and map them to step definitions in Java. The whole team reads the same natural language, so BAs and developers agree on the expected behavior before coding."
+ },
+ "Build Tools & Testing › Bazel": {
+  "ten": "Bazel",
+  "moTa": "Choose it when you manage a multi-language project (Java, Go, C++...), need extremely fast parallel builds with incremental builds, or are building a large polyglot system. It replaces Maven or Gradle when a project has special performance and multi-language needs."
+ },
+ "Build Tools & Testing › Mocking với Mockito": {
+  "ten": "Mocking with Mockito",
+  "moTa": "Use Mockito to create mock objects, stub behavior and verify interactions between objects in a unit test. It separates the unit under test from external dependencies (database, services...). Apply it when you write unit tests for classes with many dependencies."
+ },
+ "Build Tools & Testing › Thực hành chặng: Build Tools & Testing": {
+  "ten": "Stage Practice: Build Tools & Testing",
+  "moTa": "You can do the main work of the \"Build Tools & Testing\" stage on your own."
+ },
+ "Build Tools & Testing › Kiểm tra chặng: Build Tools & Testing": {
+  "ten": "Stage Check: Build Tools & Testing",
+  "moTa": "You know which parts of \"Build Tools & Testing\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: hệ thống quản lý mượn thiết bị bằng Java": {
+  "ten": "Project: An Equipment Borrowing Management System in Java",
+  "moTa": "You have a complete Java application with tests."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

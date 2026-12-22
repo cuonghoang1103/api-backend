@@ -202,7 +202,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-cs1-2",
     "ten": "⭐ CS.1 — 📑 Học theo từng slide · Lịch sử thiết kế (2/2): RUP, GoF, COMET, Agile, C4, ADR, học gì tiếp (slide 13–22)",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "SWD392"
@@ -459,7 +459,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-cs1-2",
     "ten": "⭐ CS.1 — 📑 Học theo từng slide · Lịch sử thiết kế (2/2): RUP, GoF, COMET, Agile, C4, ADR, học gì tiếp (slide 13–22)",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "SWD392"
@@ -467,7 +467,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs1-on",
     "ten": "⭐ CS.1 — 🧪 Bài tập · Dòng thời gian, coupling/cohesion, che giấu thông tin, C4, ADR, chọn sơ đồ, phỏng vấn",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "SWD392"
@@ -483,7 +483,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-n1-1-modern-java",
     "ten": "N1.1 — Java hiện đại tóm gọn",
-    "nguon": "Object-Oriented Programming · Nâng cao 1 — Generics, lambda & Stream A",
+    "nguon": "Object-Oriented Programming · Nâng cao 1",
     "kieu": "video",
     "academy": true,
     "ma": "PRO192"
@@ -636,7 +636,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-cs1-2",
     "ten": "⭐ CS.1 — 📑 Học theo từng slide · Lịch sử thiết kế (2/2): RUP, GoF, COMET, Agile, C4, ADR, học gì tiếp (slide 13–22)",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "SWD392"
@@ -644,7 +644,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs1-on",
     "ten": "⭐ CS.1 — 🧪 Bài tập · Dòng thời gian, coupling/cohesion, che giấu thông tin, C4, ADR, chọn sơ đồ, phỏng vấn",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "SWD392"
@@ -782,7 +782,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs1-2",
     "ten": "⭐ CS.1 — 📑 Học theo từng slide · Lambda: interface hàm, method reference, chuỗi Comparator (slide 13–25)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -790,7 +790,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs2-1",
     "ten": "⭐ CS.2 — 📑 Học theo từng slide · Stream (1): tính lười, ngắt mạch, flatMap, reduce, stream số (slide 1–12)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -922,7 +922,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-n2-1-solid",
     "ten": "N2.1 — Thiết kế OO tốt & SOLID cơ bản",
-    "nguon": "Object-Oriented Programming · Nâng cao 2 — Nguyên tắc thiết kế: từ PRO",
+    "nguon": "Object-Oriented Programming · Nâng cao 2",
     "kieu": "video",
     "academy": true,
     "ma": "PRO192"
@@ -930,7 +930,7 @@
    {
     "href": "/courses/oop-with-java-lab/learn?lessonSlug=lab211-f26-solid",
     "ten": "C.3 — SOLID bằng Java (slide của thầy viết bằng C#)",
-    "nguon": "OOP with Java Lab · Fall 2026 · C — OOP, SOLID và Design Pat",
+    "nguon": "OOP with Java Lab · Fall 2026 · C",
     "kieu": "slide",
     "academy": true,
     "ma": "LAB211"
@@ -1043,7 +1043,7 @@
   "body": "Mô hình Actor giải quyết đồng thời bằng cách **không chia sẻ bộ nhớ**: mỗi actor giữ trạng thái riêng, chỉ giao tiếp bằng thông điệp bất đồng bộ.\n\n### Ý chính\n- Mỗi actor có **hộp thư**; xử lý từng thông điệp một nên không cần khoá.\n- Khi nhận thông điệp, actor có thể đổi trạng thái, gửi thông điệp, hoặc tạo actor mới.\n- Vì thông điệp là kênh duy nhất, mô hình mở rộng tự nhiên từ một máy sang nhiều máy (location transparency).\n- Triết lý \"let it crash\": actor lỗi bị cây giám sát (supervisor) khởi động lại.\n\n### Công cụ\nErlang/Elixir (OTP), Akka (Scala/Java), Orleans (.NET).\n\n### Khi nào hợp\nHệ thống có rất nhiều thực thể độc lập đồng thời (phiên chat, thiết bị IoT, trò chơi).\n\n### Lỗi hay gặp\n- Hộp thư đầy do actor xử lý chậm hơn tốc độ nhận.\n- Khó theo dõi luồng gỡ lỗi khi thông điệp bất đồng bộ đan xen.\n\nNhánh tuỳ chọn: chỉ cần biết để so sánh với mô hình luồng + khoá."
  },
  "Design Patterns & Nguyên tắc › Lập trình phản ứng (Reactive Programming)": {
-  "body": "Lập trình phản ứng xử lý **dòng dữ liệu bất đồng bộ** theo kiểu khai báo: bạn mô tả cách biến đổi dòng, hệ thống tự đẩy giá trị khi có dữ liệu.\n\n### Khái niệm chính\n- **Observable/Publisher**: nguồn phát giá trị theo thời gian.\n- **Observer/Subscriber**: bên đăng ký nhận giá trị, lỗi và tín hiệu hoàn thành.\n- **Toán tử**: `map`, `filter`, `merge`, `debounce`... ghép thành pipeline.\n- **Backpressure**: cơ chế để bên nhận chậm báo cho nguồn giảm tốc, tránh ngập bộ nhớ.\n- Chuẩn **Reactive Streams** định nghĩa giao diện chung; thư viện: RxJS, Project Reactor (Spring WebFlux), RxJava.\n\n### Ví dụ ý tưởng\nÔ tìm kiếm: gom phím gõ, chờ 300 ms không gõ thêm (`debounce`), huỷ yêu cầu cũ khi có yêu cầu mới (`switchMap`), rồi hiển thị kết quả.\n\n### Khi nào hợp\nDòng sự kiện, giao diện nhiều tương tác, dịch vụ nhiều I/O cần tận dụng ít luồng.\n\n### Lỗi hay gặp\n- Quên hủy đăng ký gây rò rỉ bộ nhớ.\n- Dùng cho logic tuần tự đơn giản, khiến code khó đọc và khó gỡ lỗi.\n- Bỏ qua backpressure ở nguồn nhanh."
+  "body": "Lập trình phản ứng xử lý **dòng dữ liệu bất đồng bộ** theo kiểu khai báo: bạn mô tả cách biến đổi dòng, hệ thống tự đẩy giá trị khi có dữ liệu.\n\n### Khái niệm chính\n- **Observable/Publisher**: nguồn phát giá trị theo thời gian.\n- **Observer/Subscriber**: bên đăng ký nhận giá trị, lỗi và tín hiệu hoàn thành.\n- **Toán tử**: `map`, `filter`, `merge`, `debounce`... ghép thành pipeline.\n- **Backpressure**: cơ chế để bên nhận chậm báo cho nguồn giảm tốc, tránh ngập bộ nhớ.\n- Chuẩn **Reactive Streams** định nghĩa giao diện chung; thư viện: RxJS, Project Reactor (Spring WebFlux), RxJava.\n\n### Ví dụ ý tưởng\nÔ tìm kiếm: gom phím gõ, chờ 300 ms không gõ thêm (`debounce`), huỷ yêu cầu cũ khi có yêu cầu mới (`switchMap`), rồi hiển thị kết quả.\n\n### Khi nào hợp\nDòng sự kiện, giao diện nhiều tương tác, dịch vụ nhiều I/O cần tận dụng ít luồng.\n\n### Lỗi hay gặp\n- Quên huỷ đăng ký gây rò rỉ bộ nhớ.\n- Dùng cho logic tuần tự đơn giản, khiến code khó đọc và khó gỡ lỗi.\n- Bỏ qua backpressure ở nguồn nhanh."
  },
  "Design Patterns & Nguyên tắc › Architectural Decision Records (ADR)": {
   "body": "ADR (Architecture Decision Record) là một tài liệu ngắn ghi lại **một quyết định kiến trúc quan trọng**: bối cảnh, quyết định, hệ quả. Mỗi quyết định một tệp, lưu cạnh code.\n\n### Vì sao cần\nVài tháng sau, không ai nhớ vì sao chọn hàng đợi thay vì gọi trực tiếp. Không có ADR, đội hoặc làm lại cuộc tranh luận cũ hoặc sợ không dám đổi. ADR giữ lại **lý do**, không chỉ kết quả.\n\n### Cấu trúc gợi ý\n- **Tiêu đề**: số thứ tự và tên ngắn (ADR-007: Dùng hàng đợi cho email).\n- **Trạng thái**: đề xuất, chấp nhận, bị thay thế bởi ADR-012...\n- **Bối cảnh**: vấn đề và ràng buộc.\n- **Quyết định**: chọn gì, rõ ràng.\n- **Hệ quả**: lợi, hại, việc phải làm tiếp; các phương án đã loại.\n\n### Thực hành tốt\n- Viết khi quyết định, không viết hồi tưởng.\n- Ngắn, một trang.\n- Không sửa ADR cũ; nếu đổi ý, viết ADR mới thay thế.\n- Đưa vào quy trình review cùng pull request.\n\n### Lỗi hay gặp\n- Viết quá chi tiết nên không ai đọc.\n- Ghi quyết định mà không ghi phương án thay thế.\n\n### Tự kiểm tra\nHãy viết ADR 5 dòng cho việc chọn PostgreSQL làm CSDL chính.",
@@ -1051,7 +1051,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-cs1-2",
     "ten": "⭐ CS.1 — 📑 Học theo từng slide · Lịch sử thiết kế (2/2): RUP, GoF, COMET, Agile, C4, ADR, học gì tiếp (slide 13–22)",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "SWD392"
@@ -1059,7 +1059,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs1-on",
     "ten": "⭐ CS.1 — 🧪 Bài tập · Dòng thời gian, coupling/cohesion, che giấu thông tin, C4, ADR, chọn sơ đồ, phỏng vấn",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "SWD392"
@@ -1864,7 +1864,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-1-1-hadoop-hdfs-mapreduce",
     "ten": "1.1 — Vì sao Big Data, khả năng mở rộng & Hadoop",
-    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "nguon": "Big Data · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -1872,7 +1872,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-3-1-spark-integration",
     "ten": "3.1 — Tích hợp & xử lý với Apache Spark",
-    "nguon": "Big Data · Module 3 — Tích hợp & xử lý",
+    "nguon": "Big Data · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -1917,7 +1917,7 @@
   ]
  },
  "Làm việc với Dữ liệu › NoSQL Databases": {
-  "body": "NoSQL là tên chung cho các CSDL không theo mô hình bảng quan hệ, ra đời để giải những bài toán mà CSDL quan hệ đơn lẻ làm kém: dữ liệu có cấu trúc thay đổi, tải ghi khổng lồ, cần mở rộng ngang trên nhiều máy.\n\n### Bốn họ chính\n- **Document** (MongoDB, Firestore): lưu tài liệu JSON/BSON lồng nhau; hợp với đối tượng có cấu trúc linh hoạt, đọc/ghi nguyên khối (hồ sơ sản phẩm, nội dung).\n- **Key-value** (Redis, DynamoDB): tra theo khoá cực nhanh; hợp cache, phiên, bộ đếm, hàng đợi nhẹ.\n- **Wide-column** (Cassandra, HBase): ghi nhanh, phân tán tốt, truy vấn theo khoá phân vùng; hợp chuỗi thời gian, log, dữ liệu IoT.\n- **Graph** (Neo4j): lưu quan hệ là công dân hạng nhất; hợp mạng xã hội, gợi ý, phát hiện gian lận.\n\n### Ý chính\n- Thiết kế theo **câu truy vấn**: thường mô hình hoá dữ liệu theo cách sẽ đọc (nhúng dữ liệu liên quan vào cùng tài liệu), khác với chuẩn hoá của SQL.\n- Nhiều hệ chọn **eventual consistency** để đổi lấy sẵn sàng và co giãn; cần hiểu hậu quả đọc phải dữ liệu chưa kịp đồng bộ.\n- Thường hạn chế join và giao dịch đa tài liệu (một số hệ hỗ trợ nhưng có chi phí).\n\n### Lỗi hay gặp\n- Nhúng quá nhiều dữ liệu làm tài liệu phình to không giới hạn.\n- Dùng document DB cho dữ liệu cần quan hệ chặt và giao dịch.\n- Khóa phân vùng chọn sai gây \"hot partition\", một nút gánh hết tải.\n\n### Tự kiểm tra\nHồ sơ sản phẩm có thuộc tính khác nhau theo từng loại hàng. Vì sao document DB hợp, và khi nào bạn vẫn chọn PostgreSQL với cột JSON?",
+  "body": "NoSQL là tên chung cho các CSDL không theo mô hình bảng quan hệ, ra đời để giải những bài toán mà CSDL quan hệ đơn lẻ làm kém: dữ liệu có cấu trúc thay đổi, tải ghi khổng lồ, cần mở rộng ngang trên nhiều máy.\n\n### Bốn họ chính\n- **Document** (MongoDB, Firestore): lưu tài liệu JSON/BSON lồng nhau; hợp với đối tượng có cấu trúc linh hoạt, đọc/ghi nguyên khối (hồ sơ sản phẩm, nội dung).\n- **Key-value** (Redis, DynamoDB): tra theo khoá cực nhanh; hợp cache, phiên, bộ đếm, hàng đợi nhẹ.\n- **Wide-column** (Cassandra, HBase): ghi nhanh, phân tán tốt, truy vấn theo khoá phân vùng; hợp chuỗi thời gian, log, dữ liệu IoT.\n- **Graph** (Neo4j): lưu quan hệ là công dân hạng nhất; hợp mạng xã hội, gợi ý, phát hiện gian lận.\n\n### Ý chính\n- Thiết kế theo **câu truy vấn**: thường mô hình hoá dữ liệu theo cách sẽ đọc (nhúng dữ liệu liên quan vào cùng tài liệu), khác với chuẩn hoá của SQL.\n- Nhiều hệ chọn **eventual consistency** để đổi lấy sẵn sàng và co giãn; cần hiểu hậu quả đọc phải dữ liệu chưa kịp đồng bộ.\n- Thường hạn chế join và giao dịch đa tài liệu (một số hệ hỗ trợ nhưng có chi phí).\n\n### Lỗi hay gặp\n- Nhúng quá nhiều dữ liệu làm tài liệu phình to không giới hạn.\n- Dùng document DB cho dữ liệu cần quan hệ chặt và giao dịch.\n- Khoá phân vùng chọn sai gây \"hot partition\", một nút gánh hết tải.\n\n### Tự kiểm tra\nHồ sơ sản phẩm có thuộc tính khác nhau theo từng loại hàng. Vì sao document DB hợp, và khi nào bạn vẫn chọn PostgreSQL với cột JSON?",
   "lessons": [
    {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-goc-3-2-nosql-mongodb",
@@ -2003,7 +2003,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-1-1-hadoop-hdfs-mapreduce",
     "ten": "1.1 — Vì sao Big Data, khả năng mở rộng & Hadoop",
-    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "nguon": "Big Data · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2016,7 +2016,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-3-1-spark-integration",
     "ten": "3.1 — Tích hợp & xử lý với Apache Spark",
-    "nguon": "Big Data · Module 3 — Tích hợp & xử lý",
+    "nguon": "Big Data · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2024,7 +2024,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-1-1-hadoop-hdfs-mapreduce",
     "ten": "1.1 — Vì sao Big Data, khả năng mở rộng & Hadoop",
-    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "nguon": "Big Data · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -3053,7 +3053,7 @@
    {
     "href": "/courses/software-requirements/learn?lessonSlug=swr302-4b-1-ch4-role-tasks",
     "ten": "4B.1 — Slide: vai trò BA và mười nhiệm vụ của BA (Ch.4 · 1–15)",
-    "nguon": "Software Requirements · Chuyên viên phân tích nghiệp vụ — BA (Ch",
+    "nguon": "Software Requirements · Chuyên viên phân tích nghiệp vụ",
     "kieu": "slide",
     "academy": true,
     "ma": "SWR302"
@@ -3061,7 +3061,7 @@
    {
     "href": "/courses/software-requirements/learn?lessonSlug=swr302-4b-2-ch4-skills",
     "ten": "4B.2 — Slide: mười bốn kỹ năng cốt lõi của analyst (Ch.4 · 16–30)",
-    "nguon": "Software Requirements · Chuyên viên phân tích nghiệp vụ — BA (Ch",
+    "nguon": "Software Requirements · Chuyên viên phân tích nghiệp vụ",
     "kieu": "slide",
     "academy": true,
     "ma": "SWR302"
@@ -3069,7 +3069,7 @@
    {
     "href": "/courses/software-requirements/learn?lessonSlug=swr302-5v-1-ch5-business-req-vision",
     "ten": "5V.1 — Slide: business requirement & tầm nhìn (Ch.5 · 1–17)",
-    "nguon": "Software Requirements · Thiết lập yêu cầu nghiệp vụ — Vision & S",
+    "nguon": "Software Requirements · Thiết lập yêu cầu nghiệp vụ",
     "kieu": "slide",
     "academy": true,
     "ma": "SWR302"
@@ -3131,7 +3131,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-cs1-2",
     "ten": "⭐ CS.1 — 📑 Học theo từng slide · Lịch sử thiết kế (2/2): RUP, GoF, COMET, Agile, C4, ADR, học gì tiếp (slide 13–22)",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "SWD392"
@@ -3313,7 +3313,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-cs1-2",
     "ten": "⭐ CS.1 — 📑 Học theo từng slide · Lịch sử thiết kế (2/2): RUP, GoF, COMET, Agile, C4, ADR, học gì tiếp (slide 13–22)",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "SWD392"
@@ -3466,7 +3466,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs1-on",
     "ten": "⭐ CS.1 — 🧪 Bài tập · Dòng thời gian, coupling/cohesion, che giấu thông tin, C4, ADR, chọn sơ đồ, phỏng vấn",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "SWD392"
@@ -3574,7 +3574,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs2-on",
     "ten": "⭐ CS.2 — 🧪 Bài tập · Sơ đồ → Java → JPA → SQL, đồng bộ hai chiều, vòng đời, kế thừa, Flyway, vẽ ngược",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "SWD392"
@@ -3582,7 +3582,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs3-on",
     "ten": "⭐ CS.3 — 🧪 Bài tập: code ⇄ sequence, đồng bộ hay không, máy danh sách chờ, bảng thành sơ đồ, săn lỗi, listener",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "SWD392"
@@ -3590,7 +3590,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs4-on",
     "ten": "⭐ CS.4 — 🧪 Bài tập: robustness sang Spring, lỗi luật nối, độ bất ổn, tách lớp theo LCOM, phạm vi prototype, luật module",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "SWD392"
@@ -3621,7 +3621,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-quiz-cs1",
     "ten": "⭐ Quiz CS.1 — Lịch sử thiết kế phần mềm & bản đồ đi tiếp",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "SWD392"
@@ -3629,7 +3629,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-quiz-cs2",
     "ten": "⭐ Quiz CS.2 — Class diagram ↔ Java ↔ JPA ↔ CSDL",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "SWD392"
@@ -3665,7 +3665,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs5-on",
     "ten": "⭐ CS.5 — 🧪 Bài tập · Đặt sơ đồ vào Report 3/4, soát đặc tả UC, thiết kế chi tiết, thiết kế 15 phút, luyện phỏng vấn Spring",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "SWD392"
@@ -4056,7 +4056,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-quiz-cs3",
     "ten": "⭐ Quiz CS.3 — Sequence & máy trạng thái → code → test",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "SWD392"
@@ -4064,7 +4064,7 @@
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-quiz-cs4",
     "ten": "⭐ Quiz CS.4 — Từ COMET tới Spring Boot: phân tầng, DI, coupling và cohesion",
-    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "nguon": "Software Architecture and Design · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "SWD392"

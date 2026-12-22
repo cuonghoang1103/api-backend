@@ -23,7 +23,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs5-on",
     "ten": "⭐ CS.5 — 🧪 Bài tập · bytecode, thứ tự khởi tạo, rò rỉ HashSet, lỗi bộ nhớ, đếm JIT, heap container",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -66,7 +66,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs4-on",
     "ten": "⭐ CS.4 — 🧪 Bài tập · săn lỗi equals, hoá đơn bất biến, view, làm tròn VAT, builder, khoá entity",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -170,7 +170,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs1-on",
     "ten": "⭐ CS.1 — 🧪 Bài tập · max generic, hàm PECS, săn heap pollution, lambda, sắp nhiều khoá, kho generic",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -221,7 +221,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs2-on",
     "ten": "⭐ CS.2 — 🧪 Bài tập · đoán pipeline, bảng điểm, toMap trùng khoá, Optional, f3 kiểu PE, lỗi song song",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -258,7 +258,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs3-on",
     "ten": "⭐ CS.3 — 🧪 Bài tập · record, enum, thanh toán sealed, text block, luồng ảo, viết lại cho JDK 8",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -319,7 +319,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs8-on",
     "ten": "⭐ CS.8 — 🧪 Bài tập · đua tiền phạt, deadlock chuyển tiền, quét song song, bảng điều khiển, sản xuất–tiêu thụ, in ra gì",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -397,7 +397,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs8-on",
     "ten": "⭐ CS.8 — 🧪 Bài tập · đua tiền phạt, deadlock chuyển tiền, quét song song, bảng điều khiển, sản xuất–tiêu thụ, in ra gì",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -1220,7 +1220,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs10-on",
     "ten": "⭐ CS.10 — 🧪 Bài tập: 22 bài phỏng vấn chọn lọc phủ 14 mẫu + lộ trình luyện 4 tuần",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1233,7 +1233,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs8-on",
     "ten": "⭐ CS.8 — 🧪 Bài tập · đua tiền phạt, deadlock chuyển tiền, quét song song, bảng điều khiển, sản xuất–tiêu thụ, in ra gì",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -1581,7 +1581,7 @@
   }
  },
  "4 · SQL & PostgreSQL › Thực hành chặng: SQL & PostgreSQL": {
-  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 11 — Thao tác then chốt, an toàn khi đồng thời**: Mốc dự án 11/17 (sau Chương 11 — Giao dịch & đồng thời): Thao tác then chốt, an toàn khi đồng thời — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Mốc dự án 9 — Kế hoạch chỉ mục xuất phát từ truy vấn của bạn**: Mốc dự án 9/17 (sau Chương 9 — Chỉ mục): Kế hoạch chỉ mục xuất phát từ truy vấn của bạn — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 8 — CT Shop: backups that restore, a read-only account, a streaming replica**: Lab 8 sau Chương 15: role nhóm report_ro + tài khoản kế toán ketoan chỉ đọc (ma trận has_table_privilege, mặc định không phải bức tường, ALTER DEFAULT PRIVILEGES cả FOR ROLE của app), pg_dump -Fc + globals khôi phục ở má.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 11 — Thao tác then chốt, an toàn khi đồng thời**: Mốc dự án 11/17 (sau Chương 11 — Giao dịch & đồng thời): Thao tác then chốt, an toàn khi đồng thời — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Mốc dự án 9 — Kế hoạch chỉ mục xuất phát từ truy vấn của bạn**: Mốc dự án 9/17 (sau Chương 9 — Chỉ mục): Kế hoạch chỉ mục xuất phát từ truy vấn của bạn — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 8 — CT Shop: sao lưu khôi phục được, tài khoản chỉ đọc, bản sao streaming**: Lab 8 sau Chương 15: role nhóm report_ro + tài khoản kế toán ketoan chỉ đọc (ma trận has_table_privilege, mặc định không phải bức tường, ALTER DEFAULT PRIVILEGES cả FOR ROLE của app), pg_dump -Fc + globals khôi phục ở má.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
   "lessons": [
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-11",
@@ -1597,7 +1597,7 @@
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-8-sao-luu-nhan-ban-ct-shop",
-    "ten": "Lab 8 — CT Shop: backups that restore, a read-only account, a streaming replica",
+    "ten": "Lab 8 — CT Shop: sao lưu khôi phục được, tài khoản chỉ đọc, bản sao streaming",
     "nguon": "PostgreSQL · Chương 15",
     "kieu": "lab"
    }

@@ -1,0 +1,892 @@
+{
+ "_": {
+  "ten": "DevOps",
+  "moTa": "The full DevOps path: scripting, operating systems, the terminal, version control, containers, networking, cloud providers, serverless, provisioning (IaC), configuration management, CI/CD, infrastructure monitoring, secrets, artifacts, orchestration, GitOps, service mesh and application monitoring."
+ },
+ "_chang": {
+  "Ngôn ngữ Script": {
+   "ten": "Scripting Languages",
+   "tenNgan": "Scripting Languages"
+  },
+  "Hệ điều hành": {
+   "ten": "Operating Systems",
+   "tenNgan": "Operating Systems"
+  },
+  "Terminal & Vận hành": {
+   "ten": "Terminal & Operations",
+   "tenNgan": "Terminal & Operations"
+  },
+  "Version Control & Hosting": {
+   "ten": "Version Control & Hosting",
+   "tenNgan": "Version Control & Hosting"
+  },
+  "Container": {
+   "ten": "Container",
+   "tenNgan": "Container"
+  },
+  "Mạng & Giao thức": {
+   "ten": "Networking & Protocols",
+   "tenNgan": "Networking & Protocols"
+  },
+  "Cloud Providers": {
+   "ten": "Cloud Providers",
+   "tenNgan": "Cloud Providers"
+  },
+  "Serverless": {
+   "ten": "Serverless",
+   "tenNgan": "Serverless"
+  },
+  "Provisioning (IaC)": {
+   "ten": "Provisioning (IaC)",
+   "tenNgan": "Provisioning"
+  },
+  "Configuration Management": {
+   "ten": "Configuration Management",
+   "tenNgan": "Configuration Management"
+  },
+  "CI/CD": {
+   "ten": "CI/CD",
+   "tenNgan": "CI/CD"
+  },
+  "Log & Giám sát hạ tầng": {
+   "ten": "Infrastructure Logging & Monitoring",
+   "tenNgan": "Infra Monitoring"
+  },
+  "Secret & Artifact Management": {
+   "ten": "Secret & Artifact Management",
+   "tenNgan": "Secret & Artifact Management"
+  },
+  "Container Orchestration": {
+   "ten": "Container Orchestration",
+   "tenNgan": "Container Orchestration"
+  },
+  "GitOps & Service Mesh": {
+   "ten": "GitOps & Service Mesh",
+   "tenNgan": "GitOps & Service Mesh"
+  },
+  "Application Monitoring": {
+   "ten": "Application Monitoring",
+   "tenNgan": "Application Monitoring"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  },
+  "Tiếp tục học": {
+   "ten": "Keep Learning",
+   "tenNgan": "Keep Learning"
+  }
+ },
+ "Ngôn ngữ Script › Chọn ngôn ngữ để tự động hoá": {
+  "ten": "Choose a Language for Automation",
+  "moTa": "Python, Go, Bash, or JS: write scripts, tools, and internal CLIs."
+ },
+ "Ngôn ngữ Script › Python": {
+  "ten": "Python",
+  "moTa": "The most popular choice for automation, and widely used with Ansible and CLI tools."
+ },
+ "Ngôn ngữ Script › Go": {
+  "ten": "Go",
+  "moTa": "Compiles to a single static binary. Most DevOps tools (Docker/K8s/Terraform) are written in Go."
+ },
+ "Ngôn ngữ Script › Bash / JavaScript / Ruby": {
+  "ten": "Bash / JavaScript / Ruby",
+  "moTa": "Bash for quick system scripts; Node.js/Ruby for more complex CLI tools."
+ },
+ "Ngôn ngữ Script › JavaScript / Node.js": {
+  "ten": "JavaScript / Node.js",
+  "moTa": "Use JavaScript with Node.js to write automation scripts and manage CI pipelines and build tooling. The rich Node ecosystem lets you integrate many DevOps tools flexibly."
+ },
+ "Ngôn ngữ Script › Ruby": {
+  "ten": "Ruby",
+  "moTa": "Ruby is a scripting language used in many well-known DevOps tools such as Chef, Ansible (plugins), and the Jenkins DSL. Its readable syntax helps you write automation scripts quickly."
+ },
+ "Ngôn ngữ Script › Rust": {
+  "ten": "Rust",
+  "moTa": "Rust offers high performance and strict memory safety, which suits CLI tools and infrastructure components such as Bottlerocket and Vela. Knowing Rust lets you contribute to cloud-native infrastructure projects."
+ },
+ "Ngôn ngữ Script › Cloudflare Workers — Serverless JavaScript ở edge": {
+  "ten": "Cloudflare Workers: Serverless JavaScript at the Edge",
+  "moTa": "Cloudflare Workers lets you deploy JavaScript (or WASM) functions that run on the edge network closest to users, cutting latency below 5ms. Cold starts are under 1ms. DevOps teams use Workers for A/B testing, authentication, URL rewriting, and API protection. It integrates out of the box with KV storage and Durable Objects."
+ },
+ "Ngôn ngữ Script › Tổng quan ngôn ngữ lập trình cho DevOps": {
+  "ten": "Programming Languages for DevOps Overview",
+  "moTa": "DevOps needs at least one scripting language to write pipelines, internal tools, and infrastructure automation. Python is the most common in the ecosystem, Go suits light, fast tools, and Bash handles direct system work."
+ },
+ "Ngôn ngữ Script › Lập trình cơ bản cho DevOps": {
+  "ten": "Programming Basics for DevOps",
+  "moTa": "Get solid on universal programming concepts (variables, data types, control flow, functions, regex, error handling) before you pick a specific language. These skills transfer directly to Python, Bash, Go, or JavaScript."
+ },
+ "Ngôn ngữ Script › Học một ngôn ngữ lập trình cho DevOps": {
+  "ten": "Learn a Programming Language for DevOps",
+  "moTa": "Scripting and programming are core skills that let DevOps automate processes, write internal tools, and work effectively with CI/CD, infrastructure, and monitoring. Mastering a language such as Python, Go, or Bash lets you build custom solutions instead of relying only on ready-made tools."
+ },
+ "Ngôn ngữ Script › Thực hành chặng: Ngôn ngữ Script": {
+  "ten": "Stage Practice: Scripting Languages",
+  "moTa": "You can do the main work of the \"Scripting Languages\" stage on your own."
+ },
+ "Ngôn ngữ Script › Kiểm tra chặng: Ngôn ngữ Script": {
+  "ten": "Stage Check: Scripting Languages",
+  "moTa": "You know which parts of \"Scripting Languages\" you have mastered and which to revisit."
+ },
+ "Hệ điều hành › Linux (Ubuntu/Debian/RHEL/SUSE)": {
+  "ten": "Linux (Ubuntu/Debian/RHEL/SUSE)",
+  "moTa": "The most popular Linux distributions for servers: package management, services, and permissions."
+ },
+ "Hệ điều hành › BSD (FreeBSD/OpenBSD/NetBSD)": {
+  "ten": "BSD (FreeBSD/OpenBSD/NetBSD)",
+  "moTa": "Another Unix family, known for stability and security and used in network appliances."
+ },
+ "Hệ điều hành › Windows & PowerShell": {
+  "ten": "Windows & PowerShell",
+  "moTa": "Enterprise infrastructure uses Windows Server, with PowerShell for automation."
+ },
+ "Hệ điều hành › SUSE Linux": {
+  "ten": "SUSE Linux",
+  "moTa": "SUSE Linux Enterprise Server (SLES) is an enterprise distribution widely used in SAP and mission-critical environments. Understanding SUSE helps you manage infrastructure on SUSE Rancher and openSUSE Leap."
+ },
+ "Hệ điều hành › FreeBSD": {
+  "ten": "FreeBSD",
+  "moTa": "FreeBSD offers native ZFS, jails (containerization), and DTrace. It is widely used by hosting providers and in network appliances. The jail mechanism is the basis for understanding container isolation more deeply."
+ },
+ "Hệ điều hành › OpenBSD": {
+  "ten": "OpenBSD",
+  "moTa": "OpenBSD focuses on being secure by default and uses pledge/unveil to sandbox processes. It suits firewalls, bastion hosts, and other roles that need strict security hardening."
+ },
+ "Hệ điều hành › NetBSD": {
+  "ten": "NetBSD",
+  "moTa": "NetBSD is known for running on the largest number of hardware architectures (900+). Learning NetBSD helps you understand kernel subsystems and porting concepts in Unix-like systems."
+ },
+ "Hệ điều hành › Windows": {
+  "ten": "Windows",
+  "moTa": "Windows Server still holds a large share of enterprise environments. Managing Windows workloads with automation (PowerShell DSC, Ansible win_* modules) is a needed skill in most organizations."
+ },
+ "Hệ điều hành › RHEL / Rocky Linux / AlmaLinux": {
+  "ten": "RHEL / Rocky Linux / AlmaLinux",
+  "moTa": "RHEL is the leading enterprise distribution, while Rocky Linux and AlmaLinux are free, ABI-compatible replacements. Choose them when you need long-term stability, enterprise support, and compatibility with the Red Hat ecosystem."
+ },
+ "Hệ điều hành › Tổng quan hệ điều hành cho DevOps": {
+  "ten": "Operating Systems for DevOps Overview",
+  "moTa": "DevOps works mostly on Linux (the most common in production), and partly on macOS and Windows Server. Understanding OS architecture helps you debug performance, security, and networking more effectively."
+ },
+ "Hệ điều hành › Thực hành chặng: Hệ điều hành": {
+  "ten": "Stage Practice: Operating Systems",
+  "moTa": "You can do the main work of the \"Operating Systems\" stage on your own."
+ },
+ "Hệ điều hành › Kiểm tra chặng: Hệ điều hành": {
+  "ten": "Stage Check: Operating Systems",
+  "moTa": "You know which parts of \"Operating Systems\" you have mastered and which to revisit."
+ },
+ "Terminal & Vận hành › Bash / Vim / Nano / Emacs": {
+  "ten": "Bash / Vim / Nano / Emacs",
+  "moTa": "Command-line work and terminal editors: required when you SSH into a server with no GUI."
+ },
+ "Terminal & Vận hành › Process & Performance Monitoring": {
+  "ten": "Process & Performance Monitoring",
+  "moTa": "top/htop, ps, and systemctl status: watch CPU, RAM, and running processes."
+ },
+ "Terminal & Vận hành › Networking Tools": {
+  "ten": "Networking Tools",
+  "moTa": "ping/curl/netstat/ss/dig/traceroute: diagnose network problems."
+ },
+ "Terminal & Vận hành › Text Manipulation": {
+  "ten": "Text Manipulation",
+  "moTa": "grep/sed/awk/jq: process logs and text data right in the terminal."
+ },
+ "Terminal & Vận hành › PowerShell": {
+  "ten": "PowerShell",
+  "moTa": "PowerShell is Microsoft's powerful scripting language, which uses an object pipeline instead of a text stream. It is cross-platform from PowerShell Core (7+) and integrates deeply with Active Directory, Azure, and Microsoft 365."
+ },
+ "Terminal & Vận hành › dig, nslookup, curl — Công cụ chẩn đoán mạng": {
+  "ten": "dig, nslookup, curl: Network Diagnostic Tools",
+  "moTa": "dig and nslookup query DNS servers to confirm A, MX, TXT, and CNAME records. curl sends HTTP/HTTPS requests to check headers, status codes, and SSL certificates. These three tools are the first set DevOps needs when troubleshooting connection problems or verifying configuration."
+ },
+ "Terminal & Vận hành › PowerShell nâng cao": {
+  "ten": "Advanced PowerShell",
+  "moTa": "PowerShell Core (7+) runs on multiple platforms and uses an object pipeline instead of text like Bash. Choose it when you need to automate Windows Server or manage a hybrid system with consistent syntax on every OS."
+ },
+ "Terminal & Vận hành › Tổng quan Terminal cho DevOps": {
+  "ten": "Terminal Overview for DevOps",
+  "moTa": "The terminal is a DevOps engineer's main working environment: running scripts, managing processes, monitoring systems, and talking to remote servers over SSH. Fluency with the shell and CLI tools is an essential skill."
+ },
+ "Terminal & Vận hành › Thực hành chặng: Terminal & Vận hành": {
+  "ten": "Stage Practice: Terminal & Operations",
+  "moTa": "You can do the main work of the \"Terminal & Operations\" stage on your own."
+ },
+ "Terminal & Vận hành › Kiểm tra chặng: Terminal & Vận hành": {
+  "ten": "Stage Check: Terminal & Operations",
+  "moTa": "You know which parts of \"Terminal & Operations\" you have mastered and which to revisit."
+ },
+ "Version Control & Hosting › Git": {
+  "ten": "Git",
+  "moTa": "The foundation of every CI/CD pipeline."
+ },
+ "Version Control & Hosting › GitHub / GitLab / Bitbucket": {
+  "ten": "GitHub / GitLab / Bitbucket",
+  "moTa": "Repo hosting with built-in Actions/CI."
+ },
+ "Version Control & Hosting › Version Control Systems (VCS)": {
+  "ten": "Version Control Systems (VCS)",
+  "moTa": "Understand the difference between centralized VCS (CVCS) such as SVN and Mercurial and distributed VCS (DVCS) such as Git. Know when to use merge vs rebase, and branching strategies (GitFlow, trunk-based) to organize source code and CI/CD effectively."
+ },
+ "Version Control & Hosting › Tổng quan VCS Hosting": {
+  "ten": "VCS Hosting Overview",
+  "moTa": "VCS hosting provides central repository storage, a web interface, access control management, and CI/CD integration. GitHub, GitLab, and Bitbucket are the three main platforms, each with its own strengths in features and collaboration model."
+ },
+ "Version Control & Hosting › Thực hành chặng: Version Control & Hosting": {
+  "ten": "Stage Practice: Version Control & Hosting",
+  "moTa": "You can do the main work of the \"Version Control & Hosting\" stage on your own."
+ },
+ "Version Control & Hosting › Kiểm tra chặng: Version Control & Hosting": {
+  "ten": "Stage Check: Version Control & Hosting",
+  "moTa": "You know which parts of \"Version Control & Hosting\" you have mastered and which to revisit."
+ },
+ "Container › Docker": {
+  "ten": "Docker",
+  "moTa": "Images, containers, Dockerfiles, Compose, registries, and networks/volumes."
+ },
+ "Container › LXC": {
+  "ten": "LXC",
+  "moTa": "OS-level containers, lower level than Docker: like a lightweight VM, and less common today."
+ },
+ "Container › Containers": {
+  "ten": "Containers",
+  "moTa": "A container packages an application with its dependencies and runs isolated on a shared kernel. Understanding namespaces, cgroups, and overlay filesystems helps you troubleshoot containers and optimize images effectively."
+ },
+ "Container › Thực hành chặng: Container": {
+  "ten": "Stage Practice: Container",
+  "moTa": "You can do the main work of the \"Container\" stage on your own."
+ },
+ "Container › Kiểm tra chặng: Container": {
+  "ten": "Stage Check: Container",
+  "moTa": "You know which parts of \"Container\" you have mastered and which to revisit."
+ },
+ "Mạng & Giao thức › OSI Model & TCP/IP": {
+  "ten": "OSI Model & TCP/IP",
+  "moTa": "The 7 OSI layers and how packets travel across a network: the foundation for understanding every network tool."
+ },
+ "Mạng & Giao thức › DNS / HTTP / HTTPS / SSH": {
+  "ten": "DNS / HTTP / HTTPS / SSH",
+  "moTa": "The foundational protocols of all web infrastructure. You must know them well."
+ },
+ "Mạng & Giao thức › SSL/TLS & Firewall": {
+  "ten": "SSL/TLS & Firewall",
+  "moTa": "Encrypting the channel plus filtering traffic by rule: the 2 basic layers of server protection."
+ },
+ "Mạng & Giao thức › Forward Proxy / Reverse Proxy / Load Balancer": {
+  "ten": "Forward Proxy / Reverse Proxy / Load Balancer",
+  "moTa": "A reverse proxy hides the real servers; a load balancer spreads traffic across several instances."
+ },
+ "Mạng & Giao thức › Web Server (Nginx/Apache/Caddy/IIS/Tomcat)": {
+  "ten": "Web Server (Nginx/Apache/Caddy/IIS/Tomcat)",
+  "moTa": "Serve static files, reverse proxy, and terminate TLS."
+ },
+ "Mạng & Giao thức › Email Protocols (SMTP/IMAP/SPF/DMARC)": {
+  "ten": "Email Protocols (SMTP/IMAP/SPF/DMARC)",
+  "moTa": "SMTP sends mail; IMAP/POP3 receives it; SPF/DKIM/DMARC prevent sender spoofing."
+ },
+ "Mạng & Giao thức › Forward Proxy": {
+  "ten": "Forward Proxy",
+  "moTa": "A forward proxy sits between the client and the internet, hides the client's identity, and controls what goes in and out. Knowing it helps you understand traffic filtering, bypassing restrictions, and caching at the client side."
+ },
+ "Mạng & Giao thức › Tường lửa (Firewall)": {
+  "ten": "Firewall",
+  "moTa": "A firewall controls inbound and outbound traffic by rule and is a system's first line of defense. Understanding iptables/nftables on Linux and Windows Firewall helps you protect servers effectively."
+ },
+ "Mạng & Giao thức › Server Cache": {
+  "ten": "Server Cache",
+  "moTa": "A server cache stores frequently accessed data to reduce backend load. Redis and Memcached handle application caching; Varnish caches HTTP responses at the web layer. Choosing the right cache optimizes system performance."
+ },
+ "Mạng & Giao thức › Load Balancer": {
+  "ten": "Load Balancer",
+  "moTa": "A load balancer distributes requests across several servers to avoid overload and improve availability. Understand the round-robin, least connections, and IP hash algorithms and how to configure health checks."
+ },
+ "Mạng & Giao thức › Reverse Proxy": {
+  "ten": "Reverse Proxy",
+  "moTa": "A reverse proxy sits in front of the backend servers, receives requests, and forwards them. It is used for SSL termination, load balancing, rate limiting, and security. Knowing the reverse proxy well is a core DevOps skill."
+ },
+ "Mạng & Giao thức › Nginx": {
+  "ten": "Nginx",
+  "moTa": "Nginx handles millions of requests per second with an event-driven architecture. Besides being a web server, it is used as a reverse proxy, load balancer, HTTP cache, and SSL terminator. Writing location, upstream, and rate limit config is a basic DevOps skill."
+ },
+ "Mạng & Giao thức › Apache HTTP Server": {
+  "ten": "Apache HTTP Server",
+  "moTa": "Apache HTTP Server is still widely used, especially with .htaccess for per-directory configuration. It has a rich module ecosystem (mod_ssl, mod_rewrite, mod_proxy). It suits cases where you need per-directory flexibility."
+ },
+ "Mạng & Giao thức › Tomcat": {
+  "ten": "Tomcat",
+  "moTa": "Apache Tomcat is a servlet container that runs Java web applications (WAR/EAR). Understanding web.xml, contexts, and session management, and putting Tomcat behind an Nginx/Apache reverse proxy, are skills for running Java applications in production."
+ },
+ "Mạng & Giao thức › Caddy": {
+  "ten": "Caddy",
+  "moTa": "Caddy is a web server with automatic HTTPS through Let's Encrypt and simple configuration in a Caddyfile. It has zero-config TLS and built-in HTTP/3. It suits simple deployments and microservices."
+ },
+ "Mạng & Giao thức › IIS": {
+  "ten": "IIS",
+  "moTa": "IIS is Microsoft's web server, deeply integrated with Windows Server and ASP.NET. You manage it through IIS Manager and appcmd. You need it when running .NET applications or Windows-centric workloads."
+ },
+ "Mạng & Giao thức › GitHub": {
+  "ten": "GitHub",
+  "moTa": "GitHub is the most popular Git repository hosting platform, with 100M+ developers. Knowing pull requests, Actions, Packages, Pages, the GitHub CLI, and the code review workflow is an essential collaboration skill."
+ },
+ "Mạng & Giao thức › GitLab": {
+  "ten": "GitLab",
+  "moTa": "GitLab provides the full DevOps lifecycle in one platform: repos, CI/CD, a container registry, issue tracking, and security scanning. Self-hosted GitLab is a common choice for companies that need control over their data."
+ },
+ "Mạng & Giao thức › Bitbucket": {
+  "ten": "Bitbucket",
+  "moTa": "Atlassian's Bitbucket integrates tightly with Jira, Confluence, and Bamboo. Bitbucket Pipelines provides simple CI/CD. It suits teams that use the Atlassian toolset."
+ },
+ "Mạng & Giao thức › SFTP — Truyền file qua giao thức SSH": {
+  "ten": "SFTP: File Transfer Over SSH",
+  "moTa": "SFTP uses the SSH protocol to transfer files over an encrypted connection, replacing unencrypted FTP. DevOps uses SFTP to deploy code, upload artifacts to servers, and exchange data with third-party systems securely."
+ },
+ "Mạng & Giao thức › DKIM (DomainKeys Identified Mail)": {
+  "ten": "DKIM (DomainKeys Identified Mail)",
+  "moTa": "DKIM attaches an RSA digital signature to email, based on the domain's private/public key pair. The receiving mail server verifies the signature through DNS to confirm the email really came from that domain. DKIM combined with SPF and DMARC forms the trio of email authentication."
+ },
+ "Mạng & Giao thức › POP3S — Giao thức nhận mail qua SSL": {
+  "ten": "POP3S: Receiving Mail Over SSL",
+  "moTa": "POP3S (POP3 over SSL/TLS) lets a mail client connect securely to a mail server to download email. Unlike IMAP, POP3 removes the email from the server after download, which suits offline reading or one-way sync."
+ },
+ "Mạng & Giao thức › Whitelist / Greylist / Blacklist": {
+  "ten": "Whitelist / Greylist / Blacklist",
+  "moTa": "A whitelist allows only approved sources and suits high-security environments. A blacklist blocks sources known to be malicious. A greylist temporarily rejects mail from unknown sources and asks it to be resent, which reduces spam effectively. DevOps configures these lists on firewalls, mail gateways, and proxies."
+ },
+ "Mạng & Giao thức › Cache Server (Redis / Memcached / Varnish)": {
+  "ten": "Cache Server (Redis / Memcached / Varnish)",
+  "moTa": "A cache server keeps frequently accessed data in fast memory instead of querying the database every time. Choose Redis when you need a cache that persists, Memcached when you only need a simple cache, and Varnish when you need an HTTP-layer cache in front of the web server."
+ },
+ "Mạng & Giao thức › Danh sách truy cập email (White/Grey/Blacklist)": {
+  "ten": "Email Access Lists (Whitelist, Greylist, Blacklist)",
+  "moTa": "A whitelist allows, a blacklist blocks, and a greylist delays and verifies: three strategies for filtering spam and controlling mail flow. Use them when configuring a mail server or integrating a third-party email service."
+ },
+ "Mạng & Giao thức › Mã khoá miền (DKIM)": {
+  "ten": "DomainKeys (DKIM)",
+  "moTa": "DKIM attaches an encrypted digital signature to email so the receiver can verify the email really came from the claimed domain and was not tampered with. Use it when configuring a production mail server or setting up email authentication for a domain."
+ },
+ "Mạng & Giao thức › Thực hành chặng: Mạng & Giao thức": {
+  "ten": "Stage Practice: Networking & Protocols",
+  "moTa": "You can do the main work of the \"Networking & Protocols\" stage on your own."
+ },
+ "Mạng & Giao thức › Kiểm tra chặng: Mạng & Giao thức": {
+  "ten": "Stage Check: Networking & Protocols",
+  "moTa": "You know which parts of \"Networking & Protocols\" you have mastered and which to revisit."
+ },
+ "Cloud Providers › AWS": {
+  "ten": "AWS",
+  "moTa": "EC2, S3, VPC, IAM, and RDS: the most popular cloud in the world."
+ },
+ "Cloud Providers › Google Cloud / Azure": {
+  "ten": "Google Cloud / Azure",
+  "moTa": "Other major clouds: the concepts are equivalent to AWS, with different service names."
+ },
+ "Cloud Providers › Digital Ocean / Hetzner / Contabo": {
+  "ten": "Digital Ocean / Hetzner / Contabo",
+  "moTa": "Cheap, simple VPSs that suit small, personal, and startup projects."
+ },
+ "Cloud Providers › Cloudflare": {
+  "ten": "Cloudflare",
+  "moTa": "CDN, DNS, WAF, and DDoS protection: the layer in front of any public infrastructure."
+ },
+ "Cloud Providers › Google Cloud": {
+  "ten": "Google Cloud",
+  "moTa": "Google Cloud Platform is known for Kubernetes (GKE), BigQuery, Spanner, and Cloud Run. If the Kubernetes ecosystem is your focus, GCP gives the best integrated experience."
+ },
+ "Cloud Providers › Azure": {
+  "ten": "Azure",
+  "moTa": "Azure is the second-largest cloud, especially strong in integration with Windows, Active Directory, Office 365, and SQL Server. Azure DevOps, AKS, and Azure Functions are common DevOps services in companies that use the Microsoft stack."
+ },
+ "Cloud Providers › DigitalOcean": {
+  "ten": "DigitalOcean",
+  "moTa": "DigitalOcean offers VPSs, Kubernetes, and App Platform with an easy interface and competitive prices. It suits learning the cloud, deploying side projects, or running small infrastructure without the complexity of AWS/GCP."
+ },
+ "Cloud Providers › Alibaba Cloud": {
+  "ten": "Alibaba Cloud",
+  "moTa": "Alibaba Cloud (Aliyun) leads the Chinese market and is growing fast in Southeast Asia. It has many exclusive services such as ApsaraDB and a global CDN, with competitive prices for the Asian market."
+ },
+ "Cloud Providers › Hetzner": {
+  "ten": "Hetzner",
+  "moTa": "Hetzner offers dedicated servers and cloud VPSs at very low prices, with data centers in Germany and Finland. It is popular in the self-hosting and homelab communities and for workloads that need high performance at low cost."
+ },
+ "Cloud Providers › Cloud-specific DevOps tools": {
+  "ten": "Cloud-Specific DevOps Tools",
+  "moTa": "Learn the DevOps tools specific to each cloud: AWS CodePipeline/CodeBuild, GCP Cloud Build, and Azure DevOps Pipelines. Each cloud has CI/CD tools deeply integrated with its own services, which fits when all your infrastructure sits on one cloud."
+ },
+ "Cloud Providers › Thực hành chặng: Cloud Providers": {
+  "ten": "Stage Practice: Cloud Providers",
+  "moTa": "You can do the main work of the \"Cloud Providers\" stage on your own."
+ },
+ "Cloud Providers › Kiểm tra chặng: Cloud Providers": {
+  "ten": "Stage Check: Cloud Providers",
+  "moTa": "You know which parts of \"Cloud Providers\" you have mastered and which to revisit."
+ },
+ "Serverless › AWS Lambda / Azure Functions / GCP Functions": {
+  "ten": "AWS Lambda / Azure Functions / GCP Functions",
+  "moTa": "Run code on events with no servers to manage, and pay per invocation."
+ },
+ "Serverless › Vercel / Netlify": {
+  "ten": "Vercel / Netlify",
+  "moTa": "Serverless for frontend and full-stack apps: deploy with git push, plus edge functions."
+ },
+ "Serverless › Heroku": {
+  "ten": "Heroku",
+  "moTa": "Heroku is a PaaS platform that lets you deploy an application with just git push and no server management. It supports many runtimes and has a rich add-on marketplace. It suits getting an application into production quickly."
+ },
+ "Serverless › Serverless Architecture — Tổng quan kiến trúc": {
+  "ten": "Serverless Architecture Overview",
+  "moTa": "Serverless replaces always-on servers with functions triggered by events (HTTP requests, timers, message queues). The provider manages scaling and uptime. DevOps focuses on business logic and does not worry about hardware, operating systems, or capacity planning."
+ },
+ "Serverless › GCP Functions": {
+  "ten": "GCP Functions",
+  "moTa": "GCP Functions is Google Cloud's function-as-a-service platform, which runs code on events without managing servers. It supports Node.js, Python, Go, Java, Ruby, and PHP, and integrates out of the box with other GCP services such as Cloud Storage, Pub/Sub, and Firestore."
+ },
+ "Serverless › Render": {
+  "ten": "Render",
+  "moTa": "Render is a cloud platform for deploying static sites, web services, background workers, and cron jobs. It includes free TLS, autoscaling, and private networking. It suits projects that need quick deployment without the complex configuration of AWS/GCP."
+ },
+ "Serverless › Railway": {
+  "ten": "Railway",
+  "moTa": "Railway is a cloud platform that deploys directly from a GitHub repo and detects the framework automatically (Next.js, Django, NestJS, and so on). It provides databases (PostgreSQL, MySQL, Redis), serverless functions, and background workers. The free tier is enough for side projects."
+ },
+ "Serverless › Thực hành chặng: Serverless": {
+  "ten": "Stage Practice: Serverless",
+  "moTa": "You can do the main work of the \"Serverless\" stage on your own."
+ },
+ "Serverless › Kiểm tra chặng: Serverless": {
+  "ten": "Stage Check: Serverless",
+  "moTa": "You know which parts of \"Serverless\" you have mastered and which to revisit."
+ },
+ "Provisioning (IaC) › Terraform": {
+  "ten": "Terraform",
+  "moTa": "Build infrastructure as code (multi-cloud), reproducibly, with a state file."
+ },
+ "Provisioning (IaC) › Pulumi": {
+  "ten": "Pulumi",
+  "moTa": "IaC in a real programming language (TS/Python/Go) instead of HCL."
+ },
+ "Provisioning (IaC) › AWS CDK / CloudFormation": {
+  "ten": "AWS CDK / CloudFormation",
+  "moTa": "AWS's own IaC: CDK uses code, and CloudFormation uses YAML/JSON."
+ },
+ "Provisioning (IaC) › Pulumi — IaC bằng ngôn ngữ lập trình": {
+  "ten": "Pulumi: IaC in a Programming Language",
+  "moTa": "Pulumi lets you define infrastructure in an ordinary programming language instead of HCL. State is managed by Pulumi Cloud or self-hosted. Advantages: type checking, code reuse, and testing with ordinary unit test libraries. It suits teams already comfortable with a programming language."
+ },
+ "Provisioning (IaC) › Tổng quan Provisioning Infrastructure": {
+  "ten": "Infrastructure Provisioning Overview",
+  "moTa": "Provisioning is creating and configuring all the infrastructure (servers, network, storage) from scratch. IaC describes the desired state in code, so environments are rebuilt quickly and consistently, with version history."
+ },
+ "Provisioning (IaC) › Thực hành chặng: Provisioning": {
+  "ten": "Stage Practice: Provisioning",
+  "moTa": "You can do the main work of the \"Provisioning\" stage on your own."
+ },
+ "Provisioning (IaC) › Kiểm tra chặng: Provisioning": {
+  "ten": "Stage Check: Provisioning",
+  "moTa": "You know which parts of \"Provisioning\" you have mastered and which to revisit."
+ },
+ "Configuration Management › Ansible": {
+  "ten": "Ansible",
+  "moTa": "Configure servers with playbooks, agentless (it runs over SSH)."
+ },
+ "Configuration Management › Chef / Puppet": {
+  "ten": "Chef / Puppet",
+  "moTa": "Agent-based configuration management: more classic than Ansible and a fit for large, long-established infrastructure."
+ },
+ "Configuration Management › Cấu hình hệ thống (Configuration Management)": {
+  "ten": "Configuration Management",
+  "moTa": "Learn the principles of configuration management: desired state, idempotency, and drift detection. Compare the push and pull models to pick the right tool for each environment and infrastructure scale."
+ },
+ "Configuration Management › Salt (SaltStack)": {
+  "ten": "Salt (SaltStack)",
+  "moTa": "Salt is a configuration management and remote execution tool that uses a publisher-subscriber model. It manages thousands of servers, templates with Jinja, and defines desired state. It is faster than Ansible in some scenarios because it uses ZeroMQ."
+ },
+ "Configuration Management › Thực hành chặng: Configuration Management": {
+  "ten": "Stage Practice: Configuration Management",
+  "moTa": "You can do the main work of the \"Configuration Management\" stage on your own."
+ },
+ "Configuration Management › Kiểm tra chặng: Configuration Management": {
+  "ten": "Stage Check: Configuration Management",
+  "moTa": "You know which parts of \"Configuration Management\" you have mastered and which to revisit."
+ },
+ "CI/CD › GitHub Actions": {
+  "ten": "GitHub Actions",
+  "moTa": "CI/CD built into GitHub, and the most popular today."
+ },
+ "CI/CD › GitLab CI / Jenkins": {
+  "ten": "GitLab CI / Jenkins",
+  "moTa": "GitLab CI is built into GitLab; Jenkins is self-hosted with a huge number of plugins."
+ },
+ "CI/CD › CircleCI / Travis CI / Drone": {
+  "ten": "CircleCI / Travis CI / Drone",
+  "moTa": "Other CI/CD-as-a-service tools: configured in YAML and integrated with many VCSs."
+ },
+ "CI/CD › Mẫu CI/CD phổ biến": {
+  "ten": "Common CI/CD Patterns",
+  "moTa": "Learn the commonly used pipeline patterns: single pipeline, multi-branch, monorepo, and triggers on push, PR, or schedule. Understand the difference between CI (continuous integration) and CD (continuous delivery/deployment) to design a pipeline that fits each project."
+ },
+ "CI/CD › Octopus Deploy": {
+  "ten": "Octopus Deploy",
+  "moTa": "Learn Octopus Deploy, a tool specialized in CD. It supports multi-environment deployment (dev/staging/prod), configuration variables, rollbacks, and deep integration with Azure DevOps, Jenkins, and TeamCity."
+ },
+ "CI/CD › TeamCity": {
+  "ten": "TeamCity",
+  "moTa": "Learn TeamCity, JetBrains's CI server with an intuitive interface. It supports build chains and pre-tested commits and integrates well with .NET, Kotlin, and JetBrains tools. It suits .NET/Java development teams in companies."
+ },
+ "CI/CD › Continuous Delivery Patterns": {
+  "ten": "Continuous Delivery Patterns",
+  "moTa": "Learn the safe deployment patterns: blue-green deployment, canary release, feature toggles, and rolling updates. They reduce deployment risk, allow quick rollbacks, and let you experiment with a small group of users."
+ },
+ "CI/CD › GitHub Actions nâng cao": {
+  "ten": "Advanced GitHub Actions",
+  "moTa": "Go deep on GitHub Actions: reusable workflows, matrix builds, caching strategies, OIDC-based authentication, self-hosted runners, and custom actions. Use these advanced features to optimize complex pipelines."
+ },
+ "CI/CD › GitLab CI nâng cao": {
+  "ten": "Advanced GitLab CI",
+  "moTa": "Learn the advanced GitLab CI features: DAG pipelines, parent-child pipelines, parallel matrix jobs, Auto DevOps, Kubernetes integration, and built-in DAST/SAST security scanning."
+ },
+ "CI/CD › Jenkins nâng cao": {
+  "ten": "Advanced Jenkins",
+  "moTa": "Go deep on Jenkins: Jenkinsfile scripted and declarative syntax, distributed builds with agents, shared libraries, the Blue Ocean UI, and pipeline as code. Jenkins is flexible but needs careful configuration to run well."
+ },
+ "CI/CD › CircleCI nâng cao": {
+  "ten": "Advanced CircleCI",
+  "moTa": "Learn CircleCI at an advanced level: orbs (reusable config packages), workspaces to share artifacts between jobs, test parallelism, resource classes, and optimized caching. CircleCI fits when you need fast CI with minimal configuration."
+ },
+ "CI/CD › Buildkite": {
+  "ten": "Buildkite",
+  "moTa": "Buildkite is a CI/CD platform that runs pipelines on your own infrastructure (self-hosted agents). Advantages: control over the build environment, no run-time limit (you pay per agent), and smooth GitHub/GitLab integration. It is popular in companies with strict security compliance."
+ },
+ "CI/CD › Tổng quan CI/CD Tools": {
+  "ten": "CI/CD Tools Overview",
+  "moTa": "CI/CD tools automate building, testing, and deploying software from a code change to production. Choose GitHub Actions if you use GitHub, GitLab CI if you use GitLab, Jenkins when you need maximum customization, and CircleCI when you need speed."
+ },
+ "CI/CD › Thực hành chặng: CI/CD": {
+  "ten": "Stage Practice: CI/CD",
+  "moTa": "You can do the main work of the \"CI/CD\" stage on your own."
+ },
+ "CI/CD › Kiểm tra chặng: CI/CD": {
+  "ten": "Stage Check: CI/CD",
+  "moTa": "You know which parts of \"CI/CD\" you have mastered and which to revisit."
+ },
+ "Log & Giám sát hạ tầng › Elastic Stack (ELK)": {
+  "ten": "Elastic Stack (ELK)",
+  "moTa": "Elasticsearch + Logstash + Kibana: centralized logs with search and visualization."
+ },
+ "Log & Giám sát hạ tầng › Grafana Loki / Graylog / Papertrail": {
+  "ten": "Grafana Loki / Graylog / Papertrail",
+  "moTa": "Other centralized logging solutions. Loki is lightweight and integrates well with Grafana."
+ },
+ "Log & Giám sát hạ tầng › Prometheus & Grafana": {
+  "ten": "Prometheus & Grafana",
+  "moTa": "Prometheus collects metrics (pull-based); Grafana visualizes dashboards."
+ },
+ "Log & Giám sát hạ tầng › Datadog / Zabbix": {
+  "ten": "Datadog / Zabbix",
+  "moTa": "All-in-one infrastructure monitoring (SaaS or self-hosted)."
+ },
+ "Log & Giám sát hạ tầng › Giám sát hạ tầng (Infrastructure Monitoring)": {
+  "ten": "Infrastructure Monitoring",
+  "moTa": "Learn the principles of infrastructure monitoring: the USE method (Utilization, Saturation, Errors) and the RED method (Rate, Errors, Duration). Monitoring helps you catch problems early, before they affect users, and underlies every operations strategy."
+ },
+ "Log & Giám sát hạ tầng › Quản lý logs tập trung (Centralized Logging)": {
+  "ten": "Centralized Logging",
+  "moTa": "Learn the architecture of centralized log collection: log aggregation, parsing, indexing, and querying. Centralized logging speeds up debugging and meets compliance and audit trail requirements."
+ },
+ "Log & Giám sát hạ tầng › Graylog": {
+  "ten": "Graylog",
+  "moTa": "Learn Graylog, an open-source centralized logging platform with a strong web interface. It collects from many sources through GELF, Syslog, and Beats. Graylog fits when you want a centralized logging solution that is easier to run than the Elastic Stack."
+ },
+ "Log & Giám sát hạ tầng › Grafana nâng cao": {
+  "ten": "Advanced Grafana",
+  "moTa": "Go deep on Grafana: provisioning dashboards and configs through YAML, alerting rules with notification policies, exploring logs and traces, recording rules, and plugin development. Grafana is the unified observability tool for metrics, logs, and traces."
+ },
+ "Log & Giám sát hạ tầng › Prometheus nâng cao": {
+  "ten": "Advanced Prometheus",
+  "moTa": "Go deep on Prometheus: advanced PromQL, recording rules to precompute expensive queries, alerting rules with Alertmanager, federation for multi-cluster setups, Remote Write to ship metrics, and cost and time statistics with PromQL."
+ },
+ "Log & Giám sát hạ tầng › Datadog": {
+  "ten": "Datadog",
+  "moTa": "Learn Datadog, an all-in-one observability platform: infrastructure monitoring, APM with distributed tracing, log management, network monitoring, and security monitoring. Datadog fits when you need complex monitoring with fewer tools and less licensing cost."
+ },
+ "Log & Giám sát hạ tầng › Zabbix": {
+  "ten": "Zabbix",
+  "moTa": "Learn Zabbix, an enterprise monitoring solution with large-scale capability, a strong template system, automatic low-level discovery (LLD), and distributed monitoring. It suits traditional infrastructure and companies that need to monitor thousands of hosts."
+ },
+ "Log & Giám sát hạ tầng › Elastic Stack nâng cao": {
+  "ten": "Advanced Elastic Stack",
+  "moTa": "Go deep on the Elastic Stack: Index Lifecycle Management (ILM) to manage retention, Elasticsearch security (RBAC, encryption), Kibana Lens for visual queries, enrichment with transforms, and Beats input customization."
+ },
+ "Log & Giám sát hạ tầng › Splunk": {
+  "ten": "Splunk",
+  "moTa": "Splunk is an enterprise-scale platform for collecting, analyzing, and visualizing logs and events. It helps DevOps detect incidents and handle forensics and compliance reporting."
+ },
+ "Log & Giám sát hạ tầng › Papertrail": {
+  "ten": "Papertrail",
+  "moTa": "Papertrail provides real-time log aggregation through a simple web interface, with alerts and fast log search across many servers and services."
+ },
+ "Log & Giám sát hạ tầng › Tổng quan Logs Management": {
+  "ten": "Log Management Overview",
+  "moTa": "Log management gathers logs from many services in one place so you can search, filter, and troubleshoot. The ELK Stack, Grafana Loki, Graylog, and Splunk are the common solutions. Choose based on scale and cost."
+ },
+ "Log & Giám sát hạ tầng › Thực hành chặng: Log & Giám sát hạ tầng": {
+  "ten": "Stage Practice: Infra Monitoring",
+  "moTa": "You can do the main work of the \"Infra Monitoring\" stage on your own."
+ },
+ "Log & Giám sát hạ tầng › Kiểm tra chặng: Log & Giám sát hạ tầng": {
+  "ten": "Stage Check: Infra Monitoring",
+  "moTa": "You know which parts of \"Infra Monitoring\" you have mastered and which to revisit."
+ },
+ "Secret & Artifact Management › HashiCorp Vault": {
+  "ten": "HashiCorp Vault",
+  "moTa": "Store and issue secrets (API keys, DB passwords) safely, with audit logs."
+ },
+ "Secret & Artifact Management › SOPS / Sealed Secrets": {
+  "ten": "SOPS / Sealed Secrets",
+  "moTa": "Encrypt secrets right in the config file so they are safe to commit to Git (GitOps)."
+ },
+ "Secret & Artifact Management › Artifactory / Nexus": {
+  "ten": "Artifactory / Nexus",
+  "moTa": "Private storage for build artifacts (packages and images), reused across pipelines."
+ },
+ "Secret & Artifact Management › Quản lý Secrets tập trung": {
+  "ten": "Centralized Secrets Management",
+  "moTa": "Learn the principles of secrets management: never store them in code or VCS, rotation policy, least privilege, and audit logging. Understand the difference between secrets management (Vault) and secret distribution (SOPS, Sealed Secrets) to pick the right tool."
+ },
+ "Secret & Artifact Management › HashiCorp Vault nâng cao": {
+  "ten": "Advanced HashiCorp Vault",
+  "moTa": "Go deep on Vault: dynamic secrets for databases and clouds, automatic PKI certificates, Vault namespaces for multi-tenancy, transit secrets, and replication (DR/performance). Vault is the industry standard for secrets management."
+ },
+ "Secret & Artifact Management › SOPS (Secrets OPerationS)": {
+  "ten": "SOPS (Secrets OPerationS)",
+  "moTa": "Learn SOPS, a tool that encrypts secrets right inside YAML, JSON, ENV, and INI files using PGP, AWS KMS, GCP KMS, or Azure Key Vault. SOPS lets you keep encrypted secrets in Git and works well with a GitOps workflow."
+ },
+ "Secret & Artifact Management › Sealed Secrets": {
+  "ten": "Sealed Secrets",
+  "moTa": "Learn Sealed Secrets, which encrypts secrets into a SealedSecret object that you store in Git. A controller decrypts it automatically in the cluster. It suits GitOps with Kubernetes when secrets must live in Git and stay secure."
+ },
+ "Secret & Artifact Management › Artifact Repository": {
+  "ten": "Artifact Repository",
+  "moTa": "Learn artifact repositories: JFrog Artifactory, Sonatype Nexus, GitHub Packages, and GitLab Container Registry. Managing build artifacts, Docker images, npm packages, and Helm charts centrally gives clear provenance and versioning."
+ },
+ "Secret & Artifact Management › Quản lý Artifact": {
+  "ten": "Artifact Management",
+  "moTa": "An artifact is a binary output (package, image, library) of a CI pipeline. Centralized artifact management ensures consistency, versioning, and provenance across the whole system."
+ },
+ "Secret & Artifact Management › Nexus Repository": {
+  "ten": "Nexus Repository",
+  "moTa": "Nexus stores npm, Maven, Docker, Helm, NuGet, PyPI, and many other formats in a single registry, which suits organizations that manage many languages."
+ },
+ "Secret & Artifact Management › JFrog Artifactory": {
+  "ten": "JFrog Artifactory",
+  "moTa": "Artifactory is an enterprise artifact registry that supports Generic, Docker, Helm, npm, Maven, and Gradle and integrates with CI/CD pipelines. It provides replication and Xray scanning."
+ },
+ "Secret & Artifact Management › CloudSmith": {
+  "ten": "CloudSmith",
+  "moTa": "Cloudsmith is a managed artifact repository service that supports Helm charts, Docker, Maven, npm, and Python, with security features and a global CDN."
+ },
+ "Secret & Artifact Management › Thực hành chặng: Secret & Artifact Management": {
+  "ten": "Stage Practice: Secret & Artifact Management",
+  "moTa": "You can do the main work of the \"Secret & Artifact Management\" stage on your own."
+ },
+ "Secret & Artifact Management › Kiểm tra chặng: Secret & Artifact Management": {
+  "ten": "Stage Check: Secret & Artifact Management",
+  "moTa": "You know which parts of \"Secret & Artifact Management\" you have mastered and which to revisit."
+ },
+ "Container Orchestration › Kubernetes": {
+  "ten": "Kubernetes",
+  "moTa": "Orchestrate containers at scale: pods, services, deployments, and ingress."
+ },
+ "Container Orchestration › Docker Swarm": {
+  "ten": "Docker Swarm",
+  "moTa": "Orchestration that is simpler than K8s and built into the Docker CLI."
+ },
+ "Container Orchestration › GKE / EKS / AKS / ECS": {
+  "ten": "GKE / EKS / AKS / ECS",
+  "moTa": "Kubernetes and containers managed by the cloud (Google/AWS/Azure), which saves you from operating the control plane."
+ },
+ "Container Orchestration › Helm": {
+  "ten": "Helm",
+  "moTa": "Package Kubernetes configuration as charts: install or upgrade a complex app with one command."
+ },
+ "Container Orchestration › Google Kubernetes Engine (GKE)": {
+  "ten": "Google Kubernetes Engine (GKE)",
+  "moTa": "GKE is Google's managed Kubernetes service. It supports Autopilot and integrates deeply with GCP networking, IAM, and Cloud Logging."
+ },
+ "Container Orchestration › Amazon Elastic Kubernetes Service (EKS)": {
+  "ten": "Amazon Elastic Kubernetes Service (EKS)",
+  "moTa": "EKS provides managed Kubernetes on AWS, integrated with IAM, VPC networking, Fargate, and EKS add-ons for a highly available control plane."
+ },
+ "Container Orchestration › Azure Kubernetes Service (AKS)": {
+  "ten": "Azure Kubernetes Service (AKS)",
+  "moTa": "AKS is Azure's managed Kubernetes service, integrated well with Azure AD, Azure Monitor, and Azure Policy for enterprise workloads."
+ },
+ "Container Orchestration › AWS ECS / Fargate": {
+  "ten": "AWS ECS / Fargate",
+  "moTa": "ECS is AWS's own container orchestrator, and Fargate lets you run containers without managing servers (serverless containers)."
+ },
+ "Container Orchestration › ESO (External Secrets Operator)": {
+  "ten": "ESO (External Secrets Operator)",
+  "moTa": "External Secrets Operator (ESO) is a Kubernetes operator that syncs secrets from external services such as AWS Secrets Manager, GCP Secret Manager, and HashiCorp Vault into Kubernetes Secrets. It reduces the risk of leaking passwords in the cluster."
+ },
+ "Container Orchestration › OpenShift": {
+  "ten": "OpenShift",
+  "moTa": "OpenShift is a container orchestration platform that packages Kubernetes and adds built-in CI/CD (OpenShift Pipelines), a service mesh (Istio), an internal registry, and security scanning. It suits companies that want a solution with official support."
+ },
+ "Container Orchestration › Thực hành chặng: Container Orchestration": {
+  "ten": "Stage Practice: Container Orchestration",
+  "moTa": "You can do the main work of the \"Container Orchestration\" stage on your own."
+ },
+ "Container Orchestration › Kiểm tra chặng: Container Orchestration": {
+  "ten": "Stage Check: Container Orchestration",
+  "moTa": "You know which parts of \"Container Orchestration\" you have mastered and which to revisit."
+ },
+ "GitOps & Service Mesh › ArgoCD / FluxCD": {
+  "ten": "ArgoCD / FluxCD",
+  "moTa": "GitOps: Git is the single source of truth, and the cluster syncs itself to the declared state."
+ },
+ "GitOps & Service Mesh › Istio / Linkerd / Envoy / Consul": {
+  "ten": "Istio / Linkerd / Envoy / Consul",
+  "moTa": "Service mesh: retries, mTLS, traffic splitting, and observability between microservices."
+ },
+ "GitOps & Service Mesh › GitOps": {
+  "ten": "GitOps",
+  "moTa": "GitOps is a way of managing infrastructure and configuration through a Git repository as the single source of truth, combined with CI/CD to sync the actual state with the declared state automatically."
+ },
+ "GitOps & Service Mesh › ArgoCD": {
+  "ten": "ArgoCD",
+  "moTa": "ArgoCD is a declarative GitOps tool that continuously watches a Git repo and syncs Kubernetes applications to the desired state automatically. It supports multiple clusters."
+ },
+ "GitOps & Service Mesh › FluxCD": {
+  "ten": "FluxCD",
+  "moTa": "FluxCD is a GitOps toolkit that runs inside a Kubernetes cluster and automatically reconciles the cluster state with a Git repo through the source, kustomize, and helm controllers."
+ },
+ "GitOps & Service Mesh › Service Mesh": {
+  "ten": "Service Mesh",
+  "moTa": "A service mesh separates networking logic (traffic management, mTLS, observability) from the application, so microservices communicate securely and can be observed without extra code."
+ },
+ "GitOps & Service Mesh › Istio": {
+  "ten": "Istio",
+  "moTa": "Istio provides traffic management, mTLS mutual authentication, observability, and security policy for a service mesh. Newer versions support ambient mode and waypoint proxies."
+ },
+ "GitOps & Service Mesh › Consul": {
+  "ten": "Consul",
+  "moTa": "Consul is not just service discovery but also a service mesh with intent-based configuration, zero-trust security, and integration with Terraform and Vault."
+ },
+ "GitOps & Service Mesh › Linkerd": {
+  "ten": "Linkerd",
+  "moTa": "Linkerd is designed for simplicity and performance. It uses a Rust proxy (linkerd2-proxy) for low latency and a small footprint, and it is easier to operate than Istio."
+ },
+ "GitOps & Service Mesh › Envoy": {
+  "ten": "Envoy",
+  "moTa": "Envoy is an L7 proxy used as the data plane in Istio, AWS App Mesh, and Consul Connect. Understanding Envoy helps you debug and tune a service mesh effectively."
+ },
+ "GitOps & Service Mesh › Thực hành chặng: GitOps & Service Mesh": {
+  "ten": "Stage Practice: GitOps & Service Mesh",
+  "moTa": "You can do the main work of the \"GitOps & Service Mesh\" stage on your own."
+ },
+ "GitOps & Service Mesh › Kiểm tra chặng: GitOps & Service Mesh": {
+  "ten": "Stage Check: GitOps & Service Mesh",
+  "moTa": "You know which parts of \"GitOps & Service Mesh\" you have mastered and which to revisit."
+ },
+ "Application Monitoring › OpenTelemetry": {
+  "ten": "OpenTelemetry",
+  "moTa": "Standardizes the collection of logs, metrics, and traces. It is vendor-neutral and exports to any backend."
+ },
+ "Application Monitoring › Jaeger / New Relic / Datadog APM": {
+  "ten": "Jaeger / New Relic / Datadog APM",
+  "moTa": "Distributed tracing: follow a request across the services it passes through and see where it is slow."
+ },
+ "Application Monitoring › Grafana Loki": {
+  "ten": "Grafana Loki",
+  "moTa": "Loki stores logs by label, like Prometheus, and is very storage-efficient compared with ELK. It plugs directly into Grafana for exploring logs alongside metrics."
+ },
+ "Application Monitoring › Observability (Tính quan sát được)": {
+  "ten": "Observability",
+  "moTa": "Observability is the ability to understand a system's internal state from its external signals. The three pillars are metrics (numbers), logs, and traces (following a request across services). Without full observability, debugging a distributed system is nearly impossible."
+ },
+ "Application Monitoring › Jaeger": {
+  "ten": "Jaeger",
+  "moTa": "Jaeger is an open-source distributed tracing tool from the CNCF that follows requests across many services (microservices). It supports OpenTelemetry and has a visual interface for analyzing latency, service dependencies, and data flow."
+ },
+ "Application Monitoring › New Relic": {
+  "ten": "New Relic",
+  "moTa": "New Relic is an APM (application performance monitoring) platform with metrics, logs, and traces in one interface. It is especially strong at analyzing application performance, database queries, and API response times."
+ },
+ "Application Monitoring › Prometheus": {
+  "ten": "Prometheus",
+  "moTa": "Prometheus is a metrics monitoring system that collects data in a pull model and stores it as time series. Combined with Grafana for visualization, it is a popular choice in the Kubernetes and cloud-native ecosystem."
+ },
+ "Application Monitoring › Dynatrace": {
+  "ten": "Dynatrace",
+  "moTa": "Dynatrace is an enterprise-grade observability platform that uses AI (Davis) to detect incidents and their root cause automatically. It supports full-stack monitoring from infrastructure down to code level and is especially strong in hybrid and multi-cloud environments."
+ },
+ "Application Monitoring › Thực hành chặng: Application Monitoring": {
+  "ten": "Stage Practice: Application Monitoring",
+  "moTa": "You can do the main work of the \"Application Monitoring\" stage on your own."
+ },
+ "Application Monitoring › Kiểm tra chặng: Application Monitoring": {
+  "ten": "Stage Check: Application Monitoring",
+  "moTa": "You know which parts of \"Application Monitoring\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: từ một repo tới hệ thống dựng lại được": {
+  "ten": "Project: From One Repo to a System You Can Rebuild",
+  "moTa": "You can rebuild the whole system from code and have a measured recovery time."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ },
+ "Tiếp tục học › Cloud Design Patterns": {
+  "ten": "Cloud Design Patterns",
+  "moTa": "Availability, data management, design and implementation, and management and monitoring patterns."
+ },
+ "Tiếp tục học › Tiếp: Backend / System Design": {
+  "ten": "Next: Backend / System Design",
+  "moTa": "Understanding the backend and system design helps DevOps make the right infrastructure decisions."
+ },
+ "Tiếp tục học › Khám phá chuyên sâu": {
+  "ten": "Go Deeper",
+  "moTa": "After the DevOps foundation, expand into SRE (reliability engineering), platform engineering (internal developer platforms), DevSecOps (security built in early), and FinOps (cloud cost optimization). Each direction is its own career path."
+ },
+ "Tiếp tục học › Tiếp tục học": {
+  "ten": "Keep Learning",
+  "moTa": "DevOps changes fast. Keep learning platform engineering, internal developer platforms (IDP), FinOps for cloud cost optimization, and new technologies such as eBPF for observability and OpenTofu, the open-source replacement for Terraform."
+ },
+ "Tiếp tục học › Cloud Design Patterns — Availability": {
+  "ten": "Cloud Design Patterns: Availability",
+  "moTa": "Patterns such as redundancy, failover, active-passive, and active-active let a system tolerate node or zone failures and meet uptime SLAs."
+ },
+ "Tiếp tục học › Cloud Design Patterns — Data Management": {
+  "ten": "Cloud Design Patterns: Data Management",
+  "moTa": "The CQRS, event sourcing, and saga patterns and replication strategies help manage distributed data, consistency, and recoverability."
+ },
+ "Tiếp tục học › Cloud Design Patterns — Design and Implementation": {
+  "ten": "Cloud Design Patterns: Design and Implementation",
+  "moTa": "The twelve-factor app, strangler fig, anti-corruption layer, and sidecar help you build cloud-native applications that are easy to deploy and scale."
+ },
+ "Tiếp tục học › Cloud Design Patterns — Management and Monitoring": {
+  "ten": "Cloud Design Patterns: Management and Monitoring",
+  "moTa": "The health endpoint, autoscaling, circuit breaker, and tooling approach patterns help a system recover itself, scale flexibly, and keep operating costs down."
+ },
+ "Tiếp tục học › Tiếp theo: Backend / System Design": {
+  "ten": "Next: Backend / System Design",
+  "moTa": "DevOps is a foundation for moving on to backend development or system design, where infrastructure knowledge serves the design of large-scale distributed systems."
+ },
+ "Tiếp tục học › Khám phá chuyên sâu DevOps": {
+  "ten": "Going Deeper in DevOps",
+  "moTa": "DevOps is a broad field that keeps changing. Follow the CNCF Landscape, read cloud vendors' blogs, join communities on Reddit and GitHub, and practice in labs on platforms such as KillerCoda and Play with Docker to reinforce what you know."
+ },
+ "Tiếp tục học › Phương pháp tiếp cận công cụ mới": {
+  "ten": "How to Approach New Tools",
+  "moTa": "For each new tool, define your learning goal clearly. If you need to deploy it for real, read the official documentation and set up a test environment right away. If you only need to understand it to work with a team, focus on the concepts, use cases, and workflow rather than installation details."
+ },
+ "Tiếp tục học › Thực hành chặng: Tiếp tục học": {
+  "ten": "Stage Practice: Keep Learning",
+  "moTa": "You can do the main work of the \"Keep Learning\" stage on your own."
+ },
+ "Tiếp tục học › Kiểm tra chặng: Tiếp tục học": {
+  "ten": "Stage Check: Keep Learning",
+  "moTa": "You know which parts of \"Keep Learning\" you have mastered and which to revisit."
+ }
+}

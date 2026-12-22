@@ -1,0 +1,968 @@
+{
+ "_": {
+  "ten": "AI Engineer",
+  "moTa": "The AI engineer path: math and Python foundations, machine learning, deep learning, LLMs and building AI applications."
+ },
+ "_chang": {
+  "📚 Học trên cuongthai.com (theo thứ tự)": {
+   "ten": "📚 Learn on cuongthai.com (in Order)",
+   "tenNgan": "Learn on cuongthai.com"
+  },
+  "Giới thiệu": {
+   "ten": "Introduction",
+   "tenNgan": "Introduction"
+  },
+  "Pre-trained Models": {
+   "ten": "Pre-Trained Models",
+   "tenNgan": "Pre-Trained Models"
+  },
+  "Prompt Engineering": {
+   "ten": "Prompt Engineering",
+   "tenNgan": "Prompt Engineering"
+  },
+  "LLM API Providers": {
+   "ten": "LLM API Providers",
+   "tenNgan": "LLM API Providers"
+  },
+  "AI Safety & Ethics": {
+   "ten": "AI Safety & Ethics",
+   "tenNgan": "AI Safety & Ethics"
+  },
+  "Open Source AI & Hugging Face": {
+   "ten": "Open Source AI & Hugging Face",
+   "tenNgan": "Open Source AI"
+  },
+  "Embeddings": {
+   "ten": "Embeddings",
+   "tenNgan": "Embeddings"
+  },
+  "RAG & Vector Databases": {
+   "ten": "RAG & Vector Databases",
+   "tenNgan": "RAG & Vector Databases"
+  },
+  "AI Agents": {
+   "ten": "AI Agents",
+   "tenNgan": "AI Agents"
+  },
+  "Multimodal AI": {
+   "ten": "Multimodal AI",
+   "tenNgan": "Multimodal AI"
+  },
+  "Development Tools & Triển khai": {
+   "ten": "Development Tools & Deployment",
+   "tenNgan": "Dev Tools & Deployment"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Python for Backend & AI": {
+  "ten": "Python for Backend & AI Course",
+  "moTa": "The common language of AI and data: types, functions, OOP, async, and an intro to numpy and pandas. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Toán cho ML": {
+  "ten": "Math for ML Course",
+  "moTa": "Linear algebra, calculus, and probability, limited to what ML and DL need. Learn it once and use it for both AI Engineer and Data Scientist. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Machine Learning Fundamentals": {
+  "ten": "Machine Learning Fundamentals Course",
+  "moTa": "scikit-learn: regression, classification, trees, model evaluation, and preventing overfitting. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Deep Learning with PyTorch": {
+  "ten": "Deep Learning with PyTorch Course",
+  "moTa": "Tensors, autograd, CNNs, Transformers, and fine-tuning on a GPU. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Building AI Apps with LLMs": {
+  "ten": "Building AI Apps with LLMs Course",
+  "moTa": "Calling the API correctly, prompts, streaming, structured output, tool calling, and cost."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá RAG, Embeddings & Vector Search": {
+  "ten": "RAG, Embeddings & Vector Search Course",
+  "moTa": "Embeddings, chunking, pgvector, hybrid search, reranking, citations, and RAG evaluation. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá AI Agents & LLM Evaluation": {
+  "ten": "AI Agents & LLM Evaluation Course",
+  "moTa": "The agent loop, MCP, memory, multi-agent systems, guardrails, eval sets, and LLM-as-judge. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá MLOps & LLMOps": {
+  "ten": "MLOps & LLMOps Course",
+  "moTa": "Taking a model to production: serving, a registry, drift monitoring, evals in production, and a fine-tuning pipeline. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Coding with AI": {
+  "ten": "Coding with AI Course",
+  "moTa": "Use AI to write code fast while still verifying it. This is a daily working skill. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá FastAPI": {
+  "ten": "FastAPI Course",
+  "moTa": "Package an AI service in Python (streaming responses, dependency injection, tests). This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com": {
+  "ten": "Stage Practice: Learn on cuongthai.com",
+  "moTa": "You can do the main work of the \"Learn on cuongthai.com\" stage on your own."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Kiểm tra chặng: Học trên cuongthai.com": {
+  "ten": "Stage Check: Learn on cuongthai.com",
+  "moTa": "You know which parts of \"Learn on cuongthai.com\" you have mastered and which to revisit."
+ },
+ "Giới thiệu › AI Engineer là ai": {
+  "ten": "Who Is an AI Engineer",
+  "moTa": "Builds applications that USE existing models (LLMs and APIs). This differs from an ML Engineer, who trains models from scratch."
+ },
+ "Giới thiệu › Python cho AI": {
+  "ten": "Python for AI",
+  "moTa": "Python plus NumPy and Pandas, the number one language of AI."
+ },
+ "Giới thiệu › LLM & AI vs AGI": {
+  "ten": "LLM & AI vs AGI",
+  "moTa": "What a Large Language Model is, and how today's narrow AI differs from AGI (which is still in the future)."
+ },
+ "Giới thiệu › AI Engineer vs ML Engineer": {
+  "ten": "AI Engineer vs ML Engineer",
+  "moTa": "An AI Engineer focuses on building applications on top of existing LLMs (APIs, fine-tuning), while an ML Engineer designs and trains models from scratch. The two roles complement each other in an organization."
+ },
+ "Giới thiệu › Know Your Use Cases": {
+  "ten": "Know Your Use Cases",
+  "moTa": "Before choosing a model or an AI architecture, define clearly what the task is, the accuracy vs. speed requirements, the budget, and the privacy constraints. Picking the wrong use case is a common reason AI projects fail."
+ },
+ "Giới thiệu › Roles and Responsiblities": {
+  "ten": "Roles and Responsiblities",
+  "moTa": "An AI Engineer works with LLM APIs, builds RAG pipelines, optimizes prompts, and integrates AI into products. Unlike an ML Engineer (who trains models), an AI Engineer focuses on applying pre-trained models and works closely with PMs, backend engineers, and data scientists."
+ },
+ "Giới thiệu › Know your Customers / Usecases": {
+  "ten": "Know Your Customers / Usecases",
+  "moTa": "Before building an AI feature, research customers' real pain points, identify the segments that fit what current LLMs can do, and assess feasibility based on the complexity of the requirements and the inference cost."
+ },
+ "Giới thiệu › Thực hành chặng: Giới thiệu": {
+  "ten": "Stage Practice: Introduction",
+  "moTa": "You can do the main work of the \"Introduction\" stage on your own."
+ },
+ "Giới thiệu › Kiểm tra chặng: Giới thiệu": {
+  "ten": "Stage Check: Introduction",
+  "moTa": "You know which parts of \"Introduction\" you have mastered and which to revisit."
+ },
+ "Pre-trained Models › Inference vs Training": {
+  "ten": "Inference vs Training",
+  "moTa": "Inference: using a trained model to make predictions. Training: the process of creating the model. An AI Engineer mostly does inference."
+ },
+ "Pre-trained Models › Benefits & Limitations of Pre-trained Models": {
+  "ten": "Benefits & Limitations of Pre-Trained Models",
+  "moTa": "They save the time and cost of training from scratch, but are limited by the cut-off date and built-in bias."
+ },
+ "Pre-trained Models › Large Language Model (LLM) là gì": {
+  "ten": "What Is a Large Language Model (LLM)",
+  "moTa": "An LLM is a large language model trained on a huge amount of text to predict and generate text. Understanding LLMs is the foundation for using and building AI applications effectively."
+ },
+ "Pre-trained Models › Cách LLM hoạt động (How LLMs Work)": {
+  "ten": "How LLMs Work",
+  "moTa": "An LLM turns text into tokens, passes them through a Transformer architecture to learn the relationships between tokens, then predicts the next token. Knowing this mechanism helps you debug and write better prompts."
+ },
+ "Pre-trained Models › Type of Models": {
+  "ten": "Type of Models",
+  "moTa": "Understand the differences between base, instruction-tuned, chat, completion, and embedding models. Each type suits a different task."
+ },
+ "Pre-trained Models › Choosing the Right Model": {
+  "ten": "Choosing the Right Model",
+  "moTa": "Choose a model by quality, cost (per token), latency, context length, and special capabilities. Getting the balance right saves a lot in running costs."
+ },
+ "Pre-trained Models › What is a Context Layer?": {
+  "ten": "What Is a Context Layer?",
+  "moTa": "The context layer is an abstraction layer that manages the information an LLM can access on each inference, including the system prompt, conversation history, retrieved documents, and user data. It bridges real-world data and the model."
+ },
+ "Pre-trained Models › Long-Context Processing": {
+  "ten": "Long-Context Processing",
+  "moTa": "Newer LLMs support context windows of hundreds of thousands of tokens. Techniques such as sparse attention, smart chunking, and hierarchical retrieval let you use long context without exceeding limits or raising cost significantly."
+ },
+ "Pre-trained Models › Thực hành chặng: Pre-trained Models": {
+  "ten": "Stage Practice: Pre-Trained Models",
+  "moTa": "You can do the main work of the \"Pre-Trained Models\" stage on your own."
+ },
+ "Pre-trained Models › Kiểm tra chặng: Pre-trained Models": {
+  "ten": "Stage Check: Pre-Trained Models",
+  "moTa": "You know which parts of \"Pre-Trained Models\" you have mastered and which to revisit."
+ },
+ "Prompt Engineering › Viết Prompt hiệu quả": {
+  "ten": "Writing Effective Prompts",
+  "moTa": "Be clear, give examples (few-shot), and use chain-of-thought for hard problems."
+ },
+ "Prompt Engineering › Context Length & Token Counting": {
+  "ten": "Context Length & Token Counting",
+  "moTa": "Each model's context limit, and how to count tokens to avoid exceeding the limit or wasting money."
+ },
+ "Prompt Engineering › Chain-of-Thought (CoT) Prompting": {
+  "ten": "Chain-of-Thought (CoT) Prompting",
+  "moTa": "CoT asks the LLM to show its reasoning steps before giving the final answer. This technique makes the model noticeably more accurate on multi-step reasoning problems than asking for the answer directly."
+ },
+ "Prompt Engineering › Zero-Shot Prompting": {
+  "ten": "Zero-Shot Prompting",
+  "moTa": "Zero-shot asks the LLM to do a completely new task using only the instruction in the prompt, with no worked examples. It is the baseline for comparing with few-shot and CoT."
+ },
+ "Prompt Engineering › Few-Shot Prompting": {
+  "ten": "Few-Shot Prompting",
+  "moTa": "Few-shot puts 2-5 examples (input -> output) in the prompt so the LLM picks up the format and pattern you want. It works better than zero-shot but costs extra tokens, and it helps most when the task has a complex or domain-specific format."
+ },
+ "Prompt Engineering › Robust Prompt Engineering": {
+  "ten": "Robust Prompt Engineering",
+  "moTa": "A robust prompt is written to withstand varied input: a changed order of instructions, the user's language, edge cases. It includes clearly defining the system role, constraining the output (XML tags, JSON schema), and handling errors when the output is in the wrong format."
+ },
+ "Prompt Engineering › Context Engineering": {
+  "ten": "Context Engineering",
+  "moTa": "Context engineering is the discipline of designing everything that goes into the context window: choosing relevant chunks, ordering them, filtering noise, and balancing the token budget. It differs from prompt engineering by focusing on the input data rather than how the instructions are phrased."
+ },
+ "Prompt Engineering › System Prompting": {
+  "ten": "System Prompting",
+  "moTa": "An effective system prompt does more than assign a role. It also defines the output format, boundary constraints, and a step-by-step reasoning pattern (chain-of-thought). Avoid prompt injection by clearly separating instructions from user content."
+ },
+ "Prompt Engineering › Input Format": {
+  "ten": "Input Format",
+  "moTa": "How you format input (JSON, a markdown table, a code block, plain text) strongly affects output quality. Structured input helps the model tell data from metadata, and a YAML or JSON schema guides the model to parse correctly. Input format engineering is a step that is often skipped."
+ },
+ "Prompt Engineering › Context": {
+  "ten": "Context",
+  "moTa": "The context window is the LLM's temporary memory within one request. Knowing the token limit, how attention works (recency bias), and strategies for context overflow (sliding window, summarize-and-chain) helps you design better prompts for long documents."
+ },
+ "Prompt Engineering › Role & Behavior trong Prompt": {
+  "ten": "Role & Behavior in Prompt",
+  "moTa": "Assigning a role (system role) and describing behavior shapes the model's response style, tone, and how it handles situations."
+ },
+ "Prompt Engineering › Constraints trong Prompt": {
+  "ten": "Constraints in Prompt",
+  "moTa": "Setting clear constraints on the output, such as length limits, format, and a refusal list, makes the model follow your requirements without needing a long prompt."
+ },
+ "Prompt Engineering › Structured Output (JSON Mode)": {
+  "ten": "Structured Output (JSON Mode)",
+  "moTa": "Ask the model to return output in a specific JSON format. This lets you integrate reliably with downstream systems and reduces parsing cost."
+ },
+ "Prompt Engineering › Sampling Parameters": {
+  "ten": "Sampling Parameters",
+  "moTa": "Sampling parameters such as `temperature`, `top_p`, `top_k`, and `max_tokens` decide how the model picks the next token from a probability distribution. Mastering them lets you control creativity, length, and quality of the LLM's output."
+ },
+ "Prompt Engineering › Temperature": {
+  "ten": "Temperature",
+  "moTa": "Temperature controls the randomness in the LLM's probability distribution. Low values (0-0.3) give consistent output; high values (0.7-1.0) give more creative and varied results. Choosing the right temperature is a core skill for an AI Engineer."
+ },
+ "Prompt Engineering › Context Isolation": {
+  "ten": "Context Isolation",
+  "moTa": "Context isolation makes sure the context of one conversation or user does not leak into another. This prevents cross-contamination of data and matters especially in multi-tenant applications."
+ },
+ "Prompt Engineering › Context vs Prompt Engineering": {
+  "ten": "Context vs Prompt Engineering",
+  "moTa": "Prompt engineering focuses on writing good instructions; context engineering extends to all the information the LLM sees. With modern models, context is often more important than the prompt, because the model reads everything and not just the instruction."
+ },
+ "Prompt Engineering › Context Sources": {
+  "ten": "Context Sources",
+  "moTa": "An LLM gets context from many sources besides user input: the system prompt, few-shot examples, retrieved documents (RAG), conversation history, the user profile, and a domain knowledge base. Understanding and combining these sources well is the core of context engineering."
+ },
+ "Prompt Engineering › Context Window (Cửa sổ ngữ cảnh)": {
+  "ten": "Context Window",
+  "moTa": "The context window is the limit on how many tokens an LLM can process in one call. Knowing how tokens are counted, how to manage conversation history, and truncation strategies is a core skill for avoiding wasted cost and lost data."
+ },
+ "Prompt Engineering › Context Failure Modes": {
+  "ten": "Context Failure Modes",
+  "moTa": "An LLM fails when the context is cut off (lost in the middle), noisy (noisy retrieval), or conflicting (conflicting instructions). Recognizing failure patterns such as hallucination, instruction drift, and topic confusion helps you design a more robust system."
+ },
+ "Prompt Engineering › Adding end-user IDs in prompts": {
+  "ten": "Adding End-User IDs in Prompts",
+  "moTa": "Adding an end-user ID to every API call serves three purposes: (1) tracking per-user usage for billing, (2) analyzing behavior to improve UX, (3) catching abuse and spam early. Many providers, such as OpenAI and Anthropic, support it directly in the request body."
+ },
+ "Prompt Engineering › Context vs Prompt Eng.": {
+  "ten": "Context vs Prompt Eng.",
+  "moTa": "Prompt engineering focuses on how to write good instructions (role, format, examples). Context engineering focuses on selecting and organizing the information that goes into the context window, which means deciding on retrieval, ranking, and compaction strategy. In many cases context has a bigger effect than the prompt."
+ },
+ "Prompt Engineering › Thực hành chặng: Prompt Engineering": {
+  "ten": "Stage Practice: Prompt Engineering",
+  "moTa": "You can do the main work of the \"Prompt Engineering\" stage on your own."
+ },
+ "Prompt Engineering › Kiểm tra chặng: Prompt Engineering": {
+  "ten": "Stage Check: Prompt Engineering",
+  "moTa": "You know which parts of \"Prompt Engineering\" you have mastered and which to revisit."
+ },
+ "LLM API Providers › Anthropic Claude / OpenAI / Gemini": {
+  "ten": "Anthropic Claude / OpenAI / Gemini",
+  "moTa": "The three leading LLM providers. Their APIs are similar (chat completion) but differ in price and capability."
+ },
+ "LLM API Providers › Chat Completions API & Streaming": {
+  "ten": "Chat Completions API & Streaming",
+  "moTa": "Call a model and receive the response in parts (a stream) instead of waiting for the whole thing."
+ },
+ "LLM API Providers › Cohere / Mistral AI": {
+  "ten": "Cohere / Mistral AI",
+  "moTa": "Alternative providers: Mistral is a strong open-source option, and Cohere is optimized for enterprise and RAG."
+ },
+ "LLM API Providers › AWS Bedrock / Azure AI / Sagemaker": {
+  "ten": "AWS Bedrock / Azure AI / Sagemaker",
+  "moTa": "Access many LLMs through a single cloud provider. Suits companies that need compliance or a private VPC."
+ },
+ "LLM API Providers › Top-K và Top-P Sampling": {
+  "ten": "Top-K and Top-P Sampling",
+  "moTa": "Top-K limits the model to choosing among the K tokens with the highest probability. Top-P (nucleus sampling) picks tokens until their total probability exceeds the threshold P. Both are used to tune diversity vs. consistency of the output."
+ },
+ "LLM API Providers › End-User ID Tracking in API Calls": {
+  "ten": "End-User ID Tracking in API Calls",
+  "moTa": "Most LLM API providers support an end-user ID field in each request (OpenAI: user, Anthropic: metadata.user_id). It is used to track usage per end user, detect abuse, and meet security audit requirements."
+ },
+ "LLM API Providers › Constraining Outputs and Inputs": {
+  "ten": "Constraining Outputs and Inputs",
+  "moTa": "Structured output (OpenAI response_format=json_schema, Anthropic output_schema) constrains the LLM's output to a specific JSON schema. Input validation limits length and removes dangerous special characters before the prompt is sent. Together these techniques make an AI system more reliable."
+ },
+ "LLM API Providers › OpenAI Response API": {
+  "ten": "OpenAI Response API",
+  "moTa": "The Responses API is OpenAI's newest API. It simplifies calling an LLM for single tasks rather than multi-turn conversations. It supports native function calling, streaming, and structured output in one endpoint, which is less complex than the traditional Chat Completions API."
+ },
+ "LLM API Providers › Google Gemini API": {
+  "ten": "Google Gemini API",
+  "moTa": "The Gemini API gives access to the Gemini models (1.5 Flash, 1.5 Pro, 2.0) with context windows up to 2M tokens and native multimodal input (text, image, video, audio, PDF). You integrate it through the Google AI SDK in many languages, with function calling and streaming support."
+ },
+ "LLM API Providers › Using SDKs Directly": {
+  "ten": "Using SDKs Directly",
+  "moTa": "Use the official SDKs (OpenAI Python/JS, Anthropic Python) instead of writing HTTP requests by hand. SDKs provide type safety, retry logic, a streaming wrapper, and automatic auth headers, which makes code cleaner and reduces errors when integrating into production."
+ },
+ "LLM API Providers › DeepSeek": {
+  "ten": "DeepSeek",
+  "moTa": "DeepSeek offers the V3 and R1 models at a much lower cost than GPT-4o and Claude. Look at the DeepSeek Chat API, the reasoning model (R1) for complex reasoning problems, and how to deploy through the API or self-hosted."
+ },
+ "LLM API Providers › Prompt Caching": {
+  "ten": "Prompt Caching",
+  "moTa": "Cache the fixed prefix of the prompt (system prompt, context). Later API calls are billed only for the part of the prompt that changes, which cuts cost and latency noticeably."
+ },
+ "LLM API Providers › Streaming Responses": {
+  "ten": "Streaming Responses",
+  "moTa": "Receive tokens as soon as the model generates them instead of waiting for the whole response. This greatly improves the user experience in chat applications."
+ },
+ "LLM API Providers › Repetition Penalties": {
+  "ten": "Repetition Penalties",
+  "moTa": "Adjust repetition_penalty or frequency_penalty to reduce the model repeating the same phrase. This matters especially when generating long text."
+ },
+ "LLM API Providers › Claude Messages API": {
+  "ten": "Claude Messages API",
+  "moTa": "The Messages API is Anthropic's newer API. It structures a conversation as a messages array, with strong system prompt support, multi-turn, and streaming."
+ },
+ "LLM API Providers › OpenAI-compatible APIs": {
+  "ten": "OpenAI-Compatible APIs",
+  "moTa": "Many providers (vLLM, TGI, Groq, Fireworks AI) follow the OpenAI API spec, so you can switch providers by changing the base URL without changing application code."
+ },
+ "LLM API Providers › NanoNinja API": {
+  "ten": "NanoNinja API",
+  "moTa": "NanoNinja is an LLM API provider focused on the Vietnamese market, with an OpenAI-like compatible interface. Look into it to widen your provider choices, especially when you need to optimize cost or comply with domestic data regulations."
+ },
+ "LLM API Providers › OpenAI (GPT, o-series)": {
+  "ten": "OpenAI (GPT, O-Series)",
+  "moTa": "Choose OpenAI when you need a strong model, a full ecosystem, and good enterprise support. GPT-4o is a multimodal model; the o-series (o1, o3) focuses on reasoning for complex problems such as math, programming, and science."
+ },
+ "LLM API Providers › NanoBanana API": {
+  "ten": "NanoBanana API",
+  "moTa": "Choose NanoBanana when you need an LLM API that costs less than OpenAI or Anthropic, or models that the big providers don't offer. It suits prototypes, personal projects, or use cases that don't need a frontier-class model."
+ },
+ "LLM API Providers › Thực hành chặng: LLM API Providers": {
+  "ten": "Stage Practice: LLM API Providers",
+  "moTa": "You can do the main work of the \"LLM API Providers\" stage on your own."
+ },
+ "LLM API Providers › Kiểm tra chặng: LLM API Providers": {
+  "ten": "Stage Check: LLM API Providers",
+  "moTa": "You know which parts of \"LLM API Providers\" you have mastered and which to revisit."
+ },
+ "AI Safety & Ethics › Prompt Injection Attacks": {
+  "ten": "Prompt Injection Attacks",
+  "moTa": "Users try to trick the LLM into ignoring the system prompt. This is a security risk specific to AI apps."
+ },
+ "AI Safety & Ethics › Bias, Fairness & Content Moderation": {
+  "ten": "Bias, Fairness & Content Moderation",
+  "moTa": "A model can be biased by its training data; use a Moderation API to filter harmful content."
+ },
+ "AI Safety & Ethics › Adversarial Testing & Red-teaming": {
+  "ten": "Adversarial Testing & Red-Teaming",
+  "moTa": "Deliberately try to break your AI system before you ship it, to find safety holes."
+ },
+ "AI Safety & Ethics › Responsible AI": {
+  "ten": "Responsible AI",
+  "moTa": "Responsible AI is a set of principles and practices that make sure AI systems are developed to be safe, fair, transparent, and accountable, from design through deployment."
+ },
+ "AI Safety & Ethics › AI Safety and Ethics Overview": {
+  "ten": "AI Safety and Ethics Overview",
+  "moTa": "AI safety and ethics cover the principles, methods, and techniques for building responsible AI systems. This topic underlies every AI application, from designing safe prompts to testing the model before deployment."
+ },
+ "AI Safety & Ethics › Bias and Fairness": {
+  "ten": "Bias and Fairness",
+  "moTa": "An LLM can show bias from its training data (gender, race, culture). This step covers how to recognize bias in responses, measure fairness with evaluation benchmarks, and use prompt techniques that reduce bias (debiasing prompts)."
+ },
+ "AI Safety & Ethics › Conducting Adversarial Testing": {
+  "ten": "Conducting Adversarial Testing",
+  "moTa": "Red-teaming is the process of deliberately trying to make the model produce harmful or misleading output. It includes building a test suite of adversarial prompts, evaluating correct and incorrect refusal rates, and classifying failures by severity."
+ },
+ "AI Safety & Ethics › Security and Privacy Concerns": {
+  "ten": "Security and Privacy Concerns",
+  "moTa": "Using an LLM through an API risks leaking sensitive data (PII, credentials, business logic) into the provider's logs. This step covers mitigation strategies: processing data before sending it, providers' data retention policies, and PII detection in output."
+ },
+ "AI Safety & Ethics › Content Moderation APIs": {
+  "ten": "Content Moderation APIs",
+  "moTa": "Content moderation APIs (OpenAI Moderation API, AWS Rekognition, Perspective API) check user input and model output automatically. Adding a moderation layer to the pipeline is an effective way to make sure output is safe before it goes back to the user."
+ },
+ "AI Safety & Ethics › Context Security (Bảo mật ngữ cảnh)": {
+  "ten": "Context Security",
+  "moTa": "Sensitive data put into the context can leak through conversation history, system logs, or LLM output. Context security includes classifying data, controlling access, and masking information before it goes into the prompt."
+ },
+ "AI Safety & Ethics › Context Evaluation (Đánh giá ngữ cảnh)": {
+  "ten": "Context Evaluation",
+  "moTa": "Check whether the context is correct, sufficient, and free of noise. Methods such as RAGAS and TruLens measure faithfulness and answer relevance to detect low-quality context that leads to wrong responses."
+ },
+ "AI Safety & Ethics › Thực hành chặng: AI Safety & Ethics": {
+  "ten": "Stage Practice: AI Safety & Ethics",
+  "moTa": "You can do the main work of the \"AI Safety & Ethics\" stage on your own."
+ },
+ "AI Safety & Ethics › Kiểm tra chặng: AI Safety & Ethics": {
+  "ten": "Stage Check: AI Safety & Ethics",
+  "moTa": "You know which parts of \"AI Safety & Ethics\" you have mastered and which to revisit."
+ },
+ "Open Source AI & Hugging Face › Hugging Face Hub & Models": {
+  "ten": "Hugging Face Hub & Models",
+  "moTa": "The largest open-source model hub. Find models by task (text, vision, audio)."
+ },
+ "Open Source AI & Hugging Face › Ollama (chạy LLM local)": {
+  "ten": "Ollama (Running LLMs Locally)",
+  "moTa": "Run open-source models (Llama, Mistral) right on your machine, with no need to call a cloud API."
+ },
+ "Open Source AI & Hugging Face › Transformers.js": {
+  "ten": "Transformers.js",
+  "moTa": "Run Hugging Face models in the browser or Node with JavaScript."
+ },
+ "Open Source AI & Hugging Face › Meta Llama": {
+  "ten": "Meta Llama",
+  "moTa": "Llama is Meta's open-source model family, from 8B to 405B parameters, and you can run it fully local or self-hosted. Llama gave the open-source AI movement a strong push."
+ },
+ "Open Source AI & Hugging Face › LM Studio": {
+  "ten": "LM Studio",
+  "moTa": "LM Studio is a desktop app for downloading, running, and chatting with open-source LLMs (Llama, Mistral, Qwen) directly on your own computer. It offers both a GUI and a local OpenAI-compatible API server, which is handy for experimenting and developing offline."
+ },
+ "Open Source AI & Hugging Face › Closed vs Open Source Models": {
+  "ten": "Closed vs Open Source Models",
+  "moTa": "Closed models (GPT-4, Claude, Gemini) have high quality and easy-to-use APIs, but cost money and tie you to the provider. Open-weight models (Llama, Mistral, Qwen) are free, run locally, and are customizable, but need hardware resources and operational effort."
+ },
+ "Open Source AI & Hugging Face › Hugging Face Hub": {
+  "ten": "Hugging Face Hub",
+  "moTa": "Hugging Face Hub hosts more than 800,000 AI models and 300,000 datasets, with an API, git versioning, and built-in Streamlit and Gradio Spaces. Knowing how to search, filter, read model cards, and download through the API is a core skill for an AI Engineer."
+ },
+ "Open Source AI & Hugging Face › Hugging Face Inference API & Serverless Endpoints": {
+  "ten": "Hugging Face Inference API & Serverless Endpoints",
+  "moTa": "The Hugging Face Inference API lets you call thousands of models through a REST API with just an API key, with no setup or GPU. Serverless Endpoints scale automatically and suit prototyping and production with low to medium load. Cost is billed by token count."
+ },
+ "Open Source AI & Hugging Face › Models on Hugging Face": {
+  "ten": "Models on Hugging Face",
+  "moTa": "Hugging Face Hub hosts tens of thousands of models. Know how to search by task, read benchmarks, check licenses, and deploy with the Inference API or local inference."
+ },
+ "Open Source AI & Hugging Face › Hugging Face Models": {
+  "ten": "Hugging Face Models",
+  "moTa": "HF hosts tens of thousands of models across many tasks: NLP, vision, audio, multimodal. Knowing how to filter by benchmark, size, and license, and to pick a suitable model, is a core skill for an AI Engineer."
+ },
+ "Open Source AI & Hugging Face › Self-Hosted Models": {
+  "ten": "Self-Hosted Models",
+  "moTa": "Host models such as Llama, Mistral, and Qwen on your own infrastructure to control your data, cut cost at large scale, and not depend on an API provider."
+ },
+ "Open Source AI & Hugging Face › Gemma (Google)": {
+  "ten": "Gemma (Google)",
+  "moTa": "Google's Gemma model family comes in 2B and 7B parameters, tuned for reasoning and safety, and runs well on devices with limited resources."
+ },
+ "Open Source AI & Hugging Face › Qwen (Alibaba)": {
+  "ten": "Qwen (Alibaba)",
+  "moTa": "Qwen supports many languages well, has long context lengths (128K-1M tokens) and strong tool use integration, and suits multinational enterprise applications."
+ },
+ "Open Source AI & Hugging Face › OpenRouter": {
+  "ten": "OpenRouter",
+  "moTa": "OpenRouter is an intermediary platform that lets you call dozens of LLMs through a single API, and compare cost and quality across providers."
+ },
+ "Open Source AI & Hugging Face › Hugging Face Tasks": {
+  "ten": "Hugging Face Tasks",
+  "moTa": "Transformers provides ready-made pipelines for text classification, NER, summarization, translation, and QA, cutting the time to deploy down to a few lines of code."
+ },
+ "Open Source AI & Hugging Face › Hugging Face Inference SDK": {
+  "ten": "Hugging Face Inference SDK",
+  "moTa": "The Hugging Face Inference SDK (huggingface_hub) lets you call models on the Hugging Face Hub directly without hosting them yourself. It fits when you need to try many models quickly, or when the workload is too small to justify self-hosting."
+ },
+ "Open Source AI & Hugging Face › Thực hành chặng: Open Source AI & Hugging Face": {
+  "ten": "Stage Practice: Open Source AI",
+  "moTa": "You can do the main work of the \"Open Source AI\" stage on your own."
+ },
+ "Open Source AI & Hugging Face › Kiểm tra chặng: Open Source AI & Hugging Face": {
+  "ten": "Stage Check: Open Source AI",
+  "moTa": "You know which parts of \"Open Source AI\" you have mastered and which to revisit."
+ },
+ "Embeddings › Embeddings là gì": {
+  "ten": "What Are Embeddings",
+  "moTa": "Turn text or images into numeric vectors, and measure \"closeness in meaning\" by the distance between vectors."
+ },
+ "Embeddings › Semantic Search & Use Cases": {
+  "ten": "Semantic Search & Use Cases",
+  "moTa": "Search by meaning (not just keyword matching), recommendation, and anomaly detection."
+ },
+ "Embeddings › Semantic Search": {
+  "ten": "Semantic Search",
+  "moTa": "Semantic search uses embeddings to find results based on the meaning of the query instead of keyword matching. It compares the query vector with document vectors in a vector database using cosine similarity or dot product to find the best matches. Uses: content search, Q&A, recommendation."
+ },
+ "Embeddings › Semantic Search với Embeddings": {
+  "ten": "Semantic Search with Embeddings",
+  "moTa": "Use vector embeddings to find content that is related in meaning. This is the core of chatbots, document search, and retrieval in RAG."
+ },
+ "Embeddings › Embedding Providers (OpenAI / Cohere / Gemini / Jina)": {
+  "ten": "Embedding Providers (OpenAI / Cohere / Gemini / Jina)",
+  "moTa": "OpenAI text-embedding-3, Cohere Embed v3, Google Gemini Embedding, and Jina AI offer multilingual embedding models, each with its own strengths in cost, context length, and performance."
+ },
+ "Embeddings › Sentence Transformers": {
+  "ten": "Sentence Transformers",
+  "moTa": "Sentence-BERT (SBERT) produces semantically meaningful embeddings for sentences and paragraphs, supports more than 100 languages, and is free and runs locally."
+ },
+ "Embeddings › Embedding Models": {
+  "ten": "Embedding Models",
+  "moTa": "The quality of the embedding model decides the performance of RAG and semantic search. Popular choices include text-embedding-3, nomic-embed-text, BGE, and Voyage AI."
+ },
+ "Embeddings › Open AI Embeddings API": {
+  "ten": "Open AI Embeddings API",
+  "moTa": "OpenAI offers embedding models (text-embedding-3-small, text-embedding-3-large) that turn text into vectors. Use them when you need high quality, a stable API, and consistent integration with the LLM API from the same provider. Input limit is 8K tokens; output vectors have 1536-3072 dimensions."
+ },
+ "Embeddings › Purpose and Functionality": {
+  "ten": "Purpose and Functionality",
+  "moTa": "Embedding is a way to turn text into numeric vectors so a computer can capture its meaning. With embeddings you can compare how similar two pieces of text are by vector distance (cosine similarity), which is the basis for semantic search and RAG."
+ },
+ "Embeddings › Thực hành chặng: Embeddings": {
+  "ten": "Stage Practice: Embeddings",
+  "moTa": "You can do the main work of the \"Embeddings\" stage on your own."
+ },
+ "Embeddings › Kiểm tra chặng: Embeddings": {
+  "ten": "Stage Check: Embeddings",
+  "moTa": "You know which parts of \"Embeddings\" you have mastered and which to revisit."
+ },
+ "RAG & Vector Databases › RAG (Retrieval-Augmented Generation)": {
+  "ten": "RAG (Retrieval-Augmented Generation)",
+  "moTa": "Retrieve relevant documents and put them into the prompt. The LLM answers from your own data, which reduces hallucination."
+ },
+ "RAG & Vector Databases › Vector Databases (Pinecone/Chroma/Weaviate)": {
+  "ten": "Vector Databases (Pinecone/Chroma/Weaviate)",
+  "moTa": "Store and search vectors efficiently at scale. The core infrastructure of RAG."
+ },
+ "RAG & Vector Databases › Chunking Strategy": {
+  "ten": "Chunking Strategy",
+  "moTa": "Split long documents into sensible pieces before embedding. It strongly affects RAG quality."
+ },
+ "RAG & Vector Databases › RAG vs Fine-tuning": {
+  "ten": "RAG vs Fine-Tuning",
+  "moTa": "RAG adds new knowledge without retraining. Fine-tuning teaches the model a specific style or behavior."
+ },
+ "RAG & Vector Databases › Vector Databases trong AI": {
+  "ten": "Vector Databases in AI",
+  "moTa": "A vector database stores the embedding vectors of your data and supports similarity search, so an LLM can retrieve relevant information from your own knowledge base. It is a core component of the RAG architecture."
+ },
+ "RAG & Vector Databases › Vector Databases là gì": {
+  "ten": "What Is a Vector Database",
+  "moTa": "Vector databases store vector embeddings and support approximate nearest neighbor (ANN) search, so you can find similar content in milliseconds instead of scanning all the data."
+ },
+ "RAG & Vector Databases › Chroma": {
+  "ten": "Chroma",
+  "moTa": "Chroma is an embedded vector database written in Python. It suits prototypes and small applications, and integrates tightly with LangChain and LlamaIndex."
+ },
+ "RAG & Vector Databases › Pinecone": {
+  "ten": "Pinecone",
+  "moTa": "Pinecone provides serverless infrastructure for vector search, scales automatically, and supports hybrid search (combining sparse and dense retrieval). It suits production."
+ },
+ "RAG & Vector Databases › Weaviate": {
+  "ten": "Weaviate",
+  "moTa": "Weaviate is an open-source vector database that supports hybrid search and ANN indexing, with built-in integration for embedding models. It can run locally or as a service."
+ },
+ "RAG & Vector Databases › FAISS": {
+  "ten": "FAISS",
+  "moTa": "FAISS (Facebook AI Similarity Search) handles billions of vectors with the IVF, HNSW, and PQ algorithms. It suits cases where you need control over the infrastructure and run on-premises."
+ },
+ "RAG & Vector Databases › LanceDB": {
+  "ten": "LanceDB",
+  "moTa": "LanceDB is an embedded vector database that uses the Lance format. It supports CRUD operations, versioning, and schemas, and is optimized for processing tabular data together with vector search."
+ },
+ "RAG & Vector Databases › Qdrant": {
+  "ten": "Qdrant",
+  "moTa": "Qdrant stands out for hybrid filtering (combining vector search with metadata filters), high performance thanks to being written in Rust, and REST and gRPC APIs."
+ },
+ "RAG & Vector Databases › Supabase & MongoDB Atlas Vector Search": {
+  "ten": "Supabase & MongoDB Atlas Vector Search",
+  "moTa": "Supabase uses pgvector to extend Postgres for serverless vector search; MongoDB Atlas provides Atlas Vector Search alongside Atlas Search. Both suit teams that already use these databases."
+ },
+ "RAG & Vector Databases › Indexing Embeddings": {
+  "ten": "Indexing Embeddings",
+  "moTa": "ANN indexing algorithms such as HNSW, IVF, and product quantization reduce search complexity from O(n) to O(log n) or O(1), trading some accuracy for speed."
+ },
+ "RAG & Vector Databases › Performing Similarity Search": {
+  "ten": "Performing Similarity Search",
+  "moTa": "Measure similarity between vectors with cosine similarity, dot product, or Euclidean distance. Knowing which metric to use when directly affects retrieval quality."
+ },
+ "RAG & Vector Databases › RAG Usecases": {
+  "ten": "RAG Usecases",
+  "moTa": "RAG is used in internal knowledge bases, Q&A over legal and medical documents, automated customer support, and research assistants, combining LLMs with private data."
+ },
+ "RAG & Vector Databases › Chunking": {
+  "ten": "Chunking",
+  "moTa": "Your chunking strategy decides retrieval quality. Common methods include fixed-size, semantic, and recursive character splitting; you need to balance chunk size, overlap, and metadata preservation."
+ },
+ "RAG & Vector Databases › Retrieval Process (Quá trình truy xuất)": {
+  "ten": "Retrieval Process",
+  "moTa": "See how a vector database does similarity search: it computes the cosine or inner-product distance between the query vector and the document vectors, then returns the top-k results. Understanding ANN (approximate nearest neighbor) explains why search is fast even on a large dataset."
+ },
+ "RAG & Vector Databases › Generation (Tạo phản hồi từ ngữ cảnh)": {
+  "ten": "Generation (Answering from Context)",
+  "moTa": "After retrieval, the generation step puts the filtered context into the system prompt or user prompt so the LLM answers from the real documents instead of hallucinating. This technique is what separates true RAG from just calling an LLM."
+ },
+ "RAG & Vector Databases › Haystack": {
+  "ten": "Haystack",
+  "moTa": "Haystack is a RAG framework that is strong at retrieval, with specialized components: Retriever (DensePassage, Embedding), Reader (FARM), and Generator. It suits open-domain QA and high-accuracy document search in particular."
+ },
+ "RAG & Vector Databases › RAGFlow": {
+  "ten": "RAGFlow",
+  "moTa": "RAGFlow is an open-source RAG engine focused on accurate document parsing with LLMs. Compared with LangChain and LlamaIndex, RAGFlow is strong at processing unstructured documents with visual layout awareness, which suits invoices, contracts, and legal documents."
+ },
+ "RAG & Vector Databases › RAG & Dynamic Filters": {
+  "ten": "RAG & Dynamic Filters",
+  "moTa": "Dynamic filtering lets you apply filter conditions on metadata (date, category, user) during retrieval, narrowing the results before they go into the context. This noticeably improves RAG accuracy when the data is varied."
+ },
+ "RAG & Vector Databases › Context Compaction": {
+  "ten": "Context Compaction",
+  "moTa": "When the context window is limited, context compaction uses information compression techniques (summarizing, removing duplicates, selecting chunks) to keep the most important parts. It lets an LLM handle long documents without exceeding the token limit."
+ },
+ "RAG & Vector Databases › Vector DBs": {
+  "ten": "Vector DBs",
+  "moTa": "Vector databases (Chroma, Pinecone, Weaviate, FAISS, Qdrant, and others) are databases built to store and search vector embeddings. They are an essential foundation for RAG and semantic search, letting you search by meaning instead of keywords."
+ },
+ "RAG & Vector Databases › RAGs": {
+  "ten": "RAGs",
+  "moTa": "RAG (retrieval-augmented generation) is a pattern that combines retrieval and text generation in one pipeline. RAG lets an LLM answer accurately from internal documents, reduces hallucination, and updates knowledge without fine-tuning."
+ },
+ "RAG & Vector Databases › What are RAGs?": {
+  "ten": "What Are RAGs?",
+  "moTa": "RAG is an architecture that combines retrieval (fetching relevant documents from a vector DB) with generation (the LLM producing a response). When a user asks a question, the system finds relevant documents, puts them into the context with the question, and the LLM generates an answer that cites its sources. Use it when the LLM must answer accurately from internal data."
+ },
+ "RAG & Vector Databases › Thực hành chặng: RAG & Vector Databases": {
+  "ten": "Stage Practice: RAG & Vector Databases",
+  "moTa": "You can do the main work of the \"RAG & Vector Databases\" stage on your own."
+ },
+ "RAG & Vector Databases › Kiểm tra chặng: RAG & Vector Databases": {
+  "ten": "Stage Check: RAG & Vector Databases",
+  "moTa": "You know which parts of \"RAG & Vector Databases\" you have mastered and which to revisit."
+ },
+ "AI Agents › Function Calling / Tool Use": {
+  "ten": "Function Calling / Tool Use",
+  "moTa": "The LLM calls real functions or APIs to fetch data or take actions. The foundation of every agent."
+ },
+ "AI Agents › LangChain / LlamaIndex": {
+  "ten": "LangChain / LlamaIndex",
+  "moTa": "Popular frameworks for building complex RAG and agent pipelines instead of writing them from scratch."
+ },
+ "AI Agents › ReAct Prompting": {
+  "ten": "ReAct Prompting",
+  "moTa": "Reasoning plus acting: a pattern where the agent reasons step by step, then acts, and repeats until done."
+ },
+ "AI Agents › AI Agents": {
+  "ten": "AI Agents",
+  "moTa": "An AI agent is a system that uses an LLM to decide actions on its own, keep state (memory), plan, and call tools instead of only generating plain text. It is a big step from a passive chatbot to a proactive system."
+ },
+ "AI Agents › Hệ thống khuyến nghị (Recommendation Systems)": {
+  "ten": "Recommendation Systems",
+  "moTa": "See how AI personalizes the user experience with collaborative filtering and content-based filtering, the foundation of products like Netflix, Shopee, and TikTok."
+ },
+ "AI Agents › Phát hiện bất thường (Anomaly Detection)": {
+  "ten": "Anomaly Detection",
+  "moTa": "Use techniques such as Isolation Forest, autoencoders, and One-Class SVM to detect fraud, system incidents, or unusual behavior in data."
+ },
+ "AI Agents › Phân loại dữ liệu (Data Classification)": {
+  "ten": "Data Classification",
+  "moTa": "Build a pipeline that classifies text into defined labels (spam, sentiment, category) by fine-tuning a BERT-family model or using logistic regression on embeddings."
+ },
+ "AI Agents › Agents Use Cases (Ứng dụng thực tế của Agent)": {
+  "ten": "Agent Use Cases",
+  "moTa": "Go through common use cases: automating web research, code generation and debugging, data analysis pipelines, customer support escalation, and multi-step workflows. More importantly, learn to tell when an agent is over-engineering and a simple API call is enough."
+ },
+ "AI Agents › Manual Implementation": {
+  "ten": "Manual Implementation",
+  "moTa": "Implement the basic agent loop yourself: define tools, call the LLM with the tool descriptions, parse the function call, execute it, feed the result back to the LLM, and repeat until there is a final answer. Doing it by hand shows you what an agent really is and gives you confidence to debug when you use a framework."
+ },
+ "AI Agents › OpenAI AgentKit & Agent SDK": {
+  "ten": "OpenAI AgentKit & Agent SDK",
+  "moTa": "Look at the OpenAI Agents SDK, OpenAI's official framework for building agents, with built-in support for streaming, tool execution, and multi-agent orchestration. Compare it with AgentKit to choose the right tool for your project."
+ },
+ "AI Agents › Model Context Protocol (MCP)": {
+  "ten": "Model Context Protocol (MCP)",
+  "moTa": "MCP is an open-source protocol that lets AI applications connect to data sources and tools in a standard way. Instead of a custom integration for each source, MCP provides a common contract between client and server, like USB for AI."
+ },
+ "AI Agents › MCP Host": {
+  "ten": "MCP Host",
+  "moTa": "The MCP host is the AI application that holds the conversation with the user and manages the lifecycle of the MCP session. The host acts as the central coordinator: it sends requests, receives responses, and decides when to call a tool or access a resource."
+ },
+ "AI Agents › MCP Server": {
+  "ten": "MCP Server",
+  "moTa": "An MCP server is a separate process that exposes tools and resources through the MCP protocol. One server can wrap many tools (database, file system, API) into a unified interface. The server knows nothing about the client beyond the protocol."
+ },
+ "AI Agents › MCP Client": {
+  "ten": "MCP Client",
+  "moTa": "The MCP client runs inside the host and manages connections to one or more servers. The client handles the protocol level: starting the session, serializing and deserializing JSON-RPC messages, and keeping connection state. One host can have several clients."
+ },
+ "AI Agents › Data Layer": {
+  "ten": "Data Layer",
+  "moTa": "MCP defines a JSON Schema for messages: tool calls, resource URIs, sampling requests. The data layer includes primitive types and object shapes (Tool, Resource, TextContent, ImageContent) that the SDK handles automatically. Understanding the schema helps you debug and write custom integrations."
+ },
+ "AI Agents › Transport Layer": {
+  "ten": "Transport Layer",
+  "moTa": "MCP supports two transports: stdio for local (the server runs as a subprocess) and HTTP/SSE for remote (Server-Sent Events). The transport layer decides latency, reliability, and the security model. Remote MCP needs TLS and authentication."
+ },
+ "AI Agents › Building an MCP Server": {
+  "ten": "Building an MCP Server",
+  "moTa": "Implement an MCP server with the TypeScript or Python SDK: define tools with a JSON schema, write handlers for tool calls, and start the server. You need to handle state management, error handling, and graceful shutdown properly."
+ },
+ "AI Agents › Building an MCP Client": {
+  "ten": "Building an MCP Client",
+  "moTa": "Implement an MCP client to discover available tools, call a tool with the right parameters, and parse the response. You need to handle the connection lifecycle (connect, disconnect, reconnect), tool schema validation, and error propagation from the server."
+ },
+ "AI Agents › Connect to Local Server": {
+  "ten": "Connect to Local Server",
+  "moTa": "A local connection uses the stdio transport and is typically used when the server runs on the same machine (Ollama, LM Studio, or a custom server). Configure it through command-line arguments or a config file. It suits development and use cases that need low latency and private data."
+ },
+ "AI Agents › Connect to Remote Server": {
+  "ten": "Connect to Remote Server",
+  "moTa": "A remote connection uses the HTTP/SSE transport over an HTTPS endpoint. You need to handle authentication (API key, OAuth), network reliability, and rate limiting. Remote MCP suits team-based setups, managed services, and cross-service integration."
+ },
+ "AI Agents › Vertex AI Agent Builder": {
+  "ten": "Vertex AI Agent Builder",
+  "moTa": "Vertex AI Agent Builder (formerly Gen App Builder) lets you build RAG agents without code, with a strong search engine and one-click deployment to Google Cloud. It integrates with Gemini and Enterprise Search out of the box and suits enterprises."
+ },
+ "AI Agents › Google ADK": {
+  "ten": "Google ADK",
+  "moTa": "Google Agent Development Kit is an open-source framework for building multi-agent systems in Python. ADK provides orchestration, memory, and tool abstraction to coordinate several agents working together. It supports Gemini and deployment to the cloud."
+ },
+ "AI Agents › Multi-agents": {
+  "ten": "Multi-Agents",
+  "moTa": "Coordinate several AI agents, each responsible for one subtask. Common patterns include supervisor, debate, and collaborative workflow."
+ },
+ "AI Agents › Codex (OpenAI)": {
+  "ten": "Codex (OpenAI)",
+  "moTa": "Codex is a model family fine-tuned from GPT for code generation and logical reasoning. It is the basis of many coding assistants and is good at understanding repo context and explaining code."
+ },
+ "AI Agents › State & Historical Context": {
+  "ten": "State & Historical Context",
+  "moTa": "An AI agent needs to keep state across many reasoning steps and conversations. Managing the history context (session state) properly prevents the agent from \"forgetting\" important information and keeps its actions consistent."
+ },
+ "AI Agents › MCP (Model Context Protocol)": {
+  "ten": "MCP (Model Context Protocol)",
+  "moTa": "MCP is an open protocol that standardizes how an LLM connects to tools, databases, and external services. Knowing MCP lets you build agents that integrate many sources consistently instead of hard-coding each integration."
+ },
+ "AI Agents › Multi-agent Context Sharing": {
+  "ten": "Multi-Agent Context Sharing",
+  "moTa": "A multi-agent system needs a way to share context between specialized agents, to avoid duplication, keep consistency, and resolve conflicts. Architectures such as a shared blackboard, hierarchical sharing, and collaborative sharing each suit different cases."
+ },
+ "AI Agents › Memory Systems": {
+  "ten": "Memory Systems",
+  "moTa": "Memory systems let an AI agent store and retrieve information across sessions. From a simple buffer to vector-based semantic memory, the type of memory you choose decides whether the agent can learn from experience and keep personalization."
+ },
+ "AI Agents › Agents Usecases": {
+  "ten": "Agents Usecases",
+  "moTa": "Agents are used for: automating complex business processes (order processing, onboarding), research assistants (gathering information from many sources), autonomous coding (fixing bugs, writing tests), and smart personal assistants that can use many tools."
+ },
+ "AI Agents › Claude Agent SDK": {
+  "ten": "Claude Agent SDK",
+  "moTa": "The Claude Agent SDK is the official way to build agents with Claude. The SDK supports tool use (function calling), file system access, code execution, and streaming responses. It suits building a Claude-powered agent as a CLI tool or integrating it into an application."
+ },
+ "AI Agents › Thực hành chặng: AI Agents": {
+  "ten": "Stage Practice: AI Agents",
+  "moTa": "You can do the main work of the \"AI Agents\" stage on your own."
+ },
+ "AI Agents › Kiểm tra chặng: AI Agents": {
+  "ten": "Stage Check: AI Agents",
+  "moTa": "You know which parts of \"AI Agents\" you have mastered and which to revisit."
+ },
+ "Multimodal AI › Vision (đọc hiểu ảnh)": {
+  "ten": "Vision (Understanding Images)",
+  "moTa": "Models that read and describe images: OpenAI Vision, Claude vision."
+ },
+ "Multimodal AI › DALL-E / Image Generation": {
+  "ten": "DALL-E / Image Generation",
+  "moTa": "Generate images from a text prompt."
+ },
+ "Multimodal AI › Whisper (Speech-to-Text) & TTS": {
+  "ten": "Whisper (Speech-to-Text) & TTS",
+  "moTa": "Convert speech to text and back. The base for a voice assistant."
+ },
+ "Multimodal AI › Multimodal AI Use Cases (Ứng dụng đa phương thức)": {
+  "ten": "Multimodal AI Use Cases",
+  "moTa": "A roundup of use cases that combine several modalities: an AI dashboard (read a chart and answer questions), visual search, document understanding (an invoice image to structured data), accessibility tools (describing images for visually impaired people), and multimodal RAG. Understand the end-to-end pipeline from multimodal input to meaningful output."
+ },
+ "Multimodal AI › Video Understanding": {
+  "ten": "Video Understanding",
+  "moTa": "Video is the most complex modality, combining frames, motion, audio, and temporal context. Look at how to process video: frame sampling strategy, running a vision API on each frame, and specialized models such as Gemini 1.5 Pro or GPT-4o that accept video input directly."
+ },
+ "Multimodal AI › Audio Processing": {
+  "ten": "Audio Processing",
+  "moTa": "Know the audio tasks: sound classification (sound event detection), music generation, audio transcription with timestamps, and speaker diarization (telling speakers apart). Learn when to use an existing API and when you need a specialized model such as Whisper."
+ },
+ "Multimodal AI › OpenAI Vision API": {
+  "ten": "OpenAI Vision API",
+  "moTa": "Use GPT-4o vision to analyze images: pass a URL or a base64-encoded image, write a prompt that directs the model to the information to extract, and handle high-resolution images with a chunking strategy. Apply it to document parsing, chart analysis, and UI screenshot understanding."
+ },
+ "Multimodal AI › Whisper API": {
+  "ten": "Whisper API",
+  "moTa": "The Whisper API lets you integrate speech recognition into an application with high accuracy, many languages, and low cost. It is needed to build voice-first interfaces such as virtual assistants, automatic subtitles, or call analysis."
+ },
+ "Multimodal AI › LangChain cho Ứng dụng Multimodal": {
+  "ten": "LangChain for Multimodal Apps",
+  "moTa": "LangChain supports processing text, images and audio together in one pipeline. Send multi-part messages (text, image, audio) to a multimodal chat model and use chains to pass output from one model to another, for example analyzing an image and then summarizing it with an LLM."
+ },
+ "Multimodal AI › LlamaIndex cho Ứng dụng Multimodal": {
+  "ten": "LlamaIndex for Multimodal Apps",
+  "moTa": "LlamaIndex lets you index multimodal content (PDFs with images, video, audio) and query it with an LLM. The MultiModal Node Parser separates text and images so retrieval is more accurate."
+ },
+ "Multimodal AI › Multimodal AI Usecases": {
+  "ten": "Multimodal AI Usecases",
+  "moTa": "Multimodal AI processes text, images, audio, and video together. Common uses: analyzing complex documents (invoices with images and text), visual question answering, transcribing and summarizing video, and generating images from descriptions."
+ },
+ "Multimodal AI › Image Understanding": {
+  "ten": "Image Understanding",
+  "moTa": "Image understanding lets an LLM analyze image content: recognize objects, read text in images (OCR), understand charts, and compare several images. Use it when your application must handle documents with images, screenshots, or visual data."
+ },
+ "Multimodal AI › DALL-E API": {
+  "ten": "DALL-E API",
+  "moTa": "The DALL-E API generates or edits images from a text description (prompt). DALL-E 3 gives high quality and follows safety policy. Use it when you need to create images automatically: products, illustrations, or UI mockups from a user's description."
+ },
+ "Multimodal AI › LangChain for Multimodal Apps": {
+  "ten": "LangChain for Multimodal Apps",
+  "moTa": "LangChain supports building multimodal pipelines: process images through multimodal chat models, extract text from PDFs that contain images, and build chains that combine a vision model with a text model. It suits complex workflows that handle text and images together."
+ },
+ "Multimodal AI › LlamaIndex for Multimodal Apps": {
+  "ten": "LlamaIndex for Multimodal Apps",
+  "moTa": "LlamaIndex provides MultiModalVectorStore, which indexes and retrieves text chunks and image embeddings together. Use it when you build RAG over complex documents that contain images and tables and you need to retrieve them in the query response."
+ },
+ "Multimodal AI › Thực hành chặng: Multimodal AI": {
+  "ten": "Stage Practice: Multimodal AI",
+  "moTa": "You can do the main work of the \"Multimodal AI\" stage on your own."
+ },
+ "Multimodal AI › Kiểm tra chặng: Multimodal AI": {
+  "ten": "Stage Check: Multimodal AI",
+  "moTa": "You know which parts of \"Multimodal AI\" you have mastered and which to revisit."
+ },
+ "Development Tools & Triển khai › AI Code Editors (Cursor/Copilot)": {
+  "ten": "AI Code Editors (Cursor/Copilot)",
+  "moTa": "AI tools that AI engineers use every day to help with programming."
+ },
+ "Development Tools & Triển khai › Fine-tuning": {
+  "ten": "Fine-Tuning",
+  "moTa": "Keep training an existing model on your own data, for when prompt engineering plus RAG is not enough."
+ },
+ "Development Tools & Triển khai › Triển khai & MLOps": {
+  "ten": "Deployment & MLOps",
+  "moTa": "Packaging, monitoring cost and latency, and updating model versions."
+ },
+ "Development Tools & Triển khai › Development Tools": {
+  "ten": "Development Tools",
+  "moTa": "Beyond AI code editors, an LLM development toolset includes: tracing (LangSmith, Langfuse, Phoenix), evaluation (RAGAS, Braintrust, Evals), and prompt testing (PromptLayer, Helicone). They help you debug output and measure quality in production."
+ },
+ "Development Tools & Triển khai › Claude Code": {
+  "ten": "Claude Code",
+  "moTa": "Claude Code is Anthropic's CLI tool that creates and edits files, runs tests, makes git commits, and refactors right from the terminal using natural language."
+ },
+ "Development Tools & Triển khai › Windsurf": {
+  "ten": "Windsurf",
+  "moTa": "Windsurf is an AI IDE that competes with Cursor and Copilot. It uses the Cascade AI model to support multi-file editing and broad understanding of the whole repo."
+ },
+ "Development Tools & Triển khai › Replit": {
+  "ten": "Replit",
+  "moTa": "Replit is a cloud IDE platform with built-in AI (Replit Code V1.5) that lets you write, run, and deploy code right in the browser, with automated deployment."
+ },
+ "Development Tools & Triển khai › LLM Observability": {
+  "ten": "LLM Observability",
+  "moTa": "LLM observability is the ability to understand how an LLM behaves in production: what it sees, what it reasons, and why it produces that result. It is the foundation for debugging, optimizing, and ensuring the quality of an AI system."
+ },
+ "Development Tools & Triển khai › LLM Evaluations": {
+  "ten": "LLM Evaluations",
+  "moTa": "LLM evaluation measures whether a model gives answers that are correct, helpful, and safe. Without evals, you can't tell whether a new prompt is better than the old one or whether changing the model breaks production."
+ },
+ "Development Tools & Triển khai › Tracing & Logging": {
+  "ten": "Tracing & Logging",
+  "moTa": "Tracing records the whole journey of a request: the input prompt, retrieval results, the time of each step, and the final response. Logging records events for debugging and auditing. Both are the foundation of a production-ready AI system."
+ },
+ "Development Tools & Triển khai › Cost & Latency Monitoring": {
+  "ten": "Cost & Latency Monitoring",
+  "moTa": "Every token sent and received has a cost. Cost monitoring keeps the budget under control, and latency tracking protects the user experience. These are key KPIs for optimizing an LLM architecture in production."
+ },
+ "Development Tools & Triển khai › Production Monitoring": {
+  "ten": "Production Monitoring",
+  "moTa": "Production monitoring brings together signals about system health: error rate, token usage, response quality drift, and uptime. Without monitoring, you only find out about a problem when users report it."
+ },
+ "Development Tools & Triển khai › LangSmith": {
+  "ten": "LangSmith",
+  "moTa": "LangSmith is LangChain's observability and evaluation tool, with detailed tracing, automatic response evaluation, and a monitoring dashboard. It integrates deeply with LangChain and LlamaIndex and suits agents built on those frameworks."
+ },
+ "Development Tools & Triển khai › Langfuse": {
+  "ten": "Langfuse",
+  "moTa": "Langfuse is an open-source solution for LLM tracing, evaluation, and prompt management. You can self-host it for full control of your data, which suits companies that need compliance or want to save cost compared with SaaS solutions."
+ },
+ "Development Tools & Triển khai › Helicone": {
+  "ten": "Helicone",
+  "moTa": "Helicone works as a proxy between your application and the LLM API, automatically logging every request and response with no extra code. It provides dashboards for cost, latency, and usage patterns in real time."
+ },
+ "Development Tools & Triển khai › Arize AI": {
+  "ten": "Arize AI",
+  "moTa": "Arize AI provides observability for both traditional ML models and LLMs, including tracing, drift detection, and automated evaluation. It helps you catch a decline in response quality in production early."
+ },
+ "Development Tools & Triển khai › Deterministic Evals": {
+  "ten": "Deterministic Evals",
+  "moTa": "Deterministic evals compare the LLM's output with a known expected output. They suit tasks with a clear right or wrong result, such as multiple-choice questions, calculations, or translation. Simple, fast, and reliable."
+ },
+ "Development Tools & Triển khai › Model-Based Evals": {
+  "ten": "Model-Based Evals",
+  "moTa": "Model-based evals use a strong LLM (a judge model) to score the responses of the LLM under test against criteria such as helpfulness, safety, and coherence. They suit open-ended tasks that have no single correct answer."
+ },
+ "Development Tools & Triển khai › Human Evals": {
+  "ten": "Human Evals",
+  "moTa": "Human evals collect feedback directly from users or domain experts to evaluate response quality. Although expensive and slow, they remain the gold standard for subjective tasks such as writing, advice, or creative work."
+ },
+ "Development Tools & Triển khai › Evaluation Metrics": {
+  "ten": "Evaluation Metrics",
+  "moTa": "Evaluation metrics include ROUGE, BLEU, and F1 for traditional NLP; faithfulness, answer relevance, and context precision for RAG; and custom metrics for your business. Choosing the right metrics makes sure the evaluation reflects real quality."
+ },
+ "Development Tools & Triển khai › Regression Testing": {
+  "ten": "Regression Testing",
+  "moTa": "Regression testing for an LLM reruns the test cases that passed before each time you change the prompt, model, or retrieval logic. The goal is to make sure a new change doesn't lower output quality on cases that used to work well."
+ },
+ "Development Tools & Triển khai › DeepEval": {
+  "ten": "DeepEval",
+  "moTa": "DeepEval is an open-source framework from Confident AI for writing and running unit tests for LLM applications. It supports metrics such as G-Eval, ROUGE, and Hallucination, and plugs directly into a CI/CD pipeline to automate regression testing."
+ },
+ "Development Tools & Triển khai › RAGAS": {
+  "ten": "RAGAS",
+  "moTa": "RAGAS (Retrieval-Augmented Generation Assessment) is a framework for evaluating RAG pipelines. It provides metrics for retrieval (context precision and recall) and generation (faithfulness, answer relevance), and helps you compare and choose the best chunking, embedding, and retrieval strategy."
+ },
+ "Development Tools & Triển khai › PostHog": {
+  "ten": "PostHog",
+  "moTa": "PostHog provides product analytics, session replay, and feature flags for AI applications. Track how users interact with AI features, measure retention, and catch problems with response quality or usage patterns early."
+ },
+ "Development Tools & Triển khai › Modus": {
+  "ten": "Modus",
+  "moTa": "Modus is an open-source observability platform for AI applications, with tracing, evaluation tracking, and prompt versioning. It helps teams debug complex AI pipelines and compare performance across model or prompt versions."
+ },
+ "Development Tools & Triển khai › Atlan": {
+  "ten": "Atlan",
+  "moTa": "Atlan is a data catalog platform that helps you manage, classify, and control access to data for RAG and AI pipelines. In a context-driven system, knowing which data is being used, where, and who has permission is an essential part of governance."
+ },
+ "Development Tools & Triển khai › DataHub": {
+  "ten": "DataHub",
+  "moTa": "DataHub is an open-source metadata platform for discovery, governance, and lineage of data in AI systems. When a RAG pipeline uses many distributed data sources, DataHub helps you track data provenance and make sure the input data is trustworthy."
+ },
+ "Development Tools & Triển khai › Impact on Product Development": {
+  "ten": "Impact on Product Development",
+  "moTa": "When you integrate AI (especially RAG and agents) into a product, the development process changes significantly: you need a data pipeline for retrieval, a feedback loop to improve quality, and user research to shape the right AI features."
+ },
+ "Development Tools & Triển khai › Thực hành chặng: Development Tools & Triển khai": {
+  "ten": "Stage Practice: Dev Tools & Deployment",
+  "moTa": "You can do the main work of the \"Dev Tools & Deployment\" stage on your own."
+ },
+ "Development Tools & Triển khai › Kiểm tra chặng: Development Tools & Triển khai": {
+  "ten": "Stage Check: Dev Tools & Deployment",
+  "moTa": "You know which parts of \"Dev Tools & Deployment\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: trợ lý hỏi đáp tài liệu có bộ đo": {
+  "ten": "Project: A Document Q&A Assistant with an Eval Harness",
+  "moTa": "You have a RAG assistant with measured quality and cost."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

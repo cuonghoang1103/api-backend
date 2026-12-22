@@ -390,7 +390,7 @@
    {
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n2-1-stack-heap",
     "ten": "N2.1 — Stack vs Heap · rò rỉ & con trỏ treo",
-    "nguon": "Programming Fundamentals · Nâng cao 2 — Bộ nhớ sâu: Stack & Heap",
+    "nguon": "Programming Fundamentals · Nâng cao 2",
     "kieu": "video",
     "academy": true,
     "ma": "PRF192"
@@ -786,7 +786,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cay-can-bang",
     "ten": "A.1 — Red-Black, B-tree & danh sách nhảy",
-    "nguon": "Data Structures and Algorithms · Nâng cao — Ngoài giáo trình",
+    "nguon": "Data Structures and Algorithms · Nâng cao",
     "kieu": "video",
     "academy": true,
     "ma": "CSD201"
@@ -799,7 +799,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cay-can-bang",
     "ten": "A.1 — Red-Black, B-tree & danh sách nhảy",
-    "nguon": "Data Structures and Algorithms · Nâng cao — Ngoài giáo trình",
+    "nguon": "Data Structures and Algorithms · Nâng cao",
     "kieu": "video",
     "academy": true,
     "ma": "CSD201"
@@ -1207,7 +1207,7 @@
    {
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n2-1-stack-heap",
     "ten": "N2.1 — Stack vs Heap · rò rỉ & con trỏ treo",
-    "nguon": "Programming Fundamentals · Nâng cao 2 — Bộ nhớ sâu: Stack & Heap",
+    "nguon": "Programming Fundamentals · Nâng cao 2",
     "kieu": "video",
     "academy": true,
     "ma": "PRF192"
@@ -1220,7 +1220,7 @@
    {
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n2-1-stack-heap",
     "ten": "N2.1 — Stack vs Heap · rò rỉ & con trỏ treo",
-    "nguon": "Programming Fundamentals · Nâng cao 2 — Bộ nhớ sâu: Stack & Heap",
+    "nguon": "Programming Fundamentals · Nâng cao 2",
     "kieu": "video",
     "academy": true,
     "ma": "PRF192"
@@ -1402,7 +1402,7 @@
   "body": "Tài liệu là một phần API của thư viện Rust. Hai thứ gắn chặt nhau: **doc comment** (rustdoc) và **metadata trong `Cargo.toml`**.\n\n### rustdoc\n- `///` mô tả item bên dưới; `//!` mô tả module hoặc crate chứa nó (đặt đầu `lib.rs`).\n- Markdown được hỗ trợ; quy ước các tiêu đề `# Examples`, `# Panics`, `# Errors`, `# Safety` (bắt buộc cho `unsafe fn`).\n- Code trong khối ``` là **doctest**: `cargo test --doc` biên dịch và chạy chúng.\n- Liên kết nội bộ: ``[`Vec`]`` hoặc ``[`Self::phuong_thuc`]``.\n- `#![warn(missing_docs)]` nhắc bạn mô tả mọi item công khai.\n- `cargo doc --open` để xem; docs.rs tự build trang tài liệu khi bạn publish lên crates.io.\n\n### Metadata trong Cargo.toml\n```toml\n[package]\nname = \"mycrate\"\nversion = \"0.1.0\"\nedition = \"2021\"\ndescription = \"Mô tả ngắn một dòng\"\nlicense = \"MIT OR Apache-2.0\"\nrepository = \"https://github.com/ten/mycrate\"\ndocumentation = \"https://docs.rs/mycrate\"\nreadme = \"README.md\"\nkeywords = [\"cli\", \"parser\"]\ncategories = [\"command-line-utilities\"]\n```\n`description` và `license` (hoặc `license-file`) là bắt buộc để `cargo publish`.\n\n### Lỗi hay gặp\n- Ví dụ trong doc không biên dịch vì thiếu `use` — dùng ký hiệu `# use ...;` (dòng ẩn) để giấu phần chuẩn bị.\n- Quên đặt `rust-version`/mô tả → người dùng không biết crate hỗ trợ gì.\n\n### Tự kiểm tra\nKhác nhau giữa `///` và `//!`? Doctest được chạy bằng lệnh nào?"
  },
  "Nâng cao & Triển khai › Cryptography trong Rust": {
-  "body": "Mật mã học trong ứng dụng thật gồm vài nhóm nguyên thủy (*primitive*): **băm** (SHA-256, BLAKE3), **mã hoá đối xứng có xác thực** (AES-GCM, ChaCha20-Poly1305), **chữ ký/khoá công khai** (Ed25519, RSA, ECDH), **dẫn xuất khoá & băm mật khẩu** (HKDF, Argon2), và **số ngẫu nhiên an toàn** (CSPRNG).\n\n### Hệ sinh thái Rust\n- **RustCrypto** (`sha2`, `aes-gcm`, `chacha20poly1305`, `ed25519-dalek`, `argon2`…): nhiều crate nhỏ viết bằng Rust, theo trait chung.\n- **ring**: thư viện gọn, tối ưu mạnh, API chủ ý ít lựa chọn.\n- **rustls** dùng cho TLS thay OpenSSL.\n- Binding C: `openssl`, libsodium.\n\n### Nguyên tắc vàng\n1. **Không tự chế thuật toán.** Dùng thư viện đã được thẩm định.\n2. Dùng **AEAD** (vừa mã hoá vừa xác thực) thay vì mã hoá \"trần\".\n3. **Không bao giờ dùng lại nonce** với cùng một khoá trong AES-GCM/ChaCha20.\n4. Mật khẩu → Argon2/bcrypt/scrypt, **không** SHA-256 đơn thuần.\n5. So sánh bí mật bằng hàm **thời gian hằng** (`subtle::ConstantTimeEq`).\n6. Khoá lấy từ CSPRNG (`rand::rngs::OsRng`), không dùng RNG thường.\n\n### Lỗi hay gặp\n- Nhúng khoá vào mã nguồn / commit lên git.\n- Dùng crate đã ngừng bảo trì (xem các thẻ rust-crypto, sodiumoxide).\n\nLưu ý: bài gợi ý bên dưới là bài mã hoá bảo vệ dữ liệu nói chung, không riêng Rust.",
+  "body": "Mật mã học trong ứng dụng thật gồm vài nhóm nguyên thuỷ (*primitive*): **băm** (SHA-256, BLAKE3), **mã hoá đối xứng có xác thực** (AES-GCM, ChaCha20-Poly1305), **chữ ký/khoá công khai** (Ed25519, RSA, ECDH), **dẫn xuất khoá & băm mật khẩu** (HKDF, Argon2), và **số ngẫu nhiên an toàn** (CSPRNG).\n\n### Hệ sinh thái Rust\n- **RustCrypto** (`sha2`, `aes-gcm`, `chacha20poly1305`, `ed25519-dalek`, `argon2`…): nhiều crate nhỏ viết bằng Rust, theo trait chung.\n- **ring**: thư viện gọn, tối ưu mạnh, API chủ ý ít lựa chọn.\n- **rustls** dùng cho TLS thay OpenSSL.\n- Binding C: `openssl`, libsodium.\n\n### Nguyên tắc vàng\n1. **Không tự chế thuật toán.** Dùng thư viện đã được thẩm định.\n2. Dùng **AEAD** (vừa mã hoá vừa xác thực) thay vì mã hoá \"trần\".\n3. **Không bao giờ dùng lại nonce** với cùng một khoá trong AES-GCM/ChaCha20.\n4. Mật khẩu → Argon2/bcrypt/scrypt, **không** SHA-256 đơn thuần.\n5. So sánh bí mật bằng hàm **thời gian hằng** (`subtle::ConstantTimeEq`).\n6. Khoá lấy từ CSPRNG (`rand::rngs::OsRng`), không dùng RNG thường.\n\n### Lỗi hay gặp\n- Nhúng khoá vào mã nguồn / commit lên git.\n- Dùng crate đã ngừng bảo trì (xem các thẻ rust-crypto, sodiumoxide).\n\nLưu ý: bài gợi ý bên dưới là bài mã hoá bảo vệ dữ liệu nói chung, không riêng Rust.",
   "lessons": [
    {
     "href": "/courses/dpy391-data-security-and-privacy/learn?lessonSlug=dpy391-3-1-encryption",
@@ -1418,10 +1418,10 @@
   "body": "**ring** là thư viện mật mã nhỏ, tập trung vào số ít thuật toán hiện đại và dùng an toàn, phần lõi tối ưu bằng assembly (nền tảng BoringSSL). API cố ý **khó dùng sai**: ít tuỳ chọn, ít tham số dễ nhầm.\n\n### Có gì\n- Băm: SHA-256/384/512; HMAC.\n- Mã hoá có xác thực (AEAD): **AES-128/256-GCM**, **ChaCha20-Poly1305**.\n- Chữ ký: **Ed25519**, ECDSA P-256/P-384, RSA (ký/xác minh).\n- Dẫn xuất khoá: HKDF, PBKDF2.\n- Ngẫu nhiên an toàn: `ring::rand::SystemRandom`.\n\n```rust\nuse ring::{aead, digest, rand::{SecureRandom, SystemRandom}};\n\nfn main() -> Result<(), ring::error::Unspecified> {\n    // Băm\n    let h = digest::digest(&digest::SHA256, b\"xin chao\");\n    println!(\"{:02x?}\", h.as_ref());\n\n    // Mã hoá AEAD\n    let rng = SystemRandom::new();\n    let mut key = [0u8; 32];\n    rng.fill(&mut key)?;\n    let khoa = aead::LessSafeKey::new(aead::UnboundKey::new(&aead::AES_256_GCM, &key)?);\n\n    let mut nonce_bytes = [0u8; 12];\n    rng.fill(&mut nonce_bytes)?;          // nonce mới cho MỖI lần mã hoá\n    let nonce = aead::Nonce::assume_unique_for_key(nonce_bytes);\n\n    let mut du_lieu = b\"bi mat\".to_vec();\n    khoa.seal_in_place_append_tag(nonce, aead::Aad::empty(), &mut du_lieu)?;\n    println!(\"{} byte (gồm tag)\", du_lieu.len());\n    Ok(())\n}\n```\n\n### Lỗi hay gặp\n- **Dùng lại nonce** với cùng khoá làm vỡ AES-GCM. Lưu nonce kèm bản mã (nó không bí mật).\n- Quên rằng ring **không** có Argon2/bcrypt: hash mật khẩu dùng crate khác (`argon2`).\n- Mã hoá sai mà không kiểm tra lỗi `Unspecified` — ring cố ý không nói rõ lý do lỗi.\n\nLưu ý: bài gợi ý bên dưới giải thích AES và mã hoá có xác thực ở mức khái niệm (không dùng Rust)."
  },
  "Nâng cao & Triển khai › sodiumoxide — Libsodium binding": {
-  "body": "**sodiumoxide** là binding Rust cho **libsodium** — thư viện mật mã nổi tiếng với API \"dễ dùng, khó dùng sai\" (hộp `crypto_box`, `secretbox`, chữ ký, băm mật khẩu Argon2, dẫn xuất khoá).\n\n### Tình trạng quan trọng\nDự án đã được **đánh dấu ngừng phát triển (deprecated)** bởi người duy trì; không nên chọn cho code mới. Lựa chọn thay thế:\n- **`dryoc`**: cài đặt thuần Rust tương thích libsodium.\n- **`libsodium-sys`/`libsodium-sys-stable`** nếu thật sự cần gọi trực tiếp libsodium.\n- Bộ **RustCrypto** hoặc **ring** cho các nguyên thủy riêng lẻ.\n\n### Vì sao vẫn nên biết\nBạn sẽ gặp nó trong code cũ. Các khái niệm trong libsodium — `secretbox` (mã hoá đối xứng có xác thực), `box` (khoá công khai), `sign`, `pwhash` — là cách chia API tốt để học.\n\n### Lỗi hay gặp\n- Quên gọi `sodiumoxide::init()` trước khi dùng (cần cho an toàn đa luồng).\n- Cập nhật phụ thuộc mà không kiểm tra các thông báo bảo mật (RustSec) của crate không còn bảo trì."
+  "body": "**sodiumoxide** là binding Rust cho **libsodium** — thư viện mật mã nổi tiếng với API \"dễ dùng, khó dùng sai\" (hộp `crypto_box`, `secretbox`, chữ ký, băm mật khẩu Argon2, dẫn xuất khoá).\n\n### Tình trạng quan trọng\nDự án đã được **đánh dấu ngừng phát triển (deprecated)** bởi người duy trì; không nên chọn cho code mới. Lựa chọn thay thế:\n- **`dryoc`**: cài đặt thuần Rust tương thích libsodium.\n- **`libsodium-sys`/`libsodium-sys-stable`** nếu thật sự cần gọi trực tiếp libsodium.\n- Bộ **RustCrypto** hoặc **ring** cho các nguyên thuỷ riêng lẻ.\n\n### Vì sao vẫn nên biết\nBạn sẽ gặp nó trong code cũ. Các khái niệm trong libsodium — `secretbox` (mã hoá đối xứng có xác thực), `box` (khoá công khai), `sign`, `pwhash` — là cách chia API tốt để học.\n\n### Lỗi hay gặp\n- Quên gọi `sodiumoxide::init()` trước khi dùng (cần cho an toàn đa luồng).\n- Cập nhật phụ thuộc mà không kiểm tra các thông báo bảo mật (RustSec) của crate không còn bảo trì."
  },
  "Nâng cao & Triển khai › rust-crypto": {
-  "body": "**rust-crypto** (crate `rust-crypto`) là thư viện mật mã thuần Rust ra đời rất sớm (AES, Blowfish, MD5, SHA-1/SHA-2, Bcrypt, HMAC…). Ngày nay nó **không còn được bảo trì** và bị RustSec đánh dấu *unmaintained*; không nên dùng cho code mới.\n\n### Thay bằng gì\nTổ chức **RustCrypto** tách thành nhiều crate nhỏ, mỗi nguyên thủy một crate, dùng chung trait:\n- Băm: `sha2`, `sha3`, `blake2` (trait `Digest`).\n- Mã hoá: `aes-gcm`, `chacha20poly1305` (trait `Aead`).\n- Mật khẩu: `argon2`, `bcrypt`/`scrypt`/`pbkdf2`.\n- Chữ ký: `ed25519-dalek`, `p256`, `rsa`.\n\n```rust\nuse sha2::{Digest, Sha256};\n\nfn main() {\n    let ket_qua = Sha256::digest(b\"xin chao\");\n    println!(\"{:x}\", ket_qua);\n}\n```\n\n### Lưu ý khi gặp code cũ\n- `rust-crypto` (gạch ngang) khác `RustCrypto` (tổ chức, nhiều crate) — dễ nhầm.\n- MD5, SHA-1 đã yếu cho mục đích bảo mật; chỉ dùng để tương thích.\n- Khi di chuyển, kiểm tra kỹ kiểu dữ liệu đầu ra và padding/chế độ mã hoá cũ để dữ liệu đã mã hoá giải được."
+  "body": "**rust-crypto** (crate `rust-crypto`) là thư viện mật mã thuần Rust ra đời rất sớm (AES, Blowfish, MD5, SHA-1/SHA-2, Bcrypt, HMAC…). Ngày nay nó **không còn được bảo trì** và bị RustSec đánh dấu *unmaintained*; không nên dùng cho code mới.\n\n### Thay bằng gì\nTổ chức **RustCrypto** tách thành nhiều crate nhỏ, mỗi nguyên thuỷ một crate, dùng chung trait:\n- Băm: `sha2`, `sha3`, `blake2` (trait `Digest`).\n- Mã hoá: `aes-gcm`, `chacha20poly1305` (trait `Aead`).\n- Mật khẩu: `argon2`, `bcrypt`/`scrypt`/`pbkdf2`.\n- Chữ ký: `ed25519-dalek`, `p256`, `rsa`.\n\n```rust\nuse sha2::{Digest, Sha256};\n\nfn main() {\n    let ket_qua = Sha256::digest(b\"xin chao\");\n    println!(\"{:x}\", ket_qua);\n}\n```\n\n### Lưu ý khi gặp code cũ\n- `rust-crypto` (gạch ngang) khác `RustCrypto` (tổ chức, nhiều crate) — dễ nhầm.\n- MD5, SHA-1 đã yếu cho mục đích bảo mật; chỉ dùng để tương thích.\n- Khi di chuyển, kiểm tra kỹ kiểu dữ liệu đầu ra và padding/chế độ mã hoá cũ để dữ liệu đã mã hoá giải được."
  },
  "Nâng cao & Triển khai › Game Development trong Rust": {
   "body": "Hệ sinh thái game Rust còn trẻ nhưng đa dạng; mỗi thư viện nằm ở một điểm khác nhau giữa \"tự do tối đa\" và \"có sẵn công cụ\":\n\n- **Bevy**: engine ECS đa năng 2D/3D, phổ biến nhất, API thay đổi nhanh.\n- **Fyrox**: engine 3D truyền thống có **trình soạn thảo cảnh** (scene editor).\n- **ggez**: framework 2D đơn giản, lấy cảm hứng từ LÖVE.\n- **macroquad**: thư viện 2D tối giản, dễ biên dịch cả ra web và di động.\n- **wgpu**: lớp truy cập GPU thấp, nền tảng cho nhiều engine.\n\n### Vì sao Rust cho game\nKhông có GC nên không giật khung hình; kiểm soát bộ nhớ; chạy song song an toàn; biên dịch ra WebAssembly để chơi trên trình duyệt.\n\n### Cách chọn\nMới học → macroquad (vài chục dòng đã có cửa sổ và vòng lặp). Muốn engine đầy đủ hướng dữ liệu → Bevy. Muốn editor trực quan → Fyrox. Muốn tự dựng renderer → wgpu.\n\n### Lỗi hay gặp\n- Chọn engine theo tính năng liệt kê thay vì thử một prototype nhỏ trước.\n- Bỏ qua việc build `--release` khi đo FPS — bản debug chậm hơn nhiều lần."

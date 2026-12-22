@@ -1,0 +1,220 @@
+{
+ "_": {
+  "ten": "Full Stack",
+  "moTa": "Full stack in the order a real project follows: static HTML/CSS/JS pages, React, Node.js CLI apps, PostgreSQL CRUD, REST APIs with JWT and Redis, then AWS/Linux deployment and CI/CD with Terraform. This roadmap is short on purpose: full stack = frontend + backend + the parts that join them. The stage \"Where the Two Ends Meet\" covers that join; for depth on either side, follow the Frontend and Backend roadmaps."
+ },
+ "_chang": {
+  "Frontend cơ bản": {
+   "ten": "Frontend Basics",
+   "tenNgan": "Frontend Basics"
+  },
+  "Công cụ & Framework": {
+   "ten": "Tools & Framework",
+   "tenNgan": "Tools & Framework"
+  },
+  "Backend & Database": {
+   "ten": "Backend & Database",
+   "tenNgan": "Backend & Database"
+  },
+  "API & Bảo mật": {
+   "ten": "APIs & Security",
+   "tenNgan": "APIs & Security"
+  },
+  "Triển khai": {
+   "ten": "Deployment",
+   "tenNgan": "Deployment"
+  },
+  "Tự động hoá & Hạ tầng": {
+   "ten": "Automation & Infrastructure",
+   "tenNgan": "Automation & Infra"
+  },
+  "Phần nối giữa hai đầu": {
+   "ten": "Where the Two Ends Meet",
+   "tenNgan": "Where the Two Ends Meet"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Frontend cơ bản › HTML, CSS & JavaScript": {
+  "ten": "HTML, CSS & JavaScript",
+  "moTa": "The foundation of the interface. See the Frontend roadmap for details."
+ },
+ "Frontend cơ bản › Checkpoint: Static Webpage → Interactivity": {
+  "ten": "Checkpoint: Static Webpage → Interactivity",
+  "moTa": "Finish a static page and add plain JS interactivity: your first checkpoint."
+ },
+ "Frontend cơ bản › Thực hành chặng: Frontend cơ bản": {
+  "ten": "Stage Practice: Frontend Basics",
+  "moTa": "You can do the main work of the \"Frontend Basics\" stage on your own."
+ },
+ "Frontend cơ bản › Kiểm tra chặng: Frontend cơ bản": {
+  "ten": "Stage Check: Frontend Basics",
+  "moTa": "You know which parts of \"Frontend Basics\" you have mastered and which to revisit."
+ },
+ "Công cụ & Framework › npm & External Packages": {
+  "ten": "npm & External Packages",
+  "moTa": "Manage third-party libraries: the step from \"coding everything from scratch\" to using the ecosystem."
+ },
+ "Công cụ & Framework › Git & GitHub": {
+  "ten": "Git & GitHub",
+  "moTa": "Version control: required before you work in a team."
+ },
+ "Công cụ & Framework › React + Tailwind CSS": {
+  "ten": "React + Tailwind CSS",
+  "moTa": "The most popular UI framework plus utility-first CSS."
+ },
+ "Công cụ & Framework › Checkpoint: Frontend App hoàn chỉnh": {
+  "ten": "Checkpoint: A Complete Frontend App",
+  "moTa": "A real React app with components, state, and styling, not just a demo."
+ },
+ "Công cụ & Framework › Thực hành chặng: Công cụ & Framework": {
+  "ten": "Stage Practice: Tools & Framework",
+  "moTa": "You can do the main work of the \"Tools & Framework\" stage on your own."
+ },
+ "Công cụ & Framework › Kiểm tra chặng: Công cụ & Framework": {
+  "ten": "Stage Check: Tools & Framework",
+  "moTa": "You know which parts of \"Tools & Framework\" you have mastered and which to revisit."
+ },
+ "Backend & Database › Node.js (CLI Apps)": {
+  "ten": "Node.js (CLI Apps)",
+  "moTa": "Start with a simple CLI app before you build a web server."
+ },
+ "Backend & Database › PostgreSQL": {
+  "ten": "PostgreSQL",
+  "moTa": "The main relational database: schema design, queries, and transactions."
+ },
+ "Backend & Database › Checkpoint: Simple CRUD App": {
+  "ten": "Checkpoint: Simple CRUD App",
+  "moTa": "A complete CRUD app connected to a real DB: your first basic backend checkpoint."
+ },
+ "Backend & Database › Thực hành chặng: Backend & Database": {
+  "ten": "Stage Practice: Backend & Database",
+  "moTa": "You can do the main work of the \"Backend & Database\" stage on your own."
+ },
+ "Backend & Database › Kiểm tra chặng: Backend & Database": {
+  "ten": "Stage Check: Backend & Database",
+  "moTa": "You know which parts of \"Backend & Database\" you have mastered and which to revisit."
+ },
+ "API & Bảo mật › RESTful APIs": {
+  "ten": "RESTful APIs",
+  "moTa": "Design endpoints, status codes, and versioning."
+ },
+ "API & Bảo mật › JWT Auth": {
+  "ten": "JWT Auth",
+  "moTa": "Stateless authentication with tokens: the standard for SPAs and mobile apps calling an API."
+ },
+ "API & Bảo mật › Redis": {
+  "ten": "Redis",
+  "moTa": "Cache and session store: speed up the app when there is real traffic."
+ },
+ "API & Bảo mật › Checkpoint: Complete App": {
+  "ten": "Checkpoint: Complete App",
+  "moTa": "Frontend, backend, auth, and cache working together: a complete end-to-end product."
+ },
+ "API & Bảo mật › Thực hành chặng: API & Bảo mật": {
+  "ten": "Stage Practice: APIs & Security",
+  "moTa": "You can do the main work of the \"APIs & Security\" stage on your own."
+ },
+ "API & Bảo mật › Kiểm tra chặng: API & Bảo mật": {
+  "ten": "Stage Check: APIs & Security",
+  "moTa": "You know which parts of \"APIs & Security\" you have mastered and which to revisit."
+ },
+ "Triển khai › Linux Basics": {
+  "ten": "Linux Basics",
+  "moTa": "The command line, permissions, and process management on a server."
+ },
+ "Triển khai › AWS cơ bản (EC2/S3/VPC/Route53)": {
+  "ten": "AWS Basics (EC2/S3/VPC/Route53)",
+  "moTa": "Virtual servers, file storage, private networking, and DNS: the most fundamental cloud services."
+ },
+ "Triển khai › Docker": {
+  "ten": "Docker",
+  "moTa": "Package the app so it runs the same everywhere, in preparation for deployment."
+ },
+ "Triển khai › Checkpoint: Deployment": {
+  "ten": "Checkpoint: Deployment",
+  "moTa": "The app runs for real on a public server with a domain, no longer just on localhost."
+ },
+ "Triển khai › Thực hành chặng: Triển khai": {
+  "ten": "Stage Practice: Deployment",
+  "moTa": "You can do the main work of the \"Deployment\" stage on your own."
+ },
+ "Triển khai › Kiểm tra chặng: Triển khai": {
+  "ten": "Stage Check: Deployment",
+  "moTa": "You know which parts of \"Deployment\" you have mastered and which to revisit."
+ },
+ "Tự động hoá & Hạ tầng › GitHub Actions (CI/CD)": {
+  "ten": "GitHub Actions (CI/CD)",
+  "moTa": "Build, test, and deploy automatically on every push."
+ },
+ "Tự động hoá & Hạ tầng › Ansible / Monit": {
+  "ten": "Ansible / Monit",
+  "moTa": "Ansible automates server configuration; Monit watches processes and restarts them when they crash."
+ },
+ "Tự động hoá & Hạ tầng › Terraform (Infrastructure as Code)": {
+  "ten": "Terraform (Infrastructure as Code)",
+  "moTa": "Define infrastructure in code to rebuild server environments consistently."
+ },
+ "Tự động hoá & Hạ tầng › Checkpoint: CI/CD & Monitoring": {
+  "ten": "Checkpoint: CI/CD & Monitoring",
+  "moTa": "An automated pipeline plus monitoring that works, completing a real full stack lifecycle."
+ },
+ "Tự động hoá & Hạ tầng › Thực hành chặng: Tự động hoá & Hạ tầng": {
+  "ten": "Stage Practice: Automation & Infra",
+  "moTa": "You can do the main work of the \"Automation & Infra\" stage on your own."
+ },
+ "Tự động hoá & Hạ tầng › Kiểm tra chặng: Tự động hoá & Hạ tầng": {
+  "ten": "Stage Check: Automation & Infra",
+  "moTa": "You know which parts of \"Automation & Infra\" you have mastered and which to revisit."
+ },
+ "Phần nối giữa hai đầu › Bản đồ: cái gì học ở lộ trình nào": {
+  "ten": "Map: What to Learn Where",
+  "moTa": "You know which side to go deep on first and where to continue learning."
+ },
+ "Phần nối giữa hai đầu › Hợp đồng API giữa hai bên": {
+  "ten": "The API Contract",
+  "moTa": "Both sides work in parallel against the same contract."
+ },
+ "Phần nối giữa hai đầu › Kiểu dùng chung từ máy chủ tới giao diện": {
+  "ten": "End-to-End Types",
+  "moTa": "Use one schema for both sides, from the server to the interface."
+ },
+ "Phần nối giữa hai đầu › Đăng nhập xuyên hai phía": {
+  "ten": "Auth Across the Stack",
+  "moTa": "Make sign-in work correctly when the interface and the API are separate."
+ },
+ "Phần nối giữa hai đầu › Dữ liệu máy chủ trong giao diện": {
+  "ten": "Server State in the UI",
+  "moTa": "The interface behaves correctly even when the network is slow and the API fails."
+ },
+ "Phần nối giữa hai đầu › Tải tệp từ trình duyệt tới kho lưu trữ": {
+  "ten": "File Upload End to End",
+  "moTa": "Build a safe file upload from the browser to the storage service, from start to finish."
+ },
+ "Phần nối giữa hai đầu › Test đi xuyên hai phía": {
+  "ten": "End-to-End Testing",
+  "moTa": "A few tests that catch the bugs where the two sides are joined."
+ },
+ "Phần nối giữa hai đầu › Đưa cả hai lên cùng một tên miền": {
+  "ten": "Ship Both Behind One Domain",
+  "moTa": "Deploy both sides with no interruption."
+ },
+ "Phần nối giữa hai đầu › Mốc: một tính năng dọc hoàn chỉnh": {
+  "ten": "Milestone: One Vertical Slice",
+  "moTa": "Build a complete feature from the interface to deployment."
+ },
+ "Phần nối giữa hai đầu › Kiểm tra chặng: Phần nối hai đầu": {
+  "ten": "Stage Check: Where the Two Ends Meet",
+  "moTa": "You know which parts of \"Where the Two Ends Meet\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: một sản phẩm nhỏ từ giao diện tới triển khai": {
+  "ten": "Project: A Small Product from Interface to Deployment",
+  "moTa": "You have a web product you built yourself from start to finish."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

@@ -1,0 +1,260 @@
+{
+ "_": {
+  "ten": "Cloud Architect",
+  "moTa": "From Linux, networking and containers to designing cloud systems: IaC, Kubernetes, security, high availability and disaster recovery, cost (FinOps), multiple accounts and certifications."
+ },
+ "_chang": {
+  "📚 Học trên cuongthai.com (theo thứ tự)": {
+   "ten": "📚 Learn on cuongthai.com (in Order)",
+   "tenNgan": "Learn on cuongthai.com"
+  },
+  "Nền tảng Cloud": {
+   "ten": "Cloud Foundations",
+   "tenNgan": "Cloud Foundations"
+  },
+  "Thiết kế theo Well-Architected": {
+   "ten": "Well-Architected Design",
+   "tenNgan": "Well-Architected Design"
+  },
+  "Mạng, Danh tính & Bảo mật": {
+   "ten": "Networking, Identity & Security",
+   "tenNgan": "Network & Security"
+  },
+  "Chi phí, Đa cloud & Chứng chỉ": {
+   "ten": "Cost, Multi-Cloud & Certifications",
+   "tenNgan": "Cost & Certifications"
+  },
+  "Hạ tầng bằng code và vận hành": {
+   "ten": "Infrastructure as Code & Operations",
+   "tenNgan": "IaC & Operations"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Linux & Bash": {
+  "ten": "Linux & Bash Course",
+  "moTa": "Most cloud servers run Linux."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Networking for Developers": {
+  "ten": "Networking for Developers Course",
+  "moTa": "DNS, TCP, TLS, HTTP and CDNs. A cloud VPC is this same network, virtualized."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Docker": {
+  "ten": "Docker Course",
+  "moTa": "The cloud's standard unit of deployment."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Cloud Fundamentals (AWS)": {
+  "ten": "Cloud Fundamentals (AWS) Course",
+  "moTa": "IAM, VPC, EC2, containers, serverless, storage and databases on AWS."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Infrastructure as Code": {
+  "ten": "Infrastructure as Code Course",
+  "moTa": "Terraform and Ansible: infrastructure as code, state, modules and GitOps."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Kubernetes": {
+  "ten": "Kubernetes Course",
+  "moTa": "Container orchestration at scale."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Network Security & Zero Trust": {
+  "ten": "Network Security & Zero Trust Course",
+  "moTa": "Network segmentation, VPN and zero trust. Only the opening lessons are on this site so far; the rest is in progress. Meanwhile, use the lessons and sources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Cloud, Container & K8s Security": {
+  "ten": "Cloud, Container & K8s Security Course",
+  "moTa": "Tight IAM, container and cluster security. Only the opening lessons are on this site so far; the rest is in progress. Meanwhile, use the lessons and sources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Cloud Architecture chuyên sâu": {
+  "ten": "Cloud Architecture in Depth Course",
+  "moTa": "Well-Architected, multi-account landing zones, HA/DR, FinOps, Azure/GCP equivalents, and the SAA/SAP certifications."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Observability & Monitoring": {
+  "ten": "Observability & Monitoring Course",
+  "moTa": "Logs, metrics, traces and alerts: run what you design."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com": {
+  "ten": "Stage Practice: Learn on cuongthai.com",
+  "moTa": "You can do the main work of the \"Learn on cuongthai.com\" stage on your own."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Kiểm tra chặng: Học trên cuongthai.com": {
+  "ten": "Stage Check: Learn on cuongthai.com",
+  "moTa": "You know which parts of \"Learn on cuongthai.com\" you have mastered and which to revisit."
+ },
+ "Nền tảng Cloud › Cloud Architect làm gì": {
+  "ten": "What Does a Cloud Architect Do?",
+  "moTa": "Choose services, draw the architecture, and set security, cost and availability standards for the organization. The role connects business needs to infrastructure."
+ },
+ "Nền tảng Cloud › Mô hình dịch vụ IaaS / PaaS / SaaS & trách nhiệm chia sẻ": {
+  "ten": "IaaS, PaaS, SaaS and Shared Responsibility",
+  "moTa": "Who is responsible for what when you run in the cloud."
+ },
+ "Nền tảng Cloud › Region, Availability Zone & Edge": {
+  "ten": "Region, Availability Zone & Edge",
+  "moTa": "Where to place a system so it survives losing a data center."
+ },
+ "Nền tảng Cloud › Tài khoản an toàn và trần chi phí": {
+  "ten": "A Safe Account with a Spending Cap",
+  "moTa": "You have a learning account that won't surprise you with a bill."
+ },
+ "Nền tảng Cloud › Máy ảo và ổ đĩa": {
+  "ten": "Virtual Machines and Disks",
+  "moTa": "You can launch a virtual machine that needs no manual setup."
+ },
+ "Nền tảng Cloud › Kho đối tượng và chọn chỗ lưu": {
+  "ten": "Object Storage and Storage Choices",
+  "moTa": "You can choose storage by usage pattern and cost."
+ },
+ "Nền tảng Cloud › Cơ sở dữ liệu quản lý sẵn": {
+  "ten": "Managed Databases",
+  "moTa": "You can choose and restore a cloud database."
+ },
+ "Nền tảng Cloud › Thực hành chặng: Nền tảng Cloud": {
+  "ten": "Stage Practice: Cloud Foundations",
+  "moTa": "You can do the main work of the \"Cloud Foundations\" stage on your own."
+ },
+ "Nền tảng Cloud › Kiểm tra chặng: Nền tảng Cloud": {
+  "ten": "Stage Check: Cloud Foundations",
+  "moTa": "You know which parts of \"Cloud Foundations\" you have mastered and which to revisit."
+ },
+ "Thiết kế theo Well-Architected › Sáu trụ cột Well-Architected": {
+  "ten": "The Six Well-Architected Pillars",
+  "moTa": "Operations, security, reliability, performance, cost and sustainability: a framework for reviewing any cloud architecture."
+ },
+ "Thiết kế theo Well-Architected › High Availability & Disaster Recovery (RTO/RPO)": {
+  "ten": "High Availability & Disaster Recovery (RTO/RPO)",
+  "moTa": "Backup and restore, pilot light, warm standby or multi-site: choose by how much downtime and data loss you can accept."
+ },
+ "Thiết kế theo Well-Architected › Serverless vs Container vs VM": {
+  "ten": "Serverless vs Container vs VM",
+  "moTa": "Trade off cost, start-up latency and control."
+ },
+ "Thiết kế theo Well-Architected › Từ yêu cầu tới quyết định": {
+  "ten": "From Requirements to Decisions",
+  "moTa": "You can turn vague requirements into architecture goals."
+ },
+ "Thiết kế theo Well-Architected › Tự co giãn và cân bằng tải": {
+  "ten": "Autoscaling and Load Balancing",
+  "moTa": "You can build an application tier that scales itself."
+ },
+ "Thiết kế theo Well-Architected › Tách rời bằng hàng đợi và sự kiện": {
+  "ten": "Decoupling with Queues and Events",
+  "moTa": "You can separate two services so failures don't spread."
+ },
+ "Thiết kế theo Well-Architected › Container trên cloud": {
+  "ten": "Containers in the Cloud",
+  "moTa": "You can run containers in the cloud and defend your choice of service."
+ },
+ "Thiết kế theo Well-Architected › Dự án: chạy một buổi đánh giá kiến trúc": {
+  "ten": "Project: Run an Architecture Review",
+  "moTa": "You can lead an architecture review."
+ },
+ "Thiết kế theo Well-Architected › Thực hành chặng: Thiết kế theo Well-Architected": {
+  "ten": "Stage Practice: Well-Architected Design",
+  "moTa": "You can do the main work of the \"Well-Architected Design\" stage on your own."
+ },
+ "Thiết kế theo Well-Architected › Kiểm tra chặng: Thiết kế theo Well-Architected": {
+  "ten": "Stage Check: Well-Architected Design",
+  "moTa": "You know which parts of \"Well-Architected Design\" you have mastered and which to revisit."
+ },
+ "Mạng, Danh tính & Bảo mật › VPC, subnet, routing & private connectivity": {
+  "ten": "VPC, Subnet, Routing & Private Connectivity",
+  "moTa": "Design multi-tier networks, NAT, peering, PrivateLink and connections back to on-premises."
+ },
+ "Mạng, Danh tính & Bảo mật › IAM & least privilege": {
+  "ten": "IAM & Least Privilege",
+  "moTa": "Roles, policies, and temporary credentials instead of long-lived keys."
+ },
+ "Mạng, Danh tính & Bảo mật › Landing zone & đa tài khoản": {
+  "ten": "Landing Zones and Multiple Accounts",
+  "moTa": "Separate accounts by environment or team, with central policies and central logs."
+ },
+ "Mạng, Danh tính & Bảo mật › Dựng VPC ba tầng": {
+  "ten": "Building a Three-Tier VPC",
+  "moTa": "You can build a three-tier network with correct boundaries."
+ },
+ "Mạng, Danh tính & Bảo mật › Viết và thu hẹp chính sách IAM": {
+  "ten": "Writing Least-Privilege IAM Policies",
+  "moTa": "You can write least-privilege policies and remove long-lived keys."
+ },
+ "Mạng, Danh tính & Bảo mật › Mã hoá, bí mật, phát hiện": {
+  "ten": "Encryption, Secrets and Detection",
+  "moTa": "You have a plan to detect and handle a leaked key."
+ },
+ "Mạng, Danh tính & Bảo mật › Dự án: nền tài khoản cho một công ty nhỏ": {
+  "ten": "Project: Account Foundations for a Small Company",
+  "moTa": "You can build a multi-account foundation with guardrails."
+ },
+ "Mạng, Danh tính & Bảo mật › Thực hành chặng: Mạng, Danh tính & Bảo mật": {
+  "ten": "Stage Practice: Network & Security",
+  "moTa": "You can do the main work of the \"Network & Security\" stage on your own."
+ },
+ "Mạng, Danh tính & Bảo mật › Kiểm tra chặng: Mạng, Danh tính & Bảo mật": {
+  "ten": "Stage Check: Network & Security",
+  "moTa": "You know which parts of \"Network & Security\" you have mastered and which to revisit."
+ },
+ "Chi phí, Đa cloud & Chứng chỉ › FinOps & tối ưu chi phí": {
+  "ten": "FinOps and Cost Optimization",
+  "moTa": "Tagging, budgets, alerts, reserved and spot capacity, and right-sizing."
+ },
+ "Chi phí, Đa cloud & Chứng chỉ › Azure / Google Cloud tương đương": {
+  "ten": "Azure and Google Cloud Equivalents",
+  "moTa": "Same concepts, different service names. Learn one cloud well, then map it to the others."
+ },
+ "Chi phí, Đa cloud & Chứng chỉ › AWS Solutions Architect (Associate / Professional)": {
+  "ten": "AWS Solutions Architect (Associate / Professional)",
+  "moTa": "The best-known certification for this role."
+ },
+ "Chi phí, Đa cloud & Chứng chỉ › Đọc và cắt hoá đơn": {
+  "ten": "Reading and Cutting the Bill",
+  "moTa": "You can explain and reduce a system's cost."
+ },
+ "Chi phí, Đa cloud & Chứng chỉ › Di chuyển lên cloud": {
+  "ten": "Cloud Migration",
+  "moTa": "You can plan a migration in waves."
+ },
+ "Chi phí, Đa cloud & Chứng chỉ › Ôn thi có đề thử": {
+  "ten": "Exam Prep with Mock Tests",
+  "moTa": "You can tell from mock scores whether you are ready to sit the exam."
+ },
+ "Chi phí, Đa cloud & Chứng chỉ › Phỏng vấn kiến trúc cloud": {
+  "ten": "Cloud Architecture Interviews",
+  "moTa": "You can defend a cloud design in front of a challenger."
+ },
+ "Chi phí, Đa cloud & Chứng chỉ › Thực hành chặng: Chi phí, Đa cloud & Chứng chỉ": {
+  "ten": "Stage Practice: Cost & Certifications",
+  "moTa": "You can do the main work of the \"Cost & Certifications\" stage on your own."
+ },
+ "Chi phí, Đa cloud & Chứng chỉ › Kiểm tra chặng: Chi phí, Đa cloud & Chứng chỉ": {
+  "ten": "Stage Check: Cost & Certifications",
+  "moTa": "You know which parts of \"Cost & Certifications\" you have mastered and which to revisit."
+ },
+ "Hạ tầng bằng code và vận hành › Terraform cho hạ tầng cloud": {
+  "ten": "Terraform for Cloud Infrastructure",
+  "moTa": "You can manage cloud infrastructure as code."
+ },
+ "Hạ tầng bằng code và vận hành › Đường ống triển khai": {
+  "ten": "Deployment Pipelines",
+  "moTa": "You have a pipeline that deploys safely to the cloud."
+ },
+ "Hạ tầng bằng code và vận hành › Quan sát và cảnh báo": {
+  "ten": "Observability and Alerting",
+  "moTa": "You know the system is broken before users call."
+ },
+ "Hạ tầng bằng code và vận hành › Diễn tập khôi phục thảm hoạ": {
+  "ten": "Disaster Recovery Drills",
+  "moTa": "You can prove your recovery time with numbers."
+ },
+ "Hạ tầng bằng code và vận hành › Kiểm tra chặng: IaC & vận hành": {
+  "ten": "Stage Check: IaC & Operations",
+  "moTa": "You know which parts of \"IaC & Operations\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: thiết kế và dựng một hệ thống trên cloud có ngân sách": {
+  "ten": "Project: Design and Build a Cloud System on a Budget",
+  "moTa": "You can build a cloud system with measured recovery and cost."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

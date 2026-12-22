@@ -219,7 +219,7 @@ const BAN_VIET_TAY: SeedRoadmap[] = [
           resources: [ off('Claude Code — Hooks', 'https://docs.claude.com/en/docs/claude-code/hooks') ] },
         { title: 'Hook Events & Matchers', kind: 'info', side: 'right', description: 'Chọn sự kiện & điều kiện (matcher) để hook kích hoạt.',
           resources: [ off('Claude Code — Hooks', 'https://docs.claude.com/en/docs/claude-code/hooks') ] },
-        { title: 'Hook Types', kind: 'info', side: 'left', description: 'Loại hook: command / lệnh chặn, biến đổi.',
+        { title: 'Hook Types', kind: 'info', side: 'left', description: 'Loại hook: chạy lệnh, chặn thao tác, hoặc biến đổi đầu vào và đầu ra.',
           resources: [ off('Claude Code — Hooks', 'https://docs.claude.com/en/docs/claude-code/hooks') ] },
         { title: 'Hook Inputs & Outputs', kind: 'info', side: 'right', description: 'JSON vào/ra của hook; mã thoát điều khiển hành vi.',
           resources: [ off('Claude Code — Hooks', 'https://docs.claude.com/en/docs/claude-code/hooks') ] },
@@ -995,7 +995,7 @@ const BAN_VIET_TAY: SeedRoadmap[] = [
           resources: [ off('OpenAPI Specification', 'https://swagger.io/specification/') ] },
       ]},
       { label: 'Authentication', nodes: [
-        { title: 'JWT', icon: 'Lock', description: 'Token tự chứa (self-contained), ký bằng secret/khóa — phổ biến cho API.',
+        { title: 'JWT', icon: 'Lock', description: 'Token tự chứa (self-contained), ký bằng secret/khoá — phổ biến cho API.',
           resources: [ art('JWT — Introduction', 'https://jwt.io/introduction') ] },
         { title: 'OAuth 2.0 / OpenID Connect', side: 'right', description: 'Ủy quyền bên thứ ba (Đăng nhập Google...), OIDC thêm lớp xác thực danh tính.',
           resources: [ art('OAuth 2.0 Simplified', 'https://www.oauth.com/') ] },
@@ -1792,7 +1792,7 @@ const BAN_VIET_TAY: SeedRoadmap[] = [
       { label: 'Web Framework', nodes: [
         { title: 'FastAPI', subtitle: 'API hiện đại', icon: 'Zap', description: 'Async, type hint, tự sinh docs OpenAPI/Swagger.', link: cl('fastapi'),
           resources: [ off('FastAPI — Tutorial', 'https://fastapi.tiangolo.com/tutorial/') ] },
-        { title: 'Django', icon: 'Server', kind: 'alternative', side: 'right', description: 'Framework "pin sẵn" — ORM, admin, auth có sẵn, hợp app lớn.', link: cl('django'),
+        { title: 'Django', icon: 'Server', kind: 'alternative', side: 'right', description: 'Framework "đủ đồ nghề sẵn" (batteries included) — ORM, admin, auth có sẵn, hợp app lớn.', link: cl('django'),
           resources: [ off('Django Docs', 'https://docs.djangoproject.com/en/stable/'), crs('Django Girls Tutorial', 'https://tutorial.djangogirls.org/') ] },
         { title: 'Flask', kind: 'alternative', side: 'left', description: 'Micro-framework nhẹ, linh hoạt — tự chọn thư viện đi kèm.', link: ext('https://flask.palletsprojects.com/'),
           resources: [ off('Flask — Tutorial', 'https://flask.palletsprojects.com/en/stable/tutorial/') ] },

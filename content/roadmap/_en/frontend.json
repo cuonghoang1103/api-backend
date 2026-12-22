@@ -1,0 +1,800 @@
+{
+ "_": {
+  "ten": "Frontend",
+  "moTa": "The full path to becoming a frontend developer: Internet, HTML, CSS and JavaScript foundations, frameworks, CSS architecture, build tools, testing, security, SSR and GraphQL, PWAs, performance, and mobile and desktop apps."
+ },
+ "_chang": {
+  "Nền tảng Internet": {
+   "ten": "Internet Foundations",
+   "tenNgan": "Internet Foundations"
+  },
+  "HTML": {
+   "ten": "HTML",
+   "tenNgan": "HTML"
+  },
+  "CSS": {
+   "ten": "CSS",
+   "tenNgan": "CSS"
+  },
+  "JavaScript": {
+   "ten": "JavaScript",
+   "tenNgan": "JavaScript"
+  },
+  "Version Control": {
+   "ten": "Version Control",
+   "tenNgan": "Version Control"
+  },
+  "Package Managers": {
+   "ten": "Package Managers",
+   "tenNgan": "Package Managers"
+  },
+  "Chọn Framework": {
+   "ten": "Choosing a Framework",
+   "tenNgan": "Choosing a Framework"
+  },
+  "Viết CSS ở quy mô lớn": {
+   "ten": "Writing CSS at Scale",
+   "tenNgan": "Writing CSS at Scale"
+  },
+  "Linter & Formatter": {
+   "ten": "Linter & Formatter",
+   "tenNgan": "Linter & Formatter"
+  },
+  "Build Tools & Module Bundlers": {
+   "ten": "Build Tools & Module Bundlers",
+   "tenNgan": "Build Tools & Bundlers"
+  },
+  "Bảo mật Web": {
+   "ten": "Web Security",
+   "tenNgan": "Web Security"
+  },
+  "Kiểm thử (Testing)": {
+   "ten": "Testing",
+   "tenNgan": "Testing"
+  },
+  "Xác thực (Auth)": {
+   "ten": "Authentication",
+   "tenNgan": "Authentication"
+  },
+  "Kiểm tra kiểu (Type Checkers)": {
+   "ten": "Type Checkers",
+   "tenNgan": "Type Checkers"
+  },
+  "Web Components": {
+   "ten": "Web Components",
+   "tenNgan": "Web Components"
+  },
+  "Server-Side Rendering": {
+   "ten": "Server-Side Rendering",
+   "tenNgan": "Server-Side Rendering"
+  },
+  "GraphQL": {
+   "ten": "GraphQL",
+   "tenNgan": "GraphQL"
+  },
+  "PWA & Web API nâng cao": {
+   "ten": "PWAs & Advanced Web APIs",
+   "tenNgan": "PWAs & Web APIs"
+  },
+  "Hiệu năng (Performance)": {
+   "ten": "Performance",
+   "tenNgan": "Performance"
+  },
+  "Static Site Generators": {
+   "ten": "Static Site Generators",
+   "tenNgan": "Static Site Generators"
+  },
+  "Mobile & Desktop Apps": {
+   "ten": "Mobile & Desktop Apps",
+   "tenNgan": "Mobile & Desktop Apps"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  },
+  "Tiếp tục học": {
+   "ten": "Keep Learning",
+   "tenNgan": "Keep Learning"
+  }
+ },
+ "Nền tảng Internet › Internet hoạt động thế nào": {
+  "ten": "How the Internet Works",
+  "moTa": "TCP/IP, client-server, and how a request travels from the browser to the server and back."
+ },
+ "Nền tảng Internet › HTTP là gì": {
+  "ten": "What HTTP Is",
+  "moTa": "Methods (GET/POST, and so on), headers, status codes, HTTP/1.1 vs HTTP/2 vs HTTP/3."
+ },
+ "Nền tảng Internet › Tên miền (Domain) là gì": {
+  "ten": "What a Domain Name Is",
+  "moTa": "Domains, TLDs, registrars, and how to register and point a domain."
+ },
+ "Nền tảng Internet › Hosting là gì": {
+  "ten": "What Hosting Is",
+  "moTa": "Shared, VPS, and cloud hosting, and static hosting (Netlify/Vercel/Cloudflare Pages)."
+ },
+ "Nền tảng Internet › DNS hoạt động thế nào": {
+  "ten": "How DNS Works",
+  "moTa": "A/CNAME/MX records, resolvers, and propagation."
+ },
+ "Nền tảng Internet › Trình duyệt hoạt động thế nào": {
+  "ten": "How the Browser Works",
+  "moTa": "Parse HTML, build the DOM/CSSOM, then render tree, layout, paint, composite."
+ },
+ "Nền tảng Internet › Deployment": {
+  "ten": "Deployment",
+  "moTa": "Deployment is the process of moving a web application from development to a server so users can reach it. Understanding deployment lets you take charge of releasing and managing a real product's lifecycle."
+ },
+ "Nền tảng Internet › GitHub Pages": {
+  "ten": "GitHub Pages",
+  "moTa": "GitHub Pages hosts static sites directly from a GitHub repository, completely free. It suits personal blogs, portfolios, project documentation, and simple landing pages."
+ },
+ "Nền tảng Internet › Vercel": {
+  "ten": "Vercel",
+  "moTa": "Vercel is a cloud deployment platform optimized for modern JavaScript frameworks, especially Next.js, which comes from the same company. With Vercel you deploy fast, with a global CDN, automatic preview deployments, and zero configuration."
+ },
+ "Nền tảng Internet › Cloudflare": {
+  "ten": "Cloudflare",
+  "moTa": "Cloudflare provides a global CDN, Workers (edge computing), Pages (static hosting), and DDoS protection. With Cloudflare you deploy close to users with very low latency at a reasonable cost."
+ },
+ "Nền tảng Internet › Netlify": {
+  "ten": "Netlify",
+  "moTa": "Netlify is a deployment platform with built-in CI/CD, forms, edge functions, and serverless. With Netlify you deploy quickly from Git, manage environment variables, and integrate a CMS easily."
+ },
+ "Nền tảng Internet › Railway": {
+  "ten": "Railway",
+  "moTa": "Railway is a deployment platform that supports both static hosting and backends with built-in databases (Postgres, MySQL, Redis). With Railway you deploy full-stack applications fast without managing your own infrastructure."
+ },
+ "Nền tảng Internet › Render": {
+  "ten": "Render",
+  "moTa": "Render is a cloud platform for deploying web services, background workers, cron jobs, and databases. Render makes it easy to move off Heroku at a lower cost, and it supports many kinds of services."
+ },
+ "Nền tảng Internet › Claude Code": {
+  "ten": "Claude Code",
+  "moTa": "Learn to use Claude Code, the AI coding tool built by Anthropic, with full project context, multi-file editing, and an integrated terminal. It is the foundational tool for practicing AI-assisted coding in real projects."
+ },
+ "Nền tảng Internet › So sánh các công cụ AI coding": {
+  "ten": "Compare AI Coding Tools",
+  "moTa": "Compare the popular AI coding tools: Claude Code, GitHub Copilot, Cursor, Windsurf, Google Antigravity, and Tabnine. Each has its own strengths in context, speed, agent features, and pricing model, and each fits a different project size."
+ },
+ "Nền tảng Internet › How LLMs work": {
+  "ten": "How LLMs Work",
+  "moTa": "Understand the transformer mechanism, attention, tokenization, and how an LLM produces text. This background helps you tune prompts and debug output when the LLM generates wrong or incomplete code."
+ },
+ "Nền tảng Internet › AI vs Traditional Coding": {
+  "ten": "AI vs Traditional Coding",
+  "moTa": "Tell traditional hand-written coding apart from AI-assisted coding: the pros and cons, when to use AI, and when to write it yourself. It helps you avoid over-reliance on AI and keep your core skills strong."
+ },
+ "Nền tảng Internet › Tìm hiểu cơ bản về AI-assisted Coding": {
+  "ten": "Basics of AI-Assisted Coding",
+  "moTa": "Get a solid grasp of AI-assisted coding: how to interact with an LLM, the limits of AI, and the difference between a suggestion and code you can trust. This is the foundation before you go deep on specific techniques."
+ },
+ "Nền tảng Internet › Prompting Techniques": {
+  "ten": "Prompting Techniques",
+  "moTa": "Learn advanced prompting techniques: chain-of-thought, few-shot, system prompts, and breaking down complex tasks. A good prompt makes the LLM generate more accurate code, reduces iterations, and saves tokens."
+ },
+ "Nền tảng Internet › Trình duyệt xử lý mã như thế nào": {
+  "ten": "How the Browser Processes Code",
+  "moTa": "Learn how the browser parses HTML into the DOM and CSS into the CSSOM, runs JavaScript on the main thread, and builds the render tree, layout, and compositing. You need this to optimize performance and debug rendering issues."
+ },
+ "Nền tảng Internet › Thực hành chặng: Nền tảng Internet": {
+  "ten": "Stage Practice: Internet Foundations",
+  "moTa": "You can do the main work of the \"Internet Foundations\" stage on your own."
+ },
+ "Nền tảng Internet › Kiểm tra chặng: Nền tảng Internet": {
+  "ten": "Stage Check: Internet Foundations",
+  "moTa": "You know which parts of \"Internet Foundations\" you have mastered and which to revisit."
+ },
+ "HTML › HTML — Nền tảng": {
+  "ten": "HTML Fundamentals",
+  "moTa": "Semantic tags, headings, lists, tables, media, and meta tags."
+ },
+ "HTML › Viết HTML ngữ nghĩa (Semantic)": {
+  "ten": "Write Semantic HTML",
+  "moTa": "<header>/<nav>/<main>/<article>/<section>: use them for their true meaning, which is good for SEO and a11y."
+ },
+ "HTML › Form & Validation": {
+  "ten": "Form & Validation",
+  "moTa": "input types, required/pattern, and client-side validation before sending to the server."
+ },
+ "HTML › Accessibility (a11y)": {
+  "ten": "Accessibility (a11y)",
+  "moTa": "Start with semantic HTML (button, label, heading, alt), then check it yourself: keyboard operable, labeled, enough contrast, tested with a screen reader. Use ARIA only when HTML cannot express it."
+ },
+ "HTML › SEO cơ bản": {
+  "ten": "SEO Basics",
+  "moTa": "Title/meta description, sensible headings, sitemap, and structured data."
+ },
+ "HTML › Thực hành chặng: HTML": {
+  "ten": "Stage Practice: HTML",
+  "moTa": "You can do the main work of the \"HTML\" stage on your own."
+ },
+ "HTML › Kiểm tra chặng: HTML": {
+  "ten": "Stage Check: HTML",
+  "moTa": "You know which parts of \"HTML\" you have mastered and which to revisit."
+ },
+ "CSS › CSS — Nền tảng": {
+  "ten": "CSS Fundamentals",
+  "moTa": "Selectors, the box model, specificity, Flexbox, and Grid."
+ },
+ "CSS › Dựng Layout": {
+  "ten": "Build Layouts",
+  "moTa": "One-dimensional Flexbox, two-dimensional Grid, position, and legacy float: when to use which."
+ },
+ "CSS › Responsive Design": {
+  "ten": "Responsive Design",
+  "moTa": "Media queries, breakpoints, rem/vw units, and mobile-first."
+ },
+ "CSS › Antigravity": {
+  "ten": "Antigravity",
+  "moTa": "An optional step: GSAP and Motion (formerly Framer Motion) are more powerful than plain CSS transitions: timelines, stagger, SVG morphing, scrolling, and physics-based motion. Learn it once you are solid on CSS transitions and @keyframes and need complex effects. (The step name is an old label and has nothing to do with the Google Antigravity IDE.)"
+ },
+ "CSS › Thực hành chặng: CSS": {
+  "ten": "Stage Practice: CSS",
+  "moTa": "You can do the main work of the \"CSS\" stage on your own."
+ },
+ "CSS › Kiểm tra chặng: CSS": {
+  "ten": "Stage Check: CSS",
+  "moTa": "You know which parts of \"CSS\" you have mastered and which to revisit."
+ },
+ "JavaScript › JavaScript — Nền tảng": {
+  "ten": "JavaScript Fundamentals",
+  "moTa": "Variables, types, functions, arrays/objects, loops, ES modules, and closures."
+ },
+ "JavaScript › Thao tác DOM": {
+  "ten": "DOM Manipulation",
+  "moTa": "querySelector, creating and removing nodes, event listeners, and event delegation."
+ },
+ "JavaScript › Fetch API / Ajax (XHR)": {
+  "ten": "Fetch API / Ajax (XHR)",
+  "moTa": "Promises, async/await, calling APIs, and handling JSON and network errors. XHR is the old way."
+ },
+ "JavaScript › Web APIs": {
+  "ten": "Web APIs",
+  "moTa": "Web APIs are the programming interfaces the browser provides beyond core JavaScript, from Geolocation, Clipboard, and Bluetooth to WebXR. Knowing them lets you build web apps as feature-rich as native ones."
+ },
+ "JavaScript › Thực hành chặng: JavaScript": {
+  "ten": "Stage Practice: JavaScript",
+  "moTa": "You can do the main work of the \"JavaScript\" stage on your own."
+ },
+ "JavaScript › Kiểm tra chặng: JavaScript": {
+  "ten": "Stage Check: JavaScript",
+  "moTa": "You know which parts of \"JavaScript\" you have mastered and which to revisit."
+ },
+ "Version Control › Git": {
+  "ten": "Git",
+  "moTa": "Local version control: commit, branch, merge, rebase, revert."
+ },
+ "Version Control › GitHub": {
+  "ten": "GitHub",
+  "moTa": "Repo hosting, pull requests, issues, Actions (CI/CD), and Pages."
+ },
+ "Version Control › GitLab": {
+  "ten": "GitLab",
+  "moTa": "An alternative to GitHub with deep CI/CD integration, and you can self-host it."
+ },
+ "Version Control › Bitbucket": {
+  "ten": "Bitbucket",
+  "moTa": "Atlassian's Git hosting, integrated with Jira/Trello."
+ },
+ "Version Control › Hệ thống Quản lý Phiên bản (Version Control)": {
+  "ten": "Version Control Systems",
+  "moTa": "Version control is a system that remembers every change to the source code and lets many people work at once without overwriting each other. It is an essential skill for every developer."
+ },
+ "Version Control › Thực hành chặng: Version Control": {
+  "ten": "Stage Practice: Version Control",
+  "moTa": "You can do the main work of the \"Version Control\" stage on your own."
+ },
+ "Version Control › Kiểm tra chặng: Version Control": {
+  "ten": "Stage Check: Version Control",
+  "moTa": "You know which parts of \"Version Control\" you have mastered and which to revisit."
+ },
+ "Package Managers › npm": {
+  "ten": "npm",
+  "moTa": "Node.js's default package manager: package.json, semver, scripts."
+ },
+ "Package Managers › pnpm": {
+  "ten": "pnpm",
+  "moTa": "Fast installs that save disk space thanks to a content-addressable store, and a good fit for monorepos."
+ },
+ "Package Managers › yarn": {
+  "ten": "yarn",
+  "moTa": "An alternative to npm; Yarn Berry supports Plug'n'Play and workspaces."
+ },
+ "Package Managers › Bun": {
+  "ten": "Bun",
+  "moTa": "Bun is a JavaScript runtime written in Zig. It replaces Node.js and comes with a bundler, test runner, and package manager built in. Learning Bun speeds up your development workflow with much faster startup and execution."
+ },
+ "Package Managers › Thực hành chặng: Package Managers": {
+  "ten": "Stage Practice: Package Managers",
+  "moTa": "You can do the main work of the \"Package Managers\" stage on your own."
+ },
+ "Package Managers › Kiểm tra chặng: Package Managers": {
+  "ten": "Stage Check: Package Managers",
+  "moTa": "You know which parts of \"Package Managers\" you have mastered and which to revisit."
+ },
+ "Chọn Framework › React": {
+  "ten": "React",
+  "moTa": "Components, hooks, state, JSX. It has the largest ecosystem."
+ },
+ "Chọn Framework › Vue.js": {
+  "ten": "Vue.js",
+  "moTa": "Lightweight and easy to learn, with intuitive reactivity and the Composition API."
+ },
+ "Chọn Framework › Angular": {
+  "ten": "Angular",
+  "moTa": "A full framework: TypeScript-first, with DI and RxJS. It suits large and enterprise projects."
+ },
+ "Chọn Framework › Svelte": {
+  "ten": "Svelte",
+  "moTa": "A compiler instead of a virtual DOM: small bundles and a fast runtime."
+ },
+ "Chọn Framework › Solid JS": {
+  "ten": "Solid JS",
+  "moTa": "Fine-grained reactivity (similar to signals) and an API like React's, but with no virtual DOM."
+ },
+ "Chọn Framework › Qwik": {
+  "ten": "Qwik",
+  "moTa": "Resumability: defer loading JS until interaction is needed, giving near-instant TTI."
+ },
+ "Chọn Framework › Tanstack Start": {
+  "ten": "Tanstack Start",
+  "moTa": "TanStack Start is a full-stack framework built on TanStack Router and Vinxi. It supports SSR, nested routing, and end-to-end type safety. Learning it lets you build React apps with a powerful routing architecture and good DX."
+ },
+ "Chọn Framework › Chọn và học một Framework": {
+  "ten": "Choose and Learn a Framework",
+  "moTa": "Pick a framework (React, Vue, Angular, Svelte, and so on) and build a real project to master it. The choice depends on project requirements, the ecosystem, and personal preference."
+ },
+ "Chọn Framework › Thực hành chặng: Chọn Framework": {
+  "ten": "Stage Practice: Choosing a Framework",
+  "moTa": "You can do the main work of the \"Choosing a Framework\" stage on your own."
+ },
+ "Chọn Framework › Kiểm tra chặng: Chọn Framework": {
+  "ten": "Stage Check: Choosing a Framework",
+  "moTa": "You know which parts of \"Choosing a Framework\" you have mastered and which to revisit."
+ },
+ "Viết CSS ở quy mô lớn › Tailwind CSS": {
+  "ten": "Tailwind CSS",
+  "moTa": "Utility-first: build UI quickly and consistently, theme it easily, and skip naming classes."
+ },
+ "Viết CSS ở quy mô lớn › Sass/SCSS": {
+  "ten": "Sass/SCSS",
+  "moTa": "CSS with variables, nesting, mixins, and @use/@forward, which makes organizing large stylesheets easier."
+ },
+ "Viết CSS ở quy mô lớn › PostCSS": {
+  "ten": "PostCSS",
+  "moTa": "Transform CSS with JS plugins: autoprefixer, nesting, and tomorrow's CSS today."
+ },
+ "Viết CSS ở quy mô lớn › CSS Architecture — BEM": {
+  "ten": "CSS Architecture: BEM",
+  "moTa": "Block__Element--Modifier: a class naming convention that avoids conflicts and is easy to maintain."
+ },
+ "Viết CSS ở quy mô lớn › CSS-in-JS": {
+  "ten": "CSS-in-JS",
+  "moTa": "CSS-in-JS attaches styles directly to each JavaScript component. With styled-components or Emotion, it handles class conflicts and CSS scope naturally."
+ },
+ "Viết CSS ở quy mô lớn › Design Systems": {
+  "ten": "Design Systems",
+  "moTa": "A design system is a shared set of design and code resources that keeps the interface consistent across a product. Learning it helps you work well with the design team and build a reusable component library."
+ },
+ "Viết CSS ở quy mô lớn › CSS Frameworks": {
+  "ten": "CSS Frameworks",
+  "moTa": "Methods and tools for organizing CSS at scale: utility-first (Tailwind CSS), preprocessors (Sass/SCSS), architecture (BEM), and CSS-in-JS. Each approach fits a different kind of project."
+ },
+ "Viết CSS ở quy mô lớn › Thực hành chặng: Viết CSS ở quy mô lớn": {
+  "ten": "Stage Practice: Writing CSS at Scale",
+  "moTa": "You can do the main work of the \"Writing CSS at Scale\" stage on your own."
+ },
+ "Viết CSS ở quy mô lớn › Kiểm tra chặng: Viết CSS ở quy mô lớn": {
+  "ten": "Stage Check: Writing CSS at Scale",
+  "moTa": "You know which parts of \"Writing CSS at Scale\" you have mastered and which to revisit."
+ },
+ "Linter & Formatter › ESLint": {
+  "ten": "ESLint",
+  "moTa": "Catch errors and enforce JS/TS code conventions as you write, integrated with the editor and CI."
+ },
+ "Linter & Formatter › Prettier": {
+  "ten": "Prettier",
+  "moTa": "Format code automatically and consistently, and end style arguments in the team."
+ },
+ "Linter & Formatter › Biome": {
+  "ten": "Biome",
+  "moTa": "Biome is a high-performance toolchain for linting and formatting, written in Rust, that replaces ESLint + Prettier. With Biome you configure lint and format once, and it runs many times faster."
+ },
+ "Linter & Formatter › Thực hành chặng: Linter & Formatter": {
+  "ten": "Stage Practice: Linter & Formatter",
+  "moTa": "You can do the main work of the \"Linter & Formatter\" stage on your own."
+ },
+ "Linter & Formatter › Kiểm tra chặng: Linter & Formatter": {
+  "ten": "Stage Check: Linter & Formatter",
+  "moTa": "You know which parts of \"Linter & Formatter\" you have mastered and which to revisit."
+ },
+ "Build Tools & Module Bundlers › Vite": {
+  "ten": "Vite",
+  "moTa": "A dev server using native ESM (extremely fast) plus production builds with Rollup."
+ },
+ "Build Tools & Module Bundlers › esbuild": {
+  "ten": "esbuild",
+  "moTa": "A bundler/minifier written in Go: extremely fast, and the base for other tools (Vite)."
+ },
+ "Build Tools & Module Bundlers › SWC": {
+  "ten": "SWC",
+  "moTa": "A Rust compiler that replaces Babel. Next.js uses it as its default compiler."
+ },
+ "Build Tools & Module Bundlers › Webpack": {
+  "ten": "Webpack",
+  "moTa": "The classic bundler with flexible configuration (loaders/plugins). It is still common in older projects."
+ },
+ "Build Tools & Module Bundlers › Rollup": {
+  "ten": "Rollup",
+  "moTa": "A bundler tuned for libraries: good tree-shaking and compact ES module output."
+ },
+ "Build Tools & Module Bundlers › Parcel": {
+  "ten": "Parcel",
+  "moTa": "A zero-config bundler: plug it in and run. It suits quick prototypes."
+ },
+ "Build Tools & Module Bundlers › Rolldown": {
+  "ten": "Rolldown",
+  "moTa": "Rolldown is a bundler written in Rust. It shares a codebase with Oxc and is designed to replace Webpack while benefiting from the Rollup ecosystem. Knowing Rolldown lets you build fast, lightweight build pipelines for large projects."
+ },
+ "Build Tools & Module Bundlers › Docs Generation": {
+  "ten": "Docs Generation",
+  "moTa": "TypeDoc generates documentation from JSDoc comments in TypeScript, and Storybook creates a playground for UI components. Use them when a project has many components or APIs, or the team needs documentation."
+ },
+ "Build Tools & Module Bundlers › Thực hành chặng: Build Tools & Module Bundlers": {
+  "ten": "Stage Practice: Build Tools & Bundlers",
+  "moTa": "You can do the main work of the \"Build Tools & Bundlers\" stage on your own."
+ },
+ "Build Tools & Module Bundlers › Kiểm tra chặng: Build Tools & Module Bundlers": {
+  "ten": "Stage Check: Build Tools & Bundlers",
+  "moTa": "You know which parts of \"Build Tools & Bundlers\" you have mastered and which to revisit."
+ },
+ "Bảo mật Web › Web Security Basics": {
+  "ten": "Web Security Basics",
+  "moTa": "XSS, CSRF, injection: understand the common vulnerabilities so you can prevent them when you write frontend code."
+ },
+ "Bảo mật Web › CORS": {
+  "ten": "CORS",
+  "moTa": "The same-origin policy, preflight requests, and the Access-Control-Allow-* headers."
+ },
+ "Bảo mật Web › HTTPS": {
+  "ten": "HTTPS",
+  "moTa": "The TLS handshake, certificates, and why every production site needs HTTPS."
+ },
+ "Bảo mật Web › Content Security Policy (CSP)": {
+  "ten": "Content Security Policy (CSP)",
+  "moTa": "A header that blocks unknown scripts and styles from running on the page, an extra layer of defense against XSS."
+ },
+ "Bảo mật Web › OWASP Security Risks": {
+  "ten": "OWASP Security Risks",
+  "moTa": "A regularly updated list of web security risks: a checklist for every frontend developer."
+ },
+ "Bảo mật Web › Cache-Control": {
+  "ten": "Cache-Control",
+  "moTa": "Cache-Control is an HTTP header that controls how browsers and CDNs cache resources. Using it correctly improves performance (fewer requests) and makes sure users get fresh content when they need it."
+ },
+ "Bảo mật Web › Thực hành chặng: Bảo mật Web": {
+  "ten": "Stage Practice: Web Security",
+  "moTa": "You can do the main work of the \"Web Security\" stage on your own."
+ },
+ "Bảo mật Web › Kiểm tra chặng: Bảo mật Web": {
+  "ten": "Stage Check: Web Security",
+  "moTa": "You know which parts of \"Web Security\" you have mastered and which to revisit."
+ },
+ "Kiểm thử (Testing) › Testing": {
+  "ten": "Testing",
+  "moTa": "Unit (Vitest/Jest), component (Testing Library), and E2E (Playwright/Cypress)."
+ },
+ "Kiểm thử (Testing) › Vitest": {
+  "ten": "Vitest",
+  "moTa": "A test runner for projects that use Vite: fast, with a Jest-compatible API."
+ },
+ "Kiểm thử (Testing) › Jest": {
+  "ten": "Jest",
+  "moTa": "The most popular test framework for JS/React, with snapshots and mocks built in."
+ },
+ "Kiểm thử (Testing) › Playwright": {
+  "ten": "Playwright",
+  "moTa": "Microsoft's cross-browser E2E testing (Chromium/Firefox/WebKit) with strong auto-waiting."
+ },
+ "Kiểm thử (Testing) › Cypress": {
+  "ten": "Cypress",
+  "moTa": "E2E and component tests that run in a real browser, with an intuitive developer experience."
+ },
+ "Kiểm thử (Testing) › Thực hành chặng: Kiểm thử": {
+  "ten": "Stage Practice: Testing",
+  "moTa": "You can do the main work of the \"Testing\" stage on your own."
+ },
+ "Kiểm thử (Testing) › Kiểm tra chặng: Kiểm thử": {
+  "ten": "Stage Check: Testing",
+  "moTa": "You know which parts of \"Testing\" you have mastered and which to revisit."
+ },
+ "Xác thực (Auth) › Authentication Strategies": {
+  "ten": "Authentication Strategies",
+  "moTa": "Session cookies, JWT, OAuth2/OIDC (Google sign-in and so on). Choose the right one for your use case."
+ },
+ "Xác thực (Auth) › Thực hành chặng: Xác thực": {
+  "ten": "Stage Practice: Authentication",
+  "moTa": "You can do the main work of the \"Authentication\" stage on your own."
+ },
+ "Xác thực (Auth) › Kiểm tra chặng: Xác thực": {
+  "ten": "Stage Check: Authentication",
+  "moTa": "You know which parts of \"Authentication\" you have mastered and which to revisit."
+ },
+ "Kiểm tra kiểu (Type Checkers) › TypeScript": {
+  "ten": "TypeScript",
+  "moTa": "Static types, interfaces, and generics: catch errors early and keep large projects maintainable."
+ },
+ "Kiểm tra kiểu (Type Checkers) › TypeScript — Kiểm tra kiểu tĩnh": {
+  "ten": "TypeScript: Static Type Checking",
+  "moTa": "TypeScript extends JavaScript with a static type system, catching errors as you write code instead of at runtime. It is especially valuable in large projects and is the default language of many modern frontend frameworks."
+ },
+ "Kiểm tra kiểu (Type Checkers) › Thực hành chặng: Kiểm tra kiểu": {
+  "ten": "Stage Practice: Type Checkers",
+  "moTa": "You can do the main work of the \"Type Checkers\" stage on your own."
+ },
+ "Kiểm tra kiểu (Type Checkers) › Kiểm tra chặng: Kiểm tra kiểu": {
+  "ten": "Stage Check: Type Checkers",
+  "moTa": "You know which parts of \"Type Checkers\" you have mastered and which to revisit."
+ },
+ "Web Components › HTML Templates": {
+  "ten": "HTML Templates",
+  "moTa": "<template> marks HTML that is not rendered right away. You clone it with JS when needed."
+ },
+ "Web Components › Shadow DOM": {
+  "ten": "Shadow DOM",
+  "moTa": "A child DOM that isolates its styles and markup from the main page. It is the foundation of web components."
+ },
+ "Web Components › Custom Elements": {
+  "ten": "Custom Elements",
+  "moTa": "Define your own HTML tags (<my-widget>) with JS logic attached."
+ },
+ "Web Components › Thực hành chặng: Web Components": {
+  "ten": "Stage Practice: Web Components",
+  "moTa": "You can do the main work of the \"Web Components\" stage on your own."
+ },
+ "Web Components › Kiểm tra chặng: Web Components": {
+  "ten": "Stage Check: Web Components",
+  "moTa": "You know which parts of \"Web Components\" you have mastered and which to revisit."
+ },
+ "Server-Side Rendering › SSR là gì": {
+  "ten": "What SSR Is",
+  "moTa": "Render HTML on the server before sending it to the browser: good SEO and a fast first paint."
+ },
+ "Server-Side Rendering › Next.js": {
+  "ten": "Next.js",
+  "moTa": "SSR/SSG/ISR, the App Router, API routes, and SEO and image optimization."
+ },
+ "Server-Side Rendering › Nuxt.js": {
+  "ten": "Nuxt.js",
+  "moTa": "SSR/SSG for Vue: file-based routing, auto-imports, and a rich module ecosystem."
+ },
+ "Server-Side Rendering › SvelteKit": {
+  "ten": "SvelteKit",
+  "moTa": "Svelte's official meta-framework: routing, SSR, and adapters for deploying to many platforms."
+ },
+ "Server-Side Rendering › Astro": {
+  "ten": "Astro",
+  "moTa": "Content-first: \"islands architecture,\" ships almost no JS by default, and is extremely fast."
+ },
+ "Server-Side Rendering › react-router": {
+  "ten": "react-router",
+  "moTa": "Client-side routing for React (when you are not using the Next.js App Router)."
+ },
+ "Server-Side Rendering › Streamed Responses": {
+  "ten": "Streamed Responses",
+  "moTa": "Streamed responses send an HTTP response in chunks instead of waiting for all the data to be ready. This technique noticeably improves perceived performance and First Contentful Paint."
+ },
+ "Server-Side Rendering › Thực hành chặng: Server-Side Rendering": {
+  "ten": "Stage Practice: Server-Side Rendering",
+  "moTa": "You can do the main work of the \"Server-Side Rendering\" stage on your own."
+ },
+ "Server-Side Rendering › Kiểm tra chặng: Server-Side Rendering": {
+  "ten": "Stage Check: Server-Side Rendering",
+  "moTa": "You know which parts of \"Server-Side Rendering\" you have mastered and which to revisit."
+ },
+ "GraphQL › GraphQL": {
+  "ten": "GraphQL",
+  "moTa": "A query language that replaces REST: the client picks the fields it needs, with a single endpoint."
+ },
+ "GraphQL › Apollo Client": {
+  "ten": "Apollo Client",
+  "moTa": "The most popular GraphQL client: a normalized cache and the useQuery/useMutation hooks."
+ },
+ "GraphQL › Relay Modern": {
+  "ten": "Relay Modern",
+  "moTa": "Meta's GraphQL client: high performance and tightly tied to fragment colocation."
+ },
+ "GraphQL › Thực hành chặng: GraphQL": {
+  "ten": "Stage Practice: GraphQL",
+  "moTa": "You can do the main work of the \"GraphQL\" stage on your own."
+ },
+ "GraphQL › Kiểm tra chặng: GraphQL": {
+  "ten": "Stage Check: GraphQL",
+  "moTa": "You know which parts of \"GraphQL\" you have mastered and which to revisit."
+ },
+ "PWA & Web API nâng cao › PWA — Progressive Web Apps": {
+  "ten": "PWA: Progressive Web Apps",
+  "moTa": "Web apps that install like native apps: a manifest, a service worker, and offline support."
+ },
+ "PWA & Web API nâng cao › Service Workers": {
+  "ten": "Service Workers",
+  "moTa": "A background proxy between the app and the network: caching, push notifications, and offline-first."
+ },
+ "PWA & Web API nâng cao › Web Sockets": {
+  "ten": "Web Sockets",
+  "moTa": "A two-way real-time channel (chat, live updates) instead of constant polling."
+ },
+ "PWA & Web API nâng cao › Server-Sent Events": {
+  "ten": "Server-Sent Events",
+  "moTa": "A one-way server-to-client channel over plain HTTP. It is lighter than WebSocket for streaming notifications."
+ },
+ "PWA & Web API nâng cao › Storage (LocalStorage/IndexedDB)": {
+  "ten": "Storage (LocalStorage/IndexedDB)",
+  "moTa": "Store data on the client: localStorage is simple, and IndexedDB handles large or structured data."
+ },
+ "PWA & Web API nâng cao › Notifications / Location / Payments": {
+  "ten": "Notifications / Location / Payments",
+  "moTa": "Web APIs for push notifications, location (Geolocation), and payments (Payment Request)."
+ },
+ "PWA & Web API nâng cao › Progressive Web Apps (PWA)": {
+  "ten": "Progressive Web Apps (PWA)",
+  "moTa": "A PWA is a web app that uses a service worker, a web app manifest, and HTTPS to deliver a near-native experience: it can be installed to the home screen, work offline, and send push notifications. Use it when you need high user engagement and access that does not depend on the network."
+ },
+ "PWA & Web API nâng cao › Thực hành chặng: PWA & Web API nâng cao": {
+  "ten": "Stage Practice: PWAs & Web APIs",
+  "moTa": "You can do the main work of the \"PWAs & Web APIs\" stage on your own."
+ },
+ "PWA & Web API nâng cao › Kiểm tra chặng: PWA & Web API nâng cao": {
+  "ten": "Stage Check: PWAs & Web APIs",
+  "moTa": "You know which parts of \"PWAs & Web APIs\" you have mastered and which to revisit."
+ },
+ "Hiệu năng (Performance) › Web Performance": {
+  "ten": "Web Performance",
+  "moTa": "Core Web Vitals (LCP/INP/CLS), lazy loading, code splitting, and caching."
+ },
+ "Hiệu năng (Performance) › Performance Metrics & RAIL": {
+  "ten": "Performance Metrics & RAIL",
+  "moTa": "The RAIL model (Response, Animation, Idle, Load) measures the experience as users perceive it."
+ },
+ "Hiệu năng (Performance) › Using Lighthouse": {
+  "ten": "Using Lighthouse",
+  "moTa": "Automated audits of Performance, SEO, Accessibility, and Best Practices right in Chrome DevTools."
+ },
+ "Hiệu năng (Performance) › Using DevTools": {
+  "ten": "Using DevTools",
+  "moTa": "The Network, Performance, and Elements tabs: profiling and debugging directly in the browser."
+ },
+ "Hiệu năng (Performance) › Sử dụng DevTools": {
+  "ten": "Use DevTools",
+  "moTa": "Chrome DevTools has several panels: Elements edits CSS, Console debugs JS, Network tracks requests, and Application manages storage and service workers. Use DevTools to debug, profile, and optimize performance every day."
+ },
+ "Hiệu năng (Performance) › Thực hành chặng: Hiệu năng": {
+  "ten": "Stage Practice: Performance",
+  "moTa": "You can do the main work of the \"Performance\" stage on your own."
+ },
+ "Hiệu năng (Performance) › Kiểm tra chặng: Hiệu năng": {
+  "ten": "Stage Check: Performance",
+  "moTa": "You know which parts of \"Performance\" you have mastered and which to revisit."
+ },
+ "Static Site Generators › Static Site Generators": {
+  "ten": "Static Site Generators",
+  "moTa": "Build static HTML ahead of time (at build time): fast, cheap, and good for SEO. Next.js, Nuxt, and Astro all support SSG."
+ },
+ "Static Site Generators › Eleventy (11ty)": {
+  "ten": "Eleventy (11ty)",
+  "moTa": "A minimal SSG that does not tie you to a framework. Use it for blogs and documentation sites."
+ },
+ "Static Site Generators › Tạo trang tĩnh (SSG)": {
+  "ten": "Build Static Sites (SSG)",
+  "moTa": "Static site generation (SSG) renders every HTML page at build time and produces static files that are served right away. Unlike SSR, which runs on the server for each request, SSG gives the best performance and low hosting costs thanks to a CDN."
+ },
+ "Static Site Generators › VuePress": {
+  "ten": "VuePress",
+  "moTa": "VuePress is a Vue-based platform that builds documentation sites from Markdown. It generates navigation, a sidebar, and search automatically. It is popular in the Vue community and has a rich plugin ecosystem."
+ },
+ "Static Site Generators › Thực hành chặng: Static Site Generators": {
+  "ten": "Stage Practice: Static Site Generators",
+  "moTa": "You can do the main work of the \"Static Site Generators\" stage on your own."
+ },
+ "Static Site Generators › Kiểm tra chặng: Static Site Generators": {
+  "ten": "Stage Check: Static Site Generators",
+  "moTa": "You know which parts of \"Static Site Generators\" you have mastered and which to revisit."
+ },
+ "Mobile & Desktop Apps › React Native": {
+  "ten": "React Native",
+  "moTa": "Use React to build truly native iOS/Android apps (not a webview)."
+ },
+ "Mobile & Desktop Apps › Flutter": {
+  "ten": "Flutter",
+  "moTa": "Google's framework (Dart): one codebase for mobile, web, and desktop, with the UI drawn by its own engine."
+ },
+ "Mobile & Desktop Apps › Ionic": {
+  "ten": "Ionic",
+  "moTa": "Hybrid apps built with web technology (HTML/CSS/JS) and packaged as native through Capacitor."
+ },
+ "Mobile & Desktop Apps › Electron": {
+  "ten": "Electron",
+  "moTa": "Package a web app as a desktop app (Chromium + Node.js). VS Code and Slack use it."
+ },
+ "Mobile & Desktop Apps › Tauri": {
+  "ten": "Tauri",
+  "moTa": "A much lighter alternative to Electron, using the operating system's webview and a Rust backend."
+ },
+ "Mobile & Desktop Apps › Ứng dụng đa nền tảng": {
+  "ten": "Cross-Platform Apps",
+  "moTa": "Learn cross-platform development strategies (React Native, Flutter, Ionic) to build mobile apps from a single codebase. You know how to balance native performance, code sharing, and user experience."
+ },
+ "Mobile & Desktop Apps › Thực hành chặng: Mobile & Desktop Apps": {
+  "ten": "Stage Practice: Mobile & Desktop Apps",
+  "moTa": "You can do the main work of the \"Mobile & Desktop Apps\" stage on your own."
+ },
+ "Mobile & Desktop Apps › Kiểm tra chặng: Mobile & Desktop Apps": {
+  "ten": "Stage Check: Mobile & Desktop Apps",
+  "moTa": "You know which parts of \"Mobile & Desktop Apps\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: giao diện đặt phòng lab hoàn chỉnh": {
+  "ten": "Project: A Complete Lab Booking Interface",
+  "moTa": "You have a complete React interface running for real."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ },
+ "Tiếp tục học › Data Structures & Algorithms": {
+  "ten": "Data Structures & Algorithms",
+  "moTa": "Algorithmic thinking. Practice it visually on the Algorithms and LeetCode pages."
+ },
+ "Tiếp tục học › Tiếp: Backend / Full Stack": {
+  "ten": "Next: Backend / Full Stack",
+  "moTa": "Want to go full stack? See the Backend or Full Stack roadmap."
+ },
+ "Tiếp tục học › AI-assisted coding cho Frontend": {
+  "ten": "AI-Assisted Coding for Frontend",
+  "moTa": "Cursor, Copilot, and Claude Code generate UI and components quickly. You still need the fundamentals above to judge what is right and wrong."
+ },
+ "Tiếp tục học › AI Provider": {
+  "ten": "AI Provider",
+  "moTa": "Compare the leading LLM providers: Claude (Anthropic), GitHub Copilot (OpenAI), and Gemini (Google). Each provider has different models, pricing, rate limits, and strengths for specific coding tasks."
+ },
+ "Tiếp tục học › Code Reviews với AI": {
+  "ten": "Code Review with AI",
+  "moTa": "Use AI to review code: find bugs, security vulnerabilities, and code smells, and suggest improvements. Combine AI review with human review to raise quality without slowing the process."
+ },
+ "Tiếp tục học › Implementing AI": {
+  "ten": "Implementing AI",
+  "moTa": "Learn to integrate AI into web applications: calling the OpenAI and Anthropic APIs, streaming responses, error handling, rate limiting, and fallback strategies. Apply it to real features such as smart search and content generation."
+ },
+ "Tiếp tục học › Refactoring với AI": {
+  "ten": "Refactoring with AI",
+  "moTa": "Use AI to help with refactoring: analyze dependencies, suggest extractions, rename with context, split components, and optimize performance. AI makes refactoring faster and reduces the risk of regressions."
+ },
+ "Tiếp tục học › AI Agents": {
+  "ten": "AI Agents",
+  "moTa": "Learn the idea of an AI agent: autonomous task execution, tool use, and multi-step reasoning. Tools such as Claude Code, Copilot, and Cursor already support agentic workflows, so you can build automated processes for frontend development."
+ },
+ "Tiếp tục học › MCP — Model Context Protocol": {
+  "ten": "MCP: Model Context Protocol",
+  "moTa": "Learn MCP (Model Context Protocol), the standard protocol for connecting AI models to external tools and data sources. Deploy an MCP server to extend what an AI coding assistant can do in a frontend project."
+ },
+ "Tiếp tục học › Skills — Phát triển kỹ năng AI": {
+  "ten": "Skills: Build Your AI Skills",
+  "moTa": "Build the skills of working with AI: writing effective prompts, debugging AI output, iterative refinement, and applying AI in the right context. These skills help you get the most from AI in your daily workflow."
+ },
+ "Tiếp tục học › OpenAI SDK": {
+  "ten": "OpenAI SDK",
+  "moTa": "Use the OpenAI SDK (JavaScript/Python) to call the API for text generation, chatbots, or embeddings. Keep the API key secure on the server, and understand pricing and rate limits."
+ },
+ "Tiếp tục học › Applications": {
+  "ten": "Applications",
+  "moTa": "Once you have enough Frontend skills, you can expand in several directions: complex web apps (SSR, GraphQL), mobile apps (React Native), or desktop apps (Tauri, Electron)."
+ },
+ "Tiếp tục học › Thực hành chặng: Tiếp tục học": {
+  "ten": "Stage Practice: Keep Learning",
+  "moTa": "You can do the main work of the \"Keep Learning\" stage on your own."
+ },
+ "Tiếp tục học › Kiểm tra chặng: Tiếp tục học": {
+  "ten": "Stage Check: Keep Learning",
+  "moTa": "You know which parts of \"Keep Learning\" you have mastered and which to revisit."
+ }
+}

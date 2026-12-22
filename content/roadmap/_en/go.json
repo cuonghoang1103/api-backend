@@ -1,0 +1,788 @@
+{
+ "_": {
+  "ten": "Go",
+  "moTa": "The full Go path: basic syntax, data types, pointers, control flow, functions, structs, interfaces and generics, error handling, concurrency (goroutines and channels), tooling, testing, web frameworks, databases, CLI apps and deployment."
+ },
+ "_chang": {
+  "Giới thiệu": {
+   "ten": "Introduction",
+   "tenNgan": "Introduction"
+  },
+  "Cú pháp cơ bản": {
+   "ten": "Basic Syntax",
+   "tenNgan": "Basic Syntax"
+  },
+  "Hàm & Cấu trúc dữ liệu": {
+   "ten": "Functions & Data Structures",
+   "tenNgan": "Functions & Data Structures"
+  },
+  "Error Handling": {
+   "ten": "Error Handling",
+   "tenNgan": "Error Handling"
+  },
+  "Concurrency": {
+   "ten": "Concurrency",
+   "tenNgan": "Concurrency"
+  },
+  "Modules & Tooling": {
+   "ten": "Modules & Tooling",
+   "tenNgan": "Modules & Tooling"
+  },
+  "Web & Database": {
+   "ten": "Web & Database",
+   "tenNgan": "Web & Database"
+  },
+  "CLI & Nâng cao": {
+   "ten": "CLI & Advanced Topics",
+   "tenNgan": "CLI & Advanced Topics"
+  },
+  "Triển khai": {
+   "ten": "Deployment",
+   "tenNgan": "Deployment"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Giới thiệu › Introduction to Go & Why use it": {
+  "ten": "Introduction to Go & Why Use It",
+  "moTa": "Statically compiled, garbage collected, concise syntax, and built-in concurrency: ideal for microservices and CLIs."
+ },
+ "Giới thiệu › Cài đặt & Hello World": {
+  "ten": "Installation and Hello World",
+  "moTa": "The go toolchain, go run, and go build, which produces a single static binary."
+ },
+ "Giới thiệu › Lịch sử của Go": {
+  "ten": "History of Go",
+  "moTa": "Learn where Go comes from: it was developed by Robert Griesemer, Rob Pike and Ken Thompson at Google. Knowing the context that led to the language helps you grasp its design philosophy."
+ },
+ "Giới thiệu › Interfaces Basics (Giao diện cơ bản)": {
+  "ten": "Interface Basics",
+  "moTa": "An interface defines the set of methods a type must have. In Go, a type implements an interface automatically when it has all the methods; there is no implements keyword. An interface is nil only when both its type and its value are nil."
+ },
+ "Giới thiệu › Empty Interfaces (interface{})": {
+  "ten": "Empty Interfaces (Interface{})",
+  "moTa": "The empty interface (interface{}) defines no methods, so every type satisfies it. Use it when you need to accept a value whose type is not known in advance, for example fmt.Print, JSON marshal/unmarshal, or a plugin system. Since Go 1.18, prefer any over interface{}."
+ },
+ "Giới thiệu › Embedding Interfaces (Nhúng giao diện)": {
+  "ten": "Embedding Interfaces",
+  "moTa": "Go supports embedding an interface in another interface to create a new interface that combines their methods. It is how Go imitates inheritance: it avoids duplication and lets you reuse and compose interfaces flexibly."
+ },
+ "Giới thiệu › Type Assertions": {
+  "ten": "Type Assertions",
+  "moTa": "The type assertion v.(*T) extracts the concrete value from an interface. If the interface does not hold type T, it panics, so use the safe form v, ok := i.(T) to check first. You need it when you work with the concrete value inside an interface."
+ },
+ "Giới thiệu › Type Switch": {
+  "ten": "Type Switch",
+  "moTa": "A type switch (switch v.(type)) checks the real type inside an interface at run time. Combine it with type cases to handle each type differently. It is often used in CLI argument parsing, middleware, or the logging layer."
+ },
+ "Giới thiệu › Tại sao dùng Generics": {
+  "ten": "Why Use Generics",
+  "moTa": "Before generics, writing polymorphic functions with interface{} lost type safety, and errors showed up only at run time. Generics let you write code reusable across many types while still type-checking at compile time, and avoid unsafe type assertions and reflection."
+ },
+ "Giới thiệu › Generic Functions (Hàm generic)": {
+  "ten": "Generic Functions",
+  "moTa": "A generic function declares a type parameter [T any] in its signature. You call it with a specific type or let Go infer the type. Example: func Reverse[T any](s []T) []T. It lets you write utility functions without duplicating code for each type."
+ },
+ "Giới thiệu › Generic Types & Interfaces (Kiểu generic)": {
+  "ten": "Generic Types and Interfaces",
+  "moTa": "Besides functions, Go lets you define generic types such as structs, interfaces and type aliases. Use them to build generic data structures (stack, tree, cache) or generic interfaces that describe shared behavior constraints."
+ },
+ "Giới thiệu › Type Constraints (Ràng buộc kiểu)": {
+  "ten": "Type Constraints",
+  "moTa": "A type constraint limits the valid argument types for a type parameter. Use an interface with methods to require specific behavior (for example comparable, fmt.Stringer). The ~ operator specifies an underlying type (for example ~int), so new types derived from that type are accepted too."
+ },
+ "Giới thiệu › Type Inference (Suy luận kiểu)": {
+  "ten": "Type Inference",
+  "moTa": "Go infers generic types from the arguments you pass when there is enough information. But when you call a generic function with no arguments (like New[T]()), you must give the type explicitly: New[int](). Knowing the inference rules helps you avoid compile errors and write shorter code."
+ },
+ "Giới thiệu › Các usecase phổ biến của Go": {
+  "ten": "Common Use Cases for Go",
+  "moTa": "Go is widely used for web services, CLI tools, network programming and cloud infrastructure (Kubernetes, Docker, Terraform). Knowing these use cases shapes how you think when you learn the language."
+ },
+ "Giới thiệu › I/O & File Handling trong Standard Library": {
+  "ten": "I/O & File Handling in Standard Library",
+  "moTa": "Go provides complete standard packages for I/O: flag for command-line arguments, time for time handling, encoding/json for serialization and deserialization, os for operating system file operations, and bufio for high-performance buffered I/O."
+ },
+ "Giới thiệu › Structured Logging với slog": {
+  "ten": "Structured Logging with slog",
+  "moTa": "Since Go 1.21, the log/slog package provides built-in structured logging. slog supports JSON and text handlers, log levels and contextual fields, which is enough to replace third-party libraries for most applications."
+ },
+ "Giới thiệu › Go Versioning & Toolchain": {
+  "ten": "Go Versioning & Toolchain",
+  "moTa": "Learn how Go manages versions through go version, GOROOT, GOPATH and the bundled toolchain (go build, go run, go env). It is the foundation for understanding how everything works in the Go ecosystem."
+ },
+ "Giới thiệu › Cài đặt môi trường (Setting up the Environment)": {
+  "ten": "Setting up the Environment",
+  "moTa": "Install the Go toolchain and an editor (VS Code with the Go extension, or GoLand), and confirm the environment works with the go version command. Use it when you start your first Go project."
+ },
+ "Giới thiệu › Chương trình Hello World": {
+  "ten": "Hello World Program",
+  "moTa": "Write your first Go program with a main function in package main, using fmt.Println to print to the screen. Use it to confirm your environment works and to understand the basic structure of a Go program."
+ },
+ "Giới thiệu › Thực hành chặng: Giới thiệu": {
+  "ten": "Stage Practice: Introduction",
+  "moTa": "You can do the main work of the \"Introduction\" stage on your own."
+ },
+ "Giới thiệu › Kiểm tra chặng: Giới thiệu": {
+  "ten": "Stage Check: Introduction",
+  "moTa": "You know which parts of \"Introduction\" you have mastered and which to revisit."
+ },
+ "Cú pháp cơ bản › Variables, Constants & Data Types": {
+  "ten": "Variables, Constants & Data Types",
+  "moTa": "var and :=, const and iota, and the number, string and boolean types."
+ },
+ "Cú pháp cơ bản › Conditionals, Loops & Switch": {
+  "ten": "Conditionals, Loops & Switch",
+  "moTa": "if/else, for (Go has only one kind of loop), and switch with no break needed."
+ },
+ "Cú pháp cơ bản › Arrays, Slices & Maps": {
+  "ten": "Arrays, Slices & Maps",
+  "moTa": "A slice is a dynamic \"view\" over an array; a map is a built-in hash table."
+ },
+ "Cú pháp cơ bản › Pointers": {
+  "ten": "Pointers",
+  "moTa": "& takes an address and * dereferences. Go has no pointer arithmetic like C."
+ },
+ "Cú pháp cơ bản › Câu lệnh go": {
+  "ten": "The Go Command",
+  "moTa": "The go command is the tool for managing source code, downloading packages, and building, running and testing Go programs. Knowing go build, go run, go test and go get well lets you work effectively from the start."
+ },
+ "Cú pháp cơ bản › var vs :=": {
+  "ten": "var vs :=",
+  "moTa": "Use var when you declare with an explicit type or at package level; use := inside functions with automatic type inference. Knowing which to use avoids compile errors and gives cleaner code."
+ },
+ "Cú pháp cơ bản › Zero Values": {
+  "ten": "Zero Values",
+  "moTa": "A variable in Go always has a default value if you do not assign one: 0 for numbers, false for bool, \"\" for string, and nil for pointers, interfaces, slices, maps, channels and functions. Zero values help you avoid garbage values and crashes."
+ },
+ "Cú pháp cơ bản › Scope và Shadowing": {
+  "ten": "Scope and Shadowing",
+  "moTa": "Shadowing happens when a variable in an inner scope hides a variable with the same name in an outer scope. Knowing how Go detects shadowing with go vet helps you avoid subtle bugs that are hard to find."
+ },
+ "Cú pháp cơ bản › Raw String Literals": {
+  "ten": "Raw String Literals",
+  "moTa": "A raw string literal uses backticks (``) and keeps the content as is, with no escape processing. It is useful for regex, SQL, embedded JSON and cross-platform file paths without doubling backslashes."
+ },
+ "Cú pháp cơ bản › Interpreted String Literals": {
+  "ten": "Interpreted String Literals",
+  "moTa": "An interpreted string literal uses double quotes (\"\") and processes escape characters such as \\n, \\t and \\\\n. It is the most common string form in Go when you need formatted text."
+ },
+ "Cú pháp cơ bản › Type Conversion": {
+  "ten": "Type Conversion",
+  "moTa": "Go requires explicit type conversion, with no implicit casts. Syntax: Type(value). Mixing different numeric types in an operation is a compile error, which forces you to control precision loss."
+ },
+ "Cú pháp cơ bản › Commands & Docs": {
+  "ten": "Commands & Docs",
+  "moTa": "go doc shows documentation in the terminal; go help gives help on commands; pkg.go.dev is the online documentation library. Reading documentation is an essential skill for teaching yourself Go effectively."
+ },
+ "Cú pháp cơ bản › Chuyển đổi Slice thành Array": {
+  "ten": "Converting a Slice to an Array",
+  "moTa": "In Go, slices and arrays are different types, so you cannot cast one directly to the other. You have to create an array and copy the elements over. You need this technique when you work with an API that requires a fixed-size array type."
+ },
+ "Cú pháp cơ bản › Chuyển đổi Array thành Slice": {
+  "ten": "Converting an Array to a Slice",
+  "moTa": "Arrays in Go are always passed by value, while slices are passed by reference. Knowing how to create a slice from an array saves memory because you share the backing array instead of copying the data."
+ },
+ "Cú pháp cơ bản › Strings": {
+  "ten": "Strings",
+  "moTa": "A string in Go is a read-only slice of bytes. Understanding how string, rune and byte relate lets you handle Unicode characters correctly and avoid errors when you count the length or slice a Vietnamese string."
+ },
+ "Cú pháp cơ bản › Maps": {
+  "ten": "Maps",
+  "moTa": "A map in Go is a hash map. Knowing how to check whether a key exists, that the zero value of a map is nil, and how to avoid race conditions on concurrent reads and writes is essential foundational knowledge."
+ },
+ "Cú pháp cơ bản › Embedding Structs": {
+  "ten": "Embedding Structs",
+  "moTa": "Go has no class-style inheritance and uses embedding: placing one struct inside another. The fields and methods of the embedded struct are \"promoted\" to the outer struct, the most common code-reuse mechanism in Go."
+ },
+ "Cú pháp cơ bản › Closures (Hàm bậc cao)": {
+  "ten": "Closures",
+  "moTa": "A closure is a function that can access variables from outside the scope where it is declared. It is the basis for building factory functions, callbacks and functional patterns in Go."
+ },
+ "Cú pháp cơ bản › Call by Value (Truyền tham số theo giá trị)": {
+  "ten": "Call by Value",
+  "moTa": "Go always passes arguments by value: a copy of the data is made and passed to the function. Understanding this mechanism clears up misunderstandings about pointers and mutating data, especially with slices, maps and channels, because they hold a header inside."
+ },
+ "Cú pháp cơ bản › Pointers Basics (Con trỏ cơ bản)": {
+  "ten": "Pointer Basics",
+  "moTa": "A pointer holds the memory address of a value. The & operator takes an address, and * dereferences it to read or write the value. Pointers let you pass large data without copying and let a function mutate its argument."
+ },
+ "Cú pháp cơ bản › Pointers with Structs (Con trỏ và Struct)": {
+  "ten": "Pointers with Structs",
+  "moTa": "You usually create a struct with &StructName{} or new(StructName) to get a pointer instead of a value. Passing *Struct to a function avoids copying the whole struct and lets you change its fields directly."
+ },
+ "Cú pháp cơ bản › Pointers with Maps & Slices": {
+  "ten": "Pointers with Maps & Slices",
+  "moTa": "Slices and maps are reference types internally: they hold a header with a pointer to the real data. When you pass a slice or map to a function, the header is copied but the underlying data is shared. Understanding this clears up confusion between pointers and reference types."
+ },
+ "Cú pháp cơ bản › Memory Management & Garbage Collection": {
+  "ten": "Memory Management & Garbage Collection",
+  "moTa": "Go allocates on the stack or heap automatically and runs the garbage collector to reclaim memory that is no longer used. Use go build -gcflags='-m' to see the escape analysis, which shows when a variable escapes to the heap and helps you avoid unnecessary allocations."
+ },
+ "Cú pháp cơ bản › Câu lệnh if-else": {
+  "ten": "If-Else Statement",
+  "moTa": "Use if with a boolean condition. It supports else if and else, and lets you initialize a variable before the condition with the form if statement; condition. Use it to branch your logic on a boolean value."
+ },
+ "Cú pháp cơ bản › Duyệt Map (Iterating Maps)": {
+  "ten": "Iterating Over Maps",
+  "moTa": "Use for key, value := range myMap to go through all key-value pairs, in random order. Use it when you need to access or process every element in a map."
+ },
+ "Cú pháp cơ bản › Duyệt chuỗi (Iterating Strings)": {
+  "ten": "Iterating Over Strings",
+  "moTa": "Use for i, r := range str to go through a string by rune (Unicode code point), not by byte. Use it when you handle Vietnamese strings or multi-byte Unicode characters."
+ },
+ "Cú pháp cơ bản › Câu lệnh break": {
+  "ten": "The break Statement",
+  "moTa": "Use break to leave a for loop or a switch/select right away. Use it to stop a loop early once you have found the result you want."
+ },
+ "Cú pháp cơ bản › Câu lệnh continue": {
+  "ten": "The continue Statement",
+  "moTa": "Use continue to skip the rest of a for loop body and move to the next iteration. Use it when you want to skip processing certain elements in the loop."
+ },
+ "Cú pháp cơ bản › Câu lệnh goto": {
+  "ten": "The goto Statement",
+  "moTa": "Use goto label to jump to a label in the same function. It breaks normal control structure and is hard to maintain. Use it only when you need to leave several nested for loops at once (or avoid it entirely)."
+ },
+ "Cú pháp cơ bản › Thực hành chặng: Cú pháp cơ bản": {
+  "ten": "Stage Practice: Basic Syntax",
+  "moTa": "You can do the main work of the \"Basic Syntax\" stage on your own."
+ },
+ "Cú pháp cơ bản › Kiểm tra chặng: Cú pháp cơ bản": {
+  "ten": "Stage Check: Basic Syntax",
+  "moTa": "You know which parts of \"Basic Syntax\" you have mastered and which to revisit."
+ },
+ "Hàm & Cấu trúc dữ liệu › Functions & Multiple Return Values": {
+  "ten": "Functions & Multiple Return Values",
+  "moTa": "Functions returning several values (value, error) are the standard Go pattern."
+ },
+ "Hàm & Cấu trúc dữ liệu › Structs & Methods": {
+  "ten": "Structs & Methods",
+  "moTa": "A struct replaces a class; methods attach through a receiver (value or pointer)."
+ },
+ "Hàm & Cấu trúc dữ liệu › Interfaces": {
+  "ten": "Interfaces",
+  "moTa": "Implicit: you do not declare \"implements\" as in Java."
+ },
+ "Hàm & Cấu trúc dữ liệu › Generics": {
+  "ten": "Generics",
+  "moTa": "The type parameter [T any], added in Go 1.18, lets you write functions and types shared across many types."
+ },
+ "Hàm & Cấu trúc dữ liệu › const và iota": {
+  "ten": "const and iota",
+  "moTa": "const declares an immutable value; iota is a counter that increases within a group of constants, used to create enums and related constants. It makes code safer and more meaningful."
+ },
+ "Hàm & Cấu trúc dữ liệu › Boolean": {
+  "ten": "Boolean",
+  "moTa": "bool is the only boolean type in Go, with just true and false. There is no truthy/falsy as in some other languages: every comparison must return an explicit bool."
+ },
+ "Hàm & Cấu trúc dữ liệu › Integers (Signed, Unsigned)": {
+  "ten": "Integers (Signed, Unsigned)",
+  "moTa": "Go provides several integer types from 8 to 64 bits, split into signed (int) and unsigned (uint). The type you choose affects memory and maximum value, which matters especially when you work with binary data."
+ },
+ "Hàm & Cấu trúc dữ liệu › Floating Point": {
+  "ten": "Floating Point",
+  "moTa": "float32 (IEEE 754 single) and float64 (IEEE 754 double) are for decimal numbers. float64 is the default for literals. Understanding precision loss helps you avoid errors in financial and scientific calculations."
+ },
+ "Hàm & Cấu trúc dữ liệu › Complex Numbers": {
+  "ten": "Complex Numbers",
+  "moTa": "Go supports complex numbers natively through complex64 and complex128, useful in scientific computing, signal processing and graphics. They are rarely used, but knowing they exist can solve specialized problems."
+ },
+ "Hàm & Cấu trúc dữ liệu › Runes": {
+  "ten": "Runes",
+  "moTa": "A rune is an alias of int32 and represents one Unicode code point. When you iterate a string with for-range, you get runes, not bytes. Understanding runes lets you handle multiple languages correctly."
+ },
+ "Hàm & Cấu trúc dữ liệu › Arrays": {
+  "ten": "Arrays",
+  "moTa": "An array is a fixed sequence of elements whose size is part of its type: [5]int is different from [3]int. Arrays are rarely used directly in practice, but understanding them clarifies how slices work underneath."
+ },
+ "Hàm & Cấu trúc dữ liệu › Slices": {
+  "ten": "Slices",
+  "moTa": "A slice is a structure of three fields: pointer, length and capacity. A slice refers to an underlying array and does not store data itself. Understanding this prevents bugs when you append to and copy slices."
+ },
+ "Hàm & Cấu trúc dữ liệu › Capacity và Growth": {
+  "ten": "Capacity and Growth",
+  "moTa": "When a slice is full, append creates a new slice with double the capacity (or more for large slices). Understanding this mechanism helps you write efficient code and avoid unnecessary slice operations."
+ },
+ "Hàm & Cấu trúc dữ liệu › make()": {
+  "ten": "make()",
+  "moTa": "make() initializes a slice with a length and capacity, a map, or a channel. Use make() when you need to pre-allocate to reduce reallocation overhead, which matters especially in high-performance code."
+ },
+ "Hàm & Cấu trúc dữ liệu › Variadic Functions": {
+  "ten": "Variadic Functions",
+  "moTa": "A variadic function takes 0, 1 or many parameters of the same type. It is often used for utility functions such as fmt.Printf, logging, or building a compact DSL. You need to know how to unpack a slice into variadic parameters."
+ },
+ "Hàm & Cấu trúc dữ liệu › Anonymous Functions": {
+  "ten": "Anonymous Functions",
+  "moTa": "An anonymous function is a function with no name that you can assign to a variable or pass as a parameter. Closures, anonymous functions that capture variables from the outer scope, are the basis of many concurrency patterns in Go."
+ },
+ "Hàm & Cấu trúc dữ liệu › Named Return Values (Giá trị trả về có tên)": {
+  "ten": "Named Return Values",
+  "moTa": "Go lets you name the return variables right in the function signature. They act like ordinary variables in the function body and are returned automatically. Used in the right place, they make code clearer and avoid repetition in multi-step calculations."
+ },
+ "Hàm & Cấu trúc dữ liệu › Methods vs Functions (Phương thức vs Hàm)": {
+  "ten": "Methods vs Functions",
+  "moTa": "A method is a function attached to a type (the receiver) and called with dot notation. A function is standalone. Methods fit when you want to bundle data and behavior together (OOP style), while functions fit pure, stateless logic."
+ },
+ "Hàm & Cấu trúc dữ liệu › Pointer Receivers": {
+  "ten": "Pointer Receivers",
+  "moTa": "A pointer receiver (*T) lets a method read and write (mutate) the receiver's state. When you need to change fields or the receiver is large, use a pointer receiver to avoid copying and improve performance."
+ },
+ "Hàm & Cấu trúc dữ liệu › Value Receivers": {
+  "ten": "Value Receivers",
+  "moTa": "A value receiver (T) gets a copy of the receiver. Use it when the method only reads data or when the type is immutable (for example string, int). It is safe to use on both values and pointers because Go converts automatically."
+ },
+ "Hàm & Cấu trúc dữ liệu › Hàm cơ bản (Functions Basics)": {
+  "ten": "Function Basics",
+  "moTa": "Use func name(param type) returnType { body } to declare a function. It supports multiple return values and named return values. Use it to split logic into reusable units."
+ },
+ "Hàm & Cấu trúc dữ liệu › Thực hành chặng: Hàm & Cấu trúc dữ liệu": {
+  "ten": "Stage Practice: Functions & Data Structures",
+  "moTa": "You can do the main work of the \"Functions & Data Structures\" stage on your own."
+ },
+ "Hàm & Cấu trúc dữ liệu › Kiểm tra chặng: Hàm & Cấu trúc dữ liệu": {
+  "ten": "Stage Check: Functions & Data Structures",
+  "moTa": "You know which parts of \"Functions & Data Structures\" you have mastered and which to revisit."
+ },
+ "Error Handling › error là giá trị (không phải exception)": {
+  "ten": "Errors Are Values, Not Exceptions",
+  "moTa": "Return an error and check \"if err != nil\": Go's explicit error handling philosophy."
+ },
+ "Error Handling › errors.Is / errors.As & Wrapping": {
+  "ten": "errors.Is / errors.As & Wrapping",
+  "moTa": "fmt.Errorf(\"%w\", err) wraps an error so you can still check the original error type."
+ },
+ "Error Handling › panic / recover": {
+  "ten": "Panic / Recover",
+  "moTa": "Use them only for truly exceptional failures. They do not replace a normally returned error."
+ },
+ "Error Handling › Error Handling Basics (Xử lý lỗi cơ bản)": {
+  "ten": "Error Handling Basics",
+  "moTa": "In Go, errors are ordinary values: a function returns an error and the caller checks it with != nil. error is an interface with the method Error() string. Use fmt.Errorf with wrapping to add context, and sentinel errors (var ErrX = errors.New(...)) to compare with errors.Is."
+ },
+ "Error Handling › Sentinel Errors (errors.New)": {
+  "ten": "Sentinel Errors (errors.New)",
+  "moTa": "Sentinel errors are error values predefined in a package (for example io.EOF). They let a caller check the kind of error with errors.Is instead of comparing strings, which makes code clearer and more type-safe."
+ },
+ "Error Handling › Stack Traces & Debugging": {
+  "ten": "Stack Traces & Debugging",
+  "moTa": "A panic produces a stack trace with file and line information. Use debug.PrintStack in a defer or runtime/debug.WriteStack to collect information for logging and debugging hard-to-predict errors."
+ },
+ "Error Handling › Wrapping và Unwrapping Errors": {
+  "ten": "Wrapping and Unwrapping Errors",
+  "moTa": "Use fmt.Errorf(\"...: %w\", err) to wrap an error, and errors.Is / errors.As to check or extract the original error. Use it when you need to keep the original error while adding context for debugging."
+ },
+ "Error Handling › Thực hành chặng: Error Handling": {
+  "ten": "Stage Practice: Error Handling",
+  "moTa": "You can do the main work of the \"Error Handling\" stage on your own."
+ },
+ "Error Handling › Kiểm tra chặng: Error Handling": {
+  "ten": "Stage Check: Error Handling",
+  "moTa": "You know which parts of \"Error Handling\" you have mastered and which to revisit."
+ },
+ "Concurrency › Goroutines & Channels": {
+  "ten": "Goroutines & Channels",
+  "moTa": "Lightweight concurrency (goroutines), communicating through channels instead of sharing memory."
+ },
+ "Concurrency › select statement": {
+  "ten": "Select Statement",
+  "moTa": "Pick whichever channel is ready first. It is the basis of many concurrency patterns."
+ },
+ "Concurrency › sync package (WaitGroup/Mutex)": {
+  "ten": "Sync Package (WaitGroup/Mutex)",
+  "moTa": "Wait for several goroutines to finish (WaitGroup) and lock shared data (Mutex)."
+ },
+ "Concurrency › Context Package": {
+  "ten": "Context Package",
+  "moTa": "Cancel work, set deadlines, and pass request-scoped values to child goroutines."
+ },
+ "Concurrency › Concurrency Patterns (Fan-in/out, Worker Pool)": {
+  "ten": "Concurrency Patterns (Fan-in/out, Worker Pool)",
+  "moTa": "Pipeline, fan-out/fan-in, and worker pool: common concurrency design patterns."
+ },
+ "Concurrency › Comma-Ok Idiom": {
+  "ten": "Comma-Ok Idiom",
+  "moTa": "Comma-ok is a distinctive Go idiom: when you read from a map or receive from a channel, Go returns two values (value, ok). Use ok to tell a missing key from a zero value, so you do not confuse it with a panic or exception."
+ },
+ "Concurrency › Buffered vs Unbuffered Channels": {
+  "ten": "Buffered vs Unbuffered Channels",
+  "moTa": "An unbuffered channel blocks until both the sender and the receiver are ready (a rendezvous). A buffered channel lets you send without blocking as long as there is room. Choosing the right kind avoids deadlocks and improves throughput."
+ },
+ "Concurrency › Mutexes": {
+  "ten": "Mutexes",
+  "moTa": "sync.Mutex locks access so only one goroutine enters a critical section at a time. Use Lock/Unlock, or defer Unlock, to avoid deadlocks. It fits when you need to protect a single variable or a small structure."
+ },
+ "Concurrency › WaitGroups": {
+  "ten": "WaitGroups",
+  "moTa": "sync.WaitGroup uses Add/Done/Wait so the main goroutine waits for workers to finish. Call Add before you spawn the goroutine and defer Done() at the end of the worker. It is the most common pattern for synchronizing a fan-out."
+ },
+ "Concurrency › Deadlines & Cancellations": {
+  "ten": "Deadlines & Cancellations",
+  "moTa": "A context carries deadlines and cancellation down the call stack instead of scattered parameters. WithCancel is for cancellation, WithDeadline/Timeout for timeouts. Every blocking call reads ctx.Done() to exit early when canceled."
+ },
+ "Concurrency › Fan-in": {
+  "ten": "Fan-in",
+  "moTa": "Fan-in is the pattern of merging data from many goroutines into a single channel. It simplifies collecting results from many concurrent sources without complex synchronization."
+ },
+ "Concurrency › Fan-out": {
+  "ten": "Fan-Out",
+  "moTa": "Fan-out is the pattern of distributing work from one channel to several goroutines that process it in parallel. It uses multi-core CPUs to raise throughput for independent tasks."
+ },
+ "Concurrency › Pipeline": {
+  "ten": "Pipeline",
+  "moTa": "A pipeline is a chain of stages connected by channels: each stage takes input from the previous stage and passes output to the next. The pattern gives a clear processing flow that is easy to read and easy to extend."
+ },
+ "Concurrency › Race Detector": {
+  "ten": "Race Detector",
+  "moTa": "The race detector is a built-in Go tool (go test -race) that finds data races, where several goroutines access the same variable without proper synchronization. Turning this flag on during development is a good habit."
+ },
+ "Concurrency › Phát hiện Race Condition (Race Detection)": {
+  "ten": "Race Condition Detection",
+  "moTa": "Use go test -race or go build -race to detect race conditions at run time. Use it when code shares memory between goroutines and you need to make sure it is thread-safe."
+ },
+ "Concurrency › Thực hành chặng: Concurrency": {
+  "ten": "Stage Practice: Concurrency",
+  "moTa": "You can do the main work of the \"Concurrency\" stage on your own."
+ },
+ "Concurrency › Kiểm tra chặng: Concurrency": {
+  "ten": "Stage Check: Concurrency",
+  "moTa": "You know which parts of \"Concurrency\" you have mastered and which to revisit."
+ },
+ "Modules & Tooling › go mod (Modules & Dependencies)": {
+  "ten": "go mod (Modules & Dependencies)",
+  "moTa": "go.mod/go.sum and go mod tidy: the standard dependency management since Go 1.11."
+ },
+ "Modules & Tooling › go fmt / go vet / golangci-lint": {
+  "ten": "go fmt / go vet / golangci-lint",
+  "moTa": "Automatic formatting (no style arguments), vet catches static errors, and lint combines many rules."
+ },
+ "Modules & Tooling › Testing package": {
+  "ten": "Testing Package",
+  "moTa": "go test, table-driven tests, benchmarks, and coverage."
+ },
+ "Modules & Tooling › Struct Tags & JSON": {
+  "ten": "Struct Tags & JSON",
+  "moTa": "A struct tag is a metadata string attached to a field, used to control how encoding/json marshals and unmarshals. It is the official way to rename a field, skip a field, or change how it is stored when you work with REST APIs."
+ },
+ "Modules & Tooling › go mod tidy": {
+  "ten": "go mod tidy",
+  "moTa": "go mod tidy analyzes your code and removes dependencies you do not use, and adds the missing ones. Run it before every commit to keep go.mod and go.sum tidy and consistent."
+ },
+ "Modules & Tooling › go mod vendor": {
+  "ten": "go mod vendor",
+  "moTa": "go mod vendor copies all dependencies into the vendor/ directory. It lets you build without a network and ensures reproducibility, which matters in CI/CD and network-restricted environments."
+ },
+ "Modules & Tooling › Packages & Import Rules": {
+  "ten": "Packages & Import Rules",
+  "moTa": "Understand how Go organizes code into packages: import paths, nested modules, import cycles, using _ to register a driver, and the . prefix to flatten a namespace. These rules avoid compile errors and keep code clean."
+ },
+ "Modules & Tooling › Publishing Modules": {
+  "ten": "Publishing Modules",
+  "moTa": "A module becomes a public package when you push it to GitHub with a valid version tag (v1.2.3) and go.mod declares the module path. The golang.org proxy indexes it automatically, so others can import it with go get."
+ },
+ "Modules & Tooling › go:embed — Embedding Resources": {
+  "ten": "go:embed: Embedding Resources",
+  "moTa": "The //go:embed directive embeds the contents of a file or directory directly into the binary at build time. It removes the dependency on external assets and simplifies packaging and deployment."
+ },
+ "Modules & Tooling › regexp — Regular Expressions": {
+  "ten": "regexp: Regular Expressions",
+  "moTa": "The regexp package provides a full-featured regular expression engine compatible with RE2. Go encourages compiling the pattern ahead of time (regexp.MustCompile) to avoid the cost of repeated compilation inside a loop."
+ },
+ "Modules & Tooling › Cơ bản về package testing": {
+  "ten": "Basics of the Testing Package",
+  "moTa": "The testing package is Go's standard testing framework. A test function has the signature func(t *testing.T) and uses t.Fatal, t.Error and t.Log to report results. The function name must start with Test."
+ },
+ "Modules & Tooling › Table-driven Tests": {
+  "ten": "Table-Driven Tests",
+  "moTa": "Table-driven testing is the most common pattern in Go: you define the test cases in a slice of structs and loop over them in a single for loop. It reduces duplicated code and makes it easy to add new test cases."
+ },
+ "Modules & Tooling › Mocks và Stubs": {
+  "ten": "Mocks and Stubs",
+  "moTa": "Mocks and stubs isolate the unit under test by replacing real dependencies with fake implementations. Go has no built-in mock framework, so use interfaces with hand-written mocks, or libraries such as gomock and mockery."
+ },
+ "Modules & Tooling › go run": {
+  "ten": "go run",
+  "moTa": "go run compiles the source into a temporary binary, runs it and cleans up. It is useful for quick experiments, with no manual compiling and no output binary to manage."
+ },
+ "Modules & Tooling › go build": {
+  "ten": "go build",
+  "moTa": "go build compiles a package into an executable. It supports cross-compilation (GOOS, GOARCH), ldflags for version info, and -o to name the output. It is the last step before deployment."
+ },
+ "Modules & Tooling › go install": {
+  "ten": "go install",
+  "moTa": "go install compiles and copies the binary into Go's bin directory (usually on your PATH). Use it to install a CLI tool from source, like brew install but compiled on your machine."
+ },
+ "Modules & Tooling › go mod — Quản lý module": {
+  "ten": "go mod: Managing Modules",
+  "moTa": "go mod init, go get, go mod tidy and go mod download are the core module management commands. go.mod records the versions, and go.sum makes builds reproducible."
+ },
+ "Modules & Tooling › go test": {
+  "ten": "go test",
+  "moTa": "go test runs the *_test.go files. Use -v, -run, -bench, -cover and -race to control the output. It is built in with Go's testing framework, so you need no external library."
+ },
+ "Modules & Tooling › go fmt & go vet": {
+  "ten": "go fmt & go vet",
+  "moTa": "go fmt formats code to convention automatically. go vet analyzes code for common logic errors (nil pointers, unreachable code, misuse of fmt). Both run automatically in CI."
+ },
+ "Modules & Tooling › go clean": {
+  "ten": "Go Clean",
+  "moTa": "go clean removes object files, the test cache and installed packages from the current directory. It is rarely used in practice because Go manages its cache itself, but it helps when you debug a build or CI."
+ },
+ "Modules & Tooling › go doc": {
+  "ten": "go doc",
+  "moTa": "go doc shows documentation for a package, type or function right in the terminal, with no browser. go doc -all shows everything, and go doc package/type.method shows a specific item."
+ },
+ "Modules & Tooling › go generate": {
+  "ten": "go generate",
+  "moTa": "Learn to use the //go:generate directive to run code generation tools automatically (stringer, yacc, sqlc, wire...). It is the standard way to keep hand-written code separate from generated code in a project."
+ },
+ "Modules & Tooling › Build Tags & Build Constraints": {
+  "ten": "Build Tags & Build Constraints",
+  "moTa": "Use build tags (//go:build linux, //go:build amd64) and file suffixes (*_linux.go) to compile conditionally. They let you write platform-specific code without mixing several operating systems in one file."
+ },
+ "Modules & Tooling › go vet": {
+  "ten": "go vet",
+  "moTa": "See how go vet finds logic errors and code smells the compiler does not catch: nil pointer dereference, mismatched fmt format, concurrent map write. It is a quick check before you commit."
+ },
+ "Modules & Tooling › goimports": {
+  "ten": "goimports",
+  "moTa": "goimports adds and removes imports automatically and formats code, replacing gofmt. It keeps import groups in the standard layout and separates stdlib from third-party packages. It is indispensable in daily work."
+ },
+ "Modules & Tooling › revive": {
+  "ten": "revive",
+  "moTa": "revive is a Go linter that extends go vet with dozens of rules on naming conventions, error handling and documentation comments. It helps keep a consistent code style in a large team."
+ },
+ "Modules & Tooling › staticcheck": {
+  "ten": "staticcheck",
+  "moTa": "staticcheck analyzes more deeply than go vet and finds unreachable code, redundant imports, incorrect slice initialization, and SQL injection patterns. It is especially strong on performance and security rules."
+ },
+ "Modules & Tooling › golangci-lint": {
+  "ten": "golangci-lint",
+  "moTa": "golangci-lint runs many linters (revive, staticcheck, errcheck, gosec...) in parallel with a single YAML configuration. It is the de facto standard for the CI/CD pipeline of a Go project."
+ },
+ "Modules & Tooling › govulncheck": {
+  "ten": "govulncheck",
+  "moTa": "govulncheck scans the CVE database for vulnerabilities in the modules your project uses. Dependency security is the easiest part to overlook, and this tool automates it."
+ },
+ "Modules & Tooling › Khởi tạo module (go mod init)": {
+  "ten": "Initializing a Module (go mod init)",
+  "moTa": "Use go mod init modulePath to create the go.mod file and start a new module. Use it when you begin a Go project or move legacy code to module management."
+ },
+ "Modules & Tooling › Sử dụng package bên thứ ba": {
+  "ten": "Using Third-Party Packages",
+  "moTa": "Use go get packagePath to add a dependency, go mod tidy to clean up, and import it in your code. Use it when you need a community library such as Gin, Zap or Cobra."
+ },
+ "Modules & Tooling › Testing cơ bản với package testing": {
+  "ten": "Basic Testing with the Testing Package",
+  "moTa": "Use *_test.go files with TestXxx(t *testing.T) functions and t.Error, t.Fatal and testify/assert. Use it when you need unit tests for business logic to protect code quality."
+ },
+ "Modules & Tooling › Thực hành chặng: Modules & Tooling": {
+  "ten": "Stage Practice: Modules & Tooling",
+  "moTa": "You can do the main work of the \"Modules & Tooling\" stage on your own."
+ },
+ "Modules & Tooling › Kiểm tra chặng: Modules & Tooling": {
+  "ten": "Stage Check: Modules & Tooling",
+  "moTa": "You know which parts of \"Modules & Tooling\" you have mastered and which to revisit."
+ },
+ "Web & Database › net/http (standard library)": {
+  "ten": "net/http (Standard Library)",
+  "moTa": "A built-in HTTP server. It is enough for a small service, with no framework needed."
+ },
+ "Web & Database › Gin / Fiber / Echo": {
+  "ten": "Gin / Fiber / Echo",
+  "moTa": "Popular web frameworks: fast routing, middleware, and JSON binding that is more convenient than plain net/http."
+ },
+ "Web & Database › database/sql, pgx & GORM": {
+  "ten": "database/sql, pgx & GORM",
+  "moTa": "database/sql is the standard interface; pgx is a high-performance Postgres driver; GORM is the most popular ORM."
+ },
+ "Web & Database › gRPC & Protocol Buffers": {
+  "ten": "gRPC & Protocol Buffers",
+  "moTa": "High-performance RPC between Go services, a common standard for microservices."
+ },
+ "Web & Database › pgx & GORM": {
+  "ten": "Pgx & GORM",
+  "moTa": "pgx is a native Go PostgreSQL driver that lets you run plain SQL queries with prepared statements and batches. GORM provides an ORM with a chainable API and automatic migrations. Use pgx when you need control over SQL, and GORM when you need fast development."
+ },
+ "Web & Database › Beego Framework": {
+  "ten": "Beego Framework",
+  "moTa": "Beego is a full-stack MVC framework with a built-in ORM, router, session handling, caching and logging. It fits when you want one complete framework instead of assembling many libraries."
+ },
+ "Web & Database › WebSocket & Realtime": {
+  "ten": "WebSocket & Realtime",
+  "moTa": "WebSocket keeps a persistent connection between client and server, so the server can push data without the client polling. The net/http package supports an Upgrade handler out of the box."
+ },
+ "Web & Database › pgx — PostgreSQL Driver": {
+  "ten": "pgx: PostgreSQL Driver",
+  "moTa": "pgx is a PostgreSQL driver written specifically for Go. It supports prepared statements, COPY, notifications, connection pooling, and richer scanned types than database/sql."
+ },
+ "Web & Database › GORM": {
+  "ten": "GORM",
+  "moTa": "GORM provides automatic object mapping, migrations, associations, hooks and transactions. It cuts boilerplate when you work with a database, but you need to understand lazy loading and N+1 queries."
+ },
+ "Web & Database › Logging với Zerolog": {
+  "ten": "Logging with Zerolog",
+  "moTa": "Zerolog uses a chaining interface (log.Info().Str().Msg()) and a zero-allocation JSON encoder. It is much faster than plain log/slog and suits high-throughput services."
+ },
+ "Web & Database › Logging với Zap": {
+  "ten": "Logging with Zap",
+  "moTa": "Zap provides an extremely fast structured logger with two modes: SugaredLogger (a flexible API) and Logger (level pre-check, the fastest). It is widely used in production."
+ },
+ "Web & Database › Melody — WebSocket Framework": {
+  "ten": "Melody: WebSocket Framework",
+  "moTa": "Melody is a wrapper around gorilla/websocket with a broadcast API, session grouping, automatic ping-pong and middleware. It is lightweight and easy to use for chat or simple notifications."
+ },
+ "Web & Database › Centrifugo — Realtime Server": {
+  "ten": "Centrifugo: Realtime Server",
+  "moTa": "Centrifugo is a standalone realtime server that supports WebSocket, Server-Sent Events and HTTP streaming. It connects from browsers, mobile apps and servers. Use it when you need to scale across many instances."
+ },
+ "Web & Database › Test HTTP với httptest": {
+  "ten": "Testing HTTP with httptest",
+  "moTa": "Use httptest.NewServer() to create a fake HTTP server for tests, or httptest.NewRequest/NewRecorder to test handlers. Use it when you need to check an HTTP handler without starting a real server."
+ },
+ "Web & Database › Phát triển Web với Go": {
+  "ten": "Web Development with Go",
+  "moTa": "Use net/http from the standard library to create a server, route handlers, add middleware, and parse requests and responses. Use it when you build a REST API, web server or HTTP service in Go."
+ },
+ "Web & Database › ORMs & DB Access": {
+  "ten": "ORMs & DB Access",
+  "moTa": "Learn how to work with a database in Go: GORM (a full-featured ORM), sqlx (raw SQL with struct mapping), and ent (code generation from Facebook). Know when to use an ORM to develop faster and when to use raw SQL to tune performance."
+ },
+ "Web & Database › Realtime Communication": {
+  "ten": "Realtime Communication",
+  "moTa": "Implement realtime communication: WebSocket for two-way connections (chat, collaborative editing), and Server-Sent Events (SSE) for one-way push from the server (notifications, live dashboards). Choose the protocol based on your actual needs."
+ },
+ "Web & Database › Thực hành chặng: Web & Database": {
+  "ten": "Stage Practice: Web & Database",
+  "moTa": "You can do the main work of the \"Web & Database\" stage on your own."
+ },
+ "Web & Database › Kiểm tra chặng: Web & Database": {
+  "ten": "Stage Check: Web & Database",
+  "moTa": "You know which parts of \"Web & Database\" you have mastered and which to revisit."
+ },
+ "CLI & Nâng cao › Building CLIs (Cobra/urfave-cli)": {
+  "ten": "Building CLIs (Cobra/urfave/cli)",
+  "moTa": "Frameworks for building professional CLI tools: subcommands, flags, and auto-generated help."
+ },
+ "CLI & Nâng cao › Reflection & Struct Tags": {
+  "ten": "Reflection & Struct Tags",
+  "moTa": "The reflect package for writing generic code at run time; struct tags (json:\"...\") for encoding/json."
+ },
+ "CLI & Nâng cao › Profiling (pprof) & Race Detector": {
+  "ten": "Profiling (pprof) & Race Detector",
+  "moTa": "go tool pprof finds CPU and memory bottlenecks; go run -race catches data races."
+ },
+ "CLI & Nâng cao › Memory Management": {
+  "ten": "Memory Management",
+  "moTa": "The Go compiler decides stack or heap allocation automatically through escape analysis. Knowing when a value escapes to the heap helps you write allocation-efficient code. GC tuning with GOGC/GOMEMLIMIT helps latency-sensitive services."
+ },
+ "CLI & Nâng cao › Table-Driven Tests & testing.TB": {
+  "ten": "Table-Driven Tests & testing.TB",
+  "moTa": "A table-driven test turns test cases into a slice of structs, which cuts duplicated code and makes new cases easy to add. t.Run creates subtests with standard naming. The testing.TB interface lets you reuse setup logic between TestMain and test functions."
+ },
+ "CLI & Nâng cao › Configuration & Environment": {
+  "ten": "Configuration & Environment",
+  "moTa": "Production applications read configuration from several sources: flags (cobra), environment variables, YAML/JSON files and remote config. Viper supports a priority chain and watches files for changes, which suits applications with complex configuration."
+ },
+ "CLI & Nâng cao › Testing HTTP với httptest": {
+  "ten": "Testing HTTP with httptest",
+  "moTa": "The httptest package provides httptest.NewRecorder and httptest.NewRequest to create fake requests and responses, so you can test an HTTP handler directly without starting a real server. It is fast, deterministic and independent of the network."
+ },
+ "CLI & Nâng cao › Benchmark Tests": {
+  "ten": "Benchmark Tests",
+  "moTa": "A benchmark function has the signature func(b *testing.B) and runs with go test -bench. Inside the body, use b.N as the loop count to measure execution time. Benchmarks let you compare implementations, catch performance regressions, and optimize in the right place."
+ },
+ "CLI & Nâng cao › Coverage Analysis": {
+  "ten": "Coverage Analysis",
+  "moTa": "Run go test -cover to see the percentage of code executed by tests. go test -coverprofile=coverage.out and go tool cover show in detail which files and lines are not covered, so you can add the missing test cases."
+ },
+ "CLI & Nâng cao › Xây dựng CLI với Cobra": {
+  "ten": "Building a CLI with Cobra",
+  "moTa": "Cobra is the most widely used CLI library in Go (Docker, Hugo and the Kubernetes CLI all use it). It provides a command hierarchy, flag binding, help generation and bash/zsh completion, so you can build a professional CLI quickly."
+ },
+ "CLI & Nâng cao › Xây dựng CLI với urfave/cli": {
+  "ten": "Building a CLI with urfave/cli",
+  "moTa": "urfave/cli (version 3) is a lightweight CLI library with a simple API, suited to mid-sized CLIs. Compared with Cobra, it has clearer declarative configuration, less boilerplate, and does not require a complex command structure."
+ },
+ "CLI & Nâng cao › Bubbletea — TUI Framework": {
+  "ten": "Bubbletea: TUI Framework",
+  "moTa": "Bubbletea, part of Charm, uses the Elm Architecture (update and view) and supports the mouse, viewports and ANSI colors. Combine it with Lip Gloss for styling and Bubbles for ready-made components."
+ },
+ "CLI & Nâng cao › Reflection": {
+  "ten": "Reflection",
+  "moTa": "The reflect package lets you inspect and modify struct fields, call methods dynamically, and convert interface{} to a concrete type. It is used in serialization (encoding/json), DI containers and ORMs. But overusing reflection makes code slow and hard to debug."
+ },
+ "CLI & Nâng cao › unsafe Package": {
+  "ten": "Unsafe Package",
+  "moTa": "unsafe.Pointer, Alignof and Sizeof allow unsafe type casts, access to struct field offsets, and slice header manipulation. Use them only when performance or interoperability requires it: a small mistake costs a lot."
+ },
+ "CLI & Nâng cao › CGO Basics": {
+  "ten": "CGO Basics",
+  "moTa": "CGO lets Go call C libraries, use pointers, and manipulate memory by hand. You need it to bind native libraries (OpenSSL, CUDA) or tune a hot path. Know both the benefits and the trade-offs (portability, cgo call overhead)."
+ },
+ "CLI & Nâng cao › Quản lý bộ nhớ chuyên sâu (Memory Management in Depth)": {
+  "ten": "Memory Management in Depth",
+  "moTa": "Learn how Go allocates on the stack automatically, how escape analysis decides heap or stack, and how to tune the GC with GOGC and GOMEMLIMIT. Use it when you need to optimize performance or debug a memory leak."
+ },
+ "CLI & Nâng cao › Thực hành chặng: CLI & Nâng cao": {
+  "ten": "Stage Practice: CLI & Advanced Topics",
+  "moTa": "You can do the main work of the \"CLI & Advanced Topics\" stage on your own."
+ },
+ "CLI & Nâng cao › Kiểm tra chặng: CLI & Nâng cao": {
+  "ten": "Stage Check: CLI & Advanced Topics",
+  "moTa": "You know which parts of \"CLI & Advanced Topics\" you have mastered and which to revisit."
+ },
+ "Triển khai › Cross Compilation & Đóng gói Docker": {
+  "ten": "Cross-Compilation and Docker Packaging",
+  "moTa": "GOOS/GOARCH builds for another platform; a static binary gives a very small Docker image."
+ },
+ "Triển khai › pprof": {
+  "ten": "pprof",
+  "moTa": "go tool pprof reads profile data from runtime/pprof or a net/http/pprof endpoint to visualize CPU flame graphs, memory allocation and block time. You cannot tune Go performance without knowing pprof."
+ },
+ "Triển khai › go trace": {
+  "ten": "Go Trace",
+  "moTa": "go tool trace visualizes goroutine scheduling, syscalls, GC pauses and blocked periods on a timeline. It shows exactly why a program is delayed, which pprof cannot show."
+ },
+ "Triển khai › Cross-compilation": {
+  "ten": "Cross-Compilation",
+  "moTa": "GOOS and GOARCH let you cross-compile from one machine to Linux, Windows or macOS on ARM, amd64, riscv64 and more. You need no Docker or VM to build for a server from your laptop."
+ },
+ "Triển khai › Building Executables": {
+  "ten": "Building Executables",
+  "moTa": "Learn the go build flags (-ldflags, -gcflags, -trimpath) to embed a version, strip debug info, and create reproducible builds. Knowing how to package properly makes deployment reliable and auditable."
+ },
+ "Triển khai › Memory Management in Depth": {
+  "ten": "Memory Management in Depth",
+  "moTa": "Understand how Go's concurrent garbage collector works through its phases (sweep, mark, scan), and how the memory allocator manages size classes and spans. Use GOGC, GOMEMLIMIT and the pprof heap profile to tune performance."
+ },
+ "Triển khai › Escape Analysis": {
+  "ten": "Escape Analysis",
+  "moTa": "Go decides automatically whether to allocate on the stack or heap through escape analysis. Knowing the rules helps you write more efficient code and avoid unnecessary heap allocations that add GC pressure."
+ },
+ "Triển khai › Compiler & Linker Flags": {
+  "ten": "Compiler & Linker Flags",
+  "moTa": "Flags such as -ldflags \"-X main.Version=$VER\", -s -w (strip symbols) and -trimpath directly affect binary size, security and reproducibility. Knowing how to use them is a sign of a senior Go developer."
+ },
+ "Triển khai › Plugins & Dynamic Loading": {
+  "ten": "Plugins & Dynamic Loading",
+  "moTa": "Go's plugin system (go build -buildmode=plugin) compiles a package into a shared object and loads it dynamically at run time. It helps with extensible architectures, but works only on Linux and macOS."
+ },
+ "Triển khai › Thực hành chặng: Triển khai": {
+  "ten": "Stage Practice: Deployment",
+  "moTa": "You can do the main work of the \"Deployment\" stage on your own."
+ },
+ "Triển khai › Kiểm tra chặng: Triển khai": {
+  "ten": "Stage Check: Deployment",
+  "moTa": "You know which parts of \"Deployment\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: dịch vụ rút gọn liên kết bằng Go": {
+  "ten": "Project: A Link Shortening Service in Go",
+  "moTa": "You have a Go service running for real."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

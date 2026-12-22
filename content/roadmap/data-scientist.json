@@ -117,7 +117,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-2-1-regression",
     "ten": "2.1 — Học có giám sát & hồi quy tuyến tính",
-    "nguon": "Machine Learning · Module 2 — Supervised learning: Regressi",
+    "nguon": "Machine Learning · Module 2",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -125,7 +125,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-3-1-classification",
     "ten": "3.1 — Phân loại & độ đo",
-    "nguon": "Machine Learning · Module 3 — Supervised learning: Classifi",
+    "nguon": "Machine Learning · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -133,7 +133,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-4-1-clustering",
     "ten": "4.1 — Học không giám sát & gom cụm",
-    "nguon": "Machine Learning · Module 4 — Unsupervised learning",
+    "nguon": "Machine Learning · Module 4",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -191,7 +191,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-3-1-spark-integration",
     "ten": "3.1 — Tích hợp & xử lý với Apache Spark",
-    "nguon": "Big Data · Module 3 — Tích hợp & xử lý",
+    "nguon": "Big Data · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -394,7 +394,7 @@
    {
     "href": "/courses/rmb302-research-methods-amp-quantitative-analysis/learn?lessonSlug=rmb302-flm-b019",
     "ten": "📑 Buổi 19 — \"Chapter 6 Univariate time-series modeling and forecasting (cont)",
-    "nguon": "Research Methods &amp; Quantitative Analysis · FLM 6 · Chapter 6 Univariate time-series",
+    "nguon": "Research Methods & Quantitative Analysis · FLM 6 · Chapter 6",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "RMB302"
@@ -444,7 +444,7 @@
    {
     "href": "/courses/rmb302-research-methods-amp-quantitative-analysis/learn?lessonSlug=rmb302-flm-b005",
     "ten": "📑 Buổi 5 — Chapter 3 Brief Overview of the classical linear regression model",
-    "nguon": "Research Methods &amp; Quantitative Analysis · FLM 3 · Chapter 3 Brief Overview of the",
+    "nguon": "Research Methods & Quantitative Analysis · FLM 3 · Chapter 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "RMB302"
@@ -452,7 +452,7 @@
    {
     "href": "/courses/rmb302-research-methods-amp-quantitative-analysis/learn?lessonSlug=rmb302-flm-b014",
     "ten": "📑 Buổi 14 — Chapter 5 Classical linear regression model assumptions and diagnostic tests (cont)",
-    "nguon": "Research Methods &amp; Quantitative Analysis · FLM 5 · Chapter 5 Classical linear regre",
+    "nguon": "Research Methods & Quantitative Analysis · FLM 5 · Chapter 5",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "RMB302"
@@ -468,7 +468,7 @@
    {
     "href": "/courses/rmb302-research-methods-amp-quantitative-analysis/learn?lessonSlug=rmb302-flm-b046",
     "ten": "📑 Buổi 46 — Chapter 14 Additional econometrics techniques for financial research",
-    "nguon": "Research Methods &amp; Quantitative Analysis · FLM 12 · Chapter 14 Additional econometr",
+    "nguon": "Research Methods & Quantitative Analysis · FLM 12 · Chapter 14",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "RMB302"
@@ -551,7 +551,7 @@
    {
     "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-flm-b013",
     "ten": "📑 Buổi 13 — 5. Numerical Computing with NumPy",
-    "nguon": "Business Computing · FLM 5 · Numerical Computing with NumPy (",
+    "nguon": "Business Computing · FLM 5",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BCP201"
@@ -559,7 +559,7 @@
    {
     "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-flm-b019",
     "ten": "📑 Buổi 19 — 7. Data Selection & Indexing Techniques (Pandas II)",
-    "nguon": "Business Computing · FLM 7 · Data Selection & Indexing Techni",
+    "nguon": "Business Computing · FLM 7",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BCP201"
@@ -675,7 +675,7 @@
    {
     "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-flm-b037",
     "ten": "📑 Buổi 37 — 13. Data Visualization Principles (Matplotlib)",
-    "nguon": "Business Computing · FLM 13 · Data Visualization Principles (",
+    "nguon": "Business Computing · FLM 13",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BCP201"
@@ -799,7 +799,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-1-2-features-and-stats",
     "ten": "1.2 — Feature engineering & thống kê suy diễn",
-    "nguon": "Machine Learning · Module 1 — EDA for Machine Learning",
+    "nguon": "Machine Learning · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -881,7 +881,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-4-2-dimensionality",
     "ten": "4.2 — Lời nguyền chiều & PCA",
-    "nguon": "Machine Learning · Module 4 — Unsupervised learning",
+    "nguon": "Machine Learning · Module 4",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -907,7 +907,7 @@
    {
     "href": "/courses/ail304m-machine-learning/learn?lessonSlug=ail304m-3-2-tensorflow",
     "ten": "M3.2 — Tối ưu & TensorFlow/Keras",
-    "nguon": "Machine Learning · Module 3 — Optimizing DNNs & TensorFlow",
+    "nguon": "Machine Learning · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL304m"
@@ -915,7 +915,7 @@
    {
     "href": "/courses/dpl303m-deep-learning/learn?lessonSlug=dpl303m-3-1-strategy-project",
     "ten": "M3.1 — ML strategy & đồ án TensorFlow",
-    "nguon": "Deep Learning · Module 3 — Strategy & project",
+    "nguon": "Deep Learning · Module 3",
     "kieu": "lab",
     "academy": true,
     "ma": "DPL303m"
@@ -941,7 +941,7 @@
    {
     "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-1-1-nn-basics",
     "ten": "1.1 — Cơ bản mạng nơ-ron",
-    "nguon": "Deep Learning · Module 1 — Mạng nơ-ron & học sâu",
+    "nguon": "Deep Learning · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DPL302m"
@@ -986,7 +986,7 @@
    {
     "href": "/courses/dsp391m-data-science-capstone-project/learn?lessonSlug=dsp391m-6-1-eval",
     "ten": "Giai đoạn 6 — Đánh giá, tinh chỉnh & so sánh",
-    "nguon": "Data Science - Capstone Project · Phase 6 — Evaluation & tuning",
+    "nguon": "Data Science - Capstone Project · Phase 6",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DSP391m"
@@ -1044,7 +1044,7 @@
    {
     "href": "/courses/dsp391m-data-science-capstone-project/learn?lessonSlug=dsp391m-7-1-deploy",
     "ten": "Giai đoạn 7 — Triển khai, MLOps & dashboard",
-    "nguon": "Data Science - Capstone Project · Phase 7 — Deployment & MLOps",
+    "nguon": "Data Science - Capstone Project · Phase 7",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DSP391m"
@@ -1052,7 +1052,7 @@
    {
     "href": "/courses/pwd301-python-web-development/learn?lessonSlug=pwd301-flm-b041",
     "ten": "📑 Buổi 41 — Chapter 9: REST API with Flask",
-    "nguon": "Python Web Development · FLM 9 · REST API with Flask (buổi 40–48)",
+    "nguon": "Python Web Development · FLM 9 · REST API with Flask",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "PWD301"
@@ -1244,7 +1244,7 @@
    {
     "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-d11-2-computer-project-a-z",
     "ten": "A.2 — Computer project từ A đến Z: dữ liệu, câu hỏi, phân tích, báo cáo và bảo vệ",
-    "nguon": "Statistics and Probability · Computer project — thống kê bằng phần mề",
+    "nguon": "Statistics and Probability · Computer project",
     "kieu": "lab",
     "academy": true,
     "ma": "MAS291"
@@ -1252,7 +1252,7 @@
    {
     "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-phan-mem-thong-ke",
     "ten": "A.1 — Thống kê trong Excel & Python (computer project)",
-    "nguon": "Statistics and Probability · Computer project — thống kê bằng phần mề",
+    "nguon": "Statistics and Probability · Computer project",
     "kieu": "lab",
     "academy": true,
     "ma": "MAS291"
@@ -1384,7 +1384,7 @@
    {
     "href": "/courses/mcl201-machine-learning/learn?lessonSlug=mcl201-2-1-workflow-data-prep",
     "ten": "2.1 — Quy trình ML & chuẩn bị dữ liệu",
-    "nguon": "Machine learning · Chapter 2 — ML workflow & data preparati",
+    "nguon": "Machine learning · Chapter 2",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "MCL201"
@@ -1454,7 +1454,7 @@
    {
     "href": "/courses/mcl201-machine-learning/learn?lessonSlug=mcl201-7-1-trees-forests-ensembles",
     "ten": "7.1 — Cây quyết định, random forest & ensemble",
-    "nguon": "Machine learning · Chapter 7 — Decision trees & random fore",
+    "nguon": "Machine learning · Chapter 7",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "MCL201"
@@ -1489,7 +1489,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-3-1-classification",
     "ten": "3.1 — Phân loại & độ đo",
-    "nguon": "Machine Learning · Module 3 — Supervised learning: Classifi",
+    "nguon": "Machine Learning · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -1532,7 +1532,7 @@
    {
     "href": "/courses/mcl201-machine-learning/learn?lessonSlug=mcl201-8-1-ai-ethics-deployment",
     "ten": "8.1 — Nhập môn AI/deep learning, đạo đức dữ liệu & triển khai kinh doanh",
-    "nguon": "Machine learning · Chapter 8 — AI/deep learning & ethics",
+    "nguon": "Machine learning · Chapter 8",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "MCL201"
@@ -2068,7 +2068,7 @@
    {
     "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-quiz-1",
     "ten": "Quiz 1 — Mạng nơ-ron",
-    "nguon": "Deep Learning · Module 1 — Mạng nơ-ron & học sâu",
+    "nguon": "Deep Learning · Module 1",
     "kieu": "quiz",
     "academy": true,
     "ma": "DPL302m"

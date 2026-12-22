@@ -76,7 +76,7 @@
    {
     "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-flm-b010",
     "ten": "📑 Buổi 10 — 4. Descriptive analytics",
-    "nguon": "Business Data Analytics · FLM 4 · Descriptive analytics (buổi 10–1",
+    "nguon": "Business Data Analytics · FLM 4 · Descriptive analytics",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDA201"
@@ -134,7 +134,7 @@
    {
     "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-flm-b022",
     "ten": "📑 Buổi 22 — 8. Regression for business prediction",
-    "nguon": "Business Data Analytics · FLM 8 · Regression for business predicti",
+    "nguon": "Business Data Analytics · FLM 8",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDA201"
@@ -171,7 +171,7 @@
    {
     "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-flm-b049",
     "ten": "📑 Buổi 49 — 17. Linear optimization for business decisions",
-    "nguon": "Business Data Analytics · FLM 17 · Linear optimization for busines",
+    "nguon": "Business Data Analytics · FLM 17",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDA201"
@@ -309,7 +309,7 @@
    {
     "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-flm-b019",
     "ten": "📑 Buổi 19 — 7. Data Selection & Indexing Techniques (Pandas II)",
-    "nguon": "Business Computing · FLM 7 · Data Selection & Indexing Techni",
+    "nguon": "Business Computing · FLM 7",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BCP201"
@@ -400,7 +400,7 @@
    {
     "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-flm-b028",
     "ten": "📑 Buổi 28 — 10. Descriptive Analytics & Aggregation (Pandas V)",
-    "nguon": "Business Computing · FLM 10 · Descriptive Analytics & Aggrega",
+    "nguon": "Business Computing · FLM 10",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BCP201"
@@ -534,7 +534,7 @@
    {
     "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-flm-b025",
     "ten": "📑 Buổi 25 — 9. Data Quality Management & Wrangling (Pandas IV)",
-    "nguon": "Business Computing · FLM 9 · Data Quality Management & Wrangl",
+    "nguon": "Business Computing · FLM 9",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BCP201"
@@ -587,7 +587,7 @@
    {
     "href": "/courses/dsp391m-data-science-capstone-project/learn?lessonSlug=dsp391m-2-1-data",
     "ten": "Giai đoạn 2 — Thu thập & hiểu dữ liệu",
-    "nguon": "Data Science - Capstone Project · Phase 2 — Data collection",
+    "nguon": "Data Science - Capstone Project · Phase 2",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DSP391m"
@@ -616,7 +616,7 @@
    {
     "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-flm-b025",
     "ten": "📑 Buổi 25 — 9. Data Quality Management & Wrangling (Pandas IV)",
-    "nguon": "Business Computing · FLM 9 · Data Quality Management & Wrangl",
+    "nguon": "Business Computing · FLM 9",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BCP201"
@@ -1030,7 +1030,7 @@
    {
     "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-flm-b025",
     "ten": "📑 Buổi 25 — 9. Data Quality Management & Wrangling (Pandas IV)",
-    "nguon": "Business Computing · FLM 9 · Data Quality Management & Wrangl",
+    "nguon": "Business Computing · FLM 9",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BCP201"
@@ -1074,7 +1074,7 @@
    {
     "href": "/courses/mas202-applied-statistics-for-business/learn?lessonSlug=mas202-flm-b005",
     "ten": "📑 Buổi 5 — Chapter 3 Numerical descriptive measure",
-    "nguon": "Applied Statistics for Business · FLM 3 · Chapter 3 Numerical descriptive",
+    "nguon": "Applied Statistics for Business · FLM 3 · Chapter 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "MAS202"
@@ -1111,7 +1111,7 @@
    {
     "href": "/courses/mas202-applied-statistics-for-business/learn?lessonSlug=mas202-flm-b043",
     "ten": "📑 Buổi 43 — Chapter 13 Simple Linear Regression",
-    "nguon": "Applied Statistics for Business · FLM 12 · Chapter 13 Simple Linear Regres",
+    "nguon": "Applied Statistics for Business · FLM 12 · Chapter 13",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "MAS202"
@@ -1156,7 +1156,7 @@
    {
     "href": "/courses/mas202-applied-statistics-for-business/learn?lessonSlug=mas202-flm-b029",
     "ten": "📑 Buổi 29 — Chapter 9 Fundamental of hypothesis testing: one-sample tests",
-    "nguon": "Applied Statistics for Business · FLM 9 · Chapter 9 Fundamental of hypothe",
+    "nguon": "Applied Statistics for Business · FLM 9 · Chapter 9",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "MAS202"
@@ -1193,7 +1193,7 @@
    {
     "href": "/courses/mas202-applied-statistics-for-business/learn?lessonSlug=mas202-flm-b039",
     "ten": "📑 Buổi 39 — Chapter 11 Analysis of Variance",
-    "nguon": "Applied Statistics for Business · FLM 11 · Chapter 11 Analysis of Variance",
+    "nguon": "Applied Statistics for Business · FLM 11 · Chapter 11",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "MAS202"
@@ -1238,7 +1238,7 @@
    {
     "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-flm-b010",
     "ten": "📑 Buổi 10 — 4. Descriptive analytics",
-    "nguon": "Business Data Analytics · FLM 4 · Descriptive analytics (buổi 10–1",
+    "nguon": "Business Data Analytics · FLM 4 · Descriptive analytics",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDA201"
@@ -1563,7 +1563,7 @@
   ]
  },
  "Phân tích Thống kê Mô tả › Độ nhọn (Kurtosis)": {
-  "body": "Kurtosis (độ nhọn) cho biết **đuôi** của một phân bố dày hay mỏng so với phân bố chuẩn. Hình dung hai lớp cùng điểm trung bình 7, độ lệch chuẩn bằng nhau: lớp A ai cũng quanh 6–8, lớp B thì phần lớn được 7 nhưng thỉnh thoảng có người 1 điểm hoặc 10 điểm. Hai lớp \"giống nhau\" ở mean và std, nhưng lớp B có kurtosis cao hơn vì xuất hiện nhiều giá trị cực đoan hơn.\n\n### Vì sao cần biết\nMean và độ lệch chuẩn không nói gì về xác suất của các biến cố hiếm. Trong tài chính, vận hành hệ thống hay phát hiện gian lận, chính các giá trị ở đuôi mới gây thiệt hại. Kurtosis cao là dấu hiệu cảnh báo rằng giả định \"dữ liệu gần chuẩn\" (nền tảng của nhiều kiểm định và khoảng tin cậy) có thể sai.\n\n### Ý chính\n- Phân bố chuẩn có kurtosis = 3. Nhiều thư viện báo **excess kurtosis** = kurtosis − 3, nên chuẩn cho giá trị 0. Hãy luôn kiểm tra thư viện bạn dùng báo kiểu nào.\n- Excess kurtosis > 0 (leptokurtic): đuôi dày, đỉnh thường nhọn, nhiều ngoại lai hơn mức chuẩn dự đoán.\n- Excess kurtosis < 0 (platykurtic): đuôi mỏng, phân bố phẳng hơn, ít ngoại lai.\n- Kurtosis là moment bậc 4 chuẩn hoá: lấy trung bình của (x − mean)^4 chia cho std^4. Lũy thừa bốn khiến một vài điểm xa tâm chi phối kết quả.\n- Skewness (độ xiên, moment bậc 3) đo tính **bất đối xứng**; kurtosis đo độ **dày đuôi**. Hai khái niệm khác nhau, thường báo cáo cùng nhau.\n\n```python\nimport numpy as np\nfrom scipy import stats\n\nrng = np.random.default_rng(0)\nchuan = rng.normal(0, 1, 100_000)\ndai_duoi = rng.standard_t(df=5, size=100_000)   # phân bố t: đuôi dày\n\nprint(stats.kurtosis(chuan))      # ~0 (mặc định là excess kurtosis)\nprint(stats.kurtosis(dai_duoi))   # > 0, vài đơn vị\nprint(stats.skew(dai_duoi))       # ~0: đối xứng nhưng đuôi dày\n```\n\n### Lỗi hay gặp\n- Nhầm \"nhọn\" với \"cao\": kurtosis chủ yếu phản ánh đuôi, không phải chiều cao đỉnh.\n- Quên phân biệt kurtosis thường và excess kurtosis khi so sánh với số 3 hoặc 0.\n- Tin vào kurtosis tính từ mẫu nhỏ: một ngoại lai là đủ làm số này nhảy vọt, nên cần xem histogram hoặc boxplot kèm theo.\n\n### Tự kiểm tra\n1. Hai phân bố cùng mean và std, một cái có excess kurtosis 4, một cái −1: cái nào dễ có ngoại lai hơn?\n2. Phân bố đối xứng hoàn toàn có thể có kurtosis cao không?",
+  "body": "Kurtosis (độ nhọn) cho biết **đuôi** của một phân bố dày hay mỏng so với phân bố chuẩn. Hình dung hai lớp cùng điểm trung bình 7, độ lệch chuẩn bằng nhau: lớp A ai cũng quanh 6–8, lớp B thì phần lớn được 7 nhưng thỉnh thoảng có người 1 điểm hoặc 10 điểm. Hai lớp \"giống nhau\" ở mean và std, nhưng lớp B có kurtosis cao hơn vì xuất hiện nhiều giá trị cực đoan hơn.\n\n### Vì sao cần biết\nMean và độ lệch chuẩn không nói gì về xác suất của các biến cố hiếm. Trong tài chính, vận hành hệ thống hay phát hiện gian lận, chính các giá trị ở đuôi mới gây thiệt hại. Kurtosis cao là dấu hiệu cảnh báo rằng giả định \"dữ liệu gần chuẩn\" (nền tảng của nhiều kiểm định và khoảng tin cậy) có thể sai.\n\n### Ý chính\n- Phân bố chuẩn có kurtosis = 3. Nhiều thư viện báo **excess kurtosis** = kurtosis − 3, nên chuẩn cho giá trị 0. Hãy luôn kiểm tra thư viện bạn dùng báo kiểu nào.\n- Excess kurtosis > 0 (leptokurtic): đuôi dày, đỉnh thường nhọn, nhiều ngoại lai hơn mức chuẩn dự đoán.\n- Excess kurtosis < 0 (platykurtic): đuôi mỏng, phân bố phẳng hơn, ít ngoại lai.\n- Kurtosis là moment bậc 4 chuẩn hoá: lấy trung bình của (x − mean)^4 chia cho std^4. Luỹ thừa bốn khiến một vài điểm xa tâm chi phối kết quả.\n- Skewness (độ xiên, moment bậc 3) đo tính **bất đối xứng**; kurtosis đo độ **dày đuôi**. Hai khái niệm khác nhau, thường báo cáo cùng nhau.\n\n```python\nimport numpy as np\nfrom scipy import stats\n\nrng = np.random.default_rng(0)\nchuan = rng.normal(0, 1, 100_000)\ndai_duoi = rng.standard_t(df=5, size=100_000)   # phân bố t: đuôi dày\n\nprint(stats.kurtosis(chuan))      # ~0 (mặc định là excess kurtosis)\nprint(stats.kurtosis(dai_duoi))   # > 0, vài đơn vị\nprint(stats.skew(dai_duoi))       # ~0: đối xứng nhưng đuôi dày\n```\n\n### Lỗi hay gặp\n- Nhầm \"nhọn\" với \"cao\": kurtosis chủ yếu phản ánh đuôi, không phải chiều cao đỉnh.\n- Quên phân biệt kurtosis thường và excess kurtosis khi so sánh với số 3 hoặc 0.\n- Tin vào kurtosis tính từ mẫu nhỏ: một ngoại lai là đủ làm số này nhảy vọt, nên cần xem histogram hoặc boxplot kèm theo.\n\n### Tự kiểm tra\n1. Hai phân bố cùng mean và std, một cái có excess kurtosis 4, một cái −1: cái nào dễ có ngoại lai hơn?\n2. Phân bố đối xứng hoàn toàn có thể có kurtosis cao không?",
   "lessons": [
    {
     "href": "/courses/eda301-data-analysis/learn?lessonSlug=eda301-3-1-descriptive-distributions",
@@ -2031,7 +2031,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-4-1-clustering",
     "ten": "4.1 — Học không giám sát & gom cụm",
-    "nguon": "Machine Learning · Module 4 — Unsupervised learning",
+    "nguon": "Machine Learning · Module 4",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -2176,7 +2176,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-2-1-regression",
     "ten": "2.1 — Học có giám sát & hồi quy tuyến tính",
-    "nguon": "Machine Learning · Module 2 — Supervised learning: Regressi",
+    "nguon": "Machine Learning · Module 2",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -2200,7 +2200,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-3-1-classification",
     "ten": "3.1 — Phân loại & độ đo",
-    "nguon": "Machine Learning · Module 3 — Supervised learning: Classifi",
+    "nguon": "Machine Learning · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -2245,7 +2245,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-4-1-clustering",
     "ten": "4.1 — Học không giám sát & gom cụm",
-    "nguon": "Machine Learning · Module 4 — Unsupervised learning",
+    "nguon": "Machine Learning · Module 4",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -2319,7 +2319,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-1-2-features-and-stats",
     "ten": "1.2 — Feature engineering & thống kê suy diễn",
-    "nguon": "Machine Learning · Module 1 — EDA for Machine Learning",
+    "nguon": "Machine Learning · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -2348,7 +2348,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-3-1-classification",
     "ten": "3.1 — Phân loại & độ đo",
-    "nguon": "Machine Learning · Module 3 — Supervised learning: Classifi",
+    "nguon": "Machine Learning · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -2427,7 +2427,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-1-1-hadoop-hdfs-mapreduce",
     "ten": "1.1 — Vì sao Big Data, khả năng mở rộng & Hadoop",
-    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "nguon": "Big Data · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2435,7 +2435,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-3-1-spark-integration",
     "ten": "3.1 — Tích hợp & xử lý với Apache Spark",
-    "nguon": "Big Data · Module 3 — Tích hợp & xử lý",
+    "nguon": "Big Data · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2506,7 +2506,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-1-1-hadoop-hdfs-mapreduce",
     "ten": "1.1 — Vì sao Big Data, khả năng mở rộng & Hadoop",
-    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "nguon": "Big Data · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2544,7 +2544,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-1-1-hadoop-hdfs-mapreduce",
     "ten": "1.1 — Vì sao Big Data, khả năng mở rộng & Hadoop",
-    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "nguon": "Big Data · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2557,7 +2557,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-3-1-spark-integration",
     "ten": "3.1 — Tích hợp & xử lý với Apache Spark",
-    "nguon": "Big Data · Module 3 — Tích hợp & xử lý",
+    "nguon": "Big Data · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2570,7 +2570,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-1-1-hadoop-hdfs-mapreduce",
     "ten": "1.1 — Vì sao Big Data, khả năng mở rộng & Hadoop",
-    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "nguon": "Big Data · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2594,7 +2594,7 @@
    {
     "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-1-1-nn-basics",
     "ten": "1.1 — Cơ bản mạng nơ-ron",
-    "nguon": "Deep Learning · Module 1 — Mạng nơ-ron & học sâu",
+    "nguon": "Deep Learning · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DPL302m"
@@ -2615,7 +2615,7 @@
    {
     "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-4-1-cnn-foundations",
     "ten": "4.1 — Nền tảng CNN",
-    "nguon": "Deep Learning · Module 4 — Mạng tích chập (CNN)",
+    "nguon": "Deep Learning · Module 4",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DPL302m"
@@ -2644,7 +2644,7 @@
    {
     "href": "/courses/dpl303m-deep-learning/learn?lessonSlug=dpl303m-2-1-rnn-embeddings",
     "ten": "M2.1 — Mô hình chuỗi: RNN, LSTM & word embeddings",
-    "nguon": "Deep Learning · Module 2 — Sequences & Transformers",
+    "nguon": "Deep Learning · Module 2",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DPL303m"
@@ -2702,7 +2702,7 @@
    {
     "href": "/courses/dpl303m-deep-learning/learn?lessonSlug=dpl303m-2-2-transformers",
     "ten": "M2.2 — Attention, Transformer & HuggingFace",
-    "nguon": "Deep Learning · Module 2 — Sequences & Transformers",
+    "nguon": "Deep Learning · Module 2",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DPL303m"
@@ -2715,7 +2715,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-1-1-hadoop-hdfs-mapreduce",
     "ten": "1.1 — Vì sao Big Data, khả năng mở rộng & Hadoop",
-    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "nguon": "Big Data · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2723,7 +2723,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-3-1-spark-integration",
     "ten": "3.1 — Tích hợp & xử lý với Apache Spark",
-    "nguon": "Big Data · Module 3 — Tích hợp & xử lý",
+    "nguon": "Big Data · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2731,7 +2731,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-2-1-modeling-nosql",
     "ten": "2.1 — Mô hình hoá & hệ quản trị dữ liệu",
-    "nguon": "Big Data · Module 2 — Mô hình hoá & hệ quản trị",
+    "nguon": "Big Data · Module 2",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2833,7 +2833,7 @@
    {
     "href": "/courses/rmb302-research-methods-amp-quantitative-analysis/learn?lessonSlug=rmb302-2-1-variables-scales",
     "ten": "2.1 — Biến, thang đo & thống kê mô tả",
-    "nguon": "Research Methods &amp; Quantitative Analysis · Chapter 2",
+    "nguon": "Research Methods & Quantitative Analysis · Chapter 2",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "RMB302"
@@ -2886,7 +2886,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-2-1-modeling-nosql",
     "ten": "2.1 — Mô hình hoá & hệ quản trị dữ liệu",
-    "nguon": "Big Data · Module 2 — Mô hình hoá & hệ quản trị",
+    "nguon": "Big Data · Module 2",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"

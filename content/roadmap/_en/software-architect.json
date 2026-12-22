@@ -1,0 +1,712 @@
+{
+ "_": {
+  "ten": "Software Architect",
+  "moTa": "The full software architect path: roles and levels of architecture, responsibilities (application, solution, enterprise), several programming languages, technical skills, design patterns and principles, security, data, web, mobile and APIs, networking and operations, project management and collaboration tools."
+ },
+ "_chang": {
+  "📚 Học trên cuongthai.com (theo thứ tự)": {
+   "ten": "📚 Learn on cuongthai.com (in Order)",
+   "tenNgan": "Learn on cuongthai.com"
+  },
+  "Hiểu vai trò cơ bản": {
+   "ten": "Understanding the Role",
+   "tenNgan": "Understanding the Role"
+  },
+  "Trách nhiệm": {
+   "ten": "Responsibilities",
+   "tenNgan": "Responsibilities"
+  },
+  "Ngôn ngữ lập trình": {
+   "ten": "Programming Languages",
+   "tenNgan": "Programming Languages"
+  },
+  "Kỹ năng kỹ thuật": {
+   "ten": "Technical Skills",
+   "tenNgan": "Technical Skills"
+  },
+  "Design Patterns & Nguyên tắc": {
+   "ten": "Design Patterns & Principles",
+   "tenNgan": "Patterns & Principles"
+  },
+  "Phong cách Kiến trúc": {
+   "ten": "Architecture Styles",
+   "tenNgan": "Architecture Styles"
+  },
+  "Bảo mật": {
+   "ten": "Security",
+   "tenNgan": "Security"
+  },
+  "Làm việc với Dữ liệu": {
+   "ten": "Working with Data",
+   "tenNgan": "Working with Data"
+  },
+  "Web, Mobile & API": {
+   "ten": "Web, Mobile & API",
+   "tenNgan": "Web, Mobile & API"
+  },
+  "Mạng & Vận hành": {
+   "ten": "Networking & Operations",
+   "tenNgan": "Networking & Operations"
+  },
+  "Quản lý & Công cụ": {
+   "ten": "Management & Tools",
+   "tenNgan": "Management & Tools"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá SWD392 — Software Architecture and Design": {
+  "ten": "SWD392 Course: Software Architecture and Design",
+  "moTa": "University course (Academy): UML, COMET, architecture following Gomaa, GoF design patterns and SOLID, covering all 854 slides."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá API & System Design": {
+  "ten": "API & System Design Course",
+  "moTa": "API design: resources, errors, pagination, versioning, idempotency and API security."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá System Design in Practice": {
+  "ten": "System Design in Practice Course",
+  "moTa": "From one server to a million users, with eight case studies and design docs."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Distributed Systems": {
+  "ten": "Distributed Systems Course",
+  "moTa": "Clocks, replication, partitioning, CAP/PACELC, consensus and distributed transactions. Only the opening lessons are on this site so far; the rest is in progress. Meanwhile, use the lessons and sources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Apache Kafka": {
+  "ten": "Apache Kafka Course",
+  "moTa": "Event-driven architecture on a distributed log: delivery guarantees, outbox, CDC."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Software Architecture chuyên sâu": {
+  "ten": "Software Architecture in Depth Course",
+  "moTa": "DDD, clean/hexagonal architecture, saga/outbox/CQRS, event-driven design, C4 and ADRs, ATAM, and the architect's role."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com": {
+  "ten": "Stage Practice: Learn on cuongthai.com",
+  "moTa": "You can do the main work of the \"Learn on cuongthai.com\" stage on your own."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Kiểm tra chặng: Học trên cuongthai.com": {
+  "ten": "Stage Check: Learn on cuongthai.com",
+  "moTa": "You know which parts of \"Learn on cuongthai.com\" you have mastered and which to revisit."
+ },
+ "Hiểu vai trò cơ bản › Software Architecture là gì": {
+  "ten": "What Is Software Architecture?",
+  "moTa": "The overall structure of a system: its components, their relationships, and the principles that guide its design and evolution."
+ },
+ "Hiểu vai trò cơ bản › Levels of Architecture": {
+  "ten": "Levels of Architecture",
+  "moTa": "Application, solution, enterprise: scope and vision grow at each level."
+ },
+ "Hiểu vai trò cơ bản › Software Architect là gì": {
+  "ten": "What Is a Software Architect?",
+  "moTa": "An architect sets long-term technical direction, while a developer focuses on near-term delivery. Knowing where the responsibilities split helps you choose a career path."
+ },
+ "Hiểu vai trò cơ bản › Trách nhiệm của Software Architect": {
+  "ten": "What a Software Architect Is Responsible For",
+  "moTa": "The core duties: technical direction, architecture decisions, documentation, technology evaluation, advising teams and managing technical risk. Know where the architect's role ends and the tech lead's begins."
+ },
+ "Hiểu vai trò cơ bản › Clean Code — Nguyên tắc viết code sạch": {
+  "ten": "Clean Code",
+  "moTa": "A set of principles for readable, meaningful code: naming, error handling, small functions, no duplication. Use them as the review standard for the whole team."
+ },
+ "Hiểu vai trò cơ bản › Refactoring — Cải thiện code hiện có": {
+  "ten": "Refactoring",
+  "moTa": "Improving code without changing its external behavior. Techniques such as extract method, rename and inline raise quality without affecting functionality."
+ },
+ "Hiểu vai trò cơ bản › Nắm vững kiến thức nền tảng (Understand the Basics)": {
+  "ten": "Understand the Basics",
+  "moTa": "Build a solid base in data structures, algorithms, operating systems, networking and programming principles before moving to high-level architecture. You need it for deep performance analysis, hard debugging and well-grounded architecture decisions."
+ },
+ "Hiểu vai trò cơ bản › Thực hành chặng: Hiểu vai trò cơ bản": {
+  "ten": "Stage Practice: Understanding the Role",
+  "moTa": "You can do the main work of the \"Understanding the Role\" stage on your own."
+ },
+ "Hiểu vai trò cơ bản › Kiểm tra chặng: Hiểu vai trò cơ bản": {
+  "ten": "Stage Check: Understanding the Role",
+  "moTa": "You know which parts of \"Understanding the Role\" you have mastered and which to revisit."
+ },
+ "Trách nhiệm › Application & Solution Architecture": {
+  "ten": "Application & Solution Architecture",
+  "moTa": "Designing one application versus designing a solution that coordinates several systems."
+ },
+ "Trách nhiệm › Enterprise Architecture": {
+  "ten": "Enterprise Architecture",
+  "moTa": "Technology strategy for the whole organization: standards, reuse and a long-term roadmap."
+ },
+ "Trách nhiệm › Decision Making & Trade-off": {
+  "ten": "Decision Making & Trade-Off",
+  "moTa": "Weigh cost, performance and time against each other, and persuade stakeholders."
+ },
+ "Trách nhiệm › Architecture vs Design — Phân biệt cấp độ": {
+  "ten": "Architecture vs Design",
+  "moTa": "Architecture defines the high-level structure and how components communicate. Design works out the details inside each module. An architect is responsible for both, at different levels."
+ },
+ "Trách nhiệm › Tech Stack Management": {
+  "ten": "Tech Stack Management",
+  "moTa": "The architect manages the tech stack: evaluating and choosing new technology, following trends, assessing adoption risk and planning how to retire old technology (a sunset plan)."
+ },
+ "Trách nhiệm › Trách nhiệm cốt lõi của Software Architect": {
+  "ten": "The Architect's Core Responsibilities",
+  "moTa": "Three pillars: making well-grounded architecture decisions, communicating the design to the team and stakeholders, and leading technically so the build meets the bar. Use them when starting a project or joining an architecture review."
+ },
+ "Trách nhiệm › Thực hành chặng: Trách nhiệm": {
+  "ten": "Stage Practice: Responsibilities",
+  "moTa": "You can do the main work of the \"Responsibilities\" stage on your own."
+ },
+ "Trách nhiệm › Kiểm tra chặng: Trách nhiệm": {
+  "ten": "Stage Check: Responsibilities",
+  "moTa": "You know which parts of \"Responsibilities\" you have mastered and which to revisit."
+ },
+ "Ngôn ngữ lập trình › Biết nhiều ngôn ngữ (đa hệ)": {
+  "ten": "Know Several Languages",
+  "moTa": "Java/Kotlin, Go, Python, JS/TS, .NET. An architect needs breadth to pick the right tool."
+ },
+ "Ngôn ngữ lập trình › Java / Kotlin / Scala / Swift — Ngôn ngữ Backend & Mobile": {
+  "ten": "Java, Kotlin, Scala and Swift for Backend and Mobile",
+  "moTa": "Understand the JVM ecosystem (Java, Kotlin, Scala) for enterprise backends and Spring Boot, and Swift for iOS. Each language trades type safety, performance and ecosystem differently."
+ },
+ "Ngôn ngữ lập trình › Python — Data, AI & Backend": {
+  "ten": "Python: Data, AI & Backend",
+  "moTa": "Python is the most common language for data engineering, AI/ML and scripting. Know its place in the ecosystem (FastAPI, pandas, scikit-learn, PyTorch) and how to fit it into the overall architecture."
+ },
+ "Ngôn ngữ lập trình › Ruby — Web Development & Rails": {
+  "ten": "Ruby: Web Development & Rails",
+  "moTa": "Ruby on Rails remains a strong choice for web startups thanks to convention over configuration and developer experience. Know when its development speed fits and when you need a faster language."
+ },
+ "Ngôn ngữ lập trình › Go — Cloud-Native & Microservices": {
+  "ten": "Go: Cloud-Native & Microservices",
+  "moTa": "Go is a leading language for cloud-native systems, microservices and CLI tools. Understand goroutines, channels and compile-time safety to decide when Go suits services that need high concurrency and simple deployment."
+ },
+ "Ngôn ngữ lập trình › JavaScript & TypeScript": {
+  "ten": "JavaScript & TypeScript",
+  "moTa": "JavaScript and TypeScript power both frontend (React, Vue, Angular) and backend (Node.js, Deno). An architect needs to understand the type system, modules, async/await and the ecosystem to judge the right tech stack."
+ },
+ "Ngôn ngữ lập trình › .NET Framework & C#": {
+  "ten": ".NET Framework & C#",
+  "moTa": ".NET and C# are a common choice for enterprise systems, especially cross-platform .NET Core / .NET 6+. An architect should know dependency injection, ASP.NET Core, Entity Framework and the platform's security model."
+ },
+ "Ngôn ngữ lập trình › .NET Ecosystem": {
+  "ten": ".NET Ecosystem",
+  "moTa": ".NET is Microsoft's ecosystem: ASP.NET Core (web), .NET MAUI (cross-platform mobile), Blazor (WebAssembly) and deep Azure integration. Choose it when the team already runs a Windows stack or needs enterprise support."
+ },
+ "Ngôn ngữ lập trình › Thực hành chặng: Ngôn ngữ lập trình": {
+  "ten": "Stage Practice: Programming Languages",
+  "moTa": "You can do the main work of the \"Programming Languages\" stage on your own."
+ },
+ "Ngôn ngữ lập trình › Kiểm tra chặng: Ngôn ngữ lập trình": {
+  "ten": "Stage Check: Programming Languages",
+  "moTa": "You know which parts of \"Programming Languages\" you have mastered and which to revisit."
+ },
+ "Kỹ năng kỹ thuật › Documentation & Communication": {
+  "ten": "Documentation & Communication",
+  "moTa": "Record decisions (ADRs) and draw C4 diagrams to communicate clearly with developers and non-technical stakeholders."
+ },
+ "Kỹ năng kỹ thuật › Git & GitHub": {
+  "ten": "Git & GitHub",
+  "moTa": "Review code and manage a branching strategy for a large team."
+ },
+ "Kỹ năng kỹ thuật › Estimate & Evaluate": {
+  "ten": "Estimate & Evaluate",
+  "moTa": "Estimate project effort and risk: an underrated but critical skill."
+ },
+ "Kỹ năng kỹ thuật › System Design — Thiết kế hệ thống từ đầu": {
+  "ten": "System Design from Scratch",
+  "moTa": "Learn to design systems that are scalable, reliable and highly available. Apply distribution, load balancing, caching and sharding from the start of a project."
+ },
+ "Kỹ năng kỹ thuật › Thuộc tính chất lượng (Quality Attributes)": {
+  "ten": "Quality Attributes",
+  "moTa": "Understand and quantify non-functional attributes: performance, security, maintainability, scalability, observability. Every architecture decision should weigh its effect on them deliberately."
+ },
+ "Kỹ năng kỹ thuật › Technical Skills — Tổng quan kỹ năng kỹ thuật": {
+  "ten": "Technical Skills Overview",
+  "moTa": "The technical skills you need: backend development, database design, security, networking, DevOps and cloud. You don't have to master them all, but you need enough depth to evaluate options and decide well."
+ },
+ "Kỹ năng kỹ thuật › Functional Programming": {
+  "ten": "Functional Programming",
+  "moTa": "Functional programming, with immutability, higher-order functions and pure functions, complements OOP. An architect who understands FP can choose the language and style that fit the problem."
+ },
+ "Kỹ năng kỹ thuật › Frameworks": {
+  "ten": "Frameworks",
+  "moTa": "Look at popular frameworks such as Spring, .NET, React, Angular, Django and Express: how they shape modern software architecture and what you trade away when you pick one."
+ },
+ "Kỹ năng kỹ thuật › Enterprise Software": {
+  "ten": "Enterprise Software",
+  "moTa": "Understand the kinds of enterprise software (ERP, CRM, SCM, BPM) and how they integrate through APIs, message queues and an ESB. An architect has to evaluate and integrate legacy systems."
+ },
+ "Kỹ năng kỹ thuật › Microsoft Dynamics 365": {
+  "ten": "Microsoft Dynamics 365",
+  "moTa": "The architecture of Dynamics 365 (ERP: Finance, Supply Chain; CRM: Sales, Customer Service), Power Platform and Azure integration. Common in companies built on Microsoft products."
+ },
+ "Kỹ năng kỹ thuật › SAP ERP, HANA và Business Objects": {
+  "ten": "SAP ERP, HANA and Business Objects",
+  "moTa": "The architecture of SAP S/4HANA, its core modules (FI, CO, MM, SD), SAP Business Objects for BI, and extension through BAPI and OData. SAP is the ERP standard in large corporations."
+ },
+ "Kỹ năng kỹ thuật › EMC Documentum (DMS)": {
+  "ten": "EMC Documentum (DMS)",
+  "moTa": "The ECM architecture of EMC/Dell EMC Documentum: repository, metadata, workflow, rendition and business process integration. It fits systems that manage legal documents."
+ },
+ "Kỹ năng kỹ thuật › IBM BPM": {
+  "ten": "IBM BPM",
+  "moTa": "The architecture of IBM Business Automation Workflow: process design (BPMN), case management and system integration over REST/SOAP. IBM BPM is common in finance and insurance."
+ },
+ "Kỹ năng kỹ thuật › Salesforce": {
+  "ten": "Salesforce",
+  "moTa": "The Salesforce architecture: Salesforce Platform, Sales Cloud, Service Cloud, Experience Cloud, Apex and Flow. An architect should know how to extend Salesforce through APIs and Heroku."
+ },
+ "Kỹ năng kỹ thuật › Kỹ năng then chốt cần phát triển": {
+  "ten": "Key Skills to Develop",
+  "moTa": "Develop three groups of skills in parallel: technical (system design, code review, security), soft (communication, presenting, negotiation) and management (stakeholders, technical roadmap). Put communication first, because an architect connects engineering and the business."
+ },
+ "Kỹ năng kỹ thuật › Thực hành chặng: Kỹ năng kỹ thuật": {
+  "ten": "Stage Practice: Technical Skills",
+  "moTa": "You can do the main work of the \"Technical Skills\" stage on your own."
+ },
+ "Kỹ năng kỹ thuật › Kiểm tra chặng: Kỹ năng kỹ thuật": {
+  "ten": "Stage Check: Technical Skills",
+  "moTa": "You know which parts of \"Technical Skills\" you have mastered and which to revisit."
+ },
+ "Design Patterns & Nguyên tắc › GoF Design Patterns": {
+  "ten": "GoF Design Patterns",
+  "moTa": "Creational, structural and behavioral: the classic design patterns."
+ },
+ "Design Patterns & Nguyên tắc › SOLID": {
+  "ten": "SOLID",
+  "moTa": "OOP design principles that make code easier to maintain and extend, with less coupling."
+ },
+ "Design Patterns & Nguyên tắc › DDD & TDD": {
+  "ten": "DDD & TDD",
+  "moTa": "Domain-Driven Design models the business domain; Test-Driven Development writes the test first."
+ },
+ "Design Patterns & Nguyên tắc › MVC/MVP/MVVM & CQRS": {
+  "ten": "MVC/MVP/MVVM & CQRS",
+  "moTa": "Classic UI architecture patterns, plus CQRS, which splits the read and write models for complex systems."
+ },
+ "Design Patterns & Nguyên tắc › Design Patterns thường dùng": {
+  "ten": "Common Design Patterns",
+  "moTa": "Popular patterns beyond GoF: Repository, Unit of Work, Event Sourcing, Saga, CQRS, Adapter, Facade. Know when to use them and when they become over-engineering."
+ },
+ "Design Patterns & Nguyên tắc › Lập trình hướng đối tượng (OOP)": {
+  "ten": "Object-Oriented Programming (OOP)",
+  "moTa": "OOP rests on four pillars: inheritance, encapsulation, polymorphism and abstraction. They are the basis for every design pattern and for systems that are extensible, maintainable and reusable."
+ },
+ "Design Patterns & Nguyên tắc › Mô hình Actor": {
+  "ten": "The Actor Model",
+  "moTa": "The actor model handles concurrency by wrapping state and behavior in actors that send each other asynchronous messages. It underpins Akka, Erlang/OTP and high-throughput distributed systems."
+ },
+ "Design Patterns & Nguyên tắc › Lập trình phản ứng (Reactive Programming)": {
+  "ten": "Reactive Programming",
+  "moTa": "Learn the reactive model: Observer, Observable, backpressure and Reactive Streams (Project Reactor, RxJava). It helps you build responsive systems that handle many events at once without blocking threads."
+ },
+ "Design Patterns & Nguyên tắc › Architectural Decision Records (ADR)": {
+  "ten": "Architectural Decision Records (ADR)",
+  "moTa": "An ADR records an important architecture decision: context, decision, consequences. Use it when people need to look up why the system is designed the way it is."
+ },
+ "Design Patterns & Nguyên tắc › Technical Debt — Quản lý nợ kỹ thuật": {
+  "ten": "Managing Technical Debt",
+  "moTa": "Technical debt is the cost of quick but suboptimal solutions. Track it, prioritize it and plan regular refactoring to pay it down."
+ },
+ "Design Patterns & Nguyên tắc › CQRS (Command Query Responsibility Segregation)": {
+  "ten": "CQRS (Command Query Responsibility Segregation)",
+  "moTa": "CQRS separates the read model from the write model so each can be optimized. Use it when read and write patterns differ widely, when they must scale independently, or with event sourcing."
+ },
+ "Design Patterns & Nguyên tắc › Eventual Consistency": {
+  "ten": "Eventual Consistency",
+  "moTa": "Eventual consistency lets data disagree for a while and converge later. Understand read-your-writes and monotonic reads, and apply the CAP theorem when choosing between C and A."
+ },
+ "Design Patterns & Nguyên tắc › UML (Unified Modeling Language)": {
+  "ten": "UML (Unified Modeling Language)",
+  "moTa": "UML is the standard modeling language for visualizing system design: class, sequence, component and activity diagrams. Use it to communicate architecture clearly."
+ },
+ "Design Patterns & Nguyên tắc › DRY, KISS, YAGNI & Law of Demeter": {
+  "ten": "DRY, KISS, YAGNI & Law of Demeter",
+  "moTa": "DRY (Don't Repeat Yourself), KISS (Keep It Simple), YAGNI (You Aren't Gonna Need It) and the Law of Demeter keep code clean and loosely coupled. Use them as the review standard for the whole team."
+ },
+ "Design Patterns & Nguyên tắc › Đơn giản hoá (Simplifying Things)": {
+  "ten": "Keeping Things Simple",
+  "moTa": "Tell \"good enough\" from \"needlessly perfect\". Apply heuristics to remove complexity that adds no value, and avoid elaborate designs when a simple one still meets the need. Useful when trading flexibility against complexity."
+ },
+ "Design Patterns & Nguyên tắc › Thực hành chặng: Design Patterns & Nguyên tắc": {
+  "ten": "Stage Practice: Patterns & Principles",
+  "moTa": "You can do the main work of the \"Patterns & Principles\" stage on your own."
+ },
+ "Design Patterns & Nguyên tắc › Kiểm tra chặng: Design Patterns & Nguyên tắc": {
+  "ten": "Stage Check: Patterns & Principles",
+  "moTa": "You know which parts of \"Patterns & Principles\" you have mastered and which to revisit."
+ },
+ "Phong cách Kiến trúc › Monolith vs Microservices": {
+  "ten": "Monolith vs Microservices",
+  "moTa": "Trade simplicity (monolith) against scale and independence (microservices)."
+ },
+ "Phong cách Kiến trúc › Serverless & Event-Driven": {
+  "ten": "Serverless & Event-Driven",
+  "moTa": "Architecture that reacts to events and runs on demand, with less infrastructure to operate."
+ },
+ "Phong cách Kiến trúc › ACID, CAP Theorem & Distributed Systems": {
+  "ten": "ACID, CAP Theorem & Distributed Systems",
+  "moTa": "The theory you must know to design stateful distributed systems."
+ },
+ "Phong cách Kiến trúc › System Design": {
+  "ten": "System Design",
+  "moTa": "Scaling, load balancing, caching and queues: applying the principles above in practice."
+ },
+ "Phong cách Kiến trúc › Serverless & Event-Driven Architecture": {
+  "ten": "Serverless & Event-Driven Architecture",
+  "moTa": "Understand serverless architecture and event-driven programming. Know the cost advantages and the drawbacks (cold starts, vendor lock-in) so you choose well when designing microservices."
+ },
+ "Phong cách Kiến trúc › Client / Server": {
+  "ten": "Client / Server",
+  "moTa": "Client-server is the foundational model: the client sends a request, the server processes it and returns a response. Most web, mobile and desktop systems are variations of it, from REST APIs to gRPC."
+ },
+ "Phong cách Kiến trúc › Layered Architecture": {
+  "ten": "Layered Architecture",
+  "moTa": "Layered architecture splits a system into presentation, business logic and data access. It is a safe starting point for most business applications: easy to understand and apply before moving to microservices."
+ },
+ "Phong cách Kiến trúc › Service-Oriented Architecture (SOA)": {
+  "ten": "Service-Oriented Architecture (SOA)",
+  "moTa": "SOA organizes a system into reusable services that talk over standard protocols. It is the forerunner of microservices and still fits when you integrate legacy systems through an ESB."
+ },
+ "Phong cách Kiến trúc › Service Mesh": {
+  "ten": "Service Mesh",
+  "moTa": "Learn about the sidecar proxy, traffic management, observability and security in the network layer between microservices. A service mesh separates communication logic from business logic."
+ },
+ "Phong cách Kiến trúc › Microservices": {
+  "ten": "Microservices",
+  "moTa": "Understand how to split a system into independent services that communicate over APIs, manage distributed state and deploy separately. Microservices are the most widespread architecture style today."
+ },
+ "Phong cách Kiến trúc › Serverless Architecture": {
+  "ten": "Serverless Architecture",
+  "moTa": "Serverless uses FaaS (Function as a Service) to run code in the cloud without managing servers. It suits automation, webhooks and lightweight APIs. Consider cold starts and cost."
+ },
+ "Phong cách Kiến trúc › Thực hành chặng: Phong cách Kiến trúc": {
+  "ten": "Stage Practice: Architecture Styles",
+  "moTa": "You can do the main work of the \"Architecture Styles\" stage on your own."
+ },
+ "Phong cách Kiến trúc › Kiểm tra chặng: Phong cách Kiến trúc": {
+  "ten": "Stage Check: Architecture Styles",
+  "moTa": "You know which parts of \"Architecture Styles\" you have mastered and which to revisit."
+ },
+ "Bảo mật › OWASP & Threat Modeling": {
+  "ten": "OWASP & Threat Modeling",
+  "moTa": "Identify and prevent vulnerabilities from the design stage, not only while coding."
+ },
+ "Bảo mật › Auth Strategies & PKI": {
+  "ten": "Auth Strategies & PKI",
+  "moTa": "Choose an authentication strategy that matches the size of the system; use public key infrastructure for encryption and digital signatures."
+ },
+ "Bảo mật › Bảo mật Ứng dụng": {
+  "ten": "Application Security",
+  "moTa": "Security by design builds security in from the start rather than testing it at the end. Defense in depth, least privilege and secure defaults shrink the attack surface across the whole software lifecycle."
+ },
+ "Bảo mật › Hashing Algorithms": {
+  "ten": "Hashing Algorithms",
+  "moTa": "Hash algorithms such as SHA-256, bcrypt and Argon2 are used to store passwords and check data integrity. An architect must pick the one that fits the security context."
+ },
+ "Bảo mật › PKI (Public Key Infrastructure)": {
+  "ten": "PKI (Public Key Infrastructure)",
+  "moTa": "PKI manages digital certificates, public and private keys, and certificate chains to verify identity on a network. An architect uses it to design certificate-based authentication."
+ },
+ "Bảo mật › OWASP": {
+  "ten": "OWASP",
+  "moTa": "OWASP publishes the Top 10 list of common vulnerabilities and guidance on security testing. An architect applies it to assess risk from the start of a design."
+ },
+ "Bảo mật › Auth Strategies": {
+  "ten": "Auth Strategies",
+  "moTa": "Strategies such as OAuth 2.0, OpenID Connect, SAML and JWT authenticate users and grant access. An architect picks the right one for each kind of system."
+ },
+ "Bảo mật › Thực hành chặng: Bảo mật": {
+  "ten": "Stage Practice: Security",
+  "moTa": "You can do the main work of the \"Security\" stage on your own."
+ },
+ "Bảo mật › Kiểm tra chặng: Bảo mật": {
+  "ten": "Stage Check: Security",
+  "moTa": "You know which parts of \"Security\" you have mastered and which to revisit."
+ },
+ "Làm việc với Dữ liệu › SQL & NoSQL Databases": {
+  "ten": "SQL & NoSQL Databases",
+  "moTa": "Choose the right database for the problem: strict relationships or a flexible schema."
+ },
+ "Làm việc với Dữ liệu › ETL & Data Warehouses": {
+  "ten": "ETL & Data Warehouses",
+  "moTa": "Extract-Transform-Load, and the consolidated data store behind reports and analysis."
+ },
+ "Làm việc với Dữ liệu › Hadoop / Spark (Big Data)": {
+  "ten": "Hadoop / Spark (Big Data)",
+  "moTa": "Large-scale distributed data processing, for when one ordinary database is no longer enough."
+ },
+ "Làm việc với Dữ liệu › SQL Databases": {
+  "ten": "SQL Databases",
+  "moTa": "SQL systems such as PostgreSQL, MySQL and Oracle handle structured data with ACID guarantees. An architect chooses the right one and designs a schema that suits the system."
+ },
+ "Làm việc với Dữ liệu › NoSQL Databases": {
+  "ten": "NoSQL Databases",
+  "moTa": "NoSQL includes document (MongoDB), column (Cassandra) and key-value (Redis) stores, which suit unstructured data and large scale. An architect chooses NoSQL when SQL cannot meet the requirement."
+ },
+ "Làm việc với Dữ liệu › Datawarehouse Principles": {
+  "ten": "Datawarehouse Principles",
+  "moTa": "A data warehouse gathers data from many sources for analysis and reporting. An architect designs star or layered models to keep OLTP and OLAP apart."
+ },
+ "Làm việc với Dữ liệu › ETL & Datawarehouses": {
+  "ten": "ETL & Datawarehouses",
+  "moTa": "ETL moves data from source systems into the data warehouse. An architect designs ETL pipelines that are reliable, recoverable and monitored."
+ },
+ "Làm việc với Dữ liệu › Hadoop & MapReduce": {
+  "ten": "Hadoop & MapReduce",
+  "moTa": "Hadoop stores data across machines with HDFS and computes in parallel with MapReduce. An architect uses it for batch processing of very large data sets."
+ },
+ "Làm việc với Dữ liệu › Apache Spark": {
+  "ten": "Apache Spark",
+  "moTa": "Spark processes data in memory, faster than MapReduce, and supports batch, streaming and machine learning. An architect chooses it for low latency and near-real-time processing."
+ },
+ "Làm việc với Dữ liệu › Data Streaming & Pipelines": {
+  "ten": "Data Streaming & Pipelines",
+  "moTa": "Data streaming processes data continuously from many sources: Kafka or Kinesis takes in events, Apache Flink or Spark Streaming processes them. You also need to manage data quality, lineage and schema evolution."
+ },
+ "Làm việc với Dữ liệu › Thực hành chặng: Làm việc với Dữ liệu": {
+  "ten": "Stage Practice: Working with Data",
+  "moTa": "You can do the main work of the \"Working with Data\" stage on your own."
+ },
+ "Làm việc với Dữ liệu › Kiểm tra chặng: Làm việc với Dữ liệu": {
+  "ten": "Stage Check: Working with Data",
+  "moTa": "You know which parts of \"Working with Data\" you have mastered and which to revisit."
+ },
+ "Web, Mobile & API › REST / GraphQL / gRPC": {
+  "ten": "REST / GraphQL / gRPC",
+  "moTa": "Pick the right API style: REST is common, GraphQL is flexible, gRPC is fast between services."
+ },
+ "Web, Mobile & API › SPA / SSR / SSG": {
+  "ten": "SPA / SSR / SSG",
+  "moTa": "Frontend rendering strategies affect SEO, load speed and infrastructure cost."
+ },
+ "Web, Mobile & API › Microfrontends": {
+  "ten": "Microfrontends",
+  "moTa": "Split a large frontend into modules that deploy independently: microservices for the frontend."
+ },
+ "Web, Mobile & API › SPA / SSR / SSG & Microfrontends": {
+  "ten": "SPA / SSR / SSG & Microfrontends",
+  "moTa": "Compare client (SPA), server (SSR) and static (SSG) rendering. Understand microfrontends, which split the frontend by independent domain, and when their complexity is worth it."
+ },
+ "Web, Mobile & API › REST": {
+  "ten": "REST",
+  "moTa": "REST is the most common web API architecture, with stateless, cacheable and uniform-interface constraints. An architect designs endpoints, versioning and caching, and writes the OpenAPI spec."
+ },
+ "Web, Mobile & API › GraphQL": {
+  "ten": "GraphQL",
+  "moTa": "GraphQL lets clients ask for exactly the data they need, reducing over-fetching and under-fetching. Consider it for complex frontends with many data relationships."
+ },
+ "Web, Mobile & API › gRPC": {
+  "ten": "gRPC",
+  "moTa": "gRPC uses Protocol Buffers for binary serialization, supports bidirectional streaming and is faster than JSON over REST. An architect chooses it for internal calls between microservices."
+ },
+ "Web, Mobile & API › ESB & SOAP": {
+  "ten": "ESB & SOAP",
+  "moTa": "An ESB (Enterprise Service Bus) and SOAP/WSDL form the traditional integration model, with a central hub for orchestration. An architect needs to understand it to maintain or migrate legacy systems."
+ },
+ "Web, Mobile & API › React, Vue, Angular": {
+  "ten": "React, Vue, Angular",
+  "moTa": "React, Vue and Angular are the three popular frontend frameworks, with different approaches to components, state management and rendering. An architect chooses based on the project and the team."
+ },
+ "Web, Mobile & API › W3C & WHATWG": {
+  "ten": "W3C & WHATWG",
+  "moTa": "W3C and WHATWG define web standards such as HTML, CSS and DOM. Knowing the standards helps an architect keep applications cross-browser and future-proof."
+ },
+ "Web, Mobile & API › API Patterns & System Integration": {
+  "ten": "API Patterns & System Integration",
+  "moTa": "API patterns cover versioning, rate limiting, authentication and caching. System integration uses an ESB or messaging to connect systems. Manage external dependencies and keep backward compatibility."
+ },
+ "Web, Mobile & API › Thực hành chặng: Web, Mobile & API": {
+  "ten": "Stage Practice: Web, Mobile & API",
+  "moTa": "You can do the main work of the \"Web, Mobile & API\" stage on your own."
+ },
+ "Web, Mobile & API › Kiểm tra chặng: Web, Mobile & API": {
+  "ten": "Stage Check: Web, Mobile & API",
+  "moTa": "You know which parts of \"Web, Mobile & API\" you have mastered and which to revisit."
+ },
+ "Mạng & Vận hành › OSI/TCP-IP, HTTP & Proxies": {
+  "ten": "OSI/TCP-IP, HTTP & Proxies",
+  "moTa": "The networking foundation you need to design distributed systems correctly."
+ },
+ "Mạng & Vận hành › Containers & CI/CD": {
+  "ten": "Containers & CI/CD",
+  "moTa": "Docker/Kubernetes and automated build, test and deploy pipelines."
+ },
+ "Mạng & Vận hành › Cloud Providers & Cloud Design Patterns": {
+  "ten": "Cloud Providers & Cloud Design Patterns",
+  "moTa": "AWS/GCP/Azure and the standard design patterns for systems that run in the cloud."
+ },
+ "Mạng & Vận hành › Observability": {
+  "ten": "Observability",
+  "moTa": "Logs, metrics and traces: seeing what production is doing."
+ },
+ "Mạng & Vận hành › Incident Management — Quản lý sự cố": {
+  "ten": "Incident Management",
+  "moTa": "Learn to build a process for detecting, analyzing and fixing incidents in distributed systems. Write runbooks, run blameless post-mortems and set realistic SLAs and SLOs."
+ },
+ "Mạng & Vận hành › Observability — Khả năng quan sát hệ thống": {
+  "ten": "Observability",
+  "moTa": "Build the three pillars: metrics (Prometheus, CloudWatch), logs (ELK stack) and distributed traces (Jaeger, Zipkin). Know SLOs, SLIs and SLAs, and set up meaningful alerts that reduce alert fatigue."
+ },
+ "Mạng & Vận hành › BPM, BPEL": {
+  "ten": "BPM, BPEL",
+  "moTa": "BPM describes a process in standard notation; BPEL executes the steps of a business process automatically. An architect uses BPM to connect heterogeneous systems."
+ },
+ "Mạng & Vận hành › Messaging Queues": {
+  "ten": "Messaging Queues",
+  "moTa": "Message queues such as Kafka, RabbitMQ and ActiveMQ connect services loosely. An architect uses them in event-driven designs to separate producers from consumers."
+ },
+ "Mạng & Vận hành › Mạng máy tính": {
+  "ten": "Computer Networks",
+  "moTa": "The basics of networking: topology, protocols, DNS, DHCP, CDN, load balancing and routing. They help an architect design distributed systems that stay reliable on a real network."
+ },
+ "Mạng & Vận hành › Mô hình OSI": {
+  "ten": "The OSI Model",
+  "moTa": "The seven OSI layers: Physical, Data Link, Network, Transport, Session, Presentation, Application. Knowing how data moves through each layer leads to better design decisions."
+ },
+ "Mạng & Vận hành › TCP/IP Model": {
+  "ten": "TCP/IP Model",
+  "moTa": "The TCP/IP suite is the foundation of the Internet: IP, TCP, UDP, ARP, ICMP, plus mechanisms such as the three-way handshake, flow control and congestion control. It explains how distributed systems communicate."
+ },
+ "Mạng & Vận hành › HTTP và HTTPS": {
+  "ten": "HTTP and HTTPS",
+  "moTa": "HTTP and HTTPS in depth: methods (GET, POST, PUT, DELETE), status codes, headers, HTTP/1.1, HTTP/2 and HTTP/3, and how TLS works. You need them to design effective APIs and web services."
+ },
+ "Mạng & Vận hành › Proxies & Firewalls": {
+  "ten": "Proxies & Firewalls",
+  "moTa": "Proxies (forward proxy, reverse proxy, load balancer) and firewalls (network firewall, WAF, next-gen firewall). They help an architect design network intermediaries and segmentation that meet security requirements."
+ },
+ "Mạng & Vận hành › Kiến thức Vận hành": {
+  "ten": "Operations Knowledge",
+  "moTa": "How systems are run: DevOps, Site Reliability Engineering (SRE), SLI/SLO/SLA, incident management, change management and on-call. It helps an architect design systems that are easy to operate, not just functional."
+ },
+ "Mạng & Vận hành › Infrastructure as Code": {
+  "ten": "Infrastructure as Code",
+  "moTa": "Tools such as Terraform, Ansible, Pulumi and CloudFormation define and manage infrastructure as code, which makes it consistent, reproducible and version-controlled."
+ },
+ "Mạng & Vận hành › Cloud Providers": {
+  "ten": "Cloud Providers",
+  "moTa": "The main cloud providers (AWS, Azure, GCP) and their core services: compute, storage, networking, databases, AI/ML. They let an architect choose a deployment that fits the technical needs and the budget."
+ },
+ "Mạng & Vận hành › Linux và Unix": {
+  "ten": "Linux and Unix",
+  "moTa": "The command line, process management, file systems, permissions, basic networking and shell scripting. An architect should be comfortable on a server to debug and assess a system."
+ },
+ "Mạng & Vận hành › Containers": {
+  "ten": "Containers",
+  "moTa": "Understand Docker images, the container lifecycle, volumes, networking, Dockerfiles and multi-stage builds. The container is the standard deployment unit in modern architecture."
+ },
+ "Mạng & Vận hành › CI / CD": {
+  "ten": "CI / CD",
+  "moTa": "Design pipelines that automate build, unit tests, integration tests and deployment. CI/CD connects source code to production."
+ },
+ "Mạng & Vận hành › Cloud Design Patterns": {
+  "ten": "Cloud Design Patterns",
+  "moTa": "The classic patterns: Circuit Breaker, Retry, CQRS, Event Sourcing, Cache-Aside, Strangler Fig. They help you design resilient, scalable cloud systems."
+ },
+ "Mạng & Vận hành › DNS, CDN & Load Balancing": {
+  "ten": "DNS, CDN & Load Balancing",
+  "moTa": "DNS resolves names, a CDN caches content close to users, a load balancer spreads requests. An architect needs to know how they work and how to handle network failures in distributed systems."
+ },
+ "Mạng & Vận hành › Monitoring, Alerting & SLA/SLO/SLI": {
+  "ten": "Monitoring, Alerting & SLA/SLO/SLI",
+  "moTa": "Monitoring (Prometheus, Grafana) collects metrics. Alerting tells you when something breaks. SLAs, SLOs and SLIs are uptime commitments and the way to measure them. Runbooks prepare you for incident response."
+ },
+ "Mạng & Vận hành › Thực hành chặng: Mạng & Vận hành": {
+  "ten": "Stage Practice: Networking & Operations",
+  "moTa": "You can do the main work of the \"Networking & Operations\" stage on your own."
+ },
+ "Mạng & Vận hành › Kiểm tra chặng: Mạng & Vận hành": {
+  "ten": "Stage Check: Networking & Operations",
+  "moTa": "You know which parts of \"Networking & Operations\" you have mastered and which to revisit."
+ },
+ "Quản lý & Công cụ › Scrum / Kanban / SAFe": {
+  "ten": "Scrum / Kanban / SAFe",
+  "moTa": "Agile project methods. Architects often help shape how the team works."
+ },
+ "Quản lý & Công cụ › TOGAF (Enterprise Framework)": {
+  "ten": "TOGAF (Enterprise Framework)",
+  "moTa": "The most widely used enterprise architecture framework: it standardizes how decisions are documented and made."
+ },
+ "Quản lý & Công cụ › Slack / Trello / Atlassian Tools": {
+  "ten": "Slack / Trello / Atlassian Tools",
+  "moTa": "Tools for daily collaboration and work tracking with the team."
+ },
+ "Quản lý & Công cụ › Atlassian Tools (Jira, Confluence, Bitbucket)": {
+  "ten": "Atlassian Tools (Jira, Confluence, Bitbucket)",
+  "moTa": "Use Jira to track architectural decisions and dependencies, Confluence for central architecture documentation, and Bitbucket or GitHub for source control and code review."
+ },
+ "Quản lý & Công cụ › BABOK": {
+  "ten": "BABOK",
+  "moTa": "The Business Analysis Body of Knowledge (BABOK) is the IIBA's standard for business analysis. It connects business requirements to technical design in a systematic way."
+ },
+ "Quản lý & Công cụ › IAF": {
+  "ten": "IAF",
+  "moTa": "The Integrated Architecture Framework (Capgemini) covers business, information, information systems and technology architecture, and asks why, what, how and with what. It helps you present enterprise architecture one layer at a time."
+ },
+ "Quản lý & Công cụ › Quản lý": {
+  "ten": "Management",
+  "moTa": "Management skills: planning, setting goals (OKR/MBO), reviewing performance, developing people and handling conflict. They help an architect lead a team and influence without direct authority."
+ },
+ "Quản lý & Công cụ › PMI": {
+  "ten": "PMI",
+  "moTa": "The Project Management Institute and the PMBOK Guide: an international project management standard with 5 process groups and 10 knowledge areas. It helps an architect run architecture projects methodically."
+ },
+ "Quản lý & Công cụ › ITIL": {
+  "ten": "ITIL",
+  "moTa": "ITIL (Information Technology Infrastructure Library) v4 is an IT service management framework focused on delivering value to customers through the Service Value System and the Four Dimensions Model."
+ },
+ "Quản lý & Công cụ › PRINCE2": {
+  "ten": "PRINCE2",
+  "moTa": "PRINCE2 (Projects IN Controlled Environments) is a structured project method with 7 principles, 7 themes and 7 processes. It helps an architect run controlled projects of any size."
+ },
+ "Quản lý & Công cụ › RUP": {
+  "ten": "RUP",
+  "moTa": "The Rational Unified Process is a development method built around processes, roles and artifacts. It shows how a systematic method can put architecture at the center."
+ },
+ "Quản lý & Công cụ › LeSS": {
+  "ten": "LeSS",
+  "moTa": "Large-Scale Scrum extends Scrum to several teams that share one product backlog and one product owner. It shows how to keep Scrum simple as the organization grows."
+ },
+ "Quản lý & Công cụ › Kanban": {
+  "ten": "Kanban",
+  "moTa": "Kanban is a lean way to manage work with a board and WIP (work in progress) limits. It helps an architect improve flow and deliver value continuously."
+ },
+ "Quản lý & Công cụ › Scrum": {
+  "ten": "Scrum",
+  "moTa": "Scrum is the most widely used agile framework, with roles (Product Owner, Scrum Master, Developer), events (Sprint, Daily, Review, Retrospective) and artifacts (Product Backlog, Sprint Backlog, Increment)."
+ },
+ "Quản lý & Công cụ › XP": {
+  "ten": "XP",
+  "moTa": "Extreme Programming is an agile method built on engineering practices: pair programming, TDD, simple design, refactoring and continuous integration. It shows how code quality affects architecture."
+ },
+ "Quản lý & Công cụ › Technical Consulting — Tư vấn kỹ thuật": {
+  "ten": "Technical Consulting",
+  "moTa": "Analyze a problem, weigh the options and their trade-offs, make a recommendation and explain it clearly to stakeholders."
+ },
+ "Quản lý & Công cụ › Coaching & Pair Programming": {
+  "ten": "Coaching & Pair Programming",
+  "moTa": "The architect acts as a mentor: guiding junior developers, sharing knowledge and keeping quality up through pair programming, code review and brown-bag sessions."
+ },
+ "Quản lý & Công cụ › Technical Personal Branding": {
+  "ten": "Technical Personal Branding",
+  "moTa": "A personal brand widens an architect's influence: write a technical blog, speak at conferences and share on LinkedIn or X to build credibility and attract opportunities."
+ },
+ "Quản lý & Công cụ › Technical Writing": {
+  "ten": "Technical Writing",
+  "moTa": "Write design documents, ADRs and technical RFCs that both technical and non-technical stakeholders can follow. Keep them structured, short and purposeful."
+ },
+ "Quản lý & Công cụ › Thực hành chặng: Quản lý & Công cụ": {
+  "ten": "Stage Practice: Management & Tools",
+  "moTa": "You can do the main work of the \"Management & Tools\" stage on your own."
+ },
+ "Quản lý & Công cụ › Kiểm tra chặng: Quản lý & Công cụ": {
+  "ten": "Stage Check: Management & Tools",
+  "moTa": "You know which parts of \"Management & Tools\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: hồ sơ kiến trúc cho một hệ thống có thật": {
+  "ten": "Project: An Architecture Dossier for a Real System",
+  "moTa": "You have an architecture dossier you can present and defend."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

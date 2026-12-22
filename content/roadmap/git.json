@@ -40,7 +40,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-2-danh-tinh",
     "ten": "KĐ.2 — Danh tính: user.name, user.email và những cài đặt làm một lần cho mỗi máy",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    },
    {
@@ -97,7 +97,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-1-kiem-tra-cai-dat",
     "ten": "KĐ.1 — Cài và kiểm tra Git trên Windows và Mac, mở terminal đúng thư mục",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    },
    {
@@ -120,7 +120,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-2-danh-tinh",
     "ten": "KĐ.2 — Danh tính: user.name, user.email và những cài đặt làm một lần cho mỗi máy",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    },
    {
@@ -143,7 +143,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-2-danh-tinh",
     "ten": "KĐ.2 — Danh tính: user.name, user.email và những cài đặt làm một lần cho mỗi máy",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    },
    {
@@ -194,7 +194,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-1-kiem-tra-cai-dat",
     "ten": "KĐ.1 — Cài và kiểm tra Git trên Windows và Mac, mở terminal đúng thư mục",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    },
    {
@@ -211,13 +211,13 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-4-truong-nhom-tao-repo",
     "ten": "KĐ.4 — Trưởng nhóm tạo repo: trên github.com hoặc từ terminal",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-6-clone-du-an",
     "ten": "KĐ.6 — Thành viên lấy dự án về: git clone một lần, đừng tải ZIP, và mở ĐÚNG thư mục đó",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "lab"
    },
    {
@@ -292,7 +292,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-4-truong-nhom-tao-repo",
     "ten": "KĐ.4 — Trưởng nhóm tạo repo: trên github.com hoặc từ terminal",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    },
    {
@@ -309,7 +309,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-4-truong-nhom-tao-repo",
     "ten": "KĐ.4 — Trưởng nhóm tạo repo: trên github.com hoặc từ terminal",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    },
    {
@@ -790,7 +790,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-8-lay-code-cua-ban",
     "ten": "KĐ.8 — Lấy code của bạn: pull, merge main, làm mới NetBeans, xung đột đầu tiên",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    }
   ]
@@ -1483,7 +1483,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-4-truong-nhom-tao-repo",
     "ten": "KĐ.4 — Trưởng nhóm tạo repo: trên github.com hoặc từ terminal",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    },
    {
@@ -1495,7 +1495,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-3-dang-nhap-github",
     "ten": "KĐ.3 — Đăng nhập GitHub qua HTTPS (Windows + Mac) và bẫy 403 nhầm tài khoản",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    }
   ]
@@ -1518,7 +1518,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-6-clone-du-an",
     "ten": "KĐ.6 — Thành viên lấy dự án về: git clone một lần, đừng tải ZIP, và mở ĐÚNG thư mục đó",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "lab"
    }
   ]
@@ -1563,7 +1563,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-3-dang-nhap-github",
     "ten": "KĐ.3 — Đăng nhập GitHub qua HTTPS (Windows + Mac) và bẫy 403 nhầm tài khoản",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    },
    {
@@ -1614,7 +1614,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-4-truong-nhom-tao-repo",
     "ten": "KĐ.4 — Trưởng nhóm tạo repo: trên github.com hoặc từ terminal",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    },
    {
@@ -1648,7 +1648,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-4-truong-nhom-tao-repo",
     "ten": "KĐ.4 — Trưởng nhóm tạo repo: trên github.com hoặc từ terminal",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    },
    {
@@ -1688,7 +1688,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-3-dang-nhap-github",
     "ten": "KĐ.3 — Đăng nhập GitHub qua HTTPS (Windows + Mac) và bẫy 403 nhầm tài khoản",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    },
    {
@@ -1955,7 +1955,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-3-dang-nhap-github",
     "ten": "KĐ.3 — Đăng nhập GitHub qua HTTPS (Windows + Mac) và bẫy 403 nhầm tài khoản",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    },
    {
@@ -1978,7 +1978,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-4-truong-nhom-tao-repo",
     "ten": "KĐ.4 — Trưởng nhóm tạo repo: trên github.com hoặc từ terminal",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    }
   ]
@@ -2178,7 +2178,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-5-moi-thanh-vien",
     "ten": "KĐ.5 — Mời thành viên: collaborator, lời mời đang chờ và kiểm tra quyền truy cập",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    },
    {
@@ -2244,7 +2244,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-5-moi-thanh-vien",
     "ten": "KĐ.5 — Mời thành viên: collaborator, lời mời đang chờ và kiểm tra quyền truy cập",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    },
    {
@@ -2352,7 +2352,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-0-slides",
     "ten": "KĐ.0 — Slide Khởi động nhanh: cả nhóm lên GitHub từ số 0",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "slide"
    },
    {
@@ -2897,7 +2897,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-10-noi-ct-work",
     "ten": "KĐ.10 — Nối GitHub với CT Work: webhook, mã thẻ, mục Phát triển và Đóng góp",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    }
   ]
@@ -2937,7 +2937,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-3-dang-nhap-github",
     "ten": "KĐ.3 — Đăng nhập GitHub qua HTTPS (Windows + Mac) và bẫy 403 nhầm tài khoản",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    }
   ]
@@ -2974,7 +2974,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-10-noi-ct-work",
     "ten": "KĐ.10 — Nối GitHub với CT Work: webhook, mã thẻ, mục Phát triển và Đóng góp",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    }
   ]
@@ -3131,7 +3131,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-10-noi-ct-work",
     "ten": "KĐ.10 — Nối GitHub với CT Work: webhook, mã thẻ, mục Phát triển và Đóng góp",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    }
   ]
@@ -3145,7 +3145,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-moc-1",
     "ten": "🛠 Mốc dự án 1 — Ngày 0: repo dự án tồn tại và mọi người push được",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "lab"
    },
    {
@@ -3174,7 +3174,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-11-quiz",
     "ten": "KĐ.11 — Kiểm tra Khởi động nhanh",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "quiz"
    },
    {
@@ -3792,7 +3792,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-moc-1",
     "ten": "🛠 Mốc dự án 1 — Ngày 0: repo dự án tồn tại và mọi người push được",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "lab"
    },
    {

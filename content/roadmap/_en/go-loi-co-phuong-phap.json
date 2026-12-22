@@ -1,0 +1,132 @@
+{
+ "_": {
+  "ten": "Methodical Debugging",
+  "moTa": "Find the cause instead of guessing: reproduce, narrow down, test one hypothesis at a time, then stop the bug from coming back. Covers debuggers, the browser, APIs, databases, Git and production incidents."
+ },
+ "_chang": {
+  "1 · Phương pháp": {
+   "ten": "1 · Method",
+   "tenNgan": "Method"
+  },
+  "2 · Trình gỡ lỗi": {
+   "ten": "2 · Debuggers",
+   "tenNgan": "Debuggers"
+  },
+  "3 · Web, API, cơ sở dữ liệu": {
+   "ten": "3 · Web, APIs, Databases",
+   "tenNgan": "Web, APIs, Databases"
+  },
+  "4 · Lỗi khó và lỗi quay lại": {
+   "ten": "4 · Hard and Recurring Bugs",
+   "tenNgan": "Hard and Recurring Bugs"
+  },
+  "5 · Khi đang chạy thật": {
+   "ten": "5 · In Production",
+   "tenNgan": "In Production"
+  }
+ },
+ "1 · Phương pháp › Vòng lặp gỡ lỗi": {
+  "ten": "The Debugging Loop",
+  "moTa": "You have a fixed routine for when a bug appears."
+ },
+ "1 · Phương pháp › Tái hiện chắc chắn": {
+  "ten": "Reproduce Reliably",
+  "moTa": "You can build a minimal reproduction."
+ },
+ "1 · Phương pháp › Khoanh vùng bằng chia đôi": {
+  "ten": "Bisect the Problem",
+  "moTa": "You can narrow a bug down in the fewest tries."
+ },
+ "1 · Phương pháp › Đọc thông báo và stack trace": {
+  "ten": "Read Messages and Traces",
+  "moTa": "You can work out the cause from a stack trace."
+ },
+ "1 · Phương pháp › Dự án: năm lỗi, năm nhật ký": {
+  "ten": "Project: Five Bugs, Five Logs",
+  "moTa": "You have your own debugging log template."
+ },
+ "1 · Phương pháp › Kiểm tra chặng: Phương pháp gỡ lỗi": {
+  "ten": "Stage Check: Method",
+  "moTa": "You know which parts of \"Method\" you have mastered and which to revisit."
+ },
+ "2 · Trình gỡ lỗi › Breakpoint và đi từng bước": {
+  "ten": "Breakpoints and Stepping",
+  "moTa": "You use a debugger instead of print statements."
+ },
+ "2 · Trình gỡ lỗi › Gỡ lỗi Java và Spring": {
+  "ten": "Debug Java and Spring",
+  "moTa": "You can debug a Spring Boot application."
+ },
+ "2 · Trình gỡ lỗi › Gắn vào tiến trình đang chạy": {
+  "ten": "Attach to a Running Process",
+  "moTa": "You can attach a debugger to an application in a container."
+ },
+ "2 · Trình gỡ lỗi › Dự án: dạy lại một ca khó": {
+  "ten": "Project: Teach a Hard Bug",
+  "moTa": "You can tell a debugging story from start to finish."
+ },
+ "2 · Trình gỡ lỗi › Kiểm tra chặng: Trình gỡ lỗi": {
+  "ten": "Stage Check: Debuggers",
+  "moTa": "You know which parts of \"Debuggers\" you have mastered and which to revisit."
+ },
+ "3 · Web, API, cơ sở dữ liệu › DevTools của trình duyệt": {
+  "ten": "Browser DevTools",
+  "moTa": "You can find UI bugs in the right DevTools tab."
+ },
+ "3 · Web, API, cơ sở dữ liệu › Lần theo một request": {
+  "ten": "Follow a Request",
+  "moTa": "You can pinpoint the layer that causes an API error."
+ },
+ "3 · Web, API, cơ sở dữ liệu › Lỗi ở cơ sở dữ liệu": {
+  "ten": "Database Bugs",
+  "moTa": "You can find wrong results, slow queries and deadlocks."
+ },
+ "3 · Web, API, cơ sở dữ liệu › Dự án: một lỗi xuyên ba tầng": {
+  "ten": "Project: A Three-Layer Bug",
+  "moTa": "You can trace a bug from the UI down to the data."
+ },
+ "3 · Web, API, cơ sở dữ liệu › Kiểm tra chặng: Web, API & dữ liệu": {
+  "ten": "Stage Check: Web, APIs, Databases",
+  "moTa": "You know which parts of \"Web, APIs, Databases\" you have mastered and which to revisit."
+ },
+ "4 · Lỗi khó và lỗi quay lại › Đồng thời, thời gian, trạng thái cũ": {
+  "ten": "Concurrency, Time, Stale State",
+  "moTa": "You can reproduce and fix timing-dependent bugs."
+ },
+ "4 · Lỗi khó và lỗi quay lại › Tìm commit và thư viện gây lỗi": {
+  "ten": "Find the Breaking Change",
+  "moTa": "You can let the machine find the change that broke things."
+ },
+ "4 · Lỗi khó và lỗi quay lại › Rò rỉ bộ nhớ và chậm dần": {
+  "ten": "Leaks and Slowdowns",
+  "moTa": "You can recognize a memory leak and find its source."
+ },
+ "4 · Lỗi khó và lỗi quay lại › Dự án: chặn lỗi quay lại": {
+  "ten": "Project: Prevent Regressions",
+  "moTa": "You turn every fixed bug into a safeguard."
+ },
+ "4 · Lỗi khó và lỗi quay lại › Kiểm tra chặng: Lỗi khó": {
+  "ten": "Stage Check: Hard and Recurring Bugs",
+  "moTa": "You know which parts of \"Hard and Recurring Bugs\" you have mastered and which to revisit."
+ },
+ "5 · Khi đang chạy thật › Gỡ lỗi trên production an toàn": {
+  "ten": "Debug Production Safely",
+  "moTa": "You have safety rules for touching a live system."
+ },
+ "5 · Khi đang chạy thật › Log và chỉ số làm trình gỡ lỗi": {
+  "ten": "Logs and Metrics as a Debugger",
+  "moTa": "You can reconstruct what happened from the logs."
+ },
+ "5 · Khi đang chạy thật › Báo lỗi và postmortem": {
+  "ten": "Bug Reports and Postmortems",
+  "moTa": "You can write bug reports and postmortems others can use."
+ },
+ "5 · Khi đang chạy thật › Dự án cuối: mười lỗi": {
+  "ten": "Capstone: Ten Bugs",
+  "moTa": "You have ten debugging cases as proof of your skill."
+ },
+ "5 · Khi đang chạy thật › Kiểm tra chặng: Sự cố production": {
+  "ten": "Stage Check: In Production",
+  "moTa": "You know which parts of \"In Production\" you have mastered and which to revisit."
+ }
+}

@@ -6,8 +6,8 @@
  * câu mà KHÔNG đoán thì phải biết câu thứ i có còn là câu đó, phương án có còn đứng chỗ đó không. Git giữ mọi bản đề.
  *
  * Mỗi đề: `h` = dấu vân tay từng câu của bản hiện tại (đề sửa thêm mà quên chạy lại script này ⇒ vân tay lệch ⇒ trang xem
- * lại coi là không chắc); `d` = các lần đổi [thời điểm (giây), số câu trước đó, {câu: 0 | [hoán vị cũ→mới] | "k"}]:
- * 0 = câu khác hẳn / phương án đổi nội dung, mảng = chỉ đổi thứ tự phương án, "k" = chỉ sửa đáp án.
+ * lại coi là không chắc); `d` = các lần đổi [thời điểm (giây), số câu trước đó, {câu: 0 | "p" | [hoán vị cũ→mới] | "k"}]:
+ * 0 = câu khác hẳn, "p" = vẫn câu đó nhưng phương án viết lại, mảng = chỉ đổi thứ tự phương án, "k" = chỉ sửa đáp án.
  *
  *   node scripts/exam-lich-su-de.mjs            # in thống kê
  *   node scripts/exam-lich-su-de.mjs --ghi      # ghi tệp
@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { soSanhCau, vanTayCau } from './_exam-lich-su.mjs';
+import { soSanhDe, vanTayCau } from './_exam-lich-su.mjs';
 
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const git = (...a) => execFileSync('git', a, { cwd: GOC, maxBuffer: 1 << 30 }).toString();
@@ -71,17 +71,15 @@ for (const f of fs.readdirSync(path.join(GOC, 'content/exams')).filter((x) => /^
 }
 
 const ra = {};
-const dem = { de: 0, coDoi: 0, khac: 0, hoanVi: 0, suaDapAn: 0 };
+const dem = { de: 0, coDoi: 0, khac: 0, vietLai: 0, hoanVi: 0, suaDapAn: 0 };
 for (const k of [...hienTai].sort()) {
   const ban = de.get(k); const cuoi = ban.at(-1);
   const d = [];
   for (let i = 1; i < ban.length; i++) {
     const a = ban[i - 1].cau; const b = ban[i].cau;
-    const doi = {};
-    for (let j = 0; j < Math.min(a.length, b.length); j++) {
-      const s = soSanhCau(a[j], b[j]);
-      if (s === null) continue;
-      doi[j] = s; dem[s === 0 ? 'khac' : s === 'k' ? 'suaDapAn' : 'hoanVi']++;
+    const doi = soSanhDe(a, b);
+    for (const s of Object.values(doi)) {
+      dem[s === 0 ? 'khac' : s === 'p' ? 'vietLai' : s === 'k' ? 'suaDapAn' : 'hoanVi']++;
     }
     if (Object.keys(doi).length || a.length !== b.length) d.push([ban[i].luc, a.length, doi]);
   }
@@ -92,5 +90,5 @@ for (const k of [...hienTai].sort()) {
 }
 fs.rmSync(TAM, { recursive: true, force: true });
 const chuoi = `{\n${Object.entries(ra).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n')}\n}\n`;
-console.log(`${dem.de} đề · ${dem.coDoi} đề từng đổi · ${dem.khac} lượt câu đổi hẳn · ${dem.hoanVi} lượt đổi thứ tự · ${dem.suaDapAn} lượt sửa đáp án · ${hong} bản không đọc được · ${Math.round(chuoi.length / 1024)} KB`);
+console.log(`${dem.de} đề · ${dem.coDoi} đề từng đổi · ${dem.khac} lượt câu đổi hẳn · ${dem.vietLai} lượt viết lại phương án · ${dem.hoanVi} lượt đổi thứ tự · ${dem.suaDapAn} lượt sửa đáp án · ${hong} bản không đọc được · ${Math.round(chuoi.length / 1024)} KB`);
 if (process.argv.includes('--ghi')) fs.writeFileSync(path.join(GOC, 'content/exams/_lich-su-de.json'), chuoi);

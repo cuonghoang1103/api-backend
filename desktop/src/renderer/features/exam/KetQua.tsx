@@ -40,6 +40,7 @@ interface DuLieu {
   attempt: { id: number; examId: number; status: string; submittedAt: string | null; timeSpentSeconds: number; score: number | null; maxScore: number | null; passed: boolean | null; gradingMode: string; feedback: Record<string, unknown> };
   exam: { id: number; kind: string; peType: string | null; title: string; code: string | null; courseId: number; totalPoints: number; passMark: number };
   examBookmarked?: boolean;
+  mock?: { loai: string } | null;
   questions: CauChua[];
 }
 type T = (vi: string, en: string) => string;
@@ -68,6 +69,8 @@ export function KetQua({ attemptId }: { attemptId: number }) {
       .then((r) => {
         if (!song) return;
         const x = (r.data as { data: DuLieu }).data;
+        // Chưa nộp thì chưa có kết quả (máy chủ cũng không trả đáp án) ⇒ về phòng đang thi.
+        if (x.attempt.status === 'IN_PROGRESS') { navigate(x.mock ? `/exam/mo-phong/${x.mock.loai.toLowerCase()}/${attemptId}` : `/exam/${x.exam.id}`); return; }
         datD(x);
         datLuuDe(!!x.examBookmarked);
         const init: Record<number, { on: boolean; note: string }> = {};
@@ -76,7 +79,7 @@ export function KetQua({ attemptId }: { attemptId: number }) {
       })
       .catch((e) => { if (song) datLoi(loiDoc(e, t('Không tải được kết quả', 'Could not load the result'))); });
     return () => { song = false; };
-  }, [attemptId, t]);
+  }, [attemptId, t, navigate]);
 
   const batLuuDe = async () => {
     if (!d) return;

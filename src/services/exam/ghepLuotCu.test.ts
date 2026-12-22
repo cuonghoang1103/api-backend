@@ -35,12 +35,31 @@ test('đổi thứ tự phương án SAU lượt thi ⇒ chỉ số đổi theo,
 });
 
 test('câu bị thay hẳn, hoặc đổi thứ tự sát lúc thi ⇒ chỉ câu đó không chắc; câu bỏ trống vẫn là bỏ trống', () => {
-  const thay: LichSu = { h: h(de), d: [[T + 9 * NGAY, 4, { 1: 0, 2: 0 }]] };
+  const thay: LichSu = { h: h(de), d: [[T + 9 * NGAY, 4, { 1: 0, 2: 'p' }]] };
   assert.deepEqual(chon(ghep({ lichSu: thay })), [[0], '?', null, [3]]);
   const satGio: LichSu = { h: h(de), d: [[T - NGAY, 4, { 1: [1, 0, 2, 3] }]] };
   assert.deepEqual(chon(ghep({ lichSu: satGio })), [[0], '?', null, [3]]);
   const truocXa: LichSu = { h: h(de), d: [[T - 30 * NGAY, 4, { 1: 0 }]] };
   assert.deepEqual(chon(ghep({ lichSu: truocXa })), [[0], [3], null, [3]]);
+});
+
+test('chỗ đó nay là câu khác ⇒ không được nói người thi bỏ trống câu này', () => {
+  assert.deepEqual(chon(ghep({ lichSu: { h: h(de), d: [[T + 9 * NGAY, 4, { 2: 0 }]] } })), [[0], [3], '?', [3]]);
+});
+
+test('mã câu còn mà nội dung đã thay (lịch sử biết, hoặc chưa kịp dựng lại) ⇒ không gán lựa chọn cũ cho câu mới', () => {
+  const p = per([[0], [3], [], [3]], [true, false, false, true], 901);
+  const thay = [de[0], cau(902, 'Câu hoàn toàn khác', [1]), de[2], de[3]]; // chọn sai câu cũ, cũng "sai" theo đáp án câu mới ⇒ phép soát đúng/sai không bắt được
+  assert.deepEqual(chon(ghep({ cau: thay, perQuestion: p })), [[0], '?', null, [3]]);
+  assert.deepEqual(chon(ghep({ cau: thay, perQuestion: p, lichSu: { h: h(thay), d: [[T + 9 * NGAY, 4, { 1: 0 }]] } })), [[0], '?', null, [3]]);
+  // Câu chỉ dời chỗ (seed giữ mã theo nội dung), lịch sử chưa dựng lại ⇒ vẫn đọc được.
+  assert.deepEqual(chon(ghep({ cau: [de[3], de[0], de[1], de[2]], perQuestion: p })), [[3], [0], [3], null]);
+});
+
+test('lượt hết giờ chưa chấm: bài tự lưu cũng phải qua phép soát', () => {
+  const o = { perQuestion: [], correctCount: undefined, answers: { 901: [2], 902: [1] } };
+  assert.deepEqual(chon(ghep(o)), [[2], [1], null, null]);
+  assert.deepEqual(chon(ghep({ ...o, cau: [de[0], cau(902, 'Câu hoàn toàn khác', [1]), de[2], de[3]] })), [[2], '?', null, null]);
 });
 
 test('đề sửa thêm mà lịch sử chưa dựng lại ⇒ vân tay lệch ⇒ câu đó không chắc', () => {

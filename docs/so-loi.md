@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Web (Ngoại ngữ) — trang luyện lẫn hai thứ tiếng, sổ tay cắt nhãn trên điện thoại (NNEN1-2312)
+- **Triệu chứng:** chọn EN thì gần như cả trang luyện vẫn tiếng Việt; chọn VI thì ô nhập lại là "Search vocabulary…", "Type your reply…". Ở 390 px, nhãn loại mục trong sổ tay bị cắt; cột "Các tuần" của nhận xét tuần bị bóp thành từng chữ.
+- **Nguyên nhân:** chữ viết thẳng trong JSX, không qua từ điển, không có gì canh. CSS: `.muc` là lưới không khai cột nên hàng dài đẩy rộng quá khung; `.side` xếp ngang mà các ô được phép co.
+- **Cách sửa:** từ điển theo nhóm trang ở `frontend/src/app/language/chu/` (kiểu chặt, thiếu khoá là tsc đỏ), `chu.test.ts` quét cả từ điển lẫn mã nguồn; `minmax(0, 1fr)` cho `.muc`, `flex: 0 0 auto` cho ô trong `.side`.
+- **Ảnh hưởng:** giao diện. Tên sổ "Chuyên ngành · …" là dữ liệu chung với app nên cố ý giữ tiếng Việt khi lưu.
+- **Bài học:** chữ hiện ra và chữ dùng làm khoá phải tách nhau trước khi dịch; có phép quét mã nguồn thì chữ mới viết thẳng sẽ bị bắt ngay.
+
 ### 22/12/2026 — CT Work Docs — bấm "Fill from project" làm mất chữ người khác vừa gõ (DOCSFILL2212)
 - **Triệu chứng:** test `work.ctwk3b` "Fill from project khi có người ĐANG GÕ" lúc đạt lúc hỏng, hỏng cả trên main `b6637daef`. Không phải test chập chờn: chữ `LIVE-NOTE` biến mất khỏi tài liệu của người đang gõ.
 - **Nguyên nhân:** `autofillPage` đọc trang, tính nội dung mới rồi gọi `updatePage`; `updatePage` lấy bản trong CSDL lúc ghi làm gốc để gộp ba chiều. Nếu chữ đang gõ được lưu xuống đúng khoảng giữa hai lần đọc thì gốc có chữ, bản mới không có, phép gộp hiểu là "bị xoá".

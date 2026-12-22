@@ -854,7 +854,7 @@ export async function fillWiegersPage(userId: number, projectId: number, kind: D
   const title = page.title.includes('<Project>') ? page.title.replace(/<Project>/g, d.projectName) : undefined;
   if (!filled.length) return { filled, created, page };
   const updated = await updatePage(userId, projectId, pg.number, {
-    contentJson: doc, version: input.version ?? page.version, ...(title ? { title } : {}),
+    contentJson: doc, computedFrom: page.contentJson ?? undefined, version: input.version ?? page.version, ...(title ? { title } : {}),
     versionNote: `Filled from project data (${filled.join(', ')})`.slice(0, 300),
   });
   await auditProject(projectId, { actorId: userId, action: 'swr.doc.fill', targetType: 'page', targetId: pg.id, summary: `Filled ${pg.title}: ${filled.join(', ')}`.slice(0, 300) });

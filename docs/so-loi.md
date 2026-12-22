@@ -9,7 +9,7 @@
 - **Triệu chứng:** test `work.ctwk3b` "Fill from project khi có người ĐANG GÕ" lúc đạt lúc hỏng, hỏng cả trên main `b6637daef`. Không phải test chập chờn: chữ `LIVE-NOTE` biến mất khỏi tài liệu của người đang gõ.
 - **Nguyên nhân:** `autofillPage` đọc trang, tính nội dung mới rồi gọi `updatePage`; `updatePage` lấy bản trong CSDL lúc ghi làm gốc để gộp ba chiều. Nếu chữ đang gõ được lưu xuống đúng khoảng giữa hai lần đọc thì gốc có chữ, bản mới không có, phép gộp hiểu là "bị xoá".
 - **Cách sửa:** `updatePage` nhận `computedFrom` (bản mà nội dung mới được tính từ đó, chỉ mã máy chủ truyền được); `docs3a.service.ts` truyền đúng bản đã đọc. Sau sửa chạy riêng 5/5 đạt.
-- **Ảnh hưởng:** ai đang gõ trong tài liệu mà người khác bấm tự điền đúng lúc đó. CHƯA sửa cùng mẫu này ở `sds`, `diagrams`, `srs`, `swr`, `dm5b`, `finalReport`, `aiDocs`, `specReview`.
+- **Ảnh hưởng:** ai đang gõ trong tài liệu mà người khác bấm tự điền đúng lúc đó. Cùng mẫu ở `sds`, `diagrams`, `srs`, `swr`, `dm5b`, `finalReport`, `aiDocs`, `specReview` đã sửa ở nhánh `web/ctw-mat-chu-2312` (23/12), kèm test quét mọi lời gọi `updatePage`.
 - **Bài học:** gộp ba chiều chỉ đúng khi gốc là bản mà phía sửa đã thật sự nhìn thấy; test chập chờn về dữ liệu người dùng thì phải tìm tới cùng.
 
 ### 22/12/2026 — Hạ tầng test — `npm test` không bao giờ xong: tệp test xong hết phép kiểm mà tiến trình không thoát (TESTTREO2212)

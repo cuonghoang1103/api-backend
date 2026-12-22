@@ -535,7 +535,7 @@ export async function embedInPage(userId: number, projectId: number, number: num
   if (!page.canEdit) throw new ForbiddenError('You can read this page but not edit it');
   const doc = JSON.parse(JSON.stringify(page.contentJson ?? { type: 'doc', content: [] })) as PmNode;
   const r = insertEmbed(doc, placed, projectId, { mode: input.mode ?? 'latest', heading: input.heading });
-  const updated = await updatePage(userId, projectId, input.page, { contentJson: doc, version: page.version, versionNote: `Inserted diagram ${diagramKey(d.number)} v${placed.version}` });
+  const updated = await updatePage(userId, projectId, input.page, { contentJson: doc, computedFrom: page.contentJson ?? undefined, version: page.version, versionNote: `Inserted diagram ${diagramKey(d.number)} v${placed.version}` });
   if (!d.pageNumber) await prisma.workDiagram.update({ where: { id: d.id }, data: { pageNumber: input.page } });
   return { page: { number: input.page, title: page.title, version: (updated as { currentVersion?: number }).currentVersion ?? null }, placed: r.placed };
 }
@@ -559,7 +559,7 @@ export async function syncEmbeds(userId: number, projectId: number, diagramId: n
       if (!page.canEdit) { out.skipped.push({ page: h.number, reason: 'no edit access' }); continue; }
       const doc = JSON.parse(JSON.stringify(page.contentJson ?? { type: 'doc', content: [] })) as PmNode;
       if (!syncEmbedsInDoc(doc, placed, projectId)) continue;
-      await updatePage(userId, projectId, h.number, { contentJson: doc, version: page.version, versionNote: `Diagram ${diagramKey(d.number)} updated to v${placed.version}` });
+      await updatePage(userId, projectId, h.number, { contentJson: doc, computedFrom: page.contentJson ?? undefined, version: page.version, versionNote: `Diagram ${diagramKey(d.number)} updated to v${placed.version}` });
       out.updated.push(h.number);
     } catch (err) {
       out.skipped.push({ page: h.number, reason: (err as Error).message.slice(0, 120) });
@@ -591,7 +591,7 @@ export async function fillReport(userId: number, projectId: number, report: 3 | 
   const doc = JSON.parse(JSON.stringify(page.contentJson ?? { type: 'doc', content: [] })) as PmNode;
   const filled = applyDiagramFill(doc, report, diagrams, projectId);
   if (!filled.length) return { filled, page: { number: pg.number, title: pg.title }, diagrams: diagrams.length };
-  const updated = await updatePage(userId, projectId, pg.number, { contentJson: doc, version: page.version, versionNote: `Inserted approved diagrams (${filled.map((f) => FILL_LABEL[f]).join(', ')})` });
+  const updated = await updatePage(userId, projectId, pg.number, { contentJson: doc, computedFrom: page.contentJson ?? undefined, version: page.version, versionNote: `Inserted approved diagrams (${filled.map((f) => FILL_LABEL[f]).join(', ')})` });
   return { filled, page: { number: pg.number, title: pg.title, version: (updated as { currentVersion?: number }).currentVersion ?? null }, diagrams: diagrams.length };
 }
 

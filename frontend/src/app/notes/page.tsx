@@ -1229,7 +1229,7 @@ function NotesPageInner() {
                 }`}>
                   {sharedSubject.myPermission === 'editor' || sharedSubject.myPermission === 'owner'
                     ? dn('✏️ Chỉnh sửa')
-                    : sharedSubject.myPermission === 'commenter' ? dn('💬 Bình luận') : '👁️ Xem'}
+                    : sharedSubject.myPermission === 'commenter' ? dn('💬 Bình luận') : `👁️ ${dn('Xem')}`}
                 </span>
               </div>
 

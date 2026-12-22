@@ -827,4 +827,5 @@ export const NOTES_EN: Record<string, string> = {
   "Cơ bản": "Basic",
   "Khối nội dung": "Content blocks",
   "Mẫu trang": "Page templates",
+  "Xong": "Done",
 };

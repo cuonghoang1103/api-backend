@@ -42,7 +42,7 @@ export interface HoiMotDongProps {
   onXong: (gt: string | null) => void;
 }
 
-export function HoiMotDong({ tieuDe, banDau = '', goiY, nhanXong = 'Xong', onXong }: HoiMotDongProps) {
+export function HoiMotDong({ tieuDe, banDau = '', goiY, nhanXong = dn('Xong'), onXong }: HoiMotDongProps) {
   const [gt, datGt] = useState(banDau);
   const oRef = useRef<HTMLInputElement>(null);
 

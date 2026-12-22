@@ -16,7 +16,7 @@
  * Bài đang làm tự lưu localStorage (luuBai.ts — ThiMay.tsx ghi mỗi lần đổi).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { DeDoc, DeNghe, Nhom, PhanDoc, PhanNghe } from './de/types';
+import type { DeDoc, DeNghe, KyNang, Nhom, PhanDoc, PhanNghe } from './de/types';
 import { chamNhom, cauTheoSo, dinhDangGio, type KetQuaCau } from './cham';
 import { NhomCau } from './Nhom';
 import { BaiDoc, LoiThoai, type ToSang } from './BaiDoc';
@@ -237,7 +237,8 @@ export function PhongLam({ de, cheDo, phanChon, tt, setTt, kq, cauMo, buocBo, on
     const ns = (nhomTheoPhan.get(so) ?? []).flatMap((g) => Array.from({ length: g.den - g.tu + 1 }, (_, i) => g.tu + i));
     return { lam: ns.filter((n) => (tt.ans[n] ?? '').trim()).length, tong: ns.length, ns };
   };
-  const tenPhan = laNghe ? 'Part' : 'Passage';
+  const laSangLoc = (de.kyNang as KyNang) === 'sangloc'; // Đề 0 mượn khung bài đọc
+  const tenPhan = laNghe || laSangLoc ? 'Part' : 'Passage';
   const chuaLam = cacSo.filter((n) => !(tt.ans[n] ?? '').trim());
 
   const phanHien = phan.find((p) => p.so === phanDang) ?? phan[0];
@@ -278,7 +279,7 @@ export function PhongLam({ de, cheDo, phanChon, tt, setTt, kq, cauMo, buocBo, on
   return (
     <div className={`${s.goc} ${s.thi}`} {...thuocTinh}>
       <ThanhThi
-        tenBai={nhanDe(lg, de.ten)} kyNang={laNghe ? 'Listening' : 'Reading'} cheDo={cheDoChu} con={con} daQua={daQua} xem={xem}
+        tenBai={nhanDe(lg, de.ten)} kyNang={laNghe ? 'Listening' : laSangLoc ? 'Screening' : 'Reading'} cheDo={cheDoChu} con={con} daQua={daQua} xem={xem}
         tc={tc} doi={doi} onThoat={() => { stopAudio(); onThoat(); }} onNop={xem ? undefined : () => setHoiNop(true)}
         phu={phuDongHo} help={<HelpNoiDung kyNang={laNghe ? 'nghe' : 'doc'} />}
         them={(

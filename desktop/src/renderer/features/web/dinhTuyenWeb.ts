@@ -176,7 +176,7 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
      Thay màn native cũ (`features/codelab/CodeLabPage` bản 630 dòng, chỉ đọc
      đề + lời giải) bằng nguyên cây web: sổ bài nhiều tệp có lưu tiến độ, AI
      giảng bài, huấn luyện viên (vấn đáp, soát yêu cầu, chấm zip), Phòng Lab.
-     Đối chiếu bằng `find frontend/src/app/code-lab -name page.tsx` ⇒ 6 trang.
+     Đối chiếu bằng `find frontend/src/app/code-lab -name page.tsx` (bài kiểm so thẳng hai bên).
 
      ⚠️ TĨNH TRƯỚC ĐỘNG, HAI chỗ: `search`/`phong-lab` cùng hình dạng với
      `/code-lab/:trackSlug`, và `phong-lab/:id` cùng hình dạng với
@@ -196,6 +196,8 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   { mau: '/code-lab/search', nap: () => import('@/app/code-lab/search/page') },
   { mau: '/code-lab/phong-lab', nap: () => import('@/app/code-lab/phong-lab/page') },
   { mau: '/code-lab/phong-lab/:id', nap: () => import('@/app/code-lab/phong-lab/[id]/page') },
+  /* Luyện phỏng vấn: thiếu dòng này thì "phong-van" bị đọc thành mã track (23/12/2026). */
+  { mau: '/code-lab/phong-van', nap: () => import('@/app/code-lab/phong-van/page') },
   /* Sự cố (debug thật) — web thêm sau 04/10; app thiếu tuyến nên mở ra "Không tìm thấy" (08/11/2026). TĨNH trước động. */
   { mau: '/code-lab/su-co', nap: () => import('@/app/code-lab/su-co/page') },
   { mau: '/code-lab/su-co/:id', nap: () => import('@/app/code-lab/su-co/[id]/page') },

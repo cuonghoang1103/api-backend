@@ -232,6 +232,7 @@ describe('khopTuyenWeb', () => {
     expect(trongBang).toEqual(tuThuMuc);
     expect(khopTuyenWeb('/code-lab/search')?.tuyen.mau).toBe('/code-lab/search');
     expect(khopTuyenWeb('/code-lab/phong-lab')?.tuyen.mau).toBe('/code-lab/phong-lab');
+    expect(khopTuyenWeb('/code-lab/phong-van')?.tuyen.mau).toBe('/code-lab/phong-van');
     expect(khopTuyenWeb('/code-lab/phong-lab/5')?.thamSo).toEqual({ id: '5' });
     const b = khopTuyenWeb('/code-lab/lab211/p0071');
     expect(b?.tuyen.mau).toBe('/code-lab/:trackSlug/:exerciseSlug');
@@ -364,7 +365,8 @@ describe('khopTuyenWeb', () => {
     // 30/11/2026: +2 🧭 Khám phá cùng CuongMini (/kham-pha, /kham-pha/:slug).
     // 01/12/2026: +1 Tiếng Anh từ số 0 — Nền tảng A0 (/language/:code/nen-tang).
     // 22/12/2026: +1 trang bài kiểu giáo trình (/courses/:slug/giao-trinh/:bai).
-    expect(thay.size).toBe(256);
+    // 23/12/2026: +1 Luyện phỏng vấn (/code-lab/phong-van).
+    expect(thay.size).toBe(257);
   });
 });
 

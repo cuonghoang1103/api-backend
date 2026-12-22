@@ -114,7 +114,7 @@ export function isNotionFileUrl(url: string): boolean {
 
 async function download(url: string): Promise<Buffer | null> {
   try {
-    const res = await oauthFetch(url, { method: 'GET' });
+    const res = await oauthFetch(url, { method: 'GET', redirect: 'error' }); // miền đã xét, không theo ra ngoài danh sách
     if (!res.ok) return null;
     const len = Number(res.headers.get('content-length') ?? 0);
     if (len > MAX_IMAGE_BYTES) return null;

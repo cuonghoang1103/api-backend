@@ -7,6 +7,27 @@
 
 
 
+### 23/12/2026 — App desktop + Web — "Luyện phỏng vấn" không mở được trong app, "Bảng học" không sáng mục menu (TUYENPV2312)
+- **Triệu chứng:** hai test đỏ sẵn trên main. Trong app, `/code-lab/phong-van` bị đọc thành bộ đề tên "phong-van" nên báo không có. Trên web, mở `/bang-hoc` thì menu Học không gạch chân.
+- **Nguyên nhân:** trang thêm ở web nhưng quên bảng tuyến `dinhTuyenWeb.ts` và `MENU_PREFIXES` (`navLabels.ts`). Test đã bắt đúng mà không nằm trong `npm test` nên không ai thấy.
+- **Cách sửa:** thêm hai dòng đó; `npm test` chạy luôn `nav:test`. Test của app dùng vitest, vẫn chạy lúc phát hành app.
+- **Ảnh hưởng:** người dùng app từ 07/12; mục Bảng học chỉ quản trị thấy.
+- **Bài học:** test canh cửa không nằm trong lệnh kiểm chung thì coi như không có.
+
+### 23/12/2026 — Web (IELTS) — Sàng lọc hiện hướng dẫn của Reading "3 passages and 40 questions, 60 minutes" (SANGLOC2312)
+- **Triệu chứng:** màn trước khi thi của phần Sàng lọc (30 câu, 10 phút) hiện hướng dẫn Reading. Luyện một bài đọc, một Task viết hay một Part nghe cũng hiện như thi đủ đề; luyện cả hai Task viết "theo đề" chỉ được 40 phút.
+- **Nguyên nhân:** `ManTruocThi.tsx` có ba đoạn chữ chết và `HD[de.kyNang] ?? HD.doc`; kỹ năng `sangloc` thêm sau không có mục nên rơi về Reading. `ThiMay.tsx` tính phút luyện bằng số chép tay.
+- **Cách sửa:** `chuHuongDan.ts` dựng hướng dẫn Việt và Anh từ đề và lượt đang mở; phòng làm bài ghi "Screening", phút luyện cộng từ đề.
+- **Ảnh hưởng:** ai làm test đầu vào từ 12/11. Đồng hồ và cách chấm vẫn đúng.
+- **Bài học:** đừng `?? giá trị của loại khác` cho thứ phân theo loại; dùng `switch` đủ nhánh để TypeScript báo thiếu.
+
+### 23/12/2026 — Backend — nhiều nơi kiểm IP của link rồi để `fetch` hỏi DNS lần nữa (REBIND2312)
+- **Triệu chứng:** người soát nêu; thử bằng DNS giả: tên miền trả IP công khai lúc kiểm, 127.0.0.1 lúc nối là vào được mạng nội bộ. Dính `doc_web`, webhook, Resources, Hub, bìa nhạc. GitLab tự host chỉ xét TÊN, không xét IP, nên tên miền trỏ thẳng vào trong cũng lọt.
+- **Nguyên nhân:** kiểm và nối là hai lần hỏi DNS. Ngoài ra link bài hát của tài khoản bất kỳ (`/music/tracks/remote`) được đưa nguyên cho ffmpeg của robot và yt-dlp; ffmpeg làm ảnh bìa video nhận cả danh sách phát m3u8 đội lốt .mp4.
+- **Cách sửa:** `linkNgoai/ghimIp.ts` nhận thêm POST, HEAD, trần thân; mọi nơi trên nối đúng IP vừa kiểm. YouTube dựng lại link từ mã video, link nhạc lạ tải có rào về tệp tạm, ffmpeg chỉ nhận định dạng video thật. Ba danh sách dải IP gom về `utils/diaChiMang.ts`.
+- **Ảnh hưởng:** chưa thấy ai khai thác. Test: `linkNgoai/moiNoiTai.test.ts`.
+- **Bài học:** URL người dùng đưa vào thì gọi `taiCongKhai` hoặc `ipCongKhai` + `goiMotChang`, không `fetch` thẳng. Chương trình con (ffmpeg, yt-dlp) cũng là một nơi tải.
+
 ### 23/12/2026 — Web (tiếng Anh) — trang Nhận xét tuần trên điện thoại: nút và ghi chú bị ép thành cột một chữ một dòng (NXTUAN390)
 - **Triệu chứng:** /language/en/nhan-xet-tuan ở 390px: "+ Tuần đang học", ô gửi email và ghi chú đứng cạnh nhau thành các cột rất hẹp, cao gần nửa màn hình.
 - **Nguyên nhân:** dưới 820px `.side` (`nhan-xet-tuan/nhanXet.module.css`) chuyển sang hàng ngang để vuốt các tuần, nhưng nút, ô chọn và đoạn ghi chú cũng là con trực tiếp của nó.

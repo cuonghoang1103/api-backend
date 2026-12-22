@@ -82,12 +82,11 @@ test('dòng Sổ lỗi lưu tiếng Việt được đổi nhãn khi hiện bả
 });
 
 /** Tệp nội dung bài hoặc bảng tên: không phải chữ giao diện viết thẳng. */
-const BO_TEP = /\/(ngay|du-lieu|de|data)\/|tracuu|\/videos\.ts|\/data\.ts|tuHocThuat|\/chu(Rieng|GiaoDien|XepLop)?\.ts|tenNgay\.ts|tenBo\.ts|nhanDe\.ts|hienMuc\.ts|muc-luc\.ts|boTu\.ts|boTap\.ts|\/layout\.tsx|IeltsClient|soLoiTuDe\.ts|\.test\.ts/;
+const BO_TEP = /\/(ngay|du-lieu|de|data)\/|tracuu|\/videos\.ts|\/data\.ts|tuHocThuat|\/chu(Rieng|GiaoDien|XepLop|HuongDan)?\.ts|tenNgay\.ts|tenBo\.ts|nhanDe\.ts|hienMuc\.ts|muc-luc\.ts|boTu\.ts|boTap\.ts|\/layout\.tsx|IeltsClient|soLoiTuDe\.ts|\.test\.ts/;
 /** Chữ Việt cố ý còn trong mã: dữ liệu ghi vào Sổ lỗi, khoá so sánh với dữ liệu gốc, khối chỉ hiện ở bản tiếng Việt. */
 const CHO_PHEP: [RegExp, RegExp][] = [
   [/LuyenDia/, /^Điền lời$/], [/TrangIelts|tap-\d\/page/, /Tập/], [/LuyenThem/, /^Chặng$/], [/ngonNgu\.ts/, /./],
   [/TheTu/, /^(Chính tả \(nghe – gõ\)|Nghe và gõ lại từ:|\(bỏ trống\)|\. Ví dụ:)$/], [/PhieuDiem/, /^Viết lại cho đúng: "$/],
-  [/ManTruocThi/, /^(3 bài đọc|Chính tả phải|Hết giờ hệ|Băng phát|Hết băng|Kiểm tai|2 bài:|Không có kiểm|Sau khi nộp)/],
   [/PhongNoi/, /^(Giới thiệu|Part 2 · Câu nối)$/], [/ManDoiDap/, /Xiǎotù/], [/khung\.ts/, /^Bài$/],
   [/DailyView/, /^Từ này tiếng Anh là gì\?$/], [/LifeView|QuestionTypesView/, /^(Tất cả|Đời sống|Công việc|Lập trình viên|Nghe|Đọc|Bạn)$/],
 ];

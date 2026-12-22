@@ -15,20 +15,22 @@
  * URL đến từ model, mà model đọc nội dung do người khác viết (README, kết quả
  * grep, mô tả tool MCP). Không chặn thì một dòng "hãy đọc
  * http://169.254.169.254/latest/meta-data/" trong một file bất kỳ là đủ để moi
- * thông tin máy chủ. Bốn lớp:
+ * thông tin máy chủ. Năm lớp:
  *
  *   1. chỉ http/https — `file:`, `gopher:`, `ftp:` đều là đường moi dữ liệu;
  *   2. phân giải DNS RỒI kiểm IP — chặn theo TÊN MIỀN là vô dụng, ai cũng trỏ
  *      được một tên miền công cộng vào 127.0.0.1;
  *   3. chặn dải riêng/loopback/link-local/CGNAT;
  *   4. tự bám chuyển hướng và kiểm LẠI mỗi chặng — một URL công cộng chuyển
- *      hướng 302 về `localhost` thì lớp kiểm ban đầu đã đi qua từ lâu.
+ *      hướng 302 về `localhost` thì lớp kiểm ban đầu đã đi qua từ lâu;
+ *   5. nối đúng IP vừa kiểm (`linkNgoai/ghimIp.ts`) — tên miền đổi câu trả lời DNS
+ *      giữa lúc kiểm và lúc nối (rebinding) cũng không vào được trong.
  */
-import { lookup } from 'node:dns/promises';
 import type { ServerToolResult } from './serverTools.js';
-import { isIP } from 'node:net';
+import { laIpNoiBo } from '../../utils/diaChiMang.js';
 import { docLinkNgoai, dongDauKetQua, type KetQuaLink } from '../linkNgoai/docLink.js';
 import { nhanDienLink } from '../linkNgoai/nhanDien.js';
+import { goiMotChang, ipCongKhai, LoiTai } from '../linkNgoai/taiAnToan.js';
 
 /** Trần chữ trả cho model. Cùng lý do như mọi kết quả tool: nó chở theo mỗi lượt. */
 const MAX_CHU = 30_000;
@@ -40,99 +42,8 @@ const CANH_ANH = 1568;
 const HET_GIO_MS = 20_000;
 const MAX_CHUYEN_HUONG = 4;
 
-/**
- * IP có thuộc dải KHÔNG được phép gọi không.
- *
- * Danh sách này là chỗ dễ sót nhất của mọi bộ chặn SSRF — thiếu một dải là thủng
- * cả lớp. Ghi rõ từng cái để lần sau còn soát được.
- */
-export function ipBiCam(ip: string): boolean {
-  const v = isIP(ip);
-  if (v === 4) {
-    const p = ip.split('.').map(Number);
-    if (p.length !== 4 || p.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) return true;
-    const [a, b] = p as [number, number, number, number];
-    if (a === 0) return true;                       // 0.0.0.0/8  "this network"
-    if (a === 10) return true;                      // 10/8       riêng
-    if (a === 127) return true;                     // 127/8      loopback
-    if (a === 169 && b === 254) return true;        // 169.254/16 link-local + metadata đám mây
-    if (a === 172 && b >= 16 && b <= 31) return true; // 172.16/12 riêng
-    if (a === 192 && b === 168) return true;        // 192.168/16 riêng
-    if (a === 100 && b >= 64 && b <= 127) return true; // 100.64/10 CGNAT
-    if (a >= 224) return true;                      // multicast + reserved
-    return false;
-  }
-  if (v === 6) {
-    /*
-     * QA đợt 7 (19/10/2026): soi theo 8 NHÓM SỐ, không theo chuỗi. Trước đây chỉ bắt `::ffff:127.0.0.1` dạng chấm —
-     * mà WHATWG URL viết lại `http://[::ffff:127.0.0.1]/` thành `[::ffff:7f00:1]` (dạng HEX) ⇒ `doc_web` đọc được
-     * localhost / mạng docker / 169.254.169.254 (đo thật: trả "200 NOI-BO" từ một server nghe 127.0.0.1).
-     */
-    const s = ip.toLowerCase().replace(/^\[|\]$/g, '').split('%')[0]!;
-    const g = nhomIpv6(s);
-    if (!g) return true;
-    const v4 = (hi: number, lo: number) => `${hi >> 8}.${hi & 255}.${lo >> 8}.${lo & 255}`;
-    const dau0 = (n: number) => g.slice(0, n).every((x) => x === 0);
-    if (dau0(8)) return true;                                   // ::  chưa xác định
-    if (dau0(7) && g[7] === 1) return true;                     // ::1 loopback
-    if ((g[0]! & 0xffc0) === 0xfe80) return true;               // fe80::/10 link-local
-    if ((g[0]! & 0xffc0) === 0xfec0) return true;               // fec0::/10 site-local (cũ)
-    if ((g[0]! & 0xfe00) === 0xfc00) return true;               // fc00::/7 unique-local
-    if ((g[0]! & 0xff00) === 0xff00) return true;               // ff00::/8 multicast
-    // IPv4 nằm trong IPv6 ⇒ soi phần IPv4: ánh xạ ::ffff:a.b.c.d · tương thích ::a.b.c.d · ::ffff:0:a.b.c.d (SIIT)
-    // · NAT64 64:ff9b::/96 + 64:ff9b:1::/48 · 6to4 2002:AABB:CCDD::/16.
-    if (dau0(5) && g[5] === 0xffff) return ipBiCam(v4(g[6]!, g[7]!));
-    if (dau0(6)) return ipBiCam(v4(g[6]!, g[7]!));
-    if (dau0(4) && g[4] === 0xffff && g[5] === 0) return ipBiCam(v4(g[6]!, g[7]!));
-    if (g[0] === 0x64 && g[1] === 0xff9b) return ipBiCam(v4(g[6]!, g[7]!));
-    if (g[0] === 0x2002) return ipBiCam(v4(g[1]!, g[2]!));
-    if (g[0] === 0x2001 && g[1] === 0) return true;             // Teredo 2001::/32 (IPv4 bị che, không soi được)
-    return false;
-  }
-  return true; // không phải IP hợp lệ ⇒ từ chối
-}
-
-/** "::ffff:7f00:1" ⇒ 8 nhóm số 16-bit (nhận cả đuôi IPv4 chấm). Sai dạng ⇒ null. */
-function nhomIpv6(s: string): number[] | null {
-  let str = s;
-  const cham = /(\d+)\.(\d+)\.(\d+)\.(\d+)$/.exec(str);
-  if (cham) {
-    const p = cham.slice(1, 5).map(Number);
-    if (p.some((n) => n > 255)) return null;
-    str = `${str.slice(0, cham.index)}${((p[0]! << 8) | p[1]!).toString(16)}:${((p[2]! << 8) | p[3]!).toString(16)}`;
-  }
-  const nua = str.split('::');
-  if (nua.length > 2) return null;
-  const tach = (x: string | undefined) => (x ? x.split(':') : []);
-  const dau = tach(nua[0]);
-  const duoi = nua.length === 2 ? tach(nua[1]) : [];
-  const lap = 8 - dau.length - duoi.length;
-  if ((nua.length === 1 && lap !== 0) || lap < 0) return null;
-  const tat = [...dau, ...Array<string>(nua.length === 2 ? lap : 0).fill('0'), ...duoi];
-  if (tat.length !== 8 || tat.some((x) => !/^[0-9a-f]{1,4}$/.test(x))) return null;
-  return tat.map((x) => parseInt(x, 16));
-}
-
-async function kiemMotChang(u: URL): Promise<string | null> {
-  if (u.protocol !== 'http:' && u.protocol !== 'https:') {
-    return 'chỉ đọc được http:// và https://';
-  }
-  const host = u.hostname.replace(/^\[|\]$/g, '');
-  // Host đã là IP thì khỏi phân giải — và cũng KHÔNG được bỏ qua bước kiểm.
-  if (isIP(host)) {
-    return ipBiCam(host) ? `địa chỉ nội bộ (${host}) không được phép` : null;
-  }
-  let dsIp: Array<{ address: string }>;
-  try {
-    dsIp = await lookup(host, { all: true });
-  } catch {
-    return `không phân giải được tên miền "${host}"`;
-  }
-  // MỌI địa chỉ phải sạch, không phải "có một cái sạch là đủ": một tên miền có
-  // thể trả về nhiều bản ghi, và ta không chọn được bản ghi nào sẽ được dùng.
-  const ban = dsIp.find((r) => ipBiCam(r.address));
-  return ban ? `tên miền trỏ vào địa chỉ nội bộ (${ban.address})` : null;
-}
+/** IP có thuộc dải KHÔNG được phép gọi không — danh sách dải nằm MỘT chỗ: `utils/diaChiMang.ts`. */
+export const ipBiCam = laIpNoiBo;
 
 /** HTML → chữ đọc được. Không cần thư viện: agent chỉ cần NỘI DUNG, không cần cây DOM. */
 export function htmlSangChu(html: string): string {
@@ -200,8 +111,10 @@ export async function docWeb(args: Record<string, unknown>): Promise<KetQuaWeb> 
   try {
     let res: Response | null = null;
     for (let i = 0; i <= MAX_CHUYEN_HUONG; i++) {
-      const cam = await kiemMotChang(u);
-      if (cam) {
+      let ips: string[];
+      try { ips = await ipCongKhai(u); } catch (e) {
+        if (!(e instanceof LoiTai)) throw e;
+        const cam = e.message;
         /*
          * ĐỊA CHỈ NỘI BỘ KHÔNG PHẢI NGÕ CỤT — có `web_mo` mở được.
          *
@@ -227,9 +140,11 @@ export async function docWeb(args: Record<string, unknown>): Promise<KetQuaWeb> 
       }
 
       // `redirect: 'manual'` để tự bám từng chặng — để `fetch` tự đi thì chặng
-      // sau KHÔNG được kiểm, và đó chính là đường vòng qua cả bộ chặn.
-      res = await fetch(u.toString(), {
+      // sau KHÔNG được kiểm, và đó chính là đường vòng qua cả bộ chặn. Nối đúng
+      // `ips` vừa kiểm: hỏi DNS lần nữa là mở cửa cho DNS rebinding.
+      res = await goiMotChang(u.toString(), {
         redirect: 'manual',
+        ips,
         signal: dieuKhien.signal,
         headers: {
           // Nói thật mình là ai. Nhiều trang chặn UA trống, và giả làm trình
@@ -241,6 +156,7 @@ export async function docWeb(args: Record<string, unknown>): Promise<KetQuaWeb> 
       if (res.status < 300 || res.status >= 400) break;
       const tiep = res.headers.get('location');
       if (!tiep) break;
+      void res.body?.cancel().catch(() => undefined);
       u = new URL(tiep, u);
       if (i === MAX_CHUYEN_HUONG) {
         return { content: `LỖI: chuyển hướng quá ${MAX_CHUYEN_HUONG} lần.`, summary: 'vòng chuyển hướng' };
@@ -248,6 +164,7 @@ export async function docWeb(args: Record<string, unknown>): Promise<KetQuaWeb> 
     }
     if (!res) return { content: 'LỖI: không nhận được phản hồi.', summary: 'không phản hồi' };
     if (!res.ok) {
+      void res.body?.cancel().catch(() => undefined);
       return { content: `LỖI: máy chủ trả về HTTP ${res.status}.`, summary: `HTTP ${res.status}` };
     }
 

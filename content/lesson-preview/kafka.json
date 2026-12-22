@@ -25,9 +25,9 @@
      {
       "hoi": "Hai sự kiện của cùng một lượt đặt phải đúng thứ tự. Làm sao?",
       "dapAn": [
-       "Gửi cách nhau một giây",
+       "Tăng số partition",
        "Dùng cùng một key",
-       "Tăng số partition"
+       "Gửi cách nhau một giây"
       ],
       "dung": 1,
       "vi": "Cùng key thì vào cùng một partition, chừng nào số partition không đổi."
@@ -35,21 +35,21 @@
      {
       "hoi": "Topic có 3 partition, nhóm có 5 consumer. Mấy cái có việc?",
       "dapAn": [
-       "5",
        "3",
-       "1"
+       "1",
+       "5"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Mỗi partition chỉ một consumer trong nhóm đọc. Hai cái còn lại ngồi chờ."
      },
      {
       "hoi": "Offset 0 của P0 và offset 0 của P1 là gì của nhau?",
       "dapAn": [
+       "Bản ghi gốc và bản sao dự phòng của nó",
        "Cùng một bản ghi",
-       "Hai bản ghi hoàn toàn khác nhau",
-       "Bản sao của nhau"
+       "Hai bản ghi hoàn toàn khác nhau"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Mỗi partition có dãy số riêng."
      }
     ]
@@ -76,9 +76,9 @@
      {
       "hoi": "Two events about the same booking must stay in order. How?",
       "dapAn": [
-       "Send them a second apart",
+       "Add more partitions",
        "Give them the same key",
-       "Add more partitions"
+       "Send them a second apart"
       ],
       "dung": 1,
       "vi": "The same key goes to the same partition, as long as the number of partitions does not change."
@@ -86,21 +86,21 @@
      {
       "hoi": "A topic has 3 partitions and the group has 5 consumers. How many have work to do?",
       "dapAn": [
-       "5",
        "3",
-       "1"
+       "1",
+       "5"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Each partition is read by only one consumer in a group. The other two sit idle."
      },
      {
       "hoi": "How are offset 0 of P0 and offset 0 of P1 related?",
       "dapAn": [
+       "The original record and its backup copy on P1",
        "They are the same record",
-       "They are two completely different records",
-       "One is a copy of the other"
+       "They are two completely different records"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Every partition has its own numbering."
      }
     ]

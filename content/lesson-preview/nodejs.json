@@ -174,28 +174,28 @@
       "hoi": "Trong tệp `.js` CommonJS, cái nào chạy trước?",
       "dapAn": [
        "Promise.then",
-       "process.nextTick",
-       "setTimeout 0"
+       "setTimeout 0",
+       "process.nextTick"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Hàng nextTick được xả trước hàng microtask. Trong tệp `.mjs` thì ngược lại."
      },
      {
       "hoi": "`setTimeout(fn, 100)` hứa điều gì?",
       "dapAn": [
-       "Chạy đúng sau 100 ms",
        "Không sớm hơn 100 ms",
-       "Chạy trước mọi Promise"
+       "Chạy trước mọi Promise",
+       "Chạy đúng sau 100 ms"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Luồng đang bận thì callback phải xếp hàng chờ."
      },
      {
       "hoi": "Hai việc buộc phải theo thứ tự. Viết thế nào?",
       "dapAn": [
-       "setTimeout 0 rồi setImmediate",
+       "setInterval",
        "Dùng `await`",
-       "setInterval"
+       "setTimeout 0 rồi setImmediate"
       ],
       "dung": 1,
       "vi": "Đừng hy vọng bộ lập lịch chiều mình. Code phụ thuộc thời điểm sẽ gãy lúc tải cao."
@@ -373,28 +373,28 @@
       "hoi": "In a CommonJS `.js` file, which one runs first?",
       "dapAn": [
        "Promise.then",
-       "process.nextTick",
-       "setTimeout 0"
+       "setTimeout 0",
+       "process.nextTick"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "The nextTick queue is drained before the microtask queue. In an `.mjs` file it is the other way round."
      },
      {
       "hoi": "What does `setTimeout(fn, 100)` promise?",
       "dapAn": [
-       "To run after exactly 100 ms",
        "To run no sooner than 100 ms",
-       "To run before any Promise"
+       "To run before any Promise",
+       "To run after exactly 100 ms"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "If the thread is busy, the callback waits in line."
      },
      {
       "hoi": "Two things must happen in order. How do you write it?",
       "dapAn": [
-       "setTimeout 0, then setImmediate",
+       "setInterval",
        "With `await`",
-       "setInterval"
+       "setTimeout 0, then setImmediate"
       ],
       "dung": 1,
       "vi": "Do not count on the scheduler to be kind. Code that depends on timing breaks under load."

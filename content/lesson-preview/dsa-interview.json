@@ -89,9 +89,9 @@
      {
       "hoi": "Người phỏng vấn hỏi: vì sao được phép bỏ `nums[r]`?",
       "dapAn": [
-       "Vì chạy nhanh hơn",
+       "Vì đề bảo thế",
        "Vì bạn ghép nhỏ nhất còn lại cũng đã làm tổng vượt",
-       "Vì đề bảo thế"
+       "Vì mảng đã sắp xếp thì phần tử cuối luôn là phần tử thừa"
       ],
       "dung": 1,
       "vi": "Nói được câu này là đã chứng minh xong thuật toán."
@@ -99,21 +99,21 @@
      {
       "hoi": "Mảng chưa sắp xếp, cần cặp có tổng cho trước, không giới hạn bộ nhớ. Dùng gì?",
       "dapAn": [
-       "Hai con trỏ ngay",
        "Hash map",
-       "Tìm nhị phân"
+       "Tìm nhị phân",
+       "Hai con trỏ ngay"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Hai con trỏ cần thứ tự mới biết nên dời phía nào."
      },
      {
       "hoi": "Dấu hiệu nào gợi ý hai con trỏ?",
       "dapAn": [
-       "\"mảng đã sắp xếp\" và \"tại chỗ\"",
+       "\"đếm tần suất\" và \"chuỗi con dài nhất\"",
        "\"đường đi ngắn nhất\"",
-       "\"đếm tần suất\""
+       "\"mảng đã sắp xếp\" và \"tại chỗ\""
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Thứ tự cho biết dời về phía nào, còn tại chỗ thì loại hash map."
      }
     ]
@@ -204,9 +204,9 @@
      {
       "hoi": "The interviewer asks: why are you allowed to drop `nums[r]`?",
       "dapAn": [
-       "Because it runs faster",
+       "Because the problem says so",
        "Because even the smallest partner left pushes the sum over the target",
-       "Because the problem says so"
+       "Because in a sorted array the last element is always one you do not need"
       ],
       "dung": 1,
       "vi": "Say that sentence and you have proved the algorithm."
@@ -214,21 +214,21 @@
      {
       "hoi": "The array is not sorted, you need a pair with a given sum, and memory is no concern. What do you use?",
       "dapAn": [
-       "Two pointers right away",
        "Hash map",
-       "Binary search"
+       "Binary search",
+       "Two pointers right away"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Two pointers need the order to know which side to move."
      },
      {
       "hoi": "Which clue suggests two pointers?",
       "dapAn": [
-       "\"sorted array\" and \"in place\"",
+       "\"count the frequency\" and \"longest substring\"",
        "\"shortest path\"",
-       "\"count the frequency\""
+       "\"sorted array\" and \"in place\""
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "The order tells you which side to move, and \"in place\" rules out a hash map."
      }
     ]

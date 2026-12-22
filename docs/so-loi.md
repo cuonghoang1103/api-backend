@@ -7,6 +7,20 @@
 
 
 
+### 23/12/2026 — Khoá học (trang bài kiểu giáo trình) — bấm nút giữa ở "Tự kiểm tra" là gần như đúng hết (DAPANGIUA2312)
+- **Triệu chứng:** 463/532 câu có đáp án đúng ở vị trí thứ hai, và 86% câu ở năm khoá lớn có đáp án đúng là phương án dài nhất. Người học không cần hiểu bài vẫn đúng.
+- **Nguyên nhân:** 178 bài soạn trong `content/lesson-preview/` do một người viết theo thói quen, `scripts/kiem-giao-trinh.mjs` không có phép kiểm nào về vị trí hay độ dài.
+- **Cách sửa:** `scripts/xep-dap-an.mjs` rải đều ba vị trí theo băm (192/191/191), viết lại 319 phương án sai ở cả hai thứ tiếng cho đủ ý; bộ kiểm báo đỏ khi một vị trí hoặc "dài nhất" vượt 40% trong một khoá.
+- **Ảnh hưởng:** 31 khoá, chưa lên production lúc phát hiện.
+- **Bài học:** câu hỏi đúng từng câu vẫn hỏng cả bộ; phải nhìn phân bố của cả tập.
+
+### 23/12/2026 — Khoá học (trang bài kiểu giáo trình) — 17/178 bài soạn có câu sai kiến thức dù mọi dòng log đều đúng (GTKIENTHUC2312)
+- **Triệu chứng:** ví dụ "so `->` với chữ thì im lặng" (PostgreSQL báo lỗi), "`128 == 128` sai" (chỉ hai `Integer` mới sai), "committed là RAM đang chiếm", "trigger thiếu RETURN nuốt dòng".
+- **Nguyên nhân:** bộ kiểm chỉ đối chiếu log, lệnh, con số với bài gốc; lời giải thích do người soạn tự rút gọn nên mất điều kiện (kiểu cột, điểm bắt đầu, phiên bản). Bốn bài gốc cũng sai theo.
+- **Cách sửa:** sửa 17 bài và 15 chỗ nhẹ, kiểm lại bằng PostgreSQL 18.4 và JDK 21 (commit 9030d9e8a); sửa cả bài gốc jvc-1-3, jvc-6-1, mgo-2-3, netdev-10-4.
+- **Ảnh hưởng:** phần soạn tay của trang bài kiểu giáo trình, chưa lên production lúc phát hiện.
+- **Bài học:** câu nào nói "im lặng", "luôn", "không bao giờ", "mặc định" thì phải chạy thử hoặc ghi rõ điều kiện trước khi đăng.
+
 ### 23/12/2026 — Web (tiếng Anh) — trang Nhận xét tuần trên điện thoại: nút và ghi chú bị ép thành cột một chữ một dòng (NXTUAN390)
 - **Triệu chứng:** /language/en/nhan-xet-tuan ở 390px: "+ Tuần đang học", ô gửi email và ghi chú đứng cạnh nhau thành các cột rất hẹp, cao gần nửa màn hình.
 - **Nguyên nhân:** dưới 820px `.side` (`nhan-xet-tuan/nhanXet.module.css`) chuyển sang hàng ngang để vuốt các tuần, nhưng nút, ô chọn và đoạn ghi chú cũng là con trực tiếp của nó.

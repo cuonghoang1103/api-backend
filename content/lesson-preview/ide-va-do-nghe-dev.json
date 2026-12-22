@@ -170,31 +170,31 @@
      {
       "hoi": "Câu hỏi nào giúp nhận ra một mẫu nguy hiểm?",
       "dapAn": [
-       "Mẫu có dài không",
        "Cùng những ký tự đó có khớp được theo nhiều cách không",
-       "Có dùng dấu ngoặc không"
+       "Có dùng dấu ngoặc không",
+       "Mẫu có dài không"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Nhiều cách khớp, cộng với phần sau có thể hỏng, là quay lui nhân lên."
      },
      {
       "hoi": "Trong Node.js, một regex quay lui một giây thì các yêu cầu khác ra sao?",
       "dapAn": [
+       "Bị từ chối",
        "Vẫn chạy ở luồng khác",
-       "Tất cả phải chờ",
-       "Bị từ chối"
+       "Tất cả phải chờ"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Regex chạy trên luồng JavaScript duy nhất."
      },
      {
       "hoi": "Cắt khoảng trắng cuối chuỗi nên dùng gì?",
       "dapAn": [
+       "Vòng lặp thay từng dấu cách",
        "`trimEnd()`",
-       "`[\\s\\u200c]+$`",
-       "Vòng lặp thay từng dấu cách"
+       "`[\\s\\u200c]+$`"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Mẫu không neo đầu phải thử lại từ mọi vị trí. Stack Overflow từng sập vì đúng mẫu đó."
      }
     ]
@@ -367,31 +367,31 @@
      {
       "hoi": "Which question helps you spot a dangerous pattern?",
       "dapAn": [
-       "Is the pattern long?",
        "Can the same characters match in more than one way?",
-       "Does it use parentheses?"
+       "Does it use parentheses?",
+       "Is the pattern long?"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Many ways to match, plus something later that can fail, is how backtracking multiplies."
      },
      {
       "hoi": "In Node.js, a regex backtracks for one second. What happens to the other requests?",
       "dapAn": [
+       "They are rejected",
        "They run on another thread",
-       "All of them wait",
-       "They are rejected"
+       "All of them wait"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "A regex runs on the only JavaScript thread."
      },
      {
       "hoi": "What should you use to strip whitespace at the end of a string?",
       "dapAn": [
+       "A loop that replaces one space at a time",
        "`trimEnd()`",
-       "`[\\s\\u200c]+$`",
-       "A loop that replaces one space at a time"
+       "`[\\s\\u200c]+$`"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "A pattern with no anchor at the start has to retry from every position. That very pattern once took Stack Overflow down."
      }
     ],

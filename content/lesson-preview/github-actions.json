@@ -227,7 +227,7 @@
      {
       "hoi": "`cancel-in-progress: false` có nghĩa commit nào cũng được deploy?",
       "dapAn": [
-       "Có",
+       "Có, mọi commit đều xếp hàng rồi chạy lần lượt cả",
        "Không, cái đang chờ bị thay bằng cái mới nhất",
        "Chỉ khi dùng matrix"
       ],
@@ -238,7 +238,7 @@
       "hoi": "CI của mọi PR cứ tự huỷ lẫn nhau. Nghi gì?",
       "dapAn": [
        "Tên nhóm quá rộng, ví dụ `group: ci`",
-       "Thiếu secrets",
+       "Runner không đủ máy nên phải huỷ bớt lượt",
        "Runner hỏng"
       ],
       "dung": 0,
@@ -247,11 +247,11 @@
      {
       "hoi": "Vì sao đừng bật `true` cho việc công bố bản cài?",
       "dapAn": [
-       "Vì chậm hơn",
-       "Vì lượt bị huỷ dừng giữa hai bước, để lại bản dở dang",
-       "Vì tốn tiền hơn"
+       "Vì tốn tiền hơn",
+       "Vì lượt bị huỷ vẫn bị tính tiền trọn một giờ chạy máy",
+       "Vì lượt bị huỷ dừng giữa hai bước, để lại bản dở dang"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Lint bị huỷ giữa chừng thì không sao. Tải lên ba trên năm tệp rồi dừng thì có."
      }
     ]
@@ -480,7 +480,7 @@
      {
       "hoi": "Does `cancel-in-progress: false` mean every commit gets deployed?",
       "dapAn": [
-       "Yes",
+       "Yes, every commit queues up and they all run in turn",
        "No, a waiting run is replaced by the newest one",
        "Only with a matrix"
       ],
@@ -491,7 +491,7 @@
       "hoi": "CI runs from different PRs keep cancelling each other. What do you suspect?",
       "dapAn": [
        "The group name is too broad, for example `group: ci`",
-       "Missing secrets",
+       "There are too few runners, so some runs get cancelled",
        "A broken runner"
       ],
       "dung": 0,
@@ -500,11 +500,11 @@
      {
       "hoi": "Why should you not use `true` when publishing an installer?",
       "dapAn": [
-       "It is slower",
-       "A cancelled run stops between two steps and leaves a half-finished release",
-       "It costs more"
+       "It costs more",
+       "A cancelled run is still billed for one full hour of machine time on GitHub",
+       "A cancelled run stops between two steps and leaves a half-finished release"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "A lint run cancelled halfway does no harm. Uploading three files out of five and then stopping does."
      }
     ],

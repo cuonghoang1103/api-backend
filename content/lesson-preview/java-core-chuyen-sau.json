@@ -277,31 +277,31 @@
      {
       "hoi": "Hàm `hashCode` viết ẩu, trả về hằng số. `hash()` cứu được không?",
       "dapAn": [
-       "Được, nó trộn bit",
-       "Không, cùng hashCode thì vẫn cùng ngăn",
-       "Chỉ ở Java 21"
+       "Được, vì `hash()` trộn bit nên khoá nào cũng rải đều",
+       "Chỉ ở Java 21",
+       "Không, cùng hashCode thì vẫn cùng ngăn"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "`hash()` chỉ pha bit cao xuống bit thấp, không tạo thêm thông tin."
      },
      {
       "hoi": "Bảng 16 ngăn, một ngăn đã có tám nút, thêm nữa. Chuyện gì xảy ra?",
       "dapAn": [
-       "Thành cây ngay",
        "Bảng gấp đôi, vì còn nhỏ hơn 64 ngăn",
-       "Báo lỗi"
+       "Báo lỗi",
+       "Ngăn đó thành cây ngay, vì đã quá tám nút"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Dưới 64 ngăn thì gấp đôi trước, chưa cây hoá."
      },
      {
       "hoi": "Trong một ngăn, Java so gì trước khi gọi `equals`?",
       "dapAn": [
-       "Địa chỉ",
-       "`hash` đã lưu trong nút",
-       "Độ dài khoá"
+       "Độ dài khoá",
+       "Địa chỉ của khoá trong bộ nhớ",
+       "`hash` đã lưu trong nút"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "So hai số nguyên thì rẻ, nên làm trước."
      }
     ]
@@ -581,31 +581,31 @@
      {
       "hoi": "Your `hashCode` is sloppy and returns a constant. Can `hash()` save it?",
       "dapAn": [
-       "Yes, it mixes the bits",
-       "No, the same hashCode still lands in the same bucket",
-       "Only in Java 21"
+       "Yes, `hash()` mixes the bits so every key spreads out evenly",
+       "Only in Java 21",
+       "No, the same hashCode still lands in the same bucket"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "`hash()` only mixes high bits into low ones. It adds no new information."
      },
      {
       "hoi": "A table has 16 buckets, one of them already holds eight nodes, and you add another. What happens?",
       "dapAn": [
-       "It becomes a tree at once",
        "The table doubles, because it has fewer than 64 buckets",
-       "An error"
+       "An error",
+       "That bin becomes a tree at once, because it passed eight nodes"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Below 64 buckets it doubles first and leaves trees for later."
      },
      {
       "hoi": "Inside a bucket, what does Java compare before it calls `equals`?",
       "dapAn": [
-       "The address",
-       "The `hash` stored in the node",
-       "The length of the key"
+       "The length of the key",
+       "The key's address in the memory",
+       "The `hash` stored in the node"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Comparing two integers is cheap, so it goes first."
      }
     ],
@@ -801,9 +801,9 @@
      {
       "hoi": "Muốn biết \"Java có đảm bảo điều này không?\", tra ở đâu?",
       "dapAn": [
-       "Blog nhiều người đọc",
+       "Mã nguồn của một bản JDK",
        "Đặc tả: JLS, JVMS, hoặc Javadoc của API",
-       "Mã nguồn của một bản JDK"
+       "Blog nhiều người đọc"
       ],
       "dung": 1,
       "vi": "Mã nguồn cho biết bản đó làm thế nào, đặc tả mới là lời hứa cho mọi bản."
@@ -811,21 +811,21 @@
      {
       "hoi": "Thí nghiệm chạy đúng trên máy bạn. Kết luận được gì?",
       "dapAn": [
-       "Đúng cho mọi bản Java",
-       "Đúng cho bản JDK bạn vừa chạy",
-       "Không kết luận được gì"
+       "Đúng cho mọi bản Java từ bản đó trở đi",
+       "Không kết luận được gì",
+       "Đúng cho bản JDK bạn vừa chạy"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Nhưng một phản ví dụ thì đủ để bác bỏ một câu nói chung."
      },
      {
       "hoi": "JEP ghi một tính năng ở trạng thái preview. Đưa lên production được không?",
       "dapAn": [
-       "Được",
-       "Không nên: phải bật cờ riêng và có thể bị đổi hoặc bỏ",
-       "Được nếu biên dịch xong"
+       "Được nếu biên dịch xong",
+       "Được, tính năng có JEP nghĩa là đã được duyệt chính thức rồi",
+       "Không nên: phải bật cờ riêng và có thể bị đổi hoặc bỏ"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Tệp class dùng preview bị JVM từ chối khi thiếu `--enable-preview`."
      }
     ]
@@ -1010,9 +1010,9 @@
      {
       "hoi": "Where do you look for \"does Java guarantee this?\"",
       "dapAn": [
-       "A popular blog",
+       "The source of one JDK release",
        "The specification: JLS, JVMS or the API Javadoc",
-       "The source of one JDK release"
+       "A popular blog"
       ],
       "dung": 1,
       "vi": "Source tells you what one release does. The specification is the promise for all of them."
@@ -1020,21 +1020,21 @@
      {
       "hoi": "Your experiment works on your machine. What have you shown?",
       "dapAn": [
-       "It holds for every Java version",
-       "It holds for the JDK you just ran",
-       "Nothing"
+       "It holds for every Java version from then on",
+       "Nothing",
+       "It holds for the JDK you just ran"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "One counterexample, though, is enough to sink a general claim."
      },
      {
       "hoi": "A JEP says a feature is in preview. Can it go to production?",
       "dapAn": [
-       "Yes",
-       "Better not: it needs a flag and may change or disappear",
-       "Yes, if it compiles"
+       "Yes, if it compiles",
+       "Yes, a feature with a JEP number has been approved for good",
+       "Better not: it needs a flag and may change or disappear"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "The JVM refuses preview class files unless you pass `--enable-preview`."
      }
     ],
@@ -1199,11 +1199,11 @@
      {
       "hoi": "Lỗi ghi \"class file version 65.0\" mà máy chủ chỉ chạy tới 61. Chuyện gì?",
       "dapAn": [
-       "Tệp class bị hỏng",
        "Biên dịch bằng Java 21, chạy trên Java 17",
+       "Tệp class bị hỏng",
        "Thiếu thư viện"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Nâng Java trên máy chủ, hoặc biên dịch với `--release 17`."
      },
      {
@@ -1219,11 +1219,11 @@
      {
       "hoi": "Mật khẩu viết thẳng trong mã, chỉ giao tệp .class. Có kín không?",
       "dapAn": [
-       "Kín, vì đã biên dịch",
-       "Không, chuỗi nằm nguyên trong tệp",
-       "Kín nếu lớp là private"
+       "Kín, vì trình biên dịch đã mã hoá chuỗi",
+       "Kín nếu lớp là private",
+       "Không, chuỗi nằm nguyên trong tệp"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "`grep` thường cũng tìm thấy."
      }
     ]
@@ -1377,11 +1377,11 @@
      {
       "hoi": "The error says class file version 65.0 but the server only accepts 61. What happened?",
       "dapAn": [
-       "The class file is damaged",
        "Compiled with Java 21, run on Java 17",
+       "The class file is damaged",
        "A library is missing"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Upgrade the server, or compile with `--release 17`."
      },
      {
@@ -1397,11 +1397,11 @@
      {
       "hoi": "A password sits in the code and you ship only the .class file. Is it hidden?",
       "dapAn": [
-       "Yes, it is compiled",
-       "No, the string is in the file as it is",
-       "Yes, if the class is private"
+       "Yes, the compiler has encrypted every string",
+       "Yes, if the class is private",
+       "No, the string is in the file as it is"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Plain `grep` finds it."
      }
     ]
@@ -1585,31 +1585,31 @@
      {
       "hoi": "Log ghi `Could not initialize class`. Tệp class có thiếu không?",
       "dapAn": [
-       "Có",
        "Không, khối static của nó đã nổ từ trước",
-       "Sai tên gói"
+       "Sai tên gói",
+       "Có, tệp jar thiếu mất lớp đó lúc đóng gói"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Kéo log ngược lên tìm `ExceptionInInitializerError` đầu tiên."
      },
      {
       "hoi": "Đọc hằng `Mon.HANG = 7` có chạy khối static của Mon không?",
       "dapAn": [
-       "Có",
        "Không, giá trị đã được chép lúc biên dịch",
+       "Có, đụng tới lớp là khối static chạy ngay",
        "Tuỳ lúc"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Đọc trường static thường thì mới khởi tạo lớp."
      },
      {
       "hoi": "Deploy lại nhiều lần thì `OutOfMemoryError: Metaspace`. Nghi gì trước?",
       "dapAn": [
-       "Heap nhỏ",
        "Có thứ còn giữ bộ nạp lớp cũ",
+       "Heap nhỏ quá, tăng `-Xmx` lên là đủ",
        "Quá nhiều String"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Lớp chỉ được dỡ khi bộ nạp của nó không còn ai giữ."
      }
     ]
@@ -1790,31 +1790,31 @@
      {
       "hoi": "The log says `Could not initialize class`. Is the class file missing?",
       "dapAn": [
-       "Yes",
        "No, its static block blew up earlier",
-       "The package name is wrong"
+       "The package name is wrong",
+       "Yes, the class was left out of the jar file"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Scroll up and find the first `ExceptionInInitializerError`."
      },
      {
       "hoi": "Does reading the constant `Mon.HANG = 7` run the static block of Mon?",
       "dapAn": [
-       "Yes",
        "No, the value was copied at compile time",
+       "Yes, touching a class always runs its static block",
        "Sometimes"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Reading an ordinary static field is what initialises the class."
      },
      {
       "hoi": "After many redeploys you get `OutOfMemoryError: Metaspace`. What do you suspect?",
       "dapAn": [
-       "A small heap",
        "Something still holds the old class loader",
+       "The heap is too small, so just raise `-Xmx`",
        "Too many strings"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Classes are unloaded only when nobody holds their loader."
      }
     ]
@@ -2002,29 +2002,29 @@
      {
       "hoi": "Container giới hạn 512 MB, đặt `-Xmx512m`. Ổn không?",
       "dapAn": [
-       "Ổn",
-       "Không, luồng, GC và Metaspace nằm ngoài heap sẽ làm nó bị giết",
-       "Chỉ chậm hơn"
+       "Ổn, vì `-Xmx` là trần của toàn bộ tiến trình chứ không riêng heap",
+       "Chỉ chậm hơn",
+       "Không, luồng, GC và Metaspace nằm ngoài heap sẽ làm nó bị giết"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Chừa chỗ cho phần ngoài heap."
      },
      {
       "hoi": "Heap 31 GB và 32 GB, bên nào chứa được nhiều đối tượng nhỏ hơn?",
       "dapAn": [
-       "32 GB",
        "Có thể là 31 GB, vì từ 32 GB con trỏ không nén được nữa",
+       "Luôn luôn là 32 GB, vì heap lớn hơn thì chứa được nhiều hơn",
        "Như nhau"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Con trỏ từ 4 byte thành 8 byte, nên mọi đối tượng có trường trỏ tới đối tượng khác đều phình ra."
      },
      {
       "hoi": "Trường static nằm ở đâu?",
       "dapAn": [
-       "Trên stack",
+       "Trong Metaspace",
        "Trong đối tượng Class, trên heap",
-       "Trong Metaspace"
+       "Trên stack"
       ],
       "dung": 1,
       "vi": "Metaspace giữ mô tả của lớp, không giữ giá trị static."
@@ -2211,29 +2211,29 @@
      {
       "hoi": "A container is limited to 512 MB and you set `-Xmx512m`. Is that fine?",
       "dapAn": [
-       "Yes",
-       "No, threads, GC and Metaspace live outside the heap and will get it killed",
-       "It is just slower"
+       "Yes, `-Xmx` is the ceiling for the whole process and not only for the heap",
+       "It is just slower",
+       "No, threads, GC and Metaspace live outside the heap and will get it killed"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Leave room for everything outside the heap."
      },
      {
       "hoi": "A 31 GB heap or a 32 GB heap: which holds more small objects?",
       "dapAn": [
-       "32 GB",
        "Possibly 31 GB, because at 32 GB pointers are no longer compressed",
+       "Always 32 GB, because a larger heap always holds more small objects",
        "The same"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Pointers go from 4 to 8 bytes, so every object that points to others swells."
      },
      {
       "hoi": "Where does a static field live?",
       "dapAn": [
-       "On the stack",
+       "In Metaspace",
        "Inside the Class object, on the heap",
-       "In Metaspace"
+       "On the stack"
       ],
       "dung": 1,
       "vi": "Metaspace holds the description of the class, not static values."
@@ -2426,19 +2426,19 @@
      {
       "hoi": "Log liên tục có dạng 93M->92M(96M). Nghĩa là gì?",
       "dapAn": [
-       "GC chạy tốt",
-       "Gần như mọi thứ còn sống: heap nhỏ hoặc rò rỉ",
-       "Cần nhiều CPU hơn"
+       "GC đang chạy tốt, vì sau mỗi lần dọn đều có giảm",
+       "Cần nhiều CPU hơn",
+       "Gần như mọi thứ còn sống: heap nhỏ hoặc rò rỉ"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Dọn mãi không ra chỗ trống thì bước tiếp theo là hết bộ nhớ."
      },
      {
       "hoi": "Đặt `MaxGCPauseMillis` là 5 thì chắc chắn không dừng quá 5 ms?",
       "dapAn": [
-       "Chắc chắn",
+       "Chỉ đúng với ZGC",
        "Không, đó là mục tiêu chứ không phải cam kết",
-       "Chỉ đúng với ZGC"
+       "Chắc chắn"
       ],
       "dung": 1,
       "vi": "Đặt quá thấp thì nó dừng nhiều lần hơn và tổng thời gian dừng tăng lên."
@@ -2446,11 +2446,11 @@
      {
       "hoi": "Dùng WeakHashMap làm cache có ổn không?",
       "dapAn": [
-       "Ổn",
-       "Không, mục có thể biến mất bất cứ lúc nào",
-       "Ổn nếu khoá là String"
+       "Ổn nếu khoá là String",
+       "Ổn, GC chỉ xoá mục cũ khi cache đã đầy hẳn thôi",
+       "Không, mục có thể biến mất bất cứ lúc nào"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Nó dọn theo việc còn ai giữ khoá hay không, không theo độ cũ."
      }
     ]
@@ -2632,19 +2632,19 @@
      {
       "hoi": "The log keeps showing 93M->92M(96M). What does it mean?",
       "dapAn": [
-       "The GC is doing well",
-       "Nearly everything is alive: the heap is small or something leaks",
-       "It needs more CPU"
+       "The GC is doing well, since every single run frees some memory now",
+       "It needs more CPU",
+       "Nearly everything is alive: the heap is small or something leaks"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "When cleaning frees nothing, running out of memory is next."
      },
      {
       "hoi": "With `MaxGCPauseMillis` set to 5, will it never pause longer than 5 ms?",
       "dapAn": [
-       "Never",
+       "Only with ZGC",
        "No, it is a goal and not a promise",
-       "Only with ZGC"
+       "Never"
       ],
       "dung": 1,
       "vi": "Set it too low and it stops more often, and the total goes up."
@@ -2652,11 +2652,11 @@
      {
       "hoi": "Is WeakHashMap a good cache?",
       "dapAn": [
-       "Yes",
-       "No, entries can vanish at any moment",
-       "Yes, with String keys"
+       "Yes, with String keys",
+       "Yes, the GC only drops entries once it is full",
+       "No, entries can vanish at any moment"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "It drops entries when nobody holds the key, not when they are old."
      }
     ]
@@ -2811,19 +2811,19 @@
      {
       "hoi": "Vì sao yêu cầu đầu tiên sau khi deploy thường chậm?",
       "dapAn": [
-       "Mạng chậm",
        "Mã chưa được biên dịch, mọi thứ nóng lại từ đầu",
+       "Vì trình duyệt phải tải lại toàn bộ trang từ đầu",
        "Cache trình duyệt"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Mã máy chỉ nằm trong RAM, tắt JVM là mất. Hãy làm nóng trước khi nhận tải."
      },
      {
       "hoi": "Vòng lặp đo tốc độ của bạn cho 0,02 ns mỗi phép. Tin được không?",
       "dapAn": [
-       "Tin, máy mạnh",
+       "Tin nếu chạy nhiều lần",
        "Không, JIT đã xoá phép tính vì kết quả không ai dùng",
-       "Tin nếu chạy nhiều lần"
+       "Tin được, vì CPU đời mới chạy nhiều lệnh trong một nhịp"
       ],
       "dung": 1,
       "vi": "Dùng JMH để đo cho đúng."
@@ -2831,11 +2831,11 @@
      {
       "hoi": "Hàm rất dài thì JIT làm gì?",
       "dapAn": [
-       "Biên dịch kỹ hơn",
        "Có thể không chèn được, thậm chí không biên dịch",
+       "Biên dịch kỹ hơn, vì hàm dài thường quan trọng hơn",
        "Tự tách nhỏ"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Hàm ngắn vừa dễ đọc vừa nhanh hơn."
      }
     ]
@@ -2987,19 +2987,19 @@
      {
       "hoi": "Why is the first request after a deploy often slow?",
       "dapAn": [
-       "The network",
        "Nothing is compiled yet, so it all warms up again",
+       "The browser has to download the whole page once again",
        "The browser cache"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Compiled code lives in RAM and dies with the JVM. Warm up before taking traffic."
      },
      {
       "hoi": "Your benchmark loop reports 0.02 ns per operation. Do you believe it?",
       "dapAn": [
-       "Yes, a fast machine",
+       "Yes, if repeated",
        "No, the JIT deleted work whose result nobody uses",
-       "Yes, if repeated"
+       "Yes, modern CPUs run several instructions in each cycle"
       ],
       "dung": 1,
       "vi": "Use JMH to measure properly."
@@ -3007,11 +3007,11 @@
      {
       "hoi": "What does the JIT do with a very long method?",
       "dapAn": [
-       "Compiles it more carefully",
        "It may refuse to inline it, or even to compile it",
+       "Compiles it more carefully, since long methods matter more",
        "Splits it up"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Short methods are easier to read and faster too."
      }
     ]
@@ -3206,31 +3206,31 @@
      {
       "hoi": "Tính tiền nên dùng gì?",
       "dapAn": [
-       "`double`",
        "`new BigDecimal(0.1)`",
-       "`new BigDecimal(\"0.1\")`"
+       "`new BigDecimal(\"0.1\")`",
+       "`double`"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Tạo từ chuỗi. Tạo từ double là mang luôn phần sai vào."
      },
      {
       "hoi": "2.0 và 2.00 dạng BigDecimal, `equals` trả về gì?",
       "dapAn": [
+       "lỗi",
        "true",
-       "false",
-       "lỗi"
+       "false"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Nó so cả số chữ số thập phân. Muốn so giá trị thì dùng `compareTo`."
      },
      {
       "hoi": "Muốn cộng tràn thì báo lỗi ngay?",
       "dapAn": [
-       "`a + b`",
        "`Math.addExact`",
+       "`a + b`",
        "Ép kết quả sang `long`"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Cách thứ ba vẫn sai: phép cộng đã tràn trước khi ép kiểu."
      }
     ]
@@ -3422,31 +3422,31 @@
      {
       "hoi": "What should you use for money?",
       "dapAn": [
-       "`double`",
        "`new BigDecimal(0.1)`",
-       "`new BigDecimal(\"0.1\")`"
+       "`new BigDecimal(\"0.1\")`",
+       "`double`"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Build it from a string. Build it from a double and you bring the error along."
      },
      {
       "hoi": "For the BigDecimals 2.0 and 2.00, what does `equals` return?",
       "dapAn": [
+       "an error",
        "true",
-       "false",
-       "an error"
+       "false"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "It also compares the number of decimals. Use `compareTo` for the value."
      },
      {
       "hoi": "You want overflow to fail loudly?",
       "dapAn": [
-       "`a + b`",
        "`Math.addExact`",
+       "`a + b`",
        "Cast the result to `long`"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "The third is still wrong: the sum overflows before the cast."
      }
     ]
@@ -3616,7 +3616,7 @@
      {
       "hoi": "Vì sao một chữ \"ệ\" làm cả chuỗi tốn gấp đôi bộ nhớ?",
       "dapAn": [
-       "Vì nó là hai ký tự",
+       "Vì \"ệ\" được lưu thành hai ký tự cạnh nhau trong bộ nhớ",
        "Vì cả chuỗi phải chuyển sang 2 byte mỗi ký tự",
        "Không đúng"
       ],
@@ -3626,21 +3626,21 @@
      {
       "hoi": "`1 + 2 + \"3\"` cho gì?",
       "dapAn": [
-       "123",
        "33",
+       "123",
        "6"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Cộng từ trái sang: 1 + 2 là 3, rồi mới nối \"3\"."
      },
      {
       "hoi": "Nhiều luồng cùng `append` vào một StringBuilder thì sao?",
       "dapAn": [
-       "Vẫn đúng",
        "Mất ký tự, thường không báo lỗi",
+       "Vẫn đúng",
        "Luôn báo lỗi"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Mỗi luồng một StringBuilder riêng rồi ghép lại."
      }
     ]
@@ -3807,7 +3807,7 @@
      {
       "hoi": "Why does one Vietnamese letter with two accents double the memory of a string?",
       "dapAn": [
-       "It is two characters",
+       "The letter is stored as two characters side by side",
        "The whole string switches to 2 bytes per character",
        "It does not"
       ],
@@ -3817,21 +3817,21 @@
      {
       "hoi": "What does `1 + 2 + \"3\"` give?",
       "dapAn": [
-       "123",
        "33",
+       "123",
        "6"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "It works left to right: 1 + 2 is 3, then \"3\" is joined on."
      },
      {
       "hoi": "Several threads append to one StringBuilder. What happens?",
       "dapAn": [
-       "It is fine",
        "Characters go missing, usually with no error",
+       "It is fine",
        "It always throws"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Give each thread its own and join them at the end."
      }
     ],
@@ -3998,11 +3998,11 @@
      {
       "hoi": "Khoá của map nên là lớp thế nào?",
       "dapAn": [
-       "Lớp nào cũng được",
-       "Lớp bất biến, có equals và hashCode đúng",
-       "Lớp có nhiều trường"
+       "Lớp có nhiều trường",
+       "Lớp nào cũng được, miễn là có constructor",
+       "Lớp bất biến, có equals và hashCode đúng"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "String, Integer, enum, record toàn trường bất biến đều tốt."
      },
      {
@@ -4018,11 +4018,11 @@
      {
       "hoi": "Mọi trường đều `final`, không có setter. Lớp đã bất biến chưa?",
       "dapAn": [
-       "Rồi",
        "Chưa, nếu trường là List hay mảng mà bạn giữ thẳng tham chiếu",
-       "Rồi nếu là record"
+       "Rồi nếu là record",
+       "Rồi, `final` nghĩa là không ai đổi được bất cứ gì ở bên trong nữa"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Chép khi nhận vào, và đừng trả bản gốc ra ngoài."
      }
     ]
@@ -4182,11 +4182,11 @@
      {
       "hoi": "What makes a good map key?",
       "dapAn": [
-       "Any class",
-       "An immutable class with correct equals and hashCode",
-       "A class with many fields"
+       "A class with many fields",
+       "Any class will do as long as it has a public constructor",
+       "An immutable class with correct equals and hashCode"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "String, Integer, enums and records of immutable fields are all good."
      },
      {
@@ -4202,11 +4202,11 @@
      {
       "hoi": "Every field is `final` and there are no setters. Is the class immutable?",
       "dapAn": [
-       "Yes",
        "Not if a field is a List or an array you kept by reference",
-       "Yes if it is a record"
+       "Yes if it is a record",
+       "Yes, `final` means nobody can change anything that is inside"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Copy on the way in and never hand out the original."
      }
     ],
@@ -4358,31 +4358,31 @@
      {
       "hoi": "`list.remove(1)` trên List<Integer> [10, 20, 30, 1] xoá gì?",
       "dapAn": [
-       "Số 1",
        "Số 20, ở vị trí 1",
+       "Số 1",
        "Cả hai"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Muốn xoá giá trị thì `remove(Integer.valueOf(1))`."
      },
      {
       "hoi": "`new ArrayList<>(10)` rồi `set(0, \"x\")` thì sao?",
       "dapAn": [
-       "Chạy được",
-       "Lỗi, vì size vẫn là 0",
-       "Tạo 10 phần tử null"
+       "Chạy được, vì đã có sẵn 10 chỗ",
+       "Tạo 10 phần tử null",
+       "Lỗi, vì size vẫn là 0"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "10 là sức chứa, không phải số phần tử."
      },
      {
       "hoi": "Ngăn xếp và hàng đợi nên dùng lớp nào?",
       "dapAn": [
-       "Stack",
+       "ArrayDeque",
        "LinkedList",
-       "ArrayDeque"
+       "Stack"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "Không khoá thừa như Stack, không tốn nút như LinkedList."
      }
     ]
@@ -4526,31 +4526,31 @@
      {
       "hoi": "On the List<Integer> [10, 20, 30, 1], what does `list.remove(1)` delete?",
       "dapAn": [
-       "The number 1",
        "The 20, at position 1",
+       "The number 1",
        "Both"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "To remove the value, call `remove(Integer.valueOf(1))`."
      },
      {
       "hoi": "`new ArrayList<>(10)`, then `set(0, \"x\")`. What happens?",
       "dapAn": [
-       "It works",
-       "It fails, because the size is still 0",
-       "You get 10 nulls"
+       "It works, since there are 10 free places",
+       "You get 10 nulls",
+       "It fails, because the size is still 0"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "10 is the capacity, not the number of elements."
      },
      {
       "hoi": "Which class for a stack or a queue?",
       "dapAn": [
-       "Stack",
+       "ArrayDeque",
        "LinkedList",
-       "ArrayDeque"
+       "Stack"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "No needless locks like Stack, no node per item like LinkedList."
      }
     ],
@@ -4721,19 +4721,19 @@
      {
       "hoi": "Điểm 6,7 xếp loại gì, với các ngưỡng lưu trong TreeMap?",
       "dapAn": [
-       "`get`",
        "`floorEntry`",
+       "`get`",
        "`containsKey`"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Lấy ngưỡng lớn nhất không vượt quá 6,7."
      },
      {
       "hoi": "Cache LRU bằng LinkedHashMap, nhiều luồng chỉ gọi `get`. Có an toàn không?",
       "dapAn": [
-       "An toàn, chỉ đọc mà",
+       "An toàn nếu map nhỏ",
        "Không, get cũng sửa thứ tự nên làm hỏng dây xích",
-       "An toàn nếu map nhỏ"
+       "An toàn, vì `get` chỉ đọc chứ không ghi gì vào map"
       ],
       "dung": 1,
       "vi": "Bọc bằng `Collections.synchronizedMap` hoặc dùng thư viện cache."
@@ -4741,9 +4741,9 @@
      {
       "hoi": "In PriorityQueue ra có đúng thứ tự không?",
       "dapAn": [
-       "Có",
+       "Ngược lại",
        "Không, chỉ phần tử đầu là chắc chắn nhỏ nhất",
-       "Ngược lại"
+       "Có, vì hàng đợi luôn giữ các phần tử đã sắp xếp"
       ],
       "dung": 1,
       "vi": "Muốn đúng thứ tự thì `poll` lần lượt."
@@ -4909,19 +4909,19 @@
      {
       "hoi": "What grade is 6.7, with the boundaries in a TreeMap?",
       "dapAn": [
-       "`get`",
        "`floorEntry`",
+       "`get`",
        "`containsKey`"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "It takes the highest boundary that is not above 6.7."
      },
      {
       "hoi": "An LRU cache on LinkedHashMap, and threads only call `get`. Is that safe?",
       "dapAn": [
-       "Yes, it only reads",
+       "Yes, if small",
        "No, get also reorders and corrupts the chain",
-       "Yes, if small"
+       "Yes, because `get` only reads and never writes"
       ],
       "dung": 1,
       "vi": "Wrap it in `Collections.synchronizedMap`, or use a cache library."
@@ -4929,9 +4929,9 @@
      {
       "hoi": "Does printing a PriorityQueue show the right order?",
       "dapAn": [
-       "Yes",
+       "In reverse",
        "No, only the first one is sure to be the smallest",
-       "In reverse"
+       "Yes, the queue always keeps its elements fully sorted"
       ],
       "dung": 1,
       "vi": "Call `poll` repeatedly to get them in order."
@@ -5082,7 +5082,7 @@
      {
       "hoi": "Vì sao map này cấm null?",
       "dapAn": [
-       "Để tiết kiệm bộ nhớ",
+       "Vì null tốn thêm bộ nhớ trong mỗi ngăn của bảng",
        "Để get trả null chỉ có một nghĩa: không có",
        "Do lịch sử"
       ],
@@ -5092,21 +5092,21 @@
      {
       "hoi": "Gọi API chậm bên trong `compute` thì sao?",
       "dapAn": [
-       "Không sao",
        "Ngăn đó bị khoá suốt, ai ghi cùng ngăn đều chờ",
+       "Không sao, vì mỗi khoá có một ổ khoá của riêng nó",
        "Báo lỗi"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Cất một `CompletableFuture` vào map và làm việc nặng ở ngoài."
      },
      {
       "hoi": "`size()` lúc đang có người ghi thì chính xác tới đâu?",
       "dapAn": [
-       "Chính xác tuyệt đối",
        "Là ước lượng tại một khoảnh khắc",
-       "Luôn bằng 0"
+       "Luôn bằng 0",
+       "Chính xác tuyệt đối"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Nó cộng nhiều ô đếm lại, trong lúc các ô vẫn đang đổi."
      }
     ]
@@ -5249,7 +5249,7 @@
      {
       "hoi": "Why does this map refuse null?",
       "dapAn": [
-       "To save memory",
+       "A null would take up some extra memory in every bin",
        "So that null from get means one thing: not there",
        "For historical reasons"
       ],
@@ -5259,21 +5259,21 @@
      {
       "hoi": "You call a slow API inside `compute`. What happens?",
       "dapAn": [
-       "Nothing",
        "That bin stays locked and every writer to it waits",
+       "Nothing, since every key in the map has its own lock",
        "An error"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Store a `CompletableFuture` and do the heavy work outside."
      },
      {
       "hoi": "How exact is `size()` while others are writing?",
       "dapAn": [
-       "Exact",
        "An estimate at one moment",
-       "Always 0"
+       "Always 0",
+       "Exact"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "It adds up several counters that keep changing."
      }
     ],
@@ -5406,31 +5406,31 @@
      {
       "hoi": "Vì sao `new T[3]` không biên dịch được?",
       "dapAn": [
-       "Vì mảng không chứa được kiểu lạ",
-       "Mảng phải biết kiểu lúc chạy, mà lúc đó T đã mất",
-       "Thiếu import"
+       "Vì mảng chỉ chứa được kiểu nguyên thuỷ, không chứa được T",
+       "Thiếu import",
+       "Mảng phải biết kiểu lúc chạy, mà lúc đó T đã mất"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Truyền vào `Class<T>` hoặc hàm tạo mảng."
      },
      {
       "hoi": "Nhét chuỗi vào `Integer[]` và vào `List<Integer>` (dùng kiểu thô), bên nào báo lỗi ngay?",
       "dapAn": [
-       "Mảng",
        "List",
+       "Mảng",
        "Cả hai"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "List chỉ nổ khi bạn lấy ra ở một nơi khác."
      },
      {
       "hoi": "Muốn bắt đúng chỗ đang nhét sai kiểu vào danh sách?",
       "dapAn": [
-       "`Collections.checkedList`",
+       "`instanceof`",
        "`Collections.emptyList`",
-       "`instanceof`"
+       "`Collections.checkedList`"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Bật tạm lúc điều tra là lỗi hiện ngay chỗ thêm."
      }
     ]
@@ -5555,31 +5555,31 @@
      {
       "hoi": "Why does `new T[3]` not compile?",
       "dapAn": [
-       "Arrays reject unknown types",
-       "An array must know its type at run time, and T is gone by then",
-       "A missing import"
+       "Arrays can only hold primitive types, so they always reject a T",
+       "A missing import",
+       "An array must know its type at run time, and T is gone by then"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Pass in a `Class<T>` or an array constructor."
      },
      {
       "hoi": "Put a string into an `Integer[]` and into a raw `List<Integer>`. Which one complains at once?",
       "dapAn": [
-       "The array",
        "The list",
+       "The array",
        "Both"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "The list only fails later, when you read it somewhere else."
      },
      {
       "hoi": "You want to catch the exact place that adds the wrong type. How?",
       "dapAn": [
-       "`Collections.checkedList`",
+       "`instanceof`",
        "`Collections.emptyList`",
-       "`instanceof`"
+       "`Collections.checkedList`"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Use it while investigating and the error shows up at the add."
      }
     ]
@@ -5718,29 +5718,29 @@
      {
       "hoi": "Hàm được gọi qua reflection ném lỗi. Bạn bắt được lỗi gì?",
       "dapAn": [
-       "Đúng lỗi đó",
-       "`InvocationTargetException`, lỗi thật nằm trong `getCause()`",
-       "Không lỗi nào"
+       "Đúng lỗi mà hàm đó đã ném ra, giữ nguyên cả kiểu lẫn lời nhắn",
+       "Không lỗi nào",
+       "`InvocationTargetException`, lỗi thật nằm trong `getCause()`"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Quên mở bọc là log chỉ còn một cái tên vô nghĩa."
      },
      {
       "hoi": "`getFields()` có trả về trường private không?",
       "dapAn": [
-       "Có",
        "Không, muốn vậy thì dùng `getDeclaredFields()`",
-       "Chỉ của lớp cha"
+       "Chỉ của lớp cha",
+       "Có"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Đổi lại, hàm sau không trả trường của lớp cha."
      },
      {
       "hoi": "Khi nào nên tự viết reflection?",
       "dapAn": [
-       "Khi muốn gọi hàm private cho nhanh",
+       "Luôn luôn",
        "Khi làm khung chung cho nhiều lớp chưa biết trước",
-       "Luôn luôn"
+       "Khi muốn gọi hàm private của lớp khác cho nhanh gọn"
       ],
       "dung": 1,
       "vi": "Mã nghiệp vụ thường không cần tới nó."
@@ -5878,29 +5878,29 @@
      {
       "hoi": "A method called through reflection throws. What do you catch?",
       "dapAn": [
-       "That exception",
-       "`InvocationTargetException`, with the real one in `getCause()`",
-       "Nothing"
+       "The very exception the method threw, with its own type and message",
+       "Nothing",
+       "`InvocationTargetException`, with the real one in `getCause()`"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Forget to unwrap it and your log shows a meaningless name."
      },
      {
       "hoi": "Does `getFields()` return private fields?",
       "dapAn": [
-       "Yes",
        "No, use `getDeclaredFields()` for those",
-       "Only from the parent"
+       "Only from the parent",
+       "Yes"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "That one, in return, leaves out inherited fields."
      },
      {
       "hoi": "When should you write reflection yourself?",
       "dapAn": [
-       "To call private methods quickly",
+       "Always",
        "When building something general for classes you do not know yet",
-       "Always"
+       "To call another class's private methods without having to change that class"
       ],
       "dung": 1,
       "vi": "Business code rarely needs it."
@@ -6029,19 +6029,19 @@
      {
       "hoi": "Nhãn tự viết mà reflection đọc ra null. Thường thiếu gì?",
       "dapAn": [
-       "`@Target`",
        "`@Retention`",
+       "`@Target`",
        "`@Inherited`"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Mặc định nhãn nằm trong tệp class nhưng JVM không đưa ra lúc chạy."
      },
      {
       "hoi": "Proxy của JDK bọc được lớp không có interface không?",
       "dapAn": [
-       "Được",
+       "Chỉ khi final",
        "Không, khi đó phải sinh lớp con như CGLIB",
-       "Chỉ khi final"
+       "Được, chỉ cần lớp đó không phải final là đủ"
       ],
       "dung": 1,
       "vi": "Spring Boot mặc định dùng cách sinh lớp con."
@@ -6049,11 +6049,11 @@
      {
       "hoi": "Một annotation tự nó làm được gì?",
       "dapAn": [
-       "Chạy code",
        "Không gì cả, phải có ai đó đọc nó",
+       "Chạy đoạn mã viết sẵn bên trong nó",
        "Mở kết nối"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Người đọc có thể là trình biên dịch, Spring, hay JUnit."
      }
     ]
@@ -6177,19 +6177,19 @@
      {
       "hoi": "You wrote an annotation and reflection returns null. What is usually missing?",
       "dapAn": [
-       "`@Target`",
        "`@Retention`",
+       "`@Target`",
        "`@Inherited`"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "By default it stays in the class file and the JVM does not expose it at run time."
      },
      {
       "hoi": "Can a JDK proxy wrap a class without an interface?",
       "dapAn": [
-       "Yes",
+       "Only if final",
        "No, then you need a generated subclass, like CGLIB",
-       "Only if final"
+       "Yes, the only condition is that the class is not final"
       ],
       "dung": 1,
       "vi": "Spring Boot uses the subclass way by default."
@@ -6197,11 +6197,11 @@
      {
       "hoi": "What can an annotation do on its own?",
       "dapAn": [
-       "Run code",
        "Nothing, somebody has to read it",
+       "Runs the code that is written inside",
        "Open connections"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "The reader may be the compiler, Spring or JUnit."
      }
     ],
@@ -6307,7 +6307,7 @@
         {
          "ten": "read(byte[65536])",
          "ghiChu": "đọc cả khối",
-         "so": 7.0
+         "so": 7
         }
        ]
       }
@@ -6317,27 +6317,27 @@
      {
       "hoi": "Trao đổi dữ liệu với bên ngoài nên dùng gì?",
       "dapAn": [
-       "Java serialization",
        "JSON hoặc một định dạng chỉ chứa dữ liệu",
+       "Java serialization, vì giữ được đúng kiểu",
        "Tệp .class"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Định dạng chỉ có dữ liệu thì không có gì để chạy."
      },
      {
       "hoi": "Ghi xong mà tệp trống. Quên gì?",
       "dapAn": [
-       "Đóng luồng ngoài cùng",
+       "Đặt mã hoá",
        "Tạo thư mục",
-       "Đặt mã hoá"
+       "Đóng luồng ngoài cùng"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Dữ liệu còn nằm trong đệm. Dùng try-with-resources."
      },
      {
       "hoi": "Tên tệp do người dùng gửi có chứa `../`. Làm gì?",
       "dapAn": [
-       "Xoá dấu chấm",
+       "Xoá mọi dấu chấm và dấu gạch chéo trong tên rồi cứ thế mở tệp như thường",
        "Ghép đường dẫn, chuẩn hoá, rồi kiểm nó còn nằm trong thư mục cho phép",
        "Không cần làm gì"
       ],
@@ -6441,7 +6441,7 @@
         {
          "ten": "read(byte[65536])",
          "ghiChu": "a whole block",
-         "so": 7.0
+         "so": 7
         }
        ]
       }
@@ -6451,27 +6451,27 @@
      {
       "hoi": "What should you use to exchange data with the outside?",
       "dapAn": [
-       "Java serialization",
        "JSON, or another format that holds only data",
+       "Java serialization, since it keeps every type",
        ".class files"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "If it only holds data, there is nothing to run."
      },
      {
       "hoi": "You wrote a file and it is empty. What did you forget?",
       "dapAn": [
-       "Closing the outermost stream",
+       "The encoding",
        "Creating the folder",
-       "The encoding"
+       "Closing the outermost stream"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "The data is still in the buffer. Use try-with-resources."
      },
      {
       "hoi": "A user sends a file name with `../` in it. What do you do?",
       "dapAn": [
-       "Remove the dots",
+       "Strip every dot and slash from the name, then open the file as usual",
        "Resolve, normalise, then check it is still inside the allowed folder",
        "Nothing"
       ],
@@ -6613,17 +6613,17 @@
      {
       "hoi": "Quên `flip()` trước khi đọc thì sao?",
       "dapAn": [
+       "Không sao",
        "Báo lỗi",
-       "Đọc nhầm vùng trống sau dữ liệu",
-       "Không sao"
+       "Đọc nhầm vùng trống sau dữ liệu"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Lỗi im lặng, dữ liệu gửi đi là rác."
      },
      {
       "hoi": "Một lần đọc từ mạng có chắc được trọn một thông điệp không?",
       "dapAn": [
-       "Có",
+       "Có, TCP luôn giữ nguyên ranh giới từng thông điệp",
        "Không, có thể nửa cái hoặc hai cái dính nhau",
        "Chỉ với tệp lớn"
       ],
@@ -6633,9 +6633,9 @@
      {
       "hoi": "Dự án mới trên Java 21, cần nhiều kết nối chờ. Chọn gì trước?",
       "dapAn": [
-       "Selector",
+       "AIO",
        "Virtual thread với code thường",
-       "AIO"
+       "Selector"
       ],
       "dung": 1,
       "vi": "Dễ đọc hơn hẳn, và nhanh tương đương ở phần lớn việc."
@@ -6768,17 +6768,17 @@
      {
       "hoi": "What if you forget `flip()` before reading?",
       "dapAn": [
+       "Nothing",
        "An error",
-       "You read the empty part after your data",
-       "Nothing"
+       "You read the empty part after your data"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "A silent bug: you send garbage."
      },
      {
       "hoi": "Does one network read always give you a whole message?",
       "dapAn": [
-       "Yes",
+       "Yes, TCP always keeps each message in one piece",
        "No, it may be half of one or two stuck together",
        "Only for large files"
       ],
@@ -6788,9 +6788,9 @@
      {
       "hoi": "A new project on Java 21 with many waiting connections. What do you try first?",
       "dapAn": [
-       "Selector",
+       "AIO",
        "Virtual threads with ordinary code",
-       "AIO"
+       "Selector"
       ],
       "dung": 1,
       "vi": "Much easier to read, and just as fast for most jobs."
@@ -6911,31 +6911,31 @@
      {
       "hoi": "`chuoiNull::length` và `() -> chuoiNull.length()` khác nhau thế nào?",
       "dapAn": [
-       "Như nhau",
-       "Cách đầu nổ ngay lúc tạo, cách sau nổ lúc gọi",
-       "Cách đầu không bao giờ nổ"
+       "Cách đầu không bao giờ nổ",
+       "Như nhau, cả hai đều chỉ nổ khi thật sự được gọi",
+       "Cách đầu nổ ngay lúc tạo, cách sau nổ lúc gọi"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Cách đầu cũng giữ luôn đối tượng lúc đó, sau này đổi biến không có tác dụng."
      },
      {
       "hoi": "Trong stack trace thấy `lambda$xuLyLoBangLambda$0` nghĩa là gì?",
       "dapAn": [
+       "Một lớp lạ",
        "Lỗi của JDK",
-       "Một lambda nằm trong hàm xuLyLoBangLambda",
-       "Một lớp lạ"
+       "Một lambda nằm trong hàm xuLyLoBangLambda"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Trên JDK 21 con số đếm theo cả lớp, nên hãy tin tên hàm và số dòng. Tách ra một hàm có tên thì log dễ đọc hơn."
      },
      {
       "hoi": "Lambda có `Serializable` bắt một khoá bí mật rồi được ghi ra ngoài. Chuyện gì xảy ra?",
       "dapAn": [
        "Khoá được mã hoá",
-       "Khoá nằm nguyên trong dữ liệu",
-       "Báo lỗi"
+       "Báo lỗi",
+       "Khoá nằm nguyên trong dữ liệu"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Truyền dữ liệu, đừng truyền hành vi."
      }
     ]
@@ -7047,31 +7047,31 @@
      {
       "hoi": "`chuoiNull` holds null. How do `chuoiNull::length` and `() -> chuoiNull.length()` differ?",
       "dapAn": [
-       "They do not",
-       "The first fails when created, the second when called",
-       "The first never fails"
+       "The first never fails",
+       "They do not, both only fail once they are actually called",
+       "The first fails when created, the second when called"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "The first also keeps the object from that moment, so reassigning later has no effect."
      },
      {
       "hoi": "A stack trace shows `lambda$xuLyLoBangLambda$0`. What is it?",
       "dapAn": [
+       "A foreign class",
        "A JDK bug",
-       "A lambda inside the method xuLyLoBangLambda",
-       "A foreign class"
+       "A lambda inside the method xuLyLoBangLambda"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "On JDK 21 the number counts across the whole class, so trust the method name and the line. Move it to a named method and the log reads better."
      },
      {
       "hoi": "A serializable lambda captures a secret key and is written out. What happens?",
       "dapAn": [
        "The key is encrypted",
-       "The key sits in the data as it is",
-       "It fails"
+       "It fails",
+       "The key sits in the data as it is"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Send data, never behaviour."
      }
     ],
@@ -7187,29 +7187,29 @@
      {
       "hoi": "`peek` rồi `count()` mà không thấy in gì. Vì sao?",
       "dapAn": [
-       "Lỗi của stream",
-       "Đã biết sẵn số phần tử nên không cần đi qua chúng",
-       "Danh sách rỗng"
+       "Vì `peek` chỉ in khi stream chạy song song trên nhiều luồng",
+       "Danh sách rỗng",
+       "Đã biết sẵn số phần tử nên không cần đi qua chúng"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Đừng để việc quan trọng trong `peek`."
      },
      {
       "hoi": "Parallel stream dùng luồng nào?",
       "dapAn": [
+       "Luồng của Tomcat",
        "Mỗi stream một nhóm riêng",
-       "Một nhóm chung cho cả JVM",
-       "Luồng của Tomcat"
+       "Một nhóm chung cho cả JVM"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Một chỗ gọi mạng chậm trong đó là mọi nơi khác cùng chậm."
      },
      {
       "hoi": "Khi nào mới nên thêm `.parallel()`?",
       "dapAn": [
-       "Luôn luôn",
+       "Khi code chậm",
        "Dữ liệu lớn, tính nặng CPU, và đã đo thấy nhanh hơn",
-       "Khi code chậm"
+       "Khi danh sách có nhiều phần tử, bất kể mỗi phần tử làm gì"
       ],
       "dung": 1,
       "vi": "Danh sách vài trăm phần tử thì chỉ thêm chi phí."
@@ -7319,29 +7319,29 @@
      {
       "hoi": "`peek` followed by `count()` prints nothing. Why?",
       "dapAn": [
-       "A stream bug",
-       "The size is already known, so the elements are never visited",
-       "The list is empty"
+       "Because `peek` only prints when the stream is running in parallel",
+       "The list is empty",
+       "The size is already known, so the elements are never visited"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Never put real work in `peek`."
      },
      {
       "hoi": "Which threads does a parallel stream use?",
       "dapAn": [
+       "Tomcat threads",
        "Its own",
-       "One pool shared by the whole JVM",
-       "Tomcat threads"
+       "One pool shared by the whole JVM"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "One slow network call in there slows everyone."
      },
      {
       "hoi": "When is `.parallel()` worth adding?",
       "dapAn": [
-       "Always",
+       "When code is slow",
        "Large data, CPU-heavy work, and a measurement that shows it helps",
-       "When code is slow"
+       "Whenever the list is long, no matter how little work each element needs"
       ],
       "dung": 1,
       "vi": "For a few hundred elements it only adds overhead."
@@ -7512,31 +7512,31 @@
      {
       "hoi": "Gọi `run()` thay cho `start()` thì sao?",
       "dapAn": [
-       "Như nhau",
-       "Chạy ngay trên luồng hiện tại, không có luồng mới",
-       "Báo lỗi"
+       "Như nhau, `start()` chỉ là tên khác của `run()` thôi",
+       "Báo lỗi",
+       "Chạy ngay trên luồng hiện tại, không có luồng mới"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Chương trình vẫn đúng, chỉ là không có gì song song."
      },
      {
       "hoi": "Luồng daemon đang ghi tệp dở thì luồng thường cuối cùng kết thúc. Khối `finally` của nó có chạy không?",
       "dapAn": [
+       "Có, nhưng chậm",
        "Có, luôn luôn chạy",
-       "Không",
-       "Có, nhưng chậm"
+       "Không"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "JVM thoát ngay lúc đó. Còn một luồng thường khác thì JVM chưa thoát. Việc quan trọng thì đừng giao cho luồng daemon."
      },
      {
       "hoi": "Dừng một luồng đúng cách bằng gì?",
       "dapAn": [
-       "`stop()`",
        "`interrupt()` và luồng đó tự kiểm cờ",
+       "`stop()`",
        "Tắt máy"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Trên JDK 21, `stop()` chỉ ném lỗi."
      }
     ]
@@ -7702,31 +7702,31 @@
      {
       "hoi": "What if you call `run()` instead of `start()`?",
       "dapAn": [
-       "The same",
-       "It runs on the current thread, with no new thread",
-       "An error"
+       "The same, `start()` is only another name for `run()`",
+       "An error",
+       "It runs on the current thread, with no new thread"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "The program still works, only nothing is parallel."
      },
      {
       "hoi": "A daemon thread is writing a file when the last ordinary thread ends. Does its `finally` run?",
       "dapAn": [
+       "Yes, but late",
        "Yes, always",
-       "No",
-       "Yes, but late"
+       "No"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "The JVM exits at that moment. While any ordinary thread is alive it does not. Never give important work to a daemon thread."
      },
      {
       "hoi": "What is the right way to stop a thread?",
       "dapAn": [
-       "`stop()`",
        "`interrupt()`, with the thread checking the flag",
+       "`stop()`",
        "Power off"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "On JDK 21 `stop()` just throws."
      }
     ],
@@ -7858,29 +7858,29 @@
      {
       "hoi": "`volatile` bảo đảm điều gì?",
       "dapAn": [
-       "Chỉ một luồng được vào",
        "Luồng khác thấy giá trị mới, và những gì ghi trước đó",
+       "Chỉ một luồng được đọc hoặc ghi biến đó tại một thời điểm",
        "Nhanh hơn"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Nó không khoá gì cả."
      },
      {
       "hoi": "Vì sao không nên đưa `this` ra ngoài khi constructor chưa xong?",
       "dapAn": [
-       "Vì chậm",
-       "Người khác có thể thấy trường final vẫn là null",
-       "Không biên dịch được"
+       "Vì đối tượng chưa xong thì không thể truyền làm tham số",
+       "Không biên dịch được",
+       "Người khác có thể thấy trường final vẫn là null"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Đăng ký sự kiện sau khi đã tạo xong."
      },
      {
       "hoi": "Cách tạo singleton lười đơn giản mà đúng?",
       "dapAn": [
-       "Kiểm null hai lần, không volatile",
+       "Biến static thường",
        "Lớp Holder static hoặc enum",
-       "Biến static thường"
+       "Kiểm null hai lần, không volatile"
       ],
       "dung": 1,
       "vi": "JVM đã bảo đảm một lớp chỉ khởi tạo một lần."
@@ -8006,29 +8006,29 @@
      {
       "hoi": "What does `volatile` guarantee?",
       "dapAn": [
-       "Only one thread enters",
        "Other threads see the new value and everything written before it",
+       "Only one thread at a time may read the variable or write a value",
        "It is faster"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "It locks nothing."
      },
      {
       "hoi": "Why not hand out `this` before the constructor ends?",
       "dapAn": [
-       "It is slow",
-       "Others may see final fields still null",
-       "It does not compile"
+       "An unfinished object cannot be passed as a parameter",
+       "It does not compile",
+       "Others may see final fields still null"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Register listeners after the object is complete."
      },
      {
       "hoi": "What is a simple, correct lazy singleton?",
       "dapAn": [
-       "Double-checked locking without volatile",
+       "A plain static variable",
        "A static Holder class, or an enum",
-       "A plain static variable"
+       "Double-checked locking without volatile"
       ],
       "dung": 1,
       "vi": "The JVM already guarantees a class is initialised once."
@@ -8172,31 +8172,31 @@
      {
       "hoi": "Một lỗi ném ra giữa khối `synchronized`. Khoá có được nhả không?",
       "dapAn": [
-       "Không",
        "Có, trình biên dịch đã thêm phần nhả",
-       "Chỉ khi có finally"
+       "Chỉ khi có finally",
+       "Không, khoá bị giữ mãi mãi cho tới khi tắt JVM"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Với `ReentrantLock` thì bạn phải tự viết `finally`."
      },
      {
       "hoi": "Vì sao không khoá trên một `Integer` hay một chuỗi hằng?",
       "dapAn": [
+       "Không biên dịch được",
        "Vì chậm",
-       "Nơi khác có thể đang dùng đúng đối tượng đó",
-       "Không biên dịch được"
+       "Nơi khác có thể đang dùng đúng đối tượng đó"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Dùng `private final Object lock = new Object();`."
      },
      {
       "hoi": "Luồng đang BLOCKED có tỉnh dậy khi bị `interrupt()` không?",
       "dapAn": [
-       "Có",
        "Không, nó vẫn chờ khoá",
+       "Có",
        "Bị giết"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Cần chờ có hạn thì dùng `tryLock` với thời gian."
      }
     ]
@@ -8335,31 +8335,31 @@
      {
       "hoi": "An exception leaves a `synchronized` block. Is the lock released?",
       "dapAn": [
-       "No",
        "Yes, the compiler adds the release",
-       "Only with finally"
+       "Only with finally",
+       "No, it stays locked until the JVM stops"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "With `ReentrantLock` you write the `finally` yourself."
      },
      {
       "hoi": "Why not lock on an `Integer` or a string literal?",
       "dapAn": [
+       "It does not compile",
        "It is slow",
-       "Some other code may be using that very object",
-       "It does not compile"
+       "Some other code may be using that very object"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Use `private final Object lock = new Object();`."
      },
      {
       "hoi": "Does a BLOCKED thread wake up on `interrupt()`?",
       "dapAn": [
-       "Yes",
        "No, it keeps waiting for the lock",
+       "Yes",
        "It is killed"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "For a wait with a limit, use `tryLock` with a timeout."
      }
     ]
@@ -8503,9 +8503,9 @@
      {
       "hoi": "Bộ đếm có rất nhiều luồng cùng tăng, thỉnh thoảng mới đọc. Dùng gì?",
       "dapAn": [
-       "AtomicLong",
+       "synchronized",
        "LongAdder",
-       "synchronized"
+       "AtomicLong"
       ],
       "dung": 1,
       "vi": "Nó chia ra nhiều ô nên ít ai tranh nhau, lúc đọc mới cộng lại."
@@ -8513,7 +8513,7 @@
      {
       "hoi": "Hai trường liên quan phải đổi cùng lúc. Hai biến atomic có đủ không?",
       "dapAn": [
-       "Đủ",
+       "Đủ, vì mỗi biến atomic tự nó đã an toàn rồi mà",
        "Không, có lúc người khác thấy cái mới cái cũ",
        "Tuỳ kiểu"
       ],
@@ -8523,11 +8523,11 @@
      {
       "hoi": "Không khoá thì luôn nhanh hơn khoá?",
       "dapAn": [
-       "Luôn luôn",
-       "Không, tranh nhau nhiều thì thử lại còn tốn hơn",
-       "Luôn chậm hơn"
+       "Luôn chậm hơn",
+       "Luôn nhanh hơn, vì không luồng nào phải đứng chờ",
+       "Không, tranh nhau nhiều thì thử lại còn tốn hơn"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Bài này đo được một ngăn xếp có khoá chạy nhanh hơn bản không khoá."
      }
     ]
@@ -8668,9 +8668,9 @@
      {
       "hoi": "Many threads increment a counter that is rarely read. What do you use?",
       "dapAn": [
-       "AtomicLong",
+       "synchronized",
        "LongAdder",
-       "synchronized"
+       "AtomicLong"
       ],
       "dung": 1,
       "vi": "It spreads over several cells so few collide, and adds them up on reading."
@@ -8678,7 +8678,7 @@
      {
       "hoi": "Two related fields must change together. Are two atomics enough?",
       "dapAn": [
-       "Yes",
+       "Yes, since each atomic variable is already safe",
        "No, someone can see one new and one old",
        "It depends on the type"
       ],
@@ -8688,11 +8688,11 @@
      {
       "hoi": "Is lock-free always faster than locking?",
       "dapAn": [
-       "Always",
-       "No, under heavy contention retries can cost more",
-       "Always slower"
+       "Always slower",
+       "Always, because no thread ever has to stop and wait",
+       "No, under heavy contention retries can cost more"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "In this lesson a locked stack beat the lock-free one."
      }
     ]
@@ -8840,11 +8840,11 @@
      {
       "hoi": "`CallerRunsPolicy` làm gì khi quá tải?",
       "dapAn": [
-       "Bỏ việc",
        "Người gửi việc phải tự làm, nên gửi chậm lại",
-       "Tạo thêm luồng"
+       "Tạo thêm luồng",
+       "Bỏ việc mới nhất và ghi một dòng cảnh báo"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Một cách hãm tốc tự nhiên."
      },
      {
@@ -8860,11 +8860,11 @@
      {
       "hoi": "Vì sao hàng đợi không giới hạn thì `maximumPoolSize` vô nghĩa?",
       "dapAn": [
+       "Không đúng, vẫn có nghĩa",
        "Vì hàng đợi không bao giờ đầy",
-       "Vì luồng quá nhanh",
-       "Không đúng, vẫn có nghĩa"
+       "Vì JVM tự tăng số luồng khi cần"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Việc cứ xếp hàng cho tới khi hết bộ nhớ."
      }
     ]
@@ -9009,11 +9009,11 @@
      {
       "hoi": "What does `CallerRunsPolicy` do when overloaded?",
       "dapAn": [
-       "Drops the job",
        "The sender does the job itself, which slows it down",
-       "Adds a thread"
+       "Adds a thread",
+       "Drops the newest job and writes a warning to the log"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "A natural way to apply the brakes."
      },
      {
@@ -9029,11 +9029,11 @@
      {
       "hoi": "Why is `maximumPoolSize` pointless with an unlimited queue?",
       "dapAn": [
+       "It is not",
        "The queue never fills",
-       "The threads are too fast",
-       "It is not"
+       "The JVM raises the number itself"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Jobs pile up until memory runs out."
      }
     ]
@@ -9156,7 +9156,7 @@
       "dapAn": [
        "Không khác",
        "Bước sau trả về một future nữa thì dùng `thenCompose`",
-       "`thenCompose` chạy song song"
+       "`thenCompose` chạy song song còn `thenApply` chạy tuần tự"
       ],
       "dung": 1,
       "vi": "Dùng nhầm thì ra future lồng trong future."
@@ -9174,11 +9174,11 @@
      {
       "hoi": "Gọi mạng trong `supplyAsync` mà không đưa executor thì sao?",
       "dapAn": [
-       "Tốt",
        "Chiếm chỗ của bể chung, nơi khác chậm theo",
-       "Không chạy"
+       "Không chạy",
+       "Mỗi lời gọi tự có một luồng mới của riêng nó"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Luôn đưa một executor riêng cho việc ngồi chờ."
      }
     ]
@@ -9298,7 +9298,7 @@
       "dapAn": [
        "They do not",
        "Use `thenCompose` when the next step returns another future",
-       "`thenCompose` runs in parallel"
+       "`thenCompose` runs in parallel while `thenApply` runs in sequence"
       ],
       "dung": 1,
       "vi": "Mix them up and you get a future inside a future."
@@ -9316,11 +9316,11 @@
      {
       "hoi": "You call the network in `supplyAsync` without an executor. What happens?",
       "dapAn": [
-       "Fine",
        "It occupies the shared pool and slows everything else",
-       "It does not run"
+       "It does not run",
+       "Every single call gets a brand new thread all of its own"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Always pass your own executor for work that waits."
      }
     ]
@@ -9464,9 +9464,9 @@
      {
       "hoi": "Dùng exception để báo \"hết hàng\" trong vòng lặp nóng có ổn không?",
       "dapAn": [
-       "Ổn",
+       "Luôn cấm",
        "Nên trả về kết quả bình thường, hoặc tắt stack trace",
-       "Luôn cấm"
+       "Ổn, exception trong Java rẻ như một câu return bình thường"
       ],
       "dung": 1,
       "vi": "Lỗi dành cho chuyện bất thường."
@@ -9474,11 +9474,11 @@
      {
       "hoi": "`ExceptionInInitializerError` rồi `NoClassDefFoundError`. Sửa cái nào?",
       "dapAn": [
-       "Cái sau",
        "Cái đầu, nó có nguyên nhân thật",
+       "Cái sau, vì nó xuất hiện gần nhất",
        "Cả hai"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Cái sau chỉ nói lớp đã hỏng từ trước."
      }
     ]
@@ -9619,9 +9619,9 @@
      {
       "hoi": "Is an exception a good way to say \"sold out\" in a hot loop?",
       "dapAn": [
-       "Yes",
+       "Never allowed",
        "Return an ordinary result, or disable the stack trace",
-       "Never allowed"
+       "Yes, throwing in Java costs just the same as a return"
       ],
       "dung": 1,
       "vi": "Exceptions are for the unusual."
@@ -9629,11 +9629,11 @@
      {
       "hoi": "`ExceptionInInitializerError` and then `NoClassDefFoundError`. Which one do you fix?",
       "dapAn": [
-       "The second",
        "The first, it holds the real cause",
+       "The second, it is the latest one",
        "Both"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "The second only says the class was already broken."
      }
     ],
@@ -9794,31 +9794,31 @@
      {
       "hoi": "Dự án mới nên chọn bản nào?",
       "dapAn": [
-       "Bản mới nhất, bất kể loại",
        "Bản LTS mới mà thư viện đã hỗ trợ",
-       "Java 8"
+       "Java 8",
+       "Bản mới nhất, bất kể loại"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Bản thường chỉ được vá trong sáu tháng."
      },
      {
       "hoi": "Vì sao không đưa code preview lên máy thật?",
       "dapAn": [
-       "Vì chậm",
-       "Nâng JDK là tệp class cũ không chạy nữa",
-       "Vì phải trả phí"
+       "Vì tính năng preview chạy chậm hơn bản chính thức",
+       "Vì phải trả phí",
+       "Nâng JDK là tệp class cũ không chạy nữa"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Cú pháp cũng có thể đổi."
      },
      {
       "hoi": "Muốn biết một JEP đã chính thức ở bản nào, xem đâu?",
       "dapAn": [
        "Blog",
-       "Trang dự án của bản JDK đó trên openjdk.org",
-       "Hỏi AI"
+       "Hỏi AI",
+       "Trang dự án của bản JDK đó trên openjdk.org"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Danh sách JEP của từng bản có ghi rõ preview hay không."
      }
     ]
@@ -9970,31 +9970,31 @@
      {
       "hoi": "Which release for a new project?",
       "dapAn": [
-       "The newest, whatever it is",
        "A recent LTS your libraries support",
-       "Java 8"
+       "Java 8",
+       "The newest, whatever it is"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Non-LTS releases get fixes for only six months."
      },
      {
       "hoi": "Why keep preview code out of production?",
       "dapAn": [
-       "It is slow",
-       "Upgrade the JDK and the old class files stop running",
-       "It costs money"
+       "Preview features run a good deal slower than finished ones",
+       "It costs money",
+       "Upgrade the JDK and the old class files stop running"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "The syntax may change as well."
      },
      {
       "hoi": "Where do you see in which release a JEP became final?",
       "dapAn": [
        "A blog",
-       "That release's project page on openjdk.org",
-       "Ask an AI"
+       "Ask an AI",
+       "That release's project page on openjdk.org"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Each release lists its JEPs and says which are previews."
      }
     ]
@@ -10127,31 +10127,31 @@
      {
       "hoi": "App Spring Boot thường có cần tự viết `module-info.java` không?",
       "dapAn": [
-       "Bắt buộc",
        "Không, nó chạy trên classpath",
+       "Bắt buộc",
        "Chỉ trên Linux"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Nhưng bạn vẫn sẽ gặp lỗi module của JDK, nên cần đọc được."
      },
      {
       "hoi": "Thư viện cũ đòi đọc ruột JDK. Chữa tạm bằng gì?",
       "dapAn": [
-       "`--add-opens`",
+       "`-Xmx`",
        "`--release 8`",
-       "`-Xmx`"
+       "`--add-opens`"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Ghi lại lý do, rồi nâng thư viện sớm."
      },
      {
       "hoi": "Một gói nằm ở hai module thì sao?",
       "dapAn": [
-       "Gộp lại",
        "Không khởi động được",
-       "Lấy module đầu"
+       "Lấy module đầu",
+       "Gộp lại"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Lỗi này gọi là split package."
      }
     ]
@@ -10281,31 +10281,31 @@
      {
       "hoi": "Does an ordinary Spring Boot app need a `module-info.java`?",
       "dapAn": [
-       "Yes",
        "No, it runs on the classpath",
+       "Yes",
        "Only on Linux"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "You will still meet module errors from the JDK, so learn to read them."
      },
      {
       "hoi": "An old library pokes into the JDK. What is the temporary fix?",
       "dapAn": [
-       "`--add-opens`",
+       "`-Xmx`",
        "`--release 8`",
-       "`-Xmx`"
+       "`--add-opens`"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Write down why, and upgrade the library soon."
      },
      {
       "hoi": "What if one package sits in two modules?",
       "dapAn": [
-       "They merge",
        "It will not start",
-       "The first one wins"
+       "The first one wins",
+       "They merge"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "This is called a split package."
      }
     ],
@@ -10464,21 +10464,21 @@
      {
       "hoi": "LinkedBlockingQueue không ghi cỡ thì chứa được bao nhiêu?",
       "dapAn": [
-       "1024",
        "Hơn hai tỷ, tức là tới khi hết bộ nhớ",
-       "Bằng số luồng"
+       "Bằng số luồng",
+       "1024 phần tử, sau đó `put` sẽ phải chờ"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Luôn ghi cỡ."
      },
      {
       "hoi": "Bốn người tiêu thụ, muốn dừng tất cả bằng \"viên thuốc\". Cần mấy viên?",
       "dapAn": [
        "Một",
-       "Bốn",
-       "Không cần"
+       "Không cần",
+       "Bốn"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Mỗi người nuốt một viên rồi nghỉ."
      }
     ]
@@ -10631,21 +10631,21 @@
      {
       "hoi": "A LinkedBlockingQueue without a size: how much does it hold?",
       "dapAn": [
-       "1024",
        "Over two billion, in other words until memory runs out",
-       "One per thread"
+       "One per thread",
+       "1024 elements, and after that every `put` has to wait"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Always give it a size."
      },
      {
       "hoi": "Four consumers, stopped with \"poison pills\". How many pills?",
       "dapAn": [
        "One",
-       "Four",
-       "None"
+       "None",
+       "Four"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Each one swallows a pill and stops."
      }
     ]
@@ -10756,27 +10756,27 @@
      {
       "hoi": "Đặt `ThreadLocal` thì phải nhớ gì?",
       "dapAn": [
-       "Khai báo static",
        "Gọi `remove()` trong `finally`",
-       "Đặt lại thành null"
+       "Đặt lại thành null",
+       "Khai báo static"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Đặt null vẫn để lại một ô trong bảng của luồng."
      },
      {
       "hoi": "Mã truy vết trong log biến mất khi sang luồng khác. Làm gì?",
       "dapAn": [
-       "Chấp nhận",
-       "Chép MDC sang và dọn khi xong",
-       "Ghi log ít đi"
+       "Ghi log ít đi",
+       "Tạo một mã truy vết mới ở mỗi luồng",
+       "Chép MDC sang và dọn khi xong"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Bọc việc cần chạy trong một hàm lo hai bước đó."
      },
      {
       "hoi": "Một triệu virtual thread, mỗi cái một `ThreadLocal` 4 KB. Vấn đề?",
       "dapAn": [
-       "Không có",
+       "Không có gì, vì virtual thread không lưu gì trên heap của JVM cả",
        "Tốn bộ nhớ theo số luồng, `ScopedValue` thì dùng chung một bản",
        "Chạy chậm"
       ],
@@ -10888,27 +10888,27 @@
      {
       "hoi": "What must you remember when you set a `ThreadLocal`?",
       "dapAn": [
-       "Make it static",
        "Call `remove()` in `finally`",
-       "Set it to null"
+       "Set it to null",
+       "Make it static"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Setting null still leaves an entry in the thread's table."
      },
      {
       "hoi": "The trace id disappears when work moves to another thread. What do you do?",
       "dapAn": [
-       "Accept it",
-       "Copy the MDC across and clear it afterwards",
-       "Log less"
+       "Log less",
+       "Create a new trace id in every single thread",
+       "Copy the MDC across and clear it afterwards"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Wrap the task in a function that does both steps."
      },
      {
       "hoi": "A million virtual threads, each with a 4 KB `ThreadLocal`. The problem?",
       "dapAn": [
-       "None",
+       "None, because virtual threads never store anything on the shared heap",
        "Memory grows with the threads, while `ScopedValue` shares one copy",
        "It is slow"
       ],
@@ -11072,29 +11072,29 @@
      {
       "hoi": "Cách phòng deadlock đơn giản nhất?",
       "dapAn": [
+       "Khởi động lại mỗi đêm",
        "Dùng ít luồng",
-       "Luôn khoá theo cùng một thứ tự",
-       "Khởi động lại mỗi đêm"
+       "Luôn khoá theo cùng một thứ tự"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Ví dụ khoá tài khoản có id nhỏ trước."
      },
      {
       "hoi": "Việc cha gửi việc con vào cùng một bể rồi ngồi chờ. Rủi ro?",
       "dapAn": [
-       "Chậm chút",
-       "Bể đầy việc cha thì không ai chạy việc con",
-       "Không có"
+       "Bể tự tạo thêm luồng nên không có rủi ro gì",
+       "Không có",
+       "Bể đầy việc cha thì không ai chạy việc con"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Tách hai bể, hoặc đừng chờ."
      },
      {
       "hoi": "Chụp thread dump mấy lần, cách nhau vài giây để làm gì?",
       "dapAn": [
-       "Cho chắc có tệp",
+       "Để dọn bộ nhớ",
        "Để biết luồng nào đứng yên một chỗ",
-       "Để dọn bộ nhớ"
+       "Để lấy số trung bình cho chính xác"
       ],
       "dung": 1,
       "vi": "Một tấm ảnh không cho biết ai đang chạy."
@@ -11253,29 +11253,29 @@
      {
       "hoi": "What is the simplest way to avoid deadlock?",
       "dapAn": [
+       "Restart nightly",
        "Fewer threads",
-       "Always take locks in the same order",
-       "Restart nightly"
+       "Always take locks in the same order"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "For example, lock the account with the smaller id first."
      },
      {
       "hoi": "A parent job submits a child to the same pool and waits. The risk?",
       "dapAn": [
-       "A little slower",
-       "If parents fill the pool, nobody runs the children",
-       "None"
+       "None, the pool simply adds more threads when needed",
+       "None",
+       "If parents fill the pool, nobody runs the children"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Use two pools, or do not wait."
      },
      {
       "hoi": "Why take several thread dumps a few seconds apart?",
       "dapAn": [
-       "In case one is lost",
+       "To free memory",
        "To see which threads never move",
-       "To free memory"
+       "To get a much more accurate average"
       ],
       "dung": 1,
       "vi": "One picture does not show who is moving."
@@ -11422,18 +11422,18 @@
       "hoi": "Muốn chỉ 20 lời gọi cùng lúc tới một dịch vụ yếu?",
       "dapAn": [
        "Bể 20 virtual thread",
-       "`Semaphore` 20 suất",
-       "Tăng RAM"
+       "Tăng RAM",
+       "`Semaphore` 20 suất"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Mỗi việc một luồng, còn số suất thì giới hạn riêng."
      },
      {
       "hoi": "Vòng lặp tính toán dài trong virtual thread ảnh hưởng gì?",
       "dapAn": [
-       "Không gì",
+       "Tự nhường",
        "Chiếm luôn luồng thật, người khác phải chờ",
-       "Tự nhường"
+       "Không ảnh hưởng, JVM tự đổi luồng sau mỗi vòng lặp"
       ],
       "dung": 1,
       "vi": "Virtual thread chỉ nhường khi ngồi chờ."
@@ -11441,9 +11441,9 @@
      {
       "hoi": "`jstack` không thấy virtual thread. Xem bằng gì?",
       "dapAn": [
-       "Không xem được",
+       "`ps`",
        "`jcmd` với lệnh dump ra tệp",
-       "`ps`"
+       "Không xem được"
       ],
       "dung": 1,
       "vi": "Bản JSON còn cho thấy việc nào là con của việc nào."
@@ -11587,18 +11587,18 @@
       "hoi": "You want at most 20 calls at once to a weak service?",
       "dapAn": [
        "A pool of 20 virtual threads",
-       "A `Semaphore` with 20 permits",
-       "More RAM"
+       "More RAM",
+       "A `Semaphore` with 20 permits"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "One thread per task, with the limit kept separately."
      },
      {
       "hoi": "What does a long calculation inside a virtual thread do?",
       "dapAn": [
-       "Nothing",
+       "It yields by itself",
        "It keeps the real thread and others wait",
-       "It yields by itself"
+       "None, the JVM switches threads after each loop"
       ],
       "dung": 1,
       "vi": "They only step aside when they wait."
@@ -11606,9 +11606,9 @@
      {
       "hoi": "`jstack` does not list virtual threads. What does?",
       "dapAn": [
-       "Nothing",
+       "`ps`",
        "`jcmd` with the dump-to-file command",
-       "`ps`"
+       "Nothing"
       ],
       "dung": 1,
       "vi": "The JSON form also shows which task belongs to which."
@@ -11751,29 +11751,29 @@
      {
       "hoi": "Test đồng thời xanh thì kết luận được gì?",
       "dapAn": [
-       "Code đúng",
        "Chưa bắt được lỗi trong những lần chạy đó",
+       "Code đúng với mọi thứ tự chạy có thể xảy ra",
        "Máy đủ mạnh"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Muốn chắc hơn thì dùng jcstress."
      },
      {
       "hoi": "Hai biến của hai luồng nằm cạnh nhau thì sao lại chậm?",
       "dapAn": [
-       "Vì khoá",
-       "Chung một dòng cache của CPU nên cứ giành nhau",
-       "Vì GC"
+       "Vì JVM khoá cả hai biến khi một trong hai bị ghi",
+       "Vì GC",
+       "Chung một dòng cache của CPU nên cứ giành nhau"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Tách xa ra là nhanh hẳn."
      },
      {
       "hoi": "Dùng `Thread.sleep` để canh thứ tự trong test có ổn không?",
       "dapAn": [
-       "Ổn",
+       "Chỉ khi ngủ lâu",
        "Không, máy bận là test lúc xanh lúc đỏ",
-       "Chỉ khi ngủ lâu"
+       "Ổn"
       ],
       "dung": 1,
       "vi": "Dùng latch để chờ đúng sự kiện."
@@ -11913,29 +11913,29 @@
      {
       "hoi": "A concurrency test is green. What does that prove?",
       "dapAn": [
-       "The code is right",
        "No bug was caught in those runs",
+       "The code is right for every possible order",
        "The machine is fast"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "For more certainty, use jcstress."
      },
      {
       "hoi": "Two threads use two neighbouring variables. Why is that slow?",
       "dapAn": [
-       "Locking",
-       "They share one CPU cache line and fight over it",
-       "The GC"
+       "The JVM locks both variables whenever one is written",
+       "The GC",
+       "They share one CPU cache line and fight over it"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Move them apart and it speeds up a lot."
      },
      {
       "hoi": "Is `Thread.sleep` a good way to order steps in a test?",
       "dapAn": [
-       "Yes",
+       "Only with long sleeps",
        "No, on a busy machine it turns flaky",
-       "Only with long sleeps"
+       "Yes"
       ],
       "dung": 1,
       "vi": "Use a latch and wait for the event itself."
@@ -12104,7 +12104,7 @@
      {
       "hoi": "Vì sao nên dùng JMH thay cho tự viết vòng lặp?",
       "dapAn": [
-       "Vì ngắn hơn",
+       "Vì tự viết vòng lặp thì JVM không cho phép đo thời gian",
        "Nó lo làm nóng, chống xoá mã và chạy JVM riêng",
        "Vì bắt buộc"
       ],
@@ -12124,9 +12124,9 @@
      {
       "hoi": "Trang gọi 100 dịch vụ, mỗi cái 1% bị chậm. Bao nhiêu trang bị chậm?",
       "dapAn": [
-       "1%",
+       "Không trang nào",
        "Hơn một nửa",
-       "Không trang nào"
+       "1%"
       ],
       "dung": 1,
       "vi": "Chỉ cần một cái chậm là cả trang chậm."
@@ -12292,7 +12292,7 @@
      {
       "hoi": "Why JMH and not your own loop?",
       "dapAn": [
-       "It is shorter",
+       "The JVM does not allow timing in ordinary loops",
        "It handles warm-up, dead code and separate JVMs",
        "It is required"
       ],
@@ -12312,9 +12312,9 @@
      {
       "hoi": "A page calls 100 services and each is slow 1% of the time. How many pages are slow?",
       "dapAn": [
-       "1%",
+       "None",
        "More than half",
-       "None"
+       "1%"
       ],
       "dung": 1,
       "vi": "One slow service is enough to slow the page."
@@ -12447,29 +12447,29 @@
      {
       "hoi": "Nâng từ 8 lên 21, làm gì trước?",
       "dapAn": [
-       "Đổi cú pháp mới",
-       "Nâng thư viện và công cụ build, rồi cho code cũ chạy trên JDK mới",
-       "Đổi cả hai cùng lúc"
+       "Đổi cả hai cùng lúc",
+       "Đổi mã nguồn sang cú pháp mới, rồi mới nâng JDK và thư viện sau cùng",
+       "Nâng thư viện và công cụ build, rồi cho code cũ chạy trên JDK mới"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Mỗi lần đổi một thứ thì hỏng còn biết vì sao."
      },
      {
       "hoi": "Gặp `InaccessibleObjectException` từ một thư viện cũ. Cách bền là gì?",
       "dapAn": [
-       "`--add-opens`",
        "Nâng thư viện đó",
+       "`--add-opens`",
        "Quay về Java 8"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Cờ chỉ để qua tạm."
      },
      {
       "hoi": "`finalize()` còn dùng để dọn tài nguyên được không?",
       "dapAn": [
-       "Được",
+       "Chỉ trên Linux",
        "Không nên, dùng try-with-resources",
-       "Chỉ trên Linux"
+       "Được, vì JVM bảo đảm nó luôn chạy"
       ],
       "dung": 1,
       "vi": "Trong bài, tắt nó đi là chẳng có gì được dọn."
@@ -12599,29 +12599,29 @@
      {
       "hoi": "Upgrading from 8 to 21, what comes first?",
       "dapAn": [
-       "Rewrite with new syntax",
-       "Upgrade libraries and build tools, then run the old code on the new JDK",
-       "Both together"
+       "Both together",
+       "Rewrite the source with the new syntax first, then upgrade the JDK and the libraries last",
+       "Upgrade libraries and build tools, then run the old code on the new JDK"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Change one thing at a time and you know what broke."
      },
      {
       "hoi": "An old library throws `InaccessibleObjectException`. What is the lasting fix?",
       "dapAn": [
-       "`--add-opens`",
        "Upgrade that library",
+       "`--add-opens`",
        "Go back to Java 8"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "The flag is only a bridge."
      },
      {
       "hoi": "Can `finalize()` still clean up resources?",
       "dapAn": [
-       "Yes",
+       "Only on Linux",
        "Better not, use try-with-resources",
-       "Only on Linux"
+       "Yes, the JVM promises to run it always"
       ],
       "dung": 1,
       "vi": "In the lesson, with it switched off nothing gets cleaned."
@@ -12743,31 +12743,31 @@
      {
       "hoi": "Muốn chờ khoá tối đa một giây rồi bỏ. Dùng gì?",
       "dapAn": [
-       "`synchronized`",
        "`tryLock`",
-       "`volatile`"
+       "`volatile`",
+       "`synchronized`"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Nó cũng là cách phá deadlock: không lấy được thì nhả cái đang giữ."
      },
      {
       "hoi": "Khi nào cứ dùng `synchronized`?",
       "dapAn": [
-       "Không bao giờ",
        "Khối ngắn, không cần hạn giờ hay huỷ chờ",
-       "Khi có nhiều luồng"
+       "Khi cần chờ khoá tối đa vài giây rồi thôi",
+       "Không bao giờ"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Nó tự nhả khoá, không quên được."
      },
      {
       "hoi": "Một `ReentrantLock` có thể có nhiều `Condition` để làm gì?",
       "dapAn": [
-       "Cho đẹp",
        "Để gọi đúng nhóm người cần dậy",
+       "Cho đẹp",
        "Để khoá nhiều lần"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Người giao và người nhận chờ ở hai hàng riêng."
      }
     ]
@@ -12884,31 +12884,31 @@
      {
       "hoi": "You want to wait at most a second for a lock. What do you use?",
       "dapAn": [
-       "`synchronized`",
        "`tryLock`",
-       "`volatile`"
+       "`volatile`",
+       "`synchronized`"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "It also breaks deadlocks: if you cannot get one, let go of the other."
      },
      {
       "hoi": "When is plain `synchronized` enough?",
       "dapAn": [
-       "Never",
        "A short block with no timeout or cancelling",
-       "With many threads"
+       "When you want to give up after a few seconds",
+       "Never"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "It always releases by itself."
      },
      {
       "hoi": "Why can one `ReentrantLock` have several `Condition` objects?",
       "dapAn": [
-       "For looks",
        "To wake exactly the right group",
+       "For looks",
        "To lock more times"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Producers and consumers wait in separate queues."
      }
     ]
@@ -13033,11 +13033,11 @@
      {
       "hoi": "`scheduleAtFixedRate` mỗi 100 ms, một lần chạy mất 260 ms. Sau đó?",
       "dapAn": [
+       "Dừng hẳn",
        "Bỏ các lần lỡ",
-       "Chạy bù liên tiếp cho kịp",
-       "Dừng hẳn"
+       "Chạy bù liên tiếp cho kịp"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Muốn luôn nghỉ giữa hai lần thì dùng `scheduleWithFixedDelay`."
      },
      {
@@ -13053,7 +13053,7 @@
      {
       "hoi": "Việc ngồi chờ mạng có hợp với ForkJoinPool không?",
       "dapAn": [
-       "Hợp",
+       "Hợp, vì bể có sẵn nhiều luồng rảnh",
        "Không, nó dành cho tính toán",
        "Tuỳ máy"
       ],
@@ -13179,11 +13179,11 @@
      {
       "hoi": "`scheduleAtFixedRate` every 100 ms, and one run takes 260 ms. Then what?",
       "dapAn": [
+       "It stops",
        "Missed runs are skipped",
-       "It runs back to back to catch up",
-       "It stops"
+       "It runs back to back to catch up"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "To always rest in between, use `scheduleWithFixedDelay`."
      },
      {
@@ -13199,7 +13199,7 @@
      {
       "hoi": "Does waiting on the network suit a ForkJoinPool?",
       "dapAn": [
-       "Yes",
+       "Yes, the pool always has spare threads",
        "No, it is made for calculation",
        "It depends"
       ],
@@ -13331,30 +13331,30 @@
       "hoi": "Constructor có bảy tham số, bốn cái cùng kiểu String. Nên dùng gì?",
       "dapAn": [
        "Singleton",
-       "Builder",
-       "Prototype"
+       "Prototype",
+       "Builder"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Mỗi giá trị có tên, và kiểm hết ở `build()`."
      },
      {
       "hoi": "Trong Spring có cần tự viết singleton không?",
       "dapAn": [
-       "Cần",
        "Không, container lo, và test dễ thay hơn",
-       "Chỉ cho cơ sở dữ liệu"
+       "Chỉ cho cơ sở dữ liệu",
+       "Cần, vì mỗi lần tiêm thì Spring lại tạo mới"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Bean mặc định đã là một đối tượng duy nhất."
      },
      {
       "hoi": "Vì sao `Integer.valueOf` thay cho `new Integer`?",
       "dapAn": [
        "Ngắn hơn",
-       "Số nhỏ được dùng lại, không tạo mới",
-       "Chạy đa luồng"
+       "Chạy đa luồng",
+       "Số nhỏ được dùng lại, không tạo mới"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Đó là mẫu Flyweight."
      }
     ]
@@ -13479,30 +13479,30 @@
       "hoi": "A constructor with seven parameters, four of them Strings. What helps?",
       "dapAn": [
        "Singleton",
-       "Builder",
-       "Prototype"
+       "Prototype",
+       "Builder"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Each value gets a name, and `build()` checks them all."
      },
      {
       "hoi": "Do you write singletons yourself in Spring?",
       "dapAn": [
-       "Yes",
        "No, the container does it and tests can swap it",
-       "Only for the database"
+       "Only for the database",
+       "Yes, Spring creates a new one for every injection"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "A bean is a single object by default."
      },
      {
       "hoi": "Why `Integer.valueOf` and not `new Integer`?",
       "dapAn": [
        "It is shorter",
-       "Small numbers are reused, not created",
-       "For threading"
+       "For threading",
+       "Small numbers are reused, not created"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "That is the Flyweight pattern."
      }
     ]
@@ -13612,21 +13612,21 @@
      {
       "hoi": "Decorator và Proxy khác nhau ở đâu?",
       "dapAn": [
-       "Không khác",
-       "Decorator thêm việc, Proxy kiểm soát ai được gọi",
-       "Proxy chạy nhanh hơn"
+       "Proxy chạy nhanh hơn",
+       "Decorator dùng kế thừa, còn Proxy dùng reflection",
+       "Decorator thêm việc, Proxy kiểm soát ai được gọi"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Hình dạng giống nhau, mục đích khác nhau."
      },
      {
       "hoi": "Năm nhánh `if` chọn cách tính phí ship. Mẫu nào gọn hơn?",
       "dapAn": [
-       "Strategy",
        "Singleton",
+       "Strategy",
        "Iterator"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Trong Java, mỗi cách chỉ là một lambda."
      },
      {
@@ -13743,21 +13743,21 @@
      {
       "hoi": "How do Decorator and Proxy differ?",
       "dapAn": [
-       "They do not",
-       "A decorator adds behaviour, a proxy controls access",
-       "A proxy is faster"
+       "A proxy is faster",
+       "A decorator uses inheritance, a proxy uses reflection",
+       "A decorator adds behaviour, a proxy controls access"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Same shape, different purpose."
      },
      {
       "hoi": "Five `if` branches choose how to price shipping. Which pattern is cleaner?",
       "dapAn": [
-       "Strategy",
        "Singleton",
+       "Strategy",
        "Iterator"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "In Java each one can be a lambda."
      },
      {

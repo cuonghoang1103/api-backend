@@ -208,8 +208,8 @@
      {
       "hoi": "Ghi nhầm một bút toán. Sửa thế nào cho đúng kiểu sổ cái?",
       "dapAn": [
-       "UPDATE dòng sai",
        "DELETE dòng sai",
+       "UPDATE dòng sai",
        "Ghi thêm một bút toán đảo"
       ],
       "dung": 2,
@@ -218,11 +218,11 @@
      {
       "hoi": "Vì sao không lưu tiền bằng số thập phân kiểu float?",
       "dapAn": [
-       "Tốn chỗ",
        "0.1 + 0.2 không ra đúng 0.3, cộng dồn thì lệch tiền",
-       "Chạy chậm"
+       "Chạy chậm",
+       "Vì cơ sở dữ liệu không có kiểu số nào lưu được phần thập phân"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Dùng số nguyên của đơn vị nhỏ nhất."
      }
     ]
@@ -432,8 +432,8 @@
      {
       "hoi": "You recorded a wrong entry. How do you fix it the ledger way?",
       "dapAn": [
-       "UPDATE the wrong row",
        "DELETE the wrong row",
+       "UPDATE the wrong row",
        "Add a reversing entry"
       ],
       "dung": 2,
@@ -442,11 +442,11 @@
      {
       "hoi": "Why not store money as a float?",
       "dapAn": [
-       "It takes up space",
        "0.1 + 0.2 is not exactly 0.3, and the error adds up to real money",
-       "It is slow"
+       "It is slow",
+       "Because databases have no numeric type that can hold decimals exactly"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Use an integer in the smallest unit."
      }
     ],

@@ -349,7 +349,7 @@
      {
       "hoi": "Vì sao byte đầu tiên của yêu cầu phải chờ trọn một vòng khứ hồi?",
       "dapAn": [
-       "Vì máy chủ xử lý chậm",
+       "Vì máy chủ cần thêm một vòng để tra tên miền của khách hàng",
        "Vì dữ liệu chỉ được chảy sau gói thứ ba của cú bắt tay",
        "Vì DNS chậm"
       ],
@@ -360,8 +360,8 @@
       "hoi": "Trong tcpdump, `[R.]` trả lời một SYN nghĩa là gì?",
       "dapAn": [
        "Cổng không ai nghe hoặc bị từ chối",
-       "Kết nối đã mở",
-       "Máy chủ đang bận"
+       "Máy chủ đang bận",
+       "Kết nối đã mở và sẵn sàng nhận dữ liệu"
       ],
       "dung": 0,
       "vi": "RST là lời \"không\" rõ ràng, tức thì. Không cú bắt tay nào hoàn tất."
@@ -369,7 +369,7 @@
      {
       "hoi": "SYN gửi đi, không có gì quay về, nhân gửi lại nhiều lần. Đoán gì?",
       "dapAn": [
-       "Cổng đóng",
+       "Máy kia vẫn đang chạy, nhưng ở cổng đó không có ai nghe cả",
        "Gói bị vứt âm thầm trên đường, hoặc máy kia đã biến mất",
        "Sai mật khẩu"
       ],
@@ -724,7 +724,7 @@
      {
       "hoi": "Why must the first byte of a request wait a full round trip?",
       "dapAn": [
-       "Because the server is slow",
+       "Because the server spends one round trip looking up the client's name",
        "Because data can only flow after the handshake's third packet",
        "Because DNS is slow"
       ],
@@ -735,8 +735,8 @@
       "hoi": "In tcpdump, what does `[R.]` in reply to a SYN mean?",
       "dapAn": [
        "Nobody listens on that port, or the connection was refused",
-       "The connection is open",
-       "The server is busy"
+       "The server is busy",
+       "The connection is open and now ready to receive your data"
       ],
       "dung": 0,
       "vi": "RST is a clear, immediate \"no\". No handshake ever completes."
@@ -744,7 +744,7 @@
      {
       "hoi": "A SYN goes out, nothing comes back, and the kernel keeps resending it. What do you suspect?",
       "dapAn": [
-       "The port is closed",
+       "The other machine is up, but nobody is listening on that port over there",
        "Packets are silently dropped on the way, or the other machine is gone",
        "A wrong password"
       ],
@@ -950,19 +950,19 @@
      {
       "hoi": "Trang trả 502 đều đặn. Kiểm gì trước?",
       "dapAn": [
+       "DNS",
        "Cấu hình nginx",
-       "Backend có thật sự đang chạy và nghe không",
-       "DNS"
+       "Backend có thật sự đang chạy và nghe không"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "502 nghĩa là proxy ổn nhưng backend hành xử sai. Gọi thẳng backend bằng `curl`."
      },
      {
       "hoi": "504 khác 502 ở chỗ nào?",
       "dapAn": [
        "504 là backend đang chạy nhưng quá chậm",
-       "504 là do trình duyệt",
-       "504 là app ném lỗi"
+       "504 là ứng dụng ném lỗi ở giữa chừng ra",
+       "504 là do trình duyệt"
       ],
       "dung": 0,
       "vi": "504: vượt timeout đọc. Tăng tốc backend, hoặc đưa việc dài ra khỏi yêu cầu."
@@ -971,10 +971,10 @@
       "hoi": "Mã nào là lỗi do chính mã của bạn ném ra?",
       "dapAn": [
        "502",
-       "500",
-       "503"
+       "503",
+       "500"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "500 là app hỏng. 502 là proxy nói backend hỏng."
      }
     ]
@@ -1173,19 +1173,19 @@
      {
       "hoi": "A page keeps returning 502. What do you check first?",
       "dapAn": [
+       "DNS",
        "The nginx config",
-       "Whether the backend is really running and listening",
-       "DNS"
+       "Whether the backend is really running and listening"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "502 means the proxy is fine and the backend is misbehaving. Call the backend directly with `curl`."
      },
      {
       "hoi": "How does 504 differ from 502?",
       "dapAn": [
        "504 means the backend is up but too slow",
-       "504 is caused by the browser",
-       "504 means the app threw an error"
+       "504 means the app threw an error in the middle",
+       "504 is caused by the browser"
       ],
       "dung": 0,
       "vi": "504 is a read timeout. Speed up the backend, or move the long work out of the request."
@@ -1194,10 +1194,10 @@
       "hoi": "Which code means your own code threw the error?",
       "dapAn": [
        "502",
-       "500",
-       "503"
+       "503",
+       "500"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "500 means the app broke. 502 is the proxy saying the backend broke."
      }
     ]

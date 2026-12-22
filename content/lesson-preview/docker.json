@@ -203,19 +203,19 @@
      {
       "hoi": "`dangling=true` có nghĩa là xoá được không?",
       "dapAn": [
-       "Có, không ai dùng nữa",
-       "Không, chỉ là hiện không gắn với container nào",
-       "Có, nếu quá 7 ngày"
+       "Có, nếu quá 7 ngày",
+       "Có, vì container cuối cùng dùng nó đã bị xoá rồi",
+       "Không, chỉ là hiện không gắn với container nào"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Container đã xoá mà bạn sắp dựng lại vẫn để volume có tên ở trạng thái đó, và nó đang ôm cơ sở dữ liệu của bạn."
      },
      {
       "hoi": "Trên Mac, `Mountpoint` trỏ tới một đường dẫn không tồn tại. Vì sao?",
       "dapAn": [
-       "Volume hỏng",
+       "Thiếu quyền sudo",
        "Nó nằm trong máy ảo Linux của Docker Desktop",
-       "Thiếu quyền sudo"
+       "Volume hỏng"
       ],
       "dung": 1,
       "vi": "Đi tới dữ liệu qua một container, không qua Finder."
@@ -223,11 +223,11 @@
      {
       "hoi": "Ai thuộc nhóm `docker` thì đọc được gì trên máy Linux?",
       "dapAn": [
-       "Chỉ volume của mình",
        "Mọi thứ root đọc được, qua một container",
+       "Chỉ volume và image do chính mình tạo ra",
        "Không gì cả nếu thiếu sudo"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Đó là ý nghĩa của việc thuộc nhóm `docker`, không phải lỗi của volume."
      }
     ]
@@ -432,19 +432,19 @@
      {
       "hoi": "Does `dangling=true` mean you can delete it?",
       "dapAn": [
-       "Yes, nobody uses it any more",
-       "No, it only means no container is attached right now",
-       "Yes, if it is older than 7 days"
+       "Yes, if it is older than 7 days",
+       "Yes, the last container that used it has been removed",
+       "No, it only means no container is attached right now"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Remove a container you are about to rebuild and its named volume ends up in that state, while still holding your database."
      },
      {
       "hoi": "On a Mac, `Mountpoint` points to a path that does not exist. Why?",
       "dapAn": [
-       "The volume is broken",
+       "You need sudo",
        "It is inside Docker Desktop's Linux virtual machine",
-       "You need sudo"
+       "The volume is broken"
       ],
       "dung": 1,
       "vi": "Reach the data through a container, not through Finder."
@@ -452,11 +452,11 @@
      {
       "hoi": "On a Linux machine, what can a member of the `docker` group read?",
       "dapAn": [
-       "Only their own volumes",
        "Everything root can read, through a container",
+       "Only the volumes and images they created themselves",
        "Nothing without sudo"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "That is what being in the `docker` group means. It is not a flaw in volumes."
      }
     ]

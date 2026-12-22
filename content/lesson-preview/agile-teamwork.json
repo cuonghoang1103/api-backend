@@ -97,19 +97,19 @@
      {
       "hoi": "\"Agile là không cần tài liệu.\" Sai ở đâu?",
       "dapAn": [
-       "Sai: tuyên ngôn nói vế phải vẫn có giá trị, chỉ là vế trái hơn",
+       "Sai: Agile bắt buộc phải viết xong tài liệu SRS trước khi bắt đầu",
        "Đúng rồi",
-       "Sai: Agile bắt buộc viết SRS trước"
+       "Sai: tuyên ngôn nói vế phải vẫn có giá trị, chỉ là vế trái hơn"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Một nhóm không viết tài liệu gì không phải là Agile; chỉ là thiếu tài liệu."
      },
      {
       "hoi": "Vì sao người nấu mang từng món lên cho nếm lại tốt hơn?",
       "dapAn": [
-       "Nấu nhanh hơn",
+       "Tốn ít nguyên liệu hơn",
        "Biết sớm hơn món nào cần sửa",
-       "Tốn ít nguyên liệu hơn"
+       "Nấu nhanh hơn vì được nghỉ giữa các món"
       ],
       "dung": 1,
       "vi": "Cùng người nấu, cùng công thức. Khác nhau ở chỗ biết sớm hơn."
@@ -210,19 +210,19 @@
      {
       "hoi": "\"Agile means no documentation.\" What is wrong with that?",
       "dapAn": [
-       "The manifesto says the right side still has value, only less than the left",
+       "Agile requires you to finish the whole SRS document before you start any work",
        "Nothing, it is correct",
-       "Agile requires you to write the SRS first"
+       "The manifesto says the right side still has value, only less than the left"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "A team that writes nothing down is not Agile. It just lacks documentation."
      },
      {
       "hoi": "Why is it better to bring out each dish for tasting?",
       "dapAn": [
-       "You cook faster",
+       "You use fewer ingredients",
        "You find out sooner which dish needs fixing",
-       "You use fewer ingredients"
+       "You cook faster because you rest between dishes"
       ],
       "dung": 1,
       "vi": "Same cook, same recipe. The only difference is finding out sooner."

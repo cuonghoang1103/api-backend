@@ -288,29 +288,29 @@
      {
       "hoi": "Explain báo trả về 23 mà đã xét một triệu tài liệu. Kết luận?",
       "dapAn": [
+       "Máy chủ hết RAM",
        "Truy vấn sai cú pháp",
-       "Thiếu index cho trường đang lọc",
-       "Máy chủ hết RAM"
+       "Thiếu index cho trường đang lọc"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "COLLSCAN: máy chủ phải nhìn từng đơn một."
      },
      {
       "hoi": "Dữ liệu tăng mười lần. Truy vấn COLLSCAN đổi thế nào?",
       "dapAn": [
        "Không đổi",
-       "Chậm chừng mười lần",
-       "Nhanh hơn nhờ cache"
+       "Nhanh hơn nhờ cache",
+       "Chậm chừng mười lần"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Cái giá tăng theo cỡ collection."
      },
      {
       "hoi": "Collection mới tạo đã có sẵn index nào?",
       "dapAn": [
-       "Không có",
+       "Mọi trường",
        "`_id_`",
-       "Mọi trường"
+       "Không có"
       ],
       "dung": 1,
       "vi": "MongoDB luôn tự tạo index cho `_id`."
@@ -603,29 +603,29 @@
      {
       "hoi": "Explain says 23 returned and a million documents examined. What do you conclude?",
       "dapAn": [
+       "The server is out of RAM",
        "The query has a syntax error",
-       "The field you filter on has no index",
-       "The server is out of RAM"
+       "The field you filter on has no index"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "COLLSCAN: the server has to look at every order, one by one."
      },
      {
       "hoi": "The data grows tenfold. What happens to a COLLSCAN query?",
       "dapAn": [
        "Nothing changes",
-       "It gets about ten times slower",
-       "It gets faster thanks to the cache"
+       "It gets faster thanks to the cache",
+       "It gets about ten times slower"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "The cost grows with the size of the collection."
      },
      {
       "hoi": "Which index does a brand-new collection already have?",
       "dapAn": [
-       "None",
+       "One on every field",
        "`_id_`",
-       "One on every field"
+       "None"
       ],
       "dung": 1,
       "vi": "MongoDB always creates an index on `_id` by itself."
@@ -806,7 +806,7 @@
      {
       "hoi": "Validator `$jsonSchema` có chặn được đơn của khách không tồn tại không?",
       "dapAn": [
-       "Có",
+       "Có, vì nó tra `customerId` trong collection khách",
        "Không, nó chỉ kiểm hình dạng của một tài liệu",
        "Có, nếu bật strict"
       ],
@@ -816,21 +816,21 @@
      {
       "hoi": "Dự án nào hợp với MongoDB hơn?",
       "dapAn": [
-       "Sổ cái tiền phải khớp từng đồng",
        "Danh mục sản phẩm mỗi loại một bộ thuộc tính",
-       "Lịch học nối sinh viên, lớp, phòng, giảng viên"
+       "Sổ cái ngân hàng, nơi mọi dòng phải khớp nhau từng đồng",
+       "Sổ cái tiền phải khớp từng đồng"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Mỗi sản phẩm được đọc trọn một khối, và hình dạng khác nhau là chuyện thường."
      },
      {
       "hoi": "\"Chọn MongoDB để khỏi thiết kế database\" sai ở đâu?",
       "dapAn": [
-       "MongoDB tốn tiền",
-       "Nó cần thiết kế nhiều hơn từ đầu, vì schema đi theo truy vấn",
-       "Không sai"
+       "Không sai",
+       "MongoDB vẫn bắt khai báo đủ mọi trường trước khi chèn dữ liệu",
+       "Nó cần thiết kế nhiều hơn từ đầu, vì schema đi theo truy vấn"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Bỏ qua thiết kế thì lỗi `stauts` sẽ lặp lại ở quy mô lớn."
      }
     ]
@@ -1003,7 +1003,7 @@
      {
       "hoi": "Can a `$jsonSchema` validator stop an order from a customer who does not exist?",
       "dapAn": [
-       "Yes",
+       "Yes, it looks up `customerId` in the customers collection",
        "No, it only checks the shape of one document",
        "Yes, with strict turned on"
       ],
@@ -1013,21 +1013,21 @@
      {
       "hoi": "Which project suits MongoDB better?",
       "dapAn": [
-       "A money ledger that must balance to the last coin",
        "A product catalogue where every category has its own attributes",
-       "A timetable linking students, classes, rooms and lecturers"
+       "A bank ledger where every row must balance to the last coin of all",
+       "A money ledger that must balance to the last coin"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Each product is read as one block, and different shapes are normal."
      },
      {
       "hoi": "What is wrong with \"pick MongoDB to skip database design\"?",
       "dapAn": [
-       "MongoDB costs money",
-       "It needs more design up front, because the schema follows your queries",
-       "Nothing"
+       "Nothing",
+       "MongoDB still makes you declare every field before you can insert any data",
+       "It needs more design up front, because the schema follows your queries"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Skip the design and the `stauts` mistake comes back at scale."
      }
     ]
@@ -1244,31 +1244,31 @@
      {
       "hoi": "Bỏ `127.0.0.1:` khỏi dòng `ports` thì sao?",
       "dapAn": [
-       "Chạy nhanh hơn",
        "Cơ sở dữ liệu không mật khẩu mở ra cả mạng",
-       "Container không lên"
+       "Container không lên",
+       "Container chỉ nhận kết nối từ các container khác"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Mặc định Docker mở trên mọi giao diện. Đó là cách nhiều cơ sở dữ liệu bị xoá sạch."
      },
      {
       "hoi": "`docker compose -p mgo down` xong `up -d` lại. Dữ liệu còn không?",
       "dapAn": [
-       "Mất",
-       "Còn, vì nằm trong volume có tên",
-       "Còn một nửa"
+       "Còn một nửa",
+       "Mất, vì `down` xoá luôn cả volume",
+       "Còn, vì nằm trong volume có tên"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Chỉ `down -v` mới xoá volume."
      },
      {
       "hoi": "Một máy thôi, sao vẫn chạy replica set?",
       "dapAn": [
        "Cho nhanh",
-       "Vì transaction và change stream cần nó",
-       "Vì Docker bắt buộc"
+       "Vì Docker bắt buộc",
+       "Vì transaction và change stream cần nó"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Bật từ đầu thì lab không phải dựng lại khi tới các chương đó."
      }
     ]
@@ -1482,31 +1482,31 @@
      {
       "hoi": "What if you drop `127.0.0.1:` from the `ports` line?",
       "dapAn": [
-       "It runs faster",
        "A database with no password is open to the whole network",
-       "The container will not start"
+       "The container will not start",
+       "Only the other containers can still connect to the database"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "By default Docker publishes on every interface. That is how many databases got wiped."
      },
      {
       "hoi": "You run `docker compose -p mgo down`, then `up -d` again. Is the data still there?",
       "dapAn": [
-       "Gone",
-       "Yes, it lives in a named volume",
-       "Half of it"
+       "Half of it",
+       "No, `down` removes the volume as well",
+       "Yes, it lives in a named volume"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Only `down -v` removes the volume."
      },
      {
       "hoi": "Why run a replica set with a single machine?",
       "dapAn": [
        "For speed",
-       "Transactions and change streams need it",
-       "Docker requires it"
+       "Docker requires it",
+       "Transactions and change streams need it"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Turn it on now and you never rebuild the lab for those chapters."
      }
     ]
@@ -1689,31 +1689,31 @@
      {
       "hoi": "Gõ nhầm `db.oders.insertOne(…)`. Chuyện gì xảy ra?",
       "dapAn": [
-       "Báo lỗi không có collection",
        "Lặng lẽ tạo collection thứ hai tên oders",
+       "Báo lỗi không có collection",
        "Tự sửa thành orders"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Lần ghi đầu tiên tạo ra collection. Tiện, và cũng nguy hiểm."
      },
      {
       "hoi": "Lấy số điện thoại làm `_id` có nên không?",
       "dapAn": [
-       "Nên, vì không trùng",
-       "Không, `_id` không sửa được mà người ta đổi số",
-       "Nên, vì ngắn"
+       "Nên, vì số điện thoại của mỗi người là duy nhất",
+       "Nên, vì ngắn",
+       "Không, `_id` không sửa được mà người ta đổi số"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Muốn \"đổi\" thì phải chèn bản sao với id mới rồi xoá bản cũ."
      },
      {
       "hoi": "Đường link hoá đơn chứa ObjectId. Có coi đó là bí mật được không?",
       "dapAn": [
-       "Được, nó dài 12 byte",
        "Không, nó lộ thời điểm tạo và các id gần nhau rất giống nhau",
-       "Được nếu dùng HTTPS"
+       "Được nếu dùng HTTPS",
+       "Được, vì 12 byte ngẫu nhiên thì không ai đoán ra nổi trong đời"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Vẫn phải kiểm người xem có quyền hay không."
      }
     ]
@@ -1893,31 +1893,31 @@
      {
       "hoi": "You mistype `db.oders.insertOne(…)`. What happens?",
       "dapAn": [
-       "An error: no such collection",
        "A second collection called oders quietly appears",
+       "An error: no such collection",
        "It is corrected to orders"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "The first write creates a collection. Handy, and risky."
      },
      {
       "hoi": "Is a phone number a good `_id`?",
       "dapAn": [
-       "Yes, it is unique",
-       "No, `_id` cannot be changed and people change numbers",
-       "Yes, it is short"
+       "Yes, since a phone number is always unique to one person",
+       "Yes, it is short",
+       "No, `_id` cannot be changed and people change numbers"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "To \"change\" it you insert a copy with a new id and delete the old one."
      },
      {
       "hoi": "An invoice link contains an ObjectId. Can you treat it as a secret?",
       "dapAn": [
-       "Yes, it is 12 bytes long",
        "No, it reveals its creation time and nearby ids look alike",
-       "Yes, over HTTPS"
+       "Yes, over HTTPS",
+       "Yes, nobody could ever guess 12 fully random bytes"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "You still have to check that the viewer has permission."
      }
     ]
@@ -2060,31 +2060,31 @@
      {
       "hoi": "Giá sản phẩm nên lưu kiểu gì?",
       "dapAn": [
-       "double",
        "Decimal128",
-       "chuỗi"
+       "chuỗi",
+       "double"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Double lệch khi cộng dồn, còn chuỗi thì không so lớn bé được."
      },
      {
       "hoi": "`{ s: { $gt: 3 } }` trên trường chứa '5' trả về gì?",
       "dapAn": [
+       "Báo lỗi kiểu",
        "Tài liệu đó",
-       "Rỗng, không báo lỗi",
-       "Báo lỗi kiểu"
+       "Rỗng, không báo lỗi"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "So bằng số thì chỉ nhìn các giá trị số."
      },
      {
       "hoi": "8 giờ sáng ở Hà Nội được lưu thành mấy giờ?",
       "dapAn": [
-       "08:00 kèm múi giờ",
        "01:00 UTC, không kèm múi giờ",
+       "08:00 kèm múi giờ",
        "Tuỳ máy chủ"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Date chỉ là một thời điểm. Đổi múi giờ là việc của lúc hiển thị và lúc lọc."
      }
     ]
@@ -2224,31 +2224,31 @@
      {
       "hoi": "Which type should a price use?",
       "dapAn": [
-       "double",
        "Decimal128",
-       "string"
+       "string",
+       "double"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Doubles drift as you add, and strings cannot be compared by size."
      },
      {
       "hoi": "What does `{ s: { $gt: 3 } }` return on a field that holds '5'?",
       "dapAn": [
+       "A type error",
        "That document",
-       "Nothing, and no error",
-       "A type error"
+       "Nothing, and no error"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "A numeric comparison only looks at numeric values."
      },
      {
       "hoi": "What is stored for 8 a.m. in Hanoi?",
       "dapAn": [
-       "08:00 with a timezone",
        "01:00 UTC, with no timezone",
+       "08:00 with a timezone",
        "It depends on the server"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "A Date is only an instant. Timezones matter when you display or filter."
      }
     ]
@@ -2457,7 +2457,7 @@
      {
       "hoi": "Đơn có `customerId: 'KH9999'` mà khách đó không tồn tại. Validator nói gì?",
       "dapAn": [
-       "Từ chối",
+       "Từ chối, vì khách không tồn tại",
        "Cho qua, vì nó khớp mẫu",
        "Cảnh báo"
       ],
@@ -2468,7 +2468,7 @@
       "hoi": "Khác nhau giữa `warn` và `error`?",
       "dapAn": [
        "`warn` vẫn nhận và ghi log, `error` thì từ chối",
-       "Không khác",
+       "`warn` từ chối rồi gửi email, `error` thì chỉ từ chối",
        "`error` chậm hơn"
       ],
       "dung": 0,
@@ -2477,11 +2477,11 @@
      {
       "hoi": "`moderate` để yên loại tài liệu nào?",
       "dapAn": [
-       "Tài liệu mới chèn",
-       "Tài liệu cũ vốn đã sai luật",
-       "Mọi tài liệu"
+       "Tài liệu mới chèn mà thiếu trường",
+       "Mọi tài liệu",
+       "Tài liệu cũ vốn đã sai luật"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Nhờ vậy dữ liệu cũ vẫn sửa được trong lúc bạn dọn dần."
      }
     ]
@@ -2687,7 +2687,7 @@
      {
       "hoi": "An order has `customerId: 'KH9999'` but no such customer exists. What does the validator say?",
       "dapAn": [
-       "Rejected",
+       "Rejected, there is no such customer",
        "Accepted, it matches the pattern",
        "A warning"
       ],
@@ -2698,7 +2698,7 @@
       "hoi": "What is the difference between `warn` and `error`?",
       "dapAn": [
        "`warn` accepts and logs, `error` rejects",
-       "None",
+       "`warn` rejects and sends mail, `error` only rejects",
        "`error` is slower"
       ],
       "dung": 0,
@@ -2707,11 +2707,11 @@
      {
       "hoi": "Which documents does `moderate` leave alone?",
       "dapAn": [
-       "Newly inserted ones",
-       "Old ones that already break the rules",
-       "All of them"
+       "New documents with a missing field",
+       "All of them",
+       "Old ones that already break the rules"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "So old data can still be edited while you clean it up."
      }
     ]
@@ -2957,31 +2957,31 @@
      {
       "hoi": "Container mongo ăn hết RAM máy ảo. Kiểm gì trước?",
       "dapAn": [
-       "Có bị rò rỉ bộ nhớ không",
        "Kích thước bộ đệm được phép và giới hạn của container",
+       "Có truy vấn nào bị rò rỉ bộ nhớ và chưa đóng con trỏ không",
        "Phiên bản Docker"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Không đặt giới hạn thì nó tính theo RAM của cả máy."
      },
      {
       "hoi": "Ghi với `j: false` rồi mất điện ngay. Có thể mất gì?",
       "dapAn": [
        "Không mất gì",
-       "Lệnh ghi trong khoảng tới 100 ms cuối",
-       "Cả cơ sở dữ liệu"
+       "Cả cơ sở dữ liệu",
+       "Lệnh ghi trong khoảng tới 100 ms cuối"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Journal được đẩy xuống đĩa theo chu kỳ đó."
      },
      {
       "hoi": "Vì sao `cp -r /data/db` lúc máy chủ đang chạy không phải bản sao lưu?",
       "dapAn": [
-       "Vì thiếu quyền",
        "Vì các tệp được chép ở những thời điểm khác nhau",
+       "Vì lệnh `cp` không đọc được tệp đang có tiến trình mở",
        "Vì tệp bị nén"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Dữ liệu, index và journal không khớp nhau thì không mở lại được."
      }
     ]
@@ -3224,31 +3224,31 @@
      {
       "hoi": "A mongo container eats all the RAM of a VM. What do you check first?",
       "dapAn": [
-       "Whether it leaks memory",
        "The allowed cache size and the container limit",
+       "Whether some query leaks memory or left a cursor open",
        "The Docker version"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Without a limit it calculates from the RAM of the whole machine."
      },
      {
       "hoi": "You write with `j: false` and the power goes. What can you lose?",
       "dapAn": [
        "Nothing",
-       "Writes from up to the last 100 ms",
-       "The whole database"
+       "The whole database",
+       "Writes from up to the last 100 ms"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "That is how often the journal goes to disk."
      },
      {
       "hoi": "Why is `cp -r /data/db` on a running server not a backup?",
       "dapAn": [
-       "Missing permissions",
        "The files are copied at different moments",
+       "`cp` cannot read a file that another process holds open",
        "The files are compressed"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Data, indexes and journal that do not match cannot be opened again."
      }
     ]
@@ -3450,31 +3450,31 @@
      {
       "hoi": "Job nhập dữ liệu có thể chạy lại nhiều lần. Chọn cách nào?",
       "dapAn": [
-       "Mỗi dòng một `_id` tất định, `ordered: false`, coi E11000 là \"đã có\"",
-       "Xoá hết rồi nhập lại",
-       "Để MongoDB tự sinh id"
+       "Xoá sạch collection rồi nhập lại từ đầu mỗi lần chạy, cho chắc chắn",
+       "Để MongoDB tự sinh id",
+       "Mỗi dòng một `_id` tất định, `ordered: false`, coi E11000 là \"đã có\""
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Chạy lại bao nhiêu lần cũng ra cùng một kết quả."
      },
      {
       "hoi": "Index unique trên email có chặn `An@Example.com` khi đã có `an@example.com` không?",
       "dapAn": [
-       "Có",
        "Không, nó so từng byte nên khác hoa thường là khác",
+       "Có, vì email theo chuẩn thì không phân biệt hoa thường",
        "Tuỳ phiên bản"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Chuẩn hoá email về chữ thường trước khi ghi."
      },
      {
       "hoi": "Trong Node.js, vòng lặp chèn cùng một object ba lần. Lần hai ra sao?",
       "dapAn": [
-       "Chèn bình thường",
-       "E11000, vì driver đã ghi `_id` vào chính object đó",
-       "Bị bỏ qua"
+       "Bị bỏ qua",
+       "Chèn bình thường, vì mỗi lần chèn đều có một `_id` mới",
+       "E11000, vì driver đã ghi `_id` vào chính object đó"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Mỗi lần chèn hãy dùng một object mới."
      }
     ]
@@ -3673,31 +3673,31 @@
      {
       "hoi": "An import job may run more than once. What do you choose?",
       "dapAn": [
-       "A deterministic `_id` per row, `ordered: false`, and treat E11000 as \"already there\"",
-       "Delete everything and import again",
-       "Let MongoDB generate the ids"
+       "Drop the whole collection and import everything again on every run, just to be safe",
+       "Let MongoDB generate the ids",
+       "A deterministic `_id` per row, `ordered: false`, and treat E11000 as \"already there\""
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "However often it runs, the result is the same."
      },
      {
       "hoi": "Does a unique index stop `An@Example.com` when `an@example.com` exists?",
       "dapAn": [
-       "Yes",
        "No, it compares byte by byte, so case matters",
+       "Yes, since e-mail addresses ignore letter case",
        "It depends on the version"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Lower-case the email before you write it."
      },
      {
       "hoi": "In Node.js a loop inserts the same object three times. What happens the second time?",
       "dapAn": [
-       "It inserts normally",
-       "E11000, because the driver put an `_id` on that very object",
-       "It is skipped"
+       "It is skipped",
+       "It inserts normally, since each insert gets a brand new `_id`",
+       "E11000, because the driver put an `_id` on that very object"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Use a new object for every insert."
      }
     ]
@@ -3898,19 +3898,19 @@
      {
       "hoi": "`{ status: { $ne: 'PAID' } }` có lấy cả đơn không có trường status không?",
       "dapAn": [
-       "Có",
        "Không",
+       "Có",
        "Báo lỗi"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Thiếu trường thì cũng \"không phải PAID\". Job hoàn tiền chạy theo điều kiện này là nguy hiểm."
      },
      {
       "hoi": "`{ phone: null }` khớp những khách nào?",
       "dapAn": [
-       "Chỉ người có phone bằng null",
+       "Không ai",
        "Cả người có null lẫn người không có trường phone",
-       "Không ai"
+       "Chỉ người có trường phone và giá trị bằng null"
       ],
       "dung": 1,
       "vi": "Muốn chỉ lấy null tường minh thì dùng `{ $type: 'null' }`."
@@ -4120,19 +4120,19 @@
      {
       "hoi": "Does `{ status: { $ne: 'PAID' } }` include orders with no status field?",
       "dapAn": [
-       "Yes",
        "No",
+       "Yes",
        "It fails"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "A missing field is also \"not PAID\". A refund job built on this is dangerous."
      },
      {
       "hoi": "Which customers does `{ phone: null }` match?",
       "dapAn": [
-       "Only those whose phone is null",
+       "Nobody",
        "Those with null and those with no phone field",
-       "Nobody"
+       "Only those whose phone field exists and is null"
       ],
       "dung": 1,
       "vi": "For an explicit null only, use `{ $type: 'null' }`."
@@ -4283,31 +4283,31 @@
      {
       "hoi": "Khi nào cần `$elemMatch`?",
       "dapAn": [
-       "Khi có từ hai điều kiện trên cùng một phần tử mảng",
-       "Mỗi khi truy vấn mảng",
-       "Khi mảng rỗng"
+       "Khi mảng rỗng",
+       "Mỗi khi truy vấn một trường nằm trong mảng tài liệu con",
+       "Khi có từ hai điều kiện trên cùng một phần tử mảng"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Một điều kiện thì dấu chấm là đủ."
      },
      {
       "hoi": "Tìm đơn có ít nhất 4 món. Viết thế nào?",
       "dapAn": [
-       "`{ items: { $size: { $gte: 4 } } }`",
        "`{ 'items.3': { $exists: true } }`",
+       "`{ items: { $size: { $gte: 4 } } }`",
        "`{ items: 4 }`"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "`$size` chỉ nhận một con số. Phần tử ở chỉ số 3 có tồn tại nghĩa là có ít nhất 4."
      },
      {
       "hoi": "`{ 'variants.size': 'M', 'variants.stock': { $lt: 10 } }` có đúng là áo cỡ M sắp hết không?",
       "dapAn": [
-       "Đúng",
        "Không, có thể cỡ khác mới là cỡ sắp hết",
-       "Chỉ đúng khi có index"
+       "Chỉ đúng khi có index",
+       "Đúng, hai điều kiện luôn xét trên cùng một phần tử"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Truy vấn này trả ba áo, trong khi chỉ một áo thật sự sắp hết cỡ M."
      }
     ]
@@ -4443,31 +4443,31 @@
      {
       "hoi": "When do you need `$elemMatch`?",
       "dapAn": [
-       "When two or more conditions apply to the same array element",
-       "For every query on an array",
-       "When the array is empty"
+       "When the array is empty",
+       "Every time you query a field inside an array of documents",
+       "When two or more conditions apply to the same array element"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "With a single condition, dot notation is enough."
      },
      {
       "hoi": "Find orders with at least 4 items. How?",
       "dapAn": [
-       "`{ items: { $size: { $gte: 4 } } }`",
        "`{ 'items.3': { $exists: true } }`",
+       "`{ items: { $size: { $gte: 4 } } }`",
        "`{ items: 4 }`"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "`$size` only takes a number. If the element at index 3 exists, there are at least 4."
      },
      {
       "hoi": "Does `{ 'variants.size': 'M', 'variants.stock': { $lt: 10 } }` mean size M is running out?",
       "dapAn": [
-       "Yes",
        "No, it may be another size that is running out",
-       "Only with an index"
+       "Only with an index",
+       "Yes, both conditions always look at one element"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "It returns three shirts, but only one is really short of size M."
      }
     ]
@@ -4701,11 +4701,11 @@
      {
       "hoi": "PATCH một sản phẩm trả `matchedCount: 1, modifiedCount: 0`. API nên trả gì?",
       "dapAn": [
-       "404",
-       "Thành công, vì sản phẩm có thật và đã đúng giá trị",
-       "500"
+       "500",
+       "404, vì không có tài liệu nào thật sự được sửa cả đâu",
+       "Thành công, vì sản phẩm có thật và đã đúng giá trị"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "404 là khi `matchedCount` bằng 0."
      },
      {
@@ -4956,11 +4956,11 @@
      {
       "hoi": "A PATCH on a product returns `matchedCount: 1, modifiedCount: 0`. What should the API answer?",
       "dapAn": [
-       "404",
-       "Success: the product exists and already has that value",
-       "500"
+       "500",
+       "404, because no document was actually modified by it all",
+       "Success: the product exists and already has that value"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "404 is for `matchedCount` equal to 0."
      },
      {
@@ -5158,19 +5158,19 @@
      {
       "hoi": "Vì sao hai worker không bao giờ nhận trùng một việc?",
       "dapAn": [
-       "Vì chúng chạy lệch giờ",
-       "Vì tìm và đánh dấu là một thao tác nguyên tử",
-       "Vì có khoá cả collection"
+       "Vì MongoDB khoá cả collection trong lúc một worker tìm",
+       "Vì có khoá cả collection",
+       "Vì tìm và đánh dấu là một thao tác nguyên tử"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Worker tới sau thấy việc đó không còn ở trạng thái chờ nữa."
      },
      {
       "hoi": "Xoá mềm thì phải nhớ điều gì ở mọi truy vấn?",
       "dapAn": [
        "Thêm `xoaLuc: null`",
-       "Sắp theo `_id`",
-       "Dùng transaction"
+       "Dùng transaction",
+       "Sắp theo `_id`"
       ],
       "dung": 0,
       "vi": "Quên một chỗ là bình luận đã xoá hiện lại."
@@ -5347,19 +5347,19 @@
      {
       "hoi": "Why do two workers never get the same job?",
       "dapAn": [
-       "They run at different times",
-       "Finding and marking are a single atomic operation",
-       "The whole collection is locked"
+       "MongoDB locks the whole collection while a worker looks",
+       "The whole collection is locked",
+       "Finding and marking are a single atomic operation"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "The later worker finds the job is no longer waiting."
      },
      {
       "hoi": "With soft delete, what must every query remember?",
       "dapAn": [
        "To add `xoaLuc: null` (`xoaLuc` is the deletion time)",
-       "To sort by `_id`",
-       "To use a transaction"
+       "To use a transaction",
+       "To sort by `_id`"
       ],
       "dung": 0,
       "vi": "Forget it once and deleted comments come back."
@@ -5570,9 +5570,9 @@
      {
       "hoi": "Sắp theo `luc` mà nhiều bình luận trùng thời điểm. Trang 2 có thể bị gì?",
       "dapAn": [
-       "Không sao",
+       "Báo lỗi",
        "Một bình luận hiện hai lần hoặc biến mất",
-       "Báo lỗi"
+       "Không sao, `_id` luôn tự được dùng để phân định"
       ],
       "dung": 1,
       "vi": "Thêm `_id` làm tiêu chí phá hoà thì thứ tự mới xác định."
@@ -5580,18 +5580,18 @@
      {
       "hoi": "Muốn tên người Việt sắp đúng bảng chữ cái?",
       "dapAn": [
-       "`.collation({ locale: 'vi' })`",
        "Sắp trong app sau khi phân trang",
+       "`.collation({ locale: 'vi' })`",
        "Lưu tên không dấu rồi sắp"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Sắp sau khi phân trang thì mỗi trang đúng nhưng cả danh sách sai."
      },
      {
       "hoi": "Phân trang keyset đánh đổi điều gì?",
       "dapAn": [
        "Không nhảy thẳng tới một số trang bất kỳ được",
-       "Chậm hơn skip",
+       "Chậm hơn `skip` khi người dùng xem các trang sau",
        "Không sắp xếp được"
       ],
       "dung": 0,
@@ -5795,9 +5795,9 @@
      {
       "hoi": "You sort by `luc` (the time) and many comments share it. What can go wrong on page 2?",
       "dapAn": [
-       "Nothing",
+       "An error",
        "A comment shows twice or disappears",
-       "An error"
+       "Nothing, `_id` always breaks the tie for you"
       ],
       "dung": 1,
       "vi": "Add `_id` as a tie-breaker and the order is fixed."
@@ -5805,18 +5805,18 @@
      {
       "hoi": "How do you sort Vietnamese names correctly?",
       "dapAn": [
-       "`.collation({ locale: 'vi' })`",
        "Sort in the app after paging",
+       "`.collation({ locale: 'vi' })`",
        "Store names without accents and sort those"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Sort after paging and each page is right while the list as a whole is wrong."
      },
      {
       "hoi": "What do you give up with keyset paging?",
       "dapAn": [
        "You cannot jump straight to any page number",
-       "It is slower than skip",
+       "It gets slower than `skip` on the later pages",
        "You cannot sort"
       ],
       "dung": 0,
@@ -5990,9 +5990,9 @@
      {
       "hoi": "Email khách hay đổi. Nhúng vào mọi đơn hàng thì sao?",
       "dapAn": [
-       "Tốt, đọc nhanh",
+       "MongoDB tự cập nhật",
        "Mỗi lần đổi phải sửa hàng loạt đơn, và có thể sót",
-       "MongoDB tự cập nhật"
+       "MongoDB tự cập nhật mọi bản sao nên không có vấn đề gì"
       ],
       "dung": 1,
       "vi": "Thứ hay đổi mà phải luôn đúng thì tham chiếu."
@@ -6000,21 +6000,21 @@
      {
       "hoi": "Bắt đầu thiết kế từ đâu?",
       "dapAn": [
-       "Từ sơ đồ bảng",
        "Từ các màn hình và truy vấn hay chạy nhất",
+       "Từ sơ đồ bảng đã chuẩn hoá theo dạng chuẩn ba",
        "Từ số collection"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Thứ được đọc cùng nhau thì nên nằm cùng nhau."
      },
      {
       "hoi": "Nhúng cả hồ sơ khách vào đơn rồi trả đơn qua API, rủi ro gì?",
       "dapAn": [
-       "Chậm",
        "Lộ những trường không định cho xem",
-       "Trùng id"
+       "Trùng id",
+       "Chậm"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Chỉ nhúng đúng những trường màn hình cần."
      }
     ]
@@ -6182,9 +6182,9 @@
      {
       "hoi": "A customer's email changes often. What if you embed it in every order?",
       "dapAn": [
-       "Good, reads are fast",
+       "MongoDB updates them",
        "Each change rewrites many orders and may miss some",
-       "MongoDB updates them"
+       "MongoDB updates every copy by itself, so nothing at all"
       ],
       "dung": 1,
       "vi": "If it changes and must stay correct, reference it."
@@ -6192,21 +6192,21 @@
      {
       "hoi": "Where does the design start?",
       "dapAn": [
-       "From the table diagram",
        "From the screens and the most frequent queries",
+       "From a table diagram normalised to third normal form",
        "From the number of collections"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Data read together should live together."
      },
      {
       "hoi": "You embed the full customer in an order and return it from the API. What is the risk?",
       "dapAn": [
-       "Slow",
        "It leaks fields nobody should see",
-       "Duplicate ids"
+       "Duplicate ids",
+       "Slow"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Embed only the fields the screen needs."
      }
     ],
@@ -6390,19 +6390,19 @@
      {
       "hoi": "Tối đa 5 địa chỉ mỗi khách. Lưu thế nào?",
       "dapAn": [
-       "Collection riêng",
-       "Nhúng mảng, kèm giới hạn trong validator",
-       "Mảng id"
+       "Một collection riêng, mỗi địa chỉ một tài liệu",
+       "Mảng id",
+       "Nhúng mảng, kèm giới hạn trong validator"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Ít, có trần, và luôn đọc cùng khách."
      },
      {
       "hoi": "Quan hệ sinh viên và lớp có thêm tiến độ học. Để ở đâu?",
       "dapAn": [
-       "Trong mảng của sinh viên",
+       "Trong lớp",
        "Trong collection nối",
-       "Trong lớp"
+       "Trong mảng của sinh viên"
       ],
       "dung": 1,
       "vi": "Thuộc tính của mối quan hệ thì ở cùng mối quan hệ."
@@ -6411,10 +6411,10 @@
       "hoi": "\"Người theo dõi\" của một người nổi tiếng nên lưu thế nào?",
       "dapAn": [
        "Một mảng trong hồ sơ",
-       "Mỗi lượt theo dõi một tài liệu",
-       "Một chuỗi dài"
+       "Một chuỗi dài",
+       "Mỗi lượt theo dõi một tài liệu"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Không có trần thì không được nằm trong mảng."
      }
     ]
@@ -6591,19 +6591,19 @@
      {
       "hoi": "At most 5 addresses per customer. How do you store them?",
       "dapAn": [
-       "A separate collection",
-       "An embedded array, with the limit in the validator",
-       "An array of ids"
+       "A separate collection with one document per address",
+       "An array of ids",
+       "An embedded array, with the limit in the validator"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Few, bounded, and always read with the customer."
      },
      {
       "hoi": "Student and class now also have progress. Where does it live?",
       "dapAn": [
-       "In the student's array",
+       "In the class",
        "In a linking collection",
-       "In the class"
+       "In the student's array"
       ],
       "dung": 1,
       "vi": "A property of the relationship lives with the relationship."
@@ -6612,10 +6612,10 @@
       "hoi": "How do you store the followers of a celebrity?",
       "dapAn": [
        "An array in the profile",
-       "One document per follow",
-       "A long string"
+       "A long string",
+       "One document per follow"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "If it has no limit it must not be in an array."
      }
     ],
@@ -6784,19 +6784,19 @@
      {
       "hoi": "Mỗi khách hàng một collection thì sao?",
       "dapAn": [
-       "Gọn gàng",
        "Hàng nghìn tệp mở, máy chủ có thể sập",
+       "Nhanh hơn, vì mỗi truy vấn chỉ đọc một tệp nhỏ",
        "Nhanh hơn"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Dùng chung một collection, thêm trường mã khách và index."
      },
      {
       "hoi": "Làm sao biết index nào thừa?",
       "dapAn": [
        "`$indexStats`",
-       "`db.stats()`",
-       "Đoán"
+       "Đoán",
+       "`db.stats()`"
       ],
       "dung": 0,
       "vi": "Số lần dùng bằng 0 sau một thời gian đủ dài thì cân nhắc bỏ."
@@ -6804,7 +6804,7 @@
      {
       "hoi": "Ảnh sản phẩm nên để ở đâu?",
       "dapAn": [
-       "Trong tài liệu, dạng chữ",
+       "Trong tài liệu, đổi ảnh thành chuỗi chữ dài",
        "Kho tệp, tài liệu chỉ giữ đường dẫn",
        "Trong index"
       ],
@@ -6971,19 +6971,19 @@
      {
       "hoi": "What about one collection per customer?",
       "dapAn": [
-       "It is tidy",
        "Thousands of open files, and the server may crash",
+       "It is faster, because each query reads one small file",
        "It is faster"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Share one collection, with a customer field and an index."
      },
      {
       "hoi": "How do you find useless indexes?",
       "dapAn": [
        "`$indexStats`",
-       "`db.stats()`",
-       "Guess"
+       "Guess",
+       "`db.stats()`"
       ],
       "dung": 0,
       "vi": "If the usage count stays at 0 for long enough, consider dropping it."
@@ -6991,7 +6991,7 @@
      {
       "hoi": "Where do product images belong?",
       "dapAn": [
-       "Inside the document as text",
+       "Inside the document, turned into one long piece of text",
        "In file storage, with only the link in the document",
        "In an index"
       ],
@@ -7168,19 +7168,19 @@
      {
       "hoi": "Thấy `COLLSCAN` nghĩa là gì?",
       "dapAn": [
+       "Có lỗi",
        "Dùng index",
-       "Đọc cả collection",
-       "Có lỗi"
+       "Đọc cả collection"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Bảng nhỏ thì không sao, bảng lớn thì thiếu index."
      },
      {
       "hoi": "Cùng truy vấn, đổi trạng thái từ NEW sang DELIVERED, sao lại đổi index?",
       "dapAn": [
-       "Lỗi của MongoDB",
+       "Ngẫu nhiên",
        "DELIVERED chiếm hơn nửa số đơn nên index trạng thái không giúp gì",
-       "Ngẫu nhiên"
+       "Vì chữ DELIVERED nằm đầu bảng chữ cái nên MongoDB đọc index khác đi"
       ],
       "dung": 1,
       "vi": "Index chỉ có ích khi nó loại được phần lớn dữ liệu."
@@ -7356,19 +7356,19 @@
      {
       "hoi": "What does `COLLSCAN` mean?",
       "dapAn": [
+       "An error",
        "An index was used",
-       "The whole collection was read",
-       "An error"
+       "The whole collection was read"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Fine on a small collection. On a large one an index is missing."
      },
      {
       "hoi": "The same query, but the status changes from NEW to DELIVERED. Why a different index?",
       "dapAn": [
-       "A MongoDB bug",
+       "Random",
        "Over half the orders are DELIVERED, so the status index does not help",
-       "Random"
+       "The status index only covers values from the first half of the alphabet"
       ],
       "dung": 1,
       "vi": "An index helps only when it rules out most of the data."
@@ -7549,9 +7549,9 @@
      {
       "hoi": "Chép tên khách vào đơn hàng. Khi khách đổi tên thì sao?",
       "dapAn": [
-       "MongoDB tự sửa",
+       "Không ai cần sửa",
        "Bạn phải tự cập nhật những đơn còn mở",
-       "Không ai cần sửa"
+       "MongoDB tự sửa mọi đơn qua tham chiếu"
       ],
       "dung": 1,
       "vi": "Đơn đã xong thì giữ nguyên tên lúc mua."
@@ -7559,9 +7559,9 @@
      {
       "hoi": "Vì sao chỉ nhúng ba đánh giá mới nhất?",
       "dapAn": [
-       "Vì giới hạn của MongoDB",
+       "Cho đẹp",
        "Vì trang chỉ hiện ba cái, phần còn lại để ở collection riêng",
-       "Cho đẹp"
+       "Vì MongoDB chỉ cho phép nhúng tối đa ba phần tử trong mảng"
       ],
       "dung": 1,
       "vi": "Phần nóng ở trong, phần nguội ở ngoài."
@@ -7569,11 +7569,11 @@
      {
       "hoi": "Con số tính sẵn cần đi kèm việc gì?",
       "dapAn": [
+       "Một index text",
        "Một bản sao lưu",
-       "Một phép đếm lại định kỳ để bắt sai lệch",
-       "Một index text"
+       "Một phép đếm lại định kỳ để bắt sai lệch"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Rồi sẽ có một đường ghi nào đó quên cập nhật nó."
      }
     ]
@@ -7739,9 +7739,9 @@
      {
       "hoi": "The customer name is copied into orders. What if they change it?",
       "dapAn": [
-       "MongoDB fixes it",
+       "Nobody has to",
        "You update the open orders yourself",
-       "Nobody has to"
+       "MongoDB fixes every order through the reference"
       ],
       "dung": 1,
       "vi": "Finished orders keep the name from the time of purchase."
@@ -7749,9 +7749,9 @@
      {
       "hoi": "Why embed only the three newest reviews?",
       "dapAn": [
-       "A MongoDB limit",
+       "It looks better",
        "The page shows three, the rest stay in their own collection",
-       "It looks better"
+       "MongoDB does not allow more than three embedded elements"
       ],
       "dung": 1,
       "vi": "Hot data inside, cold data outside."
@@ -7759,11 +7759,11 @@
      {
       "hoi": "What must come with every stored total?",
       "dapAn": [
+       "A text index",
        "A backup",
-       "A regular recount that catches drift",
-       "A text index"
+       "A regular recount that catches drift"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Sooner or later some write path forgets to update it."
      }
     ]
@@ -7913,19 +7913,19 @@
      {
       "hoi": "Thế nào là truy vấn được phủ?",
       "dapAn": [
-       "Có mật khẩu",
-       "Mọi trường cần thiết đã có trong index",
-       "Trả ít dòng"
+       "Trả ít dòng",
+       "Truy vấn chỉ trả về một tài liệu duy nhất",
+       "Mọi trường cần thiết đã có trong index"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Nhớ bỏ `_id` ra khỏi kết quả nếu index không có nó."
      },
      {
       "hoi": "Muốn bỏ một index mà sợ có ai đang cần?",
       "dapAn": [
-       "Bỏ luôn",
+       "Để đó",
        "Ẩn nó đi trước, theo dõi, rồi mới bỏ",
-       "Để đó"
+       "Đổi tên nó rồi chờ xem ai báo lỗi"
       ],
       "dung": 1,
       "vi": "Hiện lại thì tức thì, còn dựng lại trên collection lớn thì rất lâu."
@@ -8084,19 +8084,19 @@
      {
       "hoi": "What is a covered query?",
       "dapAn": [
-       "One with a password",
-       "Every field it needs is already in the index",
-       "One with few results"
+       "One with few results",
+       "One that always returns just a single document",
+       "Every field it needs is already in the index"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Remember to leave out `_id` if the index does not contain it."
      },
      {
       "hoi": "You want to drop an index but someone may need it. What do you do?",
       "dapAn": [
-       "Drop it",
+       "Leave it",
        "Hide it first, watch, then drop",
-       "Leave it"
+       "Rename it and see who complains"
       ],
       "dung": 1,
       "vi": "Unhiding is instant, while rebuilding on a big collection takes ages."
@@ -8250,9 +8250,9 @@
      {
       "hoi": "Dự án mới có dữ liệu cảm biến trên MongoDB 8. Chọn gì trước?",
       "dapAn": [
-       "Tự gom xô",
+       "Mỗi số đo một tài liệu",
        "Time series collection",
-       "Mỗi số đo một tài liệu"
+       "Tự gom xô"
       ],
       "dung": 1,
       "vi": "Nó tự gom và nén giúp bạn."
@@ -8261,20 +8261,20 @@
       "hoi": "Đổi hình dạng tài liệu khi web đang chạy. Bước đầu là gì?",
       "dapAn": [
        "Sửa hết dữ liệu",
-       "Code đọc được cả bản cũ lẫn mới",
-       "Tắt web"
+       "Tắt web",
+       "Code đọc được cả bản cũ lẫn mới"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Rồi chuyển dần từng ít, và ghi `schemaVersion`."
      },
      {
       "hoi": "Lấy mọi danh mục con cháu của \"Máy tính\" bằng một truy vấn đơn giản. Lưu gì ở mỗi danh mục?",
       "dapAn": [
-       "Chỉ cha trực tiếp",
        "Danh sách mọi tổ tiên",
-       "Danh sách con"
+       "Danh sách con",
+       "Id của danh mục cha trực tiếp"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Đổi lại, dời một nhánh thì phải sửa cả nhánh."
      }
     ]
@@ -8413,9 +8413,9 @@
      {
       "hoi": "A new project with sensor data on MongoDB 8. What do you try first?",
       "dapAn": [
-       "Hand-made buckets",
+       "One document per reading",
        "A time series collection",
-       "One document per reading"
+       "Hand-made buckets"
       ],
       "dung": 1,
       "vi": "It groups and compresses for you."
@@ -8424,20 +8424,20 @@
       "hoi": "You change the document shape on a live site. What comes first?",
       "dapAn": [
        "Convert all the data",
-       "Make the code read both old and new",
-       "Take the site down"
+       "Take the site down",
+       "Make the code read both old and new"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Then convert in small batches and keep a `schemaVersion`."
      },
      {
       "hoi": "You want every sub-category of Computers with one simple query. What does each category store?",
       "dapAn": [
-       "Only its parent",
        "A list of all its ancestors",
-       "Its children"
+       "Its children",
+       "Only the id of its direct parent"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "In return, moving a branch means updating all of it."
      }
     ]
@@ -8578,21 +8578,21 @@
      {
       "hoi": "Quy tắc này có luôn đúng không?",
       "dapAn": [
-       "Luôn đúng",
-       "Không, khi khoảng chỉ còn vài đơn thì để khoảng trước lại tốt hơn",
-       "Không bao giờ đúng"
+       "Luôn đúng, vì thứ tự cột trong index không ảnh hưởng tới kết quả",
+       "Không bao giờ đúng",
+       "Không, khi khoảng chỉ còn vài đơn thì để khoảng trước lại tốt hơn"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Đo bằng explain với dữ liệu thật."
      },
      {
       "hoi": "Index `{ trangThai: 1, ngay: -1 }` có giúp truy vấn chỉ lọc theo ngày không?",
       "dapAn": [
-       "Có",
        "Không, thiếu cột đầu",
-       "Chỉ khi sắp tăng"
+       "Chỉ khi sắp tăng",
+       "Có"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Như tìm theo tên trong danh bạ xếp theo họ."
      }
     ]
@@ -8730,21 +8730,21 @@
      {
       "hoi": "Is the rule always right?",
       "dapAn": [
-       "Always",
-       "No, when the range leaves only a few orders, putting it first wins",
-       "Never"
+       "Always, because the order of fields never changes how the index works",
+       "Never",
+       "No, when the range leaves only a few orders, putting it first wins"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Measure with explain on real data."
      },
      {
       "hoi": "Does `{ trangThai: 1, ngay: -1 }` help a query on the date alone?",
       "dapAn": [
-       "Yes",
        "No, the first field is missing",
-       "Only ascending"
+       "Only ascending",
+       "Yes"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Like searching first names in a book sorted by surname."
      }
     ]
@@ -8909,31 +8909,31 @@
      {
       "hoi": "Một truy vấn nhanh chạy hàng nghìn lần, một truy vấn chậm chạy một lần. Nhìn con số nào để chọn?",
       "dapAn": [
-       "Lần chạy lâu nhất",
        "Tổng thời gian",
-       "Số dòng trả về"
+       "Số dòng trả về",
+       "Lần chạy lâu nhất"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Gom theo hình dạng truy vấn rồi cộng lại."
      },
      {
       "hoi": "Truy vấn đang chạy làm nghẽn máy chủ. Làm gì ngay?",
       "dapAn": [
-       "Khởi động lại",
        "Tìm bằng `currentOp` rồi `killOp`",
-       "Thêm RAM"
+       "Thêm RAM",
+       "Khởi động lại máy chủ cho sạch hẳn"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Rồi mới đi sửa index."
      },
      {
       "hoi": "Làm sao để không ai lỡ đưa truy vấn quét cả bảng lên máy thật?",
       "dapAn": [
+       "Tắt log",
        "Nhắc nhau",
-       "Bật `notablescan` ở môi trường test",
-       "Tắt log"
+       "Bật `notablescan` ở môi trường test"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Thiếu index là test đỏ ngay."
      }
     ]
@@ -9095,31 +9095,31 @@
      {
       "hoi": "A fast query runs thousands of times, a slow one runs once. Which number decides?",
       "dapAn": [
-       "The longest run",
        "The total time",
-       "Rows returned"
+       "Rows returned",
+       "The longest run"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Group by query shape and add up."
      },
      {
       "hoi": "A running query is choking the server. What do you do now?",
       "dapAn": [
-       "Restart",
        "Find it with `currentOp`, then `killOp`",
-       "Add RAM"
+       "Add RAM",
+       "Restart the whole server to clear it all"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Then go and fix the index."
      },
      {
       "hoi": "How do you stop full scans from reaching production?",
       "dapAn": [
+       "Turn off logging",
        "Remind people",
-       "Turn on `notablescan` in the test environment",
-       "Turn off logging"
+       "Turn on `notablescan` in the test environment"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "A missing index turns the test red."
      }
     ],
@@ -9287,9 +9287,9 @@
      {
       "hoi": "`$avg` của trường `pages` khi chỉ 8 trong 60 sản phẩm có trường đó?",
       "dapAn": [
-       "Chia cho 60",
+       "Báo lỗi",
        "Chia cho 8",
-       "Báo lỗi"
+       "Chia cho 60"
       ],
       "dung": 1,
       "vi": "Hãy ghi rõ bạn đang tính trung bình của ai."
@@ -9297,11 +9297,11 @@
      {
       "hoi": "`$first` trong `$group` mà không `$sort` trước thì sao?",
       "dapAn": [
-       "Lấy cái cũ nhất",
        "Lấy cái máy chủ đọc trúng trước",
+       "Cái cũ nhất, vì `_id` tăng dần",
        "Báo lỗi"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Hôm nay đúng, mai có thể khác."
      }
     ]
@@ -9463,9 +9463,9 @@
      {
       "hoi": "`$avg` of `pages` when only 8 of 60 products have it?",
       "dapAn": [
-       "Divide by 60",
+       "An error",
        "Divide by 8",
-       "An error"
+       "Divide by 60"
       ],
       "dung": 1,
       "vi": "Say clearly whose average it is."
@@ -9473,11 +9473,11 @@
      {
       "hoi": "`$first` in a `$group` without a `$sort` before it?",
       "dapAn": [
-       "The oldest",
        "Whatever the server happened to read first",
+       "The oldest, since `_id` always goes up",
        "An error"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Right today, different tomorrow."
      }
     ]
@@ -9649,31 +9649,31 @@
      {
       "hoi": "Năm khách chi nhiều nhất kèm tên. Đặt `$lookup` ở đâu?",
       "dapAn": [
-       "Đầu tiên",
        "Sau `$limit`",
+       "Đầu tiên",
        "Trước `$group`"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Ghép 5 lần thay cho hàng nghìn lần."
      },
      {
       "hoi": "Muốn giữ cả đơn không có món nào khi tách mảng?",
       "dapAn": [
-       "`preserveNullAndEmptyArrays: true`",
+       "`$match`",
        "`includeArrayIndex`",
-       "`$match`"
+       "`preserveNullAndEmptyArrays: true`"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Báo cáo số đơn thì gần như luôn cần nó."
      },
      {
       "hoi": "`$lookup` không tìm thấy gì thì trả về gì?",
       "dapAn": [
+       "Bỏ tài liệu đó",
        "null",
-       "Mảng rỗng",
-       "Bỏ tài liệu đó"
+       "Mảng rỗng"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Rồi `$unwind` ngay sau đó mới làm mất tài liệu."
      }
     ]
@@ -9842,31 +9842,31 @@
      {
       "hoi": "The five top spenders with their names. Where does `$lookup` go?",
       "dapAn": [
-       "First",
        "After `$limit`",
+       "First",
        "Before `$group`"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Five joins instead of thousands."
      },
      {
       "hoi": "You want to keep orders without items when unwinding?",
       "dapAn": [
-       "`preserveNullAndEmptyArrays: true`",
+       "`$match`",
        "`includeArrayIndex`",
-       "`$match`"
+       "`preserveNullAndEmptyArrays: true`"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "A report that counts orders almost always needs it."
      },
      {
       "hoi": "What does `$lookup` give when nothing matches?",
       "dapAn": [
+       "The document is dropped",
        "null",
-       "An empty array",
-       "The document is dropped"
+       "An empty array"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "It is the `$unwind` right after that loses the document."
      }
     ]
@@ -10035,9 +10035,9 @@
      {
       "hoi": "`updateMany` cộng 1 điểm cho mọi người bị ngắt giữa chừng. Chạy lại luôn được không?",
       "dapAn": [
-       "Được",
+       "Nó tự hoàn tác",
        "Không, có người sẽ được cộng hai lần",
-       "Nó tự hoàn tác"
+       "Được, vì lệnh cộng chạy lại không đổi kết quả"
       ],
       "dung": 1,
       "vi": "Đánh dấu ai đã được cộng ngay trong cùng lệnh đó."
@@ -10045,7 +10045,7 @@
      {
       "hoi": "Sửa nhiều trường trong một tài liệu có cần transaction không?",
       "dapAn": [
-       "Cần",
+       "Cần, nếu không có trường đổi trước trường sau",
        "Không, một tài liệu luôn đổi trọn vẹn",
        "Chỉ khi có mảng"
       ],
@@ -10055,11 +10055,11 @@
      {
       "hoi": "Chuyển tiền bằng hai lệnh rời. Người khác có thể thấy gì?",
       "dapAn": [
-       "Không gì lạ",
-       "Lúc tiền đã rời bên này mà chưa tới bên kia",
-       "Lỗi"
+       "Số tiền bị nhân đôi, có mặt ở cả hai bên",
+       "Lỗi",
+       "Lúc tiền đã rời bên này mà chưa tới bên kia"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Bài sau dùng transaction để đóng khe đó."
      }
     ]
@@ -10225,9 +10225,9 @@
      {
       "hoi": "An `updateMany` adding 1 point to everyone is cut off halfway. Can you just run it again?",
       "dapAn": [
-       "Yes",
+       "It rolls back by itself",
        "No, some people would get it twice",
-       "It rolls back by itself"
+       "Yes, adding again never changes the result"
       ],
       "dung": 1,
       "vi": "Mark who has been done in the same update."
@@ -10235,7 +10235,7 @@
      {
       "hoi": "Do you need a transaction to change several fields of one document?",
       "dapAn": [
-       "Yes",
+       "Yes, or one field may change before the other",
        "No, a single document always changes as a whole",
        "Only with arrays"
       ],
@@ -10245,11 +10245,11 @@
      {
       "hoi": "You move money with two separate updates. What may others see?",
       "dapAn": [
-       "Nothing odd",
-       "The money gone from one side and not yet on the other",
-       "An error"
+       "The same money present on both sides at the same time",
+       "An error",
+       "The money gone from one side and not yet on the other"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "The next lesson closes that gap with a transaction."
      }
     ],
@@ -10399,9 +10399,9 @@
      {
       "hoi": "Lỗi \"Transaction numbers are only allowed on a replica set member\" nghĩa là gì?",
       "dapAn": [
-       "Hết số",
+       "Sai mật khẩu",
        "MongoDB đang chạy một mình, chưa bật replica set",
-       "Sai mật khẩu"
+       "Hai máy chủ đang dùng trùng nhau một số transaction"
       ],
       "dung": 1,
       "vi": "Một thành viên cũng được, miễn là khởi tạo."
@@ -10410,20 +10410,20 @@
       "hoi": "Gửi email xác nhận nên đặt ở đâu?",
       "dapAn": [
        "Trong hàm của transaction",
-       "Sau khi commit xong",
-       "Trước khi mở"
+       "Trước khi mở",
+       "Sau khi commit xong"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Trong đó thì khách có thể nhận nhiều thư."
      },
      {
       "hoi": "Khi nào mới cần transaction nhiều tài liệu?",
       "dapAn": [
-       "Mọi lần ghi",
        "Khi hai tài liệu phải đổi cùng nhau và không gộp làm một được",
-       "Không bao giờ"
+       "Không bao giờ",
+       "Mọi lần ghi vào từ hai trường trở lên trong cùng một tài liệu"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Thiết kế tốt thì ít khi cần."
      }
     ]
@@ -10564,9 +10564,9 @@
      {
       "hoi": "What does \"Transaction numbers are only allowed on a replica set member\" mean?",
       "dapAn": [
-       "Out of numbers",
+       "Wrong password",
        "MongoDB runs standalone, without a replica set",
-       "Wrong password"
+       "Two servers are using the same transaction number"
       ],
       "dung": 1,
       "vi": "A single member is enough, as long as it is initialised."
@@ -10575,20 +10575,20 @@
       "hoi": "Where should the confirmation e-mail be sent?",
       "dapAn": [
        "Inside the transaction function",
-       "After the commit",
-       "Before it starts"
+       "Before it starts",
+       "After the commit"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Inside, a customer could get several."
      },
      {
       "hoi": "When do you need a multi-document transaction?",
       "dapAn": [
-       "For every write",
        "When two documents must change together and cannot be one",
-       "Never"
+       "Never",
+       "Whenever you write two or more fields of the same document"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "A good design rarely needs one."
      }
     ],

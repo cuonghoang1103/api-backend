@@ -18,6 +18,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseFragment, serialize } from 'parse5';
 import { chuVietLot, CO_DAU, coDauViet, giongHet } from './chu-viet-khong-dau.mjs';
+import { soiDapAn } from './xep-dap-an.mjs';
 
 const giaiMa = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&hellip;/g, '…').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&amp;/g, '&');
 /** Chữ của bài theo từng dòng; thẻ khối tính là xuống dòng. */
@@ -161,6 +162,7 @@ export async function kiemTatCa(goc = process.cwd(), chi = null) {
     if (chi && t.khoa !== chi) continue;
     const spec = (await import(pathToFileURL(path.join(goc, 'content/courses', `${t.khoa}.mjs`)).href)).default;
     const bai = new Map(spec.sections.flatMap((x) => x.lessons ?? []).map((l) => [l.slug, l]));
+    for (const x of soiDapAn(t.bai)) kq.loi.push(`${t.khoa} ${x}`);
     for (const [slug, b] of Object.entries(t.bai)) {
       const l = bai.get(slug);
       if (!l) { kq.loi.push(`${t.khoa}/${slug}: không có bài này`); continue; }

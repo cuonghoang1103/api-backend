@@ -156,17 +156,17 @@
      {
       "hoi": "Địa chỉ `169.254.169.254` không gọi được từ Internet. Vậy đã an toàn chưa?",
       "dapAn": [
-       "Rồi",
-       "Chưa, ứng dụng trong máy có thể bị nhờ hỏi hộ",
-       "Chỉ cần đổi cổng"
+       "Rồi, địa chỉ nội bộ thì không ai ngoài kia chạm tới được",
+       "Chỉ cần đổi cổng",
+       "Chưa, ứng dụng trong máy có thể bị nhờ hỏi hộ"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Đó chính là SSRF: máy chủ ở bên trong nên IMDS trả lời."
      },
      {
       "hoi": "Vì sao IMDSv2 chặn được SSRF thông thường?",
       "dapAn": [
-       "Vì mã hoá dữ liệu",
+       "Vì nó mã hoá mọi dữ liệu trước khi gửi trả",
        "Vì cần PUT lấy token rồi GET kèm header",
        "Vì đổi địa chỉ"
       ],
@@ -176,11 +176,11 @@
      {
       "hoi": "Bật IMDSv2 rồi, SDK trong máy có hỏng không?",
       "dapAn": [
-       "Có",
        "Không, SDK tự lấy token",
-       "Phải viết lại mã"
+       "Phải viết lại mã",
+       "Có"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Chỉ phần mềm quá cũ mới gặp chuyện."
      }
     ]
@@ -338,17 +338,17 @@
      {
       "hoi": "`169.254.169.254` cannot be reached from the Internet. Is that enough?",
       "dapAn": [
-       "Yes",
-       "No, an application on the machine can be tricked into asking",
-       "Yes, once you change the port"
+       "Yes, nobody outside can ever reach an internal address like that",
+       "Yes, once you change the port",
+       "No, an application on the machine can be tricked into asking"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "That is exactly what SSRF is: the server sits inside, so IMDS answers it."
      },
      {
       "hoi": "Why does IMDSv2 stop ordinary SSRF?",
       "dapAn": [
-       "It encrypts the data",
+       "It encrypts all the data before sending it back to you",
        "It takes a PUT for a token, then a GET with a header",
        "It moves to another address"
       ],
@@ -358,11 +358,11 @@
      {
       "hoi": "Does requiring IMDSv2 break the SDK on the machine?",
       "dapAn": [
-       "Yes",
        "No, the SDK fetches the token by itself",
-       "Yes, you must rewrite your code"
+       "Yes, you must rewrite your code",
+       "Yes"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Only very old software has trouble."
      }
     ],

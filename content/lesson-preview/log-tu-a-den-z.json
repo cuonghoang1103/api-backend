@@ -783,31 +783,31 @@
      {
       "hoi": "Dòng \"Failed password for invalid user postgres\" cho biết điều gì?",
       "dapAn": [
-       "Tài khoản postgres bị khoá",
        "Máy không có tài khoản tên postgres",
+       "Tài khoản postgres bị khoá",
        "postgres gõ sai mật khẩu của mình"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "\"invalid user\" nghĩa là tên đó không có trên máy. Ai đó đang đoán tên."
      },
      {
       "hoi": "Vì sao chạy `sudo grep -c 'Failed password'` ba lần ra ba con số?",
       "dapAn": [
-       "Đang bị tấn công liên tục",
        "grep đếm không ổn định",
-       "Lệnh của bạn cũng bị ghi vào auth.log"
+       "Lệnh của bạn cũng bị ghi vào auth.log",
+       "Máy đang bị tấn công liên tục từng giây"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "sudo ghi nguyên dòng lệnh. Dòng lệnh chứa cụm bạn đang tìm nên nó tự khớp."
      },
      {
       "hoi": "Một IP sai 7 lần rồi vào được. Việc đầu tiên nên làm?",
       "dapAn": [
-       "Bỏ qua, vì cuối cùng đã đúng mật khẩu",
        "Hỏi người dùng đó có phải họ không",
-       "Xoá auth.log cho gọn"
+       "Xoá auth.log cho gọn",
+       "Bỏ qua, vì cuối cùng đã đúng mật khẩu"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Có thể họ quên mật khẩu. Nếu không phải họ thì mật khẩu đã lộ, và đây là sự cố."
      }
     ],
@@ -1630,31 +1630,31 @@
      {
       "hoi": "What does the line \"Failed password for invalid user postgres\" tell you?",
       "dapAn": [
-       "The postgres account is locked",
        "This machine has no account called postgres",
+       "The postgres account is locked",
        "The postgres user mistyped their own password"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "\"invalid user\" means the name does not exist on the machine. Somebody is guessing names."
      },
      {
       "hoi": "Why does running `sudo grep -c 'Failed password'` three times give three different numbers?",
       "dapAn": [
-       "You are under constant attack",
        "grep counts unreliably",
-       "Your own command is written to auth.log too"
+       "Your own command is written to auth.log too",
+       "You are under constant attack this very second"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "sudo records the whole command line. That line contains the very words you are searching for, so it matches itself."
      },
      {
       "hoi": "One IP fails 7 times and then gets in. What do you do first?",
       "dapAn": [
-       "Nothing, the password was right in the end",
        "Ask that user whether it was them",
-       "Delete auth.log to tidy up"
+       "Delete auth.log to tidy up",
+       "Nothing, the password was right in the end"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "They may simply have forgotten the password. If it was not them, the password has leaked and this is an incident."
      }
     ],
@@ -2070,8 +2070,8 @@
      {
       "hoi": "Log ghi \"python3 invoked oom-killer\". Tiến trình nào bị giết?",
       "dapAn": [
-       "python3, chắc chắn",
        "Cả máy khởi động lại",
+       "python3, vì tên nó đứng ngay đầu dòng log",
        "Chưa biết, phải đọc dòng Killed process"
       ],
       "dung": 2,
@@ -2080,11 +2080,11 @@
      {
       "hoi": "Một chương trình thoát với mã 139. Nghĩa là gì?",
       "dapAn": [
+       "Hết dung lượng đĩa",
        "Sập vì chạm vùng nhớ sai",
-       "Bị người khác tắt",
-       "Hết dung lượng đĩa"
+       "Bị người quản trị tắt bằng lệnh kill"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Mã thoát 128+N: 139 là SIGSEGV, 137 mới là SIGKILL."
      }
     ]
@@ -2455,8 +2455,8 @@
      {
       "hoi": "The log says \"python3 invoked oom-killer\". Which process was killed?",
       "dapAn": [
-       "python3, for certain",
        "The whole machine restarted",
+       "python3 for certain, since its name comes first on that line",
        "You cannot tell yet, look for the Killed process line"
       ],
       "dung": 2,
@@ -2465,11 +2465,11 @@
      {
       "hoi": "A program exits with code 139. What does that mean?",
       "dapAn": [
+       "The disk is full",
        "It crashed on a bad memory access",
-       "Somebody shut it down",
-       "The disk is full"
+       "An administrator shut it down with kill"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Exit codes are 128+N: 139 is SIGSEGV, while SIGKILL gives 137."
      }
     ]
@@ -2826,29 +2826,29 @@
      {
       "hoi": "Sau khi xoay, `app.log` cứ 0 byte còn `app.log.1` lớn dần. Vì sao?",
       "dapAn": [
-       "logrotate chưa chạy",
-       "Ứng dụng vẫn giữ tệp cũ, chưa ai báo nó mở lại",
-       "Đĩa đầy"
+       "Đĩa đầy",
+       "logrotate đã chép nhầm nội dung mới sang tệp cũ và xoá mất",
+       "Ứng dụng vẫn giữ tệp cũ, chưa ai báo nó mở lại"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Đổi tên không đổi tệp mà ứng dụng đang giữ. Cần `postrotate` gửi tín hiệu cho nó."
      },
      {
       "hoi": "Khi nào mới dùng `copytruncate`?",
       "dapAn": [
        "Luôn luôn, vì dễ nhất",
-       "Khi chương trình không mở lại được tệp, và chấp nhận mất chút ít",
-       "Khi cần giữ đủ mọi dòng"
+       "Khi tệp log rất lớn và bạn cần giữ lại đủ từng dòng một, không sót",
+       "Khi chương trình không mở lại được tệp, và chấp nhận mất chút ít"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Dòng ghi giữa lúc chép và lúc cắt bị mất: thí nghiệm của bài mất 2.000 dòng."
      },
      {
       "hoi": "`rm app.log` xong mà `df` vẫn tăng. Làm gì?",
       "dapAn": [
-       "Xoá thêm tệp khác",
+       "Khởi động lại máy ngay",
        "Tìm tiến trình còn mở tệp đã xoá và cho nó mở lại tệp",
-       "Khởi động lại máy ngay"
+       "Xoá thêm các tệp log cũ khác cho tới khi `df` giảm xuống"
       ],
       "dung": 1,
       "vi": "Chỗ trống chỉ trở lại khi mã mô tả tệp cuối cùng đóng."
@@ -3204,29 +3204,29 @@
      {
       "hoi": "After rotation, `app.log` stays at 0 bytes while `app.log.1` keeps growing. Why?",
       "dapAn": [
-       "logrotate has not run yet",
-       "The application still holds the old file and nobody told it to reopen",
-       "The disk is full"
+       "The disk is full",
+       "logrotate copied the new content into the old file by mistake and lost it",
+       "The application still holds the old file and nobody told it to reopen"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Renaming does not change the file the application holds open. It needs `postrotate` to send it a signal."
      },
      {
       "hoi": "When should you use `copytruncate`?",
       "dapAn": [
        "Always, it is the easiest",
-       "When the program cannot reopen its file and losing a few lines is acceptable",
-       "When you must keep every single line"
+       "When the log is very large and you have to keep every single line that is in it",
+       "When the program cannot reopen its file and losing a few lines is acceptable"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Lines written between the copy and the truncate are lost: 2,000 of them in this lesson's experiment."
      },
      {
       "hoi": "You ran `rm app.log` and `df` still climbs. What now?",
       "dapAn": [
-       "Delete some more files",
+       "Reboot the machine at once",
        "Find the process that still has the deleted file open and make it reopen",
-       "Reboot the machine at once"
+       "Delete more of the old log files until the number shown by `df` goes down"
       ],
       "dung": 1,
       "vi": "The space only comes back when the last file descriptor is closed."
@@ -3701,31 +3701,31 @@
      {
       "hoi": "\"systemd[1]: ctw-api.service: Main process exited\" do ai viết, nói về ai?",
       "dapAn": [
-       "API viết, nói về systemd",
        "systemd viết, nói về dịch vụ API",
+       "API viết, nói về systemd",
        "nginx viết, nói về API"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Nguồn là systemd, chủ thể là dịch vụ API. Đừng đổ lỗi cho chương trình ở trường nguồn."
      },
      {
       "hoi": "Vì sao `*48213` trong dòng lỗi nginx đáng ghi lại?",
       "dapAn": [
-       "Đó là mã lỗi",
        "Mọi dòng của cùng một kết nối dùng chung số này",
-       "Đó là số byte"
+       "Đó là số byte",
+       "Đó là mã lỗi, tra trong tài liệu nginx sẽ thấy"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Số kết nối, PID và request id là những trường dùng để nối các dòng thành một câu chuyện."
      },
      {
       "hoi": "Bản xuất CSV từ Windows không có tên máy và mức. Làm gì?",
       "dapAn": [
-       "Đoán theo nội dung",
-       "Ghi vào sổ là bản xuất đã mất trường đó",
-       "Bỏ dòng đó đi"
+       "Bỏ dòng đó đi",
+       "Đoán mức từ nội dung rồi điền vào chỗ trống",
+       "Ghi vào sổ là bản xuất đã mất trường đó"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Lỗ hổng cũng là phát hiện: ghi lại cái gì bị thiếu."
      }
     ]
@@ -4190,31 +4190,31 @@
      {
       "hoi": "\"systemd[1]: ctw-api.service: Main process exited\": who wrote this, and about whom?",
       "dapAn": [
-       "The API wrote it, about systemd",
        "systemd wrote it, about the API service",
+       "The API wrote it, about systemd",
        "nginx wrote it, about the API"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "The source is systemd and the subject is the API service. Do not blame the program in the source field."
      },
      {
       "hoi": "Why is `*48213` in an nginx error line worth writing down?",
       "dapAn": [
-       "It is an error code",
        "Every line from the same connection shares it",
-       "It is a byte count"
+       "It is a byte count",
+       "It is an error code from the nginx documentation"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Connection numbers, PIDs and request ids are the fields that let you join lines into one story."
      },
      {
       "hoi": "A CSV export from Windows has no machine name and no level. What do you do?",
       "dapAn": [
-       "Guess from the content",
-       "Write down that the export lost those fields",
-       "Throw those lines away"
+       "Throw those lines away",
+       "Guess the level from the content and fill it in",
+       "Write down that the export lost those fields"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "A gap is a finding too: record what is missing."
      }
     ]
@@ -4570,21 +4570,21 @@
      {
       "hoi": "`connect() failed (111: Connection refused)` thường đi cùng mã nào?",
       "dapAn": [
-       "404",
        "502",
-       "429"
+       "429",
+       "404"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Không có gì lắng nghe ở cổng app: app tắt hoặc đang khởi động lại."
      },
      {
       "hoi": "Vì sao access log mặc định không trả lời được \"có chậm không\"?",
       "dapAn": [
-       "Vì nó chỉ ghi lỗi",
-       "Vì định dạng combined không có thời gian xử lý",
-       "Vì nó ghi theo UTC"
+       "Vì nó chỉ ghi những yêu cầu bị lỗi mà thôi",
+       "Vì nó ghi theo UTC",
+       "Vì định dạng combined không có thời gian xử lý"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Cần thêm `$request_time`, `$upstream_response_time` và `$request_id`."
      }
     ]
@@ -4937,21 +4937,21 @@
      {
       "hoi": "Which status code usually goes with `connect() failed (111: Connection refused)`?",
       "dapAn": [
-       "404",
        "502",
-       "429"
+       "429",
+       "404"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Nothing is listening on the app's port: it is down or restarting."
      },
      {
       "hoi": "Why can the default access log not tell you whether things are slow?",
       "dapAn": [
-       "Because it only records errors",
-       "Because the combined format has no processing time",
-       "Because it is written in UTC"
+       "Because it only records the requests that failed",
+       "Because it is written in UTC",
+       "Because the combined format has no processing time"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "You have to add `$request_time`, `$upstream_response_time` and `$request_id`."
      }
     ]

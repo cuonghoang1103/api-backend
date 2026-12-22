@@ -31,7 +31,7 @@
     {"chu":"收银员","doc":"shōuyínyuán","nghia":"thu ngân","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Dịch vụ","viDu":"收银员正在找零钱。","viDuNghia":"Thu ngân đang trả lại tiền thừa.","anh":"ai-tu-thu-ngan-2461"},
     {"chu":"快递员","doc":"kuàidìyuán","nghia":"nhân viên giao hàng","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Dịch vụ","viDu":"快递员把包裹送到了。","viDuNghia":"Nhân viên giao hàng đã mang bưu kiện đến.","anh":"delivery-truck"},
     {"chu":"外卖员","doc":"wàimàiyuán","nghia":"người giao đồ ăn","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Dịch vụ","viDu":"外卖员在楼下等你。","viDuNghia":"Người giao đồ ăn đang đợi bạn dưới nhà."},
-    {"chu":"客服","doc":"kèfú","nghia":"nhân viên chăm sóc khách hàng","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Dịch vụ","viDu":"有问题可以联系客服。","viDuNghia":"Có vấn đề thì có thể liên hệ chăm sóc khách hàng."},
+    {"chu":"客服","doc":"kèfú","nghia":"nhân viên chăm sóc khách hàng","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Dịch vụ","viDu":"有问题可以联系客服。","viDuNghia":"Có vấn đề thì có thể liên hệ chăm sóc khách hàng.","anh":"ai-tu-nhan-vien-cham-soc-khach-hang-8120"},
     {"chu":"导游","doc":"dǎoyóu","nghia":"hướng dẫn viên du lịch","loai":"n","cap":"HSK4","nhom":"Dịch vụ","viDu":"导游给我们介绍了这个城市的历史。","viDuNghia":"Hướng dẫn viên đã giới thiệu cho chúng tôi lịch sử của thành phố này.","anh":"ai-tu-huong-dan-vien-du-lich-c820"},
     {"chu":"理发师","doc":"lǐ fà shī","nghia":"thợ cắt tóc","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Dịch vụ","viDu":"我想请理发师帮我剪短一点儿。","viDuNghia":"Tôi muốn nhờ thợ cắt tóc cắt ngắn hơn một chút.","anh":"barber-pole"},
     {"chu":"美容师","doc":"měiróngshī","nghia":"chuyên viên làm đẹp","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Dịch vụ"},

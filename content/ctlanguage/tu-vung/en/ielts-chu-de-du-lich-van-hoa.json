@@ -172,7 +172,8 @@
         "in the peak season",
         "peak-season prices"
       ],
-      "ghiChu": "Đối lập: off-season / low season."
+      "ghiChu": "Đối lập: off-season / low season.",
+      "anh": "ai-tu-mua-cao-diem-43bc"
     },
     {
       "chu": "off-season",
@@ -185,7 +186,8 @@
       "cumTu": [
         "in the off-season",
         "off-season discounts"
-      ]
+      ],
+      "anh": "ai-tu-mua-thap-diem-e7c9"
     },
     {
       "chu": "staycation",

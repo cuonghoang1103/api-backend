@@ -30,7 +30,7 @@
     {"chu":"丸顔","doc":"まるがお","nghia":"mặt tròn","loai":"n","cap":"N3","capUoc":true,"nhom":"Khuôn mặt","viDu":"妹は丸顔だ。","viDuDoc":"いもうとはまるがおだ。","viDuNghia":"Em gái tôi có mặt tròn."},
     {"chu":"髪","doc":"かみ","nghia":"tóc","loai":"n","cap":"N5","nhom":"Tóc","viDu":"髪が長いですね。","viDuDoc":"かみがながいですね。","viDuNghia":"Tóc bạn dài quá nhỉ.","anh":"ai-tu-toc-e11a"},
     {"chu":"髪型","doc":"かみがた","nghia":"kiểu tóc","loai":"n","cap":"N2","capUoc":true,"nhom":"Tóc","viDu":"髪型を変えた。","viDuDoc":"かみがたをかえた。","viDuNghia":"Tôi đã đổi kiểu tóc.","anh":"ai-tu-kieu-toc-0654"},
-    {"chu":"前髪","doc":"まえがみ","nghia":"tóc mái","loai":"n","cap":"N4","capUoc":true,"nhom":"Tóc","viDu":"前髪を切った。","viDuDoc":"まえがみをきった。","viDuNghia":"Tôi đã cắt tóc mái."},
+    {"chu":"前髪","doc":"まえがみ","nghia":"tóc mái","loai":"n","cap":"N4","capUoc":true,"nhom":"Tóc","viDu":"前髪を切った。","viDuDoc":"まえがみをきった。","viDuNghia":"Tôi đã cắt tóc mái.","anh":"ai-tu-toc-mai-c14e"},
     {"chu":"ショートヘア","doc":"ショートヘア","nghia":"tóc ngắn","loai":"n","cap":"N4","capUoc":true,"nhom":"Tóc","viDu":"ショートヘアにした。","viDuDoc":"ショートヘアにした。","viDuNghia":"Tôi đã cắt tóc ngắn.","anh":"ai-tu-toc-ngan-0621"},
     {"chu":"ロングヘア","doc":"ロングヘア","nghia":"tóc dài","loai":"n","cap":"N4","capUoc":true,"nhom":"Tóc","anh":"ai-tu-toc-dai-0f6f"},
     {"chu":"黒髪","doc":"くろかみ","nghia":"tóc đen","loai":"n","cap":"N3","capUoc":true,"nhom":"Tóc","anh":"ai-tu-toc-den-f354"},

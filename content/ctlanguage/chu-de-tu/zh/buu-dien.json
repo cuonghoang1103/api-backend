@@ -16,7 +16,7 @@
     {"chu":"邮费","doc":"yóufèi","nghia":"cước bưu điện","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Gửi thư & bưu phẩm","viDu":"寄到国外需要多少邮费？","viDuNghia":"Gửi ra nước ngoài cần bao nhiêu cước phí?"},
     {"chu":"称重","doc":"chēngzhòng","nghia":"cân trọng lượng","loai":"v","cap":"HSK2","capUoc":true,"nhom":"Gửi thư & bưu phẩm","viDu":"包裹要先称重才能寄。","viDuNghia":"Bưu kiện phải cân trọng lượng trước khi gửi."},
     {"chu":"易碎品","doc":"yìsuìpǐn","nghia":"hàng dễ vỡ","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Gửi thư & bưu phẩm"},
-    {"chu":"挂号信","doc":"guàhàoxìn","nghia":"thư bảo đảm","loai":"n","cap":"HSK2","capUoc":true,"nhom":"Gửi thư & bưu phẩm","viDu":"我想寄一封挂号信。","viDuNghia":"Tôi muốn gửi một lá thư bảo đảm."},
+    {"chu":"挂号信","doc":"guàhàoxìn","nghia":"thư bảo đảm","loai":"n","cap":"HSK2","capUoc":true,"nhom":"Gửi thư & bưu phẩm","viDu":"我想寄一封挂号信。","viDuNghia":"Tôi muốn gửi một lá thư bảo đảm.","anh":"ai-tu-thu-bao-dam-cb33"},
     {"chu":"平信","doc":"píngxìn","nghia":"thư thường","loai":"n","cap":"HSK2","capUoc":true,"nhom":"Gửi thư & bưu phẩm","viDu":"平信比快递便宜。","viDuNghia":"Thư thường rẻ hơn gửi nhanh."},
     {"chu":"保价","doc":"bǎo jià","nghia":"khai giá bưu gửi","loai":"v","cap":"HSK2","capUoc":true,"nhom":"Gửi thư & bưu phẩm","viDu":"这个包裹要保价吗？","viDuNghia":"Bưu kiện này có khai giá không?"},
     {"chu":"收","doc":"shōu","nghia":"nhận","loai":"v","cap":"HSK2","nhom":"Giao nhận hàng","viDu":"你收到我的信了吗？","viDuNghia":"Bạn đã nhận được thư của tôi chưa?","anh":"ai-tu-nhan-852d"},

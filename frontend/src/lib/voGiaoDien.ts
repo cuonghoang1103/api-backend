@@ -13,7 +13,7 @@ export type KhoaVo = 'nhat' | 'anh' | 'trung';
 
 export const TEN_KHOA_VO: Record<KhoaVo, string> = { nhat: 'Tiếng Nhật', anh: 'Tiếng Anh', trung: 'Tiếng Trung' };
 /** Khoá nào thật sự có hai bản thì mới hiện ô chọn ở trang admin. */
-export const KHOA_DA_CO_BAN_MOI: readonly KhoaVo[] = ['nhat', 'anh'];
+export const KHOA_DA_CO_BAN_MOI: readonly KhoaVo[] = ['nhat', 'anh', 'trung'];
 /**
  * Bản dùng khi admin chưa đặt gì. Tiếng Anh thành 'moi' từ 22/12/2026, sau khi chủ web xem và đồng ý đưa cả năm tập lên.
  * Phải khớp GIAO_DIEN_MAC_DINH.voKhoa ở src/services/giaoDien/giaoDienWeb.ts.

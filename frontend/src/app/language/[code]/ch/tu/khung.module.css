@@ -1,0 +1,15 @@
+/* Bộ màu --lh-* của khoá Trung khi dùng giao diện mới: ngăn mục lục, công cụ, khung CuongMini. Lặp .khung để thắng `html.theme-dark .root`. */
+.khung.khung {
+  --lh-bg: #f4ecdc; --lh-surface: #fbf6ec; --lh-surface-2: #eadfca; --lh-ink: #2a0f08; --lh-ink-2: #44241a; --lh-ink-3: #654538; --lh-line: #d3c2a4;
+  --lh-accent: #a01c10; --lh-accent-ink: #ffffff; --lh-accent-soft: #f7dfd4; --lh-good: #245537; --lh-good-soft: #dcebdc; --lh-bad: #a01c10; --lh-bad-soft: #f7dcd4; --lh-warn-soft: #fbeebc;
+  background: #1d0c08;
+}
+:global(html.theme-dark) .khung.khung {
+  --lh-bg: #1b0f0b; --lh-surface: #2a1812; --lh-surface-2: #3a231a; --lh-ink: #f8ecdb; --lh-ink-2: #e4d0bc; --lh-ink-3: #c9b09b; --lh-line: #523427;
+  --lh-accent: #ff9d83; --lh-accent-ink: #1b0f0b; --lh-accent-soft: rgba(255, 157, 131, 0.14); --lh-good: #93d3a7; --lh-good-soft: rgba(147, 211, 167, 0.14); --lh-bad: #ff9d83; --lh-bad-soft: rgba(255, 157, 131, 0.14); --lh-warn-soft: rgba(255, 210, 58, 0.12);
+  background: #1d0c08;
+}
+.khung.khung [class*='_turnQ_'] { background: var(--lh-accent); color: var(--lh-accent-ink); }
+.khung.khung [class*='_tutorHead_'] { gap: 5px; padding-inline: 10px 6px; }
+.khung.khung [class*='_thGoi_'] { padding-inline: 11px; }
+.khung.khung [class*='_tutorInput_']::placeholder { color: var(--lh-ink-3); opacity: 1; }

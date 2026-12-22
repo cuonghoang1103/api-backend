@@ -1,0 +1,54 @@
+/* Phần luyện của tủ chữ (LuyenTu): bốc chữ rồi viết, cân thanh điệu. Đứng ngoài tờ giấy bài học nên tự mang nền của mình. */
+.luyen { color: #2a0f08; font-size: 18px; line-height: 1.4; }
+.dau { display: flex; flex-wrap: wrap; gap: 9px; padding: 20px 0 16px; }
+.the {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 6px 17px; border-radius: 4px; background: url(./anh/go.webp) 50% 50%/420px; color: #371406; font-size: 16.5px; font-weight: 700; line-height: 1.2;
+  text-shadow: 0 1px 0 rgba(255, 232, 196, 0.55); box-shadow: 0 1px 0 rgba(255, 236, 205, 0.65) inset, 0 -2px 1px rgba(60, 20, 4, 0.5) inset, 0 3px 3px rgba(12, 4, 2, 0.5);
+}
+.the:hover { filter: brightness(1.09); }
+.the:disabled { filter: grayscale(0.5) brightness(0.9); }
+.son, .the[aria-pressed='true'] { background: linear-gradient(rgba(150, 18, 14, 0.9), rgba(120, 10, 10, 0.93)), url(./anh/go.webp) 50% 50%/420px; color: #ffe3a8; text-shadow: 0 1px 1px rgba(50, 0, 0, 0.9); }
+.hai { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 24px; align-items: start; padding: clamp(14px, 2.4cqw, 30px); background: linear-gradient(rgba(50, 14, 6, 0.55), rgba(40, 9, 4, 0.7)), url(./anh/go.webp) 0 0/420px; box-shadow: 0 4px 12px rgba(20, 6, 2, 0.5); }
+.giay { min-width: 0; padding: 26px 7% 28px; background: url(./anh/giay_do.webp) 0 0/100% 100%; filter: drop-shadow(3px 7px 8px rgba(15, 6, 2, 0.45)); }
+.giay h2 { margin: 2px 0 14px; font-size: clamp(25px, 2.8cqw, 36px); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; outline: none; text-wrap: balance; }
+.thu { font-size: 16.5px; font-weight: 600; }
+.oViet { width: min(100%, 340px); margin: 0 auto; }
+.oChon { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center; aspect-ratio: 1; padding: 0 5%; border: 3px solid #b5251a; background: linear-gradient(#b5251a, #b5251a) 50% 0/1px 100% no-repeat, linear-gradient(#b5251a, #b5251a) 0 50%/100% 1px no-repeat; }
+.oChon button { display: grid; place-items: center; aspect-ratio: 1; }
+.khoi { display: grid; place-items: center; width: 100%; aspect-ratio: 1; background: url(./anh/khoi.webp) 50% 50%/152% 152%; }
+.khoi > span { color: #3b1508; font-size: clamp(44px, 6cqw, 84px); line-height: 1; text-shadow: 0 1px 0 rgba(255, 232, 196, 0.6), 0 -1px 1px rgba(30, 8, 0, 0.75); }
+.loi { min-height: 84px; margin-top: 14px; font-size: 18.5px; text-align: center; }
+.loi p { max-width: 40ch; margin: 0 auto; }
+.pin { display: block; font-size: 31px; font-weight: 700; line-height: 1.2; }
+.viec { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+.khay { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.khay button { display: grid; justify-items: center; gap: 5px; padding: 4px; transition: transform 0.2s; }
+.khay button:not(:disabled):hover { transform: translateY(-4px); }
+.khay button:disabled { opacity: 0.6; }
+.khay button[data-lay] .khoi { filter: brightness(1.18) saturate(1.4); }
+.khay .khoi > span { font-size: clamp(34px, 4cqw, 58px); }
+.khay small { padding: 2px 8px 3px; background: #f4ecdc; font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center; }
+
+.tuong { background: linear-gradient(rgba(60, 74, 64, 0.1), rgba(60, 74, 64, 0.1)), #6f867a url(./anh/tuong.webp) 50% 0/cover; }
+.can { --goc: 0deg; --r: 14; position: relative; width: 100%; aspect-ratio: 1000 / 620; container-type: inline-size; }
+.day { position: absolute; left: 61.4%; top: -30px; width: 3px; height: calc(25% + 24px); background: linear-gradient(90deg, #5d0d08, #a3281b, #4a0805); }
+.don { position: absolute; left: 15%; top: 22%; width: 82%; height: auto; transform: rotate(var(--goc)); transform-origin: 56.73% 50%; z-index: 3; }
+/* tâm đòn (61.5%, 27%); đĩa cách tâm 2,55 đơn vị bên trái, quả cân --u đơn vị bên phải; 1 đơn vị = 15,77cqw */
+.dia, .qua { position: absolute; z-index: 2; }
+.dia { left: calc(61.5cqw - 2.55 * 15.77cqw * cos(var(--goc))); top: calc(18.4cqw - 2.1cqw - 2.55 * 15.77cqw * sin(var(--goc))); width: 27.6%; transform: translateX(-50%); }
+.qua { left: calc(61.5cqw + var(--u) * 15.77cqw * cos(var(--goc))); top: calc(18.4cqw - 1cqw + var(--u) * 15.77cqw * sin(var(--goc))); width: 12.6%; transform: translateX(-50%); transition: left 0.4s; }
+.dia img, .qua img, .bonQua img { display: block; width: 100%; height: auto; }
+.dia .khoi { position: absolute; left: 29%; bottom: 17%; width: 42%; }
+.dia .khoi > span { font-size: 8cqw; }
+.qua b { position: absolute; left: 0; right: 0; top: 66%; text-align: center; font-size: 4.4cqw; font-weight: 700; line-height: 1; color: #3a1c02; }
+.bonQua { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2%; max-width: 520px; margin: 6px auto 0; }
+.bonQua button { position: relative; container-type: inline-size; padding-bottom: 26px; transition: transform 0.25s; }
+.bonQua button[data-chon] { transform: translateY(-9px); }
+.bonQua button:disabled:not([data-chon]) { opacity: 0.6; }
+.bonQua b { position: absolute; left: 0; right: 0; top: calc((100% - 26px) * 0.62); text-align: center; font-size: 24cqw; font-weight: 700; line-height: 1; color: #3a1c02; text-shadow: 0 1px 0 rgba(255, 235, 170, 0.75); }
+.bonQua small { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); padding: 2px 7px 3px; background: #f4ecdc; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.duong { display: block; }
+.nguon { margin-top: 14px; font-size: 14px; line-height: 1.4; }
+.nguon a { text-decoration: underline; text-underline-offset: 2px; }
+.giay[data-lac] { animation: lac 0.4s ease-in-out; }
+@keyframes lac { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }

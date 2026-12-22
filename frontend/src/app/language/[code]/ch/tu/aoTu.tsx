@@ -33,6 +33,7 @@ const AO_TU: Ao = {
     { ma: 'can', ten: 'Cân thanh điệu', mo: 'Nghe người bản xứ, đặt đúng quả cân cho từng thanh.' },
   ]),
   KhungLuyen: LuyenTu,
+  tiengXong: 'chieng',
 };
 
 export default function BaiTu(p: VoBaiProps) {

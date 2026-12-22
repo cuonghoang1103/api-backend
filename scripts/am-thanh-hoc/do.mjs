@@ -4,17 +4,17 @@
  *   node scripts/am-thanh-hoc/do.mjs [thư-mục-ghi-WAV]
  * Đích ở mức Vừa: tiếng thường −21, tiếng nhẹ −25, nền −36 LUFS. Cột "hệ số nên đặt" là `to` cần ghi vào tieng.ts.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
 
 export const TEN = {
-  tauVao: 'Nhat 1 - Tau vao ga', lenTau: 'Nhat 2 - Len tau roi ga', doiGa: 'Nhat 3 - Doi ga bien lat', dongDau: 'Nhat 4 - Dong dau', congDung: 'Nhat 5 - Cong soat ve dung', congSai: 'Nhat 6 - Cong soat ve sai', mayVe: 'Nhat 7 - May ban ve luu lich', trongToa: 'Nhat 8 - Nen trong toa',
-  datKim: 'Anh 1 - Dat kim xuong dia', gatCan: 'Anh 2 - Nhac can', buiDia: 'Anh 3 - Nen bui dia', rutBia: 'Anh 4 - Lat chong dia', cassette: 'Anh 5 - Phim cassette', diaXuoc: 'Anh 6 - Dia xuoc khi sai', mayBam: 'Anh 7 - May bam khi hoc xong', butKhoanh: 'Anh 8 - But khoanh lich',
-  nganGo: 'Trung 1 - Keo ngan go', khoiGo: 'Trung 2 - Khoi go cham nhau', butLong: 'Trung 3 - But long tren giay', canDong: 'Trung 4 - Can dong ngan', chieng: 'Trung 5 - Chieng khi hoc xong', chuongGio: 'Trung 6 - Chuong gio', amSoi: 'Trung 7 - Nen am soi',
+  tauVao: 'Nhật 1 - Tàu vào ga', lenTau: 'Nhật 2 - Lên tàu, rời ga', doiGa: 'Nhật 3 - Đổi ga, biển lật', dongDau: 'Nhật 4 - Đóng dấu', congDung: 'Nhật 5 - Cổng soát vé, đúng', congSai: 'Nhật 6 - Cổng soát vé, sai', mayVe: 'Nhật 7 - Máy bán vé, lưu lịch', trongToa: 'Nhật 8 - Nền trong toa',
+  datKim: 'Anh 1 - Đặt kim xuống đĩa', gatCan: 'Anh 2 - Nhấc cần', buiDia: 'Anh 3 - Nền bụi đĩa', rutBia: 'Anh 4 - Lật chồng đĩa', cassette: 'Anh 5 - Phím cassette', diaXuoc: 'Anh 6 - Đĩa xước khi sai', mayBam: 'Anh 7 - Máy bấm khi học xong', butKhoanh: 'Anh 8 - Bút khoanh lịch',
+  nganGo: 'Trung 1 - Kéo ngăn gỗ', dayNgan: 'Trung 2 - Đẩy ngăn vào', khoiGo: 'Trung 3 - Khối gỗ chạm nhau', butLong: 'Trung 4 - Bút lông trên giấy', canDong: 'Trung 5 - Cân đồng ngân', goiThuoc: 'Trung 6 - Đặt gói thuốc, chọn ngày', chieng: 'Trung 7 - Chiêng khi học xong', chuongGio: 'Trung 8 - Chuông gió', amSoi: 'Trung 9 - Nền ấm sôi',
 };
-const DICH = { tauVao: -19, lenTau: -19, trongToa: -36, buiDia: -36, amSoi: -36, doiGa: -23, congSai: -24, dongDau: -22, mayVe: -24, mayBam: -23.5, gatCan: -25, cassette: -25, khoiGo: -24, butLong: -26, butKhoanh: -25, canDong: -23, chieng: -21, chuongGio: -23 };
+const DICH = { tauVao: -19, lenTau: -19, trongToa: -36, buiDia: -36, amSoi: -36, doiGa: -23, congSai: -24, dongDau: -22, mayVe: -24, mayBam: -23.5, gatCan: -25, cassette: -25, khoiGo: -24, dayNgan: -23, goiThuoc: -24, butLong: -26, butKhoanh: -25, canDong: -23, chieng: -21, chuongGio: -23 };
 
 function loc(x, b, a) { const y = new Float64Array(x.length); let x1 = 0, x2 = 0, y1 = 0, y2 = 0; for (let i = 0; i < x.length; i++) { const v = b[0] * x[i] + b[1] * x1 + b[2] * x2 - a[0] * y1 - a[1] * y2; x2 = x1; x1 = x[i]; y2 = y1; y1 = v; y[i] = v; } return y; }
 function trongSoK(x, fs) {
@@ -63,5 +63,16 @@ for (const ten of Object.keys(TEN)) {
   }
   bang.push(xau);
 }
-console.table(bang);
+const TEP = [];
+for (const [ten, ds] of await p.evaluate(() => Object.entries(T.TIENG).filter(([, v]) => v.tep).map(([k, v]) => [k, v.tep]))) {
+  for (const [i, [tep, to]] of ds.entries()) {
+    const b64 = readFileSync(new URL(`../../frontend/public/sounds/khoa-hoc/${tep}.mp3`, import.meta.url)).toString('base64');
+    const x = new Float32Array(await p.evaluate(async ([s, k]) => { const b = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(Uint8Array.from(atob(s), (c) => c.charCodeAt(0)).buffer); return [...T.gotTep(b, k).getChannelData(0)]; }, [b64, to]));
+    const L = lufs([x], 44100), dinh = x.reduce((a, v) => Math.max(a, Math.abs(v)), 0), f = pho(x, 44100);
+    const he = Math.min(to * 10 ** (((DICH[ten] ?? -21) - L) / 20), (to * 0.63) / dinh); // đỉnh không quá −4 dBFS dù tiếng rất ngắn
+    TEP.push({ ten, tep, dai: +(x.length / 44100).toFixed(2), LUFS: +L.toFixed(1), 'đỉnh dBFS': +(20 * Math.log10(dinh)).toFixed(1), 'tâm phổ Hz': Math.round(f.tam), 'hệ số nên đặt': +he.toFixed(2) });
+    if (ra) writeFileSync(join(ra, `${TEN[ten]} (thu thật${ds.length > 1 ? ` ${i + 1}` : ''}).wav`), wav([x], 44100));
+  }
+}
+console.table(bang); console.table(TEP);
 await tr.close();

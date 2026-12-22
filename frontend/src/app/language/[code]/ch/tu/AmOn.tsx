@@ -2,6 +2,7 @@
 
 /** Ấm đất "Sắc lại chữ cũ": lật từng từ của các bài đã học, tự chấm nhớ / chưa nhớ, hẹn ngày gặp lại (onChu.ts). */
 import { useEffect, useMemo, useState } from 'react';
+import { keu, useIm } from '@/lib/amThanhHoc';
 import Link from 'next/link';
 import { play } from '@/components/sach-hoc/audio';
 import type { Course } from '@/components/sach-hoc/course';
@@ -21,8 +22,10 @@ export function AmOn({ course, done, sanSang, furi }: { course: Course; done: st
   const ds = useMemo(() => (sanSang ? tuDaHoc(course, done) : []), [course, done, sanSang]);
   const luot = useMemo(() => (homNay ? toiLuot(ds, kho, homNay) : []), [ds, kho, homNay]);
   const tu = luot[0];
+  const im = useIm();
   const cham = (nho: boolean) => {
     if (!tu) return;
+    keu(nho && luot.length === 1 ? 'chuongGio' : 'khoiGo'); // chữ cuối của hôm nay: chuông gió
     const k = chamOn(kho, tu.w, nho, homNay);
     setKho(k); ghiKho(course.storageKey, k); setLat(false);
     setBao(nho ? `Nhớ rồi. Gặp lại ${tran(tu.w)} sau ${GIAN[k[tu.w].nac - 1]} ngày.` : `Chưa nhớ. Mai gặp lại ${tran(tu.w)}.`);
@@ -36,7 +39,7 @@ export function AmOn({ course, done, sanSang, furi }: { course: Course; done: st
           <>
             <div lang="zh" className={s.amChu} key={tu.w} style={{ fontSize: `min(${[...tran(tu.w)].length > 2 ? 48 : 76}px, 17cqw)` }}>{tran(tu.w)}</div>
             <p className={s.amNghia} aria-live="polite">{lat ? <><b>{tu.ipa}</b>, {tran(tu.vi)}</> : furi ? 'Đọc to lên, rồi xem mình nhớ đúng không.' : 'Bạn còn nhớ chứ?'}</p>
-            <div className={s.hang}>
+            <div className={s.hang} {...im}>
               {lat ? (
                 <>
                   <button type="button" className={`${s.the} ${s.son}`} onClick={() => cham(true)}>Nhớ rồi</button>

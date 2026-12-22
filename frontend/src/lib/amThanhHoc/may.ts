@@ -5,7 +5,8 @@
 import { dangCoLuotPhat, dangPhatTieng } from '@/components/sach-hoc/audio';
 import { dangGhiAm, ngheGhiAm } from '@/components/sach-hoc/useMicro';
 import { doanPhat, duocKeu, heSo } from './quyTac';
-import { ketXuat, TIENG, type TenTieng } from './tieng';
+import { tepTinh } from '@/components/sach-hoc/moiTruong';
+import { gotTep, ketXuat, TIENG, type TenTieng } from './tieng';
 import { dangIm, mucDang, type LuaKeu } from './index';
 
 type Dang = { ten: TenTieng; s: AudioBufferSourceNode; g: GainNode; mo?: boolean };
@@ -18,10 +19,22 @@ let nhip: ReturnType<typeof setInterval> | undefined, ngu: ReturnType<typeof set
 let nen: { ten: TenTieng; d?: Dang } | null = null;
 const TOI_DA = 4;
 
+async function dung(ten: TenTieng, ban: number): Promise<AudioBuffer> {
+  const ds = TIENG[ten].tep, t = ds?.[ban % ds.length];
+  if (t) {
+    try {
+      const r = await fetch(tepTinh(`/sounds/khoa-hoc/${t[0]}.mp3`));
+      if (r.ok) return gotTep(await new OfflineAudioContext(1, 1, 44100).decodeAudioData(await r.arrayBuffer()), t[1]);
+    } catch { /* mất mạng: dùng bản tổng hợp */ }
+  }
+  return ketXuat(ten, ban * 97 + ten.length * 13 + ten.charCodeAt(0));
+}
+/** Số bản khác nhau của một tiếng. */
+const soBan = (ten: TenTieng) => TIENG[ten].tep?.length ?? 2;
 function lay(ten: TenTieng, ban: number): Promise<AudioBuffer> {
   const k = `${ten}:${ban}`;
   let p = kho.get(k);
-  if (!p) { p = ketXuat(ten, ban * 97 + ten.length * 13 + ten.charCodeAt(0)); kho.set(k, p); p.then((b) => san.set(k, b), () => kho.delete(k)); }
+  if (!p) { p = dung(ten, ban); kho.set(k, p); p.then((b) => san.set(k, b), () => kho.delete(k)); }
   return p;
 }
 /** Dựng sẵn vài tiếng sắp dùng, lần lượt cho nhẹ máy. */
@@ -93,7 +106,8 @@ export async function phat(a: AudioContext, ten: TenTieng, o: LuaKeu): Promise<b
   lan.set(ten, bam);
   dungMay(a);
   if (m0()) return false;
-  const ban = Math.random() < 0.5 && san.has(`${ten}:1`) ? 1 : 0;
+  const n = soBan(ten), nhom = Array.from({ length: n }, (_, i) => i).filter((i) => i === 0 || san.has(`${ten}:${i}`));
+  const ban = nhom[Math.floor(Math.random() * nhom.length)];
   const b = san.get(`${ten}:${ban}`) ?? await lay(ten, ban);
   if (!(await thuc(a)) || m0() || !tong) return false;
   const cho = performance.now() / 1000 - bam;
@@ -102,7 +116,7 @@ export async function phat(a: AudioContext, ten: TenTieng, o: LuaKeu): Promise<b
   const sau = it ? 0 : Math.max(0, (o.sau ?? 0) - cho);
   const d = doanPhat(b.duration, { tre: o.daChay?.() ?? 0, it, gon: T.gon });
   if (!d) return false;
-  if (!san.has(`${ten}:1`)) void lay(ten, 1).catch(() => undefined); // bản thứ hai cho lần sau khỏi giống hệt
+  for (let i = 1; i < n; i++) void lay(ten, i).catch(() => undefined); // các bản khác cho lần sau khỏi giống hệt
   dang.filter((x) => x.ten === ten).forEach((x) => tat(x));
   while (dang.length >= TOI_DA) tat(dang[0]);
   const s = a.createBufferSource(), g = a.createGain(), t = a.currentTime + sau, lech = T.lech ?? 0.03;

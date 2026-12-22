@@ -82,6 +82,8 @@ export type LoaiTieng = {
   /** Tiếng nền chạy vòng. */
   vong?: boolean;
   haiKenh?: boolean;
+  /** Bản thu thật (Kenney, CC0) trong public/sounds/khoa-hoc: [tên tệp, hệ số]. Có thì dùng, `xep` là đường lùi khi không tải được. */
+  tep?: readonly (readonly [string, number])[];
 };
 const dn = <T extends Record<string, LoaiTieng>>(x: T) => x as { [K in keyof T]: LoaiTieng };
 
@@ -196,9 +198,9 @@ export const TIENG = dn({
     },
   },
   /** Lật một đĩa trong chồng: bìa cọ bìa rồi đập nhẹ. */
-  rutBia: { dai: 0.42, to: 0.89, gian: 0.08, lech: 0.07, xep: (b) => { b.on(0, { f: 950, q: 0.7, toi: [[0.14, 2500]] }, [[0, 0], [0.04, 0.24], [0.12, 0.3], [0.165, 0]]); b.cham(0.16, 0.5, [[205, 0.9, 0.024], [460, 0.5, 0.014], [980, 0.2, 0.008]], 1300, 0.016); b.cham(0.225, 0.14, [[260, 0.8, 0.018]], 1700); } },
+  rutBia: { tep: [['giay', 1.22], ['dat', 1.12]], dai: 0.42, to: 0.89, gian: 0.08, lech: 0.07, xep: (b) => { b.on(0, { f: 950, q: 0.7, toi: [[0.14, 2500]] }, [[0, 0], [0.04, 0.24], [0.12, 0.3], [0.165, 0]]); b.cham(0.16, 0.5, [[205, 0.9, 0.024], [460, 0.5, 0.014], [980, 0.2, 0.008]], 1300, 0.016); b.cham(0.225, 0.14, [[260, 0.8, 0.018]], 1700); } },
   /** Phím máy cassette: ấn xuống, lẫy cài. */
-  cassette: { dai: 0.3, to: 0.44, xep: (b) => { b.cham(0, 0.3, NHUA, 1800); b.cham(0.055, 0.8, [[290, 0.9, 0.018], [780, 0.6, 0.012], [1900, 0.35, 0.007]], 2400); b.not(0.058, 3350, 0.03, 0.025); } },
+  cassette: { tep: [['nut', 1]], dai: 0.3, to: 0.44, xep: (b) => { b.cham(0, 0.3, NHUA, 1800); b.cham(0.055, 0.8, [[290, 0.9, 0.018], [780, 0.6, 0.012], [1900, 0.35, 0.007]], 2400); b.not(0.058, 3350, 0.03, 0.025); } },
   /** Kim trượt rãnh: ngắn, tối tiếng, không rít. */
   diaXuoc: { dai: 0.44, to: 1.07, gian: 0.3, xep: (b) => { b.on(0, { f: 620, q: 2.6, toi: [[0.1, 2300], [0.24, 760]] }, [[0, 0], [0.02, 0.5], [0.1, 0.62], [0.13, 0.2], [0.17, 0.5], [0.25, 0]]); b.not(0, 190, 0, 0, { k: 'sawtooth', loc: 1600, toi: [[0.1, 520], [0.24, 170]], dem: [[0, 0], [0.02, 0.07], [0.1, 0.09], [0.13, 0.02], [0.17, 0.07], [0.25, 0]] }); b.cham(0.27, 0.2, [[95, 1, 0.03], [210, 0.5, 0.02]], 900); } },
   /** Máy bấm ghim: ấn lò xo, phập, tay bấm bật lên. */
@@ -209,6 +211,7 @@ export const TIENG = dn({
   /* ── Tủ trăm chữ (tiếng Trung) ── */
   /** Kéo ngăn: gỗ cọ gỗ, khựng nhẹ, chạm chốt, quai đồng rung. */
   nganGo: {
+    tep: [['keo', 0.51]],
     dai: 0.85, to: 0.58, gian: 0.2,
     xep: (b) => {
       b.cham(0, 0.2, [[1450, 0.5, 0.03], [2380, 0.4, 0.04]], 2500);
@@ -217,10 +220,14 @@ export const TIENG = dn({
       b.cham(0.5, 0.7, GO, 900, 0.018); b.not(0.51, 2380, 0.05, 0.06); b.not(0.51, 3550, 0.025, 0.04); b.cham(0.6, 0.14, GO, 1400);
     },
   },
+  /** Đẩy ngăn vào: trượt ngắn rồi chạm vách. */
+  dayNgan: { tep: [['dong', 0.36]], dai: 0.6, to: 0.43, gian: 0.2, xep: (b) => { b.on(0, { f: 560, q: 1, toi: [[0.24, 420]] }, [[0, 0], [0.04, 0.3], [0.2, 0.4], [0.26, 0]]); b.cham(0.26, 0.8, GO, 800, 0.02); b.cham(0.33, 0.16, GO, 1200); } },
+  /** Đặt gói thuốc xuống mặt bàn (chọn ngày học). */
+  goiThuoc: { tep: [['buoc', 0.87]], dai: 0.4, to: 0.64, xep: (b) => { b.on(0, { f: 1900, q: 0.7 }, [[0, 0], [0.02, 0.2], [0.1, 0]]); b.cham(0.07, 0.5, GO, 900, 0.02); } },
   /** Hai khối gỗ ghép vào nhau. */
-  khoiGo: { dai: 0.3, to: 0.4, lech: 0.06, xep: (b) => { b.cham(0, 0.8, KHOI_GO, 1900, 0.008); b.cham(0.062 + b.r() * 0.014, 0.3, KHOI_GO, 2300, 0.006); } },
+  khoiGo: { tep: [['khoi', 0.71]], dai: 0.3, to: 0.4, lech: 0.06, xep: (b) => { b.cham(0, 0.8, KHOI_GO, 1900, 0.008); b.cham(0.062 + b.r() * 0.014, 0.3, KHOI_GO, 2300, 0.006); } },
   /** Một nét bút lông trên giấy xuyến. */
-  butLong: { dai: 0.6, to: 0.38, gian: 0.12, lech: 0.08, xep: (b) => { b.on(0, { f: 1300, q: 0.6, toi: [[0.2, 2300], [0.5, 1200]] }, [[0, 0], [0.06, 0.2], [0.24, 0.34], [0.4, 0.2], [0.54, 0]]); b.on(0, { k: 'highpass', f: 5200 }, [[0, 0], [0.2, 0.05], [0.5, 0]]); b.cham(0, 0.05, GO, 700); } },
+  butLong: { tep: [['but0', 0.37], ['but1', 0.3], ['but2', 0.29]], dai: 0.6, to: 0.38, gian: 0.12, lech: 0.08, xep: (b) => { b.on(0, { f: 1300, q: 0.6, toi: [[0.2, 2300], [0.5, 1200]] }, [[0, 0], [0.06, 0.2], [0.24, 0.34], [0.4, 0.2], [0.54, 0]]); b.on(0, { k: 'highpass', f: 5200 }, [[0, 0], [0.2, 0.05], [0.5, 0]]); b.cham(0, 0.05, GO, 700); } },
   /** Đĩa cân đồng khẽ chạm: hai đĩa lệch nhau một chút nên tiếng ngân có sóng. */
   canDong: { dai: 2.2, to: 0.19, gian: 0.2, lech: 0.02, xep: (b) => { ([[1244, 0.4, 0.42], [1249, 0.28, 0.4], [2905, 0.16, 0.24], [4690, 0.07, 0.12]] as const).forEach(([f, v, t]) => b.not(0, f, v, t, { vao: 0.003 })); b.on(0, { f: 3600, q: 1 }, [[0, 0], [0.001, 0.12], [0.014, 0]]); b.not(0.2, 1318, 0.08, 0.3, { vao: 0.004 }); } },
   /** Chiêng nhỏ khi xong một phần: gõ mềm, cao độ chùng xuống. */
@@ -256,5 +263,17 @@ export async function ketXuat(ten: TenTieng, hat: number, sr = 44100): Promise<A
   const m = NOI * sr, v = new AudioBuffer({ length: n - m, numberOfChannels: 1, sampleRate: sr }), x = b.getChannelData(0), y = v.getChannelData(0);
   y.set(x.subarray(0, n - m));
   for (let i = 0; i < m; i++) { const a = ((i / m) * Math.PI) / 2; y[i] = x[i] * Math.sin(a) + x[n - m + i] * Math.cos(a); }
+  return v;
+}
+
+/** Bản thu thật: bỏ khoảng lặng đầu tệp MP3 (đệm của bộ nén, mỗi trình duyệt một khác), nhân hệ số, hai đầu về 0. */
+export function gotTep(b: AudioBuffer, to: number): AudioBuffer {
+  const x = b.getChannelData(0), sr = b.sampleRate;
+  let a = 0, z = x.length - 1;
+  while (a < z && Math.abs(x[a]) < 0.004) a++;
+  while (z > a && Math.abs(x[z]) < 0.0015) z--;
+  a = Math.max(0, a - Math.round(sr * 0.002));
+  const n = z - a + 1, v = new AudioBuffer({ length: n, numberOfChannels: 1, sampleRate: sr }), y = v.getChannelData(0), vao = Math.round(sr * 0.002), het = Math.min(n >> 1, Math.round(sr * 0.03));
+  for (let i = 0; i < n; i++) y[i] = x[a + i] * to * Math.min(1, i / vao, (n - 1 - i) / het);
   return v;
 }

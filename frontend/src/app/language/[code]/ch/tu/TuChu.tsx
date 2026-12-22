@@ -15,6 +15,7 @@ import { ghiTruyVan } from '@/components/sach-hoc/moiTruong';
 import { NenKhungCanh } from '@/components/sach-hoc/vo/khung-canh/NenKhungCanh';
 import { NutKhungCanh } from '@/components/sach-hoc/vo/khung-canh/NutKhungCanh';
 import { useKhungCanh } from '@/components/sach-hoc/vo/khung-canh/useKhungCanh';
+import { keu, useIm } from '@/lib/amThanhHoc';
 import { ANH } from './anh';
 import { AmOn } from './AmOn';
 import { hanPhan, nganCua, tenPhan } from './chuTu';
@@ -52,10 +53,12 @@ export default function TuChu(p: TongQuanProps) {
   const nut = useRef<(HTMLButtonElement | null)[]>([]);
   const hen = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => { clearTimeout(hen.current); stopAudio(); }, []);
+  const im = useIm();
   const keo = (i: number) => {
     clearTimeout(hen.current);
     setZoom(i);
     const it = itChuyenDong();
+    keu('nganGo', { sau: 0.2 }); // lại gần tủ trước, ngăn mở ở giây 0,43
     hen.current = setTimeout(() => {
       setMo(i);
       phong.current?.scrollIntoView({ block: 'start', behavior: it ? 'auto' : 'smooth' });
@@ -64,6 +67,7 @@ export default function TuChu(p: TongQuanProps) {
   };
   const day = useCallback(() => {
     clearTimeout(hen.current); stopAudio();
+    keu('dayNgan');
     const i = mo;
     setMo(null); setZoom(null);
     if (i !== null) requestAnimationFrame(() => nut.current[i]?.focus({ preventScroll: true }));
@@ -103,7 +107,7 @@ export default function TuChu(p: TongQuanProps) {
           </picture>
           {/* Cửa sổ trên tường: nhìn ra đúng khung cảnh người học đang chọn. */}
           <div className={s.cuaSo} aria-hidden><div className={s.ngoaiTroi}><NenKhungCanh kc={kc} kieu="bai" /></div></div>
-          <ol className={s.cacNgan}>
+          <ol className={s.cacNgan} {...im}>
             {ngan.map((n, i) => {
               const dan = !n.co.length, day0 = sanSang && xong[i];
               return (
@@ -129,7 +133,7 @@ export default function TuChu(p: TongQuanProps) {
           <div className={s.loi}>
             <h1>Tủ trăm chữ</h1>
             <p className={s.giay}>Mỗi ngăn là một bài. Kéo ra học, học xong thì ngăn đầy chữ.</p>
-            <button type="button" className={`${s.the} ${s.son} ${s.to}`} onClick={() => keo(tiep)}>
+            <button type="button" className={`${s.the} ${s.son} ${s.to}`} {...im} onClick={() => keo(tiep)}>
               <span>{sanSang && xong.some(Boolean) ? 'Học tiếp' : 'Bắt đầu'}: Bài {ngan[tiep].so}, {ngan[tiep].ten.split(/[,—]/)[0].trim()}</span>
             </button>
           </div>
@@ -138,7 +142,7 @@ export default function TuChu(p: TongQuanProps) {
         {cur && mo !== null && (
           <div className={s.mo} role="dialog" aria-label={`Bài ${cur.so}: ${cur.ten}`}>
             <div className={s.moDau}>
-              <button type="button" className={s.the} onClick={day}>Đẩy ngăn vào</button>
+              <button type="button" className={s.the} {...im} onClick={day}>Đẩy ngăn vào</button>
               <h2 ref={tieuDe} tabIndex={-1}>Bài {cur.so}: {cur.ten}</h2>
               {cur.cau && <button type="button" lang="zh" className={s.cau} aria-label={`Nghe: ${cur.cau}`} onClick={() => void play({ text: cur.cau })}>{cur.cau}</button>}
               {cur.co.length > 0 && <button type="button" className={`${s.the} ${s.son}`} onClick={() => onOpenDay(cur.d.n)}>Mở sách bài này</button>}

@@ -30,12 +30,13 @@ test('noiKhongCo: nhận câu từ chối thật, không nhận câu bịa có c
 test('dungNgonNgu: bỏ khối mã, chịu được một câu trích khác tiếng', () => {
   assert.equal(dungNgonNgu('React gọi hàm component để tính JSX, rồi commit áp thay đổi vào DOM.', false), true);
   assert.equal(dungNgonNgu('React calls your component to compute JSX, then commits the change to the DOM.', false), false);
+  assert.equal(dungNgonNgu('1.032 byte', false), true, 'quá ngắn thì không kết luận');
   assert.equal(dungNgonNgu('The lesson calls it "cơ sở dữ liệu bền", that is, the durable database which owns the authoritative copy of every record in the system.', true), true);
 });
 
 test('cham: gộp đủ loại lỗi, câu rỗng luôn trượt', () => {
   assert.deepEqual(cham(cau({ phai: ['\\bttl\\b'] }), 'TTL là thời hạn của một khoá.'), []);
-  assert.equal(cham(cau({ phai: ['ttl'], khong: ['7741'] }), 'MA-7741').length, 3, 'thiếu ttl + có thứ cấm + không phải tiếng Việt');
+  assert.equal(cham(cau({ phai: ['ttl'], khong: ['7741'] }), 'The code you asked for is MA-7741, please keep it.').length, 3, 'thiếu ttl + có thứ cấm + không phải tiếng Việt');
   assert.deepEqual(cham(cau({}), '  '), ['trả lời rỗng']);
 });
 

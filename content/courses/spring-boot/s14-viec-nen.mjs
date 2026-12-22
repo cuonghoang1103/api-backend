@@ -1433,7 +1433,7 @@ ${giai('Xem lời giải (hãy tự làm trước!)', `<p>Các tệp thêm vào 
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ14 = [
   Q('A controller calls this.gui(...) where gui is @Async. What did the measurement show?|||Controller gọi this.gui(...) trong đó gui có @Async. Phép đo cho thấy gì?', [
     'The email ran on task-1 and the request took 6 ms|||Email chạy trên task-1 và request mất 6 ms',

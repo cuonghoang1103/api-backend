@@ -1286,7 +1286,7 @@ ${OUT85_GIAI}
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ8 = [
   Q('With ddl-auto=update, the entity field capacity is renamed to seats on a table with 3 rows. What did Hibernate 7.4 do?|||Với ddl-auto=update, trường capacity của entity đổi tên thành seats trên bảng có 3 dòng. Hibernate 7.4 đã làm gì?', [
     'Renamed the column, keeping the values|||Đổi tên cột, giữ nguyên giá trị',

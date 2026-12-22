@@ -1692,7 +1692,7 @@ ${tl('https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manag
 `;
 
 /* ═════ 4.8 — Kiểm tra Chương 4 + export ═════ */
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ4 = [
   Q('In <code>t4g.micro</code>, what does the letter “g” after the generation number mean?|||Trong <code>t4g.micro</code>, chữ “g” sau số thế hệ nghĩa là gì?', [
     'It has a GPU|||Máy có GPU',

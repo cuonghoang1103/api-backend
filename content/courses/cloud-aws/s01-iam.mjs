@@ -1888,7 +1888,7 @@ ${giai('Xem khung script mẫu', MA_LAB_GIAI + '<p>Script đầy đủ dùng cho
 `;
 
 /* ═══════════════════════════ 1.9 — Quiz ═══════════════════════════ */
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ1 = [
   Q('A user has an Allow for s3:GetObject on arn:aws:s3:::labflow-anh/* and, through a group, a Deny for s3:GetObject on arn:aws:s3:::labflow-anh/bi-mat/*. Can the user read bi-mat/luong.csv?|||Một user có Allow s3:GetObject trên arn:aws:s3:::labflow-anh/* và, qua group, Deny s3:GetObject trên arn:aws:s3:::labflow-anh/bi-mat/*. User đọc được bi-mat/luong.csv không?', [
     'Yes, the user-level Allow is more specific|||Được, Allow ở cấp user cụ thể hơn',

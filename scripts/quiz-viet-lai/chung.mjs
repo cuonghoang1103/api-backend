@@ -57,7 +57,8 @@ function phanTich(tep) {
   if (nhoTep.has(tep)) return nhoTep.get(tep);
   const chu = readFileSync(tep, 'utf8');
   const ast = acorn.parse(chu, { ecmaVersion: 'latest', sourceType: 'module', allowHashBang: true });
-  const nhap = []; const cau = [];
+  const nhap = []; const cau = []; const helper = new Map(); // tên helper ⇒ vị trí tham số explanation
+  duyetAst(ast, null, (n) => { if (n.type === 'VariableDeclarator' && n.id.type === 'Identifier' && /Function/.test(n.init?.type || '')) { const i = n.init.params.findIndex((x) => x.type === 'Identifier' && x.name === 'explanation'); if (i >= 0) helper.set(n.id.name, i); } });
   duyetAst(ast, null, (n, cha) => {
     if (/^(Import|Export(Named|All))Declaration$/.test(n.type) && typeof n.source?.value === 'string') nhap.push(n.source.value);
     // Dạng 1: { question, options: [...], correctIndex }. Dạng 2: Q(…, question, [...options], correctIndex, explanation?) hoặc [question, [...], …]
@@ -68,7 +69,7 @@ function phanTich(tep) {
       mang = p.options.value; hoi = giaTri(p.question?.value); nutHoi = p.question?.value; giai = p.explanation?.value; neo = p.correctIndex ?? p.options; kieu = 'doi-tuong';
     } else if (n.type === 'ArrayExpression' && cha && (cha.type === 'CallExpression' || cha.type === 'ArrayExpression')) {
       const ds = cha.type === 'CallExpression' ? cha.arguments : cha.elements; const i = ds.indexOf(n);
-      mang = n; hoi = ds.slice(0, i).map(giaTri).filter((x) => x != null); nutHoi = ds.slice(0, i); giai = ds.slice(i + 1).find((x) => giaTri(x) != null); kieu = 'tham-so';
+      mang = n; hoi = ds.slice(0, i).map(giaTri).filter((x) => x != null); nutHoi = ds.slice(0, i); giai = ds.slice(i + 1).find((x) => giaTri(x) != null); kieu = 'tham-so'; if (!giai && cha.type === 'CallExpression' && helper.get(cha.callee.name) === ds.length) neo = ds[ds.length - 1];
     } else return;
     const op = mang.elements.map(giaTri);
     if (op.length > 1 && op.every((x) => x != null)) cau.push({ op, mang, hoi, nutHoi, giai, neo, kieu, vung: n.type === 'ObjectExpression' ? n : cha });
@@ -100,7 +101,7 @@ export function timNguon(cay, q) {
   if (thay.length > 1 && q.code) { const m = thay.filter((x) => { let co = false; duyetAst(x.muc.vung, null, (n) => { if (chuoiTinh(n)?.trim() === q.code.trim()) co = true; }); return co; }); if (m.length) thay = m; }
   if (!thay.length) return { loi: 'không thấy khai báo tĩnh (câu dựng bằng mã)' };
   const s = thay.find((x) => x.sinh); if (s) return { loi: `tệp máy sinh (${s.sinh}): ${path.relative(GOC, s.tep)} — sửa ở nguồn` };
-  if (thay.some((x) => x.muc.kieu === 'tham-so' && !(q.explanation && giaTri(x.muc.giai) === q.explanation))) return { loi: 'helper chưa nhận explanation — thêm tham số cho helper trước' };
+  if (thay.some((x) => x.muc.kieu === 'tham-so' && !x.muc.neo && !(q.explanation && giaTri(x.muc.giai) === q.explanation))) return { loi: 'helper chưa nhận explanation — thêm tham số cho helper trước' };
   return { cho: thay };
 }
 
@@ -124,6 +125,7 @@ export function doanThay(chu, muc, cu, moi) {
     if (muc.giai && giaTri(muc.giai) != null) ds.push(...thayGiaTri(chu, muc.giai, moi.explanation));
     else {
       const dau = muc.mang.elements[0]; const nhay = nhayCua(chu, laCap(dau) ? dau.arguments[0] : dau); const { neo } = muc;
+      if (muc.kieu === 'tham-so') { ds.push({ start: neo.end, end: neo.end, moi: `, ${vietChuoi(moi.explanation, nhay)}` }); return ds; }
       const dauDong = chu.lastIndexOf('\n', neo.start) + 1; const lui = chu.slice(dauDong, neo.start); // chèn ngay sau correctIndex, theo cùng thụt lề và kiểu khoá
       const kn = /["']/.test(chu[neo.key.start]) ? chu[neo.key.start] : '';
       ds.push({ start: neo.end, end: neo.end, moi: `,${/^\s*$/.test(lui) ? '\n' + lui : ' '}${kn}explanation${kn}: ${vietChuoi(moi.explanation, nhay)}` });
@@ -144,4 +146,15 @@ export function chuBai(html) {
   return s.replace(/<(br|\/p|\/div|\/li|\/tr|\/h\d|\/pre)[^>]*>/gi, '\n').replace(/<\/t[dh]>/gi, ' | ').replace(/<[^>]+>/g, '')
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;|&rsquo;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
     .replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{2,}/g, '\n').trim();
+}
+
+/** Bài dài ⇒ giữ những khối liên quan tới các câu đang viết nhất (chấm theo từ hiếm trùng nhau), đúng thứ tự gốc, tối đa `tran` ký tự. */
+export function locBai(chu, caus, tran = 45000) {
+  if (chu.length <= tran) return chu;
+  const khoi = []; let k = ''; for (const d of chu.split('\n')) { if (k.length + d.length > 900 && k) { khoi.push(k); k = ''; } k += d + '\n'; } if (k) khoi.push(k);
+  const tu = (s) => new Set((s.toLowerCase().match(/[\p{L}\p{N}_]{2,}/gu) || [])); const T = khoi.map(tu); const df = new Map(); T.forEach((t) => t.forEach((w) => df.set(w, (df.get(w) || 0) + 1)));
+  const diem = khoi.map(() => 0);
+  for (const c of caus) { const Q = tu([c.question, ...c.options, c.explanation || '', c.code || ''].join(' ')); const D = T.map((t) => { let s = 0; for (const w of Q) if (t.has(w)) s += Math.log(khoi.length / df.get(w)); return s; }); [...D.keys()].sort((a, b) => D[b] - D[a]).slice(0, 12).forEach((i, h) => { diem[i] += 100 - h * 6 + D[i] / 100; }); }
+  const giu = new Set(); let n = 0; for (const i of [...diem.keys()].sort((a, b) => diem[b] - diem[a])) { if (n + khoi[i].length > tran || !diem[i]) continue; giu.add(i); n += khoi[i].length; }
+  return khoi.map((x, i) => (giu.has(i) ? x : giu.has(i - 1) ? '[…]\n' : '')).join('');
 }

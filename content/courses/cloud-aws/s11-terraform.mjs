@@ -1563,10 +1563,10 @@ ${tl('https://developer.hashicorp.com/terraform/tutorials/aws-get-started', '�
 // Viết đáp án đúng ở vị trí 1 cho dễ soát, rồi đặt lại vị trí theo XEP để đáp án không lộ quy luật.
 const XEP = [3, 1, 0, 2, 1, 3, 0, 2, 3, 0];
 let qi = 0;
-const Q = (question, options, correctIndex) => {
+const Q = (question, options, correctIndex, explanation) => {
   const t = XEP[qi++ % XEP.length], opts = [...options], [dung] = opts.splice(correctIndex, 1);
   opts.splice(t, 0, dung);
-  return { question, options: opts, correctIndex: t, points: 1 };
+  return { question, options: opts, correctIndex: t, points: 1, ...(explanation ? { explanation } : {}) };
 };
 const QUIZ11 = [
   Q('Staging was rebuilt by hand "from memory" and every command succeeded. What did the comparison table show?|||Staging được dựng tay "theo trí nhớ" và lệnh nào cũng thành công. Bảng so sánh cho thấy gì?', [

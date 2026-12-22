@@ -1454,7 +1454,7 @@ ${OUT76_GIAI}
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ7 = [
   Q('100 bookings, lab and student LAZY, the code touches both on every row; the 100 rows use 15 different labs and 100 different students. How many statements did Hibernate send?|||100 lượt đặt, lab và student đều LAZY, mã chạm cả hai ở mỗi dòng; 100 dòng dùng 15 phòng khác nhau và 100 sinh viên khác nhau. Hibernate gửi bao nhiêu câu?', [
     '201 — one per relation per row|||201 — mỗi quan hệ mỗi dòng một câu',

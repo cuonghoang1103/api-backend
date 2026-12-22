@@ -1502,7 +1502,7 @@ ${tl('https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.h
 `;
 
 /* ═══════════════════════════ 0.5 — Quiz ═══════════════════════════ */
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ0 = [
   Q('According to the shared responsibility model, who is responsible for making sure an S3 bucket is not public?|||Theo mô hình trách nhiệm chung, ai chịu trách nhiệm đảm bảo một bucket S3 không bị công khai?', [
     'AWS, because S3 is a managed service|||AWS, vì S3 là dịch vụ được quản lý',

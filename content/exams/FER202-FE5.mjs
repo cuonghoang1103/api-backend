@@ -184,7 +184,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Setting up Tailwind in Next.js means installing `tailwindcss` (plus postcss/autoprefixer), running `npx tailwindcss init` to generate `tailwind.config.js`, and wiring the Tailwind directives into the global CSS.</p></div><div class=\"ml-vi\"><p>Cài Tailwind vào Next.js nghĩa là cài `tailwindcss` (cùng postcss/autoprefixer), chạy `npx tailwindcss init` để sinh file `tailwind.config.js`, rồi thêm các directive Tailwind vào file CSS toàn cục.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Setting up Tailwind in Next.js means installing `tailwindcss` (plus postcss/autoprefixer), running `npx tailwindcss init` to generate `tailwind.config.js`, and wiring the Tailwind directives into the global CSS. This is Tailwind 3, the version in the course; Tailwind 4 removed the init command.</p></div><div class=\"ml-vi\"><p>Cài Tailwind vào Next.js nghĩa là cài `tailwindcss` (cùng postcss/autoprefixer), chạy `npx tailwindcss init` để sinh file `tailwind.config.js`, rồi thêm các directive Tailwind vào file CSS toàn cục. Đây là cách của Tailwind 3, bản môn học dùng; Tailwind 4 đã bỏ lệnh init.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1000,7 +1000,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Installing Tailwind into a project starts with adding it as a local dependency via `npm install -D tailwindcss postcss autoprefixer`; the `npx tailwindcss init` step that follows only generates the config file, it isn&#39;t the install step itself.</p></div><div class=\"ml-vi\"><p>Cài Tailwind vào một dự án bắt đầu bằng việc thêm nó làm dependency cục bộ qua `npm install -D tailwindcss postcss autoprefixer`; bước `npx tailwindcss init` chạy sau đó chỉ để sinh file cấu hình, không phải là bước cài đặt.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Installing Tailwind into a project starts with adding it as a local dependency via `npm install -D tailwindcss postcss autoprefixer`; the `npx tailwindcss init` step that follows only generates the config file, it isn&#39;t the install step itself. This is Tailwind 3, the version in the course; Tailwind 4 removed the init command.</p></div><div class=\"ml-vi\"><p>Cài Tailwind vào một dự án bắt đầu bằng việc thêm nó làm dependency cục bộ qua `npm install -D tailwindcss postcss autoprefixer`; bước `npx tailwindcss init` chạy sau đó chỉ để sinh file cấu hình, không phải là bước cài đặt. Đây là cách của Tailwind 3, bản môn học dùng; Tailwind 4 đã bỏ lệnh init.</p></div>"
         },
         {
           "kind": "MCQ",

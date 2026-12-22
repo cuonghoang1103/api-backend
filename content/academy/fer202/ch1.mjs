@@ -214,7 +214,8 @@ const EX2 = {
 <ol>
   <li>Create the app (no global install needed thanks to <code>npx</code>):
 <pre><code class="language-bash">npx create-react-app my-app
-cd my-app</code></pre></li>
+cd my-app
+npm i react@18 react-dom@18</code></pre>The last line matters: the generator now installs React 19, while this course uses React 18.</li>
   <li>Start the dev server:
 <pre><code class="language-bash">npm start</code></pre>
   It opens <code>http://localhost:3000</code> with the spinning-logo starter page and hot-reload.</li>
@@ -254,7 +255,8 @@ root.<span class="hljs-title function_">render</span>(<span class="language-xml"
 <ol>
   <li>Tạo app (không cần cài toàn cục nhờ <code>npx</code>):
 <pre><code class="language-bash">npx create-react-app my-app
-cd my-app</code></pre></li>
+cd my-app
+npm i react@18 react-dom@18</code></pre>Dòng cuối là cần thiết: trình sinh nay cài React 19, còn môn học dùng React 18.</li>
   <li>Khởi động dev server:
 <pre><code class="language-bash">npm start</code></pre>
   Nó mở <code>http://localhost:3000</code> với trang mẫu logo xoay và hot-reload.</li>

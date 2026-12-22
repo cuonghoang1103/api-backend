@@ -23,6 +23,9 @@ import { CAU, HAN, NHOM, NP, TU } from '@/app/language/[code]/dekiru/bai/onTheDa
 import s from '../course.module.css';
 import c from './onthe.module.css';
 import GhepCau from './GhepCau';
+import type { ChuNhat } from '../chu/nhat';
+import { useChuNhat } from '../chu/useChuNhat';
+import { Dam, Chen } from '../chu/nen';
 
 /* ── Mô hình ───────────────────────────────────────────────────────────── */
 
@@ -43,7 +46,6 @@ type Card = {
 };
 type Cau = { id: string; loai: 'np' | 'han'; n: number; q: string; opts: string[]; correct: number; why: string; title: string };
 
-const LOAI_TEN: Record<Loai, string> = { tu: 'Từ vựng', han: 'Chữ Hán', np: 'Ngữ pháp' };
 
 /* ── Dựng thẻ từ dữ liệu sinh ──────────────────────────────────────────── */
 
@@ -190,12 +192,18 @@ function Jp({ text }: { text: string }) {
 }
 
 function Speak({ card }: { card: Card }) {
+  const cx = useChuNhat();
   if (card.loai === 'np' && !card.ex) return null;
   return (
-    <button type="button" className={`${c.btn} ${c.btnSm}`} onClick={(e) => { e.stopPropagation(); noi(card); }} aria-label="Nghe">
-      <Volume2 size={15} /> Nghe
+    <button type="button" className={`${c.btn} ${c.btnSm}`} onClick={(e) => { e.stopPropagation(); noi(card); }} aria-label={cx.ngheNut}>
+      <Volume2 size={15} /> {cx.ngheNut}
     </button>
   );
+}
+
+function NgheLai({ card }: { card: Card }) {
+  const cx = useChuNhat();
+  return <div className={c.row}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => noi(card)}><Volume2 size={18} /> {cx.ngheLai}</button></div>;
 }
 
 function Mat({ card, dir }: { card: Card; dir: Dir }) {
@@ -237,14 +245,14 @@ function Empty({ children }: { children: React.ReactNode }) { return <div classN
 
 /* ── Một câu trắc nghiệm (thẻ hoặc câu sẵn có) ─────────────────────────── */
 
-type McqItem = { key: string; prompt: React.ReactNode; opts: { node: React.ReactNode; ok: boolean }[]; why?: React.ReactNode; tag: string; after?: React.ReactNode };
+type McqItem = { key: string; prompt: React.ReactNode; opts: { node: React.ReactNode; ok: boolean }[]; why?: React.ReactNode; tag: (cx: ChuNhat) => string; after?: React.ReactNode };
 
 function mcqFromCard(card: Card, pool: Card[], dir: Dir): McqItem {
   const ds = distractors(card, pool, dir);
   const render = (t: string) => (dir === 'jv' ? <Jp text={t} /> : <span className={c.jp}><Jp text={t} /></span>);
   return {
     key: card.id + dir,
-    tag: `${LOAI_TEN[card.loai]} · Bài ${card.n}${card.nhom && card.loai === 'tu' ? ` · ${card.nhom}` : ''}`,
+    tag: (cx) => `${cx.loaiThe[card.loai]} · ${cx.bai(card.n)}${card.nhom && card.loai === 'tu' ? ` · ${card.nhom}` : ''}`,
     prompt: <Mat card={card} dir={dir} />,
     opts: shuffle([{ node: render(optText(card, dir)), ok: true }, ...ds.map((d) => ({ node: render(d.text), ok: false }))]),
     after: <MatSau card={card} dir={dir} />,
@@ -253,7 +261,7 @@ function mcqFromCard(card: Card, pool: Card[], dir: Dir): McqItem {
 function mcqFromCau(q: Cau): McqItem {
   return {
     key: q.id,
-    tag: `${q.loai === 'han' ? 'Chữ Hán' : 'Ngữ pháp'} · Bài ${q.n} · ${q.title}`,
+    tag: (cx) => `${cx.loaiThe[q.loai]} · ${cx.bai(q.n)} · ${q.title}`,
     prompt: <div className={`${c.qText} ${c.jp}`}><Jp text={q.q} /></div>,
     opts: shuffle(q.opts.map((o, i) => ({ node: <span className={c.jp}><Jp text={o} /></span>, ok: i === q.correct }))),
     why: q.why ? <Inline text={q.why} /> : undefined,
@@ -261,6 +269,7 @@ function mcqFromCau(q: Cau): McqItem {
 }
 
 function McqView({ item, onDone, auto = true }: { item: McqItem; onDone: (ok: boolean) => void; auto?: boolean }) {
+  const cx = useChuNhat();
   const [pick, setPick] = useState<number | null>(null);
   const next = useRef<HTMLButtonElement>(null);
   useEffect(() => { setPick(null); }, [item.key]);
@@ -273,7 +282,7 @@ function McqView({ item, onDone, auto = true }: { item: McqItem; onDone: (ok: bo
   }, [pick, ok, auto, onDone]);
   return (
     <div className={c.q}>
-      <div className={c.qTag}>{item.tag}</div>
+      <div className={c.qTag}>{item.tag(cx)}</div>
       {item.prompt}
       <div className={c.opts}>
         {item.opts.map((o, i) => (
@@ -286,7 +295,7 @@ function McqView({ item, onDone, auto = true }: { item: McqItem; onDone: (ok: bo
         <>
           {item.why && <div className={c.why}>💡 {item.why}</div>}
           {!ok && item.after}
-          <div className={c.row}><button ref={next} type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => onDone(ok)}>Tiếp →</button></div>
+          <div className={c.row}><button ref={next} type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => onDone(ok)}>{cx.tiepMui}</button></div>
         </>
       )}
     </div>
@@ -296,6 +305,7 @@ function McqView({ item, onDone, auto = true }: { item: McqItem; onDone: (ok: bo
 /* ── Câu gõ ────────────────────────────────────────────────────────────── */
 
 function GoView({ card, dir, onDone, listen = false }: { card: Card; dir: Dir; onDone: (ok: boolean) => void; listen?: boolean }) {
+  const cx = useChuNhat();
   const [v, setV] = useState('');
   const [res, setRes] = useState<null | boolean>(null);
   const inp = useRef<HTMLInputElement>(null);
@@ -306,22 +316,22 @@ function GoView({ card, dir, onDone, listen = false }: { card: Card; dir: Dir; o
   const check = () => { if (!v.trim()) return; setRes(wantJp ? matchJp(v, card.ansJp) : matchVi(v, card.ansVi)); };
   return (
     <div className={c.q}>
-      <div className={c.qTag}>{LOAI_TEN[card.loai]} · Bài {card.n} · {listen ? 'nghe rồi gõ lại bằng kana hoặc romaji' : wantJp ? 'gõ tiếng Nhật (kana, romaji hoặc chữ Hán)' : 'gõ nghĩa tiếng Việt (không dấu cũng được)'}</div>
+      <div className={c.qTag}>{cx.loaiThe[card.loai]} · {cx.bai(card.n)} · {listen ? cx.goNghe : wantJp ? cx.goNhat : cx.goNghia}</div>
       {listen
-        ? <div className={c.row}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => noi(card)}><Volume2 size={18} /> Nghe lại</button></div>
+        ? <div className={c.row}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => noi(card)}><Volume2 size={18} /> {cx.ngheLai}</button></div>
         : <Mat card={card} dir={dir} />}
       <form className={c.row} onSubmit={(e) => { e.preventDefault(); if (res === null) check(); else onDone(res); }}>
         <input ref={inp} id="onthe-go" className={c.input} value={v} disabled={res !== null} onChange={(e) => setV(e.target.value)}
-          placeholder={wantJp ? 'vd: kita hoặc きた' : 'vd: phía bắc'} autoComplete="off" autoCapitalize="off" spellCheck={false} lang={wantJp ? 'ja' : 'vi'} />
-        {res === null && <button type="submit" className={`${c.btn} ${c.btnPri} ${c.btnSm}`}>Kiểm tra</button>}
+          placeholder={wantJp ? cx.vdKita : cx.vdPhiaBac} autoComplete="off" autoCapitalize="off" spellCheck={false} lang={wantJp ? 'ja' : 'vi'} />
+        {res === null && <button type="submit" className={`${c.btn} ${c.btnPri} ${c.btnSm}`}>{cx.kiemTra}</button>}
       </form>
       {res !== null && (
         <>
-          <div className={res ? c.fbOk : c.fbNo}>{res ? '✓ Đúng!' : '✗ Chưa đúng — đáp án:'}</div>
+          <div className={res ? c.fbOk : c.fbNo}>{res ? cx.dungCham : cx.saiDapAnHai}</div>
           <MatSau card={card} dir={wantJp ? 'vj' : 'jv'} />
           <div className={c.row}>
-            {!res && <button type="button" className={`${c.btn} ${c.btnSm}`} onClick={() => onDone(true)}>Tôi đúng (gõ khác cách)</button>}
-            <button ref={next} type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => onDone(res)}>Tiếp →</button>
+            {!res && <button type="button" className={`${c.btn} ${c.btnSm}`} onClick={() => onDone(true)}>{cx.toiDung}</button>}
+            <button ref={next} type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => onDone(res)}>{cx.tiepMui}</button>
           </div>
         </>
       )}
@@ -332,6 +342,7 @@ function GoView({ card, dir, onDone, listen = false }: { card: Card; dir: Dir; o
 /* ── 1. Thẻ lật ────────────────────────────────────────────────────────── */
 
 function TheLat({ pool, dir, store }: { pool: Card[]; dir: Dir; store: ReturnType<typeof useStore> }) {
+  const cx = useChuNhat();
   const [boQuaThuoc, setBoQua] = useState(true);
   const deck = useMemo(() => (boQuaThuoc ? pool.filter((x) => !store.st.thuoc[x.id]) : pool), [pool, boQuaThuoc]); // eslint-disable-line react-hooks/exhaustive-deps
   const [q, setQ] = useState<Card[]>([]);
@@ -344,24 +355,24 @@ function TheLat({ pool, dir, store }: { pool: Card[]; dir: Dir; store: ReturnTyp
   return (
     <>
       <div className={c.row}>
-        <button type="button" className={`${c.chip}`} aria-pressed={boQuaThuoc} onClick={() => setBoQua(!boQuaThuoc)}>Bỏ qua thẻ đã thuộc ({daThuoc})</button>
-        <button type="button" className={`${c.btn} ${c.btnSm}`} onClick={start}>↻ Trộn lại</button>
-        {daThuoc > 0 && <button type="button" className={`${c.btn} ${c.btnSm}`} onClick={() => store.update((x) => { const t = { ...x.thuoc }; pool.forEach((p) => delete t[p.id]); return { ...x, thuoc: t }; })}>Học lại cả thẻ đã thuộc</button>}
+        <button type="button" className={`${c.chip}`} aria-pressed={boQuaThuoc} onClick={() => setBoQua(!boQuaThuoc)}>{cx.boQuaThuoc} ({daThuoc})</button>
+        <button type="button" className={`${c.btn} ${c.btnSm}`} onClick={start}>{cx.tronLai}</button>
+        {daThuoc > 0 && <button type="button" className={`${c.btn} ${c.btnSm}`} onClick={() => store.update((x) => { const t = { ...x.thuoc }; pool.forEach((p) => delete t[p.id]); return { ...x, thuoc: t }; })}>{cx.hocLaiThuoc}</button>}
       </div>
-      <Progress done={nho} total={deck.length} text={`Nhớ ${nho}/${deck.length} · còn ${q.length} thẻ`} />
+      <Progress done={nho} total={deck.length} text={cx.nhoTren(nho, deck.length, q.length)} />
       {!cur ? (
-        <Empty>{deck.length ? <>🎉 Xong lượt này — bạn đã nhớ hết {deck.length} thẻ.</> : <>Mọi thẻ trong lựa chọn này đã thuộc. Bỏ chọn "Bỏ qua thẻ đã thuộc" để lật lại.</>}<div className={c.row} style={{ marginTop: 12 }}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={start}>Lật lại từ đầu</button></div></Empty>
+        <Empty>{deck.length ? cx.xongLat(deck.length) : cx.thuocHetChon}<div className={c.row} style={{ marginTop: 12 }}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={start}>{cx.latLai}</button></div></Empty>
       ) : (
         <>
-          <button type="button" className={c.card} onClick={(e) => { e.stopPropagation(); if (!flip) { setFlip(true); noi(cur); } }} aria-label={flip ? 'Mặt sau của thẻ' : 'Chạm để lật thẻ'}>
-            <span className={c.qTag}>{LOAI_TEN[cur.loai]} · Bài {cur.n}{cur.nhom && cur.loai !== 'np' ? ` · ${cur.nhom}` : ''}</span>
-            {!flip ? <><Mat card={cur} dir={dir} /><span className={c.hint}>Nhớ trong đầu (nói to càng tốt) rồi chạm để lật</span></> : <MatSau card={cur} dir={dir} />}
+          <button type="button" className={c.card} onClick={(e) => { e.stopPropagation(); if (!flip) { setFlip(true); noi(cur); } }} aria-label={flip ? cx.matSau : cx.chamLat}>
+            <span className={c.qTag}>{cx.loaiThe[cur.loai]} · {cx.bai(cur.n)}{cur.nhom && cur.loai !== 'np' ? ` · ${cx.nhomHan[cur.nhom] ?? cur.nhom}` : ''}</span>
+            {!flip ? <><Mat card={cur} dir={dir} /><span className={c.hint}>{cx.nhoTrongDau}</span></> : <MatSau card={cur} dir={dir} />}
           </button>
           {flip ? (
             <div className={c.row}>
-              <button type="button" className={`${c.btn} ${c.btnNo}`} onClick={() => { store.sai(cur.id); setQ(chenLai(q.slice(1), cur)); setFlip(false); }}>✗ Chưa nhớ</button>
+              <button type="button" className={`${c.btn} ${c.btnNo}`} onClick={() => { store.sai(cur.id); setQ(chenLai(q.slice(1), cur)); setFlip(false); }}>{cx.chuaNho}</button>
               <Speak card={cur} />
-              <button type="button" className={`${c.btn} ${c.btnOk}`} onClick={() => { store.thuoc(cur.id); setNho(nho + 1); setQ(q.slice(1)); setFlip(false); }}>✓ Nhớ rồi</button>
+              <button type="button" className={`${c.btn} ${c.btnOk}`} onClick={() => { store.thuoc(cur.id); setNho(nho + 1); setQ(q.slice(1)); setFlip(false); }}>{cx.nhoRoi}</button>
             </div>
           ) : <div className={c.row}><Speak card={cur} /></div>}
         </>
@@ -374,6 +385,7 @@ function TheLat({ pool, dir, store }: { pool: Card[]; dir: Dir; store: ReturnTyp
 
 const LUOT_HOC = 20;
 function Hoc({ pool, dir, store }: { pool: Card[]; dir: Dir; store: ReturnType<typeof useStore> }) {
+  const cx = useChuNhat();
   const [batch, setBatch] = useState(0);
   const cards = useMemo(() => {
     const chuaThuoc = pool.filter((x) => !store.st.thuoc[x.id]);
@@ -395,13 +407,13 @@ function Hoc({ pool, dir, store }: { pool: Card[]; dir: Dir; store: ReturnType<t
       if (st >= 2) { store.thuoc(cur.card.id); setQ(q.slice(1)); } else setQ(chenLai(q.slice(1), { card: cur.card, stage: st }));
     } else { store.sai(cur.card.id); setQ(chenLai(q.slice(1), cur)); }
   };
-  if (!cards.length) return <Empty>Chưa có thẻ nào trong lựa chọn này.</Empty>;
+  if (!cards.length) return <Empty>{cx.chuaCoThe}</Empty>;
   const goDuoc = cur && cur.card.loai !== 'np';
   return (
     <>
-      <Progress done={done} total={total} text={`Lượt ${batch + 1} · ${cards.length} thẻ · mỗi thẻ phải đúng 2 lần (chọn, rồi gõ) · ${Math.round((done / total) * 100)}%`} />
+      <Progress done={done} total={total} text={cx.luotHoc(batch + 1, cards.length, Math.round((done / total) * 100))} />
       {!cur ? (
-        <Empty>🎉 Thuộc cả {cards.length} thẻ của lượt này.<div className={c.row} style={{ marginTop: 12 }}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => setBatch(batch + 1)}>Học {LUOT_HOC} thẻ tiếp</button></div></Empty>
+        <Empty>{cx.thuocLuot(cards.length)}<div className={c.row} style={{ marginTop: 12 }}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => setBatch(batch + 1)}>{cx.hocTiepThe(LUOT_HOC)}</button></div></Empty>
       ) : cur.stage === 1 && goDuoc ? (
         <GoView key={turn} card={cur.card} dir={dir} onDone={onDone} />
       ) : (
@@ -414,6 +426,7 @@ function Hoc({ pool, dir, store }: { pool: Card[]; dir: Dir; store: ReturnType<t
 /* ── 3. Trắc nghiệm ────────────────────────────────────────────────────── */
 
 function TracNghiem({ pool, caus, dir, store }: { pool: Card[]; caus: Cau[]; dir: Dir; store: ReturnType<typeof useStore> }) {
+  const cx = useChuNhat();
   const [round, setRound] = useState(0);
   type It = { kind: 'card'; card: Card } | { kind: 'cau'; cau: Cau };
   const items = useMemo<It[]>(() => shuffle<It>([...pool.map((card) => ({ kind: 'card' as const, card })), ...caus.map((cau) => ({ kind: 'cau' as const, cau }))]), [pool, caus, round]);
@@ -427,12 +440,12 @@ function TracNghiem({ pool, caus, dir, store }: { pool: Card[]; caus: Cau[]; dir
     if (good) setOk((x) => x + 1); else store.sai(cur.kind === 'card' ? cur.card.id : cur.cau.id);
     setI((x) => x + 1);
   }, [cur, store]);
-  if (!items.length) return <Empty>Chưa có thẻ nào trong lựa chọn này.</Empty>;
+  if (!items.length) return <Empty>{cx.chuaCoThe}</Empty>;
   return (
     <>
-      <Progress done={i} total={items.length} text={`Câu ${Math.min(i + 1, items.length)}/${items.length} · đúng ${ok} · câu sai tự vào hộp "Ôn từ sai"`} />
+      <Progress done={i} total={items.length} text={cx.tienTn(Math.min(i + 1, items.length), items.length, ok)} />
       {mcq ? <McqView key={i} item={mcq} onDone={onDone} /> : (
-        <Empty><div className={c.score}>{ok}/{items.length}</div>Xong cả bộ.<div className={c.row} style={{ marginTop: 12 }}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => setRound(round + 1)}>Làm lại (trộn mới)</button></div></Empty>
+        <Empty><div className={c.score}>{ok}/{items.length}</div>{cx.xongBo}<div className={c.row} style={{ marginTop: 12 }}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => setRound(round + 1)}>{cx.lamLaiTron}</button></div></Empty>
       )}
     </>
   );
@@ -441,6 +454,7 @@ function TracNghiem({ pool, caus, dir, store }: { pool: Card[]; caus: Cau[]; dir
 /* ── 4. Gõ đáp án ──────────────────────────────────────────────────────── */
 
 function GoDapAn({ pool, dir, store }: { pool: Card[]; dir: Dir; store: ReturnType<typeof useStore> }) {
+  const cx = useChuNhat();
   const deck = useMemo(() => pool.filter((x) => x.loai !== 'np'), [pool]);
   const [q, setQ] = useState<Card[]>([]);
   const [ok, setOk] = useState(0);
@@ -448,16 +462,16 @@ function GoDapAn({ pool, dir, store }: { pool: Card[]; dir: Dir; store: ReturnTy
   const start = useCallback(() => { setQ(shuffle(deck)); setOk(0); }, [deck]);
   useEffect(start, [start]);
   const cur = q[0];
-  if (!deck.length) return <Empty>Chế độ gõ dùng cho <b>Từ vựng</b> và <b>Chữ Hán</b> — hãy chọn thêm một trong hai loại đó.</Empty>;
+  if (!deck.length) return <Empty><Dam t={cx.goCanLoai} /></Empty>;
   return (
     <>
-      <Progress done={ok} total={deck.length} text={`Đúng ${ok}/${deck.length} · còn ${q.length} · câu sai quay lại sau vài câu`} />
+      <Progress done={ok} total={deck.length} text={cx.tienGo(ok, deck.length, q.length)} />
       {cur ? (
         <GoView key={turn} card={cur} dir={dir} onDone={(good) => {
           setTurn(turn + 1);
           if (good) { setOk(ok + 1); setQ(q.slice(1)); } else { store.sai(cur.id); setQ(chenLai(q.slice(1), cur)); }
         }} />
-      ) : <Empty>🎉 Gõ đúng cả {deck.length} thẻ.<div className={c.row} style={{ marginTop: 12 }}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={start}>Làm lại</button></div></Empty>}
+      ) : <Empty>{cx.goHet(deck.length)}<div className={c.row} style={{ marginTop: 12 }}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={start}>{cx.lamLai}</button></div></Empty>}
     </>
   );
 }
@@ -465,6 +479,7 @@ function GoDapAn({ pool, dir, store }: { pool: Card[]; dir: Dir; store: ReturnTy
 /* ── 5. Nghe ───────────────────────────────────────────────────────────── */
 
 function Nghe({ pool, store }: { pool: Card[]; store: ReturnType<typeof useStore> }) {
+  const cx = useChuNhat();
   const deck = useMemo(() => pool.filter((x) => x.loai === 'tu' && x.kana), [pool]);
   const [kieu, setKieu] = useState<'chon' | 'chep'>('chon');
   const [round, setRound] = useState(0);
@@ -477,23 +492,23 @@ function Nghe({ pool, store }: { pool: Card[]; store: ReturnType<typeof useStore
     if (!cur || kieu !== 'chon') return null;
     const ds = distractors(cur, deck, 'vj');
     return {
-      key: cur.id + 'nghe', tag: `Nghe · Bài ${cur.n} — chọn từ bạn vừa nghe`,
-      prompt: <div className={c.row}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => noi(cur)}><Volume2 size={18} /> Nghe lại</button></div>,
+      key: cur.id + 'nghe', tag: (w) => w.ngheChonTag(cur.n),
+      prompt: <NgheLai card={cur} />,
       opts: shuffle([{ node: <span className={c.jp}><Jp text={gon(cur.jp)} /></span>, ok: true }, ...ds.map((d) => ({ node: <span className={c.jp}><Jp text={d.text} /></span>, ok: false }))]),
       after: <MatSau card={cur} dir="jv" />,
     };
   }, [cur, kieu, deck]);
   useEffect(() => { if (cur && kieu === 'chon') noi(cur); }, [cur, kieu]);
   const onDone = useCallback((good: boolean) => { if (!cur) return; if (good) setOk((x) => x + 1); else store.sai(cur.id); setI((x) => x + 1); }, [cur, store]);
-  if (!deck.length) return <Empty>Chế độ nghe dùng thẻ <b>Từ vựng</b> — hãy chọn loại Từ vựng.</Empty>;
+  if (!deck.length) return <Empty><Dam t={cx.ngheCanTu} /></Empty>;
   return (
     <>
       <div className={c.row}>
-        <button type="button" className={c.chip} aria-pressed={kieu === 'chon'} onClick={() => setKieu('chon')}>Nghe chọn</button>
-        <button type="button" className={c.chip} aria-pressed={kieu === 'chep'} onClick={() => setKieu('chep')}>Nghe chép (gõ lại)</button>
+        <button type="button" className={c.chip} aria-pressed={kieu === 'chon'} onClick={() => setKieu('chon')}>{cx.ngheChon}</button>
+        <button type="button" className={c.chip} aria-pressed={kieu === 'chep'} onClick={() => setKieu('chep')}>{cx.ngheChepGo}</button>
       </div>
-      <Progress done={i} total={order.length} text={`Câu ${Math.min(i + 1, order.length)}/${order.length} · đúng ${ok}`} />
-      {!cur ? <Empty><div className={c.score}>{ok}/{order.length}</div><div className={c.row} style={{ marginTop: 12 }}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => setRound(round + 1)}>Làm lại</button></div></Empty>
+      <Progress done={i} total={order.length} text={cx.tienNghe(Math.min(i + 1, order.length), order.length, ok)} />
+      {!cur ? <Empty><div className={c.score}>{ok}/{order.length}</div><div className={c.row} style={{ marginTop: 12 }}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => setRound(round + 1)}>{cx.lamLai}</button></div></Empty>
         : kieu === 'chon' && mcq ? <McqView key={i} item={mcq} onDone={onDone} />
           : <GoView key={i} card={cur} dir="vj" listen onDone={onDone} />}
     </>
@@ -504,6 +519,7 @@ function Nghe({ pool, store }: { pool: Card[]; store: ReturnType<typeof useStore
 
 const SO_CAP = 6;
 function GhepCap({ pool, store, bestKey }: { pool: Card[]; store: ReturnType<typeof useStore>; bestKey: string }) {
+  const cx = useChuNhat();
   const [round, setRound] = useState(0);
   const cards = useMemo(() => {
     const seen = new Set<string>();
@@ -530,7 +546,7 @@ function GhepCap({ pool, store, bestKey }: { pool: Card[]; store: ReturnType<typ
     if (!xong) return;
     if (!best || ms < best) store.update((x) => ({ ...x, best: { ...x.best, [bestKey]: ms } }));
   }, [xong]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (cards.length < 3) return <Empty>Cần ít nhất 3 thẻ để ghép cặp — hãy chọn thêm bài.</Empty>;
+  if (cards.length < 3) return <Empty>{cx.canBaThe}</Empty>;
   const click = (i: number) => {
     const t = tiles[i];
     if (gone.has(t.id)) return;
@@ -548,11 +564,11 @@ function GhepCap({ pool, store, bestKey }: { pool: Card[]; store: ReturnType<typ
     <>
       <div className={c.row}>
         <span className={c.timer}>{(ms / 1000).toFixed(1)}s</span>
-        <span className={c.count}>{best ? `Kỷ lục: ${(best / 1000).toFixed(1)}s` : 'Chưa có kỷ lục'} · ghép sai +1s</span>
-        <button type="button" className={`${c.btn} ${c.btnSm}`} onClick={() => setRound(round + 1)}>↻ Bộ mới</button>
+        <span className={c.count}>{best ? cx.kyLucGiay((best / 1000).toFixed(1)) : cx.chuaKyLuc} · {cx.ghepSai}</span>
+        <button type="button" className={`${c.btn} ${c.btnSm}`} onClick={() => setRound(round + 1)}>{cx.boMoi}</button>
       </div>
       {xong ? (
-        <Empty><div className={c.score}>{(ms / 1000).toFixed(1)}s</div>{!best || ms <= best ? '🏆 Kỷ lục mới!' : `Kỷ lục vẫn là ${(best / 1000).toFixed(1)}s`}<div className={c.row} style={{ marginTop: 12 }}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => setRound(round + 1)}>Chơi bộ mới</button></div></Empty>
+        <Empty><div className={c.score}>{(ms / 1000).toFixed(1)}s</div>{!best || ms <= best ? cx.kyLucMoi : cx.kyLucVan((best / 1000).toFixed(1))}<div className={c.row} style={{ marginTop: 12 }}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => setRound(round + 1)}>{cx.choiBoMoi}</button></div></Empty>
       ) : (
         <div className={c.match}>
           {tiles.map((t, i) => (
@@ -575,6 +591,7 @@ type KtCau =
   | { kind: 'ds'; id: string; card: Card; shown: string; that: boolean };
 
 function KiemTra({ pool, caus, dir, store }: { pool: Card[]; caus: Cau[]; dir: Dir; store: ReturnType<typeof useStore> }) {
+  const cx = useChuNhat();
   const tutor = useTutor();
   const [round, setRound] = useState(0);
   const de = useMemo<KtCau[]>(() => {
@@ -612,52 +629,52 @@ function KiemTra({ pool, caus, dir, store }: { pool: Card[]; caus: Cau[]; dir: D
     kq.filter((x) => !x.ok).forEach((x) => store.sai(x.cau.id));
     tutor.report('dekiru-on-tap-the-kiem-tra', Math.round((kq.filter((x) => x.ok).length / kq.length) * 100));
   }, [xong]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!de.length) return <Empty>Chưa có thẻ nào trong lựa chọn này.</Empty>;
+  if (!de.length) return <Empty>{cx.chuaCoThe}</Empty>;
   if (xong) {
     const dung = kq.filter((x) => x.ok).length;
     return (
       <div className={c.done}>
         <div className={c.score}>{dung}/{kq.length}</div>
-        <div>{dung / kq.length >= 0.85 ? '🎉 Rất chắc rồi!' : dung / kq.length >= 0.6 ? 'Khá ổn — ôn lại các câu sai bên dưới.' : 'Cần ôn thêm — vào "Ôn từ sai" để luyện lại các câu này.'}</div>
+        <div>{dung / kq.length >= 0.85 ? cx.ktTot : dung / kq.length >= 0.6 ? cx.ktKha : cx.ktYeu}</div>
         <div className={c.wrongList}>
           {kq.filter((x) => !x.ok).map((x, k) => (
             <div key={k} className={c.wrongItem}>
-              {x.cau.kind === 'mcq' ? <><div className={c.qTag}>{x.cau.item.tag}</div>{x.cau.item.prompt}<div>Đáp án: <b className={c.jp}><Inline text={x.cau.dung} /></b></div></>
-                : x.cau.kind === 'go' ? <><span className={c.jp}><Inline text={x.cau.card.jp} /></span> = <b><Inline text={x.cau.card.vi} /></b> <span className={c.ro}>({x.cau.card.ro})</span><div className={c.meta}>Bạn gõ: {x.tl || '(trống)'}</div></>
-                  : <><span className={c.jp}><Inline text={x.cau.card.jp} /></span> = <b><Inline text={x.cau.card.vi} /></b><div className={c.meta}>Câu đúng/sai: &quot;<Inline text={x.cau.shown} />&quot; là {x.cau.that ? 'ĐÚNG' : 'SAI'}</div></>}
+              {x.cau.kind === 'mcq' ? <><div className={c.qTag}>{x.cau.item.tag(cx)}</div>{x.cau.item.prompt}<div>{cx.dapAn} <b className={c.jp}><Inline text={x.cau.dung} /></b></div></>
+                : x.cau.kind === 'go' ? <><span className={c.jp}><Inline text={x.cau.card.jp} /></span> = <b><Inline text={x.cau.card.vi} /></b> <span className={c.ro}>({x.cau.card.ro})</span><div className={c.meta}>{cx.banGo} {x.tl || cx.trong}</div></>
+                  : <><span className={c.jp}><Inline text={x.cau.card.jp} /></span> = <b><Inline text={x.cau.card.vi} /></b><div className={c.meta}><Chen t={cx.dungSaiLa(x.cau.that)}><Inline text={x.cau.shown} /></Chen></div></>}
             </div>
           ))}
         </div>
-        <div className={c.row} style={{ width: '100%' }}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => setRound(round + 1)}>Làm đề mới</button></div>
+        <div className={c.row} style={{ width: '100%' }}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={() => setRound(round + 1)}>{cx.lamDeMoi}</button></div>
       </div>
     );
   }
   return (
     <>
-      <Progress done={i} total={de.length} text={`Câu ${i + 1}/${de.length} · chấm điểm khi nộp cuối bài`} />
+      <Progress done={i} total={de.length} text={cx.tienKt(i + 1, de.length)} />
       {cur.kind === 'mcq' ? (
         <div className={c.q}>
-          <div className={c.qTag}>{cur.item.tag}</div>
+          <div className={c.qTag}>{cur.item.tag(cx)}</div>
           {cur.item.prompt}
           <div className={c.opts}>{cur.item.opts.map((o, k) => <button key={k} type="button" className={c.opt} onClick={() => ghi(o.ok, '')}>{o.node}</button>)}</div>
         </div>
       ) : cur.kind === 'ds' ? (
         <div className={c.q}>
-          <div className={c.qTag}>Đúng hay sai? · Bài {cur.card.n}</div>
+          <div className={c.qTag}>{cx.dungHaySai} · {cx.bai(cur.card.n)}</div>
           <div className={`${c.qText} ${c.jp}`} style={{ textAlign: 'center' }}><Jp text={cur.card.jp} /></div>
           <div className={c.frontVi} style={{ textAlign: 'center' }}>= <Jp text={cur.shown} /></div>
           <div className={c.row}>
-            <button type="button" className={`${c.btn} ${c.btnOk}`} onClick={() => ghi(cur.that, 'Đúng')}>Đúng</button>
-            <button type="button" className={`${c.btn} ${c.btnNo}`} onClick={() => ghi(!cur.that, 'Sai')}>Sai</button>
+            <button type="button" className={`${c.btn} ${c.btnOk}`} onClick={() => ghi(cur.that, cx.dungNut)}>{cx.dungNut}</button>
+            <button type="button" className={`${c.btn} ${c.btnNo}`} onClick={() => ghi(!cur.that, cx.saiNut)}>{cx.saiNut}</button>
           </div>
         </div>
       ) : (
         <div className={c.q}>
-          <div className={c.qTag}>{cur.dir === 'vj' ? 'Gõ tiếng Nhật (kana / romaji / chữ Hán)' : 'Gõ nghĩa tiếng Việt'} · Bài {cur.card.n}</div>
+          <div className={c.qTag}>{cur.dir === 'vj' ? cx.goNhatHoa : cx.goNghiaHoa} · {cx.bai(cur.card.n)}</div>
           <Mat card={cur.card} dir={cur.dir} />
           <form className={c.row} onSubmit={(e) => { e.preventDefault(); ghi(cur.dir === 'vj' ? matchJp(v, cur.card.ansJp) : matchVi(v, cur.card.ansVi), v); }}>
             <input id="onthe-kt" className={c.input} value={v} onChange={(e) => setV(e.target.value)} autoFocus autoComplete="off" autoCapitalize="off" spellCheck={false} />
-            <button type="submit" className={`${c.btn} ${c.btnPri} ${c.btnSm}`}>Trả lời</button>
+            <button type="submit" className={`${c.btn} ${c.btnPri} ${c.btnSm}`}>{cx.traLoi}</button>
           </form>
         </div>
       )}
@@ -668,6 +685,7 @@ function KiemTra({ pool, caus, dir, store }: { pool: Card[]; caus: Cau[]; dir: D
 /* ── 8. Ôn từ sai (Leitner) ────────────────────────────────────────────── */
 
 function OnTuSai({ dir, store, bai }: { dir: Dir; store: ReturnType<typeof useStore>; bai: number[] }) {
+  const cx = useChuNhat();
   const [chiBaiChon, setChiBaiChon] = useState(false);
   const [tick, setTick] = useState(0);
   const now = useMemo(() => Date.now(), [tick]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -699,26 +717,26 @@ function OnTuSai({ dir, store, bai }: { dir: Dir; store: ReturnType<typeof useSt
   const cau = id ? CAU_BY_ID.get(id) : undefined;
   return (
     <>
-      <div className={c.boxes}>{hop.map((x, k) => <div key={k} className={c.box}><b>{x}</b>Hộp {k + 1}<br />{k === 0 ? 'ôn ngay' : `+${HOP_NGAY[k + 1]} ngày`}</div>)}</div>
+      <div className={c.boxes}>{hop.map((x, k) => <div key={k} className={c.box}><b>{x}</b>{cx.hop(k + 1)}<br />{k === 0 ? cx.onNgay : cx.themNgay(HOP_NGAY[k + 1])}</div>)}</div>
       <div className={c.row}>
-        <button type="button" className={c.chip} aria-pressed={chiBaiChon} onClick={() => setChiBaiChon(!chiBaiChon)}>Chỉ bài đang chọn</button>
-        <span className={c.count}>Đến hạn hôm nay: <b>{denHan}</b> · tổng trong hộp: {entries.length}</span>
+        <button type="button" className={c.chip} aria-pressed={chiBaiChon} onClick={() => setChiBaiChon(!chiBaiChon)}>{cx.chiBaiChon}</button>
+        <span className={c.count}><Dam t={cx.denHan(denHan, entries.length)} /></span>
       </div>
       {!id ? (
         <Empty>
-          {entries.length === 0 ? <>Chưa có thẻ nào bị sai. Thẻ bạn sai ở bất kỳ cách ôn nào sẽ tự vào đây (hộp 1). Đúng thì lên hộp, sai thì về hộp 1; qua hộp 5 là thuộc hẳn.</>
-            : denHan ? <>Có <b>{denHan}</b> thẻ đến hạn.</> : <>Hôm nay hết thẻ đến hạn — quay lại vào ngày mai nhé.</>}
-          {denHan > 0 && <div className={c.row} style={{ marginTop: 12 }}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={start}>Ôn {denHan} thẻ đến hạn</button></div>}
+          {entries.length === 0 ? <>{cx.hopTrong}</>
+            : denHan ? <Dam t={cx.coDenHan(denHan)} /> : cx.hetDenHan}
+          {denHan > 0 && <div className={c.row} style={{ marginTop: 12 }}><button type="button" className={`${c.btn} ${c.btnPri}`} onClick={start}>{cx.onDenHan(denHan)}</button></div>}
         </Empty>
       ) : card ? (
         <>
           <button type="button" className={c.card} onClick={(e) => { e.stopPropagation(); if (!flip) { setFlip(true); noi(card); } }}>
-            <span className={c.qTag}>Hộp {store.st.srs[id]?.[0] ?? 1} · {LOAI_TEN[card.loai]} · Bài {card.n} · còn {q.length}</span>
-            {!flip ? <><Mat card={card} dir={dir} /><span className={c.hint}>Nhớ ra rồi chạm để lật</span></> : <MatSau card={card} dir={dir} />}
+            <span className={c.qTag}>{cx.hop(store.st.srs[id]?.[0] ?? 1)} · {cx.loaiThe[card.loai]} · {cx.bai(card.n)} · {cx.con(q.length)}</span>
+            {!flip ? <><Mat card={card} dir={dir} /><span className={c.hint}>{cx.nhoRaLat}</span></> : <MatSau card={card} dir={dir} />}
           </button>
           {flip && <div className={c.row}>
-            <button type="button" className={`${c.btn} ${c.btnNo}`} onClick={() => cham(id, false)}>✗ Chưa nhớ</button>
-            <button type="button" className={`${c.btn} ${c.btnOk}`} onClick={() => cham(id, true)}>✓ Nhớ</button>
+            <button type="button" className={`${c.btn} ${c.btnNo}`} onClick={() => cham(id, false)}>{cx.chuaNho}</button>
+            <button type="button" className={`${c.btn} ${c.btnOk}`} onClick={() => cham(id, true)}>{cx.nho}</button>
           </div>}
         </>
       ) : cau ? (
@@ -731,16 +749,16 @@ function OnTuSai({ dir, store, bai }: { dir: Dir; store: ReturnType<typeof useSt
 /* ── Trang chính ───────────────────────────────────────────────────────── */
 
 const MODES = [
-  { id: 'lat', icon: '🃏', ten: 'Thẻ lật', mo: 'lật & tự chấm' },
-  { id: 'hoc', icon: '🎯', ten: 'Học', mo: 'chọn rồi gõ' },
-  { id: 'tn', icon: '🔘', ten: 'Trắc nghiệm', mo: '4 đáp án' },
-  { id: 'go', icon: '⌨️', ten: 'Gõ', mo: 'tự viết ra' },
-  { id: 'nghe', icon: '🎧', ten: 'Nghe', mo: 'chọn / chép' },
-  { id: 'ghep', icon: '🧩', ten: 'Ghép cặp', mo: 'bấm giờ' },
-  { id: 'kt', icon: '📝', ten: 'Kiểm tra', mo: '20 câu' },
-  { id: 'sai', icon: '🔁', ten: 'Ôn từ sai', mo: '5 hộp' },
+  { id: 'lat', icon: '🃏' },
+  { id: 'hoc', icon: '🎯' },
+  { id: 'tn', icon: '🔘' },
+  { id: 'go', icon: '⌨️' },
+  { id: 'nghe', icon: '🎧' },
+  { id: 'ghep', icon: '🧩' },
+  { id: 'kt', icon: '📝' },
+  { id: 'sai', icon: '🔁' },
   // 09/11/2026: ghép câu từ các khối `build` của bài — luyện NGỮ PHÁP, không chỉ từ (GhepCau.tsx).
-  { id: 'cau', icon: '🧱', ten: 'Ghép câu', mo: 'ngữ pháp' },
+  { id: 'cau', icon: '🧱' },
 ] as const;
 type ModeId = (typeof MODES)[number]['id'];
 type Opt = { bai: number[]; loai: Loai[]; dir: Dir; furi: boolean; mode: ModeId };
@@ -750,6 +768,7 @@ type Opt = { bai: number[]; loai: Loai[]; dir: Dir; furi: boolean; mode: ModeId 
  * nhớ tuỳ chọn riêng cho từng bài. Không truyền = mục Tra cứu chung, chọn bài tuỳ ý như cũ.
  */
 export default function OnTapThe({ baiCo }: { baiCo?: number[] } = {}) {
+  const cx = useChuNhat();
   const store = useStore();
   const khoaLuu = baiCo?.length ? `${LUU_TUY_CHON}:${baiCo.join(',')}` : LUU_TUY_CHON;
   const [opt, setOptRaw] = useState<Opt>(() => {
@@ -774,27 +793,27 @@ export default function OnTapThe({ baiCo }: { baiCo?: number[] } = {}) {
     <div className={`${c.root} ${opt.furi ? '' : s.noFuri}`}>
       <div className={c.filters}>
         {!baiCo?.length && <div className={c.fRow}>
-          <span className={c.fLbl}>Bài</span>
-          {BAI.map((n) => <button key={n} type="button" className={c.chip} aria-pressed={opt.bai.includes(n)} onClick={() => setOpt({ bai: toggle(opt.bai, n) })}>B{n}<small>{dem[n] ?? 0}</small></button>)}
-          <button type="button" className={c.chip} aria-pressed={false} onClick={() => setOpt({ bai: [...BAI] })}>Tất cả</button>
+          <span className={c.fLbl}>{cx.baiNhan}</span>
+          {BAI.map((n) => <button key={n} type="button" className={c.chip} aria-pressed={opt.bai.includes(n)} onClick={() => setOpt({ bai: toggle(opt.bai, n) })}>{cx.baiTat(`B${n}`)}<small>{dem[n] ?? 0}</small></button>)}
+          <button type="button" className={c.chip} aria-pressed={false} onClick={() => setOpt({ bai: [...BAI] })}>{cx.tatCa}</button>
         </div>}
         <div className={c.fRow}>
-          <span className={c.fLbl}>Loại</span>
-          {(['tu', 'han', 'np'] as Loai[]).map((l) => <button key={l} type="button" className={c.chip} aria-pressed={opt.loai.includes(l)} onClick={() => setOpt({ loai: toggle(opt.loai, l) })}>{LOAI_TEN[l]}</button>)}
+          <span className={c.fLbl}>{cx.loai}</span>
+          {(['tu', 'han', 'np'] as Loai[]).map((l) => <button key={l} type="button" className={c.chip} aria-pressed={opt.loai.includes(l)} onClick={() => setOpt({ loai: toggle(opt.loai, l) })}>{cx.loaiThe[l]}</button>)}
         </div>
         <div className={c.fRow}>
-          <span className={c.fLbl}>Chiều</span>
-          <button type="button" className={c.chip} aria-pressed={opt.dir === 'jv'} onClick={() => setOpt({ dir: 'jv' })}>Nhật → Việt</button>
-          <button type="button" className={c.chip} aria-pressed={opt.dir === 'vj'} onClick={() => setOpt({ dir: 'vj' })}>Việt → Nhật</button>
-          <button type="button" className={c.chip} aria-pressed={opt.furi} onClick={() => setOpt({ furi: !opt.furi })}>{opt.furi ? 'Furigana: hiện' : 'Furigana: ẩn'}</button>
+          <span className={c.fLbl}>{cx.chieu}</span>
+          <button type="button" className={c.chip} aria-pressed={opt.dir === 'jv'} onClick={() => setOpt({ dir: 'jv' })}>{cx.nhatViet}</button>
+          <button type="button" className={c.chip} aria-pressed={opt.dir === 'vj'} onClick={() => setOpt({ dir: 'vj' })}>{cx.vietNhat}</button>
+          <button type="button" className={c.chip} aria-pressed={opt.furi} onClick={() => setOpt({ furi: !opt.furi })}>{opt.furi ? cx.furiHien : cx.furiAn}</button>
         </div>
-        <span className={c.count}>{pool.length} thẻ{caus.length ? ` + ${caus.length} câu trắc nghiệm của sách` : ''} · đã thuộc {thuoc} · romaji luôn ẩn tới khi lật</span>
+        <span className={c.count}>{cx.demThe(pool.length, caus.length, thuoc)}</span>
       </div>
 
-      <div className={c.modes} role="group" aria-label="Cách ôn">
+      <div className={c.modes} role="group" aria-label={cx.cachOn}>
         {MODES.map((m) => (
           <button key={m.id} type="button" className={c.mode} aria-pressed={opt.mode === m.id} onClick={() => setOpt({ mode: m.id })}>
-            <span aria-hidden>{m.icon}</span>{m.ten}<small>{m.mo}</small>
+            <span aria-hidden>{m.icon}</span>{cx.cachOnThe[m.id][0]}<small>{cx.cachOnThe[m.id][1]}</small>
           </button>
         ))}
       </div>

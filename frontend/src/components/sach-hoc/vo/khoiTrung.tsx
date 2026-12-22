@@ -10,6 +10,7 @@ import { Inline, Kj } from '../Blocks';
 import { useCourse, VoMoiCtx } from '../tutorContext';
 import { docDuoc, tachCongThuc } from './chuTrung';
 import s from './khoiTrung.module.css';
+import { useChu } from '../chu/useChu';
 
 export function useTrungMoi(): boolean {
   const moi = useContext(VoMoiCtx);
@@ -38,12 +39,13 @@ export function CongThuc({ text, children }: { text: string; children: ReactNode
 
 /** Ô bảng bắt đầu bằng chữ Hán thì có loa đọc đúng phần tiếng Trung (câu gạch sai thì không đọc). */
 export function OBangTrung({ text, children }: { text: string; children: ReactNode }) {
+  const cx = useChu();
   const moi = useTrungMoi();
   const doc = moi ? docDuoc(text) : '';
   if (!doc) return <>{children}</>;
   return (
     <span className={s.o}>
-      <button type="button" className={s.nutLoa} aria-label={`Nghe: ${doc}`} onClick={() => void play({ text: doc })}><Loa /></button>
+      <button type="button" className={s.nutLoa} aria-label={cx.nghe(doc)} onClick={() => void play({ text: doc })}><Loa /></button>
       <span>{children}</span>
     </span>
   );
@@ -51,8 +53,9 @@ export function OBangTrung({ text, children }: { text: string; children: ReactNo
 
 /** Đoạn bài đọc: loa đầu đoạn. */
 export function LoaDoan({ text }: { text: string }) {
+  const cx = useChu();
   if (!useTrungMoi()) return null;
-  return <button type="button" className={s.docDoan} aria-label="Nghe đoạn này" onClick={() => void play({ text })}><Loa /></button>;
+  return <button type="button" className={s.docDoan} aria-label={cx.ngheDoan} onClick={() => void play({ text })}><Loa /></button>;
 }
 
 /** Người nói: con dấu khắc chữ cuối của tên (李老师 → 师, "Giám khảo" → 考). */

@@ -19,9 +19,11 @@ import { SoDo, HinhTask1 } from './SoDo';
 import { inKhung } from './inKhung';
 import s from './course.module.css';
 import b from './sach.module.css';
+import { useChu } from './chu/useChu';
+import type { Chu } from './chu/chung';
 
 type Phan = 'loi' | 'co' | 'luyen';
-const TEN_PHAN: Record<Phan, string> = { loi: 'Bài học', co: 'Buổi trên lớp', luyen: 'Luyện thêm' };
+const CAC_PHAN: Phan[] = ['loi', 'co', 'luyen'];
 const ABCD = ['A', 'B', 'C', 'D', 'E', 'F'];
 
 /** Đáp án gom cuối mỗi mục: [nhãn bài tập, các dòng đáp án]. */
@@ -35,14 +37,14 @@ function Anh({ anh, alt }: { anh: string; alt: string }) {
 const Ro = ({ t }: { t?: string }) => (t ? <span className={`${s.ro} ${b.ro}`}>{t}</span> : null);
 
 /** Một khối → dạng in. `dap` nhận đáp án để in cuối mục. */
-function KhoiIn({ k, dap }: { k: Block; dap: DapAn[] }): ReactNode {
+function KhoiIn({ k, dap, cx }: { k: Block; dap: DapAn[]; cx: Chu }): ReactNode {
   switch (k.t) {
     case 'h': return <h3 className={b.h}><Inline text={k.text} /></h3>;
     case 'p': return <p className={b.p}><Inline text={k.text} /></p>;
     case 'recap':
       return (
         <div className={b.khungMuc}>
-          <div className={b.khungTen}>🎯 {k.title ?? 'Học xong bài này'}</div>
+          <div className={b.khungTen}>🎯 {k.title ?? cx.hocXongBai}</div>
           <ul>{k.items.map((x, i) => <li key={i}><Inline text={x} /></li>)}</ul>
         </div>
       );
@@ -78,7 +80,7 @@ function KhoiIn({ k, dap }: { k: Block; dap: DapAn[] }): ReactNode {
     case 'vocab':
       return (
         <table className={`${b.bang} ${b.bangTu}`}>
-          <thead><tr><th>#</th><th>Từ</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead>
+          <thead><tr><th>#</th><th>{cx.cotTu}</th><th>{cx.cotLoai}</th><th>{cx.cotNghia}</th><th>{cx.viDu}</th></tr></thead>
           <tbody>
             {k.items.map((v, i) => (
               <tr key={i}>
@@ -129,8 +131,8 @@ function KhoiIn({ k, dap }: { k: Block; dap: DapAn[] }): ReactNode {
       );
     case 'listen':
       // Kịch bản nghe = đáp án của bài nghe ⇒ in ở phần đáp án, ở đây chỉ để chỗ.
-      dap.push({ tieuDe: `🎧 Kịch bản — ${k.title}`, dong: k.lines.map((x, i) => <span key={i}>{x.who ? `${x.who}: ` : ''}<Inline text={x.text} /> <Ro t={x.ro} />{x.vi && <span className={b.vi}> — {x.vi}</span>}</span>) });
-      return <div className={b.baiTap}><div className={b.khungTen}>🎧 <Inline text={k.title} /></div><p className={b.vi}>{k.note ?? 'Nghe bài trong bản trên web/app (nút 🔊). Kịch bản ở phần Đáp án cuối bài.'}</p></div>;
+      dap.push({ tieuDe: `🎧 ${cx.kichBan} — ${k.title}`, dong: k.lines.map((x, i) => <span key={i}>{x.who ? `${x.who}: ` : ''}<Inline text={x.text} /> <Ro t={x.ro} />{x.vi && <span className={b.vi}> — {x.vi}</span>}</span>) });
+      return <div className={b.baiTap}><div className={b.khungTen}>🎧 <Inline text={k.title} /></div><p className={b.vi}>{k.note ?? cx.ngheTrenWeb}</p></div>;
     case 'mcq':
       dap.push({ tieuDe: k.title, dong: k.items.map((q, i) => <span key={i}><b>{i + 1}. {ABCD[q.correct]}</b> — <Inline text={q.why} /></span>) });
       return (
@@ -140,7 +142,7 @@ function KhoiIn({ k, dap }: { k: Block; dap: DapAn[] }): ReactNode {
         </div>
       );
     case 'quiz':
-      dap.push({ tieuDe: k.title, dong: k.items.map((q, i) => <span key={i}><b>{i + 1}.</b> <Inline text={q.answers[0]} />{q.answers.length > 1 && <span className={b.vi}> (cũng đúng: {q.answers.slice(1, 3).join(' · ')})</span>}</span>) });
+      dap.push({ tieuDe: k.title, dong: k.items.map((q, i) => <span key={i}><b>{i + 1}.</b> <Inline text={q.answers[0]} />{q.answers.length > 1 && <span className={b.vi}> ({cx.cungDung} {q.answers.slice(1, 3).join(' · ')})</span>}</span>) });
       return (
         <div className={b.baiTap}>
           <div className={b.khungTen}>✎ <Inline text={k.title} />{k.grammar && <span className={b.vi}> · {k.grammar}</span>}</div>
@@ -151,7 +153,7 @@ function KhoiIn({ k, dap }: { k: Block; dap: DapAn[] }): ReactNode {
       dap.push({ tieuDe: k.title, dong: k.items.map((q, i) => <span key={i}><b>{i + 1}.</b> <Inline text={q.answer.join('')} /> <Ro t={q.ro} /></span>) });
       return (
         <div className={b.baiTap}>
-          <div className={b.khungTen}>✎ <Inline text={k.title} /> — sắp xếp thành câu</div>
+          <div className={b.khungTen}>✎ <Inline text={k.title} /> — {cx.sapXepCau}</div>
           <ol>{k.items.map((q, i) => <li key={i}>{q.vi}<div className={b.manh}>{[...q.chips].sort().map((c, j) => <span key={j}><Inline text={c} /></span>)}</div><div className={b.dongTrong} /></li>)}</ol>
         </div>
       );
@@ -159,7 +161,7 @@ function KhoiIn({ k, dap }: { k: Block; dap: DapAn[] }): ReactNode {
       dap.push({ tieuDe: k.title, dong: k.items.map((x, i) => <span key={i}><b>{i + 1}.</b> {x.ro} — {x.vi}</span>) });
       return (
         <div className={b.baiTap}>
-          <div className={b.khungTen}>🈶 <Inline text={k.title} /> — đọc to, viết cách đọc</div>
+          <div className={b.khungTen}>🈶 <Inline text={k.title} /> — {cx.docVietCach}</div>
           <ol>{k.items.map((x, i) => <li key={i} className={b.chuTo2}>{x.text.replace(/\{([^|}]+)\|[^}]+\}/g, '$1')}<div className={b.dongTrong} /></li>)}</ol>
         </div>
       );
@@ -175,14 +177,14 @@ function KhoiIn({ k, dap }: { k: Block; dap: DapAn[] }): ReactNode {
     case 'phatam':
       return (
         <div className={b.baiTap}>
-          <div className={b.khungTen}>🗣 {k.title ?? 'Luyện phát âm — đọc to'}</div>
+          <div className={b.khungTen}>🗣 {k.title ?? cx.paDocTo}</div>
           <ol>{k.items.map((x, i) => <li key={i}><Inline text={x.text} /> <Ro t={x.ipa} />{x.vi && <span className={b.vi}>{x.vi}</span>}</li>)}</ol>
         </div>
       );
     case 'speak':
       return (
         <div className={b.baiTap}>
-          <div className={b.khungTen}>🎤 Câu hỏi luyện nói</div>
+          <div className={b.khungTen}>{cx.cauHoiNoiEmo}</div>
           <ol>{k.questions.map((q, i) => <li key={i}><Inline text={q} /><div className={b.dongTrong} /></li>)}</ol>
         </div>
       );
@@ -201,10 +203,10 @@ function KhoiIn({ k, dap }: { k: Block; dap: DapAn[] }): ReactNode {
         </div>
       );
     case 'dictation':
-      dap.push({ tieuDe: k.title ?? 'Nghe chép', dong: k.items.map((x, i) => <span key={i}><b>{i + 1}.</b> {x.answer}</span>) });
-      return <div className={b.baiTap}><div className={b.khungTen}>🎧 {k.title ?? 'Nghe chép'}</div><ol>{k.items.map((x, i) => <li key={i}>{x.label}<div className={b.dongTrong} /></li>)}</ol></div>;
+      dap.push({ tieuDe: k.title ?? cx.ngheChepNgan, dong: k.items.map((x, i) => <span key={i}><b>{i + 1}.</b> {x.answer}</span>) });
+      return <div className={b.baiTap}><div className={b.khungTen}>🎧 {k.title ?? cx.ngheChepNgan}</div><ol>{k.items.map((x, i) => <li key={i}>{x.label}<div className={b.dongTrong} /></li>)}</ol></div>;
     case 'essay':
-      return <div className={b.baiTap}><div className={b.khungTen}>✍ Viết</div><p><Inline text={k.prompt} /></p>{Array.from({ length: 8 }, (_, i) => <div key={i} className={b.dongTrong} />)}</div>;
+      return <div className={b.baiTap}><div className={b.khungTen}>{cx.vietEmo}</div><p><Inline text={k.prompt} /></p>{Array.from({ length: 8 }, (_, i) => <div key={i} className={b.dongTrong} />)}</div>;
     case 'sodo':
       return <SoDo b={k} />;
     case 'figure':
@@ -216,8 +218,9 @@ function KhoiIn({ k, dap }: { k: Block; dap: DapAn[] }): ReactNode {
 }
 
 function MucIn({ l, so }: { l: Lesson; so: string }) {
+  const cx = useChu();
   const dap: DapAn[] = [];
-  const than = (l.blocks ?? []).map((k, i) => <div key={i} className={b.khoi}>{KhoiIn({ k, dap })}</div>);
+  const than = (l.blocks ?? []).map((k, i) => <div key={i} className={b.khoi}>{KhoiIn({ k, dap, cx })}</div>);
   return (
     <section className={b.muc}>
       <header className={b.mucDau}>
@@ -227,7 +230,7 @@ function MucIn({ l, so }: { l: Lesson; so: string }) {
       {than}
       {dap.length > 0 && (
         <div className={b.dapAn}>
-          <div className={b.dapTen}>Đáp án — <Inline text={l.title} /></div>
+          <div className={b.dapTen}>{cx.dapAnTen} — <Inline text={l.title} /></div>
           {dap.map((d, i) => (
             <div key={i} className={b.dapNhom}><div className={b.khungTen}><Inline text={d.tieuDe} /></div>{d.dong.map((x, j) => <div key={j}>{x}</div>)}</div>
           ))}
@@ -238,6 +241,7 @@ function MucIn({ l, so }: { l: Lesson; so: string }) {
 }
 
 export default function BanSach({ course, n, onBack }: { course: Course; n: number; onBack: () => void }) {
+  const cx = useChu();
   const [ls, setLs] = useState<Lesson[] | null>(() => course.contentOf(n) ?? null);
   const [loi, setLoi] = useState(false);
   const [chon, setChon] = useState<Record<Phan, boolean>>({ loi: true, co: false, luyen: false });
@@ -269,27 +273,27 @@ export default function BanSach({ course, n, onBack }: { course: Course; n: numb
   }, [course, ls]);
 
   const tenBuoi = course.dayName(n);
-  const dsIn = (Object.keys(TEN_PHAN) as Phan[]).filter((p) => chon[p]).flatMap((p) => phan[p]);
+  const dsIn = CAC_PHAN.filter((p) => chon[p]).flatMap((p) => phan[p]);
 
   return (
     <div className={b.goc}>
       <div className={b.thanhCongCu}>
-        <button type="button" className={s.btnGhost} onClick={onBack}><ArrowLeft size={15} /> Quay lại</button>
+        <button type="button" className={s.btnGhost} onClick={onBack}><ArrowLeft size={15} /> {cx.quayLai}</button>
         <div className={b.chonPhan}>
-          {(Object.keys(TEN_PHAN) as Phan[]).map((p) => phan[p].length > 0 && (
-            <label key={p}><input type="checkbox" checked={chon[p]} onChange={(e) => setChon({ ...chon, [p]: e.target.checked })} /> {TEN_PHAN[p]} ({phan[p].length})</label>
+          {CAC_PHAN.map((p) => phan[p].length > 0 && (
+            <label key={p}><input type="checkbox" checked={chon[p]} onChange={(e) => setChon({ ...chon, [p]: e.target.checked })} /> {cx.phanSach[p]} ({phan[p].length})</label>
           ))}
         </div>
-        <button type="button" className={s.btn} onClick={inRa} disabled={!ls}><Printer size={15} /> In / Lưu PDF</button>
+        <button type="button" className={s.btn} onClick={inRa} disabled={!ls}><Printer size={15} /> {cx.inPdf}</button>
       </div>
-      {loi && <div className={s.soonBox}>Không tải được bài — kiểm tra mạng rồi thử lại.</div>}
-      {!ls && !loi && <div className={s.soonBox} aria-busy="true">Đang tải bài…</div>}
+      {loi && <div className={s.soonBox}>{cx.loiTaiBai}</div>}
+      {!ls && !loi && <div className={s.soonBox} aria-busy="true">{cx.dangTaiBai}</div>}
       {ls && (
         <article ref={sachRef} className={b.sach}>
           <header className={b.bia}>
             <div className={b.biaNhan}>{course.title}</div>
             <h1 className={b.biaTen}>{tenBuoi}</h1>
-            <p className={b.biaPhu}>{dsIn.length} mục · {Math.round(dsIn.reduce((a, l) => a + (l.minutes || 0), 0) / 6) / 10} giờ · đáp án in sau mỗi mục</p>
+            <p className={b.biaPhu}>{cx.biaSach(dsIn.length, Math.round(dsIn.reduce((a, l) => a + (l.minutes || 0), 0) / 6) / 10)}</p>
           </header>
           {dsIn.map((l, i) => <MucIn key={l.id} l={l} so={String(i + 1)} />)}
         </article>

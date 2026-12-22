@@ -16,6 +16,7 @@ import { useCourse } from '../tutorContext';
 import type { Block, Lesson } from '../types';
 import c from './onthe.module.css';
 import g from './ghep.module.css';
+import { useChuNhat } from '../chu/useChuNhat';
 
 type Cau = Extract<Block, { t: 'build' }>['items'][number] & { nguon: string };
 const tron = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -50,6 +51,7 @@ function useCauGhep(bai: number[]) {
 }
 
 export default function GhepCau({ bai }: { bai: number[] }) {
+  const cx = useChuNhat();
   const tatCa = useCauGhep(bai);
   const [luot, setLuot] = useState(0);
   const deck = useMemo(() => (tatCa ? tron(tatCa).slice(0, SO_CAU) : []), [tatCa, luot]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -64,13 +66,13 @@ export default function GhepCau({ bai }: { bai: number[] }) {
   const cau = hang.length ? deck[hang[i]] : undefined;
   useEffect(() => { if (cau) { setManh(tron(cau.chips)); setChon([]); setKq(null); } }, [cau]);
 
-  if (!tatCa) return <div className={c.empty}>Đang gom câu ghép của bài…</div>;
-  if (!tatCa.length) return <div className={c.empty}>Bài đang chọn chưa có câu ghép nào. Chọn thêm bài khác.</div>;
+  if (!tatCa) return <div className={c.empty}>{cx.dangGom}</div>;
+  if (!tatCa.length) return <div className={c.empty}>{cx.chuaCoGhep}</div>;
   if (!cau) {
     return (
       <div className={c.done}>
-        <div className={c.score}>Đúng ngay lần đầu {diem.dung}/{deck.length} câu</div>
-        <button type="button" className={c.btnPri} onClick={() => setLuot((x) => x + 1)}><RotateCcw size={14} /> Lượt mới ({Math.min(SO_CAU, tatCa.length)} câu khác)</button>
+        <div className={c.score}>{cx.dungLan1(diem.dung, deck.length)}</div>
+        <button type="button" className={c.btnPri} onClick={() => setLuot((x) => x + 1)}><RotateCcw size={14} /> {cx.luotKhac(Math.min(SO_CAU, tatCa.length))}</button>
       </div>
     );
   }
@@ -91,13 +93,13 @@ export default function GhepCau({ bai }: { bai: number[] }) {
 
   return (
     <div className={g.khung}>
-      <div className={c.bar}><span>Câu {i + 1}/{hang.length}</span><span>✓ {diem.dung}</span></div>
+      <div className={c.bar}><span>{cx.cauTren(i + 1, hang.length)}</span><span>✓ {diem.dung}</span></div>
       <div className={g.de}>
         <div className={g.nghia}>{cau.vi}</div>
         <div className={g.nguon}>{cau.nguon}</div>
       </div>
-      <div className={`${g.dong} ${kq === true ? g.dongDung : kq === false ? g.dongSai : ''}`} aria-label="Câu bạn ghép">
-        {chon.length === 0 && <span className={g.goiY}>Chạm các mảnh bên dưới theo đúng thứ tự (có thể có mảnh thừa để đánh lừa)…</span>}
+      <div className={`${g.dong} ${kq === true ? g.dongDung : kq === false ? g.dongSai : ''}`} aria-label={cx.cauBanGhep}>
+        {chon.length === 0 && <span className={g.goiY}>{cx.chamManhThua}</span>}
         {chon.map((k, j) => (
           <button key={`${k}-${j}`} type="button" className={g.manhDaChon} disabled={kq !== null}
             onClick={() => setChon(chon.filter((_, x) => x !== j))}><Inline text={manh[k]} /></button>
@@ -111,7 +113,7 @@ export default function GhepCau({ bai }: { bai: number[] }) {
       </div>
       {kq === false && (
         <div className={g.sua}>
-          Câu đúng: <b><Inline text={cau.answer.join('')} /></b>
+          {cx.cauDung} <b><Inline text={cau.answer.join('')} /></b>
           {cau.ro && <div className={g.ro}>{cau.ro}</div>}
         </div>
       )}
@@ -119,13 +121,13 @@ export default function GhepCau({ bai }: { bai: number[] }) {
       <div className={c.row}>
         {kq === null ? (
           <>
-            <button type="button" className={c.btnPri} disabled={chon.length < cau.answer.length} onClick={dungKhong}>Kiểm tra</button>
-            <button type="button" className={c.btnSm} onClick={() => setChon([])}><Shuffle size={13} /> Xếp lại</button>
+            <button type="button" className={c.btnPri} disabled={chon.length < cau.answer.length} onClick={dungKhong}>{cx.kiemTra}</button>
+            <button type="button" className={c.btnSm} onClick={() => setChon([])}><Shuffle size={13} /> {cx.xepLai}</button>
           </>
         ) : (
           <>
-            <button type="button" className={c.btnPri} onClick={tiep} autoFocus>Câu tiếp →</button>
-            <button type="button" className={c.btnSm} onClick={() => play({ text: docDuoc(cau.answer.join('')) })}><Volume2 size={13} /> Nghe lại</button>
+            <button type="button" className={c.btnPri} onClick={tiep} autoFocus>{cx.cauTiepMui}</button>
+            <button type="button" className={c.btnSm} onClick={() => play({ text: docDuoc(cau.answer.join('')) })}><Volume2 size={13} /> {cx.ngheLai}</button>
           </>
         )}
       </div>

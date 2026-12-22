@@ -8,8 +8,10 @@ import { useEffect, useRef, useState } from 'react';
 import { CalendarPlus } from 'lucide-react';
 import { isReady } from './course';
 import { dayDone, type Common } from './TongQuan';
-import { buildIcs, fmtDate, khoiLuong, lichGoiY, schedule, tinhVe, todayIso, WEEKDAYS, type Plan } from './lichHoc';
+import { buildIcs, khoiLuong, lichGoiY, schedule, tinhVe, todayIso, type Plan } from './lichHoc';
 import s from './course.module.css';
+import { useChu } from './chu/useChu';
+import { Dam } from './chu/nen';
 
 /* ─────────────────────────── Kế hoạch & tiến độ ─────────────────────────── */
 
@@ -18,6 +20,7 @@ export default function KeHoach({ course, done, scores, plan, onOpen, onOpenDay,
   savePlan: (p: Plan | null) => void;
   loggedIn: boolean;
 }) {
+  const cx = useChu();
   const DAYS = course.days;
   const INTRO = course.intro;
   const [draft, setDraft] = useState<Plan>(plan ?? lichGoiY(course, todayIso()));
@@ -53,7 +56,6 @@ export default function KeHoach({ course, done, scores, plan, onOpen, onOpenDay,
   const uoc = tinhVe(draft.days, draft.start, today, conLai);
   const [nam, thang] = uoc ? uoc.den.split('-').map(Number) : [0, 0];
   const dv = course.unit.toLowerCase();
-  const soVn = (n: number) => String(n).replace('.', ',');
 
   const downloadIcs = () => {
     if (!plan) return;
@@ -63,6 +65,7 @@ export default function KeHoach({ course, done, scores, plan, onOpen, onOpenDay,
       `${window.location.origin}${window.location.pathname}`,
       course.title,
       course.stage,
+      cx.ics,
     );
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
@@ -79,50 +82,50 @@ export default function KeHoach({ course, done, scores, plan, onOpen, onOpenDay,
           <span className={s.dayNum}>{doneDays}</span>
         </div>
         <div className="min-w-0">
-          <div className={s.dayKind}>Kế hoạch & tiến độ · {course.title}</div>
-          <h1 className={s.h1}>Quản lý việc học</h1>
+          <div className={s.dayKind}>{cx.keHoach} · {course.title}</div>
+          <h1 className={s.h1}>{cx.quanLyHoc}</h1>
         </div>
       </header>
 
       <div className={s.statGrid}>
-        <div className={s.statBox}><div className={s.statBig}>{doneDays}<span>/{DAYS.length}</span></div><div className={s.statLbl}>buổi đã xong</div></div>
-        <div className={s.statBox}><div className={s.statBig}>{lessonsDone}<span>/{lessonsReady.length}</span></div><div className={s.statLbl}>bài đã học (bài đã có)</div></div>
-        <div className={s.statBox}><div className={s.statBig}>{avg == null ? '—' : `${avg}%`}</div><div className={s.statLbl}>điểm bài tập trung bình</div></div>
+        <div className={s.statBox}><div className={s.statBig}>{doneDays}<span>/{DAYS.length}</span></div><div className={s.statLbl}>{cx.buoiXong(dv)}</div></div>
+        <div className={s.statBox}><div className={s.statBig}>{lessonsDone}<span>/{lessonsReady.length}</span></div><div className={s.statLbl}>{cx.baiDaHoc}</div></div>
+        <div className={s.statBox}><div className={s.statBig}>{avg == null ? '—' : `${avg}%`}</div><div className={s.statLbl}>{cx.diemTb}</div></div>
       </div>
       {/* 05/10/2026: thanh tính theo BÀI (trước tính theo buổi trọn vẹn — đánh dấu 1 bài thì thanh đứng im
           tới khi xong cả buổi 4–8 bài, người học tưởng hỏng). */}
-      <div className={s.progressBar} title={`${lessonsDone}/${lessonsReady.length} bài`}><span style={{ width: `${lessonsReady.length ? (lessonsDone / lessonsReady.length) * 100 : 0}%` }} /></div>
+      <div className={s.progressBar} title={cx.baiTren(lessonsDone, lessonsReady.length)}><span style={{ width: `${lessonsReady.length ? (lessonsDone / lessonsReady.length) * 100 : 0}%` }} /></div>
       <p className={s.quizSub} style={{ marginTop: 6 }}>
-        Đang học {course.dayName(current.n)}: <b>{current.lessons.filter((l) => isReady(l) && done.includes(l.id)).length}/{current.lessons.filter(isReady).length}</b> bài · cả khoá <b>{lessonsReady.length ? Math.round((lessonsDone / lessonsReady.length) * 100) : 0}%</b>.
+        <Dam t={cx.dangHocO(course.dayName(current.n), current.lessons.filter((l) => isReady(l) && done.includes(l.id)).length, current.lessons.filter(isReady).length, lessonsReady.length ? Math.round((lessonsDone / lessonsReady.length) * 100) : 0)} />
       </p>
       <p className={s.quizSub} style={{ marginTop: 6 }}>
-        {loggedIn ? 'Tiến độ lưu vào tài khoản — mở trên laptop hay iPad đều thấy như nhau.' : 'Đăng nhập để tiến độ đồng bộ giữa laptop và iPad. Hiện chỉ lưu trên trình duyệt này.'}
-        {' '}Đã soạn xong {readyDays.length}/{DAYS.length} buổi.
+        {loggedIn ? cx.luuTaiKhoan : cx.luuMay}
+        {' '}{cx.daSoan(readyDays.length, DAYS.length, dv)}
       </p>
 
       <div className={s.nextBox} style={{ marginTop: 24 }}>
         <div className="min-w-0">
-          <div className={s.nextLabel}>{late ? 'Bạn đang trễ lịch' : 'Buổi tiếp theo'}</div>
+          <div className={s.nextLabel}>{late ? cx.treLich : cx.buoiTiep}</div>
           <div className={s.nextTitle}>
-            {course.dayName(current.n)}{due ? ` · ${fmtDate(due)}${due === today ? ' (hôm nay)' : ''}` : ''}
+            {course.dayName(current.n)}{due ? ` · ${cx.ngay(due)}${due === today ? ` (${cx.homNayThuong})` : ''}` : ''}
           </div>
-          {late && <div className={s.quizSub}>Không sao cả — học tiếp buổi này hôm nay, lịch các buổi sau giữ nguyên nhịp.</div>}
+          {late && <div className={s.quizSub}>{cx.khongSao}</div>}
         </div>
-        <button type="button" className={s.btn} onClick={() => onOpenDay(current.n)}>Mở {course.dayName(current.n).toLowerCase()}</button>
+        <button type="button" className={s.btn} onClick={() => onOpenDay(current.n)}>{cx.moBuoi(course.dayName(current.n))}</button>
       </div>
 
       <section className={s.gbox}>
-        <div className={s.gboxTitle}>Lịch học của bạn</div>
+        <div className={s.gboxTitle}>{cx.lichCuaBan}</div>
         {editing ? (
           <div className={s.planForm}>
             <label className={s.field}>
-              <span>Ngày bắt đầu</span>
+              <span>{cx.ngayBatDau}</span>
               <input type="date" className={s.input} value={draft.start} onChange={(e) => setDraft({ ...draft, start: e.target.value })} />
             </label>
             <div className={s.field}>
-              <span>Học vào các thứ</span>
+              <span>{cx.hocCacThu}</span>
               <div className="flex flex-wrap gap-1.5">
-                {WEEKDAYS.map((w, i) => {
+                {cx.thu.map((w, i) => {
                   const on = draft.days.includes(i);
                   return (
                     <button
@@ -138,7 +141,7 @@ export default function KeHoach({ course, done, scores, plan, onOpen, onOpenDay,
               </div>
             </div>
             <label className={s.field}>
-              <span>Giờ học</span>
+              <span>{cx.gioHoc}</span>
               <input type="time" className={s.input} value={draft.time} onChange={(e) => setDraft({ ...draft, time: e.target.value })} />
             </label>
             <div className="flex flex-wrap gap-2" style={{ marginTop: 6 }}>
@@ -148,43 +151,43 @@ export default function KeHoach({ course, done, scores, plan, onOpen, onOpenDay,
                 disabled={!draft.days.length || !draft.start}
                 onClick={() => { savePlan(draft); setEditing(false); }}
               >
-                Lưu kế hoạch
+                {cx.luuKeHoach}
               </button>
-              {plan && <button type="button" className={s.btnGhost} onClick={() => setEditing(false)}>Huỷ</button>}
+              {plan && <button type="button" className={s.btnGhost} onClick={() => setEditing(false)}>{cx.huy}</button>}
             </div>
             <p className={s.quizSub}>
-              {uoc ? `Còn ${conLai} ${dv}${readyDays.length < DAYS.length ? ' đang có nội dung' : ''}. Học ${uoc.moiTuan} ${dv} mỗi tuần thì còn khoảng ${uoc.tuan} tuần, tầm tháng ${thang}/${nam}. Một ${dv} trung bình khoảng ${soVn(gioMoiBai)} giờ nếu học hết mọi mục, tức khoảng ${soVn(gioMoiBai * uoc.moiTuan)} giờ mỗi tuần.` : 'Chọn ít nhất một ngày để thấy thời gian cần học.'} Học đều quan trọng hơn học nhiều.
+              {uoc ? cx.uocTinh(conLai, dv, readyDays.length < DAYS.length, uoc.moiTuan, uoc.tuan, thang, nam, gioMoiBai) : cx.chonMotNgay} {cx.hocDeu}
             </p>
           </div>
         ) : plan ? (
           <>
             <div className="flex flex-wrap items-center gap-2" style={{ marginBottom: 12 }}>
               <span className={s.p} style={{ margin: 0 }}>
-                Học <b>{plan.days.map((d) => WEEKDAYS[d]).join(', ')}</b> lúc <b>{plan.time}</b>, bắt đầu {fmtDate(plan.start)}. Dự kiến xong: <b>{fmtDate(dates[dates.length - 1])}</b>.
+                <Dam t={cx.lichTom(plan.days.map((d) => cx.thu[d]).join(', '), plan.time, cx.ngay(plan.start), cx.ngay(dates[dates.length - 1]))} />
               </span>
             </div>
             <div className="flex flex-wrap gap-2" style={{ marginBottom: 16 }}>
-              <button type="button" className={s.btn} onClick={downloadIcs}><CalendarPlus size={16} /> Thêm nhắc nhở vào Lịch</button>
-              <button type="button" className={s.btnGhost} onClick={() => { setDraft(plan); setEditing(true); }}>Sửa lịch</button>
+              <button type="button" className={s.btn} onClick={downloadIcs}><CalendarPlus size={16} /> {cx.themLich}</button>
+              <button type="button" className={s.btnGhost} onClick={() => { setDraft(plan); setEditing(true); }}>{cx.suaLich}</button>
             </div>
             <p className={s.quizSub} style={{ marginBottom: 12 }}>
-              Nút trên tải một file lịch: mở nó trên Mac hoặc iPad là {dates.length} buổi vào app Lịch, mỗi buổi nhắc trước 10 phút, kể cả khi không mở web.
+              {cx.lichMo(dates.length)}
             </p>
             <div className={s.tableWrap} style={{ margin: 0 }}>
               <table className={s.table}>
-                <thead><tr><th>{course.unit}</th><th>Ngày</th><th>Nội dung</th><th>Trạng thái</th></tr></thead>
+                <thead><tr><th>{course.unit}</th><th>{cx.cotNgay}</th><th>{cx.cotNoiDung}</th><th>{cx.cotTrangThai}</th></tr></thead>
                 <tbody>
                   {DAYS.map((d, i) => {
                     const isDone = dayDone(d, done);
                     const date = dates[i];
-                    const st = isDone ? 'Xong' : date < today ? 'Trễ' : date === today ? 'Hôm nay' : '';
+                    const st = isDone ? cx.ttXong : date < today ? cx.ttTre : date === today ? cx.homNay : '';
                     return (
                       <tr key={d.n} className={s.schedRow} onClick={() => onOpenDay(d.n)}>
                         <td className={`${s.cell} ${s.cellFirst}`}>{course.shownNum ? course.shownNum(d.n) : d.n}</td>
-                        <td className={s.cell} style={{ whiteSpace: 'nowrap' }}>{fmtDate(date)}</td>
+                        <td className={s.cell} style={{ whiteSpace: 'nowrap' }}>{cx.ngay(date)}</td>
                         <td className={s.cell}>{d.lessons.map((l) => l.title).join(' · ')}</td>
                         <td className={s.cell} style={{ whiteSpace: 'nowrap' }}>
-                          <span className={isDone ? s.good : st === 'Trễ' ? s.bad : st ? s.linkBtn : s.muted}>{st || '—'}</span>
+                          <span className={isDone ? s.good : st === cx.ttTre ? s.bad : st ? s.linkBtn : s.muted}>{st || '—'}</span>
                         </td>
                       </tr>
                     );
@@ -197,15 +200,15 @@ export default function KeHoach({ course, done, scores, plan, onOpen, onOpenDay,
       </section>
 
       <section className={s.gbox}>
-        <div className={s.gboxTitle}>Cách dùng khoá cho hiệu quả</div>
+        <div className={s.gboxTitle}>{cx.cachDung}</div>
         <ul className={s.noteList}>
-          <li className={s.noteItem}>Mỗi buổi: mở <b>Tổng quan buổi</b> → học lần lượt từng bài → làm Homework → xem điểm.</li>
-          <li className={s.noteItem}>Bài tập dưới <b>80%</b>: làm lại sau 1 ngày. Lặp lại cách quãng giúp nhớ lâu hơn học dồn.</li>
-          <li className={s.noteItem}>Trước mỗi buổi mới, dành 5 phút ôn <b>từ vựng buổi trước</b> ở trang tổng quan của nó.</li>
-          <li className={s.noteItem}>Không hiểu thì hỏi <b>gia sư</b> ngay trên trang, đừng để dồn sang buổi sau.</li>
+          <li className={s.noteItem}><Dam t={cx.meo1} /></li>
+          <li className={s.noteItem}><Dam t={cx.meo2} /></li>
+          <li className={s.noteItem}><Dam t={cx.meo3} /></li>
+          <li className={s.noteItem}><Dam t={cx.meo4} /></li>
         </ul>
       </section>
-      <button type="button" className={s.btnGhost} style={{ marginTop: 16 }} onClick={() => onOpen(INTRO)}>Đọc phần Bắt đầu tại đây</button>
+      <button type="button" className={s.btnGhost} style={{ marginTop: 16 }} onClick={() => onOpen(INTRO)}>{cx.docBatDau}</button>
     </>
   );
 }

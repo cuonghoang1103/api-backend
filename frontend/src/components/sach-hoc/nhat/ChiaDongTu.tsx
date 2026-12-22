@@ -21,9 +21,12 @@ import {
   ADJS, VERBS, bare, conjugate, conjugateAdj, findVerbs, reading, romajiToKana, splitTail, toRomaji,
   type Adj, type AdjKey, type FormKey, type Nhom, type Verb,
 } from './chia';
+import type { ChuNhat } from '../chu/nhat';
+import { useChuNhat } from '../chu/useChuNhat';
+import { useDich } from '../chu/useDich';
+import { Dam, Chen } from '../chu/nen';
 
 const G = { 1: c.g1, 2: c.g2, 3: c.g3 } as const;
-const GN = { 1: 'Nhóm I', 2: 'Nhóm II', 3: 'Nhóm III' } as const;
 const byD = (d: string) => VERBS.find((v) => bare(v.d) === d)!;
 
 /** Một dạng: phần giống gốc để thường, phần đổi tô màu nhóm. */
@@ -33,7 +36,8 @@ function Tail({ form, base }: { form: string; base: string }) {
 }
 
 function Speak({ text }: { text: string }) {
-  return <button type="button" className={c.speak} aria-label={`Nghe: ${bare(text)}`} onClick={() => play({ text: reading(text) })}><Volume2 size={14} /></button>;
+  const cx = useChuNhat();
+  return <button type="button" className={c.speak} aria-label={cx.nghe(bare(text))} onClick={() => play({ text: reading(text) })}><Volume2 size={14} /></button>;
 }
 
 /* ── Dữ liệu trình bày ─────────────────────────────────────────────────── */
@@ -159,47 +163,50 @@ const ADJ_USES: Use[] = [
 /* ── Các phần trang ────────────────────────────────────────────────────── */
 
 function Groups() {
+  const cx = useChuNhat();
   const ex = (ds: string[], key: FormKey = 'masu') => ds.map((d) => { const v = byD(d); return <span key={d} className={c.jp}><Inline text={conjugate(v.d, v.nhom)[key]} /></span>; });
   return (
     <div className={c.groups}>
       <div className={`${c.group} ${c.g1}`}>
-        <div className={c.groupName}>Nhóm I <small>五段 — nhiều nhất</small></div>
-        <div className={c.groupRule}>Trước ます là âm hàng <b>い</b>: い き ぎ し ち に び み り.</div>
+        <div className={c.groupName}>{cx.nhom[1]} <small>{cx.nhom1Phu}</small></div>
+        <div className={c.groupRule}><Dam t={cx.nhom1Luat} /></div>
         <div className={c.groupEx}>{ex(['会う', '書く', '泳ぐ', '話す', '待つ', '遊ぶ', '飲む', '帰る'])}</div>
-        <div className={c.groupWarn}>⚠ Thể từ điển đuôi <b>る</b> mà vẫn nhóm I (trông như nhóm II): <span className={c.jp}>帰る・入る・走る・知る・切る</span> — học thuộc.</div>
+        <div className={c.groupWarn}>⚠ <Chen t={cx.nhom1Bay}><span className={c.jp}>帰る・入る・走る・知る・切る</span></Chen></div>
       </div>
       <div className={`${c.group} ${c.g2}`}>
-        <div className={c.groupName}>Nhóm II <small>一段</small></div>
-        <div className={c.groupRule}>Trước ます là âm hàng <b>え</b> (食べ・寝・教え…), <b>cộng</b> một số từ hàng い phải thuộc lòng.</div>
+        <div className={c.groupName}>{cx.nhom[2]} <small>一段</small></div>
+        <div className={c.groupRule}><Dam t={cx.nhom2Luat} /></div>
         <div className={c.groupEx}>{ex(['食べる', '寝る', '教える', '開ける'])}</div>
-        <div className={c.groupWarn}>⚠ Hàng い nhưng là nhóm II: <span className={c.jp}>見ます・起きます・借ります・います・できます・浴びます・降ります・着ます</span>.</div>
+        <div className={c.groupWarn}>⚠ {cx.nhom2Bay} <span className={c.jp}>見ます・起きます・借ります・います・できます・浴びます・降ります・着ます</span>.</div>
       </div>
       <div className={`${c.group} ${c.g3}`}>
-        <div className={c.groupName}>Nhóm III <small>bất quy tắc — chỉ 2 từ</small></div>
-        <div className={c.groupRule}><b>します</b> và <b>来ます(きます)</b> — và mọi <b>danh từ + します</b>.</div>
+        <div className={c.groupName}>{cx.nhom[3]} <small>{cx.nhom3Phu}</small></div>
+        <div className={c.groupRule}><Dam t={cx.nhom3Luat} /></div>
         <div className={c.groupEx}>{ex(['する', '来る', '勉強する', '結婚する'])}</div>
-        <div className={c.groupWarn}>⚠ 来ます đổi cả cách đọc: <span className={c.jp}>くる・きます・こない・きて</span>.</div>
+        <div className={c.groupWarn}>⚠ {cx.nhom3Bay} <span className={c.jp}>くる・きます・こない・きて</span>.</div>
       </div>
     </div>
   );
 }
 
 function UseList({ uses }: { uses: Use[] }) {
+  const cx = useChuNhat();
+  const dich = useDich();
   return (
     <div className={c.uses}>
-      <div className={c.usesTitle}>Dùng khi nào — các mẫu trong sách</div>
+      <div className={c.usesTitle}>{cx.dungKhiNao}</div>
       {uses.map((u) => (
         <div key={u.pat} className={c.use}>
           <div>
-            <div className={`${c.usePat} ${c.jp}`}><Inline text={u.pat} /></div>
-            <div className={c.useMeta}>Bài {u.bai} · ポイント {u.p}</div>
+            <div className={`${c.usePat} ${c.jp}`}><Inline text={dich(u.pat)} /></div>
+            <div className={c.useMeta}>{cx.bai(u.bai)} · ポイント {u.p}</div>
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
             <Speak text={u.ex} />
             <div style={{ minWidth: 0 }}>
               <div className={`${c.useEx} ${c.jp}`}><Inline text={u.ex} /></div>
               <div className={s.ro}>{u.ro}</div>
-              <div className={c.useVi}>{u.vi}</div>
+              <div className={c.useVi}>{dich(u.vi)}</div>
             </div>
           </div>
         </div>
@@ -209,17 +216,19 @@ function UseList({ uses }: { uses: Use[] }) {
 }
 
 function FormBox({ f }: { f: FormDef }) {
+  const cx = useChuNhat();
+  const dich = useDich();
   return (
     <section className={c.form} id={`chia-${f.id}`}>
       <div className={c.formHead}>
-        <span className={c.formName}>{f.name}</span>
-        <span className={c.formWhen}>{f.bai}</span>
+        <span className={c.formName}>{dich(f.name)}</span>
+        <span className={c.formWhen}>{dich(f.bai)}</span>
       </div>
       <div className={c.rules}>
         {([1, 2, 3] as Nhom[]).map((g) => (
           <div key={g} className={`${c.rule} ${G[g]}`}>
-            <div className={c.ruleTitle}>{GN[g]}</div>
-            <div className={c.ruleText}><Inline text={f.rules[g].text} /></div>
+            <div className={c.ruleTitle}>{cx.nhom[g]}</div>
+            <div className={c.ruleText}><Inline text={dich(f.rules[g].text)} /></div>
             <div className={c.pairs}>
               {f.rules[g].ex.map((d) => {
                 const v = byD(d);
@@ -238,7 +247,7 @@ function FormBox({ f }: { f: FormDef }) {
         ))}
       </div>
       <UseList uses={f.uses} />
-      {f.tip && <p className={c.tip}>💡 <Inline text={f.tip} /></p>}
+      {f.tip && <p className={c.tip}>💡 <Inline text={dich(f.tip)} /></p>}
     </section>
   );
 }
@@ -251,6 +260,8 @@ const FF_ROWS: [string, FormKey | null, AdjKey][] = [
 ];
 
 function Futsuu() {
+  const cx = useChuNhat();
+  const dich = useDich();
   const v = byD('飲む');
   const vf = conjugate(v.d, v.nhom);
   const iA = conjugateAdj('{高|たか}い', 'i');
@@ -264,21 +275,21 @@ function Futsuu() {
   return (
     <section className={c.form} id="chia-futsuu">
       <div className={c.formHead}>
-        <span className={c.formName}>Thể thường (普通形) — bảng 4 ô</span>
-        <span className={c.formWhen}>Bài 11 · ポイント 103 (表 p.284) · dùng tới hết Bài 15</span>
+        <span className={c.formName}>{cx.theThuong4}</span>
+        <span className={c.formWhen}>{cx.theThuongKhi}</span>
       </div>
       <div className={c.adjGrid}>
         {cols.map(([name, cls, cell]) => (
           <div key={name} className={`${c.adjCol} ${cls}`}>
-            <div className={c.ruleTitle}>{name}</div>
+            <div className={c.ruleTitle}>{dich(name)}</div>
             {FF_ROWS.map((r) => (
-              <div key={r[0]} className={c.adjRow}><span className={c.adjLbl}>{r[0]}</span><span className={c.jp}>{cell(r)}</span></div>
+              <div key={r[0]} className={c.adjRow}><span className={c.adjLbl}>{dich(r[0])}</span><span className={c.jp}>{cell(r)}</span></div>
             ))}
           </div>
         ))}
       </div>
       <UseList uses={FUTSUU_USES} />
-      <p className={c.tip}>💡 Lịch sự ↔ thường: <b>飲みます = 飲む</b> · <b>飲みません = 飲まない</b> · <b>飲みました = 飲んだ</b> · <b>飲みませんでした = 飲まなかった</b>. Tính từ な/danh từ: <b>です → だ</b> — nhưng trước と思います/そうです vẫn giữ だ, còn trước N thì な/の (静かな町, 学生の時).</p>
+      <p className={c.tip}>💡 <Dam t={cx.theThuongMeo} /></p>
     </section>
   );
 }
@@ -289,6 +300,8 @@ const ADJ_ROWS: [string, AdjKey][] = [
 ];
 
 function Adjs() {
+  const cx = useChuNhat();
+  const dich = useDich();
   const cols: [string, string, string, 'i' | 'na', string][] = [
     ['Tính từ い — 高い', c.gi, '{高|たか}い', 'i', '{高|たか}'],
     ['Ngoại lệ いい (tốt)', c.gi, 'いい', 'i', ''],
@@ -297,24 +310,24 @@ function Adjs() {
   return (
     <section className={c.form} id="chia-tinh-tu">
       <div className={c.formHead}>
-        <span className={c.formName}>Tính từ い / な</span>
-        <span className={c.formWhen}>Bài 4 · ポイント 24–25 · Bài 5 · 38 · Bài 8 · 75 · Bài 10 · 95 · Bài 15</span>
+        <span className={c.formName}>{cx.tinhTuINa}</span>
+        <span className={c.formWhen}>{cx.tinhTuKhi}</span>
       </div>
       <div className={c.adjGrid}>
         {cols.map(([name, cls, d, loai, base]) => {
           const f = conjugateAdj(d, loai);
           return (
             <div key={name} className={`${c.adjCol} ${cls}`}>
-              <div className={c.ruleTitle}>{name}</div>
+              <div className={c.ruleTitle}>{dich(name)}</div>
               {ADJ_ROWS.map(([lbl, k]) => (
-                <div key={k} className={c.adjRow}><span className={c.adjLbl}>{lbl}</span><Tail form={f[k]} base={base} /></div>
+                <div key={k} className={c.adjRow}><span className={c.adjLbl}>{dich(lbl)}</span><Tail form={f[k]} base={base} /></div>
               ))}
             </div>
           );
         })}
       </div>
       <UseList uses={ADJ_USES} />
-      <p className={c.tip}>💡 <b>きれい</b>, <b>有名</b>, <b>嫌い</b> tận cùng bằng い nhưng là tính từ <b>な</b>: きれい<b>じゃありません</b> (không phải ~~きれくない~~). Danh từ chia y như tính từ な: 学生です・学生じゃありません・学生でした.</p>
+      <p className={c.tip}>💡 <Dam t={cx.tinhTuMeo} /></p>
     </section>
   );
 }
@@ -337,6 +350,8 @@ const LOOK_ROWS: { sec: string; rows: [string, FormKey, string][] }[] = [
 const SUGG = ['行きます', '食べます', '来ます', '帰ります', '勉強します', 'あります', '書く', 'nomimasu', 'きます', '高い', 'きれい'];
 
 function VerbResult({ verb, note, known }: { verb: Verb; note?: string; known: boolean }) {
+  const cx = useChuNhat();
+  const dich = useDich();
   const f = conjugate(verb.d, verb.nhom);
   const base = verb.d;
   return (
@@ -344,17 +359,17 @@ function VerbResult({ verb, note, known }: { verb: Verb; note?: string; known: b
       <div className={c.resHead}>
         <span className={`${c.resWord} ${c.jp}`}><Inline text={f.masu} /></span>
         <span className={c.jp} style={{ fontSize: 18 }}>（<Inline text={verb.d} />）</span>
-        <span className={c.badge}>{GN[verb.nhom]}</span>
-        {verb.vi && <span>{verb.vi}</span>}
-        {known && verb.bai > 0 && <span className={c.useMeta}>Bài {verb.bai}</span>}
+        <span className={c.badge}>{cx.nhom[verb.nhom]}</span>
+        {verb.vi && <span>{dich(verb.vi)}</span>}
+        {known && verb.bai > 0 && <span className={c.useMeta}>{cx.bai(verb.bai)}</span>}
       </div>
-      {note && <div className={c.resNote}>{note}</div>}
+      {note && <div className={c.resNote}>{dich(note)}</div>}
       {LOOK_ROWS.map((g) => (
         <div key={g.sec}>
-          <div className={c.resSec}>{g.sec}</div>
+          <div className={c.resSec}>{dich(g.sec)}</div>
           {g.rows.map(([lbl, k, b]) => (
             <div key={k} className={c.resRow}>
-              <span className={c.resLbl}>{lbl} <span className={c.resUse}>· {b}</span></span>
+              <span className={c.resLbl}>{dich(lbl)} <span className={c.resUse}>· {cx.baiTat(b)}</span></span>
               <span className={c.resForm}>
                 <Tail form={f[k]} base={base} />
                 <div className={c.resRo}>{toRomaji(f[k])}</div>
@@ -369,20 +384,22 @@ function VerbResult({ verb, note, known }: { verb: Verb; note?: string; known: b
 }
 
 function AdjResult({ a }: { a: Adj }) {
+  const cx = useChuNhat();
+  const dich = useDich();
   const f = conjugateAdj(a.d, a.loai);
   const base = a.loai === 'i' ? (reading(a.d) === 'いい' ? '' : a.d.slice(0, -1)) : a.d;
   return (
     <div className={`${c.result} ${a.loai === 'i' ? c.gi : c.gna}`}>
       <div className={c.resHead}>
         <span className={`${c.resWord} ${c.jp}`}><Inline text={a.d} /></span>
-        <span className={c.badge}>Tính từ {a.loai === 'i' ? 'い' : 'な'}</span>
-        <span>{a.vi}</span>
-        <span className={c.useMeta}>Bài {a.bai}</span>
+        <span className={c.badge}>{cx.tinhTuLoai(a.loai === 'i' ? 'い' : 'な')}</span>
+        <span>{dich(a.vi)}</span>
+        <span className={c.useMeta}>{cx.bai(a.bai)}</span>
       </div>
-      <div className={c.resSec}>Các dạng</div>
+      <div className={c.resSec}>{cx.cacDang}</div>
       {ADJ_ROWS.concat([['Thường: hiện tại', 'ffHien'], ['Thường: phủ định', 'ffPhu'], ['Thường: quá khứ', 'ffQua'], ['Thường: quá khứ phủ định', 'ffQuaPhu']]).map(([lbl, k]) => (
         <div key={k} className={c.resRow}>
-          <span className={c.resLbl}>{lbl}</span>
+          <span className={c.resLbl}>{dich(lbl)}</span>
           <span className={c.resForm}><Tail form={f[k]} base={base} /><div className={c.resRo}>{toRomaji(f[k].replace(/ N$/, ''))}</div></span>
           <Speak text={f[k].replace(/ N$/, '')} />
         </div>
@@ -398,22 +415,23 @@ function findAdj(input: string): Adj[] {
 }
 
 function Lookup() {
+  const cx = useChuNhat();
   const [q, setQ] = useState('');
   const verbs = useMemo(() => findVerbs(q), [q]);
   const adjs = useMemo(() => (q.trim() ? findAdj(q) : []), [q]);
   return (
     <section className={c.lookup} id="chia-tra">
-      <div className={c.formName}><Search size={18} className="inline" style={{ marginTop: -3 }} /> Tra nhanh — gõ một động từ hoặc tính từ</div>
-      <div className={c.formWhen} style={{ marginTop: 4 }}>Kana, chữ Hán hay romaji đều được; thể ます hay thể từ điển đều được (飲みます · のむ · nomimasu · 高い).</div>
+      <div className={c.formName}><Search size={18} className="inline" style={{ marginTop: -3 }} /> {cx.traNhanh}</div>
+      <div className={c.formWhen} style={{ marginTop: 4 }}>{cx.traNhanhMo}</div>
       <div className={c.lookupRow}>
-        <input className={c.input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="vd. 行きます / たべる / kaerimasu" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label="Động từ hoặc tính từ cần chia" />
-        {q && <button type="button" className={s.btnGhost} onClick={() => setQ('')} aria-label="Xoá"><X size={16} /></button>}
+        <input className={c.input} value={q} onChange={(e) => setQ(e.target.value)} placeholder={cx.viDuGo} autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label={cx.tuCanChia} />
+        {q && <button type="button" className={s.btnGhost} onClick={() => setQ('')} aria-label={cx.xoa}><X size={16} /></button>}
       </div>
       <div className={c.sugg}>{SUGG.map((x) => <button key={x} type="button" onClick={() => setQ(x)} className={c.jp}>{x}</button>)}</div>
       {q.trim() && !verbs.length && !adjs.length && (
-        <div className={c.empty}>Chưa nhận ra từ này. Thử gõ thể ます (…ます) hoặc thể từ điển (đuôi う・く・す・つ・ぬ・む・ぶ・る), hoặc tính từ (…い / tính từ な).</div>
+        <div className={c.empty}>{cx.chuaNhanRa}</div>
       )}
-      {verbs.length > 1 && <div className={c.empty}>Có {verbs.length} động từ đọc giống nhau — nhìn chữ Hán để phân biệt:</div>}
+      {verbs.length > 1 && <div className={c.empty}>{cx.dongAm(verbs.length)}</div>}
       {verbs.map((f) => <VerbResult key={f.verb.d + f.verb.nhom} {...f} />)}
       {adjs.map((a) => <AdjResult key={a.d} a={a} />)}
     </section>
@@ -424,22 +442,24 @@ function Lookup() {
 
 const DRILL: [FormKey, string][] = [['jisho', 'thể từ điển'], ['te', 'thể て'], ['nai', 'thể ない'], ['ta', 'thể た'], ['nakatta', 'thể なかった'], ['masendeshita', 'ませんでした']];
 
-function why(v: Verb, k: FormKey): string {
+function why(v: Verb, k: FormKey, cx: ChuNhat): string {
   const f = conjugate(v.d, v.nhom);
   const masu = bare(f.masu);
   const i = masu.slice(-3, -2);
-  if (v.nhom === 3) return `${GN[3]} — bất quy tắc, học thuộc: ${bare(f.masu)} → ${bare(f[k])}.`;
-  if (v.nhom === 2) return `${GN[2]} — bỏ ます rồi thêm đuôi: ${masu} → ${bare(f[k])}.`;
+  if (v.nhom === 3) return cx.viSao3(bare(f.masu), bare(f[k]));
+  if (v.nhom === 2) return cx.viSao2(masu, bare(f[k]));
   if (k === 'te' || k === 'ta') {
-    if (bare(v.d).endsWith('行く')) return 'Nhóm I — NGOẠI LỆ: 行きます → 行って／行った.';
-    return `Nhóm I — trước ます là 「${i}」: ${'いちり'.includes(i) ? 'い・ち・り → って' : 'みびに'.includes(i) ? 'み・び・に → んで' : i === 'き' ? 'き → いて' : i === 'ぎ' ? 'ぎ → いで' : 'し → して'}${k === 'ta' ? ' (て→た, で→だ)' : ''}.`;
+    if (bare(v.d).endsWith('行く')) return cx.viSaoIku;
+    return `${cx.viSao1(i)} ${'いちり'.includes(i) ? 'い・ち・り → って' : 'みびに'.includes(i) ? 'み・び・に → んで' : i === 'き' ? 'き → いて' : i === 'ぎ' ? 'ぎ → いで' : 'し → して'}${k === 'ta' ? ' (て→た, で→だ)' : ''}.`;
   }
-  if (k === 'nai' || k === 'nakatta') return bare(v.d) === 'ある' ? 'NGOẠI LỆ: あります → ない／なかった.' : `Nhóm I — 「${i}」 đổi sang hàng あ${i === 'い' ? ' (い → わ)' : ''} + ない.`;
-  if (k === 'jisho') return `Nhóm I — 「${i}」 đổi sang hàng う.`;
-  return `${GN[v.nhom]}.`;
+  if (k === 'nai' || k === 'nakatta') return bare(v.d) === 'ある' ? cx.viSaoAru : cx.viSaoNai(i);
+  if (k === 'jisho') return cx.viSaoU(i);
+  return `${cx.nhom[v.nhom]}.`;
 }
 
 function Drill() {
+  const cx = useChuNhat();
+  const dich = useDich();
   const tutor = useTutor();
   const [forms, setForms] = useState<FormKey[]>(['jisho', 'te', 'nai', 'ta']);
   const [upto, setUpto] = useState(15);
@@ -466,44 +486,44 @@ function Drill() {
 
   return (
     <section className={c.drill} id="chia-luyen">
-      <div className={c.formName}>✍️ Luyện chia — chấm ngay</div>
-      <div className={c.formWhen} style={{ marginTop: 4 }}>Chọn thể cần luyện và phạm vi bài. Gõ kana, chữ Hán hay romaji đều được; Enter để chấm.</div>
+      <div className={c.formName}>{cx.luyenChia}</div>
+      <div className={c.formWhen} style={{ marginTop: 4 }}>{cx.luyenChiaMo}</div>
       <div className={c.chips}>
         {DRILL.map(([k, name]) => (
           <button key={k} type="button" className={`${c.chip} ${forms.includes(k) ? c.chipOn : ''}`} aria-pressed={forms.includes(k)}
-            onClick={() => setForms(forms.includes(k) ? (forms.length > 1 ? forms.filter((x) => x !== k) : forms) : [...forms, k])}>{name}</button>
+            onClick={() => setForms(forms.includes(k) ? (forms.length > 1 ? forms.filter((x) => x !== k) : forms) : [...forms, k])}>{dich(name)}</button>
         ))}
       </div>
       <div className={c.chips}>
         {[5, 7, 9, 11, 15].map((n) => (
-          <button key={n} type="button" className={`${c.chip} ${upto === n ? c.chipOn : ''}`} aria-pressed={upto === n} onClick={() => setUpto(n)}>Động từ đến Bài {n}</button>
+          <button key={n} type="button" className={`${c.chip} ${upto === n ? c.chipOn : ''}`} aria-pressed={upto === n} onClick={() => setUpto(n)}>{cx.dongTuDen(n)}</button>
         ))}
       </div>
       {!q ? (
-        <button type="button" className={s.btn} onClick={next}><Shuffle size={15} /> Bắt đầu</button>
+        <button type="button" className={s.btn} onClick={next}><Shuffle size={15} /> {cx.batDau}</button>
       ) : (
         <div className={`${c.q} ${G[q.v.nhom]}`}>
-          <div className={`${c.qWord} ${c.jp}`}><Inline text={conjugate(q.v.d, q.v.nhom).masu} /> <span style={{ fontSize: 15, fontWeight: 500 }}>({q.v.vi})</span></div>
-          <div className={c.qAsk}>Đổi sang <b>{label(q.k)}</b>:</div>
+          <div className={`${c.qWord} ${c.jp}`}><Inline text={conjugate(q.v.d, q.v.nhom).masu} /> <span style={{ fontSize: 15, fontWeight: 500 }}>({dich(q.v.vi)})</span></div>
+          <div className={c.qAsk}><Dam t={cx.doiSang(dich(label(q.k)))} /></div>
           <div className={c.lookupRow}>
             <input className={c.input} value={ans} autoFocus onChange={(e) => { setAns(e.target.value); setRes(null); }}
               onKeyDown={(e) => { if (e.key === 'Enter') { if (res === null) check(); else next(); } }}
-              placeholder="Câu trả lời…" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label="Câu trả lời" />
+              placeholder={cx.traLoiO} autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label={cx.cauTraLoi} />
             {res === null
-              ? <button type="button" className={s.btn} onClick={check}><Check size={15} /> Chấm</button>
-              : <button type="button" className={s.btn} onClick={next}>Câu tiếp</button>}
+              ? <button type="button" className={s.btn} onClick={check}><Check size={15} /> {cx.cham}</button>
+              : <button type="button" className={s.btn} onClick={next}>{cx.cauTiep}</button>}
           </div>
           {res !== null && (
             <div className={c.fb}>
-              {res ? <span className={c.good}>✓ Đúng!</span> : <span className={c.bad}>✗ Chưa đúng.</span>}{' '}
-              Đáp án: <span className={c.jp} style={{ fontSize: 18 }}><Tail form={conjugate(q.v.d, q.v.nhom)[q.k]} base={q.v.d} /></span>{' '}
+              {res ? <span className={c.good}>{cx.dungCham}</span> : <span className={c.bad}>{cx.chuaDungCham}</span>}{' '}
+              {cx.dapAn} <span className={c.jp} style={{ fontSize: 18 }}><Tail form={conjugate(q.v.d, q.v.nhom)[q.k]} base={q.v.d} /></span>{' '}
               <span className={s.ro} style={{ display: 'inline' }}>{toRomaji(conjugate(q.v.d, q.v.nhom)[q.k])}</span>
-              <div>{why(q.v, q.k)}</div>
+              <div>{why(q.v, q.k, cx)}</div>
             </div>
           )}
           <div className={c.fb}>
-            <span className={c.score}>Đúng {score.ok}/{score.all}</span>{' '}
-            {score.all > 0 && <button type="button" className={s.linkBtn} onClick={() => setScore({ ok: 0, all: 0 })}><RotateCcw size={12} className="inline" /> đếm lại</button>}
+            <span className={c.score}>{cx.dungTren(score.ok, score.all)}</span>{' '}
+            {score.all > 0 && <button type="button" className={s.linkBtn} onClick={() => setScore({ ok: 0, all: 0 })}><RotateCcw size={12} className="inline" /> {cx.demLai}</button>}
           </div>
         </div>
       )}
@@ -514,29 +534,31 @@ function Drill() {
 /* ── Cả trang ──────────────────────────────────────────────────────────── */
 
 export default function ChiaDongTu() {
+  const cx = useChuNhat();
+  const dich = useDich();
   return (
     <div>
       <p className={s.p}>
-        Tổng hợp <b>mọi thể động từ và tính từ trong sách (Bài 3 → Bài 15)</b> ở một chỗ: cách nhận biết nhóm, quy tắc đổi đuôi (phần đổi được <b>tô màu</b>), và <b>dùng thể đó trong mẫu câu nào, ở bài mấy</b>. Cuối trang có ô tra nhanh và bài luyện chia chấm ngay.
+        <Dam t={cx.chiaMo} />
       </p>
-      <nav className={c.jump} aria-label="Mục trong trang">
-        <a href="#chia-nhom">Nhận biết nhóm</a>
-        {FORMS.map((f) => <a key={f.id} href={`#chia-${f.id}`}>{f.name.replace(/ \(.*\)/, '')}</a>)}
-        <a href="#chia-futsuu">Thể thường</a>
-        <a href="#chia-tinh-tu">Tính từ</a>
-        <a href="#chia-tra">🔎 Tra nhanh</a>
-        <a href="#chia-luyen">✍️ Luyện</a>
+      <nav className={c.jump} aria-label={cx.mucTrang}>
+        <a href="#chia-nhom">{cx.nhanNhom}</a>
+        {FORMS.map((f) => <a key={f.id} href={`#chia-${f.id}`}>{dich(f.name).replace(/ \(.*\)/, '')}</a>)}
+        <a href="#chia-futsuu">{cx.theThuong}</a>
+        <a href="#chia-tinh-tu">{cx.tinhTu}</a>
+        <a href="#chia-tra">{cx.traNhanhNut}</a>
+        <a href="#chia-luyen">{cx.luyenNut}</a>
       </nav>
       <Lookup />
-      <h2 className={s.h2} id="chia-nhom"><span className={s.pill}>Bước 1 — Nhận biết nhóm động từ</span></h2>
-      <p className={s.p}>Nhìn <b>âm ngay trước ます</b>. Học thuộc nhóm III (2 từ) và các từ ngoại lệ trong khung ⚠ — còn lại suy ra được.</p>
+      <h2 className={s.h2} id="chia-nhom"><span className={s.pill}>{cx.buoc1}</span></h2>
+      <p className={s.p}><Dam t={cx.buoc1Mo} /></p>
       <Groups />
-      <h2 className={s.h2}><span className={s.pill}>Bước 2 — Các thể và khi nào dùng</span></h2>
+      <h2 className={s.h2}><span className={s.pill}>{cx.buoc2}</span></h2>
       {FORMS.map((f) => <FormBox key={f.id} f={f} />)}
       <Futsuu />
-      <h2 className={s.h2}><span className={s.pill}>Tính từ và danh từ</span></h2>
+      <h2 className={s.h2}><span className={s.pill}>{cx.tinhTuDanhTu}</span></h2>
       <Adjs />
-      <h2 className={s.h2}><span className={s.pill}>Luyện tập</span></h2>
+      <h2 className={s.h2}><span className={s.pill}>{cx.luyenTap}</span></h2>
       <Drill />
     </div>
   );

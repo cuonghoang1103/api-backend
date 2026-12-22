@@ -27,23 +27,31 @@ import { HinhTu, Canh, BoSlide } from './HinhSlide';
 import { SoDo, HinhTask1 } from './SoDo';
 import { ChuHan, ConDau, LoaDoan, useTrungMoi } from './vo/khoiTrung';
 import s from './course.module.css';
+import { useChu } from './chu/useChu';
+import type { Chu } from './chu/chung';
+import { Dam } from './chu/nen';
 
 // Công cụ chia động từ chỉ có ở một mục tra cứu — tách chunk riêng.
-const ChiaDongTu = dynamic(() => import('./nhat/ChiaDongTu'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải…</div> });
+/** Khung chờ của các gói tải chậm bên dưới. */
+function Cho({ gi }: { gi: keyof Chu["cho"] }) {
+  const cx = useChu();
+  return <div className={s.soonBox} aria-busy="true">{cx.cho[gi]}</div>;
+}
+const ChiaDongTu = dynamic(() => import('./nhat/ChiaDongTu'), { ssr: false, loading: () => <Cho gi="chung" /> });
 // Ôn tập bằng thẻ: kèm ~330 KB dữ liệu sinh (dekiru/bai/onTheData.ts) ⇒ chỉ tải khi mở mục.
 // Luyện bảng chữ cái kiểu Tofugu / kana.pro (09/11/2026).
-const LuyenKana = dynamic(() => import('./nhat/LuyenKana'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải bộ luyện bảng chữ…</div> });
-const OnTapThe = dynamic(() => import('./nhat/OnTapThe'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải bộ thẻ…</div> });
+const LuyenKana = dynamic(() => import('./nhat/LuyenKana'), { ssr: false, loading: () => <Cho gi="kana" /> });
+const OnTapThe = dynamic(() => import('./nhat/OnTapThe'), { ssr: false, loading: () => <Cho gi="the" /> });
 // 🔁 Luyện câu 2 chiều + ✍️ giấy ô vuông viết tay (khoá Dekiru, 28/11/2026) — chunk riêng, chỉ tải khi mở mục.
-const LuyenCau = dynamic(() => import('./nhat/LuyenCau'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải bộ luyện câu…</div> });
-const GiayViet = dynamic(() => import('./nhat/GiayViet'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải giấy viết…</div> });
+const LuyenCau = dynamic(() => import('./nhat/LuyenCau'), { ssr: false, loading: () => <Cho gi="cau" /> });
+const GiayViet = dynamic(() => import('./nhat/GiayViet'), { ssr: false, loading: () => <Cho gi="giay" /> });
 // 🗂️ Ngân hàng câu luyện + 🤖🎤 Thi nói với AI (Kiểm tra Bài N, khoá Dekiru, 07/12/2026) — chunk riêng.
-const NganHang = dynamic(() => import('./nhat/NganHang'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải ngân hàng câu…</div> });
-const ThiNoiAi = dynamic(() => import('./nhat/ThiNoiAi'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải phòng thi nói…</div> });
+const NganHang = dynamic(() => import('./nhat/NganHang'), { ssr: false, loading: () => <Cho gi="nganHang" /> });
+const ThiNoiAi = dynamic(() => import('./nhat/ThiNoiAi'), { ssr: false, loading: () => <Cho gi="thiNoi" /> });
 // 📌 Thi thử cuối kỳ JPD113 theo khuôn cô (nghe 2 lượt + trắc nghiệm + đọc hiểu 3đ, 10/12/2026) — chunk riêng.
-const ThiThuKhuon = dynamic(() => import('./nhat/ThiThuKhuon'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải đề thi thử…</div> });
+const ThiThuKhuon = dynamic(() => import('./nhat/ThiThuKhuon'), { ssr: false, loading: () => <Cho gi="de" /> });
 // Tra cứu từ vựng cả khoá — cũng chỉ ở một mục tra cứu.
-const TraTuVung = dynamic(() => import('./TraTuVung'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải…</div> });
+const TraTuVung = dynamic(() => import('./TraTuVung'), { ssr: false, loading: () => <Cho gi="chung" /> });
 
 /* ── Nhân vật ────────────────────────────────────────────────────────── */
 
@@ -94,6 +102,7 @@ export function tachGiong(voices: (Voice | undefined)[], whos: (string | undefin
 
 /** Nhân vật hoạt hình vẽ bằng SVG — không tải ảnh, sáng/tối đều rõ. */
 export function Avatar({ role, size = 40, talking = false }: { role: Role; size?: number; talking?: boolean }) {
+  const cx = useChu();
   const c = CAST[role];
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden className={talking ? s.avatarTalk : undefined}>
@@ -141,6 +150,7 @@ function Passage({ b }: { b: Extract<Block, { t: 'passage' }> }) {
 /* ── Bài nghe ────────────────────────────────────────────────────────── */
 
 function Listen({ b }: { b: Extract<Block, { t: 'listen' }> }) {
+  const cx = useChu();
   const [playing, setPlaying] = useState(false);
   const [plays, setPlays] = useState(0);
   const [show, setShow] = useState(false);
@@ -175,37 +185,37 @@ function Listen({ b }: { b: Extract<Block, { t: 'listen' }> }) {
   return (
     <div className={s.listenBox}>
       <div className={s.listenTop}>
-        <button type="button" className={s.playBig} onClick={start} aria-label={playing ? 'Phát lại từ đầu' : 'Phát bài nghe'} title={playing ? 'Phát lại từ đầu' : 'Phát bài nghe'}>
+        <button type="button" className={s.playBig} onClick={start} aria-label={playing ? cx.phatLai : cx.phatNghe} title={playing ? cx.phatLai : cx.phatNghe}>
           {playing ? <RotateCcw size={20} /> : <Play size={22} />}
         </button>
         <div className="min-w-0 flex-1">
-          <div className={s.listenLabel}>🎧 Bài nghe</div>
+          <div className={s.listenLabel}>{cx.baiNgheEmo}</div>
           <div className={s.listenTitle}><ChuHan text={b.title} /></div>
           <div className={s.quizSub}>
-            <ChuHan text={b.note ?? 'Nghe trước, làm bài bên dưới, rồi mới mở lời thoại để kiểm tra.'} />
-            {plays > 0 && ` · Đã nghe ${plays} lần`}
+            <ChuHan text={b.note ?? cx.ngheTruoc} />
+            {plays > 0 && ` · ${cx.daNgheLan(plays)}`}
           </div>
         </div>
         {playing && <span className={s.wave} aria-hidden><i /><i /><i /><i /><i /></span>}
-        {playing && <button type="button" className={s.btnGhost} onClick={dung}><Square size={14} /> Dừng</button>}
+        {playing && <button type="button" className={s.btnGhost} onClick={dung}><Square size={14} /> {cx.dungLai}</button>}
       </div>
       {playing && b.dan && doan && doan !== 'bai' && (
         <div className={s.quizSub} style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           {cho ? <DemDocCau het={cho} onBoQua={skipClip} /> : (
             <>
-              <span>{doan === 'mo' ? '🎙️ Phần giới thiệu của bài nghe' : '🎙️ Hết bài — soát lại đáp án'}</span>
-              <button type="button" className={s.btnGhost} onClick={skipClip}>⏭ Bỏ qua đoạn này</button>
+              <span>{doan === 'mo' ? cx.gioiThieuNghe : cx.hetNghe}</span>
+              <button type="button" className={s.btnGhost} onClick={skipClip}>{cx.boQuaDoan}</button>
             </>
           )}
         </div>
       )}
       {voMoi && (
-        <div className={s.ngheThanh} role="progressbar" aria-label="Tiến độ bài nghe" aria-valuemin={0} aria-valuemax={b.lines.length} aria-valuenow={line === null ? 0 : line + 1}>
+        <div className={s.ngheThanh} role="progressbar" aria-label={cx.tienDoNghe} aria-valuemin={0} aria-valuemax={b.lines.length} aria-valuenow={line === null ? 0 : line + 1}>
           <i style={{ width: `${line === null ? 0 : ((line + 1) / b.lines.length) * 100}%` }} />
         </div>
       )}
       <button type="button" className={s.linkBtn} onClick={() => setShow(!show)} style={{ marginTop: 10 }}>
-        {show ? <><EyeOff size={13} className="inline" /> Ẩn lời thoại</> : <><Eye size={13} className="inline" /> Hiện lời thoại (transcript)</>}
+        {show ? <><EyeOff size={13} className="inline" /> {cx.anLoiThoai}</> : <><Eye size={13} className="inline" /> {cx.hienLoiThoai}</>}
       </button>
       {show && (
         <div className={s.transcript}>
@@ -214,7 +224,7 @@ function Listen({ b }: { b: Extract<Block, { t: 'listen' }> }) {
               <button
                 type="button"
                 className={s.speak}
-                aria-label="Nghe câu này"
+                aria-label={cx.ngheCauNay}
                 onClick={() => { play({ text: l.text, voice: giongNghe[i] }, () => setLine(null)); setLine(i); setPlaying(false); setDoan(null); }}
               >
                 <Volume2 size={14} />
@@ -235,6 +245,7 @@ function Listen({ b }: { b: Extract<Block, { t: 'listen' }> }) {
 /* ── Hội thoại có nhân vật ───────────────────────────────────────────── */
 
 function Dialogue({ b }: { b: Extract<Block, { t: 'dialogue' }> }) {
+  const cx = useChu();
   const voiceGoc = useVoiceFor();
   const giongThoai = useMemo(() => tachGiong(b.lines.map((l) => voiceGoc(l.role, l.who)), b.lines.map((l) => l.who)), [b.lines, voiceGoc]);
   const voiceFor = (_role: Role, _who: string | undefined, i: number) => giongThoai[i];
@@ -256,9 +267,9 @@ function Dialogue({ b }: { b: Extract<Block, { t: 'dialogue' }> }) {
   return (
     <div className={s.dialogue}>
       <div className={s.dialogueHead}>
-        <span>💬 <ChuBoSung text={b.title ?? 'Hội thoại mẫu'} tho /></span>
+        <span>💬 <ChuBoSung text={b.title ?? cx.hoiThoaiMau} tho /></span>
         <button type="button" className={s.btnGhost} onClick={playAll}>
-          {all ? <><Square size={14} /> Dừng</> : <><Play size={14} /> Nghe cả đoạn</>}
+          {all ? <><Square size={14} /> {cx.dungLai}</> : <><Play size={14} /> {cx.ngheCaDoan}</>}
         </button>
       </div>
       {b.lines.map((l, i) => {
@@ -288,6 +299,7 @@ function Dialogue({ b }: { b: Extract<Block, { t: 'dialogue' }> }) {
 /* ── Viết + AI chấm ──────────────────────────────────────────────────── */
 
 function Essay({ b }: { b: Extract<Block, { t: 'essay' }> }) {
+  const cx = useChu();
   const key = `ielts-v2:essay:${b.id}`;
   const [txt, setTxt] = useState('');
   const [busy, setBusy] = useState(false);
@@ -322,10 +334,10 @@ function Essay({ b }: { b: Extract<Block, { t: 'essay' }> }) {
         setRes(d.ketQua); setResTxt(banCham);
         try { localStorage.setItem(chamKey, JSON.stringify({ txt: banCham, res: d.ketQua, t: Date.now() })); } catch { /* bỏ qua */ }
       }
-      else setErr(d?.lyDo === 'ai_unavailable' ? 'AI chấm bài đang tạm tắt.' : 'Chưa chấm được, thử lại nhé.');
+      else setErr(d?.lyDo === 'ai_unavailable' ? cx.aiChamTat : cx.chuaChamDuoc);
     } catch (e) {
       const m = (e as { response?: { status?: number; data?: { message?: string } } })?.response;
-      setErr(m?.status === 401 ? 'Đăng nhập để AI chấm bài.' : m?.data?.message || 'Không kết nối được máy chấm.');
+      setErr(m?.status === 401 ? cx.dangNhapCham : m?.data?.message || cx.khongNoiMay);
     } finally {
       setBusy(false);
     }
@@ -340,35 +352,35 @@ function Essay({ b }: { b: Extract<Block, { t: 'essay' }> }) {
           {b.tips.map((t) => <li key={t} className={s.noteItem}><Inline text={t} /></li>)}
         </ul>
       )}
-      <div className={s.modeSwitch} role="tablist" aria-label="Cách viết bài">
-        <button type="button" role="tab" aria-selected={!hand} className={`${s.modeBtn} ${!hand ? s.modeBtnOn : ''}`} onClick={() => pickMode(false)}>⌨️ Gõ phím</button>
-        <button type="button" role="tab" aria-selected={hand} className={`${s.modeBtn} ${hand ? s.modeBtnOn : ''}`} onClick={() => pickMode(true)}>✍️ Viết tay</button>
+      <div className={s.modeSwitch} role="tablist" aria-label={cx.cachViet}>
+        <button type="button" role="tab" aria-selected={!hand} className={`${s.modeBtn} ${!hand ? s.modeBtnOn : ''}`} onClick={() => pickMode(false)}>{cx.goPhim}</button>
+        <button type="button" role="tab" aria-selected={hand} className={`${s.modeBtn} ${hand ? s.modeBtnOn : ''}`} onClick={() => pickMode(true)}>{cx.vietTayEmo}</button>
       </div>
       {hand ? <HandEssay id={b.id} de={b.prompt} task={b.task} /> : <>
       <textarea
         className={s.essayInput}
         value={txt}
         onChange={(e) => { setTxt(e.target.value); try { localStorage.setItem(key, e.target.value); } catch { /* bỏ qua */ } }}
-        placeholder="Viết bài của bạn ở đây… (bài tự lưu trên máy này)"
+        placeholder={cx.vietBaiO}
         spellCheck={false}
       />
       <div className={s.quizFoot}>
         <span className={words >= b.minWords ? s.good : s.muted} style={{ fontSize: 14, fontWeight: 600 }}>
-          {words} / {b.minWords} từ
-          {words > 0 && words < b.minWords && <span className={s.essayThieu}> · còn thiếu {b.minWords - words} từ so với yêu cầu tối thiểu</span>}
+          {cx.tuTren(words, b.minWords)}
+          {words > 0 && words < b.minWords && <span className={s.essayThieu}> · {cx.thieuTu(b.minWords - words)}</span>}
         </span>
         <button type="button" className={s.btn} disabled={busy || words < 20} onClick={grade}>
-          <Sparkles size={15} /> {busy ? 'AI đang chấm…' : cu ? 'Chấm lại bài đã sửa' : 'Nhờ AI chấm theo 4 tiêu chí'}
+          <Sparkles size={15} /> {busy ? cx.aiDangCham : cu ? cx.chamLaiBai : cx.nhoAi4}
         </button>
       </div>
       {err && <div className={`${s.feedback} ${s.bad}`}>{err}</div>}
       {res && cu && (
         <div className={s.essayCu} role="status">
-          ⚠️ Nhận xét dưới đây là của <b>bản bài cũ</b> ({resTxt.trim() ? resTxt.trim().split(/\s+/).length : 0} từ) — bài đã sửa sau lần chấm. Bấm <b>Chấm lại bài đã sửa</b> để có nhận xét mới.
+          ⚠️ <Dam t={cx.nhanXetCu(resTxt.trim() ? resTxt.trim().split(/\s+/).length : 0)} />
         </div>
       )}
       {res && <div className={`${s.turnA} ${s.essayResult}`} data-cu={cu || undefined}><ChatMarkdown content={res} renderMath={false} /></div>}
-      {res && !cu && <div className={s.essayLuu}>Bài và nhận xét được lưu trên trình duyệt này (không đồng bộ sang máy khác).</div>}
+      {res && !cu && <div className={s.essayLuu}>{cx.luuTrinhDuyet}</div>}
       </>}
     </div>
   );
@@ -379,6 +391,7 @@ function Essay({ b }: { b: Extract<Block, { t: 'essay' }> }) {
 const PALETTE = ['#2563eb', '#dc2626', '#059669', '#d97706', '#7c3aed'];
 
 function Chart({ b }: { b: Extract<Block, { t: 'chart' }> }) {
+  const cx = useChu();
   const W = 560, H = 300, L = 48, R = 16, T = 20, B = 44;
   // Trục số chia TRÒN (0, 25, 50…) — người học đọc số liệu từ vạch chia, vạch lẻ
   // kiểu 79 hay 53 bắt họ tự nội suy và đọc sai.
@@ -433,6 +446,7 @@ function Chart({ b }: { b: Extract<Block, { t: 'chart' }> }) {
 /* ── Luyện nói: ghi âm + AI chấm ─────────────────────────────────────── */
 
 function SpeakQ({ q, part, muc }: { q: string; part: string; muc?: 'a0' }) {
+  const cx = useChu();
   // Máy chấm: tiếng Anh ⇒ /ielts/ai/cham-noi (Whisper 'en' + tiêu chí IELTS); tiếng Nhật ⇒ /ielts/ai/cham-noi-nhat
   // (07/12/2026 — Whisper 'ja' + chấm /10 theo trình độ sơ cấp). Tiếng Trung chưa có máy chấm ⇒ chỉ ghi âm & nghe lại.
   const nn = useNgoaiNgu();
@@ -463,11 +477,11 @@ function SpeakQ({ q, part, muc }: { q: string; part: string; muc?: 'a0' }) {
       const r = await api.post(nn === 'ja' ? '/ielts/ai/cham-noi-nhat' : '/ielts/ai/cham-noi', fd, { headers: { 'Content-Type': 'multipart/form-data' }, ...AI_TIMEOUT });
       if (my !== luot.current) return;
       const d = r.data?.data as { chu: string | null; ketQua: string | null; lyDo?: string };
-      setOut(d?.ketQua ? d : { chu: d?.chu, err: d?.lyDo === 'khong_nghe_thay' ? 'Chưa nghe thấy bạn nói — thử nói to và gần micro hơn.' : d?.lyDo === 'het_han_muc' || d?.lyDo === 'het_luot_ngay' ? 'Hôm nay đã hết lượt AI chấm — mai thử lại nhé.' : 'Chưa chấm được, thử lại nhé.' });
+      setOut(d?.ketQua ? d : { chu: d?.chu, err: d?.lyDo === 'khong_nghe_thay' ? cx.chuaNgheNoi : d?.lyDo === 'het_han_muc' || d?.lyDo === 'het_luot_ngay' ? cx.hetLuotAi : cx.chuaChamDuoc });
     } catch (e) {
       if (my !== luot.current) return;
       const st = (e as { response?: { status?: number } })?.response?.status;
-      setOut({ err: st === 401 ? 'Đăng nhập để AI chấm phần nói.' : st === 429 ? 'Bạn nộp hơi nhanh — nghỉ vài phút rồi thử lại.' : 'Không gửi được bản ghi. Thử lại nhé.' });
+      setOut({ err: st === 401 ? cx.dangNhapNoi : st === 429 ? cx.nopNhanh : cx.khongGuiGhi });
     } finally {
       if (my === luot.current) setBusy(false);
     }
@@ -483,24 +497,24 @@ function SpeakQ({ q, part, muc }: { q: string; part: string; muc?: 'a0' }) {
       </div>
       <div className={s.qRow} style={{ paddingLeft: 44 }}>
         {mic.trangThai === 'ghi' ? (
-          <button type="button" className={s.recOn} onClick={mic.dung}><Square size={14} /> Xong</button>
+          <button type="button" className={s.recOn} onClick={mic.dung}><Square size={14} /> {cx.xongNut}</button>
         ) : (
           <button type="button" className={s.btnGhost} onClick={ghi} disabled={mic.trangThai === 'mo'}>
-            <Mic size={15} /> {mic.trangThai === 'mo' ? 'Đang mở micro…' : blob ? 'Ghi lại' : 'Trả lời (ghi âm)'}
+            <Mic size={15} /> {mic.trangThai === 'mo' ? cx.dangMoMic : blob ? cx.ghiLai : cx.traLoiGhi}
           </button>
         )}
-        {mic.trangThai === 'ghi' && <span className={s.paMeter} title="Mức micro"><i style={{ width: `${Math.round(mic.muc * 100)}%` }} /></span>}
+        {mic.trangThai === 'ghi' && <span className={s.paMeter} title={cx.mucMic}><i style={{ width: `${Math.round(mic.muc * 100)}%` }} /></span>}
         {url && <audio src={url} controls className={s.recAudio} />}
         {blob && !khongCham && (
           <button type="button" className={s.btn} disabled={busy} onClick={grade}>
-            <Sparkles size={14} /> {busy ? 'Đang chấm…' : 'AI chấm'}
+            <Sparkles size={14} /> {busy ? cx.dangCham : cx.aiCham}
           </button>
         )}
       </div>
       {(out?.err || mic.loi) && <div className={`${s.feedback} ${s.bad}`} style={{ paddingLeft: 44 }}>{out?.err || mic.loi}</div>}
       {out?.ketQua && (
         <div className={`${s.turnA} ${s.essayResult}`} style={{ marginLeft: 44 }}>
-          {out.chu && <p className={s.quizSub}><b>Máy nghe được:</b> “{out.chu}”</p>}
+          {out.chu && <p className={s.quizSub}><b>{cx.mayNghe}</b> “{out.chu}”</p>}
           <ChatMarkdown content={out.ketQua} renderMath={false} />
         </div>
       )}
@@ -509,17 +523,18 @@ function SpeakQ({ q, part, muc }: { q: string; part: string; muc?: 'a0' }) {
 }
 
 function Speak({ b }: { b: Extract<Block, { t: 'speak' }> }) {
+  const cx = useChu();
   const nn = useNgoaiNgu();
   const ja = !!nn;
   const [k, setK] = useState(0);
   return (
     <div className={s.quiz} key={k}>
-      <div className={s.quizTitle}>🎤 Luyện nói{ja || b.muc ? '' : ` — Speaking Part ${b.part}`}</div>
-      <div className={s.quizSub}>{nn === 'ja' ? 'Bấm câu hỏi để nghe → ghi âm câu trả lời (trọn câu) → nghe lại, so với câu mẫu → nhờ AI chấm (/10, sửa lỗi, gợi ý câu hay hơn).' : ja ? 'Bấm câu hỏi để nghe → ghi âm câu trả lời → nghe lại và so với câu mẫu.' : b.muc ? 'Bấm câu hỏi để nghe → ghi âm câu trả lời (nói chậm, câu ngắn là đủ) → nghe lại → nhờ AI nhận xét.' : 'Bấm câu hỏi để nghe giám khảo hỏi → bấm ghi âm và trả lời → nghe lại → nhờ AI chấm.'}</div>
+      <div className={s.quizTitle}>🎤 {cx.luyenNoi}{ja || b.muc ? '' : ` — Speaking Part ${b.part}`}</div>
+      <div className={s.quizSub}>{nn === 'ja' ? cx.noiMoJa : ja ? cx.noiMoZh : b.muc ? cx.noiMoMuc : cx.noiMoEn}</div>
       {b.questions.map((q) => <SpeakQ key={q} q={q} part={b.part} muc={b.muc} />)}
       <div className={s.quizFoot}>
         <span />
-        <button type="button" className={s.btnGhost} onClick={() => setK(k + 1)}><RotateCcw size={14} /> Làm lại cả bài</button>
+        <button type="button" className={s.btnGhost} onClick={() => setK(k + 1)}><RotateCcw size={14} /> {cx.lamLaiCaBai}</button>
       </div>
     </div>
   );
@@ -529,6 +544,7 @@ function Speak({ b }: { b: Extract<Block, { t: 'speak' }> }) {
 
 type XepDo = { picked: number[]; res: boolean | null };
 function BuildItem({ it, n, cu, onDoi, onDone }: { it: Extract<Block, { t: 'build' }>['items'][number]; n: number; cu?: XepDo; onDoi: (x: XepDo) => void; onDone: (ok: boolean) => void }) {
+  const cx = useChu();
   // Xáo một lần theo chữ của câu — ổn định giữa các lần vẽ, khác nhau giữa các câu.
   const [order] = useState(() => it.chips.map((c, i) => ({ c, i, k: Math.sin((i + 1) * (n + 3) * 7.13) })).sort((a, b) => a.k - b.k));
   const [picked, setPicked0] = useState<number[]>(cu?.picked ?? []);
@@ -545,12 +561,12 @@ function BuildItem({ it, n, cu, onDoi, onDone }: { it: Extract<Block, { t: 'buil
   return (
     <div className={s.qItem}>
       <div className={s.qText}><span className={s.qNum}>{n}</span><ChuHan text={it.vi} /></div>
-      <div className={s.buildLine} aria-label="Câu bạn ghép">
+      <div className={s.buildLine} aria-label={cx.cauBanGhep}>
         {picked.length ? picked.map((i, k) => (
           <button key={k} type="button" className={`${s.chipJa} ${s.chipOn}`} onClick={() => dat(picked.filter((_, x) => x !== k), null)}>
             <Inline text={it.chips[i]} />
           </button>
-        )) : <span className={s.muted} style={{ fontSize: 14 }}>Bấm các mảnh bên dưới theo đúng thứ tự…</span>}
+        )) : <span className={s.muted} style={{ fontSize: 14 }}>{cx.bamManh}</span>}
       </div>
       <div className={s.buildBank}>
         {order.map(({ c, i }) => (
@@ -560,12 +576,12 @@ function BuildItem({ it, n, cu, onDoi, onDone }: { it: Extract<Block, { t: 'buil
         ))}
       </div>
       <div className={s.qRow}>
-        <button type="button" className={s.btn} disabled={!picked.length} onClick={check}>Kiểm tra</button>
-        <button type="button" className={s.btnGhost} onClick={() => dat([], null)}><RotateCcw size={14} /> Xếp lại</button>
+        <button type="button" className={s.btn} disabled={!picked.length} onClick={check}>{cx.kiemTra}</button>
+        <button type="button" className={s.btnGhost} onClick={() => dat([], null)}><RotateCcw size={14} /> {cx.xepLai}</button>
       </div>
       {res !== null && (
         <div className={`${s.feedback} ${res ? s.good : s.bad}`}>
-          {res ? 'Đúng rồi! ' : 'Chưa đúng. Câu đúng: '}
+          {res ? cx.dungRoi : `${cx.chuaDung} ${cx.cauDung}`}{' '}
           {!res && <b><Inline text={it.answer.join(' ')} /></b>}
           {it.ro && <div className={s.ro}>{it.ro}</div>}
         </div>
@@ -575,6 +591,7 @@ function BuildItem({ it, n, cu, onDoi, onDone }: { it: Extract<Block, { t: 'buil
 }
 
 function Build({ b }: { b: Extract<Block, { t: 'build' }> }) {
+  const cx = useChu();
   const tutor = useTutor();
   const { cu, nho } = useBanNho<{ done: Record<number, boolean>; xep: Record<number, XepDo> }>(b.id, b.items);
   const [done, setDone] = useState<Record<number, boolean>>(cu.done ?? {});
@@ -584,7 +601,7 @@ function Build({ b }: { b: Extract<Block, { t: 'build' }> }) {
   return (
     <div className={s.quiz} id={`bt-${b.id}`}>
       <div className={s.quizTitle}>🧩 <ChuHan text={b.title} /></div>
-      <div className={s.quizSub}>Đọc nghĩa tiếng Việt, bấm các mảnh theo đúng thứ tự để ghép thành câu. Bấm mảnh đã chọn để gỡ ra.</div>
+      <div className={s.quizSub}>{cx.ghepMo}</div>
       {b.items.map((it, i) => (
         <BuildItem
           key={i}
@@ -599,7 +616,7 @@ function Build({ b }: { b: Extract<Block, { t: 'build' }> }) {
           }}
         />
       ))}
-      {Object.keys(done).length > 0 && <div className={s.quizFoot}><span className={s.score}>Đã làm {Object.keys(done).length}/{b.items.length} câu · đúng {right}</span></div>}
+      {Object.keys(done).length > 0 && <div className={s.quizFoot}><span className={s.score}>{cx.daLam(Object.keys(done).length, b.items.length, right)}</span></div>}
     </div>
   );
 }
@@ -609,6 +626,7 @@ function Build({ b }: { b: Extract<Block, { t: 'build' }> }) {
 const bare = (t: string) => t.replace(/\{([^|}]+)\|[^}]+\}/g, '$1');
 
 function ReadKanji({ b }: { b: Extract<Block, { t: 'readkanji' }> }) {
+  const cx = useChu();
   const tutor = useTutor();
   // Hàng đợi: câu "chưa đọc được" quay lại cuối lượt cho tới khi đọc được.
   const { cu, nho } = useBanNho<{ queue: number[]; first: Record<number, boolean> }>(b.id, b.items);
@@ -634,17 +652,17 @@ function ReadKanji({ b }: { b: Extract<Block, { t: 'readkanji' }> }) {
   return (
     <div className={s.quiz} id={`bt-${b.id}`}>
       <div className={s.quizTitle}>🈶 <ChuHan text={b.title} /></div>
-      <div className={s.quizSub}><ChuHan text={b.note ?? 'Giống đề thi: chữ Hán KHÔNG có furigana. Đọc to trước, rồi bấm "Xem cách đọc" để kiểm tra. Câu chưa đọc được sẽ quay lại cuối lượt.'} /></div>
+      <div className={s.quizSub}><ChuHan text={b.note ?? cx.docHanMo} /></div>
       {doneAll ? (
         <div className={s.qItem}>
-          <div className={s.score} style={{ display: 'inline-block' }}>Lần đầu đọc đúng {right}/{b.items.length} câu</div>
+          <div className={s.score} style={{ display: 'inline-block' }}>{cx.docDungLan1(right, b.items.length)}</div>
           <div className={s.qRow}>
-            <button type="button" className={s.btnGhost} onClick={() => { setQueue(b.items.map((_, i) => i)); setFirst({}); }}><RotateCcw size={14} /> Làm lại</button>
+            <button type="button" className={s.btnGhost} onClick={() => { setQueue(b.items.map((_, i) => i)); setFirst({}); }}><RotateCcw size={14} /> {cx.lamLai}</button>
           </div>
         </div>
       ) : (
         <div className={s.qItem}>
-          <div className={s.quizSub}>Còn {queue.length} câu · câu {cur + 1}/{b.items.length}</div>
+          <div className={s.quizSub}>{cx.conCau(queue.length, cur + 1, b.items.length)}</div>
           <div className={s.rkText}>{shown ? <Inline text={b.items[cur].text} /> : <Kj text={bare(b.items[cur].text)} />}</div>
           {shown && (
             <>
@@ -655,13 +673,13 @@ function ReadKanji({ b }: { b: Extract<Block, { t: 'readkanji' }> }) {
           <div className={s.qRow}>
             {!shown ? (
               <button type="button" className={s.btn} onClick={() => { setShown(true); play({ text: b.items[cur].text }); }}>
-                <Eye size={15} /> Xem cách đọc + nghe
+                <Eye size={15} /> {cx.xemCachDoc}
               </button>
             ) : (
               <>
-                <button type="button" className={s.btn} onClick={() => mark(true)}>✓ Mình đọc được</button>
-                <button type="button" className={s.btnGhost} onClick={() => mark(false)}>✗ Chưa đọc được</button>
-                <button type="button" className={s.btnGhost} onClick={() => play({ text: b.items[cur].text })}><Volume2 size={14} /> Nghe lại</button>
+                <button type="button" className={s.btn} onClick={() => mark(true)}>{cx.minhDocDuoc}</button>
+                <button type="button" className={s.btnGhost} onClick={() => mark(false)}>{cx.chuaDocDuoc}</button>
+                <button type="button" className={s.btnGhost} onClick={() => play({ text: b.items[cur].text })}><Volume2 size={14} /> {cx.ngheLai}</button>
               </>
             )}
           </div>

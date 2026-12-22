@@ -16,6 +16,7 @@ import HandCanvas, { InkTools, b64, loadInk, renderInk, useInkSaver, type HandCa
 import { useCourse } from './tutorContext';
 import s from './course.module.css';
 import { AI_TIMEOUT } from './audio';
+import { useChu } from './chu/useChu';
 
 const ASPECT = 1.36;
 const MAX_PAGES = 4;
@@ -41,6 +42,7 @@ const paper: Painter = (ctx, w, h, o) => {
 type Saved = { v: 1; pages: Stroke[][] };
 
 export default function HandEssay({ id, de, task }: { id: string; de: string; task: string }) {
+  const cx = useChu();
   const course = useCourse();
   const key = `${course?.storageKey ?? 'sach'}:ink:${id}`;
   const save = useInkSaver(key);
@@ -103,13 +105,13 @@ export default function HandEssay({ id, de, task }: { id: string; de: string; ta
       const d = r.data?.data as { chep?: string; ketQua: string | null; lyDo?: string };
       if (d?.chep || d?.ketQua) setOut({ chep: d.chep ?? '', ketQua: d.ketQua });
       if (!d?.ketQua) {
-        setErr(d?.lyDo === 'ai_unavailable' ? 'AI chấm bài đang tạm tắt.'
-          : d?.lyDo === 'qua_ngan' ? 'AI đọc được quá ít chữ để chấm (cần ≥ 20 từ). Xem bản chép bên dưới.'
-            : 'Chưa chấm được, thử lại nhé.');
+        setErr(d?.lyDo === 'ai_unavailable' ? cx.aiChamTat
+          : d?.lyDo === 'qua_ngan' ? cx.docItChu
+            : cx.chuaChamDuoc);
       }
     } catch (e) {
       const m = (e as { response?: { status?: number; data?: { message?: string } } })?.response;
-      setErr(m?.status === 401 ? 'Đăng nhập để AI chấm bài.' : m?.status === 413 ? 'Ảnh quá lớn — bớt trang rồi thử lại.' : m?.data?.message || 'Không kết nối được máy chấm.');
+      setErr(m?.status === 401 ? cx.dangNhapCham : m?.status === 413 ? cx.anhLon : m?.data?.message || cx.khongNoiMay);
     } finally {
       setBusy(false);
     }
@@ -120,20 +122,20 @@ export default function HandEssay({ id, de, task }: { id: string; de: string; ta
       <InkTools
         tool={tool} setTool={setTool} color={color} setColor={setColor}
         onUndo={() => ref.current?.undo()}
-        onClear={() => { if (pages[pg].length && confirm(`Xoá hết trang ${pg + 1}?`)) ref.current?.clear(); }}
-        clearLabel="Xoá trang"
+        onClear={() => { if (pages[pg].length && confirm(cx.xoaTrangHoi(pg + 1))) ref.current?.clear(); }}
+        clearLabel={cx.xoaTrang}
       />
-      <div className={s.hTabs} role="tablist" aria-label="Trang giấy">
+      <div className={s.hTabs} role="tablist" aria-label={cx.trangGiay}>
         {pages.map((p, i) => (
           <button key={i} type="button" role="tab" aria-selected={i === pg} className={`${s.wChip} ${i === pg ? s.wChipOn : ''}`} onClick={() => go(i)}>
-            Trang {i + 1}{p.length ? '' : ' (trống)'}
+            {cx.trang(i + 1)}{p.length ? '' : ` (${cx.trong})`}
           </button>
         ))}
         {pages.length < MAX_PAGES && (
-          <button type="button" className={s.wChip} onClick={addPage}><Plus size={13} className="inline" /> Thêm trang</button>
+          <button type="button" className={s.wChip} onClick={addPage}><Plus size={13} className="inline" /> {cx.themTrang}</button>
         )}
         {pages.length > 1 && !pages[pg].length && (
-          <button type="button" className={s.linkBtn} onClick={removeEmptyPage}>Bỏ trang trống này</button>
+          <button type="button" className={s.linkBtn} onClick={removeEmptyPage}>{cx.boTrang}</button>
         )}
       </div>
       <div className={s.hPaper}>
@@ -148,21 +150,21 @@ export default function HandEssay({ id, de, task }: { id: string; de: string; ta
           penWidth={2.6}
           designWidth={800}
           background={paper}
-          ariaLabel={`Giấy viết tay, trang ${pg + 1}`}
+          ariaLabel={cx.giayTrang(pg + 1)}
         />
       </div>
       <div className={s.quizFoot}>
         <span className={s.muted} style={{ fontSize: 13.5 }}>
-          Trang {pg + 1}/{pages.length} · tối đa {MAX_PAGES} trang · bài tự lưu trên máy này
+          {cx.trangLuu(pg + 1, pages.length, MAX_PAGES)}
         </span>
         <button type="button" className={s.btn} disabled={busy || !filled.length} onClick={grade}>
-          <Sparkles size={15} /> {busy ? 'AI đang đọc và chấm…' : 'Chấm bài viết tay'}
+          <Sparkles size={15} /> {busy ? cx.aiDocCham : cx.chamVietTay}
         </button>
       </div>
       {err && <div className={`${s.feedback} ${s.bad}`}>{err}</div>}
       {out?.chep && (
         <details className={s.hChep}>
-          <summary><ChevronDown size={14} className="inline" /> AI đọc được bài của bạn thế này (bấm để xem)</summary>
+          <summary><ChevronDown size={14} className="inline" /> {cx.aiDocDuoc}</summary>
           <pre>{out.chep}</pre>
         </details>
       )}

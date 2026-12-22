@@ -34,8 +34,10 @@ import {
 import { ChonBoCau, ChonChuDe } from './goi/ChonNoiDung';
 import TheSuaLoi from './goi/TheSuaLoi';
 import TongKetBuoi, { type ThongKeBuoi } from './goi/TongKetBuoi';
-import { c, loiKhen, ngonNguUI } from './goi/chu';
+import { c, loiKhen } from './goi/chu';
 import s from './course.module.css';
+import { useChuGoi } from './chu/useChuGoi';
+import { Dam, useNgonNgu } from './chu/nen';
 
 export type CauMau = { text: string; ipa?: string };
 type Cham = { tong: number; tu: { tu: string; diem: number; loi: string }[] };
@@ -68,7 +70,8 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
   /** Mã bài đang mở — khoá lưu vị trí câu của bộ câu bài này. */
   maBai?: string;
 }) {
-  const ui = ngonNguUI();
+  const cx = useChuGoi();
+  const ui = useNgonNgu();
   /** 🎯 đọc theo câu mẫu + chấm từng âm  ·  💬 nói tự do bằng ngôn ngữ đang học (05/10/2026). */
   const [cheDo, setCheDo] = useState<'phat-am' | 'tro-chuyen'>(cheDoDau);
   const cheDoRef = useRef(cheDo);
@@ -279,7 +282,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
     cham?: Cham | null; nghe?: string; doiCau?: boolean; loai?: string;
     che?: 'cau' | 'tu'; mauGoc?: CauMau | null; mauTu?: CauMau | null; lanTu?: number; amSai?: string | null; nhacAm?: string | null; tocMau?: number; ghepLai?: boolean; tachTu?: boolean;
   }) => {
-    if (d.lyDo === 'het_luot_ngay') { setLoi('Hôm nay bạn đã luyện hết số lượt — mai luyện tiếp nhé.'); setPha('loi'); return; }
+    if (d.lyDo === 'het_luot_ngay') { setLoi(cx.hetLuot); setPha('loi'); return; }
     if (d.giongThat) setGiongLui(d.giongThat === 'mac-dinh' && giong !== 'mac-dinh');
     // Điểm lần trước CỦA CÙNG CÂU — máy chủ khen tiến bộ; sang câu mới thì xoá.
     if (d.doiCau) st.current.diemTruoc = null;
@@ -301,7 +304,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
     if (d.nhacAm && !st.current.daNhac.includes(d.nhacAm)) st.current.daNhac.push(d.nhacAm);
     if (d.mau) setMau(d.mau);
     return d;
-  }, [giong]);
+  }, [giong, cx]);
 
   /** Lượt chấm trả điểm TRƯỚC (`docSau`, 20/10/2026) ⇒ xin tiếng đọc sau; hỏng ⇒ null (giaSuNoi đọc tạm từng đoạn). */
   async function layTieng(d: { docSau?: boolean; noi?: string; audioUrl?: string | null; audioUrls?: string[] }) {
@@ -349,7 +352,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
         if (dem.length) play(dem.map((u) => ({ text: '', sfx: u })), () => { /* chờ câu trả lời */ });
         const t = (await traLoi).data?.data as { noi?: string; audioUrl?: string | null; audioUrls?: string[]; lyDo?: string };
         if (st.current.dong) return;
-        if (!t?.noi) { setLoi('Gia sư chưa trả lời được, bạn đọc tiếp câu mẫu nhé.'); giaSuNoi(null, '', d.mau ?? null, true); return; }
+        if (!t?.noi) { setLoi(cx.giaSuChua); giaSuNoi(null, '', d.mau ?? null, true); return; }
         setLuot((x) => [...x, { ai: true, text: t.noi! }]);
         giaSuNoi(t.audioUrls ?? t.audioUrl, t.noi, d.mau ?? null, true);
         return;
@@ -358,7 +361,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
       // chấm lỗi) thì máy chủ đã nói đúng lý do — không đè bằng "chưa nghe thấy bạn".
       if (!d.cham && !ngheDuoc) {
         st.current.imLien += 1;
-        if (st.current.imLien >= 2) { setPha('cho'); setLoi('Mình chưa nghe thấy bạn. Bấm 🎙 khi sẵn sàng đọc nhé.'); return; }
+        if (st.current.imLien >= 2) { setPha('cho'); setLoi(cx.chuaNghe); return; }
       } else st.current.imLien = 0;
       setLoi('');
       setLuot((x) => [...x, { ai: true, text: d.noi ?? '' }]);
@@ -370,7 +373,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
     } catch (e) {
       if (st.current.dong) return;
       const m = (e as { response?: { status?: number } })?.response;
-      setLoi(m?.status === 401 ? 'Đăng nhập để luyện cùng gia sư.' : 'Mạng chập chờn, chưa gửi được. Bấm 🎙 để đọc lại nhé.');
+      setLoi(m?.status === 401 ? cx.dangNhapLuyen : cx.mangDoc);
       setPha('cho');
     }
   }
@@ -383,7 +386,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
 
   async function guiTroChuyen(blob: Blob | null, imLang = false, opt?: { tiepTuc?: boolean }) {
     if (st.current.dong) return;
-    if (imLang) { setLoi('Mình chưa nghe thấy bạn nói gì — bấm 🎙 rồi nói nhé.'); setPha('cho'); return; }
+    if (imLang) { setLoi(cx.chuaNgheNoi); setPha('cho'); return; }
     setPha(blob ? 'nghi' : 'mo');
     setLoi('');
     hang.current?.huy();
@@ -450,12 +453,12 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
           setPha(e.lyDo === 'het_luot_ngay' ? 'loi' : 'cho');
         }
       }, ctl.signal);
-      if (!xongLuong && !ctl.signal.aborted && !st.current.dong) { h.huy(); setLoi('Mạng chập chờn, lượt này bị đứt. Bấm 🎙 để nói lại nhé.'); setPha('cho'); }
+      if (!xongLuong && !ctl.signal.aborted && !st.current.dong) { h.huy(); setLoi(cx.mangDut); setPha('cho'); }
     } catch (e) {
       if (st.current.dong || ctl.signal.aborted) return;
       h.huy();
       const status = (e as { status?: number })?.status;
-      setLoi(status === 401 ? 'Đăng nhập để trò chuyện cùng CuongMini.' : 'Mạng chập chờn, chưa gửi được. Bấm 🎙 để nói lại nhé.');
+      setLoi(status === 401 ? cx.dangNhapTro : cx.mangNoi);
       setPha('cho');
     }
   }
@@ -515,7 +518,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
       giaSuNoi(d.audioUrls ?? d.audioUrl, d.noi ?? '', d.mau ?? null, true);
     } catch (e) {
       const m = (e as { response?: { status?: number } })?.response;
-      setLoi(m?.status === 401 ? 'Đăng nhập để luyện cùng gia sư.' : 'Chưa kết nối được gia sư, thử lại nhé.');
+      setLoi(m?.status === 401 ? cx.dangNhapLuyen : cx.chuaKetNoi);
       setPha('cho');
     }
   };
@@ -611,13 +614,13 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
   dungLaiRef.current = dungLai;
 
   const NHAN: Record<Pha, string> = {
-    cho: luot.length ? (cheDo === 'tro-chuyen' ? 'Bấm 🎙 để nói' : 'Bấm 🎙 để đọc') : coBuoiTruoc ? (ui === 'en' ? 'Tap to continue last session' : 'Bấm để tiếp tục buổi trước') : 'Bấm để bắt đầu',
-    mo: 'Đang gọi CuongMini…',
-    giasu: 'CuongMini đang nói — chạm để ngắt lời và nói ngay',
-    nghe: mic.trangThai === 'mo' ? 'Đang mở micro… đợi vòng sóng rồi hãy nói' : noiDai ? c('dangNoiDai', ui) : cheDo === 'tro-chuyen' ? 'Đang nghe — nói xong im một chút là máy tự gửi' : 'Đang nghe — đọc to câu mẫu, nói xong máy tự chấm',
-    cham: 'Đang chấm…',
-    nghi: 'CuongMini đang suy nghĩ…',
-    loi: 'Tạm dừng',
+    cho: luot.length ? (cheDo === 'tro-chuyen' ? cx.bamNoi : cx.bamDoc) : coBuoiTruoc ? cx.bamTiepBuoi : cx.bamBatDau,
+    mo: cx.dangGoi,
+    giasu: cx.miniNoiNgat,
+    nghe: mic.trangThai === 'mo' ? cx.moMicDoi : noiDai ? c('dangNoiDai', ui) : cheDo === 'tro-chuyen' ? cx.ngheTuGui : cx.ngheTuCham,
+    cham: cx.dangCham,
+    nghi: cx.dangNghi,
+    loi: cx.tamDung,
   };
 
   const THEO_PHA: Record<Pha, CamXuc> = { cho: 'cho', mo: 'nghi', giasu: 'noi', nghe: 'nghe', cham: 'nghi', nghi: 'nghi', loi: 'loi' };
@@ -634,26 +637,26 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
   const loiCuoi = aiCuoi?.text ?? '';
   const iCham = luot.map((l, i) => (l.cham ? i : -1)).filter((i) => i >= 0).pop() ?? -1;
   const chamCuoi = iCham >= 0 ? luot[iCham].cham! : null;
-  const NHAN_NGAN: Record<Pha, string> = { cho: 'Sẵn sàng', mo: 'Đang kết nối', giasu: 'CuongMini đang nói', nghe: mic.trangThai === 'mo' ? 'Đang mở micro' : 'Đang nghe bạn', cham: 'Đang chấm', nghi: 'CuongMini đang nghĩ', loi: 'Tạm dừng' };
+  const NHAN_NGAN: Record<Pha, string> = { cho: cx.sanSang, mo: cx.dangKetNoi, giasu: cx.miniNoi, nghe: mic.trangThai === 'mo' ? cx.dangMoMic : cx.dangNgheBan, cham: cx.dangChamNgan, nghi: cx.miniNghi, loi: cx.tamDung };
   const ranh = pha === 'cho' || pha === 'loi';
   const hienBangChon = cheDo === 'tro-chuyen' && (hienChon || (!luot.length && ranh && phienDs !== null && chuDeDs.length > 0 && (phienTc.length > 0 || hienChon)));
   const cue = chuDeHienTai?.cueCard;
 
   return (
-    <div className={s.goiSan} role="dialog" aria-modal="true" aria-label="Luyện nói cùng CuongMini">
+    <div className={s.goiSan} role="dialog" aria-modal="true" aria-label={cx.luyenNoiCung}>
       <div className={s.goiTroi} aria-hidden="true"><i /><i /><i /></div>
 
       <header className={s.goiThanh} data-goi-thanh="">
         <div className={s.goiDanhTinh}>
           <span className={s.goiCham0} data-pha={tamDung ? 'loi' : pha} />
           <div>
-            <div className={s.goiTen}>{cheDo === 'tro-chuyen' ? 'Trò chuyện cùng CuongMini' : 'Luyện nói cùng CuongMini'}</div>
+            <div className={s.goiTen}>{cheDo === 'tro-chuyen' ? cx.troChuyenCung : cx.luyenNoiCung}</div>
             <div className={s.goiPhu}>{tamDung ? c('tamDung', ui) : NHAN_NGAN[pha]} · {cheDo === 'tro-chuyen' ? tenChuDe : chuDe}</div>
           </div>
         </div>
-        <div className={s.goiCheDo} role="tablist" aria-label="Chế độ">
-          <button type="button" role="tab" aria-selected={cheDo === 'phat-am'} data-chon={cheDo === 'phat-am' || undefined} onClick={() => doiCheDo('phat-am')}>🎯 Luyện phát âm</button>
-          <button type="button" role="tab" aria-selected={cheDo === 'tro-chuyen'} data-chon={cheDo === 'tro-chuyen' || undefined} onClick={() => doiCheDo('tro-chuyen')}>💬 Trò chuyện</button>
+        <div className={s.goiCheDo} role="tablist" aria-label={cx.cheDo}>
+          <button type="button" role="tab" aria-selected={cheDo === 'phat-am'} data-chon={cheDo === 'phat-am' || undefined} onClick={() => doiCheDo('phat-am')}>{cx.luyenPhatAm}</button>
+          <button type="button" role="tab" aria-selected={cheDo === 'tro-chuyen'} data-chon={cheDo === 'tro-chuyen' || undefined} onClick={() => doiCheDo('tro-chuyen')}>{cx.troChuyen}</button>
         </div>
         <div className={s.goiThanhPhai}>
           <div className={s.goiTocDo} role="group" aria-label={c('tocDo', ui)} title={c('tocDo', ui)}>
@@ -661,21 +664,21 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
               <button key={k} type="button" data-chon={Math.abs(tocDo - r) < 0.05 || undefined} onClick={() => setRate(r)}>{c(k, ui)}</button>
             ))}
           </div>
-          <label className={s.goiChonGiong} title="Giọng CuongMini nói tiếng Việt (phần ngoại ngữ luôn là giọng bản ngữ)">
+          <label className={s.goiChonGiong} title={cx.giongTip}>
             <Volume2 size={14} aria-hidden />
-            <select value={giong} onChange={(e) => doiGiong(e.target.value as Giong)} aria-label="Giọng của CuongMini">
-              <option value="mac-dinh">Giọng mặc định</option>
-              <option value="khanh-linh">Khánh Linh (máy nhà)</option>
-              <option value="cuong">Cường — giảng bài (máy nhà)</option>
+            <select value={giong} onChange={(e) => doiGiong(e.target.value as Giong)} aria-label={cx.giongMini}>
+              <option value="mac-dinh">{cx.giongMacDinh}</option>
+              <option value="khanh-linh">{cx.giongKl}</option>
+              <option value="cuong">{cx.giongC}</option>
             </select>
           </label>
-          <button type="button" className={s.goiKetThuc} onClick={ketThuc}><PhoneOff size={16} /> Kết thúc</button>
+          <button type="button" className={s.goiKetThuc} onClick={ketThuc}><PhoneOff size={16} /> {cx.ketThuc}</button>
         </div>
       </header>
 
       <div className={s.goiKhung}>
         <section className={s.goiSanKhau}>
-          {giongLui && <div className={s.goiGiongLui}>Máy nhà đang bận — CuongMini tạm nói bằng giọng mặc định, tự đổi lại khi máy nhà sẵn sàng.</div>}
+          {giongLui && <div className={s.goiGiongLui}>{cx.mayNhaBan}</div>}
           <NhanVat3D camXuc={camXuc} mucRef={mucRef} />
           <div className={s.goiBongNoi} aria-live="polite">
             {loiCuoi ? (
@@ -685,13 +688,13 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
               </>
             ) : (
               cheDo === 'tro-chuyen'
-                ? <span>Chào bạn! Mình là <b>CuongMini</b>. Bấm micro rồi mình cùng trò chuyện nhé — bí thì cứ nói tiếng Việt.</span>
-                : <span>Chào bạn! Mình là <b>CuongMini</b>. Mình đọc mẫu, bạn đọc theo, mình chấm từng âm. Muốn hỏi gì cứ nói tiếng Việt nhé.</span>
+                ? <span><Dam t={cx.chaoTro} /></span>
+                : <span><Dam t={cx.chaoPhatAm} /></span>
             )}
           </div>
           {chamCuoi && (
             <div key={iCham} className={`${s.goiDiem} ${chamCuoi.tong >= 85 ? s.goiDiemTot : chamCuoi.tong >= 60 ? s.goiDiemKha : s.goiDiemYeu}`}>
-              {chamCuoi.tong >= 85 && <Sparkles size={16} />}<b>{chamCuoi.tong}</b><span>điểm</span>
+              {chamCuoi.tong >= 85 && <Sparkles size={16} />}<b>{chamCuoi.tong}</b><span>{cx.diemNho}</span>
             </div>
           )}
           {khen && <div key={khen + luot.length} className={s.goiKhen}>{khen}</div>}
@@ -711,7 +714,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
           {cheDo === 'tro-chuyen' ? (
             <div className={s.goiMau}>
               <div className={s.goiNhanMucHang}>
-                <span className={s.goiNhanMuc}>💬 {tenChuDe || 'Trò chuyện tự do'}</span>
+                <span className={s.goiNhanMuc}>💬 {tenChuDe || cx.tuDo}</span>
                 <button type="button" className={s.goiNutNho} onClick={() => setHienChon((x) => !x)} disabled={!ranh} aria-expanded={hienBangChon}>
                   <Shuffle size={13} /> {c('doiChuDe', ui)}
                 </button>
@@ -725,25 +728,25 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
                 </div>
               ) : !hienBangChon && (
                 <div className={s.goiGoiY} style={{ margin: 0 }}>
-                  Nói bằng <b>{ngonNgu === 'ja' ? 'tiếng Nhật' : ngonNgu === 'zh' ? 'tiếng Trung' : 'tiếng Anh'}</b> — câu ngắn cũng được. CuongMini trả lời, sửa lỗi nhẹ và hỏi lại bạn.
-                  <br />Bí từ hay không hiểu? Cứ <b>nói tiếng Việt</b>.
+                  <Dam t={cx.noiBang(ngonNgu)} />
+                  <br /><Dam t={cx.biTu} />
                 </div>
               )}
             </div>
           ) : (
           <div className={s.goiMau}>
             <div className={s.goiNhanMucHang}>
-              <span className={s.goiNhanMuc}>{luyenTu ? '🔍 Luyện riêng từ này — đạt rồi ghép lại cả câu' : 'Câu mẫu — đọc theo'}</span>
+              <span className={s.goiNhanMuc}>{luyenTu ? cx.luyenTuRieng : cx.cauMau}</span>
               {mau && <span className={s.goiDemCau}>{c('cauSo', ui)} {st.current.viTri + 1}/{tongCau}</span>}
             </div>
             {mau ? (
               <>
                 <div className={s.goiMauChu} lang={ngonNgu === 'en' ? undefined : ngonNgu}><Inline text={mau.text} /></div>
                 {mau.ipa && <div className={s.goiIpa}>/{mau.ipa}/</div>}
-                {luyenTu && <div className={s.goiGoc}>Câu gốc: <Inline text={luyenTu.goc} /></div>}
+                {luyenTu && <div className={s.goiGoc}>{cx.cauGoc} <Inline text={luyenTu.goc} /></div>}
                 {amHayVap.length > 0 && (
-                  <div className={s.goiHayVap} title="Âm bạn đọc chưa chuẩn nhiều lần trong buổi này — CuongMini sẽ giảng riêng khi một âm lặp lại 3 lần">
-                    Âm hay vấp: {amHayVap.map(([a, n]) => <span key={a}>/{a}/ ×{n}</span>)}
+                  <div className={s.goiHayVap} title={cx.hayVapTip}>
+                    {cx.hayVap} {amHayVap.map(([a, n]) => <span key={a}>/{a}/ ×{n}</span>)}
                   </div>
                 )}
               </>
@@ -753,7 +756,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
                 onNguon={(n) => { setNguonPa(n); st.current.viTri = 0; }}
                 phien={phienPa} onTiep={() => void batDau('tiep')} onLai={() => void batDau('lai')}
               />
-            ) : <div className={s.goiMauTrong}>Bấm nút micro để CuongMini bắt đầu buổi luyện.</div>}
+            ) : <div className={s.goiMauTrong}>{cx.bamMicBatDau}</div>}
           </div>
           )}
           <div className={s.goiLog} ref={cuon}>
@@ -768,9 +771,9 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
               <>
                 {!luot.length && (
                   <div className={s.goiGoiY}>
-                    🎧 Đeo tai nghe sẽ rõ hơn và micro không thu lại tiếng CuongMini.<br />
-                    {cheDo === 'tro-chuyen' ? 'Mỗi lượt: bạn nói → CuongMini trả lời ngay từng câu và hỏi lại. Nói xong im một chút là máy tự gửi.' : 'Mỗi lượt: nghe câu mẫu → đọc theo → nghe nhận xét. Nói xong im 1,5 giây là máy tự chấm.'}
-                    <br />⌨️ Phím cách: {c('tamDung', ui)} / {c('tiepTuc', ui)} · Esc: kết thúc
+                    {cx.taiNghe}<br />
+                    {cheDo === 'tro-chuyen' ? cx.luotTro : cx.luotPa}
+                    <br />⌨️ {cx.phimCach} {c('tamDung', ui)} / {c('tiepTuc', ui)} · Esc: {cx.ketThuc.toLowerCase()}
                   </div>
                 )}
                 {luot.map((l, i) => (
@@ -778,7 +781,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
                     {l.ai ? <LoiNoi text={l.text} /> : <>“{l.text}”</>}
                     {l.cham && (
                       <div className={s.goiCham}>
-                        <b className={l.cham.tong >= 85 ? s.paGood : l.cham.tong >= 60 ? s.paWarn : s.paBad}>{l.cham.tong} điểm</b>
+                        <b className={l.cham.tong >= 85 ? s.paGood : l.cham.tong >= 60 ? s.paWarn : s.paBad}>{cx.diem(l.cham.tong)}</b>
                         {l.cham.tu.map((w, j) => (
                           <span key={j} className={w.loi === 'Omission' ? s.paOmit : w.diem >= 85 ? s.paGood : w.diem >= 60 ? s.paWarn : s.paBad}>{w.tu}</span>
                         ))}
@@ -786,7 +789,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
                     )}
                     {l.meta && <TheSuaLoi meta={l.meta} nn={ngonNgu} phuDe={phuDe} />}
                     {l.phanHoiMs !== undefined && (
-                      <div className={s.goiMoc} title={l.moc ? `STT ${giay(l.moc.stt)} · chữ đầu ${giay(l.moc.chuDau)} · câu đầu ${giay(l.moc.cauDau)} · tiếng đầu sẵn ${giay(l.moc.ttsDau)} · hết ${giay(l.moc.xong)}` : undefined}>
+                      <div className={s.goiMoc} title={l.moc ? cx.moc(giay(l.moc.stt), giay(l.moc.chuDau), giay(l.moc.cauDau), giay(l.moc.ttsDau), giay(l.moc.xong)) : undefined}>
                         ⚡ {c('phanHoiSau', ui)} {giay(l.phanHoiMs)}
                       </div>
                     )}
@@ -805,7 +808,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
           </button>
           {cheDo === 'phat-am' && (
             <button type="button" className={s.goiPhuNut} onClick={ngheMau} disabled={!mau || pha === 'nghe' || pha === 'cham' || tamDung}>
-              <Volume2 size={18} /><span>Nghe mẫu</span>
+              <Volume2 size={18} /><span>{cx.ngheMau}</span>
             </button>
           )}
         </div>
@@ -827,7 +830,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
         <div className={s.goiDayPhai}>
           {cheDo === 'phat-am' ? (
             <button type="button" className={s.goiPhuNut} onClick={cauKhac} disabled={dsCau.length < 2 || pha === 'nghe' || pha === 'cham' || tamDung}>
-              <SkipForward size={18} /><span>Câu khác</span>
+              <SkipForward size={18} /><span>{cx.cauKhac}</span>
             </button>
           ) : (
             <button type="button" className={s.goiPhuNut} onClick={doiPhuDe} aria-pressed={phuDe} data-chon={phuDe || undefined}>

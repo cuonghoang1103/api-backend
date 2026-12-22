@@ -19,25 +19,26 @@ import { KHOA_PHU } from '@/lib/khoaChinh';
 import { isReady, type Course } from './course';
 import type { Kind, Lesson } from './types';
 import st from './congCu.module.css';
+import { useChu } from './chu/useChu';
 
 const THU_TU_KIND: Kind[] = ['kana', 'vocab', 'grammar', 'kanji', 'conversation', 'listening', 'reading', 'speaking', 'writing', 'homework', 'review'];
 
 const TRANG_KY_NANG = [
-  { key: 'alphabet', label: 'Bảng chữ cái', desc: 'Chữ cái & phát âm', icon: Type },
-  { key: 'vocab', label: 'Kho từ vựng', desc: 'Học & ôn thẻ theo chủ đề (lặp ngắt quãng)', icon: BookOpen },
-  { key: 'grammar', label: 'Ngữ pháp', desc: 'Tra cấu trúc câu', icon: GraduationCap },
-  { key: 'hanzi', label: 'Luyện viết chữ Hán', desc: 'Nét mẫu, tô theo & viết', icon: PenTool, cjk: true },
-  { key: 'listening', label: 'Nghe', desc: 'Luyện nghe & shadowing', icon: Headphones },
-  { key: 'conversation', label: 'Giao tiếp', desc: 'Hội thoại hằng ngày', icon: MessagesSquare },
-  { key: 'reading', label: 'Đọc', desc: 'Bài đọc & báo', icon: Newspaper },
-  { key: 'qna', label: 'Q&A', desc: 'Câu hỏi thường gặp', icon: HelpCircle },
+  { key: 'alphabet', icon: Type },
+  { key: 'vocab', icon: BookOpen },
+  { key: 'grammar', icon: GraduationCap },
+  { key: 'hanzi', icon: PenTool, cjk: true },
+  { key: 'listening', icon: Headphones },
+  { key: 'conversation', icon: MessagesSquare },
+  { key: 'reading', icon: Newspaper },
+  { key: 'qna', icon: HelpCircle },
 ] as const;
 
 const TRANG_AI = [
-  { key: 'writing', label: 'Luyện viết', desc: 'AI chữa bài & chấm điểm', icon: PenLine },
-  { key: 'roleplay', label: 'Hội thoại AI', desc: 'Nhập vai tình huống', icon: Bot },
-  { key: 'translate', label: 'Dịch văn bản', desc: 'Dịch 2 chiều & giải thích', icon: Languages },
-  { key: 'grammar-check', label: 'Kiểm tra ngữ pháp', desc: 'Soi lỗi, chấm & sửa', icon: SpellCheck },
+  { key: 'writing', icon: PenLine },
+  { key: 'roleplay', icon: Bot },
+  { key: 'translate', icon: Languages },
+  { key: 'grammar-check', icon: SpellCheck },
 ] as const;
 
 export function CongCu({ course, mo, dong, moBai, dau }: {
@@ -48,6 +49,7 @@ export function CongCu({ course, mo, dong, moBai, dau }: {
   /** Khối thêm ở đầu ngăn (nút đổi giao diện mới / cũ). */
   dau?: ReactNode;
 }) {
+  const cx = useChu();
   const code = course.lang;
   const [tab, setTab] = useState<'kynang' | 'congcu'>('kynang');
   const [kindMo, setKindMo] = useState<Kind | null>(null);
@@ -92,32 +94,32 @@ export function CongCu({ course, mo, dong, moBai, dau }: {
   const phu = KHOA_PHU[code] ?? [];
 
   return (
-    <div className={st.nen} role="dialog" aria-modal="true" aria-label="Công cụ & tra cứu" onClick={(e) => { if (e.target === e.currentTarget) dong(); }}>
+    <div className={st.nen} role="dialog" aria-modal="true" aria-label={cx.congCuTraCuu} onClick={(e) => { if (e.target === e.currentTarget) dong(); }}>
       <aside className={st.ngan}>
         <header className={st.dau}>
           <div>
-            <b>🧰 Công cụ & tra cứu</b>
+            <b>{cx.congCuEmo}</b>
             <small>{course.title}</small>
           </div>
-          <button type="button" className={st.dongBtn} onClick={dong} aria-label="Đóng"><X size={18} /></button>
+          <button type="button" className={st.dongBtn} onClick={dong} aria-label={cx.dong}><X size={18} /></button>
         </header>
 
         {dau && <div className={st.them}>{dau}</div>}
         <div className={st.tabs} role="tablist">
           <button type="button" role="tab" aria-selected={tab === 'kynang'} className={tab === 'kynang' ? st.tabOn : ''} onClick={() => setTab('kynang')}>
-            <LayoutGrid size={15} /> Theo kỹ năng
+            <LayoutGrid size={15} /> {cx.theoKyNang}
           </button>
           <button type="button" role="tab" aria-selected={tab === 'congcu'} className={tab === 'congcu' ? st.tabOn : ''} onClick={() => setTab('congcu')}>
-            <Dumbbell size={15} /> Công cụ
+            <Dumbbell size={15} /> {cx.congCu}
           </button>
         </div>
 
         {tab === 'kynang' ? (
           <div className={st.than}>
-            <p className={st.ghi}>Mọi mục của mọi bài trong khoá, gom theo kỹ năng — muốn luyện riêng phần nghe, đọc, chữ Hán… thì mở ở đây.</p>
+            <p className={st.ghi}>{cx.moiMucMo}</p>
             <label className={st.tim}>
               <Search size={15} aria-hidden />
-              <input value={tim} onChange={(e) => setTim(e.target.value)} placeholder="Tìm mục (vd. Bài 12, て形, bị động…)" />
+              <input value={tim} onChange={(e) => setTim(e.target.value)} placeholder={cx.timMuc} />
             </label>
             {nhom.map(({ kind, muc }) => {
               const loc = locMuc(muc);
@@ -128,7 +130,7 @@ export function CongCu({ course, mo, dong, moBai, dau }: {
                   <button type="button" className={st.kindDau} aria-expanded={moK} onClick={() => setKindMo(moK && !q ? null : kind)}>
                     <span className={st.kindCham} aria-hidden />
                     <span className={st.kindTen}>{course.label(kind)}</span>
-                    <span className={st.kindSo}>{loc.length} mục</span>
+                    <span className={st.kindSo}>{cx.soMuc(loc.length)}</span>
                     {moK ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
                   </button>
                   {moK && (
@@ -150,13 +152,13 @@ export function CongCu({ course, mo, dong, moBai, dau }: {
         ) : (
           <div className={st.than}>
             <div className={st.luoi}>
-              <Link href={`/language/${code}/roadmap`} className={st.o}><Route size={18} /><b>Lộ trình</b><small>Từng chặng từ số 0</small></Link>
-              <Link href={`/language/${code}/practice`} className={st.o}><Dumbbell size={18} /><b>Luyện tập</b><small>Bài ngắn mỗi ngày · XP · chuỗi ngày</small></Link>
-              <Link href={`/language/notebook?code=${code}`} className={st.o}><NotebookPen size={18} /><b>Sổ tay</b><small>Từ & câu bạn đã lưu</small></Link>
-              <Link href={`/language/${code}/stats`} className={st.o}><BarChart3 size={18} /><b>Thống kê</b><small>Tiến độ & thẻ đến hạn</small></Link>
+              <Link href={`/language/${code}/roadmap`} className={st.o}><Route size={18} /><b>{cx.loTrinh}</b><small>{cx.loTrinhMo}</small></Link>
+              <Link href={`/language/${code}/practice`} className={st.o}><Dumbbell size={18} /><b>{cx.luyenTap}</b><small>{cx.luyenTapMo}</small></Link>
+              <Link href={`/language/notebook?code=${code}`} className={st.o}><NotebookPen size={18} /><b>{cx.soTay}</b><small>{cx.soTayMo}</small></Link>
+              <Link href={`/language/${code}/stats`} className={st.o}><BarChart3 size={18} /><b>{cx.thongKe}</b><small>{cx.thongKeMo}</small></Link>
             </div>
 
-            <h4 className={st.h}>Kỹ năng</h4>
+            <h4 className={st.h}>{cx.kyNang}</h4>
             <ul className={st.hang}>
               {TRANG_KY_NANG.filter((t) => !('cjk' in t) || laCjk).map((t) => {
                 const n = dem?.[t.key] ?? 0;
@@ -165,15 +167,15 @@ export function CongCu({ course, mo, dong, moBai, dau }: {
                   <li key={t.key}>
                     <Link href={`/language/${code}/${t.key}`}>
                       <Icon size={17} aria-hidden />
-                      <span><b>{t.label}</b><small>{t.desc}</small></span>
-                      <em>{dem === null ? '…' : n > 0 ? `${n.toLocaleString('vi-VN')} mục` : ''}</em>
+                      <span><b>{cx.trangCc[t.key][0]}</b><small>{cx.trangCc[t.key][1]}</small></span>
+                      <em>{dem === null ? '…' : n > 0 ? cx.soMucLon(n) : ''}</em>
                     </Link>
                   </li>
                 );
               })}
             </ul>
 
-            <h4 className={st.h}>Công cụ AI <span className={st.pro}>PRO</span></h4>
+            <h4 className={st.h}>{cx.congCuAi} <span className={st.pro}>PRO</span></h4>
             <ul className={st.hang}>
               {TRANG_AI.map((t) => {
                 const Icon = t.icon;
@@ -181,7 +183,7 @@ export function CongCu({ course, mo, dong, moBai, dau }: {
                   <li key={t.key}>
                     <Link href={`/language/${code}/${t.key}`}>
                       <Icon size={17} aria-hidden />
-                      <span><b>{t.label}</b><small>{t.desc}</small></span>
+                      <span><b>{cx.trangCc[t.key][0]}</b><small>{cx.trangCc[t.key][1]}</small></span>
                     </Link>
                   </li>
                 );
@@ -190,7 +192,7 @@ export function CongCu({ course, mo, dong, moBai, dau }: {
 
             {phu.length > 0 && (
               <>
-                <h4 className={st.h}>Khoá khác cùng ngôn ngữ</h4>
+                <h4 className={st.h}>{cx.khoaKhac}</h4>
                 <ul className={st.hang}>
                   {phu.map((k) => (
                     <li key={k.href}><Link href={k.href}><BookOpen size={17} aria-hidden /><span><b>{k.ten}</b></span></Link></li>
@@ -198,7 +200,7 @@ export function CongCu({ course, mo, dong, moBai, dau }: {
                 </ul>
               </>
             )}
-            <Link href={`/language/${code}?hub=1`} className={st.cu}>Mở trang kỹ năng kiểu cũ →</Link>
+            <Link href={`/language/${code}?hub=1`} className={st.cu}>{cx.trangCu}</Link>
           </div>
         )}
       </aside>

@@ -13,8 +13,10 @@ import { HanziWriterBox, type HanziWriterHandle, type WriterMode } from '@/compo
 import type { Block } from './types';
 import { ChuHan, useTrungMoi } from './vo/khoiTrung';
 import s from './course.module.css';
+import { useChu } from './chu/useChu';
 
 function MotChu({ c }: { c: string }) {
+  const cx = useChu();
   const ref = useRef<HanziWriterHandle>(null);
   const [mode, setMode] = useState<WriterMode>('animate');
   const [kq, setKq] = useState<number | null>(null);
@@ -48,24 +50,25 @@ function MotChu({ c }: { c: string }) {
         />
       </div>
       <div className={s.vhNut}>
-        <button type="button" className={mode === 'animate' ? s.btn : s.btnGhost} onClick={() => chon('animate')}><Play size={14} /> Xem nét</button>
-        <button type="button" className={mode === 'trace' ? s.btn : s.btnGhost} onClick={() => chon('trace')}><PenLine size={14} /> Tô theo</button>
-        <button type="button" className={mode === 'quiz' ? s.btn : s.btnGhost} onClick={() => chon('quiz')}><Brain size={14} /> Tự viết</button>
-        <button type="button" className={s.btnGhost} onClick={() => { ref.current?.reset(); setKq(null); }} aria-label="Làm lại"><RotateCcw size={14} /></button>
+        <button type="button" className={mode === 'animate' ? s.btn : s.btnGhost} onClick={() => chon('animate')}><Play size={14} /> {cx.xemNetNut}</button>
+        <button type="button" className={mode === 'trace' ? s.btn : s.btnGhost} onClick={() => chon('trace')}><PenLine size={14} /> {cx.toTheo}</button>
+        <button type="button" className={mode === 'quiz' ? s.btn : s.btnGhost} onClick={() => chon('quiz')}><Brain size={14} /> {cx.tuViet}</button>
+        <button type="button" className={s.btnGhost} onClick={() => { ref.current?.reset(); setKq(null); }} aria-label={cx.lamLai}><RotateCcw size={14} /></button>
       </div>
       <div className={s.quizSub}>
-        {loi ? `Chưa tải được dữ liệu nét của “${c}”.` : nets ? `${nets} nét` : ''}
-        {kq != null && <> · {kq === 0 ? <b className={s.paGood}>Đúng hết, không sai nét nào!</b> : <b className={s.paWarn}>Sai {kq} nét — viết lại nhé</b>}</>}
+        {loi ? cx.loiNet(c) : nets ? cx.soNet(nets) : ''}
+        {kq != null && <> · {kq === 0 ? <b className={s.paGood}>{cx.dungHetNet}</b> : <b className={s.paWarn}>{cx.saiNet(kq)}</b>}</>}
       </div>
     </div>
   );
 }
 
 export default function VietHanZh({ b }: { b: Extract<Block, { t: 'write' }> }) {
+  const cx = useChu();
   return (
     <div className={s.quiz}>
       <div className={s.quizTitle}>✍️ <ChuHan text={b.title} /></div>
-      <div className={s.quizSub}><ChuHan text={b.note ?? 'Bấm “Xem nét” để xem thứ tự nét, “Tô theo” để viết đè lên chữ mờ, rồi “Tự viết” — viết không nhìn, máy báo nét sai. Dùng chuột, bút cảm ứng hoặc ngón tay.'} /></div>
+      <div className={s.quizSub}><ChuHan text={b.note ?? cx.vietHanMo} /></div>
       <div className={s.vhLuoi}>{b.chars.map((c) => <MotChu key={c} c={c} />)}</div>
     </div>
   );

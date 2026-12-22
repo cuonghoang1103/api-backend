@@ -1353,5 +1353,502 @@
     "ma": "PWD301"
    }
   ]
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **1.7 — Lab 1: máy tính hoá đơn (buổi 8–9)**: Buổi 8–9, CLO1+CLO2, Lab 1 (2% điểm môn, 90 phút): một chương trình hoàn chỉnh dùng input/ép kiểu/toán tử/hằng số/lặp chuỗi. Có đề, lời giải đã chạy thật, bảng tự kiểm và ba mở rộng.\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/pfp191-programming-fundamentals-with-python/learn?lessonSlug=pfp191-1-7-lab-1",
+    "ten": "1.7 — Lab 1: máy tính hoá đơn (buổi 8–9)",
+    "nguon": "Programming Fundamentals with Python · Chương 1",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PFP191"
+   },
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng."
+  }
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 1 — Buổi 1–9: từ phần cứng tới input() (Programming Fundamentals with Python)\n- Quiz 5 — Ngoại lệ & file (Advanced Python with OOP)\n\n### Tự trả lời\n\n1. Vì sao Python không cần dấu ngoặc nhọn mà code vẫn rõ khối?\n2. `type(3 / 2)` và `type(3 // 2)` khác nhau thế nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/pfp191-programming-fundamentals-with-python/learn?lessonSlug=pfp191-1-quiz",
+    "ten": "Quiz 1 — Buổi 1–9: từ phần cứng tới input()",
+    "nguon": "Programming Fundamentals with Python · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PFP191"
+   },
+   {
+    "href": "/courses/apo201c-advanced-python-with-oop/learn?lessonSlug=apo201c-quiz-5",
+    "ten": "Quiz 5 — Ngoại lệ & file",
+    "nguon": "Advanced Python with OOP · Chapter 5",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "APO201c"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng › Thực hành chặng: Nền tảng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng, phần nào cần học lại."
+  }
+ },
+ "Cấu trúc dữ liệu & DSA › Thực hành chặng: Cấu trúc dữ liệu & DSA": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Data Structures & Algorithms**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/data-structures-algorithms",
+    "ten": "Code Lab: Data Structures & Algorithms",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Cấu trúc dữ liệu & DSA."
+  }
+ },
+ "Cấu trúc dữ liệu & DSA › Kiểm tra chặng: Cấu trúc dữ liệu & DSA": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 2 — Cấu trúc tuyến tính (Data Structures and Algorithm with Python)\n- Quiz 1 — Python cốt lõi (Advanced Python with OOP)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/csd204-data-structures-and-algorithm-with-python/learn?lessonSlug=csd204-quiz-2",
+    "ten": "Quiz 2 — Cấu trúc tuyến tính",
+    "nguon": "Data Structures and Algorithm with Python · Chapter 2",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "CSD204"
+   },
+   {
+    "href": "/courses/apo201c-advanced-python-with-oop/learn?lessonSlug=apo201c-quiz-1",
+    "ten": "Quiz 1 — Python cốt lõi",
+    "nguon": "Advanced Python with OOP · Chapter 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "APO201c"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Cấu trúc dữ liệu & DSA › Thực hành chặng: Cấu trúc dữ liệu & DSA"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Cấu trúc dữ liệu & DSA, phần nào cần học lại."
+  }
+ },
+ "Module & Package Manager › Thực hành chặng: Module & Package Manager": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Module & Package Manager."
+  }
+ },
+ "Module & Package Manager › Kiểm tra chặng: Module & Package Manager": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 6 — Module & venv (Advanced Python with OOP)\n- Quiz 6 — Ngoại lệ & package (Advanced Python with OOP)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/apo201c-advanced-python-with-oop/learn?lessonSlug=apo201c-quiz-6",
+    "ten": "Quiz 6 — Module & venv",
+    "nguon": "Advanced Python with OOP · Chapter 6",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "APO201c"
+   },
+   {
+    "href": "/courses/apo202-advanced-python-with-oop/learn?lessonSlug=apo202-quiz-6",
+    "ten": "Quiz 6 — Ngoại lệ & package",
+    "nguon": "Advanced Python with OOP · Chapter 6",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "APO202"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Module & Package Manager › Thực hành chặng: Module & Package Manager"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Module & Package Manager, phần nào cần học lại."
+  }
+ },
+ "OOP & Lập trình hàm › Thực hành chặng: OOP & Lập trình hàm": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng OOP & Lập trình hàm."
+  }
+ },
+ "OOP & Lập trình hàm › Kiểm tra chặng: OOP & Lập trình hàm": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 2 — Lớp & trụ cột (Advanced Python with OOP)\n- Quiz 7 — Functional & type hints (Advanced Python with OOP)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/apo202-advanced-python-with-oop/learn?lessonSlug=apo202-quiz-2",
+    "ten": "Quiz 2 — Lớp & trụ cột",
+    "nguon": "Advanced Python with OOP · Chapter 2",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "APO202"
+   },
+   {
+    "href": "/courses/apo202-advanced-python-with-oop/learn?lessonSlug=apo202-quiz-7",
+    "ten": "Quiz 7 — Functional & type hints",
+    "nguon": "Advanced Python with OOP · Chapter 7",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "APO202"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "OOP & Lập trình hàm › Thực hành chặng: OOP & Lập trình hàm"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng OOP & Lập trình hàm, phần nào cần học lại."
+  }
+ },
+ "Static Typing › Thực hành chặng: Static Typing": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Static Typing."
+  }
+ },
+ "Static Typing › Kiểm tra chặng: Static Typing": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Type Hints (typing): nó giải quyết việc gì, và khi nào không nên dùng?\n2. Pydantic: nó giải quyết việc gì, và khi nào không nên dùng?\n3. mypy: nó giải quyết việc gì, và khi nào không nên dùng?\n4. Pyright: nó giải quyết việc gì, và khi nào không nên dùng?\n5. Chú thích kiểu (Type Annotations): nó giải quyết việc gì, và khi nào không nên dùng?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Static Typing › Thực hành chặng: Static Typing"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Static Typing, phần nào cần học lại."
+  }
+ },
+ "Paradigm & Concurrency › Thực hành chặng: Paradigm & Concurrency": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Paradigm & Concurrency."
+  }
+ },
+ "Paradigm & Concurrency › Kiểm tra chặng: Paradigm & Concurrency": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.9 — Kiểm tra Chương 4 (Operating Systems for Developers)\n- 3.6 — Kiểm tra Chương 3 (Operating Systems for Developers)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-9-quiz",
+    "ten": "4.9 — Kiểm tra Chương 4",
+    "nguon": "Operating Systems for Developers · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-3-6-quiz",
+    "ten": "3.6 — Kiểm tra Chương 3",
+    "nguon": "Operating Systems for Developers · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Paradigm & Concurrency › Thực hành chặng: Paradigm & Concurrency"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Paradigm & Concurrency, phần nào cần học lại."
+  }
+ },
+ "Web Framework › Thực hành chặng: Web Framework": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: FastAPI**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Django**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/fastapi",
+    "ten": "Code Lab: FastAPI",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/django",
+    "ten": "Code Lab: Django",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Web Framework."
+  }
+ },
+ "Web Framework › Kiểm tra chặng: Web Framework": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 4 — REST & triển khai (Python Web Development)\n- Quiz 3 — DB & xác thực (Python Web Development)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/pwd301-python-web-development/learn?lessonSlug=pwd301-quiz-4",
+    "ten": "Quiz 4 — REST & triển khai",
+    "nguon": "Python Web Development · Chapter 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PWD301"
+   },
+   {
+    "href": "/courses/pwd301-python-web-development/learn?lessonSlug=pwd301-quiz-3",
+    "ten": "Quiz 3 — DB & xác thực",
+    "nguon": "Python Web Development · Chapter 3",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PWD301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Web Framework › Thực hành chặng: Web Framework"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Web Framework, phần nào cần học lại."
+  }
+ },
+ "Code Formatting & Docs › Thực hành chặng: Code Formatting & Docs": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Code Formatting & Docs."
+  }
+ },
+ "Code Formatting & Docs › Kiểm tra chặng: Code Formatting & Docs": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. black / ruff / yapf: nó giải quyết việc gì, và khi nào không nên dùng?\n2. ruff: nó giải quyết việc gì, và khi nào không nên dùng?\n3. black: nó giải quyết việc gì, và khi nào không nên dùng?\n4. Chú thích mã nguồn (Comments): nó giải quyết việc gì, và khi nào không nên dùng?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Code Formatting & Docs › Thực hành chặng: Code Formatting & Docs"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Code Formatting & Docs, phần nào cần học lại."
+  }
+ },
+ "Testing & Đóng gói › Thực hành chặng: Testing & Đóng gói": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 3 — Đồ đóng thế trung thực: test luồng gửi thư và diệt 8 đột biến**: Lab Chương 3, thang chấm 10 điểm: test notify.js (buildMail, bookAndNotify) và mailer.js (createHttpMailer) bằng fake, stub và MSW — không mock module của mình; script dot-bien-3.mjs cài 8 bug ở phần code nối (gửi nhầm n.\n- **Lab 4 — Test tích hợp cho adapter PostgreSQL: diệt 8 đột biến**: Lab Chương 4, thang chấm 10 điểm: test tích hợp cho createPgRepo, schema (EXCLUDE, CHECK) và bookLab trên PostgreSQL thật; script dot-bien-4.mjs cài 8 bug ở SQL, schema và phần đổi mã lỗi, mỗi lần một PostgreSQL mới. Out.\n- **Lab 8 — Mạnh và ổn định: từ 100% độ phủ và 3/8 đột biến tới 8/8, ở mọi thứ tự**: Lab Chương 8, thang chấm 10 điểm: luật mới check-in (BR-07: mở 10 phút trước, đóng 15 phút sau giờ bắt đầu) và cấm đặt vì vắng mặt (BR-08: 3 lần trong 30 ngày ⇒ cấm tới 7 ngày sau lần gần nhất). Bộ test yếu có sẵn đạt 10.\n- **Code Lab: Docker**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-3-5-lab-test-double",
+    "ten": "Lab 3 — Đồ đóng thế trung thực: test luồng gửi thư và diệt 8 đột biến",
+    "nguon": "Testing · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-4-5-lab-tich-hop",
+    "ten": "Lab 4 — Test tích hợp cho adapter PostgreSQL: diệt 8 đột biến",
+    "nguon": "Testing · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-8-5-lab-chat-luong",
+    "ten": "Lab 8 — Mạnh và ổn định: từ 100% độ phủ và 3/8 đột biến tới 8/8, ở mọi thứ tự",
+    "nguon": "Testing · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/docker",
+    "ten": "Code Lab: Docker",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Testing & Đóng gói."
+  }
+ },
+ "Testing & Đóng gói › Kiểm tra chặng: Testing & Đóng gói": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 3 — 10 câu tình huống (Testing)\n- Kiểm tra Chương 4 — 10 câu tình huống (Testing)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-3-6-quiz",
+    "ten": "Kiểm tra Chương 3 — 10 câu tình huống",
+    "nguon": "Testing · Chương 3",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-4-6-quiz",
+    "ten": "Kiểm tra Chương 4 — 10 câu tình huống",
+    "nguon": "Testing · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Testing & Đóng gói › Thực hành chặng: Testing & Đóng gói"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Testing & Đóng gói, phần nào cần học lại."
+  }
+ },
+ "Tiếp tục học › Thực hành chặng: Tiếp tục học": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Tiếp tục học."
+  }
+ },
+ "Tiếp tục học › Kiểm tra chặng: Tiếp tục học": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 4 — REST & triển khai (Python Web Development)\n- 4.9 — Kiểm tra Chương 4 (Operating Systems for Developers)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/pwd301-python-web-development/learn?lessonSlug=pwd301-quiz-4",
+    "ten": "Quiz 4 — REST & triển khai",
+    "nguon": "Python Web Development · Chapter 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PWD301"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-9-quiz",
+    "ten": "4.9 — Kiểm tra Chương 4",
+    "nguon": "Operating Systems for Developers · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Tiếp tục học › Thực hành chặng: Tiếp tục học"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Tiếp tục học, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: công cụ dòng lệnh có test và đóng gói": {
+  "body": "**Vì sao cần:** Viết được script khác với làm ra công cụ người khác cài và dùng.\n\n### Yêu cầu\n\n- Giải một việc lặp lại của bạn\n- Kiểu dữ liệu, xử lý lỗi, log\n- Test và README\n- Cài được bằng một lệnh\n\n### Làm từng bước\n\n1. Chọn việc, ví dụ dọn tệp hoặc tổng hợp CSV\n2. Viết lõi thuần, tách đọc ghi\n3. Viết test cho ca lỗi\n4. Đóng gói bằng pyproject.toml\n\n**Đạt khi:** người khác cài và chạy được trong 5 phút, gõ sai tham số thì báo dễ hiểu.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-1-4-ham-thuan",
+    "ten": "1.4 — Test hàm thuần: phân vùng, giá trị biên, bảng quyết định, thuộc tính",
+    "nguon": "Testing · Chương 1",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 900,
+   "batBuoc": true,
+   "lamDuoc": "Có một công cụ Python đóng gói tử tế."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Phần nào test được mà không cần đọc tệp thật?\n2. Môi trường ảo giải quyết gì?\n3. Khi nào nên dùng async?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: công cụ dòng lệnh có test và đóng gói"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

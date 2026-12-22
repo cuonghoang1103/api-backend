@@ -1,0 +1,282 @@
+@slug kinh-doanh-phap-ly
+@title Tiền, thuế và pháp lý căn bản cho người làm phần mềm ở Việt Nam
+@type skill
+@icon Coins
+@color #15803d
+@mota Dòng tiền, định giá, hợp đồng, hoá đơn, thuế, hộ kinh doanh hay công ty, bản quyền, dữ liệu cá nhân và tránh nợ. Con số và luật đều dẫn văn bản chính thức, kiểm ngày 22/12/2026. Đây là kiến thức để biết hỏi gì, không phải tư vấn thuế hay pháp lý.
+# 1 · Tiền của bản thân | Tiền cá nhân
+## Dòng tiền cá nhân và ngân sách | Personal cash flow | thuc-hanh | 45
+vi: Người làm tự do và người khởi nghiệp chết vì hết tiền mặt, không phải vì lỗ trên giấy.
+y: Ghi thu, chi thật trong 30 ngày ;; Tách tiền sinh hoạt khỏi tiền làm sản phẩm ngay từ đầu ;; Biết mình cần tối thiểu bao nhiêu mỗi tháng
+loi: Tính bằng trí nhớ ;; Dùng chung một tài khoản cho mọi thứ
+lam: Lập bảng 1 tháng: thu, chi cố định, chi thay đổi. Tính số tháng bạn sống được nếu không có thu nhập.
+dat: Sai lệch giữa bảng và số dư thật dưới 5%.
+hoi: Khoản nào cắt được mà không ảnh hưởng việc học? ;; Tháng nào chi tăng vọt?
+hoc: psf:2.1 psf:1.1 psf:1.2
+duoc: Biết chính xác tiền vào, tiền ra và số tháng chịu được.
+nguon: *CFPB — Your Money, Your Goals (tham khảo) => https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/
+## Quỹ dự phòng và rủi ro | Emergency fund | hoc | 30
+vi: Máy hỏng, ốm, khách trả chậm là chuyện sẽ xảy ra. Có quỹ thì không phải vay gấp.
+y: Mục tiêu nhỏ trước, rồi tăng dần tới vài tháng chi tối thiểu ;; Để nơi rút được ngay ;; Bảo hiểm y tế là lớp bảo vệ rẻ nhất
+loi: Lấy quỹ dự phòng đi chạy quảng cáo
+lam: Đặt mục tiêu quỹ của bạn và lịch góp hằng tháng, dù nhỏ.
+dat: Có con số, ngày đạt và nơi để riêng.
+hoi: Tình huống nào được dùng quỹ? ;; Nếu mất thu nhập 2 tháng thì sao?
+hoc: psf:2.2 psf:5.1 psf:2.3
+duoc: Có kế hoạch quỹ dự phòng thực tế.
+nguon: *Bảo hiểm tiền gửi Việt Nam => https://div.gov.vn/
+truoc: Dòng tiền cá nhân và ngân sách
+## Nợ: cái nào tuyệt đối tránh | Debt to avoid | hoc | 45
+vi: Khoản vay sai giết ý tưởng tốt và cả sức khoẻ tinh thần. Hiểu lãi trước khi ký.
+y: Tính tổng phải trả, không nhìn số trả mỗi ngày ;; Lãi do hai bên thoả thuận không vượt 20% mỗi năm của khoản vay, trừ khi luật khác có quy định khác (Bộ luật Dân sự 2015, Điều 468) ;; Không vay để đầu tư, quảng cáo hay "giữ suất" việc làm
+loi: Vay qua ứng dụng lạ, đưa danh bạ và ảnh giấy tờ ;; Đứng tên vay hộ
+lam: Tính tổng tiền trả cho khoản 10 triệu, lãi 3% mỗi tháng trong 12 tháng, theo dư nợ ban đầu và theo dư nợ giảm dần. So hai kết quả.
+dat: Ra hai con số và giải thích được vì sao khác nhau.
+hoi: 3% mỗi tháng tương đương khoảng bao nhiêu mỗi năm? ;; Ai sẽ trả nếu bạn mất thu nhập?
+hoc: psf:3.2 psf:3.3 psf:3.4
+luuy: Nếu đang bị đe doạ vì nợ, hãy báo công an nơi gần nhất và nói với người thân; đừng vay khoản mới để trả khoản cũ.
+duoc: Đọc được chi phí thật của một khoản vay và biết từ chối.
+nguon: *Bộ luật Dân sự 91/2015/QH13 (hiệu lực 01/01/2017) => https://vanban.chinhphu.vn/?pageid=27160&docid=183188
+truoc: Dòng tiền cá nhân và ngân sách
+## Dự án: kế hoạch tiền sáu tháng | Project: a six-month money plan | du-an | 120
+vi: Biết trước mức chịu lỗ thì dám thử mà không liều.
+y: Thu, chi, quỹ, số tối đa dành cho thử nghiệm ;; Kịch bản xấu: thu giảm nửa ;; Điểm dừng viết bằng số
+loi: Kế hoạch chỉ có kịch bản đẹp
+lam: Lập kế hoạch 6 tháng với hai kịch bản và một con số "mất tối đa" cho dự án riêng.
+dat: Kịch bản xấu vẫn đủ tiền sinh hoạt và học phí.
+hoi: Con số mất tối đa của bạn là bao nhiêu? ;; Ai sẽ nhắc khi bạn vượt?
+hoc: psf:1.1 vh:2.4
+truoc: Quỹ dự phòng và rủi ro;;Nợ: cái nào tuyệt đối tránh
+duoc: Có kế hoạch tiền giúp thử nghiệm mà không ảnh hưởng cuộc sống.
+du: Bạn biết mình được phép mất bao nhiêu và đã viết nó ra trước khi bắt đầu.
+# 2 · Báo giá và hợp đồng | Báo giá & hợp đồng
+## Báo giá dự án phần mềm | Pricing software work | thuc-hanh | 60
+vi: Báo giá theo cảm tính khiến bạn làm không công nửa cuối dự án.
+y: Chia việc, ước lượng khoảng, cộng phần quản lý, sửa đổi, rủi ro ;; Trọn gói khi phạm vi rõ, theo thời gian khi chưa rõ ;; Thu theo mốc, có tạm ứng
+loi: Quên thời gian họp, triển khai, bảo hành ;; Giảm giá mà không giảm phạm vi
+lam: Báo giá một trang web đặt lịch: bảng việc, khoảng giờ, giá, điều không bao gồm.
+dat: Người đọc biết trả tiền cho cái gì và thứ gì nằm ngoài.
+hoi: Nếu khách thêm một chức năng thì sao? ;; Giá sàn của bạn là bao nhiêu?
+hoc: agl:9.6 agl:9.1 ssn:2.2 mmg:6.1
+duoc: Lập được báo giá có phạm vi, mốc và điều không bao gồm.
+nguon: Stripe — SaaS pricing models => https://stripe.com/resources/more/saas-pricing-models-101
+## Hợp đồng cần có gì | What a contract must cover | hoc | 60
+vi: Hợp đồng để hai bên nhớ đúng điều đã hứa, nhất là khi không còn vui vẻ.
+y: Các bên, phạm vi, giá, mốc thanh toán, nghiệm thu ;; Ai sở hữu code, bảo mật, bảo hành ;; Chấm dứt và xử lý tranh chấp ;; Thay đổi phải bằng văn bản
+loi: Chỉ nhắn tin rồi làm ;; Ký mẫu trên mạng mà không đọc
+lam: Lấy một mẫu hợp đồng dịch vụ, đánh dấu từng mục ở trên là có hoặc thiếu, viết 5 câu hỏi cho luật sư.
+dat: Tìm ra ít nhất 2 điều khoản thiếu hoặc bất lợi.
+hoi: Khi nào sản phẩm được coi là nghiệm thu? ;; Ai giữ mã nguồn nếu khách chưa trả hết?
+hoc: lei:4.1 lei:4.2 ite:6.2 agl:9.1
+truoc: Báo giá dự án phần mềm
+duoc: Đọc được hợp đồng dịch vụ và biết thiếu gì.
+luuy: Dự án lớn hoặc có điều khoản phạt: nhờ luật sư đọc trước khi ký.
+nguon: *Bộ luật Dân sự 91/2015/QH13 — phần Hợp đồng => https://vanban.chinhphu.vn/?pageid=27160&docid=183188
+## Quyền với phần mềm bạn viết | Who owns the code | hoc | 45
+vi: "Em viết thì là của em" chưa chắc đúng, nhất là khi làm thuê hoặc theo đơn đặt hàng.
+y: Chương trình máy tính được bảo hộ quyền tác giả ;; Người đi làm và người nhận đặt hàng phải xem hợp đồng để biết ai giữ quyền tài sản ;; Mã nguồn mở có điều kiện: đọc giấy phép trước khi bán ;; Tên và logo là chuyện nhãn hiệu, phải đăng ký riêng
+loi: Bán lại code viết cho khách cũ ;; Dùng thư viện GPL trong phần mềm đóng mà không đọc điều kiện
+lam: Liệt kê giấy phép của 10 thư viện trong dự án của bạn và đánh dấu cái nào có điều kiện phải mở mã.
+dat: Mỗi thư viện có tên giấy phép và kết luận dùng được cho mục đích của bạn hay chưa rõ.
+hoi: Hợp đồng lao động của bạn nói gì về code viết ngoài giờ? ;; Thư viện nào cần hỏi thêm?
+hoc: ite:5.2 ite:5.4 lei:5.1 dso:4.5
+duoc: Biết ai sở hữu code và dùng mã nguồn mở đúng điều kiện.
+luuy: Luật 131/2025/QH15 sửa đổi Luật Sở hữu trí tuệ, hiệu lực từ 01/4/2026. Khi có tranh chấp hoặc chuyển nhượng, hãy hỏi luật sư.
+nguon: *Luật 131/2025/QH15 sửa đổi Luật Sở hữu trí tuệ => https://vanban.chinhphu.vn/?pageid=27160&docid=216511 ;; *Cục Sở hữu trí tuệ => https://www.ipvietnam.gov.vn/
+## Nghiệm thu, thu tiền, khách trả chậm | Getting paid | thuc-hanh | 45
+vi: Làm xong mới là một nửa công việc. Nửa còn lại là nhận được tiền.
+y: Mốc nhỏ, mỗi mốc có tiêu chí và thời hạn phản hồi ;; Gửi biên bản, nhắc lịch sự theo lịch ;; Dừng việc theo đúng điều khoản, không giữ dữ liệu của khách làm con tin
+loi: Giao hết mã nguồn trước khi nhận khoản cuối ;; Ngại nhắc
+lam: Viết 3 thư nhắc thanh toán: trước hạn, quá hạn 3 ngày, quá hạn 15 ngày.
+dat: Thư lịch sự, có số tiền, căn cứ, hạn và bước tiếp theo.
+hoi: Điều khoản nào cho phép bạn dừng việc? ;; Bằng chứng nghiệm thu nằm ở đâu?
+hoc: tak:4.1 tak:4.4 ssn:8.2 lei:6.1
+truoc: Hợp đồng cần có gì
+duoc: Có quy trình nghiệm thu và nhắc thanh toán.
+nguon: *Atlassian — How to run effective meetings (chốt việc bằng văn bản) => https://www.atlassian.com/blog/teamwork/how-to-run-effective-meetings
+## Dự án: bộ hồ sơ nhận việc tự do | Project: your freelance kit | du-an | 240
+vi: Có sẵn bộ mẫu thì lần sau chỉ sửa, không viết lại trong lúc vội.
+y: Báo giá, phạm vi, hợp đồng đã được người có chuyên môn xem, biên bản nghiệm thu, thư nhắc ;; Quy tắc nhận và từ chối khách
+loi: Dùng bộ mẫu mà không hiểu từng điều khoản
+lam: Làm bộ hồ sơ và chạy thử với một bạn đóng vai khách khó tính.
+dat: Qua buổi thử không có tình huống nào bạn không biết xem điều khoản nào.
+hoi: Khách kiểu nào bạn sẽ từ chối? ;; Điều khoản nào cần luật sư xem?
+hoc: agl:9.5 agl:9.8 lei:4.3 ssn:4.3
+truoc: Quyền với phần mềm bạn viết;;Nghiệm thu, thu tiền, khách trả chậm
+duoc: Có bộ hồ sơ nhận việc dùng lại được.
+du: Bạn nói được giá, phạm vi và điều kiện dừng việc trong 5 phút mà không bối rối.
+# 3 · Hộ kinh doanh hay công ty | Hộ hay công ty
+## Đọc một văn bản pháp luật | How to read a Vietnamese legal text | thuc-hanh | 45
+vi: Luật thay đổi nhanh hơn bài viết trên mạng. Biết tự mở văn bản gốc thì không bị dẫn sai.
+y: Tìm ở Công báo, cổng văn bản Chính phủ hoặc trang của bộ ;; Xem ba thứ trước: số hiệu, ngày hiệu lực, văn bản nào sửa đổi hoặc thay thế ;; Đọc phần đối tượng áp dụng trước khi đọc quy định
+loi: Đọc bài báo rồi coi là luật ;; Dùng bản đã hết hiệu lực
+lam: Mở Nghị định 141/2026/NĐ-CP ở nguồn bên dưới. Ghi: số hiệu, ngày ban hành, sửa văn bản nào, áp dụng cho ai, ngưỡng mới là bao nhiêu.
+dat: Năm mục đúng, và bạn chỉ ra được câu gốc cho con số ngưỡng.
+hoi: Văn bản này còn hiệu lực không, bạn kiểm ở đâu? ;; Bạn có thuộc đối tượng áp dụng không?
+hoc: ite:2.1 lei:1.2
+duoc: Tự tìm và đọc đúng văn bản gốc còn hiệu lực.
+nguon: *Cổng văn bản Chính phủ => https://vanban.chinhphu.vn/ ;; *Công báo điện tử => https://congbao.chinhphu.vn/ ;; *Toàn văn Nghị định 141/2026/NĐ-CP => https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-so-141-2026-nd-cp-nang-nguong-doanh-thu-khong-phai-chiu-thue-len-1-ty-dong-119260504154326455.htm
+## Khi nào cần đăng ký kinh doanh | When to register | hoc | 45
+vi: Bán thường xuyên khác với bán thử một lần. Hỏi sớm rẻ hơn sửa muộn.
+y: Hoạt động kinh doanh thường xuyên thì phải xem nghĩa vụ đăng ký ;; Nghị định 168/2025/NĐ-CP (hiệu lực 01/7/2025) quy định đăng ký hộ kinh doanh; một số trường hợp nhỏ lẻ, thu nhập thấp không phải đăng ký ;; Ngành nghề có điều kiện có thêm yêu cầu
+loi: "Khi nào to rồi tính" ;; Dựa vào bài đăng mạng xã hội không ghi văn bản nào
+lam: Viết mô tả hoạt động của bạn trong 5 dòng và 5 câu hỏi để gửi cơ quan đăng ký kinh doanh cấp xã hoặc luật sư.
+dat: Mỗi câu hỏi trả lời được bằng có, không hoặc một điều khoản.
+hoi: Bạn bán gì, cho ai, bao lâu một lần? ;; Bạn thuộc trường hợp không phải đăng ký hay không, căn cứ điều nào?
+hoc: lei:3.1 exe1:8.2
+duoc: Biết hỏi đúng cơ quan về nghĩa vụ đăng ký của mình.
+nguon: *Chính phủ — Hồ sơ, trình tự đăng ký hộ kinh doanh (NĐ 168/2025/NĐ-CP) => https://xaydungchinhsach.chinhphu.vn/quy-dinh-ho-so-trinh-tu-thu-tuc-dang-ky-thanh-lap-ho-kinh-doanh-119250702172916754.htm ;; *Hộ kinh doanh có được đăng ký ngành CNTT? => https://baochinhphu.vn/ho-kinh-doanh-co-duoc-dang-ky-nganh-nghe-cong-nghe-thong-tin-102250904092606511.htm
+## So hộ kinh doanh và công ty | Household business vs company | hoc | 60
+vi: Chọn sai loại hình làm bạn gánh thêm rủi ro hoặc thủ tục không cần.
+y: Hộ kinh doanh: đơn giản hơn, chủ hộ chịu trách nhiệm bằng tài sản của mình ;; Công ty: tư cách pháp nhân, trách nhiệm trong phạm vi vốn góp với công ty TNHH, sổ sách chặt hơn ;; Bán cho doanh nghiệp, gọi vốn, nhiều người góp thường nghiêng về công ty
+loi: Mở công ty chỉ để có danh xưng ;; Góp vốn với bạn mà không có thoả thuận bằng văn bản
+lam: Lập bảng so sánh theo 6 tiêu chí: trách nhiệm, thuế, sổ sách, hoá đơn, chi phí duy trì, khách hàng. Chọn một và nêu lý do.
+dat: Ô nào chưa chắc thì ghi "hỏi cơ quan thuế" hoặc "hỏi luật sư", không đoán.
+hoi: Rủi ro lớn nhất của sản phẩm bạn là gì? ;; Ai chịu nếu khách kiện?
+hoc: lei:3.1 lei:3.2 exe1:2.1
+truoc: Khi nào cần đăng ký kinh doanh
+duoc: So sánh được hai loại hình theo tình huống của mình.
+nguon: *Chính phủ — Toàn văn Nghị định 168/2025/NĐ-CP về đăng ký doanh nghiệp => https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2025-nd-cp-ve-dang-ky-doanh-nghiep-119250702175708554.htm ;; *Cổng thông tin quốc gia về đăng ký doanh nghiệp => https://dangkykinhdoanh.gov.vn/
+## Thuế: ngưỡng và nghĩa vụ hiện hành | Taxes: current thresholds | hoc | 60
+vi: Luật thuế cho hộ và cá nhân kinh doanh thay đổi mạnh trong năm 2026. Bài viết cũ trên mạng rất dễ sai.
+y: Từ 01/01/2026 bỏ thuế khoán, hộ và cá nhân kinh doanh chuyển sang tự khai, tự nộp ;; Ngưỡng doanh thu không phải nộp thuế GTGT và thuế TNCN là từ 1 tỷ đồng mỗi năm trở xuống: Nghị định 141/2026/NĐ-CP ban hành 29/4/2026 nâng từ mức 500 triệu của Nghị định 68/2026/NĐ-CP, áp dụng từ 01/01/2026 ;; Luật Quản lý thuế 108/2025/QH15 hiệu lực từ 01/7/2026, riêng phần của hộ và cá nhân kinh doanh áp dụng từ 01/01/2026 ;; Dưới ngưỡng không có nghĩa là không có nghĩa vụ khai báo nào
+loi: Dùng con số 100 triệu hoặc 200 triệu của các bài viết cũ ;; Tưởng thu nhập nhận từ nước ngoài thì không phải khai
+lam: Viết tình huống của bạn: loại thu nhập, doanh thu dự kiến, khách trong hay ngoài nước. Soạn 5 câu hỏi gửi cơ quan thuế quản lý bạn.
+dat: Có câu trả lời kèm số văn bản cho ít nhất 3 câu, phần còn lại ghi rõ là chưa chắc.
+hoi: Thu nhập của bạn là tiền công hay kinh doanh? ;; Văn bản bạn dựa vào còn hiệu lực không?
+hoc: psf:4.1 psf:4.2
+truoc: Khi nào cần đăng ký kinh doanh
+duoc: Biết ngưỡng hiện hành, văn bản gốc và điều cần hỏi cơ quan thuế.
+luuy: Người làm tự do nhận tiền từ nền tảng hoặc khách nước ngoài: cách xếp loại thu nhập chưa rõ trong các nguồn đã kiểm, hãy hỏi cơ quan thuế. Số liệu ở bước này kiểm ngày 22/12/2026.
+nguon: *Chính phủ — Toàn văn Nghị định 141/2026/NĐ-CP => https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-so-141-2026-nd-cp-nang-nguong-doanh-thu-khong-phai-chiu-thue-len-1-ty-dong-119260504154326455.htm ;; *Công báo — Luật Quản lý thuế 108/2025/QH15 => https://congbao.chinhphu.vn/van-ban/luat-so-108-2025-qh15-468670.htm
+## Hoá đơn và sổ sách tối thiểu | Invoices and basic books | thuc-hanh | 60
+vi: Ghi đủ từ ngày đầu thì khai thuế, tính lãi và vay vốn đều dễ.
+y: Mỗi khoản thu chi: ngày, nội dung, số tiền, chứng từ ;; Hộ và cá nhân kinh doanh có doanh thu năm trên 1 tỷ đồng phải dùng hoá đơn điện tử theo Nghị định 141/2026/NĐ-CP; dưới mức đó có thể đăng ký nếu đủ điều kiện và có nhu cầu ;; Tài khoản riêng cho việc kinh doanh
+loi: Dồn hoá đơn cuối năm ;; Trộn tiền cá nhân
+lam: Lập sổ thu chi mẫu cho 1 tháng với 15 giao dịch giả định, đối chiếu với sao kê giả định.
+dat: Tổng khớp, giao dịch nào cũng chỉ ra được chứng từ.
+hoi: Khoản nào không có chứng từ? ;; Doanh thu luỹ kế của bạn đang ở mức nào so với ngưỡng?
+hoc: acc101-principles-of-accounting:1-2-double-entry acc101-principles-of-accounting:4-3-liabilities-payroll-vat
+truoc: Thuế: ngưỡng và nghĩa vụ hiện hành
+duoc: Giữ được sổ sách đủ để khai báo và nhìn ra lãi lỗ.
+nguon: *Chính phủ — Lưu ý về hoá đơn điện tử của hộ kinh doanh => https://xaydungchinhsach.chinhphu.vn/luu-y-ve-dang-ky-dia-diem-kinh-doanh-va-dang-ky-su-dung-hoa-don-dien-tu-cua-ho-kinh-doanh-119251008173256643.htm
+## Dự án: một buổi tư vấn chuẩn bị kỹ | Project: a well-prepared consultation | du-an | 180
+vi: Một giờ với người có chuyên môn đáng giá hơn mười giờ đọc diễn đàn, nếu bạn chuẩn bị đúng.
+y: Tóm tắt hoạt động một trang ;; Câu hỏi xếp theo mức rủi ro ;; Ghi lại câu trả lời kèm căn cứ và ngày
+loi: Hỏi "em có phải đóng thuế không ạ?" mà không có số liệu
+lam: Chuẩn bị hồ sơ một trang và 10 câu hỏi, gặp cơ quan thuế, bộ phận một cửa hoặc luật sư.
+dat: Mỗi câu trả lời có tên văn bản hoặc người chịu trách nhiệm trả lời.
+hoi: Câu trả lời nào khác điều bạn vẫn tin? ;; Việc gì phải làm trong 30 ngày tới?
+hoc: ite:2.1 lei:1.2
+truoc: So hộ kinh doanh và công ty;;Hoá đơn và sổ sách tối thiểu
+duoc: Có câu trả lời chính thức cho tình huống của mình.
+du: Bạn biết mình thuộc loại nào, phải khai gì, khi nào, và căn cứ ở văn bản nào.
+# 4 · Khách hàng, dữ liệu, tuân thủ | Dữ liệu & tuân thủ
+## Bảo vệ dữ liệu cá nhân của người dùng | Personal data protection | hoc | 60
+vi: Chỉ cần thu email và số điện thoại là bạn đã xử lý dữ liệu cá nhân.
+y: Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP cùng có hiệu lực từ 01/01/2026, thay cho Nghị định 13/2023/NĐ-CP ;; Thu ít nhất, nói rõ mục đích, có sự đồng ý, cho xem và xoá ;; Doanh nghiệp nhỏ, khởi nghiệp, hộ kinh doanh, doanh nghiệp siêu nhỏ được nới một số thủ tục, nhưng không được miễn trách nhiệm bảo vệ dữ liệu, và có ngoại lệ
+loi: Chép chính sách của trang khác ;; Giữ dữ liệu mãi mãi "phòng khi cần"
+lam: Vẽ bản đồ dữ liệu cho sản phẩm của bạn: thu gì, để làm gì, lưu ở đâu, ai xem được, xoá khi nào.
+dat: Xoá được ít nhất một trường không cần thiết và thử được luồng xoá tài khoản.
+hoi: Bạn có gửi dữ liệu cho bên thứ ba nào không? ;; Nếu lộ dữ liệu, việc đầu tiên là gì?
+hoc: dpy:6.1 dpy:6.3 dpy:8.2 ite:3.5
+duoc: Có bản đồ dữ liệu và biết nghĩa vụ chính với người dùng.
+luuy: Bài học trên web về Nghị định 13/2023 được soạn trước khi luật mới có hiệu lực; phần nguyên tắc vẫn dùng được, phần thủ tục phải theo văn bản mới. Dữ liệu nhạy cảm, trẻ em hoặc lượng lớn người dùng: hỏi luật sư.
+nguon: *Công báo — Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 => https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/6/45578/57730-1-2025971-97291-2025-qh15.pdf ;; *Công báo — Nghị định 356/2025/NĐ-CP => https://congbaocdn.chinhphu.vn/180507251028987904/2026/1/17/356signed-1768638052103952849513.pdf
+## Bán hàng trực tuyến đúng luật | Selling online lawfully | hoc | 45
+vi: Trang web nhận đặt hàng và thanh toán có nghĩa vụ riêng với người mua.
+y: Luật Thương mại điện tử 122/2025/QH15 có hiệu lực từ 01/7/2026 ;; Công khai người bán, giá, cách giao, đổi trả, khiếu nại ;; Không dùng thiết kế đánh lừa: gia hạn ngầm, nút huỷ giấu kín
+loi: Trang điều khoản để trống ;; Thu tiền gia hạn mà không báo
+lam: Soát trang bán của bạn: 8 mục thông tin phải có, tìm chỗ khó huỷ hoặc dễ hiểu nhầm.
+dat: Người lạ huỷ được dịch vụ trong dưới 1 phút và biết liên hệ ai.
+hoi: Hoạt động của bạn thuộc loại nào theo luật mới? ;; Bạn hoàn tiền trong trường hợp nào?
+hoc: ite:6.1 ite:6.4 dme:8.3 epl:6.2
+duoc: Có trang bán minh bạch và biết văn bản cần theo.
+luuy: Nghĩa vụ thông báo hoặc đăng ký tuỳ mô hình (bán hàng của mình hay làm sàn): hỏi Sở Công Thương hoặc luật sư.
+nguon: *Bộ Công Thương — Luật Thương mại điện tử 2025 có hiệu lực từ 01/7/2026 => https://vioit.moit.gov.vn/vn/tin-hoat-dong-nganh/luat-thuong-mai-dien-tu-2025-co-hieu-luc-tu-1-7-2026-6816.4056.html
+## Tên, tên miền và nhãn hiệu | Names, domains and trademarks | thuc-hanh | 45
+vi: Đổi tên sau khi có khách rất tốn. Kiểm trước mất một giờ.
+y: Tên miền, tên doanh nghiệp và nhãn hiệu là ba việc đăng ký khác nhau ;; Tra trùng trước khi in ấn, đặt tên ứng dụng ;; Giữ tên miền bằng tài khoản của bạn, bật gia hạn tự động
+loi: Mua tên miền rồi nghĩ là đã có nhãn hiệu ;; Để bên thiết kế đứng tên tên miền
+lam: Chọn 3 tên, tra tên miền, tìm trên Google, kho ứng dụng và tra cứu nhãn hiệu. Loại tên dễ nhầm với bên khác.
+dat: Còn ít nhất 1 tên không trùng ở cả bốn nơi, hoặc có lý do vẫn dùng được cần hỏi thêm.
+hoi: Ai đang đứng tên tên miền của bạn? ;; Tên này có mô tả chung chung quá không?
+hoc: lei:5.1 ite:5.3 epl:7.4
+duoc: Chọn được tên ít rủi ro và biết việc nào phải đăng ký riêng.
+luuy: Đăng ký nhãn hiệu nên hỏi Cục Sở hữu trí tuệ hoặc tổ chức đại diện sở hữu công nghiệp.
+nguon: *WIPO — Global Brand Database => https://branddb.wipo.int/ ;; *WIPO — Trademarks => https://www.wipo.int/trademarks/en/
+## Làm thuê, làm thêm và làm riêng | Employment and side projects | hoc | 45
+vi: Dự án riêng có thể vướng hợp đồng lao động đang có. Đọc trước khi bắt đầu.
+y: Xem điều khoản bảo mật, sở hữu trí tuệ, cấm cạnh tranh ;; Không dùng máy, dữ liệu, giờ làm của công ty ;; Hỏi và giữ câu trả lời bằng văn bản
+loi: Dùng ý tưởng hoặc dữ liệu khách của công ty
+lam: Đọc hợp đồng hoặc nội quy của bạn (hoặc mẫu), đánh dấu 3 điều khoản ảnh hưởng dự án riêng.
+dat: Biết điều gì được phép, điều gì phải hỏi, điều gì không được.
+hoi: Ai sở hữu code bạn viết buổi tối? ;; Bạn cần xin phép ai?
+hoc: agl:10.1 agl:10.3 ite:9.3
+duoc: Làm dự án riêng mà không vi phạm cam kết với nơi làm việc.
+nguon: *Bộ luật Lao động 45/2019/QH14 => https://vanban.chinhphu.vn/?pageid=27160&docid=198540
+## Dự án: bộ trang pháp lý của sản phẩm | Project: your product's legal pages | du-an | 240
+vi: Đây là phần người dùng cần khi có chuyện, và cổng thanh toán thường đòi trước khi duyệt.
+y: Điều khoản, chính sách dữ liệu, hoàn tiền, liên hệ ;; Viết bằng tiếng thường, đúng với cách hệ thống thật sự làm ;; Có ngày cập nhật
+loi: Hứa trong chính sách điều hệ thống không làm được
+lam: Viết 4 trang cho sản phẩm của bạn, đối chiếu từng câu với cách hệ thống đang chạy, nhờ người có chuyên môn xem.
+dat: Không câu nào sai với thực tế, có danh sách chỗ cần luật sư duyệt.
+hoi: Câu nào bạn không chắc về mặt pháp lý? ;; Người dùng xoá dữ liệu bằng cách nào?
+hoc: dpy:6.4 ite:3.3 epl:5.4
+truoc: Bảo vệ dữ liệu cá nhân của người dùng;;Bán hàng trực tuyến đúng luật
+duoc: Có bộ trang pháp lý trung thực cho sản phẩm.
+du: Khi người dùng hỏi "dữ liệu của tôi đang ở đâu và xoá thế nào", bạn trả lời được ngay.
+# 5 · Lãi lỗ và quyết định | Lãi lỗ & quyết định
+## Đọc lãi lỗ và dòng tiền sản phẩm | Profit and cash flow | thuc-hanh | 60
+vi: Có lãi vẫn có thể hết tiền, vì khách trả chậm còn hoá đơn máy chủ thì không.
+y: Doanh thu, chi phí biến đổi, chi phí cố định, công của bạn ;; Lãi khác tiền mặt ;; Điểm hoà vốn: cần bao nhiêu khách
+loi: Không tính công của mình ;; Coi tiền trả trước cả năm là lãi tháng này
+lam: Lập bảng lãi lỗ và bảng dòng tiền 6 tháng cho một sản phẩm thuê bao giả định.
+dat: Chỉ ra được tháng thiếu tiền mặt dù bảng lãi lỗ dương.
+hoi: Chi phí nào tăng theo số khách? ;; Bao nhiêu khách thì hoà vốn?
+hoc: mmg:6.2 exe1:10-1-unit-economics dme:8.2
+duoc: Đọc được sức khoẻ tài chính của một sản phẩm nhỏ.
+nguon: *Khan Academy — Finance and capital markets => https://www.khanacademy.org/economics-finance-domain/core-finance
+## Nhận thanh toán và đối soát | Getting paid online and reconciling | thuc-hanh | 60
+vi: Tiền vào mà không khớp đơn là nguồn cãi nhau và khai sai.
+y: Chuyển khoản, cổng thanh toán, kho ứng dụng: mỗi nơi phí và thời gian về tiền khác nhau ;; Đối soát hằng tuần: đơn, tiền về, phí, hoàn ;; Mỗi giao dịch có mã đơn
+loi: Chỉ nhìn số dư ;; Quên trừ phí và hoàn tiền
+lam: Đối soát 20 giao dịch giả định gồm 2 khoản hoàn và 1 khoản thiếu mã đơn.
+dat: Tìm ra đúng 3 dòng lệch và giải thích từng dòng.
+hoi: Phí thật trên mỗi đơn của bạn là bao nhiêu? ;; Khách đòi hoàn sau khi tiền chưa về thì xử lý thế nào?
+hoc: sysd:8.3 sysd:8.2 dme:6.4
+truoc: Đọc lãi lỗ và dòng tiền sản phẩm
+duoc: Đối soát được tiền về với đơn hàng và biết phí thật.
+nguon: *Stripe — Webhooks best practices (tham khảo kỹ thuật) => https://docs.stripe.com/webhooks#best-practices
+## Góp vốn, chia phần, làm chung | Co-founders and equity | hoc | 45
+vi: Bạn thân làm chung hay tan vì chuyện chưa nói từ đầu.
+y: Ai làm gì, bao nhiêu giờ, góp gì ;; Phần sở hữu nhận dần theo thời gian ;; Nói trước chuyện chia tay
+loi: Chia 50/50 trong quán cà phê rồi không ghi lại
+lam: Viết bản thoả thuận sơ bộ một trang cho hai người, có tình huống một người nghỉ giữa chừng.
+dat: Cả hai trả lời giống nhau 5 câu hỏi khó về tiền và quyền quyết định.
+hoi: Ai quyết khi bất đồng? ;; Người nghỉ sau 3 tháng giữ bao nhiêu?
+hoc: exe1:2.1 lei:3.3 ssn:4.2
+duoc: Nói được chuyện khó trước khi làm chung.
+luuy: Trước khi góp tiền thật hoặc lập công ty, nhờ luật sư soạn thoả thuận.
+nguon: YC Startup Library => https://www.ycombinator.com/library
+## Tránh lừa đảo và lời hứa làm giàu | Scams and get-rich promises | hoc | 30
+vi: Người mới kinh doanh là mục tiêu của khoá học thần tốc, sàn đầu tư giả và "việc nhẹ lương cao".
+y: Lợi nhuận cam kết là dấu hiệu nguy hiểm ;; Giục quyết ngay, đòi chuyển khoản cá nhân, xin mã OTP ;; Kiểm tên công ty, giấy phép, hỏi người thứ ba
+loi: Chuyển thêm tiền để "rút được tiền"
+lam: Phân tích 3 quảng cáo kiếm tiền bạn gặp: họ hứa gì, bằng chứng đâu, ai chịu rủi ro.
+dat: Với mỗi cái nêu được ít nhất 2 dấu hiệu và cách kiểm.
+hoi: Nếu lỡ chuyển tiền, bạn gọi ai trước? ;; Ai trong nhà cần biết các dấu hiệu này?
+hoc: psf:5.4 psf:7.3 agl:10.6 pv:0.1
+duoc: Nhận ra các dấu hiệu lừa đảo và biết dừng.
+nguon: *Bộ Công an => https://bocongan.gov.vn/
+## Dự án cuối: bản đồ tài chính và pháp lý một trang | Capstone: one-page money and legal map | du-an | 300
+vi: Khi mọi thứ nằm trên một trang, bạn biết mình đang ổn ở đâu và hở ở đâu.
+y: Loại hình, nghĩa vụ thuế và ngày hạn, hợp đồng, quyền sở hữu, dữ liệu, tiền dự phòng ;; Mỗi ô có trạng thái và căn cứ ;; Xem lại mỗi quý vì luật thay đổi
+loi: Làm một lần rồi cất
+lam: Lập bản đồ cho sản phẩm hoặc việc tự do của bạn, tô màu: rõ, chưa chắc, thiếu. Đặt lịch xem lại quý sau.
+dat: Mọi ô "chưa chắc" đều có người sẽ hỏi và hạn hỏi.
+hoi: Rủi ro lớn nhất nằm ở ô nào? ;; Văn bản nào bạn cần theo dõi thay đổi?
+hoc: lei:9.2 ite:9.4 vh:2.4
+truoc: Đọc lãi lỗ và dòng tiền sản phẩm;;Dự án: một buổi tư vấn chuẩn bị kỹ;;Dự án: bộ trang pháp lý của sản phẩm
+duoc: Có bản đồ một trang về tiền và pháp lý, biết việc cần làm tiếp.
+du: Bạn biết điều gì mình tự lo được, điều gì phải hỏi cơ quan thuế, kế toán hoặc luật sư.

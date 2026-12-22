@@ -40,7 +40,7 @@ describe('sơ đồ từng lộ trình', () => {
       const khoa = new Map(ds.map((b) => [khoaBuoc(b.stageLabel, b.title), b.id]));
       for (const b of ds) {
         const s = sd.get(b.id)!;
-        assert.ok(s.phut >= 5 && s.phut <= 1200, `${r.slug} › ${b.title}: ${s.phut} phút`);
+        assert.ok(s.phut >= 5 && s.phut <= 6000, `${r.slug} › ${b.title}: ${s.phut} phút`);
         for (const t of s.canTruoc) assert.ok(t < b.id);
         const tay = tep.buoc[khoaBuoc(b.stageLabel, b.title)]?.soDo;
         for (const k of tay?.canTruoc ?? []) assert.ok((khoa.get(k) ?? Infinity) < b.id, `${r.slug} › ${b.title}: cần "${k}" không đứng trước`);

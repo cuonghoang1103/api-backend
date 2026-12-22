@@ -1,0 +1,237 @@
+@slug mang-may-tinh
+@title Mạng máy tính cho lập trình viên
+@type skill
+@icon Network
+@color #0369a1
+@mota Hiểu một request đi qua những đâu, đọc được gói tin, và chẩn đoán đúng tầng khi mạng hỏng. Đủ cho backend, DevOps, an ninh và phỏng vấn; không đi vào cấu hình thiết bị của hãng.
+# 1 · Bức tranh toàn cảnh | Bức tranh chung
+## Hành trình của một địa chỉ web | What happens when you open a URL | hoc | 40
+vi: Câu hỏi phỏng vấn kinh điển, cũng là bản đồ cho cả lộ trình.
+y: DNS, TCP, TLS, HTTP theo thứ tự ;; Mỗi chặng tốn thời gian và hỏng theo kiểu riêng ;; Trình duyệt nhớ kết quả cũ
+loi: Kể tên giao thức mà không nói chúng để làm gì
+lam: Mở tab Network của trình duyệt, tải một trang, chỉ ra thời gian DNS, kết nối, TLS và chờ phản hồi của request đầu tiên.
+dat: Vẽ được sơ đồ các chặng kèm số mili giây bạn đo.
+hoi: Lần tải thứ hai nhanh hơn vì đâu? ;; Chặng nào CDN rút ngắn?
+hoc: net:0.2 net:0.1
+nguon: *MDN: How the web works => https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works
+duoc: Kể được đường đi của một request kèm số đo.
+## Mô hình tầng và đóng gói | Layers and encapsulation | hoc | 45
+vi: Chia tầng giúp khoanh vùng lỗi: hỏng ở đường dây hay ở ứng dụng.
+y: Frame, packet, segment bọc nhau ;; Mỗi tầng chỉ nhìn phần đầu của mình ;; Mô hình TCP/IP là thứ dùng hằng ngày
+loi: Học thuộc bảy tầng OSI mà không gắn với công cụ nào
+lam: Bắt một request HTTP bằng Wireshark hoặc đọc mẫu trong bài. Tô màu phần Ethernet, IP, TCP, HTTP.
+dat: Chỉ đúng địa chỉ MAC, IP và cổng trong gói thật.
+hoi: Router nhìn địa chỉ nào? ;; Vì sao MAC đổi qua từng chặng còn IP thì không?
+hoc: net:1.2 net:1.3 net:1.4
+nguon: *Wireshark User’s Guide => https://www.wireshark.org/docs/wsug_html_chunked/
+duoc: Đọc được một gói tin theo từng tầng.
+## Cổng và socket | Ports and sockets | thuc-hanh | 30
+vi: "Port already in use" và "Connection refused" đều nằm ở đây.
+y: Một kết nối là bộ bốn địa chỉ và cổng ;; Nghe ở `127.0.0.1` khác `0.0.0.0` ;; `ss -ltnp` cho biết ai đang nghe
+loi: Nghe ở localhost trong container rồi hỏi sao bên ngoài không vào được
+lam: Mở máy chủ nhỏ ở hai địa chỉ nghe khác nhau, gọi từ máy khác, giải thích kết quả. Tìm và dừng tiến trình chiếm cổng.
+dat: Phân biệt được "refused" với "timed out" bằng thí nghiệm của bạn.
+hoi: Vì sao refused trả lời ngay còn timed out phải chờ? ;; Hai tiến trình nghe cùng cổng được không?
+hoc: net:1.5 lnx:9.1
+nguon: *ss(8) => https://man7.org/linux/man-pages/man8/ss.8.html
+duoc: Giải quyết được lỗi cổng và địa chỉ nghe.
+## Dự án: giải phẫu một request | Project: dissect one request | du-an | 60
+vi: Tự tay thấy từng tầng một lần thì nhớ lâu hơn đọc mười lần.
+y: Chọn một request ;; Ghi bằng chứng ở mỗi tầng ;; Trình bày cho người chưa học mạng
+loi: Chép sơ đồ trên mạng
+lam: Làm Lab 1 của khoá Mạng, rồi viết một trang "chuyện của một request" có ảnh chụp công cụ.
+dat: Người đọc chưa học mạng kể lại được.
+hoi: Chặng nào bạn chưa có bằng chứng? ;; Công cụ nào cho bằng chứng đó?
+hoc: net:netdev-1-6-lab-giai-phau-request
+nguon: *Chrome DevTools: Network => https://developer.chrome.com/docs/devtools/network
+duoc: Chứng minh được đường đi của một request bằng dữ liệu thật.
+du: Ai nói "mạng lỗi", bạn hỏi lại "lỗi ở tầng nào".
+# 2 · Địa chỉ, định tuyến, DNS | Địa chỉ & DNS
+## IPv4, CIDR và chia mạng con | IPv4, CIDR and subnetting | thuc-hanh | 60
+vi: Cần khi tạo VPC, đặt mạng Docker, viết luật tường lửa.
+y: `/24` có 256 địa chỉ ;; Dải riêng 10, 172.16, 192.168 ;; Chồng dải thì không nối được
+loi: Quên AWS giữ 5 địa chỉ mỗi subnet ;; Chọn dải trùng mạng công ty
+lam: Chia 10.20.0.0/16 thành 6 subnet cho 3 vùng, mỗi vùng một công khai và một riêng. Tính tay rồi kiểm bằng công cụ.
+dat: Không dải nào chồng nhau, còn chỗ mở rộng.
+hoi: /26 có bao nhiêu máy? ;; Máy 10.20.1.5/24 gửi thẳng cho ai?
+hoc: net:2.1 net:2.2
+nguon: *RFC 1918 => https://www.rfc-editor.org/rfc/rfc1918 ;; *RFC 4632: CIDR => https://www.rfc-editor.org/rfc/rfc4632
+duoc: Chia được dải địa chỉ cho một hệ thống.
+## NAT và mạng Docker | NAT and Docker networks | hoc | 40
+vi: Hiểu NAT thì hiểu vì sao máy ở nhà ra Internet được mà ngoài không vào được.
+y: NAT đổi địa chỉ và cổng nguồn ;; Container có mạng riêng và DNS riêng ;; Công bố cổng là một luật NAT
+loi: Gọi `localhost` từ container này sang container kia
+lam: Chạy hai container cùng mạng tự tạo, gọi nhau bằng tên. Sau đó thử trên bridge mặc định và so.
+dat: Giải thích được vì sao một cách gọi được bằng tên còn cách kia thì không.
+hoi: Máy ngoài gọi vào container qua đường nào? ;; Hai nhà cùng 192.168.1.5 có xung đột không?
+hoc: net:2.3 doc:8.1 doc:8.4
+nguon: *Docker: Networking => https://docs.docker.com/engine/network/
+duoc: Giải thích và sửa được lỗi kết nối giữa container.
+## DNS từ gốc tới bản ghi | DNS from root to record | hoc | 50
+vi: Rất nhiều sự cố lớn bắt đầu ở DNS, và DNS chậm đổi là chuyện bình thường cần tính trước.
+y: Resolver hỏi gốc, TLD, máy chủ có thẩm quyền ;; A, AAAA, CNAME, MX, TXT ;; TTL quyết định bao lâu người khác còn thấy bản cũ
+loi: Hạ TTL cùng lúc đổi địa chỉ ;; Kết luận "DNS sai" khi chỉ là cache trên máy
+lam: Dùng `dig +trace` với một tên miền, ghi từng chặng. Lập kế hoạch chuyển máy chủ không gián đoạn có mốc hạ TTL.
+dat: Kế hoạch nói rõ hạ TTL trước bao lâu và cách quay lui.
+hoi: CNAME ở gốc tên miền vướng gì? ;; Hai người thấy hai địa chỉ khác nhau, có thể vì đâu?
+hoc: net:3.1 net:3.2 net:3.3
+nguon: *RFC 1034 => https://www.rfc-editor.org/rfc/rfc1034 ;; Cloudflare: What is DNS? => https://www.cloudflare.com/learning/dns/what-is-dns/
+duoc: Đọc và lên kế hoạch đổi DNS không làm gián đoạn.
+## Dự án: chuyển máy chủ không gián đoạn | Project: move a server | du-an | 75
+vi: Ghép địa chỉ, định tuyến và DNS vào một việc có thật.
+y: Chạy song song hai nơi ;; Theo dõi lượng gọi vào nơi cũ ;; Có mốc quay lui
+loi: Tắt máy cũ ngay khi đổi bản ghi
+lam: Làm Lab 3 của khoá Mạng: kiểm tra và chuyển máy cho LabFlow. Viết runbook có giờ.
+dat: Bộ kiểm xanh, runbook người khác làm theo được.
+hoi: Khi nào tắt máy cũ là an toàn? ;; Email có bị ảnh hưởng không?
+hoc: net:netdev-3-6-lab-dns-labflow net:netdev-2-6-lab-duong-vao-labflow
+nguon: *dig => https://bind9.readthedocs.io/en/latest/manpages.html
+duoc: Chuyển được một dịch vụ sang máy khác có kế hoạch quay lui.
+du: Bạn đọc một dải CIDR ra số máy trong đầu và không ngạc nhiên khi DNS đổi chậm.
+# 3 · TCP, UDP và TLS | Vận chuyển & TLS
+## TCP: bắt tay, tin cậy, đóng | TCP end to end | hoc | 50
+vi: Timeout, reset, cạn cổng: hiểu TCP thì đọc được chúng.
+y: Bắt tay ba bước ;; ACK và truyền lại ;; TIME_WAIT là bình thường, cạn cổng thì không
+loi: Mở kết nối mới cho mỗi request ;; Không đặt timeout
+lam: Bắt gói một kết nối, đánh dấu SYN, SYN-ACK, ACK, dữ liệu, FIN. Rồi gọi 200 request có và không có keep-alive, so thời gian.
+dat: Có số đo hai cách và giải thích chênh lệch.
+hoi: RST khác FIN thế nào? ;; Vì sao cần giới hạn số kết nối trong pool?
+hoc: net:4.1 net:4.2 net:4.4 net:4.5
+nguon: *RFC 9293: TCP => https://www.rfc-editor.org/rfc/rfc9293
+duoc: Đọc được vòng đời một kết nối TCP.
+## UDP và QUIC | UDP and QUIC | hoc | 30
+vi: DNS, gọi video và HTTP/3 chạy trên UDP. Biết khi nào chấp nhận mất gói.
+y: UDP không hứa gì ;; QUIC dựng lại tin cậy phía trên và gộp luôn TLS ;; Một số mạng chặn UDP
+loi: Nói "UDP nhanh hơn TCP" mà không nói đổi lấy gì
+lam: Kiểm một trang có HTTP/3 bằng tab Network, rồi chặn UDP cổng 443 và xem trình duyệt lùi về đâu.
+dat: Có ảnh trước và sau khi chặn.
+hoi: Vì sao gọi video chịu mất gói tốt hơn chờ? ;; Mất một gói ảnh hưởng HTTP/2 và HTTP/3 khác nhau ra sao?
+hoc: net:5.1 net:5.2 net:5.3
+nguon: *RFC 9000: QUIC => https://www.rfc-editor.org/rfc/rfc9000
+duoc: Chọn được giữa TCP và UDP có lý do.
+## TLS và chứng chỉ | TLS and certificates | thuc-hanh | 60
+vi: Chứng chỉ hết hạn là sự cố ngớ ngẩn nhất và vẫn xảy ra ở công ty lớn.
+y: TLS cho bí mật, toàn vẹn, đúng máy chủ ;; Chuỗi tin cậy tới CA gốc ;; Tự gia hạn và cảnh báo trước hạn
+loi: Tắt kiểm chứng chỉ cho chạy được ;; Thiếu chứng chỉ trung gian
+lam: Dùng `openssl s_client` đọc chuỗi của ba trang, ghi hạn. Viết script báo khi còn dưới 14 ngày.
+dat: Script báo đúng với một chứng chỉ hết hạn thử nghiệm.
+hoi: Ổ khoá xanh có nghĩa trang đáng tin không? ;; SNI để làm gì?
+hoc: net:6.1 net:6.2 net:6.3 net:6.4
+nguon: *RFC 8446: TLS 1.3 => https://www.rfc-editor.org/rfc/rfc8446 ;; *Let’s Encrypt: How it works => https://letsencrypt.org/how-it-works/
+duoc: Kiểm và theo dõi được chứng chỉ của một trang.
+## Dự án: siết HTTPS cho một trang | Project: harden HTTPS | du-an | 60
+vi: Bằng chứng tốt hơn cấu hình chép trên mạng.
+y: Đo trước ;; Sửa từng thứ ;; Đo lại
+loi: Bật HSTS dài ngày trước khi chắc mọi tên miền con có HTTPS
+lam: Làm Lab 6 của khoá Mạng. Viết bảng trước và sau: phiên bản TLS, chuỗi, chuyển hướng, HSTS.
+dat: Bộ kiểm xanh, mỗi dòng trong bảng có lệnh chứng minh.
+hoi: Thiết lập nào khó quay lại nhất? ;; Ai bị ảnh hưởng nếu bỏ TLS cũ?
+hoc: net:netdev-6-5-lab-tls-labflow net:netdev-4-6-lab-tcp-labflow
+nguon: *Mozilla: Server Side TLS => https://wiki.mozilla.org/Security/Server_Side_TLS
+duoc: Siết được HTTPS và chứng minh kết quả.
+du: Nhìn một lỗi kết nối, bạn nói được nó hỏng ở bắt tay TCP hay TLS.
+# 4 · HTTP, cache, cân bằng tải | HTTP & cân bằng tải
+## HTTP từ 1.1 tới 3 | HTTP 1.1 to 3 | hoc | 45
+vi: Bạn dùng HTTP mỗi ngày. Header và mã trạng thái là nơi phần lớn lỗi tích hợp nằm.
+y: Phương thức, mã trạng thái, header ;; HTTP/2 ghép nhiều request trên một kết nối ;; HTTP/3 bỏ nghẽn đầu hàng của TCP
+loi: Trả 200 kèm lỗi trong thân ;; Dùng GET để đổi dữ liệu
+lam: Gọi một API bằng `curl -v`, chú thích từng dòng gửi và nhận. Lặp lại với `--http1.1` và `--http2`.
+dat: Giải thích được mọi header trong request của bạn.
+hoi: 401 khác 403 thế nào? ;; Idempotent là gì, phương thức nào có?
+hoc: net:7.1 net:7.2 net:7.3 lnx:9.2
+nguon: *RFC 9110: HTTP Semantics => https://www.rfc-editor.org/rfc/rfc9110 ;; *MDN: HTTP => https://developer.mozilla.org/en-US/docs/Web/HTTP
+duoc: Đọc và viết được request HTTP đúng ngữ nghĩa.
+## Cache và CDN | Caching and CDNs | thuc-hanh | 45
+vi: Cache đúng làm web nhanh gấp nhiều lần. Cache sai cho người này thấy dữ liệu người khác.
+y: `Cache-Control`, `ETag` ;; Khoá cache gồm những gì ;; Proxy ở giữa có thể ghi đè header
+loi: Cache trang có thông tin đăng nhập ;; Đặt header trong ứng dụng mà không kiểm ở ngoài
+lam: Dùng `curl -I` đọc header cache của 5 loại tài nguyên trên một trang. Viết chính sách cache cho từng loại.
+dat: Chính sách nói rõ loại nào không bao giờ cache và vì sao.
+hoi: `no-cache` khác `no-store` thế nào? ;; Vì sao tên tệp có mã băm?
+hoc: net:7.4 net:8.1 net:8.2 net:8.3
+nguon: *RFC 9111: HTTP Caching => https://www.rfc-editor.org/rfc/rfc9111 ;; *MDN: HTTP caching => https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching
+duoc: Viết được chính sách cache an toàn.
+## Proxy và cân bằng tải | Proxies and load balancing | hoc | 45
+vi: 502, 503, 504 nói ba chuyện khác nhau. Đọc đúng tiết kiệm nửa buổi.
+y: L4 chuyển kết nối, L7 hiểu HTTP ;; Kiểm sức khoẻ bỏ máy hỏng ;; `X-Forwarded-For` chỉ tin khi do proxy của mình đặt
+loi: Kiểm sức khoẻ chỉ kiểm cổng mở ;; Lưu phiên trong bộ nhớ một máy
+lam: Dựng nginx trước hai bản API. Tắt một bản, làm một bản chậm, ghi mã trạng thái nhận được.
+dat: Tự tạo được 502 và 504, nói rõ cách tạo.
+hoi: 504 lỗi của ai? ;; Rút một máy ra mà không rớt request thế nào?
+hoc: net:10.1 net:10.2 net:10.4 net:7.5
+nguon: *nginx: HTTP Load Balancing => https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/
+duoc: Đọc đúng lỗi cổng và cấu hình được cân bằng tải.
+## Kết nối thời gian thực | Real-time connections | hoc | 40
+vi: Chat, thông báo, bảng điểm trực tiếp cần máy chủ chủ động gửi.
+y: Polling, SSE, WebSocket ;; Nhịp tim để biết đã chết ;; Nhiều máy chủ thì cần kênh chung
+loi: Chọn WebSocket cho thứ chỉ cần SSE ;; Không xử lý kết nối lại
+lam: Làm thông báo một chiều bằng SSE. Ngắt mạng 10 giây rồi nối lại, xem có mất tin không.
+dat: Nối lại không mất và không lặp tin.
+hoi: Proxy hay làm hỏng kết nối dài ở đâu? ;; 10.000 kết nối nhàn rỗi tốn gì?
+hoc: net:9.1 net:9.2 net:9.3
+nguon: *MDN: Server-sent events => https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events ;; *RFC 6455: WebSocket => https://www.rfc-editor.org/rfc/rfc6455
+duoc: Chọn đúng kiểu kết nối thời gian thực.
+## Dự án: tầng vào của một hệ thống | Project: build the edge | du-an | 120
+vi: Một chỗ gom HTTP, cache, TLS và cân bằng tải.
+y: Hai bản ứng dụng, một proxy ;; Log có thời gian từng chặng ;; Thử hỏng có chủ ý
+loi: Chỉ thử khi mọi thứ khoẻ
+lam: Làm Lab 10 của khoá Mạng. Thêm cache cho tài nguyên tĩnh và ghi thời gian upstream vào log.
+dat: Tắt một bản không làm rớt request mới, log chỉ ra được chặng chậm.
+hoi: Điểm hỏng duy nhất còn lại là gì? ;; Bạn cập nhật proxy thế nào?
+hoc: net:netdev-10-5-lab-lb-labflow net:netdev-8-5-lab-cdn-labflow
+nguon: *nginx documentation => https://nginx.org/en/docs/
+duoc: Dựng được tầng vào chịu được một máy hỏng.
+du: Bạn giải thích được mọi header và mọi mã 5xx trên hệ thống của mình.
+# 5 · Chẩn đoán và phỏng vấn | Chẩn đoán mạng
+## Công cụ đo đường đi | Path measurement tools | thuc-hanh | 45
+vi: "Mạng chậm" phải thành con số trước khi sửa.
+y: `ping`, `mtr`, `iperf3`, `curl -w` ;; Độ trễ khác băng thông ;; Mb khác MB
+loi: Kết luận mất gói từ một router không trả lời ICMP
+lam: Đo tới ba đích: máy cùng mạng, trong nước, nước ngoài. Lập bảng trễ, băng thông, thời gian byte đầu.
+dat: Bảng có ít nhất 3 lần đo mỗi đích và nhận xét.
+hoi: Tải tệp lớn chậm vì trễ hay băng thông? ;; Vì sao đo một lần không đủ?
+hoc: net:11.3 net:netdev-14-6b-toc-do-mang-nha
+nguon: *curl: everything => https://everything.curl.dev/
+duoc: Đo và nói được mạng chậm ở đâu.
+## Bắt và đọc gói tin | Capture and read packets | thuc-hanh | 50
+vi: Khi hai bên cãi nhau "tôi đã gửi", gói tin là trọng tài.
+y: Lọc theo máy và cổng ;; Theo một luồng TCP ;; Chỉ bắt trên mạng bạn được phép
+loi: Bắt mọi thứ rồi không tìm ra gì ;; Lưu tệp bắt gói có mật khẩu
+lam: Bắt gói một lần gọi API lỗi bằng `tcpdump`, mở bằng Wireshark, chỉ ra bên nào đóng kết nối.
+dat: Chỉ đúng số thứ tự gói làm bằng chứng.
+hoi: Vì sao không đọc được nội dung HTTPS? ;; Vẫn thấy được gì?
+hoc: net:11.1 net:11.2
+nguon: *tcpdump => https://www.tcpdump.org/manpages/tcpdump.1.html
+duoc: Dùng gói tin làm bằng chứng khi gỡ lỗi.
+luuy: Chỉ bắt gói trên máy và mạng của bạn hoặc nơi bạn được cho phép.
+## Bảng kiểm theo tầng | Layer-by-layer checklist | hoc | 35
+vi: Có thứ tự cố định thì lúc gấp không bỏ sót.
+y: Từ dưới lên hoặc từ trên xuống, chọn một ;; Mỗi tầng một lệnh kiểm ;; Đọc mã lỗi trong log ứng dụng
+loi: Nhảy ngay vào sửa cấu hình tường lửa
+lam: Viết bảng kiểm một trang của riêng bạn: tầng, lệnh, kết quả đúng, kết quả sai nghĩa là gì.
+dat: Dùng bảng tìm ra lỗi do người khác cài trong 10 phút.
+hoi: ENOTFOUND ở tầng nào? ;; ECONNRESET thường do đâu?
+hoc: net:11.4 net:netdev-11-4b-loi-mang-trong-log dbg:6.1
+nguon: *Node.js: Common system errors => https://nodejs.org/api/errors.html#common-system-errors
+duoc: Có bảng kiểm riêng để khoanh lỗi mạng.
+## Trả lời câu hỏi mạng khi phỏng vấn | Networking interview answers | hoc | 40
+vi: Người hỏi muốn thấy bạn suy luận, không phải đọc thuộc.
+y: Trả lời theo chặng, dừng hỏi muốn đi sâu chỗ nào ;; Kèm một lần bạn gặp thật ;; Nói rõ chỗ chưa biết
+loi: Nói liền 10 phút không dừng
+lam: Ghi âm câu trả lời 3 phút cho "chuyện gì xảy ra khi gõ một địa chỉ", nghe lại, sửa, ghi lần hai.
+dat: Lần hai dưới 3 phút, có một ví dụ thật của bạn.
+hoi: Bạn sẽ đi sâu ở chặng nào? ;; Câu nào bạn hay lạc?
+hoc: net:12.1 net:12.2 trang:/interview=Luyện_phỏng_vấn_với_AI
+nguon: What happens when… => https://github.com/alex/what-happens-when
+duoc: Trả lời trôi chảy câu hỏi mạng kinh điển.
+## Dự án: chẩn đoán một sự cố | Project: diagnose an outage | du-an | 90
+vi: Bài tổng hợp gần nhất với một ca trực thật.
+y: Triệu chứng, giả thuyết, bằng chứng ;; Ghi giờ từng bước ;; Kết bằng cách ngăn lặp lại
+loi: Sửa hai thứ cùng lúc
+lam: Làm Lab 11 của khoá Mạng, rồi viết postmortem một trang.
+dat: Bộ kiểm xanh, postmortem có dòng thời gian và một việc phòng ngừa.
+hoi: Dấu hiệu nào nếu có cảnh báo thì biết sớm hơn? ;; Giả thuyết nào sai, tốn bao lâu?
+hoc: net:netdev-11-5-lab-chan-doan net:13.4 dbg:11.3
+nguon: *Google SRE Book: Postmortem Culture => https://sre.google/sre-book/postmortem-culture/
+duoc: Chẩn đoán trọn một sự cố mạng và viết lại.
+du: Người khác gọi bạn khi "mạng lỗi", và bạn bắt đầu bằng câu hỏi chứ không bằng sửa thử. Học tiếp Docker hoặc DevOps.

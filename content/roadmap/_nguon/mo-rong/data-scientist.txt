@@ -1,0 +1,185 @@
+@slug data-scientist
+# Statistics | Thống kê
+## Xác suất có điều kiện và Bayes | Conditional probability | hoc | 60
+vi: Xét nghiệm dương tính chưa chắc bệnh. Nhầm chỗ này thì đọc sai mọi mô hình phân loại.
+y: Tỉ lệ nền quyết định nhiều hơn bạn nghĩ ;; P(A|B) khác P(B|A) ;; Dùng bảng 1.000 người cho dễ thấy
+loi: Bỏ qua tỉ lệ nền
+lam: Bệnh có tỉ lệ 1%, xét nghiệm đúng 95% cả hai chiều. Lập bảng 10.000 người rồi mô phỏng bằng Python.
+dat: Mô phỏng khớp tính tay, sai số dưới 1 điểm phần trăm.
+hoi: Làm xét nghiệm hai lần thì sao? ;; Mô hình phát hiện gian lận giống chỗ nào?
+hoc: statistics-and-probability:2.5 statistics-and-probability:2.7 cl:python
+nguon: *Seeing Theory => https://seeing-theory.brown.edu/
+duoc: Tính và giải thích được xác suất có điều kiện.
+## Phân phối hay gặp | Common distributions | hoc | 60
+vi: Chọn đúng phân phối giúp bạn biết con số nào là bình thường, con số nào đáng ngờ.
+y: Nhị thức, Poisson, chuẩn, mũ ;; Trung bình và độ lệch ;; Nhìn biểu đồ trước
+loi: Coi mọi thứ là phân phối chuẩn
+lam: Sinh mẫu cho bốn phân phối, vẽ, rồi ghép mỗi cái với một tình huống: lượt truy cập, chiều cao, thời gian chờ, số lỗi.
+dat: Giải thích được từng cặp ghép.
+hoi: Thu nhập có chuẩn không? ;; Trung vị hơn trung bình khi nào?
+hoc: statistics-and-probability:3.5 statistics-and-probability:3.8 statistics-and-probability:4.7 statistics-and-probability:4.9
+nguon: *SciPy: Statistics => https://docs.scipy.org/doc/scipy/tutorial/stats.html
+duoc: Nhận ra phân phối phù hợp với dữ liệu.
+## Khoảng tin cậy và kiểm định | Intervals and tests | hoc | 75
+vi: "Có khác biệt không, và khác bao nhiêu" là câu hỏi bạn sẽ trả lời mỗi tuần.
+y: Khoảng tin cậy nói nhiều hơn p ;; p không phải xác suất giả thuyết đúng ;; Ý nghĩa thống kê khác ý nghĩa thực tế
+loi: Thử 20 lần rồi báo lần có p nhỏ
+lam: So điểm hai lớp: vẽ, tính khoảng tin cậy cho hiệu, viết kết luận cho người không học thống kê.
+dat: Kết luận không dùng chữ "chứng minh" và nêu được độ lớn.
+hoi: Mẫu nhỏ ảnh hưởng gì? ;; Sai lầm loại nào đắt hơn ở bài này?
+hoc: statistics-and-probability:7.4 statistics-and-probability:8.2 statistics-and-probability:8.4 statistics-and-probability:9.1
+nguon: *ASA: Statement on p-values => https://www.tandfonline.com/doi/full/10.1080/00031305.2016.1154108
+duoc: Kiểm định và viết kết luận trung thực.
+## Thiết kế thử nghiệm A/B | A/B testing | thuc-hanh | 60
+vi: Đây là việc hay được hỏi nhất ở các công ty sản phẩm.
+y: Một thước đo chính, chốt trước ;; Tính cỡ mẫu trước khi chạy ;; Không dừng khi thấy đẹp
+loi: Nhìn kết quả mỗi ngày rồi dừng lúc có lợi
+lam: Tính cỡ mẫu để thấy mức tăng từ 5% lên 6%. Mô phỏng việc nhìn mỗi ngày và đếm báo động giả.
+dat: Có hai con số báo động giả: nhìn một lần và nhìn mỗi ngày.
+hoi: Thước đo phụ nào canh tác dụng xấu? ;; Người dùng quay lại nhiều lần tính sao?
+hoc: statistics-and-probability:9.6 statistics-and-probability:7.5 cl:python
+nguon: How Not To Run an A/B Test => https://www.evanmiller.org/how-not-to-run-an-ab-test.html
+duoc: Thiết kế được một thử nghiệm A/B có cỡ mẫu.
+## Dự án: báo cáo thống kê trọn vẹn | Project: a full statistical report | du-an | 180
+vi: Trọn một vòng từ câu hỏi tới kết luận, không dùng học máy.
+y: Câu hỏi trước dữ liệu ;; Nêu giả định ;; Giới hạn viết rõ
+loi: Đi tìm câu hỏi sau khi thấy kết quả
+lam: Làm Computer project của khoá Xác suất thống kê bằng Python với dữ liệu bạn chọn.
+dat: Người khác chạy lại ra cùng số, báo cáo dưới 4 trang.
+hoi: Giả định nào yếu nhất? ;; Dữ liệu nào sẽ làm bạn đổi kết luận?
+hoc: statistics-and-probability:mas291-d11-2-computer-project-a-z statistics-and-probability:mas291-phan-mem-thong-ke
+nguon: *Our World in Data => https://ourworldindata.org/
+duoc: Có một báo cáo thống kê tái lập được.
+# Exploratory Data Analysis | Khám phá dữ liệu
+## Đặt câu hỏi trước khi mở dữ liệu | Frame the question | hoc | 40
+vi: Mô hình tốt cho câu hỏi sai vẫn là việc vô ích.
+y: Ai quyết định gì dựa trên kết quả ;; Đơn vị phân tích là gì ;; Sai theo hướng nào đắt hơn
+loi: Bắt đầu bằng "em có bộ dữ liệu này"
+lam: Viết đề bài một trang cho: dự đoán sinh viên bỏ học. Nêu biến mục tiêu, thời điểm dự đoán, việc làm sau đó.
+dat: Người khác đọc và nói đúng mô hình dùng để làm gì.
+hoi: Lúc dự đoán bạn biết những cột nào? ;; Không dùng mô hình thì làm sao?
+hoc: dsi201-data-science:1.2 dsi201-data-science:1.3
+nguon: *Google: Problem framing => https://developers.google.com/machine-learning/problem-framing
+duoc: Viết được đề bài dữ liệu rõ quyết định.
+## Dữ liệu gọn gàng | Tidy data | thuc-hanh | 50
+vi: Đưa dữ liệu về dạng chuẩn thì mọi công cụ đều dùng được.
+y: Mỗi biến một cột, mỗi quan sát một dòng ;; Kiểu đúng: ngày, số, nhóm ;; Giá trị thiếu có lý do
+loi: Điền trung bình cho mọi chỗ thiếu
+lam: Lấy một bảng tính lộn xộn, đưa về dạng gọn, ghi quyết định cho từng loại thiếu và trùng.
+dat: Chạy lại từ tệp gốc ra đúng tệp sạch, không sửa tay.
+hoi: Thiếu ngẫu nhiên hay có quy luật? ;; Xoá dòng làm lệch nhóm nào?
+hoc: dsi201-data-science:3.1 dsi201-data-science:3.2 dsi201-data-science:3.3
+nguon: *Tidy Data (Hadley Wickham) => https://vita.had.co.nz/papers/tidy-data.html
+duoc: Làm sạch dữ liệu bằng code chạy lại được.
+## Đọc quan hệ mà không vội kết luận | Relationships without overclaiming | hoc | 45
+vi: Tương quan đẹp là cách nhanh nhất để nói sai một cách tự tin.
+y: So nhóm, tương quan, biến gây nhiễu ;; Nghịch lý Simpson ;; Luôn vẽ
+loi: Báo hệ số tương quan mà không vẽ
+lam: Vẽ bốn bộ Anscombe và một ví dụ Simpson, viết điều mỗi biểu đồ cho thấy mà con số giấu.
+dat: Nêu được một biến gây nhiễu hợp lý cho dữ liệu của bạn.
+hoi: Nhóm nào đang bị trộn? ;; Thí nghiệm nào trả lời được nhân quả?
+hoc: dsi201-data-science:4.1 dsi201-data-science:4.2 statistics-and-probability:10.6
+nguon: *Matplotlib: Anscombe’s quartet => https://matplotlib.org/stable/gallery/specialty_plots/anscombe.html
+duoc: Mô tả quan hệ trong dữ liệu đúng mức.
+# Machine Learning | Học máy
+## Mốc so sánh và chia dữ liệu | Baselines and splits | thuc-hanh | 50
+vi: Không có mốc thì 90% chính xác không nói lên điều gì.
+y: Mốc: luôn đoán nhóm đông nhất ;; Tập kiểm tra dùng một lần ;; Dữ liệu theo thời gian chia theo thời gian
+loi: Chỉnh mô hình bằng tập kiểm tra
+lam: Dựng mốc ngu ngốc và một mô hình đơn giản cho bài bỏ học, chia ba phần đúng cách.
+dat: Bảng so mốc và mô hình trên tập kiểm định.
+hoi: Lớp 5% thì 95% chính xác có tốt không? ;; Một sinh viên nằm hai tập có sao không?
+hoc: dsi201-data-science:6.1 dsi201-data-science:6.2 mcl201-machine-learning:2.1
+nguon: *scikit-learn: Dummy estimators => https://scikit-learn.org/stable/modules/model_evaluation.html#dummy-estimators
+duoc: Đánh giá mô hình so với một mốc hợp lý.
+## Rò rỉ dữ liệu | Data leakage | thuc-hanh | 45
+vi: Kết quả quá đẹp thường là lỗi, và chỉ lộ khi đã đưa vào dùng.
+y: Cột biết trước tương lai ;; Chuẩn hoá trước khi chia ;; Bản ghi trùng giữa hai tập
+loi: Ăn mừng khi đạt 99%
+lam: Cố ý tạo ba kiểu rò rỉ trong bài bỏ học, đo điểm tăng giả, rồi sửa bằng Pipeline.
+dat: Bảng điểm có rò rỉ và không rò rỉ cho cả ba kiểu.
+hoi: Cột nào trong dữ liệu của bạn đáng ngờ? ;; Pipeline chặn được kiểu nào?
+hoc: dsi201-data-science:6.3 dsi201-data-science:5.3
+nguon: *scikit-learn: Common pitfalls => https://scikit-learn.org/stable/common_pitfalls.html
+duoc: Phát hiện và chặn được rò rỉ dữ liệu.
+## Cây, rừng và boosting | Trees and boosting | hoc | 60
+vi: Với dữ liệu bảng, nhóm này vẫn là lựa chọn đầu tiên ở nhiều nơi.
+y: Cây dễ đọc, dễ học vẹt ;; Rừng giảm dao động ;; Boosting mạnh nhưng cần chỉnh
+loi: Chỉnh 12 tham số cùng lúc
+lam: So hồi quy logistic, rừng và boosting trên cùng cách chia, ghi điểm, thời gian, độ dễ giải thích.
+dat: Chọn một mô hình và viết 5 câu lý do, có cả lý do không phải điểm số.
+hoi: Chênh 0,5 điểm có đáng phức tạp hơn không? ;; Mô hình học vẹt lộ ở đâu?
+hoc: dsi201-data-science:7.2 dsi201-data-science:7.3 dsi201-data-science:7.4 mcl201-machine-learning:7.1
+nguon: *scikit-learn: Ensembles => https://scikit-learn.org/stable/modules/ensemble.html
+duoc: Chọn được mô hình cho dữ liệu bảng.
+## Chọn thước đo và ngưỡng | Metrics and thresholds | thuc-hanh | 50
+vi: Ngưỡng 0,5 là mặc định của thư viện, không phải của bài toán.
+y: Precision, recall và chi phí sai ;; Đường ROC và PR ;; Chọn ngưỡng theo tiền hoặc sức người
+loi: Báo mỗi accuracy khi lớp lệch
+lam: Mỗi cuộc gọi giúp sinh viên tốn 50.000 đồng, mỗi ca giữ được đáng 2 triệu. Tìm ngưỡng lợi nhất.
+dat: Biểu đồ lợi ích theo ngưỡng và một ngưỡng có lý do.
+hoi: Chỉ gọi được 100 người thì đổi thế nào? ;; Xác suất của mô hình có tin được không?
+hoc: dsi201-data-science:8.2 dsi201-data-science:8.3 ail303m-machine-learning:3.1
+nguon: *scikit-learn: Tuning the decision threshold => https://scikit-learn.org/stable/modules/classification_threshold.html
+duoc: Chọn ngưỡng theo hậu quả thật.
+## Giải thích mô hình và công bằng | Explain and check fairness | hoc | 50
+vi: Người bị ảnh hưởng có quyền hỏi vì sao.
+y: Tầm quan trọng của đặc trưng có nhiều cách tính ;; Lỗi theo từng nhóm ;; Giải thích không phải nhân quả
+loi: Chỉ báo điểm trung bình
+lam: Tính lỗi theo giới tính, ngành, năm học. Viết đoạn "không nên dùng mô hình này khi".
+dat: Có bảng lỗi theo nhóm và hai giới hạn cụ thể.
+hoi: Nhóm nào thiệt nhất? ;; Bỏ cột giới tính đã đủ công bằng chưa?
+hoc: dsi201-data-science:10.1 dsi201-data-science:10.2 dsi201-data-science:10.3 mcl201-machine-learning:8.1
+nguon: Interpretable Machine Learning => https://christophm.github.io/interpretable-ml-book/
+duoc: Giải thích mô hình và nêu giới hạn trung thực.
+## Dự án: dự đoán có quyết định đi kèm | Project: predict and decide | du-an | 240
+vi: Ghép mọi bước của chặng vào một báo cáo người quản lý đọc được.
+y: Đề bài, mốc, mô hình, ngưỡng, giới hạn ;; Một trang tóm tắt ;; Code chạy lại một lệnh
+loi: Báo cáo toàn tên thuật toán
+lam: Hoàn thành bài bỏ học hoặc bài bạn chọn, theo phần dự án cuối khoá của DSI201.
+dat: Người không học dữ liệu đọc một trang và nói được nên làm gì.
+hoi: Nếu không triển khai thì học được gì? ;; Dữ liệu sang năm có còn đúng?
+hoc: dsi201-data-science:12.1 dsi201-data-science:12.2 dsi201-data-science:12.3
+nguon: *Kaggle Learn => https://www.kaggle.com/learn
+duoc: Có dự án học máy gắn với quyết định thật.
+# MLOps & Thực hành | MLOps & nghề
+## Notebook tái lập được | Reproducible notebooks | thuc-hanh | 45
+vi: Notebook chỉ chạy trên máy bạn thì chưa phải kết quả.
+y: Chạy lại từ đầu ;; Khoá phiên bản và hạt ngẫu nhiên ;; Tách hàm ra tệp để test
+loi: Chạy ô không theo thứ tự
+lam: Đưa notebook của bạn cho người khác chạy trên máy sạch, sửa tới khi ra cùng số.
+dat: Hai máy ra cùng kết quả bằng một lệnh.
+hoi: Trạng thái ẩn nằm ở ô nào? ;; Dữ liệu lớn để đâu thay vì Git?
+hoc: dsi201-data-science:11.1 dsi201-data-science:11.2 dsi201-data-science:11.3
+nguon: *Jupyter: nbconvert execute => https://nbconvert.readthedocs.io/en/latest/execute_api.html
+duoc: Giao được phân tích người khác chạy lại được.
+## Đưa mô hình thành API | Serve a model as an API | thuc-hanh | 60
+vi: Mô hình nằm trong notebook chưa giúp được ai.
+y: Lưu cả pipeline, không chỉ mô hình ;; Kiểm đầu vào ;; Ghi phiên bản mô hình vào kết quả
+loi: Xử lý dữ liệu lúc phục vụ khác lúc huấn luyện
+lam: Bọc mô hình bằng FastAPI, đóng Docker, gọi thử 100 lần và ghi độ trễ.
+dat: Đầu vào sai trả lỗi rõ, kết quả khớp notebook trên 20 dòng.
+hoi: Quay về mô hình cũ thế nào? ;; Cột thiếu thì từ chối hay điền?
+hoc: doc:4.1 cl:fastapi llm:9.5
+nguon: *scikit-learn: Model persistence => https://scikit-learn.org/stable/model_persistence.html ;; *FastAPI => https://fastapi.tiangolo.com/
+duoc: Phục vụ mô hình qua API có kiểm đầu vào.
+## Theo dõi mô hình sau khi chạy | Monitor a model in use | hoc | 45
+vi: Mô hình không hỏng kêu to, nó sai dần.
+y: Phân phối đầu vào đổi ;; Nhãn đến muộn ;; Ngưỡng để huấn luyện lại hoặc tắt
+loi: Huấn luyện lại tự động mà không kiểm
+lam: Mô phỏng dữ liệu đổi theo tháng, vẽ điểm và một chỉ số lệch, đặt ngưỡng báo.
+dat: Cảnh báo đến trước khi điểm tụt quá mức bạn đặt.
+hoi: Chưa có nhãn thì theo dõi gì? ;; Ai được quyền tắt mô hình?
+hoc: ail303m-machine-learning:5.1 obs:9.1
+nguon: *Google: Rules of ML => https://developers.google.com/machine-learning/guides/rules-of-ml
+duoc: Có kế hoạch theo dõi mô hình đang dùng.
+## Phỏng vấn Data Scientist | Data science interviews | hoc | 45
+vi: Vòng hỏi thường gồm SQL, xác suất, một ca sản phẩm và dự án.
+y: Nói giả định trước ;; Ca sản phẩm bắt đầu bằng thước đo ;; Kể dự án: quyết định nào đã đổi
+loi: Nhảy vào thuật toán
+lam: Trả lời trong 15 phút: "Số đơn tuần này giảm 10%, bạn làm gì?". Ghi âm và tự chấm.
+dat: Có ít nhất ba giả thuyết, dữ liệu để kiểm và thứ tự kiểm.
+hoi: Bạn kiểm lỗi đo trước chưa? ;; Khi nào thì nói "chưa đủ dữ liệu"?
+hoc: pv:4.6 cl:sql trang:/interview=Luyện_phỏng_vấn_với_AI
+nguon: *Google: Data analysis guide => https://developers.google.com/machine-learning/guides/good-data-analysis
+duoc: Trả lời được ca sản phẩm bằng suy luận có thứ tự.

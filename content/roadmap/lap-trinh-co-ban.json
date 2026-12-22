@@ -1,0 +1,1018 @@
+{
+ "_chang": {
+  "1 · Chương trình đầu tiên": {
+   "tenNgan": "Chương trình đầu tiên"
+  },
+  "2 · Điều khiển luồng": {
+   "tenNgan": "Điều khiển luồng"
+  },
+  "3 · Hàm và cách tổ chức": {
+   "tenNgan": "Hàm & tổ chức"
+  },
+  "4 · Dữ liệu và bộ nhớ": {
+   "tenNgan": "Dữ liệu & bộ nhớ"
+  },
+  "5 · Tệp, thư viện, dự án thật": {
+   "tenNgan": "Tệp & dự án đầu tay"
+  }
+ },
+ "1 · Chương trình đầu tiên › Lập trình là gì, máy chạy code ra sao": {
+  "body": "**Vì sao cần:** Biết code đi đâu sau khi nhấn chạy thì thông báo lỗi thôi đáng sợ.\n\n### Ý chính\n\n- Mã nguồn được dịch rồi máy mới chạy\n- Lỗi lúc dịch khác lỗi lúc chạy\n- Máy làm đúng thứ bạn viết, không phải thứ bạn nghĩ\n\n### Lỗi hay gặp\n\n- Chép code mà không chạy từng phần\n\n### Làm ngay (30 phút)\n\nViết chương trình in tên bạn. Cố ý bỏ dấu chấm phẩy, sai tên hàm, thiếu ngoặc. Ghi thông báo của từng lỗi.\n\n**Đạt khi:** Bạn chỉ đúng dòng sai từ thông báo trong cả ba ca.\n\n### Tự kiểm tra\n\n1. Trình biên dịch làm gì?\n2. Vì sao lỗi báo ở dòng 7 mà sai ở dòng 6?",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-1-1-lap-trinh-la-gi",
+    "ten": "1.1 — Lập trình là gì? Máy tính chạy chương trình ra sao",
+    "nguon": "Programming Fundamentals · Chương 1",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-1-2-phat-trien-phan-mem",
+    "ten": "1.2 — Các bước phát triển phần mềm · biên dịch vs thông dịch",
+    "nguon": "Programming Fundamentals · Chương 1",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-1-3-cau-truc-chuong-trinh-c",
+    "ten": "1.3 — Cấu trúc một chương trình C",
+    "nguon": "Programming Fundamentals · Chương 1",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "c",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Viết, chạy và đọc được lỗi của chương trình đầu tiên."
+  }
+ },
+ "1 · Chương trình đầu tiên › Dựng môi trường viết code": {
+  "body": "**Vì sao cần:** Trình soạn thảo có gợi ý và trình gỡ lỗi tiết kiệm cho bạn hàng trăm giờ về sau.\n\n### Ý chính\n\n- Một trình soạn thảo, một trình biên dịch\n- Chạy được bằng một phím\n- Biết thư mục dự án nằm ở đâu\n\n### Lỗi hay gặp\n\n- Cài năm công cụ một lúc\n- Lưu code trên Desktop không có thư mục\n\n### Làm ngay (40 phút)\n\nCài VS Code và trình biên dịch C (hoặc dùng Code Lab trên web), chạy chương trình bằng nút và bằng terminal.\n\n**Đạt khi:** Cả hai cách ra cùng kết quả, bạn dừng được chương trình ở một breakpoint.\n\n### Tự kiểm tra\n\n1. Terminal và nút Run khác gì?\n2. Tệp chạy được nằm ở đâu?",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-0-5-cai-dat-moi-truong",
+    "ten": "0.5 — Cài đặt & sử dụng DevC++ / VS Code",
+    "nguon": "Programming Fundamentals · Mục 0",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/ide-va-do-nghe-dev/learn?lessonSlug=ide-1-1-dieu-huong",
+    "ten": "1.1 — Điều hướng: Quick Open, Command Palette, Go to Symbol/Definition/References",
+    "nguon": "IDE & Developer Toolbox · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "c",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Có chỗ viết, chạy và gỡ lỗi code."
+  }
+ },
+ "1 · Chương trình đầu tiên › Biến, kiểu và nhập xuất": {
+  "body": "**Vì sao cần:** Chương trình có ích phải nhớ được dữ liệu và nói chuyện với người dùng.\n\n### Ý chính\n\n- Kiểu quyết định giá trị chứa được và phép tính\n- Số thực có sai số\n- Luôn khởi tạo biến\n\n### Lỗi hay gặp\n\n- Chia hai số nguyên rồi ngạc nhiên mất phần thập phân\n- Quên `&` trong `scanf`\n\n### Làm ngay (45 phút)\n\nViết chương trình nhập điểm ba bài và trọng số, in điểm trung bình hai chữ số.\n\n**Đạt khi:** Đúng với ba bộ số bạn tính tay, kể cả điểm 0 và 10.\n\n### Tự kiểm tra\n\n1. 7 / 2 ra bao nhiêu trong C và trong Python?\n2. Vì sao 0.1 + 0.2 lạ?",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-2-1-bien-hang",
+    "ten": "2.1 — Biến & hằng số",
+    "nguon": "Programming Fundamentals · Chương 2",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-2-2-kieu-du-lieu",
+    "ten": "2.2 — Kiểu dữ liệu & cách bộ nhớ lưu trữ",
+    "nguon": "Programming Fundamentals · Chương 2",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-2-3-scanf-printf",
+    "ten": "2.3 — Nhập/xuất với scanf & printf",
+    "nguon": "Programming Fundamentals · Chương 2",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "c",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/python",
+    "ten": "python",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Nhập, tính và in dữ liệu đúng kiểu.",
+   "canTruoc": [
+    "1 · Chương trình đầu tiên › Lập trình là gì, máy chạy code ra sao"
+   ]
+  }
+ },
+ "1 · Chương trình đầu tiên › Toán tử và biểu thức": {
+  "body": "**Vì sao cần:** Phần lớn điều kiện sai là do thứ tự ưu tiên hoặc nhầm `=` với `==`.\n\n### Ý chính\n\n- `%` để xét chẵn lẻ, chu kỳ\n- Thêm ngoặc cho rõ\n- `&&` dừng sớm khi vế trái sai\n\n### Lỗi hay gặp\n\n- `if (a = 5)`\n- `0 < x < 10` không đúng như toán\n\n### Làm ngay (30 phút)\n\nViết biểu thức cho: năm nhuận, số có hai chữ số, trong giờ hành chính. Thử mỗi cái với 5 giá trị.\n\n**Đạt khi:** Cả 15 lần thử đúng, có giá trị ở ranh giới.\n\n### Tự kiểm tra\n\n1. -7 % 3 bằng mấy trong ngôn ngữ của bạn?\n2. Vì sao `&&` nên để điều kiện rẻ trước?",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-3-1-toan-tu",
+    "ten": "3.1 — Các nhóm toán tử",
+    "nguon": "Programming Fundamentals · Chương 3",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-2-2-toan-tu-quan-he-logic",
+    "ten": "2.2 — Toán tử quan hệ và logic",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "c",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Viết được điều kiện đúng ở ranh giới."
+  }
+ },
+ "1 · Chương trình đầu tiên › Dự án: máy tính hoá đơn": {
+  "body": "**Vì sao cần:** Chương trình nhỏ nhưng có người dùng, có tiền, có làm tròn.\n\n### Ý chính\n\n- Nhập số lượng và giá\n- Thuế, giảm giá\n- In thẳng cột\n\n### Lỗi hay gặp\n\n- Để số thực làm tiền mà không nghĩ tới làm tròn\n\n### Làm ngay (60 phút)\n\nViết chương trình nhập 3 món, tính tổng, giảm 10% khi trên 500.000 đồng, cộng thuế, in hoá đơn.\n\n**Đạt khi:** Khớp máy tính tay ở ba ca: dưới, đúng bằng và trên ngưỡng giảm giá.\n\n### Tự kiểm tra\n\n1. Giảm giá trước hay thuế trước?\n2. Nhập số âm thì sao?\n\n### Biết khi nào là đủ\n\nBạn tự viết được chương trình nhập, tính, in mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-lab-2",
+    "ten": "🧪 Lab 2 — Biến, kiểu dữ liệu, ASCII & nhập/xuất scanf/printf (luyện PE)",
+    "nguon": "Programming Fundamentals · Chương 2",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "c",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Có chương trình tính tiền chạy đúng ở ranh giới."
+  }
+ },
+ "2 · Điều khiển luồng › Rẽ nhánh": {
+  "body": "**Vì sao cần:** Chương trình biết chọn mới xử lý được tình huống khác nhau.\n\n### Ý chính\n\n- Xếp điều kiện từ hẹp tới rộng\n- Thoát sớm cho gọn\n- Mọi ca đều có đường đi\n\n### Lỗi hay gặp\n\n- Quên `break` trong `switch`\n- Hai nhánh chồng nhau\n\n### Làm ngay (35 phút)\n\nViết hàm xếp loại điểm và một bảng 8 giá trị kiểm, có 4 giá trị nằm đúng mốc.\n\n**Đạt khi:** Cả 8 giá trị đúng, điểm ngoài 0 tới 10 bị từ chối.\n\n### Tự kiểm tra\n\n1. Điểm 8,0 thuộc loại nào, vì sao?\n2. Khi nào `switch` gọn hơn `if`?",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-4-1-re-nhanh",
+    "ten": "4.1 — Rẽ nhánh: if / else / switch",
+    "nguon": "Programming Fundamentals · Chương 4",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-2-1-control-flow",
+    "ten": "3.1 — Rẽ nhánh: if, else if, switch",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "c",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-4-1-variables-types",
+    "ten": "4.1 — Biến, kiểu dữ liệu và console",
+    "nguon": "Nền tảng Lập trình Web · Chương 4",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 35,
+   "batBuoc": true,
+   "lamDuoc": "Viết được rẽ nhánh phủ hết các ca."
+  }
+ },
+ "2 · Điều khiển luồng › Vòng lặp": {
+  "body": "**Vì sao cần:** Lặp là lúc máy hơn người. Sai một bước ở đầu hoặc cuối là lỗi hay gặp nhất.\n\n### Ý chính\n\n- `for` khi biết số lần, `while` khi chờ điều kiện\n- Ba câu: bắt đầu, dừng, đổi gì mỗi vòng\n- Kiểm vòng 0 và vòng cuối\n\n### Lỗi hay gặp\n\n- `<=` thay vì `<`\n- Quên thay đổi biến điều kiện\n\n### Làm ngay (45 phút)\n\nViết tính tổng, đếm số chẵn, tìm số lớn nhất của dãy nhập tới khi gặp 0. Kẻ bảng truy vết cho dãy 4 số.\n\n**Đạt khi:** Bảng truy vết khớp giá trị in ra ở từng vòng.\n\n### Tự kiểm tra\n\n1. Dãy rỗng thì số lớn nhất là gì?\n2. Làm sao chắc vòng lặp sẽ dừng?",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-4-2-vong-lap",
+    "ten": "4.2 — Vòng lặp: for / while / do-while",
+    "nguon": "Programming Fundamentals · Chương 4",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-3-2-for-loop",
+    "ten": "3.2 — Vòng lặp for: lặp có đếm",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-3-3-while-loop",
+    "ten": "3.3 — Vòng lặp while: lặp đến khi xong",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "c",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/python",
+    "ten": "python",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Viết vòng lặp đúng ở cả hai đầu.",
+   "canTruoc": [
+    "2 · Điều khiển luồng › Rẽ nhánh"
+   ]
+  }
+ },
+ "2 · Điều khiển luồng › Vòng lặp lồng nhau": {
+  "body": "**Vì sao cần:** Bảng, ma trận, so từng cặp đều cần nó, và đây là chỗ bạn thấy code chậm lần đầu.\n\n### Ý chính\n\n- Vòng ngoài là hàng, vòng trong là cột\n- Số bước nhân với nhau\n- Tách vòng trong thành hàm\n\n### Lỗi hay gặp\n\n- Dùng chung biến đếm cho hai vòng\n\n### Làm ngay (40 phút)\n\nIn tam giác sao, bảng cửu chương, rồi tìm mọi cặp số trong dãy có tổng bằng 10. Đếm số phép so sánh.\n\n**Đạt khi:** Nói được với 1.000 phần tử thì so khoảng bao nhiêu lần.\n\n### Tự kiểm tra\n\n1. Gấp đôi dữ liệu thì lâu gấp mấy?\n2. Có cặp nào bị đếm hai lần không?",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-4-2-vong-lap",
+    "ten": "4.2 — Vòng lặp: for / while / do-while",
+    "nguon": "Programming Fundamentals · Chương 4",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-0-2-khung",
+    "ten": "0.2 — Khung giải mọi đề",
+    "nguon": "Coding Interview Prep · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "c",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Dùng vòng lồng và ước lượng số bước."
+  }
+ },
+ "2 · Điều khiển luồng › Truy vết bằng tay và gỡ lỗi": {
+  "body": "**Vì sao cần:** Đọc được code chạy trong đầu là kỹ năng nền cho mọi thứ sau này.\n\n### Ý chính\n\n- Bảng: dòng, biến, giá trị\n- In có nhãn hoặc dùng breakpoint\n- Sửa một chỗ rồi chạy lại\n\n### Lỗi hay gặp\n\n- Đổi thử từng thứ tới khi chạy\n\n### Làm ngay (35 phút)\n\nLấy ba đoạn code sai trong bài \"10 lỗi C kinh điển\", tìm lỗi bằng bảng truy vết trước khi chạy.\n\n**Đạt khi:** Tìm được ít nhất 2 trên 3 lỗi mà chưa chạy.\n\n### Tự kiểm tra\n\n1. Giá trị nào khác dự đoán đầu tiên?\n2. Vì sao chỉ nên sửa một chỗ mỗi lần?",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n1-1-debug",
+    "ten": "N1.1 — Đọc thông báo lỗi & debug bằng printf",
+    "nguon": "Programming Fundamentals · Nâng cao 1 — Gỡ lỗi & tư duy debug",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n1-2-loi-kinh-dien",
+    "ten": "N1.2 — 10 lỗi C kinh điển của người mới",
+    "nguon": "Programming Fundamentals · Nâng cao 1 — Gỡ lỗi & tư duy debug",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-1-quy-trinh",
+    "ten": "1.1 — Vòng lặp: tái hiện, khoanh vùng, giả thuyết, kiểm, sửa, chặn tái phát",
+    "nguon": "Debugging Methodically · Chương 1",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 35,
+   "batBuoc": true,
+   "lamDuoc": "Tìm lỗi bằng cách truy vết thay vì đoán."
+  }
+ },
+ "2 · Điều khiển luồng › Dự án: trò chơi đoán số": {
+  "body": "**Vì sao cần:** Trò chơi buộc bạn ghép nhập, rẽ nhánh, lặp và trạng thái.\n\n### Ý chính\n\n- Số bí mật, số lượt, gợi ý\n- Chơi lại\n- Chặn nhập sai\n\n### Lỗi hay gặp\n\n- Nhập chữ làm chương trình lặp vô tận\n\n### Làm ngay (60 phút)\n\nViết trò đoán số 1 tới 100, tối đa 7 lượt, có gợi ý và chơi lại. Nhập chữ phải được nhắc lại.\n\n**Đạt khi:** Bạn bè chơi 3 ván không cần hỏi gì, nhập bậy không vỡ.\n\n### Tự kiểm tra\n\n1. Vì sao 7 lượt là đủ nếu chơi khéo?\n2. Trạng thái nào phải đặt lại khi chơi ván mới?\n\n### Biết khi nào là đủ\n\nCho một vòng lặp lạ, bạn nói được nó chạy mấy lần và dừng vì sao.",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-lab-4",
+    "ten": "🧪 Lab 4 — Luyện PE cấu trúc điều khiển LabFlow: rẽ nhánh, vòng lặp & gỡ lỗi",
+    "nguon": "Programming Fundamentals · Chương 4",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "c",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/javascript",
+    "ten": "javascript",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Có một trò chơi nhỏ chịu được nhập sai."
+  }
+ },
+ "3 · Hàm và cách tổ chức › Viết và gọi hàm": {
+  "body": "**Vì sao cần:** Hàm đặt tên cho một ý, để bạn nghĩ ở mức cao hơn.\n\n### Ý chính\n\n- Một hàm một việc\n- Vào qua tham số, ra qua giá trị trả về\n- Tên là động từ\n\n### Lỗi hay gặp\n\n- Hàm vừa tính vừa in\n- Dùng biến toàn cục để truyền dữ liệu\n\n### Làm ngay (45 phút)\n\nTách chương trình hoá đơn thành 4 hàm, hàm tính không in gì.\n\n**Đạt khi:** Bạn đổi cách in mà không đụng hàm tính.\n\n### Tự kiểm tra\n\n1. Tham số khác đối số thế nào?\n2. Vì sao hàm tính không nên in?",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-5-1-module",
+    "ten": "5.1 — Module & tư duy chia nhỏ",
+    "nguon": "Programming Fundamentals · Chương 5",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-5-2-ham",
+    "ten": "5.2 — Định nghĩa & gọi hàm · tham số",
+    "nguon": "Programming Fundamentals · Chương 5",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "c",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tách được chương trình thành các hàm rõ việc."
+  }
+ },
+ "3 · Hàm và cách tổ chức › Phạm vi biến và ngăn xếp lời gọi": {
+  "body": "**Vì sao cần:** Giải thích được vì sao biến \"biến mất\" và vì sao stack trace trông như vậy.\n\n### Ý chính\n\n- Biến cục bộ sống trong một lần gọi\n- Mỗi lần gọi thêm một khung\n- Tham số được chép\n\n### Lỗi hay gặp\n\n- Tưởng đổi tham số là đổi biến ngoài\n\n### Làm ngay (35 phút)\n\nVẽ ngăn xếp cho hàm gọi hàm gọi hàm, rồi kiểm bằng cửa sổ Call Stack của trình gỡ lỗi.\n\n**Đạt khi:** Hình vẽ khớp với trình gỡ lỗi ở điểm sâu nhất.\n\n### Tự kiểm tra\n\n1. Hai hàm cùng có biến `i`, có đụng nhau không?\n2. Đệ quy quên dừng thì báo gì?",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-5-3-scope",
+    "ten": "5.3 — Phạm vi biến (scope) · hàm dựng sẵn vs tự định nghĩa",
+    "nguon": "Programming Fundamentals · Chương 5",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-2-1-giai-phau",
+    "ten": "2.1 — Giải phẫu stack trace: frame, thứ tự đọc, dòng nào là code của bạn",
+    "nguon": "Debugging Methodically · Chương 2",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 35,
+   "batBuoc": true,
+   "lamDuoc": "Giải thích biến nào sống ở đâu, tới khi nào.",
+   "canTruoc": [
+    "3 · Hàm và cách tổ chức › Viết và gọi hàm"
+   ]
+  }
+ },
+ "3 · Hàm và cách tổ chức › Kiểm thử hàm của mình": {
+  "body": "**Vì sao cần:** Bộ kiểm nhỏ cho bạn sửa code mà không lo.\n\n### Ý chính\n\n- Vào, ra mong đợi, so\n- Ca thường, ca biên, ca sai\n- Chạy lại sau mỗi lần sửa\n\n### Lỗi hay gặp\n\n- Chỉ thử một giá trị đẹp\n\n### Làm ngay (40 phút)\n\nViết 8 phép kiểm bằng `assert` cho hai hàm. Cố ý sửa sai hàm và xem phép kiểm nào bắt được.\n\n**Đạt khi:** Mọi lỗi cố ý đều bị ít nhất một phép kiểm bắt.\n\n### Tự kiểm tra\n\n1. Phép kiểm nào thừa?\n2. Lỗi nào chưa bị bắt?",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-1-1-cau-truc",
+    "ten": "1.1 — Giải phẫu một test: chuẩn bị, hành động, khẳng định",
+    "nguon": "Testing · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-1-4-ham-thuan",
+    "ten": "1.4 — Test hàm thuần: phân vùng, giá trị biên, bảng quyết định, thuộc tính",
+    "nguon": "Testing · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/testing-practice",
+    "ten": "testing-practice",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Có bộ kiểm nhỏ cho hàm tự viết."
+  }
+ },
+ "3 · Hàm và cách tổ chức › Đệ quy nhập môn": {
+  "body": "**Vì sao cần:** Cây, thư mục, nhiều thuật toán tự nhiên là đệ quy.\n\n### Ý chính\n\n- Ca dừng trước\n- Bài nhỏ hơn cùng dạng\n- Tin rằng lời gọi nhỏ đúng\n\n### Lỗi hay gặp\n\n- Quên ca dừng\n- Dùng đệ quy cho việc một vòng lặp đủ\n\n### Làm ngay (45 phút)\n\nViết giai thừa, tổng chữ số, đảo chuỗi bằng đệ quy và bằng vòng lặp.\n\n**Đạt khi:** Vẽ được cây lời gọi cho một ví dụ.\n\n### Tự kiểm tra\n\n1. Cách nào dễ đọc hơn, ở bài nào?\n2. Sâu 100.000 lần thì sao?",
+  "lessons": [
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-on-ch3",
+    "ten": "3.5 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Đệ quy",
+    "nguon": "Data Structures and Algorithms · Chương 3",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "CSD201"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "c",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": false,
+   "lamDuoc": "Viết được hàm đệ quy có ca dừng đúng."
+  }
+ },
+ "3 · Hàm và cách tổ chức › Dự án: chương trình có menu": {
+  "body": "**Vì sao cần:** Lần đầu bạn tự quyết định chia code thế nào.\n\n### Ý chính\n\n- Vẽ các hàm trước\n- `main` chỉ điều phối\n- Mỗi mục menu một hàm\n\n### Lỗi hay gặp\n\n- Viết hết vào `main` rồi mới tách\n\n### Làm ngay (90 phút)\n\nLàm Workshop 2 của PRF192 hoặc chương trình đổi đơn vị có 5 mục, mỗi mục một hàm có kiểm.\n\n**Đạt khi:** `main` dưới 40 dòng, thêm mục thứ sáu chỉ sửa hai chỗ.\n\n### Tự kiểm tra\n\n1. Hàm nào dài nhất, tách được không?\n2. Tên nào phải đọc hai lần mới hiểu?\n\n### Biết khi nào là đủ\n\nBạn thấy khó chịu khi một hàm làm hai việc.",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-5-workshop2",
+    "ten": "Workshop 2 — Chương trình menu gọi hàm",
+    "nguon": "Programming Fundamentals · Chương 5",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-lab-5",
+    "ten": "🧪 Lab 5 — Tách module cho LabFlow: Hàm, Prototype, Scope & Ngăn xếp",
+    "nguon": "Programming Fundamentals · Chương 5",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRF192"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Tổ chức được một chương trình nhiều chức năng."
+  }
+ },
+ "4 · Dữ liệu và bộ nhớ › Mảng và các mẫu duyệt": {
+  "body": "**Vì sao cần:** Gần như mọi bài đều quy về duyệt một dãy.\n\n### Ý chính\n\n- Chỉ số từ 0\n- Đếm, tổng, lớn nhất, tìm, lọc là năm mẫu\n- C không kiểm vượt mảng cho bạn\n\n### Lỗi hay gặp\n\n- Truy cập phần tử thứ n\n- Tìm lớn nhất bắt đầu từ 0 khi có số âm\n\n### Làm ngay (50 phút)\n\nViết năm hàm cho năm mẫu trên cùng một mảng điểm.\n\n**Đạt khi:** Đúng với mảng 1 phần tử, toàn số bằng nhau và có số âm.\n\n### Tự kiểm tra\n\n1. Vì sao vượt mảng đôi khi vẫn \"chạy\"?\n2. Mảng rỗng trả gì?",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-8-1-mang-1-chieu",
+    "ten": "8.1 — Mảng một chiều",
+    "nguon": "Programming Fundamentals · Chương 8",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-8-3-tim-sap-xep",
+    "ten": "8.3 — Tìm kiếm & sắp xếp cơ bản",
+    "nguon": "Programming Fundamentals · Chương 8",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "c",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-1-1-hash-map",
+    "ten": "1.1 — Hash map và set: đổi bộ nhớ lấy thời gian",
+    "nguon": "Coding Interview Prep · Chương 1",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Dùng thành thạo năm mẫu duyệt mảng."
+  }
+ },
+ "4 · Dữ liệu và bộ nhớ › Chuỗi ký tự": {
+  "body": "**Vì sao cần:** Tên, email, mật khẩu, tệp: phần lớn dữ liệu đời thật là chuỗi.\n\n### Ý chính\n\n- Chuỗi C là mảng kết thúc bằng `\\0`\n- So nội dung khác so địa chỉ\n- Chữ có dấu chiếm nhiều byte\n\n### Lỗi hay gặp\n\n- So chuỗi C bằng `==`\n- Nhập chuỗi không giới hạn độ dài\n\n### Làm ngay (40 phút)\n\nViết hàm kiểm mã sinh viên dạng hai chữ và sáu số, và hàm đếm từ trong câu.\n\n**Đạt khi:** Từ chối đúng 6 chuỗi sai kiểu bạn tự nghĩ ra.\n\n### Tự kiểm tra\n\n1. \"Đạt\" dài mấy ký tự, mấy byte?\n2. Khoảng trắng đầu cuối xử lý sao?",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-9-1-chuoi",
+    "ten": "9.1 — Chuỗi là mảng ký tự",
+    "nguon": "Programming Fundamentals · Chương 9",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-9-2-string-h",
+    "ten": "9.2 — Thư viện string.h",
+    "nguon": "Programming Fundamentals · Chương 9",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-3-1-array-pointer",
+    "ten": "4.1 — Mảng và chuỗi",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "c",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/javascript",
+    "ten": "javascript",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Xử lý và kiểm được dữ liệu chữ."
+  }
+ },
+ "4 · Dữ liệu và bộ nhớ › Con trỏ và bộ nhớ": {
+  "body": "**Vì sao cần:** Học một lần trong C, bạn hiểu tham chiếu ở mọi ngôn ngữ khác.\n\n### Ý chính\n\n- Con trỏ là địa chỉ\n- Hàm đổi được biến ngoài qua địa chỉ\n- Xin bộ nhớ thì phải trả\n\n### Lỗi hay gặp\n\n- Dùng con trỏ đã giải phóng\n- Quên kiểm `malloc` trả NULL\n\n### Làm ngay (60 phút)\n\nViết hàm hoán đổi hai số, rồi mảng động tự lớn. Vẽ hình bộ nhớ trước khi code.\n\n**Đạt khi:** Chạy với AddressSanitizer không báo lỗi.\n\n### Tự kiểm tra\n\n1. `*p` và `&x` khác gì?\n2. Python có con trỏ không, dưới dạng nào?",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-6-1-con-tro",
+    "ten": "6.1 — Con trỏ là gì? Toán tử & và *",
+    "nguon": "Programming Fundamentals · Chương 6",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-6-1-con-tro",
+    "ten": "6.1 — Con trỏ và mảng: địa chỉ và ô nhớ",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-6-3-quan-ly-bo-nho",
+    "ten": "6.3 — Quản lý bộ nhớ: stack, heap, new và delete",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n2-1-stack-heap",
+    "ten": "N2.1 — Stack vs Heap · rò rỉ & con trỏ treo",
+    "nguon": "Programming Fundamentals · Nâng cao 2 — Bộ nhớ sâu: Stack & Heap",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "c",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Giải thích được địa chỉ, tham chiếu và cấp phát.",
+   "canTruoc": [
+    "4 · Dữ liệu và bộ nhớ › Mảng và các mẫu duyệt"
+   ]
+  }
+ },
+ "4 · Dữ liệu và bộ nhớ › Gộp dữ liệu bằng struct và object": {
+  "body": "**Vì sao cần:** Sinh viên có mã, tên, điểm: chúng phải đi cùng nhau.\n\n### Ý chính\n\n- Một struct một khái niệm\n- Mảng struct thay cho nhiều mảng song song\n- Bước đệm tới lập trình hướng đối tượng\n\n### Lỗi hay gặp\n\n- Ba mảng song song rồi sắp xếp một mảng\n\n### Làm ngay (35 phút)\n\nTạo danh sách 5 sinh viên, sắp theo điểm giảm dần, cùng điểm thì theo tên.\n\n**Đạt khi:** Thông tin không bị lẫn giữa các sinh viên sau khi sắp.\n\n### Tự kiểm tra\n\n1. Vì sao mảng song song dễ sai?\n2. Struct thêm hàm thì thành gì?",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-8-4-struct",
+    "ten": "8.4 — Struct: dữ liệu phức hợp",
+    "nguon": "Programming Fundamentals · Chương 8",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-4-2-struct",
+    "ten": "4.2 — Struct: một bản ghi, nhiều trường",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-1-1-tu-duy-oo",
+    "ten": "1.1 — Vì sao đối tượng? Thủ tục vs OO",
+    "nguon": "Object-Oriented Programming · Chương 1",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "c",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 35,
+   "batBuoc": true,
+   "lamDuoc": "Mô hình được một thứ ngoài đời bằng dữ liệu."
+  }
+ },
+ "4 · Dữ liệu và bộ nhớ › Dự án: quản lý danh sách trong bộ nhớ": {
+  "body": "**Vì sao cần:** Thêm, xem, sửa, xoá, tìm là xương sống của mọi phần mềm quản lý.\n\n### Ý chính\n\n- Mã không trùng\n- Tìm không phân biệt hoa thường\n- Kiểm dữ liệu khi nhập\n\n### Lỗi hay gặp\n\n- Xoá phần tử giữa mảng làm hỏng thứ tự\n\n### Làm ngay (120 phút)\n\nViết chương trình quản lý sách hoặc thiết bị với 5 chức năng, dùng mảng struct.\n\n**Đạt khi:** Bộ 10 thao tác bạn viết sẵn cho kết quả đúng, xoá phần tử cuối và duy nhất không vỡ.\n\n### Tự kiểm tra\n\n1. Danh sách đầy thì sao?\n2. Chức năng nào trùng code nhiều nhất?\n\n### Biết khi nào là đủ\n\nBạn chọn được cách cất dữ liệu trước khi viết code.",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-8-workshop3",
+    "ten": "Workshop 3 — Mảng struct",
+    "nguon": "Programming Fundamentals · Chương 8",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-lab-8",
+    "ten": "🧪 Lab 8 — Mảng, Tìm kiếm, Sắp xếp, Ma trận & Struct cho LabFlow",
+    "nguon": "Programming Fundamentals · Chương 8",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRF192"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 120,
+   "batBuoc": true,
+   "lamDuoc": "Có chương trình quản lý đủ thêm, xem, sửa, xoá, tìm."
+  }
+ },
+ "5 · Tệp, thư viện, dự án thật › Đọc và ghi tệp": {
+  "body": "**Vì sao cần:** Tắt chương trình mà dữ liệu còn, đó là lúc nó có ích thật.\n\n### Ý chính\n\n- Mở, kiểm mở được, đọc, đóng\n- Chế độ ghi xoá nội dung cũ\n- Ghi tệp tạm rồi đổi tên cho an toàn\n\n### Lỗi hay gặp\n\n- Không kiểm tệp có tồn tại\n- Giả định mọi dòng đều đúng dạng\n\n### Làm ngay (45 phút)\n\nThêm lưu và nạp CSV vào chương trình quản lý. Cho nó đọc một tệp có 2 dòng hỏng.\n\n**Đạt khi:** Dòng hỏng được báo và bỏ qua, dòng tốt vẫn nạp đủ.\n\n### Tự kiểm tra\n\n1. Đang ghi mà mất điện thì sao?\n2. Tên có dấu phẩy thì CSV thế nào?",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-10-1-file",
+    "ten": "10.1 — Khái niệm File · text vs binary",
+    "nguon": "Programming Fundamentals · Chương 10",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-10-2-doc-ghi-file",
+    "ten": "10.2 — Mở, đọc, ghi, đóng file",
+    "nguon": "Programming Fundamentals · Chương 10",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-8-1-stream-io",
+    "ten": "8.1 — Stream I/O: đọc và ghi file",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "c",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/python",
+    "ten": "python",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Lưu và nạp dữ liệu từ tệp, chịu được dòng hỏng."
+  }
+ },
+ "5 · Tệp, thư viện, dự án thật › Đọc tài liệu và dùng thư viện": {
+  "body": "**Vì sao cần:** Lập trình viên đọc nhiều hơn viết. Đọc được tài liệu gốc thì không phụ thuộc bài hướng dẫn.\n\n### Ý chính\n\n- Tìm: nhận gì, trả gì, lỗi khi nào\n- Chạy ví dụ nhỏ trước\n- Dùng cái có sẵn trước khi tự viết\n\n### Lỗi hay gặp\n\n- Chép ví dụ mà không đổi giá trị xem có hiểu không\n\n### Làm ngay (35 phút)\n\nĐọc tài liệu ba hàm chưa dùng bao giờ, viết ví dụ 5 dòng cho mỗi hàm và một ca làm nó báo lỗi.\n\n**Đạt khi:** Giải thích được ba hàm mà không mở lại tài liệu.\n\n### Tự kiểm tra\n\n1. Phần nào của trang tài liệu bạn đọc trước?\n2. Phiên bản có quan trọng không?",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-7-1-stdlib-time",
+    "ten": "7.1 — stdlib.h & time.h",
+    "nguon": "Programming Fundamentals · Chương 7",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-7-2-math-ctype",
+    "ten": "7.2 — math.h & ctype.h · nhập/xuất định dạng",
+    "nguon": "Programming Fundamentals · Chương 7",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-2-5-tra-cuu",
+    "ten": "2.5 — Tra cứu lỗi cho đúng: docs, issue, Stack Overflow, AI",
+    "nguon": "Debugging Methodically · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-1-1-tai-lieu",
+    "ten": "1.1 — Đọc tài liệu: cấu trúc, đọc lướt, tutorial và reference",
+    "nguon": "Technical English at Work · Chương 1",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 35,
+   "batBuoc": true,
+   "lamDuoc": "Tự học được một hàm mới từ tài liệu gốc."
+  }
+ },
+ "5 · Tệp, thư viện, dự án thật › Viết code cho người khác đọc": {
+  "body": "**Vì sao cần:** Hai tháng sau, \"người khác\" chính là bạn.\n\n### Ý chính\n\n- Tên nói ý định\n- Hàm ngắn\n- Ghi chú vì sao, không ghi chú làm gì\n\n### Lỗi hay gặp\n\n- Biến `a1`, `tmp2`\n- Ghi chú lặp lại dòng code\n\n### Làm ngay (35 phút)\n\nLấy code tuần đầu của bạn, đổi tên và tách hàm, giữ nguyên kết quả nhờ bộ kiểm.\n\n**Đạt khi:** Một bạn cùng lớp đọc và nói đúng chương trình làm gì trong 2 phút.\n\n### Tự kiểm tra\n\n1. Tên nào đổi xong thì bỏ được ghi chú?\n2. Bộ kiểm có phải sửa không?",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-0-1-gioi-thieu-lo-trinh",
+    "ten": "0.1 — Khoá này cho ai & lộ trình toàn khoá",
+    "nguon": "Git & GitHub · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-2-1-ban-do-thu-muc",
+    "ten": "2.1 — Hình dáng repo: thư mục, tầng, điểm vào",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-1-think-like-a-programmer",
+    "ten": "10.1 — Tư duy như một lập trình viên",
+    "nguon": "Nền tảng Lập trình Web · Chương 10",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 35,
+   "batBuoc": true,
+   "lamDuoc": "Viết code người khác đọc hiểu nhanh."
+  }
+ },
+ "5 · Tệp, thư viện, dự án thật › Dự án: sổ theo dõi có lưu tệp": {
+  "body": "**Vì sao cần:** Chương trình hoàn chỉnh đầu tiên mang tên bạn. Đưa lên GitHub được.\n\n### Ý chính\n\n- Chọn thứ bạn dùng thật: chi tiêu, giờ học\n- Lưu tệp, thống kê theo tháng\n- README và bộ kiểm\n\n### Lỗi hay gặp\n\n- Tham mười chức năng\n- Không có bản chạy được giữa chừng\n\n### Làm ngay (240 phút)\n\nViết trong một tuần, bản chạy được đầu tiên ngay ngày 2. Đẩy lên GitHub kèm README.\n\n**Đạt khi:** Bạn dùng nó 7 ngày liền, sửa ít nhất 2 thứ sau khi dùng, người khác chạy được theo README.\n\n### Tự kiểm tra\n\n1. Chức năng nào bạn bỏ đi, vì sao?\n2. Lỗi nào chỉ lộ khi dùng thật?\n\n### Biết khi nào là đủ\n\nCó ý tưởng nhỏ, bạn tự làm ra được trong một tuần. Sang Git, Tư duy giải quyết vấn đề, rồi DSA.",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-lab-10",
+    "ten": "🧪 Lab 10 — Tệp tin C: Text/Binary, Chế độ fopen & fseek cho LabFlow",
+    "nguon": "Programming Fundamentals · Chương 10",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n4-1-du-an-c",
+    "ten": "N4.1 — Nhiều file, header guard & Makefile",
+    "nguon": "Programming Fundamentals · Nâng cao 4 — Tổ chức dự án C thực chiến",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-1-3-vong-lap-hang-ngay",
+    "ten": "1.3 — Vòng lặp hằng ngày: add, commit, diff — và add -p",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/python",
+    "ten": "python",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 240,
+   "batBuoc": true,
+   "lamDuoc": "Có một chương trình của riêng mình, dùng thật và nằm trên GitHub."
+  }
+ },
+ "1 · Chương trình đầu tiên › Kiểm tra chặng: Chương trình đầu tiên": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz chương 2 (Programming Fundamentals)\n- Quiz chương 1 (Programming Fundamentals)\n\n### Tự trả lời\n\n1. Trình biên dịch làm gì?\n2. Terminal và nút Run khác gì?\n3. 7 / 2 ra bao nhiêu trong C và trong Python?\n4. -7 % 3 bằng mấy trong ngôn ngữ của bạn?\n5. Giảm giá trước hay thuế trước?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-2-quiz",
+    "ten": "Quiz chương 2",
+    "nguon": "Programming Fundamentals · Chương 2",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-1-quiz",
+    "ten": "Quiz chương 1",
+    "nguon": "Programming Fundamentals · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRF192"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Chương trình đầu tiên đã nắm, phần nào cần học lại."
+  }
+ },
+ "2 · Điều khiển luồng › Kiểm tra chặng: Điều khiển luồng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz chương 4 (Programming Fundamentals)\n- Quiz 2 — Rẽ nhánh & vòng lặp (Programming Fundamentals (with C/C++))\n\n### Tự trả lời\n\n1. Điểm 8,0 thuộc loại nào, vì sao?\n2. Dãy rỗng thì số lớn nhất là gì?\n3. Gấp đôi dữ liệu thì lâu gấp mấy?\n4. Giá trị nào khác dự đoán đầu tiên?\n5. Vì sao 7 lượt là đủ nếu chơi khéo?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-4-quiz",
+    "ten": "Quiz chương 4",
+    "nguon": "Programming Fundamentals · Chương 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-quiz-2",
+    "ten": "Quiz 2 — Rẽ nhánh & vòng lặp",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 3",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRF193"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Điều khiển luồng đã nắm, phần nào cần học lại."
+  }
+ },
+ "3 · Hàm và cách tổ chức › Kiểm tra chặng: Hàm & tổ chức": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz chương 5 (Programming Fundamentals)\n- Kiểm tra Chương 1 — 10 câu tình huống (Testing)\n\n### Tự trả lời\n\n1. Tham số khác đối số thế nào?\n2. Hai hàm cùng có biến `i`, có đụng nhau không?\n3. Phép kiểm nào thừa?\n4. Cách nào dễ đọc hơn, ở bài nào?\n5. Hàm nào dài nhất, tách được không?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-5-quiz",
+    "ten": "Quiz chương 5",
+    "nguon": "Programming Fundamentals · Chương 5",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-1-6-quiz",
+    "ten": "Kiểm tra Chương 1 — 10 câu tình huống",
+    "nguon": "Testing · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Hàm & tổ chức đã nắm, phần nào cần học lại."
+  }
+ },
+ "4 · Dữ liệu và bộ nhớ › Kiểm tra chặng: Dữ liệu & bộ nhớ": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz chương 8 (Programming Fundamentals)\n- Quiz chương 9 (Programming Fundamentals)\n\n### Tự trả lời\n\n1. Vì sao vượt mảng đôi khi vẫn \"chạy\"?\n2. \"Đạt\" dài mấy ký tự, mấy byte?\n3. `*p` và `&x` khác gì?\n4. Vì sao mảng song song dễ sai?\n5. Danh sách đầy thì sao?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-8-quiz",
+    "ten": "Quiz chương 8",
+    "nguon": "Programming Fundamentals · Chương 8",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-9-quiz",
+    "ten": "Quiz chương 9",
+    "nguon": "Programming Fundamentals · Chương 9",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRF192"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Dữ liệu & bộ nhớ đã nắm, phần nào cần học lại."
+  }
+ },
+ "5 · Tệp, thư viện, dự án thật › Kiểm tra chặng: Tệp & dự án đầu tay": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Progress Test 2 — CLO1, CLO5, CLO6, CLO9 (buổi 58) (Programming Fundamentals)\n- Progress Test 1 — CLO1, CLO5, CLO6, CLO9 (buổi 36) (Programming Fundamentals)\n\n### Tự trả lời\n\n1. Đang ghi mà mất điện thì sao?\n2. Phần nào của trang tài liệu bạn đọc trước?\n3. Tên nào đổi xong thì bỏ được ghi chú?\n4. Chức năng nào bạn bỏ đi, vì sao?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-progress-test-2",
+    "ten": "Progress Test 2 — CLO1, CLO5, CLO6, CLO9 (buổi 58)",
+    "nguon": "Programming Fundamentals · Chương 10",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-progress-test-1",
+    "ten": "Progress Test 1 — CLO1, CLO5, CLO6, CLO9 (buổi 36)",
+    "nguon": "Programming Fundamentals · Chương 7",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRF192"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Tệp & dự án đầu tay đã nắm, phần nào cần học lại."
+  }
+ }
+}

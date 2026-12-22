@@ -9,6 +9,8 @@
 import { MO_RONG } from './roadmap.seed.mo-rong.js';
 import { ROADMAP_MOI, themChangHoc } from './roadmap.seed.khoa-web.js';
 import { PHONG_VAN_JAVA } from './roadmap.seed.phong-van-java.js';
+import { themThucHanh } from './roadmap.seed.thuc-hanh.js';
+import { DINH_HUONG, MO_RONG_CHANG } from './roadmap.seed.dinh-huong.js';
 import { ganTrangThai } from './roadmap.seed.trang-thai.js';
 
 export type SeedLink = { type: 'code-lab' | 'roadmap' | 'external' | 'course'; ref: string };
@@ -1370,7 +1372,7 @@ const BAN_VIET_TAY: SeedRoadmap[] = [
   // ─────────────────────────────── FULL STACK ───────────────────────────────
   {
     slug: 'fullstack', title: 'Full Stack', type: 'role', icon: 'Layers', color: '#8b5cf6',
-    description: 'Lộ trình Full Stack theo đúng thứ tự dự án thật (học qua dự án) — từ trang tĩnh HTML/CSS/JS, React, Node.js CLI, PostgreSQL CRUD, RESTful API + JWT Auth + Redis, tới deploy AWS/Linux và tự động hoá CI/CD/Terraform. Mỗi giai đoạn có "checkpoint" — sản phẩm cụ thể để tự kiểm tra đã học đủ chưa.',
+    description: 'Lộ trình Full Stack theo đúng thứ tự dự án thật (học qua dự án) — từ trang tĩnh HTML/CSS/JS, React, Node.js CLI, PostgreSQL CRUD, RESTful API + JWT Auth + Redis, tới deploy AWS/Linux và tự động hoá CI/CD/Terraform. Lộ trình này cố ý ngắn: Full Stack = Frontend + Backend + phần nối. Chặng "Phần nối giữa hai đầu" dạy chỗ hai bên chạm nhau; muốn sâu từng bên thì sang lộ trình Frontend và Backend.',
     stages: [
       { label: 'Frontend cơ bản', nodes: [
         { title: 'HTML, CSS & JavaScript', icon: 'FileCode', description: 'Nền tảng giao diện — xem chi tiết ở lộ trình Frontend.', link: cl('html-css'),
@@ -3242,7 +3244,7 @@ const BAN_VIET_TAY: SeedRoadmap[] = [
           resources: [ art('roadmap.sh — Game Developer', 'https://roadmap.sh/game-developer') ] },
       ]},
       { label: 'Chọn ngôn ngữ & Game Loop', nodes: [
-        { title: 'C# / C++ / Rust', icon: 'Cpu', description: 'C# cho Unity, C++ cho Unreal/engine tự viết, Rust cho engine hiệu năng cao mới nổi (Bevy).', link: cl('cpp'),
+        { title: 'C# / C++ / Rust', icon: 'Cpu', description: 'C# cho Unity, C++ cho Unreal/engine tự viết, Rust cho engine hiệu năng cao mới nổi (Bevy).', link: cl('c'),
           resources: [ off('Lộ trình C / C++', '/roadmap/cpp') ] },
         { title: 'Game Loop & Design Patterns', kind: 'info', side: 'right', description: 'Update/render, delta time, các mẫu thiết kế đặc thù game (Object Pool, State, Observer).',
           resources: [ art('Game Programming Patterns', 'https://gameprogrammingpatterns.com/game-loop.html') ] },
@@ -3297,7 +3299,7 @@ const BAN_VIET_TAY: SeedRoadmap[] = [
   // ─────────────────────────────── CYBER SECURITY ───────────────────────────────
   {
     slug: 'cyber-security', title: 'Cyber Security', type: 'role', icon: 'Shield', color: '#e11d48',
-    description: 'Lộ trình an ninh mạng — nền tảng mạng/OS, mật mã, bảo mật web (OWASP), pentest, phòng thủ và chứng chỉ.',
+    description: 'Lộ trình an ninh mạng — nền tảng mạng/OS, mật mã, bảo mật web (OWASP), pentest, phòng thủ và chứng chỉ. Người mới chỉ cần đi 66 bước cốt lõi cùng phần thực hành và kiểm tra của mỗi chặng; các bước còn lại là tuỳ chọn, tra khi cần.',
     stages: [
       { label: 'Kỹ năng IT nền tảng', nodes: [
         { title: 'Phần cứng & Hệ điều hành', kind: 'info', description: 'Linux/Windows/macOS, quyền, tiến trình, log — nền tảng bắt buộc trước khi vào security.', link: cl('linux-bash'),
@@ -3647,4 +3649,8 @@ function gopMoRong(goc: SeedRoadmap[], them: Record<string, SeedStage[]>): SeedR
 // Lộ trình 6 nghề (01/10/2026): thêm data-engineer, cloud-architect và chặng "📚 Học trên cuongthai.com" — roadmap.seed.khoa-web.ts
 // Lộ trình "Phỏng vấn Java Backend" (30/11/2026) — roadmap.seed.phong-van-java.ts + content/roadmap/phong-van-java-backend.json
 // Khoá đang soạn / công cụ ít dùng (22/12/2026): chỉ đổi dòng phụ, nhánh, link — roadmap.seed.trang-thai.ts
-export const ROADMAP_SEED: SeedRoadmap[] = ganTrangThai(themChangHoc(gopMoRong([...BAN_VIET_TAY, ...ROADMAP_MOI, PHONG_VAN_JAVA], MO_RONG)));
+// Mỗi chặng có bước thực hành + kiểm tra, cuối lộ trình có dự án tổng hợp (22/12/2026) — roadmap.seed.thuc-hanh.ts
+export const ROADMAP_SEED: SeedRoadmap[] = themThucHanh([
+  ...ganTrangThai(themChangHoc(gopMoRong(gopMoRong([...BAN_VIET_TAY, ...ROADMAP_MOI, PHONG_VAN_JAVA], MO_RONG), MO_RONG_CHANG))),
+  ...DINH_HUONG, // lộ trình định hướng, soạn ở content/roadmap/_nguon/*.txt
+]);

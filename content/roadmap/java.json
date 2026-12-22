@@ -1879,5 +1879,610 @@
     "ma": "SWT301"
    }
   ]
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **1.H — Thực hành + Thuật ngữ + Tóm tắt · Chuỗi, mảng, sắp xếp: câu 4 PE và nhập liệu LAB211**: 7 bài tập Chương 1 bám dạng đề PE PRO192 thật và LAB211, lời giải chạy thật trên JDK 8: câu 4 kiểu IString (đếm từ có chữ hoa và chữ số, đảo từng từ) với Main đọc như harness đề cho, từ dài nhất và trung bình chữ số chẵn.\n- **Lab 1 — CT Library: danh mục sách đầu tiên (chuỗi, ISBN-13, Comparator — đúng tầng LAB211)**: Lab 1 của dự án CT Library (sau Chương 1), viết đúng chuẩn review LAB211 ngay từ đầu: menu console, chuẩn hoá tên sách Title Case, kiểm ISBN-13 với chữ số kiểm tra và bốn thông báo lỗi nói rõ sai ở đâu, chặn trùng ISBN,.\n- **2.2 — Thực hành + Thuật ngữ + Tóm tắt · Bộ nhớ, lớp và constructor: 7 bài kiểu PE và LAB211**: 7 bài tập Chương 2 có lời giải chạy thật trên JDK 8: viết lớp theo sơ đồ đúng dạng câu 1 đề PE (kèm driver 5 test case), lần theo đồ thị đối tượng để chỉ ra đối tượng nào là rác (WeakReference xác nhận), bốn cách tăng lư.\n- **Code Lab: Java Core**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-on-ch1",
+    "ten": "1.H — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Chuỗi, mảng, sắp xếp: câu 4 PE và nhập liệu LAB211",
+    "nguon": "Object-Oriented Programming · Chương 1",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-lab-1-danh-muc-sach",
+    "ten": "Lab 1 — 🏗️ CT Library: danh mục sách đầu tiên (chuỗi, ISBN-13, Comparator — đúng tầng LAB211)",
+    "nguon": "Object-Oriented Programming · Chương 1",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-on-ch2",
+    "ten": "2.2 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Bộ nhớ, lớp và constructor: 7 bài kiểu PE và LAB211",
+    "nguon": "Object-Oriented Programming · Chương 2",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/code-lab/java-core",
+    "ten": "Code Lab: Java Core",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng."
+  }
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz chương 1 (Object-Oriented Programming)\n- Quiz chương 2 (Object-Oriented Programming)\n\n### Tự trả lời\n\n1. JDK, JRE và JVM khác nhau thế nào?\n2. `(int) 7.99` bằng bao nhiêu? `(byte) 200` ra gì và vì sao?\n3. Bytecode khác mã máy ở điểm nào? JIT làm gì mà vẫn gọi Java là \"biên dịch\"?\n4. Vì sao `if (name == \"An\")` có thể cho kết quả sai? Khi nào switch expression tiện hơn `if-else`?\n5. Khi nào `do-while` khác `while`? Viết vòng lặp tính tổng các số chẵn từ 1 đến 100.\n6. Biến `i` khai báo trong `for` có dùng được sau vòng lặp không? Vì sao field có giá trị mặc định còn local thì không?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-ch1",
+    "ten": "Quiz chương 1",
+    "nguon": "Object-Oriented Programming · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-ch2",
+    "ten": "Quiz chương 2",
+    "nguon": "Object-Oriented Programming · Chương 2",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRO192"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng › Thực hành chặng: Nền tảng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng, phần nào cần học lại."
+  }
+ },
+ "OOP toàn diện › Thực hành chặng: OOP toàn diện": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **4.3 — Thực hành + Thuật ngữ + Tóm tắt · Kế thừa kiểu đề PE: lớp SpecX, menu trên Item, đoán output**: 7 bài tập Chương 4 có lời giải chạy thật trên JDK 8 và sơ đồ lớp cho từng bài: hai câu 2 đề PE dựng từ đầu (Laptop/SpecLaptop với setData/getValue sửa chuỗi, Ticket/VipTicket ghi đè getFinalPrice dùng lại luật cha bằng s.\n- **Lab 4 — CT Library: kế thừa và đa hình (LibraryItem → Book, Magazine, Dvd; @Override; phí trễ không cần instanceof)**: Lab 4 của dự án CT Library (sau Chương 4), chuẩn review LAB211: câu lạc bộ cho mượn thêm tạp chí và DVD; LibraryItem thành lớp cha của Book, Magazine, Dvd với constructor protected gọi qua super(...), mỗi lớp con ghi đè.\n- **5.2 — Thực hành + Thuật ngữ + Tóm tắt · Interface, lớp trừu tượng kiểu PE: đề 10 điểm, câu 4, menu**: 7 bài tập Chương 5 có lời giải chạy thật trên JDK 8 và sơ đồ lớp cho từng bài: trọn một đề PE 10 điểm (1 interface, 1 lớp trừu tượng, 2 lớp con, lớp Q1 xử lý các lệnh add/print/search/level/sort/total/clear), câu 4 PE hi.\n- **Code Lab: Java Core**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-on-ch4",
+    "ten": "4.3 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Kế thừa kiểu đề PE: lớp SpecX, menu trên Item, đoán output",
+    "nguon": "Object-Oriented Programming · Chương 4",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-lab-4-ke-thua-va-da-hinh",
+    "ten": "Lab 4 — 🏗️ CT Library: kế thừa và đa hình (LibraryItem → Book, Magazine, Dvd; @Override; phí trễ không cần instanceof)",
+    "nguon": "Object-Oriented Programming · Chương 4",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-on-ch5",
+    "ten": "5.2 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Interface, lớp trừu tượng kiểu PE: đề 10 điểm, câu 4, menu",
+    "nguon": "Object-Oriented Programming · Chương 5",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/code-lab/java-core",
+    "ten": "Code Lab: Java Core",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng OOP toàn diện."
+  }
+ },
+ "OOP toàn diện › Kiểm tra chặng: OOP toàn diện": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz chương 4 (Object-Oriented Programming)\n- Quiz chương 5 (Object-Oriented Programming)\n\n### Tự trả lời\n\n1. Vì sao không `new` được lớp trừu tượng? Abstract class khác interface ở điểm nào?\n2. Vì sao `List<Payment>` chứa được cả `Card` lẫn `Cash`? Khi nào chọn interface thay vì abstract class?\n3. Khi nào dùng enum thay cho hằng `static final int`? Record khác một lớp thường có getter/setter ở điểm nào?\n4. Vì sao `a.name` in \"animal\" còn `a.speak()` in \"Gâu\"?\n5. Khác biệt giữa static nested và inner là gì? Khi nào lambda thay được anonymous class?\n6. Với `Object o = \"hi\"`, lời gọi `in(o)` chọn overload nào? Overload khác override thế nào về thời điểm quyết định?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-ch4",
+    "ten": "Quiz chương 4",
+    "nguon": "Object-Oriented Programming · Chương 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-ch5",
+    "ten": "Quiz chương 5",
+    "nguon": "Object-Oriented Programming · Chương 5",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRO192"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "OOP toàn diện › Thực hành chặng: OOP toàn diện"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng OOP toàn diện, phần nào cần học lại."
+  }
+ },
+ "Exception Handling › Thực hành chặng: Exception Handling": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **6.2 — Thực hành + Thuật ngữ + Tóm tắt · Ngoại lệ kiểu PE: ngoại lệ tự tạo, nhập liệu an toàn, stack trace**: 6 bài tập Chương 6 có lời giải chạy thật trên JDK 8: ngoại lệ checked tự tạo ném từ constructor và lớp quản lý tách tầng \"phát hiện / quyết định\" theo dạng đề PE-ADV1, lớp Inputter dùng lại cho LAB211 (mã theo mẫu P000,.\n- **Lab 6 — CT Library: ngoại lệ nghiệp vụ, mượn và trả (ngoại lệ checked, ném/bắt đúng tầng, try-with-resources)**: Lab 6 của dự án CT Library (sau Chương 6), chuẩn review LAB211: mượn và trả sách thật (menu 10, 11) cùng mọi cách nó thất bại. Mỗi lỗi nghiệp vụ một lớp ngoại lệ checked có tên (gói exceptions: LibraryException trừu tượn.\n- **Code Lab: Java Core**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-on-ch6",
+    "ten": "6.2 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Ngoại lệ kiểu PE: ngoại lệ tự tạo, nhập liệu an toàn, stack trace",
+    "nguon": "Object-Oriented Programming · Chương 6",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-lab-6-ngoai-le-muon-tra",
+    "ten": "Lab 6 — 🏗️ CT Library: ngoại lệ nghiệp vụ, mượn và trả (ngoại lệ checked, ném/bắt đúng tầng, try-with-resources)",
+    "nguon": "Object-Oriented Programming · Chương 6",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/code-lab/java-core",
+    "ten": "Code Lab: Java Core",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Exception Handling."
+  }
+ },
+ "Exception Handling › Kiểm tra chặng: Exception Handling": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz chương 6 (Object-Oriented Programming)\n\n### Tự trả lời\n\n1. Checked và unchecked khác nhau thế nào? `finally` có chạy khi `try` đã `return` không?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-ch6",
+    "ten": "Quiz chương 6",
+    "nguon": "Object-Oriented Programming · Chương 6",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRO192"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Exception Handling › Thực hành chặng: Exception Handling"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Exception Handling, phần nào cần học lại."
+  }
+ },
+ "Functional Programming › Thực hành chặng: Functional Programming": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **CS.1 — Bài tập · max generic, hàm PECS, săn heap pollution, lambda, sắp nhiều khoá, kho generic**: 6 bài tập ôn deck ⭐ Chuyên sâu 1 (generics và lambda), lời giải chạy thật trên JDK 21: sửa max generic để nhận List bằng Comparable (lỗi biên dịch thật và javap LocalDate), viết hàm chuyển phần tử theo PECS dùng một Pred.\n- **CS.2 — Bài tập · đoán pipeline, bảng điểm, toMap trùng khoá, Optional, f3 kiểu PE, lỗi song song**: 7 bài tập ôn deck ⭐ Chuyên sâu 2 (Stream API và Optional), mỗi lời giải là chương trình Java chạy thật có output thật: đoán thứ tự in của pipeline có và không có sorted(), bảng điểm theo ngành bằng groupingBy và collecti.\n- **CS.3 — Bài tập · record, enum, thanh toán sealed, text block, luồng ảo, viết lại cho JDK 8**: 6 bài tập ôn deck ⭐ Chuyên sâu 3 (Java 17–21 hiện đại), mỗi lời giải là chương trình Java chạy thật với output thật: viết lại lớp Student kiểu đề PE thành record có kiểm tra và làm sạch dữ liệu, thay mã số ma thuật bằng.\n- **Code Lab: Java Core**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs1-on",
+    "ten": "⭐ CS.1 — 🧪 Bài tập · max generic, hàm PECS, săn heap pollution, lambda, sắp nhiều khoá, kho generic",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs2-on",
+    "ten": "⭐ CS.2 — 🧪 Bài tập · đoán pipeline, bảng điểm, toMap trùng khoá, Optional, f3 kiểu PE, lỗi song song",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs3-on",
+    "ten": "⭐ CS.3 — 🧪 Bài tập · record, enum, thanh toán sealed, text block, luồng ảo, viết lại cho JDK 8",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/code-lab/java-core",
+    "ten": "Code Lab: Java Core",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Functional Programming."
+  }
+ },
+ "Functional Programming › Kiểm tra chặng: Functional Programming": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz CS.1 — Generics và lambda (Object-Oriented Programming)\n- Quiz CS.2 — Stream API và Optional (Object-Oriented Programming)\n\n### Tự trả lời\n\n1. Vì sao `list.forEach(x -> tong += x)` không biên dịch được với `int tong` local?\n2. Vì sao một pipeline chỉ có `filter` và `map` mà không có thao tác kết thúc thì không in gì? Đổi đoạn trên sang `groupingBy` theo xếp loại thế nào?\n3. `f.andThen(g)` và `f.compose(g)` khác nhau thế nào với `f = x + 1`, `g = x * 2` và x = 5?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-cs1",
+    "ten": "⭐ Quiz CS.1 — Generics và lambda",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-cs2",
+    "ten": "⭐ Quiz CS.2 — Stream API và Optional",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRO192"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Functional Programming › Thực hành chặng: Functional Programming"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Functional Programming, phần nào cần học lại."
+  }
+ },
+ "Collections & Generics › Thực hành chặng: Collections & Generics": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **8.2 — Thực hành + Thuật ngữ + Tóm tắt · Collections kiểu PE: f1/f2/f3, lớp con ArrayList, map, menu**: 7 bài tập Chương 8 có lời giải chạy thật trên JDK 8 và sơ đồ lớp: câu 3 đề PE hiện thực interface cho sẵn f1/f2/f3 trên List (tổng có điều kiện, sắp hai tiêu chí bằng Comparator, xoá tại chỗ bằng Iterator) với khung Main.\n- **Lab 8 — CT Library: dùng Collections thật sự (HashSet + equals/hashCode, Map của các danh sách, HashMap theo mã, TreeMap, top 5)**: Lab 8 của dự án CT Library (sau Chương 8), chuẩn review LAB211: mỗi câu hỏi của chương trình chọn đúng một collection. Lượt mượn đang mở vào một HashSet — Loan ghi đè equals và hashCode nên mượn trùng bị add() từ chối, c.\n- **CS.4 — Bài tập · săn lỗi equals, hoá đơn bất biến, view, làm tròn VAT, builder, khoá entity**: 6 bài tập ôn deck ⭐ Chuyên sâu 4 (hợp đồng đối tượng và bất biến), lời giải chạy thật: săn lỗi một lớp MonHoc có equals bỏ qua hoa/thường mà hashCode thì không, thiết kế hoá đơn bất biến và tấn công nó bốn cách, đoán out.\n- **Code Lab: Java Core**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-on-ch8",
+    "ten": "8.2 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Collections kiểu PE: f1/f2/f3, lớp con ArrayList, map, menu",
+    "nguon": "Object-Oriented Programming · Chương 8",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-lab-8-collections",
+    "ten": "Lab 8 — 🏗️ CT Library: dùng Collections thật sự (HashSet + equals/hashCode, Map của các danh sách, HashMap theo mã, TreeMap, top 5)",
+    "nguon": "Object-Oriented Programming · Chương 8",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs4-on",
+    "ten": "⭐ CS.4 — 🧪 Bài tập · săn lỗi equals, hoá đơn bất biến, view, làm tròn VAT, builder, khoá entity",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/code-lab/java-core",
+    "ten": "Code Lab: Java Core",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Collections & Generics."
+  }
+ },
+ "Collections & Generics › Kiểm tra chặng: Collections & Generics": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz chương 8 (Object-Oriented Programming)\n- Quiz CS.3 — Java 17–21 hiện đại (Object-Oriented Programming)\n\n### Tự trả lời\n\n1. Khi nào chọn `TreeMap` thay vì `HashMap`? Điều gì xảy ra nếu khoá của `HashMap` là đối tượng không ghi đè `equals`/`hashCode`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-ch8",
+    "ten": "Quiz chương 8",
+    "nguon": "Object-Oriented Programming · Chương 8",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-cs3",
+    "ten": "⭐ Quiz CS.3 — Java 17–21 hiện đại",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRO192"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Collections & Generics › Thực hành chặng: Collections & Generics"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Collections & Generics, phần nào cần học lại."
+  }
+ },
+ "Concurrency & I/O › Thực hành chặng: Concurrency & I/O": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **CS.5 — Bài tập · bytecode, thứ tự khởi tạo, rò rỉ HashSet, lỗi bộ nhớ, đếm JIT, heap container**: 6 bài tập ôn deck ⭐ Chuyên sâu 5 (Bên trong JVM), mỗi lời giải là chương trình Java chạy thật có output thật: đoán bytecode và cỡ khung bằng javap (long chiếm hai ô, invokevirtual so với invokeinterface), đoán từng dòng.\n- **CS.6 — Bài tập · composition, DI, dịch exception, test biên bằng tay và bằng Maven, luyện phỏng vấn**: 6 bài tập ôn deck ⭐ Chuyên sâu 6 (thiết kế OO sẵn sàng Spring + phỏng vấn), mỗi lời giải là chương trình Java chạy thật với output thật: so lớp con đếm trên ArrayList và HashSet rồi viết một lớp bọc đúng trên cả hai, viế.\n- **CS.7 — Bài tập · tách báo cáo, sổ chính sách, Stack và Vector, builder, listener tự gỡ, khuôn nhập liệu**: 6 bài tập ôn deck ⭐ Chuyên sâu 7 (SOLID + mẫu thiết kế), mỗi lời giải là chương trình Java chạy thật với output thật: tách một báo cáo quá hạn ba việc theo người yêu cầu mà output không đổi một ký tự, sổ đăng ký chính sá.\n- **Code Lab: Java Core**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs5-on",
+    "ten": "⭐ CS.5 — 🧪 Bài tập · bytecode, thứ tự khởi tạo, rò rỉ HashSet, lỗi bộ nhớ, đếm JIT, heap container",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs6-on",
+    "ten": "⭐ CS.6 — 🧪 Bài tập · composition, DI, dịch exception, test biên bằng tay và bằng Maven, luyện phỏng vấn",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs7-on",
+    "ten": "⭐ CS.7 — 🧪 Bài tập · tách báo cáo, sổ chính sách, Stack và Vector, builder, listener tự gỡ, khuôn nhập liệu",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/code-lab/java-core",
+    "ten": "Code Lab: Java Core",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Concurrency & I/O."
+  }
+ },
+ "Concurrency & I/O › Kiểm tra chặng: Concurrency & I/O": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz CS.4 — Hợp đồng đối tượng và bất biến (Object-Oriented Programming)\n- Quiz CS.5 — Bên trong JVM (Object-Oriented Programming)\n\n### Tự trả lời\n\n1. Vì sao vòng `while (!xong)` ở trên có thể không kết thúc? Quan hệ happens-before nào sửa được?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-cs4",
+    "ten": "⭐ Quiz CS.4 — Hợp đồng đối tượng và bất biến",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-cs5",
+    "ten": "⭐ Quiz CS.5 — Bên trong JVM",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRO192"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Concurrency & I/O › Thực hành chặng: Concurrency & I/O"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Concurrency & I/O, phần nào cần học lại."
+  }
+ },
+ "Database & Web Framework › Thực hành chặng: Database & Web Framework": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **5.5 — Thực hành + Thuật ngữ + Tóm tắt · JDBC thật sự: kết nối, PreparedStatement, ResultSet, giao dịch, DAO CRUD**: 7 bài tập Chương 5 có lời giải chạy thật trên Tomcat 10.1 + SQL Server: sửa một chuỗi kết nối hỏng, chọn Statement hay PreparedStatement và chặn SQL injection thật, đọc ResultSet đúng luật con trỏ và xử lý cột NULL, đóng.\n- **CS.1 — Bài tập: servlet → controller, server.xml → YAML, hai bean, cấu hình sai là dừng, profile, starter**: 6 bài tập ôn deck ⭐ Chuyên sâu 1 (bên trong Tomcat và con đường tới Spring), mỗi lời giải là một app Spring Boot 4.1 chạy thật có response và log thật: viết lại HelloServlet của PRJ301 thành @RestController giữ đúng từng.\n- **CS.2 — Bài tập: mã trạng thái REST, kiểm JSON, PRG, interceptor, thứ tự xử lý lỗi, biến đường dẫn**: 6 bài tập ôn deck ⭐ Chuyên sâu 2 (Spring MVC = DispatcherServlet), mỗi lời giải là một app Spring Boot 4.1 chạy thật có response thật: dựng tài nguyên REST /api/books trả đúng 200/201 + Location/204/400/404/409/405/415,.\n- **Code Lab: Spring Boot**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: REST APIs**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-on-ch5",
+    "ten": "5.5 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · JDBC thật sự: kết nối, PreparedStatement, ResultSet, giao dịch, DAO CRUD",
+    "nguon": "Java Web Application Development · Chương 5",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRJ301"
+   },
+   {
+    "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-cs1-on",
+    "ten": "⭐ CS.1 — 🧪 Bài tập: servlet → controller, server.xml → YAML, hai bean, cấu hình sai là dừng, profile, starter",
+    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRJ301"
+   },
+   {
+    "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-cs2-on",
+    "ten": "⭐ CS.2 — 🧪 Bài tập: mã trạng thái REST, kiểm JSON, PRG, interceptor, thứ tự xử lý lỗi, biến đường dẫn",
+    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRJ301"
+   },
+   {
+    "href": "/code-lab/spring-boot",
+    "ten": "Code Lab: Spring Boot",
+    "nguon": "169 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/rest-apis",
+    "ten": "Code Lab: REST APIs",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Database & Web Framework."
+  }
+ },
+ "Database & Web Framework › Kiểm tra chặng: Database & Web Framework": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz Ch.5 — JDBC: năm bước, PreparedStatement, ResultSet, giao dịch, driver (Java Web Application Development)\n- Quiz CS.1 — Bên trong Tomcat, IoC/DI, starter Spring Boot, auto-configuration, thứ tự cấu hình (Java Web Application Development)\n\n### Tự trả lời\n\n1. DI khác Service Locator thế nào? Vì sao constructor injection được ưa chuộng hơn field injection?\n2. Pool có 10 kết nối nhưng 50 request đồng thời cần database thì chuyện gì xảy ra?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-quiz-ch5",
+    "ten": "Quiz Ch.5 — JDBC: năm bước, PreparedStatement, ResultSet, giao dịch, driver",
+    "nguon": "Java Web Application Development · Chương 5",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRJ301"
+   },
+   {
+    "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-quiz-cs1",
+    "ten": "⭐ Quiz CS.1 — Bên trong Tomcat, IoC/DI, starter Spring Boot, auto-configuration, thứ tự cấu hình",
+    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRJ301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Database & Web Framework › Thực hành chặng: Database & Web Framework"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Database & Web Framework, phần nào cần học lại."
+  }
+ },
+ "Build Tools & Testing › Thực hành chặng: Build Tools & Testing": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **CS.8 — Bài tập · đua tiền phạt, deadlock chuyển tiền, quét song song, bảng điều khiển, sản xuất–tiêu thụ, in ra gì**: 6 bài tập ôn deck ⭐ Chuyên sâu 8 (đa luồng cơ bản), mỗi lời giải là chương trình Java chạy thật với output thật: hai quầy thu tiền phạt cùng lúc làm mất một khoản rồi sửa bằng synchronized và AtomicLong, chuyển tiền hai.\n- **CS.3 — Bài tập: DAO bằng JdbcClient, truy vấn Spring Data, N+1, Flyway V3, lỗi tự gọi, DTO**: 6 bài tập ôn deck ⭐ Chuyên sâu 3 (dữ liệu: JDBC → JdbcTemplate → Spring Data JPA), mỗi lời giải là một app Spring Boot 4.1 chạy thật trên PostgreSQL có response và log SQL thật: viết nốt HumanDAO của PRJ301 bằng JdbcClie.\n- **CS.4 — Bài tập · PBKDF2→BCrypt, bẫy @PreAuthorize, IDOR, CORS, filter JWT, CSRF cho SPA, quên secret**: 7 bài tập ôn deck ⭐ Chuyên sâu 4 (Bảo mật: Filter → Spring Security), mỗi lời giải là một app Spring Boot 4.1 / Spring Security 7.1 chạy thật có response thật: đưa tài khoản PBKDF2 của Assignment PRJ301 vào DelegatingPas.\n- **Code Lab: Java Core**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs8-on",
+    "ten": "⭐ CS.8 — 🧪 Bài tập · đua tiền phạt, deadlock chuyển tiền, quét song song, bảng điều khiển, sản xuất–tiêu thụ, in ra gì",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-cs3-on",
+    "ten": "⭐ CS.3 — 🧪 Bài tập: DAO bằng JdbcClient, truy vấn Spring Data, N+1, Flyway V3, lỗi tự gọi, DTO",
+    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRJ301"
+   },
+   {
+    "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-cs4-on",
+    "ten": "⭐ CS.4 — 🧪 Bài tập · PBKDF2→BCrypt, bẫy @PreAuthorize, IDOR, CORS, filter JWT, CSRF cho SPA, quên secret",
+    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRJ301"
+   },
+   {
+    "href": "/code-lab/java-core",
+    "ten": "Code Lab: Java Core",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Build Tools & Testing."
+  }
+ },
+ "Build Tools & Testing › Kiểm tra chặng: Build Tools & Testing": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz CS.6 — Thiết kế OO sẵn sàng Spring và phỏng vấn Java (Object-Oriented Programming)\n- Quiz CS.7 — SOLID và mẫu thiết kế (Object-Oriented Programming)\n\n### Tự trả lời\n\n1. `mvn package` chạy những pha nào?\n2. `@BeforeEach` khác `@BeforeAll` ở đâu?\n3. Stub và mock khác nhau thế nào về thứ được khẳng định?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-cs6",
+    "ten": "⭐ Quiz CS.6 — Thiết kế OO sẵn sàng Spring và phỏng vấn Java",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-cs7",
+    "ten": "⭐ Quiz CS.7 — SOLID và mẫu thiết kế",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRO192"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Build Tools & Testing › Thực hành chặng: Build Tools & Testing"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Build Tools & Testing, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: hệ thống quản lý mượn thiết bị bằng Java": {
+  "body": "**Vì sao cần:** Ghép OOP, collections, ngoại lệ, cơ sở dữ liệu và test vào một ứng dụng.\n\n### Yêu cầu\n\n- Mô hình lớp có luật\n- Lưu cơ sở dữ liệu qua Spring Boot hoặc JDBC\n- Xử lý lỗi thống nhất\n- Test đơn vị và tích hợp\n\n### Làm từng bước\n\n1. Thiết kế miền\n2. Viết lõi thuần Java có test\n3. Thêm tầng web và dữ liệu\n4. Đóng gói bằng Maven hoặc Gradle\n\n**Đạt khi:** luật mượn trả có test cho mọi ca biên, chạy được bằng một lệnh.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-0-2-cau-truc-du-an",
+    "ten": "0.2 — Giải phẫu một dự án Spring Boot",
+    "nguon": "Spring Boot · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-11-2-mockito",
+    "ten": "11.2 — Mockito: test đơn vị cho service",
+    "nguon": "Spring Boot · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/lab211",
+    "ten": "Code Lab: LAB211",
+    "nguon": "54 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/spring-boot",
+    "ten": "Code Lab: Spring Boot",
+    "nguon": "169 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 2100,
+   "batBuoc": true,
+   "lamDuoc": "Có ứng dụng Java hoàn chỉnh có test."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. equals và hashCode ảnh hưởng gì tới Set?\n2. Ngoại lệ nào nên là checked?\n3. Lớp nào đang làm quá nhiều việc?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: hệ thống quản lý mượn thiết bị bằng Java"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

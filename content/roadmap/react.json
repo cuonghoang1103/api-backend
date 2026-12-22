@@ -2060,5 +2060,764 @@
     "kieu": "code-lab"
    }
   ]
+ },
+ "Chuẩn bị › Thực hành chặng: Chuẩn bị": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 12 — Component & hook có kiểu**: Lab Chương 12 — viết một BookingForm có kiểu cho LabFlow: một hook useBookingForm giữ state form (mã lab, số ghế) với handler thay đổi có kiểu và submit() dựng một CreateBooking, cùng một component BookingFormView kiểu F.\n- **Mốc dự án 1 — App của bạn thành cây component có kiểu**: Mốc dự án 1/14 (sau Chương 1 — Component và props): App của bạn thành cây component có kiểu — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 14 — Bản production: xác thực, API client thật, bảo mật và deploy**: Mốc dự án 14/14 (sau Chương 14 — Lên production): Bản production: xác thực, API client thật, bảo mật và deploy — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: JavaScript**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: TypeScript**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-12-6-lab-form-co-kieu",
+    "ten": "Lab 12 — Component & hook có kiểu",
+    "nguon": "TypeScript · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-1",
+    "ten": "🛠 Mốc dự án 1 — App của bạn thành cây component có kiểu",
+    "nguon": "React · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-14",
+    "ten": "🛠 Mốc dự án 14 — Bản production: xác thực, API client thật, bảo mật và deploy",
+    "nguon": "React · Chương 14",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/javascript",
+    "ten": "Code Lab: JavaScript",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/typescript",
+    "ten": "Code Lab: TypeScript",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Chuẩn bị."
+  }
+ },
+ "Chuẩn bị › Kiểm tra chặng: Chuẩn bị": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.4 — Kiểm tra Mục 0: cài đặt, JSX và JavaScript qua tình huống thật (React)\n- Kiểm tra Chương 12 — 10 câu tình huống (TypeScript)\n\n### Tự trả lời\n\n1. `[1,2,3].map(x => x * 2)` trả về gì, và mảng gốc có đổi không?\n2. Khác biệt giữa `npm run dev` và `npm run build` là gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-0-4-kiem-tra",
+    "ten": "0.4 — Kiểm tra Mục 0: cài đặt, JSX và JavaScript qua tình huống thật",
+    "nguon": "React · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-12-5-quiz",
+    "ten": "Kiểm tra Chương 12 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 12",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Chuẩn bị › Thực hành chặng: Chuẩn bị"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Chuẩn bị, phần nào cần học lại."
+  }
+ },
+ "Component & Rendering › Thực hành chặng: Component & Rendering": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 2 — Màn hình chính biết phản hồi**: Mốc dự án 2/14 (sau Chương 2 — State và sự kiện): Màn hình chính biết phản hồi — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 11 — Nâng cấp từ bên trong: danh tính, ref, portal, ranh giới lỗi**: Mốc dự án 11/14 (sau Chương 11 — React bên trong): Nâng cấp từ bên trong: danh tính, ref, portal, ranh giới lỗi — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 4 — Đồng bộ với thế giới bên ngoài — và bỏ effect không cần**: Mốc dự án 4/14 (sau Chương 4 — Effect): Đồng bộ với thế giới bên ngoài — và bỏ effect không cần — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: React**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Màn hình chính biết phản hồi",
+    "nguon": "React · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-11",
+    "ten": "🛠 Mốc dự án 11 — Nâng cấp từ bên trong: danh tính, ref, portal, ranh giới lỗi",
+    "nguon": "React · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-4",
+    "ten": "🛠 Mốc dự án 4 — Đồng bộ với thế giới bên ngoài — và bỏ effect không cần",
+    "nguon": "React · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/react",
+    "ten": "Code Lab: React",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Component & Rendering."
+  }
+ },
+ "Component & Rendering › Kiểm tra chặng: Component & Rendering": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.5 — Kiểm tra Chương 1 (React)\n- 2.6 — Kiểm tra Chương 2 (React)\n\n### Tự trả lời\n\n1. JSX được biến thành gì sau khi biên dịch?\n2. Con có được gán `props.x = 5` không? Vì sao?\n3. Render khác commit ở điểm nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-1-5-kiem-tra",
+    "ten": "1.5 — Kiểm tra Chương 1",
+    "nguon": "React · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-2-6-kiem-tra",
+    "ten": "2.6 — Kiểm tra Chương 2",
+    "nguon": "React · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Component & Rendering › Thực hành chặng: Component & Rendering"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Component & Rendering, phần nào cần học lại."
+  }
+ },
+ "Hooks › Thực hành chặng: Hooks": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 8 — Hiệu năng có số đo và một app ai cũng dùng được**: Mốc dự án 8/14 (sau Chương 8 — Hiệu năng và khả năng tiếp cận): Hiệu năng có số đo và một app ai cũng dùng được — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 5 — State dùng chung đúng chỗ: context, reducer, store và URL**: Mốc dự án 5/14 (sau Chương 5 — Chia sẻ state): State dùng chung đúng chỗ: context, reducer, store và URL — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 13 — Kiến trúc: mẫu dùng lại, danh sách dài, HTML an toàn, i18n**: Mốc dự án 13/14 (sau Chương 13 — Mẫu thiết kế & kiến trúc): Kiến trúc: mẫu dùng lại, danh sách dài, HTML an toàn, i18n — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: React**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-8",
+    "ten": "🛠 Mốc dự án 8 — Hiệu năng có số đo và một app ai cũng dùng được",
+    "nguon": "React · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-5",
+    "ten": "🛠 Mốc dự án 5 — State dùng chung đúng chỗ: context, reducer, store và URL",
+    "nguon": "React · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-13",
+    "ten": "🛠 Mốc dự án 13 — Kiến trúc: mẫu dùng lại, danh sách dài, HTML an toàn, i18n",
+    "nguon": "React · Chương 13",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/react",
+    "ten": "Code Lab: React",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Hooks."
+  }
+ },
+ "Hooks › Kiểm tra chặng: Hooks": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.5 — Kiểm tra Chương 4 (React)\n- 8.5 — Kiểm tra Chương 8: số đo đã nói gì (React)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-4-5-kiem-tra",
+    "ten": "4.5 — Kiểm tra Chương 4",
+    "nguon": "React · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-8-5-kiem-tra",
+    "ten": "8.5 — Kiểm tra Chương 8: số đo đã nói gì",
+    "nguon": "React · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Hooks › Thực hành chặng: Hooks"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Hooks, phần nào cần học lại."
+  }
+ },
+ "State Management › Thực hành chặng: State Management": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Exercise 24 — Giới thiệu Redux**: Cài @reduxjs/toolkit + react-redux, tạo counterSlice, configureStore, bọc Provider, và nối counter bằng useSelector/useDispatch.\n- **Exercise 25 — Redux Thunk (async + logger)**: Viết một thunk async (fetch dữ liệu bằng axios, dispatch start/success/failure) và thêm logger middleware in log mọi action lên store.\n- **Lab 12.1 — Slice giỏ hàng bằng Redux Toolkit: reducer, prepare & selector ghi nhớ**: Viết cartSlice (addItem gộp số lượng, changeQty về 0 thì xoá, removeItem, applyCoupon có prepare, clearCart) + selector suy ra (count, subtotal, total có mã giảm giá) bằng createSelector — chạy store bằng Node, tự kiểm 1.\n- **Code Lab: React**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-12-ex24-intro-redux",
+    "ten": "Exercise 24 — Giới thiệu Redux",
+    "nguon": "Front-End Web Development with React · Chương 12",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-12-ex25-redux-thunk",
+    "ten": "Exercise 25 — Redux Thunk (async + logger)",
+    "nguon": "Front-End Web Development with React · Chương 12",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-12-lab1-cart-slice-selectors",
+    "ten": "Lab 12.1 — Slice giỏ hàng bằng Redux Toolkit: reducer, prepare & selector ghi nhớ",
+    "nguon": "Front-End Web Development with React · Chương 12",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/code-lab/react",
+    "ten": "Code Lab: React",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng State Management."
+  }
+ },
+ "State Management › Kiểm tra chặng: State Management": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.6 — Kiểm tra Chương 5 (React)\n- 14.6 — Kiểm tra chương 14 (Next.js: The React Framework)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-5-6-kiem-tra",
+    "ten": "5.6 — Kiểm tra Chương 5",
+    "nguon": "React · Chương 5",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/nextjs/learn?lessonSlug=nextjs-14-6-quiz",
+    "ten": "14.6 — Kiểm tra chương 14",
+    "nguon": "Next.js: The React Framework · Chương 14",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "State Management › Thực hành chặng: State Management"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng State Management, phần nào cần học lại."
+  }
+ },
+ "Routing › Thực hành chặng: Routing": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 7 — Trang, layout, chặn truy cập và cấu trúc mở rộng được**: Mốc dự án 7/14 (sau Chương 7 — Định tuyến và cấu trúc): Trang, layout, chặn truy cập và cấu trúc mở rộng được — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: React**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Trang, layout, chặn truy cập và cấu trúc mở rộng được",
+    "nguon": "React · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/react",
+    "ten": "Code Lab: React",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Routing."
+  }
+ },
+ "Routing › Kiểm tra chặng: Routing": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 7.6 — Kiểm tra Chương 7 (React)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-7-6-kiem-tra",
+    "ten": "7.6 — Kiểm tra Chương 7",
+    "nguon": "React · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Routing › Thực hành chặng: Routing"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Routing, phần nào cần học lại."
+  }
+ },
+ "Viết CSS trong React › Thực hành chặng: Viết CSS trong React": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 12 — Hệ thống thiết kế nhỏ và chế độ tối**: Mốc dự án 12/15 — áp kiến thức Chương 12 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: Tailwind CSS**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-12",
+    "ten": "🛠 Mốc dự án 12 — Hệ thống thiết kế nhỏ và chế độ tối",
+    "nguon": "Nền tảng Lập trình Web · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/tailwind-css",
+    "ten": "Code Lab: Tailwind CSS",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Viết CSS trong React."
+  }
+ },
+ "Viết CSS trong React › Kiểm tra chặng: Viết CSS trong React": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 13.6 — Kiểm tra chương 13 (Next.js: The React Framework)\n- 13.5 — Kiểm tra Chương 13 (React)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/nextjs/learn?lessonSlug=nextjs-13-6-quiz",
+    "ten": "13.6 — Kiểm tra chương 13",
+    "nguon": "Next.js: The React Framework · Chương 13",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-13-5-kiem-tra",
+    "ten": "13.5 — Kiểm tra Chương 13",
+    "nguon": "React · Chương 13",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Viết CSS trong React › Thực hành chặng: Viết CSS trong React"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Viết CSS trong React, phần nào cần học lại."
+  }
+ },
+ "Component / Headless Libraries › Thực hành chặng: Component / Headless Libraries": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 13 — Kiến trúc: mẫu dùng lại, danh sách dài, HTML an toàn, i18n**: Mốc dự án 13/14 (sau Chương 13 — Mẫu thiết kế & kiến trúc): Kiến trúc: mẫu dùng lại, danh sách dài, HTML an toàn, i18n — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 8 — Hiệu năng có số đo và một app ai cũng dùng được**: Mốc dự án 8/14 (sau Chương 8 — Hiệu năng và khả năng tiếp cận): Hiệu năng có số đo và một app ai cũng dùng được — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 12 — Component & hook có kiểu**: Lab Chương 12 — viết một BookingForm có kiểu cho LabFlow: một hook useBookingForm giữ state form (mã lab, số ghế) với handler thay đổi có kiểu và submit() dựng một CreateBooking, cùng một component BookingFormView kiểu F.\n- **Code Lab: Tailwind CSS**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-13",
+    "ten": "🛠 Mốc dự án 13 — Kiến trúc: mẫu dùng lại, danh sách dài, HTML an toàn, i18n",
+    "nguon": "React · Chương 13",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-8",
+    "ten": "🛠 Mốc dự án 8 — Hiệu năng có số đo và một app ai cũng dùng được",
+    "nguon": "React · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-12-6-lab-form-co-kieu",
+    "ten": "Lab 12 — Component & hook có kiểu",
+    "nguon": "TypeScript · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/tailwind-css",
+    "ten": "Code Lab: Tailwind CSS",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Component / Headless Libraries."
+  }
+ },
+ "Component / Headless Libraries › Kiểm tra chặng: Component / Headless Libraries": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.6 — Kiểm tra Chương 4 (Tailwind CSS)\n- 3.6 — Kiểm tra Chương 3 (Tailwind CSS)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/tailwind-css/learn?lessonSlug=tw-4-6-quiz",
+    "ten": "4.6 — Kiểm tra Chương 4",
+    "nguon": "Tailwind CSS · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/tailwind-css/learn?lessonSlug=tw-3-6-quiz",
+    "ten": "3.6 — Kiểm tra Chương 3",
+    "nguon": "Tailwind CSS · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Component / Headless Libraries › Thực hành chặng: Component / Headless Libraries"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Component / Headless Libraries, phần nào cần học lại."
+  }
+ },
+ "Testing › Thực hành chặng: Testing": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 7 — Hành trình đầu-cuối: diệt 8 đột biến trong app, form đăng nhập và server**: Lab Chương 7, thang chấm 10 điểm: viết e2e/dang-nhap.spec.js và e2e/dat-phong.spec.js bằng Playwright; script dot-bien-7.mjs cài 8 bug ở chỗ nối mà không unit test nào chạm tới (nhầm vai trò, đăng xuất không xoá phiên, t.\n- **Mốc dự án 9 — Test bắt được lỗi thật**: Mốc dự án 9/14 (sau Chương 9 — Test React): Test bắt được lỗi thật — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 1 — Test luật LabFlow Lite và diệt 8 đột biến**: Lab Chương 1 có thang chấm 10 điểm: viết trọn bộ test cho luật LabFlow Lite (checkSlot, BR-05, BR-06, parseTime/formatTime), rồi script dot-bien.mjs cài 8 bug từng con một — bộ test tốt phải đỏ với cả 8. Có output thật c.\n- **Code Lab: Testing — Luyện viết test, chấm bằng đột biến**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-7-5-lab-e2e",
+    "ten": "Lab 7 — Hành trình đầu-cuối: diệt 8 đột biến trong app, form đăng nhập và server",
+    "nguon": "Testing · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-9",
+    "ten": "🛠 Mốc dự án 9 — Test bắt được lỗi thật",
+    "nguon": "React · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-1-5-lab-quy-tac",
+    "ten": "Lab 1 — Test luật LabFlow Lite và diệt 8 đột biến",
+    "nguon": "Testing · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/testing-practice",
+    "ten": "Code Lab: Testing — Luyện viết test, chấm bằng đột biến",
+    "nguon": "55 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Testing."
+  }
+ },
+ "Testing › Kiểm tra chặng: Testing": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 7 — 10 câu tình huống (Testing)\n- 9.5 — Kiểm tra Chương 9 (React)\n\n### Tự trả lời\n\n1. Vì sao `await expect(locator).toBeVisible()` ổn định hơn kiểm một lần rồi so sánh?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-7-6-quiz",
+    "ten": "Kiểm tra Chương 7 — 10 câu tình huống",
+    "nguon": "Testing · Chương 7",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-9-5-kiem-tra",
+    "ten": "9.5 — Kiểm tra Chương 9",
+    "nguon": "React · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Testing › Thực hành chặng: Testing"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Testing, phần nào cần học lại."
+  }
+ },
+ "Gọi API › Thực hành chặng: Gọi API": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 6 — Dữ liệu server qua TanStack Query**: Mốc dự án 6/14 (sau Chương 6 — Lấy dữ liệu): Dữ liệu server qua TanStack Query — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Exercise 26 — Dựng server bằng json-server**: Cài json-server, tạo db.json, chạy REST API giả (GET/POST/PUT/DELETE) và phục vụ nội dung tĩnh từ thư mục public — backend cho các bài fetch/axios.\n- **Exercise 27 — Axios (fetch & hiển thị)**: Dựng AxiosDemo: fetch dữ liệu bằng axios trong useEffect với loading/error/data, và mở rộng sang POST/PUT/DELETE.\n- **Code Lab: GraphQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Socket.IO & Realtime**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-6",
+    "ten": "🛠 Mốc dự án 6 — Dữ liệu server qua TanStack Query",
+    "nguon": "React · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-11-ex26-json-server",
+    "ten": "Exercise 26 — Dựng server bằng json-server",
+    "nguon": "Front-End Web Development with React · Chương 11",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-11-ex27-axios",
+    "ten": "Exercise 27 — Axios (fetch & hiển thị)",
+    "nguon": "Front-End Web Development with React · Chương 11",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/code-lab/graphql",
+    "ten": "Code Lab: GraphQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/socket-io",
+    "ten": "Code Lab: Socket.IO & Realtime",
+    "nguon": "120 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Gọi API."
+  }
+ },
+ "Gọi API › Kiểm tra chặng: Gọi API": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.5 — Kiểm tra Chương 6: lấy dữ liệu (React)\n- Quiz chương 11 (Front-End Web Development with React)\n\n### Tự trả lời\n\n1. `status` và `fetchStatus` khác nhau thế nào? Khi nào dữ liệu có sẵn mà vẫn đang `fetching`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-6-5-kiem-tra",
+    "ten": "6.5 — Kiểm tra Chương 6: lấy dữ liệu",
+    "nguon": "React · Chương 6",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-11-quiz",
+    "ten": "Quiz chương 11",
+    "nguon": "Front-End Web Development with React · Chương 11",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "FER202"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Gọi API › Thực hành chặng: Gọi API"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Gọi API, phần nào cần học lại."
+  }
+ },
+ "Forms & Validation › Thực hành chặng: Forms & Validation": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 3 — Form tạo và sửa đủ chuẩn để phát hành**: Mốc dự án 3/14 (sau Chương 3 — Form): Form tạo và sửa đủ chuẩn để phát hành — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 13 — Schema là nguồn sự thật duy nhất**: Lab Chương 13 — viết createBooking(raw: unknown) cho LabFlow: một schema Zod validate body đến, kiểu suy ra của nó là BookingInput duy nhất, và hàm trả một kết quả có kiểu ({ success: true; data } | { success: false; err.\n- **Code Lab: React**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-3",
+    "ten": "🛠 Mốc dự án 3 — Form tạo và sửa đủ chuẩn để phát hành",
+    "nguon": "React · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-13-6-lab-schema-nguon-su-that",
+    "ten": "Lab 13 — Schema là nguồn sự thật duy nhất",
+    "nguon": "TypeScript · Chương 13",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/react",
+    "ten": "Code Lab: React",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Forms & Validation."
+  }
+ },
+ "Forms & Validation › Kiểm tra chặng: Forms & Validation": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 3.5 — Kiểm tra Chương 3: form (React)\n- 16.6 — Kiểm tra chương 16 (Next.js: The React Framework)\n\n### Tự trả lời\n\n1. Vì sao RHF ít render lại hơn cách `useState` + `onChange`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-3-5-kiem-tra",
+    "ten": "3.5 — Kiểm tra Chương 3: form",
+    "nguon": "React · Chương 3",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/nextjs/learn?lessonSlug=nextjs-16-6-quiz",
+    "ten": "16.6 — Kiểm tra chương 16",
+    "nguon": "Next.js: The React Framework · Chương 16",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Forms & Validation › Thực hành chặng: Forms & Validation"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Forms & Validation, phần nào cần học lại."
+  }
+ },
+ "Animation, Error Boundary & Suspense › Thực hành chặng: Animation, Error Boundary & Suspense": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 12 — React 19 ở chỗ giúp được người dùng**: Mốc dự án 12/14 (sau Chương 12 — React 19 & concurrent): React 19 ở chỗ giúp được người dùng — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Exercise 23 — Lazy loading (tính năng User & Post)**: Lazy-load hai tính năng User và Post (mỗi cái fetch từ API), bọc trong Suspense với fallback — thấy bundle chỉ tải khi cần.\n- **Mốc dự án 10 — Tải lười các trang nặng**: Mốc dự án 10/13: Tải lười các trang nặng. Áp kiến thức Chương 10 — Tách code vào đề tài đã chọn — yêu cầu bắt buộc, nâng cao, \"Đạt khi\", khung mẫu, gợi ý theo tầng, nộp link repo + ảnh.\n- **Code Lab: React**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-12",
+    "ten": "🛠 Mốc dự án 12 — React 19 ở chỗ giúp được người dùng",
+    "nguon": "React · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-10-ex23-lazy",
+    "ten": "Exercise 23 — Lazy loading (tính năng User & Post)",
+    "nguon": "Front-End Web Development with React · Chương 10",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-moc-10",
+    "ten": "🛠 Mốc dự án 10 — Tải lười các trang nặng",
+    "nguon": "Front-End Web Development with React · Chương 10",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/code-lab/react",
+    "ten": "Code Lab: React",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Animation, Error Boundary & Suspense."
+  }
+ },
+ "Animation, Error Boundary & Suspense › Kiểm tra chặng: Animation, Error Boundary & Suspense": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 11.6 — Kiểm tra Chương 11 (React)\n- 12.5 — Kiểm tra Chương 12 (React)\n\n### Tự trả lời\n\n1. Điều gì xảy ra khi một component con trong `<Suspense>` \"treo\"?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-11-6-kiem-tra",
+    "ten": "11.6 — Kiểm tra Chương 11",
+    "nguon": "React · Chương 11",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-12-5-kiem-tra",
+    "ten": "12.5 — Kiểm tra Chương 12",
+    "nguon": "React · Chương 12",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Animation, Error Boundary & Suspense › Thực hành chặng: Animation, Error Boundary & Suspense"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Animation, Error Boundary & Suspense, phần nào cần học lại."
+  }
+ },
+ "Framework & Mobile › Thực hành chặng: Framework & Mobile": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 7 — Trang, layout, chặn truy cập và cấu trúc mở rộng được**: Mốc dự án 7/14 (sau Chương 7 — Định tuyến và cấu trúc): Trang, layout, chặn truy cập và cấu trúc mở rộng được — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: React Native**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Next.js**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Trang, layout, chặn truy cập và cấu trúc mở rộng được",
+    "nguon": "React · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/react-native",
+    "ten": "Code Lab: React Native",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/nextjs",
+    "ten": "Code Lab: Next.js",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Framework & Mobile."
+  }
+ },
+ "Framework & Mobile › Kiểm tra chặng: Framework & Mobile": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.6 — Kiểm tra chương 8 (Next.js: The React Framework)\n- 17.6 — Kiểm tra chương 17 (Next.js: The React Framework)\n\n### Tự trả lời\n\n1. Server Component và Client Component khác nhau thế nào về nơi chạy và JavaScript gửi xuống?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/nextjs/learn?lessonSlug=nextjs-8-6-quiz",
+    "ten": "8.6 — Kiểm tra chương 8",
+    "nguon": "Next.js: The React Framework · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/nextjs/learn?lessonSlug=nextjs-17-6-quiz",
+    "ten": "17.6 — Kiểm tra chương 17",
+    "nguon": "Next.js: The React Framework · Chương 17",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Framework & Mobile › Thực hành chặng: Framework & Mobile"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Framework & Mobile, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: ứng dụng quản lý có dữ liệu máy chủ": {
+  "body": "**Vì sao cần:** Phần khó của React là dữ liệu, trạng thái và hiệu năng, không phải JSX.\n\n### Yêu cầu\n\n- Danh sách có tìm, lọc, phân trang trên địa chỉ\n- Form tạo và sửa có kiểm dữ liệu\n- Dữ liệu máy chủ có cache\n- Test\n\n### Làm từng bước\n\n1. Dựng route và khung\n2. Làm danh sách với đủ trạng thái\n3. Thêm form\n4. Đo số lần vẽ lại, sửa chỗ đáng sửa\n5. Viết test\n\n**Đạt khi:** tải lại trang giữ nguyên bộ lọc, mất mạng báo lỗi đúng, test xanh.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-10-4-tong-ket",
+    "ten": "10.4 — Build, deploy, checklist cả khoá và rubric tự chấm",
+    "nguon": "React · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-14-2-api-that",
+    "ten": "14.2 — API thật: hết giờ, thử lại, mất mạng, idempotency, báo lỗi, biến môi trường Vite",
+    "nguon": "React · Chương 14",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/fer202-practice",
+    "ten": "Code Lab: FER202 — Luyện tập",
+    "nguon": "276 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1800,
+   "batBuoc": true,
+   "lamDuoc": "Có ứng dụng React hoàn chỉnh với dữ liệu máy chủ."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. State nào đáng lẽ tính được?\n2. Vì sao danh sách cần key ổn định?\n3. Bạn đã bỏ được effect nào?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: ứng dụng quản lý có dữ liệu máy chủ"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

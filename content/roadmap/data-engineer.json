@@ -529,5 +529,904 @@
     "ma": "TBI301c"
    }
   ]
+ },
+ "_chang": {
+  "Nền tảng": {
+   "tenNgan": "Nền tảng"
+  },
+  "Mô hình hoá & Kho dữ liệu": {
+   "tenNgan": "Mô hình & kho dữ liệu"
+  },
+  "Ingest: Batch, CDC & Streaming": {
+   "tenNgan": "Nạp dữ liệu"
+  },
+  "Dữ liệu lớn & Lakehouse": {
+   "tenNgan": "Dữ liệu lớn"
+  },
+  "Điều phối, Chất lượng & Vận hành": {
+   "tenNgan": "Điều phối & vận hành"
+  }
+ },
+ "Nền tảng › Python cho công việc dữ liệu": {
+  "body": "**Vì sao cần:** Phần lớn mã nối các hệ dữ liệu viết bằng Python.\n\n### Ý chính\n\n- Đọc theo luồng, không nạp hết\n- Hàm thuần để test được\n- Kiểu và lỗi rõ ràng\n\n### Lỗi hay gặp\n\n- `read()` cả tệp 5 GB\n\n### Làm ngay (60 phút)\n\nViết chương trình đọc CSV 1 triệu dòng, lọc dòng hỏng ra tệp riêng, ghi kết quả, dùng bộ nhớ ổn định.\n\n**Đạt khi:** Bộ nhớ không tăng theo kích thước tệp, số dòng vào bằng tốt cộng hỏng.\n\n### Tự kiểm tra\n\n1. Generator giúp gì?\n2. Dòng hỏng nên bỏ hay dừng?",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-2-1",
+    "ten": "2.1 — Đọc tệp: CSV, JSON và các định dạng khác mà không sai âm thầm",
+    "nguon": "Data Science · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/code-lab/python",
+    "ten": "python",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Viết được bước xử lý tệp lớn bền."
+  }
+ },
+ "Nền tảng › Gọi API nguồn cho đúng": {
+  "body": "**Vì sao cần:** Nguồn dữ liệu hay phân trang, giới hạn tốc độ và lỗi giữa chừng.\n\n### Ý chính\n\n- Phân trang bằng con trỏ\n- Chờ tăng dần khi bị giới hạn\n- Lưu bản thô trước khi biến đổi\n\n### Lỗi hay gặp\n\n- Mất trang cuối\n- Thử lại liên tục không nghỉ\n\n### Làm ngay (50 phút)\n\nKéo dữ liệu từ một API công khai có phân trang, dừng giữa chừng rồi chạy tiếp từ chỗ dở.\n\n**Đạt khi:** Không thiếu, không trùng bản ghi sau khi chạy tiếp.\n\n### Tự kiểm tra\n\n1. Lưu vị trí ở đâu?\n2. Vì sao giữ bản thô?",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-2-2",
+    "ten": "2.2 — API web: JSON, phân trang và làm phẳng dữ liệu lồng nhau",
+    "nguon": "Data Science · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-3-1-offset",
+    "ten": "3.1 — Phân trang offset và vấn đề của nó: limit, thứ tự ổn định, trùng dòng, trang sâu",
+    "nguon": "API & System Design · Chương 3",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Kéo dữ liệu từ API không thiếu không trùng."
+  }
+ },
+ "Nền tảng › Thiết kế cơ sở dữ liệu nguồn": {
+  "body": "**Vì sao cần:** Không hiểu bảng nguồn thì kho dữ liệu sẽ sai một cách tự tin.\n\n### Ý chính\n\n- Khoá, chuẩn hoá, ràng buộc\n- Cột thời gian cập nhật là vàng\n- Xoá mềm hay xoá thật\n\n### Lỗi hay gặp\n\n- Tin cột `updated_at` mà không kiểm\n\n### Làm ngay (45 phút)\n\nVẽ lược đồ một ứng dụng 8 bảng, ghi cột nào dùng để nạp tăng dần và rủi ro.\n\n**Đạt khi:** Mỗi bảng có cách phát hiện thêm, sửa, xoá.\n\n### Tự kiểm tra\n\n1. Bảng không có thời gian cập nhật thì làm sao?\n2. Xoá thật thì phát hiện bằng gì?",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-3-1-khoa-chinh",
+    "ten": "3.1 — Khoá chính: danh tính của một dòng",
+    "nguon": "PostgreSQL · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-3-2-khoa-ngoai",
+    "ten": "3.2 — Khoá ngoại & toàn vẹn tham chiếu",
+    "nguon": "PostgreSQL · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tbi301c-technology-for-bi-analysts/learn?lessonSlug=tbi301c-ts-1-2",
+    "ten": "1.2 — Kiến trúc BI: OLTP, kho dữ liệu, data lake và lakehouse",
+    "nguon": "Technology for BI Analysts · Chương 1",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "TBI301c"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Đánh giá được bảng nguồn trước khi nạp."
+  }
+ },
+ "Nền tảng › Linux, Docker và Git đủ dùng": {
+  "body": "**Vì sao cần:** Đường ống chạy trên máy chủ, không chạy trên máy bạn.\n\n### Ý chính\n\n- Đóng gói bằng Docker\n- Bí mật qua biến môi trường\n- Script chạy lại được\n\n### Lỗi hay gặp\n\n- Ghi mật khẩu vào notebook\n\n### Làm ngay (45 phút)\n\nĐóng gói chương trình CSV vào ảnh Docker, chạy với tệp gắn từ ngoài, bí mật truyền qua biến.\n\n**Đạt khi:** Máy khác chạy ra cùng kết quả bằng một lệnh.\n\n### Tự kiểm tra\n\n1. Tệp kết quả nằm đâu khi container xoá?\n2. Phiên bản thư viện khoá ở đâu?",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-4-1-dockerfile-dau-tien",
+    "ten": "4.1 — Dockerfile đầu tiên, và ngữ cảnh dựng",
+    "nguon": "Docker · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-7-1-ba-cach-gan",
+    "ten": "7.1 — Vì sao container quên, và ba cách chữa",
+    "nguon": "Docker · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-6-1-bien-thay-the-lenh",
+    "ten": "6.1 — Biến, thay thế lệnh và số học",
+    "nguon": "Linux & Bash · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-1-3-vong-lap-hang-ngay",
+    "ten": "1.3 — Vòng lặp hằng ngày: add, commit, diff — và add -p",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Đóng gói được một bước dữ liệu."
+  }
+ },
+ "Mô hình hoá & Kho dữ liệu › Chọn mức chi tiết của bảng sự kiện": {
+  "body": "**Vì sao cần:** Chọn sai mức chi tiết thì mọi phép cộng sau đó sai.\n\n### Ý chính\n\n- Một dòng là một cái gì, viết thành câu\n- Không trộn hai mức\n- Số cộng được và không cộng được\n\n### Lỗi hay gặp\n\n- Để đơn hàng và dòng hàng chung một bảng\n\n### Làm ngay (40 phút)\n\nViết câu mức chi tiết cho ba bảng: bán hàng, tồn kho, lượt truy cập. Chỉ ra số nào cộng qua ngày được.\n\n**Đạt khi:** Ba câu rõ, chỉ đúng tồn kho không cộng qua ngày.\n\n### Tự kiểm tra\n\n1. Tỉ lệ có cộng được không?\n2. Đổi mức sau khi đã nạp thì sao?",
+  "lessons": [
+   {
+    "href": "/courses/tbi301c-technology-for-bi-analysts/learn?lessonSlug=tbi301c-ts-2-1",
+    "ten": "2.1 — Bảng sự kiện, chiều và lược đồ sao",
+    "nguon": "Technology for BI Analysts · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "TBI301c"
+   },
+   {
+    "href": "/courses/tbi301c-technology-for-bi-analysts/learn?lessonSlug=tbi301c-ts-2-2",
+    "ten": "2.2 — Mức chi tiết và các loại bảng sự kiện",
+    "nguon": "Technology for BI Analysts · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "TBI301c"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Tuyên bố đúng mức chi tiết cho bảng sự kiện."
+  }
+ },
+ "Mô hình hoá & Kho dữ liệu › Chiều thay đổi theo thời gian": {
+  "body": "**Vì sao cần:** Khách đổi thành phố thì doanh thu tháng trước thuộc thành phố nào?\n\n### Ý chính\n\n- Loại 1 ghi đè, loại 2 giữ lịch sử\n- Khoá thay thế, ngày hiệu lực\n- Chọn theo câu hỏi kinh doanh\n\n### Lỗi hay gặp\n\n- Giữ lịch sử mọi cột\n\n### Làm ngay (50 phút)\n\nViết SQL nạp chiều khách hàng loại 2. Đổi thành phố của một khách hai lần rồi hỏi doanh thu theo từng thời điểm.\n\n**Đạt khi:** Tổng doanh thu không đổi dù hỏi theo cách nào.\n\n### Tự kiểm tra\n\n1. Nạp lại cùng tệp thì có thêm dòng không?\n2. Cột nào không đáng giữ lịch sử?",
+  "lessons": [
+   {
+    "href": "/courses/tbi301c-technology-for-bi-analysts/learn?lessonSlug=tbi301c-ts-2-3",
+    "ten": "2.3 — Chiều thay đổi chậm và chiều dùng chung",
+    "nguon": "Technology for BI Analysts · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "TBI301c"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "sql",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Giữ được lịch sử của một chiều."
+  }
+ },
+ "Mô hình hoá & Kho dữ liệu › Kimball, Inmon, Data Vault": {
+  "body": "**Vì sao cần:** Biết để đọc được hệ thống có sẵn, không phải để tranh luận.\n\n### Ý chính\n\n- Kimball bắt đầu từ câu hỏi\n- Inmon bắt đầu từ mô hình chung\n- Data Vault cho nguồn hay đổi\n\n### Lỗi hay gặp\n\n- Chọn cách phức tạp nhất cho nhóm ba người\n\n### Làm ngay (30 phút)\n\nVới một công ty 5 nguồn và 3 người dữ liệu, chọn một cách và viết 5 câu lý do.\n\n**Đạt khi:** Nêu được điều kiện khiến bạn đổi ý.\n\n### Tự kiểm tra\n\n1. Cách nào ra báo cáo đầu tiên nhanh nhất?\n2. Trả giá ở đâu?",
+  "lessons": [
+   {
+    "href": "/courses/tbi301c-technology-for-bi-analysts/learn?lessonSlug=tbi301c-ts-2-4",
+    "ten": "2.4 — So sánh Kimball, Inmon, snowflake và data vault",
+    "nguon": "Technology for BI Analysts · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "TBI301c"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": false,
+   "lamDuoc": "Đọc và chọn được cách mô hình hoá."
+  }
+ },
+ "Mô hình hoá & Kho dữ liệu › Hàm cửa sổ cho phân tích": {
+  "body": "**Vì sao cần:** Xếp hạng, cộng dồn, so với kỳ trước: việc hằng ngày của người làm dữ liệu.\n\n### Ý chính\n\n- `PARTITION BY`, `ORDER BY`, khung\n- `ROW_NUMBER` để bỏ trùng\n- `LAG` để so kỳ trước\n\n### Lỗi hay gặp\n\n- Quên khung mặc định khi có giá trị bằng nhau\n\n### Làm ngay (50 phút)\n\nViết ba truy vấn: bỏ bản ghi trùng giữ bản mới nhất, doanh thu cộng dồn, tăng trưởng so tháng trước.\n\n**Đạt khi:** Khớp với tính tay trên 12 dòng.\n\n### Tự kiểm tra\n\n1. `RANK` khác `DENSE_RANK` thế nào?\n2. Tháng không có đơn thì sao?",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-8-1-window-la-gi",
+    "ten": "8.1 — Hàm cửa sổ là gì: tổng hợp mà không gộp dòng",
+    "nguon": "PostgreSQL · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tbi301c-technology-for-bi-analysts/learn?lessonSlug=tbi301c-ts-4-3",
+    "ten": "4.3 — Hàm cửa sổ cho phân tích",
+    "nguon": "Technology for BI Analysts · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "TBI301c"
+   },
+   {
+    "href": "/code-lab/postgresql-practice",
+    "ten": "postgresql-practice",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Viết được truy vấn phân tích theo thời gian."
+  }
+ },
+ "Mô hình hoá & Kho dữ liệu › Dự án: kho dữ liệu nhỏ cho cửa hàng": {
+  "body": "**Vì sao cần:** Ghép nguồn, mô hình sao và báo cáo thành thứ người khác dùng được.\n\n### Ý chính\n\n- Ba lớp: thô, sạch, phục vụ\n- Một bảng sự kiện, bốn chiều\n- Năm câu hỏi kinh doanh\n\n### Lỗi hay gặp\n\n- Báo cáo đọc thẳng bảng thô\n\n### Làm ngay (180 phút)\n\nDựng trên PostgreSQL bằng Docker, nạp 100.000 đơn, trả lời năm câu hỏi bằng SQL.\n\n**Đạt khi:** Tổng doanh thu ở lớp phục vụ khớp nguồn tới từng đồng.\n\n### Tự kiểm tra\n\n1. Câu hỏi nào khó trả lời, vì mô hình hay vì dữ liệu?\n2. Thêm nguồn thứ hai đổi gì?",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-16-1-prisma-migration",
+    "ten": "16.1 — Prisma và migration, nhìn từ phía cơ sở dữ liệu",
+    "nguon": "PostgreSQL · Chương 16",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/postgresql-practice",
+    "ten": "postgresql-practice",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 180,
+   "batBuoc": true,
+   "lamDuoc": "Có một kho dữ liệu nhỏ đối soát được."
+  }
+ },
+ "Ingest: Batch, CDC & Streaming › Nạp tăng dần và chạy lại an toàn": {
+  "body": "**Vì sao cần:** Đường ống nào cũng sẽ hỏng giữa chừng. Câu hỏi là chạy lại có trùng không.\n\n### Ý chính\n\n- Mốc nước cao\n- `INSERT … ON CONFLICT` hoặc thay cả phân vùng\n- Bản ghi đến muộn cần cửa sổ đọc lùi\n\n### Lỗi hay gặp\n\n- Nối thêm mỗi lần chạy\n\n### Làm ngay (60 phút)\n\nViết bước nạp tăng dần. Chạy ba lần, giết giữa chừng ở lần hai.\n\n**Đạt khi:** Kết quả ba lần giống hệt nhau.\n\n### Tự kiểm tra\n\n1. Mốc lưu trước hay sau khi ghi?\n2. Đọc lùi bao lâu là đủ?",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-4-1-insert",
+    "ten": "4.1 — INSERT: nhiều dòng, RETURNING & UPSERT",
+    "nguon": "PostgreSQL · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/background-jobs/learn?lessonSlug=job-1-1-vong-doi",
+    "ten": "1.1 — Vòng đời một job",
+    "nguon": "Queues & Background Jobs · Chương 1",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Viết bước nạp chạy lại được."
+  }
+ },
+ "Ingest: Batch, CDC & Streaming › Kafka: topic, partition, offset": {
+  "body": "**Vì sao cần:** Kafka là nơi sự kiện chảy qua ở phần lớn hệ dữ liệu lớn.\n\n### Ý chính\n\n- Thứ tự chỉ trong một partition\n- Offset do bên đọc giữ\n- Khoá quyết định partition\n\n### Lỗi hay gặp\n\n- Mong thứ tự trên cả topic\n\n### Làm ngay (60 phút)\n\nChạy Kafka bằng Docker, gửi 1.000 sự kiện có khoá, đọc bằng hai consumer cùng nhóm.\n\n**Đạt khi:** Chỉ ra sự kiện nào vào partition nào và vì sao.\n\n### Tự kiểm tra\n\n1. Ba consumer, hai partition thì sao?\n2. Đọc lại từ đầu bằng cách nào?",
+  "lessons": [
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-0-1-mo-hinh",
+    "ten": "0.1 — Các mô hình nhắn tin: hàng đợi, pub/sub, nhật ký",
+    "nguon": "Apache Kafka · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat",
+    "ten": "0.2 — Chạy Kafka trên máy bằng Docker Compose",
+    "nguon": "Apache Kafka · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-1-1-topic-partition",
+    "ten": "1.1 — Topic, partition và offset",
+    "nguon": "Apache Kafka · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-1-2-broker-cluster",
+    "ten": "1.2 — Broker, cụm và controller",
+    "nguon": "Apache Kafka · Chương 1",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Giải thích và chạy được luồng Kafka cơ bản."
+  }
+ },
+ "Ingest: Batch, CDC & Streaming › Dạng dữ liệu và đổi lược đồ": {
+  "body": "**Vì sao cần:** Bên gửi thêm một trường không được làm bên nhận chết.\n\n### Ý chính\n\n- JSON dễ đọc, Avro và Protobuf có lược đồ\n- Thêm trường có mặc định là an toàn\n- Kho lược đồ chung\n\n### Lỗi hay gặp\n\n- Đổi nghĩa của trường cũ\n\n### Làm ngay (45 phút)\n\nViết hai phiên bản lược đồ, kiểm bên đọc cũ đọc được dữ liệu mới và ngược lại.\n\n**Đạt khi:** Bảng bốn ô tương thích, ô nào hỏng ghi lý do.\n\n### Tự kiểm tra\n\n1. Đổi tên trường làm thế nào cho an toàn?\n2. Ai duyệt thay đổi lược đồ?",
+  "lessons": [
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-0-3-lab",
+    "ten": "0.3 — 🧪 Lab 0: Giải cứu luồng sự kiện LabFlow & Mốc dự án 0",
+    "nguon": "Apache Kafka · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-11-1-khung",
+    "ten": "11.1 — Khung trả lời câu hỏi phỏng vấn thiết kế API (system design trọn vẹn → khoá System Design)",
+    "nguon": "API & System Design · Chương 11",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Đổi lược đồ không làm gãy bên đọc."
+  }
+ },
+ "Ingest: Batch, CDC & Streaming › Đúng một lần nghĩa là gì": {
+  "body": "**Vì sao cần:** Đếm tiền hai lần tệ hơn đếm chậm.\n\n### Ý chính\n\n- Nhiều nhất, ít nhất, đúng một lần về hiệu quả\n- Ghi có khoá chống trùng\n- Lưu offset cùng kết quả\n\n### Lỗi hay gặp\n\n- Tin cờ \"exactly once\" cho cả hệ thống\n\n### Làm ngay (40 phút)\n\nViết consumer cộng tiền. Giết nó sau khi ghi nhưng trước khi xác nhận offset, chạy lại.\n\n**Đạt khi:** Tổng vẫn đúng.\n\n### Tự kiểm tra\n\n1. Khoá chống trùng lấy ở đâu?\n2. Giữ khoá bao lâu?",
+  "lessons": [
+   {
+    "href": "/courses/background-jobs/learn?lessonSlug=job-2-1-retry",
+    "ten": "2.1 — Thử lại và lùi dần",
+    "nguon": "Queues & Background Jobs · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-1-3-replication",
+    "ten": "1.3 — Nhân bản và ISR",
+    "nguon": "Apache Kafka · Chương 1",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Xử lý sự kiện không đếm trùng."
+  }
+ },
+ "Ingest: Batch, CDC & Streaming › Dự án: luồng sự kiện vào kho": {
+  "body": "**Vì sao cần:** Ghép luồng và lô: đúng thứ nhà tuyển dụng hỏi.\n\n### Ý chính\n\n- Nguồn sinh sự kiện, Kafka, bước nạp, kho\n- Hàng chờ cho sự kiện hỏng\n- Đo độ trễ\n\n### Lỗi hay gặp\n\n- Sự kiện hỏng làm tắc cả luồng\n\n### Làm ngay (180 phút)\n\nDựng luồng đơn hàng tới kho ở chặng trước. Gửi 1% sự kiện hỏng, giết consumer 2 lần.\n\n**Đạt khi:** Tổng khớp nguồn, sự kiện hỏng nằm ở hàng chờ riêng, biết độ trễ trung vị.\n\n### Tự kiểm tra\n\n1. Độ trễ này có đáng với câu hỏi kinh doanh không?\n2. Theo dõi gì để biết đang tụt lại?",
+  "lessons": [
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-1-5-lab",
+    "ten": "1.5 — 🧪 Lab 1: Kiểm toán cụm lõi LabFlow & Mốc dự án 1",
+    "nguon": "Apache Kafka · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-0-3-lab",
+    "ten": "0.3 — 🧪 Lab 0: Giải cứu luồng sự kiện LabFlow & Mốc dự án 0",
+    "nguon": "Apache Kafka · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/docker",
+    "ten": "docker",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 180,
+   "batBuoc": true,
+   "lamDuoc": "Có luồng sự kiện vào kho chịu được lỗi."
+  }
+ },
+ "Dữ liệu lớn & Lakehouse › Khi nào cần dữ liệu lớn": {
+  "body": "**Vì sao cần:** Rất nhiều \"dữ liệu lớn\" vừa trong một máy. Chọn sai là trả tiền cho phức tạp.\n\n### Ý chính\n\n- Ước lượng: số dòng nhân byte\n- Một máy với DuckDB làm được nhiều hơn bạn nghĩ\n- Phân tán có giá của nó\n\n### Lỗi hay gặp\n\n- Dựng cụm Spark cho 2 GB\n\n### Làm ngay (30 phút)\n\nƯớc lượng dữ liệu một năm của ứng dụng bạn. Thử tổng hợp 50 triệu dòng Parquet bằng DuckDB trên máy bạn.\n\n**Đạt khi:** Có số đo thời gian và một ngưỡng để đổi sang phân tán.\n\n### Tự kiểm tra\n\n1. Nút thắt là đọc đĩa, CPU hay bộ nhớ?\n2. Ai vận hành cụm?",
+  "lessons": [
+   {
+    "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-1-1-hadoop-hdfs-mapreduce",
+    "ten": "1.1 — Vì sao Big Data, khả năng mở rộng & Hadoop",
+    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "BDI302c"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-0-1-cai-dat",
+    "ten": "0.1 — Bộ đồ nghề: sơ đồ, bảng ước lượng và một stack chạy trên máy",
+    "nguon": "System Design in Practice · Mục 0",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Quyết định có cần hệ phân tán không bằng số."
+  }
+ },
+ "Dữ liệu lớn & Lakehouse › Phân vùng và lệch dữ liệu": {
+  "body": "**Vì sao cần:** Hai chỗ khiến công việc Spark chạy 3 giờ thay vì 10 phút.\n\n### Ý chính\n\n- Phân vùng theo cột hay lọc\n- Tệp quá nhỏ làm chậm\n- Một khoá quá nóng làm lệch\n\n### Lỗi hay gặp\n\n- Phân vùng theo mã khách hàng\n\n### Làm ngay (45 phút)\n\nGhi cùng dữ liệu theo ba cách phân vùng, đo một truy vấn lọc theo ngày.\n\n**Đạt khi:** Bảng ba cách, số tệp đọc và thời gian.\n\n### Tự kiểm tra\n\n1. Bao nhiêu tệp là quá nhiều?\n2. Khoá nóng xử lý sao?",
+  "lessons": [
+   {
+    "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-3-1-spark-integration",
+    "ten": "3.1 — Tích hợp & xử lý với Apache Spark",
+    "nguon": "Big Data · Module 3 — Tích hợp & xử lý",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "BDI302c"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Chọn được cách phân vùng hợp lý."
+  }
+ },
+ "Dữ liệu lớn & Lakehouse › Dự án: hồ dữ liệu thu nhỏ": {
+  "body": "**Vì sao cần:** Hiểu lakehouse nhanh nhất là tự ghi, sửa, quay về phiên bản cũ trên máy mình.\n\n### Ý chính\n\n- Tệp Parquet trong kho kiểu S3\n- Định dạng bảng có phiên bản\n- Ba lớp dữ liệu\n\n### Lỗi hay gặp\n\n- Sửa tệp Parquet bằng tay\n\n### Làm ngay (150 phút)\n\nDùng MinIO và Delta Lake hoặc Iceberg: ghi, sửa một dòng, thêm cột, đọc phiên bản hôm qua.\n\n**Đạt khi:** Truy vấn được cả hai phiên bản và giải thích tệp nào đổi.\n\n### Tự kiểm tra\n\n1. Xoá một dòng thì đĩa đổi ra sao?\n2. Dọn phiên bản cũ rủi ro gì?",
+  "lessons": [
+   {
+    "href": "/courses/tbi301c-technology-for-bi-analysts/learn?lessonSlug=tbi301c-ts-7-4",
+    "ten": "7.4 — Lakehouse, các lớp medallion và kiểm soát chi phí",
+    "nguon": "Technology for BI Analysts · Chương 7",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "TBI301c"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-2-1-s3",
+    "ten": "2.1 — Bucket và object S3",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 2",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 150,
+   "batBuoc": true,
+   "lamDuoc": "Dùng được bảng có phiên bản trên kho đối tượng."
+  }
+ },
+ "Điều phối, Chất lượng & Vận hành › Lập lịch bằng DAG": {
+  "body": "**Vì sao cần:** Cron không biết bước trước hỏng. Bộ điều phối thì biết, thử lại và báo.\n\n### Ý chính\n\n- Mỗi việc nhỏ, chạy lại được\n- Thử lại có giới hạn\n- Chạy bù cho ngày cũ\n\n### Lỗi hay gặp\n\n- Đặt xử lý nặng trong bộ điều phối\n\n### Làm ngay (60 phút)\n\nĐưa đường ống của bạn vào Airflow hoặc Dagster trên máy, làm hỏng một bước, chạy bù 7 ngày.\n\n**Đạt khi:** Chạy bù không trùng dữ liệu, có cảnh báo khi hỏng.\n\n### Tự kiểm tra\n\n1. Ngày logic khác ngày chạy thế nào?\n2. Hai lần chạy chồng nhau thì sao?",
+  "lessons": [
+   {
+    "href": "/courses/tbi301c-technology-for-bi-analysts/learn?lessonSlug=tbi301c-ts-3-3",
+    "ten": "3.3 — Điều phối và lập lịch với Airflow",
+    "nguon": "Technology for BI Analysts · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "TBI301c"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-11-2-cron-timer",
+    "ten": "11.2 — Hẹn giờ: cron và timer của systemd",
+    "nguon": "Linux & Bash · Chương 11",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Điều phối được đường ống có thử lại và chạy bù."
+  }
+ },
+ "Điều phối, Chất lượng & Vận hành › Kiểm chất lượng tự động": {
+  "body": "**Vì sao cần:** Báo cáo sai âm thầm làm mất lòng tin lâu hơn báo cáo trễ.\n\n### Ý chính\n\n- Không rỗng, duy nhất, trong khoảng, khớp khoá ngoài\n- So số dòng với hôm qua\n- Chặn trước khi tới báo cáo\n\n### Lỗi hay gặp\n\n- 200 cảnh báo không ai đọc\n\n### Làm ngay (50 phút)\n\nThêm 8 phép kiểm vào kho của bạn, bơm dữ liệu xấu, xem báo cáo có bị chặn không.\n\n**Đạt khi:** Mọi dữ liệu xấu cố ý đều bị chặn hoặc cảnh báo.\n\n### Tự kiểm tra\n\n1. Phép kiểm nào nên dừng, phép nào chỉ cảnh báo?\n2. Ai nhận cảnh báo?",
+  "lessons": [
+   {
+    "href": "/courses/tbi301c-technology-for-bi-analysts/learn?lessonSlug=tbi301c-ts-3-4",
+    "ten": "3.4 — Chất lượng dữ liệu, profiling và phả hệ",
+    "nguon": "Technology for BI Analysts · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "TBI301c"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-3-2",
+    "ten": "3.2 — Kiểu dữ liệu, bản ghi trùng và giá trị thiếu",
+    "nguon": "Data Science · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Chặn dữ liệu xấu trước khi tới người đọc."
+  }
+ },
+ "Điều phối, Chất lượng & Vận hành › Dữ liệu cá nhân và quyền truy cập": {
+  "body": "**Vì sao cần:** Kho dữ liệu gom mọi thứ nhạy cảm vào một chỗ.\n\n### Ý chính\n\n- Chỉ gom thứ cần\n- Che hoặc băm cột nhạy cảm\n- Quyền theo vai và nhật ký truy cập\n\n### Lỗi hay gặp\n\n- Chép dữ liệu thật về máy để thử\n\n### Làm ngay (40 phút)\n\nPhân loại cột trong kho của bạn, che ba cột nhạy cảm, tạo vai chỉ xem được bản đã che.\n\n**Đạt khi:** Đăng nhập bằng vai đó không đọc được giá trị gốc.\n\n### Tự kiểm tra\n\n1. Người dùng xin xoá dữ liệu thì xoá ở đâu?\n2. Bản sao lưu thì sao?",
+  "lessons": [
+   {
+    "href": "/courses/tbi301c-technology-for-bi-analysts/learn?lessonSlug=tbi301c-ts-8-1",
+    "ten": "8.1 — Quản trị dữ liệu, danh mục dữ liệu và dữ liệu chủ",
+    "nguon": "Technology for BI Analysts · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "TBI301c"
+   },
+   {
+    "href": "/courses/tbi301c-technology-for-bi-analysts/learn?lessonSlug=tbi301c-ts-8-2",
+    "ten": "8.2 — Bảo mật: bảo mật cấp dòng và kiểm soát truy cập",
+    "nguon": "Technology for BI Analysts · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "TBI301c"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Bảo vệ được dữ liệu cá nhân trong kho."
+  }
+ },
+ "Điều phối, Chất lượng & Vận hành › Phỏng vấn Data Engineer": {
+  "body": "**Vì sao cần:** Vòng hỏi thường gồm SQL, mô hình, một bài thiết kế đường ống và dự án của bạn.\n\n### Ý chính\n\n- SQL có cửa sổ và bỏ trùng\n- Vẽ đường ống, nói chỗ hỏng\n- Kể dự án bằng số\n\n### Lỗi hay gặp\n\n- Liệt kê công cụ thay vì quyết định\n\n### Làm ngay (45 phút)\n\nTrả lời trong 20 phút: \"Thiết kế báo cáo doanh thu cập nhật mỗi 5 phút cho 10 triệu đơn một ngày\".\n\n**Đạt khi:** Có ước lượng, sơ đồ, hai chỗ hỏng và cách phục hồi.\n\n### Tự kiểm tra\n\n1. Người dùng có thật cần 5 phút không?\n2. Bản rẻ hơn là gì?",
+  "lessons": [
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-0-1-cai-dat",
+    "ten": "0.1 — Bộ đồ nghề: sơ đồ, bảng ước lượng và một stack chạy trên máy",
+    "nguon": "System Design in Practice · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-4-6-lab-mock-backend",
+    "ten": "4.6 — Lab: phỏng vấn thử backend 45 phút có kịch bản và phiếu chấm",
+    "nguon": "IT Interview Prep · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/interview",
+    "ten": "Luyện phỏng vấn với AI",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Trình bày được một thiết kế đường ống dữ liệu."
+  }
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **0.3 — Lab 0: Giải cứu luồng sự kiện LabFlow & Mốc dự án 0**: Bài lab tổng hợp Chương 0 (chọn mô hình nhắn tin, vá Docker Compose Kafka 4.4.0 KRaft, cô lập consumer group, phát lại an toàn và thứ tự theo key) kèm hướng dẫn hoàn thành Mốc dự án 0 cho đề tài cuối khoá.\n- **Mốc dự án 7 — Câu hỏi nhiều bước với truy vấn con và CTE**: Mốc dự án 7/17 (sau Chương 7 — Truy vấn con & CTE): Câu hỏi nhiều bước với truy vấn con và CTE — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 4 — CT Shop: bảng điều khiển tăng trưởng (CTE + hàm cửa sổ)**: Lab dự án CT Shop sau Chương 8: tăng trưởng so tháng trước (LAG) và cùng kỳ năm ngoái (LAG 12) trên 21 tháng, bẫy WHERE chạy trước cửa sổ; tuần trống của Moleskine (generate_series + LEFT JOIN) và NULLIF chống chia cho 0.\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: PostgreSQL — Luyện tập SQL chấm thật**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-0-3-lab",
+    "ten": "0.3 — 🧪 Lab 0: Giải cứu luồng sự kiện LabFlow & Mốc dự án 0",
+    "nguon": "Apache Kafka · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Câu hỏi nhiều bước với truy vấn con và CTE",
+    "nguon": "PostgreSQL · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-4-cte-ham-cua-so-ct-shop",
+    "ten": "Lab 4 — CT Shop: bảng điều khiển tăng trưởng (CTE + hàm cửa sổ)",
+    "nguon": "PostgreSQL · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/postgresql-practice",
+    "ten": "Code Lab: PostgreSQL — Luyện tập SQL chấm thật",
+    "nguon": "292 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Học trên cuongthai.com."
+  }
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Kiểm tra chặng: Học trên cuongthai.com": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.4 — Kiểm tra Chương 0 (Apache Kafka)\n- 0.4 — Kiểm tra: định vị lại (Docker)\n\n### Tự trả lời\n\n1. Khi nào dùng `async` có lợi, khi nào không?\n2. `EXPLAIN` và `EXPLAIN ANALYZE` khác nhau ở đâu?\n3. Vì sao container \"quên\" dữ liệu, và volume khác bind mount ở đâu?\n4. Một câu hỏi kinh doanh đi qua những tầng nào trước khi thành một con số trên dashboard?\n5. Vì sao thứ tự chỉ được đảm bảo trong một partition?\n6. Vì sao shuffle đắt, và làm sao hạn chế nó?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-0-4-quiz",
+    "ten": "0.4 — Kiểm tra Chương 0",
+    "nguon": "Apache Kafka · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-0-4-quiz",
+    "ten": "0.4 — Kiểm tra: định vị lại",
+    "nguon": "Docker · Mục 0",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Học trên cuongthai.com, phần nào cần học lại."
+  }
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 8 — Xếp hạng, cộng dồn và so sánh bằng hàm cửa sổ**: Mốc dự án 8/17 (sau Chương 8 — Hàm cửa sổ): Xếp hạng, cộng dồn và so sánh bằng hàm cửa sổ — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 5 — CT Shop: một triệu đơn — chỉ mục và EXPLAIN**: Lab dự án CT Shop sau Chương 10: phóng cửa hàng lên 1 triệu đơn (tất định), rồi đo → đọc kế hoạch → sửa → đo lại: rà khoá ngoại thiếu chỉ mục, trang \"Đơn của tôi\" 98,8 ms → 0,19 ms (Seq Scan → chỉ mục tổ hợp customer_id,.\n- **Mốc dự án 10 — Tìm và sửa truy vấn chậm nhất bằng EXPLAIN ANALYZE**: Mốc dự án 10/17 (sau Chương 10 — EXPLAIN & bộ lập kế hoạch): Tìm và sửa truy vấn chậm nhất bằng EXPLAIN ANALYZE — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-8",
+    "ten": "🛠 Mốc dự án 8 — Xếp hạng, cộng dồn và so sánh bằng hàm cửa sổ",
+    "nguon": "PostgreSQL · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-5-chi-muc-explain-ct-shop",
+    "ten": "Lab 5 — CT Shop: một triệu đơn — chỉ mục và EXPLAIN",
+    "nguon": "PostgreSQL · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-10",
+    "ten": "🛠 Mốc dự án 10 — Tìm và sửa truy vấn chậm nhất bằng EXPLAIN ANALYZE",
+    "nguon": "PostgreSQL · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng."
+  }
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.5 — Kiểm tra Chương 8 (PostgreSQL)\n- 7.5 — Kiểm tra Chương 7 (PostgreSQL)\n\n### Tự trả lời\n\n1. Lấy đơn hàng mới nhất của mỗi khách bằng `ROW_NUMBER` như thế nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-8-5-quiz",
+    "ten": "8.5 — Kiểm tra Chương 8",
+    "nguon": "PostgreSQL · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-7-5-quiz",
+    "ten": "7.5 — Kiểm tra Chương 7",
+    "nguon": "PostgreSQL · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng › Thực hành chặng: Nền tảng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng, phần nào cần học lại."
+  }
+ },
+ "Mô hình hoá & Kho dữ liệu › Thực hành chặng: Mô hình hoá & Kho dữ liệu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Mô hình hoá & Kho dữ liệu."
+  }
+ },
+ "Mô hình hoá & Kho dữ liệu › Kiểm tra chặng: Mô hình hoá & Kho dữ liệu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 2 — Kho dữ liệu & star schema (Technology for BI Analysts)\n- Quiz 8 — BI hiện đại (Technology for BI Analysts)\n\n### Tự trả lời\n\n1. Grain của bảng fact doanh thu bán lẻ nên là gì, và vì sao quan trọng?\n2. `ref()` làm gì ngoài việc điền tên bảng?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/tbi301c-technology-for-bi-analysts/learn?lessonSlug=tbi301c-quiz-2",
+    "ten": "Quiz 2 — Kho dữ liệu & star schema",
+    "nguon": "Technology for BI Analysts · Chapter 2",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "TBI301c"
+   },
+   {
+    "href": "/courses/tbi301c-technology-for-bi-analysts/learn?lessonSlug=tbi301c-quiz-8",
+    "ten": "Quiz 8 — BI hiện đại",
+    "nguon": "Technology for BI Analysts · Chapter 8",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "TBI301c"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Mô hình hoá & Kho dữ liệu › Thực hành chặng: Mô hình hoá & Kho dữ liệu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Mô hình hoá & Kho dữ liệu, phần nào cần học lại."
+  }
+ },
+ "Ingest: Batch, CDC & Streaming › Thực hành chặng: Ingest: Batch, CDC & Streaming": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Ingest: Batch, CDC & Streaming."
+  }
+ },
+ "Ingest: Batch, CDC & Streaming › Kiểm tra chặng: Ingest: Batch, CDC & Streaming": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. ETL vs ELT: nó giải quyết việc gì, và khi nào không nên dùng?\n2. Xử lý luồng (Kafka Streams / Flink): nó giải quyết việc gì, và khi nào không nên dùng?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Ingest: Batch, CDC & Streaming › Thực hành chặng: Ingest: Batch, CDC & Streaming"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Ingest: Batch, CDC & Streaming, phần nào cần học lại."
+  }
+ },
+ "Dữ liệu lớn & Lakehouse › Thực hành chặng: Dữ liệu lớn & Lakehouse": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Dữ liệu lớn & Lakehouse."
+  }
+ },
+ "Dữ liệu lớn & Lakehouse › Kiểm tra chặng: Dữ liệu lớn & Lakehouse": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 3 — Spark & xử lý (Big Data)\n- Quiz 1 — Giới thiệu & Hadoop (Big Data)\n\n### Tự trả lời\n\n1. Vì sao thực thi lười lại có lợi?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-quiz-3",
+    "ten": "Quiz 3 — Spark & xử lý",
+    "nguon": "Big Data · Module 3 — Tích hợp & xử lý",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "BDI302c"
+   },
+   {
+    "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-quiz-1",
+    "ten": "Quiz 1 — Giới thiệu & Hadoop",
+    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "BDI302c"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dữ liệu lớn & Lakehouse › Thực hành chặng: Dữ liệu lớn & Lakehouse"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Dữ liệu lớn & Lakehouse, phần nào cần học lại."
+  }
+ },
+ "Điều phối, Chất lượng & Vận hành › Thực hành chặng: Điều phối, Chất lượng & Vận hành": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Điều phối, Chất lượng & Vận hành."
+  }
+ },
+ "Điều phối, Chất lượng & Vận hành › Kiểm tra chặng: Điều phối, Chất lượng & Vận hành": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 3 — Làm sạch (Data Science)\n\n### Tự trả lời\n\n1. Vì sao task phải idempotent?\n2. Dữ liệu nhạy cảm cần xử lý khác dữ liệu thường ở những điểm nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-quiz-3",
+    "ten": "Quiz 3 — Làm sạch",
+    "nguon": "Data Science · Chapter 3",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DSI201"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Điều phối, Chất lượng & Vận hành › Thực hành chặng: Điều phối, Chất lượng & Vận hành"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Điều phối, Chất lượng & Vận hành, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: đường ống dữ liệu từ nguồn tới báo cáo": {
+  "body": "**Vì sao cần:** Dữ liệu đúng hôm nay chưa đủ. Ngày mai chạy lại phải vẫn đúng.\n\n### Yêu cầu\n\n- Nạp từ nguồn có thay đổi\n- Mô hình sao\n- Chạy lại không trùng\n- Kiểm chất lượng và cảnh báo\n\n### Làm từng bước\n\n1. Dựng nguồn và kho bằng Docker\n2. Viết bước nạp tăng dần\n3. Biến đổi bằng SQL\n4. Thêm kiểm chất lượng\n5. Đặt lịch, thử hỏng giữa chừng\n\n**Đạt khi:** chạy lại ba lần ra cùng kết quả, dữ liệu xấu bị chặn trước báo cáo.",
+  "lessons": [
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-0-3-lab",
+    "ten": "0.3 — 🧪 Lab 0: Giải cứu luồng sự kiện LabFlow & Mốc dự án 0",
+    "nguon": "Apache Kafka · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-8-1-window-la-gi",
+    "ten": "8.1 — Hàm cửa sổ là gì: tổng hợp mà không gộp dòng",
+    "nguon": "PostgreSQL · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1800,
+   "batBuoc": true,
+   "lamDuoc": "Có đường ống dữ liệu chạy lại được và có kiểm chất lượng."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Bản ghi đến muộn xử lý thế nào?\n2. Vì sao cần tính idempotent?\n3. Bạn biết số liệu sai bằng cách nào?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: đường ống dữ liệu từ nguồn tới báo cáo"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

@@ -1,0 +1,298 @@
+@slug marketing-san-pham-so
+@title Marketing và quảng cáo cho sản phẩm số
+@type skill
+@icon LineChart
+@color #be185d
+@mota Đưa sản phẩm tới đúng người với ngân sách nhỏ: định vị, trang đích, SEO, nội dung, email, cộng đồng, rồi mới tới quảng cáo Facebook, Google, TikTok. Trọng tâm là đo, học và dừng lỗ đúng lúc. Không có công thức nào bảo đảm kết quả.
+# 1 · Nền tảng: ai, gì, vì sao | Nền tảng & định vị
+## Marketing là gì với người làm sản phẩm | What marketing means for makers | hoc | 30
+vi: Sản phẩm tốt mà không ai biết thì cũng như không có. Marketing là giúp đúng người hiểu và thử.
+y: Bắt đầu từ khách, không từ kênh ;; Phễu: biết, quan tâm, thử, trả tiền, quay lại, giới thiệu ;; Mỗi tầng một con số và một việc
+loi: Nhảy ngay vào chạy quảng cáo ;; Coi marketing là nói quá
+lam: Vẽ phễu của một sản phẩm bạn dùng hằng ngày: lần đầu biết ở đâu, vì sao thử, vì sao ở lại.
+dat: Đủ 5 tầng, mỗi tầng có một điều cụ thể sản phẩm đó đã làm.
+hoi: Tầng nào của sản phẩm bạn đang rò nhiều nhất? ;; Con số nào cho biết điều đó?
+hoc: dme:1.1 dme:2.3 mmg:1.1
+duoc: Mô tả được hành trình khách từ chưa biết tới quay lại.
+nguon: *Google Skillshop => https://skillshop.withgoogle.com/
+## Khách hàng mục tiêu bằng dữ liệu thật | Define the audience | thuc-hanh | 60
+vi: "Mọi người" không đọc quảng cáo của bạn. Một người cụ thể thì có.
+y: Mô tả theo việc cần xong, hoàn cảnh, lựa chọn đang dùng ;; Lấy câu chữ từ phỏng vấn và bình luận ;; Bắt đầu hẹp
+loi: Chân dung tưởng tượng: "nữ, 25 tuổi, thích du lịch"
+lam: Từ 5 cuộc nói chuyện hoặc 30 bình luận thật, ghi việc họ cần xong, từ họ dùng, điều họ sợ.
+dat: Có 10 câu chữ nguyên văn dùng được cho trang đích.
+hoi: Họ tìm giải pháp ở đâu? ;; Ai không phải khách của bạn?
+hoc: dxp:2.3 mmg:4.1 mda:5.1
+duoc: Mô tả được khách mục tiêu bằng lời của chính họ.
+nguon: YC — How to talk to users => https://www.ycombinator.com/library/Iq-how-to-talk-to-users
+## Định vị và thông điệp | Positioning and message | thuc-hanh | 60
+vi: Người xem quyết định trong vài giây. Một câu rõ hơn mười câu hay.
+y: Cho ai, làm được gì, khác cách cũ ở đâu, bằng chứng nào ;; Nói kết quả, không nói tính năng ;; Thử bằng cách cho người lạ đọc 5 giây
+loi: "Nền tảng toàn diện, tối ưu trải nghiệm"
+lam: Viết 5 câu định vị, cho 5 người đọc 5 giây rồi hỏi họ nhớ gì.
+dat: Có một câu mà 4 trên 5 người nói lại đúng sản phẩm dành cho ai và để làm gì.
+hoi: Từ nào trong câu ai cũng nói được? ;; Bằng chứng của bạn là gì?
+hoc: mmg:4.3 dxp:3.1 cr:25.2
+truoc: Khách hàng mục tiêu bằng dữ liệu thật
+duoc: Có một câu định vị người lạ hiểu ngay.
+nguon: April Dunford — Positioning => https://www.aprildunford.com/books
+## Quảng bá trung thực và đúng luật | Honest, lawful promotion | hoc | 40
+vi: Nói quá mất niềm tin và có thể vi phạm luật. Làm đúng từ đầu rẻ hơn nhiều.
+y: Chỉ hứa điều chứng minh được ;; Nói rõ nội dung được tài trợ ;; Không mua đánh giá, không dùng ảnh, nhạc, tên người khác khi chưa được phép ;; Thu dữ liệu phải có mục đích và sự đồng ý
+loi: Đánh giá giả ;; Đếm ngược giả ;; Gửi tin hàng loạt cho người chưa đồng ý
+lam: Soát trang đích và 5 bài đăng của bạn, đánh dấu mọi câu chưa có bằng chứng và sửa hoặc xoá.
+dat: Mỗi khẳng định còn lại có nguồn hoặc cách kiểm.
+hoi: Câu nào khách có thể hiểu nhầm? ;; Bạn có quyền dùng ảnh này không?
+hoc: epl:2.1 epl:3.2 epl:6.4 ite:6.4 cr:24.4
+luuy: Luật Quảng cáo đã được sửa đổi bởi Luật 75/2025/QH15, hiệu lực từ 01/01/2026, có thêm nghĩa vụ cho người chuyển tải sản phẩm quảng cáo. Đây là thông tin để biết, không phải tư vấn pháp lý; trường hợp cụ thể hãy hỏi luật sư.
+duoc: Soát được nội dung quảng bá để không gây hiểu nhầm.
+nguon: *Công báo — Luật 75/2025/QH15 sửa đổi Luật Quảng cáo => https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/6/45566/57708-1-2025967-96875-2025-qh15.pdf
+## Dự án: một trang chiến lược | Project: one-page strategy | du-an | 120
+vi: Một trang giữ bạn khỏi chạy theo mọi kênh đang nóng.
+y: Khách, thông điệp, một kênh chính, một chỉ số, ngân sách, điều kiện dừng ;; Xem lại mỗi tháng
+loi: Mười mục tiêu
+lam: Viết chiến lược một trang cho sản phẩm của bạn hoặc một dự án giả định, có ngân sách tối đa.
+dat: Người khác đọc xong biết tuần tới làm gì và khi nào thì dừng.
+hoi: Bạn đã bỏ kênh nào, vì sao? ;; Chỉ số chính có liên quan tới tiền hoặc giữ chân không?
+hoc: mmg:1.2 dme:2.1 exe2:4.2
+truoc: Định vị và thông điệp;;Quảng bá trung thực và đúng luật
+duoc: Có chiến lược một trang đủ để hành động.
+du: Bạn nói được sản phẩm dành cho ai, giúp gì, khác gì trong 15 giây và người nghe hỏi tiếp.
+# 2 · Trang đích và đo lường | Trang đích & đo
+## Trang đích một mục tiêu | A single-purpose landing page | thuc-hanh | 120
+vi: Mọi kênh đều dẫn về đây. Trang yếu thì tiền quảng cáo chảy đi hết.
+y: Phần đầu: lời hứa, hình thật, một nút ;; Tiếp theo: vấn đề, cách làm, bằng chứng, câu hỏi thường gặp ;; Tải nhanh trên điện thoại
+loi: Năm nút khác nhau ;; Ảnh minh hoạ chung chung thay cho sản phẩm
+lam: Dựng hoặc sửa trang đích theo khung trên, đo bằng PageSpeed Insights trên di động.
+dat: Người lạ biết phải bấm gì trong 5 giây; điểm hiệu năng di động từ 80 trở lên hoặc có danh sách việc sửa.
+hoi: Câu hỏi nào khiến người ta chưa bấm? ;; Phần nào của trang nặng nhất?
+hoc: dme:6.3 ede:1.3 ede:4.3 wf:14.4
+duoc: Làm được trang đích rõ ràng, nhanh, một mục tiêu.
+nguon: *PageSpeed Insights => https://pagespeed.web.dev/ ;; *web.dev — Core Web Vitals => https://web.dev/articles/vitals
+## Gắn đo lường đúng mức | Measurement setup | thuc-hanh | 60
+vi: Không đo thì mọi quyết định là đoán. Đo quá nhiều thì xâm phạm riêng tư và không ai xem.
+y: Vài sự kiện: xem trang, bấm nút, đăng ký, trả tiền ;; UTM cho mọi liên kết đưa ra ngoài ;; Xin đồng ý khi dùng cookie theo dõi, không gửi dữ liệu cá nhân vào công cụ đo
+loi: Quên UTM nên không biết khách từ đâu tới ;; Đếm chính mình
+lam: Đặt 4 sự kiện, tạo 3 liên kết UTM, bấm thử và kiểm trong báo cáo thời gian thực.
+dat: Cả 3 nguồn hiện đúng tên, sự kiện đăng ký chỉ đếm một lần.
+hoi: Sự kiện nào gắn với tiền? ;; Bạn lưu dữ liệu nào của người dùng, bao lâu?
+hoc: mda:2.2 mda:2.3 epl:5.3 dpy:6.1
+truoc: Trang đích một mục tiêu
+duoc: Đo được khách từ đâu tới và làm gì.
+nguon: *Google Analytics — Campaign URL Builder => https://ga-dev-tools.google/campaign-url-builder/ ;; *GA4 — About events => https://support.google.com/analytics/answer/9322688
+## Thử nghiệm mà không tự lừa mình | Honest experiments | hoc | 45
+vi: Với ít người xem, phần lớn "chiến thắng" chỉ là ngẫu nhiên.
+y: Một thay đổi, một giả thuyết, một chỉ số ;; Đặt cỡ mẫu trước ;; Ít lưu lượng thì ưu tiên thay đổi lớn và phỏng vấn thay vì A/B test
+loi: Dừng thử nghiệm ngay khi thấy bản mình thích thắng
+lam: Dùng máy tính cỡ mẫu ở nguồn bên dưới cho trang có tỉ lệ đăng ký 3%, muốn thấy mức 4%.
+dat: Nói được với lưu lượng hiện tại thì mất bao nhiêu tuần và có đáng không.
+hoi: Khi nào bạn không nên A/B test? ;; Chỉ số nào có thể xấu đi mà bạn quên nhìn?
+hoc: mda:6.1 mda:6.2 mda:6.3 dxp:8.2
+truoc: Gắn đo lường đúng mức
+duoc: Thiết kế thử nghiệm vừa với lượng người xem.
+nguon: Evan Miller — Sample size calculator => https://www.evanmiller.org/ab-testing/sample-size.html
+## Dự án: vòng cải thiện trang đích | Project: improve the page twice | du-an | 240
+vi: Sửa trang một lần thường rẻ hơn mua thêm người xem.
+y: Xem 5 người dùng thử, sửa, đo lại ;; Ghi trước và sau ;; Giữ ảnh chụp các phiên bản
+loi: Đổi màu nút và gọi đó là tối ưu
+lam: Chạy hai vòng: 5 người thử, chọn 1 vấn đề lớn, sửa, đo 1 tuần hoặc 100 lượt xem.
+dat: Có báo cáo nửa trang: thấy gì, đổi gì, số trước và sau, mức chắc chắn.
+hoi: Vấn đề nào chỉ lộ ra khi xem người thật? ;; Kết quả có đủ mẫu không?
+hoc: ede:2.2 dxp:4.4 mda:4.2
+truoc: Thử nghiệm mà không tự lừa mình
+duoc: Cải thiện trang đích dựa trên quan sát và số đo.
+du: Bạn biết trong 100 người vào trang có bao nhiêu người làm điều bạn muốn và chỗ lớn nhất họ bỏ đi.
+# 3 · SEO và nội dung | SEO & nội dung
+## Người ta tìm gì trên Google | Search intent and keywords | thuc-hanh | 60
+vi: SEO là trả lời câu hỏi người ta đang gõ. Đây là kênh chậm nhưng bền.
+y: Phân loại ý định: muốn biết, so sánh, mua ;; Xem trang đang đứng đầu trả lời gì ;; Từ khoá dài, ít cạnh tranh hợp với người mới
+loi: Nhồi từ khoá ;; Nhắm từ khoá một chữ ngay từ đầu
+lam: Lập danh sách 20 câu hỏi khách hay hỏi, tìm từng câu, ghi ai đang trả lời và họ thiếu gì.
+dat: Chọn được 5 câu bạn trả lời tốt hơn, có lý do.
+hoi: Câu nào có ý định mua? ;; Trang đứng đầu là loại nội dung gì?
+hoc: dme:3.1 dme:3.3
+duoc: Chọn được chủ đề có người tìm và mình trả lời được.
+nguon: *Google — SEO Starter Guide => https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+## SEO kỹ thuật cho lập trình viên | Technical SEO | thuc-hanh | 60
+vi: Bạn có lợi thế ở đây: phần này là việc kỹ thuật.
+y: Tiêu đề, mô tả, thẻ heading, liên kết nội bộ ;; Sitemap, robots, canonical, dữ liệu có cấu trúc ;; Trang phải có nội dung khi chưa chạy JavaScript
+loi: Chặn nhầm cả web trong robots.txt ;; Trang trống khi tắt JavaScript
+lam: Đưa web vào Google Search Console, gửi sitemap, sửa 3 lỗi đầu tiên nó báo.
+dat: Trang chính được lập chỉ mục, không còn lỗi chặn.
+hoi: Trang nào không nên cho lập chỉ mục? ;; Google thấy gì khi JavaScript tắt?
+hoc: dme:3.2 ede:4.4 khoa:nextjs=Khoá_Next.js
+truoc: Người ta tìm gì trên Google
+duoc: Trang của bạn được tìm thấy và hiển thị đúng.
+nguon: *Google Search Console => https://search.google.com/search-console/about ;; *Google — JavaScript SEO basics => https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+## Viết nội dung có ích | Helpful content | thuc-hanh | 90
+vi: Nội dung hay nhất là thứ bạn làm thật: số đo, lỗi, cách sửa. AI không có trải nghiệm đó.
+y: Trả lời ngay ở đoạn đầu ;; Có ví dụ, ảnh thật, số đo ;; Cập nhật khi đã cũ
+loi: Nhờ AI viết 50 bài giống nhau ;; Mở bài ba đoạn không nói gì
+lam: Viết một bài 600 đến 900 chữ trả lời một câu hỏi thật, có ít nhất một ảnh hoặc bảng do bạn tạo.
+dat: Người đang gặp vấn đề đó đọc xong làm được, không cần tìm thêm.
+hoi: Điều gì trong bài không ai khác có? ;; Đoạn nào xoá được?
+hoc: dme:4.1 cr:2.1 agl:5.3
+truoc: Người ta tìm gì trên Google
+duoc: Viết được bài giải quyết trọn một câu hỏi.
+nguon: *Google — Creating helpful content => https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+## Video ngắn và mạng xã hội | Short video and social | thuc-hanh | 90
+vi: Một cảnh sản phẩm đang chạy nói nhanh hơn một trang chữ.
+y: Vài giây đầu nêu vấn đề hoặc kết quả ;; Một video một ý, có phụ đề ;; Chọn nơi khách của bạn có mặt
+loi: Mở đầu bằng logo ;; Chạy theo trào lưu không liên quan
+lam: Quay 1 video 30 đến 45 giây cho thấy trước và sau khi dùng sản phẩm, đăng lên một nền tảng.
+dat: Tắt tiếng vẫn hiểu; có số xem hết và 1 điều sẽ đổi ở video sau.
+hoi: Người xem rời đi ở giây nào? ;; Họ biết phải làm gì tiếp không?
+hoc: cr:3.1 cr:20.1 cr:20.4 dme:4.2
+duoc: Làm được video ngắn giới thiệu sản phẩm và đọc số liệu của nó.
+nguon: *TikTok Creative Center => https://ads.tiktok.com/business/creativecenter/pc/en ;; *YouTube Creators => https://www.youtube.com/creators/
+## Dự án: kho nội dung bốn tuần | Project: a four-week content engine | du-an | 720
+vi: Đều đặn bốn tuần mới đủ dữ liệu để biết chủ đề nào hợp.
+y: Một bài dài mỗi tuần, cắt ra ba mảnh nhỏ ;; Lịch cố định, làm trước một tuần ;; Cuối kỳ giữ một nửa, bỏ một nửa
+loi: Đăng dồn 10 bài rồi nghỉ
+lam: Làm 4 bài dài và 12 mảnh nhỏ, theo dõi lượt vào trang đích từ mỗi mảnh.
+dat: Biết được 2 chủ đề mang lại nhiều người bấm nhất và vì sao bạn nghĩ vậy.
+hoi: Mảnh nào tốn công mà không ai xem? ;; Tuần tới bạn dừng làm gì?
+hoc: cr:2.4 cr:2.3 cr:26.2
+truoc: Viết nội dung có ích;;Video ngắn và mạng xã hội
+duoc: Có nhịp sản xuất nội dung và dữ liệu để chọn chủ đề.
+du: Có người lạ tìm thấy bạn qua tìm kiếm hoặc nội dung mà bạn không phải trả tiền, đều đặn mỗi tuần.
+# 4 · Email, cộng đồng, giới thiệu | Email & cộng đồng
+## Email có sự đồng ý | Permission-based email | thuc-hanh | 60
+vi: Danh sách email là kênh ít phụ thuộc vào thuật toán của người khác nhất.
+y: Xin phép rõ ràng, huỷ một chạm ;; Chuỗi chào mừng 3 email: giúp được gì ngay, câu chuyện, lời mời ;; Cấu hình SPF, DKIM, DMARC
+loi: Mua danh sách ;; Thư nào cũng bán hàng
+lam: Viết chuỗi 3 email chào mừng và gửi thử tới chính bạn ở hai nhà cung cấp thư.
+dat: Thư vào hộp chính, nút huỷ hoạt động, mỗi email có một việc.
+hoi: Người nhận được lợi gì ở email đầu? ;; Vì sao thư vào mục rác?
+hoc: dme:5.1 epl:6.4 net:3.2
+duoc: Dựng được chuỗi email chào mừng đúng phép.
+nguon: *Google — Email sender guidelines => https://support.google.com/mail/answer/81126
+## Có mặt trong cộng đồng | Community without spamming | thuc-hanh | 45
+vi: Cộng đồng nhớ người giúp họ trước khi bán.
+y: Đọc quy định, trả lời câu hỏi trước ;; Nói rõ bạn là người làm sản phẩm ;; Giúp nhiều hơn giới thiệu
+loi: Dán cùng một bài vào 20 nhóm
+lam: Chọn 2 cộng đồng, trả lời 10 câu hỏi trong 2 tuần, không chèn link trừ khi được hỏi.
+dat: Có người chủ động hỏi bạn đang làm gì.
+hoi: Câu hỏi nào lặp lại nhiều nhất? ;; Nhóm này cho phép giới thiệu thế nào?
+hoc: cr:26.3 agl:7.4 exe2:3.1
+duoc: Xây được sự hiện diện có ích trong cộng đồng.
+nguon: Paul Graham — Do Things that Don't Scale => https://www.paulgraham.com/ds.html
+## Bằng chứng và giới thiệu | Proof and referrals | thuc-hanh | 45
+vi: Lời khách nói về bạn đáng tin hơn lời bạn nói.
+y: Xin phản hồi đúng lúc khách vừa có kết quả ;; Trích nguyên văn, xin phép dùng tên ;; Nhờ giới thiệu bằng câu cụ thể
+loi: Tự viết lời khen ;; Tặng quà để lấy 5 sao
+lam: Xin 3 khách hoặc người dùng thử một câu nhận xét về kết quả cụ thể, xin phép đăng.
+dat: Có ít nhất 1 nhận xét có con số hoặc tình huống thật, kèm sự đồng ý bằng chữ.
+hoi: Lúc nào khách hài lòng nhất? ;; Bạn lưu sự đồng ý ở đâu?
+hoc: epl:3.1 epl:8.3 ede:4.3 dme:7.3
+duoc: Thu thập được bằng chứng thật và đúng phép.
+nguon: *FTC — Endorsement Guides (tham khảo quốc tế) => https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking
+## Dự án: 100 người đầu tiên | Project: your first 100 people | du-an | 900
+vi: Trăm người đầu tiên thường đến từ công sức tay, không từ ngân sách.
+y: Danh sách người thật, liên hệ từng người ;; Ghi nguồn của từng người ;; Hỏi vì sao họ tham gia
+loi: Đếm người theo dõi thay vì người dùng
+lam: Đưa 100 người đúng nhóm tới sản phẩm hoặc danh sách chờ bằng cộng đồng, nội dung và liên hệ trực tiếp.
+dat: Có bảng 100 dòng với nguồn, và biết nguồn nào giữ chân tốt nhất.
+hoi: Nguồn nào rẻ nhất tính theo giờ công? ;; Bao nhiêu người quay lại sau một tuần?
+hoc: exe2:4.2 dxp:8.3 mda:4.4
+truoc: Có mặt trong cộng đồng;;Email có sự đồng ý
+duoc: Có 100 người dùng đầu tiên và biết họ đến từ đâu.
+du: Bạn có một kênh miễn phí mang người tới đều đặn. Chưa có thì đừng chạy quảng cáo.
+# 5 · Quảng cáo trả phí | Quảng cáo trả phí
+## Khi nào nên trả tiền | When paid ads make sense | hoc | 40
+vi: Quảng cáo khuếch đại thứ đang chạy tốt. Trang chưa bán được thì quảng cáo chỉ làm bạn mất tiền nhanh hơn.
+y: Điều kiện: trang đích có người đăng ký, biết giá trị một khách, đo được ;; Tính trần chi phí cho một khách ;; Ngân sách thử là học phí, coi như mất
+loi: Vay tiền chạy quảng cáo ;; Tin người hứa chắc ra đơn
+lam: Tính: lãi gộp một khách, tỉ lệ đăng ký, tỉ lệ mua, rồi suy ra giá tối đa cho một lượt bấm.
+dat: Có phép tính và con số "vượt mức này thì dừng".
+hoi: Nếu tỉ lệ mua thấp bằng nửa bạn nghĩ thì sao? ;; Mất toàn bộ ngân sách thử có ảnh hưởng sinh hoạt không?
+hoc: mda:4.3 exe1:10-1-unit-economics mmg:6.2
+duoc: Quyết định được có nên chạy quảng cáo và trần chi phí.
+luuy: Chỉ dùng số tiền bạn chấp nhận mất hẳn. Không vay để chạy quảng cáo.
+nguon: *Google Ads — About ROI => https://support.google.com/google-ads/answer/1722066
+## Google Ads: bắt người đang tìm | Google Search ads | thuc-hanh | 120 | tuychon
+vi: Hợp khi người ta đã biết mình cần gì và đang tìm.
+y: Nhóm ít từ khoá có ý định mua ;; Từ khoá phủ định để loại lượt bấm vô ích ;; Quảng cáo và trang đích nói cùng một lời hứa
+loi: Để khớp rộng và bật mọi gợi ý tự động ngay ngày đầu
+lam: Dựng một chiến dịch tìm kiếm ở trạng thái tạm dừng: 1 nhóm, 5 đến 10 từ khoá, 10 từ phủ định, trần ngân sách ngày.
+dat: Người khác soát và không thấy từ khoá nào sai ý định; chuyển đổi đã bắn thử được.
+hoi: Từ khoá nào nhìn hợp mà sai ý định? ;; Trần một ngày của bạn là bao nhiêu?
+hoc: dme:3.4 mda:4.1
+truoc: Khi nào nên trả tiền
+duoc: Dựng được chiến dịch tìm kiếm nhỏ, có trần và có đo.
+nguon: *Google Ads Help — Negative keywords => https://support.google.com/google-ads/answer/2453972
+## Facebook và Instagram Ads | Meta ads | thuc-hanh | 120 | tuychon
+vi: Hợp khi người ta chưa tìm nhưng sẽ quan tâm nếu thấy đúng nội dung.
+y: Nội dung quảng cáo quyết định rất nhiều, không chỉ cách nhắm đối tượng ;; Chọn mục tiêu là hành động thật, không chọn lượt thích ;; Xem Thư viện quảng cáo để biết người khác đang làm gì
+loi: Bấm "đẩy bài viết" rồi hy vọng ;; Sửa chiến dịch mỗi ngày
+lam: Xem 10 quảng cáo cùng ngành trong Ad Library, ghi góc nói. Viết 3 mẫu quảng cáo khác góc nói cho sản phẩm của bạn.
+dat: Ba mẫu khác nhau ở lý do mua, không chỉ khác ảnh.
+hoi: Mẫu nào chạy lâu nhất trong thư viện, vì sao? ;; Mục tiêu chiến dịch của bạn là gì?
+hoc: dme:4.2 dme:5.3 dme:5.4
+truoc: Khi nào nên trả tiền
+duoc: Chuẩn bị được chiến dịch Meta nhỏ với nhiều góc nói.
+nguon: *Meta Ad Library => https://www.facebook.com/ads/library/ ;; *Meta Blueprint => https://www.facebook.com/business/learn
+## TikTok Ads | TikTok ads | thuc-hanh | 90 | tuychon
+vi: Hợp với sản phẩm cho thấy được trong vài giây.
+y: Quảng cáo giống nội dung thường, quay dọc ;; Thử nhiều video, giữ cái giữ chân người xem ;; Theo dõi khách sau khi bấm, không chỉ lượt xem
+loi: Dùng lại video ngang có chữ nhỏ ;; Dùng nhạc không có quyền thương mại
+lam: Xem 10 quảng cáo hàng đầu trong Creative Center, viết 2 kịch bản 20 giây cho sản phẩm của bạn.
+dat: Mỗi kịch bản có câu mở, cảnh sản phẩm chạy và một lời mời.
+hoi: Vài giây đầu nói gì? ;; Nhạc bạn dùng có được phép cho quảng cáo không?
+hoc: cr:20.1 cr:20.3 cr:24.3
+truoc: Khi nào nên trả tiền
+duoc: Chuẩn bị được kịch bản quảng cáo video ngắn đúng nền tảng.
+nguon: *TikTok Creative Center — Top Ads => https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en
+## Đọc số và dừng lỗ | Read results, cut losses | thuc-hanh | 60
+vi: Người mới mất tiền vì không biết khi nào dừng. Đặt luật khi còn tỉnh táo.
+y: Đi ngược từ tiền: đơn, đăng ký, bấm, xem ;; Luật dừng viết trước, ví dụ: tiêu hết 2 lần chi phí khách tối đa mà không có đơn thì dừng ;; Số của nền tảng và của công cụ đo thường lệch nhau, chọn một nguồn làm chuẩn
+loi: "Để thêm vài hôm xem sao" ;; Tăng gấp đôi ngân sách sau một đơn
+lam: Lấy bảng số liệu trong bài học, quyết định giữ, sửa hay dừng cho từng quảng cáo và ghi lý do.
+dat: Mọi quyết định theo luật viết trước, không theo cảm giác.
+hoi: Quảng cáo rẻ lượt bấm có thể tệ vì sao? ;; Mẫu số của bạn có đủ lớn không?
+hoc: mda:4.3 mda:8.1 mda:4.1 cr:25.4
+duoc: Đọc được báo cáo quảng cáo và dừng lỗ đúng luật.
+nguon: *Google Ads — Conversion tracking => https://support.google.com/google-ads/answer/1722022
+## Dự án: thử nghiệm quảng cáo có trần | Project: a capped ad test | du-an | 480
+vi: Một lần thử nhỏ, có luật, cho bạn số liệu của chính mình.
+y: Một kênh, một mục tiêu, 3 mẫu, 7 đến 14 ngày ;; Trần tổng chi và luật dừng viết trước ;; Không có ngân sách thì làm bản mô phỏng với số liệu mẫu
+loi: Đổi mẫu và đối tượng cùng lúc
+lam: Chạy thử trong trần đã đặt (hoặc mô phỏng), viết báo cáo một trang: chi, kết quả, học được gì, làm gì tiếp.
+dat: Không vượt trần, và báo cáo nói rõ mức chắc chắn của kết luận.
+hoi: Nếu dừng ở đây, bạn đã mua được bài học gì? ;; Điều kiện nào để chạy tiếp?
+hoc: mda:10.4 mda:9.3
+truoc: Đọc số và dừng lỗ
+duoc: Chạy trọn một thử nghiệm quảng cáo có kỷ luật.
+du: Bạn biết một khách từ quảng cáo tốn bao nhiêu và mang về bao nhiêu. Nếu lỗ, bạn dừng được trong ngày.
+# 6 · Vận hành và phát triển | Vận hành marketing
+## Nhịp tuần của người làm một mình | A solo weekly rhythm | thuc-hanh | 45
+vi: Marketing hỏng vì đứt quãng nhiều hơn vì thiếu ý tưởng.
+y: Đầu tuần xem số, chọn một việc ;; Giữa tuần làm nội dung ;; Cuối tuần trả lời và ghi lại
+loi: Chỉ làm marketing khi doanh thu giảm
+lam: Đặt lịch 4 giờ mỗi tuần, viết danh sách việc lặp lại và mẫu báo cáo 5 dòng.
+dat: Giữ được 3 tuần liên tiếp.
+hoi: Việc nào mang lại kết quả nhiều nhất mỗi giờ? ;; Việc nào bỏ được?
+hoc: cr:26.2 agl:9.7 cr:2.3
+duoc: Có nhịp marketing hằng tuần giữ được lâu.
+nguon: Buffer — Resources => https://buffer.com/resources/
+## Dùng AI trong marketing có kiểm soát | AI in marketing, under control | hoc | 40
+vi: AI giúp viết nháp và phân tích nhanh, nhưng nó có thể bịa số và làm mọi thứ giống nhau.
+y: Dùng để nháp, đổi góc nói, tóm phản hồi ;; Kiểm mọi con số và tên ;; Giữ giọng và ví dụ thật của bạn
+loi: Đăng nguyên văn ;; Dùng ảnh AI giả làm khách hàng
+lam: Nhờ AI viết 5 tiêu đề từ câu chữ thật của khách, chọn 1, sửa và ghi rõ bạn đã sửa gì.
+dat: Bản cuối không có khẳng định nào chưa kiểm.
+hoi: Câu nào AI bịa? ;; Khi nào cần nói rõ nội dung do AI tạo?
+hoc: mda:10.3 epl:9.1 llm:2.1
+duoc: Dùng AI để nhanh hơn mà không làm mất niềm tin.
+nguon: *Google Search — Guidance on AI-generated content => https://developers.google.com/search/blog/2023/02/google-search-and-ai-content
+## Dự án cuối: chiến dịch ra mắt sáu tuần | Capstone: a six-week launch | du-an | 2400
+vi: Ghép định vị, nội dung, cộng đồng, email và có thể cả quảng cáo vào một mục tiêu.
+y: Mục tiêu một con số ;; Mỗi tuần một trọng tâm ;; Cuối tuần viết lại quyết định
+loi: Làm mọi kênh ngay tuần đầu
+lam: Lập và chạy chiến dịch 6 tuần cho sản phẩm của bạn hoặc một tổ chức thật bạn giúp miễn phí.
+dat: Báo cáo cuối có kết quả từng kênh, chi phí tiền và giờ, 3 bài học, kế hoạch quý sau.
+hoi: Nếu làm lại bạn chỉ giữ kênh nào? ;; Kết quả nào do may mắn?
+hoc: dme:8.4 mda:10.4 mmg:8.4
+truoc: Dự án: 100 người đầu tiên;;Nhịp tuần của người làm một mình;;Đọc số và dừng lỗ
+duoc: Chạy và báo cáo được một chiến dịch trọn vẹn.
+du: Bạn biết đồng tiền và giờ công tiếp theo nên đổ vào đâu, vì có số liệu của chính mình.

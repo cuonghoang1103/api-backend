@@ -1,0 +1,1110 @@
+{
+ "_chang": {
+  "1 · Nền tảng: ai, gì, vì sao": {
+   "tenNgan": "Nền tảng & định vị"
+  },
+  "2 · Trang đích và đo lường": {
+   "tenNgan": "Trang đích & đo"
+  },
+  "3 · SEO và nội dung": {
+   "tenNgan": "SEO & nội dung"
+  },
+  "4 · Email, cộng đồng, giới thiệu": {
+   "tenNgan": "Email & cộng đồng"
+  },
+  "5 · Quảng cáo trả phí": {
+   "tenNgan": "Quảng cáo trả phí"
+  },
+  "6 · Vận hành và phát triển": {
+   "tenNgan": "Vận hành marketing"
+  }
+ },
+ "1 · Nền tảng: ai, gì, vì sao › Marketing là gì với người làm sản phẩm": {
+  "body": "**Vì sao cần:** Sản phẩm tốt mà không ai biết thì cũng như không có. Marketing là giúp đúng người hiểu và thử.\n\n### Ý chính\n\n- Bắt đầu từ khách, không từ kênh\n- Phễu: biết, quan tâm, thử, trả tiền, quay lại, giới thiệu\n- Mỗi tầng một con số và một việc\n\n### Lỗi hay gặp\n\n- Nhảy ngay vào chạy quảng cáo\n- Coi marketing là nói quá\n\n### Làm ngay (30 phút)\n\nVẽ phễu của một sản phẩm bạn dùng hằng ngày: lần đầu biết ở đâu, vì sao thử, vì sao ở lại.\n\n**Đạt khi:** Đủ 5 tầng, mỗi tầng có một điều cụ thể sản phẩm đó đã làm.\n\n### Tự kiểm tra\n\n1. Tầng nào của sản phẩm bạn đang rò nhiều nhất?\n2. Con số nào cho biết điều đó?",
+  "lessons": [
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-1-1",
+    "ten": "1.1 — Bức tranh marketing số",
+    "nguon": "Digital Marketing and E-commerce · Chương 1",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   },
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-2-3",
+    "ten": "2.3 — Phễu, hành trình và chỉ số chuyển đổi",
+    "nguon": "Digital Marketing and E-commerce · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   },
+   {
+    "href": "/courses/mmg301-marketing-management/learn?lessonSlug=mmg301-ts-1-1",
+    "ten": "1.1 Quản trị marketing là gì",
+    "nguon": "Marketing Management · Chương 1",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MMG301"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Mô tả được hành trình khách từ chưa biết tới quay lại."
+  }
+ },
+ "1 · Nền tảng: ai, gì, vì sao › Khách hàng mục tiêu bằng dữ liệu thật": {
+  "body": "**Vì sao cần:** \"Mọi người\" không đọc quảng cáo của bạn. Một người cụ thể thì có.\n\n### Ý chính\n\n- Mô tả theo việc cần xong, hoàn cảnh, lựa chọn đang dùng\n- Lấy câu chữ từ phỏng vấn và bình luận\n- Bắt đầu hẹp\n\n### Lỗi hay gặp\n\n- Chân dung tưởng tượng: \"nữ, 25 tuổi, thích du lịch\"\n\n### Làm ngay (60 phút)\n\nTừ 5 cuộc nói chuyện hoặc 30 bình luận thật, ghi việc họ cần xong, từ họ dùng, điều họ sợ.\n\n**Đạt khi:** Có 10 câu chữ nguyên văn dùng được cho trang đích.\n\n### Tự kiểm tra\n\n1. Họ tìm giải pháp ở đâu?\n2. Ai không phải khách của bạn?",
+  "lessons": [
+   {
+    "href": "/courses/dxp391-digital-product-development/learn?lessonSlug=dxp391-ts-2-3",
+    "ten": "2.3 — Persona và công việc cần hoàn thành",
+    "nguon": "Digital Product Development · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DXP391"
+   },
+   {
+    "href": "/courses/mmg301-marketing-management/learn?lessonSlug=mmg301-ts-4-1",
+    "ten": "4.1 Phân khúc thị trường",
+    "nguon": "Marketing Management · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MMG301"
+   },
+   {
+    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-ts-5-1",
+    "ten": "5.1 — Phân khúc, chọn thị trường mục tiêu và định vị bằng dữ liệu",
+    "nguon": "Marketing Data Analytics · Chương 5",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MDA301"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Mô tả được khách mục tiêu bằng lời của chính họ."
+  }
+ },
+ "1 · Nền tảng: ai, gì, vì sao › Định vị và thông điệp": {
+  "body": "**Vì sao cần:** Người xem quyết định trong vài giây. Một câu rõ hơn mười câu hay.\n\n### Ý chính\n\n- Cho ai, làm được gì, khác cách cũ ở đâu, bằng chứng nào\n- Nói kết quả, không nói tính năng\n- Thử bằng cách cho người lạ đọc 5 giây\n\n### Lỗi hay gặp\n\n- \"Nền tảng toàn diện, tối ưu trải nghiệm\"\n\n### Làm ngay (60 phút)\n\nViết 5 câu định vị, cho 5 người đọc 5 giây rồi hỏi họ nhớ gì.\n\n**Đạt khi:** Có một câu mà 4 trên 5 người nói lại đúng sản phẩm dành cho ai và để làm gì.\n\n### Tự kiểm tra\n\n1. Từ nào trong câu ai cũng nói được?\n2. Bằng chứng của bạn là gì?",
+  "lessons": [
+   {
+    "href": "/courses/mmg301-marketing-management/learn?lessonSlug=mmg301-ts-4-3",
+    "ten": "4.3 Định vị và khác biệt hoá",
+    "nguon": "Marketing Management · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MMG301"
+   },
+   {
+    "href": "/courses/dxp391-digital-product-development/learn?lessonSlug=dxp391-ts-3-1",
+    "ten": "3.1 — Thiết kế đề xuất giá trị",
+    "nguon": "Digital Product Development · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DXP391"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-25-2-viet-tieu-de",
+    "ten": "25.2 — Viết tiêu đề thắng đúng cú bấm",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 25",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Có một câu định vị người lạ hiểu ngay.",
+   "canTruoc": [
+    "1 · Nền tảng: ai, gì, vì sao › Khách hàng mục tiêu bằng dữ liệu thật"
+   ]
+  }
+ },
+ "1 · Nền tảng: ai, gì, vì sao › Quảng bá trung thực và đúng luật": {
+  "body": "**Vì sao cần:** Nói quá mất niềm tin và có thể vi phạm luật. Làm đúng từ đầu rẻ hơn nhiều.\n\n### Ý chính\n\n- Chỉ hứa điều chứng minh được\n- Nói rõ nội dung được tài trợ\n- Không mua đánh giá, không dùng ảnh, nhạc, tên người khác khi chưa được phép\n- Thu dữ liệu phải có mục đích và sự đồng ý\n\n### Lỗi hay gặp\n\n- Đánh giá giả\n- Đếm ngược giả\n- Gửi tin hàng loạt cho người chưa đồng ý\n\n### Làm ngay (40 phút)\n\nSoát trang đích và 5 bài đăng của bạn, đánh dấu mọi câu chưa có bằng chứng và sửa hoặc xoá.\n\n**Đạt khi:** Mỗi khẳng định còn lại có nguồn hoặc cách kiểm.\n\n### Tự kiểm tra\n\n1. Câu nào khách có thể hiểu nhầm?\n2. Bạn có quyền dùng ảnh này không?\n\n> Luật Quảng cáo đã được sửa đổi bởi Luật 75/2025/QH15, hiệu lực từ 01/01/2026, có thêm nghĩa vụ cho người chuyển tải sản phẩm quảng cáo. Đây là thông tin để biết, không phải tư vấn pháp lý; trường hợp cụ thể hãy hỏi luật sư.",
+  "lessons": [
+   {
+    "href": "/courses/epl201-ethics-privacy-legal-issues-in-imc/learn?lessonSlug=epl201-ts-2-1",
+    "ten": "2.1 — Đánh lừa, tính trọng yếu và căn cứ chứng minh",
+    "nguon": "Ethics, Privacy & Legal Issues in IMC · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EPL201"
+   },
+   {
+    "href": "/courses/epl201-ethics-privacy-legal-issues-in-imc/learn?lessonSlug=epl201-ts-3-2",
+    "ten": "3.2 — Công bố trong thực tế với bài đăng mạng xã hội",
+    "nguon": "Ethics, Privacy & Legal Issues in IMC · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EPL201"
+   },
+   {
+    "href": "/courses/epl201-ethics-privacy-legal-issues-in-imc/learn?lessonSlug=epl201-ts-6-4",
+    "ten": "6.4 — Quy tắc email, thư rác và tiếp thị trực tiếp",
+    "nguon": "Ethics, Privacy & Legal Issues in IMC · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EPL201"
+   },
+   {
+    "href": "/courses/ite304-law-and-ethics-in-digital-technology/learn?lessonSlug=ite304-ts-6-4",
+    "ten": "6.4 — Bảo vệ người tiêu dùng và thiết kế đánh lừa",
+    "nguon": "Law and Ethics in Digital Technology · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ITE304"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-24-4-ban-quyen-luat-choi",
+    "ten": "24.4 — Bản quyền & luật chơi",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 24",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Soát được nội dung quảng bá để không gây hiểu nhầm."
+  }
+ },
+ "1 · Nền tảng: ai, gì, vì sao › Dự án: một trang chiến lược": {
+  "body": "**Vì sao cần:** Một trang giữ bạn khỏi chạy theo mọi kênh đang nóng.\n\n### Ý chính\n\n- Khách, thông điệp, một kênh chính, một chỉ số, ngân sách, điều kiện dừng\n- Xem lại mỗi tháng\n\n### Lỗi hay gặp\n\n- Mười mục tiêu\n\n### Làm ngay (120 phút)\n\nViết chiến lược một trang cho sản phẩm của bạn hoặc một dự án giả định, có ngân sách tối đa.\n\n**Đạt khi:** Người khác đọc xong biết tuần tới làm gì và khi nào thì dừng.\n\n### Tự kiểm tra\n\n1. Bạn đã bỏ kênh nào, vì sao?\n2. Chỉ số chính có liên quan tới tiền hoặc giữ chân không?\n\n### Biết khi nào là đủ\n\nBạn nói được sản phẩm dành cho ai, giúp gì, khác gì trong 15 giây và người nghe hỏi tiếp.",
+  "lessons": [
+   {
+    "href": "/courses/mmg301-marketing-management/learn?lessonSlug=mmg301-ts-1-2",
+    "ten": "1.2 Kế hoạch marketing và các công cụ chiến lược",
+    "nguon": "Marketing Management · Chương 1",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MMG301"
+   },
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-2-1",
+    "ten": "2.1 — Chiến lược số và mục tiêu",
+    "nguon": "Digital Marketing and E-commerce · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   },
+   {
+    "href": "/courses/experiential-entrepreneurship-2/learn?lessonSlug=exe201-4-2-one-channel",
+    "ten": "4.2 — Chọn một kênh và dồn lực",
+    "nguon": "Experiential Entrepreneurship 2 · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EXE201"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 120,
+   "batBuoc": true,
+   "lamDuoc": "Có chiến lược một trang đủ để hành động.",
+   "canTruoc": [
+    "1 · Nền tảng: ai, gì, vì sao › Định vị và thông điệp",
+    "1 · Nền tảng: ai, gì, vì sao › Quảng bá trung thực và đúng luật"
+   ]
+  }
+ },
+ "2 · Trang đích và đo lường › Trang đích một mục tiêu": {
+  "body": "**Vì sao cần:** Mọi kênh đều dẫn về đây. Trang yếu thì tiền quảng cáo chảy đi hết.\n\n### Ý chính\n\n- Phần đầu: lời hứa, hình thật, một nút\n- Tiếp theo: vấn đề, cách làm, bằng chứng, câu hỏi thường gặp\n- Tải nhanh trên điện thoại\n\n### Lỗi hay gặp\n\n- Năm nút khác nhau\n- Ảnh minh hoạ chung chung thay cho sản phẩm\n\n### Làm ngay (120 phút)\n\nDựng hoặc sửa trang đích theo khung trên, đo bằng PageSpeed Insights trên di động.\n\n**Đạt khi:** Người lạ biết phải bấm gì trong 5 giây; điểm hiệu năng di động từ 80 trở lên hoặc có danh sách việc sửa.\n\n### Tự kiểm tra\n\n1. Câu hỏi nào khiến người ta chưa bấm?\n2. Phần nào của trang nặng nhất?",
+  "lessons": [
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-6-3",
+    "ten": "6.3 — UX, trang đích và tối ưu chuyển đổi",
+    "nguon": "Digital Marketing and E-commerce · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   },
+   {
+    "href": "/courses/ede201c-uiux-design-for-e-commerce/learn?lessonSlug=ede201c-ts-1-3",
+    "ten": "1.3 — Cách người mua đọc, quét và lựa chọn",
+    "nguon": "UI/UX Design for E-Commerce · Chương 1",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EDE201c"
+   },
+   {
+    "href": "/courses/ede201c-uiux-design-for-e-commerce/learn?lessonSlug=ede201c-ts-4-3",
+    "ten": "4.3 — Hình ảnh, nội dung mô tả, đánh giá và bằng chứng xã hội",
+    "nguon": "UI/UX Design for E-Commerce · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EDE201c"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-14-4-performance",
+    "ten": "14.4 — Đo hiệu năng",
+    "nguon": "Nền tảng Lập trình Web · Chương 14",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 120,
+   "batBuoc": true,
+   "lamDuoc": "Làm được trang đích rõ ràng, nhanh, một mục tiêu."
+  }
+ },
+ "2 · Trang đích và đo lường › Gắn đo lường đúng mức": {
+  "body": "**Vì sao cần:** Không đo thì mọi quyết định là đoán. Đo quá nhiều thì xâm phạm riêng tư và không ai xem.\n\n### Ý chính\n\n- Vài sự kiện: xem trang, bấm nút, đăng ký, trả tiền\n- UTM cho mọi liên kết đưa ra ngoài\n- Xin đồng ý khi dùng cookie theo dõi, không gửi dữ liệu cá nhân vào công cụ đo\n\n### Lỗi hay gặp\n\n- Quên UTM nên không biết khách từ đâu tới\n- Đếm chính mình\n\n### Làm ngay (60 phút)\n\nĐặt 4 sự kiện, tạo 3 liên kết UTM, bấm thử và kiểm trong báo cáo thời gian thực.\n\n**Đạt khi:** Cả 3 nguồn hiện đúng tên, sự kiện đăng ký chỉ đếm một lần.\n\n### Tự kiểm tra\n\n1. Sự kiện nào gắn với tiền?\n2. Bạn lưu dữ liệu nào của người dùng, bao lâu?",
+  "lessons": [
+   {
+    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-ts-2-2",
+    "ten": "2.2 — Dữ liệu web và app: mô hình sự kiện GA4",
+    "nguon": "Marketing Data Analytics · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MDA301"
+   },
+   {
+    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-ts-2-3",
+    "ten": "2.3 — Gắn thẻ: tham số UTM và Tag Manager",
+    "nguon": "Marketing Data Analytics · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MDA301"
+   },
+   {
+    "href": "/courses/epl201-ethics-privacy-legal-issues-in-imc/learn?lessonSlug=epl201-ts-5-3",
+    "ten": "5.3 — Cookie, theo dõi và quy tắc ePrivacy",
+    "nguon": "Ethics, Privacy & Legal Issues in IMC · Chương 5",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EPL201"
+   },
+   {
+    "href": "/courses/dpy391-data-security-and-privacy/learn?lessonSlug=dpy391-ts-6-1",
+    "ten": "6.1 — Các nguyên tắc xử lý dữ liệu cốt lõi",
+    "nguon": "Data Security and Privacy · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DPY391"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Đo được khách từ đâu tới và làm gì.",
+   "canTruoc": [
+    "2 · Trang đích và đo lường › Trang đích một mục tiêu"
+   ]
+  }
+ },
+ "2 · Trang đích và đo lường › Thử nghiệm mà không tự lừa mình": {
+  "body": "**Vì sao cần:** Với ít người xem, phần lớn \"chiến thắng\" chỉ là ngẫu nhiên.\n\n### Ý chính\n\n- Một thay đổi, một giả thuyết, một chỉ số\n- Đặt cỡ mẫu trước\n- Ít lưu lượng thì ưu tiên thay đổi lớn và phỏng vấn thay vì A/B test\n\n### Lỗi hay gặp\n\n- Dừng thử nghiệm ngay khi thấy bản mình thích thắng\n\n### Làm ngay (45 phút)\n\nDùng máy tính cỡ mẫu ở nguồn bên dưới cho trang có tỉ lệ đăng ký 3%, muốn thấy mức 4%.\n\n**Đạt khi:** Nói được với lưu lượng hiện tại thì mất bao nhiêu tuần và có đáng không.\n\n### Tự kiểm tra\n\n1. Khi nào bạn không nên A/B test?\n2. Chỉ số nào có thể xấu đi mà bạn quên nhìn?",
+  "lessons": [
+   {
+    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-ts-6-1",
+    "ten": "6.1 — Thiết kế A/B test",
+    "nguon": "Marketing Data Analytics · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MDA301"
+   },
+   {
+    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-ts-6-2",
+    "ten": "6.2 — Kiểm định giả thuyết, p-value, khoảng tin cậy và power",
+    "nguon": "Marketing Data Analytics · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MDA301"
+   },
+   {
+    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-ts-6-3",
+    "ten": "6.3 — Các bẫy thử nghiệm thường gặp",
+    "nguon": "Marketing Data Analytics · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MDA301"
+   },
+   {
+    "href": "/courses/dxp391-digital-product-development/learn?lessonSlug=dxp391-ts-8-2",
+    "ten": "8.2 — A/B test và thử nghiệm",
+    "nguon": "Digital Product Development · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DXP391"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Thiết kế thử nghiệm vừa với lượng người xem.",
+   "canTruoc": [
+    "2 · Trang đích và đo lường › Gắn đo lường đúng mức"
+   ]
+  }
+ },
+ "2 · Trang đích và đo lường › Dự án: vòng cải thiện trang đích": {
+  "body": "**Vì sao cần:** Sửa trang một lần thường rẻ hơn mua thêm người xem.\n\n### Ý chính\n\n- Xem 5 người dùng thử, sửa, đo lại\n- Ghi trước và sau\n- Giữ ảnh chụp các phiên bản\n\n### Lỗi hay gặp\n\n- Đổi màu nút và gọi đó là tối ưu\n\n### Làm ngay (240 phút)\n\nChạy hai vòng: 5 người thử, chọn 1 vấn đề lớn, sửa, đo 1 tuần hoặc 100 lượt xem.\n\n**Đạt khi:** Có báo cáo nửa trang: thấy gì, đổi gì, số trước và sau, mức chắc chắn.\n\n### Tự kiểm tra\n\n1. Vấn đề nào chỉ lộ ra khi xem người thật?\n2. Kết quả có đủ mẫu không?\n\n### Biết khi nào là đủ\n\nBạn biết trong 100 người vào trang có bao nhiêu người làm điều bạn muốn và chỗ lớn nhất họ bỏ đi.",
+  "lessons": [
+   {
+    "href": "/courses/ede201c-uiux-design-for-e-commerce/learn?lessonSlug=ede201c-ts-2-2",
+    "ten": "2.2 — Phỏng vấn, khảo sát và analytics",
+    "nguon": "UI/UX Design for E-Commerce · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EDE201c"
+   },
+   {
+    "href": "/courses/dxp391-digital-product-development/learn?lessonSlug=dxp391-ts-4-4",
+    "ten": "4.4 — Kiểm thử khả dụng và tiếp cận",
+    "nguon": "Digital Product Development · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DXP391"
+   },
+   {
+    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-ts-4-2",
+    "ten": "4.2 — Phân tích phễu và tỷ lệ chuyển đổi",
+    "nguon": "Marketing Data Analytics · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MDA301"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 240,
+   "batBuoc": true,
+   "lamDuoc": "Cải thiện trang đích dựa trên quan sát và số đo.",
+   "canTruoc": [
+    "2 · Trang đích và đo lường › Thử nghiệm mà không tự lừa mình"
+   ]
+  }
+ },
+ "3 · SEO và nội dung › Người ta tìm gì trên Google": {
+  "body": "**Vì sao cần:** SEO là trả lời câu hỏi người ta đang gõ. Đây là kênh chậm nhưng bền.\n\n### Ý chính\n\n- Phân loại ý định: muốn biết, so sánh, mua\n- Xem trang đang đứng đầu trả lời gì\n- Từ khoá dài, ít cạnh tranh hợp với người mới\n\n### Lỗi hay gặp\n\n- Nhồi từ khoá\n- Nhắm từ khoá một chữ ngay từ đầu\n\n### Làm ngay (60 phút)\n\nLập danh sách 20 câu hỏi khách hay hỏi, tìm từng câu, ghi ai đang trả lời và họ thiếu gì.\n\n**Đạt khi:** Chọn được 5 câu bạn trả lời tốt hơn, có lý do.\n\n### Tự kiểm tra\n\n1. Câu nào có ý định mua?\n2. Trang đứng đầu là loại nội dung gì?",
+  "lessons": [
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-3-1",
+    "ten": "3.1 — Công cụ tìm kiếm hoạt động thế nào",
+    "nguon": "Digital Marketing and E-commerce · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   },
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-3-3",
+    "ten": "3.3 — Nghiên cứu từ khoá và ý định",
+    "nguon": "Digital Marketing and E-commerce · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Chọn được chủ đề có người tìm và mình trả lời được."
+  }
+ },
+ "3 · SEO và nội dung › SEO kỹ thuật cho lập trình viên": {
+  "body": "**Vì sao cần:** Bạn có lợi thế ở đây: phần này là việc kỹ thuật.\n\n### Ý chính\n\n- Tiêu đề, mô tả, thẻ heading, liên kết nội bộ\n- Sitemap, robots, canonical, dữ liệu có cấu trúc\n- Trang phải có nội dung khi chưa chạy JavaScript\n\n### Lỗi hay gặp\n\n- Chặn nhầm cả web trong robots.txt\n- Trang trống khi tắt JavaScript\n\n### Làm ngay (60 phút)\n\nĐưa web vào Google Search Console, gửi sitemap, sửa 3 lỗi đầu tiên nó báo.\n\n**Đạt khi:** Trang chính được lập chỉ mục, không còn lỗi chặn.\n\n### Tự kiểm tra\n\n1. Trang nào không nên cho lập chỉ mục?\n2. Google thấy gì khi JavaScript tắt?",
+  "lessons": [
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-3-2",
+    "ten": "3.2 — SEO cho nội dung và sức khoẻ kỹ thuật",
+    "nguon": "Digital Marketing and E-commerce · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   },
+   {
+    "href": "/courses/ede201c-uiux-design-for-e-commerce/learn?lessonSlug=ede201c-ts-4-4",
+    "ten": "4.4 — Dữ liệu sản phẩm, structured data và SEO",
+    "nguon": "UI/UX Design for E-Commerce · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EDE201c"
+   },
+   {
+    "href": "/courses/nextjs",
+    "ten": "Khoá Next.js",
+    "nguon": "Khoá học trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Trang của bạn được tìm thấy và hiển thị đúng.",
+   "canTruoc": [
+    "3 · SEO và nội dung › Người ta tìm gì trên Google"
+   ]
+  }
+ },
+ "3 · SEO và nội dung › Viết nội dung có ích": {
+  "body": "**Vì sao cần:** Nội dung hay nhất là thứ bạn làm thật: số đo, lỗi, cách sửa. AI không có trải nghiệm đó.\n\n### Ý chính\n\n- Trả lời ngay ở đoạn đầu\n- Có ví dụ, ảnh thật, số đo\n- Cập nhật khi đã cũ\n\n### Lỗi hay gặp\n\n- Nhờ AI viết 50 bài giống nhau\n- Mở bài ba đoạn không nói gì\n\n### Làm ngay (90 phút)\n\nViết một bài 600 đến 900 chữ trả lời một câu hỏi thật, có ít nhất một ảnh hoặc bảng do bạn tạo.\n\n**Đạt khi:** Người đang gặp vấn đề đó đọc xong làm được, không cần tìm thêm.\n\n### Tự kiểm tra\n\n1. Điều gì trong bài không ai khác có?\n2. Đoạn nào xoá được?",
+  "lessons": [
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-4-1",
+    "ten": "4.1 — Marketing nội dung",
+    "nguon": "Digital Marketing and E-commerce · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-02-1-nguon-y-tuong",
+    "ten": "2.1 — Ý tưởng thật sự đến từ đâu",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-3-rfc",
+    "ten": "5.3 — Tài liệu thiết kế và RFC",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Viết được bài giải quyết trọn một câu hỏi.",
+   "canTruoc": [
+    "3 · SEO và nội dung › Người ta tìm gì trên Google"
+   ]
+  }
+ },
+ "3 · SEO và nội dung › Video ngắn và mạng xã hội": {
+  "body": "**Vì sao cần:** Một cảnh sản phẩm đang chạy nói nhanh hơn một trang chữ.\n\n### Ý chính\n\n- Vài giây đầu nêu vấn đề hoặc kết quả\n- Một video một ý, có phụ đề\n- Chọn nơi khách của bạn có mặt\n\n### Lỗi hay gặp\n\n- Mở đầu bằng logo\n- Chạy theo trào lưu không liên quan\n\n### Làm ngay (90 phút)\n\nQuay 1 video 30 đến 45 giây cho thấy trước và sau khi dùng sản phẩm, đăng lên một nền tảng.\n\n**Đạt khi:** Tắt tiếng vẫn hiểu; có số xem hết và 1 điều sẽ đổi ở video sau.\n\n### Tự kiểm tra\n\n1. Người xem rời đi ở giây nào?\n2. Họ biết phải làm gì tiếp không?",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-03-1-hook",
+    "ten": "3.1 — Hook: 3 giây đầu và 30 giây đầu",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-20-1-giai-phau-video-ngan",
+    "ten": "20.1 — Giải phẫu một video ngắn dọc",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 20",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-20-4-dang-phan-phoi-video-ngan",
+    "ten": "20.4 — Đăng & phân phối video ngắn",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 20",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-4-2",
+    "ten": "4.2 — Marketing mạng xã hội",
+    "nguon": "Digital Marketing and E-commerce · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Làm được video ngắn giới thiệu sản phẩm và đọc số liệu của nó."
+  }
+ },
+ "3 · SEO và nội dung › Dự án: kho nội dung bốn tuần": {
+  "body": "**Vì sao cần:** Đều đặn bốn tuần mới đủ dữ liệu để biết chủ đề nào hợp.\n\n### Ý chính\n\n- Một bài dài mỗi tuần, cắt ra ba mảnh nhỏ\n- Lịch cố định, làm trước một tuần\n- Cuối kỳ giữ một nửa, bỏ một nửa\n\n### Lỗi hay gặp\n\n- Đăng dồn 10 bài rồi nghỉ\n\n### Làm ngay (720 phút)\n\nLàm 4 bài dài và 12 mảnh nhỏ, theo dõi lượt vào trang đích từ mỗi mảnh.\n\n**Đạt khi:** Biết được 2 chủ đề mang lại nhiều người bấm nhất và vì sao bạn nghĩ vậy.\n\n### Tự kiểm tra\n\n1. Mảnh nào tốn công mà không ai xem?\n2. Tuần tới bạn dừng làm gì?\n\n### Biết khi nào là đủ\n\nCó người lạ tìm thấy bạn qua tìm kiếm hoặc nội dung mà bạn không phải trả tiền, đều đặn mỗi tuần.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-02-4-tai-su-dung-noi-dung",
+    "ten": "2.4 — Một video, năm mảnh nội dung",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-02-3-tru-cot-lich-dang",
+    "ten": "2.3 — Trụ cột, series và một nhịp đăng giữ được",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-26-2-vong-lap-cai-tien",
+    "ten": "26.2 — Vòng lặp cải tiến hằng tuần",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 26",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 720,
+   "batBuoc": true,
+   "lamDuoc": "Có nhịp sản xuất nội dung và dữ liệu để chọn chủ đề.",
+   "canTruoc": [
+    "3 · SEO và nội dung › Viết nội dung có ích",
+    "3 · SEO và nội dung › Video ngắn và mạng xã hội"
+   ]
+  }
+ },
+ "4 · Email, cộng đồng, giới thiệu › Email có sự đồng ý": {
+  "body": "**Vì sao cần:** Danh sách email là kênh ít phụ thuộc vào thuật toán của người khác nhất.\n\n### Ý chính\n\n- Xin phép rõ ràng, huỷ một chạm\n- Chuỗi chào mừng 3 email: giúp được gì ngay, câu chuyện, lời mời\n- Cấu hình SPF, DKIM, DMARC\n\n### Lỗi hay gặp\n\n- Mua danh sách\n- Thư nào cũng bán hàng\n\n### Làm ngay (60 phút)\n\nViết chuỗi 3 email chào mừng và gửi thử tới chính bạn ở hai nhà cung cấp thư.\n\n**Đạt khi:** Thư vào hộp chính, nút huỷ hoạt động, mỗi email có một việc.\n\n### Tự kiểm tra\n\n1. Người nhận được lợi gì ở email đầu?\n2. Vì sao thư vào mục rác?",
+  "lessons": [
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-5-1",
+    "ten": "5.1 — Email marketing cho cửa hàng",
+    "nguon": "Digital Marketing and E-commerce · Chương 5",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   },
+   {
+    "href": "/courses/epl201-ethics-privacy-legal-issues-in-imc/learn?lessonSlug=epl201-ts-6-4",
+    "ten": "6.4 — Quy tắc email, thư rác và tiếp thị trực tiếp",
+    "nguon": "Ethics, Privacy & Legal Issues in IMC · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EPL201"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-2-ban-ghi",
+    "ten": "3.2 — Các loại bản ghi lập trình viên đụng tới",
+    "nguon": "Networking for Developers · Chương 3",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Dựng được chuỗi email chào mừng đúng phép."
+  }
+ },
+ "4 · Email, cộng đồng, giới thiệu › Có mặt trong cộng đồng": {
+  "body": "**Vì sao cần:** Cộng đồng nhớ người giúp họ trước khi bán.\n\n### Ý chính\n\n- Đọc quy định, trả lời câu hỏi trước\n- Nói rõ bạn là người làm sản phẩm\n- Giúp nhiều hơn giới thiệu\n\n### Lỗi hay gặp\n\n- Dán cùng một bài vào 20 nhóm\n\n### Làm ngay (45 phút)\n\nChọn 2 cộng đồng, trả lời 10 câu hỏi trong 2 tuần, không chèn link trừ khi được hỏi.\n\n**Đạt khi:** Có người chủ động hỏi bạn đang làm gì.\n\n### Tự kiểm tra\n\n1. Câu hỏi nào lặp lại nhiều nhất?\n2. Nhóm này cho phép giới thiệu thế nào?",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-26-3-cong-dong",
+    "ten": "26.3 — Cộng đồng: giữ người đã tới",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 26",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-7-4-khach-hang",
+    "ten": "7.4 — Nói chuyện với khách hàng và các bên liên quan",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/experiential-entrepreneurship-2/learn?lessonSlug=exe201-3-1-unscalable",
+    "ten": "3.1 — Làm những việc không mở rộng được",
+    "nguon": "Experiential Entrepreneurship 2 · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EXE201"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Xây được sự hiện diện có ích trong cộng đồng."
+  }
+ },
+ "4 · Email, cộng đồng, giới thiệu › Bằng chứng và giới thiệu": {
+  "body": "**Vì sao cần:** Lời khách nói về bạn đáng tin hơn lời bạn nói.\n\n### Ý chính\n\n- Xin phản hồi đúng lúc khách vừa có kết quả\n- Trích nguyên văn, xin phép dùng tên\n- Nhờ giới thiệu bằng câu cụ thể\n\n### Lỗi hay gặp\n\n- Tự viết lời khen\n- Tặng quà để lấy 5 sao\n\n### Làm ngay (45 phút)\n\nXin 3 khách hoặc người dùng thử một câu nhận xét về kết quả cụ thể, xin phép đăng.\n\n**Đạt khi:** Có ít nhất 1 nhận xét có con số hoặc tình huống thật, kèm sự đồng ý bằng chữ.\n\n### Tự kiểm tra\n\n1. Lúc nào khách hài lòng nhất?\n2. Bạn lưu sự đồng ý ở đâu?",
+  "lessons": [
+   {
+    "href": "/courses/epl201-ethics-privacy-legal-issues-in-imc/learn?lessonSlug=epl201-ts-3-1",
+    "ten": "3.1 — Hướng dẫn chứng thực của FTC",
+    "nguon": "Ethics, Privacy & Legal Issues in IMC · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EPL201"
+   },
+   {
+    "href": "/courses/epl201-ethics-privacy-legal-issues-in-imc/learn?lessonSlug=epl201-ts-8-3",
+    "ten": "8.3 — Thông tin sai lệch, đánh giá giả và astroturfing",
+    "nguon": "Ethics, Privacy & Legal Issues in IMC · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EPL201"
+   },
+   {
+    "href": "/courses/ede201c-uiux-design-for-e-commerce/learn?lessonSlug=ede201c-ts-4-3",
+    "ten": "4.3 — Hình ảnh, nội dung mô tả, đánh giá và bằng chứng xã hội",
+    "nguon": "UI/UX Design for E-Commerce · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EDE201c"
+   },
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-7-3",
+    "ten": "7.3 — Dịch vụ khách hàng và giữ chân",
+    "nguon": "Digital Marketing and E-commerce · Chương 7",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Thu thập được bằng chứng thật và đúng phép."
+  }
+ },
+ "4 · Email, cộng đồng, giới thiệu › Dự án: 100 người đầu tiên": {
+  "body": "**Vì sao cần:** Trăm người đầu tiên thường đến từ công sức tay, không từ ngân sách.\n\n### Ý chính\n\n- Danh sách người thật, liên hệ từng người\n- Ghi nguồn của từng người\n- Hỏi vì sao họ tham gia\n\n### Lỗi hay gặp\n\n- Đếm người theo dõi thay vì người dùng\n\n### Làm ngay (900 phút)\n\nĐưa 100 người đúng nhóm tới sản phẩm hoặc danh sách chờ bằng cộng đồng, nội dung và liên hệ trực tiếp.\n\n**Đạt khi:** Có bảng 100 dòng với nguồn, và biết nguồn nào giữ chân tốt nhất.\n\n### Tự kiểm tra\n\n1. Nguồn nào rẻ nhất tính theo giờ công?\n2. Bao nhiêu người quay lại sau một tuần?\n\n### Biết khi nào là đủ\n\nBạn có một kênh miễn phí mang người tới đều đặn. Chưa có thì đừng chạy quảng cáo.",
+  "lessons": [
+   {
+    "href": "/courses/experiential-entrepreneurship-2/learn?lessonSlug=exe201-4-2-one-channel",
+    "ten": "4.2 — Chọn một kênh và dồn lực",
+    "nguon": "Experiential Entrepreneurship 2 · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EXE201"
+   },
+   {
+    "href": "/courses/dxp391-digital-product-development/learn?lessonSlug=dxp391-ts-8-3",
+    "ten": "8.3 — Giữ chân, cohort và rời bỏ",
+    "nguon": "Digital Product Development · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DXP391"
+   },
+   {
+    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-ts-4-4",
+    "ten": "4.4 — Giữ chân, rời bỏ và phân tích cohort",
+    "nguon": "Marketing Data Analytics · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MDA301"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 900,
+   "batBuoc": true,
+   "lamDuoc": "Có 100 người dùng đầu tiên và biết họ đến từ đâu.",
+   "canTruoc": [
+    "4 · Email, cộng đồng, giới thiệu › Có mặt trong cộng đồng",
+    "4 · Email, cộng đồng, giới thiệu › Email có sự đồng ý"
+   ]
+  }
+ },
+ "5 · Quảng cáo trả phí › Khi nào nên trả tiền": {
+  "body": "**Vì sao cần:** Quảng cáo khuếch đại thứ đang chạy tốt. Trang chưa bán được thì quảng cáo chỉ làm bạn mất tiền nhanh hơn.\n\n### Ý chính\n\n- Điều kiện: trang đích có người đăng ký, biết giá trị một khách, đo được\n- Tính trần chi phí cho một khách\n- Ngân sách thử là học phí, coi như mất\n\n### Lỗi hay gặp\n\n- Vay tiền chạy quảng cáo\n- Tin người hứa chắc ra đơn\n\n### Làm ngay (40 phút)\n\nTính: lãi gộp một khách, tỉ lệ đăng ký, tỉ lệ mua, rồi suy ra giá tối đa cho một lượt bấm.\n\n**Đạt khi:** Có phép tính và con số \"vượt mức này thì dừng\".\n\n### Tự kiểm tra\n\n1. Nếu tỉ lệ mua thấp bằng nửa bạn nghĩ thì sao?\n2. Mất toàn bộ ngân sách thử có ảnh hưởng sinh hoạt không?\n\n> Chỉ dùng số tiền bạn chấp nhận mất hẳn. Không vay để chạy quảng cáo.",
+  "lessons": [
+   {
+    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-ts-4-3",
+    "ten": "4.3 — ROAS, ROI và chi phí thu hút khách hàng",
+    "nguon": "Marketing Data Analytics · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MDA301"
+   },
+   {
+    "href": "/courses/experiential-entrepreneurship-1/learn?lessonSlug=exe101-10-1-unit-economics",
+    "ten": "10.1 ★ — Unit economics: CAC, LTV & hoàn vốn",
+    "nguon": "Experiential Entrepreneurship 1 · Chương 10",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EXE101"
+   },
+   {
+    "href": "/courses/mmg301-marketing-management/learn?lessonSlug=mmg301-ts-6-2",
+    "ten": "6.2 Phân tích hoà vốn và độ co giãn theo giá",
+    "nguon": "Marketing Management · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MMG301"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Quyết định được có nên chạy quảng cáo và trần chi phí."
+  }
+ },
+ "5 · Quảng cáo trả phí › Google Ads: bắt người đang tìm": {
+  "body": "**Vì sao cần:** Hợp khi người ta đã biết mình cần gì và đang tìm.\n\n### Ý chính\n\n- Nhóm ít từ khoá có ý định mua\n- Từ khoá phủ định để loại lượt bấm vô ích\n- Quảng cáo và trang đích nói cùng một lời hứa\n\n### Lỗi hay gặp\n\n- Để khớp rộng và bật mọi gợi ý tự động ngay ngày đầu\n\n### Làm ngay (120 phút)\n\nDựng một chiến dịch tìm kiếm ở trạng thái tạm dừng: 1 nhóm, 5 đến 10 từ khoá, 10 từ phủ định, trần ngân sách ngày.\n\n**Đạt khi:** Người khác soát và không thấy từ khoá nào sai ý định; chuyển đổi đã bắn thử được.\n\n### Tự kiểm tra\n\n1. Từ khoá nào nhìn hợp mà sai ý định?\n2. Trần một ngày của bạn là bao nhiêu?",
+  "lessons": [
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-3-4",
+    "ten": "3.4 — Quảng cáo tìm kiếm trả phí và mua sắm",
+    "nguon": "Digital Marketing and E-commerce · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   },
+   {
+    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-ts-4-1",
+    "ten": "4.1 — Chỉ số tiếp cận, tương tác và chi phí",
+    "nguon": "Marketing Data Analytics · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MDA301"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 120,
+   "batBuoc": false,
+   "lamDuoc": "Dựng được chiến dịch tìm kiếm nhỏ, có trần và có đo.",
+   "canTruoc": [
+    "5 · Quảng cáo trả phí › Khi nào nên trả tiền"
+   ]
+  }
+ },
+ "5 · Quảng cáo trả phí › Facebook và Instagram Ads": {
+  "body": "**Vì sao cần:** Hợp khi người ta chưa tìm nhưng sẽ quan tâm nếu thấy đúng nội dung.\n\n### Ý chính\n\n- Nội dung quảng cáo quyết định rất nhiều, không chỉ cách nhắm đối tượng\n- Chọn mục tiêu là hành động thật, không chọn lượt thích\n- Xem Thư viện quảng cáo để biết người khác đang làm gì\n\n### Lỗi hay gặp\n\n- Bấm \"đẩy bài viết\" rồi hy vọng\n- Sửa chiến dịch mỗi ngày\n\n### Làm ngay (120 phút)\n\nXem 10 quảng cáo cùng ngành trong Ad Library, ghi góc nói. Viết 3 mẫu quảng cáo khác góc nói cho sản phẩm của bạn.\n\n**Đạt khi:** Ba mẫu khác nhau ở lý do mua, không chỉ khác ảnh.\n\n### Tự kiểm tra\n\n1. Mẫu nào chạy lâu nhất trong thư viện, vì sao?\n2. Mục tiêu chiến dịch của bạn là gì?",
+  "lessons": [
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-4-2",
+    "ten": "4.2 — Marketing mạng xã hội",
+    "nguon": "Digital Marketing and E-commerce · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   },
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-5-3",
+    "ten": "5.3 — Quảng cáo hiển thị, video và lập trình",
+    "nguon": "Digital Marketing and E-commerce · Chương 5",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   },
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-5-4",
+    "ten": "5.4 — Nhắm lại và giỏ hàng bỏ dở",
+    "nguon": "Digital Marketing and E-commerce · Chương 5",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 120,
+   "batBuoc": false,
+   "lamDuoc": "Chuẩn bị được chiến dịch Meta nhỏ với nhiều góc nói.",
+   "canTruoc": [
+    "5 · Quảng cáo trả phí › Khi nào nên trả tiền"
+   ]
+  }
+ },
+ "5 · Quảng cáo trả phí › TikTok Ads": {
+  "body": "**Vì sao cần:** Hợp với sản phẩm cho thấy được trong vài giây.\n\n### Ý chính\n\n- Quảng cáo giống nội dung thường, quay dọc\n- Thử nhiều video, giữ cái giữ chân người xem\n- Theo dõi khách sau khi bấm, không chỉ lượt xem\n\n### Lỗi hay gặp\n\n- Dùng lại video ngang có chữ nhỏ\n- Dùng nhạc không có quyền thương mại\n\n### Làm ngay (90 phút)\n\nXem 10 quảng cáo hàng đầu trong Creative Center, viết 2 kịch bản 20 giây cho sản phẩm của bạn.\n\n**Đạt khi:** Mỗi kịch bản có câu mở, cảnh sản phẩm chạy và một lời mời.\n\n### Tự kiểm tra\n\n1. Vài giây đầu nói gì?\n2. Nhạc bạn dùng có được phép cho quảng cáo không?",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-20-1-giai-phau-video-ngan",
+    "ten": "20.1 — Giải phẫu một video ngắn dọc",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 20",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-20-3-dung-video-ngan",
+    "ten": "20.3 — Dựng video ngắn giữ chân người xem",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 20",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-24-3-dang-tiktok-facebook-instagram",
+    "ten": "24.3 — TikTok, Facebook, Instagram: đăng ngoài YouTube",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 24",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 90,
+   "batBuoc": false,
+   "lamDuoc": "Chuẩn bị được kịch bản quảng cáo video ngắn đúng nền tảng.",
+   "canTruoc": [
+    "5 · Quảng cáo trả phí › Khi nào nên trả tiền"
+   ]
+  }
+ },
+ "5 · Quảng cáo trả phí › Đọc số và dừng lỗ": {
+  "body": "**Vì sao cần:** Người mới mất tiền vì không biết khi nào dừng. Đặt luật khi còn tỉnh táo.\n\n### Ý chính\n\n- Đi ngược từ tiền: đơn, đăng ký, bấm, xem\n- Luật dừng viết trước, ví dụ: tiêu hết 2 lần chi phí khách tối đa mà không có đơn thì dừng\n- Số của nền tảng và của công cụ đo thường lệch nhau, chọn một nguồn làm chuẩn\n\n### Lỗi hay gặp\n\n- \"Để thêm vài hôm xem sao\"\n- Tăng gấp đôi ngân sách sau một đơn\n\n### Làm ngay (60 phút)\n\nLấy bảng số liệu trong bài học, quyết định giữ, sửa hay dừng cho từng quảng cáo và ghi lý do.\n\n**Đạt khi:** Mọi quyết định theo luật viết trước, không theo cảm giác.\n\n### Tự kiểm tra\n\n1. Quảng cáo rẻ lượt bấm có thể tệ vì sao?\n2. Mẫu số của bạn có đủ lớn không?",
+  "lessons": [
+   {
+    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-ts-4-3",
+    "ten": "4.3 — ROAS, ROI và chi phí thu hút khách hàng",
+    "nguon": "Marketing Data Analytics · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MDA301"
+   },
+   {
+    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-ts-8-1",
+    "ten": "8.1 — Mô hình attribution: đầu, cuối, tuyến tính, theo vị trí",
+    "nguon": "Marketing Data Analytics · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MDA301"
+   },
+   {
+    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-ts-4-1",
+    "ten": "4.1 — Chỉ số tiếp cận, tương tác và chi phí",
+    "nguon": "Marketing Data Analytics · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MDA301"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-25-4-thu-nghiem-cai-tien",
+    "ten": "25.4 — Thử nghiệm và đọc số liệu trung thực",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 25",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Đọc được báo cáo quảng cáo và dừng lỗ đúng luật."
+  }
+ },
+ "5 · Quảng cáo trả phí › Dự án: thử nghiệm quảng cáo có trần": {
+  "body": "**Vì sao cần:** Một lần thử nhỏ, có luật, cho bạn số liệu của chính mình.\n\n### Ý chính\n\n- Một kênh, một mục tiêu, 3 mẫu, 7 đến 14 ngày\n- Trần tổng chi và luật dừng viết trước\n- Không có ngân sách thì làm bản mô phỏng với số liệu mẫu\n\n### Lỗi hay gặp\n\n- Đổi mẫu và đối tượng cùng lúc\n\n### Làm ngay (480 phút)\n\nChạy thử trong trần đã đặt (hoặc mô phỏng), viết báo cáo một trang: chi, kết quả, học được gì, làm gì tiếp.\n\n**Đạt khi:** Không vượt trần, và báo cáo nói rõ mức chắc chắn của kết luận.\n\n### Tự kiểm tra\n\n1. Nếu dừng ở đây, bạn đã mua được bài học gì?\n2. Điều kiện nào để chạy tiếp?\n\n### Biết khi nào là đủ\n\nBạn biết một khách từ quảng cáo tốn bao nhiêu và mang về bao nhiêu. Nếu lỗ, bạn dừng được trong ngày.",
+  "lessons": [
+   {
+    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-ts-10-4",
+    "ten": "10.4 — Dự án tổng hợp: một dự án phân tích trọn vẹn",
+    "nguon": "Marketing Data Analytics · Chương 10",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "MDA301"
+   },
+   {
+    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-ts-9-3",
+    "ten": "9.3 — Kể chuyện bằng dữ liệu và báo cáo cho lãnh đạo",
+    "nguon": "Marketing Data Analytics · Chương 9",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MDA301"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 480,
+   "batBuoc": true,
+   "lamDuoc": "Chạy trọn một thử nghiệm quảng cáo có kỷ luật.",
+   "canTruoc": [
+    "5 · Quảng cáo trả phí › Đọc số và dừng lỗ"
+   ]
+  }
+ },
+ "6 · Vận hành và phát triển › Nhịp tuần của người làm một mình": {
+  "body": "**Vì sao cần:** Marketing hỏng vì đứt quãng nhiều hơn vì thiếu ý tưởng.\n\n### Ý chính\n\n- Đầu tuần xem số, chọn một việc\n- Giữa tuần làm nội dung\n- Cuối tuần trả lời và ghi lại\n\n### Lỗi hay gặp\n\n- Chỉ làm marketing khi doanh thu giảm\n\n### Làm ngay (45 phút)\n\nĐặt lịch 4 giờ mỗi tuần, viết danh sách việc lặp lại và mẫu báo cáo 5 dòng.\n\n**Đạt khi:** Giữ được 3 tuần liên tiếp.\n\n### Tự kiểm tra\n\n1. Việc nào mang lại kết quả nhiều nhất mỗi giờ?\n2. Việc nào bỏ được?",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-26-2-vong-lap-cai-tien",
+    "ten": "26.2 — Vòng lặp cải tiến hằng tuần",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 26",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-9-7-bao-cao-hourensou",
+    "ten": "9.7 — Báo cáo ngày/tuần và hourensou (báo cáo, liên lạc, thảo luận) — và xử lý khi trễ",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-02-3-tru-cot-lich-dang",
+    "ten": "2.3 — Trụ cột, series và một nhịp đăng giữ được",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 2",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Có nhịp marketing hằng tuần giữ được lâu."
+  }
+ },
+ "6 · Vận hành và phát triển › Dùng AI trong marketing có kiểm soát": {
+  "body": "**Vì sao cần:** AI giúp viết nháp và phân tích nhanh, nhưng nó có thể bịa số và làm mọi thứ giống nhau.\n\n### Ý chính\n\n- Dùng để nháp, đổi góc nói, tóm phản hồi\n- Kiểm mọi con số và tên\n- Giữ giọng và ví dụ thật của bạn\n\n### Lỗi hay gặp\n\n- Đăng nguyên văn\n- Dùng ảnh AI giả làm khách hàng\n\n### Làm ngay (40 phút)\n\nNhờ AI viết 5 tiêu đề từ câu chữ thật của khách, chọn 1, sửa và ghi rõ bạn đã sửa gì.\n\n**Đạt khi:** Bản cuối không có khẳng định nào chưa kiểm.\n\n### Tự kiểm tra\n\n1. Câu nào AI bịa?\n2. Khi nào cần nói rõ nội dung do AI tạo?",
+  "lessons": [
+   {
+    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-ts-10-3",
+    "ten": "10.3 — AI và tự động hóa trong phân tích marketing",
+    "nguon": "Marketing Data Analytics · Chương 10",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MDA301"
+   },
+   {
+    "href": "/courses/epl201-ethics-privacy-legal-issues-in-imc/learn?lessonSlug=epl201-ts-9-1",
+    "ten": "9.1 — AI tạo sinh, deepfake và công bố",
+    "nguon": "Ethics, Privacy & Legal Issues in IMC · Chương 9",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EPL201"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-2-1-system-prompt",
+    "ten": "2.1 — Viết system prompt hiệu quả",
+    "nguon": "Building AI Apps with LLMs · Chương 2",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Dùng AI để nhanh hơn mà không làm mất niềm tin."
+  }
+ },
+ "6 · Vận hành và phát triển › Dự án cuối: chiến dịch ra mắt sáu tuần": {
+  "body": "**Vì sao cần:** Ghép định vị, nội dung, cộng đồng, email và có thể cả quảng cáo vào một mục tiêu.\n\n### Ý chính\n\n- Mục tiêu một con số\n- Mỗi tuần một trọng tâm\n- Cuối tuần viết lại quyết định\n\n### Lỗi hay gặp\n\n- Làm mọi kênh ngay tuần đầu\n\n### Làm ngay (2400 phút)\n\nLập và chạy chiến dịch 6 tuần cho sản phẩm của bạn hoặc một tổ chức thật bạn giúp miễn phí.\n\n**Đạt khi:** Báo cáo cuối có kết quả từng kênh, chi phí tiền và giờ, 3 bài học, kế hoạch quý sau.\n\n### Tự kiểm tra\n\n1. Nếu làm lại bạn chỉ giữ kênh nào?\n2. Kết quả nào do may mắn?\n\n### Biết khi nào là đủ\n\nBạn biết đồng tiền và giờ công tiếp theo nên đổ vào đâu, vì có số liệu của chính mình.",
+  "lessons": [
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-8-4",
+    "ten": "8.4 — Đồ án: kế hoạch ra mắt cửa hàng online",
+    "nguon": "Digital Marketing and E-commerce · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   },
+   {
+    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-ts-10-4",
+    "ten": "10.4 — Dự án tổng hợp: một dự án phân tích trọn vẹn",
+    "nguon": "Marketing Data Analytics · Chương 10",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "MDA301"
+   },
+   {
+    "href": "/courses/mmg301-marketing-management/learn?lessonSlug=mmg301-ts-8-4",
+    "ten": "8.4 Tổng kết: ghép thành một kế hoạch marketing",
+    "nguon": "Marketing Management · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MMG301"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 2400,
+   "batBuoc": true,
+   "lamDuoc": "Chạy và báo cáo được một chiến dịch trọn vẹn.",
+   "canTruoc": [
+    "4 · Email, cộng đồng, giới thiệu › Dự án: 100 người đầu tiên",
+    "6 · Vận hành và phát triển › Nhịp tuần của người làm một mình",
+    "5 · Quảng cáo trả phí › Đọc số và dừng lỗ"
+   ]
+  }
+ },
+ "1 · Nền tảng: ai, gì, vì sao › Kiểm tra chặng: Nền tảng & định vị": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 1 (Marketing Management)\n- Quiz — Chương 4 (Marketing Management)\n\n### Tự trả lời\n\n1. Tầng nào của sản phẩm bạn đang rò nhiều nhất?\n2. Họ tìm giải pháp ở đâu?\n3. Từ nào trong câu ai cũng nói được?\n4. Câu nào khách có thể hiểu nhầm?\n5. Bạn đã bỏ kênh nào, vì sao?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mmg301-marketing-management/learn?lessonSlug=mmg301-ts-quiz-1",
+    "ten": "Quiz — Chương 1",
+    "nguon": "Marketing Management · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MMG301"
+   },
+   {
+    "href": "/courses/mmg301-marketing-management/learn?lessonSlug=mmg301-ts-quiz-4",
+    "ten": "Quiz — Chương 4",
+    "nguon": "Marketing Management · Chương 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MMG301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Nền tảng & định vị đã nắm, phần nào cần học lại."
+  }
+ },
+ "2 · Trang đích và đo lường › Kiểm tra chặng: Trang đích & đo": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Tự trả lời\n\n1. Câu hỏi nào khiến người ta chưa bấm?\n2. Sự kiện nào gắn với tiền?\n3. Khi nào bạn không nên A/B test?\n4. Vấn đề nào chỉ lộ ra khi xem người thật?\n\n**Đạt khi:** trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Trang đích & đo đã nắm, phần nào cần học lại."
+  }
+ },
+ "3 · SEO và nội dung › Kiểm tra chặng: SEO & nội dung": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.5 — Kiểm tra chương 2 (Content Creator: Quay, Dựng & Đăng Video)\n- 3.5 — Kiểm tra chương 3 (Content Creator: Quay, Dựng & Đăng Video)\n\n### Tự trả lời\n\n1. Câu nào có ý định mua?\n2. Trang nào không nên cho lập chỉ mục?\n3. Điều gì trong bài không ai khác có?\n4. Người xem rời đi ở giây nào?\n5. Mảnh nào tốn công mà không ai xem?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-02-5-quiz",
+    "ten": "2.5 — Kiểm tra chương 2",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-03-5-quiz",
+    "ten": "3.5 — Kiểm tra chương 3",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng SEO & nội dung đã nắm, phần nào cần học lại."
+  }
+ },
+ "4 · Email, cộng đồng, giới thiệu › Kiểm tra chặng: Email & cộng đồng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 26.5 — Kiểm tra chương 26 (Content Creator: Quay, Dựng & Đăng Video)\n\n### Tự trả lời\n\n1. Người nhận được lợi gì ở email đầu?\n2. Câu hỏi nào lặp lại nhiều nhất?\n3. Lúc nào khách hài lòng nhất?\n4. Nguồn nào rẻ nhất tính theo giờ công?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-26-5-quiz",
+    "ten": "26.5 — Kiểm tra chương 26",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 26",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Email & cộng đồng đã nắm, phần nào cần học lại."
+  }
+ },
+ "5 · Quảng cáo trả phí › Kiểm tra chặng: Quảng cáo trả phí": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 20.5 — Kiểm tra chương 20 (Content Creator: Quay, Dựng & Đăng Video)\n\n### Tự trả lời\n\n1. Nếu tỉ lệ mua thấp bằng nửa bạn nghĩ thì sao?\n2. Từ khoá nào nhìn hợp mà sai ý định?\n3. Mẫu nào chạy lâu nhất trong thư viện, vì sao?\n4. Vài giây đầu nói gì?\n5. Quảng cáo rẻ lượt bấm có thể tệ vì sao?\n6. Nếu dừng ở đây, bạn đã mua được bài học gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-20-5-quiz",
+    "ten": "20.5 — Kiểm tra chương 20",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 20",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Quảng cáo trả phí đã nắm, phần nào cần học lại."
+  }
+ },
+ "6 · Vận hành và phát triển › Kiểm tra chặng: Vận hành marketing": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Tự trả lời\n\n1. Việc nào mang lại kết quả nhiều nhất mỗi giờ?\n2. Câu nào AI bịa?\n3. Nếu làm lại bạn chỉ giữ kênh nào?\n\n**Đạt khi:** trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Vận hành marketing đã nắm, phần nào cần học lại."
+  }
+ }
+}

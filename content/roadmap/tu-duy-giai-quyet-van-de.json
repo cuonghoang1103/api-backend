@@ -1,0 +1,895 @@
+{
+ "_chang": {
+  "1 · Hiểu bài toán": {
+   "tenNgan": "Hiểu bài toán"
+  },
+  "2 · Chia nhỏ và ước lượng": {
+   "tenNgan": "Chia nhỏ & ước lượng"
+  },
+  "3 · Truy vết và giải thuật nền": {
+   "tenNgan": "Truy vết & giải thuật"
+  },
+  "4 · Gỡ lỗi như làm khoa học": {
+   "tenNgan": "Gỡ lỗi khoa học"
+  },
+  "5 · Hỏi, ghi chép và học chủ động": {
+   "tenNgan": "Hỏi, ghi & tự học"
+  }
+ },
+ "1 · Hiểu bài toán › Đọc đề: đầu vào, đầu ra, ràng buộc": {
+  "body": "**Vì sao cần:** Nhiều bài sai không phải vì thuật toán khó mà vì hiểu nhầm đề. Hai phút đọc kỹ tiết kiệm nửa giờ sửa.\n\n### Ý chính\n\n- Gạch dưới ba thứ: cho cái gì, hỏi cái gì, giới hạn bao nhiêu\n- Viết lại đề bằng một câu của mình\n- Ràng buộc nói cho bạn biết cách nào đủ nhanh\n\n### Lỗi hay gặp\n\n- Vừa đọc xong câu đầu đã gõ code\n- Bỏ qua dòng \"nếu không có thì trả về…\"\n\n### Làm ngay (20 phút)\n\nMở bài \"The first student who scans twice\". Chưa code. Viết ra giấy: đầu vào kiểu gì, đầu ra kiểu gì, trường hợp không có ai quét hai lần thì trả gì.\n\n**Đạt khi:** Ba dòng của bạn khớp với ví dụ trong đề, kể cả ca đặc biệt.\n\n### Tự kiểm tra\n\n1. Đề cho tối đa bao nhiêu phần tử?\n2. Câu nào trong đề dễ hiểu nhầm nhất?",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-0-2-khung",
+    "ten": "0.2 — Khung giải mọi đề",
+    "nguon": "Coding Interview Prep · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice/lab-check-in-the-first-student-who-scans-twice",
+    "ten": "Lab check-in: sinh viên đầu tiên quét hai lần",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-1-think-like-a-programmer",
+    "ten": "10.1 — Tư duy như một lập trình viên",
+    "nguon": "Nền tảng Lập trình Web · Chương 10",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Viết lại được một đề bài bằng lời mình, đủ đầu vào, đầu ra và ràng buộc."
+  }
+ },
+ "1 · Hiểu bài toán › Làm tay một ví dụ nhỏ": {
+  "body": "**Vì sao cần:** Nếu không làm được bằng tay thì chưa thể bảo máy làm. Ví dụ nhỏ lộ ra quy luật.\n\n### Ý chính\n\n- Chọn dữ liệu 3 đến 6 phần tử\n- Ghi từng bước tay làm, không nhảy cóc\n- Để ý chỗ bạn \"nhìn là thấy\": máy không nhìn được, phải nói rõ cách tìm\n\n### Lỗi hay gặp\n\n- Chọn ví dụ quá đẹp nên không lộ ca khó\n\n### Làm ngay (15 phút)\n\nVới mảng [3, 1, 4, 1, 5], tìm hai số có tổng bằng 6 bằng tay. Ghi mọi phép so sánh bạn làm.\n\n**Đạt khi:** Người khác đọc ghi chép và làm lại y hệt trên mảng khác được.\n\n### Tự kiểm tra\n\n1. Bạn đã so sánh bao nhiêu lần?\n2. Có lần nào thừa không?",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-1-1-hash-map",
+    "ten": "1.1 — Hash map và set: đổi bộ nhớ lấy thời gian",
+    "nguon": "Coding Interview Prep · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/algorithms",
+    "ten": "Trực quan thuật toán",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 15,
+   "batBuoc": true,
+   "lamDuoc": "Biến một lời giải \"thấy ngay\" thành các bước rõ ràng.",
+   "canTruoc": [
+    "1 · Hiểu bài toán › Đọc đề: đầu vào, đầu ra, ràng buộc"
+   ]
+  }
+ },
+ "1 · Hiểu bài toán › Tìm ca biên trước khi code": {
+  "body": "**Vì sao cần:** Rỗng, một phần tử, trùng nhau, rất lớn, số âm. Phần lớn lỗi nằm ở đây.\n\n### Ý chính\n\n- Hỏi năm câu: rỗng? một? trùng? cực lớn? âm hoặc bằng không?\n- Viết ca biên cùng kết quả mong đợi\n- Ca biên thường quyết định cách viết điều kiện\n\n### Lỗi hay gặp\n\n- Chỉ thử đúng ví dụ trong đề\n\n### Làm ngay (20 phút)\n\nMở bài học về phân vùng và giá trị biên. Viết 6 ca biên cho hàm \"tính tiền phạt trả sách trễ: miễn phí 3 ngày đầu, sau đó 2.000 đồng một ngày, tối đa 50.000 đồng\".\n\n**Đạt khi:** Có ca ngày thứ 3, thứ 4 và đúng ngày chạm trần, mỗi ca ghi số tiền.\n\n### Tự kiểm tra\n\n1. Ngày thứ mấy chạm mức tối đa?\n2. Trả sớm thì sao?",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-1-4-ham-thuan",
+    "ten": "1.4 — Test hàm thuần: phân vùng, giá trị biên, bảng quyết định, thuộc tính",
+    "nguon": "Testing · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/software-testing/learn?lessonSlug=swt301-blackbox-ep-bva",
+    "ten": "4.2 — Phân vùng tương đương (EP): phân vùng hợp lệ & không hợp lệ, độ phủ EP",
+    "nguon": "Software Testing · Chương 4",
+    "kieu": "video",
+    "academy": true,
+    "ma": "SWT301"
+   },
+   {
+    "href": "/courses/software-testing/learn?lessonSlug=swt301-blackbox-bva-template",
+    "ten": "4.3 — Phân tích giá trị biên (BVA) & bảng condition template của đề PE (đơn vay vốn)",
+    "nguon": "Software Testing · Chương 4",
+    "kieu": "video",
+    "academy": true,
+    "ma": "SWT301"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Liệt kê được ca biên kèm kết quả mong đợi trước khi viết code.",
+   "canTruoc": [
+    "1 · Hiểu bài toán › Đọc đề: đầu vào, đầu ra, ràng buộc"
+   ]
+  }
+ },
+ "1 · Hiểu bài toán › Hỏi lại cho rõ": {
+  "body": "**Vì sao cần:** Đề bài thật luôn thiếu. Người giỏi hỏi ba câu đúng trước khi bắt tay.\n\n### Ý chính\n\n- Hỏi bằng ví dụ: \"Nếu A thì kết quả là B phải không?\"\n- Nêu giả định của mình kèm câu hỏi\n- Ghi lại câu trả lời ở nơi cả nhóm thấy\n\n### Lỗi hay gặp\n\n- Hỏi \"làm thế nào ạ?\"\n- Đoán rồi làm luôn\n\n### Làm ngay (20 phút)\n\nYêu cầu: \"Làm chức năng tìm phòng trống\". Viết 5 câu hỏi có kèm phương án trả lời để người kia chỉ cần chọn.\n\n**Đạt khi:** Mỗi câu trả lời khác nhau dẫn tới code khác nhau.\n\n### Tự kiểm tra\n\n1. Câu nào nếu đoán sai sẽ phải làm lại nhiều nhất?\n2. Bạn hỏi ai?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-8-2-hoi",
+    "ten": "8.2 — Hỏi câu hỏi tốt",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-4-1-khoi-goi-yeu-cau",
+    "ten": "4.1 — Khơi gợi yêu cầu: phỏng vấn \"khách\", Q&A list và bản ghi",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-4-2-hoi-lai",
+    "ten": "4.2 — Hỏi lại cho rõ yêu cầu",
+    "nguon": "Technical English at Work · Chương 4",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Đặt được câu hỏi làm rõ có kèm giả định."
+  }
+ },
+ "1 · Hiểu bài toán › Dự án: phiếu phân tích đề của riêng bạn": {
+  "body": "**Vì sao cần:** Một phiếu dùng lại được giúp bạn không quên bước khi căng thẳng, nhất là lúc thi và phỏng vấn.\n\n### Ý chính\n\n- Phiếu gồm: đề bằng lời mình, vào, ra, ràng buộc, ví dụ tay, ca biên, câu hỏi\n- Vừa một trang giấy\n- Sửa phiếu sau mỗi lần dùng\n\n### Lỗi hay gặp\n\n- Phiếu dài hai trang nên không bao giờ dùng\n\n### Làm ngay (40 phút)\n\nTạo phiếu, dùng nó cho 3 bài Easy liên tiếp. Chỉ điền phiếu, chưa code.\n\n**Đạt khi:** Ba phiếu điền xong, mỗi phiếu dưới 7 phút, và bạn sửa phiếu ít nhất một lần.\n\n### Tự kiểm tra\n\n1. Ô nào bạn hay bỏ trống?\n2. Ô nào giúp nhiều nhất?\n\n### Biết khi nào là đủ\n\nBạn không gõ dòng code nào trước khi có ví dụ tay và ít nhất ba ca biên, kể cả khi đang vội.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-0-2-khung",
+    "ten": "0.2 — Khung giải mọi đề",
+    "nguon": "Coding Interview Prep · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice",
+    "ten": "Chọn ba bài Easy",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Có phiếu phân tích đề dùng được cho mọi bài toán.",
+   "canTruoc": [
+    "1 · Hiểu bài toán › Làm tay một ví dụ nhỏ",
+    "1 · Hiểu bài toán › Tìm ca biên trước khi code",
+    "1 · Hiểu bài toán › Hỏi lại cho rõ"
+   ]
+  }
+ },
+ "2 · Chia nhỏ và ước lượng › Chia bài toán thành phần nhỏ": {
+  "body": "**Vì sao cần:** Bài lớn làm người ta đứng hình. Chia tới khi mỗi mảnh làm được trong 15 phút thì hết sợ.\n\n### Ý chính\n\n- Chia theo dòng chảy: nhận dữ liệu, xử lý, trả kết quả\n- Mỗi mảnh có đầu vào, đầu ra và cách kiểm riêng\n- Làm mảnh rủi ro nhất trước\n\n### Lỗi hay gặp\n\n- Chia theo tệp hoặc theo màn hình thay vì theo việc\n- Mảnh chia ra không kiểm được riêng\n\n### Làm ngay (25 phút)\n\nChia bài \"báo cáo tổng thời gian phòng lab được đặt trong ngày, các lượt có thể chồng nhau\" thành 4 bước nhỏ, mỗi bước ghi vào và ra.\n\n**Đạt khi:** Đưa bước 2 cho người khác, họ viết được mà không cần đọc bước 1.\n\n### Tự kiểm tra\n\n1. Bước nào khó nhất?\n2. Bước nào có thể dùng lại ở bài khác?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-2-2-chia-nho",
+    "ten": "2.2 — Chia nhỏ công việc",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-6-3-khoang",
+    "ten": "6.3 — Bài toán khoảng: gộp, chèn, xếp lịch, đếm số phòng",
+    "nguon": "Coding Interview Prep · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice/lab-usage-report-total-minutes-the-room-was-booked",
+    "ten": "Tổng số phút phòng lab được đặt",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Cắt được bài toán thành các mảnh có đầu vào, đầu ra và cách kiểm."
+  }
+ },
+ "2 · Chia nhỏ và ước lượng › Viết mã giả": {
+  "body": "**Vì sao cần:** Mã giả tách việc nghĩ khỏi việc nhớ cú pháp. Sửa một dòng mã giả rẻ hơn sửa hai mươi dòng code.\n\n### Ý chính\n\n- Mỗi dòng một ý, dùng tiếng Việt cũng được\n- Đủ rõ để đếm số lần lặp\n- Không viết chi tiết ngôn ngữ\n\n### Lỗi hay gặp\n\n- Viết code thật rồi gọi là mã giả\n- Ghi \"xử lý dữ liệu\" mà không nói xử lý thế nào\n\n### Làm ngay (20 phút)\n\nViết mã giả 6 đến 10 dòng cho bài tổng số phút phòng lab, rồi mới code và nộp.\n\n**Đạt khi:** Code cuối cùng khớp mã giả từng dòng, qua máy chấm.\n\n### Tự kiểm tra\n\n1. Dòng nào trong mã giả lặp nhiều nhất?\n2. Bạn có phải thêm dòng nào lúc code không?",
+  "lessons": [
+   {
+    "href": "/courses/discrete-mathematics/learn?lessonSlug=mad101-d3-2-thuat-toan-ma-gia",
+    "ten": "3.2 — Thuật toán bằng mã giả: tìm kiếm, sắp xếp và lựa chọn tham lam",
+    "nguon": "Discrete Mathematics · Chương 3",
+    "kieu": "video",
+    "academy": true,
+    "ma": "MAD101"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice/lab-usage-report-total-minutes-the-room-was-booked",
+    "ten": "Tổng số phút phòng lab được đặt",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Viết mã giả đủ rõ để chuyển thẳng thành code.",
+   "canTruoc": [
+    "2 · Chia nhỏ và ước lượng › Chia bài toán thành phần nhỏ"
+   ]
+  }
+ },
+ "2 · Chia nhỏ và ước lượng › Ước lượng độ lớn và thời gian": {
+  "body": "**Vì sao cần:** Biết cỡ của bài toán thì loại được cách giải quá chậm trước khi viết.\n\n### Ý chính\n\n- Hai vòng lặp trên 100.000 phần tử là 10 tỷ bước, quá chậm; một vòng thì ổn\n- Ước lượng thô bằng luỹ thừa của 10\n- Ước lượng công việc: chia nhỏ, cộng lại, chừa phần cho điều chưa biết\n\n### Lỗi hay gặp\n\n- Tối ưu khi dữ liệu chỉ có 50 dòng\n- Ước lượng một con số duy nhất và coi là lời hứa\n\n### Làm ngay (25 phút)\n\nTrường có 20.000 sinh viên, mỗi người quét thẻ 4 lần một ngày, giữ 5 năm. Ước lượng số dòng và dung lượng nếu mỗi dòng 100 byte.\n\n**Đạt khi:** Bài làm có phép tính từng bước, sai số trong khoảng 2 lần so với tính máy.\n\n### Tự kiểm tra\n\n1. Con số nào trong bài bạn không chắc nhất?\n2. Kết quả đổi thế nào nếu nó gấp đôi?",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-0-1-big-o",
+    "ten": "0.1 — Big-O dùng được để suy luận",
+    "nguon": "Coding Interview Prep · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-1-1-uoc-luong",
+    "ten": "1.1 — Ước lượng nhanh bằng số đo thật",
+    "nguon": "System Design in Practice · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-2-3-uoc-luong",
+    "ten": "2.3 — Ước lượng: story point và planning poker",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 2",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Ước lượng được cỡ dữ liệu, số bước chạy và thời gian làm."
+  }
+ },
+ "2 · Chia nhỏ và ước lượng › Nhận ra dạng bài quen": {
+  "body": "**Vì sao cần:** Người giải nhanh không nghĩ từ đầu, họ nhận ra \"bài này giống bài kia\".\n\n### Ý chính\n\n- Cần tìm nhanh theo khoá: bảng băm\n- Dãy đã sắp xếp: hai con trỏ hoặc tìm nhị phân\n- Đoạn liên tiếp dài nhất hoặc ngắn nhất: cửa sổ trượt\n- Quan hệ, đường đi: đồ thị\n\n### Lỗi hay gặp\n\n- Ép mọi bài vào dạng mới học\n- Học tên dạng mà không biết dấu hiệu\n\n### Làm ngay (30 phút)\n\nĐọc đề 6 bài bất kỳ trong bộ luyện 1 và 2, không giải. Ghi mỗi bài một dòng: dạng gì, dấu hiệu nào.\n\n**Đạt khi:** Mở lời giải kiểm tra, đúng ít nhất 4 trên 6.\n\n### Tự kiểm tra\n\n1. Dấu hiệu nào làm bạn nhầm?\n2. Bài nào có hai cách giải?",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-1-4-luyen",
+    "ten": "1.5 — Bộ luyện 1: tám đề có lời giải từng bước",
+    "nguon": "Coding Interview Prep · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-2-1-hai-con-tro",
+    "ten": "2.1 — Hai con trỏ: một lượt thay cho hai vòng lồng",
+    "nguon": "Coding Interview Prep · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-2-2-cua-so",
+    "ten": "2.2 — Cửa sổ trượt: cố định và co giãn",
+    "nguon": "Coding Interview Prep · Chương 2",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Nhìn đề đoán được dạng bài và nói ra dấu hiệu.",
+   "canTruoc": [
+    "2 · Chia nhỏ và ước lượng › Ước lượng độ lớn và thời gian"
+   ]
+  }
+ },
+ "2 · Chia nhỏ và ước lượng › Dự án: giải một bài theo đủ bốn bước": {
+  "body": "**Vì sao cần:** Hiểu, lập kế hoạch, làm, nhìn lại. Làm trọn một lần để thấy từng bước đáng giá thế nào.\n\n### Ý chính\n\n- Dùng phiếu của chặng 1, rồi chia nhỏ, mã giả, ước lượng, code\n- Bấm giờ từng bước\n- Xong thì viết 3 dòng nhìn lại\n\n### Lỗi hay gặp\n\n- Bỏ bước nhìn lại vì đã qua máy chấm\n\n### Làm ngay (45 phút)\n\nGiải bài \"tìm giờ trống chung cho nhóm SWP391\" theo đủ bốn bước và ghi thời gian mỗi bước.\n\n**Đạt khi:** Qua máy chấm và có 3 dòng: điều gì tốn thời gian nhất, lần sau đổi gì.\n\n### Tự kiểm tra\n\n1. Bao nhiêu phần trăm thời gian là gõ code?\n2. Có cách nào đơn giản hơn không?\n\n### Biết khi nào là đủ\n\nTrước mỗi bài bạn nói được: chia thành mấy phần, phần nào khó, dữ liệu cỡ này thì cách nào kịp.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-6-3-khoang",
+    "ten": "6.3 — Bài toán khoảng: gộp, chèn, xếp lịch, đếm số phòng",
+    "nguon": "Coding Interview Prep · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice/swp391-team-find-common-free-slots-for-a-meeting",
+    "ten": "Tìm giờ trống chung cho nhóm",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Giải trọn một bài mức trung bình theo quy trình, có số đo thời gian.",
+   "canTruoc": [
+    "2 · Chia nhỏ và ước lượng › Viết mã giả",
+    "2 · Chia nhỏ và ước lượng › Nhận ra dạng bài quen",
+    "1 · Hiểu bài toán › Dự án: phiếu phân tích đề của riêng bạn"
+   ]
+  }
+ },
+ "3 · Truy vết và giải thuật nền › Truy vết từng dòng bằng bảng": {
+  "body": "**Vì sao cần:** Đọc code và đoán đúng giá trị biến là kỹ năng gốc của gỡ lỗi. Đề thi PRF192 và phỏng vấn đều kiểm phần này.\n\n### Ý chính\n\n- Mỗi biến một cột, mỗi dòng chạy một hàng\n- Ghi giá trị sau khi dòng đó chạy\n- Với hàm gọi hàm, vẽ khung riêng cho mỗi lần gọi\n\n### Lỗi hay gặp\n\n- Ghi giá trị mình muốn thay vì giá trị thật\n- Bỏ qua lần kiểm tra điều kiện cuối cùng\n\n### Làm ngay (20 phút)\n\nLấy một vòng lặp có if và biến đếm trong bài học về vòng lặp. Truy vết 5 lượt trên giấy rồi chạy thật bằng debugger để so.\n\n**Đạt khi:** Bảng của bạn khớp debugger ở mọi hàng.\n\n### Tự kiểm tra\n\n1. Lệch ở hàng nào, vì sao?\n2. Biến nào đổi giá trị hai lần trong một lượt?",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-4-2-conditions-loops",
+    "ten": "4.2 — Điều kiện và vòng lặp",
+    "nguon": "Nền tảng Lập trình Web · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-3-3-buoc-va-quan-sat",
+    "ten": "3.3 — Đi từng bước và quan sát: step into/over/out, watch, debug console",
+    "nguon": "Debugging Methodically · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/pro192-practice/reference-or-copy-fix-the-aliasing-bug",
+    "ten": "Tham chiếu hay bản sao?",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Đoán đúng giá trị biến sau từng dòng mà không chạy."
+  }
+ },
+ "3 · Truy vết và giải thuật nền › Bất biến của vòng lặp": {
+  "body": "**Vì sao cần:** Câu \"sau mỗi lượt, điều gì luôn đúng?\" giúp viết vòng lặp đúng ngay lần đầu.\n\n### Ý chính\n\n- Bất biến đúng trước vòng lặp, giữ sau mỗi lượt, và khi dừng thì cho ra đáp án\n- Với tìm lớn nhất: \"max là lớn nhất trong phần đã xem\"\n- Với tìm nhị phân: \"đáp án nếu có thì nằm trong đoạn [trái, phải]\"\n\n### Lỗi hay gặp\n\n- Khởi tạo max bằng 0 khi dữ liệu có số âm\n\n### Làm ngay (25 phút)\n\nViết câu bất biến cho tìm nhị phân \"vị trí đầu tiên lớn hơn hoặc bằng x\", rồi code theo đúng câu đó.\n\n**Đạt khi:** Qua máy chấm và giải thích được vì sao vòng lặp chắc chắn dừng.\n\n### Tự kiểm tra\n\n1. Đoạn tìm kiếm luôn nhỏ đi ở dòng nào?\n2. Bất biến đúng lúc bắt đầu vì sao?",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-4-1-co-ban",
+    "ten": "4.1 — Tìm kiếm nhị phân: một khuôn bất biến cho mọi biến thể",
+    "nguon": "Coding Interview Prep · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice/exam-results-how-many-students-reached-at-least-x",
+    "ten": "Bao nhiêu sinh viên đạt từ x điểm",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Viết vòng lặp có lý do đúng, không thử cộng trừ một cho tới khi chạy.",
+   "canTruoc": [
+    "3 · Truy vết và giải thuật nền › Truy vết từng dòng bằng bảng"
+   ]
+  }
+ },
+ "3 · Truy vết và giải thuật nền › Duyệt hết trước, tối ưu sau": {
+  "body": "**Vì sao cần:** Cách chậm mà đúng cho bạn điểm tựa: để hiểu bài và để kiểm cách nhanh.\n\n### Ý chính\n\n- Viết cách duyệt hết, chạy đúng với dữ liệu nhỏ\n- Tìm chỗ lặp lại công việc\n- Dùng cách chậm làm trọng tài cho cách nhanh\n\n### Lỗi hay gặp\n\n- Kẹt 40 phút vì muốn nghĩ ra cách nhanh ngay\n\n### Làm ngay (25 phút)\n\nGiải bài \"cặp món vừa khít voucher\" bằng hai vòng lặp, rồi bằng bảng băm. Sinh 200 bộ dữ liệu ngẫu nhiên nhỏ và so hai kết quả.\n\n**Đạt khi:** 200 trên 200 khớp nhau, cách nhanh qua máy chấm.\n\n### Tự kiểm tra\n\n1. Cách chậm lặp lại việc gì?\n2. Bộ dữ liệu nào làm lộ lỗi đầu tiên?",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-1-1-hash-map",
+    "ten": "1.1 — Hash map và set: đổi bộ nhớ lấy thời gian",
+    "nguon": "Coding Interview Prep · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice/voucher-pairs-how-many-item-pairs-hit-the-exact-total",
+    "ten": "Cặp món vừa khít voucher",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Đi từ cách đúng mà chậm tới cách nhanh, có cách tự kiểm.",
+   "canTruoc": [
+    "3 · Truy vết và giải thuật nền › Bất biến của vòng lặp"
+   ]
+  }
+ },
+ "3 · Truy vết và giải thuật nền › Đệ quy: tin vào lời gọi con": {
+  "body": "**Vì sao cần:** Cây thư mục, bình luận lồng nhau, sơ đồ tổ chức đều là đệ quy. Nghĩ đúng cách thì ngắn gọn.\n\n### Ý chính\n\n- Hỏi: ca nhỏ nhất trả gì? ca lớn dùng kết quả ca nhỏ thế nào?\n- Tin rằng lời gọi con trả đúng, chỉ lo ghép\n- Mỗi lần gọi phải nhỏ đi\n\n### Lỗi hay gặp\n\n- Quên ca dừng\n- Cố lần theo mọi tầng gọi trong đầu\n\n### Làm ngay (30 phút)\n\nGiải bài \"thay mỗi phòng ban bằng tổng số người của nó và các phòng con\".\n\n**Đạt khi:** Hàm dưới 12 dòng, qua máy chấm, và bạn nói được \"hàm trả gì cho cha\".\n\n### Tự kiểm tra\n\n1. Ca dừng của bạn là gì?\n2. Điều gì xảy ra nếu cây sâu 100.000 tầng?",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-5-2-de-quy",
+    "ten": "5.2 — Đệ quy trên cây: \"hàm trả gì cho cha?\"",
+    "nguon": "Coding Interview Prep · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/discrete-mathematics/learn?lessonSlug=mad101-d5-5-thuat-toan-de-quy",
+    "ten": "5.5 — Thuật toán đệ quy: giai thừa, gcd, luỹ thừa mô-đun, tìm nhị phân và sắp xếp trộn",
+    "nguon": "Discrete Mathematics · Chương 5",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MAD101"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice/department-headcount-replace-every-node-by-its-subtree-total",
+    "ten": "Đếm người từng phòng ban",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Viết được hàm đệ quy và nói rõ nó trả gì.",
+   "canTruoc": [
+    "3 · Truy vết và giải thuật nền › Truy vết từng dòng bằng bảng"
+   ]
+  }
+ },
+ "3 · Truy vết và giải thuật nền › Kiểm chứng lời giải của mình": {
+  "body": "**Vì sao cần:** Tự kiểm trước khi nói \"xong\" là thói quen phân biệt người đi làm được.\n\n### Ý chính\n\n- Đọc lại code như đọc của người khác\n- Chạy tay một ca biên\n- Hỏi: làm sao để code này sai?\n\n### Lỗi hay gặp\n\n- Bấm nộp để máy tìm lỗi hộ\n\n### Làm ngay (25 phút)\n\nLàm bài quiz của mục tự test, rồi lấy một lời giải cũ của bạn và tìm một ca làm nó sai trong 10 phút.\n\n**Đạt khi:** Quiz đạt từ 8 trên 10; ghi lại ca đã tìm hoặc lý do không tìm được.\n\n### Tự kiểm tra\n\n1. Ca nào làm code bạn sai?\n2. Bạn hay sai kiểu nào nhất?",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-10-3-test",
+    "ten": "10.3 — Tự test code của mình trước khi nói \"xong\"",
+    "nguon": "Coding Interview Prep · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-10-5-quiz",
+    "ten": "10.5 — Kiểm tra Chương 10",
+    "nguon": "Coding Interview Prep · Chương 10",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Coding Interview Prep · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Tự tìm lỗi trong lời giải trước khi nộp.",
+   "canTruoc": [
+    "3 · Truy vết và giải thuật nền › Duyệt hết trước, tối ưu sau"
+   ]
+  }
+ },
+ "3 · Truy vết và giải thuật nền › Dự án: sổ mười bài đã hiểu": {
+  "body": "**Vì sao cần:** Mười bài hiểu tới gốc có ích hơn một trăm bài đã qua máy chấm.\n\n### Ý chính\n\n- Mỗi bài một trang: dạng, dấu hiệu, ý chính, lỗi mình mắc\n- Không chép code\n- Ôn lại sau 1 ngày, 1 tuần\n\n### Lỗi hay gặp\n\n- Chép lời giải đẹp mà không ghi mình đã sai gì\n\n### Làm ngay (90 phút)\n\nChọn 10 bài đã làm, viết mỗi bài 5 dòng. Một tuần sau làm lại 3 bài bất kỳ không nhìn sổ.\n\n**Đạt khi:** Ba bài làm lại đều qua trong thời gian ngắn hơn lần đầu.\n\n### Tự kiểm tra\n\n1. Dạng nào xuất hiện nhiều nhất trong sổ?\n2. Dạng nào còn thiếu?\n\n### Biết khi nào là đủ\n\nBạn giải thích được vì sao code của mình đúng, không chỉ vì máy chấm xanh.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-11-1-lo-trinh",
+    "ten": "11.1 — Lộ trình 6 tuần từng ngày (và bản 4 tuần): ôn cách quãng, sổ lỗi, mốc kiểm",
+    "nguon": "Coding Interview Prep · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/phong-van",
+    "ten": "Bài mỗi ngày",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Có sổ mười dạng bài của riêng mình và giải lại được khi cần.",
+   "canTruoc": [
+    "3 · Truy vết và giải thuật nền › Kiểm chứng lời giải của mình",
+    "3 · Truy vết và giải thuật nền › Đệ quy: tin vào lời gọi con"
+   ]
+  }
+ },
+ "4 · Gỡ lỗi như làm khoa học › Tái hiện lỗi": {
+  "body": "**Vì sao cần:** Lỗi không tái hiện được thì không biết đã sửa hay chưa.\n\n### Ý chính\n\n- Ghi đúng các bước, dữ liệu, môi trường\n- Thu nhỏ tới bản ngắn nhất vẫn lỗi\n- Biến nó thành một test\n\n### Lỗi hay gặp\n\n- Sửa theo cảm giác rồi nhờ người báo lỗi thử lại\n\n### Làm ngay (25 phút)\n\nMở lab \"Năm lỗi nhỏ\". Với lỗi đầu tiên, viết các bước tái hiện và rút gọn dữ liệu xuống mức nhỏ nhất.\n\n**Đạt khi:** Người khác làm theo ghi chép thấy đúng lỗi đó trong 2 phút.\n\n### Tự kiểm tra\n\n1. Bỏ dữ liệu nào thì lỗi biến mất?\n2. Lỗi xảy ra mọi lần hay thỉnh thoảng?",
+  "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-2-tai-hien",
+    "ten": "1.2 — Tái hiện chắc chắn và bản tái hiện tối giản",
+    "nguon": "Debugging Methodically · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-5-lab",
+    "ten": "1.5 — Lab: Năm lỗi nhỏ, mỗi lỗi một nhật ký gỡ lỗi",
+    "nguon": "Debugging Methodically · Chương 1",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Tái hiện được lỗi bằng các bước ngắn nhất."
+  }
+ },
+ "4 · Gỡ lỗi như làm khoa học › Giả thuyết và phép thử": {
+  "body": "**Vì sao cần:** Gỡ lỗi là đoán có kiểm chứng. Mỗi lần thử phải loại được một nửa khả năng.\n\n### Ý chính\n\n- Viết giả thuyết thành câu có thể sai\n- Chọn phép thử phân biệt được đúng và sai\n- Đổi một thứ mỗi lần, ghi kết quả\n\n### Lỗi hay gặp\n\n- Thêm log khắp nơi mà không biết đang tìm gì\n- Sửa ba thứ rồi mừng vì hết lỗi\n\n### Làm ngay (25 phút)\n\nVới một lỗi trong lab, viết 3 giả thuyết, xếp theo khả năng, và phép thử cho mỗi cái.\n\n**Đạt khi:** Nhật ký có ít nhất một giả thuyết bị bác bỏ bằng bằng chứng.\n\n### Tự kiểm tra\n\n1. Phép thử nào rẻ nhất?\n2. Kết quả nào làm bạn đổi ý?",
+  "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-1-quy-trinh",
+    "ten": "1.1 — Vòng lặp: tái hiện, khoanh vùng, giả thuyết, kiểm, sửa, chặn tái phát",
+    "nguon": "Debugging Methodically · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-4-gia-thuyet",
+    "ten": "1.4 — Giả thuyết, đọc kỹ thông báo lỗi trước, và biết lúc nào nên hỏi",
+    "nguon": "Debugging Methodically · Chương 1",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Gỡ lỗi bằng giả thuyết và bằng chứng, có nhật ký.",
+   "canTruoc": [
+    "4 · Gỡ lỗi như làm khoa học › Tái hiện lỗi"
+   ]
+  }
+ },
+ "4 · Gỡ lỗi như làm khoa học › Chia đôi để khoanh vùng": {
+  "body": "**Vì sao cần:** Một nghìn dòng chỉ cần khoảng mười lần chia đôi. Cùng ý tưởng với tìm nhị phân.\n\n### Ý chính\n\n- Chia theo tầng: giao diện, mạng, máy chủ, dữ liệu\n- Chia theo code: giữa hàm dữ liệu còn đúng không\n- Chia theo lịch sử: git bisect tìm ra commit gây lỗi\n\n### Lỗi hay gặp\n\n- Đọc code từ dòng đầu tới dòng cuối\n\n### Làm ngay (25 phút)\n\nLàm phần git bisect: tìm commit gây lỗi trong kho mẫu của bài học.\n\n**Đạt khi:** Chỉ ra đúng commit, số lần thử không quá log2 của số commit cộng một.\n\n### Tự kiểm tra\n\n1. 200 commit cần tối đa mấy lần thử?\n2. Khi nào bisect không dùng được?",
+  "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-3-khoanh-vung",
+    "ten": "1.3 — Khoanh vùng: chia đôi theo tầng, theo code, theo dữ liệu",
+    "nguon": "Debugging Methodically · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-9-1-bisect-run",
+    "ten": "9.1 — git bisect run với script kiểm tự động",
+    "nguon": "Debugging Methodically · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-2-4-bisect",
+    "ten": "2.4 — git bisect: tìm nhị phân ra commit đã làm hỏng",
+    "nguon": "Git & GitHub · Chương 2",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Khoanh được vùng lỗi bằng cách chia đôi.",
+   "canTruoc": [
+    "4 · Gỡ lỗi như làm khoa học › Giả thuyết và phép thử"
+   ]
+  }
+ },
+ "4 · Gỡ lỗi như làm khoa học › Dùng debugger thay vì in lung tung": {
+  "body": "**Vì sao cần:** Dừng đúng chỗ và nhìn mọi biến nhanh hơn thêm hai mươi dòng in.\n\n### Ý chính\n\n- Đặt điểm dừng trước chỗ nghi\n- Step over, into, out và xem ngăn xếp gọi\n- Điểm dừng có điều kiện cho lỗi ở lượt thứ một nghìn\n\n### Lỗi hay gặp\n\n- Bấm step hàng trăm lần thay vì đặt điều kiện\n\n### Làm ngay (30 phút)\n\nLàm một trong bốn lỗi của lab debugger, không được dùng lệnh in.\n\n**Đạt khi:** Tìm ra lỗi chỉ bằng debugger và ghi biến nào sai ở dòng nào.\n\n### Tự kiểm tra\n\n1. Step over khác step into thế nào?\n2. Bạn đặt điều kiện gì?",
+  "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-3-2-breakpoint",
+    "ten": "3.2 — Breakpoint chuyên sâu: điều kiện, đếm lượt, logpoint, ngoại lệ, hàm",
+    "nguon": "Debugging Methodically · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-3-6-lab",
+    "ten": "3.6 — Lab: Bốn lỗi Node.js chỉ bằng debugger (cấm console.log)",
+    "nguon": "Debugging Methodically · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-4-2-breakpoint-nang-cao",
+    "ten": "4.2 — Breakpoint nâng cao: điều kiện, suspend, chỉ ghi log, ngoại lệ, watchpoint",
+    "nguon": "Debugging Methodically · Chương 4",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Dùng debugger để thấy đúng thời điểm dữ liệu sai.",
+   "canTruoc": [
+    "4 · Gỡ lỗi như làm khoa học › Giả thuyết và phép thử"
+   ]
+  }
+ },
+ "4 · Gỡ lỗi như làm khoa học › Tìm nguyên nhân gốc và viết lại": {
+  "body": "**Vì sao cần:** Sửa triệu chứng thì lỗi quay lại. Hỏi \"vì sao\" vài lần để tới chỗ đáng sửa.\n\n### Ý chính\n\n- Năm lần hỏi vì sao, dừng ở chỗ mình thay đổi được\n- Tìm chỗ khác có cùng lỗi\n- Thêm test để nó không quay lại\n\n### Lỗi hay gặp\n\n- Kết luận \"do người dùng nhập sai\"\n\n### Làm ngay (25 phút)\n\nLàm bài Code Lab \"5 whys\" về sự cố 502 kéo dài bảy phút của chính web này.\n\n**Đạt khi:** Chuỗi nguyên nhân dừng ở một thay đổi quy trình cụ thể, qua máy chấm.\n\n### Tự kiểm tra\n\n1. Nguyên nhân gốc và nguyên nhân trực tiếp khác nhau thế nào?\n2. Biện pháp nào giúp phát hiện sớm hơn?",
+  "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-11-2-ghi-lai-ban-sua",
+    "ten": "11.2 — Ghi lại bản sửa: nguyên nhân gốc, thay đổi, test chặn tái phát",
+    "nguon": "Debugging Methodically · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-11-3-postmortem-nho",
+    "ten": "11.3 — Postmortem nhỏ: dòng thời gian, 5 Whys, hành động, không đổ lỗi",
+    "nguon": "Debugging Methodically · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/ky-nang-practice/post-mortem-2-5-whys-of-the-502-that-lasted-seven-minutes",
+    "ten": "5 Whys của sự cố 502",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Tìm được nguyên nhân gốc và viết lại để người khác tránh.",
+   "canTruoc": [
+    "4 · Gỡ lỗi như làm khoa học › Chia đôi để khoanh vùng"
+   ]
+  }
+ },
+ "4 · Gỡ lỗi như làm khoa học › Dự án: nhật ký ba lỗi thật": {
+  "body": "**Vì sao cần:** Nhật ký lỗi là thứ kể được khi phỏng vấn và là bằng chứng bạn làm có phương pháp.\n\n### Ý chính\n\n- Lấy lỗi thật trong đồ án hoặc lab\n- Mỗi lỗi: triệu chứng, tái hiện, giả thuyết, nguyên nhân, cách sửa, test\n- Ghi thời gian từng phần\n\n### Lỗi hay gặp\n\n- Chỉ ghi cách sửa cuối cùng\n\n### Làm ngay (90 phút)\n\nGỡ 3 lỗi theo đúng quy trình và viết nhật ký, mỗi lỗi không quá nửa trang.\n\n**Đạt khi:** Bạn khác đọc nhật ký và giải thích lại được nguyên nhân của cả ba lỗi.\n\n### Tự kiểm tra\n\n1. Phần nào tốn thời gian nhất?\n2. Lỗi nào đáng lẽ test đã bắt được?\n\n### Biết khi nào là đủ\n\nKhi gặp lỗi, phản xạ đầu tiên là tái hiện và viết giả thuyết, không phải sửa thử.",
+  "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-12-2-loi-1-5",
+    "ten": "12.2 — Lỗi 1–5: NPE trong Spring, phân trang lệch một, CORS, múi giờ, N+1",
+    "nguon": "Debugging Methodically · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/ky-nang-practice/post-mortem-4-blameless-summaries-and-impact-statements",
+    "ten": "Viết tóm tắt sự cố",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Có nhật ký ba lỗi làm bằng chứng cho cách gỡ lỗi của mình.",
+   "canTruoc": [
+    "4 · Gỡ lỗi như làm khoa học › Dùng debugger thay vì in lung tung",
+    "4 · Gỡ lỗi như làm khoa học › Tìm nguyên nhân gốc và viết lại"
+   ]
+  }
+ },
+ "5 · Hỏi, ghi chép và học chủ động › Đặt câu hỏi để được trả lời": {
+  "body": "**Vì sao cần:** Câu hỏi tốt thường tự lộ ra đáp án khi bạn viết nó.\n\n### Ý chính\n\n- Mục tiêu, đã thử gì, kết quả thật, mong đợi gì, câu hỏi cụ thể\n- Kèm code ngắn chạy được và nguyên văn lỗi\n- Hỏi về vấn đề gốc, không hỏi về cách chữa cháy mình đang thử\n\n### Lỗi hay gặp\n\n- \"Code em lỗi, cứu em\" kèm ảnh chụp màn hình mờ\n\n### Làm ngay (20 phút)\n\nViết lại một câu hỏi bạn từng gửi theo mẫu trên. Đọc lại sau 10 phút.\n\n**Đạt khi:** Người đọc không cần hỏi thêm câu nào để bắt đầu giúp.\n\n### Tự kiểm tra\n\n1. Bạn có tự tìm ra đáp án khi viết không?\n2. Vấn đề gốc của bạn là gì?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-8-2-hoi",
+    "ten": "8.2 — Hỏi câu hỏi tốt",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-2-5-tra-cuu",
+    "ten": "2.5 — Tra cứu lỗi cho đúng: docs, issue, Stack Overflow, AI",
+    "nguon": "Debugging Methodically · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/ky-nang-practice/writing-2-measurable-vague-opinion-or-blame",
+    "ten": "Câu đo được hay mơ hồ?",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Viết được câu hỏi kỹ thuật mà người bận cũng muốn trả lời."
+  }
+ },
+ "5 · Hỏi, ghi chép và học chủ động › Ghi chép để dùng lại": {
+  "body": "**Vì sao cần:** Ghi chép tốt trả lời cho bạn của ba tháng sau, không phải chép lại slide.\n\n### Ý chính\n\n- Viết bằng lời mình, kèm một ví dụ\n- Tiêu đề là câu hỏi, nội dung là câu trả lời\n- Ghi cả điều đã hiểu sai\n\n### Lỗi hay gặp\n\n- Tô màu cả trang\n- Chụp ảnh slide rồi không mở lại\n\n### Làm ngay (20 phút)\n\nLấy một khái niệm vừa học (ví dụ bất biến vòng lặp), viết ghi chú 8 dòng dạng hỏi đáp và một ví dụ của riêng bạn.\n\n**Đạt khi:** Một tuần sau đọc lại 30 giây là nhớ, không cần mở bài học.\n\n### Tự kiểm tra\n\n1. Tiêu đề ghi chú có phải là câu hỏi không?\n2. Ví dụ có khác ví dụ trong bài không?",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-0-4-cach-hoc",
+    "ten": "0.4 — Cách học khoá này (và không bỏ cuộc)",
+    "nguon": "Nền tảng Lập trình Web · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/projects/labflow-ai",
+    "ten": "Xem cách ghi quyết định của LabFlow",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Có cách ghi chép tìm lại được và đọc lại hiểu ngay."
+  }
+ },
+ "5 · Hỏi, ghi chép và học chủ động › Tự nhớ lại và giải thích lại": {
+  "body": "**Vì sao cần:** Đọc hiểu và nói lại được cách nhau rất xa. Giải thích cho người khác lộ ra chỗ hổng.\n\n### Ý chính\n\n- Gấp tài liệu, viết lại từ trí nhớ\n- Giải thích như cho bạn năm nhất, không dùng từ khó\n- Chỗ nào ấp úng là chỗ cần học lại\n\n### Lỗi hay gặp\n\n- Đọc lại lần thứ ba và tưởng đã thuộc\n\n### Làm ngay (20 phút)\n\nLàm một quiz trong khoá đang học mà không mở bài. Chọn câu sai, giải thích lại bằng lời trong 60 giây và ghi âm.\n\n**Đạt khi:** Bản ghi âm không dùng thuật ngữ chưa giải thích, làm lại quiz đúng hết.\n\n### Tự kiểm tra\n\n1. Từ nào bạn không giải thích được?\n2. Khi nào ôn lại lần tới?",
+  "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Debugging Methodically · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-0-3-quiz",
+    "ten": "0.3 — Kiểm tra Mục 0",
+    "nguon": "Coding Interview Prep · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-4-keep-learning",
+    "ten": "10.4 — Cách tiếp tục học",
+    "nguon": "Nền tảng Lập trình Web · Chương 10",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Tự kiểm được mình đã hiểu tới đâu.",
+   "canTruoc": [
+    "5 · Hỏi, ghi chép và học chủ động › Ghi chép để dùng lại"
+   ]
+  }
+ },
+ "5 · Hỏi, ghi chép và học chủ động › Dùng AI để nghĩ sâu hơn, không nghĩ hộ": {
+  "body": "**Vì sao cần:** AI cho đáp án ngay thì bạn mất phần luyện quan trọng nhất. Hỏi nó như hỏi người hướng dẫn.\n\n### Ý chính\n\n- Tự làm 20 phút trước khi hỏi\n- Hỏi gợi ý hoặc nhờ tìm chỗ sai, không hỏi đáp án\n- Kiểm lại mọi khẳng định bằng cách chạy thử\n\n### Lỗi hay gặp\n\n- Dán đề vào rồi chép đáp án\n- Tin câu trả lời nghe trôi chảy\n\n### Làm ngay (20 phút)\n\nLấy một bài đang kẹt. Nhờ AI chỉ hỏi ngược bạn 5 câu để dẫn tới lời giải, cấm đưa code.\n\n**Đạt khi:** Bạn tự viết ra lời giải và chỉ được câu hỏi nào đã mở nút.\n\n### Tự kiểm tra\n\n1. AI nói sai ở đâu?\n2. Lần sau bạn tự hỏi mình câu gì?",
+  "lessons": [
+   {
+    "href": "/courses/ide-va-do-nghe-dev/learn?lessonSlug=ide-2-8-ai-tro-ly",
+    "ten": "2.6 — AI trợ lý trong IDE, dùng có trách nhiệm",
+    "nguon": "IDE & Developer Toolbox · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/roadmap/nguoi-kiem-soat-ai",
+    "ten": "Lộ trình Người kiểm soát AI",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Dùng AI làm người hỏi ngược thay vì máy trả đáp án."
+  }
+ },
+ "5 · Hỏi, ghi chép và học chủ động › Nhịp luyện ba mươi phút mỗi ngày": {
+  "body": "**Vì sao cần:** Tư duy lên nhờ đều đặn. Ba mươi phút mỗi ngày trong tám tuần đáng tin hơn một cuối tuần cày.\n\n### Ý chính\n\n- 5 phút nhớ lại hôm qua, 20 phút một bài mới, 5 phút ghi lại\n- Đánh dấu ngày đã làm\n- Lỡ một ngày thì làm lại ngay hôm sau, không bù gấp đôi\n\n### Lỗi hay gặp\n\n- Đặt mục tiêu hai giờ mỗi ngày rồi bỏ sau một tuần\n\n### Làm ngay (30 phút)\n\nĐặt lịch 7 ngày tới, chọn sẵn 7 bài: 3 bài giải thuật, 2 bài truy vết hoặc gỡ lỗi, 2 bài viết hoặc giải thích.\n\n**Đạt khi:** Sau 7 ngày làm được từ 5 buổi trở lên, mỗi buổi có một dòng ghi lại.\n\n### Tự kiểm tra\n\n1. Giờ nào trong ngày bạn dễ giữ nhất?\n2. Điều gì khiến bạn bỏ buổi?",
+  "lessons": [
+   {
+    "href": "/code-lab/phong-van",
+    "ten": "Bài code mỗi ngày",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-11-1-lo-trinh",
+    "ten": "11.1 — Lộ trình 6 tuần từng ngày (và bản 4 tuần): ôn cách quãng, sổ lỗi, mốc kiểm",
+    "nguon": "Coding Interview Prep · Chương 11",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Có nhịp luyện hằng ngày giữ được trên một tuần.",
+   "canTruoc": [
+    "5 · Hỏi, ghi chép và học chủ động › Tự nhớ lại và giải thích lại"
+   ]
+  }
+ },
+ "5 · Hỏi, ghi chép và học chủ động › Dự án cuối: giải một vấn đề thật quanh bạn": {
+  "body": "**Vì sao cần:** Vấn đề thật không có đáp án sẵn. Đây là lúc ghép mọi kỹ năng của lộ trình.\n\n### Ý chính\n\n- Chọn việc nhỏ đang làm phiền bạn hoặc bạn cùng lớp\n- Hỏi, chia nhỏ, ước lượng, làm bản đơn giản nhất, kiểm chứng\n- Viết lại quá trình, kể cả chỗ sai\n\n### Lỗi hay gặp\n\n- Chọn vấn đề quá to\n- Làm công cụ mà không ai cần\n\n### Làm ngay (180 phút)\n\nVí dụ: gộp lịch thi của nhóm, nhắc hạn nộp bài, thống kê chi tiêu từ tệp CSV. Làm bản chạy được bằng ngôn ngữ bạn biết.\n\n**Đạt khi:** Ít nhất một người khác dùng nó, và bạn có một trang kể: vấn đề, cách chia, chỗ sai, kết quả.\n\n### Tự kiểm tra\n\n1. Bạn đã bỏ phần nào để làm kịp?\n2. Người dùng thử nói gì?\n\n### Biết khi nào là đủ\n\nGặp bài toán lạ, bạn biết bước đầu tiên phải làm gì và không cần ai đưa đáp án.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-du-an-cuoi-khoa",
+    "ten": "🎓 Dự án cuối khoá — Đề PE OJT LabFlow: OA 90 phút & Phỏng vấn thử 45 phút",
+    "nguon": "Coding Interview Prep · Dự án cuối khoá — Đề PE OJT LabFlow: OA",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-12-1-de-bai",
+    "ten": "12.1 — Đề bài: ứng dụng, 10 bug report, luật chơi và cách chấm",
+    "nguon": "Debugging Methodically · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-1-readme",
+    "ten": "5.1 — README giúp người khác chạy được ngay",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 180,
+   "batBuoc": true,
+   "lamDuoc": "Tự giải một vấn đề thật từ lúc mơ hồ tới lúc có người dùng.",
+   "canTruoc": [
+    "2 · Chia nhỏ và ước lượng › Dự án: giải một bài theo đủ bốn bước",
+    "4 · Gỡ lỗi như làm khoa học › Dự án: nhật ký ba lỗi thật",
+    "5 · Hỏi, ghi chép và học chủ động › Đặt câu hỏi để được trả lời"
+   ]
+  }
+ },
+ "1 · Hiểu bài toán › Kiểm tra chặng: Hiểu bài toán": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.3 — Kiểm tra Mục 0 (Coding Interview Prep)\n- 1.6 — Kiểm tra Chương 1 (Coding Interview Prep)\n\n### Tự trả lời\n\n1. Đề cho tối đa bao nhiêu phần tử?\n2. Bạn đã so sánh bao nhiêu lần?\n3. Ngày thứ mấy chạm mức tối đa?\n4. Câu nào nếu đoán sai sẽ phải làm lại nhiều nhất?\n5. Ô nào bạn hay bỏ trống?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-0-3-quiz",
+    "ten": "0.3 — Kiểm tra Mục 0",
+    "nguon": "Coding Interview Prep · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Coding Interview Prep · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Hiểu bài toán đã nắm, phần nào cần học lại."
+  }
+ },
+ "2 · Chia nhỏ và ước lượng › Kiểm tra chặng: Chia nhỏ & ước lượng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.6 — Kiểm tra Chương 2 (Software Teamwork: Agile, Scrum & Code Review)\n- 6.5 — Kiểm tra Chương 6 (Coding Interview Prep)\n\n### Tự trả lời\n\n1. Bước nào khó nhất?\n2. Dòng nào trong mã giả lặp nhiều nhất?\n3. Con số nào trong bài bạn không chắc nhất?\n4. Dấu hiệu nào làm bạn nhầm?\n5. Bao nhiêu phần trăm thời gian là gõ code?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-2-6-quiz",
+    "ten": "2.6 — Kiểm tra Chương 2",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-6-5-quiz",
+    "ten": "6.5 — Kiểm tra Chương 6",
+    "nguon": "Coding Interview Prep · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Chia nhỏ & ước lượng đã nắm, phần nào cần học lại."
+  }
+ },
+ "4 · Gỡ lỗi như làm khoa học › Kiểm tra chặng: Gỡ lỗi khoa học": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.6 — Kiểm tra Chương 1 (Debugging Methodically)\n- 3.7 — Kiểm tra Chương 3 (Debugging Methodically)\n\n### Tự trả lời\n\n1. Bỏ dữ liệu nào thì lỗi biến mất?\n2. Phép thử nào rẻ nhất?\n3. 200 commit cần tối đa mấy lần thử?\n4. Step over khác step into thế nào?\n5. Nguyên nhân gốc và nguyên nhân trực tiếp khác nhau thế nào?\n6. Phần nào tốn thời gian nhất?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Debugging Methodically · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-3-7-quiz",
+    "ten": "3.7 — Kiểm tra Chương 3",
+    "nguon": "Debugging Methodically · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Gỡ lỗi khoa học đã nắm, phần nào cần học lại."
+  }
+ }
+}

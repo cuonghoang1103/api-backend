@@ -2368,5 +2368,530 @@
     "ma": "SDN302"
    }
   ]
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **1.5 — Lab: mô hình hoá danh mục có kiểm hợp lệ**: Lab 60–90 phút: dựng collection danh mục cho ba loại hàng có thuộc tính khác nhau (sách, laptop, áo), chọn _id và kiểu BSON đúng, viết $jsonSchema với oneOf để mỗi loại có luật riêng, chứng minh 5 tài liệu sai bị từ chối.\n- **Code Lab: MongoDB**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-1-5-lab",
+    "ten": "1.5 — Lab: mô hình hoá danh mục có kiểm hợp lệ",
+    "nguon": "MongoDB · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/mongodb",
+    "ten": "Code Lab: MongoDB",
+    "nguon": "70 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng."
+  }
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.3 — Kiểm tra Mục 0 (MongoDB)\n\n### Tự trả lời\n\n1. Document khác dòng trong bảng ở điểm nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-0-3-quiz",
+    "ten": "0.3 — Kiểm tra Mục 0",
+    "nguon": "MongoDB · Mục 0",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng › Thực hành chặng: Nền tảng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng, phần nào cần học lại."
+  }
+ },
+ "Data Model & Data Types › Thực hành chặng: Data Model & Data Types": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **1.5 — Lab: mô hình hoá danh mục có kiểm hợp lệ**: Lab 60–90 phút: dựng collection danh mục cho ba loại hàng có thuộc tính khác nhau (sách, laptop, áo), chọn _id và kiểu BSON đúng, viết $jsonSchema với oneOf để mỗi loại có luật riêng, chứng minh 5 tài liệu sai bị từ chối.\n- **Mốc dự án 1 — Collection, tài liệu mẫu và bộ kiểm hợp lệ**: Mốc dự án 1/10 (sau Chương 1): Collection, tài liệu mẫu và bộ kiểm hợp lệ — yêu cầu, bảng theo đề tài, gợi ý theo tầng, đạt khi, nộp gì.\n- **Code Lab: MongoDB**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-1-5-lab",
+    "ten": "1.5 — Lab: mô hình hoá danh mục có kiểm hợp lệ",
+    "nguon": "MongoDB · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-moc-1",
+    "ten": "🛠 Mốc dự án 1 — Collection, tài liệu mẫu và bộ kiểm hợp lệ",
+    "nguon": "MongoDB · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/mongodb",
+    "ten": "Code Lab: MongoDB",
+    "nguon": "70 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Data Model & Data Types."
+  }
+ },
+ "Data Model & Data Types › Kiểm tra chặng: Data Model & Data Types": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.6 — Kiểm tra Chương 1 (MongoDB)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "MongoDB · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Data Model & Data Types › Thực hành chặng: Data Model & Data Types"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Data Model & Data Types, phần nào cần học lại."
+  }
+ },
+ "CRUD › Thực hành chặng: CRUD": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **2.7 — Lab: bộ truy vấn API đơn hàng CT Shop**: Lab 90–120 phút: viết bốn hàm phía sau API đơn hàng CT Shop — danh sách đơn của khách phân trang keyset (createdAt, _id), tìm danh mục theo loại và khoảng giá sắp tiếng Việt, đặt hàng giữ chỗ từng món bằng cập nhật có đi.\n- **Mốc dự án 2 — Những truy vấn ứng dụng bạn thật sự chạy**: Mốc dự án 2/10 (sau Chương 2): Những truy vấn ứng dụng bạn thật sự chạy — yêu cầu, bảng theo đề tài, gợi ý theo tầng, đạt khi, nộp gì.\n- **Code Lab: MongoDB**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-2-7-lab",
+    "ten": "2.7 — Lab: bộ truy vấn API đơn hàng CT Shop",
+    "nguon": "MongoDB · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Những truy vấn ứng dụng bạn thật sự chạy",
+    "nguon": "MongoDB · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/mongodb",
+    "ten": "Code Lab: MongoDB",
+    "nguon": "70 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng CRUD."
+  }
+ },
+ "CRUD › Kiểm tra chặng: CRUD": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.8 — Kiểm tra Chương 2 (MongoDB)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-2-8-quiz",
+    "ten": "2.8 — Kiểm tra Chương 2",
+    "nguon": "MongoDB · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "CRUD › Thực hành chặng: CRUD"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng CRUD, phần nào cần học lại."
+  }
+ },
+ "Query Operators › Thực hành chặng: Query Operators": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **2.7 — Lab: bộ truy vấn API đơn hàng CT Shop**: Lab 90–120 phút: viết bốn hàm phía sau API đơn hàng CT Shop — danh sách đơn của khách phân trang keyset (createdAt, _id), tìm danh mục theo loại và khoảng giá sắp tiếng Việt, đặt hàng giữ chỗ từng món bằng cập nhật có đi.\n- **Code Lab: MongoDB**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-2-7-lab",
+    "ten": "2.7 — Lab: bộ truy vấn API đơn hàng CT Shop",
+    "nguon": "MongoDB · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/mongodb",
+    "ten": "Code Lab: MongoDB",
+    "nguon": "70 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Query Operators."
+  }
+ },
+ "Query Operators › Kiểm tra chặng: Query Operators": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.8 — Kiểm tra Chương 2 (MongoDB)\n\n### Tự trả lời\n\n1. Khi nào hai điều kiện trên cùng một trường vẫn không cần `$and`?\n2. Khi nào nên đổi `$or` thành `$in`?\n3. `$nor: [{a:1},{b:2}]` loại những document nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-2-8-quiz",
+    "ten": "2.8 — Kiểm tra Chương 2",
+    "nguon": "MongoDB · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Query Operators › Thực hành chặng: Query Operators"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Query Operators, phần nào cần học lại."
+  }
+ },
+ "Indexes › Thực hành chặng: Indexes": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **4.7 — Lab: làm nhanh năm truy vấn chậm của CT Shop**: Lab 90 phút trên một triệu đơn: năm truy vấn thật của CT Shop (lịch sử khách, hàng chờ giao, đơn lớn gần đây với $in, đơn có một sản phẩm, tóm tắt khách) đều đang COLLSCAN. Đo trước bằng công cụ lab4-do.js, xếp trường và.\n- **Mốc dự án 4 — Index có bằng chứng explain**: Mốc dự án 4/10 (sau Chương 4): Index có bằng chứng explain — yêu cầu, bảng theo đề tài, gợi ý theo tầng, đạt khi, nộp gì.\n- **Code Lab: MongoDB**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-4-7-lab",
+    "ten": "4.7 — Lab: làm nhanh năm truy vấn chậm của CT Shop",
+    "nguon": "MongoDB · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-moc-4",
+    "ten": "🛠 Mốc dự án 4 — Index có bằng chứng explain",
+    "nguon": "MongoDB · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/mongodb",
+    "ten": "Code Lab: MongoDB",
+    "nguon": "70 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Indexes."
+  }
+ },
+ "Indexes › Kiểm tra chặng: Indexes": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.8 — Kiểm tra Chương 4 (MongoDB)\n\n### Tự trả lời\n\n1. Index `{ a: 1, b: 1 }` có giúp truy vấn chỉ lọc theo `b` không?\n2. Khác nhau giữa sparse và partial index?\n3. Điều kiện nào để một truy vấn thành covered query?\n4. Vì sao trường Range nên đặt sau trường Sort?\n5. Trường là mảng Date thì TTL dùng phần tử nào để tính hạn?\n6. Thứ tự toạ độ trong GeoJSON là gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-4-8-quiz",
+    "ten": "4.8 — Kiểm tra Chương 4",
+    "nguon": "MongoDB · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Indexes › Thực hành chặng: Indexes"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Indexes, phần nào cần học lại."
+  }
+ },
+ "Aggregation Pipeline › Thực hành chặng: Aggregation Pipeline": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **5.6 — Lab: bảng điều khiển doanh số CT Shop**: Lab 90 phút: dựng năm báo cáo của bảng điều khiển doanh số CT Shop bằng aggregation pipeline — doanh thu tháng có luỹ kế và tăng trưởng (giờ Việt Nam), top sản phẩm có danh mục và tỉ trọng ($unwind + $lookup), top khách.\n- **Mốc dự án 5 — Ba báo cáo bằng aggregation pipeline**: Mốc dự án 5/10 (sau Chương 5): Ba báo cáo bằng aggregation pipeline — yêu cầu, bảng theo đề tài, gợi ý theo tầng, đạt khi, nộp gì.\n- **Code Lab: MongoDB**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-5-6-lab",
+    "ten": "5.6 — Lab: bảng điều khiển doanh số CT Shop",
+    "nguon": "MongoDB · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-moc-5",
+    "ten": "🛠 Mốc dự án 5 — Ba báo cáo bằng aggregation pipeline",
+    "nguon": "MongoDB · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/mongodb",
+    "ten": "Code Lab: MongoDB",
+    "nguon": "70 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Aggregation Pipeline."
+  }
+ },
+ "Aggregation Pipeline › Kiểm tra chặng: Aggregation Pipeline": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.7 — Kiểm tra Chương 5 (MongoDB)\n\n### Tự trả lời\n\n1. Vì sao `$match` nên đứng đầu pipeline?\n2. Khi `$lookup` không tìm thấy gì, trường `as` có giá trị gì?\n3. Khác nhau giữa `$project` và `$addFields`?\n4. Vì sao `{ name: 1, age: 0 }` gây lỗi?\n5. `{ $slice: [\"$arr\", -2] }` trả về gì?\n6. `$push` khác `$addToSet` ở điểm nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-5-7-quiz",
+    "ten": "5.7 — Kiểm tra Chương 5",
+    "nguon": "MongoDB · Chương 5",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Aggregation Pipeline › Thực hành chặng: Aggregation Pipeline"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Aggregation Pipeline, phần nào cần học lại."
+  }
+ },
+ "Performance & Transactions › Thực hành chặng: Performance & Transactions": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **6.5 — Lab: chuyển tiền và giữ hàng không bao giờ âm**: Lab 90 phút: cài đặt chuyenTien và datHang cho một ví điện tử + cửa hàng nhỏ để 354 yêu cầu bắn đồng thời (có cả yêu cầu gửi lại trùng) giữ đủ năm bất biến: tổng tiền không đổi, không ví âm, không kho âm, mỗi mã giao dịc.\n- **Mốc dự án 6 — Thao tác then chốt, đúng khi đồng thời**: Mốc dự án 6/10 (sau Chương 6): Thao tác then chốt, đúng khi đồng thời — yêu cầu, bảng theo đề tài, gợi ý theo tầng, đạt khi, nộp gì.\n- **Code Lab: MongoDB**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-6-5-lab",
+    "ten": "6.5 — Lab: chuyển tiền và giữ hàng không bao giờ âm",
+    "nguon": "MongoDB · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-moc-6",
+    "ten": "🛠 Mốc dự án 6 — Thao tác then chốt, đúng khi đồng thời",
+    "nguon": "MongoDB · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/mongodb",
+    "ten": "Code Lab: MongoDB",
+    "nguon": "70 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Performance & Transactions."
+  }
+ },
+ "Performance & Transactions › Kiểm tra chặng: Performance & Transactions": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.6 — Kiểm tra Chương 6 (MongoDB)\n\n### Tự trả lời\n\n1. `COLLSCAN` nghĩa là gì và vì sao thường xấu?\n2. Vì sao thao tác một document không cần transaction?\n3. Vì sao `w: \"majority\"` bền hơn `w: 1` khi failover?\n4. Vì sao nên dùng `for await` thay vì `toArray()` cho tập lớn?\n5. Retryable writes bảo đảm điều gì khi thử lại?\n6. Projection giúp tối ưu theo những cách nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-6-6-quiz",
+    "ten": "6.6 — Kiểm tra Chương 6",
+    "nguon": "MongoDB · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Performance & Transactions › Thực hành chặng: Performance & Transactions"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Performance & Transactions, phần nào cần học lại."
+  }
+ },
+ "Scaling MongoDB › Thực hành chặng: Scaling MongoDB": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **7.6 — Lab: sống sót khi mất một máy mà không mất đơn hàng**: Lab chạy thật trên replica set ba container: một ứng dụng đặt đơn liên tục, kịch bản gây sự cố cắt primary khỏi hai máy kia trong khi ứng dụng VẪN nối được nó (split-brain), rồi giết hẳn primary. Bản cấu hình \"cho nhanh\".\n- **Mốc dự án 7 — Ba máy và buổi diễn tập chuyển dự phòng**: Mốc dự án 7/10 (sau Chương 7): Ba máy và buổi diễn tập chuyển dự phòng — yêu cầu, bảng theo đề tài, gợi ý theo tầng, đạt khi, nộp gì.\n- **Code Lab: MongoDB**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-7-6-lab",
+    "ten": "7.6 — Lab: sống sót khi mất một máy mà không mất đơn hàng",
+    "nguon": "MongoDB · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Ba máy và buổi diễn tập chuyển dự phòng",
+    "nguon": "MongoDB · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/mongodb",
+    "ten": "Code Lab: MongoDB",
+    "nguon": "70 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Scaling MongoDB."
+  }
+ },
+ "Scaling MongoDB › Kiểm tra chặng: Scaling MongoDB": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 7.7 — Kiểm tra Chương 7 (MongoDB)\n\n### Tự trả lời\n\n1. Vì sao nên dùng số lẻ node?\n2. Vì sao replica set không giúp tăng thông lượng ghi?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-7-7-quiz",
+    "ten": "7.7 — Kiểm tra Chương 7",
+    "nguon": "MongoDB · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Scaling MongoDB › Thực hành chặng: Scaling MongoDB"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Scaling MongoDB, phần nào cần học lại."
+  }
+ },
+ "Bảo mật › Thực hành chặng: Bảo mật": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **9.5 — Lab: đột nhập một API có lỗ hổng rồi vá**: Lab chương 9 trên chính máy bạn (127.0.0.1): API \"Tra cứu đơn CT Shop\" viết ngây thơ đạt 2/15 điểm kiểm — đăng nhập admin bằng {\"$ne\":null} và $regex, lộ mã đặt lại, khách vãng lai xem được đơn người khác, regex làm chậm.\n- **Mốc dự án 9 — Khoá chặt nó lại**: Mốc dự án 9/10 (sau Chương 9): Khoá chặt nó lại — yêu cầu, bảng theo đề tài, gợi ý theo tầng, đạt khi, nộp gì.\n- **Code Lab: MongoDB**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-9-5-lab",
+    "ten": "9.5 — Lab: đột nhập một API có lỗ hổng rồi vá",
+    "nguon": "MongoDB · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-moc-9",
+    "ten": "🛠 Mốc dự án 9 — Khoá chặt nó lại",
+    "nguon": "MongoDB · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/mongodb",
+    "ten": "Code Lab: MongoDB",
+    "nguon": "70 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Bảo mật."
+  }
+ },
+ "Bảo mật › Kiểm tra chặng: Bảo mật": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 9.6 — Kiểm tra Chương 9 (MongoDB)\n\n### Tự trả lời\n\n1. Vì sao ứng dụng không nên dùng role `root`?\n2. Vì sao không nên bật audit mọi thao tác CRUD mà không lọc?\n3. Encryption at rest bảo vệ trước loại rủi ro nào, và không bảo vệ trước loại nào?\n4. Chế độ `requireTLS` khác `preferTLS` thế nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-9-6-quiz",
+    "ten": "9.6 — Kiểm tra Chương 9",
+    "nguon": "MongoDB · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Bảo mật › Thực hành chặng: Bảo mật"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Bảo mật, phần nào cần học lại."
+  }
+ },
+ "Ecosystem › Thực hành chặng: Ecosystem": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **8.5 — Lab: một API, hai nền tảng (Express + Spring Boot)**: Lab 120 phút: cài đặt cùng một API bán hàng nhỏ (xem sản phẩm, đặt đơn nhiều dòng trong transaction, xem đơn, sửa hồ sơ có version) hai lần — Express 5 + Mongoose 9 và Spring Boot 4 + Spring Data MongoDB 5 — cho tới khi.\n- **Mốc dự án 8 — API trên tầng dữ liệu của bạn**: Mốc dự án 8/10 (sau Chương 8): API trên tầng dữ liệu của bạn — yêu cầu, bảng theo đề tài, gợi ý theo tầng, đạt khi, nộp gì.\n- **Code Lab: Node.js (Express)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-8-5-lab",
+    "ten": "8.5 — Lab: một API, hai nền tảng (Express + Spring Boot)",
+    "nguon": "MongoDB · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-moc-8",
+    "ten": "🛠 Mốc dự án 8 — API trên tầng dữ liệu của bạn",
+    "nguon": "MongoDB · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/nodejs-express",
+    "ten": "Code Lab: Node.js (Express)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Ecosystem."
+  }
+ },
+ "Ecosystem › Kiểm tra chặng: Ecosystem": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.6 — Kiểm tra Chương 8 (MongoDB)\n\n### Tự trả lời\n\n1. Vì sao replica set không thay thế được backup?\n2. Vì sao chỉ nên có một `MongoClient` cho cả ứng dụng?\n3. Tuỳ chọn `--oplog` giải quyết vấn đề gì?\n4. Điều gì xảy ra với document đã tồn tại nếu không dùng `--drop`?\n5. Compass giúp bạn xem explain plan và index thế nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-8-6-quiz",
+    "ten": "8.6 — Kiểm tra Chương 8",
+    "nguon": "MongoDB · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Ecosystem › Thực hành chặng: Ecosystem"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Ecosystem, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: dữ liệu cho cửa hàng trên MongoDB": {
+  "body": "**Vì sao cần:** Mô hình tài liệu đúng hay sai chỉ lộ khi có truy vấn và tải thật.\n\n### Yêu cầu\n\n- Mô hình nhúng hoặc tham chiếu có lý do\n- Chỉ mục cho truy vấn chính\n- Báo cáo bằng aggregation\n- Sao lưu và khôi phục\n\n### Làm từng bước\n\n1. Liệt kê truy vấn trước\n2. Thiết kế tài liệu\n3. Sinh dữ liệu, tạo chỉ mục, đọc explain\n4. Viết 3 báo cáo\n5. Diễn tập khôi phục\n\n**Đạt khi:** truy vấn chính dùng chỉ mục, khôi phục được dữ liệu về đúng thời điểm đã chọn.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-10-7-lab",
+    "ten": "10.7 — Lab: xoá nhầm lúc 14:03 — khôi phục không mất đơn nào",
+    "nguon": "MongoDB · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-6-5-lab",
+    "ten": "6.5 — Lab: chuyển tiền và giữ hàng không bao giờ âm",
+    "nguon": "MongoDB · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-11-3-phong-van",
+    "ten": "11.3 — Ngân hàng câu hỏi phỏng vấn MongoDB",
+    "nguon": "MongoDB · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/mongodb",
+    "ten": "Code Lab: MongoDB",
+    "nguon": "70 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1200,
+   "batBuoc": true,
+   "lamDuoc": "Thiết kế và vận hành được cơ sở dữ liệu MongoDB nhỏ."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Vì sao bạn nhúng hoặc không nhúng?\n2. Khi nào cần transaction?\n3. Tài liệu có thể phình tới đâu?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: dữ liệu cho cửa hàng trên MongoDB"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

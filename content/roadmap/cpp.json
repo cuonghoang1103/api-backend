@@ -2043,5 +2043,560 @@
     "ma": "PRF193"
    }
   ]
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **7.12 — Lab 04: viết lại project bằng OOP và STL**: Hướng dẫn Lab 04 (buổi 46–48): chuyển mã thủ tục của Lab 03 sang OOP + STL, bảng đối chiếu trước/sau, chương trình mẫu Student + StudentManager dùng vector và map với 4 chức năng, checklist nộp lab; trọng số Labs 20% the.\n- **2.4 — Lab 01: phân tích chức năng của project**: Buổi 10–12 theo FLM: cách làm Lab 01 — phân rã một đề project thành danh sách chức năng, mẫu bảng liệt kê, một ví dụ tự soạn, và khung menu C++ chạy được để bắt đầu.\n- **Lab 1 — Chương trình C đầu tiên, dây chuyền biên dịch 4 bước & đọc lỗi biên dịch**: Buổi luyện thực hành kiểu đề PE chấm máy cho Chương 1 PRF192: 5 bài C trên bối cảnh LabFlow kèm máy chấm cham.sh, chạy tay dây chuyền -E/-S/-c/link, quan sát sizeof & địa chỉ RAM, và sửa 6 lỗi biên dịch/liên kết kinh điể.\n- **Code Lab: C**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-7-12-lab04",
+    "ten": "7.12 — Lab 04: viết lại project bằng OOP và STL",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 7",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-2-4-lab01-phan-tich-chuc-nang",
+    "ten": "2.4 — Lab 01: phân tích chức năng của project",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 2",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-lab-1",
+    "ten": "🧪 Lab 1 — Chương trình C đầu tiên, dây chuyền biên dịch 4 bước & đọc lỗi biên dịch",
+    "nguon": "Programming Fundamentals · Chương 1",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "Code Lab: C",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng."
+  }
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 1 — Kiểu, biến, hằng, xuất nhập (Programming Fundamentals (with C/C++))\n- Quiz 2 — Rẽ nhánh & vòng lặp (Programming Fundamentals (with C/C++))\n\n### Tự trả lời\n\n1. `int a = 7; double b = a / 2;` thì `b` bằng bao nhiêu và vì sao?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-quiz-1",
+    "ten": "Quiz 1 — Kiểu, biến, hằng, xuất nhập",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-quiz-2",
+    "ten": "Quiz 2 — Rẽ nhánh & vòng lặp",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 3",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRF193"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng › Thực hành chặng: Nền tảng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng, phần nào cần học lại."
+  }
+ },
+ "Con trỏ & Bộ nhớ › Thực hành chặng: Con trỏ & Bộ nhớ": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 6 — Con trỏ & Heap cho LabFlow: &, *, malloc/calloc/realloc/free & ASan**: Buổi luyện thực hành kiểu đề PE chấm máy cho Chương 6 PRF192: 5 bài C luyện con trỏ, truyền tham số địa chỉ, số học con trỏ, malloc/calloc/realloc/free cho LabFlow, thí nghiệm đo thật 4 vùng RAM ptr_probe.c, máy chấm cha.\n- **6.4 — Lab 03: cài đặt các hàm của project**: Hướng dẫn Lab 03 (buổi 31-32): biến lưu đồ của Lab 02 thành code, tách file .h/.cpp, thứ tự cài đặt, test từng hàm bằng main tạm, mảng động cho danh sách chưa biết số lượng; khung quản lý sinh viên chạy thật với new/dele.\n- **Lab 5 — Tách module cho LabFlow: Hàm, Prototype, Scope & Ngăn xếp**: Buổi luyện thực hành kiểu đề PE chấm máy cho Chương 5 PRF192: 5 bài C tách hàm cho LabFlow, thí nghiệm đo thật Data/Stack/static/shadowing, máy chấm cham.sh và nhiệm vụ cứu 6 lỗi kinh điển bằng bảng vết đa khung.\n- **Code Lab: C**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-lab-6",
+    "ten": "🧪 Lab 6 — Con trỏ & Heap cho LabFlow: &, *, malloc/calloc/realloc/free & ASan",
+    "nguon": "Programming Fundamentals · Chương 6",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-6-4-lab03",
+    "ten": "6.4 — Lab 03: cài đặt các hàm của project",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 6",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-lab-5",
+    "ten": "🧪 Lab 5 — Tách module cho LabFlow: Hàm, Prototype, Scope & Ngăn xếp",
+    "nguon": "Programming Fundamentals · Chương 5",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "Code Lab: C",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Con trỏ & Bộ nhớ."
+  }
+ },
+ "Con trỏ & Bộ nhớ › Kiểm tra chặng: Con trỏ & Bộ nhớ": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz chương 6 (Programming Fundamentals)\n- Quiz 7 — Con trỏ, tham chiếu và bộ nhớ (Programming Fundamentals (with C/C++))\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-6-quiz",
+    "ten": "Quiz chương 6",
+    "nguon": "Programming Fundamentals · Chương 6",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRF192"
+   },
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-quiz-7",
+    "ten": "Quiz 7 — Con trỏ, tham chiếu và bộ nhớ",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 6",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRF193"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Con trỏ & Bộ nhớ › Thực hành chặng: Con trỏ & Bộ nhớ"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Con trỏ & Bộ nhớ, phần nào cần học lại."
+  }
+ },
+ "OOP & Structuring Codebase › Thực hành chặng: OOP & Structuring Codebase": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **4.4 — Lab 02: thiết kế hàm của project bằng lưu đồ**: Hướng dẫn làm Lab 02 (buổi 22–24): ký hiệu lưu đồ chuẩn, quy tắc một lối vào một lối ra, chuyển lưu đồ sang mã giả rồi sang C++ trên một chức năng cụ thể, checklist tự kiểm trước khi nộp; nhiệm vụ FLM nguyên văn \"Design.\n- **5.4 — Bài tập tổng hợp: hàm, đệ quy, template**: Sáu đề tăng dần cho ba buổi 25-27 do CuongThai soạn: tổng chữ số đệ quy, đổi nhị phân đệ quy, myMax template ba giá trị, nạp chồng dienTich, operator+ phân số với GCD đệ quy, con trỏ hàm áp lên mảng; mỗi đề có lời giải c.\n- **Code Lab: C**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-4-4-lab02-luu-do",
+    "ten": "4.4 — Lab 02: thiết kế hàm của project bằng lưu đồ",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 4",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-4-2-exercise",
+    "ten": "5.4 — Bài tập tổng hợp: hàm, đệ quy, template",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 5",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "Code Lab: C",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng OOP & Structuring Codebase."
+  }
+ },
+ "OOP & Structuring Codebase › Kiểm tra chặng: OOP & Structuring Codebase": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 5 — OOP trong C++ và STL (Programming Fundamentals (with C/C++))\n- Quiz 10 — Gỡ lỗi, sanitizer, smart pointer, chuẩn mã (Programming Fundamentals (with C/C++))\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-quiz-5",
+    "ten": "Quiz 5 — OOP trong C++ và STL",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 7",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-quiz-10",
+    "ten": "Quiz 10 — Gỡ lỗi, sanitizer, smart pointer, chuẩn mã",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 10",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRF193"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "OOP & Structuring Codebase › Thực hành chặng: OOP & Structuring Codebase"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng OOP & Structuring Codebase, phần nào cần học lại."
+  }
+ },
+ "Templates & Generic Programming › Thực hành chặng: Templates & Generic Programming": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **5.4 — Bài tập tổng hợp: hàm, đệ quy, template**: Sáu đề tăng dần cho ba buổi 25-27 do CuongThai soạn: tổng chữ số đệ quy, đổi nhị phân đệ quy, myMax template ba giá trị, nạp chồng dienTich, operator+ phân số với GCD đệ quy, con trỏ hàm áp lên mảng; mỗi đề có lời giải c.\n- **7.12 — Lab 04: viết lại project bằng OOP và STL**: Hướng dẫn Lab 04 (buổi 46–48): chuyển mã thủ tục của Lab 03 sang OOP + STL, bảng đối chiếu trước/sau, chương trình mẫu Student + StudentManager dùng vector và map với 4 chức năng, checklist nộp lab; trọng số Labs 20% the.\n- **Code Lab: C**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-4-2-exercise",
+    "ten": "5.4 — Bài tập tổng hợp: hàm, đệ quy, template",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 5",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-7-12-lab04",
+    "ten": "7.12 — Lab 04: viết lại project bằng OOP và STL",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 7",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "Code Lab: C",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Templates & Generic Programming."
+  }
+ },
+ "Templates & Generic Programming › Kiểm tra chặng: Templates & Generic Programming": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 4 — Hàm, đệ quy, nạp chồng, template (Programming Fundamentals (with C/C++))\n\n### Tự trả lời\n\n1. Vì sao lỗi trong thân hàm template không kích hoạt SFINAE?\n2. `template <>` nghĩa là gì?\n3. Vì sao `IsPointer<int*>` chọn bản `T*` mà không chọn bản chung?\n4. Concept giúp thông báo lỗi tốt hơn SFINAE ở điểm nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-quiz-4",
+    "ten": "Quiz 4 — Hàm, đệ quy, nạp chồng, template",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 5",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRF193"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Templates & Generic Programming › Thực hành chặng: Templates & Generic Programming"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Templates & Generic Programming, phần nào cần học lại."
+  }
+ },
+ "Exception & Ngôn ngữ nâng cao › Thực hành chặng: Exception & Ngôn ngữ nâng cao": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: C**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/c",
+    "ten": "Code Lab: C",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Exception & Ngôn ngữ nâng cao."
+  }
+ },
+ "Exception & Ngôn ngữ nâng cao › Kiểm tra chặng: Exception & Ngôn ngữ nâng cao": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao nên bắt exception bằng tham chiếu const?\n2. `[=]` và `[&]` khác nhau thế nào khi biến gốc thay đổi sau đó?\n3. Vì sao lớp không có hàm virtual thì `typeid(*p)` chỉ cho kiểu tĩnh?\n4. Đa hình động khác đa hình tĩnh (template, overload) ở điểm nào?\n5. Vì sao tràn số có dấu là UB nhưng tràn số không dấu thì không?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Exception & Ngôn ngữ nâng cao › Thực hành chặng: Exception & Ngôn ngữ nâng cao"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Exception & Ngôn ngữ nâng cao, phần nào cần học lại."
+  }
+ },
+ "Standard Library + STL › Thực hành chặng: Standard Library + STL": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **8.4 — Lab 05: thêm lưu file cho project, rồi kiểm thử**: Hướng dẫn Lab 05 (buổi 52–54): lưu danh sách ra file khi thoát và đọc lại khi mở, bảng ca kiểm thử, các ca biên, và bộ kiểm tự viết bằng assert; kèm quy định Lab và Final Project Evaluation của FLM.\n- **Code Lab: C**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-8-4-lab05-kiem-thu",
+    "ten": "8.4 — Lab 05: thêm lưu file cho project, rồi kiểm thử",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 8",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRF193"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "Code Lab: C",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Standard Library + STL."
+  }
+ },
+ "Standard Library + STL › Kiểm tra chặng: Standard Library + STL": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 8 — File, stream, nhị phân và truy cập ngẫu nhiên (Programming Fundamentals (with C/C++))\n\n### Tự trả lời\n\n1. Khi nào chọn `unordered_map` thay `map`?\n2. Vì sao `'\\n'` thường tốt hơn `std::endl`?\n3. Khác nhau giữa `sort` và `stable_sort`?\n4. Vì sao đo thời gian chạy nên dùng `steady_clock`?\n5. Vì sao `remove_if` không thể xoá thật phần tử?\n6. Vì sao nhiều tính năng của Boost về sau xuất hiện trong chuẩn C++?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-quiz-8",
+    "ten": "Quiz 8 — File, stream, nhị phân và truy cập ngẫu nhiên",
+    "nguon": "Programming Fundamentals (with C/C++) · Chương 8",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRF193"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Standard Library + STL › Thực hành chặng: Standard Library + STL"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Standard Library + STL, phần nào cần học lại."
+  }
+ },
+ "Đa luồng › Thực hành chặng: Đa luồng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: C**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/c",
+    "ten": "Code Lab: C",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Đa luồng."
+  }
+ },
+ "Đa luồng › Kiểm tra chặng: Đa luồng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.5 — Kiểm tra Chương 5 (Operating Systems for Developers)\n- 6.5 — Kiểm tra Chương 6 (Operating Systems for Developers)\n\n### Tự trả lời\n\n1. Race condition là gì? Vì sao `++dem` không an toàn?\n2. Nêu bốn điều kiện cần để xảy ra deadlock (Coffman).\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-5-quiz",
+    "ten": "5.5 — Kiểm tra Chương 5",
+    "nguon": "Operating Systems for Developers · Chương 5",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-6-5-quiz",
+    "ten": "6.5 — Kiểm tra Chương 6",
+    "nguon": "Operating Systems for Developers · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Đa luồng › Thực hành chặng: Đa luồng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Đa luồng, phần nào cần học lại."
+  }
+ },
+ "Build System & Package Manager › Thực hành chặng: Build System & Package Manager": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 1 — Lệnh Linux và hệ thống tệp: điều hướng, quyền, find và grep, pipe, xem log, nén, liên kết, dung lượng đĩa**: Bài lab 1 của OSG202 (CLO7–8) theo tình huống của dev backend trên một VPS Linux mới: chín bài tập tăng dần có lời giải chạy thật trong container Linux — dựng cây thư mục, đọc và đặt quyền rwx với chmod, chown, umask, tạ.\n- **Lab 2 — Shell script: dấu nháy, điều kiện, vòng lặp, hàm, mã thoát, trap, sao lưu, kiểm tra sức khoẻ, awk và sed**: Bài lab 2 của OSG202 (CLO9) viết shell script thật cho việc của dev backend: chín bài tập có lời giải chạy thật — biến và dấu nháy (và vì sao tên tệp có dấu cách làm hỏng script), if và test, vòng lặp và case, hàm và tha.\n- **Lab 3 — Lập trình C trên Linux: gcc, make, gdb, fork/exec/wait, ống, lời gọi hệ thống, tín hiệu, và một mini-shell**: Bài lab 3 của OSG202 (CLO9–10) lập trình C trên Linux theo kiểu dev backend: bảy bài tập có lời giải chạy thật — đọc cảnh báo của gcc và tách biên dịch/liên kết, viết Makefile, dò lỗi bằng gdb ở chế độ batch (bt, print,.\n- **Code Lab: C**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/operating-systems/learn?lessonSlug=osg202-lab-1",
+    "ten": "Lab 1 — Lệnh Linux và hệ thống tệp: điều hướng, quyền, find và grep, pipe, xem log, nén, liên kết, dung lượng đĩa",
+    "nguon": "Operating Systems · Chương 7",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "OSG202"
+   },
+   {
+    "href": "/courses/operating-systems/learn?lessonSlug=osg202-lab-2",
+    "ten": "Lab 2 — Shell script: dấu nháy, điều kiện, vòng lặp, hàm, mã thoát, trap, sao lưu, kiểm tra sức khoẻ, awk và sed",
+    "nguon": "Operating Systems · Chương 7",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "OSG202"
+   },
+   {
+    "href": "/courses/operating-systems/learn?lessonSlug=osg202-lab-3",
+    "ten": "Lab 3 — Lập trình C trên Linux: gcc, make, gdb, fork/exec/wait, ống, lời gọi hệ thống, tín hiệu, và một mini-shell",
+    "nguon": "Operating Systems · Chương 7",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "OSG202"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "Code Lab: C",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Build System & Package Manager."
+  }
+ },
+ "Build System & Package Manager › Kiểm tra chặng: Build System & Package Manager": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz chương 7 (Operating Systems)\n\n### Tự trả lời\n\n1. Khác nhau giữa bước *configure* và bước *build*?\n2. `$@`, `$<`, `$^` là gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/operating-systems/learn?lessonSlug=osg202-quiz-ch7",
+    "ten": "Quiz chương 7",
+    "nguon": "Operating Systems · Chương 7",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "OSG202"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Build System & Package Manager › Thực hành chặng: Build System & Package Manager"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Build System & Package Manager, phần nào cần học lại."
+  }
+ },
+ "Chuẩn C++ hiện đại › Thực hành chặng: Chuẩn C++ hiện đại": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: C**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/c",
+    "ten": "Code Lab: C",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Chuẩn C++ hiện đại."
+  }
+ },
+ "Chuẩn C++ hiện đại › Kiểm tra chặng: Chuẩn C++ hiện đại": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 8 — C++ hiện đại (C++ Programming)\n\n### Tự trả lời\n\n1. Kể ba tính năng C++11 thay đổi cách quản lý bộ nhớ và thuật toán.\n2. `std::move` thực chất có \"di chuyển\" gì không?\n3. Concepts giải quyết vấn đề gì của template cũ?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-quiz-8",
+    "ten": "Quiz 8 — C++ hiện đại",
+    "nguon": "C++ Programming · Chapter 8",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PCP291"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Chuẩn C++ hiện đại › Thực hành chặng: Chuẩn C++ hiện đại"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Chuẩn C++ hiện đại, phần nào cần học lại."
+  }
+ },
+ "Debug & Thực chiến › Thực hành chặng: Debug & Thực chiến": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 4 — Quan sát hệ thống Linux: ps, top, /proc, bộ nhớ, tín hiệu, điều khiển job, systemd, cron, và bác sĩ tiến trình**: Bài lab 4 của OSG202 (CLO8–10) dạy nhìn vào bên trong một máy Linux đang chạy như người trực hệ thống backend: tám bài tập có lời giải chạy thật — ps, pstree và top, đọc /proc cho từng tiến trình (trạng thái, fd, bản đồ.\n- **Code Lab: C**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/operating-systems/learn?lessonSlug=osg202-lab-4",
+    "ten": "Lab 4 — Quan sát hệ thống Linux: ps, top, /proc, bộ nhớ, tín hiệu, điều khiển job, systemd, cron, và bác sĩ tiến trình",
+    "nguon": "Operating Systems · Chương 7",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "OSG202"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "Code Lab: C",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Debug & Thực chiến."
+  }
+ },
+ "Debug & Thực chiến › Kiểm tra chặng: Debug & Thực chiến": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 15.9 — Kiểm tra Chương 15: quan sát và tinh chỉnh hệ điều hành (Operating Systems for Developers)\n\n### Tự trả lời\n\n1. Khác nhau giữa step over và step into?\n2. `Mat b = a;` có sao chép điểm ảnh không?\n3. Vì sao không được tái sử dụng số hiệu trường đã xoá?\n4. Vì sao nên tạo ví dụ tối thiểu trước khi sửa?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-15-9-quiz",
+    "ten": "15.9 — Kiểm tra Chương 15: quan sát và tinh chỉnh hệ điều hành",
+    "nguon": "Operating Systems for Developers · Chương 15",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Debug & Thực chiến › Thực hành chặng: Debug & Thực chiến"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Debug & Thực chiến, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: bộ cấp phát hoặc trình đọc tệp nhị phân bằng C++": {
+  "body": "**Vì sao cần:** C++ đáng học ở chỗ bạn kiểm soát bộ nhớ. Dự án phải chạm tới nó.\n\n### Yêu cầu\n\n- RAII, không new/delete trần\n- Test và sanitizer\n- Build bằng CMake\n- Đo hiệu năng\n\n### Làm từng bước\n\n1. Chọn bài: cấp phát theo vùng hoặc đọc tệp ảnh BMP\n2. Viết giao diện\n3. Cài đặt, chạy AddressSanitizer\n4. Đo và so\n\n**Đạt khi:** sanitizer sạch, không rò rỉ, có số đo so với cách thông thường.",
+  "lessons": [
+   {
+    "href": "/code-lab/c",
+    "ten": "Code Lab: C",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1500,
+   "batBuoc": true,
+   "lamDuoc": "Có một chương trình C++ hiện đại an toàn bộ nhớ."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Move giúp gì ở đây?\n2. Hành vi không xác định nào bạn đã gặp?\n3. Khi nào dùng shared_ptr?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: bộ cấp phát hoặc trình đọc tệp nhị phân bằng C++"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

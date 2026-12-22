@@ -17,6 +17,7 @@
  * Không LLM ở đâu cả.
  */
 import crypto from 'node:crypto';
+import { CO_VAI_QUAN_TRI } from '../../utils/vaiTroQuanTri.js';
 import { Prisma } from '@prisma/client';
 import { prisma } from '../../config/database.js';
 import { deleteObject, getSignedDownloadUrl } from '../../config/r2.js';
@@ -289,7 +290,7 @@ async function assertRefs(input: DealInput) {
     if (c.anonymizedAt) throw new BadRequestError('This contact was anonymized', 'CRM_CONTACT_ANONYMIZED');
   }
   if (input.ownerId) {
-    const admin = await prisma.user.findFirst({ where: { id: input.ownerId, roles: { some: { role: { name: { in: ['ROLE_ADMIN', 'ADMIN', 'admin'] } } } } }, select: { id: true } });
+    const admin = await prisma.user.findFirst({ where: { id: input.ownerId, ...CO_VAI_QUAN_TRI }, select: { id: true } });
     if (!admin) throw new BadRequestError('Owner must be an admin', 'CRM_BAD_OWNER');
   }
   if (input.packageId && !R.PACKAGE_IDS.includes(input.packageId)) throw new BadRequestError('Unknown package', 'CRM_BAD_PACKAGE');
@@ -1023,7 +1024,7 @@ export async function report(opts: { from?: Date; to?: Date; includeRoleplay?: b
 
 export async function owners() {
   const users = await prisma.user.findMany({
-    where: { roles: { some: { role: { name: { in: ['ROLE_ADMIN', 'ADMIN', 'admin'] } } } } },
+    where: { ...CO_VAI_QUAN_TRI },
     select: { id: true, username: true, fullName: true },
     orderBy: { id: 'asc' },
     take: 50,

@@ -21,12 +21,12 @@
 - **Ảnh hưởng:** 8 khoá, từ lượt tám (01:42 23/12). Không mất chữ hay bài nào.
 - **Bài học:** hình trong bài phải là sơ đồ, mô phỏng, code, tính toán. Đổi kiểu hàng loạt thì gửi vài mẫu, được duyệt mới nhân ra.
 
-### 23/12/2026 — Script nhập nhạc — chạy `--ghi` trên web thật báo "Không tìm thấy tài khoản quản trị", không nhập bài nào (NHAPNHAC2312)
-- **Triệu chứng:** lượt chạy thử (không ghi) báo 56/56 bài ổn, tới lượt `--ghi` thì dừng ngay, chưa ghi gì.
-- **Nguyên nhân:** `scripts/nhac-nhap-nguon-mo.mjs:23` chỉ tìm vai trò `ROLE_ADMIN`, còn web thật dùng `ADMIN`. Lượt chạy thử bỏ qua bước tìm tài khoản nên không lộ.
-- **Cách sửa:** tìm cả `ADMIN` lẫn `ROLE_ADMIN` như `cron.service.ts`, `gopY.service.ts`.
-- **Ảnh hưởng:** không mất dữ liệu; 56 bài lùi sang sau lượt chín.
-- **Bài học:** lượt chạy thử phải đi qua mọi bước chuẩn bị của lượt thật, chỉ bỏ đúng lệnh ghi.
+### 23/12/2026 — Backend + script — tìm tài khoản quản trị bằng tên viết cứng, web thật không khớp (NHAPNHAC2312)
+- **Triệu chứng:** nhập nhạc `--ghi` báo "Không tìm thấy tài khoản quản trị" dù trang quản trị vẫn dùng bình thường. Lượt chạy thử bỏ qua bước này nên không lộ.
+- **Nguyên nhân:** `requireAdmin` bỏ tiền tố `ROLE_` và không phân biệt hoa thường, còn script, cron nhắc Pro (`cron.service.ts`), email góp ý (`gopY.service.ts`), thống kê `cheDoQuyen.ts`, `deepdive-seed.mjs` so `in: ['ADMIN','ROLE_ADMIN']`. Lần đầu mình sửa theo suy đoán "thiếu ADMIN" và vẫn hỏng.
+- **Cách sửa:** một nơi duy nhất `src/utils/vaiTroQuanTri.ts` (không phân biệt hoa thường), mọi truy vấn dùng chung; test cấm viết cứng lại.
+- **Ảnh hưởng:** 56 bài nhạc nhập trễ; email góp ý và lời nhắc sắp hết Pro có thể chưa từng gửi được trên web thật.
+- **Bài học:** đọc chỗ quyết định quyền (`requireAdmin`) trước khi sửa, đừng suy từ các truy vấn khác. Truy vấn trả rỗng mà chỉ ghi log thì lỗi nằm im rất lâu.
 
 ### 23/12/2026 — App desktop + Web — "Luyện phỏng vấn" không mở được trong app, "Bảng học" không sáng mục menu (TUYENPV2312)
 - **Triệu chứng:** hai test đỏ sẵn trên main. Trong app, `/code-lab/phong-van` bị đọc thành bộ đề tên "phong-van" nên báo không có. Trên web, mở `/bang-hoc` thì menu Học không gạch chân.

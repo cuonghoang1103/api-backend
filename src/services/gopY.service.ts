@@ -9,6 +9,7 @@
  * Admin trả lời ⇒ người gửi thấy ở /gop-y (mục "Góp ý của bạn") + nhận một thông báo chuông.
  */
 import { prisma } from '../config/database.js';
+import { CO_VAI_QUAN_TRI } from '../utils/vaiTroQuanTri.js';
 import { config } from '../config/env.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { logger } from '../utils/logger.js';
@@ -62,7 +63,7 @@ const thoat = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': 
 
 async function emailAdmin(id: number, g: GopYMoi, nguoi: string): Promise<void> {
   const admins = await prisma.user.findMany({
-    where: { enabled: true, roles: { some: { role: { name: { in: ['ADMIN', 'ROLE_ADMIN'] } } } } },
+    where: { enabled: true, ...CO_VAI_QUAN_TRI },
     select: { email: true },
   });
   const web = (process.env.PUBLIC_WEB_URL || 'https://cuongthai.com').replace(/\/+$/, '');

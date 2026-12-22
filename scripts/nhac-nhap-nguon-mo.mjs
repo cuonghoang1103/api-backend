@@ -19,8 +19,9 @@ const goc = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const nap = (m) => import(fs.existsSync(path.join(goc, 'dist')) ? `../dist/${m}.js` : `../src/${m}.ts`);
 const { layBaiMo, luuBaiMo } = await nap('services/nhac/nguonMo');
 const { prisma } = await nap('config/database');
+const { CO_VAI_QUAN_TRI } = await nap('utils/vaiTroQuanTri');
 const ds = JSON.parse(fs.readFileSync(path.join(goc, 'content/nhac/nhac-mo.json'), 'utf8'));
-const chu = await prisma.user.findFirst({ where: { roles: { some: { role: { name: { in: ['ADMIN', 'ROLE_ADMIN'] } } } } }, orderBy: { id: 'asc' }, select: { id: true } });
+const chu = await prisma.user.findFirst({ where: CO_VAI_QUAN_TRI, orderBy: { id: 'asc' }, select: { id: true } });
 if (!chu) { console.error('Không tìm thấy tài khoản quản trị để đứng tên.'); process.exit(1); }
 
 let ok = 0; let loi = 0;

@@ -58,25 +58,25 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-9-2-strict-mode",
     "ten": "9.2 — Chế độ strict",
     "nguon": "TypeScript · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-9-4-target-lib-module",
     "ten": "9.4 — target, lib, module & noEmit",
     "nguon": "TypeScript · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-9-3-extra-safety-flags",
     "ten": "9.3 — Vượt strict: các cờ an toàn thêm",
     "nguon": "TypeScript · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-9-6-lab-siet-strict",
     "ten": "Lab 9 — Siết một dự án lỏng lên strict",
     "nguon": "TypeScript · Chương 9",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
@@ -93,19 +93,19 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-10-2-declaration-files",
     "ten": "10.2 — File khai báo (.d.ts)",
     "nguon": "TypeScript · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-10-4-types-from-packages",
     "ten": "10.4 — Lấy kiểu từ package",
     "nguon": "TypeScript · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-10-6-lab-viet-dts",
     "ten": "Lab 10 — Viết một .d.ts cho một package JS",
     "nguon": "TypeScript · Chương 10",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
@@ -128,7 +128,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-0-1-gioi-thieu",
     "ten": "0.1 — Về khoá học, dự án LabFlow TS & lộ trình",
     "nguon": "TypeScript · Mục 0",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-9-1-why-typescript",
@@ -191,7 +191,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-9-2-strict-mode",
     "ten": "9.2 — Chế độ strict",
     "nguon": "TypeScript · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -214,7 +214,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-9-2-basic-types",
     "ten": "9.2 — Kiểu cơ bản, suy luận kiểu và union",
     "nguon": "Nền tảng Lập trình Web · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-2-5-quiz",
@@ -243,7 +243,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-16-2-any-unknown-never",
     "ten": "16.2 — any, unknown & never",
     "nguon": "TypeScript · Chương 16",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-3-3-overload-void",
@@ -283,7 +283,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-16-3-organizing-types",
     "ten": "16.3 — Tổ chức kiểu",
     "nguon": "TypeScript · Chương 16",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -317,7 +317,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-2-6-lab-lich-phong",
     "ten": "Lab 2 — Bật strict cho lịch phòng lab",
     "nguon": "TypeScript · Chương 2",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-3-1-tham-so",
@@ -403,7 +403,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-2-6-lab-lich-phong",
     "ten": "Lab 2 — Bật strict cho lịch phòng lab",
     "nguon": "TypeScript · Chương 2",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
@@ -426,7 +426,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-16-2-any-unknown-never",
     "ten": "16.2 — any, unknown & never",
     "nguon": "TypeScript · Chương 16",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -449,13 +449,13 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-9-2-strict-mode",
     "ten": "9.2 — Chế độ strict",
     "nguon": "TypeScript · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-9-4-target-lib-module",
     "ten": "9.4 — target, lib, module & noEmit",
     "nguon": "TypeScript · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -524,7 +524,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-16-2-any-unknown-never",
     "ten": "16.2 — any, unknown & never",
     "nguon": "TypeScript · Chương 16",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -689,7 +689,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-16-3-organizing-types",
     "ten": "16.3 — Tổ chức kiểu",
     "nguon": "TypeScript · Chương 16",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -712,7 +712,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-14-2-abstract-implements",
     "ten": "14.2 — Kế thừa, abstract & implements",
     "nguon": "TypeScript · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -735,7 +735,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-4-6-lab-mo-hinh-du-lieu",
     "ten": "Lab 4 — Mô hình dữ liệu LabFlow",
     "nguon": "TypeScript · Chương 4",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
@@ -889,7 +889,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-14-3-hash-private-static",
     "ten": "14.3 — #private thật, getter & static",
     "nguon": "TypeScript · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -900,7 +900,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-14-2-abstract-implements",
     "ten": "14.2 — Kế thừa, abstract & implements",
     "nguon": "TypeScript · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-14-6-lab-service-repo",
@@ -917,7 +917,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-14-4-decorators",
     "ten": "14.4 — Decorator",
     "nguon": "TypeScript · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -940,7 +940,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-3-6-lab-luat-dat-phong",
     "ten": "Lab 3 — Bộ luật đặt phòng là một mảng hàm",
     "nguon": "TypeScript · Chương 3",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
@@ -985,7 +985,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-14-2-abstract-implements",
     "ten": "14.2 — Kế thừa, abstract & implements",
     "nguon": "TypeScript · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=oop-pillars",
@@ -1016,7 +1016,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-14-2-abstract-implements",
     "ten": "14.2 — Kế thừa, abstract & implements",
     "nguon": "TypeScript · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=oop-pillars",
@@ -1108,19 +1108,19 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-8-2-pick-omit",
     "ten": "8.2 — Pick & Omit",
     "nguon": "TypeScript · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-8-3-record",
     "ten": "8.3 — Record",
     "nguon": "TypeScript · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-8-6-lab-utility-dto",
     "ten": "Lab 8 — Utility types & tầng DTO của API",
     "nguon": "TypeScript · Chương 8",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
@@ -1137,7 +1137,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-8-4-exclude-returntype-awaited",
     "ten": "8.4 — Exclude, NonNullable, ReturnType & Awaited",
     "nguon": "TypeScript · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1148,7 +1148,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-8-4-exclude-returntype-awaited",
     "ten": "8.4 — Exclude, NonNullable, ReturnType & Awaited",
     "nguon": "TypeScript · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-7-3-conditional-infer",
@@ -1165,7 +1165,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-8-4-exclude-returntype-awaited",
     "ten": "8.4 — Exclude, NonNullable, ReturnType & Awaited",
     "nguon": "TypeScript · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-7-3-conditional-infer",
@@ -1182,7 +1182,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-8-4-exclude-returntype-awaited",
     "ten": "8.4 — Exclude, NonNullable, ReturnType & Awaited",
     "nguon": "TypeScript · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-7-3-conditional-infer",
@@ -1205,7 +1205,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-8-4-exclude-returntype-awaited",
     "ten": "8.4 — Exclude, NonNullable, ReturnType & Awaited",
     "nguon": "TypeScript · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-8-1-partial-required-readonly",
@@ -1301,13 +1301,13 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-8-4-exclude-returntype-awaited",
     "ten": "8.4 — Exclude, NonNullable, ReturnType & Awaited",
     "nguon": "TypeScript · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-8-6-lab-utility-dto",
     "ten": "Lab 8 — Utility types & tầng DTO của API",
     "nguon": "TypeScript · Chương 8",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-8-5-quiz",
@@ -1347,7 +1347,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-5-es-modules",
     "ten": "5.5 — ES module: tách mã thành nhiều tệp",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1358,13 +1358,13 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-10-2-declaration-files",
     "ten": "10.2 — File khai báo (.d.ts)",
     "nguon": "TypeScript · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-10-3-augmentation",
     "ten": "10.3 — Bổ sung toàn cục & bổ sung module",
     "nguon": "TypeScript · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1385,19 +1385,19 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-10-2-declaration-files",
     "ten": "10.2 — File khai báo (.d.ts)",
     "nguon": "TypeScript · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-10-4-types-from-packages",
     "ten": "10.4 — Lấy kiểu từ package",
     "nguon": "TypeScript · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-10-6-lab-viet-dts",
     "ten": "Lab 10 — Viết một .d.ts cho một package JS",
     "nguon": "TypeScript · Chương 10",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
@@ -1408,7 +1408,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-10-3-augmentation",
     "ten": "10.3 — Bổ sung toàn cục & bổ sung module",
     "nguon": "TypeScript · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-10-5-quiz",
@@ -1432,7 +1432,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-10-3-augmentation",
     "ten": "10.3 — Bổ sung toàn cục & bổ sung module",
     "nguon": "TypeScript · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-10-5-quiz",
@@ -1455,13 +1455,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-5-module",
     "ten": "1.5 — Module: CommonJS và ES Modules",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-5-es-modules",
     "ten": "5.5 — ES module: tách mã thành nhiều tệp",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1488,25 +1488,25 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-12-2-hooks",
     "ten": "12.2 — Gõ kiểu hooks",
     "nguon": "TypeScript · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-12-3-events",
     "ten": "12.3 — Gõ kiểu sự kiện",
     "nguon": "TypeScript · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-12-4-context-generics",
     "ten": "12.4 — Context có kiểu & component generic",
     "nguon": "TypeScript · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-12-6-lab-form-co-kieu",
     "ten": "Lab 12 — Component & hook có kiểu",
     "nguon": "TypeScript · Chương 12",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
@@ -1523,19 +1523,19 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-11-2-typed-responses",
     "ten": "11.2 — Response có kiểu",
     "nguon": "TypeScript · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-11-3-api-envelope-errors",
     "ten": "11.3 — Envelope kết quả API",
     "nguon": "TypeScript · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-11-4-services-and-config",
     "ten": "11.4 — Service & config",
     "nguon": "TypeScript · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-11-6-lab-handler-co-kieu",
@@ -1558,7 +1558,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-1-6-lab-chuyen-doi",
     "ten": "Lab 1 — Đổi luật LabFlow sang TypeScript",
     "nguon": "TypeScript · Chương 1",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ],
   "more": [
@@ -1582,19 +1582,19 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-13-3-schema-source-of-truth",
     "ten": "13.3 — Schema là nguồn sự thật duy nhất",
     "nguon": "TypeScript · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-13-4-types-from-prisma",
     "ten": "13.4 — Kiểu từ Prisma",
     "nguon": "TypeScript · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-10-4-types-from-packages",
     "ten": "10.4 — Lấy kiểu từ package",
     "nguon": "TypeScript · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1615,13 +1615,13 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-15-3-isolated-modules",
     "ten": "15.3 — Tách kiểm kiểu khỏi transpile",
     "nguon": "TypeScript · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-15-4-import-type",
     "ten": "15.4 — Cắt gọn đồ thị module",
     "nguon": "TypeScript · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-15-2-incremental-references",
@@ -1633,7 +1633,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-9-4-target-lib-module",
     "ten": "9.4 — target, lib, module & noEmit",
     "nguon": "TypeScript · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1650,19 +1650,19 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-13-2-parse-safeparse",
     "ten": "13.2 — parse so với safeParse",
     "nguon": "TypeScript · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-13-4-types-from-prisma",
     "ten": "13.4 — Kiểu từ Prisma",
     "nguon": "TypeScript · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-10-4-types-from-packages",
     "ten": "10.4 — Lấy kiểu từ package",
     "nguon": "TypeScript · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [

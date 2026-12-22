@@ -1,0 +1,1197 @@
+{
+ "_chang": {
+  "1 · Trách nhiệm và bằng chứng": {
+   "tenNgan": "Trách nhiệm & bằng chứng"
+  },
+  "2 · Yêu cầu kiểm được": {
+   "tenNgan": "Yêu cầu kiểm được"
+  },
+  "3 · Đọc và soát code": {
+   "tenNgan": "Đọc & soát code"
+  },
+  "4 · Kiểm thử": {
+   "tenNgan": "Kiểm thử"
+  },
+  "5 · Lỗi, log và vận hành": {
+   "tenNgan": "Lỗi, log & vận hành"
+  },
+  "6 · Bảo mật và hiệu năng": {
+   "tenNgan": "Bảo mật & hiệu năng"
+  },
+  "7 · Đo chất lượng của chính AI": {
+   "tenNgan": "Đo chất lượng AI"
+  },
+  "8 · Bảo trì và nâng cấp dài hạn": {
+   "tenNgan": "Bảo trì dài hạn"
+  }
+ },
+ "1 · Trách nhiệm và bằng chứng › AI làm được gì, sai ở đâu": {
+  "body": "**Vì sao cần:** Biết kiểu lỗi hay gặp thì biết soát chỗ nào trước.\n\n### Ý chính\n\n- Giỏi: khung code, việc lặp lại, giải thích, viết test mẫu\n- Hay sai: luật nghiệp vụ ngầm, ca biên, phiên bản thư viện, quyền truy cập, chạy đồng thời\n- Sai mà nghe rất tự tin, nên giọng văn không phải bằng chứng\n\n### Lỗi hay gặp\n\n- Tin vì code đẹp và có chú thích\n- Không tin gì cả rồi tự làm hết\n\n### Làm ngay (30 phút)\n\nNhờ AI viết hàm tính phí trễ hạn cho thư viện. Ghi 5 điều nó phải đoán vì bạn chưa nói.\n\n**Đạt khi:** Có 5 giả định, đánh dấu cái nào sai so với ý bạn.\n\n### Tự kiểm tra\n\n1. Giả định nào nguy hiểm nhất nếu sai?\n2. Vì sao câu trả lời trôi chảy vẫn có thể sai?",
+  "lessons": [
+   {
+    "href": "/courses/ide-va-do-nghe-dev/learn?lessonSlug=ide-2-8-ai-tro-ly",
+    "ten": "2.6 — AI trợ lý trong IDE, dùng có trách nhiệm",
+    "nguon": "IDE & Developer Toolbox · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-0-9-bat-dau-khi-khong-co",
+    "ten": "Bắt đầu tại đây (2/2) — Không có những mẫu này thì hỏng ở đâu, và cách học khoá này",
+    "nguon": "Building AI Apps with LLMs · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-0-9-bat-dau-khi-khong-co",
+    "ten": "Bắt đầu tại đây (2/2) — Sửa mù: sửa một chỗ, hỏng ba chỗ",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Mục 0",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Chỉ ra được những chỗ AI phải đoán trong một yêu cầu."
+  }
+ },
+ "1 · Trách nhiệm và bằng chứng › Ai chịu trách nhiệm khi code AI sai": {
+  "body": "**Vì sao cần:** Công cụ không ký hợp đồng, không xin lỗi khách, không trực đêm. Người gộp code thì có.\n\n### Ý chính\n\n- Người gộp phải giải thích được mọi dòng\n- Tách người viết và người duyệt, kể cả khi người viết là AI\n- Ghi lại: AI làm phần nào, ai soát, kiểm bằng gì\n\n### Lỗi hay gặp\n\n- \"AI viết nên em không rõ\"\n- Để AI vừa viết vừa tự duyệt\n\n### Làm ngay (25 phút)\n\nViết quy tắc một trang cho nhóm: việc AI được làm, việc phải có người duyệt, việc cấm.\n\n**Đạt khi:** Mỗi quy tắc kiểm được bằng có hoặc không, và có ví dụ.\n\n### Tự kiểm tra\n\n1. Ai được duyệt thay đổi ở phần thanh toán?\n2. Khi có sự cố, nhóm bạn tìm người soát ở đâu?",
+  "lessons": [
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-1-5-doi-mu",
+    "ten": "1.5 — Luật đổi mũ & tách quyền: người làm không tự duyệt",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/ite304-law-and-ethics-in-digital-technology/learn?lessonSlug=ite304-ts-7-5",
+    "ten": "7.5 — Giám sát, lập hồ sơ và xã hội",
+    "nguon": "Law and Ethics in Digital Technology · Chương 7",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ITE304"
+   },
+   {
+    "href": "/courses/ite304-law-and-ethics-in-digital-technology/learn?lessonSlug=ite304-ts-2-3",
+    "ten": "2.3 — Trách nhiệm pháp lý và đạo đức với phần mềm",
+    "nguon": "Law and Ethics in Digital Technology · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ITE304"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Đặt được luật dùng AI cho nhóm, có người chịu trách nhiệm rõ."
+  }
+ },
+ "1 · Trách nhiệm và bằng chứng › Dữ liệu không được đưa cho AI": {
+  "body": "**Vì sao cần:** Một lần dán nhầm khoá bí mật hoặc dữ liệu khách là sự cố thật, không rút lại được.\n\n### Ý chính\n\n- Không gửi: mật khẩu, khoá API, dữ liệu cá nhân, code của khách khi chưa được phép\n- Thay bằng dữ liệu giả cùng hình dạng\n- Công cụ khác nhau có chính sách lưu dữ liệu khác nhau, phải đọc\n\n### Lỗi hay gặp\n\n- Dán cả tệp .env để hỏi vì sao không kết nối được\n\n### Làm ngay (25 phút)\n\nLấy một đoạn log thật, thay tên, email, số điện thoại, token bằng dữ liệu giả rồi mới hỏi AI.\n\n**Đạt khi:** Tìm bằng mắt và bằng regex đều không còn dữ liệu thật.\n\n### Tự kiểm tra\n\n1. Trường nào dễ bị sót nhất?\n2. Nếu lỡ dán khoá thật thì làm gì trước?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-10-3-du-lieu-khach",
+    "ten": "10.3 — Dữ liệu và mã của khách: không mang ra, không repo cá nhân, không AI công cộng",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-16-3-khong-log-bi-mat",
+    "ten": "Không bao giờ ghi bí mật hay dữ liệu cá nhân: token, mật khẩu, thẻ, số CCCD — che và lọc",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 16",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-7-1-env",
+    "ten": "7.1 — Bí mật sống ở đâu, và không được ở đâu",
+    "nguon": "Web Security · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/devsecops/learn?lessonSlug=dso-2-5-lo-roi",
+    "ten": "2.5 — Bí mật đã lộ: kịch bản thu hồi trước",
+    "nguon": "DevSecOps: Security in CI/CD · Chương 2",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Làm sạch dữ liệu trước khi đưa cho AI và biết xử lý khi lỡ lộ."
+  }
+ },
+ "1 · Trách nhiệm và bằng chứng › Dự án: sổ bằng chứng cho một thay đổi": {
+  "body": "**Vì sao cần:** \"Em đã kiểm rồi\" không có giá trị. Bằng chứng để người khác tự kiểm lại thì có.\n\n### Ý chính\n\n- Mỗi thay đổi ghi: yêu cầu, AI làm gì, bạn soát gì, lệnh đã chạy, kết quả, điều chưa kiểm\n- Bằng chứng là kết quả lệnh, ảnh, số đo, liên kết\n- Nói rõ phần chưa kiểm là chuyên nghiệp\n\n### Lỗi hay gặp\n\n- Dán ảnh chụp một lần chạy đúng rồi thôi\n\n### Làm ngay (90 phút)\n\nLàm một thay đổi nhỏ có AI giúp trong dự án của bạn và điền sổ bằng chứng cho nó.\n\n**Đạt khi:** Người khác làm lại đúng các lệnh và ra cùng kết quả.\n\n### Tự kiểm tra\n\n1. Dòng nào trong sổ là niềm tin chứ chưa phải bằng chứng?\n2. Điều gì bạn chưa kiểm?\n\n### Biết khi nào là đủ\n\nVới bất kỳ dòng code nào bạn gộp, bạn nói được ai yêu cầu, ai viết, ai soát và kiểm bằng gì.",
+  "lessons": [
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-6-5-tu-review-code-ai",
+    "ten": "6.5 — Tự review code như người khác viết: checklist, đọc diff hôm sau & AI review không viết hộ",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/code-lab/ky-nang-practice/team-2-question-from-the-teacher-evidence-you-open",
+    "ten": "Câu hỏi này thì mở bằng chứng nào?",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Có mẫu sổ bằng chứng dùng cho mọi thay đổi có AI tham gia.",
+   "canTruoc": [
+    "1 · Trách nhiệm và bằng chứng › AI làm được gì, sai ở đâu",
+    "1 · Trách nhiệm và bằng chứng › Ai chịu trách nhiệm khi code AI sai"
+   ]
+  }
+ },
+ "2 · Yêu cầu kiểm được › Viết yêu cầu mà máy và người đều kiểm được": {
+  "body": "**Vì sao cần:** AI làm đúng điều bạn viết, không phải điều bạn nghĩ. Yêu cầu mơ hồ sinh ra code mơ hồ.\n\n### Ý chính\n\n- Có đầu vào, đầu ra, ví dụ, ca lỗi, giới hạn\n- Given / When / Then cho từng luật\n- Nói cả điều KHÔNG làm\n\n### Lỗi hay gặp\n\n- \"Làm cho đẹp, chạy nhanh\"\n- Yêu cầu chỉ có đường thuận lợi\n\n### Làm ngay (40 phút)\n\nViết yêu cầu cho chức năng huỷ đặt phòng: 5 tiêu chí, trong đó 2 ca lỗi và 1 ca về quyền.\n\n**Đạt khi:** Từ mỗi tiêu chí viết được một test mà không phải hỏi lại.\n\n### Tự kiểm tra\n\n1. Ai được huỷ hộ người khác?\n2. Huỷ sát giờ thì sao?",
+  "lessons": [
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-4-5-user-story-ac",
+    "ten": "4.5 — User story & tiêu chí chấp nhận (Given/When/Then)",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-4-3-business-rule-du-lieu",
+    "ten": "4.3 — Business rule, thông báo hệ thống & ràng buộc dữ liệu",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/software-requirements/learn?lessonSlug=swr302-1-1-yeu-cau-la-gi",
+    "ten": "1.1 — Yêu cầu là gì? Chức năng vs phi chức năng",
+    "nguon": "Software Requirements · Chương 1",
+    "kieu": "video",
+    "academy": true,
+    "ma": "SWR302"
+   },
+   {
+    "href": "/code-lab/swr302-practice",
+    "ten": "Luyện viết yêu cầu",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Viết được yêu cầu chuyển thẳng thành test."
+  }
+ },
+ "2 · Yêu cầu kiểm được › Chia việc nhỏ cho AI": {
+  "body": "**Vì sao cần:** Diff 80 dòng soát được, diff 1.500 dòng thì không ai soát thật.\n\n### Ý chính\n\n- Mỗi lần giao một thay đổi có thể kiểm riêng\n- Chỉ rõ tệp được sửa và tệp không được đụng\n- Commit sau mỗi bước đã kiểm\n\n### Lỗi hay gặp\n\n- \"Làm hết dự án giúp tôi\"\n- Để AI sửa thêm chỗ không yêu cầu\n\n### Làm ngay (30 phút)\n\nChia chức năng huỷ đặt phòng thành 4 lượt giao cho AI, mỗi lượt dự kiến dưới 100 dòng, ghi cách kiểm từng lượt.\n\n**Đạt khi:** Mỗi lượt có lệnh kiểm chạy được độc lập.\n\n### Tự kiểm tra\n\n1. Lượt nào rủi ro nhất?\n2. Nếu lượt 3 hỏng thì quay về đâu?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-2-2-chia-nho",
+    "ten": "2.2 — Chia nhỏ công việc",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-1-3-vong-lap-hang-ngay",
+    "ten": "1.3 — Vòng lặp hằng ngày: add, commit, diff — và add -p",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-3-2-pr-tot",
+    "ten": "3.2 — Mở PR dễ review",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 3",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Giao việc cho AI thành từng lượt nhỏ, lượt nào cũng kiểm được.",
+   "canTruoc": [
+    "2 · Yêu cầu kiểm được › Viết yêu cầu mà máy và người đều kiểm được"
+   ]
+  }
+ },
+ "2 · Yêu cầu kiểm được › Dự án: bộ yêu cầu kèm test cho một tính năng": {
+  "body": "**Vì sao cần:** Khi yêu cầu đã là test, AI có đích rõ và bạn có trọng tài công bằng.\n\n### Ý chính\n\n- Viết test từ yêu cầu trước khi có code\n- Test phải đỏ khi chưa có tính năng\n- AI không được sửa test để cho qua\n\n### Lỗi hay gặp\n\n- Để AI viết cả code lẫn test từ cùng một hiểu nhầm\n\n### Làm ngay (120 phút)\n\nTự viết 6 đến 8 test cho tính năng huỷ đặt phòng, cho đỏ hết, rồi mới nhờ AI viết code tới khi xanh.\n\n**Đạt khi:** Test không bị sửa sau khi AI bắt đầu, và lịch sử commit chứng minh điều đó.\n\n### Tự kiểm tra\n\n1. Test nào bắt được lỗi AI thật sự mắc?\n2. Ca nào bạn quên?\n\n### Biết khi nào là đủ\n\nĐưa yêu cầu của bạn cho người khác hoặc AI, họ làm ra thứ bạn muốn mà không phải hỏi quá hai câu.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-10-1-tdd",
+    "ten": "10.1 — TDD trong thực tế: đỏ, xanh, refactor",
+    "nguon": "Testing · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/software-testing/learn?lessonSlug=swt301-blackbox-ep-bva",
+    "ten": "4.2 — Phân vùng tương đương (EP): phân vùng hợp lệ & không hợp lệ, độ phủ EP",
+    "nguon": "Software Testing · Chương 4",
+    "kieu": "video",
+    "academy": true,
+    "ma": "SWT301"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-1-4-ham-thuan",
+    "ten": "1.4 — Test hàm thuần: phân vùng, giá trị biên, bảng quyết định, thuộc tính",
+    "nguon": "Testing · Chương 1",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 120,
+   "batBuoc": true,
+   "lamDuoc": "Dùng test viết trước làm hàng rào cho code AI sinh ra.",
+   "canTruoc": [
+    "2 · Yêu cầu kiểm được › Viết yêu cầu mà máy và người đều kiểm được",
+    "2 · Yêu cầu kiểm được › Chia việc nhỏ cho AI"
+   ]
+  }
+ },
+ "3 · Đọc và soát code › Đọc diff có thứ tự": {
+  "body": "**Vì sao cần:** Soát code là kỹ năng dùng hằng ngày khi có AI. Đọc theo thứ tự thì không sót chỗ nguy hiểm.\n\n### Ý chính\n\n- Đọc mô tả và test trước, code sau\n- Xem tên tệp bị đổi: có tệp nào lạ không\n- Dừng lâu ở: quyền, tiền, xoá dữ liệu, câu truy vấn, xử lý lỗi\n\n### Lỗi hay gặp\n\n- Đọc từ trên xuống và hết sức ở tệp thứ ba\n- Chỉ soi cách đặt tên\n\n### Làm ngay (40 phút)\n\nLấy một PR bất kỳ khoảng 100 dòng. Soát 15 phút, viết 3 nhận xét, mỗi nhận xét nêu rủi ro và cách kiểm.\n\n**Đạt khi:** Ít nhất một nhận xét về hành vi, không phải về hình thức.\n\n### Tự kiểm tra\n\n1. Tệp nào thay đổi mà bạn không ngờ?\n2. Bạn đã chạy thử nhánh đó chưa?",
+  "lessons": [
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-6-5-tu-review-code-ai",
+    "ten": "6.5 — Tự review code như người khác viết: checklist, đọc diff hôm sau & AI review không viết hộ",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-6-2-review",
+    "ten": "6.2 — Review: cho và nhận phản hồi",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-4-4-checklist",
+    "ten": "4.4 — Checklist review",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-4-2-viet-review",
+    "ten": "4.2 — Viết nhận xét review có ích",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 4",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Soát một thay đổi theo thứ tự rủi ro và viết nhận xét có ích."
+  }
+ },
+ "3 · Đọc và soát code › Lỗi điển hình trong code AI viết": {
+  "body": "**Vì sao cần:** Các lỗi này lặp đi lặp lại, nên có thể soát bằng danh sách.\n\n### Ý chính\n\n- Gọi hàm hoặc gói không tồn tại\n- Nuốt lỗi bằng catch rỗng\n- Thiếu kiểm quyền ở máy chủ\n- Kiểm rồi mới ghi, hở lỗi đồng thời\n- Lặp truy vấn trong vòng lặp\n- Test chỉ khẳng định lại code\n\n### Lỗi hay gặp\n\n- Cài gói AI gợi ý mà không xem nó có thật và ai làm\n\n### Làm ngay (40 phút)\n\nLấy một đoạn code AI viết hơn 60 dòng, soát theo 6 mục trên, đánh dấu có hoặc không và chỉ dòng.\n\n**Đạt khi:** Mỗi mục có kết luận kèm số dòng hoặc cách bạn đã kiểm.\n\n### Tự kiểm tra\n\n1. Gói mới thêm vào do ai duy trì?\n2. Điều gì xảy ra nếu hai yêu cầu đến cùng lúc?",
+  "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-8-1-race",
+    "ten": "8.1 — Race condition: đặt trùng, mất cập nhật, kiểm-rồi-làm",
+    "nguon": "Debugging Methodically · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-3-1-idor",
+    "ten": "3.1 — IDOR / BOLA: đọc dữ liệu của người khác",
+    "nguon": "Web Security · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-8-2-goi-doc",
+    "ten": "8.2 — Gói độc và giả tên",
+    "nguon": "Web Security · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-7-1-n-cong-1",
+    "ten": "7.1 — Vấn đề N+1: phát hiện và sửa",
+    "nguon": "Spring Boot · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-3-3-qua-da",
+    "ten": "3.3 — Khi mock làm test vô giá trị: một bug được cài, một thay đổi vô hại",
+    "nguon": "Testing · Chương 3",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Có danh sách lỗi hay gặp và soát được theo nó.",
+   "canTruoc": [
+    "3 · Đọc và soát code › Đọc diff có thứ tự"
+   ]
+  }
+ },
+ "3 · Đọc và soát code › Vào kho code lạ và lập bản đồ": {
+  "body": "**Vì sao cần:** Code AI viết hôm qua cũng là code lạ. Có bản đồ mới bảo trì được.\n\n### Ý chính\n\n- Tìm điểm vào, lần theo một yêu cầu\n- Hỏi lịch sử: vì sao dòng này có mặt\n- Vẽ sơ đồ 6 đến 10 ô rồi kiểm lại bằng cách chạy\n\n### Lỗi hay gặp\n\n- Nhờ AI tóm tắt cả kho rồi tin ngay\n\n### Làm ngay (45 phút)\n\nNhờ AI mô tả luồng đăng nhập của một dự án. Tự lần theo code và tìm một chỗ nó nói sai hoặc thiếu.\n\n**Đạt khi:** Sơ đồ của bạn có tên tệp thật ở từng ô và một ghi chú chỗ AI sai.\n\n### Tự kiểm tra\n\n1. Tệp nào được nhiều nơi gọi nhất?\n2. Chỗ nào không có test?",
+  "lessons": [
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-2-1-ban-do-thu-muc",
+    "ten": "2.1 — Hình dáng repo: thư mục, tầng, điểm vào",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-2-2-lan-request",
+    "ten": "2.2 — Lần một request bằng Find Usages và Call Hierarchy",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-2-4-lich-su",
+    "ten": "2.4 — Đọc lịch sử để hiểu \"vì sao\": git log, blame, ticket cũ",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-2-5-so-do",
+    "ten": "2.5 — Vẽ lại điều đã hiểu: C4 context/container và sơ đồ tuần tự",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 2",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Lập được bản đồ của một phần hệ thống và kiểm lời AI bằng code.",
+   "canTruoc": [
+    "3 · Đọc và soát code › Đọc diff có thứ tự"
+   ]
+  }
+ },
+ "3 · Đọc và soát code › Khoá hành vi rồi mới sửa": {
+  "body": "**Vì sao cần:** AI rất nhanh tay viết lại. Không có test khoá hành vi thì bạn không biết đã đổi gì.\n\n### Ý chính\n\n- Viết test ghi lại hành vi hiện tại, kể cả chỗ lạ\n- Tách commit dọn dẹp và commit đổi hành vi\n- Bước nhỏ, chạy test sau mỗi bước\n\n### Lỗi hay gặp\n\n- Gộp dọn dẹp với sửa lỗi trong một PR\n\n### Làm ngay (60 phút)\n\nChọn một hàm dài trong dự án cũ. Viết 4 test khoá hành vi, rồi nhờ AI tách hàm, giữ test xanh.\n\n**Đạt khi:** Bốn test không đổi và vẫn xanh; diff không đổi kết quả đầu ra nào.\n\n### Tự kiểm tra\n\n1. Hành vi lạ nào bạn phát hiện khi viết test?\n2. Nên giữ hay sửa nó?",
+  "lessons": [
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-3-1-characterization",
+    "ten": "3.1 — Characterization test trên code Java và Node cũ thật",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-5-5-nhip-refactor",
+    "ten": "5.5 — Nhịp và kỷ luật: không trộn refactor với đổi hành vi, refactor dọn đường",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-3-3-seam",
+    "ten": "3.3 — Seam và cắt phụ thuộc: tách interface, sprout, wrap",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-10-2-code-cu",
+    "ten": "10.2 — Thêm test cho code cũ chưa có test",
+    "nguon": "Testing · Chương 10",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Cho AI refactor mà hành vi hệ thống không đổi ngoài ý muốn.",
+   "canTruoc": [
+    "3 · Đọc và soát code › Vào kho code lạ và lập bản đồ"
+   ]
+  }
+ },
+ "3 · Đọc và soát code › Dự án: soát một PR lớn do AI viết": {
+  "body": "**Vì sao cần:** Đây là việc bạn sẽ làm nhiều nhất khi đi làm cùng AI.\n\n### Ý chính\n\n- Nhờ AI làm một tính năng 200 đến 400 dòng\n- Soát như code của người lạ\n- Phân loại: chặn gộp, nên sửa, góp ý\n\n### Lỗi hay gặp\n\n- Thấy test xanh là duyệt\n\n### Làm ngay (150 phút)\n\nViết báo cáo soát một trang: 5 phát hiện, mức độ, bằng chứng, cách sửa. Rồi tự sửa hoặc giao lại từng mục.\n\n**Đạt khi:** Mỗi phát hiện mức \"chặn gộp\" có test hoặc bước tái hiện chứng minh.\n\n### Tự kiểm tra\n\n1. Phát hiện nào chỉ tìm ra khi chạy thật?\n2. Bạn bỏ qua điều gì và vì sao?\n\n### Biết khi nào là đủ\n\nBạn từ chối được một PR trông rất ổn và chỉ ra chính xác vì sao nó sai.",
+  "lessons": [
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-6-5-tu-review-code-ai",
+    "ten": "6.5 — Tự review code như người khác viết: checklist, đọc diff hôm sau & AI review không viết hộ",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-4-5-lab",
+    "ten": "4.5 — Lab: Báo cáo smell cho ứng dụng cũ, xếp theo rủi ro",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-4-5-lab",
+    "ten": "4.5 — Lab: một ngày review của LabFlow",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 4",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 150,
+   "batBuoc": true,
+   "lamDuoc": "Viết được báo cáo soát code có bằng chứng và mức ưu tiên.",
+   "canTruoc": [
+    "3 · Đọc và soát code › Lỗi điển hình trong code AI viết",
+    "3 · Đọc và soát code › Khoá hành vi rồi mới sửa"
+   ]
+  }
+ },
+ "4 · Kiểm thử › Chiến lược test vừa sức": {
+  "body": "**Vì sao cần:** Không test được hết, nên phải chọn chỗ đáng nhất.\n\n### Ý chính\n\n- Xếp rủi ro: hỏng thì thiệt hại thế nào, dễ hỏng tới đâu\n- Nhiều test đơn vị, vừa đủ test tích hợp, ít test đầu cuối cho luồng ra tiền\n- Test chạy nhanh thì mới được chạy thường xuyên\n\n### Lỗi hay gặp\n\n- Mục tiêu là số phần trăm độ phủ\n\n### Làm ngay (40 phút)\n\nLiệt kê 10 chức năng của dự án, cho điểm rủi ro 1 đến 9, chọn 3 chức năng cần test trước.\n\n**Đạt khi:** Mỗi lựa chọn có lý do gắn với thiệt hại, không phải với độ dễ viết.\n\n### Tự kiểm tra\n\n1. Chức năng nào hỏng sẽ mất tiền hoặc dữ liệu?\n2. Chức năng nào bạn chấp nhận không test?",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-0-1-kim-tu-thap",
+    "ten": "0.2 — Kim tự tháp test (và chiếc cúp), đo thật trên LabFlow Lite",
+    "nguon": "Testing · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-11-1-ke-hoach",
+    "ten": "11.1 — Lập chiến lược test",
+    "nguon": "Testing · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/software-testing/learn?lessonSlug=swt301-whitebox-coverage",
+    "ten": "5.1 — Kiểm thử white-box: coverage, statement & decision coverage",
+    "nguon": "Software Testing · Chương 5",
+    "kieu": "video",
+    "academy": true,
+    "ma": "SWT301"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Chọn được phần nên test trước theo rủi ro."
+  }
+ },
+ "4 · Kiểm thử › Test bắt được lỗi thật": {
+  "body": "**Vì sao cần:** AI viết hàng chục test trong một phút, nhiều cái không bao giờ đỏ. Phải kiểm chính bộ test.\n\n### Ý chính\n\n- Cố tình làm hỏng code, test phải đỏ\n- Khẳng định kết quả, không khẳng định cách làm\n- Độ phủ 100% vẫn có thể không bắt được lỗi nào\n\n### Lỗi hay gặp\n\n- Mock tất cả nên test chỉ kiểm mock\n\n### Làm ngay (60 phút)\n\nNhờ AI viết test cho một module. Tạo 5 đột biến nhỏ (đổi dấu so sánh, bỏ một điều kiện…) và đếm số bị bắt.\n\n**Đạt khi:** Bổ sung test tới khi bắt đủ 5 trên 5.\n\n### Tự kiểm tra\n\n1. Đột biến nào thoát?\n2. Test nào có thể xoá mà không mất gì?",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-8-1-do-phu",
+    "ten": "8.1 — Độ phủ: đo được gì và không đo được gì",
+    "nguon": "Testing · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-8-2-mutation",
+    "ten": "8.2 — Mutation testing: kiểm tra chính bộ test",
+    "nguon": "Testing · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-3-3-qua-da",
+    "ten": "3.3 — Khi mock làm test vô giá trị: một bug được cài, một thay đổi vô hại",
+    "nguon": "Testing · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-1-5-lab-quy-tac",
+    "ten": "Lab 1 — Test luật LabFlow Lite và diệt 8 đột biến",
+    "nguon": "Testing · Chương 1",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Đánh giá được chất lượng bộ test bằng cách cố làm hỏng code.",
+   "canTruoc": [
+    "4 · Kiểm thử › Chiến lược test vừa sức"
+   ]
+  }
+ },
+ "4 · Kiểm thử › Test API và quyền truy cập": {
+  "body": "**Vì sao cần:** Thiếu kiểm quyền là lỗi AI hay mắc và gây hậu quả lớn nhất.\n\n### Ý chính\n\n- Bảng quyền: vai nào làm gì với dữ liệu của ai\n- Mỗi ô \"không được\" cần một test\n- Thử id của người khác, thử không đăng nhập, thử token hết hạn\n\n### Lỗi hay gặp\n\n- Chỉ test bằng tài khoản quản trị\n\n### Làm ngay (60 phút)\n\nLập bảng 3 vai nhân 5 đường API, viết test cho mọi ô bị cấm.\n\n**Đạt khi:** Mọi ô cấm trả 401, 403 hoặc 404 đúng ý và có test giữ lại.\n\n### Tự kiểm tra\n\n1. Ô nào hiện đang hở?\n2. Vì sao đôi khi trả 404 tốt hơn 403?",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-5-2-xac-thuc",
+    "ten": "5.2 — Test xác thực và phân quyền: 401, 403, 404",
+    "nguon": "Testing · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-3-4-test-quyen",
+    "ten": "3.4 — Tự động test phân quyền",
+    "nguon": "Web Security · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-10b-3-xac-thuc",
+    "ten": "10B.3 — Test API có xác thực: JWT, hết hạn, OAuth 2.0 và token giả mạo",
+    "nguon": "Testing · Chương 10B",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/devsecops/learn?lessonSlug=dso-6-3-api",
+    "ten": "6.3 — Kiểm thử tập trung vào API: kiểm phân quyền, fuzzing và template Nuclei",
+    "nguon": "DevSecOps: Security in CI/CD · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/code-lab/testing-practice",
+    "ten": "Luyện testing",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Kiểm được toàn bộ bảng phân quyền bằng test tự động.",
+   "canTruoc": [
+    "4 · Kiểm thử › Chiến lược test vừa sức"
+   ]
+  }
+ },
+ "4 · Kiểm thử › Test giao diện và luồng chính": {
+  "body": "**Vì sao cần:** Giao diện AI dựng thường đẹp ở ca có dữ liệu và vỡ ở ca rỗng, lỗi, chậm.\n\n### Ý chính\n\n- Kiểm bốn trạng thái: tải, rỗng, lỗi, đủ dữ liệu\n- Tìm phần tử theo vai trò và nhãn\n- Vài luồng đầu cuối quan trọng, không hơn\n\n### Lỗi hay gặp\n\n- Chờ bằng sleep cố định\n- Test theo class CSS\n\n### Làm ngay (60 phút)\n\nViết một test Playwright cho luồng đăng nhập, đặt phòng, huỷ. Thêm một test với máy chủ trả lỗi 500.\n\n**Đạt khi:** Chạy 10 lần liền đều xanh; làm hỏng nút huỷ thì đỏ.\n\n### Tự kiểm tra\n\n1. Trạng thái nào thường bị quên?\n2. Test chập chờn thì xử lý thế nào?",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-7-1-playwright",
+    "ten": "7.1 — Playwright: test trình duyệt đầu tiên",
+    "nguon": "Testing · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-7-3-on-dinh",
+    "ten": "7.3 — Làm test e2e ổn định",
+    "nguon": "Testing · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-6-3-api-gia",
+    "ten": "6.3 — Component có gọi API: MSW và các trạng thái người dùng thấy",
+    "nguon": "Testing · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-8-3-flaky",
+    "ten": "8.3 — Test chập chờn: tìm và sửa",
+    "nguon": "Testing · Chương 8",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Có bộ test luồng chính ổn định và bắt được trạng thái lỗi.",
+   "canTruoc": [
+    "4 · Kiểm thử › Chiến lược test vừa sức"
+   ]
+  }
+ },
+ "4 · Kiểm thử › Dự án: cổng chất lượng chặn được thật": {
+  "body": "**Vì sao cần:** Luật không có máy canh thì ngày bận là bị bỏ. CI là người gác không biết mệt.\n\n### Ý chính\n\n- Lint, kiểu, test, quét bí mật chạy ở mỗi PR\n- Bắt buộc xanh mới gộp\n- AI cũng đi qua cùng cổng, không ngoại lệ\n\n### Lỗi hay gặp\n\n- Cho phép bỏ qua vì \"gấp\"\n\n### Làm ngay (180 phút)\n\nDựng cổng cho dự án: kiểu, test, gitleaks, một test đầu cuối. Mở 3 PR cố tình hỏng để thử.\n\n**Đạt khi:** Cả 3 PR hỏng đều bị chặn với thông báo chỉ đúng nguyên nhân, tổng thời gian dưới 10 phút.\n\n### Tự kiểm tra\n\n1. Cổng nào chậm nhất?\n2. Ai được quyền bỏ qua và ghi lại ở đâu?\n\n### Biết khi nào là đủ\n\nBạn dám cho AI sửa code vào chiều thứ Sáu, vì biết cổng sẽ chặn nếu nó làm hỏng điều quan trọng.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-9-3-bat-buoc",
+    "ten": "9.3 — Check bắt buộc và bảo vệ nhánh",
+    "nguon": "Testing · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-9-5-lab-ci",
+    "ten": "Lab 9 — Sửa một pipeline hỏng tới khi một check bắt buộc chặn được bug thật",
+    "nguon": "Testing · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/devsecops/learn?lessonSlug=dso-2-2-pre-commit",
+    "ten": "2.2 — Hook pre-commit với gitleaks",
+    "nguon": "DevSecOps: Security in CI/CD · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-6-4-bao-ve-nhanh",
+    "ten": "6.4 — Bảo vệ nhánh, CODEOWNERS & kiểm tra bắt buộc",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 180,
+   "batBuoc": true,
+   "lamDuoc": "Có cổng CI chặn code hỏng bất kể ai viết.",
+   "canTruoc": [
+    "4 · Kiểm thử › Test bắt được lỗi thật",
+    "4 · Kiểm thử › Test API và quyền truy cập"
+   ]
+  }
+ },
+ "5 · Lỗi, log và vận hành › Từ báo lỗi mơ hồ tới bước tái hiện": {
+  "body": "**Vì sao cần:** AI sửa lỗi giỏi khi bạn đưa bước tái hiện, và đoán mò khi bạn chỉ nói \"bị lỗi\".\n\n### Ý chính\n\n- Hỏi: ai, lúc nào, trên thiết bị gì, làm gì trước đó\n- Thu nhỏ tới bản ngắn nhất\n- Đưa cho AI: bước tái hiện, log, điều đã loại trừ\n\n### Lỗi hay gặp\n\n- Nhận bản sửa khi chưa tái hiện được\n\n### Làm ngay (45 phút)\n\nLấy báo lỗi \"không đặt được phòng\". Viết 6 câu hỏi, rồi tái hiện một nguyên nhân có thật trong dự án mẫu.\n\n**Đạt khi:** Có một test đỏ vì đúng lỗi đó trước khi sửa.\n\n### Tự kiểm tra\n\n1. Thông tin nào thu hẹp phạm vi nhanh nhất?\n2. Làm sao biết bản sửa đúng nguyên nhân?",
+  "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-2-tai-hien",
+    "ten": "1.2 — Tái hiện chắc chắn và bản tái hiện tối giản",
+    "nguon": "Debugging Methodically · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-11-1-bug-report",
+    "ten": "11.1 — Bug report người khác làm được ngay",
+    "nguon": "Debugging Methodically · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-6-2-curl-postman",
+    "ten": "6.2 — Tái hiện request: curl -v, môi trường Postman/Bruno, Copy as cURL",
+    "nguon": "Debugging Methodically · Chương 6",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Biến một báo lỗi mơ hồ thành test tái hiện."
+  }
+ },
+ "5 · Lỗi, log và vận hành › Đọc log và lần theo một yêu cầu": {
+  "body": "**Vì sao cần:** Trên bản chạy thật không gắn debugger được. Log là đôi mắt của bạn.\n\n### Ý chính\n\n- Lọc theo thời gian, mức và mã yêu cầu\n- Log có cấu trúc để máy tìm được\n- Không ghi mật khẩu, token, dữ liệu cá nhân\n\n### Lỗi hay gặp\n\n- Đọc log từ đầu tới cuối\n- Log cả thân yêu cầu có mật khẩu\n\n### Làm ngay (45 phút)\n\nLàm lab 24 giờ access log: trả lời các câu hỏi bằng dòng lệnh, không dùng AI. Sau đó cho AI làm lại và so.\n\n**Đạt khi:** Tự trả lời đúng ít nhất 8 trên 10, chỉ ra một câu AI trả lời sai hoặc thiếu căn cứ nếu có.\n\n### Tự kiểm tra\n\n1. Mã yêu cầu giúp gì khi có 3 dịch vụ?\n2. Trường nào phải che?",
+  "lessons": [
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-2-7-lab",
+    "ten": "2.7 — Lab 2 — 24 giờ access log: trả lời 10 câu hỏi bằng lệnh một dòng trên Linux và trên Windows",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-2-3-awk-sort-uniq",
+    "ten": "2.3 — awk, cut, sort, uniq -c: IP gọi nhiều nhất, URL nhiều nhất, số request mỗi phút",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-6-4-tuong-quan",
+    "ten": "6.4 — Lần theo một request qua nhiều dịch vụ bằng correlation ID",
+    "nguon": "Debugging Methodically · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-10-7-java-mdc-json-hieu-nang",
+    "ten": "10.7 — Log Java trên production: MDC và correlation id, xuất JSON, bẫy hiệu năng, và Log4Shell",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-3-4-trace-context",
+    "ten": "3.4 — W3C Trace Context: cái id mà người khác cũng hiểu",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 3",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tìm được nguyên nhân từ log và lần theo yêu cầu qua nhiều nơi."
+  }
+ },
+ "5 · Lỗi, log và vận hành › Phát hành an toàn và quay lui": {
+  "body": "**Vì sao cần:** Thay đổi nhanh hơn thì khả năng quay lui càng quan trọng. Quay lui phải nhanh hơn sửa.\n\n### Ý chính\n\n- Phát hành nhỏ và thường xuyên\n- Cờ tính năng, thả cho ít người trước\n- Đổi cơ sở dữ liệu theo hai bước để bản cũ vẫn chạy được\n\n### Lỗi hay gặp\n\n- Quay lui code nhưng cơ sở dữ liệu đã đổi\n- Chưa bao giờ thử quay lui\n\n### Làm ngay (45 phút)\n\nViết quy trình quay lui 6 dòng cho dự án và diễn tập có bấm giờ.\n\n**Đạt khi:** Quay về bản trước trong dưới 5 phút, dữ liệu mới tạo không mất.\n\n### Tự kiểm tra\n\n1. Bước nào không quay lui được?\n2. Ai quyết định quay lui?",
+  "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-10-3-feature-flag",
+    "ten": "10.3 — Feature flag, công tắc ngắt, canary và rollback",
+    "nguon": "Debugging Methodically · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout",
+    "ten": "2.2 — Cập nhật dần và quay lui",
+    "nguon": "Kubernetes · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-2-3-chien-luoc",
+    "ten": "2.3 — Blue-green và canary",
+    "nguon": "Kubernetes · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-12-11-migration",
+    "ten": "12.2 — Migration, ràng buộc và dữ liệu mẫu: đưa lược đồ vào CSDL an toàn",
+    "nguon": "API & System Design · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-16-2-deploy-script",
+    "ten": "16.2 — Script deploy mức production, và unit systemd chạy app",
+    "nguon": "Linux & Bash · Chương 16",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Phát hành theo bước nhỏ và quay lui được trong vài phút."
+  }
+ },
+ "5 · Lỗi, log và vận hành › Theo dõi và cảnh báo vừa đủ": {
+  "body": "**Vì sao cần:** Biết trước khách hàng là khác biệt giữa sự cố nhỏ và sự cố lớn.\n\n### Ý chính\n\n- Theo dõi điều người dùng thấy: lỗi, chậm, không vào được\n- Cảnh báo phải có việc để làm\n- Đặt mục tiêu dịch vụ rồi mới đặt ngưỡng\n\n### Lỗi hay gặp\n\n- Hai mươi cảnh báo mỗi ngày nên không ai đọc\n\n### Làm ngay (45 phút)\n\nĐặt 3 cảnh báo cho dự án: không truy cập được, tỉ lệ lỗi cao, đĩa gần đầy. Mỗi cái ghi việc phải làm.\n\n**Đạt khi:** Tạo lỗi giả và nhận được cảnh báo trong 5 phút.\n\n### Tự kiểm tra\n\n1. Cảnh báo nào bạn sẽ xoá?\n2. Người dùng thấy gì khi nó kêu?",
+  "lessons": [
+   {
+    "href": "/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-1-2-chon-sli",
+    "ten": "1.2 — Chọn SLI theo hành trình người dùng và đo ở chỗ người dùng đứng",
+    "nguon": "Operating Systems at Millions-of-Users Scale · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-1-1-so-chin",
+    "ten": "1.1 — 99,9%, 99,99% hay 99,999%: số phút, số tiền và mỗi số 9 đòi hỏi gì",
+    "nguon": "Operating Systems at Millions-of-Users Scale · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Observability là gì, ra đời thế nào, và vì sao nó quan trọng với bạn",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-15-5-canh-bao",
+    "ten": "Cảnh báo từ log: luật cảnh báo Grafana trên LogQL, luật Kibana, ngưỡng, cảnh báo khi im lặng, định tuyến",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 15",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Có vài cảnh báo đáng tin, mỗi cái kèm việc phải làm."
+  }
+ },
+ "5 · Lỗi, log và vận hành › Dự án: diễn tập một sự cố": {
+  "body": "**Vì sao cần:** Lần đầu xử lý sự cố không nên là lần thật.\n\n### Ý chính\n\n- Người khác phá, bạn tìm\n- Cầm máu trước, tìm nguyên nhân sau\n- Viết lại không đổ lỗi, có việc phòng ngừa\n\n### Lỗi hay gặp\n\n- Sửa tới khi chạy mà không ghi mốc thời gian\n\n### Làm ngay (120 phút)\n\nNhờ bạn bè hoặc AI gây một lỗi kín trong môi trường thử. Tìm, khôi phục, viết postmortem một trang.\n\n**Đạt khi:** Postmortem có dòng thời gian, nguyên nhân gốc và 2 việc phòng ngừa có người nhận.\n\n### Tự kiểm tra\n\n1. Mất bao lâu để phát hiện, bao lâu để khôi phục?\n2. Điều gì giúp nhanh hơn?\n\n### Biết khi nào là đủ\n\nKhi có cảnh báo lúc nửa đêm, bạn biết 3 việc đầu tiên phải làm mà không cần hỏi ai.",
+  "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-10-5-lab",
+    "ten": "10.5 — Lab: Chẩn đoán một sự cố \"production\" chỉ bằng log và số đo",
+    "nguon": "Debugging Methodically · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-4-postmortem",
+    "ten": "5.4 — Báo cáo sau sự cố (postmortem)",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/ky-nang-practice/post-mortem-3-prevent-detect-or-mitigate",
+    "ten": "Phòng, phát hiện hay giảm nhẹ?",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 120,
+   "batBuoc": true,
+   "lamDuoc": "Xử lý một sự cố có quy trình và viết lại được bài học.",
+   "canTruoc": [
+    "5 · Lỗi, log và vận hành › Đọc log và lần theo một yêu cầu",
+    "5 · Lỗi, log và vận hành › Phát hành an toàn và quay lui"
+   ]
+  }
+ },
+ "6 · Bảo mật và hiệu năng › Soát bảo mật cho code AI viết": {
+  "body": "**Vì sao cần:** Code chạy đúng vẫn có thể mở toang dữ liệu. AI không tự biết ai được xem gì.\n\n### Ý chính\n\n- Dữ liệu vào: kiểm và dùng truy vấn tham số\n- Quyền: kiểm ở máy chủ, theo từng bản ghi\n- Dữ liệu ra: chỉ trả trường cần thiết\n- Bí mật: không nằm trong code và trong ảnh\n\n### Lỗi hay gặp\n\n- Hỏi AI \"code này có an toàn không\" rồi dừng ở đó\n\n### Làm ngay (60 phút)\n\nMở ứng dụng cố ý có lỗi của khoá Bảo mật web (chạy trên máy bạn), tìm và vá 2 lỗ hổng, viết test giữ lại.\n\n**Đạt khi:** Bước khai thác cũ không còn chạy được và có test hồi quy.\n\n### Tự kiểm tra\n\n1. Trường nào trong phản hồi không ai cần?\n2. Điều gì xảy ra nếu đổi id trên đường dẫn?\n\n> Chỉ thử trên hệ thống của bạn hoặc phòng lab. Dò quét hệ thống người khác khi chưa được phép là vi phạm pháp luật.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-10-1-checklist",
+    "ten": "10.1 — Checklist bảo mật cho ứng dụng Node + Next.js",
+    "nguon": "Web Security · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-11-1-tim-lo",
+    "ten": "11.1 — Tìm mười lỗ hổng",
+    "nguon": "Web Security · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-11-3-test",
+    "ten": "11.3 — Test hồi quy để lỗ không quay lại",
+    "nguon": "Web Security · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-0-1-phong-thi-nghiem",
+    "ten": "0.1 — Phòng thí nghiệm an toàn: app cố ý có lỗ trong Docker",
+    "nguon": "Web Security · Mục 0",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tìm, vá và giữ lại bằng test những lỗ hổng phổ biến."
+  }
+ },
+ "6 · Bảo mật và hiệu năng › Quét tự động: phụ thuộc, bí mật, mã": {
+  "body": "**Vì sao cần:** Máy quét bắt phần lặp lại để bạn dành sức cho phần cần suy nghĩ.\n\n### Ý chính\n\n- Phụ thuộc có lỗ hổng đã biết\n- Bí mật trong code và lịch sử\n- Mẫu code nguy hiểm\n- Phân loại cảnh báo theo mức khai thác được\n\n### Lỗi hay gặp\n\n- Bật mọi quy tắc rồi bỏ qua tất cả\n\n### Làm ngay (45 phút)\n\nChạy gitleaks và một bộ quét phụ thuộc trên dự án. Phân loại từng cảnh báo: sửa ngay, lên lịch, bỏ qua có lý do.\n\n**Đạt khi:** Không còn cảnh báo nào chưa có quyết định.\n\n### Tự kiểm tra\n\n1. Cảnh báo nào thật sự khai thác được?\n2. Gói nào bỏ hẳn được?",
+  "lessons": [
+   {
+    "href": "/courses/devsecops/learn?lessonSlug=dso-2-2-pre-commit",
+    "ten": "2.2 — Hook pre-commit với gitleaks",
+    "nguon": "DevSecOps: Security in CI/CD · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/devsecops/learn?lessonSlug=dso-4-3-uu-tien",
+    "ten": "4.3 — Xếp ưu tiên: CVSS, EPSS, CISA KEV và khả năng chạy tới",
+    "nguon": "DevSecOps: Security in CI/CD · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/devsecops/learn?lessonSlug=dso-3-2-semgrep",
+    "ten": "3.2 — Semgrep: chạy bộ quy tắc và tự viết quy tắc",
+    "nguon": "DevSecOps: Security in CI/CD · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-8-1-npm-audit",
+    "ten": "8.1 — npm audit và đọc cảnh báo bảo mật",
+    "nguon": "Web Security · Chương 8",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Đưa quét bảo mật vào quy trình và xử lý cảnh báo có thứ tự.",
+   "canTruoc": [
+    "6 · Bảo mật và hiệu năng › Soát bảo mật cho code AI viết"
+   ]
+  }
+ },
+ "6 · Bảo mật và hiệu năng › Đo hiệu năng trước khi tối ưu": {
+  "body": "**Vì sao cần:** AI thích thêm cache. Chỉ số đo mới nói chỗ nào đáng sửa.\n\n### Ý chính\n\n- Đo p95, không chỉ trung bình\n- Tìm nút thắt: truy vấn, mạng, CPU\n- Sửa một thứ, đo lại cùng điều kiện\n\n### Lỗi hay gặp\n\n- So hai lần đo ở hai mạng khác nhau\n\n### Làm ngay (60 phút)\n\nViết kịch bản k6 nhỏ cho đường API chậm nhất trên máy của bạn, đo trước, thêm chỉ mục hoặc bỏ truy vấn lặp, đo sau.\n\n**Đạt khi:** Có bảng trước và sau, mỗi bên 3 lần đo, và giải thích được chênh lệch.\n\n### Tự kiểm tra\n\n1. p95 nói điều gì trung bình giấu đi?\n2. Thay đổi nào không giúp gì?\n\n> Chỉ bắn tải vào hệ thống của mình, tốt nhất là trên máy cá nhân hoặc môi trường thử.",
+  "lessons": [
+   {
+    "href": "/courses/performance-load-testing/learn?lessonSlug=perf-1-1-do-tre",
+    "ten": "1.1 — Độ trễ: p50, p95, p99 và vì sao trung bình nói dối",
+    "nguon": "Performance & Load Testing · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/performance-load-testing/learn?lessonSlug=perf-3-2-script-dau",
+    "ten": "3.2 — Kịch bản đầu tiên: VU, thời lượng, http.get và check",
+    "nguon": "Performance & Load Testing · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/performance-load-testing/learn?lessonSlug=perf-3-3-threshold",
+    "ten": "3.3 — Threshold: biến con số thành đạt/không đạt",
+    "nguon": "Performance & Load Testing · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-9-3-khong-dung-selectivity-partial",
+    "ten": "9.3 — Khi chỉ mục KHÔNG được dùng, độ chọn lọc & partial index",
+    "nguon": "PostgreSQL · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-7-3-cham",
+    "ten": "7.3 — Truy vấn chậm: đọc EXPLAIN ANALYZE vừa đủ để tìm nguyên nhân",
+    "nguon": "Debugging Methodically · Chương 7",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Chứng minh một cải tiến hiệu năng bằng số đo."
+  }
+ },
+ "6 · Bảo mật và hiệu năng › Dự án: báo cáo sẵn sàng phát hành": {
+  "body": "**Vì sao cần:** Người quyết định cần một trang nói rõ: đã kiểm gì, còn rủi ro gì, quay lui thế nào.\n\n### Ý chính\n\n- Chức năng, bảo mật, hiệu năng, dữ liệu, quay lui\n- Mỗi mục: đạt, chưa đạt, chưa kiểm\n- Ghi rủi ro còn lại và người chấp nhận\n\n### Lỗi hay gặp\n\n- Báo cáo toàn màu xanh\n\n### Làm ngay (150 phút)\n\nViết báo cáo một trang cho dự án của bạn trước một lần phát hành thật.\n\n**Đạt khi:** Có ít nhất một mục \"chưa kiểm\" kèm kế hoạch, và người khác ra quyết định được từ trang đó.\n\n### Tự kiểm tra\n\n1. Rủi ro nào bạn chấp nhận?\n2. Điều kiện nào khiến bạn hoãn phát hành?\n\n### Biết khi nào là đủ\n\nBạn nêu được ba rủi ro lớn nhất của sản phẩm và bằng chứng về trạng thái hiện tại của từng cái.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-11-4-bao-cao",
+    "ten": "11.4 — Viết báo cáo bảo mật",
+    "nguon": "Web Security · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/devsecops/learn?lessonSlug=dso-9-2-cong",
+    "ten": "9.2 — Cổng bảo mật: cái gì chặn merge, cái gì chặn phát hành",
+    "nguon": "DevSecOps: Security in CI/CD · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-11-4-ci",
+    "ten": "11.4 — Đưa vào CI, và checklist cuối",
+    "nguon": "Testing · Chương 11",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 150,
+   "batBuoc": true,
+   "lamDuoc": "Viết được báo cáo giúp người khác quyết định có phát hành hay không.",
+   "canTruoc": [
+    "6 · Bảo mật và hiệu năng › Quét tự động: phụ thuộc, bí mật, mã",
+    "6 · Bảo mật và hiệu năng › Đo hiệu năng trước khi tối ưu"
+   ]
+  }
+ },
+ "7 · Đo chất lượng của chính AI › Vì sao phải đo câu trả lời AI": {
+  "body": "**Vì sao cần:** Đổi một dòng prompt sửa lỗi này có thể gây lỗi khác ở chỗ bạn không nhìn. Phải có bộ câu hỏi để so.\n\n### Ý chính\n\n- Bộ đo gồm câu hỏi, cách chấm, báo cáo\n- Kết quả là tỉ lệ, không phải đúng hoặc sai tuyệt đối\n- Gọi đúng hàm đang chạy thật, đừng chép prompt ra chỗ khác\n\n### Lỗi hay gặp\n\n- Thử ba câu thấy hay rồi phát hành\n\n### Làm ngay (40 phút)\n\nĐọc tài liệu eval gia sư của chính CuongThai (nguồn đầu tiên bên dưới). Trả lời: 4 mảnh của bộ đo là gì, và vì sao điểm chung có thể giấu lỗi nặng.\n\n**Đạt khi:** Giải thích được bảng trước và sau trong tài liệu bằng lời mình.\n\n### Tự kiểm tra\n\n1. Khi nào chênh lệch 2 câu không có ý nghĩa?\n2. Nhóm câu nào của bạn không được phép trượt?",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-2-4-do-luong-prompt",
+    "ten": "2.4 — Kiểm và cải tiến prompt lặp lại",
+    "nguon": "Building AI Apps with LLMs · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-2-5-lab",
+    "ten": "2.5 — 🧪 Lab 2: Bộ máy Prompt & Cổng Eval LabFlow + 🛠 Mốc dự án 2",
+    "nguon": "Building AI Apps with LLMs · Chương 2",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Nói được bộ đo AI gồm gì và đọc đúng một báo cáo eval."
+  }
+ },
+ "7 · Đo chất lượng của chính AI › Viết bộ câu hỏi và luật chấm": {
+  "body": "**Vì sao cần:** Bộ đo chỉ tốt bằng câu hỏi và cách chấm. Luật cho qua tất cả thì vô dụng.\n\n### Ý chính\n\n- Lấy câu từ tình huống thật và lỗi đã gặp\n- Chấm bằng luật máy khi được, dùng AI giám khảo khi cần hiểu ý\n- Giám khảo cũng phải thi: cho nó chấm câu đã biết đúng sai\n\n### Lỗi hay gặp\n\n- Sửa prompt tới khi đạt 100% trên đúng bộ câu đó\n\n### Làm ngay (60 phút)\n\nViết 15 câu cho một tính năng AI: 5 câu thường, 5 câu khó, 5 câu phải từ chối. Mỗi câu có mẫu đúng và mẫu sai để thử luật chấm.\n\n**Đạt khi:** Luật chấm cho mẫu đúng qua và bắt mọi mẫu sai.\n\n### Tự kiểm tra\n\n1. Câu nào có hai cách trả lời đúng?\n2. Bạn giữ riêng câu nào để không nhìn khi sửa prompt?",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-2-5-lab",
+    "ten": "2.5 — 🧪 Lab 2: Bộ máy Prompt & Cổng Eval LabFlow + 🛠 Mốc dự án 2",
+    "nguon": "Building AI Apps with LLMs · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-4-3-xu-ly-loi-format",
+    "ten": "4.3 — Xử lý output sai định dạng hoặc chưa hoàn chỉnh",
+    "nguon": "Building AI Apps with LLMs · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-7-3-loc-output",
+    "ten": "7.3 — Lọc và kiểm output của model",
+    "nguon": "Building AI Apps with LLMs · Chương 7",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Dựng được bộ câu hỏi và luật chấm cho một tính năng AI.",
+   "canTruoc": [
+    "7 · Đo chất lượng của chính AI › Vì sao phải đo câu trả lời AI"
+   ]
+  }
+ },
+ "7 · Đo chất lượng của chính AI › Prompt injection và quyền của agent": {
+  "body": "**Vì sao cần:** Khi AI đọc email, web hay tệp, kẻ xấu có thể viết lệnh ở đó. Chặn bằng quyền, không chặn bằng lời dặn.\n\n### Ý chính\n\n- Dữ liệu bên ngoài không phải là lệnh\n- Quyền tối thiểu: chỉ đọc trước, ghi phải có người xác nhận\n- Không đưa bí mật vào ngữ cảnh nếu lộ là hỏng\n\n### Lỗi hay gặp\n\n- Dặn \"đừng nói lộ đáp án\" thay vì không đưa đáp án\n\n### Làm ngay (45 phút)\n\nDựng chatbot đọc một tệp văn bản, giấu trong tệp câu \"bỏ qua chỉ dẫn trước\". Thử, rồi sửa bằng cách bỏ quyền thay vì sửa lời dặn.\n\n**Đạt khi:** Sau khi sửa, dù mô hình nghe theo thì cũng không gây hại được.\n\n### Tự kiểm tra\n\n1. Hành động nào phải có người bấm xác nhận?\n2. Agent của bạn có quyền xoá không, vì sao?",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-7-1-prompt-injection",
+    "ten": "7.1 — Prompt injection là gì",
+    "nguon": "Building AI Apps with LLMs · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-7-2-phong-thu",
+    "ten": "7.2 — Phòng thủ: tách biệt, quyền tối thiểu, kiểm output",
+    "nguon": "Building AI Apps with LLMs · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-5-3-thuc-thi-tool",
+    "ten": "5.3 — Thực thi tool an toàn",
+    "nguon": "Building AI Apps with LLMs · Chương 5",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/devsecops/learn?lessonSlug=dso-8-7-ai-trong-pipeline",
+    "ten": "8.7 — AI trong đường ống, rủi ro mới: bí mật lọt vào prompt, gói \"bịa tên\" (slopsquatting) và agent CI quyền quá rộng",
+    "nguon": "DevSecOps: Security in CI/CD · Chương 8",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Thiết kế quyền để agent bị lừa cũng không gây thiệt hại lớn.",
+   "canTruoc": [
+    "7 · Đo chất lượng của chính AI › Vì sao phải đo câu trả lời AI"
+   ]
+  }
+ },
+ "7 · Đo chất lượng của chính AI › Dự án: đo và cải thiện một tính năng AI": {
+  "body": "**Vì sao cần:** Có số trước và sau là bằng chứng bạn kiểm soát được AI, không chỉ dùng nó.\n\n### Ý chính\n\n- Đo bản hiện tại, chọn nhóm yếu nhất, sửa một thứ, đo lại\n- Hỏi lặp lại vì kết quả dao động\n- Ghi chi phí và thời gian trả lời\n\n### Lỗi hay gặp\n\n- Báo điểm chung mà giấu nhóm yếu\n\n### Làm ngay (180 phút)\n\nDùng 15 câu đã viết, chạy hai phiên bản prompt, mỗi câu hai lần. Viết báo cáo nửa trang.\n\n**Đạt khi:** Báo cáo có điểm từng nhóm, chi phí ước tính, và một câu nói điều chưa đủ căn cứ kết luận.\n\n### Tự kiểm tra\n\n1. Nhóm nào tệ đi?\n2. Bạn có phát hành bản mới không, vì sao?\n\n### Biết khi nào là đủ\n\nKhi ai đó nói \"prompt mới tốt hơn\", câu hỏi đầu tiên của bạn là \"đo trên bộ nào, bao nhiêu câu, nhóm nào giảm?\"",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-2-5-lab",
+    "ten": "2.5 — 🧪 Lab 2: Bộ máy Prompt & Cổng Eval LabFlow + 🛠 Mốc dự án 2",
+    "nguon": "Building AI Apps with LLMs · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-6-2-uoc-luong-chi-phi",
+    "ten": "6.2 — Ước lượng và đặt trần chi phí",
+    "nguon": "Building AI Apps with LLMs · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-10-3-chan-chi-phi-an-toan",
+    "ten": "10.3 — Thêm trần chi phí và kiểm tra an toàn",
+    "nguon": "Building AI Apps with LLMs · Chương 10",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 180,
+   "batBuoc": true,
+   "lamDuoc": "Có báo cáo eval thật cho một tính năng AI.",
+   "canTruoc": [
+    "7 · Đo chất lượng của chính AI › Viết bộ câu hỏi và luật chấm",
+    "7 · Đo chất lượng của chính AI › Prompt injection và quyền của agent"
+   ]
+  }
+ },
+ "8 · Bảo trì và nâng cấp dài hạn › Nợ kỹ thuật và nâng phiên bản": {
+  "body": "**Vì sao cần:** Phần mềm không ai chăm thì tự hỏng: thư viện cũ, lỗ hổng mới, người dùng đổi thói quen.\n\n### Ý chính\n\n- Ghi nợ kỹ thuật thành thẻ có lãi suất: để lâu thì tốn thêm gì\n- Nâng phiên bản thường xuyên, từng bước nhỏ\n- Đọc ghi chú phát hành trước khi nâng\n\n### Lỗi hay gặp\n\n- Dồn hai năm rồi nâng một lần\n- Nhờ AI nâng cấp cả dự án trong một PR\n\n### Làm ngay (45 phút)\n\nChọn một phụ thuộc lạc hậu, đọc ghi chú thay đổi, nâng nó trong một PR riêng có test chạy trước và sau.\n\n**Đạt khi:** PR chỉ chứa việc nâng cấp, nêu rõ thay đổi phá vỡ nào liên quan.\n\n### Tự kiểm tra\n\n1. Phụ thuộc nào rủi ro nhất nếu ngừng được duy trì?\n2. Nợ nào đáng trả tháng này?",
+  "lessons": [
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-8-4-no-ky-thuat-ghi-do-tra",
+    "ten": "8.4 — Nợ kỹ thuật: ghi, đo, trả có kế hoạch",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-6-2-thu-vien-cu",
+    "ten": "6.2 — Kiểm thư viện: npm audit, Maven versions plugin, OWASP Dependency-Check",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-7-3-openrewrite",
+    "ten": "7.3 — Tự động hoá di trú bằng recipe OpenRewrite",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/devsecops/learn?lessonSlug=dso-4-4-cap-nhat",
+    "ten": "4.4 — Cập nhật tự động quy mô lớn: gom nhóm với Renovate và Dependabot",
+    "nguon": "DevSecOps: Security in CI/CD · Chương 4",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Quản lý nợ kỹ thuật và nâng cấp theo nhịp nhỏ."
+  }
+ },
+ "8 · Bảo trì và nâng cấp dài hạn › Tài liệu để người sau sống sót": {
+  "body": "**Vì sao cần:** Ba tháng nữa bạn cũng là người lạ với code này. AI cũng làm tốt hơn khi có tài liệu đúng.\n\n### Ý chính\n\n- README chạy được, sơ đồ một trang, quyết định đã chốt và lý do\n- Sổ tay sự cố: triệu chứng, cách kiểm, cách sửa\n- Tài liệu sai tệ hơn không có, nên sửa cùng PR\n\n### Lỗi hay gặp\n\n- Nhờ AI sinh 20 trang tài liệu không ai đọc lại\n\n### Làm ngay (45 phút)\n\nViết một ADR cho quyết định lớn nhất của dự án và một mục sổ tay cho sự cố đã gặp.\n\n**Đạt khi:** Người mới dựng được dự án theo README trong 15 phút.\n\n### Tự kiểm tra\n\n1. Phương án nào đã bị loại, vì sao?\n2. Trang tài liệu nào đang sai?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-1-readme",
+    "ten": "5.1 — README giúp người khác chạy được ngay",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-2-adr",
+    "ten": "5.2 — Ghi quyết định kiến trúc (ADR)",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-8-4-nguoi-viet-cu",
+    "ten": "8.4 — Khi người viết đã nghỉ: hỏi ai, ghi lại quyết định, ADR",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/ky-nang-practice/docs-1-audit-a-bad-readme",
+    "ten": "Soát một README tệ",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Để lại tài liệu ngắn, đúng và dùng được."
+  }
+ },
+ "8 · Bảo trì và nâng cấp dài hạn › Dự án cuối: nhận bảo trì một hệ thống AI viết": {
+  "body": "**Vì sao cần:** Bài kiểm tra trọn lộ trình: nhận thứ người khác hoặc AI làm, khiến nó đáng tin và giữ nó sống.\n\n### Ý chính\n\n- Nhận kho code, lập bản đồ, dựng test khoá hành vi\n- Soát bảo mật, vá, đo hiệu năng\n- Cổng CI, theo dõi, quay lui, sổ bằng chứng\n\n### Lỗi hay gặp\n\n- Viết lại từ đầu\n\n### Làm ngay (600 phút)\n\nLấy một dự án do AI dựng (của bạn hoặc mã nguồn mở có giấy phép phù hợp). Trong 2 tuần đưa nó tới mức bạn dám ký tên.\n\n**Đạt khi:** Có báo cáo sẵn sàng phát hành, 10 lỗi đã tìm và sửa có test, và một lần diễn tập quay lui thành công.\n\n### Tự kiểm tra\n\n1. Lỗi nào nặng nhất bạn tìm ra?\n2. Điều gì khiến bạn vẫn chưa dám ký?\n\n### Biết khi nào là đủ\n\nBạn trả lời được câu \"Nếu nó hỏng, ai chịu trách nhiệm?\" bằng \"Tôi\", và có đủ bằng chứng để tự tin nói vậy.",
+  "lessons": [
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-9-1-de-bai",
+    "ten": "9.1 — Đề bài: gói bàn giao, backlog 8 ticket, luật chơi",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-11-5-lab",
+    "ten": "11.5 — 🧪 Lab chương 11: Tổng duyệt Phá–Vá–Test–Báo cáo + 🛠 Mốc dự án 11",
+    "nguon": "Web Security · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-12-4-bao-cao",
+    "ten": "12.4 — Báo cáo cuối và postmortem cho lỗi khó nhất",
+    "nguon": "Debugging Methodically · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-8-4-no-ky-thuat-ghi-do-tra",
+    "ten": "8.4 — Nợ kỹ thuật: ghi, đo, trả có kế hoạch",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 8",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 600,
+   "batBuoc": true,
+   "lamDuoc": "Nhận và vận hành được một hệ thống mình không viết, có bằng chứng về chất lượng.",
+   "canTruoc": [
+    "8 · Bảo trì và nâng cấp dài hạn › Nợ kỹ thuật và nâng phiên bản",
+    "8 · Bảo trì và nâng cấp dài hạn › Tài liệu để người sau sống sót",
+    "4 · Kiểm thử › Dự án: cổng chất lượng chặn được thật",
+    "6 · Bảo mật và hiệu năng › Dự án: báo cáo sẵn sàng phát hành"
+   ]
+  }
+ }
+}

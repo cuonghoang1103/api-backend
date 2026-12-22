@@ -9,6 +9,7 @@
 import { MO_RONG } from './roadmap.seed.mo-rong.js';
 import { ROADMAP_MOI, themChangHoc } from './roadmap.seed.khoa-web.js';
 import { PHONG_VAN_JAVA } from './roadmap.seed.phong-van-java.js';
+import { DINH_HUONG } from './roadmap.seed.dinh-huong.js';
 import { ganTrangThai } from './roadmap.seed.trang-thai.js';
 
 export type SeedLink = { type: 'code-lab' | 'roadmap' | 'external' | 'course'; ref: string };
@@ -3647,4 +3648,7 @@ function gopMoRong(goc: SeedRoadmap[], them: Record<string, SeedStage[]>): SeedR
 // Lộ trình 6 nghề (01/10/2026): thêm data-engineer, cloud-architect và chặng "📚 Học trên cuongthai.com" — roadmap.seed.khoa-web.ts
 // Lộ trình "Phỏng vấn Java Backend" (30/11/2026) — roadmap.seed.phong-van-java.ts + content/roadmap/phong-van-java-backend.json
 // Khoá đang soạn / công cụ ít dùng (22/12/2026): chỉ đổi dòng phụ, nhánh, link — roadmap.seed.trang-thai.ts
-export const ROADMAP_SEED: SeedRoadmap[] = ganTrangThai(themChangHoc(gopMoRong([...BAN_VIET_TAY, ...ROADMAP_MOI, PHONG_VAN_JAVA], MO_RONG)));
+export const ROADMAP_SEED: SeedRoadmap[] = [
+  ...ganTrangThai(themChangHoc(gopMoRong([...BAN_VIET_TAY, ...ROADMAP_MOI, PHONG_VAN_JAVA], MO_RONG))),
+  ...DINH_HUONG, // lộ trình định hướng, soạn ở content/roadmap/_nguon/*.txt
+];

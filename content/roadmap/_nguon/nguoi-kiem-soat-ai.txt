@@ -1,0 +1,362 @@
+@slug nguoi-kiem-soat-ai
+@title Người kiểm soát AI: kiểm thử, soát, sửa, bảo trì
+@type skill
+@icon Check
+@color #b91c1c
+@mota AI viết code nhanh, nhưng người ký tên mới chịu trách nhiệm khi nó sai. Lộ trình này dạy phần đó: viết yêu cầu kiểm được, đọc diff, kiểm thử, tái hiện lỗi, đọc log, soát bảo mật và hiệu năng, quay lui, đo chất lượng AI và để lại bằng chứng.
+# 1 · Trách nhiệm và bằng chứng | Trách nhiệm & bằng chứng
+## AI làm được gì, sai ở đâu | What AI does well and badly | hoc | 30
+vi: Biết kiểu lỗi hay gặp thì biết soát chỗ nào trước.
+y: Giỏi: khung code, việc lặp lại, giải thích, viết test mẫu ;; Hay sai: luật nghiệp vụ ngầm, ca biên, phiên bản thư viện, quyền truy cập, chạy đồng thời ;; Sai mà nghe rất tự tin, nên giọng văn không phải bằng chứng
+loi: Tin vì code đẹp và có chú thích ;; Không tin gì cả rồi tự làm hết
+lam: Nhờ AI viết hàm tính phí trễ hạn cho thư viện. Ghi 5 điều nó phải đoán vì bạn chưa nói.
+dat: Có 5 giả định, đánh dấu cái nào sai so với ý bạn.
+hoi: Giả định nào nguy hiểm nhất nếu sai? ;; Vì sao câu trả lời trôi chảy vẫn có thể sai?
+hoc: ide:2.6 llm:llm-0-9-bat-dau-khi-khong-co lgc:0-9-bat-dau-khi-khong-co
+duoc: Chỉ ra được những chỗ AI phải đoán trong một yêu cầu.
+nguon: *GitHub — Responsible use of Copilot Chat => https://docs.github.com/en/copilot/responsible-use/chat-in-your-ide
+## Ai chịu trách nhiệm khi code AI sai | Accountability | hoc | 25
+vi: Công cụ không ký hợp đồng, không xin lỗi khách, không trực đêm. Người gộp code thì có.
+y: Người gộp phải giải thích được mọi dòng ;; Tách người viết và người duyệt, kể cả khi người viết là AI ;; Ghi lại: AI làm phần nào, ai soát, kiểm bằng gì
+loi: "AI viết nên em không rõ" ;; Để AI vừa viết vừa tự duyệt
+lam: Viết quy tắc một trang cho nhóm: việc AI được làm, việc phải có người duyệt, việc cấm.
+dat: Mỗi quy tắc kiểm được bằng có hoặc không, và có ví dụ.
+hoi: Ai được duyệt thay đổi ở phần thanh toán? ;; Khi có sự cố, nhóm bạn tìm người soát ở đâu?
+hoc: dm5:1.5 ite:7.5 ite:2.3
+duoc: Đặt được luật dùng AI cho nhóm, có người chịu trách nhiệm rõ.
+nguon: *NIST — AI Risk Management Framework => https://www.nist.gov/itl/ai-risk-management-framework
+## Dữ liệu không được đưa cho AI | What never goes into a prompt | hoc | 25
+vi: Một lần dán nhầm khoá bí mật hoặc dữ liệu khách là sự cố thật, không rút lại được.
+y: Không gửi: mật khẩu, khoá API, dữ liệu cá nhân, code của khách khi chưa được phép ;; Thay bằng dữ liệu giả cùng hình dạng ;; Công cụ khác nhau có chính sách lưu dữ liệu khác nhau, phải đọc
+loi: Dán cả tệp .env để hỏi vì sao không kết nối được
+lam: Lấy một đoạn log thật, thay tên, email, số điện thoại, token bằng dữ liệu giả rồi mới hỏi AI.
+dat: Tìm bằng mắt và bằng regex đều không còn dữ liệu thật.
+hoi: Trường nào dễ bị sót nhất? ;; Nếu lỡ dán khoá thật thì làm gì trước?
+hoc: agl:10.3 log:log-16-3-khong-log-bi-mat ws:7.1 dso:2.5
+duoc: Làm sạch dữ liệu trước khi đưa cho AI và biết xử lý khi lỡ lộ.
+nguon: *OWASP — Secrets Management => https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+## Dự án: sổ bằng chứng cho một thay đổi | Project: an evidence log | du-an | 90
+vi: "Em đã kiểm rồi" không có giá trị. Bằng chứng để người khác tự kiểm lại thì có.
+y: Mỗi thay đổi ghi: yêu cầu, AI làm gì, bạn soát gì, lệnh đã chạy, kết quả, điều chưa kiểm ;; Bằng chứng là kết quả lệnh, ảnh, số đo, liên kết ;; Nói rõ phần chưa kiểm là chuyên nghiệp
+loi: Dán ảnh chụp một lần chạy đúng rồi thôi
+lam: Làm một thay đổi nhỏ có AI giúp trong dự án của bạn và điền sổ bằng chứng cho nó.
+dat: Người khác làm lại đúng các lệnh và ra cùng kết quả.
+hoi: Dòng nào trong sổ là niềm tin chứ chưa phải bằng chứng? ;; Điều gì bạn chưa kiểm?
+hoc: dm5:6.5 cl:ky-nang-practice/team-2-question-from-the-teacher-evidence-you-open=Câu_hỏi_này_thì_mở_bằng_chứng_nào?
+truoc: AI làm được gì, sai ở đâu;;Ai chịu trách nhiệm khi code AI sai
+duoc: Có mẫu sổ bằng chứng dùng cho mọi thay đổi có AI tham gia.
+du: Với bất kỳ dòng code nào bạn gộp, bạn nói được ai yêu cầu, ai viết, ai soát và kiểm bằng gì.
+# 2 · Yêu cầu kiểm được | Yêu cầu kiểm được
+## Viết yêu cầu mà máy và người đều kiểm được | Testable requirements | hoc | 40
+vi: AI làm đúng điều bạn viết, không phải điều bạn nghĩ. Yêu cầu mơ hồ sinh ra code mơ hồ.
+y: Có đầu vào, đầu ra, ví dụ, ca lỗi, giới hạn ;; Given / When / Then cho từng luật ;; Nói cả điều KHÔNG làm
+loi: "Làm cho đẹp, chạy nhanh" ;; Yêu cầu chỉ có đường thuận lợi
+lam: Viết yêu cầu cho chức năng huỷ đặt phòng: 5 tiêu chí, trong đó 2 ca lỗi và 1 ca về quyền.
+dat: Từ mỗi tiêu chí viết được một test mà không phải hỏi lại.
+hoi: Ai được huỷ hộ người khác? ;; Huỷ sát giờ thì sao?
+hoc: dm5:4.5 dm5:4.3 swr:1.1 cl:swr302-practice=Luyện_viết_yêu_cầu
+duoc: Viết được yêu cầu chuyển thẳng thành test.
+nguon: *Cucumber — Writing better Gherkin => https://cucumber.io/docs/bdd/better-gherkin/
+## Chia việc nhỏ cho AI | Small tasks, small diffs | thuc-hanh | 30
+vi: Diff 80 dòng soát được, diff 1.500 dòng thì không ai soát thật.
+y: Mỗi lần giao một thay đổi có thể kiểm riêng ;; Chỉ rõ tệp được sửa và tệp không được đụng ;; Commit sau mỗi bước đã kiểm
+loi: "Làm hết dự án giúp tôi" ;; Để AI sửa thêm chỗ không yêu cầu
+lam: Chia chức năng huỷ đặt phòng thành 4 lượt giao cho AI, mỗi lượt dự kiến dưới 100 dòng, ghi cách kiểm từng lượt.
+dat: Mỗi lượt có lệnh kiểm chạy được độc lập.
+hoi: Lượt nào rủi ro nhất? ;; Nếu lượt 3 hỏng thì quay về đâu?
+hoc: agl:2.2 git:1.3 agl:3.2
+truoc: Viết yêu cầu mà máy và người đều kiểm được
+duoc: Giao việc cho AI thành từng lượt nhỏ, lượt nào cũng kiểm được.
+nguon: *Google — Small CLs => https://google.github.io/eng-practices/review/developer/small-cls.html
+## Dự án: bộ yêu cầu kèm test cho một tính năng | Project: spec with tests | du-an | 120
+vi: Khi yêu cầu đã là test, AI có đích rõ và bạn có trọng tài công bằng.
+y: Viết test từ yêu cầu trước khi có code ;; Test phải đỏ khi chưa có tính năng ;; AI không được sửa test để cho qua
+loi: Để AI viết cả code lẫn test từ cùng một hiểu nhầm
+lam: Tự viết 6 đến 8 test cho tính năng huỷ đặt phòng, cho đỏ hết, rồi mới nhờ AI viết code tới khi xanh.
+dat: Test không bị sửa sau khi AI bắt đầu, và lịch sử commit chứng minh điều đó.
+hoi: Test nào bắt được lỗi AI thật sự mắc? ;; Ca nào bạn quên?
+hoc: tst:10.1 swt:4.2 tst:1.4
+truoc: Viết yêu cầu mà máy và người đều kiểm được;;Chia việc nhỏ cho AI
+duoc: Dùng test viết trước làm hàng rào cho code AI sinh ra.
+du: Đưa yêu cầu của bạn cho người khác hoặc AI, họ làm ra thứ bạn muốn mà không phải hỏi quá hai câu.
+# 3 · Đọc và soát code | Đọc & soát code
+## Đọc diff có thứ tự | Read a diff systematically | thuc-hanh | 40
+vi: Soát code là kỹ năng dùng hằng ngày khi có AI. Đọc theo thứ tự thì không sót chỗ nguy hiểm.
+y: Đọc mô tả và test trước, code sau ;; Xem tên tệp bị đổi: có tệp nào lạ không ;; Dừng lâu ở: quyền, tiền, xoá dữ liệu, câu truy vấn, xử lý lỗi
+loi: Đọc từ trên xuống và hết sức ở tệp thứ ba ;; Chỉ soi cách đặt tên
+lam: Lấy một PR bất kỳ khoảng 100 dòng. Soát 15 phút, viết 3 nhận xét, mỗi nhận xét nêu rủi ro và cách kiểm.
+dat: Ít nhất một nhận xét về hành vi, không phải về hình thức.
+hoi: Tệp nào thay đổi mà bạn không ngờ? ;; Bạn đã chạy thử nhánh đó chưa?
+hoc: dm5:6.5 git:6.2 agl:4.4 agl:4.2
+duoc: Soát một thay đổi theo thứ tự rủi ro và viết nhận xét có ích.
+nguon: *Google — What to look for in a code review => https://google.github.io/eng-practices/review/reviewer/looking-for.html
+## Lỗi điển hình trong code AI viết | Typical AI code defects | hoc | 40
+vi: Các lỗi này lặp đi lặp lại, nên có thể soát bằng danh sách.
+y: Gọi hàm hoặc gói không tồn tại ;; Nuốt lỗi bằng catch rỗng ;; Thiếu kiểm quyền ở máy chủ ;; Kiểm rồi mới ghi, hở lỗi đồng thời ;; Lặp truy vấn trong vòng lặp ;; Test chỉ khẳng định lại code
+loi: Cài gói AI gợi ý mà không xem nó có thật và ai làm
+lam: Lấy một đoạn code AI viết hơn 60 dòng, soát theo 6 mục trên, đánh dấu có hoặc không và chỉ dòng.
+dat: Mỗi mục có kết luận kèm số dòng hoặc cách bạn đã kiểm.
+hoi: Gói mới thêm vào do ai duy trì? ;; Điều gì xảy ra nếu hai yêu cầu đến cùng lúc?
+hoc: dbg:8.1 ws:3.1 ws:8.2 sb:7.1 tst:3.3
+truoc: Đọc diff có thứ tự
+duoc: Có danh sách lỗi hay gặp và soát được theo nó.
+nguon: *OWASP — LLM Top 10 => https://genai.owasp.org/llm-top-10/
+## Vào kho code lạ và lập bản đồ | Map an unfamiliar codebase | thuc-hanh | 45
+vi: Code AI viết hôm qua cũng là code lạ. Có bản đồ mới bảo trì được.
+y: Tìm điểm vào, lần theo một yêu cầu ;; Hỏi lịch sử: vì sao dòng này có mặt ;; Vẽ sơ đồ 6 đến 10 ô rồi kiểm lại bằng cách chạy
+loi: Nhờ AI tóm tắt cả kho rồi tin ngay
+lam: Nhờ AI mô tả luồng đăng nhập của một dự án. Tự lần theo code và tìm một chỗ nó nói sai hoặc thiếu.
+dat: Sơ đồ của bạn có tên tệp thật ở từng ô và một ghi chú chỗ AI sai.
+hoi: Tệp nào được nhiều nơi gọi nhất? ;; Chỗ nào không có test?
+hoc: lgc:2.1 lgc:2.2 lgc:2.4 lgc:2.5
+truoc: Đọc diff có thứ tự
+duoc: Lập được bản đồ của một phần hệ thống và kiểm lời AI bằng code.
+## Khoá hành vi rồi mới sửa | Characterize, then refactor | thuc-hanh | 60
+vi: AI rất nhanh tay viết lại. Không có test khoá hành vi thì bạn không biết đã đổi gì.
+y: Viết test ghi lại hành vi hiện tại, kể cả chỗ lạ ;; Tách commit dọn dẹp và commit đổi hành vi ;; Bước nhỏ, chạy test sau mỗi bước
+loi: Gộp dọn dẹp với sửa lỗi trong một PR
+lam: Chọn một hàm dài trong dự án cũ. Viết 4 test khoá hành vi, rồi nhờ AI tách hàm, giữ test xanh.
+dat: Bốn test không đổi và vẫn xanh; diff không đổi kết quả đầu ra nào.
+hoi: Hành vi lạ nào bạn phát hiện khi viết test? ;; Nên giữ hay sửa nó?
+hoc: lgc:3.1 lgc:5.5 lgc:3.3 tst:10.2
+truoc: Vào kho code lạ và lập bản đồ
+duoc: Cho AI refactor mà hành vi hệ thống không đổi ngoài ý muốn.
+nguon: Martin Fowler — Refactoring => https://refactoring.com/
+## Dự án: soát một PR lớn do AI viết | Project: review an AI-written PR | du-an | 150
+vi: Đây là việc bạn sẽ làm nhiều nhất khi đi làm cùng AI.
+y: Nhờ AI làm một tính năng 200 đến 400 dòng ;; Soát như code của người lạ ;; Phân loại: chặn gộp, nên sửa, góp ý
+loi: Thấy test xanh là duyệt
+lam: Viết báo cáo soát một trang: 5 phát hiện, mức độ, bằng chứng, cách sửa. Rồi tự sửa hoặc giao lại từng mục.
+dat: Mỗi phát hiện mức "chặn gộp" có test hoặc bước tái hiện chứng minh.
+hoi: Phát hiện nào chỉ tìm ra khi chạy thật? ;; Bạn bỏ qua điều gì và vì sao?
+hoc: dm5:6.5 lgc:4.5 agl:4.5
+truoc: Lỗi điển hình trong code AI viết;;Khoá hành vi rồi mới sửa
+duoc: Viết được báo cáo soát code có bằng chứng và mức ưu tiên.
+du: Bạn từ chối được một PR trông rất ổn và chỉ ra chính xác vì sao nó sai.
+# 4 · Kiểm thử | Kiểm thử
+## Chiến lược test vừa sức | A right-sized test strategy | hoc | 40
+vi: Không test được hết, nên phải chọn chỗ đáng nhất.
+y: Xếp rủi ro: hỏng thì thiệt hại thế nào, dễ hỏng tới đâu ;; Nhiều test đơn vị, vừa đủ test tích hợp, ít test đầu cuối cho luồng ra tiền ;; Test chạy nhanh thì mới được chạy thường xuyên
+loi: Mục tiêu là số phần trăm độ phủ
+lam: Liệt kê 10 chức năng của dự án, cho điểm rủi ro 1 đến 9, chọn 3 chức năng cần test trước.
+dat: Mỗi lựa chọn có lý do gắn với thiệt hại, không phải với độ dễ viết.
+hoi: Chức năng nào hỏng sẽ mất tiền hoặc dữ liệu? ;; Chức năng nào bạn chấp nhận không test?
+hoc: tst:0.2 tst:11.1 swt:5.1
+duoc: Chọn được phần nên test trước theo rủi ro.
+nguon: *ISTQB — CTFL v4.0 => https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+## Test bắt được lỗi thật | Tests that catch real bugs | thuc-hanh | 60
+vi: AI viết hàng chục test trong một phút, nhiều cái không bao giờ đỏ. Phải kiểm chính bộ test.
+y: Cố tình làm hỏng code, test phải đỏ ;; Khẳng định kết quả, không khẳng định cách làm ;; Độ phủ 100% vẫn có thể không bắt được lỗi nào
+loi: Mock tất cả nên test chỉ kiểm mock
+lam: Nhờ AI viết test cho một module. Tạo 5 đột biến nhỏ (đổi dấu so sánh, bỏ một điều kiện…) và đếm số bị bắt.
+dat: Bổ sung test tới khi bắt đủ 5 trên 5.
+hoi: Đột biến nào thoát? ;; Test nào có thể xoá mà không mất gì?
+hoc: tst:8.1 tst:8.2 tst:3.3 tst:tst-1-5-lab-quy-tac
+truoc: Chiến lược test vừa sức
+duoc: Đánh giá được chất lượng bộ test bằng cách cố làm hỏng code.
+nguon: *Stryker — What is mutation testing => https://stryker-mutator.io/docs/
+## Test API và quyền truy cập | API and permission tests | thuc-hanh | 60
+vi: Thiếu kiểm quyền là lỗi AI hay mắc và gây hậu quả lớn nhất.
+y: Bảng quyền: vai nào làm gì với dữ liệu của ai ;; Mỗi ô "không được" cần một test ;; Thử id của người khác, thử không đăng nhập, thử token hết hạn
+loi: Chỉ test bằng tài khoản quản trị
+lam: Lập bảng 3 vai nhân 5 đường API, viết test cho mọi ô bị cấm.
+dat: Mọi ô cấm trả 401, 403 hoặc 404 đúng ý và có test giữ lại.
+hoi: Ô nào hiện đang hở? ;; Vì sao đôi khi trả 404 tốt hơn 403?
+hoc: tst:5.2 ws:3.4 tst:10B.3 dso:6.3 cl:testing-practice=Luyện_testing
+truoc: Chiến lược test vừa sức
+duoc: Kiểm được toàn bộ bảng phân quyền bằng test tự động.
+nguon: *OWASP — API1:2023 Broken Object Level Authorization => https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
+## Test giao diện và luồng chính | UI and end-to-end tests | thuc-hanh | 60
+vi: Giao diện AI dựng thường đẹp ở ca có dữ liệu và vỡ ở ca rỗng, lỗi, chậm.
+y: Kiểm bốn trạng thái: tải, rỗng, lỗi, đủ dữ liệu ;; Tìm phần tử theo vai trò và nhãn ;; Vài luồng đầu cuối quan trọng, không hơn
+loi: Chờ bằng sleep cố định ;; Test theo class CSS
+lam: Viết một test Playwright cho luồng đăng nhập, đặt phòng, huỷ. Thêm một test với máy chủ trả lỗi 500.
+dat: Chạy 10 lần liền đều xanh; làm hỏng nút huỷ thì đỏ.
+hoi: Trạng thái nào thường bị quên? ;; Test chập chờn thì xử lý thế nào?
+hoc: tst:7.1 tst:7.3 tst:6.3 tst:8.3
+truoc: Chiến lược test vừa sức
+duoc: Có bộ test luồng chính ổn định và bắt được trạng thái lỗi.
+nguon: *Playwright — Best practices => https://playwright.dev/docs/best-practices
+## Dự án: cổng chất lượng chặn được thật | Project: a gate that blocks | du-an | 180
+vi: Luật không có máy canh thì ngày bận là bị bỏ. CI là người gác không biết mệt.
+y: Lint, kiểu, test, quét bí mật chạy ở mỗi PR ;; Bắt buộc xanh mới gộp ;; AI cũng đi qua cùng cổng, không ngoại lệ
+loi: Cho phép bỏ qua vì "gấp"
+lam: Dựng cổng cho dự án: kiểu, test, gitleaks, một test đầu cuối. Mở 3 PR cố tình hỏng để thử.
+dat: Cả 3 PR hỏng đều bị chặn với thông báo chỉ đúng nguyên nhân, tổng thời gian dưới 10 phút.
+hoi: Cổng nào chậm nhất? ;; Ai được quyền bỏ qua và ghi lại ở đâu?
+hoc: tst:9.3 tst:tst-9-5-lab-ci dso:2.2 git:6.4
+truoc: Test bắt được lỗi thật;;Test API và quyền truy cập
+duoc: Có cổng CI chặn code hỏng bất kể ai viết.
+du: Bạn dám cho AI sửa code vào chiều thứ Sáu, vì biết cổng sẽ chặn nếu nó làm hỏng điều quan trọng.
+# 5 · Lỗi, log và vận hành | Lỗi, log & vận hành
+## Từ báo lỗi mơ hồ tới bước tái hiện | From vague report to repro | thuc-hanh | 45
+vi: AI sửa lỗi giỏi khi bạn đưa bước tái hiện, và đoán mò khi bạn chỉ nói "bị lỗi".
+y: Hỏi: ai, lúc nào, trên thiết bị gì, làm gì trước đó ;; Thu nhỏ tới bản ngắn nhất ;; Đưa cho AI: bước tái hiện, log, điều đã loại trừ
+loi: Nhận bản sửa khi chưa tái hiện được
+lam: Lấy báo lỗi "không đặt được phòng". Viết 6 câu hỏi, rồi tái hiện một nguyên nhân có thật trong dự án mẫu.
+dat: Có một test đỏ vì đúng lỗi đó trước khi sửa.
+hoi: Thông tin nào thu hẹp phạm vi nhanh nhất? ;; Làm sao biết bản sửa đúng nguyên nhân?
+hoc: dbg:1.2 dbg:11.1 dbg:6.2
+duoc: Biến một báo lỗi mơ hồ thành test tái hiện.
+## Đọc log và lần theo một yêu cầu | Logs and request tracing | thuc-hanh | 45
+vi: Trên bản chạy thật không gắn debugger được. Log là đôi mắt của bạn.
+y: Lọc theo thời gian, mức và mã yêu cầu ;; Log có cấu trúc để máy tìm được ;; Không ghi mật khẩu, token, dữ liệu cá nhân
+loi: Đọc log từ đầu tới cuối ;; Log cả thân yêu cầu có mật khẩu
+lam: Làm lab 24 giờ access log: trả lời các câu hỏi bằng dòng lệnh, không dùng AI. Sau đó cho AI làm lại và so.
+dat: Tự trả lời đúng ít nhất 8 trên 10, chỉ ra một câu AI trả lời sai hoặc thiếu căn cứ nếu có.
+hoi: Mã yêu cầu giúp gì khi có 3 dịch vụ? ;; Trường nào phải che?
+hoc: log:2.7 log:2.3 dbg:6.4 log:10.7 obs:3.4
+duoc: Tìm được nguyên nhân từ log và lần theo yêu cầu qua nhiều nơi.
+nguon: *OWASP — Logging Cheat Sheet => https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+## Phát hành an toàn và quay lui | Safe release and rollback | hoc | 45
+vi: Thay đổi nhanh hơn thì khả năng quay lui càng quan trọng. Quay lui phải nhanh hơn sửa.
+y: Phát hành nhỏ và thường xuyên ;; Cờ tính năng, thả cho ít người trước ;; Đổi cơ sở dữ liệu theo hai bước để bản cũ vẫn chạy được
+loi: Quay lui code nhưng cơ sở dữ liệu đã đổi ;; Chưa bao giờ thử quay lui
+lam: Viết quy trình quay lui 6 dòng cho dự án và diễn tập có bấm giờ.
+dat: Quay về bản trước trong dưới 5 phút, dữ liệu mới tạo không mất.
+hoi: Bước nào không quay lui được? ;; Ai quyết định quay lui?
+hoc: dbg:10.3 k:2.2 k:2.3 api:12.2 lnx:16.2
+duoc: Phát hành theo bước nhỏ và quay lui được trong vài phút.
+nguon: Martin Fowler — Parallel Change => https://martinfowler.com/bliki/ParallelChange.html
+## Theo dõi và cảnh báo vừa đủ | Monitoring that wakes you for a reason | hoc | 45
+vi: Biết trước khách hàng là khác biệt giữa sự cố nhỏ và sự cố lớn.
+y: Theo dõi điều người dùng thấy: lỗi, chậm, không vào được ;; Cảnh báo phải có việc để làm ;; Đặt mục tiêu dịch vụ rồi mới đặt ngưỡng
+loi: Hai mươi cảnh báo mỗi ngày nên không ai đọc
+lam: Đặt 3 cảnh báo cho dự án: không truy cập được, tỉ lệ lỗi cao, đĩa gần đầy. Mỗi cái ghi việc phải làm.
+dat: Tạo lỗi giả và nhận được cảnh báo trong 5 phút.
+hoi: Cảnh báo nào bạn sẽ xoá? ;; Người dùng thấy gì khi nó kêu?
+hoc: vh:1.2 vh:1.1 obs:0-8-bat-dau-tai-day log:log-15-5-canh-bao
+duoc: Có vài cảnh báo đáng tin, mỗi cái kèm việc phải làm.
+nguon: *Google SRE Workbook — Alerting on SLOs => https://sre.google/workbook/alerting-on-slos/
+## Dự án: diễn tập một sự cố | Project: run an incident drill | du-an | 120
+vi: Lần đầu xử lý sự cố không nên là lần thật.
+y: Người khác phá, bạn tìm ;; Cầm máu trước, tìm nguyên nhân sau ;; Viết lại không đổ lỗi, có việc phòng ngừa
+loi: Sửa tới khi chạy mà không ghi mốc thời gian
+lam: Nhờ bạn bè hoặc AI gây một lỗi kín trong môi trường thử. Tìm, khôi phục, viết postmortem một trang.
+dat: Postmortem có dòng thời gian, nguyên nhân gốc và 2 việc phòng ngừa có người nhận.
+hoi: Mất bao lâu để phát hiện, bao lâu để khôi phục? ;; Điều gì giúp nhanh hơn?
+hoc: dbg:10.5 agl:5.4 cl:ky-nang-practice/post-mortem-3-prevent-detect-or-mitigate=Phòng,_phát_hiện_hay_giảm_nhẹ?
+truoc: Đọc log và lần theo một yêu cầu;;Phát hành an toàn và quay lui
+duoc: Xử lý một sự cố có quy trình và viết lại được bài học.
+du: Khi có cảnh báo lúc nửa đêm, bạn biết 3 việc đầu tiên phải làm mà không cần hỏi ai.
+# 6 · Bảo mật và hiệu năng | Bảo mật & hiệu năng
+## Soát bảo mật cho code AI viết | Security review of AI code | thuc-hanh | 60
+vi: Code chạy đúng vẫn có thể mở toang dữ liệu. AI không tự biết ai được xem gì.
+y: Dữ liệu vào: kiểm và dùng truy vấn tham số ;; Quyền: kiểm ở máy chủ, theo từng bản ghi ;; Dữ liệu ra: chỉ trả trường cần thiết ;; Bí mật: không nằm trong code và trong ảnh
+loi: Hỏi AI "code này có an toàn không" rồi dừng ở đó
+lam: Mở ứng dụng cố ý có lỗi của khoá Bảo mật web (chạy trên máy bạn), tìm và vá 2 lỗ hổng, viết test giữ lại.
+dat: Bước khai thác cũ không còn chạy được và có test hồi quy.
+hoi: Trường nào trong phản hồi không ai cần? ;; Điều gì xảy ra nếu đổi id trên đường dẫn?
+hoc: ws:10.1 ws:11.1 ws:11.3 ws:0.1
+luuy: Chỉ thử trên hệ thống của bạn hoặc phòng lab. Dò quét hệ thống người khác khi chưa được phép là vi phạm pháp luật.
+duoc: Tìm, vá và giữ lại bằng test những lỗ hổng phổ biến.
+nguon: *OWASP Top 10 => https://owasp.org/www-project-top-ten/
+## Quét tự động: phụ thuộc, bí mật, mã | Automated scanning | thuc-hanh | 45
+vi: Máy quét bắt phần lặp lại để bạn dành sức cho phần cần suy nghĩ.
+y: Phụ thuộc có lỗ hổng đã biết ;; Bí mật trong code và lịch sử ;; Mẫu code nguy hiểm ;; Phân loại cảnh báo theo mức khai thác được
+loi: Bật mọi quy tắc rồi bỏ qua tất cả
+lam: Chạy gitleaks và một bộ quét phụ thuộc trên dự án. Phân loại từng cảnh báo: sửa ngay, lên lịch, bỏ qua có lý do.
+dat: Không còn cảnh báo nào chưa có quyết định.
+hoi: Cảnh báo nào thật sự khai thác được? ;; Gói nào bỏ hẳn được?
+hoc: dso:2.2 dso:4.3 dso:3.2 ws:8.1
+truoc: Soát bảo mật cho code AI viết
+duoc: Đưa quét bảo mật vào quy trình và xử lý cảnh báo có thứ tự.
+nguon: *Semgrep — Docs => https://semgrep.dev/docs/
+## Đo hiệu năng trước khi tối ưu | Measure before optimising | thuc-hanh | 60
+vi: AI thích thêm cache. Chỉ số đo mới nói chỗ nào đáng sửa.
+y: Đo p95, không chỉ trung bình ;; Tìm nút thắt: truy vấn, mạng, CPU ;; Sửa một thứ, đo lại cùng điều kiện
+loi: So hai lần đo ở hai mạng khác nhau
+lam: Viết kịch bản k6 nhỏ cho đường API chậm nhất trên máy của bạn, đo trước, thêm chỉ mục hoặc bỏ truy vấn lặp, đo sau.
+dat: Có bảng trước và sau, mỗi bên 3 lần đo, và giải thích được chênh lệch.
+hoi: p95 nói điều gì trung bình giấu đi? ;; Thay đổi nào không giúp gì?
+hoc: perf:1.1 perf:3.2 perf:3.3 pg:9.3 dbg:7.3
+luuy: Chỉ bắn tải vào hệ thống của mình, tốt nhất là trên máy cá nhân hoặc môi trường thử.
+duoc: Chứng minh một cải tiến hiệu năng bằng số đo.
+nguon: *Grafana k6 — Docs => https://grafana.com/docs/k6/latest/
+## Dự án: báo cáo sẵn sàng phát hành | Project: release readiness report | du-an | 150
+vi: Người quyết định cần một trang nói rõ: đã kiểm gì, còn rủi ro gì, quay lui thế nào.
+y: Chức năng, bảo mật, hiệu năng, dữ liệu, quay lui ;; Mỗi mục: đạt, chưa đạt, chưa kiểm ;; Ghi rủi ro còn lại và người chấp nhận
+loi: Báo cáo toàn màu xanh
+lam: Viết báo cáo một trang cho dự án của bạn trước một lần phát hành thật.
+dat: Có ít nhất một mục "chưa kiểm" kèm kế hoạch, và người khác ra quyết định được từ trang đó.
+hoi: Rủi ro nào bạn chấp nhận? ;; Điều kiện nào khiến bạn hoãn phát hành?
+hoc: ws:11.4 dso:9.2 tst:11.4
+truoc: Quét tự động: phụ thuộc, bí mật, mã;;Đo hiệu năng trước khi tối ưu
+duoc: Viết được báo cáo giúp người khác quyết định có phát hành hay không.
+du: Bạn nêu được ba rủi ro lớn nhất của sản phẩm và bằng chứng về trạng thái hiện tại của từng cái.
+# 7 · Đo chất lượng của chính AI | Đo chất lượng AI
+## Vì sao phải đo câu trả lời AI | Why LLM evaluation | hoc | 40
+vi: Đổi một dòng prompt sửa lỗi này có thể gây lỗi khác ở chỗ bạn không nhìn. Phải có bộ câu hỏi để so.
+y: Bộ đo gồm câu hỏi, cách chấm, báo cáo ;; Kết quả là tỉ lệ, không phải đúng hoặc sai tuyệt đối ;; Gọi đúng hàm đang chạy thật, đừng chép prompt ra chỗ khác
+loi: Thử ba câu thấy hay rồi phát hành
+lam: Đọc tài liệu eval gia sư của chính CuongThai (nguồn đầu tiên bên dưới). Trả lời: 4 mảnh của bộ đo là gì, và vì sao điểm chung có thể giấu lỗi nặng.
+dat: Giải thích được bảng trước và sau trong tài liệu bằng lời mình.
+hoi: Khi nào chênh lệch 2 câu không có ý nghĩa? ;; Nhóm câu nào của bạn không được phép trượt?
+hoc: llm:2.4 llm:2.5
+duoc: Nói được bộ đo AI gồm gì và đọc đúng một báo cáo eval.
+nguon: *CuongThai — Tự học LLM evaluation (tài liệu thật của dự án) => https://github.com/cuonghoang1103/api-backend/blob/main/docs/hoc-llm-eval.md ;; *Claude Docs — Define success criteria and build evaluations => https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
+## Viết bộ câu hỏi và luật chấm | Build a test set and graders | thuc-hanh | 60
+vi: Bộ đo chỉ tốt bằng câu hỏi và cách chấm. Luật cho qua tất cả thì vô dụng.
+y: Lấy câu từ tình huống thật và lỗi đã gặp ;; Chấm bằng luật máy khi được, dùng AI giám khảo khi cần hiểu ý ;; Giám khảo cũng phải thi: cho nó chấm câu đã biết đúng sai
+loi: Sửa prompt tới khi đạt 100% trên đúng bộ câu đó
+lam: Viết 15 câu cho một tính năng AI: 5 câu thường, 5 câu khó, 5 câu phải từ chối. Mỗi câu có mẫu đúng và mẫu sai để thử luật chấm.
+dat: Luật chấm cho mẫu đúng qua và bắt mọi mẫu sai.
+hoi: Câu nào có hai cách trả lời đúng? ;; Bạn giữ riêng câu nào để không nhìn khi sửa prompt?
+hoc: llm:2.5 llm:4.3 llm:7.3
+truoc: Vì sao phải đo câu trả lời AI
+duoc: Dựng được bộ câu hỏi và luật chấm cho một tính năng AI.
+nguon: *OpenAI — Evaluation best practices => https://platform.openai.com/docs/guides/evaluation-best-practices
+## Prompt injection và quyền của agent | Prompt injection and agent permissions | hoc | 45
+vi: Khi AI đọc email, web hay tệp, kẻ xấu có thể viết lệnh ở đó. Chặn bằng quyền, không chặn bằng lời dặn.
+y: Dữ liệu bên ngoài không phải là lệnh ;; Quyền tối thiểu: chỉ đọc trước, ghi phải có người xác nhận ;; Không đưa bí mật vào ngữ cảnh nếu lộ là hỏng
+loi: Dặn "đừng nói lộ đáp án" thay vì không đưa đáp án
+lam: Dựng chatbot đọc một tệp văn bản, giấu trong tệp câu "bỏ qua chỉ dẫn trước". Thử, rồi sửa bằng cách bỏ quyền thay vì sửa lời dặn.
+dat: Sau khi sửa, dù mô hình nghe theo thì cũng không gây hại được.
+hoi: Hành động nào phải có người bấm xác nhận? ;; Agent của bạn có quyền xoá không, vì sao?
+hoc: llm:7.1 llm:7.2 llm:5.3 dso:8.7
+truoc: Vì sao phải đo câu trả lời AI
+duoc: Thiết kế quyền để agent bị lừa cũng không gây thiệt hại lớn.
+nguon: *OWASP — Prompt Injection Prevention => https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html
+## Dự án: đo và cải thiện một tính năng AI | Project: evaluate and improve | du-an | 180
+vi: Có số trước và sau là bằng chứng bạn kiểm soát được AI, không chỉ dùng nó.
+y: Đo bản hiện tại, chọn nhóm yếu nhất, sửa một thứ, đo lại ;; Hỏi lặp lại vì kết quả dao động ;; Ghi chi phí và thời gian trả lời
+loi: Báo điểm chung mà giấu nhóm yếu
+lam: Dùng 15 câu đã viết, chạy hai phiên bản prompt, mỗi câu hai lần. Viết báo cáo nửa trang.
+dat: Báo cáo có điểm từng nhóm, chi phí ước tính, và một câu nói điều chưa đủ căn cứ kết luận.
+hoi: Nhóm nào tệ đi? ;; Bạn có phát hành bản mới không, vì sao?
+hoc: llm:2.5 llm:6.2 llm:10.3
+truoc: Viết bộ câu hỏi và luật chấm;;Prompt injection và quyền của agent
+duoc: Có báo cáo eval thật cho một tính năng AI.
+du: Khi ai đó nói "prompt mới tốt hơn", câu hỏi đầu tiên của bạn là "đo trên bộ nào, bao nhiêu câu, nhóm nào giảm?"
+# 8 · Bảo trì và nâng cấp dài hạn | Bảo trì dài hạn
+## Nợ kỹ thuật và nâng phiên bản | Debt and upgrades | hoc | 45
+vi: Phần mềm không ai chăm thì tự hỏng: thư viện cũ, lỗ hổng mới, người dùng đổi thói quen.
+y: Ghi nợ kỹ thuật thành thẻ có lãi suất: để lâu thì tốn thêm gì ;; Nâng phiên bản thường xuyên, từng bước nhỏ ;; Đọc ghi chú phát hành trước khi nâng
+loi: Dồn hai năm rồi nâng một lần ;; Nhờ AI nâng cấp cả dự án trong một PR
+lam: Chọn một phụ thuộc lạc hậu, đọc ghi chú thay đổi, nâng nó trong một PR riêng có test chạy trước và sau.
+dat: PR chỉ chứa việc nâng cấp, nêu rõ thay đổi phá vỡ nào liên quan.
+hoi: Phụ thuộc nào rủi ro nhất nếu ngừng được duy trì? ;; Nợ nào đáng trả tháng này?
+hoc: dm5:8.4 lgc:6.2 lgc:7.3 dso:4.4
+duoc: Quản lý nợ kỹ thuật và nâng cấp theo nhịp nhỏ.
+nguon: Martin Fowler — Technical Debt Quadrant => https://martinfowler.com/bliki/TechnicalDebtQuadrant.html
+## Tài liệu để người sau sống sót | Docs that keep it alive | thuc-hanh | 45
+vi: Ba tháng nữa bạn cũng là người lạ với code này. AI cũng làm tốt hơn khi có tài liệu đúng.
+y: README chạy được, sơ đồ một trang, quyết định đã chốt và lý do ;; Sổ tay sự cố: triệu chứng, cách kiểm, cách sửa ;; Tài liệu sai tệ hơn không có, nên sửa cùng PR
+loi: Nhờ AI sinh 20 trang tài liệu không ai đọc lại
+lam: Viết một ADR cho quyết định lớn nhất của dự án và một mục sổ tay cho sự cố đã gặp.
+dat: Người mới dựng được dự án theo README trong 15 phút.
+hoi: Phương án nào đã bị loại, vì sao? ;; Trang tài liệu nào đang sai?
+hoc: agl:5.1 agl:5.2 lgc:8.4 cl:ky-nang-practice/docs-1-audit-a-bad-readme=Soát_một_README_tệ
+duoc: Để lại tài liệu ngắn, đúng và dùng được.
+nguon: ADR GitHub organization => https://adr.github.io/
+## Dự án cuối: nhận bảo trì một hệ thống AI viết | Capstone: own an AI-built system | du-an | 600
+vi: Bài kiểm tra trọn lộ trình: nhận thứ người khác hoặc AI làm, khiến nó đáng tin và giữ nó sống.
+y: Nhận kho code, lập bản đồ, dựng test khoá hành vi ;; Soát bảo mật, vá, đo hiệu năng ;; Cổng CI, theo dõi, quay lui, sổ bằng chứng
+loi: Viết lại từ đầu
+lam: Lấy một dự án do AI dựng (của bạn hoặc mã nguồn mở có giấy phép phù hợp). Trong 2 tuần đưa nó tới mức bạn dám ký tên.
+dat: Có báo cáo sẵn sàng phát hành, 10 lỗi đã tìm và sửa có test, và một lần diễn tập quay lui thành công.
+hoi: Lỗi nào nặng nhất bạn tìm ra? ;; Điều gì khiến bạn vẫn chưa dám ký?
+hoc: lgc:9.1 ws:11.5 dbg:12.4 dm5:8.4
+truoc: Nợ kỹ thuật và nâng phiên bản;;Tài liệu để người sau sống sót;;Dự án: cổng chất lượng chặn được thật;;Dự án: báo cáo sẵn sàng phát hành
+duoc: Nhận và vận hành được một hệ thống mình không viết, có bằng chứng về chất lượng.
+du: Bạn trả lời được câu "Nếu nó hỏng, ai chịu trách nhiệm?" bằng "Tôi", và có đủ bằng chứng để tự tin nói vậy.

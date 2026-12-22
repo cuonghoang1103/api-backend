@@ -91,6 +91,10 @@ export interface ViecDto {
   ketQua: Array<{ loai: LoaiKetQua; ten: string; kichThuoc: number; url: string | null }>;
   thoiLuong: number | null;
   tao: string;
+  /** Trạm báo còn sống lần cuối (mỗi ~60 giây khi đang làm) — app hiện "vẫn đang chạy, cập nhật lần cuối…". */
+  nhipTim: string | null;
+  /** Lần đổi dữ liệu gần nhất của việc. */
+  capNhat: string;
   xong: string | null;
   daTaiVe: string | null;
 }
@@ -193,6 +197,8 @@ async function toDto(v: Viec): Promise<ViecDto> {
     ketQua,
     thoiLuong: v.thoiLuong,
     tao: v.tao.toISOString(),
+    nhipTim: v.nhipTim?.toISOString() ?? null,
+    capNhat: v.capNhat.toISOString(),
     xong: v.xong?.toISOString() ?? null,
     daTaiVe: v.daTaiVe?.toISOString() ?? null,
   };

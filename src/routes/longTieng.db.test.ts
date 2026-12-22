@@ -192,6 +192,7 @@ describe('CT Lồng Tiếng (HTTP + DB thật)', { skip: !RUN ? 'không có CSDL
     const g = (await web(admin, 'GET', `/jobs/${id}`)).data;
     assert.equal(g.trangThai, 'lam');
     assert.equal(g.phanTram, 35);
+    assert.ok(Date.now() - Date.parse(g.nhipTim) < 60_000 && Date.parse(g.capNhat) > 0, 'app cần thời điểm cập nhật cuối');
     assert.equal(g.tenVideo, 'Bo mạch chủ');
 
     const tep = [

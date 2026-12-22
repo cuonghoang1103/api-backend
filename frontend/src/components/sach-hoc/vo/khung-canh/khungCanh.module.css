@@ -21,8 +21,8 @@
 .nen[data-buoi='som']:not([data-nen='bien'], [data-nen='rung'])::after { background: linear-gradient(200deg, rgba(255, 196, 160, 0.34), rgba(255, 236, 214, 0.08) 60%); }
 .nen[data-buoi='chieu']::after { background: linear-gradient(160deg, rgba(222, 104, 34, 0.32), rgba(120, 50, 20, 0.22)); }
 .nen[data-buoi='toi']:not([data-nen='mua-dem'])::after { background: radial-gradient(70% 720px at 50% 180px, rgba(120, 62, 20, 0.2), rgba(38, 18, 12, 0.5)); }
-:global(html.theme-dark) .nen::after { background: rgba(16, 9, 6, 0.6) !important; }
-:global(html.theme-dark) .nen[data-kieu='bai']:is([data-nen='mua-dem'])::after { background: rgba(8, 10, 18, 0.3) !important; }
+:global(html.theme-dark) .nen::after { background: rgba(16, 9, 6, 0.46) !important; }
+:global(html.theme-dark) .nen[data-kieu='bai'][data-nen='mua-dem']::after { background: rgba(8, 10, 18, 0.12) !important; }
 
 .canh { inset: 0; width: 100%; height: 100%; }
 .nen[data-kieu='ban'] .canh { height: 620px; -webkit-mask-image: linear-gradient(#000 38%, transparent); mask-image: linear-gradient(#000 38%, transparent); }

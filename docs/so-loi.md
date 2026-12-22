@@ -5,12 +5,12 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
-### 22/12/2026 — Web (khoá tiếng Trung) — bài đọc tràn ngang trên điện thoại, mất nửa câu (DOCTRUNG2212)
-- **Triệu chứng:** ở 390px, "Đọc hiểu" của Bài 1 rộng hơn màn hình 356px; ở 1440px chữ Hán giãn thành cột, dòng không xuống. Trang cũ đang chạy cũng bị.
-- **Nguyên nhân:** `.passagePara` là hàng flex (nhãn A/B/C + chữ). Chữ có pinyin là nhiều `<ruby>` nằm trần trong đó, nên mỗi chữ thành một cột flex và không còn chỗ ngắt dòng. Tiếng Anh chỉ có một mẩu chữ nên không thấy.
-- **Cách sửa:** `Blocks2.tsx › Passage` bọc cả đoạn trong một `<span>`. Cùng tệp: `Build` gọi báo điểm ngay trong hàm cập nhật state (React cảnh báo "setState in render"), đã đưa ra ngoài.
-- **Ảnh hưởng:** sửa cho cả hai giao diện và khoá tiếng Nhật; chữ, đáp án, điểm không đổi (so 144 bài tập hai bản: khớp).
-- **Bài học:** khối viết cho chữ Latin phải thử lại với `<ruby>`: trong flex hay grid, mỗi thẻ con là một ô riêng.
+### 22/12/2026 — Web (khoá sách) — đoạn bài đọc có chữ in đậm bị xé thành nhiều cột, tràn khỏi màn hình điện thoại (BAIDOCCOT2212)
+- **Triệu chứng:** IELTS Tập 3 Ngày 21, bài đọc ở 390px: tên "Laura Chen", "Ingrid Halvorsen" nằm ngoài mép phải tới 204px; trên máy tính câu văn bị chia thành các cột hẹp.
+- **Nguyên nhân:** `.passagePara` là `display: flex` để đặt nhãn A, B, C cạnh chữ, nhưng chữ được đổ thẳng vào đó. Chỉ cần một cụm `**đậm**` hay `==dạ quang==` là đoạn văn tách thành nhiều phần tử flex.
+- **Cách sửa:** bọc cả đoạn chữ trong một thẻ (`Blocks2.tsx › Passage`). Áp cho mọi khoá, cả hai phong cách.
+- **Ảnh hưởng:** 9 đoạn trong 4 bài IELTS, và mọi bài đọc của khoá tiếng Trung (chữ có pinyin là nhiều `<ruby>`, mỗi từ thành một cột; 390px tràn 356px). Chữ không mất, chỉ sai chỗ.
+- **Bài học:** thẻ flex chứa chữ có định dạng thì luôn bọc chữ trong một thẻ con. Quét mọi trang ở bề ngang điện thoại mới thấy; mẫu thử vài trang thì lọt.
 
 ### 22/12/2026 — Web (khoá tiếng Nhật) — bấm "Về giao diện cũ" rồi không tìm được đường quay lại (PHONGCACH2212)
 - **Triệu chứng:** người học bấm về bản cũ để so, sau đó không thấy nút nào để mở lại bản ga tàu.

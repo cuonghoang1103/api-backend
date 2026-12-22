@@ -76,7 +76,7 @@
 
 /* nội dung bài */
 .coDien.coDien [class*='_note_'] { border: 0; border-top: 1px solid var(--lh-line); border-bottom: 1px solid var(--lh-line); border-radius: 0; background: none; padding: 16px 0; }
-.coDien.coDien [class*='_noteTitle_'] { font-family: var(--cd-chu); font-size: 19px; font-weight: 550; color: var(--lh-ink); }
+.coDien.coDien [class*='_note_'] [class*='_noteTitle_'] { font-family: var(--cd-chu); font-size: 19px; font-weight: 550; color: var(--lh-ink); }
 .coDien.coDien [class*='_note_warn_'] [class*='_noteTitle_'] { color: var(--lh-bad); }
 .coDien.coDien [class*='_watch_'], .coDien.coDien [class*='_noteIcon_'], .coDien.coDien [class*='_recapTitle_'] > [aria-hidden] { display: none; }
 .coDien.coDien [class*='_recap_'] { padding: 18px 22px; border: 0; border-radius: 4px; background: var(--lh-surface-2); box-shadow: none; }

@@ -130,7 +130,7 @@ function Passage({ b }: { b: Extract<Block, { t: 'passage' }> }) {
       {b.paras.map((p, i) => (
         <p key={i} className={s.passagePara}>
           {p.label && <span className={s.paraLabel}>{p.label}</span>}
-          {/* Một mảnh duy nhất: đoạn là hàng flex, để trần thì mỗi chữ có pinyin thành một cột và tràn ngang. */}
+          {/* Đoạn là hàng flex (nhãn | chữ): chữ phải nằm trong MỘT thẻ, không thì mỗi cụm in đậm thành một cột riêng. */}
           <span className="min-w-0"><LoaDoan text={p.text} /><Inline text={p.text} /></span>
         </p>
       ))}

@@ -17,7 +17,6 @@ import {
 } from './chuDanhSachV2';
 import { chiaNhom, goiYBatDau, khopTim, nhomTuUrl, theoNgonNgu } from './nhomLoTrinhV2';
 import { MucDangHocLoTrinhV2, TheLoTrinhV2 } from './TheLoTrinhV2';
-import ToanCanh from '../so-do/ToanCanh';
 
 const LUOI_THE = 'grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4';
 
@@ -135,8 +134,6 @@ export default function TrangLoTrinhV2({
             </ul>
           </section>
         ) : null}
-
-        <ToanCanh ds={all} loading={loading} lang={lang} />
 
         {loading ? (
           <KhungChoLoTrinhV2 c={c} />

@@ -766,7 +766,7 @@ npx next start
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
 <li>Move a heavy client component behind <code>next/dynamic</code> so it loads only when needed.</li>
-<li>Push a <code>'use client'</code> boundary down so a page ships less JS; re-check First Load JS in the build.</li>
+<li>Push a <code>'use client'</code> boundary down so a page ships less JS; re-check the route's size in <code>.next/diagnostics/route-bundle-stats.json</code>.</li>
 <li>Find one large dependency and replace or lazy-load it.</li>
 </ol>
 <p><strong>Done when:</strong> you can reduce client JavaScript with code-splitting and a lower boundary.</p></div>
@@ -900,7 +900,7 @@ npx next start
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
 <li>Chuyển một client component nặng ra sau <code>next/dynamic</code> để nó chỉ tải khi cần.</li>
-<li>Đẩy một ranh giới <code>'use client'</code> xuống để một trang gửi ít JS hơn; kiểm lại First Load JS trong build.</li>
+<li>Đẩy một ranh giới <code>'use client'</code> xuống để một trang gửi ít JS hơn; kiểm lại kích thước route trong <code>.next/diagnostics/route-bundle-stats.json</code>.</li>
 <li>Tìm một dependency lớn và thay hoặc lazy-load nó.</li>
 </ol>
 <p><strong>Đạt khi:</strong> bạn giảm được JavaScript client bằng code-splitting và một ranh giới thấp hơn.</p></div>

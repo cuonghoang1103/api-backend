@@ -4,7 +4,7 @@
  * ràng thì bỏ — hỏi lạc bài tệ hơn không hỏi.
  */
 import { pickLang } from '../../../utils/songNgu.js';
-import { soMu } from './dom.js';
+import { noiMu, soMu } from './dom.js';
 import { laTiengViet } from './rut.js';
 import type { CauHoiBai } from './kieu.js';
 
@@ -15,7 +15,7 @@ export interface BaiTim { id: number; so: string | null; chu: string }
 const GOI_CHU_CAI = /(?:đáp án|phương án|câu|option|answer)\s+[A-E]\b|\b[A-E]\s+(?:và|or|and|hoặc)\s+[A-E]\b|tất cả (?:các )?(?:đáp án|phương án|ý)|all of the above|none of the above/i;
 const BO = new Set('một những được không trong ngoài này kia khi thì là của và cho với các có phải đúng sai nào điều gì vì sao như thế sau trước đây đó dùng chạy viết bài chương câu cách nhất the and for with that this what which when from your you are not how why does'.split(' '));
 /** Quiz viết cả thẻ HTML lẫn dấu ngược: đưa về chữ thường với mã giữa hai dấu `…`. */
-const sach = (s: string) => s.replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, '`$1`').replace(/<br\s*\/?>/gi, ' ').replace(/<(sup|sub)>([^<>]*)<\/\1>/gi, (_, the: string, s: string) => soMu(s, the.toLowerCase() === 'sup')).replace(/<(strong|b|em|i|span|p|u|small)(?:\s[^<>]*)?>([^<>]*)<\/\1>/gi, '$2')
+const sach = (s: string) => noiMu(s.replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, '`$1`').replace(/<br\s*\/?>/gi, ' ').replace(/<(sup|sub)>([^<>]*)<\/\1>/gi, (_, the: string, s: string) => soMu(s, the.toLowerCase() === 'sup'))).replace(/<(strong|b|em|i|span|p|u|small)(?:\s[^<>]*)?>([^<>]*)<\/\1>/gi, '$2')
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const CO_DAU = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i;
 /** Câu tiếng Việt mà lời giải hay cả bộ phương án dài còn nguyên tiếng Anh ⇒ bản dịch thiếu. */

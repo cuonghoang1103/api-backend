@@ -4488,6 +4488,6 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 ## 23/12/2026 — Bảng xem trước của bài: số mũ và chỉ số dưới bị nuốt, 2^(32−p) thành "232−p" (SOMU2312)
 - **Triệu chứng:** bài Mạng 2.1 ghi "số host dùng được = 232−p − 2"; Toán ghi "(xn)′ = nxn−1"; Xác suất ghi "P(B | Ei)". Ngoài ra "optional chaining ?." thành "chaining?.", "UPDATE ... WHERE" thành "UPDATE... WHERE".
 - **Nguyên nhân:** `src/services/course/xemTruoc/dom.ts` ghép chữ trong `<sup>`, `<sub>` như chữ thường; `gon()` coi `?.`, `??`, `...` là dấu câu.
-- **Cách sửa:** `soMu()` ghi 2⁵³, x₁ khi toàn số, còn lại ghi `^` và `_` (2^(32−p), e^x, x_i); dùng cả ở `cauHoi.ts`. `gon()` chừa các ký hiệu trên ra. Thêm một phép thử.
+- **Cách sửa:** `soMu()` ghi 2⁵³, x₁ khi toàn số, còn lại ghi `^` và `_` (2^(32−p), e^x, x_i); dùng cả ở `cauHoi.ts`. `gon()` chừa các ký hiệu trên ra. Thêm một phép thử. Bản soát thêm: chữ dính ngay sau chỉ số thì chèn "·" hoặc dấu cách (`noiMu()`: z_α·σ, log_b a, ∫_a^b e^x dx), bỏ trần 24 ký tự, chỉ số "th" như V_th không còn bị coi là "1st".
 - **Ảnh hưởng:** 996 lượt rút của các môn toán, xác suất, vật lý, mạng hiện sai công thức; so 93.640 lượt trước và sau, không mất chữ nào, hai bài thêm được một mục. Cần chạy lại bước đổ bảng xem trước.
 - **Bài học:** đưa HTML về chữ thường thì thẻ nào mang nghĩa phải đổi sang ký hiệu tương đương, không bỏ đi.

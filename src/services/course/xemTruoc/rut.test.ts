@@ -163,5 +163,10 @@ test('số mũ, chỉ số dưới và ký hiệu có dấu chấm hỏi không 
   const r = (s: string) => rutXemTruoc(`<h3>📌 Tóm tắt</h3><ul><li>${s}</li></ul>`).namDuoc[0];
   assert.equal(r('2<sup>32−p</sup> − 2 host, 2<sup>53</sup>, log<sub>2</sub> n'), '2^(32−p) − 2 host, 2⁵³, log₂ n');
   assert.equal(r('e<sup>−x</sup>, A<sup>T</sup>, x<sub>i</sub>, x<sub>n−1</sub>, H<sub>max</sub>, f<sup>(k)</sup>'), 'e^(−x), A^T, x_i, x_(n−1), H_max, f^(k)');
+  // Chữ ngay sau chỉ số thì phải ngăn ra, không thì đọc thành một chỉ số dài.
+  assert.equal(r('z<sub>α</sub>σ/√n, k<sub>B</sub>T/q, A<sup>T</sup>A, V<sub>th</sub>I, x<sub>i</sub>x<sub>j</sub>'), 'z_α·σ/√n, k_B·T/q, A^T·A, V_th·I, x_i·x_j');
+  assert.equal(r('H<sub>2</sub>O, x<sub>12</sub>, 2<sup>n</sup> log n, x<sub>i</sub><sup>2</sup>, x<sub>i</sub> là số, f<sub>X</sub>(x), e<sup>−x</sup>y'), 'H₂O, x₁₂, 2ⁿ log n, x_i², x_i là số, f_X(x), e^(−x)y');
+  assert.equal(r('log<sub>b</sub>a, Σ<sub>i</sub>x<sub>i</sub>, ∫<sub>a</sub><sup>b</sup>e<sup>x</sup>dx'), 'log_b a, Σ_i x_i, ∫_a^b e^x dx');
+  assert.equal(r("σ<sub>cid='DBI202' AND cid='CSD201'</sub>(R)"), "σ_(cid='DBI202' AND cid='CSD201')(R)");
   assert.equal(r('ngày 1<sup>st</sup>, chuỗi optional chaining ?. và a ?? b, rồi spread ... xong !'), 'ngày 1st, chuỗi optional chaining ?. và a ?? b, rồi spread ... xong!');
 });

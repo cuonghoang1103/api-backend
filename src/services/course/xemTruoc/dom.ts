@@ -33,20 +33,35 @@ const MU: Record<string, string> = { '+': '⁺', '-': '⁻', '−': '⁻', '(': 
 /**
  * Số mũ và chỉ số dưới ghi bằng chữ thường: mất thẻ là sai nghĩa, 2<sup>32−p</sup> không được thành "232−p".
  * Toàn số thì dùng ký tự nhỏ (2⁵³, x₁), còn lại ghi ^ và _ (2^(32−p), e^x, x_i). "1st", dấu chú thích thì để nguyên.
+ * Dạng không có ngoặc mang theo MOC ở cuối; `noiMu` đổi MOC thành dấu ngăn khi chữ ngay sau sẽ dính vào.
  */
+const MOC = '\ue000';
 export function soMu(s: string, tren: boolean): string {
-  const t = s.trim();
-  if (!t || /^(?:st|nd|rd|th|TM|SM|[^\p{L}\p{N}∞+\-−]+)$/u.test(t) || t.length > 24) return s;
+  const t = noiMu(s).trim();
+  if (!t || (tren && /^(?:st|nd|rd|th|TM|SM)$/.test(t)) || /^[^\p{L}\p{N}∞+\-−]+$/u.test(t)) return s;
   if (tren ? /^[\d+\-−()n]+$/.test(t) : /^\d+$/.test(t)) return t.replace(/./gu, (c) => (/\d/.test(c) ? (tren ? '⁰¹²³⁴⁵⁶⁷⁸⁹' : '₀₁₂₃₄₅₆₇₈₉')[Number(c)]! : MU[c] ?? c));
   const dau = tren ? '^' : '_';
-  return t.length === 1 || /^\(.*\)$/.test(t) || (!tren && /^[\p{L}\p{N}]+$/u.test(t)) ? dau + t : `${dau}(${t})`;
+  if (/^\([^()]*\)$/.test(t)) return dau + t;
+  return t.length === 1 || (!tren && /^[\p{L}\p{N}]+$/u.test(t)) ? dau + t + MOC : `${dau}(${t})`;
+}
+
+/** z_ασ đọc thành một chỉ số "ασ": chèn "·" (z_α·σ). Sau log, max, Σ, ∫ và trước dx thì đó không phải phép nhân, chèn dấu cách. */
+const PHEP = /(?:(?<!\p{L})(?:log|lg|lim|max|min|sup|inf|proj|comp|orth|prox|argmax|argmin)|[Σ∑∏∫⋃⋂])(?:[_^](?:\([^()]*\)|[\p{L}\p{N}∞]+)|[⁰¹²³⁴-⁹₀-₉ⁿ⁺⁻])*$/u;
+export function noiMu(s: string): string {
+  if (!s.includes(MOC)) return s;
+  const khuc = s.split(MOC);
+  return khuc.reduce((truoc, sau) => {
+    if (!/^(?!ⁿ)[\p{L}\p{Nd}Σ∑√]/u.test(sau)) return truoc + sau;
+    return truoc + (PHEP.test(truoc) || /^d\p{L}(?!\p{L})/u.test(sau) ? ' ' : '·') + sau;
+  });
 }
 
 /** Chữ thô, giữ nguyên xuống dòng (cho khối mã, kết quả terminal). */
-export function chuTho(n: Nut | { childNodes: Nut[] }): string {
+export const chuTho = (n: Nut | { childNodes: Nut[] }): string => noiMu(tho(n));
+function tho(n: Nut | { childNodes: Nut[] }): string {
   if ('value' in n && typeof n.value === 'string') return n.value;
   if ('tagName' in n && n.tagName === 'br') return '\n';
-  const s = 'childNodes' in n ? n.childNodes.map(chuTho).join('') : '';
+  const s = 'childNodes' in n ? n.childNodes.map(tho).join('') : '';
   return 'tagName' in n && (n.tagName === 'sup' || n.tagName === 'sub') ? soMu(s, n.tagName === 'sup') : s;
 }
 
@@ -68,7 +83,7 @@ function gom(n: Nut | { childNodes: Nut[] }, ma: boolean): string {
 // "tệp .class", "mục :root": dấu chấm hay hai chấm mở đầu một tên thì khoảng trắng trước nó là của bài.
 // "optional chaining ?.", "spread ...", "a ?? b": ký hiệu, không phải dấu câu, nên giữ dấu cách.
 // Đoạn mã giữa hai dấu ` thì để nguyên: `COPY . .` không được thành `COPY..`.
-const gon = (s: string) => s.replace(/[\s\u00a0]+/g, ' ').split(/(`[^`]*`)/)
+const gon = (s: string) => noiMu(s).replace(/[\s\u00a0]+/g, ' ').split(/(`[^`]*`)/)
   .map((x, i) => (i % 2 ? x : x.replace(/ ([,;)]|[!?](?![.?=])|[.:](?![\p{L}\p{N}_.:=]))/gu, '$1'))).join('').trim();
 /** Chữ một dòng, không đánh dấu mã. */
 export const chu = (n: The | { childNodes: Nut[] } | null | undefined): string => (n ? gon(gom(n, false)) : '');

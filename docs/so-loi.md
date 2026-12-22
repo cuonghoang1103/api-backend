@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — App iPad — bộ kiểm báo đạt khi chạy 0 bài thử; bản sửa dở lọt vào iPad (IPADCAI2312)
+- **Triệu chứng:** 05:33 iPad nhận bản 0.1.0 (1) dựng từ mã chưa commit; 06:12 chặng "mở lại sau cài đè" báo đạt mà không có bài nào chạy.
+- **Nguyên nhân:** script cài dựng thẳng từ thư mục đang sửa và không xem cây sạch; `xcodebuild` in `TEST EXECUTE SUCCEEDED` cả khi lọc ra 0 bài. Bài thử "xuất" chỉ tìm chữ "Đã xuất xong" nên bỏ qua lỗi lưu vào Tệp.
+- **Cách sửa:** `cai-ipad.sh` đòi cây sạch, đúng SHA đã qua đủ chặng; mỗi bài phải có kết quả riêng; bài thử kiểm tệp lưu ra (tồn tại, số khung, thời lượng), app hiện phiên bản và SHA.
+- **Ảnh hưởng:** iPad của chủ máy có một bản thử, chưa có dự án nào trong đó.
+- **Bài học:** đếm số bài đã chạy rồi mới tin "đạt"; kiểm kết quả thật, đừng tìm chữ trên màn hình.
+
 ### 23/12/2026 — Khoá học — 179 link trong bài trỏ tới tệp chưa từng có trên kho (LINKHONG2312)
 - **Triệu chứng:** rà gần 270.000 link: 2 gói lab, 25 slide bài mở đầu khoá AI Coding, 62 slide khoá Authentication và TypeScript, 90 hình minh hoạ (WDP301, MMA301, Web Security…) là 404.
 - **Nguyên nhân:** ba kiểu khác nhau: soạn xong quên tải lên; phần giảng có nhiều mục hơn bộ slide; đặt sẵn thẻ ảnh rồi không vẽ. Không có bước nào đối chiếu link với kho.

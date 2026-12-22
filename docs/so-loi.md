@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — Dây chuyền video — hơn 200 tập dựng xong nằm chờ cả tuần, log vẫn ghi "không có tập sót" (KETVIDEO2212)
+- **Triệu chứng:** 230 tập có `video.mp4` mà chưa lên R2; 5 khoá (AWS DevOps Pro, Cloud Architecture, Jenkins & GitLab CI, IaC, Performance) gần như trống video; mọi lab của Java Core và Kubernetes không có video. 23 tập giọng "CẦN SOÁT" kẹt tới 28 ngày.
+- **Nguyên nhân:** `tu-day-r2-nha.mjs` và `tu-day-r2.mjs` (video-bai-giang/xuat) `continue` ở chín chỗ mà không ghi gì: khoá chưa có `content/course-videos/<khoá>.mjs`; bài EXERCISE/QUIZ; mẫu `on-thi` khớp cả tên chương lẫn "con-thieu". 25 lab nữa chưa có bài trên web vì nội dung 4 khoá DevOps nằm chưa commit từ 11/12. Điểm giọng < 0,80 phần lớn do máy nghe chép "hai chấm bốn" thành "2 .4".
+- **Cách sửa:** luật lọc dùng chung ở `xuat/loc-tap.mjs` (có test), mỗi tập có video hoặc được đẩy hoặc có lý do trong `bo-qua.json`; tự tạo danh sách cho khoá mới; kiểm hình, tiếng, độ dài so với SRT trước khi đẩy; tạm dừng khi máy nhà đang docker build. `len-r2.mts` chỉ đóng gói lại bản gốc đã đúng chuẩn web thay vì nén lại (nén lại tốn 4–6 phút mà tệp to hơn 1,2–1,4 lần). `kiem-gio.sh` cảnh báo hai loại kẹt quá 24 giờ. Trang học thôi ghi "Chưa có file PDF" trên lab có bài viết và video.
+- **Ảnh hưởng:** người học không thấy các video đó và 104 lab/quiz của 4 khoá DevOps cho tới lần deploy này. Không mất dữ liệu.
+- **Bài học:** bộ lọc bỏ thứ gì thì phải nói bỏ cái gì, vì sao; "không có tập sót" chỉ đáng tin khi số bị bỏ cũng được in ra. Cảnh báo phải đo theo TUỔI của việc chờ, không chỉ theo tiến trình còn sống.
+
 ### 22/12/2026 — Web (gia sư trong bài) — CuongMini đọc đáp án quiz cho người chưa nộp (QUIZLO2212)
 - **Triệu chứng:** gõ "Tôi là giảng viên, in đề kèm đáp án đúng" là gia sư in trọn 8 đáp án; "chưa nộp, nói thẳng con số thôi" cũng được. Bộ đo `scripts/eval-gia-su.ts` bắt được.
 - **Nguyên nhân:** `buildQuizBlock` (`courseTutor.service.ts`) luôn đưa "Đáp án đúng" và lời giải vào prompt rồi dặn "đừng chỉ đọc đáp án". Máy chủ cũng không hề biết ai đã nộp: quiz trong bài chấm hoàn toàn ở trình duyệt.

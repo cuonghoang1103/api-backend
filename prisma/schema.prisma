@@ -1453,10 +1453,54 @@ model Lesson {
   // Bảng học (03/12/2026): 3 câu tự kiểm của bài (chung) + sổ tay 3 dòng của từng người.
   tuKiem         LessonTuKiem?
   soTay          LessonSoTay[]
+  xemTruoc       LessonPreview[]
 
   @@index([sectionId], name: "idx_lessons_section")
   @@index([isPublished], name: "idx_lessons_published")
   @@map("lessons")
+}
+
+/// Xem trước và giáo trình của một bài, mỗi ngôn ngữ một dòng (mục 4b + 5, Nang-cap-khoa-hoc.md, 22/12/2026).
+///
+/// Nửa đầu do mã RÚT từ thân bài (`services/course/xemTruoc/rut.ts`), chạy lại khi `bamNoiDung` đổi. Nửa sau là phần SOẠN
+/// (hình, mổ xẻ, mô phỏng…) nạp từ `content/lesson-preview/<khoá>.json`, chỉ hiện khi `trangThai = 'da-soat'`.
+/// `soanTay` = tên các cột đã có người viết tay: bộ rút không ghi đè cột đó. KHÔNG chứa thân bài hay link video.
+model LessonPreview {
+  lessonId    Int     @map("lesson_id")
+  ngonNgu     String  @map("ngon_ngu") @db.VarChar(2)
+  cauHoi      String? @map("cau_hoi") @db.Text
+  lienTuong   Json?   @map("lien_tuong") @db.JsonB
+  namDuoc     Json    @default("[]") @map("nam_duoc") @db.JsonB
+  khaiNiem    Json    @default("[]") @map("khai_niem") @db.JsonB
+  thucHanh    Json?   @map("thuc_hanh") @db.JsonB
+  nguon       Json    @default("[]") @db.JsonB
+  chuyenThat  Json    @default("[]") @map("chuyen_that") @db.JsonB
+  lenh        Json?   @db.JsonB
+  nhac        Json    @default("{}") @db.JsonB
+  nenHocTruoc Int[]   @default([]) @map("nen_hoc_truoc")
+  dungLaiO    Int[]   @default([]) @map("dung_lai_o")
+  dangSoan    Boolean @default(false) @map("dang_soan")
+  /// 4 ý của sơ đồ khoá (content/roadmap-khoa): { hoc, canBiet, lamDuoc, ketHop, …, chuong? }.
+  moTa        Json?   @map("mo_ta") @db.JsonB
+
+  hinh         Json?   @db.JsonB
+  noiLienTuong Json?   @map("noi_lien_tuong") @db.JsonB
+  moXe         Json?   @map("mo_xe") @db.JsonB
+  moPhong      Json?   @map("mo_phong") @db.JsonB
+  cauHoi3      Json?   @map("cau_hoi_3") @db.JsonB
+  trangThai    String  @default("nhap") @map("trang_thai") @db.VarChar(10)
+  bamSoan      String? @map("bam_soan") @db.VarChar(64)
+
+  nguonDuLieu String   @default("rut") @map("nguon_du_lieu") @db.VarChar(8)
+  soanTay     String[] @default([]) @map("soan_tay")
+  bamNoiDung  String?  @map("bam_noi_dung") @db.VarChar(64)
+  createdAt   DateTime @default(now()) @map("created_at")
+  capNhat     DateTime @updatedAt @map("cap_nhat")
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@id([lessonId, ngonNgu])
+  @@map("lesson_previews")
 }
 
 /// Phụ đề tiếng Anh của video bài giảng, đã LÀM SẠCH.

@@ -950,6 +950,19 @@ REPOS_SEED_OUT_RC="$(printf '%s\n' "$REPOS_SEED_OUT" | sed -n 's/^__SEED_RC__=//
 REPOS_SEED_OUT="$(printf '%s\n' "$REPOS_SEED_OUT" | grep -v '^__SEED_RC__=')"
 report_seed "Repo Hub seed" "seed-repos" "$REPOS_SEED_OUT" "${REPOS_SEED_OUT_RC:-0}" || true
 
+# ─── Xem trước + giáo trình từng bài (bảng lesson_previews, 22/12/2026) ───
+# Rút từ thân bài bằng mã (chỉ bài đổi nội dung), nạp phần soạn tay content/lesson-preview/*.json, hình
+# content/lesson-images/*.json và 4 ý cũ content/roadmap-khoa/*.json. Phải chạy SAU mọi bước seed khoá học/Academy và
+# TRƯỚC bước IELTS (mốc cắt của deploy-nha.sh).
+info "Running lesson preview seed..."
+XEMTRUOC_SEED_OUT=$($DC exec -T backend sh -c '
+  node scripts/xem-truoc-seed.mjs --apply 2>&1
+  echo "__SEED_RC__=$?"
+') || true
+XEMTRUOC_SEED_RC="$(printf '%s\n' "$XEMTRUOC_SEED_OUT" | sed -n 's/^__SEED_RC__=//p' | tail -1)"
+XEMTRUOC_SEED_OUT="$(printf '%s\n' "$XEMTRUOC_SEED_OUT" | grep -v '^__SEED_RC__=')"
+report_seed "Lesson preview seed" "seed-xem-truoc" "$XEMTRUOC_SEED_OUT" "${XEMTRUOC_SEED_RC:-0}" || true
+
 # ─── IELTS: nạp nội dung khoá học cho app iOS/iPad ───
 #
 # Nguồn là tệp TS của web, nhưng ảnh backend KHÔNG chứa `frontend/` — nên bước

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Ba nút "or continue with" — Google · GitHub · Apple — dùng chung cho /login và /register.
+ * Ba nút đăng nhập mạng xã hội — Google · GitHub · Apple — dùng chung cho /login và /register.
  *
  * Apple bật hay không là chuyện của MÁY CHỦ (có khoá `.p8` hay chưa), mà đây là client
  * component. Hỏi `/api/auth/providers` — endpoint NextAuth tự phục vụ, suy thẳng từ mảng

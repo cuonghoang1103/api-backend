@@ -5,6 +5,62 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — Web (Phòng thi) — xem lại bài thi cũ không thấy mình đã chọn gì (WEB-47)
+- **Triệu chứng:** lượt thi 7/30 điểm nhưng trang xem lại không đánh dấu câu nào; 6 trong 40 lượt của một tài khoản như vậy.
+- **Nguyên nhân:** tới 09/11/2026 `academy-seed-exam.mjs` xoá rồi tạo lại câu mỗi deploy nên mã câu đổi, còn `answers` và `feedback.perQuestion` giữ mã cũ; `buildReview` tra theo mã nên ra null. Sau 09/11 seed ghép theo vị trí: chèn một câu ở đầu là mọi mã phía sau trỏ sang câu khác.
+- **Cách sửa:** lượt mới lưu ảnh chụp đề (`exam_attempts.de_chup`). Lượt cũ ghép lúc đọc theo thứ tự câu (`exam/ghepLuotCu.ts`), đối chiếu lịch sử đề trong git (`content/exams/_lich-su-de.json`) và đúng/sai đã lưu; không chắc thì nói "không khôi phục được". Seed ghép câu theo nội dung trước, vị trí sau.
+- **Ảnh hưởng:** chỉ phần xem lại; điểm đã lưu không đổi, không ghi gì vào lượt cũ. Có migration thêm một cột cho phép NULL.
+- **Bài học:** kết quả đã chốt phải mang theo thứ nó nói tới. Trỏ bằng mã sang nội dung còn sửa được thì sớm muộn cũng trỏ sai.
+
+### 22/12/2026 — Web (đề thi, bài học) — câu hỏi cụt ở dấu "<" (WEB-48)
+- **Triệu chứng:** `/exam/112` câu 2 dừng ở `(x`, mất cả mệnh đề (N) nên không làm được; `ArrayList<String>` hiện thành `ArrayList`.
+- **Nguyên nhân:** đề lưu `x<y` nguyên văn. Trình duyệt và DOMPurify đọc `<y)]$ …` là một thẻ lạ rồi nuốt tới dấu ">" kế tiếp hoặc tới hết chuỗi. Dữ liệu nguồn không hỏng.
+- **Cách sửa:** `lib/dauNhoHon.ts` đổi "<" không mở thẻ HTML thật thành `&lt;` trước khi DOMPurify chạy, ở cả hai hàm `sanitizeHtml`. Chỗ bóc chữ gửi AI dùng `RE_THE_HTML`. Bốn lời giải có tiền tệ `$3,300` bị ghép nhầm thành công thức: bọc dấu `$` vào thẻ riêng.
+- **Ảnh hưởng:** 219 câu hỏi và tiêu chí chấm trong 1.478 tệp đề hiện thiếu chữ; không câu nào cụt từ nguồn. Bộ lọc XSS giữ nguyên, có test.
+- **Bài học:** bộ lọc HTML chỉ đúng khi đầu vào là HTML. Chữ thường có "<" phải thoát trước. Quét lại bằng `scripts/quet-dau-nho-hon.mts`.
+
+### 22/12/2026 — Web (phỏng vấn, trợ giảng) — chữ gần như tàng hình ở nền sáng (WEB-46)
+- **Triệu chứng:** câu hỏi và đáp án mẫu ở `/interview/session` và `/report` xám nhạt trên nền trắng, tương phản khoảng 1,2:1.
+- **Nguyên nhân:** khối `.case-study-body` trong `globals.css` viết cứng màu cho nền tối, mà `Markdown.tsx` dùng nó ở mọi nơi. Thêm các tông `amber-300`, `emerald-400` ở trang phỏng vấn.
+- **Cách sửa:** đổi sang biến chủ đề; khối code giữ nền tối riêng; màu điểm dùng `--tone-*`; `--tone-yellow` nền sáng đậm hơn vì chỉ đạt 4,39:1.
+- **Ảnh hưởng:** mọi nơi dùng `Markdown`: phỏng vấn, trợ giảng Code Lab, học tập, dự án. Nền tối gần như không đổi.
+- **Bài học:** sửa ở lớp dùng chung, và để test tính tương phản từ chính CSS (`tuongPhanNoiDung.test.ts`).
+
+### 22/12/2026 — Web (phỏng vấn) — câu đúng 43 điểm, câu cố ý sai 54 (WEB-24)
+- **Triệu chứng:** trả lời tiếng Việt đúng vẫn báo thiếu "message passing", "FIFO"; câu sai được tính "microtask" dù không viết từ đó; báo cáo ghi "0 lỗi kiến thức" và "Bạn tự chấm 0/100" khi chưa tự chấm.
+- **Nguyên nhân:** máy dò theo bảng từ, từ nào chưa có trong bảng là thiếu; đồng nghĩa riêng của câu khai cả từ liên quan (`microtask: ['promise']`); trang gọi tự chấm với bảng điểm rỗng và máy chủ lưu 0.
+- **Cách sửa:** thêm 147 khái niệm, nhận `postMessage` cho `parentPort.postMessage`, lọc đồng nghĩa lỏng, bắt câu nói ngược thứ tự của đáp án mẫu. Phiên không có AI chấm chỉ ghi "Phủ ý x%", không xếp loại, không đề xuất tuyển.
+- **Ảnh hưởng:** ba câu đã báo đạt. Trên bộ câu viết sau khi chốt máy, câu đúng từ 60 điểm chỉ tăng từ 2/10 lên 3/10: dò từ không phân biệt được đúng sai.
+- **Bài học:** đo trên câu chưa dùng lúc chỉnh. Con số không đo được kiến thức thì đừng gọi nó là điểm.
+
+### 22/12/2026 — Web (CT Work) — mở board gọi trùng tin nhắn, thông báo, cài đặt (WEB-41)
+- **Triệu chứng:** một lần mở board 44 lượt gọi, trong đó notifications 4, board 3, preferences, online, unread mỗi thứ 2.
+- **Nguyên nhân:** `init` và sự kiện `connect` cùng báo "đã nối" cho một lần nối đầu ⇒ `batKip()` tải lại hết ngay sau lần tải đầu và xoá luôn bản nhớ gộp. Chuông của site và hộp thông báo CT Work mỗi nơi tự hỏi.
+- **Cách sửa:** chỉ bắt kịp khi thật sự đã đứt hoặc dữ liệu đã cũ quá 5 giây; board cũng vậy; thêm thông báo vào bảng gộp lượt gọi, realtime báo tin mới thì quên bản nhớ.
+- **Ảnh hưởng:** số lượt gọi lúc mở trang. Nối lại sau khi đứt vẫn tải đủ.
+- **Bài học:** "nối lại" phải dựa vào sự kiện đứt, không dựa vào "đã từng nối".
+
+### 22/12/2026 — API khoá học — `?limit=` bị bỏ qua (WEB-42)
+- **Triệu chứng:** `GET /api/v1/courses?limit=1` vẫn trả 12 khoá.
+- **Nguyên nhân:** đường này chỉ đọc `size`; `size=abc` thì thành NaN.
+- **Cách sửa:** `limit` là tên khác của `size`, có cả hai thì `size` thắng, số lạ về 12.
+- **Ảnh hưởng:** app cũ không truyền hoặc truyền `size` chạy như trước.
+- **Bài học:** tham số không nhận thì nên nhận tên phổ biến của nó, đừng im lặng bỏ qua.
+
+### 22/12/2026 — CV Builder — CV tiếng Việt bị tách sai mục, đọc sót số liệu (WEB-50)
+- **Triệu chứng:** "Ngôn ngữ" thành kỹ năng, "Công ty Ví Dụ ()", mất địa điểm, Intern mà cấp MID, "từ 1,8 giây xuống 0,4 giây" bị chê chưa có kết quả.
+- **Nguyên nhân:** `\b` của JavaScript chỉ biết chữ ASCII: sau "ữ", "ệ", "ỉ" không có ranh giới nên tiêu đề không bao giờ khớp; chữ "i" cuối của "tải" lại bị coi là đại từ "I". Đơn vị và động từ chỉ có tiếng Anh.
+- **Cách sửa:** ranh giới theo `\p{L}`, chuẩn hoá NFC, dọn ngoặc sau khi tách ngày và GPA, nhận địa danh, đoán cấp độ từ chức danh, thêm đơn vị và động từ tiếng Việt.
+- **Ảnh hưởng:** chỉ lần nhập mới và lần soát mới; CV đã lưu không đổi. Bộ đo 50 câu tiếng Anh vẫn 100%.
+- **Bài học:** regex cho tiếng Việt thì không dùng `\b` và `\w`.
+
+### 22/12/2026 — Web (tiếng Nhật và các khoá kiểu sách) — tải lại là mất đáp án đã làm (WEB-51)
+- **Triệu chứng:** gõ xong bài điền, tải lại thì ô trống hết, chỉ còn điểm; không có chỗ xoá điểm.
+- **Nguyên nhân:** đáp án chỉ nằm trong state của từng khối; `useTienDo` chỉ lưu điểm phần trăm và không có lệnh xoá.
+- **Cách sửa:** `sach-hoc/nhoBaiLam.ts` nhớ bài làm trên máy, kèm dấu của đề để đề đổi thì bỏ bản cũ; nút "Xoá điểm và làm lại" ở cuối bài xoá cả trên máy chủ.
+- **Ảnh hưởng:** mọi khoá dùng chung khung (Dekiru, IELTS, tiếng Trung). Đáp án không đồng bộ giữa các máy, điểm thì có.
+- **Bài học:** thứ người học gõ ra phải sống qua một lần tải lại trang.
+
 ### 22/12/2026 — App desktop (CV, Sổ tay, Ghi nhanh) — sắp thành tiếng Anh hết ở bản kế tiếp vì app không có cookie ngôn ngữ (DNAPP2212)
 - **Triệu chứng:** bắt được lúc soát, chưa tới tay người dùng: sau đợt hai ngôn ngữ, app desktop đặt tiếng Việt vẫn sẽ hiện "Notebook", "Save", "New page".
 - **Nguyên nhân:** `frontend/src/lib/dichKhu.ts` đọc cookie `locale` và dựa vào `LocaleProvider` để vẽ lại. App chạy ở `app://` không giữ cookie, cũng không có provider ⇒ luôn rơi về tiếng Anh.

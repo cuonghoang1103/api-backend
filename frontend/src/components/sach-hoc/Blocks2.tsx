@@ -16,6 +16,7 @@ import { DemDocCau } from './DemDocCau';
 import dynamic from 'next/dynamic';
 import { Inline, Kj } from './Blocks';
 import { useCourse, useTutor } from './tutorContext';
+import { useBanNho } from './nhoBaiLam';
 import HandEssay from './HandEssay';
 import WriteBlock from './WriteBlock';
 import { useMicro } from './useMicro';
@@ -515,16 +516,18 @@ function Speak({ b }: { b: Extract<Block, { t: 'speak' }> }) {
 
 /* ── Ghép câu ─────────────────────────────────────────────────────────── */
 
-function BuildItem({ it, n, onDone }: { it: Extract<Block, { t: 'build' }>['items'][number]; n: number; onDone: (ok: boolean) => void }) {
+type XepDo = { picked: number[]; res: boolean | null };
+function BuildItem({ it, n, cu, onDoi, onDone }: { it: Extract<Block, { t: 'build' }>['items'][number]; n: number; cu?: XepDo; onDoi: (x: XepDo) => void; onDone: (ok: boolean) => void }) {
   // Xáo một lần theo chữ của câu — ổn định giữa các lần vẽ, khác nhau giữa các câu.
   const [order] = useState(() => it.chips.map((c, i) => ({ c, i, k: Math.sin((i + 1) * (n + 3) * 7.13) })).sort((a, b) => a.k - b.k));
-  const [picked, setPicked] = useState<number[]>([]);
-  const [res, setRes] = useState<boolean | null>(null);
+  const [picked, setPicked0] = useState<number[]>(cu?.picked ?? []);
+  const [res, setRes0] = useState<boolean | null>(cu?.res ?? null);
+  const dat = (p: number[], r: boolean | null) => { setPicked0(p); setRes0(r); onDoi({ picked: p, res: r }); };
   const text = picked.map((i) => it.chips[i]);
   const joined = (a: string[]) => a.join('').replace(/\s+/g, '');
   const check = () => {
     const ok = [it.answer, ...(it.alt ?? [])].some((a) => joined(a) === joined(text));
-    setRes(ok);
+    dat(picked, ok);
     onDone(ok);
     if (ok) play({ text: it.answer.join('') });
   };
@@ -533,21 +536,21 @@ function BuildItem({ it, n, onDone }: { it: Extract<Block, { t: 'build' }>['item
       <div className={s.qText}><span className={s.qNum}>{n}</span>{it.vi}</div>
       <div className={s.buildLine} aria-label="Câu bạn ghép">
         {picked.length ? picked.map((i, k) => (
-          <button key={k} type="button" className={`${s.chipJa} ${s.chipOn}`} onClick={() => { setPicked(picked.filter((_, x) => x !== k)); setRes(null); }}>
+          <button key={k} type="button" className={`${s.chipJa} ${s.chipOn}`} onClick={() => dat(picked.filter((_, x) => x !== k), null)}>
             <Inline text={it.chips[i]} />
           </button>
         )) : <span className={s.muted} style={{ fontSize: 14 }}>Bấm các mảnh bên dưới theo đúng thứ tự…</span>}
       </div>
       <div className={s.buildBank}>
         {order.map(({ c, i }) => (
-          <button key={i} type="button" className={s.chipJa} disabled={picked.includes(i)} onClick={() => { setPicked([...picked, i]); setRes(null); }}>
+          <button key={i} type="button" className={s.chipJa} disabled={picked.includes(i)} onClick={() => dat([...picked, i], null)}>
             <Inline text={c} />
           </button>
         ))}
       </div>
       <div className={s.qRow}>
         <button type="button" className={s.btn} disabled={!picked.length} onClick={check}>Kiểm tra</button>
-        <button type="button" className={s.btnGhost} onClick={() => { setPicked([]); setRes(null); }}><RotateCcw size={14} /> Xếp lại</button>
+        <button type="button" className={s.btnGhost} onClick={() => dat([], null)}><RotateCcw size={14} /> Xếp lại</button>
       </div>
       {res !== null && (
         <div className={`${s.feedback} ${res ? s.good : s.bad}`}>
@@ -562,7 +565,10 @@ function BuildItem({ it, n, onDone }: { it: Extract<Block, { t: 'build' }>['item
 
 function Build({ b }: { b: Extract<Block, { t: 'build' }> }) {
   const tutor = useTutor();
-  const [done, setDone] = useState<Record<number, boolean>>({});
+  const { cu, nho } = useBanNho<{ done: Record<number, boolean>; xep: Record<number, XepDo> }>(b.id, b.items);
+  const [done, setDone] = useState<Record<number, boolean>>(cu.done ?? {});
+  const [xep, setXep] = useState<Record<number, XepDo>>(cu.xep ?? {});
+  nho({ done, xep }, !Object.keys(done).length && !Object.values(xep).some((x) => x.picked.length));
   const right = Object.values(done).filter(Boolean).length;
   return (
     <div className={s.quiz} id={`bt-${b.id}`}>
@@ -573,6 +579,8 @@ function Build({ b }: { b: Extract<Block, { t: 'build' }> }) {
           key={i}
           it={it}
           n={i + 1}
+          cu={cu.xep?.[i]}
+          onDoi={(x) => setXep((m) => ({ ...m, [i]: x }))}
           onDone={(ok) => setDone((d) => {
             const next = { ...d, [i]: ok };
             if (Object.keys(next).length === b.items.length) {
@@ -594,9 +602,11 @@ const bare = (t: string) => t.replace(/\{([^|}]+)\|[^}]+\}/g, '$1');
 function ReadKanji({ b }: { b: Extract<Block, { t: 'readkanji' }> }) {
   const tutor = useTutor();
   // Hàng đợi: câu "chưa đọc được" quay lại cuối lượt cho tới khi đọc được.
-  const [queue, setQueue] = useState<number[]>(() => b.items.map((_, i) => i));
+  const { cu, nho } = useBanNho<{ queue: number[]; first: Record<number, boolean> }>(b.id, b.items);
+  const [queue, setQueue] = useState<number[]>(() => cu.queue ?? b.items.map((_, i) => i));
   const [shown, setShown] = useState(false);
-  const [first, setFirst] = useState<Record<number, boolean>>({});
+  const [first, setFirst] = useState<Record<number, boolean>>(cu.first ?? {});
+  nho({ queue, first }, !Object.keys(first).length);
   const cur = queue[0];
   const doneAll = queue.length === 0;
   const mark = (ok: boolean) => {

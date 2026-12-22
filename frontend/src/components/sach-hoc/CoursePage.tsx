@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Check, List, X, Clock, CalendarDays, BookOpen, Wrench } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, List, X, Clock, CalendarDays, BookOpen, Wrench, RotateCcw } from 'lucide-react';
 import api from '@/lib/api';
 import RobotAI from '@/components/academy/RobotAI';
 import { useLangUser } from '@/components/language/primitives';
@@ -13,6 +13,7 @@ import { Blocks, Inline } from './Blocks';
 import { GiaSu, type Turn } from './GiaSu';
 import { docLichSu, ghiLichSu, khoaLichSu, vaLuot } from './lichSuGiaSu';
 import { TutorCtx, CourseCtx, type TutorAsk } from './tutorContext';
+import { quenBaiLam } from './nhoBaiLam';
 import { setDefaultVoice, AI_TIMEOUT, getRate, setRate, onRate, stopAudio } from './audio';
 import { useTienDo } from './useTienDo';
 import { TongQuanBuoi, KeHoach, dayDone } from './TongQuan';
@@ -196,6 +197,7 @@ export default function CoursePage({ course, lessonExtra }: {
   const [tick, setTick] = useState(0);
   const [loadErr, setLoadErr] = useState<number | null>(null);
   const [retry, setRetry] = useState(0);
+  const [luotLam, setLuotLam] = useState(0);
   const dayN = day?.n;
   useEffect(() => {
     if (!dayN) return;
@@ -396,6 +398,15 @@ export default function CoursePage({ course, lessonExtra }: {
     );
   };
 
+  // Bài tập có điểm trong bài đang mở — để "Xoá điểm và làm lại" chỉ đụng đúng bài này.
+  const baiTapIds = (full?.blocks ?? []).flatMap((b) => (['quiz', 'mcq', 'dictation', 'build', 'readkanji', 'write'].includes(b.t) && 'id' in b && b.id ? [String(b.id)] : []));
+  const daLam = baiTapIds.filter((id) => tien.scores[id] !== undefined);
+  const xoaDiem = () => {
+    if (!window.confirm(`Xoá điểm và đáp án đã làm của ${daLam.length} bài tập trong bài này? Bạn sẽ làm lại từ đầu.`)) return;
+    tien.clearScores(daLam);
+    quenBaiLam(course.storageKey, baiTapIds);
+    setLuotLam((n) => n + 1); // dựng lại các bài tập ở trạng thái trống
+  };
   const markDone = () => lesson && tien.setDone(lesson.id, !tien.done.includes(lesson.id));
   // Video theo MỤC của bài đang mở (videoNeo) — hàm thuần, tính một lần mỗi lần vẽ.
   const neoBai = lesson ? chiaNeo(lesson.id, course.videoNeo?.[lesson.id], full?.blocks) : null;
@@ -694,7 +705,7 @@ export default function CoursePage({ course, lessonExtra }: {
 
                 {full ? (
                   <Blocks
-                    key={lesson.id}
+                    key={`${lesson.id}:${luotLam}`}
                     blocks={full.blocks ?? []}
                     framed={lesson.kind === 'grammar'}
                     sauTieuDe={neoBai?.coMuc ? (i) => {
@@ -721,6 +732,11 @@ export default function CoursePage({ course, lessonExtra }: {
                     <button type="button" className={s.btnGhost} onClick={markDone}>
                       <Check size={15} /> {tien.done.includes(lesson.id) ? 'Đã học xong' : 'Đánh dấu đã học'}
                     </button>
+                    {daLam.length > 0 && (
+                      <button type="button" className={s.btnGhost} onClick={xoaDiem}>
+                        <RotateCcw size={15} /> Xoá điểm và làm lại
+                      </button>
+                    )}
                     {next ? (
                       <button
                         type="button"

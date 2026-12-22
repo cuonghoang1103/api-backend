@@ -1,0 +1,55 @@
+'use client';
+
+/**
+ * Nhớ bài làm dở của từng bài tập trên máy này (WEB-51, 22/12/2026) — tải lại trang không mất đáp án đã gõ/chọn.
+ * Chỉ localStorage: điểm vẫn đồng bộ qua `useTienDo`, còn chữ đang gõ thì mỗi máy một bản. Kèm dấu của đề: bài tập được
+ * sửa lại (thêm câu, đổi thứ tự) thì bản nhớ cũ bị bỏ, không gán nhầm đáp án sang câu khác.
+ */
+import { useEffect, useRef, useState } from 'react';
+import { useCourse } from './tutorContext';
+
+const khoa = (kho: string, id: string) => `${kho}:lam:${id}`;
+
+/** Băm ngắn (djb2) — chỉ để biết đề có đổi không. */
+export function dauDe(items: unknown): string {
+  const s = JSON.stringify(items) ?? '';
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+
+export function docBaiLam<T>(kho: string, id: string, dau: string): Partial<T> | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(khoa(kho, id)) || 'null') as { d?: string; v?: Partial<T> } | null;
+    return v && v.d === dau && v.v && typeof v.v === 'object' ? v.v : null;
+  } catch { return null; }
+}
+/** `v = null` ⇒ quên. */
+export function ghiBaiLam(kho: string, id: string, dau: string, v: object | null): void {
+  try {
+    if (v) localStorage.setItem(khoa(kho, id), JSON.stringify({ d: dau, v }));
+    else localStorage.removeItem(khoa(kho, id));
+  } catch { /* chế độ riêng tư / bộ nhớ đầy: chỉ mất phần nhớ */ }
+}
+export function quenBaiLam(kho: string, ids: string[]): void {
+  for (const id of ids) ghiBaiLam(kho, id, '', null);
+}
+
+/** Bản đã nhớ (đọc một lần lúc mở bài) + tự ghi lại mỗi khi `hienTai` đổi. `trong` = chưa làm gì ⇒ không để lại rác. */
+export function useBanNho<T extends object>(id: string, items: unknown): { cu: Partial<T>; nho: (hienTai: T, trong: boolean) => void } {
+  const kho = useCourse()?.storageKey ?? 'sach-hoc';
+  const [dau] = useState(() => dauDe(items));
+  const [cu] = useState<Partial<T>>(() => (typeof window === 'undefined' ? {} : docBaiLam<T>(kho, id, dau) ?? {}));
+  const truoc = useRef<string | null>(null);
+  const cho = useRef<{ v: T; trong: boolean } | null>(null);
+  useEffect(() => {
+    const x = cho.current;
+    if (!x) return;
+    const chuoi = x.trong ? '' : JSON.stringify(x.v);
+    if (truoc.current === null) { truoc.current = chuoi; return; } // lần vẽ đầu: chưa ai làm gì
+    if (truoc.current === chuoi) return;
+    truoc.current = chuoi;
+    ghiBaiLam(kho, id, dau, x.trong ? null : x.v);
+  });
+  return { cu, nho: (v, trong) => { cho.current = { v, trong }; } };
+}

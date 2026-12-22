@@ -184,6 +184,7 @@ export const useNotificationStore = create<NotificationState>((set, get) => ({
   },
 
   refresh: async () => {
+    quenLuotGoi('/social/notifications'); // gọi khi realtime báo có tin mới ⇒ không nhận bản vừa nhớ
     try {
       const res = await notificationApi.list({ limit: 20 });
       const data = (res.data as any).data as NotificationListResponse;

@@ -111,6 +111,18 @@ export function useTienDo(loggedIn: boolean, STAGE: string, storageKey: string) 
     push([{ kind: 'baitap', muc: quizId, diem: pct }]);
   }, [push, KEY]);
 
+  /** Xoá điểm của các bài tập này, cả trên máy lẫn máy chủ (WEB-51: bỏ dấu "Đã học xong" không xoá điểm). */
+  const clearScores = useCallback((ids: string[]) => {
+    setSt((cur) => {
+      const scores = { ...cur.scores };
+      for (const id of ids) delete scores[id];
+      const next = { ...cur, scores };
+      writeLocal(KEY, next);
+      return next;
+    });
+    if (loggedIn) for (const id of ids) api.delete(`/ielts/tien-do/${STAGE}/baitap/${encodeURIComponent(id)}`).catch(() => {});
+  }, [loggedIn, STAGE, KEY]);
+
   const savePlan = useCallback((plan: Plan | null) => {
     setSt((cur) => {
       const next = { ...cur, plan };
@@ -121,7 +133,7 @@ export function useTienDo(loggedIn: boolean, STAGE: string, storageKey: string) 
     else if (loggedIn) api.delete(`/ielts/tien-do/${STAGE}/kehoach/ke-hoach`).catch(() => {});
   }, [push, loggedIn, STAGE, KEY]);
 
-  return { ...st, synced, setDone, report, savePlan };
+  return { ...st, synced, setDone, report, clearScores, savePlan };
 }
 
 /* ── Lịch học ─────────────────────────────────────────────────────────── */

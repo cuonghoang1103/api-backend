@@ -307,6 +307,9 @@ function sortThreads(threads: MessagingThread[]): MessagingThread[] {
 let daTungNoiSocket = false;
 /** Mốc lần bắt kịp gần nhất — chống bắt kịp dồn dập (nối lại + tab hiện lại cùng lúc). */
 let lanBatKipCuoi = 0;
+/** Đã mất kết nối kể từ lần nối trước chưa, và lần tải REST đầu (init) bắt đầu lúc nào. */
+let daDutSocket = false;
+let napDauLuc = 0;
 
 /**
  * Cập nhật hàng của một hội thoại theo MỘT tin mới: chữ xem trước, mốc thời
@@ -488,6 +491,7 @@ export const useMessagingStore = create<MessagingState>((set, get) => ({
     //       the critical one, but the others (unread count, online
     //       users, blocked list) are nice-to-have and shouldn't
     //       gate the inbox.
+    napDauLuc = Date.now();
     await Promise.allSettled([
       get().loadThreads(),
       get().refreshUnread(),
@@ -1785,7 +1789,10 @@ export const useMessagingStore = create<MessagingState>((set, get) => ({
       // ngủ) MẤT HẲN — không ai gửi lại. Nối lại xong mà không tải lại thì
       // hàng/khung chat đứng ở trạng thái cũ cho tới lần F5. Bài học y hệt app
       // iOS (21/08/2026, commit f3af84d bên ios-app).
-      if (daTungNoi) void get().batKip();
+      // `init` và sự kiện 'connect' cùng báo "đã nối" cho MỘT lần nối đầu ⇒ trước đây bắt kịp ngay sau khi vừa tải, gọi
+      // lại đủ threads + unread + online (WEB-41). Chỉ bắt kịp khi thật sự đã đứt, hoặc dữ liệu tải đã lâu hơn 5 giây.
+      if (daTungNoi && (daDutSocket || Date.now() - napDauLuc > 5_000)) void get().batKip();
+      daDutSocket = false;
       // Re-join active thread room after reconnect. The server
       // now auto-joins every thread on connect, but we also
       // re-join explicitly here in case the active thread was
@@ -1796,6 +1803,7 @@ export const useMessagingStore = create<MessagingState>((set, get) => ({
       // while we were disconnected.
       get().loadOnlineUsers();
     } else {
+      daDutSocket = daTungNoi;
       // Stamp own last-seen so the peer UI knows we just went offline
       const auth = useAuthStore.getState();
       if (auth.user?.id) {

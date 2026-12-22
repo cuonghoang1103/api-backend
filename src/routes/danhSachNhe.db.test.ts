@@ -108,6 +108,14 @@ describe('Danh sách khoá + dự án: nhẹ mà không hỏng app đã phát h�
     assert.deepEqual([co(gon, 'mienphi'), co(gon, 'tra')], [false, false]);
   });
 
+  it('?limit= có hiệu lực như size=; có cả hai thì size thắng; số lạ thì về 12 (WEB-42)', async () => {
+    const dem = async (q: string) => { const r = await get(`/api/v1/courses?keyword=${tag}${q}`); assert.equal(r.status, 200, q); return [r.body.data.length, r.body.pagination.limit, r.body.pagination.totalPages]; };
+    assert.deepEqual(await dem('&limit=1'), [1, 1, 2]);
+    assert.deepEqual(await dem('&size=1'), [1, 1, 2]);
+    assert.deepEqual(await dem('&size=2&limit=1'), [2, 2, 1]);
+    for (const q of ['', '&limit=abc', '&limit=-3', '&limit=0&page=0']) assert.deepEqual(await dem(q), [2, 12, 1]);
+  });
+
   it('trang chi tiết khoá không đổi: vẫn có chương, bài và nội dung bài học thử', async () => {
     const r = await get(`/api/v1/courses/${tag}-mienphi`);
     assert.equal(r.body.data.sections[0].lessons.length, 2);

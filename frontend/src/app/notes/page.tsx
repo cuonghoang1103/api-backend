@@ -670,12 +670,13 @@ function NotesPageInner() {
     const ok = await xoaVaBaoLoi(() => notesApi.deleteNote(id), dn('Không xoá được ghi chú'));
     if (!ok) return;
     setSelected((s) => (s?.id === id ? null : s));
+    closeTab(makeTabId('note', id)); // tab của ghi chú vừa bỏ không được ở lại (WEB-49)
     if (filter !== 'tree') {
       const res = await notesApi.getFilteredNotes(filter);
       setFilteredNotes(res.data.data.notes);
     }
     toast.success(dn('Đã chuyển ghi chú vào Thùng rác'));
-  }, [xoaVaBaoLoi, filter]);
+  }, [xoaVaBaoLoi, filter, closeTab]);
 
  const restoreDeleted = useCallback(async () => {
    if (!selected || !selected.deletedAt || trashAction) return;

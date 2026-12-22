@@ -7,11 +7,14 @@ import type { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
  * xoá bản nhớ, nên đọc sau khi ghi luôn là dữ liệu mới.
  */
 const BANG: { duong: string; nhom: string; giuMs: number }[] = [
-  { duong: '/users/me/preferences', nhom: '/users/me', giuMs: 10_000 },
+  { duong: '/users/me/preferences', nhom: '/users/me', giuMs: 60_000 }, // chỉ đọc lúc mở trang; mọi lượt ghi đều xoá bản nhớ
   { duong: '/messages/online', nhom: '/messages', giuMs: 3_000 },
   // Số chưa đọc và danh sách thay đổi theo sự kiện realtime ⇒ chỉ gộp lượt đang bay / vừa về.
   { duong: '/messages/unread-count', nhom: '/messages', giuMs: 800 },
   { duong: '/messages/threads', nhom: '/messages', giuMs: 800 },
+  // Chuông của site + hộp thông báo CT Work cùng gắn trên một trang.
+  { duong: '/social/notifications', nhom: '/social/notifications', giuMs: 3_000 },
+  { duong: '/social/notifications/unread-count', nhom: '/social/notifications', giuMs: 3_000 },
 ];
 
 let quenNhom: (duong: string) => void = () => {};

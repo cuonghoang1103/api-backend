@@ -769,8 +769,13 @@ async function khoaVaoHocDuoc(userId: number | undefined, ds: HangTheKhoa[], chi
 
 router.get('/', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
   try {
-    const { page = 1, size = 12, keyword, category, level, academy } = req.query;
-    const skip = (Number(page) - 1) * Number(size);
+    const { keyword, category, level, academy } = req.query;
+    // `limit` = tên khác của `size` (WEB-42: trước đây bị bỏ qua, `?limit=1` vẫn trả 12 khoá). App đã phát hành gửi `size`
+    // ⇒ có cả hai thì `size` thắng; không gửi gì vẫn là 12 như cũ.
+    const soDuong = (v: unknown, macDinh: number) => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n > 0 ? n : macDinh; };
+    const size = soDuong(req.query.size ?? req.query.limit, 12);
+    const page = soDuong(req.query.page, 1);
+    const skip = (page - 1) * size;
 
     // Khoá "Sắp ra mắt" không bao giờ lẫn vào danh sách như khoá học được (app iOS/desktop đọc đường này).
     // Khoá riêng admin vốn đã isPublished=false; chặn thêm theo status phòng khi ai đó lỡ bật isPublished.
@@ -818,7 +823,7 @@ router.get('/', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
     const [danhSach, total] = await Promise.all([
       prisma.course.findMany({
         where, skip,
-        take: Number(size),
+        take: size,
         orderBy: { createdAt: 'desc' },
         select: CHON_THE_KHOA,
       }),
@@ -836,7 +841,7 @@ router.get('/', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
     res.json({
       success: true,
       data: danhSach.map((c) => dongGoiTheKhoa(c, vaoHocDuoc.has(c.id), cfg, giay.get(c.id))),
-      pagination: { page: Number(page), limit: Number(size), total, totalPages: Math.ceil(total / Number(size)) },
+      pagination: { page, limit: size, total, totalPages: Math.ceil(total / size) },
     });
   } catch (error) { next(error); }
 });

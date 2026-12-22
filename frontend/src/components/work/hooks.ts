@@ -180,8 +180,14 @@ export function useProjectRealtime(pid: number | undefined, onEvent?: (e: WorkEv
     let socket: Awaited<ReturnType<typeof connectSocket>> | null = null;
     const join = () => socket?.emit('work:join', pid, () => {});
     // Mất kết nối rồi nối lại thì phòng đã mất — vào lại, và tải lại vì có thể đã lỡ sự kiện.
+    const voLuc = Date.now();
+    let daDut = false;
+    const onDisconnect = () => { daDut = true; };
     const onReconnect = () => {
       join();
+      // 'connect' của chính lần nối đầu (socket vừa thay vì làm mới phiên): board mới tải xong, không có gì để lỡ (WEB-41).
+      if (!daDut && Date.now() - voLuc < 5_000) return;
+      daDut = false;
       queue(wk.board(pid));
       queue(wk.issues(pid));
     };
@@ -257,6 +263,7 @@ export function useProjectRealtime(pid: number | undefined, onEvent?: (e: WorkEv
         join();
         s.on('work:event', handler);
         s.on('connect', onReconnect);
+        s.on('disconnect', onDisconnect);
       })
       .catch(() => {});
     return () => {
@@ -265,6 +272,7 @@ export function useProjectRealtime(pid: number | undefined, onEvent?: (e: WorkEv
         socket.emit('work:leave', pid);
         socket.off('work:event', handler);
         socket.off('connect', onReconnect);
+        socket.off('disconnect', onDisconnect);
       }
     };
   }, [pid, queue]);

@@ -5,6 +5,7 @@ import { Volume2, Check, X, RotateCcw, Sparkles, Lightbulb } from 'lucide-react'
 import type { Block } from './types';
 import { useTutor, useCourse } from './tutorContext';
 import { play } from './audio';
+import { useBanNho } from './nhoBaiLam';
 import { renderBlock2 } from './Blocks2';
 import { anhUrl } from './HinhSlide';
 import s from './course.module.css';
@@ -233,8 +234,9 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
   const v0 = useCourse()?.voice ?? '';
   const ja = v0.startsWith('ja');
   const zh = v0.startsWith('zh');
-  const [vals, setVals] = useState<string[]>(() => b.items.map(() => ''));
-  const [checked, setChecked] = useState(false);
+  const { cu, nho } = useBanNho<{ vals: string[]; checked: boolean; xacNhan: Record<number, string> }>(b.id, b.items);
+  const [vals, setVals] = useState<string[]>(() => cu.vals ?? b.items.map(() => ''));
+  const [checked, setChecked] = useState(cu.checked ?? false);
   const [shown, setShown] = useState<Record<number, boolean>>({});
   const [hints, setHints] = useState<Record<number, boolean>>({});
   /**
@@ -242,7 +244,8 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
    * Người học tự xác nhận sau khi đối chiếu / hỏi gia sư ⇒ tính đúng, ghi rõ "tự xác nhận" — đáp án
    * lưu là nội dung đã xác nhận, sửa câu là mất xác nhận. `daHoi`: câu đã gửi gia sư chấm (chống gửi trùng).
    */
-  const [xacNhan, setXacNhan] = useState<Record<number, string>>({});
+  const [xacNhan, setXacNhan] = useState<Record<number, string>>(cu.xacNhan ?? {});
+  nho({ vals, checked, xacNhan }, vals.every((v) => !v.trim()));
   const [daHoi, setDaHoi] = useState<Record<number, string>>({});
   const khopMau = b.items.map((it, i) => isRight(vals[i], it.answers));
   const results = b.items.map((_, i) => khopMau[i] || (!!vals[i].trim() && xacNhan[i] === vals[i].trim()));
@@ -391,7 +394,9 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
 /* ── Trắc nghiệm ── */
 function Mcq({ b }: { b: Extract<Block, { t: 'mcq' }> }) {
   const tutor = useTutor();
-  const [pick, setPick] = useState<Record<number, number>>({});
+  const { cu, nho } = useBanNho<{ pick: Record<number, number> }>(b.id, b.items);
+  const [pick, setPick] = useState<Record<number, number>>(cu.pick ?? {});
+  nho({ pick }, !Object.keys(pick).length);
   const choose = (i: number, j: number) => {
     const next = { ...pick, [i]: j };
     setPick(next);
@@ -442,12 +447,14 @@ function Mcq({ b }: { b: Extract<Block, { t: 'mcq' }> }) {
 /* ── Nghe chép đánh vần ── */
 function Dictation({ b }: { b: Extract<Block, { t: 'dictation' }> }) {
   const tutor = useTutor();
-  const [vals, setVals] = useState<string[]>(() => b.items.map(() => ''));
+  const { cu, nho } = useBanNho<{ vals: string[]; checked: Record<number, boolean>; lanSai: Record<number, number>; lo: Record<number, boolean> }>(b.id, b.items);
+  const [vals, setVals] = useState<string[]>(() => cu.vals ?? b.items.map(() => ''));
   const [plays, setPlays] = useState<number[]>(() => b.items.map(() => 0));
-  const [checked, setChecked] = useState<Record<number, boolean>>({});
+  const [checked, setChecked] = useState<Record<number, boolean>>(cu.checked ?? {});
   /** 21/12/2026 (mục 78): sai lần đầu KHÔNG lộ đáp án ngay — nghe lại, thử lại; muốn thì bấm Xem đáp án. */
-  const [lanSai, setLanSai] = useState<Record<number, number>>({});
-  const [lo, setLo] = useState<Record<number, boolean>>({});
+  const [lanSai, setLanSai] = useState<Record<number, number>>(cu.lanSai ?? {});
+  const [lo, setLo] = useState<Record<number, boolean>>(cu.lo ?? {});
+  nho({ vals, checked, lanSai, lo }, vals.every((v) => !v.trim()));
   // "Greenwood Road" nghe là cả cụm; chấm không phân biệt hoa thường và dấu cách thừa.
   // 24/11/2026: chép CẢ CÂU (khoá Giao tiếp) ⇒ bỏ qua dấu câu không nghe được (, ! ? ; " và dấu chấm CUỐI câu), gộp ’ → '.
   // Giữ ":" và dấu chấm GIỮA số ("7:45", "14.50") — đó là cách viết, `alt` lo phần khác.

@@ -18,7 +18,14 @@
  * bao giờ tự ghép tên file từ một số phiên bản. Ghép tay chính là thứ đã làm
  * mọi nút tải 404 suốt từ bản 0.3.0 tới 18/08/2026.
  */
+import type { Metadata } from 'next';
 import DownloadClient, { type ReleaseInfo } from './DownloadClient';
+
+export const metadata: Metadata = {
+  title: 'Tải app CuongThai — macOS, Windows, Linux',
+  description: 'Tải app CuongThai cho máy tính: khoá học, Code Lab, Sổ tay, CT Work và AI Code trong một app, tự cập nhật.',
+  alternates: { canonical: 'https://cuongthai.com/download' },
+};
 
 /**
  * Dựng lại trang mỗi 5 phút.

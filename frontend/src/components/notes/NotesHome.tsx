@@ -22,6 +22,11 @@ import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 
+/** Chưa tải xong thì chưa biết có trang hay không ⇒ không được nói "Chưa có trang nào" (WEB-34). */
+function DangTai() {
+  return <div className="space-y-2 px-1 py-2" role="status" aria-label={dn('Đang tải sổ tay')}>{[0, 1, 2].map((i) => <span key={i} className="ct-skel block h-5 rounded" />)}</div>;
+}
+
 export default function NotesHome({
   tree, dangTai = false, recent, onSelectNote, onOpenSubject, onReveal, onQuickCapture, onNewPage, onSearch,
   onPinSubject, onPinChapter, onPinNote, onMoveNote, onChangeFilter,
@@ -107,7 +112,7 @@ export default function NotesHome({
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Gần đây */}
         <Card icon={<Clock className="h-3.5 w-3.5" />} title={dn('Gần đây')}>
-          {recent.length === 0 ? (
+          {dangTai && recent.length === 0 ? <DangTai /> : recent.length === 0 ? (
             <Empty>{dn('Chưa có trang nào. Bấm “Trang mới” để bắt đầu.')}</Empty>
           ) : recent.slice(0, 7).map((r) => (
             <ListRow key={r.id} icon="📄" label={r.title || dn('Không có tiêu đề')} sub={crumbOf.get(r.id) ?? ''} meta={relTime(r.updatedAt)} onClick={() => onSelectNote(r.id)} />
@@ -116,7 +121,7 @@ export default function NotesHome({
 
         {/* Đã ghim */}
         <Card icon={<Pin className="h-3.5 w-3.5 text-amber-500" />} title={dn('Đã ghim')} count={pinned.length}>
-          {pinned.length === 0 ? (
+          {dangTai ? <DangTai /> : pinned.length === 0 ? (
             <Empty>{dn('Ghim môn, chương hay trang hay dùng qua menu ⋯ trong cây.')}</Empty>
           ) : pinned.map((p) => (
             <ListRow
@@ -150,7 +155,7 @@ export default function NotesHome({
             <button type="button" onClick={() => onReveal(inbox.id, null)} className="text-[11.5px] text-slate-500 hover:text-teal-700 dark:hover:text-teal-300">{dn('Xem trong cây')}</button>
           ) : undefined}
         >
-          {inboxNotes.length === 0 ? (
+          {dangTai ? <DangTai /> : inboxNotes.length === 0 ? (
             <Empty>
               {inbox ? dn('Hộp thư sạch. ') : ''}{dn('Ghi nhanh một ý — nó vào đây, sắp xếp vào môn sau.')}
             </Empty>

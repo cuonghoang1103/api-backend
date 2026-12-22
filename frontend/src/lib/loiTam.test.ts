@@ -52,12 +52,19 @@ test('gộp lượt gọi trùng, ghi xong thì đọc mới, lỗi không bị 
   await api.patch('/users/me/preferences', { theme: 'dark' });
   await api.get('/users/me/preferences');
   assert.equal(dem.length, 3);
-  gio += 10_001;
+  gio += 60_001;
   await api.get('/users/me/preferences');
   assert.equal(dem.length, 4);
   quenLuotGoi('/users/me');
   await api.get('/users/me/preferences');
   assert.equal(dem.length, 5);
+  // Chuông của site + hộp CT Work: cùng danh sách thì chung một lượt; tin mới tới (quên bản nhớ) thì đọc lại.
+  dem.length = 0;
+  await Promise.all([1, 2].flatMap(() => [api.get('/social/notifications/unread-count'), api.get('/social/notifications', { params: { limit: 20 } })]));
+  assert.equal(dem.length, 2);
+  quenLuotGoi('/social/notifications');
+  await api.get('/social/notifications', { params: { limit: 20 } });
+  assert.equal(dem.length, 3);
   // Khác tham số ⇒ khác lượt; đường ngoài bảng ⇒ không đụng.
   dem.length = 0;
   await Promise.all([api.get('/messages/threads', { params: { scope: 'personal' } }), api.get('/messages/threads', { params: { scope: 'support' } }), api.get('/x'), api.get('/x')]);

@@ -108,7 +108,8 @@ const tieuDeBuoi = (d: Day) => d.title ?? d.lessons.map((l) => l.title).slice(0,
 /** Bài thi thử nhận ra từ tiêu đề khi chặng không khai (総復習 / "thi thử"). */
 const laThiThu = (title: string) => /総復習|thi thử/i.test(title);
 
-export function dungLoTrinh(code: string, course: Course, done: string[]): LoTrinh {
+/** `course` là bản gốc (loại nút nhận theo tên tiếng Việt); `tenHien` = cùng khoá, tên theo ngôn ngữ giao diện. */
+export function dungLoTrinh(code: string, course: Course, done: string[], tenHien: Course = course): LoTrinh {
   const defs = CHANG_THEO_MA[code] ?? [{ key: 'tatca', ten: course.title, mota: '', mau: '#8b5cf6', tu: -Infinity, den: Infinity }];
   const so = (n: number) => (course.shownNum ? course.shownNum(n) : n);
   const days = course.days;
@@ -126,7 +127,7 @@ export function dungLoTrinh(code: string, course: Course, done: string[]): LoTri
     const sanSang = d.lessons.some(isReady);
     const hienTai = !xong && !daGapChuaXong && sanSang;
     if (hienTai) daGapChuaXong = true;
-    nut.push({ n: d.n, so: s, title, loai, chang: ci, xong, sanSang, hienTai, nhan: c.nhan?.find((x) => x.bai === s)?.text });
+    nut.push({ n: d.n, so: s, title: tieuDeBuoi(tenHien.days.find((x) => x.n === d.n) ?? d), loai, chang: ci, xong, sanSang, hienTai, nhan: c.nhan?.find((x) => x.bai === s)?.text });
   }
   // Mọi bài xong ⇒ "hiện tại" là bài cuối (gấu đứng ở đích).
   if (!daGapChuaXong && nut.length) nut[nut.length - 1].hienTai = true;

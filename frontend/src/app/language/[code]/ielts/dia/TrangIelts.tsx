@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import CoursePage, { type TongQuanProps, type VoBai } from '@/components/sach-hoc/CoursePage';
 import type { Course } from '@/components/sach-hoc/course';
+import type { KhoaEn } from '@/components/sach-hoc/chu/khoa';
 import { MucAmThanh } from '@/components/language/vo/MucAmThanh';
 import { NutLoa } from '@/components/language/vo/NutLoa';
 import { BaoDoiPhongCach, NutPhongCach } from '@/components/language/vo/NutPhongCach';
@@ -28,7 +29,7 @@ const veTongQuan = (p: TongQuanProps) => <GiuVoMoi khoa="anh"><BanDia {...p} /><
 const Bai = (p: VoBaiProps) => <GiuVoMoi khoa="anh"><BaiDia {...p} /></GiuVoMoi>;
 const VO_BAI: VoBai = { Bai, nhanBuoi: () => true };
 
-export function TrangIelts({ course, href, ten }: { course: Course; href: string; ten: string }) {
+export function TrangIelts({ course, href, ten, en }: { course: Course; href: string; ten: string; en: KhoaEn }) {
   const lg = useTranslation().locale, tx = CHU[lg];
   const code = String(useParams().code);
   const { vo, sanSang } = useVoGiaoDien('anh');
@@ -47,6 +48,7 @@ export function TrangIelts({ course, href, ten }: { course: Course; href: string
     <BaoDoiPhongCach khoa="anh" />
     <CoursePage
       course={course}
+      en={en}
       khung={moi ? khung.khung : `${coDien.coDien} ${coDien.anh}`}
       tongQuan={moi ? veTongQuan : undefined}
       tran={moi}

@@ -194,7 +194,7 @@
   .hai { grid-template-columns: minmax(0, 1fr); }
   .cacGoi { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 0; }
   .toLich li button { grid-template-columns: 72px minmax(0, 1fr); }
-  :global(html:lang(en)) .toLich li button { grid-template-columns: 98px minmax(0, 1fr); }
+  :global(html:lang(en)) .toLich li button { grid-template-columns: 7em minmax(0, 1fr); }
   .toLich li small { grid-column: 2; }
   .toLich li small:empty { display: none; }
   .am { grid-template-columns: minmax(0, 1fr); }

@@ -34,7 +34,7 @@ import {
 import { khoHtv } from '@/lib/ctlanguage/khoTrinhDuyet';
 import { denHan, khoaNgay, nguonSoHtv, soNgayLienTiep, soTheoNguon, theHtvTheoKhoa, theTrongSo, type NnCTL } from '@/lib/ctlanguage/soTu';
 import { maVung, tenTieng, useChu, useTieng } from '@/app/language/chu/chung';
-import { tenNoiDung } from '@/app/language/chu/tenNoiDung';
+import { useNoiDung } from '@/app/language/chu/noiDung';
 import { CHU_LUYEN } from '@/app/language/chu/luyen';
 
 type Tx = (typeof CHU_LUYEN)['vi'];
@@ -90,6 +90,7 @@ function TheDotOn({ d, kho, kiemTra, doi }: { d: DotOn; kho: KhoHtv; kiemTra: ()
 export default function HocTuVungPage() {
   const tx = useChu(CHU_LUYEN);
   const nt = useTieng();
+  const nd = useNoiDung('chuyenNganh');
   const code = String(useParams().code);
   const nn = nnTuCode(code);
   const kho = khoHtv.useGiaTri();
@@ -196,9 +197,9 @@ export default function HocTuVungPage() {
       const b: BaiHtv = await apiHocTuVung.bai(nn, id);
       khoHtv.dat((k) => ({ ...k, ganNhat: { ...k.ganNhat, [`${nn}|${loai}`]: id } }));
       const conMoi = b.tu.some((w) => !gapK(w.k));
-      setPhien({ loai: 'phien', ten: tenNoiDung(b.ten, nt), baiId: b.id, tu: b.tu, cheDo: cheDoEp ?? (conMoi ? 'hoc' : 'on'), nguPhap: b.nguPhap ?? null, cap: b.cap ?? null });
+      setPhien({ loai: 'phien', ten: nd(b.ten), baiId: b.id, tu: b.tu, cheDo: cheDoEp ?? (conMoi ? 'hoc' : 'on'), nguPhap: b.nguPhap ?? null, cap: b.cap ?? null });
     } catch (e) { hien(loiMang(e, nt)); } finally { setDangMo(null); }
-  }, [nn, dangMo, loai, gapK, hien, nt]);
+  }, [nn, dangMo, loai, gapK, hien, nt, nd]);
 
   useEffect(() => {
     const b = new URLSearchParams(window.location.search).get('bai');
@@ -240,7 +241,7 @@ export default function HocTuVungPage() {
     if (loai === 'chu-de' && loc === 'chuyen-nganh' && !g.ma.startsWith('cn-')) return false;
     if (loai === 'chu-de' && loc === 'chu-de' && g.ma.startsWith('cn-')) return false;
     const q = tim.trim().toLowerCase();
-    const tim2 = (ten: string) => ten.toLowerCase().includes(q) || tenNoiDung(ten, nt).toLowerCase().includes(q);
+    const tim2 = (ten: string) => ten.toLowerCase().includes(q) || nd(ten).toLowerCase().includes(q);
     return !q || tim2(g.ten) || g.bai.some((b) => tim2(b.ten) || (b.mau ?? []).some((m) => m.toLowerCase().includes(q)));
   });
   const coCn = loai === 'chu-de' && (lt?.nhom ?? []).some((g) => g.ma.startsWith('cn-'));
@@ -271,8 +272,8 @@ export default function HocTuVungPage() {
         {nhomNguCanh && (
           <div className={`${s.card} ${s.cardPad}`} role="status" style={{ marginBottom: 10, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
             <span style={{ flex: '1 1 260px', minWidth: 0 }}>
-              <b>{tx.dangMoNhom(tenNoiDung(nhomNguCanh.ten, nt))}</b>
-              <span className={s.note} style={{ display: 'block' }}>{tx.baiCuaNhom(nhomNguCanh.bai.length, baiKeNhom ? tx.baiKeNhom(tenNoiDung(baiKeNhom.ten, nt)) : tx.hetTuNhom)}</span>
+              <b>{tx.dangMoNhom(nd(nhomNguCanh.ten))}</b>
+              <span className={s.note} style={{ display: 'block' }}>{tx.baiCuaNhom(nhomNguCanh.bai.length, baiKeNhom ? tx.baiKeNhom(nd(baiKeNhom.ten)) : tx.hetTuNhom)}</span>
             </span>
             {baiKeNhom && (
               <button type="button" className={s.btn} disabled={!!dangMo} onClick={() => moBai(baiKeNhom.id)}><Play size={15} /> {tx.hocBaiKeNhom}</button>
@@ -290,7 +291,7 @@ export default function HocTuVungPage() {
             <div className={s.minh}>
               <div className={s.todayTag}>{tx.homNay}</div>
               <div className={s.todayBig}>{x >= n ? tx.datMucTieu : tx.conTuMoi(n - x)}</div>
-              <div className={s.todaySub}>{baiKe ? tx.baiKeTen(tenNoiDung(baiKe.ten, nt)) : lt ? tx.hetLoTrinh : loi ? tx.kiemTraMang : tx.dangTaiLt}</div>
+              <div className={s.todaySub}>{baiKe ? tx.baiKeTen(nd(baiKe.ten)) : lt ? tx.hetLoTrinh : loi ? tx.kiemTraMang : tx.dangTaiLt}</div>
               {dotKe ? (
                 <div className={s.todaySub} style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
                   <CalendarClock size={14} /> {tx.dotKe(tuCuaDot(kho, dotKe).length, new Date(dotKe.hanHoi).toLocaleString(maVung(nt), { weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }))}</div>
@@ -418,8 +419,8 @@ export default function HocTuVungPage() {
                   {xong === g.bai.length && xong ? <BadgeCheck size={20} /> : <BookOpenText size={20} />}
                 </span>
                 <span className={s.minh}>
-                  <span className={s.h3} style={{ display: 'block' }}>{tenNoiDung(g.ten, nt)}</span>
-                  {g.moTa ? <span className={`${s.note} ${s.ten2}`}>{tenNoiDung(g.moTa, nt)}</span> : null}
+                  <span className={s.h3} style={{ display: 'block' }}>{nd(g.ten)}</span>
+                  {g.moTa ? <span className={`${s.note} ${s.ten2}`}>{nd(g.moTa)}</span> : null}
                   <span className={s.note} style={{ display: 'block', color: xong ? 'var(--lh-ok)' : undefined, fontWeight: 600 }}>{tx.baiXong(xong, g.bai.length, g.soTu ?? 0)}</span>
                   <span className={s.thanh} style={{ display: 'block' }}><i style={{ width: `${g.bai.length ? (xong / g.bai.length) * 100 : 0}%` }} /></span>
                 </span>
@@ -443,7 +444,7 @@ export default function HocTuVungPage() {
                         </span>
                         <span className={s.minh}>
                           <span className={s.baiTen} style={{ display: 'block' }}>
-                            {tenNoiDung(b.ten, nt)} {b.nhanCap && loai !== 'cap' ? <span className={s.capTag} style={capCss(b.cap ?? '')}>{b.nhanCap}</span> : null}
+                            {nd(b.ten)} {b.nhanCap && loai !== 'cap' ? <span className={s.capTag} style={capCss(b.cap ?? '')}>{b.nhanCap}</span> : null}
                           </span>
                           <span className={s.baiMau} style={{ display: 'block' }}>{(b.mau ?? []).join(' · ')}{b.mau?.length ? ' …' : ''}</span>
                           <span className={s.baiTT} data-tt={xongB ? 'xong' : dangB ? 'dang' : undefined} style={{ display: 'block' }}>

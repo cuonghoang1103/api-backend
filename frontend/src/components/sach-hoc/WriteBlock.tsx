@@ -23,6 +23,7 @@ import type { Block } from './types';
 import { useCourse, useTutor } from './tutorContext';
 import s from './course.module.css';
 import { AI_TIMEOUT, play } from './audio';
+import { useNgonNgu } from './chu/nen';
 import { useChu } from './chu/useChu';
 
 /* ── Dữ liệu thứ tự nét (tải một lần cho cả trang) ─────────────────────── */
@@ -323,6 +324,7 @@ function PracticeRow({
 type Saved = { v: 1; ink: Record<string, Stroke[]> };
 
 export default function WriteBlock({ b }: { b: Extract<Block, { t: 'write' }> }) {
+  const giaoDien = useNgonNgu();
   const cx = useChu();
   const course = useCourse();
   const tutor = useTutor();
@@ -418,7 +420,7 @@ export default function WriteBlock({ b }: { b: Extract<Block, { t: 'write' }> })
     if (!img) return;
     setBusy(true); setErr(''); setRes(null);
     try {
-      const r = await api.post('/ielts/ai/xem-chu-viet', { image: b64(img.url), chars: img.rows, lang: 'ja' }, AI_TIMEOUT);
+      const r = await api.post('/ielts/ai/xem-chu-viet', { image: b64(img.url), chars: img.rows, lang: 'ja', giaoDien }, AI_TIMEOUT);
       const d = r.data?.data as { ketQua: string | null; diem?: number | null; lyDo?: string };
       if (d?.ketQua) {
         setRes({ text: d.ketQua, diem: d.diem ?? null });

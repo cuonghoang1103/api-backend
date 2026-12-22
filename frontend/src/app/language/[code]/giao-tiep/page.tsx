@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import { KhoaPhu } from '@/components/language/vo/KhoaPhu';
 import khung from '../ielts/dia/khung.module.css';
 import { GIAO_TIEP } from './data';
+import { GIAO_TIEP_EN } from './tenEn';
 import { useChu } from '@/app/language/chu/chung';
 import { CHU_KHOA_PHU } from '@/app/language/chu/khoaPhu';
 
@@ -18,5 +19,5 @@ export default function GiaoTiepPage() {
       </div>
     );
   }
-  return <KhoaPhu course={GIAO_TIEP} khoa="anh" mau={khung.khung} />;
+  return <KhoaPhu course={GIAO_TIEP} en={GIAO_TIEP_EN} khoa="anh" mau={khung.khung} />;
 }

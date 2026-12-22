@@ -66,7 +66,7 @@ export default function TongKetBuoi({ tk, cheDo, nn, stage, chuDeId, tenBai, luo
   const uocLuong = async () => {
     setDangCham(true); setLoiCham('');
     try {
-      const r = await chamBuoi({ ngonNgu: nn, chuDeId, tenBai, luot: luot.slice(-30) });
+      const r = await chamBuoi({ ngonNgu: nn, chuDeId, tenBai, luot: luot.slice(-30), giaoDien: ui });
       if (r && 'tong' in r) setCham(r);
       else setLoiCham(r && 'lyDo' in r && r.lyDo === 'it_luot' ? (en ? 'Speak at least 2 turns first.' : 'Cần ít nhất 2 lượt bạn nói.') : (en ? 'Could not score this time.' : 'Chưa chấm được, thử lại sau nhé.'));
     } catch { setLoiCham(en ? 'Network error.' : 'Mạng chập chờn, thử lại nhé.'); } finally { setDangCham(false); }

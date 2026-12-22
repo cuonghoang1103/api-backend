@@ -19,12 +19,14 @@ import { khoHtv } from '@/lib/ctlanguage/khoTrinhDuyet';
 import { khoaTu, nguonSoCn, soTheoNguon, theHtvTheoKhoa, theTrongSo } from '@/lib/ctlanguage/soTu';
 import { usePro } from '@/hooks/usePro';
 import { useChu, useTieng } from '@/app/language/chu/chung';
-import { tenNoiDung } from '@/app/language/chu/tenNoiDung';
+import { useNoiDung } from '@/app/language/chu/noiDung';
 import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
 
 export default function BoChuyenNganhPage() {
   const tx = useChu(CHU_CHU_CAI);
   const nt = useTieng();
+  const nd = useNoiDung('chuyenNganh');
+  const nhomEn = useNoiDung('nhomNghe');
   const p = useParams();
   const code = String(p.code);
   const ma = String(p.ma);
@@ -69,18 +71,18 @@ export default function BoChuyenNganhPage() {
     if (so.trang !== 'san') { hien(tx.soDangDongBo); return; }
     const kq = luuTu(nn, bo.tu.map((t) => ({ id: t.id, chu: t.chu, doc: t.doc ?? null, hanViet: t.hanViet ?? null, nghiaVi: t.nghiaVi ?? null })),
       { laPro: isPro, nguonSo: nguonSoCn(ma), tenSo: tenSo.slice(0, 60) });
-    hien(kq.chan ? tx.daLuuToiDa(kq.moi) : tx.daLuuMoi(kq.moi, tx.chuyenNganhTen(tenNoiDung(bo.ten, nt))));
+    hien(kq.chan ? tx.daLuuToiDa(kq.moi) : tx.daLuuMoi(kq.moi, tx.chuyenNganhTen(nd(bo.ten))));
   };
 
   return (
-    <KhungCTL code={code} dangO="so-chuyen-nganh" quayVe={`/language/${code}/so-chuyen-nganh`} tieuDe={(bo && tenNoiDung(bo.ten, nt)) ?? tx.soChuyenNganh} hep>
+    <KhungCTL code={code} dangO="so-chuyen-nganh" quayVe={`/language/${code}/so-chuyen-nganh`} tieuDe={(bo && nd(bo.ten)) ?? tx.soChuyenNganh} hep>
       {loi ? <div className={s.loi}>{loi}</div> : null}
       {!bo && !loi ? <div className={s.trong}>{tx.dangTaiBoTu}</div> : null}
       {bo ? (
         <>
           <p className={s.eyebrow}>{laBoDeThi(ma) ? tx.tuTheoDe : tx.theoNghe}</p>
-          <h1 className={s.h1}>{tenNoiDung(bo.ten, nt)}</h1>
-          {bo.moTa ? <p className={s.lede}>{tenNoiDung(bo.moTa, nt)}</p> : null}
+          <h1 className={s.h1}>{nd(bo.ten)}</h1>
+          {bo.moTa ? <p className={s.lede}>{nd(bo.moTa)}</p> : null}
           <p className={s.note} style={{ marginTop: 8 }}>{tx.boThongKe(bo.tu.length, bo.tu.filter((t) => t.viDu).length, trongSo.length ? tx.trongSo(soBo[0]!.ten, trongSo.length, bo.tu.length) : '', daGap ? tx.daHocSo(daGap, tuHoc.length) : '')}</p>
           <div className={s.chips} style={{ marginTop: 16 }}>
             {nn === 'en' && laBoDeThi(ma) ? (
@@ -94,7 +96,7 @@ export default function BoChuyenNganhPage() {
 
           {nhom.map(([ten, ds]) => (
             <section key={ten} className={s.section} style={{ marginTop: 28 }}>
-              <div className={s.sectionHead}><h2 className={s.h3}>{ten} · {ds.length}</h2></div>
+              <div className={s.sectionHead}><h2 className={s.h3}>{nhomEn(ten)} · {ds.length}</h2></div>
               <div className={`${s.card}`} style={{ padding: '4px 16px' }}>
                 {ds.map((t) => (
                   <div key={`${t.id}-${t.chu}`} className={s.vocabRow}>
@@ -125,7 +127,7 @@ export default function BoChuyenNganhPage() {
         </>
       ) : null}
       {on && bo ? (
-        <PhienHoc nn={nn} tenBai={tenNoiDung(bo.ten, nt)} baiId={null} cheDo="on" daGap={(k) => daGapTu(kho, theHtv, nn, k)}
+        <PhienHoc nn={nn} tenBai={nd(bo.ten)} baiId={null} cheDo="on" daGap={(k) => daGapTu(kho, theHtv, nn, k)}
           tu={on} dong={() => setOn(null)} />
       ) : null}
       {bao}

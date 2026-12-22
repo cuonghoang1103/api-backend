@@ -1660,6 +1660,7 @@
 @container goisan (max-width: 820px) {
   .goiKhung { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px; padding: 0 12px; }
   .goiThanh { padding: 12px; }
+  .goiGoiY[data-da-noi] { display: none; } /* đang nói thì nhường chỗ cho tin nhắn */
   .goiDay { gap: 10px; padding: 10px 12px 14px; }
   .goiGiua { width: min(190px, 44cqw); }
   .goiPhuNut span { display: none; }
@@ -1748,6 +1749,17 @@
 @container goisan (max-width: 820px) {
   .goiTocDo { display: none; }
   .goiPhienCau { max-width: 180px; }
+}
+/* Điện thoại: hàng trên là tên buổi + nút kết thúc, hàng dưới là hai chế độ + chọn giọng (một hàng thì tên đè lên chế độ, nút kết thúc ra ngoài màn). */
+@container goisan (max-width: 600px) {
+  .goiThanh { flex-wrap: wrap; gap: 8px; }
+  .goiDanhTinh { flex: 1 1 0; min-width: 55%; }
+  .goiTen { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .goiThanhPhai { display: contents; }
+  .goiCheDo { order: 1; }
+  .goiCheDo button { padding: 6px 9px; white-space: nowrap; }
+  .goiChonGiong { order: 2; flex: 1 1 0; min-width: 0; }
+  .goiChonGiong select { min-width: 0; width: 100%; max-width: none; }
 }
 .goiMoNut { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 650; background: color-mix(in srgb, #10b981 18%, transparent); color: var(--lh-ink); border: 1px solid color-mix(in srgb, #10b981 45%, transparent); }
 .goiMoNut:hover { background: color-mix(in srgb, #10b981 28%, transparent); }

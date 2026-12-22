@@ -93,11 +93,13 @@
 .link:hover { text-decoration: underline; }
 
 .plan { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
-@media (max-width: 980px) { .plan { grid-template-columns: 1fr; } }
+/* Chữ tiếng Anh dài hơn cột một phần bảy ("Grammatical", "Vocabulary") ⇒ bốn cột, xuống hai hàng. */
+:global(html:lang(en)) .plan { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 980px) { .plan, :global(html:lang(en)) .plan { grid-template-columns: 1fr; } }
 .day { border: 1px solid var(--nx-line); border-radius: calc(var(--a-bo) + 2px); padding: 10px; background: var(--nx-surface-2); min-height: 120px; }
 .dayHead { font-weight: 650; font-size: 14px; }
 .dayDate { color: var(--nx-ink-3); font-size: 14px; font-weight: 400; margin-left: 4px; }
-.task { display: block; margin-top: 8px; padding: 7px 8px; border-radius: calc(var(--a-bo) + 0px); background: var(--nx-surface); border: 1px solid var(--nx-line); color: var(--nx-ink); text-decoration: none; font-size: 14px; line-height: 1.45; }
+.task { display: block; margin-top: 8px; padding: 7px 8px; border-radius: calc(var(--a-bo) + 0px); background: var(--nx-surface); border: 1px solid var(--nx-line); color: var(--nx-ink); text-decoration: none; font-size: 14px; line-height: 1.45; overflow-wrap: break-word; }
 .task:hover { border-color: var(--nx-accent); }
 .taskMeta { display: block; color: var(--nx-ink-3); font-size: 14px; margin-top: 2px; }
 .dayNote { color: var(--nx-ink-2); font-size: 14px; line-height: 1.5; margin-top: 8px; font-style: italic; }

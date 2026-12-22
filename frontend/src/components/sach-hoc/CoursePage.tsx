@@ -374,6 +374,7 @@ export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tra
         ...(a.cauHoi ? { cauHoi: a.cauHoi.slice(0, 500) } : {}),
         boiCanh: contextText,
         mon: course.tutor.mon,
+        giaoDien: ngonNgu,
         // Ba lượt đã trả lời gần nhất — cho câu hỏi tiếp "dễ hơn nữa", "ví dụ khác".
         lichSu: turns.filter((x) => x.a).slice(-3).map((x) => ({ q: x.ask?.cauHoi && x.ask.cauHoi !== x.q ? `${x.q}\n${x.ask.cauHoi}`.slice(0, 600) : x.q, a: x.a })),
       }, AI_TIMEOUT);
@@ -389,7 +390,7 @@ export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tra
       setSelection('');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isAuthenticated, selection, viewTitle, contextText, turns, khoaGiaSu, cx]);
+  }, [isAuthenticated, selection, viewTitle, contextText, turns, khoaGiaSu, cx, ngonNgu]);
   /** Hỏi lại một lượt lỗi / bị gián đoạn: bỏ lượt hỏng, gửi lại đúng câu hỏi gốc. */
   const hoiLai = useCallback((i: number) => {
     const t = turns[i];

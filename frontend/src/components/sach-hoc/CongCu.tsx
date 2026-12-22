@@ -8,7 +8,7 @@
  *  ① Theo kỹ năng — GOM mọi mục của mọi bài trong khoá theo loại (nghe, đọc, ngữ pháp, chữ Hán…): bấm là mở đúng mục.
  *  ② Công cụ — các trang kỹ năng /language/<mã>/… của bản cũ (bảng chữ, kho từ, AI chữa bài…), sổ tay, thống kê.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import {
   X, Type, BookOpen, GraduationCap, Headphones, MessagesSquare, Newspaper, HelpCircle, PenLine, Bot, Languages,
@@ -40,11 +40,13 @@ const TRANG_AI = [
   { key: 'grammar-check', label: 'Kiểm tra ngữ pháp', desc: 'Soi lỗi, chấm & sửa', icon: SpellCheck },
 ] as const;
 
-export function CongCu({ course, mo, dong, moBai }: {
+export function CongCu({ course, mo, dong, moBai, dau }: {
   course: Course;
   mo: boolean;
   dong: () => void;
   moBai: (l: Lesson) => void;
+  /** Khối thêm ở đầu ngăn (nút đổi giao diện mới / cũ). */
+  dau?: ReactNode;
 }) {
   const code = course.lang;
   const [tab, setTab] = useState<'kynang' | 'congcu'>('kynang');
@@ -100,6 +102,7 @@ export function CongCu({ course, mo, dong, moBai }: {
           <button type="button" className={st.dongBtn} onClick={dong} aria-label="Đóng"><X size={18} /></button>
         </header>
 
+        {dau && <div className={st.them}>{dau}</div>}
         <div className={st.tabs} role="tablist">
           <button type="button" role="tab" aria-selected={tab === 'kynang'} className={tab === 'kynang' ? st.tabOn : ''} onClick={() => setTab('kynang')}>
             <LayoutGrid size={15} /> Theo kỹ năng

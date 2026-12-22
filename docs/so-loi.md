@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — Web (khoá tiếng Nhật) — điện thoại không bấm được nút gia sư; học 1 ngày mỗi tuần thì trang lịch vỡ
+- **Triệu chứng:** ở 360 và 390px, nút mở CuongMini trên thanh khoá học nằm ngoài mép phải (383 đến 421px). Lưu lịch 1 ngày mỗi tuần thì buổi thứ 58 không có ngày, bảng lịch và tệp .ics ném lỗi.
+- **Nguyên nhân:** thanh trên một hàng cần 433px; `schedule()` dừng cứng ở 400 ngày trong khi 58 buổi mỗi tuần một buổi cần 406 ngày.
+- **Cách sửa:** khoá tiếng Nhật xếp thanh trên thành hai hàng ở màn hẹp (`course.module.css`, khối `data-khung`); trần của `schedule()` tính theo số buổi (`lichHoc.ts`), có test.
+- **Ảnh hưởng:** thanh trên của IELTS và tiếng Trung chưa sửa, vì đợt này không đổi giao diện khoá khác.
+- **Bài học:** trang không cuộn ngang chưa chắc là vừa màn hình; đo mép phải của từng nút. Trần chống lặp phải suy từ đầu vào.
+
 ### 22/12/2026 — Web (Phòng thi) — xem lại bài thi cũ không thấy mình đã chọn gì (WEB-47)
 - **Triệu chứng:** lượt thi 7/30 điểm nhưng trang xem lại không đánh dấu câu nào; 6 trong 40 lượt của một tài khoản như vậy.
 - **Nguyên nhân:** tới 09/11/2026 `academy-seed-exam.mjs` xoá rồi tạo lại câu mỗi deploy nên mã câu đổi, còn `answers` và `feedback.perQuestion` giữ mã cũ; `buildReview` tra theo mã nên ra null. Sau 09/11 seed ghép theo vị trí: chèn một câu ở đầu là mọi mã phía sau trỏ sang câu khác.

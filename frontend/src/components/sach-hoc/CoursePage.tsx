@@ -15,7 +15,7 @@ import { docLichSu, ghiLichSu, khoaLichSu, vaLuot } from './lichSuGiaSu';
 import { TutorCtx, CourseCtx, type TutorAsk } from './tutorContext';
 import { quenBaiLam } from './nhoBaiLam';
 import { setDefaultVoice, AI_TIMEOUT, getRate, setRate, onRate, stopAudio } from './audio';
-import { useTienDo } from './useTienDo';
+import { useTienDo, type Plan } from './useTienDo';
 import { TongQuanBuoi, KeHoach, dayDone } from './TongQuan';
 import { NhomHocList, NutHocTiep } from './NhomHocList';
 import { xepNhomHoc } from './nhomHoc';
@@ -32,6 +32,24 @@ import { CongCu } from './CongCu';
 // 📖 Bản sách (in được) — chunk riêng, chỉ tải khi mở ?sach=N.
 const BanSach = dynamic(() => import('./BanSach'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang dựng bản sách…</div> });
 import s from './course.module.css';
+
+/** Thứ khung giao cho trang tổng quan RIÊNG của một khoá (prop `tongQuan`) — cùng dữ liệu với KeHoach. */
+export type TongQuanProps = {
+  course: Course;
+  done: string[];
+  scores: Record<string, number>;
+  plan: Plan | null;
+  savePlan: (p: Plan | null) => void;
+  loggedIn: boolean;
+  /** Đã biết tiến độ thật (đọc máy + hỏi máy chủ). false ⇒ chưa hiện số. */
+  sanSang: boolean;
+  furi: boolean;
+  roma: boolean;
+  onOpen: (l: Lesson) => void;
+  onOpenDay: (n: number) => void;
+  onMucLuc: () => void;
+  onCongCu: () => void;
+};
 
 /** Trang đang mở: một bài, tổng quan một buổi, hoặc kế hoạch & tiến độ. */
 type View = { t: 'lesson'; id: string } | { t: 'day'; n: number } | { t: 'plan' } | { t: 'sach'; n: number };
@@ -57,10 +75,14 @@ function viewToQuery(v: View): [string, string] {
  * Kế hoạch & tiến độ. Nội dung đến từ `course` (vd. IELTS trong
  * app/language/[code]/ielts/data.ts).
  */
-export default function CoursePage({ course, lessonExtra }: {
+export default function CoursePage({ course, lessonExtra, tongQuan, khung }: {
   course: Course;
   /** Khối thêm ở đầu mỗi bài (vd. thẻ 📷 Sách gốc của Dekiru, chỉ hiện với tài khoản được phép). */
   lessonExtra?: (lesson: Lesson, dayN: number | undefined) => ReactNode;
+  /** Trang tổng quan riêng, thay "Kế hoạch & tiến độ" chung (vd. ga tàu của Dekiru). Không truyền ⇒ như cũ. */
+  tongQuan?: (p: TongQuanProps) => ReactNode;
+  /** Lớp CSS đặt lại biến màu --lh-* cho riêng khoá này. Không truyền ⇒ bộ màu chung. */
+  khung?: string;
 }) {
   const DAYS = course.days;
   const INTRO = course.intro;
@@ -101,6 +123,16 @@ export default function CoursePage({ course, lessonExtra }: {
   const [phuMo, setPhuMo] = useState<boolean | null>(null);
   /** 🧰 Ngăn Công cụ & tra cứu (mặc định ẩn). */
   const [congCuMo, setCongCuMo] = useState(false);
+  /** Trang tổng quan riêng dùng cả bề ngang: cột mục lục thành ngăn kéo (nút "Mục lục"), gia sư vẫn ở bên phải. */
+  const rongTrang = !!tongQuan && view.t === 'plan';
+  useEffect(() => {
+    if (!rongTrang || !tocOpen) return;
+    const f = (e: KeyboardEvent) => { if (e.key === 'Escape') setTocOpen(false); };
+    window.addEventListener('keydown', f);
+    dongMucLucRef.current?.focus();
+    return () => window.removeEventListener('keydown', f);
+  }, [rongTrang, tocOpen]);
+  const dongMucLucRef = useRef<HTMLButtonElement>(null);
   const dongCongCu = useCallback(() => setCongCuMo(false), []);
   const [sheetOpen, setSheetOpen] = useState(false);
   /**
@@ -414,7 +446,7 @@ export default function CoursePage({ course, lessonExtra }: {
   return (
     <CourseCtx.Provider value={course}>
     <TutorCtx.Provider value={ctx}>
-      <div ref={gocRef} className={`${s.root} ${isJa ? s.ja : ''} ${isJa && !furi ? s.noFuri : ''} ${isJa && !roma ? s.noRo : ''}`}>
+      <div ref={gocRef} data-khung={khung ? '' : undefined} className={`${s.root} ${khung ?? ''} ${isJa ? s.ja : ''} ${isJa && !furi ? s.noFuri : ''} ${isJa && !roma ? s.noRo : ''}`}>
         <div className={s.bar}>
           <div className={s.barInner}>
             <Link href={course.backHref} className={s.iconBtn} aria-label="Quay lại">
@@ -456,7 +488,7 @@ export default function CoursePage({ course, lessonExtra }: {
             <button type="button" className={s.iconBtn} onClick={() => setCongCuMo(true)} aria-label="Công cụ" title="Công cụ & tra cứu: theo kỹ năng, kho từ, sổ tay, AI…">
               <Wrench size={16} /><span className={s.btnLabel}>Công cụ</span>
             </button>
-            <button type="button" className={`${s.iconBtn} ${s.tocBtn}`} onClick={() => setTocOpen(true)} aria-label="Mục lục" title="Mục lục" aria-expanded={tocOpen}>
+            <button type="button" className={`${s.iconBtn} ${s.tocBtn} ${rongTrang ? s.tocBtnHien : ''}`} onClick={() => setTocOpen(true)} aria-label="Mục lục" title="Mục lục" aria-expanded={tocOpen}>
               <List size={17} /><span className={s.btnLabel}>Mục lục</span>
             </button>
             <button type="button" className={`${s.tutorBtn} ${anGiaSu ? s.tutorBtnHien : ''}`} onClick={moGiaSu} aria-label="Mở gia sư AI" title="Mở gia sư AI">
@@ -465,10 +497,11 @@ export default function CoursePage({ course, lessonExtra }: {
           </div>
         </div>
 
-        <div className={`${s.layout} ${anGiaSu ? s.layoutRong : giaSuRong ? s.layoutGiaSuRong : ''}`}>
+        <div className={`${s.layout} ${rongTrang ? s.layoutTrang : ''} ${anGiaSu ? s.layoutRong : giaSuRong ? s.layoutGiaSuRong : ''}`}>
+          {rongTrang && tocOpen && <div className={s.tocMan} onClick={() => setTocOpen(false)} />}
           <nav className={tocOpen ? s.tocOpen : s.toc} aria-label="Mục lục khoá học">
             <div className={s.tocClose}>
-              <button type="button" className={s.iconBtn} onClick={() => setTocOpen(false)} aria-label="Đóng mục lục"><X size={18} /></button>
+              <button ref={dongMucLucRef} type="button" className={s.iconBtn} onClick={() => setTocOpen(false)} aria-label="Đóng mục lục"><X size={18} /></button>
             </div>
             {course.boTap && course.boTap.length > 1 && (
               <div className={s.boTapToc}>
@@ -628,9 +661,24 @@ export default function CoursePage({ course, lessonExtra }: {
           <article
             ref={articleRef}
             className={s.article}
-            style={{ '--k': lesson ? course.hue(lesson.kind) : '#6366f1' } as CSSProperties}
+            style={{ '--k': lesson ? course.hue(lesson.kind) : khung ? 'var(--lh-accent)' : '#6366f1' } as CSSProperties}
           >
-            {view.t === 'plan' && (
+            {view.t === 'plan' && tongQuan?.({
+              course,
+              done: tien.done,
+              scores: tien.scores,
+              plan: tien.plan,
+              savePlan: tien.savePlan,
+              loggedIn: isAuthenticated,
+              sanSang: tien.sanSang,
+              furi,
+              roma,
+              onOpen: open,
+              onOpenDay: (n) => go({ t: 'day', n }),
+              onMucLuc: () => setTocOpen(true),
+              onCongCu: () => setCongCuMo(true),
+            })}
+            {view.t === 'plan' && !tongQuan && (
               <KeHoach
                 course={course}
                 done={tien.done}

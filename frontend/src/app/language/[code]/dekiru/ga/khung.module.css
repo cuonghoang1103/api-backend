@@ -1,0 +1,55 @@
+/*
+ * Bảng màu "ga tàu" cho khung khoá tiếng Nhật (22/12/2026). Chỉ đè biến --lh-* của khung sách học (course.module.css)
+ * trên đúng khoá này; IELTS, tiếng Trung không gắn lớp này nên giữ nguyên màu. Lặp .khung hai lần để luôn thắng
+ * `.root` và `html.theme-dark .root`, không phụ thuộc thứ tự nạp CSS.
+ */
+.khung.khung {
+  --lh-bg: #e8ece6;
+  --lh-surface: #fafcf8;
+  --lh-surface-2: #dde3da;
+  --lh-ink: #14201a;
+  --lh-ink-2: #35433a;
+  --lh-ink-3: #4a584e;
+  --lh-line: #bfc9bd;
+  --lh-accent: #0e6b45;
+  --lh-accent-ink: #ffffff;
+  --lh-accent-soft: #d9e9da;
+  --lh-good: #0e6b45;
+  --lh-good-soft: #d9e9da;
+  --lh-bad: #be2e1c;
+  --lh-bad-soft: #f8e3df;
+  --lh-warn-soft: #fbf3d3;
+
+  --ga-tuong: #d6ddd3;
+  --ga-tuyen: #0e6b45;
+  --ga-dau: #be2e1c;
+  --ga-ray: #59645c;
+  --ga-cua: #2c3a32;
+  --ga-cua-chu: #f4f6f1;
+  --ga-bien-bong: 0 10px 24px rgba(20, 32, 26, 0.16);
+}
+:global(html.theme-dark) .khung.khung {
+  --lh-bg: #0f1613;
+  --lh-surface: #1b2620;
+  --lh-surface-2: #24312a;
+  --lh-ink: #eef3ea;
+  --lh-ink-2: #c9d4ca;
+  --lh-ink-3: #a9b8ac;
+  --lh-line: #35443b;
+  --lh-accent: #7fd0a4;
+  --lh-accent-ink: #0f1613;
+  --lh-accent-soft: rgba(127, 208, 164, 0.13);
+  --lh-good: #7fd0a4;
+  --lh-good-soft: rgba(127, 208, 164, 0.13);
+  --lh-bad: #ff7a66;
+  --lh-bad-soft: rgba(255, 122, 102, 0.12);
+  --lh-warn-soft: rgba(245, 197, 24, 0.1);
+
+  --ga-tuong: #17211c;
+  --ga-tuyen: #1a7a50;
+  --ga-dau: #ff7a66;
+  --ga-ray: #3a473f;
+  --ga-cua: #ffe28a;
+  --ga-cua-chu: #14201a;
+  --ga-bien-bong: 0 0 60px rgba(250, 252, 248, 0.28);
+}

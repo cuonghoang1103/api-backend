@@ -187,7 +187,7 @@ export default function TuChu(p: TongQuanProps) {
       <section className={s.bep}>
         <NenKhungCanh kc={kc} kieu="ban" />
         <div className={s.hai}>
-          <LichThuoc course={course} plan={plan} savePlan={savePlan} sanSang={sanSang} xongNgay={xong} loggedIn={loggedIn} onOpenDay={(n) => (ngan[n - 1].co.length ? onOpenDay(n) : keo(n - 1))} />
+          <LichThuoc course={course} done={done} plan={plan} savePlan={savePlan} sanSang={sanSang} xongNgay={xong} loggedIn={loggedIn} onOpenDay={(n) => (ngan[n - 1].co.length ? onOpenDay(n) : keo(n - 1))} />
           <div>
             <AmOn course={course} done={done} sanSang={sanSang} furi={furi} />
             <div className={`${s.giay} ${s.them}`}>

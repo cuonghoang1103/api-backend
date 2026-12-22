@@ -14,6 +14,13 @@
 - **Ảnh hưởng:** chưa thấy xảy ra trên web thật, vì API thật luôn trả đủ trường.
 - **Bài học:** `try/catch` quanh `setState(fn)` không bắt được lỗi trong `fn`. Kiểm dữ liệu trước rồi mới đưa vào state.
 
+### 23/12/2026 — Web (thanh trên, điện thoại) — đã đăng nhập thì nút menu bị cắt ở máy 360 tới 375px (MENU360)
+- **Triệu chứng:** trang có nút lùi, đã đăng nhập: nút ≡ nằm từ 346 tới 384px, máy 360px chỉ thấy một mẩu; ở 390px nút lùi bị ép còn 20px.
+- **Nguyên nhân:** `nav.module.css › .barInner` giữ khoảng cách như máy rộng; đăng nhập thêm chuông và tin nhắn nên tổng bề ngang khoảng 396px. Lúc soát 360px dùng chế độ khách nên không thấy.
+- **Cách sửa:** dưới 400px thu lề, khoảng cách và cỡ chữ tên web; bốn nút giữ 38px.
+- **Ảnh hưởng:** mọi trang con ở máy hẹp, không riêng khoá ngoại ngữ. Không mất dữ liệu.
+- **Bài học:** soát máy hẹp ở cả hai trạng thái khách và đã đăng nhập.
+
 ### 22/12/2026 — CI — test vỏ bài học đỏ trên GitHub dù xanh ở máy (CI-NODE22-2212)
 - **Triệu chứng:** sau khi đẩy lượt sáu, "Unit tests" trên GitHub đỏ 12 bài của `vo.test.ts`: `Cannot read properties of undefined (reading '0')`.
 - **Nguyên nhân:** test nạp `ielts/data.ts` ở tiến trình con; Node 22 (CI) qua tsx coi `.ts` là CommonJS nên `DAYS` nằm trong `default`, Node 26 trên Mac cho thẳng.

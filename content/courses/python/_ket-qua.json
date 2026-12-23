@@ -824,5 +824,124 @@
    "$ python3 shipments.py\nShipment('SM-1', 'delivered', 3 steps)\nShipment('SM-2', 'new', 0 steps)\nShipment('SM-4', 'returned', 8 steps)\nrejected (4, 'step', 'SM-1: delivered -> cancelled')\nrejected (5, 'step', 'SM-2: new -> delivered')\nrejected (6, 'to', 'literal_error')\nrejected (7, 'is_admin', 'extra_forbidden')\nrejected (8, 'line', 'json_invalid')\nrejected (16, 'step', 'SM-4: returned -> on_the_way')\n['SM-1: delivered', 'SM-4: returned']",
    "$ python3 shipments.py\nShipment('SM-1', 'delivered', 3 steps)\nShipment('SM-2', 'new', 0 steps)\nShipment('SM-4', 'returned', 8 steps)\nrejected (4, 'step', 'SM-1: delivered -> cancelled')\nrejected (5, 'step', 'SM-2: new -> delivered')\nrejected (6, 'to', 'literal_error')\nrejected (7, 'is_admin', 'extra_forbidden')\nrejected (8, 'line', 'json_invalid')\nrejected (16, 'step', 'SM-4: returned -> on_the_way')\n['SM-1: delivered', 'SM-4: returned']"
   ]
+ },
+ "5-1-thu-tu": {
+  "bam": "6404cb5176603c",
+  "ra": [
+   "$ python3 order.py\n-- '2.5'\nelse: only when nothing went wrong\nfinally: always, even after a return\nresult 2.5\n-- 'heavy'\nexcept: could not convert string to float: 'heavy'\nfinally: always, even after a return\nresult None",
+   "$ python3 order.py\n-- '2.5'\nelse: only when nothing went wrong\nfinally: always, even after a return\nresult 2.5\n-- 'heavy'\nexcept: could not convert string to float: 'heavy'\nfinally: always, even after a return\nresult None"
+  ]
+ },
+ "5-1-tran": {
+  "bam": "657ea215aa17c3",
+  "ra": [
+   "$ python3 hidden.py\n0 15000 0",
+   "$ python3 hidden.py\n0 15000 0"
+  ]
+ },
+ "5-1-from": {
+  "bam": "d9bf452c9e5f25",
+  "ra": [
+   "$ python3 config.py\nthe setting 'port' is missing | cause: None\nport must be a number, got '80a' | cause: ValueError(\"invalid literal for int() with base 10: '80a'\")\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/config.py\", line 7, in port_of\n    return int(settings[\"port\"])\nValueError: invalid literal for int() with base 10: '80a'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/config.py\", line 19, in <module>\n    port_of({\"port\": \"80a\"})\n    ~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/an/hoc-python/config.py\", line 11, in port_of\n    raise ConfigError(f\"port must be a number, got {settings['port']!r}\") from e\nConfigError: port must be a number, got '80a'",
+   "$ python3 config.py\nthe setting 'port' is missing | cause: None\nport must be a number, got '80a' | cause: ValueError(\"invalid literal for int() with base 10: '80a'\")\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/config.py\", line 7, in port_of\n    return int(settings[\"port\"])\nValueError: invalid literal for int() with base 10: '80a'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/config.py\", line 19, in <module>\n    port_of({\"port\": \"80a\"})\n    ~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/an/hoc-python/config.py\", line 11, in port_of\n    raise ConfigError(f\"port must be a number, got {settings['port']!r}\") from e\nConfigError: port must be a number, got '80a'"
+  ]
+ },
+ "5-1-note": {
+  "bam": "0e6f724a931a9e",
+  "ra": [
+   "$ python3 notes.py\n…\n    ~~~^^^^^^^^\nValueError: invalid literal for int() with base 10: '12,5'\nin row 2: SM-2;12,5",
+   "$ python3 notes.py\n…\n    ~~~^^^^^^^^\nValueError: invalid literal for int() with base 10: '12,5'\nin row 2: SM-2;12,5"
+  ]
+ },
+ "5-1-ria": {
+  "bam": "af9576f9d33f80",
+  "ra": [
+   "$ python3 report.py day.txt\ntotal: 200\n$ python3 report.py dai.txt; echo \"exit code $?\"\nerror: file not found: dai.txt\nexit code 1",
+   "$ python3 report.py day.txt\ntotal: 200\n$ python3 report.py dai.txt; echo \"exit code $?\"\nerror: file not found: dai.txt\nexit code 1"
+  ]
+ },
+ "5-1-lab": {
+  "bam": "9f59243c4fc033",
+  "ra": [
+   "$ python3 load.py\n({'SM-1': 15000, 'SM-4': 9000}, ['line 2: needs code;amount', \"line 3: amount must be a number, got 'abc'\"])\na bug is not hidden: 'NoneType' object has no attribute 'split'",
+   "$ python3 load.py\n({'SM-1': 15000, 'SM-4': 9000}, ['line 2: needs code;amount', \"line 3: amount must be a number, got 'abc'\"])\na bug is not hidden: 'NoneType' object has no attribute 'split'"
+  ]
+ },
+ "5-2-dong": {
+  "bam": "12a9598000a990",
+  "ra": [
+   "$ python3 closing.py\ninside, closed: False\nerror: invalid literal for int() with base 10: '12 orders\\n'\noutside, closed: True",
+   "$ python3 closing.py\ninside, closed: False\nerror: invalid literal for int() with base 10: '12 orders\\n'\noutside, closed: True"
+  ]
+ },
+ "5-2-tu-viet": {
+  "bam": "cd272f458cf25b",
+  "ra": [
+   "$ python3 timing.py\n[read] start\n[read] 0.1 s\n[calculate] start\n[calculate] 0.0 s\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/timing.py\", line 18, in <module>\n    1 / 0\n    ~~^~~\nZeroDivisionError: division by zero",
+   "$ python3 timing.py\n[read] start\n[read] 0.1 s\n[calculate] start\n[calculate] 0.0 s\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/timing.py\", line 18, in <module>\n    1 / 0\n    ~~^~~\nZeroDivisionError: division by zero"
+  ]
+ },
+ "5-2-tron": {
+  "bam": "2222a748858cfe",
+  "ra": [
+   "$ python3 atomic.py\nfailed: network gone\nthe reader still sees: yesterday: 12 orders\n['report.txt', 'report.txt.part']",
+   "$ python3 atomic.py\nfailed: network gone\nthe reader still sees: yesterday: 12 orders\n['report.txt', 'report.txt.part']"
+  ]
+ },
+ "5-2-san": {
+  "bam": "7d496364f50de8",
+  "ra": [
+   "$ python3 copy_upper.py\n['TRÀ', 'BÁNH']\nfolder is gone: True",
+   "$ python3 copy_upper.py\n['TRÀ', 'BÁNH']\nfolder is gone: True"
+  ]
+ },
+ "5-2-lab": {
+  "bam": "ec6503a4820d94",
+  "ra": [
+   "$ python3 tools.py\nback home: True\n['report.txt']\ngood",
+   "$ python3 tools.py\nback home: True\n['report.txt']\ngood"
+  ]
+ },
+ "5-3-path": {
+  "bam": "9c7806cbe12738",
+  "ra": [
+   "$ python3 paths.py\ninbox/2026-12/hn.csv | hn.csv hn .csv 2026-12\nTrue False True\n2026-12/hn.csv\nhn.json dn.csv",
+   "$ python3 paths.py\ninbox/2026-12/hn.csv | hn.csv hn .csv 2026-12\nTrue False True\n2026-12/hn.csv\nhn.json dn.csv"
+  ]
+ },
+ "5-3-ma-hoa": {
+  "bam": "65b6e260197bd5",
+  "ra": [
+   "$ python3 letters.py\n10 letters, 13 bytes\nLÃª Thá»‹ Hoa\nUnicodeEncodeError for ị\n'utf-8' codec can't decode byte 0xe0 in position 1: invalid continuation byte",
+   "$ python3 letters.py\n10 letters, 13 bytes\nLÃª Thá»‹ Hoa\nUnicodeEncodeError for ị\n'utf-8' codec can't decode byte 0xe0 in position 1: invalid continuation byte"
+  ]
+ },
+ "5-3-json": {
+  "bam": "e740e603d06017",
+  "ra": [
+   "$ python3 orders_json.py\n[\n  {\n    \"code\": \"SM-1\",\n    \"customer\": \"Lê Thị Hoa\",\n    \"paid\": true,\n    \"note\": null\n  }\n]\nTrue\n{\"7\": \"seven\", \"city\": [\"HN\", \"DN\"]}\n{\"day\": \"2026-12-23\"}\nline 1, column 34: Illegal trailing comma before end of object",
+   "$ python3 orders_json.py\n[\n  {\n    \"code\": \"SM-1\",\n    \"customer\": \"Lê Thị Hoa\",\n    \"paid\": true,\n    \"note\": null\n  }\n]\nTrue\n{\"7\": \"seven\", \"city\": [\"HN\", \"DN\"]}\n{\"day\": \"2026-12-23\"}\nline 1, column 34: Illegal trailing comma before end of object"
+  ]
+ },
+ "5-3-jsonl": {
+  "bam": "412258443c1681",
+  "ra": [
+   "$ python3 events.py\nline 3 is broken, the others are fine\n2 events",
+   "$ python3 events.py\nline 3 is broken, the others are fine\n2 events"
+  ]
+ },
+ "5-3-thoat": {
+  "bam": "20c99a09d10bf2",
+  "ra": [
+   "$ python3 safe.py\nphoto.jpg                    inside: True\n../../.ssh/authorized_keys   inside: False\n/etc/passwd                  inside: False\na/../b.txt                   inside: True",
+   "$ python3 safe.py\nphoto.jpg                    inside: True\n../../.ssh/authorized_keys   inside: False\n/etc/passwd                  inside: False\na/../b.txt                   inside: True"
+  ]
+ },
+ "5-3-lab": {
+  "bam": "d0fbd53ddacc13",
+  "ra": [
+   "$ python3 collect.py\n[{'city': 'Hà Nội', 'file': 'hn.jsonl'}, {'city': 'HCM', 'file': 'hcm.jsonl'}]\nhn.jsonl line 2: Expecting value\nhn.jsonl line 4: not an object\nTrue",
+   "$ python3 collect.py\n[{'city': 'Hà Nội', 'file': 'hn.jsonl'}, {'city': 'HCM', 'file': 'hcm.jsonl'}]\nhn.jsonl line 2: Expecting value\nhn.jsonl line 4: not an object\nTrue"
+  ]
  }
 }

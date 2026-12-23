@@ -7758,7 +7758,7 @@ Real-life reps (D8-14): ___ | 10s spelling checks: ___ | Listener checks: ___/2 
 </a>
 <a class="link-card" href="https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_ng%E1%BB%AF_ti%E1%BA%BFng_Vi%E1%BB%87t" target="_blank" rel="noopener">
   <span class="lc-ico">📖</span>
-  <span class="lc-body"><span class="lc-title">Vietnamese dialects — Vietnamese Wikipedia overview</span><span class="lc-sub">Tài liệu tổng quan tiếng Việt về hệ thống phương ngữ Bắc – Trung – Nam giúp đối chiếu khách quan mà không định kiến vùng miền.</span></span>
+  <span class="lc-body"><span class="lc-title">Vietnamese dialects — Vietnamese Wikipedia overview</span><span class="lc-sub">An overview, in Vietnamese, of the Northern – Central – Southern dialect system; useful for an objective comparison without regional bias.</span></span>
 </a>
 <a class="link-card" href="https://en.wikipedia.org/wiki/Implementation_intention" target="_blank" rel="noopener">
   <span class="lc-ico">⏱️</span>

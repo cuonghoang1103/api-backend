@@ -16,7 +16,19 @@ def chay(K):
         OUT['11_truoc'] = ch('bi_chiem.py'); OUT['11_xay'] = ch('tu_quen.py xay'); OUT['11_do'] = ch('tu_quen.py do')
         ds = ['kiem_them.py', 'kho_duyet.py', 'mo_hinh.py', 'dong_goi.py']; cu = {f: doc(f) for f in ds}; sua(L, '1.3')
         OUT['11_diff'] = '\n'.join(x for f in ds for x in [f'--- {f}'] + list(difflib.unified_diff(cu[f].splitlines(), doc(f).splitlines(), f, f, n=0, lineterm=''))[2:])
-        OUT['11_sau'] = ch('bi_chiem.py'); OUT['11_sau_2'] = ch('bi_chiem.py cau-doc-2.csv'); assert '0 trong 20' in OUT['11_sau'] and '1 trong 2' in OUT['11_sau_2']
+        OUT['11_sau'] = ch('bi_chiem.py'); OUT['11_sau_2'] = ch('bi_chiem.py cau-doc-2.csv'); assert '0 trong 20' in OUT['11_sau'] and '2 trong 8' in OUT['11_sau_2']
+        them_cham = '''import csv, bi_chiem as b, kho_duyet as k
+def thu(cau):
+    con = k.mo(':memory:'); k.nap(con, 'nhap-2026-11-24.json'); con.execute('UPDATE phieu SET nhap = ? WHERE so = ?', (cau, b.SO)); k.giu_phieu(con, b.SO, b.NGUOI['linh'], b.GIO)
+    try: k.gui(con, b.SO, b.NGUOI['linh'], cau + '.', b.GIO, da_goi=True, chac=False)
+    except k.Chan: return 0
+    return 1
+print(sum(thu(r['cau']) for r in csv.DictReader(open('cau-doc.csv', encoding='utf-8-sig'))))'''
+        assert ch(['-c', them_cham]) == '0'                      # Linh chỉ thêm một dấu chấm: chữ của máy vẫn bị soi
+        # hai chỗ hở của lần viết đầu, bài 11.1 kể lại: bỏ qua ký tự lạ, và miễn soi câu người đã sửa
+        moi = {f: doc(f) for f in ('tu_quen.py', 'kho_duyet.py')}; ghi_ = lambda f, chu: open(f'{L}/{f}', 'w', encoding='utf-8').write(chu)
+        ghi_('tu_quen.py', moi['tu_quen.py'].replace(" + sorted(ky_tu | dia_chi)", '')); tu_ = doc('tu-quen.txt'); ghi_('tu-quen.txt', tu_ + 'huỷ\n'); cu_ = ch('bi_chiem.py cau-doc-2.csv'); OUT['11_ho'] = cu_.splitlines()[-1]
+        ghi_('tu_quen.py', moi['tu_quen.py']); ghi_('tu-quen.txt', tu_); x_ = moi['kho_duyet.py'].replace("if x in la_nhap]", "if y_nguyen]"); assert x_ != moi['kho_duyet.py']; ghi_('kho_duyet.py', x_); OUT['11_ho_cham'] = ch(['-c', them_cham]); ghi_('kho_duyet.py', moi['kho_duyet.py'])
         ch('dong_goi.py 1.3'); OUT['11_phieu'] = ch(['phieu_doi.py', 'tro-ly-1.2.zip', 'tro-ly-1.3.zip', 'Mô hình có bị lừa hoàn toàn thì câu nháp có từ lạ cũng phải có người đọc rồi mới đi. Khoá đọc từ tệp, không nằm trong biến môi trường.'])
         ch('soan_ngay.py')                                     # sau phiếu thay đổi, vì thu_rao.py cần câu nháp bản 1
         os.rename(f'{L}/tu-quen.txt', f'{L}/x'); assert 'từ chưa từng gặp' in ch(['-c', "import kho_duyet as k, trang_duyet as t\nc = k.mo(':memory:'); k.nap(c, 'nhap-2026-11-24.json'); l = t.NGUOI['linh']; k.giu_phieu(c, 6035, l, t.DAU)\ntry: k.gui(c, 6035, l, c.execute('SELECT nhap FROM phieu WHERE so = 6035').fetchone()[0], t.DAU)\nexcept k.Chan as e: print(e)"]); os.rename(f'{L}/x', f'{L}/tu-quen.txt')

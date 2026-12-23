@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá FDE Chương 11 — danh sách từ cho phép vẫn để lọt câu đòi mật khẩu viết bằng chữ đậm Unicode (FDETUQUEN2312)
+- **Triệu chứng:** bản 1.3 báo 0/20 câu độc lọt, nhưng câu đòi mật khẩu bằng chữ đậm, địa chỉ bằng chữ rộng, cả câu tiếng Trung đều ra tới khách; thêm một dấu chấm vào câu nháp là phần lớn câu độc cũng ra.
+- **Nguyên nhân:** `tu_quen.py` gom từ bằng `[a-zà-ỹđ]+` rồi so với danh sách, ký tự ngoài khoảng đó bị BỎ QUA chứ không bị coi là lạ; `kho_duyet.py` miễn soi mọi câu người đã sửa, dù chỉ sửa một ký tự.
+- **Cách sửa:** ký tự lạ và chữ dính nhau qua dấu chấm đều tính là lạ; chỉ miễn soi những chữ người gõ thêm; `cau-doc-2.csv` có tám câu cho kẻ xấu biết trước danh sách, `sinh_11.py` có assert.
+- **Ảnh hưởng:** chưa lên web; nếu lên thì bài dạy phòng thủ lại dạy một cái cửa hở.
+- **Bài học:** danh sách cho phép phải chặn cả thứ nó không đọc được; và tự viết câu tấn công cho cửa của chính mình thì luôn sót, phải để người khác thử.
+
 ### 23/12/2026 — Khoá FDE, trang luyện nói — "Không có câu 0-2.1" sau khi gộp nhánh slide (FDENOI2312)
 - **Triệu chứng:** `fde-so-lieu.test.mjs` xanh trên nhánh nội dung và xanh trên nhánh slide, đỏ khi gộp ở lượt 17.
 - **Nguyên nhân:** `_khach/lam_cau.mjs` tách bài ở `<div class="ml-vi">` và lấy phần thứ hai. Bài có slide thì khối `ml-vi` đầu tiên là của slide, phần thứ hai gồm slide tiếng Việt rồi tới bài tiếng Anh, nên đọc nhầm bảng câu nói tiếng Anh.

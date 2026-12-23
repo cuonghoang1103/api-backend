@@ -13219,8 +13219,8 @@
          ]
         },
         {
-         "ten": "Khách, nếu có thể gây hại",
-         "mau": "khách báo cơ quan chuyên trách, nếu có thể gây hại: thứ Bảy 06/02 09:20",
+         "ten": "Khách, bên kiểm soát",
+         "mau": "hạn chót khách báo cơ quan chuyên trách; có phải báo không thì hỏi luật sư: thứ Bảy 06/02 09:20",
          "truong": [
           {
            "v": "",
@@ -13296,8 +13296,8 @@
          ]
         },
         {
-         "ten": "The customer, if it may do harm",
-         "mau": "the customer tells the authority, if it may do harm: Saturday 06/02 09:20",
+         "ten": "The customer, the controlling party",
+         "mau": "last moment to tell the authority; whether it has to be told, ask the lawyer: Saturday 06/02 09:20",
          "truong": [
           {
            "v": "",
@@ -13312,7 +13312,7 @@
     },
     "dichTu": {
      "you tell the customer: now": "bạn báo cho khách: ngay bây giờ",
-     "the customer tells the authority, if it may do harm: Saturday 06/02 09:20": "khách báo cơ quan chuyên trách, nếu có thể gây hại: thứ Bảy 06/02 09:20"
+     "last moment to tell the authority; whether it has to be told, ask the lawyer: Saturday 06/02 09:20": "hạn chót khách báo cơ quan chuyên trách; có phải báo không thì hỏi luật sư: thứ Bảy 06/02 09:20"
     },
     "cauHoi3": [
      {

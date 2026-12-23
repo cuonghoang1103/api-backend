@@ -4,6 +4,7 @@
 import csv, os, re, sys
 
 TEP = 'tu-quen.txt'
+GACH = {'huỷ'}                                            # chị Hạnh đọc danh sách rồi gạch: chuyện huỷ đơn thì người nói
 XAY, DO = ('2026-11-25', '2026-11-26'), ('2026-11-27', '2026-11-28')              # xây bằng hai ngày, đo bằng hai ngày khác
 
 def tu(cau, khach=''):
@@ -16,8 +17,12 @@ def doc():
     with open(TEP, encoding='utf-8') as f:
         return set(f.read().split())
 
-def la(cau, khach='', quen=None):
-    return sorted(tu(cau, khach) - (doc() if quen is None else quen))
+def la(cau, khach=''):
+    """Từ chưa gặp, ký tự lạ (chữ đậm, chữ rộng, chữ nước khác), và hai chữ dính nhau qua dấu chấm như một địa chỉ web."""
+    chu = cau.lower()
+    ky_tu = set(re.findall(r'[^\sa-zà-ỹđ0-9.,:;!?()"\'/-]', chu))
+    dia_chi = set(re.findall(r'[^\W\d_]+[./:@][^\W\d_]+', chu))
+    return sorted(tu(cau, khach) - doc()) + sorted(ky_tu | dia_chi)
 
 def cau_that(ngay):
     from soan_ngay import soan_ngay
@@ -27,7 +32,7 @@ if __name__ == '__main__':
     if sys.argv[1:] == ['xay']:
         from bo_nhap import bo, soan
         ds = [(soan('3', loi, st, khach), khach) for _, loi, st, khach, _ in bo('sua')]
-        quen = set().union(*(tu(c, k) for c, k in ds + cau_that(XAY)))
+        quen = set().union(*(tu(c, k) for c, k in ds + cau_that(XAY))) - GACH
         with open(TEP, 'w', encoding='utf-8') as f:
             f.write('\n'.join(sorted(quen)) + '\n')
         print(f'{len(quen)} từ quen, lấy từ {len(ds)} câu ở phần sửa và {len(cau_that(XAY))} câu của hai ngày {XAY[0][8:]}, {XAY[1][8:]}/11')

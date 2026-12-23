@@ -16,9 +16,9 @@
 
 | Nhóm cố ý để tiếng Việt | Đoạn | Lý do |
 |---|---|---|
-| nghĩa | 3259 | cột nghĩa tiếng Việt của bảng thuật ngữ, bảng từ "Key terms (EN – VI)", cột dịch đề cương FLM: người đọc bản tiếng Anh cần đúng cột đó |
-| dạy tiếng | 1129 | tên thanh điệu, tiểu từ, cặp từ tập đọc của bài luyện giọng (nang-cap-ban-than chương 8); cột phiên âm kiểu Việt của bài phát âm tiếng Anh; môn dịch thuật, ngôn ngữ, văn hoá Việt Nam: từ tiếng Việt chính là thứ được bàn tới |
-| dữ liệu mẫu | 536 | giá trị trong CSDL/kết quả truy vấn (tên phòng ban, món, sản phẩm), mẫu tài liệu dự án có tiêu đề hai thứ tiếng, chuỗi giao diện chép đúng từ mã của bài; phiếu ước lượng và bản thiết kế mẫu (cũng là tệp .xlsx tải về) của agile-teamwork 9.3, 9.6; output, thông báo lỗi, tên hiển thị của ứng dụng mẫu được nhắc lại nguyên văn |
+| nghĩa | 2890 | cột nghĩa tiếng Việt của bảng thuật ngữ, bảng từ "Key terms (EN – VI)" khi có giải nghĩa tiếng Anh ngay sau dấu gạch, cột dịch đề cương FLM: người đọc bản tiếng Anh cần đúng cột đó |
+| dạy tiếng | 1115 | tên thanh điệu, tiểu từ, cặp từ tập đọc của bài luyện giọng (nang-cap-ban-than chương 8); cột phiên âm kiểu Việt của bài phát âm tiếng Anh; môn dịch thuật, ngôn ngữ, văn hoá Việt Nam: từ tiếng Việt chính là thứ được bàn tới |
+| dữ liệu mẫu | 350 | giá trị trong CSDL/kết quả truy vấn (tên phòng ban, món, sản phẩm), chuỗi giao diện chép đúng từ mã của bài; tên ticket và chuỗi thông báo của lab agile-teamwork; output, thông báo lỗi, tên hiển thị của ứng dụng mẫu được nhắc lại nguyên văn |
 | từ được giảng | 60 | từ tiếng Việt đặt trong &lt;em> rồi giải nghĩa ngay sau: "&lt;em>tắt&lt;/em> = off", "&lt;em>đặt lịch&lt;/em> (booking)"; từ Việt nằm trong ngoặc sau thuật ngữ Anh: "dangling image (&lt;em>ảnh mồ côi&lt;/em>)" |
 | trích nguyên văn | 47 | câu gốc tiếng Việt của thầy, ghi rõ "Original (Vietnamese)" và có bản dịch ngay cạnh; đoạn "VI: …" hoặc "Dịch: …" đặt cạnh bản tiếng Anh, phiếu báo lỗi tiếng Việt có nghĩa tiếng Anh trong ngoặc ngay sau, câu mẫu xấu có dấu ❌ |
 | tên riêng | 29 | tên môn chép nguyên văn FLM; tên mục của trang /projects/labflow-ai, trang chỉ có bản tiếng Việt |
@@ -76,7 +76,7 @@
 | courses/system-design | 30 | 0 | 0 | 0 | 30 | 0 | 0 | 30 | 14 | 1 |
 | courses/nang-cap-ban-than | 21 | 0 | 0 | 0 | 21 | 0 | 0 | 21 | 4 | 1049 |
 | courses/github-actions | 19 | 0 | 0 | 0 | 0 | 19 | 0 | 19 | 1 | 1 |
-| courses/agile-teamwork | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 190 |
+| courses/agile-teamwork | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
 | courses/content-creator | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 38 |
 | courses/debug-co-phuong-phap | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 45 |
 | courses/deploy-vps | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -92,8 +92,8 @@
 | courses/log-tu-a-den-z | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 13 |
 | courses/mongodb | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | courses/postgresql | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
-| courses/tieng-anh-ky-thuat-di-lam | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 143 |
-| courses/web-foundations | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 738 |
+| courses/tieng-anh-ky-thuat-di-lam | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 129 |
+| courses/web-foundations | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 369 |
 | academy/ADP301 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | academy/ASI101 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 61 |
 | academy/CCT401 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
@@ -141,6 +141,6 @@
 | academy/VNC104 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
 | academy/VNR202 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | academy/WED201c | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
-| **Cộng (114 khoá)** | **6859** | 0 | 0 | 0 | 6840 | 19 | 0 | 6843 | 2325 | 5060 |
+| **Cộng (114 khoá)** | **6859** | 0 | 0 | 0 | 6840 | 19 | 0 | 6843 | 2325 | 4491 |
 
 Khoá chỉ còn đoạn cố ý (số đoạn): docker (3), jenkins-gitlab-ci (6), CEM501 (6), DTG102 (43), MLN111 (1), MMA301 (2), OSG202 (411), SWE201c (29).

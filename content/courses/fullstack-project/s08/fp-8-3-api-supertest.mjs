@@ -453,12 +453,12 @@ export default {
 <div class="out">${API_XANH}</div>
 
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">app</span><span class="lz-d">request(taoApp()) — HTTP thật, không mở cổng 41810</span></div>
-<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">người thật</span><span class="lz-d">đăng nhập qua endpoint, không tự ký token</span></div>
-<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">bảng route</span><span class="lz-d">mọi route bảo vệ không token ⇒ 401</span></div>
-<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">hai người</span><span class="lz-d">người khác ⇒ 403/404 và CSDL không đổi</span></div>
-<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">lỗi</span><span class="lz-d">500 không lộ gì, có requestId</span></div>
-<div class="lz-step"><span class="lz-k">6</span><span class="lz-t">socket</span><span class="lz-d">máy chủ cổng 0 sống suốt tệp</span></div>
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">app</span><span class="lz-d">request(taoApp()) — real HTTP, without opening port 41810</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">real users</span><span class="lz-d">log in through the endpoint, do not sign tokens yourself</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">route table</span><span class="lz-d">every protected route without a token ⇒ 401</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">two users</span><span class="lz-d">the other user ⇒ 403/404 and the database is unchanged</span></div>
+<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">errors</span><span class="lz-d">a 500 leaks nothing and carries a requestId</span></div>
+<div class="lz-step"><span class="lz-k">6</span><span class="lz-t">socket</span><span class="lz-d">a server on port 0 that lives for the whole file</span></div>
 </div>
 
 <h3>Everyday analogy</h3>

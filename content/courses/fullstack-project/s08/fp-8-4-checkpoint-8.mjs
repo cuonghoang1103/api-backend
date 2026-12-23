@@ -586,10 +586,10 @@ export default {
 
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">xanh</span><span class="lz-d">npm test xanh, ≥ 100 test, ba tầng</span></div>
-<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">ổn định</span><span class="lz-d">3 lần liền, &lt; 60 s, không để lại container</span></div>
-<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">sàn</span><span class="lz-d">độ phủ không tụt dưới ngưỡng</span></div>
-<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">bắt lỗi</span><span class="lz-d">8 lỗi thật, mỗi lỗi ⇒ đỏ (chỉ khi gốc xanh)</span></div>
-<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">máy sạch</span><span class="lz-d">không node_modules, không .env ⇒ vẫn xanh</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">stable</span><span class="lz-d">3 runs in a row, &lt; 60 s, no container left behind</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">floor</span><span class="lz-d">coverage never drops below the threshold</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">catches bugs</span><span class="lz-d">8 real bugs, each one ⇒ red (only when the original is green)</span></div>
+<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">clean machine</span><span class="lz-d">no node_modules, no .env ⇒ still green</span></div>
 </div>
 
 <h3>Everyday analogy</h3>

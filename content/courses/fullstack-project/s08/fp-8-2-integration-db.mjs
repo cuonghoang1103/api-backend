@@ -365,7 +365,7 @@ const MERMAID_EN = `flowchart LR
 const THE = [
   lienKet({ khoa: 'testing', bai: 'tst-4-1-vi-sao', title: 'Testing 4.1 — Why a real database beats a mocked one: the Chapter 2 race, fixed and proven|||Testing 4.1 — Vì sao CSDL thật hơn CSDL giả', sub: 'Bugs only a real database reveals: constraints, types, order, concurrency.|||Những lỗi chỉ CSDL thật mới lộ: ràng buộc, kiểu, thứ tự, đồng thời.', cta: 'Open lesson →|||Mở bài →' }),
   lienKet({ khoa: 'testing', bai: 'tst-4-2-docker-db', title: 'Testing 4.2 — Throwaway Postgres for tests: Docker Compose, tmpfs and a fresh schema|||Testing 4.2 — Postgres dùng một lần: Docker Compose, tmpfs', sub: 'The same idea as pg-mot-lan.ts, with Compose.|||Cùng ý với pg-mot-lan.ts, bằng Compose.', cta: 'Open lesson →|||Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-4-3-testcontainers', title: 'Testing 4.3 — Testcontainers cho Node', sub: 'A library that does the docker run / wait until ready / clean up part for you.|||Thư viện làm hộ phần docker run / chờ sẵn sàng / dọn.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-4-3-testcontainers', title: 'Testing 4.3 — Testcontainers for Node|||Testing 4.3 — Testcontainers cho Node', sub: 'A library that does the docker run / wait until ready / clean up part for you.|||Thư viện làm hộ phần docker run / chờ sẵn sàng / dọn.', cta: 'Open lesson →|||Mở bài →' }),
   lienKet({ khoa: 'testing', bai: 'tst-4-4-co-lap', title: 'Testing 4.4 — Isolation: transactions, truncation and seed data|||Testing 4.4 — Cô lập: transaction, xoá bảng và dữ liệu mẫu', sub: 'TRUNCATE compared with rolling back each test.|||So TRUNCATE với rollback từng test.', cta: 'Open lesson →|||Mở bài →' }),
   lienKet({ khoa: 'nodejs', bai: 'nodejs-14-4-db-that', title: 'Node.js 14.4 — Testing against a real database|||Node.js 14.4 — Kiểm thử trên cơ sở dữ liệu thật', sub: 'The plain Node angle on the same topic.|||Góc nhìn Node thuần cho cùng chủ đề.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
@@ -443,12 +443,12 @@ export default {
 <p>The second box runs the same 51 tests against an already-running Postgres, three times each: tmpfs + fsync off 6.1–7.5 s, a normal volume with default durability 6.2–8.7 s. No difference you could defend — 51 tests write a few hundred rows, and an NVMe disk absorbs that. Keep the settings (they cost nothing), but don't expect them to rescue a slow suite; fewer and smaller database round-trips do. Starting Postgres dominates; the tests themselves take a few seconds. On a quiet machine the container is ready in about 3 s; while this machine was busy with video rendering it took 11–30 s — the same tests, the same code. Budget for the slow day, keep the per-test work small (TRUNCATE, create a few rows), and keep the many fast checks in unit tests.</p>
 
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">dùng một lần</span><span class="lz-d">globalSetup: docker run + tmpfs + migrate deploy; teardown xoá</span></div>
-<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">cùng bản</span><span class="lz-d">postgres:18 như dev/production</span></div>
-<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">mỗi worker</span><span class="lz-d">CREATE DATABASE … TEMPLATE chiase</span></div>
-<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">mỗi test</span><span class="lz-d">TRUNCATE rồi tự tạo dữ liệu cần</span></div>
-<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">hành vi</span><span class="lz-d">khẳng định trạng thái trong bảng, chạy song song thật</span></div>
-<div class="lz-step"><span class="lz-k">6</span><span class="lz-t">dọn</span><span class="lz-d">đóng pool, chờ việc nền, không để worker treo</span></div>
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">throwaway</span><span class="lz-d">globalSetup: docker run + tmpfs + migrate deploy; teardown removes it</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">same version</span><span class="lz-d">postgres:18, as in dev/production</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">each worker</span><span class="lz-d">CREATE DATABASE … TEMPLATE chiase</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">each test</span><span class="lz-d">TRUNCATE, then create the data it needs</span></div>
+<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">behaviour</span><span class="lz-d">assert the state in the tables, really run things in parallel</span></div>
+<div class="lz-step"><span class="lz-k">6</span><span class="lz-t">clean up</span><span class="lz-d">close the pool, wait for background work, leave no worker hanging</span></div>
 </div>
 
 <h3>Everyday analogy</h3>

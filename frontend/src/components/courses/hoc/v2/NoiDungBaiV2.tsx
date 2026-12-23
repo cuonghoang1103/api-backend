@@ -803,6 +803,7 @@ export function NoiDungBaiV2({
           courseTitle={giaiMa(pickLang(course.title, locale))}
           lessonTitle={tenBai}
           noiDungHtml={altAnhSlide(currentLesson.content ?? '', locale)}
+          locale={locale}
         />
       </div>}
 

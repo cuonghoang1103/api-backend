@@ -266,7 +266,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
   /* "💬 Hỏi slide này" trên chú thích từng ảnh slide (17/11/2026) — xem `nutHoiSlide.ts`. */
   // Đang xem thử (khách / chưa ghi danh): chỉ mở bài `isFreePreview`, không gọi API nào cần tài khoản.
   const xemThu = Boolean(course && !course.isEnrolled);
-  useNutHoiSlide(() => (xemThu ? null : khungNoiDungRef.current), currentLesson?.id ?? null, [currentLesson?.id, currentLesson?.content, locale, xemThu]);
+  useNutHoiSlide(() => (xemThu ? null : khungNoiDungRef.current), currentLesson?.id ?? null, locale, [currentLesson?.id, currentLesson?.content, locale, xemThu]);
   // Only the setter is used now (we reset it on lesson change / completion);
   // the value itself is no longer read since we dropped the YouTube auto-mark.
   const [, setVideoCompleted] = useState(false);
@@ -1413,6 +1413,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                   /* Nội dung bài → danh sách slide → mục "hỏi theo slide" ở cả
                      mục cuối bài lẫn con robot. Xem `docSlide.ts`. */
                   noiDungHtml={altAnhSlide(currentLesson.content ?? '', locale)}
+                  locale={locale}
                 />
               )}
 

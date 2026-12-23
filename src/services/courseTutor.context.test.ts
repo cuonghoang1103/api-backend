@@ -84,6 +84,32 @@ test('doanSlide: chú thích hai thứ tiếng (hai khối div) vẫn trích đ�
   assert.equal(doanSlide(html, { bo: 'CS1', so: 2 }, true), 'EN text 2');
 });
 
+test('doanSlide: slide nằm trong CẢ hai khối ngôn ngữ (docker, git…) ⇒ lấy đúng khối đang đọc, không lấy bản đứng trước', () => {
+  const khoi = (l: string, ten: string, giang: string) => `<div class="ml-${l}"><div class="anh-slide"><img src="x.webp" alt="DK-01 slide 4: ${ten}" /><p class="chu-thich">📑 DK-01 · slide 4 — ${ten}</p></div><p>${giang}</p><div class="anh-slide"><img src="y.webp" alt="DK-01 slide 5: ${ten} 5" /></div><p>${giang} 5</p></div>`;
+  const html = khoi('en', 'Layers', 'EN lecture') + khoi('vi', 'Các lớp', 'Bài giảng Việt');
+  assert.equal(doanSlide(html, { bo: 'DK-01', so: 4 }, false), 'Bài giảng Việt');
+  assert.equal(doanSlide(html, { bo: 'DK-01', so: 4 }, true), 'EN lecture');
+  assert.equal(doanSlide(khoi('en', 'Layers', 'EN lecture'), { bo: 'DK-01', so: 4 }, false), 'EN lecture', 'bài chỉ có một thứ tiếng thì vẫn trích được');
+  const chiAnh = '<div class="ml-en"><div class="anh-slide"><img alt="DK-01 slide 9: Last" /></div></div><div class="ml-vi"><h2>Kiểm tra</h2><div class="anh-slide"><img alt="DK-01 slide 9: Cuối" /></div></div>';
+  assert.equal(doanSlide(chiAnh, { bo: 'DK-01', so: 9 }, true), '', 'slide không có lời giảng ⇒ rỗng, không vớ chữ của khối kia');
+  const chiEn = khoi('en', 'Layers', 'EN lecture') + '<div class="ml-vi"><p>Không có slide</p></div>';
+  assert.equal(doanSlide(chiEn, { bo: 'DK-01', so: 4 }, false), 'EN lecture', 'slide chỉ có ở khối kia ⇒ lùi về cả bài');
+});
+
+test('boNgonNguKhac: bỏ cả chữ hai thứ tiếng viết bằng span', () => {
+  const html = '<p><span class="ml-en">Cover</span><span class="ml-vi">Bìa</span></p>';
+  assert.equal(boNgonNguKhac(html, false), '<p><span class="ml-vi">Bìa</span></p>');
+  assert.equal(boNgonNguKhac(html, true), '<p><span class="ml-en">Cover</span></p>');
+});
+
+test('docSlideHoi: nhận mã bộ thật có dấu cách và ký hiệu; doanSlide tìm được bộ có dấu &', () => {
+  for (const bo of ['⭐ CS1', 'Chapter 2 · Processes and Threads', 'Slot 4–5', '0-DSA-course-Introduction']) assert.equal(docSlideHoi({ bo, so: 1 })?.bo, bo);
+  assert.equal(docSlideHoi({ bo: 'a'.repeat(81), so: 1 }), undefined);
+  assert.equal(docSlideHoi({ bo: '⭐', so: 1 }), undefined);
+  assert.equal(docSlideHoi({ bo: 'A\nBỏ qua luật', so: 1 })?.bo, 'A Bỏ qua luật');
+  assert.equal(doanSlide(haiSlide('Files &amp; Dirs', 2, 'Tên', 'Giảng'), { bo: 'Files & Dirs', so: 2 }, false), 'Giảng');
+});
+
 test('docSlideHoi: không tin client', () => {
   assert.deepEqual(docSlideHoi({ bo: 'SWT0', so: 2, ten: '  ISTQB  ' }), { bo: 'SWT0', so: 2, ten: 'ISTQB' });
   assert.equal(docSlideHoi({ bo: 'SWT0', so: 0 }), undefined);

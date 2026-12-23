@@ -45,6 +45,7 @@ export function plain(html: string | null | undefined, cap = 8000): string {
  * lam sẽ dừng ở `</div>` của khối con và để lọt nửa sau.
  *
  * Bài chỉ có MỘT thứ tiếng thì giữ nguyên: bỏ đi là gia sư mất trắng bài.
+ * Chú thích slide viết hai thứ tiếng bằng <span> trong một dòng ⇒ xét cả <span>. Bản cho trình duyệt: frontend/src/lib/motNguBai.ts.
  */
 export function boNgonNguKhac(html: string, english: boolean): string {
   const bo = english ? 'vi' : 'en';
@@ -52,13 +53,13 @@ export function boNgonNguKhac(html: string, english: boolean): string {
   const coLop = (l: string) => new RegExp(`class\\s*=\\s*["'][^"']*\\bml-${l}\\b`, 'i').test(html);
   if (!coLop(bo) || !coLop(giu)) return html;
 
-  const mo = new RegExp(`<div\\b[^>]*\\bclass\\s*=\\s*["'][^"']*\\bml-${bo}\\b[^"']*["'][^>]*>`, 'gi');
+  const mo = new RegExp(`<(div|span)\\b[^>]*\\bclass\\s*=\\s*["'][^"']*\\bml-${bo}\\b[^"']*["'][^>]*>`, 'gi');
   let ra = '';
   let tu = 0;
   let m: RegExpExecArray | null;
   while ((m = mo.exec(html))) {
     ra += html.slice(tu, m.index);
-    const the = /<\/?div\b[^>]*>/gi;
+    const the = new RegExp(`</?${m[1]}\\b[^>]*>`, 'gi');
     the.lastIndex = mo.lastIndex;
     let sau = 1;
     let t: RegExpExecArray | null = null;
@@ -132,13 +133,17 @@ export function khoaCacheCoVanTay(cacheKey: string, vanTay: string): string {
 /** Slide người học bấm "Hỏi slide này" — bộ + số, đã kiểm ở tầng route (`docSlideHoi`). */
 export interface SlideHoi { bo: string; so: number; ten?: string }
 
-/** Đọc `slide` từ body — không tin client: bộ ≤ 24 ký tự chữ/số/_-., số 1–999, tên ≤ 160. Hỏng ⇒ `undefined`. */
+/**
+ * Đọc `slide` từ body — không tin client: bộ là một dòng ≤ 80 ký tự, không có `<` `>`; số 1–999; tên ≤ 160. Hỏng ⇒ `undefined`.
+ * Mã bộ thật có dấu cách, dấu chấm giữa, ký hiệu ("Chapter 2 · Processes", "⭐ CS1", "Slot 4–5"): luật cũ chỉ cho chữ, số và `_.-`
+ * nên từ chối 2/3 số slide đang có, gia sư trả lời mà không được trích phần giảng của slide đó.
+ */
 export function docSlideHoi(v: unknown): SlideHoi | undefined {
   if (!v || typeof v !== 'object') return undefined;
   const o = v as Record<string, unknown>;
-  const bo = String(o.bo ?? '').trim();
+  const bo = String(o.bo ?? '').replace(/\s+/g, ' ').trim();
   const so = Number(o.so);
-  if (!/^[\p{L}\p{N}_.-]{1,24}$/u.test(bo) || !Number.isInteger(so) || so < 1 || so > 999) return undefined;
+  if (!/^[^<>\p{C}]{1,80}$/u.test(bo) || !/[\p{L}\p{N}]/u.test(bo) || !Number.isInteger(so) || so < 1 || so > 999) return undefined;
   const ten = typeof o.ten === 'string' ? o.ten.replace(/\s+/g, ' ').trim().slice(0, 160) : '';
   return { bo, so, ...(ten ? { ten } : {}) };
 }
@@ -152,17 +157,26 @@ export function docSlideHoi(v: unknown): SlideHoi | undefined {
  * cây kim trong 30.000 ký tự. Không tìm thấy (bài dựng kiểu khác) ⇒ chuỗi rỗng, gia sư vẫn có số + tên slide.
  */
 export function doanSlide(html: string | null | undefined, s: SlideHoi, english: boolean, cap = 3500): string {
-  const src = String(html ?? '');
-  if (!src) return '';
+  const ca = String(html ?? '');
+  if (!ca) return '';
+  // Bài có slide trong cả hai khối ngôn ngữ (docker, git…): lọc trước, không thì luôn trúng bản đứng trước (tiếng Anh).
+  const mot = boNgonNguKhac(ca, english);
+  // `null` = không thấy slide trong khối đang đọc ⇒ tìm trong cả bài. Thấy mà không có lời giảng ⇒ '' (đừng lùi, sẽ vớ chữ của khối kia).
+  return timDoanSlide(mot, s, english, cap) ?? timDoanSlide(ca, s, english, cap) ?? '';
+}
+
+function timDoanSlide(src: string, s: SlideHoi, english: boolean, cap: number): string | null {
   const thoat = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const mau = new RegExp(`<strong>\\s*${thoat(s.bo)}\\s*</strong>[^<]*?slide\\s+${s.so}(?!\\d)[^<]*</p>\\s*</div>(?:\\s*<div class="ml-en"><p class="chu-thich">(?:(?!</p>)[^])*</p>\\s*</div>)?`, 'i');
+  const maHoa = s.bo.replace(/&/g, '&amp;');
+  const bo = maHoa === s.bo ? thoat(s.bo) : `(?:${thoat(s.bo)}|${thoat(maHoa)})`;
+  const mau = new RegExp(`<strong>\\s*${bo}\\s*</strong>[^<]*?slide\\s+${s.so}(?!\\d)[^<]*</p>\\s*</div>(?:\\s*<div class="ml-en"><p class="chu-thich">(?:(?!</p>)[^])*</p>\\s*</div>)?`, 'i');
   const m = mau.exec(src);
   let dau: number;
   if (m) dau = m.index + m[0].length;
   else {
     // Đường lùi: theo `alt="BO slide N: …"` của ảnh, rồi bỏ qua tới hết khối `anh-slide`.
-    const alt = new RegExp(`<img[^>]*\\balt="${thoat(s.bo)}\\s+slide\\s+${s.so}\\s*:[^"]*"[^>]*>`, 'i').exec(src);
-    if (!alt) return '';
+    const alt = new RegExp(`<img[^>]*\\balt="${bo}\\s+slide\\s+${s.so}\\s*:[^"]*"[^>]*>`, 'i').exec(src);
+    if (!alt) return null;
     const het = src.indexOf('</div>', alt.index);
     dau = het < 0 ? alt.index + alt[0].length : het + 6;
   }

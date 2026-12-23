@@ -108,6 +108,9 @@ function khoaCache(nen: NenBai, cacheKey: string): string {
   /* Bài QUIZ (QUIZLO2212): câu trả lời dựng khi CÓ đáp án không được phát lại cho người chưa nộp ⇒ hai khoá khác nhau. Thêm phần tử
      này cũng bỏ luôn mọi mục cũ của bài quiz, vốn sinh lúc prompt luôn kèm đáp án. */
   if (l.lessonType === 'QUIZ') phan.push(nen.moDapAn ? 'da-nop' : 'chua-nop');
+  /* 23/12/2026: trước đó 2/3 câu hỏi theo slide được trả lời khi CHƯA có phần giảng của slide, hoặc với phần giảng sai thứ tiếng
+     (SLIDENGU2312). Đổi dấu để bỏ các câu trả lời cũ đó; câu của chip khác giữ nguyên. */
+  if (cacheKey.startsWith('slide:')) phan.push('giang-slide-2');
   return khoaCacheCoVanTay(cacheKey, vanTayBai(...phan));
 }
 

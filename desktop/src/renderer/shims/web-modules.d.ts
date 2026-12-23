@@ -476,6 +476,8 @@ declare module '@/components/academy/CourseTutor' {
     lessonTitle?: string;
     /** HTML của bài — để gia sư đọc ra danh sách slide và hiện mục "Hỏi theo slide". */
     noiDungHtml?: string;
+    /** Ngôn ngữ đang đọc bài ('vi' | 'en') — tên slide lấy đúng khối của ngôn ngữ đó. */
+    locale?: string;
     quizContext?: unknown[];
   }): JSX.Element;
 }
@@ -548,7 +550,7 @@ declare module '@/store/giaSuBaiStore' {
  */
 declare module '@/components/academy/docSlide' {
   export interface Slide { so: number; tong: number; bo: string; ten: string }
-  export function docSlide(html: string | null | undefined): Slide[];
+  export function docSlide(html: string | null | undefined, locale?: string): Slide[];
   export function cauHoiSlide(s: Slide): string;
   export function khoaCacheSlide(s: Slide): string;
 }

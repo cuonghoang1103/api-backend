@@ -25,7 +25,7 @@ export function sanitizeMermaid(raw: string | null | undefined): string {
   let s = (raw || '').trim();
   if (!s) return s;
   // strip a ```mermaid … ``` fence
-  s = s.replace(/^```(?:mermaid)?\s*/i, '').replace(/\s*```$/i, '').trim();
+  s = s.replace(/^```(?:mermaid)?\s*/i, '').replace(/(?<!\s)\s*```$/i, '').trim();
   // drop non-diagram trailing junk lines the model sometimes appends
   s = s.split('\n')
     .filter((line) => !/^(caption|note|description|explanation)\s*:/i.test(line.trim()))

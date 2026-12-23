@@ -302,7 +302,7 @@ export function parseGradeImport(table: string[][], items: ImportItem[], student
     if (codeCol < 0 && HEAD_CODE.has(n)) { codeCol = i; return; }
     if (emailCol < 0 && HEAD_EMAIL.has(n)) { emailCol = i; return; }
     if (HEAD_SKIP.has(n)) return;
-    const base = n.replace(/\s*\((max )?[\d.,]+\)\s*$/, '').trim();
+    const base = n.replace(/(?<!\s)\s*\((max )?[\d.,]+\)\s*$/, '').trim();
     const it = byTitle.get(n) ?? byTitle.get(base);
     if (!it) columns.push({ col: i, header: h, itemKey: null, reason: 'NO_MATCH' });
     else if (!it.importable) columns.push({ col: i, header: h, itemKey: null, reason: 'NOT_IMPORTABLE' });

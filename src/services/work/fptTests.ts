@@ -16,6 +16,7 @@
  * Bản quyền: chỉ tái tạo CẤU TRÚC mẫu; chữ hướng dẫn trong sheet Guideline là lời của CT Work.
  */
 
+import { boTrangCuoiDong, maNgan } from '../../utils/chuTuyenTinh.js';
 import { cellRef, colName, EMU_PER_PX, excelSerial, fromExcelSerial, quoteSheet, safeSheetName, XSheet, type ImageExt, type RImage, type RSheet, type XStyle } from './xlsxStyled.js';
 
 // ─── Kiểu dữ liệu ────────────────────────────────────────────────
@@ -114,7 +115,7 @@ export function evidenceImageFiles(text: string | null | undefined): string[] {
   return [...(text ?? '').matchAll(EVIDENCE_IMG_RE)].map((m) => m[1]);
 }
 export function stripEvidenceImages(text: string | null | undefined): string {
-  return (text ?? '').replace(EVIDENCE_IMG_RE, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  return boTrangCuoiDong((text ?? '').replace(EVIDENCE_IMG_RE, '')).replace(/\n{3,}/g, '\n\n').trim();
 }
 /** Thêm token ảnh vào cuối chữ evidence (mỗi ảnh một dòng, không trùng). */
 export function appendEvidenceImages(text: string | null | undefined, files: string[]): string | null {
@@ -1248,7 +1249,7 @@ function parseItModuleSheet(sh: RSheet, warnings: string[]): ItModuleData | null
     const desc = txt(r, col.desc), proc = txt(r, col.proc), exp = txt(r, col.exp);
     if (!desc && !proc && !exp) {
       const a = txt(r, col.id ?? 1);
-      if (a && !/^<\s*[a-z]+\s*\d*\s*>$/i.test(a)) section = a.slice(0, 200);
+      if (a && !/^<\s*[a-z]+\s*\d*\s*>$/i.test(maNgan(a))) section = a.slice(0, 200);
       continue;
     }
     if (!m.idPrefix) {

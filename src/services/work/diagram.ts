@@ -43,6 +43,8 @@ export const diagramKey = (n: number) => `D-${n}`;
 // ─── Dò loại ─────────────────────────────────────────────────────
 
 /** Bỏ front-matter `---…---`, dòng chú thích `%%`, chỉ thị `%%{…}%%` ⇒ các dòng có nghĩa (giữ số dòng gốc). */
+/** Dòng mermaid thật dài vài trăm ký tự; phần quá trần không được xét (mỗi dòng đi qua nhiều phép dò). */
+const DONG_DAI = 4000;
 export function meaningfulLines(src: string): Array<{ n: number; text: string }> {
   const lines = String(src ?? '').replace(/\r\n?/g, '\n').split('\n');
   const out: Array<{ n: number; text: string }> = [];
@@ -57,7 +59,7 @@ export function meaningfulLines(src: string): Array<{ n: number; text: string }>
   for (; i < lines.length; i++) {
     const t = lines[i].trim();
     if (!t || t.startsWith('%%')) continue;
-    out.push({ n: i + 1, text: t });
+    out.push({ n: i + 1, text: t.slice(0, DONG_DAI) });
   }
   return out;
 }
@@ -286,8 +288,9 @@ export function flowNodes(src: string): Map<string, string> {
     if (/^(classDef|class|style|linkStyle|direction)\b/.test(text)) continue;
     const sub = /^subgraph\s+([\w-]+)\s*\["?([^"\]]*)"?\]/.exec(text);
     if (sub) continue;
-    const clean = text.replace(/\|"[^"]*"\||\|[^|]*\|/g, ' ');
-    for (const m of clean.matchAll(re)) if (!out.has(m[1]) && !['subgraph', 'end'].includes(m[1])) out.set(m[1], (m[4].split(/<br\s*\/?>/i).map((x) => x.replace(/«[^»]*»/g, '').trim()).find(Boolean) ?? '').trim());
+    // Gộp khoảng trắng trước: ba phép lặp trong `re` cùng nhận khoảng trắng.
+    const clean = text.replace(/\|"[^"|]*"\||\|[^|]*\|/g, ' ').replace(/\s+/g, ' ');
+    for (const m of clean.matchAll(re)) if (!out.has(m[1]) && !['subgraph', 'end'].includes(m[1])) out.set(m[1], (m[4].split(/<br\s*\/?>/i).map((x) => x.replace(/«[^«»]*»/g, '').trim()).find(Boolean) ?? '').trim());
   }
   return out;
 }
@@ -309,7 +312,7 @@ export function entityLabels(src: string): Array<{ id: string; label: string }> 
 /** Chuẩn hoá để so tên: thường, bỏ dấu, bỏ ký tự ngoài chữ/số, bỏ đuôi số nhiều đơn giản. */
 export function normName(s: string): string {
   const base = String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase()
-    .replace(/\(assumed\)|\(giả định\)|«[^»]*»/g, '').replace(/[^a-z0-9]+/g, '');
+    .replace(/\(assumed\)|\(giả định\)|«[^«»]*»/g, '').replace(/[^a-z0-9]+/g, '');
   return base.length > 3 ? base.replace(/(ies)$/, 'y').replace(/(sses|xes|ches|shes)$/, (m) => m.slice(0, -2)).replace(/([^s])s$/, '$1') : base;
 }
 
@@ -358,6 +361,7 @@ export function markAssumed(src: string, ids: string[]): string {
   if (k === 'sequence') {
     const parts = sequenceParticipants(src);
     for (let i = 0; i < lines.length; i++) {
+      if (lines[i].length > DONG_DAI) continue;
       const d = /^(\s*)(participant|actor)\s+(.+?)(?:\s+as\s+(.+))?\s*$/.exec(lines[i]);
       if (!d) continue;
       const id = unq(d[3]);
@@ -379,6 +383,7 @@ export function markAssumed(src: string, ids: string[]): string {
   if (k === 'er') {
     const ents = erEntities(src);
     for (let i = 0; i < lines.length; i++) {
+      if (lines[i].length > DONG_DAI) continue;
       const e = /^(\s*)([\w-]+)(?:\["([^"]*)"\])?(\s*\{.*)$/.exec(lines[i]);
       if (e && want.has(e[2])) { lines[i] = `${e[1]}${e[2]}["${mmLabel(tag(e[3] ?? e[2]), 120)}"]${e[4]}`; done.add(e[2]); }
     }
@@ -388,6 +393,7 @@ export function markAssumed(src: string, ids: string[]): string {
   if (k === 'class') {
     const cls = classNames(src);
     for (let i = 0; i < lines.length; i++) {
+      if (lines[i].length > DONG_DAI) continue;
       const c = /^(\s*)class\s+([\w]+)(?:\["([^"]*)"\])?(.*)$/.exec(lines[i]);
       if (c && want.has(c[2])) { lines[i] = `${c[1]}class ${c[2]}["${mmLabel(tag(c[3] ?? c[2]), 120)}"]${c[4]}`; done.add(c[2]); }
     }
@@ -456,7 +462,7 @@ export function checkDiagram(c: CheckInput): CheckResult {
 // Mermaid chú thích bằng `%%`, PlantUML bằng `'` (dm5 G2) — cùng một dòng nhúng.
 export const EMBED_RE = /^\s*(?:%%|')\s*ctw-diagram:(\d+)@(latest|\d+)\b/;
 /** Dòng nhúng ở BẤT KỲ dòng nào (nó đứng SAU front-matter nếu sơ đồ có `---title---`). */
-export const EMBED_LINE_RE = /^\s*(?:%%|')\s*ctw-diagram:(\d+)@(latest|\d+)\b/m;
+export const EMBED_LINE_RE = /^[^\S\n]*(?:%%|')\s*ctw-diagram:(\d+)@(latest|\d+)\b/m;
 
 /** Dòng nhúng: `%% ctw-diagram:<id>@latest D-3 v4 — <title>` (chú thích — mermaid bỏ qua). */
 export function embedHeader(d: { id: number; number: number; title: string }, version: number, mode: 'latest' | 'pinned'): string {

@@ -12,6 +12,8 @@
  * lại đúng mẫu trường, kể cả tệp tạo bằng Excel/Google Sheets.
  */
 
+import { coHan, QuaHan } from '../../utils/coHan.js';
+import { khoiXml, trongThe } from '../../utils/xmlTuyenTinh.js';
 import AdmZip from 'adm-zip';
 import zlib from 'node:zlib';
 import { WORK_LIMITS } from './limits.js';
@@ -332,17 +334,41 @@ export interface RSheet {
   text(row: number, col: number): string;
 }
 
-const unXml = (s: string) => s
+const unXml = (s: string) => (!s.includes('&') ? s : s
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'")
   .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
   .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
-  .replace(/&amp;/g, '&');
-const attr = (tag: string, name: string) => {
-  const m = new RegExp(`\\s${name}="([^"]*)"`).exec(tag);
-  return m ? unXml(m[1]) : undefined;
+  .replace(/&amp;/g, '&'));
+/** Giá trị thuộc tính `name="…"` đứng sau khoảng trắng. Gọi cho từng ô nên dò bằng `indexOf`, không dựng regex. */
+const attr = (tag: string, name: string): string | undefined => {
+  const k = `${name}="`;
+  for (let i = tag.indexOf(k); i >= 0; i = tag.indexOf(k, i + 1)) {
+    if (!i || !/\s/.test(tag[i - 1])) continue;
+    const a = i + k.length; const b = tag.indexOf('"', a);
+    return b < 0 ? undefined : unXml(tag.slice(a, b));
+  }
+  return undefined;
 };
+/**
+ * Các ô CÓ nội dung của một sheet. Tệp mẫu của trường kẻ khung hàng trăm nghìn ô trống (`<c r="…" s="…"/>`): chúng không mang giá trị
+ * nên bỏ qua ngay tại thẻ, đó là phần tốn thời gian nhất của việc đọc.
+ */
+export function* oCoNoiDung(xml: string): Generator<{ thuoc: string; trong: string }> {
+  for (let i = xml.indexOf('<c'); i >= 0; i = xml.indexOf('<c', i)) {
+    const sau = xml.charCodeAt(i + 2); // chỉ nhận <c …>, <c>, <c/>; bỏ <col>, <cols>, <cfRule>…
+    if (sau !== 32 && sau !== 62 && sau !== 47 && sau !== 10 && sau !== 13 && sau !== 9) { i += 2; continue; }
+    const dong = xml.indexOf('>', i + 2); if (dong < 0) return;
+    const mo = xml.indexOf('<', i + 2);
+    if (mo >= 0 && mo < dong) { i = mo; continue; }
+    if (xml.charCodeAt(dong - 1) === 47) { i = dong + 1; continue; }
+    let k = mo; // thẻ đóng của ô: </c>
+    for (;;) { k = k < 0 ? -1 : xml.indexOf('</c', k); if (k < 0) return; if (/[\s>]/.test(xml[k + 3] ?? '')) break; k += 3; }
+    if (k > dong + 1) yield { thuoc: xml.slice(i + 2, dong), trong: xml.slice(dong + 1, k) };
+    i = xml.indexOf('>', k); if (i < 0) return;
+  }
+}
 /** Ghép mọi <t> trong một khối (rich text có nhiều run). */
-const allText = (xml: string) => [...xml.matchAll(/<(?:\w+:)?t(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?t>/g)].map((m) => unXml(m[1])).join('');
+const allText = (xml: string) => [...khoiXml(xml, 't', true)].map((k) => unXml(k.trong ?? '')).join('');
 
 const BUILTIN_DATE_FMTS = new Set([14, 15, 16, 17, 18, 19, 20, 21, 22, 27, 30, 36, 45, 46, 47, 50, 57]);
 
@@ -373,7 +399,25 @@ export function zipXmlReader(zip: AdmZip, maxTotal = WORK_LIMITS.zipXmlBytes): (
   };
 }
 
+/**
+ * Một ô ghi địa chỉ rất xa cũng làm nơi đọc lặp qua cả vùng trống ⇒ chặn số dòng, số cột, tổng số ô, và cả thời gian đọc.
+ * Hạn giờ: tệp mẫu lớn nhất của trường (7 MB) đọc trong 0,15 giây, bảng 950.000 ô có giá trị khoảng 1 giây.
+ */
+const XLSX_MAX = { rows: 200_000, cols: 2_000, cells: 1_000_000, ms: 8_000 };
+
 export function readXlsx(buf: Buffer): RSheet[] {
+  try { return coHan(XLSX_MAX.ms, () => readXlsxSync(buf)); } catch (e) { throw e instanceof QuaHan ? new Error('XLSX_TOO_SLOW') : e; }
+}
+
+/** Câu báo cho người dùng khi `readXlsx` ném lỗi; `macDinh` = câu của nơi gọi cho tệp hỏng hoặc sai loại. */
+export function loiDocXlsx(e: unknown, macDinh: string): string {
+  const m = (e as Error)?.message;
+  if (m === 'XLSX_TOO_SLOW') return 'This Excel file took too long to read, so it was not imported. Try again, or split it into smaller files.';
+  if (m === 'XLSX_TOO_BIG') return 'This Excel file is too large to read. Remove unused rows, columns or sheets and try again.';
+  return macDinh;
+}
+
+function readXlsxSync(buf: Buffer): RSheet[] {
   let zip: AdmZip;
   try { zip = new AdmZip(buf); } catch { throw new Error('NOT_XLSX'); }
   const read = zipXmlReader(zip);
@@ -381,30 +425,31 @@ export function readXlsx(buf: Buffer): RSheet[] {
   if (!wb) throw new Error('NOT_XLSX');
   const rels = read('xl/_rels/workbook.xml.rels') ?? '';
   const relTarget = new Map<string, string>();
-  for (const m of rels.matchAll(/<Relationship\b[^>]*>/g)) {
+  for (const m of rels.matchAll(/<Relationship\b[^<>]*>/g)) {
     const id = attr(m[0], 'Id'), t = attr(m[0], 'Target');
     if (id && t) relTarget.set(id, t.startsWith('/') ? t.slice(1) : `xl/${t.replace(/^\.\//, '')}`);
   }
   const shared: string[] = [];
   const sst = read('xl/sharedStrings.xml');
-  if (sst) for (const m of sst.matchAll(/<si>([\s\S]*?)<\/si>/g)) shared.push(allText(m[1]));
+  if (sst) for (const k of khoiXml(sst, 'si')) shared.push(allText(k.trong ?? ''));
 
   // Ô nào là ngày: theo numFmt của style.
   const dateXf = new Set<number>();
   const stylesXml = read('xl/styles.xml');
   if (stylesXml) {
     const custom = new Map<number, string>();
-    for (const m of stylesXml.matchAll(/<numFmt\b[^>]*>/g)) custom.set(Number(attr(m[0], 'numFmtId')), attr(m[0], 'formatCode') ?? '');
-    const xfsBlock = /<cellXfs[^>]*>([\s\S]*?)<\/cellXfs>/.exec(stylesXml)?.[1] ?? '';
-    [...xfsBlock.matchAll(/<xf\b[^>]*\/?>/g)].forEach((m, i) => {
+    for (const m of stylesXml.matchAll(/<numFmt\b[^<>]*>/g)) custom.set(Number(attr(m[0], 'numFmtId')), attr(m[0], 'formatCode') ?? '');
+    const xfsBlock = trongThe(stylesXml, 'cellXfs') ?? '';
+    [...xfsBlock.matchAll(/<xf\b[^<>]*>/g)].forEach((m, i) => {
       const id = Number(attr(m[0], 'numFmtId') ?? 0);
-      const code = (custom.get(id) ?? '').replace(/"[^"]*"|\[[^\]]*\]/g, '').toLowerCase();
+      const code = (custom.get(id) ?? '').slice(0, 500).replace(/"[^"]*"|\[[^\]]*\]/g, '').toLowerCase();
       if (BUILTIN_DATE_FMTS.has(id) || (custom.has(id) && /[dy]/.test(code) && !/^[#0.,%\s]*$/.test(code))) dateXf.add(i);
     });
   }
 
   const out: RSheet[] = [];
-  for (const m of wb.matchAll(/<sheet\b[^>]*\/?>/g)) {
+  let cellCount = 0;
+  for (const m of wb.matchAll(/<sheet\b[^<>]*>/g)) {
     const name = attr(m[0], 'name') ?? '';
     const rid = attr(m[0], 'r:id');
     const path = rid ? relTarget.get(rid) : undefined;
@@ -413,14 +458,13 @@ export function readXlsx(buf: Buffer): RSheet[] {
     const cells = new Map<string, RCell>();
     const dateCells = new Set<string>();
     let maxRow = 0, maxCol = 0;
-    for (const c of xml.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
-      const head = c[1], body = c[2] ?? '';
+    for (const { thuoc: head, trong: body } of oCoNoiDung(xml)) {
       const ref = attr(head, 'r');
       if (!ref) continue;
       const t = attr(head, 't');
       const sIdx = Number(attr(head, 's') ?? 0);
-      const vRaw = /<v>([\s\S]*?)<\/v>/.exec(body)?.[1];
-      const fRaw = /<f(?:\s[^>]*)?>([\s\S]*?)<\/f>/.exec(body)?.[1];
+      const vRaw = trongThe(body, 'v');
+      const fRaw = trongThe(body, 'f');
       let val: RCell = null;
       if (t === 's') val = vRaw !== undefined ? shared[Number(vRaw)] ?? '' : null;
       else if (t === 'inlineStr') val = allText(body);
@@ -430,15 +474,16 @@ export function readXlsx(buf: Buffer): RSheet[] {
       if ((val === null || val === '') && fRaw) val = `=${unXml(fRaw)}`;
       if (typeof val === 'string') val = val.replace(/\r\n?/g, '\n');
       if (val === null || val === '') continue;
+      const p = parseRef(ref);
+      if (++cellCount > XLSX_MAX.cells || p.row > XLSX_MAX.rows || p.col > XLSX_MAX.cols) throw new Error('XLSX_TOO_BIG');
       cells.set(ref, val);
       if (typeof val === 'number' && dateXf.has(sIdx)) dateCells.add(ref);
-      const p = parseRef(ref);
       maxRow = Math.max(maxRow, p.row);
       maxCol = Math.max(maxCol, p.col);
     }
-    const merges = [...xml.matchAll(/<mergeCell\b[^>]*ref="([^"]+)"/g)].map((x) => x[1]);
+    const merges = [...xml.matchAll(/<mergeCell\b([^<>]*)>/g)].map((x) => attr(x[1], 'ref')).filter((x): x is string => !!x);
     const links = new Map<string, string>();
-    for (const h of xml.matchAll(/<hyperlink\b[^>]*\/?>/g)) {
+    for (const h of xml.matchAll(/<hyperlink\b[^<>]*>/g)) {
       const ref = attr(h[0], 'ref'), loc = attr(h[0], 'location');
       if (ref && loc) links.set(ref.split(':')[0], loc.replace(/!.*$/, '').replace(/^'|'$/g, '').replace(/''/g, "'"));
     }
@@ -481,7 +526,7 @@ export function readXlsxImages(buf: Buffer, opts: { maxEach?: number; maxTotal?:
     const file = part.split('/').pop();
     const xml = read(`${dir}/_rels/${file}.rels`) ?? '';
     const m = new Map<string, { type: string; target: string }>();
-    for (const r of xml.matchAll(/<Relationship\b[^>]*>/g)) {
+    for (const r of xml.matchAll(/<Relationship\b[^<>]*>/g)) {
       const id = attr(r[0], 'Id'), t = attr(r[0], 'Target'), ty = attr(r[0], 'Type') ?? '';
       if (id && t && attr(r[0], 'TargetMode') !== 'External') m.set(id, { type: ty, target: resolve(part, t) });
     }
@@ -506,7 +551,7 @@ export function readXlsxImages(buf: Buffer, opts: { maxEach?: number; maxTotal?:
     cache.set(path, out);
     return out;
   };
-  for (const m of wb.matchAll(/<sheet\b[^>]*\/?>/g)) {
+  for (const m of wb.matchAll(/<sheet\b[^<>]*>/g)) {
     const name = attr(m[0], 'name') ?? '';
     const rid = attr(m[0], 'r:id');
     const sheetPart = rid ? wbRels.get(rid)?.target : undefined;
@@ -518,7 +563,7 @@ export function readXlsxImages(buf: Buffer, opts: { maxEach?: number; maxTotal?:
       const drels = relsOf(rel.target);
       for (const a of dxml.matchAll(/<xdr:(?:oneCellAnchor|twoCellAnchor|absoluteAnchor)\b[\s\S]*?<\/xdr:(?:oneCellAnchor|twoCellAnchor|absoluteAnchor)>/g)) {
         const from = /<xdr:from>([\s\S]*?)<\/xdr:from>/.exec(a[0])?.[1];
-        const embed = /<a:blip\b[^>]*r:embed="([^"]+)"/.exec(a[0])?.[1];
+        const embed = /<a:blip\b[^<>]{0,2000}?r:embed="([^"]+)"/.exec(a[0])?.[1];
         if (!from || !embed) continue;
         const col = Number(/<xdr:col>(\d+)<\/xdr:col>/.exec(from)?.[1] ?? NaN);
         const row = Number(/<xdr:row>(\d+)<\/xdr:row>/.exec(from)?.[1] ?? NaN);

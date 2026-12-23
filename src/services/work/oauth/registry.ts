@@ -97,7 +97,7 @@ export function providerConfigured(def: OAuthProviderDef): boolean {
  * Gốc: production `https://cuongthai.com`, dev `http://localhost:<PORT|4000>`; ghi đè bằng CTW_OAUTH_REDIRECT_BASE.
  */
 export function redirectUri(providerId: string): string {
-  const override = (process.env.CTW_OAUTH_REDIRECT_BASE ?? '').trim().replace(/\/+$/, '');
+  const override = (process.env.CTW_OAUTH_REDIRECT_BASE ?? '').trim().replace(/(?<!\/)\/+$/, '');
   const base = override || (process.env.NODE_ENV === 'production' ? 'https://cuongthai.com' : `http://localhost:${process.env.PORT || 4000}`);
   return `${base}/api/v1/work/integrations/${providerId}/callback`;
 }

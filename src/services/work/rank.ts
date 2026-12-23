@@ -50,7 +50,7 @@ function encodeHead(n: number): string {
     n = Math.floor(n / BASE);
   }
   // Bỏ đuôi '0' để giữ luật (vd "i00000" → "i").
-  return s.replace(/0+$/, '');
+  return s.replace(/(?<!0)0+$/, '');
 }
 
 /**

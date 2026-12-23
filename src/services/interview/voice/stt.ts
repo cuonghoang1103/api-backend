@@ -140,7 +140,7 @@ export function catTheoByte(s: string, tranByte: number): string {
   const bo = new TextEncoder().encode(s);
   if (bo.length <= tranByte) return s;
   // `fatal: false` + cắt lùi: bỏ phần đuôi hỏng nếu rơi giữa ký tự.
-  let cat = new TextDecoder('utf-8').decode(bo.slice(0, tranByte)).replace(/\uFFFD+$/, '');
+  let cat = new TextDecoder('utf-8').decode(bo.slice(0, tranByte)).replace(/(?<!\uFFFD)\uFFFD+$/, '');
   const i = cat.lastIndexOf(',');
   if (i > cat.length * 0.5) cat = cat.slice(0, i);
   return cat.trim();

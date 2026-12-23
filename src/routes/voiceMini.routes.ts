@@ -73,7 +73,7 @@ const refUpload = multer({
 // Cùng một địa chỉ với nhà cung cấp `cuongmini` của robot — xem ghi chú
 // ở `cuongMiniRoot()` trong makerlab/tts.ts. Giọng nhân bản phải nằm ở
 // ĐÚNG MỘT chỗ, nếu không web và robot sẽ nhìn thấy hai danh sách khác nhau.
-const TTS_BASE = (process.env.TTS_SERVICE_URL || 'http://tts:8080').replace(/\/+$/, '');
+const TTS_BASE = (process.env.TTS_SERVICE_URL || 'http://tts:8080').replace(/(?<!\/)\/+$/, '');
 const MAX_CHARS = Number(process.env.VOICE_MINI_MAX_CHARS) || 5000;
 
 /**
@@ -91,7 +91,7 @@ const MAX_CHARS = Number(process.env.VOICE_MINI_MAX_CHARS) || 5000;
  *  3. **Máy nhà có thể TẮT**. Nên mọi lời gọi tới nó đều phải chịu được hỏng:
  *     danh sách giọng thiếu 8 mục còn hơn cả trang danh sách chết theo.
  */
-const F5_BASE = (process.env.F5_TTS_URL || 'http://172.18.0.1:18092').replace(/\/+$/, '');
+const F5_BASE = (process.env.F5_TTS_URL || 'http://172.18.0.1:18092').replace(/(?<!\/)\/+$/, '');
 /** Giọng có id bắt đầu bằng đây thì đi đường F5. */
 const F5_TIEN_TO = 'f5-';
 

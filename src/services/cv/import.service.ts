@@ -11,6 +11,7 @@
  * costs nothing and runs instantly. An LLM parse-fallback for the fields the
  * rules miss is a later phase (P6+), and will only ever fill gaps, never invent.
  */
+import { tachGon } from '../../utils/chuTuyenTinh.js';
 import { z } from 'zod';
 import { prisma } from '../../config/database.js';
 import { NotFoundError, BadRequestError } from '../../middleware/errorHandler.js';
@@ -75,7 +76,24 @@ const SECTION_PATTERNS: { key: SectionKey; re: RegExp }[] = [
 ];
 type SectionKey = 'summary' | 'experience' | 'projects' | 'education' | 'skills' | 'languages' | 'certifications' | 'awards';
 
-const EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
+const EMAIL_RE = /[a-z0-9._%+-]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,63}/i;
+/** Email đầu tiên trong chữ: tìm từng dấu "@" rồi xét hai bên, không quét lại từ mỗi ký tự. */
+export function timEmail(s: string): string | null {
+  for (let i = s.indexOf('@'); i >= 0; i = s.indexOf('@', i + 1)) {
+    const m = new RegExp(`${EMAIL_RE.source}`, 'i').exec(s.slice(Math.max(0, i - 64), i + 256));
+    if (m) return m[0];
+  }
+  return null;
+}
+/** Dòng dài bất thường được cắt thành nhiều dòng, dải khoảng trắng rút còn hai (hai khoảng trắng vẫn là dấu ngăn cột). */
+const DONG_DAI = 1000;
+export function chiaDong(text: string): string[] {
+  return text.normalize('NFC').replace(/\r/g, '').split('\n').flatMap((l) => {
+    const s = l.replace(/\t/g, ' ').replace(/\s{3,}/g, '  ').trimEnd();
+    if (s.length <= DONG_DAI) return [s];
+    return Array.from({ length: Math.ceil(s.length / DONG_DAI) }, (_, i) => s.slice(i * DONG_DAI, (i + 1) * DONG_DAI));
+  });
+}
 const PHONE_RE = /(?:(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{2,4}\)?[\s.-]?){2,4}\d{2,4})/;
 const URL_RE = /\b((?:https?:\/\/)?(?:www\.)?[a-z0-9-]+\.[a-z]{2,}(?:\/[^\s,]*)?)/gi;
 /** Địa điểm trong khối đầu CV: có nhãn ("Địa chỉ: …") thì lấy nguyên, không thì đoạn có địa danh giữa các dấu ngăn. */
@@ -87,7 +105,7 @@ function timDiaDiem(dongDau: string[]): string | null {
   for (const l of dongDau) for (const doan of l.split(/\s*[|•·;]\s*|\s+[-–—]\s+/)) {
     const d = doan.trim();
     if (d.length <= 80 && NOI_RE.test(d) && !/@|https?:|\d{4,}/.test(d) && !/^(?:đại học|trường|công ty|university)/iu.test(d)) {
-      const phan = d.split(/\s*,\s*/).filter((x) => !PHONE_RE.test(x));
+      const phan = tachGon(d, ',').filter((x) => !PHONE_RE.test(x));
       const i = phan.findIndex((x) => NOI_RE.test(x));
       return phan.slice(Math.max(0, i - 2)).join(', ').replace(/^(?:sđt|email|điện thoại)\s*:?/iu, '').trim();
     }
@@ -102,8 +120,7 @@ function timDiaDiem(dongDau: string[]): string | null {
  */
 export function parseRawText(text: string): { draft: ParsedDraft; confidenceFlags: ConfidenceFlag[] } {
   const flags: ConfidenceFlag[] = [];
-  const rawLines = text.normalize('NFC').replace(/\r/g, '').split('\n'); // PDF hay trả chữ Việt dạng tổ hợp
-  const lines = rawLines.map((l) => l.replace(/\t/g, ' ').trimEnd());
+  const lines = chiaDong(text); // có chuẩn hoá NFC: PDF hay trả chữ Việt dạng tổ hợp
 
   const draft: ParsedDraft = {
     contact: { links: {} },
@@ -115,7 +132,7 @@ export function parseRawText(text: string): { draft: ParsedDraft; confidenceFlag
 
   // ── Contact: scan the whole document for email/phone/links ──
   const joined = lines.join('\n');
-  draft.contact.email = joined.match(EMAIL_RE)?.[0] ?? null;
+  draft.contact.email = timEmail(joined);
   const phoneCand = joined.match(PHONE_RE)?.[0]?.trim();
   if (phoneCand && phoneCand.replace(/\D/g, '').length >= 8) draft.contact.phone = phoneCand;
   // Links live in the CV header, never the prose. Scanning the whole document
@@ -256,7 +273,7 @@ function parseSkills(body: string[]): DraftSkill[] {
 function parseLanguages(body: string[]): ParsedDraft['languageSkills'] {
   const out: ParsedDraft['languageSkills'] = [];
   // "Tiếng Việt (bản ngữ), Tiếng Anh (B2)" trên một dòng: tách ở dấu ngăn đứng ngay trước tên một ngôn ngữ khác.
-  const tach = body.flatMap((l) => l.split(/\s*[,;|•]\s*(?=(?:tiếng\s|english|japanese|chinese|korean|french|german|vietnamese))/iu));
+  const tach = body.flatMap((l) => l.split(/(?<!\s)\s*[,;|•]\s*(?=(?:tiếng\s|english|japanese|chinese|korean|french|german|vietnamese))/iu));
   for (const raw of tach) {
     const line = raw.replace(BULLET_RE, '').trim();
     if (!line) continue;

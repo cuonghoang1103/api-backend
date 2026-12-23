@@ -9,6 +9,7 @@
  *   - chữ trả về cho người dùng bằng tiếng Anh.
  */
 
+import { chuTieuDe } from '../utils/chuTuyenTinh.js';
 import type { Prisma } from '@prisma/client';
 import { Router, type Request, type Response } from 'express';
 import { z, ZodError } from 'zod';
@@ -2055,8 +2056,7 @@ const pageMarkdown = z.string().max(1_000_000, 'Markdown is too large (1 MB max)
 function markdownContent(markdown: string | undefined, body: { title?: string; contentJson?: unknown }, patch = false): { title?: string; contentJson?: Prisma.InputJsonValue } {
   if (markdown === undefined) return {};
   if (body.contentJson !== undefined) throw new BadRequestError('Send either "markdown" or "contentJson", not both', 'VALIDATION_ERROR');
-  const first = /^\s*#\s+(.+?)\s*#*\s*$/m.exec(markdown.split('\n').find((l) => l.trim()) ?? '');
-  const h1 = first?.[1]?.trim() ?? '';
+  const h1 = chuTieuDe((markdown.split('\n').find((l) => l.trim()) ?? '').trim(), 1) ?? '';
   const useH1 = !body.title?.trim() && !patch;
   const dropTitle = !!h1 && (useH1 || body.title?.trim() === h1);
   const conv = markdownToTiptap(markdown, { dropTitle });

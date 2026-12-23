@@ -554,7 +554,7 @@ export async function deleteMeeting(userId: number, projectId: number, number: n
 
 // ─── .ics + lời mời ──────────────────────────────────────────────
 
-const senderAddress = () => /<([^>]+)>/.exec(config.resendFromEmail ?? '')?.[1] ?? config.resendFromEmail ?? 'no-reply@cuongthai.com';
+const senderAddress = () => /<([^<>]+)>/.exec(config.resendFromEmail ?? '')?.[1] ?? config.resendFromEmail ?? 'no-reply@cuongthai.com';
 
 /** Tệp .ics của một cuộc họp cho người nhận `recipientId` (email của CHÍNH họ trong ATTENDEE; người khác dùng URN). */
 async function buildIcs(meetingId: number, recipientId: number, opts: { clientView: boolean; people?: Set<number> | null }) {

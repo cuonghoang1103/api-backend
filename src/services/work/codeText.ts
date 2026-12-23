@@ -45,7 +45,7 @@ const HUNK = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/;
 export function annotatePatch(patch: string): string {
   const out: string[] = [];
   let n = 0;
-  for (const line of patch.replace(/\r\n/g, '\n').replace(/\n+$/, '').split('\n')) {
+  for (const line of patch.replace(/\r\n/g, '\n').replace(/(?<!\n)\n+$/, '').split('\n')) {
     const h = HUNK.exec(line);
     if (h) { n = Number(h[3]); out.push(line); continue; }
     if (line.startsWith('\\')) { out.push(line); continue; } // "\ No newline at end of file"
@@ -64,7 +64,7 @@ export function patchLines(patch: string | null | undefined): { added: Set<numbe
   if (!patch) return { added, all };
   let n = 0;
   let inHunk = false;
-  for (const line of patch.replace(/\r\n/g, '\n').replace(/\n+$/, '').split('\n')) {
+  for (const line of patch.replace(/\r\n/g, '\n').replace(/(?<!\n)\n+$/, '').split('\n')) {
     const h = HUNK.exec(line);
     if (h) { n = Number(h[3]); inHunk = true; continue; }
     if (!inHunk || line.startsWith('\\') || line.startsWith('-')) continue;

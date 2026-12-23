@@ -56,7 +56,8 @@ export async function putRender(userId: number, projectId: number, input: { sour
   const source = normalizeMermaid(input.source);
   if (!source || source.length > MAX_SOURCE) throw new BadRequestError('The diagram source is empty or too long', 'VALIDATION_ERROR');
   const svg = input.svg ? sanitizeSvg(input.svg) : null;
-  if (input.svg && !svg) throw new BadRequestError('That is not a valid SVG image (max 2 MB)', 'WORK_DIAGRAM_BAD_IMAGE');
+  // SVG không lọc sạch được nhưng có PNG: vẫn giữ PNG, xuất Word/PDF chỉ cần nó.
+  if (input.svg && !svg && !input.png) throw new BadRequestError('That is not a valid SVG image (max 2 MB)', 'WORK_DIAGRAM_BAD_IMAGE');
   const png = input.png ? decodePng(input.png) : null;
   if (input.png && !png) throw new BadRequestError('That is not a PNG image (max 4 MB)', 'WORK_DIAGRAM_BAD_IMAGE');
   const meta = png ? await pngMeta(png) : null;

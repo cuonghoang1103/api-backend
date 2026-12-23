@@ -72,7 +72,7 @@ export async function ipCongKhai(u: URL): Promise<string[]> {
   if (u.protocol !== 'https:' && u.protocol !== 'http:') throw new LoiTai(`chỉ gọi http:// và https:// (${u.protocol})`, 'CAM');
   if (u.username || u.password) throw new LoiTai('URL không được chứa tài khoản/mật khẩu', 'CAM');
   const host = u.hostname.replace(/^\[|\]$/g, '');
-  if (!isIP(host) && !host.replace(/\.+$/, '').includes('.')) throw new LoiTai(`"${host}" là tên máy nội bộ, không phải tên miền công khai`, 'CAM');
+  if (!isIP(host) && !host.replace(/(?<!\.)\.+$/, '').includes('.')) throw new LoiTai(`"${host}" là tên máy nội bộ, không phải tên miền công khai`, 'CAM');
   try {
     return await phanGiaiCongKhai(host, { phanGiai: lookupImpl });
   } catch (e) {

@@ -24,7 +24,8 @@ export function isBotUserAgent(ua: string | undefined): boolean {
   return BOT_UA.test(ua);
 }
 
-export function deviceFromUserAgent(ua: string | undefined): 'mobile' | 'tablet' | 'desktop' {
+export function deviceFromUserAgent(raw: string | undefined): 'mobile' | 'tablet' | 'desktop' {
+  const ua = raw?.slice(0, 1000);
   if (!ua) return 'desktop';
   if (/ipad|tablet|playbook|silk|(android(?!.*mobile))/i.test(ua)) return 'tablet';
   if (/mobi|iphone|ipod|android|blackberry|iemobile|opera mini/i.test(ua)) return 'mobile';

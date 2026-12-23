@@ -137,7 +137,7 @@ export function timViTri(bai: string, goc: string): number {
   if (!goc) return -1;
   const i = bai.indexOf(goc);
   if (i >= 0) return i;
-  const bo = goc.replace(/[.,!?;:。、，！？；：]+$/u, '');
+  const bo = goc.replace(/(?<![.,!?;:。、，！？；：])[.,!?;:。、，！？；：]+$/u, '');
   return bo.length >= 2 ? bai.indexOf(bo) : -1;
 }
 

@@ -81,7 +81,7 @@ function rowKeyOf(m: Matrix, ref: z.infer<typeof rowRef>): string {
 }
 
 function caseKeyOf(m: Matrix, ref: z.infer<typeof caseRef>): string {
-  const n = typeof ref === 'number' ? ref : Number(/(\d+)\s*$/.exec(ref)?.[1] ?? NaN);
+  const n = typeof ref === 'number' ? ref : Number(/(?<!\d)(\d+)\s*$/.exec(ref)?.[1] ?? NaN);
   const c = Number.isInteger(n) ? m.cases[n - 1] : undefined;
   if (!c) throw new BadRequestError(`${String(ref)} is not a test case of this function (it has ${m.cases.length})`, 'WORK_BAD_CASE');
   return c.key;
@@ -636,7 +636,7 @@ const itRound = defineTool({
     const me = await prisma.user.findUnique({ where: { id: ctx.userId }, select: { username: true, displayName: true, fullName: true } });
     for (const r of a.results) {
       if (r.round > max) throw new BadRequestError(`This report has at most ${max} rounds`, 'VALIDATION_ERROR');
-      const n = typeof r.case === 'number' ? r.case : Number(/(\d+)\s*$/.exec(r.case)?.[1] ?? NaN);
+      const n = typeof r.case === 'number' ? r.case : Number(/(?<!\d)(\d+)\s*$/.exec(r.case)?.[1] ?? NaN);
       const c = Number.isInteger(n) ? cases[n - 1] : undefined;
       if (!c) throw new BadRequestError(`${String(r.case)} is not a case of this sheet (it has ${cases.length})`, 'WORK_BAD_CASE');
       const rounds = [...c.rounds];
@@ -654,7 +654,7 @@ const itRound = defineTool({
 
 /** "AT03" / 3 ⇒ chỉ số 0-based của case trong sheet. */
 function itIndex(m: Mod, ref: number | string): number {
-  const n = typeof ref === 'number' ? ref : Number(/(\d+)\s*$/.exec(ref)?.[1] ?? NaN);
+  const n = typeof ref === 'number' ? ref : Number(/(?<!\d)(\d+)\s*$/.exec(ref)?.[1] ?? NaN);
   if (!Number.isInteger(n) || n < 1 || n > m.cases.length) throw new BadRequestError(`${String(ref)} is not a case of this sheet (it has ${m.cases.length})`, 'WORK_BAD_CASE');
   return n - 1;
 }
@@ -788,7 +788,7 @@ const testGet = defineTool({
   write: false,
   input: z.object({ project: projectArg, test: z.union([z.number().int().positive(), z.string().min(1).max(40)]).describe('Test issue number or key') }),
   run: async (ctx, a) => {
-    const n = typeof a.test === 'number' ? a.test : Number(/(\d+)\s*$/.exec(a.test)?.[1] ?? NaN);
+    const n = typeof a.test === 'number' ? a.test : Number(/(?<!\d)(\d+)\s*$/.exec(a.test)?.[1] ?? NaN);
     if (!Number.isInteger(n) || n <= 0) throw new BadRequestError(`"${String(a.test)}" is not a test number`, 'VALIDATION_ERROR');
     const p = await projectFor(ctx, a.project, [['GET', `/tests/${n}`]]);
     return untrusted('test case', json(await tests.getTest(ctx.userId, p.id, n)));

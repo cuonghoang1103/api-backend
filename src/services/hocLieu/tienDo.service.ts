@@ -13,7 +13,7 @@ import { config } from '../../config/env.js';
 import { BAI_TINH_TIEN_DO } from '../course/baiKhongTinh.js';
 import { dauTuanVN, ngayVN, danhGiaMon, chuoiNgay, veBaoCao, deXuat, type MonTienDo, type TongHop, type Diem, type CodeLabTongHop } from './tienDo.js';
 
-const WEB = () => (config.frontendUrl || 'https://cuongthai.com').replace(/\/+$/, '');
+const WEB = () => (config.frontendUrl || 'https://cuongthai.com').replace(/(?<!\/)\/+$/, '');
 const NGAY = 86_400_000;
 
 

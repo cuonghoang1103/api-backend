@@ -127,7 +127,7 @@ export function cleanFileName(raw: string): string {
  * "virus.exe." và "virus.exe   " là .exe. Đuôi kép "a.pdf.exe" ⇒ "exe" (đuôi cuối mới là thứ chạy).
  */
 export function chatExtOf(name: string): string {
-  const trimmed = (name || '').replace(/[.\s]+$/g, '');
+  const trimmed = (name || '').replace(/(?<![.\s])[.\s]+$/g, '');
   return path.extname(trimmed).slice(1).toLowerCase();
 }
 

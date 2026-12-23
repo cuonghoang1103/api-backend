@@ -9,37 +9,31 @@
  */
 
 import crypto from 'node:crypto';
+import { coHan, QuaHan } from '../../utils/coHan.js';
+import { locSvg } from '../../utils/svgSach.js';
 
 export const MAX_SVG_BYTES = 2 * 1024 * 1024;
 export const MAX_PNG_BYTES = 4 * 1024 * 1024;
 
 /** Nguồn chuẩn hoá trước khi băm: bỏ CR, khoảng trắng cuối dòng, dòng trống đầu/cuối. */
 export function normalizeMermaid(src: string): string {
-  return String(src ?? '').replace(/\r\n?/g, '\n').split('\n').map((l) => l.replace(/\s+$/, '')).join('\n').trim();
+  return String(src ?? '').replace(/\r\n?/g, '\n').split('\n').map((l) => l.replace(/(?<!\s)\s+$/, '')).join('\n').trim();
 }
 export const renderHash = (src: string) => crypto.createHash('sha256').update(normalizeMermaid(src)).digest('hex');
 
 /**
  * Kiểm + làm sạch SVG trước khi lưu và phục vụ lại (SVG mở trực tiếp trong trình duyệt CHẠY được script):
  *  - phải là <svg …>…</svg>;
- *  - bỏ <script>, thuộc tính on*, href/xlink:href không phải "#…" hay data:image/*, <foreignObject> chứa <iframe|object|embed>;
- *  - bỏ khai báo <!DOCTYPE>/<!ENTITY> (XXE khi ai đó đọc lại bằng bộ đọc XML).
- * Trả null khi không phải SVG hợp lệ / quá lớn.
+ *  - bỏ script và các thẻ chạy được, thuộc tính on*, href không phải "#…" hay data:image/* điểm ảnh, khai báo DOCTYPE/ENTITY;
+ *  - còn sót thứ bị cấm, hoặc có foreignObject ngoài <switch> ⇒ từ chối. Trình duyệt vẽ với `htmlLabels: false` nên ảnh thật không có.
+ * Trả null khi không phải SVG hợp lệ / quá lớn / không lọc sạch được.
  */
 export function sanitizeSvg(svg: string): string | null {
-  let s = String(svg ?? '').trim();
+  const s = String(svg ?? '').trim();
   if (!s || Buffer.byteLength(s) > MAX_SVG_BYTES) return null;
-  s = s.replace(/<\?xml[\s\S]*?\?>/gi, '').replace(/<!DOCTYPE[\s\S]*?(\[[\s\S]*?\])?\s*>/gi, '').replace(/<!ENTITY[\s\S]*?>/gi, '').trim();
-  if (!/^<svg[\s>]/i.test(s) || !/<\/svg>\s*$/i.test(s)) return null;
-  s = s.replace(/<script[\s\S]*?<\/script\s*>/gi, '').replace(/<script[^>]*\/>/gi, '');
-  s = s.replace(/<(iframe|object|embed|audio|video)[\s\S]*?(<\/\1\s*>|\/>)/gi, '');
-  s = s.replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
-  s = s.replace(/\s(href|xlink:href)\s*=\s*("([^"]*)"|'([^']*)')/gi, (m, _a, _q, d1, d2) => {
-    const v = String(d1 ?? d2 ?? '').trim();
-    return v.startsWith('#') || /^data:image\/(png|jpeg|gif|webp);base64,/i.test(v) ? m : '';
-  });
-  s = s.replace(/javascript:/gi, '');
-  return s;
+  try {
+    return coHan(2_000, () => locSvg(s, { href: (v) => v.startsWith('#') || /^data:image\/(png|jpeg|gif|webp);base64,/i.test(v), hrefKhac: 'bo', boNgoai: false }));
+  } catch (e) { if (e instanceof QuaHan) return null; throw e; }
 }
 
 /** Ảnh PNG từ data URL hoặc base64 trần ⇒ Buffer (chỉ kiểm chữ ký PNG + trần cỡ; sharp kiểm sâu ở tầng service). */
@@ -57,6 +51,6 @@ export function krokiUrl(base: string, format: 'svg' | 'png'): string | null {
   try {
     const u = new URL(base);
     if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
-    return `${u.toString().replace(/\/+$/, '')}/mermaid/${format}`;
+    return `${u.toString().replace(/(?<!\/)\/+$/, '')}/mermaid/${format}`;
   } catch { return null; }
 }

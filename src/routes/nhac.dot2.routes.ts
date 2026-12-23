@@ -21,7 +21,7 @@ import { kiemVe, taoVe } from '../services/nhac/veNghe.js';
 const router = Router();
 const h = (f: (req: ReqNhac, res: Response) => Promise<unknown>) => (req: ReqNhac, res: Response, next: NextFunction) => { f(req, res).catch(next); };
 const so = (x: unknown) => { const n = Number(x); if (!Number.isInteger(n) || n <= 0) throw new AppError('Mã không hợp lệ', 400, 'INVALID_ID'); return n; };
-const goc = () => `${config.publicBaseUrl.replace(/\/+$/, '')}/api/v1/music`;
+const goc = () => `${config.publicBaseUrl.replace(/(?<!\/)\/+$/, '')}/api/v1/music`;
 
 /* ── Nhạc lúc học: ai cũng nghe ───────────────────────────────────────────── */
 router.get('/hoc-bai', h(async (_req, res) => {

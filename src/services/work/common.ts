@@ -104,6 +104,6 @@ export function slugify(s: string, max = 50): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, max)
-    .replace(/-+$/, '');
+    .replace(/(?<!-)-+$/, '');
   return base || 'workspace';
 }

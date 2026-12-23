@@ -15,6 +15,7 @@
  * không mở/đóng khảo sát công khai (đối ngoại), không đổi RACI — người làm.
  */
 
+import { maNgan } from '../../utils/chuTuyenTinh.js';
 import crypto from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { z } from 'zod';
@@ -730,7 +731,7 @@ export const surveyInput = z.object({
 });
 
 async function surveyByRef(projectId: number, ref: unknown) {
-  const m = /^\s*(?:SV\s*-?\s*)?(\d{1,6})\s*$/i.exec(String(ref ?? ''));
+  const m = /^\s*(?:SV\s*-?\s*)?(\d{1,6})\s*$/i.exec(maNgan(ref));
   const s = m ? await prisma.workSurvey.findFirst({ where: { projectId, number: Number(m[1]) } }) : null;
   if (!s) throw new NotFoundError(`Survey ${String(ref)} not found`);
   return s;

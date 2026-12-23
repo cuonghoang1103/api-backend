@@ -48,7 +48,7 @@ const LOCALE: Record<NgonNgu, string> = { en: 'en-GB', ja: 'ja-JP', zh: 'zh-CN' 
 const GIONG_NGOAI: Record<NgonNgu, string> = { en: 'en-GB-SoniaNeural', ja: 'ja-JP-NanamiNeural', zh: 'zh-CN-XiaoxiaoNeural' };
 const TEN_TIENG: Record<NgonNgu, string> = { en: 'tiếng Anh', ja: 'tiếng Nhật', zh: 'tiếng Trung' };
 /** Bỏ furigana/pinyin dạng `{漢字|かな}` → chữ gốc (Azure cần câu mẫu trần). */
-export const chuTran = (s: string) => s.replace(/\{([^|}]+)\|[^}]+\}/g, '$1');
+export const chuTran = (s: string) => s.replace(/\{([^{|}]+)\|[^{}]+\}/g, '$1');
 const TRAN_NGAY = 300;
 const daGoi = new Map<string, number>();
 function demLuot(userId: number) {
@@ -288,7 +288,7 @@ const TU_LUYEN: Record<string, CauMau[]> = {
 const NGUONG_TU = 80;
 const SO_LAN_TU = 3;
 const LAN_SAI_THI_NHAC = 3;
-const boDau = (t: string) => t.replace(/[.,!?;:"“”'’]+$/g, '').replace(/^[“"'‘]+/, '');
+const boDau = (t: string) => t.replace(/(?<![.,!?;:"“”'’])[.,!?;:"“”'’]+$/g, '').replace(/^[“"'‘]+/, '');
 
 /**
  * Chấm CHẶT HƠN mà vẫn công bằng (04/10/2026). Azure chấm cả từ khá dễ: đo bằng giọng

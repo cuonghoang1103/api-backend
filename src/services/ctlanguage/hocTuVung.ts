@@ -436,7 +436,7 @@ export function loTrinhHtv(nnV: unknown, theoV: unknown) {
 /** IPA lấy từ từ điển có khi mang ngoặc 『…』 + khoảng trắng thừa ("/ 『wɒts jɔːr neɪm』 /") ⇒ gọn lại "/wɒts jɔːr neɪm/". */
 export function lamSachDoc(d: string | null): string | null {
   if (!d) return null;
-  const s = d.replace(/[『』「」]/g, '').replace(/\s+/g, ' ').replace(/\/\s+/g, '/').replace(/\s+\//g, '/').trim();
+  const s = d.replace(/[『』「」]/g, '').replace(/\s+/g, ' ').replace(/\/\s+/g, '/').replace(/(?<!\s)\s+\//g, '/').trim();
   return s || null;
 }
 

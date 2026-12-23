@@ -20,10 +20,10 @@ const VIET_KHONG_DAU = new Set(('anh em con cho hay nay sao khi thi tin ra vao l
   + 'tuan thang nhieu it thoi thay xem nghe biet hieu sua dung loi dang luyen viet doc phat am').split(' '));
 const TU_LATIN = /^[("“'‘]*([A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*)[)"”'’.,!?;:…]*$/;
 const KANA_HAN = /[぀-ヿ㐀-䶿一-鿿豈-﫿]/;
-const DAY_NHAT_TRUNG = /(?:\{[^|}]+\|[^}]+\}|[　-〿぀-ヿ㐀-䶿一-鿿豈-﫿！-｠])+/g;
+const DAY_NHAT_TRUNG = /(?:\{[^{|}]+\|[^{}]+\}|[　-〿぀-ヿ㐀-䶿一-鿿豈-﫿！-｠])+/g;
 
 function bocNhatTrung(t: string): string {
-  return t.replace(DAY_NHAT_TRUNG, (m) => (KANA_HAN.test(m.replace(/\{([^|}]+)\|[^}]+\}/g, '$1')) ? `[en]${m}[/en]` : m));
+  return t.replace(DAY_NHAT_TRUNG, (m) => (KANA_HAN.test(m.replace(/\{([^{|}]+)\|[^{}]+\}/g, '$1')) ? `[en]${m}[/en]` : m));
 }
 
 function bocAnh(t: string): string {

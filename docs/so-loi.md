@@ -4708,3 +4708,24 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm `LLMResult.thieuKet`; khoá phòng video gồm phụ đề, mục lục, địa chỉ video; khoá bình luận dùng HMAC từ JWT_SECRET, câu hỏi gộp một dòng và thoát Markdown, xoá dòng khoá lạ; lọc đề đã công bố. Quiz chưa nộp thì slide bỏ khối đáp án và không nạp phụ đề.
 - **Ảnh hưởng:** đổi JWT_SECRET là các câu có sẵn ở phòng thi hết dùng lại, không mất bình luận.
 - **Bài học:** vân tay của khoá phải gồm mọi thứ prompt đọc vào.
+
+## 23/12/2026 — Hạn đọc Excel 5 giây suýt từ chối tệp mẫu thật của trường (XLSXHAN2312)
+- **Triệu chứng:** test nhập Report 5.1 thật đỏ khi Mac tải nặng, lỗi ghi là tệp quá lớn; đọc riêng tệp đó mất hơn 2 giây.
+- **Nguyên nhân:** mẫu của trường kẻ khung hàng trăm nghìn ô trống, mỗi ô dựng vài regex rồi mới bỏ đi. Có từ trước; bản sửa regex làm chậm thêm khoảng 15%. Hạn 5 giây đặt theo dữ liệu tự dựng, chưa đo tệp thật.
+- **Cách sửa:** `src/services/work/xlsxStyled.ts` bỏ ô trống ngay tại thẻ: 2,5 giây còn 0,15 giây, 98 tệp .xlsx thật đọc ra giống hệt. Hạn mới tính từ số đo tệp thật lớn nhất, cách ít nhất 5 lần. Quá hạn thì báo "đọc quá lâu", không nói tệp quá lớn hay sai loại.
+- **Ảnh hưởng:** chưa lên web nên chưa ai bị.
+- **Bài học:** đặt hạn giờ phải đo bằng dữ liệu thật nặng nhất trước, và máy chủ chậm hơn máy mình.
+
+## 23/12/2026 — Bộ lọc SVG để lọt thẻ viết méo; nhập draw.io, Markdown và SVG lớn làm web đứng (SVGLOC2312)
+- **Triệu chứng:** người soát thấy một kiểu thẻ script viết sai cú pháp còn nguyên sau khi lọc ảnh sơ đồ; tệp draw.io, trang Docs bằng Markdown và ảnh SVG chứa chuỗi lặp lại giữ máy chủ từ vài giây tới nhiều phút.
+- **Nguyên nhân:** lọc bằng chuỗi phép thay regex nên thẻ méo rơi ngoài khuôn; các phép đọc khối quét lại từ mỗi thẻ mở; thư viện Markdown chậm theo bình phương.
+- **Cách sửa:** `src/utils/svgSach.ts` đọc từng thẻ một lượt, lọc xong kiểm lại, còn thứ bị cấm hoặc không đọc được thì từ chối cả ảnh. draw.io đọc bằng `khoiXml`. Hạn giờ: SVG 2 giây, draw.io 3 giây, Markdown và Excel 8 giây. AI Chat đọc phần đầu của Excel lớn thay vì từ chối.
+- **Ảnh hưởng:** chưa thấy ai lợi dụng. 17 loại sơ đồ Mermaid vẽ thật qua bộ lọc mới giống từng ký tự, trừ journey dùng chữ thay thế có sẵn.
+- **Bài học:** lọc bằng danh sách phép thay thì phải kiểm lại kết quả; đọc theo cú pháp chắc hơn vá thêm một phép thay.
+
+## 23/12/2026 — Regex chạy chậm trên chữ rất dài làm đứng cả web (REGEXTREO2312)
+- **Triệu chứng:** một yêu cầu có chữ rất dài, hoặc tệp Excel vài KB nở ra nhiều khi giải nén, giữ tiến trình Node bận từ vài giây tới nhiều phút; mọi người dùng khác phải chờ.
+- **Nguyên nhân:** nhiều regex kiểm email, bỏ thẻ HTML, cắt khoảng trắng cuối, đọc XML tốn thời gian theo bình phương hoặc lập phương độ dài, và chạy trước bước kiểm độ dài.
+- **Cách sửa:** hàm tuyến tính dùng chung ở `src/utils/chuTuyenTinh.ts`, `src/utils/xmlTuyenTinh.ts`; trần độ dài đặt trước phép dò; việc đọc mã nguồn, Markdown, Excel có hạn giờ (`src/utils/coHan.ts`); Excel có trần giải nén, số dòng, số cột, số ô. `/ai/chat/sync` có trần và hạn mức như `/chat`. Kết quả đã so với bản cũ trên tệp thật và chuỗi ngẫu nhiên.
+- **Ảnh hưởng:** chưa thấy sự cố thật. "a < b" trong chữ thường nay không còn bị nuốt khi bỏ thẻ HTML; tệp Excel có ô ngoài 200.000 dòng hoặc 2.000 cột bị từ chối.
+- **Bài học:** không đặt hai phép lặp cạnh nhau cùng nhận một ký tự. `scripts/kiem-regex.test.mjs` đo mọi regex mới trong src/, chỗ được miễn phải ghi lý do ở `scripts/regex-mien.json`.

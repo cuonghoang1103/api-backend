@@ -17,6 +17,7 @@
  * chỉ thay ruột hàm đó — phần còn lại (dựng ngữ cảnh, hỏi model, trích dẫn,
  * hạn mức) không phải sửa dòng nào.
  */
+import { boKhoiThe, RE_THE } from '../utils/chuTuyenTinh.js';
 import { prisma } from '../config/database.js';
 import { BadRequestError } from '../middleware/errorHandler.js';
 import { llmComplete, checkTokenQuota, isAiAvailable } from './interview/llm/index.js';
@@ -68,9 +69,8 @@ export function tachTuKhoa(cauHoi: string): string[] {
 
 /** Bỏ thẻ HTML để đưa cho model chữ thuần. */
 function boThe(html: string): string {
-  return html
-    .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
+  return boKhoiThe(html, ['script', 'style'], ' ')
+    .replace(RE_THE, ' ')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')

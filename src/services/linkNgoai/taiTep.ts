@@ -135,7 +135,7 @@ function soPx(v: string | undefined): number | undefined {
  */
 export function anhTrongHtml(html: string, goc?: string, toiDa = 100): AnhTrongHtml[] {
   const ra: AnhTrongHtml[] = [];
-  for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
+  for (const m of html.matchAll(/<img\b[^<>]*>/gi)) {
     const the = m[0];
     let src = thuocTinh(the, 'src')?.trim();
     if (!src) continue;

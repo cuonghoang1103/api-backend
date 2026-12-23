@@ -53,7 +53,7 @@ export function laIpNoiBo(ipTho: string): boolean {
 }
 
 /** Tên máy về dạng so sánh được: bỏ ngoặc IPv6, chữ thường, bỏ dấu chấm cuối. */
-export const chuanTen = (ten: string) => ten.replace(/^\[|\]$/g, '').toLowerCase().replace(/\.+$/, '');
+export const chuanTen = (ten: string) => ten.replace(/^\[|\]$/g, '').toLowerCase().replace(/(?<!\.)\.+$/, '');
 
 export function laTenNoiBo(ten: string): boolean {
   const h = chuanTen(ten);

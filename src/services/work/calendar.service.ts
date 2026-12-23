@@ -204,7 +204,7 @@ async function meetingFeedLines(userId: number, visible: number[], from: Date, t
       attendees: { where: { userId }, select: { user: { select: { id: true, username: true, displayName: true, fullName: true, email: true } } } },
     },
   });
-  const sender = /<([^>]+)>/.exec(config.resendFromEmail ?? '')?.[1] ?? config.resendFromEmail ?? 'no-reply@cuongthai.com';
+  const sender = /<([^<>]+)>/.exec(config.resendFromEmail ?? '')?.[1] ?? config.resendFromEmail ?? 'no-reply@cuongthai.com';
   const out: string[] = [];
   for (const m of rows) {
     if (!modulesOf(m.project.settings).meetings) continue;

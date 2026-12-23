@@ -37,7 +37,7 @@ import { logger } from '../../utils/logger.js';
 import { heThong, NGAN_HANG_VAN_DAP } from './quyTacThay.js';
 import { locCuaBai, khungChoPrompt } from './khungDuAn.js';
 import { CHECKLIST_THAY, PHIEN_BAN_LUAT, type MucChecklist } from './checklistThay.js';
-import { layTepJava, soatDuAn, tomTatChoPrompt, type BangChung, type KetQuaMay } from './soatJava.js';
+import { layTepJava, soatDuAnCoHan, tomTatChoPrompt, type BangChung, type KetQuaMay } from './soatJava.js';
 import { giangDeConHan, laLuatMoi, vanTayMau } from './banLuu.js';
 
 const LOC_GOAL_MAC_DINH = 750;
@@ -310,7 +310,7 @@ function chuThuan(html: string | null | undefined, cap = 9000): string {
   return html
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(p|li|h[1-6]|tr|pre|div)>/gi, '\n')
-    .replace(/<[^>]+>/g, ' ')
+    .replace(/<[^<>]+>/g, ' ')
     .replace(RE_THUC_THE, motThucThe)
     .replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n')
     .trim().slice(0, cap);
@@ -365,8 +365,8 @@ async function nganhCanh(itemId: number) {
       .filter((f) => /\.java$/i.test(String(f.name)))
       .map((f) => ({ duong: String(f.name), noiDung: String(f.code) }));
     if (mauThamChieu && tepJava.length) {
-      const soat = soatDuAn(tepJava);
-      const sach = Object.values(soat.theoMuc).every((m) => m.ket !== 'truot');
+      const soat = soatDuAnCoHan(tepJava);
+      const sach = !!soat && Object.values(soat.theoMuc).every((m) => m.ket !== 'truot');
       if (sach) mauDeDay = mauThamChieu;
     }
   }
@@ -768,10 +768,10 @@ export async function chamBaiNop(userId: number, roomId: number, itemId: number,
   // Bộ soát máy chấm các mục đo được TRƯỚC khi gọi AI: kết quả đi vào prompt
   // làm dữ kiện, rồi được ghép lại với phán đoán của AI (xem `ghepChecklist`).
   const tepJava = layTepJava(zip);
-  const may = tepJava.length ? soatDuAn(tepJava) : null;
+  const may = tepJava.length ? soatDuAnCoHan(tepJava) : null;
   const khoiMay = may
     ? `\n\n${tomTatChoPrompt(may)}`
-    : '\n\n(MACHINE CHECK: no .java file found in the zip — judge every checklist item yourself.)';
+    : '\n\n(MACHINE CHECK: no .java file could be read — judge every checklist item yourself.)';
 
   const res = await llmComplete({
     step: 'generation',

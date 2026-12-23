@@ -16,6 +16,7 @@
  */
 
 import crypto from 'node:crypto';
+import { boKhoiThe, laEmail, RE_THE } from '../../utils/chuTuyenTinh.js';
 
 export const INTAKE_KINDS = ['EMAIL', 'DISCORD', 'ZALO'] as const;
 export type IntakeKind = (typeof INTAKE_KINDS)[number];
@@ -120,9 +121,14 @@ const clean = (s: unknown, n: number) => (typeof s === 'string' ? s.replace(/\r\
 /** "Lan Pham <lan@contoso.com>" ⇒ { name, email }. */
 export function parseAddress(raw: unknown): { name: string | null; email: string | null } {
   const s = Array.isArray(raw) ? String(raw[0] ?? '') : typeof raw === 'object' && raw ? String((raw as { email?: string }).email ?? '') : String(raw ?? '');
-  const m = /^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/.exec(s);
-  const email = (m ? m[2] : s).trim().toLowerCase();
-  return { name: m && m[1].trim() ? m[1].trim().slice(0, 160) : null, email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email.slice(0, 200) : null };
+  const t = s.slice(0, 2000).trim();
+  // Tên (không chứa ngoặc kép hay "<", có thể nằm trong một cặp ngoặc kép) rồi tới <địa chỉ>.
+  const mo = t.indexOf('<');
+  const trong = mo >= 0 && t.endsWith('>') ? t.slice(mo + 1, -1) : '';
+  const ten = mo > 0 ? t.slice(0, mo).trimEnd().replace(/^"/, '').replace(/"$/, '') : '';
+  const co = !!trong && !trong.includes('>') && !ten.includes('"');
+  const email = (co ? trong : t).trim().toLowerCase();
+  return { name: co && ten.trim() ? ten.trim().slice(0, 160) : null, email: laEmail(email) ? email.slice(0, 200) : null };
 }
 
 /** Bỏ phần trích thư cũ ("On … wrote:", dòng bắt đầu bằng ">") và chữ ký "-- ". */
@@ -138,10 +144,9 @@ export function stripQuoted(text: string): string {
 }
 
 export function htmlToText(html: string): string {
-  return html
-    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, '')
+  return boKhoiThe(html.slice(0, 1_000_000), ['script', 'style'])
     .replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li|h\d|tr)>/gi, '\n')
-    .replace(/<[^>]+>/g, '')
+    .replace(RE_THE, '')
     .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
     .replace(/\n{3,}/g, '\n\n').trim();
 }

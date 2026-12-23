@@ -11,6 +11,7 @@
  *        "3.k <package>" ⇒ "3.k.m <Class>" + bảng mẫu (Attributes / Methods) có thuộc tính + phương thức public đọc từ mã.
  */
 
+import { docMa } from '../../utils/docMa.js';
 import { plainText } from './docExport.js';
 import type { PmNode } from './docMarkdown.js';
 import { tableRowsText } from './docFill.js';
@@ -67,7 +68,7 @@ export function tableDesign(tb: Table): DbTableDesign {
   for (const f of tb.foreignKeys.filter((x) => x.columns.length > 1)) constraints.push(`FOREIGN KEY (${cols(f.columns)}) → ${f.refTable}(${cols(f.refColumns)})${f.onDelete ? ` ON DELETE ${f.onDelete}` : ''}${f.name ? ` — ${f.name}` : ''}`);
   for (const c of tb.checks) constraints.push(`CHECK (${c.expr.text})${c.name ? ` — ${c.name}` : ''}${c.column ? ` on ${c.column}` : ''}`);
   for (const ix of tb.indexes.filter((x) => x.unique && (x.columns.length > 1 || x.where || x.columns.some((c) => c.expr)))) {
-    constraints.push(`UNIQUE INDEX ${ix.name ?? ''} (${ix.columns.map((c) => c.expr?.text ?? c.name).join(', ')})${ix.where ? ` WHERE ${ix.where.text}` : ''}`.replace(/\s+\(/, ' ('));
+    constraints.push(`UNIQUE INDEX ${ix.name ?? ''} (${ix.columns.map((c) => c.expr?.text ?? c.name).join(', ')})${ix.where ? ` WHERE ${ix.where.text}` : ''}`.replace(/(?<!\s)\s+\(/, ' ('));
   }
   return { name: tb.name, comment: tb.comment?.trim() || null, fields, constraints };
 }
@@ -179,9 +180,10 @@ export interface JavaClassLite { pkg: string; name: string; kind: string; attrib
 const VIS: Record<string, string> = { public: 'public', protected: 'protected', private: 'private', '': 'package' };
 
 /** Đọc thô một tệp .java: package, tên lớp, thuộc tính + phương thức (không phải bộ phân tích Java đầy đủ — đủ cho khung SDS). */
-export function parseJavaClass(path: string, text: string): JavaClassLite | null {
+export function parseJavaClass(path: string, text: string): JavaClassLite | null { return docMa(() => parseJavaClassGoc(path, text)); }
+function parseJavaClassGoc(path: string, text: string): JavaClassLite | null {
   const src = String(text ?? '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
-  const pkg = /^\s*package\s+([\w.]+)\s*;/m.exec(src)?.[1]
+  const pkg = /^[^\S\n]*package\s+([\w.]+)\s*;/m.exec(src)?.[1]
     ?? (/src\/main\/(?:java|kotlin)\/(.+)\/[^/]+\.(?:java|kt)$/.exec(path)?.[1] ?? '').replace(/\//g, '.');
   const head = /\b(?:public\s+|abstract\s+|final\s+)*(class|interface|enum|record)\s+([A-Z]\w*)/.exec(src);
   if (!head) return null;
@@ -200,7 +202,7 @@ export function parseJavaClass(path: string, text: string): JavaClassLite | null
   }
   const attributes: JavaClassLite['attributes'] = [];
   const methods: JavaClassLite['methods'] = [];
-  const noAnn = top.replace(/@\w+(?:\([^)]*\))?/g, ' ');
+  const noAnn = top.replace(/@\w+(?:\([^()]*\))?/g, ' ');
   // Lookbehind (không nuốt ký tự ngăn) ⇒ hai khai báo liền nhau "…{} public X y()" đều bắt được.
   for (const m of noAnn.matchAll(/(?<=^|[;{}])\s*((?:public|protected|private)?)\s*((?:static\s+|final\s+|transient\s+|volatile\s+)*)([\w<>[\],.? ]+?)\s+(\w+)\s*(?:=[^;]*)?;/g)) {
     if (/\b(return|throw|import|package|public|protected|private)\b/.test(m[3])) continue;

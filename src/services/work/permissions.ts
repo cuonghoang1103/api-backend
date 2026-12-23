@@ -537,7 +537,7 @@ const CLIENT_ROUTES: Array<[method: string, re: RegExp]> = [
 /** `sub` = phần đường dẫn SAU /projects/:pid ('' cho chính dự án). Hàm thuần — test bằng bảng. */
 export function clientPortalRouteAllowed(method: string, sub: string): boolean {
   const m = method.toUpperCase();
-  const path = sub === '/' ? '' : sub.replace(/\/+$/, '');
+  const path = sub === '/' ? '' : sub.replace(/(?<!\/)\/+$/, '');
   return CLIENT_ROUTES.some(([mm, re]) => (mm === '*' || mm === m || (mm === 'GET' && m === 'HEAD')) && re.test(path));
 }
 
@@ -844,7 +844,7 @@ const AGENT_DENIED_ROUTES: Array<[method: string, re: RegExp]> = [
 /** `sub` = phần SAU /projects/:pid. Hàm thuần — test bằng bảng (permissions.test.ts). */
 export function agentRouteAllowed(method: string, sub: string): boolean {
   const m = method.toUpperCase();
-  const path = sub === '/' ? '' : sub.replace(/\/+$/, '');
+  const path = sub === '/' ? '' : sub.replace(/(?<!\/)\/+$/, '');
   return !AGENT_DENIED_ROUTES.some(([mm, re]) => (mm === '*' || mm === m || (mm === 'GET' && m === 'HEAD')) && re.test(path));
 }
 
@@ -856,7 +856,7 @@ export function agentRouteAllowed(method: string, sub: string): boolean {
  */
 export function agentTopRouteAllowed(method: string, path: string, scoped = false): boolean {
   const m = method.toUpperCase();
-  const p = path.replace(/\/+$/, '') || '/';
+  const p = path.replace(/(?<!\/)\/+$/, '') || '/';
   if (/^\/projects\/\d+(\/.*)?$/.test(p)) return true; // chốt riêng ở middleware /projects/:pid
   if (/^\/agents\/me(\/.*)?$/.test(p)) return true;
   if (m !== 'GET' && m !== 'HEAD') return false;
@@ -878,7 +878,7 @@ const TOKEN_GATED_DELETES: RegExp[] = [
 ];
 export function tokenDeleteAllowed(method: string, path: string, body?: unknown): boolean {
   const m = method.toUpperCase();
-  const p = path.replace(/\/+$/, '');
+  const p = path.replace(/(?<!\/)\/+$/, '');
   if (m === 'POST' && /^\/projects\/\d+\/issues\/bulk$/.test(p)) {
     const patch = (body as { patch?: { delete?: unknown } } | undefined)?.patch;
     return patch?.delete !== true;

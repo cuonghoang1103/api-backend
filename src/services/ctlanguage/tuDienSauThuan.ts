@@ -99,7 +99,7 @@ export function cauHoiMoRong(t: TuGoc): string {
 
 /** Lấy khối JSON đầu tiên trong văn bản (model đôi khi bọc ```json … ```). `null` khi không phân tích được. */
 export function tachJson(text: string): unknown {
-  const s = text.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+  const s = text.trim().replace(/^```(?:json)?\s*/i, '').replace(/(?<!\s)\s*```$/, '');
   const a = s.indexOf('{');
   const b = s.lastIndexOf('}');
   if (a < 0 || b <= a) return null;

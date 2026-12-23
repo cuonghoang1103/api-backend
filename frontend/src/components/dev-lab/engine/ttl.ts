@@ -26,7 +26,7 @@ export function chayTtl(b: BaiT): AnhT[] {
     if (l.k === 'dbsize') return `(integer) ${kho.size}`; const x = lay(l.key);
     if (l.k === 'get') return x ? chuoi(x.v) : '(nil)'; if (l.k === 'ttl') return `(integer) ${!x ? -2 : x.het === null ? -1 : Math.round(x.het - gio)}`; if (l.k === 'del') { kho.delete(l.key); return `(integer) ${x ? 1 : 0}`; }
     if (l.k === 'append') { const v = (x?.v ?? '') + l.v; kho.set(l.key, { k: l.key, v, het: x?.het ?? null, goc: x?.goc ?? null }); return `(integer) ${v.length}`; }
-    if (l.nx && x) return '(nil)';
+    if (l.k !== 'set') return ''; if (l.nx && x) return '(nil)';
     kho.delete(l.key); kho.set(l.key, { k: l.key, v: l.v, het: l.ex ? gio + l.ex : l.giu ? x?.het ?? null : null, goc: l.ex ?? (l.giu ? x?.goc ?? null : null) }); return 'OK';
   };
   const chup = (ev: Hai, cham: string | null = null) => anh.push({ gio, dong: dong.map((x) => ({ ...x })), khoa: [...kho.values()].map((x) => ({ ...x })), db: db && { ...db }, cham, ev });

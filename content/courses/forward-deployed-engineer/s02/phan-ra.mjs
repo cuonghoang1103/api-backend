@@ -33,20 +33,21 @@ export default bai({
 <h3>${t('First cut: where in the story can you act?', 'Nhát cắt đầu: can thiệp ở khúc nào của câu chuyện?')}</h3>
 <p>${t('Before you improve the answer, ask whether the question had to be asked at all.', 'Trước khi làm câu trả lời tốt hơn, hãy hỏi câu hỏi đó có cần phải xảy ra không.')}</p>
 ${bang([t('Level', 'Tầng'), t('Idea for Co Trang', 'Ý cho Cò Trắng'), t('Evidence from Chapter 1', 'Bằng chứng ở Chương 1')], [
-    [t('<strong>Prevent</strong> the problem', '<strong>Ngăn</strong> vấn đề xảy ra'), t('Replace six phones so that scans exist', 'Thay sáu điện thoại để có lượt quét'), t('28% against 85.5% scans', '28% so với 85,5% lượt quét')],
+    [t('<strong>Prevent</strong> the problem', '<strong>Ngăn</strong> vấn đề xảy ra'), t('Replace six phones so that scans exist', 'Thay sáu điện thoại để có lượt quét'), t('{{app_cu}}% against {{app_moi}}% scans', '{{app_cu}}% so với {{app_moi}}% lượt quét')],
     [t('<strong>Answer before</strong> they ask', '<strong>Báo trước</strong> khi khách hỏi'), t('Message the shop when an order will be late', 'Nhắn cho shop khi biết đơn sẽ trễ'), t('Vy: "Write to me first"', 'Chị Vy: "Trễ thì nhắn chị trước"')],
-    [t('<strong>Let them look</strong> themselves', '<strong>Để khách tự xem</strong>'), t('A tracking link in the first Zalo reply', 'Gửi link tra đơn ngay tin Zalo đầu'), t('About half ask where the parcel is', 'Khoảng một nửa hỏi đơn ở đâu')],
-    [t('<strong>Help the agent</strong>', '<strong>Giúp nhân viên</strong>'), t('Prepare the order and a draft reply', 'Dọn sẵn thông tin đơn và câu nháp'), t('Searching is 43% of the work', 'Tìm kiếm chiếm 43% giờ công')],
-    [t('<strong>Replace the agent</strong>', '<strong>Thay nhân viên</strong>'), t('A bot that answers alone', 'Bot tự trả lời một mình'), t('Data covers 51%; Hanh "would not dare"', 'Dữ liệu phủ 51%; chị Hạnh "không dám"')],
+    [t('<strong>Notice sooner</strong>', '<strong>Thấy sớm hơn</strong>'), t('A sound after five minutes, one person on duty', 'Chuông sau năm phút, mỗi giờ một bạn trực'), t('{{phut_cho_mo}} of the {{cho}} minutes are waiting', '{{phut_cho_mo}} trong {{cho}} phút là nằm chờ')],
+    [t('<strong>Let them look</strong> themselves', '<strong>Để khách tự xem</strong>'), t('A tracking link in the first Zalo reply', 'Gửi link tra đơn ngay tin Zalo đầu'), t('About half ask where the parcel is. But is there a tracking page? Ask Khoa', 'Khoảng một nửa hỏi đơn ở đâu. Nhưng có trang tra đơn chưa? Hỏi anh Khoa')],
+    [t('<strong>Help the agent</strong>', '<strong>Giúp nhân viên</strong>'), t('Prepare the order and a draft reply', 'Dọn sẵn thông tin đơn và câu nháp'), t('Searching is {{pct_tim}}% of the work', 'Tìm kiếm chiếm {{pct_tim}}% giờ công')],
+    [t('<strong>Replace the agent</strong>', '<strong>Thay nhân viên</strong>'), t('A bot that answers alone', 'Bot tự trả lời một mình'), t('Data has something for {{pct_tl}}%; Hanh "would not dare"', 'Dữ liệu có điều để nói cho {{pct_tl}}%; chị Hạnh "không dám"')],
   ])}
-<p>${t('The customer asked for the bottom row. The rows above are usually cheaper and safer. A good FDE knows all five and says so.', 'Khách hỏi đúng dòng cuối cùng. Các dòng phía trên thường rẻ hơn và an toàn hơn. FDE giỏi biết cả năm dòng và nói ra điều đó.')}</p>
+<p>${t('The customer asked for the bottom row. The rows above are usually cheaper and safer. A good FDE knows all six and says so.', 'Khách hỏi đúng dòng cuối cùng. Các dòng phía trên thường rẻ hơn và an toàn hơn. FDE giỏi biết cả sáu dòng và nói ra điều đó.')}</p>
 
 <h3>${t('Second cut: the steps of one level', 'Nhát cắt thứ hai: các bước trong một tầng')}</h3>
 <p>${t('Take "help the agent" and follow one message from beginning to end.', 'Lấy tầng "giúp nhân viên" và đi theo một lời nhắn từ đầu tới cuối.')}</p>
 ${ve(t(BUOC.en, BUOC.vi))}
 <p>${t('Then write one line for each step. The last two columns are what beginners leave out.', 'Rồi viết một dòng cho mỗi bước. Hai cột cuối là chỗ người mới hay bỏ trống.')}</p>
 ${bang([t('Step', 'Bước'), t('In → out', 'Vào → ra'), t('How do I check it alone?', 'Kiểm riêng bằng cách nào?'), t('If it fails', 'Nếu hỏng')], [
-    [t('2 Find the order', '2 Tìm đơn'), t('text, phone → order code or nothing', 'lời nhắn, số điện thoại → mã đơn hoặc không có'), t('995 of 1,296 found (lesson 1.6)', 'tìm ra 995 trên 1.296 (bài 1.6)'), t('Ask the customer for the code', 'Hỏi khách xin mã')],
+    [t('2 Find the order', '2 Tìm đơn'), t('text, phone → order code or nothing', 'lời nhắn, số điện thoại → mã đơn hoặc không có'), t('{{noi_sau}} of {{phieu}} found (lesson 1.6)', 'tìm ra {{noi_sau}} trên {{phieu}} (bài 1.6)'), t('Ask the customer for the code', 'Hỏi khách xin mã')],
     [t('3 What do they want?', '3 Khách muốn gì?'), t('text → one of 7 labels', 'lời nhắn → một trong 7 nhãn'), t('Your 50 labelled tickets', '50 phiếu bạn đã gán nhãn'), t('Label "other", goes to a person', 'Nhãn "khác", chuyển cho người')],
     [t('4 Fetch the facts', '4 Lấy sự thật'), t('code → status, last scan, promised date', 'mã đơn → trạng thái, lượt quét cuối, ngày hẹn'), t('Compare 20 orders with the software', 'So 20 đơn với phần mềm'), t('Say "no scan today"', 'Nói "hôm nay chưa có lượt quét"')],
     [t('5 Write a draft', '5 Soạn câu nháp'), t('label, facts → two sentences', 'nhãn, sự thật → hai câu'), t('Agents mark drafts as fine or not', 'Nhân viên đánh dấu nháp dùng được hay không'), t('Agent writes by hand, as today', 'Nhân viên tự viết, như hôm nay')],

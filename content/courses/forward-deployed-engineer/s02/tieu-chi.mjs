@@ -1,5 +1,6 @@
 /** 2.4 — Tiêu chí thành công: số kết quả, số canh chừng, số chất lượng, luật dừng. */
-import { bai, bang, bay, cauAnh, cl, fd, sql, tap, thuatNgu, tomTat } from '../_chung.mjs';
+import { bai, bang, bay, cauAnh, cl, fd, ra, sql, tap, thuatNgu, tomTat } from '../_chung.mjs';
+import { CODE, OUT } from '../_ma.mjs';
 
 export default bai({
   slug: 'fde-2-4-tieu-chi-thanh-cong', chuong: 2, so: '2.4',
@@ -15,30 +16,39 @@ export default bai({
 
 <h3>${t('Three kinds of numbers', 'Ba loại con số')}</h3>
 ${bang([t('Kind', 'Loại'), t('Question', 'Câu hỏi'), t('For Co Trang', 'Với Cò Trắng'), t('Today', 'Hôm nay'), t('Goal after 8 weeks', 'Mục tiêu sau 8 tuần')], [
-    [t('<strong>Result</strong> (only one)', '<strong>Kết quả</strong> (chỉ một)'), t('What does the customer get?', 'Khách được gì?'), t('Time to the first reply for "where is my order"', 'Thời gian tới câu trả lời đầu, phiếu "đơn ở đâu"'), t('36.7 min (all tickets)', '36,7 phút (mọi phiếu)'), t('under 10 min', 'dưới 10 phút')],
-    [t('<strong>Watch</strong> (2–3)', '<strong>Canh chừng</strong> (2–3)'), t('What must not get worse?', 'Cái gì không được tệ đi?'), t('Second question within 6 hours', 'Hỏi lại trong 6 giờ'), t('81 a month', '81 một tháng'), t('not more than 81', 'không quá 81')],
+    [t('<strong>Result</strong> (only one)', '<strong>Kết quả</strong> (chỉ một)'), t('What does the customer get?', 'Khách được gì?'), t('Time to the first reply for "where is my order"', 'Thời gian tới câu trả lời đầu, phiếu "đơn ở đâu"'), t('{{cho_hoi_don}} min', '{{cho_hoi_don}} phút'), t('under 15 min', 'dưới 15 phút')],
+    [t('<strong>Watch</strong> (2–3)', '<strong>Canh chừng</strong> (2–3)'), t('What must not get worse?', 'Cái gì không được tệ đi?'), t('Second question within 6 hours', 'Hỏi lại trong 6 giờ'), t('{{hoi_lai}} a month', '{{hoi_lai}} một tháng'), t('not more than {{hoi_lai}}', 'không quá {{hoi_lai}}')],
     ['', '', t('Replies with a wrong fact', 'Câu trả lời sai sự thật'), t('unknown', 'chưa biết'), t('at most 1 in 100 checked', 'nhiều nhất 1 trong 100 câu được kiểm')],
     [t('<strong>Quality</strong> of our part', '<strong>Chất lượng</strong> phần mình làm'), t('Is our tool any good?', 'Công cụ của mình có tốt không?'), t('Drafts sent without changes', 'Câu nháp gửi đi không phải sửa'), '—', t('70 in 100', '70 trên 100')],
   ])}
 <p>${t('The goals are our proposal; Dung and Hanh have to agree. Where today’s value is "unknown", measuring it is the first task, or you will never be able to say whether it got worse.', 'Các mục tiêu này là đề xuất của mình; anh Dũng và chị Hạnh phải đồng ý. Chỗ nào ghi "chưa biết" thì việc đầu tiên là đo nó, nếu không sẽ chẳng bao giờ nói được nó có tệ đi hay không.')}</p>
 
+<h3>${t('A goal needs a mechanism', 'Mục tiêu phải có cơ chế')}</h3>
+<p>${t('Where does "15 minutes" come from? Not from a wish. Add up what the plan makes possible:', '"15 phút" ở đâu ra? Không phải từ ước muốn. Hãy cộng những gì kế hoạch cho phép:')}</p>
+${bang([t('Part of the wait', 'Khúc chờ'), t('Today', 'Hôm nay'), t('With the plan', 'Theo kế hoạch'), t('Who moves it', 'Ai đẩy được')], [
+    [t('Until somebody opens the ticket', 'Tới lúc có người mở phiếu'), t('about {{phut_cho_mo}} min', 'chừng {{phut_cho_mo}} phút'), t('5 min until the sound, 5 until the person on duty is free', '5 phút thì chuông kêu, 5 phút nữa người trực rảnh tay'), t('Hanh’s duty plan', 'Lịch trực của chị Hạnh')],
+    [t('Work on the ticket', 'Xử lý phiếu'), t('{{phut_xu_ly}} min', '{{phut_xu_ly}} phút'), t('5 min or less', '5 phút hoặc ít hơn'), t('Our screen with the facts', 'Màn hình thông tin của mình')],
+  ])}
+<p>${t(
+    'Together 15. Look at the last column: <strong>two thirds of the goal depend on Hanh’s duty plan and not on your software.</strong> Write that into the scope. If the plan is dropped in week three, nobody can blame the tool for a number that was never in its hands. And if you had written "10 minutes thanks to AI", an interviewer would ask you one question: "What happens in the other {{phut_cho_mo}} minutes?"',
+    'Cộng lại là 15. Nhìn cột cuối: <strong>hai phần ba mục tiêu nằm ở lịch trực của chị Hạnh, không nằm ở phần mềm của bạn.</strong> Hãy ghi điều đó vào bản phạm vi. Nếu tới tuần thứ ba lịch trực bị bỏ, không ai trách công cụ vì một con số vốn không nằm trong tay nó. Còn nếu bạn viết "10 phút nhờ AI", người phỏng vấn sẽ hỏi đúng một câu: "{{phut_cho_mo}} phút kia có chuyện gì?"')}</p>
+
 <h3>${t('Why you need the watch numbers', 'Vì sao cần con số canh chừng')}</h3>
 <p>${t(
-    'Imagine a goal with only the first row. The easiest way to answer in under 10 minutes is to send "We are checking, please wait" within a second. The number is perfect. Vy still knows nothing, so she asks again. The second row catches exactly that.',
-    'Hãy hình dung mục tiêu chỉ có dòng đầu. Cách dễ nhất để trả lời dưới 10 phút là gửi "Bên em đang kiểm tra, chị chờ chút" trong một giây. Con số hoàn hảo. Chị Vy vẫn chẳng biết gì, nên chị hỏi lại. Dòng thứ hai bắt đúng trò đó.')}</p>
+    'Imagine a goal with only the first row. The easiest way to answer in under 15 minutes is to send "We are checking, please wait" within a second. The number is perfect. Vy still knows nothing, so she asks again. The second row catches exactly that.',
+    'Hãy hình dung mục tiêu chỉ có dòng đầu. Cách dễ nhất để trả lời dưới 15 phút là gửi "Bên em đang kiểm tra, chị chờ chút" trong một giây. Con số hoàn hảo. Chị Vy vẫn chẳng biết gì, nên chị hỏi lại. Dòng thứ hai bắt đúng trò đó.')}</p>
 <p>${t('For every goal, ask like a cheat: <strong>"How could I reach this number without helping anybody?"</strong> Then add the number that would expose you.', 'Với mỗi mục tiêu, hãy hỏi như một kẻ gian: <strong>"Làm sao đạt con số này mà chẳng giúp được ai?"</strong> Rồi thêm con số sẽ làm lộ trò đó.')}</p>
 
 <h3>${t('Write it so that nobody can argue', 'Viết sao cho khỏi cãi nhau')}</h3>
 ${bang([t('Vague', 'Mơ hồ'), t('Clear', 'Rõ ràng')], [
-    [t('Faster replies', 'Trả lời nhanh hơn'), t('Mean minutes from <code>opened_at</code> to <code>first_reply_at</code>, tickets labelled DON_O_DAU, working hours, one full week', 'Số phút trung bình từ <code>opened_at</code> tới <code>first_reply_at</code>, phiếu nhãn DON_O_DAU, giờ làm việc, trọn một tuần')],
+    [t('Faster replies', 'Trả lời nhanh hơn'), t('Mean minutes from <code>opened_at</code> to <code>first_reply_at</code>, tickets about late orders, working hours, one full week', 'Số phút trung bình từ <code>opened_at</code> tới <code>first_reply_at</code>, phiếu hỏi đơn, giờ làm việc, trọn một tuần')],
     [t('The AI should be accurate', 'AI phải chính xác'), t('Every Friday Hanh picks 100 sent replies at random; at most 1 contains a wrong status, time or place', 'Mỗi thứ Sáu chị Hạnh chọn ngẫu nhiên 100 câu đã gửi; nhiều nhất 1 câu sai trạng thái, giờ hoặc nơi')],
     [t('Agents like it', 'Nhân viên thích dùng'), t('In week 8, at least 3 of 4 agents open the tool every working day', 'Ở tuần thứ 8, ít nhất 3 trong 4 nhân viên mở công cụ mỗi ngày làm việc')],
   ])}
 <p>${t('A clear criterion names the data, the moment, the person who measures and the limit. If two people could compute it and get different answers, it is not finished.', 'Một tiêu chí rõ ràng nêu được dữ liệu, thời điểm, người đo và ngưỡng. Nếu hai người tính ra hai đáp án khác nhau thì nó chưa xong.')}</p>
-${sql(`-- ${en ? 'The result number, ready before the tool exists. Fill in the ids labelled DON_O_DAU' : 'Con số kết quả, viết sẵn trước khi có công cụ. Thay bằng các id có nhãn DON_O_DAU'}
-SELECT ROUND(AVG((julianday(first_reply_at) - julianday(opened_at)) * 1440), 1) AS phut
-FROM tickets
-WHERE id IN (5033, 5049, 5114) AND opened_at >= '2026-11-02';`)}
+${sql(CODE['c24-ket-qua.sql'])}
+${ra(OUT['c24-ket-qua.sql'])}
+<p class="ghi-chu">${t('Today’s value, with the five spellings agents typed. From week 1 on, use proper labels.', 'Giá trị hôm nay, tính theo năm cách viết nhân viên đã gõ. Từ tuần 1 trở đi thì dùng nhãn tử tế.')}</p>
 
 <h3>${t('Agree on when to stop', 'Thống nhất khi nào thì dừng')}</h3>
 <ul>

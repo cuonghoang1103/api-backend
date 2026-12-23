@@ -1,5 +1,5 @@
 /** 1.2 — Phỏng vấn: hỏi chuyện đã xảy ra, lần theo con số, ghi tách sự thật và ý kiến. Trích từ _khach/phat/phong-van. */
-import { bai, bang, bay, cauAnh, chu, cl, fd, tap, thuatNgu, tomTat } from '../_chung.mjs';
+import { bai, bang, bay, cauAnh, chu, cl, fd, tap, thuatNgu, tomTat, da } from '../_chung.mjs';
 
 export default bai({
   slug: 'fde-1-2-phong-van', chuong: 1, so: '1.2',
@@ -25,6 +25,14 @@ ${bang([t('Rule', 'Quy tắc'), t('Weak question', 'Câu hỏi yếu'), t('Stron
   ])}
 <p>${t('And the best last question in any interview: <strong>"What should I have asked, but did not?"</strong>', 'Và câu kết hay nhất cho mọi buổi phỏng vấn: <strong>"Có điều gì lẽ ra em nên hỏi mà chưa hỏi không ạ?"</strong>')}</p>
 
+<h3>${t('Questions for each role', 'Câu hỏi cho từng vai')}</h3>
+<p>${t('Use these with a real customer. Pick four or five; a conversation is not a form. Every one of them asks about something that happened or can be shown.', 'Dùng được với khách thật. Chọn bốn năm câu thôi; đây là buổi nói chuyện, không phải tờ khai. Câu nào cũng hỏi về chuyện đã xảy ra hoặc thứ đưa ra xem được.')}</p>
+${da(t('The person who pays', 'Người trả tiền'), `<ol><li>${t('When did this last cost you money or a customer?', 'Lần gần nhất chuyện này làm anh mất tiền hoặc mất khách là khi nào?')}</li><li>${t('What have you tried already, and why did it stop?', 'Anh đã thử cách nào chưa, và vì sao dừng?')}</li><li>${t('Suppose it is a success in six months. What do you see that you do not see today?', 'Giả sử sáu tháng nữa thành công. Lúc đó anh thấy điều gì mà hôm nay chưa thấy?')}</li><li>${t('Who else has to agree?', 'Còn ai phải đồng ý nữa không?')}</li><li>${t('What must it never do?', 'Điều gì nó tuyệt đối không được làm?')}</li><li>${t('What range of money were you thinking of?', 'Anh đang nghĩ tới khoảng tiền nào?')}</li><li>${t('What happens if you do nothing?', 'Nếu không làm gì thì sao?')}</li></ol>`)}
+${da(t('The team lead', 'Trưởng nhóm'), `<ol><li>${t('Walk me through yesterday, from the first hour.', 'Chị kể em nghe ngày hôm qua, từ giờ đầu tiên.')}</li><li>${t('Which day or hour is the worst, and why?', 'Ngày nào, giờ nào mệt nhất, vì sao?')}</li><li>${t('Who sees a new case first?', 'Việc mới tới thì ai thấy đầu tiên?')}</li><li>${t('What do new people get wrong in their first month?', 'Người mới tháng đầu hay sai chỗ nào?')}</li><li>${t('Which report do you fill in, and who reads it?', 'Chị phải làm báo cáo nào, và ai đọc nó?')}</li><li>${t('What are you afraid this project will change?', 'Chị ngại dự án này sẽ làm thay đổi điều gì?')}</li></ol>`)}
+${da(t('The person who does the work', 'Người trực tiếp làm'), `<ol><li>${t('Could you do one now while I watch?', 'Bạn làm thử một việc cho mình xem được không?')}</li><li>${t('What do you do when the system does not know?', 'Khi phần mềm không có thông tin thì bạn làm sao?')}</li><li>${t('What do you keep on paper, in your phone or in your head?', 'Có gì bạn ghi ra giấy, lưu trong điện thoại, hay nhớ trong đầu không?')}</li><li>${t('What do you copy from one place to another?', 'Bạn phải chép cái gì từ chỗ này sang chỗ kia?')}</li><li>${t('Which case do you hope somebody else takes?', 'Loại việc nào bạn mong người khác nhận giúp?')}</li><li>${t('If one step could disappear, which one?', 'Nếu được bỏ một bước, bạn bỏ bước nào?')}</li></ol>`)}
+${da(t('IT, the owner of the data', 'IT, người giữ dữ liệu'), `<ol><li>${t('Which table would you trust with your own money, and which not?', 'Bảng nào anh dám lấy tiền túi ra đảm bảo là đúng, bảng nào không?')}</li><li>${t('Who writes into this field: a person, an app, a night job?', 'Ô này do ai ghi: người, app, hay tác vụ chạy đêm?')}</li><li>${t('What changed in the last two years?', 'Hai năm nay hệ thống đổi những gì?')}</li><li>${t('How do I get read-only access, and how long does it take?', 'Em xin quyền chỉ đọc bằng cách nào, mất bao lâu?')}</li><li>${t('When must I not touch the system?', 'Giờ nào em không được đụng vào hệ thống?')}</li><li>${t('What broke last time somebody connected to it?', 'Lần trước có người nối vào thì hỏng chuyện gì?')}</li></ol>`)}
+${da(t('Accounting', 'Kế toán'), `<ol><li>${t('Show me one line from the first paper to the final sum.', 'Chị chỉ em một dòng, từ tờ giấy đầu tiên tới con số cuối.')}</li><li>${t('Where do two sums have to match?', 'Hai con số nào bắt buộc phải khớp nhau?')}</li><li>${t('What do you correct by hand, and how do you mark it?', 'Chỗ nào chị sửa tay, và đánh dấu thế nào?')}</li><li>${t('On which date does everything have to be finished?', 'Tới ngày nào thì mọi thứ phải xong?')}</li><li>${t('Which mistake costs the most?', 'Sai chỗ nào thì tốn kém nhất?')}</li><li>${t('Who may see these numbers?', 'Ai được xem các con số này?')}</li></ol>`)}
+${da(t('Their customer', 'Khách của khách'), `<ol><li>${t('When did you last have to ask them something?', 'Lần gần nhất chị phải hỏi họ là khi nào?')}</li><li>${t('What did you need to know at that moment?', 'Lúc đó chị cần biết điều gì?')}</li><li>${t('What did you do while you waited?', 'Trong lúc chờ chị làm gì?')}</li><li>${t('What would a wrong answer cost you?', 'Một câu trả lời sai làm chị thiệt hại gì?')}</li><li>${t('What do others do better?', 'Bên khác làm tốt hơn ở chỗ nào?')}</li><li>${t('What do you wish they told you without being asked?', 'Chị ước họ báo trước điều gì mà không đợi chị hỏi?')}</li></ol>`)}
 <h3>${t('Watch the rules at work', 'Xem các quy tắc chạy thật')}</h3>
 <p>${t('Now open <code>phong-van/1-dung.en.md</code>. Rule 2 in action:', 'Giờ hãy mở <code>phong-van/1-dung.vi.md</code>. Quy tắc 2 khi dùng thật:')}</p>
 <blockquote><p>${t('<strong>Q: Where does the number 150 tickets a day come from?</strong><br>It is a guess. Whenever I walk past the room I hear phones ringing. Check it in the system.', '<strong>Hỏi: Con số trăm rưỡi phiếu một ngày anh lấy ở đâu?</strong><br>Anh ước chừng thôi. Đi ngang phòng lúc nào cũng nghe điện thoại reo. Em xem trong hệ thống ấy.')}</p></blockquote>
@@ -38,7 +46,7 @@ ${bang([t('Rule', 'Quy tắc'), t('Weak question', 'Câu hỏi yếu'), t('Stron
 <p>${t('Within an hour after each conversation, sort your notes. Memory fills the gaps with your own ideas very quickly.', 'Trong vòng một giờ sau mỗi cuộc nói chuyện, hãy sắp lại ghi chép. Trí nhớ sẽ rất nhanh lấp chỗ trống bằng ý của chính bạn.')}</p>
 ${bang([t('Fact (it happened)', 'Sự thật (đã xảy ra)'), t('Opinion or guess', 'Ý kiến, phỏng đoán'), t('Their exact words', 'Nguyên văn lời họ'), t('To check', 'Cần kiểm')], [
     [t('The March chatbot was switched off after two weeks', 'Chatbot tháng Ba bị tắt sau hai tuần'), t('150 tickets a day', '150 phiếu một ngày'), t('"This time I want real AI"', '"Lần này anh muốn AI thật"'), t('Count tickets per day', 'Đếm phiếu mỗi ngày')],
-    [t('Tickets are closed together at 17:30', 'Phiếu được đóng một lượt lúc 17:30'), t('Three minutes per ticket', 'Ba phút một phiếu'), t('"Letting it talk to customers by itself, I would not dare"', '"Để nó tự nói với khách thì chị không dám"'), t('Time 40 tickets', 'Bấm giờ 40 phiếu')],
+    [t('Tickets are closed together at 17:30', 'Phiếu được đóng một lượt lúc 17:30'), t('Three minutes per ticket', 'Ba phút một phiếu'), t('"Letting it talk to customers by itself, I would not dare"', '"Để nó tự nói với khách thì chị không dám"'), t('Time {{qs}} tickets', 'Bấm giờ {{qs}} phiếu')],
     [t('East depot drivers are called by phone', 'Tài xế kho Đông phải gọi điện mới hỏi được'), t('"All the data is there" (Khoa)', '"Dữ liệu đủ hết" (anh Khoa)'), t('"Copying codes back and forth"', '"Chép mã qua chép mã lại"'), t('Scans per depot', 'Số lượt quét theo kho')],
   ])}
 
@@ -69,12 +77,14 @@ ${tap(en, t('interview Hanh, with CuongMini', 'phỏng vấn chị Hạnh cùng 
 ${chu(t(`You are Hanh, support team lead at a parcel company. You are polite but worried
 that the project will cost your team their jobs. Facts you know: four agents;
 Mondays are worst; tickets are closed together at 17:30; you think a ticket takes
-three minutes; nobody uses the "type" column. Answer briefly and only what I ask.
+three minutes; nobody uses the "type" column;
+new tickets make no sound and each agent sees only her own. Answer briefly and only what I ask.
 Do not help me. After 10 questions, stop and tell me which of my questions were
 leading or about the future.`, `Bạn là chị Hạnh, trưởng nhóm chăm sóc khách của một công ty giao hàng. Chị lịch sự
 nhưng lo dự án này làm nhân viên mất việc. Những điều chị biết: nhóm có bốn người;
 thứ Hai mệt nhất; phiếu được đóng một lượt lúc 17:30; chị nghĩ một phiếu mất ba
-phút; không ai dùng cột "loại". Trả lời ngắn, đúng điều được hỏi. Đừng giúp mình.
+phút; không ai dùng cột "loại";
+phiếu mới không kêu và mỗi bạn chỉ thấy phiếu của mình. Trả lời ngắn, đúng điều được hỏi. Đừng giúp mình.
 Sau 10 câu hỏi thì dừng, chỉ ra câu nào của mình là câu gợi ý sẵn hoặc hỏi về
 tương lai.`))}</li>
 <li>${t('Ask ten questions. Take notes in four columns.', 'Hỏi mười câu. Ghi chép theo bốn cột.')}</li>

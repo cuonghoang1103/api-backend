@@ -10,7 +10,7 @@ Dữ liệu bừa bộn CÓ CHỦ Ý, giống thứ hay gặp ở khách thật:
   3. kho Đông không quét lúc giao                                     7. phiếu bị đóng hàng loạt cuối ngày
   4. cột "loại phiếu" bỏ trống hoặc ghi tuỳ hứng                      8. một cửa hàng có hai, ba hồ sơ; sổ COD Excel lệch hệ thống
 """
-import csv, os, random, re, sqlite3, sys, unicodedata, zipfile
+import csv, json, os, random, re, sqlite3, sys, unicodedata, zipfile
 from datetime import datetime, timedelta
 from xml.sax.saxutils import escape
 
@@ -24,7 +24,7 @@ HO = 'Nguyễn Trần Lê Phạm Hoàng Võ Đặng Bùi Đỗ Hồ Ngô Dương
 TEN = 'An Bình Chi Duy Giang Hà Hải Hiếu Hoa Hùng Hương Khang Lan Long Minh My Nam Nga Ngọc Nhung Phong Phương Quân Quỳnh Sơn Thảo Thành Trang Trung Tú Tuấn Uyên Vân Yến'.split()
 DEM = 'Thị Văn Minh Ngọc Thanh Đức Hữu Kim'.split()
 QUAN = {'Bắc': ['Gò Vấp', 'Quận 12', 'Hóc Môn', 'Tân Bình'], 'Nam': ['Quận 7', 'Nhà Bè', 'Quận 8', 'Bình Chánh'], 'Đông': ['Thủ Đức', 'Quận 9', 'Bình Thạnh', 'Dĩ An']}
-HANG = 'Áo Quần Giày Mỹ phẩm Phụ kiện Sách Bánh Trà Đồ chơi Gốm'.split()
+HANG = ['Áo', 'Quần', 'Giày', 'Mỹ phẩm', 'Mỹ phẩm', 'Phụ kiện', 'Phụ kiện', 'Sách', 'Bánh', 'Trà', 'Đồ chơi', 'Đồ chơi', 'Gốm']
 
 
 def nguoi():
@@ -41,6 +41,10 @@ def so_dt(n):
     return R.choice([s, s, f'{s[:4]} {s[4:7]} {s[7:]}', f'+84{s[1:]}', f'{s[:4]}.{s[4:7]}.{s[7:]}'])
 
 
+def so_goc(s):
+    return re.sub(r'\D', '', s)[-3:]
+
+
 def ghi_gio(t, kieu):
     return t.strftime('%Y-%m-%d %H:%M:%S') if kieu == 'moi' else t.strftime('%d/%m/%Y %H:%M')
 
@@ -48,11 +52,15 @@ def ghi_gio(t, kieu):
 # ── khách gửi hàng (cửa hàng), có hồ sơ trùng ─────────────────────────────────
 customers = []
 for i in range(1, 131):
-    t = R.choice(TEN); ten = f'{R.choice(["Shop", "Tiệm", "Cửa hàng"])} {R.choice(HANG).capitalize()} {t}'
+    t = R.choice(TEN); ten = f'{R.choice(["Shop", "Tiệm", "Cửa hàng"])} {R.choice(HANG)} {t}'
     customers.append([i, ten, so_dt(i), R.choice(sum(QUAN.values(), [])), ghi_gio(datetime(2026, R.randint(1, 9), R.randint(1, 28), 9, 0), R.choice(['moi', 'cu']))])
 for goc in R.sample(customers[:], 17):                             # hồ sơ trùng: cùng cửa hàng, tên viết khác
     ten = R.choice([goc[1].upper(), khong_dau(goc[1]), goc[1] + ' (mới)', goc[1].replace('Shop', 'SHOP').replace('Tiệm', 'tiem')])
     customers.append([len(customers) + 1, ten, so_dt(goc[0]), goc[3], ghi_gio(datetime(2026, 10, R.randint(1, 28), 10, 0), 'moi')])
+
+# Hai khách lớn mà anh Dũng và chị Vy nhắc trong phỏng vấn phải CÓ THẬT trong dữ liệu: chừng 40 và chừng 25 đơn mỗi ngày.
+_lon, _vy = [c for c in customers[:130] if so_goc(c[2]) not in {so_goc(x[2]) for x in customers[130:]} and 'Phụ kiện' in c[1]][0], [c for c in customers[:130] if so_goc(c[2]) not in {so_goc(x[2]) for x in customers[130:]} and 'Mỹ phẩm' in c[1]][0]
+_lon[1], _vy[1] = 'Shop Phụ kiện An Khang', 'Shop Mỹ phẩm Vy'
 
 drivers = []
 for i in range(1, 29):
@@ -95,6 +103,11 @@ for ngay in NGAY:
                 them('OUT_FOR_DELIVERY', toi.replace(hour=max(7, toi.hour - R.randint(1, 3))))
                 if xong: them('DELIVERED' if kq == 'giao' else 'FAILED', toi)
         that[code] = dict(kho=kho, kh=kh, tao=tao, hen=hen, toi=toi, xong=xong, kq=kq, tre=tre, cod=cod)
+R3 = random.Random(77)                                             # hạt giống riêng: đổi chủ đơn mà không xê dịch các số khác
+for ngay in NGAY:
+    trong_ngay = [o for o in orders if that[o[0]]['tao'].date() == ngay.date()]
+    n1, n2 = R3.randint(36, 44), R3.randint(22, 28); chon = R3.sample(trong_ngay, n1 + n2)
+    for o_, kh in [(x, _lon) for x in chon[:n1]] + [(x, _vy) for x in chon[n1:]]: o_[2] = kh[0]; that[o_[0]]['kh'] = kh
 scans.sort(key=lambda s: s[4])
 for i, s in enumerate(scans, 1): s[0] = i
 
@@ -175,24 +188,61 @@ for t in tickets:
         s = R2.choice(KHO[t[12]]).replace('{q}', R2.choice(sum(QUAN.values(), []))); m = re.search(r'ct\d{6}', t[8], re.I)
         if R2.random() < .4: s = khong_dau(s)
         t[8] = (f'{m.group(0)} {s}' if R2.random() < .5 else f'{s} {m.group(0)}') if m else s
+
+F = '%Y-%m-%d %H:%M:%S'
+gio_cua = lambda s: datetime.strptime(s, F)
+quet_theo = {}
+for s in scans: quet_theo.setdefault(s[1], []).append(gio_cua(s[4]))
+def co_quet(code, luc): return any(timedelta(0) <= luc - q <= timedelta(days=1) for q in quet_theo.get(code, []))
+
+
+# Chuyện chị Vy kể (25/11: "hôm qua… nhắn Zalo, nửa tiếng không thấy trả lời thì chị gọi") là hai phiếu có thật trong CSDL.
+def dat(t, kenh, luc, tl, kh, ma_ghi, body, agent, loai, code, sdt=None):
+    dong = luc.replace(hour=17, minute=33, second=12)
+    t[1:12] = [kenh, luc.strftime(F), tl.strftime(F), dong.strftime(F), kh[1], sdt or kh[2], ma_ghi, body, 'hỏi đơn', agent, 'CLOSED']; t[12], t[13] = loai, code
+
+
+chieu = [t for t in tickets if '2026-11-24 13' <= t[2] < '2026-11-24 16:30']
+zl, ph = [t for t in chieu if t[1] == 'zalo'][0], [t for t in chieu if t[1] == 'phone'][-1]
+don_vy = next(c for c, x in that.items() if x['kh'] is _vy and x['tre'] and x['hen'].date() < datetime(2026, 11, 24).date() and x['toi'] > datetime(2026, 11, 25))
+dat(zl, 'zalo', datetime(2026, 11, 24, 13, 41, 8), datetime(2026, 11, 24, 14, 18, 8), _vy, don_vy, f'Đơn {don_vy} trễ rồi, hôm nay có tới không em?', 'Linh', 'DON_O_DAU', don_vy)
+dat(ph, 'phone', datetime(2026, 11, 24, 14, 13, 20), datetime(2026, 11, 24, 14, 21, 20), _vy, don_vy, f'Chị nhắn Zalo từ nãy mà chưa ai trả lời, đơn {don_vy} hôm nay có tới không', 'Phúc', 'DON_O_DAU', don_vy)
+
+# Ca mẫu 08:44 của bài 1.3: khách nhắn Zalo không có mã, số lưu dạng +84, đơn kho Đông không có lượt quét nào trong ngày.
+som = [t for t in tickets if '2026-11-24 08' <= t[2] < '2026-11-24 08:40']
+mau = [t for t in som if t[12] == 'DON_O_DAU'][0]
+don_mau = next(c for c, x in that.items() if x['kho'] == 'Đông' and x['tre'] and x['kh'][2].startswith('+84') and x['hen'].date() < datetime(2026, 11, 24).date() and x['toi'].date() == datetime(2026, 11, 24).date()
+               and not co_quet(c, datetime(2026, 11, 24, 8, 44)))
+kh_mau = that[don_mau]['kh']
+dat(mau, 'zalo', datetime(2026, 11, 24, 8, 14, 30), datetime(2026, 11, 24, 8, 51, 10), kh_mau, None, 'đơn của mình tới đâu rồi', 'Linh', 'DON_O_DAU', don_mau, '0' + kh_mau[2][3:])
 tickets.sort(key=lambda t: t[2])
 for i, t in enumerate(tickets, 1): t[0] = 5000 + i
 nhan = [(t[0], t[12], t[13] or '') for t in tickets]
 tickets = [t[:12] for t in tickets]
 
-# ── bảng quan sát: hai buổi ngồi cạnh Linh, bấm giờ 40 phiếu ───────────────────
+# ── bảng quan sát: bốn buổi sáng ngồi cạnh Linh (24–27/11), bấm giờ 40 phiếu ────
 TEN_LOAI = {'DON_O_DAU': 'đơn ở đâu', 'COD': 'tiền thu hộ', 'DOI_DIA_CHI': 'đổi địa chỉ', 'HU_HONG_MAT': 'hư, mất', 'HUY_HOAN': 'huỷ, hoàn', 'BANG_GIA': 'hỏi giá', 'KHAC': 'khác'}
-qs = []; theo_id = {t[0]: t for t in tickets}
-def buoi(ngay, tu, den): return [x for x in nhan if theo_id[x[0]][2].startswith(ngay) and tu <= theo_id[x[0]][2][11:13] < den]
-xem = sorted(R.sample(buoi('2026-11-24', '08', '12'), 20)) + sorted(R.sample(buoi('2026-11-25', '08', '17'), 20))
-gio = datetime(2026, 11, 24, 8, 30)
-for k, (pid, loai, code) in enumerate(xem):
-    if k == 20: gio = datetime(2026, 11, 25, 13, 30)
-    theo_id[pid][10] = 'Linh'                                      # hai buổi này Linh nhận các phiếu đó
-    dong_kho = bool(code) and that[code]['kho'] == 'Đông'
-    tim = R.randint(70, 190); hoi = R.randint(120, 330) if (loai == 'DON_O_DAU' and (dong_kho or R.random() < .22)) or loai in ('HU_HONG_MAT',) and R.random() < .6 else 0
-    go = R.randint(45, 130); qs.append([k + 1, gio.strftime('%Y-%m-%d'), gio.strftime('%H:%M'), pid, TEN_LOAI[loai], tim, hoi, go, tim + hoi + go, 'gọi tài xế' if hoi and loai == 'DON_O_DAU' else 'hỏi kho' if hoi else ''])
-    gio += timedelta(seconds=tim + hoi + go + R.randint(30, 260))
+qs = []; theo_id = {t[0]: t for t in tickets}; loai_cua = {n[0]: n for n in nhan}
+R4 = random.Random(13); da_xem = {zl[0], ph[0]}
+for ngay in range(24, 28):
+    gio = datetime(2026, 11, ngay, 8, 31)
+    for k in range(10):
+        # Hai phiếu một lượt rồi Linh quay sang gọi khách giúp tài xế: chừng 40 phút mới mở hộp phiếu một lần.
+        if k and k % 2 == 0: gio = max(gio, datetime(2026, 11, ngay, 8, 31) + timedelta(minutes=38 * (k // 2) + R4.randint(-4, 5)))
+        if ngay == 24 and k == 1: gio, pid = datetime(2026, 11, 24, 8, 44), mau[0]
+        else:
+            cho = [t for t in tickets if t[0] not in da_xem and t[0] != mau[0] and t[2].startswith(f'2026-11-{ngay}') and gio_cua(t[2]) <= gio - timedelta(minutes=3) and abs((gio_cua(t[3]) - gio).total_seconds()) < 5400]
+            pid = R4.choice(sorted(cho, key=lambda t: abs((gio_cua(t[3]) - gio).total_seconds()))[:3])[0]
+        da_xem.add(pid); _, loai, code = loai_cua[pid]; t = theo_id[pid]
+        # Có lượt quét mới thì trả lời luôn; không có thì phải gọi tài xế. Hàng hư, mất thì hỏi kho.
+        phai_goi = loai == 'DON_O_DAU' and R4.random() < (.06 if co_quet(code, gio) else .85) or loai == 'HU_HONG_MAT' and R4.random() < .6
+        tim, hoi, go = R4.randint(70, 175), R4.randint(140, 320) if phai_goi else 0, R4.randint(50, 125)
+        if pid == mau[0]: tim, hoi, go = 152, 206, 72
+        tong = tim + hoi + go; het_phieu = gio + timedelta(seconds=tong)
+        t[10] = 'Linh'; t[3] = het_phieu.strftime(F)                    # giờ trả lời trong CSDL khớp với đồng hồ
+        if t[4] and t[4] < t[3]: t[4] = gio.replace(hour=17, minute=R4.randint(24, 41)).strftime(F)
+        qs.append([len(qs) + 1, gio.strftime('%Y-%m-%d'), gio.strftime('%H:%M'), pid, TEN_LOAI[loai], tim, hoi, go, tong, 'gọi tài xế' if hoi and loai == 'DON_O_DAU' else 'hỏi kho' if hoi else ''])
+        gio = het_phieu + timedelta(seconds=R4.randint(20, 90))
 
 # ── ghi SQLite và PostgreSQL ───────────────────────────────────────────────────
 SCHEMA = """
@@ -203,6 +253,7 @@ CREATE TABLE orders (code TEXT PRIMARY KEY, created_at TEXT, customer_id INTEGER
 CREATE TABLE scan_events (id INTEGER PRIMARY KEY, order_code TEXT, event TEXT, depot TEXT, at TEXT);
 CREATE TABLE tickets (id INTEGER PRIMARY KEY, channel TEXT, opened_at TEXT, first_reply_at TEXT, closed_at TEXT, sender TEXT, sender_phone TEXT,
   order_code TEXT, body TEXT, type TEXT, agent TEXT, status TEXT);
+CREATE INDEX quet_theo_don ON scan_events (order_code);
 """
 BANG = {'customers': customers, 'drivers': drivers, 'orders': orders, 'scan_events': scans, 'tickets': tickets}
 db = os.path.join(RA, 'cotrang.db')
@@ -253,7 +304,8 @@ def ghi_csv(ten, dau, ds):
 
 
 ghi_csv('quan-sat-linh.csv', ['stt', 'ngay', 'gio', 'phieu', 'viec', 'giay_tim', 'giay_goi', 'giay_go_tra_loi', 'giay_tong', 'ghi_chu'], qs)
-mau50 = sorted(R.sample([n for n in nhan], 50))
+mau50 = sorted(random.Random(2252).sample(nhan, 50))
 ghi_csv('dap-an-nhan-50-phieu.csv', ['id', 'loai_dung', 'ma_don_dung'], [list(x) for x in mau50])
 if len(sys.argv) > 2: ghi_csv(os.path.join('..', sys.argv[2]), ['id', 'loai_dung', 'ma_don_dung'], [list(x) for x in nhan])   # đáp án đủ, dùng ở Chương 7
+json.dump({'don_vy': don_vy, 'phieu_vy': [zl[0], ph[0]], 'don_mau': don_mau, 'phieu_mau': mau[0], 'shop_lon': _lon[1]}, open(os.path.join(RA, '..', 'vi-du.json'), 'w'), ensure_ascii=False)   # so_lieu.py đọc
 print(f'{len(orders)} đơn · {len(scans)} lượt quét · {len(tickets)} phiếu · {len(customers)} hồ sơ cửa hàng · {len(hang)} dòng COD → {RA}/')

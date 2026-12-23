@@ -65,8 +65,8 @@ ${bang([t('The ad mentions', 'Tin có nhắc tới'), t('Ads out of 185', 'Số 
     [t('Evals (testing the AI’s answers)', 'Evals (đo độ đúng của AI)'), '65', t('Chapter 7', 'Chương 7')],
   ])}
 ${cl('warn', `<p>${t(
-    '<strong>Read these numbers with care.</strong> The author sells FDE services, the ten companies were not chosen at random, and counting a word misses ads that say the same thing differently. The author gives these limits openly. The order of the rows is more trustworthy than the exact numbers.',
-    '<strong>Đọc các con số này cho tỉnh.</strong> Tác giả bán dịch vụ FDE, mười công ty không được chọn ngẫu nhiên, và đếm từ thì sót những tin nói cùng ý bằng chữ khác. Chính tác giả ghi rõ các giới hạn đó. Thứ tự các dòng đáng tin hơn con số chính xác.')}</p>`)}
+    '<strong>Read these numbers with care.</strong> The author sells FDE services, and says openly that counting a word misses ads that say the same thing differently. Two limits we add ourselves: the ten companies were chosen because they publish open job feeds, so they do not stand for all employers, and 125 of the 185 ads come from only two of them, Palantir (65) and Databricks (60). The order of the rows is more trustworthy than the exact numbers.',
+    '<strong>Đọc các con số này cho tỉnh.</strong> Tác giả bán dịch vụ FDE, và nói rõ rằng đếm từ thì sót những tin nói cùng ý bằng chữ khác. Có hai giới hạn do mình thêm vào: mười công ty được chọn vì họ công khai danh sách tin, nên không đại diện cho mọi nơi tuyển; và 125 trong 185 tin chỉ là của hai công ty, Palantir (65) và Databricks (60). Thứ tự các dòng đáng tin hơn con số chính xác.')}</p>`)}
 
 <h3>${t('Who is hiring', 'Ai đang tuyển')}</h3>
 ${bang([t('Company', 'Công ty'), t('What the ad says', 'Tin ghi gì'), t('Experience', 'Kinh nghiệm')], [
@@ -75,15 +75,15 @@ ${bang([t('Company', 'Công ty'), t('What the ad says', 'Tin ghi gì'), t('Exper
     [ng(OAI, 'OpenAI, San Francisco'), t('185–300 thousand USD a year; Python or JavaScript; has shipped LLM systems; travel up to 50%', '185–300 nghìn USD một năm; Python hoặc JavaScript; đã triển khai hệ thống LLM; đi công tác tới 50%'), t('5+ years', 'Từ 5 năm')],
   ])}
 <p>${t(
-    `Another small study read 12 ads closely in August 2026: Python in 10, TypeScript or JavaScript in 8, running an LLM in production in 7, SQL in 5 (${ng(DEX, 'Dexity, read 23 Dec 2026')}). For growth, articles quote Indeed: 643 ads in April 2025 and 5,330 in April 2026. I only found that figure second-hand, so treat it as a hint, not a fact.`,
-    `Một khảo sát nhỏ khác đọc kỹ 12 tin hồi tháng 8/2026: Python có ở 10 tin, TypeScript hoặc JavaScript ở 8, vận hành LLM thật ở 7, SQL ở 5 (${ng(DEX, 'Dexity, xem 23/12/2026')}). Về tốc độ tăng, nhiều bài dẫn số của Indeed: 643 tin hồi tháng 4/2025 và 5.330 tin hồi tháng 4/2026. Mình chỉ thấy số này qua bài dẫn lại, nên coi nó là gợi ý, chưa phải sự thật đã kiểm.`)}</p>
+    `Another small study read 12 ads closely in August 2026: Python in 10, TypeScript or JavaScript in 8, running an LLM in production in 7, SQL in 5 (${ng(DEX, 'Dexity, read 23 Dec 2026')}). For growth, articles quote Indeed: 643 ads in April 2025 and 5,330 in April 2026. ${ng('https://leaddev.com/career-development/the-rise-of-the-forward-deployed-engineer-fde', 'LeadDev, 23 July 2026')} gives the same rise as "more than 729%". I only found the figure second-hand, so treat it as a hint, not a fact.`,
+    `Một khảo sát nhỏ khác đọc kỹ 12 tin hồi tháng 8/2026: Python có ở 10 tin, TypeScript hoặc JavaScript ở 8, vận hành LLM thật ở 7, SQL ở 5 (${ng(DEX, 'Dexity, xem 23/12/2026')}). Về tốc độ tăng, nhiều bài dẫn số của Indeed: 643 tin hồi tháng 4/2025 và 5.330 tin hồi tháng 4/2026. ${ng('https://leaddev.com/career-development/the-rise-of-the-forward-deployed-engineer-fde', 'LeadDev, 23/7/2026')} cũng ghi mức tăng đó là "hơn 729%". Mình chỉ thấy số này qua bài dẫn lại, nên coi nó là gợi ý, chưa phải sự thật đã kiểm.`)}</p>
 
 <h3>${t('The less shiny side', 'Mặt không đẹp')}</h3>
 <ul>
 <li>${t('You travel, and you work at the customer’s speed, not yours.', 'Phải đi lại, và làm theo nhịp của khách chứ không theo nhịp của mình.')}</li>
 <li>${t('Much of the day is talking, writing and waiting for somebody to grant you access.', 'Một phần lớn ngày làm là nói chuyện, viết, và chờ ai đó cấp quyền.')}</li>
 <li>${t('You repair old systems you did not write.', 'Bạn sửa những hệ thống cũ không phải do mình viết.')}</li>
-<li>${t('At some companies the role leans towards selling and configuring. Read the ad: does it say "write production code"?', 'Ở vài công ty, việc nghiêng về bán hàng và cấu hình. Đọc kỹ tin: có ghi "write production code" (viết code chạy thật) không?')}</li>
+<li>${t(`At some companies the role is closer to supporting sales than to writing software. Some engineers turn it down or leave for that reason (${ng('https://newsletter.pragmaticengineer.com/p/is-the-fde-role-becoming-less-desirable', 'The Pragmatic Engineer, 26 March 2026')}). Read the ad: does it say "write production code"? In the interview ask: "How much of last week did your FDEs spend coding?"`, `Ở vài công ty, việc này gần với hỗ trợ bán hàng hơn là viết phần mềm. Có kỹ sư từ chối hoặc bỏ việc vì lý do đó (${ng('https://newsletter.pragmaticengineer.com/p/is-the-fde-role-becoming-less-desirable', 'The Pragmatic Engineer, 26/3/2026')}). Đọc kỹ tin: có ghi "write production code" (viết code chạy thật) không? Khi phỏng vấn hãy hỏi: "Tuần rồi các bạn FDE dành bao nhiêu thời gian viết code?"`)}</li>
 </ul>
 ${bay(t('Trap — "FDE means an AI chatbot".', 'Bẫy — "FDE là làm chatbot AI".'), t(
     'AI is one tool. At the practice customer of this course, the first thing worth fixing turns out to be six old phones. You will find that out yourself in Chapter 1.',

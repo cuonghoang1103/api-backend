@@ -12,7 +12,7 @@ export default bai({
 <ol>
 <li>${t('Copy the eight-part form from lesson 2.5 into <code>pham-vi/pham-vi-ban-1.md</code>. Write it in your own words and with your own decisions. You may choose differently from the sample if your numbers support it.', 'Chép khuôn tám phần của bài 2.5 vào <code>pham-vi/pham-vi-ban-1.md</code>. Viết bằng lời của bạn, với quyết định của bạn. Được phép chọn khác bản mẫu nếu con số của bạn ủng hộ.')}</li>
 <li>${t('Add the step table from lesson 2.1 with one more column: rule, query, model or person.', 'Thêm bảng các bước của bài 2.1, có thêm một cột: luật, truy vấn, mô hình hay con người.')}</li>
-<li>${t('Add the three options from lesson 2.3 with your recommendation.', 'Thêm ba phương án của bài 2.3, kèm đề nghị của bạn.')}</li>
+<li>${t('Add the three options from lesson 2.3 with your recommendation, a price that you can take apart, and the risk list from lesson 2.5.', 'Thêm ba phương án của bài 2.3 kèm đề nghị của bạn, một mức giá bạn tách ra được, và bảng rủi ro của bài 2.5.')}</li>
 <li>${t('Answer these three messages, two or three sentences each, in <code>pham-vi/tra-loi.md</code>:', 'Trả lời ba tin nhắn sau, mỗi tin hai ba câu, trong <code>pham-vi/tra-loi.md</code>:')}
 <ul>
 <li>${t('<strong>Dung:</strong> "Looks good. Just add that it answers by itself at night, nobody is there anyway."', '<strong>Anh Dũng:</strong> "Được đó em. Thêm giúp anh là ban đêm nó tự trả lời, đằng nào cũng không có ai."')}</li>
@@ -21,10 +21,10 @@ export default bai({
 </ul></li>
 </ol>
 ${bang([t('Criterion (Part A)', 'Tiêu chí (Phần A)'), t('Points', 'Điểm')], [
-    [t('Problem and goal contain your measured numbers with their source', 'Vấn đề và mục tiêu có con số bạn đo, kèm nguồn'), '2'],
+    [t('Problem and goal contain your measured numbers; the scope says which part shortens the wait and which does not', 'Vấn đề và mục tiêu có con số bạn đo; bản phạm vi nói rõ phần nào rút ngắn thời gian chờ, phần nào không'), '2'],
     [t('"We do not do" has at least four lines that somebody would ask for', '"Không làm" có ít nhất bốn dòng mà sẽ có người đòi'), '2'],
     [t('Each step has a tool, a check and a failure case', 'Mỗi bước có công cụ, cách kiểm và trường hợp hỏng'), '2'],
-    [t('One result number, two watch numbers, a stopping rule', 'Một con số kết quả, hai con số canh chừng, một luật dừng'), '2'],
+    [t('One result number, two watch numbers, a stopping rule, five risks with owners', 'Một con số kết quả, hai con số canh chừng, một luật dừng, năm rủi ro có người giữ'), '2'],
     [t('The replies thank, size and trade; nobody is promised what is not possible', 'Các câu trả lời biết cảm ơn, nói cỡ, đổi chỗ; không hứa điều không thể'), '1'],
     [t('Fits on two pages', 'Gói trong hai trang'), '1'],
   ])}

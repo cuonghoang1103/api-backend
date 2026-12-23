@@ -53,8 +53,8 @@ ${bang([t('Table', 'Bảng'), t('One row is', 'Mỗi dòng là')], [
 ${sql(CODE['c05-trang-thai.sql'])}
 ${ra(OUT['c05-trang-thai.sql'])}
 <p>${t(
-    'Eighteen spellings for four situations. <code>DELIVERED</code>, <code>Đã giao</code>, <code>da giao</code>, <code>DA GIAO</code>, <code>Giao xong</code> and <code>delivered</code> all mean "delivered". Count only the first and you miss 2,511 delivered parcels.',
-    'Mười tám cách viết cho bốn tình huống. <code>DELIVERED</code>, <code>Đã giao</code>, <code>da giao</code>, <code>DA GIAO</code>, <code>Giao xong</code> và <code>delivered</code> đều là "đã giao". Nếu chỉ đếm cách viết đầu, bạn bỏ sót 2.511 đơn đã giao.')}</p>
+    'Eighteen spellings for four situations. <code>DELIVERED</code>, <code>Đã giao</code>, <code>da giao</code>, <code>DA GIAO</code>, <code>Giao xong</code> and <code>delivered</code> all mean "delivered". Count only the first and you miss {{da_giao_khac}} delivered parcels.',
+    'Mười tám cách viết cho bốn tình huống. <code>DELIVERED</code>, <code>Đã giao</code>, <code>da giao</code>, <code>DA GIAO</code>, <code>Giao xong</code> và <code>delivered</code> đều là "đã giao". Nếu chỉ đếm cách viết đầu, bạn bỏ sót {{da_giao_khac}} đơn đã giao.')}</p>
 <p>${t('Dates and money are no better:', 'Ngày tháng và tiền cũng vậy:')}</p>
 ${sql(CODE['c05-ngay.sql'])}
 ${ra(OUT['c05-ngay.sql'])}
@@ -67,8 +67,10 @@ ${bay(t('Trap — laughing at the customer’s data.', 'Bẫy — cười dữ l
 
 <h3>${t('Step 6: open a project folder', 'Bước 6: mở thư mục dự án')}</h3>
 <p>${t('Everything you produce in this course goes here. Keep it outside the customer’s folder.', 'Mọi thứ bạn làm ra trong khoá nằm ở đây. Để nó ngoài thư mục của khách.')}</p>
-${bash(`mkdir -p du-an-co-trang/khao-sat du-an-co-trang/pham-vi
+${bash(`mkdir du-an-co-trang
 cd du-an-co-trang
+mkdir khao-sat
+mkdir pham-vi
 git init`)}
 <p>${t(
     '<strong>Never commit the customer’s data.</strong> With a real customer, that folder holds names, phone numbers and money. One <code>git push</code> to a public repository is a data leak, and deleting the file later does not remove it from the history.',
@@ -92,5 +94,5 @@ ${tomTat([
     t('Count the different values in a column before you trust it.', 'Đếm các giá trị khác nhau trong một cột rồi hãy tin cột đó.'),
     t('Customer data never goes into your repository.', 'Dữ liệu của khách không bao giờ vào kho code của bạn.'),
   ], en)}
-<p>${t('Next', 'Bài tiếp')}: ${fd('fde-1-1-truoc-khi-gap', t('Chapter 1: before the first meeting', 'Chương 1: trước buổi gặp đầu tiên'))}.</p>`,
+<p>${t('Next', 'Bài tiếp')}: ${fd('fde-0-6-ban-do-nang-luc', t('0.6 the FDE skill map', '0.6 bản đồ năng lực FDE'))}.</p>`,
 });

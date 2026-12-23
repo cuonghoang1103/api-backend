@@ -5,7 +5,7 @@ import { CODE, OUT } from '../_ma.mjs';
 export default bai({
   slug: 'fde-1-3-ngoi-canh', chuong: 1, so: '1.3',
   en: 'Sit next to the person who does the work', vi: 'Ngồi cạnh người làm việc đó',
-  moTa: 'How to watch without disturbing, what to write down, and what 40 timed tickets say about where the time goes.|||Cách quan sát mà không làm phiền, ghi lại những gì, và 40 phiếu bấm giờ nói gì về chỗ mất thời gian.',
+  moTa: 'How to watch without disturbing, what to write down, and what {{qs}} timed tickets say about where the time goes.|||Cách quan sát mà không làm phiền, ghi lại những gì, và {{qs}} phiếu bấm giờ nói gì về chỗ mất thời gian.',
   L: (t, en) => `
 <p class="lead">${t(
     'People describe their work the way it should be. Their hands do it the way it is. An hour next to somebody shows you steps that no interview ever mentions, because they have become invisible to the person doing them.',
@@ -33,41 +33,41 @@ ${chu(t(`08:44  Zalo message: "where is my order", no code in it
        types it again with +84: found
        East depot, no scan today
        opens her own notebook, finds the driver's number, calls
-       no answer, waits, calls again: "delivered in half an hour"
+       no answer, waits, calls again: "I will bring it this morning"
        types the reply by hand
 08:51  done. The ticket stays open until 17:30`, `08:44  Khách nhắn Zalo: "đơn của mình tới đâu rồi", không có mã
        chép số điện thoại, dán vào phần mềm: không ra
        gõ lại với +84: ra
        kho Đông, hôm nay chưa có lượt quét nào
        mở cuốn sổ riêng, tìm số tài xế, gọi
-       không ai nghe, chờ, gọi lại: "nửa tiếng nữa em giao"
+       không ai nghe, chờ, gọi lại: "trong sáng nay em giao"
        tự gõ câu trả lời
 08:51  xong. Phiếu vẫn để mở tới 17:30`))}
 <p>${t('Four windows, one paper notebook, two phone calls. In the interview it was called "looking up the order".', 'Bốn cửa sổ, một cuốn sổ giấy, hai cuộc gọi. Trong buổi phỏng vấn, tất cả chỉ được gọi là "tra đơn".')}</p>
 
 <h3>${t('Forty tickets with a stopwatch', 'Bốn mươi phiếu và chiếc đồng hồ bấm giờ')}</h3>
-<p>${t('You sat with Linh on two half-days and split each ticket into three parts: searching, calling, typing the reply. The times in seconds are in <code>quan-sat-linh.csv</code>. Save this as <code>do_quan_sat.py</code> in the customer folder:', 'Bạn ngồi với Linh hai buổi và tách mỗi phiếu thành ba phần: tìm, gọi điện, gõ trả lời. Thời gian tính bằng giây nằm trong <code>quan-sat-linh.csv</code>. Lưu đoạn sau thành <code>do_quan_sat.py</code> trong thư mục của khách:')}</p>
+<p>${t('You sat with Linh on four mornings, 24 to 27 November, and split each ticket into three parts: searching, calling, typing the reply. The times in seconds are in <code>quan-sat-linh.csv</code>. Save this as <code>do_quan_sat.py</code> in the customer folder:', 'Bạn ngồi với Linh bốn buổi sáng, từ 24 tới 27/11, và tách mỗi phiếu thành ba phần: tìm, gọi điện, gõ trả lời. Thời gian tính bằng giây nằm trong <code>quan-sat-linh.csv</code>. Lưu đoạn sau thành <code>do_quan_sat.py</code> trong thư mục của khách:')}</p>
 ${py(CODE['do_quan_sat.py'])}
 ${bash('python3 do_quan_sat.py')}
 ${ra(OUT['do_quan_sat.py'])}
 ${en ? '<p class="ghi-chu">The program prints Vietnamese: phiếu = tickets, trung bình = mean, trung vị = median, giây = seconds. giay_tim = searching, giay_goi = calling, giay_go_tra_loi = typing. "đơn ở đâu" = where is my order.</p>' : ''}
 <p>${t('Three findings, each worth more than a week of opinions:', 'Ba phát hiện, cái nào cũng đáng giá hơn một tuần nghe ý kiến:')}</p>
 <ol>
-<li>${t('<strong>A ticket takes 4 minutes 48 seconds, not 3.</strong> Hanh was not lying. People remember the easy ones.', '<strong>Một phiếu mất 4 phút 48 giây, không phải 3 phút.</strong> Chị Hạnh không nói dối. Người ta hay nhớ những phiếu dễ.')}</li>
-<li>${t('<strong>Searching takes 43% of the time, typing 32%.</strong> An AI that only writes nice sentences attacks the smaller part.', '<strong>Tìm kiếm chiếm 43% thời gian, gõ chữ chỉ 32%.</strong> AI mà chỉ viết câu cho hay thì đang đánh vào phần nhỏ hơn.')}</li>
-<li>${t('<strong>Calls take 25%, but only 14 of the 40 tickets had one.</strong> Few tickets, a lot of time: look there first.', '<strong>Gọi điện chiếm 25%, mà chỉ 14 trong 40 phiếu phải gọi.</strong> Ít phiếu mà tốn nhiều giờ: hãy nhìn vào đó trước.')}</li>
+<li>${t('<strong>A ticket takes {{giay_phut}} minutes {{giay_le}} seconds, not 3.</strong> Hanh was not lying. People remember the easy ones.', '<strong>Một phiếu mất {{giay_phut}} phút {{giay_le}} giây, không phải 3 phút.</strong> Chị Hạnh không nói dối. Người ta hay nhớ những phiếu dễ.')}</li>
+<li>${t('<strong>Searching takes {{pct_tim}}% of the time, typing {{pct_go}}%.</strong> An AI that only writes nice sentences attacks the smaller part.', '<strong>Tìm kiếm chiếm {{pct_tim}}% thời gian, gõ chữ chỉ {{pct_go}}%.</strong> AI mà chỉ viết câu cho hay thì đang đánh vào phần nhỏ hơn.')}</li>
+<li>${t('<strong>Calls take {{pct_goi}}%, but only {{so_goi}} of the {{qs}} tickets had one.</strong> A "where is my order" ticket takes {{giay_don_khong_goi}} seconds without a call and {{giay_don_goi}} with one.', '<strong>Gọi điện chiếm {{pct_goi}}%, mà chỉ {{so_goi}} trong {{qs}} phiếu phải gọi.</strong> Một phiếu "đơn ở đâu" mất {{giay_don_khong_goi}} giây nếu không gọi, {{giay_don_goi}} giây nếu phải gọi.')}</li>
 </ol>
 
 <h3>${t('Mean and median', 'Trung bình và trung vị')}</h3>
 <p>${t(
-    'The mean is 288 seconds and the median 240. The <strong>median</strong> is the middle ticket when you line them up from short to long. The mean is higher because a few very long tickets pull it up. For planning hours, use the mean, since the total is what fills the day. To describe a typical ticket, use the median.',
-    'Trung bình là 288 giây, trung vị là 240. <strong>Trung vị</strong> là phiếu đứng giữa khi xếp từ ngắn tới dài. Trung bình cao hơn vì vài phiếu rất dài kéo lên. Tính giờ công thì dùng trung bình, vì tổng số giờ mới lấp đầy ngày làm việc. Tả một phiếu điển hình thì dùng trung vị.')}</p>
+    'The mean is {{giay}} seconds and the median {{giay_tv}}. The <strong>median</strong> is the middle ticket when you line them up from short to long. The mean is higher because a few very long tickets pull it up. For planning hours, use the mean, since the total is what fills the day. To describe a typical ticket, use the median.',
+    'Trung bình là {{giay}} giây, trung vị là {{giay_tv}}. <strong>Trung vị</strong> là phiếu đứng giữa khi xếp từ ngắn tới dài. Trung bình cao hơn vì vài phiếu rất dài kéo lên. Tính giờ công thì dùng trung bình, vì tổng số giờ mới lấp đầy ngày làm việc. Tả một phiếu điển hình thì dùng trung vị.')}</p>
 ${cl('warn', `<p>${t(
-    '<strong>How far can you trust 40 tickets?</strong> It was one agent on two half-days, and people work a little differently when watched. Good enough to say "searching costs more than typing". Not good enough to say "exactly 43%". Write the sample size next to the number, always.',
-    '<strong>Tin 40 phiếu tới đâu?</strong> Đó là một nhân viên trong hai buổi, và người ta làm hơi khác khi có người nhìn. Đủ để nói "tìm kiếm tốn hơn gõ chữ". Chưa đủ để nói "đúng 43%". Lúc nào cũng ghi cỡ mẫu cạnh con số.')}</p>`)}
+    '<strong>How far can you trust {{qs}} tickets?</strong> It was one agent on four mornings, and people work a little differently when watched. Good enough to say "searching costs more than typing". Not good enough to say "exactly {{pct_tim}}%". Write the sample size next to the number, always.',
+    '<strong>Tin {{qs}} phiếu tới đâu?</strong> Đó là một nhân viên trong bốn buổi sáng, và người ta làm hơi khác khi có người nhìn. Đủ để nói "tìm kiếm tốn hơn gõ chữ". Chưa đủ để nói "đúng {{pct_tim}}%". Lúc nào cũng ghi cỡ mẫu cạnh con số.')}</p>`)}
 ${bay(t('Trap — turning the stopwatch on people.', 'Bẫy — biến đồng hồ thành roi.'), t(
-    'If your sheet reaches the boss as "Linh: 4:48, Mai: 3:55", nobody will ever let you watch again, and you will have earned it. Report the work, not the worker. Remove names before the file leaves your laptop.',
-    'Nếu bảng của bạn tới tay sếp dưới dạng "Linh: 4:48, Mai: 3:55" thì sẽ không ai cho bạn ngồi xem nữa, và như vậy là đáng. Hãy báo cáo về công việc, đừng báo cáo về người làm. Bỏ tên trước khi tệp rời khỏi máy bạn.'))}
+    'If your sheet reaches the boss as "Linh: {{mmss}}, Mai: 3:55", nobody will ever let you watch again, and you will have earned it. Report the work, not the worker. Remove names before the file leaves your laptop.',
+    'Nếu bảng của bạn tới tay sếp dưới dạng "Linh: {{mmss}}, Mai: 3:55" thì sẽ không ai cho bạn ngồi xem nữa, và như vậy là đáng. Hãy báo cáo về công việc, đừng báo cáo về người làm. Bỏ tên trước khi tệp rời khỏi máy bạn.'))}
 ${cauAnh([
     ['I am not checking you. I want to see what slows you down.', 'Mình không chấm điểm bạn. Mình muốn xem điều gì làm bạn chậm.', 'Before you sit down', 'Trước khi ngồi xuống'],
     ['What did you just do there?', 'Vừa rồi bạn làm gì ở chỗ đó vậy?', 'In a pause, about one concrete action', 'Lúc nghỉ, hỏi về một thao tác cụ thể'],

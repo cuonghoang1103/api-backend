@@ -43,14 +43,14 @@ export default {
 <p>Slide 3–9 thuộc Bài 10.1 (dung lượng đĩa, gồm cả sự cố thật khi 7,6 GB bộ đệm dựng và cơ sở dữ liệu Postgres ở chung một cái đĩa), 10–16 thuộc 10.2 (gói phần mềm, sự tin cậy và mã băm) và 17–23 thuộc 10.3 (journal, xoay vòng log và múi giờ). Năm slide cuối là những sai lầm hay gặp, bảng so sánh Ubuntu/Fedora/macOS/WSL, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi ngày 28/09/2026 — trong các container Ubuntu 24.04 (một cái chạy cả systemd để <code>journalctl</code> có dịch vụ thật mà đọc), trên máy Fedora 44, và trên Mac — con số trên máy bạn sẽ khác, quy luật thì không.</p>
 </div>
 ${gallery('lx-10', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'df đếm khối, du cộng file nó thấy'], [4, 'Đọc df từng cột, df -i'], [5, 'du -d1 | sort -h: lần theo nhánh lớn nhất'],
-  [6, 'Hết inode khi đĩa còn trống'], [7, 'rm file log đang mở'], [8, 'Ổ gắn đè và mount --bind'], [9, 'Sự cố cache build 7,6 GB và thứ tự dọn'],
-  [10, 'apt đi 4 chặng'], [11, 'update và upgrade'], [12, 'remove, purge, dpkg -l'], [13, 'dpkg -S/-L, apt policy, apt-mark hold'],
-  [14, 'Chuỗi tin cậy và signed-by'], [15, 'sha256sum -c và gpg --verify'], [16, 'apt · dnf · brew'],
-  [17, 'Hai đường của log'], [18, 'journalctl theo 4 trục'], [19, 'Mức ưu tiên 0–7 và OOM'], [20, '-o json và các trường'],
-  [21, 'Giới hạn journal'], [22, 'logrotate: ba cách xoay vòng'], [23, 'UTC trong container, +07 trên máy'],
-  [24, 'Sai lầm hay gặp'], [25, 'Ubuntu · Fedora · macOS · WSL'], [26, 'Bảng tra nhanh (1/2)'], [27, 'Bảng tra nhanh (2/2)'], [28, 'Thực hành chương 10'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['df counts allocated blocks, du adds up the files it sees; the gap is the clue', 'df đếm khối, du cộng file nó thấy']], [4, ['Reading df column by column; df -i; the trap of -BG rounding up', 'Đọc df từng cột, df -i']], [5, ['du -d1 | sort -h: four commands from the whole machine to the culprit', 'du -d1 | sort -h: lần theo nhánh lớn nhất']],
+  [6, ['Out of inodes: 64M free and you still cannot create a file', 'Hết inode khi đĩa còn trống']], [7, ['rm on an open log file: the name is gone, the inode stays, df does not move', 'rm file log đang mở']], [8, ['A mount hides the old data underneath; mount --bind lets you look below', 'Ổ gắn đè và mount --bind']], [9, ['A real incident: 7.6 GB of build cache and Postgres on one disk; the order to clean up', 'Sự cố cache build 7,6 GB và thứ tự dọn']],
+  [10, ['apt goes through 4 stages: repository → index → .deb → dpkg', 'apt đi 4 chặng']], [11, ['update refreshes the index; upgrade is what installs', 'update và upgrade']], [12, ['remove keeps the configuration, purge deletes it, nobody deletes the data; dpkg -l', 'remove, purge, dpkg -l']], [13, ['dpkg -S/-L, apt policy, apt-mark hold', 'dpkg -S/-L, apt policy, apt-mark hold']],
+  [14, ['One signature protects the whole chain; signed-by limits the key', 'Chuỗi tin cậy và signed-by']], [15, ['A downloaded file: sha256sum -c, then gpg --verify the checksum file', 'sha256sum -c và gpg --verify']], [16, ['The same job, four package managers: apt · dnf · brew', 'apt · dnf · brew']],
+  [17, ['Two roads for logs: journald collects, or the app writes a file', 'Hai đường của log']], [18, ['journalctl filters on 4 axes: unit · time · level · follow', 'journalctl theo 4 trục']], [19, ['Priority 0–7: -p err even misses an OOM kill', 'Mức ưu tiên 0–7 và OOM']], [20, ['-o json: each log line is a record with fields', '-o json và các trường']],
+  [21, ['The journal needs a limit: by default 10% of the disk, 4G at most', 'Giới hạn journal']], [22, ['logrotate renames the file, and the app keeps writing to the old inode', 'logrotate: ba cách xoay vòng']], [23, ['The container is on UTC, the host on +07: exactly 7 hours apart', 'UTC trong container, +07 trên máy']],
+  [24, ['Common mistakes', 'Sai lầm hay gặp']], [25, ['Ubuntu · Fedora · macOS · WSL', 'Ubuntu · Fedora · macOS · WSL']], [26, ['Quick reference: Chapter 10 (1/2)', 'Bảng tra nhanh (1/2)']], [27, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [28, ['Chapter 10 practice', 'Thực hành chương 10']],
 ])}
 `,
     },

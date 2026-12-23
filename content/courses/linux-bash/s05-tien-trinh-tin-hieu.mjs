@@ -39,16 +39,16 @@ export default {
 <p>Slide 3–8 thuộc Bài 5.1, 9–14 thuộc 5.2 (gồm phần mới về <code>nice</code> và <code>ulimit</code>), 15–20 thuộc 5.3 (gồm cách diệt theo cổng) và 21–25 thuộc 5.4. Năm slide cuối là những sai lầm hay gặp, bảng so sánh macOS/Fedora/WSL, bảng tra nhanh hai trang và một buổi thực hành 40 phút. Mọi terminal trên slide là output THẬT, ghi ngày 28/09/2026 trong container Ubuntu 24.04, trên máy Fedora 44 và trên Mac M1; các phím như <code>Ctrl-Z</code> được gõ vào một terminal giả (pty) thật — con số trên máy bạn sẽ khác, quy luật thì không.</p>
 </div>
 ${gallery('lx-05', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Cả máy là một cây tiến trình'], [4, 'fork → dup3 → exec → wait'], [5, 'ps aux: đọc từng cột'],
-  [6, 'Năm trạng thái R S D T Z'], [7, 'Xác sống và PID 1'], [8, '/proc/PID'],
-  [9, 'top: năm dòng đầu'], [10, 'Load average là hàng đợi'], [11, 'Dòng %Cpu và nice'],
-  [12, 'free: đọc available'], [13, 'OOM killer và mã 137'], [14, 'ulimit và Too many open files'],
-  [15, 'Bảng tín hiệu'], [16, 'Ctrl-C và 128+N'], [17, 'Leo thang TERM → KILL, docker stop'],
-  [18, 'trap và mặt nạ tín hiệu'], [19, 'pkill -f tự khớp chính nó'], [20, 'Diệt theo cổng: lsof -ti'],
-  [21, 'Ctrl-Z, bg, fg'], [22, '& , $! và wait từng PID'], [23, 'SIGHUP: ai sống sót'],
-  [24, 'nohup · disown · setsid · tmux · systemd'], [25, 'tmux'],
-  [26, 'Sai lầm hay gặp'], [27, 'Ubuntu · Fedora · macOS · WSL'], [28, 'Bảng tra nhanh (1/2)'], [29, 'Bảng tra nhanh (2/2)'], [30, 'Thực hành chương 5'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['The whole machine is one process tree, rooted at PID 1', 'Cả máy là một cây tiến trình']], [4, ['fork → dup3 → exec → wait, watched with strace', 'fork → dup3 → exec → wait']], [5, ['ps aux: reading it column by column', 'ps aux: đọc từng cột']],
+  [6, ['The life cycle of states R · S · D · T · Z', 'Năm trạng thái R S D T Z']], [7, ['Zombies under a PID 1 that does not clean up', 'Xác sống và PID 1']], [8, ['/proc/PID: the live file on a process', '/proc/PID']],
+  [9, ['top: the first five lines are the machine\'s health', 'top: năm dòng đầu']], [10, ['Load average is a queue: divide it by nproc', 'Load average là hàng đợi']], [11, ['The %Cpu line: wa and st, with nice/renice', 'Dòng %Cpu và nice']],
+  [12, ['free: read available, not free', 'free: đọc available']], [13, ['The OOM killer: SIGKILL and code 137, reproduced for real', 'OOM killer và mã 137']], [14, ['ulimit: soft limits, hard limits and Errno 24', 'ulimit và Too many open files']],
+  [15, ['The signal table: only KILL and STOP cannot be caught', 'Bảng tín hiệu']], [16, ['The path of Ctrl-C, and 128+N measured', 'Ctrl-C và 128+N']], [17, ['Escalation: TERM → wait → KILL; docker stop measured', 'Leo thang TERM → KILL, docker stop']],
+  [18, ['trap, and the SigIgn/SigCgt masks', 'trap và mặt nạ tín hiệu']], [19, ['pkill -f also matches your own command line', 'pkill -f tự khớp chính nó']], [20, ['A process renames itself and pkill misses it; kill by port instead', 'Diệt theo cổng: lsof -ti']],
+  [21, ['Ctrl-Z, bg, fg: real key presses in a pty', 'Ctrl-Z, bg, fg']], [22, ['&, $! and wait for each PID', '& , $! và wait từng PID']], [23, ['SIGHUP to the whole session: who survives', 'SIGHUP: ai sống sót']],
+  [24, ['nohup · disown · setsid · tmux · systemd: how long each one lives', 'nohup · disown · setsid · tmux · systemd']], [25, ['tmux: detach, then attach again', 'tmux']],
+  [26, ['Common mistakes', 'Sai lầm hay gặp']], [27, ['Ubuntu · Fedora · macOS · WSL', 'Ubuntu · Fedora · macOS · WSL']], [28, ['Quick reference: Chapter 5 (1/2)', 'Bảng tra nhanh (1/2)']], [29, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [30, ['Chapter 5 practice', 'Thực hành chương 5']],
 ])}
 `,
     },

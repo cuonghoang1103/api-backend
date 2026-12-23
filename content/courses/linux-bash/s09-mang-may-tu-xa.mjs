@@ -40,16 +40,16 @@ export default {
 <p>Slide 3–8 thuộc Bài 9.1, 9–12 thuộc 9.2, 13–19 thuộc 9.3 (SSH, gồm câu chuyện <code>Match exec</code> ở mạng trường và luật "giá trị đầu tiên thắng" của <code>sshd</code>), 20–23 thuộc 9.4 và 24–27 thuộc 9.5 (gồm <code>ssh.socket</code> của Ubuntu 24.04). Năm slide cuối là những sai lầm hay gặp, bảng so sánh Ubuntu/Fedora/macOS/WSL, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi ngày 28/09/2026 — trong các container Ubuntu 24.04 nối thành một mạng riêng nhỏ (laptop, VPS và một máy cơ sở dữ liệu chỉ VPS mới với tới được), trên máy Fedora 44, và trên một chiếc Mac đang ở mạng trường đại học — con số trên máy bạn sẽ khác, quy luật thì không.</p>
 </div>
 ${gallery('lx-09', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Thang 4 bậc chẩn đoán'], [4, 'ip thay ifconfig'], [5, 'ss -tlnp: đọc từng cột'],
-  [6, '127.0.0.1 so với 0.0.0.0'], [7, 'Đường đi của một câu hỏi DNS'], [8, 'dig · host · nslookup · getent'],
-  [9, 'DNS → TCP → TLS → chờ máy chủ'], [10, 'curl -v: * > <'], [11, 'Mã thoát 6 · 7 · 22 · 28'], [12, 'Bẫy $? trong if !'],
-  [13, 'Khoá công khai / bí mật'], [14, 'ssh-keygen, ssh-copy-id, quyền'], [15, '~/.ssh/config và ControlMaster'],
-  [16, 'Match exec: mạng trường chặn cổng 22'], [17, 'Đường hầm -L -R -D và ProxyJump'], [18, 'sshd: giá trị đầu tiên thắng'],
-  [19, 'Câu lỗi SSH và việc chết theo phiên'],
-  [20, 'rsync: dấu / cuối nguồn'], [21, 'Bảng cờ rsync và --itemize-changes'], [22, '--delete + nguồn rỗng, --max-delete'], [23, 'scp · rsync · tar · sftp'],
-  [24, 'tcpdump ở từng tầng'], [25, 'ufw · firewalld · nftables'], [26, 'DROP và REJECT; Docker vượt mặt ufw'], [27, 'Ubuntu 24.04: ssh.socket'],
-  [28, 'Sai lầm hay gặp'], [29, 'Ubuntu · Fedora · macOS · WSL'], [30, 'Bảng tra nhanh (1/2)'], [31, 'Bảng tra nhanh (2/2)'], [32, 'Thực hành chương 9'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['The 4-step ladder: the first step that fails names the layer', 'Thang 4 bậc chẩn đoán']], [4, ['ip replaces ifconfig: addresses, interfaces, the default route', 'ip thay ifconfig']], [5, ['ss -tlnp: reading it column by column', 'ss -tlnp: đọc từng cột']],
+  [6, ['127.0.0.1 listens only inside the machine', '127.0.0.1 so với 0.0.0.0']], [7, ['The path of a DNS question', 'Đường đi của một câu hỏi DNS']], [8, ['dig · host · nslookup · getent', 'dig · host · nslookup · getent']],
+  [9, ['One HTTPS request: DNS → TCP → TLS → waiting for the server', 'DNS → TCP → TLS → chờ máy chủ']], [10, ['curl -v: * notes · &gt; sent · &lt; received', 'curl -v: * > <']], [11, ['curl\'s exit code tells you which layer failed', 'Mã thoát 6 · 7 · 22 · 28']], [12, ['A trap: $? inside the then branch of if ! is already 0', 'Bẫy $? trong if !']],
+  [13, ['Public key / private key, and host keys', 'Khoá công khai / bí mật']], [14, ['ssh-keygen, ssh-copy-id and modes 700/600', 'ssh-keygen, ssh-copy-id, quyền']], [15, ['~/.ssh/config, ProxyJump and ControlMaster', '~/.ssh/config và ControlMaster']],
+  [16, ['Match exec: the school network blocks port 22', 'Match exec: mạng trường chặn cổng 22']], [17, ['Tunnels: -L, -R, -D and ProxyJump', 'Đường hầm -L -R -D và ProxyJump']], [18, ['sshd: the FIRST value wins; 01- beats 50-, 99- loses', 'sshd: giá trị đầu tiên thắng']],
+  [19, ['Read the SSH error correctly, and do not let the job die with the session', 'Câu lỗi SSH và việc chết theo phiên']],
+  [20, ['rsync: the trailing / of the source', 'rsync: dấu / cuối nguồn']], [21, ['The rsync flag table, and how to read --itemize-changes', 'Bảng cờ rsync và --itemize-changes']], [22, ['--delete + an empty source; --max-delete', '--delete + nguồn rỗng, --max-delete']], [23, ['scp · rsync · tar over ssh · sftp; rsync on a Mac', 'scp · rsync · tar · sftp']],
+  [24, ['tcpdump: does the packet REACH the machine at all?', 'tcpdump ở từng tầng']], [25, ['ufw · firewalld · nftables', 'ufw · firewalld · nftables']], [26, ['DROP (28) and REJECT (7); Docker goes around ufw', 'DROP và REJECT; Docker vượt mặt ufw']], [27, ['Ubuntu 24.04: ssh.socket holds the SSH port', 'Ubuntu 24.04: ssh.socket']],
+  [28, ['Common mistakes', 'Sai lầm hay gặp']], [29, ['Ubuntu · Fedora · macOS · WSL', 'Ubuntu · Fedora · macOS · WSL']], [30, ['Quick reference: Chapter 9 (1/2)', 'Bảng tra nhanh (1/2)']], [31, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [32, ['Chapter 9 practice', 'Thực hành chương 9']],
 ])}
 `,
     },

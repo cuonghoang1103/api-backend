@@ -41,17 +41,17 @@ export default {
 <p>Slide 3–8 thuộc Bài 7.1 (bộ khung, shebang, strict mode, các ngoại lệ của <code>set -e</code>, <code>cd</code> hỏng giữa chuỗi <code>&amp;&amp;</code>, script CRLF từ Windows), 9–13 thuộc 7.2 (tham số, <code>getopts</code>, cờ dài, kiểm tra, <code>--dry-run</code>), 14–19 thuộc 7.3 (bẫy, <code>mktemp</code>, <code>set -E</code>, <code>flock</code>, chạy lại không hỏng), 20–23 thuộc 7.4 (<code>set -x</code>, <code>PS4</code>, <code>bash -n</code>, ShellCheck, <code>env -i</code>) và 24–27 thuộc 7.5. Năm slide cuối là điểm khác của macOS, sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Ghi ngày 28/09/2026 trong container Ubuntu 24.04 và trên Mac M1 — giờ, PID và tên file tạm trên máy bạn sẽ khác, quy luật thì không.</p>
 </div>
 ${gallery('lx-07', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Bộ khung chuẩn, ghi chú từng dòng'], [4, 'Shebang: /bin/sh trên Ubuntu là dash'], [5, 'Strict mode: mỗi cờ chặn một kiểu hỏng'],
-  [6, 'set -e KHÔNG dừng ở đâu — đo thật'], [7, 'cd hỏng giữa chuỗi &&'], [8, 'Script CRLF từ Windows'],
-  [9, '"$@", "$*", $@ và shift'], [10, 'getopts ":vo:fh"'], [11, 'Cờ dài: while/case và --'],
-  [12, 'Bốn cửa trước khi làm việc'], [13, 'run() và --dry-run'],
-  [14, 'Script chết giữa chừng: bẫy nào chạy'], [15, 'Bẫy INT phải exit; hàm cleanup'], [16, 'mktemp GNU và BSD'],
-  [17, 'trap ERR cần set -E'], [18, 'flock: khoá ở fd, cả tiến trình con'], [19, 'Chạy hai lần không hỏng'],
-  [20, 'set -x và PS4'], [21, 'Năm bậc gỡ lỗi, bash -n'], [22, 'ShellCheck'], [23, 'env -i: tái hiện cron'],
-  [24, 'Script hoàn chỉnh = 9 khối'], [25, 'stdout là dữ liệu, stderr là log'], [26, 'Hai lỗi thật trong bản cũ'],
-  [27, 'Khi nào thôi dùng bash + bảng kiểm'], [28, 'macOS khác gì'], [29, 'Sai lầm hay gặp'],
-  [30, 'Bảng tra nhanh (1/2)'], [31, 'Bảng tra nhanh (2/2)'], [32, 'Thực hành chương 7'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['The standard skeleton: each opening line blocks one kind of failure', 'Bộ khung chuẩn, ghi chú từng dòng']], [4, ['The shebang picks the interpreter; /bin/sh on Ubuntu is dash', 'Shebang: /bin/sh trên Ubuntu là dash']], [5, ['Strict mode: each flag blocks one kind of failure', 'Strict mode: mỗi cờ chặn một kiểu hỏng']],
+  [6, ['set -e does NOT stop in these places: every case measured', 'set -e KHÔNG dừng ở đâu — đo thật']], [7, ['cd fails inside an && chain: the whole chain is skipped and the script still says done', 'cd hỏng giữa chuỗi &&']], [8, ['A script from Windows: $\'\\r\': command not found', 'Script CRLF từ Windows']],
+  [9, ['"$@" keeps each argument intact; a bare $@ splits names with spaces', '"$@", "$*", $@ và shift']], [10, ['getopts ":vo:fh": each character of the string is a rule', 'getopts ":vo:fh"']], [11, ['Long flags: a while/case loop + shift, and -- to end the flags', 'Cờ dài: while/case và --']],
+  [12, ['Four gates: parse → validate → preflight → only then act', 'Bốn cửa trước khi làm việc']], [13, ['run() + --dry-run: print exactly what WOULD run', 'run() và --dry-run']],
+  [14, ['The script dies halfway: which trap runs, what is the exit code?', 'Script chết giữa chừng: bẫy nào chạy']], [15, ['Trap INT and forget exit: after Ctrl-C the script KEEPS RUNNING', 'Bẫy INT phải exit; hàm cleanup']], [16, ['mktemp: an unguessable name, mode 600; never /tmp/x.$$', 'mktemp GNU và BSD']],
+  [17, ['trap ERR enters functions only with set -E', 'trap ERR cần set -E']], [18, ['flock: the lock lives in the open fd, child processes included', 'flock: khoá ở fd, cả tiến trình con']], [19, ['Running it twice breaks nothing: check, then act', 'Chạy hai lần không hỏng']],
+  [20, ['set -x prints commands AFTER expansion; PS4 adds file:line:function', 'set -x và PS4']], [21, ['Five debugging steps before you scatter echo everywhere', 'Năm bậc gỡ lỗi, bash -n']], [22, ['ShellCheck finds the errors your eyes miss', 'ShellCheck']], [23, ['Works by hand, fails in cron: env -i reproduces the empty environment', 'env -i: tái hiện cron']],
+  [24, ['A finished script = 9 blocks, each one a lesson you have done', 'Script hoàn chỉnh = 9 khối']], [25, ['stdout carries the value, stderr carries the log, so $(…) captures cleanly', 'stdout là dữ liệu, stderr là log']], [26, ['Running the old version again exposes two real bugs: IFS and a missing -E', 'Hai lỗi thật trong bản cũ']],
+  [27, ['When to stop using bash, and 7 checks before you commit', 'Khi nào thôi dùng bash + bảng kiểm']], [28, ['On a Mac: bash 3.2, BSD mktemp and sed, no flock', 'macOS khác gì']], [29, ['Common mistakes', 'Sai lầm hay gặp']],
+  [30, ['Quick reference: Chapter 7 (1/2): skeleton, arguments, checks', 'Bảng tra nhanh (1/2)']], [31, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [32, ['Chapter 7 practice', 'Thực hành chương 7']],
 ])}
 `,
     },

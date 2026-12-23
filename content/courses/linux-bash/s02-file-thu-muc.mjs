@@ -39,17 +39,17 @@ export default {
 <p>Slide 3–8 thuộc Bài 2.1, 9–14 thuộc 2.2, 15–20 thuộc 2.3 và 21–27 thuộc 2.4. Tiếp theo là những sai lầm hay gặp của chương, bảng tra nhanh hai trang, bảng những gì khác đi trên macOS và WSL, và một buổi thực hành 40 phút. Mọi terminal trên slide là output THẬT, ghi ngày 28/09/2026 trong container Ubuntu 24.04 (bash 5.2, coreutils 9.4, findutils 4.9, GNU tar 1.35) và trên Mac M1 (zsh 5.9, bash 3.2, công cụ BSD) — con số trên máy bạn (số inode, thời gian) có thể khác, quy luật thì không.</p>
 </div>
 ${gallery('lx-02', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Năm lệnh làm 90% việc với file'], [4, 'cp -r: đích có sẵn hay chưa'], [5, 'mv chỉ sửa một mục thư mục'],
-  [6, 'rm không có thùng rác'], [7, 'Biến rỗng + rm -rf'], [8, 'Ba lưới an toàn'],
-  [9, 'Shell khai triển glob trước'], [10, 'Bốn ký tự đại diện và ngoặc nhọn'], [11, 'Glob khác regex'],
-  [12, 'Glob không khớp: bash và zsh'], [13, 'File ẩn và globskipdots'], [14, 'extglob và globstar'],
-  [15, 'Ba phần của lệnh find'], [16, 'Bảng phép thử của find'], [17, '-mtime cắt phần lẻ'],
-  [18, '-exec \\; vs + vs xargs — đo thật'], [19, 'Tên có dấu cách và byte NUL'], [20, '-o cần ngoặc, -delete đứng cuối'],
-  [21, 'Tên file là con trỏ tới inode'], [22, 'Hard link và symlink khi xoá đích'], [23, 'Deploy nguyên tử: ln -sfn + mv -T'],
-  [24, 'tar chỉ gói, nén là việc khác'], [25, 'Bảng cờ tar'], [26, 'Đo thật bốn bộ nén'], [27, 'Luôn -t trước -x'],
-  [28, 'Sai lầm hay gặp'], [29, 'Bảng tra nhanh (1/2)'], [30, 'Bảng tra nhanh (2/2)'],
-  [31, 'Ubuntu · macOS · WSL khác gì'], [32, 'Thực hành chương 2'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Five commands do 90% of file work, each with one important flag', 'Năm lệnh làm 90% việc với file']], [4, ['cp -r: the result depends on whether the target already exists', 'cp -r: đích có sẵn hay chưa']], [5, ['mv only edits a directory entry, and overwrites the target without asking', 'mv chỉ sửa một mục thư mục']],
+  [6, ['rm has no recycle bin: it only crosses out the name', 'rm không có thùng rác']], [7, ['An empty variable + rm -rf = the list of every folder on the machine', 'Biến rỗng + rm -rf']], [8, ['Three safety nets instead of “be more careful”', 'Ba lưới an toàn']],
+  [9, ['The shell expands globs FIRST; rm never sees the *', 'Shell khai triển glob trước']], [10, ['Four wildcards, and braces', 'Bốn ký tự đại diện và ngoặc nhọn']], [11, ['Glob ≠ regex: the same characters, two different languages', 'Glob khác regex']],
+  [12, ['A glob matches nothing: bash keeps the text, zsh reports an error', 'Glob không khớp: bash và zsh']], [13, ['Hidden files: bash 5.2 stops .* from matching . and ..', 'File ẩn và globskipdots']], [14, ['extglob and globstar', 'extglob và globstar']],
+  [15, ['Every find command has three parts: where to go · tests · actions', 'Ba phần của lệnh find']], [16, ['The tests you use most', 'Bảng phép thử của find']], [17, ['-mtime counts 24-hour periods and drops the remainder', '-mtime cắt phần lẻ']],
+  [18, ['-exec \\; vs + vs xargs -0 — measured on 5,000 files', '-exec \\; vs + vs xargs — đo thật']], [19, ['Names with spaces: only the NUL byte separates names safely', 'Tên có dấu cách và byte NUL']], [20, ['Written order = execution order: -o needs parentheses, -delete goes last', '-o cần ngoặc, -delete đứng cuối']],
+  [21, ['A filename is only a pointer: directory entry → inode → data', 'Tên file là con trỏ tới inode']], [22, ['Delete the original name: the hard link still reads, the symlink dangles', 'Hard link và symlink khi xoá đích']], [23, ['Atomic deploy: ln -sfn, then mv -T', 'Deploy nguyên tử: ln -sfn + mv -T']],
+  [24, ['tar only packs; compression is another program', 'tar chỉ gói, nén là việc khác']], [25, ['The tar flag table', 'Bảng cờ tar']], [26, ['Measured: gzip, bzip2, xz, zstd', 'Đo thật bốn bộ nén']], [27, ['Always -t before -x: tar bombs, a leading /, hidden files missed by *', 'Luôn -t trước -x']],
+  [28, ['Common mistakes', 'Sai lầm hay gặp']], [29, ['Quick reference: Chapter 2 (1/2)', 'Bảng tra nhanh (1/2)']], [30, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']],
+  [31, ['Same command, different machine: Ubuntu · macOS · WSL', 'Ubuntu · macOS · WSL khác gì']], [32, ['Chapter 2 practice', 'Thực hành chương 2']],
 ])}
 `,
     },

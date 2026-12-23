@@ -41,17 +41,17 @@ export default {
 <p>Slide 3–9 thuộc Bài 14.1 (bên trong nhân), 10–15 thuộc 14.2 (hiệu năng), 16–21 thuộc 14.3 (lưu trữ), 22–28 thuộc 14.4 (bảo mật). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi ngày 28/09/2026 — trong một container Ubuntu 24.04 đặc quyền chạy systemd thật (dựng lên rồi xoá ngay), trên máy Fedora 44 bật SELinux, và trên Mac. Con số trên máy bạn sẽ khác; quy luật thì không.</p>
 </div>
 ${gallery('lx-14', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Mọi việc thật đều đi qua một syscall'], [4, '/proc và /sys'], [5, 'Container = tiến trình + 8 namespace'],
-  [6, 'unshare, lsns, nsenter, user namespace'], [7, 'cgroup v2: memory.max, cpu.max, pids.max'], [8, 'systemd-run, MemoryMax, OOMScoreAdjust'],
-  [9, 'Capabilities'],
-  [10, 'Phương pháp USE'], [11, 'Một lõi kịch trần: mpstat -P ALL, pidstat'], [12, 'Bão hoà: vmstat r, PSI'],
-  [13, 'perf và flame graph'], [14, 'Đĩa: iostat -x, fio'], [15, 'Mạng: iperf3, sar -n DEV, ss -s'],
-  [16, 'Năm tầng lưu trữ'], [17, 'Chia đĩa trên file loop'], [18, 'fstab: UUID và nofail'], [19, 'LVM: nới khi đang chạy'],
-  [20, 'ext4 hay XFS, swap file'], [21, 'Checksum và rsync -c'],
-  [22, 'Bảo mật nhiều lớp'], [23, 'SSH: ed25519 và sshd -T'], [24, 'nftables tự viết'], [25, 'fail2ban cho log của app'],
-  [26, 'SELinux: nhãn'], [27, 'sudoers hẹp mà vẫn thành root'], [28, 'lynis và auditd'],
-  [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh (1/2)'], [31, 'Bảng tra nhanh (2/2)'], [32, 'Thực hành chương 14'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['All real work goes through a syscall', 'Mọi việc thật đều đi qua một syscall']], [4, ['/proc and /sys: the kernel opens windows shaped like files', '/proc và /sys']], [5, ['A container = an ordinary process + 8 namespaces', 'Container = tiến trình + 8 namespace']],
+  [6, ['unshare creates, lsns lists, nsenter steps inside', 'unshare, lsns, nsenter, user namespace']], [7, ['cgroup v2: memory.max, cpu.max, pids.max', 'cgroup v2: memory.max, cpu.max, pids.max']], [8, ['systemd-run, MemoryMax, OOMScoreAdjust', 'systemd-run, MemoryMax, OOMScoreAdjust']],
+  [9, ['Capabilities', 'Capabilities']],
+  [10, ['The USE method', 'Phương pháp USE']], [11, ['One core at its limit: mpstat -P ALL, pidstat', 'Một lõi kịch trần: mpstat -P ALL, pidstat']], [12, ['Saturation: vmstat r, PSI', 'Bão hoà: vmstat r, PSI']],
+  [13, ['perf and flame graphs', 'perf và flame graph']], [14, ['Disk: iostat -x, fio', 'Đĩa: iostat -x, fio']], [15, ['Network: iperf3, sar -n DEV, ss -s', 'Mạng: iperf3, sar -n DEV, ss -s']],
+  [16, ['Five storage layers', 'Năm tầng lưu trữ']], [17, ['Partitioning a disk on a loop file', 'Chia đĩa trên file loop']], [18, ['fstab: UUID and nofail', 'fstab: UUID và nofail']], [19, ['LVM: growing while it runs', 'LVM: nới khi đang chạy']],
+  [20, ['ext4 hay XFS, swap file', 'ext4 hay XFS, swap file']], [21, ['Checksums and rsync -c', 'Checksum và rsync -c']],
+  [22, ['Security in layers', 'Bảo mật nhiều lớp']], [23, ['SSH: ed25519 and sshd -T', 'SSH: ed25519 và sshd -T']], [24, ['Writing nftables rules by hand', 'nftables tự viết']], [25, ['fail2ban for your app\'s log', 'fail2ban cho log của app']],
+  [26, ['SELinux: labels', 'SELinux: nhãn']], [27, ['A narrow sudoers rule that still leads to root', 'sudoers hẹp mà vẫn thành root']], [28, ['lynis and auditd', 'lynis và auditd']],
+  [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference: Chapter 14 (1/2)', 'Bảng tra nhanh (1/2)']], [31, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [32, ['Chapter 14 practice', 'Thực hành chương 14']],
 ])}
 `,
     },

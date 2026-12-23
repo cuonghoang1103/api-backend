@@ -42,14 +42,14 @@ export default {
 <p>Slide 3–8 thuộc Bài 11.1 (unit và dịch vụ), 9–15 thuộc 11.2 (cron và timer), 16–21 thuộc 11.3 (gia cố máy chủ). Năm slide cuối là những sai lầm hay gặp, bảng so sánh Ubuntu/Fedora/macOS/WSL, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi ngày 28/09/2026 trong một container Ubuntu 24.04 chạy systemd 255 thật, trên máy Fedora 44 và trên Mac — con số trên máy bạn sẽ khác, quy luật thì không.</p>
 </div>
 ${gallery('lx-11', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Từ SysV init tới systemd'], [4, 'Một unit = một file INI ba mục'], [5, 'Wants, Requires, After đo thật'],
-  [6, 'Vòng đời Restart= và giới hạn tần suất'], [7, 'Mã 203/200/217 trong status và journal'], [8, 'Drop-in, hộp cát, security'],
-  [9, 'Một dòng cron: 5 trường'], [10, 'cron ⇄ OnCalendar, systemd-analyze calendar'], [11, 'Môi trường của cron, tên có dấu chấm'],
-  [12, 'Máy UTC, bạn +07'], [13, 'Timer = .timer + .service'], [14, 'cron hay timer'], [15, 'flock'],
-  [16, 'Sáu lớp phòng thủ'], [17, 'sshd: giá trị đầu tiên thắng'], [18, 'ssh.socket giữ cổng'], [19, 'fail2ban'],
-  [20, 'unattended-upgrades'], [21, 'Giờ đầu tiên: 8 việc'],
-  [22, 'Sai lầm hay gặp'], [23, 'Ubuntu · Fedora · macOS · WSL'], [24, 'Bảng tra nhanh (1/2)'], [25, 'Bảng tra nhanh (2/2)'], [26, 'Thực hành chương 11'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['From SysV init to systemd: who looks after the services', 'Từ SysV init tới systemd']], [4, ['A unit = an INI file with three sections', 'Một unit = một file INI ba mục']], [5, ['Wants, Requires, After: four situations measured', 'Wants, Requires, After đo thật']],
+  [6, ['The Restart= life cycle and rate limiting', 'Vòng đời Restart= và giới hạn tần suất']], [7, ['status and the journal: read the code after the /', 'Mã 203/200/217 trong status và journal']], [8, ['Drop-ins, sandboxing and the systemd-analyze security score', 'Drop-in, hộp cát, security']],
+  [9, ['A cron line: 5 fields + the command', 'Một dòng cron: 5 trường']], [10, ['Translating cron to OnCalendar, checked with systemd-analyze calendar', 'cron ⇄ OnCalendar, systemd-analyze calendar']], [11, ['cron\'s environment, and filenames that contain a dot', 'Môi trường của cron, tên có dấu chấm']],
+  [12, ['The server is on UTC, you are on +07: cron is 7 hours off', 'Máy UTC, bạn +07']], [13, ['A timer = .timer (when) + .service (what)', 'Timer = .timer + .service']], [14, ['cron or a timer: a comparison table', 'cron hay timer']], [15, ['flock: the second copy steps back by itself', 'flock']],
+  [16, ['Six layers of defence for a public VPS', 'Sáu lớp phòng thủ']], [17, ['sshd: the FIRST value wins; 01- beats 50-cloud-init', 'sshd: giá trị đầu tiên thắng']], [18, ['Ubuntu 24.04: ssh.socket holds the SSH port', 'ssh.socket giữ cổng']], [19, ['fail2ban: count the failures, ban the IP with nftables', 'fail2ban']],
+  [20, ['unattended-upgrades runs from a timer at 6 o\'clock', 'unattended-upgrades']], [21, ['The first hour with a new VPS: 8 jobs', 'Giờ đầu tiên: 8 việc']],
+  [22, ['Common mistakes', 'Sai lầm hay gặp']], [23, ['Ubuntu · Fedora · macOS · WSL', 'Ubuntu · Fedora · macOS · WSL']], [24, ['Quick reference: Chapter 11 (1/2)', 'Bảng tra nhanh (1/2)']], [25, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [26, ['Chapter 11 practice', 'Thực hành chương 11']],
 ])}
 `,
     },

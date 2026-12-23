@@ -40,17 +40,17 @@ export default {
 <p>Slide 3–7 thuộc Bài 6.1 (gán biến, <code>$( )</code>, số học, <code>export</code>, biến đặc biệt), 8–13 thuộc 6.2 (thứ tự khai triển, cắt từ, các loại nháy, <code>"$@"</code>, mảng, IFS và zsh), 14–18 thuộc 6.3 (giá trị mặc định, xén, thay thế, cắt lát, tốc độ và bash 3.2), 19–23 thuộc 6.4 (mã thoát, <code>&amp;&amp;</code>/<code>||</code>, <code>[</code> so với <code>[[</code>, chuỗi so với số, phép thử file và <code>case</code>) và 24–28 thuộc 6.5 (vòng lặp, <code>$(ls)</code>, <code>while read</code>, shell con và CRLF, hàm). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 40 phút. Mọi terminal là output THẬT, ghi ngày 28/09/2026 trong container Ubuntu 24.04 (bash 5.2), và trên Mac M1 với <code>/bin/bash</code> 3.2 cùng zsh 5.9.</p>
 </div>
 ${gallery('lx-06', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Dấu cách quanh ='],
-  [4, '$(lệnh) và shell con'], [5, 'Số học nguyên, 08 là hệ tám'], [6, 'export sang tiến trình con'],
-  [7, 'Biến đặc biệt'], [8, 'Thứ tự khai triển của bash'], [9, 'Một biến thành bốn tham số'],
-  [10, 'Ba loại nháy'], [11, '"$@" so với $@ và "$*"'], [12, 'Mảng và "${a[@]}"'],
-  [13, 'IFS và zsh'], [14, 'Toán tử mặc định'], [15, '# ## % %%'],
-  [16, '/ // và dấu &amp;'], [17, 'Độ dài, cắt lát, hoa thường'], [18, 'Tốc độ và bash 3.2'],
-  [19, 'Mã thoát'], [20, 'a &amp;&amp; b || c'], [21, '[ và [['],
-  [22, 'So chuỗi, so số'], [23, 'Phép thử file và case'], [24, 'for và khoảng ngoặc nhọn'],
-  [25, 'Đừng lặp trên $(ls)'], [26, 'while IFS= read -r'], [27, 'Shell con và CRLF'],
-  [28, 'Hàm'], [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh (1/2)'],
-  [31, 'Bảng tra nhanh (2/2)'], [32, 'Thực hành chương 6'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['Spaces around = turn an assignment into a command', 'Dấu cách quanh =']],
+  [4, ['$(command) runs a subshell, captures stdout and drops the final \\n', '$(lệnh) và shell con']], [5, ['Arithmetic is integers only, and 08 is octal', 'Số học nguyên, 08 là hệ tám']], [6, ['Only exported variables reach a child process', 'export sang tiến trình con']],
+  [7, ['Special variables the shell fills in', 'Biến đặc biệt']], [8, ['The order of bash expansions', 'Thứ tự khai triển của bash']], [9, ['No quotes: one variable becomes four arguments', 'Một biến thành bốn tham số']],
+  [10, ['Three kinds of quotes, inspected with printf "[%s]"', 'Ba loại nháy']], [11, ['"$@" keeps each argument intact', '"$@" so với $@ và "$*"']], [12, ['Arrays: "${a[@]}" is the only right way to expand', 'Mảng và "${a[@]}"']],
+  [13, ['IFS decides where to split; zsh does not split $var', 'IFS và zsh']], [14, ['Four default operators: unset is not the same as empty', 'Toán tử mặc định']], [15, ['# trims from the left, % trims from the right', '# ## % %%']],
+  [16, ['/ and //, and the &amp; of bash 5.2', '/ // và dấu &amp;']], [17, ['Length, slices, upper and lower case', 'Độ dài, cắt lát, hoa thường']], [18, ['No fork is hundreds of times faster (≈200× on the slide, 126× in the lesson); the Mac\'s bash 3.2', 'Tốc độ và bash 3.2']],
+  [19, ['Exit codes: 0 is success, any other number is a kind of failure', 'Mã thoát']], [20, ['a &amp;&amp; b || c is not if/else', 'a &amp;&amp; b || c']], [21, ['[ is a command, [[ is syntax', '[ và [[']],
+  [22, ['&gt; compares strings in [[ ]] and creates a file in [ ]', 'So chuỗi, so số']], [23, ['File tests and case', 'Phép thử file và case']], [24, ['for over globs, arrays, ranges; {1..$n} does not work', 'for và khoảng ngoặc nhọn']],
+  [25, ['Do not loop over $(ls)', 'Đừng lặp trên $(ls)']], [26, ['while IFS= read -r: keeps indentation, \\ and the last line', 'while IFS= read -r']], [27, ['A pipe runs the loop in a subshell; the Windows \\r character', 'Shell con và CRLF']],
+  [28, ['Functions: local, return is an exit code, data goes through stdout', 'Hàm']], [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference: Chapter 6', 'Bảng tra nhanh (1/2)']],
+  [31, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [32, ['Chapter 6 practice', 'Thực hành chương 6']],
 ])}
 `,
     },

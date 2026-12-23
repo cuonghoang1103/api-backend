@@ -39,17 +39,17 @@ export default {
 <p>Slide 3–8 thuộc Bài 12.1 (vòng lặp, cuộc quét sáu mươi giây, phương pháp USE, "cái gì đã đổi?", thu bằng chứng trước khi restart), 9–14 thuộc 12.2 (mã thoát systemd, cổng bị chiếm, refused/timeout/reset, 502 so với 504, container quay vòng, SSH), 15–20 thuộc 12.3 (load so với CPU, một nhân kịch trần, chờ đĩa, bộ nhớ và OOM, đĩa đầy và inode, hàng chờ accept đầy), 21–26 thuộc 12.4 (<code>namei</code>, CRLF, tiến trình chạy bản cũ, TLS và đồng hồ, zombie, "máy tôi chạy được") và 27 thuộc 12.5 (bốn cung đường và bốn chương mới). Năm slide cuối là khác biệt trên macOS/WSL, những sai lầm hay gặp, bảng tra nhanh hai trang — triệu chứng → lệnh đầu tiên → đọc output thế nào — và một buổi thực hành 45 phút. Mọi terminal là output THẬT, ghi ngày 28/09/2026 trong các container Ubuntu 24.04 (một cái chạy systemd 255 thật), trên Docker 29.8 và trên Mac M1; PID và thời gian trên máy bạn sẽ khác, còn quy luật thì không.</p>
 </div>
 ${gallery('lx-12', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Cây quyết định: chết · chậm · lạ'], [4, 'Vòng lặp chẩn đoán 6 bước'], [5, 'Cuộc quét 60 giây'],
-  [6, 'USE: dùng · nghẽn · lỗi'], [7, 'Mốc thời gian: cái gì đã đổi'], [8, 'Thu bằng chứng trước khi restart'],
-  [9, 'Mã thoát systemd: 203 thì log rỗng'], [10, 'Address already in use'], [11, 'Refused · timeout · reset · tên'],
-  [12, '502 so với 504, bẫy localhost/IPv6'], [13, 'Container quay vòng: ExitCode + OOMKilled'], [14, 'Không SSH được'],
-  [15, 'Load ≠ CPU: hàng chạy + hàng chờ D'], [16, 'CPU 100%: một luồng kẹt'], [17, 'Chờ đĩa: vmstat + iostat'],
-  [18, 'Bộ nhớ: available và OOM'], [19, 'Đĩa đầy: file đã xoá còn mở, inode cạn'], [20, 'Chậm mà rảnh: hàng chờ accept'],
-  [21, 'namei: thư mục cha thiếu x'], [22, 'CRLF và mã 126/127'], [23, 'Tiến trình chạy bản cũ'],
-  [24, 'TLS và đồng hồ máy khách'], [25, 'Zombie và --init'], [26, '“Máy tôi chạy được”'],
-  [27, 'Bốn cung đường + Chương 13–16'], [28, 'macOS và WSL'], [29, 'Sai lầm hay gặp'],
-  [30, 'Bảng tra nhanh (1/2): triệu chứng → lệnh'], [31, 'Bảng tra nhanh (2/2): lệnh và cờ'], [32, 'Thực hành Chương 12'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['The decision tree: dead · slow · strange', 'Cây quyết định: chết · chậm · lạ']], [4, ['The 6-step diagnosis loop', 'Vòng lặp chẩn đoán 6 bước']], [5, ['The 60-second sweep: script + real output', 'Cuộc quét 60 giây']],
+  [6, ['USE: utilisation · saturation · errors for each resource', 'USE: dùng · nghẽn · lỗi']], [7, ['The timeline: what changed', 'Mốc thời gian: cái gì đã đổi']], [8, ['15 seconds of evidence + an incident log', 'Thu bằng chứng trước khi restart']],
+  [9, ['systemd exit codes: with 203 the log is empty', 'Mã thoát systemd: 203 thì log rỗng']], [10, ['A port already taken: ss · fuser · lsof · TERM', 'Address already in use']], [11, ['Refused · timeout · reset · name: where the packet stops', 'Refused · timeout · reset · tên']],
+  [12, ['502 against 504, and the localhost/IPv6 trap', '502 so với 504, bẫy localhost/IPv6']], [13, ['A container in a restart loop: ExitCode + OOMKilled', 'Container quay vòng: ExitCode + OOMKilled']], [14, ['Cannot SSH in: the server side says why', 'Không SSH được']],
+  [15, ['Load = the run queue + the D-state queue', 'Load ≠ CPU: hàng chạy + hàng chờ D']], [16, ['CPU at 100%: one thread stuck forever', 'CPU 100%: một luồng kẹt']], [17, ['Waiting for disk: vmstat + iostat, column by column', 'Chờ đĩa: vmstat + iostat']],
+  [18, ['Memory: available, and the silent OOM kill', 'Bộ nhớ: available và OOM']], [19, ['Disk full: a deleted file still open, inodes used up', 'Đĩa đầy: file đã xoá còn mở, inode cạn']], [20, ['Slow but idle: curl -w and the accept queue', 'Chậm mà rảnh: hàng chờ accept']],
+  [21, ['namei -l: the culprit is a parent directory', 'namei: thư mục cha thiếu x']], [22, ['CRLF in the shebang, and codes 126/127', 'CRLF và mã 126/127']], [23, ['A process still standing in the old release', 'Tiến trình chạy bản cũ']],
+  [24, ['A certificate error = a wrong clock on the client', 'TLS và đồng hồ máy khách']], [25, ['Zombies: fix the parent process, or use --init', 'Zombie và --init']], [26, ['Six things that differ between two machines', '“Máy tôi chạy được”']],
+  [27, ['Four parts of the course + four advanced chapters', 'Bốn cung đường + Chương 13–16']], [28, ['macOS and WSL', 'macOS và WSL']], [29, ['Common mistakes', 'Sai lầm hay gặp']],
+  [30, ['Reference: symptom → first command → what to read', 'Bảng tra nhanh (1/2): triệu chứng → lệnh']], [31, ['Quick reference: commands and flags of the diagnosis chapter', 'Bảng tra nhanh (2/2): lệnh và cờ']], [32, ['Chapter 12 practice', 'Thực hành Chương 12']],
 ])}
 `,
     },

@@ -128,9 +128,9 @@ for (const [i, s] of slides.entries()) {
     const { de, ra } = await page.evaluate(doBia);
     if (de.length || ra.length) { console.error(`\n✗ bìa ${deck.key}: ${[...de, ...ra.map((t) => `«${t}» lọt ra ngoài khung`)].join(' ; ')}. Rút tiêu đề hoặc xem scripts/slides-src/_bia-voi.mjs`); process.exitCode = 1; }
   }
-  const tran = await page.evaluate(() => { const nd = document.querySelector('.pg .nd'), w = nd?.querySelector('.tst-fit'); if (!w) return ''; const a = nd.getBoundingClientRect(), b = w.getBoundingClientRect(); if (b.top < a.top - 1 || b.bottom > a.bottom + 1) return `tràn dọc ${Math.round(b.height)} > ${Math.round(a.height)}`;
+  const tran = await page.evaluate(() => { const nd = document.querySelector('.pg .nd'), w = nd?.querySelector('.tst-fit'); if (!w) return ''; const hr = document.querySelector('.pg hr')?.getBoundingClientRect(), ch = document.querySelector('.pg .chan')?.getBoundingClientRect(); let tr = 1e9, du = -1e9; for (const x of w.querySelectorAll('pre,table,.o,.term,svg,ul,ol,.hai')) { const b = x.getBoundingClientRect(); if (b.height) { tr = Math.min(tr, b.top); du = Math.max(du, b.bottom); } } if ((hr && tr < hr.bottom - 1) || (ch && du > ch.top - 4)) return `tràn dọc ${Math.round(tr)}…${Math.round(du)} (khung ${Math.round(hr?.bottom ?? 0)}…${Math.round(ch?.top ?? 0)})`;
     for (const p of w.querySelectorAll('pre')) { const m = p.getBoundingClientRect().right + 1, r = document.createRange(); for (const l of p.querySelectorAll('.ln,.pl')) { r.selectNodeContents(l); if (r.getBoundingClientRect().right > m) return `mã bị cắt: ${l.textContent.slice(0, 60)}`; } } return ''; });
-  if (tran) console.warn(`⚠ ${deck.key} slide ${i + 1}: ${tran}`);
+  if (tran) console.warn(`\n⚠ ${deck.key} slide ${i + 1}: ${tran}`);
   const png = await page.screenshot({ type: 'png' });
   const file = path.join(outDir, String(i + 1).padStart(3, '0') + '.webp');
   await sharp(png).resize(W, H).webp({ quality: 92 }).toFile(file);

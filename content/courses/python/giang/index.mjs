@@ -17,6 +17,12 @@ import py_03_2 from './py-03-2.mjs';
 import py_03_3 from './py-03-3.mjs';
 import py_03_4 from './py-03-4.mjs';
 import py_03_5 from './py-03-5.mjs';
+import py_04_1 from './py-04-1.mjs';
+import py_04_2 from './py-04-2.mjs';
+import py_04_3 from './py-04-3.mjs';
+import py_04_4 from './py-04-4.mjs';
+import py_04_5 from './py-04-5.mjs';
+import py_04_6 from './py-04-6.mjs';
 
 export const GIANG = {
   'py-0-1-cai-dat': py_00_1,
@@ -37,4 +43,10 @@ export const GIANG = {
   'py-3-3-comprehension': py_03_3,
   'py-3-4-iterator-generator': py_03_4,
   'py-3-5-lab': py_03_5,
+  'py-4-1-class-co-ban': py_04_1,
+  'py-4-2-ke-thua': py_04_2,
+  'py-4-3-dataclass': py_04_3,
+  'py-4-4-dunder': py_04_4,
+  'py-4-5-pydantic': py_04_5,
+  'py-4-6-lab': py_04_6,
 };

@@ -16,6 +16,7 @@
  *   Quiz 2
  */
 import { walk, walkHead, bi, books } from './_slides.mjs';
+import { bangMoc1, checklistMoi } from './deCuongMoi.mjs';
 
 const R = 'g-req';
 const T = 't-srs';
@@ -2118,11 +2119,14 @@ const LCK = {
   title: 'Iteration 1 — submission checklist (tracking, RDS/SRS, demo videos, tag)|||Iteration 1 — checklist nộp bài (tracking, RDS/SRS, video demo, tag)',
   slug: 'swp391-milestone-1-checklist',
   type: 'VIDEO',
-  description: 'Danh sách kiểm trước khi nộp Iteration 1 (15%): file Project Tracking (sheet Use Cases + Product), tài liệu RDS/SRS, video demo của từng thành viên, tag GitLab và script CSDL, AI Usage Report — kèm cách chấm LOC 70% + gói nộp 30%.',
+  description: 'Danh sách kiểm trước khi nộp Iteration 1 (15%): file Project Tracking (sheet Use Cases + Product), tài liệu RDS/SRS, video demo của từng thành viên, tag GitLab và script CSDL, AI Usage Report — kèm cách chấm LOC 70% + gói nộp 30%. Có thêm checklist mốc 1 theo đề cương 04/09/2026.',
   content: [
     bi(`<span class="eyebrow">Chapter 2 · Iteration 1 submission</span>
 <h2>Iteration 1 submission checklist (15% of the course grade)</h2>
-<p class="lead">This page used to be called "Milestone 1 — Week 3 — requirements and design". SWP391 does not work that way: Iteration 1 (6 slots of 135 minutes) is a <strong>full mini-project</strong> — each member specifies, designs and <strong>codes</strong> his/her first 3–4 screens. The requirement documents are one part of what you hand in.</p>
+<p class="lead"><strong>Ask your class teacher first which plan your class follows</strong>, because the first 15% is graded in two different ways. This page has a checklist for each.</p>
+${bangMoc1.en}
+<h2>Checklist A — by the lecturer's slides</h2>
+<p>Iteration 1 (6 slots of 135 minutes) is a <strong>full mini-project</strong> — each member specifies, designs and <strong>codes</strong> his/her first 3–4 screens. The requirement documents are one part of what you hand in.</p>
 <p class="nhan">How Iteration 1 is graded (Student Guides)</p>
 <ul>
 <li><strong>LOC 70%</strong> — converted LOC of the screens you finished: complexity (Complex 240 · Medium 120 · Simple 60) × quality (High 100% · Medium 75% · Low 50%); LOC grade = converted LOC × 10 / MaxLOC.</li>
@@ -2158,10 +2162,16 @@ const LCK = {
 <li>☐ Weekly Report (Template6) — as your teacher requires.</li>
 </ul>
 <div class="callout ok">Graded on <strong>consistency</strong>: the same UC IDs and screen names in the tracking file, the document, the GitLab issues and the running product. A reviewer opens a screen from your video and looks for it in all four places.</div>
-<div class="pitfall co-tieu-de"><strong>Leakage after submission.</strong> A bug the teacher finds after you submit is labelled <em>Leakage</em> and lowers the quality factor of that screen — test your screens against their own UC exceptions before tagging.</div>`,
+<div class="pitfall co-tieu-de"><strong>Leakage after submission.</strong> A bug the teacher finds after you submit is labelled <em>Leakage</em> and lowers the quality factor of that screen — test your screens against their own UC exceptions before tagging.</div>
+<h2>Checklist B — by the syllabus of 04/09/2026</h2>
+<p>Milestone 1 (week 3, 15%) is graded on the documents and the design. For weeks 8 and 10, see <a href="/courses/software-development-project/learn?lessonSlug=swp391-0-9-de-cuong-moi">lesson 0.9</a>.</p>
+${checklistMoi.en}`,
     `<span class="eyebrow">Chương 2 · Nộp Iteration 1</span>
 <h2>Checklist nộp Iteration 1 (15% điểm môn)</h2>
-<p class="lead">Trang này trước đây tên là "Milestone 1 — Tuần 3 — yêu cầu và thiết kế". SWP391 không chạy như vậy: Iteration 1 (6 slot 135 phút) là <strong>một dự án nhỏ trọn vẹn</strong> — mỗi thành viên đặc tả, thiết kế và <strong>code</strong> 3–4 màn đầu tiên của mình. Tài liệu yêu cầu chỉ là một phần của thứ bạn nộp.</p>
+<p class="lead"><strong>Việc đầu tiên: hỏi giảng viên lớp bạn theo bản nào</strong>, vì 15% đầu tiên đang có hai cách chấm khác nhau. Trang này có checklist cho cả hai.</p>
+${bangMoc1.vi}
+<h2>Checklist A — theo slide giảng viên</h2>
+<p>Iteration 1 (6 slot 135 phút) là <strong>một dự án nhỏ trọn vẹn</strong> — mỗi thành viên đặc tả, thiết kế và <strong>code</strong> 3–4 màn đầu tiên của mình. Tài liệu yêu cầu chỉ là một phần của thứ bạn nộp.</p>
 <p class="nhan">Iteration 1 được chấm thế nào (Student Guides)</p>
 <ul>
 <li><strong>LOC 70%</strong> — LOC quy đổi của các màn đã xong: độ phức tạp (Complex 240 · Medium 120 · Simple 60) × chất lượng (High 100% · Medium 75% · Low 50%); điểm LOC = LOC quy đổi × 10 / MaxLOC.</li>
@@ -2197,7 +2207,10 @@ const LCK = {
 <li>☐ Weekly Report (Template6) — theo yêu cầu của thầy/cô.</li>
 </ul>
 <div class="callout ok">Chấm theo <strong>tính nhất quán</strong>: cùng mã UC và tên màn trong file tracking, trong tài liệu, trong issue GitLab và trong sản phẩm đang chạy. Người chấm mở một màn trong video của bạn và tìm nó ở cả bốn nơi.</div>
-<div class="pitfall co-tieu-de"><strong>Leakage sau khi nộp.</strong> Lỗi thầy/cô tìm ra sau khi bạn nộp bị gắn <em>Leakage</em> và làm giảm hệ số chất lượng của màn đó — hãy test các màn theo chính các exception trong UC của chúng trước khi gắn tag.</div>`),
+<div class="pitfall co-tieu-de"><strong>Leakage sau khi nộp.</strong> Lỗi thầy/cô tìm ra sau khi bạn nộp bị gắn <em>Leakage</em> và làm giảm hệ số chất lượng của màn đó — hãy test các màn theo chính các exception trong UC của chúng trước khi gắn tag.</div>
+<h2>Checklist B — theo đề cương 04/09/2026</h2>
+<p>Mốc 1 (tuần 3, 15%) chấm tài liệu và thiết kế. Việc của tuần 8 và tuần 10 nằm ở <a href="/courses/software-development-project/learn?lessonSlug=swp391-0-9-de-cuong-moi">bài 0.9</a>.</p>
+${checklistMoi.vi}`),
   ].join('\n'),
 };
 
@@ -2278,9 +2291,9 @@ const QZ = {
       { question: "Which SRS section lists batch/cron jobs, services and APIs that have no screen?|||Mục SRS nào liệt kê batch/cron job, service và API không có màn hình?",
         options: ["1.4.1 Screens Flow|||1.4.1 Screens Flow", "1.4.3 Non-UI Functions|||1.4.3 Non-UI Functions", "5.2 System Messages|||5.2 System Messages", "1.1 Context Diagram|||1.1 Context Diagram"],
         correctIndex: 1, explanation: "Section 1.4.3 describes the non-screen system functions: batch/cron jobs, services, APIs.|||Mục 1.4.3 mô tả các chức năng không có màn hình: batch/cron job, service, API." },
-      { question: "In SWP391, how often is requirement analysis done?|||Ở SWP391, phân tích yêu cầu được làm bao nhiêu lần?",
+      { question: "According to the Student Guides, how often is requirement analysis done in SWP391?|||Theo Student Guides, phân tích yêu cầu ở SWP391 được làm bao nhiêu lần?",
         options: ["Once in Iteration 1, with the team covering all the screens|||Một lần tại Iteration 1, cả nhóm làm chung cho mọi màn hình", "In every iteration, with each member covering their own screens|||Ở từng iteration, mỗi thành viên làm cho các màn của chính mình", "In Iterations 1 and 3, with the team reviewing all of the screens|||Ở Iteration 1 và Iteration 3, cả nhóm cùng rà soát tất cả các màn", "At the end of each iteration, with the leader covering all screens|||Vào cuối mỗi iteration, leader làm phần này cho tất cả các màn hình"],
-        correctIndex: 1, explanation: "The course has 3 iterations, and in each one every member analyses, specifies, designs and codes their own screens, while the document is extended and corrected. Iteration 1 does give the whole-system picture, but detailed requirements continue afterwards. Iteration 2 has its own specifications, so it is not skipped. Requirements come before coding in an iteration, and they are not the leader's job alone.|||Môn có 3 iteration, và ở mỗi iteration mọi thành viên đều phân tích, đặc tả, thiết kế và code các màn của mình, đồng thời tài liệu được viết tiếp và sửa lại. Iteration 1 có dựng bức tranh toàn hệ thống, nhưng yêu cầu chi tiết vẫn làm tiếp về sau. Iteration 2 cũng có đặc tả riêng nên không bị bỏ qua. Trong một iteration, yêu cầu được làm trước khi code và không phải việc riêng của leader." },
+        correctIndex: 1, explanation: "The course has 3 iterations, and in each one every member analyses, specifies, designs and codes their own screens, while the document is extended and corrected. Iteration 1 does give the whole-system picture, but detailed requirements continue afterwards. Iteration 2 has its own specifications, so it is not skipped. Requirements come before coding in an iteration, and they are not the leader's job alone. The FLM syllabus of September 2026 grades milestone 1 on requirements and design, milestone 2 on two workflows, and milestone 3 on the full system and testing. Ask your teacher which plan your class follows.|||Môn có 3 iteration, và ở mỗi iteration mọi thành viên đều phân tích, đặc tả, thiết kế và code các màn của mình, đồng thời tài liệu được viết tiếp và sửa lại. Iteration 1 có dựng bức tranh toàn hệ thống, nhưng yêu cầu chi tiết vẫn làm tiếp về sau. Iteration 2 cũng có đặc tả riêng nên không bị bỏ qua. Trong một iteration, yêu cầu được làm trước khi code và không phải việc riêng của leader. Đề cương FLM tháng 9/2026 chấm mốc 1 theo yêu cầu và thiết kế, mốc 2 theo hai workflow, mốc 3 theo cả hệ thống và kiểm thử. Hãy hỏi giảng viên lớp bạn theo kế hoạch nào." },
       { question: "In the AI Usage Report (Template5), what goes in 'Student's Validation / Modification'?|||Trong AI Usage Report (Template5), cột 'Student's Validation / Modification' ghi gì?",
         options: ["What the AI tool produced for your task, such as 18 use case specs|||Thứ công cụ AI đã tạo ra cho công việc, ví dụ 18 đặc tả UC", "How you checked or changed the AI output, such as keeping 6 UCs|||Cách bạn kiểm hoặc sửa đầu ra của AI, ví dụ giữ lại 6 UC", "Proof of the AI session, such as a screenshot or Drive link|||Bằng chứng về phiên dùng AI, ví dụ ảnh chụp hay link", "Mistakes or limits of the AI, such as a made-up cancel flow|||Điểm yếu hoặc rủi ro của AI, ví dụ tự bịa luồng huỷ đơn"],
         correctIndex: 1, explanation: "This column records your own work on the AI result: how you validated it and what you changed, for example keeping 6 use cases, merging small ones and rewriting exceptions. What the tool produced goes in AI Output. Screenshots and links go in Evidence / Link. Errors such as an invented flow that breaks a business rule go in Risks / Limitations.|||Cột này ghi phần việc của chính bạn trên kết quả AI: đã kiểm thế nào và sửa gì, ví dụ giữ 6 UC, gộp các UC vụn và viết lại exception. Thứ công cụ tạo ra được ghi ở cột AI Output. Ảnh chụp và link nằm ở cột Evidence / Link. Lỗi như tự bịa một luồng trái business rule được ghi ở cột Risks / Limitations." },

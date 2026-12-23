@@ -4547,3 +4547,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** kiểm bằng PostgreSQL 18.4 và 14.19, Redis 8.2.2, JDK 21 rồi sửa đúng câu trong `content/courses/{postgresql,redis,java-core-chuyen-sau,spring-boot,system-design,van-hanh-he-thong-lon}`, `content/exams/POSTGRESQL-{PT1,PT3,FE}.mjs`, Code Lab PostgreSQL 11.2 và 14.4.
 - **Ảnh hưởng:** không câu nào đổi chữ cái đáp án đúng. Cần seed lại các khoá, đề và Code Lab trên. Video nói theo ý cũ đã ghi vào danh sách video cần sửa.
 - **Bài học:** "luôn", "chỉ", "mọi" trong đáp án thì phải thử trường hợp ngược lại; ý phụ thuộc phiên bản thì ghi phiên bản.
+
+## 23/12/2026 — SWP391: bài "Đính chính" nói ngược đề cương FLM mới, bốn lời giải quiz sai số (SWPDECUONG2312)
+- **Triệu chứng:** bài 0.1 và checklist Iteration 1 khẳng định môn không có mốc yêu cầu riêng, trong khi đề cương 04/09/2026 chấm mốc 1 (tuần 3) đúng phần đó. Quiz ghi nhầm slide 6, 16 trang, "13 mô tả về cửa hàng", và "SWP391 không đòi hướng dẫn cài đặt". Trang 1 của bài 7.2 mất tên sản phẩm vì `<<Project…>>` chưa thoát ký tự.
+- **Nguyên nhân:** khoá soạn theo slide giảng viên 2024–2025 rồi coi đó là bản duy nhất, dù `_syllabus-flm/SWP391.json` đã có trong kho.
+- **Cách sửa:** `content/academy/swp391/deCuongMoi.mjs` giữ bảng so sánh hai bản, checklist mốc 1 theo đề cương và bài 0.9; thêm câu nhắc ở bài 0.2, 4.1, 6.1, 7.2; 19 câu quiz ghi rõ nguồn hoặc sửa lời giải.
+- **Ảnh hưởng:** cần seed lại SWP391 (thêm một bài đọc). Video bài 0.1 và checklist vẫn nói theo slide.
+- **Bài học:** môn có hai nguồn khác nhau thì ghi rõ từng nguồn, đừng gọi bản kia là sai.

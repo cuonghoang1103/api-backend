@@ -10,6 +10,7 @@ import { chuCuaCau, dichCauAnh, type ChuCau } from './chuDe.js';
 import { chanCauDangThi } from './khoaDeDangThi.js';
 import { baiDaLuu, kiemCauLuyen, layDeFe, nopFe, MODE_LUYEN, MODE_STANDARD } from './moPhong.service.js';
 import { diemDat, hocKyDe, loaiDe, nhanDe } from './loaiDe.js';
+import { themTraiDapAn } from './traiDapAn.js';
 
 export type CheDoPhong = 'thi' | 'luyen' | 'cuongmini';
 /** FE = trắc nghiệm (có thể kèm câu gõ code) · VIET · NOI · CODE = nộp .zip cho AI chấm · ZIP = nộp .zip, tự chấm theo tiêu chí. */
@@ -56,7 +57,7 @@ export async function layPhong(attemptId: number, userId: number) {
   const cheDo = (a.aiAssisted ? 'cuongmini' : a.expiresAt || kieu !== 'FE' ? 'thi' : 'luyen') as CheDoPhong;
   if (cheDo !== 'thi' && kieu === 'FE') {
     const xem = new Set(((a.progress as { daKiem?: number[] } | null)?.daKiem ?? []).map(Number));
-    const goc = new Map(a.exam.questions.map((q) => [q.id, q]));
+    const goc = new Map((await themTraiDapAn(a.exam.courseId, userId, a.exam.questions.filter((q) => xem.has(q.id)))).map((q) => [q.id, q]));
     cau = kemChu(cau, await chuCuaCau(cau.filter((q) => (q as { chiAnh?: boolean }).chiAnh).map((q) => q.id), ma))
       .map((q) => { const o = xem.has(q.id) ? goc.get(q.id) : undefined; return o ? { ...q, daKiem: true, correctIndexes: o.correctIndexes, explanation: o.explanation, baiMau: o.sampleSolution } : q; });
   }

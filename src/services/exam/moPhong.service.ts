@@ -22,6 +22,7 @@ import { chanCauDangThi, chanDeDangThi, deDangThi, loiDangThi } from './khoaDeDa
 import './anhDe.js';
 import { chuanDeAnh, kieuDe, laCauAnh, soPhaiChon } from './deAnh.js';
 import { diemDat, diemDatCuaLuot, hocKyDe, loaiDe, ngonMon, nhanDe } from './loaiDe.js';
+import { themTraiDapAn } from './traiDapAn.js';
 import { cauHinhMon, MO_PHONG_MON } from './moPhongConfig.js';
 import { thoiGianLamGiay } from './thoiGianLam.js';
 import {
@@ -354,6 +355,8 @@ async function layLuotMoPhong(attemptId: number, userId: number) {
   return a;
 }
 
+const monCuaDe = async (examId: number) => (await prisma.exam.findUnique({ where: { id: examId }, select: { courseId: true } }))?.courseId;
+
 type Progress = { flags?: number[]; idx?: number; daKiem?: number[]; [k: string]: unknown };
 
 /** Câu cho lúc làm bài: ẩn đáp án (luyện: câu đã kiểm thì kèm đáp án + giải thích). */
@@ -378,12 +381,14 @@ export async function layDeFe(attemptId: number, userId: number) {
     a = await layLuotMoPhong(attemptId, userId);
   }
   const progress = (a.progress ?? {}) as Progress;
+  const daKiem = new Set((progress.daKiem ?? []).map(Number));
+  const cau = daKiem.size ? await themTraiDapAn(await monCuaDe(a.examId), userId, paper.cau) : paper.cau; // chỉ câu đã kiểm mới trả lời giải
   return {
     attempt: {
       id: a.id, mode: a.mode, status: a.status, startedAt: a.startedAt, expiresAt: a.expiresAt, serverNow: new Date(),
     },
     paper: { courseCode: paper.courseCode, thangDiem: paper.thangDiem, diemDat: paper.diemDat, phanBo: paper.phanBo, nguonPhanBo: paper.nguonPhanBo, nguonNganHang: paper.nguonNganHang },
-    questions: cauDeLam(paper, new Set((progress.daKiem ?? []).map(Number))),
+    questions: cauDeLam({ ...paper, cau }, daKiem),
     answers: (a.answers ?? {}) as Record<string, number[]>,
     progress: { flags: (progress.flags ?? []).map(Number), idx: Number(progress.idx) || 0 },
   };
@@ -473,7 +478,8 @@ export async function kiemCauLuyen(attemptId: number, userId: number, questionId
     });
   }
   const correct = c.correctIndexes.length && selected.length ? chamPaperFe({ ...paper, cau: [c] }, { [String(c.id)]: selected }).correctCount === 1 : null;
-  return { questionId, selected, correct, coDapAn: c.correctIndexes.length > 0, correctIndexes: c.correctIndexes, explanation: c.explanation };
+  const [kem] = await themTraiDapAn(await monCuaDe(a.examId), userId, [c]);
+  return { questionId, selected, correct, coDapAn: c.correctIndexes.length > 0, correctIndexes: c.correctIndexes, explanation: kem.explanation };
 }
 
 async function chotFe(attemptId: number, paper: PaperFe, answers: Record<string, number[]>, integrity: unknown, timeSpentSeconds: number) {

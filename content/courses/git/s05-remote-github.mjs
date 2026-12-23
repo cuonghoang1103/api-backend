@@ -122,12 +122,12 @@ export default {
 <p>Mọi terminal trên slide là output thật (git 2.51) từ một bộ thử trong đó "máy chủ" là một kho trần nằm ngay trên đĩa (<code>git init --bare</code>) và một bản clone thứ hai đóng vai bạn cùng nhóm An — nên mã băm khớp nhau từ slide này sang slide khác: commit <code>ca54b35</code> mà An push ở slide 4 chính là commit khiến lần push của bạn bị từ chối ở slide 12. Không có gì bị push lên GitHub thật. Hai slide cuối là bảng tra nhanh và một buổi thực hành 30 phút làm được mà không cần tài khoản GitHub.</p>
 </div>
 ${gallery('git-05', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Máy bạn ↔ origin: ba thứ mang tên main'], [4, 'origin/main không phải bản trực tiếp'],
-  [5, 'git fetch chỉ dời origin/main'], [6, 'pull: merge hay rebase'], [7, 'git 2.51: pull trần từ chối khi hai bên lệch nhau'],
-  [8, 'SSH key hay HTTPS + token'], [9, 'Token fine-grained và credential helper'], [10, 'Tạo khoá ed25519 và đọc thông báo lỗi'],
-  [11, 'push -u nối nhánh với upstream'], [12, 'Push bị từ chối: fetch first và non-fast-forward'], [13, 'Xoá nhánh trên máy chủ, rồi fetch --prune'],
-  [14, 'Tag không tự đi theo commit'], [15, 'Tam giác upstream — origin — máy bạn'], [16, 'Đồng bộ fork từ upstream'],
-  [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 5'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['Your machine ↔ origin: three things called main', 'Máy bạn ↔ origin: ba thứ mang tên main']], [4, ['origin/main is not live', 'origin/main không phải bản trực tiếp']],
+  [5, ['git fetch only moves origin/main', 'git fetch chỉ dời origin/main']], [6, ['pull: merge hay rebase', 'pull: merge hay rebase']], [7, ['git 2.51: a bare pull refuses when the two sides have diverged', 'git 2.51: pull trần từ chối khi hai bên lệch nhau']],
+  [8, ['SSH key hay HTTPS + token', 'SSH key hay HTTPS + token']], [9, ['Fine-grained tokens and credential helpers', 'Token fine-grained và credential helper']], [10, ['Creating an ed25519 key and reading the error messages', 'Tạo khoá ed25519 và đọc thông báo lỗi']],
+  [11, ['push -u links a branch to its upstream', 'push -u nối nhánh với upstream']], [12, ['Push rejected: fetch first and non-fast-forward', 'Push bị từ chối: fetch first và non-fast-forward']], [13, ['Delete the branch on the server, then fetch --prune', 'Xoá nhánh trên máy chủ, rồi fetch --prune']],
+  [14, ['Tags do not travel with commits', 'Tag không tự đi theo commit']], [15, ['The triangle: upstream — origin — your machine', 'Tam giác upstream — origin — máy bạn']], [16, ['Syncing a fork from upstream', 'Đồng bộ fork từ upstream']],
+  [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 5 practice', 'Thực hành chương 5']],
 ])}
 `,
     },

@@ -121,12 +121,12 @@ export default {
 <p>Mọi cửa sổ terminal trên slide là output thật trong một kho thử: commit mang <code>Closes #12</code> (Git 2.51), <code>npm test</code> đỏ rồi xanh với bộ chạy test có sẵn của Node, <code>actionlint</code> bắt hai lỗi trong một workflow, và phần trợ giúp của <code>gh</code> 2.93. Không có gì được gửi lên GitHub, nên phần GitHub làm trên máy chủ — bảng Projects, các check của một lượt chạy, push protection (chặn khi đẩy) — được vẽ bằng sơ đồ, và mọi tính năng đều đã kiểm trên docs.github.com (tính đến 09/2026). Hai slide cuối là bảng tra nhanh và một buổi thực hành 60 phút.</p>
 </div>
 ${gallery('git-11', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Issue → nhánh → PR “Closes #12” → tự đóng'], [4, 'Một issue làm được việc và nhãn ba trục'],
-  [5, 'Projects: bảng kanban tự chạy theo PR'], [6, 'CLI gh: những lệnh dùng hằng ngày'], [7, 'Actions: sự kiện → workflow → job → step'],
-  [8, 'Giải phẫu một workflow ci.yml'], [9, 'Kiểm trên máy trước khi push: actionlint và npm test'], [10, 'Matrix: nhiều job song song'],
-  [11, 'Cache: key, restore-keys, giới hạn'], [12, 'Secrets và quyền'], [13, 'CI chặn merge qua ruleset'],
-  [14, 'Bảo mật kho: sáu lớp'], [15, 'Dependabot và push protection'], [16, 'Quyền, SECURITY.md và nhật ký bảo mật'],
-  [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 11'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['Issue → branch → PR “Closes #12” → closes itself', 'Issue → nhánh → PR “Closes #12” → tự đóng']], [4, ['An issue you can act on, and three-axis labels', 'Một issue làm được việc và nhãn ba trục']],
+  [5, ['Projects: a kanban board that moves with the PRs', 'Projects: bảng kanban tự chạy theo PR']], [6, ['The gh CLI: everyday commands', 'CLI gh: những lệnh dùng hằng ngày']], [7, ['Actions: event → workflow → job → step', 'Actions: sự kiện → workflow → job → step']],
+  [8, ['Anatomy of a ci.yml workflow', 'Giải phẫu một workflow ci.yml']], [9, ['Check locally before you push: actionlint and npm test', 'Kiểm trên máy trước khi push: actionlint và npm test']], [10, ['Matrix: many parallel jobs', 'Matrix: nhiều job song song']],
+  [11, ['Cache: key, restore-keys, limits', 'Cache: key, restore-keys, giới hạn']], [12, ['Secrets and permissions', 'Secrets và quyền']], [13, ['CI blocks the merge through a ruleset', 'CI chặn merge qua ruleset']],
+  [14, ['Repository security: six layers', 'Bảo mật kho: sáu lớp']], [15, ['Dependabot and push protection', 'Dependabot và push protection']], [16, ['Permissions, SECURITY.md and the security log', 'Quyền, SECURITY.md và nhật ký bảo mật']],
+  [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 11 practice', 'Thực hành chương 11']],
 ])}
 `,
     },

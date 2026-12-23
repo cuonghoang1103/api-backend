@@ -105,12 +105,12 @@ export default {
 <p>Ba đồ thị merge / squash / rebase không phải hình minh hoạ: chúng là kết quả chạy thật ba chiến lược trên cùng một nhánh trong một kho thử, mọi mã băm và dòng terminal là output thật của lần chạy đó (Git 2.51). Phần GitHub làm trên máy chủ — trang PR, luật bảo vệ, CODEOWNERS — được vẽ bằng sơ đồ, và mọi tính năng GitHub đều đã kiểm trên docs.github.com (tính đến 09/2026). Hai slide cuối là bảng tra nhanh và một buổi thực hành 45 phút.</p>
 </div>
 ${gallery('git-06', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Vòng đời một pull request'], [4, 'PR nhỏ vs PR to — chẻ trước khi viết'],
-  [5, 'Một trang PR có gì'], [6, 'Mô tả PR, Closes #n, gh pr create'], [7, 'Ba loại verdict và vòng review'],
-  [8, 'Nhãn blocking / nit và khối suggestion'], [9, 'Nút 1: merge commit'], [10, 'Nút 2 và 3: squash và rebase'],
-  [11, 'So sánh ba nút merge'], [12, 'Hệ quả: revert -m 1 và branch -d bị từ chối'], [13, 'Nhánh bảo vệ và luật nên bật'],
-  [14, 'CODEOWNERS: luật khớp cuối cùng thắng'], [15, 'Kiểm tra bắt buộc, bẫy Pending, ruleset'],
-  [16, 'Bảng tra nhanh'], [17, 'Thực hành chương 6'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['The life cycle of a pull request', 'Vòng đời một pull request']], [4, ['Small PRs get a real review: split the work before you write', 'PR nhỏ vs PR to — chẻ trước khi viết']],
+  [5, ['What is on a PR page: title, description, checks, reviewers', 'Một trang PR có gì']], [6, ['The PR description, Closes #n and gh pr create', 'Mô tả PR, Closes #n, gh pr create']], [7, ['Three verdicts and the review loop', 'Ba loại verdict và vòng review']],
+  [8, ['blocking / nit labels and suggestion blocks', 'Nhãn blocking / nit và khối suggestion']], [9, ['Button 1: merge commit, the real graph', 'Nút 1: merge commit']], [10, ['Buttons 2 and 3: squash and rebase, the real graphs', 'Nút 2 và 3: squash và rebase']],
+  [11, ['The three merge buttons compared', 'So sánh ba nút merge']], [12, ['Consequences: revert -m 1, and branch -d refused after a squash', 'Hệ quả: revert -m 1 và branch -d bị từ chối']], [13, ['Protected branches and the rules worth turning on', 'Nhánh bảo vệ và luật nên bật']],
+  [14, ['CODEOWNERS: the last matching rule wins', 'CODEOWNERS: luật khớp cuối cùng thắng']], [15, ['Required checks, the Pending trap, rulesets', 'Kiểm tra bắt buộc, bẫy Pending, ruleset']],
+  [16, ['Quick reference', 'Bảng tra nhanh']], [17, ['Chapter 6 practice', 'Thực hành chương 6']],
 ])}
 `,
     },

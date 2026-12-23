@@ -104,12 +104,12 @@ export default {
 <p>Mọi terminal trên slide là output thật từ một kho thử (git 2.51.1, git-lfs 3.7.1): một đồ án kiểu SWP391 tên <code>do-an-swp</code>, một thư viện dùng chung <code>ui-kit</code> đặt trong một kho trần (bare) trên máy, một monorepo năm gói, và một kho thiết kế có file <code>.psd</code> 5 MB. Mã băm khớp nhau từ slide này sang slide khác — commit <code>da584d6</code> làm hỏng bản clone của bạn cùng nhóm ở slide 8 chính là commit mà subtree kéo về ở slide 9. Ba slide cuối là bảng "đo trước rồi mới chọn", bảng tra nhanh và một buổi thực hành 40 phút.</p>
 </div>
 ${gallery('git-10', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'worktree: một .git, nhiều thư mục làm việc'], [4, 'Vá gấp mà không đụng nhánh đang làm dở'],
-  [5, 'Luật của worktree: ba lỗi hay gặp'], [6, 'submodule là con trỏ gitlink (mode 160000)'], [7, 'Vòng đời submodule: dấu -, dấu cách, dấu +'],
-  [8, 'Bẫy: push kho cha trước kho con'], [9, 'subtree chép mã và lịch sử vào kho'], [10, 'Submodule, subtree, gói npm hay monorepo'],
-  [11, 'partial clone và sparse-checkout bằng số đo thật'], [12, 'sparse-checkout trong thực tế (cone mode)'], [13, 'Monorepo: CI chỉ chạy phần đã đổi'],
-  [14, 'Git LFS: con trỏ trong Git, file thật ở kho LFS'], [15, 'LFS không có hiệu lực ngược'], [16, 'Đo trước, chọn công cụ sau'],
-  [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 10'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['One shared .git, a HEAD and an index for each worktree', 'worktree: một .git, nhiều thư mục làm việc']], [4, ['An urgent fix in a second worktree while your branch stays untouched', 'Vá gấp mà không đụng nhánh đang làm dở']],
+  [5, ['The rules of worktrees: three common errors', 'Luật của worktree: ba lỗi hay gặp']], [6, ['A submodule is a gitlink pointer (mode 160000)', 'submodule là con trỏ gitlink (mode 160000)']], [7, ['The submodule life cycle: the -, space and + marks', 'Vòng đời submodule: dấu -, dấu cách, dấu +']],
+  [8, ['A trap: pushing the parent repo before the submodule', 'Bẫy: push kho cha trước kho con']], [9, ['subtree copies code and history into the repo', 'subtree chép mã và lịch sử vào kho']], [10, ['Submodule, subtree, npm package or monorepo', 'Submodule, subtree, gói npm hay monorepo']],
+  [11, ['Partial clone and sparse-checkout in measured numbers', 'partial clone và sparse-checkout bằng số đo thật']], [12, ['sparse-checkout in practice (cone mode)', 'sparse-checkout trong thực tế (cone mode)']], [13, ['Monorepo: CI runs only the part that changed', 'Monorepo: CI chỉ chạy phần đã đổi']],
+  [14, ['Git LFS: a pointer in Git, the real file in LFS storage', 'Git LFS: con trỏ trong Git, file thật ở kho LFS']], [15, ['LFS does not work backwards', 'LFS không có hiệu lực ngược']], [16, ['Measure first, choose the tool second', 'Đo trước, chọn công cụ sau']],
+  [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 10 practice', 'Thực hành chương 10']],
 ])}
 `,
     },

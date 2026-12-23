@@ -113,11 +113,11 @@ export default {
 <p>Hai slide cuối là bảng tra nhanh và một buổi thực hành 30 phút cho cả chương — làm xong buổi đó là bạn đã nắm chắc Chương 2.</p>
 </div>
 ${gallery('git-02', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'git log: nén rồi lọc'], [4, 'Khoảng hai chấm trong git log'],
-  [5, 'log --graph: chữ và hình'], [6, 'git show: một commit trọn vẹn'], [7, 'commit:đường-dẫn — file ở quá khứ'],
-  [8, 'diff hai chấm vs ba chấm'], [9, 'git blame: bốn cột'], [10, 'blame -w xuyên commit prettier'], [11, 'Cái cuốc chim -S và -G'],
-  [12, '--follow qua lần đổi tên'], [13, 'bisect chia đôi'], [14, 'git bisect run'], [15, 'Cuộc điều tra năm lệnh'],
-  [16, 'Hai ngã cụt'], [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 2'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['git log: squeeze to one line, then filter', 'git log: nén rồi lọc']], [4, ['Two dots: what B has that A does not', 'Khoảng hai chấm trong git log']],
+  [5, ['log --graph: the text and the picture of one history', 'log --graph: chữ và hình']], [6, ['git show: metadata, message, diff', 'git show: một commit trọn vẹn']], [7, ['commit:path reads a file from the past', 'commit:đường-dẫn — file ở quá khứ']],
+  [8, ['diff with two dots vs three dots', 'diff hai chấm vs ba chấm']], [9, ['git blame: the four columns of a line', 'git blame: bốn cột']], [10, ['blame -w sees through a prettier commit', 'blame -w xuyên commit prettier']], [11, ['The -S and -G pickaxe', 'Cái cuốc chim -S và -G']],
+  [12, ['--follow goes through a rename', '--follow qua lần đổi tên']], [13, ['bisect: each answer throws away one half', 'bisect chia đôi']], [14, ['git bisect run and exit codes', 'git bisect run']], [15, ['The investigation: five commands, one culprit', 'Cuộc điều tra năm lệnh']],
+  [16, ['Two dead ends and the narrowing path', 'Hai ngã cụt']], [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 2 practice', 'Thực hành chương 2']],
 ])}
 `,
     },

@@ -40,12 +40,12 @@ export default {
 <p>Trục thời gian, đồ thị bốn làn, vụ xung đột, lịch sử sau squash merge (gộp-nén), các tag và bản hotfix (vá gấp) đều là output thật của Git 2.51: "cả nhóm" là bốn bản clone của một kho bare (kho trần, không có thư mục làm việc) trên máy, mỗi bản một <code>user.name</code>, ngày giờ cố định để mã băm tái lập được. Phần làm trên GitHub — tạo Organization (tổ chức), ruleset (bộ luật cho nhánh), CODEOWNERS, bảng Projects — được vẽ theo docs.github.com tính đến 09/2026, không bịa output của máy chủ. Mấy slide cuối là bảng tám sự cố, bảng tra nhanh, bản đồ "học gì tiếp" và một buổi thực hành.</p>
 </div>
 ${gallery('git-16', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Ba tuần của nhóm 5 — trục thời gian'], [4, 'Ngày 0: repo có gì'],
-  [5, 'Chủ repo quyết định luật nào bật được'], [6, 'Ruleset cho main: năm luật'], [7, 'Ba file khuôn: issue form, PR template, CODEOWNERS'],
-  [8, 'CI tối thiểu và bẫy “0 test vẫn xanh”'], [9, 'Vòng đời một việc: issue → PR → squash'], [10, 'Sprint 1: bốn người, bốn làn, một main'],
-  [11, 'Xung đột thật trong config.js'], [12, 'Bảng Projects chạy theo issue và PR'], [13, 'v1.0.0 → hotfix v1.0.1 → cherry-pick'],
-  [14, 'Tám sự cố kinh điển'], [15, '--force-with-lease và xung đột lockfile'], [16, 'Bảng tra nhanh'],
-  [17, 'Sau khoá này: học gì tiếp'], [18, 'Thực hành chương 16'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['Three weeks of team 5 on a timeline', 'Ba tuần của nhóm 5 — trục thời gian']], [4, ['Day 0: what the repo has before the first line of code', 'Ngày 0: repo có gì']],
+  [5, ['The repo owner decides which rules can be turned on', 'Chủ repo quyết định luật nào bật được']], [6, ['A ruleset for main: five rules', 'Ruleset cho main: năm luật']], [7, ['Three template files: issue form, PR template, CODEOWNERS', 'Ba file khuôn: issue form, PR template, CODEOWNERS']],
+  [8, ['Minimal CI, and the trap of “0 tests still green”', 'CI tối thiểu và bẫy “0 test vẫn xanh”']], [9, ['The life of a task: issue → PR → squash', 'Vòng đời một việc: issue → PR → squash']], [10, ['Sprint 1: four people, four lanes, one main', 'Sprint 1: bốn người, bốn làn, một main']],
+  [11, ['A real conflict in config.js', 'Xung đột thật trong config.js']], [12, ['A Projects board driven by issues and PRs', 'Bảng Projects chạy theo issue và PR']], [13, ['v1.0.0 → hotfix v1.0.1 → cherry-pick back to main', 'v1.0.0 → hotfix v1.0.1 → cherry-pick']],
+  [14, ['Eight classic accidents', 'Tám sự cố kinh điển']], [15, ['--force-with-lease and lockfile conflicts', '--force-with-lease và xung đột lockfile']], [16, ['Quick reference', 'Bảng tra nhanh']],
+  [17, ['After this course: what to learn next', 'Sau khoá này: học gì tiếp']], [18, ['Chapter 16 practice', 'Thực hành chương 16']],
 ])}
 `,
     },

@@ -100,11 +100,11 @@ export default {
 <p>Mọi terminal trên slide là output thật (git 2.51) từ ba kho thử nhỏ, nên mã băm khớp nhau từ slide này sang slide khác: blob <code>5c661fc</code> giữ <code>README.md</code> ở slide 7 chính là blob hai commit dùng chung ở slide 8, và cũng là mã băm mà <code>printf … | shasum</code> tự tính lại bằng tay ở slide 11. Hai slide cuối là bảng tra nhanh và một buổi thực hành 40 phút — trong đó bạn tự dựng một commit bằng lệnh tầng thấp và nhìn <code>git gc</code> gói rồi tỉa bỏ đối tượng.</p>
 </div>
 ${gallery('git-09', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Tham quan thư mục .git'], [4, 'HEAD và nhánh là file chữ một dòng'],
-  [5, 'objects/: mỗi đối tượng rời là một file'], [6, 'Bốn loại đối tượng'], [7, 'Một commit mở bung ra: commit → tree → blob'],
-  [8, 'Hai commit dùng chung blob'], [9, 'Lần theo từng tầng bằng cat-file -p'], [10, 'index là một file thật'],
-  [11, 'Mã băm = SHA-1 của header + nội dung'], [12, 'Dựng commit bằng năm lệnh tầng thấp'], [13, 'Tag có chú thích là một đối tượng'],
-  [14, 'Đối tượng rời → packfile'], [15, 'Delta trong packfile'], [16, 'gc --prune=now và reflog'], [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 9'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['A tour of .git: what is where', 'Tham quan thư mục .git']], [4, ['HEAD and branches are just one-line text files', 'HEAD và nhánh là file chữ một dòng']],
+  [5, ['objects/: each loose object is a file', 'objects/: mỗi đối tượng rời là một file']], [6, ['Four kinds of object', 'Bốn loại đối tượng']], [7, ['A commit opened up: commit → tree → blob', 'Một commit mở bung ra: commit → tree → blob']],
+  [8, ['Two commits share a blob: an unchanged file costs nothing extra', 'Hai commit dùng chung blob']], [9, ['Following each layer with cat-file -p', 'Lần theo từng tầng bằng cat-file -p']], [10, ['The index: the staging area is a real file', 'index là một file thật']],
+  [11, ['A hash = SHA-1 of the header + the content', 'Mã băm = SHA-1 của header + nội dung']], [12, ['Building a commit with five low-level commands', 'Dựng commit bằng năm lệnh tầng thấp']], [13, ['An annotated tag is an object; a lightweight tag is only a file', 'Tag có chú thích là một đối tượng']],
+  [14, ['Loose objects → packfile: git gc packs them', 'Đối tượng rời → packfile']], [15, ['Deltas: the old version is only the difference', 'Delta trong packfile']], [16, ['gc --prune=now does not delete what the reflog still mentions', 'gc --prune=now và reflog']], [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 9 practice', 'Thực hành chương 9']],
 ])}
 `,
     },

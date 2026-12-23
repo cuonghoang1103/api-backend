@@ -124,16 +124,16 @@ export default {
 <p>Đọc lướt bộ slide một lần trước khi cả nhóm ngồi lại với nhau, rồi để mở hai slide "bảng lỗi thật" (30–31) trong lúc làm: lệnh nào in ra chữ đỏ, tra mấy chữ đầu ở đó. Mọi lệnh và mọi thông báo lỗi trên slide là đúng nguyên văn Git in ra. Hai slide cuối là bảng tra nhanh và một buổi thực hành 60 phút cả nhóm làm cùng nhau.</p>
 </div>
 ${gallery(D, [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Chuyện thật 16–17/10: bảy cái bẫy'], [4, 'Git Bash, CMD, PowerShell hay Terminal'],
-  [5, 'Sáu màn hình đáng dừng lại trong trình cài Git for Windows'], [6, 'Mở terminal đúng thư mục'], [7, 'Email commit lấy từ GitHub'],
-  [8, 'Lỗi key does not contain a section'], [9, 'Cấu hình một lần cho mỗi máy'], [10, 'Đăng nhập GitHub qua HTTPS'],
-  [11, 'Cửa sổ Git Credential Manager'], [12, 'gh trên Windows và winpty'], [13, 'Push bị 403 vì nhớ tài khoản khác'],
-  [14, 'Trưởng nhóm tạo repo — hai cách'], [15, 'README + git init = hai lịch sử'], [16, '.gitignore NetBeans/Maven và db.properties'],
-  [17, 'Git không lưu thư mục rỗng'], [18, 'master hay main'], [19, 'Mời thành viên'], [20, 'Quyền của collaborator'],
-  [21, 'Clone, đừng tải ZIP'], [22, 'Sau khi clone'], [23, 'Một lần hay mỗi ngày'], [24, 'Sổ chung, tờ nháp, thư viện'],
-  [25, 'Vòng lặp của một thẻ việc'], [26, 'origin, -u, upstream'], [27, 'Lấy code của bạn vào nhánh mình'],
-  [28, 'Pull rồi mà NetBeans vẫn cũ'], [29, 'Xung đột đầu tiên'], [30, 'Bảng lỗi thật (1/2)'], [31, 'Bảng lỗi thật (2/2)'],
-  [32, 'Nối GitHub với CT Work'], [33, 'Mã thẻ trong tên nhánh, commit, PR'], [34, 'Bảng tra nhanh'], [35, 'Thực hành cả nhóm'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['A true story from 16–17/10: seven traps', 'Chuyện thật 16–17/10: bảy cái bẫy']], [4, ['Git Bash, CMD, PowerShell hay Terminal', 'Git Bash, CMD, PowerShell hay Terminal']],
+  [5, ['Six screens worth stopping at in the Git for Windows installer', 'Sáu màn hình đáng dừng lại trong trình cài Git for Windows']], [6, ['Open the terminal in the right folder', 'Mở terminal đúng thư mục']], [7, ['Take your commit email from GitHub', 'Email commit lấy từ GitHub']],
+  [8, ['The error key does not contain a section', 'Lỗi key does not contain a section']], [9, ['Configure once per machine', 'Cấu hình một lần cho mỗi máy']], [10, ['Signing in to GitHub over HTTPS', 'Đăng nhập GitHub qua HTTPS']],
+  [11, ['The Git Credential Manager window', 'Cửa sổ Git Credential Manager']], [12, ['gh on Windows, and winpty', 'gh trên Windows và winpty']], [13, ['Push gives 403 because another account is remembered', 'Push bị 403 vì nhớ tài khoản khác']],
+  [14, ['The team leader creates the repo: two ways', 'Trưởng nhóm tạo repo — hai cách']], [15, ['README + git init = two histories', 'README + git init = hai lịch sử']], [16, ['.gitignore for NetBeans/Maven, and db.properties', '.gitignore NetBeans/Maven và db.properties']],
+  [17, ['Git does not store empty folders', 'Git không lưu thư mục rỗng']], [18, ['master or main', 'master hay main']], [19, ['Inviting members', 'Mời thành viên']], [20, ['A collaborator\'s rights', 'Quyền của collaborator']],
+  [21, ['Clone, do not download the ZIP', 'Clone, đừng tải ZIP']], [22, ['After cloning', 'Sau khi clone']], [23, ['Once, or every day', 'Một lần hay mỗi ngày']], [24, ['The shared notebook, the draft sheet, the library', 'Sổ chung, tờ nháp, thư viện']],
+  [25, ['The loop for one issue', 'Vòng lặp của một thẻ việc']], [26, ['origin, -u, upstream', 'origin, -u, upstream']], [27, ['Bringing teammates\' code into your branch', 'Lấy code của bạn vào nhánh mình']],
+  [28, ['You pulled and NetBeans still shows old code', 'Pull rồi mà NetBeans vẫn cũ']], [29, ['The first conflict', 'Xung đột đầu tiên']], [30, ['Real error table (1/2)', 'Bảng lỗi thật (1/2)']], [31, ['Real error table (2/2)', 'Bảng lỗi thật (2/2)']],
+  [32, ['Connecting GitHub to CT Work', 'Nối GitHub với CT Work']], [33, ['Issue keys in branch names, commits, PRs', 'Mã thẻ trong tên nhánh, commit, PR']], [34, ['Quick reference', 'Bảng tra nhanh']], [35, ['Team practice', 'Thực hành cả nhóm']],
 ])}
 `,
     },

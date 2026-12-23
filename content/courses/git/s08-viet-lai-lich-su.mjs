@@ -114,12 +114,12 @@ export default {
 <p>Mọi output terminal là output thật từ hai kho thử có một "GitHub" giả dựng bằng <code>git init --bare</code> (git 2.51, git-filter-repo 2.47), nên mã băm khớp nhau từ slide này sang slide khác: commit <code>8342020</code> mà bạn cùng nhóm An push ở slide 6 chính là commit bị <code>--force</code> trần xoá khỏi nhánh ở slide 7 và được An cứu về ở slide 11. Hai slide cuối là bảng tra nhanh và một buổi thực hành 30 phút.</p>
 </div>
 ${gallery('git-08', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'amend thay commit bằng commit mới'], [4, 'amend --no-edit: thêm file quên'],
-  [5, 'Amend một commit đã push'], [6, 'Kịch bản hai máy, một nhánh'], [7, '--force so với --force-with-lease'],
-  [8, 'Bẫy IDE tự fetch nền'], [9, '--force-if-includes'], [10, 'Bị từ chối: đọc, tích hợp, push lại'],
-  [11, 'Bị force-push đè: cứu commit'], [12, 'Khoá bị lộ: sáu bước theo thứ tự'], [13, 'Xoá dòng rồi commit không xoá được gì'],
-  [14, 'git filter-repo: mã băm đổi từ chỗ bẩn trở đi'], [15, 'Quy trình --sensitive-data-removal'], [16, 'Force-push xong vẫn còn sót ở ba chỗ'],
-  [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 8'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['amend replaces a commit with a new one; the old one becomes a ghost', 'amend thay commit bằng commit mới']], [4, ['amend --no-edit: add the forgotten file, keep the message', 'amend --no-edit: thêm file quên']],
+  [5, ['Amending a pushed commit: two diverging histories', 'Amend một commit đã push']], [6, ['The scenario: two machines, one branch', 'Kịch bản hai máy, một nhánh']], [7, ['--force overwrites blindly, --force-with-lease asks first', '--force so với --force-with-lease']],
+  [8, ['A trap: the IDE\'s background fetch makes the safety check nod', 'Bẫy IDE tự fetch nền']], [9, ['--force-if-includes closes the hole', '--force-if-includes']], [10, ['Rejected: read, integrate, push again', 'Bị từ chối: đọc, tích hợp, push lại']],
+  [11, ['Overwritten by a force-push: the commits still exist, find them and put them back', 'Bị force-push đè: cứu commit']], [12, ['A leaked key: six steps, change the key first', 'Khoá bị lộ: sáu bước theo thứ tự']], [13, ['Deleting the line and committing removes nothing; git grep needs -E', 'Xoá dòng rồi commit không xoá được gì']],
+  [14, ['git filter-repo: every commit from the dirty one on gets a new hash', 'git filter-repo: mã băm đổi từ chỗ bẩn trở đi']], [15, ['The --sensitive-data-removal process GitHub recommends', 'Quy trình --sensitive-data-removal']], [16, ['After the force-push, it still remains in three places', 'Force-push xong vẫn còn sót ở ba chỗ']],
+  [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 8 practice', 'Thực hành chương 8']],
 ])}
 `,
     },

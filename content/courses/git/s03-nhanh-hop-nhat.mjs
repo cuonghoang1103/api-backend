@@ -156,12 +156,12 @@ export default {
 <p>Mọi terminal, vùng xung đột và mã băm trên slide đều là output thật của Git 2.51, chạy trong một kho thử. Hai slide cuối là bảng tra nhanh và một buổi thực hành 40 phút: tự tạo một xung đột rồi giải, và gộp bốn commit lộn xộn thành hai.</p>
 </div>
 ${gallery('git-03', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Một nhánh = một file 41 byte'], [4, 'Commit mới chỉ dời nhánh HEAD đang trỏ'],
-  [5, 'Detached HEAD'], [6, 'Fast-forward: trước và sau'], [7, 'Hợp nhất ba chiều: commit hai cha'],
-  [8, 'Đọc git log --graph, chọn kiểu merge'], [9, 'Đọc vùng xung đột zdiff3'], [10, 'Bốn bước giải xung đột'],
-  [11, 'Rebase sao chép commit'], [12, 'Merge vs rebase và luật vàng'], [13, 'Xung đột khi rebase: nhãn bị đảo'],
-  [14, 'Danh sách việc của rebase -i'], [15, '5 commit thành 2'], [16, 'Cứu rebase hỏng bằng reflog'],
-  [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 3'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['A branch = a 41-byte file', 'Một nhánh = một file 41 byte']], [4, ['A new commit moves only the branch HEAD points to', 'Commit mới chỉ dời nhánh HEAD đang trỏ']],
+  [5, ['Detached HEAD and abandoned commits', 'Detached HEAD']], [6, ['Fast-forward: before and after', 'Fast-forward: trước và sau']], [7, ['A three-way merge: the merge commit has two parents', 'Hợp nhất ba chiều: commit hai cha']],
+  [8, ['Reading git log --graph and choosing a merge style', 'Đọc git log --graph, chọn kiểu merge']], [9, ['Reading a zdiff3-style conflict', 'Đọc vùng xung đột zdiff3']], [10, ['Four steps to resolve a conflict', 'Bốn bước giải xung đột']],
+  [11, ['Rebase copies commits and gives new hashes', 'Rebase sao chép commit']], [12, ['Merge vs rebase, and the golden rule', 'Merge vs rebase và luật vàng']], [13, ['Conflicts during a rebase: the labels are swapped', 'Xung đột khi rebase: nhãn bị đảo']],
+  [14, ['The to-do list of rebase -i', 'Danh sách việc của rebase -i']], [15, ['5 messy commits become 2', '5 commit thành 2']], [16, ['Rescuing a failed rebase with reflog', 'Cứu rebase hỏng bằng reflog']],
+  [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 3 practice', 'Thực hành chương 3']],
 ])}
 `,
     },

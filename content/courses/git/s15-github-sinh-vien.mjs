@@ -37,12 +37,12 @@ export default {
 <p>Mọi cửa sổ terminal trên slide là output thật trong một kho thử: Vite 8.3 build portfolio khi có và khi thiếu base path (đường dẫn gốc), một máy chủ Node nhỏ đóng vai GitHub Pages để chỉ ra đường dẫn nào trả 404, actionlint kiểm file workflow deploy, và Git 2.51 đồng bộ một fork với upstream (kho gốc). Không có gì được đẩy lên GitHub. Giới hạn và điều kiện gói — Pages, Student Developer Pack, Codespaces, Copilot Student — đều kiểm trên docs.github.com và education.github.com (tính đến 09/2026). Hai slide cuối là bảng tra nhanh và một buổi thực hành 90 phút.</p>
 </div>
 ${gallery('git-15', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Nhà tuyển dụng nhìn gì trong 30 giây'], [4, 'Profile README: repo trùng tên tài khoản'],
-  [5, 'README dự án tốt và tệ'], [6, 'License và topics'], [7, 'GitHub Pages: hai cách xuất bản'],
-  [8, 'Luồng deploy portfolio bằng Actions'], [9, 'Base path /tên-repo/ và lỗi trang trắng'], [10, 'Domain riêng và HTTPS'],
-  [11, 'Giới hạn của GitHub Pages'], [12, 'GitHub Student Developer Pack'], [13, 'Codespaces: máy dev trong trình duyệt'],
-  [14, 'Copilot cho sinh viên'], [15, 'Hành trình PR mã nguồn mở đầu tiên'], [16, 'Fork, upstream và đồng bộ'],
-  [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 15'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['What a recruiter sees in 30 seconds', 'Nhà tuyển dụng nhìn gì trong 30 giây']], [4, ['Profile README: a repo named after your account', 'Profile README: repo trùng tên tài khoản']],
+  [5, ['Good and bad project READMEs', 'README dự án tốt và tệ']], [6, ['Licence and topics', 'License và topics']], [7, ['GitHub Pages: two ways to publish', 'GitHub Pages: hai cách xuất bản']],
+  [8, ['Deploying a portfolio with Actions', 'Luồng deploy portfolio bằng Actions']], [9, ['The base path /repo-name/ and the blank page error', 'Base path /tên-repo/ và lỗi trang trắng']], [10, ['A custom domain and HTTPS', 'Domain riêng và HTTPS']],
+  [11, ['The limits of GitHub Pages', 'Giới hạn của GitHub Pages']], [12, ['GitHub Student Developer Pack', 'GitHub Student Developer Pack']], [13, ['Codespaces: a dev machine in the browser', 'Codespaces: máy dev trong trình duyệt']],
+  [14, ['Copilot for students', 'Copilot cho sinh viên']], [15, ['The journey of a first open-source PR', 'Hành trình PR mã nguồn mở đầu tiên']], [16, ['Fork, upstream and syncing', 'Fork, upstream và đồng bộ']],
+  [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 15 practice', 'Thực hành chương 15']],
 ])}
 `,
     },

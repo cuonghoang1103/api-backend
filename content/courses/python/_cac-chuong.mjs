@@ -6,5 +6,6 @@ import S03 from './s03-cau-truc-du-lieu.mjs';
 import S04 from './s04-huong-doi-tuong.mjs';
 import S05 from './s05-loi-va-tep.mjs';
 import S05B from './s05b-bang-tinh.mjs';
+import S05C from './s05c-cau-hinh-log.mjs';
 
-export default [S00, S01, S02, S03, S04, [...S05, ...S05B]];
+export default [S00, S01, S02, S03, S04, [...S05, ...S05B, ...S05C]];

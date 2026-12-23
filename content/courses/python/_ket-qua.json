@@ -1041,5 +1041,110 @@
    "$ python3 sheet.py\nHN 1 SM-001 2026-12-03 135000\nHN 1 SM-002 2026-12-04 1250000\nHN 1 SM-003 2026-12-04 45000\n[(7, 'amount', 'SM-004'), (8, 'duplicate', 'SM-001'), (9, 'day', 'SM-5')] skipped: 2\ntotal: 1430000",
    "$ python3 sheet.py\nHN 1 SM-001 2026-12-03 135000\nHN 1 SM-002 2026-12-04 1250000\nHN 1 SM-003 2026-12-04 45000\n[(7, 'amount', 'SM-004'), (8, 'duplicate', 'SM-001'), (9, 'day', 'SM-5')] skipped: 2\ntotal: 1430000"
   ]
+ },
+ "5-4-env": {
+  "bam": "faaada3ae1c860",
+  "ra": [
+   "$ python3 show.py\nNone '50'\nDEBUG is False with the value ''\n$ LIMIT=20 DEBUG=false python3 show.py\n'20' '20'\nDEBUG is True with the value 'false'",
+   "$ python3 show.py\nNone '50'\nDEBUG is False with the value ''\n$ LIMIT=20 DEBUG=false python3 show.py\n'20' '20'\nDEBUG is True with the value 'false'"
+  ]
+ },
+ "5-4-settings": {
+  "bam": "74022b67927cbb",
+  "ra": [
+   "$ python3 settings.py\nSettings(api_url='https://api.example', limit=50, debug=False)\ncannot start: API_URL is missing; API_KEY is missing; LIMIT must be a number, got 'many'",
+   "$ python3 settings.py\nSettings(api_url='https://api.example', limit=50, debug=False)\ncannot start: API_URL is missing; API_KEY is missing; LIMIT must be a number, got 'many'"
+  ]
+ },
+ "5-4-toml": {
+  "bam": "52cb51bbadc95c",
+  "ra": [
+   "$ python3 use.py\n61 danang@example.com",
+   "$ python3 use.py\n61 danang@example.com"
+  ]
+ },
+ "5-4-dotenv": {
+  "bam": "1f58439d651f40",
+  "ra": [
+   "$ python3 main.py\nhttps://api.example 19\n$ API_URL=https://test.example python3 main.py\nhttps://test.example 19",
+   "$ python3 main.py\nhttps://api.example 19\n$ API_URL=https://test.example python3 main.py\nhttps://test.example 19"
+  ]
+ },
+ "5-4-lab": {
+  "bam": "1a1ab0bd252610",
+  "ra": [
+   "$ python3 report_settings.py\nSettings(inbox='in', mail_to='boss@example.com', timeout=10, dry_run=False)\nSettings(inbox='in', mail_to='boss@example.com', timeout=60, dry_run=False)\nrefused: INBOX is missing; MAIL_TO must be an address, got ''\nrefused: TIMEOUT must be 1 to 60, got '0'\nrefused: MAIL_TO must be an address, got 'boss'; TIMEOUT must be 1 to 60, got 'ten'",
+   "$ python3 report_settings.py\nSettings(inbox='in', mail_to='boss@example.com', timeout=10, dry_run=False)\nSettings(inbox='in', mail_to='boss@example.com', timeout=60, dry_run=False)\nrefused: INBOX is missing; MAIL_TO must be an address, got ''\nrefused: TIMEOUT must be 1 to 60, got '0'\nrefused: MAIL_TO must be an address, got 'boss'; TIMEOUT must be 1 to 60, got 'ten'"
+  ]
+ },
+ "5-5-dau": {
+  "bam": "afb85599499dee",
+  "ra": [
+   "$ python3 main.py\nWARNING orders: row 2 skipped: 'abc'\nINFO    orders: 2 of 3 rows loaded",
+   "$ python3 main.py\nWARNING orders: row 2 skipped: 'abc'\nINFO    orders: 2 of 3 rows loaded"
+  ]
+ },
+ "5-5-tep": {
+  "bam": "644593e7b9ad00",
+  "ra": [
+   "$ python3 main.py 2>/dev/null\nfile: INFO report: started\nfile: WARNING report: no orders from Hue",
+   "$ python3 main.py 2>/dev/null\nfile: INFO report: started\nfile: WARNING report: no orders from Hue"
+  ]
+ },
+ "5-5-loi": {
+  "bam": "460dc9b2aa250f",
+  "ra": [
+   "$ python3 nightly.py\nERROR report for HUE failed\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/nightly.py\", line 14, in <module>\n    log.info(\"report for %s: %d\", branch, report(branch))\n                                          ~~~~~~^^^^^^^^\n  File \"/home/an/hoc-python/nightly.py\", line 9, in report\n    return prices[branch]\n           ~~~~~~^^^^^^^^\nKeyError: 'HUE'\nINFO report for HN: 120",
+   "$ python3 nightly.py\nERROR report for HUE failed\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/nightly.py\", line 14, in <module>\n    log.info(\"report for %s: %d\", branch, report(branch))\n                                          ~~~~~~^^^^^^^^\n  File \"/home/an/hoc-python/nightly.py\", line 9, in report\n    return prices[branch]\n           ~~~~~~^^^^^^^^\nKeyError: 'HUE'\nINFO report for HN: 120"
+  ]
+ },
+ "5-5-json": {
+  "bam": "3eedc04a4ac810",
+  "ra": [
+   "$ python3 json_log.py\n{\"level\": \"INFO\", \"logger\": \"orders\", \"msg\": \"order delivered\", \"order\": \"SM-7\", \"minutes\": 42, \"city\": \"Hà Nội\"}",
+   "$ python3 json_log.py\n{\"level\": \"INFO\", \"logger\": \"orders\", \"msg\": \"order delivered\", \"order\": \"SM-7\", \"minutes\": 42, \"city\": \"Hà Nội\"}"
+  ]
+ },
+ "5-5-lab": {
+  "bam": "7523230f144216",
+  "ra": [
+   "$ python3 safe_log.py\nINFO client GET https://api.example/orders?key=*** took 80 ms\nWARNING client login of 'lan\\nERROR payment refused' refused\nERROR client bad answer\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/safe_log.py\", line 24, in <module>\n    int(\"x\")\n    ~~~^^^^^\nValueError: invalid literal for int() with base 10: 'x'",
+   "$ python3 safe_log.py\nINFO client GET https://api.example/orders?key=*** took 80 ms\nWARNING client login of 'lan\\nERROR payment refused' refused\nERROR client bad answer\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/safe_log.py\", line 24, in <module>\n    int(\"x\")\n    ~~~^^^^^\nValueError: invalid literal for int() with base 10: 'x'"
+  ]
+ },
+ "5-6-ngay": {
+  "bam": "8a9d8a40b491ba",
+  "ra": [
+   "$ python3 days.py\n2026-12-23 2 3 23/12/2026\n2027-01-02 56\nTrue True\n2026-12-01 2027-01-01 2028-02-01 2028-03-01",
+   "$ python3 days.py\n2026-12-23 2 3 23/12/2026\n2027-01-02 56\nTrue True\n2026-12-01 2027-01-01 2028-02-01 2028-03-01"
+  ]
+ },
+ "5-6-mui": {
+  "bam": "a6cc315b474f55",
+  "ra": [
+   "$ python3 zones.py\n2026-12-31T18:30:00+00:00 -> 2027-01-01T01:30:00+07:00\nreport day: 2026-12-31 in UTC, 2027-01-01 in Vietnam\ncan't compare offset-naive and offset-aware datetimes\nTrue\n2:00:00 1:00:00",
+   "$ python3 zones.py\n2026-12-31T18:30:00+00:00 -> 2027-01-01T01:30:00+07:00\nreport day: 2026-12-31 in UTC, 2027-01-01 in Vietnam\ncan't compare offset-naive and offset-aware datetimes\nTrue\n2:00:00 1:00:00"
+  ]
+ },
+ "5-6-re": {
+  "bam": "cfbcd21703e607",
+  "ra": [
+   "$ python3 find.py\n<re.Match object; span=(3, 8), match='HD-12'>\n['12', '7']\nHD-12 -> 12 at 3\nhd 7 -> 7 at 12\nTrue False\nNone",
+   "$ python3 find.py\n<re.Match object; span=(3, 8), match='HD-12'>\n['12', '7']\nHD-12 -> 12 at 3\nhd 7 -> 7 at 12\nTrue False\nNone"
+  ]
+ },
+ "5-6-nhom": {
+  "bam": "fc46fece87312f",
+  "ra": [
+   "$ python3 log_line.py\nWARNING | {'day': '2026-12-23', 'level': 'WARNING', 'text': 'call 0912345678 again'}\ncall 091*****78 again",
+   "$ python3 log_line.py\nWARNING | {'day': '2026-12-23', 'level': 'WARNING', 'text': 'call 0912345678 again'}\ncall 091*****78 again"
+  ]
+ },
+ "5-6-lab": {
+  "bam": "d9b99d43f8577d",
+  "ra": [
+   "$ python3 per_day.py\n4 (datetime.datetime(2026, 12, 23, 17, 30, tzinfo=datetime.timezone.utc), 'SM-7', 'delivered')\n{'2026-12-23': 1, '2026-12-24': 2}\n2026-12-01 2027-01-01 2028-02-01 2028-03-01",
+   "$ python3 per_day.py\n4 (datetime.datetime(2026, 12, 23, 17, 30, tzinfo=datetime.timezone.utc), 'SM-7', 'delivered')\n{'2026-12-23': 1, '2026-12-24': 2}\n2026-12-01 2027-01-01 2028-02-01 2028-03-01"
+  ]
  }
 }

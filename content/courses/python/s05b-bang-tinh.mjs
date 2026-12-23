@@ -67,17 +67,17 @@ with open("out.csv", encoding="utf-8-sig") as f:
     hinh(`
           A       B          C            D
   1   | Code  | Customer | Day        | Amount     |
-  2   | 007   | Hoa      | 23/12/2026 | 135,000    |   A2 text   C2 date   D2 number
-  3   | 8     | An       | 24/12/2026 | 45,000     |   A3 number! the zeros are gone
-  4   |       |          | Total      | =SUM(...)  |   D4 formula
-      +-- Dec --+-- Nov --+                            the tabs: two worksheets
+  2   | 007   | Hoa      | 23/12/2026 | 135,000    |  A2 text, C2 date, D2 number
+  3   | 8     | An       | 24/12/2026 | 45,000     |  A3 number! zeros are gone
+  4   |       |          | Total      | =SUM(...)  |  D4 formula
+      +-- Dec --+-- Nov --+         the tabs: two worksheets
 `, `
           A       B          C            D
   1   | Mã    | Khách    | Ngày       | Tiền       |
-  2   | 007   | Hoa      | 23/12/2026 | 135.000    |   A2 là chữ   C2 là ngày   D2 là số
-  3   | 8     | An       | 24/12/2026 | 45.000     |   A3 là số! mất mấy số 0
-  4   |       |          | Tổng       | =SUM(...)  |   D4 là công thức
-      +-- T12 --+-- T11 --+                            các thẻ: hai trang tính
+  2   | 007   | Hoa      | 23/12/2026 | 135.000    |  A2 chữ, C2 ngày, D2 số
+  3   | 8     | An       | 24/12/2026 | 45.000     |  A3 là số! mất số 0
+  4   |       |          | Tổng       | =SUM(...)  |  D4 là công thức
+      +-- T12 --+-- T11 --+         các thẻ: hai trang tính
 `),
     chay({ id: '5-7-doc', tep: { 'make.py': `
 from datetime import date
@@ -313,23 +313,23 @@ const B8 = bai({
   khoi: [
     h('1. What arrives', '1. Thứ bạn nhận được'),
     hinh(`
- 1 | ORDERS HANOI 12/2026   |            |             |           a title
- 2 |                        |            |             |           an empty row
- 3 | Branch | Order code    | Ngày       |  Tiền (VNĐ) |           the real header, half Vietnamese
- 4 | HN 1   | SM-001        | 03/12/2026 |  135.000    |
- 5 |        | SM-002        | 4/12/26    |  1,250,000  |           merged cell: same branch as above
- 6 |        | SM-003        | 46360      |  45.000 đ   |           a date as Excel stores it
- 7 | HN 2   | SM-004        | 05/12/2026 |  see mail   |
- 8 | Total  |               |            |  1.430.000  |           not an order
+ 1 | ORDERS HANOI 12/26  |            |            |  a title
+ 2 |        |            |            |            |  an empty row
+ 3 | Branch | Order code | Ngày       | Tiền (VNĐ) |  the real header
+ 4 | HN 1   | SM-001     | 03/12/2026 | 135.000    |
+ 5 |        | SM-002     | 4/12/26    | 1,250,000  |  merged: branch from above
+ 6 |        | SM-003     | 46360      | 45.000 đ   |  a date as Excel stores it
+ 7 | HN 2   | SM-004     | 05/12/2026 | see mail   |
+ 8 | Total  |            |            | 1.430.000  |  not an order
 `, `
- 1 | ĐƠN HÀNG HÀ NỘI 12/2026 |           |             |           tiêu đề trang trí
- 2 |                        |            |             |           dòng trống
- 3 | Branch | Order code    | Ngày       |  Tiền (VNĐ) |           tiêu đề thật, nửa Anh nửa Việt
- 4 | HN 1   | SM-001        | 03/12/2026 |  135.000    |
- 5 |        | SM-002        | 4/12/26    |  1,250,000  |           ô gộp: cùng chi nhánh với dòng trên
- 6 |        | SM-003        | 46360      |  45.000 đ   |           ngày viết theo kiểu Excel lưu
- 7 | HN 2   | SM-004        | 05/12/2026 |  see mail   |
- 8 | Total  |               |            |  1.430.000  |           không phải đơn hàng
+ 1 | ĐƠN HÀNG HN 12/26   |            |            |  tiêu đề trang trí
+ 2 |        |            |            |            |  dòng trống
+ 3 | Branch | Order code | Ngày       | Tiền (VNĐ) |  tiêu đề thật
+ 4 | HN 1   | SM-001     | 03/12/2026 | 135.000    |
+ 5 |        | SM-002     | 4/12/26    | 1,250,000  |  ô gộp: lấy dòng trên
+ 6 |        | SM-003     | 46360      | 45.000 đ   |  ngày theo kiểu Excel lưu
+ 7 | HN 2   | SM-004     | 05/12/2026 | see mail   |
+ 8 | Total  |            |            | 1.430.000  |  không phải đơn hàng
 `),
     p('Work from the outside to the inside: first the letters, then single values, then the structure of the table, and at the end the counting.', 'Làm từ ngoài vào trong: trước hết là ký tự, rồi từng giá trị, rồi cấu trúc của bảng, cuối cùng là phép đếm.'),
     h('2. Letters you cannot see', '2. Những ký tự không nhìn thấy'),

@@ -47,7 +47,7 @@ export const o = (en, vi, loai = '') => k((n) => `<div class="callout${loai ? ` 
 export const dong = (...b) => k((n) => `<div class="lz-flow">\n${b.map(([a, t, d]) => `  <div class="lz-step"><div class="lz-k">${md(L(a, n))}</div><div class="lz-t">${md(L(t, n))}</div><div class="lz-d">${md(L(d, n))}</div></div>`).join('\n')}\n</div>`);
 export const tang = (...b) => k((n) => `<div class="lz-stack">\n${b.map(([t, d]) => `  <div class="lz-layer"><span class="lz-lname">${md(L(t, n))}</span><span class="lz-lnote">${md(L(d, n))}</span></div>`).join('\n')}\n</div>`);
 export const KHOI_MA = [];
-export const hinh = (en, vi) => k((n) => `<div class="diagram">${esc(gon(n ? (vi ?? en) : en).trimEnd())}</div>`);
+export const hinh = (en, vi) => (KHOI_MA.push(['hinh', en], ['hinh', vi ?? en]), k((n) => `<div class="diagram">${esc(gon(n ? (vi ?? en) : en).trimEnd())}</div>`));
 export const ma = (lang, src, ten) => (KHOI_MA.push([lang, src]), k((n) => `${ten ? `<p><code>${esc(ten)}</code></p>\n` : ''}<pre><code class="language-${lang}">${esc(gon(chon(src, n)).trimEnd())}</code></pre>`));
 
 // ─── khối chạy thật ─────────────────────────────────────────────────────────

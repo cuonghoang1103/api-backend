@@ -1524,5 +1524,103 @@
    "$ pytest -q step1\n.                                                                        [100%]\n1 passed in …s\n$ pytest -q step3\n........                                                                 [100%]\n8 passed in …s",
    "$ pytest -q step1\n.                                                                        [100%]\n1 passed in …s\n$ pytest -q step3\n........                                                                 [100%]\n8 passed in …s"
   ]
+ },
+ "8-1-dau": {
+  "bam": "372ce416191b98",
+  "ra": [
+   "$ python3 first.py\n200 application/json\n7 {'code': 'SM-3', 'city': 'HN', 'amount': 3000}\n201 {'booked': 'SM-99'}\n404",
+   "$ python3 first.py\n200 application/json\n7 {'code': 'SM-3', 'city': 'HN', 'amount': 3000}\n201 {'booked': 'SM-99'}\n404"
+  ]
+ },
+ "8-1-het-gio": {
+  "bam": "f041df8812cb81",
+  "ra": [
+   "$ python3 patience.py\nTimeout(timeout=5.0)\n{'slept': True}\nReadTimeout timed out",
+   "$ python3 patience.py\nTimeout(timeout=5.0)\n{'slept': True}\nReadTimeout timed out"
+  ]
+ },
+ "8-1-pydantic": {
+  "bam": "0b64bb6303a5dd",
+  "ra": [
+   "$ python3 checked.py\n23 code='SM-1' city='DN' amount=1000 276000\nnot what was agreed: Invalid JSON: expected value at line 1 column",
+   "$ python3 checked.py\n23 code='SM-1' city='DN' amount=1000 276000\nnot what was agreed: Invalid JSON: expected value at line 1 column"
+  ]
+ },
+ "8-1-stream": {
+  "bam": "32e45d4c302270",
+  "ra": [
+   "$ python3 download.py\n1140 1140",
+   "$ python3 download.py\n1140 1140"
+  ]
+ },
+ "8-1-lab": {
+  "bam": "5fa3a8ec5a4350",
+  "ra": [
+   "$ python3 city_report.py\nHN 7 orders 84,000\nDN 8 orders 92,000\nHCM 8 orders 100,000\nHue 0 orders 0",
+   "$ python3 city_report.py\nHN 7 orders 84,000\nDN 8 orders 92,000\nHCM 8 orders 100,000\nHue 0 orders 0"
+  ]
+ },
+ "8-2-cay": {
+  "bam": "72a4118a6208b3",
+  "ra": [
+   "$ python3 trouble.py\n{'code': 'SM-1', 'city': 'DN', 'amount': 1000}\nanswered, but no: 404\nanswered, but no: 503\nno answer at all: ReadTimeout\nno answer at all: ConnectError",
+   "$ python3 trouble.py\n{'code': 'SM-1', 'city': 'DN', 'amount': 1000}\nanswered, but no: 404\nanswered, but no: 503\nno answer at all: ReadTimeout\nno answer at all: ConnectError"
+  ]
+ },
+ "8-2-decorator": {
+  "bam": "03b38240d12235",
+  "ra": [
+   "$ python3 wrap.py\nbefore double (21,)\nafter 42\ndouble | twice as much",
+   "$ python3 wrap.py\nbefore double (21,)\nafter 42\ndouble | twice as much"
+  ]
+ },
+ "8-2-retry": {
+  "bam": "0b79284ee8ac08",
+  "ra": [
+   "$ python3 use.py\n  waiting less than 1s\n  waiting less than 1s\n{'attempt': 3}\n  waiting 1s\n{'attempt': 2}\nat once: 404",
+   "$ python3 use.py\n  waiting less than 1s\n  waiting less than 1s\n{'attempt': 3}\n  waiting 1s\n{'attempt': 2}\nat once: 404"
+  ]
+ },
+ "8-2-mock": {
+  "bam": "86577e8c0a251b",
+  "ra": [
+   "$ pytest -q\n.....                                                                    [100%]\n5 passed in …s",
+   "$ pytest -q\n.....                                                                    [100%]\n5 passed in …s"
+  ]
+ },
+ "8-2-lab": {
+  "bam": "9c6a70c5338a90",
+  "ra": [
+   "$ python3 use.py\n{'attempt': 3}\n404\n[('fetch', True), ('fetch', False)]",
+   "$ python3 use.py\n{'attempt': 3}\n404\n[('fetch', True), ('fetch', False)]"
+  ]
+ },
+ "8-3-dau": {
+  "bam": "89538014be6a34",
+  "ra": [
+   "$ python3 who.py\n401 {}\n$ PARTNER_KEY=demo-key python3 who.py\n200 {'hello': 'Sao Mai'}",
+   "$ python3 who.py\n401 {}\n$ PARTNER_KEY=demo-key python3 who.py\n200 {'hello': 'Sao Mai'}"
+  ]
+ },
+ "8-3-auth": {
+  "bam": "4446d454d3e622",
+  "ra": [
+   "$ python3 token_auth.py\n200 200\n200\n['/orders', '/login', '/orders', '/orders', '/orders', '/login', '/orders']",
+   "$ python3 token_auth.py\n200 200\n200\n['/orders', '/login', '/orders', '/orders', '/orders', '/login', '/orders']"
+  ]
+ },
+ "8-3-lo": {
+  "bam": "333fb530331b83",
+  "ra": [
+   "$ python3 leaks.py\nredirect:\n  sent to partner.example | key: True\n  sent to other.example | key: False\nhidden in repr: True\nin the address:\n  sent to partner.example | key: True\n  Server error '500 Internal Server Error' for url 'https://partner.example/x?key=sk-very-secret'",
+   "$ python3 leaks.py\nredirect:\n  sent to partner.example | key: True\n  sent to other.example | key: False\nhidden in repr: True\nin the address:\n  sent to partner.example | key: True\n  Server error '500 Internal Server Error' for url 'https://partner.example/x?key=sk-very-secret'"
+  ]
+ },
+ "8-3-lab": {
+  "bam": "93108390b652d5",
+  "ra": [
+   "$ python3 connect.py\ncannot start: PARTNER_KEY is missing\ncannot start: PARTNER_KEY was refused (401)\nconnected: {'hello': 'Sao Mai'}",
+   "$ python3 connect.py\ncannot start: PARTNER_KEY is missing\ncannot start: PARTNER_KEY was refused (401)\nconnected: {'hello': 'Sao Mai'}"
+  ]
  }
 }

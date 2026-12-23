@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Video bài giảng — dấu ✗ ✓ ⇒ ➜ ⏎ biến mất hoặc thành ô vuông (MATKYHIEU2312)
+- **Triệu chứng:** video render trên phiên Colab (làn g, h, k; 22 và 23/12) thiếu các dấu trên: "AI? không phải" mất dấu ✗, mã chuỗi hiện ô vuông thay ✓. 89 tập dính, 70 tập đang ở bản web lượt 16.
+- **Nguyên nhân:** Be Vietnam Pro và JetBrains Mono không có các dấu này, trình duyệt mượn phông của máy. Máy nhà có DejaVu, Colab thì không. Ảnh chụp để soát lại chụp ở máy nhà nên luôn đẹp.
+- **Cách sửa:** nhúng phông ký hiệu vào mã (`video-bai-giang/src/khung/mau.ts` + `ky-hieu.json`, base64 vì lượt gửi mã không kèm `public/`). `xuat/lam-bai.mts` dừng nếu máy thiếu phông mà mã chưa nhúng. `xuat/soat-ky-hieu.mts` cắt đúng ô có dấu trong TỆP ĐÃ RENDER rồi so với khung đối chiếu; vòng đẩy R2 chạy nó trước, trượt thì không đẩy. Xếp render lại bằng `scratchpad/xen-lai.py` (hai tập mới, một tập làm lại).
+- **Ảnh hưởng:** chỉ hình; tiếng, phụ đề, thời lượng không đổi. Tập làm lại lên R2 bằng tên mới.
+- **Bài học:** soát hình phải mở tệp đã render ở đúng máy render, không suy từ ảnh chụp ở máy khác. Chốt chặn cũng phải thử đường "không biết mã tập": bản đầu của chốt cho qua một tập hỏng vì dòng xếp hàng vừa bị xoá.
+
 ### 23/12/2026 — Slide khoá Python, FDE, Linux — tên lỗi, kiểu và lệnh bị viết HOA trong tiêu đề hộp (HOPHOA2312)
 - **Triệu chứng:** slide ghi `TYPEERROR`, `INT`, `-EXEC DU -H {}`, `CAT SECRET.CONF`. Python và Linux phân biệt hoa thường nên người học chép theo là sai.
 - **Nguyên nhân:** khuôn `_ts-chung.mjs` có `text-transform: uppercase` cho tiêu đề hộp `.o .h`; tiêu đề có mã cũng bị viết hoa.

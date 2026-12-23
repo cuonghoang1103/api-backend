@@ -16,8 +16,11 @@ WHERE valid_to IS NULL;            -- ended pieces are not in the index at all`,
     kiem: [
       sau(['The search uses the index', 'Truy vấn dùng index'], `CREATE FUNCTION uses(q text) RETURNS boolean LANGUAGE plpgsql AS $f$ DECLARE line text; found boolean := false; BEGIN FOR line IN EXECUTE 'EXPLAIN (COSTS OFF) ' || q LOOP found := found OR line LIKE '%docs_open%'; END LOOP; RETURN found; END $f$; SELECT uses($q$SELECT id FROM docs WHERE customer = 10 AND valid_to IS NULL ORDER BY embedding <=> '[1,0,0,1]' LIMIT 5$q$) AS used`),
       sau(['It contains 500 rows', 'Nó chứa 500 dòng'], "ANALYZE docs; SELECT reltuples::int AS rows_in_index FROM pg_class WHERE relname = 'docs_open'"),
-      sau(['The column that is indexed', 'Cột được đánh index'], "SELECT attname::text AS column_name FROM pg_attribute WHERE attrelid = 'docs_open'::regclass"),
+      sau(['The column that is indexed', 'Cột được đánh index'], "SELECT attname::text AS column_name FROM pg_attribute WHERE attrelid = 'docs_open'::regclass AND attnum = 1"),
       sau(['Kind of index', 'Loại index'], "SELECT a.amname::text AS type FROM pg_class c JOIN pg_am a ON a.oid = c.relam WHERE c.relname = 'docs_open'", { an: true }),
+    ],
+    dung: [
+      `CREATE INDEX docs_open ON docs USING btree (customer) INCLUDE (id) WHERE (valid_to IS NULL)`,
     ],
     sai: ['CREATE INDEX docs_open ON docs (customer)', 'CREATE INDEX docs_open ON docs USING hnsw (embedding vector_cosine_ops) WHERE valid_to IS NULL', 'CREATE INDEX docs_open ON docs (id) WHERE valid_to IS NULL'],
     goiY: [['A partial index is an ordinary index with a `WHERE` at the end.', 'Index một phần là index thường có thêm `WHERE` ở cuối.'], ['PostgreSQL takes it only if the query contains the same condition.', 'PostgreSQL chỉ dùng nó khi truy vấn cũng có điều kiện đó.']],

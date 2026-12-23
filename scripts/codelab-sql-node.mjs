@@ -101,7 +101,7 @@ const CAN_MONG = new Set(['ket-qua', 'sau-lenh']);
  * (lời giải lỗi/không đạt, cú pháp riêng một hệ trong lời giải…). Kiểm đã có `mongDoi` viết tay: so lời giải
  * với nó (không ghi đè).
  */
-export async function dienMongDoiSql(ex, saiMau = []) {
+export async function dienMongDoiSql(ex, saiMau = [], dungMau = []) {
   const tj = ex.testsJson;
   const loi = [];
   if (!tj || !['sql', 'sql-pg', 'sql-pgvector'].includes(tj.loai)) return loi;
@@ -121,6 +121,18 @@ export async function dienMongDoiSql(ex, saiMau = []) {
     if (CAN_MONG.has(k.kiem) && k.mongDoi.hang.length === 0 && !k.choPhepRong) loi.push(`kiểm #${i + 1} "${k.moTa}": bảng mong đợi RỖNG — kiểm yếu (khai choPhepRong: true nếu cố ý)`);
     // khởi đầu phải trượt kiểm này? — không bắt buộc từng kiểm (codelab-kiem-cham-trinh-duyet kiểm cả đề)
     void dau;
+  }
+  // câu ĐÚNG viết kiểu khác (`dungMau`, 24/12/2026) phải đạt MỌI kiểm — chống chấm oan (người soát RAG: thứ tự tham số index, dấu phẩy…)
+  for (const [j, dung] of (dungMau || []).entries()) {
+    const files = { ...giai, ...(typeof dung === 'string' ? { [tj.tepChinh || 'query.sql']: dung } : dung) };
+    for (const [i, k] of (tj.kiem || []).entries()) {
+      let dat, thay = '';
+      if (k.kiem === 'ma-nguon') {
+        const khop = (k.tep ? [k.tep] : Object.keys(files)).some((x) => new RegExp(String(k.khop), 'i').test(String(files[x] ?? '').replace(/--[^\n]*/g, '')));
+        dat = k.phuDinh ? !khop : khop;
+      } else { const r = await chayKiemSql(tj, k, files, k.mongDoi ?? null); dat = r.dat; thay = String(r.thay ?? r.truoc?.vi ?? '').split('\n')[0]; }
+      if (!dat) loi.push(`câu ĐÚNG kiểu khác #${j + 1} bị chấm oan ở kiểm #${i + 1} "${k.moTa}": ${thay}`);
+    }
   }
   // câu SAI mẫu (lỗi hay gặp) phải trượt ít nhất một kiểm — chứng minh bộ kiểm bắt được đúng lỗi đề cảnh báo
   for (const [j, sai] of (saiMau || []).entries()) {

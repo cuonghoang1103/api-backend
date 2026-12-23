@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Code Lab RAG — bộ kiểm đánh trượt bài làm đúng (RAGLAB2412)
+- **Triệu chứng:** bốn đề chấm oan người làm đúng theo lời đề: đảo thứ tự `m` và `ef_construction` của HNSW, ghi từ không có dấu phẩy, gặp chữ dạng NFD mà đề không báo trước, giám khảo trả số dòng không tồn tại. Lời giải mẫu đề 6.4 còn lấy dòng cuối khi giám khảo trả số 0; ghi chú đề halfvec nói phần đầu 8 byte trong khi bảng ra 5.
+- **Nguyên nhân:** `content/codelab/rag-practice/nguon/*.mjs`: bộ kiểm SQL chỉ được thử với lời giải của chính người soạn và các bài sai; không có bài đúng viết kiểu khác. Phép so nguyên chuỗi (`reloptions`, nguyên cột chữ) khoá cứng một cách viết.
+- **Cách sửa:** đã chạy lại từng chỗ trước khi sửa. Bộ xuất đề nhận thêm `dungMau`: câu SQL đúng viết kiểu khác phải đạt mọi kiểm, không thì báo chấm oan; `_rag.mjs` bắt buộc đề nào cũng có. Phép mới bắt ngay một đề nữa (10.3 có hai quy định bằng khoảng cách nên thứ tự không xác định).
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** bộ kiểm phải được thử từ cả hai phía: bài sai phải trượt, và bài đúng của người khác phải đạt.
+
 ### 24/12/2026 — Khoá RAG Chương 12 — kết luận đi xa hơn con số (RAGCH122412)
 - **Triệu chứng:** mọi con số chạy lại đều đúng nhưng năm câu kết luận thì không: 4 lên 13 trên 16 được ghi công cho việc ghép vector với từ (thật ra là bước thêm dấu lại); giám khảo bằng mô hình được gọi là "đáng" dù phần khoá chưa chứng minh; biểu thức tách câu "thắng" vòng lặp vì có chữ lấy từ chính câu đem đo; "mười trên không, 0,2%" đếm theo câu hỏi trong khi chỉ có bảy quy định; 40 trên 59 quy hết cho học tủ dù phần khoá nhiều câu về luật hơn.
 - **Nguyên nhân:** `content/courses/rag-vector-search/s12-nang-cao.mjs` (bản 8f1821de3): lời kết viết từ trí nhớ, không dò lại phép đo nào sinh ra con số; và không hỏi hai nhóm đem so có cùng thành phần không.

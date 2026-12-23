@@ -103,7 +103,7 @@
           {
             "kiem": "sau-lenh",
             "moTa": "The column that is indexed|||Cột được đánh index",
-            "kiemTra": "SELECT attname::text AS column_name FROM pg_attribute WHERE attrelid = 'docs_open'::regclass",
+            "kiemTra": "SELECT attname::text AS column_name FROM pg_attribute WHERE attrelid = 'docs_open'::regclass AND attnum = 1",
             "mongDoi": {
               "cot": [
                 "column_name"

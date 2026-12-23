@@ -73,7 +73,7 @@
       "slug": "rag-3-2-index-hnsw-ivfflat",
       "name": "3.2 The index, and what it loses",
       "level": "INTERMEDIATE",
-      "description": "Luyện: Index mà truy vấn dùng được · Index giữ lại được bao nhiêu láng giềng thật?"
+      "description": "Luyện: Index giữ lại được bao nhiêu láng giềng thật? · Index mà truy vấn dùng được"
     },
     {
       "slug": "rag-3-3-truy-van-vector",
@@ -109,7 +109,7 @@
       "slug": "rag-5-2-tsvector",
       "name": "5.2 Words, in Vietnamese",
       "level": "INTERMEDIATE",
-      "description": "Luyện: Có từ nào hay từ đó · Gõ không dấu"
+      "description": "Luyện: Gõ không dấu · Có từ nào hay từ đó"
     },
     {
       "slug": "rag-5-3-ket-hop-diem",

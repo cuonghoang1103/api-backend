@@ -21,8 +21,8 @@
         "rag",
         "python"
       ],
-      "problemHtml": "<p>Write <code>select(question, rows, judge, k=5)</code>. <code>judge(question, rows)</code> gives the numbers of the useful rows, beginning with 1. Return a tuple <code>(chosen rows, note)</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>The judge answers: these rows in his order, at most <code>k</code>, note <code>\"judged\"</code>. An empty list from him means: nothing helps, result <code>[]</code>.</li>\n  <li>The judge fails with any <code>Exception</code>: the first <code>k</code> rows, note <code>\"search order: \"</code> plus the name of the error, for example <code>search order: TimeoutError</code>.</li>\n  <li>No rows: do not ask him at all, result <code>([], \"nothing found\")</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Viết <code>select(question, rows, judge, k=5)</code>. <code>judge(question, rows)</code> trả về số thứ tự các dòng có ích, tính từ 1. Trả về một tuple <code>(các dòng được chọn, ghi chú)</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giám khảo trả lời: lấy các dòng đó theo thứ tự của nó, nhiều nhất <code>k</code>, ghi chú <code>\"judged\"</code>. Nó trả danh sách rỗng nghĩa là không dòng nào giúp được, kết quả <code>[]</code>.</li>\n  <li>Giám khảo hỏng với bất kỳ <code>Exception</code> nào: lấy <code>k</code> dòng đầu, ghi chú <code>\"search order: \"</code> cộng tên lỗi, ví dụ <code>search order: TimeoutError</code>.</li>\n  <li>Không có dòng nào: không hỏi nó, kết quả <code>([], \"nothing found\")</code>.</li>\n</ul>",
+      "problemHtml": "<p>Write <code>select(question, rows, judge, k=5)</code>. <code>judge(question, rows)</code> gives the numbers of the useful rows, beginning with 1. Return a tuple <code>(chosen rows, note)</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>The judge answers: these rows in his order, at most <code>k</code>, note <code>\"judged\"</code>. An empty list from him means: nothing helps, result <code>[]</code>.</li>\n  <li>The judge fails with any <code>Exception</code>: the first <code>k</code> rows, note <code>\"search order: \"</code> plus the name of the error, for example <code>search order: TimeoutError</code>.</li>\n  <li>A number that is no row (0, or more than there are) counts as a failure, too: <code>search order: IndexError</code>.</li>\n  <li>No rows: do not ask him at all, result <code>([], \"nothing found\")</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết <code>select(question, rows, judge, k=5)</code>. <code>judge(question, rows)</code> trả về số thứ tự các dòng có ích, tính từ 1. Trả về một tuple <code>(các dòng được chọn, ghi chú)</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giám khảo trả lời: lấy các dòng đó theo thứ tự của nó, nhiều nhất <code>k</code>, ghi chú <code>\"judged\"</code>. Nó trả danh sách rỗng nghĩa là không dòng nào giúp được, kết quả <code>[]</code>.</li>\n  <li>Giám khảo hỏng với bất kỳ <code>Exception</code> nào: lấy <code>k</code> dòng đầu, ghi chú <code>\"search order: \"</code> cộng tên lỗi, ví dụ <code>search order: TimeoutError</code>.</li>\n  <li>Số không ứng với dòng nào (0, hoặc lớn hơn số dòng) cũng tính là hỏng: <code>search order: IndexError</code>.</li>\n  <li>Không có dòng nào: không hỏi nó, kết quả <code>([], \"nothing found\")</code>.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -55,7 +55,7 @@
         {
           "name": "solution.py",
           "language": "python",
-          "code": "def select(question, rows, judge, k=5):\n    if not rows:\n        return [], \"nothing found\"\n    try:\n        chosen = [rows[n - 1] for n in judge(question, rows)]\n    except Exception as e:\n        # better a rough order than no answer, but somebody must see it\n        return rows[:k], f\"search order: {type(e).__name__}\"\n    return chosen[:k], \"judged\"\n"
+          "code": "def select(question, rows, judge, k=5):\n    if not rows:\n        return [], \"nothing found\"\n    try:\n        numbers = judge(question, rows)\n        if any(not 1 <= n <= len(rows) for n in numbers):\n            raise IndexError(\"no such row\")      # rows[0 - 1] would be the last one\n        chosen = [rows[n - 1] for n in numbers]\n    except Exception as e:\n        # better a rough order than no answer, but somebody must see it\n        return rows[:k], f\"search order: {type(e).__name__}\"\n    return chosen[:k], \"judged\"\n"
         }
       ],
       "solutionExplanationHtml": "<p>The judge is an improvement, not a condition. If he fails, the assistant becomes a little worse, not silent, and the note makes sure that somebody repairs him.</p>",
@@ -123,6 +123,16 @@
             },
             "goi": "select(\"?\", list(\"abc\"), lambda q, r: [1, 2, 3], k=2)",
             "mongDoi": "(['a', 'b'], 'judged')",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "number 0 is no row",
+              "vi": "số 0 không phải dòng nào"
+            },
+            "goi": "select(\"?\", [\"a\", \"b\"], lambda q, r: [0])",
+            "mongDoi": "(['a', 'b'], 'search order: IndexError')",
             "an": true
           }
         ]

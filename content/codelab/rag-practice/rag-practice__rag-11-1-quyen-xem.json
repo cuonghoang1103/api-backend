@@ -163,6 +163,13 @@
           },
           {
             "kiem": "bi-chan",
+            "moTa": "Adding a row is refused|||Thêm dòng cũng bị từ chối",
+            "thu": "SET LOCAL ROLE web_reader; INSERT INTO wages VALUES (9, 'x', 'moi-nguoi')",
+            "maLoi": "42501",
+            "an": true
+          },
+          {
+            "kiem": "bi-chan",
             "moTa": "Making a secret public is refused|||Tự mở bí mật cũng bị từ chối",
             "thu": "SET LOCAL ROLE web_reader; UPDATE wages SET access = 'moi-nguoi'",
             "maLoi": "42501",

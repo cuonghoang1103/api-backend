@@ -12,6 +12,10 @@ FROM pieces
 ORDER BY embedding <=> '[0.8,0.4,0,0]'     -- the smallest distance first
 LIMIT 3;`,
     kiem: [kq(['The three nearest pieces', 'Ba mẩu gần nhất'], { thuTu: true }), kqAn(['A new rule that fits better', 'Có thêm quy định hợp hơn'], "INSERT INTO passages VALUES ('X-1', 'Nghỉ cưới', 'Thử', '2026-01-01', NULL); INSERT INTO pieces VALUES ('X-1', 1, 'Nghỉ cưới 6 ngày.', '[8,4,0,0]');", { thuTu: true }), ma(['Uses <=>', 'Dùng <=>'], '<=>')],
+    dung: [
+      `WITH d AS (SELECT passage_id, part, embedding <=> '[0.8,0.4,0,0]' AS far FROM pieces) SELECT passage_id, part, round((1 - far)::numeric, 3) AS similarity FROM d ORDER BY far LIMIT 3`,
+      `SELECT passage_id, part, round(1 - (embedding <=> '[0.8,0.4,0,0]'::vector)::numeric, 3) AS similarity FROM pieces ORDER BY 1 - (embedding <=> '[0.8,0.4,0,0]') DESC FETCH FIRST 3 ROWS ONLY`,
+    ],
     sai: ["SELECT passage_id, part, round((embedding <=> '[0.8,0.4,0,0]')::numeric, 3) AS similarity FROM pieces ORDER BY embedding <=> '[0.8,0.4,0,0]' LIMIT 3", "SELECT passage_id, part, round((1 - (embedding <=> '[0.8,0.4,0,0]'))::numeric, 3) AS similarity FROM pieces ORDER BY similarity LIMIT 3", "SELECT passage_id, part, round((1 - (embedding <-> '[0.8,0.4,0,0]'))::numeric, 3) AS similarity FROM pieces ORDER BY embedding <-> '[0.8,0.4,0,0]' LIMIT 3"],
     goiY: [['`embedding <=> \'[…]\'` is the cosine distance, that is 1 minus the cosine.', '`embedding <=> \'[…]\'` là khoảng cách cosine, tức là 1 trừ cosine.'], ['Order by the distance itself, not by the rounded similarity: only then can an index help.', 'Xếp theo chính khoảng cách, đừng theo độ giống đã làm tròn: chỉ khi đó index mới giúp được.']],
     loi: [['`ORDER BY similarity` without `DESC`: you get the three worst pieces, and they look like results.', '`ORDER BY similarity` mà quên `DESC`: ra ba mẩu tệ nhất, và chúng vẫn trông như kết quả.'], ['`<->` instead of `<=>`: that is the straight line. A vector ten times as long points in the same direction but stands far away.', '`<->` thay vì `<=>`: đó là đường thẳng. Vector dài gấp mười thì cùng hướng mà lại đứng rất xa.']],

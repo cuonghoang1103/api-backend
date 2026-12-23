@@ -58,7 +58,7 @@ export const LD = {
 };
 
 export function v(s) {
-  if (s.goiY.length < 2 || s.loi.length < 2 || !(s.sai?.length >= 2)) throw new Error(`${s.ten[0]}: cần ≥ 2 gợi ý, ≥ 2 lỗi hay gặp, ≥ 2 câu sai mẫu`);
+  if (s.goiY.length < 2 || s.loi.length < 2 || !(s.sai?.length >= 2) || !s.dung?.length) throw new Error(`${s.ten[0]}: cần ≥ 2 gợi ý, ≥ 2 lỗi hay gặp, ≥ 2 câu sai mẫu, ≥ 1 câu đúng viết kiểu khác`);
   const rieng = s.csdl !== undefined && s.csdl !== KHO;
   const d = pg({
     t: { en: s.ten[0], vi: s.ten[1] }, k: s.kho, p: s.phut, kn: s.kn ?? [], tag: ['rag', 'pgvector'],
@@ -67,6 +67,7 @@ export function v(s) {
     kiem: s.kiem, sai: s.sai, gy: s.goiY.map(hai), lhg: s.loi.map(hai), gt: s.gt.map(p), tn: (s.tu ?? []).map(([en, vi]) => ({ en, vi })),
     ...(s.tuy ? { tuy: s.tuy } : {}),
   });
+  d.dungMau = s.dung;
   d.tests.loai = 'sql-pgvector';
   d.the = d.the.filter((x) => x !== 'postgresql');
   return d;

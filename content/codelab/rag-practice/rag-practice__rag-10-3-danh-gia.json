@@ -22,8 +22,8 @@
         "rag",
         "pgvector"
       ],
-      "problemHtml": "<p>For the question vector <code>[0.05,0.6,0.75,0]</code> find the <strong>two</strong> nearest rules (a rule is as near as its nearest piece) and return each of them complete: <code>id</code>, and <code>full_text</code> with all its pieces in the right order, joined with one blank.</p>\n<p><b>Sample database <code>saomai.sql</code></b>: nine invented rules of the company Sao Mai in ten pieces. The vectors have only four numbers and were made up by hand, so that you can follow them.</p>\n<pre>passages  id · title · source · valid_from · valid_to (NULL: open end) · access ('moi-nguoi' | 'nhan-su')\npieces    passage_id → passages.id · part · text · embedding vector(4)</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>A rule appears once, however many of its pieces are near.</li>\n  <li>Nearest rule first.</li>\n</ul>",
-      "problemHtmlVi": "<p>Với vector câu hỏi <code>[0.05,0.6,0.75,0]</code>, tìm <strong>hai</strong> quy định gần nhất (quy định gần bằng mẩu gần nhất của nó) và trả về trọn vẹn từng quy định: <code>id</code>, và <code>full_text</code> gồm mọi mẩu theo đúng thứ tự, nối bằng một dấu cách.</p>\n<p><b>CSDL mẫu <code>saomai.sql</code></b>: chín quy định bịa của công ty Sao Mai, cắt thành mười mẩu. Vector chỉ có bốn con số và do người soạn đặt tay, để bạn dò được bằng mắt.</p>\n<pre>passages  id · title · source · valid_from · valid_to (NULL: open end) · access ('moi-nguoi' | 'nhan-su')\npieces    passage_id → passages.id · part · text · embedding vector(4)</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mỗi quy định chỉ xuất hiện một lần, dù bao nhiêu mẩu của nó nằm gần.</li>\n  <li>Quy định gần nhất đứng đầu.</li>\n</ul>",
+      "problemHtml": "<p>For the question vector <code>[0.06,0.55,0.8,0.02]</code> find the <strong>two</strong> nearest rules (a rule is as near as its nearest piece) and return each of them complete: <code>id</code>, and <code>full_text</code> with all its pieces in the right order, joined with one blank.</p>\n<p><b>Sample database <code>saomai.sql</code></b>: nine invented rules of the company Sao Mai in ten pieces. The vectors have only four numbers and were made up by hand, so that you can follow them.</p>\n<pre>passages  id · title · source · valid_from · valid_to (NULL: open end) · access ('moi-nguoi' | 'nhan-su')\npieces    passage_id → passages.id · part · text · embedding vector(4)</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>A rule appears once, however many of its pieces are near.</li>\n  <li>Nearest rule first.</li>\n</ul>",
+      "problemHtmlVi": "<p>Với vector câu hỏi <code>[0.06,0.55,0.8,0.02]</code>, tìm <strong>hai</strong> quy định gần nhất (quy định gần bằng mẩu gần nhất của nó) và trả về trọn vẹn từng quy định: <code>id</code>, và <code>full_text</code> gồm mọi mẩu theo đúng thứ tự, nối bằng một dấu cách.</p>\n<p><b>CSDL mẫu <code>saomai.sql</code></b>: chín quy định bịa của công ty Sao Mai, cắt thành mười mẩu. Vector chỉ có bốn con số và do người soạn đặt tay, để bạn dò được bằng mắt.</p>\n<pre>passages  id · title · source · valid_from · valid_to (NULL: open end) · access ('moi-nguoi' | 'nhan-su')\npieces    passage_id → passages.id · part · text · embedding vector(4)</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mỗi quy định chỉ xuất hiện một lần, dù bao nhiêu mẩu của nó nằm gần.</li>\n  <li>Quy định gần nhất đứng đầu.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -54,7 +54,7 @@
         {
           "name": "query.sql",
           "language": "sql",
-          "code": "SELECT passage_id AS id,\n       string_agg(text, ' ' ORDER BY part) AS full_text        -- all pieces, in their order\nFROM pieces\nGROUP BY passage_id\nORDER BY min(embedding <=> '[0.05,0.6,0.75,0]')                -- as near as its nearest piece\nLIMIT 2;\n"
+          "code": "SELECT passage_id AS id,\n       string_agg(text, ' ' ORDER BY part) AS full_text        -- all pieces, in their order\nFROM pieces\nGROUP BY passage_id\nORDER BY min(embedding <=> '[0.06,0.55,0.8,0.02]')                -- as near as its nearest piece\nLIMIT 2;\n"
         },
         {
           "name": "saomai.sql",
@@ -96,7 +96,7 @@
             "kiem": "ket-qua",
             "moTa": "A long rule with one good piece at the end|||Quy định dài có một mẩu hợp nằm ở cuối",
             "an": true,
-            "themCsdl": "INSERT INTO passages VALUES ('L-1', 'Dài', 'Thử', '2026-01-01', NULL, 'moi-nguoi'); INSERT INTO pieces VALUES ('L-1', 3, 'Mẩu ba.', '[0.05,0.6,0.75,0]'), ('L-1', 1, 'Mẩu một.', '[1,0,0,0]'), ('L-1', 2, 'Mẩu hai.', '[0,0,0,1]');",
+            "themCsdl": "INSERT INTO passages VALUES ('L-1', 'Dài', 'Thử', '2026-01-01', NULL, 'moi-nguoi'); INSERT INTO pieces VALUES ('L-1', 3, 'Mẩu ba.', '[0.06,0.55,0.8,0.02]'), ('L-1', 1, 'Mẩu một.', '[1,0,0,0]'), ('L-1', 2, 'Mẩu hai.', '[0,0,0,1]');",
             "thuTu": true,
             "mongDoi": {
               "cot": [
@@ -119,7 +119,7 @@
             "kiem": "ket-qua",
             "moTa": "Five near pieces of one rule do not push the second rule out|||Năm mẩu gần của một quy định không đẩy quy định thứ hai ra ngoài",
             "an": true,
-            "themCsdl": "INSERT INTO pieces SELECT 'LTG-2', n, 'thêm ' || n || '.', '[0.05,0.6,0.75,0]' FROM generate_series(3, 7) n;",
+            "themCsdl": "INSERT INTO pieces SELECT 'LTG-2', n, 'thêm ' || n || '.', '[0.06,0.55,0.8,0.02]' FROM generate_series(3, 7) n;",
             "thuTu": true,
             "mongDoi": {
               "cot": [

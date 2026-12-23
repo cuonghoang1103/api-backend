@@ -131,7 +131,7 @@ tests: { loai: 'sql', csdl: '<DDL + INSERT kiểu SQL Server — như DBscript.s
 
 - **`mongDoi` KHÔNG viết tay**: `codelab-xuat-de.mjs` chạy LỜI GIẢI qua đúng bộ chạy này trong Node (PGlite ghim bản, tự
   cài vào `~/.cache/cuongthai-pglite/<bản>` lần đầu — `scripts/codelab-sql-node.mjs`) rồi ghi bảng kết quả vào JSON.
-  Lời giải có cú pháp riêng một hệ ⇒ bộ xuất từ chối. `saiMau: ['SQL sai…']` (hoặc `{ 'Q3.sql': '…' }`) = các câu SAI
+  Lời giải có cú pháp riêng một hệ ⇒ bộ xuất từ chối. `dungMau: ['SQL đúng viết kiểu khác…']` (24/12/2026) phải đạt MỌI kiểm, không thì bộ xuất báo chấm oan: đề mới nào cũng nên có ít nhất một. `saiMau: ['SQL sai…']` (hoặc `{ 'Q3.sql': '…' }`) = các câu SAI
   mẫu (đúng lỗi trong `loiHayGap`) — bộ xuất chạy thử, mỗi câu phải trượt ≥ 1 kiểm (không ghi vào JSON).
 - **Mỗi kiểm cô lập**: `BEGIN` → dữ liệu mẫu → mã người học → kiểm → `ROLLBACK`; catalog lệch (COMMIT lén…) ⇒ dựng CSDL mới.
   Kiểm ẩn nên **đổi dữ liệu** (`themCsdl`) để bắt lời giải chép cứng.

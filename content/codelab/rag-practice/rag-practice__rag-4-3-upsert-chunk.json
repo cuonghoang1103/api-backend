@@ -130,7 +130,7 @@
           },
           {
             "kiem": "sau-lenh",
-            "moTa": "The second run writes nothing|||Chạy lần hai thì không ghi gì",
+            "moTa": "One row was rewritten, four rows in all|||Chỉ một dòng bị ghi lại, kho có bốn dòng",
             "kiemTra": "INSERT INTO incoming VALUES ('ST-5', 'Mới.', 'ee'); SELECT count(*) FILTER (WHERE saved > 1)::int AS rewritten, count(*)::int AS rows FROM stored",
             "mongDoi": {
               "cot": [
@@ -184,9 +184,9 @@
     {
       "title": "An empty folder must not empty the collection",
       "language": "python",
-      "difficulty": "HARD",
+      "difficulty": "MEDIUM",
       "estimatedMinutes": 20,
-      "points": 30,
+      "points": 20,
       "concepts": [
         "sync",
         "safety stop"

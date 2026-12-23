@@ -88,17 +88,17 @@
           },
           {
             "kiem": "sau-lenh",
-            "moTa": "Its text is still the official one|||Chữ của nó vẫn là chữ chính thức",
-            "kiemTra": "SELECT text, other FROM pieces WHERE passage_id = 'ST26-3'",
+            "moTa": "All the everyday words are found, and the official text is unchanged|||Tìm được đủ các từ ngày thường, và chữ chính thức còn nguyên",
+            "kiemTra": "SELECT text, words @@ to_tsquery('simple', 'đám & cưới & lấy & vợ & chồng') AS found FROM pieces WHERE passage_id = 'ST26-3'",
             "mongDoi": {
               "cot": [
                 "text",
-                "other"
+                "found"
               ],
               "hang": [
                 [
                   "Kết hôn được nghỉ 5 ngày, hưởng nguyên lương.",
-                  "đám cưới, lấy vợ, lấy chồng"
+                  true
                 ]
               ]
             }

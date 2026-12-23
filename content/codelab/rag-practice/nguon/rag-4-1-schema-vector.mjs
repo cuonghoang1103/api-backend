@@ -23,6 +23,9 @@ CREATE TABLE parts (
       chan(['A piece of an unknown rule', 'Mẩu của quy định không tồn tại'], "INSERT INTO parts VALUES ('X-9', 1, 'a', '[1,0,0,0]')", '23503', { an: true }),
       chan(['A piece without a vector', 'Mẩu không có vector'], "INSERT INTO parts (rule_id, part, text) VALUES ('ST26-2', 1, 'a')", '23502', { an: true }),
     ],
+    dung: [
+      `CREATE TABLE parts (rule_id text NOT NULL, part int NOT NULL, text text NOT NULL, embedding vector(4) NOT NULL, UNIQUE (rule_id, part), CONSTRAINT of_rule FOREIGN KEY (rule_id) REFERENCES rules ON DELETE CASCADE)`,
+    ],
     sai: ['CREATE TABLE parts (rule_id text NOT NULL REFERENCES rules(id), part int NOT NULL, text text NOT NULL, embedding vector(4) NOT NULL, PRIMARY KEY (rule_id, part))', 'CREATE TABLE parts (rule_id text NOT NULL REFERENCES rules(id) ON DELETE CASCADE, part int PRIMARY KEY, text text NOT NULL, embedding vector(4) NOT NULL)', 'CREATE TABLE parts (rule_id text NOT NULL, part int NOT NULL, text text NOT NULL, embedding vector(4) NOT NULL, PRIMARY KEY (rule_id, part))'],
     goiY: [['The primary key can consist of two columns: `PRIMARY KEY (rule_id, part)`.', 'Khoá chính có thể gồm hai cột: `PRIMARY KEY (rule_id, part)`.'], ['What happens to the pieces when a rule is deleted is said after `REFERENCES`.', 'Xoá quy định thì các mẩu ra sao: điều đó ghi ngay sau `REFERENCES`.']],
     loi: [['`REFERENCES` without `ON DELETE CASCADE`: deleting is refused, and somebody will write a program that forgets the vectors.', '`REFERENCES` mà thiếu `ON DELETE CASCADE`: lệnh xoá bị từ chối, và rồi sẽ có người viết chương trình xoá mà quên vector.'], ['`part` alone as primary key: there can be only one piece 1 in the whole company.', 'Chỉ lấy `part` làm khoá chính: cả công ty chỉ có được một mẩu số 1.']],

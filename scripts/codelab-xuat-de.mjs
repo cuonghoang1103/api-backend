@@ -141,6 +141,7 @@ function xuat(de, m) {
     ...(demoHtml ? { demoHtml } : {}),
     // SQL: câu SAI mẫu (lỗi hay gặp) — bộ xuất chạy thử, phải trượt ≥ 1 kiểm; KHÔNG ghi vào JSON
     ...(de.saiMau ? { __saiMau: de.saiMau } : {}),
+    ...(de.dungMau ? { __dungMau: de.dungMau } : {}),
     ...(de.py ? { __py: de.py } : {}),
   };
 }
@@ -190,7 +191,9 @@ for (const f of tepNguon) {
     const sqlNode = await import('./codelab-sql-node.mjs');
     const saiMau = ex.__saiMau;
     delete ex.__saiMau;
-    loiSql.set(ex, await sqlNode.dienMongDoiSql(ex, saiMau));
+    const dungMau = ex.__dungMau;
+    delete ex.__dungMau;
+    loiSql.set(ex, await sqlNode.dienMongDoiSql(ex, saiMau, dungMau));
     if (!ex.examplesJson.length) {
       const k = ex.testsJson.kiem.find((x) => !x.an && x.mongDoi?.cot);
       if (k) {

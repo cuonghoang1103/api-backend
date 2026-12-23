@@ -22,14 +22,14 @@
         "rag",
         "pgvector"
       ],
-      "problemHtml": "<p>Create the table <code>chunks</code>: <code>id</code> (whole number, primary key), <code>text</code>, <code>embedding</code> with <strong>3</strong> numbers, <code>valid_from</code> and <code>valid_to</code> (dates), <code>access</code> (text). The database shall refuse what could only be a mistake.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>All columns are required, except <code>valid_to</code> (empty: open end).</li>\n  <li>A last day before the first day must be refused.</li>\n  <li>Without a value <code>access</code> becomes <code>nhan-su</code>: whoever forgets the label must not publish a secret.</li>\n</ul>",
-      "problemHtmlVi": "<p>Tạo bảng <code>chunks</code>: <code>id</code> (số nguyên, khoá chính), <code>text</code>, <code>embedding</code> có <strong>3</strong> con số, <code>valid_from</code> và <code>valid_to</code> (ngày), <code>access</code> (chữ). Cơ sở dữ liệu phải từ chối những gì chỉ có thể là nhầm lẫn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mọi cột đều bắt buộc, trừ <code>valid_to</code> (trống: chưa có ngày hết).</li>\n  <li>Ngày hết trước ngày bắt đầu thì phải bị từ chối.</li>\n  <li>Không ghi gì thì <code>access</code> là <code>nhan-su</code>: ai quên nhãn thì cũng không làm lộ bí mật.</li>\n</ul>",
+      "problemHtml": "<p>Create the table <code>chunks</code> with these columns <strong>in this order</strong>: <code>id</code> (whole number, primary key; the loader writes the id itself), <code>text</code>, <code>embedding</code> with <strong>3</strong> numbers, <code>valid_from</code> and <code>valid_to</code> (dates), <code>access</code> (text). The database shall refuse what could only be a mistake.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>All columns are required, except <code>valid_to</code> (empty: open end).</li>\n  <li>A last day before the first day must be refused.</li>\n  <li>Without a value <code>access</code> becomes <code>nhan-su</code>: whoever forgets the label must not publish a secret.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tạo bảng <code>chunks</code> gồm các cột sau, <strong>theo đúng thứ tự này</strong>: <code>id</code> (số nguyên, khoá chính; người nạp tự ghi id), <code>text</code>, <code>embedding</code> có <strong>3</strong> con số, <code>valid_from</code> và <code>valid_to</code> (ngày), <code>access</code> (chữ). Cơ sở dữ liệu phải từ chối những gì chỉ có thể là nhầm lẫn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mọi cột đều bắt buộc, trừ <code>valid_to</code> (trống: chưa có ngày hết).</li>\n  <li>Ngày hết trước ngày bắt đầu thì phải bị từ chối.</li>\n  <li>Không ghi gì thì <code>access</code> là <code>nhan-su</code>: ai quên nhãn thì cũng không làm lộ bí mật.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "input": "An empty database. Your CREATE TABLE runs first, then the grader inserts one row without `access` and reads it back.|||Một CSDL trống. CREATE TABLE của bạn chạy trước, rồi máy chấm chèn một dòng không ghi `access` và đọc lại.",
           "output": "id | access  | open_end\n---+---------+---------\n1  | nhan-su | true    ",
           "explanation": "Expected result of check \"Without a label the row is closed\" (row order does not matter).|||Kết quả mong đợi của kiểm \"Không ghi nhãn thì dòng đó đóng\" (thứ tự dòng không quan trọng)."
         }
@@ -60,6 +60,10 @@
         "loai": "sql-pgvector",
         "csdl": "",
         "tepChinh": "query.sql",
+        "viDuVao": {
+          "en": "An empty database. Your CREATE TABLE runs first, then the grader inserts one row without `access` and reads it back.",
+          "vi": "Một CSDL trống. CREATE TABLE của bạn chạy trước, rồi máy chấm chèn một dòng không ghi `access` và đọc lại."
+        },
         "kiem": [
           {
             "kiem": "chay-duoc",

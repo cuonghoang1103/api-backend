@@ -20,8 +20,11 @@ RETURNING id;`,
     kiem: [
       kq(['Only new and changed rules are reported', 'Chỉ báo quy định mới và đã đổi']),
       sau(['State afterwards', 'Trạng thái sau đó'], 'SELECT id, body, print, saved FROM stored ORDER BY id', { thuTu: true }),
-      sau(['The second run writes nothing', 'Chạy lần hai thì không ghi gì'], "INSERT INTO incoming VALUES ('ST-5', 'Mới.', 'ee'); SELECT count(*) FILTER (WHERE saved > 1)::int AS rewritten, count(*)::int AS rows FROM stored"),
+      sau(['One row was rewritten, four rows in all', 'Chỉ một dòng bị ghi lại, kho có bốn dòng'], "INSERT INTO incoming VALUES ('ST-5', 'Mới.', 'ee'); SELECT count(*) FILTER (WHERE saved > 1)::int AS rewritten, count(*)::int AS rows FROM stored"),
       kqAn(['Changed back to the old text', 'Sửa trở lại chữ cũ'], "UPDATE stored SET print = 'bx', body = 'Cưới 6 ngày.' WHERE id = 'ST-3'"),
+    ],
+    dung: [
+      `INSERT INTO stored AS s (id, body, print) SELECT id, body, print FROM incoming ON CONFLICT (id) DO UPDATE SET (body, print, saved) = (EXCLUDED.body, EXCLUDED.print, s.saved + 1) WHERE s.print IS DISTINCT FROM EXCLUDED.print RETURNING s.id`,
     ],
     sai: ['INSERT INTO stored (id, body, print) SELECT id, body, print FROM incoming ON CONFLICT (id) DO UPDATE SET body = EXCLUDED.body, print = EXCLUDED.print, saved = stored.saved + 1 RETURNING id', 'INSERT INTO stored (id, body, print) SELECT id, body, print FROM incoming ON CONFLICT (id) DO NOTHING RETURNING id', 'INSERT INTO stored (id, body, print) SELECT id, body, print FROM incoming ON CONFLICT (id) DO UPDATE SET body = EXCLUDED.body, saved = stored.saved + 1 WHERE stored.print <> EXCLUDED.print RETURNING id'],
     goiY: [['Inside `DO UPDATE` the old row is called `stored`, the new one `EXCLUDED`.', 'Trong `DO UPDATE`, dòng cũ tên là `stored`, dòng mới tên là `EXCLUDED`.'], ['`DO UPDATE` may have a `WHERE` of its own. Rows that it refuses are not returned either.', '`DO UPDATE` có thể có `WHERE` riêng. Dòng bị nó loại thì cũng không được trả về.']],
@@ -29,7 +32,7 @@ RETURNING id;`,
     gt: ['`RETURNING` gives exactly the list for which new vectors have to be calculated. On an ordinary night it is empty, and the run is over in a moment.', '`RETURNING` trả đúng danh sách những quy định cần tính vector mới. Đêm bình thường danh sách này trống, và lượt chạy xong ngay.'],
   }),
   ham({
-    ten: ['An empty folder must not empty the collection', 'Thư mục trống không được làm trống kho'], kho: 'HARD', phut: 20, kn: ['sync', 'safety stop'],
+    ten: ['An empty folder must not empty the collection', 'Thư mục trống không được làm trống kho'], kho: 'MEDIUM', phut: 20, kn: ['sync', 'safety stop'],
     mo: ['`old` and `new` are dicts from the id of a rule to its fingerprint. Write `changes(old, new, yes=False)`: a dict with the sorted lists `"insert"`, `"update"` and `"delete"`.', '`old` và `new` là dict từ mã quy định tới dấu vân tay của nó. Viết `changes(old, new, yes=False)`: trả về dict gồm ba danh sách đã xếp `"insert"`, `"update"` và `"delete"`.'],
     yeu: [['If **more than half** of the old rules would disappear, raise `ValueError` with a text that contains both numbers, like `3 of 4 would vanish`.', 'Nếu **hơn một nửa** số quy định cũ sẽ biến mất thì ném `ValueError`, trong lời báo có cả hai con số, ví dụ `3 of 4 would vanish`.'], ['`yes=True` means: a person has looked at it. Then no error.', '`yes=True` nghĩa là đã có người xem. Khi đó không báo lỗi.']],
     dau: `def changes(old, new, yes=False):

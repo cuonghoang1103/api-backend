@@ -1,25 +1,6 @@
 import { ham, v, sau, ma, modun } from './_rag.mjs';
 
 export default modun('rag-3-2-index-hnsw-ivfflat', '3.2 The index, and what it loses', [
-  v({
-    ten: ['An index that is really used', 'Index mà truy vấn dùng được'], kho: 'MEDIUM', phut: 12, kn: ['HNSW', 'operator class'],
-    mo: ['All queries of the assistant order by `embedding <=> $1`. Create an HNSW index called `pieces_hnsw` on `pieces` that these queries can use, with 24 links for each point (`m`) and 100 candidates while building (`ef_construction`).', 'Mọi truy vấn của trợ lý đều xếp theo `embedding <=> $1`. Tạo index HNSW tên `pieces_hnsw` trên `pieces` mà các truy vấn đó dùng được, mỗi điểm 24 liên kết (`m`) và 100 ứng viên lúc dựng (`ef_construction`).'],
-    yeu: [['Type `hnsw`, on the column `embedding`.', 'Loại `hnsw`, trên cột `embedding`.'], ['The operator class must belong to `<=>`.', 'Lớp toán tử phải đi với `<=>`.']],
-    giai: `
-CREATE INDEX pieces_hnsw ON pieces
-USING hnsw (embedding vector_cosine_ops)      -- the class of <=>; vector_l2_ops belongs to <->
-WITH (m = 24, ef_construction = 100);`,
-    kiem: [
-      sau(['The plan of a cosine query names the index', 'Kế hoạch của truy vấn cosine có tên index'], `CREATE FUNCTION uses(q text) RETURNS boolean LANGUAGE plpgsql AS $f$ DECLARE line text; found boolean := false; BEGIN FOR line IN EXECUTE 'EXPLAIN (COSTS OFF) ' || q LOOP found := found OR line LIKE '%pieces_hnsw%'; END LOOP; RETURN found; END $f$; SET LOCAL enable_seqscan = off; SET LOCAL enable_sort = off; SELECT uses($q$SELECT passage_id FROM pieces ORDER BY embedding <=> '[1,0,0,0]' LIMIT 3$q$) AS used`),
-      sau(['Type and options', 'Loại và tham số'], "SELECT a.amname::text AS type, c.reloptions::text AS options FROM pg_class c JOIN pg_am a ON a.oid = c.relam WHERE c.relname = 'pieces_hnsw'"),
-      sau(['The search still finds the same', 'Tìm vẫn ra như cũ'], "SELECT passage_id FROM pieces ORDER BY embedding <=> '[1,0,0,0]' LIMIT 1", { an: true }),
-      ma(['No IVFFlat', 'Không dùng IVFFlat'], 'ivfflat', true),
-    ],
-    sai: ['CREATE INDEX pieces_hnsw ON pieces USING hnsw (embedding vector_l2_ops) WITH (m = 24, ef_construction = 100)', 'CREATE INDEX pieces_hnsw ON pieces USING hnsw (embedding vector_cosine_ops)', 'CREATE INDEX pieces_hnsw ON pieces USING ivfflat (embedding vector_cosine_ops)'],
-    goiY: [['Three classes for three operators: `vector_l2_ops` for `<->`, `vector_ip_ops` for `<#>`, `vector_cosine_ops` for `<=>`.', 'Ba lớp cho ba toán tử: `vector_l2_ops` cho `<->`, `vector_ip_ops` cho `<#>`, `vector_cosine_ops` cho `<=>`.'], ['The options stand at the end: `WITH (m = …, ef_construction = …)`.', 'Tham số đặt ở cuối: `WITH (m = …, ef_construction = …)`.']],
-    loi: [['Leaving out the class or taking `vector_l2_ops`: the index is built, needs space, and no query uses it. There is no warning.', 'Bỏ trống lớp hoặc dùng `vector_l2_ops`: index vẫn được dựng, tốn chỗ, và không truy vấn nào dùng. Không có cảnh báo nào.'], ['Believing that an index makes results better: it makes them faster and sometimes incomplete.', 'Tưởng index làm kết quả tốt hơn: nó làm nhanh hơn, và đôi khi thiếu.']],
-    gt: ['An index is sorted for exactly one kind of distance. Always look at the plan (`EXPLAIN`): it is the only place where a wrong operator class shows. The checker switches the full scan off, because with ten rows PostgreSQL would rightly not touch any index.', 'Một index chỉ xếp theo đúng một loại khoảng cách. Lúc nào cũng nên xem kế hoạch (`EXPLAIN`): đó là chỗ duy nhất lộ ra việc chọn sai lớp toán tử. Máy chấm tắt cách quét cả bảng, vì với mười dòng thì PostgreSQL đúng là không cần index nào.'],
-  }),
   ham({
     ten: ['How many true neighbours did the index keep?', 'Index giữ lại được bao nhiêu láng giềng thật?'], kho: 'EASY', phut: 10, kn: ['recall'],
     mo: ['`exact` holds for each question the ids that a full comparison gives, `fast` those of the index. Write `recall(exact, fast)`: the share of the exact results that the index has found, over all questions together, rounded to 3 places.', '`exact` là danh sách mã mà cách so hết trả về cho từng câu hỏi, `fast` là của index. Viết `recall(exact, fast)`: tỉ lệ kết quả đúng mà index tìm được, tính gộp mọi câu hỏi, làm tròn 3 chữ số.'],
@@ -62,5 +43,28 @@ WITH (m = 24, ef_construction = 100);`,
         return 1.0
     return round(sum(x in f for x, f in pairs) / len(pairs), 3)
 `]],
+  }),
+  v({
+    ten: ['An index that is really used', 'Index mà truy vấn dùng được'], kho: 'MEDIUM', phut: 12, kn: ['HNSW', 'operator class'],
+    mo: ['All queries of the assistant order by `embedding <=> $1`. Create an HNSW index called `pieces_hnsw` on `pieces` that these queries can use, with 24 links for each point (`m`) and 100 candidates while building (`ef_construction`).', 'Mọi truy vấn của trợ lý đều xếp theo `embedding <=> $1`. Tạo index HNSW tên `pieces_hnsw` trên `pieces` mà các truy vấn đó dùng được, mỗi điểm 24 liên kết (`m`) và 100 ứng viên lúc dựng (`ef_construction`).'],
+    yeu: [['Type `hnsw`, on the column `embedding`.', 'Loại `hnsw`, trên cột `embedding`.'], ['The operator class must belong to `<=>`.', 'Lớp toán tử phải đi với `<=>`.']],
+    giai: `
+CREATE INDEX pieces_hnsw ON pieces
+USING hnsw (embedding vector_cosine_ops)      -- the class of <=>; vector_l2_ops belongs to <->
+WITH (m = 24, ef_construction = 100);`,
+    kiem: [
+      sau(['The plan of a cosine query names the index', 'Kế hoạch của truy vấn cosine có tên index'], `CREATE FUNCTION uses(q text) RETURNS boolean LANGUAGE plpgsql AS $f$ DECLARE line text; found boolean := false; BEGIN FOR line IN EXECUTE 'EXPLAIN (COSTS OFF) ' || q LOOP found := found OR line LIKE '%pieces_hnsw%'; END LOOP; RETURN found; END $f$; SET LOCAL enable_seqscan = off; SET LOCAL enable_sort = off; SELECT uses($q$SELECT passage_id FROM pieces ORDER BY embedding <=> '[1,0,0,0]' LIMIT 3$q$) AS used`),
+      sau(['Type and options', 'Loại và tham số'], "SELECT a.amname::text AS type, (SELECT string_agg(x, ', ' ORDER BY x) FROM unnest(c.reloptions) x) AS options FROM pg_class c JOIN pg_am a ON a.oid = c.relam WHERE c.relname = 'pieces_hnsw'"),
+      sau(['The search still finds the same', 'Tìm vẫn ra như cũ'], "SELECT passage_id FROM pieces ORDER BY embedding <=> '[1,0,0,0]' LIMIT 1", { an: true }),
+      ma(['No IVFFlat', 'Không dùng IVFFlat'], 'ivfflat', true),
+    ],
+    dung: [
+      `CREATE INDEX pieces_hnsw ON pieces USING hnsw (embedding vector_cosine_ops) WITH (ef_construction = 100, m = 24)`,
+      `CREATE INDEX IF NOT EXISTS pieces_hnsw ON pieces USING HNSW (embedding vector_cosine_ops) WITH (ef_construction='100', m='24')`,
+    ],
+    sai: ['CREATE INDEX pieces_hnsw ON pieces USING hnsw (embedding vector_l2_ops) WITH (m = 24, ef_construction = 100)', 'CREATE INDEX pieces_hnsw ON pieces USING hnsw (embedding vector_cosine_ops)', 'CREATE INDEX pieces_hnsw ON pieces USING ivfflat (embedding vector_cosine_ops)'],
+    goiY: [['Three classes for three operators: `vector_l2_ops` for `<->`, `vector_ip_ops` for `<#>`, `vector_cosine_ops` for `<=>`.', 'Ba lớp cho ba toán tử: `vector_l2_ops` cho `<->`, `vector_ip_ops` cho `<#>`, `vector_cosine_ops` cho `<=>`.'], ['The options stand at the end: `WITH (m = …, ef_construction = …)`.', 'Tham số đặt ở cuối: `WITH (m = …, ef_construction = …)`.']],
+    loi: [['Leaving out the class or taking `vector_l2_ops`: the index is built, needs space, and no query uses it. There is no warning.', 'Bỏ trống lớp hoặc dùng `vector_l2_ops`: index vẫn được dựng, tốn chỗ, và không truy vấn nào dùng. Không có cảnh báo nào.'], ['Believing that an index makes results better: it makes them faster and sometimes incomplete.', 'Tưởng index làm kết quả tốt hơn: nó làm nhanh hơn, và đôi khi thiếu.']],
+    gt: ['An index is sorted for exactly one kind of distance. Always look at the plan (`EXPLAIN`): it is the only place where a wrong operator class shows. The checker switches the full scan off, because with ten rows PostgreSQL would rightly not touch any index.', 'Một index chỉ xếp theo đúng một loại khoảng cách. Lúc nào cũng nên xem kế hoạch (`EXPLAIN`): đó là chỗ duy nhất lộ ra việc chọn sai lớp toán tử. Máy chấm tắt cách quét cả bảng, vì với mười dòng thì PostgreSQL đúng là không cần index nào.'],
   }),
 ]);

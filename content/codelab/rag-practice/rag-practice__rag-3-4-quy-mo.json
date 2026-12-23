@@ -36,7 +36,7 @@
       ],
       "hintsJson": [
         "<code>embedding::halfvec(4)</code> converts one value.|||<code>embedding::halfvec(4)</code> đổi một giá trị.",
-        "<code>GENERATED ALWAYS AS (…) STORED</code>, as with the column of words in Lesson 5.2.|||<code>GENERATED ALWAYS AS (…) STORED</code>, như cột từ ở Bài 5.2."
+        "A generated column is written as <code>GENERATED ALWAYS AS (…) STORED</code>, behind its type.|||Cột sinh viết là <code>GENERATED ALWAYS AS (…) STORED</code>, đặt sau kiểu của cột."
       ],
       "starterCodeJson": [
         {
@@ -54,7 +54,7 @@
         {
           "name": "query.sql",
           "language": "sql",
-          "code": "ALTER TABLE pieces\n  ADD COLUMN small halfvec(4) GENERATED ALWAYS AS (embedding::halfvec(4)) STORED;\n\nSELECT passage_id, part,\n       pg_column_size(embedding) AS bytes_vector,      -- 8 bytes of head + 4 for each number\n       pg_column_size(small)     AS bytes_half         -- 8 bytes of head + 2 for each number\nFROM pieces\nWHERE passage_id = 'LTG-2'\nORDER BY part;\n"
+          "code": "ALTER TABLE pieces\n  ADD COLUMN small halfvec(4) GENERATED ALWAYS AS (embedding::halfvec(4)) STORED;\n\nSELECT passage_id, part,\n       pg_column_size(embedding) AS bytes_vector,      -- 5 bytes of head + 4 for each number\n       pg_column_size(small)     AS bytes_half         -- 5 bytes of head + 2 for each number\nFROM pieces\nWHERE passage_id = 'LTG-2'\nORDER BY part;\n"
         },
         {
           "name": "saomai.sql",
@@ -154,7 +154,7 @@
           "loi": "Filling the column once with <code>UPDATE</code>: tomorrow’s rules have an empty <code>small</code>, and the search does not find them.|||Điền cột một lần bằng <code>UPDATE</code>: quy định ngày mai có <code>small</code> trống, và khâu tìm không thấy nó."
         },
         {
-          "loi": "Expecting exactly half: every value carries 8 bytes of head. With 384 numbers that no longer matters (1,544 and 776).|||Chờ đúng một nửa: mỗi giá trị còn mang 8 byte phần đầu. Với 384 con số thì chuyện đó không đáng kể nữa (1.544 và 776)."
+          "loi": "Expecting exactly half: every value carries a head, 5 bytes for a short value like these, 8 for a long one. With 384 numbers that no longer matters (1,544 and 776).|||Chờ đúng một nửa: giá trị nào cũng mang phần đầu, 5 byte với giá trị ngắn như ở đây, 8 byte với giá trị dài. Với 384 con số thì chuyện đó không đáng kể nữa (1.544 và 776)."
         }
       ],
       "glossaryJson": []

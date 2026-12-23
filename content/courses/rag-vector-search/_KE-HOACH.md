@@ -51,7 +51,7 @@ Kế hoạch đầy đủ, bảng ranh giới với khoá khác và lý do chọ
 | Chương 10 | xong 24/12/2026, đã soát (sửa cùng ngày) |
 | Chương 11 | xong 24/12/2026, đã soát (sửa cùng ngày) |
 | Chương 12 (kèm đề cuối khoá 40 câu, thêm bài 12.6) | xong 24/12/2026, đã soát (sửa cùng ngày) |
-| Code Lab `rag-practice` | xong 24/12/2026, chờ soát: 38 bài học, 42 đề (19 SQL có pgvector, 23 Python); máy chấm mới `sql-pgvector`, xem `content/codelab/README.md` mục 3b″ |
+| Code Lab `rag-practice` | xong 24/12/2026, đã soát (sửa cùng ngày): 38 bài học, 42 đề (19 SQL có pgvector, 23 Python); máy chấm mới `sql-pgvector`, xem `content/codelab/README.md` mục 3b″ |
 
 ## Chưa kiểm
 

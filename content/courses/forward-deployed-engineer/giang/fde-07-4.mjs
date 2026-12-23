@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-07-4.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-07-4', 'No step backwards', 'Không để tụt lùi', [
+  [1, 'No step backwards', 'Không để tụt lùi',
+    '<p>Tuesday, 11:20. He is the boss, he means well, and it takes ten seconds. What do you do in the next ten minutes?</p>',
+    '<p>11:20 thứ Ba. Anh là sếp, ý thì tốt, và bạn chỉ mất mười giây. Mười phút tiếp theo bạn làm gì?</p>'],
+  [2, 'The roof leaks', 'Mái nhà dột',
+    '<p>⏸ When did you last repair one thing and break another?</p>',
+    '<p>⏸ Lần gần nhất bạn sửa chỗ này mà hỏng chỗ khác là khi nào?</p>'],
+  [3, 'One command, three questions', 'Một lệnh, ba câu hỏi',
+    '<p>The output: all 7 old mistakes are right, 9 repaired, 1 broken, by chance only in 2 per cent of all cases, 5 per cent with a mistake, ceiling 15. Cho lên means: let it go live. The ceiling was agreed with Hanh before the measurement.</p>',
+    '<p>7 ca từng sai đều đúng, sửa được 9, làm hỏng 1, tình cờ mà được vậy chỉ 2 phần trăm, câu có lỗi 5 phần trăm trên mức trần 15. Mức trần đã hẹn với chị Hạnh từ trước khi đo.</p>'],
+  [4, 'Mr Dung’s sentence walks through the gate', 'Câu của anh Dũng đi qua cửa',
+    '<p>40 of 40, better than anything before. Most teams would switch it on now.</p>',
+    '<p>40 trên 40, tốt hơn mọi thứ từng làm. Tới đây thì phần lớn các nhóm sẽ cho lên luôn.</p>'],
+  [5, 'Give the mistake a name', 'Đặt tên cho cái lỗi',
+    '<p>The outputs: the AI judge finds 52 per cent untrue, ceiling 15: not allowed. With the new rule “promises soon”: only 3 of 7 old mistakes are right, 1 repaired, 25 broken, 65 per cent with a mistake.</p>',
+    '<p>Có thêm luật “hứa sớm”: ca từng sai chỉ còn đúng 3 trên 7, sửa được 1 mà làm hỏng 25, câu có lỗi 65 phần trăm.</p>'],
+  [6, 'Telling the boss', 'Nói với ông chủ',
+    '<p>Practise it: let CuongMini play Mr Dung, cheerful and in a hurry. You lose if you say a percentage.</p>',
+    '<p>Tập nói: nhờ CuongMini đóng vai anh Dũng, vui vẻ và đang vội. Bạn thua nếu nói ra một con số phần trăm.</p>'],
+  [7, 'A gate you must remember is no gate', 'Cửa mà phải nhớ mới chạy thì không phải cửa',
+    '<p>The date of the next check belongs into Khoa’s calendar, not into yours.</p>',
+    '<p>Ngày kiểm lần tới ghi vào lịch của anh Khoa, không phải lịch của bạn.</p>'],
+  [8, 'Practice: a fair comparison?', 'Thực hành: so vậy có công bằng không?',
+    '<p>Other messages? Another model since October? Did the author read the fifty while writing? Run both today, on the same messages, one by one.</p>',
+    '<p>Có phải cùng 50 tin không? Nhà cung cấp đã đổi mô hình chưa? Người viết có đọc 50 tin đó trong lúc viết không? Hãy chạy cả hai hôm nay, trên cùng những tin đó, so từng tin.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next, 7.5: three days to test, and the customer signs.</p>',
+    '<p>Bài 7.5: ba ngày để kiểm, rồi khách ký.</p>'],
+]);

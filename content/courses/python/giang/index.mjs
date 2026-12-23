@@ -42,6 +42,15 @@ import py_06_7 from './py-06-7.mjs';
 import py_06_8 from './py-06-8.mjs';
 import py_07_1 from './py-07-1.mjs';
 import py_07_2 from './py-07-2.mjs';
+import py_07_3 from './py-07-3.mjs';
+import py_07_4 from './py-07-4.mjs';
+import py_07_5 from './py-07-5.mjs';
+import py_08_1 from './py-08-1.mjs';
+import py_08_2 from './py-08-2.mjs';
+import py_08_3 from './py-08-3.mjs';
+import py_08_4 from './py-08-4.mjs';
+import py_08_5 from './py-08-5.mjs';
+import py_08_6 from './py-08-6.mjs';
 
 export const GIANG = {
   'py-0-1-cai-dat': py_00_1,
@@ -87,4 +96,13 @@ export const GIANG = {
   'py-6-8-lab': py_06_8,
   'py-7-1-pytest-co-ban': py_07_1,
   'py-7-2-fixture': py_07_2,
+  'py-7-3-parametrize': py_07_3,
+  'py-7-4-mock-pytest': py_07_4,
+  'py-7-5-lab': py_07_5,
+  'py-8-1-requests-httpx': py_08_1,
+  'py-8-2-loi-http': py_08_2,
+  'py-8-3-xac-thuc-api': py_08_3,
+  'py-8-4-httpx-async': py_08_4,
+  'py-8-5-phan-trang-han-muc': py_08_5,
+  'py-8-6-lab': py_08_6,
 };

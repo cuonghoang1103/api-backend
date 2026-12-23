@@ -195,8 +195,8 @@ feed of instant thumbnails feels fast even though nothing has loaded.
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — HTTP Range requests</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/HTTP/Range_requests — 206, Content-Range, Accept-Ranges.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — video element attributes</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/HTML/Element/video — preload, poster, playsinline.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Apple — HLS overview</span><span class="lc-sub">developer.apple.com/streaming — cái mà HLS được thiết kế để giải quyết.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Object Storage course — Chapter 3</span><span class="lc-sub">Cache-Control, immutable, và vì sao key có timestamp làm cho cache vĩnh viễn an toàn.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Apple — HLS overview</span><span class="lc-sub">developer.apple.com/streaming — what HLS was designed to solve.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Object Storage course — Chapter 3</span><span class="lc-sub">Cache-Control, immutable, and why a key with a timestamp makes caching forever safe.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 7 · Bài 7.1</span>
@@ -604,10 +604,10 @@ and 369 of 370 segments returned 200.
 <ul><li>HLS is just a text playlist pointing at short segments fetched over plain HTTP.</li><li>No special server or protocol — ordinary GETs, cacheable on a CDN.</li><li>Reading one manifest removes the mystique and shows where ops problems live.</li><li>Segment length trades startup latency against request overhead.</li><li>Correct cache headers on the manifest vs the segments are where live HLS usually breaks.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 8216 — HTTP Live Streaming</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc8216 — mọi thẻ EXT-X, viết dễ đọc bất ngờ.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 8216 — HTTP Live Streaming</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc8216 — every EXT-X tag, surprisingly readable.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">FFmpeg — HLS muxer</span><span class="lc-sub">ffmpeg.org/ffmpeg-formats.html#hls-2 — hls_time, hls_flags, var_stream_map.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">hls.js</span><span class="lc-sub">github.com/video-dev/hls.js — MSE cho mọi trình duyệt không phải Safari.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 6381 — codecs parameter</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc6381 — chuỗi avc1.640028 nghĩa là gì.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">hls.js</span><span class="lc-sub">github.com/video-dev/hls.js — MSE for every browser that is not Safari.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 6381 — codecs parameter</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc6381 — what the string avc1.640028 means.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 7 · Bài 7.2</span>

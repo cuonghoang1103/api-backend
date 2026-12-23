@@ -200,7 +200,7 @@ raw                                           Content-Disposition:
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">OWASP — Unrestricted File Upload</span><span class="lc-sub">owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload — the SVG/stored-XSS class.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">DOMPurify — SVG profile</span><span class="lc-sub">github.com/cure53/DOMPurify — <code>USE_PROFILES: { svg: true }</code> and its bypass history.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Content-Security-Policy</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy — <code>default-src 'none'</code> on a media origin.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/uploadService.ts</span><span class="lc-sub"><code>DANGEROUS_MIME</code> / <code>DANGEROUS_EXT</code> / <code>assertSafeUploadType()</code> — hai cổng độc lập.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/uploadService.ts</span><span class="lc-sub"><code>DANGEROUS_MIME</code> / <code>DANGEROUS_EXT</code> / <code>assertSafeUploadType()</code> — two independent gates.</span></span></div>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-10-3-kiem-file-that" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
   <span class="lc-body"><span class="lc-title">Applied in Node.js — lesson 10.3: Never trust the file</span><span class="lc-sub">The Node.js course uploads the same kind of weaponised SVG through a real multer server: the extension and client-MIME checks pass it, file-type says "not recognised" (blocked by luck, not by design), and sharp decodes it into an 80×80 WebP with no onload. It also measures a GIF/HTML polyglot, a JPEG with a script tail, a 758 KB decompression bomb and EXIF/GPS.</span></span>
@@ -616,7 +616,7 @@ The GIF is under ~50 KB                      The conversion saves bytes
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — animated images</span><span class="lc-sub">sharp.pixelplumbing.com/api-constructor — the <code>animated</code> and <code>pages</code> options.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Google — Animated WebP</span><span class="lc-sub">developers.google.com/speed/webp/docs/riff_container#animation — container format and inter-frame prediction.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Replace GIFs with video</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/Media/Formats/Video_codecs — why long GIFs should be MP4.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/imageOptimizer.ts</span><span class="lc-sub">Comment &quot;Animated GIF: converted to animated WebP via Sharp's built-in animation support.&quot;</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/imageOptimizer.ts</span><span class="lc-sub">Comment &quot;Animated GIF: converted to animated WebP via Sharp's built-in animation support.&quot;</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.2</span>
@@ -1017,7 +1017,7 @@ export function formatSavings(originalSize, optimizedSize) {
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — output options</span><span class="lc-sub">sharp.pixelplumbing.com/api-output — every quality/effort parameter per format.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Google — WebP compression study</span><span class="lc-sub">developers.google.com/speed/webp/docs/webp_study — the original size-vs-quality measurements.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">mozjpeg</span><span class="lc-sub">github.com/mozilla/mozjpeg — the encoder behind <code>jpeg({ mozjpeg: true })</code>.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/imageOptimizer.ts</span><span class="lc-sub"><code>WEBP_QUALITY = 80</code>, <code>effort: 4</code>, và <code>formatSavings()</code> với nhánh <code>LARGER</code>.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/imageOptimizer.ts</span><span class="lc-sub"><code>WEBP_QUALITY = 80</code>, <code>effort: 4</code>, and <code>formatSavings()</code> with the branch <code>LARGER</code>.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.3</span>

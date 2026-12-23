@@ -228,7 +228,7 @@ need to think about it again.
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Node.js — child_process</span><span class="lc-sub">nodejs.org/api/child_process.html — exec vs execFile vs spawn, and the maxBuffer note.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">OWASP — Command Injection</span><span class="lc-sub">owasp.org/www-community/attacks/Command_Injection — the class, and why allowlists beat escaping.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">CWE-78 — OS Command Injection</span><span class="lc-sub">cwe.mitre.org/data/definitions/78.html — &quot;argument vector&quot; listed as the primary mitigation.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/services/video.service.ts</span><span class="lc-sub">Cả hai hàm giờ dùng <code>execFileAsync</code>; comment SECURITY ghi lại đúng payload.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/services/video.service.ts</span><span class="lc-sub">Both functions now use <code>execFileAsync</code>; the SECURITY comment records the exact payload.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Bài 3.1</span>
@@ -670,7 +670,7 @@ export async function isVideoThumbnailingAvailable() {
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">FFmpeg — Seeking</span><span class="lc-sub">trac.ffmpeg.org/wiki/Seeking — input vs output seeking, and the accuracy trade.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">FFmpeg — Protocols</span><span class="lc-sub">ffmpeg.org/ffmpeg-protocols.html — http, Range support, and <code>-protocol_whitelist</code>.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">FFmpeg — thumbnail filter</span><span class="lc-sub">ffmpeg.org/ffmpeg-filters.html#thumbnail — how it scores candidate frames.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/services/video.service.ts</span><span class="lc-sub">Cả hai đường trích thumbnail, ngữ nghĩa non-fatal, và probe <code>isVideoThumbnailingAvailable()</code>.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/services/video.service.ts</span><span class="lc-sub">Both thumbnail paths, the non-fatal semantics, and the probe <code>isVideoThumbnailingAvailable()</code>.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Bài 3.2</span>

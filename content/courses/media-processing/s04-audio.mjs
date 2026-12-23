@@ -241,7 +241,7 @@ through 64 KB at a time.
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Node.js — child_process.spawn</span><span class="lc-sub">nodejs.org/api/child_process.html#child_processspawncommand-args-options — stdio config and the error/close event pair.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">FFmpeg — pipe protocol</span><span class="lc-sub">ffmpeg.org/ffmpeg-protocols.html#pipe — pipe:0 / pipe:1 and the seekability caveat.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">mpg123 manual</span><span class="lc-sub">mpg123.de/mpg123.1.html — <code>-s</code> (stdout), <code>-r</code> (rate), and why it is 1.5 MB.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/services/makerlab/audio.ts</span><span class="lc-sub">Chuỗi decoder, cờ <code>missing</code>, timeout SIGKILL, và lý do mpg123 đứng trước ffmpeg.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/services/makerlab/audio.ts</span><span class="lc-sub">The decoder chain, the flag <code>missing</code>, the SIGKILL timeout, and why mpg123 comes before ffmpeg.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.1</span>
@@ -716,7 +716,7 @@ After the fix:   Input Integrated:  -14.1 LUFS   ← normalized</code></pre>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">EBU R128 — Loudness normalisation</span><span class="lc-sub">tech.ebu.ch/docs/r/r128.pdf — the standard, LUFS/LU definitions, and gating.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">FFmpeg — loudnorm filter</span><span class="lc-sub">ffmpeg.org/ffmpeg-filters.html#loudnorm — every parameter, and the two-pass procedure.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Spotify — Loudness normalization</span><span class="lc-sub">support.spotify.com/article/loudness-normalization — where the -14 LUFS target comes from.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/services/ffmpeg.service.ts</span><span class="lc-sub">Hai lượt loudnorm, mục tiêu qua env, và comment ghi lại chính bug khoảng trắng này.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/services/ffmpeg.service.ts</span><span class="lc-sub">Two-pass loudnorm, targets read from env, and the comment recording this very whitespace bug.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.2</span>
@@ -1170,7 +1170,7 @@ with the upgrade path left open.
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Opus — codec comparison</span><span class="lc-sub">opus-codec.org/comparison — bitrate vs quality against MP3/AAC/Vorbis.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Xiph — 24/192 Music Downloads are Silly</span><span class="lc-sub">people.xiph.org/~xiphmont/demo/neil-young.html — why higher sample rates buy nothing audible.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">OpenAI Whisper — audio requirements</span><span class="lc-sub">github.com/openai/whisper — the 16 kHz mono expectation.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/services/makerlab/audio.ts</span><span class="lc-sub"><code>PCM_SAMPLE_RATE = 16_000</code> và lập luận MP3-vs-PCM cho ESP32.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/services/makerlab/audio.ts</span><span class="lc-sub"><code>PCM_SAMPLE_RATE = 16_000</code> and the MP3-vs-PCM reasoning for the ESP32.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.3</span>

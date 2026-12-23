@@ -155,7 +155,7 @@ curl -sI "https://media.cuongthai.com/path/to/file.webp" \\
 <ul><li>Media failures rarely occur where they show — the cause is often modules away.</li><li>Keep a reverse index: symptom to likely cause to one confirming command.</li><li>Confirm before changing code; the confirming command is usually cheap (metadata, curl -I).</li><li>Sideways photo is a missing rotate; silent GIF is the animated option; frozen stream is a cache header.</li><li>Growing your own index turns repeat incidents into one-minute diagnoses.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">FFmpeg — ffprobe</span><span class="lc-sub">ffmpeg.org/ffprobe.html — mọi trường show_entries dùng ở trên.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">FFmpeg — ffprobe</span><span class="lc-sub">ffmpeg.org/ffprobe.html — every show_entries field used above.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — metadata()</span><span class="lc-sub">sharp.pixelplumbing.com/api-input#metadata — orientation, pages, format.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — HTTP headers reference</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/HTTP/Headers — Content-Type, Cache-Control, Accept-Ranges.</span></span></div>
 </div>
@@ -449,9 +449,9 @@ expect(outMeta.pages).toBe(48)                    // frames survived
 <ul><li>Crashes get fixed fast; HTTP-200 bugs can live in production forever.</li><li>Both real repo defects found here were of the silent-success kind.</li><li>Dashboards stay green because nothing threw — add invariant assertions.</li><li>Log or measure the one number (frame count, LUFS) that exposes the no-op.</li><li>Post-conditions turn silent successes into loud, fixable failures.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/services/ffmpeg.service.ts</span><span class="lc-sub">Đường dự phòng loudnorm — đúng về ý định, nhưng không được đếm.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/services/video.service.ts</span><span class="lc-sub">Ngữ nghĩa non-fatal của thumbnail, và vì sao nó khiến việc khai thác trở nên vô hình.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/imageOptimizer.ts</span><span class="lc-sub"><code>formatSavings()</code> — một khẳng định trên thuộc tính output, vốn đã có sẵn trong kho.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/services/ffmpeg.service.ts</span><span class="lc-sub">The loudnorm fallback path — right in intent, but never counted.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/services/video.service.ts</span><span class="lc-sub">The non-fatal semantics of thumbnails, and why they make operating the feature blind.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/imageOptimizer.ts</span><span class="lc-sub"><code>formatSavings()</code> — an assertion on a property of the output, already in the repository.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.2</span>

@@ -1446,18 +1446,18 @@ ${AV(`C — 10`, `hai giá trị ở mỗi biên trong năm biên.`)}`],
 <table>
 <thead><tr><th>Condition</th><th>Valid partitions</th><th>Tag</th><th>Invalid partitions</th><th>Tag</th><th>Valid boundaries</th><th>Tag</th><th>Invalid boundaries</th><th>Tag</th></tr></thead>
 <tbody>
-<tr><td rowspan="5">Tên quyết định kiểm tra</td><td>50–255 chars</td><td>VP1</td><td>&lt; 50 chars</td><td>IP1</td><td>50 chars</td><td>VB1</td><td>49 chars</td><td>IB1</td></tr>
+<tr><td rowspan="5">Decision name (Tên quyết định kiểm tra)</td><td>50–255 chars</td><td>VP1</td><td>&lt; 50 chars</td><td>IP1</td><td>50 chars</td><td>VB1</td><td>49 chars</td><td>IB1</td></tr>
 <tr><td>1st char not a digit</td><td>VP2</td><td>&gt; 255 chars</td><td>IP2</td><td>255 chars</td><td>VB2</td><td>256 chars</td><td>IB2</td></tr>
 <tr><td>letters/digits only</td><td>VP3</td><td>1st char is a digit</td><td>IP3</td><td></td><td></td><td>0 chars (empty)</td><td>IB3</td></tr>
 <tr><td></td><td></td><td>contains a special char</td><td>IP4</td><td></td><td></td><td></td><td></td></tr>
 <tr><td></td><td></td><td>contains a blank</td><td>IP5</td><td></td><td></td><td></td><td></td></tr>
-<tr><td rowspan="2">Chi tiết</td><td>1–10,000 chars</td><td>VP4</td><td>&gt; 10,000 chars</td><td>IP6</td><td>1 char</td><td>VB3</td><td>10,001 chars</td><td>IB4</td></tr>
+<tr><td rowspan="2">Details (Chi tiết)</td><td>1–10,000 chars</td><td>VP4</td><td>&gt; 10,000 chars</td><td>IP6</td><td>1 char</td><td>VB3</td><td>10,001 chars</td><td>IB4</td></tr>
 <tr><td></td><td></td><td></td><td></td><td>10,000 chars</td><td>VB4</td><td>0 chars (empty)</td><td>IB5</td></tr>
-<tr><td>Trường kiểm tra</td><td>a school selected</td><td>VP5</td><td>default "Chọn trường để kiểm tra"</td><td>IP7</td><td></td><td></td><td></td><td></td></tr>
-<tr><td>Tài liệu công văn</td><td>≥ 1 document</td><td>VP6</td><td>no document</td><td>IP8</td><td>1 document</td><td>VB5</td><td>0 documents</td><td>IB6</td></tr>
-<tr><td rowspan="2">Tên tài liệu</td><td>10–100 chars</td><td>VP7</td><td>&lt; 10 chars</td><td>IP9</td><td>10 chars</td><td>VB6</td><td>9 chars</td><td>IB7</td></tr>
+<tr><td>School to inspect (Trường kiểm tra)</td><td>a school selected</td><td>VP5</td><td>default "Chọn trường để kiểm tra"</td><td>IP7</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Official documents (Tài liệu công văn)</td><td>≥ 1 document</td><td>VP6</td><td>no document</td><td>IP8</td><td>1 document</td><td>VB5</td><td>0 documents</td><td>IB6</td></tr>
+<tr><td rowspan="2">Document name (Tên tài liệu)</td><td>10–100 chars</td><td>VP7</td><td>&lt; 10 chars</td><td>IP9</td><td>10 chars</td><td>VB6</td><td>9 chars</td><td>IB7</td></tr>
 <tr><td></td><td></td><td>&gt; 100 chars</td><td>IP10</td><td>100 chars</td><td>VB7</td><td>101 chars · 0 chars (empty)</td><td>IB8 · IB9</td></tr>
-<tr><td rowspan="2">Mã tài liệu</td><td>3–10 chars</td><td>VP8</td><td>&lt; 3 chars</td><td>IP11</td><td>3 chars</td><td>VB8</td><td>2 chars</td><td>IB10</td></tr>
+<tr><td rowspan="2">Document code (Mã tài liệu)</td><td>3–10 chars</td><td>VP8</td><td>&lt; 3 chars</td><td>IP11</td><td>3 chars</td><td>VB8</td><td>2 chars</td><td>IB10</td></tr>
 <tr><td></td><td></td><td>&gt; 10 chars</td><td>IP12</td><td>10 chars</td><td>VB9</td><td>11 chars · 0 chars (empty)</td><td>IB11 · IB12</td></tr>
 <tr><td>File size</td><td>≤ 10 MB</td><td>VP9</td><td>&gt; 10 MB</td><td>IP13</td><td>10 MB = 10,485,760 B</td><td>VB10</td><td>10,485,761 B</td><td>IB13</td></tr>
 </tbody>
@@ -1467,24 +1467,24 @@ ${AV(`C — 10`, `hai giá trị ở mỗi biên trong năm biên.`)}`],
 <thead><tr><th>#</th><th>Description (only what differs from the "good" data of test 1)</th><th>Expected result</th><th>TAG</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>Name = 50 chars, starts with a letter, letters/digits only · Chi tiết = 1 char · school chosen · 1 document: Tên tài liệu 10 chars, Mã 3 chars, file exactly 10 MB</td><td>"Tạo quyết định kiểm tra thành công", decision listed</td><td>VP1–VP9, VB1, VB3, VB5, VB6, VB8, VB10</td></tr>
-<tr><td>2</td><td>Name = 255 chars · Chi tiết = 10,000 chars · 2 documents: Tên tài liệu 100 chars, Mã 10 chars, file 2 MB</td><td>Created successfully</td><td>VB2, VB4, VB7, VB9</td></tr>
+<tr><td>2</td><td>Name = 255 chars · Details = 10,000 chars · 2 documents: document name 100 chars, code 10 chars, file 2 MB</td><td>Created successfully</td><td>VB2, VB4, VB7, VB9</td></tr>
 <tr><td>3</td><td>Name = 49 chars</td><td>Error: name must be 50–255 characters; nothing saved</td><td>IP1, IB1</td></tr>
 <tr><td>4</td><td>Name = 256 chars</td><td>Same length error</td><td>IP2, IB2</td></tr>
-<tr><td>5</td><td>Chi tiết = 10,001 chars</td><td>Error: details must not exceed 10,000 characters</td><td>IP6, IB4</td></tr>
-<tr><td>6</td><td>Tên tài liệu = 9 chars</td><td>Error: document name must be 10–100 characters</td><td>IP9, IB7</td></tr>
-<tr><td>7</td><td>Tên tài liệu = 101 chars</td><td>Same error</td><td>IP10, IB8</td></tr>
-<tr><td>8</td><td>Mã tài liệu = 2 chars</td><td>Error: document code must be 3–10 characters</td><td>IP11, IB10</td></tr>
-<tr><td>9</td><td>Mã tài liệu = 11 chars</td><td>Same error</td><td>IP12, IB11</td></tr>
+<tr><td>5</td><td>Details = 10,001 chars</td><td>Error: details must not exceed 10,000 characters</td><td>IP6, IB4</td></tr>
+<tr><td>6</td><td>Document name = 9 chars</td><td>Error: document name must be 10–100 characters</td><td>IP9, IB7</td></tr>
+<tr><td>7</td><td>Document name = 101 chars</td><td>Same error</td><td>IP10, IB8</td></tr>
+<tr><td>8</td><td>Document code = 2 chars</td><td>Error: document code must be 3–10 characters</td><td>IP11, IB10</td></tr>
+<tr><td>9</td><td>Document code = 11 chars</td><td>Same error</td><td>IP12, IB11</td></tr>
 <tr><td>10</td><td>File = 10,485,761 bytes</td><td>Error: each file must not exceed 10 MB</td><td>IP13, IB13</td></tr>
 <tr><td>11</td><td>Name empty</td><td>Error: name is required</td><td>IB3</td></tr>
 <tr><td>12</td><td>Name starts with a digit ("1QuyetDinh…", 60 chars)</td><td>Error: first character must not be a number</td><td>IP3</td></tr>
 <tr><td>13</td><td>Name contains "@"</td><td>Error: no special characters</td><td>IP4</td></tr>
 <tr><td>14</td><td>Name contains a blank</td><td>Error: no blanks</td><td>IP5</td></tr>
-<tr><td>15</td><td>Chi tiết empty</td><td>Error: details are required</td><td>IB5</td></tr>
+<tr><td>15</td><td>Details empty</td><td>Error: details are required</td><td>IB5</td></tr>
 <tr><td>16</td><td>School left at "Chọn trường để kiểm tra"</td><td>Error: please select a school</td><td>IP7</td></tr>
 <tr><td>17</td><td>No document attached</td><td>Error: at least one document is required</td><td>IP8, IB6</td></tr>
-<tr><td>18</td><td>Tên tài liệu empty</td><td>Error: document name is required</td><td>IB9</td></tr>
-<tr><td>19</td><td>Mã tài liệu empty</td><td>Error: document code is required</td><td>IB12</td></tr>
+<tr><td>18</td><td>Document name empty</td><td>Error: document name is required</td><td>IB9</td></tr>
+<tr><td>19</td><td>Document code empty</td><td>Error: document code is required</td><td>IB12</td></tr>
 </tbody>
 </table>
 <p class="nhan">Why these 10 first?</p>

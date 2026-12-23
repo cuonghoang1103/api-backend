@@ -695,16 +695,16 @@ ${numbered(FA23_Q2)}
 <p><em>Notes: please feel free to include any assumptions needed for your answers to be clearer and more accurate.</em></p></div>`,
     bi(`<p><strong>The screenshot</strong> (image 3 of the .docx): the web app of a school-inspection authority.</p>
 <h4>Left menu</h4>
-<p>Dashboard · Danh sách trường · <strong>Thanh tra</strong> (selected) · Danh sách người dùng · Kế hoạch kiểm tra · Kế hoạch thực hiện · Báo cáo · Kết luận · Hỗ trợ · Đăng xuất.</p>
+<p>Dashboard · School list (Danh sách trường) · <strong>Thanh tra</strong> (Inspection, selected) · User list (Danh sách người dùng) · Inspection plan (Kế hoạch kiểm tra) · Implementation plan (Kế hoạch thực hiện) · Report (Báo cáo) · Conclusion (Kết luận) · Support (Hỗ trợ) · Log out (Đăng xuất).</p>
 <h4>Main panel "Tạo mới quyết định kiểm tra"</h4>
 <ul>
-<li><strong><em>Tên quyết định kiểm tra</em></strong> — a one-line text box.</li>
-<li><strong><em>Chi tiết</em></strong> — a multi-line box.</li>
-<li><strong><em>Trường kiểm tra</em></strong> — a dropdown (showing "Trường mầm non Ánh Sao").</li>
-<li><strong><em>Tài liệu công văn</em></strong> — two rows of [Tên tài liệu] [Mã tài liệu] [Tên file | Tải lên]; only the second row has a red trash icon.</li>
-<li><strong><em>Thêm công văn</em></strong> — a button to add rows.</li>
+<li><strong><em>Decision name (Tên quyết định kiểm tra)</em></strong> — a one-line text box.</li>
+<li><strong><em>Details (Chi tiết)</em></strong> — a multi-line box.</li>
+<li><strong><em>School to inspect (Trường kiểm tra)</em></strong> — a dropdown (showing "Trường mầm non Ánh Sao").</li>
+<li><strong><em>Official documents (Tài liệu công văn)</em></strong> — two rows of [document name] [document code] [file name | upload]; only the second row has a red trash icon.</li>
+<li><strong><em>Add document (Thêm công văn)</em></strong> — a button to add rows.</li>
 <li><strong><em>Lưu</em></strong> — the blue save button.</li>
-<li><strong><em>Tạo đoàn KT</em></strong> — a button at the top right that is outside this function.</li>
+<li><strong><em>Create inspection team (Tạo đoàn KT)</em></strong> — a button at the top right that is outside this function.</li>
 </ul>`,
       `<p><strong>Ảnh màn hình</strong> (hình 3 trong file .docx): ứng dụng web của một cơ quan thanh tra trường học.</p>
 <h4>Menu trái</h4>

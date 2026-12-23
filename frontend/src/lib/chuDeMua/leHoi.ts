@@ -36,7 +36,7 @@ export function leTheoNgay(ngay: Date = new Date(), tatCa = false): Le | null {
     if (v === 307 || v === 308 || v === 1019 || v === 1020) return 'phuNu';
     if (v >= 1025 && v <= 1031) return 'halloween';
     if (v >= 1220 && v <= 1226) return 'noel';
-    if (v === 1231 || v === 101 || v === 102) return 'namMoi';
+    if (v >= 1229 || v === 101 || v === 102) return 'namMoi';
     return null;
   };
   const le = chon(); return le && (tatCa || DA_CO_CANH.has(le)) ? le : null;
@@ -69,6 +69,6 @@ export const TEN_LUA_CHON: Record<LuaChon, { ten: HaiThu; moTa: HaiThu }> = {
   trungThu: { ten: { vi: 'Trung thu', en: 'Mid-Autumn' }, moTa: { vi: 'Đèn ông sao, trăng rằm', en: 'Star lanterns and a full moon' } },
   halloween: { ten: { vi: 'Halloween', en: 'Halloween' }, moTa: { vi: 'Bí ngô lăn, dơi, mũ phù thuỷ', en: 'Rolling pumpkins, bats, a witch hat' } },
   noel: { ten: { vi: 'Noel', en: 'Christmas' }, moTa: { vi: 'Tuyết rơi, mũ Noel, xe tuần lộc', en: 'Snow, a Santa hat, a reindeer sleigh' } },
-  namMoi: { ten: { vi: 'Năm mới', en: 'New Year' }, moTa: { vi: 'Pháo hoa lúc vừa mở trang', en: 'Fireworks when a page opens' } },
+  namMoi: { ten: { vi: 'Năm mới', en: 'New Year' }, moTa: { vi: 'Tuyết, bảng đếm ngược, một lượt pháo hoa', en: 'Snow, a countdown sign, one round of fireworks' } },
   sinhNhat: { ten: { vi: 'Sinh nhật', en: 'Birthday' }, moTa: { vi: 'Bóng bay và giấy màu', en: 'Balloons and confetti' } },
 };

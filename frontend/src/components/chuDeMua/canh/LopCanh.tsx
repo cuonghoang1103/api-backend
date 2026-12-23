@@ -10,15 +10,16 @@ import { useTranslation } from '@/context/LocaleContext';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import type { Le, Mua } from '@/lib/chuDeMua/logic';
 import SanKhau from './SanKhau';
-import { CO_TET } from './coCanh';
+import { CO_NAM_MOI, CO_TET } from './coCanh';
 import type { CoCanh } from './timSan';
 
 export interface CanhProps { bo: number; chay: boolean; en: boolean; yen: boolean }
-const CANH: Partial<Record<Le | Mua, { co: readonly CoCanh[]; Ve: ComponentType<CanhProps> }>> = {
-  tet: { co: CO_TET, Ve: dynamic(() => import('./CanhTet'), { ssr: false }) },
+const CANH: Partial<Record<Le | Mua, { co: readonly CoCanh[]; /** cảnh có CuongMini ⇒ nút ở góc nhường */ mini: boolean; Ve: ComponentType<CanhProps> }>> = {
+  namMoi: { co: CO_NAM_MOI, mini: false, Ve: dynamic(() => import('./CanhNamMoi'), { ssr: false }) },
+  tet: { co: CO_TET, mini: true, Ve: dynamic(() => import('./CanhTet'), { ssr: false }) },
 };
 export default function LopCanh({ mua, le, yen }: { mua: Mua; le: Le | null; yen: boolean }) {
   const duong = usePathname() || '/', en = useTranslation().locale !== 'vi', an = usePreferencesStore((x) => x.hienTroLy) === false, c = CANH[le ?? mua];
-  if (!c || an) return null; const { Ve } = c;
-  return <SanKhau duong={duong} co={c.co} ve={({ bo, chay }) => <Ve bo={bo} chay={chay} en={en} yen={yen} />} />;
+  if (!c || (an && c.mini)) return null; const { Ve } = c;
+  return <SanKhau duong={duong} co={c.co} mini={c.mini} ve={({ bo, chay }) => <Ve bo={bo} chay={chay} en={en} yen={yen} />} />;
 }

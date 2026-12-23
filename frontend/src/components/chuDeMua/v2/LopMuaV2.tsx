@@ -22,7 +22,6 @@ import CuongMiniDong from './CuongMiniDong';
 import TroTrenNut from './TroTrenNut';
 import { XeTuanLoc } from './hinhNoel';
 import { chayTuyetDong, type ChoDung } from './dieuKhien';
-import { chayCanvasMua } from './canvasMua';
 import { chayLopRoi, veLopRoi } from './tuyetRoi';
 import s from './muaV2.module.css';
 
@@ -40,11 +39,6 @@ function TuyetRoi({ toi, lop, cham }: { toi: boolean; lop: 1 | 2; cham: number }
     const khiCo = () => { clearTimeout(hen); hen = setTimeout(dung, 220); }; dung(); window.addEventListener('resize', khiCo); return () => { clearTimeout(hen); window.removeEventListener('resize', khiCo); huy.forEach((f) => f()); };
   }, [toi, lop, cham]);
   return <div ref={goc} className={s.roi} aria-hidden="true">{Array.from({ length: lop }, (_, i) => <canvas key={i} />)}</div>;
-}
-function CanvasMua(o: { mua: Mua; toi: boolean; phaoHoa: boolean; it: boolean }) {
-  const cv = useRef<HTMLCanvasElement>(null), { mua, toi, phaoHoa, it } = o;
-  useEffect(() => (cv.current ? chayCanvasMua(cv.current, { mua, toi, phaoHoa, it }) : undefined), [mua, toi, phaoHoa, it]);
-  return <canvas ref={cv} className={s.canvas} aria-hidden="true" />;
 }
 
 /** Có video hoặc âm thanh nào trên trang đang phát tiếng không (bắt mọi thẻ media, kể cả thêm sau). */
@@ -113,7 +107,6 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
   return <>{dong && coNut && !tinh && bac < 2 && mucMay === 'du' && <TroTrenNut duong={duong} />}{dong && !coNut && !anRobot && <CuongMiniDong cho={cho} en={en} yen={tinh || bac >= 2} />}{createPortal(
     <div className={s.goc} data-lop-mua={muaVe} data-le={le ?? ''} data-che-do={cheDo} style={{ '--thanh': `${thanh}px` } as React.CSSProperties}>
       {dong && roi && <TuyetRoi toi={toi} lop={1 /* hai lớp trôi cùng lúc tốn gấp ba một lớp (đo 24/12/2026: 0,83% so với 0,28% luồng chính), nên gộp bông to vào một lớp */} cham={giam ? 2 : 1} />}
-      {roi && (!dong || (le === 'namMoi' && !giam)) && <CanvasMua mua={muaVe} toi={toi} phaoHoa={le === 'namMoi'} it={giam || bac >= 1} />}
             {xe > 0 && <div key={xe} className={s.xe} aria-hidden="true" onAnimationEnd={(e) => { if (e.target === e.currentTarget) setXe(0); }}><div className={s.xeHinh}><XeTuanLoc /></div></div>}
     </div>, document.body)}</>;
 }

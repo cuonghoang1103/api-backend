@@ -5,22 +5,26 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { boCho, khiNgungCuon } from '@/components/cuongmini/giacQuan';
 import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import { timSan, type CoCanh, type San } from './timSan';
 import s from './canh.module.css';
 
 const giong = (a: San | null, b: San | null) => a === b || (!!a && !!b && a.trong === b.trong && a.bo === b.bo && Math.abs(a.x - b.x) < 3 && Math.abs(a.y - b.y) < 2 && a.ti === b.ti);
-export default function SanKhau({ duong, co, ve }: { duong: string; co: readonly CoCanh[]; ve: (o: { bo: number; chay: boolean }) => ReactNode }) {
+export default function SanKhau({ duong, co, mini, ve }: { duong: string; /** CuongMini có mặt trong cảnh */ mini: boolean; co: readonly CoCanh[]; ve: (o: { bo: number; chay: boolean }) => ReactNode }) {
   const [san, setSan] = useState<San | null>(null), [thay, setThay] = useState(false), goc = useRef<HTMLDivElement>(null), datCoCanh = useNutNoiStore((x) => x.datCoCanh);
   useEffect(() => {
-    let hen: ReturnType<typeof setTimeout>, dung = false; const tim = () => { if (dung || document.visibilityState === 'hidden') return; const g = goc.current; if (g) g.style.display = 'none'; const m = timSan(co); if (g) g.style.display = ''; setSan((c) => (giong(c, m) ? c : m)); };
-    const cham = (ms: number) => { clearTimeout(hen); hen = setTimeout(tim, ms); }; setSan(null); cham(900); const lai = [2600, 6000].map((ms) => setTimeout(tim, ms));
+    let hen: ReturnType<typeof setTimeout>, dung = false, cho = false; const chu = {};
+    // Sân chọn trong màn hình đầu của trang và ở yên đó. Đã cuộn xuống thì không tìm lại (cảnh sẽ nhảy theo), đợi người dùng về đầu trang.
+    const tim = () => { if (dung || document.visibilityState === 'hidden') return; if (window.scrollY > window.innerHeight * 0.4) { cho = true; return; } cho = false; const g = goc.current; if (g) g.style.display = 'none'; const m = timSan(co); if (g) g.style.display = ''; setSan((c) => (giong(c, m) ? c : m)); };
+    const cham = (ms: number) => { clearTimeout(hen); hen = setTimeout(() => khiNgungCuon(chu, tim), ms); }; setSan(null); cham(900); const lai = [2600, 6000].map((ms) => setTimeout(() => khiNgungCuon(chu, tim), ms));
     // Trang dài ra, đổi cỡ, nội dung tải xong ⇒ đo lại; đang cuộn thì không đo
-    let rong = window.innerWidth, cao = 0; const ro = new ResizeObserver(() => { const c = document.documentElement.scrollHeight; if (Math.abs(c - cao) > 2 || window.innerWidth !== rong) { cao = c; rong = window.innerWidth; cham(500); } }); ro.observe(document.body);
-    return () => { dung = true; clearTimeout(hen); lai.forEach(clearTimeout); ro.disconnect(); };
+    let rong = window.innerWidth, cao = 0; const ro = new ResizeObserver(() => { const c = document.documentElement.scrollHeight; if (Math.abs(c - cao) > 2 || window.innerWidth !== rong) { cao = c; rong = window.innerWidth; cham(500); } }); ro.observe(document.body); const veDau = () => { if (cho && window.scrollY <= window.innerHeight * 0.4) cham(300); }; window.addEventListener('scrollend', veDau);
+    return () => { dung = true; clearTimeout(hen); lai.forEach(clearTimeout); ro.disconnect(); boCho(chu); window.removeEventListener('scrollend', veDau); };
   }, [duong, co]);
-  useEffect(() => { const e = goc.current; if (!e || !san) { setThay(false); return; } let trong = false; const xet = () => setThay(trong && document.visibilityState !== 'hidden'), io = new IntersectionObserver(([x]) => { trong = x.isIntersecting; xet(); }, { rootMargin: '-60px 0px 0px 0px', threshold: 0.3 }); io.observe(e); document.addEventListener('visibilitychange', xet); return () => { io.disconnect(); document.removeEventListener('visibilitychange', xet); }; }, [san]);
-  useEffect(() => { datCoCanh(!!san && thay); }, [san, thay, datCoCanh]); useEffect(() => () => datCoCanh(false), [datCoCanh]);
+  useEffect(() => { const e = goc.current; if (!e || !san) { setThay(false); return; } let trong = false; const /* đổi chỗ CuongMini giữa lúc đang cuộn là khựng trên máy yếu ⇒ đợi ngừng cuộn */ xet = () => khiNgungCuon(e, () => setThay(trong && document.visibilityState !== 'hidden')), io = new IntersectionObserver(([x]) => { trong = x.isIntersecting; xet(); }, { rootMargin: '-60px 0px 0px 0px', threshold: 0.3 }); io.observe(e); document.addEventListener('visibilitychange', xet); return () => { io.disconnect(); boCho(e); document.removeEventListener('visibilitychange', xet); }; }, [san]);
+  useEffect(() => { datCoCanh(mini && !!san && thay); }, [mini, san, thay, datCoCanh]); useEffect(() => () => datCoCanh(false), [datCoCanh]);
+  const datCoSan = useNutNoiStore((x) => x.datCoSan), co1 = mini && !!san; useEffect(() => { datCoSan(co1); return () => datCoSan(false); }, [co1, datCoSan]);
   if (!san) return null; const c = co[san.bo];
   return createPortal(
     <div ref={goc} className={s.san} data-canh-mua="" data-lop-mua="canh" style={{ width: c.rong, height: c.cao, transform: `translate(${Math.round(san.x)}px, ${Math.round(san.y)}px) scale(${san.ti})`, ...(san.trong ? { bottom: 0 } : { top: -c.cao }) }}>{ve({ bo: san.bo, chay: thay })}</div>, san.trong ?? document.body);

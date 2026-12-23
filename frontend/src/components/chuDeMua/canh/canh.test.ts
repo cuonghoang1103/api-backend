@@ -5,7 +5,8 @@ import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { CHO_MO, DUA_BAO, LOI_CHUC, VIET_CHU, X, loiHomNay, nhanNgay, soMaiNo } from './lichTet';
 import { chonCo, doanTrong } from './choTrong';
-import { CO_TET } from './coCanh';
+import { CO_NAM_MOI, CO_TET } from './coCanh';
+import { DAI_LUOT, LUOT_PHAO, demNguoc } from './lichNamMoi';
 
 const O = fileURLToPath(new URL('./', import.meta.url)), cot = (n: number, v: number) => new Float32Array(n).fill(v);
 describe('tìm sân', () => {
@@ -23,6 +24,13 @@ describe('cảnh Tết', () => {
   it('nhân vật không ra ngoài sân, mỗi giây không quá bốn lần đổi hình, có quãng nghỉ dài đứng yên', () => { for (const ds of [DUA_BAO, CHO_MO, VIET_CHU]) { for (const b of ds) { assert.ok(b.x >= 0 && b.x + 104 <= 340); assert.ok(b.ms >= 250); } assert.ok(ds.at(-1)!.ms >= 12_000); } });
   it('mai nở thêm mỗi ngày một bông, nở hết đúng mùng một', () => { assert.deepEqual([7, 6, 3, 1, 0, -3].map(soMaiNo), [3, 4, 7, 9, 10, 10]); assert.equal(soMaiNo(200), 7); });
   it('mỗi ngày một câu, hai ngày liền không trùng, đủ hai thứ tiếng', () => { const a = new Date(2027, 1, 5), b = new Date(2027, 1, 6); assert.notDeepEqual(loiHomNay(a), loiHomNay(b)); assert.notEqual(nhanNgay(a), nhanNgay(b)); for (const l of LOI_CHUC) assert.ok(l.vi && l.en); });
+});
+describe('năm mới', () => {
+  it('đếm ngày, rồi đếm giờ phút giây, đúng nửa đêm thì đổi sang số năm', () => {
+    const so = (...a: [number, number, number, number, number, number]) => demNguoc(new Date(...a)); assert.equal(so(2026, 11, 29, 9, 0, 0).so, '3'); assert.equal(so(2026, 11, 30, 23, 59, 59).so, '2'); assert.equal(so(2026, 11, 31, 0, 0, 0).so, '24:00:00');
+    assert.equal(so(2026, 11, 31, 23, 59, 50).so, '00:00:10'); assert.deepEqual([so(2027, 0, 1, 0, 0, 0).so, so(2027, 0, 1, 0, 0, 0).toi], ['2027', true]); for (const h of [0, 9, 23]) assert.ok(so(2026, 11, 31, h, 59, 59).sau <= 1100);
+  });
+  it('pháo hoa nổ gọn trong khung cảnh và hết trong một lượt', () => { for (const p of LUOT_PHAO) { assert.ok(p.x - p.r >= 0 && p.x + p.r <= CO_NAM_MOI[0].rong && p.y - p.r >= 0); assert.ok((p.luc + 1.8) * 1000 <= DAI_LUOT); } });
 });
 it('mọi cảnh: không vòng lặp, không hoạt ảnh trên svg, sân không nhận chuột', () => {
   const css = readFileSync(`${O}canh.module.css`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''); assert.match(css, /\.san \{[^}]*pointer-events: none/); assert.doesNotMatch(css, /svg[^{,]*\{[^}]*animation|infinite/); for (const f of readdirSync(O).filter((x) => /\.tsx?$/.test(x) && !x.includes('.test.'))) assert.doesNotMatch(readFileSync(O + f, 'utf8'), /requestAnimationFrame|setInterval/, f);

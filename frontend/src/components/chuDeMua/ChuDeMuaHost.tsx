@@ -63,7 +63,7 @@ export default function ChuDeMuaHost() {
   if (!lop) return bangChon;
   // Tuyết chỉ của mùa đông, Noel và Năm mới; mọi chủ đề khác là một cảnh nhỏ (canh/LopCanh.tsx)
   if (lop === 'v2' && mua !== 'dong') return <>{bangChon}<LopCanh key={giaiLe(datLe) ?? mua} mua={mua as Mua} le={giaiLe(datLe)} yen={giamHdh || giamClass} /></>;
-  if (lop === 'v2') return <>{bangChon}<LopMuaV2 key={`${muc}${giaiLe(datLe) ?? ''}${mua}`} mua={mua as Mua} le={giaiLe(datLe)} toi={toi} giam={giamHdh} dungYen={giamClass} /></>;
+  if (lop === 'v2') return <>{bangChon}<LopMuaV2 key={`${muc}${giaiLe(datLe) ?? ''}${mua}`} mua={mua as Mua} le={giaiLe(datLe)} toi={toi} giam={giamHdh} dungYen={giamClass} />{giaiLe(datLe) === 'namMoi' && <LopCanh mua="dong" le="namMoi" yen={giamHdh || giamClass} />}</>;
   // 27/10/2026: "Giảm chuyển động" của HỆ ĐIỀU HÀNH (nhiều Mac bật sẵn để tiết kiệm pin) không còn làm đứng yên hẳn —
   // chỉ chậm còn một nửa. Đứng yên khi người dùng tắt "Hiệu ứng động" hoặc bật Giảm chuyển động của CHÍNH web.
   const chay = hieuUngDong && !giamClass;

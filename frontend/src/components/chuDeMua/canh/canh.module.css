@@ -9,6 +9,14 @@
 .lat { display: block; }
 .nut { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; border-radius: 12px; }
 .nut:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+/* Bảng đếm ngược năm mới */
+.bang { position: absolute; left: 90px; top: 66px; width: 120px; height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #8a2432; }
+.bang b { font-size: 25px; line-height: 27px; font-weight: 700; font-variant-numeric: tabular-nums; } .bang .gio { font-size: 22px; } .bang small { font-size: 11.5px; line-height: 15px; color: #6b4a2c; white-space: nowrap; }
+/* Pháo hoa: mỗi quả một vệt và một bông, chạy một lần rồi gỡ khỏi trang */
+.duoi { position: absolute; width: 4px; height: 9px; border-radius: 2px; opacity: 0; animation: bay 0.5s cubic-bezier(0.2, 0.7, 0.5, 1) forwards; }
+@keyframes bay { from { opacity: 1; } 90% { opacity: 1; } to { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+.bongPhao { position: absolute; opacity: 0; animation: no 1.3s cubic-bezier(0.12, 0.75, 0.3, 1) forwards; }
+@keyframes no { from { opacity: 1; transform: scale(0.08); } 55% { opacity: 1; } to { opacity: 0; transform: scale(1) translateY(7px); } }
 /* Lời nhắc và thiệp: chỉ hiện khi có việc */
 .nhac { position: absolute; padding: 4px 9px; border-radius: 9px; font-size: 12.5px; line-height: 1.4; white-space: nowrap; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-color); animation: hien 0.3s ease both; }
 .thiep { position: fixed; z-index: 60; left: 50%; top: 50%; width: min(320px, calc(100vw - 40px)); padding: 26px 24px 20px; border: 1px solid #d8b36a; border-radius: 14px; background: #fffaf0; color: #7a1420; text-align: center; pointer-events: auto; box-shadow: 0 14px 40px rgba(40, 8, 12, 0.28); translate: -50% -50%; animation: moThiep 0.32s cubic-bezier(0.2, 0.8, 0.3, 1.1) both; }

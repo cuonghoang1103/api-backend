@@ -13,3 +13,5 @@ export function tachDocMay(tho: string, n: number): DocMay {
   return de && pa.every(Boolean) ? { de, pa } : { de: tho.trim(), pa: null };
 }
 export const thoatHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replaceAll('|||', '| | |').replace(/\n/g, '<br>');
+/** Trang gốc vốn là tiếng Việt: không cần dịch. */
+export const laViet = (s: string) => { const c = s.match(/\p{L}/gu)?.length ?? 0; return c > 12 && (s.match(/[ăâđêôơưạ-ỹáàãéèíìóòõúùý]/gi)?.length ?? 0) / c > 0.12; };

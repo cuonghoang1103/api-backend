@@ -32,12 +32,6 @@ span.vi[data-kem='true'] { margin-top: .2em; }
 .goc summary::before { content: ''; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2.2px 2.2px 0; transform: rotate(-45deg); }
 .goc[open] summary::before { transform: rotate(45deg) translate(-2px, -2px); }
 .goc summary:hover { color: var(--c); }
-.tuKhoa { display: flex; flex-wrap: wrap; gap: 0 22px; }
-.tuKhoa button { min-height: 44px; font-size: 15px; line-height: 1.4; }
-.tuKhoa button b { font-weight: var(--vua); border-bottom: 1px dotted var(--v2); }
-.tuKhoa button:hover b { color: var(--on); border-color: var(--on); }
-.tuKhoa button span { color: var(--n2); }
-
 .hoiNhanh { margin-top: 22px; }
 .hoiNhanh h3 { font-family: var(--fn); font-size: 13.5px; font-weight: var(--thuong); color: var(--n2); margin-bottom: 4px; }
 .hoiNhanh > div { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -49,6 +43,9 @@ span.vi[data-kem='true'] { margin-top: .2em; }
 .tu header p { color: var(--n2); font-size: 14.5px; }
 .tu .dong { width: 44px; height: 44px; margin: -8px -10px 0 0; text-align: center; font-size: 22px; border-radius: 10px; }
 .tu .nghia { white-space: pre-line; font-size: 16px; max-height: 30vh; overflow: auto; }
+.tu .loa { width: 40px; min-height: 40px; margin: -8px 0 -8px 4px; display: inline-grid; place-items: center; vertical-align: middle; color: var(--n2); }
+.tu .loa:hover { color: var(--on); }
+.tu .vdTu { color: var(--n2); font-size: 14.5px; line-height: 1.5; border-left: 2px solid var(--ke); padding-left: 12px; }
 .tu .hang { display: flex; gap: 8px; flex-wrap: wrap; }
 @media (max-width: 860px) { .tu { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } .thanh { margin-bottom: 14px; flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; } .thanh > * { flex: none; } .thanh .muc button { min-width: 44px; padding: 0 11px; } .thanh .cong { padding: 0 12px; } }
 

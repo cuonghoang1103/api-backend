@@ -3,6 +3,7 @@
 /** Những gì mình đã hỏi CuongMini về một câu: thu gọn, mở ra đọc lại, xoá từng lượt. Chỉ mình thấy. */
 import { useState } from 'react';
 import toast from 'react-hot-toast';
+import { lietKeMarkdown } from '@/lib/phongThi/lietKe';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
 import { nhanCheDo } from '@/app/exam/[examId]/CuongMiniPanel';
 import { phongThiApi, type LuotHoi } from '@/lib/phongThi/api';
@@ -22,7 +23,7 @@ export default function DaHoiCau({ L, ds, doi, moSan = false }: { L: L; ds: Luot
       {mo && ds.map((x) => (
         <article key={x.id}>
           <header><b>{x.hoi ?? nhanCheDo(x.mode, L === 'vi') ?? t('Câu hỏi', 'Question')}</b><time dateTime={x.luc}>{ngayGio(x.luc, L)}</time><button type="button" className={g.gach} onClick={() => void xoa(x.id)}>{t('Xoá', 'Delete')}</button></header>
-          <div className="chat-studio" style={{ background: 'transparent' }}><ChatMarkdown content={x.tra} /></div>
+          <div className="chat-studio" style={{ background: 'transparent' }}><ChatMarkdown content={lietKeMarkdown(x.tra)} /></div>
         </article>
       ))}
     </div>

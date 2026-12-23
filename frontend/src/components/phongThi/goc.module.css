@@ -5,14 +5,17 @@
   /* Ba việc: thi (đỏ son), ôn (xanh ngọc), học (vàng chữ bìa môn). Ba học kỳ: xuân (hoa đào), hè (biển), thu (lá). */
   --thi: #b23a12; --thi-c: #fff; --on: #0f6b63; --on-c: #fff; --hoc: #7a5300; --hoc-n: #f5c451; --hoc-c: #231800;
   --xuan: #a92a58; --he: #0b62a0; --thu: #8a4b06;
-  /* Chữ: --fn thân, --fd tiêu đề, --fde chữ trong đề. Ba độ đậm, không dùng 700 trở lên. */
-  --fn: 'Be Vietnam Pro', system-ui, sans-serif; --fd: var(--fn); --fde: var(--fn); --thuong: 400; --vua: 500; --dam: 600; --td: 600; --ke: color-mix(in srgb, var(--c) 13%, transparent);
-  background: var(--n); color: var(--c); font-family: var(--fn); font-size: 15.5px; line-height: 1.55; font-weight: var(--thuong); -webkit-font-smoothing: antialiased;
+  /* Chữ: --fn giao diện, --fd tiêu đề, --ft tiêu đề lớn, --fde chữ trong đề. Không dùng 700 trở lên. Phông khai ở app/exam/layout.tsx. */
+  --fn: var(--phong-giao-dien, 'Be Vietnam Pro'), system-ui, sans-serif; --fd: var(--phong-doc, 'Be Vietnam Pro'), Georgia, serif; --ft: var(--phong-tieu-de, 'Be Vietnam Pro'), Georgia, serif; --fde: var(--fd);
+  --thuong: 400; --vua: 500; --dam: 560; --td: 450; --ke: color-mix(in srgb, var(--c) 13%, transparent);
+  background: var(--n); color: var(--c); font-family: var(--fn); font-size: 15.8px; line-height: 1.55; font-weight: var(--thuong); -webkit-font-smoothing: antialiased;
 }
 :global(html.theme-dark) .goc {
   --n: #0d1218; --m: #161d26; --m2: #212b37; --v: #323e4d; --v2: #72809a; --c: #eef2f6; --n2: #a5b0bf; --ok: #56c596; --cam: #ff9d5c; --tr: #eef2f6; --trc: #0d1218; --roi: #1f7a70; --thanh: #2f9d90;
   --thi: #ff9670; --thi-c: #260d03; --on: #58d3c1; --on-c: #04211d; --hoc: #f5c451;
   --xuan: #ff9fbd; --he: #7cc7ff; --thu: #f2b566;
+  /* Chữ sáng trên nền tối trông đậm hơn nên hạ một nấc. */
+  --thuong: 380; --vua: 480;
 }
 .goc, .goc * { box-sizing: border-box; }
 :where(.goc) button, :where(.goc) input, :where(.goc) select, :where(.goc) textarea { font: inherit; color: inherit; }

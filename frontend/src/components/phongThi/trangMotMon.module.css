@@ -6,7 +6,7 @@
 .bia::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #0a0f18d0, #0a0f1896 52%, #0a0f1866); border-radius: inherit; }
 .anhBia { border-radius: 7px; box-shadow: 0 0 0 1px #ffffff26, 0 14px 34px #00000066; }
 .bia .chu { display: flex; flex-direction: column; min-width: 0; }
-.bao h1 { font-size: 54px; line-height: 1.05; letter-spacing: -.015em; overflow-wrap: anywhere; }
+.bao h1 { font-family: var(--ft); font-weight: 400; font-size: 58px; line-height: 1.05; overflow-wrap: anywhere; }
 .bao h1[data-dai='true'] { font-size: 38px; line-height: 1.12; }
 .bia h2 { font-size: 19px; font-weight: var(--thuong); margin-top: 6px; line-height: 1.4; text-wrap: balance; }
 .bia p { margin-top: 16px; }
@@ -105,7 +105,7 @@
   .anhBia { order: -1; }
   .ba > * { flex: 1 1 calc(50% - 5px); padding: 0 10px !important; justify-content: center; }
   .duoi button { width: 100%; }
-  .bao h1 { font-size: 36px; }
+  .bao h1 { font-size: 40px; }
   .bao h1[data-dai='true'] { font-size: 29px; }
   .bia h2 { font-size: 17px; margin-top: 4px; }
   .de { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px 12px; padding: 12px 0; }

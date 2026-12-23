@@ -47,6 +47,39 @@ export function ghepMot(trang, c) {
   return ra;
 }
 
+// ── Lượt hai: ghép mờ, cho trang máy đọc lỗi nhiều ──
+/** Dòng thừa của trang ảnh: "Câu 39", "(See picture)", vết in chìm. */
+const boThua = (s) => String(s).replace(/^\s*c[aâầ]u\s+\d+\s*$/gim, ' ').replace(/\(see picture\)|\(choose \d answers?\)/gi, ' ').replace(/\b(?:\w{0,2}awk|h[ae]wk|mvh|\w{0,2}[ez][zx]?[ae]m)\b/gi, ' ');
+const tuDai = (s) => [...new Set(String(s).toLowerCase().match(/\p{L}{4,}/gu) ?? [])];
+/** Các con số theo thứ tự lớn nhỏ. Hai câu chỉ khác nhau một con số là hai câu KHÁC nhau. */
+const cacSo = (s) => (String(s).toLowerCase().replace(/(?<=\d)[ol](?=\d|\b)/g, (x) => (x === 'o' ? '0' : '1')).match(/\d+(?:[.,]\d+)?/g) ?? []).map((x) => x.replace(',', '.')).sort().join(' ');
+const boDuoi = (p) => p.replace(/\s+\|?\s*\S{1,4}\s*$/, '');
+const gan = (a, b) => giongTran(a, b, 0.35);
+function giongTran(a, b, muc) {
+  if (a === b) return 1; const n = Math.max(a.length, b.length); if (!n) return 0; const tran = Math.floor(n * muc) + 1; if (Math.abs(a.length - b.length) > tran) return 0;
+  let cu = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { const moi = [i]; let nho = i; for (let j = 1; j <= b.length; j++) { const v = Math.min(cu[j] + 1, moi[j - 1] + 1, cu[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); moi.push(v); if (v < nho) nho = v; } if (nho > tran) return 0; cu = moi; }
+  return 1 - cu[b.length] / n;
+}
+/**
+ * Nhận khi đề bài giống ≥ 0,8, không từ dài nào của câu chữ vắng mặt quá một phần mười, mọi con số khớp, và phương án khớp một một. Cho phép ĐÚNG MỘT
+ * phương án máy đọc hỏng khi đề bài giống ≥ 0,93 và các phương án còn lại đã khớp chắc: nó chỉ có thể là phương án còn thừa.
+ */
+export function ghepMo(trang, c) {
+  if (trang.pa.length < 2 || trang.pa.length !== c.pa.length) return null;
+  const h = gan(chuan(trang.hoi), c.hoi); if (h < 0.8) return null;
+  const cua = tuDai(trang.hoi); const vang = tuDai(c.goc).filter((w) => !cua.some((x) => x === w || giongTran(x, w, 0.25) >= 0.75)); if (vang.length > Math.max(0, Math.floor(tuDai(c.goc).length * 0.1))) return null;
+  const cap = []; trang.pa.forEach((p, i) => { const x = chuan(p); c.pa.forEach((q, j) => { const g = q.length <= 3 ? (x === q ? 1 : 0) : gan(x, q); if (g >= 0.8) cap.push([g, i, j]); }); });
+  const ra = new Array(c.pa.length).fill(-1); const dung = new Set(); for (const [, i, j] of cap.sort((a, b) => b[0] - a[0])) if (ra[i] < 0 && !dung.has(j)) { ra[i] = j; dung.add(j); }
+  const thieu = ra.filter((x) => x < 0).length; const hong = ra.indexOf(-1);
+  if (thieu > 1 || (thieu === 1 && (h < 0.93 || ra.length < 4))) return null;
+  // Phương án thừa cuối cùng vẫn phải giống phần nào: cùng đề bài mà đổi một phương án là câu khác.
+  if (thieu) { ra[hong] = c.pa.findIndex((_, j) => !dung.has(j)); if (giongTran(chuan(boDuoi(trang.pa[hong])), c.pa[ra[hong]], 0.45) < 0.55) return null; }
+  const bo = (ds, i) => ds.filter((_, k) => k !== i).join(' ');
+  if (cacSo(`${trang.hoi} ${thieu ? bo(trang.pa, hong) : trang.pa.join(' ')}`) !== cacSo(`${c.goc} ${thieu ? bo(c.paGoc, ra[hong]) : c.paGoc.join(' ')}`)) return null;
+  return ra.join('');
+}
+
 async function chay() {
   const kho = new Map(); const theoCau = new Map();
   for (const f of tepDe().filter((x) => !x.endsWith('-DE-GOC.mjs'))) {
@@ -55,7 +88,7 @@ async function chay() {
     for (const e of s.exams ?? []) if (e.isPublished !== false) (e.questions ?? []).forEach((q, i) => {
       if ((q.kind ?? 'MCQ') !== 'MCQ' || !q.options?.length) return;
       const hoi = chuan(gocCua(q.prompt)); if (hoi.length < 6) return;
-      const m = { k: `${ma}|${e.code}`, i, hoi, pa: q.options.map((o) => chuan(gocCua(o.text ?? o))), vet: dauVet(q.prompt), ma };
+      const m = { k: `${ma}|${e.code}`, i, hoi, pa: q.options.map((o) => chuan(gocCua(o.text ?? o))), vet: dauVet(q.prompt), ma, goc: gocCua(q.prompt), paGoc: q.options.map((o) => gocCua(o.text ?? o)), hai: /\|\|\||ml-vi/.test(q.prompt) };
       if (new Set(m.pa).size !== m.pa.length || m.pa.some((x) => !x)) return;
       theoCau.set(`${m.k}|${i}`, m);
       const dau = hoi.slice(0, 10); (kho.get(dau) ?? kho.set(dau, []).get(dau)).push(m);
@@ -83,6 +116,17 @@ async function chay() {
       m[i] = [goc, i, q.pa.map((_, j) => j).join(''), q.vet]; theoViTri += 1; co += 1; theoMon[ma][0] += 1;
     });
   }
+  const nguoc = new Map(); const cac = [...theoCau.values()].filter((m) => m.hai); cac.forEach((m, n) => tuDai(`${m.goc} ${m.paGoc.join(' ')}`).forEach((w) => (nguoc.get(w) ?? nguoc.set(w, []).get(w)).push(n)));
+  let mo = 0;
+  for (const f of fs.readdirSync(`${DE}/_de-anh-chu`)) {
+    const ma = f.replace('.json', ''); const j = JSON.parse(fs.readFileSync(`${DE}/_de-anh-chu/${f}`, 'utf8'));
+    for (const code of Object.keys(j)) j[code].forEach((chu, i) => {
+      if (!chu || ra[`${ma}|${code}`]?.[i]) return; if ((chu.match(/^A\s?[.)]/gm)?.length ?? 0) > 1) return; const t = tachTrang(boThua(chu)); if (t.pa.length < 2) return; // trang có hai câu thì thôi
+      const D = new Map(); for (const w of tuDai(`${t.hoi} ${t.pa.join(' ')}`)) { const ds = nguoc.get(w); if (ds && ds.length < 900) for (const n of ds) D.set(n, (D.get(n) ?? 0) + 1 / Math.log(2 + ds.length)); }
+      for (const [n] of [...D].sort((a, b) => b[1] - a[1]).slice(0, 12)) { const c = cac[n]; const g = ghepMo(t, c); if (g) { (ra[`${ma}|${code}`] ??= {})[i] = [c.k, c.i, g, c.vet]; mo += 1; co += 1; theoMon[ma][0] += 1; if (process.argv.includes('--xem')) console.log(`${ma}|${code}|${i} ⇒ ${c.k}|${c.i} ${g}`); break; } }
+    });
+  }
+  console.log(`trong đó ${mo} trang ghép mờ`);
   console.log(`trong đó ${theoViTri} trang ghép theo vị trí câu`);
   console.log(`${trang} trang ảnh, ${co} trang ghép được với câu chữ có sẵn hai thứ tiếng (${(co / trang * 100).toFixed(1)}%), ${Object.keys(ra).length} đề`);
   console.log(Object.entries(theoMon).filter(([, v]) => v[0]).sort((a, b) => b[1][0] - a[1][0]).slice(0, 25).map(([m, v]) => `${m} ${v[0]}/${v[1]}`).join('  '));

@@ -15,6 +15,7 @@ import type { LuotHoi } from '@/lib/phongThi/api';
 import { pickLang, giaiMaThucThe } from '@/lib/utils';
 import { cauQuaNhieu, docSseGiaSu, laQuaNhieuCau } from '@/lib/docSseGiaSu';
 import DangSoanCau from '@/components/academy/giaSu/DangSoanCau';
+import { lietKeMarkdown } from '@/lib/phongThi/lietKe';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
 import ExamRichContent from '../ExamRichContent';
 
@@ -260,7 +261,7 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
                       ? <DangSoanCau cho={t.cho} onHuy={() => dangHoi.current?.abort()} ngon={isVi ? 'vi' : 'en'} dangSoan={isVi ? 'Đang soạn…' : 'Thinking…'} />
                       : (
                         <>
-                          <div className="chat-studio" style={{ background: 'transparent' }}><ChatMarkdown content={t.content} renderMath={!t.streaming} /></div>
+                          <div className="chat-studio" style={{ background: 'transparent' }}><ChatMarkdown content={t.streaming ? t.content : lietKeMarkdown(t.content)} renderMath={!t.streaming} /></div>
                           {t.cached && !t.streaming && (
                             <span className="mt-1 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold" style={{ background: 'var(--bg-surface)', color: 'var(--text-primary)' }}>
                               ⚡ {isVi ? 'Có sẵn — từng hỏi trước đó' : 'Cached — asked before'}

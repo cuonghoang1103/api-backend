@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Phòng thi — các ý i, ii, iii bị dồn vào một dòng (LIETKE2312)
+- **Triệu chứng:** "Regression testing should be performed: i. Every week; ii. After …" hiện thành một khối chữ, rất khó đọc và chọn. Chủ web nhắc đây là lỗi hay lặp lại.
+- **Nguyên nhân:** đề chép từ giấy thành một đoạn; `ExamRichContent.tsx › breakRomanList` cũ chỉ nhận đúng một kiểu "(i)".
+- **Cách sửa:** `lib/phongThi/lietKe.ts` nhận 17 kiểu nhãn, chỉ tách khi dãy tăng đúng từ mục đầu, hiện mỗi mục một dòng, nhãn thẳng cột. Dữ liệu đề giữ nguyên. Dùng chung cho đề, phương án, lời giải, quiz trong bài và câu trả lời của CuongMini.
+- **Ảnh hưởng:** 651 câu, 41 phương án có danh sách, 354 phương án hai vế ("i & ii are true, iii … false"). Không đụng mã, công thức, "(i) và (ii)" nhắc lại trong câu.
+- **Bài học:** nội dung mới có từ hai ý trở lên thì mỗi ý một dòng ngay từ lúc soạn; sửa ở lớp hiện chỉ là lưới đỡ.
+
+### 23/12/2026 — Phòng thi — đề tiếng Nhật hiện nguyên chữ "<br>" (BRCHU2312)
+- **Triệu chứng:** vài câu JPD hiện `<br>` giữa câu hội thoại.
+- **Nguyên nhân:** dữ liệu ghi `&lt;br&gt;` (bị thoát hai lần lúc chép), bộ lọc XSS giữ nguyên thành chữ.
+- **Cách sửa:** `lib/phongThi/chuDe.ts` đổi `&lt;br&gt;` thành xuống dòng, chỉ ở đề có chữ Nhật; đề môn web dạy thẻ `<br>` không bị đụng.
+- **Ảnh hưởng:** các câu JPD có `&lt;br&gt;`.
+- **Bài học:** đề dạy HTML và đề bị thoát hai lần trông giống nhau trong dữ liệu, phải dựa vào môn hay chữ để phân biệt.
+
 ### 23/12/2026 — Mùa đông — gấu tuyết ở /exam đè lên bộ lọc "Nhóm môn" (GAUEXAM2312)
 - **Triệu chứng:** ở trang chọn môn, gấu góc trái dưới che vài dòng "Nhóm môn" trong cột lọc, bấm trúng gấu thay vì bộ lọc.
 - **Nguyên nhân:** `components/chuDeMua/v2/muaV2.module.css` ghim gấu ở góc trái dưới cho mọi trang trừ /chat; /exam vừa được bật tuyết mà có cột lọc đúng chỗ đó.

@@ -104,3 +104,17 @@ Mọi lượt không tính giờ (`luot.cheDo` khác `thi`) là phòng ôn. Lư�
 - **Hiện đề chữ** (`useHaiNgu().chu`, nhớ theo máy ở `pt-hai-ngu`): tắt thì câu có ảnh trang đề chỉ còn ảnh và các ô chữ cái, và không gọi dịch.
 - **Dịch nền** (`KhungThi › bomDich`): câu đang xem và ba câu kế, nhiều nhất hai lượt cùng lúc (ba nếu người học nhảy câu); gặp 400/403/429 thì nghỉ cho tới khi
   bấm "Thử lại". Chỉ chạy khi `on.tuDich` (tài khoản Pro). Trần hạn mức vẫn kiểm ở máy chủ, kết quả dùng chung như trước.
+
+## Phông, liệt kê, từ khoá (23/12/2026, đợt 4)
+
+- **Phông**: Newsreader (tiêu đề, chữ đề) và Commissioner (giao diện), nạp ở `app/exam/layout.tsx`, 111 KB. App máy tính nạp cùng tệp qua `features/exam/phong-chu.css`.
+  Mọi nơi dùng biến `--fn/--fd/--ft/--fde` và độ đậm `--thuong/--vua/--dam/--td` trong `goc.module.css`, không ghi tên phông hay số đậm trực tiếp.
+- **Liệt kê** (`lib/phongThi/lietKe.ts`): dãy "i. … ii. …", "(1) … (2) …" dồn một dòng thì hiện mỗi mục một dòng. Chạy sau bộ lọc XSS, không đổi dữ liệu. Bản Anh và bản Việt
+  lệch số mục thì không tách bản nào (`capSoMuc`). Thêm kiểu nhãn mới: thêm vào `KIEU`, thêm câu thật vào `lietKe.test.ts`. Không dùng `(?<!…)` ở đây: Safari trước 16.4 không đọc được.
+  Chữ thuần (quiz bài học) dùng `lietKeChu`, Markdown của CuongMini dùng `lietKeMarkdown`.
+- **Từ khoá trong đề** (`services/exam/tuKhoa.ts`): có sẵn cho mọi câu, không gọi AI. Từ điển dựng sẵn ở `content/exams/_tu-khoa/tu-dien.json`; sửa nghĩa hoặc thêm thuật ngữ ở `bo-sung.txt`
+  rồi chạy `npx tsx scripts/exam-tu-khoa/dung.mjs --ghi`. Nghĩa chọn theo môn; từ nhiều nghĩa thì lấy nghĩa có trong chính bản dịch của câu.
+  `GET /exams/subjects/:ma/tu` trả từ của cả môn (thẻ "Từ vựng"), `GET|PUT /exams/tu-thuoc` nhớ từ đã thuộc (`userPreferences.phongThi.tuThuoc`, trần 2.000).
+- **Trả lời đúng ở phòng ôn**: tia sáng quanh ô chữ cái 0,7 giây và số câu đúng liền nhau. Thi thật không có. Máy đặt giảm chuyển động thì không có tia.
+- **Dịch sẵn hàng loạt** (`scripts/exam-dich/dich.mjs`, chưa chạy cho cả kho): dịch trang đề ảnh bằng `claude -p` ngoài giờ, `nhap.mjs --apply` đưa vào `app_settings` khoá `exam_dich:…`.
+  Đo 20 trang: 4,1 giây, 1,4k token vào và 1,1k token ra mỗi trang, 20/20 đúng. Trang gốc tiếng Việt thì bỏ qua, cả ở đây lẫn ở dịch nền trong phòng.

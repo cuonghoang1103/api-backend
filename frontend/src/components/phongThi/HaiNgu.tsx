@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Check } from 'lucide-react';
 import ExamRichContent from '@/app/exam/ExamRichContent';
+import { capSoMuc } from '@/lib/phongThi/lietKe';
 import { tachNgu, type MucNgu } from '@/lib/phongThi/haiNgu';
 import { chu, type L } from './dungChung';
 import s from './on.module.css';
@@ -20,13 +21,13 @@ export function useHaiNgu(): [TuyChonNgu, (b: Partial<TuyChonNgu>) => void] {
 }
 
 export default function HaiNgu({ html, muc, anVi = false, inline = false, loiGiai = false }: { html: string; muc: MucNgu; anVi?: boolean; inline?: boolean; loiGiai?: boolean }) {
-  const { en, vi } = tachNgu(html);
+  const { en, vi } = tachNgu(html); const soMuc = capSoMuc(en, vi);
   const T = inline ? 'span' : 'div';
   const coEn = muc !== 'vi' || vi == null; const coVi = vi != null && muc !== 'en' && !(anVi && muc === 'hai');
   return (
     <T className={s.hai}>
-      {coEn && <T lang="en" className={s.en}><ExamRichContent html={en} L="en" inline={inline} loiGiai={loiGiai} /></T>}
-      {coVi && <T lang="vi" className={s.vi} data-kem={coEn}><ExamRichContent html={vi} L="vi" inline={inline} loiGiai={loiGiai} /></T>}
+      {coEn && <T lang="en" className={s.en}><ExamRichContent html={en} L="en" inline={inline} loiGiai={loiGiai} soMuc={soMuc} /></T>}
+      {coVi && <T lang="vi" className={s.vi} data-kem={coEn}><ExamRichContent html={vi} L="vi" inline={inline} loiGiai={loiGiai} soMuc={soMuc} /></T>}
     </T>
   );
 }

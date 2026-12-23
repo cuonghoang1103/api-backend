@@ -124,7 +124,7 @@ export interface UserPreferences {
     navPins?: Record<string, NavPinEntry>;
   };
   /** Phòng thi (23/12/2026): ngày thi người học tự đặt cho từng môn, khoá là mã môn. Vắng = chưa đặt gì. */
-  phongThi?: { ngayThi: Record<string, NgayThi> };
+  phongThi?: { ngayThi: Record<string, NgayThi>; /** Từ trong đề đã đánh dấu thuộc, dạng "en:matrix". */ tuThuoc?: string[] };
   /** ISO timestamp of the last successful write. Drives the
    *  newest-wins reconciliation on the client. */
   updatedAt: string | null;
@@ -146,6 +146,17 @@ export function gopNgayThi(cu: Record<string, NgayThi> | undefined, vao: unknown
   }
   // Quá trần thì bỏ môn có ngày thi xa nhất trong quá khứ.
   return Object.fromEntries([...m].sort((a, b) => b[1].ngay.localeCompare(a[1].ngay)).slice(0, NGAY_THI_TRAN));
+}
+
+const TU_THUOC_TRAN = 2000;
+const laTuThuoc = (x: unknown): x is string => typeof x === 'string' && /^(?:en|ja|zh):.{1,60}$/u.test(x);
+/** Bản đã lưu là mảng; yêu cầu ghi là { them, bo } để hai thiết bị không đè mất của nhau. Mảng gửi lên khi đã có bản lưu thì bỏ qua. */
+export function gopTuThuoc(cu: string[] | undefined, vao: unknown): string[] {
+  if (Array.isArray(vao)) return cu ?? [...new Set(vao.filter(laTuThuoc))].slice(-TU_THUOC_TRAN);
+  const v = (vao && typeof vao === 'object' ? vao : {}) as { them?: unknown; bo?: unknown }; const m = new Set(cu ?? []);
+  for (const x of Array.isArray(v.them) ? v.them.slice(0, 500) : []) if (laTuThuoc(x)) m.add(x);
+  for (const x of Array.isArray(v.bo) ? v.bo.slice(0, 500) : []) m.delete(x as string);
+  return [...m].slice(-TU_THUOC_TRAN);
 }
 
 export interface NavPinEntry { pin: string[]; hide: string[] }
@@ -285,7 +296,7 @@ export function sanitize(input: unknown, base: UserPreferences): UserPreferences
     ui: { ...base.ui },
     academy: { ...base.academy },
     work: { locale: base.work.locale, ...(base.work.navPins ? { navPins: { ...base.work.navPins } } : {}) },
-    ...(base.phongThi ? { phongThi: { ngayThi: { ...base.phongThi.ngayThi } } } : {}),
+    ...(base.phongThi ? { phongThi: { ngayThi: { ...base.phongThi.ngayThi }, ...(base.phongThi.tuThuoc ? { tuThuoc: [...base.phongThi.tuThuoc] } : {}) } } : {}),
     updatedAt: base.updatedAt,
   };
   if (!input || typeof input !== 'object') return out;
@@ -340,9 +351,11 @@ export function sanitize(input: unknown, base: UserPreferences): UserPreferences
     }
   }
 
-  if (src.phongThi && typeof src.phongThi === 'object' && 'ngayThi' in src.phongThi) {
-    const ngayThi = gopNgayThi(out.phongThi?.ngayThi, (src.phongThi as Record<string, unknown>).ngayThi);
-    if (Object.keys(ngayThi).length) out.phongThi = { ngayThi }; else delete out.phongThi;
+  if (src.phongThi && typeof src.phongThi === 'object') {
+    const p = src.phongThi as Record<string, unknown>;
+    const ngayThi = 'ngayThi' in p ? gopNgayThi(out.phongThi?.ngayThi, p.ngayThi) : out.phongThi?.ngayThi ?? {};
+    const tuThuoc = 'tuThuoc' in p ? gopTuThuoc(out.phongThi?.tuThuoc, p.tuThuoc) : out.phongThi?.tuThuoc ?? [];
+    if (Object.keys(ngayThi).length || tuThuoc.length) out.phongThi = { ngayThi, ...(tuThuoc.length ? { tuThuoc } : {}) }; else delete out.phongThi;
   }
 
   // Carry the stored stamp through. Without this, reading a row back

@@ -304,3 +304,11 @@ html.theme-dark .exam-blob { opacity: .28; }
 html.phong-thi-kin .app-top-nav, html.phong-thi-kin .app-bottom-nav, html.phong-thi-kin .music-bar-fixed { display: none !important; }
 html.phong-thi-kin { --app-nav-h: 0px; }
 html.phong-thi-tinh-gio .ai-robot-fab { display: none !important; }
+
+/* Dãy liệt kê i, ii, iii… (lib/phongThi/lietKe.ts): nhãn thẳng cột, dòng thứ hai thụt vào dưới chữ. */
+.lk-ds { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .38em .7em; margin: .55em 0; text-align: left; }
+.lk-ds .lk-ds { margin: .3em 0 .1em; }
+.lk-muc { display: contents; }
+.lk-nhan { color: var(--n2, var(--text-secondary)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lk-chu { min-width: 0; overflow-wrap: anywhere; }
+.rich-content > .lk-ve { display: inline-block; vertical-align: top; margin: 0 1.5em 0 0; }

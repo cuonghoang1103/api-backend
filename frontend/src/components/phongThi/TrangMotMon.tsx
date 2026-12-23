@@ -13,12 +13,13 @@ import { useAuthStore } from '@/store/authStore';
 import ChonCach, { type Cach as CachDe } from './ChonCach';
 import { HopNgayThi, type CuaToi } from './SapThi';
 import TienBo from './TienBo';
+import { TuCuaMon } from './TuKhoaDe';
 import { BiaMon, BtHoc, BtLoai, BtMua, BtOn, BtThi, muaCua, tenKy, Vong } from './bia';
 import { chu, dem, diem1, ghiDiaChi, Hop, ten, TEN_LOAI, useNhoCuon, type L } from './dungChung';
 import g from './goc.module.css';
 import s from './trangMotMon.module.css';
 
-type The = 'fe' | 'pe' | 'pt' | 'chuong' | 'tien-bo';
+type The = 'fe' | 'pe' | 'pt' | 'chuong' | 'tu' | 'tien-bo';
 type Cach = 'thi' | 'cuongmini';
 const nho = new Map<string, TrangMon>();
 
@@ -32,7 +33,7 @@ export default function TrangMotMon({ ma, dau }: { ma: string; dau?: MonDau | nu
 
   const [d, setD] = useState<TrangMon | null>(nho.get(ma.toLowerCase()) ?? null);
   const [loi, setLoi] = useState<'404' | 'mang' | null>(null);
-  const [theChon, setThe] = useState<The | null>(() => { const x = sp.get('the'); return ['fe', 'pe', 'pt', 'chuong', 'tien-bo'].includes(x ?? '') ? x as The : null; });
+  const [theChon, setThe] = useState<The | null>(() => { const x = sp.get('the'); return ['fe', 'pe', 'pt', 'chuong', 'tu', 'tien-bo'].includes(x ?? '') ? x as The : null; });
   const [nam, setNam] = useState(Number(sp.get('nam')) || 0);
   const [n, setN] = useState(() => Math.max(30, Number(sp.get('xem')) || 0));
   const [moDe, setMoDe] = useState<{ x: DeCuaMon; cach?: CachDe } | null>(null);
@@ -115,7 +116,7 @@ export default function TrangMotMon({ ma, dau }: { ma: string; dau?: MonDau | nu
 
   const cacThe: Array<[The, string]> = !mon ? [] : ([
     mon.fe ? ['fe', `${TEN_LOAI.FE[L === 'vi' ? 0 : 1]} ${mon.fe}`] : null, mon.pe ? ['pe', `${TEN_LOAI.PE[L === 'vi' ? 0 : 1]} ${mon.pe}`] : null, mon.pt ? ['pt', `${TEN_LOAI.PT[L === 'vi' ? 0 : 1]} ${mon.pt}`] : null,
-    ['chuong', t('Theo chương', 'By chapter')], ['tien-bo', t('Tiến bộ', 'Progress')],
+    ['chuong', t('Theo chương', 'By chapter')], ['tu', t('Từ vựng', 'Words')], ['tien-bo', t('Tiến bộ', 'Progress')],
   ].filter(Boolean) as Array<[The, string]>);
   const ngay = toi?.ngayThi[mon?.ma ?? ''];
   const soDaLam = (d?.de ?? []).filter((x) => x.my?.diem != null).length;
@@ -214,6 +215,7 @@ export default function TrangMotMon({ ma, dau }: { ma: string; dau?: MonDau | nu
                   </>);
                 })()
               )}
+              {d && the === 'tu' && <TuCuaMon ma={d.mon.ma} L={L} />}
               {d && the === 'tien-bo' && <TienBo L={L} hist={hist} cloTen={ov?.cloTen ?? {}} dangNhap={dangNhap} ma={ma} luyen={(k) => void taoDe({ nhom: [k], soCau: 10, cach: 'cuongmini' })} dangTao={dangTao} coNhom={new Set(nhom.map((x) => x.nhom))} />}
             </div>
           </section>
@@ -251,7 +253,7 @@ export default function TrangMotMon({ ma, dau }: { ma: string; dau?: MonDau | nu
           </aside>
         </div>
       </div>
-      {ov && !khongTron && <div className={s.duoi}><button type="button" className={`${cach === 'thi' ? g.thi : g.on} ${s.to}`} disabled={dangTao} onClick={() => void taoDe()}>{cach === 'thi' ? <BtThi /> : <BtOn />}{nutChinh}</button></div>}
+      {ov && !khongTron && the !== 'tu' && <div className={s.duoi}><button type="button" className={`${cach === 'thi' ? g.thi : g.on} ${s.to}`} disabled={dangTao} onClick={() => void taoDe()}>{cach === 'thi' ? <BtThi /> : <BtOn />}{nutChinh}</button></div>}
       {moDe && mon && (
         <Hop nhan={ten(moDe.x.nhan, L)} dong={() => setMoDe(null)} nhanDong={t('Đóng', 'Close')}>
           <div><h2>{[ten(moDe.x.nhan, L), moDe.x.ky].filter(Boolean).join(', ')}</h2><p className={g.mo}>{phuDe(moDe.x, L)}</p></div>

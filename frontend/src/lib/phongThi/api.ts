@@ -38,9 +38,13 @@ export interface CauPhong {
   daKiem?: boolean; correctIndexes?: number[]; explanation?: string | null; baiMau?: string | null;
   /** Câu ảnh ở phòng ôn: chữ máy đọc sẵn, và bản chữ Anh Việt đã dịch (nếu có người từng dịch). */
   docMay?: string | null; banChu?: BanChu | null;
+  /** Từ khoá trong đề, chỉ có ở phòng ôn. */
+  tuKhoa?: TuKhoa[];
 }
+export interface TuKhoa { tu: string; doc: string | null; vi: string; /** Thuật ngữ của môn, không phải từ thường. */ mon: boolean; /** Câu ngắn trong chính đề có từ này. */ vd: string; nn: 'en' | 'ja' | 'zh' }
+export type TuMon = TuKhoa & { n: number };
 /** `prompt` và `options` cùng dạng "EN|||VI" với câu chữ. */
-export interface BanChu { prompt: string; options: string[]; tu: { en: string; vi: string }[]; /** Lấy từ câu chữ có sẵn trong kho đề, không phải AI dịch. */ coSan?: boolean }
+export interface BanChu { prompt: string; options: string[]; tu: { en: string; vi: string }[]; /** Lấy từ câu chữ có sẵn trong kho đề, không phải AI dịch. */ coSan?: boolean; tuKhoa?: TuKhoa[] }
 export interface LuotPhong { id: number; cheDo: 'thi' | 'luyen' | 'cuongmini'; batDau: string; hetHan: string | null; gioMayChu: string; daoCau?: boolean }
 /** `ngan` = mã môn (khoá web: loại đề), `ky` = học kỳ: hai mảnh của tên gọn trên điện thoại. */
 export interface DePhong { id: number; ma: string | null; ten: string; ngan?: string; ky?: string | null; thangDiem: number; diemDat: number; given: { url: string; ten: string } | null; soDapAn?: number; thamKhao?: boolean }
@@ -65,6 +69,9 @@ export const phongThiApi = {
   cuaToi: (): R<{ diem: Record<string, number>; dangDo: LuotThi[]; soLuot: number; ngayThi: Record<string, { ngay: string; loai: LoaiDe }> }> => api.get('/exams/subjects/mine'),
   datNgayThi: (b: { ma: string; ngay: string | null; loai: LoaiDe }): R<Record<string, { ngay: string; loai: LoaiDe }>> => api.put('/exams/ngay-thi', b),
   deCuaMon: (ma: string): R<TrangMon> => api.get(`/exams/subjects/${encodeURIComponent(ma)}/papers`),
+  tuCuaMon: (ma: string): R<{ tu: TuMon[]; soCau: number; coTu: number }> => api.get(`/exams/subjects/${encodeURIComponent(ma)}/tu`, { timeout: 60000 }),
+  tuThuoc: (): R<string[]> => api.get('/exams/tu-thuoc'),
+  ghiTuThuoc: (b: { them?: string[]; bo?: string[] }): R<string[]> => api.put('/exams/tu-thuoc', b),
   lichSu: (): R<LuotThi[]> => api.get('/exams/attempts/lich-su'),
   phong: (luot: number): R<DuLieuPhong> => api.get(`/exams/attempts/${luot}/phong`),
   kiem: (luot: number, cauId: number, chon: number[]): R<KetQuaCau> => api.post(`/exams/attempts/${luot}/phong/kiem`, { cauId, chon }),

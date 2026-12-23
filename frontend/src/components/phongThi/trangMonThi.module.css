@@ -1,7 +1,7 @@
 /* Trang chọn môn. Phân nhóm bằng khoảng trống và đường kẻ mảnh; chỉ ô nhập và bìa môn có khung. */
 .bao { max-width: 1320px; margin: 0 auto; padding: calc(var(--app-nav-h, 4rem) + 34px) 32px 88px; min-height: 100vh; }
 .dau { display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap; }
-.dau h1 { font-size: 38px; line-height: 1.1; letter-spacing: -.015em; }
+.dau h1 { font-family: var(--ft); font-weight: 400; font-size: 42px; line-height: 1.1; }
 .the { display: flex; gap: 24px; margin-left: auto; }
 .bao .the button { position: relative; min-height: 44px; color: var(--n2); }
 .bao .the button:hover { color: var(--c); }
@@ -106,7 +106,7 @@
 }
 @media (max-width: 700px) { .lam > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--ke); padding-top: 20px; } }
 @media (max-width: 560px) {
-  .dau h1 { font-size: 31px; }
+  .dau h1 { font-size: 34px; }
   .dau { gap: 6px; }
   .the { margin-left: 0; width: 100%; justify-content: space-between; gap: 8px; }
   .biaLam { width: 112px; }

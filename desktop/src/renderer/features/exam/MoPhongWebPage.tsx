@@ -9,6 +9,7 @@
  * `page.tsx` của web là server component (đọc cookie, chuyển hướng đăng nhập) nên tuyến app nạp thẳng
  * component client; hai trang làm bài nhận `attemptId` qua `useParams` (shim next/navigation).
  */
+import './phong-chu.css';
 import { TrangWebTheoTuyen } from '../web/TrangWeb';
 
 /** Chủ cây `/exam/mo-phong` — trang con nạp chậm qua `TUYEN_WEB` (moPhongTuyen.tsx), không vào gói khởi động. */

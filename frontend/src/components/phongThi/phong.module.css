@@ -10,7 +10,10 @@
 .gio { margin-left: auto; font-size: 24px; font-weight: var(--vua); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .gio[data-gap='true'] { color: var(--cam); }
 .vach { height: 2px; background: var(--ke); margin-top: -1px; flex: none; }
+.vach { display: flex; }
 .vach i { display: block; height: 100%; background: var(--ok); transition: width .25s; }
+.vach i[data-tt='sai'] { background: var(--cam); }
+.vach i[data-tt='lam'] { background: var(--on); opacity: .55; }
 .than { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: minmax(0, 1fr); }
 .than[data-doi='true'] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
 .than[data-doi='true'][data-ds='true'] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 196px; }
@@ -37,7 +40,7 @@
 .pt .xem button[aria-pressed='true'] { color: var(--c); font-weight: var(--vua); box-shadow: 0 -8px 0 -6.5px var(--on) inset; }
 
 /* Chữ của đề: chỗ đọc lâu nhất nên cỡ lớn, dòng thoáng, nét thường. */
-.hoi { font-family: var(--fde); font-size: calc(20px * var(--co, 1)); line-height: 1.62; font-weight: var(--thuong); overflow-wrap: anywhere; }
+.hoi { font-family: var(--fde); font-size: calc(21.5px * var(--co, 1)); line-height: 1.55; font-weight: var(--thuong); overflow-wrap: anywhere; }
 .hoi :global(.rich-content), .chu :global(.rich-content) { font-size: inherit; line-height: inherit; color: inherit; font-family: inherit; font-weight: inherit; }
 /* Kiểu chung của .rich-content đặt cỡ chữ riêng cho từng đoạn, làm nút Aa mất tác dụng. */
 .pt :is(.hoi, .chu, .gt) :global(.rich-content :is(p, li, div)) { font-size: inherit; line-height: inherit; font-weight: inherit; }
@@ -59,7 +62,7 @@
 
 /* Phương án như phiếu trả lời: hàng chữ ngăn bằng kẻ mảnh, ô tròn A, B, C, D được tô khi chọn. */
 .pa { display: grid; margin-top: 24px; border-top: 1px solid var(--ke); }
-.pt .pa button { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 16px; align-items: center; min-height: 54px; padding: 11px 12px 11px 6px; border-bottom: 1px solid var(--ke); font-family: var(--fde); font-size: calc(17px * var(--co, 1)); line-height: 1.5; overflow-wrap: anywhere; transition: background-color .14s; }
+.pt .pa button { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 16px; align-items: center; min-height: 54px; padding: 11px 12px 11px 6px; border-bottom: 1px solid var(--ke); font-family: var(--fde); font-size: calc(18.5px * var(--co, 1)); line-height: 1.45; overflow-wrap: anywhere; transition: background-color .14s; }
 .pa button[aria-disabled='true'] { cursor: default; }
 .pt .pa button:not([aria-disabled='true'], [data-tt]):hover { background: color-mix(in srgb, var(--c) 5%, transparent); }
 .pt .pa button:not([aria-disabled='true'], [data-tt]):hover kbd { border-color: var(--c); }
@@ -73,11 +76,24 @@
 .pa.ngang { grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); border-top: 0; }
 .pt .pa.ngang button { grid-template-columns: 1fr; justify-items: center; padding: 11px; border-bottom: 0; border-radius: 7px; }
 .pt .pa.ngang kbd { width: 40px; height: 40px; font-size: 16px; }
-.gt { margin-top: 22px; padding: 2px 0 2px 16px; border-left: 2px solid var(--ke); font-size: calc(16px * var(--co, 1)); overflow-wrap: anywhere; }
+.gt { font-family: var(--fde); margin-top: 22px; padding: 2px 0 2px 16px; border-left: 2px solid var(--ke); font-size: calc(17.5px * var(--co, 1)); overflow-wrap: anywhere; }
 .mau { white-space: pre-wrap; overflow-wrap: anywhere; padding: 14px 16px; border-radius: 12px; background: #0a0b0e; color: #d7dae4; font: 400 14px/1.6 'JetBrains Mono', monospace; margin: 8px 0; }
 .gt h3 { font-size: 1.05em; font-weight: var(--dam); margin-bottom: 6px; }
 .gt h3[data-dung='true'] { color: var(--ok); }
 .gt h3[data-dung='false'] { color: var(--cam); }
+.chuoi { margin-left: 12px; font-style: normal; font-family: var(--fn); font-size: .86em; font-weight: var(--vua); color: var(--hoc); }
+.ben h2 span { display: flex; gap: 14px; margin-top: 2px; }
+.ben h2 b { font-weight: var(--vua); }
+.ben h2 b[data-tt='dung'] { color: var(--ok); }
+.ben h2 b[data-tt='sai'] { color: var(--cam); }
+/* Khoảnh khắc trả lời đúng: tia vàng và xanh toả ra từ ô chữ cái rồi tan, ô nảy nhẹ một lần. Chỉ ở phòng ôn. */
+.pa kbd { position: relative; }
+.pa button[data-tt='dung'] kbd:has(.tia) { animation: nay .42s cubic-bezier(.3, 1.6, .5, 1); }
+.tia { position: absolute; inset: 0; pointer-events: none; }
+.tia i { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 1px; background: var(--hoc-n); opacity: 0; animation: toa .72s cubic-bezier(.15, .7, .3, 1) .04s; }
+.tia i:nth-child(even) { background: var(--ok); width: 4px; height: 4px; border-radius: 50%; }
+@keyframes toa { 0% { opacity: 1; transform: rotate(var(--g)) translateX(12px) rotate(45deg) scale(.5); } 60% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--g)) translateX(var(--x)) rotate(45deg) scale(1); } }
+@keyframes nay { 40% { transform: scale(1.18); } }
 .kiem { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
 .nhan { color: var(--n2); font-size: 14.5px; margin-top: 10px; }
 .go { width: 100%; min-height: 300px; margin-top: 18px; border-radius: 13px; border: 0; box-shadow: 0 0 0 1.5px var(--v) inset; background: var(--m); padding: 16px 18px; resize: vertical; line-height: 1.6; font-size: calc(16px * var(--co, 1)); }
@@ -91,6 +107,9 @@
 .pt .o10 button { position: relative; min-height: 44px; border-radius: 6px; text-align: center; color: var(--n2); font-size: 14.5px; font-variant-numeric: tabular-nums; }
 .pt .o10 button:not([data-tt]):hover { background: color-mix(in srgb, var(--c) 7%, transparent); }
 .pt .o10 button[data-tt='roi'] { background: color-mix(in srgb, var(--on) 17%, transparent); color: var(--on); }
+.pt .o10 button[data-tt='dung'] { background: color-mix(in srgb, var(--ok) 20%, transparent); color: var(--ok); font-weight: var(--vua); }
+.pt .o10 button:is([data-tt='dung'], [data-tt='sai'])::after { content: '✓'; position: absolute; left: 4px; bottom: 2px; font-size: 10px; line-height: 1.2; }
+.pt .o10 button[data-tt='sai']::after { content: '×'; font-size: 12px; }
 .pt .o10 button[data-tt='sai'] { background: color-mix(in srgb, var(--cam) 16%, transparent); color: var(--cam); }
 .pt .o10 button[data-tt='chua'] { box-shadow: 0 0 0 1px var(--v2) inset; }
 .pt .o10 button[aria-current='true'] { box-shadow: 0 0 0 1.5px var(--c) inset; color: var(--c); }
@@ -138,8 +157,8 @@
   .xem { margin-right: auto; }
   .hq > button:last-child:first-of-type { margin-left: auto; }
   .cau { padding: 18px 16px 30px; }
-  .hoi { font-size: calc(18.5px * var(--co, 1)); }
-  .pt .pa button { font-size: calc(16.5px * var(--co, 1)); padding: 10px 8px 10px 2px; gap: 13px; }
+  .hoi { font-size: calc(20px * var(--co, 1)); }
+  .pt .pa button { font-size: calc(17.5px * var(--co, 1)); padding: 10px 8px 10px 2px; gap: 13px; }
   .bangCc { position: fixed; right: 12px; left: 12px; top: 66px; width: auto; }
 }
 @media (max-width: 600px) {
@@ -158,4 +177,4 @@
   .pt .dau > button:last-child, .pt .dau > a:last-child { font-size: 15px; padding: 0 9px; }
   .gio { font-size: 17.5px; }
 }
-@media (prefers-reduced-motion: reduce) { .vach i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .vach i { transition: none; } .tia { display: none; } }

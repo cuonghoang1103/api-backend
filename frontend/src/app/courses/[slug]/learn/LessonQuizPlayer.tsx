@@ -7,6 +7,7 @@ import { pickLang } from '@/lib/utils';
 import { coursesApi } from '@/lib/api';
 import { CHU_QUIZ } from './chuQuiz';
 import { chuPhuongAn, correctSet, hatGiongMoi, laDung, phimChonPhuongAn, thuTuHienThi, type QuizQuestion, type QuizQuestionType } from './quizLogic';
+import { lietKeChu } from '@/lib/phongThi/lietKe';
 
 export type { QuizQuestion, QuizQuestionType };
 export interface QuizData {
@@ -239,7 +240,7 @@ export default function LessonQuizPlayer({
                     <span className={`mb-2 inline-block text-[11px] px-2 py-0.5 rounded-full font-semibold ${isEssay ? 'bg-amber-500/15 text-amber-300' : 'bg-neon-violet/15 text-neon-violet'}`}>
                       {isEssay ? t.tuLuan : nhieu ? t.chonNhieu : t.chonMot}
                     </span>
-                    <p id={idDe} className="text-text-primary font-medium mb-3 whitespace-pre-wrap"><ChuCoMa chu={unescapeText(pickLang(q.question, locale))} /></p>
+                    <p id={idDe} className="text-text-primary font-medium mb-3 whitespace-pre-wrap"><ChuCoMa chu={lietKeChu(unescapeText(pickLang(q.question, locale)))} /></p>
 
                     {q.code?.trim() && (
                       <div className="mb-3">
@@ -261,7 +262,7 @@ export default function LessonQuizPlayer({
                         {submitted && q.sampleAnswer?.trim() && (
                           <div className="rounded-xl border border-green-500/30 bg-green-500/5 p-3">
                             <p className="text-xs font-semibold text-green-400 mb-1">{t.dapAnMau}</p>
-                            <p className="text-sm text-text-secondary whitespace-pre-wrap"><ChuCoMa chu={unescapeText(pickLang(q.sampleAnswer, locale))} /></p>
+                            <p className="text-sm text-text-secondary whitespace-pre-wrap"><ChuCoMa chu={lietKeChu(unescapeText(pickLang(q.sampleAnswer, locale)))} /></p>
                           </div>
                         )}
                       </div>
@@ -290,7 +291,7 @@ export default function LessonQuizPlayer({
                                 className="accent-neon-violet shrink-0 w-4 h-4"
                               />
                               <span className="text-sm font-semibold text-text-primary shrink-0">{chuPhuongAn(viTri)}.{' '}</span>
-                              <span className="text-sm text-text-secondary flex-1 min-w-0"><ChuCoMa chu={pickLang(q.options[oi], locale)} /></span>
+                              <span className="text-sm text-text-secondary flex-1 min-w-0 whitespace-pre-line"><ChuCoMa chu={lietKeChu(pickLang(q.options[oi], locale))} /></span>
                               {submitted && isCorrect && <CheckCircle className="w-4 h-4 text-green-400 shrink-0" aria-label={t.dapAnDung} />}
                               {submitted && picked && !isCorrect && <XCircle className="w-4 h-4 text-red-400 shrink-0" aria-label={t.banChon} />}
                             </label>
@@ -310,7 +311,7 @@ export default function LessonQuizPlayer({
                         <Lightbulb className="w-4 h-4 text-neon-cyan shrink-0 mt-0.5" aria-hidden />
                         <div className="min-w-0">
                           <p className="text-xs font-semibold text-neon-cyan mb-0.5">{t.giaiThich}</p>
-                          <p className="text-sm text-text-secondary whitespace-pre-wrap"><ChuCoMa chu={unescapeText(pickLang(q.explanation, locale))} /></p>
+                          <p className="text-sm text-text-secondary whitespace-pre-wrap"><ChuCoMa chu={lietKeChu(unescapeText(pickLang(q.explanation, locale)))} /></p>
                         </div>
                       </div>
                     )}

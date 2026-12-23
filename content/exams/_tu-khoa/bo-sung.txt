@@ -1,0 +1,1567 @@
+# Từ khoá soạn thêm cho môn chưa có sổ từ. Dòng "@nhóm" mở một nhóm (xem NHOM_TU trong src/services/exam/tuKhoa.ts); mỗi dòng sau: chữ | nghĩa | phiên âm (tuỳ chọn).
+
+@chinh-tri
+implement | thực hiện
+implementation | việc thực hiện
+link | mối liên hệ
+Marxism-Leninism | chủ nghĩa Mác - Lênin
+Ho Chi Minh Thought | tư tưởng Hồ Chí Minh
+scientific socialism | chủ nghĩa xã hội khoa học
+socialism | chủ nghĩa xã hội
+socialist | xã hội chủ nghĩa
+communism | chủ nghĩa cộng sản
+communist | cộng sản
+Communist Party | Đảng Cộng sản
+capitalism | chủ nghĩa tư bản
+capitalist | nhà tư bản
+imperialism | chủ nghĩa đế quốc
+colonialism | chủ nghĩa thực dân
+feudal | phong kiến
+patriotism | chủ nghĩa yêu nước
+materialism | chủ nghĩa duy vật
+idealism | chủ nghĩa duy tâm
+dialectical | biện chứng
+dialectical materialism | chủ nghĩa duy vật biện chứng
+historical materialism | chủ nghĩa duy vật lịch sử
+dialectics | phép biện chứng
+metaphysics | phép siêu hình
+philosophy | triết học
+philosopher | nhà triết học
+consciousness | ý thức
+social consciousness | ý thức xã hội
+social being | tồn tại xã hội
+matter | vật chất
+motion | vận động
+contradiction | mâu thuẫn
+negation | phủ định
+negation of the negation | phủ định của phủ định
+quantity | lượng
+quality | chất
+leap | bước nhảy
+essence | bản chất
+phenomenon | hiện tượng
+phenomena | hiện tượng
+practice | thực tiễn
+theory | lý luận
+truth | chân lý
+objective | khách quan
+objective reality | hiện thực khách quan
+subjective | chủ quan
+necessity | tất nhiên
+contingency | ngẫu nhiên
+infrastructure | cơ sở hạ tầng
+superstructure | kiến trúc thượng tầng
+productive forces | lực lượng sản xuất
+relations of production | quan hệ sản xuất
+production relations | quan hệ sản xuất
+mode of production | phương thức sản xuất
+means of production | tư liệu sản xuất
+socio-economic formation | hình thái kinh tế - xã hội
+class struggle | đấu tranh giai cấp
+social class | giai cấp xã hội
+class | giai cấp
+working class | giai cấp công nhân
+peasantry | giai cấp nông dân
+peasant | nông dân
+worker | công nhân
+bourgeoisie | giai cấp tư sản
+bourgeois | tư sản
+proletariat | giai cấp vô sản
+proletarian | vô sản
+petty bourgeoisie | tiểu tư sản
+landlord | địa chủ
+intellectual | trí thức
+stratum | tầng lớp
+alliance | liên minh
+historical mission | sứ mệnh lịch sử
+vanguard | đội tiên phong
+surplus value | giá trị thặng dư
+absolute surplus value | giá trị thặng dư tuyệt đối
+relative surplus value | giá trị thặng dư tương đối
+commodity | hàng hoá
+use value | giá trị sử dụng
+exchange value | giá trị trao đổi
+labor power | sức lao động
+labour power | sức lao động
+socially necessary labor time | thời gian lao động xã hội cần thiết
+abstract labor | lao động trừu tượng
+concrete labor | lao động cụ thể
+constant capital | tư bản bất biến
+variable capital | tư bản khả biến
+fixed capital | tư bản cố định
+circulating capital | tư bản lưu động
+capital accumulation | tích luỹ tư bản
+accumulation | tích luỹ
+concentration | tích tụ
+exploitation | bóc lột
+exploit | bóc lột
+monopoly | độc quyền
+monopoly capitalism | chủ nghĩa tư bản độc quyền
+state monopoly capitalism | chủ nghĩa tư bản độc quyền nhà nước
+free competition | tự do cạnh tranh
+law of value | quy luật giá trị
+law of supply and demand | quy luật cung cầu
+market economy | kinh tế thị trường
+socialist-oriented market economy | kinh tế thị trường định hướng xã hội chủ nghĩa
+commodity production | sản xuất hàng hoá
+industrialization | công nghiệp hoá
+modernization | hiện đại hoá
+industrialization and modernization | công nghiệp hoá, hiện đại hoá
+international economic integration | hội nhập kinh tế quốc tế
+integration | hội nhập
+knowledge economy | kinh tế tri thức
+private ownership | sở hữu tư nhân
+public ownership | sở hữu công, công hữu
+ownership | sở hữu
+means of circulation | phương tiện lưu thông
+means of payment | phương tiện thanh toán
+measure of value | thước đo giá trị
+ground rent | địa tô
+transition period | thời kỳ quá độ
+transitional period | thời kỳ quá độ
+transition to socialism | quá độ lên chủ nghĩa xã hội
+socialist democracy | nền dân chủ xã hội chủ nghĩa
+democracy | dân chủ
+rule-of-law state | nhà nước pháp quyền
+rule of law | pháp quyền
+state | nhà nước
+state power | quyền lực nhà nước
+constitution | hiến pháp
+National Assembly | Quốc hội
+government | chính phủ
+cadre | cán bộ
+party member | đảng viên
+party building | xây dựng Đảng
+democratic centralism | tập trung dân chủ
+criticism and self-criticism | phê bình và tự phê bình
+self-criticism | tự phê bình
+collective leadership | tập thể lãnh đạo
+individualism | chủ nghĩa cá nhân
+revolutionary ethics | đạo đức cách mạng
+morality | đạo đức
+ethics | đạo đức
+diligence | cần
+thrift | kiệm
+integrity | liêm
+righteousness | chính
+impartiality | chí công vô tư
+solidarity | đoàn kết
+great national unity | đại đoàn kết toàn dân tộc
+national unity | đoàn kết dân tộc
+unity | thống nhất
+national independence | độc lập dân tộc
+independence | độc lập
+national liberation | giải phóng dân tộc
+liberation | giải phóng
+sovereignty | chủ quyền
+territorial integrity | toàn vẹn lãnh thổ
+self-determination | quyền tự quyết
+nation | dân tộc
+ethnic | dân tộc, sắc tộc
+ethnic group | dân tộc
+ethnic minority | dân tộc thiểu số
+religion | tôn giáo
+religious | tôn giáo
+belief | tín ngưỡng
+superstition | mê tín dị đoan
+revolution | cách mạng
+revolutionary | cách mạng
+revolutionary movement | phong trào cách mạng
+August Revolution | Cách mạng Tháng Tám
+October Revolution | Cách mạng Tháng Mười
+uprising | khởi nghĩa
+general uprising | tổng khởi nghĩa
+insurrection | khởi nghĩa vũ trang
+resistance war | cuộc kháng chiến
+resistance | kháng chiến
+armed forces | lực lượng vũ trang
+armed struggle | đấu tranh vũ trang
+political struggle | đấu tranh chính trị
+guerrilla | du kích
+campaign | chiến dịch
+offensive | cuộc tiến công
+general offensive | tổng tiến công
+invasion | xâm lược
+invader | kẻ xâm lược
+occupation | chiếm đóng
+puppet government | chính quyền bù nhìn
+colony | thuộc địa
+colonial | thuộc địa
+protectorate | xứ bảo hộ
+treaty | hiệp ước
+agreement | hiệp định
+Geneva Accords | Hiệp định Giơnevơ
+Paris Peace Accords | Hiệp định Pari
+negotiation | đàm phán
+diplomacy | ngoại giao
+foreign policy | chính sách đối ngoại
+reunification | thống nhất đất nước
+renovation | đổi mới
+Doi Moi | công cuộc Đổi mới
+congress | đại hội
+party congress | đại hội Đảng
+plenum | hội nghị Trung ương
+Central Committee | Ban Chấp hành Trung ương
+Politburo | Bộ Chính trị
+General Secretary | Tổng Bí thư
+resolution | nghị quyết
+platform | cương lĩnh
+political platform | cương lĩnh chính trị
+directive | chỉ thị
+guideline | đường lối
+policy | chính sách
+front | mặt trận
+national united front | mặt trận dân tộc thống nhất
+masses | quần chúng
+subsidy | bao cấp
+collectivization | tập thể hoá
+cooperative | hợp tác xã
+land reform | cải cách ruộng đất
+humanism | chủ nghĩa nhân văn
+culture | văn hoá
+heritage | di sản
+tradition | truyền thống
+quintessence | tinh hoa
+humanity | nhân loại
+utopian socialism | chủ nghĩa xã hội không tưởng
+classical political economy | kinh tế chính trị cổ điển
+political economy | kinh tế chính trị
+productivity | năng suất lao động
+labor productivity | năng suất lao động
+division of labor | phân công lao động
+social division of labor | phân công lao động xã hội
+sage | bậc thánh hiền
+propaganda | tuyên truyền
+mobilize | vận động, huy động
+leadership | sự lãnh đạo
+subject | chủ thể
+gender equality | bình đẳng giới
+marriage | hôn nhân
+progressive marriage | hôn nhân tiến bộ
+family | gia đình
+
+@van-hoa
+Buddhism | Phật giáo
+Confucianism | Nho giáo
+Taoism | Đạo giáo
+Caodaism | đạo Cao Đài
+worship | thờ cúng
+ancestor worship | thờ cúng tổ tiên
+pagoda | chùa
+temple | đền
+communal house | đình làng
+festival | lễ hội
+ceramics | gốm sứ
+lacquer | sơn mài
+silk | lụa
+water puppetry | múa rối nước
+dynasty | triều đại
+emperor | hoàng đế
+citadel | thành cổ, kinh thành
+delta | đồng bằng châu thổ
+Red River Delta | đồng bằng sông Hồng
+wet rice cultivation | trồng lúa nước
+lunar calendar | âm lịch
+lunar | theo âm lịch
+Chinese domination | Bắc thuộc
+French colonial period | thời Pháp thuộc
+vernacular | tiếng bản địa, dân gian
+folk | dân gian
+ritual | nghi lễ
+custom | phong tục
+artisan | nghệ nhân
+craft village | làng nghề
+betel | trầu
+glaze | men gốm
+symbolize | tượng trưng cho
+originate | bắt nguồn
+influence | ảnh hưởng
+cultural exchange | giao lưu văn hoá
+
+@kinh-te
+link | mối liên hệ
+implement | thực hiện
+supply | cung
+demand | cầu
+quantity demanded | lượng cầu
+quantity supplied | lượng cung
+demand curve | đường cầu
+supply curve | đường cung
+equilibrium | cân bằng
+equilibrium price | giá cân bằng
+elasticity | độ co giãn
+elastic | co giãn
+inelastic | ít co giãn
+price elasticity of demand | độ co giãn của cầu theo giá
+consumer surplus | thặng dư tiêu dùng
+producer surplus | thặng dư sản xuất
+deadweight loss | tổn thất vô ích
+surplus | dư thừa, thặng dư
+shortage | thiếu hụt
+scarcity | sự khan hiếm
+opportunity cost | chi phí cơ hội
+marginal cost | chi phí biên
+marginal revenue | doanh thu biên
+marginal utility | lợi ích cận biên
+average total cost | tổng chi phí bình quân
+fixed cost | chi phí cố định
+variable cost | chi phí biến đổi
+economies of scale | lợi thế kinh tế theo quy mô
+monopoly | độc quyền
+oligopoly | độc quyền nhóm
+monopolistic competition | cạnh tranh độc quyền
+perfect competition | cạnh tranh hoàn hảo
+competitive market | thị trường cạnh tranh
+price floor | giá sàn
+price ceiling | giá trần
+tax | thuế
+subsidy | trợ cấp
+tariff | thuế quan
+quota | hạn ngạch
+externality | ngoại ứng
+public good | hàng hoá công cộng
+inflation | lạm phát
+inflation rate | tỉ lệ lạm phát
+deflation | giảm phát
+unemployment | thất nghiệp
+unemployment rate | tỉ lệ thất nghiệp
+labor force | lực lượng lao động
+gross domestic product | tổng sản phẩm quốc nội (GDP)
+GDP | tổng sản phẩm quốc nội
+real GDP | GDP thực
+nominal | danh nghĩa
+consumer price index | chỉ số giá tiêu dùng
+aggregate demand | tổng cầu
+aggregate supply | tổng cung
+fiscal policy | chính sách tài khoá
+monetary policy | chính sách tiền tệ
+money supply | cung tiền
+central bank | ngân hàng trung ương
+interest rate | lãi suất
+recession | suy thoái
+economic growth | tăng trưởng kinh tế
+productivity | năng suất
+consumption | tiêu dùng
+net exports | xuất khẩu ròng
+trade deficit | thâm hụt thương mại
+trade balance | cán cân thương mại
+balance of payments | cán cân thanh toán
+exchange rate | tỉ giá hối đoái
+spot exchange rate | tỉ giá giao ngay
+forward contract | hợp đồng kỳ hạn
+futures | hợp đồng tương lai
+foreign exchange | ngoại hối
+currency | tiền tệ
+appreciate | tăng giá
+appreciation | sự tăng giá
+depreciate | mất giá
+depreciation | sự mất giá
+devaluation | phá giá
+hedge | phòng ngừa rủi ro
+hedging | phòng ngừa rủi ro
+arbitrage | kinh doanh chênh lệch giá
+purchasing power parity | ngang giá sức mua
+comparative advantage | lợi thế so sánh
+absolute advantage | lợi thế tuyệt đối
+foreign direct investment | đầu tư trực tiếp nước ngoài
+export | xuất khẩu
+import | nhập khẩu
+globalization | toàn cầu hoá
+free trade | thương mại tự do
+trade barrier | rào cản thương mại
+protectionism | chủ nghĩa bảo hộ
+household | hộ gia đình
+firm | doanh nghiệp
+factor of production | yếu tố sản xuất
+income | thu nhập
+substitute | hàng thay thế
+complement | hàng bổ sung
+normal good | hàng hoá thông thường
+inferior good | hàng hoá thứ cấp
+market failure | thất bại thị trường
+incentive | động cơ, khuyến khích
+utility | độ thoả dụng
+budget constraint | giới hạn ngân sách
+labor | lao động
+wage | tiền lương
+minimum wage | lương tối thiểu
+economy | nền kinh tế
+developing country | nước đang phát triển
+multinational | công ty đa quốc gia
+
+@ke-toan
+debit | ghi nợ
+credit | ghi có
+journal entry | bút toán nhật ký
+adjusting entry | bút toán điều chỉnh
+closing entry | bút toán khoá sổ
+entry | bút toán
+record | ghi sổ
+account | tài khoản
+ledger | sổ cái
+trial balance | bảng cân đối thử
+balance sheet | bảng cân đối kế toán
+income statement | báo cáo kết quả kinh doanh
+statement of cash flows | báo cáo lưu chuyển tiền tệ
+financial statement | báo cáo tài chính
+cash flow | dòng tiền
+asset | tài sản
+current asset | tài sản ngắn hạn
+fixed asset | tài sản cố định
+intangible asset | tài sản vô hình
+liability | nợ phải trả
+current liability | nợ ngắn hạn
+long-term debt | nợ dài hạn
+equity | vốn chủ sở hữu
+stockholders' equity | vốn chủ sở hữu
+owner's equity | vốn chủ sở hữu
+retained earnings | lợi nhuận giữ lại
+common stock | cổ phiếu thường
+preferred stock | cổ phiếu ưu đãi
+dividend | cổ tức
+revenue | doanh thu
+unearned revenue | doanh thu chưa thực hiện
+expense | chi phí
+prepaid expense | chi phí trả trước
+accrued expense | chi phí phải trả
+accrual | dồn tích
+accrual basis | cơ sở dồn tích
+net income | lợi nhuận ròng
+gross profit | lợi nhuận gộp
+net sales | doanh thu thuần
+cost of goods sold | giá vốn hàng bán
+operating expense | chi phí hoạt động
+accounts receivable | khoản phải thu
+receivable | khoản phải thu
+accounts payable | khoản phải trả
+payable | phải trả
+notes payable | thương phiếu phải trả
+notes receivable | thương phiếu phải thu
+promissory note | giấy hẹn trả tiền
+bad debt | nợ xấu
+allowance for doubtful accounts | dự phòng nợ khó đòi
+uncollectible | không thu hồi được
+inventory | hàng tồn kho
+merchandise | hàng hoá
+FIFO | nhập trước xuất trước
+LIFO | nhập sau xuất trước
+perpetual | kê khai thường xuyên
+periodic | định kỳ
+depreciation | khấu hao
+accumulated depreciation | khấu hao luỹ kế
+straight-line | đường thẳng (khấu hao đều)
+salvage value | giá trị thanh lý
+useful life | thời gian sử dụng hữu ích
+book value | giá trị sổ sách
+amortization | phân bổ dần
+bond | trái phiếu
+bond payable | trái phiếu phải trả
+coupon rate | lãi suất trái phiếu
+face value | mệnh giá
+premium | phần phụ trội
+discount | chiết khấu
+maturity | đáo hạn
+yield to maturity | lợi suất đáo hạn
+interest | tiền lãi
+principal | tiền gốc
+present value | giá trị hiện tại
+future value | giá trị tương lai
+net present value | giá trị hiện tại ròng
+NPV | giá trị hiện tại ròng
+internal rate of return | tỉ suất hoàn vốn nội bộ
+rate of return | tỉ suất sinh lời
+return on equity | lợi nhuận trên vốn chủ sở hữu
+return on assets | lợi nhuận trên tài sản
+annuity | dòng tiền đều
+compounding | ghép lãi
+compound interest | lãi kép
+payback period | thời gian hoàn vốn
+cost of capital | chi phí vốn
+working capital | vốn lưu động
+leverage | đòn bẩy
+capital structure | cơ cấu vốn
+taxable income | thu nhập chịu thuế
+tax rate | thuế suất
+EBIT | lợi nhuận trước lãi vay và thuế
+profit margin | biên lợi nhuận
+liquidity | tính thanh khoản
+current ratio | hệ số thanh toán hiện hành
+turnover | vòng quay
+option | quyền chọn
+call option | quyền chọn mua
+put option | quyền chọn bán
+strike price | giá thực hiện
+exercise price | giá thực hiện
+expiration | ngày đáo hạn
+spot price | giá giao ngay
+swap | hoán đổi
+security | chứng khoán
+portfolio | danh mục đầu tư
+diversification | đa dạng hoá
+systematic risk | rủi ro hệ thống
+stock | cổ phiếu
+share | cổ phần
+shareholder | cổ đông
+manufacturing overhead | chi phí sản xuất chung
+direct labor | nhân công trực tiếp
+direct materials | nguyên vật liệu trực tiếp
+job order costing | tính giá theo đơn hàng
+break-even point | điểm hoà vốn
+contribution margin | số dư đảm phí
+budget | ngân sách
+audit | kiểm toán
+petty cash | quỹ tiền mặt lẻ
+bank reconciliation | đối chiếu ngân hàng
+on account | mua bán chịu
+fiscal year | năm tài chính
+transaction | giao dịch
+balance | số dư
+invoice | hoá đơn
+withholding | khấu trừ
+
+@kinh-doanh
+PERT | kỹ thuật ước lượng và rà soát tiến độ dự án
+key | chính, then chốt
+function | chức năng
+measure | đo lường
+weight | trọng lượng
+class | hạng, loại
+legal | hợp pháp
+load | tải trọng
+save | tiết kiệm
+field | lĩnh vực
+operation | hoạt động
+implementation | việc triển khai
+perform | thực hiện
+discipline | kỷ luật
+worker | người lao động
+borrow | vay
+major | chính, lớn
+digital | kỹ thuật số
+constant | không đổi
+variable | biến đổi
+air | đường hàng không
+amount | số tiền, lượng
+performance | kết quả hoạt động
+ethical | hợp đạo đức
+interest | lợi ích
+link | mối liên hệ
+implement | thực hiện, triển khai
+strategy | chiến lược
+stakeholder | bên liên quan
+organizational culture | văn hoá doanh nghiệp
+organizational structure | cơ cấu tổ chức
+organizational behavior | hành vi tổ chức
+manager | nhà quản lý
+management | quản trị
+planning | hoạch định
+organizing | tổ chức
+leading | lãnh đạo
+controlling | kiểm soát
+leadership style | phong cách lãnh đạo
+transformational leadership | lãnh đạo chuyển đổi
+delegation | uỷ quyền
+empowerment | trao quyền
+motivation | động lực
+job satisfaction | sự hài lòng trong công việc
+performance appraisal | đánh giá hiệu quả làm việc
+recruitment | tuyển dụng
+selection | tuyển chọn
+training and development | đào tạo và phát triển
+compensation | lương thưởng
+turnover | tỉ lệ nghỉ việc
+human resource management | quản trị nhân sự
+human resources | nguồn nhân lực
+job analysis | phân tích công việc
+job description | bản mô tả công việc
+decision making | ra quyết định
+conflict | xung đột
+norm | chuẩn mực
+attitude | thái độ
+perception | nhận thức
+personality | tính cách
+diversity | sự đa dạng
+corporate social responsibility | trách nhiệm xã hội của doanh nghiệp
+business ethics | đạo đức kinh doanh
+competitive advantage | lợi thế cạnh tranh
+core competency | năng lực cốt lõi
+SWOT analysis | phân tích điểm mạnh, yếu, cơ hội, thách thức
+joint venture | liên doanh
+strategic alliance | liên minh chiến lược
+licensing | cấp phép
+franchising | nhượng quyền thương mại
+acquisition | mua lại
+merger | sáp nhập
+subsidiary | công ty con
+headquarters | trụ sở chính
+outsourcing | thuê ngoài
+entrepreneur | doanh nhân
+business plan | kế hoạch kinh doanh
+budget | ngân sách
+revenue | doanh thu
+profit | lợi nhuận
+cost | chi phí
+customer | khách hàng
+supplier | nhà cung cấp
+employee | nhân viên
+employer | người sử dụng lao động
+research design | thiết kế nghiên cứu
+hypothesis | giả thuyết
+questionnaire | bảng câu hỏi
+sampling | chọn mẫu
+sample | mẫu
+primary data | dữ liệu sơ cấp
+secondary data | dữ liệu thứ cấp
+qualitative research | nghiên cứu định tính
+quantitative research | nghiên cứu định lượng
+enterprise resource planning | hoạch định nguồn lực doanh nghiệp (ERP)
+ERP | hệ thống hoạch định nguồn lực doanh nghiệp
+
+@truyen-thong
+public relations | quan hệ công chúng
+marketing mix | marketing hỗn hợp (4P)
+target market | thị trường mục tiêu
+target audience | công chúng mục tiêu
+market segmentation | phân khúc thị trường
+segmentation | phân khúc
+segment | phân khúc
+targeting | chọn thị trường mục tiêu
+positioning | định vị
+brand | thương hiệu
+branding | xây dựng thương hiệu
+brand equity | tài sản thương hiệu
+brand awareness | nhận biết thương hiệu
+brand image | hình ảnh thương hiệu
+brand identity | bộ nhận diện thương hiệu
+brand loyalty | trung thành với thương hiệu
+brand extension | mở rộng thương hiệu
+brand element | yếu tố thương hiệu
+campaign | chiến dịch
+advertising | quảng cáo
+advertisement | mẩu quảng cáo
+ad | quảng cáo
+sales promotion | khuyến mãi
+promotion | xúc tiến, khuyến mãi
+direct marketing | marketing trực tiếp
+personal selling | bán hàng cá nhân
+integrated marketing communications | truyền thông marketing tích hợp (IMC)
+IMC | truyền thông marketing tích hợp
+corporate communication | truyền thông doanh nghiệp
+internal communication | truyền thông nội bộ
+crisis management | quản lý khủng hoảng
+crisis communication | truyền thông khủng hoảng
+crisis | khủng hoảng
+press release | thông cáo báo chí
+press conference | họp báo
+media relations | quan hệ báo chí
+media planning | lập kế hoạch truyền thông
+mass media | truyền thông đại chúng
+social media | mạng xã hội
+media | phương tiện truyền thông
+reputation | danh tiếng
+spokesperson | người phát ngôn
+storytelling | kể chuyện
+message | thông điệp
+messaging | thông điệp truyền thông
+content marketing | tiếp thị nội dung
+influencer | người có ảnh hưởng
+engagement | tương tác
+reach | số người tiếp cận
+frequency | tần suất
+impression | lượt hiển thị
+conversion rate | tỉ lệ chuyển đổi
+search engine optimization | tối ưu công cụ tìm kiếm (SEO)
+SEO | tối ưu công cụ tìm kiếm
+landing page | trang đích
+call to action | lời kêu gọi hành động
+consumer behavior | hành vi người tiêu dùng
+consumer | người tiêu dùng
+customer relationship management | quản trị quan hệ khách hàng (CRM)
+customer value | giá trị dành cho khách hàng
+customer satisfaction | sự hài lòng của khách hàng
+customer loyalty | lòng trung thành của khách hàng
+value proposition | tuyên bố giá trị
+pricing | định giá
+price skimming | định giá hớt váng
+penetration pricing | định giá thâm nhập
+value-based pricing | định giá theo giá trị
+product life cycle | vòng đời sản phẩm
+new product development | phát triển sản phẩm mới
+product line | dòng sản phẩm
+packaging | bao bì
+distribution channel | kênh phân phối
+retailer | nhà bán lẻ
+wholesaler | nhà bán buôn
+intermediary | trung gian
+salesperson | nhân viên bán hàng
+sales force | đội ngũ bán hàng
+prospect | khách hàng tiềm năng
+prospecting | tìm khách hàng tiềm năng
+objection | lời từ chối của khách
+closing the sale | chốt đơn
+market research | nghiên cứu thị trường
+focus group | nhóm tập trung
+survey | khảo sát
+sponsorship | tài trợ
+event | sự kiện
+event planning | lập kế hoạch sự kiện
+venue | địa điểm tổ chức
+attendee | người tham dự
+exhibition | triển lãm
+word of mouth | truyền miệng
+publicity | sự chú ý của công chúng
+stakeholder | bên liên quan
+audience | khán giả, công chúng
+broadcast | phát sóng
+journalism | báo chí
+journalist | nhà báo
+editor | biên tập viên
+news | tin tức
+newsworthy | đáng đưa tin
+objectivity | tính khách quan
+bias | thiên kiến
+agenda setting | thiết lập chương trình nghị sự
+gatekeeping | gác cổng thông tin
+persuasion | sự thuyết phục
+persuasive | có tính thuyết phục
+nonverbal communication | giao tiếp phi ngôn ngữ
+intercultural communication | giao tiếp liên văn hoá
+organizational communication | truyền thông trong tổ chức
+feedback | phản hồi
+noise | nhiễu
+encoding | mã hoá thông điệp
+decoding | giải mã thông điệp
+hospitality | ngành khách sạn, nhà hàng
+service quality | chất lượng dịch vụ
+intangibility | tính vô hình
+inseparability | tính không tách rời
+perishability | tính không lưu trữ được
+budgeting | lập ngân sách
+creative strategy | chiến lược sáng tạo
+creative brief | bản tóm tắt yêu cầu sáng tạo
+
+@luat
+claim | quyền yêu cầu, đòi hỏi
+dividend | cổ tức
+law | pháp luật
+contract | hợp đồng
+breach of contract | vi phạm hợp đồng
+breach | vi phạm
+party | bên (trong hợp đồng)
+offer | lời đề nghị giao kết
+acceptance | sự chấp nhận
+consideration | đối giá
+obligation | nghĩa vụ
+liability | trách nhiệm pháp lý
+limited liability company | công ty trách nhiệm hữu hạn
+joint-stock company | công ty cổ phần
+partnership | công ty hợp danh
+sole proprietorship | doanh nghiệp tư nhân
+legal entity | pháp nhân
+legal person | pháp nhân
+charter capital | vốn điều lệ
+board of directors | hội đồng quản trị
+shareholder | cổ đông
+director | giám đốc
+void | vô hiệu
+damages | tiền bồi thường thiệt hại
+remedy | biện pháp khắc phục
+compensation | bồi thường
+dispute | tranh chấp
+arbitration | trọng tài
+litigation | kiện tụng
+court | toà án
+plaintiff | nguyên đơn
+defendant | bị đơn
+jurisdiction | thẩm quyền xét xử
+statute | đạo luật
+regulation | quy định
+intellectual property | sở hữu trí tuệ
+copyright | quyền tác giả
+patent | bằng sáng chế
+trademark | nhãn hiệu
+trade mark | nhãn hiệu
+trade secret | bí mật kinh doanh
+industrial design | kiểu dáng công nghiệp
+geographical indication | chỉ dẫn địa lý
+infringement | xâm phạm
+license | giấy phép
+personal property | động sản
+real property | bất động sản
+title | quyền sở hữu
+tort | sai phạm dân sự
+negligence | sơ suất
+agency | đại diện
+bankruptcy | phá sản
+logistics | hậu cần
+supply chain | chuỗi cung ứng
+supply chain management | quản trị chuỗi cung ứng
+warehouse | kho hàng
+warehousing | lưu kho
+inventory management | quản lý tồn kho
+procurement | mua sắm, thu mua
+sourcing | tìm nguồn cung
+freight | cước vận chuyển
+freight forwarder | đơn vị giao nhận
+forwarder | người giao nhận
+carrier | người vận chuyển
+shipper | người gửi hàng
+consignee | người nhận hàng
+consignment | lô hàng gửi
+bill of lading | vận đơn
+air waybill | vận đơn hàng không
+customs | hải quan
+customs clearance | thông quan
+customs declaration | tờ khai hải quan
+import duty | thuế nhập khẩu
+duty | thuế
+letter of credit | thư tín dụng
+certificate of origin | giấy chứng nhận xuất xứ
+Incoterms | điều kiện thương mại quốc tế
+packing list | phiếu đóng gói
+container | công-te-nơ
+cargo | hàng hoá vận chuyển
+dangerous goods | hàng nguy hiểm
+multimodal transport | vận tải đa phương thức
+multimodal | đa phương thức
+inland transport | vận tải nội địa
+port | cảng
+lead time | thời gian chờ hàng
+demand forecasting | dự báo nhu cầu
+bullwhip effect | hiệu ứng roi da
+economic order quantity | lượng đặt hàng kinh tế
+safety stock | tồn kho an toàn
+cross-docking | giao nhận không qua lưu kho
+distribution center | trung tâm phân phối
+last mile delivery | giao hàng chặng cuối
+countertrade | mua bán đối lưu
+exporter | nhà xuất khẩu
+importer | nhà nhập khẩu
+
+@thiet-ke
+aspect ratio | tỉ lệ khung hình
+key | chính, then chốt
+critical | then chốt
+objective | mục tiêu
+print | bản in
+positive | tích cực
+performance | hiệu quả
+demand | nhu cầu
+deliver | truyền tải
+appeal | sức hấp dẫn
+digital | kỹ thuật số
+store | cửa hàng
+guide | hướng dẫn
+past | quá khứ
+figure | hình người
+legal | hợp pháp
+produce | tạo ra
+function | chức năng
+population | nhóm đối tượng
+highly | rất
+test | bài thử
+record | ghi lại
+space | không gian
+object | đồ vật
+focal point | điểm nhấn chính
+typography | nghệ thuật chữ
+typeface | kiểu chữ
+font | phông chữ
+serif | chữ có chân
+sans serif | chữ không chân
+kerning | khoảng cách cặp chữ
+leading | khoảng cách dòng
+grid | lưới
+layout | bố cục
+composition | bố cục
+balance | cân bằng
+contrast | tương phản
+hierarchy | phân cấp thị giác
+visual hierarchy | phân cấp thị giác
+proximity | sự gần nhau
+alignment | căn chỉnh
+repetition | sự lặp lại
+emphasis | điểm nhấn
+rhythm | nhịp điệu
+proportion | tỉ lệ
+scale | tỉ lệ, kích cỡ
+white space | khoảng trắng
+negative space | khoảng âm
+color theory | lý thuyết màu
+color wheel | vòng tròn màu
+complementary color | màu bổ túc
+analogous colors | các màu kề nhau
+hue | sắc độ màu
+saturation | độ bão hoà
+primary color | màu cơ bản
+warm color | màu nóng
+cool color | màu lạnh
+shade | sắc tối
+tint | sắc sáng
+texture | chất liệu bề mặt
+shape | hình dạng
+form | hình khối
+line | đường nét
+perspective | phối cảnh
+one-point perspective | phối cảnh một điểm tụ
+two-point perspective | phối cảnh hai điểm tụ
+vanishing point | điểm tụ
+horizon line | đường chân trời
+eye level | tầm mắt
+picture plane | mặt tranh
+ground plane | mặt đất
+light source | nguồn sáng
+shadow | bóng
+drawing | hình vẽ
+sketch | phác thảo
+illustration | minh hoạ
+movement | trào lưu
+art movement | trào lưu nghệ thuật
+modernism | chủ nghĩa hiện đại
+Renaissance | thời Phục hưng
+Baroque | phong cách Baroque
+Rococo | phong cách Rococo
+Art Nouveau | phong cách Tân nghệ thuật
+Art Deco | phong cách trang trí Art Deco
+Bauhaus | trường phái Bauhaus
+minimalism | chủ nghĩa tối giản
+decorative | có tính trang trí
+ornament | hoạ tiết trang trí
+aesthetics | thẩm mỹ học
+aesthetic | thẩm mỹ
+craft | thủ công
+Arts and Crafts movement | phong trào Nghệ thuật và Thủ công
+Industrial Revolution | Cách mạng Công nghiệp
+sculpture | điêu khắc
+architecture | kiến trúc
+painting | hội hoạ
+artist | nghệ sĩ
+designer | nhà thiết kế
+graphic design | thiết kế đồ hoạ
+user interface | giao diện người dùng
+user experience | trải nghiệm người dùng
+usability | tính dễ dùng
+wireframe | khung phác giao diện
+prototype | bản mẫu
+persona | chân dung người dùng
+user research | nghiên cứu người dùng
+usability testing | kiểm thử tính dễ dùng
+information architecture | kiến trúc thông tin
+navigation | điều hướng
+affordance | tín hiệu gợi ý cách dùng
+accessibility | khả năng tiếp cận
+responsive design | thiết kế đáp ứng
+call to action | lời kêu gọi hành động
+animation | hoạt hình
+storyboard | bảng phân cảnh
+frame | khung hình
+keyframe | khung hình chính
+timeline | dòng thời gian
+footage | cảnh quay thô
+camera angle | góc máy
+shot | cảnh quay
+lighting | ánh sáng
+soundtrack | nhạc nền
+render | kết xuất
+layer | lớp
+raster | ảnh điểm
+vector | ảnh vectơ
+resolution | độ phân giải
+portfolio | tập tác phẩm
+tourist | du khách
+tourism | du lịch
+destination | điểm đến
+
+@bao-mat
+confidentiality | tính bí mật
+integrity | tính toàn vẹn
+availability | tính sẵn sàng
+authentication | xác thực
+authorization | phân quyền
+access control | kiểm soát truy cập
+non-repudiation | chống chối bỏ
+accountability | trách nhiệm giải trình
+threat | mối đe doạ
+threat actor | tác nhân đe doạ
+vulnerability | lỗ hổng
+exploit | khai thác lỗ hổng
+risk | rủi ro
+risk assessment | đánh giá rủi ro
+risk management | quản lý rủi ro
+risk mitigation | giảm thiểu rủi ro
+countermeasure | biện pháp đối phó
+security control | biện pháp kiểm soát an ninh
+security policy | chính sách an ninh
+security awareness | nhận thức về an ninh
+defense in depth | phòng thủ nhiều lớp
+attacker | kẻ tấn công
+hacker | tin tặc
+malware | phần mềm độc hại
+malware analysis | phân tích mã độc
+static analysis | phân tích tĩnh
+dynamic analysis | phân tích động
+ransomware | mã độc tống tiền
+virus | vi-rút
+worm | sâu máy tính
+trojan | mã độc trá hình
+rootkit | bộ công cụ ẩn quyền gốc
+botnet | mạng máy tính ma
+spyware | phần mềm gián điệp
+backdoor | cửa hậu
+payload | phần mã tấn công
+antivirus | phần mềm diệt vi-rút
+firewall | tường lửa
+intrusion detection system | hệ thống phát hiện xâm nhập (IDS)
+IDS | hệ thống phát hiện xâm nhập
+IPS | hệ thống ngăn chặn xâm nhập
+intrusion | sự xâm nhập
+phishing | lừa đảo qua mạng
+social engineering | tấn công phi kỹ thuật
+spoofing | giả mạo
+sniffing | nghe lén gói tin
+denial of service | từ chối dịch vụ
+DDoS | tấn công từ chối dịch vụ phân tán
+man-in-the-middle | tấn công xen giữa
+brute force | thử mọi khả năng
+SQL injection | chèn mã SQL
+cross-site scripting | chèn mã kịch bản (XSS)
+buffer overflow | tràn bộ đệm
+privilege escalation | leo thang đặc quyền
+penetration testing | kiểm thử xâm nhập
+reconnaissance | do thám
+port scanning | quét cổng
+encryption | mã hoá
+encrypt | mã hoá
+decryption | giải mã
+decrypt | giải mã
+cryptography | mật mã học
+cipher | thuật toán mã hoá
+ciphertext | bản mã
+plaintext | bản rõ
+symmetric encryption | mã hoá đối xứng
+asymmetric encryption | mã hoá bất đối xứng
+symmetric | đối xứng
+asymmetric | bất đối xứng
+public key | khoá công khai
+private key | khoá riêng
+key exchange | trao đổi khoá
+secret key | khoá bí mật
+block cipher | mã khối
+stream cipher | mã dòng
+hash function | hàm băm
+hash | băm
+collision resistance | tính kháng đụng độ
+digital signature | chữ ký số
+certificate | chứng thư
+certificate authority | nơi cấp chứng thư (CA)
+digital forensics | điều tra số
+forensics | điều tra số
+forensic | thuộc điều tra số
+evidence | bằng chứng
+chain of custody | chuỗi bảo quản chứng cứ
+memory dump | bản trích bộ nhớ
+disk image | bản sao ổ đĩa
+incident | sự cố
+incident response | ứng phó sự cố
+disaster recovery | khôi phục sau thảm hoạ
+business continuity | duy trì hoạt động liên tục
+backup | sao lưu
+patch | bản vá
+network traffic | lưu lượng mạng
+log | nhật ký
+audit | kiểm tra, kiểm toán
+compliance | tuân thủ
+infected | bị nhiễm
+executable | tệp thực thi
+debugger | trình gỡ lỗi
+disassembler | trình dịch ngược
+reverse engineering | dịch ngược
+registry | sổ đăng ký hệ thống
+honeypot | bẫy nhử tin tặc
+session token | mã phiên đăng nhập
+password | mật khẩu
+credentials | thông tin đăng nhập
+multi-factor authentication | xác thực nhiều lớp
+
+@ai
+boosting | tăng cường mô hình (boosting)
+bagging | gộp nhiều mô hình (bagging)
+ensemble | tổ hợp mô hình
+normalization | chuẩn hoá
+outlier | giá trị ngoại lai
+artificial intelligence | trí tuệ nhân tạo
+machine learning | học máy
+deep learning | học sâu
+supervised learning | học có giám sát
+unsupervised learning | học không giám sát
+reinforcement learning | học tăng cường
+training set | tập huấn luyện
+training data | dữ liệu huấn luyện
+test set | tập kiểm thử
+validation set | tập kiểm định
+feature | đặc trưng
+label | nhãn
+model | mô hình
+classification | phân loại
+classifier | bộ phân loại
+regression | hồi quy
+linear regression | hồi quy tuyến tính
+logistic regression | hồi quy logistic
+clustering | phân cụm
+cluster | cụm
+k-means | thuật toán phân cụm k-means
+centroid | tâm cụm
+decision tree | cây quyết định
+random forest | rừng ngẫu nhiên
+support vector machine | máy vectơ hỗ trợ (SVM)
+neural network | mạng nơ-ron
+convolutional neural network | mạng nơ-ron tích chập (CNN)
+recurrent neural network | mạng nơ-ron hồi quy (RNN)
+convolution | tích chập
+kernel | nhân, bộ lọc
+filter | bộ lọc
+pooling | gộp
+layer | tầng, lớp
+hidden layer | tầng ẩn
+neuron | nơ-ron
+weight | trọng số
+bias | độ lệch
+activation function | hàm kích hoạt
+loss function | hàm mất mát
+cost function | hàm chi phí
+gradient descent | hạ gradient
+learning rate | tốc độ học
+backpropagation | lan truyền ngược
+epoch | một lượt duyệt hết dữ liệu
+batch | lô dữ liệu
+overfitting | quá khớp
+underfitting | chưa khớp
+regularization | điều chuẩn
+cross-validation | kiểm định chéo
+accuracy | độ chính xác
+precision | độ chính xác của dự đoán dương
+recall | độ bao phủ
+confusion matrix | ma trận nhầm lẫn
+variance | phương sai
+dimensionality reduction | giảm chiều dữ liệu
+dimensionality | số chiều
+principal component analysis | phân tích thành phần chính (PCA)
+PCA | phân tích thành phần chính
+anomaly detection | phát hiện bất thường
+recommender system | hệ gợi ý
+natural language processing | xử lý ngôn ngữ tự nhiên
+word embedding | biểu diễn từ thành vectơ
+embedding | vectơ biểu diễn
+token | mảnh từ
+tokenization | tách từ
+corpus | kho ngữ liệu
+sentiment analysis | phân tích cảm xúc
+language model | mô hình ngôn ngữ
+sequence | chuỗi
+attention | cơ chế chú ý
+transformer | mô hình Transformer
+agent | tác tử
+environment | môi trường
+reward | phần thưởng
+policy | chính sách hành động
+value function | hàm giá trị
+state | trạng thái
+action | hành động
+exploration | khám phá
+exploitation | tận dụng
+episode | một lượt chơi
+discount factor | hệ số chiết khấu
+Markov decision process | quá trình quyết định Markov
+Monte Carlo | phương pháp Monte Carlo
+Q-learning | thuật toán học Q
+temporal difference | sai khác theo thời gian
+bootstrapping | cập nhật từ ước lượng sẵn có
+image segmentation | phân đoạn ảnh
+object detection | phát hiện vật thể
+edge detection | phát hiện biên
+pixel | điểm ảnh
+grayscale | ảnh xám
+histogram | biểu đồ tần suất
+threshold | ngưỡng
+big data | dữ liệu lớn
+data warehouse | kho dữ liệu
+data mart | kho dữ liệu chuyên đề
+data mining | khai phá dữ liệu
+data visualization | trực quan hoá dữ liệu
+dashboard | bảng điều khiển
+business intelligence | phân tích kinh doanh
+decision support system | hệ hỗ trợ ra quyết định (DSS)
+decision support | hỗ trợ ra quyết định
+expert system | hệ chuyên gia
+knowledge management | quản trị tri thức
+tacit knowledge | tri thức ẩn
+explicit knowledge | tri thức hiện
+ETL | trích xuất, biến đổi, nạp dữ liệu
+OLAP | xử lý phân tích trực tuyến
+structured data | dữ liệu có cấu trúc
+unstructured data | dữ liệu phi cấu trúc
+cloud computing | điện toán đám mây
+on-premises | tại chỗ, máy đặt ở công ty
+availability zone | vùng sẵn sàng
+scalability | khả năng mở rộng
+scaling | co giãn quy mô
+load balancer | bộ cân bằng tải
+data lake | hồ dữ liệu
+Hadoop | nền tảng dữ liệu lớn Hadoop
+HDFS | hệ thống tệp phân tán của Hadoop
+MapReduce | mô hình xử lý MapReduce
+Spark | nền tảng xử lý Spark
+Hive | kho dữ liệu Hive
+transaction | giao dịch
+master data | dữ liệu gốc
+electronic commerce | thương mại điện tử
+information system | hệ thống thông tin
+
+@dien-tu
+circuit | mạch điện
+digital circuit | mạch số
+analog | tương tự
+digital | số
+integrated circuit | mạch tích hợp
+voltage | điện áp
+current | dòng điện
+resistance | điện trở
+resistor | điện trở
+capacitor | tụ điện
+capacitance | điện dung
+inductor | cuộn cảm
+inductance | độ tự cảm
+impedance | trở kháng
+Ohm's law | định luật Ôm
+Kirchhoff's law | định luật Kirchhoff
+power supply | nguồn điện
+ground | nối đất
+load | tải
+diode | đi-ốt
+rectifier | mạch chỉnh lưu
+transistor | tranzito
+BJT | tranzito lưỡng cực
+MOSFET | tranzito hiệu ứng trường MOS
+JFET | tranzito hiệu ứng trường JFET
+FET | tranzito hiệu ứng trường
+base | cực gốc
+collector | cực góp
+emitter | cực phát
+gate | cổng
+drain | cực máng
+source | cực nguồn
+amplifier | mạch khuếch đại
+gain | độ khuếch đại
+voltage gain | độ lợi điện áp
+operational amplifier | mạch khuếch đại thuật toán
+saturation | bão hoà
+cutoff | ngắt
+threshold voltage | điện áp ngưỡng
+bias | phân cực
+semiconductor | chất bán dẫn
+doping | pha tạp
+n-type | bán dẫn loại n
+p-type | bán dẫn loại p
+p-n junction | lớp tiếp giáp p-n
+valence band | vùng hoá trị
+conduction band | vùng dẫn
+band gap | độ rộng vùng cấm
+electron | êlectron
+hole | lỗ trống
+charge | điện tích
+charge carrier | hạt mang điện
+electric field | điện trường
+magnetic field | từ trường
+electromagnetic | điện từ
+electromagnetic wave | sóng điện từ
+electric potential | điện thế
+flux | thông lượng
+Gauss's law | định luật Gauss
+Ampere's law | định luật Ampere
+Faraday's law | định luật Faraday
+Maxwell's equations | hệ phương trình Maxwell
+dielectric | chất điện môi
+conductor | chất dẫn điện
+insulator | chất cách điện
+wavelength | bước sóng
+frequency | tần số
+frequency response | đáp ứng tần số
+bandwidth | băng thông
+signal | tín hiệu
+sampling | lấy mẫu
+sampling rate | tốc độ lấy mẫu
+quantization | lượng tử hoá
+Nyquist | tần số Nyquist
+Fourier transform | biến đổi Fourier
+transfer function | hàm truyền
+filter | bộ lọc
+low-pass filter | bộ lọc thông thấp
+high-pass filter | bộ lọc thông cao
+noise | nhiễu
+steady state | trạng thái ổn định
+transient | quá độ
+clock | xung nhịp
+clock frequency | tần số xung nhịp
+flip-flop | mạch lật
+latch | mạch chốt
+register | thanh ghi
+counter | bộ đếm
+multiplexer | bộ dồn kênh
+decoder | bộ giải mã
+adder | bộ cộng
+combinational logic | logic tổ hợp
+sequential logic | logic tuần tự
+finite state machine | máy trạng thái hữu hạn
+truth table | bảng chân trị
+logic gate | cổng logic
+setup time | thời gian thiết lập
+hold time | thời gian giữ
+propagation delay | độ trễ lan truyền
+leakage | dòng rò
+power dissipation | công suất tiêu tán
+power consumption | mức tiêu thụ điện
+FPGA | chip lập trình được FPGA
+LUT | bảng tra (khối của FPGA)
+HDL | ngôn ngữ mô tả phần cứng
+Verilog | ngôn ngữ mô tả phần cứng Verilog
+netlist | danh sách kết nối mạch
+synthesis | tổng hợp mạch
+layout | bản vẽ bố trí mạch
+wafer | đế bán dẫn
+fabrication | chế tạo
+oxide | lớp ôxít
+embedded system | hệ thống nhúng
+microcontroller | vi điều khiển
+microprocessor | vi xử lý
+interrupt | ngắt
+interrupt service routine | trình phục vụ ngắt
+timer | bộ định thời
+GPIO | chân vào ra đa dụng
+PWM | điều chế độ rộng xung
+ADC | bộ chuyển tương tự sang số
+DAC | bộ chuyển số sang tương tự
+sensor | cảm biến
+actuator | cơ cấu chấp hành
+firmware | phần mềm nhúng
+real-time operating system | hệ điều hành thời gian thực
+RTOS | hệ điều hành thời gian thực
+torque | mô-men xoắn
+fuel consumption | mức tiêu thụ nhiên liệu
+steering | hệ thống lái
+brake | phanh
+braking | phanh
+engine | động cơ
+vehicle | xe
+battery | ắc quy, pin
+electronic control unit | bộ điều khiển điện tử (ECU)
+ECU | bộ điều khiển điện tử
+CAN bus | mạng truyền thông trong xe
+game design | thiết kế trò chơi
+gameplay | lối chơi
+player | người chơi
+game mechanics | cơ chế trò chơi
+kernel | nhân hệ điều hành
+file system | hệ thống tệp
+
+@cong-nghe
+website | trang web
+path | đường dẫn
+link | liên kết
+entry | mục
+record | bản ghi
+implement | cài đặt
+image | ảnh (khuôn dựng container)
+container | container, tiến trình cô lập
+volume | ổ dữ liệu gắn vào container
+bind mount | gắn thư mục của máy chủ
+mount | gắn vào
+layer | lớp ảnh
+Dockerfile | tệp mô tả cách dựng ảnh
+registry | kho ảnh container
+build context | thư mục gửi cho lệnh dựng
+base image | ảnh nền
+multi-stage build | dựng nhiều chặng
+entrypoint | lệnh chạy khi khởi động
+healthcheck | phép kiểm còn sống
+orchestration | điều phối container
+replica | bản sao
+pipeline | dây chuyền tự động
+workflow | luồng công việc
+job | việc trong dây chuyền
+runner | máy chạy dây chuyền
+artifact | sản phẩm dựng ra
+continuous integration | tích hợp liên tục
+continuous deployment | triển khai liên tục
+deploy | triển khai
+deployment | bản triển khai
+rollback | quay về bản cũ
+downtime | thời gian ngừng phục vụ
+zero-downtime | không ngừng phục vụ
+staging | môi trường thử trước khi phát hành
+production | môi trường chạy thật
+environment variable | biến môi trường
+secret | giá trị bí mật
+cache | bộ nhớ đệm
+cache hit | tìm thấy trong bộ nhớ đệm
+cache miss | không có trong bộ nhớ đệm
+TTL | thời gian sống của dữ liệu
+expire | hết hạn
+eviction | loại khỏi bộ nhớ đệm
+invalidate | làm mất hiệu lực
+stale | cũ, hết mới
+throughput | số việc xử lý mỗi giây
+latency | độ trễ
+load balancing | cân bằng tải
+reverse proxy | máy chủ đứng trước
+proxy | máy chủ trung gian
+upstream | máy chủ phía sau
+header | phần đầu của yêu cầu
+request | yêu cầu
+response | phản hồi
+status code | mã trạng thái
+endpoint | điểm gọi API
+middleware | hàm trung gian
+route | tuyến
+router | bộ định tuyến
+handler | hàm xử lý
+query | truy vấn
+query plan | kế hoạch thực thi truy vấn
+index | chỉ mục
+sequential scan | quét tuần tự
+transaction | giao dịch
+isolation level | mức cô lập
+deadlock | khoá chết
+lock | khoá
+connection pool | bể kết nối
+migration | đợt đổi cấu trúc CSDL
+schema | lược đồ
+foreign key | khoá ngoại
+primary key | khoá chính
+constraint | ràng buộc
+replication | sao chép dữ liệu
+queue | hàng đợi
+worker | tiến trình xử lý nền
+retry | thử lại
+backoff | giãn thời gian thử lại
+idempotent | gọi nhiều lần vẫn như một lần
+rate limiting | giới hạn số lần gọi
+throttle | giới hạn nhịp
+race condition | tranh chấp thứ tự chạy
+concurrency | đồng thời
+thread | luồng
+event loop | vòng lặp sự kiện
+callback | hàm gọi lại
+asynchronous | bất đồng bộ
+synchronous | đồng bộ
+stream | luồng dữ liệu
+buffer | vùng đệm
+memory leak | rò rỉ bộ nhớ
+payload | dữ liệu gửi kèm
+serialization | tuần tự hoá dữ liệu
+WebSocket | kết nối hai chiều WebSocket
+broadcast | phát cho mọi kết nối
+namespace | không gian tên
+handshake | bước bắt tay
+token | mã thông báo
+access token | mã truy cập
+refresh token | mã làm mới
+session | phiên
+cookie | cookie, dữ liệu nhỏ trình duyệt giữ
+expiry | thời hạn
+OAuth | chuẩn uỷ quyền OAuth
+single sign-on | đăng nhập một lần
+permission | quyền
+role | vai trò
+bucket | ngăn chứa tệp
+object storage | kho lưu trữ đối tượng
+presigned URL | đường dẫn ký sẵn
+multipart upload | tải lên nhiều phần
+checksum | mã kiểm tổng
+CDN | mạng phân phối nội dung
+transcoding | chuyển mã video
+codec | bộ mã hoá, giải mã
+bitrate | tốc độ bit
+thumbnail | ảnh thu nhỏ
+metric | số đo
+monitoring | giám sát
+observability | khả năng quan sát hệ thống
+alert | cảnh báo
+trace | vết của một yêu cầu
+span | một đoạn trong vết
+log | nhật ký
+logging | ghi nhật ký
+dashboard | bảng theo dõi
+percentile | phân vị
+commit | bản ghi thay đổi
+branch | nhánh
+merge | gộp
+merge conflict | xung đột khi gộp
+rebase | dời gốc nhánh
+pull request | yêu cầu gộp
+staging area | vùng chờ ghi
+working tree | cây thư mục đang làm
+remote | kho từ xa
+revert | hoàn tác bằng bản ghi mới
+tag | thẻ đánh dấu
+type inference | suy luận kiểu
+generic | kiểu tổng quát
+union type | kiểu hợp
+type guard | phép thu hẹp kiểu
+interface | giao diện
+utility class | lớp tiện ích
+breakpoint | mốc đổi bố cục
+specificity | độ ưu tiên của bộ chọn
+server component | thành phần chạy ở máy chủ
+client component | thành phần chạy ở trình duyệt
+hydration | gắn sự kiện vào HTML có sẵn
+rendering | dựng giao diện
+static generation | dựng tĩnh
+revalidate | làm mới dữ liệu đệm
+prefetch | tải trước
+unit test | kiểm thử đơn vị
+integration test | kiểm thử tích hợp
+end-to-end test | kiểm thử từ đầu đến cuối
+mock | đối tượng giả
+assertion | phép khẳng định
+flaky test | bài kiểm thử lúc đỏ lúc xanh
+coverage | độ bao phủ
+firewall | tường lửa
+SSH key | khoá SSH
+domain | tên miền
+DNS record | bản ghi DNS
+certificate | chứng thư
+TLS | giao thức mã hoá TLS
+port | cổng
+process | tiến trình
+daemon | tiến trình chạy nền
+pipe | nối đầu ra sang đầu vào
+redirect | chuyển hướng
+exit code | mã thoát
+wildcard | ký tự đại diện
+shell | trình thông dịch lệnh
+permission denied | bị từ chối quyền
+root | tài khoản quản trị
+
+@ky-nang
+key | chính, then chốt
+body | phần thân
+body language | ngôn ngữ cơ thể
+class | lớp học
+memory | trí nhớ
+nature | bản chất
+record | ghi chép
+objective | mục tiêu
+act | hành động
+grade | điểm số
+function | chức năng
+critical thinking | tư duy phản biện
+time management | quản lý thời gian
+teamwork | làm việc nhóm
+presentation | bài thuyết trình
+outline | dàn ý
+plagiarism | đạo văn
+citation | trích dẫn
+procrastination | sự trì hoãn
+note-taking | ghi chép
+self-esteem | lòng tự trọng
+goal setting | đặt mục tiêu

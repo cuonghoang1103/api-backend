@@ -433,7 +433,7 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Without a border in front, <code>11.135.000d</code> or <code>12.5d</code> gives a wrong part of a number.|||Thiếu ranh giới phía trước thì <code>12.5d</code> cho ra một mẩu số sai."
+          "loi": "Without a border in front, the unclear <code>1234.567d</code> gives 234567, a wrong part of a number.|||Thiếu ranh giới phía trước thì số không rõ ràng <code>1234.567d</code> cho ra 234567, một mẩu số sai."
         },
         {
           "loi": "Taking the first of two amounts: the money is booked wrongly without a trace.|||Lấy số đầu trong hai số tiền: tiền bị ghi sai mà không để lại dấu vết."

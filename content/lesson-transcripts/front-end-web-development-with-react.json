@@ -6485,7 +6485,7 @@
         {"t":2417.11,"vi":"Học xong bài này rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, vào track React, luyện useContext và useReducer từ dễ đến khó, rồi hẵng sang bài lab nhé."}
       ]
     },
-    "fer202-8-ex12-usestate": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-06-ex12-usestate-tron-b3c9d642.mp4","durationSec":1014.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d529c88fe54dfeda","etag":"4328d78bd70eff73a9822a4c4e972dbb","kichThuoc":79318385,"giay":1014,"goc":1796136812087,"tron":true,"noiDung":"10885277e19251f8"},
+    "fer202-8-ex12-usestate": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-06-ex12-usestate-tron-df5d5dfe.mp4","durationSec":1014.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d529c88fe54dfeda","etag":"977e86edc95e0cf7627fa67c1b3c118e","kichThuoc":71854538,"giay":1014,"goc":1798054270027,"tron":true,"noiDung":"8ca13232c07903b3"},
       "parts": [
         {"t":5.1,"den":94.06,"ten":"Phần 1 · Chào bạn · ôn nhanh useState · Đọc đề Exercise 12"},
         {"t":94.06,"den":171.42,"ten":"Phần 1 · Tổng quan: vòng quay của một lần bấm · Bài 1 — Bộ đếm"},

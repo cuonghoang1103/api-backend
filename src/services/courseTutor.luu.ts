@@ -5,7 +5,7 @@
 import { prisma } from '../config/database.js';
 import type { TutorAskOpts } from './courseTutor.service.js';
 
-type Db = Pick<typeof prisma, 'lessonAiAnswer' | 'lessonTutorAsk' | '$transaction'>;
+type Db = Pick<typeof prisma, 'lessonAiAnswer' | 'lessonTutorAsk' | 'codeExerciseTutorAsk' | '$transaction'>;
 
 /** Mỗi câu mẫu được ghi đè tối đa một lần trong khoảng này: bấm "Hỏi lại mới" liên tục thì người bấm vẫn có câu mới, kho không đổi theo. */
 export const NGHI_GHI_DE_MS = 10 * 60_000;
@@ -51,9 +51,9 @@ export function mucLuuFaq(o: Pick<TutorAskOpts, 'history' | 'images' | 'quizCont
  * vừa nhận. Họ đã có câu trả lời trên màn hình rồi.
  */
 export async function luuLuotHoi(
-  lessonId: number, userId: number, question: string, kq: { answer: string; english: boolean; mucLuu: MucLuu }, db: Db = prisma,
+  lessonId: number, userId: number, kq: { cauHoi: string; answer: string; english: boolean; mucLuu: MucLuu }, db: Db = prisma,
 ): Promise<void> {
-  const q = question.trim();
+  const q = kq.cauHoi.trim();
   const a = (kq.answer ?? '').trim();
   if (!q || !a || kq.mucLuu === 'khong') return;
   const lang = kq.english ? 'en' : 'vi';
@@ -77,4 +77,20 @@ export async function luuLuotHoi(
       db.lessonTutorAsk.create({ data: { lessonId, userId, question: q, answer: a, lang } }),
     ]);
   } catch { /* xem chú thích trên */ }
+}
+
+/** Bản Code Lab của `luuLuotHoi`, cùng luật: có lịch sử thì không lưu, câu đứng một mình thì bản mới đè bản cũ. Bài giảng kèm trong prompt là
+ *  của máy chủ nên không tính là chữ client gửi. */
+export async function luuLuotHoiCodeLab(
+  exerciseId: number, userId: number, question: string, kq: { answer: string; mucLuu: MucLuu }, db: Db = prisma,
+): Promise<void> {
+  const q = question.trim();
+  const a = (kq.answer ?? '').trim();
+  if (!q || !a || kq.mucLuu !== 'de') return;
+  try {
+    await db.$transaction([
+      db.codeExerciseTutorAsk.deleteMany({ where: { exerciseId, question: q } }),
+      db.codeExerciseTutorAsk.create({ data: { exerciseId, userId, question: q, answer: a } }),
+    ]);
+  } catch { /* ghi hỏng thì thôi, người dùng đã có câu trả lời */ }
 }

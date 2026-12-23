@@ -30,7 +30,7 @@ export const MODE_LUYEN = 'MOCK_PRACTICE';
 const MODES_MO_PHONG = [MODE_THI, MODE_LUYEN];
 
 /** Ân hạn khi nộp sau giờ (mạng chậm, đồng hồ máy lệch). */
-const AN_HAN_MS = 90_000;
+export const AN_HAN_MS = 90_000;
 /** Zip PE: trần như phòng thi thật hay dùng — dự án React không node_modules chỉ vài trăm KB. */
 export const ZIP_TRAN_BYTE = 20 * 1024 * 1024;
 const ZIP_TRAN_GIAI_NEN = 60 * 1024 * 1024;

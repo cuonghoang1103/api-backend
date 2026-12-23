@@ -122,13 +122,13 @@ ${ra(WQ_CUT)}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">jsdom</span><span class="v">trình duyệt viết bằng JavaScript chạy trong Node — có DOM, không vẽ.</span></div>
-  <div class="kv"><span class="k">test environment</span><span class="v">môi trường test — node (mặc định) hay jsdom.</span></div>
-  <div class="kv"><span class="k">query (getBy / queryBy / findBy)</span><span class="v">truy vấn — phải có ngay / có thể vắng / sẽ xuất hiện.</span></div>
-  <div class="kv"><span class="k">accessible name</span><span class="v">tên truy cập — tên mà trình đọc màn hình đọc cho phần tử.</span></div>
+  <div class="kv"><span class="k">jsdom</span><span class="v">trình duyệt viết bằng JavaScript chạy trong Node — a browser written in JavaScript that runs in Node; it has a DOM and draws nothing.</span></div>
+  <div class="kv"><span class="k">test environment</span><span class="v">môi trường test — node (the default) or jsdom.</span></div>
+  <div class="kv"><span class="k">query (getBy / queryBy / findBy)</span><span class="v">truy vấn — must be there now / may be absent / will appear.</span></div>
+  <div class="kv"><span class="k">accessible name</span><span class="v">tên truy cập — the name a screen reader says for the element.</span></div>
   <div class="kv"><span class="k">ARIA role</span><span class="v">vai trò — button, textbox, alert, status…</span></div>
-  <div class="kv"><span class="k">user-event</span><span class="v">thư viện mô phỏng gõ và bấm như người thật.</span></div>
-  <div class="kv"><span class="k">implementation detail</span><span class="v">chi tiết cài đặt — thứ người dùng không thấy (class, biến nội bộ).</span></div>
+  <div class="kv"><span class="k">user-event</span><span class="v">thư viện mô phỏng gõ và bấm như người thật — a library that types and clicks like a real person.</span></div>
+  <div class="kv"><span class="k">implementation detail</span><span class="v">chi tiết cài đặt — something users do not see (a class, an internal variable).</span></div>
   <div class="kv"><span class="k">jest-dom matchers</span><span class="v">matcher DOM — toBeDisabled, toBeInTheDocument, toHaveTextContent.</span></div>
 </div>
 

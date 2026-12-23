@@ -139,16 +139,16 @@ ${ra(OUT['_t10/out/fs-curl'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">full stack</span><span class="v">toàn bộ các tầng — trình duyệt tới CSDL.</span></div>
-  <div class="kv"><span class="k">round trip</span><span class="v">một vòng đi và về của request.</span></div>
-  <div class="kv"><span class="k">layer</span><span class="v">tầng.</span></div>
-  <div class="kv"><span class="k">request id</span><span class="v">mã request — gắn các dòng log của cùng một request.</span></div>
-  <div class="kv"><span class="k">parameterised query</span><span class="v">truy vấn có tham số.</span></div>
-  <div class="kv"><span class="k">201 Created / 422</span><span class="v">đã tạo / dữ liệu không xử lý được.</span></div>
-  <div class="kv"><span class="k">cookie jar</span><span class="v">hũ cookie — tệp curl lưu cookie.</span></div>
-  <div class="kv"><span class="k">source of truth</span><span class="v">nguồn sự thật — máy chủ và CSDL.</span></div>
-  <div class="kv"><span class="k">masking</span><span class="v">che dữ liệu nhạy cảm trong log.</span></div>
-  <div class="kv"><span class="k">Network tab</span><span class="v">tab Network của DevTools.</span></div>
+  <div class="kv"><span class="k">full stack</span><span class="v">toàn bộ các tầng — from the browser to the database.</span></div>
+  <div class="kv"><span class="k">round trip</span><span class="v">một vòng đi và về của request — one trip of the request there and back.</span></div>
+  <div class="kv"><span class="k">layer</span><span class="v">tầng — one level of the system.</span></div>
+  <div class="kv"><span class="k">request id</span><span class="v">mã request — ties together the log lines of one request.</span></div>
+  <div class="kv"><span class="k">parameterised query</span><span class="v">truy vấn có tham số — the values travel separately from the SQL.</span></div>
+  <div class="kv"><span class="k">201 Created / 422</span><span class="v">đã tạo / dữ liệu không xử lý được — created / the data cannot be processed.</span></div>
+  <div class="kv"><span class="k">cookie jar</span><span class="v">hũ cookie — the file where curl stores cookies.</span></div>
+  <div class="kv"><span class="k">source of truth</span><span class="v">nguồn sự thật — the server and the database.</span></div>
+  <div class="kv"><span class="k">masking</span><span class="v">che dữ liệu nhạy cảm trong log — hides sensitive data in logs.</span></div>
+  <div class="kv"><span class="k">Network tab</span><span class="v">tab Network của DevTools — the DevTools tab that lists requests.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

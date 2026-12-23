@@ -138,16 +138,16 @@ ${ra(OUT['_t10/out/read-source'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">tutorial hell</span><span class="v">vòng lặp chỉ xem hướng dẫn mà không tự làm được.</span></div>
-  <div class="kv"><span class="k">minimal reproducible example</span><span class="v">ví dụ tái hiện tối thiểu.</span></div>
-  <div class="kv"><span class="k">comparator</span><span class="v">hàm so sánh của sort.</span></div>
-  <div class="kv"><span class="k">documentation / reference</span><span class="v">tài liệu / tài liệu tra cứu.</span></div>
-  <div class="kv"><span class="k">expected vs actual</span><span class="v">mong đợi và thực tế.</span></div>
-  <div class="kv"><span class="k">environment</span><span class="v">môi trường — phiên bản, hệ điều hành.</span></div>
-  <div class="kv"><span class="k">source code</span><span class="v">mã nguồn.</span></div>
-  <div class="kv"><span class="k">dependency</span><span class="v">gói phụ thuộc.</span></div>
-  <div class="kv"><span class="k">issue tracker</span><span class="v">nơi báo lỗi của dự án.</span></div>
-  <div class="kv"><span class="k">rubber duck</span><span class="v">giải thích thành tiếng để tự thấy lỗi.</span></div>
+  <div class="kv"><span class="k">tutorial hell</span><span class="v">Only watching tutorials without building anything yourself.</span></div>
+  <div class="kv"><span class="k">minimal reproducible example</span><span class="v">ví dụ tái hiện tối thiểu — the smallest example that shows the problem.</span></div>
+  <div class="kv"><span class="k">comparator</span><span class="v">hàm so sánh của sort — the comparison function of sort.</span></div>
+  <div class="kv"><span class="k">documentation / reference</span><span class="v">tài liệu / tài liệu tra cứu — guides / a place to look things up.</span></div>
+  <div class="kv"><span class="k">expected vs actual</span><span class="v">mong đợi và thực tế — what should happen and what happened.</span></div>
+  <div class="kv"><span class="k">environment</span><span class="v">môi trường — versions, operating system.</span></div>
+  <div class="kv"><span class="k">source code</span><span class="v">mã nguồn — the code as written.</span></div>
+  <div class="kv"><span class="k">dependency</span><span class="v">gói phụ thuộc — a package your project needs.</span></div>
+  <div class="kv"><span class="k">issue tracker</span><span class="v">nơi báo lỗi của dự án — where a project's bugs are reported.</span></div>
+  <div class="kv"><span class="k">rubber duck</span><span class="v">giải thích thành tiếng để tự thấy lỗi — explaining out loud until you see the bug yourself.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

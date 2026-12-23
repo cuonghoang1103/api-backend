@@ -109,14 +109,14 @@ ${ra(OUT['_t14/out/git-history'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">environment variable</span><span class="v">biến môi trường — giá trị có tên do nơi khởi động chương trình đặt.</span></div>
-  <div class="kv"><span class="k">.env / .env.example</span><span class="v">file giá trị thật (không commit) / file mẫu chỉ có tên (commit).</span></div>
-  <div class="kv"><span class="k">secret</span><span class="v">bí mật — mật khẩu, khoá API, khoá ký; chỉ nằm ở máy chủ.</span></div>
-  <div class="kv"><span class="k">public config</span><span class="v">cấu hình công khai — an toàn khi nằm trong bundle.</span></div>
-  <div class="kv"><span class="k">fail fast</span><span class="v">dừng sớm — báo lỗi ngay lúc khởi động thay vì sập về sau.</span></div>
-  <div class="kv"><span class="k">build-time vs run-time</span><span class="v">lúc dựng / lúc chạy — VITE_ được nướng lúc dựng; process.env đọc lúc chạy.</span></div>
-  <div class="kv"><span class="k">rotate</span><span class="v">xoay khoá — tạo khoá mới, thu hồi khoá cũ.</span></div>
-  <div class="kv"><span class="k">secret scanning</span><span class="v">quét bí mật — công cụ tự tìm khoá bị đẩy lên kho.</span></div>
+  <div class="kv"><span class="k">environment variable</span><span class="v">biến môi trường — a named value set where the program is started.</span></div>
+  <div class="kv"><span class="k">.env / .env.example</span><span class="v">The real values (never committed) / a sample with names only (committed).</span></div>
+  <div class="kv"><span class="k">secret</span><span class="v">bí mật — passwords, API keys, signing keys; server only.</span></div>
+  <div class="kv"><span class="k">public config</span><span class="v">cấu hình công khai — safe to have in the bundle.</span></div>
+  <div class="kv"><span class="k">fail fast</span><span class="v">dừng sớm — reports the error at startup instead of crashing later.</span></div>
+  <div class="kv"><span class="k">build-time vs run-time</span><span class="v">lúc dựng / lúc chạy — VITE_ is baked in at build time; process.env is read at run time.</span></div>
+  <div class="kv"><span class="k">rotate</span><span class="v">xoay khoá — create a new key and revoke the old one.</span></div>
+  <div class="kv"><span class="k">secret scanning</span><span class="v">quét bí mật — a tool that finds keys pushed to a repository.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

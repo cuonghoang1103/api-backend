@@ -138,17 +138,17 @@ ${ra(OUT['4-3/thuan-khiet'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">function</span><span class="v">hàm — một phần việc có tên.</span></div>
-  <div class="kv"><span class="k">parameter / argument</span><span class="v">tham số (tên) / đối số (giá trị thật khi gọi).</span></div>
-  <div class="kv"><span class="k">return value</span><span class="v">giá trị trả về.</span></div>
-  <div class="kv"><span class="k">arrow function</span><span class="v">hàm mũi tên — cú pháp ngắn.</span></div>
-  <div class="kv"><span class="k">implicit return</span><span class="v">trả về ngầm — arrow không có ngoặc nhọn.</span></div>
-  <div class="kv"><span class="k">default / rest parameter</span><span class="v">tham số mặc định / tham số gom phần còn lại.</span></div>
-  <div class="kv"><span class="k">scope</span><span class="v">phạm vi — nơi một tên nhìn thấy được.</span></div>
-  <div class="kv"><span class="k">shadowing</span><span class="v">che biến — tên gần hơn che tên xa hơn.</span></div>
-  <div class="kv"><span class="k">callback</span><span class="v">hàm được truyền vào để gọi sau.</span></div>
-  <div class="kv"><span class="k">pure function</span><span class="v">hàm thuần — không tác dụng phụ.</span></div>
-  <div class="kv"><span class="k">side effect</span><span class="v">tác dụng phụ — thay đổi bên ngoài hàm.</span></div>
+  <div class="kv"><span class="k">function</span><span class="v">hàm — a piece of work with a name.</span></div>
+  <div class="kv"><span class="k">parameter / argument</span><span class="v">The name in the definition / the real value in the call.</span></div>
+  <div class="kv"><span class="k">return value</span><span class="v">giá trị trả về — what a function gives back.</span></div>
+  <div class="kv"><span class="k">arrow function</span><span class="v">hàm mũi tên — a shorter syntax.</span></div>
+  <div class="kv"><span class="k">implicit return</span><span class="v">trả về ngầm — an arrow function without curly braces.</span></div>
+  <div class="kv"><span class="k">default / rest parameter</span><span class="v">tham số mặc định / tham số gom phần còn lại — has a preset value / collects the rest.</span></div>
+  <div class="kv"><span class="k">scope</span><span class="v">phạm vi — where a name can be seen.</span></div>
+  <div class="kv"><span class="k">shadowing</span><span class="v">che biến — the nearer name hides the farther one.</span></div>
+  <div class="kv"><span class="k">callback</span><span class="v">hàm được truyền vào để gọi sau — a function passed in to be called later.</span></div>
+  <div class="kv"><span class="k">pure function</span><span class="v">hàm thuần — no side effects.</span></div>
+  <div class="kv"><span class="k">side effect</span><span class="v">tác dụng phụ — changes something outside the function.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

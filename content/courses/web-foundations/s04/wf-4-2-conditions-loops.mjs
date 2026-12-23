@@ -144,17 +144,17 @@ console.log(total, max);</code></pre>
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">condition</span><span class="v">điều kiện — biểu thức đúng hoặc sai.</span></div>
-  <div class="kv"><span class="k">branch</span><span class="v">nhánh — một đường chương trình có thể đi.</span></div>
-  <div class="kv"><span class="k">early return</span><span class="v">trả về sớm — thoát hàm ngay khi xong.</span></div>
-  <div class="kv"><span class="k">short-circuit</span><span class="v">đoản mạch — dừng khi đã biết kết quả.</span></div>
-  <div class="kv"><span class="k">nullish</span><span class="v">null hoặc undefined.</span></div>
-  <div class="kv"><span class="k">optional chaining</span><span class="v">truy cập an toàn với ?.</span></div>
-  <div class="kv"><span class="k">ternary</span><span class="v">toán tử ba ngôi — điều kiện ? a : b.</span></div>
-  <div class="kv"><span class="k">fall through</span><span class="v">chạy tuột sang case sau.</span></div>
-  <div class="kv"><span class="k">iteration</span><span class="v">một vòng lặp, một lượt.</span></div>
-  <div class="kv"><span class="k">off-by-one</span><span class="v">lệch một — lỗi biên của vòng lặp.</span></div>
-  <div class="kv"><span class="k">trace</span><span class="v">lần vết — theo dõi biến từng bước.</span></div>
+  <div class="kv"><span class="k">condition</span><span class="v">điều kiện — an expression that is true or false.</span></div>
+  <div class="kv"><span class="k">branch</span><span class="v">nhánh — one path the program can take.</span></div>
+  <div class="kv"><span class="k">early return</span><span class="v">trả về sớm — leaves the function as soon as it is done.</span></div>
+  <div class="kv"><span class="k">short-circuit</span><span class="v">đoản mạch — stops once the result is known.</span></div>
+  <div class="kv"><span class="k">nullish</span><span class="v">null hoặc undefined — the two "nothing here" values.</span></div>
+  <div class="kv"><span class="k">optional chaining</span><span class="v">truy cập an toàn với ? — safe access with ?.</span></div>
+  <div class="kv"><span class="k">ternary</span><span class="v">toán tử ba ngôi — condition ? a : b.</span></div>
+  <div class="kv"><span class="k">fall through</span><span class="v">chạy tuột sang case sau — runs on into the next case.</span></div>
+  <div class="kv"><span class="k">iteration</span><span class="v">một vòng lặp, một lượt — one round of a loop.</span></div>
+  <div class="kv"><span class="k">off-by-one</span><span class="v">lệch một — a mistake at the edge of a loop.</span></div>
+  <div class="kv"><span class="k">trace</span><span class="v">lần vết — following the variables step by step.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

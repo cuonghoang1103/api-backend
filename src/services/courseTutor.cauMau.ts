@@ -125,6 +125,8 @@ export interface LuotHoi {
 /** Câu mẫu đã nhận ra. `khoa` do máy chủ dựng, luôn ≤ 30 ký tự. */
 export interface CauMau {
   khoa: string;
+  /** Câu của MÁY CHỦ — thứ được gửi AI thay cho chuỗi client gửi. Phép so bỏ qua khoảng trắng và ký tự ẩn, nên hai chuỗi có thể khác nhau. */
+  cau: string;
   /** Câu trả lời chỉ đáng lưu khi gia sư có (`co`) / không có (`khong`) phụ đề. */
   phuDe?: 'co' | 'khong';
   doan?: DoanHoi;
@@ -140,14 +142,14 @@ export function nhanCauMau(l: LuotHoi, slide: { bo: string; so: number; khop: Sl
   const k = l.cacheKey;
   if (!k || l.coAnh) return undefined;
   const cau = deSo(l.question);
-  const la = (ds: readonly string[] | undefined) => !!ds?.some((x) => deSo(x) === cau);
+  const la = (ds: readonly string[] | undefined): string | undefined => ds?.find((x) => deSo(x) === cau);
+  const ra = (c: string | undefined, khoa: string, them: Omit<CauMau, 'khoa' | 'cau'> = {}): CauMau | undefined => (c ? { khoa, cau: c, ...them } : undefined);
   const cho = !l.phongVideo ? '' : laTrackRieng(l.videoTrack) ? `@${l.videoTrack.toLowerCase()}` : '@yt';
 
   if (k.startsWith('slide:')) {
     if (!slide || l.doan) return undefined;
     const { bo, so, tong, ten } = slide.khop;
-    const dung = ['', ...ten].some((t) => la([cauSlide({ bo, so, ten: t }), ...(tong ? [cauSlide({ bo, so, tong, ten: t })] : [])]));
-    return dung ? { khoa: khoaSlide(bo, so) + cho } : undefined;
+    return ra(la(['', ...ten].flatMap((t) => [cauSlide({ bo, so, ten: t }), ...(tong ? [cauSlide({ bo, so, tong, ten: t })] : [])])), khoaSlide(bo, so) + cho);
   }
   if (l.doan) {
     const kieu = k.split('@')[0] ?? '';
@@ -159,11 +161,9 @@ export function nhanCauMau(l: LuotHoi, slide: { bo: string; so: number; khop: Sl
     const den = phan[i].den ?? phan[i + 1]?.t; // phần cuối không ghi `den`: client lấy hết video, máy chủ không biết dài bao nhiêu
     if (den != null && den > phan[i].t && Math.abs(den - d.den) >= 0.15) return undefined;
     const that: DoanHoi = { tu: d.tu, den: d.den, ten: phan[i].ten };
-    return la([mau(that)]) ? { khoa: khoaCacheDoan(kieu, d) + cho, phuDe: 'co', doan: that } : undefined;
+    return ra(la([mau(that)]), khoaCacheDoan(kieu, d) + cho, { phuDe: 'co', doan: that });
   }
   if (l.slide) return undefined; // chip của bài mà kèm slide: prompt sẽ lệch về slide đó
-  if (la(bangKhoa(CHIP_BAI, k))) return { khoa: k + cho };
-  if (cho && la(bangKhoa(CHIP_VIDEO, k))) return { khoa: k + cho, phuDe: 'co' };
-  if (cho && la(bangKhoa(CHIP_KHONG_PHU_DE, k))) return { khoa: k + cho, phuDe: 'khong' };
-  return undefined;
+  return ra(la(bangKhoa(CHIP_BAI, k)), k + cho)
+    ?? (cho ? ra(la(bangKhoa(CHIP_VIDEO, k)), k + cho, { phuDe: 'co' }) ?? ra(la(bangKhoa(CHIP_KHONG_PHU_DE, k)), k + cho, { phuDe: 'khong' }) : undefined);
 }

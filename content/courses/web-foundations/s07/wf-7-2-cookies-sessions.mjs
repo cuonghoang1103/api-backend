@@ -136,16 +136,16 @@ ${ra(OUT['_t7/out/csrf'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">session</span><span class="v">phiên — bản ghi đăng nhập trên máy chủ.</span></div>
-  <div class="kv"><span class="k">session id</span><span class="v">id phiên — số ngẫu nhiên trỏ tới bản ghi.</span></div>
-  <div class="kv"><span class="k">Set-Cookie / Cookie</span><span class="v">máy chủ đặt / trình duyệt gửi lại.</span></div>
-  <div class="kv"><span class="k">HttpOnly</span><span class="v">JavaScript không đọc được cookie.</span></div>
-  <div class="kv"><span class="k">Secure</span><span class="v">chỉ gửi qua HTTPS.</span></div>
-  <div class="kv"><span class="k">SameSite</span><span class="v">luật gửi cookie khi request đến từ site khác.</span></div>
-  <div class="kv"><span class="k">CSRF</span><span class="v">giả mạo request liên trang — mượn cookie của nạn nhân.</span></div>
-  <div class="kv"><span class="k">XSS</span><span class="v">chèn script độc vào trang.</span></div>
-  <div class="kv"><span class="k">cookie jar</span><span class="v">kho cookie — nơi trình duyệt/curl giữ cookie.</span></div>
-  <div class="kv"><span class="k">site vs origin</span><span class="v">site = tên miền gốc; origin = giao thức + host + cổng.</span></div>
+  <div class="kv"><span class="k">session</span><span class="v">phiên — the login record on the server.</span></div>
+  <div class="kv"><span class="k">session id</span><span class="v">id phiên — a random number pointing to the record.</span></div>
+  <div class="kv"><span class="k">Set-Cookie / Cookie</span><span class="v">máy chủ đặt / trình duyệt gửi lại — the server sets it / the browser sends it back.</span></div>
+  <div class="kv"><span class="k">HttpOnly</span><span class="v">JavaScript không đọc được cookie — JavaScript cannot read the cookie.</span></div>
+  <div class="kv"><span class="k">Secure</span><span class="v">chỉ gửi qua HTTPS — sent over HTTPS only.</span></div>
+  <div class="kv"><span class="k">SameSite</span><span class="v">luật gửi cookie khi request đến từ site khác — the rule for sending cookies when the request comes from another site.</span></div>
+  <div class="kv"><span class="k">CSRF</span><span class="v">giả mạo request liên trang — borrows the victim's cookie.</span></div>
+  <div class="kv"><span class="k">XSS</span><span class="v">chèn script độc vào trang — injects a malicious script into the page.</span></div>
+  <div class="kv"><span class="k">cookie jar</span><span class="v">kho cookie — where the browser/curl keeps cookies.</span></div>
+  <div class="kv"><span class="k">site vs origin</span><span class="v">Site = the registered domain; origin = scheme + host + port.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

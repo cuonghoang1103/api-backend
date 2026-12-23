@@ -163,17 +163,17 @@ ${ra(OUT['2-2/srcset'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">heading</span><span class="v">tiêu đề — h1…h6, dàn ý của trang.</span></div>
-  <div class="kv"><span class="k">whitespace</span><span class="v">khoảng trắng — dấu cách, tab, xuống dòng.</span></div>
-  <div class="kv"><span class="k">anchor</span><span class="v">phần tử <code>a</code> — liên kết.</span></div>
-  <div class="kv"><span class="k">relative / absolute URL</span><span class="v">địa chỉ tương đối / tuyệt đối.</span></div>
-  <div class="kv"><span class="k">root-relative</span><span class="v">tính từ gốc trang — bắt đầu bằng /.</span></div>
-  <div class="kv"><span class="k">fragment</span><span class="v">phần băm — #id, nhảy tới một vị trí trong trang.</span></div>
-  <div class="kv"><span class="k">alt text</span><span class="v">chữ thay thế — mô tả ảnh cho người không thấy nó.</span></div>
-  <div class="kv"><span class="k">layout shift</span><span class="v">nhảy bố cục — nội dung dịch chuyển khi trang đang tải.</span></div>
-  <div class="kv"><span class="k">srcset / sizes</span><span class="v">danh sách tệp ảnh / bề rộng hiển thị dự kiến.</span></div>
-  <div class="kv"><span class="k">lazy loading</span><span class="v">tải lười — chỉ tải ảnh khi sắp nhìn thấy.</span></div>
-  <div class="kv"><span class="k">case-sensitive</span><span class="v">phân biệt chữ hoa, chữ thường.</span></div>
+  <div class="kv"><span class="k">heading</span><span class="v">tiêu đề — h1…h6, the outline of the page.</span></div>
+  <div class="kv"><span class="k">whitespace</span><span class="v">khoảng trắng — spaces, tabs, line breaks.</span></div>
+  <div class="kv"><span class="k">anchor</span><span class="v">phần tử <code>a</code> — a link.</span></div>
+  <div class="kv"><span class="k">relative / absolute URL</span><span class="v">địa chỉ tương đối / tuyệt đối — depends on the current page / complete with the host name.</span></div>
+  <div class="kv"><span class="k">root-relative</span><span class="v">tính từ gốc trang — starts with /.</span></div>
+  <div class="kv"><span class="k">fragment</span><span class="v">phần băm — #id, jumps to a place in the page.</span></div>
+  <div class="kv"><span class="k">alt text</span><span class="v">chữ thay thế — describes the image to people who cannot see it.</span></div>
+  <div class="kv"><span class="k">layout shift</span><span class="v">nhảy bố cục — content moves while the page is loading.</span></div>
+  <div class="kv"><span class="k">srcset / sizes</span><span class="v">danh sách tệp ảnh / bề rộng hiển thị dự kiến — the list of image files / the expected display width.</span></div>
+  <div class="kv"><span class="k">lazy loading</span><span class="v">tải lười — loads an image only when it is about to be seen.</span></div>
+  <div class="kv"><span class="k">case-sensitive</span><span class="v">phân biệt chữ hoa, chữ thường — A and a are different.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

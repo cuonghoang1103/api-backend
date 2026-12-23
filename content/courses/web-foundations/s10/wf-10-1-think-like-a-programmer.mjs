@@ -132,16 +132,16 @@ ${ra(OUT['_t10/out/tests-final'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">decompose</span><span class="v">chia nhỏ bài toán.</span></div>
-  <div class="kv"><span class="k">pseudocode</span><span class="v">mã giả — các bước bằng lời thường.</span></div>
-  <div class="kv"><span class="k">edge case</span><span class="v">ca biên — rỗng, một phần tử, trùng, khoảng trắng thừa…</span></div>
-  <div class="kv"><span class="k">trace</span><span class="v">dò tay — chạy từng bước và in kết quả.</span></div>
+  <div class="kv"><span class="k">decompose</span><span class="v">chia nhỏ bài toán — splitting the problem into smaller parts.</span></div>
+  <div class="kv"><span class="k">pseudocode</span><span class="v">mã giả — the steps in plain words.</span></div>
+  <div class="kv"><span class="k">edge case</span><span class="v">ca biên — empty, one item, duplicates, extra spaces…</span></div>
+  <div class="kv"><span class="k">trace</span><span class="v">dò tay — runs step by step and prints the results.</span></div>
   <div class="kv"><span class="k">test runner</span><span class="v">trình chạy kiểm thử — <code>node --test</code>.</span></div>
   <div class="kv"><span class="k">assertion</span><span class="v">phép khẳng định — <code>assert.deepEqual</code>.</span></div>
-  <div class="kv"><span class="k">expected / actual</span><span class="v">giá trị mong đợi / giá trị thật.</span></div>
+  <div class="kv"><span class="k">expected / actual</span><span class="v">giá trị mong đợi / giá trị thật — what should come out / what came out.</span></div>
   <div class="kv"><span class="k">stop word</span><span class="v">từ dừng — the, a, is…</span></div>
-  <div class="kv"><span class="k">tie-break</span><span class="v">luật phân định khi hoà.</span></div>
-  <div class="kv"><span class="k">rubber duck debugging</span><span class="v">gỡ lỗi bằng cách giải thích thành tiếng.</span></div>
+  <div class="kv"><span class="k">tie-break</span><span class="v">luật phân định khi hoà — the rule that decides when two are equal.</span></div>
+  <div class="kv"><span class="k">rubber duck debugging</span><span class="v">gỡ lỗi bằng cách giải thích thành tiếng — debugging by explaining out loud.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

@@ -28,6 +28,7 @@ import { AppError } from '../middleware/errorHandler.js';
 import { llmComplete, checkTokenQuota, isAiAvailable, aiOffReason, circuitReopensInMs } from './interview/llm/index.js';
 import { isProEffective } from './pro.service.js';
 import { logger } from '../utils/logger.js';
+import { batDauLuot, uocToken } from './llm/giuCho.js';
 import { postAiAnswerComment, findCachedAiAnswer, khoaDungLai } from './examComment.service.js';
 
 const MAX_QUESTION = 1500;
@@ -143,9 +144,10 @@ export async function loadPracticeContext(questionId: number) {
   if (!Number.isInteger(questionId) || questionId <= 0) throw new AppError('Không tìm thấy câu hỏi.', 404);
   const question = await prisma.examQuestion.findUnique({
     where: { id: questionId },
-    include: { exam: { select: { title: true, course: { select: { courseCode: true } } } } },
+    include: { exam: { select: { title: true, isPublished: true, course: { select: { courseCode: true } } } } },
   });
-  if (!question || question.sectionId == null) throw new AppError('Không tìm thấy câu hỏi.', 404);
+  // Đề chưa công bố: câu đã gán chương cũng chưa được đưa ra luyện.
+  if (!question || question.sectionId == null || !question.exam.isPublished) throw new AppError('Không tìm thấy câu hỏi.', 404);
   return { question, courseLabel: question.exam.course?.courseCode || question.exam.title };
 }
 
@@ -400,7 +402,7 @@ async function goiTutorChinhHang(
   userId: number,
   ve: unknown,
   onToken?: (delta: string) => void,
-): Promise<{ text: string; biCat?: boolean } | null> {
+): Promise<{ text: string; biCat?: boolean; thieuKet?: boolean } | null> {
   const ch = await import('./agent/anthropicChinhHang/dinhTuyen.js');
   const { coKeyKhaDung } = await import('./agent/anthropicChinhHang/khoKey.js');
   const { xemHanMucChinhHang } = await import('./agent/anthropicChinhHang/hanMuc.js');
@@ -449,7 +451,7 @@ async function callTutor(
   provider: TutorProvider | undefined,
   onToken?: (delta: string) => void,
   congAnthropicVe?: unknown,
-): Promise<{ text: string; biCat?: boolean }> {
+): Promise<{ text: string; biCat?: boolean; thieuKet?: boolean }> {
   const call = (purpose: 'exam_tutor' | 'chat_max', timeoutMs: number, onTok?: (delta: string) => void) => llmComplete({
     step: 'generation',
     feature: 'exam',
@@ -493,7 +495,8 @@ async function callTutor(
       isDeadline: e instanceof DeadlineError,
     });
     /* Chỉ ném khi cổng chính hãng ĐÃ nhả chữ rồi mới gãy; còn lại trả null. */
-    const ch = await goiTutorChinhHang(system, messages, userId, congAnthropicVe, onToken);
+    const nha = await batDauLuot(userId, uocToken(system, messages, 6000)).catch((e: unknown) => { throw new AppError((e as Error).message, 429, 'AI_QUA_NHIEU_LUOT'); });
+    const ch = await goiTutorChinhHang(system, messages, userId, congAnthropicVe, onToken).finally(nha);
     if (ch) return ch;
     return call('chat_max', 180_000, onToken);
   }
@@ -530,7 +533,7 @@ export async function askExamTutorStream(goc: ExamTutorAskOpts, onToken: (delta:
   /* Cắt giữa chừng thì PHẢI NÓI RA — xem `LLMResult.biCat`. */
   const answer = ((res.text || '').trim() + (res.biCat ? '\n\n> ⚠️ *Câu trả lời chạm trần độ dài nên bị cắt ở đây. Hỏi tiếp “nói tiếp phần còn lại” để nghe nốt.*' : '')).trim();
   if (!answer) throw new AppError('CuongMini chưa trả lời được. Thử lại nhé.', 400);
-  if (khoa) void postAiAnswerComment(opts.questionId, opts.mode, opts.question, answer, res.biCat ? undefined : khoa);
+  if (khoa) void postAiAnswerComment(opts.questionId, opts.mode, opts.question, answer, res.biCat || res.thieuKet ? undefined : khoa);
   return { answer, cached: false };
 }
 
@@ -547,6 +550,6 @@ export async function askExamTutor(goc: ExamTutorAskOpts): Promise<{ answer: str
   /* Cắt giữa chừng thì PHẢI NÓI RA — xem `LLMResult.biCat`. */
   const answer = ((res.text || '').trim() + (res.biCat ? '\n\n> ⚠️ *Câu trả lời chạm trần độ dài nên bị cắt ở đây. Hỏi tiếp “nói tiếp phần còn lại” để nghe nốt.*' : '')).trim();
   if (!answer) throw new AppError('CuongMini chưa trả lời được. Thử lại nhé.', 400);
-  if (khoa) void postAiAnswerComment(opts.questionId, opts.mode, opts.question, answer, res.biCat ? undefined : khoa);
+  if (khoa) void postAiAnswerComment(opts.questionId, opts.mode, opts.question, answer, res.biCat || res.thieuKet ? undefined : khoa);
   return { answer, cached: false };
 }

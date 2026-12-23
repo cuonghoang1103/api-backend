@@ -9,6 +9,7 @@ import { authenticate, optionalAuth, optionalAuthConHan, requireAdmin } from '..
 import { AppError } from '../middleware/errorHandler.js';
 import { askCourseTutor, streamCourseTutor } from '../services/courseTutor.service.js';
 import { luuLuotHoi } from '../services/courseTutor.luu.js';
+import { docCauHoi, docLichSu, docQuizGui } from '../utils/cauHoiAi.js';
 import { capNeuDu } from '../services/chungNhan/dichVu.js';
 import { batDauQuiz, duocXemDapAnTheoBai, nopQuiz } from '../services/course/nopQuiz.js';
 import { chuanTrack, docDoanHoi } from '../services/video/phuDeRieng.js';
@@ -3259,8 +3260,8 @@ router.post('/lessons/:id(\\d+)/ai/ask', authenticate, async (req, res: Response
     await chanBaiKhongQuyen(req.userId, Number(req.params.id)); // gia sư đọc nội dung bài ⇒ cùng cửa quyền
     const out = await askCourseTutor(Number(req.params.id), {
       userId: req.userId!,
-      question: String(req.body?.question || ''),
-      history: Array.isArray(req.body?.history) ? req.body.history : [],
+      question: docCauHoi(req.body?.question),
+      history: docLichSu(req.body?.history),
       english: req.body?.english === true,
       ngonNguWeb: req.body?.ngonNguWeb === 'en' ? 'en' : 'vi',
       // Chỉ để BÁO đây là câu mẫu; máy chủ tự đối chiếu câu hỏi và tự dựng khoá (`courseTutor.cauMau.ts`).
@@ -3268,7 +3269,7 @@ router.post('/lessons/:id(\\d+)/ai/ask', authenticate, async (req, res: Response
       // "Hỏi lại mới": bỏ qua ĐỌC cache nhưng vẫn GHI ĐÈ — đường duy nhất
       // sửa được một mục cache hỏng (xem TutorAskOpts.refresh).
       refresh: req.body?.refresh === true,
-      quizContext: Array.isArray(req.body?.quizContext) ? req.body.quizContext : undefined,
+      quizContext: docQuizGui(req.body?.quizContext),
       images: docAnhDan(req.body?.images),
       // Đường LÙI cũng phải nhận bối cảnh phòng video. Chỉ gắn ở đường
       // stream thì lúc SSE hỏng, gia sư đột nhiên "quên" mất video — người
@@ -3286,10 +3287,7 @@ router.post('/lessons/:id(\\d+)/ai/ask', authenticate, async (req, res: Response
     // Cả đường LÙI (không stream) cũng phải lưu. Chỉ gắn ở đường stream thì
     // mọi lượt hỏi lúc SSE hỏng sẽ biến mất khỏi "Câu hỏi thường gặp" — và
     // đó đúng là lúc người dùng ít để ý nhất.
-    await luuLuotHoi(
-      Number(req.params.id), req.userId!,
-      String(req.body?.question || ''), out,
-    );
+    await luuLuotHoi(Number(req.params.id), req.userId!, out);
   } catch (e) { next(e); }
 });
 
@@ -3315,8 +3313,8 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) =
       Number(req.params.id),
       {
         userId: req.userId!,
-        question: String(req.body?.question || ''),
-        history: Array.isArray(req.body?.history) ? req.body.history : [],
+        question: docCauHoi(req.body?.question),
+        history: docLichSu(req.body?.history),
         english: req.body?.english === true,
         ngonNguWeb: req.body?.ngonNguWeb === 'en' ? 'en' : 'vi',
         // Chỉ để BÁO đây là câu mẫu; máy chủ tự đối chiếu câu hỏi và tự dựng khoá (`courseTutor.cauMau.ts`).
@@ -3324,7 +3322,7 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) =
         // "Hỏi lại mới": bỏ qua ĐỌC cache nhưng vẫn GHI ĐÈ — đường duy nhất
         // sửa được một mục cache hỏng (xem TutorAskOpts.refresh).
         refresh: req.body?.refresh === true,
-        quizContext: Array.isArray(req.body?.quizContext) ? req.body.quizContext : undefined,
+        quizContext: docQuizGui(req.body?.quizContext),
         images: docAnhDan(req.body?.images),
         // PHÒNG HỌC VIDEO: gia sư được nạp phụ đề của chính video đang xem,
         // và `phuDeGiay` cho biết người học đang ở giây nào để câu "giải
@@ -3346,10 +3344,7 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) =
     /* Lưu SAU khi đã gửi xong cho người dùng: ghi vào DB không được nằm giữa
        họ và câu trả lời. Lưu cả lượt lấy từ cache — mục "Câu hỏi thường gặp"
        là lịch sử AI ĐÃ TRẢ LỜI AI, không phải nhật ký gọi model. */
-    await luuLuotHoi(
-      Number(req.params.id), req.userId!,
-      String(req.body?.question || ''), out,
-    );
+    await luuLuotHoi(Number(req.params.id), req.userId!, out);
   } catch (e) {
     send({ type: 'error', error: (e as Error)?.message || 'AI chưa trả lời được. Thử lại nhé.' });
   } finally {

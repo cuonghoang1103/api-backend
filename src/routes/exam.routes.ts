@@ -7,6 +7,7 @@
  *           review a finished attempt.
  * Admin:    full CRUD of exams + questions (answer keys live only here).
  */
+import { docCauHoi, docLichSu } from '../utils/cauHoiAi.js';
 import { Router, Response } from 'express';
 import multer from 'multer';
 import { authenticate, optionalAuth, requireAdmin } from '../middleware/auth.js';
@@ -21,7 +22,7 @@ import {
 } from '../services/exam.grading.service.js';
 import { askExamTutor, askExamTutorStream, revealAnswer, getRelatedLesson, docTutorMode, type TutorProvider } from '../services/examTutor.service.js';
 import { isProEffective, laAdmin } from '../services/pro.service.js';
-import { listComments, createComment, updateComment, deleteComment } from '../services/examComment.service.js';
+import { docBinhLuan, createComment, updateComment, deleteComment } from '../services/examComment.service.js';
 import { luuTienDo } from '../services/exam/moPhong.service.js';
 import { chupDe } from '../services/exam/ghepLuotCu.js';
 import { thoiGianLamGiay } from '../services/exam/thoiGianLam.js';
@@ -119,7 +120,7 @@ router.get('/practice/by-section/:sectionId(\\d+)/summary', async (req, res: Res
   try {
     const sectionId = Number(req.params.sectionId);
     const qs = await prisma.examQuestion.findMany({
-      where: { sectionId },
+      where: { sectionId, exam: { isPublished: true } },
       select: { kind: true, prompt: true },
     });
     const mcq = new Set<string>();
@@ -149,7 +150,7 @@ router.get('/practice/by-section/:sectionId/practical', authenticate, async (req
     const limit = Math.min(Math.max(Number(req.query.limit) || 20, 1), 50);
 
     const qs = await prisma.examQuestion.findMany({
-      where: { sectionId, kind: { not: 'MCQ' } },
+      where: { sectionId, kind: { not: 'MCQ' }, exam: { isPublished: true } },
       select: {
         id: true, kind: true, points: true, prompt: true, imageUrl: true,
         language: true, starterCode: true, sampleSolution: true, expectedOutput: true,
@@ -191,7 +192,7 @@ router.get('/practice/by-section/:sectionId', authenticate, async (req, res: Res
     const limit = Math.min(Math.max(Number(req.query.limit) || 0, 0), 200); // 0 = tất cả
 
     const qs = await prisma.examQuestion.findMany({
-      where: { sectionId, kind: 'MCQ' },
+      where: { sectionId, kind: 'MCQ', exam: { isPublished: true } },
       select: {
         id: true, points: true, prompt: true, imageUrl: true,
         options: true, correctIndexes: true, explanation: true,
@@ -292,8 +293,8 @@ router.post('/attempts/:attemptId/ai/ask', authenticate, async (req, res: Respon
       attemptId: Number(req.params.attemptId),
       questionId: Number(req.body?.questionId),
       mode: docTutorMode(req.body?.mode),
-      question: typeof req.body?.question === 'string' ? req.body.question : undefined,
-      history: Array.isArray(req.body?.history) ? req.body.history : [],
+      question: docCauHoi(req.body?.question),
+      history: docLichSu(req.body?.history),
       provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe,
     });
     res.json({ success: true, data: out });
@@ -321,8 +322,8 @@ router.post('/attempts/:attemptId/ai/ask-stream', authenticate, async (req, res)
         attemptId: Number(req.params.attemptId),
         questionId: Number(req.body?.questionId),
         mode: docTutorMode(req.body?.mode),
-        question: typeof req.body?.question === 'string' ? req.body.question : undefined,
-        history: Array.isArray(req.body?.history) ? req.body.history : [],
+        question: docCauHoi(req.body?.question),
+        history: docLichSu(req.body?.history),
         provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe,
       },
       (delta) => send({ type: 'delta', text: delta }),
@@ -349,8 +350,8 @@ router.post('/practice/questions/:questionId(\\d+)/ai/ask', authenticate, async 
       userId: req.userId!,
       questionId: Number(req.params.questionId),
       mode: docTutorMode(req.body?.mode),
-      question: typeof req.body?.question === 'string' ? req.body.question : undefined,
-      history: Array.isArray(req.body?.history) ? req.body.history : [],
+      question: docCauHoi(req.body?.question),
+      history: docLichSu(req.body?.history),
       provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe,
     });
     res.json({ success: true, data: out });
@@ -375,8 +376,8 @@ router.post('/practice/questions/:questionId(\\d+)/ai/ask-stream', authenticate,
         userId: req.userId!,
         questionId: Number(req.params.questionId),
         mode: docTutorMode(req.body?.mode),
-        question: typeof req.body?.question === 'string' ? req.body.question : undefined,
-        history: Array.isArray(req.body?.history) ? req.body.history : [],
+        question: docCauHoi(req.body?.question),
+        history: docLichSu(req.body?.history),
         provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe,
       },
       (delta) => send({ type: 'delta', text: delta }),
@@ -393,8 +394,10 @@ router.post('/practice/questions/:questionId(\\d+)/ai/ask-stream', authenticate,
 // ── Bình luận theo câu hỏi — mở cho mọi tài khoản, không cần Pro ────────
 router.get('/questions/:questionId/comments', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
-    const data = await listComments(Number(req.params.questionId));
-    res.json({ success: true, data });
+    // `data` vẫn là mảng (app cũ đọc thẳng nó); đang thi câu này ⇒ mảng rỗng + `dangThi`.
+    const kq = await docBinhLuan(Number(req.params.questionId), req.userId!);
+    res.set('Cache-Control', 'private, no-store');
+    res.json({ success: true, ...kq } as ApiResponse);
   } catch (e) { next(e); }
 });
 

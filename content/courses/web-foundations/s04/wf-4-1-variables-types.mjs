@@ -150,17 +150,17 @@ const discountInput = '';     // the user left it empty</code></pre>
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">variable</span><span class="v">biến — cái hộp có tên.</span></div>
-  <div class="kv"><span class="k">const / let / var</span><span class="v">không gán lại / gán lại được / kiểu cũ.</span></div>
-  <div class="kv"><span class="k">primitive</span><span class="v">kiểu nguyên thuỷ — giá trị đơn, không đổi được.</span></div>
-  <div class="kv"><span class="k">object</span><span class="v">đối tượng — nhóm dữ liệu, được dùng chung qua tham chiếu.</span></div>
-  <div class="kv"><span class="k">hoisting</span><span class="v">nâng khai báo — khai báo được tìm trước khi chạy.</span></div>
-  <div class="kv"><span class="k">template literal</span><span class="v">chuỗi mẫu — dấu backtick, có nội suy.</span></div>
-  <div class="kv"><span class="k">immutable</span><span class="v">bất biến — không đổi được tại chỗ.</span></div>
-  <div class="kv"><span class="k">NaN</span><span class="v">không phải số — kết quả phép toán hỏng.</span></div>
-  <div class="kv"><span class="k">coercion</span><span class="v">ép kiểu — tự đổi kiểu.</span></div>
-  <div class="kv"><span class="k">truthy / falsy</span><span class="v">coi là đúng / coi là sai trong điều kiện.</span></div>
-  <div class="kv"><span class="k">reference</span><span class="v">tham chiếu — địa chỉ của object.</span></div>
+  <div class="kv"><span class="k">variable</span><span class="v">biến — a box with a name.</span></div>
+  <div class="kv"><span class="k">const / let / var</span><span class="v">không gán lại / gán lại được / kiểu cũ — cannot be reassigned / can be reassigned / the old style.</span></div>
+  <div class="kv"><span class="k">primitive</span><span class="v">kiểu nguyên thuỷ — a single value that cannot be changed.</span></div>
+  <div class="kv"><span class="k">object</span><span class="v">đối tượng — a group of data shared through a reference.</span></div>
+  <div class="kv"><span class="k">hoisting</span><span class="v">nâng khai báo — declarations are found before the code runs.</span></div>
+  <div class="kv"><span class="k">template literal</span><span class="v">chuỗi mẫu — backticks, with interpolation.</span></div>
+  <div class="kv"><span class="k">immutable</span><span class="v">bất biến — cannot be changed in place.</span></div>
+  <div class="kv"><span class="k">NaN</span><span class="v">không phải số — the result of a broken calculation.</span></div>
+  <div class="kv"><span class="k">coercion</span><span class="v">ép kiểu — JavaScript converts the type by itself.</span></div>
+  <div class="kv"><span class="k">truthy / falsy</span><span class="v">coi là đúng / coi là sai trong điều kiện — counts as true / counts as false in a condition.</span></div>
+  <div class="kv"><span class="k">reference</span><span class="v">tham chiếu — the address of an object.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

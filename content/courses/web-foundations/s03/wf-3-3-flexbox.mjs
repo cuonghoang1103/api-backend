@@ -144,16 +144,16 @@ ${ra(OUT['_t3/out/order-tab'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">flex container / item</span><span class="v">vùng chứa flex / mục flex — con trực tiếp.</span></div>
-  <div class="kv"><span class="k">main axis</span><span class="v">trục chính — hướng các mục chảy.</span></div>
-  <div class="kv"><span class="k">cross axis</span><span class="v">trục chéo — vuông góc trục chính.</span></div>
-  <div class="kv"><span class="k">justify-content</span><span class="v">căn dọc trục chính.</span></div>
-  <div class="kv"><span class="k">align-items</span><span class="v">căn dọc trục chéo.</span></div>
-  <div class="kv"><span class="k">flex-grow / shrink / basis</span><span class="v">lớn thêm / co lại / kích thước khởi đầu.</span></div>
-  <div class="kv"><span class="k">flex-wrap</span><span class="v">cho phép xuống dòng.</span></div>
-  <div class="kv"><span class="k">gap</span><span class="v">khoảng cách giữa các mục.</span></div>
-  <div class="kv"><span class="k">min-content</span><span class="v">kích thước tối thiểu theo nội dung.</span></div>
-  <div class="kv"><span class="k">order</span><span class="v">thứ tự hiển thị — không đổi thứ tự đọc.</span></div>
+  <div class="kv"><span class="k">flex container / item</span><span class="v">vùng chứa flex / mục flex — the parent with display: flex / its direct children.</span></div>
+  <div class="kv"><span class="k">main axis</span><span class="v">trục chính — the direction items flow.</span></div>
+  <div class="kv"><span class="k">cross axis</span><span class="v">trục chéo — perpendicular to the main axis.</span></div>
+  <div class="kv"><span class="k">justify-content</span><span class="v">căn dọc trục chính — alignment along the main axis.</span></div>
+  <div class="kv"><span class="k">align-items</span><span class="v">căn dọc trục chéo — alignment along the cross axis.</span></div>
+  <div class="kv"><span class="k">flex-grow / shrink / basis</span><span class="v">lớn thêm / co lại / kích thước khởi đầu — grow / shrink / starting size.</span></div>
+  <div class="kv"><span class="k">flex-wrap</span><span class="v">cho phép xuống dòng — lets items move to the next line.</span></div>
+  <div class="kv"><span class="k">gap</span><span class="v">khoảng cách giữa các mục — the space between items.</span></div>
+  <div class="kv"><span class="k">min-content</span><span class="v">kích thước tối thiểu theo nội dung — the smallest size the content allows.</span></div>
+  <div class="kv"><span class="k">order</span><span class="v">thứ tự hiển thị — does not change the reading order.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

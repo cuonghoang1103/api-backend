@@ -4667,9 +4667,37 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** 5 tệp nội dung, cần seed mới lên web.
 - **Bài học:** `scripts/vo-ma.test.mjs` quét cả kho FLM; chữ lấy từ tên tệp nén phải qua bước giải vỡ mã.
 
+## 23/12/2026 — Đang thi vẫn đọc được bình luận có đáp án; Code Lab lưu câu trả lời kèm lịch sử tự chế (BINHLUANTHI2312)
+- **Triệu chứng:** gọi `GET /exams/questions/:id/comments` lúc đang thi là thấy bình luận CuongMini và người học, thường có đáp án. "Câu hỏi thường gặp" của Code Lab có thể chứa câu trả lời bị lịch sử trò chuyện dẫn sai.
+- **Nguyên nhân:** route chỉ kiểm đăng nhập; giao diện ẩn khối bình luận nhưng API vẫn trả. `luuLuotHoiCodeLab` lưu mọi lượt.
+- **Cách sửa:** `src/services/exam/khoaBinhLuan.ts`: có lượt thi chưa nộp, còn trong hạn (cộng 90 giây máy chủ vẫn nhận bài), chứa câu đó thì trả mảng rỗng + `dangThi` + số bình luận; xét cả đề mô phỏng trộn câu. Lượt cùng CuongMini và mô phỏng kiểu luyện không khoá. Code Lab dùng chung luật ở `courseTutor.luu.ts`.
+- **Ảnh hưởng:** không migration. App bản cũ nhận mảng rỗng, hiện "chưa có bình luận".
+- **Bài học:** ẩn ở giao diện không phải là khoá; xét lượt thi theo hạn, vì lượt bỏ dở giữ trạng thái IN_PROGRESS mãi.
+
 ## 23/12/2026 — Câu hỏi rất dài làm đứng tiến trình máy chủ (REDOSNGONNGU2312)
 - **Triệu chứng:** gửi gia sư một câu dài toàn dấu chấm thì Node bận nhiều giây, mọi yêu cầu khác phải chờ.
 - **Nguyên nhân:** `src/utils/ngonNguCauHoi.ts` dùng `/[.']+$/` trên từng chữ, thời gian tăng theo bình phương độ dài; chốt độ dài câu hỏi lại nằm SAU bước đoán tiếng.
 - **Cách sửa:** chỉ xét 2.000 ký tự đầu, bỏ dấu ở cuối bằng vòng lặp; test đo thời gian với chuỗi 300.000 ký tự.
 - **Ảnh hưởng:** mọi lượt hỏi gia sư bài học; chưa thấy sự cố thật.
 - **Bài học:** chữ do client gửi phải bị cắt trần TRƯỚC regex đầu tiên. Regex dạng `[x]+$` trên chữ dài là bẫy.
+
+## 23/12/2026 — Ký tự ẩn sau câu mẫu đi vào prompt của câu trả lời dùng chung (KYTUAN2312)
+- **Triệu chứng:** câu hỏi nhìn giống hệt câu mẫu nhưng kèm ký tự mắt không thấy vẫn được nhận là câu mẫu, câu trả lời được lưu cho mọi người.
+- **Nguyên nhân:** `courseTutor.cauMau.ts` bỏ ký tự ẩn khi SO câu, còn thứ gửi AI là chuỗi gốc của client.
+- **Cách sửa:** trúng câu mẫu thì gửi AI câu của máy chủ; `src/utils/cauHoiAi.ts › docCauHoi` bỏ ký tự ẩn ngay ở route của gia sư, phòng thi, Code Lab, và "Câu hỏi thường gặp" lưu đúng chuỗi đã gửi AI.
+- **Ảnh hưởng:** emoji ghép có thể tách thành các emoji rời trong câu hỏi.
+- **Bài học:** so sánh trên bản đã chuẩn hoá thì cũng phải dùng bản đã chuẩn hoá.
+
+## 23/12/2026 — Gửi nhiều câu hỏi AI cùng lúc vượt hạn mức ngày; lịch sử client gửi không có trần (HANMUCSONGSONG2312)
+- **Triệu chứng:** còn ít token mà gửi song song thì mọi lượt đều chạy; lịch sử dài hoặc có khối ảnh đi nguyên vào prompt. Tư vấn Academy và gia sư Remix gọi hàm kiểm hạn mức nhưng bỏ qua kết quả.
+- **Nguyên nhân:** `checkTokenQuota` so với sổ chỉ ghi khi trả lời xong; các route nhận `history`, `quizContext` thô.
+- **Cách sửa:** `src/services/llm/giuCho.ts`: `checkTokenQuota` đặt chỗ trước khi đọc sổ, `llmComplete` giữ và trả chỗ, mỗi người tối đa 3 lượt cùng lúc, thêm thì xếp hàng 20 lượt trong 90 giây. Việc nền và CT Work chỉ giữ chỗ, không xếp hàng; chat đi nhóm riêng; AI Code không đi qua. `docLichSu`, `docQuizGui` lọc vai và cắt trần; route phòng thi, Code Lab nhận thân tối đa 1 MB.
+- **Ảnh hưởng:** mọi tính năng AI dùng `llmComplete`. Sổ chỗ nằm trong bộ nhớ tiến trình, chạy nhiều bản backend thì trần nới theo số bản.
+- **Bài học:** kiểm rồi mới dùng là hai bước; giữa hai bước phải giữ chỗ.
+
+## 23/12/2026 — Câu trả lời dùng chung bị cụt, cũ hoặc giả được; đề nháp lọt vào luyện chương (GIASUSOAT2312)
+- **Triệu chứng:** câu bị cắt giữa chừng vẫn phát cho người sau; thay video mà "Tóm tắt video" vẫn là bản cũ; câu hỏi gõ tay có thể làm bình luận của CuongMini trông như có một lời giải khác; luyện chương trả cả câu của đề chưa công bố.
+- **Nguyên nhân:** không xét `biCat` khi lưu, và hai hàm đọc luồng không biết luồng đóng thiếu dấu kết thúc; vân tay của khoá thiếu phụ đề và video; khoá bình luận là băm trần của dữ liệu công khai; các truy vấn luyện chương không lọc `isPublished`.
+- **Cách sửa:** thêm `LLMResult.thieuKet`; khoá phòng video gồm phụ đề, mục lục, địa chỉ video; khoá bình luận dùng HMAC từ JWT_SECRET, câu hỏi gộp một dòng và thoát Markdown, xoá dòng khoá lạ; lọc đề đã công bố. Quiz chưa nộp thì slide bỏ khối đáp án và không nạp phụ đề.
+- **Ảnh hưởng:** đổi JWT_SECRET là các câu có sẵn ở phòng thi hết dùng lại, không mất bình luận.
+- **Bài học:** vân tay của khoá phải gồm mọi thứ prompt đọc vào.

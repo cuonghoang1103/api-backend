@@ -141,16 +141,16 @@ ${ra(OUT['11-3/builtins'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">prototype</span><span class="v">nguyên mẫu — object mà một object khác trỏ tới để mượn thuộc tính.</span></div>
-  <div class="kv"><span class="k">prototype chain</span><span class="v">chuỗi nguyên mẫu — dãy liên kết JavaScript đi theo khi tra một thuộc tính.</span></div>
-  <div class="kv"><span class="k">own property</span><span class="v">thuộc tính riêng — nằm trên chính object, không phải mượn.</span></div>
-  <div class="kv"><span class="k">constructor</span><span class="v">hàm dựng — chạy khi <code>new</code>, khởi tạo thực thể.</span></div>
-  <div class="kv"><span class="k">instance</span><span class="v">thực thể — một object được tạo từ class.</span></div>
-  <div class="kv"><span class="k">private field (#)</span><span class="v">trường riêng tư — chỉ code trong thân class đọc/ghi được.</span></div>
-  <div class="kv"><span class="k">getter / setter</span><span class="v">hàm đọc / hàm ghi — trông như thuộc tính, chạy như hàm.</span></div>
-  <div class="kv"><span class="k">static</span><span class="v">tĩnh — thuộc về chính class, không thuộc từng thực thể.</span></div>
-  <div class="kv"><span class="k">inheritance / override</span><span class="v">kế thừa / ghi đè — lớp con nhận và thay hành vi lớp cha.</span></div>
-  <div class="kv"><span class="k">composition</span><span class="v">kết hợp — "có một" thay vì "là một".</span></div>
+  <div class="kv"><span class="k">prototype</span><span class="v">nguyên mẫu — the object another object points to in order to borrow properties.</span></div>
+  <div class="kv"><span class="k">prototype chain</span><span class="v">chuỗi nguyên mẫu — the links JavaScript follows when looking up a property.</span></div>
+  <div class="kv"><span class="k">own property</span><span class="v">thuộc tính riêng — sits on the object itself, not borrowed.</span></div>
+  <div class="kv"><span class="k">constructor</span><span class="v">hàm dựng — runs on <code>new</code> and initialises the instance.</span></div>
+  <div class="kv"><span class="k">instance</span><span class="v">thực thể — an object created from a class.</span></div>
+  <div class="kv"><span class="k">private field (#)</span><span class="v">trường riêng tư — only code inside the class body can read/write it.</span></div>
+  <div class="kv"><span class="k">getter / setter</span><span class="v">hàm đọc / hàm ghi — look like properties, run like functions.</span></div>
+  <div class="kv"><span class="k">static</span><span class="v">tĩnh — belongs to the class itself, not to each instance.</span></div>
+  <div class="kv"><span class="k">inheritance / override</span><span class="v">kế thừa / ghi đè — the child class receives / replaces the parent's behaviour.</span></div>
+  <div class="kv"><span class="k">composition</span><span class="v">kết hợp — "has a" instead of "is a".</span></div>
 </div>
 
 <h3>📌 Summary</h3>

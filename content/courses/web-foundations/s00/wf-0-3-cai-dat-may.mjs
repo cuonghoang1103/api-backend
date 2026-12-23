@@ -160,16 +160,16 @@ ${ra(OUT['_t0/out/kiem-may-thieu'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">terminal</span><span class="v">cửa sổ dòng lệnh — nơi gõ lệnh bằng chữ.</span></div>
-  <div class="kv"><span class="k">shell</span><span class="v">chương trình đọc lệnh trong terminal (zsh, bash, PowerShell).</span></div>
-  <div class="kv"><span class="k">PATH</span><span class="v">danh sách thư mục shell tìm chương trình.</span></div>
-  <div class="kv"><span class="k">exit code</span><span class="v">mã thoát — số một lệnh trả về; 0 = thành công.</span></div>
-  <div class="kv"><span class="k">Node.js</span><span class="v">môi trường chạy JavaScript ngoài trình duyệt.</span></div>
-  <div class="kv"><span class="k">npm</span><span class="v">trình quản lý gói của Node.js — cài thư viện.</span></div>
-  <div class="kv"><span class="k">LTS</span><span class="v">hỗ trợ dài hạn — bản được vá lỗi nhiều năm.</span></div>
-  <div class="kv"><span class="k">package.json</span><span class="v">"căn cước" của một dự án JavaScript.</span></div>
-  <div class="kv"><span class="k">Git</span><span class="v">hệ thống quản lý phiên bản — lưu lịch sử mã.</span></div>
-  <div class="kv"><span class="k">DevTools</span><span class="v">công cụ nhà phát triển trong trình duyệt (F12).</span></div>
+  <div class="kv"><span class="k">terminal</span><span class="v">cửa sổ dòng lệnh — where you type commands as text.</span></div>
+  <div class="kv"><span class="k">shell</span><span class="v">The program that reads commands inside the terminal.</span></div>
+  <div class="kv"><span class="k">PATH</span><span class="v">danh sách thư mục shell tìm chương trình — the list of folders the shell searches for programs.</span></div>
+  <div class="kv"><span class="k">exit code</span><span class="v">mã thoát — the number a command returns; 0 = success.</span></div>
+  <div class="kv"><span class="k">Node.js</span><span class="v">môi trường chạy JavaScript ngoài trình duyệt — runs JavaScript outside the browser.</span></div>
+  <div class="kv"><span class="k">npm</span><span class="v">trình quản lý gói của Node.js — installs libraries.</span></div>
+  <div class="kv"><span class="k">LTS</span><span class="v">hỗ trợ dài hạn — a version that gets fixes for years.</span></div>
+  <div class="kv"><span class="k">package.json</span><span class="v">"căn cước" của một dự án JavaScript — the "ID card" of a JavaScript project.</span></div>
+  <div class="kv"><span class="k">Git</span><span class="v">hệ thống quản lý phiên bản — keeps the history of your code.</span></div>
+  <div class="kv"><span class="k">DevTools</span><span class="v">The tools built into the browser (F12).</span></div>
 </div>
 
 <h3>📌 Summary</h3>

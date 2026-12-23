@@ -107,15 +107,15 @@ ${ra(OUT['_t9/out/generics-errors'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">parameter type</span><span class="v">kiểu tham số.</span></div>
-  <div class="kv"><span class="k">return type</span><span class="v">kiểu trả về — sau dấu ngoặc.</span></div>
-  <div class="kv"><span class="k">default / optional parameter</span><span class="v">tham số mặc định / tuỳ chọn (?).</span></div>
-  <div class="kv"><span class="k">void</span><span class="v">không trả về gì hữu ích.</span></div>
+  <div class="kv"><span class="k">parameter type</span><span class="v">kiểu tham số — the type of what goes in.</span></div>
+  <div class="kv"><span class="k">return type</span><span class="v">kiểu trả về — written after the parentheses.</span></div>
+  <div class="kv"><span class="k">default / optional parameter</span><span class="v">tham số mặc định / tuỳ chọn (?) — has a preset value / may be left out (?).</span></div>
+  <div class="kv"><span class="k">void</span><span class="v">không trả về gì hữu ích — returns nothing useful.</span></div>
   <div class="kv"><span class="k">function type</span><span class="v">kiểu hàm — <code>(e: E) =&gt; void</code>.</span></div>
-  <div class="kv"><span class="k">callback</span><span class="v">hàm truyền vào để được gọi lại.</span></div>
-  <div class="kv"><span class="k">generic</span><span class="v">tổng quát — có tham số kiểu &lt;T&gt;.</span></div>
+  <div class="kv"><span class="k">callback</span><span class="v">hàm truyền vào để được gọi lại — a function passed in to be called back.</span></div>
+  <div class="kv"><span class="k">generic</span><span class="v">tổng quát — has a type parameter &lt;T&gt;</span></div>
   <div class="kv"><span class="k">type parameter</span><span class="v">tham số kiểu — T.</span></div>
-  <div class="kv"><span class="k">constraint (extends)</span><span class="v">ràng buộc — T phải có id…</span></div>
+  <div class="kv"><span class="k">constraint (extends)</span><span class="v">ràng buộc — T must have an id…</span></div>
   <div class="kv"><span class="k">type predicate</span><span class="v">vị từ kiểu — <code>v is T</code>.</span></div>
 </div>
 

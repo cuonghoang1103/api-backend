@@ -155,15 +155,15 @@ Add a cart that survives a page reload (localStorage).`)}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">remote / origin</span><span class="v">kho ở xa / tên quen gọi của remote chính.</span></div>
-  <div class="kv"><span class="k">push / pull / fetch</span><span class="v">đẩy lên / kéo về và gộp / chỉ tải về.</span></div>
-  <div class="kv"><span class="k">clone</span><span class="v">sao chép nguyên kho (kèm lịch sử) về máy.</span></div>
-  <div class="kv"><span class="k">bare repository</span><span class="v">kho trần — chỉ có lịch sử, không có file làm việc.</span></div>
-  <div class="kv"><span class="k">upstream / tracking branch</span><span class="v">nhánh theo dõi — <code>origin/main</code> mà <code>main</code> gắn với.</span></div>
-  <div class="kv"><span class="k">ahead / behind</span><span class="v">đi trước (chưa push) / đi sau (chưa pull).</span></div>
-  <div class="kv"><span class="k">rebase</span><span class="v">đặt lại commit của mình lên trên commit mới.</span></div>
-  <div class="kv"><span class="k">pull request (PR)</span><span class="v">yêu cầu gộp — nhánh + trang review trên GitHub.</span></div>
-  <div class="kv"><span class="k">personal access token / SSH key</span><span class="v">mã truy cập cá nhân / khoá SSH để đăng nhập cho Git.</span></div>
+  <div class="kv"><span class="k">remote / origin</span><span class="v">kho ở xa / tên quen gọi của remote chính — the copy on another machine / the usual name of the main remote.</span></div>
+  <div class="kv"><span class="k">push / pull / fetch</span><span class="v">đẩy lên / kéo về và gộp / chỉ tải về — send up / bring down and merge / only download.</span></div>
+  <div class="kv"><span class="k">clone</span><span class="v">sao chép nguyên kho (kèm lịch sử) về máy — copies the whole repository, history included, to your machine.</span></div>
+  <div class="kv"><span class="k">bare repository</span><span class="v">kho trần — history only, no working files.</span></div>
+  <div class="kv"><span class="k">upstream / tracking branch</span><span class="v">nhánh theo dõi — the <code>origin/main</code> that <code>main</code> is tied to.</span></div>
+  <div class="kv"><span class="k">ahead / behind</span><span class="v">đi trước (chưa push) / đi sau (chưa pull) — commits not pushed yet / commits not pulled yet.</span></div>
+  <div class="kv"><span class="k">rebase</span><span class="v">đặt lại commit của mình lên trên commit mới — puts your commits on top of the newer ones.</span></div>
+  <div class="kv"><span class="k">pull request (PR)</span><span class="v">yêu cầu gộp — a branch plus a review page on GitHub.</span></div>
+  <div class="kv"><span class="k">personal access token / SSH key</span><span class="v">How Git signs in as you.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

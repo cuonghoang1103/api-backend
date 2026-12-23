@@ -136,14 +136,14 @@ ${ra(OUT['11-1/once-memo'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">scope</span><span class="v">phạm vi — vùng code nơi một biến tồn tại và nhìn thấy được.</span></div>
-  <div class="kv"><span class="k">lexical scope</span><span class="v">phạm vi từ vựng — phạm vi quyết định bởi VỊ TRÍ code được viết.</span></div>
-  <div class="kv"><span class="k">closure</span><span class="v">bao đóng — hàm cộng các biến nó bắt giữ từ nơi nó được tạo.</span></div>
-  <div class="kv"><span class="k">capture</span><span class="v">bắt giữ — closure giữ đường dẫn tới biến bên ngoài.</span></div>
-  <div class="kv"><span class="k">factory function</span><span class="v">hàm nhà máy — hàm trả về một hàm/đối tượng đã cấu hình.</span></div>
-  <div class="kv"><span class="k">stale value / stale closure</span><span class="v">giá trị cũ — closure đọc biến của một lần chạy đã qua.</span></div>
-  <div class="kv"><span class="k">memoize</span><span class="v">ghi nhớ kết quả — lưu kết quả theo đầu vào để không tính lại.</span></div>
-  <div class="kv"><span class="k">garbage collector</span><span class="v">bộ thu gom rác — phần của engine tự giải phóng bộ nhớ không ai với tới.</span></div>
+  <div class="kv"><span class="k">scope</span><span class="v">phạm vi — the region of code where a variable exists and can be seen.</span></div>
+  <div class="kv"><span class="k">lexical scope</span><span class="v">phạm vi từ vựng — decided by WHERE the code is written.</span></div>
+  <div class="kv"><span class="k">closure</span><span class="v">bao đóng — a function plus the variables it captures from where it was created.</span></div>
+  <div class="kv"><span class="k">capture</span><span class="v">bắt giữ — the closure keeps a path to the outer variable.</span></div>
+  <div class="kv"><span class="k">factory function</span><span class="v">hàm nhà máy — returns a configured function/object.</span></div>
+  <div class="kv"><span class="k">stale value / stale closure</span><span class="v">giá trị cũ — the closure reads a variable from an earlier run.</span></div>
+  <div class="kv"><span class="k">memoize</span><span class="v">ghi nhớ kết quả — stores results by input so they are not computed again.</span></div>
+  <div class="kv"><span class="k">garbage collector</span><span class="v">bộ thu gom rác — the part of the engine that frees memory nobody can reach.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

@@ -149,16 +149,16 @@ ${ra(OUT['3-5/anh-co-gian'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">responsive design</span><span class="v">thiết kế đáp ứng — một trang, mọi màn hình.</span></div>
-  <div class="kv"><span class="k">viewport</span><span class="v">khung nhìn — vùng trình duyệt hiển thị.</span></div>
-  <div class="kv"><span class="k">CSS pixel</span><span class="v">điểm ảnh CSS — đơn vị logic, không phải điểm vật lý.</span></div>
-  <div class="kv"><span class="k">media query</span><span class="v">điều kiện theo thiết bị.</span></div>
-  <div class="kv"><span class="k">breakpoint</span><span class="v">điểm ngắt — bề rộng mà bố cục đổi.</span></div>
-  <div class="kv"><span class="k">mobile first</span><span class="v">viết cho điện thoại trước, bổ sung dần.</span></div>
-  <div class="kv"><span class="k">fluid</span><span class="v">co giãn liên tục theo kích thước.</span></div>
-  <div class="kv"><span class="k">clamp()</span><span class="v">giá trị có sàn và trần.</span></div>
-  <div class="kv"><span class="k">tap target</span><span class="v">vùng bấm — cần đủ lớn cho ngón tay.</span></div>
-  <div class="kv"><span class="k">device toolbar</span><span class="v">thanh thiết bị — giả lập màn hình trong DevTools.</span></div>
+  <div class="kv"><span class="k">responsive design</span><span class="v">thiết kế đáp ứng — one page, every screen.</span></div>
+  <div class="kv"><span class="k">viewport</span><span class="v">khung nhìn — the area the browser displays.</span></div>
+  <div class="kv"><span class="k">CSS pixel</span><span class="v">điểm ảnh CSS — a logical unit, not a physical pixel.</span></div>
+  <div class="kv"><span class="k">media query</span><span class="v">điều kiện theo thiết bị — rules that depend on the device.</span></div>
+  <div class="kv"><span class="k">breakpoint</span><span class="v">điểm ngắt — the width at which the layout changes.</span></div>
+  <div class="kv"><span class="k">mobile first</span><span class="v">viết cho điện thoại trước, bổ sung dần — written for phones first, then extended.</span></div>
+  <div class="kv"><span class="k">fluid</span><span class="v">co giãn liên tục theo kích thước — stretches continuously with the size.</span></div>
+  <div class="kv"><span class="k">clamp()</span><span class="v">giá trị có sàn và trần — a value with a floor and a ceiling.</span></div>
+  <div class="kv"><span class="k">tap target</span><span class="v">vùng bấm — must be large enough for a finger.</span></div>
+  <div class="kv"><span class="k">device toolbar</span><span class="v">thanh thiết bị — simulates screens inside DevTools.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

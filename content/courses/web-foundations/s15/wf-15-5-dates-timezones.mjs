@@ -96,14 +96,14 @@ ${ra(OUT['_t15/out/15-5-6-dong-ho-nguoi-dung-vn'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">instant / timestamp</span><span class="v">thời điểm — một khoảnh khắc duy nhất, như nhau ở mọi nơi.</span></div>
-  <div class="kv"><span class="k">UTC</span><span class="v">giờ phối hợp quốc tế — mốc chung, độ lệch 0.</span></div>
-  <div class="kv"><span class="k">time zone / offset</span><span class="v">múi giờ (vd Asia/Ho_Chi_Minh) / độ lệch so với UTC (vd +07:00).</span></div>
-  <div class="kv"><span class="k">ISO 8601</span><span class="v">chuẩn ghi ngày giờ <code>yyyy-MM-ddTHH:mm:ssZ</code>, không thể đọc nhầm thứ tự ngày/tháng.</span></div>
-  <div class="kv"><span class="k">calendar date</span><span class="v">ngày lịch — "20/11/2026" như nhau với mọi người (ngày sinh, ngày lễ).</span></div>
-  <div class="kv"><span class="k">daylight saving time (DST)</span><span class="v">giờ mùa hè — một số nước chỉnh đồng hồ ±1 giờ; Việt Nam không dùng.</span></div>
-  <div class="kv"><span class="k">rollover</span><span class="v">tràn ngày — ngày không tồn tại bị đẩy sang tháng sau (31/02 → 03/03).</span></div>
-  <div class="kv"><span class="k">Temporal</span><span class="v">API ngày giờ mới của JavaScript, thay cho Date.</span></div>
+  <div class="kv"><span class="k">instant / timestamp</span><span class="v">thời điểm — one single moment, the same everywhere.</span></div>
+  <div class="kv"><span class="k">UTC</span><span class="v">giờ phối hợp quốc tế — the shared reference, offset 0.</span></div>
+  <div class="kv"><span class="k">time zone / offset</span><span class="v">E.g. Asia/Ho_Chi_Minh / the difference from UTC, e.g. +07:00.</span></div>
+  <div class="kv"><span class="k">ISO 8601</span><span class="v"><code>yyyy-MM-ddTHH:mm:ssZ</code>, so day and month cannot be confused.</span></div>
+  <div class="kv"><span class="k">calendar date</span><span class="v">ngày lịch — "20/11/2026" is the same for everyone (birthdays, holidays).</span></div>
+  <div class="kv"><span class="k">daylight saving time (DST)</span><span class="v">giờ mùa hè — some countries move the clock by ±1 hour; Vietnam does not.</span></div>
+  <div class="kv"><span class="k">rollover</span><span class="v">tràn ngày — a date that does not exist moves into the next month (31/02 → 03/03).</span></div>
+  <div class="kv"><span class="k">Temporal</span><span class="v">JavaScript's new date/time API, replacing Date.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

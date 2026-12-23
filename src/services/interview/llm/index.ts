@@ -16,6 +16,7 @@
  * The whole module DEGRADES to STATIC when no key / forced / circuit open — so
  * the product works with the AI turned off (see isAiAvailable()).
  */
+import { batDauLuot, datCho, QuaNhieuLuot, uocToken } from '../../llm/giuCho.js';
 import { prisma } from '../../../config/database.js';
 import { logger } from '../../../utils/logger.js';
 import { budgetMessage, checkBudget } from '../../llm/budget.js';
@@ -77,6 +78,11 @@ export interface LLMResult {
    * chứng đó ở Code Lab.
    */
   biCat?: boolean;
+  /**
+   * Luồng đóng êm mà KHÔNG có dấu kết thúc (`finish_reason` / `stop_reason` / `message_stop` / `[DONE]`): nhiều khả năng cổng đứt giữa câu. Chữ đã nhận vẫn
+   * dùng được cho người đang hỏi, nhưng đừng lưu cho người khác. Không ném lỗi, vì có cổng không gửi dấu này.
+   */
+  thieuKet?: boolean;
   /**
    * Tool gốc của cổng mà model gọi trong lượt này (22/10/2026 — trợ lý CT Work xin ĐỌC dữ liệu bằng tool thay vì JSON
    * nhét trong chữ). Chỉ có khi nơi gọi truyền `tools`. Lượt có tool call thì `text` có thể rỗng — không phải lỗi.
@@ -357,6 +363,7 @@ async function readOpenAiStream(
   let inputTokens = 0;
   let outputTokens = 0;
   let biCat = false;
+  let daKet = false;
   /** Tool call gom theo `index` (tên đến ở mẩu đầu, tham số đến từng mẩu). */
   const tools = new Map<number, { name: string; args: string }>();
 
@@ -372,6 +379,7 @@ async function readOpenAiStream(
       for (const line of frame.split('\n')) {
         if (!line.startsWith('data:')) continue;
         const payload = line.slice(5).trim();
+        if (payload === '[DONE]') daKet = true;
         if (!payload || payload === '[DONE]') continue;
         let evt: {
           choices?: Array<{ delta?: { content?: string; tool_calls?: Array<{ index?: number; function?: { name?: string; arguments?: string } }> }; finish_reason?: string }>;
@@ -395,7 +403,7 @@ async function readOpenAiStream(
         }
         // Mẩu CUỐI mang `finish_reason`. 'length' = model bị cắt vì chạm trần,
         // không phải nó nói xong — đọc ở đây mới phân biệt được hai thứ đó.
-        if (evt.choices?.[0]?.finish_reason) biCat = laCat(evt.choices[0].finish_reason);
+        if (evt.choices?.[0]?.finish_reason) { daKet = true; biCat = laCat(evt.choices[0].finish_reason); }
         if (evt.usage) {
           inputTokens = evt.usage.prompt_tokens ?? inputTokens;
           outputTokens = evt.usage.completion_tokens ?? outputTokens;
@@ -406,7 +414,7 @@ async function readOpenAiStream(
 
   const toolCalls = [...tools.entries()].sort((a, b) => a[0] - b[0]).filter(([, t]) => t.name).map(([, t]) => docThamSoTool(t.name, t.args));
   if (!text.trim() && !toolCalls.length) throw new LLMError('openai_compat stream produced no text', true);
-  return { text, inputTokens, outputTokens, model, biCat, ...(toolCalls.length ? { toolCalls } : {}) };
+  return { text, inputTokens, outputTokens, model, biCat, ...(daKet ? {} : { thieuKet: true }), ...(toolCalls.length ? { toolCalls } : {}) };
 }
 
 
@@ -436,6 +444,7 @@ async function readStream(
   let inputTokens = 0;
   let outputTokens = 0;
   let biCat = false;
+  let daKet = false;
   /** Khối tool_use theo `index` của content block: tên ở `content_block_start`, tham số ở `input_json_delta`. */
   const tools = new Map<number, { name: string; args: string }>();
 
@@ -454,6 +463,7 @@ async function readStream(
       for (const line of frame.split('\n')) {
         if (!line.startsWith('data:')) continue;
         const payload = line.slice(5).trim();
+        if (payload === '[DONE]') daKet = true;
         if (!payload || payload === '[DONE]') continue;
         let evt: {
           type?: string;
@@ -485,7 +495,9 @@ async function readStream(
           inputTokens = (u.input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
         } else if (evt.type === 'message_delta') {
           outputTokens = evt.usage?.output_tokens ?? outputTokens;
-          if (evt.delta?.stop_reason) biCat = laCat(evt.delta.stop_reason);
+          if (evt.delta?.stop_reason) { daKet = true; biCat = laCat(evt.delta.stop_reason); }
+        } else if (evt.type === 'message_stop') {
+          daKet = true;
         }
       }
     }
@@ -493,7 +505,7 @@ async function readStream(
 
   const toolCalls = [...tools.entries()].sort((a, b) => a[0] - b[0]).filter(([, t]) => t.name).map(([, t]) => docThamSoTool(t.name, t.args));
   if (!text.trim() && !toolCalls.length) throw new LLMError('anthropic stream produced no text', true);
-  return { text, inputTokens, outputTokens, model, biCat, ...(toolCalls.length ? { toolCalls } : {}) };
+  return { text, inputTokens, outputTokens, model, biCat, ...(daKet ? {} : { thieuKet: true }), ...(toolCalls.length ? { toolCalls } : {}) };
 }
 
 /**
@@ -771,8 +783,20 @@ export async function ghiSoLlm(d: Parameters<typeof logLlmCall>[0]): Promise<voi
 /**
  * Run one LLM completion with retry/backoff + circuit breaker + cost logging.
  * Throws on terminal failure — the caller degrades to STATIC.
+ *
+ * Lớp ngoài: mỗi người chạy tối đa vài lượt cùng lúc và giữ chỗ hạn mức trong lúc chạy (`llm/giuCho.ts`). Việc nền và CT Work (có luật
+ * chống spam riêng, cả nhóm dùng chung một người trả) chỉ giữ chỗ, không xếp hàng.
  */
-export async function llmComplete(opts: {
+export async function llmComplete(opts: LlmCompleteOpts): Promise<LLMResult> {
+  if (opts.userId == null) return chayLlm(opts);
+  const purpose = opts.purpose ?? purposeFor(opts.step, opts.feature);
+  const tra = await batDauLuot(opts.userId, uocToken(opts.system, opts.messages, opts.maxTokens), {
+    gioiHan: !isBackgroundFeature(opts.feature) && uuTienCua(purpose) !== 'nen' && !purpose.startsWith('work_'),
+  }).catch((e: unknown) => { throw e instanceof QuaNhieuLuot ? new LLMError(e.message, false, 429, 'AI_QUA_NHIEU_LUOT') : e; });
+  try { return await chayLlm(opts); } finally { tra(); }
+}
+
+export interface LlmCompleteOpts {
   step: LLMStep;
   system: string;
   messages: LLMMessage[];
@@ -812,7 +836,9 @@ export async function llmComplete(opts: {
    * (nơi gọi vẫn phải tự kiểm JSON). Cổng không nhận tham số này ⇒ 400 ⇒ nơi gọi tự gửi lại không kèm.
    */
   dinhDangJson?: Record<string, unknown>;
-}): Promise<LLMResult> {
+}
+
+async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
   const maxRetries = opts.maxRetries ?? (Number(process.env.LLM_MAX_RETRIES) || 3);
   let lastErr: unknown;
 
@@ -1070,14 +1096,20 @@ export async function checkTokenQuota(userId: number): Promise<boolean> {
     if (await isProEffective(userId).catch(() => false)) cap = DEFAULT_DAILY_TOKEN_CAP_PRO;
   }
 
-  const start = new Date();
-  start.setHours(0, 0, 0, 0);
-  const agg = await prisma.interviewLLMCallLog.aggregate({
-    where: { userId, createdAt: { gte: start }, success: true },
-    _sum: { inputTokens: true, outputTokens: true },
-  });
-  const used = (agg._sum.inputTokens ?? 0) + (agg._sum.outputTokens ?? 0);
-  return used < cap;
+  // Đặt chỗ TRƯỚC khi đọc sổ: lượt gửi song song thấy nhau dù chưa lượt nào kịp ghi sổ (llm/giuCho.ts).
+  const cho = datCho(userId);
+  try {
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    const agg = await prisma.interviewLLMCallLog.aggregate({
+      where: { userId, createdAt: { gte: start }, success: true },
+      _sum: { inputTokens: true, outputTokens: true },
+    });
+    const used = (agg._sum.inputTokens ?? 0) + (agg._sum.outputTokens ?? 0);
+    if (used + cho.truoc < cap) return true;
+    cho.huy();
+    return false;
+  } catch (e) { cho.huy(); throw e; }
 }
 
 /** Admin cost dashboard data: spend + token totals + per-model breakdown. */

@@ -145,15 +145,15 @@ ${ra(OUT['3-4/bay-phan-tram'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">grid container / item</span><span class="v">vùng chứa lưới / mục lưới — con trực tiếp.</span></div>
-  <div class="kv"><span class="k">track</span><span class="v">đường ray — một hàng hoặc một cột.</span></div>
-  <div class="kv"><span class="k">fr</span><span class="v">một phần chỗ trống.</span></div>
-  <div class="kv"><span class="k">cell / area</span><span class="v">ô / vùng gồm nhiều ô.</span></div>
-  <div class="kv"><span class="k">grid line</span><span class="v">đường lưới — đánh số từ 1, −1 là cuối.</span></div>
-  <div class="kv"><span class="k">implicit track</span><span class="v">track ngầm định — tự tạo cho mục thừa.</span></div>
-  <div class="kv"><span class="k">span</span><span class="v">trải qua nhiều track.</span></div>
-  <div class="kv"><span class="k">minmax()</span><span class="v">khoảng nhỏ nhất và lớn nhất của một track.</span></div>
-  <div class="kv"><span class="k">auto-fit / auto-fill</span><span class="v">gộp / giữ các cột trống.</span></div>
+  <div class="kv"><span class="k">grid container / item</span><span class="v">vùng chứa lưới / mục lưới — the parent with display: grid / its direct children.</span></div>
+  <div class="kv"><span class="k">track</span><span class="v">đường ray — one row or one column.</span></div>
+  <div class="kv"><span class="k">fr</span><span class="v">một phần chỗ trống — one share of the free space.</span></div>
+  <div class="kv"><span class="k">cell / area</span><span class="v">ô / vùng gồm nhiều ô — one box / a region of several boxes.</span></div>
+  <div class="kv"><span class="k">grid line</span><span class="v">đường lưới — numbered from 1; −1 is the last.</span></div>
+  <div class="kv"><span class="k">implicit track</span><span class="v">track ngầm định — created automatically for extra items.</span></div>
+  <div class="kv"><span class="k">span</span><span class="v">trải qua nhiều track — covers several tracks.</span></div>
+  <div class="kv"><span class="k">minmax()</span><span class="v">khoảng nhỏ nhất và lớn nhất của một track — the smallest and largest size of a track.</span></div>
+  <div class="kv"><span class="k">auto-fit / auto-fill</span><span class="v">gộp / giữ các cột trống — collapse / keep empty columns.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

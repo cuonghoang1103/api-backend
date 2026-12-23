@@ -131,16 +131,16 @@ ${ra(OUT['_t9/out/validate'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">tsconfig.json</span><span class="v">tệp cấu hình dự án TypeScript.</span></div>
-  <div class="kv"><span class="k">strict mode</span><span class="v">chế độ chặt — bộ cờ kiểm quan trọng nhất.</span></div>
-  <div class="kv"><span class="k">noImplicitAny</span><span class="v">cấm any ngầm định.</span></div>
-  <div class="kv"><span class="k">strictNullChecks</span><span class="v">null/undefined là kiểu riêng phải xử lý.</span></div>
-  <div class="kv"><span class="k">outDir / rootDir</span><span class="v">thư mục đầu ra / thư mục nguồn.</span></div>
-  <div class="kv"><span class="k">@types</span><span class="v">gói định nghĩa kiểu cho thư viện.</span></div>
-  <div class="kv"><span class="k">type stripping</span><span class="v">bóc kiểu — chạy mà không kiểm.</span></div>
-  <div class="kv"><span class="k">erasable syntax</span><span class="v">cú pháp xoá được — không sinh mã JS.</span></div>
-  <div class="kv"><span class="k">schema validation</span><span class="v">kiểm dữ liệu theo schema lúc chạy (zod).</span></div>
-  <div class="kv"><span class="k">fail fast</span><span class="v">hỏng sớm — dừng ngay khi cấu hình sai.</span></div>
+  <div class="kv"><span class="k">tsconfig.json</span><span class="v">tệp cấu hình dự án TypeScript — the configuration file of a TypeScript project.</span></div>
+  <div class="kv"><span class="k">strict mode</span><span class="v">chế độ chặt — the most important set of checking flags.</span></div>
+  <div class="kv"><span class="k">noImplicitAny</span><span class="v">cấm any ngầm định — forbids an implicit any.</span></div>
+  <div class="kv"><span class="k">strictNullChecks</span><span class="v">null/undefined là kiểu riêng phải xử lý — null/undefined are separate types you must handle.</span></div>
+  <div class="kv"><span class="k">outDir / rootDir</span><span class="v">thư mục đầu ra / thư mục nguồn — the output folder / the source folder.</span></div>
+  <div class="kv"><span class="k">@types</span><span class="v">gói định nghĩa kiểu cho thư viện — type definitions for a library.</span></div>
+  <div class="kv"><span class="k">type stripping</span><span class="v">bóc kiểu — runs without checking.</span></div>
+  <div class="kv"><span class="k">erasable syntax</span><span class="v">cú pháp xoá được — produces no JS code.</span></div>
+  <div class="kv"><span class="k">schema validation</span><span class="v">kiểm dữ liệu theo schema lúc chạy (zod) — checks data against a schema at run time (zod).</span></div>
+  <div class="kv"><span class="k">fail fast</span><span class="v">hỏng sớm — stops as soon as the configuration is wrong.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

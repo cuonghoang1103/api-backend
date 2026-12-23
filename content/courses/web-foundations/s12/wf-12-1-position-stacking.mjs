@@ -139,15 +139,15 @@ ${ra(OUT['12-1/z-index-fixed'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">normal flow</span><span class="v">luồng bình thường — phần tử xếp nối tiếp nhau.</span></div>
-  <div class="kv"><span class="k">positioned element</span><span class="v">phần tử có định vị — position khác static.</span></div>
-  <div class="kv"><span class="k">containing block</span><span class="v">khối chứa — hộp mà top/left được đo từ đó.</span></div>
-  <div class="kv"><span class="k">offsetParent</span><span class="v">tổ tiên có định vị gần nhất (thuộc tính DOM).</span></div>
-  <div class="kv"><span class="k">viewport</span><span class="v">khung nhìn — vùng cửa sổ trình duyệt đang thấy.</span></div>
-  <div class="kv"><span class="k">scroll container</span><span class="v">vùng cuộn — tổ tiên có overflow khác visible.</span></div>
-  <div class="kv"><span class="k">stacking context</span><span class="v">ngữ cảnh xếp chồng — "tập hồ sơ" mà z-index chỉ so bên trong.</span></div>
-  <div class="kv"><span class="k">top layer</span><span class="v">tầng trên cùng — nơi trình duyệt đặt dialog modal, trên mọi ngữ cảnh.</span></div>
-  <div class="kv"><span class="k">portal</span><span class="v">cổng — render component ra chỗ khác trong DOM (thường là body).</span></div>
+  <div class="kv"><span class="k">normal flow</span><span class="v">luồng bình thường — elements follow one another.</span></div>
+  <div class="kv"><span class="k">positioned element</span><span class="v">phần tử có định vị — position other than static.</span></div>
+  <div class="kv"><span class="k">containing block</span><span class="v">khối chứa — the box top/left are measured from.</span></div>
+  <div class="kv"><span class="k">offsetParent</span><span class="v">tổ tiên có định vị gần nhất (thuộc tính DOM) — the nearest positioned ancestor (a DOM property).</span></div>
+  <div class="kv"><span class="k">viewport</span><span class="v">khung nhìn — the part of the browser window you see.</span></div>
+  <div class="kv"><span class="k">scroll container</span><span class="v">vùng cuộn — an ancestor whose overflow is not visible.</span></div>
+  <div class="kv"><span class="k">stacking context</span><span class="v">ngữ cảnh xếp chồng — a "folder" inside which z-index is compared.</span></div>
+  <div class="kv"><span class="k">top layer</span><span class="v">tầng trên cùng — where the browser puts modal dialogs, above every context.</span></div>
+  <div class="kv"><span class="k">portal</span><span class="v">cổng — renders a component elsewhere in the DOM (usually body).</span></div>
 </div>
 
 <h3>📌 Summary</h3>

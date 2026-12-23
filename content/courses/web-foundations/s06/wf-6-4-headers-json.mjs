@@ -143,16 +143,16 @@ ${ra(OUT['6-4/json'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">header</span><span class="v">tiêu đề — dòng Tên: giá trị mô tả thông điệp.</span></div>
-  <div class="kv"><span class="k">Content-Type / media type</span><span class="v">kiểu nội dung — phần thân là định dạng gì.</span></div>
-  <div class="kv"><span class="k">content negotiation</span><span class="v">thương lượng nội dung — Accept chọn cách biểu diễn.</span></div>
-  <div class="kv"><span class="k">ETag</span><span class="v">nhãn phiên bản của một tài nguyên.</span></div>
-  <div class="kv"><span class="k">conditional request</span><span class="v">request có điều kiện — If-None-Match ⇒ có thể 304.</span></div>
+  <div class="kv"><span class="k">header</span><span class="v">tiêu đề — a Name: value line describing the message.</span></div>
+  <div class="kv"><span class="k">Content-Type / media type</span><span class="v">kiểu nội dung — which format the body is in.</span></div>
+  <div class="kv"><span class="k">content negotiation</span><span class="v">thương lượng nội dung — Accept chooses the representation.</span></div>
+  <div class="kv"><span class="k">ETag</span><span class="v">nhãn phiên bản của một tài nguyên — a version label for a resource.</span></div>
+  <div class="kv"><span class="k">conditional request</span><span class="v">request có điều kiện — If-None-Match ⇒ may return 304.</span></div>
   <div class="kv"><span class="k">Cache-Control</span><span class="v">luật lưu đệm — no-store, no-cache, max-age.</span></div>
-  <div class="kv"><span class="k">JSON</span><span class="v">định dạng chữ cho dữ liệu có cấu trúc.</span></div>
-  <div class="kv"><span class="k">serialize / parse</span><span class="v">tuần tự hoá (stringify) / phân tích (parse).</span></div>
-  <div class="kv"><span class="k">415 / 406</span><span class="v">không nhận định dạng gửi lên / không có định dạng client muốn.</span></div>
-  <div class="kv"><span class="k">forbidden header</span><span class="v">header cấm — trình duyệt không cho mã JS đặt.</span></div>
+  <div class="kv"><span class="k">JSON</span><span class="v">định dạng chữ cho dữ liệu có cấu trúc — a text format for structured data.</span></div>
+  <div class="kv"><span class="k">serialize / parse</span><span class="v">tuần tự hoá (stringify) / phân tích (parse) — object to text (stringify) / text to object (parse).</span></div>
+  <div class="kv"><span class="k">415 / 406</span><span class="v">The format sent is not accepted / the format wanted is not available.</span></div>
+  <div class="kv"><span class="k">forbidden header</span><span class="v">header cấm — the browser does not let JS code set it.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

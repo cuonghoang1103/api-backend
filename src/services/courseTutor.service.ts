@@ -13,6 +13,7 @@
  * refactor nữa sẽ thành miễn phí cho tất cả). Không lưu hội thoại — hỏi-đáp là
  * của riêng từng người, từng lúc; frontend gửi kèm `history` để nối mạch.
  */
+import { randomUUID } from 'node:crypto';
 import { prisma } from '../config/database.js';
 import type { ClaudeContentBlock } from './claudeChat.js';
 import { BadRequestError, ForbiddenError, NotFoundError } from '../middleware/errorHandler.js';
@@ -103,6 +104,8 @@ function khoaCache(nen: NenBai, cacheKey: string): string {
   /* 23/12/2026 (KHOACACHE2312): mục ghi trước đó có thể do khoá client tự khai, trùng khoá giữa các slide, hoặc thiếu phần giảng của
      slide. Không phân biệt được mục nào sạch ⇒ thêm dấu để không đọc lại mục nào. */
   phan.push('cau-mau-1');
+  // Thay video hay phụ đề là câu trả lời cũ sai mốc; soạn lúc chưa có phụ đề cũng không dùng lại được khi đã có.
+  if (nen.vanTayVideo) phan.push(nen.vanTayVideo);
   return khoaCacheCoVanTay(cacheKey, vanTayBai(...phan));
 }
 
@@ -111,14 +114,38 @@ export interface NenBai {
   lesson: Awaited<ReturnType<typeof loadLesson>>;
   english: boolean;
   moDapAn: boolean;
+  /** Khoá dạy ngoại ngữ. */
+  ngoaiNgu?: boolean;
+  /** Đang hỏi trong phòng video: băm của phụ đề + mục lục + địa chỉ video gia sư sẽ đọc. */
+  vanTayVideo?: string;
+}
+
+/** Vân tay của đúng nguồn phụ đề mà `khoiPhuDe` sẽ đọc. Lỗi đọc ⇒ giá trị ngẫu nhiên: hỏi mới, không dùng nhầm bản cũ. */
+async function vanTayVideo(lessonId: number, track?: TrackVideo): Promise<string> {
+  try {
+    if (!laTrackRieng(track)) {
+      const t = await prisma.lessonTranscript.findUnique({ where: { lessonId }, select: { cues: true } });
+      return vanTayBai('yt', t?.cues ?? null);
+    }
+    const [r, d] = await Promise.all([
+      prisma.lessonOwnTranscript.findUnique({ where: { uk_lesson_own_transcript_track: { lessonId, track } }, select: { videoUrl: true, cues: true, parts: true } }),
+      prisma.lessonDetail.findUnique({ where: { lessonId }, select: { videoUrlVi: true, videoUrlEn: true } }),
+    ]);
+    const url = track === 'VI' ? d?.videoUrlVi : d?.videoUrlEn;
+    const chon = chonNguonPhuDe(track, r, url, null);
+    return vanTayBai(track, url ?? null, chon?.loai === 'rieng' ? [chon.du.cues, chon.du.parts] : null);
+  } catch { return randomUUID(); }
 }
 
 async function napNen(lessonId: number, opts: TutorAskOpts): Promise<NenBai> {
   const lesson = await loadLesson(lessonId);
   const course = lesson.section?.course;
+  const ngoaiNgu = laKhoaNgoaiNgu(course?.courseCode, course?.slug);
   return {
     lesson,
-    english: traLoiTiengAnh(opts, laKhoaNgoaiNgu(course?.courseCode, course?.slug)),
+    ngoaiNgu,
+    english: traLoiTiengAnh(opts, ngoaiNgu),
+    vanTayVideo: opts.phongVideo && opts.cacheKey ? await vanTayVideo(lessonId, opts.videoTrack) : undefined,
     moDapAn: lesson.lessonType !== 'QUIZ' ? false
       : await duocXemDapAn(opts.userId, { id: lesson.id, instructorId: course?.instructorId, quizData: lesson.details?.quizData }),
   };
@@ -274,9 +301,15 @@ function trongNhuTiengViet(chu: string): boolean {
   return ((chu.match(CHU_VIET) || []).length / soChu) > 0.10;
 }
 
-function nenLuuCache(answer: string, english: boolean | undefined, lessonId: number, cacheKey: string): boolean {
+const CHU_VIET_MOT = /[ăđơưảạẻẽẹỉịỏọủũụỷỹỵấầẩẫậắằẳẵặếềểễệốồổỗộớờởỡợứừửữự]/i;
+function nenLuuCache(answer: string, english: boolean | undefined, lessonId: number, cacheKey: string, ngoaiNgu = false): boolean {
   if (answer.length < 80) {
     logger.warn('course_tutor: KHÔNG lưu cache — câu trả lời quá ngắn', { lessonId, cacheKey, len: answer.length });
+    return false;
+  }
+  // Xin tiếng Việt mà ra bài dài không có chữ Việt nào. Khoá ngoại ngữ đứng ngoài: câu trả lời có thể toàn tiếng đang học.
+  if (!english && !ngoaiNgu && (answer.match(/\p{L}/gu) || []).length >= 200 && !CHU_VIET_MOT.test(answer)) {
+    logger.warn('course_tutor: KHÔNG lưu cache — xin tiếng Việt mà trả về tiếng khác', { lessonId, cacheKey });
     return false;
   }
   if (english && trongNhuTiengViet(answer)) {
@@ -355,7 +388,7 @@ export function khongDungCache(opts: TutorAskOpts): boolean {
  * Chuẩn bị một lượt hỏi TRƯỚC khi đụng cache: đối chiếu slide với bài, rồi xem đây có đúng là câu mẫu không.
  *
  * Là câu mẫu ⇒ câu trả lời sẽ được phát cho mọi người học, nên mọi thứ client có thể cài vào prompt bị bỏ (lịch sử, đề quiz, mốc đang xem)
- * hoặc thay bằng bản lấy từ bài (tên slide, tên đoạn). Chip vốn là câu hỏi đứng một mình nên bỏ lịch sử không làm câu trả lời kém đi.
+ * hoặc thay bằng bản của máy chủ (chính câu hỏi, tên slide, tên đoạn). Chip vốn là câu hỏi đứng một mình nên bỏ lịch sử không làm câu trả lời kém đi.
  * Không phải câu mẫu ⇒ `ck` rỗng, hỏi như thường.
  */
 export async function chuanBiHoi(lessonId: number, nen: NenBai, opts: TutorAskOpts): Promise<{ opts: TutorAskOpts; ck?: string; phuDe?: 'co' | 'khong' }> {
@@ -376,7 +409,7 @@ export async function chuanBiHoi(lessonId: number, nen: NenBai, opts: TutorAskOp
   const mau = nhanCauMau({ ...o, coAnh: khongDungCache(opts) }, that, phan);
   if (!mau) return { opts: o };
   return {
-    opts: { ...o, history: [], quizContext: undefined, phuDeGiay: undefined, ...(mau.doan ? { doan: mau.doan } : {}) },
+    opts: { ...o, question: mau.cau, history: [], quizContext: undefined, phuDeGiay: undefined, ...(mau.doan ? { doan: mau.doan } : {}) },
     ck: khoaCache(nen, mau.khoa), phuDe: mau.phuDe,
   };
 }
@@ -677,6 +710,7 @@ export async function buildTutorCall(
   const laQuiz = lesson.lessonType === 'QUIZ';
   /** Bài quiz mà người hỏi chưa nộp: mọi chỗ có thể chứa đáp án đều đứng ngoài prompt. */
   const giauDapAn = laQuiz && !moDapAn;
+  const noiDung = giauDapAn ? boKhoiGap(lesson.content) : lesson.content;
 
   const course = lesson.section?.course;
   const heading = [course?.courseCode, course?.title].filter(Boolean).join(' — ') || 'Khoá học';
@@ -692,11 +726,12 @@ export async function buildTutorCall(
     : buildQuizBlock(opts.quizContext, false);
   // Phụ đề chỉ nạp khi ĐANG Ở phòng video: bài chữ không cần, mà nạp thừa
   // thì mỗi câu hỏi đắt thêm hàng nghìn token cho không.
-  const khoi = opts.phongVideo ? await khoiPhuDe(lessonId, opts.phuDeGiay, opts.videoTrack, opts.doan) : null;
+  // Quiz chưa nộp: phụ đề là lời giảng đọc cả đáp án ⇒ không nạp.
+  const khoi = opts.phongVideo && !giauDapAn ? await khoiPhuDe(lessonId, opts.phuDeGiay, opts.videoTrack, opts.doan) : null;
   const phuDe = khoi?.text ?? '';
   /* "Hỏi slide này": trích phần giảng của đúng slide đó làm TRỌNG TÂM (cả bài vẫn có ở trên). */
   const slide = opts.slide;
-  const giangSlide = slide ? doanSlide(lesson.content, slide, english) : '';
+  const giangSlide = slide ? doanSlide(noiDung, slide, english) : '';
   const khoiSlide = slide
     ? `\n\nSLIDE NGƯỜI HỌC ĐANG HỎI: bộ ${slide.bo}, slide ${slide.so}${slide.ten ? ` — ${slide.ten}` : ''}\n`
       + (giangSlide || '(không tách được phần giảng riêng của slide này — dựa vào nội dung bài ở trên)')
@@ -710,7 +745,7 @@ export async function buildTutorCall(
       role: 'user',
       content:
         `THE LESSON\n${heading}\n${L.bai}: ${lesson.title}\n\n` +
-        `${L.noiDung}\n${vanBanBai(giauDapAn ? boKhoiGap(lesson.content) : lesson.content, english) || L.trong}` +
+        `${L.noiDung}\n${vanBanBai(noiDung, english) || L.trong}` +
         notes +
         khoiSlide +
         phuDe +
@@ -729,8 +764,11 @@ export async function buildTutorCall(
   return { system, messages, coPhuDe: !!phuDe };
 }
 
+/** `mucLuu` + `cauHoi`: để route ghi "Câu hỏi thường gặp" đúng câu đã thật sự gửi AI. */
+export interface KetQuaHoi { answer: string; cached: boolean; english: boolean; mucLuu: MucLuu; cauHoi: string }
+
 /** Trả lời một câu (không stream) — đường lùi khi SSE hỏng. Có cache cho chip. */
-export async function askCourseTutor(lessonId: number, goc: TutorAskOpts): Promise<{ answer: string; cached: boolean; english: boolean; mucLuu: MucLuu }> {
+export async function askCourseTutor(lessonId: number, goc: TutorAskOpts): Promise<KetQuaHoi> {
   await assertPro(goc.userId); // luôn: phải là Pro
   const nen = await napNen(lessonId, goc);
   const { english } = nen;
@@ -741,7 +779,7 @@ export async function askCourseTutor(lessonId: number, goc: TutorAskOpts): Promi
   const { opts, ck, phuDe } = await chuanBiHoi(lessonId, nen, goc);
   if (ck && !opts.refresh) {
     const hit = await getCachedAnswer(lessonId, ck, lang);
-    if (hit) return { answer: hit, cached: true, english, mucLuu: 'de' };
+    if (hit) return { answer: hit, cached: true, english, mucLuu: 'de', cauHoi: opts.question };
   }
 
   await assertAiReady(opts.userId); // MISS mới cần cầu dao + quota
@@ -761,11 +799,12 @@ export async function askCourseTutor(lessonId: number, goc: TutorAskOpts): Promi
      lỗi, hoặc tệ hơn: tưởng đó là hết bài. Xem `LLMResult.biCat`. */
   const answer = ((res.text || '').trim() + (res.biCat ? '\n\n> ⚠️ *Câu trả lời chạm trần độ dài nên bị cắt ở đây. Hỏi tiếp “nói tiếp phần còn lại” để nghe nốt.*' : '')).trim();
   if (!answer) throw new BadRequestError('AI chưa trả lời được. Thử lại nhé.');
-  // Soạn khi thiếu phụ đề mà câu mẫu cần (hoặc ngược lại) ⇒ không lưu cho người sau.
-  if (ck && (!phuDe || (phuDe === 'co') === coPhuDe) && nenLuuCache(answer, english, lessonId, ck)) {
+  // Câu cụt, hoặc soạn khi thiếu phụ đề mà câu mẫu cần (hoặc ngược lại) ⇒ không lưu cho người sau.
+  const cut = !!(res.biCat || res.thieuKet);
+  if (ck && !cut && (!phuDe || (phuDe === 'co') === coPhuDe) && nenLuuCache(answer, english, lessonId, ck, nen.ngoaiNgu)) {
     void ghiCache(lessonId, ck, lang, answer);
   }
-  return { answer, cached: false, english, mucLuu: ck ? 'de' : mucLuuFaq(opts) };
+  return { answer, cached: false, english, mucLuu: cut ? 'khong' : ck ? 'de' : mucLuuFaq(opts), cauHoi: opts.question };
 }
 
 /**
@@ -778,7 +817,7 @@ export async function streamCourseTutor(
   lessonId: number,
   goc: TutorAskOpts,
   onToken: (delta: string) => void,
-): Promise<{ answer: string; cached: boolean; english: boolean; mucLuu: MucLuu }> {
+): Promise<KetQuaHoi> {
   await assertPro(goc.userId);
   const nen = await napNen(lessonId, goc);
   const { english } = nen;
@@ -790,7 +829,7 @@ export async function streamCourseTutor(
   const { opts, ck, phuDe } = await chuanBiHoi(lessonId, nen, goc);
   if (ck && !opts.refresh) {
     const hit = await getCachedAnswer(lessonId, ck, lang);
-    if (hit) return { answer: hit, cached: true, english, mucLuu: 'de' };
+    if (hit) return { answer: hit, cached: true, english, mucLuu: 'de', cauHoi: opts.question };
   }
 
   await assertAiReady(opts.userId);
@@ -811,9 +850,10 @@ export async function streamCourseTutor(
      lỗi, hoặc tệ hơn: tưởng đó là hết bài. Xem `LLMResult.biCat`. */
   const answer = ((res.text || '').trim() + (res.biCat ? '\n\n> ⚠️ *Câu trả lời chạm trần độ dài nên bị cắt ở đây. Hỏi tiếp “nói tiếp phần còn lại” để nghe nốt.*' : '')).trim();
   if (!answer) throw new BadRequestError('AI chưa trả lời được. Thử lại nhé.');
-  // Soạn khi thiếu phụ đề mà câu mẫu cần (hoặc ngược lại) ⇒ không lưu cho người sau.
-  if (ck && (!phuDe || (phuDe === 'co') === coPhuDe) && nenLuuCache(answer, english, lessonId, ck)) {
+  // Câu cụt, hoặc soạn khi thiếu phụ đề mà câu mẫu cần (hoặc ngược lại) ⇒ không lưu cho người sau.
+  const cut = !!(res.biCat || res.thieuKet);
+  if (ck && !cut && (!phuDe || (phuDe === 'co') === coPhuDe) && nenLuuCache(answer, english, lessonId, ck, nen.ngoaiNgu)) {
     void ghiCache(lessonId, ck, lang, answer);
   }
-  return { answer, cached: false, english, mucLuu: ck ? 'de' : mucLuuFaq(opts) };
+  return { answer, cached: false, english, mucLuu: cut ? 'khong' : ck ? 'de' : mucLuuFaq(opts), cauHoi: opts.question };
 }

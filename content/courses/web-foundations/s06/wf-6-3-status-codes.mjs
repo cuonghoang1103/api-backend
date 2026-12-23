@@ -136,16 +136,16 @@ ${ra(OUT['6-3/thong-bao'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">status code</span><span class="v">mã trạng thái — ba chữ số đầu response.</span></div>
-  <div class="kv"><span class="k">reason phrase</span><span class="v">cụm lý do — chữ sau mã, chỉ cho người đọc.</span></div>
-  <div class="kv"><span class="k">client error (4xx)</span><span class="v">lỗi phía client — request sai.</span></div>
-  <div class="kv"><span class="k">server error (5xx)</span><span class="v">lỗi phía máy chủ — máy chủ hỏng.</span></div>
-  <div class="kv"><span class="k">redirect</span><span class="v">chuyển hướng — đi tới địa chỉ trong Location.</span></div>
-  <div class="kv"><span class="k">authentication vs authorization</span><span class="v">xác thực (bạn là ai — 401) và phân quyền (được làm gì — 403).</span></div>
-  <div class="kv"><span class="k">validation error</span><span class="v">lỗi kiểm tra dữ liệu — thường 422 hoặc 400.</span></div>
+  <div class="kv"><span class="k">status code</span><span class="v">mã trạng thái — three digits at the start of the response.</span></div>
+  <div class="kv"><span class="k">reason phrase</span><span class="v">cụm lý do — the words after the code, for people only.</span></div>
+  <div class="kv"><span class="k">client error (4xx)</span><span class="v">lỗi phía client — the request is wrong.</span></div>
+  <div class="kv"><span class="k">server error (5xx)</span><span class="v">lỗi phía máy chủ — the server failed.</span></div>
+  <div class="kv"><span class="k">redirect</span><span class="v">chuyển hướng — go to the address in Location.</span></div>
+  <div class="kv"><span class="k">authentication vs authorization</span><span class="v">xác thực (bạn là ai — who you are (401) and what you may do (403).</span></div>
+  <div class="kv"><span class="k">validation error</span><span class="v">lỗi kiểm tra dữ liệu — usually 422 or 400.</span></div>
   <div class="kv"><span class="k">rate limit</span><span class="v">giới hạn tần suất — 429 + Retry-After.</span></div>
-  <div class="kv"><span class="k">res.ok</span><span class="v">true khi mã 200–299.</span></div>
-  <div class="kv"><span class="k">network error</span><span class="v">lỗi mạng — không có response; fetch ném TypeError.</span></div>
+  <div class="kv"><span class="k">res.ok</span><span class="v">true khi mã 200–299 — true for codes 200–299.</span></div>
+  <div class="kv"><span class="k">network error</span><span class="v">lỗi mạng — there is no response; fetch throws a TypeError.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

@@ -121,16 +121,16 @@ ${ra(OUT['5-2/boc-callback'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">promise</span><span class="v">lời hứa — đại diện cho giá trị đến sau.</span></div>
-  <div class="kv"><span class="k">pending / fulfilled / rejected</span><span class="v">đang chờ / thành công / thất bại.</span></div>
-  <div class="kv"><span class="k">settle</span><span class="v">chốt — không còn chờ nữa.</span></div>
-  <div class="kv"><span class="k">resolve / reject</span><span class="v">báo thành công / báo thất bại.</span></div>
-  <div class="kv"><span class="k">then / catch / finally</span><span class="v">khi thành công / khi lỗi / dù sao cũng chạy.</span></div>
-  <div class="kv"><span class="k">chain</span><span class="v">chuỗi then nối tiếp.</span></div>
-  <div class="kv"><span class="k">unhandled rejection</span><span class="v">promise thất bại không ai bắt.</span></div>
-  <div class="kv"><span class="k">parallel</span><span class="v">song song — chạy cùng lúc.</span></div>
-  <div class="kv"><span class="k">callback hell</span><span class="v">kim tự tháp callback lồng nhau.</span></div>
-  <div class="kv"><span class="k">promisify</span><span class="v">bọc API callback thành promise.</span></div>
+  <div class="kv"><span class="k">promise</span><span class="v">lời hứa — stands for a value that comes later.</span></div>
+  <div class="kv"><span class="k">pending / fulfilled / rejected</span><span class="v">đang chờ / thành công / thất bại — waiting / succeeded / failed.</span></div>
+  <div class="kv"><span class="k">settle</span><span class="v">chốt — no longer waiting.</span></div>
+  <div class="kv"><span class="k">resolve / reject</span><span class="v">báo thành công / báo thất bại — report success / report failure.</span></div>
+  <div class="kv"><span class="k">then / catch / finally</span><span class="v">khi thành công / khi lỗi / dù sao cũng chạy — on success / on error / in every case.</span></div>
+  <div class="kv"><span class="k">chain</span><span class="v">chuỗi then nối tiếp — one then after another.</span></div>
+  <div class="kv"><span class="k">unhandled rejection</span><span class="v">promise thất bại không ai bắt — a failed promise nobody catches.</span></div>
+  <div class="kv"><span class="k">parallel</span><span class="v">song song — running at the same time.</span></div>
+  <div class="kv"><span class="k">callback hell</span><span class="v">kim tự tháp callback lồng nhau — a pyramid of nested callbacks.</span></div>
+  <div class="kv"><span class="k">promisify</span><span class="v">bọc API callback thành promise — wraps a callback API in a promise.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

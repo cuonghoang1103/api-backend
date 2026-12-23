@@ -103,14 +103,14 @@ ${ra(OUT['15-3/paging'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">iterable</span><span class="v">đối tượng lặp được — có phương thức <code>[Symbol.iterator]</code>.</span></div>
-  <div class="kv"><span class="k">iterator</span><span class="v">bộ lặp — có <code>next()</code> trả về <code>{ value, done }</code>; chỉ đi một chiều, một lần.</span></div>
-  <div class="kv"><span class="k">iteration protocol</span><span class="v">giao thức lặp — thoả thuận chung mà for...of, spread, destructuring dùng.</span></div>
-  <div class="kv"><span class="k">Symbol.iterator</span><span class="v">khoá đặc biệt (symbol) chứa phương thức "đưa tôi một bộ lặp".</span></div>
-  <div class="kv"><span class="k">generator (function*)</span><span class="v">hàm sinh — chạy từng đoạn, tạm dừng ở mỗi <code>yield</code>.</span></div>
-  <div class="kv"><span class="k">lazy evaluation</span><span class="v">tính lười — chỉ tính giá trị khi có người hỏi tới.</span></div>
-  <div class="kv"><span class="k">async generator / for await</span><span class="v">hàm sinh bất đồng bộ / vòng lặp chờ từng giá trị đến sau.</span></div>
-  <div class="kv"><span class="k">code point / grapheme</span><span class="v">điểm mã Unicode / ký tự theo cảm nhận của người đọc.</span></div>
+  <div class="kv"><span class="k">iterable</span><span class="v">đối tượng lặp được — has a <code>[Symbol.iterator]</code> method.</span></div>
+  <div class="kv"><span class="k">iterator</span><span class="v">bộ lặp — its <code>next()</code> returns <code>{ value, done }</code>; one direction, one time only.</span></div>
+  <div class="kv"><span class="k">iteration protocol</span><span class="v">giao thức lặp — the shared agreement used by for...of, spread and destructuring.</span></div>
+  <div class="kv"><span class="k">Symbol.iterator</span><span class="v">The special key (symbol) of the "give me an iterator" method.</span></div>
+  <div class="kv"><span class="k">generator (function*)</span><span class="v">hàm sinh — runs in stages and pauses at every <code>yield</code>.</span></div>
+  <div class="kv"><span class="k">lazy evaluation</span><span class="v">tính lười — computes a value only when someone asks for it.</span></div>
+  <div class="kv"><span class="k">async generator / for await</span><span class="v">An asynchronous generator / a loop that waits for each value.</span></div>
+  <div class="kv"><span class="k">code point / grapheme</span><span class="v">One Unicode number / one character as a reader sees it.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

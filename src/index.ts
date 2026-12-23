@@ -426,6 +426,8 @@ app.use('/api/v1/agent', express.json({ limit: '48mb' }));
 // CT Work: tệp lớn (≤ 100 MB, limits.ts) — giữ chỗ trong ngân sách RAM TRƯỚC khi đọc thân, và đọc thân JSON của các
 // đường nhận tệp (báo cáo CI, sơ đồ/Excel base64, form…) bằng trần riêng. Phải đứng TRƯỚC bộ 10mb dưới đây.
 app.use('/api/v1/work', workUploadGate);
+// Hỏi AI ở phòng thi và Code Lab chỉ gửi chữ. Gia sư bài học nhận ảnh nên theo trần chung; phần chữ của nó bị cắt ở route (utils/cauHoiAi.ts).
+app.use(/^\/api\/v1\/(?:exams\/(?:attempts|practice\/questions)\/\d+\/ai|code-lab\/(?:exercises\/\d+\/ai|modules\/\d+\/lesson))\//, express.json({ limit: '1mb' }));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(cookieParser(config.cookieSecret));

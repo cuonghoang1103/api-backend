@@ -1,11 +1,11 @@
-# Khoá AI Agents: kế hoạch (bản chờ duyệt, 24/12/2026)
+# Khoá AI Agents: kế hoạch (nội dung đã duyệt 24/12/2026)
 
-Mới là kế hoạch, chưa viết bài nào. Làm theo cách của khoá RAG: output nào cũng chạy thật, không viết tay; người khác soát từng chương.
+**Chưa được phép gọi hai cổng gwai và modelapi** cho tới khi chủ máy đồng ý chi tiền. Chỗ cần câu trả lời thật để trống có đánh dấu, không bịa. Làm theo cách của khoá RAG: output nào cũng chạy thật, không viết tay; người khác soát từng chương.
 
 ## 1. Đang có gì
 
-- `content/courses/ai-agents.mjs`: 46 bài, 1 bài có chữ thật (`agt-0-8-bat-dau-tai-day`, dữ liệu ở `_chung/mo-dau/ai-agents.mjs`), 45 bài khung. Không quiz, không lab, không Code Lab, không video.
-- Bài 0-8 phải sửa: phần kể về MCP dừng ở 2025, chuẩn đã đổi lớn ngày 28/07/2026 (mục 5).
+- `content/courses/ai-agents.mjs`: 46 bài, 2 bài mở đầu có chữ thật (`agt-0-8`, `agt-0-9`, dữ liệu ở `_chung/mo-dau/ai-agents.mjs`), 44 bài khung. Không quiz, không lab, không Code Lab, không video.
+- Đã sửa 24/12/2026: 0-8 theo chuẩn MCP 2026-07-28; 0-9 ghi đúng ngôn ngữ của lab (Python).
 - Slug đang có giữ nguyên hết. Các khoá khác đã dẫn tới `agt-6-1`, `agt-7-2`, `agt-8-…`.
 
 ## 2. Người học xong làm được gì
@@ -113,8 +113,8 @@ Nếu không được dùng khoá: ghi bằng `claude -p` với lời hỏi dạ
 2. Haiku 5.5 có đủ sức cho việc 25 lượt không, hay sẽ hỏng vì mô hình yếu chứ không vì thiết kế.
 3. Lệnh cài trong dữ liệu có thể đều trượt với mô hình mới (RAG 11.2 đã gặp). Khi đó 6.5 nói đúng như vậy, và chuyển sang câu hỏi "nếu nó bị lừa thì làm được gì".
 4. GPT đời mới đòi Responses API. Nếu cổng bỏ Chat Completions thì phải thêm một kiểu nữa vào `model.py`.
-5. `claude-agent-sdk` kéo theo cả Claude Code (môi trường thử cài đủ năm khung nặng 568 MB), lời hỏi hệ thống đổi theo từng bản nên không phát lại được. Đề nghị chỉ đọc mã ở 1.5.
-6. Sandbox (6.3) cần Docker, mà trên Mac không được chạy Docker. Phần giới hạn tiến trình chạy thật; phần Docker phải nhờ máy khác hoặc ghi rõ chưa chạy.
+5. `claude-agent-sdk` kéo theo cả Claude Code (môi trường thử cài đủ năm khung nặng 568 MB), lời hỏi hệ thống đổi theo từng bản nên không phát lại được. Đã chốt: 1.5 chỉ đọc mã và ghi rõ chưa chạy.
+6. Sandbox (6.3) cần Docker, mà trên Mac không được chạy Docker. Đã chốt: chạy trên máy linux-nha, container nhỏ có giới hạn CPU và RAM, tên bắt đầu bằng `agents-`, xong xoá đúng cái mình tạo.
 7. Khoá đụng phiên bản thư viện đổi nhanh: ghim phiên bản trong `uv.lock`, và ghi ngày ở đầu mỗi bài có API.
 8. Người học trên Windows: chưa kiểm được.
 
@@ -124,4 +124,5 @@ Mỗi chương một commit, soát xong mới sang chương sau; thứ tự so�
 
 | Phần | Trạng thái |
 |---|---|
-| Kế hoạch | chờ duyệt |
+| Kế hoạch | nội dung đã duyệt; tiền cổng chưa |
+| Bài mở đầu 0-8, 0-9 | sửa 24/12/2026 |

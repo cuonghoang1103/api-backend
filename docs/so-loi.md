@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Slide và video — chữ Việt trong khối mã bị rời dấu ("đố´i số´") (DAUVIETMA2312)
+- **Triệu chứng:** chú thích tiếng Việt trong khối mã của slide khoá Python hiện dấu lệch khỏi chữ; trong video, chữ có dấu lẫn hai kiểu phông.
+- **Nguyên nhân:** máy dựng thay Menlo bằng DejaVu Sans Mono, phông này thiếu các chữ Việt ghép sẵn; `video-bai-giang/src/khung/mau.ts` chỉ nạp mảnh `latin`, `latin-ext` của JetBrains Mono.
+- **Cách sửa:** máy dựng slide thay bằng Noto Sans Mono, dựng lại bốn deck lên đường `PY/v2`; loạt fde và py nạp thêm mảnh `vietnamese` (`src/khung/fde/hinh.tsx`).
+- **Ảnh hưởng:** chưa bài nào lên web.
+- **Bài học:** đổi phông thay thế thì phóng to xem chữ "ế, ẫ, ộ" trong khối mã trước khi dựng hàng loạt.
+
 ### 23/12/2026 — Lộ trình — bài đọc tiếng Anh không bao giờ hiện, nút "Bước tiếp" bị cắt, số liệu bị nối (BAIDOCEN2312)
 - **Triệu chứng:** xem bản EN, khung bước vẫn hiện bài đọc tiếng Việt dù máy chủ đã trả `bodyEn`; cửa sổ 1360 px và điện thoại 390 px mất một phần nút "Bước tiếp"; mô tả EN khoá hệ điều hành ghi "p99,322 ms" thay vì "p99 322 ms".
 - **Nguyên nhân:** `BangBuocV2.tsx`, `StepPanel.tsx` chỉ đọc `body` (trước đó chưa có bài đọc EN nào nên không ai thấy); chân khung không cho xuống dòng; `SO_CACH` trong `khoa-hoc-dich-en.py` coi "99 322" là một số viết cách.

@@ -5,6 +5,7 @@
  */
 import { bang, cl, note, phongVan, thuatNgu, tomTat, giai, out, js, ac, ag, cs, vo, taiMau } from '../_chung.mjs';
 import { DD_BIA, DD_LICH_SU, DD_MUC, DD_SU_KIEN, DD_THONG_BAO, DD_BANG, QA, bangHtml } from '../_mau.mjs';
+import { dich, ngu } from '../_mau-en.mjs';
 
 const NFC_OUT = out(`$ node nfc.mjs
 Hiển thị giống nhau: Nguyễn Nguyễn | bằng nhau (===)? false
@@ -66,17 +67,17 @@ ${bang(['', t('Basic design (BD, 基本設計)', 'Thiết kế cơ bản (BD, �
 <p>${t('Below is a complete, small DD for one screen of a (fictional) clinic booking system — the same document used throughout chapter 9. Read it once now; we will then read it the professional way.', 'Dưới đây là một DD nhỏ, đầy đủ cho một màn hình của hệ thống đặt lịch phòng khám (hư cấu) — cũng là tài liệu dùng xuyên suốt chương 9. Đọc lướt một lượt; sau đó ta đọc lại theo cách dân chuyên.')}</p>
 ${taiMau('DD-mau_SCR-PAT-REG-01.xlsx', en)}
 <h4>${t('Sheet "Cover" and change history', 'Sheet "Bìa" và lịch sử sửa đổi')}</h4>
-${bang([t('Field', 'Mục'), t('Value', 'Giá trị')], DD_BIA.map(([a, b]) => [`<strong>${a}</strong>`, b]))}
-${bangHtml(DD_LICH_SU)}
+${bang([t('Field', 'Mục'), t('Value', 'Giá trị')], DD_BIA.map((h) => (en ? h.map(dich) : h)).map(([a, b]) => [`<strong>${a}</strong>`, b]))}
+${bangHtml(ngu(DD_LICH_SU, en))}
 <h4>${t('Sheet "Item definitions" (項目定義)', 'Sheet "Định nghĩa mục" (項目定義)')}</h4>
-${bangHtml(DD_MUC)}
-<p><em>${DD_MUC.ghiChu}</em></p>
+${bangHtml(ngu(DD_MUC, en))}
+<p><em>${ngu(DD_MUC, en).ghiChu}</em></p>
 <h4>${t('Sheet "Event processing" (イベント処理)', 'Sheet "Xử lý sự kiện" (イベント処理)')}</h4>
-${bangHtml(DD_SU_KIEN)}
+${bangHtml(ngu(DD_SU_KIEN, en))}
 <h4>${t('Sheet "Messages" (メッセージ一覧)', 'Sheet "Thông báo" (メッセージ一覧)')}</h4>
-${bangHtml(DD_THONG_BAO)}
+${bangHtml(ngu(DD_THONG_BAO, en))}
 <h4>${t('Sheet "Table definition" (テーブル定義) — patient', 'Sheet "Định nghĩa bảng" (テーブル定義) — patient')}</h4>
-${bangHtml(DD_BANG)}
+${bangHtml(ngu(DD_BANG, en))}
 
 <h3>${t('Reading it the professional way: six passes', 'Đọc kiểu dân chuyên: sáu lượt')}</h3>
 <ol>
@@ -135,7 +136,7 @@ ${giai(t('Model answer — work list', 'Đáp án mẫu — danh sách việc'),
 <li>${t('DB: migration for table patient (8 columns, UNIQUE email)', 'DB: migration bảng patient (8 cột, email UNIQUE)')}</li>
 <li>${t('Test: UT spec + evidence (lesson 9.4)', 'Test: UT spec + evidence (bài 9.4)')}</li>
 </ol>`)}
-${giai(t('Model answer — unclear points (the sample Q&amp;A list)', 'Đáp án mẫu — các chỗ chưa rõ (Q&amp;A mẫu)'), bangHtml(QA, { chiCot: [1, 2, 3, 4] }) + `<p>${t('Also acceptable: concurrency of the duplicate check (two requests at the same time — needs the UNIQUE constraint to decide); what "status = 9 locked" means for an existing e-mail; whether LNK-01 should warn about unsaved input.', 'Cũng được tính: kiểm trùng khi đồng thời (hai request cùng lúc — cần ràng buộc UNIQUE quyết định); email đã có nhưng status = 9 (bị khoá) thì sao; LNK-01 có cảnh báo mất dữ liệu đang nhập không.')}</p>`)}
+${giai(t('Model answer — unclear points (the sample Q&amp;A list)', 'Đáp án mẫu — các chỗ chưa rõ (Q&amp;A mẫu)'), bangHtml(ngu(QA, en), { chiCot: [1, 2, 3, 4] }) + `<p>${t('Also acceptable: concurrency of the duplicate check (two requests at the same time — needs the UNIQUE constraint to decide); what "status = 9 locked" means for an existing e-mail; whether LNK-01 should warn about unsaved input.', 'Cũng được tính: kiểm trùng khi đồng thời (hai request cùng lúc — cần ràng buộc UNIQUE quyết định); email đã có nhưng status = 9 (bị khoá) thì sao; LNK-01 có cảnh báo mất dữ liệu đang nhập không.')}</p>`)}
 
 <h3>${t('Rubric (self-check)', 'Rubric (tự chấm)')}</h3>
 ${bang([t('Criterion', 'Tiêu chí'), t('Points', 'Điểm')], [

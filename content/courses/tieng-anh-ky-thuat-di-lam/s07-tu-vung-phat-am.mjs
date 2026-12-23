@@ -352,11 +352,15 @@ const PHAT_AM = [
   ['develop', '/dɪˈveləp/', 'đi-<strong>VE</strong>-lợp', '"đề-vơ-LỐP"', '"DEV-e-lop"'],
   ['environment', '/ɪnˈvaɪrənmənt/', 'in-<strong>VAI</strong>-rơn-mơnt', '"en-vi-rôn-MEN"', '"en-vee-RON-ment"'],
 ];
+/** Cột "Say it like" của bản tiếng Anh: giữ cách viết kiểu Việt (đó là thứ người học Việt đọc được), chỉ dịch chữ nối và lời dặn. */
+const NOI_EN = [['như chữ', 'like the letter'], ['như tên', 'like the name'], ['âm "gi" mềm như "measure"', 'soft sound as in "measure"'], ['nhiều người nói', 'many people say'], ['đều được hiểu', 'all are understood'], ['tiền mặt', 'money'],
+  ['vần với', 'rhymes with'], ['nhấn đầu', 'stress the first syllable'], ['nhấn sau', 'stress the last syllable'], ['đầu lưỡi giữa răng', 'tongue tip between the teeth'], ['hoặc', 'or'], [' hay ', ' or '], ['như', 'like'], ['Mỹ', 'US'], ['Anh', 'UK']];
+const noiEn = (s) => NOI_EN.reduce((t, [v, e]) => t.replaceAll(v, e), s);
 const bangPhatAm = (en, tu) => `
 <table>
-<thead><tr><th>${en ? 'Term' : 'Thuật ngữ'}</th><th>${en ? 'Standard (dictionary, US / maker’s docs)' : 'Chuẩn (từ điển Mỹ / tài liệu của hãng)'}</th><th>${en ? 'eSpeak NG (machine)' : 'eSpeak NG (máy)'}</th><th>${en ? 'Say it like' : 'Đọc gần như'}</th><th>${en ? 'Common mistake' : 'Hay đọc sai'}</th></tr></thead>
+<thead><tr><th>${en ? 'Term' : 'Thuật ngữ'}</th><th>${en ? 'Standard (dictionary, US / maker’s docs)' : 'Chuẩn (từ điển Mỹ / tài liệu của hãng)'}</th><th>${en ? 'eSpeak NG (machine)' : 'eSpeak NG (máy)'}</th><th>${en ? 'Say it like (Vietnamese spelling)' : 'Đọc gần như'}</th><th>${en ? 'Common mistake' : 'Hay đọc sai'}</th></tr></thead>
 <tbody>
-${PHAT_AM.filter((r) => tu.includes(r[0])).map(([w, ipa, goiY, saiVi, saiEn]) => `<tr><td><strong>${w}</strong></td><td>${ipa}</td><td><code>${esc(IPA(w))}</code></td><td>${goiY}</td><td>${en ? saiEn : saiVi}</td></tr>`).join('\n')}
+${PHAT_AM.filter((r) => tu.includes(r[0])).map(([w, ipa, goiY, saiVi, saiEn]) => `<tr><td><strong>${w}</strong></td><td>${en ? noiEn(ipa) : ipa}</td><td><code>${esc(IPA(w))}</code></td><td>${en ? noiEn(goiY) : goiY}</td><td>${en ? saiEn : saiVi}</td></tr>`).join('\n')}
 </tbody>
 </table>`;
 const TU_LAB = ['cache', 'suite', 'queue', 'data', 'Linux', 'nginx', 'SQL', 'GUI', 'char', 'enum', 'Azure', 'sudo', 'Kubernetes', 'GitHub', 'width', 'height', 'deploy', 'schema', 'archive', 'integer'];

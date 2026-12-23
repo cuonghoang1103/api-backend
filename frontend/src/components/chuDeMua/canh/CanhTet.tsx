@@ -50,7 +50,7 @@ export default function CanhTet({ bo, chay, en, yen }: { bo: number; chay: boole
     <>
       <KhungTet b={b} bo={bo} no={soMaiNo(conNgay)} daMo={daMo} />
       <button type="button" className={s.nut} style={{ left: b.x + 10, bottom: 0, width: CO_MINI - 20, height: CAO_MINI - 4 }} onClick={mo} aria-label={t.hoi} title={t.hoi} />
-      {bam && <><button type="button" className={s.nut} style={{ left: cho!.x - 20, bottom: cho!.y - 22, width: 40, height: 44, zIndex: 3 }} onClick={moBao} aria-label={t.mo} title={t.mo} /><span className={s.nhac} style={{ left: b.x + CO_MINI - 4, bottom: 46 }}>{t.nhac}</span></>}
+      {bam && <><button type="button" className={s.nut} style={{ left: cho!.x - 20, bottom: cho!.y - 22, width: 40, height: 44, zIndex: 3 }} onClick={moBao} aria-label={t.mo} title={t.mo} /><span className={s.nhac} style={{ right: `calc(100% - ${b.x + 14}px)`, bottom: 62 }}>{t.nhac}</span></>}
       {thiep && createPortal(<div className={s.thiep} role="dialog" aria-modal="false" aria-label={t.mo}><p>{loiHomNay(nay)[en ? 'en' : 'vi']}</p><small>{t.ky}</small><button ref={dongRef} type="button" onClick={dong}>{t.dong}</button></div>, document.body)}
     </>
   );

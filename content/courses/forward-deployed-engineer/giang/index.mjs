@@ -1,12 +1,20 @@
 /** SINH bởi scripts/giang-hai-tieng.mjs. Slug bài ⇒ phần slide đặt trước bài đọc (bài chưa có slide thì không có ở đây). */
 import fde_00_1 from './fde-00-1.mjs';
 import fde_00_2 from './fde-00-2.mjs';
+import fde_00_3 from './fde-00-3.mjs';
+import fde_00_4 from './fde-00-4.mjs';
+import fde_00_5 from './fde-00-5.mjs';
+import fde_00_6 from './fde-00-6.mjs';
 import fde_00_8 from './fde-00-8.mjs';
 import fde_00_9 from './fde-00-9.mjs';
 
 export const GIANG = {
   'fde-0-1-vai-tro': fde_00_1,
   'fde-0-2-mot-tuan': fde_00_2,
+  'fde-0-3-doc-tin-tuyen': fde_00_3,
+  'fde-0-4-tu-cham': fde_00_4,
+  'fde-0-5-gap-khach': fde_00_5,
+  'fde-0-6-ban-do-nang-luc': fde_00_6,
   'fde-0-8-bat-dau-nghe-fde': fde_00_8,
   'fde-0-9-bat-dau-hoc-the-nao': fde_00_9,
 };

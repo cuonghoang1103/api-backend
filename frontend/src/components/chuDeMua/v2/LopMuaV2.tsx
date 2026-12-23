@@ -2,7 +2,7 @@
 /**
  * Lớp mùa của giao diện mới (23/12/2026): hạt rơi trước nội dung, tuyết đọng trên ô nhập và thẻ (quét được, gom thành quả cầu),
  * để yên lâu thì mọc thành gò (dieuKhien.ts, tuyetDong.ts), tuyết rơi bằng hoạt ảnh trình duyệt (tuyetRoi.ts), và phần lễ
- * (dây đèn, xe tuần lộc, pháo hoa). CuongMini chơi tuyết ở CuongMiniDong.tsx. Mọi thứ `pointer-events: none`, trừ CuongMini và hai nút nhỏ của nó.
+ * (xe tuần lộc, pháo hoa). CuongMini chơi tuyết ở CuongMiniDong.tsx. Mọi thứ `pointer-events: none`, trừ CuongMini và hai nút nhỏ của nó.
  * Chỉ nạp khi ChuDeMuaHost thấy cần (lib/chuDeMua/logic.ts › lopMuaCanDung). Không hiện ở màn tập trung (MAN_YEN).
  */
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
@@ -14,7 +14,6 @@ import { usePreferencesStore } from '@/store/preferencesStore';
 import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
 import type { Le, Mua } from '@/lib/chuDeMua/logic';
 import { CAU_CHUC } from '@/lib/chuDeMua/leHoi';
-import { nhayDeu } from '@/lib/chuDeMua/nhayDeu';
 import { useMucHieuUng } from '@/lib/chuDeMua/useChuDeMua';
 import { KHOA_BAC, bacBanDau, type Bac } from '@/lib/chuDeMua/mucHieuUng';
 import { batAmMua, type AmMua } from './amMua';
@@ -28,7 +27,6 @@ import RoiBay from './RoiBay';
 import { layBo } from './boLe';
 import { chayTuyetDong, type ChoDung } from './dieuKhien';
 import { KHONG_DONG } from './veDong';
-import { veDay, type Day } from './dayTrangTri';
 import { chayCanvasMua } from './canvasMua';
 import { chayLopRoi, veLopRoi } from './tuyetRoi';
 import s from './muaV2.module.css';
@@ -47,24 +45,6 @@ function TuyetRoi({ toi, lop, cham }: { toi: boolean; lop: 1 | 2; cham: number }
     const khiCo = () => { clearTimeout(hen); hen = setTimeout(dung, 220); }; dung(); window.addEventListener('resize', khiCo); return () => { clearTimeout(hen); window.removeEventListener('resize', khiCo); huy.forEach((f) => f()); };
   }, [toi, lop, cham]);
   return <div ref={goc} className={s.roi} aria-hidden="true">{Array.from({ length: lop }, (_, i) => <canvas key={i} />)}</div>;
-}
-/** Dây đèn nằm TRONG thanh menu (portal), nên thanh trượt lên, hiện lại hay đổi cỡ thì đèn đi cùng, không lệch khung hình nào. Bóng nằm trong 22 px cuối của thanh, sau chữ, không che nội dung trang. */
-function DayTreo({ loai, toi, yen }: { loai: Day; toi: boolean; yen: boolean }) {
-  const duong = usePathname(); const [thanh, setThanh] = useState<Element | null>(null);
-  useEffect(() => { const h = window.setTimeout(() => setThanh(document.querySelector('.app-top-nav')), 0); return () => window.clearTimeout(h); }, [duong]);
-  const [nho, setNho] = useState(() => window.innerWidth < 700); useEffect(() => { const m = window.matchMedia('(max-width: 699px)'), f = () => setNho(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
-  const a = useMemo(() => veDay(loai, toi, nho), [loai, toi, nho]);
-  // Rê chuột tới bóng đèn, lồng đèn hay bí ngô thì đúng món đó sáng lên
-  const cham = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (yen || !a.sang.length || !thanh) return; let luc = 0; const f = (e: PointerEvent) => { const c = cham.current; if (!c || e.timeStamp - luc < 60) return; luc = e.timeStamp; const b = c.parentElement!.getBoundingClientRect(); if (e.clientY < b.bottom - a.cao - 8 || e.clientY > b.bottom + 10) { c.removeAttribute('data-bat'); return; }
-      const O = a.rong / 12, x0 = (b.width - a.rong) / 2, n = Math.floor((e.clientX - b.left - x0) / O), i = ((n % 12) + 12) % 12, k = a.sang.findIndex((_, q) => (loai === 'den' ? i % 3 === q : (i % 6) === q * 2)); if (k < 0) { c.removeAttribute('data-bat'); return; } c.style.cssText = `left:${x0 + n * O}px;width:${O}px;height:${a.cao}px;background-image:url(${a.sang[k]});background-size:${a.rong}px ${a.cao}px;background-position:${-i * O}px 0`; c.setAttribute('data-bat', ''); };
-    window.addEventListener('pointermove', f, { passive: true }); return () => window.removeEventListener('pointermove', f);
-  }, [a, loai, thanh, yen]);
-  const goc = useRef<HTMLSpanElement>(null), coThanh = !!thanh?.isConnected;
-  useEffect(() => (coThanh && !yen && a.sang.length && goc.current ? nhayDeu([...goc.current.querySelectorAll<HTMLElement>('[data-sang]')]) : undefined), [coThanh, thanh, yen, a]);
-  if (!thanh || !coThanh) return null;
-  return createPortal(<span ref={goc} className={s.dayDen} data-yen={yen || undefined} aria-hidden="true">{[a.nen, ...a.sang].map((u, k) => <i key={k} className={s.den} data-sang={k || undefined} style={{ height: a.cao, backgroundImage: `url(${u})`, backgroundSize: `${a.rong}px ${a.cao}px` }} />)}<i ref={cham} className={s.cham} /></span>, thanh);
 }
 function CanvasMua(o: { mua: Mua; toi: boolean; phaoHoa: boolean; it: boolean }) {
   const cv = useRef<HTMLCanvasElement>(null), { mua, toi, phaoHoa, it } = o;
@@ -128,7 +108,7 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
   useEffect(() => { if (!dong) return undefined; datTieng({ bat: am, doi: () => doiAmRef.current() }); return () => datTieng(null); }, [dong, am, datTieng]);
 
   const cheDo = dungYen ? 'yen' : giam || bac >= 2 ? 'cham' : 'chay', roi = !dungYen && bac < 2;
-  return <>{(dong || bo.troNut.length > 0) && coNut && !tinh && bac < 2 && mucMay === 'du' && <TroTrenNut duong={duong} bo={bo} />}{bo.day && <DayTreo loai={bo.day} toi={toi} yen={cheDo !== 'chay'} />}
+  return <>{(dong || bo.troNut.length > 0) && coNut && !tinh && bac < 2 && mucMay === 'du' && <TroTrenNut duong={duong} bo={bo} />}
     {!coNut && !anRobot && <CuongMiniDong key={le ?? mua} cho={cho} en={en} yen={tinh || bac >= 2} dsTro={bo.tro} cau={CAU_CHUC[le ?? mua] ?? []} />}
     {bo.phong && createPortal(<PhongCanh loai={bo.phong} toi={toi} duong={duong} />, document.body)}{createPortal(
     <div className={s.goc} data-lop-mua={muaVe} data-le={le ?? ''} data-che-do={cheDo} style={{ '--thanh': `${thanh}px` } as React.CSSProperties}>

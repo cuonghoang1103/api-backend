@@ -23,7 +23,7 @@ describe('lịch lễ tự động', () => {
     }
   });
   it('lễ dương lịch; trùng Tết thì Tết thắng', () => {
-    assert.deepEqual([le(2027, 4, 30), le(2027, 9, 2), le(2028, 2, 14), le(2027, 3, 8), le(2027, 10, 20), le(2027, 10, 31), le(2027, 11, 1), le(2027, 12, 24), le(2028, 1, 1)], ['quocLe', 'quocLe', 'valentine', 'phuNu', 'phuNu', 'halloween', null, 'noel', 'namMoi']);
+    assert.deepEqual([le(2027, 4, 30), le(2027, 9, 2), le(2028, 2, 14), le(2027, 3, 8), le(2027, 10, 20), le(2027, 10, 31), le(2027, 11, 1), le(2027, 11, 3), le(2027, 12, 24), le(2028, 1, 1)], ['quocLe', 'quocLe', 'valentine', 'phuNu', 'phuNu', 'halloween', null, 'sinhNhat', 'noel', 'namMoi']);
     assert.equal(le(2029, 2, 14), 'tet'); // mùng 2
   });
   it('lễ tự bật nào cũng có trong bảng chọn thì không tự bật và không có trong bảng chọn', () => {

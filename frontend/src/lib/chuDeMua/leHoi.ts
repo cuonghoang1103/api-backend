@@ -13,8 +13,8 @@ export const CAC_LE: readonly Le[] = ['tet', 'valentine', 'phuNu', 'quocLe', 'tr
 export const CAC_DAT_LE: readonly DatLe[] = ['tuDong', 'tat', ...CAC_LE];
 export const parseDatLe = (raw: unknown): DatLe => (typeof raw === 'string' && (CAC_DAT_LE as readonly string[]).includes(raw) ? (raw as DatLe) : 'tuDong');
 
-/** Ngày sinh nhật CuongThai [tháng, ngày]. null = chưa đặt: không tự bật. */
-export const NGAY_SINH_NHAT = null as readonly [number, number] | null;
+/** Ngày sinh nhật CuongThai [tháng, ngày], hằng năm. Không ghi và không hiện năm sinh ở đâu cả. */
+export const NGAY_SINH_NHAT: readonly [number, number] = [11, 3];
 /** Lễ nào đã có hiệu ứng riêng; lễ chưa làm xong thì không hiện trong bảng chọn và không tự bật. */
 export const LE_SAN_SANG: ReadonlySet<Le> = new Set<Le>(['tet', 'valentine', 'phuNu', 'quocLe', 'trungThu', 'halloween', 'noel', 'namMoi', 'sinhNhat']);
 
@@ -30,7 +30,7 @@ export function leTheoNgay(ngay: Date = new Date(), tatCa = false): Le | null {
   const chon = (): Le | null => {
     const t = cach(ngay, ngayTet(nam)); if (t >= -7 && t <= 6) return 'tet'; // từ khoảng 23 tháng Chạp tới mùng 7
     if ((v >= 429 && v <= 501) || v === 901 || v === 902) return 'quocLe';
-    if (NGAY_SINH_NHAT && th === NGAY_SINH_NHAT[0] && n === NGAY_SINH_NHAT[1]) return 'sinhNhat';
+    if (th === NGAY_SINH_NHAT[0] && n === NGAY_SINH_NHAT[1]) return 'sinhNhat';
     const r = cach(ngay, ngayTrungThu(nam)); if (r >= -6 && r <= 1) return 'trungThu';
     if (v === 213 || v === 214) return 'valentine';
     if (v === 307 || v === 308 || v === 1019 || v === 1020) return 'phuNu';
@@ -68,7 +68,7 @@ export const TEN_LUA_CHON: Record<LuaChon, { ten: HaiThu; moTa: HaiThu }> = {
   quocLe: { ten: { vi: '30/4 và 2/9', en: 'National days' }, moTa: { vi: 'Cờ đỏ sao vàng đứng yên', en: 'The national flag, standing still' } },
   trungThu: { ten: { vi: 'Trung thu', en: 'Mid-Autumn' }, moTa: { vi: 'Đèn ông sao, trăng rằm', en: 'Star lanterns and a full moon' } },
   halloween: { ten: { vi: 'Halloween', en: 'Halloween' }, moTa: { vi: 'Bí ngô lăn, dơi, mũ phù thuỷ', en: 'Rolling pumpkins, bats, a witch hat' } },
-  noel: { ten: { vi: 'Noel', en: 'Christmas' }, moTa: { vi: 'Tuyết, dây đèn, xe tuần lộc', en: 'Snow, string lights, a reindeer sleigh' } },
+  noel: { ten: { vi: 'Noel', en: 'Christmas' }, moTa: { vi: 'Tuyết, mũ Noel, xe tuần lộc', en: 'Snow, a Santa hat, a reindeer sleigh' } },
   namMoi: { ten: { vi: 'Năm mới', en: 'New Year' }, moTa: { vi: 'Pháo hoa lúc vừa mở trang', en: 'Fireworks when a page opens' } },
   sinhNhat: { ten: { vi: 'Sinh nhật', en: 'Birthday' }, moTa: { vi: 'Bóng bay và giấy màu', en: 'Balloons and confetti' } },
 };

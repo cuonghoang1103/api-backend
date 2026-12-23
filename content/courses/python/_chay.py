@@ -31,7 +31,7 @@ def pg_tam():
     subprocess.run(["pg_ctl", "-D", d + "/d", "-w", "-l", d + "/log", "-o", f"-k {d} -c listen_addresses=''", "start"], **im)
     try:
         subprocess.run(["createdb", "-h", d, "-U", "an", "saomai"], **im)
-        yield {"PGHOST": d, "PGUSER": "an", "PGDATABASE": "saomai"}
+        yield {"PY_KHOA_PG_URL": f"postgresql://an@/saomai?host={d}"}
     finally:
         subprocess.run(["pg_ctl", "-D", d + "/d", "-w", "-m", "immediate", "stop"], **im)
         shutil.rmtree(d, ignore_errors=True)

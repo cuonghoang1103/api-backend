@@ -1939,10 +1939,10 @@
   ]
  },
  "10-2-doc": {
-  "bam": "85cedb1719b02e",
+  "bam": "0ed6932689fdd3",
   "ra": [
-   "$ python3 make.py\n$ python3 load.py\n   code        day customer    amount\n0     7 2026-12-01      K01  135000.0\n1     8 2026-12-01      K02       NaN\n2     9 2026-12-03      NaN   80000.0 \n\nbranch code        day customer amount\n    HN  007 2026-12-01      K01 135000\n    HN  008 2026-12-01      K02    NaN\n    HN  009 2026-12-03       NA  80000\n   HUE  010 2026-12-02      K01  45000\n   HUE  011 2026-12-09      K03 20.000\nbranch                 str\ncode                   str\nday         datetime64[us]\ncustomer               str\namount                 str",
-   "$ python3 make.py\n$ python3 load.py\n   code        day customer    amount\n0     7 2026-12-01      K01  135000.0\n1     8 2026-12-01      K02       NaN\n2     9 2026-12-03      NaN   80000.0 \n\nbranch code        day customer amount\n    HN  007 2026-12-01      K01 135000\n    HN  008 2026-12-01      K02    NaN\n    HN  009 2026-12-03       NA  80000\n   HUE  010 2026-12-02      K01  45000\n   HUE  011 2026-12-09      K03 20.000\nbranch                 str\ncode                   str\nday         datetime64[us]\ncustomer               str\namount                 str"
+   "$ python3 make.py\n$ python3 load.py\n   code        day customer    amount\n0     7 2026-12-01      K01  135000.0\n1     8 2026-12-01      K02       NaN\n2     9 2026-12-03      NaN   80000.0 \n\nbranch code                 day customer amount\n    HN  007 2026-12-01 00:00:00      K01 135000\n    HN  008 2026-12-01 00:00:00      K02    NaN\n    HN  009 2026-12-03 00:00:00       NA  80000\n   HUE  010 2026-12-02 00:00:00      K01  45000\n   HUE  011          03/12/2026      K03 20.000\n   HUE                                      NaN\n   HUE  012 2026-12-09 00:00:00             NaN\nbranch         str\ncode           str\nday         object\ncustomer       str\namount         str",
+   "$ python3 make.py\n$ python3 load.py\n   code        day customer    amount\n0     7 2026-12-01      K01  135000.0\n1     8 2026-12-01      K02       NaN\n2     9 2026-12-03      NaN   80000.0 \n\nbranch code                 day customer amount\n    HN  007 2026-12-01 00:00:00      K01 135000\n    HN  008 2026-12-01 00:00:00      K02    NaN\n    HN  009 2026-12-03 00:00:00       NA  80000\n   HUE  010 2026-12-02 00:00:00      K01  45000\n   HUE  011          03/12/2026      K03 20.000\n   HUE                                      NaN\n   HUE  012 2026-12-09 00:00:00             NaN\nbranch         str\ncode           str\nday         object\ncustomer       str\namount         str"
   ]
  },
  "10-2-so": {
@@ -1967,10 +1967,10 @@
   ]
  },
  "10-2-lab": {
-  "bam": "312c66d8506727",
+  "bam": "666518c87f23f5",
   "ra": [
-   "$ python3 make.py\n$ python3 load_month.py\nskipped: Notes\nbranch code        day customer  amount\n    HN  007 2026-12-01      K01  135000\n    HN  008 2026-12-01      K02    <NA>\n    HN  009 2026-12-03       NA   80000\n   HUE  010 2026-12-02      K01   45000\n   HUE  011 2026-12-09      K03   20000\n(5, 5) Int64 280000\nmissing: 1 | twice: 0 | customers: ['K01', 'K02', 'K03', 'NA']\n[135000, None, 20000, None, None]",
-   "$ python3 make.py\n$ python3 load_month.py\nskipped: Notes\nbranch code        day customer  amount\n    HN  007 2026-12-01      K01  135000\n    HN  008 2026-12-01      K02    <NA>\n    HN  009 2026-12-03       NA   80000\n   HUE  010 2026-12-02      K01   45000\n   HUE  011 2026-12-09      K03   20000\n(5, 5) Int64 280000\nmissing: 1 | twice: 0 | customers: ['K01', 'K02', 'K03', 'NA']\n[135000, None, 20000, None, None]"
+   "$ python3 make.py\n$ python3 load_month.py\nskipped: Notes\nbranch code        day customer  amount\n    HN  007 2026-12-01      K01  135000\n    HN  008 2026-12-01      K02    <NA>\n    HN  009 2026-12-03       NA   80000\n   HUE  010 2026-12-02      K01   45000\n   HUE  011 2026-12-03      K03   20000\n   HUE  012 2026-12-09             <NA>\n(6, 5) Int64 280000\nmissing: {'day': 0, 'amount': 2} | no customer: 1 | twice: 0 | customers: ['', 'K01', 'K02', 'K03', 'NA']\n[135000, None, 20000, None, None]",
+   "$ python3 make.py\n$ python3 load_month.py\nskipped: Notes\nbranch code        day customer  amount\n    HN  007 2026-12-01      K01  135000\n    HN  008 2026-12-01      K02    <NA>\n    HN  009 2026-12-03       NA   80000\n   HUE  010 2026-12-02      K01   45000\n   HUE  011 2026-12-03      K03   20000\n   HUE  012 2026-12-09             <NA>\n(6, 5) Int64 280000\nmissing: {'day': 0, 'amount': 2} | no customer: 1 | twice: 0 | customers: ['', 'K01', 'K02', 'K03', 'NA']\n[135000, None, 20000, None, None]"
   ]
  },
  "10-3-thieu": {
@@ -2002,10 +2002,10 @@
   ]
  },
  "10-3-lab": {
-  "bam": "204d922e63a6f9",
+  "bam": "137623f3a54361",
   "ra": [
-   "$ python3 monthly.py\n region   month  orders  total  late_percent\n centre 2026-12       1  80000         100.0\n  north 2026-11       1  50000           0.0\n  north 2026-12       2 180000          50.0\nunknown 2026-12       1  20000         100.0\nrefused: a city stands twice in the list",
-   "$ python3 monthly.py\n region   month  orders  total  late_percent\n centre 2026-12       1  80000         100.0\n  north 2026-11       1  50000           0.0\n  north 2026-12       2 180000          50.0\nunknown 2026-12       1  20000         100.0\nrefused: a city stands twice in the list"
+   "$ python3 monthly.py\n region   month  orders  total  late_percent\n centre 2026-12       1  80000         100.0\n  north 2026-11       1  50000           0.0\n  north 2026-12       2 180000          50.0\nunknown 2026-12       1  20000         100.0\nrefused: a city stands twice in the list\nrefused: orders without minutes: decide what they count as",
+   "$ python3 monthly.py\n region   month  orders  total  late_percent\n centre 2026-12       1  80000         100.0\n  north 2026-11       1  50000           0.0\n  north 2026-12       2 180000          50.0\nunknown 2026-12       1  20000         100.0\nrefused: a city stands twice in the list\nrefused: orders without minutes: decide what they count as"
   ]
  },
  "10-4-vector": {
@@ -2027,6 +2027,13 @@
   "ra": [
    "$ python3 first.py\nSM-1 {'code': 'SM-1', 'city': 'HN', 'amount': 135000}\nSM-2 {'code': 'SM-2', 'city': 'DN', 'amount': 45000}\n2 180000 None",
    "$ python3 first.py\nSM-1 {'code': 'SM-1', 'city': 'HN', 'amount': 135000}\nSM-2 {'code': 'SM-2', 'city': 'DN', 'amount': 45000}\n2 180000 None"
+  ]
+ },
+ "10-5-khoa-ngoai": {
+  "bam": "a80c4d719e8ecf",
+  "ra": [
+   "$ python3 keys.py\nchecked: 0, an order of nobody was accepted\nchecked: 1, FOREIGN KEY constraint failed",
+   "$ python3 keys.py\nchecked: 0, an order of nobody was accepted\nchecked: 1, FOREIGN KEY constraint failed"
   ]
  },
  "10-5-chen": {
@@ -2058,24 +2065,24 @@
   ]
  },
  "10-5-pg": {
-  "bam": "66cb5e75ce6fa6",
+  "bam": "3e23c71d804d85",
   "ra": [
    "$ python3 pg.py\n[{'code': 'SM-1', 'day': datetime.date(2026, 12, 1), 'amount': 135000}]\n{'n': 2}\nduplicate key value violates unique constraint \"orders_pkey\"\n{'n': 2}",
    "$ python3 pg.py\n[{'code': 'SM-1', 'day': datetime.date(2026, 12, 1), 'amount': 135000}]\n{'n': 2}\nduplicate key value violates unique constraint \"orders_pkey\"\n{'n': 2}"
   ]
  },
  "10-5-lab": {
-  "bam": "f71f846974c089",
+  "bam": "75c15cbb716bf8",
   "ra": [
-   "$ python3 seen.py\nTrue False False\nTrue\nFalse True True",
-   "$ python3 seen.py\nTrue False False\nTrue\nFalse True True"
+   "$ python3 seen.py\nTrue False False\nTrue\nFalse True True\nTrue",
+   "$ python3 seen.py\nTrue False False\nTrue\nFalse True True\nTrue"
   ]
  },
  "10-6-lab": {
-  "bam": "ebc1cc84941c2f",
+  "bam": "77d9551aa19685",
   "ra": [
-   "$ python3 make_raw.py\n['app.csv', 'phone.csv', 'web.csv']\n$ python3 report.py\nrows after one and two loads: 10 10\nrevenue 600,000 | customers 4 | late 33.3%\n\nfrom the sum of all rows to the revenue:\n  cancelled     1 rows     80,000\n  counts        6 rows    600,000\n  duplicate     1 rows    250,000\n  no amount     1 rows          0\n  other month   1 rows    500,000\n  all                   1,430,000",
-   "$ python3 make_raw.py\n['app.csv', 'phone.csv', 'web.csv']\n$ python3 report.py\nrows after one and two loads: 10 10\nrevenue 600,000 | customers 4 | late 33.3%\n\nfrom the sum of all rows to the revenue:\n  cancelled     1 rows     80,000\n  counts        6 rows    600,000\n  duplicate     1 rows    250,000\n  no amount     1 rows          0\n  other month   1 rows    500,000\n  all                   1,430,000"
+   "$ python3 make_raw.py\n['app.csv', 'phone.csv', 'web.csv']\n$ python3 report.py\nrows after one and two loads: 12 12\nrevenue 600,000 | customers 4 | late 33.3%\n\nfrom the sum of all rows to the revenue:\n  cancelled     1 rows     80,000\n  counts        6 rows    600,000\n  duplicate     1 rows    250,000\n  no amount     2 rows          0\n  no date       1 rows     90,000\n  other month   1 rows    500,000\n  all                   1,520,000",
+   "$ python3 make_raw.py\n['app.csv', 'phone.csv', 'web.csv']\n$ python3 report.py\nrows after one and two loads: 12 12\nrevenue 600,000 | customers 4 | late 33.3%\n\nfrom the sum of all rows to the revenue:\n  cancelled     1 rows     80,000\n  counts        6 rows    600,000\n  duplicate     1 rows    250,000\n  no amount     2 rows          0\n  no date       1 rows     90,000\n  other month   1 rows    500,000\n  all                   1,520,000"
   ]
  }
 }

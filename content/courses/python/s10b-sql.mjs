@@ -28,7 +28,36 @@ with closing(sqlite3.connect("orders.db", autocommit=False)) as db:
 ` }, lenh: 'python3 first.py' }),
     ul(['**Two `with`, two jobs.** `with db:` ends a transaction: `COMMIT` if all went well, `ROLLBACK` after an error. It does **not** close the file. `closing(…)` does that.', '**Hai chữ `with`, hai việc.** `with db:` kết thúc một giao dịch: ổn thì `COMMIT`, có lỗi thì `ROLLBACK`. Nó **không** đóng tệp. `closing(…)` mới đóng.'],
       ['`autocommit=False` (since 3.12) is the clear behaviour: nothing is saved without `COMMIT`. Old code without it opens transactions half automatically.', '`autocommit=False` (từ 3.12) cho hành vi rõ ràng: chưa `COMMIT` thì chưa lưu gì. Mã cũ không có nó thì tự mở giao dịch theo kiểu nửa vời.'],
-      ['SQLite is generous and accepts the text `"abc"` in an INTEGER column. `STRICT` behind the table forbids it. Foreign keys are only checked after `PRAGMA foreign_keys = ON`, once per connection.', 'SQLite rất dễ dãi, nhận cả chữ `"abc"` vào cột INTEGER. Thêm `STRICT` sau bảng thì cấm được. Khoá ngoại chỉ được kiểm sau `PRAGMA foreign_keys = ON`, mỗi kết nối phải bật một lần.']),
+      ['SQLite is generous and accepts the text `"abc"` in an INTEGER column. `STRICT` behind the table forbids it. Foreign keys are a chapter of their own, see below.', 'SQLite rất dễ dãi, nhận cả chữ `"abc"` vào cột INTEGER. Thêm `STRICT` sau bảng thì cấm được. Khoá ngoại thì có chuyện riêng, xem ngay dưới.'],
+      ['The program makes the table, so it works only once. Delete `orders.db` before the second run, or write `CREATE TABLE IF NOT EXISTS`.', 'Chương trình này tạo bảng nên chỉ chạy được một lần. Xoá `orders.db` trước khi chạy lại, hoặc viết `CREATE TABLE IF NOT EXISTS`.']),
+    chay({ id: '10-5-khoa-ngoai', tep: { 'keys.py': `
+import sqlite3
+
+TABLES = """CREATE TABLE customers (id TEXT PRIMARY KEY);
+    CREATE TABLE orders (code TEXT, customer TEXT REFERENCES customers (id));"""
+
+
+def try_it(db):
+    print("checked:", db.execute("PRAGMA foreign_keys").fetchone()[0], end=", ")
+    db.executescript(TABLES)
+    try:
+        db.execute("INSERT INTO orders VALUES ('SM-1', 'nobody')")
+        print("an order of nobody was accepted")
+    except sqlite3.IntegrityError as e:
+        print(e)
+    db.close()
+
+
+late = sqlite3.connect(":memory:", autocommit=False)
+late.execute("PRAGMA foreign_keys = ON")          # ⟦inside a transaction: ignored|||đang trong giao dịch: bị bỏ qua⟧
+try_it(late)
+
+right = sqlite3.connect(":memory:", autocommit=True)
+right.execute("PRAGMA foreign_keys = ON")         # ⟦outside: works|||ở ngoài: có hiệu lực⟧
+right.autocommit = False
+try_it(right)
+` }, lenh: 'python3 keys.py' }),
+    p('Foreign keys are only checked after `PRAGMA foreign_keys = ON`, once per connection, and **outside** a transaction: open with `autocommit=True`, switch them on, then change to `False`. Inside a transaction SQLite silently ignores it. Ask with `PRAGMA foreign_keys` to be sure.', 'Khoá ngoại chỉ được kiểm sau `PRAGMA foreign_keys = ON`, mỗi kết nối bật một lần, và phải bật **ngoài** giao dịch: mở với `autocommit=True`, bật, rồi mới chuyển sang `False`. Bật bên trong giao dịch thì SQLite lặng lẽ bỏ qua. Hỏi lại bằng `PRAGMA foreign_keys` để chắc.'),
     h('2. Values never belong into the SQL text', '2. Giá trị không bao giờ được nằm trong câu SQL'),
     chay({ id: '10-5-chen', tep: { 'inject.py': `
 import sqlite3
@@ -140,14 +169,18 @@ db.close()
     p('A `SELECT` inside a `for` over codes is the slow place number three from Lesson 9.6. Ask for all of them at once, and let the database add up: it sends you 63 rows and not three million. The f-string is allowed here, because it only contains question marks that you have made yourself. pandas takes over from there.', '`SELECT` nằm trong vòng `for` theo từng mã chính là chỗ chậm số ba ở Bài 9.6. Hãy hỏi tất cả một lần, và để cơ sở dữ liệu cộng giúp: nó gửi về 63 dòng chứ không phải ba triệu. Ở đây được phép dùng f-string, vì trong đó chỉ có những dấu hỏi do chính bạn tạo ra. Phần còn lại giao cho pandas.'),
     h('6. PostgreSQL from Python', '6. PostgreSQL từ Python'),
     chay({ id: '10-5-pg', pg: true, tep: { 'pg.py': `
+import os
 from datetime import date
 
 import psycopg
 from psycopg.rows import dict_row
 
-# ⟦the address comes from the environment|||địa chỉ lấy từ biến môi trường⟧
-with psycopg.connect(row_factory=dict_row) as db:
-    db.execute("""CREATE TABLE orders (code text PRIMARY KEY, day date,
+url = os.environ.get("PY_KHOA_PG_URL")
+if not url:
+    raise SystemExit("set PY_KHOA_PG_URL to a database for practising")
+with psycopg.connect(url, row_factory=dict_row) as db:
+    # ⟦TEMP: gone when the connection ends|||TEMP: hết kết nối là mất⟧
+    db.execute("""CREATE TEMP TABLE orders (code text PRIMARY KEY, day date,
                   amount bigint CHECK (amount > 0))""")
     with db.cursor() as cursor:
         cursor.executemany("INSERT INTO orders VALUES (%s, %s, %s)", [
@@ -164,7 +197,7 @@ with psycopg.connect(row_factory=dict_row) as db:
         print(e.diag.message_primary)
     print(db.execute("SELECT count(*) AS n FROM orders").fetchone())
 ` }, lenh: 'python3 pg.py' }),
-    p('`uv add "psycopg[binary]"` (version 3; run here against PostgreSQL 14). The address comes from `DATABASE_URL` or from the variables `PGHOST`, `PGUSER`, `PGPASSWORD`, never from the code (Lesson 5.4).', '`uv add "psycopg[binary]"` (bản 3; ở đây chạy với PostgreSQL 14). Địa chỉ lấy từ `DATABASE_URL` hoặc các biến `PGHOST`, `PGUSER`, `PGPASSWORD`, không bao giờ nằm trong mã (Bài 5.4).'),
+    p('`uv add "psycopg[binary]"` (version 3; run here against PostgreSQL 14). The address looks like `postgresql://user:password@localhost:5432/practice` and comes from the environment, never from the code (Lesson 5.4). The example asks for a name of its own, `PY_KHOA_PG_URL`, and uses a temporary table: so it cannot touch a real database by accident, not even if `psycopg.connect()` without an address would find one on your computer.', '`uv add "psycopg[binary]"` (bản 3; ở đây chạy với PostgreSQL 14). Địa chỉ có dạng `postgresql://user:password@localhost:5432/practice` và lấy từ biến môi trường, không bao giờ nằm trong mã (Bài 5.4). Ví dụ này đòi một biến riêng, `PY_KHOA_PG_URL`, và dùng bảng tạm: nhờ vậy nó không thể lỡ tay đụng vào cơ sở dữ liệu thật, kể cả khi `psycopg.connect()` không ghi địa chỉ lại tự tìm thấy một cái trên máy bạn.'),
     bang([['', ''], '`sqlite3`', '`psycopg`'], [['placeholder', 'chỗ giữ giá trị'], '`?`', ['`%s` (always, also for numbers)', '`%s` (luôn luôn, kể cả với số)']], [['many values', 'nhiều giá trị'], '`IN (?, ?, ?)`', ['`= ANY(%s)` with a list', '`= ANY(%s)` với một list']], [['`with connect(…)`', '`with connect(…)`'], ['does not close', 'không đóng'], ['commits **and** closes', 'commit **và** đóng']], [['dates', 'ngày'], ['store as text `2026-12-23`', 'lưu dạng chữ `2026-12-23`'], ['real `date` objects', 'đối tượng `date` thật']], [['good for', 'hợp với'], ['one program on one computer', 'một chương trình trên một máy'], ['several programs and people', 'nhiều chương trình, nhiều người']]),
     js(['`better-sqlite3`', '`sqlite3`', ['Part of Python. Node has `node:sqlite` by now.', 'Có sẵn trong Python. Node giờ cũng có `node:sqlite`.']], ['`pg`: `$1, $2`', '`psycopg`: `%s, %s`', ''], ['Prisma, Drizzle', 'SQLAlchemy, SQLModel', ['Useful for web applications; for scripts plain SQL is clearer.', 'Có ích cho ứng dụng web; với script thì SQL thường rõ ràng hơn.']]),
     bay(['a comma decides', 'một dấu phẩy quyết định'], '`db.execute("… WHERE code = ?", ("SM-1"))` ends with “Incorrect number of bindings supplied. The current statement uses 1, and there are 4 supplied.” `("SM-1")` is only a text in brackets, and a text has four letters. A tuple with one element needs its comma: `("SM-1",)`. A list `["SM-1"]` avoids the trap.', '`db.execute("… WHERE code = ?", ("SM-1"))` dừng với câu “Incorrect number of bindings supplied. The current statement uses 1, and there are 4 supplied.” `("SM-1")` chỉ là một chuỗi nằm trong ngoặc, mà chuỗi đó có bốn chữ. Tuple một phần tử phải có dấu phẩy: `("SM-1",)`. Dùng list `["SM-1"]` thì tránh được bẫy.'),
@@ -172,7 +205,7 @@ with psycopg.connect(row_factory=dict_row) as db:
   ],
   lab: { phut: 40, viec: [
     ['Write a class `Seen(path)` that remembers finished files, for the night jobs of Chapter 12: `seen.add(name, digest)`, `seen.has(name, digest)`, `seen.close()`. A file counts as finished only if name **and** digest (a fingerprint of the content) are the same.', 'Viết class `Seen(path)` nhớ các tệp đã làm xong, dùng cho việc chạy đêm ở Chương 12: `seen.add(name, digest)`, `seen.has(name, digest)`, `seen.close()`. Tệp chỉ được coi là đã xong nếu cả tên **và** digest (dấu vân tay của nội dung) đều giống.'],
-    ['Adding the same name with a new digest replaces the old one. The class can be used with `with`, and what was added is still there after a restart.', 'Thêm cùng tên với digest mới thì thay cái cũ. Class dùng được với `with`, và những gì đã thêm vẫn còn sau khi khởi động lại.'],
+    ['Adding the same name with a new digest replaces the old one. The class can be used with `with`, and what was added is still there after a restart. A question must not lock the file for others: with `autocommit=False` a `SELECT` also opens a transaction, so put it into `with self.db:` as well.', 'Thêm cùng tên với digest mới thì thay cái cũ. Class dùng được với `with`, và những gì đã thêm vẫn còn sau khi khởi động lại. Câu hỏi không được khoá tệp với chương trình khác: có `autocommit=False` thì `SELECT` cũng mở giao dịch, nên hãy đặt cả nó trong `with self.db:`.'],
   ], dat: ['you get the output below. Hint: `__enter__` and `__exit__` from Lesson 5.2.', 'ra đúng kết quả bên dưới. Gợi ý: `__enter__` và `__exit__` ở Bài 5.2.'],
   giai: [chay({ id: '10-5-lab', tep: { 'seen.py': `
 import sqlite3
@@ -196,9 +229,10 @@ class Seen:
                             (name, digest))
 
     def has(self, name: str, digest: str) -> bool:
-        found = self.db.execute("SELECT 1 FROM seen WHERE name = ? AND digest = ?",
-                                (name, digest))
-        return found.fetchone() is not None
+        with self.db:                 # ⟦a question opens a transaction, too|||câu hỏi cũng mở giao dịch⟧
+            found = self.db.execute(
+                "SELECT 1 FROM seen WHERE name = ? AND digest = ?", (name, digest))
+            return found.fetchone() is not None
 
     def close(self) -> None:
         self.db.close()
@@ -221,6 +255,9 @@ with Seen("state.db") as seen:                    # ⟦after a restart|||sau khi
     seen.add("o'neil.csv", "ccc")
     print(seen.has("hn.csv", "aaa"), seen.has("hn.csv", "bbb"),
           seen.has("o'neil.csv", "ccc"))
+    with Seen("state.db") as other:     # ⟦a second program may write|||chương trình thứ hai vẫn ghi được⟧
+        other.add("dn.csv", "ddd")
+    print(seen.has("dn.csv", "ddd"))
 ` }, lenh: 'python3 seen.py' })] },
   tu: [['parameter', 'A value that travels beside the SQL text.', 'Giá trị đi bên cạnh câu SQL, không nằm trong nó.', 'tham số'], ['transaction', 'Several changes that count together or not at all.', 'Nhiều thay đổi, tính cùng nhau hoặc không tính cái nào.', 'giao dịch'], ['upsert', 'Insert, or update if the key exists.', 'Thêm mới, hoặc cập nhật nếu đã có khoá.'], ['row factory', 'Decides what a row looks like in Python.', 'Quyết định một dòng trông ra sao trong Python.'], ['SQL injection', 'A value that is executed as SQL.', 'Một giá trị được chạy như câu SQL.', 'chèn SQL']],
   chot: [['`?` or `%s` for every value, never an f-string.', 'Giá trị nào cũng `?` hoặc `%s`, không bao giờ f-string.'], ['`with db:` for the transaction, `closing` for the file.', '`with db:` cho giao dịch, `closing` cho tệp.'], ['Key plus upsert: the job may run twice.', 'Khoá chính cộng upsert: chạy hai lần cũng không sao.'], ['One question for all instead of one per row.', 'Một câu hỏi cho tất cả thay vì mỗi dòng một câu.']],

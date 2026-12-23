@@ -150,7 +150,9 @@ hue = wb.create_sheet("HUE")
 hue.append(["Orders December"])
 hue.append(["code", "day", "customer", "amount"])
 hue.append(["010", datetime(2026, 12, 2), "K01", 45_000])
-hue.append(["011", datetime(2026, 12, 9), "K03", "20.000"])
+hue.append(["011", "03/12/2026", "K03", "20.000"])      # ⟦typed as text|||gõ dạng chữ⟧
+hue.append([None, None, None, None])
+hue.append(["012", datetime(2026, 12, 9), None, "#N/A"])
 wb.create_sheet("Notes")["A1"] = "ask Hoa"
 wb.save("december.xlsx")
 `;
@@ -179,8 +181,9 @@ print(orders.dtypes.to_string())
 ` }, an: ['make.py'], lenh: ['python3 make.py', 'python3 load.py'] }),
     ul(['`uv add pandas openpyxl` (here pandas 3.1). `header=1`: the names stand in the second row. `sheet_name=[…]` gives a dict of tables, `pd.concat` puts them below each other and notes the origin.', '`uv add pandas openpyxl` (ở đây là pandas 3.1). `header=1`: tên cột nằm ở dòng thứ hai. `sheet_name=[…]` cho một dict các bảng, `pd.concat` xếp chúng nối nhau và ghi lại nguồn.'],
       ['**The customer NA has disappeared** in the careless version. pandas takes `NA`, `N/A`, `null`, `None` and some more for “missing”. For columns with codes this is never what you want: `keep_default_na=False` and then say yourself what missing means.', '**Khách tên NA đã biến mất** trong bản đọc cẩu thả. pandas coi `NA`, `N/A`, `null`, `None` và vài chữ nữa là “thiếu”. Với cột chứa mã thì không bao giờ bạn muốn vậy: đặt `keep_default_na=False` rồi tự nói thế nào là thiếu.'],
+      ['The column `day` has the type `object`: one of the days was typed as text. A mixture is a warning (Lesson 5.8); in the lab you read both forms yourself.', 'Cột `day` có kiểu `object`: có một ngày được gõ dạng chữ. Lẫn lộn như vậy là lời cảnh báo (Bài 5.8); trong lab bạn sẽ tự đọc cả hai dạng.'],
       ['Codes as `str`. If the cell in Excel is already a number (7), the zeros were lost before you came; `str.zfill(3)` helps only if you know the length (Lesson 5.7).', 'Mã thì để `str`. Nếu trong Excel ô đó đã là số (7) thì số 0 đã mất từ trước khi bạn tới; `str.zfill(3)` chỉ giúp được khi bạn biết chắc độ dài (Bài 5.7).'],
-      ['Amounts as text at first, too: `20.000` in the last row is a text typed by hand, and `135000` a number. Look at both before you decide. One warning: `dtype=str` makes the **number** 12.345 and the **text** `12.345` look the same. If files come from computers with US settings (Lesson 5.8), read with `dtype=object`; then each cell keeps its type, as in the solution of the lab.', 'Số tiền lúc đầu cũng để chữ: `20.000` ở dòng cuối là chữ do người gõ, còn `135000` là số. Hãy nhìn cả hai rồi mới quyết. Một lưu ý: `dtype=str` làm cho **số** 12,345 và **chữ** `12.345` trông như nhau. Tệp tới từ máy để vùng kiểu Mỹ (Bài 5.8) thì đọc bằng `dtype=object`; khi đó ô nào cũng giữ kiểu của nó, như trong lời giải của lab.']),
+      ['Amounts as text at first, too: `20.000` in the sheet HUE is a text typed by hand, and `135000` a number. Look at both before you decide. One warning: `dtype=str` makes the **number** 12.345 and the **text** `12.345` look the same. If files come from computers with US settings (Lesson 5.8), read with `dtype=object`; then each cell keeps its type, as in the solution of the lab.', 'Số tiền lúc đầu cũng để chữ: `20.000` ở trang HUE là chữ do người gõ, còn `135000` là số. Hãy nhìn cả hai rồi mới quyết. Một lưu ý: `dtype=str` làm cho **số** 12,345 và **chữ** `12.345` trông như nhau. Tệp tới từ máy để vùng kiểu Mỹ (Bài 5.8) thì đọc bằng `dtype=object`; khi đó ô nào cũng giữ kiểu của nó, như trong lời giải của lab.']),
     h('3. From text to number, and counting what does not fit', '3. Từ chữ sang số, và đếm thứ không khớp'),
     chay({ id: '10-2-so', tep: { 'convert.py': `
 import pandas as pd
@@ -244,15 +247,29 @@ print(orders["minutes"].tolist())
   lab: { phut: 35, viec: [
     ['Write `load_month(path)`: it reads **all** sheets of `december.xlsx` that contain the header `code, day, customer, amount` in one of the first five rows, and skips the others.', 'Viết `load_month(path)`: đọc **mọi** trang của `december.xlsx` có dòng tiêu đề `code, day, customer, amount` nằm trong năm dòng đầu, và bỏ qua các trang khác.'],
     ['The result: one DataFrame with `branch` (name of the sheet), codes and customers as text (also `NA`), `amount` as `Int64` read with `amount_of`. A number with a fraction (12.345) is no amount in dong: missing.', 'Kết quả: một DataFrame có `branch` (tên trang), mã và khách là chữ (kể cả `NA`), `amount` kiểu `Int64` đọc bằng `amount_of`. Số có phần lẻ (12,345) không phải số tiền đồng: coi là thiếu.'],
+    ['The same with dates: `pd.to_datetime` reads `03/12/2026` as 12 March, the American way. Say yourself which form it is: a real date of Excel stays, a text must be day/month/year, everything else is missing. Completely empty rows are left out; an error cell such as `#N/A` must not stop the program.', 'Ngày cũng vậy: `pd.to_datetime` hiểu `03/12/2026` là 12 tháng 3, kiểu Mỹ. Hãy tự nói dạng nào: ngày thật của Excel thì giữ, chữ thì phải là ngày/tháng/năm, còn lại là thiếu. Dòng trống hoàn toàn thì bỏ; ô lỗi như `#N/A` không được làm dừng chương trình.'],
     ['Then answer the five questions for it.', 'Sau đó trả lời năm câu hỏi cho bảng đó.'],
-  ], dat: ['you get the output below: five orders, one missing amount, and the customer NA is there.', 'ra đúng kết quả bên dưới: năm đơn, thiếu một số tiền, và khách NA vẫn còn.'],
+  ], dat: ['you get the output below: six orders, two missing amounts, 3 December and not 12 March, and the customer NA is there.', 'ra đúng kết quả bên dưới: sáu đơn, thiếu hai số tiền, ngày 3 tháng 12 chứ không phải 12 tháng 3, và khách NA vẫn còn.'],
   giai: [chay({ id: '10-2-lab', tep: { 'make.py': TAO, 'load_month.py': `
+from datetime import datetime
+
 import pandas as pd
 
 COLUMNS = ["code", "day", "customer", "amount"]
 
 
+def day_of(cell: object) -> datetime | None:
+    if isinstance(cell, datetime):
+        return cell
+    try:                                          # ⟦as people write it in Vietnam|||theo cách người Việt viết⟧
+        return datetime.strptime(str(cell).strip(), "%d/%m/%Y")
+    except ValueError:
+        return None
+
+
 def amount_of(cell: object) -> int | None:
+    if pd.isna(cell):                             # ⟦an error of Excel such as #N/A|||ô lỗi của Excel như #N/A⟧
+        return None
     if isinstance(cell, (int, float)):            # ⟦12.345 is no amount in dong|||12,345 không phải số tiền đồng⟧
         return int(cell) if cell == int(cell) else None
     parts = str(cell).replace(".", ",").split(",")
@@ -268,13 +285,14 @@ def load_month(path: str) -> pd.DataFrame:
         for number in range(min(5, len(raw))):
             if raw.iloc[number].tolist() == COLUMNS:
                 table = raw.iloc[number + 1:].set_axis(COLUMNS, axis="columns")
+                table = table[(table != "").any(axis=1)]      # ⟦no empty rows|||bỏ dòng trống⟧
                 tables.append(table.assign(branch=name))
                 break
         else:
             print("skipped:", name)
     orders = pd.concat(tables, ignore_index=True)
     orders["amount"] = orders["amount"].map(amount_of).astype("Int64")
-    orders["day"] = pd.to_datetime(orders["day"])
+    orders["day"] = pd.to_datetime(orders["day"].map(day_of))
     orders[["code", "customer"]] = orders[["code", "customer"]].astype(str)
     return orders[["branch", *COLUMNS]]
 
@@ -283,7 +301,8 @@ def load_month(path: str) -> pd.DataFrame:
 orders = load_month("december.xlsx")
 print(orders.to_string(index=False))
 print(orders.shape, orders["amount"].dtype, orders["amount"].sum())
-print("missing:", orders["amount"].isna().sum(),
+print("missing:", orders[["day", "amount"]].isna().sum().to_dict(),
+      "| no customer:", (orders["customer"] == "").sum(),
       "| twice:", orders.duplicated("code").sum(),
       "| customers:", sorted(set(orders["customer"])))
 print([amount_of(cell) for cell in (135000, 12.345, "20.000", "12.5", "")])
@@ -372,7 +391,7 @@ assert joined["amount"].sum() == orders["amount"].sum()
 ` }, lenh: 'python3 join.py' }),
     ul(['Without options two mistakes overlap: SM-3 has fallen out (no customer K09), SM-2 is there twice (K02 stands twice in the list). 500 looks nearly right, that is the dangerous thing.', 'Không ghi tuỳ chọn thì hai lỗi chồng lên nhau: SM-3 rơi mất (không có khách K09), SM-2 có mặt hai lần (K02 đứng hai lần trong danh sách). Con số 500 trông gần đúng, và đó mới là điều nguy hiểm.'],
       ['**`how="left"`**: every order stays. **`validate="many_to_one"`**: each customer may exist once, otherwise an error. **`indicator=True`**: who has found no partner?', '**`how="left"`**: đơn nào cũng ở lại. **`validate="many_to_one"`**: mỗi khách chỉ được có một lần, không thì báo lỗi. **`indicator=True`**: ai không tìm được cặp?'],
-      ['How the kinds of joins work is taught with SQL, see the card. Clean the keys on both sides in the same way first: `K02 ` and `K02` do not find each other.', 'Các kiểu ghép hoạt động thế nào thì học bằng SQL, xem thẻ. Hãy làm sạch khoá ở cả hai bên theo cùng một cách trước: `K02 ` và `K02` không tìm thấy nhau.']),
+      ['How the kinds of joins work is taught with SQL, see the card. Clean the keys on both sides in the same way first: `K02 ` and `K02` do not find each other. And unlike SQL, pandas joins **missing with missing**: if the list on the right has a row without a key, all orders without a customer get this row. Remove such rows first: `customers.dropna(subset=["customer"])`.', 'Các kiểu ghép hoạt động thế nào thì học bằng SQL, xem thẻ. Hãy làm sạch khoá ở cả hai bên theo cùng một cách trước: `K02 ` và `K02` không tìm thấy nhau. Và khác với SQL, pandas ghép **ô thiếu với ô thiếu**: danh sách bên phải có một dòng trống khoá thì mọi đơn không có khách đều nhận dòng đó. Hãy bỏ các dòng ấy trước: `customers.dropna(subset=["customer"])`.']),
     h('4. Back to Excel', '4. Trở lại Excel'),
     chay({ id: '10-3-excel', tep: { 'write.py': `
 import pandas as pd
@@ -402,13 +421,16 @@ print([(cell.value, cell.data_type) for cell in back[3]], back["C2"].number_form
   ],
   lab: { phut: 40, viec: [
     ['Below are orders and a price list per city. Write `monthly(orders, cities)`: a table with one row per **region** and month, columns `orders`, `total`, `late_percent` (more than 60 minutes, one decimal).', 'Bên dưới là các đơn và danh sách vùng theo thành phố. Viết `monthly(orders, cities)`: bảng mỗi **vùng** và tháng một dòng, các cột `orders`, `total`, `late_percent` (quá 60 phút, một chữ số lẻ).'],
-    ['Cities without a region count for `unknown`. A city that stands twice in the list is an error. The sum of the report must be the sum of the orders, checked in the function.', 'Thành phố không có vùng thì tính cho `unknown`. Thành phố đứng hai lần trong danh sách là lỗi. Tổng của báo cáo phải bằng tổng của các đơn, kiểm ngay trong hàm.'],
+    ['Cities without a region count for `unknown`. A city that stands twice in the list is an error. The sum of the report must be the sum of the orders, checked in the function. A row without a name in the list of cities is ignored (the test data contain one). Orders without `minutes` are refused with an error: `nan > 60` is False, and they would silently count as delivered in time.', 'Thành phố không có vùng thì tính cho `unknown`. Thành phố đứng hai lần trong danh sách là lỗi. Tổng của báo cáo phải bằng tổng của các đơn, kiểm ngay trong hàm. Dòng không có tên trong danh sách thành phố thì bỏ qua (dữ liệu thử có một dòng như vậy). Đơn thiếu `minutes` thì từ chối bằng một lỗi: `nan > 60` là False, và chúng sẽ lặng lẽ được tính là giao đúng giờ.'],
   ], dat: ['you get the output below.', 'ra đúng kết quả bên dưới.'],
   giai: [chay({ id: '10-3-lab', tep: { 'monthly.py': `
 import pandas as pd
 
 
 def monthly(orders: pd.DataFrame, cities: pd.DataFrame) -> pd.DataFrame:
+    if orders["minutes"].isna().any():            # ⟦nan > 60 is False: “in time”|||nan > 60 là False: “đúng giờ”⟧
+        raise ValueError("orders without minutes: decide what they count as")
+    cities = cities.dropna(subset=["city"])       # ⟦missing would match missing|||ô thiếu sẽ khớp với ô thiếu⟧
     joined = orders.merge(cities, on="city", how="left", validate="many_to_one")
     joined["region"] = joined["region"].fillna("unknown")
     joined["month"] = joined["day"].dt.strftime("%Y-%m")
@@ -430,13 +452,17 @@ orders = pd.DataFrame({
     "city": ["HN", "HP", "HN", "HUE", None],
     "amount": [50_000, 135_000, 45_000, 80_000, 20_000],
     "minutes": [42, 75, 58, 130, 61]})
-cities = pd.DataFrame({"city": ["HN", "HP", "HUE"],
-                       "region": ["north", "north", "centre"]})
+cities = pd.DataFrame({"city": ["HN", "HP", "HUE", None],
+                       "region": ["north", "north", "centre", "nowhere"]})
 print(monthly(orders, cities).to_string(index=False))
 try:
     monthly(orders, pd.concat([cities, cities.head(1)]))
 except pd.errors.MergeError:
     print("refused: a city stands twice in the list")
+try:
+    monthly(orders.assign(minutes=[42, 75, None, 130, 61]), cities)
+except ValueError as e:
+    print("refused:", e)
 ` }, lenh: 'python3 monthly.py' })] },
   tu: [['aggregate', 'Make one value out of many: sum, count, mean.', 'Biến nhiều giá trị thành một: tổng, đếm, trung bình.', 'tổng hợp'], ['pivot', 'Rows become columns: cities down, months across.', 'Dòng thành cột: thành phố đi xuống, tháng đi ngang.'], ['merge / join', 'Put two tables together by a common key.', 'Ghép hai bảng theo khoá chung.', 'ghép bảng'], ['`validate`', 'Refuses a join that would double rows.', 'Từ chối phép ghép làm nhân đôi dòng.'], ['`transform`', 'Gives each row the value of its group.', 'Đưa cho mỗi dòng giá trị của nhóm nó.']],
   chot: [['Missing groups disappear: fill the name or `dropna=False`.', 'Nhóm thiếu tên sẽ biến mất: hãy điền tên hoặc `dropna=False`.'], ['Every `merge` with `how`, `validate` and a look at who has no partner.', 'Mỗi `merge` đều ghi `how`, `validate`, và xem ai không có cặp.'], ['After each step compare the sum.', 'Sau mỗi bước hãy so tổng.'], ['Never average averages.', 'Đừng lấy trung bình của các trung bình.']],

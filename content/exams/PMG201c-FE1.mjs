@@ -32,9 +32,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>This statement actually describes general project management, not quality specifically. Project Quality Management is about incorporating the organization&#39;s quality policy to meet stakeholders&#39; requirements and expectations for the product and the project, not simply &quot;using processes to meet objectives&quot; in general.</p></div><div class=\"ml-vi\"><p>Câu này thực ra mô tả quản lý dự án nói chung, không phải riêng chất lượng. Quản lý chất lượng dự án là việc đưa chính sách chất lượng của tổ chức vào để đáp ứng yêu cầu và kỳ vọng của các bên liên quan về sản phẩm và dự án, chứ không đơn thuần là &quot;dùng quy trình để đạt mục tiêu&quot; chung chung.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Project quality is about the management processes: were they followed, and did they meet the project objectives? Product quality is about the goods or services delivered.</p></div><div class=\"ml-vi\"><p>Chất lượng dự án nói về các quy trình quản lý: có làm đúng không, có đạt mục tiêu dự án không. Chất lượng sản phẩm mới nói về hàng hoá hay dịch vụ giao ra.</p></div>"
         },
         {
           "kind": "MCQ",

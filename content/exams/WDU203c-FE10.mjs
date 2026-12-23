@@ -548,9 +548,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Demand characteristics&quot; refers to how participants alter their natural behavior because they know they are being observed/studied, performing differently than they would on their own.</p></div><div class=\"ml-vi\"><p>&quot;Đặc điểm yêu cầu&quot; (demand characteristics) đề cập đến việc người tham gia thay đổi hành vi tự nhiên vì họ biết mình đang được quan sát/nghiên cứu, hành động khác so với khi họ ở một mình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Demand characteristics are hints that let participants guess what the researcher wants, and then they say or do that. Behaving differently just because someone is watching is the observer effect.</p></div><div class=\"ml-vi\"><p>Demand characteristics là những dấu hiệu khiến người tham gia đoán ra điều người nghiên cứu muốn, rồi nói hoặc làm theo. Cư xử khác đi chỉ vì có người nhìn là hiệu ứng người quan sát.</p></div>"
         },
         {
           "kind": "MCQ",

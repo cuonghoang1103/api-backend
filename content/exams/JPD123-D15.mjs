@@ -640,7 +640,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>なにも + negative predicate is the fixed pattern for total negation (&quot;don&#39;t want anything at all&quot;): なにもほしくないです. This is a plain declarative statement (ends in 。, not か), so を (which would suit a question about a specific unwanted item) doesn&#39;t fit; が and に don&#39;t collocate with ほしい this way either. Note: the source screenshot has checkbox D (を) pre-marked, but that is grammatically wrong — the correct particle is も.</p></div><div class=\"ml-vi\"><p>なにも + vị ngữ phủ định là mẫu cố định để phủ định toàn bộ (&quot;không muốn gì cả&quot;): なにもほしくないです. Đây là câu khẳng định thường (kết thúc bằng 。, không phải か), nên を (hợp hơn cho câu hỏi về một món cụ thể không muốn) không phù hợp; が và に cũng không kết hợp với ほしい theo cách này. Lưu ý: ảnh đề gốc đánh dấu sẵn đáp án D (を), nhưng đó là SAI ngữ pháp — trợ từ đúng là も.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>なにも + negative predicate is the fixed pattern for total negation (&quot;don&#39;t want anything at all&quot;): なにもほしくないです. This is a plain declarative statement (ends in 。, not か), so を (which would suit a question about a specific unwanted item) doesn&#39;t fit; が and に don&#39;t collocate with ほしい this way either. </p></div><div class=\"ml-vi\"><p>なにも + vị ngữ phủ định là mẫu cố định để phủ định toàn bộ (&quot;không muốn gì cả&quot;): なにもほしくないです. Đây là câu khẳng định thường (kết thúc bằng 。, không phải か), nên を (hợp hơn cho câu hỏi về một món cụ thể không muốn) không phù hợp; が và に cũng không kết hợp với ほしい theo cách này. </p></div>"
         },
         {
           "kind": "MCQ",

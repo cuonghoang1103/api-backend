@@ -571,7 +571,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>An interrupt is typically an (asynchronous) hardware signal to the processor from another module. Note: software-generated traps/exceptions differ; some banks mark this False, hence medium confidence.</p></div><div class=\"ml-vi\"><p>Ngắt thường là tín hiệu phần cứng (bất đồng bộ) từ mô-đun khác gửi tới CPU. Lưu ý: trap/exception do phần mềm sinh khác biệt; một số ngân hàng đề chấm Sai, nên độ tin cậy trung bình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An interrupt is typically an (asynchronous) hardware signal to the processor from another module. </p></div><div class=\"ml-vi\"><p>Ngắt thường là tín hiệu phần cứng (bất đồng bộ) từ mô-đun khác gửi tới CPU. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -889,7 +889,8 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>If the accessed word is found in the faster (upper-level) memory it is a hit; if not, a miss. Stem is truncated at the right edge, so the polarity (&#39;found&#39;/&#39;not found&#39;) is uncertain — hence low confidence.</p></div><div class=\"ml-vi\"><p>Nếu từ được truy cập nằm trong bộ nhớ nhanh hơn thì là hit; nếu không thì là miss. Câu bị cắt ở mép phải nên không chắc là &#39;found&#39; hay &#39;not found&#39; — độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>If the accessed word is found in the faster (upper-level) memory it is a hit; if not, a miss. Stem is truncated at the right edge, so the polarity (&#39;found&#39;/&#39;not found&#39;) is uncertain — hence low confidence.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Nếu từ được truy cập nằm trong bộ nhớ nhanh hơn thì là hit; nếu không thì là miss. Câu bị cắt ở mép phải nên không chắc là &#39;found&#39; hay &#39;not found&#39; — độ tin cậy thấp.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

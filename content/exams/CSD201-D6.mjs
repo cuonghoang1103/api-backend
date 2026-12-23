@@ -128,9 +128,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A tail reference is not mandatory (a list can be maintained with only a head pointer), but keeping one is exactly what turns &#39;append at the end&#39; into an O(1) operation: without it, appending requires traversing the whole list from head to find the last node (O(n)); with a direct tail reference, you can link the new node right after tail immediately. So the tail node&#39;s purpose is specifically to make insertion after the last node efficient/possible in O(1) — matching option C precisely (not just &#39;performance&#39; in general, and not required for inserting before the last node, which still needs traversal to find the second-to-last node regardless).</p></div><div class=\"ml-vi\"><p>Con trỏ tail không bắt buộc (có thể duy trì danh sách chỉ với con trỏ head), nhưng việc giữ nó chính là thứ biến thao tác &#39;thêm vào cuối&#39; thành O(1): nếu không có nó, việc thêm vào cuối phải duyệt toàn bộ danh sách từ head để tìm nút cuối (O(n)); có sẵn tham chiếu tail thì có thể nối nút mới ngay sau tail lập tức. Vậy mục đích của nút tail chính xác là giúp việc chèn sau nút cuối cùng hiệu quả/khả thi ở O(1) — đúng với đáp án C (không chỉ chung chung là &#39;hiệu năng&#39;, và cũng không cần thiết cho việc chèn trước nút cuối, vì việc đó vẫn cần duyệt để tìm nút áp chót bất kể có tail hay không).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>You can always walk from the head to the last node and insert after it, so tail is never necessary. Tail only saves that walk: O(1) in place of O(n). It is there for speed.</p></div><div class=\"ml-vi\"><p>Luôn có thể đi từ head tới nút cuối rồi chèn sau nó, nên tail không bắt buộc. Tail chỉ giúp khỏi phải đi: O(1) thay cho O(n). Nó có mặt vì tốc độ.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -17,6 +17,7 @@ import { TAM_TRANG, laMaMo, laTamTrang, layBaiMo, luuBaiMo, moTepNguon, timNhacM
 import { linkPhat } from '../services/nhac/nguonPhat.js';
 import { maCuaBai } from '../services/nhac/cachNghe.js';
 import { kiemVe, taoVe } from '../services/nhac/veNghe.js';
+import { THU_VIEN_THUONG } from '../services/music.service.js';
 
 const router = Router();
 const h = (f: (req: ReqNhac, res: Response) => Promise<unknown>) => (req: ReqNhac, res: Response, next: NextFunction) => { f(req, res).catch(next); };
@@ -83,7 +84,7 @@ router.get('/tam-trang/:khoa', h(async (req, res) => {
   const tt = TAM_TRANG.find((t) => t.khoa === req.params.khoa);
   if (!tt) throw new AppError('Không có mục này', 404, 'NOT_FOUND');
   const [kho, mo] = await Promise.all([
-    prisma.musicTrack.findMany({ where: { active: true, tamTrang: { contains: tt.khoa } }, orderBy: { id: 'desc' }, take: 100 }),
+    prisma.musicTrack.findMany({ where: { active: true, ...THU_VIEN_THUONG, tamTrang: { contains: tt.khoa } }, orderBy: { id: 'desc' }, take: 100 }),
     timNhacMo(tt.tim, { dai: true, wm: tt.wm }).catch(() => null),
   ]);
   if (!mo && !kho.length) throw new AppError('Kho nhạc mở đang bận, thử lại sau ít phút.', 502, 'NGUON_MO_LOI');

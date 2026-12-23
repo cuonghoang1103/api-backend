@@ -19,7 +19,7 @@ export const CHU = {
   vi: {
     duongDan: 'Khoá học',
     tieuDe: 'Chương trình đào tạo',
-    loiDan: 'Mười lăm học kỳ, đi từ dòng lệnh đầu tiên tới hệ thống chạy thật. Mỗi kỳ năm khoá, xếp theo thứ tự nên học — học trọn một kỳ là làm được một việc cụ thể.',
+    loiDan: 'Mười lăm học kỳ, đi từ dòng lệnh đầu tiên tới hệ thống chạy thật. Mỗi kỳ năm tới bảy khoá, xếp theo thứ tự nên học — học trọn một kỳ là làm được một việc cụ thể.',
     soKhoa: 'khoá học',
     soKy: 'học kỳ',
     soBai: 'bài học',
@@ -91,7 +91,7 @@ export const CHU = {
   en: {
     duongDan: 'Courses',
     tieuDe: 'The Curriculum',
-    loiDan: 'Fifteen terms, from your first command line to systems running in production. Five courses per term, in the order they are best taken — finish a term and you can do something concrete.',
+    loiDan: 'Fifteen terms, from your first command line to systems running in production. Five to seven courses per term, in the order they are best taken — finish a term and you can do something concrete.',
     soKhoa: 'courses',
     soKy: 'terms',
     soBai: 'lessons',

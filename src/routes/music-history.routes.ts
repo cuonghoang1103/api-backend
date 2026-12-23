@@ -111,7 +111,7 @@ router.get(
       const userId = req.userId;
 
       const entries = await prisma.musicHistory.findMany({
-        where: { userId },
+        where: { userId, track: { maNguon: null } }, // nhạc nền của Không gian không vào lịch sử
         orderBy: { playedAt: 'desc' },
         take: 50,
         include: {

@@ -256,7 +256,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 9 (same prompt and options, drawn again from the question pool). &quot;In the afternoon, (I) watch a DVD with my roommate.&quot;</p></div><div class=\"ml-vi\"><p>Câu trùng với câu 9 (cùng đề và đáp án, được rút lại từ ngân hàng câu hỏi). &quot;Buổi chiều, (tôi) xem DVD cùng bạn cùng phòng.&quot;</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 9 (same prompt and options, drawn again from the question pool). &quot;In the afternoon, (I) watch a DVD with my roommate.&quot;</p></div><div class=\"ml-vi\"><p>Câu trùng với câu 9. &quot;Buổi chiều, (tôi) xem DVD cùng bạn cùng phòng.&quot;</p></div>"
         },
         {
           "kind": "MCQ",
@@ -424,7 +424,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 16 (same prompt and options, drawn again from the question pool).</p></div><div class=\"ml-vi\"><p>Câu trùng với câu 16 (cùng đề và đáp án, được rút lại từ ngân hàng câu hỏi).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;(I) go to the library to borrow a book.&quot; 図書館へ 本を借りに行きます uses the purpose pattern [place]へ [verb-stem]に行きます.</p></div><div class=\"ml-vi\"><p>&quot;(Tôi) đi thư viện để mượn sách.&quot; 図書館へ本を借りに行きます dùng mẫu mục đích [nơi]へ [thân động từ]に行きます.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -520,7 +520,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 20 (same prompt and options, drawn again from the question pool). The UI&#39;s checkmark on A is a false highlight.</p></div><div class=\"ml-vi\"><p>Câu trùng với câu 20 (cùng đề và đáp án, được rút lại từ ngân hàng câu hỏi). Dấu tick sẵn ở A trên giao diện là highlight sai.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 20 (same prompt and options, drawn again from the question pool). The UI&#39;s checkmark on A is a false highlight.</p></div><div class=\"ml-vi\"><p>Câu trùng với câu 20. Dấu tick sẵn ở A trên giao diện là highlight sai.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -640,7 +640,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 25 (same prompt and options, drawn again from the question pool). The UI&#39;s checkmark on A (で) is a false highlight.</p></div><div class=\"ml-vi\"><p>Câu trùng với câu 25 (cùng đề và đáp án, được rút lại từ ngân hàng câu hỏi). Dấu tick sẵn ở A (で) trên giao diện là highlight sai.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 25 (same prompt and options, drawn again from the question pool). The UI&#39;s checkmark on A (で) is a false highlight.</p></div><div class=\"ml-vi\"><p>Câu trùng với câu 25. Dấu tick sẵn ở A (で) trên giao diện là highlight sai.</p></div>"
         },
         {
           "kind": "MCQ",

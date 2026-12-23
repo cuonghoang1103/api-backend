@@ -23,7 +23,7 @@ export interface CauHinhMonMoPhong {
     soCau: number;
     /** Phút của đề thật. */
     phut: number;
-    /** Thang điểm + điểm đạt (FE FPTU: ≥ 4/10 mới tính vào tổng kết). */
+    /** Thang điểm + điểm đạt (chủ web chốt 22/12/2026: mọi đề FE, PE, PT đạt từ 5,0). */
     thangDiem: number;
     diemDat: number;
   };
@@ -44,7 +44,7 @@ const FER202: CauHinhMonMoPhong = {
   courseCode: 'FER202',
   loaiPe: 'node',
   rieng: true,
-  fe: { soCau: 50, phut: 60, thangDiem: 10, diemDat: 4 },
+  fe: { soCau: 50, phut: 60, thangDiem: 10, diemDat: 5 },
   pe: { phut: 85, thangDiem: 10, diemDat: 5 },
   cloTen: {
     CLO1: 'Describe Front-end Web UI Frameworks overview|||Mô tả tổng quan các framework giao diện web front-end',
@@ -85,13 +85,13 @@ export const MO_PHONG_MON: Record<string, CauHinhMonMoPhong> = { FER202 };
 
 /**
  * Môn chưa soạn cấu hình riêng (23/11/2026 — user muốn chọn MỌI môn có đề): khung FE/PE theo mặc định
- * phổ biến của FPTU (FE 50 câu / 60′, đạt ≥ 4; PE 85′, đạt ≥ 5) — `moPhong.service › layMon` ghi đè số câu/phút
+ * phổ biến của FPTU (FE 50 câu / 60′; PE 85′; đạt từ 5) — `moPhong.service › layMon` ghi đè số câu/phút
  * bằng trung vị các đề FE/PE thật của môn trong CSDL. Không CLO theo chương (chưa soạn) ⇒ thống kê chỉ theo chương.
  */
 export function cauHinhChung(courseCode: string): CauHinhMonMoPhong {
   return {
     courseCode: courseCode.toUpperCase(),
-    fe: { soCau: 50, phut: 60, thangDiem: 10, diemDat: 4 },
+    fe: { soCau: 50, phut: 60, thangDiem: 10, diemDat: 5 },
     pe: { phut: 85, thangDiem: 10, diemDat: 5 },
     cloTen: {},
     cloTheoChuong: {},

@@ -274,7 +274,7 @@ export default {
               "text": "read, update, delete|||read, update, delete"
             },
             {
-              "text": "create, read, update, delete|||create, read, update, delete"
+              "text": "create, read, update, delete|||tạo, đọc, cập nhật, xoá"
             },
             {
               "text": "read, delete|||read, delete"
@@ -848,7 +848,7 @@ export default {
           "correctIndexes": [
             4
           ],
-          "explanation": "<div class=\"ml-en\"><p>Inside onReceive(), a BroadcastReceiver can perform quick, synchronous, fire-and-forget actions: starting other components, showing a dialog/toast, and registering other receivers — as long as it returns quickly and doesn&#39;t wait on asynchronous callbacks (e.g. must not bindService() and wait).</p></div><div class=\"ml-vi\"><p>Bên trong onReceive(), một BroadcastReceiver có thể thực hiện các thao tác nhanh, đồng bộ, không cần chờ kết quả: khởi động component khác, hiển thị dialog/toast, và đăng ký receiver khác — miễn là nó trả về nhanh và không chờ đợi các callback bất đồng bộ (ví dụ không được bindService() rồi chờ).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Inside onReceive(), a BroadcastReceiver can perform quick, synchronous, fire-and-forget actions: starting other components, showing a dialog/toast, and registering other receivers — as long as it returns quickly and doesn&#39;t wait on asynchronous callbacks (e.g. must not bindService() and wait).</p><p><strong>Note:</strong> Papers mark this question differently. The Android documentation says you cannot launch a popup dialog in <code>onReceive()</code>, so &quot;All of the others&quot; does not match the documentation. Starting another component is fine, and so is showing a toast.</p></div><div class=\"ml-vi\"><p>Bên trong onReceive(), một BroadcastReceiver có thể thực hiện các thao tác nhanh, đồng bộ, không cần chờ kết quả: khởi động component khác, hiển thị dialog/toast, và đăng ký receiver khác — miễn là nó trả về nhanh và không chờ đợi các callback bất đồng bộ (ví dụ không được bindService() rồi chờ).</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Tài liệu Android ghi không thể mở hộp thoại trong <code>onReceive()</code>, nên &quot;All of the others&quot; không khớp tài liệu. Khởi động thành phần khác thì được, hiện toast cũng được.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1332,7 +1332,7 @@ export default {
             1,
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>IntentService is a base Service class that handles asynchronous requests (expressed as Intents) on demand, queuing and processing them one at a time on a worker thread — matching B and C. (A describes an Activity, D describes a BroadcastReceiver.)</p></div><div class=\"ml-vi\"><p>IntentService là một lớp Service cơ sở xử lý các yêu cầu bất đồng bộ (biểu diễn dưới dạng Intent) theo yêu cầu, xếp hàng và xử lý từng cái một trên một worker thread — khớp với B và C. (A mô tả Activity, D mô tả BroadcastReceiver.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>IntentService is a base Service class that handles asynchronous requests (expressed as Intents) on demand, queuing and processing them one at a time on a worker thread — matching B and C. (A describes an Activity, D describes a BroadcastReceiver.)</p><p><strong>Note:</strong> Papers mark this question differently. The Android documentation says IntentService handles asynchronous requests, expressed as Intents, on demand. Some papers therefore count both &quot;handles asynchronous requests&quot; and &quot;expresses requests as intents&quot;.</p></div><div class=\"ml-vi\"><p>IntentService là một lớp Service cơ sở xử lý các yêu cầu bất đồng bộ (biểu diễn dưới dạng Intent) theo yêu cầu, xếp hàng và xử lý từng cái một trên một worker thread — khớp với B và C. (A mô tả Activity, D mô tả BroadcastReceiver.)</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Tài liệu Android ghi IntentService xử lý yêu cầu bất đồng bộ, được biểu diễn bằng Intent, theo nhu cầu. Vì vậy có đề tính cả hai ý &quot;xử lý yêu cầu bất đồng bộ&quot; và &quot;biểu diễn yêu cầu bằng intent&quot;.</p></div>"
         },
         {
           "kind": "MCQ",

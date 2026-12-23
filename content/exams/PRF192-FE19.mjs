@@ -448,7 +448,7 @@ export default {
               "text": "=|||="
             },
             {
-              "text": "|||||||"
+              "text": "&#124;&#124;|||&#124;&#124;"
             },
             {
               "text": "==|||=="
@@ -1030,7 +1030,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is exactly the definition of bubble sort: repeatedly walk through the list comparing adjacent pairs and swapping out-of-order ones, so the largest (or smallest) values &#39;bubble&#39; to their correct position each pass. (Question n=42 in the source scan is an identical duplicate of this one and was skipped.)</p></div><div class=\"ml-vi\"><p>Đây chính là định nghĩa của sắp xếp nổi bọt (bubble sort): lặp lại việc duyệt qua danh sách, so sánh từng cặp phần tử liền kề và hoán đổi nếu sai thứ tự, khiến giá trị lớn nhất (hoặc nhỏ nhất) &#39;nổi&#39; dần về đúng vị trí sau mỗi lượt duyệt. (Câu n=42 trong bộ ảnh gốc là bản trùng lặp y hệt câu này nên đã bỏ qua.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This is exactly the definition of bubble sort: repeatedly walk through the list comparing adjacent pairs and swapping out-of-order ones, so the largest (or smallest) values &#39;bubble&#39; to their correct position each pass. </p></div><div class=\"ml-vi\"><p>Đây chính là định nghĩa của sắp xếp nổi bọt (bubble sort): lặp lại việc duyệt qua danh sách, so sánh từng cặp phần tử liền kề và hoán đổi nếu sai thứ tự, khiến giá trị lớn nhất (hoặc nhỏ nhất) &#39;nổi&#39; dần về đúng vị trí sau mỗi lượt duyệt. </p></div>"
         },
         {
           "kind": "MCQ",

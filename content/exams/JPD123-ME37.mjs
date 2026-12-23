@@ -309,7 +309,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2273,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (image is cut off here)</p><p>問：おきなわで、なにをしましたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (ảnh gốc bị cắt cụt tại đây)</p><p>問：おきなわで、なにをしましたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お[…]</p><p>問：おきなわで、なにをしましたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お[…]</p><p>問：おきなわで、なにをしましたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME37/q14.png",
           "options": [
             {
@@ -328,7 +328,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The visible text explicitly confirms two actions: うみのしゃしんをとりました (took photos at the sea) and やまにのぼりました (climbed the mountain) — matching option A exactly. LOW CONFIDENCE: the source screenshot is cut off right after &quot;それから、お...&quot;, so the sentence continuation (possibly mentioning a hot spring/temple, as in options C/D) cannot be verified.</p></div><div class=\"ml-vi\"><p>Phần văn bản nhìn thấy được xác nhận rõ hai việc: うみのしゃしんをとりました (chụp ảnh ở biển) và やまにのぼりました (leo núi) — khớp đúng với đáp án A. ĐỘ TIN CẬY THẤP: ảnh nguồn bị cắt cụt ngay sau &quot;それから、お...&quot;, nên phần câu tiếp theo (có thể nhắc đến suối nước nóng/chùa như ở đáp án C/D) không thể xác minh được.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The visible text explicitly confirms two actions: うみのしゃしんをとりました (took photos at the sea) and やまにのぼりました (climbed the mountain) — matching option A exactly.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Phần văn bản nhìn thấy được xác nhận rõ hai việc: うみのしゃしんをとりました (chụp ảnh ở biển) và やまにのぼりました (leo núi) — khớp đúng với đáp án A.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -357,7 +357,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2273,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (image is cut off here)</p><p>問：おきなわのりょこうはどうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (ảnh gốc bị cắt cụt tại đây)</p><p>問：おきなわのりょこうはどうでしたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お[…]</p><p>問：おきなわのりょこうはどうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お[…]</p><p>問：おきなわのりょこうはどうでしたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME37/q16.png",
           "options": [
             {
@@ -376,7 +376,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The question asks for an overall impression of &quot;the trip&quot;. A (&quot;it was hot&quot;) directly contradicts the text (あまりあつくなかったです = it wasn&#39;t very hot). C and D describe specific things (the sea was pretty, the mountain was famous), not the trip as a whole. B (&quot;it was fun&quot;) is the natural general summary of an entirely positive account.</p></div><div class=\"ml-vi\"><p>Câu hỏi yêu cầu đánh giá chung về &quot;chuyến đi&quot;. A (&quot;trời nóng&quot;) mâu thuẫn trực tiếp với văn bản (あまりあつくなかったです = trời không nóng lắm). C và D mô tả những chi tiết cụ thể (biển đẹp, núi nổi tiếng), không phải toàn bộ chuyến đi. B (&quot;vui&quot;) là nhận xét tổng quát tự nhiên nhất cho một câu chuyện toàn tích cực.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The question asks for an overall impression of &quot;the trip&quot;. A (&quot;it was hot&quot;) directly contradicts the text (あまりあつくなかったです = it wasn&#39;t very hot). C and D describe specific things (the sea was pretty, the mountain was famous), not the trip as a whole. B (&quot;it was fun&quot;) is the natural general summary of an entirely positive account.</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Câu hỏi yêu cầu đánh giá chung về &quot;chuyến đi&quot;. A (&quot;trời nóng&quot;) mâu thuẫn trực tiếp với văn bản (あまりあつくなかったです = trời không nóng lắm). C và D mô tả những chi tiết cụ thể (biển đẹp, núi nổi tiếng), không phải toàn bộ chuyến đi. B (&quot;vui&quot;) là nhận xét tổng quát tự nhiên nhất cho một câu chuyện toàn tích cực.</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1029,7 +1029,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2273,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (image is cut off here)</p><p>問：おきなわのてんきはどうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (ảnh gốc bị cắt cụt tại đây)</p><p>問：おきなわのてんきはどうでしたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お[…]</p><p>問：おきなわのてんきはどうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お[…]</p><p>問：おきなわのてんきはどうでしたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME37/q46.png",
           "options": [
             {
@@ -1048,7 +1048,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The text explicitly states てんきはよかったです (&quot;the weather was good&quot;), directly answering &quot;How was the Okinawa weather?&quot;</p></div><div class=\"ml-vi\"><p>Văn bản nêu rõ てんきはよかったです (&quot;thời tiết đẹp/tốt&quot;), trả lời trực tiếp cho câu hỏi &quot;Thời tiết ở Okinawa thế nào?&quot;</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The text explicitly states てんきはよかったです (&quot;the weather was good&quot;), directly answering &quot;How was the Okinawa weather?&quot;</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Văn bản nêu rõ てんきはよかったです (&quot;thời tiết đẹp/tốt&quot;), trả lời trực tiếp cho câu hỏi &quot;Thời tiết ở Okinawa thế nào?&quot;</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -11,6 +11,7 @@
  * - Update user presence (lastActiveAt)
  */
 
+import { batHieuUng, tinhMuc, type MucHoSo } from './nguoiDung/mucHoSo.js';
 import { prisma } from '../config/database.js';
 import { getStatus, getStatusMap, getAcceptedFriendIds, type FriendStatus } from './friend.service.js';
 import { loadPresenceViewer, presenceFor, visibleOnlineIds, type PresenceViewer } from './presencePrivacy.js';
@@ -32,6 +33,9 @@ export interface PublicProfileEnhanced {
   roles: string[];
   /** Effective Pro membership (admin OR valid Pro) — drives the avatar PRO badge. */
   isPro: boolean;
+  /** Mức hiển thị (khung ảnh, tên). Người thường không có. */
+  muc?: MucHoSo;
+  tinh?: true;
   createdAt: Date;
   isOnline: boolean;
   lastActiveAt: Date | null;
@@ -183,6 +187,7 @@ export async function getEnhancedPublicProfile(targetId: number, viewerId?: numb
     isPro:
       user.roles.some((ur) => /^(role_)?(admin|superadmin)$/i.test(ur.role.name)) ||
       (user.isPro && (!user.proExpiresAt || user.proExpiresAt > new Date())),
+    ...tinhMuc({ vaiTro: user.roles.map((ur) => ur.role.name), isPro: user.isPro, proExpiresAt: user.proExpiresAt, hieuUng: batHieuUng(user.preferences) }),
     createdAt: user.createdAt,
     isOnline: presence.isOnline,
     lastActiveAt: presence.lastActiveAt,

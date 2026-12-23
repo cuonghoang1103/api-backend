@@ -7,6 +7,7 @@ export { esc, bash, Q, bang, cs, ac, ng, cl, phongVan, thuatNgu, tomTat } from '
 export { sql } from '../spring-boot/_chung.mjs';
 import { esc, cs } from '../agile-teamwork/_chung.mjs';
 import { SO } from './_so.mjs';
+import { GIANG } from './giang/index.mjs';
 
 /** Con số trong bài viết {{ten}}, giá trị lấy từ _so.mjs (tính từ dữ liệu). VI: 1.296 và 36,8; EN: 1,296 và 36.8. */
 const dinhDang = (v, en, k) => (typeof v !== 'number' ? v : v.toLocaleString(en ? 'en-US' : 'de-DE', k.startsWith('kp_') ? { minimumFractionDigits: 2 } : { maximumFractionDigits: 1 }));
@@ -43,7 +44,7 @@ ${de}
 </div>
 ${dapAn ? da(en ? 'One good answer' : 'Một đáp án tốt', dapAn) : ''}`;
 
-/** Dựng một bài: so = '1.2' hoặc null (bài mở đầu). */
+/** Dựng một bài: so = '1.2' hoặc null (bài mở đầu). Bài đã có slide thì phần học theo slide (giang/, sinh từ scripts/slides-src/fde-*.mjs) đứng trước bài đọc. */
 export const bai = ({ slug, chuong, so, en, vi, moTa, type = 'LESSON', L }) => {
   const mot = (e) => `
 <div class="${e ? 'ml-en' : 'ml-vi'}">
@@ -52,7 +53,7 @@ export const bai = ({ slug, chuong, so, en, vi, moTa, type = 'LESSON', L }) => {
 ${thaySo(L((a, b) => (e ? a : b), e), e)}
 </div>
 `;
-  return { title: `${so ? `${so} — ` : ''}${en}|||${so ? `${so} — ` : ''}${vi}`, slug, type, isFreePreview: true, description: haiNgon(moTa), content: mot(true) + mot(false) };
+  return { title: `${so ? `${so} — ` : ''}${en}|||${so ? `${so} — ` : ''}${vi}`, slug, type, isFreePreview: true, description: haiNgon(moTa), content: (GIANG[slug] ?? '') + mot(true) + mot(false) };
 };
 /** them(t, en): phần chữ đứng sau lời mở, ví dụ kịch bản phỏng vấn thử ở bài cuối khoá. */
 export const quiz = ({ slug, chuong, ten: [en, vi], moTa, giay = 900, cau, them }) => ({

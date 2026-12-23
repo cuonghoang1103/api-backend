@@ -518,9 +518,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>A asks &quot;Have you already eaten breakfast?&quot; (もう…か). The natural negative reply is まだたべません (&quot;not yet&quot;), pairing まだ with いいえ. まだです is grammatical but is a different (shorter) style; given the full-sentence answer format used across this test, まだたべません is the best-formed match — it directly negates the verb たべる with まだ, matching the もう…か question pattern.</p></div><div class=\"ml-vi\"><p>A hỏi &quot;Đã ăn sáng chưa?&quot; (もう…か). Câu trả lời phủ định tự nhiên là まだたべません (&quot;chưa&quot;), đi kèm まだ sau いいえ. まだです cũng đúng ngữ pháp nhưng là văn phong ngắn gọn khác; theo định dạng câu đầy đủ dùng xuyên suốt đề này, まだたべません khớp chuẩn nhất — phủ định trực tiếp động từ たべる bằng まだ, đúng mẫu câu hỏi もう…か.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The set negative answer to もう～ましたか is いいえ、まだです (&quot;not yet&quot;). まだ たべません sounds like &quot;I will not eat yet&quot;, which is a plan and not a reply to &quot;have you already?&quot;.</p></div><div class=\"ml-vi\"><p>Câu đáp phủ định cố định cho もう～ましたか là いいえ、まだです (chưa ạ). まだ たべません nghe như &quot;tôi chưa định ăn&quot;, nói về dự định, không đáp lại câu &quot;đã… chưa?&quot;.</p></div>"
         },
         {
           "kind": "MCQ",

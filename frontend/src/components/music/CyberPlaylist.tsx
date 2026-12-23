@@ -8,6 +8,8 @@
  * không còn chiếm chỗ của tên bài trên máy tính, menu "⋯" gọn cho điện thoại, và thao tác ADMIN
  * ngay tại chỗ: "Lưu về R2" + "Xoá" (hộp xác nhận của web) — máy chủ kiểm vai trò (useNhacAdmin).
  */
+import { BiaPixel, Con } from './pixel';
+import { useChuDeMua } from '@/lib/chuDeMua/useChuDeMua';
 import { useState, useRef, useEffect, useMemo, useCallback, type Dispatch, type SetStateAction } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -87,6 +89,7 @@ const TIEU_DE: Record<Tab, string> = {
 };
 
 export default function CyberPlaylist() {
+  const { hieuUngDong } = useChuDeMua(); // chim nhỏ tắt chung với hiệu ứng mùa
   const {
     tracks, currentTrack, isPlaying, playTrackAtIndex,
     savedAllTracks, restoreAllTracks, recentlyPlayed,
@@ -279,16 +282,13 @@ export default function CyberPlaylist() {
 
       <div className="p-4 sm:p-5">
         {/* Đầu khung */}
-        <div className="mb-4 flex items-center gap-3">
-          <div
-            className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl"
-            style={{ background: `linear-gradient(135deg, ${C.primary}, ${C.secondary})`, boxShadow: `0 0 30px ${C.glow}` }}
-          >
+        <div className="relative mb-4 flex items-center gap-3">
+          <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl">
             {isSafeUrl(tracks[0]?.coverImage) && !imgError ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={tracks[0].coverImage} alt="" className="h-full w-full object-cover" onError={() => setImgError(true)} />
             ) : (
-              <div className="flex h-full w-full items-center justify-center"><ListMusic className="h-7 w-7 text-white/70" aria-hidden /></div>
+              <Con ten="dia" />
             )}
           </div>
           <div className="min-w-0 flex-1">
@@ -296,6 +296,7 @@ export default function CyberPlaylist() {
             <h2 className="mt-0.5 truncate text-base font-bold" style={{ color: C.text }}>{TIEU_DE[activeTab]}</h2>
             <p className="text-[11px]" style={{ color: C.textMuted }}>{phuDe}</p>
           </div>
+          {hieuUngDong && <Con ten="chim" className="!absolute bottom-0 right-0 !hidden sm:!block" />}
         </div>
 
         {/* Thanh tab */}
@@ -563,9 +564,7 @@ function CyberTrackItem({
             onError={() => setFailedThumbs((prev) => new Set(prev).add(track.id))}
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center" style={{ background: `linear-gradient(135deg, ${C.primary}, ${C.accent})` }}>
-            <span className="text-sm font-bold text-white/60">{track.title.charAt(0)}</span>
-          </div>
+          <BiaPixel bai={track} co={44} />
         )}
         <div className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden>
           {isPlaying ? (

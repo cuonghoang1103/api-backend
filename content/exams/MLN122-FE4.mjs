@@ -980,9 +980,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Per the course material, the Third Industrial Revolution took place from roughly the early 1950s to the end of the 20th century, associated with the development of information technology and automation.</p></div><div class=\"ml-vi\"><p>Theo giáo trình, cách mạng công nghiệp lần thứ ba diễn ra từ khoảng đầu những năm 1950 đến cuối thế kỷ XX, gắn với sự phát triển của công nghệ thông tin, tự động hóa.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The slides date it from the early 1960s to the end of the 20th century. It brought semiconductors, computers and the Internet. (Course slides.)</p></div><div class=\"ml-vi\"><p>Slide ghi: bắt đầu từ khoảng những năm đầu thập niên 60 của thế kỷ XX tới cuối thế kỷ XX. Nó mang lại chất bán dẫn, máy tính và Internet. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

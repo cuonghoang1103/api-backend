@@ -21,7 +21,7 @@ import path from 'node:path'
 // (12/12/2026, deploy 091f5bb1d). public/ có mặt cả lúc build lẫn trong ảnh chạy
 // (Dockerfile chép /app/public), cwd = /app ở cả hai.
 export const runtime = 'nodejs'
-export const alt = 'Cuong Hoang — Software Engineer · cuongthai.com'
+export const alt = 'CuongThai — Cuong Hoang, Software Engineer'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/jpeg'
 

@@ -1,0 +1,19 @@
+{
+"044ed446075ab47e": "Doing several things \"at the same time\": non-blocking millis(), external interrupts (CLO13) and timer interrupts.",
+"0c22f099110139c1": "IoT concepts and applications; Arduino UNO / ATmega328 architecture; basic electronics (Ohm's law, breadboard) and building circuits with Fritzing/Tinkercad; digital I/O programming (digitalRead/Write); analog I/O (analogRead, PWM); sensors and actuators; communication (Serial, I2C/SPI, WiFi) and IoT networking; interrupts; and IoT security, along with a complete IoT project.",
+"1515378b002e5ca1": "Further study AFTER the course: ESP32/FreeRTOS, deep sleep for multi-year battery life, OTA updates, TinyML. (Interrupts = chapter 8, IoT security = chapter 10 and the capstone project = chapter 11, all three are MAIN content of the curriculum.)",
+"33f8e667987eb221": "Sensors (inputs: temperature, ultrasonic, light) and actuators (outputs: servo, relay, buzzer).",
+"371be4b9880853c7": "Prerequisite: none. You need the Arduino IDE installed and an Arduino KIT (UNO plus sensors) for the hands-on work, or the free online Tinkercad Circuits simulator if you do not have the hardware yet.",
+"3b54f05a1e6693ce": "Serial (debugging and the PC), I2C/SPI (between chips), and WiFi (ESP) to get data onto the internet.",
+"441488add95e3eb9": "The concept of \"things\", the 4-layer architecture of an IoT system, and real-world applications.",
+"4e843db3164e7f61": "50% of the course grade: choose a topic, draw a block diagram and flowchart (session 44), build, test and defend.",
+"795aa7049c766540": "The ATmega328 microcontroller, the pinout, and the structure of an Arduino program: setup() and loop().",
+"83ee1dd28f207da6": "An introductory Internet of Things (IoT) course: IoT concepts and applications, the Arduino UNO microcontroller architecture (ATmega328), basic electronics and building circuits, digital and analog I/O programming, sensors and actuators, communication and networking in IoT, interrupts, and IoT security. The course has an online part (theory videos) and an offline part (hands-on labs and a project). Prerequisite: none.",
+"8a0866e150f5e857": "Keeping settings across power loss: reading/writing EEPROM, write-cycle limits, and data layout.",
+"c1be4d9e280f9cf2": "Controlling and reading digital pins: digitalWrite drives an LED, digitalRead reads a button (including the floating-input trap).",
+"cd4e94605e93c6f1": "Read this first: what IoT is, how grading works (online + lab + project), and installing the Arduino IDE / Tinkercad.",
+"e71e25f8fda9c340": "The final exam counts for only 20% (60 minutes, minimum score of 4 required); 50% of the grade is the capstone project. This section has the outline and sample questions; real papers will be added once the exam room page is ready.",
+"ead5e44a2088d5f0": "Reading analog sensors (analogRead 0–1023) and simulating an analog output with PWM (analogWrite).",
+"f6bd7a96e369ed38": "Voltage, current and resistance, Ohm's law, the breadboard, and your first LED + resistor circuit.",
+"fbca0b47ccd277e9": "Online sessions 16–17 (CLO4): a device's attack surface, real incidents, and practical defenses."
+}

@@ -112,7 +112,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Reconstructed: このまちはゆうめいじゃありませんが、おおきいです (This town isn&#39;t famous, but it&#39;s big). The ★ position is ゆうめい.</p></div><div class=\"ml-vi\"><p>Ghép lại: このまちはゆうめいじゃありませんが、おおきいです (Thị trấn này không nổi tiếng, nhưng lớn). Vị trí ★ là ゆうめい.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Full sentence: このまちはゆうめいじゃありませんが、おおきいです (This town isn&#39;t famous, but it&#39;s big). The ★ position is ゆうめい.</p></div><div class=\"ml-vi\"><p>Câu đầy đủ: このまちはゆうめいじゃありませんが、おおきいです (Thị trấn này không nổi tiếng, nhưng lớn). Vị trí ★ là ゆうめい.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -232,7 +232,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Reconstructed: カレーは おいしい 料理 です (Curry is a delicious dish). The ★ position is りょうり.</p></div><div class=\"ml-vi\"><p>Ghép lại: カレーは おいしい 料理 です (Cà ri là món ăn ngon). Vị trí ★ là りょうり.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Full sentence: カレーは おいしい 料理 です (Curry is a delicious dish). The ★ position is りょうり.</p></div><div class=\"ml-vi\"><p>Câu đầy đủ: カレーは おいしい 料理 です (Cà ri là món ăn ngon). Vị trí ★ là りょうり.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -328,7 +328,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Reconstructed: 友達と しぶやへ お酒を 飲みに 行きます (Going to Shibuya with a friend to drink). The ★ position is おさけを.</p></div><div class=\"ml-vi\"><p>Ghép lại: 友達と しぶやへ お酒を 飲みに 行きます (Đi Shibuya với bạn để uống rượu). Vị trí ★ là おさけを.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Full sentence: 友達と しぶやへ お酒を 飲みに 行きます (Going to Shibuya with a friend to drink). The ★ position is おさけを.</p></div><div class=\"ml-vi\"><p>Câu đầy đủ: 友達と しぶやへ お酒を 飲みに 行きます (Đi Shibuya với bạn để uống rượu). Vị trí ★ là おさけを.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -376,7 +376,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Reconstructed: きのう、家族と 買い物に 行きました (Yesterday, went shopping with family). The ★ position is と.</p></div><div class=\"ml-vi\"><p>Ghép lại: きのう、家族と 買い物に 行きました (Hôm qua đi mua sắm cùng gia đình). Vị trí ★ là と.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Full sentence: きのう、家族と 買い物に 行きました (Yesterday, went shopping with family). The ★ position is と.</p></div><div class=\"ml-vi\"><p>Câu đầy đủ: きのう、家族と 買い物に 行きました (Hôm qua đi mua sắm cùng gia đình). Vị trí ★ là と.</p></div>"
         },
         {
           "kind": "MCQ",

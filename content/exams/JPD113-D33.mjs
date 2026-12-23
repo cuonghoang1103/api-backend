@@ -88,7 +88,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The cropped screenshot contains only this bare sentence with no accompanying picture and no other contextual clue — さいふ (wallet), スーパー (supermarket), びょういん (hospital) and トイレ (toilet) are all grammatically valid completions of &quot;これは___です&quot;. This &quot;これは(picture)です&quot; format normally pairs with an image of the object being pointed at; that image is missing from the source crop, so the correct choice cannot be derived with confidence. さいふ is marked only as a placeholder — treat this as unresolved.</p></div><div class=\"ml-vi\"><p>Ảnh chụp đã cắt chỉ còn đúng câu này, không có hình minh họa hay manh mối nào khác đi kèm — さいふ (ví), スーパー (siêu thị), びょういん (bệnh viện) và トイレ (nhà vệ sinh) đều hợp ngữ pháp khi điền vào &quot;これは___です&quot;. Dạng câu &quot;これは(hình ảnh)です&quot; này thường đi kèm một bức tranh vật thể đang được chỉ tới; bức tranh đó bị thiếu trong ảnh nguồn nên không thể xác định chắc chắn đáp án đúng. さいふ chỉ là lựa chọn tạm — coi như chưa xác định được.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>これ points at a thing, so the answer must be an object: さいふ (wallet). スーパー (supermarket), びょういん (hospital) and トイレ (toilet) are places. For a place you say ここ.</p></div><div class=\"ml-vi\"><p>これ chỉ đồ vật, nên đáp án phải là đồ vật: さいふ (cái ví). スーパー (siêu thị), びょういん (bệnh viện) và トイレ (nhà vệ sinh) là nơi chốn. Nói về nơi chốn thì dùng ここ.</p></div>"
         },
         {
           "kind": "MCQ",

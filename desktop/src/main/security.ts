@@ -223,6 +223,25 @@ function laHopCatKhung(rawUrl: string): boolean {
   }
 }
 
+/**
+ * Worker chấm bài Python của Code Lab (23/12/2026): WebAssembly + tệp trong /pyodide/ của chính app, không gì khác.
+ * Không 'unsafe-eval', không máy chủ nào trong connect-src ⇒ mã người học không gửi được dữ liệu đi đâu.
+ */
+const cspHopCatPython = (): string => {
+  const goc = IS_DEV ? `${APP_ORIGIN} ${DEV_SERVER_URL}` : APP_ORIGIN;
+  return ["default-src 'none'", `script-src ${goc} 'wasm-unsafe-eval'`, `connect-src ${goc.split(' ').map((g) => `${g}/pyodide/`).join(' ')}`].join('; ');
+};
+
+function laHopCatPython(rawUrl: string): boolean {
+  try {
+    const u = new URL(rawUrl);
+    return u.pathname === '/hop-cat-python.js'
+      && (u.origin === APP_ORIGIN || (IS_DEV && u.origin === DEV_SERVER_URL));
+  } catch {
+    return false;
+  }
+}
+
 function laHopCatWorker(rawUrl: string): boolean {
   try {
     const u = new URL(rawUrl);
@@ -270,7 +289,7 @@ export function applySessionPolicies(): void {
         ...details.responseHeaders,
         ...cors,
         'Content-Security-Policy': [
-          laHopCatWorker(details.url) ? CSP_HOP_CAT_WORKER : laHopCatKhung(details.url) ? CSP_HOP_CAT_KHUNG : contentSecurityPolicy(),
+          laHopCatWorker(details.url) ? CSP_HOP_CAT_WORKER : laHopCatPython(details.url) ? cspHopCatPython() : laHopCatKhung(details.url) ? CSP_HOP_CAT_KHUNG : contentSecurityPolicy(),
         ],
         'X-Content-Type-Options': ['nosniff'],
       },

@@ -1,0 +1,173 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-7-3-parametrize",
+  "lesson": {
+    "course": "python",
+    "slug": "py-7-3-parametrize"
+  },
+  "exercises": [
+    {
+      "title": "The last complete week",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "parametrize",
+        "boundary",
+        "datetime"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p><code>period.py</code> is right. Write <strong>one</strong> test function with a table of cases that notices each of five mistakes which people really make with weeks. (23 December 2026 is a Wednesday.)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use <code>@pytest.mark.parametrize</code>, and give each case an <code>id</code> that says why it is in the table.</li>\n  <li>Green with the correct version.</li>\n  <li>Red if: Sunday counts as a complete week, Monday is treated wrongly, the period has eight days, the week begins on Sunday, something breaks at the turn of the year.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>period.py</code> đang đúng. Hãy viết <strong>một</strong> hàm test kèm bảng các ca, phát hiện được năm lỗi mà người ta hay mắc thật với tuần lễ. (23/12/2026 là thứ Tư.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng <code>@pytest.mark.parametrize</code>, và cho mỗi ca một <code>id</code> nói vì sao nó có mặt trong bảng.</li>\n  <li>Xanh với bản đúng.</li>\n  <li>Đỏ khi: Chủ nhật bị coi là đã hết tuần, thứ Hai xử lý sai, khoảng thời gian có tám ngày, tuần bắt đầu từ Chủ nhật, hỏng ở chỗ qua năm mới.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_period.py\"]))",
+          "output": "0"
+        },
+        {
+          "input": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_period.py\"]))",
+          "output": "1"
+        },
+        {
+          "input": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_period.py\"]))",
+          "output": "1"
+        }
+      ],
+      "hintsJson": [
+        "Which days are special for a week? The first, the last, and any one in the middle.|||Với một tuần thì ngày nào đặc biệt? Ngày đầu, ngày cuối, và một ngày bất kỳ ở giữa.",
+        "Take a calendar and write down the expected days by hand. Do not calculate them in the test.|||Lấy tờ lịch và ghi tay các ngày mong đợi. Đừng tính chúng trong test.",
+        "For the turn of the year: a Wednesday in the first complete week of January.|||Cho chỗ qua năm: một ngày thứ Tư ngay sau tuần có cả hai năm."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "test_period.py",
+          "language": "python",
+          "code": "from datetime import date\n\nfrom period import report_period\n\n\ndef test_report_period():\n    first, last = report_period(date(2026, 12, 23))\n    assert first < last\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "test_period.py",
+          "language": "python",
+          "code": "from datetime import date\n\nimport pytest\nfrom period import report_period\n\n\n@pytest.mark.parametrize((\"today\", \"first\", \"last\"), [\n    pytest.param(date(2026, 12, 23), date(2026, 12, 14), date(2026, 12, 20),\n                 id=\"Wednesday\"),\n    pytest.param(date(2026, 12, 21), date(2026, 12, 14), date(2026, 12, 20),\n                 id=\"Monday\"),\n    pytest.param(date(2026, 12, 20), date(2026, 12, 7), date(2026, 12, 13),\n                 id=\"Sunday\"),\n    pytest.param(date(2027, 1, 6), date(2026, 12, 28), date(2027, 1, 3),\n                 id=\"new year\"),\n])\ndef test_report_period(today, first, last):\n    assert report_period(today) == (first, last)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The table is the specification: four lines, and everybody in the office can check them against the calendar. The next question (“and what happens on a public holiday?”) becomes the next line.</p>",
+      "solutionExplanationHtmlVi": "<p>Bảng này chính là bản đặc tả: bốn dòng, và ai ở văn phòng cũng dò được với tờ lịch. Câu hỏi tiếp theo (“thế ngày lễ thì sao?”) sẽ thành dòng tiếp theo.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "test_period.py",
+        "goi": [
+          "pytest"
+        ],
+        "tepDe": {
+          "period.py": "from datetime import date, timedelta\n\n\ndef report_period(today):\n    \"\"\"The report covers the last complete week, Monday to Sunday.\n    Returns (first day, last day). On a Sunday the running week is not complete.\"\"\"\n    monday = today - timedelta(days=today.weekday())\n    return monday - timedelta(days=7), monday - timedelta(days=1)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the correct version is green",
+              "vi": "bản đúng thì xanh"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_period.py\"]))",
+            "mongDoi": "0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: eight days",
+              "vi": "bắt được: tám ngày"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_period.py\"]))",
+            "tepThem": {
+              "period.py": "from datetime import date, timedelta\n\n\ndef report_period(today):\n    \"\"\"The report covers the last complete week, Monday to Sunday.\n    Returns (first day, last day). On a Sunday the running week is not complete.\"\"\"\n    monday = today - timedelta(days=today.weekday())\n    return monday - timedelta(days=7), monday\n"
+            },
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: Sunday counts as complete",
+              "vi": "bắt được: Chủ nhật coi như đã hết tuần"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_period.py\"]))",
+            "tepThem": {
+              "period.py": "from datetime import date, timedelta\n\n\ndef report_period(today):\n    \"\"\"The report covers the last complete week, Monday to Sunday.\n    Returns (first day, last day). On a Sunday the running week is not complete.\"\"\"\n    monday = today - timedelta(days=today.weekday())\n    if today.weekday() == 6:\n        monday += timedelta(days=7)\n    return monday - timedelta(days=7), monday - timedelta(days=1)\n"
+            },
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: Monday goes one week too far back",
+              "vi": "bắt được: thứ Hai lùi quá một tuần"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_period.py\"]))",
+            "tepThem": {
+              "period.py": "from datetime import date, timedelta\n\n\ndef report_period(today):\n    \"\"\"The report covers the last complete week, Monday to Sunday.\n    Returns (first day, last day). On a Sunday the running week is not complete.\"\"\"\n    monday = today - timedelta(days=today.weekday() or 7)\n    return monday - timedelta(days=7), monday - timedelta(days=1)\n"
+            },
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: the week begins on Sunday",
+              "vi": "bắt được: tuần bắt đầu từ Chủ nhật"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_period.py\"]))",
+            "tepThem": {
+              "period.py": "from datetime import date, timedelta\n\n\ndef report_period(today):\n    \"\"\"The report covers the last complete week, Monday to Sunday.\n    Returns (first day, last day). On a Sunday the running week is not complete.\"\"\"\n    monday = today - timedelta(days=(today.weekday() + 1) % 7)\n    return monday - timedelta(days=7), monday - timedelta(days=1)\n"
+            },
+            "mongDoi": "1",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: the turn of the year",
+              "vi": "bắt được: chỗ qua năm mới"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_period.py\"]))",
+            "tepThem": {
+              "period.py": "from datetime import date, timedelta\n\n\ndef report_period(today):\n    \"\"\"The report covers the last complete week, Monday to Sunday.\n    Returns (first day, last day). On a Sunday the running week is not complete.\"\"\"\n    monday = today - timedelta(days=today.weekday())\n    if monday.year != (monday - timedelta(days=7)).year:\n        return date(monday.year, 1, 1), monday - timedelta(days=1)\n    return monday - timedelta(days=7), monday - timedelta(days=1)\n"
+            },
+            "mongDoi": "1",
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Source: uses parametrize",
+              "vi": "Mã nguồn: có dùng parametrize"
+            },
+            "kiem": "ma",
+            "phai": [
+              "attr:parametrize"
+            ]
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Only a Wednesday: four of the five mistakes stay hidden.|||Chỉ có ca thứ Tư: phần lớn các lỗi vẫn nằm im."
+        },
+        {
+          "loi": "<code>assert last - first == timedelta(days=6)</code>: right for every wrong week, too.|||<code>assert last - first == timedelta(days=6)</code>: tuần nào sai cũng vẫn đúng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

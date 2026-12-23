@@ -168,6 +168,23 @@ describe('trang nhạc đợt 2', { skip: !RUN ? 'không có CSDL' : false }, ()
     assert.equal((await goi(pro, '/tam-trang/la')).status, 404);
   });
 
+  it('bài nguồn mở chỉ nằm ở Không gian: không trong thư viện, số đếm, tâm trạng, lịch sử, nghe nhiều', async () => {
+    const id = (await prisma.musicTrack.create({ data: { title: `${tag} mưa đêm`, artist: 'Ana', localPath: (await getStorageProvider().put(`nhac-rieng/u${admin!.id}/${tag}mo.mp3`, TIENG, 'audio/mpeg')).key, maNguon: `openverse:${tag}`, coQuyenPhat: true, giayPhep: 'CC0', tamTrang: 'mua,ngu' } })).id; bai.mo = id;
+    const ds = async (q: string) => { const r = await goi(pro, `/tracks?size=100&keyword=${tag}${q}`); return { ids: (r.data as any[]).map((t) => t.id), tong: JSON.parse(r.chu).pagination.total as number, r }; };
+    const thuongDs = await ds(''); assert.ok(!thuongDs.ids.includes(id)); assert.equal(thuongDs.tong, thuongDs.ids.length); assert.ok(thuongDs.ids.includes(bai.coQuyen!));
+    assert.ok(!(await ds('&category=REMIX')).ids.includes(id));
+    const kg = await ds('&category=KHONG_GIAN'); assert.deepEqual(kg.ids, [id]); assert.equal(kg.r.data[0].category, 'KHONG_GIAN'); assert.equal(kg.r.data[0].cachNghe, 'tep'); assert.ok(!kg.r.chu.includes('maNguon'));
+    assert.equal((await goi(pro, `/tracks/${id}`)).data.category, 'KHONG_GIAN', 'mở thẳng vẫn nghe được');
+    assert.ok(!((await goi(pro, '/tam-trang/ngu')).data.thuVien as any[]).some((t) => t.id === id));
+    for (const t of [id, bai.coQuyen!]) assert.ok((await goi(pro, '/history', 'POST', { trackId: t })).status < 300);
+    const ls = (await goi(pro, '/history')).chu; assert.ok(ls.includes(`${tag} coQuyen`)); assert.ok(!ls.includes('mưa đêm'));
+    assert.ok(((await goi(admin, `/admin/tracks?size=100&keyword=${tag}`)).data as any[]).some((t) => t.id === id), 'quản trị vẫn thấy để sửa');
+    const pl = (await goi(pro, '/playlists', 'POST', { name: `${tag} của mình` })).data.id;
+    assert.ok((await goi(pro, `/playlists/${pl}/tracks`, 'POST', { trackId: id })).status < 300);
+    assert.ok((await goi(pro, `/playlists/${pl}`)).chu.includes('mưa đêm'), 'đã nằm trong playlist thì giữ');
+    await prisma.musicPlaylist.delete({ where: { id: pl } });
+  });
+
   it('gợi ý YouTube: không tự gán, mỗi bài tìm một lần, chủ máy duyệt mới ghi', async () => {
     const xem = async () => ((await goi(admin, '/admin/goi-y-youtube')).data as any[]).find((t) => t.id === bai.trong);
     const t = await goi(pro, `/tracks/${bai.trong}/ban-youtube`); assert.equal(t.data.videoId, 'ccccccccccc', t.chu);

@@ -11,20 +11,23 @@ import { CheckCircle2, Loader2, NotebookPen, RotateCcw, Sparkles, XCircle } from
 import { useAuthStore } from '@/store/authStore';
 import { usePro } from '@/hooks/usePro';
 import { bangHocApi, type KetQuaCau, type SoTayBai, type TuKiemBai } from '@/lib/bang-hoc-api';
+import { useNoi, type Noi } from '@/lib/noi';
 
-function loiCua(e: unknown): string {
+function loiCua(e: unknown, noi: Noi): string {
   const r = (e as { response?: { data?: { message?: string; error?: string | { message?: string } } } })?.response?.data;
   const m = r?.message ?? (typeof r?.error === 'string' ? r.error : r?.error?.message);
-  return m || (e instanceof Error ? e.message : 'Có lỗi xảy ra');
+  return m || (e instanceof Error ? e.message : noi('Có lỗi xảy ra', 'Something went wrong'));
 }
 
-const DONG: Array<{ k: keyof Omit<SoTayBai, 'capNhat'>; nhan: string; goiY: string; mono?: boolean }> = [
-  { k: 'hieuGi', nhan: '1 · Hiểu được gì', goiY: 'Một câu bằng lời của bạn: bài này dạy cái gì, để làm gì.' },
-  { k: 'maChot', nhan: '2 · Code / lệnh mấu chốt', goiY: 'Chép đúng một đoạn code hoặc lệnh quan trọng nhất.', mono: true },
-  { k: 'loiGap', nhan: '3 · Lỗi đã gặp + cách sửa', goiY: 'Lỗi bạn gặp khi tự gõ lại / phá thử — và bạn đã sửa thế nào.' },
+const DONG: Array<{ k: keyof Omit<SoTayBai, 'capNhat'>; nhan: [string, string]; goiY: [string, string]; mono?: boolean }> = [
+  { k: 'hieuGi', nhan: ['1 · Hiểu được gì', '1 · What you understood'], goiY: ['Một câu bằng lời của bạn: bài này dạy cái gì, để làm gì.', 'One sentence in your own words: what this lesson teaches and what it is for.'] },
+  { k: 'maChot', nhan: ['2 · Code / lệnh mấu chốt', '2 · Key code or command'], goiY: ['Chép đúng một đoạn code hoặc lệnh quan trọng nhất.', 'Copy the single most important snippet or command.'], mono: true },
+  { k: 'loiGap', nhan: ['3 · Lỗi đã gặp + cách sửa', '3 · Error you hit and how you fixed it'], goiY: ['Lỗi bạn gặp khi tự gõ lại / phá thử — và bạn đã sửa thế nào.', 'An error you hit while retyping or breaking the code, and how you fixed it.'] },
 ];
 
 export default function SoTayTuKiem({ lessonId }: { lessonId: number }) {
+  const noi = useNoi();
+  const noiRef = useRef(noi); noiRef.current = noi; // đổi ngôn ngữ không được tải lại sổ đang gõ dở
   const dangNhap = useAuthStore((s) => s.isAuthenticated);
   // Chỉ admin (chủ web) — cùng luật với /bang-hoc (03/12).
   const laAdmin = usePro().status.isAdmin;
@@ -55,7 +58,7 @@ export default function SoTayTuKiem({ lessonId }: { lessonId: number }) {
       if (huy) return;
       setSoTay(d.soTay); setTuKiem(d.tuKiem);
       if (d.tuKiem?.ketQua) setTraLoi(d.tuKiem.ketQua.map((k) => k.traLoi));
-    }).catch((e) => { if (!huy) setLoi(loiCua(e)); });
+    }).catch((e) => { if (!huy) setLoi(loiCua(e, noiRef.current)); });
     return () => { huy = true; };
   }, [thay, lessonId]);
 
@@ -76,13 +79,13 @@ export default function SoTayTuKiem({ lessonId }: { lessonId: number }) {
   const taoCau = async () => {
     setBan('tao'); setLoi('');
     try { const r = await bangHocApi.taoCauHoi(lessonId); setTuKiem({ cauHoi: r.cauHoi, ketQua: null, datLuc: null }); }
-    catch (e) { setLoi(loiCua(e)); }
+    catch (e) { setLoi(loiCua(e, noi)); }
     finally { setBan(''); }
   };
   const cham = async () => {
     setBan('cham'); setLoi('');
     try { const r = await bangHocApi.cham(lessonId, traLoi); setTuKiem({ cauHoi: r.cauHoi, ketQua: r.ketQua, datLuc: r.datLuc }); }
-    catch (e) { setLoi(loiCua(e)); }
+    catch (e) { setLoi(loiCua(e, noi)); }
     finally { setBan(''); }
   };
   const ketQua: KetQuaCau[] | null = tuKiem?.ketQua ?? null;
@@ -93,25 +96,25 @@ export default function SoTayTuKiem({ lessonId }: { lessonId: number }) {
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <NotebookPen className="h-5 w-5 text-neon-violet" />
-          <h3 className="font-semibold text-text-primary">Sổ tay 3 dòng của bài</h3>
+          <h3 className="font-semibold text-text-primary">{noi('Sổ tay 3 dòng của bài', 'Three-line notebook')}</h3>
         </div>
         <span className="text-[11px] text-text-muted">
-          {luu === 'dang' ? 'Đang lưu…' : luu === 'xong' ? 'Đã lưu' : luu === 'loi' ? 'Chưa lưu được — gõ tiếp để thử lại' : 'Tự lưu khi bạn gõ'}
-          {' · '}<Link href="/bang-hoc?tab=so-tay" className="hover:underline">Xem cả sổ tay</Link>
+          {luu === 'dang' ? noi('Đang lưu…', 'Saving…') : luu === 'xong' ? noi('Đã lưu', 'Saved') : luu === 'loi' ? noi('Chưa lưu được — gõ tiếp để thử lại', 'Not saved. Keep typing to try again') : noi('Tự lưu khi bạn gõ', 'Saves as you type')}
+          {' · '}<Link href="/bang-hoc?tab=so-tay" className="hover:underline">{noi('Xem cả sổ tay', 'Open the whole notebook')}</Link>
         </span>
       </div>
       {!soTay ? (
-        <p className="text-sm text-text-muted">{loi || 'Đang tải…'}</p>
+        <p className="text-sm text-text-muted">{loi || noi('Đang tải…', 'Loading…')}</p>
       ) : (
         <div className="space-y-2">
           {DONG.map((d) => (
             <label key={d.k} className="block">
-              <span className="text-xs font-medium text-text-primary">{d.nhan}</span>
+              <span className="text-xs font-medium text-text-primary">{noi(...d.nhan)}</span>
               <textarea
                 value={soTay[d.k]}
                 maxLength={4000}
                 rows={d.mono ? 3 : 2}
-                placeholder={d.goiY}
+                placeholder={noi(...d.goiY)}
                 onChange={(e) => { daSua.current = true; setSoTay({ ...soTay, [d.k]: e.target.value }); }}
                 className={`mt-1 w-full resize-y rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-neon-violet ${d.mono ? 'font-mono text-[13px]' : ''}`}
               />
@@ -122,16 +125,16 @@ export default function SoTayTuKiem({ lessonId }: { lessonId: number }) {
 
       <div className="mt-5 border-t border-[var(--border-color)] pt-4">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-semibold text-text-primary">3 câu tự kiểm</h3>
-          {tuKiem?.datLuc && <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600"><CheckCircle2 size={14} /> Đã đạt cả 3 câu</span>}
+          <h3 className="font-semibold text-text-primary">{noi('3 câu tự kiểm', '3 self-check questions')}</h3>
+          {tuKiem?.datLuc && <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600"><CheckCircle2 size={14} /> {noi('Đã đạt cả 3 câu', 'All 3 passed')}</span>}
         </div>
         {soTay && !tuKiem && (
           <div>
-            <p className="mb-2 text-sm text-text-muted">Học xong (đã tự gõ lại + phá thử) thì làm 3 câu này. Bài chỉ tính là hiểu khi đạt cả 3.</p>
+            <p className="mb-2 text-sm text-text-muted">{noi('Học xong (đã tự gõ lại + phá thử) thì làm 3 câu này. Bài chỉ tính là hiểu khi đạt cả 3.', 'Answer these after you have retyped and tested the code yourself. The lesson counts as understood when all 3 pass.')}</p>
             <button type="button" onClick={taoCau} disabled={ban !== ''}
               className="inline-flex items-center gap-1.5 rounded-lg bg-neon-violet px-3 py-1.5 text-sm font-medium text-white disabled:opacity-60">
               {ban === 'tao' ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
-              {ban === 'tao' ? 'AI đang đọc bài và ra câu hỏi…' : 'Tạo câu tự kiểm'}
+              {ban === 'tao' ? noi('AI đang đọc bài và ra câu hỏi…', 'AI is reading the lesson and writing questions…') : noi('Tạo câu tự kiểm', 'Create self-check questions')}
             </button>
           </div>
         )}
@@ -146,24 +149,24 @@ export default function SoTayTuKiem({ lessonId }: { lessonId: number }) {
                     value={traLoi[i] ?? ''}
                     maxLength={3000}
                     rows={3}
-                    placeholder="Tự viết bằng lời của bạn — không chép bài."
+                    placeholder={noi('Tự viết bằng lời của bạn — không chép bài.', 'Write in your own words. Do not copy the lesson.')}
                     onChange={(e) => setTraLoi((t) => t.map((x, j) => (j === i ? e.target.value : x)))}
                     className="mt-2 w-full resize-y rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-neon-violet"
                   />
                   {k && (
                     <div className={`mt-2 flex items-start gap-1.5 text-sm ${k.dat ? 'text-emerald-600' : 'text-amber-600'}`}>
                       {k.dat ? <CheckCircle2 size={16} className="mt-0.5 shrink-0" /> : <XCircle size={16} className="mt-0.5 shrink-0" />}
-                      <span><b>{k.dat ? 'Đạt.' : 'Chưa đạt.'}</b> {k.nhanXet}</span>
+                      <span><b>{k.dat ? noi('Đạt.', 'Passed.') : noi('Chưa đạt.', 'Not yet.')}</b> {k.nhanXet}</span>
                     </div>
                   )}
-                  {k && c.yChinh && <p className="mt-1 text-xs text-text-muted">Ý phải có: {c.yChinh}</p>}
+                  {k && c.yChinh && <p className="mt-1 text-xs text-text-muted">{noi('Ý phải có', 'Key points')}: {c.yChinh}</p>}
                 </div>
               );
             })}
             <button type="button" onClick={cham} disabled={ban !== '' || traLoi.some((t) => t.trim().length < 10)}
               className="inline-flex items-center gap-1.5 rounded-lg bg-neon-violet px-3 py-1.5 text-sm font-medium text-white disabled:opacity-60">
               {ban === 'cham' ? <Loader2 size={14} className="animate-spin" /> : ketQua ? <RotateCcw size={14} /> : <CheckCircle2 size={14} />}
-              {ban === 'cham' ? 'AI đang chấm…' : ketQua ? (datHet ? 'Chấm lại' : 'Sửa rồi chấm lại') : 'Chấm'}
+              {ban === 'cham' ? noi('AI đang chấm…', 'AI is grading…') : ketQua ? (datHet ? noi('Chấm lại', 'Grade again') : noi('Sửa rồi chấm lại', 'Revise and grade again')) : noi('Chấm', 'Grade')}
             </button>
           </div>
         )}

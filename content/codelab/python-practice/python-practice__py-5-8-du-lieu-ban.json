@@ -1,0 +1,292 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-5-8-du-lieu-ban",
+  "lesson": {
+    "course": "python",
+    "slug": "py-5-8-du-lieu-ban"
+  },
+  "exercises": [
+    {
+      "title": "Equal on the screen, different for the computer",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "unicodedata",
+        "NFC",
+        "casefold"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The office is sure: “the customer is in the list, I can see her!” The program does not find her.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>clean(text)</code>: normal form NFC, without the characters <code>\\u200b \\u200c \\u200d \\u2060 \\ufeff</code>, and every run of white space (also <code>\\u00a0</code> and line ends) as one space, none at the ends.</li>\n  <li><code>match(wanted, found)</code> compares two lists of names after cleaning, without regard to capital letters. It returns a dict: each text of <code>wanted</code> → the <strong>original</strong> text in <code>found</code>, or <code>None</code>.</li>\n  <li>If several texts in <code>found</code> are the same name, the first one counts.</li>\n</ul>",
+      "problemHtmlVi": "<p>Văn phòng quả quyết: “khách có trong danh sách mà, tôi nhìn thấy đây này!” Còn chương trình thì không tìm ra.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>clean(text)</code>: dạng chuẩn NFC, bỏ các ký tự <code>\\u200b \\u200c \\u200d \\u2060 \\ufeff</code>, mọi đoạn khoảng trắng (kể cả <code>\\u00a0</code> và xuống dòng) thành một dấu cách, hai đầu không có dấu cách.</li>\n  <li><code>match(wanted, found)</code> so hai danh sách tên sau khi làm sạch, không phân biệt hoa thường. Trả về dict: mỗi chuỗi trong <code>wanted</code> → chuỗi <strong>nguyên gốc</strong> trong <code>found</code>, hoặc <code>None</code>.</li>\n  <li>Nếu trong <code>found</code> có nhiều chuỗi cùng một tên thì lấy chuỗi đầu tiên.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "clean(\"  SM-\\u200b001\\u00a0 \\n x\")",
+          "output": "'SM-001 x'"
+        },
+        {
+          "input": "match([\"Lê Thị Hoa\", \"An\"], [\"LÊ  THỊ HOA\", \"Bình\"])",
+          "output": "{'Lê Thị Hoa': 'LÊ  THỊ HOA', 'An': None}"
+        },
+        {
+          "input": "clean(\"Hue\\u0302\\u0301\") == \"Hu\\u1ebf\", len(clean(\"Hue\\u0302\\u0301\"))",
+          "output": "(True, 3)"
+        }
+      ],
+      "hintsJson": [
+        "<code>text.split()</code> without an argument already knows <code>\\u00a0</code>, tabs and line ends.|||<code>text.split()</code> không đối số vốn đã biết <code>\\u00a0</code>, tab và xuống dòng.",
+        "Build a dict “cleaned → original” once, and look up in it.|||Dựng một lần dict “đã làm sạch → bản gốc”, rồi tra trong đó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def clean(text):\n    return text.strip()\n\n\ndef match(wanted, found):\n    return {text: text if text in found else None for text in wanted}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import unicodedata\n\nINVISIBLE = \"\\u200b\\u200c\\u200d\\u2060\\ufeff\"\n\n\ndef clean(text):\n    text = unicodedata.normalize(\"NFC\", text)\n    text = \"\".join(ch for ch in text if ch not in INVISIBLE)\n    return \" \".join(text.split())\n\n\ndef match(wanted, found):\n    ours = {}\n    for text in found:\n        ours.setdefault(clean(text).casefold(), text)\n    return {text: ours.get(clean(text).casefold()) for text in wanted}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Compare cleaned texts, show the original ones. The dict makes the search fast as well: one pass over each list instead of comparing each with each.</p>",
+      "solutionExplanationHtmlVi": "<p>So bằng chuỗi đã làm sạch, hiện ra chuỗi gốc. Dict còn làm việc tìm nhanh hơn: mỗi danh sách đi qua một lần, không phải so từng cặp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "clean(\"  SM-\\u200b001\\u00a0 \\n x\")",
+            "goi": "clean(\"  SM-\\u200b001\\u00a0 \\n x\")",
+            "mongDoi": "'SM-001 x'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": "match([\"Lê Thị Hoa\", \"An\"], [\"LÊ  THỊ HOA\", \"Bình\"])",
+            "goi": "match([\"Lê Thị Hoa\", \"An\"], [\"LÊ  THỊ HOA\", \"Bình\"])",
+            "mongDoi": "{'Lê Thị Hoa': 'LÊ  THỊ HOA', 'An': None}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "letters and accents in pieces",
+              "vi": "chữ và dấu nằm rời"
+            },
+            "goi": "clean(\"Hue\\u0302\\u0301\") == \"Hu\\u1ebf\", len(clean(\"Hue\\u0302\\u0301\"))",
+            "mongDoi": "(True, 3)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the original comes back",
+              "vi": "trả về bản gốc"
+            },
+            "goi": "ascii(match([\"Huế\"], [\"\\ufeffHue\\u0302\\u0301\\u00a0\"])[\"Huế\"])",
+            "an": true,
+            "mongDoi": "\"'\\\\ufeffHue\\\\u0302\\\\u0301\\\\xa0'\""
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the first of several",
+              "vi": "chuỗi đầu trong nhiều chuỗi"
+            },
+            "goi": "match([\"an\"], [\"AN\", \"An \", \"an\"])",
+            "mongDoi": "{'an': 'AN'}",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing left",
+              "vi": "không còn gì"
+            },
+            "goi": "[clean(\"\"), clean(\"\\u200b\"), clean(\"a\\tb\")]",
+            "an": true,
+            "mongDoi": "['', '', 'a b']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "accents stay important",
+              "vi": "dấu vẫn phải khớp"
+            },
+            "goi": "match([\"Đỗ Huy\"], [\"ĐỖ HUY\", \"Do Huy\"])",
+            "an": true,
+            "mongDoi": "{'Đỗ Huy': 'ĐỖ HUY'}"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>strip()</code> only: the character in the middle of the code stays.|||Chỉ <code>strip()</code>: ký tự nằm giữa mã vẫn còn."
+        },
+        {
+          "loi": "Removing accents to find more: “Hòa” and “Hoa” are two customers.|||Bỏ dấu để tìm được nhiều hơn: “Hòa” và “Hoa” là hai khách khác nhau."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Did Excel change this table?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "isinstance",
+        "set",
+        "data quality"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>On a computer with US settings <code>135.000</code> became the number 135 and <code>03/12/2026</code> became 12 March. No program can turn it back, but yours can notice it and ask before 200 wrong rows are booked.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>doubts(cells)</code> receives <code>(day, amount)</code> for each row, as <code>openpyxl</code> delivers them: days are <code>date</code> objects or texts, amounts are numbers or texts. It returns a list of doubts, in this order:</li>\n  <li><code>mixed days</code> if some days are dates and others are not.</li>\n  <li><code>day and month swapped?</code> if there are at least two <strong>different</strong> dates and all have the same day of the month (12/3, 12/4, 12/5).</li>\n  <li><code>row 2: amount 135</code> for each amount that is a <strong>number</strong> below 1,000 or with a fraction. Texts are not judged here.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trên máy để vùng kiểu Mỹ, <code>135.000</code> đã thành số 135 và <code>03/12/2026</code> đã thành ngày 12 tháng 3. Không chương trình nào đổi ngược lại được, nhưng chương trình của bạn có thể nhận ra và hỏi trước khi 200 dòng sai được ghi sổ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>doubts(cells)</code> nhận <code>(ngày, số tiền)</code> của từng dòng, đúng như <code>openpyxl</code> đưa ra: ngày là đối tượng <code>date</code> hoặc chuỗi, số tiền là số hoặc chuỗi. Hàm trả về list các điều đáng ngờ, theo thứ tự này:</li>\n  <li><code>mixed days</code> nếu có ngày là <code>date</code> mà có ngày thì không.</li>\n  <li><code>day and month swapped?</code> nếu có ít nhất hai ngày <code>date</code> <strong>khác nhau</strong> mà tất cả trùng số ngày trong tháng (12/3, 12/4, 12/5).</li>\n  <li><code>row 2: amount 135</code> cho mỗi số tiền là <strong>số</strong> mà nhỏ hơn 1.000 hoặc có phần lẻ. Chuỗi thì không xét ở đây.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from datetime import date\ndoubts([(date(2026, 3, 12), 135), (\"25/12/2026\", \"1.250.000\"), (date(2026, 4, 12), 45000)])",
+          "output": "['mixed days', 'day and month swapped?', 'row 1: amount 135']"
+        },
+        {
+          "input": "from datetime import date\ndoubts([(date(2026, 12, 3), 135000), (date(2026, 12, 4), 1000)])",
+          "output": "[]"
+        },
+        {
+          "input": "from datetime import date\ndoubts([(date(2026, 12, 3), 12345.6), (date(2026, 12, 4), 999)])",
+          "output": "['row 1: amount 12345.6', 'row 2: amount 999']"
+        }
+      ],
+      "hintsJson": [
+        "<code>isinstance(day, date)</code> tells dates from texts.|||<code>isinstance(day, date)</code> phân biệt ngày với chuỗi.",
+        "A set shows how many <strong>different</strong> values there are: <code>len({d.day for d in days})</code>.|||Set cho biết có bao nhiêu giá trị <strong>khác nhau</strong>: <code>len({d.day for d in days})</code>.",
+        "<code>amount % 1</code> is 0 for whole numbers.|||<code>amount % 1</code> bằng 0 với số nguyên."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from datetime import date\n\n\ndef doubts(cells):\n    found = []\n    for number, (day, amount) in enumerate(cells):\n        if amount < 1000:\n            found.append(f\"row {number}: amount {amount}\")\n    return found\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from datetime import date\n\n\ndef doubts(cells):\n    found = []\n    real = [day for day, _ in cells if isinstance(day, date)]\n    if 0 < len(real) < len(cells):\n        found.append(\"mixed days\")\n    if len(set(real)) > 1 and len({day.day for day in real}) == 1:\n        found.append(\"day and month swapped?\")\n    for number, (_, amount) in enumerate(cells, start=1):\n        if isinstance(amount, (int, float)) and (amount < 1000 or amount % 1):\n            found.append(f\"row {number}: amount {amount}\")\n    return found\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One cell proves nothing, a column does. The function collects reasons and leaves the decision to people: it does not change a single value.</p>",
+      "solutionExplanationHtmlVi": "<p>Một ô không chứng minh được gì, cả cột thì có. Hàm chỉ gom lý do và để con người quyết định: không đổi giá trị nào cả.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "doubts([(date(2026, 3, 12), 135), (\"25/12/2026\", \"1.250.000\"), (date(2026, 4, 12), 45000)])",
+            "goi": "doubts([(date(2026, 3, 12), 135), (\"25/12/2026\", \"1.250.000\"), (date(2026, 4, 12), 45000)])",
+            "truoc": "from datetime import date",
+            "mongDoi": "['mixed days', 'day and month swapped?', 'row 1: amount 135']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a healthy table",
+              "vi": "bảng lành lặn"
+            },
+            "goi": "doubts([(date(2026, 12, 3), 135000), (date(2026, 12, 4), 1000)])",
+            "truoc": "from datetime import date",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a fraction and a small number",
+              "vi": "số lẻ và số nhỏ"
+            },
+            "goi": "doubts([(date(2026, 12, 3), 12345.6), (date(2026, 12, 4), 999)])",
+            "truoc": "from datetime import date",
+            "mongDoi": "['row 1: amount 12345.6', 'row 2: amount 999']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "twice the same day is normal",
+              "vi": "hai lần cùng một ngày là bình thường"
+            },
+            "goi": "doubts([(date(2026, 12, 3), 5000), (date(2026, 12, 3), 5000)])",
+            "truoc": "from datetime import date",
+            "mongDoi": "[]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "only texts",
+              "vi": "toàn chuỗi"
+            },
+            "goi": "doubts([(\"03/12/2026\", \"135\"), (\"04/12/2026\", \"50\")])",
+            "an": true,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing and one row",
+              "vi": "không có gì và một dòng"
+            },
+            "goi": "doubts([]), doubts([(date(2026, 3, 12), 5000)])",
+            "truoc": "from datetime import date",
+            "an": true,
+            "mongDoi": "([], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one other day clears the suspicion",
+              "vi": "một ngày khác là hết nghi"
+            },
+            "goi": "doubts([(date(2026, 3, 12), 5000.0), (date(2026, 4, 12), 5000), (date(2026, 5, 13), 5000)])",
+            "truoc": "from datetime import date",
+            "an": true,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Comparing a text with 1000: TypeError.|||So chuỗi với 1000: TypeError."
+        },
+        {
+          "loi": "Repairing it at once with <code>amount * 1000</code>: a real 500 dong becomes half a million.|||Sửa luôn bằng <code>amount * 1000</code>: 500 đồng thật thành nửa triệu."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

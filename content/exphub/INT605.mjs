@@ -40,7 +40,7 @@ docker stop elearning-db && docker rm elearning-db`,
         language: 'bash',
         code: `npx create-next-app@latest elearning --ts --app --eslint
 cd elearning
-npm install prisma @prisma/client next-auth zod
+npm install prisma@6 @prisma/client@6 next-auth zod
 npx prisma init --datasource-provider postgresql
 
 # .env: DATABASE_URL="postgresql://postgres:elearning@localhost:5432/elearning"

@@ -169,7 +169,7 @@ model DailyStat {
         'docker run -d --name url-pg -e POSTGRES_PASSWORD=dev \\\n'
         + '  -e POSTGRES_DB=shortener -p 127.0.0.1:5432:5432 postgres:16\n'
         + 'docker run -d --name url-redis -p 127.0.0.1:6379:6379 redis:7-alpine\n\n'
-        + 'npm init -y && npm i express prisma @prisma/client ioredis nanoid\n'
+        + 'npm init -y && npm i express prisma@6 @prisma/client@6 ioredis nanoid\n'
         + 'npm i -D typescript tsx @types/express @types/node',
       codeLang: 'bash',
     },

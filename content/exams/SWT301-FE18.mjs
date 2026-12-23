@@ -530,9 +530,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The earlier a fault is introduced, the more expensive it is to fix when found late; specifications are the earliest artifact here, so faults there are the most expensive.</p></div><div class=\"ml-vi\"><p>Lỗi được đưa vào càng sớm thì càng tốn kém khi phát hiện muộn; đặc tả là sản phẩm sớm nhất trong các lựa chọn nên lỗi ở đó tốn kém nhất.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The earlier a fault is made, the more work is built on top of it. A fault in the requirements spreads into the specification, design, code and tests, so it costs the most to fix.</p></div><div class=\"ml-vi\"><p>Lỗi sinh ra càng sớm thì càng nhiều thứ được xây lên trên nó. Lỗi ở yêu cầu lan sang đặc tả, thiết kế, mã và ca kiểm thử, nên sửa tốn nhất.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -963,7 +963,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>[stem có vẻ bị cắt/lỗi — dòng hiển thị là &#39;The vendor contractor to write the initial scripts&#39;; theo các phương án, câu hỏi đúng là: &#39;Which of the following is NOT a task/feature of a performance testing tool?&#39;]</p></div><div class=\"ml-vi\"><p>[đề bài có vẻ bị cắt/lỗi — dòng hiển thị là &#39;The vendor contractor to write the initial scripts&#39;; theo các phương án, câu hỏi đúng là: &#39;Điều nào sau đây KHÔNG phải là nhiệm vụ/đặc tính của công cụ kiểm thử hiệu năng?&#39;]</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>&quot;The vendor contractor to write the initial scripts&quot;<br/>(This broken sentence is all that the original paper shows. The options point to this question: a performance testing tool is used for all of the following EXCEPT…)</p></div><div class=\"ml-vi\"><p>&quot;The vendor contractor to write the initial scripts&quot;<br/>(Đề gốc chỉ in đúng câu bị lỗi này. Nhìn các phương án thì câu hỏi là: công cụ kiểm thử hiệu năng dùng cho mọi việc sau, NGOẠI TRỪ…)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE18/q40.png",
           "options": [
             {
@@ -985,7 +985,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>A performance testing tool generates load (many users/transactions) and measures response time and transaction rates; recovery testing is a reliability activity, not a performance-tool feature.</p></div><div class=\"ml-vi\"><p>Công cụ kiểm thử hiệu năng tạo tải (nhiều người dùng/giao dịch) và đo thời gian phản hồi cùng tốc độ giao dịch; kiểm thử phục hồi là hoạt động độ tin cậy, không phải đặc tính của công cụ hiệu năng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A performance testing tool simulates many users, generates many transactions, and measures response time and transaction rates. Recovery testing checks whether the system comes back after a failure; that is a different kind of test.</p></div><div class=\"ml-vi\"><p>Công cụ kiểm thử hiệu năng mô phỏng nhiều người dùng, sinh nhiều giao dịch, đo thời gian phản hồi và tốc độ giao dịch. Kiểm thử phục hồi (recovery testing) xem hệ thống có đứng dậy được sau sự cố không, đó là một loại kiểm thử khác.</p></div>"
         },
         {
           "kind": "MCQ",

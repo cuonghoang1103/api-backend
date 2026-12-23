@@ -416,12 +416,15 @@ export default {
             },
             {
               "text": "To describe a use case that includes other use cases|||Để mô tả một use case bao gồm các use case khác"
+            },
+            {
+              "text": "To describe functionality that is common to more than one use case|||Để mô tả chức năng chung của nhiều hơn một use case"
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>NOTE: only 3 options were visible in this cropped image (no D). An inclusion use case is typically factored out to isolate a lengthy/common portion of an interaction (via &lt;&lt;include&gt;&gt;), so B is the closest fit among the visible options; A is circular, and C actually describes the *including* use case rather than the included one, so its exact intended wording is uncertain.</p></div><div class=\"ml-vi\"><p>LƯU Ý: ảnh cắt chỉ hiển thị 3 phương án (không có D). Một inclusion use case thường được tách ra để cô lập phần tương tác DÀI/lặp lại giữa nhiều use case (qua &lt;&lt;include&gt;&gt;), nên B là lựa chọn phù hợp nhất trong các phương án hiển thị; A định nghĩa vòng vo, còn C thực ra mô tả use case &#39;bao gồm&#39; (including) chứ không phải use case &#39;được bao gồm&#39; (included), nên cách diễn đạt dự kiến ở đây chưa chắc chắn hoàn toàn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An inclusion use case holds the steps that several use cases share, so each of them can include it instead of repeating them (D). A only repeats the name. B is not a reason to split. C describes the base use case, the one that includes.</p><p>Option D: This option is missing in the original picture; it was added from the textbook (Gomaa, Software Modeling and Design, chapter 6, exercise 6, page 92, answer c).</p></div><div class=\"ml-vi\"><p>Inclusion use case chứa các bước mà nhiều use case dùng chung, để mỗi use case gộp vào thay vì viết lại (D). A chỉ lặp lại tên gọi. B không phải lý do để tách. C tả use case gốc, tức bên đi gộp.</p><p>Phương án D: Ảnh đề gốc thiếu phương án này; phần thêm lấy từ sách (Gomaa, Software Modeling and Design, chương 6, bài tập 6, trang 92, đáp án c).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -539,9 +542,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>In COMET object structuring, a coordinator object decides which of several (multiple instances of an) entity object to interact with — e.g. selecting a specific account object by account number. B describes a state-dependent control object instead (decision based on a state machine, not the definition of &#39;coordinator&#39;); A/C are too vague/generic.</p></div><div class=\"ml-vi\"><p>Trong cấu trúc đối tượng của COMET, coordinator object quyết định TƯƠNG TÁC VỚI ENTITY OBJECT NÀO trong số nhiều thực thể (vd chọn đúng đối tượng tài khoản theo số tài khoản). B lại mô tả state-dependent control object (quyết định dựa trên máy trạng thái, không phải định nghĩa của &#39;coordinator&#39;); A/C quá chung chung.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A coordinator object is an overall decision maker that decides the order of work for other objects, without a state machine. An object that decides by a state machine is a state-dependent control object. (Gomaa, Software Modeling and Design, chapter 8 exercises.)</p></div><div class=\"ml-vi\"><p>Coordinator object là đối tượng ra quyết định chung, sắp thứ tự việc cho các đối tượng khác mà không cần máy trạng thái. Đối tượng quyết định theo máy trạng thái là state-dependent control object. (Bài tập chương 8, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -853,7 +856,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>An architectural pattern is a recurring/reusable architectural solution applicable across many different systems. A describes one specific system&#39;s subsystem structure, B describes a concrete architecture instance (not a reusable pattern), and C describes a design pattern (smaller-grained, object-level).</p></div><div class=\"ml-vi\"><p>Một mẫu kiến trúc là một giải pháp kiến trúc LẶP LẠI/tái sử dụng được, áp dụng cho nhiều hệ thống khác nhau. A mô tả cấu trúc subsystem của một hệ thống cụ thể, B mô tả một thực thể kiến trúc cụ thể (không phải mẫu tái sử dụng), còn C mô tả design pattern (mức độ nhỏ hơn, mức đối tượng).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An architectural pattern is a recurring/reusable architectural solution applicable across many different systems. A describes one specific system&#39;s subsystem structure, B describes a concrete architecture instance (not a reusable pattern), and C describes a design pattern (smaller-grained, object-level).</p><p><strong>Note:</strong> The answer list printed in the textbook (Gomaa, chapter 12) gives &quot;the structure of the major subsystems of a system&quot;, while the glossary of the same book defines the term as a recurring architecture used in a variety of software applications. The marked answer follows the glossary.</p></div><div class=\"ml-vi\"><p>Một mẫu kiến trúc là một giải pháp kiến trúc LẶP LẠI/tái sử dụng được, áp dụng cho nhiều hệ thống khác nhau. A mô tả cấu trúc subsystem của một hệ thống cụ thể, B mô tả một thực thể kiến trúc cụ thể (không phải mẫu tái sử dụng), còn C mô tả design pattern (mức độ nhỏ hơn, mức đối tượng).</p><p><strong>Lưu ý:</strong> Bảng đáp án in trong sách (Gomaa, chương 12) chọn &quot;the structure of the major subsystems of a system&quot;, còn phần Glossary của chính sách định nghĩa là kiến trúc lặp lại, dùng trong nhiều ứng dụng. Đáp án chấm theo Glossary.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -899,9 +902,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A control subsystem is needed when a subsystem must control/sequence the EXECUTION OF OTHER SUBSYSTEMS — a system-level coordination role, broader in scope than controlling internal objects (A), I/O devices alone (B), or specifically client subsystems (C).</p></div><div class=\"ml-vi\"><p>Cần một control subsystem khi một subsystem phải điều khiển/tuần tự hóa VIỆC THỰC THI CỦA CÁC SUBSYSTEM KHÁC — vai trò điều phối ở mức hệ thống, phạm vi rộng hơn việc chỉ điều khiển đối tượng nội bộ (A), thiết bị I/O (B), hay riêng client subsystem (C).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A control subsystem controls a given part of the system: it receives input and controls the objects inside it, often with a state machine. Directing other subsystems is the job of a coordinator subsystem. (Gomaa, Software Modeling and Design, chapter 13 exercises.)</p></div><div class=\"ml-vi\"><p>Control subsystem điều khiển một phần của hệ thống: nhận dữ liệu vào và điều khiển các đối tượng bên trong nó, thường bằng máy trạng thái. Điều phối các subsystem khác là việc của coordinator subsystem. (Bài tập chương 13, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -947,9 +950,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>User interface objects and entity objects usually belong to different subsystems (a UI subsystem calls an entity/data subsystem&#39;s interface as a client), whereas the other pairings (control+coordinator, business logic+entity, I/O+state-dependent control) commonly collaborate closely enough to sit in the same subsystem.</p></div><div class=\"ml-vi\"><p>User interface object và entity object thường thuộc các subsystem KHÁC NHAU (một UI subsystem gọi giao diện của entity/data subsystem theo vai trò client), trong khi các cặp còn lại (control+coordinator, business logic+entity, I/O+state-dependent control) thường cộng tác đủ chặt chẽ để nằm trong cùng một subsystem.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Subsystems are split by separation of concerns: a coordinator directs several state-dependent control objects, so each controller sits in its own subsystem and the coordinator in another. The other pairs often work closely together in one subsystem. (Gomaa, Software Modeling and Design, chapter 13 exercises.)</p></div><div class=\"ml-vi\"><p>Subsystem được chia theo nguyên tắc tách mối quan tâm: coordinator điều phối nhiều state-dependent control object, nên mỗi bộ điều khiển nằm ở một subsystem, coordinator nằm ở subsystem khác. Các cặp còn lại thường làm việc sát nhau trong cùng một subsystem. (Bài tập chương 13, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",

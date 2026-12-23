@@ -141,10 +141,16 @@ const CHU_CAY: ReadonlyArray<readonly [string, ComponentType]> = [
   ['/cpu-lab', PhongLabWebPage],
   ['/os-lab', PhongLabWebPage],
   ['/net-lab', PhongLabWebPage],
+  ['/dev-lab', PhongLabWebPage],
   ['/exam/mo-phong', MoPhongWebPage],
+  ['/exam/phong', MoPhongWebPage],
   /* Học viện + Courses — cả cây là trang web (08/11/2026): `/academy/so-do-mon-hoc`, `/courses/:slug/learn`… */
   ['/academy', HocVienWebPage],
   ['/courses', HocVienWebPage],
+  /* Từ điển lệnh, Bộ công cụ, Khám phá: thêm vào bảng tuyến web mà quên ở đây nên trong app ra "Không tìm thấy" (23/12/2026). */
+  ['/tu-dien-lenh', HocVienWebPage],
+  ['/bo-cong-cu', HocVienWebPage],
+  ['/kham-pha', HocVienWebPage],
   ['/work', CtWorkPage],
   /* `/notes/graph` (Đồ thị liên kết) — ⌘K và trang chủ Sổ tay trỏ tới. Chỉ
      trang CON; `/notes` vẫn khớp chính xác ở `NATIVE_PAGES`. `NotesPage` tự
@@ -158,7 +164,8 @@ export function nativePageFor(path: string): ComponentType | undefined {
   /* Phòng thi là màn NATIVE (không thuộc cây web) nhưng có trang con:
      `/exam/:id` (đề / đang thi) và `/exam/attempt/:id` (kết quả) — 04/10/2026.
      `PhongThiPage` tự rẽ theo `route`. */
-  // …trừ `/exam/mo-phong/**` (Phòng thi mô phỏng) — cây web, xem MoPhongWebPage.
+  // …trừ `/exam/mo-phong/**`, `/exam/phong/**` và trang môn `/exam/<mã môn>` (bắt đầu bằng chữ) — cây web, xem MoPhongWebPage.
+  if (/^\/exam\/(?!attempt\/)[A-Za-z]/.test(path) && !thuocCayWeb(path)) return MoPhongWebPage;
   if (path.startsWith('/exam/') && !thuocCayWeb(path)) return PhongThiPage;
   /* `/games/<slug>` — chơi một game (TroChoiPage tự rẽ theo route), 05/10/2026. */
   if (path.startsWith('/games/')) return TroChoiPage;

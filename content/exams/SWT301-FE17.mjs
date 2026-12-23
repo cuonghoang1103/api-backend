@@ -66,9 +66,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Marked answer is D. (Note: standard ISTQB key for this classic question is B &#39;Auditing conformance to ISO9001&#39;, since D is status accounting — part of CM. The image shows D marked.)</p></div><div class=\"ml-vi\"><p>Đáp án được đánh dấu là D. (Lưu ý: đáp án chuẩn ISTQB cho câu kinh điển này thường là B &#39;Kiểm toán tuân thủ ISO9001&#39;, vì D là kế toán trạng thái — vốn thuộc quản lý cấu hình. Ảnh đánh dấu D.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Configuration management covers identification of items and versions, controlled library access, records of changes over time and status accounting. Auditing against ISO 9001 checks the quality system of a company, which is quality assurance work.</p></div><div class=\"ml-vi\"><p>Quản lý cấu hình gồm định danh mục và phiên bản, kiểm soát truy cập kho, ghi lại thay đổi theo thời gian và báo cáo trạng thái. Đánh giá theo ISO 9001 là kiểm hệ thống chất lượng của công ty, thuộc đảm bảo chất lượng.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -167,16 +167,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE17/q7.png",
           "options": [
             {
-              "text": "Login Browse Basket Checkout Basket Logout.|||Login Browse Basket Checkout Basket Logout."
+              "text": "Login Browse Basket Checkout Basket Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Thanh toán, Giỏ hàng, Đăng xuất (Login Browse Basket Checkout Basket Logout)."
             },
             {
-              "text": "Login Browse Basket Browse Basket Checkout Pay Logout.|||Login Browse Basket Browse Basket Checkout Pay Logout."
+              "text": "Login Browse Basket Browse Basket Checkout Pay Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Xem hàng, Giỏ hàng, Thanh toán, Trả tiền, Đăng xuất (Login Browse Basket Browse Basket Checkout Pay Logout)."
             },
             {
-              "text": "Login Browse Basket Checkout Pay Logout.|||Login Browse Basket Checkout Pay Logout."
+              "text": "Login Browse Basket Checkout Pay Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Thanh toán, Trả tiền, Đăng xuất (Login Browse Basket Checkout Pay Logout)."
             },
             {
-              "text": "Login Browse Basket Checkout Basket Checkout Pay Logout.|||Login Browse Basket Checkout Basket Checkout Pay Logout."
+              "text": "Login Browse Basket Checkout Basket Checkout Pay Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Thanh toán, Giỏ hàng, Thanh toán, Trả tiền, Đăng xuất (Login Browse Basket Checkout Basket Checkout Pay Logout)."
             }
           ],
           "correctIndexes": [
@@ -475,7 +475,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>The vendor contractor to write the initial scripts — a performance/load test tool would be used for all of the following EXCEPT:</p></div><div class=\"ml-vi\"><p>Nhà thầu cung cấp viết các kịch bản ban đầu — một công cụ test hiệu năng/tải sẽ dùng cho tất cả những việc sau NGOẠI TRỪ:</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>&quot;The vendor contractor to write the initial scripts&quot;<br/>(This broken sentence is all that the original paper shows. The options point to this question: a performance testing tool is used for all of the following EXCEPT…)</p></div><div class=\"ml-vi\"><p>&quot;The vendor contractor to write the initial scripts&quot;<br/>(Đề gốc chỉ in đúng câu bị lỗi này. Nhìn các phương án thì câu hỏi là: công cụ kiểm thử hiệu năng dùng cho mọi việc sau, NGOẠI TRỪ…)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE17/q20.png",
           "options": [
             {
@@ -497,7 +497,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Response time, transaction rates, simulating users and generating transactions are performance-tool tasks; recovery testing is the odd one out. (Stem appears garbled/mismatched.)</p></div><div class=\"ml-vi\"><p>Đo thời gian phản hồi, tốc độ giao dịch, mô phỏng người dùng và sinh giao dịch là việc của công cụ hiệu năng; kiểm thử khôi phục là ngoại lệ. (Đề có vẻ bị cắt/lệch.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A performance testing tool simulates many users, generates many transactions, and measures response time and transaction rates. Recovery testing checks whether the system comes back after a failure; that is a different kind of test.</p></div><div class=\"ml-vi\"><p>Công cụ kiểm thử hiệu năng mô phỏng nhiều người dùng, sinh nhiều giao dịch, đo thời gian phản hồi và tốc độ giao dịch. Kiểm thử phục hồi (recovery testing) xem hệ thống có đứng dậy được sau sự cố không, đó là một loại kiểm thử khác.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1289,10 +1289,10 @@ export default {
               "text": "Plan, Do, Correct, Act|||Plan, Do, Correct, Act"
             },
             {
-              "text": "Plan, Debug, Check, Act|||Plan, Debug, Check, Act"
+              "text": "Plan, Debug, Check, Act|||Lập kế hoạch (Plan), Gỡ lỗi (Debug), Kiểm tra (Check), Hành động (Act)"
             },
             {
-              "text": "Plan, Do, Check, Accept|||Plan, Do, Check, Accept"
+              "text": "Plan, Do, Check, Accept|||Lập kế hoạch (Plan), Thực hiện (Do), Kiểm tra (Check), Chấp nhận (Accept)"
             }
           ],
           "correctIndexes": [

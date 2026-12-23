@@ -58,6 +58,7 @@ import {
 } from '@/components/courses/chuong-trinh/chu';
 import type { CHU_KHOA } from '@/components/courses/chuong-trinh/chuKhoa';
 import { AnhDaiDien } from '@/components/ui/AnhDaiDien';
+import { AnhNguoiDung, TenNguoiDung, docMuc } from '@/components/nguoi-dung';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { cn, pickLang } from '@/lib/utils';
@@ -866,14 +867,10 @@ export default function TrangKhoaV2({
                     {reviews.map((review) => (
                       <li key={review.id} className="py-4 first:pt-0 last:pb-0">
                         <div className="flex items-center gap-3">
-                          <AnhDaiDien
-                            src={review.userAvatar}
-                            ten={review.userFullName}
-                            className="h-9 w-9"
-                          />
+                          <AnhNguoiDung src={review.userAvatar} ten={review.userFullName} co={36} muc={docMuc(review)} tinh={review.tinh} anDau />
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-ct-sm font-medium text-ct-text">
-                              {review.userFullName}
+                            <p className="text-ct-sm font-medium text-ct-text">
+                              <TenNguoiDung ten={review.userFullName} muc={docMuc(review)} tinh={review.tinh} />
                             </p>
                             <div
                               className="mt-0.5 flex items-center gap-0.5"

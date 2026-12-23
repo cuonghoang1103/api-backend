@@ -1,0 +1,52 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs. Slug bài ⇒ phần slide đặt trước bài đọc (bài chưa có slide thì không có ở đây). */
+import py_00_1 from './py-00-1.mjs';
+import py_00_2 from './py-00-2.mjs';
+import py_00_3 from './py-00-3.mjs';
+import py_01_1 from './py-01-1.mjs';
+import py_01_2 from './py-01-2.mjs';
+import py_01_3 from './py-01-3.mjs';
+import py_01_4 from './py-01-4.mjs';
+import py_01_5 from './py-01-5.mjs';
+import py_02_1 from './py-02-1.mjs';
+import py_02_2 from './py-02-2.mjs';
+import py_02_3 from './py-02-3.mjs';
+import py_02_4 from './py-02-4.mjs';
+import py_02_5 from './py-02-5.mjs';
+import py_03_1 from './py-03-1.mjs';
+import py_03_2 from './py-03-2.mjs';
+import py_03_3 from './py-03-3.mjs';
+import py_03_4 from './py-03-4.mjs';
+import py_03_5 from './py-03-5.mjs';
+import py_04_1 from './py-04-1.mjs';
+import py_04_2 from './py-04-2.mjs';
+import py_04_3 from './py-04-3.mjs';
+import py_04_4 from './py-04-4.mjs';
+import py_04_5 from './py-04-5.mjs';
+import py_04_6 from './py-04-6.mjs';
+
+export const GIANG = {
+  'py-0-1-cai-dat': py_00_1,
+  'py-0-2-script-dau-tien': py_00_2,
+  'py-0-3-js-sang-python': py_00_3,
+  'py-1-1-kieu-du-lieu': py_01_1,
+  'py-1-2-chuoi': py_01_2,
+  'py-1-3-dieu-kien': py_01_3,
+  'py-1-4-vong-lap': py_01_4,
+  'py-1-5-lab': py_01_5,
+  'py-2-1-ham': py_02_1,
+  'py-2-2-scope': py_02_2,
+  'py-2-3-module': py_02_3,
+  'py-2-4-package': py_02_4,
+  'py-2-5-lab': py_02_5,
+  'py-3-1-list-tuple': py_03_1,
+  'py-3-2-dict-set': py_03_2,
+  'py-3-3-comprehension': py_03_3,
+  'py-3-4-iterator-generator': py_03_4,
+  'py-3-5-lab': py_03_5,
+  'py-4-1-class-co-ban': py_04_1,
+  'py-4-2-ke-thua': py_04_2,
+  'py-4-3-dataclass': py_04_3,
+  'py-4-4-dunder': py_04_4,
+  'py-4-5-pydantic': py_04_5,
+  'py-4-6-lab': py_04_6,
+};

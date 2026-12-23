@@ -163,16 +163,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE3/q7.png",
           "options": [
             {
-              "text": "React Native renders components using HTML markup|||React Native renders components using HTML markup"
+              "text": "React Native renders components using HTML markup|||React Native render component bằng thẻ HTML"
             },
             {
-              "text": "React Native renders components using platform-specific native components|||React Native renders components using platform-specific native components"
+              "text": "React Native renders components using platform-specific native components|||React Native render component bằng các component gốc của từng nền tảng"
             },
             {
-              "text": "React Native renders components using virtual DOM|||React Native renders components using virtual DOM"
+              "text": "React Native renders components using virtual DOM|||React Native render component bằng virtual DOM"
             },
             {
-              "text": "React Native renders components using Canvas API|||React Native renders components using Canvas API"
+              "text": "React Native renders components using Canvas API|||React Native render component bằng Canvas API"
             }
           ],
           "correctIndexes": [
@@ -187,16 +187,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE3/q8.png",
           "options": [
             {
-              "text": "By using a ScrollView component with a map function to render each item|||By using a ScrollView component with a map function to render each item"
+              "text": "By using a ScrollView component with a map function to render each item|||Dùng component ScrollView cùng hàm map để render từng phần tử"
             },
             {
-              "text": "By defining a custom renderItem function and passing it to the FlatList component|||By defining a custom renderItem function and passing it to the FlatList component"
+              "text": "By defining a custom renderItem function and passing it to the FlatList component|||Định nghĩa hàm renderItem riêng rồi truyền vào component FlatList"
             },
             {
-              "text": "By manually iterating over the list of items and rendering each item individually|||By manually iterating over the list of items and rendering each item individually"
+              "text": "By manually iterating over the list of items and rendering each item individually|||Tự duyệt qua danh sách và render từng phần tử một"
             },
             {
-              "text": "By using a ListView component provided by third-party libraries|||By using a ListView component provided by third-party libraries"
+              "text": "By using a ListView component provided by third-party libraries|||Dùng component ListView của thư viện bên thứ ba"
             }
           ],
           "correctIndexes": [
@@ -283,16 +283,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE3/q12.png",
           "options": [
             {
-              "text": "To display a list of items in a grid layout|||To display a list of items in a grid layout"
+              "text": "To display a list of items in a grid layout|||Để hiển thị danh sách item theo dạng lưới (grid)"
             },
             {
-              "text": "To display large quantities of scrollable content|||To display large quantities of scrollable content"
+              "text": "To display large quantities of scrollable content|||Để hiển thị lượng lớn nội dung có thể cuộn (scroll)"
             },
             {
-              "text": "To create a carousel of images|||To create a carousel of images"
+              "text": "To create a carousel of images|||Để tạo carousel ảnh"
             },
             {
-              "text": "To manage state within the component|||To manage state within the component"
+              "text": "To manage state within the component|||Để quản lý state bên trong component"
             }
           ],
           "correctIndexes": [
@@ -313,10 +313,10 @@ export default {
               "text": "It renders the component&#39;s UI|||It renders the component&#39;s UI"
             },
             {
-              "text": "It handles user input events|||It handles user input events"
+              "text": "It handles user input events|||Nó xử lý các sự kiện nhập liệu của người dùng"
             },
             {
-              "text": "It performs data fetching operations|||It performs data fetching operations"
+              "text": "It performs data fetching operations|||Nó thực hiện việc lấy dữ liệu"
             }
           ],
           "correctIndexes": [
@@ -373,7 +373,8 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The original scanned question text is garbled (&#39;before the dedication when new buildings or circuits are adopted&#39;) — likely a poor scan/OCR or awkward translation of the source material for &#39;before the update, when new props/state are received&#39;. Of the options, componentShouldMount() and componentUpdate() are not real React lifecycle methods at all (distractors). Between the two real methods, componentWillUpdate() is called immediately before re-rendering when new props/state have been received (after shouldComponentUpdate returns true), which best matches &#39;used before the update&#39;. shouldComponentUpdate() runs earlier still, to decide IF an update should happen at all, not describing the update itself. Given the garbled stem, this is marked low confidence — the intended answer could plausibly be C depending on original wording.</p></div><div class=\"ml-vi\"><p>Văn bản câu hỏi gốc bị lỗi/mờ (&#39;before the dedication when new buildings or circuits are adopted&#39;) — có thể do lỗi scan/OCR hoặc dịch thuật vụng từ ý gốc &#39;trước khi cập nhật, khi nhận được props/state mới&#39;. Trong các đáp án, componentShouldMount() và componentUpdate() không phải là lifecycle method thật của React (chỉ là đáp án gây nhiễu). Giữa hai phương thức thật còn lại, componentWillUpdate() được gọi ngay trước khi re-render khi đã nhận props/state mới (sau khi shouldComponentUpdate trả về true), khớp nhất với ý &#39;dùng trước khi cập nhật&#39;. shouldComponentUpdate() chạy sớm hơn, để quyết định CÓ nên cập nhật hay không, chứ không mô tả bản thân việc cập nhật. Do đề bài bị lỗi văn bản, đánh dấu độ tin cậy thấp — đáp án đúng theo ý gốc có thể là C tùy vào câu chữ ban đầu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The original scanned question text is garbled (&#39;before the dedication when new buildings or circuits are adopted&#39;) — likely a poor scan/OCR or awkward translation of the source material for &#39;before the update, when new props/state are received&#39;. Of the options, componentShouldMount() and componentUpdate() are not real React lifecycle methods at all (distractors). Between the two real methods, componentWillUpdate() is called immediately before re-rendering when new props/state have been received (after shouldComponentUpdate returns true), which best matches &#39;used before the update&#39;. shouldComponentUpdate() runs earlier still, to decide IF an update should happen at all, not describing the update itself. Given the garbled stem, this is marked low confidence — the intended answer could plausibly be C depending on original wording.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Văn bản câu hỏi gốc bị lỗi/mờ (&#39;before the dedication when new buildings or circuits are adopted&#39;) — có thể do lỗi scan/OCR hoặc dịch thuật vụng từ ý gốc &#39;trước khi cập nhật, khi nhận được props/state mới&#39;. Trong các đáp án, componentShouldMount() và componentUpdate() không phải là lifecycle method thật của React (chỉ là đáp án gây nhiễu). Giữa hai phương thức thật còn lại, componentWillUpdate() được gọi ngay trước khi re-render khi đã nhận props/state mới (sau khi shouldComponentUpdate trả về true), khớp nhất với ý &#39;dùng trước khi cập nhật&#39;. shouldComponentUpdate() chạy sớm hơn, để quyết định CÓ nên cập nhật hay không, chứ không mô tả bản thân việc cập nhật. Do đề bài bị lỗi văn bản, đánh dấu độ tin cậy thấp — đáp án đúng theo ý gốc có thể là C tùy vào câu chữ ban đầu.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -382,16 +383,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE3/q16.png",
           "options": [
             {
-              "text": "Align children from right to left. If wrapping is enabled, then the next line will start under the first item on the right of the container|||Align children from right to left. If wrapping is enabled, then the next line will start under the first item on the right of the container"
+              "text": "Align children from right to left. If wrapping is enabled, then the next line will start under the first item on the right of the container|||Xếp các phần tử con từ phải sang trái. Nếu bật wrap, dòng kế tiếp bắt đầu dưới phần tử đầu tiên ở bên phải container"
             },
             {
-              "text": "Align children from top to bottom. If wrapping is enabled, then the next line will start to the right of the first item on the top of the container|||Align children from top to bottom. If wrapping is enabled, then the next line will start to the right of the first item on the top of the container"
+              "text": "Align children from top to bottom. If wrapping is enabled, then the next line will start to the right of the first item on the top of the container|||Xếp các phần tử con từ trên xuống dưới. Nếu bật wrap, dòng kế tiếp bắt đầu ở bên phải phần tử đầu tiên phía trên container"
             },
             {
-              "text": "Align children from left to right. If wrapping is enabled, then the next line will start under the first item on the left of the container|||Align children from left to right. If wrapping is enabled, then the next line will start under the first item on the left of the container"
+              "text": "Align children from left to right. If wrapping is enabled, then the next line will start under the first item on the left of the container|||Xếp các phần tử con từ trái sang phải. Nếu bật wrap, dòng kế tiếp bắt đầu dưới phần tử đầu tiên ở bên trái container"
             },
             {
-              "text": "Align children from bottom to top. If wrapping is enabled, then the next line will start to the right of the first item on the bottom of the container|||Align children from bottom to top. If wrapping is enabled, then the next line will start to the right of the first item on the bottom of the container"
+              "text": "Align children from bottom to top. If wrapping is enabled, then the next line will start to the right of the first item on the bottom of the container|||Xếp các phần tử con từ dưới lên trên. Nếu bật wrap, dòng kế tiếp bắt đầu ở bên phải phần tử đầu tiên phía dưới container"
             }
           ],
           "correctIndexes": [
@@ -406,16 +407,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE3/q17.png",
           "options": [
             {
-              "text": "To define the layout of user interface components|||To define the layout of user interface components"
+              "text": "To define the layout of user interface components|||Để định nghĩa bố cục của các component giao diện"
             },
             {
-              "text": "To handle asynchronous JavaScript tasks|||To handle asynchronous JavaScript tasks"
+              "text": "To handle asynchronous JavaScript tasks|||Để xử lý các tác vụ JavaScript bất đồng bộ"
             },
             {
-              "text": "To interact with platform-specific APIs and functionalities|||To interact with platform-specific APIs and functionalities"
+              "text": "To interact with platform-specific APIs and functionalities|||Để tương tác với các API và chức năng đặc thù của nền tảng (platform-specific)"
             },
             {
-              "text": "To manage state and data flow within the application|||To manage state and data flow within the application"
+              "text": "To manage state and data flow within the application|||Để quản lý state và luồng dữ liệu trong ứng dụng"
             }
           ],
           "correctIndexes": [
@@ -505,16 +506,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE3/q21.png",
           "options": [
             {
-              "text": "A file containing JavaScript code used for handling user interactions within components|||A file containing JavaScript code used for handling user interactions within components"
+              "text": "A file containing JavaScript code used for handling user interactions within components|||Một tệp chứa mã JavaScript dùng để xử lý tương tác của người dùng trong component"
             },
             {
-              "text": "A data structure used for managing state within React Native components|||A data structure used for managing state within React Native components"
+              "text": "A data structure used for managing state within React Native components|||Một cấu trúc dữ liệu dùng để quản lý state trong component React Native"
             },
             {
-              "text": "A set of rules defining the appearance and layout of components in a React Native application|||A set of rules defining the appearance and layout of components in a React Native application"
+              "text": "A set of rules defining the appearance and layout of components in a React Native application|||Một tập quy tắc xác định hình thức và bố cục của component trong ứng dụng React Native"
             },
             {
-              "text": "A utility for handling asynchronous tasks and data fetching in React Native|||A utility for handling asynchronous tasks and data fetching in React Native"
+              "text": "A utility for handling asynchronous tasks and data fetching in React Native|||Một tiện ích để xử lý tác vụ bất đồng bộ và lấy dữ liệu trong React Native"
             }
           ],
           "correctIndexes": [
@@ -529,16 +530,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE3/q22.png",
           "options": [
             {
-              "text": "The effect will run only once when the component mounts|||The effect will run only once when the component mounts"
+              "text": "The effect will run only once when the component mounts|||Effect chỉ chạy một lần khi component được mount"
             },
             {
-              "text": "The effect will run every time the component is focused and not unfocused|||The effect will run every time the component is focused and not unfocused"
+              "text": "The effect will run every time the component is focused and not unfocused|||Effect chạy mỗi khi component được focus, không chạy khi mất focus"
             },
             {
-              "text": "The effect will not run at all because it needs dependencies to function|||The effect will not run at all because it needs dependencies to function"
+              "text": "The effect will not run at all because it needs dependencies to function|||Effect sẽ không chạy vì nó cần có dependency mới hoạt động"
             },
             {
-              "text": "The effect will run every time the component is rendered, regardless of focus|||The effect will run every time the component is rendered, regardless of focus"
+              "text": "The effect will run every time the component is rendered, regardless of focus|||Effect chạy mỗi khi component được render, bất kể có focus hay không"
             }
           ],
           "correctIndexes": [
@@ -577,16 +578,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE3/q24.png",
           "options": [
             {
-              "text": "Android SDK and Android Virtual Device (AVD)|||Android SDK and Android Virtual Device (AVD)"
+              "text": "Android SDK and Android Virtual Device (AVD)|||Android SDK và máy ảo Android (AVD)"
             },
             {
-              "text": "Xcode and iOS Simulator|||Xcode and iOS Simulator"
+              "text": "Xcode and iOS Simulator|||Xcode và iOS Simulator (trình giả lập iOS)"
             },
             {
               "text": "CocoaPods|||CocoaPods"
             },
             {
-              "text": "None of the above|||None of the above"
+              "text": "None of the above|||Không loại nào ở trên"
             }
           ],
           "correctIndexes": [
@@ -697,13 +698,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE3/q29.png",
           "options": [
             {
-              "text": "The purpose of SafeAreaView is to render content within the safe area boundaries of a device|||The purpose of SafeAreaView is to render content within the safe area boundaries of a device"
+              "text": "The purpose of SafeAreaView is to render content within the safe area boundaries of a device|||SafeAreaView dùng để hiển thị nội dung trong vùng an toàn của màn hình thiết bị"
             },
             {
-              "text": "SafeAreaView automatically adjusts the font size of text elements to ensure readability in different screen sizes|||SafeAreaView automatically adjusts the font size of text elements to ensure readability in different screen sizes"
+              "text": "SafeAreaView automatically adjusts the font size of text elements to ensure readability in different screen sizes|||SafeAreaView tự chỉnh cỡ chữ để dễ đọc trên các cỡ màn hình khác nhau"
             },
             {
-              "text": "SafeAreaView provides a secure environment for rendering sensitive user data|||SafeAreaView provides a secure environment for rendering sensitive user data"
+              "text": "SafeAreaView provides a secure environment for rendering sensitive user data|||SafeAreaView cung cấp môi trường bảo mật để hiển thị dữ liệu nhạy cảm của người dùng"
             },
             {
               "text": "All of the above|||All of the above"
@@ -721,16 +722,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE3/q30.png",
           "options": [
             {
-              "text": "useReducer always re-renders the component, while useState does not|||useReducer always re-renders the component, while useState does not"
+              "text": "useReducer always re-renders the component, while useState does not|||useReducer luôn render lại component, còn useState thì không"
             },
             {
-              "text": "useReducer is designed for more complex state logic and state transitions, while useState is suited for simple state management|||useReducer is designed for more complex state logic and state transitions, while useState is suited for simple state management"
+              "text": "useReducer is designed for more complex state logic and state transitions, while useState is suited for simple state management|||useReducer dành cho logic state và chuyển trạng thái phức tạp hơn, còn useState hợp với việc quản lý state đơn giản"
             },
             {
-              "text": "useReducer cannot be used with functional components, while useState can|||useReducer cannot be used with functional components, while useState can"
+              "text": "useReducer cannot be used with functional components, while useState can|||useReducer không dùng được với function component, còn useState thì được"
             },
             {
-              "text": "useReducer is used for global state management, while useState is only for local state|||useReducer is used for global state management, while useState is only for local state"
+              "text": "useReducer is used for global state management, while useState is only for local state|||useReducer dùng để quản lý state toàn cục, còn useState chỉ cho state cục bộ"
             }
           ],
           "correctIndexes": [
@@ -809,7 +810,7 @@ export default {
             0,
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>SectionList uses renderItem to render each individual item within a section, and renderSectionHeader to render the header for each section. renderRow and renderComponent are not real SectionList props.</p></div><div class=\"ml-vi\"><p>SectionList sử dụng renderItem để render từng item riêng lẻ trong một section, và renderSectionHeader để render phần header của mỗi section. renderRow và renderComponent không phải là các prop thật của SectionList.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>SectionList uses renderItem to render each individual item within a section, and renderSectionHeader to render the header for each section. renderRow and renderComponent are not real SectionList props.</p><p><strong>Note:</strong> Items are drawn by <code>renderItem</code>, and section headers by <code>renderSectionHeader</code>. One paper with this question says &quot;Choose 2 answers&quot; and marks both. When only one answer is allowed, choose renderItem.</p></div><div class=\"ml-vi\"><p>SectionList sử dụng renderItem để render từng item riêng lẻ trong một section, và renderSectionHeader để render phần header của mỗi section. renderRow và renderComponent không phải là các prop thật của SectionList.</p><p><strong>Lưu ý:</strong> Từng item được vẽ bằng <code>renderItem</code>, còn tiêu đề nhóm bằng <code>renderSectionHeader</code>. Có đề ghi &quot;Choose 2 answers&quot; và chấm cả hai. Khi chỉ được chọn một, hãy chọn renderItem.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -914,16 +915,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE3/q38.png",
           "options": [
             {
-              "text": "It is faster because it makes improvements while compiling code in JavaScript|||It is faster because it makes improvements while compiling code in JavaScript"
+              "text": "It is faster because it makes improvements while compiling code in JavaScript|||Nó nhanh hơn vì có tối ưu trong lúc biên dịch mã sang JavaScript"
             },
             {
-              "text": "It is also safe and most errors can be caught during integration|||It is also safe and most errors can be caught during integration"
+              "text": "It is also safe and most errors can be caught during integration|||Nó cũng an toàn và phần lớn lỗi có thể được bắt trong lúc tích hợp"
             },
             {
-              "text": "It makes it easier to write templates if you are good with HTML|||It makes it easier to write templates if you are good with HTML"
+              "text": "It makes it easier to write templates if you are good with HTML|||Nó giúp viết template dễ hơn nếu bạn đã giỏi HTML"
             },
             {
-              "text": "It requires less memory consumption compared to traditional JavaScript syntax|||It requires less memory consumption compared to traditional JavaScript syntax"
+              "text": "It requires less memory consumption compared to traditional JavaScript syntax|||Nó tốn ít bộ nhớ hơn cú pháp JavaScript truyền thống"
             }
           ],
           "correctIndexes": [
@@ -971,7 +972,7 @@ export default {
               "text": "Error saving data [error object]|||Error saving data [error object]"
             },
             {
-              "text": "No output, as AsyncStorage operations are non-blocking and asynchronous|||No output, as AsyncStorage operations are non-blocking and asynchronous"
+              "text": "No output, as AsyncStorage operations are non-blocking and asynchronous|||Không in ra gì, vì thao tác của AsyncStorage là bất đồng bộ và không chặn"
             }
           ],
           "correctIndexes": [

@@ -23,6 +23,8 @@ import { musicApi } from '@/lib/api';
 import { phatDanhSach, tuBaiMo } from '@/lib/nhac/baiMo';
 import type { Track } from '@/types';
 import DongNhacMo from './DongNhacMo';
+import { BiaPixel } from './pixel';
+import type { BaiCanBia } from './pixel/loaiBia';
 import type { YouTubeSearchResult } from '@/hooks/useMusicQueries';
 
 const C = {
@@ -63,7 +65,7 @@ function boDau(s: string): string {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
 }
 
-function AnhBia({ src, ten, to = 40, yt }: { src: string; ten: string; to?: number; yt?: boolean }) {
+function AnhBia({ src, bai, to = 40, yt }: { src: string; bai: BaiCanBia; to?: number; yt?: boolean }) {
   const [hong, setHong] = useState(false);
   useEffect(() => setHong(false), [src]);
   return (
@@ -72,9 +74,7 @@ function AnhBia({ src, ten, to = 40, yt }: { src: string; ten: string; to?: numb
         // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" onError={() => setHong(true)} />
       ) : (
-        <div className="flex h-full w-full items-center justify-center" style={{ background: `linear-gradient(135deg, ${C.primary}, ${C.accent})` }}>
-          <span className="text-sm font-bold text-white/60">{ten.charAt(0)}</span>
-        </div>
+        <BiaPixel bai={bai} co={to} />
       )}
       {yt && (
         <span className="absolute bottom-0.5 right-0.5 rounded bg-black/70 p-0.5" aria-hidden>
@@ -345,7 +345,7 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
   const theLink = (r: KetQua) => (
     <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
       <button type="button" onClick={() => chon(r)} className="group relative shrink-0 self-start" aria-label={`Phát ${r.title}`}>
-        <AnhBia src={r.thumbnail} ten={r.title} to={88} yt={r.loai === 'youtube'} />
+        <AnhBia src={r.thumbnail} bai={r.track ?? { id: r.key, title: r.title, artist: r.artist }} to={88} yt={r.loai === 'youtube'} />
         <span className="absolute inset-0 flex items-center justify-center rounded-lg bg-black/35 opacity-90 transition-opacity group-hover:opacity-100">
           <Play className="h-7 w-7 text-white" fill="white" aria-hidden />
         </span>
@@ -385,7 +385,7 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
                     onClick={() => chon(r)}
                     onMouseEnter={() => setFocusedIdx(idx)}
                   >
-                    <AnhBia src={r.thumbnail} ten={r.title} yt={r.loai === 'youtube'} />
+                    <AnhBia src={r.thumbnail} bai={r.track ?? { id: r.key, title: r.title, artist: r.artist }} yt={r.loai === 'youtube'} />
                     <div className="min-w-0 flex-1">
                       <p className="nhac-ten-2-dong text-[13px] font-semibold leading-snug" style={{ color: C.text }} title={r.title}>{r.title}</p>
                       <p className="truncate text-[11px]" style={{ color: C.textMuted }} title={r.artist}>

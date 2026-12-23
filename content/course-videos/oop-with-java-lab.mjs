@@ -36,5 +36,6 @@ export default {
     'lab211-ngay-thang-lenient': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/03-validation-ngay-thang-so-hoc/03-02-ngay-thang-lenient-d8db1a10.mp4' }, defaultVideoTrack: 'VI'},
     'lab211-capstone-tu-ra-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/07-quy-uoc-code-cua-review-nang-cao/07-03-capstone-tu-ra-de-a6f89b50.mp4' }, defaultVideoTrack: 'VI'},
     'lab211-chi-phi-thuat-toan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/07-quy-uoc-code-cua-review-nang-cao/07-02-chi-phi-thuat-toan-262e2058.mp4' }, defaultVideoTrack: 'VI'},
+    'lab211-f26-utils-constants-main': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/21-phan-b-kien-truc-9-package/21-05-utils-constants-main-3c9bc76a.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

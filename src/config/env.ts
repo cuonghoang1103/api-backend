@@ -223,7 +223,7 @@ export const config = {
   redisDb: parseInt(env.REDIS_DB, 10),
 
   // CORS
-  frontendUrl: env.FRONTEND_URL,
+  frontendUrl: env.FRONTEND_URL ?? 'http://localhost:3000', // máy thiếu biến khác thì zod trả env thô, chưa có giá trị mặc định
   corsOrigins: (env.ALLOWED_ORIGINS ?? '').split(',').filter(Boolean),
 
   // OAuth

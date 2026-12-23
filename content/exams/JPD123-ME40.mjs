@@ -837,7 +837,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.25,
-          "prompt": "<div class=\"ml-en\"><p>Yesterday, (I) drank alcohol (  ).</p></div><div class=\"ml-vi\"><p>Chọn trong A, B, C, D đáp án thích hợp để điền vào chỗ trống: きのう、（　）お酒（さけ）を のみました。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Choose the right answer (A, B, C, D) for the blank: きのう、（　）お酒（さけ）を のみました。</p></div><div class=\"ml-vi\"><p>Chọn trong A, B, C, D đáp án thích hợp để điền vào chỗ trống: きのう、（　）お酒（さけ）を のみました。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME40/q35.png",
           "options": [
             {

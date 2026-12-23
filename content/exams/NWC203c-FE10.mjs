@@ -69,7 +69,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>For a 10Mbps Ethernet link, if the length of the packet is 32 bits, the transmission delay is (in [unit truncated in source, microseconds])</p></div><div class=\"ml-vi\"><p>Với một liên kết Ethernet 10 Mbps, nếu độ dài gói tin là 32 bit thì độ trễ truyền (transmission delay) là bao nhiêu (đơn vị bị cắt trong đề, hiểu là micro giây)?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>For a 10Mbps Ethernet link, if the length of the packet is 32 bits, the transmission delay is (in microseconds)</p></div><div class=\"ml-vi\"><p>Với một liên kết Ethernet 10 Mbps, nếu độ dài gói tin là 32 bit thì độ trễ truyền (transmission delay) là bao nhiêu (micro giây)?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE10/q3.png",
           "options": [
             {
@@ -411,7 +411,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>In Head of Line (HOL) priority queueing, which of the following statement is a feature for this [scheme]</p></div><div class=\"ml-vi\"><p>Trong hàng đợi ưu tiên Head-of-Line (HOL), phát biểu nào sau đây là đặc điểm của cơ chế này?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In Head of Line (HOL) priority queueing, which of the following statement is a feature for this […]</p></div><div class=\"ml-vi\"><p>Trong hàng đợi ưu tiên Head-of-Line (HOL), phát biểu nào sau đây là đặc điểm của cơ chế này?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE10/q17.png",
           "options": [
             {
@@ -430,7 +430,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>HOL priority queueing always serves the highest-priority non-empty queue first: that gives differential QoS, but an aggressive high-priority class can starve lower classes, which is exactly why isolation (e.g. fair queueing / rate limits) is needed. All three statements hold.</p></div><div class=\"ml-vi\"><p>HOL luôn phục vụ hàng đợi ưu tiên cao nhất còn gói trước: điều đó cho QoS phân biệt, nhưng lớp ưu tiên cao có thể bỏ đói các lớp thấp, chính vì vậy cần cách ly (fair queueing / giới hạn tốc độ). Cả ba phát biểu đều đúng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>HOL priority queueing always serves the highest-priority non-empty queue first: that gives differential QoS, but an aggressive high-priority class can starve lower classes, which is exactly why isolation (e.g. fair queueing / rate limits) is needed. All three statements hold.</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>HOL luôn phục vụ hàng đợi ưu tiên cao nhất còn gói trước: điều đó cho QoS phân biệt, nhưng lớp ưu tiên cao có thể bỏ đói các lớp thấp, chính vì vậy cần cách ly (fair queueing / giới hạn tốc độ). Cả ba phát biểu đều đúng.</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",

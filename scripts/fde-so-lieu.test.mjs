@@ -4,6 +4,7 @@
  *   npm run test:fde                                  bản đầy đủ: chạy thật mọi chương trình (chừng nửa phút)
  *  1. Bản đầy đủ: sinh lại dữ liệu khách từ hạt giống, chạy lại mọi mã trong bài, tính lại mọi con số ⇒ phải y hệt _ma.mjs, _so.mjs và tệp zip đang phát.
  *  2. Bài chỉ được viết con số của Cò Trắng bằng {{tên}}. Con số gõ tay phải có trong DUOC_PHEP kèm lý do, không thì ĐỎ.
+ *  4. EN và VI khớp nhau, so riêng từng phần: khối slide với khối slide, bài chữ với bài chữ.
  *  3. Mã đơn CT… nhắc trong bài phải có thật trong CSDL (trừ mã thứ ba của ví dụ dò mã). Link sang bài khác phải mở được.
  */
 import assert from 'node:assert/strict';
@@ -145,5 +146,16 @@ describe('khoá FDE: con số đi theo dữ liệu', () => {
       assert.ok(!/\{\{[a-z0-9_]+\}\}/.test(l.content + l.title + l.description), `${l.slug}: còn {{…}} chưa thay`);
     }
     assert.deepEqual(loi, []);
+  });
+
+  it('bản EN và bản VI khớp nhau, khối slide so riêng, bài chữ so riêng', async () => {
+    const { GIANG } = await import(pathToFileURL(`${K}/giang/index.mjs`).href); const { tachPhan } = await import(pathToFileURL(path.resolve('content/courses/_chung/slide-hai-tieng.mjs')).href);
+    const loi = []; let slide = 0;
+    for (const s of khoa.sections) for (const l of s.lessons) for (const { ten, en, vi } of tachPhan(l.content, GIANG[l.slug])) {
+      if (ten === 'slide') slide++;
+      for (const the of ['<pre', 'class="out"', '<li', '<tr', '<td', '<h2', '<h3', '<img', 'class="diagram"', 'class="giang"']) { const [a, b] = [en, vi].map((h) => h.split(the).length - 1); if (a !== b) loi.push(`${l.slug} (${ten}): ${the} EN ${a}, VI ${b}`); }
+      if (ten === 'slide') for (const h of [en, vi]) { const m = h.replace(/<[^>]+>/g, ' ').match(/.{0,40}[—–].{0,30}/); if (m && !/\d–\d/.test(m[0])) loi.push(`${l.slug} (slide): gạch ngang dài: ${m[0]}`); }
+    }
+    assert.deepEqual(loi, []); assert.equal(slide, Object.keys(GIANG).length, 'có khối slide không gắn vào bài nào');
   });
 });

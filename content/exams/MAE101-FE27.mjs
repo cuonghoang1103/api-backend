@@ -316,7 +316,8 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The crop cuts off the specific numeric values given for $A_1, A_2, A_3$ and the exact wording of what is asked (e.g. total distance $=A_1+A_2+A_3$, or displacement $=A_1-A_2+A_3$). Cannot be solved with certainty from the available crop; 9 is a best-effort guess based on typical versions of this standard problem type — treat with caution.</p></div><div class=\"ml-vi\"><p>Ảnh bị cắt mất các giá trị số cụ thể của $A_1, A_2, A_3$ và câu hỏi chính xác (ví dụ tổng quãng đường $=A_1+A_2+A_3$, hay độ dời $=A_1-A_2+A_3$). Không thể giải chắc chắn từ phần ảnh có được; chọn 9 là phỏng đoán tốt nhất dựa trên dạng bài chuẩn thường gặp — cần thận trọng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The crop cuts off the specific numeric values given for $A_1, A_2, A_3$ and the exact wording of what is asked (e.g. total distance $=A_1+A_2+A_3$, or displacement $=A_1-A_2+A_3$). Cannot be solved with certainty from the available crop; 9 is a best-effort guess based on typical versions of this standard problem type — treat with caution.</p></div><div class=\"ml-vi\"><p>Ảnh bị cắt mất các giá trị số cụ thể của $A_1, A_2, A_3$ và câu hỏi chính xác (ví dụ tổng quãng đường $=A_1+A_2+A_3$, hay độ dời $=A_1-A_2+A_3$). Không thể giải chắc chắn từ phần ảnh có được; chọn 9 là phỏng đoán tốt nhất dựa trên dạng bài chuẩn thường gặp — cần thận trọng.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

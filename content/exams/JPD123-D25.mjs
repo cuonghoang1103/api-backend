@@ -208,7 +208,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>おもしろい (interesting), むずかしい (difficult) and いそがしい (busy) are true i-adjectives (conjugate by dropping い). きらい (dislike) looks like it ends in い but is grammatically a na-adjective (きらいな, きらいじゃない), so it does not belong to the same group. Note: the source image had a pre-existing checkmark on C (いそがしい), but that mark is incorrect — いそがしい is a normal i-adjective like the other two, so D is the true odd one out.</p></div><div class=\"ml-vi\"><p>おもしろい (thú vị), むずかしい (khó) và いそがしい (bận) đều là tính từ đuôi い thật sự (chia bằng cách bỏ い). きらい (ghét) tuy có đuôi い nhưng về ngữ pháp lại là tính từ đuôi な (きらいな, きらいじゃない), nên không cùng nhóm với ba từ còn lại. Lưu ý: ảnh gốc có dấu tick sẵn ở C (いそがしい), nhưng dấu đó sai — いそがしい là tính từ đuôi い bình thường như hai từ kia, nên D mới là từ khác loại thật sự.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>おもしろい (interesting), むずかしい (difficult) and いそがしい (busy) are true i-adjectives (conjugate by dropping い). きらい (dislike) looks like it ends in い but is grammatically a na-adjective (きらいな, きらいじゃない), so it does not belong to the same group. </p></div><div class=\"ml-vi\"><p>おもしろい (thú vị), むずかしい (khó) và いそがしい (bận) đều là tính từ đuôi い thật sự (chia bằng cách bỏ い). きらい (ghét) tuy có đuôi い nhưng về ngữ pháp lại là tính từ đuôi な (きらいな, きらいじゃない), nên không cùng nhóm với ba từ còn lại. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -232,7 +232,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The sentence means &#39;This bookstore is ___ from the station.&#39; えきから (from the station) naturally pairs with ちかい (close/near) to describe distance. はやい (fast), ひろい (spacious) and いい (good) do not logically combine with &#39;from the station&#39;. Note: the source image had a pre-existing checkmark on B (ひろい), which is incorrect — a distance phrase &#39;から...です&#39; calls for ちかい, not ひろい.</p></div><div class=\"ml-vi\"><p>Câu nghĩa là &#39;Hiệu sách này ___ từ nhà ga.&#39; えきから (từ nhà ga) hợp lý nhất đi với ちかい (gần) để diễn tả khoảng cách. はやい (nhanh), ひろい (rộng) và いい (tốt) không hợp lý về nghĩa với &#39;từ nhà ga&#39;. Lưu ý: ảnh gốc có dấu tick sẵn ở B (ひろい), nhưng sai — cụm &#39;から...です&#39; diễn tả khoảng cách phải dùng ちかい, không phải ひろい.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The sentence means &#39;This bookstore is ___ from the station.&#39; えきから (from the station) naturally pairs with ちかい (close/near) to describe distance. はやい (fast), ひろい (spacious) and いい (good) do not logically combine with &#39;from the station&#39;. </p></div><div class=\"ml-vi\"><p>Câu nghĩa là &#39;Hiệu sách này ___ từ nhà ga.&#39; えきから (từ nhà ga) hợp lý nhất đi với ちかい (gần) để diễn tả khoảng cách. はやい (nhanh), ひろい (rộng) và いい (tốt) không hợp lý về nghĩa với &#39;từ nhà ga&#39;. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -256,7 +256,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The sentence means &#39;Because I dislike meat, ___.&#39; The logical continuation is 食べません (&#39;I won&#39;t eat [it]&#39;). The other options (not returning to one&#39;s country, going nowhere, studying at home tonight) are unrelated to disliking meat. Note: the source image had a pre-existing checkmark on B, which is incorrect — B is unrelated to the reason given.</p></div><div class=\"ml-vi\"><p>Câu nghĩa là &#39;Vì tôi ghét thịt nên ___.&#39; Vế hợp lý nhất là 食べません (&#39;sẽ không ăn&#39;). Các đáp án khác (không về nước, không đi đâu cả, tối nay học ở nhà) không liên quan đến việc ghét thịt. Lưu ý: ảnh gốc có dấu tick sẵn ở B, nhưng sai — B không liên quan đến lý do được nêu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The sentence means &#39;Because I dislike meat, ___.&#39; The logical continuation is 食べません (&#39;I won&#39;t eat [it]&#39;). The other options (not returning to one&#39;s country, going nowhere, studying at home tonight) are unrelated to disliking meat. </p></div><div class=\"ml-vi\"><p>Câu nghĩa là &#39;Vì tôi ghét thịt nên ___.&#39; Vế hợp lý nhất là 食べません (&#39;sẽ không ăn&#39;). Các đáp án khác (không về nước, không đi đâu cả, tối nay học ở nhà) không liên quan đến việc ghét thịt. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -424,7 +424,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>わかる (to understand) takes が to mark the object of understanding: 日本語がわかりません (&#39;I don&#39;t understand Japanese&#39;). Note: the source image had a pre-existing checkmark on C (で), which is grammatically incorrect for わかる.</p></div><div class=\"ml-vi\"><p>わかる (hiểu) dùng trợ từ が để đánh dấu đối tượng hiểu: 日本語がわかりません (&#39;tôi không hiểu tiếng Nhật&#39;). Lưu ý: ảnh gốc có dấu tick sẵn ở C (で), nhưng sai ngữ pháp với động từ わかる.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>わかる (to understand) takes が to mark the object of understanding: 日本語がわかりません (&#39;I don&#39;t understand Japanese&#39;). </p></div><div class=\"ml-vi\"><p>わかる (hiểu) dùng trợ từ が để đánh dấu đối tượng hiểu: 日本語がわかりません (&#39;tôi không hiểu tiếng Nhật&#39;). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -544,7 +544,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>話します (to speak/talk) is read はなします (from 話す, hanasu). かいものします means &#39;to shop&#39;, しょくじします means &#39;to have a meal&#39; — unrelated. はなしします has an extra し and is not a valid word. Note: the source image had a pre-existing checkmark on C (はなしします), which is the invalid distractor; the correct reading is A (はなします).</p></div><div class=\"ml-vi\"><p>話します (nói chuyện) đọc là はなします (từ động từ 話す, hanasu). かいものします nghĩa là &#39;mua sắm&#39;, しょくじします nghĩa là &#39;dùng bữa&#39; — không liên quan. はなしします có thêm し thừa nên không phải từ đúng. Lưu ý: ảnh gốc có dấu tick sẵn ở C (はなしします), đây là đáp án nhiễu sai; đáp án đúng là A (はなします).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>話します (to speak/talk) is read はなします (from 話す, hanasu). かいものします means &#39;to shop&#39;, しょくじします means &#39;to have a meal&#39; — unrelated. はなしします has an extra し and is not a valid word. </p></div><div class=\"ml-vi\"><p>話します (nói chuyện) đọc là はなします (từ động từ 話す, hanasu). かいものします nghĩa là &#39;mua sắm&#39;, しょくじします nghĩa là &#39;dùng bữa&#39; — không liên quan. はなしします có thêm し thừa nên không phải từ đúng. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -640,7 +640,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A asks in the past tense &#39;Was yesterday&#39;s party fun?&#39; Answering いいえ (no) requires the past negative form たのしくなかった. Note: the source image had a pre-existing checkmark on C (たのしい, present affirmative), which is incorrect — it doesn&#39;t match either いいえ or the past tense of the question.</p></div><div class=\"ml-vi\"><p>A hỏi ở thì quá khứ &#39;Buổi tiệc hôm qua có vui không?&#39; Trả lời いいえ (không) cần thể phủ định quá khứ たのしくなかった. Lưu ý: ảnh gốc có dấu tick sẵn ở C (たのしい, thể khẳng định hiện tại), sai vì không khớp với いいえ lẫn thì quá khứ của câu hỏi.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A asks in the past tense &#39;Was yesterday&#39;s party fun?&#39; Answering いいえ (no) requires the past negative form たのしくなかった. </p></div><div class=\"ml-vi\"><p>A hỏi ở thì quá khứ &#39;Buổi tiệc hôm qua có vui không?&#39; Trả lời いいえ (không) cần thể phủ định quá khứ たのしくなかった. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -664,7 +664,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>きのう (yesterday) requires the past tense: &#39;How was yesterday&#39;s movie?&#39; = どうでしたか. Note: the source image had a pre-existing checkmark on C (どうですか, present tense), which is incorrect given the past-tense context きのう.</p></div><div class=\"ml-vi\"><p>きのう (hôm qua) yêu cầu thì quá khứ: &#39;Bộ phim hôm qua thế nào?&#39; = どうでしたか. Lưu ý: ảnh gốc có dấu tick sẵn ở C (どうですか, thì hiện tại), sai vì bối cảnh きのう là thì quá khứ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>きのう (yesterday) requires the past tense: &#39;How was yesterday&#39;s movie?&#39; = どうでしたか. </p></div><div class=\"ml-vi\"><p>きのう (hôm qua) yêu cầu thì quá khứ: &#39;Bộ phim hôm qua thế nào?&#39; = どうでしたか. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -736,7 +736,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>みず (water), こうちゃ (black tea) and ジュース (juice) are all drinks; パン (bread) is a food item, so it does not belong to the group. Note: the source image had a pre-existing checkmark on C (こうちゃ), which is incorrect — こうちゃ is a drink just like the other two non-パン options.</p></div><div class=\"ml-vi\"><p>みず (nước), こうちゃ (trà) và ジュース (nước ép) đều là đồ uống; パン (bánh mì) là thức ăn nên không cùng nhóm. Lưu ý: ảnh gốc có dấu tick sẵn ở C (こうちゃ), sai vì こうちゃ vẫn là đồ uống giống hai đáp án còn lại (trừ パン).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>みず (water), こうちゃ (black tea) and ジュース (juice) are all drinks; パン (bread) is a food item, so it does not belong to the group. </p></div><div class=\"ml-vi\"><p>みず (nước), こうちゃ (trà) và ジュース (nước ép) đều là đồ uống; パン (bánh mì) là thức ăn nên không cùng nhóm. </p></div>"
         },
         {
           "kind": "MCQ",

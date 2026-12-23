@@ -1,0 +1,423 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-3-4-iterator-generator",
+  "lesson": {
+    "course": "python",
+    "slug": "py-3-4-iterator-generator"
+  },
+  "exercises": [
+    {
+      "title": "The bookmark moves, and it never goes back",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 7,
+      "points": 10,
+      "concepts": [
+        "next",
+        "StopIteration",
+        "generator"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>All lines share the same generator <code>g</code> and the same iterator <code>it</code>.</p>\n<pre><code class=\"language-python\">def count():\n    yield 1\n    yield 2\n    yield 3\n\n\ng = count()\nit = iter([\"a\", \"b\"])\nsquares = (n * n for n in (1, 2, 3))</code></pre>\n<p>Type exactly what the Python prompt shows for each line. If the line fails, type only the name of the error, for example <code>ValueError</code>. The lines run one after the other in the same session.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Fill all 7 cells in the panel on the right, first in your head, then press Submit.</li>\n  <li>Texts carry their quotes, as in the real prompt: <code>'ab'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mọi dòng dùng chung một generator <code>g</code> và một iterator <code>it</code>.</p>\n<pre><code class=\"language-python\">def count():\n    yield 1\n    yield 2\n    yield 3\n\n\ng = count()\nit = iter([\"a\", \"b\"])\nsquares = (n * n for n in (1, 2, 3))</code></pre>\n<p>Gõ đúng thứ mà dấu nhắc Python hiện ra cho từng dòng. Dòng nào lỗi thì chỉ gõ tên lỗi, ví dụ <code>ValueError</code>. Các dòng chạy lần lượt trong cùng một phiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Điền đủ 7 ô ở khung bên phải, nghĩ trong đầu trước rồi mới bấm Nộp.</li>\n  <li>Chuỗi có kèm dấu nháy như dấu nhắc thật: <code>'ab'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1",
+          "output": "2",
+          "explanation": "The prompt shows the value of the expression.|||Dấu nhắc hiện giá trị của biểu thức."
+        }
+      ],
+      "hintsJson": [
+        "Keep a finger on the position of each generator.|||Đặt ngón tay theo dõi vị trí của từng generator.",
+        "<code>in</code> also asks for one element after the other.|||<code>in</code> cũng hỏi lần lượt từng phần tử."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# The bookmark moves, and it never goes back\n\nAnswer in the panel on the right.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# The bookmark moves, and it never goes back: answers\n\n1. next(g)  ->  1\n2. list(g)  ->  [2, 3]\n3. list(g)  ->  []\n4. next(g)  ->  StopIteration\n5. \"a\" in it, \"a\" in it  ->  (True, False)\n6. sum(squares), sum(squares)  ->  (14, 0)\n7. list(count())  ->  [1, 2, 3]\n\n(Python ran every line; the explanations are below.)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<ol><li><code>next(g)</code> → <code>1</code>: Runs as far as the first <code>yield</code>.</li><li><code>list(g)</code> → <code>[2, 3]</code>: Only the rest: the 1 is gone.</li><li><code>list(g)</code> → <code>[]</code>: Used up, and no error is reported.</li><li><code>next(g)</code> → <code>StopIteration</code>: <code>next</code> without a default says it loudly.</li><li><code>\"a\" in it, \"a\" in it</code> → <code>(True, False)</code>: The first search uses up \"a\"; the second one looks at the rest only.</li><li><code>sum(squares), sum(squares)</code> → <code>(14, 0)</code>: A generator has one pass.</li><li><code>list(count())</code> → <code>[1, 2, 3]</code>: A new call gives a new generator.</li></ol>",
+      "solutionExplanationHtmlVi": "<ol><li><code>next(g)</code> → <code>1</code>: Chạy tới <code>yield</code> đầu tiên.</li><li><code>list(g)</code> → <code>[2, 3]</code>: Chỉ còn phần sau: số 1 đã đi rồi.</li><li><code>list(g)</code> → <code>[]</code>: Đã cạn, và không có lỗi nào được báo.</li><li><code>next(g)</code> → <code>StopIteration</code>: <code>next</code> không có mặc định thì báo to.</li><li><code>\"a\" in it, \"a\" in it</code> → <code>(True, False)</code>: Lần tìm đầu đã dùng mất \"a\"; lần sau chỉ xem phần còn lại.</li><li><code>sum(squares), sum(squares)</code> → <code>(14, 0)</code>: Generator chỉ đi được một lượt.</li><li><code>list(count())</code> → <code>[1, 2, 3]</code>: Gọi hàm lần nữa thì có generator mới.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<pre><code class=\"language-python\">def count():\n    yield 1\n    yield 2\n    yield 3\n\n\ng = count()\nit = iter([\"a\", \"b\"])\nsquares = (n * n for n in (1, 2, 3))</code></pre>",
+            "cot": [
+              {
+                "ma": "g",
+                "ten": ">>>"
+              },
+              {
+                "ma": "r",
+                "ten": "Python",
+                "phanBietHoa": true
+              }
+            ],
+            "hang": [
+              {
+                "ma": "d1",
+                "o": {
+                  "g": "next(g)"
+                }
+              },
+              {
+                "ma": "d2",
+                "o": {
+                  "g": "list(g)"
+                }
+              },
+              {
+                "ma": "d3",
+                "o": {
+                  "g": "list(g)"
+                }
+              },
+              {
+                "ma": "d4",
+                "o": {
+                  "g": "next(g)"
+                }
+              },
+              {
+                "ma": "d5",
+                "o": {
+                  "g": "\"a\" in it, \"a\" in it"
+                }
+              },
+              {
+                "ma": "d6",
+                "o": {
+                  "g": "sum(squares), sum(squares)"
+                }
+              },
+              {
+                "ma": "d7",
+                "o": {
+                  "g": "list(count())"
+                }
+              }
+            ],
+            "dapAn": {
+              "d1.r": [
+                "1"
+              ],
+              "d2.r": [
+                "[2, 3]",
+                "[2,3]"
+              ],
+              "d3.r": [
+                "[]"
+              ],
+              "d4.r": [
+                "StopIteration"
+              ],
+              "d5.r": [
+                "(True, False)",
+                "(True,False)"
+              ],
+              "d6.r": [
+                "(14, 0)",
+                "(14,0)"
+              ],
+              "d7.r": [
+                "[1, 2, 3]",
+                "[1,2,3]"
+              ]
+            },
+            "giaiThich": "<div><ol><li><code>next(g)</code> → <code>1</code>: Runs as far as the first <code>yield</code>.</li><li><code>list(g)</code> → <code>[2, 3]</code>: Only the rest: the 1 is gone.</li><li><code>list(g)</code> → <code>[]</code>: Used up, and no error is reported.</li><li><code>next(g)</code> → <code>StopIteration</code>: <code>next</code> without a default says it loudly.</li><li><code>\"a\" in it, \"a\" in it</code> → <code>(True, False)</code>: The first search uses up \"a\"; the second one looks at the rest only.</li><li><code>sum(squares), sum(squares)</code> → <code>(14, 0)</code>: A generator has one pass.</li><li><code>list(count())</code> → <code>[1, 2, 3]</code>: A new call gives a new generator.</li></ol><p><i>VI</i></p><ol><li><code>next(g)</code> → <code>1</code>: Chạy tới <code>yield</code> đầu tiên.</li><li><code>list(g)</code> → <code>[2, 3]</code>: Chỉ còn phần sau: số 1 đã đi rồi.</li><li><code>list(g)</code> → <code>[]</code>: Đã cạn, và không có lỗi nào được báo.</li><li><code>next(g)</code> → <code>StopIteration</code>: <code>next</code> không có mặc định thì báo to.</li><li><code>\"a\" in it, \"a\" in it</code> → <code>(True, False)</code>: Lần tìm đầu đã dùng mất \"a\"; lần sau chỉ xem phần còn lại.</li><li><code>sum(squares), sum(squares)</code> → <code>(14, 0)</code>: Generator chỉ đi được một lượt.</li><li><code>list(count())</code> → <code>[1, 2, 3]</code>: Gọi hàm lần nữa thì có generator mới.</li></ol></div>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Expecting that <code>list(g)</code> starts again at 1.|||Tưởng <code>list(g)</code> bắt đầu lại từ 1."
+        },
+        {
+          "loi": "Believing that an exhausted generator raises an error in <code>list</code> or <code>sum</code>.|||Tưởng generator đã cạn sẽ báo lỗi trong <code>list</code> hay <code>sum</code>."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Whole lines from an answer that arrives in pieces",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "yield",
+        "streaming",
+        "state between yields"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>An AI service sends its answer in small pieces that end anywhere, even in the middle of a word. Your program must work with complete lines, as early as possible.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>lines(pieces)</code> is a generator. It delivers a line, without the line end <code>\\n</code>, as soon as it is complete.</li>\n  <li>What is left at the end without a line end is the last line; an empty rest is not delivered.</li>\n  <li>Empty lines in the middle are lines, too.</li>\n  <li>Do not wait for all pieces: the source may be endless.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dịch vụ AI gửi câu trả lời thành từng mẩu nhỏ, đứt ở bất cứ đâu, kể cả giữa một từ. Chương trình của bạn phải làm việc với từng dòng trọn vẹn, càng sớm càng tốt.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>lines(pieces)</code> là generator. Dòng nào trọn vẹn thì giao ra ngay, không kèm ký tự xuống dòng <code>\\n</code>.</li>\n  <li>Phần còn lại ở cuối, không có xuống dòng, là dòng cuối; phần còn lại rỗng thì không giao.</li>\n  <li>Dòng trống ở giữa cũng là một dòng.</li>\n  <li>Đừng đợi hết mọi mẩu: nguồn có thể không bao giờ hết.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "list(lines([\"Hel\", \"lo\\nWor\", \"ld\"]))",
+          "output": "['Hello', 'World']"
+        },
+        {
+          "input": "list(lines([\"a\\nb\\nc\\n\"]))",
+          "output": "['a', 'b', 'c']"
+        },
+        {
+          "input": "list(lines([\"a\\n\", \"\\n\", \"b\"]))",
+          "output": "['a', '', 'b']"
+        }
+      ],
+      "hintsJson": [
+        "Keep the unfinished rest in a variable and add each piece to it.|||Giữ phần còn dang dở trong một biến rồi nối từng mẩu vào.",
+        "<code>text.split(\"\\n\", 1)</code> cuts at the first line end only.|||<code>text.split(\"\\n\", 1)</code> chỉ cắt ở chỗ xuống dòng đầu tiên."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def lines(pieces):\n    return \"\".join(pieces).split(\"\\n\")\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def lines(pieces):\n    rest = \"\"\n    for piece in pieces:\n        rest += piece\n        # one piece may finish several lines\n        while \"\\n\" in rest:\n            line, rest = rest.split(\"\\n\", 1)\n            yield line\n    if rest:\n        yield rest\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>This is how every program reads streaming answers. The generator keeps <code>rest</code> between two <code>yield</code>; the caller can use a normal <code>for</code> and sees complete lines only.</p>",
+      "solutionExplanationHtmlVi": "<p>Mọi chương trình đọc câu trả lời dạng dòng chảy đều làm thế này. Generator giữ <code>rest</code> giữa hai lần <code>yield</code>; nơi gọi chỉ cần vòng <code>for</code> bình thường và luôn thấy dòng trọn vẹn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "list(lines([\"Hel\", \"lo\\nWor\", \"ld\"]))",
+            "goi": "list(lines([\"Hel\", \"lo\\nWor\", \"ld\"]))",
+            "mongDoi": "['Hello', 'World']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "several lines in one piece",
+              "vi": "nhiều dòng trong một mẩu"
+            },
+            "goi": "list(lines([\"a\\nb\\nc\\n\"]))",
+            "mongDoi": "['a', 'b', 'c']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an empty line",
+              "vi": "một dòng trống"
+            },
+            "goi": "list(lines([\"a\\n\", \"\\n\", \"b\"]))",
+            "mongDoi": "['a', '', 'b']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "both lines of the first piece come before the next piece is read",
+              "vi": "hai dòng của mẩu đầu tới trước khi đọc mẩu tiếp theo"
+            },
+            "goi": "(next(g), next(g), asked)",
+            "truoc": "asked = []\ndef source():\n    for p in (\"one\\ntwo\\n\", \"three\\n\"):\n        asked.append(p)\n        yield p\ng = lines(source())",
+            "mongDoi": "('one', 'two', ['one\\ntwo\\n'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an endless source",
+              "vi": "nguồn vô tận"
+            },
+            "goi": "[next(g) for _ in range(3)]",
+            "truoc": "def forever():\n    while True:\n        yield \"tick\\nto\"\n        yield \"ck\\n\"\ng = lines(forever())",
+            "an": true,
+            "mongDoi": "['tick', 'tock', 'tick']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing, and no empty last line",
+              "vi": "không có gì, và không thêm dòng rỗng ở cuối"
+            },
+            "goi": "[list(lines([])), list(lines([\"\", \"\"])), list(lines([\"x\\n\"]))]",
+            "an": true,
+            "mongDoi": "[[], [], ['x']]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>if</code> instead of <code>while</code>: two line ends in one piece deliver only one line.|||<code>if</code> thay vì <code>while</code>: một mẩu có hai chỗ xuống dòng mà chỉ giao một dòng."
+        },
+        {
+          "loi": "Forgetting the rest after the loop.|||Quên phần còn lại sau vòng lặp."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Raise the alarm, but not at every hiccup",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "generator",
+        "enumerate",
+        "counter"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>A cold truck reports its temperature every minute. One warm value means nothing (somebody opened the door), several in a row mean trouble.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>alarms(readings, limit, times)</code> is a generator of positions, counted from 1.</li>\n  <li>It delivers the position at which <code>times</code> values in a row have been greater than <code>limit</code>.</li>\n  <li>For one warm period there is only one alarm. A value at or below the limit ends the period, and a new one may begin.</li>\n  <li>Nothing is read further than necessary.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xe lạnh báo nhiệt độ mỗi phút. Một giá trị ấm chưa nói lên gì (có người mở cửa), vài giá trị liên tiếp mới là có chuyện.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>alarms(readings, limit, times)</code> là generator của các vị trí, đếm từ 1.</li>\n  <li>Nó giao ra vị trí mà tại đó đã có <code>times</code> giá trị liên tiếp lớn hơn <code>limit</code>.</li>\n  <li>Mỗi đợt ấm chỉ báo một lần. Một giá trị từ giới hạn trở xuống là hết đợt, và có thể bắt đầu đợt mới.</li>\n  <li>Không đọc xa hơn mức cần thiết.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "list(alarms([2, 9, 9, 9, 2], 5, 3))",
+          "output": "[4]"
+        },
+        {
+          "input": "list(alarms([9, 2, 9, 2, 9], 5, 2))",
+          "output": "[]"
+        },
+        {
+          "input": "list(alarms([9, 9, 9, 9, 1, 9, 9], 5, 2))",
+          "output": "[2, 7]"
+        }
+      ],
+      "hintsJson": [
+        "Count the warm values in a row; a good value sets the counter to 0.|||Đếm số giá trị ấm liên tiếp; gặp giá trị tốt thì đưa bộ đếm về 0.",
+        "When exactly is the counter equal to <code>times</code>? Once in each period.|||Khi nào bộ đếm đúng bằng <code>times</code>? Mỗi đợt đúng một lần."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def alarms(readings, limit, times):\n    for value in readings:\n        if value > limit:\n            yield value\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def alarms(readings, limit, times):\n    warm = 0\n    for position, value in enumerate(readings, start=1):\n        # the period ends with one good value\n        warm = warm + 1 if value > limit else 0\n        # == and not >=: one alarm for each period\n        if warm == times:\n            yield position\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An alarm that rings too often is switched off by people, and then nobody hears the real one. The counter is the whole memory of the generator, no matter how many years the truck drives.</p>",
+      "solutionExplanationHtmlVi": "<p>Chuông báo kêu quá nhiều thì người ta tắt, và rồi không ai nghe thấy lần báo thật. Bộ đếm là toàn bộ trí nhớ của generator, dù xe có chạy bao nhiêu năm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "list(alarms([2, 9, 9, 9, 2], 5, 3))",
+            "goi": "list(alarms([2, 9, 9, 9, 2], 5, 3))",
+            "mongDoi": "[4]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "single warm values",
+              "vi": "giá trị ấm lẻ tẻ"
+            },
+            "goi": "list(alarms([9, 2, 9, 2, 9], 5, 2))",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two periods, one alarm each",
+              "vi": "hai đợt, mỗi đợt báo một lần"
+            },
+            "goi": "list(alarms([9, 9, 9, 9, 1, 9, 9], 5, 2))",
+            "mongDoi": "[2, 7]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "exactly the limit is still fine",
+              "vi": "đúng bằng giới hạn vẫn ổn"
+            },
+            "goi": "list(alarms([5, 5, 6, 6], 5, 2))",
+            "an": true,
+            "mongDoi": "[4]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "stops reading after the alarm",
+              "vi": "báo xong thì thôi đọc"
+            },
+            "goi": "(next(g), seen)",
+            "truoc": "seen = []\ndef sensor():\n    n = 0\n    while True:\n        n += 1\n        seen.append(n)\n        yield n\ng = alarms(sensor(), 2, 2)",
+            "an": true,
+            "mongDoi": "(4, [1, 2, 3, 4])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one value is enough",
+              "vi": "chỉ cần một giá trị"
+            },
+            "goi": "list(alarms([9, 1, 9], 5, 1))",
+            "an": true,
+            "mongDoi": "[1, 3]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>&gt;= times</code> gives an alarm every minute as long as it stays warm.|||<code>&gt;= times</code> báo mỗi phút chừng nào còn ấm."
+        },
+        {
+          "loi": "Setting the counter to 0 after the alarm: a long period then gives several.|||Đưa bộ đếm về 0 sau khi báo: một đợt dài sẽ báo nhiều lần."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

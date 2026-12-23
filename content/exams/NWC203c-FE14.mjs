@@ -118,7 +118,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>There are similarities between message switching and packet switch. Which of following that [applies to packet] switching but not to message switching?<br/>(Note: the stem is truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Có những điểm giống nhau giữa chuyển mạch bản tin (message switching) và chuyển mạch gói (packet switching). Điều nào sau đây [áp dụng cho] chuyển mạch gói nhưng không áp dụng cho chuyển mạch bản tin?<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>There are similarities between message switching and packet switch. Which of following that to packet switching but not to message switching?</p></div><div class=\"ml-vi\"><p>Chuyển mạch bản tin (message switching) và chuyển mạch gói (packet switching) có nhiều điểm giống nhau. Điểm nào sau đây thuộc về chuyển mạch gói nhưng KHÔNG thuộc chuyển mạch bản tin?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q5.png",
           "options": [
             {
@@ -137,7 +137,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Store-and-forward and variable-length information blocks are shared by both techniques. Message switching served essentially one application (message/telegram delivery), whereas packet switching multiplexes many different applications over the same network.</p></div><div class=\"ml-vi\"><p>Lưu-và-chuyển tiếp và khối thông tin độ dài thay đổi đều có ở cả hai kỹ thuật. Chuyển mạch bản tin về cơ bản chỉ phục vụ một ứng dụng (gửi bản tin/điện tín), trong khi chuyển mạch gói ghép kênh nhiều ứng dụng khác nhau trên cùng một mạng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Store-and-forward and variable-length information blocks are shared by both techniques. Message switching served essentially one application (message/telegram delivery), whereas packet switching multiplexes many different applications over the same network.</p><p>The picture of this question is cut off. The missing text comes from paper D1, question 7, which is the same question.</p></div><div class=\"ml-vi\"><p>Lưu-và-chuyển tiếp và khối thông tin độ dài thay đổi đều có ở cả hai kỹ thuật. Chuyển mạch bản tin về cơ bản chỉ phục vụ một ứng dụng (gửi bản tin/điện tín), trong khi chuyển mạch gói ghép kênh nhiều ứng dụng khác nhau trên cùng một mạng.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D1, câu 7, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -166,7 +166,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>________ are tools that allow the user to find specific document through key words or menu [choices]<br/>(Note: the stem is truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>________ là công cụ cho phép người dùng tìm tài liệu cụ thể thông qua từ khoá hoặc menu [lựa chọn]<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>________ are tools that allow the user to find specific document through key words or menu […]</p></div><div class=\"ml-vi\"><p>________ là công cụ cho phép người dùng tìm tài liệu cụ thể thông qua từ khoá hoặc menu […]</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q7.png",
           "options": [
             {
@@ -185,12 +185,12 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Search engines index the Web and let the user locate documents by keyword or menu navigation.</p></div><div class=\"ml-vi\"><p>Máy tìm kiếm lập chỉ mục Web và cho phép người dùng tìm tài liệu bằng từ khoá hoặc duyệt theo menu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Search engines index the Web and let the user locate documents by keyword or menu navigation.</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Máy tìm kiếm lập chỉ mục Web và cho phép người dùng tìm tài liệu bằng từ khoá hoặc duyệt theo menu.</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>In a __________ topology, if there are n devices in a network, each device has n-1 ports for c[ables]<br/>(Note: the stem is truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Trong tô-pô __________, nếu mạng có n thiết bị thì mỗi thiết bị có n-1 cổng để nối cáp<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In a __________ topology, if there are n devices in a network, each device has n-1 ports for cable.</p></div><div class=\"ml-vi\"><p>Trong tô-pô __________, nếu mạng có n thiết bị thì mỗi thiết bị cần n-1 cổng để cắm cáp.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q8.png",
           "options": [
             {
@@ -209,12 +209,12 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In a full mesh every device has a dedicated link to each of the other n-1 devices, hence n-1 ports per device and n(n-1)/2 links.</p></div><div class=\"ml-vi\"><p>Trong tô-pô lưới đầy đủ, mỗi thiết bị có một đường riêng tới n-1 thiết bị còn lại, do đó mỗi thiết bị cần n-1 cổng và toàn mạng có n(n-1)/2 đường.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In a full mesh every device has a dedicated link to each of the other n-1 devices, hence n-1 ports per device and n(n-1)/2 links.</p><p>The picture of this question is cut off. The missing text comes from paper D1, question 2, which is the same question.</p></div><div class=\"ml-vi\"><p>Trong tô-pô lưới đầy đủ, mỗi thiết bị có một đường riêng tới n-1 thiết bị còn lại, do đó mỗi thiết bị cần n-1 cổng và toàn mạng có n(n-1)/2 đường.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D1, câu 2, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>When files are transferred between hosts, the data is divided into smaller pieces for transmis[sion. When the] pieces arrive at the destination host, they must be reassembled to reconstruct the original file. What control information is provided for the reassembly of these pieces into the correct order?<br/>(Note: the stem is slightly truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Khi truyền tệp giữa các máy, dữ liệu được chia thành các mảnh nhỏ để truyền đi. Khi các mảnh đến máy đích, chúng phải được ráp lại để khôi phục tệp gốc. Thông tin điều khiển nào dùng để ráp các mảnh này theo đúng thứ tự?<br/>(Lưu ý: câu hỏi bị cắt nhẹ ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>When files are transferred between hosts, the data is divided into smaller pieces for transmission. When the pieces arrive at the destination host, they must be reassembled to reconstruct the original file. What control information is provided for the reassembly of these pieces into the correct order?</p></div><div class=\"ml-vi\"><p>Khi truyền tệp giữa các máy, dữ liệu được chia thành các mảnh nhỏ để truyền. Khi các mảnh tới máy đích, chúng phải được ghép lại để dựng lại tệp gốc. Thông tin điều khiển nào dùng để ghép các mảnh này đúng thứ tự?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q9.png",
           "options": [
             {
@@ -233,12 +233,12 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The TCP sequence number labels the byte offset of each segment, letting the receiver order the pieces correctly. ACK number is for reliability, receive window is for flow control, preamble is physical-layer synchronization.</p></div><div class=\"ml-vi\"><p>Số thứ tự TCP đánh dấu vị trí byte của mỗi segment, giúp bên nhận sắp xếp đúng thứ tự. Số ACK dùng cho độ tin cậy, cửa sổ nhận dùng cho điều khiển luồng, còn preamble chỉ để đồng bộ ở tầng vật lý.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The TCP sequence number labels the byte offset of each segment, letting the receiver order the pieces correctly. ACK number is for reliability, receive window is for flow control, preamble is physical-layer synchronization.</p><p>The picture of this question is cut off. The missing text comes from paper D8, question 26, which is the same question.</p></div><div class=\"ml-vi\"><p>Số thứ tự TCP đánh dấu vị trí byte của mỗi segment, giúp bên nhận sắp xếp đúng thứ tự. Số ACK dùng cho độ tin cậy, cửa sổ nhận dùng cho điều khiển luồng, còn preamble chỉ để đồng bộ ở tầng vật lý.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D8, câu 26, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>When three duplicate acknowledgements arrive before timeout expires, what will TCP conge[stion control] algorithm reset congestion threshold to for fast re-transmission and fast recovery?<br/>(Note: the stem is truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Khi ba báo nhận trùng lặp (duplicate ACK) đến trước khi hết thời gian chờ, thuật toán điều khiển tắc nghẽn của TCP sẽ đặt lại ngưỡng tắc nghẽn bằng bao nhiêu để thực hiện truyền lại nhanh và khôi phục nhanh?<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>When three duplicate acknowledgements arrive before timeout expires, what will TCP congestion control algorithm reset congestion threshold to for fast re-transmission and fast recovery?</p></div><div class=\"ml-vi\"><p>Khi ba ACK trùng lặp đến trước khi hết thời gian chờ, thuật toán điều khiển tắc nghẽn của TCP sẽ đặt lại ngưỡng tắc nghẽn (threshold) về giá trị nào để thực hiện fast retransmit và fast recovery?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q10.png",
           "options": [
             {
@@ -257,7 +257,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>On 3 duplicate ACKs (fast retransmit/fast recovery), TCP Reno sets ssthresh = cwnd/2 and then cwnd = ssthresh (+3 MSS), instead of dropping cwnd to 1 as after a timeout.</p></div><div class=\"ml-vi\"><p>Khi nhận 3 ACK trùng (truyền lại nhanh / khôi phục nhanh), TCP Reno đặt ssthresh = cwnd/2 rồi cwnd = ssthresh (+3 MSS), thay vì hạ cwnd về 1 như khi hết thời gian chờ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>On 3 duplicate ACKs (fast retransmit/fast recovery), TCP Reno sets ssthresh = cwnd/2 and then cwnd = ssthresh (+3 MSS), instead of dropping cwnd to 1 as after a timeout.</p><p>The picture of this question is cut off. The missing text comes from paper D11, question 25, which is the same question.</p></div><div class=\"ml-vi\"><p>Khi nhận 3 ACK trùng (truyền lại nhanh / khôi phục nhanh), TCP Reno đặt ssthresh = cwnd/2 rồi cwnd = ssthresh (+3 MSS), thay vì hạ cwnd về 1 như khi hết thời gian chờ.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D11, câu 25, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -337,7 +337,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>In a collision-free reservation system that has a large number of light-traffic stations, and the [delay-bandwidth] product is larger than 1. Which of following MAC protocol is a good fit for stations to reserve [the channel]?<br/>(Note: the stem is truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Trong một hệ thống đặt chỗ không xung đột có rất nhiều trạm lưu lượng thấp, và tích [trễ - băng thông] lớn hơn 1. Giao thức MAC nào sau đây phù hợp để các trạm đặt chỗ [kênh truyền]?<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In a collision-free reservation system that has a large number of light-traffic stations, and the delay-bandwidth product is larger than 1. Which of following MAC protocol is a good fit for stations to reserve mini-slots?</p></div><div class=\"ml-vi\"><p>Trong một hệ thống đặt chỗ không xung đột có rất nhiều trạm lưu lượng thấp, và tích [trễ - băng thông] lớn hơn 1. Giao thức MAC nào sau đây phù hợp để các trạm đặt chỗ [kênh truyền]?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q14.png",
           "options": [
             {
@@ -356,7 +356,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>When the delay-bandwidth product a &gt; 1, carrier sensing is useless (a station cannot hear another&#39;s transmission in time), so all CSMA variants collapse. Slotted ALOHA in short reservation mini-slots is the standard choice for many light-traffic stations.</p></div><div class=\"ml-vi\"><p>Khi tích trễ - băng thông a &gt; 1, việc cảm nhận sóng mang trở nên vô dụng (trạm không kịp nghe thấy trạm khác đang phát), nên mọi biến thể CSMA đều mất hiệu quả. Slotted ALOHA trên các khe đặt chỗ ngắn là lựa chọn chuẩn cho nhiều trạm lưu lượng thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>When the delay-bandwidth product a &gt; 1, carrier sensing is useless (a station cannot hear another&#39;s transmission in time), so all CSMA variants collapse. Slotted ALOHA in short reservation mini-slots is the standard choice for many light-traffic stations.</p><p>The picture of this question is cut off. The missing text comes from paper D5, question 8, which is the same question.</p></div><div class=\"ml-vi\"><p>Khi tích trễ - băng thông a &gt; 1, việc cảm nhận sóng mang trở nên vô dụng (trạm không kịp nghe thấy trạm khác đang phát), nên mọi biến thể CSMA đều mất hiệu quả. Slotted ALOHA trên các khe đặt chỗ ngắn là lựa chọn chuẩn cho nhiều trạm lưu lượng thấp.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D5, câu 8, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -433,7 +433,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>Which of the following would be valid source and destination ports for a host connecting to a [DNS server]?<br/>(Note: the stem is truncated at the right edge of the source image; the server type is not visible.)</p></div><div class=\"ml-vi\"><p>Cặp cổng nguồn và cổng đích nào sau đây là hợp lệ cho một máy trạm kết nối tới [máy chủ DNS]?<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc; loại máy chủ không nhìn thấy được.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of the following would be valid source and destination ports for a host connecting to a DNS server?</p></div><div class=\"ml-vi\"><p>Cặp cổng nguồn và cổng đích nào là hợp lệ khi một máy trạm kết nối tới máy chủ DNS?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q18.png",
           "options": [
             {
@@ -452,12 +452,12 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>A client always picks an ephemeral source port (49152-65535) and sends to the server&#39;s well-known port. Port 53 is DNS, so source 49152 / destination 53 is the valid pair.</p></div><div class=\"ml-vi\"><p>Máy khách luôn chọn cổng nguồn tạm thời (49152-65535) và gửi tới cổng chuẩn của máy chủ. Cổng 53 là DNS, nên cặp hợp lệ là nguồn 49152 / đích 53.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A client always picks an ephemeral source port (49152-65535) and sends to the server&#39;s well-known port. Port 53 is DNS, so source 49152 / destination 53 is the valid pair.</p><p>The picture of this question is cut off. The missing text comes from paper D7, question 17, which is the same question.</p></div><div class=\"ml-vi\"><p>Máy khách luôn chọn cổng nguồn tạm thời (49152-65535) và gửi tới cổng chuẩn của máy chủ. Cổng 53 là DNS, nên cặp hợp lệ là nguồn 49152 / đích 53.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D7, câu 17, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>In Head of Line (HOL) priority queueing, which of the following statement is a feature for this [scheme]?<br/>(Note: the stem is truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Trong hàng đợi ưu tiên Head of Line (HOL), phát biểu nào sau đây là đặc điểm của cơ chế này?<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In Head of Line (HOL) priority queueing, which of the following statement is a feature for this […]</p></div><div class=\"ml-vi\"><p>Trong hàng đợi ưu tiên Head of Line (HOL), phát biểu nào sau đây là đặc điểm của cơ chế này?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q19.png",
           "options": [
             {
@@ -476,7 +476,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>HOL priority queueing serves higher-priority classes first: it does give differential QoS, but high-priority traffic can starve lower classes, which is exactly why isolation between classes must be added. All three statements hold.</p></div><div class=\"ml-vi\"><p>Hàng đợi ưu tiên HOL phục vụ lớp ưu tiên cao trước: nó cho QoS phân biệt, nhưng lưu lượng ưu tiên cao có thể bỏ đói lớp thấp, chính vì thế cần bổ sung cơ chế cách ly giữa các lớp. Cả ba phát biểu đều đúng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>HOL priority queueing serves higher-priority classes first: it does give differential QoS, but high-priority traffic can starve lower classes, which is exactly why isolation between classes must be added. All three statements hold.</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Hàng đợi ưu tiên HOL phục vụ lớp ưu tiên cao trước: nó cho QoS phân biệt, nhưng lưu lượng ưu tiên cao có thể bỏ đói lớp thấp, chính vì thế cần bổ sung cơ chế cách ly giữa các lớp. Cả ba phát biểu đều đúng.</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -773,7 +773,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>The operation of TCP congestion control can be divided into three phases, which phase requires that [the] congestion window size be increased by one segment upon receiving an ACK from receiver<br/>(Note: the stem is slightly truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Hoạt động điều khiển tắc nghẽn của TCP chia thành ba pha; pha nào yêu cầu tăng kích thước cửa sổ tắc nghẽn thêm một segment mỗi khi nhận được một ACK từ bên nhận?<br/>(Lưu ý: câu hỏi bị cắt nhẹ ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>The operation of TCP congestion control can be divided into three phases, which phase requires that the congestion window size be increased by one segment upon receiving an ACK from receiver</p></div><div class=\"ml-vi\"><p>Điều khiển tắc nghẽn của TCP chia thành ba pha; pha nào tăng kích thước cửa sổ tắc nghẽn thêm một segment mỗi khi nhận được một ACK từ bên nhận?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q32.png",
           "options": [
             {
@@ -792,7 +792,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In slow start cwnd is incremented by 1 MSS for every ACK received, which doubles cwnd each RTT. In congestion avoidance cwnd grows by only 1 MSS per RTT (about 1/cwnd per ACK).</p></div><div class=\"ml-vi\"><p>Trong slow start, cwnd tăng 1 MSS cho mỗi ACK nhận được, khiến cwnd tăng gấp đôi mỗi RTT. Trong congestion avoidance, cwnd chỉ tăng 1 MSS mỗi RTT (khoảng 1/cwnd cho mỗi ACK).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In slow start cwnd is incremented by 1 MSS for every ACK received, which doubles cwnd each RTT. In congestion avoidance cwnd grows by only 1 MSS per RTT (about 1/cwnd per ACK).</p><p>The picture of this question is cut off. The missing text comes from paper D7, question 6, which is the same question.</p></div><div class=\"ml-vi\"><p>Trong slow start, cwnd tăng 1 MSS cho mỗi ACK nhận được, khiến cwnd tăng gấp đôi mỗi RTT. Trong congestion avoidance, cwnd chỉ tăng 1 MSS mỗi RTT (khoảng 1/cwnd cho mỗi ACK).</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D7, câu 6, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -821,7 +821,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>DISCO Corporation has been assigned the Class B network address 165.87.0.0. DISCO needs to divi[de the] network into eight subnets. What subnet mask should be applied to the network to provide the most ho[sts per] subnet?<br/>(Note: the stem is truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Công ty DISCO được cấp địa chỉ mạng lớp B 165.87.0.0. DISCO cần chia mạng thành tám mạng con. Mặt nạ mạng con nào nên dùng để mỗi mạng con có nhiều máy trạm nhất?<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>DISCO Corporation has been assigned the Class B network address 165.87.0.0. DISCO needs to divi[…] network into eight subnets. What subnet mask should be applied to the network to provide the most ho[…] subnet?</p></div><div class=\"ml-vi\"><p>Công ty DISCO được cấp địa chỉ mạng lớp B 165.87.0.0. DISCO cần chia mạng thành tám mạng con. Mặt nạ mạng con nào nên dùng để mỗi mạng con có nhiều máy trạm nhất?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q35.png",
           "options": [
             {
@@ -840,7 +840,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>8 subnets need 3 borrowed bits (2^3 = 8). Class B default /16 + 3 = /19 -&gt; third octet 11100000 = 224, i.e. 255.255.224.0, leaving 13 host bits = 8190 hosts per subnet (the most possible for 8 subnets).</p></div><div class=\"ml-vi\"><p>Cần 8 mạng con nên phải mượn 3 bit (2^3 = 8). Lớp B mặc định /16 + 3 = /19 -&gt; octet thứ ba là 11100000 = 224, tức 255.255.224.0, còn lại 13 bit host = 8190 máy mỗi mạng con (nhiều nhất có thể với 8 mạng con).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>8 subnets need 3 borrowed bits (2^3 = 8). Class B default /16 + 3 = /19 -&gt; third octet 11100000 = 224, i.e. 255.255.224.0, leaving 13 host bits = 8190 hosts per subnet (the most possible for 8 subnets).</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Cần 8 mạng con nên phải mượn 3 bit (2^3 = 8). Lớp B mặc định /16 + 3 = /19 -&gt; octet thứ ba là 11100000 = 224, tức 255.255.224.0, còn lại 13 bit host = 8190 máy mỗi mạng con (nhiều nhất có thể với 8 mạng con).</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -918,7 +918,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>In Carrier Sense Multiple Access with collision detection (CSMA-CD), how long will it take a collision t[o be] detected and resolved?<br/>(Note: the stem is truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Trong CSMA/CD (đa truy nhập cảm nhận sóng mang có phát hiện xung đột), cần bao lâu để một xung đột được phát hiện và giải quyết?<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In Carrier Sense Multiple Access with collision detection (CSMA-CD), how long will it take a collision to be detected and resolved?</p></div><div class=\"ml-vi\"><p>Trong CSMA/CD, mất bao lâu để một va chạm được phát hiện và xử lý xong?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q39.png",
           "options": [
             {
@@ -937,7 +937,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Worst case: a station at one end starts, the signal takes Tprop to reach the far end where another station starts just before it arrives, and the collision signal needs another Tprop to come back - so 2xTprop (the round-trip time / slot time).</p></div><div class=\"ml-vi\"><p>Trường hợp xấu nhất: trạm ở một đầu bắt đầu phát, tín hiệu mất Tprop để tới đầu kia nơi một trạm khác vừa kịp phát, rồi tín hiệu xung đột lại mất thêm Tprop để quay về - tổng cộng 2xTprop (thời gian khứ hồi / slot time).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Worst case: a station at one end starts, the signal takes Tprop to reach the far end where another station starts just before it arrives, and the collision signal needs another Tprop to come back - so 2xTprop (the round-trip time / slot time).</p><p>The picture of this question is cut off. The missing text comes from paper D11, question 45, which is the same question.</p></div><div class=\"ml-vi\"><p>Trường hợp xấu nhất: trạm ở một đầu bắt đầu phát, tín hiệu mất Tprop để tới đầu kia nơi một trạm khác vừa kịp phát, rồi tín hiệu xung đột lại mất thêm Tprop để quay về - tổng cộng 2xTprop (thời gian khứ hồi / slot time).</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D11, câu 45, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -966,7 +966,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>Consider a three hop network from the source to the destination. Let m be the packet transmission tim[e at] each hop. Let n be the propagation delay at each hop. Assume there is no queuing delay and process[ing delay] at each hop. Based on store-and-forward, what is the total time for the packet to be transmitted to the destination?<br/>(Note: the stem is slightly truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Xét một mạng ba chặng từ nguồn tới đích. Gọi m là thời gian truyền gói tại mỗi chặng, n là trễ lan truyền tại mỗi chặng. Giả sử không có trễ hàng đợi và trễ xử lý tại mỗi chặng. Theo cơ chế lưu-và-chuyển tiếp, tổng thời gian để gói tới đích là bao nhiêu?<br/>(Lưu ý: câu hỏi bị cắt nhẹ ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Consider a three hop network from the source to the destination. Let m be the packet transmission time at each hop. Let n be the propagation delay at each hop. Assume there is no queuing delay and processing time at each hop. Based on store-and-forward, what is the total time for the packet to be transmitted to the destination?</p></div><div class=\"ml-vi\"><p>Xét một mạng ba chặng (three hop) từ nguồn tới đích. Gọi m là thời gian truyền gói tại mỗi chặng, n là độ trễ lan truyền tại mỗi chặng. Giả sử không có độ trễ hàng đợi và thời gian xử lý. Theo cơ chế lưu-và-chuyển tiếp, tổng thời gian để gói tới đích là bao nhiêu?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q41.png",
           "options": [
             {
@@ -985,7 +985,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Store-and-forward means each of the 3 hops must fully receive the packet before forwarding it: total = 3 transmission times + 3 propagation delays = 3m + 3n.</p></div><div class=\"ml-vi\"><p>Lưu-và-chuyển tiếp nghĩa là mỗi chặng trong 3 chặng phải nhận trọn gói rồi mới chuyển tiếp: tổng = 3 lần thời gian truyền + 3 lần trễ lan truyền = 3m + 3n.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Store-and-forward means each of the 3 hops must fully receive the packet before forwarding it: total = 3 transmission times + 3 propagation delays = 3m + 3n.</p><p>The picture of this question is cut off. The missing text comes from paper D1, question 26, which is the same question.</p></div><div class=\"ml-vi\"><p>Lưu-và-chuyển tiếp nghĩa là mỗi chặng trong 3 chặng phải nhận trọn gói rồi mới chuyển tiếp: tổng = 3 lần thời gian truyền + 3 lần trễ lan truyền = 3m + 3n.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D1, câu 26, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1187,7 +1187,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>In IEEE 802.11 MAC for wireless LANs, which of following inter-frame space (IFS) is used to transmit [the] high-priority frames such as ACKs?<br/>(Note: the stem is slightly truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Trong lớp MAC của IEEE 802.11 cho mạng LAN không dây, khoảng cách giữa các khung (IFS) nào được dùng để truyền các khung ưu tiên cao như ACK?<br/>(Lưu ý: câu hỏi bị cắt nhẹ ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In IEEE 802.11 MAC for wireless LANs, which of following inter-frame space (IFS) is used to transmit high-priority frames such as ACKs?</p></div><div class=\"ml-vi\"><p>Trong MAC của IEEE 802.11 cho mạng LAN không dây, khoảng cách giữa các khung (IFS) nào được dùng để truyền các khung ưu tiên cao như ACK?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q50.png",
           "options": [
             {
@@ -1206,7 +1206,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>SIFS (Short Inter-Frame Space) is the shortest gap, so frames waiting only SIFS - ACK, CTS, poll responses - always win the medium over stations waiting PIFS or DIFS. Priority order: SIFS &lt; PIFS &lt; DIFS.</p></div><div class=\"ml-vi\"><p>SIFS (Short Inter-Frame Space) là khoảng chờ ngắn nhất, nên các khung chỉ chờ SIFS - ACK, CTS, phản hồi poll - luôn giành được kênh trước các trạm phải chờ PIFS hay DIFS. Thứ tự ưu tiên: SIFS &lt; PIFS &lt; DIFS.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>SIFS (Short Inter-Frame Space) is the shortest gap, so frames waiting only SIFS - ACK, CTS, poll responses - always win the medium over stations waiting PIFS or DIFS. Priority order: SIFS &lt; PIFS &lt; DIFS.</p><p>The picture of this question is cut off. The missing text comes from paper D5, question 7, which is the same question.</p></div><div class=\"ml-vi\"><p>SIFS (Short Inter-Frame Space) là khoảng chờ ngắn nhất, nên các khung chỉ chờ SIFS - ACK, CTS, phản hồi poll - luôn giành được kênh trước các trạm phải chờ PIFS hay DIFS. Thứ tự ưu tiên: SIFS &lt; PIFS &lt; DIFS.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D5, câu 7, cùng một câu hỏi.</p></div>"
         }
       ]
     }

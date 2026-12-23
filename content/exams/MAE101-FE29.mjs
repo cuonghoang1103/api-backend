@@ -323,9 +323,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>(i): $2X$ and $4Y$ are functions of the independent variables $X,Y$ separately, so they are independent. (ii): both $2X$ and $X-4Y$ involve $X$, so they are not independent. (iii): $8X-4Y = 4(2X-Y)$, an exact linear multiple of the other, so they are perfectly dependent, not independent. Only (i) is independent.</p></div><div class=\"ml-vi\"><p>(i): $2X$ và $4Y$ là hàm riêng của các biến độc lập $X,Y$ nên chúng độc lập. (ii): cả $2X$ và $X-4Y$ đều chứa $X$ nên không độc lập. (iii): $8X-4Y = 4(2X-Y)$ là bội tuyến tính chính xác của biến kia, nên phụ thuộc hoàn toàn, không độc lập. Chỉ (i) độc lập.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>(i) Scaling each vector keeps them independent. (ii) If $a(2X)+b(X-4Y)=0$ then $b=0$ and $a=0$, so they are independent. (iii) $8X-4Y=4(2X-Y)$, so one is a multiple of the other.</p></div><div class=\"ml-vi\"><p>(i) Nhân mỗi vectơ với một số khác 0 vẫn độc lập. (ii) Nếu $a(2X)+b(X-4Y)=0$ thì $b=0$ và $a=0$, nên độc lập. (iii) $8X-4Y=4(2X-Y)$, vectơ này là bội của vectơ kia.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -889,7 +889,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The value $f(6)$ was cut off in this deck&#39;s screenshot, but the identical table (with $f(6)=1.3$) appears uncropped in two other decks with this same question (FE20 n=23, FE30 n=17, both conf=high), confirming $f(6)=1.3$. With $h=1$: $T=\\frac{h}{2}[f(1)+2(f(2)+f(3)+f(4)+f(5))+f(6)] = \\frac12[3.2+2(1.6+2.4+3.8+4.4)+1.3] = \\frac12[3.2+24.4+1.3]=\\frac{28.9}{2}=14.45$, which is option B.</p></div><div class=\"ml-vi\"><p>Giá trị $f(6)$ bị cắt trong ảnh chụp của đề này, nhưng bảng giống hệt (với $f(6)=1.3$) xuất hiện đầy đủ không bị cắt ở hai đề khác dùng cùng câu hỏi (FE20 câu 23, FE30 câu 17, đều conf=high), xác nhận $f(6)=1.3$. Với $h=1$: $T=\\frac{h}{2}[f(1)+2(f(2)+f(3)+f(4)+f(5))+f(6)] = \\frac12[3.2+2(1.6+2.4+3.8+4.4)+1.3] = \\frac12[3.2+24.4+1.3]=\\frac{28.9}{2}=14.45$, là đáp án B.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>With $h=1$: $T=\\frac{h}{2}[f(1)+2(f(2)+f(3)+f(4)+f(5))+f(6)] = \\frac12[3.2+2(1.6+2.4+3.8+4.4)+1.3] = \\frac12[3.2+24.4+1.3]=\\frac{28.9}{2}=14.45$, which is option B.</p></div><div class=\"ml-vi\"><p>Với $h=1$: $T=\\frac{h}{2}[f(1)+2(f(2)+f(3)+f(4)+f(5))+f(6)] = \\frac12[3.2+2(1.6+2.4+3.8+4.4)+1.3] = \\frac12[3.2+24.4+1.3]=\\frac{28.9}{2}=14.45$, là đáp án B.</p></div>"
         },
         {
           "kind": "MCQ",

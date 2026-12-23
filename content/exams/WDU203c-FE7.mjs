@@ -442,7 +442,8 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Wireframes typically use placeholder content, so whether the final displayed content is &#39;ordered correctly&#39; (a content/copy question) is harder to assess than structural questions about components, layout, and navigation.</p></div><div class=\"ml-vi\"><p>Wireframe thường dùng nội dung giữ chỗ (placeholder), nên việc nội dung hiển thị cuối cùng có &#39;đúng thứ tự&#39; hay không (một câu hỏi về nội dung) khó đánh giá hơn so với các câu hỏi về cấu trúc như thành phần, bố cục và điều hướng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Wireframes typically use placeholder content, so whether the final displayed content is &#39;ordered correctly&#39; (a content/copy question) is harder to assess than structural questions about components, layout, and navigation.</p></div><div class=\"ml-vi\"><p>Wireframe thường dùng nội dung giữ chỗ (placeholder), nên việc nội dung hiển thị cuối cùng có &#39;đúng thứ tự&#39; hay không (một câu hỏi về nội dung) khó đánh giá hơn so với các câu hỏi về cấu trúc như thành phần, bố cục và điều hướng.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -542,7 +543,7 @@ export default {
             1,
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Having stakeholders directly participate in sessions and showing vivid video clips are the &#39;alternative&#39; (non-traditional-report) ways to engage people, as opposed to extensive reports, emails, or summaries which are still just written reporting formats.</p></div><div class=\"ml-vi\"><p>Để các bên liên quan trực tiếp tham dự buổi nghiên cứu và trình chiếu video sống động là các cách &#39;thay thế&#39; (không phải báo cáo văn bản truyền thống) để thu hút mọi người, khác với báo cáo chi tiết, email hay bản tóm tắt vốn vẫn chỉ là hình thức báo cáo bằng văn bản.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Having stakeholders directly participate in sessions and showing vivid video clips are the &#39;alternative&#39; (non-traditional-report) ways to engage people, as opposed to extensive reports, emails, or summaries which are still just written reporting formats.</p><p><strong>Note:</strong> Papers mark this question differently. Two papers say &quot;Choose 2 answers&quot; and mark the videos and the stakeholders who join the sessions. The other two papers also count short emails and a brief summary.</p></div><div class=\"ml-vi\"><p>Để các bên liên quan trực tiếp tham dự buổi nghiên cứu và trình chiếu video sống động là các cách &#39;thay thế&#39; (không phải báo cáo văn bản truyền thống) để thu hút mọi người, khác với báo cáo chi tiết, email hay bản tóm tắt vốn vẫn chỉ là hình thức báo cáo bằng văn bản.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Hai đề ghi &quot;Choose 2 answers&quot; và chấm video với việc mời bên liên quan cùng tham gia. Hai đề kia tính cả email ngắn và bản tóm tắt.</p></div>"
         },
         {
           "kind": "MCQ",

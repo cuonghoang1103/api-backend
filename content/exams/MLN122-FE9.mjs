@@ -205,7 +205,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The term is widely credited to Germany, associated with its &#39;Industrie 4.0&#39; high-tech strategy initiative; Vietnamese course material commonly cites Germany, 2012 as the origin, though other sources instead date the Hannover Fair coinage to 2011 — this date is genuinely disputed, hence lower confidence.</p></div><div class=\"ml-vi\"><p>Thuật ngữ này thường được cho là bắt nguồn từ Đức, gắn với chiến lược công nghệ cao &#39;Industrie 4.0&#39;; tài liệu học phần thường trích dẫn mốc Đức, năm 2012, dù một số nguồn khác lại cho rằng thuật ngữ được đưa ra tại Hội chợ Hannover năm 2011 — đây là mốc thời gian còn có tranh cãi thực sự nên đánh dấu độ tin cậy thấp hơn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The term is widely credited to Germany, associated with its &#39;Industrie 4.0&#39; high-tech strategy initiative; Vietnamese course material commonly cites Germany, 2012 as the origin, though other sources instead date the Hannover Fair coinage to 2011 — this date is genuinely disputed, hence lower confidence.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Thuật ngữ này thường được cho là bắt nguồn từ Đức, gắn với chiến lược công nghệ cao &#39;Industrie 4.0&#39;; tài liệu học phần thường trích dẫn mốc Đức, năm 2012, dù một số nguồn khác lại cho rằng thuật ngữ được đưa ra tại Hội chợ Hannover năm 2011 — đây là mốc thời gian còn có tranh cãi thực sự nên đánh dấu độ tin cậy thấp hơn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

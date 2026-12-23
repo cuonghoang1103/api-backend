@@ -692,9 +692,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A, B and C describe validation itself (its position, its goal and its criteria). D describes the outcome of the whole requirements development/construction effort, not the validation activity.</p></div><div class=\"ml-vi\"><p>A, B, C mô tả chính hoạt động thẩm định (vị trí, mục tiêu, tiêu chí). D mô tả kết quả của cả quá trình phát triển yêu cầu và xây dựng sản phẩm, không phải bản thân hoạt động thẩm định.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Checking that requirements have the desired properties of high-quality requirements is verification: &quot;did we write them right?&quot;. Validation asks &quot;are they the right requirements?&quot;, tracing back to business objectives so that teams build the correct solution. (Wiegers &amp; Beatty, Software Requirements 3e, chapter 17.)</p></div><div class=\"ml-vi\"><p>Kiểm xem yêu cầu có đủ các tính chất của một yêu cầu tốt là verification: &quot;viết có đúng cách không?&quot;. Validation hỏi &quot;có đúng là yêu cầu cần không?&quot;, lần về mục tiêu kinh doanh để nhóm làm ra đúng giải pháp. (Wiegers &amp; Beatty, Software Requirements 3e, chương 17.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -933,7 +933,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Certification/compliance is a classic tracing benefit: the traceability data proves every regulatory requirement was implemented and verified. Tracing links requirements to design/code/tests, not to plan tasks, and requirements that trace to nothing are gold-plating, not missing requirements.</p></div><div class=\"ml-vi\"><p>Chứng nhận/tuân thủ là lợi ích kinh điển của truy vết: dữ liệu truy vết chứng minh mọi yêu cầu pháp lý đã được triển khai và kiểm chứng. Truy vết nối yêu cầu với thiết kế/mã/kiểm thử chứ không với công việc trong kế hoạch; và yêu cầu không truy ngược được về đâu là &quot;mạ vàng&quot;, không phải yêu cầu bị thiếu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Certification/compliance is a classic tracing benefit: the traceability data proves every regulatory requirement was implemented and verified. Tracing links requirements to design/code/tests, not to plan tasks, and requirements that trace to nothing are gold-plating, not missing requirements.</p><p><strong>Note:</strong> Papers mark this question differently, and no option matches the book word for word. In the book, a requirement that traces to no business requirement is an extra one (gold plating), not a missing one. Tracing helps certification, but it does not prove that the implementation is correct.</p></div><div class=\"ml-vi\"><p>Chứng nhận/tuân thủ là lợi ích kinh điển của truy vết: dữ liệu truy vết chứng minh mọi yêu cầu pháp lý đã được triển khai và kiểm chứng. Truy vết nối yêu cầu với thiết kế/mã/kiểm thử chứ không với công việc trong kế hoạch; và yêu cầu không truy ngược được về đâu là &quot;mạ vàng&quot;, không phải yêu cầu bị thiếu.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau, và không phương án nào khớp nguyên văn sách. Theo sách, yêu cầu không lần được về business requirement là yêu cầu thừa (gold plating), không phải yêu cầu thiếu. Truy vết giúp việc chứng nhận nhưng không chứng minh phần cài đặt là đúng.</p></div>"
         },
         {
           "kind": "MCQ",

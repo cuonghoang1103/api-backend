@@ -12,6 +12,7 @@
  *    hiện "kỷ lục của bạn" nếu đã đăng nhập.
  *  - Bảng vàng: người chơi xếp theo tổng kỷ lục đã chuẩn hoá (game.service bangVang).
  */
+import { AnhNguoiDung, TenNguoiDung, docMuc } from '@/components/nguoi-dung';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import TheVaoDoiKhang from '@/components/doiKhang/TheVaoDoiKhang';
@@ -19,7 +20,6 @@ import { Trophy, Flame, Sparkles, Play, Clock, Users, Gamepad2, Crown, Medal } f
 import { gamesApi, type GameDto, type GameCategoryDto, type GameBangVang, type GameStats } from '@/lib/api';
 import NhanVat3D, { type CamXuc } from '@/components/sach-hoc/goi/NhanVat3D';
 import s from './gameHub.module.css';
-import AnhDaiDien from '@/components/common/AnhDaiDien';
 
 const KHO: Record<string, number> = { EASY: 1, MEDIUM: 2, HARD: 3 };
 const TEN_NHOM_UU_TIEN = ['memory', 'focus', 'iq-logic', 'strategy', 'relax', 'action', 'math', 'physics', 'arcade', 'skill-training'];
@@ -188,7 +188,7 @@ export default function GameHub({ locale = 'vi' }: { locale?: 'vi' | 'en' }) {
         </div>
 
         {/* ── Bảng vàng ── */}
-        <aside className={s.bangVang}>
+        <aside className={s.bangVang} data-nen-toi="">
           <h2><Crown size={18} /> {vi ? 'Bảng vàng' : 'Hall of Fame'}</h2>
           <p className={s.bvGhiChu}>{vi ? 'Cộng kỷ lục mọi game (mỗi game tối đa 1000) — giỏi nhiều game mới đứng đầu.' : 'Best scores across all games, 1000 max per game.'}</p>
           {bv.length === 0 ? (
@@ -198,8 +198,8 @@ export default function GameHub({ locale = 'vi' }: { locale?: 'vi' | 'en' }) {
               {bv.map((x) => (
                 <li key={x.userId} data-hang={x.rank}>
                   <span className={s.hang}>{x.rank <= 3 ? <Medal size={18} /> : x.rank}</span>
-                  <AnhDaiDien src={x.player?.avatarUrl} alt="" className={s.avt} thay={<span className={s.avt}>{(x.player?.name ?? '?').charAt(0).toUpperCase()}</span>} />
-                  <span className={s.ten}>{x.player?.name ?? (vi ? 'Ẩn danh' : 'Anonymous')}<small>{x.soGame} {vi ? 'game' : 'games'}</small></span>
+                  <AnhNguoiDung src={x.player?.avatarUrl} ten={x.player?.name ?? '?'} co={34} muc={docMuc(x.player)} tinh={x.player?.tinh} anDau />
+                  <span className={s.ten}>{x.player ? <TenNguoiDung ten={x.player.name} muc={docMuc(x.player)} tinh={x.player.tinh} huyHieu="gon" /> : (vi ? 'Ẩn danh' : 'Anonymous')}<small>{x.soGame} {vi ? 'game' : 'games'}</small></span>
                   <b>{x.diem.toLocaleString('vi-VN')}</b>
                 </li>
               ))}

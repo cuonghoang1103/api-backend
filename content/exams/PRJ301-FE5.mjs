@@ -1200,7 +1200,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>What annotation can be used to declare a Servlet Filter in Java 3.0 and `?</p></div><div class=\"ml-vi\"><p>Annotation nào dùng để khai báo Servlet Filter từ Java EE 3.0 trở lên?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>What annotation can be used to declare a Servlet Filter in Java 3.0?</p></div><div class=\"ml-vi\"><p>Annotation nào dùng để khai báo Servlet Filter từ Java EE 3.0 trở lên?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRJ301/FE5/q50.png",
           "options": [
             {

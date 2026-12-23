@@ -8,9 +8,10 @@
  * thật thay "0:00", tên bài 2 dòng, "Tiếp theo", chia sẻ, phím tắt ("/" tìm, "?" bảng phím),
  * nạp đủ thư viện > 100 bài, trạng thái đang tải / lỗi / trống rõ ràng, điện thoại gọn hơn.
  */
+import { Con } from '@/components/music/pixel';
 import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { Headphones, RefreshCw, Maximize2, AlertTriangle, Keyboard } from 'lucide-react';
+import { RefreshCw, Maximize2, AlertTriangle, Keyboard } from 'lucide-react';
 import Link from 'next/link';
 import ClientOnly from '@/components/providers/ClientOnly';
 import CyberBackground from '@/components/music/CyberBackground';
@@ -60,12 +61,7 @@ function CyberShell({ chu = 'Đang mở trang nhạc…' }: { chu?: string }) {
           transition={{ duration: 2, repeat: Infinity }}
           className="flex flex-col items-center gap-4"
         >
-          <div
-            className="w-16 h-16 rounded-2xl flex items-center justify-center"
-            style={{ background: `linear-gradient(135deg, ${C.primary}, ${C.secondary})`, boxShadow: '0 0 40px rgba(139,92,246,0.4)' }}
-          >
-            <Headphones className="w-8 h-8 text-white" />
-          </div>
+          <Con ten="mini" yen />
           <span className="text-sm" style={{ color: C.textMuted }}>{chu}</span>
         </motion.div>
       </div>
@@ -98,7 +94,7 @@ function KhungXuong() {
 export default function CyberMusicPage() {
   const setTracks = useMusicStore((s) => s.setTracks);
   const storeTracks = useMusicStore((s) => s.tracks);
-  const recentlyPlayed = useMusicStore((s) => s.recentlyPlayed);
+  const recentlyPlayed = useMusicStore((s) => s.recentlyPlayed).filter((t) => t.category !== 'KHONG_GIAN');
   const laAdmin = useLaAdminNhac();
 
   const [isMounted, setIsMounted] = useState(false);
@@ -209,12 +205,7 @@ export default function CyberMusicPage() {
             <div className="max-w-7xl mx-auto flex flex-wrap md:flex-nowrap items-center gap-x-3 gap-y-2.5">
               {/* Thương hiệu */}
               <div className="flex items-center gap-3 min-w-0">
-                <div
-                  className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ background: `linear-gradient(135deg, ${C.primary}, ${C.secondary})`, boxShadow: '0 0 20px rgba(139,92,246,0.3)' }}
-                >
-                  <Headphones className="w-4 h-4 text-white" aria-hidden />
-                </div>
+                <div className="relative w-9 h-9 shrink-0"><Con ten="mini-dau" className="!absolute -left-1.5 -top-1" /></div>
                 <div className="min-w-0">
                   <h1
                     className="text-base font-black leading-none font-mono tracking-wide"

@@ -1,4 +1,5 @@
 // @ts-check
+process.env.NEXT_LUC_DUNG ??= String(Date.now()); // tiến trình con thừa hưởng, xem NEXT_PUBLIC_BUILD_ID
 const { withSentryConfig } = require('@sentry/nextjs');
 
 /** @type {import('next').NextConfig} */
@@ -24,16 +25,22 @@ const nextConfig = {
   // Costs a little build time; irrelevant next to a failed deploy.
   experimental: {
     cpus: 1,
+    // Biên dịch máy chủ, edge và trình duyệt trong ba tiến trình nối nhau, xong cái nào trả RAM cái đó. Next tự tắt việc này
+    // khi có hàm webpack riêng nên phải bật tay. Dồn một tiến trình thì đỉnh 20,8 GB (đo 23/12/2026).
+    webpackBuildWorker: true,
   },
+  // Kiểm kiểu ngay trong `next build` chạy lúc webpack còn giữ ~8,5 GB, cộng lại từng lên 23 GB và làm treo máy dựng ảnh
+  // (23/12/2026). Dockerfile đặt NEXT_KIEU_RIENG=1 rồi tự chạy `tsc` SAU khi build xong: vẫn chặn lỗi kiểu, chỉ không chạy chồng.
   typescript: {
-    ignoreBuildErrors: false,
+    ignoreBuildErrors: process.env.NEXT_KIEU_RIENG === '1',
   },
   eslint: {
     ignoreDuringBuilds: false,
   },
   env: {
     // Bump this on every deploy to bust Next.js server action cache
-    NEXT_PUBLIC_BUILD_ID: Date.now().toString(36),
+    // Giữ một số cho cả lượt dựng: mỗi tiến trình biên dịch đọc lại tệp này, tự gọi Date.now() thì máy chủ và trình duyệt lệch nhau.
+    NEXT_PUBLIC_BUILD_ID: Number(process.env.NEXT_LUC_DUNG).toString(36),
   },
   images: {
     unoptimized: true,
@@ -86,7 +93,8 @@ const nextConfig = {
   //     "x" mang chuỗi, và khoá "ef")
   // Có expression mà vẫn dùng bản light thì hoạt hình chạy SAI CÂM — không
   // lỗi, không cảnh báo, chỉ là các lớp đứng im sai chỗ.
-  webpack(config) {
+  webpack(config, { dev }) {
+    if (!dev && process.env.NEXT_KIEU_RIENG === '1') config.cache = false; // dựng ảnh không dùng lại cache, giữ nó chỉ tốn RAM
     config.resolve.alias = {
       ...config.resolve.alias,
       'lottie-web': require.resolve('lottie-web/build/player/lottie_light.js'),

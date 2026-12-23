@@ -11,9 +11,12 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import {
   CAC_MUA, CHU_DE_MUA_BOOT_SCRIPT, MAN_TAT, MAN_YEN, canChi, giaiMua, khopTienTo, loiMua, muaTheoThang,
-  parseChuDe, tet, trangThaiDom,
+  parseChuDe, tet, trangThaiDom, giaiLe, lopMuaCanDung, parseDatLe,
 } from './logic';
+import { doMo, soHat } from '../../components/chuDeMua/v2/veHat';
 import { THEME_BOOT_SCRIPT } from '../../context/themeLogic';
+
+const GOC_SRC = fileURLToPath(new URL('../../', import.meta.url));
 
 describe('tháng → mùa (giống iOS)', () => {
   it('Xuân 1–3 · Hạ 4–7 · Thu 8–10 · Đông 11–12', () => {
@@ -34,6 +37,8 @@ describe('tháng → mùa (giống iOS)', () => {
 describe('màn tập trung / màn tắt', () => {
   it('khớp theo đoạn, * là một đoạn', () => {
     assert.ok(khopTienTo('/exam/attempt/12', MAN_YEN));
+    assert.ok(khopTienTo('/exam/MAE101', MAN_YEN));
+    assert.ok(!khopTienTo('/exam', MAN_YEN));
     assert.ok(khopTienTo('/courses/react/learn', MAN_YEN));
     assert.ok(khopTienTo('/courses/react/learn/5', MAN_YEN));
     assert.ok(!khopTienTo('/courses/react', MAN_YEN));
@@ -48,7 +53,8 @@ describe('màn tập trung / màn tắt', () => {
   });
   it('Notes không bao giờ mang mùa; màn yên vẫn mang màu', () => {
     assert.deepEqual(trangThaiDom('xuan', '/notes/abc'), { mua: null, yen: false });
-    assert.deepEqual(trangThaiDom('dong', '/exam'), { mua: 'dong', yen: true });
+    assert.deepEqual(trangThaiDom('dong', '/exam'), { mua: 'dong', yen: false });
+    for (const p of ['/exam/MAE101', '/exam/12', '/exam/phong/347', '/exam/attempt/9']) assert.deepEqual(trangThaiDom('dong', p), { mua: 'dong', yen: true }, p);
     assert.deepEqual(trangThaiDom('ha', '/feed'), { mua: 'ha', yen: false });
     assert.deepEqual(trangThaiDom('macDinh', '/feed'), { mua: null, yen: false });
   });
@@ -187,4 +193,33 @@ it('chonChuDe: admin ép > người chọn > admin mặc định > macDinh', () 
   assert.equal(chonChuDe('rac', 'ha'), 'ha');
   assert.equal(maHoaChuDeWeb('thu', true), 'thu!');
   assert.equal(maHoaChuDeWeb('macDinh', true), 'macDinh');
+});
+
+describe('lớp mùa và lễ ở giao diện mới (lỗi 06–23/12: bật chủ đề mà web không đổi)', () => {
+  it('mọi mùa đều dựng lớp hiệu ứng ở CẢ hai giao diện, trừ màn yên và khi người dùng tắt', () => {
+    for (const mua of ['xuan', 'ha', 'thu', 'dong']) {
+      assert.equal(lopMuaCanDung({ mua, yen: false, uiV2: true, hieuUng: true }), 'v2');
+      assert.equal(lopMuaCanDung({ mua, yen: false, uiV2: false, hieuUng: true }), 'v1');
+      for (const uiV2 of [true, false]) assert.equal(lopMuaCanDung({ mua, yen: true, uiV2, hieuUng: true }), null);
+      assert.equal(lopMuaCanDung({ mua, yen: false, uiV2: true, hieuUng: false }), null);
+    }
+    assert.equal(lopMuaCanDung({ mua: null, yen: false, uiV2: true, hieuUng: true }), null);
+  });
+  it('không luật CSS nào giấu lớp mới; Host không tự chặn ui-v2', () => {
+    const css = readFileSync(path.join(GOC_SRC, 'app/ui-v2.css'), 'utf8') + readFileSync(path.join(GOC_SRC, 'app/chu-de-mua.css'), 'utf8');
+    assert.doesNotMatch(css, /data-lop-mua/);
+    const host = readFileSync(path.join(GOC_SRC, 'components/chuDeMua/ChuDeMuaHost.tsx'), 'utf8');
+    assert.match(host, /lopMuaCanDung\(/); assert.doesNotMatch(host, /\|\|\s*uiV2/);
+  });
+  it('lễ theo ngày, admin tắt hoặc bật sẵn', () => {
+    const n = (y: number, m: number, d: number) => giaiLe('tuDong', new Date(y, m - 1, d));
+    assert.deepEqual([n(2026, 12, 19), n(2026, 12, 20), n(2026, 12, 26), n(2026, 12, 27), n(2026, 12, 31), n(2027, 1, 2), n(2027, 1, 3)], [null, 'noel', 'noel', null, 'namMoi', 'namMoi', null]);
+    assert.equal(giaiLe('tat', new Date(2026, 11, 24)), null); assert.equal(giaiLe('noel', new Date(2026, 5, 1)), 'noel');
+    assert.equal(parseDatLe('gì đó'), 'tuDong'); assert.equal(parseDatLe('tat'), 'tat');
+  });
+  it('hạt ở cột chữ nhạt hơn hẳn ở lề; điện thoại ít hạt; giảm chuyển động còn một phần ba', () => {
+    assert.ok(doMo(720, 1440, 1150, 0.14) < 0.15); assert.equal(doMo(20, 1440, 1150, 0.14), 1);
+    const [a, b] = [soHat(1440, false), soHat(390, false)].map((x) => x.reduce((p, q) => p + q)); assert.ok(b < a / 3);
+    assert.ok(soHat(1440, true).reduce((p, q) => p + q) <= a / 3 + 3);
+  });
 });

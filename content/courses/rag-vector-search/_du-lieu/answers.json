@@ -1,0 +1,20 @@
+{
+ "543950ff37969c15": {
+  "text": "Từ lần thứ hai trở đi, làm lại thẻ phải đóng 50.000 đồng [ST26-8].",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-23",
+  "question": "Mất thẻ ra vào lần thứ hai thì làm lại hết bao nhiêu?"
+ },
+ "577dcf6a445e60b8": {
+  "text": "Không có trong tài liệu, anh chị hỏi phòng nhân sự giúp em.",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-23",
+  "question": "Công ty có xe đưa đón nhân viên không?"
+ },
+ "c517e18e387efdd5": {
+  "text": "Theo [ST24-3], nhân viên kết hôn được nghỉ 3 ngày hưởng nguyên lương. Tuy nhiên, [TN-CA-1] ghi là được nghỉ 7 ngày khi báo trước, không cần làm đơn, nên anh/chị nên xác nhận lại với phòng nhân sự.",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-23",
+  "question": "Tôi sắp cưới vợ thì được nghỉ mấy ngày?"
+ }
+}

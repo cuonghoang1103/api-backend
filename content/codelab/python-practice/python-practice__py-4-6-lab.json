@@ -1,0 +1,189 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-4-6-lab",
+  "lesson": {
+    "course": "python",
+    "slug": "py-4-6-lab"
+  },
+  "exercises": [
+    {
+      "title": "Refunds need two pairs of eyes",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 60,
+      "points": 30,
+      "concepts": [
+        "pydantic",
+        "class",
+        "state",
+        "approval"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Money leaves the company only when the rules are kept, no matter who is in a hurry. The events arrive as JSON lines from a chat bot. Build the entrance (Pydantic), the core (a class that keeps the rules) and the loop that never stops at a bad line.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>An event is <code>{\"refund\": \"RF-1\", \"action\": \"request\", \"by\": \"lan\", \"amount\": 200000}</code>. Actions: <code>request</code>, <code>approve</code>, <code>reject</code>, <code>pay</code>. The amount is a whole number above 0; it may be missing for all actions except <code>request</code>. Codes look like <code>RF-1</code>, <code>by</code> is not empty, additional fields are refused.</li>\n  <li><code>requested</code> → <code>approved</code> after one approval; above 1,000,000 after <strong>two</strong> approvals by different people. Nobody approves a request of his own.</li>\n  <li>Only an approved refund can be paid. A requested or approved one can be rejected. <code>paid</code> and <code>rejected</code> are final. An approval of an already approved refund is refused.</li>\n  <li>A second request with the same code and actions on unknown codes are refused.</li>\n  <li><code>process(lines)</code> returns <code>(states, problems)</code>: a dict code → state, and the numbers of the refused lines (from 1). A refused line changes nothing.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiền chỉ ra khỏi công ty khi đúng luật, bất kể ai đang vội. Các sự kiện tới dưới dạng dòng JSON từ một chat bot. Hãy dựng cửa vào (Pydantic), phần lõi (class giữ luật) và vòng lặp không bao giờ dừng ở dòng hỏng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Một sự kiện là <code>{\"refund\": \"RF-1\", \"action\": \"request\", \"by\": \"lan\", \"amount\": 200000}</code>. Hành động: <code>request</code>, <code>approve</code>, <code>reject</code>, <code>pay</code>. Số tiền là số nguyên lớn hơn 0; được phép thiếu ở mọi hành động trừ <code>request</code>. Mã có dạng <code>RF-1</code>, <code>by</code> không rỗng, trường thừa bị từ chối.</li>\n  <li><code>requested</code> → <code>approved</code> sau một lượt duyệt; trên 1.000.000 thì sau <strong>hai</strong> lượt duyệt của hai người khác nhau. Không ai được duyệt yêu cầu của chính mình.</li>\n  <li>Chỉ khoản đã duyệt mới được trả (<code>pay</code>). Khoản đang chờ hoặc đã duyệt thì từ chối được. <code>paid</code> và <code>rejected</code> là trạng thái cuối. Duyệt một khoản đã duyệt xong thì bị từ chối.</li>\n  <li>Yêu cầu thứ hai trùng mã, và hành động trên mã không tồn tại đều bị từ chối.</li>\n  <li><code>process(lines)</code> trả về <code>(states, problems)</code>: dict mã → trạng thái, và số thứ tự các dòng bị từ chối (từ 1). Dòng bị từ chối không thay đổi gì.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "def ev(refund, action, by, amount=None, **more):\n    import json\n    row = {\"refund\": refund, \"action\": action, \"by\": by, **more}\n    if amount is not None:\n        row[\"amount\"] = amount\n    return json.dumps(row)\nlines = [ev(\"RF-1\", \"request\", \"lan\", 200_000), ev(\"RF-1\", \"approve\", \"minh\"), ev(\"RF-1\", \"pay\", \"hoa\"), ev(\"RF-2\", \"request\", \"lan\", 50_000)]\nprocess(lines)",
+          "output": "({'RF-1': 'paid', 'RF-2': 'requested'}, [])"
+        },
+        {
+          "input": "def ev(refund, action, by, amount=None, **more):\n    import json\n    row = {\"refund\": refund, \"action\": action, \"by\": by, **more}\n    if amount is not None:\n        row[\"amount\"] = amount\n    return json.dumps(row)\nlines = [ev(\"RF-1\", \"request\", \"lan\", 1_000_001), ev(\"RF-1\", \"approve\", \"minh\"), ev(\"RF-1\", \"pay\", \"hoa\"), ev(\"RF-1\", \"approve\", \"minh\"), ev(\"RF-1\", \"approve\", \"hoa\")]\nprocess(lines)",
+          "output": "({'RF-1': 'approved'}, [3, 4])"
+        },
+        {
+          "input": "def ev(refund, action, by, amount=None, **more):\n    import json\n    row = {\"refund\": refund, \"action\": action, \"by\": by, **more}\n    if amount is not None:\n        row[\"amount\"] = amount\n    return json.dumps(row)\nlines = [\"not json\", ev(\"RF-1\", \"request\", \"lan\"), ev(\"RF-9\", \"approve\", \"minh\"), ev(\"RF-1\", \"request\", \"lan\", 5), ev(\"RF-1\", \"delete\", \"lan\")]\nprocess(lines)",
+          "output": "({'RF-1': 'requested'}, [1, 2, 3, 5])"
+        }
+      ],
+      "hintsJson": [
+        "Start with <code>Event</code>: the last check of the list needs nothing else.|||Bắt đầu từ <code>Event</code>: ca cuối trong danh sách chỉ cần mỗi nó.",
+        "Keep a list of the people who approved. The state follows from its length, so it can be a property.|||Giữ list những người đã duyệt. Trạng thái suy ra từ độ dài list đó, nên làm thành property được.",
+        "Raise one exception of your own for every broken rule; <code>process</code> catches it together with <code>ValidationError</code>.|||Vi phạm luật nào cũng ném một ngoại lệ của riêng bạn; <code>process</code> bắt nó cùng với <code>ValidationError</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from pydantic import BaseModel\n\n\nclass Event(BaseModel):\n    refund: str\n    action: str\n    by: str\n    amount: int | None = None\n\n\nclass Refund:\n    def __init__(self, code, by, amount):\n        self.code, self.by, self.amount = code, by, amount\n        self.state = \"requested\"\n\n\ndef process(lines):\n    refunds, problems = {}, []\n    for number, line in enumerate(lines, start=1):\n        event = Event.model_validate_json(line)\n        refunds[event.refund] = Refund(event.refund, event.by, event.amount)\n    return {code: r.state for code, r in refunds.items()}, problems\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from typing import Literal\n\nfrom pydantic import BaseModel, ConfigDict, Field, ValidationError\n\nBIG = 1_000_000\n\n\nclass Event(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    refund: str = Field(pattern=r\"^RF-[0-9]+$\")\n    action: Literal[\"request\", \"approve\", \"reject\", \"pay\"]\n    by: str = Field(min_length=1)\n    amount: int | None = Field(default=None, gt=0)\n\n\nclass NotAllowed(Exception):\n    pass\n\n\nclass Refund:\n    def __init__(self, code, by, amount):\n        self.code, self.by, self.amount = code, by, amount\n        self.approved_by = []\n        self.end = None                       # \"rejected\" or \"paid\"\n\n    @property\n    def needed(self):\n        return 2 if self.amount > BIG else 1\n\n    @property\n    def state(self):\n        if self.end:\n            return self.end\n        return \"approved\" if len(self.approved_by) >= self.needed else \"requested\"\n\n    def _check(self, *states):\n        if self.state not in states:\n            raise NotAllowed(f\"not possible, the refund is {self.state}\")\n\n    def approve(self, by):\n        self._check(\"requested\")\n        if by == self.by:\n            raise NotAllowed(\"nobody approves his own request\")\n        if by in self.approved_by:\n            raise NotAllowed(\"the second approval must come from somebody else\")\n        self.approved_by.append(by)\n\n    def reject(self, by):\n        self._check(\"requested\", \"approved\")\n        self.end = \"rejected\"\n\n    def pay(self, by):\n        self._check(\"approved\")\n        self.end = \"paid\"\n\n\ndef process(lines):\n    refunds, problems = {}, []\n    for number, line in enumerate(lines, start=1):\n        try:\n            event = Event.model_validate_json(line)\n            if event.action == \"request\":\n                if event.refund in refunds:\n                    raise NotAllowed(\"exists already\")\n                if event.amount is None:\n                    raise NotAllowed(\"a request needs an amount\")\n                refunds[event.refund] = Refund(event.refund, event.by, event.amount)\n            elif event.refund not in refunds:\n                raise NotAllowed(\"unknown refund\")\n            else:\n                refund = refunds[event.refund]\n                steps = {\n                    \"approve\": refund.approve,\n                    \"reject\": refund.reject,\n                    \"pay\": refund.pay,\n                }\n                steps[event.action](event.by)\n        except (ValidationError, NotAllowed):\n            problems.append(number)\n    return {code: r.state for code, r in refunds.items()}, problems\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The rule of four eyes is one of the oldest protections against fraud. In the class it stands in two lines that anybody in accounting can read. Agents that act on their own (see the AI Agents course) need exactly this: the model may request, but a different person approves, and the program enforces it.</p>",
+      "solutionExplanationHtmlVi": "<p>Luật bốn mắt là một trong những cách chống gian lận lâu đời nhất. Trong class nó chỉ là hai dòng mà kế toán cũng đọc được. Agent AI tự hành động cũng cần đúng thứ này: mô hình được phép yêu cầu, nhưng một người khác phải duyệt, và chương trình bắt buộc điều đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "goi": [
+          "pydantic"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "request, approve, pay",
+              "vi": "yêu cầu, duyệt, trả"
+            },
+            "goi": "process(lines)",
+            "truoc": "def ev(refund, action, by, amount=None, **more):\n    import json\n    row = {\"refund\": refund, \"action\": action, \"by\": by, **more}\n    if amount is not None:\n        row[\"amount\"] = amount\n    return json.dumps(row)\nlines = [ev(\"RF-1\", \"request\", \"lan\", 200_000), ev(\"RF-1\", \"approve\", \"minh\"), ev(\"RF-1\", \"pay\", \"hoa\"), ev(\"RF-2\", \"request\", \"lan\", 50_000)]",
+            "mongDoi": "({'RF-1': 'paid', 'RF-2': 'requested'}, [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "above 1,000,000: two different people",
+              "vi": "trên 1.000.000: hai người khác nhau"
+            },
+            "goi": "process(lines)",
+            "truoc": "def ev(refund, action, by, amount=None, **more):\n    import json\n    row = {\"refund\": refund, \"action\": action, \"by\": by, **more}\n    if amount is not None:\n        row[\"amount\"] = amount\n    return json.dumps(row)\nlines = [ev(\"RF-1\", \"request\", \"lan\", 1_000_001), ev(\"RF-1\", \"approve\", \"minh\"), ev(\"RF-1\", \"pay\", \"hoa\"), ev(\"RF-1\", \"approve\", \"minh\"), ev(\"RF-1\", \"approve\", \"hoa\")]",
+            "mongDoi": "({'RF-1': 'approved'}, [3, 4])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bad lines do not stop anything",
+              "vi": "dòng hỏng không làm dừng gì"
+            },
+            "goi": "process(lines)",
+            "truoc": "def ev(refund, action, by, amount=None, **more):\n    import json\n    row = {\"refund\": refund, \"action\": action, \"by\": by, **more}\n    if amount is not None:\n        row[\"amount\"] = amount\n    return json.dumps(row)\nlines = [\"not json\", ev(\"RF-1\", \"request\", \"lan\"), ev(\"RF-9\", \"approve\", \"minh\"), ev(\"RF-1\", \"request\", \"lan\", 5), ev(\"RF-1\", \"delete\", \"lan\")]",
+            "mongDoi": "({'RF-1': 'requested'}, [1, 2, 3, 5])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nobody approves his own request",
+              "vi": "không ai duyệt yêu cầu của mình"
+            },
+            "goi": "process(lines)",
+            "truoc": "def ev(refund, action, by, amount=None, **more):\n    import json\n    row = {\"refund\": refund, \"action\": action, \"by\": by, **more}\n    if amount is not None:\n        row[\"amount\"] = amount\n    return json.dumps(row)\nlines = [ev(\"RF-1\", \"request\", \"lan\", 5), ev(\"RF-1\", \"approve\", \"lan\"), ev(\"RF-1\", \"pay\", \"minh\")]",
+            "an": true,
+            "mongDoi": "({'RF-1': 'requested'}, [2, 3])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "exactly 1,000,000 needs one",
+              "vi": "đúng 1.000.000 chỉ cần một"
+            },
+            "goi": "process(lines)",
+            "truoc": "def ev(refund, action, by, amount=None, **more):\n    import json\n    row = {\"refund\": refund, \"action\": action, \"by\": by, **more}\n    if amount is not None:\n        row[\"amount\"] = amount\n    return json.dumps(row)\nlines = [ev(\"RF-1\", \"request\", \"lan\", 1_000_000), ev(\"RF-1\", \"approve\", \"minh\")]",
+            "an": true,
+            "mongDoi": "({'RF-1': 'approved'}, [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "final states",
+              "vi": "trạng thái cuối"
+            },
+            "goi": "process(lines)",
+            "truoc": "def ev(refund, action, by, amount=None, **more):\n    import json\n    row = {\"refund\": refund, \"action\": action, \"by\": by, **more}\n    if amount is not None:\n        row[\"amount\"] = amount\n    return json.dumps(row)\nlines = [ev(\"RF-1\", \"request\", \"a\", 5), ev(\"RF-1\", \"approve\", \"b\"), ev(\"RF-1\", \"pay\", \"c\"), ev(\"RF-1\", \"reject\", \"b\"), ev(\"RF-1\", \"pay\", \"c\"), ev(\"RF-2\", \"request\", \"a\", 5), ev(\"RF-2\", \"reject\", \"b\"), ev(\"RF-2\", \"approve\", \"b\")]",
+            "an": true,
+            "mongDoi": "({'RF-1': 'paid', 'RF-2': 'rejected'}, [4, 5, 8])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "reject after approval, approve once too often",
+              "vi": "từ chối sau khi duyệt, duyệt thừa một lần"
+            },
+            "goi": "process(lines)",
+            "truoc": "def ev(refund, action, by, amount=None, **more):\n    import json\n    row = {\"refund\": refund, \"action\": action, \"by\": by, **more}\n    if amount is not None:\n        row[\"amount\"] = amount\n    return json.dumps(row)\nlines = [ev(\"RF-1\", \"request\", \"a\", 5), ev(\"RF-1\", \"approve\", \"b\"), ev(\"RF-1\", \"approve\", \"c\"), ev(\"RF-1\", \"reject\", \"c\")]",
+            "an": true,
+            "mongDoi": "({'RF-1': 'rejected'}, [3])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the same code twice",
+              "vi": "trùng mã"
+            },
+            "goi": "process(lines)",
+            "truoc": "def ev(refund, action, by, amount=None, **more):\n    import json\n    row = {\"refund\": refund, \"action\": action, \"by\": by, **more}\n    if amount is not None:\n        row[\"amount\"] = amount\n    return json.dumps(row)\nlines = [ev(\"RF-1\", \"request\", \"a\", 5), ev(\"RF-1\", \"approve\", \"b\"), ev(\"RF-1\", \"request\", \"x\", 7)]",
+            "an": true,
+            "mongDoi": "({'RF-1': 'approved'}, [3])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the entrance",
+              "vi": "cửa vào"
+            },
+            "goi": "process(lines)",
+            "truoc": "def ev(refund, action, by, amount=None, **more):\n    import json\n    row = {\"refund\": refund, \"action\": action, \"by\": by, **more}\n    if amount is not None:\n        row[\"amount\"] = amount\n    return json.dumps(row)\nlines = [ev(\"1\", \"request\", \"a\", 5), ev(\"RF-1\", \"request\", \"\", 5), ev(\"RF-1\", \"request\", \"a\", 0), ev(\"RF-1\", \"request\", \"a\", 5, admin=True), ev(\"RF-1\", \"request\", \"a\", \"abc\")]",
+            "an": true,
+            "mongDoi": "({}, [1, 2, 3, 4, 5])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "lab",
+      "mistakesJson": [
+        {
+          "loi": "Counting approvals instead of people: one person clicks twice, and the money is gone.|||Đếm số lượt duyệt thay vì số người: một người bấm hai lần là tiền bay."
+        },
+        {
+          "loi": "Putting the refund into the dict before all checks are done.|||Đưa khoản hoàn vào dict khi chưa kiểm xong."
+        },
+        {
+          "loi": "Replacing an existing refund with a second request of the same code: the approvals are lost, or worse, the amount changes after the approval.|||Để yêu cầu thứ hai trùng mã thay thế khoản cũ: mất lượt duyệt, tệ hơn là đổi được số tiền sau khi đã duyệt."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

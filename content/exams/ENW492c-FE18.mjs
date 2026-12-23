@@ -123,7 +123,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "<div class=\"ml-en\"><p>In paragraph [7], the author (Note: this source's transcription is missing paragraphs 6-7 of the original essay; this question's answer follows the community answer key, and the explanation reasons from the visible text and the structure of the other options.)</p></div><div class=\"ml-vi\"><p>Ở đoạn [7], tác giả (Lưu ý: bản chép lại của nguồn này thiếu đoạn 6-7 của bài luận gốc; đáp án của câu này theo đáp án cộng đồng, phần giải thích suy luận từ văn bản còn lại và cấu trúc các phương án khác.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In paragraph [7], the author (Paragraphs 6 and 7 are missing in the original picture.)</p></div><div class=\"ml-vi\"><p>Ở đoạn [7], tác giả (Ảnh đề gốc thiếu đoạn 6 và 7.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/ENW492c/FE18/q1.png",
           "options": [
             {
@@ -142,7 +142,8 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A standard argumentative-essay conclusion combines several moves together: restating the thesis, briefly summarizing the body paragraphs' key points, and ending on a final relevant remark — rather than doing only one of these in isolation. Option B is the only one that covers all three moves together, making it the most complete description of a conclusion paragraph's job; options A, C, and D each describe only one narrower part of what a full conclusion does.</p></div><div class=\"ml-vi\"><p>Một kết bài chuẩn của bài luận nghị luận thường kết hợp nhiều thao tác: nhắc lại luận điểm, tóm tắt ngắn gọn các ý chính của thân bài, và kết bằng một nhận xét cuối phù hợp — chứ không chỉ làm một việc riêng lẻ. Đáp án B là phương án duy nhất bao trọn cả ba thao tác đó, nên là mô tả đầy đủ nhất về vai trò của một đoạn kết; A, C, D mỗi đáp án chỉ mô tả một phần hẹp hơn của một kết bài đầy đủ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A standard argumentative-essay conclusion combines several moves together: restating the thesis, briefly summarizing the body paragraphs' key points, and ending on a final relevant remark — rather than doing only one of these in isolation. Option B is the only one that covers all three moves together, making it the most complete description of a conclusion paragraph's job; options A, C, and D each describe only one narrower part of what a full conclusion does.</p></div><div class=\"ml-vi\"><p>Một kết bài chuẩn của bài luận nghị luận thường kết hợp nhiều thao tác: nhắc lại luận điểm, tóm tắt ngắn gọn các ý chính của thân bài, và kết bằng một nhận xét cuối phù hợp — chứ không chỉ làm một việc riêng lẻ. Đáp án B là phương án duy nhất bao trọn cả ba thao tác đó, nên là mô tả đầy đủ nhất về vai trò của một đoạn kết; A, C, D mỗi đáp án chỉ mô tả một phần hẹp hơn của một kết bài đầy đủ.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -171,7 +172,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "<div class=\"ml-en\"><p>Which of the following options is the topic sentence of paragraph [6]? (Note: this source's transcription is missing paragraphs 6-7 of the original essay; this question's answer follows the community answer key, and the explanation reasons from the visible text and the structure of the other options.)</p></div><div class=\"ml-vi\"><p>Câu nào sau đây là câu chủ đề của đoạn [6]? (Lưu ý: bản chép lại của nguồn này thiếu đoạn 6-7 của bài luận gốc; đáp án của câu này theo đáp án cộng đồng, phần giải thích suy luận từ văn bản còn lại và cấu trúc các phương án khác.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of the following options is the topic sentence of paragraph [6]? (Paragraphs 6 and 7 are missing in the original picture.)</p></div><div class=\"ml-vi\"><p>Câu nào sau đây là câu chủ đề của đoạn [6]? (Ảnh đề gốc thiếu đoạn 6 và 7.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/ENW492c/FE18/q1.png",
           "options": [
             {
@@ -190,7 +191,8 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Options A, B, and D each describe one specific supporting detail/example of a \"difficult problem\" (growing food, propulsion technology, unknown effects of long-duration spaceflight), while C is the general, overarching claim that unifies them (the plan is still decades away BECAUSE OF various difficult problems) — exactly the role of a topic sentence: a general claim that the rest of the paragraph's specific details go on to support.</p></div><div class=\"ml-vi\"><p>Các đáp án A, B, D đều là một chi tiết/ví dụ cụ thể của \"vấn đề khó\" (trồng lương thực, công nghệ đẩy tàu, ảnh hưởng chưa biết của chuyến bay dài ngày), còn C là nhận định chung, bao trùm gắn kết các chi tiết đó lại (kế hoạch còn cách hàng chục năm VÌ nhiều vấn đề khó) — đúng vai trò câu chủ đề: một nhận định chung mà các chi tiết cụ thể còn lại của đoạn văn đi vào hỗ trợ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Options A, B, and D each describe one specific supporting detail/example of a \"difficult problem\" (growing food, propulsion technology, unknown effects of long-duration spaceflight), while C is the general, overarching claim that unifies them (the plan is still decades away BECAUSE OF various difficult problems) — exactly the role of a topic sentence: a general claim that the rest of the paragraph's specific details go on to support.</p></div><div class=\"ml-vi\"><p>Các đáp án A, B, D đều là một chi tiết/ví dụ cụ thể của \"vấn đề khó\" (trồng lương thực, công nghệ đẩy tàu, ảnh hưởng chưa biết của chuyến bay dài ngày), còn C là nhận định chung, bao trùm gắn kết các chi tiết đó lại (kế hoạch còn cách hàng chục năm VÌ nhiều vấn đề khó) — đúng vai trò câu chủ đề: một nhận định chung mà các chi tiết cụ thể còn lại của đoạn văn đi vào hỗ trợ.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

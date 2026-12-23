@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The textbook explains the &#39;cell of society&#39; idea via Engels&#39; thesis that social (re)production has two aspects — producing means of subsistence and (re)producing human beings — both occurring first within the family. So B is the standard answer, not D (A is just a generalization, and C is not the textbook&#39;s original reasoning). NOTE: the image&#39;s pre-ticked answer (D) is WRONG per standard knowledge.</p></div><div class=\"ml-vi\"><p>Giáo trình CNXHKH lý giải gia đình là &#39;tế bào của xã hội&#39; dựa trên luận điểm của Ph.Ăngghen: sản xuất và tái sản xuất ra đời sống xã hội gồm hai mặt — sản xuất tư liệu sinh hoạt và sản xuất/tái sản xuất ra bản thân con người — cả hai đều diễn ra trước hết trong gia đình. Vì vậy đáp án chuẩn là B, chứ không phải D (A chỉ là hiện tượng phổ biến, không giải thích được vì sao gọi là &#39;tế bào&#39;; C không phải luận điểm gốc trong giáo trình). LƯU Ý: ảnh gốc tick sẵn đáp án D — SAI so với kiến thức chuẩn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The textbook explains the &#39;cell of society&#39; idea via Engels&#39; thesis that social (re)production has two aspects — producing means of subsistence and (re)producing human beings — both occurring first within the family. So B is the standard answer, not D (A is just a generalization, and C is not the textbook&#39;s original reasoning). </p></div><div class=\"ml-vi\"><p>Giáo trình CNXHKH lý giải gia đình là &#39;tế bào của xã hội&#39; dựa trên luận điểm của Ph.Ăngghen: sản xuất và tái sản xuất ra đời sống xã hội gồm hai mặt — sản xuất tư liệu sinh hoạt và sản xuất/tái sản xuất ra bản thân con người — cả hai đều diễn ra trước hết trong gia đình. Vì vậy đáp án chuẩn là B, chứ không phải D (A chỉ là hiện tượng phổ biến, không giải thích được vì sao gọi là &#39;tế bào&#39;; C không phải luận điểm gốc trong giáo trình). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -64,7 +64,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Per Resolution 25-NQ/TW and the textbook: &#39;Religious affairs work is the responsibility of the whole political system. The core content of religious affairs work is mass mobilization work.&#39; Correct answer is D. The pre-ticked answer (B) is WRONG.</p></div><div class=\"ml-vi\"><p>Theo Nghị quyết 25-NQ/TW và giáo trình CNXHKH: &#39;Công tác tôn giáo là trách nhiệm của cả hệ thống chính trị. Nội dung cốt lõi của công tác tôn giáo là công tác vận động quần chúng.&#39; Đáp án đúng là D. Đáp án tick sẵn trong ảnh (B) là SAI.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Per Resolution 25-NQ/TW and the textbook: &#39;Religious affairs work is the responsibility of the whole political system. The core content of religious affairs work is mass mobilization work.&#39; Correct answer is D. </p></div><div class=\"ml-vi\"><p>Theo Nghị quyết 25-NQ/TW và giáo trình CNXHKH: &#39;Công tác tôn giáo là trách nhiệm của cả hệ thống chính trị. Nội dung cốt lõi của công tác tôn giáo là công tác vận động quần chúng.&#39; Đáp án đúng là D. Đáp án tick sẵn trong ảnh (B) là SAI.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -88,7 +88,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The textbook states the Vietnamese socialist rule-of-law state apparatus operates on the principle of democratic centralism. Correct answer is C. The pre-ticked answer (B) is WRONG.</p></div><div class=\"ml-vi\"><p>Giáo trình CNXHKH khẳng định: tổ chức và hoạt động của bộ máy Nhà nước pháp quyền XHCN Việt Nam được tổ chức và hoạt động theo nguyên tắc tập trung dân chủ. Đáp án đúng là C. Đáp án tick sẵn trong ảnh (B) là SAI.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The textbook states the Vietnamese socialist rule-of-law state apparatus operates on the principle of democratic centralism. Correct answer is C. </p></div><div class=\"ml-vi\"><p>Giáo trình CNXHKH khẳng định: tổ chức và hoạt động của bộ máy Nhà nước pháp quyền XHCN Việt Nam được tổ chức và hoạt động theo nguyên tắc tập trung dân chủ. Đáp án đúng là C. Đáp án tick sẵn trong ảnh (B) là SAI.</p></div>"
         },
         {
           "kind": "MCQ",

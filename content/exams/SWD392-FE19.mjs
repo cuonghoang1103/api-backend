@@ -451,7 +451,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>At the requirements level, a use case is defined as a sequence of interactions between an actor (user) and the system as a whole (a black box), producing a result of value — the internal objects are not yet visible at this level.</p></div><div class=\"ml-vi\"><p>Ở mức yêu cầu, use case được định nghĩa là một chuỗi tương tác giữa actor (người dùng) và toàn bộ hệ thống (như một hộp đen), tạo ra một kết quả có giá trị — các đối tượng bên trong chưa được thể hiện ở mức này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>At the requirements level, a use case is defined as a sequence of interactions between an actor (user) and the system as a whole (a black box), producing a result of value — the internal objects are not yet visible at this level.</p><p><strong>Note:</strong> The answer list printed in the textbook (Gomaa, chapter 6) gives &quot;between the user and the objects in the system&quot;, but the chapter itself says &quot;between the actor and the system&quot;. A use case treats the system as a black box, so the marked answer follows the chapter.</p></div><div class=\"ml-vi\"><p>Ở mức yêu cầu, use case được định nghĩa là một chuỗi tương tác giữa actor (người dùng) và toàn bộ hệ thống (như một hộp đen), tạo ra một kết quả có giá trị — các đối tượng bên trong chưa được thể hiện ở mức này.</p><p><strong>Lưu ý:</strong> Bảng đáp án in trong sách (Gomaa, chương 6) chọn &quot;between the user and the objects in the system&quot;, nhưng nội dung chương lại ghi &quot;giữa actor và hệ thống&quot;. Use case xem hệ thống là hộp đen, nên đáp án chấm theo nội dung chương.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1313,9 +1313,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>A user interaction task, in Gomaa&#39;s I/O task structuring criteria, is broadly defined as a task that handles interaction with a user (receiving input, displaying output) — the general definition, not the more specific sequential/concurrent qualifiers.</p></div><div class=\"ml-vi\"><p>Trong các tiêu chí cấu trúc task I/O của Gomaa, user interaction task được định nghĩa một cách tổng quát là task xử lý tương tác với người dùng (nhận đầu vào, hiển thị đầu ra) — đây là định nghĩa chung, không phải các phân loại cụ thể hơn về tuần tự/đồng thời.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A user interaction task handles one user in sequence: prompt, read input, reply, then the next step. If the user works in several windows at once, each window gets its own task. (Gomaa, Software Modeling and Design, chapter 18 exercises.)</p></div><div class=\"ml-vi\"><p>User interaction task phục vụ người dùng theo trình tự: hiện lời nhắc, đọc dữ liệu, trả lời, rồi sang bước sau. Nếu người dùng làm ở nhiều cửa sổ cùng lúc thì mỗi cửa sổ có một task riêng. (Bài tập chương 18, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1337,9 +1337,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In software product line (SPL) feature modeling, kernel (mandatory/common) features are shared by every member; the kernel system is the minimal baseline product consisting only of the kernel classes, with no optional or variant features added.</p></div><div class=\"ml-vi\"><p>Trong mô hình hóa feature của software product line (SPL), các kernel feature (bắt buộc/chung) được chia sẻ bởi mọi thành viên; kernel system là sản phẩm nền tảng tối thiểu chỉ gồm các kernel class, không thêm bất kỳ feature tùy chọn hay biến thể nào.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The kernel system is the smallest member of a product line: all kernel classes plus any default classes it cannot run without. Optional classes are what other members add on top. (Gomaa, Software Modeling and Design, chapter 19 exercises.)</p></div><div class=\"ml-vi\"><p>Kernel system là thành viên nhỏ nhất của dòng sản phẩm: mọi lớp kernel cộng những lớp default mà thiếu thì không chạy được. Lớp optional là phần các thành viên khác thêm vào. (Bài tập chương 19, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",

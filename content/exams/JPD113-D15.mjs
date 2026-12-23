@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>ただいま (&quot;I&#39;m home&quot;) is said by the person returning; the correct reply is おかえりなさい (&quot;Welcome back&quot;). The source screenshot had いきます pre-checked, which is a mismatched verb (&quot;will go&quot;) that does not answer ただいま at all — derived independently from the grammar/context instead.</p></div><div class=\"ml-vi\"><p>ただいま (&quot;Tôi về rồi&quot;) là câu của người vừa về nhà; câu đáp lại đúng là おかえりなさい (&quot;Chào mừng về nhà&quot;). Ảnh nguồn tô sẵn đáp án いきます (&quot;sẽ đi&quot;), không hề khớp với câu ただいま — đáp án được suy luận lại độc lập từ ngữ pháp/ngữ cảnh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>ただいま (&quot;I&#39;m home&quot;) is said by the person returning; the correct reply is おかえりなさい (&quot;Welcome back&quot;). </p></div><div class=\"ml-vi\"><p>ただいま (&quot;Tôi về rồi&quot;) là câu của người vừa về nhà; câu đáp lại đúng là おかえりなさい (&quot;Chào mừng về nhà&quot;). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -64,7 +64,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>お仕事は？ asks about one&#39;s occupation. きょうし (&quot;teacher&quot;) is a job title and answers the question; おくに (country) and なまえ (name) do not. Note: しゃいん (&quot;company employee&quot;) is also a plausible job answer with no further context to disambiguate — kept the source-marked answer since both fit equally well grammatically.</p></div><div class=\"ml-vi\"><p>お仕事は？ hỏi về nghề nghiệp. きょうし (&quot;giáo viên&quot;) là một nghề nên trả lời đúng câu hỏi; おくに (đất nước) và なまえ (tên) thì không. Lưu ý: しゃいん (&quot;nhân viên công ty&quot;) cũng là một nghề hợp lý và không có thêm ngữ cảnh để phân biệt — giữ đáp án được đánh dấu sẵn trong ảnh nguồn vì cả hai đều phù hợp về ngữ pháp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>お仕事は？ asks about one&#39;s occupation. きょうし (&quot;teacher&quot;) is a job title and answers the question; おくに (country) and なまえ (name) do not. Note: しゃいん (&quot;company employee&quot;) is also a plausible job answer with no further context to disambiguate — kept the source-marked answer since both fit equally well grammatically.</p></div><div class=\"ml-vi\"><p>お仕事は？ hỏi về nghề nghiệp. きょうし (&quot;giáo viên&quot;) là một nghề nên trả lời đúng câu hỏi; おくに (đất nước) và なまえ (tên) thì không. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -280,7 +280,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>なにも + negative verb is the fixed pattern for &quot;[eat/do] nothing&quot;: なにも 食べません = &quot;I don&#39;t eat anything&quot;. The source screenshot had で pre-checked, but で (instrument/location particle) does not combine with なに in a negative-object sense here — corrected based on the standard なにも grammar pattern.</p></div><div class=\"ml-vi\"><p>なにも + động từ thể phủ định là mẫu câu cố định nghĩa &quot;không [ăn/làm] gì cả&quot;: なにも 食べません = &quot;Tôi không ăn gì cả&quot;. Ảnh nguồn tô sẵn đáp án で, nhưng で (trợ từ phương tiện/địa điểm) không kết hợp với なに theo nghĩa phủ định tân ngữ ở đây — đã sửa lại theo mẫu ngữ pháp なにも chuẩn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>なにも + negative verb is the fixed pattern for &quot;[eat/do] nothing&quot;: なにも 食べません = &quot;I don&#39;t eat anything&quot;. </p></div><div class=\"ml-vi\"><p>なにも + động từ thể phủ định là mẫu câu cố định nghĩa &quot;không [ăn/làm] gì cả&quot;: なにも 食べません = &quot;Tôi không ăn gì cả&quot;. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -376,7 +376,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>いいえ requires a negative reply: かえりません (&quot;I will not return&quot;). The source screenshot had かりますです pre-checked, but that is not even かえります and, more importantly, ます-form + です is never grammatical — corrected to the standard negative polite form.</p></div><div class=\"ml-vi\"><p>いいえ cần một câu trả lời phủ định: かえりません (&quot;Tôi sẽ không về&quot;). Ảnh nguồn tô sẵn đáp án かりますです, nhưng đây thậm chí không phải chữ かえります, và quan trọng hơn, thể ます + です không bao giờ đúng ngữ pháp — đã sửa lại thành thể phủ định lịch sự chuẩn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>いいえ requires a negative reply: かえりません (&quot;I will not return&quot;). </p></div><div class=\"ml-vi\"><p>いいえ cần một câu trả lời phủ định: かえりません (&quot;Tôi sẽ không về&quot;). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -424,7 +424,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>When answering どこですか about the location of a facility, the polite direction word あちら (&quot;that way / over there&quot;) is used, not これ/あれ, which point at objects, not directions. The source screenshot had これ pre-checked, which does not fit a location question — corrected based on the standard こちら/そちら/あちら/どちら location pattern.</p></div><div class=\"ml-vi\"><p>Khi trả lời câu hỏi どこですか về vị trí một tiện ích, dùng từ chỉ hướng lịch sự あちら (&quot;phía đó / đằng kia&quot;), không dùng これ/あれ vốn chỉ vào đồ vật chứ không phải hướng. Ảnh nguồn tô sẵn đáp án これ, không phù hợp với câu hỏi về vị trí — đã sửa lại theo mẫu chỉ hướng chuẩn こちら/そちら/あちら/どちら.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>When answering どこですか about the location of a facility, the polite direction word あちら (&quot;that way / over there&quot;) is used, not これ/あれ, which point at objects, not directions. </p></div><div class=\"ml-vi\"><p>Khi trả lời câu hỏi どこですか về vị trí một tiện ích, dùng từ chỉ hướng lịch sự あちら (&quot;phía đó / đằng kia&quot;), không dùng これ/あれ vốn chỉ vào đồ vật chứ không phải hướng. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -640,7 +640,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>や lists non-exhaustive examples and pairs naturally with など (&quot;etc.&quot;) at the end: ごはんや さかななどを たべます (&quot;eats rice, fish, and so on&quot;). と would require an exhaustive/complete list and does not pair as naturally with など. The source screenshot had と pre-checked — corrected based on the standard や～など pattern.</p></div><div class=\"ml-vi\"><p>や liệt kê ví dụ không đầy đủ và đi tự nhiên với など (&quot;vân vân&quot;) ở cuối câu: ごはんや さかななどを たべます (&quot;ăn cơm, cá, v.v.&quot;). と đòi hỏi một danh sách đầy đủ/trọn vẹn và không đi tự nhiên với など. Ảnh nguồn tô sẵn đáp án と — đã sửa lại theo mẫu や～など chuẩn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>や lists non-exhaustive examples and pairs naturally with など (&quot;etc.&quot;) at the end: ごはんや さかななどを たべます (&quot;eats rice, fish, and so on&quot;). と would require an exhaustive/complete list and does not pair as naturally with など. </p></div><div class=\"ml-vi\"><p>や liệt kê ví dụ không đầy đủ và đi tự nhiên với など (&quot;vân vân&quot;) ở cuối câu: ごはんや さかななどを たべます (&quot;ăn cơm, cá, v.v.&quot;). と đòi hỏi một danh sách đầy đủ/trọn vẹn và không đi tự nhiên với など. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -664,7 +664,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Asking about a date (birthday) requires いつ (&quot;when&quot;). なん (what), どこ (where), and どちら (which direction/which one) do not ask for a date. The source screenshot had どちら pre-checked, which does not fit a birthday-date question — corrected accordingly.</p></div><div class=\"ml-vi\"><p>Hỏi về một ngày (sinh nhật) cần dùng いつ (&quot;khi nào&quot;). なん (cái gì), どこ (ở đâu), どちら (hướng nào/cái nào) không dùng để hỏi ngày tháng. Ảnh nguồn tô sẵn đáp án どちら, không phù hợp với câu hỏi ngày sinh nhật — đã sửa lại cho đúng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Asking about a date (birthday) requires いつ (&quot;when&quot;). なん (what), どこ (where), and どちら (which direction/which one) do not ask for a date. </p></div><div class=\"ml-vi\"><p>Hỏi về một ngày (sinh nhật) cần dùng いつ (&quot;khi nào&quot;). なん (cái gì), どこ (ở đâu), どちら (hướng nào/cái nào) không dùng để hỏi ngày tháng. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -734,9 +734,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>B points to あちら (&quot;over that way&quot;), a different direction from A&#39;s あそこ (&quot;over there&quot;) — this is a correction, so the reply starts with いいえ (&quot;no&quot;). はい would contradict the change in direction given.</p></div><div class=\"ml-vi\"><p>B chỉ về あちら (&quot;phía đằng kia&quot;), một hướng khác với あそこ (&quot;đằng kia&quot;) mà A hỏi — đây là một lời chỉnh lại, nên câu trả lời bắt đầu bằng いいえ (&quot;không&quot;). はい sẽ mâu thuẫn với sự thay đổi hướng được đưa ra.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>あちら is the polite form of あそこ, so both point to the same place. B agrees and repeats it politely: はい、あちらです.</p></div><div class=\"ml-vi\"><p>あちら là cách nói lịch sự của あそこ, nên cả hai chỉ cùng một chỗ. B đồng ý và nhắc lại cho lịch sự: はい、あちらです.</p></div>"
         }
       ]
     }

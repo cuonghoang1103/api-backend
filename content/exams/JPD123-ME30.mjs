@@ -453,7 +453,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2381,
-          "prompt": "<div class=\"ml-en\"><p>Read the following passage and choose the best answer to the question below.</p><p>「たのしいいちにち」<br/>にちようび、ともだちとちかくのやまにのぼりました。てんきが　よかったですから、とても　きもちがよかったです。やまでおべんとうをたべました。やまからの　けしきはとてもきれいでした。それから、ふるいおてらを　みにいきました。とても　おも…（đoạn văn nguồn bị cắt cụt ở mép phải ảnh chụp, phần cuối câu bị mất）</p><p>1) にちようびに　どこかへ　いきましたか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới.</p><p>「たのしいいちにち」<br/>にちようび、ともだちとちかくのやまにのぼりました。てんきが　よかったですから、とても　きもちがよかったです。やまでおべんとうをたべました。やまからの　けしきはとてもきれいでした。それから、ふるいおてらを　みにいきました。とても　おも…（đoạn văn nguồn bị cắt cụt ở mép phải ảnh chụp, phần cuối câu bị mất）</p><p>1) にちようびに　どこかへ　いきましたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the following passage and choose the best answer to the question below.</p><p>「たのしいいちにち」<br/>にちようび、ともだちとちかくのやまにのぼりました。てんきが　よかったですから、とても　きもちがよかったです。やまでおべんとうをたべました。やまからの　けしきはとてもきれいでした。それから、ふるいおてらを　みにいきました。とても　おも…</p><p>1) にちようびに　どこかへ　いきましたか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới.</p><p>「たのしいいちにち」<br/>にちようび、ともだちとちかくのやまにのぼりました。てんきが　よかったですから、とても　きもちがよかったです。やまでおべんとうをたべました。やまからの　けしきはとてもきれいでした。それから、ふるいおてらを　みにいきました。とても　おも…</p><p>1) にちようびに　どこかへ　いきましたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME30/q19.png",
           "options": [
             {
@@ -477,7 +477,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2381,
-          "prompt": "<div class=\"ml-en\"><p>Read the following passage and choose the best answer to the question below.</p><p>「たのしいいちにち」<br/>にちようび、ともだちとちかくのやまにのぼりました。てんきが　よかったですから、とても　きもちがよかったです。やまでおべんとうをたべました。やまからの　けしきはとてもきれいでした。それから、ふるいおてらを　みにいきました。とても　おも…（đoạn văn nguồn bị cắt cụt ở mép phải ảnh chụp, phần cuối câu bị mất）</p><p>2) にちようびは　どうでしたか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới.</p><p>「たのしいいちにち」<br/>にちようび、ともだちとちかくのやまにのぼりました。てんきが　よかったですから、とても　きもちがよかったです。やまでおべんとうをたべました。やまからの　けしきはとてもきれいでした。それから、ふるいおてらを　みにいきました。とても　おも…（đoạn văn nguồn bị cắt cụt ở mép phải ảnh chụp, phần cuối câu bị mất）</p><p>2) にちようびは　どうでしたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the following passage and choose the best answer to the question below.</p><p>「たのしいいちにち」<br/>にちようび、ともだちとちかくのやまにのぼりました。てんきが　よかったですから、とても　きもちがよかったです。やまでおべんとうをたべました。やまからの　けしきはとてもきれいでした。それから、ふるいおてらを　みにいきました。とても　おも…</p><p>2) にちようびは　どうでしたか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới.</p><p>「たのしいいちにち」<br/>にちようび、ともだちとちかくのやまにのぼりました。てんきが　よかったですから、とても　きもちがよかったです。やまでおべんとうをたべました。やまからの　けしきはとてもきれいでした。それから、ふるいおてらを　みにいきました。とても　おも…</p><p>2) にちようびは　どうでしたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME30/q19.png",
           "options": [
             {
@@ -496,7 +496,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The question asks a broad &#39;how was Sunday overall&#39; (にちようびは　どうでしたか), which matches the subject にちようび. Option C directly answers with that subject and echoes the passage&#39;s own title 「たのしいいちにち」 (&#39;a fun day&#39;). B and D describe the scenery (やまからのけしき), a different subject, so they answer a narrower question, not this one. Low confidence noted because the passage text is cut off at the right edge of the source image, so the final sentence(s) could not be fully read.</p></div><div class=\"ml-vi\"><p>Câu hỏi hỏi tổng quát &#39;chủ nhật thế nào&#39; (にちようびは　どうでしたか), khớp với chủ ngữ にちようび. Đáp án C trả lời đúng chủ ngữ đó và lặp lại đúng tiêu đề đoạn văn 「たのしいいちにち」 (&#39;một ngày vui&#39;). B và D mô tả cảnh (やまからのけしき), một chủ ngữ khác, nên trả lời cho một câu hỏi hẹp hơn, không phải câu này. Ghi độ tin cậy thấp vì đoạn văn nguồn bị cắt cụt ở mép phải ảnh, không đọc được trọn vẹn câu cuối.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The question asks a broad &#39;how was Sunday overall&#39; (にちようびは　どうでしたか), which matches the subject にちようび. Option C directly answers with that subject and echoes the passage&#39;s own title 「たのしいいちにち」 (&#39;a fun day&#39;). B and D describe the scenery (やまからのけしき), a different subject, so they answer a narrower question, not this one. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Câu hỏi hỏi tổng quát &#39;chủ nhật thế nào&#39; (にちようびは　どうでしたか), khớp với chủ ngữ にちようび. Đáp án C trả lời đúng chủ ngữ đó và lặp lại đúng tiêu đề đoạn văn 「たのしいいちにち」 (&#39;một ngày vui&#39;). B và D mô tả cảnh (やまからのけしき), một chủ ngữ khác, nên trả lời cho một câu hỏi hẹp hơn, không phải câu này. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1005,7 +1005,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2381,
-          "prompt": "<div class=\"ml-en\"><p>Read the following passage and choose the best answer to the question below.</p><p>「わたしのまち」<br/>わたしのまちはいちねんじゅう、とてもすずしいです。あめがあまりおおくないです。いいてんきのひ、ともだちとこうえんでバーベキューをします。はなのしゃしんをたくさんとります。8がつにすこしあついです。メロンジュースをのみます。わたしの…（đoạn văn nguồn bị cắt cụt ở mép phải ảnh chụp, phần cuối câu bị mất）</p><p>1) いいてんきのひ、なにをしますか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới.</p><p>「わたしのまち」<br/>わたしのまちはいちねんじゅう、とてもすずしいです。あめがあまりおおくないです。いいてんきのひ、ともだちとこうえんでバーベキューをします。はなのしゃしんをたくさんとります。8がつにすこしあついです。メロンジュースをのみます。わたしの…（đoạn văn nguồn bị cắt cụt ở mép phải ảnh chụp, phần cuối câu bị mất）</p><p>1) いいてんきのひ、なにをしますか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the following passage and choose the best answer to the question below.</p><p>「わたしのまち」<br/>わたしのまちはいちねんじゅう、とてもすずしいです。あめがあまりおおくないです。いいてんきのひ、ともだちとこうえんでバーベキューをします。はなのしゃしんをたくさんとります。8がつにすこしあついです。メロンジュースをのみます。わたしの…</p><p>1) いいてんきのひ、なにをしますか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới.</p><p>「わたしのまち」<br/>わたしのまちはいちねんじゅう、とてもすずしいです。あめがあまりおおくないです。いいてんきのひ、ともだちとこうえんでバーベキューをします。はなのしゃしんをたくさんとります。8がつにすこしあついです。メロンジュースをのみます。わたしの…</p><p>1) いいてんきのひ、なにをしますか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME30/q41.png",
           "options": [
             {
@@ -1024,7 +1024,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The passage says exactly: いいてんきのひ、ともだちとこうえんでバーベキューをします &#39;On nice-weather days, [I] barbecue at the park with friends&#39;. A and B are facts about weather/rain, not activities on a nice day; C (drinking melon juice) is mentioned in relation to August heat, not nice weather. Note: this reading section (&#39;Reading 1/2&#39;) was captured as a separate screenshot at the end of the source folder while the other passage (&#39;Reading 2/2&#39;, n19-20) appeared earlier in file order; true exam position is inferred from file sequence, and the passage text itself is cut off at the right edge, so confidence is marked low.</p></div><div class=\"ml-vi\"><p>Đoạn văn viết đúng như vậy: いいてんきのひ、ともだちとこうえんでバーベキューをします &#39;Vào ngày đẹp trời, [tôi] nướng BBQ ở công viên cùng bạn&#39;. A và B là sự thật về thời tiết/mưa, không phải hoạt động vào ngày đẹp trời; C (uống nước ép dưa lưới) được nhắc đến gắn với cái nóng tháng 8, không phải ngày đẹp trời. Lưu ý: đoạn đọc hiểu này (&#39;Reading 1/2&#39;) được chụp thành ảnh riêng ở cuối thư mục nguồn trong khi đoạn kia (&#39;Reading 2/2&#39;, câu 19-20) xuất hiện sớm hơn theo thứ tự file; vị trí thật trong đề được suy luận theo thứ tự file, và đoạn văn nguồn bị cắt cụt ở mép phải nên đánh độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The passage says exactly: いいてんきのひ、ともだちとこうえんでバーベキューをします &#39;On nice-weather days, [I] barbecue at the park with friends&#39;. A and B are facts about weather/rain, not activities on a nice day; C (drinking melon juice) is mentioned in relation to August heat, not nice weather. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Đoạn văn viết đúng như vậy: いいてんきのひ、ともだちとこうえんでバーベキューをします &#39;Vào ngày đẹp trời, [tôi] nướng BBQ ở công viên cùng bạn&#39;. A và B là sự thật về thời tiết/mưa, không phải hoạt động vào ngày đẹp trời; C (uống nước ép dưa lưới) được nhắc đến gắn với cái nóng tháng 8, không phải ngày đẹp trời. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         }
       ]
     }

@@ -786,7 +786,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>When using graph coloring, nodes that share the same color cannot be assigned to the same register.</p></div><div class=\"ml-vi\"><p>Khi dùng tô màu đồ thị (graph coloring), các nút cùng màu không thể được gán vào cùng một thanh ghi.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>When using graph coloring, nodes that share the same color cannot be assigned to the sam[…]</p></div><div class=\"ml-vi\"><p>Khi dùng tô màu đồ thị (graph coloring), các nút cùng màu không thể được gán vào cùng một […]</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CEA201/FE19/q36.png",
           "options": [
             {
@@ -799,7 +799,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>False: in graph-coloring register allocation each color IS a register, so nodes of the same color ARE placed in the same register; it is nodes joined by an edge (interfering) that must differ. Stem is cut off at the right edge, so the trailing word is inferred.</p></div><div class=\"ml-vi\"><p>Sai: trong cấp phát thanh ghi bằng tô màu, mỗi màu chính LÀ một thanh ghi, nên các nút cùng màu ĐƯỢC đặt vào cùng thanh ghi; chỉ các nút nối bởi một cạnh (xung đột) mới phải khác nhau. Đề bị cắt ở mép phải nên từ cuối được suy đoán.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>False: in graph-coloring register allocation each color IS a register, so nodes of the same color ARE placed in the same register; it is nodes joined by an edge (interfering) that must differ.</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Sai: trong cấp phát thanh ghi bằng tô màu, mỗi màu chính LÀ một thanh ghi, nên các nút cùng màu ĐƯỢC đặt vào cùng thanh ghi; chỉ các nút nối bởi một cạnh (xung đột) mới phải khác nhau.</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",

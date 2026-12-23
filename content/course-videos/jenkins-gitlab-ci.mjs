@@ -44,5 +44,12 @@ export default {
     'jgc-11-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/11-phong-van/11-04-lab-sua-ho-so-phong-van-7d6ed4c7.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-10-2-co-gian': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-02-co-gian-5575471b.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-12-3-nghiem-thu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/12-du-an-cuoi-khoa/12-03-nghiem-thu-6ad72cc6.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-5-5-quyen': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-05-quyen-477ac3a1.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-5-3-plugin': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-03-plugin-phu-thuoc-canh-bao-80182b58.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-5-4-thong-bao-giao-dien': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-04-thong-bao-giao-dien-73c9f54f.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-12-2-gitlab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/12-du-an-cuoi-khoa/12-02-gitlab-43f66f43.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-12-1-jenkins': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/12-du-an-cuoi-khoa/12-01-jenkins-61293d83.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-5-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-06-lab-jenkins-dam-xoa-dung-lai-292c0e8c.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-7-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/07-gitlab-ci-di-sau/07-06-lab-pipeline-nhanh-van-chan-d26858f9.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

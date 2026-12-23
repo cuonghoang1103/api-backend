@@ -1,17 +1,10 @@
 /**
- * Phòng thi mô phỏng (Exam Room › /exam/mo-phong) — tiện ích phía trình duyệt, 22/11/2026.
+ * Đề thực hành nộp .zip — tiện ích phía trình duyệt, 22/11/2026.
  *
  * ⚠ `kiemTenTep` là BẢN SAO của `kiemTenTepZip` ở `src/services/exam/moPhong.ts` (máy chủ kiểm lại y
  *   hệt khi nhận file). Sửa luật thì sửa cả hai — test `src/services/exam/moPhong.test.ts` giữ bản máy chủ.
  */
 import { strToU8, unzipSync, zipSync } from 'fflate';
-
-/** Tên hiển thị của phòng (user chốt 23/11/2026 — tránh trùng chữ "Phòng thi" của Exam Room). */
-export const TEN_PHONG = 'PEA + EOS';
-/** Từ 23/11/2026 mọi môn FPT có đề đều vào được (danh sách thật: GET /exams/mock/mon). */
-export const coMoPhong = (courseCode: string | null | undefined) => !!courseCode && /^[A-Za-z0-9]{3,12}$/.test(courseCode);
-export const duongMoPhong = (courseCode?: string | null) =>
-  courseCode ? `/exam/mo-phong?course=${encodeURIComponent(courseCode.toUpperCase())}` : '/exam/mo-phong';
 
 export const ZIP_TRAN_BYTE = 20 * 1024 * 1024;
 
@@ -92,7 +85,7 @@ export function dungGivenZip(given: { files: { name: string; code: string }[]; d
   for (const f of given.files) files[`${goc}/${f.name.replace(/^\/+/, '')}`] = strToU8(f.code);
   if (given.db != null) files[`${goc}/database.json`] = strToU8(JSON.stringify(given.db, null, 2));
   files[`${goc}/README-MOCK.txt`] = strToU8([
-    'cuongthai.com — Mock exam room (practice only, not an official exam).',
+    'cuongthai.com: mock exam (practice only, not an official exam).',
     '1. npm create vite@latest / or copy these files into your React project (src/).',
     '2. npm install react-router-dom react-bootstrap bootstrap axios',
     '3. npx json-server --watch database.json --port 9999',
@@ -101,13 +94,4 @@ export function dungGivenZip(given: { files: { name: string; code: string }[]; d
   ].join('\n'));
   const z = zipSync(files, { level: 6 });
   return new Blob([z.slice().buffer as ArrayBuffer], { type: 'application/zip' });
-}
-
-export function dinhDangGiay(s: number): string {
-  const t = Math.max(0, Math.floor(s));
-  const h = Math.floor(t / 3600);
-  const m = Math.floor((t % 3600) / 60);
-  const sec = t % 60;
-  const p = (n: number) => String(n).padStart(2, '0');
-  return h > 0 ? `${p(h)}:${p(m)}:${p(sec)}` : `${p(m)}:${p(sec)}`;
 }

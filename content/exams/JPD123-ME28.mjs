@@ -106,7 +106,7 @@ export default {
               "text": "ほしいじゃありません|||ほしいじゃありません"
             },
             {
-              "text": "ほしくないです|||ほしくないです"
+              "text": "ほしいくないです|||ほしいくないです"
             }
           ],
           "correctIndexes": [
@@ -928,7 +928,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;This juice is a little sour.&quot; The closest paraphrase among the options is あまりあまくない (&quot;not very sweet&quot;), since &quot;sour&quot; is commonly paraphrased as a lack of sweetness in this kind of vocabulary-substitution question. とてもあまい (very sweet) is the opposite meaning; あつくない (not hot) is unrelated to taste; すこりにがい (likely a typo in the source image for すこしにがい, &quot;a little bitter&quot;) describes a different taste (bitterness, not sourness). CONF NOTE: option C&#39;s text is slightly garbled in the source screenshot (すこりにがい instead of the expected すこしにがい) — read as best-effort.</p></div><div class=\"ml-vi\"><p>&quot;Nước ép này hơi chua.&quot; Cách diễn đạt gần nghĩa nhất trong các đáp án là あまりあまくない (&quot;không ngọt lắm&quot;), vì &quot;chua&quot; thường được diễn giải bằng cách nói &quot;không ngọt&quot; trong dạng câu hỏi thay từ đồng nghĩa này. とてもあまい (rất ngọt) là nghĩa trái ngược; あつくない (không nóng) không liên quan đến vị; すこりにがい (có thể là lỗi đánh máy trong ảnh nguồn của すこしにがい, &quot;hơi đắng&quot;) tả một vị khác (đắng, không phải chua). LƯU Ý ĐỘ TIN CẬY: chữ trong đáp án C hơi bị lỗi trong ảnh chụp nguồn (すこりにがい thay vì すこしにがい như mong đợi) — đọc theo khả năng tốt nhất có thể.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;This juice is a little sour.&quot; The closest paraphrase among the options is あまりあまくない (&quot;not very sweet&quot;), since &quot;sour&quot; is commonly paraphrased as a lack of sweetness in this kind of vocabulary-substitution question. とてもあまい (very sweet) is the opposite meaning; あつくない (not hot) is unrelated to taste; すこりにがい describes a different taste (bitterness, not sourness). </p></div><div class=\"ml-vi\"><p>&quot;Nước ép này hơi chua.&quot; Cách diễn đạt gần nghĩa nhất trong các đáp án là あまりあまくない (&quot;không ngọt lắm&quot;), vì &quot;chua&quot; thường được diễn giải bằng cách nói &quot;không ngọt&quot; trong dạng câu hỏi thay từ đồng nghĩa này. とてもあまい (rất ngọt) là nghĩa trái ngược; あつくない (không nóng) không liên quan đến vị; すこりにがい tả một vị khác (đắng, không phải chua). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -952,7 +952,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;I want a new house.&quot; うち is the closest synonym to いえ (both mean &quot;house/home&quot;). ひと (person), ふく (clothes), and へや (room) are unrelated meanings. CONF NOTE: the header instruction text captured in this image is the generic &quot;fill in the blank&quot; wording (mismatched with a synonym-substitution exercise, where いえ is already given inside the parentheses in the source) — this looks like a source-page template/label glitch rather than a genuine fill-in-blank item; answered as a synonym-substitution question based on the actual sentence and options shown.</p></div><div class=\"ml-vi\"><p>&quot;Tôi muốn một ngôi nhà mới.&quot; うち là từ gần nghĩa nhất với いえ (cả hai đều nghĩa &quot;nhà&quot;). ひと (người), ふく (quần áo), và へや (phòng) là các nghĩa không liên quan. LƯU Ý ĐỘ TIN CẬY: phần chữ hướng dẫn chụp được trong ảnh này là câu hướng dẫn &quot;điền vào chỗ trống&quot; thông thường (không khớp với dạng bài thay từ đồng nghĩa, trong đó いえ đã có sẵn trong ngoặc ở câu nguồn) — có vẻ là lỗi mẫu/nhãn của trang nguồn chứ không phải bài điền chỗ trống thật sự; trả lời theo dạng bài thay từ đồng nghĩa dựa trên câu và đáp án thực tế hiển thị.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;I want a new house.&quot; うち is the closest synonym to いえ (both mean &quot;house/home&quot;). ひと (person), ふく (clothes), and へや (room) are unrelated meanings. </p></div><div class=\"ml-vi\"><p>&quot;Tôi muốn một ngôi nhà mới.&quot; うち là từ gần nghĩa nhất với いえ (cả hai đều nghĩa &quot;nhà&quot;). ひと (người), ふく (quần áo), và へや (phòng) là các nghĩa không liên quan. LƯU Ý ĐỘ TIN CẬY: phần chữ hướng dẫn chụp được trong ảnh này là câu hướng dẫn &quot;điền vào chỗ trống&quot; thông thường (không khớp với dạng bài thay từ đồng nghĩa, trong đó いえ đã có sẵn trong ngoặc ở câu nguồn) — có vẻ là lỗi mẫu/nhãn của trang nguồn chứ không phải bài điền chỗ trống thật sự; trả lời theo dạng bài thay từ đồng nghĩa dựa trên câu và đáp án thực tế hiển thị.</p></div>"
         },
         {
           "kind": "MCQ",

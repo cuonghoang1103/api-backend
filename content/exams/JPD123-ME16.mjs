@@ -405,7 +405,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2439,
-          "prompt": "<div class=\"ml-en\"><p>Read the following passage and choose the best answer, from a, b, c, d.</p><p>たけしさんのしゅみはサッカーをみることです。まいにち、サッカーをみています。ともだちとサッカーをみています。とてもおもしろいです。とくに日本のサッカーせんしゅがすきです。日本のゆうめいなせんしゅはたなかです。たけしさんはスポーツがあまりじょうずじゃありませんが、サッカーがだいすきです。ときどき、こうえんで…（原文はこの先で画面の端で切れており、続きは読み取れません。せんしゅ：tuyển thủ）</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất</p><p>たけしさんのしゅみはサッカーをみることです。まいにち、サッカーをみています。ともだちとサッカーをみています。とてもおもしろいです。とくに日本のサッカーせんしゅがすきです。日本のゆうめいなせんしゅはたなかです。たけしさんはスポーツがあまりじょうずじゃありませんが、サッカーがだいすきです。ときどき、こうえんで…（原文はこの先で画面の端で切れており、続きは読み取れません。せんしゅ：tuyển thủ）</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the following passage and choose the best answer, from a, b, c, d.</p><p>たけしさんのしゅみはサッカーをみることです。まいにち、サッカーをみています。ともだちとサッカーをみています。とてもおもしろいです。とくに日本のサッカーせんしゅがすきです。日本のゆうめいなせんしゅはたなかです。たけしさんはスポーツがあまりじょうずじゃありませんが、サッカーがだいすきです。ときどき、こうえんで[…]<br/>せんしゅ：tuyển thủ</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất</p><p>たけしさんのしゅみはサッカーをみることです。まいにち、サッカーをみています。ともだちとサッカーをみています。とてもおもしろいです。とくに日本のサッカーせんしゅがすきです。日本のゆうめいなせんしゅはたなかです。たけしさんはスポーツがあまりじょうずじゃありませんが、サッカーがだいすきです。ときどき、こうえんで[…]<br/>せんしゅ：tuyển thủ</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME16/q17.png",
           "options": [
             {
@@ -424,7 +424,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The passage states たけしさんはスポーツがあまりじょうずじゃありませんが、サッカーがだいすきです (&quot;Takeshi isn&#39;t very good at sports, but loves soccer&quot;). あまりじょうずじゃない matches option A (&quot;bad at sports&quot;). B and C contradict だいすき (&quot;loves it&quot;); D contradicts あまりじょうずじゃない. NOTE: the source screenshot is cut off mid-sentence at &quot;ときどき、こうえんで&quot; (&quot;sometimes, at the park...&quot;) — text after that point is not visible in the capture, but the visible portion is sufficient to answer the question.</p></div><div class=\"ml-vi\"><p>Đoạn văn viết たけしさんはスポーツがあまりじょうずじゃありませんが、サッカーがだいすきです (&quot;Takeshi không giỏi thể thao lắm, nhưng rất thích bóng đá&quot;). あまりじょうずじゃない khớp với đáp án A (&quot;không giỏi thể thao&quot;). B và C mâu thuẫn với だいすき (&quot;rất thích&quot;); D mâu thuẫn với あまりじょうずじゃない. LƯU Ý: ảnh chụp nguồn bị cắt giữa câu tại &quot;ときどき、こうえんで&quot; (&quot;thỉnh thoảng, ở công viên...&quot;) — phần chữ sau đó không hiện trong ảnh, nhưng phần đã đọc được là đủ để trả lời câu hỏi.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The passage states たけしさんはスポーツがあまりじょうずじゃありませんが、サッカーがだいすきです (&quot;Takeshi isn&#39;t very good at sports, but loves soccer&quot;). あまりじょうずじゃない matches option A (&quot;bad at sports&quot;). B and C contradict だいすき (&quot;loves it&quot;); D contradicts あまりじょうずじゃない. </p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Đoạn văn viết たけしさんはスポーツがあまりじょうずじゃありませんが、サッカーがだいすきです (&quot;Takeshi không giỏi thể thao lắm, nhưng rất thích bóng đá&quot;). あまりじょうずじゃない khớp với đáp án A (&quot;không giỏi thể thao&quot;). B và C mâu thuẫn với だいすき (&quot;rất thích&quot;); D mâu thuẫn với あまりじょうずじゃない. </p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -880,7 +880,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The passage describes John as kind, polite, and a good roommate — closest in meaning to option A (&quot;a good friend&quot;). B is false (he studies 日本語 at university; he only reads Chinese books at the library). C is false (his Japanese ability is never described as poor). D is false (テニスがとてもじょうずです, &quot;very good at tennis&quot;). NOTE: the source screenshot is cut off after &quot;…いいルームメイト&quot;, trimming only the trailing です which is trivially inferable from context.</p></div><div class=\"ml-vi\"><p>Đoạn văn miêu tả John là người dịu dàng, lịch sự và là bạn cùng phòng tốt — gần nghĩa nhất với đáp án A (&quot;là bạn tốt&quot;). B sai (anh học 日本語 ở đại học; chỉ đọc sách tiếng Trung ở thư viện). C sai (không có đoạn nào nói tiếng Nhật của anh kém). D sai (テニスがとてもじょうずです, &quot;rất giỏi tennis&quot;). LƯU Ý: ảnh chụp nguồn bị cắt sau &quot;…いいルームメイト&quot;, chỉ thiếu chữ です ở cuối, có thể suy ra chắc chắn từ ngữ cảnh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The passage describes John as kind, polite, and a good roommate — closest in meaning to option A (&quot;a good friend&quot;). B is false (he studies 日本語 at university; he only reads Chinese books at the library). C is false (his Japanese ability is never described as poor). D is false (テニスがとてもじょうずです, &quot;very good at tennis&quot;). </p></div><div class=\"ml-vi\"><p>Đoạn văn miêu tả John là người dịu dàng, lịch sự và là bạn cùng phòng tốt — gần nghĩa nhất với đáp án A (&quot;là bạn tốt&quot;). B sai (anh học 日本語 ở đại học; chỉ đọc sách tiếng Trung ở thư viện). C sai (không có đoạn nào nói tiếng Nhật của anh kém). D sai (テニスがとてもじょうずです, &quot;rất giỏi tennis&quot;). </p></div>"
         },
         {
           "kind": "MCQ",

@@ -62,9 +62,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In the COMET method (used for concurrent/real-time OO design), a (simple) service is provided by a single concurrent object that responds to client requests. When multiple objects cooperate to provide a service it is instead called a &#39;composite service&#39; (option B). Options C and D wrongly describe the service at the subsystem granularity rather than the object level.</p></div><div class=\"ml-vi\"><p>Trong phương pháp COMET (thiết kế hướng đối tượng đồng thời/thời gian thực), một service (đơn giản) được cung cấp bởi MỘT đối tượng đồng thời (concurrent object) duy nhất đáp ứng yêu cầu của client. Khi nhiều đối tượng phối hợp để cung cấp dịch vụ thì đó gọi là &#39;composite service&#39; (đáp án B). Đáp án C và D mô tả sai ở mức subsystem thay vì mức đối tượng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A sequential service has one object that serves requests one by one. A concurrent service has several objects working together, so more than one client request can be served at a time. (Gomaa, Software Modeling and Design, chapter 15 exercises.)</p></div><div class=\"ml-vi\"><p>Dịch vụ tuần tự có một đối tượng phục vụ từng yêu cầu. Dịch vụ đồng thời có nhiều đối tượng cùng làm, nên phục vụ được hơn một yêu cầu cùng lúc. (Bài tập chương 15, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -998,9 +998,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Software modeling is, by definition, the activity of developing models (abstract representations) of software — models can be used during analysis, design, or even to describe existing systems, not only &#39;before coding&#39;. Option A wrongly restricts modeling to only the design phase occurring strictly before implementation. Option C is wrong — a prototype is a working (partial) implementation, not an abstract model. Option D is too narrow — diagrams are just one visual notation used to express a model, but modeling is the broader conceptual activity, not merely drawing diagrams.</p></div><div class=\"ml-vi\"><p>Software modeling, theo định nghĩa, là hoạt động xây dựng các model (biểu diễn trừu tượng) của phần mềm — model có thể được dùng trong giai đoạn phân tích, thiết kế, hoặc thậm chí để mô tả hệ thống đã tồn tại, không chỉ &#39;trước khi viết mã&#39;. Đáp án A giới hạn sai việc mô hình hoá chỉ vào giai đoạn thiết kế xảy ra nghiêm ngặt trước khi hiện thực. Đáp án C sai — một prototype là một bản hiện thực (một phần) đang chạy được, không phải một model trừu tượng. Đáp án D quá hẹp — diagram chỉ là một ký hiệu trực quan dùng để biểu diễn model, còn modeling là hoạt động khái niệm rộng hơn, không chỉ đơn thuần là vẽ sơ đồ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The book defines software modeling as designing software applications before coding. Diagrams and prototypes are things you may produce along the way. &quot;Developing models of software&quot; only repeats the word and is not the marked answer. (Gomaa, Software Modeling and Design, chapter 1 exercises.)</p></div><div class=\"ml-vi\"><p>Sách định nghĩa mô hình hoá phần mềm là thiết kế ứng dụng trước khi viết mã. Sơ đồ và bản mẫu là thứ có thể tạo ra trong lúc làm. &quot;Xây dựng mô hình phần mềm&quot; chỉ nhắc lại chữ trong câu hỏi, không phải đáp án chấm. (Bài tập chương 1, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1022,9 +1022,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>In UML, an attribute is formally defined as a named, internal property of a class that describes a range of values its instances may hold. Option A is a loose, simplified restatement that is close but slightly imprecise — it says the class &#39;holds&#39; the data item, whereas formally it is the class&#39;s INSTANCES (objects) that hold attribute values at runtime; &#39;internal property of a class&#39; is the precise textbook phrasing. Option B is wrong — a parameter belongs to an operation (method), not to the class as a data-holding feature. Option C is wrong — a &#39;description of a class&#39; would refer to the whole class specification/documentation, not a single attribute.</p></div><div class=\"ml-vi\"><p>Trong UML, attribute được định nghĩa chính thức là một thuộc tính (property) nội tại, có tên, của một class, mô tả một phạm vi giá trị mà các instance của class đó có thể mang. Đáp án A là cách diễn đạt đơn giản, gần đúng nhưng hơi thiếu chính xác — nó nói class &#39;giữ&#39; data item, trong khi về mặt hình thức chính các INSTANCE (object) của class mới là nơi giữ giá trị attribute lúc runtime; &#39;thuộc tính nội tại của class&#39; là cách diễn đạt chuẩn theo giáo trình. Đáp án B sai — parameter thuộc về một operation (method), không phải là một đặc điểm giữ dữ liệu của class. Đáp án C sai — &#39;mô tả của một class&#39; sẽ ám chỉ toàn bộ đặc tả/tài liệu của class, không phải một attribute đơn lẻ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An attribute is a data item held by a class, and each object keeps its own value for it. For example, a class Account holds a balance. (Gomaa, Software Modeling and Design, chapter 4 exercises.)</p></div><div class=\"ml-vi\"><p>Attribute là một mục dữ liệu mà lớp nắm giữ, mỗi đối tượng có giá trị riêng. Ví dụ lớp Account giữ balance (số dư). (Bài tập chương 4, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1286,9 +1286,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The &#39;basic&#39; client/service pattern is the simplest configuration: a single client requests services and a single service fulfills those requests — a one-to-one interaction. This is the foundational pattern from which the more elaborate variations (Multiple Client/Single Service, Multiple Client/Multiple Service) are built by adding more clients and/or services. Options A, B and D each introduce &#39;multiple&#39; clients or services, which describes one of those more elaborate variants, not the basic single client/single service pattern being asked about here.</p></div><div class=\"ml-vi\"><p>Client/service pattern &#39;cơ bản&#39; là cấu hình đơn giản nhất: một client duy nhất yêu cầu dịch vụ và một service duy nhất đáp ứng các yêu cầu đó — một tương tác một-một. Đây là mẫu nền tảng mà từ đó các biến thể phức tạp hơn (Multiple Client/Single Service, Multiple Client/Multiple Service) được xây dựng bằng cách thêm nhiều client và/hoặc service. Đáp án A, B và D mỗi đáp án đều đưa thêm yếu tố &#39;nhiều&#39; client hoặc service, mô tả một trong các biến thể phức tạp hơn đó, không phải mẫu client/service đơn cơ bản đang được hỏi ở đây.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;Single service&quot; counts the services, not the clients: multiple clients request services, and one service fulfills their requests. An example is many ATMs talking to one bank service. (Gomaa, Software Modeling and Design, chapter 15 exercises.)</p></div><div class=\"ml-vi\"><p>Chữ &quot;single service&quot; đếm số dịch vụ, không đếm số client: nhiều client gửi yêu cầu, một dịch vụ đáp ứng. Ví dụ nhiều máy ATM cùng nói chuyện với một dịch vụ ngân hàng. (Bài tập chương 15, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",

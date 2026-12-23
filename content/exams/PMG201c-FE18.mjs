@@ -278,9 +278,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The standard stopping rules for WBS decomposition are: the work package has a meaningful/clear conclusion (a deliverable), can realistically be estimated, and can be assigned to a single owner. &#39;Until it cannot be logically subdivided further&#39; is not one of these criteria — decomposing every work package down to the smallest possible atomic task leads to excessive, unmanageable detail.</p></div><div class=\"ml-vi\"><p>Các quy tắc dừng phân rã WBS tiêu chuẩn là: gói công việc có kết luận rõ ràng/có ý nghĩa (một sản phẩm bàn giao), có thể ước tính một cách thực tế, và có thể giao cho một người/đơn vị phụ trách. &#39;Cho đến khi không thể chia nhỏ hơn về mặt logic&#39; không phải là tiêu chí này — phân rã mọi gói công việc xuống tới mức nhỏ nhất có thể sẽ dẫn đến chi tiết quá mức, khó quản lý.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>You stop splitting work when it can be estimated, has a clear result, or cannot be split further in a logical way. The number of people is not a rule: a team can do one work package.</p></div><div class=\"ml-vi\"><p>Ngừng chia khi phần việc ước lượng được, có kết quả rõ ràng, hoặc không chia tiếp được một cách hợp lý. Số người không phải là quy tắc: cả nhóm có thể cùng làm một gói công việc.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -326,9 +326,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Wait — the wording says the predecessor must begin before the successor can begin, which literally describes a Start-to-Start dependency; however, the intended reading in this classic FPT exam question is that development must finish before review can start (a Finish-to-Start relationship), the most common and default dependency type. Given the ambiguity of the wording, the standard/expected answer is Finish-to-Start.</p></div><div class=\"ml-vi\"><p>Về mặt câu chữ, đề nói hoạt động trước phải BẮT ĐẦU trước khi hoạt động sau có thể bắt đầu, điều này về nghĩa đen mô tả quan hệ Bắt đầu-Bắt đầu (Start-to-Start); tuy nhiên cách hiểu chuẩn của câu hỏi kinh điển này trong đề FPT là việc phát triển phải HOÀN TẤT trước khi rà soát có thể bắt đầu, tức quan hệ Kết thúc-Bắt đầu (Finish-to-Start), loại quan hệ phổ biến và mặc định nhất. Do câu chữ có phần mơ hồ, đáp án chuẩn/được mong đợi là Finish-to-Start.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Both parts of the sentence talk about the beginning: one activity must begin before the other can begin. That is start-to-start. Finish-to-start would say the first one must finish.</p></div><div class=\"ml-vi\"><p>Cả hai vế đều nói về lúc bắt đầu: việc này phải bắt đầu thì việc kia mới bắt đầu được. Đó là start-to-start. Finish-to-start thì phải nói việc đầu kết thúc.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1051,7 +1051,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Using the standard weighted PERT formula Te = (O + 4M + P)/6 = (4 + 4*7 + 22)/6 = 54/6 = 9 days, which does not match any listed option. The only option achievable from these three numbers is the simple (unweighted) average (O + M + P)/3 = (4 + 7 + 22)/3 = 11 days, matching option A — so this appears to be the intended answer, though it does not correspond to the textbook-correct weighted PERT formula. Flagging this as low confidence due to the mismatch.</p></div><div class=\"ml-vi\"><p>Dùng công thức PERT có trọng số chuẩn Te = (O + 4M + P)/6 = (4 + 4*7 + 22)/6 = 54/6 = 9 ngày, không khớp với bất kỳ đáp án nào được liệt kê. Đáp án duy nhất có thể đạt được từ ba con số này là trung bình đơn giản (không trọng số) (O + M + P)/3 = (4 + 7 + 22)/3 = 11 ngày, khớp với đáp án A — nên đây có vẻ là đáp án được kỳ vọng, dù nó không tương ứng với công thức PERT có trọng số đúng theo giáo trình. Đánh dấu độ tin cậy thấp do có sự không khớp này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Using the standard weighted PERT formula Te = (O + 4M + P)/6 = (4 + 4*7 + 22)/6 = 54/6 = 9 days, which does not match any listed option. The only option achievable from these three numbers is the simple (unweighted) average (O + M + P)/3 = (4 + 7 + 22)/3 = 11 days, matching option A — so this appears to be the intended answer, though it does not correspond to the textbook-correct weighted PERT formula. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Dùng công thức PERT có trọng số chuẩn Te = (O + 4M + P)/6 = (4 + 4*7 + 22)/6 = 54/6 = 9 ngày, không khớp với bất kỳ đáp án nào được liệt kê. Đáp án duy nhất có thể đạt được từ ba con số này là trung bình đơn giản (không trọng số) (O + M + P)/3 = (4 + 7 + 22)/3 = 11 ngày, khớp với đáp án A — nên đây có vẻ là đáp án được kỳ vọng, dù nó không tương ứng với công thức PERT có trọng số đúng theo giáo trình. Đánh dấu độ tin cậy thấp do có sự không khớp này.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

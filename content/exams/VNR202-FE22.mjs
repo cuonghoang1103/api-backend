@@ -1096,7 +1096,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The 12th Congress (2016) documents named &quot;focusing on solutions to improve growth quality, labor productivity, and economic competitiveness&quot; as one of the central tasks (the date range given in the question appears to be a labeling artifact from the source material).</p></div><div class=\"ml-vi\"><p>Văn kiện Đại hội XII (2016) nêu &#39;tập trung thực hiện các giải pháp nâng cao chất lượng tăng trưởng, năng suất lao động và sức cạnh tranh của nền kinh tế&#39; là một trong các nhiệm vụ trọng tâm (mốc năm &#39;2011-2016&#39; ghi trong đề gốc có thể là sai lệch từ nguồn tài liệu).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The 12th Congress (2016) documents named &quot;focusing on solutions to improve growth quality, labor productivity, and economic competitiveness&quot; as one of the central tasks (the date range given in the question appears to be a labeling artifact from the source material).</p></div><div class=\"ml-vi\"><p>Văn kiện Đại hội XII (2016) nêu &#39;tập trung thực hiện các giải pháp nâng cao chất lượng tăng trưởng, năng suất lao động và sức cạnh tranh của nền kinh tế&#39; là một trong các nhiệm vụ trọng tâm.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1430,7 +1430,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            0,
+            1,
+            2
           ],
           "explanation": "<div class=\"ml-en\"><p>The three advantages after Geneva 1954 were the strong growth of the socialist bloc, the rising world national liberation movement, and having the North completely liberated as the great rear base; the US&#39;s global hegemonic ambition (D) was a difficulty/threat, not an advantage.</p></div><div class=\"ml-vi\"><p>Ba thuận lợi sau Hiệp định Giơnevơ 1954 là hệ thống XHCN lớn mạnh, phong trào giải phóng dân tộc thế giới lên cao, và miền Bắc hoàn toàn giải phóng làm hậu phương lớn; còn âm mưu bá chủ toàn cầu của Mỹ (D) là khó khăn/thách thức, không phải thuận lợi.</p></div>"
         },

@@ -1,0 +1,5 @@
+/* Phông phòng thi cho app máy tính: cùng tệp với web (frontend/src/app/exam/layout.tsx nạp qua next/font). */
+@font-face { font-family: 'Phong Thi Doc'; src: url('../../../../../frontend/src/app/exam/phong-chu/newsreader.woff2') format('woff2'); font-weight: 380 560; font-display: swap; }
+@font-face { font-family: 'Phong Thi Tieu De'; src: url('../../../../../frontend/src/app/exam/phong-chu/newsreader-tieu-de.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Phong Thi Giao Dien'; src: url('../../../../../frontend/src/app/exam/phong-chu/commissioner.woff2') format('woff2'); font-weight: 340 600; font-display: swap; }
+:root { --phong-doc: 'Phong Thi Doc'; --phong-tieu-de: 'Phong Thi Tieu De'; --phong-giao-dien: 'Phong Thi Giao Dien'; }

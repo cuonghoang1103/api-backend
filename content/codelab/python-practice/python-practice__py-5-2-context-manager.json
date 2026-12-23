@@ -1,0 +1,265 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-5-2-context-manager",
+  "lesson": {
+    "course": "python",
+    "slug": "py-5-2-context-manager"
+  },
+  "exercises": [
+    {
+      "title": "Change a setting for a moment",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "contextmanager",
+        "finally",
+        "dict"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>A test wants to run with other settings and must leave no trace, not even when it fails.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>with changed(settings, limit=5):</code> changes the dict <code>settings</code> inside the block.</li>\n  <li>Afterwards everything is as before: changed values, added keys, and also keys that were deleted inside the block.</li>\n  <li>This also holds after an error, and the error goes on.</li>\n  <li>It is the same dict object all the time, because other parts of the program hold it. <code>as</code> gives this dict.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một phép thử muốn chạy với cấu hình khác và không được để lại dấu vết, kể cả khi nó hỏng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>with changed(settings, limit=5):</code> đổi dict <code>settings</code> trong khối.</li>\n  <li>Sau khối mọi thứ trở về như cũ: giá trị bị đổi, khoá thêm vào, và cả khoá bị xoá trong khối.</li>\n  <li>Có lỗi cũng vậy, và lỗi vẫn đi tiếp.</li>\n  <li>Từ đầu tới cuối vẫn là đúng đối tượng dict đó, vì phần khác của chương trình đang giữ nó. <code>as</code> đưa ra chính dict này.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "s = {\"limit\": 50, \"debug\": False}\nwith changed(s, limit=5):\n    inside = dict(s)\n(inside, s)",
+          "output": "({'limit': 5, 'debug': False}, {'limit': 50, 'debug': False})"
+        },
+        {
+          "input": "s = {\"limit\": 50}\nwith changed(s, city=\"HN\"):\n    pass\ns",
+          "output": "{'limit': 50}"
+        },
+        {
+          "input": "s = {\"limit\": 50}\ntry:\n    with changed(s, limit=1):\n        raise ValueError(\"stop\")\nexcept ValueError as e:\n    caught = str(e)\n(caught, s)",
+          "output": "('stop', {'limit': 50})"
+        }
+      ],
+      "hintsJson": [
+        "Take a copy before the change.|||Chép một bản trước khi đổi.",
+        "<code>clear()</code> and <code>update(before)</code> bring the old content back without making a new dict.|||<code>clear()</code> và <code>update(before)</code> trả nội dung cũ về mà không tạo dict mới."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from contextlib import contextmanager\n\n\n@contextmanager\ndef changed(settings, **new):\n    settings.update(new)\n    yield\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from contextlib import contextmanager\n\n\n@contextmanager\ndef changed(settings, **new):\n    before = dict(settings)            # a copy, not a second name\n    settings.update(new)\n    try:\n        yield settings\n    finally:\n        settings.clear()\n        settings.update(before)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Copy, change, <code>yield</code>, restore: the pattern works for settings, for the current folder, for environment variables. pytest has it ready-made as <code>monkeypatch</code> (Chapter 7).</p>",
+      "solutionExplanationHtmlVi": "<p>Chép, đổi, <code>yield</code>, trả lại: khuôn này dùng được cho cấu hình, thư mục hiện tại, biến môi trường. pytest có sẵn thứ này tên là <code>monkeypatch</code> (Chương 7).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "(inside, s)",
+            "goi": "(inside, s)",
+            "truoc": "s = {\"limit\": 50, \"debug\": False}\nwith changed(s, limit=5):\n    inside = dict(s)",
+            "mongDoi": "({'limit': 5, 'debug': False}, {'limit': 50, 'debug': False})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an added key is gone again",
+              "vi": "khoá thêm vào lại biến mất"
+            },
+            "goi": "s",
+            "truoc": "s = {\"limit\": 50}\nwith changed(s, city=\"HN\"):\n    pass",
+            "mongDoi": "{'limit': 50}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "after an error",
+              "vi": "sau khi có lỗi"
+            },
+            "goi": "(caught, s)",
+            "truoc": "s = {\"limit\": 50}\ntry:\n    with changed(s, limit=1):\n        raise ValueError(\"stop\")\nexcept ValueError as e:\n    caught = str(e)",
+            "mongDoi": "('stop', {'limit': 50})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "changes made inside the block",
+              "vi": "những sửa đổi trong khối"
+            },
+            "goi": "s",
+            "truoc": "s = {\"a\": 1, \"b\": 2}\nwith changed(s, a=9):\n    del s[\"b\"]\n    s[\"c\"] = 3",
+            "an": true,
+            "mongDoi": "{'a': 1, 'b': 2}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the same object",
+              "vi": "vẫn là một đối tượng"
+            },
+            "goi": "(same, holder[\"limit\"])",
+            "truoc": "s = {\"limit\": 50}\nholder = s\nwith changed(s, limit=5) as x:\n    same = x is s and holder[\"limit\"] == 5",
+            "an": true,
+            "mongDoi": "(True, 50)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one inside the other",
+              "vi": "lồng vào nhau"
+            },
+            "goi": "s",
+            "truoc": "s = {\"n\": 1}\nwith changed(s, n=2):\n    with changed(s, n=3):\n        pass\n    s[\"m\"] = s[\"n\"]",
+            "an": true,
+            "mongDoi": "{'n': 1}"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "No <code>try</code>/<code>finally</code> around the <code>yield</code>: after an error the setting stays changed.|||Thiếu <code>try</code>/<code>finally</code> quanh <code>yield</code>: có lỗi là cấu hình ở lại trạng thái đã đổi."
+        },
+        {
+          "loi": "<code>settings = before</code> at the end: that only changes the local name.|||Viết <code>settings = before</code> ở cuối: chỉ đổi cái tên cục bộ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The whole report or the old one",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "os.replace",
+        "contextmanager",
+        "atomic"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The lines of the report come from a generator that may break in the middle. The file with the real name must never be incomplete.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>with whole_file(path) as f:</code> writes text (UTF-8) to a neighbour file <code>name.part</code> and gives it the real name at the end.</li>\n  <li>After an error the old file is unchanged, the <code>.part</code> file is gone, and the error goes on. The same if there was no old file: then there is none.</li>\n  <li><code>save_lines(path, lines)</code> writes every text of <code>lines</code> as one line and uses <code>whole_file</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Các dòng của báo cáo tới từ một generator có thể hỏng giữa chừng. Tệp mang tên thật không bao giờ được thiếu dở.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>with whole_file(path) as f:</code> ghi chữ (UTF-8) vào tệp bên cạnh <code>tên.part</code> rồi cuối cùng mới đặt tên thật.</li>\n  <li>Có lỗi thì tệp cũ giữ nguyên, tệp <code>.part</code> biến mất, và lỗi đi tiếp. Nếu trước đó chưa có tệp thì cũng không có tệp nào.</li>\n  <li><code>save_lines(path, lines)</code> ghi mỗi chuỗi trong <code>lines</code> thành một dòng và dùng <code>whole_file</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "(save_lines(\"a.txt\", [\"one\", \"two\"]), open(\"a.txt\", encoding=\"utf-8\").read())",
+          "output": "(None, 'one\\ntwo\\n')"
+        },
+        {
+          "input": "save_lines(\"a.txt\", [\"old\"])\ndef source():\n    yield \"new 1\"\n    raise ConnectionError(\"gone\")\ntry:\n    save_lines(\"a.txt\", source())\n    caught = None\nexcept ConnectionError as e:\n    caught = str(e)\n(open(\"a.txt\", encoding=\"utf-8\").read(), caught)",
+          "output": "('old\\n', 'gone')"
+        }
+      ],
+      "hintsJson": [
+        "The replacing stands behind the inner <code>with</code>, so the file is closed before it gets its new name.|||Bước thay tên nằm sau <code>with</code> bên trong, nhờ vậy tệp đã đóng rồi mới đổi tên.",
+        "After a success the <code>.part</code> file is already gone, so ask <code>os.path.exists</code> before <code>os.remove</code>.|||Ghi xong trót lọt thì tệp <code>.part</code> đã không còn, nên hãy hỏi <code>os.path.exists</code> trước khi <code>os.remove</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def whole_file(path):\n    return open(path, \"w\", encoding=\"utf-8\")\n\n\ndef save_lines(path, lines):\n    with whole_file(path) as f:\n        for line in lines:\n            f.write(line + \"\\n\")\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import os\nfrom contextlib import contextmanager\n\n\n@contextmanager\ndef whole_file(path):\n    draft = path + \".part\"\n    try:\n        with open(draft, \"w\", encoding=\"utf-8\") as f:\n            yield f\n        os.replace(draft, path)               # reached only without an error\n    finally:\n        if os.path.exists(draft):             # nothing to do after a success\n            os.remove(draft)\n\n\ndef save_lines(path, lines):\n    with whole_file(path) as f:\n        for line in lines:\n            f.write(line + \"\\n\")\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Everything that may fail happens to the neighbour file. The one step that people notice, the change of the name, cannot be done halfway.</p>",
+      "solutionExplanationHtmlVi": "<p>Mọi thứ có thể hỏng đều xảy ra ở tệp bên cạnh. Bước duy nhất mà người khác nhìn thấy, là đổi tên, thì không thể làm dở.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "(save_lines(\"a.txt\", [\"one\", \"two\"]), open(\"a.txt\", encoding=\"utf-8\").read())",
+            "goi": "(save_lines(\"a.txt\", [\"one\", \"two\"]), open(\"a.txt\", encoding=\"utf-8\").read())",
+            "mongDoi": "(None, 'one\\ntwo\\n')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the source breaks in the middle",
+              "vi": "nguồn hỏng giữa chừng"
+            },
+            "goi": "(open(\"a.txt\", encoding=\"utf-8\").read(), caught)",
+            "truoc": "save_lines(\"a.txt\", [\"old\"])\ndef source():\n    yield \"new 1\"\n    raise ConnectionError(\"gone\")\ntry:\n    save_lines(\"a.txt\", source())\n    caught = None\nexcept ConnectionError as e:\n    caught = str(e)",
+            "mongDoi": "('old\\n', 'gone')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no leftovers",
+              "vi": "không sót tệp nào"
+            },
+            "goi": "sorted(name for name in __import__(\"os\").listdir(\".\") if \".txt\" in name)",
+            "truoc": "save_lines(\"a.txt\", [\"x\"])\ntry:\n    save_lines(\"b.txt\", [None])\nexcept TypeError:\n    pass",
+            "an": true,
+            "mongDoi": "['a.txt']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "while writing, readers still see the old file",
+              "vi": "đang ghi mà người đọc vẫn thấy tệp cũ"
+            },
+            "goi": "during",
+            "truoc": "save_lines(\"a.txt\", [\"old\"])\nwith whole_file(\"a.txt\") as f:\n    f.write(\"new\")\n    f.flush()\n    during = open(\"a.txt\", encoding=\"utf-8\").read()",
+            "an": true,
+            "mongDoi": "'old\\n'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a folder and Vietnamese letters",
+              "vi": "có thư mục và chữ Việt"
+            },
+            "goi": "(open(\"d/tên.txt\", encoding=\"utf-8\").read(), __import__(\"os\").listdir(\"d\"))",
+            "truoc": "import os\nos.mkdir(\"d\")\nsave_lines(\"d/tên.txt\", [\"Huế\"])",
+            "an": true,
+            "mongDoi": "('Huế\\n', ['tên.txt'])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Replacing in <code>finally</code>: then the half file wins after all.|||Thay tên trong <code>finally</code>: thế là tệp dở dang vẫn thắng."
+        },
+        {
+          "loi": "One fixed name such as <code>draft.part</code> for all: two reports at the same time overwrite each other.|||Dùng chung một tên cố định như <code>draft.part</code>: hai báo cáo chạy cùng lúc sẽ ghi đè nhau."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

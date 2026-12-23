@@ -8,7 +8,7 @@ import {
   Network, Route, ScanSearch, ShieldAlert, Shuffle, Timer, Type, Workflow, Zap,
   ArrowDownUp, KeyRound, Container, Layers3, RadioTower, Table2, AlarmClock, Hourglass,
   ChartGantt, Disc3, Split, TrendingUp, Grid3x3, Flame, Waypoints, MonitorSmartphone,
-  Package, Router, Plug, ChartNoAxesGantt,
+  Package, Router, Plug, ChartNoAxesGantt, ListOrdered, TableProperties, FolderTree, MousePointerClick, PlugZap, RefreshCw, Spline, SquareTerminal, Bot, FileSearch, GitMerge, Users, AlarmClockOff, Bean,
 } from 'lucide-react';
 import type { L } from './tour/types';
 import type { LabNs } from './selector';
@@ -22,6 +22,7 @@ export const SIM_ICON: Record<LabNs, Record<string, ComponentType<{ className?: 
     'gantt-exam': ChartGantt, 'disk-arm': Disc3, 'addr-split': Split, amdahl: TrendingUp, cacheline: Grid3x3, flamegraph: Flame, 'coordinated-omission': Waypoints, osmap: MonitorSmartphone,
   },
   'net-lab': { encap: Package, arp: Router, socket: Plug, waterfall: ChartNoAxesGantt },
+  'dev-lab': { js: ListOrdered, react: MousePointerClick, effect: PlugZap, redux: RefreshCw, pyref: Spline, enter: SquareTerminal, agent: Bot, rag: FileSearch, git: GitMerge, mvcc: Users, ttl: AlarmClockOff, bean: Bean, join: TableProperties, scan: FolderTree, container: Container },
 };
 export const FALLBACK_ICON = ScanSearch;
 export const NET_ICON = Network;
@@ -66,6 +67,23 @@ export const SIM_HINT: Record<LabNs, Record<string, L>> = {
     flamegraph: ['A real profile: each box is a function, wider = more CPU time. Tap a box to see its SELF and TOTAL, tap again to zoom in.', 'Một hồ sơ thật: mỗi hộp là một hàm, càng rộng càng tốn CPU. Chạm một hộp để xem SELF và TOTAL, chạm tiếp để phóng to.'],
     'coordinated-omission': ['The same frozen server measured two ways. Press Play and compare the p99 the two load testers report.', 'Cùng một máy chủ bị đứng hình, đo theo hai cách. Bấm Chạy và so p99 mà hai công cụ tải báo ra.'],
     osmap: ['Flip the switch at the top between Linux, macOS and Windows: every card changes to that system\'s name, command and output.', 'Bật công tắc phía trên giữa Linux, macOS và Windows: mỗi thẻ đổi sang tên, lệnh và output của hệ đó.'],
+  },
+  'dev-lab': {
+    js: ['The highlighted line is running now. The call stack on the right shows which function it belongs to. Predict the output, then press Step.', 'Dòng được tô là dòng đang chạy. Call stack bên phải cho biết nó thuộc hàm nào. Đoán các dòng in ra rồi bấm Bước.'],
+    react: ['One click on the button. Predict what it will show, then press Step and watch the queue on the right.', 'Một lần bấm nút. Đoán xem nút sẽ hiện số mấy, rồi bấm Bước và nhìn hàng đợi bên phải.'],
+    effect: ['Four things happen to one chat room. Guess how many times it connects, then press Step and watch the Dependencies box.', 'Bốn việc xảy ra với một phòng chat. Đoán xem nó kết nối mấy lần, rồi bấm Bước và nhìn ô Dependency.'],
+    redux: ['One action travels around the loop at the top. Guess which component renders again, then press Step. The file that is running opens by itself.', 'Một action đi hết vòng ở phía trên. Đoán component nào render lại, rồi bấm Bước. Tệp nào đang chạy thì tự mở ra.'],
+    pyref: ['Names on the left, objects on the right. Predict what is printed, then press Step and watch where the arrows go.', 'Tên bên trái, đối tượng bên phải. Đoán chương trình in ra gì, rồi bấm Bước và nhìn mũi tên trỏ đi đâu.'],
+    git: ['Read the picture from the bottom up. The labels are names, and only names move.', 'Đọc hình từ dưới lên. Các nhãn là những cái tên, và chỉ có tên mới di chuyển.'],
+    mvcc: ['Two people type into the same table. Look at the letters A and B on the right: they show who sees which version.', 'Hai người cùng gõ vào một bảng. Nhìn hai chữ A và B ở cột bên phải: chúng cho biết ai thấy phiên bản nào.'],
+    ttl: ['Each step is one command. Watch the memory: a key can be past its time and still lie there.', 'Mỗi bước là một lệnh. Để ý phần bộ nhớ: khoá quá hạn rồi mà vẫn có thể còn nằm đó.'],
+    bean: ['The code on the left, the objects on the right. Guess what the console shows, then press Step.', 'Mã bên trái, đối tượng bên phải. Đoán console hiện gì, rồi bấm Bước.'],
+    rag: ['Watch the scores. Only the pieces with a blue frame reach the model.', 'Nhìn các con số điểm. Chỉ mảnh có viền xanh mới tới được model.'],
+    agent: ['Watch the list of messages grow. When the model asks for a refund, the loop waits for you.', 'Nhìn danh sách tin dài ra. Khi model xin hoàn tiền, vòng lặp chờ bạn quyết.'],
+    enter: ['Pick a command, make a guess, then press Step. The box with the blue frame is the one working right now.', 'Chọn một lệnh, đoán thử, rồi bấm Bước. Ô có viền xanh là ô đang làm việc.'],
+    join: ['One pair of rows is compared at each step. Press Step and watch the result table grow, or not.', 'Mỗi bước so một cặp dòng. Bấm Bước và xem bảng kết quả có thêm dòng hay không.'],
+    scan: ['Looking for one row. Press Step and count how many pages are read, then switch to “With an index”.', 'Đang tìm một dòng. Bấm Bước và đếm số trang phải đọc, rồi chuyển sang “Có chỉ mục”.'],
+    container: ['Press Step to follow a ready-made scenario, or press any command button to run it yourself.', 'Bấm Bước để theo một kịch bản có sẵn, hoặc bấm nút lệnh bất kỳ để tự chạy.'],
   },
   'net-lab': {
     encap: ['One real request (149 bytes) wrapped in four envelopes. Press Step and watch each layer add its header — then click any coloured byte in the hex dump to see what it means.', 'Một request thật (149 byte) bọc trong bốn lớp phong bì. Bấm Bước và xem từng tầng thêm header của nó — rồi bấm vào byte màu bất kỳ trong hex dump để xem nó nghĩa là gì.'],

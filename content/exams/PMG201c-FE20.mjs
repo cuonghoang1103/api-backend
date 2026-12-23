@@ -25,16 +25,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q1.png",
           "options": [
             {
-              "text": "Reasons to hire a project manager|||Reasons to hire a project manager"
+              "text": "Reasons to hire a project manager|||Lý do để thuê một project manager"
             },
             {
-              "text": "Reasons projects are initiated|||Reasons projects are initiated"
+              "text": "Reasons projects are initiated|||Lý do các dự án được khởi tạo"
             },
             {
-              "text": "Reasons people or businesses become stakeholders|||Reasons people or businesses become stakeholders"
+              "text": "Reasons people or businesses become stakeholders|||Lý do con người hoặc doanh nghiệp trở thành stakeholder"
             },
             {
-              "text": "Reasons to sponsor a project|||Reasons to sponsor a project"
+              "text": "Reasons to sponsor a project|||Lý do để tài trợ một dự án"
             }
           ],
           "correctIndexes": [
@@ -67,16 +67,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q3.png",
           "options": [
             {
-              "text": "Planning, executing, monitoring and controlling, and closing|||Planning, executing, monitoring and controlling, and closing"
+              "text": "Planning, executing, monitoring and controlling, and closing|||Lập kế hoạch, thực thi, giám sát và kiểm soát, và kết thúc"
             },
             {
-              "text": "Initiating, planning, executing, and closing|||Initiating, planning, executing, and closing"
+              "text": "Initiating, planning, executing, and closing|||Khởi tạo, lập kế hoạch, thực thi, và kết thúc"
             },
             {
-              "text": "Initiating, planning, executing, monitoring and controlling, and closing|||Initiating, planning, executing, monitoring and controlling, and closing"
+              "text": "Initiating, planning, executing, monitoring and controlling, and closing|||Khởi tạo, lập kế hoạch, thực thi, giám sát và kiểm soát, và kết thúc"
             },
             {
-              "text": "Planning, executing, monitoring and controlling, and closing|||Planning, executing, monitoring and controlling, and closing"
+              "text": "Planning, executing, monitoring and controlling, and closing|||Lập kế hoạch, thực thi, giám sát và kiểm soát, và kết thúc"
             }
           ],
           "correctIndexes": [
@@ -91,16 +91,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q4.png",
           "options": [
             {
-              "text": "Time and cost may both be affected|||Time and cost may both be affected"
+              "text": "Time and cost may both be affected|||Cả thời gian và chi phí đều có thể bị ảnh hưởng"
             },
             {
-              "text": "Scope and quality would be affected but not cost|||Scope and quality would be affected but not cost"
+              "text": "Scope and quality would be affected but not cost|||Phạm vi và chất lượng sẽ bị ảnh hưởng nhưng không phải chi phí"
             },
             {
-              "text": "Cost must remain constant because resources are limited|||Cost must remain constant because resources are limited"
+              "text": "Cost must remain constant because resources are limited|||Chi phí phải giữ nguyên vì nguồn lực có hạn"
             },
             {
-              "text": "Adding features will require additional cost but not time|||Adding features will require additional cost but not time"
+              "text": "Adding features will require additional cost but not time|||Thêm tính năng sẽ cần thêm chi phí nhưng không cần thêm thời gian"
             }
           ],
           "correctIndexes": [
@@ -142,13 +142,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q6.png",
           "options": [
             {
-              "text": "The careers of the team members|||The careers of the team members"
+              "text": "The careers of the team members|||Sự nghiệp của các thành viên trong nhóm"
             },
             {
-              "text": "Timely updates to the project management plan|||Timely updates to the project management plan"
+              "text": "Timely updates to the project management plan|||Cập nhật kịp thời kế hoạch quản lý dự án"
             },
             {
-              "text": "Effective communication at key interface points|||Effective communication at key interface points"
+              "text": "Effective communication at key interface points|||Giao tiếp hiệu quả tại các điểm giao thoa quan trọng"
             },
             {
               "text": "Product control|||Product control"
@@ -193,13 +193,13 @@ export default {
               "text": "Poorly defined objectives|||Poorly defined objectives"
             },
             {
-              "text": "Lack of defined change control process|||Lack of defined change control process"
+              "text": "Lack of defined change control process|||Thiếu quy trình kiểm soát thay đổi được xác định"
             },
             {
               "text": "Changing stakeholder perspectives|||Changing stakeholder perspectives"
             },
             {
-              "text": "Increased understanding of what is takes to get it done|||Increased understanding of what is takes to get it done"
+              "text": "Increased understanding of what is takes to get it done|||Hiểu biết tăng lên về những gì cần để hoàn thành công việc"
             },
             {
               "text": "Ability to say “NO”|||Ability to say “NO”"
@@ -217,16 +217,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q9.png",
           "options": [
             {
-              "text": "Changes may not be integrated across the whole project|||Changes may not be integrated across the whole project"
+              "text": "Changes may not be integrated across the whole project|||Các thay đổi có thể không được tích hợp trên toàn dự án"
             },
             {
-              "text": "Changes with impacts on cost or time will be elevated to the Change Control Board.|||Changes with impacts on cost or time will be elevated to the Change Control Board."
+              "text": "Changes with impacts on cost or time will be elevated to the Change Control Board.|||Các thay đổi ảnh hưởng đến chi phí hoặc thời gian sẽ được đưa lên Hội đồng Kiểm soát Thay đổi (Change Control Board)."
             },
             {
-              "text": "Management of product specifications and configuration become more difficult.|||Management of product specifications and configuration become more difficult."
+              "text": "Management of product specifications and configuration become more difficult.|||Việc quản lý đặc tả sản phẩm và cấu hình trở nên khó khăn hơn."
             },
             {
-              "text": "Many small changes may accumulate to create trouble for one of the project objectives.|||Many small changes may accumulate to create trouble for one of the project objectives."
+              "text": "Many small changes may accumulate to create trouble for one of the project objectives.|||Nhiều thay đổi nhỏ có thể tích lũy gây rắc rối cho một trong các mục tiêu dự án."
             }
           ],
           "correctIndexes": [
@@ -266,16 +266,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q11.png",
           "options": [
             {
-              "text": "Project exclusions, project constraints, project plan.|||Project exclusions, project constraints, project plan."
+              "text": "Project exclusions, project constraints, project plan.|||Loại trừ phạm vi, ràng buộc dự án, kế hoạch dự án."
             },
             {
-              "text": "Project deliverables, project constraints, project team members|||Project deliverables, project constraints, project team members"
+              "text": "Project deliverables, project constraints, project team members|||Sản phẩm bàn giao, ràng buộc dự án, thành viên nhóm dự án."
             },
             {
-              "text": "Project deliverables, project constraints, project assumptions.|||Project deliverables, project constraints, project assumptions."
+              "text": "Project deliverables, project constraints, project assumptions.|||Sản phẩm bàn giao, ràng buộc dự án, giả định dự án."
             },
             {
-              "text": "Project exclusions, project charter, project assumptions.|||Project exclusions, project charter, project assumptions."
+              "text": "Project exclusions, project charter, project assumptions.|||Loại trừ phạm vi, điều lệ dự án, giả định dự án."
             }
           ],
           "correctIndexes": [
@@ -338,16 +338,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q14.png",
           "options": [
             {
-              "text": "Deliverable at the lowest level of the WBS|||Deliverable at the lowest level of the WBS"
+              "text": "Deliverable at the lowest level of the WBS|||Sản phẩm bàn giao ở mức thấp nhất của WBS"
             },
             {
-              "text": "Activity at the lowest level of the WBS|||Activity at the lowest level of the WBS"
+              "text": "Activity at the lowest level of the WBS|||Hoạt động ở mức thấp nhất của WBS"
             },
             {
-              "text": "Activity that can be assigned to one or more organizational units|||Activity that can be assigned to one or more organizational units"
+              "text": "Activity that can be assigned to one or more organizational units|||Hoạt động có thể giao cho một hoặc nhiều đơn vị trong tổ chức"
             },
             {
-              "text": "Required level of reporting|||Required level of reporting"
+              "text": "Required level of reporting|||Mức độ báo cáo yêu cầu"
             }
           ],
           "correctIndexes": [
@@ -362,19 +362,19 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q15.png",
           "options": [
             {
-              "text": "Control the cost performance of the project|||Control the cost performance of the project"
+              "text": "Control the cost performance of the project|||Kiểm soát hiệu suất chi phí của dự án"
             },
             {
-              "text": "Show project schedule performance over time|||Show project schedule performance over time"
+              "text": "Show project schedule performance over time|||Thể hiện hiệu suất tiến độ dự án theo thời gian"
             },
             {
-              "text": "Identify project resource requirements|||Identify project resource requirements"
+              "text": "Identify project resource requirements|||Xác định nhu cầu nguồn lực của dự án"
             },
             {
-              "text": "Help to identify what activities need to happen in a specific sequence|||Help to identify what activities need to happen in a specific sequence"
+              "text": "Help to identify what activities need to happen in a specific sequence|||Giúp xác định những hoạt động nào cần diễn ra theo một trình tự cụ thể"
             },
             {
-              "text": "Help to justify project quality metrics|||Help to justify project quality metrics"
+              "text": "Help to justify project quality metrics|||Giúp biện minh cho các chỉ số chất lượng dự án"
             }
           ],
           "correctIndexes": [
@@ -407,16 +407,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q17.png",
           "options": [
             {
-              "text": "Take the early finish of its immediate predecessor.|||Take the early finish of its immediate predecessor."
+              "text": "Take the early finish of its immediate predecessor.|||Lấy thời điểm kết thúc sớm (EF) của hoạt động trước liền kề."
             },
             {
-              "text": "Take the early start of its immediate predecessor.|||Take the early start of its immediate predecessor."
+              "text": "Take the early start of its immediate predecessor.|||Lấy thời điểm bắt đầu sớm (ES) của hoạt động trước liền kề."
             },
             {
-              "text": "Take the late finish of its immediate predecessor.|||Take the late finish of its immediate predecessor."
+              "text": "Take the late finish of its immediate predecessor.|||Lấy thời điểm kết thúc trễ (LF) của hoạt động trước liền kề."
             },
             {
-              "text": "Take the late start of its immediate predecessor.|||Take the late start of its immediate predecessor."
+              "text": "Take the late start of its immediate predecessor.|||Lấy thời điểm bắt đầu trễ (LS) của hoạt động trước liền kề."
             }
           ],
           "correctIndexes": [
@@ -458,7 +458,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The backward pass computes the late start/late finish dates of each activity; combined with the early dates already found in the forward pass, this enables calculation of total float and identification of the critical path (the path where float = 0). In common CPM teaching, this overall role is attributed to the backward pass, so the statement is treated as True, though strictly speaking both passes together are required. This exact wording is split across other decks in this bank; this answer follows the majority/high-confidence precedent.</p></div><div class=\"ml-vi\"><p>Phép tính lùi tính ra thời điểm bắt đầu trễ/kết thúc trễ của từng hoạt động; kết hợp với các thời điểm sớm đã có từ phép tính tiến, nó cho phép tính độ trễ toàn phần và xác định đường găng (đường có float = 0). Trong cách dạy CPM phổ biến, vai trò tổng thể này thường được gán cho phép tính lùi, nên phát biểu được coi là Đúng, dù về mặt kỹ thuật cần cả hai phép tính kết hợp. Cách diễn đạt này có kết quả trái chiều ở các đề khác trong ngân hàng; đáp án này theo tiền lệ đa số/tin cậy cao hơn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The backward pass computes the late start/late finish dates of each activity; combined with the early dates already found in the forward pass, this enables calculation of total float and identification of the critical path (the path where float = 0). In common CPM teaching, this overall role is attributed to the backward pass, so the statement is treated as True, though strictly speaking both passes together are required. </p></div><div class=\"ml-vi\"><p>Phép tính lùi tính ra thời điểm bắt đầu trễ/kết thúc trễ của từng hoạt động; kết hợp với các thời điểm sớm đã có từ phép tính tiến, nó cho phép tính độ trễ toàn phần và xác định đường găng (đường có float = 0). Trong cách dạy CPM phổ biến, vai trò tổng thể này thường được gán cho phép tính lùi, nên phát biểu được coi là Đúng, dù về mặt kỹ thuật cần cả hai phép tính kết hợp. Cách diễn đạt này có kết quả trái chiều ở các đề khác trong ngân hàng; đáp án này theo tiền lệ đa số/tin cậy cao hơn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -503,16 +503,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q22.png",
           "options": [
             {
-              "text": "Variable costs: These costs change with the amount of production. Examples include the cost of material, supplies, and wages.|||Variable costs: These costs change with the amount of production. Examples include the cost of material, supplies, and wages."
+              "text": "Variable costs: These costs change with the amount of production. Examples include the cost of material, supplies, and wages.|||Chi phí biến đổi: Các chi phí này thay đổi theo khối lượng sản xuất. Ví dụ gồm chi phí nguyên vật liệu, vật tư và tiền lương."
             },
             {
-              "text": "Fixed costs: These costs do not change as production changes. Examples include the cost of setup, rent, utilities, etc.|||Fixed costs: These costs do not change as production changes. Examples include the cost of setup, rent, utilities, etc."
+              "text": "Fixed costs: These costs do not change as production changes. Examples include the cost of setup, rent, utilities, etc.|||Chi phí cố định: Các chi phí này không thay đổi khi sản xuất thay đổi. Ví dụ gồm chi phí lắp đặt, tiền thuê, tiện ích, v.v."
             },
             {
-              "text": "Fixed costs: These costs change with the amount of production. Examples include the cost of material, supplies, and wages.|||Fixed costs: These costs change with the amount of production. Examples include the cost of material, supplies, and wages."
+              "text": "Fixed costs: These costs change with the amount of production. Examples include the cost of material, supplies, and wages.|||Chi phí cố định: Các chi phí này thay đổi theo khối lượng sản xuất. Ví dụ gồm chi phí nguyên vật liệu, vật tư và tiền lương."
             },
             {
-              "text": "Variable costs: These costs do not change as production changes. Examples include the cost of setup, rent, utilities, etc.|||Variable costs: These costs do not change as production changes. Examples include the cost of setup, rent, utilities, etc."
+              "text": "Variable costs: These costs do not change as production changes. Examples include the cost of setup, rent, utilities, etc.|||Chi phí biến đổi: Các chi phí này không thay đổi khi sản xuất thay đổi. Ví dụ gồm chi phí lắp đặt, tiền thuê, tiện ích, v.v."
             }
           ],
           "correctIndexes": [
@@ -546,13 +546,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q24.png",
           "options": [
             {
-              "text": "Takes time and money to use this estimating technique|||Takes time and money to use this estimating technique"
+              "text": "Takes time and money to use this estimating technique|||Tốn thời gian và tiền bạc để sử dụng kỹ thuật ước lượng này"
             },
             {
-              "text": "Requires time to break the project down into smaller pieces|||Requires time to break the project down into smaller pieces"
+              "text": "Requires time to break the project down into smaller pieces|||Đòi hỏi thời gian để phân rã dự án thành các phần nhỏ hơn"
             },
             {
-              "text": "Requires that the project be defined and well understood before estimating begins|||Requires that the project be defined and well understood before estimating begins"
+              "text": "Requires that the project be defined and well understood before estimating begins|||Đòi hỏi dự án phải được xác định và hiểu rõ trước khi bắt đầu ước lượng"
             },
             {
               "text": "Less accurate|||Less accurate"
@@ -570,16 +570,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q25.png",
           "options": [
             {
-              "text": "Per our lesson, management reserve and contingency are exactly the same.|||Per our lesson, management reserve and contingency are exactly the same."
+              "text": "Per our lesson, management reserve and contingency are exactly the same.|||Theo bài học, dự phòng quản lý (management reserve) và dự phòng cho rủi ro đã biết (contingency) là hoàn toàn giống nhau."
             },
             {
-              "text": "Management reserve is not tied to specific work packages it is for the entire project.|||Management reserve is not tied to specific work packages it is for the entire project."
+              "text": "Management reserve is not tied to specific work packages it is for the entire project.|||Dự phòng quản lý không gắn với các gói công việc cụ thể mà dành cho toàn bộ dự án."
             },
             {
-              "text": "Management reserve is tied to specific work packages.|||Management reserve is tied to specific work packages."
+              "text": "Management reserve is tied to specific work packages.|||Dự phòng quản lý gắn với các gói công việc cụ thể."
             },
             {
-              "text": "Management reserve is tied to a specific milestone or event.|||Management reserve is tied to a specific milestone or event."
+              "text": "Management reserve is tied to a specific milestone or event.|||Dự phòng quản lý gắn với một mốc hoặc sự kiện cụ thể."
             }
           ],
           "correctIndexes": [
@@ -648,7 +648,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>This description actually matches project (management) quality, which concerns whether the correct project management processes were followed. Product quality instead focuses on whether the specific deliverable/product meets its own requirements and specifications, so the statement is False. This matches the high-confidence precedent for this exact wording in other decks in this bank (e.g. FE6, FE10, FE14, FE18).</p></div><div class=\"ml-vi\"><p>Mô tả này thực chất khớp với chất lượng (quản lý) dự án, liên quan đến việc có tuân theo đúng quy trình quản lý dự án hay không. Chất lượng sản phẩm lại tập trung vào việc sản phẩm/kết quả bàn giao cụ thể có đáp ứng yêu cầu và đặc tả riêng của nó hay không, nên phát biểu này Sai. Điều này khớp với tiền lệ tin cậy cao cho đúng cách diễn đạt này ở các đề khác trong ngân hàng (ví dụ FE6, FE10, FE14, FE18).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This description actually matches project (management) quality, which concerns whether the correct project management processes were followed. Product quality instead focuses on whether the specific deliverable/product meets its own requirements and specifications, so the statement is False. </p></div><div class=\"ml-vi\"><p>Mô tả này thực chất khớp với chất lượng (quản lý) dự án, liên quan đến việc có tuân theo đúng quy trình quản lý dự án hay không. Chất lượng sản phẩm lại tập trung vào việc sản phẩm/kết quả bàn giao cụ thể có đáp ứng yêu cầu và đặc tả riêng của nó hay không, nên phát biểu này Sai. Điều này khớp với tiền lệ tin cậy cao cho đúng cách diễn đạt này ở các đề khác trong ngân hàng (ví dụ FE6, FE10, FE14, FE18).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -735,16 +735,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q33.png",
           "options": [
             {
-              "text": "When a team member does not know why he or she should do something.|||When a team member does not know why he or she should do something."
+              "text": "When a team member does not know why he or she should do something.|||Khi một thành viên nhóm không biết tại sao mình phải làm việc gì đó."
             },
             {
-              "text": "When a team member does not know how to do his or her job.|||When a team member does not know how to do his or her job."
+              "text": "When a team member does not know how to do his or her job.|||Khi một thành viên nhóm không biết cách làm công việc của mình."
             },
             {
-              "text": "When two team members are trying to complete the same task.|||When two team members are trying to complete the same task."
+              "text": "When two team members are trying to complete the same task.|||Khi hai thành viên nhóm cùng cố gắng hoàn thành một nhiệm vụ giống nhau."
             },
             {
-              "text": "When a team member is late completing a task.|||When a team member is late completing a task."
+              "text": "When a team member is late completing a task.|||Khi một thành viên nhóm hoàn thành nhiệm vụ trễ."
             }
           ],
           "correctIndexes": [
@@ -789,13 +789,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q35.png",
           "options": [
             {
-              "text": "Providing subject matter expertise|||Providing subject matter expertise"
+              "text": "Providing subject matter expertise|||Cung cấp chuyên môn về chủ đề"
             },
             {
-              "text": "Making the final decision|||Making the final decision"
+              "text": "Making the final decision|||Đưa ra quyết định cuối cùng"
             },
             {
-              "text": "Being kept updated about project progress|||Being kept updated about project progress"
+              "text": "Being kept updated about project progress|||Được cập nhật thông tin về tiến độ dự án."
             },
             {
               "text": "Completing the work|||Completing the work"
@@ -831,16 +831,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q37.png",
           "options": [
             {
-              "text": "Who are project stakeholders.|||Who are project stakeholders."
+              "text": "Who are project stakeholders.|||Ai là các bên liên quan của dự án."
             },
             {
-              "text": "What are information needs of each stakeholder.|||What are information needs of each stakeholder."
+              "text": "What are information needs of each stakeholder.|||Nhu cầu thông tin của từng bên liên quan là gì."
             },
             {
-              "text": "When will stakeholders gain promotion.|||When will stakeholders gain promotion."
+              "text": "When will stakeholders gain promotion.|||Khi nào các bên liên quan sẽ được thăng chức."
             },
             {
-              "text": "Where is the space for the communication.|||Where is the space for the communication."
+              "text": "Where is the space for the communication.|||Không gian dành cho việc truyền thông ở đâu."
             }
           ],
           "correctIndexes": [
@@ -927,16 +927,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q41.png",
           "options": [
             {
-              "text": "Minimize the likelihood or the impact of negative events or threats to your project and to increase the likelihood or impact of positive events.|||Minimize the likelihood or the impact of negative events or threats to your project and to increase the likelihood or impact of positive events."
+              "text": "Minimize the likelihood or the impact of negative events or threats to your project and to increase the likelihood or impact of positive events.|||Giảm thiểu khả năng xảy ra hoặc tác động của các sự kiện tiêu cực/nguy cơ đối với dự án, đồng thời tăng khả năng xảy ra hoặc tác động của các sự kiện tích cực."
             },
             {
-              "text": "Neutralize the likelihood or the impact of negative events or threats to your project and to neutralize the likelihood or impact of positive events.|||Neutralize the likelihood or the impact of negative events or threats to your project and to neutralize the likelihood or impact of positive events."
+              "text": "Neutralize the likelihood or the impact of negative events or threats to your project and to neutralize the likelihood or impact of positive events.|||Trung hòa khả năng xảy ra hoặc tác động của các sự kiện tiêu cực/nguy cơ, đồng thời trung hòa khả năng xảy ra hoặc tác động của các sự kiện tích cực."
             },
             {
-              "text": "Minimize the likelihood or the impact of positive events or threats to your project and to increase the likelihood or impact of negative events.|||Minimize the likelihood or the impact of positive events or threats to your project and to increase the likelihood or impact of negative events."
+              "text": "Minimize the likelihood or the impact of positive events or threats to your project and to increase the likelihood or impact of negative events.|||Giảm thiểu khả năng xảy ra hoặc tác động của các sự kiện tích cực/nguy cơ, đồng thời tăng khả năng xảy ra hoặc tác động của các sự kiện tiêu cực."
             },
             {
-              "text": "Eliminate the likelihood or the impact of negative events or threats to your project and to decrease the likelihood or impact of positive events.|||Eliminate the likelihood or the impact of negative events or threats to your project and to decrease the likelihood or impact of positive events."
+              "text": "Eliminate the likelihood or the impact of negative events or threats to your project and to decrease the likelihood or impact of positive events.|||Loại bỏ khả năng xảy ra hoặc tác động của các sự kiện tiêu cực/nguy cơ, đồng thời giảm khả năng xảy ra hoặc tác động của các sự kiện tích cực."
             }
           ],
           "correctIndexes": [
@@ -954,10 +954,10 @@ export default {
               "text": "SWOT (Strengths, Opportunities, Weaknesses, Threats)|||SWOT (Strengths, Opportunities, Weaknesses, Threats)"
             },
             {
-              "text": "Reviewing and evaluating project documents|||Reviewing and evaluating project documents"
+              "text": "Reviewing and evaluating project documents|||Xem xét và đánh giá tài liệu dự án"
             },
             {
-              "text": "Reviewing similar projects executed in past|||Reviewing similar projects executed in past"
+              "text": "Reviewing similar projects executed in past|||Xem xét các dự án tương tự đã thực hiện trong quá khứ"
             },
             {
               "text": "EVM (Earned Value Management)|||EVM (Earned Value Management)"
@@ -975,16 +975,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q43.png",
           "options": [
             {
-              "text": "You actively do not consider the risk but establish contingency plan.|||You actively do not consider the risk but establish contingency plan."
+              "text": "You actively do not consider the risk but establish contingency plan.|||Bạn chủ động không xem xét rủi ro nhưng lập kế hoạch dự phòng."
             },
             {
-              "text": "You add steps to your plans to make certain the opportunity is captured.|||You add steps to your plans to make certain the opportunity is captured."
+              "text": "You add steps to your plans to make certain the opportunity is captured.|||Bạn thêm các bước vào kế hoạch để đảm bảo chắc chắn cơ hội được nắm bắt."
             },
             {
-              "text": "You change your plan so that another party will be responsible for a partial amount of ownership of the opportunity.|||You change your plan so that another party will be responsible for a partial amount of ownership of the opportunity."
+              "text": "You change your plan so that another party will be responsible for a partial amount of ownership of the opportunity.|||Bạn thay đổi kế hoạch để một bên khác chịu trách nhiệm một phần quyền sở hữu cơ hội."
             },
             {
-              "text": "You create your plan to increase the probability and/or the impact of the opportunity.|||You create your plan to increase the probability and/or the impact of the opportunity."
+              "text": "You create your plan to increase the probability and/or the impact of the opportunity.|||Bạn xây dựng kế hoạch để tăng xác suất và/hoặc tác động của cơ hội."
             }
           ],
           "correctIndexes": [
@@ -1035,16 +1035,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PMG201c/FE20/q46.png",
           "options": [
             {
-              "text": "Ignore him and start the project without him. You will include him when you absolutely have to.|||Ignore him and start the project without him. You will include him when you absolutely have to."
+              "text": "Ignore him and start the project without him. You will include him when you absolutely have to.|||Bỏ qua anh ta và bắt đầu dự án mà không có anh ta. Chỉ mời anh ta khi thật sự bắt buộc."
             },
             {
               "text": "Start the project when you know he&#39;s out of town and send him a meeting invite to cover your tracks.|||Start the project when you know he&#39;s out of town and send him a meeting invite to cover your tracks."
             },
             {
-              "text": "Seek him out and begin to open communications with him about what is changing and why.|||Seek him out and begin to open communications with him about what is changing and why."
+              "text": "Seek him out and begin to open communications with him about what is changing and why.|||Tìm gặp anh ta và bắt đầu trao đổi cởi mở về điều gì đang thay đổi và vì sao."
             },
             {
-              "text": "Ask your sponsor to replace him by another reasonable person.|||Ask your sponsor to replace him by another reasonable person."
+              "text": "Ask your sponsor to replace him by another reasonable person.|||Đề nghị nhà tài trợ thay anh ta bằng một người biết điều khác."
             }
           ],
           "correctIndexes": [

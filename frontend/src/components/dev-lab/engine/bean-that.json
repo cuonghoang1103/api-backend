@@ -1,0 +1,37 @@
+{
+ "spring": "7.0.10",
+ "java": "21.0.9",
+ "bai": {
+  "start": [
+   "constructor: null",
+   "open: PhoneBook",
+   "class: SmsGateway$$SpringCGLIB$$0",
+   "BEGIN",
+   "send: PhoneBook",
+   "COMMIT"
+  ],
+  "proto": [
+   "mine: 1",
+   "mine: 1",
+   "fresh: 2",
+   "fresh: 3"
+  ],
+  "shared": [
+   "Lan sees Minh",
+   "Minh sees Minh"
+  ],
+  "proxy": [
+   "BEGIN",
+   "save the order",
+   "COMMIT",
+   "--",
+   "save the order"
+  ],
+  "stop": {
+   "SIGTERM": [
+    "saved 2 lines"
+   ],
+   "SIGKILL": []
+  }
+ }
+}

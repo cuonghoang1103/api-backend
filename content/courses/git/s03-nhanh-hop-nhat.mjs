@@ -7,6 +7,7 @@
  */
 import { gallery, slide } from './_slides.mjs';
 import { baiMoc } from './_du-an.mjs';
+import { labEmbed } from '../../_labs.mjs';
 
 const REF = '?ref=%2Fcourses%2Fgit%2Flearn&reflabel=Git';
 
@@ -208,6 +209,9 @@ git switch main                   <span class="tok-comment"># by name</span></co
 <div class="out">Switched to a new branch 'feature/login'</div>
 <div class="callout warn">You will see <code>git checkout -b feature/login</code> everywhere online. It does the same thing and still works. Git 2.23 split the old overloaded <code>checkout</code> into <code>switch</code> (branches) and <code>restore</code> (file content) precisely because one command doing both caused years of accidents — <code>git checkout somefile</code> silently destroying edits when you meant to change branch. Prefer the new pair; recognise the old one in other people's instructions.</div>
 
+<p>Step through it once. Watch what moves and what stays where it is.</p>
+${labEmbed('dev-lab', 'git', 'branch', 'en', 'a branch is a name that moves along')}
+
 <h3>What a switch actually does</h3>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">1. Moves HEAD</span><span class="lz-v">Rewrites <code>.git/HEAD</code> to name the new branch. Instant.</span></div>
@@ -324,6 +328,9 @@ git switch -                      <span class="tok-comment"># về nhánh trư�
 git switch main                   <span class="tok-comment"># theo tên</span></code></pre>
 <div class="out">Switched to a new branch 'feature/login'</div>
 <div class="callout warn">Bạn sẽ thấy <code>git checkout -b feature/login</code> ở khắp nơi trên mạng. Nó làm cùng một việc và tới giờ vẫn chạy. Git 2.23 tách lệnh <code>checkout</code> quá tải cũ thành <code>switch</code> (nhánh) và <code>restore</code> (nội dung file) chính vì một lệnh làm hai việc đã gây tai nạn suốt nhiều năm — <code>git checkout somefile</code> âm thầm huỷ sửa đổi trong khi bạn định đổi nhánh. Hãy ưu tiên cặp mới; và nhận ra cái cũ trong hướng dẫn của người khác.</div>
+
+<p>Đi qua từng bước một lần. Nhìn xem cái gì di chuyển, cái gì đứng yên.</p>
+${labEmbed('dev-lab', 'git', 'branch', 'vi', 'nhánh là cái tên đi theo bạn')}
 
 <h3>Một lần switch thật sự làm gì</h3>
 <div class="lz-stack">
@@ -462,6 +469,9 @@ ${slide('git-03', 7, 'A three-way merge: the merge commit has two parents')}
  1 file changed, 22 insertions(+)</div>
 <div class="callout ok">Step 2 is why Git merges so much better than a plain "compare two files" tool. Knowing the common ancestor lets Git distinguish "you added this line" from "they deleted it" — a two-way comparison cannot tell those apart, which is why merging in older systems was so painful. (<code>ort</code> is the name of the modern merge strategy, default since Git 2.34.)</div>
 
+<p>Both cases next to each other: the tab “just slide” and the tab “tie a knot”. Guess first how many new commits each merge makes.</p>
+${labEmbed('dev-lab', 'git', 'merge', 'en', 'fast-forward and three-way merge, step by step')}
+
 <h3>Seeing the two shapes</h3>
 ${slide('git-03', 8, 'Reading git log --graph and choosing a merge style')}
 <pre><code class="language-bash">git log --oneline --graph -6</code></pre>
@@ -581,6 +591,9 @@ ${slide('git-03', 7, 'Hợp nhất ba chiều: commit merge có hai cha')}
  src/services/auth.service.ts | 22 ++++++++++++++++++++++
  1 file changed, 22 insertions(+)</div>
 <div class="callout ok">Bước 2 là lý do Git hợp nhất tốt hơn hẳn một công cụ "so hai file" thường. Biết tổ tiên chung cho phép Git phân biệt "bạn THÊM dòng này" với "họ XOÁ nó" — phép so hai chiều không phân biệt nổi hai chuyện đó, và vì thế hợp nhất trong các hệ cũ mới khổ sở đến vậy. (<code>ort</code> là tên chiến lược hợp nhất đời mới, mặc định từ Git 2.34.)</div>
+
+<p>Hai trường hợp đặt cạnh nhau: thẻ “chỉ trượt tới” và thẻ “thắt nút”. Đoán trước xem mỗi lần merge tạo ra mấy commit mới.</p>
+${labEmbed('dev-lab', 'git', 'merge', 'vi', 'fast-forward và merge ba chiều, từng bước')}
 
 <h3>Nhìn thấy hai hình dạng</h3>
 ${slide('git-03', 8, 'Đọc git log --graph và chọn kiểu merge')}
@@ -970,6 +983,9 @@ git rebase main</code></pre>
 </div>
 <div class="callout warn">Step 4 is the whole story. Rebase does not "move" commits — it <strong>copies</strong> them. Your original commits still exist (the reflog can find them), but the branch now points at new ones with different hashes. Everything else about rebase follows from this single fact.</div>
 
+<p>Watch the copying. When it is done, look for the old C and D: they are still there, but no name leads to them.</p>
+${labEmbed('dev-lab', 'git', 'rebase', 'en', 'rebase copies commits, the hashes change')}
+
 <h3>The two shapes, side by side</h3>
 ${slide('git-03', 12, 'Merge vs rebase, and the golden rule')}
 <pre><code class="language-bash"><span class="tok-comment"># After merge — the fork is visible forever</span>
@@ -993,6 +1009,9 @@ git log --oneline --graph -5</code></pre>
 <div class="callout danger"><strong>Never rebase commits that other people already have.</strong> Rebasing replaces commits with new ones. If a colleague pulled the originals, their history and yours have silently diverged — and when they next pull, Git tries to merge the old copies with the new copies and produces duplicate commits and conflicts nobody can explain. Rebase freely on a branch only you have; use merge once it is shared.</div>
 <p>The practical boundary: <em>have I pushed this branch, and could anyone have pulled it?</em> A personal feature branch nobody else touches is fine to rebase even after pushing (you force-push with <code>--force-with-lease</code>, Chapter 8.2). A shared branch — <code>main</code>, <code>develop</code>, a branch two people are working on — is not.</p>
 <div class="pitfall co-tieu-de"><strong>How this goes wrong in a student team project.</strong> <b>Rebasing <code>develop</code> "to make it tidy".</b> Four teammates already pulled it; after your force-push each of them gets duplicated commits on the next pull. Tidy your own <code>feature/*</code> branch instead, before opening the PR. <b>Rebasing a branch you share with one teammate.</b> Agree first, or merge. <b>Using <code>--force</code> instead of <code>--force-with-lease</code>.</b> Plain force silently deletes whatever your teammate pushed in the last five minutes.</div>
+
+<p>Here is that mistake as it really happens: rebase, a refused push, and a pull because Git suggested it.</p>
+${labEmbed('dev-lab', 'git', 'shared', 'en', 'rebasing a branch that is already on GitHub')}
 
 <h3>Choosing</h3>
 <div class="kv-grid">
@@ -1093,6 +1112,9 @@ git rebase main</code></pre>
 </div>
 <div class="callout warn">Bước 4 là toàn bộ câu chuyện. Rebase không "dời" commit — nó <strong>SAO CHÉP</strong> chúng. Các commit gốc của bạn vẫn tồn tại (reflog tìm ra chúng), nhưng nhánh giờ trỏ tới những cái mới với mã băm khác. Mọi thứ khác về rebase đều suy ra từ đúng sự thật này.</div>
 
+<p>Xem Git chép từng commit. Chép xong, hãy tìm C và D cũ: chúng vẫn còn, nhưng không cái tên nào dẫn tới nữa.</p>
+${labEmbed('dev-lab', 'git', 'rebase', 'vi', 'rebase chép commit, mã băm đổi')}
+
 <h3>Hai hình dạng, đặt cạnh nhau</h3>
 ${slide('git-03', 12, 'Merge vs rebase và luật vàng')}
 <pre><code class="language-bash"><span class="tok-comment"># Sau merge — chỗ rẽ nhánh nhìn thấy được mãi mãi</span>
@@ -1116,6 +1138,9 @@ git log --oneline --graph -5</code></pre>
 <div class="callout danger"><strong>Đừng bao giờ rebase những commit mà người khác đã có.</strong> Rebase thay commit bằng những commit mới. Nếu một đồng nghiệp đã kéo bản gốc về, lịch sử của họ và của bạn đã âm thầm phân ly — và lần pull tiếp theo, Git sẽ cố hợp nhất bản sao cũ với bản sao mới rồi sinh ra commit trùng lặp cùng những xung đột không ai giải thích nổi. Hãy rebase thoải mái trên nhánh chỉ mình bạn có; dùng merge khi nó đã được chia sẻ.</div>
 <p>Ranh giới thực dụng: <em>tôi đã push nhánh này chưa, và có ai có thể đã kéo nó về không?</em> Một nhánh tính năng cá nhân không ai khác đụng vào thì rebase được kể cả sau khi push (bạn force-push bằng <code>--force-with-lease</code>, bài 8.2). Một nhánh chung — <code>main</code>, <code>develop</code>, một nhánh hai người cùng làm — thì không.</p>
 <div class="pitfall co-tieu-de"><strong>Chuyện này hỏng thế nào trong đồ án nhóm.</strong> <b>Rebase <code>develop</code> "cho gọn".</b> Bốn bạn cùng nhóm đã kéo nó về; sau khi bạn force-push, ai pull lần tới cũng bị nhân đôi commit. Hãy dọn nhánh <code>feature/*</code> của riêng bạn, trước khi mở PR. <b>Rebase một nhánh đang làm chung với một bạn.</b> Thống nhất trước, hoặc dùng merge. <b>Dùng <code>--force</code> thay vì <code>--force-with-lease</code>.</b> Force trần âm thầm xoá mất thứ bạn cùng nhóm vừa push năm phút trước.</div>
+
+<p>Đây là lỗi đó, đúng như nó xảy ra ngoài đời: rebase, push bị từ chối, rồi pull vì Git gợi ý như vậy.</p>
+${labEmbed('dev-lab', 'git', 'shared', 'vi', 'rebase một nhánh đã có trên GitHub')}
 
 <h3>Chọn cái nào</h3>
 <div class="kv-grid">

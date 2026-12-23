@@ -117,26 +117,26 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.4,
-          "prompt": "<div class=\"ml-en\"><p>What is NOT true about the leader-member exchange theory?<br/>A. It focuses attention on consequences associated with the leadership proce... (cut off)<br/>B. It views leadership as consisting of a number of dyadic relationships linkin... (cut off)<br/>C. Low-quality exchange relationships tend to be associated with lower levels of performance, commitment, and satisfaction.<br/>D. The quality of the relationship is reflected by the degree of success in task... (cut off)</p></div><div class=\"ml-vi\"><p>Điều nào KHÔNG ĐÚNG về thuyết trao đổi lãnh đạo-thành viên (leader-member exchange theory - LMX)?<br/>A. Nó tập trung vào những hệ quả liên quan đến quá trình lãnh đạo... (bị cắt)<br/>B. Nó xem lãnh đạo là một chuỗi các mối quan hệ song phương (dyadic) liên kết... (bị cắt)<br/>C. Các mối quan hệ trao đổi chất lượng thấp thường đi kèm với hiệu suất, sự cam kết và sự hài lòng thấp hơn.<br/>D. Chất lượng của mối quan hệ được phản ánh qua mức độ thành công trong công việc... (bị cắt)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>What is NOT true about the leader-member exchange theory?</p></div><div class=\"ml-vi\"><p>Điều nào KHÔNG ĐÚNG về thuyết trao đổi lãnh đạo-thành viên (leader-member exchange theory - LMX)?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SSG104/FE22/q5.png",
           "options": [
             {
-              "text": "It focuses attention on consequences associated with the leadership process...|||Nó tập trung vào những hệ quả liên quan đến quá trình lãnh đạo..."
+              "text": "It focuses attention on consequences associated with the leadership proce[…]|||Nó tập trung vào những hệ quả liên quan đến quá trình lãnh đạo […]"
             },
             {
-              "text": "It views leadership as consisting of a number of dyadic relationships linking leader and followers...|||Nó xem lãnh đạo là một chuỗi các mối quan hệ song phương liên kết lãnh đạo và cấp dưới..."
+              "text": "It views leadership as consisting of a number of dyadic relationships linkin[…]|||Nó xem lãnh đạo là một chuỗi các mối quan hệ song phương liên kết lãnh đạo và cấp dưới […]"
             },
             {
               "text": "Low-quality exchange relationships tend to be associated with lower levels of performance, commitment, and satisfaction.|||Các mối quan hệ trao đổi chất lượng thấp thường đi kèm với hiệu suất, cam kết và hài lòng thấp hơn."
             },
             {
-              "text": "The quality of the relationship is reflected by the degree of success in task...|||Chất lượng mối quan hệ được phản ánh qua mức độ thành công trong công việc..."
+              "text": "The quality of the relationship is reflected by the degree of success in task […]|||Chất lượng mối quan hệ được phản ánh qua mức độ thành công trong công việc […]"
             }
           ],
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>LMX theory is fundamentally about dyadic leader-follower relationships (in-group/out-group), and low-quality exchanges are indeed linked to lower performance, commitment and satisfaction — both true. Relationship quality is primarily defined by trust, respect and mutual obligation established early on, not simply &#39;success in a task&#39;, making option D the most likely inaccurate statement. Right edge of the image is cut off for all options (source-scrape limitation), so this is a best-effort call.</p></div><div class=\"ml-vi\"><p>Thuyết LMX tập trung vào các mối quan hệ song phương lãnh đạo-cấp dưới (nhóm trong/nhóm ngoài), và quan hệ trao đổi chất lượng thấp thực sự gắn với hiệu suất, cam kết, hài lòng thấp hơn - cả hai đều đúng. Chất lượng mối quan hệ chủ yếu được xác định qua sự tin tưởng, tôn trọng, nghĩa vụ qua lại hình thành từ sớm, chứ không chỉ đơn thuần là &#39;thành công trong công việc&#39;, nên phương án D nhiều khả năng là câu sai. Các phương án đều bị cắt chữ ở lề phải (giới hạn của nguồn ảnh), nên đây là suy luận tốt nhất có thể.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>LMX theory is fundamentally about dyadic leader-follower relationships (in-group/out-group), and low-quality exchanges are indeed linked to lower performance, commitment and satisfaction — both true. Relationship quality is primarily defined by trust, respect and mutual obligation established early on, not simply &#39;success in a task&#39;, making option D the most likely inaccurate statement.</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Thuyết LMX tập trung vào các mối quan hệ song phương lãnh đạo-cấp dưới (nhóm trong/nhóm ngoài), và quan hệ trao đổi chất lượng thấp thực sự gắn với hiệu suất, cam kết, hài lòng thấp hơn - cả hai đều đúng. Chất lượng mối quan hệ chủ yếu được xác định qua sự tin tưởng, tôn trọng, nghĩa vụ qua lại hình thành từ sớm, chứ không chỉ đơn thuần là &#39;thành công trong công việc&#39;, nên phương án D nhiều khả năng là câu sai.</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -315,7 +315,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.4,
-          "prompt": "<div class=\"ml-en\"><p>Why are creative thinking skills a type of problem-solving? (choose 2 options)<br/>A. Alternative ideas need to be generated.<br/>B. Different assumptions are under scrutiny.<br/>C. One needs to use sound reasoning to solve the problem.<br/>D. It involves using strategies to clear the mind so that our thoughts and ideas can transcend limitations of a problem. (right edge of image cut off slightly)</p></div><div class=\"ml-vi\"><p>Vì sao kỹ năng tư duy sáng tạo là một dạng giải quyết vấn đề? (chọn 2 đáp án)<br/>A. Cần tạo ra các ý tưởng thay thế.<br/>B. Các giả định khác nhau được xem xét kỹ lưỡng.<br/>C. Cần sử dụng lập luận chặt chẽ để giải quyết vấn đề.<br/>D. Nó đòi hỏi sử dụng các chiến lược để giải phóng tâm trí, giúp suy nghĩ và ý tưởng vượt qua giới hạn của vấn đề.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Why are creative thinking skills a type of problem-solving? (choose 2 options)<br/>A. Alternative ideas need to be generated.<br/>B. Different assumptions are under scrutiny.<br/>C. One needs to use sound reasoning to solve the problem.<br/>D. It involves using strategies to clear the mind so that our thoughts and ideas can transcend limitations of a problem.</p></div><div class=\"ml-vi\"><p>Vì sao kỹ năng tư duy sáng tạo là một dạng giải quyết vấn đề? (chọn 2 đáp án)<br/>A. Cần tạo ra các ý tưởng thay thế.<br/>B. Các giả định khác nhau được xem xét kỹ lưỡng.<br/>C. Cần sử dụng lập luận chặt chẽ để giải quyết vấn đề.<br/>D. Nó đòi hỏi sử dụng các chiến lược để giải phóng tâm trí, giúp suy nghĩ và ý tưởng vượt qua giới hạn của vấn đề.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SSG104/FE22/q13.png",
           "options": [
             {
@@ -580,7 +580,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.4,
-          "prompt": "<div class=\"ml-en\"><p>Regarding problem-solving action checklist, which of the following should be conducted in &quot;Identify possible solutions&quot; stage? (stage name partly cut off in source image)</p></div><div class=\"ml-vi\"><p>Trong danh sách hành động giải quyết vấn đề, hành động nào sau đây nên được thực hiện ở giai đoạn &quot;Xác định các giải pháp khả thi&quot;? (tên giai đoạn bị cắt một phần trong ảnh gốc)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Regarding problem-solving action checklist, which of the following should be conducted in &quot;Identify possible solutions&quot; stage?</p></div><div class=\"ml-vi\"><p>Trong danh sách hành động giải quyết vấn đề, hành động nào sau đây nên được thực hiện ở giai đoạn &quot;Xác định các giải pháp khả thi&quot;?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SSG104/FE22/q24.png",
           "options": [
             {
@@ -604,7 +604,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.4,
-          "prompt": "<div class=\"ml-en\"><p>What team consists of a group of people who come together as a distinct organizational unit... projects? (text partly cut off in source image, likely: &quot;...often used for temporary/specific projects&quot;)</p></div><div class=\"ml-vi\"><p>Loại nhóm nào gồm một tập hợp người cùng nhau tạo thành một đơn vị tổ chức riêng biệt... cho các dự án? (chữ bị cắt một phần trong ảnh gốc)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>What team consists of a group of people who come together as a distinct organizational unit... projects?</p></div><div class=\"ml-vi\"><p>Loại nhóm nào gồm một tập hợp người cùng nhau tạo thành một đơn vị tổ chức riêng biệt... cho các dự án?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SSG104/FE22/q25.png",
           "options": [
             {

@@ -154,7 +154,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer. &#39;Management system&#39; is chosen as the best fit — without proper management/oversight, uncontrolled IoT devices can cause serious harm. Needs review.</p></div><div class=\"ml-vi\"><p>Không có đáp án đánh dấu trong ảnh nguồn để đối chiếu. Chọn &#39;Hệ thống quản lý&#39; vì thiếu giám sát/quản lý khiến thiết bị IoT mất kiểm soát có thể gây hại nghiêm trọng. Cần xem lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer. &#39;Management system&#39; is chosen as the best fit — without proper management/oversight, uncontrolled IoT devices can cause serious harm.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Chọn &#39;Hệ thống quản lý&#39; vì thiếu giám sát/quản lý khiến thiết bị IoT mất kiểm soát có thể gây hại nghiêm trọng.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -250,7 +250,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer. Option B (resource-constrained devices can&#39;t carry adequate security software) is the classic textbook explanation for IoT data security concerns, same recurring question as IOT102-FE24 q23. Needs review.</p></div><div class=\"ml-vi\"><p>Không có đáp án đánh dấu trong ảnh nguồn để đối chiếu. Phương án B là lời giải thích kinh điển trong giáo trình, câu lặp lại từ IOT102-FE24 q23. Cần xem lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer. Option B (resource-constrained devices can&#39;t carry adequate security software) is the classic textbook explanation for IoT data security concerns, same recurring question as IOT102-FE24 q23.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Phương án B là lời giải thích kinh điển trong giáo trình, câu lặp lại từ IOT102-FE24 q23.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -847,7 +847,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer; &#39;Technology and ecosystem&#39; chosen as the most complete option. Needs review.</p></div><div class=\"ml-vi\"><p>Không có đáp án đánh dấu trong ảnh nguồn để đối chiếu; chọn &#39;Công nghệ và hệ sinh thái&#39; vì là phương án đầy đủ nhất. Cần xem lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&#39;Technology and ecosystem&#39; chosen as the most complete option.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Chọn &#39;Công nghệ và hệ sinh thái&#39; vì là phương án đầy đủ nhất.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1126,7 +1126,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Baud rate is the number of bits transmitted/received per second.</p></div><div class=\"ml-vi\"><p>Baud rate là số bit được truyền/nhận mỗi giây.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Baud rate is the number of bits transmitted/received per second.</p><p><strong>Note:</strong> The usual word for bits per second is transmission rate (bit rate). Baud rate counts symbols per second. The two are equal only when one symbol carries one bit, as on a serial (UART) line. Papers mark either one.</p></div><div class=\"ml-vi\"><p>Baud rate là số bit được truyền/nhận mỗi giây.</p><p><strong>Lưu ý:</strong> Số bit mỗi giây gọi đúng là tốc độ truyền (bit rate). Baud rate đếm số ký hiệu mỗi giây. Hai số chỉ bằng nhau khi mỗi ký hiệu mang một bit, như đường UART. Có đề chấm ý này, có đề chấm ý kia.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1198,7 +1198,8 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same question repeated within this deck&#39;s source images (q50 and q51 identical).</p></div><div class=\"ml-vi\"><p>Câu hỏi lặp lại trong ảnh nguồn của đề này (q50 và q51 giống hệt nhau).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same question repeated within this deck&#39;s source images (q50 and q51 identical).</p></div><div class=\"ml-vi\"><p>Câu hỏi lặp lại trong ảnh nguồn của đề này (q50 và q51 giống hệt nhau).</p></div>",
+          "an": true
         }
       ]
     }

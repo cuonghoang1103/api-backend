@@ -1,0 +1,391 @@
+{
+  "groupSlug": "cuongthai",
+  "slug": "python-practice",
+  "name": "Python — Luyện tập",
+  "language": "python",
+  "color": "#3776ab",
+  "docsUrl": "https://docs.python.org/3/",
+  "status": "PUBLISHED",
+  "level": "BEGINNER",
+  "description": "Bộ luyện đi kèm khoá Python cho người đã biết JavaScript. Mỗi bài học có một câu đoán kết quả và hai đề viết mã; Python thật chạy ngay trong trình duyệt nên không cần cài gì.",
+  "modules": [
+    {
+      "slug": "py-0-2-script-dau-tien",
+      "name": "0.2 Your first script: input, print and f-strings",
+      "level": "BEGINNER",
+      "description": "Luyện: Predict the prompt: names, texts and numbers · Delivery label: read two lines, print one · No questions, please: read the command line"
+    },
+    {
+      "slug": "py-0-3-js-sang-python",
+      "name": "0.3 From JavaScript to Python",
+      "level": "BEGINNER",
+      "description": "Luyện: Where your JavaScript reflexes are wrong · Translate a JavaScript function · Do not change what you were given"
+    },
+    {
+      "slug": "py-1-1-kieu-du-lieu",
+      "name": "1.1 Numbers, strings and booleans",
+      "level": "BEGINNER",
+      "description": "Luyện: Numbers and conversions · Split a bill so that not one dong is lost · Clock arithmetic with // and %"
+    },
+    {
+      "slug": "py-1-2-chuoi",
+      "name": "1.2 Working with strings",
+      "level": "BEGINNER",
+      "description": "Luyện: Slices and methods · Hide a phone number · Two names that look the same"
+    },
+    {
+      "slug": "py-1-3-dieu-kien",
+      "name": "1.3 Conditionals and truthiness",
+      "level": "BEGINNER",
+      "description": "Luyện: True, false, and what and/or really return · Shipping status for a customer · Read events with match"
+    },
+    {
+      "slug": "py-1-4-vong-lap",
+      "name": "1.4 Loops",
+      "level": "BEGINNER",
+      "description": "Luyện: range, enumerate, zip · The first day over the limit · Change at the counter · A bar chart in the terminal"
+    },
+    {
+      "slug": "py-1-5-lab",
+      "name": "1.5 Lab: clean one messy day of orders",
+      "level": "BEGINNER",
+      "description": "Luyện: The day sheet: clean it and report every bad line"
+    },
+    {
+      "slug": "py-2-1-ham",
+      "name": "2.1 Functions and arguments",
+      "level": "BEGINNER",
+      "description": "Luyện: Which call works, and what comes back? · A function with sensible defaults · Pass functions around: a small rule engine"
+    },
+    {
+      "slug": "py-2-2-scope",
+      "name": "2.2 Scope and default values",
+      "level": "BEGINNER",
+      "description": "Luyện: Which name is meant? · Repair the shared basket · A counter that nobody can disturb"
+    },
+    {
+      "slug": "py-2-3-module",
+      "name": "2.3 Modules and imports",
+      "level": "BEGINNER",
+      "description": "Luyện: A file that is program and library · Look in the standard library first · Break the circle"
+    },
+    {
+      "slug": "py-2-4-package",
+      "name": "2.4 Packages and project layout",
+      "level": "BEGINNER",
+      "description": "Luyện: Make the package start · Pull the core out of a script"
+    },
+    {
+      "slug": "py-2-5-lab",
+      "name": "2.5 Lab: coupons as functions",
+      "level": "BEGINNER",
+      "description": "Luyện: Coupons that marketing can combine"
+    },
+    {
+      "slug": "py-3-1-list-tuple",
+      "name": "3.1 Lists and tuples",
+      "level": "BEGINNER",
+      "description": "Luyện: Lists that change, tuples that do not · Places on the podium · Tomorrow’s table without touching today’s"
+    },
+    {
+      "slug": "py-3-2-dict-set",
+      "name": "3.2 Dicts and sets",
+      "level": "BEGINNER",
+      "description": "Luyện: Keys, defaults and set arithmetic · What changed in the price list? · Turn an index round"
+    },
+    {
+      "slug": "py-3-3-comprehension",
+      "name": "3.3 Comprehensions",
+      "level": "BEGINNER",
+      "description": "Luyện: Read a comprehension from the middle · A table with a header becomes records · Who can drive when?"
+    },
+    {
+      "slug": "py-3-4-iterator-generator",
+      "name": "3.4 Iterators and generators",
+      "level": "BEGINNER",
+      "description": "Luyện: The bookmark moves, and it never goes back · Whole lines from an answer that arrives in pieces · Raise the alarm, but not at every hiccup"
+    },
+    {
+      "slug": "py-3-5-lab",
+      "name": "3.5 Lab: bank statement against invoices",
+      "level": "BEGINNER",
+      "description": "Luyện: Bank statement against invoices"
+    },
+    {
+      "slug": "py-4-1-class-co-ban",
+      "name": "4.1 Classes, properties, class methods",
+      "level": "BEGINNER",
+      "description": "Luyện: Whose value is it: the class or the object? · A shelf that cannot lie · Working time: three ways to create one object"
+    },
+    {
+      "slug": "py-4-2-ke-thua",
+      "name": "4.2 Inheritance and composition",
+      "level": "BEGINNER",
+      "description": "Luyện: Errors with a family name · Price sources that plug together"
+    },
+    {
+      "slug": "py-4-3-dataclass",
+      "name": "4.3 Dataclasses",
+      "level": "BEGINNER",
+      "description": "Luyện: What a dataclass gives you, and what not · A period from day to day"
+    },
+    {
+      "slug": "py-4-4-dunder",
+      "name": "4.4 Dunder methods",
+      "level": "BEGINNER",
+      "description": "Luyện: Is 1.10 newer than 1.9? · A wallet for several currencies"
+    },
+    {
+      "slug": "py-4-5-pydantic",
+      "name": "4.5 Pydantic at the entrance",
+      "level": "BEGINNER",
+      "description": "Luyện: A price list from a stranger · Check what the AI answered, and ask again"
+    },
+    {
+      "slug": "py-4-6-lab",
+      "name": "4.6 Lab: refunds need two pairs of eyes",
+      "level": "BEGINNER",
+      "description": "Luyện: Refunds need two pairs of eyes"
+    },
+    {
+      "slug": "py-5-1-exception",
+      "name": "5.1 Errors: catch, raise, chain",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Which blocks run? · Try again, but only when it makes sense"
+    },
+    {
+      "slug": "py-5-2-context-manager",
+      "name": "5.2 Context managers",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Change a setting for a moment · The whole report or the old one"
+    },
+    {
+      "slug": "py-5-3-file-json",
+      "name": "5.3 Files, folders and JSON",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: What is in this folder? · A journal that survives a crash"
+    },
+    {
+      "slug": "py-5-4-env-config",
+      "name": "5.4 Settings and .env",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Read a .env file and check the settings"
+    },
+    {
+      "slug": "py-5-5-logging",
+      "name": "5.5 Logging",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: The night shift writes its diary"
+    },
+    {
+      "slug": "py-5-6-datetime-regex",
+      "name": "5.6 Moments, days and patterns",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: search, match, fullmatch, findall · Which day does this order belong to? · Read the text of a bank transfer"
+    },
+    {
+      "slug": "py-5-7-csv-excel",
+      "name": "5.7 CSV in, CSV out",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: One reader for every CSV of the branches · An export that is harmless in Excel"
+    },
+    {
+      "slug": "py-5-8-du-lieu-ban",
+      "name": "5.8 Dirty data",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Equal on the screen, different for the computer · Did Excel change this table?"
+    },
+    {
+      "slug": "py-5-9-lab",
+      "name": "5.9 Lab: many files, one table",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Lab: the folder of the branches"
+    },
+    {
+      "slug": "py-6-2-type-hint",
+      "name": "6.2 Type hints",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: What Python does with hints · Two small tools for every type"
+    },
+    {
+      "slug": "py-6-4-cau-truc-du-an",
+      "name": "6.4 Core, edge and settings",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Which setting wins, and why?"
+    },
+    {
+      "slug": "py-6-5-cli",
+      "name": "6.5 Command-line tools",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: The fee on the command line · check and total: two outputs, four exit codes"
+    },
+    {
+      "slug": "py-6-7-an-toan-cai-goi",
+      "name": "6.7 Safe requirements",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Read a foreign requirements.txt"
+    },
+    {
+      "slug": "py-7-1-pytest-co-ban",
+      "name": "7.1 Tests that notice",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Write the tests that catch the thief"
+    },
+    {
+      "slug": "py-7-2-fixture",
+      "name": "7.2 Fixtures",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Tests that disturb each other"
+    },
+    {
+      "slug": "py-7-3-parametrize",
+      "name": "7.3 A table of cases",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: The last complete week"
+    },
+    {
+      "slug": "py-7-4-mock-pytest",
+      "name": "7.4 Clock, environment, chat",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Test the night job in daylight"
+    },
+    {
+      "slug": "py-7-5-lab",
+      "name": "7.5 Lab: repair an old script",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Lab: repair the pay script without breaking it"
+    },
+    {
+      "slug": "py-8-1-requests-httpx",
+      "name": "8.1 One call, checked",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Orders of a city, checked"
+    },
+    {
+      "slug": "py-8-2-loi-http",
+      "name": "8.2 Decorators and retries",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: What a decorator does, and when · The decorator retry"
+    },
+    {
+      "slug": "py-8-3-xac-thuc-api",
+      "name": "8.3 Tokens that expire",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: A token that expires at night"
+    },
+    {
+      "slug": "py-8-4-httpx-async",
+      "name": "8.4 At the same time",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Eight orders in one second"
+    },
+    {
+      "slug": "py-8-5-phan-trang-han-muc",
+      "name": "8.5 Pages and pace",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: All pages, once each, or an error · Five calls in any ten seconds"
+    },
+    {
+      "slug": "py-8-6-lab",
+      "name": "8.6 Lab: the shaky partner",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Lab: sixty shipments from a shaky partner"
+    },
+    {
+      "slug": "py-9-1-async-await",
+      "name": "9.1 Coroutines",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Recipe or meal? · An asynchronous generator"
+    },
+    {
+      "slug": "py-9-2-gather-task",
+      "name": "9.2 A gate and a clock",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Many calls, a gate and a clock"
+    },
+    {
+      "slug": "py-9-4-loi-async",
+      "name": "9.4 A race",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Two customers, one tea"
+    },
+    {
+      "slug": "py-9-6-profiling",
+      "name": "9.6 Move the work out of the loop",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: The monthly report that takes forty minutes"
+    },
+    {
+      "slug": "py-10-1-numpy-co-ban",
+      "name": "10.1 numpy",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Shapes, axes and windows · A week with gaps, without a loop"
+    },
+    {
+      "slug": "py-10-2-pandas-doc-du-lieu",
+      "name": "10.2 Load without guessing",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Load a foreign table and question it"
+    },
+    {
+      "slug": "py-10-3-pandas-bien-doi",
+      "name": "10.3 Join and group",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: The report by region, without losing a dong"
+    },
+    {
+      "slug": "py-10-5-sql",
+      "name": "10.5 Python and SQL",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: A small store of orders"
+    },
+    {
+      "slug": "py-10-6-lab",
+      "name": "10.6 Lab: numbers with a bridge",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Lab: three numbers and a bridge"
+    },
+    {
+      "slug": "py-11-2-xay-dung-goi-api",
+      "name": "11.2 A cache that never lies",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Keep only complete answers"
+    },
+    {
+      "slug": "py-11-3-xu-ly-pandas",
+      "name": "11.3 More than chance?",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Is it more than chance?"
+    },
+    {
+      "slug": "py-12-1-nhan-viec",
+      "name": "12.1 Small amounts, whole month",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Nine thousand every evening"
+    },
+    {
+      "slug": "py-12-2-doc-gom",
+      "name": "12.2 Letters with tables",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Tables out of a letter"
+    },
+    {
+      "slug": "py-12-3-bao-cao-excel",
+      "name": "12.3 Their form, your numbers",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Fill in the form of the office"
+    },
+    {
+      "slug": "py-12-4-lich-chay",
+      "name": "12.4 Send each report once",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Run it as often as you like"
+    },
+    {
+      "slug": "py-12-5-van-hanh-ban-giao",
+      "name": "12.5 Alive, failing or silent",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Is the night job alive?"
+    }
+  ]
+}

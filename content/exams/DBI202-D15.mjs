@@ -145,16 +145,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D15/q6.png",
           "options": [
             {
-              "text": "Atomicity, consistency, isolation, database|||Atomicity, consistency, isolation, database"
+              "text": "Atomicity, consistency, isolation, database|||Tính nguyên tử (Atomicity), tính nhất quán (consistency), tính cô lập (isolation), cơ sở dữ liệu (database)"
             },
             {
-              "text": "Atomicity, consistency, isolation, durability|||Atomicity, consistency, isolation, durability"
+              "text": "Atomicity, consistency, isolation, durability|||Atomicity (tính nguyên tử). Consistency (tính nhất quán). Isolation (tính cô lập). Durability (tính bền vững)"
             },
             {
-              "text": "Atomicity, consistency, inconsistent, durability|||Atomicity, consistency, inconsistent, durability"
+              "text": "Atomicity, consistency, inconsistent, durability|||Tính nguyên tử (Atomicity), Tính nhất quán (Consistency), Không nhất quán (Inconsistent), Tính bền vững (Durability)"
             },
             {
-              "text": "Atomicity, concurrency, isolation, durability|||Atomicity, concurrency, isolation, durability"
+              "text": "Atomicity, concurrency, isolation, durability|||Tính nguyên tử (Atomicity), tính đồng thời (concurrency), tính cô lập (isolation), tính bền vững (durability)"
             }
           ],
           "correctIndexes": [
@@ -1189,7 +1189,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A user-defined function in SQL can return either a single scalar value (of virtually any standard data type — numeric, string/character, or date-and-time types) or, for a table-valued function, an entire TABLE result set. Option A captures this broad, standard breadth (numbers, strings, date/time, and table). Option B narrows this by splitting date/time into two separate items and omitting the table-valued case entirely. Option C swaps in a narrower binary-type emphasis and also drops date/time, which is a core supported return category. Note: this crop shows only 3 options (A-C), no option D was visible in the source image.</p></div><div class=\"ml-vi\"><p>Một hàm do người dùng định nghĩa trong SQL có thể trả về một giá trị đơn (scalar, gần như bất kỳ kiểu dữ liệu chuẩn nào — số, chuỗi/ký tự, hoặc ngày giờ) hoặc, với hàm trả về bảng (table-valued function), trả về cả một tập kết quả dạng TABLE. Đáp án A bao quát đầy đủ nhất phạm vi chuẩn này (số, chuỗi, ngày giờ, và bảng). Đáp án B thu hẹp hơn khi tách ngày và giờ thành hai mục riêng và bỏ hẳn trường hợp trả về bảng. Đáp án C nhấn mạnh hẹp vào kiểu nhị phân và cũng bỏ ngày giờ, một loại giá trị trả về cốt lõi được hỗ trợ. Lưu ý: ảnh gốc bị cắt chỉ còn 3 đáp án (A-C), không thấy đáp án D nào trong ảnh nguồn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A user-defined function in SQL can return either a single scalar value (of virtually any standard data type — numeric, string/character, or date-and-time types) or, for a table-valued function, an entire TABLE result set. Option A captures this broad, standard breadth (numbers, strings, date/time, and table). Option B narrows this by splitting date/time into two separate items and omitting the table-valued case entirely. Option C swaps in a narrower binary-type emphasis and also drops date/time, which is a core supported return category. </p></div><div class=\"ml-vi\"><p>Một hàm do người dùng định nghĩa trong SQL có thể trả về một giá trị đơn (scalar, gần như bất kỳ kiểu dữ liệu chuẩn nào — số, chuỗi/ký tự, hoặc ngày giờ) hoặc, với hàm trả về bảng (table-valued function), trả về cả một tập kết quả dạng TABLE. Đáp án A bao quát đầy đủ nhất phạm vi chuẩn này (số, chuỗi, ngày giờ, và bảng). Đáp án B thu hẹp hơn khi tách ngày và giờ thành hai mục riêng và bỏ hẳn trường hợp trả về bảng. Đáp án C nhấn mạnh hẹp vào kiểu nhị phân và cũng bỏ ngày giờ, một loại giá trị trả về cốt lõi được hỗ trợ. </p></div>"
         },
         {
           "kind": "MCQ",

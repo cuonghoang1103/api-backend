@@ -1,0 +1,152 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-11-2-xay-dung-goi-api",
+  "lesson": {
+    "course": "python",
+    "slug": "py-11-2-xay-dung-goi-api"
+  },
+  "exercises": [
+    {
+      "title": "Keep only complete answers",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "cache",
+        "dict key",
+        "None"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>A weather service sometimes does not know the last days yet. A cache that keeps such an answer is wrong for ever; a cache with a poor key answers another question.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>load(city, days, ask, cache)</code>: <code>days</code> is a non-empty list of day numbers without gaps, for example <code>[1, 2, 3]</code>, in any order. <code>ask(city, first, last)</code> returns a dict day → millimetres or <code>None</code>. <code>cache</code> is a dict that lives longer than the call; you choose the keys.</li>\n  <li>The answer is returned as it is, also with <code>None</code> or with missing days.</li>\n  <li>Only an answer with a value for <strong>every</strong> day is kept; then the same question is not asked again. Another city or period is another question.</li>\n  <li>Days that nobody asked for: <code>ValueError</code>, and nothing is kept.</li>\n  <li>Whoever changes the returned dict must not change the cache.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dịch vụ thời tiết đôi khi chưa biết vài ngày cuối. Bộ nhớ đệm mà giữ câu trả lời như vậy thì sai mãi mãi; bộ nhớ đệm có khoá sơ sài thì trả lời nhầm câu hỏi khác.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>load(city, days, ask, cache)</code>: <code>days</code> là danh sách số ngày liền nhau, không rỗng, ví dụ <code>[1, 2, 3]</code>, thứ tự nào cũng được. <code>ask(city, first, last)</code> trả về dict ngày → milimét hoặc <code>None</code>. <code>cache</code> là dict sống lâu hơn lời gọi; khoá do bạn chọn.</li>\n  <li>Trả về đúng câu trả lời, kể cả khi có <code>None</code> hoặc thiếu ngày.</li>\n  <li>Chỉ giữ câu trả lời có số cho <strong>mọi</strong> ngày; khi đó cùng câu hỏi thì không hỏi lại. Thành phố khác hoặc khoảng ngày khác là câu hỏi khác.</li>\n  <li>Có ngày không ai hỏi: <code>ValueError</code>, và không giữ gì.</li>\n  <li>Ai sửa dict nhận được thì không được làm đổi bộ nhớ đệm.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from service import Service\ns, c = Service({1: 0.0, 2: 7.5}), {}\n(load(\"HN\", [1, 2], s, c), load(\"HN\", [2, 1], s, c), s.calls)",
+          "output": "({1: 0.0, 2: 7.5}, {1: 0.0, 2: 7.5}, [('HN', 1, 2)])"
+        },
+        {
+          "input": "from service import Service\ns, c = Service({1: 0.6, 2: None}, {1: 0.6, 2: 3.0}), {}\n(load(\"HN\", [1, 2], s, c), load(\"HN\", [1, 2], s, c))",
+          "output": "({1: 0.6, 2: None}, {1: 0.6, 2: 3.0})"
+        },
+        {
+          "input": "from service import Service\ns, c = Service({1: 0.6}, {1: 0.6, 2: 3.0}), {}\n(load(\"HN\", [1, 2], s, c), load(\"HN\", [1, 2], s, c))",
+          "output": "({1: 0.6}, {1: 0.6, 2: 3.0})"
+        }
+      ],
+      "hintsJson": [
+        "The key is a tuple of everything that changes the answer.|||Khoá là một tuple gồm mọi thứ làm câu trả lời khác đi.",
+        "<code>answer.keys() == set(days)</code> compares the days, <code>None not in answer.values()</code> the values.|||<code>answer.keys() == set(days)</code> so các ngày, <code>None not in answer.values()</code> xét giá trị.",
+        "0.0 is a value; only <code>None</code> is “not yet”.|||0.0 là có số liệu; chỉ <code>None</code> mới là “chưa có”."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def load(city, days, ask, cache):\n    if city not in cache:\n        cache[city] = ask(city, min(days), max(days))\n    return cache[city]\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def load(city, days, ask, cache):\n    key = (city, min(days), max(days))\n    if key in cache:\n        return dict(cache[key])\n    answer = ask(city, min(days), max(days))\n    if not answer.keys() <= set(days):\n        raise ValueError(\"other days than asked for\")\n    if answer.keys() == set(days) and None not in answer.values():\n        cache[key] = dict(answer)\n    return answer\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Use incomplete answers, but do not keep them: then the next start repairs the gap by itself. This is the smallest form of a retry.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu trả lời thiếu thì dùng nhưng đừng giữ: lần chạy sau tự lấp chỗ trống. Đây là dạng nhỏ nhất của việc thử lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "tepDe": {
+          "service.py": "class Service:\n    \"\"\"Gives its prepared answers one after the other and counts the calls.\"\"\"\n\n    def __init__(self, *answers):\n        self.answers, self.calls = list(answers), []\n\n    def __call__(self, city, first, last):\n        self.calls.append((city, first, last))\n        return self.answers.pop(0)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "complete: asked once",
+              "vi": "đủ: chỉ hỏi một lần"
+            },
+            "goi": "(load(\"HN\", [1, 2], s, c), load(\"HN\", [2, 1], s, c), s.calls)",
+            "truoc": "from service import Service\ns, c = Service({1: 0.0, 2: 7.5}), {}",
+            "mongDoi": "({1: 0.0, 2: 7.5}, {1: 0.0, 2: 7.5}, [('HN', 1, 2)])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a value is still missing",
+              "vi": "còn thiếu một giá trị"
+            },
+            "goi": "(load(\"HN\", [1, 2], s, c), load(\"HN\", [1, 2], s, c))",
+            "truoc": "from service import Service\ns, c = Service({1: 0.6, 2: None}, {1: 0.6, 2: 3.0}), {}",
+            "mongDoi": "({1: 0.6, 2: None}, {1: 0.6, 2: 3.0})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a day is missing altogether",
+              "vi": "thiếu hẳn một ngày"
+            },
+            "goi": "(load(\"HN\", [1, 2], s, c), load(\"HN\", [1, 2], s, c))",
+            "truoc": "from service import Service\ns, c = Service({1: 0.6}, {1: 0.6, 2: 3.0}), {}",
+            "mongDoi": "({1: 0.6}, {1: 0.6, 2: 3.0})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "other cities and periods",
+              "vi": "thành phố khác, khoảng ngày khác"
+            },
+            "goi": "[load(*q, s, c) for q in ((\"HN\", [1]), (\"DN\", [1]), (\"HN\", [1, 2]), (\"HN\", [1]))]",
+            "truoc": "from service import Service\ns, c = Service({1: 1.0}, {1: 2.0}, {1: 1.0, 2: 3.0}), {}",
+            "mongDoi": "[{1: 1.0}, {1: 2.0}, {1: 1.0, 2: 3.0}, {1: 1.0}]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the answer to another question",
+              "vi": "trả lời cho câu hỏi khác"
+            },
+            "goi": "load(\"HN\", [1, 2], Service({8: 1.0, 9: 1.0}), {})",
+            "truoc": "from service import Service\n",
+            "nem": "ValueError",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the caller changes his dict",
+              "vi": "nơi gọi sửa dict của mình"
+            },
+            "goi": "(load(\"HN\", [1], s, c).clear(), load(\"HN\", [1], s, c).clear(), load(\"HN\", [1], s, c))",
+            "truoc": "from service import Service\ns, c = Service({1: 1.0}), {}",
+            "mongDoi": "(None, None, {1: 1.0})",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>if all(answer.values())</code>: a dry day (0.0) counts as missing, and the cache never helps.|||<code>if all(answer.values())</code>: ngày khô (0.0) bị coi là thiếu, và bộ nhớ đệm chẳng bao giờ giúp được."
+        },
+        {
+          "loi": "Returning the dict from the cache itself: the first caller who edits it changes the weather for everybody.|||Trả ra chính dict nằm trong bộ nhớ đệm: người đầu tiên sửa nó là đổi thời tiết của mọi người."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

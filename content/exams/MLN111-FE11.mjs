@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Philosophy has two origins: an epistemological origin and a social origin. The social origin is bound up with the social division of labor into mental and manual labor, which produced a stratum capable of generalizing knowledge into philosophical systems. Cross-checked against sibling deck FE-series (n44), same answer.</p></div><div class=\"ml-vi\"><p>Triết học có hai nguồn gốc: nguồn gốc nhận thức và nguồn gốc xã hội. Nguồn gốc xã hội gắn liền với sự phân công lao động xã hội thành lao động trí óc và lao động chân tay, tạo ra tầng lớp có khả năng khái quát hoá tri thức thành các học thuyết triết học. Đã đối chiếu khớp với đề song sinh (câu 44).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Philosophy has two origins: an epistemological origin and a social origin. The social origin is bound up with the social division of labor into mental and manual labor, which produced a stratum capable of generalizing knowledge into philosophical systems. </p></div><div class=\"ml-vi\"><p>Triết học có hai nguồn gốc: nguồn gốc nhận thức và nguồn gốc xã hội. Nguồn gốc xã hội gắn liền với sự phân công lao động xã hội thành lao động trí óc và lao động chân tay, tạo ra tầng lớp có khả năng khái quát hoá tri thức thành các học thuyết triết học. Đã đối chiếu khớp với đề song sinh (câu 44).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -112,7 +112,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Philosophy arose from two origins: an epistemological origin (once human thought reached a sufficiently high level of generalization/abstraction) and a social origin (once society developed a division of labor into mental and manual labor and split into classes). Among the options, only &quot;Society&quot; matches. Cross-checked against sibling deck (n26, n36), same answer.</p></div><div class=\"ml-vi\"><p>Triết học ra đời từ hai nguồn gốc: nguồn gốc nhận thức và nguồn gốc xã hội. Trong các phương án, chỉ &quot;Xã hội&quot; khớp với cặp nguồn gốc này. Đã đối chiếu khớp với đề song sinh (câu 26, 36).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Philosophy arose from two origins: an epistemological origin (once human thought reached a sufficiently high level of generalization/abstraction) and a social origin (once society developed a division of labor into mental and manual labor and split into classes). Among the options, only &quot;Society&quot; matches. </p></div><div class=\"ml-vi\"><p>Triết học ra đời từ hai nguồn gốc: nguồn gốc nhận thức và nguồn gốc xã hội. Trong các phương án, chỉ &quot;Xã hội&quot; khớp với cặp nguồn gốc này. Đã đối chiếu khớp với đề song sinh (câu 26, 36).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -160,7 +160,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Immanuel Kant (1724-1804), founder of German classical philosophy, was active exactly in the 18th-19th century transition and is commonly described as a philosophical genius. Heraclitus and Socrates belong to ancient Greece, not this era. Cross-checked against sibling deck (n2), same answer.</p></div><div class=\"ml-vi\"><p>Immanuel Kant (1724-1804), người sáng lập triết học cổ điển Đức, hoạt động đúng vào giai đoạn giao thời thế kỷ XVIII-XIX và thường được gọi là thiên tài triết học. Heraclitus và Socrates thuộc Hy Lạp cổ đại, không khớp mốc thời gian. Đã đối chiếu khớp với đề song sinh (câu 2).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Immanuel Kant (1724-1804), founder of German classical philosophy, was active exactly in the 18th-19th century transition and is commonly described as a philosophical genius. Heraclitus and Socrates belong to ancient Greece, not this era. </p></div><div class=\"ml-vi\"><p>Immanuel Kant (1724-1804), người sáng lập triết học cổ điển Đức, hoạt động đúng vào giai đoạn giao thời thế kỷ XVIII-XIX và thường được gọi là thiên tài triết học. Heraclitus và Socrates thuộc Hy Lạp cổ đại, không khớp mốc thời gian. Đã đối chiếu khớp với đề song sinh (câu 2).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -184,7 +184,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Marxism-Leninism is a unified system of three components — philosophy, political economy, and scientific socialism — with Marxist-Leninist philosophy providing the foundational worldview and methodology for the other two. Cross-checked against sibling deck (n49), same answer.</p></div><div class=\"ml-vi\"><p>Chủ nghĩa Mác - Lênin là một hệ thống thống nhất gồm ba bộ phận cấu thành - triết học, kinh tế chính trị, chủ nghĩa xã hội khoa học - trong đó triết học Mác - Lênin đóng vai trò thế giới quan và phương pháp luận nền tảng cho hai bộ phận còn lại. Đã đối chiếu khớp với đề song sinh (câu 49).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Marxism-Leninism is a unified system of three components — philosophy, political economy, and scientific socialism — with Marxist-Leninist philosophy providing the foundational worldview and methodology for the other two. </p></div><div class=\"ml-vi\"><p>Chủ nghĩa Mác - Lênin là một hệ thống thống nhất gồm ba bộ phận cấu thành - triết học, kinh tế chính trị, chủ nghĩa xã hội khoa học - trong đó triết học Mác - Lênin đóng vai trò thế giới quan và phương pháp luận nền tảng cho hai bộ phận còn lại. Đã đối chiếu khớp với đề song sinh (câu 49).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -280,7 +280,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The philosophical category &quot;matter&quot; is an abstraction denoting the whole of objective reality — infinite, eternal, uncreated and indestructible. A table or chair, being a finite, concrete, perishable object, is only one specific manifestation (a concrete form) of matter, not identical with the philosophical category of matter itself. Note this question&#39;s exact wording (&quot;với tư cách là một phạm trù triết học&quot;) differs from a similarly-worded sibling question that lacks this qualifier and answers &quot;Yes&quot; — that distinction is the deciding factor here.</p></div><div class=\"ml-vi\"><p>Phạm trù triết học &quot;vật chất&quot; là một khái niệm khái quát, chỉ toàn bộ thực tại khách quan - vô hạn, vĩnh viễn, không do ai sáng tạo và không bị tiêu diệt. Cái bàn, cái ghế là những vật thể hữu hạn, cụ thể, có sinh có diệt, nên chỉ là MỘT DẠNG CỤ THỂ của vật chất, không đồng nhất với phạm trù triết học &quot;vật chất&quot; nói chung. Câu hỏi này có cụm từ &quot;với tư cách là một phạm trù triết học&quot; — khác với một câu hỏi tương tự (không có cụm từ này) trong đề song sinh trả lời &quot;Có&quot; — chính sự khác biệt về cách hỏi này quyết định đáp án ở đây.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The philosophical category &quot;matter&quot; is an abstraction denoting the whole of objective reality — infinite, eternal, uncreated and indestructible. A table or chair, being a finite, concrete, perishable object, is only one specific manifestation (a concrete form) of matter, not identical with the philosophical category of matter itself. </p></div><div class=\"ml-vi\"><p>Phạm trù triết học &quot;vật chất&quot; là một khái niệm khái quát, chỉ toàn bộ thực tại khách quan - vô hạn, vĩnh viễn, không do ai sáng tạo và không bị tiêu diệt. Cái bàn, cái ghế là những vật thể hữu hạn, cụ thể, có sinh có diệt, nên chỉ là MỘT DẠNG CỤ THỂ của vật chất, không đồng nhất với phạm trù triết học &quot;vật chất&quot; nói chung. Câu hỏi này có cụm từ &quot;với tư cách là một phạm trù triết học&quot; — khác với một câu hỏi tương tự (không có cụm từ này) trong đề song sinh trả lời &quot;Có&quot; — chính sự khác biệt về cách hỏi này quyết định đáp án ở đây.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -448,7 +448,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The comprehensive viewpoint requires examining all aspects and relationships of a thing while correctly identifying the position and role of each — thereby opposing eclecticism (combining aspects without principle) and sophistry (substituting the non-essential for the essential). Cross-checked against sibling deck (n41), same answer.</p></div><div class=\"ml-vi\"><p>Quan điểm toàn diện đòi hỏi xem xét tất cả các mặt, các mối liên hệ của sự vật, đồng thời xác định đúng vị trí, vai trò của từng mối liên hệ - qua đó chống lại chủ nghĩa chiết trung (kết hợp vô nguyên tắc các mặt) và thuật ngụy biện (đánh tráo cái cơ bản thành cái không cơ bản). Đã đối chiếu khớp với đề song sinh (câu 41).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The comprehensive viewpoint requires examining all aspects and relationships of a thing while correctly identifying the position and role of each — thereby opposing eclecticism (combining aspects without principle) and sophistry (substituting the non-essential for the essential). </p></div><div class=\"ml-vi\"><p>Quan điểm toàn diện đòi hỏi xem xét tất cả các mặt, các mối liên hệ của sự vật, đồng thời xác định đúng vị trí, vai trò của từng mối liên hệ - qua đó chống lại chủ nghĩa chiết trung (kết hợp vô nguyên tắc các mặt) và thuật ngụy biện (đánh tráo cái cơ bản thành cái không cơ bản). Đã đối chiếu khớp với đề song sinh (câu 41).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -761,7 +761,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Historical materialism distinguishes three basic types of production in society: material production, spiritual production, and the production/reproduction of human beings themselves. Cross-checked against sibling deck (n19), same answer.</p></div><div class=\"ml-vi\"><p>Chủ nghĩa duy vật lịch sử phân biệt ba loại hình sản xuất cơ bản của xã hội: sản xuất vật chất, sản xuất tinh thần và sản xuất ra bản thân con người. Đã đối chiếu khớp với đề song sinh (câu 19).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Historical materialism distinguishes three basic types of production in society: material production, spiritual production, and the production/reproduction of human beings themselves. </p></div><div class=\"ml-vi\"><p>Chủ nghĩa duy vật lịch sử phân biệt ba loại hình sản xuất cơ bản của xã hội: sản xuất vật chất, sản xuất tinh thần và sản xuất ra bản thân con người. Đã đối chiếu khớp với đề song sinh (câu 19).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1121,7 +1121,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>In the process of material production, people necessarily relate not only to nature but to one another — this is the relations of production, an economic-material relationship among people, existing objectively and independent of subjective will. Cross-checked against sibling deck (n32, n56), same answer.</p></div><div class=\"ml-vi\"><p>Trong quá trình sản xuất vật chất, con người không chỉ quan hệ với tự nhiên mà tất yếu phải quan hệ với nhau - đó là quan hệ sản xuất, một quan hệ kinh tế - vật chất giữa người với người, tồn tại khách quan không phụ thuộc ý muốn chủ quan. Đã đối chiếu khớp với đề song sinh (câu 32, 56).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In the process of material production, people necessarily relate not only to nature but to one another — this is the relations of production, an economic-material relationship among people, existing objectively and independent of subjective will. </p></div><div class=\"ml-vi\"><p>Trong quá trình sản xuất vật chất, con người không chỉ quan hệ với tự nhiên mà tất yếu phải quan hệ với nhau - đó là quan hệ sản xuất, một quan hệ kinh tế - vật chất giữa người với người, tồn tại khách quan không phụ thuộc ý muốn chủ quan. Đã đối chiếu khớp với đề song sinh (câu 32, 56).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1193,7 +1193,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The basic core of the popular masses is the laboring people who produce material and spiritual wealth for society. Cross-checked against multiple copies of this exact question across sibling decks, same answer.</p></div><div class=\"ml-vi\"><p>Hạt nhân cơ bản của quần chúng nhân dân là những người lao động sản xuất ra của cải vật chất và tinh thần cho xã hội. Đã đối chiếu khớp với nhiều bản sao của câu hỏi này trong các đề song sinh, cùng đáp án.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The basic core of the popular masses is the laboring people who produce material and spiritual wealth for society. </p></div><div class=\"ml-vi\"><p>Hạt nhân cơ bản của quần chúng nhân dân là những người lao động sản xuất ra của cải vật chất và tinh thần cho xã hội. Đã đối chiếu khớp với nhiều bản sao của câu hỏi này trong các đề song sinh, cùng đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1289,7 +1289,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The metaphysical viewpoint treats negation as total, clean-sweep destruction, ending continuity and development entirely, unlike dialectical negation, which preserves and carries forward the positive elements of the old within the new (a key aspect of the law of negation of the negation). Cross-checked against sibling deck (n13), same answer.</p></div><div class=\"ml-vi\"><p>Quan điểm siêu hình xem phủ định là sự phủ định sạch trơn, chấm dứt hoàn toàn tính kế thừa và phát triển, khác với phủ định biện chứng (có kế thừa, phát huy những yếu tố tích cực của cái cũ trong cái mới - một nội dung quan trọng của quy luật phủ định của phủ định). Đã đối chiếu khớp với đề song sinh (câu 13).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The metaphysical viewpoint treats negation as total, clean-sweep destruction, ending continuity and development entirely, unlike dialectical negation, which preserves and carries forward the positive elements of the old within the new (a key aspect of the law of negation of the negation). </p></div><div class=\"ml-vi\"><p>Quan điểm siêu hình xem phủ định là sự phủ định sạch trơn, chấm dứt hoàn toàn tính kế thừa và phát triển, khác với phủ định biện chứng (có kế thừa, phát huy những yếu tố tích cực của cái cũ trong cái mới - một nội dung quan trọng của quy luật phủ định của phủ định). Đã đối chiếu khớp với đề song sinh (câu 13).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1361,7 +1361,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Consciousness reflects objective reality in an active, creative way — the same objective image (a cloud) is filtered through each person&#39;s own experience and associations, producing different subjective impressions. Cross-checked against sibling deck (n14), same answer.</p></div><div class=\"ml-vi\"><p>Ý thức phản ánh hiện thực khách quan một cách năng động, sáng tạo - cùng một hình ảnh khách quan (đám mây) nhưng qua lăng kính kinh nghiệm, liên tưởng riêng của từng người mà cho ra những hình dung chủ quan khác nhau. Đã đối chiếu khớp với đề song sinh (câu 14).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Consciousness reflects objective reality in an active, creative way — the same objective image (a cloud) is filtered through each person&#39;s own experience and associations, producing different subjective impressions. </p></div><div class=\"ml-vi\"><p>Ý thức phản ánh hiện thực khách quan một cách năng động, sáng tạo - cùng một hình ảnh khách quan (đám mây) nhưng qua lăng kính kinh nghiệm, liên tưởng riêng của từng người mà cho ra những hình dung chủ quan khác nhau. Đã đối chiếu khớp với đề song sinh (câu 14).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1385,7 +1385,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The comprehensive viewpoint requires examining a person within the totality of their relationships with other people and factors that influence their development, avoiding one-sidedness. Cross-checked against sibling deck (n13, n28), same answer.</p></div><div class=\"ml-vi\"><p>Quan điểm toàn diện đòi hỏi xem xét con người trong tổng thể các mối quan hệ với người khác, với các yếu tố ảnh hưởng đến sự phát triển của họ, tránh phiến diện. Đã đối chiếu khớp với đề song sinh (câu 13, 28).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The comprehensive viewpoint requires examining a person within the totality of their relationships with other people and factors that influence their development, avoiding one-sidedness. </p></div><div class=\"ml-vi\"><p>Quan điểm toàn diện đòi hỏi xem xét con người trong tổng thể các mối quan hệ với người khác, với các yếu tố ảnh hưởng đến sự phát triển của họ, tránh phiến diện. Đã đối chiếu khớp với đề song sinh (câu 13, 28).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1457,7 +1457,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The law of relations of production corresponding to the level of development of the productive forces is explicitly identified in the curriculum as the most fundamental law governing the movement and development of socio-economic formations; the base-superstructure dialectic and the natural-historical character of social development are consequences/related theses, not themselves &quot;the most fundamental law.&quot; Cross-checked against sibling deck (n35), same underlying concept.</p></div><div class=\"ml-vi\"><p>Quy luật quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất được giáo trình xác định là quy luật cơ bản nhất chi phối sự vận động, phát triển của các hình thái kinh tế - xã hội; biện chứng cơ sở hạ tầng - kiến trúc thượng tầng và tính chất lịch sử - tự nhiên là các hệ quả/luận điểm liên quan, không phải bản thân &quot;quy luật cơ bản nhất&quot;. Đã đối chiếu khớp về nội dung với đề song sinh (câu 35).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The law of relations of production corresponding to the level of development of the productive forces is explicitly identified in the curriculum as the most fundamental law governing the movement and development of socio-economic formations; the base-superstructure dialectic and the natural-historical character of social development are consequences/related theses, not themselves &quot;the most fundamental law.&quot; </p></div><div class=\"ml-vi\"><p>Quy luật quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất được giáo trình xác định là quy luật cơ bản nhất chi phối sự vận động, phát triển của các hình thái kinh tế - xã hội; biện chứng cơ sở hạ tầng - kiến trúc thượng tầng và tính chất lịch sử - tự nhiên là các hệ quả/luận điểm liên quan, không phải bản thân &quot;quy luật cơ bản nhất&quot;. Đã đối chiếu khớp về nội dung với đề song sinh (câu 35).</p></div>"
         }
       ]
     }

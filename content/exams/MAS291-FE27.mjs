@@ -43,7 +43,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is a geometric random variable $X$ = number of the interview at which the first success occurs, with $p=0.3$. Appointing the third person means the first two interviews fail and the third succeeds: $P(X=3)=(1-p)^{2}p=(0.7)^{2}(0.3)=0.49\\times0.3=0.147$. (Note: the checkmark visible in the source screenshot sits on D = 0.739, which is a previous student&#39;s wrong answer — $0.739$ is not produced by any correct computation here.)</p></div><div class=\"ml-vi\"><p>Đây là biến ngẫu nhiên hình học $X$ = số thứ tự lần phỏng vấn xảy ra thành công đầu tiên, với $p=0{,}3$. Tuyển người thứ ba nghĩa là hai lần đầu trượt, lần thứ ba đạt: $P(X=3)=(1-p)^{2}p=(0{,}7)^{2}(0{,}3)=0{,}147$. (Lưu ý: dấu tick trong ảnh gốc nằm ở D = 0,739 — đó là đáp án SAI của một thí sinh trước.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This is a geometric random variable $X$ = number of the interview at which the first success occurs, with $p=0.3$. Appointing the third person means the first two interviews fail and the third succeeds: $P(X=3)=(1-p)^{2}p=(0.7)^{2}(0.3)=0.49\\times0.3=0.147$. </p></div><div class=\"ml-vi\"><p>Đây là biến ngẫu nhiên hình học $X$ = số thứ tự lần phỏng vấn xảy ra thành công đầu tiên, với $p=0{,}3$. Tuyển người thứ ba nghĩa là hai lần đầu trượt, lần thứ ba đạt: $P(X=3)=(1-p)^{2}p=(0{,}7)^{2}(0{,}3)=0{,}147$. </p></div>"
         },
         {
           "kind": "MCQ",

@@ -334,7 +334,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Objective dialectics (the dialectical movement of the objective world) is primary; subjective dialectics (dialectical thinking) is its reflection in the human mind. Note: option B is transcribed verbatim from the source image, which appears to contain a repeated phrase (&#39;subjective dialectics&#39; twice) — likely a typo in the original for &#39;objective dialectics&#39;.</p></div><div class=\"ml-vi\"><p>Biện chứng khách quan là cái có trước, quyết định; biện chứng chủ quan (tư duy biện chứng) là sự phản ánh biện chứng khách quan vào đầu óc con người. Lưu ý: phương án B được chép nguyên văn từ ảnh gốc, trong đó có vẻ lặp từ &#39;biện chứng chủ quan&#39; hai lần — nhiều khả năng là lỗi đánh máy của đề gốc, ý đúng phải là &#39;biện chứng khách quan&#39;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Objective dialectics (the dialectical movement of the objective world) is primary; subjective dialectics (dialectical thinking) is its reflection in the human mind. </p></div><div class=\"ml-vi\"><p>Biện chứng khách quan là cái có trước, quyết định; biện chứng chủ quan (tư duy biện chứng) là sự phản ánh biện chứng khách quan vào đầu óc con người. </p></div>"
         },
         {
           "kind": "MCQ",

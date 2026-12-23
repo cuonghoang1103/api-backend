@@ -1,0 +1,168 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-8-1-requests-httpx",
+  "lesson": {
+    "course": "python",
+    "slug": "py-8-1-requests-httpx"
+  },
+  "exercises": [
+    {
+      "title": "Orders of a city, checked",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "httpx",
+        "pydantic",
+        "raise from"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p><code>fake.py</code> contains a client with a false partner behind it; nothing leaves your browser. Write the function that turns his answers into clean objects or into <strong>one</strong> kind of error.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>load_orders(client, city)</code> calls <code>/orders</code> with the query <code>city</code> and returns a list of <code>Order</code> (Pydantic model with <code>code</code> = <code>SM-</code> plus digits, <code>city</code>, <code>amount</code> above 0).</li>\n  <li>Every trouble becomes a <code>PartnerError</code>: <code>status 503</code> for a bad status, <code>no answer</code> if the connection fails, <code>not what was agreed</code> if the content is no list of good orders. The first error stays as the cause.</li>\n  <li>City names with spaces or <code>&amp;</code> must arrive unharmed.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>fake.py</code> có một client với đối tác giả phía sau; không có gì rời khỏi trình duyệt của bạn. Hãy viết hàm biến câu trả lời của họ thành đối tượng sạch, hoặc thành <strong>một</strong> loại lỗi duy nhất.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>load_orders(client, city)</code> gọi <code>/orders</code> với tham số <code>city</code> và trả về list <code>Order</code> (model Pydantic có <code>code</code> = <code>SM-</code> cộng chữ số, <code>city</code>, <code>amount</code> lớn hơn 0).</li>\n  <li>Mọi rắc rối thành <code>PartnerError</code>: <code>status 503</code> khi mã trạng thái xấu, <code>no answer</code> khi không kết nối được, <code>not what was agreed</code> khi nội dung không phải list các đơn tốt. Lỗi đầu tiên được giữ làm nguyên nhân.</li>\n  <li>Tên thành phố có dấu cách hoặc <code>&amp;</code> phải tới nơi nguyên vẹn.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from fake import make_client\n[(o.code, o.amount) for o in load_orders(make_client(), \"HN\")]",
+          "output": "[('SM-1', 5000), ('SM-3', 9000)]"
+        },
+        {
+          "input": "from fake import make_client\nload_orders(make_client(), \"down\")",
+          "output": "PartnerError"
+        },
+        {
+          "input": "from fake import make_client\nload_orders(make_client(), \"moving\")",
+          "output": "PartnerError"
+        }
+      ],
+      "hintsJson": [
+        "<code>client.get(\"/orders\", params={\"city\": city}).raise_for_status()</code>",
+        "<code>TypeAdapter(list[Order]).validate_json(answer.content)</code> reads and checks in one step.|||<code>TypeAdapter(list[Order]).validate_json(answer.content)</code> đọc và kiểm trong một bước.",
+        "Three <code>except</code> branches, each with <code>raise PartnerError(…) from e</code>.|||Ba nhánh <code>except</code>, nhánh nào cũng <code>raise PartnerError(…) from e</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "class PartnerError(Exception):\n    pass\n\n\ndef load_orders(client, city):\n    return client.get(f\"/orders?city={city}\").json()\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import httpx\nfrom pydantic import BaseModel, Field, TypeAdapter, ValidationError\n\n\nclass PartnerError(Exception):\n    pass\n\n\nclass Order(BaseModel):\n    code: str = Field(pattern=r\"^SM-\\d+$\")\n    city: str\n    amount: int = Field(gt=0)\n\n\nORDERS = TypeAdapter(list[Order])\n\n\ndef load_orders(client, city):\n    try:\n        answer = client.get(\"/orders\", params={\"city\": city}).raise_for_status()\n        return ORDERS.validate_json(answer.content)\n    except httpx.HTTPStatusError as e:\n        raise PartnerError(f\"status {e.response.status_code}\") from e\n    except httpx.TransportError as e:\n        raise PartnerError(\"no answer\") from e\n    except ValidationError as e:\n        raise PartnerError(\"not what was agreed\") from e\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The rest of the program knows <code>Order</code> and <code>PartnerError</code>, and nothing of httpx, JSON or status codes. When the partner changes something, you repair one function.</p>",
+      "solutionExplanationHtmlVi": "<p>Phần còn lại của chương trình chỉ biết <code>Order</code> và <code>PartnerError</code>, không biết gì về httpx, JSON hay mã trạng thái. Đối tác đổi gì đó thì bạn chỉ sửa một hàm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "goi": [
+          "httpx",
+          "pydantic"
+        ],
+        "tepDe": {
+          "fake.py": "import httpx\n\nORDERS = [\n    {\"code\": \"SM-1\", \"city\": \"HN\", \"amount\": 5000},\n    {\"code\": \"SM-2\", \"city\": \"DN\", \"amount\": 7000},\n    {\"code\": \"SM-3\", \"city\": \"HN\", \"amount\": 9000},\n]\nasked = []\n\n\ndef answer(request):\n    asked.append(str(request.url))\n    city = request.url.params.get(\"city\")\n    if request.url.path != \"/orders\":\n        return httpx.Response(404, json={\"error\": \"not here\"})\n    if city == \"down\":\n        return httpx.Response(503, text=\"<h1>Sorry</h1>\")\n    if city == \"moving\":\n        return httpx.Response(200, text=\"<h1>We are moving house</h1>\")\n    if city == \"odd\":\n        return httpx.Response(200, json=[{\"code\": \"SM-9\", \"city\": \"odd\", \"amount\": -1}])\n    return httpx.Response(200, json=[o for o in ORDERS if o[\"city\"] == city])\n\n\ndef make_client():\n    transport = httpx.MockTransport(answer)\n    return httpx.Client(transport=transport, base_url=\"https://partner.example\")\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "[(o.code, o.amount) for o in load_orders(make_client(), \"HN\")]",
+            "goi": "[(o.code, o.amount) for o in load_orders(make_client(), \"HN\")]",
+            "truoc": "from fake import make_client",
+            "mongDoi": "[('SM-1', 5000), ('SM-3', 9000)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a 503",
+              "vi": "mã 503"
+            },
+            "goi": "load_orders(make_client(), \"down\")",
+            "truoc": "from fake import make_client",
+            "nem": "PartnerError",
+            "chua": "^status 503$"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "200, but HTML",
+              "vi": "200 nhưng là HTML"
+            },
+            "goi": "load_orders(make_client(), \"moving\")",
+            "truoc": "from fake import make_client",
+            "nem": "PartnerError",
+            "chua": "^not what was agreed$"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a negative amount",
+              "vi": "số tiền âm"
+            },
+            "goi": "load_orders(make_client(), \"odd\")",
+            "truoc": "from fake import make_client",
+            "nem": "PartnerError",
+            "chua": "agreed",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no connection",
+              "vi": "không kết nối được"
+            },
+            "goi": "load_orders(dead, \"HN\")",
+            "truoc": "import httpx\ndef broken(request):\n    raise httpx.ConnectError(\"refused\")\ndead = httpx.Client(transport=httpx.MockTransport(broken), base_url=\"https://x.example\")",
+            "nem": "PartnerError",
+            "chua": "^no answer$",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "spaces, & and Vietnamese letters",
+              "vi": "dấu cách, & và chữ Việt"
+            },
+            "goi": "(load_orders(make_client(), \"Hà Nội & co\"), httpx.URL(asked[-1]).params[\"city\"])",
+            "truoc": "import httpx\nfrom fake import make_client, asked",
+            "mongDoi": "([], 'Hà Nội & co')",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the cause is kept",
+              "vi": "giữ nguyên nhân"
+            },
+            "goi": "cause",
+            "truoc": "from fake import make_client\ntry:\n    load_orders(make_client(), \"down\")\nexcept PartnerError as e:\n    cause = type(e.__cause__).__name__",
+            "an": true,
+            "mongDoi": "'HTTPStatusError'"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>except Exception</code>: a typing mistake of your own is then a “partner error”.|||<code>except Exception</code>: lỗi gõ sai của chính bạn cũng thành “lỗi đối tác”."
+        },
+        {
+          "loi": "An f-string for the address: <code>Hà Nội &amp; co</code> becomes the city <code>Hà Nội </code> and a parameter <code> co</code>.|||Ghép địa chỉ bằng f-string: <code>Hà Nội &amp; co</code> thành thành phố <code>Hà Nội </code> và một tham số <code> co</code>."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

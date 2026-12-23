@@ -21,6 +21,7 @@ import { deleteByUrls } from '../storage/uploadService.js';
 import { getAcceptedFriendIds } from './friend.service.js';
 import { logger } from '../utils/logger.js';
 import { moKhoaNhac, moKhoaNhacMot, nhacChoBaiViet } from './nhac/nhacBaiViet.js';
+import { batHieuUng, tinhMuc } from './nguoiDung/mucHoSo.js';
 import { damBaoMfaAdmin, type MfaClaims } from './mfa/adminMfa.js';
 
 // ─── Huy hiệu PRO trên bình luận (13/09/2026) ─────────────────────────────
@@ -38,7 +39,7 @@ import { damBaoMfaAdmin, type MfaClaims } from './mfa/adminMfa.js';
 // đều đeo nhãn PRO và nhãn đó mất ý nghĩa "người đã trả tiền".
 const CHON_TAC_GIA = {
   id: true, username: true, fullName: true, avatarUrl: true,
-  isPro: true, proExpiresAt: true,
+  isPro: true, proExpiresAt: true, preferences: true,
 } as const;
 
 /** Pro CÒN HẠN hay không. `proExpiresAt = null` khi isPro = vĩnh viễn. */
@@ -48,10 +49,10 @@ function proConHan(u: { isPro?: boolean | null; proExpiresAt?: Date | null } | n
 }
 
 /** Bỏ cột nội bộ, chỉ để lại cờ `isPro` cho client. */
-function tacGiaCongKhai<T extends { isPro?: boolean | null; proExpiresAt?: Date | null }>(u: T | null | undefined) {
+function tacGiaCongKhai<T extends { isPro?: boolean | null; proExpiresAt?: Date | null; preferences?: unknown }>(u: T | null | undefined) {
   if (!u) return u;
-  const { proExpiresAt: _bo, ...con } = u as T & { proExpiresAt?: Date | null };
-  return { ...con, isPro: proConHan(u) };
+  const { proExpiresAt: _bo, preferences: _tuyChon, ...con } = u as T & { proExpiresAt?: Date | null; preferences?: unknown };
+  return { ...con, isPro: proConHan(u), ...tinhMuc({ isPro: u.isPro, proExpiresAt: u.proExpiresAt, hieuUng: batHieuUng(u.preferences) }) };
 }
 
 // ─── Access control: post visibility ─────────────────────────────
@@ -726,6 +727,7 @@ export async function updatePost(postId: number, userId: number, data: {
 
   return {
     ...updated,
+    author: tacGiaCongKhai(updated.author),
     postMusic: null, // không trả dòng Song thô (có link R2) — giao diện chỉ cần nội dung vừa sửa
     likesCount: updated._count.likes,
     commentsCount: updated._count.comments,
@@ -1720,6 +1722,7 @@ export async function updateComment(commentId: number, userId: number, content: 
 
   return {
     ...updated,
+    user: tacGiaCongKhai(updated.user),
     likesCount: updated._count.likes,
   };
 }
@@ -1799,6 +1802,7 @@ export async function getSavedPosts(userId: number, folder?: string, cursor?: nu
     savedAt: s.createdAt,
     post: {
       ...s.post,
+      author: tacGiaCongKhai(s.post.author),
       likesCount: s.post._count?.likes ?? 0,
       commentsCount: s.post._count?.comments ?? 0,
       savesCount: s.post._count?.saves ?? 0,

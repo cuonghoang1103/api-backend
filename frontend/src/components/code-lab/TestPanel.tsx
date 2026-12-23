@@ -89,6 +89,7 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
   useEffect(() => { if (st.dang || st.loi) setTab('kq'); }, [st.dang, st.loi]);
 
   // mutation (01/11/2026): "đạt" = bộ test xanh với code đúng + diệt ≥ ngưỡng đột biến; loại khác: mọi kiểm đạt
+  const laPy = tj?.loai === 'py';
   const laMut = tj?.loai === 'mutation';
   const mut = laMut && st.ketQua ? demDotBien(tj, st.ketQua) : null;
   const tatCaDat = !!st.ketQua && st.tong > 0 && (laMut ? chapNhan(tj, st.ketQua) : st.dat === st.tong);
@@ -116,7 +117,7 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
           {mau.length === 0 && <p className="cl-tp-empty">Đề này không có kiểm mẫu — mọi kiểm chạy khi Nộp.</p>}
           <ol className="cl-tp-list">
             {mau.map((k, idx) => {
-              const loiGoi = laDuLieu ? null : loiGoiDep(k, (tj?.daNgon as { ham?: string } | undefined)?.ham);
+              const loiGoi = laDuLieu ? null : laPy ? (typeof k.goi === 'string' ? [k.truoc, k.goi].filter(Boolean).join('\n') : null) : loiGoiDep(k, (tj?.daNgon as { ham?: string } | undefined)?.ham);
               const duLieu = laDuLieu ? moTaDuLieu(k, tenThamSo) : null;
               const du = k.du as { mong?: unknown; sinh?: unknown } | undefined;
               return (
@@ -125,7 +126,16 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
                   {loiGoi && (
                     <dl className="cl-tp-io">
                       <div><dt>Gọi</dt><dd><code>{loiGoi}</code></dd></div>
-                      {k.mongDoi !== undefined && <div><dt>Mong đợi</dt><dd><code>{ngan(k.mongDoi)}</code></dd></div>}
+                      {k.mongDoi !== undefined && <div><dt>Mong đợi</dt><dd><code>{laPy ? String(k.mongDoi) : ngan(k.mongDoi)}</code></dd></div>}
+                      {laPy && typeof k.nem === 'string' && <div><dt>Mong đợi</dt><dd><code>báo lỗi {k.nem}</code></dd></div>}
+                    </dl>
+                  )}
+                  {/* py: kiểm chạy cả chương trình ⇒ chữ gõ vào + đối số + chữ phải in ra */}
+                  {laPy && k.kiem === 'chay' && (
+                    <dl className="cl-tp-io">
+                      {typeof k.nhap === 'string' && k.nhap !== '' && <div><dt>Gõ vào</dt><dd><code>{k.nhap}</code></dd></div>}
+                      {Array.isArray(k.doiSo) && k.doiSo.length > 0 && <div><dt>Đối số</dt><dd><code>{k.doiSo.map(String).join(' ')}</code></dd></div>}
+                      {typeof k.mongDoi === 'string' && <div><dt>In ra</dt><dd><code>{k.mongDoi}</code></dd></div>}
                     </dl>
                   )}
                   {duLieu && (

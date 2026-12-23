@@ -65,7 +65,7 @@ export function usePlayerBridge(p: Player) {
   const bus = useLabBus();
   useLabBridge('player', { i: p.i, total: p.total, playing: p.playing, atEnd: p.atEnd, speed: p.speed }, {
     step: () => p.next(), back: () => p.prev(), reset: () => p.reset(),
-    play: () => { if (p.atEnd) p.setI(0); p.setPlaying(true); }, pause: () => p.setPlaying(false),
+    toggle: () => p.toggle(), play: () => { if (p.atEnd) p.setI(0); p.setPlaying(true); }, pause: () => p.setPlaying(false),
     seek: (v) => { p.setPlaying(false); p.setI(Number(v)); }, end: () => { p.setPlaying(false); p.setI(p.total - 1); },
     speed: (v) => p.setSpeed(Number(v)),
   });
@@ -120,10 +120,31 @@ export function Kpi({ k, v, tone }: { k: string; v: ReactNode; tone?: 'ok' | 'ba
   return <div className={cx(s.kpi, tone && s[tone])}><div className={s.k}>{k}</div><div className={s.v}>{v}</div></div>;
 }
 
+/**
+ * Phím tắt cho mọi mô phỏng, khi con trỏ bàn phím đang ở trong khung: ← → lùi/tới một bước, Space chạy/dừng, Home về đầu, End tới cuối.
+ * Ô nhập, danh sách chọn và thanh trượt giữ phím của chính nó; nút bấm giữ Space.
+ */
+export function phimLab(e: { key: string; target: EventTarget; defaultPrevented: boolean; ctrlKey: boolean; metaKey: boolean; altKey: boolean }): string | null {
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return null;
+  const t = (e.target as HTMLElement).closest?.('input, select, textarea, button, a, [contenteditable="true"], [role="button"], [role="dialog"]') as HTMLElement | null;
+  const a = ({ ArrowRight: 'player.step', ArrowLeft: 'player.back', ' ': 'player.toggle', Home: 'player.reset', End: 'player.end' } as Record<string, string>)[e.key];
+  if (!a || !t) return a ?? null;
+  if (t.tagName === 'BUTTON' && e.key !== ' ') return a;
+  return null;
+}
+
+/** Nút vừa bấm biến mất hoặc bị khoá (vd. nút Bước ở bước cuối) thì tiêu điểm rơi khỏi khung và phím tắt chết: đưa nó về khung. */
+function giuTieuDiem(khung: HTMLElement) {
+  window.setTimeout(() => { const x = document.activeElement as HTMLButtonElement | null; if (!x || x === document.body || (khung.contains(x) && x.disabled)) khung.focus({ preventScroll: true }); }, 0);
+}
+
 export function Frame({ title, sub, badge, children }: { title: string; sub?: string; badge?: string; children: ReactNode }) {
   const chrome = useLabChrome();
+  const bus = useLabBus();
   return (
-    <div ref={chrome?.rootRef} className={cx(s.root, 'not-prose', chrome?.touring && s.touring)} data-os-lab-root="1" data-im="">
+    <div ref={chrome?.rootRef} className={cx(s.root, 'not-prose', chrome?.touring && s.touring)} data-os-lab-root="1" data-im=""
+      tabIndex={-1} onClick={(e) => giuTieuDiem(e.currentTarget)}
+      onKeyDown={(e) => { const a = phimLab(e); if (a && bus?.has(a)) { bus.act(a); e.preventDefault(); giuTieuDiem(e.currentTarget); } }}>
       <div className={s.head} data-tour="head">
         {chrome?.icon && <span className={s.headIcon} aria-hidden>{chrome.icon}</span>}
         <span className={s.headText}>

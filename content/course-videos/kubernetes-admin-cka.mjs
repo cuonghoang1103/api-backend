@@ -7,7 +7,7 @@ export default {
   courseSlug: 'kubernetes-admin-cka',
   defaultVideoTrack: 'VI',
   lessons: {
-    'cka-0-8-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/00-vi-sao-quan-tri-cum/00-01-bat-dau-tai-day-7d1f1ae6.mp4' }, defaultVideoTrack: 'VI'},
+    'cka-0-8-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/00-vi-sao-quan-tri-cum/00-01-bat-dau-tai-day-dcb875b3.mp4' }, defaultVideoTrack: 'VI'},
     'cka-0-9-bat-dau-khi-khong-co': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/00-vi-sao-quan-tri-cum/00-02-bat-dau-khi-khong-co-f94d4162.mp4' }, defaultVideoTrack: 'VI'},
     'cka-0-1-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/00-vi-sao-quan-tri-cum/00-03-dung-lab-b7139659.mp4' }, defaultVideoTrack: 'VI'},
     'cka-2-1-chuan-bi-node': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/02-dung-cum-bang-kubeadm/02-01-chuan-bi-node-f2d1e8be.mp4' }, defaultVideoTrack: 'VI'},
@@ -45,7 +45,7 @@ export default {
     'cka-6-1-mo-hinh-mang': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/06-mang-cua-cum/06-01-mo-hinh-mang-6702f0c1.mp4' }, defaultVideoTrack: 'VI'},
     'cka-13-4-ban-giao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/13-du-an-cuoi-khoa/13-04-ban-giao-eb7c682b.mp4' }, defaultVideoTrack: 'VI'},
     'cka-6-4-service-endpoint': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/06-mang-cua-cum/06-04-service-endpoint-7b0f973b.mp4' }, defaultVideoTrack: 'VI'},
-    'cka-6-5-ingress-gateway-van-hanh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/06-mang-cua-cum/06-05-ingress-gateway-van-hanh-d84db3e2.mp4' }, defaultVideoTrack: 'VI'},
+    'cka-6-5-ingress-gateway-van-hanh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/06-mang-cua-cum/06-05-ingress-gateway-van-hanh-7d773c92.mp4' }, defaultVideoTrack: 'VI'},
     'cka-7-1-scheduler-hoat-dong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/07-lap-lich/07-01-scheduler-hoat-dong-47b3abdb.mp4' }, defaultVideoTrack: 'VI'},
     'cka-7-3-affinity': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/07-lap-lich/07-03-affinity-1bc3ce18.mp4' }, defaultVideoTrack: 'VI'},
     'cka-13-1-dung-cum': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/13-du-an-cuoi-khoa/13-01-dung-cum-0aeb0cf6.mp4' }, defaultVideoTrack: 'VI'},

@@ -103,7 +103,7 @@ export default {
               "text": "(1,1,2,2)|||(1,1,2,2)"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không phải các đáp án trên"
             },
             {
               "text": "(1,1,2,1)|||(1,1,2,1)"
@@ -127,7 +127,7 @@ export default {
               "text": "(1,1,2,2)|||(1,1,2,2)"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không phải các đáp án trên"
             },
             {
               "text": "(1,1,2,1)|||(1,1,2,1)"
@@ -151,13 +151,13 @@ export default {
               "text": "SELECT itemID, itemName, MAX(b1.price) CurrentPrice, MAX(b2.bidPrice) MaxPriceOfBidder\nFROM auction_item i, bid b1, bid b2\nWHERE i.itemID = b1.itemID\nAND i.itemID = b2.itemID\nAND b2.bidderID = @memberID\nGROUP BY itemID, itemName|||SELECT itemID, itemName, MAX(b1.price) CurrentPrice, MAX(b2.bidPrice) MaxPriceOfBidder\nFROM auction_item i, bid b1, bid b2\nWHERE i.itemID = b1.itemID\nAND i.itemID = b2.itemID\nAND b2.bidderID = @memberID\nGROUP BY itemID, itemName"
             },
             {
-              "text": "SELECT itemID, itemName, MAX(b1.price) CurrentPrice, MAX(b2.bidPrice) MaxPriceOfBidder\nFROM auction_item i, bid b1, bid b2\nWHERE i.itemID = b1.itemID\nAND i.itemID = b2.itemID\nAND b1.bidderID = @memberID\n[... rest of option C is cut off at the bottom edge of the source image — cannot verify the remaining line(s), e.g. the GROUP BY clause ...]|||SELECT itemID, itemName, MAX(b1.price) CurrentPrice, MAX(b2.bidPrice) MaxPriceOfBidder\nFROM auction_item i, bid b1, bid b2\nWHERE i.itemID = b1.itemID\nAND i.itemID = b2.itemID\nAND b1.bidderID = @memberID\n[... rest of option C is cut off at the bottom edge of the source image — cannot verify the remaining line(s), e.g. the GROUP BY clause ...]"
+              "text": "<pre><code class=\"language-sql\"><span class=\"hljs-keyword\">SELECT</span> itemID, itemName,\n<span class=\"hljs-built_in\">MAX</span>(b1.price) CurrentPrice,\n<span class=\"hljs-built_in\">MAX</span>(b2.bidPrice) MaxPriceOfBidder\n<span class=\"hljs-keyword\">FROM</span> auction_item i, bid b1, bid b2\n<span class=\"hljs-keyword\">WHERE</span> i.itemID <span class=\"hljs-operator\">=</span> b1.itemID\n<span class=\"hljs-keyword\">AND</span> i.itemID <span class=\"hljs-operator\">=</span> b2.itemID\n<span class=\"hljs-keyword\">AND</span> b1.bidderID <span class=\"hljs-operator\">=</span> <span class=\"hljs-variable\">@memberID</span>\n<span class=\"hljs-keyword\">AND</span> b2.bidderID <span class=\"hljs-operator\">=</span> <span class=\"hljs-variable\">@memberID</span>\n<span class=\"hljs-keyword\">GROUP</span> <span class=\"hljs-keyword\">BY</span> itemID, itemName</code></pre>|||<pre><code class=\"language-sql\"><span class=\"hljs-keyword\">SELECT</span> itemID, itemName,\n<span class=\"hljs-built_in\">MAX</span>(b1.price) CurrentPrice,\n<span class=\"hljs-built_in\">MAX</span>(b2.bidPrice) MaxPriceOfBidder\n<span class=\"hljs-keyword\">FROM</span> auction_item i, bid b1, bid b2\n<span class=\"hljs-keyword\">WHERE</span> i.itemID <span class=\"hljs-operator\">=</span> b1.itemID\n<span class=\"hljs-keyword\">AND</span> i.itemID <span class=\"hljs-operator\">=</span> b2.itemID\n<span class=\"hljs-keyword\">AND</span> b1.bidderID <span class=\"hljs-operator\">=</span> <span class=\"hljs-variable\">@memberID</span>\n<span class=\"hljs-keyword\">AND</span> b2.bidderID <span class=\"hljs-operator\">=</span> <span class=\"hljs-variable\">@memberID</span>\n<span class=\"hljs-keyword\">GROUP</span> <span class=\"hljs-keyword\">BY</span> itemID, itemName</code></pre>"
             }
           ],
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>To get the item&#39;s true CurrentPrice you must aggregate b1 (the &#39;current price&#39; alias) over ALL bidders for that item, unfiltered; to get MaxPriceOfBidder you must filter b2 (the &#39;this bidder&#39; alias) to b2.bidderID=@memberID. Option B does exactly that: b1 is unrestricted (so MAX(b1.price) is the true max over all bids on the item) while b2 is restricted to @memberID. Option A instead restricts b1.bidderID=@memberID, which wrongly limits the &#39;current price&#39; computation to only that member&#39;s own bids. Option C&#39;s text is cut off in the source image before we can fully verify it, but its visible portion is identical to option A&#39;s (same b1.bidderID=@memberID condition), which is the wrong pattern — so B remains the best-supported answer.</p></div><div class=\"ml-vi\"><p>Để tính đúng CurrentPrice của món hàng, phải gộp (MAX) b1 (bí danh &#39;giá hiện tại&#39;) trên TẤT CẢ người đặt giá của món đó, không lọc; để tính MaxPriceOfBidder phải lọc b2 (bí danh &#39;người đặt giá này&#39;) theo b2.bidderID=@memberID. Đáp án B làm đúng như vậy: b1 không bị giới hạn (nên MAX(b1.price) là giá cao nhất thật sự trên món hàng) còn b2 bị giới hạn theo @memberID. Đáp án A lại lọc b1.bidderID=@memberID, khiến việc tính &#39;giá hiện tại&#39; bị giới hạn sai chỉ trong các lượt đặt giá của chính thành viên đó. Phần chữ của đáp án C bị cắt mất ở rìa dưới ảnh nguồn nên không thể xác minh đầy đủ, nhưng phần nhìn thấy được giống hệt đáp án A (cùng điều kiện b1.bidderID=@memberID) — là mẫu sai, nên B vẫn là đáp án có cơ sở tốt nhất.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>To get the item&#39;s true CurrentPrice you must aggregate b1 (the &#39;current price&#39; alias) over ALL bidders for that item, unfiltered; to get MaxPriceOfBidder you must filter b2 (the &#39;this bidder&#39; alias) to b2.bidderID=@memberID. Option B does exactly that: b1 is unrestricted (so MAX(b1.price) is the true max over all bids on the item) while b2 is restricted to @memberID. Option A instead restricts b1.bidderID=@memberID, which wrongly limits the &#39;current price&#39; computation to only that member&#39;s own bids. Option C restricts both b1 and b2 to the same member, so CurrentPrice shrinks to that member&#39;s own highest bid.</p><p>The picture of this question is cut off. The missing text comes from paper D25, question 29, which is the same question.</p></div><div class=\"ml-vi\"><p>Để tính đúng CurrentPrice của món hàng, phải gộp (MAX) b1 (bí danh &#39;giá hiện tại&#39;) trên TẤT CẢ người đặt giá của món đó, không lọc; để tính MaxPriceOfBidder phải lọc b2 (bí danh &#39;người đặt giá này&#39;) theo b2.bidderID=@memberID. Đáp án B làm đúng như vậy: b1 không bị giới hạn (nên MAX(b1.price) là giá cao nhất thật sự trên món hàng) còn b2 bị giới hạn theo @memberID. Đáp án A lại lọc b1.bidderID=@memberID, khiến việc tính &#39;giá hiện tại&#39; bị giới hạn sai chỉ trong các lượt đặt giá của chính thành viên đó. Đáp án C lọc cả b1 lẫn b2 theo cùng một thành viên, nên CurrentPrice chỉ còn là giá cao nhất của riêng người đó.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D25, câu 29, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -275,9 +275,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>B is the literal defining condition of BCNF, so it is unambiguously true. A is false: BCNF only removes redundancy that is detectable from functional dependencies — it does not guarantee the absence of ALL anomalies (e.g. those caused by multivalued dependencies, which need 4NF). Note: C is also a generally true fact (any 2-attribute relation is trivially in BCNF), which makes this question&#39;s options slightly overlapping; B is selected as the primary/defining answer being tested.</p></div><div class=\"ml-vi\"><p>B chính là định nghĩa của BCNF nên chắc chắn đúng. A sai: BCNF chỉ loại bỏ dư thừa phát hiện được từ phụ thuộc hàm — không đảm bảo không còn TẤT CẢ dị thường (ví dụ dị thường do phụ thuộc đa trị (multivalued dependency) thì cần 4NF mới xử lý). Lưu ý: C cũng là một sự thật đúng nói chung (mọi quan hệ 2 thuộc tính luôn thỏa BCNF một cách hiển nhiên), khiến các đáp án hơi chồng lấn nhau; B được chọn vì đó là phát biểu định nghĩa chính đang được kiểm tra.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>All three hold. By definition, the left side of every nontrivial FD in BCNF is a superkey. That removes the redundancy anomalies caused by FDs. A relation with two attributes A and B is always in BCNF, because any nontrivial FD there already has a key on its left side. (Course slides.)</p></div><div class=\"ml-vi\"><p>Cả ba đều đúng. Theo định nghĩa, vế trái của mọi FD không tầm thường trong BCNF là siêu khoá. Nhờ đó hết các dị thường do FD gây ra. Quan hệ hai thuộc tính A, B luôn ở BCNF, vì FD không tầm thường nào cũng đã có khoá ở vế trái. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

@@ -998,16 +998,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE12/q41.png",
           "options": [
             {
-              "text": "equality of true outcomes|||equality of true outcomes"
+              "text": "equality of true outcomes|||cân bằng kết quả thật"
             },
             {
-              "text": "equality of false negatives|||equality of false negatives"
+              "text": "equality of false negatives|||cân bằng âm tính giả"
             },
             {
-              "text": "equality of training data|||equality of training data"
+              "text": "equality of training data|||cân bằng dữ liệu huấn luyện"
             },
             {
-              "text": "equality of prediction bias|||equality of prediction bias"
+              "text": "equality of prediction bias|||cân bằng thiên lệch dự đoán"
             }
           ],
           "correctIndexes": [
@@ -1022,7 +1022,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE12/q42.png",
           "options": [
             {
-              "text": "Focus on cultural values only|||Focus on cultural values only"
+              "text": "Focus on cultural values only|||Chỉ tập trung vào giá trị văn hoá"
             },
             {
               "text": "Maximizing overall happiness|||Maximizing overall happiness"
@@ -1191,16 +1191,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE12/q49.png",
           "options": [
             {
-              "text": "To promote marketing goals|||To promote marketing goals"
+              "text": "To promote marketing goals|||Để thúc đẩy mục tiêu tiếp thị"
             },
             {
-              "text": "To embed ethical principles from the start|||To embed ethical principles from the start"
+              "text": "To embed ethical principles from the start|||Để đưa nguyên tắc đạo đức vào ngay từ đầu"
             },
             {
-              "text": "To allow faster deployment|||To allow faster deployment"
+              "text": "To allow faster deployment|||Để triển khai được nhanh hơn"
             },
             {
-              "text": "To bypass legal requirements|||To bypass legal requirements"
+              "text": "To bypass legal requirements|||Để né các yêu cầu pháp lý"
             }
           ],
           "correctIndexes": [

@@ -673,16 +673,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE15/q28.png",
           "options": [
             {
-              "text": "low cohesion, loose coupling|||low cohesion, loose coupling"
+              "text": "low cohesion, loose coupling|||kết dính thấp (low cohesion), ghép nối lỏng (loose coupling)"
             },
             {
-              "text": "high cohesion, tight coupling|||high cohesion, tight coupling"
+              "text": "high cohesion, tight coupling|||kết dính cao (high cohesion), ghép nối chặt (tight coupling)"
             },
             {
-              "text": "high cohesion, loose coupling|||high cohesion, loose coupling"
+              "text": "high cohesion, loose coupling|||kết dính cao (high cohesion), ghép nối lỏng (loose coupling)"
             },
             {
-              "text": "low cohesion, tight coupling|||low cohesion, tight coupling"
+              "text": "low cohesion, tight coupling|||kết dính thấp (low cohesion), ghép nối chặt (tight coupling)"
             }
           ],
           "correctIndexes": [
@@ -1351,7 +1351,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE15/q56.png",
           "options": [
             {
-              "text": "Classes, Relationships, Interfaces, Attributes|||Classes, Relationships, Interfaces, Attributes"
+              "text": "Classes, Relationships, Interfaces, Attributes|||Lớp, Quan hệ, Giao diện, Thuộc tính"
             },
             {
               "text": "Entities, Relationships, Attributes|||Entities, Relationships, Attributes"
@@ -1360,7 +1360,7 @@ export default {
               "text": "Objects, Messages, Lifelines|||Objects, Messages, Lifelines"
             },
             {
-              "text": "Elements, Connectors, Constraints, Attributes|||Elements, Connectors, Constraints, Attributes"
+              "text": "Elements, Connectors, Constraints, Attributes|||Phần tử, Kết nối (connector), Ràng buộc, Thuộc tính"
             }
           ],
           "correctIndexes": [

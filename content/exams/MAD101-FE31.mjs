@@ -119,9 +119,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            4
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Let L(h) be the minimum leaves of a balanced full binary tree of height h. L(h)=L(h-1)+L(h-2), with L(0)=1, L(1)=2 (Fibonacci-like). L: 1,2,3,5,8,13,21,34,55,89,144 for h=0..10. L(10)=144, which is not among A-D, so the answer is E.</p></div><div class=\"ml-vi\"><p>Gọi L(h) là số lá ít nhất của cây nhị phân đầy đủ cân bằng chiều cao h. Ta có L(h)=L(h-1)+L(h-2), với L(0)=1, L(1)=2 (dạng Fibonacci). Dãy: 1,2,3,5,8,13,21,34,55,89,144 với h=0..10. L(10)=144, không có trong các đáp án A-D nên chọn E.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Balanced means every leaf is at level 10 or level 9. Level 9 is full with $2^9=512$ vertices. To have height 10, at least one of them has two children: $512-1+2=513$ leaves.</p></div><div class=\"ml-vi\"><p>Cân bằng nghĩa là mọi lá nằm ở tầng 10 hoặc tầng 9. Tầng 9 đủ $2^9=512$ đỉnh. Muốn cao 10 thì ít nhất một đỉnh ở đó có hai con: $512-1+2=513$ lá.</p></div>"
         },
         {
           "kind": "MCQ",

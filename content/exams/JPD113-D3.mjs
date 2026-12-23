@@ -232,7 +232,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Without an accompanying picture or additional context, &quot;これは（　）です&quot; (This is ___) can grammatically be completed by any of the four nouns shown. The intended answer most likely depended on an image (e.g. of an object) that is not present in the cropped source, so the correct choice cannot be reliably derived from the text alone; トイレットペーパー is listed as a placeholder best guess.</p></div><div class=\"ml-vi\"><p>Nếu không có hình ảnh hay ngữ cảnh kèm theo, câu &quot;これは（　）です&quot; (Đây là ___) về mặt ngữ pháp có thể hoàn thành bằng cả 4 danh từ trên. Đáp án dự kiến nhiều khả năng phụ thuộc vào một hình ảnh (ví dụ vật thể) không có trong nguồn đã cắt, nên không thể xác định chắc chắn chỉ từ văn bản; トイレットペーパー được chọn tạm làm phỏng đoán tốt nhất.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>これ points at a thing, so the answer must be an object: トイレットペーパー (toilet paper). トイレ (toilet) and スーパー (supermarket) are places, アルバイト (part-time job) is an activity. For a place you say ここ.</p></div><div class=\"ml-vi\"><p>これ chỉ đồ vật, nên đáp án phải là đồ vật: トイレットペーパー (giấy vệ sinh). トイレ (nhà vệ sinh) và スーパー (siêu thị) là nơi chốn, アルバイト (việc làm thêm) là việc. Nói về nơi chốn thì dùng ここ.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -376,7 +376,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The tested grammar is the &quot;material/type の dish&quot; pattern (N1の N2, the same の pattern as かんこくの かばん in Q11), so the intended answer is &quot;ぶたにくの りょうり&quot; (a pork dish). NOTE: option B is transcribed exactly as it appears in the source, where the characters read &quot;ぶたくにの&quot; (く and に swapped) instead of the expected &quot;ぶたにくの&quot; — this looks like a typo in the original exam material. Flagged low-confidence because of this source discrepancy.</p></div><div class=\"ml-vi\"><p>Điểm ngữ pháp được kiểm tra là mẫu &quot;nguyên liệu/loại の món ăn&quot; (N1の N2, giống trợ từ の trong かんこくの かばん ở câu 11), nên đáp án dự kiến là &quot;ぶたにくの りょうり&quot; (món thịt heo). LƯU Ý: đáp án B được chép đúng y như trong nguồn, nơi các ký tự đọc là &quot;ぶたくにの&quot; (く và に bị đảo chỗ) thay vì &quot;ぶたにくの&quot; như mong đợi — có vẻ là lỗi đánh máy trong tài liệu đề gốc. Đánh dấu độ tin cậy thấp vì sai khác này trong nguồn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The tested grammar is the &quot;material/type の dish&quot; pattern (N1の N2, the same の pattern as かんこくの かばん in Q11), so the intended answer is &quot;ぶたにくの りょうり&quot; (a pork dish). Flagged low-confidence because of this source discrepancy.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Điểm ngữ pháp được kiểm tra là mẫu &quot;nguyên liệu/loại の món ăn&quot; (N1の N2, giống trợ từ の trong かんこくの かばん ở câu 11), nên đáp án dự kiến là &quot;ぶたにくの りょうり&quot; (món thịt heo). LƯU Ý: đáp án B được chép đúng y như trong nguồn, nơi các ký tự đọc là &quot;ぶたくにの&quot; (く và に bị đảo chỗ) thay vì &quot;ぶたにくの&quot; như mong đợi — có vẻ là lỗi đánh máy trong tài liệu đề gốc. Đánh dấu độ tin cậy thấp vì sai khác này trong nguồn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

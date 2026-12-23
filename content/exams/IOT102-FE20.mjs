@@ -346,7 +346,7 @@ export default {
               "text": "// comment|||// comment"
             },
             {
-              "text": "both // comment and /* comment */|||both // comment and /* comment */"
+              "text": "both // comment and /* comment */|||cả // comment và /* comment */"
             }
           ],
           "correctIndexes": [
@@ -361,16 +361,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE20/q15.png",
           "options": [
             {
-              "text": "Yes, it can call|||Yes, it can call"
+              "text": "Yes, it can call|||Có, gọi được"
             },
             {
-              "text": "No, it cannot call|||No, it cannot call"
+              "text": "No, it cannot call|||Không, không gọi được"
             },
             {
-              "text": "Yes, it can call but only functions with no return values|||Yes, it can call but only functions with no return values"
+              "text": "Yes, it can call but only functions with no return values|||Có, nhưng chỉ gọi được hàm không có giá trị trả về"
             },
             {
-              "text": "Yes, it can call but only functions with return values|||Yes, it can call but only functions with return values"
+              "text": "Yes, it can call but only functions with return values|||Có, nhưng chỉ gọi được hàm có giá trị trả về"
             }
           ],
           "correctIndexes": [
@@ -385,16 +385,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE20/q16.png",
           "options": [
             {
-              "text": "The Arduino Code follows the Top-Down Procedural ideology|||The Arduino Code follows the Top-Down Procedural ideology"
+              "text": "The Arduino Code follows the Top-Down Procedural ideology|||Code Arduino theo tư tưởng Thủ tục Từ-trên-xuống"
             },
             {
-              "text": "The Arduino Code follows a custom Procedural Ideology|||The Arduino Code follows a custom Procedural Ideology"
+              "text": "The Arduino Code follows a custom Procedural Ideology|||Code Arduino theo tư tưởng Thủ tục tuỳ biến"
             },
             {
-              "text": "The Arduino Code follows the Object-Oriented ideology|||The Arduino Code follows the Object-Oriented ideology"
+              "text": "The Arduino Code follows the Object-Oriented ideology|||Code Arduino theo tư tưởng Hướng đối tượng"
             },
             {
-              "text": "The Arduino Code follows the Bottom-Up Procedural ideology|||The Arduino Code follows the Bottom-Up Procedural ideology"
+              "text": "The Arduino Code follows the Bottom-Up Procedural ideology|||Code Arduino theo tư tưởng Thủ tục Từ-dưới-lên"
             }
           ],
           "correctIndexes": [
@@ -481,16 +481,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE20/q20.png",
           "options": [
             {
-              "text": "To boot up the Arduino|||To boot up the Arduino"
+              "text": "To boot up the Arduino|||Để khởi động Arduino"
             },
             {
-              "text": "To exit any code that is running|||To exit any code that is running"
+              "text": "To exit any code that is running|||Để thoát code đang chạy"
             },
             {
               "text": "To automate functions|||To automate functions"
             },
             {
-              "text": "To make more memory|||To make more memory"
+              "text": "To make more memory|||Để tạo thêm bộ nhớ"
             }
           ],
           "correctIndexes": [
@@ -529,16 +529,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE20/q22.png",
           "options": [
             {
-              "text": "Send a signal to pin 40 on the Arduino board|||Send a signal to pin 40 on the Arduino board"
+              "text": "Send a signal to pin 40 on the Arduino board|||Gửi tín hiệu tới chân 40 trên Arduino"
             },
             {
-              "text": "Send a octal number of 40 through the Serial pins|||Send a octal number of 40 through the Serial pins"
+              "text": "Send a octal number of 40 through the Serial pins|||Gửi số bát phân 40 qua chân Serial"
             },
             {
-              "text": "Send a byte with value 40 through the Serial pins|||Send a byte with value 40 through the Serial pins"
+              "text": "Send a byte with value 40 through the Serial pins|||Gửi một byte có giá trị 40 qua chân Serial"
             },
             {
-              "text": "Send a hexadecimal number of 40 through the Serial pins|||Send a hexadecimal number of 40 through the Serial pins"
+              "text": "Send a hexadecimal number of 40 through the Serial pins|||Gửi số thập lục phân 40 qua chân Serial"
             }
           ],
           "correctIndexes": [
@@ -577,16 +577,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE20/q24.png",
           "options": [
             {
-              "text": "Pulse Code Modulated Signal|||Pulse Code Modulated Signal"
+              "text": "Pulse Code Modulated Signal|||Điều chế mã xung"
             },
             {
               "text": "Frequency Modulated Signal|||Frequency Modulated Signal"
             },
             {
-              "text": "Pulse Width Modulated Signal|||Pulse Width Modulated Signal"
+              "text": "Pulse Width Modulated Signal|||Điều chế độ rộng xung"
             },
             {
-              "text": "Pulse Amplitude Modulated Signal|||Pulse Amplitude Modulated Signal"
+              "text": "Pulse Amplitude Modulated Signal|||Điều chế biên độ xung"
             }
           ],
           "correctIndexes": [
@@ -601,16 +601,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE20/q25.png",
           "options": [
             {
-              "text": "Increase in computer monitor size over time|||Increase in computer monitor size over time"
+              "text": "Increase in computer monitor size over time|||Tăng kích thước màn hình máy tính theo thời gian"
             },
             {
-              "text": "Decrease in computer size over time|||Decrease in computer size over time"
+              "text": "Decrease in computer size over time|||Giảm kích thước máy tính theo thời gian"
             },
             {
-              "text": "Increase in computer performance over time|||Increase in computer performance over time"
+              "text": "Increase in computer performance over time|||Tăng hiệu năng máy tính theo thời gian"
             },
             {
-              "text": "Decrease in computer cost over time|||Decrease in computer cost over time"
+              "text": "Decrease in computer cost over time|||Giảm chi phí máy tính theo thời gian"
             }
           ],
           "correctIndexes": [
@@ -625,16 +625,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE20/q26.png",
           "options": [
             {
-              "text": "It will simplify security measures and reduce the need for big data analysis.|||It will simplify security measures and reduce the need for big data analysis."
+              "text": "It will simplify security measures and reduce the need for big data analysis.|||Đơn giản hoá bảo mật, giảm nhu cầu big data."
             },
             {
-              "text": "It will have no significant impact on employment as most jobs remain unchanged.|||It will have no significant impact on employment as most jobs remain unchanged."
+              "text": "It will have no significant impact on employment as most jobs remain unchanged.|||Không ảnh hưởng đáng kể việc làm."
             },
             {
-              "text": "It could introduce new security challenges, require advanced big data solutions, and potentially disrupt employment.|||It could introduce new security challenges, require advanced big data solutions, and potentially disrupt employment."
+              "text": "It could introduce new security challenges, require advanced big data solutions, and potentially disrupt employment.|||Tạo thách thức bảo mật mới, cần big data tiên tiến, có thể gián đoạn việc làm."
             },
             {
-              "text": "It will lead to reduced complexity in our daily lives and fewer security concerns.|||It will lead to reduced complexity in our daily lives and fewer security concerns."
+              "text": "It will lead to reduced complexity in our daily lives and fewer security concerns.|||Giảm phức tạp cuộc sống, ít lo bảo mật hơn."
             }
           ],
           "correctIndexes": [
@@ -676,7 +676,7 @@ export default {
               "text": "Computational Performance|||Computational Performance"
             },
             {
-              "text": "Interface with the user and the world|||Interface with the user and the world"
+              "text": "Interface with the user and the world|||Giao diện với người dùng và thế giới"
             },
             {
               "text": "Memory Capacity|||Memory Capacity"
@@ -697,16 +697,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE20/q29.png",
           "options": [
             {
-              "text": "It routes the data packets to the destination.|||It routes the data packets to the destination."
+              "text": "It routes the data packets to the destination.|||Định tuyến gói dữ liệu tới đích."
             },
             {
-              "text": "It is a large database of computer names and their internet addresses.|||It is a large database of computer names and their internet addresses."
+              "text": "It is a large database of computer names and their internet addresses.|||Là cơ sở dữ liệu lớn chứa tên máy tính và địa chỉ internet tương ứng."
             },
             {
-              "text": "It acts as the memory storage for the internet.|||It acts as the memory storage for the internet."
+              "text": "It acts as the memory storage for the internet.|||Đóng vai trò bộ nhớ lưu trữ cho internet."
             },
             {
-              "text": "It is the main server for internet traffic.|||It is the main server for internet traffic."
+              "text": "It is the main server for internet traffic.|||Là máy chủ chính cho lưu lượng internet."
             }
           ],
           "correctIndexes": [
@@ -745,16 +745,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE20/q31.png",
           "options": [
             {
-              "text": "Volume, Velocity, Value, Variability.|||Volume, Velocity, Value, Variability."
+              "text": "Volume, Velocity, Value, Variability.|||Khối lượng (Volume), Tốc độ (Velocity), Giá trị (Value), Tính biến thiên (Variability)."
             },
             {
-              "text": "Velocity, Versatility, Verification, Viscosity.|||Velocity, Versatility, Verification, Viscosity."
+              "text": "Velocity, Versatility, Verification, Viscosity.|||Tốc độ (Velocity), Đa năng (Versatility), Kiểm chứng (Verification), Độ nhớt (Viscosity)."
             },
             {
-              "text": "Volume, Velocity, Variety, Veracity.|||Volume, Velocity, Variety, Veracity."
+              "text": "Volume, Velocity, Variety, Veracity.|||Khối lượng (Volume), Tốc độ (Velocity), Đa dạng (Variety), Độ xác thực (Veracity)."
             },
             {
-              "text": "Volatility, Vibration, Visualization, Viability.|||Volatility, Vibration, Visualization, Viability."
+              "text": "Volatility, Vibration, Visualization, Viability.|||Biến động (Volatility), Rung động (Vibration), Trực quan hoá (Visualization), Khả năng tồn tại (Viability)."
             }
           ],
           "correctIndexes": [
@@ -769,16 +769,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE20/q32.png",
           "options": [
             {
-              "text": "Implementing strict data type casting in all functions|||Implementing strict data type casting in all functions"
+              "text": "Implementing strict data type casting in all functions|||Áp dụng ép kiểu dữ liệu nghiêm ngặt trong mọi hàm"
             },
             {
-              "text": "Utilizing just-in-time compilation for all code|||Utilizing just-in-time compilation for all code"
+              "text": "Utilizing just-in-time compilation for all code|||Dùng biên dịch just-in-time cho toàn bộ code"
             },
             {
-              "text": "Employing data streaming and real-time processing frameworks|||Employing data streaming and real-time processing frameworks"
+              "text": "Employing data streaming and real-time processing frameworks|||Áp dụng luồng dữ liệu (streaming) và framework xử lý thời gian thực"
             },
             {
-              "text": "Using older data protocols to ensure compatibility|||Using older data protocols to ensure compatibility"
+              "text": "Using older data protocols to ensure compatibility|||Dùng giao thức dữ liệu cũ để đảm bảo tương thích"
             }
           ],
           "correctIndexes": [
@@ -793,16 +793,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE20/q33.png",
           "options": [
             {
-              "text": "Perform any error correction necessary|||Perform any error correction necessary"
+              "text": "Perform any error correction necessary|||Thực hiện mọi việc sửa lỗi cần thiết"
             },
             {
               "text": "Communication with memory|||Communication with memory"
             },
             {
-              "text": "Communication with the CPU|||Communication with the CPU"
+              "text": "Communication with the CPU|||Giao tiếp với CPU"
             },
             {
-              "text": "Perform read and write with I/O devices|||Perform read and write with I/O devices"
+              "text": "Perform read and write with I/O devices|||Thực hiện đọc và ghi với thiết bị I/O"
             }
           ],
           "correctIndexes": [
@@ -841,16 +841,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE20/q35.png",
           "options": [
             {
-              "text": "They do not have security alerts.|||They do not have security alerts."
+              "text": "They do not have security alerts.|||Chúng không có cảnh báo bảo mật."
             },
             {
-              "text": "They are always on.|||They are always on."
+              "text": "They are always on.|||Chúng luôn bật."
             },
             {
-              "text": "They are always connected.|||They are always connected."
+              "text": "They are always connected.|||Chúng luôn kết nối."
             },
             {
-              "text": "They produce an event log|||They produce an event log"
+              "text": "They produce an event log|||Chúng tạo ra nhật ký sự kiện (event log)"
             }
           ],
           "correctIndexes": [
@@ -865,16 +865,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE20/q36.png",
           "options": [
             {
-              "text": "To act as an intermediary for data transmission between different network protocols|||To act as an intermediary for data transmission between different network protocols"
+              "text": "To act as an intermediary for data transmission between different network protocols|||Đóng vai trò trung gian truyền dữ liệu giữa các giao thức mạng khác nhau"
             },
             {
-              "text": "To store data collected from IoT devices|||To store data collected from IoT devices"
+              "text": "To store data collected from IoT devices|||Lưu trữ dữ liệu thu thập từ thiết bị IoT"
             },
             {
-              "text": "To increase the power supply to IoT devices|||To increase the power supply to IoT devices"
+              "text": "To increase the power supply to IoT devices|||Tăng nguồn cấp cho thiết bị IoT"
             },
             {
-              "text": "To directly connect sensors to the internet|||To directly connect sensors to the internet"
+              "text": "To directly connect sensors to the internet|||Kết nối trực tiếp cảm biến với internet"
             }
           ],
           "correctIndexes": [
@@ -1033,16 +1033,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE20/q43.png",
           "options": [
             {
-              "text": "It helps reduce the cost of production.|||It helps reduce the cost of production."
+              "text": "It helps reduce the cost of production.|||Giúp giảm chi phí sản xuất."
             },
             {
-              "text": "It allows for more efficient product distribution.|||It allows for more efficient product distribution."
+              "text": "It allows for more efficient product distribution.|||Giúp phân phối sản phẩm hiệu quả hơn."
             },
             {
-              "text": "Differentiation from competitors is crucial for success.|||Differentiation from competitors is crucial for success."
+              "text": "Differentiation from competitors is crucial for success.|||Sự khác biệt với đối thủ cạnh tranh là yếu tố then chốt để thành công."
             },
             {
-              "text": "It ensures compatibility with all existing IoT devices.|||It ensures compatibility with all existing IoT devices."
+              "text": "It ensures compatibility with all existing IoT devices.|||Đảm bảo tương thích với mọi thiết bị IoT hiện có."
             }
           ],
           "correctIndexes": [

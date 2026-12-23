@@ -177,8 +177,9 @@ export async function checkQuota(userId: string): Promise<QuotaCheckResult> {
  */
 export function quotaMiddleware() {
   return async (req: any, res: any, next: any) => {
-    // Anonymous users (no auth) get a shared "guest" bucket
-    const userId = req.user?.id || req.userId || `guest:${req.ip || 'unknown'}`;
+    const userId = req.user?.id || req.userId;
+    // Khách không đếm ở đây: bộ đếm theo IP chặn cả lớp học ra mạng bằng một địa chỉ. Chống spam của khách nằm ở `chatKhach.ts`.
+    if (!userId) return next();
 
     try {
       const status = await incrementQuota(userId);

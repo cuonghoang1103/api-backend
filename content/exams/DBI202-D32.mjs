@@ -285,7 +285,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Consider the table:<br/>Which functional dependency exists in the above table?<br/>(Note: the data table referenced by this question is NOT shown in the source exam image — only the stem and options were captured.)</p></div><div class=\"ml-vi\"><p>Xét bảng sau:<br/>Phụ thuộc hàm nào tồn tại trong bảng trên?<br/>(Ghi chú: bảng dữ liệu mà câu hỏi tham chiếu KHÔNG có trong ảnh đề gốc — chỉ có câu hỏi và các phương án.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Consider the table:<br/>Which functional dependency exists in the above table?<br/>(The table is missing in the original paper.)</p></div><div class=\"ml-vi\"><p>Xét bảng sau:<br/>Phụ thuộc hàm nào tồn tại trong bảng trên?<br/>(Đề gốc thiếu bảng dữ liệu.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D32/q12.png",
           "options": [
             {
@@ -304,7 +304,8 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The data table is missing from the source image, so the dependency cannot be checked against the rows. Best-effort answer (same question appears in deck D1 #13 with the same missing table): ID is the identifier/primary key of such a user table, and a key functionally determines every other column, so ID → NAME holds. Passwords and names are typically not unique (two users can share a password or a name with different emails), so Password → email, Password → NAME and NAME → email are the usual counter-examples in this kind of table. Low confidence because the table is not visible.</p></div><div class=\"ml-vi\"><p>Bảng dữ liệu bị thiếu trong ảnh đề gốc nên không thể kiểm tra phụ thuộc hàm trên các dòng. Đáp án hợp lý nhất (câu này cũng có ở đề D1 #13, cũng thiếu bảng): ID là mã định danh/khoá chính của bảng người dùng, mà khoá thì xác định hàm mọi cột còn lại, nên ID → NAME đúng. Mật khẩu và tên thường không duy nhất (hai người có thể trùng mật khẩu hoặc trùng tên nhưng email khác), nên Password → email, Password → NAME, NAME → email là những phụ thuộc thường bị dữ liệu phản ví dụ. Độ tin cậy thấp vì không thấy bảng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The data table is missing from the source image, so the dependency cannot be checked against the rows. Best-effort answer (same question appears in deck D1 #13 with the same missing table): ID is the identifier/primary key of such a user table, and a key functionally determines every other column, so ID → NAME holds. Passwords and names are typically not unique (two users can share a password or a name with different emails), so Password → email, Password → NAME and NAME → email are the usual counter-examples in this kind of table. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Bảng dữ liệu bị thiếu trong ảnh đề gốc nên không thể kiểm tra phụ thuộc hàm trên các dòng. Đáp án hợp lý nhất (câu này cũng có ở đề D1 #13, cũng thiếu bảng): ID là mã định danh/khoá chính của bảng người dùng, mà khoá thì xác định hàm mọi cột còn lại, nên ID → NAME đúng. Mật khẩu và tên thường không duy nhất (hai người có thể trùng mật khẩu hoặc trùng tên nhưng email khác), nên Password → email, Password → NAME, NAME → email là những phụ thuộc thường bị dữ liệu phản ví dụ. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

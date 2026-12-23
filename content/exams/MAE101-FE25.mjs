@@ -325,19 +325,19 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D25/q12.png",
           "options": [
             {
-              "text": "A. absolute maximum: $347/27$, absolute minimum: $-908$|||A. absolute maximum: $347/27$, absolute minimum: $-908$"
+              "text": "A. absolute maximum: $347/27$, absolute minimum: $-908$|||A. giá trị lớn nhất tuyệt đối: $347/27$, giá trị nhỏ nhất tuyệt đối: $-908$"
             },
             {
-              "text": "B. absolute maximum: $475/27$, absolute minimum: $-550$|||B. absolute maximum: $475/27$, absolute minimum: $-550$"
+              "text": "B. absolute maximum: $475/27$, absolute minimum: $-550$|||B. giá trị lớn nhất tuyệt đối: $475/27$, giá trị nhỏ nhất tuyệt đối: $-550$"
             },
             {
               "text": "C. No absolute extrema|||C. No absolute extrema"
             },
             {
-              "text": "D. absolute maximum: $908$, absolute minimum: $-347/27$|||D. absolute maximum: $908$, absolute minimum: $-347/27$"
+              "text": "D. absolute maximum: $908$, absolute minimum: $-347/27$|||D. giá trị lớn nhất tuyệt đối: $908$, giá trị nhỏ nhất tuyệt đối: $-347/27$"
             },
             {
-              "text": "E. None of the other choices is correct|||E. None of the other choices is correct"
+              "text": "E. None of the other choices is correct|||E. Không phương án nào khác đúng"
             }
           ],
           "correctIndexes": [
@@ -352,16 +352,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D25/q13.png",
           "options": [
             {
-              "text": "(i) Decreasing on $(-\\infty,-2)$ and $(-1,\\infty)$, increasing on $(-2,-1)$|||(i) Decreasing on $(-\\infty,-2)$ and $(-1,\\infty)$, increasing on $(-2,-1)$"
+              "text": "(i) Decreasing on $(-\\infty,-2)$ and $(-1,\\infty)$, increasing on $(-2,-1)$|||(i) Giảm trên $(-\\infty,-2)$ và $(-1,\\infty)$, tăng trên $(-2,-1)$"
             },
             {
-              "text": "(ii) Increasing on $(-\\infty,-4]$ and $[-1,\\infty)$, decreasing on $[-4,-1]$|||(ii) Increasing on $(-\\infty,-4]$ and $[-1,\\infty)$, decreasing on $[-4,-1]$"
+              "text": "(ii) Increasing on $(-\\infty,-4]$ and $[-1,\\infty)$, decreasing on $[-4,-1]$|||(ii) Tăng trên $(-\\infty,-4]$ và $[-1,\\infty)$, giảm trên $[-4,-1]$"
             },
             {
-              "text": "(iii) Increasing on $(-\\infty,-2)$ and $(-1,\\infty)$, decreasing on $(-2,-1)$|||(iii) Increasing on $(-\\infty,-2)$ and $(-1,\\infty)$, decreasing on $(-2,-1)$"
+              "text": "(iii) Increasing on $(-\\infty,-2)$ and $(-1,\\infty)$, decreasing on $(-2,-1)$|||(iii) Tăng trên $(-\\infty,-2)$ và $(-1,\\infty)$, giảm trên $(-2,-1)$"
             },
             {
-              "text": "(iv) Decreasing on $(-\\infty,-4)$ and $(-1,\\infty)$, increasing on $(-4,-1)$|||(iv) Decreasing on $(-\\infty,-4)$ and $(-1,\\infty)$, increasing on $(-4,-1)$"
+              "text": "(iv) Decreasing on $(-\\infty,-4)$ and $(-1,\\infty)$, increasing on $(-4,-1)$|||(iv) Giảm trên $(-\\infty,-4)$ và $(-1,\\infty)$, tăng trên $(-4,-1)$"
             }
           ],
           "correctIndexes": [
@@ -556,7 +556,7 @@ export default {
           "correctIndexes": [
             4
           ],
-          "explanation": "<div class=\"ml-en\"><p>$(t+\\sqrt3)(t-\\sqrt3)=t^2-3$. $\\int_3^4(t^2-3)\\,dt = \\left[\\dfrac{t^3}{3}-3t\\right]_3^4 = \\left(\\dfrac{64}{3}-12\\right)-(9-9)=\\dfrac{64-36}{3}=\\dfrac{28}{3}$. Matches choice E. (Note: the crop bug had also mis-transcribed the upper limit as the variable $x$ instead of the numeral $4$; the corrected image shows a definite numeric integral from 3 to 4.)</p></div><div class=\"ml-vi\"><p>$(t+\\sqrt3)(t-\\sqrt3)=t^2-3$. $\\int_3^4(t^2-3)\\,dt = \\left[\\dfrac{t^3}{3}-3t\\right]_3^4 = \\left(\\dfrac{64}{3}-12\\right)-(9-9)=\\dfrac{64-36}{3}=\\dfrac{28}{3}$. Khớp đáp án E. (Ghi chú: lỗi crop trước đây đã chép nhầm cận trên thành biến $x$ thay vì số $4$; ảnh đã sửa cho thấy đây là tích phân xác định bằng số từ 3 đến 4.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>$(t+\\sqrt3)(t-\\sqrt3)=t^2-3$. $\\int_3^4(t^2-3)\\,dt = \\left[\\dfrac{t^3}{3}-3t\\right]_3^4 = \\left(\\dfrac{64}{3}-12\\right)-(9-9)=\\dfrac{64-36}{3}=\\dfrac{28}{3}$. Matches choice E. </p></div><div class=\"ml-vi\"><p>$(t+\\sqrt3)(t-\\sqrt3)=t^2-3$. $\\int_3^4(t^2-3)\\,dt = \\left[\\dfrac{t^3}{3}-3t\\right]_3^4 = \\left(\\dfrac{64}{3}-12\\right)-(9-9)=\\dfrac{64-36}{3}=\\dfrac{28}{3}$. Khớp đáp án E. (Ghi chú: lỗi crop trước đây đã chép nhầm cận trên thành biến $x$ thay vì số $4$; ảnh đã sửa cho thấy đây là tích phân xác định bằng số từ 3 đến 4.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -673,7 +673,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D25/q25.png",
           "options": [
             {
-              "text": "none of the other choices is true|||none of the other choices is true"
+              "text": "none of the other choices is true|||Không có đáp án nào đúng"
             },
             {
               "text": "(1, 0, 0)|||(1, 0, 0)"
@@ -754,7 +754,7 @@ export default {
               "text": "s arbitrary, t = 0|||s arbitrary, t = 0"
             },
             {
-              "text": "none of the other choices is true|||none of the other choices is true"
+              "text": "none of the other choices is true|||Không có đáp án nào đúng"
             },
             {
               "text": "s = 2, t = 4|||s = 2, t = 4"
@@ -943,7 +943,7 @@ export default {
               "text": "2 and 4|||2 and 4"
             },
             {
-              "text": "none of the other choices is true|||none of the other choices is true"
+              "text": "none of the other choices is true|||Không có đáp án nào đúng"
             },
             {
               "text": "3 and 4|||3 and 4"
@@ -1054,7 +1054,7 @@ export default {
               "text": "D. 1/2|||D. 1/2"
             },
             {
-              "text": "E. None of the others.|||E. None of the others."
+              "text": "E. None of the others.|||E. Không có phương án nào ở trên."
             }
           ],
           "correctIndexes": [
@@ -1243,7 +1243,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D25/q47.png",
           "options": [
             {
-              "text": "none of the other choices is true|||none of the other choices is true"
+              "text": "none of the other choices is true|||Không có đáp án nào đúng"
             },
             {
               "text": "the system is inconsistent|||hệ vô nghiệm"

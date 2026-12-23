@@ -488,16 +488,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE8-v3/q20.png",
           "options": [
             {
-              "text": "Computer security immediate readiness tools|||Computer security immediate readiness tools"
+              "text": "Computer security immediate readiness tools|||Công cụ sẵn sàng tức thời cho an ninh máy tính"
             },
             {
               "text": "Cybersecurity incident response team|||Cybersecurity incident response team (Đội ứng phó sự cố an ninh mạng)"
             },
             {
-              "text": "Conformance strategy, immutability, reliability, trustworthiness|||Conformance strategy, immutability, reliability, trustworthiness"
+              "text": "Conformance strategy, immutability, reliability, trustworthiness|||Chiến lược tuân thủ, tính bất biến, độ tin cậy, sự đáng tin"
             },
             {
-              "text": "Computer science, Internet, real-time interaction, technology|||Computer science, Internet, real-time interaction, technology"
+              "text": "Computer science, Internet, real-time interaction, technology|||Khoa học máy tính, Internet, tương tác thời gian thực, công nghệ"
             }
           ],
           "correctIndexes": [

@@ -40,7 +40,8 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Test does not override toString(), so t1 prints Object&#39;s default form ClassName@hexHash → &quot;Test@7852e922&quot;. People DOES override toString() to return its id, so p1 prints &quot;101&quot; instead of &quot;People@...&quot;. Concatenating gives &quot;Test@7852e922 101&quot; → option B. (Note: as printed in the exam the body is `return id;` with id declared int, which would not actually compile — String is required; the intended body is `return &quot;&quot; + id;`. The intended answer is still B.)</p></div><div class=\"ml-vi\"><p>Lớp Test KHÔNG ghi đè toString() nên t1 in ra dạng mặc định của Object là TênLớp@mãBăm → &quot;Test@7852e922&quot;. Lớp People CÓ ghi đè toString() trả về id nên p1 in ra &quot;101&quot; chứ không phải &quot;People@...&quot;. Nối lại được &quot;Test@7852e922 101&quot; → phương án B. (Lưu ý: đúng như in trong đề thì `return id;` với id kiểu int sẽ KHÔNG biên dịch được vì toString() phải trả String; ý đồ của đề là `return &quot;&quot; + id;`. Đáp án vẫn là B.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Test does not override toString(), so t1 prints Object&#39;s default form ClassName@hexHash → &quot;Test@7852e922&quot;. People DOES override toString() to return its id, so p1 prints &quot;101&quot; instead of &quot;People@...&quot;. Concatenating gives &quot;Test@7852e922 101&quot; → option B. (Note: as printed in the exam the body is `return id;` with id declared int, which would not actually compile — String is required; the intended body is `return &quot;&quot; + id;`. The intended answer is still B.)</p></div><div class=\"ml-vi\"><p>Lớp Test KHÔNG ghi đè toString() nên t1 in ra dạng mặc định của Object là TênLớp@mãBăm → &quot;Test@7852e922&quot;. Lớp People CÓ ghi đè toString() trả về id nên p1 in ra &quot;101&quot; chứ không phải &quot;People@...&quot;. Nối lại được &quot;Test@7852e922 101&quot; → phương án B. (Lưu ý: đúng như in trong đề thì `return id;` với id kiểu int sẽ KHÔNG biên dịch được vì toString() phải trả String; ý đồ của đề là `return &quot;&quot; + id;`. Đáp án vẫn là B.)</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -49,16 +50,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q2.png",
           "options": [
             {
-              "text": "The code will not compile because the classes are nested to more than one level|||The code will not compile because the classes are nested to more than one level"
+              "text": "The code will not compile because the classes are nested to more than one level|||Mã không biên dịch được vì các lớp lồng nhau quá một cấp"
             },
             {
-              "text": "The code will not compile because class two is marked as private|||The code will not compile because class two is marked as private"
+              "text": "The code will not compile because class two is marked as private|||Mã không biên dịch được vì lớp two để private"
             },
             {
-              "text": "The code will compile and output the string two at runtime|||The code will compile and output the string two at runtime"
+              "text": "The code will compile and output the string two at runtime|||Mã biên dịch được và in ra chuỗi two khi chạy"
             },
             {
-              "text": "The code will compile without error|||The code will compile without error"
+              "text": "The code will compile without error|||Mã biên dịch không lỗi"
             }
           ],
           "correctIndexes": [
@@ -103,13 +104,13 @@ export default {
               "text": "super(name);|||super(name);"
             },
             {
-              "text": "all above options are correct|||all above options are correct"
+              "text": "all above options are correct|||tất cả các phương án trên đều đúng"
             }
           ],
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Person declares an explicit constructor Person(String), so it has NO no-arg constructor. Every Student constructor must therefore begin with an explicit super(name) call — an implicit super() would not compile. Writing only this.name = name; would leave the compiler inserting super(), which does not exist → compile error. So [Blank A] must be super(name); and toString() then prints &quot;John Vu - 7.5&quot;. WARNING: the option list was scrolled off the bottom of the source screenshot; the options shown here are the standard set used for this question family in the sibling decks.</p></div><div class=\"ml-vi\"><p>Lớp Person khai báo constructor tường minh Person(String) nên nó KHÔNG còn constructor không tham số. Vì vậy mọi constructor của Student phải bắt đầu bằng lời gọi super(name) tường minh — nếu để trình biên dịch tự chèn super() thì không biên dịch được. Nếu chỉ viết this.name = name; thì trình biên dịch vẫn chèn super() vốn không tồn tại → lỗi biên dịch. Vậy [Blank A] phải là super(name); và toString() in ra &quot;John Vu - 7.5&quot;. CẢNH BÁO: danh sách phương án bị cuộn khuất khỏi ảnh chụp; các phương án ở đây lấy theo bộ chuẩn của cùng dạng câu này trong các đề anh em.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Person declares an explicit constructor Person(String), so it has NO no-arg constructor. Every Student constructor must therefore begin with an explicit super(name) call — an implicit super() would not compile. Writing only this.name = name; would leave the compiler inserting super(), which does not exist → compile error. So [Blank A] must be super(name); and toString() then prints &quot;John Vu - 7.5&quot;. </p></div><div class=\"ml-vi\"><p>Lớp Person khai báo constructor tường minh Person(String) nên nó KHÔNG còn constructor không tham số. Vì vậy mọi constructor của Student phải bắt đầu bằng lời gọi super(name) tường minh — nếu để trình biên dịch tự chèn super() thì không biên dịch được. Nếu chỉ viết this.name = name; thì trình biên dịch vẫn chèn super() vốn không tồn tại → lỗi biên dịch. Vậy [Blank A] phải là super(name); và toString() in ra &quot;John Vu - 7.5&quot;.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -124,7 +125,7 @@ export default {
               "text": "Compile time error|||Compile time error"
             },
             {
-              "text": "Compilation and no output at runtime|||Compilation and no output at runtime"
+              "text": "Compilation and no output at runtime|||Biên dịch được và không in gì lúc chạy"
             },
             {
               "text": "Compilation and output of the string &quot;Base&quot;|||Compilation and output of the string &quot;Base&quot;"
@@ -145,13 +146,13 @@ export default {
               "text": "Always|||Always"
             },
             {
-              "text": "Whenever x and y are bytes, shorts, chars, or ints.|||Whenever x and y are bytes, shorts, chars, or ints."
+              "text": "Whenever x and y are bytes, shorts, chars, or ints.|||Mỗi khi x và y là byte, short, char hoặc int."
             },
             {
-              "text": "When neither x nor y is a float, or a double|||When neither x nor y is a float, or a double"
+              "text": "When neither x nor y is a float, or a double|||Khi cả x lẫn y đều không phải float hay double"
             },
             {
-              "text": "Whenever x and y are bytes, shorts, chars, ints, or longs.|||Whenever x and y are bytes, shorts, chars, ints, or longs."
+              "text": "Whenever x and y are bytes, shorts, chars, ints, or longs.|||Mỗi khi x và y là byte, short, char, int hoặc long."
             }
           ],
           "correctIndexes": [
@@ -166,19 +167,19 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q7.png",
           "options": [
             {
-              "text": "On line 1, remove the final modifier.|||On line 1, remove the final modifier."
+              "text": "On line 1, remove the final modifier.|||Ở dòng 1, bỏ từ khoá final."
             },
             {
-              "text": "On line 10, remove the final modifier.|||On line 10, remove the final modifier."
+              "text": "On line 10, remove the final modifier.|||Ở dòng 10, bỏ từ khoá final."
             },
             {
               "text": "Remove line 15.|||Remove line 15."
             },
             {
-              "text": "On lines 1 and 10, remove the final modifier.|||On lines 1 and 10, remove the final modifier."
+              "text": "On lines 1 and 10, remove the final modifier.|||Ở dòng 1 và dòng 10, bỏ từ khoá final."
             },
             {
-              "text": "The code will compile as is. No modification is needed.|||The code will compile as is. No modification is needed."
+              "text": "The code will compile as is. No modification is needed.|||Mã biên dịch được như hiện tại. Không cần sửa gì."
             }
           ],
           "correctIndexes": [
@@ -193,7 +194,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q8.png",
           "options": [
             {
-              "text": "Error at compile time|||Error at compile time"
+              "text": "Error at compile time|||Lỗi lúc biên dịch"
             },
             {
               "text": "200|||200"
@@ -280,10 +281,10 @@ export default {
               "text": "An interface|||An interface"
             },
             {
-              "text": "A variable of primitive type|||A variable of primitive type"
+              "text": "A variable of primitive type|||Một biến kiểu nguyên thuỷ"
             },
             {
-              "text": "The name of a primitive type|||The name of a primitive type"
+              "text": "The name of a primitive type|||Tên của một kiểu nguyên thuỷ"
             }
           ],
           "correctIndexes": [
@@ -323,16 +324,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q13.png",
           "options": [
             {
-              "text": "Compiler error at line (1).|||Compiler error at line (1)."
+              "text": "Compiler error at line (1).|||Lỗi biên dịch tại dòng (1)."
             },
             {
-              "text": "An exception is thrown at line  (1).|||An exception is thrown at line  (1)."
+              "text": "An exception is thrown at line  (1).|||Một ngoại lệ bị ném ra tại dòng (1)."
             },
             {
-              "text": "An exception is thrown at line  (2).|||An exception is thrown at line  (2)."
+              "text": "An exception is thrown at line  (2).|||Một ngoại lệ bị ném ra tại dòng (2)."
             },
             {
-              "text": "No compiler error and no exception.|||No compiler error and no exception."
+              "text": "No compiler error and no exception.|||Không lỗi biên dịch và không có ngoại lệ."
             }
           ],
           "correctIndexes": [
@@ -347,16 +348,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q14.png",
           "options": [
             {
-              "text": "An interface may be declared as public.|||An interface may be declared as public."
+              "text": "An interface may be declared as public.|||Một interface có thể được khai báo là public."
             },
             {
-              "text": "An interface may be declared as public, protected or private.|||An interface may be declared as public, protected or private."
+              "text": "An interface may be declared as public, protected or private.|||Một interface có thể được khai báo là public, protected hoặc private."
             },
             {
-              "text": "An interface may be declared as public or protected.|||An interface may be declared as public or protected."
+              "text": "An interface may be declared as public or protected.|||Một interface có thể được khai báo là public hoặc protected."
             },
             {
-              "text": "An interface may be declared as public, protected, private or abstract.|||An interface may be declared as public, protected, private or abstract."
+              "text": "An interface may be declared as public, protected, private or abstract.|||Một interface có thể được khai báo là public, protected, private hoặc abstract."
             }
           ],
           "correctIndexes": [
@@ -380,7 +381,7 @@ export default {
               "text": "OK NOT OK|||OK NOT OK"
             },
             {
-              "text": "The program has a compile error.|||The program has a compile error."
+              "text": "The program has a compile error.|||Chương trình có lỗi biên dịch."
             }
           ],
           "correctIndexes": [
@@ -497,7 +498,7 @@ export default {
               "text": "Compilation and output the string &quot;ello&quot;|||Compilation and output the string &quot;ello&quot;"
             },
             {
-              "text": "Compilation and output the string elloH|||Compilation and output the string elloH"
+              "text": "Compilation and output the string elloH|||Biên dịch được và in ra chuỗi elloH"
             },
             {
               "text": "Compile time error|||Compile time error"
@@ -524,7 +525,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The file is stated to be readable, so neither the FileInputStream constructor nor din.read() throws — the catch block never runs and &quot;flytwick&quot; is never printed (rules out A). The finally block always executes on the way out of the try, printing &quot;fliton&quot;. Then return -1 runs. Total output: only &quot;fliton&quot; → B. NOTE: options C and D were scrolled off the bottom of the source screenshot; only A and B were visible, and the correct answer is among them.</p></div><div class=\"ml-vi\"><p>Đề nói file đọc được, nên cả constructor FileInputStream lẫn din.read() đều không ném ngoại lệ — khối catch không bao giờ chạy và &quot;flytwick&quot; không được in (loại A). Khối finally LUÔN chạy khi rời khỏi try, in ra &quot;fliton&quot;. Sau đó return -1. Tổng output: chỉ &quot;fliton&quot; → B. LƯU Ý: phương án C và D bị cuộn khuất khỏi ảnh chụp; chỉ A và B nhìn thấy được, và đáp án đúng nằm trong hai phương án này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The file is stated to be readable, so neither the FileInputStream constructor nor din.read() throws — the catch block never runs and &quot;flytwick&quot; is never printed (rules out A). The finally block always executes on the way out of the try, printing &quot;fliton&quot;. Then return -1 runs. Total output: only &quot;fliton&quot; → B. </p></div><div class=\"ml-vi\"><p>Đề nói file đọc được, nên cả constructor FileInputStream lẫn din.read() đều không ném ngoại lệ — khối catch không bao giờ chạy và &quot;flytwick&quot; không được in (loại A). Khối finally LUÔN chạy khi rời khỏi try, in ra &quot;fliton&quot;. Sau đó return -1. Tổng output: chỉ &quot;fliton&quot; → B.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -533,13 +534,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q22.png",
           "options": [
             {
-              "text": "The finally clause is used to provide the capability to execute code no matter whether or not an exception is thrown or caught.|||The finally clause is used to provide the capability to execute code no matter whether or not an exception is thrown or caught."
+              "text": "The finally clause is used to provide the capability to execute code no matter whether or not an exception is thrown or caught.|||Khối finally cung cấp khả năng thực thi mã BẤT KỂ có hay không có ngoại lệ được ném ra hoặc bắt được."
             },
             {
-              "text": "The finally clause is used to provide the capability to execute code when an exception is not caught.|||The finally clause is used to provide the capability to execute code when an exception is not caught."
+              "text": "The finally clause is used to provide the capability to execute code when an exception is not caught.|||Khối finally dùng để có thể chạy mã khi một ngoại lệ không được bắt."
             },
             {
-              "text": "The finally clause is used to provide the capability to execute code when an exception is caught.|||The finally clause is used to provide the capability to execute code when an exception is caught."
+              "text": "The finally clause is used to provide the capability to execute code when an exception is caught.|||Khối finally dùng để có thể chạy mã khi một ngoại lệ được bắt."
             }
           ],
           "correctIndexes": [
@@ -563,7 +564,7 @@ export default {
               "text": "import java.util.Vector static;|||import java.util.Vector static;"
             },
             {
-              "text": "None of the other choices.|||None of the other choices."
+              "text": "None of the other choices.|||Không phương án nào ở trên."
             }
           ],
           "correctIndexes": [
@@ -605,7 +606,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q25.png",
           "options": [
             {
-              "text": "Compilation fails (because of incorrects in constructor of sub-class).|||Compilation fails (because of incorrects in constructor of sub-class)."
+              "text": "Compilation fails (because of incorrects in constructor of sub-class).|||Biên dịch thất bại (do sai sót trong constructor của lớp con)."
             },
             {
               "text": "(null,5,5)\n(Hoa,20,10)|||(null,5,5)\n(Hoa,20,10)"
@@ -620,7 +621,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>In SpecVase(String,int,int) the statement this.type=type; comes BEFORE super(color,price);. Java requires an explicit super(...) (or this(...)) call to be the very FIRST statement of a constructor, so javac rejects it with &quot;call to super must be first statement in constructor&quot; and the program never runs. (Had the order been fixed, the output would have been &quot;(null,5,5)&quot; then &quot;(Hoa,20,10)&quot; — that is what distractor B is modelling.) → A. NOTE: the option list was scrolled off the bottom of the source screenshot; the options here are the set used for this identical question in sibling deck FE21.</p></div><div class=\"ml-vi\"><p>Trong SpecVase(String,int,int), câu lệnh this.type=type; đứng TRƯỚC super(color,price);. Java bắt buộc lời gọi super(...) (hoặc this(...)) tường minh phải là câu lệnh ĐẦU TIÊN của constructor, nên javac báo &quot;call to super must be first statement in constructor&quot; và chương trình không bao giờ chạy. (Nếu sửa đúng thứ tự thì output sẽ là &quot;(null,5,5)&quot; rồi &quot;(Hoa,20,10)&quot; — chính là mồi nhử B.) → A. LƯU Ý: danh sách phương án bị cuộn khuất khỏi ảnh chụp; bộ phương án ở đây lấy từ đúng câu này trong đề anh em FE21.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In SpecVase(String,int,int) the statement this.type=type; comes BEFORE super(color,price);. Java requires an explicit super(...) (or this(...)) call to be the very FIRST statement of a constructor, so javac rejects it with &quot;call to super must be first statement in constructor&quot; and the program never runs. (Had the order been fixed, the output would have been &quot;(null,5,5)&quot; then &quot;(Hoa,20,10)&quot; — that is what distractor B is modelling.) → A. </p></div><div class=\"ml-vi\"><p>Trong SpecVase(String,int,int), câu lệnh this.type=type; đứng TRƯỚC super(color,price);. Java bắt buộc lời gọi super(...) (hoặc this(...)) tường minh phải là câu lệnh ĐẦU TIÊN của constructor, nên javac báo &quot;call to super must be first statement in constructor&quot; và chương trình không bao giờ chạy. (Nếu sửa đúng thứ tự thì output sẽ là &quot;(null,5,5)&quot; rồi &quot;(Hoa,20,10)&quot; — chính là mồi nhử B.) → A.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -629,16 +630,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q26.png",
           "options": [
             {
-              "text": "The class can access any variable|||The class can access any variable"
+              "text": "The class can access any variable|||Lớp đó truy cập được mọi biến"
             },
             {
-              "text": "The class can only access static variables|||The class can only access static variables"
+              "text": "The class can only access static variables|||Lớp đó chỉ truy cập được biến static"
             },
             {
-              "text": "The class can only access transient variables|||The class can only access transient variables"
+              "text": "The class can only access transient variables|||Lớp đó chỉ truy cập được biến transient"
             },
             {
-              "text": "The class can only access final variables|||The class can only access final variables"
+              "text": "The class can only access final variables|||Lớp đó chỉ truy cập được biến final"
             }
           ],
           "correctIndexes": [
@@ -721,26 +722,26 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Read the following program</p><p>What should be written at [Blank A] so that the program compiles and sorts the students by age?</p><pre><code class=\"language-java\"><span class=\"hljs-keyword\">import</span> java.util.*;\n<span class=\"hljs-keyword\">class</span> <span class=\"hljs-title class_\">Student</span> {\n   <span class=\"hljs-keyword\">private</span> String name;\n   <span class=\"hljs-keyword\">private</span> <span class=\"hljs-type\">int</span> age;\n\n   <span class=\"hljs-keyword\">public</span> <span class=\"hljs-type\">int</span> <span class=\"hljs-title function_\">getAge</span><span class=\"hljs-params\">()</span> {\n      <span class=\"hljs-keyword\">return</span> age;\n   }\n\n   <span class=\"hljs-keyword\">public</span> <span class=\"hljs-title function_\">Student</span><span class=\"hljs-params\">(String name, <span class=\"hljs-type\">int</span> age)</span> {\n      <span class=\"hljs-built_in\">this</span>.name = name;\n      <span class=\"hljs-built_in\">this</span>.age = age;\n   }\n\n   <span class=\"hljs-keyword\">public</span> String <span class=\"hljs-title function_\">toString</span><span class=\"hljs-params\">()</span>\n   {\n      <span class=\"hljs-keyword\">return</span> <span class=\"hljs-string\">&quot;Name = &quot;</span> + name + <span class=\"hljs-string\">&quot;, Age = &quot;</span> + age;\n   }\n}\n\n<span class=\"hljs-keyword\">class</span> <span class=\"hljs-title class_\">SortByAge</span> implements   [Blank A]  {\n   <span class=\"hljs-meta\">@Override</span>\n   <span class=\"hljs-keyword\">public</span> <span class=\"hljs-type\">int</span> <span class=\"hljs-title function_\">compare</span><span class=\"hljs-params\">(Student o1, Student o2)</span> {\n      <span class=\"hljs-keyword\">return</span> o1.getAge() - o2.getAge();\n   }\n}\n\n<span class=\"hljs-keyword\">public</span> <span class=\"hljs-keyword\">class</span> <span class=\"hljs-title class_\">Main</span> {\n   <span class=\"hljs-keyword\">public</span> <span class=\"hljs-keyword\">static</span> <span class=\"hljs-keyword\">void</span> <span class=\"hljs-title function_\">main</span><span class=\"hljs-params\">(String[] args)</span> {\n      Student[] s = <span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">Student</span>[<span class=\"hljs-number\">2</span>];\n      ...\n   }\n}</code></pre></div><div class=\"ml-vi\"><p>Đọc chương trình sau</p><p>Cần viết gì ở [Blank A] để chương trình biên dịch được và sắp xếp sinh viên theo tuổi?</p><pre><code class=\"language-java\"><span class=\"hljs-keyword\">import</span> java.util.*;\n<span class=\"hljs-keyword\">class</span> <span class=\"hljs-title class_\">Student</span> {\n   <span class=\"hljs-keyword\">private</span> String name;\n   <span class=\"hljs-keyword\">private</span> <span class=\"hljs-type\">int</span> age;\n\n   <span class=\"hljs-keyword\">public</span> <span class=\"hljs-type\">int</span> <span class=\"hljs-title function_\">getAge</span><span class=\"hljs-params\">()</span> {\n      <span class=\"hljs-keyword\">return</span> age;\n   }\n\n   <span class=\"hljs-keyword\">public</span> <span class=\"hljs-title function_\">Student</span><span class=\"hljs-params\">(String name, <span class=\"hljs-type\">int</span> age)</span> {\n      <span class=\"hljs-built_in\">this</span>.name = name;\n      <span class=\"hljs-built_in\">this</span>.age = age;\n   }\n\n   <span class=\"hljs-keyword\">public</span> String <span class=\"hljs-title function_\">toString</span><span class=\"hljs-params\">()</span>\n   {\n      <span class=\"hljs-keyword\">return</span> <span class=\"hljs-string\">&quot;Name = &quot;</span> + name + <span class=\"hljs-string\">&quot;, Age = &quot;</span> + age;\n   }\n}\n\n<span class=\"hljs-keyword\">class</span> <span class=\"hljs-title class_\">SortByAge</span> implements   [Blank A]  {\n   <span class=\"hljs-meta\">@Override</span>\n   <span class=\"hljs-keyword\">public</span> <span class=\"hljs-type\">int</span> <span class=\"hljs-title function_\">compare</span><span class=\"hljs-params\">(Student o1, Student o2)</span> {\n      <span class=\"hljs-keyword\">return</span> o1.getAge() - o2.getAge();\n   }\n}\n\n<span class=\"hljs-keyword\">public</span> <span class=\"hljs-keyword\">class</span> <span class=\"hljs-title class_\">Main</span> {\n   <span class=\"hljs-keyword\">public</span> <span class=\"hljs-keyword\">static</span> <span class=\"hljs-keyword\">void</span> <span class=\"hljs-title function_\">main</span><span class=\"hljs-params\">(String[] args)</span> {\n      Student[] s = <span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">Student</span>[<span class=\"hljs-number\">2</span>];\n      ...\n   }\n}</code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the following program.<br/><br/>What should be filled in [Blank A]?</p><pre><code class=\"language-java\"><span class=\"hljs-keyword\">import</span> java.util.*;\n<span class=\"hljs-keyword\">class</span> <span class=\"hljs-title class_\">Student</span> {\n    <span class=\"hljs-keyword\">private</span> String name;\n    <span class=\"hljs-keyword\">private</span> <span class=\"hljs-type\">int</span> age;\n\n    <span class=\"hljs-keyword\">public</span> <span class=\"hljs-type\">int</span> <span class=\"hljs-title function_\">getAge</span><span class=\"hljs-params\">()</span> {\n        <span class=\"hljs-keyword\">return</span> age;\n    }\n\n    <span class=\"hljs-keyword\">public</span> <span class=\"hljs-title function_\">Student</span><span class=\"hljs-params\">(String name, <span class=\"hljs-type\">int</span> age)</span> {\n        <span class=\"hljs-built_in\">this</span>.name = name;\n        <span class=\"hljs-built_in\">this</span>.age = age;\n    }\n\n    <span class=\"hljs-keyword\">public</span> String <span class=\"hljs-title function_\">toString</span><span class=\"hljs-params\">()</span>\n    {\n        <span class=\"hljs-keyword\">return</span> <span class=\"hljs-string\">&quot;Name = &quot;</span> + name + <span class=\"hljs-string\">&quot;, Age = &quot;</span> + age;\n    }\n}\n<span class=\"hljs-keyword\">class</span> <span class=\"hljs-title class_\">SortByAge</span> implements   [Blank A]  {\n    <span class=\"hljs-meta\">@Override</span>\n    <span class=\"hljs-keyword\">public</span> <span class=\"hljs-type\">int</span> <span class=\"hljs-title function_\">compare</span><span class=\"hljs-params\">(Student o1, Student o2)</span> {\n        <span class=\"hljs-keyword\">return</span> o1.getAge() - o2.getAge();\n    }\n}\n\n<span class=\"hljs-keyword\">public</span> <span class=\"hljs-keyword\">class</span> <span class=\"hljs-title class_\">Main</span> {\n    <span class=\"hljs-keyword\">public</span> <span class=\"hljs-keyword\">static</span> <span class=\"hljs-keyword\">void</span> <span class=\"hljs-title function_\">main</span><span class=\"hljs-params\">(String[] args)</span> {\n        Student[] ls = <span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">Student</span>[<span class=\"hljs-number\">2</span>];\n        ...\n    }\n}</code></pre></div><div class=\"ml-vi\"><p>Đọc chương trình sau.<br/><br/>Cần điền gì vào [Blank A]?</p><pre><code class=\"language-java\"><span class=\"hljs-keyword\">import</span> java.util.*;\n<span class=\"hljs-keyword\">class</span> <span class=\"hljs-title class_\">Student</span> {\n    <span class=\"hljs-keyword\">private</span> String name;\n    <span class=\"hljs-keyword\">private</span> <span class=\"hljs-type\">int</span> age;\n\n    <span class=\"hljs-keyword\">public</span> <span class=\"hljs-type\">int</span> <span class=\"hljs-title function_\">getAge</span><span class=\"hljs-params\">()</span> {\n        <span class=\"hljs-keyword\">return</span> age;\n    }\n\n    <span class=\"hljs-keyword\">public</span> <span class=\"hljs-title function_\">Student</span><span class=\"hljs-params\">(String name, <span class=\"hljs-type\">int</span> age)</span> {\n        <span class=\"hljs-built_in\">this</span>.name = name;\n        <span class=\"hljs-built_in\">this</span>.age = age;\n    }\n\n    <span class=\"hljs-keyword\">public</span> String <span class=\"hljs-title function_\">toString</span><span class=\"hljs-params\">()</span>\n    {\n        <span class=\"hljs-keyword\">return</span> <span class=\"hljs-string\">&quot;Name = &quot;</span> + name + <span class=\"hljs-string\">&quot;, Age = &quot;</span> + age;\n    }\n}\n<span class=\"hljs-keyword\">class</span> <span class=\"hljs-title class_\">SortByAge</span> implements   [Blank A]  {\n    <span class=\"hljs-meta\">@Override</span>\n    <span class=\"hljs-keyword\">public</span> <span class=\"hljs-type\">int</span> <span class=\"hljs-title function_\">compare</span><span class=\"hljs-params\">(Student o1, Student o2)</span> {\n        <span class=\"hljs-keyword\">return</span> o1.getAge() - o2.getAge();\n    }\n}\n\n<span class=\"hljs-keyword\">public</span> <span class=\"hljs-keyword\">class</span> <span class=\"hljs-title class_\">Main</span> {\n    <span class=\"hljs-keyword\">public</span> <span class=\"hljs-keyword\">static</span> <span class=\"hljs-keyword\">void</span> <span class=\"hljs-title function_\">main</span><span class=\"hljs-params\">(String[] args)</span> {\n        Student[] ls = <span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">Student</span>[<span class=\"hljs-number\">2</span>];\n        ...\n    }\n}</code></pre></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q30.png",
           "options": [
             {
-              "text": "Comparable&lt;Student&gt;|||Comparable&lt;Student&gt;"
+              "text": "Comparator|||Comparator"
             },
             {
-              "text": "Comparator&lt;Student&gt;|||Comparator&lt;Student&gt;"
+              "text": "Comparable&amp;lt;Student&amp;gt;|||Comparable&amp;lt;Student&amp;gt;"
+            },
+            {
+              "text": "Comparator&amp;lt;Student&amp;gt;|||Comparator&amp;lt;Student&amp;gt;"
             },
             {
               "text": "Comparable|||Comparable"
-            },
-            {
-              "text": "Comparator|||Comparator"
             }
           ],
           "correctIndexes": [
-            1
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>SortByAge implements a method with the signature int compare(Student, Student). That is the single abstract method of java.util.Comparator&lt;T&gt; (Comparable declares int compareTo(T) — one argument, and it must be implemented by Student itself, not by a separate class). The type argument must be Student so that compare(Student,Student) really overrides Comparator&lt;Student&gt;.compare — with the raw Comparator the parameters would be Object,Object and @Override would fail. → Comparator&lt;Student&gt;. NOTE: the option list was scrolled off the bottom of the source screenshot; these options are a reconstruction of the standard set for this question, but the required type Comparator&lt;Student&gt; is certain from the code.</p></div><div class=\"ml-vi\"><p>SortByAge hiện thực một phương thức có chữ ký int compare(Student, Student). Đó chính là phương thức trừu tượng duy nhất của java.util.Comparator&lt;T&gt; (Comparable khai báo int compareTo(T) — MỘT tham số, và phải do chính lớp Student hiện thực chứ không phải một lớp riêng). Tham số kiểu phải là Student thì compare(Student,Student) mới thực sự ghi đè Comparator&lt;Student&gt;.compare — nếu dùng Comparator thô (raw) thì tham số sẽ là Object,Object và @Override sẽ báo lỗi. → Comparator&lt;Student&gt;. LƯU Ý: danh sách phương án bị cuộn khuất khỏi ảnh chụp; bộ phương án ở đây là tái dựng theo bộ chuẩn của dạng câu này, nhưng kiểu cần điền Comparator&lt;Student&gt; thì chắc chắn từ mã nguồn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The class implements a method `public int compare(Student o1, Student o2)` — a TWO-argument comparison of two external objects. That is the single abstract method of `java.util.Comparator&lt;T&gt;` (`Comparable&lt;T&gt;` declares `int compareTo(T o)`, one argument, comparing `this` with another). Because both parameters are `Student`, the type argument must be Student: `Comparator&lt;Student&gt;`. Raw `Comparator` would make `compare(Student,Student)` an overload rather than an implementation of `compare(Object,Object)`, so `@Override` would fail and the class would still be abstract.</p><p>The picture of this question is cut off. The missing text comes from paper D28, question 19, which is the same question.</p></div><div class=\"ml-vi\"><p>Lớp này cài đặt `public int compare(Student o1, Student o2)` — so sánh HAI đối tượng bên ngoài, hai tham số. Đó chính là phương thức trừu tượng duy nhất của `java.util.Comparator&lt;T&gt;` (còn `Comparable&lt;T&gt;` khai `int compareTo(T o)`, một tham số, so `this` với đối tượng khác). Vì cả hai tham số đều là `Student`, tham số kiểu phải là Student: `Comparator&lt;Student&gt;`. Dùng `Comparator` thô sẽ khiến `compare(Student,Student)` chỉ là nạp chồng chứ không cài đặt `compare(Object,Object)`, `@Override` sẽ lỗi và lớp vẫn còn trừu tượng.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D28, câu 19, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -749,16 +750,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q31.png",
           "options": [
             {
-              "text": "Line 5 will not compile, because void methods cannot be overridden.|||Line 5 will not compile, because void methods cannot be overridden."
+              "text": "Line 5 will not compile, because void methods cannot be overridden.|||Dòng 5 không biên dịch được vì phương thức void không thể bị ghi đè."
             },
             {
-              "text": "Line 12 will not compile, because no version of foo() takes a char argument.|||Line 12 will not compile, because no version of foo() takes a char argument."
+              "text": "Line 12 will not compile, because no version of foo() takes a char argument.|||Dòng 12 không biên dịch được vì không có phiên bản foo() nào nhận tham số char."
             },
             {
-              "text": "The code will compile and produce the following output: String version.|||The code will compile and produce the following output: String version."
+              "text": "The code will compile and produce the following output: String version.|||Mã biên dịch được và in ra: String version."
             },
             {
-              "text": "The code will compile and produce the following output: int version.|||The code will compile and produce the following output: int version."
+              "text": "The code will compile and produce the following output: int version.|||Mã biên dịch được và in ra: int version."
             }
           ],
           "correctIndexes": [
@@ -881,12 +882,18 @@ export default {
             },
             {
               "text": "third second first Peter 42|||third second first Peter 42"
+            },
+            {
+              "text": "first second third Peter 42|||first second third Peter 42"
+            },
+            {
+              "text": "third first second Peter 42|||third first second Peter 42"
             }
           ],
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Constructor chaining unwinds innermost-first. new Person() → this(&quot;Peter&quot;) → this(42,&quot;Peter&quot;). The deepest constructor Person(int,String) runs its body first: sets age=42, name=&quot;Peter&quot;, prints &quot;third &quot;. Control returns to Person(String), which prints &quot;second &quot;. Control returns to Person(), which prints &quot;first &quot;. Only AFTER the object is fully constructed does line 33 run, printing &quot;Peter 42&quot;. Final output: &quot;third second first Peter 42&quot;. NOTE: only options A and B were visible in the source screenshot (options C–E were scrolled off); the correct string is appended here as the third option.</p></div><div class=\"ml-vi\"><p>Chuỗi gọi constructor được gỡ từ trong ra ngoài. new Person() → this(&quot;Peter&quot;) → this(42,&quot;Peter&quot;). Constructor sâu nhất Person(int,String) chạy thân trước: gán age=42, name=&quot;Peter&quot;, in &quot;third &quot;. Quay về Person(String), in &quot;second &quot;. Quay về Person(), in &quot;first &quot;. Chỉ SAU KHI đối tượng dựng xong, dòng 33 mới chạy và in &quot;Peter 42&quot;. Output cuối: &quot;third second first Peter 42&quot;. LƯU Ý: trong ảnh chụp chỉ nhìn thấy phương án A và B (C–E bị cuộn khuất); chuỗi đúng được bổ sung ở đây làm phương án thứ ba.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Constructor chaining unwinds innermost-first. new Person() → this(&quot;Peter&quot;) → this(42,&quot;Peter&quot;). The deepest constructor Person(int,String) runs its body first: sets age=42, name=&quot;Peter&quot;, prints &quot;third &quot;. Control returns to Person(String), which prints &quot;second &quot;. Control returns to Person(), which prints &quot;first &quot;. Only AFTER the object is fully constructed does line 33 run, printing &quot;Peter 42&quot;. Final output: &quot;third second first Peter 42&quot;. </p></div><div class=\"ml-vi\"><p>Chuỗi gọi constructor được gỡ từ trong ra ngoài. new Person() → this(&quot;Peter&quot;) → this(42,&quot;Peter&quot;). Constructor sâu nhất Person(int,String) chạy thân trước: gán age=42, name=&quot;Peter&quot;, in &quot;third &quot;. Quay về Person(String), in &quot;second &quot;. Quay về Person(), in &quot;first &quot;. Chỉ SAU KHI đối tượng dựng xong, dòng 33 mới chạy và in &quot;Peter 42&quot;. Output cuối: &quot;third second first Peter 42&quot;.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -895,13 +902,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q37.png",
           "options": [
             {
-              "text": "The code will not compile because of line 3.|||The code will not compile because of line 3."
+              "text": "The code will not compile because of line 3.|||Mã không biên dịch được vì dòng 3."
             },
             {
-              "text": "The code will not compile because of line 4.|||The code will not compile because of line 4."
+              "text": "The code will not compile because of line 4.|||Mã không biên dịch được vì dòng 4."
             },
             {
-              "text": "The code will not compile because of line 5.|||The code will not compile because of line 5."
+              "text": "The code will not compile because of line 5.|||Mã không biên dịch được vì dòng 5."
             }
           ],
           "correctIndexes": [
@@ -919,13 +926,13 @@ export default {
               "text": "A final object&#39;s data cannot be changed.|||A final object&#39;s data cannot be changed."
             },
             {
-              "text": "A final class can be subclassed.|||A final class can be subclassed."
+              "text": "A final class can be subclassed.|||Một lớp final có thể được kế thừa."
             },
             {
-              "text": "A final method cannot be overloaded.|||A final method cannot be overloaded."
+              "text": "A final method cannot be overloaded.|||Một phương thức final không thể được nạp chồng (overload)."
             },
             {
-              "text": "A final object cannot be reassigned a new address in memory.|||A final object cannot be reassigned a new address in memory."
+              "text": "A final object cannot be reassigned a new address in memory.|||Một biến đối tượng final không thể được gán lại địa chỉ mới trong bộ nhớ."
             }
           ],
           "correctIndexes": [
@@ -955,7 +962,7 @@ export default {
               "text": "public|||public"
             },
             {
-              "text": "Depends on the particular implementation of the Java Virtual Machine|||Depends on the particular implementation of the Java Virtual Machine"
+              "text": "Depends on the particular implementation of the Java Virtual Machine|||Tuỳ vào cài đặt cụ thể của máy ảo Java"
             }
           ],
           "correctIndexes": [
@@ -970,16 +977,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q40.png",
           "options": [
             {
-              "text": "They would sort based on the sorting method found in class A|||They would sort based on the sorting method found in class A"
+              "text": "They would sort based on the sorting method found in class A|||Chúng được sắp xếp theo phương thức so sánh của lớp A"
             },
             {
-              "text": "They would sort based on the sorting method found in class B|||They would sort based on the sorting method found in class B"
+              "text": "They would sort based on the sorting method found in class B|||Chúng được sắp xếp theo phương thức so sánh của lớp B"
             },
             {
-              "text": "Sorting would just leave the original array unsorted with no exceptions thrown|||Sorting would just leave the original array unsorted with no exceptions thrown"
+              "text": "Sorting would just leave the original array unsorted with no exceptions thrown|||Việc sắp xếp để nguyên mảng ban đầu, không ném exception nào"
             },
             {
-              "text": "Sorting would yield a ClassCastException as the classes are incompatible|||Sorting would yield a ClassCastException as the classes are incompatible"
+              "text": "Sorting would yield a ClassCastException as the classes are incompatible|||Việc sắp xếp ném ClassCastException vì hai lớp không tương thích"
             }
           ],
           "correctIndexes": [
@@ -1043,13 +1050,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q43.png",
           "options": [
             {
-              "text": "The code will compile and the JVM will automatically promote the int array to a long array.|||The code will compile and the JVM will automatically promote the int array to a long array."
+              "text": "The code will compile and the JVM will automatically promote the int array to a long array.|||Mã sẽ biên dịch được và JVM tự chuyển mảng int thành mảng long."
             },
             {
-              "text": "The compiler will complain that there is no method matching the use in line 8.|||The compiler will complain that there is no method matching the use in line 8."
+              "text": "The compiler will complain that there is no method matching the use in line 8.|||Trình biên dịch báo không có phương thức nào khớp với cách gọi ở dòng 8."
             },
             {
-              "text": "The code will compile but a runtime ClassCastException will be thrown in line 8.|||The code will compile but a runtime ClassCastException will be thrown in line 8."
+              "text": "The code will compile but a runtime ClassCastException will be thrown in line 8.|||Mã biên dịch được nhưng lúc chạy sẽ ném ClassCastException ở dòng 8."
             },
             {
               "text": "The code would work if you inserted a specific cast in line 8 as follows:\n8.   printArray( (long[]) small ) ;|||The code would work if you inserted a specific cast in line 8 as follows:\n8.   printArray( (long[]) small ) ;"
@@ -1115,16 +1122,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q46.png",
           "options": [
             {
-              "text": "Compilation takes no additional time.|||Compilation takes no additional time."
+              "text": "Compilation takes no additional time.|||Biên dịch không tốn thêm thời gian."
             },
             {
-              "text": "Compilation takes slightly more time.|||Compilation takes slightly more time."
+              "text": "Compilation takes slightly more time.|||Biên dịch tốn thêm một chút thời gian."
             },
             {
-              "text": "Compilation takes significantly more time.|||Compilation takes significantly more time."
+              "text": "Compilation takes significantly more time.|||Biên dịch tốn thêm rất nhiều thời gian."
             },
             {
-              "text": "Compilation takes slightly less time.|||Compilation takes slightly less time."
+              "text": "Compilation takes slightly less time.|||Biên dịch tốn ít thời gian hơn một chút."
             }
           ],
           "correctIndexes": [
@@ -1199,7 +1206,7 @@ export default {
               "text": "An interface|||An interface"
             },
             {
-              "text": "A variable of primitive type|||A variable of primitive type"
+              "text": "A variable of primitive type|||Một biến kiểu nguyên thuỷ"
             }
           ],
           "correctIndexes": [

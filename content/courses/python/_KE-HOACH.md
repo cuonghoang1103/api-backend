@@ -23,10 +23,26 @@ Bối cảnh ví dụ xuyên suốt: công ty giao hàng giả tưởng "Sao Mai
 | Phần | Trạng thái |
 |---|---|
 | Mục 0, Chương 1 tới 4 | xong 23/12/2026 |
-| Code Lab `python-practice` cho các chương trên | đang làm |
-| Chương 5, 6, 7 | chưa |
-| Chương 8, 9, 10, 11 | chưa |
-| Chương 12 và đề cuối khoá | chưa |
+| Code Lab `python-practice` Chương 0 tới 12: 63 module, 110 đề | xong 23/12/2026 |
+| Chương 5 | xong 23/12/2026 |
+| Chương 6 | xong 23/12/2026 |
+| Chương 7 | xong 23/12/2026 |
+| Chương 8 | xong 23/12/2026 |
+| Chương 9 | xong 23/12/2026 |
+| Chương 10 | xong 23/12/2026 |
+| Chương 11 | xong 23/12/2026 (dự án `rainlate`, mã chung ở `_rainlate.mjs`; không có quiz vì là chương dự án) |
+| Chương 12 và đề cuối khoá | xong 23/12/2026 (dự án `codcheck` ở `_cod.mjs`, 66 test; lab 12.6 ở `_bao-cao-sang.mjs`, 20 test; đề 40 câu) |
+
+## Việc còn lại
+
+- **Slide:** chưa có. Làm theo khuôn slide PostgreSQL, lấy con số từ khối đã chạy, không gõ tay.
+- **Video:** chưa có. Chờ Gemini sau 27/12/2026.
+- **Lệnh Windows:** mọi `win:` viết theo tài liệu, chưa chạy trên Windows thật. Ưu tiên thử: 12.4 (Task Scheduler, `run_limited` với `taskkill`), 0.1 (cài đặt), 6.5 tới 6.8 (đóng gói).
+- **Chưa thử thật:** SMTP có TLS với máy chủ thật, mở tệp bằng Excel thật, đẩy lên PyPI thật, notebook ở 10.4.
+
+## Xem lại khi khoá xong
+
+- `httpx` hay `httpx2`: quyết 23/12/2026 là giữ `httpx`, bài 8.1 có một đoạn về `httpx2` (nhóm Pydantic tiếp quản từ 5/2026, SDK của OpenAI và Anthropic đã dùng). Khi khoá xong thì xem lại: `httpx` còn được vá lỗi bảo mật không, Pyodide có `httpx2` chưa. Đổi thì phải chạy lại Chương 8, 9, 11, 12 và máy chấm.
 
 ## Khoá này dạy, khoá kia dạy
 
@@ -42,7 +58,7 @@ Không trỏ người học sang bài còn "Đang soạn": thứ cần ngay thì
 | 4 | dataclass, dunder, Protocol, Pydantic cho dữ liệu vào của script | thiết kế dễ test: `testing` 3.4 · Pydantic làm hợp đồng API, settings, response model: `fastapi` Chương 1, 2 · kiểm đầu ra LLM: `llm-apps` 9.2 |
 | 5 | `raise from`, nhóm ngoại lệ, `with` tự viết, pathlib, csv, openpyxl, dữ liệu bẩn tiếng Việt, module `logging`, zoneinfo, module `re` | đọc log, trường chung, log có cấu trúc: `log-tu-a-den-z` 10.8 · cú pháp regex: `ide-va-do-nghe-dev` Chương 4, `web-foundations` 11.5 · chất lượng dữ liệu của kho phân tích: `data-engineering` Chương 8 (đang soạn, chưa link) · đối chiếu dữ liệu với khách: FDE Chương 3 |
 | 6 | uv, type hint, pyright, ruff, argparse và Typer, wheel, PyPI | semver, chuỗi cung ứng: `nodejs` 4.2, 4.3 · phát hành trong CI: `github-actions` Chương 14 |
-| 7 | pytest: fixture, parametrize, monkeypatch, tmp_path, MockTransport | thế nào là test tốt, stub/mock/fake, TDD, độ phủ: `testing` Chương 1, 3, 8, 10 |
+| 7 | pytest: fixture, parametrize, monkeypatch, tmp_path, autospec, Hypothesis (máy chủ giả MockTransport dạy ở Chương 8, sau khi đã biết httpx) | thế nào là test tốt, stub/mock/fake, TDD, độ phủ: `testing` Chương 1, 3, 8, 10 |
 | 8 | httpx, retry viết bằng decorator, generator đi qua các trang, client sống được với API trục trặc | HTTP và mã trạng thái: `web-foundations` Chương 6 · lùi dần, idempotency, thiết kế phân trang phía máy chủ: `api-design` Chương 3, 5 · hạn mức của API AI: `llm-apps` 6.3 · tích hợp hệ thống cũ của khách: FDE Chương 4 |
 | 9 | coroutine khác Promise, TaskGroup, Semaphore; 9.5 chọn và viết `concurrent.futures` cho việc văn phòng; 9.6 `timeit`, `tracemalloc`, đọc `cProfile` của script | GIL, threading, multiprocessing, asyncio có đo: `operating-systems-for-developers` 4.4 · profiler: `operating-systems-for-developers` 15.4 · event loop: `web-foundations` 5.1, `nodejs` 2.2 · gọi nhiều tool AI song song: `llm-apps` 9.3 |
 | 10 | numpy vừa đủ, pandas cho bảng văn phòng, giá trị thiếu trong Excel thật, merge có kiểm, sqlite3 và psycopg | numpy và pandas cho mô hình: `machine-learning` Chương 3, 4 (đang soạn, chưa link) · thống kê, EDA: `statistics-data-science` (đang soạn, chưa link) · SQL: `postgresql` · ETL, Airflow, dbt: `data-engineering` |

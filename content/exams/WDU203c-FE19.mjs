@@ -170,9 +170,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Demand characteristics refers to how the artificial setting/awareness of being observed changes participant behavior compared to natural use.</p></div><div class=\"ml-vi\"><p>Demand characteristics đề cập đến việc bối cảnh nhân tạo/nhận thức đang bị quan sát làm thay đổi hành vi của người tham gia so với khi sử dụng tự nhiên.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Demand characteristics are hints that let participants guess what the researcher wants, and then they say or do that. Behaving differently just because someone is watching is the observer effect.</p></div><div class=\"ml-vi\"><p>Demand characteristics là những dấu hiệu khiến người tham gia đoán ra điều người nghiên cứu muốn, rồi nói hoặc làm theo. Cư xử khác đi chỉ vì có người nhìn là hiệu ứng người quan sát.</p></div>"
         },
         {
           "kind": "MCQ",

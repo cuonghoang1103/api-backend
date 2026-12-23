@@ -117,7 +117,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>A system with 32 bit virtual address. If the page size is 16 KB and each table entry occupies ... [entry size text cut off in source image] ... what is the size of the page table?</p></div><div class=\"ml-vi\"><p>Một hệ thống có địa chỉ ảo 32 bit. Nếu kích thước trang là 16 KB và mỗi mục trong bảng trang chiếm ... [phần chữ ghi kích thước mục bị cắt trong ảnh gốc] ... thì kích thước bảng trang là bao nhiêu?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>A system with 32 bit virtual address. If the page size is 16 KB and each table entry occupies […] what is the size of the page table?</p></div><div class=\"ml-vi\"><p>Một hệ thống có địa chỉ ảo 32 bit. Nếu kích thước trang là 16 KB và mỗi mục trong bảng trang chiếm […] thì kích thước bảng trang là bao nhiêu?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/OSG202/D20/q5.png",
           "options": [
             {
@@ -136,7 +136,8 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Number of pages = 2^32 / 2^14 (16KB = 2^14) = 2^18 entries. Assuming the standard 4-byte page table entry size (this detail was cut off in the source image, but 4 bytes is the conventional value for this well-known textbook question), page table size = 2^18 * 4 bytes = 2^20 bytes = 1 MB.</p></div><div class=\"ml-vi\"><p>Số trang = 2^32 / 2^14 (16KB = 2^14) = 2^18 mục. Giả sử kích thước mỗi mục là 4 byte (giá trị chuẩn thường dùng cho dạng câu hỏi này, phần chữ ghi kích thước mục bị cắt mất trong ảnh gốc), kích thước bảng trang = 2^18 × 4 byte = 2^20 byte = 1 MB.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Number of pages = 2^32 / 2^14 (16KB = 2^14) = 2^18 entries. Assuming the standard 4-byte page table entry size, page table size = 2^18 * 4 bytes = 2^20 bytes = 1 MB.</p></div><div class=\"ml-vi\"><p>Số trang = 2^32 / 2^14 (16KB = 2^14) = 2^18 mục. Giả sử kích thước mỗi mục là 4 byte, kích thước bảng trang = 2^18 × 4 byte = 2^20 byte = 1 MB.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -151,7 +152,7 @@ export default {
               "text": "The last page of the job is less than the maximum page size|||Trang cuối cùng của job nhỏ hơn kích thước trang tối đa"
             },
             {
-              "text": "The virtual memory assigned to the program is less than the physical memory assigned ... [text cut off at edge of source image]|||Bộ nhớ ảo cấp cho chương trình nhỏ hơn bộ nhớ vật lý được cấp ... [phần chữ bị cắt ở mép ảnh gốc]"
+              "text": "The virtual memory assigned to the program is less than the physical memory assigned to it|||Bộ nhớ ảo cấp cho chương trình nhỏ hơn bộ nhớ vật lý cấp cho nó"
             },
             {
               "text": "Such thing cannot happen|||Điều này không thể xảy ra"
@@ -496,7 +497,8 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Best-effort answer: among the standard page-table-entry bits (present/absent, caching-disabled, referenced, modified), the Referenced bit is the one page-replacement algorithms (e.g. NRU/clock/aging) use to protect recently-used pages from being evicted, which is the closest fit to &quot;indicating a page should stay locked in memory&quot; among the given choices. Note: none of the 4 options is a textbook-standard dedicated &quot;lock bit&quot; - this question&#39;s premise doesn&#39;t map cleanly onto Tanenbaum&#39;s/Silberschatz&#39;s canonical PTE fields, so treat this answer with caution.</p></div><div class=\"ml-vi\"><p>Đáp án phỏng đoán tốt nhất: trong số các bit chuẩn của page table entry (present/absent, caching-disabled, referenced, modified), bit Referenced là bit được các thuật toán thay trang (NRU/clock/aging) dùng để bảo vệ các trang mới được truy cập gần đây khỏi bị loại bỏ - gần nghĩa nhất với việc &quot;đánh dấu trang cần giữ lại/khoá trong bộ nhớ&quot; trong 4 lựa chọn. Lưu ý: không lựa chọn nào trong 4 lựa chọn là một &quot;bit khoá&quot; chuẩn theo giáo trình (Tanenbaum/Silberschatz không có field này khớp hoàn toàn), nên cần thận trọng với đáp án này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Best-effort answer: among the standard page-table-entry bits (present/absent, caching-disabled, referenced, modified), the Referenced bit is the one page-replacement algorithms (e.g. NRU/clock/aging) use to protect recently-used pages from being evicted, which is the closest fit to &quot;indicating a page should stay locked in memory&quot; among the given choices. Note: none of the 4 options is a textbook-standard dedicated &quot;lock bit&quot; - this question&#39;s premise doesn&#39;t map cleanly onto Tanenbaum&#39;s/Silberschatz&#39;s canonical PTE fields, so treat this answer with caution.</p></div><div class=\"ml-vi\"><p>Đáp án phỏng đoán tốt nhất: trong số các bit chuẩn của page table entry (present/absent, caching-disabled, referenced, modified), bit Referenced là bit được các thuật toán thay trang (NRU/clock/aging) dùng để bảo vệ các trang mới được truy cập gần đây khỏi bị loại bỏ - gần nghĩa nhất với việc &quot;đánh dấu trang cần giữ lại/khoá trong bộ nhớ&quot; trong 4 lựa chọn. Lưu ý: không lựa chọn nào trong 4 lựa chọn là một &quot;bit khoá&quot; chuẩn theo giáo trình (Tanenbaum/Silberschatz không có field này khớp hoàn toàn), nên cần thận trọng với đáp án này.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

@@ -247,13 +247,13 @@ export default {
           "prompt": "Which of the following words indicates the universal quantifier ($\\forall$)?|||Từ nào sau đây chỉ lượng từ phổ dụng ($\\forall$)?",
           "options": [
             {
-              "text": "Every, all, arbitrary, each|||Every, all, arbitrary, each"
+              "text": "Every, all, arbitrary, each|||Mọi (every), tất cả (all), tuỳ ý (arbitrary), mỗi (each)"
             },
             {
-              "text": "Every, all, few, many|||Every, all, few, many"
+              "text": "Every, all, few, many|||Mọi (every), tất cả (all), một ít (few), nhiều (many)"
             },
             {
-              "text": "Every, all, some, each|||Every, all, some, each"
+              "text": "Every, all, some, each|||Mọi (every), tất cả (all), một số (some), mỗi (each)"
             },
             {
               "text": "None of the other choices is correct.|||Không đáp án nào đúng."
@@ -696,13 +696,13 @@ export default {
           "prompt": "Suppose that the variable x represents students, $F(x)$ means \"x is a freshman\", and $M(x)$ means \"x is a math major\". Translate $\\forall x(M(x) \\to F(x))$ into an English statement.|||Giả sử biến x đại diện sinh viên, $F(x)$ là \"x là sinh viên năm nhất\", $M(x)$ là \"x là sinh viên chuyên ngành toán\". Dịch $\\forall x(M(x) \\to F(x))$ sang câu tiếng Anh.",
           "options": [
             {
-              "text": "No math major is a freshman|||No math major is a freshman"
+              "text": "No math major is a freshman|||Không sinh viên ngành toán nào là sinh viên năm nhất"
             },
             {
-              "text": "Every math major is a freshman|||Every math major is a freshman"
+              "text": "Every math major is a freshman|||Mọi sinh viên ngành toán đều là sinh viên năm nhất"
             },
             {
-              "text": "Some freshmen are math majors|||Some freshmen are math majors"
+              "text": "Some freshmen are math majors|||Một số sinh viên năm nhất học ngành toán"
             },
             {
               "text": "None of these|||None of these"
@@ -1786,9 +1786,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\">This is the classic $\\mathbb{N}\\to\\mathbb{Z}$ enumeration: even n map to non-positive integers ($0,-1,-2,\\dots$), odd n map to positive integers ($1,2,3,\\dots$), covering all of $\\mathbb{Z}$ exactly once each — a bijection.</div><div class=\"ml-vi\">Đây là song ánh chuẩn $\\mathbb{N}\\to\\mathbb{Z}$: n chẵn ánh xạ tới số nguyên $\\le0$, n lẻ ánh xạ tới số nguyên dương, phủ đúng mỗi số nguyên một lần — song ánh.</div>",
+          "explanation": "<div class=\"ml-en\"><p>Even n gives 0, −1, −2, … and odd n gives 1, 5, 13, …. No value repeats, so f is one-to-one. The value 2 never appears, because $(n^2+1)/2=2$ needs $n^2=3$, so f is not onto.</p></div><div class=\"ml-vi\"><p>n chẵn cho 0, −1, −2, …; n lẻ cho 1, 5, 13, …. Không giá trị nào lặp nên f đơn ánh. Giá trị 2 không bao giờ xuất hiện, vì $(n^2+1)/2=2$ cần $n^2=3$, nên f không toàn ánh.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/PT1/q69.png"
         },
         {

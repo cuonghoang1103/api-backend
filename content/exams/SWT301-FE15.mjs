@@ -748,7 +748,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Exhaustive testing (all input/precondition combinations) is impractical for real systems, though possible only for trivial cases.</p></div><div class=\"ml-vi\"><p>Kiểm thử toàn diện (mọi tổ hợp đầu vào/tiền điều kiện) là không thực tế với hệ thống thực, chỉ có thể với các trường hợp tầm thường.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Exhaustive testing (all input/precondition combinations) is impractical for real systems, though possible only for trivial cases.</p><p><strong>Note:</strong> Sources differ here. The well-known version of this question marks &quot;impractical but possible&quot;, while the course slides (SWT1) say &quot;Exhaustive testing is impossible&quot;. Both mean the same thing in practice: do not plan on testing every input.</p></div><div class=\"ml-vi\"><p>Kiểm thử toàn diện (mọi tổ hợp đầu vào/tiền điều kiện) là không thực tế với hệ thống thực, chỉ có thể với các trường hợp tầm thường.</p><p><strong>Lưu ý:</strong> Các nguồn nói khác nhau. Bản quen thuộc của câu này chấm &quot;impractical but possible&quot;, còn slide môn (SWT1) ghi &quot;Exhaustive testing is impossible&quot;. Thực tế cả hai cùng ý: đừng định thử hết mọi đầu vào.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -916,7 +916,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Most defects are introduced early, in the analysis and design phase. (Some banks cite the requirements phase — ambiguous.)</p></div><div class=\"ml-vi\"><p>Phần lớn khiếm khuyết được đưa vào từ sớm, ở giai đoạn phân tích và thiết kế. (Một số ngân hàng đề nêu giai đoạn yêu cầu — mơ hồ.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Most defects are introduced early, in the analysis and design phase. (Some banks cite the requirements phase — ambiguous.)</p><p><strong>Note:</strong> Sources differ here. The slides of SWR302 say 56% of faults come from requirements. Some books on software testing point to analysis and design. Papers mark either one.</p></div><div class=\"ml-vi\"><p>Phần lớn khiếm khuyết được đưa vào từ sớm, ở giai đoạn phân tích và thiết kế. </p><p><strong>Lưu ý:</strong> Các nguồn nói khác nhau. Slide môn SWR302 ghi 56% lỗi đến từ yêu cầu. Một số sách kiểm thử lại chỉ ra giai đoạn phân tích và thiết kế. Có đề chấm ý này, có đề chấm ý kia.</p></div>"
         },
         {
           "kind": "MCQ",

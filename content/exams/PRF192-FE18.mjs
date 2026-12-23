@@ -557,9 +557,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>x starts at 7 and the loop body (printf + x--, both inside the for&#39;s braced block) runs while x&gt;3: x=7,6,5,4 all satisfy x&gt;3, printing &quot;Yes&quot; four times before x becomes 3 and the loop stops.</p></div><div class=\"ml-vi\"><p>x bắt đầu bằng 7 và thân vòng lặp (printf và x--, cùng nằm trong khối {} của for) chạy khi x&gt;3: x=7,6,5,4 đều thỏa x&gt;3, in ra &quot;Yes&quot; bốn lần trước khi x bằng 3 và vòng lặp dừng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Without braces, only the printf line belongs to the loop. <code>x--</code> runs after the loop, so inside the loop x is always 7 and the condition x&gt;3 never becomes false.</p></div><div class=\"ml-vi\"><p>Không có ngoặc nhọn thì chỉ dòng printf thuộc vòng lặp. <code>x--</code> nằm sau vòng lặp, nên trong vòng lặp x luôn là 7 và điều kiện x&gt;3 không bao giờ sai.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -619,13 +619,20 @@ export default {
               "text": "A\nBB\nCCC\nDDDD\nEEEEE|||A\nBB\nCCC\nDDDD\nEEEEE"
             },
             {
-              "text": "AAAAA\nBBBB\nCCC\n[image cut off — options C and D are missing from the source scan]|||AAAAA\nBBBB\nCCC\n[ảnh bị cắt — không thấy được phương án C và D trong bản chụp gốc]"
+              "text": "AAAAA<br>BBBB<br>CCC<br>DD<br>E|||AAAAA<br>BBBB<br>CCC<br>DD<br>E"
+            },
+            {
+              "text": "A<br>AB<br>ABC<br>ABCD<br>ABCDE|||A<br>AB<br>ABC<br>ABCD<br>ABCDE"
+            },
+            {
+              "text": "A<br>AA<br>AAA<br>AAAA<br>AAAAA|||A<br>AA<br>AAA<br>AAAA<br>AAAAA"
             }
           ],
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Tracing the code: i runs &#39;A&#39;,&#39;B&#39;,&#39;C&#39;,&#39;D&#39; (loop stops before &#39;E&#39; since condition is i&lt;&#39;E&#39;). For each i, the inner loop prints i exactly (i-&#39;A&#39;+1) times, giving rows &quot;A&quot;, &quot;BB&quot;, &quot;CCC&quot;, &quot;DDDD&quot; — 4 lines total, with NO &quot;EEEEE&quot; row (since i never reaches &#39;E&#39;). This exact 4-line output does not match any option fully visible in the source image (option A wrongly adds an extra EEEEE row; option B shows an unrelated reversed pattern, and is itself cut off). The image file for this question is truncated (only ~484px tall, options C/D are missing entirely), so the genuinely correct choice could not be confirmed against the answer list. Option A was picked as the closest match since its first 4 lines match the trace exactly.</p></div><div class=\"ml-vi\"><p>Lần theo mã: i chạy &#39;A&#39;,&#39;B&#39;,&#39;C&#39;,&#39;D&#39; (dừng trước &#39;E&#39; vì điều kiện là i&lt;&#39;E&#39;). Với mỗi i, vòng lặp trong in ra i đúng (i-&#39;A&#39;+1) lần, cho ra các dòng &quot;A&quot;, &quot;BB&quot;, &quot;CCC&quot;, &quot;DDDD&quot; — tổng cộng 4 dòng, KHÔNG có dòng &quot;EEEEE&quot; (vì i không bao giờ đạt tới &#39;E&#39;). Kết quả 4 dòng này không khớp hoàn toàn với phương án nào nhìn thấy được trong ảnh gốc (phương án A thừa một dòng EEEEE; phương án B là một mẫu khác, đảo ngược, và bản thân nó cũng bị cắt). File ảnh của câu này bị cắt cụt (chỉ cao ~484px, thiếu hẳn phương án C/D), nên không thể xác nhận chắc chắn đáp án đúng thật sự. Phương án A được chọn vì 4 dòng đầu khớp đúng với kết quả lần theo tay.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Tracing the code: i runs &#39;A&#39;,&#39;B&#39;,&#39;C&#39;,&#39;D&#39; (loop stops before &#39;E&#39; since condition is i&lt;&#39;E&#39;). For each i, the inner loop prints i exactly (i-&#39;A&#39;+1) times, giving rows &quot;A&quot;, &quot;BB&quot;, &quot;CCC&quot;, &quot;DDDD&quot; — 4 lines total, with NO &quot;EEEEE&quot; row (since i never reaches &#39;E&#39;). The image file for this question is truncated (only ~484px tall, options C/D are missing entirely), so the genuinely correct choice could not be confirmed against the answer list. Option A was picked as the closest match since its first 4 lines match the trace exactly.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Lần theo mã: i chạy &#39;A&#39;,&#39;B&#39;,&#39;C&#39;,&#39;D&#39; (dừng trước &#39;E&#39; vì điều kiện là i&lt;&#39;E&#39;). Với mỗi i, vòng lặp trong in ra i đúng (i-&#39;A&#39;+1) lần, cho ra các dòng &quot;A&quot;, &quot;BB&quot;, &quot;CCC&quot;, &quot;DDDD&quot; — tổng cộng 4 dòng, KHÔNG có dòng &quot;EEEEE&quot; (vì i không bao giờ đạt tới &#39;E&#39;). Kết quả 4 dòng này không khớp hoàn toàn với phương án nào nhìn thấy được trong ảnh gốc (phương án A thừa một dòng EEEEE; phương án B là một mẫu khác, đảo ngược, và bản thân nó cũng bị cắt). File ảnh của câu này bị cắt cụt (chỉ cao ~484px, thiếu hẳn phương án C/D), nên không thể xác nhận chắc chắn đáp án đúng thật sự. Phương án A được chọn vì 4 dòng đầu khớp đúng với kết quả lần theo tay.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

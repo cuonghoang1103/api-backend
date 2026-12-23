@@ -566,9 +566,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>In object structuring for real-time/COMET analysis, a timer object is a special entity object that represents an internal clock, keeping track of time internally and generating an event when a timeout occurs.</p></div><div class=\"ml-vi\"><p>Trong cấu trúc đối tượng cho phân tích COMET/thời gian thực, timer object là một entity object đặc biệt đại diện cho một đồng hồ nội bộ, tự theo dõi thời gian và phát sinh sự kiện khi hết thời gian chờ (timeout).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A timer object is a control object awakened by an external timer, such as a hardware clock tick. It then does its work or wakes another object. The clock itself is outside this object. (Gomaa, Software Modeling and Design, chapter 8 exercises.)</p></div><div class=\"ml-vi\"><p>Timer object là đối tượng điều khiển được một bộ định thời bên ngoài đánh thức, ví dụ nhịp của đồng hồ phần cứng. Khi thức, nó làm việc hoặc đánh thức đối tượng khác. Bản thân chiếc đồng hồ nằm ngoài đối tượng này. (Bài tập chương 8, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -669,7 +669,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.17,
-          "prompt": "<div class=\"ml-en\"><p>Which UML diagram is primarily used for modeling relationships between (classes)?</p></div><div class=\"ml-vi\"><p>Sơ đồ UML nào chủ yếu được dùng để mô hình hóa mối quan hệ giữa (các lớp)?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which UML diagram is primarily used for modeling relationships between classes and interfaces?</p></div><div class=\"ml-vi\"><p>Sơ đồ UML nào được dùng chủ yếu để mô hình hóa quan hệ giữa các lớp và interface?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE13/q28.png",
           "options": [
             {
@@ -688,7 +688,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The question stem is cropped after &quot;relationships between&quot; but the intended meaning is clear from context: a class diagram models classes and the relationships (association, aggregation, composition, generalization) between them.</p></div><div class=\"ml-vi\"><p>Phần đề bị cắt sau chữ &quot;mối quan hệ giữa&quot; nhưng ý nghĩa vẫn rõ từ ngữ cảnh: sơ đồ lớp (class diagram) mô hình hóa các lớp và mối quan hệ giữa chúng (association, aggregation, composition, generalization).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A class diagram models classes and the relationships (association, aggregation, composition, generalization) between them.</p><p>The picture of this question is cut off. The missing text comes from paper FE6, question 14, which is the same question.</p></div><div class=\"ml-vi\"><p>Sơ đồ lớp (class diagram) mô hình hóa các lớp và mối quan hệ giữa chúng (association, aggregation, composition, generalization).</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề FE6, câu 14, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -902,9 +902,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The most crucial architectural decision when moving from analysis to design is determining the subsystem structure — how the system is partitioned into subsystems/components — since this shapes all subsequent detailed design decisions.</p></div><div class=\"ml-vi\"><p>Quyết định kiến trúc quan trọng nhất khi chuyển từ phân tích sang thiết kế là xác định cấu trúc phân hệ (subsystem structure) — cách hệ thống được chia thành các subsystem/component — vì điều này định hình mọi quyết định thiết kế chi tiết sau đó.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In analysis, messages are simple and their type is left open. Moving to design, one of the most important decisions is the exact kind of message communication: asynchronous, or synchronous with or without a reply. (Gomaa, Software Modeling and Design, section 13.5.)</p></div><div class=\"ml-vi\"><p>Lúc phân tích, thông điệp còn đơn giản và chưa nói rõ kiểu. Sang thiết kế, một trong những quyết định quan trọng nhất là kiểu truyền thông điệp cụ thể: bất đồng bộ, hay đồng bộ có hoặc không có trả lời. (Gomaa, Software Modeling and Design, mục 13.5.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1358,9 +1358,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>A feature condition is attached to a transition as a guard condition (e.g. [Feature = Selected]); the transition only fires if the associated feature is selected for that product line member, so mechanically it functions exactly as a guard condition.</p></div><div class=\"ml-vi\"><p>Điều kiện đặc trưng được gắn vào một transition dưới dạng guard condition (ví dụ [Feature = Selected]); transition chỉ được kích hoạt nếu đặc trưng liên quan được chọn cho thành viên product line đó, nên về mặt cơ chế nó chính là một guard condition.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A feature condition says whether a feature is selected for this product, so one state machine can serve many members of the line. It is written as a guard on a transition, but its purpose is to identify the selected features. (Gomaa, Software Modeling and Design, chapter 19 exercises.)</p></div><div class=\"ml-vi\"><p>Feature condition cho biết một tính năng có được chọn cho sản phẩm này không, nhờ đó một máy trạng thái dùng được cho nhiều thành viên. Nó được viết thành điều kiện canh trên chuyển trạng thái, nhưng mục đích là nhận ra tính năng nào được chọn. (Bài tập chương 19, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",

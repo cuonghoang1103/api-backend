@@ -49,16 +49,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q2.png",
           "options": [
             {
-              "text": "Statelessness: Each request from a client to server must contain all the information needed to understand and process the request.|||Statelessness: Each request from a client to server must contain all the information needed to understand and process the request."
+              "text": "Statelessness: Each request from a client to server must contain all the information needed to understand and process the request.|||Không trạng thái (Statelessness): Mỗi request từ client đến server phải chứa đầy đủ thông tin cần thiết để hiểu và xử lý request đó."
             },
             {
-              "text": "Cacheability: Responses must define themselves as cacheable or not.|||Cacheability: Responses must define themselves as cacheable or not."
+              "text": "Cacheability: Responses must define themselves as cacheable or not.|||Khả năng lưu đệm (Cacheability): Response phải tự xác định là có thể cache được hay không."
             },
             {
-              "text": "Uniform Interface: The interface between client and server must be uniform and consistent.|||Uniform Interface: The interface between client and server must be uniform and consistent."
+              "text": "Uniform Interface: The interface between client and server must be uniform and consistent.|||Giao diện đồng nhất (Uniform Interface): Giao diện giữa client và server phải đồng nhất và nhất quán."
             },
             {
-              "text": "Stateful interactions: The server must keep track of client state across requests.|||Stateful interactions: The server must keep track of client state across requests."
+              "text": "Stateful interactions: The server must keep track of client state across requests.|||Tương tác có trạng thái: Server phải theo dõi trạng thái của client qua các request."
             }
           ],
           "correctIndexes": [
@@ -102,13 +102,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q4.png",
           "options": [
             {
-              "text": "A tool that manages and routes API requests.|||A tool that manages and routes API requests."
+              "text": "A tool that manages and routes API requests.|||Một công cụ quản lý và định tuyến các API request."
             },
             {
               "text": "A database management system.|||A database management system."
             },
             {
-              "text": "A web server that hosts static files.|||A web server that hosts static files."
+              "text": "A web server that hosts static files.|||Một web server dùng để lưu trữ file tĩnh."
             },
             {
               "text": "A software development framework.|||A software development framework."
@@ -175,16 +175,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q7.png",
           "options": [
             {
-              "text": "An API Gateway can handle authentication and authorization.|||An API Gateway can handle authentication and authorization."
+              "text": "An API Gateway can handle authentication and authorization.|||API Gateway có thể xử lý xác thực (authentication) và phân quyền (authorization)."
             },
             {
-              "text": "An API Gateway is primarily used to store data.|||An API Gateway is primarily used to store data."
+              "text": "An API Gateway is primarily used to store data.|||API Gateway chủ yếu dùng để lưu trữ dữ liệu."
             },
             {
-              "text": "An API Gateway can apply rate limiting to API requests.|||An API Gateway can apply rate limiting to API requests."
+              "text": "An API Gateway can apply rate limiting to API requests.|||API Gateway có thể áp dụng giới hạn tần suất (rate limiting) cho các API request."
             },
             {
-              "text": "An API Gateway cannot perform request validation.|||An API Gateway cannot perform request validation."
+              "text": "An API Gateway cannot perform request validation.|||API Gateway không thể thực hiện việc kiểm tra hợp lệ (validation) của request."
             }
           ],
           "correctIndexes": [
@@ -249,16 +249,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q10.png",
           "options": [
             {
-              "text": "JSON.stringify(obj) is responsible for serialization.|||JSON.stringify(obj) is responsible for serialization."
+              "text": "JSON.stringify(obj) is responsible for serialization.|||JSON.stringify(obj) chịu trách nhiệm serialize."
             },
             {
-              "text": "JSON.parse(serializedObj) is responsible for deserialization.|||JSON.parse(serializedObj) is responsible for deserialization."
+              "text": "JSON.parse(serializedObj) is responsible for deserialization.|||JSON.parse(serializedObj) chịu trách nhiệm deserialize."
             },
             {
-              "text": "console.log(serializedObj) is responsible for serialization.|||console.log(serializedObj) is responsible for serialization."
+              "text": "console.log(serializedObj) is responsible for serialization.|||console.log(serializedObj) chịu trách nhiệm serialize."
             },
             {
-              "text": "console.log(deserializedObj) is responsible for deserialization.|||console.log(deserializedObj) is responsible for deserialization."
+              "text": "console.log(deserializedObj) is responsible for deserialization.|||console.log(deserializedObj) chịu trách nhiệm deserialize."
             }
           ],
           "correctIndexes": [
@@ -298,16 +298,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q12.png",
           "options": [
             {
-              "text": "updateOne is used to update a single document in a collection.|||updateOne is used to update a single document in a collection."
+              "text": "updateOne is used to update a single document in a collection.|||updateOne dùng để cập nhật một document trong collection."
             },
             {
-              "text": "deleteMany is used to delete multiple documents from a collection.|||deleteMany is used to delete multiple documents from a collection."
+              "text": "deleteMany is used to delete multiple documents from a collection.|||deleteMany dùng để xóa nhiều document khỏi collection."
             },
             {
-              "text": "findOne is used to insert a single document into a collection.|||findOne is used to insert a single document into a collection."
+              "text": "findOne is used to insert a single document into a collection.|||findOne dùng để chèn một document vào collection."
             },
             {
-              "text": "insertMany is used to update multiple documents in a collection.|||insertMany is used to update multiple documents in a collection."
+              "text": "insertMany is used to update multiple documents in a collection.|||insertMany dùng để cập nhật nhiều document trong collection."
             }
           ],
           "correctIndexes": [
@@ -323,16 +323,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q13.png",
           "options": [
             {
-              "text": "The driver supports connecting to a MongoDB server.|||The driver supports connecting to a MongoDB server."
+              "text": "The driver supports connecting to a MongoDB server.|||Driver hỗ trợ kết nối đến một MongoDB server."
             },
             {
-              "text": "The driver supports inserting, deleting, updating, and querying documents.|||The driver supports inserting, deleting, updating, and querying documents."
+              "text": "The driver supports inserting, deleting, updating, and querying documents.|||Driver hỗ trợ insert, delete, update và truy vấn document."
             },
             {
-              "text": "The driver supports creating and managing relational databases.|||The driver supports creating and managing relational databases."
+              "text": "The driver supports creating and managing relational databases.|||Driver hỗ trợ tạo và quản lý các cơ sở dữ liệu quan hệ."
             },
             {
-              "text": "The driver supports both callback-based and promise-based interactions.|||The driver supports both callback-based and promise-based interactions."
+              "text": "The driver supports both callback-based and promise-based interactions.|||Driver hỗ trợ tương tác theo cả kiểu callback lẫn promise."
             }
           ],
           "correctIndexes": [
@@ -374,16 +374,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q15.png",
           "options": [
             {
-              "text": "Express.js is free and open-source software under the MIT License.|||Express.js is free and open-source software under the MIT License."
+              "text": "Express.js is free and open-source software under the MIT License.|||Express.js là phần mềm miễn phí và mã nguồn mở theo giấy phép MIT."
             },
             {
-              "text": "Express.js is used only for creating mobile applications.|||Express.js is used only for creating mobile applications."
+              "text": "Express.js is used only for creating mobile applications.|||Express.js chỉ được dùng để tạo ứng dụng di động."
             },
             {
-              "text": "Express.js provides a variety of features for creating both web and mobile applications.|||Express.js provides a variety of features for creating both web and mobile applications."
+              "text": "Express.js provides a variety of features for creating both web and mobile applications.|||Express.js cung cấp nhiều tính năng để xây dựng cả ứng dụng web lẫn ứng dụng di động."
             },
             {
-              "text": "Express.js is a replacement for databases in Node.js applications.|||Express.js is a replacement for databases in Node.js applications."
+              "text": "Express.js is a replacement for databases in Node.js applications.|||Express.js thay thế cho cơ sở dữ liệu trong các ứng dụng Node.js."
             }
           ],
           "correctIndexes": [
@@ -399,16 +399,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q16.png",
           "options": [
             {
-              "text": "It logs all incoming requests to the console.|||It logs all incoming requests to the console."
+              "text": "It logs all incoming requests to the console.|||Nó ghi log mọi request đến vào console."
             },
             {
               "text": "It returns &#39;Welcome to the homepage!&#39; for GET requests to the root URL.|||It returns &#39;Welcome to the homepage!&#39; for GET requests to the root URL."
             },
             {
-              "text": "It returns a 404 error for any undefined routes.|||It returns a 404 error for any undefined routes."
+              "text": "It returns a 404 error for any undefined routes.|||Nó trả về lỗi 404 cho bất kỳ route nào không được định nghĩa."
             },
             {
-              "text": "It only handles POST requests.|||It only handles POST requests."
+              "text": "It only handles POST requests.|||Nó chỉ xử lý request POST."
             }
           ],
           "correctIndexes": [
@@ -475,16 +475,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q19.png",
           "options": [
             {
-              "text": "Database that runs the same everywhere|||Database that runs the same everywhere"
+              "text": "Database that runs the same everywhere|||Cơ sở dữ liệu chạy giống nhau ở mọi nơi"
             },
             {
-              "text": "MongoDB stores data in flexible, JSON-like documents|||MongoDB stores data in flexible, JSON-like documents"
+              "text": "MongoDB stores data in flexible, JSON-like documents|||MongoDB lưu trữ dữ liệu dưới dạng document linh hoạt, giống JSON"
             },
             {
-              "text": "MongoDB is a distributed database at its core, allowing you to intelligently put data where you want it|||MongoDB is a distributed database at its core, allowing you to intelligently put data where you want it"
+              "text": "MongoDB is a distributed database at its core, allowing you to intelligently put data where you want it|||MongoDB về bản chất là một cơ sở dữ liệu phân tán, cho phép bạn chủ động đặt dữ liệu ở nơi mong muốn"
             },
             {
-              "text": "MongoDB is a relational SQL|||MongoDB is a relational SQL"
+              "text": "MongoDB is a relational SQL|||MongoDB là một cơ sở dữ liệu quan hệ SQL"
             }
           ],
           "correctIndexes": [
@@ -499,16 +499,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q20.png",
           "options": [
             {
-              "text": "Creating separate documents for related data|||Creating separate documents for related data"
+              "text": "Creating separate documents for related data|||Tạo các document riêng biệt cho dữ liệu có liên quan"
             },
             {
               "text": "Normalize your data|||Normalize your data"
             },
             {
-              "text": "Use data types efficiently|||Use data types efficiently"
+              "text": "Use data types efficiently|||Sử dụng các kiểu dữ liệu một cách hiệu quả"
             },
             {
-              "text": "Store large binary data in documents|||Store large binary data in documents"
+              "text": "Store large binary data in documents|||Lưu dữ liệu nhị phân lớn trực tiếp trong document"
             }
           ],
           "correctIndexes": [
@@ -598,13 +598,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q24.png",
           "options": [
             {
-              "text": "HTTPS encrypts all data transmitted between the client and server, providing a secure channel for transmitting sensitive data, such as passwords, credit card information, and personal data|||HTTPS encrypts all data transmitted between the client and server, providing a secure channel for transmitting sensitive data, such as passwords, credit card information, and personal data"
+              "text": "HTTPS encrypts all data transmitted between the client and server, providing a secure channel for transmitting sensitive data, such as passwords, credit card information, and personal data|||HTTPS mã hóa toàn bộ dữ liệu truyền giữa client và server, tạo ra một kênh an toàn để truyền dữ liệu nhạy cảm như mật khẩu, thông tin thẻ tín dụng và dữ liệu cá nhân"
             },
             {
-              "text": "HTTPS uses SSL/TLS certificates to authenticate the server and verify that the client is communicating with the correct server.|||HTTPS uses SSL/TLS certificates to authenticate the server and verify that the client is communicating with the correct server."
+              "text": "HTTPS uses SSL/TLS certificates to authenticate the server and verify that the client is communicating with the correct server.|||HTTPS dùng chứng chỉ SSL/TLS để xác thực server và đảm bảo client đang giao tiếp đúng với server mong muốn."
             },
             {
-              "text": "HTTPS can help build trust with your users by providing a secure and trustworthy environment for transmitting sensitive data.|||HTTPS can help build trust with your users by providing a secure and trustworthy environment for transmitting sensitive data."
+              "text": "HTTPS can help build trust with your users by providing a secure and trustworthy environment for transmitting sensitive data.|||HTTPS giúp xây dựng lòng tin với người dùng bằng cách cung cấp một môi trường an toàn, đáng tin cậy để truyền dữ liệu nhạy cảm."
             },
             {
               "text": "HTTPS can add some overhead to your application&#39;s performance, as the encryption and decryption of data requires additional computational resources|||HTTPS can add some overhead to your application&#39;s performance, as the encryption and decryption of data requires additional computational resources"
@@ -624,16 +624,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q25.png",
           "options": [
             {
-              "text": "Including API keys in URL parameters|||Including API keys in URL parameters"
+              "text": "Including API keys in URL parameters|||Đưa API key vào tham số của URL"
             },
             {
-              "text": "Using HTTPS for all communications|||Using HTTPS for all communications"
+              "text": "Using HTTPS for all communications|||Sử dụng HTTPS cho toàn bộ giao tiếp"
             },
             {
               "text": "Disabling CORS|||Disabling CORS"
             },
             {
-              "text": "Using JWT (JSON Web Tokens) for authentication|||Using JWT (JSON Web Tokens) for authentication"
+              "text": "Using JWT (JSON Web Tokens) for authentication|||Sử dụng JWT (JSON Web Token) để xác thực"
             }
           ],
           "correctIndexes": [
@@ -673,16 +673,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q27.png",
           "options": [
             {
-              "text": "Models are responsible for all document interactions like creating, reading, updating, and deleting (CRUD).|||Models are responsible for all document interactions like creating, reading, updating, and deleting (CRUD)."
+              "text": "Models are responsible for all document interactions like creating, reading, updating, and deleting (CRUD).|||Model chịu trách nhiệm cho tất cả các tương tác với document như tạo, đọc, cập nhật và xóa (CRUD)."
             },
             {
-              "text": "Models are used only for creating documents.|||Models are used only for creating documents."
+              "text": "Models are used only for creating documents.|||Model chỉ được dùng để tạo document."
             },
             {
-              "text": "Models are used to define database indexes.|||Models are used to define database indexes."
+              "text": "Models are used to define database indexes.|||Model được dùng để định nghĩa index của cơ sở dữ liệu."
             },
             {
-              "text": "Models apply the schema to each document in its collection.|||Models apply the schema to each document in its collection."
+              "text": "Models apply the schema to each document in its collection.|||Model áp dụng schema lên từng document trong collection của nó."
             }
           ],
           "correctIndexes": [
@@ -698,13 +698,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q28.png",
           "options": [
             {
-              "text": "No structure is imposed on the document.|||No structure is imposed on the document."
+              "text": "No structure is imposed on the document.|||Không có cấu trúc bắt buộc nào được áp đặt lên document."
             },
             {
-              "text": "Any document can be stored in any collection.|||Any document can be stored in any collection."
+              "text": "Any document can be stored in any collection.|||Bất kỳ document nào cũng có thể được lưu vào bất kỳ collection nào."
             },
             {
-              "text": "MongoDB enforces a strict schema on all documents.|||MongoDB enforces a strict schema on all documents."
+              "text": "MongoDB enforces a strict schema on all documents.|||MongoDB áp đặt một schema chặt chẽ lên tất cả document."
             },
             {
               "text": "It relies on the developer&#39;s discipline to maintain the structure of the documents.|||It relies on the developer&#39;s discipline to maintain the structure of the documents."
@@ -724,16 +724,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q29.png",
           "options": [
             {
-              "text": "Functions that run before or after a database operation.|||Functions that run before or after a database operation."
+              "text": "Functions that run before or after a database operation.|||Các hàm chạy trước hoặc sau một thao tác cơ sở dữ liệu."
             },
             {
-              "text": "Functions that create schemas.|||Functions that create schemas."
+              "text": "Functions that create schemas.|||Các hàm tạo schema."
             },
             {
-              "text": "Functions that manage database connections.|||Functions that manage database connections."
+              "text": "Functions that manage database connections.|||Các hàm quản lý kết nối cơ sở dữ liệu."
             },
             {
-              "text": "Functions that define models.|||Functions that define models."
+              "text": "Functions that define models.|||Các hàm định nghĩa model."
             }
           ],
           "correctIndexes": [
@@ -748,16 +748,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q30.png",
           "options": [
             {
-              "text": "A security measure that requires users to enter a username and password.|||A security measure that requires users to enter a username and password."
+              "text": "A security measure that requires users to enter a username and password.|||Biện pháp bảo mật yêu cầu người dùng nhập tên đăng nhập và mật khẩu."
             },
             {
-              "text": "A security measure that requires users to enter a password and answer a security question.|||A security measure that requires users to enter a password and answer a security question."
+              "text": "A security measure that requires users to enter a password and answer a security question.|||Biện pháp bảo mật yêu cầu người dùng nhập mật khẩu và trả lời một câu hỏi bảo mật."
             },
             {
-              "text": "A security measure that requires users to provide two forms of identification, typically a password and a unique code sent to their mobile device or email address.|||A security measure that requires users to provide two forms of identification, typically a password and a unique code sent to their mobile device or email address."
+              "text": "A security measure that requires users to provide two forms of identification, typically a password and a unique code sent to their mobile device or email address.|||Biện pháp bảo mật yêu cầu người dùng đưa ra hai hình thức xác minh, thường là mật khẩu và một mã duy nhất gửi tới điện thoại hoặc email."
             },
             {
-              "text": "A security measure that requires users to complete a CAPTCHA challenge to prove they are human.|||A security measure that requires users to complete a CAPTCHA challenge to prove they are human."
+              "text": "A security measure that requires users to complete a CAPTCHA challenge to prove they are human.|||Biện pháp bảo mật yêu cầu người dùng giải CAPTCHA để chứng minh mình là người thật."
             }
           ],
           "correctIndexes": [
@@ -796,16 +796,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q32.png",
           "options": [
             {
-              "text": "The process of verifying the identity of a user or system.|||The process of verifying the identity of a user or system."
+              "text": "The process of verifying the identity of a user or system.|||Quá trình xác minh danh tính của một người dùng hoặc hệ thống."
             },
             {
-              "text": "The process of encrypting data.|||The process of encrypting data."
+              "text": "The process of encrypting data.|||Quá trình mã hóa dữ liệu."
             },
             {
-              "text": "The process of storing data in a database.|||The process of storing data in a database."
+              "text": "The process of storing data in a database.|||Quá trình lưu trữ dữ liệu vào cơ sở dữ liệu."
             },
             {
-              "text": "The process of transforming data for analysis.|||The process of transforming data for analysis."
+              "text": "The process of transforming data for analysis.|||Quá trình biến đổi dữ liệu để phân tích."
             }
           ],
           "correctIndexes": [
@@ -823,13 +823,13 @@ export default {
               "text": "A digital certificate that authenticates a website&#39;s identity and enables an encrypted connection.|||A digital certificate that authenticates a website&#39;s identity and enables an encrypted connection."
             },
             {
-              "text": "A file that stores user credentials.|||A file that stores user credentials."
+              "text": "A file that stores user credentials.|||Một file lưu trữ thông tin đăng nhập của người dùng."
             },
             {
-              "text": "A software that manages database transactions.|||A software that manages database transactions."
+              "text": "A software that manages database transactions.|||Một phần mềm quản lý các giao dịch cơ sở dữ liệu."
             },
             {
-              "text": "A protocol for transferring files between servers.|||A protocol for transferring files between servers."
+              "text": "A protocol for transferring files between servers.|||Một giao thức để truyền file giữa các server."
             }
           ],
           "correctIndexes": [
@@ -881,9 +881,10 @@ export default {
             }
           ],
           "correctIndexes": [
+            1,
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The &#39;validate&#39; schema option is where custom validator functions/rules are attached to a field to check whether its value is acceptable. &#39;default&#39; just supplies a fallback value, &#39;required&#39; only checks presence (not the value&#39;s content), and &#39;immutable&#39; controls whether the field can be changed later; none of them perform general value validation the way &#39;validate&#39; does.</p></div><div class=\"ml-vi\"><p>Tuỳ chọn schema &#39;validate&#39; là nơi gắn các hàm/quy tắc kiểm tra hợp lệ tuỳ chỉnh cho một trường để xác định giá trị của nó có được chấp nhận hay không. &#39;default&#39; chỉ cung cấp giá trị dự phòng, &#39;required&#39; chỉ kiểm tra sự hiện diện (không kiểm tra nội dung giá trị), còn &#39;immutable&#39; kiểm soát việc trường có được thay đổi sau này hay không; không tuỳ chọn nào trong số đó thực hiện việc kiểm tra hợp lệ giá trị tổng quát như &#39;validate&#39;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p><code>required: true</code> checks that a value exists, and <code>validate</code> runs your own check. <code>default</code> fills in a missing value and <code>immutable</code> stops later changes; neither one checks a value. (Mongoose documentation, Validation.)</p></div><div class=\"ml-vi\"><p><code>required: true</code> kiểm xem có giá trị hay không, <code>validate</code> chạy phép kiểm bạn tự viết. <code>default</code> điền giá trị khi thiếu, <code>immutable</code> chặn sửa về sau; hai cái này không kiểm giá trị. (Tài liệu Mongoose, Validation.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -892,16 +893,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q36.png",
           "options": [
             {
-              "text": "npm is a package manager for JavaScript|||npm is a package manager for JavaScript"
+              "text": "npm is a package manager for JavaScript|||npm là trình quản lý gói cho JavaScript"
             },
             {
-              "text": "npm can be used to install, share, and distribute code|||npm can be used to install, share, and distribute code"
+              "text": "npm can be used to install, share, and distribute code|||npm có thể dùng để cài đặt, chia sẻ và phân phối mã"
             },
             {
-              "text": "npm is only used for managing dependencies in Node.js|||npm is only used for managing dependencies in Node.js"
+              "text": "npm is only used for managing dependencies in Node.js|||npm chỉ dùng để quản lý dependency trong Node.js"
             },
             {
-              "text": "npm cannot be used for managing scripts|||npm cannot be used for managing scripts"
+              "text": "npm cannot be used for managing scripts|||npm không dùng để quản lý script được"
             }
           ],
           "correctIndexes": [
@@ -955,10 +956,9 @@ export default {
           ],
           "correctIndexes": [
             0,
-            2,
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The &#39;timestamps&#39; option belongs in the schema OPTIONS object, which is the second argument to the Schema constructor (as in option A), or can be set afterwards via schema.set(&#39;timestamps&#39;, true) (option D, a real Mongoose Schema API method) — both are syntactically valid uses of the option, and setting it to false (option C) is equally valid syntax, it simply turns the feature off explicitly. Option B is invalid because &#39;timestamps&#39; is placed inside an individual field&#39;s definition object, where Mongoose does not recognize it as a schema-level option; it has no effect there.</p></div><div class=\"ml-vi\"><p>Tuỳ chọn &#39;timestamps&#39; thuộc về object OPTIONS của schema, chính là tham số thứ hai truyền vào constructor Schema (như đáp án A), hoặc có thể thiết lập sau đó bằng schema.set(&#39;timestamps&#39;, true) (đáp án D, một phương thức API Schema có thật của Mongoose) — cả hai đều là cách dùng tuỳ chọn hợp lệ về mặt cú pháp, và việc đặt nó thành false (đáp án C) cũng là cú pháp hợp lệ tương đương, chỉ là tắt tính năng này một cách tường minh. Đáp án B không hợp lệ vì &#39;timestamps&#39; được đặt bên trong object định nghĩa của một trường riêng lẻ, nơi Mongoose không công nhận đó là tuỳ chọn cấp schema; nó không có tác dụng gì ở vị trí đó.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>timestamps is an option of the schema, so it goes in the second argument or in <code>.set(&quot;timestamps&quot;, true)</code>. Inside a field it does nothing, and <code>timestamps: false</code> turns it off.</p></div><div class=\"ml-vi\"><p>timestamps là tuỳ chọn của schema, nên đặt ở tham số thứ hai hoặc dùng <code>.set(&quot;timestamps&quot;, true)</code>. Đặt trong một trường thì không có tác dụng, còn <code>timestamps: false</code> là tắt.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -967,13 +967,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q39.png",
           "options": [
             {
-              "text": "It simplifies data retrieval by allowing related data to be retrieved in a single query.|||It simplifies data retrieval by allowing related data to be retrieved in a single query."
+              "text": "It simplifies data retrieval by allowing related data to be retrieved in a single query.|||Nó đơn giản hóa việc truy xuất dữ liệu bằng cách cho phép lấy dữ liệu liên quan trong một truy vấn duy nhất."
             },
             {
-              "text": "It increases the complexity of the code.|||It increases the complexity of the code."
+              "text": "It increases the complexity of the code.|||Nó làm tăng độ phức tạp của code."
             },
             {
-              "text": "It removes the need for schemas.|||It removes the need for schemas."
+              "text": "It removes the need for schemas.|||Nó loại bỏ nhu cầu sử dụng schema."
             },
             {
               "text": "It disables validation.|||It disables validation."
@@ -991,16 +991,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q40.png",
           "options": [
             {
-              "text": "Population is used to join data from multiple collections.|||Population is used to join data from multiple collections."
+              "text": "Population is used to join data from multiple collections.|||Population dùng để join dữ liệu từ nhiều collection."
             },
             {
-              "text": "Population is used to update multiple documents.|||Population is used to update multiple documents."
+              "text": "Population is used to update multiple documents.|||Population dùng để cập nhật nhiều document."
             },
             {
-              "text": "Population can be done using the populate() method in a query.|||Population can be done using the populate() method in a query."
+              "text": "Population can be done using the populate() method in a query.|||Population có thể thực hiện bằng phương thức populate() trong một truy vấn."
             },
             {
-              "text": "Population requires the use of schemas only.|||Population requires the use of schemas only."
+              "text": "Population requires the use of schemas only.|||Population chỉ đòi hỏi việc sử dụng schema."
             }
           ],
           "correctIndexes": [
@@ -1022,7 +1022,7 @@ export default {
               "text": "Using nesting Callbacks|||Using nesting Callbacks"
             },
             {
-              "text": "Using other control flow libraries|||Using other control flow libraries"
+              "text": "Using other control flow libraries|||Dùng các thư viện control-flow khác"
             },
             {
               "text": "Using Async/Await|||Using Async/Await"
@@ -1030,10 +1030,9 @@ export default {
           ],
           "correctIndexes": [
             0,
-            2,
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Promises, async/await, and dedicated control-flow libraries (like async.js) are all established techniques for making asynchronous code more readable and maintainable compared to raw callbacks, so A, C and D are correct. Nesting callbacks deeply (the classic &#39;callback hell&#39;) is precisely the anti-pattern that these other techniques were created to avoid, so B is the wrong choice here.</p></div><div class=\"ml-vi\"><p>Promise, async/await, và các thư viện điều khiển luồng chuyên dụng (như async.js) đều là những kỹ thuật đã được kiểm chứng giúp mã bất đồng bộ dễ đọc và dễ bảo trì hơn so với callback thuần, nên A, C và D đúng. Việc lồng callback sâu (hiện tượng &#39;callback hell&#39; kinh điển) chính là kiểu anti-pattern mà các kỹ thuật kể trên được tạo ra để tránh, nên B là lựa chọn sai ở đây.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Promises flatten nested callbacks, and async/await lets the code read from top to bottom. Nesting callbacks is the problem itself. Another paper with this question says &quot;Choose 2 answers&quot;. (Course slides.)</p></div><div class=\"ml-vi\"><p>Promise làm phẳng các callback lồng nhau, async/await giúp đọc mã từ trên xuống. Lồng callback chính là vấn đề cần tránh. Đề khác có câu này ghi &quot;Choose 2 answers&quot;. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1051,7 +1050,7 @@ export default {
               "text": "Synchronous and Blocking|||Synchronous and Blocking"
             },
             {
-              "text": "Single-Threaded but Highly Scalable|||Single-Threaded but Highly Scalable"
+              "text": "Single-Threaded but Highly Scalable|||Đơn luồng nhưng có khả năng mở rộng cao (Single-Threaded but Highly Scalable)"
             }
           ],
           "correctIndexes": [
@@ -1067,7 +1066,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q43.png",
           "options": [
             {
-              "text": "Ignoring errors as Node.js handles them automatically|||Ignoring errors as Node.js handles them automatically"
+              "text": "Ignoring errors as Node.js handles them automatically|||Bỏ qua lỗi vì Node.js tự động xử lý chúng"
             },
             {
               "text": "Using try-catch block|||Using try-catch block"
@@ -1076,7 +1075,7 @@ export default {
               "text": "Using process.on(&#39;exit&#39;) event|||Using process.on(&#39;exit&#39;) event"
             },
             {
-              "text": "Attaching an error event listener to EventEmitter instances|||Attaching an error event listener to EventEmitter instances"
+              "text": "Attaching an error event listener to EventEmitter instances|||Gắn một error event listener vào các instance của EventEmitter"
             }
           ],
           "correctIndexes": [
@@ -1092,16 +1091,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q44.png",
           "options": [
             {
-              "text": "setImmediate() schedules the callback function to run immediately after the current event loop iteration, regardless of the delay specified.|||setImmediate() schedules the callback function to run immediately after the current event loop iteration, regardless of the delay specified."
+              "text": "setImmediate() schedules the callback function to run immediately after the current event loop iteration, regardless of the delay specified.|||setImmediate() lên lịch cho callback chạy ngay sau vòng lặp sự kiện hiện tại, bất kể độ trễ được chỉ định."
             },
             {
-              "text": "setTimeout() schedules the callback function to run after a specified delay, which can be zero (i.e., immediately) or a positive integer representing the number of milliseconds to wait.|||setTimeout() schedules the callback function to run after a specified delay, which can be zero (i.e., immediately) or a positive integer representing the number of milliseconds to wait."
+              "text": "setTimeout() schedules the callback function to run after a specified delay, which can be zero (i.e., immediately) or a positive integer representing the number of milliseconds to wait.|||setTimeout() lên lịch cho callback chạy sau một khoảng trễ chỉ định, có thể là 0 (tức chạy ngay) hoặc một số nguyên dương biểu thị số mili-giây cần chờ."
             },
             {
-              "text": "If both setTimeout() and setImmediate() are called in the same loop iteration, setTimeout() will be executed before setImmediate ().|||If both setTimeout() and setImmediate() are called in the same loop iteration, setTimeout() will be executed before setImmediate ()."
+              "text": "If both setTimeout() and setImmediate() are called in the same loop iteration, setTimeout() will be executed before setImmediate ().|||Nếu cả setTimeout() và setImmediate() được gọi trong cùng một vòng lặp, setTimeout() sẽ luôn được thực thi trước setImmediate()."
             },
             {
-              "text": "None of the above|||None of the above"
+              "text": "None of the above|||Không phải các đáp án trên."
             }
           ],
           "correctIndexes": [
@@ -1116,16 +1115,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q45.png",
           "options": [
             {
-              "text": "A Promise represents the eventual completion (or failure) of an asynchronous operation and its resulting value.|||A Promise represents the eventual completion (or failure) of an asynchronous operation and its resulting value."
+              "text": "A Promise represents the eventual completion (or failure) of an asynchronous operation and its resulting value.|||Một Promise đại diện cho việc hoàn thành (hoặc thất bại) cuối cùng của một thao tác bất đồng bộ và giá trị kết quả của nó."
             },
             {
-              "text": "Promises are used to handle synchronous operations.|||Promises are used to handle synchronous operations."
+              "text": "Promises are used to handle synchronous operations.|||Promise được dùng để xử lý các thao tác đồng bộ."
             },
             {
-              "text": "A Promise is in one of three states: pending, fulfilled, or rejected.|||A Promise is in one of three states: pending, fulfilled, or rejected."
+              "text": "A Promise is in one of three states: pending, fulfilled, or rejected.|||Một Promise ở một trong ba trạng thái: pending, fulfilled hoặc rejected."
             },
             {
-              "text": "Promises can only handle one asynchronous operation at a time.|||Promises can only handle one asynchronous operation at a time."
+              "text": "Promises can only handle one asynchronous operation at a time.|||Promise chỉ có thể xử lý một thao tác bất đồng bộ tại một thời điểm."
             }
           ],
           "correctIndexes": [
@@ -1141,16 +1140,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q46.png",
           "options": [
             {
-              "text": "To host the resource being requested|||To host the resource being requested"
+              "text": "To host the resource being requested|||Lưu trữ tài nguyên được yêu cầu"
             },
             {
-              "text": "To issue tokens to clients after successfully authenticating the resource owner|||To issue tokens to clients after successfully authenticating the resource owner"
+              "text": "To issue tokens to clients after successfully authenticating the resource owner|||Để cấp token cho client sau khi xác thực thành công chủ sở hữu tài nguyên (resource owner)"
             },
             {
-              "text": "To store user credentials|||To store user credentials"
+              "text": "To store user credentials|||Lưu trữ thông tin đăng nhập người dùng"
             },
             {
-              "text": "To provide an interface for user registration|||To provide an interface for user registration"
+              "text": "To provide an interface for user registration|||Cung cấp giao diện đăng ký người dùng"
             }
           ],
           "correctIndexes": [
@@ -1165,16 +1164,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q47.png",
           "options": [
             {
-              "text": "A tool for managing databases.|||A tool for managing databases."
+              "text": "A tool for managing databases.|||Một công cụ quản lý cơ sở dữ liệu."
             },
             {
-              "text": "A command-line tool that helps you quickly generate the basic structure and files for an Express.js application.|||A command-line tool that helps you quickly generate the basic structure and files for an Express.js application."
+              "text": "A command-line tool that helps you quickly generate the basic structure and files for an Express.js application.|||Một công cụ dòng lệnh giúp nhanh chóng tạo cấu trúc và các file cơ bản cho một ứng dụng Express.js."
             },
             {
-              "text": "A library for creating front-end UI components.|||A library for creating front-end UI components."
+              "text": "A library for creating front-end UI components.|||Một thư viện để tạo các thành phần giao diện front-end."
             },
             {
-              "text": "A debugger for Node.js applications.|||A debugger for Node.js applications."
+              "text": "A debugger for Node.js applications.|||Một trình debug cho ứng dụng Node.js."
             }
           ],
           "correctIndexes": [
@@ -1240,16 +1239,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE2/q50.png",
           "options": [
             {
-              "text": "Using the built-in morgan module|||Using the built-in morgan module"
+              "text": "Using the built-in morgan module|||Dùng module morgan có sẵn"
             },
             {
-              "text": "Using the built-in http module|||Using the built-in http module"
+              "text": "Using the built-in http module|||Dùng module http có sẵn"
             },
             {
-              "text": "Using the built-in body-parser module|||Using the built-in body-parser module"
+              "text": "Using the built-in body-parser module|||Dùng module body-parser có sẵn"
             },
             {
-              "text": "Using the built-in cookies-parser module|||Using the built-in cookies-parser module"
+              "text": "Using the built-in cookies-parser module|||Dùng module cookies-parser có sẵn"
             }
           ],
           "correctIndexes": [

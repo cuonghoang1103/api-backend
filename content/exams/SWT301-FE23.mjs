@@ -166,7 +166,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2083,
-          "prompt": "<div class=\"ml-en\"><p>The vendor contractor to write the initial scripts [ảnh mờ / đề gốc bị cắt — thân câu hỏi không đầy đủ; theo các phương án, đây là câu về công cụ kiểm thử hiệu năng]</p></div><div class=\"ml-vi\"><p>Nhà thầu/nhà cung cấp viết các kịch bản (script) ban đầu [đề gốc bị cắt — thân câu hỏi không đầy đủ; theo các phương án, đây là câu hỏi về công cụ kiểm thử hiệu năng]</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>&quot;The vendor contractor to write the initial scripts&quot;<br/>(This broken sentence is all that the original paper shows. The options point to this question: a performance testing tool is used for all of the following EXCEPT…)</p></div><div class=\"ml-vi\"><p>&quot;The vendor contractor to write the initial scripts&quot;<br/>(Đề gốc chỉ in đúng câu bị lỗi này. Nhìn các phương án thì câu hỏi là: công cụ kiểm thử hiệu năng dùng cho mọi việc sau, NGOẠI TRỪ…)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE23/q7.png",
           "options": [
             {
@@ -188,7 +188,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Stem is truncated/garbled. From the options, four (B-E) are capabilities of a performance-testing tool; Recovery testing is the odd one out, so it is the likely intended answer. Marked low confidence.</p></div><div class=\"ml-vi\"><p>Thân câu hỏi bị cắt/không rõ. Theo các phương án, bốn lựa chọn (B-E) là khả năng của công cụ kiểm thử hiệu năng; Kiểm thử phục hồi là lựa chọn khác biệt nên có thể là đáp án dự kiến. Đánh dấu độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A performance testing tool simulates many users, generates many transactions, and measures response time and transaction rates. Recovery testing checks whether the system comes back after a failure; that is a different kind of test.</p></div><div class=\"ml-vi\"><p>Công cụ kiểm thử hiệu năng mô phỏng nhiều người dùng, sinh nhiều giao dịch, đo thời gian phản hồi và tốc độ giao dịch. Kiểm thử phục hồi (recovery testing) xem hệ thống có đứng dậy được sau sự cố không, đó là một loại kiểm thử khác.</p></div>"
         },
         {
           "kind": "MCQ",

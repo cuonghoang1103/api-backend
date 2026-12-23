@@ -391,7 +391,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The code sets the .innerHTML property (the HTML content) of the element with id=&quot;demo&quot; to the string returned by Date(). Option C is the most precise description since it explicitly names innerHTML as the target. Note: the source image presented only 3 options (A, B, C); no fourth option was visible.</p></div><div class=\"ml-vi\"><p>Đoạn code gán thuộc tính .innerHTML (nội dung HTML) của phần tử có id=&quot;demo&quot; bằng chuỗi trả về từ Date(). Đáp án C mô tả chính xác nhất vì nêu rõ đích là innerHTML. Lưu ý: ảnh nguồn chỉ hiển thị 3 đáp án (A, B, C), không thấy đáp án D.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The code sets the .innerHTML property (the HTML content) of the element with id=&quot;demo&quot; to the string returned by Date(). Option C is the most precise description since it explicitly names innerHTML as the target. </p></div><div class=\"ml-vi\"><p>Đoạn code gán thuộc tính .innerHTML (nội dung HTML) của phần tử có id=&quot;demo&quot; bằng chuỗi trả về từ Date(). Đáp án C mô tả chính xác nhất vì nêu rõ đích là innerHTML. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -403,10 +403,10 @@ export default {
               "text": "or|||or"
             },
             {
-              "text": "|||||"
+              "text": "&#124;|||&#124;"
             },
             {
-              "text": "|||||||"
+              "text": "&#124;&#124;|||&#124;&#124;"
             },
             {
               "text": "^|||^"
@@ -508,7 +508,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The &lt;script&gt; tag is used to embed or reference JavaScript code. &lt;head&gt; is a document section, not specific to scripts, and &lt;javascript&gt; is not a real HTML tag. Note: the source image presented only 3 options (A, B, C); no fourth option was visible.</p></div><div class=\"ml-vi\"><p>Thẻ &lt;script&gt; dùng để nhúng hoặc tham chiếu mã JavaScript. &lt;head&gt; là một phần của tài liệu, không dành riêng cho script, còn &lt;javascript&gt; không phải thẻ HTML có thật. Lưu ý: ảnh nguồn chỉ hiển thị 3 đáp án (A, B, C), không thấy đáp án D.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The &lt;script&gt; tag is used to embed or reference JavaScript code. &lt;head&gt; is a document section, not specific to scripts, and &lt;javascript&gt; is not a real HTML tag. </p></div><div class=\"ml-vi\"><p>Thẻ &lt;script&gt; dùng để nhúng hoặc tham chiếu mã JavaScript. &lt;head&gt; là một phần của tài liệu, không dành riêng cho script, còn &lt;javascript&gt; không phải thẻ HTML có thật. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -554,9 +554,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>document.getname(Name) is not a real DOM method. Note: getElementById (singular, since only one element can have a given id) — as literally written in option A it says &#39;getElementsById&#39; which would actually be a typo/invalid too, but given the hint about the deck&#39;s typo pattern and that D is unambiguously fake, D is the intended answer.</p></div><div class=\"ml-vi\"><p>document.getname(Name) không phải là phương thức DOM thật. Lưu ý: getElementById đúng ra là số ít (vì chỉ một phần tử có thể mang một id nhất định) — đáp án A viết là &#39;getElementsById&#39; (số nhiều) có thể là lỗi chính tả trong đề gốc, nhưng D rõ ràng là phương thức bịa nên là đáp án đúng theo ý đồ câu hỏi.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An id is unique on the page, so the method returns one element and has no &quot;s&quot;: getElementById. Class names and tag names can match many elements, so those methods do have &quot;Elements&quot;. The last option does not exist either, but the hint about one or many points to the id method. (MDN.)</p></div><div class=\"ml-vi\"><p>id là duy nhất trên trang nên phương thức trả một phần tử và không có chữ &quot;s&quot;: getElementById. Tên lớp và tên thẻ có thể khớp nhiều phần tử nên các phương thức đó mới có &quot;Elements&quot;. Phương án cuối cũng không tồn tại, nhưng gợi ý &quot;một hay nhiều&quot; chỉ vào phương thức theo id. (MDN.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -601,7 +601,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Case-sensitive means uppercase and lowercase letters are treated as different characters, so &#39;name&#39; and &#39;Name&#39; are two distinct variable identifiers. It does not force any particular casing. Note: the source image presented only 3 options (A, B, C); no fourth option was visible.</p></div><div class=\"ml-vi\"><p>Phân biệt chữ hoa/thường nghĩa là chữ hoa và chữ thường được coi là ký tự khác nhau, nên &#39;name&#39; và &#39;Name&#39; là hai biến khác nhau. Nó không bắt buộc phải dùng kiểu chữ nào cụ thể. Lưu ý: ảnh nguồn chỉ hiển thị 3 đáp án (A, B, C), không thấy đáp án D.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Case-sensitive means uppercase and lowercase letters are treated as different characters, so &#39;name&#39; and &#39;Name&#39; are two distinct variable identifiers. It does not force any particular casing. </p></div><div class=\"ml-vi\"><p>Phân biệt chữ hoa/thường nghĩa là chữ hoa và chữ thường được coi là ký tự khác nhau, nên &#39;name&#39; và &#39;Name&#39; là hai biến khác nhau. Nó không bắt buộc phải dùng kiểu chữ nào cụ thể. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1261,7 +1261,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>HTTP stands for HyperText Transfer Protocol, the protocol used for transferring web resources. Note: the source image presented only 3 options (A, B, C); no fourth option was visible.</p></div><div class=\"ml-vi\"><p>HTTP là viết tắt của HyperText Transfer Protocol, giao thức dùng để truyền tải tài nguyên web. Lưu ý: ảnh nguồn chỉ hiển thị 3 đáp án (A, B, C), không thấy đáp án D.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>HTTP stands for HyperText Transfer Protocol, the protocol used for transferring web resources. </p></div><div class=\"ml-vi\"><p>HTTP là viết tắt của HyperText Transfer Protocol, giao thức dùng để truyền tải tài nguyên web. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1270,16 +1270,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D3/q54.png",
           "options": [
             {
-              "text": "<table>\n  <th> <tr></tr></th>\n  <th><tr></tr></th>\n</table>|||<table>\n  <th> <tr></tr></th>\n  <th><tr></tr></th>\n</table>"
+              "text": "<pre><code class=\"language-html\">&lt;table&gt;\n  &lt;th&gt; &lt;tr&gt;&lt;/tr&gt;&lt;/th&gt;\n  &lt;th&gt;&lt;tr&gt;&lt;/tr&gt;&lt;/th&gt;\n&lt;/table&gt;</code></pre>|||<pre><code class=\"language-html\">&lt;table&gt;\n  &lt;th&gt; &lt;tr&gt;&lt;/tr&gt;&lt;/th&gt;\n  &lt;th&gt;&lt;tr&gt;&lt;/tr&gt;&lt;/th&gt;\n&lt;/table&gt;</code></pre>"
             },
             {
-              "text": "<table>\n  <tr><th></th></tr>\n  <tr><td></td></tr>\n</table>|||<table>\n  <tr><th></th></tr>\n  <tr><td></td></tr>\n</table>"
+              "text": "<pre><code class=\"language-html\">&lt;table&gt;\n  &lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;</code></pre>|||<pre><code class=\"language-html\">&lt;table&gt;\n  &lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;</code></pre>"
             },
             {
-              "text": "<table>\n  <td><tr></tr><tr></tr></td>\n  <td><tr></tr><tr></tr></td>\n</table>|||<table>\n  <td><tr></tr><tr></tr></td>\n  <td><tr></tr><tr></tr></td>\n</table>"
+              "text": "<pre><code class=\"language-html\">&lt;table&gt;\n  &lt;td&gt;&lt;tr&gt;&lt;/tr&gt;&lt;tr&gt;&lt;/tr&gt;&lt;/td&gt;\n  &lt;td&gt;&lt;tr&gt;&lt;/tr&gt;&lt;tr&gt;&lt;/tr&gt;&lt;/td&gt;\n&lt;/table&gt;</code></pre>|||<pre><code class=\"language-html\">&lt;table&gt;\n  &lt;td&gt;&lt;tr&gt;&lt;/tr&gt;&lt;tr&gt;&lt;/tr&gt;&lt;/td&gt;\n  &lt;td&gt;&lt;tr&gt;&lt;/tr&gt;&lt;tr&gt;&lt;/tr&gt;&lt;/td&gt;\n&lt;/table&gt;</code></pre>"
             },
             {
-              "text": "<table>\n  <tr><td></td><td></td></tr>\n  <tr><td></td><td></td></tr>\n</table>|||<table>\n  <tr><td></td><td></td></tr>\n  <tr><td></td><td></td></tr>\n</table>"
+              "text": "<pre><code class=\"language-html\">&lt;table&gt;\n  &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;</code></pre>|||<pre><code class=\"language-html\">&lt;table&gt;\n  &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;</code></pre>"
             }
           ],
           "correctIndexes": [
@@ -1324,7 +1324,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Statements A and B have it backwards: the &#39;action&#39; attribute specifies WHERE to send form-data (a URL), and the &#39;method&#39; attribute specifies the HTTP method (GET/POST) used. Statement C is correct as stated — the &#39;name&#39; attribute names the form (useful for scripting). Note: the source image presented only 3 options (A, B, C); no fourth option was visible.</p></div><div class=\"ml-vi\"><p>Phát biểu A và B bị đảo ngược: thuộc tính &#39;action&#39; chỉ định NƠI gửi dữ liệu form (một URL), còn thuộc tính &#39;method&#39; chỉ định phương thức HTTP (GET/POST) được dùng. Phát biểu C đúng như đã nêu — thuộc tính &#39;name&#39; đặt tên cho form (hữu ích khi thao tác bằng script). Lưu ý: ảnh nguồn chỉ hiển thị 3 đáp án (A, B, C), không thấy đáp án D.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Statements A and B have it backwards: the &#39;action&#39; attribute specifies WHERE to send form-data (a URL), and the &#39;method&#39; attribute specifies the HTTP method (GET/POST) used. Statement C is correct as stated — the &#39;name&#39; attribute names the form (useful for scripting). </p></div><div class=\"ml-vi\"><p>Phát biểu A và B bị đảo ngược: thuộc tính &#39;action&#39; chỉ định NƠI gửi dữ liệu form (một URL), còn thuộc tính &#39;method&#39; chỉ định phương thức HTTP (GET/POST) được dùng. Phát biểu C đúng như đã nêu — thuộc tính &#39;name&#39; đặt tên cho form (hữu ích khi thao tác bằng script). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1345,7 +1345,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>HTML5 introduced semantic structural elements like &lt;aside&gt;, &lt;footer&gt;, &lt;header&gt;, &lt;section&gt;, &lt;article&gt;, &lt;nav&gt; to better describe document structure than generic &lt;div&gt;s — statement B is correct. A is false (older/unusual browsers may lack full support), and C is the opposite of HTML5 best practice (semantic tags are preferred over plain divs). Note: the source image presented only 3 options (A, B, C); no fourth option was visible.</p></div><div class=\"ml-vi\"><p>HTML5 giới thiệu các phần tử cấu trúc ngữ nghĩa như &lt;aside&gt;, &lt;footer&gt;, &lt;header&gt;, &lt;section&gt;, &lt;article&gt;, &lt;nav&gt; để mô tả cấu trúc tài liệu tốt hơn so với &lt;div&gt; chung chung — phát biểu B đúng. A sai (một số trình duyệt cũ/hiếm có thể không hỗ trợ đầy đủ), còn C ngược với thực hành tốt của HTML5 (nên ưu tiên thẻ ngữ nghĩa thay vì div thuần). Lưu ý: ảnh nguồn chỉ hiển thị 3 đáp án (A, B, C), không thấy đáp án D.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>HTML5 introduced semantic structural elements like &lt;aside&gt;, &lt;footer&gt;, &lt;header&gt;, &lt;section&gt;, &lt;article&gt;, &lt;nav&gt; to better describe document structure than generic &lt;div&gt;s — statement B is correct. A is false (older/unusual browsers may lack full support), and C is the opposite of HTML5 best practice (semantic tags are preferred over plain divs). </p></div><div class=\"ml-vi\"><p>HTML5 giới thiệu các phần tử cấu trúc ngữ nghĩa như &lt;aside&gt;, &lt;footer&gt;, &lt;header&gt;, &lt;section&gt;, &lt;article&gt;, &lt;nav&gt; để mô tả cấu trúc tài liệu tốt hơn so với &lt;div&gt; chung chung — phát biểu B đúng. A sai (một số trình duyệt cũ/hiếm có thể không hỗ trợ đầy đủ), còn C ngược với thực hành tốt của HTML5 (nên ưu tiên thẻ ngữ nghĩa thay vì div thuần). </p></div>"
         },
         {
           "kind": "MCQ",

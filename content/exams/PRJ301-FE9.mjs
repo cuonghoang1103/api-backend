@@ -478,7 +478,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not fully disambiguated between the option naming a specific column-label call (A), a specific index call (B), and the generic index-based signature (C) — getString(index) chosen as the general canonical form matching this deck&#39;s placeholder-style answer pattern. Needs review.</p></div><div class=\"ml-vi\"><p>Chưa phân biệt hoàn toàn giữa phương án gọi theo tên cột cụ thể (A), gọi theo chỉ số cụ thể (B) và chữ ký tổng quát theo chỉ số (C) — chọn getString(index) vì khớp mẫu đáp án dạng tổng quát của đề này. Cần xem lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Not fully disambiguated between the option naming a specific column-label call (A), a specific index call (B), and the generic index-based signature (C) — getString(index) chosen as the general canonical form matching this deck&#39;s placeholder-style answer pattern.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Chưa phân biệt hoàn toàn giữa phương án gọi theo tên cột cụ thể (A), gọi theo chỉ số cụ thể (B) và chữ ký tổng quát theo chỉ số (C) — chọn getString(index) vì khớp mẫu đáp án dạng tổng quát của đề này.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1228,7 +1228,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The form has no method attribute so it defaults to GET (needs doGet), and getParameter() reads by the input&#39;s &#39;name&#39; attribute (txtname2/txtadd2), not its &#39;id&#39;. Note: this deck&#39;s source images q50/q51 were actually one question split across two page-crops (verified against source folder: 51 image files but only 50 real questions) — reconstructed here as a single entry.</p></div><div class=\"ml-vi\"><p>Form không khai báo method nên mặc định GET (cần doGet), và getParameter() đọc theo thuộc tính &#39;name&#39; (txtname2/txtadd2), không phải &#39;id&#39;. Ghi chú: ảnh nguồn q50/q51 của đề này thực ra là MỘT câu bị cắt thành hai file ảnh (đối chiếu thư mục nguồn: 51 file ảnh nhưng chỉ 50 câu thật) — đã gộp lại thành một mục duy nhất ở đây.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The form has no method attribute so it defaults to GET (needs doGet), and getParameter() reads by the input&#39;s &#39;name&#39; attribute (txtname2/txtadd2), not its &#39;id&#39;. </p></div><div class=\"ml-vi\"><p>Form không khai báo method nên mặc định GET (cần doGet), và getParameter() đọc theo thuộc tính &#39;name&#39; (txtname2/txtadd2), không phải &#39;id&#39;. </p></div>"
         }
       ]
     }

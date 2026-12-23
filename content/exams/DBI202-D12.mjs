@@ -539,9 +539,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>A weak entity set has no full key of its own; its key is formed by combining its own partial key with the primary key of its identifying/supporting (owner) entity set. So the key is composed of the attributes of the supporting entity set(s), plus the weak entity&#39;s own discriminator.</p></div><div class=\"ml-vi\"><p>Một tập thực thể yếu không có khoá đầy đủ riêng; khoá của nó được tạo bằng cách kết hợp khoá bộ phận (partial key) của chính nó với khoá chính của tập thực thể chủ (hỗ trợ/định danh). Vậy khoá được cấu thành từ các thuộc tính của (các) tập thực thể hỗ trợ, cộng với thuộc tính phân biệt riêng của thực thể yếu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A weak entity set does not have enough attributes of its own for a key, so its key borrows key attributes from the supporting entity set. The other options leave out its own attributes or name only the relationship. (Course slides.)</p></div><div class=\"ml-vi\"><p>Tập thực thể yếu không đủ thuộc tính để làm khoá, nên khoá của nó mượn thêm thuộc tính khoá từ tập thực thể hỗ trợ. Các phương án khác bỏ sót thuộc tính của chính nó hoặc chỉ nói tới quan hệ. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

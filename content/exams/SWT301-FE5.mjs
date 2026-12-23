@@ -556,16 +556,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE5/q23.png",
           "options": [
             {
-              "text": "Developer, Moderator, Review leader, Reviewer, Tester|||Developer, Moderator, Review leader, Reviewer, Tester"
+              "text": "Developer, Moderator, Review leader, Reviewer, Tester|||Lập trình viên (Developer), Điều phối viên (Moderator), Trưởng nhóm rà soát (Review leader), Người rà soát (Reviewer), Tester"
             },
             {
-              "text": "Author, Moderator, Manager, Reviewer, Developer|||Author, Moderator, Manager, Reviewer, Developer"
+              "text": "Author, Moderator, Manager, Reviewer, Developer|||Tác giả (Author), Điều phối viên (Moderator), Quản lý (Manager), Người rà soát (Reviewer), Lập trình viên (Developer)"
             },
             {
-              "text": "Author, Manager, Review leader, Reviewer, Designer|||Author, Manager, Review leader, Reviewer, Designer"
+              "text": "Author, Manager, Review leader, Reviewer, Designer|||Tác giả (Author), Quản lý (Manager), Trưởng nhóm rà soát (Review leader), Người rà soát (Reviewer), Người thiết kế (Designer)"
             },
             {
-              "text": "Author, Moderator, Review leader, Reviewer, Scribe|||Author, Moderator, Review leader, Reviewer, Scribe"
+              "text": "Author, Moderator, Review leader, Reviewer, Scribe|||Tác giả (Author), Điều phối viên (Moderator), Trưởng nhóm rà soát (Review leader), Người rà soát (Reviewer), Thư ký (Scribe)"
             }
           ],
           "correctIndexes": [
@@ -628,16 +628,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE5/q26.png",
           "options": [
             {
-              "text": "Initiate review - Reviewer selection - Individual review - Issue communication and analysis - Rework|||Initiate review - Reviewer selection - Individual review - Issue communication and analysis - Rework"
+              "text": "Initiate review - Reviewer selection - Individual review - Issue communication and analysis - Rework|||Khởi động rà soát - Chọn người rà soát - Rà soát cá nhân - Trao đổi và phân tích vấn đề - Sửa lại"
             },
             {
               "text": "Planning &amp; preparation - Overview meeting - Individual review - Fixing and Reporting|||Planning &amp; preparation - Overview meeting - Individual review - Fixing and Reporting"
             },
             {
-              "text": "Preparation - Issue detection - Issue communication and analysis - Rework - Report|||Preparation - Issue detection - Issue communication and analysis - Rework - Report"
+              "text": "Preparation - Issue detection - Issue communication and analysis - Rework - Report|||Chuẩn bị - Phát hiện vấn đề - Trao đổi và phân tích vấn đề - Sửa lại - Báo cáo"
             },
             {
-              "text": "Planning - Initiate review - Individual review - Issue communication and analysis - Fixing and Reporting|||Planning - Initiate review - Individual review - Issue communication and analysis - Fixing and Reporting"
+              "text": "Planning - Initiate review - Individual review - Issue communication and analysis - Fixing and Reporting|||Lập kế hoạch - Khởi động rà soát - Rà soát cá nhân - Trao đổi và phân tích vấn đề - Sửa và báo cáo"
             }
           ],
           "correctIndexes": [

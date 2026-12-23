@@ -277,7 +277,7 @@ export function Sanh() {
           <NutRay on={the === 'lichsu'} onClick={() => datThe('lichsu')} icon={<History size={15} />} nhan={t('Lịch sử', 'History')} so={luots.length} />
           <NutRay on={the === 'sotay'} onClick={() => datThe('sotay')} icon={<BookMarked size={15} />} nhan={t('Sổ tay ôn tập', 'Notebook')} so={soDangLuu} />
           {/* Phòng thi mô phỏng (22/11/2026) — trang web dùng lại (MoPhongWebPage): đề FE trộn theo chương, PE nộp zip. */}
-          <NutRay on={false} onClick={() => navigate('/exam/mo-phong')} icon={<Timer size={15} />} nhan={t('Phòng thi mô phỏng', 'Mock exam room')} so={0} />
+          <NutRay on={false} onClick={() => navigate('/exam/mo-phong')} icon={<Timer size={15} />} nhan={t('Thi theo môn, đề trộn', 'By course, mixed papers')} so={0} />
         </nav>
 
         {the === 'de' && (

@@ -210,7 +210,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Given that $\\lambda=1$ is an eigenvalue of the matrix $\\begin{pmatrix}1&1&1\\\\0&1&1\\\\0&0&0\\end{pmatrix}$. Find a set of basic eigenvectors corresponding to $\\lambda=1$.</p></div><div class=\"ml-vi\"><p>Cho biết $\\lambda=1$ là một trị riêng của ma trận $\\begin{pmatrix}1&1&1\\\\0&1&1\\\\0&0&0\\end{pmatrix}$. Tìm một tập vectơ riêng cơ sở ứng với $\\lambda=1$.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Given that $\\lambda=1$ is an eigenvalue of the matrix<br/>$\\begin{pmatrix} 1 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 0 \\end{pmatrix}$.<br/>Find a set of basic eigenvectors corresponding to this eigenvalue $\\lambda=1$.<br/>(i) $\\{[0,0,1]^T\\}$<br/>(ii) $\\{[1,0,0]^T, [0,0,1]^T\\}$<br/>(iii) $\\{[1,0,0]^T\\}$<br/>(iv) $\\{[0,0,1]^T, [1,1,0]^T\\}$</p></div><div class=\"ml-vi\"><p>Cho biết $\\lambda=1$ là một trị riêng của ma trận<br/>$\\begin{pmatrix} 1 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 0 \\end{pmatrix}$.<br/>Tìm một tập vector riêng cơ bản ứng với trị riêng $\\lambda=1$ này.<br/>(i) $\\{[0,0,1]^T\\}$<br/>(ii) $\\{[1,0,0]^T, [0,0,1]^T\\}$<br/>(iii) $\\{[1,0,0]^T\\}$<br/>(iv) $\\{[0,0,1]^T, [1,1,0]^T\\}$</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D28/q8.png",
           "options": [
             {
@@ -232,7 +232,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Solve $(A-I)v=0$: $\\begin{pmatrix}0&1&1\\\\0&0&1\\\\0&0&-1\\end{pmatrix}v=0$ gives $z=0$, $y=-z=0$, $x$ free. Basic eigenvector: $[1,0,0]^T$, which is exactly the set given in statement (iii) — answer B. (Statement (iv) was cut off in the source crop, but it isn&#39;t needed since (iii) already matches exactly.)</p></div><div class=\"ml-vi\"><p>Giải $(A-I)v=0$: $\\begin{pmatrix}0&1&1\\\\0&0&1\\\\0&0&-1\\end{pmatrix}v=0$ cho $z=0$, $y=-z=0$, $x$ tự do. Vectơ riêng cơ sở: $[1,0,0]^T$, đúng bằng tập nêu ở phát biểu (iii) — đáp án B. (Phát biểu (iv) bị cắt khỏi ảnh gốc, nhưng không cần vì (iii) đã khớp chính xác.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Solve $(A-I)v=0$: $\\begin{pmatrix}0&1&1\\\\0&0&1\\\\0&0&-1\\end{pmatrix}v=0$ gives $z=0$, $y=-z=0$, $x$ free. Basic eigenvector: $[1,0,0]^T$, which is exactly the set given in statement (iii) — answer B.</p><p>The picture of this question is cut off. The missing text comes from paper D14, question 48, which is the same question.</p></div><div class=\"ml-vi\"><p>Giải $(A-I)v=0$: $\\begin{pmatrix}0&1&1\\\\0&0&1\\\\0&0&-1\\end{pmatrix}v=0$ cho $z=0$, $y=-z=0$, $x$ tự do. Vectơ riêng cơ sở: $[1,0,0]^T$, đúng bằng tập nêu ở phát biểu (iii) — đáp án B. </p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D14, câu 48, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -889,7 +889,7 @@ export default {
           "correctIndexes": [
             5
           ],
-          "explanation": "<div class=\"ml-en\"><p>The last column of the table ($x=4$) was cut off in this deck&#39;s screenshot, but the identical table (with $f(4)=9$) appears uncropped in four other decks with this same question (FE12 n=23, FE18 n=23, FE21 n=23, FE27 n=3, all conf=high), confirming $f(4)=9$. With $h=0.5$: $T=\\frac{h}{2}[f(1)+2(f(1.5)+f(2)+f(2.5)+f(3)+f(3.5))+f(4)] = 0.25[2+2(6+4+8+2+5)+9]=0.25[2+50+9]=0.25(61)=15.25$, which is option F.</p></div><div class=\"ml-vi\"><p>Cột cuối của bảng ($x=4$) bị cắt trong ảnh chụp của đề này, nhưng bảng giống hệt (với $f(4)=9$) xuất hiện đầy đủ không bị cắt ở bốn đề khác dùng cùng câu hỏi (FE12 câu 23, FE18 câu 23, FE21 câu 23, FE27 câu 3, đều conf=high), xác nhận $f(4)=9$. Với $h=0.5$: $T=\\frac{h}{2}[f(1)+2(f(1.5)+f(2)+f(2.5)+f(3)+f(3.5))+f(4)] = 0.25[2+2(6+4+8+2+5)+9]=0.25[2+50+9]=0.25(61)=15.25$, là đáp án F.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>With $h=0.5$: $T=\\frac{h}{2}[f(1)+2(f(1.5)+f(2)+f(2.5)+f(3)+f(3.5))+f(4)] = 0.25[2+2(6+4+8+2+5)+9]=0.25[2+50+9]=0.25(61)=15.25$, which is option F.</p></div><div class=\"ml-vi\"><p>Với $h=0.5$: $T=\\frac{h}{2}[f(1)+2(f(1.5)+f(2)+f(2.5)+f(3)+f(3.5))+f(4)] = 0.25[2+2(6+4+8+2+5)+9]=0.25[2+50+9]=0.25(61)=15.25$, là đáp án F.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -367,7 +367,7 @@ export default {
               "text": "First-Come, First-Served|||First-Come, First-Served"
             },
             {
-              "text": "Shortest remaining time next|||Shortest remaining time next"
+              "text": "Shortest remaining time next|||Shortest Remaining Time Next (thời gian còn lại ngắn nhất kế tiếp)"
             },
             {
               "text": "Shortest used time|||Shortest used time"
@@ -958,7 +958,7 @@ export default {
             3,
             4
           ],
-          "explanation": "<div class=\"ml-en\"><p>Tanenbaum&#39;s goals of I/O software include device independence, uniform naming, error handling, buffering, and synchronous vs asynchronous transfers, among others; this course&#39;s slide narrows it to four core issues (device independence, uniform naming, error handling, buffering), treating sync/async transfer mode as a separate design choice rather than one of the four listed issues. Low confidence — the exact &#39;four&#39; chosen depends on the course slide, which is not fully visible.</p></div><div class=\"ml-vi\"><p>Theo Tanenbaum, các mục tiêu của phần mềm I/O gồm độc lập thiết bị, đặt tên thống nhất, xử lý lỗi, buffering, và đồng bộ/bất đồng bộ. Slide môn học có thể chỉ chọn ra bốn vấn đề cốt lõi (độc lập thiết bị, đặt tên thống nhất, xử lý lỗi, buffering), coi đồng bộ/bất đồng bộ là một lựa chọn thiết kế riêng chứ không phải một trong bốn vấn đề chính. Độ tin cậy thấp vì không thấy rõ slide gốc chọn đúng 4 mục nào.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Tanenbaum&#39;s goals of I/O software include device independence, uniform naming, error handling, buffering, and synchronous vs asynchronous transfers, among others; this course&#39;s slide narrows it to four core issues (device independence, uniform naming, error handling, buffering), treating sync/async transfer mode as a separate design choice rather than one of the four listed issues. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Theo Tanenbaum, các mục tiêu của phần mềm I/O gồm độc lập thiết bị, đặt tên thống nhất, xử lý lỗi, buffering, và đồng bộ/bất đồng bộ. Slide môn học có thể chỉ chọn ra bốn vấn đề cốt lõi (độc lập thiết bị, đặt tên thống nhất, xử lý lỗi, buffering), coi đồng bộ/bất đồng bộ là một lựa chọn thiết kế riêng chứ không phải một trong bốn vấn đề chính. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

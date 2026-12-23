@@ -37,11 +37,12 @@ test('gõ tay đúng câu chữ của nút "Gợi ý (chưa lộ đáp án)" kh�
 /** Bảng bình luận giả trong RAM, gắn thẳng vào `prisma` dùng chung của service. */
 function gaKho(t: { after: (f: () => void) => void }) {
   const p = prisma as any; const ds: any[] = []; const goi: string[] = [];
-  const cu = { user: p.user, examQuestion: p.examQuestion, examQuestionComment: p.examQuestionComment, examAttempt: p.examAttempt };
+  const cu = { user: p.user, examQuestion: p.examQuestion, examQuestionComment: p.examQuestionComment, examAttempt: p.examAttempt, appSetting: p.appSetting };
   const dat = (k: string, v: unknown) => Object.defineProperty(p, k, { value: v, configurable: true, writable: true });
   dat('user', { findUnique: async ({ where }: any) => (where.username ? { id: 99 } : { id: where.id, roles: [{ role: { name: 'ROLE_ADMIN' } }] }) });
   dat('examQuestion', { findUnique: async () => ({ id: 9, ...DE }) });
-  dat('examAttempt', { findUnique: async () => { goi.push('luot-thi'); return { userId: 2, aiAssisted: true, status: 'IN_PROGRESS', exam: { questions: [], course: null } }; } });
+  dat('appSetting', { findUnique: async () => null });
+  dat('examAttempt', { findMany: async () => [], findUnique: async () => { goi.push('luot-thi'); return { userId: 2, aiAssisted: true, status: 'IN_PROGRESS', exam: { questions: [], course: null } }; } });
   dat('examQuestionComment', {
     findFirst: async ({ where: w }: any) => { goi.push('tra-san'); return [...ds].reverse().find((x) => x.questionId === w.questionId && x.userId === w.userId && x.content.endsWith(w.content.endsWith)) ?? null; },
     findMany: async ({ where: w }: any) => ds.filter((x) => x.questionId === w.questionId && x.parentId === null).map((x) => ({ ...x, replies: ds.filter((r) => r.parentId === x.id) })),
@@ -91,6 +92,6 @@ test('bình luận của bot: câu hỏi gộp một dòng, ký hiệu Markdown 
 
 test('luyện chương: câu của đề chưa công bố thì không hỏi được', async (t) => {
   gaKho(t); const p = prisma as any; let congBo = true;
-  Object.defineProperty(p, 'examQuestion', { value: { findUnique: async () => ({ id: 9, sectionId: 5, ...DE, exam: { title: 'FE', isPublished: congBo, course: null } }) }, configurable: true, writable: true });
-  assert.equal((await loadPracticeContext(9)).question.id, 9); congBo = false; await assert.rejects(loadPracticeContext(9), /Không tìm thấy/);
+  Object.defineProperty(p, 'examQuestion', { value: { findUnique: async () => ({ id: 9, sectionId: 5, ...DE, exam: { id: 3, source: 'REAL', title: 'FE', isPublished: congBo, course: null } }) }, configurable: true, writable: true });
+  assert.equal((await loadPracticeContext(9, 1)).question.id, 9); congBo = false; await assert.rejects(loadPracticeContext(9, 1), /Không tìm thấy/);
 });

@@ -117,7 +117,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.25,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage and choose the most appropriate answer to the question below.<br/>&quot;Last weekend, I went to Sakura Department Store with Mary&#39;s roommate. We bought a new skirt at the department. I wanted [something] a bit, but since it was a pretty skirt, I bought it. After that, at the restaurant...&quot; (passage cut off at right edge)<br/>Question: When, with whom, and what did [they] do?</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn dưới và chọn đáp án thích hợp nhất cho câu hỏi được cho.<br/>&quot;Cuối tuần, tôi đã đi cùng bạn cùng phòng của Mary đến Sakura Department. Chúng tôi mua một chiếc váy mới ở đó. Có hơi đắn đo một chút, nhưng vì là chiếc váy đẹp nên đã mua. Sau đó, ở nhà hàng...&quot; (đoạn văn bị cắt cụt ở mép phải)<br/>Câu hỏi: いつ、だれと、なにをしましたか (Khi nào, với ai, đã làm gì?)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage and choose the most appropriate answer to the question below.<br/>「しゅうまつ、メアリーさんのルームメイトとさくらデパートに行きました。デパートであたらしいスカートを買いました。すこしたかかったですが、きれいなスカートでしたから、買いました。それから、レストラン[…]</p><p>質問：いつ、だれと、なにをしましたか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn dưới đây và chọn đáp án thích hợp nhất cho câu hỏi.<br/>「しゅうまつ、メアリーさんのルームメイトとさくらデパートに行きました。デパートであたらしいスカートを買いました。すこしたかかったですが、きれいなスカートでしたから、買いました。それから、レストラン[…]</p><p>質問：いつ、だれと、なにをしましたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME26/q5.png",
           "options": [
             {
@@ -136,7 +136,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The passage says: last weekend, went to Sakura department store with Mary&#39;s roommate, bought a new skirt (shopping = 買い物). Option A wrongly uses 食べました (ate) for a skirt (nonsensical); B and D wrongly swap the companion to Mary herself instead of her roommate. The image is cut off after &quot;それから、レストラン...&quot; but the needed info for this question appears before the cutoff, so confidence remains high.</p></div><div class=\"ml-vi\"><p>Đoạn văn nói: cuối tuần, đi cùng bạn cùng phòng của Mary đến depart Sakura, mua một cái váy mới (= đi mua sắm/買い物). Đáp án A dùng sai 食べました (ăn) cho cái váy (vô nghĩa); B và D nhầm người đi cùng thành chính Mary thay vì bạn cùng phòng của cô ấy. Ảnh bị cắt cụt sau đoạn &quot;それから、レストラン...&quot; nhưng thông tin cần cho câu hỏi này đã xuất hiện trước chỗ cắt, nên vẫn giữ độ tin cậy cao.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The passage says: last weekend, went to Sakura department store with Mary&#39;s roommate, bought a new skirt (shopping = 買い物). Option A wrongly uses 食べました (ate) for a skirt (nonsensical); B and D wrongly swap the companion to Mary herself instead of her roommate.</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Đoạn văn nói: cuối tuần, đi cùng bạn cùng phòng của Mary đến depart Sakura, mua một cái váy mới (= đi mua sắm/買い物). Đáp án A dùng sai 食べました (ăn) cho cái váy (vô nghĩa); B và D nhầm người đi cùng thành chính Mary thay vì bạn cùng phòng của cô ấy.</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -802,13 +802,13 @@ export default {
               "text": "買いたい|||買いたい"
             },
             {
-              "text": "ほしい|||ほしい"
+              "text": "ほしたい|||ほしたい"
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The pattern &quot;N が ほしい&quot; directly expresses wanting an object/thing itself (&quot;I want that car&quot;), matching the が particle used here. 飲みたい (want to drink) and 食べたい (want to eat) are semantically unrelated to a car. 買いたい (want to buy) is also grammatically possible with が in -tai constructions and gives a plausible meaning (&quot;I want to buy that car&quot;) — this is the main distractor, so confidence is lowered slightly; ほしい is chosen as the best-fit answer because the question appears designed to test the ほしい (want a thing) pattern versus the -tai (want to do) pattern shown in the other three options.</p></div><div class=\"ml-vi\"><p>Mẫu &quot;N が ほしい&quot; diễn tả trực tiếp mong muốn có được vật/đồ vật (&quot;Tôi muốn chiếc xe đó&quot;), khớp với trợ từ が trong câu. 飲みたい (muốn uống) và 食べたい (muốn ăn) không liên quan về nghĩa với xe hơi. 買いたい (muốn mua) cũng có thể đúng ngữ pháp với が trong cấu trúc -tai và cho nghĩa hợp lý (&quot;Tôi muốn mua chiếc xe đó&quot;) — đây là đáp án gây nhiễu chính nên độ tin cậy hạ nhẹ; chọn ほしい vì câu hỏi có vẻ nhằm kiểm tra mẫu ほしい (muốn có vật) đối lập với mẫu -tai (muốn làm gì) ở ba đáp án còn lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>\"I want to buy that car\": 買いたい. You cannot drink (飲みたい) or eat (食べたい) a car. ほしたい is not a correct form: ほしい (want a thing) is an い-adjective by itself, so it does not take たい.</p></div><div class=\"ml-vi\"><p>\"Tôi muốn mua chiếc xe đó\": 買いたい. Xe thì không uống (飲みたい) hay ăn (食べたい) được. ほしたい không phải dạng đúng: ほしい (muốn có) tự nó đã là tính từ đuôi い nên không ghép với たい.</p></div>"
         },
         {
           "kind": "MCQ",

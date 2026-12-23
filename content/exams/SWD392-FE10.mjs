@@ -158,9 +158,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>A state-dependent control object is a control object whose behavior depends on an internal state machine: its response to an incoming event depends on its current state, not just on the event alone.</p></div><div class=\"ml-vi\"><p>State-dependent control object là một control object mà hành vi phụ thuộc vào một state machine nội bộ: phản ứng của nó với một event đến phụ thuộc vào trạng thái hiện tại, chứ không chỉ vào bản thân event.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A state-dependent control object executes a state machine: its actions depend on both the event and its current state. For example, the ATM Control object runs the ATM state machine. (Gomaa, Software Modeling and Design, chapter 8 exercises.)</p></div><div class=\"ml-vi\"><p>State-dependent control object thực thi một máy trạng thái: nó làm gì tuỳ vào sự kiện và trạng thái hiện tại. Ví dụ đối tượng ATM Control chạy máy trạng thái của máy ATM. (Bài tập chương 8, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -590,9 +590,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>It is impractical to draw an interaction diagram for every possible alternative sequence, so practice is to model the main sequence plus one or a few representative alternative sequences that illustrate key variations.</p></div><div class=\"ml-vi\"><p>Việc vẽ interaction diagram cho mọi alternative sequence có thể là không thực tế, nên thực hành phổ biến là mô hình hóa main sequence cùng một (hoặc vài) alternative sequence tiêu biểu minh họa các biến thể quan trọng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Each use case scenario needs its own object interaction, so you draw the main sequence and every alternative sequence. A sequence left out can hide objects or messages you still need. (Gomaa, Software Modeling and Design, chapter 11 exercises.)</p></div><div class=\"ml-vi\"><p>Mỗi kịch bản của use case có cách các đối tượng trao đổi riêng, nên phải vẽ chuỗi chính và mọi chuỗi thay thế. Bỏ sót một chuỗi là có thể bỏ sót đối tượng hoặc thông điệp. (Bài tập chương 11, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -614,9 +614,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Inheritance is defined as constructing a subclass by incrementally adding to or refining the attributes and operations already defined in a parent (superclass); code/data sharing is a side effect of this mechanism, not its definition.</p></div><div class=\"ml-vi\"><p>Inheritance được định nghĩa là xây dựng một subclass bằng cách bổ sung hoặc tinh chỉnh dần các attribute và operation đã được định nghĩa trong lớp cha (superclass); việc chia sẻ code/dữ liệu chỉ là hệ quả của cơ chế này, không phải định nghĩa của nó.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The book defines inheritance as a mechanism for sharing and reusing code between classes: a child class takes the attributes and operations of the parent and adds its own. (Gomaa, Software Modeling and Design, chapter 4 exercises.)</p></div><div class=\"ml-vi\"><p>Sách định nghĩa kế thừa là cơ chế chia sẻ và dùng lại mã giữa các lớp: lớp con lấy thuộc tính và phương thức của lớp cha rồi thêm phần của mình. (Bài tập chương 4, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -638,9 +638,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Software modeling is broadly the activity of building abstract models (structural and behavioral) that represent aspects of a software system, which is more general than just diagrams, prototypes, or pre-coding design.</p></div><div class=\"ml-vi\"><p>Software modeling nói chung là hoạt động xây dựng các mô hình trừu tượng (cấu trúc và hành vi) đại diện cho các khía cạnh của một hệ thống phần mềm, khái quát hơn so với chỉ vẽ diagram, làm prototype hay thiết kế trước khi code.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The book defines software modeling as designing software applications before coding. Diagrams and prototypes are things you may produce along the way. &quot;Developing models of software&quot; only repeats the word and is not the marked answer. (Gomaa, Software Modeling and Design, chapter 1 exercises.)</p></div><div class=\"ml-vi\"><p>Sách định nghĩa mô hình hoá phần mềm là thiết kế ứng dụng trước khi viết mã. Sơ đồ và bản mẫu là thứ có thể tạo ra trong lúc làm. &quot;Xây dựng mô hình phần mềm&quot; chỉ nhắc lại chữ trong câu hỏi, không phải đáp án chấm. (Bài tập chương 1, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -758,9 +758,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>A component-and-connector (dynamic/runtime) view describes the run-time computational units of the system (components) and how they interact (connectors), distinct from the static module-hierarchy view and the physical/allocation view.</p></div><div class=\"ml-vi\"><p>Component-and-connector view (dynamic/runtime view) mô tả các đơn vị tính toán tại thời điểm chạy của hệ thống (component) và cách chúng tương tác (connector), khác với static module-hierarchy view và allocation/physical view.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The dynamic view shows the system while it runs: objects and the messages they exchange. Module hierarchy is the static view, components and connectors form the structural view, and nodes with links form the deployment view. (Gomaa, Software Modeling and Design, chapter 12 exercises.)</p></div><div class=\"ml-vi\"><p>Góc nhìn động cho thấy hệ thống lúc đang chạy: các đối tượng và thông điệp chúng gửi nhau. Cây mô-đun là góc nhìn tĩnh, component và connector là góc nhìn cấu trúc, các nút và liên kết là góc nhìn triển khai. (Bài tập chương 12, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1334,9 +1334,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Good subsystem design keeps entity objects independent of any particular interface so they can be reused across different UIs; user interface objects and entity objects are therefore typically kept in separate subsystems, unlike the other pairs which are natural scope-of-control groupings.</p></div><div class=\"ml-vi\"><p>Thiết kế subsystem tốt giữ cho entity object độc lập với bất kỳ giao diện cụ thể nào để có thể tái sử dụng qua nhiều UI khác nhau; do đó user interface object và entity object thường được đặt ở các subsystem riêng, khác với các cặp còn lại vốn là nhóm tự nhiên theo scope of control.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Subsystems are split by separation of concerns: a coordinator directs several state-dependent control objects, so each controller sits in its own subsystem and the coordinator in another. The other pairs often work closely together in one subsystem. (Gomaa, Software Modeling and Design, chapter 13 exercises.)</p></div><div class=\"ml-vi\"><p>Subsystem được chia theo nguyên tắc tách mối quan tâm: coordinator điều phối nhiều state-dependent control object, nên mỗi bộ điều khiển nằm ở một subsystem, coordinator nằm ở subsystem khác. Các cặp còn lại thường làm việc sát nhau trong cùng một subsystem. (Bài tập chương 13, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1408,7 +1408,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>A required interface lists the operations a component depends on and calls from other components, in contrast to a provided interface (the operations the component itself fulfills/exposes to others).</p></div><div class=\"ml-vi\"><p>Required interface liệt kê các operation mà một component phụ thuộc vào và gọi từ các component khác, khác với provided interface (các operation mà chính component đó hoàn thành/cung cấp cho các thành phần khác).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A required interface lists the operations a component depends on and calls from other components, in contrast to a provided interface (the operations the component itself fulfills/exposes to others).</p><p><strong>Note:</strong> The answer list printed in the textbook (Gomaa, chapter 17) gives &quot;the operations inside a component&quot;, which goes against the text of the chapter: a required interface is what the component uses from others. That is likely a printing mistake.</p></div><div class=\"ml-vi\"><p>Required interface liệt kê các operation mà một component phụ thuộc vào và gọi từ các component khác, khác với provided interface (các operation mà chính component đó hoàn thành/cung cấp cho các thành phần khác).</p><p><strong>Lưu ý:</strong> Bảng đáp án in trong sách (Gomaa, chương 17) chọn &quot;the operations inside a component&quot;, trái với nội dung chương: required interface là thứ component dùng của bên khác. Nhiều khả năng sách in nhầm.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1454,9 +1454,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Evolutionary prototyping builds an initial prototype that is progressively refined in phases until it becomes the final delivered system, unlike throwaway prototyping where the prototype is discarded after clarifying requirements.</p></div><div class=\"ml-vi\"><p>Evolutionary prototyping xây dựng một prototype ban đầu rồi tinh chỉnh dần theo từng giai đoạn cho đến khi trở thành hệ thống cuối cùng được bàn giao, khác với throwaway prototyping khi prototype bị bỏ đi sau khi đã làm rõ requirements.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An evolutionary prototype is kept: it grows in small steps into the delivered system, which is a form of incremental development. A throwaway prototype is only used to learn the requirements and is then dropped. (Gomaa, Software Modeling and Design, chapter 3 exercises.)</p></div><div class=\"ml-vi\"><p>Bản mẫu tiến hoá được giữ lại, lớn dần từng bước thành hệ thống giao cho khách, tức là một dạng phát triển tăng dần. Bản mẫu bỏ đi chỉ dùng để hiểu yêu cầu rồi bỏ. (Bài tập chương 3, sách Gomaa, Software Modeling and Design.)</p></div>"
         }
       ]
     }

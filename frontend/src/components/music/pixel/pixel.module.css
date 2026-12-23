@@ -1,0 +1,14 @@
+/* Hình pixel của trang nhạc. Tấm ảnh dựng bằng scripts/nhac-pixel/dung.mjs; hiện đúng bội số nguyên nên nét ở mọi màn. */
+.con { position: relative; display: block; flex: none; overflow: hidden; pointer-events: none; }
+.con img { display: block; max-width: none; height: 100%; image-rendering: pixelated; }
+/* Tám khung một nhịp. Đổi transform nên chạy trên luồng hợp thành. Dừng nhạc là về khung đầu, đứng yên. */
+.con[data-chay] img { animation: nhip var(--nhip, 1.04s) steps(8) infinite; will-change: transform; }
+@keyframes nhip { to { transform: translate3d(-100%, 0, 0); } }
+.bia { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; overflow: hidden; }
+.bia > span { flex: none; background-repeat: no-repeat; image-rendering: pixelated; }
+.san { position: absolute; right: 0; bottom: 0; display: flex; align-items: flex-end; gap: 10px; pointer-events: none; }
+.not { position: absolute; width: 16px; height: 18px; image-rendering: pixelated; opacity: 0; animation: bay 2.6s linear infinite; }
+@keyframes bay { 0% { opacity: 0; transform: translate3d(0, 0, 0); } 15% { opacity: 1; } 50% { transform: translate3d(5px, -13px, 0); } 80% { opacity: 0.9; } 100% { opacity: 0; transform: translate3d(-2px, -26px, 0); } }
+@media (prefers-reduced-motion: reduce) { .con[data-chay] img { animation: none; } .not { display: none; } }
+:global(html.reduce-motion) .con img { animation: none; }
+:global(html.reduce-motion) .not { display: none; }

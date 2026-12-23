@@ -5,7 +5,238 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Dựng ảnh web — một dòng CSS làm hỏng cả lượt deploy (CSSTHUAN2412)
+- **Triệu chứng:** `next build` ở máy nhà dừng sau 3 phút: `Selector "li[data-thuoc='true'] :is(b, span)…" is not pure`. Web không bị ảnh hưởng vì chưa tráo ảnh.
+- **Nguyên nhân:** `components/phongThi/tuKhoa.module.css:20` có bộ chọn chỉ gồm thẻ và thuộc tính; CSS module bắt buộc có ít nhất một lớp của tệp. tsc, npm test và bản dựng thử bằng esbuild đều không kiểm điều này.
+- **Cách sửa:** thêm `.khoi` / `.bang` vào đầu bộ chọn; test `scripts/kiem-css-module.test.mjs` soát mọi `*.module.css` bằng đúng bộ luật Next mang theo, có trong npm test.
+- **Ảnh hưởng:** lượt 17 lên muộn khoảng 15 phút.
+- **Bài học:** phần nào chỉ `next build` mới kiểm thì phải có một phép kiểm nhanh tương đương trong npm test, vì máy Mac không chạy `next build`.
 
+### 23/12/2026 — Các khoá có Prisma — lệnh cài không ghi số, người học nhận bản 8 và hỏng ngay bước đầu (PRISMA82312)
+- **Triệu chứng:** từ 22/12/2026, gõ đúng lệnh trong bài `npm install prisma --save-dev` thì `npm ls` hiện prisma 8.0.1 cạnh @prisma/client 7.10.1; `prisma init --datasource-provider` báo `CLI.V7_FLAG`, `prisma generate` và `migrate dev` báo `CLI.V7_COMMAND`.
+- **Nguyên nhân:** 14 tệp trong `content/` (prisma-orm bài 0.2 và 0.8, INT603, bảy dự án exphub, hai dự án mẫu) cài không kèm phiên bản, trong khi bài chạy thật bằng bản 6.
+- **Cách sửa:** ghim prisma và @prisma/client cùng bản (6.19.3 ở khoá prisma-orm, 6 ở nơi khác); hộp `_hop-phien-ban.mjs` ở hai bài đầu nói dấu hiệu cài nhầm và đường quay lại, đã chạy thử; test `scripts/kiem-lenh-cai-prisma.test.mjs` trong `npm test`.
+- **Ảnh hưởng:** người học mới từ 22/12. Web không dính: package.json ghim ^5.22 và có tệp khoá.
+- **Bài học:** lệnh cài trong bài học cũng là mã, phải ghim phiên bản như mã.
+
+### 23/12/2026 — Phòng thi — các ý i, ii, iii bị dồn vào một dòng (LIETKE2312)
+- **Triệu chứng:** "Regression testing should be performed: i. Every week; ii. After …" hiện thành một khối chữ, rất khó đọc và chọn. Chủ web nhắc đây là lỗi hay lặp lại.
+- **Nguyên nhân:** đề chép từ giấy thành một đoạn; `ExamRichContent.tsx › breakRomanList` cũ chỉ nhận đúng một kiểu "(i)".
+- **Cách sửa:** `lib/phongThi/lietKe.ts` nhận 17 kiểu nhãn, chỉ tách khi dãy tăng đúng từ mục đầu, hiện mỗi mục một dòng, nhãn thẳng cột. Dữ liệu đề giữ nguyên. Dùng chung cho đề, phương án, lời giải, quiz trong bài và câu trả lời của CuongMini.
+- **Ảnh hưởng:** 651 câu, 41 phương án có danh sách, 354 phương án hai vế ("i & ii are true, iii … false"). Không đụng mã, công thức, "(i) và (ii)" nhắc lại trong câu.
+- **Bài học:** nội dung mới có từ hai ý trở lên thì mỗi ý một dòng ngay từ lúc soạn; sửa ở lớp hiện chỉ là lưới đỡ.
+
+### 23/12/2026 — Phòng thi — đề tiếng Nhật hiện nguyên chữ "<br>" (BRCHU2312)
+- **Triệu chứng:** vài câu JPD hiện `<br>` giữa câu hội thoại.
+- **Nguyên nhân:** dữ liệu ghi `&lt;br&gt;` (bị thoát hai lần lúc chép), bộ lọc XSS giữ nguyên thành chữ.
+- **Cách sửa:** `lib/phongThi/chuDe.ts` đổi `&lt;br&gt;` thành xuống dòng, chỉ ở đề có chữ Nhật; đề môn web dạy thẻ `<br>` không bị đụng.
+- **Ảnh hưởng:** các câu JPD có `&lt;br&gt;`.
+- **Bài học:** đề dạy HTML và đề bị thoát hai lần trông giống nhau trong dữ liệu, phải dựa vào môn hay chữ để phân biệt.
+
+### 23/12/2026 — Mùa đông — gấu tuyết ở /exam đè lên bộ lọc "Nhóm môn" (GAUEXAM2312)
+- **Triệu chứng:** ở trang chọn môn, gấu góc trái dưới che vài dòng "Nhóm môn" trong cột lọc, bấm trúng gấu thay vì bộ lọc.
+- **Nguyên nhân:** `components/chuDeMua/v2/muaV2.module.css` ghim gấu ở góc trái dưới cho mọi trang trừ /chat; /exam vừa được bật tuyết mà có cột lọc đúng chỗ đó.
+- **Cách sửa:** `/exam` có luật riêng (`data-thi`): từ 1400px gấu đứng ở lề phải ngay trên robot; hẹp hơn thì ở khoảng trống của hàng tiêu đề và lánh đi khi cuộn quá 40px.
+- **Ảnh hưởng:** chỉ /exam khi bật chủ đề mùa đông. Kiểm 1440, 1100, 390.
+- **Bài học:** bật một lớp nổi cho trang mới thì soát góc nào của trang đó đang trống, đừng dùng lại chỗ mặc định.
+
+### 23/12/2026 — Phòng thi — nút Aa không đổi cỡ chữ của đề nằm trong đoạn văn (AADE2312)
+- **Triệu chứng:** bấm Aa, phương án to lên còn đề bài vẫn 16px.
+- **Nguyên nhân:** `globals.css › .rich-content p` đặt cỡ chữ riêng cho từng đoạn, thắng cỡ thừa hưởng từ khung đề.
+- **Cách sửa:** `phongThi/phong.module.css` cho p, li, div trong đề, phương án và lời giải kế thừa cỡ, dòng và độ đậm.
+- **Ảnh hưởng:** mọi câu chữ có thẻ <p> trong phòng thi; không đụng trang khác.
+- **Bài học:** đo `getComputedStyle` của chính thẻ chữ, đừng đo khung bọc ngoài.
+### 23/12/2026 — Khoá Redis — ngưỡng dọn khoá hết hạn ghi 25%, từ Redis 6 là 10% (TTL10P2312)
+- **Triệu chứng:** bài 2.2 và lời giải đề PT1 ghi "hơn 25% mẫu đã hết hạn thì làm lại ngay".
+- **Nguyên nhân:** 25% là mức của Redis 5 trở về trước. Trong `src/expire.c` bản 7.4: `ACTIVE_EXPIRE_CYCLE_ACCEPTABLE_STALE 10`.
+- **Cách sửa:** sửa bài 2.2 hai thứ tiếng và lời giải PT1. Video bài 2.2 vẫn nói "một phần tư", chưa thu lại.
+- **Ảnh hưởng:** chỉ con số; cơ chế trong bài đúng.
+- **Bài học:** con số nội bộ của phần mềm thì đọc mã nguồn đúng phiên bản đang dạy, đừng lấy từ tài liệu cũ.
+
+### 23/12/2026 — Đề thi — câu "dựng lại" từ ảnh bị cắt: phương án tự đặt, con số tự đoán, có câu đáp án sai theo (DUNGLAI2312)
+- **Triệu chứng:** 335 câu bị nghi; lời giải tự ghi "reconstructed", "cut off in the screenshot". Ví dụ PRO192 D29#2: lớp Person trong ảnh không có hàm dựng, người soạn tự thêm vào nên đáp án thành `super(name)`.
+- **Nguyên nhân:** lúc chép đề từ ảnh, chỗ bị thanh cuộn che được điền cho đủ thay vì ghi là thiếu, và không tra đề khác cùng môn.
+- **Cách sửa:** 140 câu là báo nhầm. Còn lại: chép nguyên văn từ đề khác có ảnh đủ chữ, ghi `[…]` ở chỗ thiếu mà không đổi đáp án, hoặc `an: true` khi phần thiếu quyết định đáp án. Câu phải đổi đáp án để người khác soát mù trước.
+- **Ảnh hưởng:** 174 câu ở 23 môn; bản đang chạy vẫn còn cho tới khi nạp lại đề. Đợt hai thêm 128 câu nghi (55 câu phải sửa, 61 câu báo nhầm), và bảng soát mù 4 sửa đáp án 11 câu, ẩn 15 câu. Tổng kết và phần còn nghi: `docs/kho-de-thi-ra-soat-2312.md`.
+- **Bài học:** ảnh thiếu chữ thì tìm câu đó ở đề khác trước (nhiều câu có 2 tới 5 bản). Không tìm được thì ghi là thiếu, không điền cho tròn.
+
+### 23/12/2026 — Video bài giảng — bản dựng lại đã đúng mà web vẫn chiếu bản cũ (DUNGLAI2312)
+- **Triệu chứng:** CKA 0.8 và 6.5 đã đọc lại giọng và dựng lại sáng 23/12 để sửa kiến thức sai, nhưng tới 23:45 web vẫn chiếu bản sai, không nơi nào báo.
+- **Nguyên nhân:** `video-bai-giang/xuat/goi-youtube.mts` ghi lại `thong-tin.json` khi dựng lại, giữ `r2Url` cũ nhưng bỏ `r2Goc`. Vòng đẩy `xuat/tu-day-r2-nha.mjs` chỉ nhìn `r2Url` nên coi là đã lên R2.
+- **Cách sửa:** vòng đẩy coi "có `r2Url` mà không có `r2Goc`" là chưa đẩy, và chỉ báo xong khi có cả hai. Đẩy lại hai tập, thay link, gỡ hộp "Đính chính video" ở 9 bài mà video đã nói đúng. Azure 7.3 thêm câu đính chính vào lời, đang chờ dựng.
+- **Ảnh hưởng:** đã so giờ tệp R2 với giờ đọc giọng gần nhất của 1.707 video tháng 12: chỉ hai tập này và CSI104 0.5 (chờ dựng 3D) là cũ hơn. 85 tập đang dựng lại vì mất dấu cũng sẽ kẹt đúng kiểu này nếu không sửa.
+- **Bài học:** dựng lại xong chưa phải là lên web. Phép kiểm cuối phải so tệp người xem thật sự nhận được với bản giọng mới nhất.
+
+### 23/12/2026 — Video bài giảng — dấu ✗ ✓ ⇒ ➜ ⏎ biến mất hoặc thành ô vuông (MATKYHIEU2312)
+- **Triệu chứng:** video render trên phiên Colab (làn g, h, k; 22 và 23/12) thiếu các dấu trên: "AI? không phải" mất dấu ✗, mã chuỗi hiện ô vuông thay ✓. 89 tập dính, 70 tập đang ở bản web lượt 16.
+- **Nguyên nhân:** Be Vietnam Pro và JetBrains Mono không có các dấu này, trình duyệt mượn phông của máy. Máy nhà có DejaVu, Colab thì không. Ảnh chụp để soát lại chụp ở máy nhà nên luôn đẹp.
+- **Cách sửa:** nhúng phông ký hiệu vào mã (`video-bai-giang/src/khung/mau.ts` + `ky-hieu.json`, base64 vì lượt gửi mã không kèm `public/`). `xuat/lam-bai.mts` dừng nếu máy thiếu phông mà mã chưa nhúng. `xuat/soat-ky-hieu.mts` cắt đúng ô có dấu trong TỆP ĐÃ RENDER rồi so với khung đối chiếu; vòng đẩy R2 chạy nó trước, trượt thì không đẩy. Xếp render lại bằng `scratchpad/xen-lai.py` (hai tập mới, một tập làm lại).
+- **Ảnh hưởng:** chỉ hình; tiếng, phụ đề, thời lượng không đổi. Tập làm lại lên R2 bằng tên mới.
+- **Bài học:** soát hình phải mở tệp đã render ở đúng máy render, không suy từ ảnh chụp ở máy khác. Chốt chặn cũng phải thử đường "không biết mã tập": bản đầu của chốt cho qua một tập hỏng vì dòng xếp hàng vừa bị xoá.
+
+### 23/12/2026 — Slide khoá Python, FDE, Linux — tên lỗi, kiểu và lệnh bị viết HOA trong tiêu đề hộp (HOPHOA2312)
+- **Triệu chứng:** slide ghi `TYPEERROR`, `INT`, `-EXEC DU -H {}`, `CAT SECRET.CONF`. Python và Linux phân biệt hoa thường nên người học chép theo là sai.
+- **Nguyên nhân:** khuôn `_ts-chung.mjs` có `text-transform: uppercase` cho tiêu đề hộp `.o .h`; tiêu đề có mã cũng bị viết hoa.
+- **Cách sửa:** `_fde-chung.mjs` (khuôn của ba khoá) bỏ viết hoa; dựng lại `py-00-2`, `py-01-1`. Lượt đẩy đầu dùng nhầm đường v2 vốn đã có, nên phần ảnh khác cỡ ở v2 bị ghi đè; đã đẩy lại sang v3 và trỏ `VER` tới v3.
+- **Ảnh hưởng:** hai bộ slide Python trên nhánh; số slide và thứ tự ở v2 không đổi nên trang đang trỏ v2 không vỡ.
+- **Bài học:** soát slide phải đọc cả mã trong tiêu đề. Trước khi đẩy R2, tra `scripts/so-slide.json` xem đường đó đã có chưa; có rồi thì tăng phiên bản.
+
+### 23/12/2026 — Khoá RAG Chương 2 — đo hai thay đổi cùng lúc, và tệp để trống ngày vẫn vào kho (RAGCH22312)
+- **Triệu chứng:** Lab 2.6 so "bài hướng dẫn" với "cắt mới kèm sàng" rồi khen cách cắt, trong khi hai thứ đổi cùng lúc. Dòng câu theo ngày 10 và 10 làm tưởng nhãn ngày vô ích. `ingest.py` nhận `tu_ngay:` để trống, đoạn đó có hiệu lực mãi mãi, đúng cái bẫy bài 2.4 cảnh báo. Bài viết "lọc trước khi xếp hạng" trong khi mã xếp hạng rồi mới lọc.
+- **Nguyên nhân:** `content/courses/rag-vector-search/s02-cat-doan.mjs`, `_ma.mjs`: thước đo chỉ hỏi "có chữ đúng không"; ngày là chuỗi nên chuỗi rỗng nhỏ hơn mọi ngày.
+- **Cách sửa:** `evaluate.py` in ba dòng, mỗi dòng đổi một thứ, thêm cột đếm câu trúng mà có đoạn hết hiệu lực nằm cạnh; `rule()` gọi `date.fromisoformat`, kèm 7 test; sửa câu chữ thành "trước khi lấy năm đoạn đầu" và nhắc `WHERE` trước `LIMIT`.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** một thước đo đứng yên có thể vì nó không đo đúng chuyện mình vừa sửa; và ngày trống phải bị chặn ở cửa vào.
+
+### 23/12/2026 — Khoá RAG Chương 1 — đáp án lab phạm đúng cái bẫy của bài trước, quiz sai chuyện bàn phím Mac (RAGCH12312)
+- **Triệu chứng:** `decide.py` (Lab 1.5) đặt khoá bộ nhớ đệm thiếu phiên bản mô hình, trong khi bài 1.4 dạy phải có. Quiz 1.6 câu 5 nói chữ gõ trên Mac ra dạng NFD, trong khi bàn phím Mac gõ ra NFC.
+- **Nguyên nhân:** `content/courses/rag-vector-search/s01-embedding.mjs`: viết lab sau mà không đối chiếu với luật của bài trước; chuyện NFD viết theo trí nhớ (đúng ra là tên tệp và chữ chép từ PDF).
+- **Cách sửa:** công thức lấy phiên bản từ `MODELS` trong `get_model.py`; sửa quiz và câu ở 1.2; thêm lý do điểm của e5 dồn trong 0,7 tới 1,0 theo trang của tác giả; nói thật gom lô vẫn nhanh hơn.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** viết xong đáp án lab thì đọc lại các bẫy của chương và kiểm từng cái trên chính đáp án.
+
+### 23/12/2026 — Khoá RAG, bộ dữ liệu — một điều luật lẫn 1.600 ký tự của luật khác, bốn điều thiếu ngày, ba cặp câu lọt sang phần khoá (RAGDULIEU2312)
+- **Triệu chứng:** Điều 218 mở đầu bằng "Điều 50 của Luật Công nghiệp công nghệ số…"; Điều 154 còn số chú thích "8a.55"; Điều 59, 61, 154 ghi áp dụng từ 2021 dù đã sửa từ 01/01/2026; hỏi thai sản tháng 5/2026 thì kho không có điều nào; tuổi nghỉ hưu chấm theo 62 (chỉ đúng từ 2028); trợ cấp thôi việc thiếu ý trừ thời gian bảo hiểm thất nghiệp; ba cặp câu gần y hệt nằm ở cả phần tập lẫn phần khoá. Bài 0.2 viết "công ty không có xe" trong khi tài liệu chỉ không nhắc tới.
+- **Nguyên nhân:** `content/courses/rag-vector-search/_du-lieu/tao_kho.py` nhận chú thích theo mẫu câu mở đầu, chú thích số 6 mở đầu khác; ngày hiệu lực chỉ ghi tay cho Điều 139; `cau-hoi.txt` đánh hai số gốc cho hai cách hỏi của một câu.
+- **Cách sửa:** `tao_kho.py` dừng khi điều luật còn chữ của chú thích; thêm bản cũ của bốn điều, chép từ bản gốc 2019; mỗi câu hỏi có ngày hỏi và chữ bằng chứng nguyên văn mà chỉ đoạn đúng mới có; `tao_cau_hoi.py` dừng khi hai câu ở hai phần giống nhau từ 0,8. Đã đưa từng lỗi trở lại để chắc các phép chặn bắt được.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** gỡ rác theo mẫu thì phải có phép kiểm riêng cho phần còn lại; đáp án về luật chỉ đúng vào một ngày; "tài liệu không nói" khác với "không có thật".
+
+### 23/12/2026 — Bộ kiểm khoá Python — 63 lỗi giả sau khi gắn slide vào đầu bài (KIEMSLIDE2312)
+- **Triệu chứng:** gộp slide xong, `node content/courses/python/_kiem.mjs` báo 63 lỗi: EN/VI lệch số `<pre>`, `<li>`, `<tr>`, `<h3>`, và gạch ngang dài trong tiêu đề slide.
+- **Nguyên nhân:** bài giờ là slide EN, slide VI, bài EN, bài VI. Bộ kiểm chẻ một lần ở khối `ml-vi` đầu tiên nên đem slide EN so với cả ba phần còn lại. Phần slide lên nhánh mà chỉ chạy `kiem-slide`, không chạy bộ kiểm của khoá.
+- **Cách sửa:** `tachPhan()` trong `content/courses/_chung/slide-hai-tieng.mjs` tách khối slide rồi so từng phần, cả hai khoá Python và FDE cùng dùng; tiêu đề khối slide dùng dấu chấm giữa thay gạch dài.
+- **Ảnh hưởng:** chỉ bộ kiểm và chữ tiêu đề khối slide; nội dung bài không lệch.
+- **Bài học:** đổi hình dạng nội dung bài thì chạy mọi bộ kiểm đọc nội dung đó, và sửa phép so cho đúng hình mới chứ đừng nới nó.
+
+### 23/12/2026 — Deploy — dựng ảnh web ăn 23 GB, máy nhà treo hai lần (KIEURIENG2312)
+- **Triệu chứng:** lượt mười lăm đang dựng thì máy nhà hết RAM, dockerd chết, ssh không vào được 10 phút; đường GitHub (16 GB) quá 30 phút không xong.
+- **Nguyên nhân:** `next build` kiểm kiểu trong một tiến trình con lúc tiến trình webpack còn giữ 8,5 GB. Trần heap 16 GB cho MỖI tiến trình nên cộng lại vượt 31 GB. Mã càng nhiều càng gần vực, lượt mười ba đã chậm gấp đôi ở đúng bước này.
+- **Cách sửa:** `NEXT_KIEU_RIENG=1` tắt kiểm kiểu trong `next build`; `frontend/Dockerfile` chạy `tsc -p tsconfig.anh.json` riêng ngay sau đó (bỏ tệp test, vì chúng cần thư mục ngoài gói; lần đầu quên nên hỏng thêm một lượt). Máy nhà có thêm lính canh huỷ bản dựng khi RAM còn dưới 3 GB.
+- **Ảnh hưởng:** lên web trễ hơn một giờ, web đang chạy không bị gì.
+- **Bài học:** đọc log theo từng bước rồi mới đoán. Lúc đầu đổ cho trình soạn mã mới, trong khi bước biên dịch vẫn đúng bằng lượt trước.
+
+### 23/12/2026 — Khoá Linux, Chương 18 — script lab và mẫu "chạy thử an toàn" có thể đụng vào thư mục thật (LAB18NGOAI2312)
+- **Triệu chứng:** soát trước khi lên web thấy hai chỗ. Mẫu thư mục nháp ở bài 18.4: `cp` hỏng thì `cd` bị bỏ qua, còn lệnh xoá ở dòng dưới vẫn chạy trong thư mục thật. `chuan-bi.sh`: `mkdir` hỏng mà script vẫn chạy tiếp, ghi `.env`, `.gitignore` và commit vào thư mục đang đứng.
+- **Nguyên nhân:** `set -e` không dừng khi lệnh hỏng nằm giữa một chuỗi `&&` (`mkdir … && cd …`); lệnh xoá nằm ở dòng riêng, ngoài chuỗi. `content/courses/linux-bash/ai/{_lab,_viec}.mjs`.
+- **Cách sửa:** `mkdir` và `cd` hai dòng riêng, so `$PWD` với đích trước khi ghi file đầu tiên; lệnh xoá là mắt xích cuối của chuỗi `&&`; lệnh có ghi của lab đi qua `sua.sh` tự về đúng thư mục; tên file mang tiền tố `lab18-`; địa chỉ mẫu dùng `.invalid`. Thêm `ai/lab.test.mjs` (6 ca hỏng) vào `npm test`.
+- **Ảnh hưởng:** chưa ai gặp, chương chưa lên web.
+- **Bài học:** script cho người học chạy thì phải thử cả lúc hỏng: thư mục đích là file, không có quyền ghi, đứng trong kho git khác, chạy lần hai.
+
+### 23/12/2026 — Web (Bảng học) — tám khoá mới nằm ở nhóm "chưa xếp" (BANGHOC2312)
+- **Triệu chứng:** /bang-hoc gom Kubernetes CKA, Azure DevOps, Jenkins & GitLab CI, AWS DevOps Pro… vào "Khoá mới chưa xếp".
+- **Nguyên nhân:** `src/config/bangHoc.test.ts` bắt đúng lỗi này nhưng không nằm trong `npm test`, nên không ai thấy nó đỏ.
+- **Cách sửa:** xếp tám khoá vào nhánh, đưa test vào `npm test`.
+- **Ảnh hưởng:** chỉ chỗ đứng của khoá trên trang Bảng học.
+- **Bài học:** viết test xong phải nối vào bộ chạy chung, không thì như chưa có.
+
+### 23/12/2026 — Cấu hình — test ảnh đề đỏ ở máy không có `.env` (FRONTENDURL2312)
+- **Triệu chứng:** "đường ảnh có chữ ký và là đường tuyệt đối" báo `Cannot read properties of undefined (reading 'replace')`, chỉ ở máy hoặc CI thiếu biến môi trường.
+- **Nguyên nhân:** `src/config/env.ts`: thiếu một biến bắt buộc là zod bỏ cả kết quả, bản phát triển dùng env thô nên `FRONTEND_URL` mất luôn giá trị mặc định.
+- **Cách sửa:** `frontendUrl` tự lùi về `http://localhost:3000`.
+- **Ảnh hưởng:** chỉ máy phát triển và CI; web thật có đủ biến, thiếu thì từ chối khởi động.
+- **Bài học:** giá trị mặc định trong zod chỉ có tác dụng khi cả khối kiểm qua.
+
+### 23/12/2026 — CI — test đo thời gian đỏ trên máy GitHub dù mã đúng (CIDONHANH2312)
+- **Triệu chứng:** lượt mười ba đỏ ở "2 MB chuỗi xấu: xong nhanh", 677 ms so với trần 600 ms; trên Mac test này xanh.
+- **Nguyên nhân:** trần đặt theo Mac, máy của GitHub chậm hơn vài lần. `nhanh()` trong `src/utils/doNhanh.testkit.ts` không phân biệt hai nơi.
+- **Cách sửa:** có biến `CI` thì trần nhân ba.
+- **Ảnh hưởng:** chỉ dấu đỏ trên GitHub, web không bị gì.
+- **Bài học:** test thời gian phải bắt được kiểu tăng của thuật toán, không phải tốc độ của một cái máy; đẩy xong phải mở kết quả CI ra xem.
+
+### 23/12/2026 — Web (khoá học) — lời dẫn vẫn ghi "Mỗi kỳ năm khoá" sau khi xếp thêm khoá (KYNAMKHOA2312)
+- **Triệu chứng:** trang /courses ghi mỗi kỳ năm khoá, trong khi nhiều kỳ đã có sáu hoặc bảy khoá.
+- **Nguyên nhân:** số khoá viết cứng trong `chuong-trinh/chu.ts` và mô tả ở `courses/layout.tsx`; đợt xếp kỳ chỉ đổi dữ liệu.
+- **Cách sửa:** đổi thành "năm tới bảy khoá" ở cả hai thứ tiếng và mô tả trang.
+- **Ảnh hưởng:** chỉ câu chữ, từ lúc xếp kỳ 23/12 tới lượt mười lăm.
+- **Bài học:** đổi quy tắc xếp dữ liệu thì tìm luôn mọi câu chữ đang nói quy tắc cũ.
+
+### 23/12/2026 — Dữ liệu đề thi — ảnh gắn nhầm câu cả dãy, đáp án sai khoá, phương án trống (DEDULIEU2312)
+- **Triệu chứng:** ảnh dưới câu hỏi là của câu khác (PRO192 FE30 lệch 47 câu, JPD113 D9, SWR302 FE18…); cùng một câu mà hai đề chấm hai đáp án; phương án `||` hoặc "Option A" không có chữ.
+- **Nguyên nhân:** tệp đề đánh số lại câu sau khi bỏ câu trùng nhưng ảnh vẫn gắn theo số cũ; đáp án do nhiều lượt soạn khác nhau; dấu `|||` tách hai thứ tiếng nuốt mất phương án `||`.
+- **Cách sửa:** nhận chữ trong 38.000 ảnh ngay trên máy rồi so với chữ của câu: gắn lại 167, gỡ 14. Đáp án đổi theo bảng hai người giải độc lập, có nguồn, nhật ký ở `_nhat-ky-doi-dap-an.json`. `scripts/_exam-loi-chu.mjs` chặn tái diễn trong exam-check và npm test.
+- **Ảnh hưởng:** khoảng 180 câu sai ảnh, 121 câu sai đáp án, 330 câu lỗi chữ; phải seed lại đề mới có tác dụng.
+- **Bài học:** ảnh phải đi theo mã của câu, không theo số thứ tự; hai đề chấm khác nhau cho cùng một câu là dấu hiệu sai dễ quét nhất.
+
+### 23/12/2026 — Web (phòng thi) — chữ đậm trong câu trả lời của CuongMini mất hút ở nền sáng
+- **Triệu chứng:** ở khung CuongMini của phòng ôn, nền sáng, mọi chữ in đậm trắng trên nền trắng (tương phản 1,02), tiêu đề từng bước như bị thiếu chữ.
+- **Nguyên nhân:** `ChatMarkdown` tô màu cho nền tối; phải bọc trong `.chat-studio` mới theo sáng tối. `CuongMiniPanel.tsx` gọi thẳng, không bọc.
+- **Cách sửa:** bọc `.chat-studio` với nền trong suốt ở khung hỏi, lịch sử đã hỏi và bình luận (bình luận có bọc nhưng để lộ một ô nền khác màu).
+- **Ảnh hưởng:** web và app máy tính, nền sáng. Có từ khi khung CuongMini ra đời.
+- **Bài học:** thành phần chép giao diện chat phải đi kèm lớp bọc của nó; bộ soát tương phản phải chạy cả lúc khung phụ đang mở, không chỉ lúc trang vừa tải.
+
+### 23/12/2026 — Web (phòng thi) — xem đáp án của đề đang thi tính giờ qua lối khác
+- **Triệu chứng:** đang thi tính giờ một đề vẫn mở được luyện chương, luyện từng câu, phòng CuongMini hoặc sổ tay để xem đáp án của chính đề đó.
+- **Nguyên nhân:** mỗi lối tự kiểm trạng thái của lượt đang mở, không lối nào hỏi "người này có đang thi đề có câu này không". Lượt mười ba mới khoá riêng bình luận.
+- **Cách sửa:** `services/exam/khoaDeDangThi.ts`, một chỗ hỏi chung cho mọi lối trả đáp án, so cả mã câu lẫn nội dung vì một câu nằm ở nhiều đề. Tắt được bằng `EXAM_KHOA_DANG_THI=0`.
+- **Ảnh hưởng:** web và app dùng chung API. Test: `src/routes/exam.phongOn.db.test.ts`.
+- **Bài học:** quyền xem đáp án gắn với CÂU và NGƯỜI, không gắn với màn hình đang mở; thêm lối mới trả đáp án thì phải gọi chỗ chung.
+
+### 23/12/2026 — Web (phòng thi) — chữ trong câu hỏi, đáp án, lời giải vỡ hoặc còn dấu của công cụ (CHUDE2312)
+- **Triệu chứng:** đề hiện nguyên ```java, `&lt;`, <b>…</b>, dấu `; số tiền "$25,000 is…" thành một dòng chữ nghiêng dính liền; đáp án in "$$$" báo lỗi đỏ; mã Java mất thụt lề; phương án là mã nhiều dòng dồn thành một hàng.
+- **Nguyên nhân:** kho đề chép từ giấy qua nhiều công cụ; `ExamRichContent.tsx` đưa thẳng vào trang, và KaTeX coi mọi cặp `$…$` là công thức.
+- **Cách sửa:** dọn ở lớp hiện: `lib/phongThi/chuDe.ts` (trước bộ lọc XSS) và `dauDoLa.ts` (sau bộ lọc), có test bằng câu thật và chuỗi độc.
+- **Ảnh hưởng:** khoảng 1.600 câu, nhiều nhất PRO192, CSD201, FER202, JPD; không phải sửa dữ liệu hay seed lại.
+- **Bài học:** đo lỗi bằng đúng đường vẽ của trang (thoát, lọc, KaTeX), đọc dữ liệu thô thì không thấy.
+
+### 23/12/2026 — Web (phòng thi) — 531 đề cuối kỳ hiện thành đề thực hành, bấm vào đòi nộp file .zip (EX-01, EX-02)
+- **Triệu chứng:** ở /exam/mo-phong, 161 trên 199 môn chỉ hiện "PE"; đề trắc nghiệm FER202 SU26 đòi file .zip có package.json, không có chỗ chọn A, B, C, D.
+- **Nguyên nhân:** `scripts/fx-de-thi-build.mjs` nhập mọi đề dạng ảnh với `kind: 'PE', peType: 'WRITE'` để mượn đường chấm bài viết; `moPhong.service.ts` lọc theo `kind` nên tin là đề thực hành.
+- **Cách sửa:** loại đề suy từ mã (`services/exam/loaiDe.ts`), đề ảnh đổi thành trắc nghiệm ngay lúc đọc (`deAnh.ts`), đáp án của 10.600 trang lấy từ chữ in sẵn trên ảnh hoặc câu cùng môn (`scripts/exam-de-anh`). Bộ nhập và seed ghi đúng loại từ đầu.
+- **Ảnh hưởng:** web, app iOS và app máy tính (cùng API). Dữ liệu trong CSDL chưa sửa, có script `exam-sua-loai-diem-dat.mjs` chờ chủ web duyệt.
+- **Bài học:** đừng mượn một loại dữ liệu khác chỉ để dùng đường xử lý của nó; thiếu cách chấm thì thêm cờ, không đổi loại.
+
+### 23/12/2026 — Web (phòng thi) — ảnh trang đề in sẵn đáp án, vào thi là thấy (EX-ANH2312)
+- **Triệu chứng:** hơn 200 đề ảnh lộ đáp án ngay trên trang: dòng "Đáp án: C", chấm tròn tô xanh, phương án in đậm, hoặc cả dải tô xanh.
+- **Nguyên nhân:** ảnh tải về từ nguồn đã chèn đáp án tham khảo; bộ nhập không đọc nội dung ảnh nên không ai biết.
+- **Cách sửa:** đọc chữ, đo nét và màu của 25.113 trang trên máy (`scripts/exam-de-anh`), lưu chỗ phải xoá; khi đang thi máy chủ chỉ trả ảnh đã xoá đáp án (`services/exam/anhDe.ts`, `/exams/anh/<mã có chữ ký>`), nộp rồi mới trả đường ảnh gốc. Riêng 721 trang in đậm hoặc tô dải xanh: vẽ lại nét kiểu gì máy vẫn đoán trúng 37–93% (đoán bừa 25%), nên cắt vùng phương án và in bằng chữ (367 trang), trang không đọc chắc chữ thì không tính điểm.
+- **Ảnh hưởng:** các đề ảnh từ tháng 11. Tệp gốc vẫn ở kho công khai, ai từng giữ đường dẫn thì vẫn mở được.
+- **Bài học:** che bằng CSS không phải là giấu: tệp gốc vẫn tải được. Và một kiểu lộ thường có họ hàng: tìm ra "Đáp án:" rồi vẫn còn chữ đậm và màu, phải nhìn mẫu ngẫu nhiên sau khi xoá.
+
+### 23/12/2026 — Web (phòng thi) — môn có đuôi "c" mở phòng luyện báo không tìm thấy (EX-17)
+- **Triệu chứng:** AET102c, WED201c… bấm từ danh sách mo-phong ra lỗi 404.
+- **Nguyên nhân:** `moPhong.routes.ts` và `danhSachMon` viết hoa mã môn, còn CSDL lưu "AET102c" và truy vấn so đúng từng chữ.
+- **Cách sửa:** `timMon()` so không phân biệt hoa thường và luôn trả mã đúng như CSDL.
+- **Ảnh hưởng:** mọi môn có đuôi chữ thường, từ 23/11.
+- **Bài học:** mã do người dùng gõ thì so không phân biệt hoa thường, còn mã hiển thị lấy từ CSDL.
+
+
+
+
+### 24/12/2026 — Cả web — cuộn giật và hiệu ứng tuyết làm máy nặng (CUONGIAT2412)
+- **Triệu chứng:** chủ web dùng thật thấy lag; tuyết đọng biến mất khi cuộn; treo tab thì tuyết che kín màn. Đo DPR 2: trang chủ đứng yên 19,2% luồng chính (CPU chậm 4 lần: 97,8%), cuộn trung bình 11–19 ms mỗi khung.
+- **Nguyên nhân:** ba thứ chồng nhau. (1) Hoạt ảnh CSS đặt trên thẻ `<svg>` (gấu, xe tuần lộc): Chrome không đưa lên luồng hợp thành, và chỉ một cái như vậy kéo mọi hoạt ảnh khác dựng khung liên tục. (2) Sáu luật `html:has([data-vo-noi]) ::-webkit-scrollbar…` ở `ui-v2.css`: mỗi lần trang thêm bớt nút là tính lại kiểu cả trang, kể cả khi tắt tuyết. (3) Một canvas phủ kín màn ở DPR 2 vẽ lại mỗi khung; gấu chat vẽ theo 120 Hz.
+- **Cách sửa:** hoạt ảnh đặt trên khối HTML bọc ngoài, nhảy bậc; `:has` thay bằng lớp trên `<html>` (`hooks/useLopHtml.ts`); mỗi đống tuyết một canvas nhỏ đặt theo toạ độ trang, đứng yên thì không có vòng lặp; tuyết rơi bằng hoạt ảnh trình duyệt; bỏ phủ kín. Sau sửa: đứng yên 3,4%, cuộn 8,8 ms, bằng lúc tắt hiệu ứng.
+- **Ảnh hưởng:** phần `:has` làm chậm mọi trang từ 22/12; phần tuyết từ lượt mười lăm.
+- **Bài học:** đo bằng Chrome có cửa sổ, DPR thật, và luôn so với lúc TẮT hiệu ứng: nếu lúc tắt cũng chậm thì thủ phạm ở chỗ khác. "60 fps" trên máy mạnh không nói được trang đang ngốn bao nhiêu.
+
+### 23/12/2026 — Hiệu ứng mùa — dây đèn Noel ăn CPU lúc trang đứng yên, gấu che ô tài khoản ở trang chat (TUYETQUET2312)
+- **Triệu chứng:** trang chat không ai động tới vẫn tốn 13,9% luồng chính; ở góc trái dưới trang chat, gấu tuyết nằm đè lên ô tài khoản và nhận mất cú bấm.
+- **Nguyên nhân:** 40 bóng đèn là 40 hoạt ảnh `opacity` riêng trên `::after`, mỗi khung phải tính lại kiểu; gấu đặt cố định ở góc trái cho mọi trang.
+- **Cách sửa:** một hàng đèn mờ đứng yên cộng ba hàng sáng nháy cả hàng (`muaV2.module.css`), còn 6,8%; ở `/chat` gấu sang phải. Vòng lặp canvas vẽ 30 khung/giây khi đứng yên, 4 khung/giây khi tuyết đã phủ kín.
+- **Ảnh hưởng:** mọi trang có hiệu ứng Noel từ lượt mười lăm.
+- **Bài học:** đo CPU lúc trang ĐỨNG YÊN chứ không chỉ đo khung hình; vật nổi có nút bấm thì phải thử ở trang có thanh bên.
+
+### 23/12/2026 — Trang nhạc — nhạc nền tải sẵn lẫn vào thư viện của chủ máy (NHACNEN2312)
+- **Triệu chứng:** 56 bài giấy phép mở (mưa, giông, Chopin) nằm giữa "Tất cả bài hát", vào cả số bài, phát ngẫu nhiên, lịch sử và danh sách hay nghe.
+- **Nguyên nhân:** script nhập ghi chúng với `category = NORMAL` như bài thường; không truy vấn nào nhìn `ma_nguon`.
+- **Cách sửa:** `getTracks` loại bài có `maNguon`, chỉ trả khi gọi `?category=KHONG_GIAN`; bảng Nhạc của Không gian mở sẵn mục "Nhạc nền" có tên giấy phép và link gốc. Không xoá, không sửa dữ liệu.
+- **Ảnh hưởng:** chỉ trang nhạc và robot bật nhạc ngẫu nhiên; bài đã nằm trong playlist hay mục Đã thích của ai thì vẫn ở đó.
+- **Bài học:** nhập dữ liệu hàng loạt vào bảng dùng chung thì phải hỏi "danh sách nào sẽ thấy chúng" trước khi chạy.
+
+### 23/12/2026 — Chủ đề mùa — admin bật mà web không đổi gì suốt hai tuần (MUAUIV22312)
+- **Triệu chứng:** trang quản trị báo đã lưu "tự động, áp cho mọi người", `<html>` có `data-mua="dong"` nhưng không có tuyết ở trang nào.
+- **Nguyên nhân:** khi làm giao diện mới (06/12), `ChuDeMuaHost.tsx` thêm `|| uiV2` nên trả null ở mọi trang mới, và `ui-v2.css` giấu canvas cũ. Không có test nào nối "admin bật" với "có hiệu ứng trên trang".
+- **Cách sửa:** luật dựng lớp nằm ở một hàm có test (`lopMuaCanDung`); viết lớp riêng cho giao diện mới (`components/chuDeMua/v2`): tuyết, tuyết đọng, Noel, Năm mới, âm thanh.
+- **Ảnh hưởng:** công tắc trong admin vô tác dụng từ 06/12 tới 23/12.
+- **Bài học:** tắt một tính năng ở giao diện mới thì tắt luôn công tắc của nó, hoặc ghi rõ ở màn quản trị là đang không chạy.
+
+### 23/12/2026 — Khoá FDE, trang luyện nói — "Không có câu 0-2.1" sau khi gộp nhánh slide (FDENOI2312)
+- **Triệu chứng:** `fde-so-lieu.test.mjs` xanh trên nhánh nội dung và xanh trên nhánh slide, đỏ khi gộp ở lượt 17.
+- **Nguyên nhân:** `_khach/lam_cau.mjs` tách bài ở `<div class="ml-vi">` và lấy phần thứ hai. Bài có slide thì khối `ml-vi` đầu tiên là của slide, phần thứ hai gồm slide tiếng Việt rồi tới bài tiếng Anh, nên đọc nhầm bảng câu nói tiếng Anh.
+- **Cách sửa:** lấy khối `ml-vi` CUỐI, luôn là bài chữ, có hay không có slide.
+- **Ảnh hưởng:** chỉ phép kiểm và lúc sinh lại trang; tệp trang đang có vẫn đúng.
+- **Bài học:** khối slide đứng trước bài chữ, nên mọi bộ đọc lấy "khối thứ N" đều có thể đọc nhầm; dùng `tachPhan` hoặc lấy khối cuối, và chạy test trên bản đã gộp.
 
 ### 24/12/2026 — Khoá FDE Chương 12 — công cụ bỏ tên báo "0 dòng phải đọc" trong khi tên người vẫn còn (FDEBOTEN2412)
 - **Triệu chứng:** `bo_ten.py` để nguyên "Gặp Hùng ở cổng sau", "HOA không nghe máy" rồi in 0 dòng phải đọc bằng mắt. Cùng đợt: `phi_2.py` vẫn ra phí âm khi giảm 150%, `thep.py` sập ở tuần không có phiếu cân B.
@@ -119,6 +350,20 @@
 - **Ảnh hưởng:** chưa lên web. Lập luận Chương 1, 2 viết lại: 32 trong 37 phút khách chờ là chưa ai mở phiếu, AI không rút ngắn được phần đó.
 - **Bài học:** đo được rồi vẫn phải hỏi "số này đo nhóm nào"; con số nào đứng trong câu văn thì cũng phải do chương trình viết ra.
 
+### 23/12/2026 — Mạng xã hội, hồ sơ — bài đã lưu và bài chia sẻ trả ra hạn gói Pro của người khác; khung Pro mới teo trên điện thoại (PROKHUNG2312)
+- **Triệu chứng:** JSON của "Bài đã lưu" có `proExpiresAt` của tác giả; bản dựng thử khung mới cho ảnh hồ sơ rộng 38 px ở màn 390 px, còn máy tính thì đúng.
+- **Nguyên nhân:** ba chỗ trong `social.service.ts` trả thẳng dòng CSDL, không qua `tacGiaCongKhai`; cỡ ảnh đặt bằng biến CSS trong lớp Tailwind `[--co:152px]`, lớp này không được áp nên chỉ bản `lg:` có tác dụng.
+- **Cách sửa:** mọi tác giả đi qua `tacGiaCongKhai`, máy chủ chỉ trả `muc` (`src/services/nguoiDung/mucHoSo.ts`, có test chặn lộ hạn gói); cỡ ảnh truyền bằng `co` và `coRong`.
+- **Ảnh hưởng:** ngày hết hạn gói lộ trong JSON, không hiện trên giao diện. Lỗi khung chưa lên web.
+- **Bài học:** thêm trường riêng tư vào `select` dùng chung thì phải tìm mọi chỗ trả thẳng kết quả; đổi cỡ theo màn hình thì chụp cả hai cỡ trước khi báo xong.
+
+### 23/12/2026 — Slide và video — chữ Việt trong khối mã bị rời dấu ("đố´i số´") (DAUVIETMA2312)
+- **Triệu chứng:** chú thích tiếng Việt trong khối mã của slide khoá Python hiện dấu lệch khỏi chữ; trong video, chữ có dấu lẫn hai kiểu phông.
+- **Nguyên nhân:** máy dựng thay Menlo bằng DejaVu Sans Mono, phông này thiếu các chữ Việt ghép sẵn; `video-bai-giang/src/khung/mau.ts` chỉ nạp mảnh `latin`, `latin-ext` của JetBrains Mono.
+- **Cách sửa:** máy dựng slide thay bằng Noto Sans Mono, dựng lại bốn deck lên đường `PY/v2`; loạt fde và py nạp thêm mảnh `vietnamese` (`src/khung/fde/hinh.tsx`).
+- **Ảnh hưởng:** chưa bài nào lên web.
+- **Bài học:** đổi phông thay thế thì phóng to xem chữ "ế, ẫ, ộ" trong khối mã trước khi dựng hàng loạt.
+
 ### 23/12/2026 — Lộ trình — bài đọc tiếng Anh không bao giờ hiện, nút "Bước tiếp" bị cắt, số liệu bị nối (BAIDOCEN2312)
 - **Triệu chứng:** xem bản EN, khung bước vẫn hiện bài đọc tiếng Việt dù máy chủ đã trả `bodyEn`; cửa sổ 1360 px và điện thoại 390 px mất một phần nút "Bước tiếp"; mô tả EN khoá hệ điều hành ghi "p99,322 ms" thay vì "p99 322 ms".
 - **Nguyên nhân:** `BangBuocV2.tsx`, `StepPanel.tsx` chỉ đọc `body` (trước đó chưa có bài đọc EN nào nên không ai thấy); chân khung không cho xuống dòng; `SO_CACH` trong `khoa-hoc-dich-en.py` coi "99 322" là một số viết cách.
@@ -126,12 +371,76 @@
 - **Ảnh hưởng:** chỉ bản tiếng Anh và hai cỡ màn hình đó.
 - **Bài học:** thêm trường ở API thì mở trang thật có dữ liệu thật ở trường đó; trường chưa có dữ liệu thì chưa được coi là đã nối.
 
+### 23/12/2026 — Khoá Python Chương 12 — kế toán giữ con số sai sau 100, 70, 100; một tệp lạ chặn cả buổi sáng (PYTHONCH122312)
+- **Triệu chứng:** codcheck: chi nhánh gửi 100, sửa nhầm 70, gửi lại 100 thì báo cáo cuối vẫn là 70; tệp gõ nhầm năm 2027 chiếm chỗ "ba ngày gần nhất" mãi; tệp sửa cho ngày cũ bị cất im lặng; CSV hỏng nháy làm chương trình dừng sáng nào cũng vậy; `120.00` đọc thành 120; trên Windows thiếu múi giờ nên không khởi động. Lab 12.6: đơn chờ quá bảy ngày biến mất, ngày 30/2 và tệp không phải UTF-8 làm văng lỗi. `run_limited` chỉ dừng `uv`, Python con vẫn chạy và giữ khoá.
+- **Nguyên nhân:** `_cod.mjs`, `_bao-cao-sang.mjs`, `s12b-van-hanh.mjs`: so với "mọi lần từng thấy" thay vì lần gần nhất; lọc theo ba ngày lớn nhất; chỉ bắt `ValueError` mà quên `csv.Error`; tin Pydantic đọc số; quên `tzdata`; `subprocess.run(timeout=)` chỉ giết con trực tiếp.
+- **Cách sửa:** tệp tới sau cùng luôn được tính, báo cáo so với lá thư gần nhất; bảng `open_days` ghi cùng giao dịch; từ chối ngày tương lai; mọi lỗi của một tệp thành `Refused`; `whole_dong` từ chối số mập mờ; thêm `tzdata`; giết cả nhóm tiến trình. Thêm 16 test cho codcheck (66), 7 test cho lab (20). Đề Code Lab 12.4 đổi luật theo.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** "đã từng thấy" không bằng "lần gần nhất thấy"; hãy thử dãy A, B, A với mọi thứ có trí nhớ.
+
+### 23/12/2026 — Khoá Python Chương 11 — kết luận về một công ty từ số liệu bịa, và câu "có khác biệt" khi chỉ là tình cờ (PYTHONCH112312)
+- **Triệu chứng:** bài 11.3 viết "Quản lý nói đúng" từ bảng tính trên số giao hàng bịa; lời giải `sentence` báo "trễ hơn vào ngày mưa" ở 42 tới 70% số thành phố dù mưa không ảnh hưởng gì (3 ngày mỗi bên, ngưỡng 2 điểm). Mã `rainlate` còn: tên tệp đệm thiếu toạ độ, câu trả lời nén hỏng làm sập cả lô, `1.000` đơn đọc thành 1, đơn ngoài khoảng ngày bị bỏ im lặng.
+- **Nguyên nhân:** `s11-du-an.mjs`, `_rainlate.mjs`: lời văn quên nguồn số liệu; ngưỡng tự chọn mà chưa thử trên dữ liệu không có ảnh hưởng; bắt `TransportError` trong khi `DecodingError` là nhánh khác của `RequestError`.
+- **Cách sửa:** nhắc số liệu bịa ngay tại bảng và trong README, ghi rõ mưa là số mô hình; thêm mục "bao nhiêu phần là tình cờ" có mô phỏng chạy thật và phép thử hoán vị do người học viết (báo giả 9/200); vá mã, thêm 8 test (41 test).
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** luật nào đưa ra kết luận thì phải chạy thử trên dữ liệu bịa KHÔNG có gì để tìm, rồi đếm số lần nó vẫn kết luận.
+
+### 23/12/2026 — Khoá Python Chương 10 — khoá ngoại không được kiểm, ngày hỏng vẫn vào doanh thu, pandas đoán ngược ngày tháng (PYTHONCH102312)
+- **Triệu chứng:** làm theo bài 10.5 (`autocommit=False` rồi `PRAGMA foreign_keys = ON`) thì đơn của khách không tồn tại vẫn được nhận; lab 10.6 cộng cả dòng có ngày không đọc được và báo lệch oan khi tỉ lệ rơi đúng .x5; `load_month` của 10.2 đọc `03/12/2026` thành 12 tháng 3; `Seen.has()` giữ khoá đọc làm chương trình khác không ghi được; `pg.py` tự thử nối PostgreSQL mặc định của máy.
+- **Nguyên nhân:** `s10b-sql.mjs`, `s10c-lab-quiz.mjs`, `s10-du-lieu.mjs`: SQLite lặng lẽ bỏ qua PRAGMA này bên trong giao dịch; `NULL <> '2026-12'` rơi xuống `ELSE`; so hai con số đã làm tròn; `pd.to_datetime` trơn; `SELECT` cũng mở giao dịch; `psycopg.connect()` không địa chỉ dùng mặc định cổng 5432.
+- **Cách sửa:** ví dụ chạy thật cả hai cách bật khoá ngoại kèm cách hỏi lại; thêm lý do `no date`, so số đếm thô rồi mới tính phần trăm; tự đọc ngày theo một dạng; đặt câu hỏi trong `with self.db:`; ví dụ PostgreSQL đòi biến `PY_KHOA_PG_URL` và dùng bảng tạm.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** thiết lập nào "bật lên" thì phải hỏi lại xem đã bật chưa; ví dụ có nối mạng hay cơ sở dữ liệu phải đòi địa chỉ riêng, không dựa vào mặc định.
+
+### 23/12/2026 — Khoá Python Chương 9 — bộ giữ nhịp async cho qua gấp đôi hạn, số đo khác nhau giữa bản Việt và bản Anh (PYTHONCH92312)
+- **Triệu chứng:** làm theo bài 9.2 (thay `time.sleep` bằng `await asyncio.sleep` trong bộ giữ nhịp) thì 20 việc cùng xuất phát một lúc; `measure.py` bản Việt in 7, bản Anh in 5 trong khi lời bài nói 4; lab 9.7 chết cả lô vì một trang bảo trì latin-1, và cắt dòng cụt bằng cách ghi lại cả tệp.
+- **Nguyên nhân:** `s09-async.mjs`: câu dặn được viết mà không chạy thử, có `await` giữa lúc đọc và lúc ghi `self.next`; `_chay.py` chạy riêng cho từng thứ tiếng nên khối đo giờ ra hai bộ số, mỗi bộ chỉ đo một lượt trên máy bận.
+- **Cách sửa:** thêm ví dụ chạy thật bản sai và bản đúng (giữ chỗ trước, rồi mới chờ), bài 9.4 dẫn lại; cờ `motLan` cho khối đo giờ, lấy lượt nhanh nhất; lab 9.7 bắt `UnicodeDecodeError`, dùng `truncate`, test mẫu bắt được chín cách làm hỏng.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** câu nào bảo người học "chỉ cần đổi X thành Y" thì phải chạy đúng phép đổi đó; số đo in ra phải là lượt nhanh nhất trong vài lượt và chỉ có một bộ.
+
+### 23/12/2026 — Khoá Python Chương 8 — hàm thử lại gửi POST hai lần, gọi sớm hơn Retry-After, khoá lộ vì ký tự xuống dòng, báo đủ khi thiếu dòng (PYTHONCH82312)
+- **Triệu chứng:** `retry` của 8.2 và Code Lab 8.2 gửi lại POST sau khi hết giờ (đơn ghi hai lần); máy chủ bảo chờ 3600 giây mà 60 giây đã gọi lại; khoá có `\n` ở cuối bị in cả trong lời báo của httpx; lab 8.6 báo `complete: True` khi có dòng bị xoá giữa chừng; bài viết test ở Code Lab 7.1, 7.4 qua được bằng cách so nguyên văn tệp nguồn.
+- **Nguyên nhân:** `s08-http.mjs`, `s08b-…`, `s08c-…`, `nguon/py-8-*.mjs`: `may_pass` không nhìn phương thức dù bảng trong bài có ghi; `min(…, 60)` rút ngắn thời gian chờ thay vì bỏ cuộc; chỉ so `total` của trang cuối; test mẫu chỉ có năm ca nên không ca nào lộ.
+- **Cách sửa:** POST chỉ lặp khi 429, 503 hoặc chưa kết nối được; `at_most` cho tổng thời gian chờ; `.strip()` và kiểm ký tự của khoá; so `total` ở mọi trang và nói rõ giới hạn "xoá một, thêm một"; test mẫu lab 8.6 bắt được 14 cách làm hỏng; thêm ca "bản đúng viết kiểu khác" cho 7.1, 7.4.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** mã mẫu "mang đi dùng" phải được đối chiếu với từng dòng của chính cái bảng quy tắc đứng cạnh nó; chặn trên nghĩa là bỏ cuộc, không phải làm sớm hơn.
+
+### 23/12/2026 — Code Lab Python 6.5 — lời giải mẫu nhận `nan` là cân nặng hợp lệ (PYTHONNAN2312)
+- **Triệu chứng:** `main.py nan` in 15000 và thoát mã 0, `main.py inf` văng `OverflowError`; đề đòi mã 2 khi cân nặng không phải số.
+- **Nguyên nhân:** `nguon/py-6-5-cli.mjs`: `float("nan") <= 0` là sai và `max(0, nan)` ra 0; bộ chấm không có ca `nan`, nên lời giải và bài đúng mẫu cùng sai mà vẫn đạt.
+- **Cách sửa:** `math.isfinite(value) and value > 0`, hai ca ẩn `nan`, `inf`, hai bài sai mẫu tương ứng; bài 7.3 đưa `nan`, `inf` vào dãy giá trị khó chịu.
+- **Ảnh hưởng:** chưa lên production.
+- **Bài học:** viết điều kiện theo thứ được chấp nhận (`hữu hạn và > 0`), không theo thứ bị từ chối; hàm nào nhận `float(chữ)` cũng phải thử `nan` và `inf`.
+
+### 23/12/2026 — Khoá Python Chương 6 — lệnh vá gấp tự mất tác dụng, wheel tưởng là vô hại, nhật ký hỏng sau lần sập (PYTHONCH62312)
+- **Triệu chứng:** thêm `exclude-newer = "7 days"` sau `uv add` thì uv báo `No solution found`; `--exclude-newer-package` trên dòng lệnh làm `uv sync --locked` lỗi rồi lần `uv lock` sau hạ về bản còn lỗ hổng; bài 6.7 và quiz nói mã trong wheel chỉ chạy lúc import; lời giải Code Lab 5.3 dính sự kiện mới vào nửa dòng cũ.
+- **Nguyên nhân:** `s06c-dong-goi.mjs`, `s06d-lab-quiz.mjs`, `nguon/py-5-3-file-json.mjs`: mỗi khối chạy riêng nên không thấy thứ tự của cả chương; lệnh vá gấp viết theo tài liệu mà chưa chạy bước kế tiếp; bộ chấm nhật ký chỉ thử đọc sau lần sập, chưa thử ghi tiếp.
+- **Cách sửa:** dặn đặt dòng chờ trước lần `uv add` đầu, ngoại lệ ghi trong `pyproject.toml`; thêm ví dụ chạy thật một wheel mang tệp `.pth`; workflow phát hành tách hai job; lời giải nhật ký cắt mẩu hỏng trước khi ghi, thêm ba ca chấm; lab 6.8 nói ra số dòng bị bỏ.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** một lệnh "chạy được" chưa đủ, phải chạy tiếp bước người học sẽ làm ngay sau nó; bài về phục hồi thì phải thử cả "dùng tiếp sau khi hỏng".
+
+### 23/12/2026 — Khoá Python Chương 5 — đơn thiếu mã bị coi là dòng tổng, số Excel đổi sẵn được nhận là đúng (PYTHONCH52312)
+- **Triệu chứng:** `read_sheet` ở 5.8 đếm dòng có ngày, có tiền mà quên mã đơn vào "bỏ qua"; ô 135 (người ta gõ `135.000` trên máy vùng kiểu Mỹ) qua mọi phép kiểm; lab 5.9 dừng cả lượt vì một CSV lưu kiểu cp1258 và lặng lẽ bỏ tệp `.XLSX`.
+- **Nguyên nhân:** `s05b-bang-tinh.mjs`, `s05d-lab-quiz.mjs`: điều kiện "dòng tổng" chỉ nhìn mã đơn; dữ liệu mẫu do chính chương trình tạo nên không có ô bị Excel đổi; so đuôi tệp phân biệt hoa thường; chỉ bắt `BadZipFile`.
+- **Cách sửa:** dòng tổng phải thiếu cả mã lẫn ngày; mục mới về giá trị bị Excel đổi, ngưỡng 1.000 đồng, số lẻ không còn đọc thành hàng nghìn; lab thêm hai tệp cp1258 và `.XLSX` cùng ba dòng bẫy.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** phép đếm `tốt + hỏng + bỏ qua` khớp vẫn có thể mất đơn nếu chồng "bỏ qua" nhận nhầm; dữ liệu mẫu phải có thứ hỏng do công cụ khác gây ra, không chỉ do người gõ.
+
 ### 23/12/2026 — Khoá Python đợt 1 — tệp ví dụ làm hỏng thư viện, đề không cho dữ liệu để tự chấm (PYTHONDOT12312)
 - **Triệu chứng:** `numbers.py` ở bài 3.4 làm `decimal` và `pydantic` không nạp được trong cùng thư mục; lệnh `saomai` ở 2.4 báo `cannot import name 'main'`; validator ở 4.5 biến `12.5 đ` thành 125; ba lab và vài bài thực hành phải mở lời giải mới biết đúng sai; bài tên "while" không có ví dụ `while`; 2.4 đòi đọc tệp khi chưa dạy.
 - **Nguyên nhân:** mỗi khối mã được chạy thật nhưng chạy riêng trong thư mục trống, nên không thấy các tệp giẫm nhau; `pyproject.toml` chỉ được in ra chứ chưa từng cài; không có phép kiểm nào về thứ tự dạy hay về phần đề.
 - **Cách sửa:** đổi tên tệp, thêm `main`, `[build-system]` và cài thật bằng `uv sync` từ thư mục trống; một hàm đọc tiền khắt khe dùng chung (`python/_mau.mjs`); dữ liệu và kết quả đưa vào đề; `_kiem.py` bắt tên tệp trùng thư viện chuẩn, cú pháp dùng trước khi dạy, dòng quá 84 ký tự, lệnh thiếu bản Windows, đề thiếu dữ liệu.
 - **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
 - **Bài học:** "output chạy thật" chưa đủ; phải làm lại bài đúng như người học: cùng một thư mục, chỉ dùng thứ đã học, không mở lời giải.
+
+### 23/12/2026 — Khoá FDE — câu chuyện và con số trong bài lệch với bộ dữ liệu phát cho người học (FDESO2312)
+- **Triệu chứng:** người soát chạy lại dữ liệu thì thấy shop "40 đơn một ngày" không tồn tại, 16 trong 40 phiếu được trả lời trước khi khách gửi, mã CT111306 thuộc shop khác, và phép tính tiền ra số khác số ghi trong bài.
+- **Nguyên nhân:** kết quả lệnh lấy từ chương trình nhưng câu văn quanh nó gõ tay; bộ sinh dữ liệu làm bảng bấm giờ và bảng phiếu bằng hai lượt ngẫu nhiên không biết tới nhau. Bài còn nhân 338 giây trung bình của cả phiếu phải gọi, tức nhóm công cụ không giúp được.
+- **Cách sửa:** sửa `_khach/tao_du_lieu.py` cho nhân vật và ca mẫu có thật; `_khach/so_lieu.py` tính mọi con số ra `_so.mjs`, bài viết `{{tên}}`; `scripts/fde-so-lieu.test.mjs` sinh lại dữ liệu, so từng chữ, và báo đỏ khi có con số gõ tay.
+- **Ảnh hưởng:** chưa lên web. Lập luận Chương 1, 2 viết lại: 32 trong 37 phút khách chờ là chưa ai mở phiếu, AI không rút ngắn được phần đó.
+- **Bài học:** đo được rồi vẫn phải hỏi "số này đo nhóm nào"; con số nào đứng trong câu văn thì cũng phải do chương trình viết ra.
+
 
 ### 23/12/2026 — App iPad — bộ kiểm báo đạt khi chạy 0 bài thử; bản sửa dở lọt vào iPad (IPADCAI2312)
 - **Triệu chứng:** 05:33 iPad nhận bản 0.1.0 (1) dựng từ mã chưa commit; 06:12 chặng "mở lại sau cài đè" báo đạt mà không có bài nào chạy.
@@ -4618,6 +4927,13 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** nội dung 4 khoá; vài video đã dựng còn nói theo bản cũ (danh sách trong báo cáo soát).
 - **Bài học:** bài lab phải chạy lại trong thư mục trống chỉ với những gì bài đưa ra; khoá jenkins-gitlab-ci và kubernetes còn dòng `npm install js-yaml` chưa ghim.
 
+## 23/12/2026 — Trang học bản EN còn nhiều khối tiếng Việt; mã trong bảng bị bẻ giữa chữ, mã trong câu mờ ở nền sáng (HOCEN2312)
+- **Triệu chứng:** người dùng EN thấy sổ tay 3 dòng, câu tự kiểm, quiz chương, mục lục video, tài liệu và câu hỏi theo slide bằng tiếng Việt; ô bảng hẹp hiện "CONFIRME / D"; mã trong câu văn gần như không đọc được ở giao diện sáng.
+- **Nguyên nhân:** các khối đó viết cứng tiếng Việt; `word-break: break-word` áp cả cho mã trong bảng; `.rich-content code` chỉ có một màu chữ dành cho nền tối.
+- **Cách sửa:** `frontend/src/lib/noi.ts` chọn chữ theo ngôn ngữ trang cho các khối của trang học; câu do nút gửi vẫn là tiếng Việt vì máy chủ nhận theo từng chữ, chỉ phần hiện ra được dịch (`cauHienThi.ts`). Bảng cuộn ngang, mã chỉ xuống dòng ở khoảng trắng. Thêm màu mã cho nền sáng.
+- **Ảnh hưởng:** mọi bài học. Nội dung bài do giảng viên viết không đổi.
+- **Bài học:** quét chữ tiếng Việt trên toàn bộ tệp trang học nạp vào, không chỉ tệp của trang.
+
 ## 23/12/2026 — Sơ đồ trong bài nền đen cứng, chữ chìm và tên bị cắt đuôi ở giao diện sáng (SODOSANG2312)
 - **Triệu chứng:** bài SWP391 3.11 nền sáng, cửa sổ hẹp: sơ đồ nền đen, nhãn xám trên xám, tên trạng thái mất chữ cuối ("PENDING_APPROVA").
 - **Nguyên nhân:** `mermaidRuntime.ts`, `MermaidDiagram.tsx`, `ExamRichContent.tsx` luôn đặt chủ đề tối; nhãn là HTML nên CSS của bài đổi màu và cỡ chữ sau khi mermaid đã đo khung; hình bị ép theo bề ngang màn hẹp.
@@ -4890,3 +5206,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** luôn so và đẩy lên `main`; đếm lỗi thì ghi "?" chứ không ghi 0.
 - **Ảnh hưởng:** GitHub chậm hơn production; đã đẩy tay ngay sau deploy.
 - **Bài học:** đừng đổi lỗi lệnh thành con số có nghĩa.
+
+## 23/12/2026 — Bỏ một câu khỏi tệp đề là câu đó bị xoá khỏi CSDL mà không ai được báo (CAUAN2312)
+- **Triệu chứng:** muốn ẩn 5 câu hỏng trong JPD123 và WED201c nhưng chỉ có cách bỏ câu khỏi tệp; nạp lại là dấu trang của câu mất hẳn, bình luận rời khỏi câu, lượt thi cũ không xem lại được câu đó.
+- **Nguyên nhân:** `scripts/academy-seed-exam.mjs` xoá mọi câu cũ không còn trong tệp và không in cảnh báo; không có khái niệm "ẩn câu".
+- **Cách sửa:** `an: true` trong tệp đề chuyển đúng dòng sang đề kho `AN-<id đề>` (`scripts/_exam-cau-an.mjs`), bỏ `an` thì về chỗ cũ; `deHien()`/`biAn()` luôn loại đề kho; lượt nạp sắp xoá câu thì in tên đề, số câu có dấu trang và bình luận. `ghepLuotCu.ts` tra chỗ theo vân tay khi đề có câu ẩn để lượt cũ không lệch sang câu kế.
+- **Ảnh hưởng:** chưa có câu nào bị xoá nhầm trong đợt này; các lần bỏ câu trước đây không có số liệu.
+- **Bài học:** thao tác xoá dữ liệu người dùng trong bộ nạp phải nói ra thành tiếng, và phải có đường "ẩn" trước khi có người cần nó.
+
+## 23/12/2026 — Khách hỏi "CCU là gì" thì CuongMini đáp trang này không có thông tin (CCU2312)
+- **Triệu chứng:** ở khung nổi trang chủ, khách hỏi "CCU là gì, web có khoá không" nhận "trong ngữ cảnh trang hiện tại mình chưa thấy thông tin về CCU"; Pro hỏi cùng câu thì được trả lời đúng.
+- **Nguyên nhân:** `src/services/troLy/nguCanhTrang.ts` luật 5 bảo "câu hỏi về thứ không có trong khối thì nói đang thiếu gì", viết cho mọi câu hỏi. Dựng lại đúng lượt đó: có khối trang thì 3/4 câu sai, bỏ khối trang thì 4/4 câu đúng, cùng một model. Kèm theo, hạn im lặng 8 giây tính cả lúc chờ chữ đầu, mà chữ đầu của model cũ tới sau 3–10 giây, nên một phần lượt bị cắt và rơi xuống model yếu.
+- **Cách sửa:** luật đó chỉ áp khi câu hỏi trỏ vào trang; `ai.service.ts › luatHaiLoaiCauHoi` tách kiến thức chung khỏi dữ kiện về web; `search/khoaTheoChuDe.ts` tự tìm khoá, bài, mô phỏng, đề, lộ trình theo chủ đề và đưa link thật; model 3.11 chọn lại theo số đo, hạn chờ chữ đầu 15 giây, hỏng thì sang model khác trong cùng lượt.
+- **Ảnh hưởng:** khách và tài khoản thường dùng khung nổi từ 21/12/2026. Khách chung một mạng (lớp học) còn bị chặn sau 500 câu/ngày cho cả mạng; nay đếm theo người.
+- **Bài học:** luật "không có thì nói không có" phải ghi rõ áp cho loại câu hỏi nào. Trước khi đổ cho model yếu, dựng lại đúng prompt rồi bỏ từng khối mà so.

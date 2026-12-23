@@ -623,9 +623,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The Self-Evaluation Maintenance (SEM) Model underlies the &#39;big-fish-little-pond effect&#39;: being compared to a lower-achieving local group (e.g. a below-average school) raises one&#39;s self-concept, since self-evaluation depends heavily on local/proximate comparisons rather than absolute performance.</p></div><div class=\"ml-vi\"><p>Mô hình Duy trì Tự đánh giá (SEM) là nền tảng của &#39;hiệu ứng cá lớn ao nhỏ&#39; (big-fish-little-pond effect): khi được so sánh với một nhóm cục bộ có thành tích thấp hơn (ví dụ trường dưới trung bình), ý thức bản thân của cá nhân sẽ tăng lên, vì việc tự đánh giá phụ thuộc nhiều vào so sánh cục bộ/gần gũi hơn là thành tích tuyệt đối.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The SEM model says a close person who does better than us in something we care about threatens our self-esteem. So a manager may pick a weaker candidate who does not challenge their position. Better self-concept in a weaker school is the &quot;big frog in a small pond&quot; effect. (Course slides.)</p></div><div class=\"ml-vi\"><p>Mô hình SEM nói: người gần gũi giỏi hơn ta ở đúng thứ ta coi trọng sẽ làm lung lay lòng tự trọng. Vì vậy quản lý có thể chọn ứng viên yếu hơn để khỏi bị đe doạ. Tự tin hơn khi học ở trường yếu hơn là hiệu ứng &quot;ếch lớn trong ao nhỏ&quot;. (Slide môn học.)</p></div>"
         }
       ]
     }

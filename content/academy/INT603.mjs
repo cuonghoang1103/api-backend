@@ -786,8 +786,8 @@ User(GUEST) 1—* Booking : một khách tạo nhiều lượt đặt</div>
 <pre><code class="language-bash"><span class="tok-comment"># create the project &amp; install the stack</span>
 mkdir homestay-api &amp;&amp; cd homestay-api
 npm init -y
-npm install express @prisma/client jsonwebtoken bcrypt zod
-npm install -D prisma nodemon
+npm install express @prisma/client@6 jsonwebtoken bcrypt zod
+npm install -D prisma@6 nodemon
 npx prisma init            <span class="tok-comment"># creates prisma/schema.prisma + .env with DATABASE_URL</span></code></pre>
 <p>Set the connection string in <code>.env</code> (never commit it):</p>
 <pre><span class="tok-comment"># .env</span>
@@ -847,8 +847,8 @@ app.listen(<span class="tok-number">3000</span>, () =&gt; console.log(<span clas
 <pre><code class="language-bash"><span class="tok-comment"># tạo dự án &amp; cài stack</span>
 mkdir homestay-api &amp;&amp; cd homestay-api
 npm init -y
-npm install express @prisma/client jsonwebtoken bcrypt zod
-npm install -D prisma nodemon
+npm install express @prisma/client@6 jsonwebtoken bcrypt zod
+npm install -D prisma@6 nodemon
 npx prisma init            <span class="tok-comment"># tạo prisma/schema.prisma + .env với DATABASE_URL</span></code></pre>
 <p>Đặt chuỗi kết nối trong <code>.env</code> (đừng bao giờ commit):</p>
 <pre><span class="tok-comment"># .env</span>

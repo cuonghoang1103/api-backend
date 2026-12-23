@@ -45,8 +45,12 @@ import {
 } from './aiProviders.js';
 import { streamClaudeChat, type ClaudeMessage, type ClaudeContentBlock, type ChatStreamPart } from './claudeChat.js';
 import { kienThucChoChat } from './kienThucCuongThai/chatWeb.js';
+import type { NguonDong } from './kienThucCuongThai/index.js';
+import { khoiKhoaLienQuan, type NguonTim } from './search/khoaTheoChuDe.js';
+import { ngonNguCauHoi } from '../utils/ngonNguCauHoi.js';
 import { chatChinhHangSanSang, modelChinhHangCuaBac, maxTokensCuaBac, streamChatChinhHang, type MaBacClaude } from './aiChatChinhHang.js';
-import { gatewayRoot, gatewayKeyFor, congAgent, ramboDangNghi, baoRamboHong, baoRamboOk } from './llm/gateway.js';
+import { chayChatFree, ghiSoKhach } from './chatFree.js';
+import { congAgent, ramboDangNghi, baoRamboHong, baoRamboOk } from './llm/gateway.js';
 import { goKhoiCheck, kiemHinh, tachHinh, thayHinh, type HinhTrongCauTraLoi } from './figureCheck.js';
 import { isProEffective } from './pro.service.js';
 import { laTieuDeTam, tieuDeLui } from './chatTieuDe.js';
@@ -231,8 +235,6 @@ function estimateTokens(text: string): number {
 // logic uses the provider factory in aiProviders.ts which supports
 // auto-fallback Groq → OpenRouter → OpenAI.
 let _groq: OpenAI | null = null;
-/* Cầu dao nhẹ cho "CuongMini 3.11" (free chat) đi gpt-6-luna: luna lỗi ⇒ bỏ qua 60s để KHÔNG làm mọi lượt chậm thêm. */
-let _lunaHongToi = 0;
 
 function getGroq(): OpenAI {
   if (!_groq) {
@@ -478,6 +480,22 @@ function khoiKienThuc(kienThuc: string, ngonNgu?: 'vi' | 'en', voice = false): s
       + 'written in Vietnamese — translate the facts.\n');
 }
 
+/**
+ * Hai loại câu hỏi, hai nguồn trả lời (23/12/2026, sổ lỗi CCU2312). Luật "chỉ dùng kiến thức về cuongthai.com, không có thì nói chưa có"
+ * ở `luatVeTrang` chỉ dành cho dữ kiện về web; không tách ra thì model áp nó cho cả câu hỏi thuật ngữ. THUẦN — test đọc qua `buildSystemPrompt`.
+ */
+function luatHaiLoaiCauHoi(): string {
+  return '- Xác định câu hỏi thuộc loại nào rồi mới trả lời:\n'
+    + '  (1) KIẾN THỨC CHUNG — thuật ngữ, viết tắt, lập trình, toán, ngoại ngữ, bài tập, đời sống: LUÔN trả lời ngay bằng hiểu biết của chính bạn, kể cả khi trang đang xem '
+    + 'và các khối dữ liệu bên dưới không nhắc tới. KHÔNG nói "trang này/hệ thống chưa có thông tin", KHÔNG bắt người dùng gửi thêm ảnh hay ngữ cảnh rồi mới giải thích. '
+    + 'Viết tắt nhiều nghĩa: nêu ngay nghĩa hay gặp nhất trong phần mềm/CNTT (viết đủ chữ, giải thích, một ví dụ), sau đó các nghĩa khác gói trong MỘT dòng.\n'
+    + '  Cẩn thận với kiến thức: câu hỏi dựa trên tiền đề SAI thì nói thẳng chỗ sai trước rồi mới trả lời đúng; thứ đổi theo phiên bản hoặc đã bị bỏ thì nói rõ từ phiên bản nào (không nhớ chắc thì nói là không chắc) '
+    + 'và chỉ cách tự kiểm (lệnh, trang tài liệu chính thức); phép tính và mã thì tự rà lại từng bước trước khi kết luận.\n'
+    + '  (2) DỮ KIỆN VỀ WEB, giá, chính sách, Cường: theo đúng luật ngay dưới đây, không suy đoán.\n'
+    + '  Câu có cả hai (vd "X là gì, web có khoá không"): trả lời ĐỦ hai phần, giải thích X trước, rồi khoá liên quan lấy từ danh sách khoá đã cho. '
+    + 'Không có khoá mang đúng tên X nhưng có khoá dạy nội dung đó thì giới thiệu khoá đó.\n';
+}
+
 /** Luật trả lời câu hỏi về trang / chủ trang / sản phẩm (11/12/2026). THUẦN — test đọc qua `buildSystemPrompt`. */
 function luatVeTrang(appIos: boolean): string {
   return '- Về Cường, về website cuongthai.com, CT Work, CT Language, CT Courses, gói Pro, tài khoản, cách dùng tính năng và kênh hỗ trợ: '
@@ -501,6 +519,8 @@ export function buildSystemPrompt(
   ngonNgu?: 'vi' | 'en',
   appIos = false,
   kienThuc = '',
+  /** Khối "Khoá học khớp câu hỏi" do máy tìm (`search/khoaTheoChuDe.ts`); rỗng ⇒ không có. */
+  khoaKhop = '',
 ): string {
   return (
     'Bạn là CuongMini — trợ lý AI chính thức của website cuongthai.com (CuongHoangDev), do Hoàng Nghĩa Cường (CuongThai) xây dựng và huấn luyện. '
@@ -514,6 +534,7 @@ export function buildSystemPrompt(
     + '## Nguyên tắc trả lời:\n'
     + '- Trả lời ngắn gọn, đúng trọng tâm; có ví dụ code khi cần.\n'
     + '- Định dạng bằng Markdown chuẩn: xuống dòng rõ ràng, gạch đầu dòng cho danh sách, ```lang cho code, bảng khi so sánh.\n'
+    + luatHaiLoaiCauHoi()
     + luatVeTrang(appIos)
     + `- Khi người dùng hỏi cách dùng một tính năng của web, hướng dẫn từng bước ngắn gọn và kèm đường dẫn trang (ví dụ: /interview, /cv, /language${appIos ? '' : ', /pro'}).\n`
     + (appIos
@@ -537,10 +558,34 @@ export function buildSystemPrompt(
     + (deep && !voice ? MATH_CODE_RULES : '')
     + (voice ? VOICE_RULES : '')
     + khoiKienThuc(kienThuc, ngonNgu, voice)
+    + khoaKhop
     + (ragContext
-      ? `\n## Ngữ cảnh từ hệ thống:\n${ragContext}\n`
+      ? `\n## Ngữ cảnh từ hệ thống:\n(Đoạn có nhãn [loại:mã] là máy tự trích, có thể không liên quan câu hỏi: khi đó bỏ qua, đừng vì nó mà nói là thiếu thông tin.)\n${ragContext}\n`
       : '')
   );
+}
+
+/**
+ * System prompt của MỘT lượt chat, dùng chung cho đường chảy chữ và đường không chảy chữ, khách lẫn người đăng nhập. Xuất cho test hồi quy:
+ * dựng đúng prompt của một lượt mà không cần gọi AI.
+ */
+export async function dungPromptLuot(context: ChatContext, o: { ragContext?: string; deep?: boolean; nguCanhWeb?: string; nguon?: NguonDong; nguonTim?: NguonTim } = {}): Promise<string> {
+  const { message } = context;
+  /* KỸ NĂNG (robot CuongMini gửi `kyNang`): khối luật theo việc — ảnh, code, toán, tiếng Anh/Nhật/Việt. Không gửi ⇒ rỗng. */
+  const kn = luatKyNang(context.kyNang, message, !!context.images?.length, !!context.voice);
+  if (kn.kyNang) context.banKyNang?.(kn.kyNang);
+  const en = context.ngonNgu ? context.ngonNgu === 'en' : ngonNguCauHoi(message) === 'en';
+  const [kienThuc, khoa] = await Promise.all([
+    // Cốt lõi luôn kèm, câu hỏi về sản phẩm ⇒ bản đầy đủ (`kienThucCuongThai/chatWeb.ts`). Không ném.
+    kienThucChoChat({ message, history: context.history, appIos: !!context.appIos, nguon: o.nguon }),
+    context.nguCanhTrang?.chan ? { chu: '' } : khoiKhoaLienQuan(message, { en, ...o.nguonTim }),
+  ]);
+  return buildSystemPrompt(o.ragContext ?? '', !!o.deep, !!context.voice, context.ngonNgu, !!context.appIos, kienThuc.chu, khoa.chu)
+    + kn.luat
+    + (o.nguCanhWeb ?? '')
+    + (await nguCanhCode(context))
+    // Trang đang xem (khung CuongMini nổi) — ĐỨNG CUỐI để "phần này/bước này" được hiểu theo trang. Xem troLy/nguCanhTrang.ts.
+    + khoiNguCanhTrang(context.nguCanhTrang);
 }
 
 /**
@@ -571,7 +616,7 @@ async function timNeuCan(context: ChatContext): Promise<string> {
 }
 
 // ─── ChatContext interface ────────────────────────────────────
-interface ChatContext {
+export interface ChatContext {
   userId?: number;
   sessionId?: string;
   message: string;
@@ -1304,11 +1349,7 @@ export class AIService {
     // KHÔNG Pro bấm micro thì nhận về câu đầy markdown rồi máy đọc phải đọc cả
     // dấu sao và gạch đầu dòng. Đo thật 18/08: bậc Pro rơi xuống đường miễn phí
     // (tài khoản chưa Pro) và câu trả lời ra `- **Lập trình & phát triển`.
-    const kienThuc = await kienThucChoChat({ message, history: context.history, appIos: !!context.appIos });
-    const systemPrompt = buildSystemPrompt(ragContext, false, !!context.voice, context.ngonNgu, !!context.appIos, kienThuc.chu)
-      + luatKyNang(context.kyNang, message, !!context.images?.length, !!context.voice).luat
-      + (await nguCanhCode(context))
-      + khoiNguCanhTrang(context.nguCanhTrang);
+    const systemPrompt = await dungPromptLuot(context, { ragContext });
 
     // Save user message
     if (sessionId) {
@@ -1382,18 +1423,7 @@ export class AIService {
      * LÀM GIÀU, không phải mắt xích bắt buộc.
      */
     const nguCanhWeb = await timNeuCan(context);
-    /* KỸ NĂNG (robot CuongMini gửi `kyNang`): khối luật theo việc — ảnh, code,
-       toán, tiếng Anh/Nhật/Việt. Không gửi ⇒ rỗng, web /chat y như trước. */
-    const kn = luatKyNang(context.kyNang, message, !!context.images?.length, !!context.voice);
-    if (kn.kyNang) context.banKyNang?.(kn.kyNang);
-    // Kiến thức về trang: cốt lõi luôn kèm, câu hỏi về sản phẩm ⇒ bản đầy đủ (`kienThucCuongThai/chatWeb.ts`). Không ném.
-    const kienThuc = await kienThucChoChat({ message, history: context.history, appIos: !!context.appIos });
-    const systemPrompt = buildSystemPrompt(ragContext, selected.tier === 'claude', !!context.voice, context.ngonNgu, !!context.appIos, kienThuc.chu)
-      + kn.luat
-      + nguCanhWeb
-      + (await nguCanhCode(context))
-      // Trang đang xem (khung CuongMini nổi) — ĐỨNG CUỐI để "phần này/bước này" được hiểu theo trang. Xem troLy/nguCanhTrang.ts.
-      + khoiNguCanhTrang(context.nguCanhTrang);
+    const systemPrompt = await dungPromptLuot(context, { ragContext, deep: selected.tier === 'claude', nguCanhWeb });
 
     // Save user message
     if (sessionId) {
@@ -1516,67 +1546,18 @@ export class AIService {
     // Ảnh/tệp KHÔNG đi tới bậc mặc định (chỉ nhận chữ) ⇒ dặn model nói thật thay vì "chưa thấy ảnh" (xem `ghiChuTepKhongDoc`).
     const systemMacDinh = coTep ? systemPrompt + ghiChuTepKhongDoc(soAnh, soTep) : systemPrompt;
 
-    // ─── 10/11/2026: "CuongMini 3.11" (free mặc định) thử modelapi gpt-6-luna TRƯỚC ───
-    // Thông minh + rẻ hơn Groq Llama, vẫn chảy dần (SSE). Lỗi / timeout / TRỐNG trước khi
-    // chảy chữ nào ⇒ TỰ LÙI Groq cũ bên dưới (free chat KHÔNG BAO GIỜ chết). Đã chảy chữ rồi
-    // mới lỗi ⇒ lưu phần đã có + kết thúc (không lặp lại qua Groq). Cầu dao 60s: luna lỗi thì
-    // bỏ qua một lát để không bắt MỌI lượt chat chịu thêm độ trễ của luna khi nó đang hỏng.
-    const lunaKey = gatewayKeyFor('gpt-6-luna');
-    if (lunaKey && Date.now() >= _lunaHongToi) {
-      let lunaFull = '';
-      let lunaDaChay = false;
-      try {
-        const lunaClient = new OpenAI({ baseURL: `${gatewayRoot()}/v1`, apiKey: lunaKey });
-        const lunaStream = await lunaClient.chat.completions.create({
-          model: 'gpt-6-luna',
-          messages: [
-            { role: 'system', content: systemMacDinh },
-            ...history,
-            { role: 'user', content: message },
-          ],
-          max_tokens: config.aiMaxTokens,
-          temperature: config.aiTemperature,
-          stream: true,
-        }, { signal: context.signal });
-        const LUNA_IDLE_MS = 8_000;
-        let lunaTimer: ReturnType<typeof setTimeout> | null = null;
-        const lunaArm = () => {
-          if (lunaTimer) clearTimeout(lunaTimer);
-          lunaTimer = setTimeout(() => { try { lunaStream.controller?.abort?.(); } catch {} }, LUNA_IDLE_MS);
-        };
-        lunaArm();
-        let lunaXong = false;
-        try {
-          for await (const chunk of lunaStream) {
-            const t = chunk.choices?.[0]?.delta?.content || '';
-            if (t) { lunaFull += t; lunaDaChay = true; yield t; }
-            lunaArm();
-          }
-          lunaXong = true;
-        } finally {
-          if (lunaTimer) clearTimeout(lunaTimer);
-        }
-        if (!lunaXong) { try { lunaStream.controller?.abort?.(); } catch {} }
-        if (lunaFull) {
-          if (sessionId) { await this.saveAssistantAndTrack(sessionId, lunaFull, meta); this.ghiChiPhiChat(context, meta, message, lunaFull); }
-          return;
-        }
-        // trống ⇒ rơi xuống Groq bên dưới
-      } catch (err) {
-        if (context.signal?.aborted) {
-          // Khách bấm Dừng — luna KHÔNG hỏng (đừng mở cầu dao), và không lùi Groq. Lưu phần đã chảy.
-          if (sessionId && lunaFull) { await this.saveAssistantAndTrack(sessionId, lunaFull, meta); this.ghiChiPhiChat(context, meta, message, lunaFull); }
-          return;
-        }
-        logger.warn('[web-chat] gpt-6-luna streaming lỗi — lùi Groq', { error: err instanceof Error ? err.message : String(err) });
-        _lunaHongToi = Date.now() + 60_000;
-        if (lunaDaChay) {
-          // đã chảy chữ cho người dùng ⇒ KHÔNG lặp lại bằng Groq; lưu phần đã có rồi dừng
-          if (sessionId && lunaFull) { await this.saveAssistantAndTrack(sessionId, lunaFull, meta); this.ghiChiPhiChat(context, meta, message, lunaFull); }
-          return;
-        }
-        // chưa chảy chữ nào ⇒ rơi xuống Groq bên dưới
-      }
+    // ─── "CuongMini 3.11": model chính rồi model lùi trên cổng (`chatFree.ts`), rồi mới tới Groq ───
+    // Lỗi / quá hạn / TRỐNG trước chữ đầu ⇒ thử model kế (chat miễn phí KHÔNG BAO GIỜ chết). Đã chảy chữ rồi mới gãy ⇒ giữ phần đã có,
+    // không lặp lại qua model khác. Model vừa hỏng thì nghỉ 60 s để không bắt mọi lượt chịu độ trễ của nó.
+    {
+      let full = '';
+      const luu = async () => {
+        if (sessionId && full) { await this.saveAssistantAndTrack(sessionId, full, meta); this.ghiChiPhiChat(context, meta, message, full); }
+      };
+      const g = chayChatFree(systemMacDinh, [...history, { role: 'user', content: message }], { signal: context.signal, khiXong: (d) => { if (!context.userId) ghiSoKhach(d); } });
+      let r = await g.next();
+      while (!r.done) { full += r.value; yield r.value; r = await g.next(); }
+      if (r.value || context.signal?.aborted) { await luu(); return; }
     }
 
     // Try streaming with Groq first (fast, real-time SSE).
@@ -1591,8 +1572,8 @@ export class AIService {
       groqAvailable = false;
     }
 
-    if (context.signal?.aborted) return; // khách đã đi trong lúc chờ luna — không gọi thêm model nào
-    // Tới được đây nghĩa là luna đã hỏng/trống ⇒ câu trả lời SẼ do Groq (model kém hơn) sinh ra.
+    if (context.signal?.aborted) return; // khách đã đi trong lúc chờ — không gọi thêm model nào
+    // Tới được đây nghĩa là mọi model trên cổng đã hỏng/trống ⇒ câu trả lời SẼ do Groq (model kém hơn) sinh ra.
     // Đánh dấu để client HIỆN RÕ "CuongMini Groq" + báo "model chính không phản hồi" (không im lặng dùng model kém).
     if (meta) { meta.fellBack = true; meta.effective = 'cuongmini-groq'; if (!meta.reason) meta.reason = 'groq_fallback'; }
     if (groqAvailable && groq) {

@@ -284,9 +284,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The economic mechanism of state monopoly capitalism combines the market mechanism, private monopoly, and state intervention — serving the interests of monopoly organizations and rescuing capitalism from crisis.</p></div><div class=\"ml-vi\"><p>Cơ chế kinh tế của CNTB độc quyền nhà nước là sự dung hợp giữa cơ chế thị trường, độc quyền tư nhân và sự can thiệp, điều tiết của nhà nước, nhằm phục vụ lợi ích của tổ chức độc quyền và cứu nguy cho CNTB.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>State monopoly capitalism joins the power of private monopolies with the power of the state, on top of the market. Leaving out the state gives only private monopoly. (Course slides.)</p></div><div class=\"ml-vi\"><p>Chủ nghĩa tư bản độc quyền nhà nước kết hợp sức mạnh của độc quyền tư nhân với sức mạnh của nhà nước, trên nền thị trường. Bỏ nhà nước ra thì chỉ còn độc quyền tư nhân. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

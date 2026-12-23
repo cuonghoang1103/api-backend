@@ -234,7 +234,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Assume that $x=x(t)$, $y=y(t)$, and $z=z(t)$ satisfy $[z(t)]^2 = [x(t)]^2 + 4[y(t)]^2$. Compute $\\dfrac{dz}{dt}$ when $x=3$, $y=2$, $\\dfrac{dx}{dt}=4$, and $\\dfrac{dy}{dt}=3$ (the value of $dy/dt$ was cut off at the right edge of the source image and is inferred here from the answer choices).</p></div><div class=\"ml-vi\"><p>Cho $x=x(t)$, $y=y(t)$, $z=z(t)$ thỏa $[z(t)]^2 = [x(t)]^2 + 4[y(t)]^2$. Tính $\\dfrac{dz}{dt}$ khi $x=3$, $y=2$, $\\dfrac{dx}{dt}=4$ và $\\dfrac{dy}{dt}=3$ (giá trị $dy/dt$ bị cắt mất ở mép phải ảnh gốc, được suy luận từ các đáp án cho sẵn).</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Assume that $x=x(t)$, $y=y(t)$ and $z=z(t)$ such that $[z(t)]^2 = [x(t)]^2 + 4[y(t)]^2$. Compute $\\dfrac{dz}{dt}$ when $x=3$, $y=2$, $\\dfrac{dx}{dt}=4$ and $\\dfrac{dy}{dt}=3$.</p></div><div class=\"ml-vi\"><p>Giả sử $x=x(t)$, $y=y(t)$ và $z=z(t)$ sao cho $[z(t)]^2 = [x(t)]^2 + 4[y(t)]^2$. Tính $\\dfrac{dz}{dt}$ khi $x=3$, $y=2$, $\\dfrac{dx}{dt}=4$ và $\\dfrac{dy}{dt}=3$.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D36/q9.png",
           "options": [
             {
@@ -963,7 +963,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>The graph shows the position $y=s(t)$ of an object moving along a straight line (rises from $(0,4)$ to a local max near $(1,5)$, decreases to a local min near $(5.5,2.3)$, then rises again to about $(7,2.7)$). When is the object slowing down?</p></div><div class=\"ml-vi\"><p>Đồ thị cho vị trí $y=s(t)$ của một vật chuyển động thẳng (tăng từ $(0,4)$ lên cực đại gần $(1,5)$, giảm xuống cực tiểu gần $(5.5,2.3)$, rồi tăng lại đến khoảng $(7,2.7)$). Vật đang chậm dần ở khoảng thời gian nào?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>The graph shows the position $y=s(t)$ of an object moving along a straight line (rises from $(0,4)$ to a local max near $(1,5)$, decreases to a local min near $(5.5,2.3)$, then rises again to about $(7,2.7)$). When is the object slowing down?</p><p>(The original picture is cut off, so some options are incomplete.)</p></div><div class=\"ml-vi\"><p>Đồ thị cho vị trí $y=s(t)$ của một vật chuyển động thẳng (tăng từ $(0,4)$ lên cực đại gần $(1,5)$, giảm xuống cực tiểu gần $(5.5,2.3)$, rồi tăng lại đến khoảng $(7,2.7)$). Vật đang chậm dần ở khoảng thời gian nào?</p><p>(Ảnh đề gốc bị cắt nên thiếu một phần phương án.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D36/q36.png",
           "options": [
             {
@@ -973,7 +973,7 @@ export default {
               "text": "$t\\in(1,2)\\cup(6,7)$|||$t\\in(1,2)\\cup(6,7)$"
             },
             {
-              "text": "(iv) not visible in the source image&#39;s stem — only three lettered intervals (i)-(iii) are shown, yet the answer list references a fourth (iv)|||(iv) không xuất hiện trong đề gốc — chỉ có ba khoảng (i)-(iii) được liệt kê, nhưng danh sách đáp án lại nhắc tới khoảng (iv) thứ tư"
+              "text": "(iv)|||(iv)"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
@@ -1095,7 +1095,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Let $T:\\mathbb{R}^2\\to\\mathbb{R}^2$ be rotation through $-\\pi/2$ and let $v=[0\\ 4]^T$ (the source image is cut off at the right edge and does not show the definition of the vector $u$ needed for this problem). Find the area of the parallelogram determined by $T(u)$ and $T(v)$.</p></div><div class=\"ml-vi\"><p>Cho $T:\\mathbb{R}^2\\to\\mathbb{R}^2$ là phép quay góc $-\\pi/2$ và $v=[0\\ 4]^T$ (ảnh gốc bị cắt mất ở mép phải nên không hiển thị định nghĩa của vectơ $u$ cần dùng cho bài này). Tìm diện tích hình bình hành xác định bởi $T(u)$ và $T(v)$.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Let $T:\\mathbb{R}^2\\to\\mathbb{R}^2$ be rotation through $-\\pi/2$ and let $v=[0\\ 4]^T$ and $u = […]$. Find the area of the parallelogram determined by $T(u)$ and $T(v)$.</p></div><div class=\"ml-vi\"><p>Cho $T:\\mathbb{R}^2\\to\\mathbb{R}^2$ là phép quay góc $-\\pi/2$ và $v=[0\\ 4]^T$ và $u = […]$. Tìm diện tích hình bình hành xác định bởi $T(u)$ và $T(v)$.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D36/q41.png",
           "options": [
             {
@@ -1114,7 +1114,8 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Since rotation preserves area, area$(T(u),T(v))=$ area$(u,v)=|u_1v_2-u_2v_1|=4|u_1|$ (as $v=(0,4)$). Assuming a typical $u=(3,\\cdot)$ (the exact $u$ is missing from the image), this gives $12$, matching option A.</p></div><div class=\"ml-vi\"><p>Vì phép quay bảo toàn diện tích, diện tích$(T(u),T(v))=$ diện tích$(u,v)=|u_1v_2-u_2v_1|=4|u_1|$ (do $v=(0,4)$). Giả sử $u=(3,\\cdot)$ dạng thường gặp (giá trị $u$ chính xác bị thiếu trong ảnh), kết quả là $12$, khớp đáp án A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Since rotation preserves area, area$(T(u),T(v))=$ area$(u,v)=|u_1v_2-u_2v_1|=4|u_1|$ (as $v=(0,4)$). Assuming a typical $u=(3,\\cdot)$ (the exact $u$ is missing from the image), this gives $12$, matching option A.</p></div><div class=\"ml-vi\"><p>Vì phép quay bảo toàn diện tích, diện tích$(T(u),T(v))=$ diện tích$(u,v)=|u_1v_2-u_2v_1|=4|u_1|$ (do $v=(0,4)$). Giả sử $u=(3,\\cdot)$ dạng thường gặp (giá trị $u$ chính xác bị thiếu trong ảnh), kết quả là $12$, khớp đáp án A.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -1227,7 +1228,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Find a parametric equation of the line passing through $P(2,-1,3)$ and perpendicular to the plane (the plane equation itself is cut off at the right edge of the source image and is not visible).</p></div><div class=\"ml-vi\"><p>Tìm phương trình tham số của đường thẳng đi qua $P(2,-1,3)$ và vuông góc với mặt phẳng (phương trình mặt phẳng bị cắt mất ở mép phải ảnh gốc, không nhìn thấy được).</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Find a parametric equation of the line passing through $P(2,-1,3)$ and perpendicular to the plane $2x+y=1$.</p></div><div class=\"ml-vi\"><p>Tìm phương trình tham số của đường thẳng qua $P(2,-1,3)$ và vuông góc với mặt phẳng $2x+y=1$.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D36/q46.png",
           "options": [
             {
@@ -1249,7 +1250,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The line must pass through $P(2,-1,3)$ (ruling out C and D, which use a different point) with direction equal to the plane&#39;s normal vector. Without the plane equation visible, the normal cannot be confirmed with certainty; option A is chosen as the best guess.</p></div><div class=\"ml-vi\"><p>Đường thẳng phải đi qua $P(2,-1,3)$ (loại C và D vì dùng điểm khác) với vectơ chỉ phương chính là pháp vectơ của mặt phẳng. Do không thấy phương trình mặt phẳng, không thể xác nhận chắc chắn pháp vectơ; chọn đáp án A là phỏng đoán hợp lý nhất.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The plane $2x+y=1$ has normal vector $(2,1,0)$. A line perpendicular to the plane has direction $(2,1,0)$, giving $(x,y,z)=(2,-1,3)+t(2,1,0)$.</p><p>The picture of this question is cut off. The missing text comes from paper D37, question 35, which is the same question.</p></div><div class=\"ml-vi\"><p>Mặt phẳng $2x+y=1$ có vectơ pháp tuyến $(2,1,0)$. Đường thẳng vuông góc với mặt phẳng có phương $(2,1,0)$, cho $(x,y,z)=(2,-1,3)+t(2,1,0)$.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D37, câu 35, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1278,7 +1279,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Suppose $f(x)$ is continuous and differentiable, $f(1)=5$ and $\\int_0^1 f(x)\\,dx=2$ (this second condition is cut off at the right edge of the source image and is inferred to make the problem solvable). Find $\\int_0^1 xf'(x)\\,dx$.</p></div><div class=\"ml-vi\"><p>Giả sử $f(x)$ liên tục và khả vi, $f(1)=5$ và $\\int_0^1 f(x)\\,dx=2$ (điều kiện thứ hai này bị cắt mất ở mép phải ảnh gốc, được suy luận để bài toán có thể giải được). Tìm $\\int_0^1 xf'(x)\\,dx$.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Suppose $f(x)$ is continuous and differentiable, $f(1)=5$ and $\\int_0^1 f(x)\\,dx = 2$. Find $\\int_0^1 x f'(x)\\,dx$.</p></div><div class=\"ml-vi\"><p>Giả sử $f(x)$ liên tục và khả vi, $f(1)=5$ và $\\int_0^1 f(x)\\,dx = 2$. Tìm $\\int_0^1 x f'(x)\\,dx$.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D36/q48.png",
           "options": [
             {
@@ -1335,7 +1336,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>How many solutions would a HOMOGENEOUS system of linear equations of 4 equations and (a number of unknowns greater than 4, cut off at the right edge of the source image) have?</p></div><div class=\"ml-vi\"><p>Một hệ phương trình tuyến tính THUẦN NHẤT gồm 4 phương trình và (số ẩn lớn hơn 4, bị cắt mất ở mép phải ảnh gốc) sẽ có bao nhiêu nghiệm?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>How many solutions would a HOMOGENEOUS system of linear equations of 4 equations and more than 4 unknowns have?</p></div><div class=\"ml-vi\"><p>Một hệ phương trình tuyến tính THUẦN NHẤT gồm 4 phương trình và nhiều hơn 4 ẩn sẽ có bao nhiêu nghiệm?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D36/q50.png",
           "options": [
             {

@@ -1,0 +1,9 @@
+{
+"115e3ef9ab74b45b": "SQL vs NoSQL, end-to-end security.",
+"25074711a75d25a5": "fetch/axios CRUD, updating state.",
+"56f6ed1a81a5949f": "Full-stack architecture, 8 CLOs, the roadmap.",
+"6c657e5984d10772": "<strong>SBA301 — Integrate single page application with Spring Boot</strong> (Software Engineering major, Term 7). Full-stack: a <strong>React SPA</strong> on the front end calling a <strong>Spring Boot REST API</strong> on the back end. It goes from React basics (components/props/state/hooks, fetch) → Spring Boot REST + <strong>CORS</strong> → connecting React ↔ Spring (fetch/axios CRUD, JSON) → <strong>JPA &amp; MongoDB</strong> → <strong>end-to-end JWT security</strong>. It links FER202 (React) and HSF302 (Spring). It follows the FLM syllabus (8 CLOs), is bilingual, and includes runnable code and exercises with solutions.",
+"a59b783a2050add3": "You should have taken React (FER202) and Spring (HSF302), or be comfortable with JavaScript + Java. You need Node.js (React), JDK + Spring Boot, and MySQL/MongoDB.",
+"c97d6004799cdef7": "The textbook and slides on FLM, books, official documentation, YouTube, tools, a roadmap.",
+"e4963ae2bdd4d0bd": "React (components/JSX, props vs state, useState/useEffect, lists and keys, React Router); Spring Boot REST API + CORS for an SPA; client–server communication (fetch/axios GET/POST/PUT/DELETE, JSON, loading/errors, state updates); Spring Data JPA (SQL) and Spring Data MongoDB (NoSQL); end-to-end JWT security (React login → token → Bearer → Spring Security authorization)."
+}

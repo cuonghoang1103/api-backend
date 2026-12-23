@@ -136,9 +136,9 @@ export default {
           ],
           "correctIndexes": [
             0,
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Using logic means assessing the strength/validity of arguments and examining the reasoning behind conclusions; collecting data and fact-checking are separate critical-thinking steps.</p></div><div class=\"ml-vi\"><p>Sử dụng logic nghĩa là đánh giá sức mạnh/tính hợp lý của lập luận và xem xét lý do đằng sau các kết luận; thu thập dữ liệu và kiểm chứng sự thật là các bước tư duy phản biện khác.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The slides say: using logic, a person evaluates arguments and strives to distinguish between truth and falsehood. Those are the two answers. (Course slides.)</p></div><div class=\"ml-vi\"><p>Slide viết: dùng logic, ta đánh giá lập luận và cố phân biệt đúng với sai. Đó là hai đáp án. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

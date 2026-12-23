@@ -1,0 +1,153 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-7-2-fixture",
+  "lesson": {
+    "course": "python",
+    "slug": "py-7-2-fixture"
+  },
+  "exercises": [
+    {
+      "title": "Tests that disturb each other",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "fixture",
+        "tmp_path",
+        "isolation"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The three tests below are green today. In another order, or alone, or when started twice, they are red, because all of them use one file in the current folder. Give every test a box of its own.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write a fixture <code>box</code>; keep the names <code>test_empty</code>, <code>test_add</code>, <code>test_survives_a_restart</code> and what they check.</li>\n  <li>Green in the given order, in the reverse order, each one alone, and in a second run.</li>\n  <li>No file may be left behind in the current folder.</li>\n  <li>The tests must still find a broken <code>Box</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ba test dưới đây hôm nay xanh. Đổi thứ tự, chạy riêng, hoặc chạy hai lần thì đỏ, vì cả ba dùng chung một tệp ở thư mục hiện tại. Hãy cho mỗi test một cái hộp riêng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết fixture <code>box</code>; giữ nguyên các tên <code>test_empty</code>, <code>test_add</code>, <code>test_survives_a_restart</code> và điều chúng kiểm.</li>\n  <li>Xanh khi chạy theo thứ tự có sẵn, theo thứ tự ngược lại, từng test một, và khi chạy lần hai.</li>\n  <li>Không để lại tệp nào ở thư mục hiện tại.</li>\n  <li>Test vẫn phải phát hiện được <code>Box</code> bị hỏng.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_box.py\"]))",
+          "output": "0"
+        },
+        {
+          "input": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_box.py::test_survives_a_restart\", \"test_box.py::test_add\", \"test_box.py::test_empty\"]))",
+          "output": "0"
+        },
+        {
+          "input": "[int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_box.py::test_empty\"])), int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_box.py::test_add\"])), int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_box.py::test_survives_a_restart\"]))]",
+          "output": "[0, 0, 0]"
+        }
+      ],
+      "hintsJson": [
+        "<code>def box(tmp_path): return Box(tmp_path / \"day.csv\")</code> with <code>@pytest.fixture</code> above it.|||<code>def box(tmp_path): return Box(tmp_path / \"day.csv\")</code>, phía trên có <code>@pytest.fixture</code>.",
+        "The third test may not rely on the second one any more; it has to add its row itself.|||Test thứ ba không được dựa vào test thứ hai nữa; nó phải tự thêm dòng của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "test_box.py",
+          "language": "python",
+          "code": "from pathlib import Path\n\nfrom box import Box\n\nbox = Box(Path(\"day.csv\"))\n\n\ndef test_empty():\n    assert box.total() == 0\n\n\ndef test_add():\n    box.add(\"SM-1\", 5000)\n    box.add(\"SM-2\", 700)\n    assert box.total() == 5700\n\n\ndef test_survives_a_restart():\n    assert Box(Path(\"day.csv\")).total() == 5700\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "test_box.py",
+          "language": "python",
+          "code": "import pytest\nfrom box import Box\n\n\n@pytest.fixture\ndef box(tmp_path):\n    return Box(tmp_path / \"day.csv\")\n\n\ndef test_empty(box):\n    assert box.total() == 0\n\n\ndef test_add(box):\n    box.add(\"SM-1\", 5000)\n    box.add(\"SM-2\", 700)\n    assert box.total() == 5700\n\n\ndef test_survives_a_restart(box):\n    box.add(\"SM-1\", 5000)\n    assert Box(box.path).total() == 5000\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each test builds its own small world in <code>tmp_path</code>. Only then may a tool run them in parallel or in random order, and only then does a red test tell you something about the code and not about its neighbour.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi test tự dựng một thế giới nhỏ trong <code>tmp_path</code>. Chỉ khi đó công cụ mới chạy được song song hay theo thứ tự ngẫu nhiên, và chỉ khi đó một test đỏ mới nói về mã chứ không phải về test bên cạnh.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "test_box.py",
+        "goi": [
+          "pytest"
+        ],
+        "tepDe": {
+          "box.py": "import csv\n\n\nclass Box:\n    \"\"\"The inbox of one day: add() writes a row, total() reads the file again.\"\"\"\n\n    def __init__(self, path):\n        self.path = path\n        if not path.exists():\n            path.write_text(\"code;amount\\n\", encoding=\"utf-8\")\n\n    def add(self, code, amount):\n        with self.path.open(\"a\", encoding=\"utf-8\") as f:\n            f.write(f\"{code};{amount}\\n\")\n\n    def total(self):\n        with self.path.open(encoding=\"utf-8\", newline=\"\") as f:\n            return sum(int(row[\"amount\"]) for row in csv.DictReader(f, delimiter=\";\"))\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the given order",
+              "vi": "thứ tự có sẵn"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_box.py\"]))",
+            "mongDoi": "0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the reverse order",
+              "vi": "thứ tự ngược lại"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_box.py::test_survives_a_restart\", \"test_box.py::test_add\", \"test_box.py::test_empty\"]))",
+            "mongDoi": "0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "each one alone",
+              "vi": "từng test một"
+            },
+            "goi": "[int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_box.py::test_empty\"])), int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_box.py::test_add\"])), int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_box.py::test_survives_a_restart\"]))]",
+            "mongDoi": "[0, 0, 0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing is left behind",
+              "vi": "không để lại gì"
+            },
+            "goi": "(int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_box.py\"])), __import__(\"os\").path.exists(\"day.csv\"))",
+            "mongDoi": "(0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: a restart empties the file",
+              "vi": "bắt được: mở lại thì tệp bị xoá trắng"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_box.py\"]))",
+            "tepThem": {
+              "box.py": "import csv\n\n\nclass Box:\n    \"\"\"The inbox of one day: add() writes a row, total() reads the file again.\"\"\"\n\n    def __init__(self, path):\n        self.path = path\n        path.write_text(\"code;amount\\n\", encoding=\"utf-8\")\n\n    def add(self, code, amount):\n        with self.path.open(\"a\", encoding=\"utf-8\") as f:\n            f.write(f\"{code};{amount}\\n\")\n\n    def total(self):\n        with self.path.open(encoding=\"utf-8\", newline=\"\") as f:\n            return sum(int(row[\"amount\"]) for row in csv.DictReader(f, delimiter=\";\"))\n"
+            },
+            "mongDoi": "1",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: only the last row counts",
+              "vi": "bắt được: chỉ tính dòng cuối"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_box.py\"]))",
+            "tepThem": {
+              "box.py": "import csv\n\n\nclass Box:\n    \"\"\"The inbox of one day: add() writes a row, total() reads the file again.\"\"\"\n\n    def __init__(self, path):\n        self.path = path\n        if not path.exists():\n            path.write_text(\"code;amount\\n\", encoding=\"utf-8\")\n\n    def add(self, code, amount):\n        with self.path.open(\"a\", encoding=\"utf-8\") as f:\n            f.write(f\"{code};{amount}\\n\")\n\n    def total(self):\n        with self.path.open(encoding=\"utf-8\", newline=\"\") as f:\n            return max([int(row[\"amount\"]) for row in csv.DictReader(f, delimiter=\";\")], default=0)\n"
+            },
+            "mongDoi": "1",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixture with <code>scope=\"module\"</code>: again one box for all.|||Fixture có <code>scope=\"module\"</code>: lại là một hộp dùng chung."
+        },
+        {
+          "loi": "Deleting the file at the end: after a red test nobody deletes it.|||Xoá tệp ở cuối: test đỏ thì chẳng ai xoá."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

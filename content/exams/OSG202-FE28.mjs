@@ -304,7 +304,8 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Best-guess inference: keeping the present/absent bit permanently set effectively pins a page in memory so it is never marked absent/evicted; none of the standard PTE fields (modified, referenced, caching-disabled) directly represents a lock bit.</p></div><div class=\"ml-vi\"><p>Suy đoán tốt nhất: nếu bit hiện diện/vắng mặt luôn được giữ ở trạng thái &#39;hiện diện&#39; thì trang đó coi như bị khóa trong bộ nhớ, không bao giờ bị đánh dấu vắng mặt/loại bỏ; các bit chuẩn khác (modified, referenced, caching-disabled) không trực tiếp biểu diễn việc khóa trang.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Best-guess inference: keeping the present/absent bit permanently set effectively pins a page in memory so it is never marked absent/evicted; none of the standard PTE fields (modified, referenced, caching-disabled) directly represents a lock bit.</p></div><div class=\"ml-vi\"><p>Suy đoán tốt nhất: nếu bit hiện diện/vắng mặt luôn được giữ ở trạng thái &#39;hiện diện&#39; thì trang đó coi như bị khóa trong bộ nhớ, không bao giờ bị đánh dấu vắng mặt/loại bỏ; các bit chuẩn khác (modified, referenced, caching-disabled) không trực tiếp biểu diễn việc khóa trang.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -568,7 +569,8 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Offset bits = log2(16KB) = 14. Page number bits = 32-14 = 18, giving 2^18 = 262144 entries. Table size = 262144 x 4 bytes = 1,048,576 bytes = 1 MB.</p></div><div class=\"ml-vi\"><p>Số bit offset = log2(16KB) = 14. Số bit số trang = 32-14 = 18, tức 2^18 = 262144 mục. Kích thước bảng = 262144 x 4 byte = 1.048.576 byte = 1 MB.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Offset bits = log2(16KB) = 14. Page number bits = 32-14 = 18, giving 2^18 = 262144 entries. Table size = 262144 x 4 bytes = 1,048,576 bytes = 1 MB.</p></div><div class=\"ml-vi\"><p>Số bit offset = log2(16KB) = 14. Số bit số trang = 32-14 = 18, tức 2^18 = 262144 mục. Kích thước bảng = 262144 x 4 byte = 1.048.576 byte = 1 MB.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

@@ -23,6 +23,7 @@ import { toast } from 'react-hot-toast';
 import { api, examApi } from '@/lib/api';
 import { docSseGiaSu, LoiGiaSu } from '@/lib/docSseGiaSu';
 import { useHoiCauLuyenStore, type LuotAI } from '@/store/hoiCauLuyenStore';
+import { useNoi } from '@/lib/noi';
 
 export type CheDoHoi =
   | 'hint' | 'translate'
@@ -55,6 +56,14 @@ export const CHE_DO_HOI: { ma: Exclude<CheDoHoi, 'free_qa'>; nhan: string; loDap
   { ma: 'summary_rule', nhan: 'Tóm tắt công thức/quy tắc liên quan' },
 ];
 
+/** Nhãn tiếng Anh, chỉ để HIỆN. Hội thoại và lịch sử gửi lên vẫn giữ câu tiếng Việt ở trên. */
+export const NHAN_EN: Record<Exclude<CheDoHoi, 'free_qa'>, string> = {
+  hint: 'Give me a hint (without the answer)', translate: 'Translate the question into Vietnamese', how_to_solve: 'How do I solve this?', why_others_wrong: 'Why are the other options wrong?',
+  knowledge: 'What knowledge does this test?', how_to_remember: 'How do I remember this?', common_mistakes: 'What are the common mistakes here?', similar_example: 'Give me a similar example to practise', summary_rule: 'Summarise the formula or rule',
+};
+/** Nhãn của chip đã lưu trong hội thoại ⇒ tiếng Anh; câu người học tự gõ thì giữ nguyên. */
+export const nhanTiengAnh = (cau: string): string => { const c = CHE_DO_HOI.find((x) => x.nhan === cau); return c ? NHAN_EN[c.ma] : cau; };
+
 const NHAN_THEO_MA: Record<string, string> = Object.fromEntries(CHE_DO_HOI.map((c) => [c.ma, c.nhan]));
 
 /** Chip nào hiện cho một câu, theo thứ tự hợp với lúc CHƯA làm / ĐÃ làm. */
@@ -84,6 +93,7 @@ export function useLuotCua(qid: number | null | undefined): LuotAI[] {
 let dangHuy: AbortController | null = null;
 
 export function useHoiCauLuyen() {
+  const noi = useNoi();
   const datCuoc = useHoiCauLuyenStore((s) => s.datCuoc);
   const dangHoi = useHoiCauLuyenStore((s) => s.dangHoi);
   const datDangHoi = useHoiCauLuyenStore((s) => s.datDangHoi);
@@ -151,7 +161,7 @@ export function useHoiCauLuyen() {
       if (dung.signal.aborted) { datCuoc(qid, (t) => t.slice(0, -2)); return; }
       /* Lỗi máy chủ cố ý gửi về (chưa Pro, hết hạn mức): lùi sang POST chỉ nhận lại đúng lỗi đó, tốn thêm một vòng chờ. */
       const tuMayChu = loi instanceof LoiGiaSu;
-      let thongBao = (loi as Error)?.message || 'CuongMini chưa trả lời được. Thử lại nhé.';
+      let thongBao = (loi as Error)?.message || noi('CuongMini chưa trả lời được. Thử lại nhé.', 'CuongMini could not answer. Please try again.');
       let xong = false;
       if (!tuMayChu) {
         // SSE hỏng / không hỗ trợ → POST thường, đừng để gia sư chết.
@@ -162,7 +172,7 @@ export function useHoiCauLuyen() {
         } catch (e: unknown) {
           const status = (e as { response?: { status?: number; data?: { message?: string } } })?.response?.status;
           const tuSV = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
-          thongBao = status === 403 ? 'Hỏi CuongMini là tính năng Pro.' : (tuSV || 'CuongMini chưa trả lời được. Thử lại nhé.');
+          thongBao = status === 403 ? noi('Hỏi CuongMini là tính năng Pro.', 'Asking CuongMini is a Pro feature.') : (tuSV || noi('CuongMini chưa trả lời được. Thử lại nhé.', 'CuongMini could not answer. Please try again.'));
         }
       }
       if (!xong) {
@@ -174,7 +184,7 @@ export function useHoiCauLuyen() {
       dangChay.current = false;
       datDangHoi(null);
     }
-  }, [chayStream, datCuoc, datDangHoi, patch]);
+  }, [chayStream, datCuoc, datDangHoi, patch, noi]);
 
   const xoaCuoc = useCallback((qid: number) => datCuoc(qid, () => []), [datCuoc]);
 

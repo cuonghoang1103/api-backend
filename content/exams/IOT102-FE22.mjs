@@ -49,16 +49,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE22/q2.png",
           "options": [
             {
-              "text": "It acts on IoT data closer to the source|||It acts on IoT data closer to the source"
+              "text": "It acts on IoT data closer to the source|||Xử lý dữ liệu IoT gần nguồn hơn"
             },
             {
-              "text": "It creates unclear connections that are difficult to intercept|||It creates unclear connections that are difficult to intercept"
+              "text": "It creates unclear connections that are difficult to intercept|||Tạo kết nối mập mờ khó chặn bắt"
             },
             {
-              "text": "It reduces the need for remote management|||It reduces the need for remote management"
+              "text": "It reduces the need for remote management|||Giảm nhu cầu quản lý từ xa"
             },
             {
-              "text": "It scrambles electronic signals and encrypts all data|||It scrambles electronic signals and encrypts all data"
+              "text": "It scrambles electronic signals and encrypts all data|||Xáo trộn tín hiệu điện tử và mã hoá toàn bộ dữ liệu"
             }
           ],
           "correctIndexes": [
@@ -124,13 +124,13 @@ export default {
               "text": "Wireless / electromagnetic waves|||Wireless / electromagnetic waves"
             },
             {
-              "text": "Hydrogen cables / electron ionisation|||Hydrogen cables / electron ionisation"
+              "text": "Hydrogen cables / electron ionisation|||Cáp hydro / ion hoá electron"
             },
             {
-              "text": "Fibre optics / pulses of light|||Fibre optics / pulses of light"
+              "text": "Fibre optics / pulses of light|||Cáp quang / xung ánh sáng"
             },
             {
-              "text": "Copper cables / electrical signals|||Copper cables / electrical signals"
+              "text": "Copper cables / electrical signals|||Cáp đồng / tín hiệu điện"
             }
           ],
           "correctIndexes": [
@@ -145,16 +145,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE22/q6.png",
           "options": [
             {
-              "text": "More accurate than human|||More accurate than human"
+              "text": "More accurate than human|||Chính xác hơn con người"
             },
             {
-              "text": "No need for human to operate the sensor|||No need for human to operate the sensor"
+              "text": "No need for human to operate the sensor|||Không cần con người vận hành cảm biến"
             },
             {
-              "text": "Can monitor information constantly|||Can monitor information constantly"
+              "text": "Can monitor information constantly|||Có thể theo dõi thông tin liên tục"
             },
             {
-              "text": "Faulty sensors can give incorrect result|||Faulty sensors can give incorrect result"
+              "text": "Faulty sensors can give incorrect result|||Cảm biến lỗi có thể cho kết quả sai"
             }
           ],
           "correctIndexes": [
@@ -250,7 +250,7 @@ export default {
               "text": "Control|||Control"
             },
             {
-              "text": "None of the other.|||None of the other."
+              "text": "None of the other.|||Không cái nào khác"
             }
           ],
           "correctIndexes": [
@@ -274,7 +274,7 @@ export default {
               "text": "Control|||Control"
             },
             {
-              "text": "None of the other.|||None of the other."
+              "text": "None of the other.|||Không cái nào khác"
             }
           ],
           "correctIndexes": [
@@ -295,10 +295,10 @@ export default {
               "text": "Energy and utilities|||Energy and utilities"
             },
             {
-              "text": "Plant control flow operation|||Plant control flow operation"
+              "text": "Plant control flow operation|||Vận hành luồng điều khiển nhà máy"
             },
             {
-              "text": "Energy management and resource optimization|||Energy management and resource optimization"
+              "text": "Energy management and resource optimization|||Quản lý năng lượng và tối ưu tài nguyên"
             }
           ],
           "correctIndexes": [
@@ -331,16 +331,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE22/q14.png",
           "options": [
             {
-              "text": "an input, an output and a process.|||an input, an output and a process."
+              "text": "an input, an output and a process.|||một đầu vào, một đầu ra và một quá trình xử lý"
             },
             {
-              "text": "something to do with a form of transport.|||something to do with a form of transport."
+              "text": "something to do with a form of transport.|||liên quan đến một hình thức vận chuyển."
             },
             {
               "text": "a microprocessor.|||a microprocessor."
             },
             {
-              "text": "fuel, water and electricity.|||fuel, water and electricity."
+              "text": "fuel, water and electricity.|||nhiên liệu, nước và điện."
             }
           ],
           "correctIndexes": [
@@ -614,9 +614,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Signaling overhead on cellular networks scales with device count and becomes expensive with many IoT devices.</p></div><div class=\"ml-vi\"><p>Chi phí báo hiệu (signaling) trên mạng di động tăng theo số thiết bị và trở nên tốn kém với nhiều thiết bị IoT.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Data on a cellular network is paid for. When thousands of devices keep sending requests, the bandwidth bill grows fast, so IoT protocols keep messages small.</p></div><div class=\"ml-vi\"><p>Dữ liệu trên mạng di động phải trả tiền. Hàng nghìn thiết bị cùng gửi liên tục thì tiền băng thông tăng rất nhanh, vì vậy các giao thức IoT giữ thông điệp thật nhỏ.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -634,7 +634,7 @@ export default {
               "text": "Voice recognition|||Voice recognition"
             },
             {
-              "text": "Both bi directional and mono directional|||Both bi directional and mono directional"
+              "text": "Both bi directional and mono directional|||Cả hai chiều và một chiều"
             }
           ],
           "correctIndexes": [
@@ -667,13 +667,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE22/q29.png",
           "options": [
             {
-              "text": "Make the program wait forever|||Make the program wait forever"
+              "text": "Make the program wait forever|||Làm chương trình chờ mãi mãi"
             },
             {
-              "text": "Make the program wait for 1 second|||Make the program wait for 1 second"
+              "text": "Make the program wait for 1 second|||Làm chương trình chờ 1 giây"
             },
             {
-              "text": "Make the program wait for 1000 seconds|||Make the program wait for 1000 seconds"
+              "text": "Make the program wait for 1000 seconds|||Làm chương trình chờ 1000 giây"
             },
             {
               "text": "Stop the program|||Stop the program"
@@ -814,7 +814,7 @@ export default {
               "text": "Control|||Control"
             },
             {
-              "text": "None of the other.|||None of the other."
+              "text": "None of the other.|||Không cái nào khác"
             }
           ],
           "correctIndexes": [
@@ -856,10 +856,10 @@ export default {
               "text": "Spacebar|||Spacebar"
             },
             {
-              "text": "Use the arrows on the keyboard|||Use the arrows on the keyboard"
+              "text": "Use the arrows on the keyboard|||Dùng các phím mũi tên trên bàn phím"
             },
             {
-              "text": "Use the scroll wheel|||Use the scroll wheel"
+              "text": "Use the scroll wheel|||Dùng bánh xe cuộn chuột"
             },
             {
               "text": "Right Click|||Right Click"
@@ -883,7 +883,7 @@ export default {
               "text": "A single line comment|||A single line comment"
             },
             {
-              "text": "Part of a function definition|||Part of a function definition"
+              "text": "Part of a function definition|||Một phần của khai báo hàm"
             },
             {
               "text": "A banana|||A banana"
@@ -901,16 +901,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE22/q39.png",
           "options": [
             {
-              "text": "Its Unique Value Proposition|||Its Unique Value Proposition"
+              "text": "Its Unique Value Proposition|||Đề xuất giá trị độc nhất (UVP)"
             },
             {
-              "text": "Problem it sets out to solve|||Problem it sets out to solve"
+              "text": "Problem it sets out to solve|||Vấn đề mà nó giải quyết"
             },
             {
               "text": "Route to market|||Route to market"
             },
             {
-              "text": "How it will work|||How it will work"
+              "text": "How it will work|||Cách nó hoạt động"
             }
           ],
           "correctIndexes": [
@@ -979,7 +979,7 @@ export default {
               "text": "Low|||Low"
             },
             {
-              "text": "Both High and Low|||Both High and Low"
+              "text": "Both High and Low|||Cả High và Low"
             },
             {
               "text": "None of these|||None of these"
@@ -1021,13 +1021,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE22/q44.png",
           "options": [
             {
-              "text": "Speed, True, Diversity, Amount|||Speed, True, Diversity, Amount"
+              "text": "Speed, True, Diversity, Amount|||Tốc độ (Speed), Đúng (True), Đa dạng (Diversity), Số lượng (Amount)"
             },
             {
-              "text": "Vast, Velocity, Variance, Verified|||Vast, Velocity, Variance, Verified"
+              "text": "Vast, Velocity, Variance, Verified|||Rộng lớn (Vast), Tốc độ (Velocity), Phương sai (Variance), Đã kiểm chứng (Verified)"
             },
             {
-              "text": "Volume, Velocity, Variety, Veracity|||Volume, Velocity, Variety, Veracity"
+              "text": "Volume, Velocity, Variety, Veracity|||Khối lượng (Volume), Tốc độ (Velocity), Đa dạng (Variety), Độ xác thực (Veracity)."
             }
           ],
           "correctIndexes": [

@@ -1,0 +1,23 @@
+{
+"09336f4513c2d68d": "The FE final exam: auto-graded multiple choice, 60 minutes, 40% of the course grade, minimum score of 4/10 required, covering LO1–LO6. This section has the outline and sample questions; real papers will be added once the exam room page is ready.",
+"12891a5dec5235db": "Review: file systems, I/O systems, deadlock.",
+"13a472d32f560dce": "Paging, virtual memory and page replacement.",
+"171eb63cab538ed9": "I/O hardware and software principles, and device drivers.",
+"2855c10103359eb9": "An ADDED section beyond the syllabus (marked ⭐, custom-built slides): it connects operating system concepts to what backend developers meet every day on a Linux server: processes, signals, file descriptors, thread pool vs event loop, epoll, containers = namespaces + cgroups, memory and the OOM killer, performance measurement tools, and 40 OS interview questions. Everything runs on real Linux.",
+"2d0b996a3a87aaf6": "The role and structure of an OS; processes, threads, CPU scheduling and synchronization; memory management, paging and virtual memory; file systems; I/O systems; deadlock (detection, avoidance, prevention); fluent use of Linux and shell commands; basic shell/C programming.",
+"300fac544d8c9b6f": "An operating systems course following the Tanenbaum textbook. You learn how an OS manages the CPU, memory, files and devices and how it handles deadlock, with hands-on Linux and shell/C programming. It is the foundation for all systems work, DevOps and low-level programming.",
+"74d2a16b88a5abc1": "Tanenbaum Ch.9: protection domains, ACLs and capabilities, formal security models, cryptography, authentication, exploit attacks (buffer overflow, format string, command injection), malware and the operating system's layers of defense, with C demos that run on real Linux.",
+"7a12664956cb015d": "Files, directories and how a file system stores data on disk.",
+"82e0ceef09a7571e": "The conditions that cause deadlock, and how to detect, avoid and prevent it.",
+"8398cdf186f872aa": "Using real Linux: basic commands, the file system, permissions and shell scripts.",
+"9adcc52da2d38eb7": "Processes, states, CPU scheduling, threads and synchronization.",
+"9ff0ff16aea529e9": "Read this first: what the subject is, how to study it, passing requirements, the roadmap and the tools.",
+"ad3cd275001122c6": "Review: OS concepts, processes and threads, memory management.",
+"ad948832a9e403b8": "Tanenbaum Ch.10 (presentation topic): Linux from the inside (processes, threads, scheduling, memory, I/O, the ext2/VFS/NFS file systems, security) and Android (Binder, the app lifecycle, the sandbox). Every concept is examined with commands and programs that run on real Linux.",
+"b59c3a658dd47247": "What an operating system is, the kernel, system calls and OS structure.",
+"bdf05e2ed7a4c158": "Tanenbaum Ch.12: design goals and principles for interfaces, system structure, naming, hiding the hardware, space–time trade-offs, caching, project management and trends. These design lessons apply to any large software system.",
+"c6929989bb9da3a8": "Tanenbaum Ch.7, one of the three official presentation topics in the syllabus (topic selection in session 27, presentations in sessions 55–59, 20% of the grade): how the OS extends into the cloud and Docker.",
+"dcdfa4e248aaf2c7": "Tanenbaum Ch.11 (presentation topic): the architecture of Windows NT through Windows 8: the NT API and Win32, the Registry, the HAL, the object manager, processes/threads/fibers, scheduling, memory, I/O, NTFS and security, plus an update on modern Windows 10/11.",
+"e7e7b1dc80721dac": "Tanenbaum Ch.8: shared-memory multiprocessors (UMA/NUMA, synchronization, multi-CPU scheduling), message-passing multicomputers (RPC, distributed shared memory) and distributed systems (middleware). This is the foundation for multi-core servers and distributed backend systems.",
+"e900626fa0f9ef69": "No prerequisite. CSI104/CEA201 is recommended for the hardware background. You need a Linux environment (WSL on Windows, or a VirtualBox virtual machine)."
+}

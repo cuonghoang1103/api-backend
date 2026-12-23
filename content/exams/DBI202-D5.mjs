@@ -1018,13 +1018,13 @@ export default {
               "text": "View, User-defined function|||View, User-defined function"
             },
             {
-              "text": "User-defined function, Store Procedure|||User-defined function, Store Procedure"
+              "text": "User-defined function, Store Procedure|||Hàm do người dùng định nghĩa, Thủ tục lưu trữ (Store Procedure)"
             },
             {
-              "text": "Store Procedure, Trigger, View|||Store Procedure, Trigger, View"
+              "text": "Store Procedure, Trigger, View|||Thủ tục lưu trữ, Trigger, View"
             },
             {
-              "text": "User-defined function, Store Procedure, Trigger|||User-defined function, Store Procedure, Trigger"
+              "text": "User-defined function, Store Procedure, Trigger|||Hàm do người dùng định nghĩa, Thủ tục lưu trữ, Trigger"
             },
             {
               "text": "All of the mentioned answers are wrong|||Tất cả các đáp án trên đều sai"

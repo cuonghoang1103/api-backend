@@ -34,6 +34,8 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
   'mad101-practice': 'discrete-mathematics',
   'pro192-practice': 'object-oriented-programming',
   'csd201-practice': 'data-structures-and-algorithms',
+  'python-practice': 'python',
+  'linux-bash-practice': 'linux-bash',
 });
 
 /**
@@ -202,6 +204,26 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     13: 'Luyện PE — đề thi thực hành',
     14: 'Nâng cao 1: Generics, lambda & Stream API',
     15: 'Nâng cao 2: Nguyên tắc thiết kế, từ PRO192 tới dự án thật',
+  },
+  // Linux & Bash (23/12/2026) — số chương theo khoá /courses/linux-bash.
+  'linux-bash-practice': {
+    18: 'Đọc và kiểm soát lệnh AI chạy',
+  },
+  // Python (23/12/2026) — số chương theo khoá /courses/python (content/courses/python.mjs).
+  'python-practice': {
+    0: 'Vì sao Python, và từ JavaScript sang Python',
+    1: 'Kiểu dữ liệu và điều khiển luồng',
+    2: 'Hàm, module và package',
+    3: 'Cấu trúc dữ liệu và comprehension',
+    4: 'Lập trình hướng đối tượng',
+    5: 'Lỗi, context manager và file',
+    6: 'Công cụ hiện đại',
+    7: 'Test với pytest',
+    8: 'Gọi HTTP API',
+    9: 'Python bất đồng bộ',
+    10: 'Dữ liệu: numpy, pandas và SQL',
+    11: 'Dự án: công cụ dữ liệu bất đồng bộ',
+    12: 'Dự án cuối: tự động hoá việc văn phòng',
   },
   // CSD201 (01/11/2026) — số chương theo khoá data-structures-and-algorithms (content/academy/CSD201.mjs); 9 = Nâng cao,
   // 10 = ⭐ Chuyên sâu, 11 = Luyện PE bằng đề thật (tên module "N.M …" do content/codelab/csd201-practice đặt).

@@ -403,16 +403,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D5/q17.png",
           "options": [
             {
-              "text": "Every recursive function must have exactly one base case.|||Every recursive function must have exactly one base case."
+              "text": "Every recursive function must have exactly one base case.|||Mọi hàm đệ quy phải có đúng một trường hợp cơ sở (base case)."
             },
             {
-              "text": "Every recursive function must have at least one base case.|||Every recursive function must have at least one base case."
+              "text": "Every recursive function must have at least one base case.|||Mọi hàm đệ quy phải có ít nhất một trường hợp cơ sở (base case)."
             },
             {
-              "text": "In recursive function the base cases may be absent.|||In recursive function the base cases may be absent."
+              "text": "In recursive function the base cases may be absent.|||Trong hàm đệ quy, trường hợp cơ sở có thể vắng mặt."
             },
             {
-              "text": "In recursive function only the general (recursive) case must be appeared.|||In recursive function only the general (recursive) case must be appeared."
+              "text": "In recursive function only the general (recursive) case must be appeared.|||Trong hàm đệ quy chỉ cần có trường hợp tổng quát (đệ quy)."
             }
           ],
           "correctIndexes": [
@@ -550,16 +550,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D5/q23.png",
           "options": [
             {
-              "text": "It is necessary to build a tree with optimized height to stimulate searching operation.|||It is necessary to build a tree with optimized height to stimulate searching operation."
+              "text": "It is necessary to build a tree with optimized height to stimulate searching operation.|||Cần thiết phải xây dựng cây có chiều cao tối ưu để mô phỏng thao tác tìm kiếm."
             },
             {
               "text": "In a binary search tree, all the nodes that are left descendants of node A have key values greater than A; all the nodes that are A&#39;s right descendants have key values less than (or equal to) A.|||In a binary search tree, all the nodes that are left descendants of node A have key values greater than A; all the nodes that are A&#39;s right descendants have key values less than (or equal to) A."
             },
             {
-              "text": "The main purpose of balancing a tree is to keep the tree in good shape.|||The main purpose of balancing a tree is to keep the tree in good shape."
+              "text": "The main purpose of balancing a tree is to keep the tree in good shape.|||Mục đích chính của việc cân bằng cây là giữ cho cây có hình dạng tốt."
             },
             {
-              "text": "For better searching performance, a tree should be in back-bone shape.|||For better searching performance, a tree should be in back-bone shape."
+              "text": "For better searching performance, a tree should be in back-bone shape.|||Để tìm kiếm hiệu quả hơn, cây nên có hình dạng &quot;xương sống&quot; (back-bone)."
             }
           ],
           "correctIndexes": [
@@ -613,7 +613,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Inserting 15,7,3,0,12,20,17 with standard BST rules (smaller goes left, larger goes right) builds: 15 with left=7, right=20; 7 with left=3, right=12; 3 with left=0; 20 with left=17. Level order (breadth-first) is: level0={15}; level1={7,20}; level2={3,12,17}; level3={0} → 15,7,20,3,12,17,0. That exact sequence is not offered verbatim among the choices (a known rough spot in this deck&#39;s distractors), but option A (15,7,20,3,12,0,17) reproduces the correct tree shape and level grouping and is by far the closest to the rigorously correct traversal — it only has the last two leaves (17 at level 2, 0 at level 3) swapped, which is inconsistent with strict level-order (17 must come before 0). Among the given choices, A is the intended/best answer.</p></div><div class=\"ml-vi\"><p>Chèn 15,7,3,0,12,20,17 theo quy tắc BST chuẩn (nhỏ hơn sang trái, lớn hơn sang phải) dựng nên: 15 với trái=7, phải=20; 7 với trái=3, phải=12; 3 với trái=0; 20 với trái=17. Duyệt theo mức (breadth-first) là: mức0={15}; mức1={7,20}; mức2={3,12,17}; mức3={0} → 15,7,20,3,12,17,0. Chuỗi chính xác này không xuất hiện y hệt trong các phương án cho sẵn (một điểm chưa hoàn hảo của bộ câu hỏi này), nhưng phương án A (15,7,20,3,12,0,17) tái hiện đúng hình dạng cây và cách nhóm theo mức, và là phương án gần nhất với kết quả duyệt chuẩn xác — nó chỉ đảo vị trí hai lá cuối (17 ở mức 2, 0 ở mức 3), không khớp hoàn toàn với thứ tự theo mức nghiêm ngặt (17 phải đứng trước 0). Trong các phương án cho sẵn, A là đáp án gần đúng/tốt nhất.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Inserting 15,7,3,0,12,20,17 with standard BST rules (smaller goes left, larger goes right) builds: 15 with left=7, right=20; 7 with left=3, right=12; 3 with left=0; 20 with left=17. Level order (breadth-first) is: level0={15}; level1={7,20}; level2={3,12,17}; level3={0} → 15,7,20,3,12,17,0. That exact sequence is not offered verbatim among the choices, but option A (15,7,20,3,12,0,17) reproduces the correct tree shape and level grouping and is by far the closest to the rigorously correct traversal — it only has the last two leaves (17 at level 2, 0 at level 3) swapped, which is inconsistent with strict level-order (17 must come before 0). Among the given choices, A is the intended/best answer.</p></div><div class=\"ml-vi\"><p>Chèn 15,7,3,0,12,20,17 theo quy tắc BST chuẩn (nhỏ hơn sang trái, lớn hơn sang phải) dựng nên: 15 với trái=7, phải=20; 7 với trái=3, phải=12; 3 với trái=0; 20 với trái=17. Duyệt theo mức (breadth-first) là: mức0={15}; mức1={7,20}; mức2={3,12,17}; mức3={0} → 15,7,20,3,12,17,0. Chuỗi chính xác này không xuất hiện y hệt trong các phương án cho sẵn (một điểm chưa hoàn hảo của bộ câu hỏi này), nhưng phương án A (15,7,20,3,12,0,17) tái hiện đúng hình dạng cây và cách nhóm theo mức, và là phương án gần nhất với kết quả duyệt chuẩn xác — nó chỉ đảo vị trí hai lá cuối (17 ở mức 2, 0 ở mức 3), không khớp hoàn toàn với thứ tự theo mức nghiêm ngặt (17 phải đứng trước 0). Trong các phương án cho sẵn, A là đáp án gần đúng/tốt nhất.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -966,16 +966,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D5/q40.png",
           "options": [
             {
-              "text": "In all cases the selection sort is O(n^2).|||In all cases the selection sort is O(n^2)."
+              "text": "In all cases the selection sort is O(n^2).|||Trong mọi trường hợp, selection sort là O(n^2)."
             },
             {
-              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(n).|||In the worst case the selection sort is O(n^2), in the best case it is O(n)."
+              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(n).|||Trong trường hợp xấu nhất, selection sort là O(n^2); trong trường hợp tốt nhất là O(n)."
             },
             {
-              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(nlog n).|||In the worst case the selection sort is O(n^2), in the best case it is O(nlog n)."
+              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(nlog n).|||Trong trường hợp xấu nhất, selection sort là O(n^2); trong trường hợp tốt nhất là O(nlog n)."
             },
             {
-              "text": "In the average case the selection sort is O(n^2), in the best case it is O(nlog n).|||In the average case the selection sort is O(n^2), in the best case it is O(nlog n)."
+              "text": "In the average case the selection sort is O(n^2), in the best case it is O(nlog n).|||Trong trường hợp trung bình, selection sort là O(n^2); trong trường hợp tốt nhất là O(nlog n)."
             }
           ],
           "correctIndexes": [
@@ -990,16 +990,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D5/q41.png",
           "options": [
             {
-              "text": "In all cases the insertion sort is O(n^2).|||In all cases the insertion sort is O(n^2)."
+              "text": "In all cases the insertion sort is O(n^2).|||Trong mọi trường hợp, insertion sort là O(n^2)."
             },
             {
-              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(n).|||The complexity of insertion sort is O(n^2), in the best case it is O(n)."
+              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(n).|||Độ phức tạp của sắp xếp chèn là O(n^2), trường hợp tốt nhất là O(n)."
             },
             {
-              "text": "The complexity of insertion sort is O(nlog n), in the best case it is O(n).|||The complexity of insertion sort is O(nlog n), in the best case it is O(n)."
+              "text": "The complexity of insertion sort is O(nlog n), in the best case it is O(n).|||Độ phức tạp của sắp xếp chèn là O(nlog n), trường hợp tốt nhất là O(n)."
             },
             {
-              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(nlog n).|||The complexity of insertion sort is O(n^2), in the best case it is O(nlog n)."
+              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(nlog n).|||Độ phức tạp của sắp xếp chèn là O(n^2), trường hợp tốt nhất là O(nlog n)."
             }
           ],
           "correctIndexes": [
@@ -1014,16 +1014,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D5/q42.png",
           "options": [
             {
-              "text": "The best case is O(n), and the worst case is O(n^2)|||The best case is O(n), and the worst case is O(n^2)"
+              "text": "The best case is O(n), and the worst case is O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(n^2)"
             },
             {
-              "text": "The best case is O(n), and the worst case is O(nlogn)|||The best case is O(n), and the worst case is O(nlogn)"
+              "text": "The best case is O(n), and the worst case is O(nlogn)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(nlogn)"
             },
             {
-              "text": "Best case is O(nlogn), the worst case is O(n^2)|||Best case is O(nlogn), the worst case is O(n^2)"
+              "text": "Best case is O(nlogn), the worst case is O(n^2)|||Trường hợp tốt nhất là O(nlogn), trường hợp xấu nhất là O(n^2)"
             },
             {
-              "text": "Both best and worst cases are O(nlogn)|||Both best and worst cases are O(nlogn)"
+              "text": "Both best and worst cases are O(nlogn)|||Cả trường hợp tốt nhất và xấu nhất đều là O(nlogn)"
             }
           ],
           "correctIndexes": [
@@ -1041,7 +1041,7 @@ export default {
               "text": "Hash Table T is an array in memory used for storing items. Hash table T is used with a hash function h(x), which transforms a particular key x (a string, number, record, or the like), into an index i = h(x) in the table.|||Hash Table T is an array in memory used for storing items. Hash table T is used with a hash function h(x), which transforms a particular key x (a string, number, record, or the like), into an index i = h(x) in the table."
             },
             {
-              "text": "Hash Table T is an array in memory used for storing items or their addresses. Hash table T is used with a hash function h(x), which transforms a particular key x (a string, number, record, or the like), into a non-negative integer.|||Hash Table T is an array in memory used for storing items or their addresses. Hash table T is used with a hash function h(x), which transforms a particular key x (a string, number, record, or the like), into a non-negative integer."
+              "text": "Hash Table T is an array in memory used for storing items or their addresses. Hash table T is used with a hash function h(x), which transforms a particular key x (a string, number, record, or the like), into a non-negative integer.|||Hash Table T là một mảng trong bộ nhớ dùng để lưu các phần tử hoặc địa chỉ của chúng. Bảng băm T dùng cùng một hàm băm h(x), biến một khoá x cụ thể (chuỗi, số, bản ghi, v.v.) thành một số nguyên không âm."
             },
             {
               "text": "Hash Table T is an array in memory used for storing items or their addresses. Hash table T is used with a hash function h(x), which transforms a particular key x (a string, number, record, or the like), into an index i = h(x) in the table.|||Hash Table T is an array in memory used for storing items or their addresses. Hash table T is used with a hash function h(x), which transforms a particular key x (a string, number, record, or the like), into an index i = h(x) in the table."
@@ -1110,22 +1110,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D5/q46.png",
           "options": [
             {
-              "text": "In chaining, some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong nối chuỗi, một số vị trí của bảng gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In this method, the table can never overflow if free memory is available, because the linked list is extendible.|||In this method, the table can never overflow if free memory is available, because the linked list is extendible."
+              "text": "In this method, the table can never overflow if free memory is available, because the linked list is extendible.|||Với phương pháp này, bảng không bao giờ tràn nếu còn bộ nhớ trống, vì danh sách liên kết có thể mở rộng."
             },
             {
-              "text": "In chaining, the linked-list is used instead of array for a hash table|||In chaining, the linked-list is used instead of array for a hash table"
+              "text": "In chaining, the linked-list is used instead of array for a hash table|||Trong chaining, danh sách liên kết được dùng thay cho mảng đối với bảng băm"
             },
             {
               "text": "None of others|||None of others"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is the standard, literal definition of chaining: the underlying storage is still an array of table positions, but each position points to a linked list (chain) that holds every key (or reference to a key) hashing to that slot. Option C is wrong because chaining does NOT drop the array — the array of list-heads is still there, only each slot additionally owns a chain. Option B, while directionally true (chaining tolerates a high load factor), overstates it as an absolute guarantee (&#39;can never overflow... if free memory is available&#39; — but the table itself, i.e. the fixed array of slots, is unrelated to whether memory for new chain nodes exists) and is not the precise structural definition being asked for.</p></div><div class=\"ml-vi\"><p>Đây là định nghĩa chuẩn, đúng nghĩa đen của chaining: nơi lưu trữ bên dưới vẫn là một mảng các vị trí trong bảng, nhưng mỗi vị trí trỏ tới một danh sách liên kết (chuỗi) chứa mọi khoá (hoặc tham chiếu tới khoá) băm về ô đó. Phương án C sai vì chaining KHÔNG bỏ mảng đi — mảng các đầu danh sách vẫn còn đó, chỉ là mỗi ô sở hữu thêm một chuỗi liên kết. Phương án B tuy đúng về hướng (chaining chịu được hệ số tải cao) nhưng nói quá thành một đảm bảo tuyệt đối (&#39;không bao giờ tràn... nếu còn bộ nhớ trống&#39; — nhưng bản thân bảng, tức mảng vị trí cố định, không liên quan tới việc có bộ nhớ cho nút chuỗi mới hay không) và không phải định nghĩa cấu trúc chính xác mà câu hỏi đang hỏi.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Each position of the table owns a linked list, and a list can grow as long as memory is free, so the table never overflows. The first statement is wrong in one word: it says &quot;some positions&quot;, but every position has its own list. (Course slides.)</p></div><div class=\"ml-vi\"><p>Mỗi vị trí của bảng có một danh sách liên kết, danh sách dài thêm được khi còn bộ nhớ, nên bảng không bao giờ tràn. Câu đầu sai ở một chữ: nó ghi &quot;some positions&quot; (một số vị trí), trong khi mọi vị trí đều có danh sách. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

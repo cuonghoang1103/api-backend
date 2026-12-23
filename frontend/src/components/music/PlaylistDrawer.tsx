@@ -1,5 +1,6 @@
 'use client';
 
+import { BiaPixel } from './pixel';
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -332,12 +333,7 @@ function PlaylistItem({
           {isSafeCoverUrl(playlist.coverUrl) && !imgError ? (
             <Image src={playlist.coverUrl!} alt={playlist.name} fill className="object-cover" sizes="48px" onError={() => setImgError(true)} />
           ) : (
-            <div
-              className="w-full h-full flex items-center justify-center"
-              style={{ background: `linear-gradient(135deg, ${colors.primary}, ${colors.secondary})` }}
-            >
-              <ListMusic className="w-5 h-5 text-white/70" />
-            </div>
+            <BiaPixel bai={{ id: `p${playlist.id}`, title: playlist.name }} co={48} />
           )}
           {/* Play overlay */}
           <div

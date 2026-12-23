@@ -102,6 +102,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/cpu-lab`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/os-lab`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/net-lab`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/dev-lab`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/interview`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${SITE_URL}/cv`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${SITE_URL}/hub`, changeFrequency: 'weekly', priority: 0.5 },

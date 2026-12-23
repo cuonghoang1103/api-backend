@@ -88,7 +88,8 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>DATA ISSUE: the source screenshot q3.png is byte-for-byte identical to q2.png — a duplicate-capture artifact in the original scrape, not a distinct question. The real question 3 of this 60-question exam was never captured and its actual content is unknown. This entry mirrors q2 only to keep the file&#39;s 1..60 numbering complete; treat it as missing/unverified data for position 3, not as a confirmed transcription.</p></div><div class=\"ml-vi\"><p>VẤN ĐỀ DỮ LIỆU: ảnh chụp nguồn q3.png giống hệt từng byte với q2.png — đây là lỗi chụp trùng (duplicate-capture) trong lần thu thập gốc, không phải một câu hỏi riêng biệt. Câu hỏi 3 thật sự của đề 60 câu này chưa từng được chụp lại và nội dung thật của nó không xác định được. Mục này chỉ lặp lại nội dung của q2 để giữ số thứ tự 1..60 liền mạch; hãy xem đây là dữ liệu thiếu/chưa xác minh cho vị trí số 3, không phải bản chép chính xác.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>DATA ISSUE: the source screenshot q3.png is byte-for-byte identical to q2.png — a duplicate-capture artifact in the original scrape, not a distinct question. The real question 3 of this 60-question exam was never captured and its actual content is unknown. This entry mirrors q2 only to keep the file&#39;s 1..60 numbering complete; treat it as missing/unverified data for position 3, not as a confirmed transcription.</p></div><div class=\"ml-vi\"><p>VẤN ĐỀ DỮ LIỆU: ảnh chụp nguồn q3.png giống hệt từng byte với q2.png — đây là lỗi chụp trùng (duplicate-capture) trong lần thu thập gốc, không phải một câu hỏi riêng biệt. Câu hỏi 3 thật sự của đề 60 câu này chưa từng được chụp lại và nội dung thật của nó không xác định được. Mục này chỉ lặp lại nội dung của q2 để giữ số thứ tự 1..60 liền mạch; hãy xem đây là dữ liệu thiếu/chưa xác minh cho vị trí số 3, không phải bản chép chính xác.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -280,7 +281,8 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>DATA ISSUE: the source screenshot q11.png is byte-for-byte identical to q10.png — a duplicate-capture artifact in the original scrape, not a distinct question. The real question 11 of this 60-question exam was never captured and its actual content is unknown. This entry mirrors q10 only to keep the file&#39;s 1..60 numbering complete; treat it as missing/unverified data for position 11, not as a confirmed transcription.</p></div><div class=\"ml-vi\"><p>VẤN ĐỀ DỮ LIỆU: ảnh chụp nguồn q11.png giống hệt từng byte với q10.png — đây là lỗi chụp trùng trong lần thu thập gốc, không phải một câu hỏi riêng biệt. Câu hỏi 11 thật sự của đề 60 câu này chưa từng được chụp lại và nội dung thật của nó không xác định được. Mục này chỉ lặp lại nội dung của q10 để giữ số thứ tự liền mạch; hãy xem đây là dữ liệu thiếu/chưa xác minh cho vị trí số 11.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>DATA ISSUE: the source screenshot q11.png is byte-for-byte identical to q10.png — a duplicate-capture artifact in the original scrape, not a distinct question. The real question 11 of this 60-question exam was never captured and its actual content is unknown. This entry mirrors q10 only to keep the file&#39;s 1..60 numbering complete; treat it as missing/unverified data for position 11, not as a confirmed transcription.</p></div><div class=\"ml-vi\"><p>VẤN ĐỀ DỮ LIỆU: ảnh chụp nguồn q11.png giống hệt từng byte với q10.png — đây là lỗi chụp trùng trong lần thu thập gốc, không phải một câu hỏi riêng biệt. Câu hỏi 11 thật sự của đề 60 câu này chưa từng được chụp lại và nội dung thật của nó không xác định được. Mục này chỉ lặp lại nội dung của q10 để giữ số thứ tự liền mạch; hãy xem đây là dữ liệu thiếu/chưa xác minh cho vị trí số 11.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -470,9 +472,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Software modeling is, most generally, the activity of developing models (abstract representations, e.g. UML diagrams) of the software being built; the other options describe narrower or related but distinct activities (a specific design phase, drawing diagrams alone, or prototyping).</p></div><div class=\"ml-vi\"><p>Software modeling, ở mức tổng quát nhất, là hoạt động xây dựng các mô hình (biểu diễn trừu tượng, ví dụ sơ đồ UML) của phần mềm đang được xây dựng; các đáp án khác mô tả các hoạt động hẹp hơn hoặc liên quan nhưng khác biệt (một giai đoạn thiết kế cụ thể, chỉ vẽ sơ đồ, hay làm prototype).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The book defines software modeling as designing software applications before coding. Diagrams and prototypes are things you may produce along the way. &quot;Developing models of software&quot; only repeats the word and is not the marked answer. (Gomaa, Software Modeling and Design, chapter 1 exercises.)</p></div><div class=\"ml-vi\"><p>Sách định nghĩa mô hình hoá phần mềm là thiết kế ứng dụng trước khi viết mã. Sơ đồ và bản mẫu là thứ có thể tạo ra trong lúc làm. &quot;Xây dựng mô hình phần mềm&quot; chỉ nhắc lại chữ trong câu hỏi, không phải đáp án chấm. (Bài tập chương 1, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -760,7 +762,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>This question explicitly references &#39;the limitation in the previous question&#39;, but the preceding capture in this file (q30, white-box testing) is unrelated, so the real predecessor question was not captured. By analogy with the same question appearing in another deck of this course (referencing the waterfall model&#39;s classic limitation — no working software/feedback until the very end), the best-supported answer is incremental development, which delivers working increments throughout the project. This is inferred, not verified against the actual missing predecessor.</p></div><div class=\"ml-vi\"><p>Câu hỏi này nói rõ &#39;hạn chế được nêu ở câu trước&#39;, nhưng nội dung ngay trước nó trong file này (q30, về white-box testing) không liên quan, nghĩa là câu hỏi trước thật sự đã không được chụp lại. Dựa theo suy luận từ cùng câu hỏi này xuất hiện ở một đề khác của môn học (nhắc tới hạn chế kinh điển của mô hình waterfall — không có phần mềm chạy được/phản hồi cho đến tận cuối dự án), đáp án có cơ sở tốt nhất là incremental development, vì nó giao phần mềm theo từng phần chạy được xuyên suốt dự án. Đây là suy luận, chưa được xác minh với câu hỏi trước thật sự (đã bị thiếu).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The previous question of the original paper is missing here. By analogy with the same question appearing in another deck of this course (referencing the waterfall model&#39;s classic limitation — no working software/feedback until the very end), the best-supported answer is incremental development, which delivers working increments throughout the project. This is inferred, not verified against the actual missing predecessor.</p></div><div class=\"ml-vi\"><p>Câu liền trước trong đề gốc không có ở đây. Dựa theo suy luận từ cùng câu hỏi này xuất hiện ở một đề khác của môn học (nhắc tới hạn chế kinh điển của mô hình waterfall — không có phần mềm chạy được/phản hồi cho đến tận cuối dự án), đáp án có cơ sở tốt nhất là incremental development, vì nó giao phần mềm theo từng phần chạy được xuyên suốt dự án. Đây là suy luận, chưa được xác minh với câu hỏi trước thật sự (đã bị thiếu).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -806,9 +808,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The software life cycle refers to the stages a software product goes through across its entire life, from initial conception through requirements, design, development, deployment, and maintenance, until it is retired — i.e., simply &#39;the life of the software&#39;. Options C and D describe specific development process models (phased or cyclic/iterative approaches), which are choices for how to organize the life cycle, not the definition of the life cycle itself. This exact wording could not be verified against original course slides, only reasoned from standard SE definitions.</p></div><div class=\"ml-vi\"><p>Software life cycle chỉ các giai đoạn mà một sản phẩm phần mềm trải qua trong suốt vòng đời của nó, từ lúc hình thành ý tưởng, qua yêu cầu, thiết kế, phát triển, triển khai, bảo trì, cho đến khi ngừng sử dụng — nói ngắn gọn là &#39;cuộc đời của phần mềm&#39;. Đáp án C và D mô tả các mô hình quy trình phát triển cụ thể (theo giai đoạn hoặc theo chu kỳ/lặp), đây là các lựa chọn về cách tổ chức vòng đời chứ không phải định nghĩa của vòng đời. Cách diễn đạt chính xác này không thể đối chiếu với slide gốc, chỉ suy luận theo định nghĩa SE chuẩn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A software life cycle is a phased approach to developing software: requirements, analysis, design, coding, testing. It does not have to repeat in cycles, since the waterfall model is also a life cycle. (Gomaa, Software Modeling and Design, chapter 3 exercises.)</p></div><div class=\"ml-vi\"><p>Vòng đời phần mềm là cách phát triển phần mềm theo từng pha: yêu cầu, phân tích, thiết kế, viết mã, kiểm thử. Nó không nhất thiết phải lặp, mô hình thác nước cũng là một vòng đời. (Bài tập chương 3, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -830,9 +832,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A feature group is a set of optional (and/or alternative) features together with a constraint specifying how many of them may or must be selected for a given SPL member (e.g. &#39;select 1 of N&#39;). Note: this exact question appears twice elsewhere in this course&#39;s decks with conflicting answers (one picks this option, the other picks the similar option without &#39;optional&#39;) — the source material is not fully consistent here.</p></div><div class=\"ml-vi\"><p>Feature group là một nhóm các feature tùy chọn (và/hoặc thay thế) cùng với một ràng buộc quy định bao nhiêu feature trong đó có thể hoặc phải được chọn cho một thành viên SPL cụ thể (ví dụ &#39;chọn 1 trong N&#39;). Lưu ý: câu hỏi này xuất hiện hai lần ở nơi khác trong các đề của môn học với đáp án mâu thuẫn nhau (một đề chọn đáp án này, đề kia chọn đáp án tương tự nhưng thiếu chữ &#39;tùy chọn&#39;) — tài liệu nguồn không hoàn toàn nhất quán ở điểm này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A feature group is a group of features with a constraint on how a member may use them, such as &quot;exactly one of&quot; or &quot;at least one of&quot;. The group may hold default or alternative features, so the word &quot;optional&quot; makes the other option too narrow. (Gomaa, Software Modeling and Design, chapter 19 exercises.)</p></div><div class=\"ml-vi\"><p>Feature group là nhóm tính năng có ràng buộc về cách một thành viên được dùng chúng, ví dụ &quot;đúng một trong số này&quot; hay &quot;ít nhất một&quot;. Nhóm có thể chứa cả tính năng default hoặc alternative, nên thêm chữ &quot;optional&quot; là quá hẹp. (Bài tập chương 19, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -880,7 +882,8 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>DATA ISSUE: the source screenshot q36.png is byte-for-byte identical to q35.png — a duplicate-capture artifact in the original scrape, not a distinct question. The real question 36 of this 60-question exam was never captured and its actual content is unknown. This entry mirrors q35 only to keep the file&#39;s 1..60 numbering complete; treat it as missing/unverified data for position 36.</p></div><div class=\"ml-vi\"><p>VẤN ĐỀ DỮ LIỆU: ảnh chụp nguồn q36.png giống hệt từng byte với q35.png — đây là lỗi chụp trùng trong lần thu thập gốc, không phải một câu hỏi riêng biệt. Câu hỏi 36 thật sự của đề 60 câu này chưa từng được chụp lại và nội dung thật của nó không xác định được. Mục này chỉ lặp lại nội dung của q35 để giữ số thứ tự liền mạch; hãy xem đây là dữ liệu thiếu/chưa xác minh cho vị trí số 36.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>DATA ISSUE: the source screenshot q36.png is byte-for-byte identical to q35.png — a duplicate-capture artifact in the original scrape, not a distinct question. The real question 36 of this 60-question exam was never captured and its actual content is unknown. This entry mirrors q35 only to keep the file&#39;s 1..60 numbering complete; treat it as missing/unverified data for position 36.</p></div><div class=\"ml-vi\"><p>VẤN ĐỀ DỮ LIỆU: ảnh chụp nguồn q36.png giống hệt từng byte với q35.png — đây là lỗi chụp trùng trong lần thu thập gốc, không phải một câu hỏi riêng biệt. Câu hỏi 36 thật sự của đề 60 câu này chưa từng được chụp lại và nội dung thật của nó không xác định được. Mục này chỉ lặp lại nội dung của q35 để giữ số thứ tự liền mạch; hãy xem đây là dữ liệu thiếu/chưa xác minh cho vị trí số 36.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -1120,7 +1123,8 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>DATA ISSUE: the source screenshot q46.png is byte-for-byte identical to q45.png — a duplicate-capture artifact in the original scrape, not a distinct question. The real question 46 of this 60-question exam was never captured and its actual content is unknown. This entry mirrors q45 only to keep the file&#39;s 1..60 numbering complete; treat it as missing/unverified data for position 46.</p></div><div class=\"ml-vi\"><p>VẤN ĐỀ DỮ LIỆU: ảnh chụp nguồn q46.png giống hệt từng byte với q45.png — đây là lỗi chụp trùng trong lần thu thập gốc, không phải một câu hỏi riêng biệt. Câu hỏi 46 thật sự của đề 60 câu này chưa từng được chụp lại và nội dung thật của nó không xác định được. Mục này chỉ lặp lại nội dung của q45 để giữ số thứ tự liền mạch; hãy xem đây là dữ liệu thiếu/chưa xác minh cho vị trí số 46.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>DATA ISSUE: the source screenshot q46.png is byte-for-byte identical to q45.png — a duplicate-capture artifact in the original scrape, not a distinct question. The real question 46 of this 60-question exam was never captured and its actual content is unknown. This entry mirrors q45 only to keep the file&#39;s 1..60 numbering complete; treat it as missing/unverified data for position 46.</p></div><div class=\"ml-vi\"><p>VẤN ĐỀ DỮ LIỆU: ảnh chụp nguồn q46.png giống hệt từng byte với q45.png — đây là lỗi chụp trùng trong lần thu thập gốc, không phải một câu hỏi riêng biệt. Câu hỏi 46 thật sự của đề 60 câu này chưa từng được chụp lại và nội dung thật của nó không xác định được. Mục này chỉ lặp lại nội dung của q45 để giữ số thứ tự liền mạch; hãy xem đây là dữ liệu thiếu/chưa xác minh cho vị trí số 46.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -1262,9 +1266,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>A state-dependent control object is a control object whose behavior depends on an internal state machine: its response to an incoming event depends on its current state, not just on the event alone. (Separately, at runtime it is the control task that executes the corresponding statechart — the object&#39;s behavior is defined by, i.e. depends on, the state machine, which is distinct from the task-level notion of &#39;executing&#39; it.)</p></div><div class=\"ml-vi\"><p>State-dependent control object là một control object mà hành vi phụ thuộc vào một state machine nội bộ: phản ứng của nó với một event đến phụ thuộc vào trạng thái hiện tại, chứ không chỉ vào bản thân event. (Tách biệt với điều này, ở thời điểm chạy chính control task mới là thứ thực thi statechart tương ứng — hành vi của object được định nghĩa bởi, tức phụ thuộc vào, state machine, khác với khái niệm &#39;thực thi&#39; ở mức task.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A state-dependent control object executes a state machine: its actions depend on both the event and its current state. For example, the ATM Control object runs the ATM state machine. (Gomaa, Software Modeling and Design, chapter 8 exercises.)</p></div><div class=\"ml-vi\"><p>State-dependent control object thực thi một máy trạng thái: nó làm gì tuỳ vào sự kiện và trạng thái hiện tại. Ví dụ đối tượng ATM Control chạy máy trạng thái của máy ATM. (Bài tập chương 8, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1312,7 +1316,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A use case describes a sequence of interactions between an actor (generically referred to here as &#39;the user&#39;) and the system, treated as a black box — it captures both inputs from and outputs/responses to the actor. It does not reference the internal objects of the system, which would break the black-box view, and it is not limited to one-directional inputs only.</p></div><div class=\"ml-vi\"><p>Use case mô tả một chuỗi tương tác giữa một actor (ở đây gọi chung là &#39;người dùng&#39;) và hệ thống, được xem như một hộp đen — nó bao gồm cả input từ actor lẫn output/phản hồi trả về cho actor. Nó không đề cập đến các đối tượng nội bộ của hệ thống (điều này sẽ phá vỡ góc nhìn hộp đen), và nó không chỉ giới hạn ở input một chiều.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A use case describes a sequence of interactions between an actor (generically referred to here as &#39;the user&#39;) and the system, treated as a black box — it captures both inputs from and outputs/responses to the actor. It does not reference the internal objects of the system, which would break the black-box view, and it is not limited to one-directional inputs only.</p><p><strong>Note:</strong> The answer list printed in the textbook (Gomaa, chapter 6) gives &quot;between the user and the objects in the system&quot;, but the chapter itself says &quot;between the actor and the system&quot;. A use case treats the system as a black box, so the marked answer follows the chapter.</p></div><div class=\"ml-vi\"><p>Use case mô tả một chuỗi tương tác giữa một actor (ở đây gọi chung là &#39;người dùng&#39;) và hệ thống, được xem như một hộp đen — nó bao gồm cả input từ actor lẫn output/phản hồi trả về cho actor. Nó không đề cập đến các đối tượng nội bộ của hệ thống (điều này sẽ phá vỡ góc nhìn hộp đen), và nó không chỉ giới hạn ở input một chiều.</p><p><strong>Lưu ý:</strong> Bảng đáp án in trong sách (Gomaa, chương 6) chọn &quot;between the user and the objects in the system&quot;, nhưng nội dung chương lại ghi &quot;giữa actor và hệ thống&quot;. Use case xem hệ thống là hộp đen, nên đáp án chấm theo nội dung chương.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1406,9 +1410,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>An attribute is a named internal property of a class describing a characteristic/data value that each instance of the class holds. &#39;A data item held by a class&#39; is close but less precise, since instances (not the class itself) hold the actual data values; the other options are unrelated/incorrect distractors.</p></div><div class=\"ml-vi\"><p>Attribute là một thuộc tính nội tại có tên của một class, mô tả một đặc điểm/giá trị dữ liệu mà mỗi instance của class đó nắm giữ. &#39;Một mục dữ liệu do class nắm giữ&#39; gần đúng nhưng kém chính xác hơn, vì chính instance (không phải class) mới thực sự giữ giá trị dữ liệu; các đáp án khác là phương án gây nhiễu không chính xác.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An attribute is a data item held by a class, and each object keeps its own value for it. For example, a class Account holds a balance. (Gomaa, Software Modeling and Design, chapter 4 exercises.)</p></div><div class=\"ml-vi\"><p>Attribute là một mục dữ liệu mà lớp nắm giữ, mỗi đối tượng có giá trị riêng. Ví dụ lớp Account giữ balance (số dư). (Bài tập chương 4, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1454,9 +1458,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The standard guideline is to develop one interaction diagram for the main (normal) sequence of a use case, plus additional diagrams for representative alternative sequences (not necessarily every single alternative, which would be excessive) to keep the documentation manageable while covering the important variations.</p></div><div class=\"ml-vi\"><p>Hướng dẫn chuẩn là xây dựng một interaction diagram cho trình tự chính (normal sequence) của use case, cộng thêm các sơ đồ cho các trình tự thay thế mang tính đại diện (không nhất thiết phải là mọi trình tự thay thế, vì như vậy sẽ quá nhiều) để tài liệu vẫn dễ quản lý mà vẫn bao quát được các biến thể quan trọng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Each use case scenario needs its own object interaction, so you draw the main sequence and every alternative sequence. A sequence left out can hide objects or messages you still need. (Gomaa, Software Modeling and Design, chapter 11 exercises.)</p></div><div class=\"ml-vi\"><p>Mỗi kịch bản của use case có cách các đối tượng trao đổi riêng, nên phải vẽ chuỗi chính và mọi chuỗi thay thế. Bỏ sót một chuỗi là có thể bỏ sót đối tượng hoặc thông điệp. (Bài tập chương 11, sách Gomaa, Software Modeling and Design.)</p></div>"
         }
       ]
     }

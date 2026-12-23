@@ -47,3 +47,25 @@ it('thêm trường …En, giữ nguyên trường cũ, bỏ qua câu đã song 
 it('thiếu tệp hoặc slug lạ ⇒ trả y nguyên, không ném lỗi', () => {
   for (const s of ['chua-co', '../linux', '']) { const k = khoa(s); assert.equal(themMoTaEn(k), k); }
 });
+
+it('tên "EN|||VI" có nửa EN còn tiếng Việt: thay nửa EN, giữ nửa VI; tên khác để nguyên', () => {
+  const xau = '📑 Session 4 — Tiết 1:|||📑 Buổi 4 — Tiết 1:', tot = 'Chapter 1|||Chương 1';
+  fs.writeFileSync(path.join(process.env.COURSES_EN_DIR!, 'nhat.json'), JSON.stringify({ [bamCau(xau)]: '📑 Session 4 — Period 1' })); xoaDemMoTaEn();
+  const k = { slug: 'nhat', title: tot, sections: [{ title: xau, lessons: [{ title: xau }, { title: tot }, { title: 'Chỉ tiếng Việt' }] }] };
+  for (const en of [false, true]) {
+    const r = themMoTaEn(k, en);
+    assert.equal(r.sections[0].title, '📑 Session 4 — Period 1|||📑 Buổi 4 — Tiết 1:');
+    assert.deepEqual(r.sections[0].lessons.map((l) => l.title), [r.sections[0].title, tot, 'Chỉ tiếng Việt']);
+    assert.equal(r.title, tot);
+  }
+  assert.equal(k.sections[0].title, xau, 'không sửa dữ liệu gốc');
+  assert.deepEqual(moTaBaiEn('nhat', null, xau), { title: '📑 Session 4 — Period 1|||📑 Buổi 4 — Tiết 1:' });
+  assert.deepEqual(moTaBaiEn('nhat', null, tot), {});
+});
+
+it('tệp dịch thật: mọi giá trị là tiếng Anh sạch, không dấu |||, không còn dấu che', () => {
+  const dir = path.resolve('content/courses-en');
+  for (const f of fs.readdirSync(dir)) for (const v of Object.values(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Record<string, string>)) {
+    assert.ok(typeof v === 'string' && v.trim() && !/\|\|\||⟦|⟧/.test(v), `${f}: ${v}`);
+  }
+});

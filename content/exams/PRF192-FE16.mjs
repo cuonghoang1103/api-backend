@@ -400,7 +400,7 @@ export default {
               "text": "=|||="
             },
             {
-              "text": "|||||||"
+              "text": "&#124;&#124;|||&#124;&#124;"
             },
             {
               "text": "==|||=="
@@ -902,9 +902,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>swap&#39;s second parameter is int*, but the call swap(x, y) passes plain int y (not &amp;y). Typical C compilers only warn (&quot;makes pointer from integer without a cast&quot;) and still build; at runtime *b dereferences address 10 (y&#39;s value used as a pointer), an invalid memory access that crashes the program.</p></div><div class=\"ml-vi\"><p>Tham số thứ hai của swap là int*, nhưng lời gọi swap(x, y) truyền y kiểu int thường (không phải &amp;y). Trình biên dịch C điển hình chỉ cảnh báo (&quot;makes pointer from integer without a cast&quot;) rồi vẫn build được; lúc chạy, *b sẽ giải tham chiếu địa chỉ 10 (giá trị của y bị dùng như con trỏ), truy cập bộ nhớ không hợp lệ khiến chương trình bị lỗi (crash).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The second parameter needs an address (int *), but the call passes the value y. A current C compiler reports an error for this. An older compiler may only warn, and then the program usually crashes. The right call is swap(&amp;x, &amp;y) with two pointers.</p></div><div class=\"ml-vi\"><p>Tham số thứ hai cần địa chỉ (int *), nhưng lời gọi lại đưa giá trị y. Trình biên dịch C hiện nay báo lỗi chỗ này. Trình biên dịch cũ có thể chỉ cảnh báo, rồi chương trình thường bị sập lúc chạy. Cách gọi đúng là swap(&amp;x, &amp;y) với hai tham số con trỏ.</p></div>"
         },
         {
           "kind": "MCQ",

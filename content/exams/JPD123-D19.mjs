@@ -295,7 +295,7 @@ export default {
               "text": "きれいなです|||きれいなです"
             },
             {
-              "text": "きれいじゃありません|||きれいじゃありません"
+              "text": "きれじゃありません|||きれじゃありません"
             },
             {
               "text": "きれくないです|||きれくないです"
@@ -304,13 +304,13 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>あまり + negative is the pattern (&quot;not very...&quot;). きれい is a na-adjective, so its negative is きれいじゃありません. きれいなです and きれくないです are ungrammatical forms. NOTE: options A and C are transcribed identically in the source image (both read &quot;きれいじゃありません&quot;) — this appears to be a duplication error in the original exam; the marked correct answer is A, and the grammar is unambiguous regardless of which lettered option carries the text.</p></div><div class=\"ml-vi\"><p>Mẫu あまり + phủ định (&quot;không...lắm&quot;). きれい là tính từ đuôi な nên dạng phủ định là きれいじゃありません. きれいなです và きれくないです là dạng sai ngữ pháp. LƯU Ý: đáp án A và C trong ảnh gốc được ghi giống hệt nhau (đều là &quot;きれいじゃありません&quot;) — có vẻ là lỗi trùng lặp của đề gốc; đáp án được đánh dấu đúng là A, và về ngữ pháp thì đáp án đúng không đổi dù nằm ở chữ cái nào.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>あまり + negative is the pattern (&quot;not very...&quot;). きれい is a na-adjective, so its negative is きれいじゃありません. きれいなです and きれくないです are ungrammatical forms. </p></div><div class=\"ml-vi\"><p>Mẫu あまり + phủ định (&quot;không...lắm&quot;). きれい là tính từ đuôi な nên dạng phủ định là きれいじゃありません. きれいなです và きれくないです là dạng sai ngữ pháp. </p></div>"
         },
         {
           "kind": "MCQ",
           "points": 0.3333,
           "prompt": "<div class=\"ml-en\"><p>Choose the appropriate answer among A, B, C, D to fill in the blank<br/>日本の 食べ物で すしが( )すきです。</p></div><div class=\"ml-vi\"><p>Chọn trong A, B, C, D đáp án thích hợp để điền vào chỗ trống<br/>日本の 食べ物で すしが( )すきです。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D19/q13.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D19/q14.png",
           "options": [
             {
               "text": "いちばん|||いちばん"
@@ -334,7 +334,7 @@ export default {
           "kind": "MCQ",
           "points": 0.3333,
           "prompt": "<div class=\"ml-en\"><p>Choose the appropriate answer among A, B, C, D to fill in the blank<br/>やまへ しゃしんを( )に行きます。</p></div><div class=\"ml-vi\"><p>Chọn trong A, B, C, D đáp án thích hợp để điền vào chỗ trống<br/>やまへ しゃしんを( )に行きます。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D19/q14.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D19/q15.png",
           "options": [
             {
               "text": "とり|||とり"
@@ -358,7 +358,7 @@ export default {
           "kind": "MCQ",
           "points": 0.3333,
           "prompt": "<div class=\"ml-en\"><p>Choose the appropriate answer among A, B, C, D to fill in the blank<br/>A「もう、あさごはんを 食べましたか。」<br/>B「いいえ、( )。」</p></div><div class=\"ml-vi\"><p>Chọn trong A, B, C, D đáp án thích hợp để điền vào chỗ trống<br/>A「もう、あさごはんを 食べましたか。」<br/>B「いいえ、( )。」</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D19/q15.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D19/q13.png",
           "options": [
             {
               "text": "たべません|||たべません"
@@ -566,9 +566,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>B replies about places (どこも 行きませんでした, &quot;didn&#39;t go anywhere&quot;), so A must ask about a destination with 行きました: どこへ 行きましたか (&quot;where did you go?&quot;). どこかへ (&quot;somewhere&quot;) normally pairs with a yes/no-style question, not this open &quot;where&quot; question matched by どこも in the reply; なにか/なにを ask about things, not places.</p></div><div class=\"ml-vi\"><p>B trả lời về địa điểm (どこも 行きませんでした, &quot;không đi đâu cả&quot;), nên A phải hỏi về nơi đến với 行きました: どこへ 行きましたか (&quot;đã đi đâu vậy?&quot;). どこかへ (&quot;đi đâu đó&quot;) thường đi với câu hỏi dạng có/không, không khớp với câu hỏi mở này (khớp với どこも trong câu trả lời); なにか/なにを hỏi về vật, không phải nơi chốn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>B answers いいえ, so A asked a yes/no question: &quot;Did you go somewhere last weekend?&quot; That needs どこかへ (somewhere). どこへ asks &quot;where to?&quot;, and nobody answers that with いいえ.</p></div><div class=\"ml-vi\"><p>B trả lời いいえ, nên A hỏi câu có/không: &quot;Cuối tuần trước bạn có đi đâu không?&quot;. Vì vậy cần どこかへ (đâu đó). どこへ hỏi &quot;đi đâu?&quot;, không ai đáp bằng いいえ.</p></div>"
         },
         {
           "kind": "MCQ",

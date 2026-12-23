@@ -64,7 +64,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The term &#39;knowledge economy&#39; was first officially introduced into Party documents at the 9th Congress (April 2001), tied to forecasts about science and technology making breakthrough leaps in the early 21st century. Note: the source screenshot showed a prior test-taker&#39;s session with C (8th Congress) pre-checked, but independent verification points to D.</p></div><div class=\"ml-vi\"><p>Khái niệm &#39;kinh tế tri thức&#39; lần đầu được đưa chính thức vào văn kiện Đảng tại Đại hội IX (4/2001), gắn với dự báo khoa học công nghệ có bước tiến nhảy vọt trong bối cảnh quốc tế đầu thế kỷ XXI. Lưu ý: ảnh nguồn cho thấy một lượt làm bài trước đã tick C (Đại hội VIII), nhưng theo kiểm chứng độc lập đáp án đúng là D.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The term &#39;knowledge economy&#39; was first officially introduced into Party documents at the 9th Congress (April 2001), tied to forecasts about science and technology making breakthrough leaps in the early 21st century. </p></div><div class=\"ml-vi\"><p>Khái niệm &#39;kinh tế tri thức&#39; lần đầu được đưa chính thức vào văn kiện Đảng tại Đại hội IX (4/2001), gắn với dự báo khoa học công nghệ có bước tiến nhảy vọt trong bối cảnh quốc tế đầu thế kỷ XXI. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -348,7 +348,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The market economy is a high stage of development of the commodity economy; the textbook associates its formation and strong growth with capitalism. Note this framing is somewhat simplified; some views hold the market economy is not exclusive to capitalism, hence medium confidence.</p></div><div class=\"ml-vi\"><p>Kinh tế thị trường là trình độ phát triển cao của kinh tế hàng hoá; giáo trình gắn sự hình thành và phát triển mạnh mẽ của nó với chủ nghĩa tư bản. Lưu ý câu hỏi có phần đơn giản hoá; một số quan điểm cho rằng KTTT không phải sản phẩm riêng của CNTB, nên độ tin cậy ở mức trung bình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The market economy is a high stage of development of the commodity economy; the textbook associates its formation and strong growth with capitalism. </p></div><div class=\"ml-vi\"><p>Kinh tế thị trường là trình độ phát triển cao của kinh tế hàng hoá; giáo trình gắn sự hình thành và phát triển mạnh mẽ của nó với chủ nghĩa tư bản. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -538,7 +538,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>John Kay invented the flying shuttle in 1733, an important improvement to the handloom that helped drive the first industrial revolution in the textile industry. (Note: option D&#39;s death year for James Watt is given as 1891 in the source image, though historically it was 1819 — likely a typo in the original exam; kept as-is from the source.)</p></div><div class=\"ml-vi\"><p>John Kay phát minh ra con thoi bay (flying shuttle) năm 1733, một cải tiến quan trọng của khung dệt tay, góp phần thúc đẩy CMCN lần thứ nhất trong ngành dệt. (Ghi chú: năm mất của James Watt trong đáp án D ghi là 1891 theo đúng ảnh nguồn, dù thực tế lịch sử là 1819 — có thể là lỗi đánh máy của đề gốc, giữ nguyên như bản gốc.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>John Kay invented the flying shuttle in 1733, an important improvement to the handloom that helped drive the first industrial revolution in the textile industry. </p></div><div class=\"ml-vi\"><p>John Kay phát minh ra con thoi bay (flying shuttle) năm 1733, một cải tiến quan trọng của khung dệt tay, góp phần thúc đẩy CMCN lần thứ nhất trong ngành dệt. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1166,9 +1166,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The third industrial revolution (the computer/digital revolution) is generally dated by the textbook as beginning around 1969 and lasting until the end of the 20th century; many sources round this to &#39;the early 1970s&#39;. This question could be debated between the 1960s and 1970s markers depending on the source, so confidence is medium.</p></div><div class=\"ml-vi\"><p>CMCN lần thứ ba (cách mạng máy tính/số hoá) thường được giáo trình xác định mốc khởi đầu khoảng năm 1969, kéo dài đến cuối thế kỷ XX; nhiều tài liệu làm tròn mốc này về &#39;đầu thập niên 70&#39;. Đây là câu có thể gây tranh cãi giữa mốc thập niên 60 và 70 tùy nguồn, nên mức tin cậy ở mức trung bình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The slides date it from the early 1960s to the end of the 20th century. It brought semiconductors, computers and the Internet. (Course slides.)</p></div><div class=\"ml-vi\"><p>Slide ghi: bắt đầu từ khoảng những năm đầu thập niên 60 của thế kỷ XX tới cuối thế kỷ XX. Nó mang lại chất bán dẫn, máy tính và Internet. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

@@ -128,7 +128,7 @@ function PhongHoi({
       }
       ketThuc(p);
     } catch (e) {
-      toast.error(loiCua(e, 'Hội đồng AI chưa trả lời được.'));
+      toast.error(loiCua(e, locale === 'en' ? 'The AI panel could not answer.' : 'Hội đồng AI chưa trả lời được.'));
       try { setPhien((await duAnApi.layPhien(slug, phien.id)).data.data); } catch { /* giữ bản cũ */ }
     } finally {
       setNhap(''); setDangCham(false); setDangGui(false); dangChay.current = false;
@@ -137,12 +137,12 @@ function PhongHoi({
 
   const hoiLai = async () => {
     setDangGui(true);
-    try { ketThuc((await duAnApi.hoiLai(slug, phien.id)).data.data); } catch (e) { toast.error(loiCua(e, 'Chưa hỏi lại được.')); } finally { setDangGui(false); }
+    try { ketThuc((await duAnApi.hoiLai(slug, phien.id)).data.data); } catch (e) { toast.error(loiCua(e, locale === 'en' ? 'Could not ask again.' : 'Chưa hỏi lại được.')); } finally { setDangGui(false); }
   };
   const ketThucSom = async () => {
     if (!window.confirm(t.xacNhanKetThuc)) return;
     setDangGui(true); setDangCham(true);
-    try { ketThuc((await duAnApi.ketThuc(slug, phien.id)).data.data); } catch (e) { toast.error(loiCua(e, 'Chưa kết thúc được.')); } finally { setDangGui(false); setDangCham(false); }
+    try { ketThuc((await duAnApi.ketThuc(slug, phien.id)).data.data); } catch (e) { toast.error(loiCua(e, locale === 'en' ? 'Could not finish the session.' : 'Chưa kết thúc được.')); } finally { setDangGui(false); setDangCham(false); }
   };
 
   return (
@@ -234,7 +234,7 @@ export default function KhoiBaoVe({ slug, data, locale, taiLai }: {
       }
       setPhien(p);
       void taiLai();
-    } catch (e) { toast.error(loiCua(e, 'Chưa mở được phòng bảo vệ.')); } finally { setDangMo(false); setNhap(''); }
+    } catch (e) { toast.error(loiCua(e, locale === 'en' ? 'Could not open the defence room.' : 'Chưa mở được phòng bảo vệ.')); } finally { setDangMo(false); setNhap(''); }
   };
 
   const daCo = phien && phien.trangThai !== 'DANG_HOI';

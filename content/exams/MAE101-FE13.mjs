@@ -346,7 +346,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Find a parametric equation of the line which goes through $P(2,3,5)$ and is perpendicular to the plane $2x+4y+6z-7=0$.</p></div><div class=\"ml-vi\"><p>Tìm phương trình tham số của đường thẳng đi qua $P(2,3,5)$ và vuông góc với mặt phẳng $2x+4y+6z-7=0$.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D13/q17.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D13/q18.png",
           "options": [
             {
               "text": "$x=2+t,\\ y=3+2t,\\ z=5+3t$|||$x=2+t,\\ y=3+2t,\\ z=5+3t$"

@@ -82,7 +82,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Direct mapping maps each main-memory block to exactly one cache line — the simplest technique. NOTE: the source image marks D (None of the above), which is incorrect.</p></div><div class=\"ml-vi\"><p>Ánh xạ trực tiếp ánh xạ mỗi khối bộ nhớ chính vào đúng một dòng cache — kỹ thuật đơn giản nhất. LƯU Ý: ảnh gốc đánh dấu D (None of the above), điều này SAI.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Direct mapping maps each main-memory block to exactly one cache line — the simplest technique. </p></div><div class=\"ml-vi\"><p>Ánh xạ trực tiếp ánh xạ mỗi khối bộ nhớ chính vào đúng một dòng cache — kỹ thuật đơn giản nhất. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -170,9 +170,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>This describes a software interrupt (trap), which is indeed triggered by executing an instruction — true.</p></div><div class=\"ml-vi\"><p>Đây mô tả ngắt phần mềm (trap), thực sự được kích hoạt bởi việc thực thi một lệnh — đúng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>That sentence describes an exception: it comes from software and is provoked by the execution of an instruction, such as a division by zero. An interrupt comes from a hardware signal and can arrive at any time. (Course slides.)</p></div><div class=\"ml-vi\"><p>Câu đó mô tả exception: sinh ra từ phần mềm, do chạy một lệnh, ví dụ chia cho 0. Interrupt đến từ tín hiệu phần cứng và có thể xảy ra bất cứ lúc nào. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -279,26 +279,29 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>The System bus is made up of ______</p></div><div class=\"ml-vi\"><p>Bus hệ thống được tạo thành từ ______</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>The System bus is made up of ________</p></div><div class=\"ml-vi\"><p>Bus hệ thống được tạo thành từ ________</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CEA201/FE15/q13.png",
           "options": [
             {
-              "text": "Address bus|||Bus địa chỉ"
+              "text": "Control bus|||Bus điều khiển (Control bus)"
             },
             {
-              "text": "Control bus|||Bus điều khiển"
+              "text": "Address bus|||Bus địa chỉ (Address bus)"
             },
             {
-              "text": "Control bus, Data bus and Address bus|||Bus điều khiển, Bus dữ liệu và Bus địa chỉ"
+              "text": "Both Control bus and Address bus|||Cả bus điều khiển và bus địa chỉ"
             },
             {
-              "text": "Both Control bus and Data bus|||Cả Bus điều khiển và Bus dữ liệu"
+              "text": "Control bus, Data bus and Address bus|||Bus điều khiển, bus dữ liệu và bus địa chỉ"
+            },
+            {
+              "text": "Data bus|||Bus dữ liệu (Data bus)"
             }
           ],
           "correctIndexes": [
-            2
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The system bus comprises the data bus, address bus, and control bus. (Option D text was truncated in the image.)</p></div><div class=\"ml-vi\"><p>Bus hệ thống gồm bus dữ liệu, bus địa chỉ và bus điều khiển. (Chữ của phương án D bị cắt trong ảnh.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The system bus consists of control bus, data bus, and address bus.</p><p>The picture of this question is cut off. The missing text comes from paper FE-D16, question 47, which is the same question.</p></div><div class=\"ml-vi\"><p>Bus hệ thống gồm bus điều khiển, bus dữ liệu và bus địa chỉ.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề FE-D16, câu 47, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -544,7 +547,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The IR holds the instruction currently being executed. (Option D text was truncated in the image.)</p></div><div class=\"ml-vi\"><p>IR giữ lệnh đang được thực thi. (Chữ của phương án D bị cắt trong ảnh.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The IR holds the instruction currently being executed.</p></div><div class=\"ml-vi\"><p>IR giữ lệnh đang được thực thi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -553,25 +556,25 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CEA201/FE15/q25.png",
           "options": [
             {
-              "text": "It increases the disk storage capacity and availability|||Nó tăng dung lượng lưu trữ đĩa và tính sẵn sàng"
+              "text": "It increases the processor speed|||Tăng tốc độ bộ xử lý"
             },
             {
-              "text": "It increases the disk storage capacity|||Nó tăng dung lượng lưu trữ đĩa"
+              "text": "It increases the disk storage capacity|||Tăng dung lượng lưu trữ đĩa"
             },
             {
-              "text": "It increases operating speed|||Nó tăng tốc độ hoạt động"
+              "text": "It increases the disk storage capacity and availability|||Tăng dung lượng lưu trữ đĩa và độ sẵn sàng"
             },
             {
-              "text": "(truncated in image)|||(bị cắt trong ảnh)"
+              "text": "It increases operating system efficiency|||Tăng hiệu quả hệ điều hành"
             },
             {
-              "text": "(truncated in image)|||(bị cắt trong ảnh)"
+              "text": "It decreases operating system efficiency|||Giảm hiệu quả hệ điều hành"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>RAID uses multiple disks to increase both storage capacity and availability (redundancy). NOTE: options C-E were truncated in the image.</p></div><div class=\"ml-vi\"><p>RAID dùng nhiều đĩa để tăng cả dung lượng lưu trữ lẫn tính sẵn sàng (dự phòng). LƯU Ý: các phương án C-E bị cắt trong ảnh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>RAID increases disk storage capacity/performance and data availability (redundancy).</p><p>The picture of this question is cut off. The missing text comes from paper FE-D16, question 30, which is the same question.</p></div><div class=\"ml-vi\"><p>RAID tăng dung lượng/hiệu năng lưu trữ đĩa và độ sẵn sàng của dữ liệu (dư thừa dữ liệu).</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề FE-D16, câu 30, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

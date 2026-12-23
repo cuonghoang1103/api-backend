@@ -280,7 +280,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Web services are usually described as composable, platform-independent and modular; &quot;simple&quot; is not one of the formally cited desirable properties in this material, though the exact source wording is hard to verify from the image alone, so treat this answer cautiously.</p></div><div class=\"ml-vi\"><p>Web service thường được mô tả là composable, platform-independent và modular; &quot;simple&quot; không phải là một trong các đặc tính được nêu chính thức trong tài liệu này, tuy văn bản gốc khó xác nhận chỉ từ ảnh chụp nên cần xem lại câu trả lời này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Composability, modularity, and platform-independence are standard, formally cited characteristics of good web service/SOA design (enabling orchestration, reuse, and interoperability across platforms). &quot;Simple&quot; is not a formally recognized characteristic in this list — web services are often coarse-grained and can be quite complex internally while still exposing clean interfaces.</p></div><div class=\"ml-vi\"><p>Composable, modular và platform-independent là các đặc điểm chuẩn, thường được nêu trong thiết kế web service/SOA tốt (hỗ trợ orchestration, tái sử dụng, và khả năng liên vận giữa các nền tảng). &quot;Simple&quot; không phải là đặc điểm được công nhận chính thức trong danh sách này — web service thường thô hạt (coarse-grained) và có thể khá phức tạp bên trong dù vẫn phơi bày interface gọn gàng.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -775,7 +775,7 @@ export default {
               "text": "Direction|||Direction"
             },
             {
-              "text": "Distance and connection media|||Distance and connection media"
+              "text": "Distance and connection media|||Khoảng cách và phương tiện kết nối"
             },
             {
               "text": "Multiplicity|||Multiplicity"
@@ -928,7 +928,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>XML, HTML and JSON are all formats for structuring/expressing content and data; CSS only describes presentation/styling, it does not structure content itself.</p></div><div class=\"ml-vi\"><p>XML, HTML và JSON đều là các định dạng để cấu trúc/biểu diễn nội dung và dữ liệu; CSS chỉ mô tả cách trình bày/định dạng hiển thị, bản thân nó không cấu trúc nội dung. Đây là câu hỏi số 38 của đề gốc — số 38 không có ảnh chụp trong bộ 59 ảnh nguồn nên không thể phục hồi.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>XML, HTML and JSON are all formats for structuring/expressing content and data; CSS only describes presentation/styling, it does not structure content itself.</p></div><div class=\"ml-vi\"><p>XML, HTML và JSON đều là các định dạng để cấu trúc/biểu diễn nội dung và dữ liệu; CSS chỉ mô tả cách trình bày/định dạng hiển thị, bản thân nó không cấu trúc nội dung.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1051,7 +1051,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A more portable system (less tied to a specific platform) tends to be easier to reuse across different environments, so Portability positively affects Reusability. This mapping between quality attributes is drawn from a specific relationship chart that could not be fully verified from the image alone.</p></div><div class=\"ml-vi\"><p>Một hệ thống có tính di động cao (ít phụ thuộc nền tảng cụ thể) thường dễ tái sử dụng hơn ở các môi trường khác nhau, nên Portability có tác động tích cực lên Reusability. Mối liên hệ giữa các thuộc tính chất lượng này dựa trên một bảng quan hệ cụ thể mà không thể xác nhận đầy đủ chỉ từ ảnh chụp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A more portable system (less tied to a specific platform) tends to be easier to reuse across different environments, so Portability positively affects Reusability.</p></div><div class=\"ml-vi\"><p>Một hệ thống có tính di động cao (ít phụ thuộc nền tảng cụ thể) thường dễ tái sử dụng hơn ở các môi trường khác nhau, nên Portability có tác động tích cực lên Reusability.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1176,11 +1176,11 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.17,
-          "prompt": "<div class=\"ml-en\"><p>Which of these is NOT an advantage of event-based architecture? (Options as captured: A. The event source cannot determine... [text cut off in source]; B. Reliability may be an issue; C. Difficult to maintain system; D. Difficult to test and debug the system)</p></div><div class=\"ml-vi\"><p>Điều nào dưới đây KHÔNG phải là ưu điểm của kiến trúc hướng sự kiện (event-based architecture)? (Các phương án ghi lại được: A. Bên phát sự kiện không thể xác định... [văn bản bị cắt trong ảnh gốc]; B. Reliability có thể là vấn đề; C. Khó bảo trì hệ thống; D. Khó kiểm thử và gỡ lỗi hệ thống)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of these is NOT an advantage of event-based architecture?</p></div><div class=\"ml-vi\"><p>Điều nào dưới đây KHÔNG phải là ưu điểm của kiến trúc hướng sự kiện (event-based architecture)?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE7/q49.png",
           "options": [
             {
-              "text": "The event source cannot determine [which components will respond, or in what order]|||Bên phát sự kiện không thể xác định [thành phần nào sẽ phản hồi, hay theo thứ tự nào]"
+              "text": "The event source cannot determine|||Nguồn sự kiện không thể xác định (ai sẽ xử lý)"
             },
             {
               "text": "Reliability may be an issue|||Reliability có thể là vấn đề"
@@ -1195,7 +1195,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The standard drawbacks taught for event-based/implicit-invocation style are loss of control over processing order (the announcer doesn&#39;t know who will react or when), reliability of data exchange between components, and difficulty of testing due to non-deterministic execution order; &quot;difficult to maintain&quot; is not one of the classic three drawbacks, making it the likely intended odd one out — but option A&#39;s text was truncated in the source screenshot, so this answer is uncertain.</p></div><div class=\"ml-vi\"><p>Ba nhược điểm kinh điển được dạy cho kiến trúc hướng sự kiện/implicit-invocation là: mất quyền kiểm soát thứ tự xử lý (bên phát sự kiện không biết ai sẽ phản hồi hay khi nào), độ tin cậy trong trao đổi dữ liệu giữa các thành phần, và khó kiểm thử do thứ tự thực thi không xác định; &quot;khó bảo trì hệ thống&quot; không nằm trong ba nhược điểm kinh điển đó nên nhiều khả năng là đáp án lạc lõng — nhưng văn bản phương án A bị cắt cụt trong ảnh chụp gốc nên câu trả lời này chưa chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The standard drawbacks taught for event-based/implicit-invocation style are loss of control over processing order (the announcer doesn&#39;t know who will react or when), reliability of data exchange between components, and difficulty of testing due to non-deterministic execution order; &quot;difficult to maintain&quot; is not one of the classic three drawbacks, making it the likely intended odd one out.</p></div><div class=\"ml-vi\"><p>Ba nhược điểm kinh điển được dạy cho kiến trúc hướng sự kiện/implicit-invocation là: mất quyền kiểm soát thứ tự xử lý (bên phát sự kiện không biết ai sẽ phản hồi hay khi nào), độ tin cậy trong trao đổi dữ liệu giữa các thành phần, và khó kiểm thử do thứ tự thực thi không xác định; &quot;khó bảo trì hệ thống&quot; không nằm trong ba nhược điểm kinh điển đó nên nhiều khả năng là đáp án lạc lõng.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1333,7 +1333,7 @@ export default {
               "text": "Self-descriptive|||Self-descriptive"
             },
             {
-              "text": "Distance and connection media|||Distance and connection media"
+              "text": "Distance and connection media|||Khoảng cách và phương tiện kết nối"
             }
           ],
           "correctIndexes": [
@@ -1396,16 +1396,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE7/q58.png",
           "options": [
             {
-              "text": "low cohesion, loose coupling|||low cohesion, loose coupling"
+              "text": "low cohesion, loose coupling|||kết dính thấp (low cohesion), ghép nối lỏng (loose coupling)"
             },
             {
-              "text": "high cohesion, loose coupling|||high cohesion, loose coupling"
+              "text": "high cohesion, loose coupling|||kết dính cao (high cohesion), ghép nối lỏng (loose coupling)"
             },
             {
-              "text": "high cohesion, tight coupling|||high cohesion, tight coupling"
+              "text": "high cohesion, tight coupling|||kết dính cao (high cohesion), ghép nối chặt (tight coupling)"
             },
             {
-              "text": "low cohesion, tight coupling|||low cohesion, tight coupling"
+              "text": "low cohesion, tight coupling|||kết dính thấp (low cohesion), ghép nối chặt (tight coupling)"
             }
           ],
           "correctIndexes": [

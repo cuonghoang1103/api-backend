@@ -6,6 +6,7 @@
  * Slot9,10_Hooks.pptx. Spliced into Chapter 8 before its quiz; existing
  * 8.1 / 8.2 lessons untouched.
  */
+import { labEmbed } from '../../_labs.mjs';
 import { walk, walkHead, bi, books } from './_slides.mjs';
 
 const REF = '?ref=%2Fcourses%2Ffront-end-web-development-with-react%2Flearn&reflabel=FER202';
@@ -401,6 +402,8 @@ const EX13 = {
   <span class="hljs-keyword">if</span> (loading) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Loading…<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>;
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>{posts.map(p =&gt; <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">key</span>=<span class="hljs-string">{p.id}</span>&gt;</span>{p.title}<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>)}<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span></span>;
 }</code></pre>
+<p>The same shape, step by step, with a chat room instead of <code>fetch</code>. Compare the first two tabs: with <code>[]</code> the screen changes but the effect does not follow.</p>
+${labEmbed('dev-lab', 'effect', 'deps', 'en', 'when the effect and its cleanup run')}
 <div class="pitfall"><b>Trap:</b> put <code>userId</code> in the dependency array or the list never updates when the prop changes. The <code>active</code> flag in cleanup prevents a slow earlier response from overwriting a newer one (a race).</div><h3>The other three tasks of the handout (Countdown Timer · Window Resize · Form Validation)</h3><p>Same rule for all of them: the dependency array lists every value the effect reads, and whatever the effect starts (interval, listener) must be undone in the cleanup. All code below was run for real.</p><h4>2) Countdown Timer</h4><pre><code class="language-javascript">import { useState, useEffect } from 'react';
 
 function CountdownTimer({ initialValue }) {
@@ -504,6 +507,8 @@ export default function App() {
   <span class="hljs-keyword">if</span> (loading) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Đang tải…<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>;
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>{posts.map(p =&gt; <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">key</span>=<span class="hljs-string">{p.id}</span>&gt;</span>{p.title}<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>)}<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span></span>;
 }</code></pre>
+<p>Cùng khuôn đó theo từng bước, với một phòng chat thay cho <code>fetch</code>. So hai thẻ đầu: với <code>[]</code> màn hình đổi mà effect không đổi theo.</p>
+${labEmbed('dev-lab', 'effect', 'deps', 'vi', 'effect và cleanup chạy lúc nào')}
 <div class="pitfall"><b>Bẫy:</b> đưa <code>userId</code> vào mảng phụ thuộc, nếu không danh sách không cập nhật khi prop đổi. Cờ <code>active</code> trong cleanup ngăn một response cũ về chậm ghi đè response mới (race).</div><h3>Ba bài còn lại của đề trường (Countdown Timer · Window Resize · Form Validation)</h3><p>Cùng một luật cho cả ba: mảng dependency liệt kê mọi giá trị effect đọc, và thứ gì effect bật lên (interval, listener) phải được tắt trong cleanup. Mọi code dưới đây đã chạy thật.</p><h4>2) Countdown Timer — đếm ngược</h4><pre><code class="language-javascript">import { useState, useEffect } from 'react';
 
 function CountdownTimer({ initialValue }) {

@@ -49,16 +49,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q2.png",
           "options": [
             {
-              "text": "COMET is a linear software development method focusing mainly on coding and testing phases.|||COMET is a linear software development method focusing mainly on coding and testing phases."
+              "text": "COMET is a linear software development method focusing mainly on coding and testing phases.|||COMET là phương pháp phát triển phần mềm tuyến tính, tập trung chủ yếu vào giai đoạn viết mã và kiểm thử."
             },
             {
-              "text": "COMET is an iterative, use case-driven, and object-oriented method that addresses requirements, analysis, and design modeling phases.|||COMET is an iterative, use case-driven, and object-oriented method that addresses requirements, analysis, and design modeling phases."
+              "text": "COMET is an iterative, use case-driven, and object-oriented method that addresses requirements, analysis, and design modeling phases.|||COMET là phương pháp lặp, dựa trên use case và hướng đối tượng, bao gồm các giai đoạn mô hình hoá yêu cầu, phân tích và thiết kế."
             },
             {
-              "text": "COMET focuses only on functional testing and user interface design.|||COMET focuses only on functional testing and user interface design."
+              "text": "COMET focuses only on functional testing and user interface design.|||COMET chỉ tập trung vào kiểm thử chức năng và thiết kế giao diện người dùng."
             },
             {
-              "text": "COMET is a UML-free approach that emphasizes documentation over modeling.|||COMET is a UML-free approach that emphasizes documentation over modeling."
+              "text": "COMET is a UML-free approach that emphasizes documentation over modeling.|||COMET là cách tiếp cận không dùng UML, coi trọng tài liệu hơn mô hình hoá."
             }
           ],
           "correctIndexes": [
@@ -76,13 +76,13 @@ export default {
               "text": "A textual programming language|||A textual programming language"
             },
             {
-              "text": "A standard modeling notation across the development lifecycle|||A standard modeling notation across the development lifecycle"
+              "text": "A standard modeling notation across the development lifecycle|||Một ký hiệu mô hình hoá chuẩn dùng trong suốt vòng đời phát triển"
             },
             {
-              "text": "A specific method for database optimization|||A specific method for database optimization"
+              "text": "A specific method for database optimization|||Một phương pháp riêng để tối ưu cơ sở dữ liệu"
             },
             {
-              "text": "A GUI framework for Java|||A GUI framework for Java"
+              "text": "A GUI framework for Java|||Một framework GUI cho Java"
             }
           ],
           "correctIndexes": [
@@ -151,7 +151,7 @@ export default {
               "text": "An attribute of a class|||An attribute of a class"
             },
             {
-              "text": "A concurrent object, process, thread, or task|||A concurrent object, process, thread, or task"
+              "text": "A concurrent object, process, thread, or task|||Một đối tượng đồng thời, tiến trình, luồng hoặc task"
             },
             {
               "text": "A single-threaded method|||A single-threaded method"
@@ -175,10 +175,10 @@ export default {
               "text": "Integration testing|||Integration testing"
             },
             {
-              "text": "Testing with knowledge of the system internals|||Testing with knowledge of the system internals"
+              "text": "Testing with knowledge of the system internals|||Kiểm thử có hiểu biết về nội bộ hệ thống"
             },
             {
-              "text": "Testing without knowledge of the software internals|||Testing without knowledge of the software internals"
+              "text": "Testing without knowledge of the software internals|||Kiểm thử không có hiểu biết về nội bộ phần mềm"
             }
           ],
           "correctIndexes": [
@@ -193,16 +193,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q8.png",
           "options": [
             {
-              "text": "Composition uses hollow diamond, aggregation uses solid diamond|||Composition uses hollow diamond, aggregation uses solid diamond"
+              "text": "Composition uses hollow diamond, aggregation uses solid diamond|||Composition dùng hình thoi rỗng, aggregation dùng hình thoi đặc"
             },
             {
-              "text": "Composition is a stronger form of aggregation where parts cannot exist independently|||Composition is a stronger form of aggregation where parts cannot exist independently"
+              "text": "Composition is a stronger form of aggregation where parts cannot exist independently|||Composition là dạng mạnh hơn của aggregation, trong đó các phần không thể tồn tại độc lập"
             },
             {
-              "text": "Composition represents inheritance while aggregation represents association|||Composition represents inheritance while aggregation represents association"
+              "text": "Composition represents inheritance while aggregation represents association|||Composition thể hiện kế thừa còn aggregation thể hiện liên kết (association)"
             },
             {
-              "text": "Composition and aggregation are identical|||Composition and aggregation are identical"
+              "text": "Composition and aggregation are identical|||Composition và aggregation giống hệt nhau"
             }
           ],
           "correctIndexes": [
@@ -241,16 +241,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q10.png",
           "options": [
             {
-              "text": "It contains multiple active objects with independent control flows.|||It contains multiple active objects with independent control flows."
+              "text": "It contains multiple active objects with independent control flows.|||Nó chứa nhiều đối tượng chủ động có luồng điều khiển độc lập."
             },
             {
-              "text": "It contains passive objects and supports a single thread of control|||It contains passive objects and supports a single thread of control"
+              "text": "It contains passive objects and supports a single thread of control|||Nó chứa các đối tượng bị động và hỗ trợ một luồng điều khiển duy nhất"
             },
             {
-              "text": "It can execute operations asynchronously.|||It can execute operations asynchronously."
+              "text": "It can execute operations asynchronously.|||Nó có thể thực hiện các thao tác bất đồng bộ."
             },
             {
-              "text": "It allows simultaneous method invocations on multiple objects.|||It allows simultaneous method invocations on multiple objects."
+              "text": "It allows simultaneous method invocations on multiple objects.|||Nó cho phép gọi phương thức đồng thời trên nhiều đối tượng."
             }
           ],
           "correctIndexes": [
@@ -265,16 +265,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q11.png",
           "options": [
             {
-              "text": "A graphical or textual description of the software.|||A graphical or textual description of the software."
+              "text": "A graphical or textual description of the software.|||Một mô tả bằng hình vẽ hoặc văn bản của phần mềm."
             },
             {
-              "text": "A fundamental idea that can be applied to designing a system|||A fundamental idea that can be applied to designing a system"
+              "text": "A fundamental idea that can be applied to designing a system|||Một ý tưởng nền tảng có thể áp dụng khi thiết kế một hệ thống."
             },
             {
-              "text": "A systematic approach for producing a design|||A systematic approach for producing a design"
+              "text": "A systematic approach for producing a design|||Một cách tiếp cận có hệ thống để tạo ra một thiết kế."
             },
             {
-              "text": "An overall plan and direction for developing a design|||An overall plan and direction for developing a design"
+              "text": "An overall plan and direction for developing a design|||Một kế hoạch và định hướng tổng thể để phát triển một thiết kế."
             }
           ],
           "correctIndexes": [
@@ -337,13 +337,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q14.png",
           "options": [
             {
-              "text": "Developing use case models|||Developing use case models"
+              "text": "Developing use case models|||Xây dựng use case model"
             },
             {
-              "text": "Developing data flow and entity-relationship diagrams|||Developing data flow and entity-relationship diagrams"
+              "text": "Developing data flow and entity-relationship diagrams|||Xây dựng data flow diagram và entity-relationship diagram"
             },
             {
-              "text": "Developing static and dynamic models|||Developing static and dynamic models"
+              "text": "Developing static and dynamic models|||Xây dựng static model và dynamic model"
             },
             {
               "text": "Developing software architectures|||Developing software architectures"
@@ -403,16 +403,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q17.png",
           "options": [
             {
-              "text": "Transparent box, detailing internal workings|||Transparent box, detailing internal workings"
+              "text": "Transparent box, detailing internal workings|||Hộp trong suốt, nêu chi tiết hoạt động bên trong"
             },
             {
-              "text": "Hybrid box, focusing on both internal and external interactions|||Hybrid box, focusing on both internal and external interactions"
+              "text": "Hybrid box, focusing on both internal and external interactions|||Hộp lai, xét cả tương tác bên trong lẫn bên ngoài"
             },
             {
-              "text": "Black box, focusing on inputs and responses|||Black box, focusing on inputs and responses"
+              "text": "Black box, focusing on inputs and responses|||Hộp đen, chỉ xét đầu vào và phản hồi"
             },
             {
-              "text": "Testing the final system|||Testing the final system"
+              "text": "Testing the final system|||Kiểm thử hệ thống cuối cùng"
             }
           ],
           "correctIndexes": [
@@ -454,7 +454,7 @@ export default {
               "text": "A detailed code implementation|||A detailed code implementation"
             },
             {
-              "text": "Arrangement of multiple components to form a system|||Arrangement of multiple components to form a system"
+              "text": "Arrangement of multiple components to form a system|||Cách sắp xếp nhiều thành phần để tạo thành một hệ thống"
             },
             {
               "text": "A simple database schema|||A simple database schema"
@@ -475,16 +475,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q20.png",
           "options": [
             {
-              "text": "A weak form of a generalization/specialization hierarchy|||A weak form of a generalization/specialization hierarchy"
+              "text": "A weak form of a generalization/specialization hierarchy|||Một dạng yếu của cây phân cấp tổng quát hóa/chuyên biệt hóa"
             },
             {
-              "text": "A strong form of a generalization/specialization hierarchy|||A strong form of a generalization/specialization hierarchy"
+              "text": "A strong form of a generalization/specialization hierarchy|||Một dạng mạnh của cây phân cấp tổng quát hóa/chuyên biệt hóa"
             },
             {
-              "text": "A weak form of a whole/part relationship|||A weak form of a whole/part relationship"
+              "text": "A weak form of a whole/part relationship|||Một dạng yếu của quan hệ toàn thể/bộ phận"
             },
             {
-              "text": "A strong form of a whole/part relationship|||A strong form of a whole/part relationship"
+              "text": "A strong form of a whole/part relationship|||Một dạng mạnh của quan hệ toàn thể/bộ phận"
             }
           ],
           "correctIndexes": [
@@ -547,16 +547,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q23.png",
           "options": [
             {
-              "text": "A solid line joining two class boxes|||A solid line joining two class boxes"
+              "text": "A solid line joining two class boxes|||Một đường thẳng liền nối hai hộp lớp"
             },
             {
-              "text": "A dashed line joining two class boxes|||A dashed line joining two class boxes"
+              "text": "A dashed line joining two class boxes|||Một đường đứt nét nối hai hộp lớp"
             },
             {
-              "text": "A diamond touching the upper class box|||A diamond touching the upper class box"
+              "text": "A diamond touching the upper class box|||Một hình thoi chạm vào hộp lớp phía trên"
             },
             {
-              "text": "An arrowhead touching the upper class box|||An arrowhead touching the upper class box"
+              "text": "An arrowhead touching the upper class box|||Một đầu mũi tên chạm vào hộp lớp phía trên"
             }
           ],
           "correctIndexes": [
@@ -574,19 +574,19 @@ export default {
               "text": "A manager object|||A manager object"
             },
             {
-              "text": "An object that makes decisions based on a state machine|||An object that makes decisions based on a state machine"
+              "text": "An object that makes decisions based on a state machine|||Một đối tượng ra quyết định dựa trên một state machine"
             },
             {
               "text": "A decision-making object|||A decision-making object"
             },
             {
-              "text": "An object that decides which entity object to interact with|||An object that decides which entity object to interact with"
+              "text": "An object that decides which entity object to interact with|||Một đối tượng quyết định sẽ tương tác với entity object nào"
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>In COMET, a coordinator object is a control object that decides which entity objects to interact with (coordinating actions among them), without itself having complex state-dependent behavior driven by a statechart (that describes a state-dependent control object instead).</p></div><div class=\"ml-vi\"><p>Trong COMET, coordinator object là một control object quyết định tương tác với entity object nào (điều phối hành động giữa chúng), bản thân nó không có hành vi phức tạp phụ thuộc trạng thái theo statechart (đó là mô tả của state-dependent control object).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A coordinator object is an overall decision maker that decides the order of work for other objects, without a state machine. An object that decides by a state machine is a state-dependent control object. (Gomaa, Software Modeling and Design, chapter 8 exercises.)</p></div><div class=\"ml-vi\"><p>Coordinator object là đối tượng ra quyết định chung, sắp thứ tự việc cho các đối tượng khác mà không cần máy trạng thái. Đối tượng quyết định theo máy trạng thái là state-dependent control object. (Bài tập chương 8, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -598,13 +598,13 @@ export default {
               "text": "To represent the static structure of a system&#39;s classes and their relationships|||To represent the static structure of a system&#39;s classes and their relationships"
             },
             {
-              "text": "To illustrate the organization of objects within a single classifier|||To illustrate the organization of objects within a single classifier"
+              "text": "To illustrate the organization of objects within a single classifier|||Để minh họa cách tổ chức các đối tượng bên trong một classifier duy nhất"
             },
             {
-              "text": "To depict the high-level functionality of a system|||To depict the high-level functionality of a system"
+              "text": "To depict the high-level functionality of a system|||Để mô tả chức năng tổng quan của hệ thống"
             },
             {
-              "text": "To show the dynamic behavior and interactions between objects or components|||To show the dynamic behavior and interactions between objects or components"
+              "text": "To show the dynamic behavior and interactions between objects or components|||Để thể hiện hành vi động và tương tác giữa các đối tượng hoặc thành phần"
             }
           ],
           "correctIndexes": [
@@ -667,16 +667,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q28.png",
           "options": [
             {
-              "text": "A recognizable situation that exists over an interval of time|||A recognizable situation that exists over an interval of time"
+              "text": "A recognizable situation that exists over an interval of time|||Một tình huống có thể nhận biết được, tồn tại trong một khoảng thời gian"
             },
             {
-              "text": "A condition that is True or False|||A condition that is True or False"
+              "text": "A condition that is True or False|||Một condition mang giá trị True hoặc False"
             },
             {
-              "text": "An input from the external environment|||An input from the external environment"
+              "text": "An input from the external environment|||Một đầu vào từ môi trường bên ngoài"
             },
             {
-              "text": "An output from the system|||An output from the system"
+              "text": "An output from the system|||Một đầu ra từ hệ thống"
             }
           ],
           "correctIndexes": [
@@ -691,16 +691,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q29.png",
           "options": [
             {
-              "text": "An occurrence at a point in time|||An occurrence at a point in time"
+              "text": "An occurrence at a point in time|||Một sự xảy ra tại một thời điểm"
             },
             {
-              "text": "A cause of a state transition|||A cause of a state transition"
+              "text": "A cause of a state transition|||Một nguyên nhân gây ra state transition"
             },
             {
-              "text": "An interval between two successive events|||An interval between two successive events"
+              "text": "An interval between two successive events|||Một khoảng thời gian giữa hai sự kiện liên tiếp"
             },
             {
-              "text": "A computation that executes as a result of a state transition|||A computation that executes as a result of a state transition"
+              "text": "A computation that executes as a result of a state transition|||Một tính toán thực thi như kết quả của một state transition"
             }
           ],
           "correctIndexes": [
@@ -715,16 +715,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q30.png",
           "options": [
             {
-              "text": "An action that is performed when the state is entered|||An action that is performed when the state is entered"
+              "text": "An action that is performed when the state is entered|||Một action được thực hiện khi trạng thái được vào (entered)"
             },
             {
-              "text": "An action that is performed when the state is left|||An action that is performed when the state is left"
+              "text": "An action that is performed when the state is left|||Một action được thực hiện khi trạng thái bị rời khỏi (left)"
             },
             {
-              "text": "An action that starts executing when the state is entered and completes executing when the state is left|||An action that starts executing when the state is entered and completes executing when the state is left"
+              "text": "An action that starts executing when the state is entered and completes executing when the state is left|||Một action bắt đầu thực thi khi trạng thái được vào và hoàn tất thực thi khi trạng thái bị rời khỏi"
             },
             {
-              "text": "An action that executes as a result of a state transition|||An action that executes as a result of a state transition"
+              "text": "An action that executes as a result of a state transition|||Một action thực thi như hệ quả của một state transition"
             }
           ],
           "correctIndexes": [
@@ -739,16 +739,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q31.png",
           "options": [
             {
-              "text": "One state with a different transition out of it for each incoming message|||One state with a different transition out of it for each incoming message"
+              "text": "One state with a different transition out of it for each incoming message|||Một trạng thái với một transition khác nhau đi ra cho mỗi thông điệp đến"
             },
             {
-              "text": "One state for each of the alternative messages|||One state for each of the alternative messages"
+              "text": "One state for each of the alternative messages|||Một trạng thái riêng cho mỗi thông điệp thay thế"
             },
             {
-              "text": "A composite state to handle the alternative messages|||A composite state to handle the alternative messages"
+              "text": "A composite state to handle the alternative messages|||Một composite state để xử lý các thông điệp thay thế"
             },
             {
-              "text": "A substate for each alternative message|||A substate for each alternative message"
+              "text": "A substate for each alternative message|||Một substate cho mỗi thông điệp thay thế"
             }
           ],
           "correctIndexes": [
@@ -763,16 +763,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q32.png",
           "options": [
             {
-              "text": "Helps define system behavior based on input and transitions|||Helps define system behavior based on input and transitions"
+              "text": "Helps define system behavior based on input and transitions|||Giúp xác định hành vi của hệ thống dựa trên đầu vào và các lần chuyển trạng thái"
             },
             {
-              "text": "Simplifies the coding process|||Simplifies the coding process"
+              "text": "Simplifies the coding process|||Đơn giản hoá việc viết mã"
             },
             {
-              "text": "Reduces the need for user documentation|||Reduces the need for user documentation"
+              "text": "Reduces the need for user documentation|||Giảm nhu cầu viết tài liệu cho người dùng"
             },
             {
-              "text": "Focuses only on data storage|||Focuses only on data storage"
+              "text": "Focuses only on data storage|||Chỉ tập trung vào việc lưu trữ dữ liệu"
             }
           ],
           "correctIndexes": [
@@ -787,16 +787,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q33.png",
           "options": [
             {
-              "text": "They are used to define the deployment configuration|||They are used to define the deployment configuration"
+              "text": "They are used to define the deployment configuration|||Chúng dùng để xác định cấu hình triển khai"
             },
             {
-              "text": "They are only relevant in static modeling|||They are only relevant in static modeling"
+              "text": "They are only relevant in static modeling|||Chúng chỉ có ý nghĩa trong mô hình tĩnh"
             },
             {
-              "text": "They trigger transitions in statecharts and influence interactions in diagrams|||They trigger transitions in statecharts and influence interactions in diagrams"
+              "text": "They trigger transitions in statecharts and influence interactions in diagrams|||Chúng kích hoạt việc chuyển trạng thái trong statechart và ảnh hưởng tới các tương tác trong sơ đồ"
             },
             {
-              "text": "They represent the physical connections between system components|||They represent the physical connections between system components"
+              "text": "They represent the physical connections between system components|||Chúng thể hiện kết nối vật lý giữa các thành phần của hệ thống"
             }
           ],
           "correctIndexes": [
@@ -859,16 +859,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q36.png",
           "options": [
             {
-              "text": "It must be implemented in Java|||It must be implemented in Java"
+              "text": "It must be implemented in Java|||Nó phải được cài đặt bằng Java"
             },
             {
-              "text": "It shares all internal data with other components|||It shares all internal data with other components"
+              "text": "It shares all internal data with other components|||Nó chia sẻ mọi dữ liệu nội bộ với các thành phần khác"
             },
             {
-              "text": "It is self-contained and encapsulates information|||It is self-contained and encapsulates information"
+              "text": "It is self-contained and encapsulates information|||Nó tự chứa đủ mọi thứ và đóng gói thông tin"
             },
             {
-              "text": "t must be deployed on the cloud|||t must be deployed on the cloud"
+              "text": "t must be deployed on the cloud|||nó phải được triển khai trên đám mây"
             }
           ],
           "correctIndexes": [
@@ -883,22 +883,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q37.png",
           "options": [
             {
-              "text": "Messages are sent and received independently of each other, allowing for immediate processing.|||Messages are sent and received independently of each other, allowing for immediate processing."
+              "text": "Messages are sent and received independently of each other, allowing for immediate processing.|||Thông điệp được gửi và nhận độc lập với nhau, cho phép xử lý ngay."
             },
             {
-              "text": "Messages are sent and received simultaneously, enabling parallel processing of tasks.|||Messages are sent and received simultaneously, enabling parallel processing of tasks."
+              "text": "Messages are sent and received simultaneously, enabling parallel processing of tasks.|||Thông điệp được gửi và nhận cùng lúc, cho phép xử lý song song."
             },
             {
-              "text": "Messages are sent and received with a predefined delay, allowing for scheduled processing.|||Messages are sent and received with a predefined delay, allowing for scheduled processing."
+              "text": "Messages are sent and received with a predefined delay, allowing for scheduled processing.|||Thông điệp được gửi và nhận với một độ trễ định trước, cho phép xử lý theo lịch."
             },
             {
-              "text": "Messages are sent and received in a sequential order, ensuring a strict order of execution.|||Messages are sent and received in a sequential order, ensuring a strict order of execution."
+              "text": "Messages are sent and received in a sequential order, ensuring a strict order of execution.|||Thông điệp được gửi và nhận theo thứ tự tuần tự, bảo đảm thứ tự thực hiện nghiêm ngặt."
             }
           ],
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Synchronous message communication requires the sender to block/wait until the receiver processes the message, resulting in a strict sequential order of execution between sender and receiver; the other options do not match this blocking, ordered behavior. (Options are imprecisely worded in the source; this is the closest match.)</p></div><div class=\"ml-vi\"><p>Giao tiếp thông điệp đồng bộ yêu cầu bên gửi phải chờ (block) cho đến khi bên nhận xử lý xong thông điệp, dẫn đến một trình tự thực thi chặt chẽ giữa bên gửi và bên nhận; các phương án khác không khớp với hành vi chặn và có thứ tự này. (Các phương án trong đề gốc diễn đạt chưa thật chính xác, đây là lựa chọn gần đúng nhất.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Synchronous message communication requires the sender to block/wait until the receiver processes the message, resulting in a strict sequential order of execution between sender and receiver; the other options do not match this blocking, ordered behavior. (Options are imprecisely worded in the source; this is the closest match.)</p></div><div class=\"ml-vi\"><p>Giao tiếp thông điệp đồng bộ yêu cầu bên gửi phải chờ (block) cho đến khi bên nhận xử lý xong thông điệp, dẫn đến một trình tự thực thi chặt chẽ giữa bên gửi và bên nhận; các phương án khác không khớp với hành vi chặn và có thứ tự này. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -907,16 +907,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q38.png",
           "options": [
             {
-              "text": "If the subsystem needs to control several internal objects|||If the subsystem needs to control several internal objects"
+              "text": "If the subsystem needs to control several internal objects|||Nếu subsystem cần điều khiển nhiều đối tượng nội bộ"
             },
             {
-              "text": "If the subsystem needs to control multiple I/O devices|||If the subsystem needs to control multiple I/O devices"
+              "text": "If the subsystem needs to control multiple I/O devices|||Nếu subsystem cần điều khiển nhiều thiết bị I/O"
             },
             {
-              "text": "If the subsystem needs to control multiple client subsystems|||If the subsystem needs to control multiple client subsystems"
+              "text": "If the subsystem needs to control multiple client subsystems|||Nếu subsystem cần điều khiển nhiều client subsystem"
             },
             {
-              "text": "If the subsystem needs to control the execution of other subsystems|||If the subsystem needs to control the execution of other subsystems"
+              "text": "If the subsystem needs to control the execution of other subsystems|||Nếu subsystem cần điều khiển việc thực thi của các subsystem khác"
             }
           ],
           "correctIndexes": [
@@ -931,16 +931,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q39.png",
           "options": [
             {
-              "text": "Asynchronous Message Communication pattern|||Asynchronous Message Communication pattern"
+              "text": "Asynchronous Message Communication pattern|||Mẫu giao tiếp bằng thông điệp bất đồng bộ"
             },
             {
-              "text": "Synchronous Message Communication with Reply pattern|||Synchronous Message Communication with Reply pattern"
+              "text": "Synchronous Message Communication with Reply pattern|||Mẫu giao tiếp bằng thông điệp đồng bộ có phản hồi"
             },
             {
-              "text": "Unidirectional Message Communication pattern|||Unidirectional Message Communication pattern"
+              "text": "Unidirectional Message Communication pattern|||Mẫu giao tiếp bằng thông điệp một chiều"
             },
             {
-              "text": "Bidirectional Message Communication pattern|||Bidirectional Message Communication pattern"
+              "text": "Bidirectional Message Communication pattern|||Mẫu giao tiếp bằng thông điệp hai chiều"
             }
           ],
           "correctIndexes": [
@@ -955,16 +955,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q40.png",
           "options": [
             {
-              "text": "Through primary keys embedded in another table|||Through primary keys embedded in another table"
+              "text": "Through primary keys embedded in another table|||Thông qua khoá chính nhúng trong bảng khác"
             },
             {
-              "text": "Foreign keys represent mapping an association between classes into a table|||Foreign keys represent mapping an association between classes into a table"
+              "text": "Foreign keys represent mapping an association between classes into a table|||Khoá ngoại thể hiện việc ánh xạ một association giữa các lớp thành bảng"
             },
             {
-              "text": "Through attributes that are part of the primary key|||Through attributes that are part of the primary key"
+              "text": "Through attributes that are part of the primary key|||Thông qua các thuộc tính là một phần của khoá chính"
             },
             {
-              "text": "Through attribute arrays within a relational table|||Through attribute arrays within a relational table"
+              "text": "Through attribute arrays within a relational table|||Thông qua mảng thuộc tính trong một bảng quan hệ"
             }
           ],
           "correctIndexes": [
@@ -979,16 +979,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q41.png",
           "options": [
             {
-              "text": "Directly altering core architecture|||Directly altering core architecture"
+              "text": "Directly altering core architecture|||Sửa trực tiếp kiến trúc lõi"
             },
             {
-              "text": "Using architectural patterns that allow incremental expansion|||Using architectural patterns that allow incremental expansion"
+              "text": "Using architectural patterns that allow incremental expansion|||Dùng các mẫu kiến trúc cho phép mở rộng từng bước"
             },
             {
-              "text": "Rebuilding the system from scratch|||Rebuilding the system from scratch"
+              "text": "Rebuilding the system from scratch|||Xây lại hệ thống từ đầu"
             },
             {
-              "text": "Relying only on database changes|||Relying only on database changes"
+              "text": "Relying only on database changes|||Chỉ dựa vào thay đổi cơ sở dữ liệu"
             }
           ],
           "correctIndexes": [
@@ -1003,16 +1003,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q42.png",
           "options": [
             {
-              "text": "Objects that are associated with each other|||Objects that are associated with each other"
+              "text": "Objects that are associated with each other|||Các đối tượng có association với nhau"
             },
             {
-              "text": "Objects that are part of the same composite object|||Objects that are part of the same composite object"
+              "text": "Objects that are part of the same composite object|||Các đối tượng là một phần của cùng một composite object"
             },
             {
-              "text": "Objects in geographically different locations|||Objects in geographically different locations"
+              "text": "Objects in geographically different locations|||Các đối tượng ở những vị trí địa lý khác nhau"
             },
             {
-              "text": "Objects that serve different purposes|||Objects that serve different purposes"
+              "text": "Objects that serve different purposes|||Các đối tượng phục vụ các mục đích khác nhau"
             }
           ],
           "correctIndexes": [
@@ -1027,16 +1027,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q43.png",
           "options": [
             {
-              "text": "It ensures that all classes in the design are completely identical.|||It ensures that all classes in the design are completely identical."
+              "text": "It ensures that all classes in the design are completely identical.|||Nó bảo đảm mọi lớp trong thiết kế hoàn toàn giống nhau."
             },
             {
-              "text": "It eliminates the need for architectural design by automating class creation.|||It eliminates the need for architectural design by automating class creation."
+              "text": "It eliminates the need for architectural design by automating class creation.|||Nó loại bỏ nhu cầu thiết kế kiến trúc nhờ tự động tạo lớp."
             },
             {
-              "text": "It allows for code sharing and incremental modifications during maintenance or reuse|||It allows for code sharing and incremental modifications during maintenance or reuse"
+              "text": "It allows for code sharing and incremental modifications during maintenance or reuse|||Nó cho phép dùng chung mã và sửa đổi từng bước khi bảo trì hoặc tái sử dụng"
             },
             {
-              "text": "It enforces strict separation of class characteristics with no overlap.|||It enforces strict separation of class characteristics with no overlap."
+              "text": "It enforces strict separation of class characteristics with no overlap.|||Nó buộc tách biệt nghiêm ngặt đặc điểm của các lớp, không chồng lấn."
             }
           ],
           "correctIndexes": [
@@ -1051,16 +1051,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q44.png",
           "options": [
             {
-              "text": "The relational table has multiple primary keys.|||The relational table has multiple primary keys."
+              "text": "The relational table has multiple primary keys.|||Bảng quan hệ có nhiều khóa chính (primary key)."
             },
             {
-              "text": "The relational table has multiple foreign keys.|||The relational table has multiple foreign keys."
+              "text": "The relational table has multiple foreign keys.|||Bảng quan hệ có nhiều khóa ngoại (foreign key)."
             },
             {
-              "text": "The relational table has a primary key.|||The relational table has a primary key."
+              "text": "The relational table has a primary key.|||Bảng quan hệ có một khóa chính."
             },
             {
-              "text": "The relational table has a concatenated primary key.|||The relational table has a concatenated primary key."
+              "text": "The relational table has a concatenated primary key.|||Bảng quan hệ có một khóa chính ghép (concatenated primary key)."
             }
           ],
           "correctIndexes": [
@@ -1075,16 +1075,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q45.png",
           "options": [
             {
-              "text": "It allows for the direct manipulation of database schemas|||It allows for the direct manipulation of database schemas"
+              "text": "It allows for the direct manipulation of database schemas|||Nó cho phép thao tác trực tiếp trên lược đồ cơ sở dữ liệu"
             },
             {
-              "text": "It is a mechanism for code reuse and to establish a subtype from an existing class|||It is a mechanism for code reuse and to establish a subtype from an existing class"
+              "text": "It is a mechanism for code reuse and to establish a subtype from an existing class|||Nó là cơ chế để tái sử dụng mã và tạo kiểu con từ một lớp có sẵn"
             },
             {
-              "text": "It is used to prevent any form of code reuse|||It is used to prevent any form of code reuse"
+              "text": "It is used to prevent any form of code reuse|||Nó dùng để ngăn mọi hình thức tái sử dụng mã"
             },
             {
-              "text": "It provides a way to create complex user interfaces|||It provides a way to create complex user interfaces"
+              "text": "It provides a way to create complex user interfaces|||Nó là cách để tạo giao diện người dùng phức tạp"
             }
           ],
           "correctIndexes": [
@@ -1099,16 +1099,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q46.png",
           "options": [
             {
-              "text": "All services in SOA must be implemented in the same programming language for compatibility.|||All services in SOA must be implemented in the same programming language for compatibility."
+              "text": "All services in SOA must be implemented in the same programming language for compatibility.|||Mọi dịch vụ trong SOA phải viết bằng cùng một ngôn ngữ lập trình để tương thích."
             },
             {
-              "text": "SOA requires services to run on the same physical machine to ensure reliable communication.|||SOA requires services to run on the same physical machine to ensure reliable communication."
+              "text": "SOA requires services to run on the same physical machine to ensure reliable communication.|||SOA đòi hỏi các dịch vụ chạy trên cùng một máy vật lý để giao tiếp đáng tin cậy."
             },
             {
-              "text": "SOA enables the composition of distributed, autonomous services that may run on different platforms and use standard protocols for communication.|||SOA enables the composition of distributed, autonomous services that may run on different platforms and use standard protocols for communication."
+              "text": "SOA enables the composition of distributed, autonomous services that may run on different platforms and use standard protocols for communication.|||SOA cho phép ghép các dịch vụ phân tán, tự chủ, có thể chạy trên những nền tảng khác nhau và giao tiếp bằng giao thức chuẩn."
             },
             {
-              "text": "In SOA, services do not require descriptions because communication is handled directly through the operating system.|||In SOA, services do not require descriptions because communication is handled directly through the operating system."
+              "text": "In SOA, services do not require descriptions because communication is handled directly through the operating system.|||Trong SOA, dịch vụ không cần mô tả vì việc giao tiếp do hệ điều hành xử lý trực tiếp."
             }
           ],
           "correctIndexes": [
@@ -1123,16 +1123,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q47.png",
           "options": [
             {
-              "text": "Consists of two or more functions|||Consists of two or more functions"
+              "text": "Consists of two or more functions|||Gồm hai chức năng trở lên"
             },
             {
-              "text": "Consists of one function|||Consists of one function"
+              "text": "Consists of one function|||Gồm một chức năng"
             },
             {
-              "text": "Consists of two or more operations that are indivisible|||Consists of two or more operations that are indivisible"
+              "text": "Consists of two or more operations that are indivisible|||Gồm hai hoặc nhiều operation không thể chia tách (indivisible)"
             },
             {
-              "text": "Consists of two or more operations that are divisible|||Consists of two or more operations that are divisible"
+              "text": "Consists of two or more operations that are divisible|||Gồm hai hoặc nhiều operation có thể chia tách (divisible)"
             }
           ],
           "correctIndexes": [
@@ -1147,16 +1147,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q48.png",
           "options": [
             {
-              "text": "To minimize coupling between services|||To minimize coupling between services"
+              "text": "To minimize coupling between services|||Để giảm tối đa sự ghép nối giữa các dịch vụ"
             },
             {
-              "text": "To maximize reuse of services|||To maximize reuse of services"
+              "text": "To maximize reuse of services|||Để tận dụng lại dịch vụ nhiều nhất"
             },
             {
-              "text": "To eliminate orchestration engines|||To eliminate orchestration engines"
+              "text": "To eliminate orchestration engines|||Để loại bỏ công cụ điều phối (orchestration)"
             },
             {
-              "text": "To enforce strict data isolation between services|||To enforce strict data isolation between services"
+              "text": "To enforce strict data isolation between services|||Để buộc cô lập dữ liệu nghiêm ngặt giữa các dịch vụ"
             }
           ],
           "correctIndexes": [
@@ -1171,16 +1171,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q49.png",
           "options": [
             {
-              "text": "A form of one-to-one communication where messages are sent directly between two components only.|||A form of one-to-one communication where messages are sent directly between two components only."
+              "text": "A form of one-to-one communication where messages are sent directly between two components only.|||Một hình thức giao tiếp một-một, message được gửi trực tiếp giữa hai thành phần."
             },
             {
-              "text": "A method where a sender transmits the same message to multiple recipients using broadcast or multicast mechanisms.|||A method where a sender transmits the same message to multiple recipients using broadcast or multicast mechanisms."
+              "text": "A method where a sender transmits the same message to multiple recipients using broadcast or multicast mechanisms.|||Một phương pháp trong đó bên gửi truyền cùng một message tới nhiều bên nhận bằng cơ chế broadcast hoặc multicast."
             },
             {
-              "text": "A technique for encrypting messages before sending them across different nodes.|||A technique for encrypting messages before sending them across different nodes."
+              "text": "A technique for encrypting messages before sending them across different nodes.|||Một kỹ thuật mã hoá thông điệp trước khi gửi qua các nút khác nhau."
             },
             {
-              "text": "A communication pattern where all components in a system send messages to a single central controller|||A communication pattern where all components in a system send messages to a single central controller"
+              "text": "A communication pattern where all components in a system send messages to a single central controller|||Một mẫu giao tiếp trong đó tất cả thành phần trong hệ thống gửi message tới một bộ điều khiển trung tâm duy nhất"
             }
           ],
           "correctIndexes": [
@@ -1228,7 +1228,7 @@ export default {
               "text": "A database|||A database"
             },
             {
-              "text": "A reusable piece of software|||A reusable piece of software"
+              "text": "A reusable piece of software|||Một phần mềm có thể tái sử dụng (reusable piece of software)"
             }
           ],
           "correctIndexes": [
@@ -1243,16 +1243,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q52.png",
           "options": [
             {
-              "text": "A task that executes every few seconds|||A task that executes every few seconds"
+              "text": "A task that executes every few seconds|||Một task thực thi mỗi vài giây"
             },
             {
-              "text": "A task that controls other tasks|||A task that controls other tasks"
+              "text": "A task that controls other tasks|||Một task điều khiển các task khác"
             },
             {
-              "text": "A task that receives inputs from an external device when it generates interrupts|||A task that receives inputs from an external device when it generates interrupts"
+              "text": "A task that receives inputs from an external device when it generates interrupts|||Một task nhận đầu vào từ thiết bị ngoại vi khi thiết bị đó tạo ra ngắt (interrupt)"
             },
             {
-              "text": "A task that checks whether there is new input from an external device|||A task that checks whether there is new input from an external device"
+              "text": "A task that checks whether there is new input from an external device|||Một task kiểm tra xem có input mới từ một thiết bị bên ngoài hay không"
             }
           ],
           "correctIndexes": [
@@ -1267,16 +1267,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q53.png",
           "options": [
             {
-              "text": "A task that control other module|||A task that control other module"
+              "text": "A task that control other module|||Một task điều khiển module khác"
             },
             {
-              "text": "A task that executes a statechart|||A task that executes a statechart"
+              "text": "A task that executes a statechart|||Một task thực thi một statechart"
             },
             {
-              "text": "A task that executes on command|||A task that executes on command"
+              "text": "A task that executes on command|||Một task chạy khi có lệnh"
             },
             {
-              "text": "A task that controls I/O service|||A task that controls I/O service"
+              "text": "A task that controls I/O service|||Một task điều khiển dịch vụ I/O"
             }
           ],
           "correctIndexes": [
@@ -1291,16 +1291,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q54.png",
           "options": [
             {
-              "text": "Control is divided among various control components.|||Control is divided among various control components."
+              "text": "Control is divided among various control components.|||Quyền điều khiển được chia cho nhiều thành phần điều khiển khác nhau."
             },
             {
-              "text": "It provides the overall control and sequencing of the system.|||It provides the overall control and sequencing of the system."
+              "text": "It provides the overall control and sequencing of the system.|||Nó cung cấp điều khiển và tuần tự hóa (sequencing) tổng thể cho hệ thống."
             },
             {
-              "text": "It provides overall control by coordinating several control components.|||It provides overall control by coordinating several control components."
+              "text": "It provides overall control by coordinating several control components.|||Nó cung cấp điều khiển tổng thể bằng cách điều phối nhiều thành phần điều khiển."
             },
             {
-              "text": "It provides overall control over various I/O objects|||It provides overall control over various I/O objects"
+              "text": "It provides overall control over various I/O objects|||Nó cung cấp điều khiển tổng thể đối với các đối tượng I/O khác nhau."
             }
           ],
           "correctIndexes": [
@@ -1318,19 +1318,19 @@ export default {
               "text": "A collection of features|||A collection of features"
             },
             {
-              "text": "A group of features with a particular constraint on their usage in a SPL member|||A group of features with a particular constraint on their usage in a SPL member"
+              "text": "A group of features with a particular constraint on their usage in a SPL member|||Một nhóm đặc trưng có một ràng buộc cụ thể về cách sử dụng chúng trong một thành viên SPL"
             },
             {
-              "text": "A group of mutually exclusive features|||A group of mutually exclusive features"
+              "text": "A group of mutually exclusive features|||Một nhóm đặc trưng loại trừ lẫn nhau"
             },
             {
-              "text": "A group of optional features with a particular constraint on their usage in a SPL member|||A group of optional features with a particular constraint on their usage in a SPL member"
+              "text": "A group of optional features with a particular constraint on their usage in a SPL member|||Một nhóm đặc trưng tùy chọn có một ràng buộc cụ thể về cách sử dụng chúng trong một thành viên SPL"
             }
           ],
           "correctIndexes": [
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In Gomaa&#39;s SPL engineering, a feature group is a group of optional (variable) features subject to a particular constraint on their usage in a product line member, such as &quot;exactly one of&quot;, &quot;at least one of&quot;, or &quot;zero or one of&quot;.</p></div><div class=\"ml-vi\"><p>Trong kỹ nghệ SPL của Gomaa, feature group là một nhóm các tính năng tuỳ chọn (biến đổi) chịu ràng buộc nhất định về cách sử dụng của chúng trong một thành viên của dòng sản phẩm, ví dụ như &quot;chỉ đúng một trong&quot;, &quot;ít nhất một trong&quot;, hoặc &quot;không hoặc một trong&quot;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A feature group is a group of features with a constraint on how a member may use them, such as &quot;exactly one of&quot; or &quot;at least one of&quot;. The group may hold default or alternative features, so the word &quot;optional&quot; makes the other option too narrow. (Gomaa, Software Modeling and Design, chapter 19 exercises.)</p></div><div class=\"ml-vi\"><p>Feature group là nhóm tính năng có ràng buộc về cách một thành viên được dùng chúng, ví dụ &quot;đúng một trong số này&quot; hay &quot;ít nhất một&quot;. Nhóm có thể chứa cả tính năng default hoặc alternative, nên thêm chữ &quot;optional&quot; là quá hẹp. (Bài tập chương 19, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1339,16 +1339,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q56.png",
           "options": [
             {
-              "text": "A technique for documenting software performance metrics|||A technique for documenting software performance metrics"
+              "text": "A technique for documenting software performance metrics|||Một kỹ thuật để tài liệu hóa các chỉ số hiệu năng phần mềm"
             },
             {
-              "text": "A process for creating graphical user interfaces for software products|||A process for creating graphical user interfaces for software products"
+              "text": "A process for creating graphical user interfaces for software products|||Một quy trình để tạo giao diện người dùng đồ họa cho sản phẩm phần mềm"
             },
             {
-              "text": "A method for identifying and organizing the features common and variable across the product line|||A method for identifying and organizing the features common and variable across the product line"
+              "text": "A method for identifying and organizing the features common and variable across the product line|||Một phương pháp để xác định và tổ chức các tính năng chung và biến đổi trong toàn bộ product line"
             },
             {
-              "text": "A strategy for reducing the number of features in software to minimize costs|||A strategy for reducing the number of features in software to minimize costs"
+              "text": "A strategy for reducing the number of features in software to minimize costs|||Một chiến lược để giảm số lượng tính năng nhằm giảm chi phí"
             }
           ],
           "correctIndexes": [
@@ -1363,16 +1363,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q57.png",
           "options": [
             {
-              "text": "SPL Engineering and Software Application Engineering|||SPL Engineering and Software Application Engineering"
+              "text": "SPL Engineering and Software Application Engineering|||Kỹ thuật SPL và Kỹ thuật ứng dụng phần mềm (Software Application Engineering)"
             },
             {
-              "text": "SPL Engineering and real-time software Engineering|||SPL Engineering and real-time software Engineering"
+              "text": "SPL Engineering and real-time software Engineering|||Kỹ thuật SPL và Kỹ thuật phần mềm thời gian thực"
             },
             {
-              "text": "Real-time software Engineering and Software Application Engineering|||Real-time software Engineering and Software Application Engineering"
+              "text": "Real-time software Engineering and Software Application Engineering|||Kỹ thuật phần mềm thời gian thực và Kỹ thuật ứng dụng phần mềm"
             },
             {
-              "text": "Real-time software Engineering and Component-Based Software Engineering|||Real-time software Engineering and Component-Based Software Engineering"
+              "text": "Real-time software Engineering and Component-Based Software Engineering|||Kỹ thuật phần mềm thời gian thực và Kỹ thuật phần mềm dựa trên thành phần"
             }
           ],
           "correctIndexes": [
@@ -1387,13 +1387,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q58.png",
           "options": [
             {
-              "text": "The ability to adapt to changing requirements or environments|||The ability to adapt to changing requirements or environments"
+              "text": "The ability to adapt to changing requirements or environments|||Khả năng thích ứng với yêu cầu hoặc môi trường thay đổi"
             },
             {
               "text": "The software&#39;s ability to perform under high loads|||The software&#39;s ability to perform under high loads"
             },
             {
-              "text": "The ease of modifying the software|||The ease of modifying the software"
+              "text": "The ease of modifying the software|||Mức độ dễ sửa đổi của phần mềm"
             },
             {
               "text": "The software&#39;s capability to ensure data security|||The software&#39;s capability to ensure data security"
@@ -1411,16 +1411,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q59.png",
           "options": [
             {
-              "text": "The extent to which software is capable of being changed before deployment|||The extent to which software is capable of being changed before deployment"
+              "text": "The extent to which software is capable of being changed before deployment|||Mức độ mà phần mềm có khả năng được thay đổi TRƯỚC khi triển khai (deployment)"
             },
             {
-              "text": "The extent to which software is capable of being changed after deployment|||The extent to which software is capable of being changed after deployment"
+              "text": "The extent to which software is capable of being changed after deployment|||Mức độ mà phần mềm có khả năng được thay đổi sau khi triển khai"
             },
             {
-              "text": "The extent to which software is capable of being changed during development|||The extent to which software is capable of being changed during development"
+              "text": "The extent to which software is capable of being changed during development|||Mức độ mà phần mềm có khả năng được thay đổi trong quá trình phát triển"
             },
             {
-              "text": "The extent to which software is capable of being changed after development|||The extent to which software is capable of being changed after development"
+              "text": "The extent to which software is capable of being changed after development|||Mức độ mà phần mềm có khả năng được thay đổi sau khi phát triển"
             }
           ],
           "correctIndexes": [
@@ -1435,16 +1435,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE8/q60.png",
           "options": [
             {
-              "text": "Visual design of the application|||Visual design of the application"
+              "text": "Visual design of the application|||Thiết kế hình ảnh của ứng dụng"
             },
             {
-              "text": "Speed of software development|||Speed of software development"
+              "text": "Speed of software development|||Tốc độ phát triển phần mềm"
             },
             {
-              "text": "Early detection of defects and reducing cost of fixing|||Early detection of defects and reducing cost of fixing"
+              "text": "Early detection of defects and reducing cost of fixing|||Phát hiện lỗi sớm và giảm chi phí sửa"
             },
             {
-              "text": "User interface modules only|||User interface modules only"
+              "text": "User interface modules only|||Chỉ các module giao diện người dùng"
             }
           ],
           "correctIndexes": [

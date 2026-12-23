@@ -1,0 +1,54 @@
+/* Lớp mùa của giao diện mới. z 38: trên nội dung, dưới thanh trên (40), menu, hộp thoại. */
+.goc { position: fixed; inset: 0; z-index: 38; overflow: hidden; pointer-events: none; contain: layout style paint; }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Tuyết rơi: canvas trôi bằng transform, bước 20 lần/giây */
+.roi canvas { position: absolute; top: 0; will-change: transform; }
+
+/* Dây đèn dưới thanh trên: một dải nền đứng yên và ba dải sáng nháy lệch pha, đều là ảnh vẽ sẵn (dayDen.ts) */
+.den { position: absolute; top: calc(var(--thanh) - 1px); left: 0; right: 0; background-repeat: repeat-x; }
+.den[data-sang] { animation: nhay 2.4s steps(1) infinite; will-change: opacity; } .den[data-sang='1'] { animation-delay: -0.8s; } .den[data-sang='2'] { animation-delay: -1.6s; }
+/* nhảy bậc: mỗi vòng chỉ đổi bốn lần, không giữ trình duyệt dựng khung liên tục */
+@keyframes nhay { 0% { opacity: 1; } 44% { opacity: 0.5; } 52% { opacity: 0; } 80% { opacity: 0.5; } 88%, 100% { opacity: 1; } }
+
+/* Gấu tuyết ở góc trái dưới, trên mọi thanh cố định ở đáy */
+.gau { position: absolute; left: 14px; bottom: calc(var(--day) + 10px); display: flex; align-items: flex-end; flex-direction: column; }
+.gauHinh { width: 74px; display: block; transform-origin: 50% 100%; animation: nhun 2.6s steps(2, jump-none) infinite; }
+@keyframes nhun { from { transform: none; } to { transform: translateY(2px) scaleY(0.975); } }
+.nut { display: flex; gap: 4px; margin: 0 0 5px; align-self: center; pointer-events: auto; opacity: 0.82; transition: opacity 0.15s; }
+.nut:hover, .nut:focus-within { opacity: 1; }
+.nut button { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; cursor: pointer; color: var(--text-secondary); background: var(--bg-card); border: 1px solid var(--border-color); }
+.nut button:hover, .nut button[aria-pressed='true'] { color: var(--accent-color); border-color: var(--accent-color); }
+.nut button:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+
+/* Trang chat có ô tài khoản ở góc trái dưới ⇒ gấu sang phải */
+.gau[data-phai] { left: auto; right: 14px; }
+
+/* Điện thoại: hai nút chỉ hiện sau khi chạm vào gấu */
+.gauNut { display: block; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; border-radius: 10px; }
+.gauNut:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+/* Hoạt ảnh đặt trên khối HTML bọc ngoài, KHÔNG đặt trên <svg>: Chrome không đưa hoạt ảnh của <svg> lên luồng hợp thành, và chỉ một
+   hoạt ảnh như vậy là cả trang phải dựng khung liên tục, kéo mọi hoạt ảnh khác theo (đo 24/12/2026: 1,5% → 15,6% luồng chính). */
+.gauHinh svg, .xeHinh svg { display: block; width: 100%; }
+/* Xe tuần lộc bay ngang phía trên */
+.xe { position: absolute; top: calc(var(--thanh) + 34px); left: 0; animation: bay 15s linear both; }
+.xeHinh { width: 208px; display: block; animation: nhap 1.5s ease-in-out infinite alternate; }
+@keyframes bay { from { transform: translate3d(-260px, 26px, 0); } to { transform: translate3d(calc(100vw + 40px), -8px, 0); } }
+@keyframes nhap { from { transform: translateY(-5px) rotate(-1.5deg); } to { transform: translateY(5px) rotate(1deg); } }
+
+@media (max-width: 699px) {
+  .gau { transition: transform 0.35s ease; } .gau[data-xuong] { transform: translateX(-80px); visibility: hidden; transition: transform 0.35s ease, visibility 0s 0.35s; } .gau[data-phai][data-xuong] { transform: translateX(80px); }
+  .gauHinh { width: 48px; } .gau { left: 8px; bottom: calc(var(--day) + 6px); } .gau[data-phai] { right: 8px; } .gau[data-cao] { bottom: calc(var(--day) + 74px); } .nut { display: none; flex-direction: column; } .nut[data-mo] { display: flex; } .nut button { width: 40px; height: 40px; }
+  .xeHinh { width: 118px; } .xe { top: calc(var(--thanh) + 12px); } .xe { animation-duration: 10s; }
+}
+.goc[data-che-do='yen'] * { animation: none !important; }
+.goc[data-che-do='cham'] .den, .goc[data-che-do='cham'] .gauHinh { animation: none; }
+/* Trang chọn môn: màn rộng thì gấu đứng ở lề phải, ngay trên robot; hẹp hơn thì ở hàng tiêu đề, chỉ khi trang còn ở đầu. */
+.gau[data-thi] { left: auto; right: 12px; bottom: calc(var(--day) + 104px); }
+.gau[data-thi] .gauHinh { width: 58px; }
+@media (max-width: 1399px) {
+  .gau[data-thi] { left: 46%; right: auto; top: calc(var(--thanh) + 14px); bottom: auto; flex-direction: column-reverse; transition: opacity 0.2s; }
+  .gau[data-thi] .nut { position: absolute; left: calc(100% + 6px); top: 14px; margin: 0; }
+  .gau[data-thi]:not([data-dinh]) { opacity: 0; visibility: hidden; }
+}
+@media (max-width: 699px) { .gau[data-thi] { left: auto; right: 14px; top: calc(var(--thanh) + 10px); } .gau[data-thi] .gauHinh { width: 44px; } .gau[data-thi] .nut { left: auto; right: calc(100% + 6px); top: 0; flex-direction: row; } }
+@media print { .goc { display: none; } }

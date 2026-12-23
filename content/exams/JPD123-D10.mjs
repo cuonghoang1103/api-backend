@@ -544,7 +544,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>にく (&quot;meat&quot;) is written 肉. 回 (times/rotate), 内 (inside), and 丙 (a rare kanji, &quot;third rank&quot;) are visually similar-looking distractors but wrong. Note: the source text itself shows さなかと, which looks like a typo for さかなと (&quot;fish&quot;) — transcribed exactly as shown per instructions.</p></div><div class=\"ml-vi\"><p>にく (&quot;thịt&quot;) viết là 肉. 回 (lần/vòng), 内 (bên trong), và 丙 (chữ Hán hiếm, &quot;hạng ba&quot;) là các phương án gây nhiễu có hình dạng gần giống nhưng sai. Ghi chú: đề gốc viết さなかと, có vẻ là lỗi đánh máy của さかなと (&quot;cá&quot;) — được chép nguyên văn theo đúng yêu cầu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>にく (&quot;meat&quot;) is written 肉. 回 (times/rotate), 内 (inside), and 丙 (a rare kanji, &quot;third rank&quot;) are visually similar-looking distractors but wrong. </p></div><div class=\"ml-vi\"><p>にく (&quot;thịt&quot;) viết là 肉. 回 (lần/vòng), 内 (bên trong), và 丙 (chữ Hán hiếm, &quot;hạng ba&quot;) là các phương án gây nhiễu có hình dạng gần giống nhưng sai. Ghi chú: đề gốc viết さなかと, có vẻ là lỗi đánh máy của さかなと (&quot;cá&quot;) — được chép nguyên văn theo đúng yêu cầu.</p></div>"
         },
         {
           "kind": "MCQ",

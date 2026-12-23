@@ -136,7 +136,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Because political economy cannot use laboratory experiments, its specific method is scientific abstraction: stripping away superficial, incidental features to grasp the essential, stable, repeating relations (categories and laws). Note: option C in the source image is rendered with an overlapping/garbled duplicate of option B&#39;s text (&#39;B. Quan sát thực nghiệm...&#39; bleeding into option C); it has been transcribed as best legible.</p></div><div class=\"ml-vi\"><p>Vì kinh tế chính trị không thể tiến hành thí nghiệm trong phòng thí nghiệm, phương pháp nghiên cứu đặc thù của nó là trừu tượng hóa khoa học: gạt bỏ những yếu tố ngẫu nhiên, bề ngoài để rút ra bản chất, quy luật ổn định, lặp đi lặp lại (phạm trù, quy luật kinh tế). Lưu ý: phương án C trong ảnh gốc bị lỗi hiển thị chồng chữ (dính chữ &#39;B. Quan sát thực nghiệm...&#39; của phương án B), đã được phiên âm theo phần đọc được rõ nhất.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Because political economy cannot use laboratory experiments, its specific method is scientific abstraction: stripping away superficial, incidental features to grasp the essential, stable, repeating relations (categories and laws). </p></div><div class=\"ml-vi\"><p>Vì kinh tế chính trị không thể tiến hành thí nghiệm trong phòng thí nghiệm, phương pháp nghiên cứu đặc thù của nó là trừu tượng hóa khoa học: gạt bỏ những yếu tố ngẫu nhiên, bề ngoài để rút ra bản chất, quy luật ổn định, lặp đi lặp lại (phạm trù, quy luật kinh tế). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -472,7 +472,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Per the formula for the annual rate of surplus value, M&#39;(year) = m&#39; × n (where n is the number of turnovers per year), increasing the turnover speed (n) directly raises the annual rate of surplus value. Note: a related question in a sibling deck (multi-select) also lists &#39;increases the annual mass of surplus value&#39; as correct, so this single-answer rendering is a simplification; option D is chosen as the most direct, formula-based consequence taught in the textbook.</p></div><div class=\"ml-vi\"><p>Theo công thức tỷ suất giá trị thặng dư hàng năm M&#39;(năm) = m&#39; x n (n là số vòng chu chuyển trong năm), tăng tốc độ chu chuyển (tăng n) trực tiếp làm tăng tỷ suất giá trị thặng dư hàng năm. Lưu ý: một câu tương tự dạng chọn nhiều đáp án ở đề khác cũng liệt kê &#39;tăng khối lượng giá trị thặng dư hàng năm&#39; là đúng, nên bản chọn-một-đáp-án này chọn D vì đây là hệ quả trực tiếp nhất theo công thức được giáo trình nhấn mạnh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Per the formula for the annual rate of surplus value, M&#39;(year) = m&#39; × n (where n is the number of turnovers per year), increasing the turnover speed (n) directly raises the annual rate of surplus value. </p></div><div class=\"ml-vi\"><p>Theo công thức tỷ suất giá trị thặng dư hàng năm M&#39;(năm) = m&#39; x n (n là số vòng chu chuyển trong năm), tăng tốc độ chu chuyển (tăng n) trực tiếp làm tăng tỷ suất giá trị thặng dư hàng năm. Lưu ý: một câu tương tự dạng chọn nhiều đáp án ở đề khác cũng liệt kê &#39;tăng khối lượng giá trị thặng dư hàng năm&#39; là đúng, nên bản chọn-một-đáp-án này chọn D vì đây là hệ quả trực tiếp nhất theo công thức được giáo trình nhấn mạnh.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -736,7 +736,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>This item is genuinely ambiguous as rendered: the textbook actually lists THREE positive historical roles of capitalism - promoting productive forces (A), achieving socialization of production (B), and transforming small production into large modern production (D) - while only C (&#39;completely eliminating class exploitation&#39;) is definitely false, since capitalism does not abolish exploitation. The source image shows no &#39;(choose N answers)&#39; marker, unlike a similar multi-select question in a sibling deck, so this was treated as single-answer and A was picked as the most emphasized/primary role (development of productive forces), but B and D are equally valid per the same curriculum.</p></div><div class=\"ml-vi\"><p>Câu này thực sự mơ hồ khi hiển thị dạng một đáp án: giáo trình liệt kê BA vai trò tích cực của chủ nghĩa tư bản - thúc đẩy lực lượng sản xuất (A), thực hiện xã hội hoá sản xuất (B), và chuyển sản xuất nhỏ thành sản xuất lớn hiện đại (D) - trong khi chỉ có C (&#39;xoá bỏ hoàn toàn bóc lột giai cấp&#39;) chắc chắn sai vì chủ nghĩa tư bản không xoá bỏ bóc lột. Ảnh gốc không có dòng &#39;(chọn N đáp án)&#39; như một câu tương tự dạng chọn nhiều ở đề khác, nên đây được xử lý như câu chọn một đáp án và chọn A là vai trò được nhấn mạnh nhất (thúc đẩy lực lượng sản xuất), dù B và D cũng đúng theo cùng giáo trình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This item is genuinely ambiguous as rendered: the textbook actually lists THREE positive historical roles of capitalism - promoting productive forces (A), achieving socialization of production (B), and transforming small production into large modern production (D) - while only C (&#39;completely eliminating class exploitation&#39;) is definitely false, since capitalism does not abolish exploitation. </p></div><div class=\"ml-vi\"><p>Câu này thực sự mơ hồ khi hiển thị dạng một đáp án: giáo trình liệt kê BA vai trò tích cực của chủ nghĩa tư bản - thúc đẩy lực lượng sản xuất (A), thực hiện xã hội hoá sản xuất (B), và chuyển sản xuất nhỏ thành sản xuất lớn hiện đại (D) - trong khi chỉ có C (&#39;xoá bỏ hoàn toàn bóc lột giai cấp&#39;) chắc chắn sai vì chủ nghĩa tư bản không xoá bỏ bóc lột. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -977,7 +977,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The market economy reached its most developed and dominant form under capitalism. Note: option B in the source image is rendered with an overlapping/garbled duplicate of option A&#39;s text; it has been transcribed as &#39;Chiếm hữu nô lệ&#39; based on the legible underlying text.</p></div><div class=\"ml-vi\"><p>Kinh tế thị trường phát triển mạnh mẽ nhất và trở thành phương thức kinh tế phổ biến dưới chủ nghĩa tư bản. Lưu ý: phương án B trong ảnh gốc bị lỗi hiển thị chồng chữ với phương án A; đã được phiên âm là &#39;Chiếm hữu nô lệ&#39; theo phần chữ đọc được bên dưới lớp chồng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The market economy reached its most developed and dominant form under capitalism. </p></div><div class=\"ml-vi\"><p>Kinh tế thị trường phát triển mạnh mẽ nhất và trở thành phương thức kinh tế phổ biến dưới chủ nghĩa tư bản. </p></div>"
         },
         {
           "kind": "MCQ",

@@ -918,13 +918,14 @@ finished: true,
               </>
             ) : (
               <>
-                <h2 className="text-sm font-mono font-semibold text-[#f8fafc]">
-                  <span className="text-[#22d3ee]">root</span>
-                  <span className="text-[#64748b]">@</span>
+                {/* Điện thoại: tên đủ dài hơn chỗ còn lại cạnh mấy nút ⇒ xuống hai dòng. Màn hẹp bỏ "root@", và luôn giữ một dòng. */}
+                <h2 className="truncate whitespace-nowrap text-sm font-mono font-semibold text-[#f8fafc]">
+                  <span className="hidden sm:inline"><span className="text-[#22d3ee]">root</span>
+                  <span className="text-[#64748b]">@</span></span>
                   <span className="text-[#22d3ee]">CuongMini-OS</span>
                   <span className="text-[#64748b]">:~#</span>
                 </h2>
-                <p className="text-[11px] text-[#64748b] font-mono">
+                <p className="truncate text-[11px] text-[#64748b] font-mono">
                   {isStreaming ? (
                     <><span className="text-[#22d3ee]">[SYS]</span> Processing... {isAuthenticated ? 'AUTH' : 'GUEST'}</>
                   ) : (
@@ -1243,7 +1244,8 @@ finished: true,
                 onPaste={nhanDan}
                 onFocus={() => { setFocused(true); lamMoiNguCanh(); }}
                 onBlur={() => setFocused(false)}
-                placeholder={L('Hỏi CuongMini… (dán ảnh, kéo tệp)', 'Ask CuongMini… (paste images, drop files)')}
+                placeholder={L('Hỏi CuongMini…', 'Ask CuongMini…')}
+                title={L('Dán ảnh hoặc kéo tệp vào đây được', 'You can paste images or drop files here')}
                 rows={1}
                 className={`
                   block w-full pl-7 pr-12 py-2.5 bg-[#0a0a0f] rounded-xl text-[13px] leading-5 text-[#f8fafc]

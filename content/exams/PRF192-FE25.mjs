@@ -381,26 +381,26 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>In C, we cannot use the assignment operator (=) directly to copy the value of one string into another. So how do we assign the value of one string to another?</p></div><div class=\"ml-vi\"><p>Trong C, chúng ta không thể dùng toán tử gán (=) trực tiếp để sao chép giá trị của một chuỗi sang chuỗi khác. Vậy làm thế nào để gán giá trị của một chuỗi cho chuỗi khác?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In C, we can not use assignment operator directly. So how do we assign the value of one string […]</p></div><div class=\"ml-vi\"><p>Trong C, chúng ta không dùng toán tử gán trực tiếp được. Vậy làm thế nào để gán giá trị của một chuỗi […]</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRF192/D25/q16.png",
           "options": [
             {
-              "text": "It is not possible to do that directly|||Không thể làm điều đó một cách trực tiếp"
+              "text": "[…] that|||[…] điều đó"
             },
             {
-              "text": "By using a (fake) stringcopy function|||Dùng một hàm stringcopy (không có thật)"
+              "text": "[…]ingcopy function|||Hàm […]ingcopy"
             },
             {
-              "text": "By using the strcpy function|||Dùng hàm strcpy"
+              "text": "[…]cpy function|||Hàm […]cpy"
             },
             {
-              "text": "By using the strcmp function|||Dùng hàm strcmp"
+              "text": "[…]cmp function|||Hàm […]cmp"
             }
           ],
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>C provides the standard library function strcpy(dest, src) specifically to copy string content, since character arrays cannot be assigned with &#39;=&#39;. Note: the source image for this question was clipped on the left margin (question stem and option text were cut off), so the exact wording is reconstructed from the visible fragments (&#39;...cpy function&#39;, &#39;...cmp function&#39;); strcpy is the standard, well-known correct answer to this classic question.</p></div><div class=\"ml-vi\"><p>Thư viện chuẩn C cung cấp hàm strcpy(dest, src) để sao chép nội dung chuỗi, vì mảng ký tự không thể gán bằng &#39;=&#39;. Lưu ý: ảnh gốc của câu này bị cắt mất lề trái (cả phần đề bài lẫn đáp án đều bị cắt chữ), nên nội dung chính xác được suy luận lại từ các đoạn chữ còn thấy được (&#39;...cpy function&#39;, &#39;...cmp function&#39;); strcpy là đáp án chuẩn, quen thuộc cho câu hỏi kinh điển này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>C provides the standard library function strcpy(dest, src) specifically to copy string content, since character arrays cannot be assigned with &#39;=&#39;. </p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Thư viện chuẩn C cung cấp hàm strcpy(dest, src) để sao chép nội dung chuỗi, vì mảng ký tự không thể gán bằng &#39;=&#39;. </p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1075,7 +1075,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>b = --a: a is pre-decremented to 3, then b=3 (a is now 3). c = a--: c takes the current value of a (3), then a is post-decremented to 2. Final: a=2, b=3, c=3, concatenated by the format string &quot;%d%d%d&quot; (no separators) as &quot;233&quot;. Note: the source image renders the -- operators with unusual spacing (&#39;- -a&#39; / &#39;a- -&#39;); this reading of pre/post-decrement is the one consistent with one of the given numeric answer choices.</p></div><div class=\"ml-vi\"><p>b = --a: a được giảm trước xuống 3, sau đó b=3 (a hiện là 3). c = a--: c nhận giá trị hiện tại của a (3), sau đó a giảm sau xuống 2. Kết quả: a=2, b=3, c=3, nối liền theo chuỗi định dạng &quot;%d%d%d&quot; (không có ký tự phân cách) thành &quot;233&quot;. Lưu ý: ảnh gốc hiển thị toán tử -- với khoảng cách bất thường (&#39;- -a&#39; / &#39;a- -&#39;); cách đọc là toán tử tăng/giảm trước/sau này là cách khớp với một trong các đáp án số cho sẵn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>b = --a: a is pre-decremented to 3, then b=3 (a is now 3). c = a--: c takes the current value of a (3), then a is post-decremented to 2. Final: a=2, b=3, c=3, concatenated by the format string &quot;%d%d%d&quot; (no separators) as &quot;233&quot;. </p></div><div class=\"ml-vi\"><p>b = --a: a được giảm trước xuống 3, sau đó b=3 (a hiện là 3). c = a--: c nhận giá trị hiện tại của a (3), sau đó a giảm sau xuống 2. Kết quả: a=2, b=3, c=3, nối liền theo chuỗi định dạng &quot;%d%d%d&quot; (không có ký tự phân cách) thành &quot;233&quot;. </p></div>"
         },
         {
           "kind": "MCQ",

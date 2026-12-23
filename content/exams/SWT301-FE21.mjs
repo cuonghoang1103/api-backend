@@ -799,16 +799,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE21/q33.png",
           "options": [
             {
-              "text": "Login Browse Basket Checkout Basket Logout.|||Login Browse Basket Checkout Basket Logout."
+              "text": "Login Browse Basket Checkout Basket Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Thanh toán, Giỏ hàng, Đăng xuất (Login Browse Basket Checkout Basket Logout)."
             },
             {
-              "text": "Login Browse Basket Checkout Pay Logout.|||Login Browse Basket Checkout Pay Logout."
+              "text": "Login Browse Basket Checkout Pay Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Thanh toán, Trả tiền, Đăng xuất (Login Browse Basket Checkout Pay Logout)."
             },
             {
-              "text": "Login Browse Basket Checkout Basket Checkout Pay Logout.|||Login Browse Basket Checkout Basket Checkout Pay Logout."
+              "text": "Login Browse Basket Checkout Basket Checkout Pay Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Thanh toán, Giỏ hàng, Thanh toán, Trả tiền, Đăng xuất (Login Browse Basket Checkout Basket Checkout Pay Logout)."
             },
             {
-              "text": "Login Browse Basket Browse Basket Checkout Pay Logout.|||Login Browse Basket Browse Basket Checkout Pay Logout."
+              "text": "Login Browse Basket Browse Basket Checkout Pay Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Xem hàng, Giỏ hàng, Thanh toán, Trả tiền, Đăng xuất (Login Browse Basket Browse Basket Checkout Pay Logout)."
             }
           ],
           "correctIndexes": [

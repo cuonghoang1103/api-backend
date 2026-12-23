@@ -1,0 +1,1098 @@
+{
+ "ban": "18.4 (Homebrew)",
+ "bai": {
+  "read": [
+   {
+    "p": "A",
+    "sql": "BEGIN;",
+    "ra": {
+     "A": "BEGIN"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "A",
+    "sql": "UPDATE accounts SET balance = balance - 10 WHERE id = 'Lan';",
+    "ra": {
+     "A": "UPDATE 1"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "B",
+    "sql": "SELECT balance FROM accounts WHERE id = 'Lan';",
+    "ra": {
+     "B": "100"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "A",
+    "sql": "SELECT balance FROM accounts WHERE id = 'Lan';",
+    "ra": {
+     "A": "90"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "A",
+    "sql": "COMMIT;",
+    "ra": {
+     "A": "COMMIT"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "B",
+    "sql": "SELECT balance FROM accounts WHERE id = 'Lan';",
+    "ra": {
+     "B": "90"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   }
+  ],
+  "snapshot": [
+   {
+    "p": "B",
+    "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ;",
+    "ra": {
+     "B": "BEGIN"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "B",
+    "sql": "SELECT balance FROM accounts WHERE id = 'Lan';",
+    "ra": {
+     "B": "100"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "A",
+    "sql": "UPDATE accounts SET balance = balance - 10 WHERE id = 'Lan';",
+    "ra": {
+     "A": "UPDATE 1"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "B",
+    "sql": "SELECT balance FROM accounts WHERE id = 'Lan';",
+    "ra": {
+     "B": "100"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "A",
+    "sql": "VACUUM VERBOSE accounts;",
+    "ra": {
+     "A": "tuples: 0 removed, 2 remain, 1 are dead but not yet removable"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "B",
+    "sql": "COMMIT;",
+    "ra": {
+     "B": "COMMIT"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "A",
+    "sql": "VACUUM VERBOSE accounts;",
+    "ra": {
+     "A": "tuples: 1 removed, 1 remain, 0 are dead but not yet removable"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   }
+  ],
+  "lost": [
+   {
+    "p": "A",
+    "sql": "BEGIN;",
+    "ra": {
+     "A": "BEGIN"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "B",
+    "sql": "BEGIN;",
+    "ra": {
+     "B": "BEGIN"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "A",
+    "sql": "SELECT balance FROM accounts WHERE id = 'Lan';",
+    "ra": {
+     "A": "100"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "B",
+    "sql": "SELECT balance FROM accounts WHERE id = 'Lan';",
+    "ra": {
+     "B": "100"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "A",
+    "sql": "UPDATE accounts SET balance = 100 - 10 WHERE id = 'Lan';",
+    "ra": {
+     "A": "UPDATE 1"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "B",
+    "sql": "UPDATE accounts SET balance = 100 - 20 WHERE id = 'Lan';",
+    "ra": {},
+    "treo": [
+     "B"
+    ],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "A",
+    "sql": "COMMIT;",
+    "ra": {
+     "A": "COMMIT",
+     "B": "UPDATE 1"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 2,
+      "khoa": false
+     },
+     {
+      "o": 3,
+      "id": "Lan",
+      "so": 80,
+      "xmin": 2,
+      "xmax": 2,
+      "khoa": true
+     }
+    ]
+   },
+   {
+    "p": "B",
+    "sql": "COMMIT;",
+    "ra": {
+     "B": "COMMIT"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 2,
+      "khoa": false
+     },
+     {
+      "o": 3,
+      "id": "Lan",
+      "so": 80,
+      "xmin": 2,
+      "xmax": 2,
+      "khoa": true
+     }
+    ]
+   },
+   {
+    "p": "A",
+    "sql": "SELECT balance FROM accounts WHERE id = 'Lan';",
+    "ra": {
+     "A": "80"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 2,
+      "khoa": false
+     },
+     {
+      "o": 3,
+      "id": "Lan",
+      "so": 80,
+      "xmin": 2,
+      "xmax": 2,
+      "khoa": true
+     }
+    ]
+   }
+  ],
+  "lock": [
+   {
+    "p": "A",
+    "sql": "BEGIN;",
+    "ra": {
+     "A": "BEGIN"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "B",
+    "sql": "BEGIN;",
+    "ra": {
+     "B": "BEGIN"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "A",
+    "sql": "SELECT balance FROM accounts WHERE id = 'Lan' FOR UPDATE;",
+    "ra": {
+     "A": "100"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": true
+     }
+    ]
+   },
+   {
+    "p": "B",
+    "sql": "SELECT balance FROM accounts WHERE id = 'Lan' FOR UPDATE;",
+    "ra": {},
+    "treo": [
+     "B"
+    ],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": true
+     }
+    ]
+   },
+   {
+    "p": "A",
+    "sql": "UPDATE accounts SET balance = 100 - 10 WHERE id = 'Lan';",
+    "ra": {
+     "A": "UPDATE 1"
+    },
+    "treo": [
+     "B"
+    ],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 1,
+      "khoa": true
+     }
+    ]
+   },
+   {
+    "p": "A",
+    "sql": "COMMIT;",
+    "ra": {
+     "A": "COMMIT",
+     "B": "90"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 2,
+      "khoa": true
+     }
+    ]
+   },
+   {
+    "p": "B",
+    "sql": "UPDATE accounts SET balance = 90 - 20 WHERE id = 'Lan';",
+    "ra": {
+     "B": "UPDATE 1"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 2,
+      "khoa": false
+     },
+     {
+      "o": 3,
+      "id": "Lan",
+      "so": 70,
+      "xmin": 2,
+      "xmax": 2,
+      "khoa": true
+     }
+    ]
+   },
+   {
+    "p": "B",
+    "sql": "COMMIT;",
+    "ra": {
+     "B": "COMMIT"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 2,
+      "khoa": false
+     },
+     {
+      "o": 3,
+      "id": "Lan",
+      "so": 70,
+      "xmin": 2,
+      "xmax": 2,
+      "khoa": true
+     }
+    ]
+   },
+   {
+    "p": "A",
+    "sql": "SELECT balance FROM accounts WHERE id = 'Lan';",
+    "ra": {
+     "A": "70"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 2,
+      "khoa": false
+     },
+     {
+      "o": 3,
+      "id": "Lan",
+      "so": 70,
+      "xmin": 2,
+      "xmax": 2,
+      "khoa": true
+     }
+    ]
+   }
+  ],
+  "deadlock": [
+   {
+    "p": "A",
+    "sql": "BEGIN;",
+    "ra": {
+     "A": "BEGIN"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 0,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Minh",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "B",
+    "sql": "BEGIN;",
+    "ra": {
+     "B": "BEGIN"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 0,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Minh",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "A",
+    "sql": "UPDATE accounts SET balance = balance - 10 WHERE id = 'Lan';",
+    "ra": {
+     "A": "UPDATE 1"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Minh",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 0,
+      "khoa": false
+     },
+     {
+      "o": 3,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "B",
+    "sql": "UPDATE accounts SET balance = balance - 20 WHERE id = 'Minh';",
+    "ra": {
+     "B": "UPDATE 1"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Minh",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 2,
+      "khoa": false
+     },
+     {
+      "o": 3,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     },
+     {
+      "o": 4,
+      "id": "Minh",
+      "so": 80,
+      "xmin": 2,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "A",
+    "sql": "UPDATE accounts SET balance = balance + 10 WHERE id = 'Minh';",
+    "ra": {},
+    "treo": [
+     "A"
+    ],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 1,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Minh",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 2,
+      "khoa": false
+     },
+     {
+      "o": 3,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     },
+     {
+      "o": 4,
+      "id": "Minh",
+      "so": 80,
+      "xmin": 2,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "B",
+    "sql": "UPDATE accounts SET balance = balance + 20 WHERE id = 'Lan';",
+    "ra": {
+     "A": "ERROR:  deadlock detected",
+     "B": "UPDATE 1"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 2,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Minh",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 2,
+      "khoa": false
+     },
+     {
+      "o": 3,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     },
+     {
+      "o": 4,
+      "id": "Minh",
+      "so": 80,
+      "xmin": 2,
+      "xmax": 0,
+      "khoa": false
+     },
+     {
+      "o": 5,
+      "id": "Lan",
+      "so": 120,
+      "xmin": 2,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "A",
+    "sql": "COMMIT;",
+    "ra": {
+     "A": "ROLLBACK"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 2,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Minh",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 2,
+      "khoa": false
+     },
+     {
+      "o": 3,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     },
+     {
+      "o": 4,
+      "id": "Minh",
+      "so": 80,
+      "xmin": 2,
+      "xmax": 0,
+      "khoa": false
+     },
+     {
+      "o": 5,
+      "id": "Lan",
+      "so": 120,
+      "xmin": 2,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   },
+   {
+    "p": "B",
+    "sql": "COMMIT;",
+    "ra": {
+     "B": "COMMIT"
+    },
+    "treo": [],
+    "ban": [
+     {
+      "o": 1,
+      "id": "Lan",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 2,
+      "khoa": false
+     },
+     {
+      "o": 2,
+      "id": "Minh",
+      "so": 100,
+      "xmin": 0,
+      "xmax": 2,
+      "khoa": false
+     },
+     {
+      "o": 3,
+      "id": "Lan",
+      "so": 90,
+      "xmin": 1,
+      "xmax": 0,
+      "khoa": false
+     },
+     {
+      "o": 4,
+      "id": "Minh",
+      "so": 80,
+      "xmin": 2,
+      "xmax": 0,
+      "khoa": false
+     },
+     {
+      "o": 5,
+      "id": "Lan",
+      "so": 120,
+      "xmin": 2,
+      "xmax": 0,
+      "khoa": false
+     }
+    ]
+   }
+  ]
+ }
+}

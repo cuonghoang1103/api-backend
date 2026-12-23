@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>のみもの (nomimono, &quot;drink/beverage&quot;) is written 飲み物. The other options combine mismatched kanji (食, 牧) that do not form this word. Note: the source UI had checkbox D pre-marked, but that is a false highlight — verified by grammar/vocabulary.</p></div><div class=\"ml-vi\"><p>のみもの (đồ uống) viết là 飲み物. Các phương án khác ghép sai chữ Hán (食, 牧), không tạo thành từ này. Lưu ý: giao diện gốc tô sẵn đáp án D, nhưng đó là tô sai — đã tự kiểm lại theo ngữ pháp/từ vựng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>のみもの (nomimono, &quot;drink/beverage&quot;) is written 飲み物. The other options combine mismatched kanji (食, 牧) that do not form this word. </p></div><div class=\"ml-vi\"><p>のみもの (đồ uống) viết là 飲み物. Các phương án khác ghép sai chữ Hán (食, 牧), không tạo thành từ này. Lưu ý: giao diện gốc tô sẵn đáp án D, nhưng đó là tô sai — đã tự kiểm lại theo ngữ pháp/từ vựng.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -214,7 +214,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the appropriate answer to fill in the blank:<br/>A：Bさんは（　）かいしゃへ　行きますか。<br/>B：あるいて　行きます。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn đáp án thích hợp điền vào chỗ trống:<br/>A：Bさんは（　）かいしゃへ　行きますか。<br/>B：あるいて　行きます。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q33.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q9.png",
           "options": [
             {
               "text": "なんで|||なんで"
@@ -238,7 +238,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>How is the kanji in the brackets read:<br/>きょうは　【休日】ですから、うちで　テレビを　みます。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chữ Hán trong ngoặc có cách đọc thế nào:<br/>きょうは　【休日】ですから、うちで　テレビを　みます。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q32.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q10.png",
           "options": [
             {
               "text": "きゅうじつ|||きゅうじつ"
@@ -262,7 +262,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the translation that best matches the following Vietnamese sentence:<br/>Cái bánh ngọt này không ngọt lắm.</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn câu dịch phù hợp nhất với câu tiếng Việt sau:<br/>Cái bánh ngọt này không ngọt lắm.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q31.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q11.png",
           "options": [
             {
               "text": "この　ケーキは　すこし　あまいです。|||この　ケーキは　すこし　あまいです。"
@@ -286,7 +286,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the appropriate answer to fill in the blank:<br/>やまで　はなの　しゃしんを（　）。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn đáp án thích hợp điền vào chỗ trống:<br/>やまで　はなの　しゃしんを（　）。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q30.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q12.png",
           "options": [
             {
               "text": "つくります|||つくります"
@@ -310,7 +310,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the appropriate answer to fill in the blank:<br/>私は（　）りょうりが　すきです。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn đáp án thích hợp điền vào chỗ trống:<br/>私は（　）りょうりが　すきです。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q29.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q13.png",
           "options": [
             {
               "text": "からい|||からい"
@@ -334,7 +334,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the appropriate answer to fill in the blank:<br/>日本は　6月　あめが（　）です。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn đáp án thích hợp điền vào chỗ trống:<br/>日本は　6月　あめが（　）です。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q28.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q14.png",
           "options": [
             {
               "text": "ちいさい|||ちいさい"
@@ -670,7 +670,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the appropriate answer to fill in the blank:<br/>きのう　せんたくしました。（　）へやを　そうじしました。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn đáp án thích hợp điền vào chỗ trống:<br/>きのう　せんたくしました。（　）へやを　そうじしました。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q14.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q28.png",
           "options": [
             {
               "text": "そして|||そして"
@@ -694,7 +694,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the translation that best matches the following Vietnamese sentence:<br/>Ở thành phố của tôi có ngôi chùa cổ.</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn câu dịch phù hợp nhất với câu tiếng Việt sau:<br/>Ở thành phố của tôi có ngôi chùa cổ.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q13.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q29.png",
           "options": [
             {
               "text": "私の　まちに　ふるい　おてらが　あります。|||私の　まちに　ふるい　おてらが　あります。"
@@ -712,13 +712,13 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Existence construction [place]に [thing]が あります: 私の まちに ふるい おてらが あります (&quot;there is an old temple in my city&quot;). B changes meaning (&quot;my city IS an old temple&quot;), C wrongly uses で instead of に for existence, D uses じんじゃ (shrine) instead of おてら (Buddhist temple, matching &quot;chùa&quot;). DUPLICATE NOTE: this exact question/content also appears at n=13 (source files q29.png and q30.png, true positions 13 and 12, are identical in content) — transcribed here as its own bank line per instructions.</p></div><div class=\"ml-vi\"><p>Cấu trúc tồn tại [địa điểm]に [vật]が あります: 私の まちに ふるい おてらが あります (&quot;thành phố tôi có ngôi chùa cổ&quot;). B đổi nghĩa (&quot;thành phố tôi LÀ một ngôi chùa cổ&quot;), C dùng sai で thay vì に cho câu tồn tại, D dùng じんじゃ (đền thần đạo) thay vì おてら (chùa Phật giáo, khớp với &quot;chùa&quot;). GHI CHÚ TRÙNG LẶP: câu hỏi/nội dung này giống hệt câu ở n=13 (file gốc q29.png và q30.png, ứng với vị trí thật 13 và 12, có nội dung giống hệt nhau) — vẫn được chép thành dòng riêng theo đúng yêu cầu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Existence construction [place]に [thing]が あります: 私の まちに ふるい おてらが あります (&quot;there is an old temple in my city&quot;). B changes meaning (&quot;my city IS an old temple&quot;), C wrongly uses で instead of に for existence, D uses じんじゃ (shrine) instead of おてら (Buddhist temple, matching &quot;chùa&quot;). </p></div><div class=\"ml-vi\"><p>Cấu trúc tồn tại [địa điểm]に [vật]が あります: 私の まちに ふるい おてらが あります (&quot;thành phố tôi có ngôi chùa cổ&quot;). B đổi nghĩa (&quot;thành phố tôi LÀ một ngôi chùa cổ&quot;), C dùng sai で thay vì に cho câu tồn tại, D dùng じんじゃ (đền thần đạo) thay vì おてら (chùa Phật giáo, khớp với &quot;chùa&quot;). </p></div>"
         },
         {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the translation that best matches the following Vietnamese sentence:<br/>Ở thành phố của tôi có ngôi chùa cổ.</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn câu dịch phù hợp nhất với câu tiếng Việt sau:<br/>Ở thành phố của tôi có ngôi chùa cổ.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q12.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q30.png",
           "options": [
             {
               "text": "私の　まちに　ふるい　おてらが　あります。|||私の　まちに　ふるい　おてらが　あります。"
@@ -736,13 +736,13 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Existence construction [place]に [thing]が あります: 私の まちに ふるい おてらが あります (&quot;there is an old temple in my city&quot;). B changes meaning, C wrongly uses で instead of に for existence, D uses じんじゃ (shrine) instead of おてら (temple). DUPLICATE NOTE: this exact question/content also appears at n=29 (source files q29.png and q30.png, true positions 13 and 12, are identical in content) — transcribed here as its own bank line per instructions.</p></div><div class=\"ml-vi\"><p>Cấu trúc tồn tại [địa điểm]に [vật]が あります: 私の まちに ふるい おてらが あります (&quot;thành phố tôi có ngôi chùa cổ&quot;). B đổi nghĩa, C dùng sai で thay vì に, D dùng じんじゃ (đền thần đạo) thay vì おてら (chùa). GHI CHÚ TRÙNG LẶP: câu hỏi/nội dung này giống hệt câu ở n=29 (file gốc q29.png và q30.png, ứng với vị trí thật 13 và 12, có nội dung giống hệt nhau) — vẫn được chép thành dòng riêng theo đúng yêu cầu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Existence construction [place]に [thing]が あります: 私の まちに ふるい おてらが あります (&quot;there is an old temple in my city&quot;). B changes meaning, C wrongly uses で instead of に for existence, D uses じんじゃ (shrine) instead of おてら (temple). </p></div><div class=\"ml-vi\"><p>Cấu trúc tồn tại [địa điểm]に [vật]が あります: 私の まちに ふるい おてらが あります (&quot;thành phố tôi có ngôi chùa cổ&quot;). B đổi nghĩa, C dùng sai で thay vì に, D dùng じんじゃ (đền thần đạo) thay vì おてら (chùa). </p></div>"
         },
         {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the appropriate answer to fill in the blank:<br/>タイは　いちねんじゅう（　）あついです。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn đáp án thích hợp điền vào chỗ trống:<br/>タイは　いちねんじゅう（　）あついです。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q11.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q31.png",
           "options": [
             {
               "text": "が|||が"
@@ -766,7 +766,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the appropriate answer to fill in the blank:<br/>きのう　おんせんに　はいりました。きもちが　とても（　）。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn đáp án thích hợp điền vào chỗ trống:<br/>きのう　おんせんに　はいりました。きもちが　とても（　）。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q10.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q32.png",
           "options": [
             {
               "text": "いいでした|||いいでした"
@@ -790,7 +790,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the appropriate answer to fill in the blank:<br/>A：Bさん、なつ、どこかへ　行きますか。<br/>B：（　）。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn đáp án thích hợp điền vào chỗ trống:<br/>A：Bさん、なつ、どこかへ　行きますか。<br/>B：（　）。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q9.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q33.png",
           "options": [
             {
               "text": "うみへ　行きます|||うみへ　行きます"

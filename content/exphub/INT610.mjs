@@ -37,7 +37,7 @@ docker exec -it hiring-db psql -U postgres -d hiring -c "\\l"`,
         language: 'bash',
         code: `npx create-next-app@latest ai-recruit --ts --app --eslint
 cd ai-recruit
-npm install prisma @prisma/client next-auth zod
+npm install prisma@6 @prisma/client@6 next-auth zod
 npx prisma init --datasource-provider postgresql
 
 # .env (KHONG commit):

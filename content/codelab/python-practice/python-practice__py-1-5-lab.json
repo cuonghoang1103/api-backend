@@ -1,0 +1,177 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-1-5-lab",
+  "lesson": {
+    "course": "python",
+    "slug": "py-1-5-lab"
+  },
+  "exercises": [
+    {
+      "title": "The day sheet: clean it and report every bad line",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 45,
+      "points": 30,
+      "concepts": [
+        "while",
+        "set",
+        "dict",
+        "validation"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Drivers type their orders on the phone. The office needs a total per city and a list of the lines that somebody has to correct. This is the grown-up version of the lab in the lesson: the grader looks at every rule separately.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read lines <code>code ; city ; amount</code> until an empty line.</li>\n  <li>Spaces around the fields do not matter; code and city may be in lower case.</li>\n  <li>Check in this order and report only the first problem: not exactly 3 fields → <code>fields</code>; city not HN, DN or HCM → <code>city</code>; the amount is refused by <code>amount_of</code> (the strict function of Lesson 1.4, already in the starter) → <code>amount</code>; code already accepted before → <code>duplicate</code>.</li>\n  <li>A rejected line does not count as “already accepted”.</li>\n  <li>Output: per city in the order HN, DN, HCM <code>HN: orders 2, sum 180,000</code>, only cities with orders. Then <code>line 4: city</code> for each bad line in input order.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tài xế gõ đơn trên điện thoại. Văn phòng cần tổng theo thành phố và danh sách những dòng phải sửa. Đây là bản đầy đủ của bài lab trong khoá: máy chấm xét riêng từng luật.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Đọc các dòng <code>mã ; thành phố ; số tiền</code> tới khi gặp dòng trống.</li>\n  <li>Dấu cách quanh các trường không quan trọng; mã và thành phố có thể viết thường.</li>\n  <li>Kiểm theo thứ tự này và chỉ báo lỗi đầu tiên: không đúng 3 trường → <code>fields</code>; thành phố không phải HN, DN, HCM → <code>city</code>; số tiền bị <code>amount_of</code> từ chối (hàm khắt khe của Bài 1.4, có sẵn trong mã khởi đầu) → <code>amount</code>; mã đã được nhận trước đó → <code>duplicate</code>.</li>\n  <li>Dòng bị loại không tính là “đã được nhận”.</li>\n  <li>Output: mỗi thành phố theo thứ tự HN, DN, HCM một dòng <code>HN: orders 2, sum 180,000</code>, chỉ in thành phố có đơn. Sau đó mỗi dòng hỏng một dòng <code>line 4: city</code>, theo thứ tự đầu vào.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "SM-1 ; HN ; 135.000\nSM-2;hn;45000đ\nSM-3 ; DN ; 20.000 đ\n\n",
+          "output": "HN: orders 2, sum 180,000\nDN: orders 1, sum 20,000"
+        },
+        {
+          "input": "SM-1;HN;1000\nSM-2;HP;1000\nSM-3;HN;abc\nSM-1;HN;5000\nSM-4;HN\n\n",
+          "output": "HN: orders 1, sum 1,000\nline 2: city\nline 3: amount\nline 4: duplicate\nline 5: fields"
+        },
+        {
+          "input": "SM-1;HN;abc\nsm-1;HN;7000\n\n",
+          "output": "HN: orders 1, sum 7,000\nline 1: amount"
+        }
+      ],
+      "hintsJson": [
+        "<code>amount_of</code> is there already. Print the three fields of each line first.|||<code>amount_of</code> đã có sẵn. Trước hết hãy in ba trường của từng dòng.",
+        "Collect bad lines in a list and print them at the end.|||Gom các dòng hỏng vào một list rồi in ở cuối.",
+        "<code>if … elif … elif … else</code> gives you “only the first problem” for free.|||<code>if … elif … elif … else</code> cho sẵn ý “chỉ lỗi đầu tiên”."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "CITIES = (\"HN\", \"DN\", \"HCM\")\n\n\ndef amount_of(text):\n    \"\"\"'1.250.000 đ' -> 1250000; None if it is not clearly an amount\"\"\"\n    text = text.lower()\n    for unit in (\"vnđ\", \"vnd\", \"đ\", \"₫\"):\n        text = text.replace(unit, \"\")\n    text = text.strip()\n    if \".\" in text and \",\" in text:\n        return None\n    groups = text.replace(\",\", \".\").split(\".\")\n    for group in groups:\n        if not group.isdecimal():\n            return None\n    for group in groups[1:]:\n        if len(group) != 3:\n            return None\n    if len(groups) > 1 and len(groups[0]) > 3:\n        return None\n    return int(\"\".join(groups))\n\n\nnumber = 0\nwhile True:\n    line = input()\n    if not line:\n        break\n    number += 1\n    fields = line.split(\";\")\n    print(number, fields)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "CITIES = (\"HN\", \"DN\", \"HCM\")\n\n\ndef amount_of(text):\n    \"\"\"'1.250.000 đ' -> 1250000; None if it is not clearly an amount\"\"\"\n    text = text.lower()\n    for unit in (\"vnđ\", \"vnd\", \"đ\", \"₫\"):\n        text = text.replace(unit, \"\")\n    text = text.strip()\n    if \".\" in text and \",\" in text:\n        return None\n    groups = text.replace(\",\", \".\").split(\".\")\n    for group in groups:\n        if not group.isdecimal():\n            return None\n    for group in groups[1:]:\n        if len(group) != 3:\n            return None\n    if len(groups) > 1 and len(groups[0]) > 3:\n        return None\n    return int(\"\".join(groups))\n\n\nseen, totals, rejected = [], {}, []\nnumber = 0\nwhile True:\n    line = input()\n    if not line:\n        break\n    number += 1\n    fields = [f.strip() for f in line.split(\";\")]\n    if len(fields) != 3:\n        rejected.append((number, \"fields\"))\n        continue\n    code, city, amount = fields[0].upper(), fields[1].upper(), amount_of(fields[2])\n    if city not in CITIES:\n        rejected.append((number, \"city\"))\n    elif amount is None:\n        rejected.append((number, \"amount\"))\n    elif code in seen:\n        rejected.append((number, \"duplicate\"))\n    else:\n        seen.append(code)\n        if city not in totals:\n            totals[city] = [0, 0]\n        totals[city][0] += 1\n        totals[city][1] += amount\n\nfor city in CITIES:\n    if city in totals:\n        count, total = totals[city]\n        print(f\"{city}: orders {count}, sum {total:,}\")\nfor number, reason in rejected:\n    print(f\"line {number}: {reason}\")\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three parts: one function that understands amounts, one loop that decides, one block that prints. If the office changes the report, only the last block changes.</p>",
+      "solutionExplanationHtmlVi": "<p>Ba phần: một hàm hiểu số tiền, một vòng lặp quyết định, một khối in ra. Văn phòng đổi mẫu báo cáo thì chỉ khối cuối thay đổi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "Only good lines",
+              "vi": "Toàn dòng tốt"
+            },
+            "nhap": "SM-1 ; HN ; 135.000\nSM-2;hn;45000đ\nSM-3 ; DN ; 20.000 đ\n\n",
+            "mongDoi": "HN: orders 2, sum 180,000\nDN: orders 1, sum 20,000"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "Every kind of error once",
+              "vi": "Mỗi loại lỗi một lần"
+            },
+            "nhap": "SM-1;HN;1000\nSM-2;HP;1000\nSM-3;HN;abc\nSM-1;HN;5000\nSM-4;HN\n\n",
+            "mongDoi": "HN: orders 1, sum 1,000\nline 2: city\nline 3: amount\nline 4: duplicate\nline 5: fields"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "A rejected code may come again",
+              "vi": "Mã bị loại được phép gửi lại"
+            },
+            "nhap": "SM-1;HN;abc\nsm-1;HN;7000\n\n",
+            "mongDoi": "HN: orders 1, sum 7,000\nline 1: amount"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "The same code in lower case",
+              "vi": "Cùng mã nhưng viết thường"
+            },
+            "nhap": "SM-1;HN;1000\nsm-1 ;DN;2000\n\n",
+            "an": true,
+            "mongDoi": "HN: orders 1, sum 1,000\nline 2: duplicate"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "Several problems in one line",
+              "vi": "Một dòng có nhiều lỗi"
+            },
+            "nhap": "SM-1;HP;abc\nSM-1;HP;5;6\n\n",
+            "an": true,
+            "mongDoi": "line 1: city\nline 2: fields"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "Amount 0, a negative amount, order of the cities",
+              "vi": "Số tiền 0, số âm, thứ tự thành phố"
+            },
+            "nhap": "SM-9;HCM;0\nSM-8;DN;5\nSM-7;HN;-5\n\n",
+            "an": true,
+            "mongDoi": "DN: orders 1, sum 5\nHCM: orders 1, sum 0\nline 3: amount"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "An empty day",
+              "vi": "Một ngày không có đơn"
+            },
+            "nhap": "\n",
+            "mongDoi": "",
+            "an": true
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "Empty fields",
+              "vi": "Trường để trống"
+            },
+            "nhap": "SM-1;HN;đ\nSM-2;HN;\n;;\n\n",
+            "an": true,
+            "mongDoi": "line 1: amount\nline 2: amount\nline 3: city"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "Separators in the wrong place",
+              "vi": "Dấu ngăn đặt sai chỗ"
+            },
+            "nhap": "SM-1;HN;12.5 đ\nSM-2;HN;12.500đ\nSM-3;DN;1,250,000\nSM-4;DN;12,5\n\n",
+            "an": true,
+            "mongDoi": "HN: orders 1, sum 12,500\nDN: orders 1, sum 1,250,000\nline 1: amount\nline 4: amount"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "lab",
+      "mistakesJson": [
+        {
+          "loi": "Putting the code into <code>seen</code> before all checks are done.|||Cho mã vào <code>seen</code> khi chưa kiểm xong."
+        },
+        {
+          "loi": "Testing <code>if not amount</code>: an amount of 0 is valid.|||Viết <code>if not amount</code>: số tiền 0 vẫn hợp lệ."
+        },
+        {
+          "loi": "Counting line numbers only for the good lines.|||Chỉ đếm số dòng cho những dòng tốt."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-8-3-xac-thuc-api",
+  "lesson": {
+    "course": "python",
+    "slug": "py-8-3-xac-thuc-api"
+  },
+  "exercises": [
+    {
+      "title": "A token that expires at night",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "httpx.Auth",
+        "generator",
+        "token refresh"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The partner gives out tokens that expire. The rest of your program should write <code>client.get(\"/orders\")</code> and know nothing about it.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>TokenAuth(login_url, secret)</code> is a class from <code>httpx.Auth</code> with a generator <code>auth_flow(request)</code>. It logs in with <code>POST login_url</code> and the JSON <code>{\"secret\": …}</code>, takes <code>token</code> from the answer and sends <code>Authorization: Bearer &lt;token&gt;</code>.</li>\n  <li>It logs in before the first call, and again when a call gets a 401; then the call is repeated <strong>once</strong>. A token that works is used again.</li>\n  <li>A refused login is an <code>httpx.HTTPStatusError</code>, not an endless loop.</li>\n  <li>The secret does not appear in the <code>repr</code> of the object.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đối tác phát token có hạn. Phần còn lại của chương trình chỉ nên viết <code>client.get(\"/orders\")</code> và không cần biết gì về chuyện đó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>TokenAuth(login_url, secret)</code> là lớp kế thừa <code>httpx.Auth</code> có generator <code>auth_flow(request)</code>. Nó đăng nhập bằng <code>POST login_url</code> với JSON <code>{\"secret\": …}</code>, lấy <code>token</code> trong câu trả lời và gửi <code>Authorization: Bearer &lt;token&gt;</code>.</li>\n  <li>Nó đăng nhập trước lời gọi đầu tiên, và đăng nhập lại khi một lời gọi nhận 401; sau đó lặp lại lời gọi đúng <strong>một lần</strong>. Token còn dùng được thì dùng tiếp.</li>\n  <li>Đăng nhập bị từ chối thì là <code>httpx.HTTPStatusError</code>, không phải vòng lặp vô tận.</li>\n  <li>Bí mật không xuất hiện trong <code>repr</code> của đối tượng.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "import httpx\nfrom fake import Server, make_client\ns = Server(lifetime=2)\nclient = make_client(s, TokenAuth(\"https://partner.example/login\", \"s3cret\"))\n([client.get(\"/a\").status_code for _ in range(3)], s.log)",
+          "output": "([200, 200, 200], ['/login', '/a', '/a', '/a', '/login', '/a'])"
+        },
+        {
+          "input": "import httpx\nfrom fake import Server, make_client\nclient = make_client(Server(), TokenAuth(\"https://partner.example/login\", \"wrong\"))\nclient.get(\"/a\")",
+          "output": "HTTPStatusError"
+        },
+        {
+          "input": "import httpx\nfrom fake import Server, make_client\ns = Server()\nclient = make_client(s, TokenAuth(\"https://partner.example/login\", \"s3cret\"))\n(client.get(\"/nothing\").status_code, s.log)",
+          "output": "(404, ['/login', '/nothing'])"
+        }
+      ],
+      "hintsJson": [
+        "<code>response = yield request</code>: httpx sends the request and hands you the answer.|||<code>response = yield request</code>: httpx gửi request rồi trao câu trả lời cho bạn.",
+        "A helper generator for the login: <code>yield from self._login()</code>.|||Một generator phụ cho việc đăng nhập: <code>yield from self._login()</code>.",
+        "<code>requires_response_body = True</code>, otherwise the JSON of the login cannot be read yet.|||<code>requires_response_body = True</code>, không thì chưa đọc được JSON của lần đăng nhập."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import httpx\n\n\nclass TokenAuth(httpx.Auth):\n    def __init__(self, login_url, secret):\n        self.login_url, self.secret = login_url, secret\n\n    def auth_flow(self, request):\n        request.headers[\"Authorization\"] = f\"Bearer {self.secret}\"\n        yield request\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import httpx\n\n\nclass TokenAuth(httpx.Auth):\n    requires_response_body = True\n\n    def __init__(self, login_url, secret):\n        self.login_url, self._secret, self._token = login_url, secret, None\n\n    def __repr__(self):\n        return f\"TokenAuth({self.login_url!r})\"\n\n    def auth_flow(self, request):\n        fresh = False\n        if self._token is None:\n            yield from self._login()\n            fresh = True\n        request.headers[\"Authorization\"] = f\"Bearer {self._token}\"\n        response = yield request\n        if response.status_code == 401 and not fresh:\n            yield from self._login()\n            request.headers[\"Authorization\"] = f\"Bearer {self._token}\"\n            yield request\n\n    def _login(self):\n        body = {\"secret\": self._secret}\n        answer = yield httpx.Request(\"POST\", self.login_url, json=body)\n        answer.raise_for_status()\n        self._token = answer.json()[\"token\"]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The login is hidden at the only place through which every call has to pass. If the token had a known lifetime, you would renew it a minute early and save the 401.</p>",
+      "solutionExplanationHtmlVi": "<p>Việc đăng nhập được giấu ở đúng nơi mọi lời gọi đều phải đi qua. Nếu biết trước hạn dùng của token thì nên làm mới sớm một phút, khỏi tốn một lần 401.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "goi": [
+          "httpx"
+        ],
+        "tepDe": {
+          "fake.py": "import httpx\n\n\nclass Server:\n    \"\"\"gives a token for the right secret; each token works for `lifetime` calls\"\"\"\n\n    def __init__(self, lifetime=2, secret=\"s3cret\"):\n        self.lifetime, self.secret = lifetime, secret\n        self.number, self.left, self.log = 0, 0, []\n\n    def __call__(self, request):\n        path = request.url.path\n        self.log.append(path)\n        if path == \"/login\":\n            if request.read() != b'{\"secret\":\"' + self.secret.encode() + b'\"}':\n                return httpx.Response(403, json={\"error\": \"wrong secret\"})\n            self.number, self.left = self.number + 1, self.lifetime\n            return httpx.Response(200, json={\"token\": f\"t{self.number}\"})\n        if request.headers.get(\"Authorization\") != f\"Bearer t{self.number}\" or not self.left:\n            return httpx.Response(401)\n        self.left -= 1\n        return httpx.Response(404 if path == \"/nothing\" else 200, text=path)\n\n\ndef make_client(server, auth):\n    return httpx.Client(transport=httpx.MockTransport(server), auth=auth,\n                        base_url=\"https://partner.example\")\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "([client.get(\"/a\").status_code for _ in range(3)], s.log)",
+            "goi": "([client.get(\"/a\").status_code for _ in range(3)], s.log)",
+            "truoc": "import httpx\nfrom fake import Server, make_client\ns = Server(lifetime=2)\nclient = make_client(s, TokenAuth(\"https://partner.example/login\", \"s3cret\"))",
+            "mongDoi": "([200, 200, 200], ['/login', '/a', '/a', '/a', '/login', '/a'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the wrong secret",
+              "vi": "sai bí mật"
+            },
+            "goi": "client.get(\"/a\")",
+            "truoc": "import httpx\nfrom fake import Server, make_client\nclient = make_client(Server(), TokenAuth(\"https://partner.example/login\", \"wrong\"))",
+            "nem": "HTTPStatusError",
+            "chua": "403"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a 404 is no reason to log in",
+              "vi": "404 không phải lý do để đăng nhập"
+            },
+            "goi": "(client.get(\"/nothing\").status_code, s.log)",
+            "truoc": "import httpx\nfrom fake import Server, make_client\ns = Server()\nclient = make_client(s, TokenAuth(\"https://partner.example/login\", \"s3cret\"))",
+            "mongDoi": "(404, ['/login', '/nothing'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tokens that never work: give up",
+              "vi": "token không bao giờ dùng được: bỏ cuộc"
+            },
+            "goi": "(client.get(\"/a\").status_code, len(s.log) < 6)",
+            "truoc": "import httpx\nfrom fake import Server, make_client\ns = Server(lifetime=0)\nclient = make_client(s, TokenAuth(\"https://partner.example/login\", \"s3cret\"))",
+            "mongDoi": "(401, True)",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the secret stays hidden",
+              "vi": "bí mật không lộ ra"
+            },
+            "goi": "\"s3cret\" in repr(auth)",
+            "truoc": "import httpx\nfrom fake import Server, make_client\nauth = TokenAuth(\"https://partner.example/login\", \"s3cret\")",
+            "mongDoi": "False",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "also for POST, with several renewals",
+              "vi": "cả với POST, qua vài lần làm mới"
+            },
+            "goi": "([client.post(\"/b\", json={\"n\": n}).text for n in range(4)], s.log.count(\"/login\"))",
+            "truoc": "import httpx\nfrom fake import Server, make_client\ns = Server(lifetime=1)\nclient = make_client(s, TokenAuth(\"https://partner.example/login\", \"s3cret\"))",
+            "mongDoi": "(['/b', '/b', '/b', '/b'], 4)",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>while response.status_code == 401</code>: with a blocked account this never ends.|||<code>while response.status_code == 401</code>: tài khoản bị khoá thì vòng này không bao giờ dừng."
+        },
+        {
+          "loi": "Logging in before every call: twice the calls, and many partners count logins.|||Lời gọi nào cũng đăng nhập trước: gấp đôi số lời gọi, mà nhiều đối tác đếm số lần đăng nhập."
+        },
+        {
+          "loi": "A dataclass for the settings: its <code>repr</code> prints the secret.|||Dùng dataclass cho thiết lập: <code>repr</code> của nó in luôn bí mật."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

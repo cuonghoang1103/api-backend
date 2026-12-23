@@ -6,6 +6,7 @@
  * LUẬT: backtick → &#96;; ${ → \${; < > trong code → &lt; &gt;; & → &amp;. Khối .out đóng bằng </div>. KHÔNG dùng <svg>.
  */
 import G00_8 from '../giang/pr-00-8.mjs';
+import { HOP_EN, HOP_VI } from '../_hop-phien-ban.mjs';
 const REF = '?ref=%2Fcourses%2Fprisma-orm%2Flearn&reflabel=Prisma';
 
 export default {
@@ -109,9 +110,10 @@ const user = await prisma.user.findUnique({
 </div>
 
 <h3>Your first ten minutes</h3>
+${HOP_EN}
 <ol>
   <li>Start a throwaway PostgreSQL 16 in Docker (the one-line command is in Lesson 0.2).</li>
-  <li>Run <code>npx prisma init</code>, paste the eighteen-line schema above, run <code>npx prisma migrate dev --name init</code>.</li>
+  <li>In an empty folder: <code>npm init -y</code>, <code>npm install -D prisma@6.19.3</code>, <code>npm install @prisma/client@6.19.3</code>. Then <code>npx prisma init</code>, paste the eighteen-line schema above, run <code>npx prisma migrate dev --name init</code>.</li>
   <li>Run <code>npx prisma generate</code>, then count the lines of <code>index.d.ts</code> — your number will differ slightly by version.</li>
   <li>Write the query above with <code>log: ['query']</code> and read the <code>SELECT</code> it prints.</li>
   <li>Misspell <code>email</code> as <code>emial</code> and watch the compiler refuse it.</li>
@@ -218,9 +220,10 @@ const user = await prisma.user.findUnique({
 </div>
 
 <h3>Mười phút đầu tiên của bạn</h3>
+${HOP_VI}
 <ol>
   <li>Dựng một PostgreSQL 16 dùng xong bỏ bằng Docker (câu lệnh một dòng ở Bài 0.2).</li>
-  <li>Chạy <code>npx prisma init</code>, dán lược đồ mười tám dòng ở trên, chạy <code>npx prisma migrate dev --name init</code>.</li>
+  <li>Trong một thư mục trống: <code>npm init -y</code>, <code>npm install -D prisma@6.19.3</code>, <code>npm install @prisma/client@6.19.3</code>. Rồi <code>npx prisma init</code>, dán lược đồ mười tám dòng ở trên, chạy <code>npx prisma migrate dev --name init</code>.</li>
   <li>Chạy <code>npx prisma generate</code>, rồi đếm số dòng của <code>index.d.ts</code> — con số của bạn sẽ hơi khác tuỳ phiên bản.</li>
   <li>Viết câu truy vấn ở trên với <code>log: ['query']</code> và đọc câu <code>SELECT</code> nó in ra.</li>
   <li>Gõ sai <code>email</code> thành <code>emial</code> và xem trình biên dịch từ chối.</li>

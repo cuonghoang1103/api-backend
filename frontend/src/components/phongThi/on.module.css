@@ -1,0 +1,72 @@
+/* Phòng ôn cùng CuongMini: hai thứ tiếng, thanh chọn, khung tra từ, hàng câu hỏi nhanh. */
+.hai { display: block; }
+span.hai, .hai > span { display: block; }
+.vi[data-kem='true'] { margin-top: .5em; color: var(--n2); font-size: .93em; }
+.vi[data-kem='true'] :global(.rich-content) { color: inherit; font-weight: inherit; }
+span.vi[data-kem='true'] { margin-top: .2em; }
+
+.thanh { display: flex; gap: 4px 22px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--ke); font-size: 14.5px; }
+.muc { display: flex; gap: 16px; }
+.thanh .muc button, .thanh .cong { min-height: 44px; color: var(--n2); border-bottom: 1.5px solid transparent; }
+.thanh .muc button:hover, .thanh .cong:hover { color: var(--c); }
+.thanh .muc button[aria-pressed='true'] { color: var(--c); font-weight: var(--vua); border-color: var(--on); }
+.thanh .cong[aria-pressed='true'] { color: var(--on); font-weight: var(--vua); border-color: var(--on); }
+
+.hienVi { margin-top: 10px; }
+.tra, .tra button { cursor: help !important; }
+.thanh .tich { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.tich i { width: 18px; height: 18px; border-radius: 4px; border: 1.2px solid var(--v2); display: grid; place-items: center; }
+.tich[aria-checked='true'] i { background: var(--on); border-color: var(--on); color: var(--on-c); }
+.khoiChu { margin-bottom: 16px; }
+.khoiChu .may { white-space: pre-wrap; overflow-wrap: anywhere; }
+.cho { display: grid; gap: 11px; padding: 10px 0 4px; }
+.cho i { height: calc(9px * var(--co, 1)); margin: 3px 0; border-radius: 3px; background: var(--m2); animation: tho 1.5s ease-in-out infinite; }
+.cho i:last-child { width: 58%; }
+@keyframes tho { 50% { opacity: .5; } }
+.tt { color: var(--n2); font-size: 14px; line-height: 1.5; margin-top: 8px; }
+.tt[data-chay='true']::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border-radius: 50%; border: 2px solid var(--v); border-top-color: var(--on); animation: quay .8s linear infinite; }
+@keyframes quay { to { transform: rotate(1turn); } }
+.goc { margin-top: 14px; }
+.goc summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; gap: 9px; font-weight: var(--vua); color: var(--n2); list-style: none; }
+.goc summary::-webkit-details-marker { display: none; }
+.goc summary::before { content: ''; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2.2px 2.2px 0; transform: rotate(-45deg); }
+.goc[open] summary::before { transform: rotate(45deg) translate(-2px, -2px); }
+.goc summary:hover { color: var(--c); }
+.hoiNhanh { margin-top: 22px; }
+.hoiNhanh h3 { font-family: var(--fn); font-size: 13.5px; font-weight: var(--thuong); color: var(--n2); margin-bottom: 4px; }
+.hoiNhanh > div { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.tu { position: fixed; z-index: 93; left: 50%; bottom: 22px; transform: translateX(-50%); width: min(440px, calc(100vw - 24px)); background: var(--m); color: var(--c); border-radius: 10px; box-shadow: 0 0 0 1px var(--ke), 0 14px 34px #0005; padding: 16px 18px; display: grid; gap: 10px; }
+.tu header { display: flex; align-items: flex-start; gap: 10px; }
+.tu header > div { flex: 1; min-width: 0; }
+.tu h3 { font-size: 20px; font-weight: var(--dam); overflow-wrap: anywhere; }
+.tu header p { color: var(--n2); font-size: 14.5px; }
+.tu .dong { width: 44px; height: 44px; margin: -8px -10px 0 0; text-align: center; font-size: 22px; border-radius: 10px; }
+.tu .nghia { white-space: pre-line; font-size: 16px; max-height: 30vh; overflow: auto; }
+.tu .loa { width: 40px; min-height: 40px; margin: -8px 0 -8px 4px; display: inline-grid; place-items: center; vertical-align: middle; color: var(--n2); }
+.tu .loa:hover { color: var(--on); }
+.tu .vdTu { color: var(--n2); font-size: 14.5px; line-height: 1.5; border-left: 2px solid var(--ke); padding-left: 12px; }
+.tu .hang { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 860px) { .tu { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } .thanh { margin-bottom: 14px; flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; } .thanh > * { flex: none; } .thanh .muc button { min-width: 44px; padding: 0 11px; } .thanh .cong { padding: 0 12px; } }
+
+.phai { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; border-left: 1px solid var(--ke); }
+.keo { position: absolute; left: -6px; top: 0; bottom: 0; width: 12px; cursor: col-resize; z-index: 3; touch-action: none; }
+.keo:hover::after, .keo:focus-visible::after { content: ''; position: absolute; left: 5px; top: 0; bottom: 0; width: 3px; background: var(--ok); }
+.dauPhai { display: flex; align-items: center; gap: 6px; padding: 0 8px 0 18px; border-bottom: 1px solid var(--ke); flex: none; }
+.dauPhai > div { display: flex; gap: 22px; flex: 1; min-width: 0; }
+.dauPhai button { min-height: 46px; color: var(--n2); border-bottom: 1.5px solid transparent; margin-bottom: -1px; }
+.dauPhai button[aria-selected='true'] { color: var(--c); font-weight: var(--vua); border-color: var(--on); }
+.dauPhai button span { font-variant-numeric: tabular-nums; color: var(--n2); }
+.dauPhai .dongPhai { width: 44px; text-align: center; font-size: 20px; flex: none; }
+.dauPhai button:hover { color: var(--c); }
+.thanPhai { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.thanPhai > * { flex: 1; min-height: 0; }
+@media (max-width: 860px) {
+  .phai { position: absolute; left: 0; right: 0; bottom: 0; height: 54%; border-left: 0; border-top: 1px solid var(--ke); border-radius: 14px 14px 0 0; background: var(--n); box-shadow: 0 -12px 28px #0004; z-index: 40; overflow: hidden; }
+  .keo { display: none; }
+}
+.daHoi { display: grid; gap: 10px; margin-top: 14px; justify-items: start; }
+.daHoi article { width: 100%; padding: 14px 0; border-top: 1px solid var(--ke); overflow-wrap: anywhere; }
+.daHoi header { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin-bottom: 6px; }
+.daHoi header b { margin-right: auto; }
+.daHoi header time { color: var(--n2); font-size: 13.5px; }

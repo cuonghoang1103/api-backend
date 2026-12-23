@@ -25,6 +25,7 @@ router.put('/admin', authenticate, requireAdmin(), async (req: Request, res: Res
     if (voKhoa === null) throw new AppError('Giao diện khoá học không hợp lệ', 400, 'VALIDATION');
     const v = await datGiaoDienWeb({
       ...(b.chuDeMacDinh !== undefined ? { chuDeMacDinh: b.chuDeMacDinh as never } : {}),
+      ...(b.leHoi !== undefined ? { leHoi: b.leHoi as never } : {}),
       ...(b.epTatCa !== undefined ? { epTatCa: b.epTatCa === true } : {}),
       ...(b.nenAdmin !== undefined ? { nenAdmin: b.nenAdmin as never } : {}),
       ...(voKhoa ? { voKhoa } : {}),

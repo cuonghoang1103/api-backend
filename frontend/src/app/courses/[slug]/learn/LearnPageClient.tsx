@@ -47,6 +47,7 @@ import KhoaBaiHoc, { NhacHocThu } from '@/components/courses/hoc/KhoaBaiHoc';
 import TrangHocV2, { type TrangHocV2Props } from '@/components/courses/hoc/v2/TrangHocV2';
 import { KhungChoHocV2, LoiHocV2 } from '@/components/courses/hoc/v2/KhungChoHocV2';
 import dynamic from 'next/dynamic';
+import { useNoi } from '@/lib/noi';
 
 // Bôi đen → "📝 Lưu vào sổ tay" + mục "Ghi chú của bạn cho bài này".
 // Tải lười, và tự tắt khi chưa đăng nhập — xem LuuVaoSoTay.tsx.
@@ -167,6 +168,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
   // most.
   const router = useRouter();
   const { locale, setLocale } = useTranslation();
+  const noi = useNoi();
   const [course, setCourse] = useState<Course | null>(null);
   useMoTaBaiEn(slug, course, setCourse, locale);
   const [currentLesson, setCurrentLesson] = useState<LessonDto | null>(null);
@@ -333,7 +335,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
 
       // Enrollment expired: hasPaidAccess is false but enrollment row exists.
       if (data.enrollmentExpiresAt && !data.hasPaidAccess) {
-        toast.error('Quyền truy cập đã hết hạn. Vui lòng gia hạn để tiếp tục học.');
+        toast.error(noi('Quyền truy cập đã hết hạn. Vui lòng gia hạn để tiếp tục học.', 'Your access has expired. Renew it to keep learning.'));
         router.push(`/courses/${slug}`);
         return;
       }
@@ -355,7 +357,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
         data.enrollmentSource === 'CODE' &&
         !sessionStorage.getItem(`code_session_${data.id}`)
       ) {
-        toast.info('Vui lòng nhập mã kích hoạt để tiếp tục phiên học');
+        toast.info(noi('Vui lòng nhập mã kích hoạt để tiếp tục phiên học', 'Enter your activation code to continue'));
         router.push(`/courses/${slug}`);
         return;
       }
@@ -445,7 +447,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
         return;
       } else {
         setLoadError('NETWORK');
-        toast.error('Không tải được khóa học. Vui lòng thử lại.');
+        toast.error(noi('Không tải được khóa học. Vui lòng thử lại.', 'Could not load the course. Please try again.'));
       }
     } finally {
       setLoading(false);
@@ -568,9 +570,9 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
       const res = await certificatesApi.redeem(certificate.id);
       const d = res.data.data;
       setRedeemCode({ code: d.code, expiresAt: d.expiresAt });
-      toast.success(d.alreadyRedeemed ? 'Đây là mã giảm giá của bạn' : 'Đổi mã giảm 10% thành công!');
+      toast.success(d.alreadyRedeemed ? noi('Đây là mã giảm giá của bạn', 'Here is your discount code') : noi('Đổi mã giảm 10% thành công!', 'You got a 10% discount code!'));
     } catch (err: any) {
-      toast.error(err?.response?.data?.message || 'Đổi mã thất bại');
+      toast.error(err?.response?.data?.message || noi('Đổi mã thất bại', 'Could not redeem the code'));
     } finally {
       setRedeeming(false);
     }
@@ -685,7 +687,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
       const viewerUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(signedUrl)}&embedded=true`;
       window.open(viewerUrl, '_blank', 'noopener,noreferrer');
     } catch {
-      toast.error('Không mở được bản xem trước — thử tải về nhé.');
+      toast.error(noi('Không mở được bản xem trước — thử tải về nhé.', 'The preview could not be opened. Try downloading the file.'));
     } finally {
       setPreviewingDocId(null);
     }
@@ -709,23 +711,23 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
             <BookOpen className="w-8 h-8" />
           </div>
           <h2 className="text-2xl font-heading font-bold text-text-primary mb-2">
-            Không tìm thấy khóa học
+            {noi('Không tìm thấy khóa học', 'Course not found')}
           </h2>
           <p className="text-text-secondary text-sm mb-6">
-            Khóa học <span className="font-mono text-text-primary">{slug}</span> không tồn tại hoặc đã bị xoá.
+            {noi('Khóa học', 'The course')} <span className="font-mono text-text-primary">{slug}</span> {noi('không tồn tại hoặc đã bị xoá.', 'does not exist or has been removed.')}
           </p>
           <div className="flex gap-3 justify-center">
             <Link
               href="/courses"
               className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-neon-indigo to-neon-violet text-white font-medium text-sm hover:opacity-90 transition-opacity"
             >
-              Về danh sách khóa học
+              {noi('Về danh sách khóa học', 'Back to all courses')}
             </Link>
             <Link
               href="/academy"
               className="px-5 py-2.5 rounded-xl border border-darkborder text-text-secondary hover:bg-white/5 text-sm"
             >
-              Về Academy
+              {noi('Về Academy', 'Back to Academy')}
             </Link>
           </div>
         </div>
@@ -739,16 +741,16 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
       <div className="min-h-screen bg-darkbg flex items-center justify-center px-4">
         <div className="text-center max-w-md">
           <h2 className="text-2xl font-heading font-bold text-text-primary mb-2">
-            Mất kết nối
+            {noi('Mất kết nối', 'Connection lost')}
           </h2>
           <p className="text-text-secondary text-sm mb-6">
-            Không tải được khóa học. Vui lòng kiểm tra mạng và thử lại.
+            {noi('Không tải được khóa học. Vui lòng kiểm tra mạng và thử lại.', 'Could not load the course. Check your connection and try again.')}
           </p>
           <button
             onClick={loadCourse}
             className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-neon-indigo to-neon-violet text-white font-medium text-sm"
           >
-            Thử lại
+            {noi('Thử lại', 'Try again')}
           </button>
         </div>
       </div>
@@ -971,9 +973,9 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                                 <span className="text-xs text-green-400 font-medium">Preview</span>
                               )}
                               <span className="text-xs text-text-muted">
-                                {lesson.lessonType === 'QUIZ' ? '📝 Trắc nghiệm'
-                                  : lesson.lessonType === 'EXERCISE' ? `📄 Bài tập${lessonDuration(lesson) > 0 ? ` · ${formatDuration(lessonDuration(lesson))}` : ''}`
-                                  : lesson.lessonType === 'SOLUTION' ? '✅ Đáp án'
+                                {lesson.lessonType === 'QUIZ' ? noi('📝 Trắc nghiệm', '📝 Quiz')
+                                  : lesson.lessonType === 'EXERCISE' ? `📄 ${noi('Bài tập', 'Exercise')}${lessonDuration(lesson) > 0 ? ` · ${formatDuration(lessonDuration(lesson))}` : ''}`
+                                  : lesson.lessonType === 'SOLUTION' ? noi('✅ Đáp án', '✅ Solution')
                                   : lesson.chiThamKhao ? (locale === 'en' ? 'Reference video' : 'Video tham khảo')
                                   : lessonDuration(lesson) > 0 ? formatDuration(lessonDuration(lesson)) : ''}
                               </span>
@@ -1010,9 +1012,9 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                       <Award className="w-6 h-6" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-lg font-heading font-bold text-text-primary">Chúc mừng! Bạn đã hoàn thành khóa học</h3>
+                      <h3 className="text-lg font-heading font-bold text-text-primary">{noi('Chúc mừng! Bạn đã hoàn thành khóa học', 'Congratulations! You completed the course')}</h3>
                       <p className="text-sm text-text-secondary mt-0.5">
-                        Chứng nhận đã được cấp. Xem, tải chứng nhận và đổi mã giảm 10% cho khóa học tiếp theo.
+                        {noi('Chứng nhận đã được cấp. Xem, tải chứng nhận và đổi mã giảm 10% cho khóa học tiếp theo.', 'Your certificate is ready. View or download it, and get 10% off your next course.')}
                       </p>
                       <div className="flex items-center gap-3 mt-3 flex-wrap">
                         <Link
@@ -1020,16 +1022,16 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                           target="_blank"
                           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-neon-indigo to-neon-violet text-white text-sm font-medium hover:opacity-90 transition-opacity"
                         >
-                          <Award className="w-4 h-4" /> Xem chứng nhận
+                          <Award className="w-4 h-4" /> {noi('Xem chứng nhận', 'View certificate')}
                         </Link>
                         {redeemCode ? (
                           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-darkbg border border-green-500/40 text-sm">
                             <Ticket className="w-4 h-4 text-green-400" />
-                            <span className="text-text-secondary">Mã giảm 10%:</span>
+                            <span className="text-text-secondary">{noi('Mã giảm 10%:', '10% off code:')}</span>
                             <button
-                              onClick={() => { navigator.clipboard.writeText(redeemCode.code); toast.success('Đã copy mã'); }}
+                              onClick={() => { navigator.clipboard.writeText(redeemCode.code); toast.success(noi('Đã copy mã', 'Code copied')); }}
                               className="font-mono font-bold text-green-400 hover:underline"
-                              title="Bấm để copy"
+                              title={noi('Bấm để copy', 'Click to copy')}
                             >
                               {redeemCode.code}
                             </button>
@@ -1041,13 +1043,13 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-neon-violet/40 text-neon-violet text-sm font-medium hover:bg-neon-violet/10 transition-colors disabled:opacity-60"
                           >
                             {redeeming ? <Loader2 className="w-4 h-4 animate-spin" /> : <Ticket className="w-4 h-4" />}
-                            Đổi mã giảm 10%
+                            {noi('Đổi mã giảm 10%', 'Get 10% off')}
                           </button>
                         )}
                       </div>
                       {redeemCode?.expiresAt && (
                         <p className="text-xs text-text-muted mt-2">
-                          Hạn dùng đến {new Date(redeemCode.expiresAt).toLocaleDateString('vi-VN')} · dùng 1 lần cho khóa tiếp theo.
+                          {noi('Hạn dùng đến', 'Valid until')} {new Date(redeemCode.expiresAt).toLocaleDateString(noi('vi-VN', 'en-US'))} · {noi('dùng 1 lần cho khóa tiếp theo.', 'one use, for your next course.')}
                         </p>
                       )}
                     </div>
@@ -1095,7 +1097,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                 if (!pdf && (videoTracks.length > 0 || currentLesson.content || currentLesson.content === undefined)) return null;
                 if (!pdf) return (
                   <div className="mb-6 rounded-2xl border border-darkborder bg-darkcard p-6 text-sm text-text-muted">
-                    Chưa có file PDF cho bài này.
+                    {noi('Chưa có file PDF cho bài này.', 'This lesson has no PDF yet.')}
                   </div>
                 );
                 return (
@@ -1183,7 +1185,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                               // Professional touch: auto-advance to the next
                               // lesson so a binge session flows hands-free.
                               if (nextLesson) {
-                                toast.info('Chuyển sang bài tiếp theo…');
+                                toast.info(noi('Chuyển sang bài tiếp theo…', 'Moving to the next lesson…'));
                                 window.setTimeout(() => selectLesson(nextLesson), 1500);
                               }
                             }}
@@ -1204,7 +1206,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                             onEnded={() => {
                               if (!isCompleted(currentLesson.id)) markComplete();
                               if (nextLesson) {
-                                toast.info('Chuyển sang bài tiếp theo…');
+                                toast.info(noi('Chuyển sang bài tiếp theo…', 'Moving to the next lesson…'));
                                 window.setTimeout(() => selectLesson(nextLesson), 1500);
                               }
                             }}
@@ -1389,7 +1391,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                 <div className="bg-darkcard border border-darkborder/50 rounded-2xl p-6 mb-8">
                   <div className="flex items-center gap-2 mb-4">
                     <FileText className="w-5 h-5 text-neon-violet" />
-                    <h3 className="font-semibold text-text-primary">Ghi chú giảng dạy</h3>
+                    <h3 className="font-semibold text-text-primary">{noi('Ghi chú giảng dạy', 'Teaching notes')}</h3>
                   </div>
                   <div
                     data-ml={locale}
@@ -1433,7 +1435,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neon-indigo/10 text-neon-indigo border border-neon-indigo/30 hover:bg-neon-indigo/20 transition-colors text-sm font-medium"
                   >
                     <Github className="w-4 h-4" />
-                    Xem source trên GitHub
+                    {noi('Xem source trên GitHub', 'View source on GitHub')}
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                   <p className="text-xs text-text-muted mt-2 break-all">
@@ -1450,7 +1452,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                 <div className="bg-darkcard border border-darkborder/50 rounded-2xl p-6 mb-8">
                   <div className="flex items-center gap-2 mb-4">
                     <Download className="w-5 h-5 text-neon-violet" />
-                    <h3 className="font-semibold text-text-primary">Tài liệu đính kèm</h3>
+                    <h3 className="font-semibold text-text-primary">{noi('Tài liệu đính kèm', 'Attachments')}</h3>
                   </div>
                   <div className="space-y-2">
                     {currentLesson.documents.map(doc => {
@@ -1481,7 +1483,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                                 {doc.title}
                               </p>
                               <p className="text-xs text-text-muted">
-                                {formatBytes(doc.fileSizeBytes)} • {doc.downloadCount} lượt tải
+                                {formatBytes(doc.fileSizeBytes)} • {doc.downloadCount} {noi('lượt tải', doc.downloadCount === 1 ? 'download' : 'downloads')}
                               </p>
                             </div>
                           </a>
@@ -1490,7 +1492,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                               type="button"
                               onClick={() => previewDocument(doc)}
                               disabled={previewingDocId === doc.id}
-                              title="Xem trực tiếp, không cần tải về"
+                              title={noi('Xem trực tiếp, không cần tải về', 'Preview without downloading')}
                               className="shrink-0 p-2 rounded-lg text-text-muted hover:text-neon-violet hover:bg-neon-violet/10 transition-colors disabled:opacity-50"
                             >
                               {previewingDocId === doc.id
@@ -1498,7 +1500,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                                 : <Eye className="w-4 h-4" />}
                             </button>
                           )}
-                          <a href={downloadHref} target="_blank" rel="noopener noreferrer" title="Tải về"
+                          <a href={downloadHref} target="_blank" rel="noopener noreferrer" title={noi('Tải về', 'Download')}
                             className="shrink-0 p-2 rounded-lg text-text-muted hover:text-neon-indigo transition-colors">
                             <Download className="w-4 h-4" />
                           </a>
@@ -1667,6 +1669,7 @@ function CourseVideoPlayer({
   onProgressTick?: (seconds: number, force?: boolean) => void;
   onDuration?: (seconds: number) => void;
 }) {
+  const noi = useNoi();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const didSeekRef = useRef(false);
@@ -1933,7 +1936,7 @@ function CourseVideoPlayer({
               </span>
 
               {/* Lùi 10 giây — nghe lại câu vừa rồi */}
-              <button onClick={() => lui(10)} className="shrink-0 text-[12px] font-semibold transition-opacity hover:opacity-75" aria-label="Lùi 10 giây" title="Lùi 10 giây (←: 5 giây)">
+              <button onClick={() => lui(10)} className="shrink-0 text-[12px] font-semibold transition-opacity hover:opacity-75" aria-label={noi('Lùi 10 giây', 'Back 10 seconds')} title={noi('Lùi 10 giây (←: 5 giây)', 'Back 10 seconds (←: 5 seconds)')}>
                 ↺ 10s
               </button>
 
@@ -1944,9 +1947,9 @@ function CourseVideoPlayer({
                 <button
                   onClick={() => { setMoTocDo((x) => !x); resetHideTimer(); }}
                   className="rounded px-1.5 py-0.5 text-[13px] font-semibold tabular-nums ring-1 ring-white/30 transition-opacity hover:opacity-75"
-                  aria-label="Tốc độ phát"
+                  aria-label={noi('Tốc độ phát', 'Playback speed')}
                   aria-expanded={moTocDo}
-                  title="Tốc độ phát (Shift + , / Shift + .)"
+                  title={noi('Tốc độ phát (Shift + , / Shift + .)', 'Playback speed (Shift + , / Shift + .)')}
                 >
                   {tocDo === 1 ? '1x' : `${tocDo}x`}
                 </button>
@@ -1958,7 +1961,7 @@ function CourseVideoPlayer({
                         onClick={() => { datTocDo(r); setMoTocDo(false); }}
                         className={`px-4 py-1 text-left tabular-nums hover:bg-white/10 ${r === tocDo ? 'text-violet-300' : ''}`}
                       >
-                        {r === 1 ? 'Bình thường' : `${r}x`}
+                        {r === 1 ? noi('Bình thường', 'Normal') : `${r}x`}
                       </button>
                     ))}
                   </div>

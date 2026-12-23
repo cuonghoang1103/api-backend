@@ -418,13 +418,13 @@ export default {
               "text": "ゆうめくないです|||ゆうめくないです"
             },
             {
-              "text": "ゆうめいじゃありません|||ゆうめいじゃありません"
+              "text": "ゆうめじゃありません|||ゆうめじゃありません"
             }
           ],
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>あまり requires a negative predicate (&quot;not very...&quot;), so ゆうめいです (A, plain affirmative) is wrong. ゆうめい is a na-adjective, so its negative is ゆうめいじゃありません, not ゆうめくないです (C, which wrongly applies i-adjective negation to a na-adjective). Note: the source material lists option D as an exact duplicate of option B (both ゆうめいじゃありません) — this is a duplication in the original exam, not a transcription error; either B or D is the objectively correct choice, marked here as B.</p></div><div class=\"ml-vi\"><p>あまり đòi hỏi vị ngữ phủ định (&quot;không... lắm&quot;), nên ゆうめいです (A, khẳng định) sai. ゆうめい là tính từ đuôi な (na-adjective) nên phủ định phải là ゆうめいじゃありません, không phải ゆうめくないです (C, áp sai cách phủ định của tính từ đuôi い cho một tính từ đuôi な). Lưu ý: tài liệu gốc có phương án D trùng y hệt phương án B (đều là ゆうめいじゃありません) — đây là lỗi trùng lặp trong đề gốc, không phải lỗi chép; B hoặc D đều là đáp án đúng về mặt nội dung, ở đây chọn B.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>あまり requires a negative predicate (&quot;not very...&quot;), so ゆうめいです (A, plain affirmative) is wrong. ゆうめい is a na-adjective, so its negative is ゆうめいじゃありません, not ゆうめくないです (C, which wrongly applies i-adjective negation to a na-adjective). Note: the source material lists option D as an exact duplicate of option B (both ゆうめいじゃありません) — this is a duplication in the original exam, not a transcription error; either B or D is the objectively correct choice, marked here as B.</p></div><div class=\"ml-vi\"><p>あまり đòi hỏi vị ngữ phủ định (&quot;không... lắm&quot;), nên ゆうめいです (A, khẳng định) sai. ゆうめい là tính từ đuôi な (na-adjective) nên phủ định phải là ゆうめいじゃありません, không phải ゆうめくないです (C, áp sai cách phủ định của tính từ đuôi い cho một tính từ đuôi な). </p></div>"
         },
         {
           "kind": "MCQ",

@@ -1,3 +1,4 @@
+import type { CoMuc } from '@/components/nguoi-dung/muc';
 // ─── App types ────────────────────────────────────────────────────────────────
 
 /** Một trang web AI đã dùng làm nguồn cho câu trả lời. */
@@ -744,7 +745,7 @@ export interface Certificate {
   createdAt?: string;
 }
 
-export interface CourseReview {
+export interface CourseReview extends CoMuc {
   id: number;
   courseId?: number;
   userId?: number;
@@ -916,6 +917,8 @@ export interface Track {
   linkNguon?: string;
   /** Các khoá tâm trạng, cách nhau dấu phẩy. */
   tamTrang?: string;
+  /** Ngôn ngữ bài hát chủ trang gán: vi, en, zh. */
+  language?: string;
   /** Chỉ quản trị nhận ba trường này. */
   coQuyenPhat?: boolean;
   nguonQuyen?: string;

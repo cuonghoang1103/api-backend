@@ -6,6 +6,7 @@
  * in Slot11,12_Event-Handling-&-reusable-components.pptx. Spliced into
  * Chapter 6 before its quiz; existing 6.1 lesson untouched.
  */
+import { labEmbed } from '../../_labs.mjs';
 import { walk, walkHead, bi, books } from './_slides.mjs';
 
 const REF = '?ref=%2Fcourses%2Ffront-end-web-development-with-react%2Flearn&reflabel=FER202';
@@ -170,6 +171,8 @@ const EX18 = {
 <span class="hljs-comment">// FIX: updater form applies to the latest queued value → +3</span>
 <span class="hljs-keyword">const</span> <span class="hljs-title function_">addThree</span> = (<span class="hljs-params"></span>) =&gt; { <span class="hljs-title function_">setCount</span>(<span class="hljs-function"><span class="hljs-params">c</span> =&gt;</span> c + <span class="hljs-number">1</span>); <span class="hljs-title function_">setCount</span>(<span class="hljs-function"><span class="hljs-params">c</span> =&gt;</span> c + <span class="hljs-number">1</span>); <span class="hljs-title function_">setCount</span>(<span class="hljs-function"><span class="hljs-params">c</span> =&gt;</span> c + <span class="hljs-number">1</span>); };</code></pre>
 <div class="out"><b>Result:</b> the buggy version increments by 1 per click (three calls, one snapshot of <code>count</code>); the fixed version increments by 3.</div>
+<p>See the same click step by step: the first tab is the buggy version, the second is the fix. Predict the number before you press Step.</p>
+${labEmbed('dev-lab', 'react', 'snapshot', 'en', 'why three setCount(count + 1) add only one')}
 <div class="callout"><span class="badge">★ Rule</span> When the next state depends on the previous state, always use the <strong>updater function</strong> <code>setX(prev =&gt; …)</code>. When it does not (setting a fresh value), <code>setX(value)</code> is fine.</div>
 <div class="di-toi"><a class="link-card codelab" href="${CODELAB}" target="_blank" rel="noopener"><span class="lc-ico">⌨️</span><span class="lc-body"><span class="lc-title">Reproduce the +1 bug</span><span class="lc-sub">Then fix with the updater — Code Lab.</span></span><span class="lc-cta">PRACTICE →</span></a></div>`,
     `<span class="eyebrow">Chương 6 · Exercise 18 · Slot 11–12 slide 32</span>
@@ -185,6 +188,8 @@ const EX18 = {
 <span class="hljs-comment">// SỬA: dạng updater áp lên giá trị mới nhất trong hàng đợi → +3</span>
 <span class="hljs-keyword">const</span> <span class="hljs-title function_">addThree</span> = (<span class="hljs-params"></span>) =&gt; { <span class="hljs-title function_">setCount</span>(<span class="hljs-function"><span class="hljs-params">c</span> =&gt;</span> c + <span class="hljs-number">1</span>); <span class="hljs-title function_">setCount</span>(<span class="hljs-function"><span class="hljs-params">c</span> =&gt;</span> c + <span class="hljs-number">1</span>); <span class="hljs-title function_">setCount</span>(<span class="hljs-function"><span class="hljs-params">c</span> =&gt;</span> c + <span class="hljs-number">1</span>); };</code></pre>
 <div class="out"><b>Kết quả:</b> bản lỗi tăng 1 mỗi lần bấm (ba lời gọi, một ảnh chụp của <code>count</code>); bản sửa tăng 3.</div>
+<p>Xem đúng lần bấm đó theo từng bước: thẻ đầu là bản lỗi, thẻ thứ hai là bản sửa. Đoán số trên nút trước khi bấm Bước.</p>
+${labEmbed('dev-lab', 'react', 'snapshot', 'vi', 'vì sao ba lần setCount(count + 1) chỉ tăng một')}
 <div class="callout"><span class="badge">★ Quy tắc</span> Khi state kế phụ thuộc state trước, luôn dùng <strong>hàm updater</strong> <code>setX(prev =&gt; …)</code>. Khi không (đặt giá trị mới hẳn), <code>setX(value)</code> là đủ.</div>
 <div class="di-toi"><a class="link-card codelab" href="${CODELAB}" target="_blank" rel="noopener"><span class="lc-ico">⌨️</span><span class="lc-body"><span class="lc-title">Tái hiện bẫy +1</span><span class="lc-sub">Rồi sửa bằng updater — Code Lab.</span></span><span class="lc-cta">LUYỆN TẬP →</span></a></div>`,
   ),

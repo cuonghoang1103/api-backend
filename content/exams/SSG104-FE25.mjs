@@ -254,9 +254,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Defining the problem thoroughly involves stating the problem, gathering supporting facts/details, and clarifying the goals to achieve — option D is the most complete combination of these steps.</p></div><div class=\"ml-vi\"><p>Xác định vấn đề một cách đầy đủ bao gồm: nêu rõ vấn đề, thu thập chi tiết/sự việc hỗ trợ, và làm rõ mục tiêu cần đạt — đáp án D kết hợp đầy đủ các bước này nhất.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The slide &quot;Define the problem&quot; has four lines: identify the problem, provide as many supporting details as possible, provide examples, organize the information logically. Goals and facts belong to later steps. (Course slides.)</p></div><div class=\"ml-vi\"><p>Slide &quot;Define the problem&quot; có đúng bốn dòng: nêu vấn đề, đưa càng nhiều chi tiết càng tốt, cho ví dụ, sắp xếp thông tin hợp lý. Mục tiêu và dữ kiện thuộc các bước sau. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

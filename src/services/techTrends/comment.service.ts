@@ -7,6 +7,7 @@
  * writing requires a logged-in user. Delete/edit is owner-only, with admins
  * allowed to delete for moderation.
  */
+import { ganMuc } from '../nguoiDung/mucHoSo.js';
 import { prisma } from '../../config/database.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { damBaoMfaAdmin, type MfaClaims } from '../mfa/adminMfa.js';
@@ -72,6 +73,7 @@ export async function listComments(articleId: number, viewerId?: number | null) 
 
   // Build a 2-level tree: top-level newest-first, replies oldest-first.
   const dtos = rows.map((r) => toDto(r as unknown as Record<string, unknown>, likedSet));
+  await ganMuc(dtos.map((d) => d.author));
   const byId = new Map(dtos.map((d) => [d.id, d]));
   const top: CommentDto[] = [];
   for (const d of dtos) {

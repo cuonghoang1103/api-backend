@@ -10,6 +10,7 @@ import { SignOut } from '@phosphor-icons/react/dist/csr/SignOut';
 import { Moon } from '@phosphor-icons/react/dist/csr/Moon';
 import { Sun } from '@phosphor-icons/react/dist/csr/Sun';
 import { UserAvatar } from '@/components/common/UserAvatar';
+import { AnhNguoiDung, TenNguoiDung, type MucHoSo } from '@/components/nguoi-dung';
 import { ACCOUNT_LINKS, isVisible, type Viewer } from './navTree';
 import { uiCopy } from './navLabels';
 import { logoutEverywhere } from './navActions';
@@ -21,6 +22,9 @@ export interface UserMenuProps {
   user: { displayName?: string; name?: string; username?: string; email?: string } | null;
   viewer: Viewer;
   isPro: boolean;
+  /** Mức hiển thị của mình; `tinh` = mình đã tắt hiệu ứng. */
+  muc?: MucHoSo | null;
+  tinh?: boolean;
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
   onChangePassword: () => void;
@@ -33,7 +37,7 @@ export default function UserMenu({ open, ...props }: UserMenuProps & { open: boo
   return <AnimatePresence>{open && <UserMenuBody key="user-menu" {...props} />}</AnimatePresence>;
 }
 
-function UserMenuBody({ lang, user, viewer, isPro, theme, onToggleTheme, onChangePassword, onClose }: UserMenuProps) {
+function UserMenuBody({ lang, user, viewer, isPro, muc, tinh, theme, onToggleTheme, onChangePassword, onClose }: UserMenuProps) {
   const reduce = useReducedMotion();
   const t = uiCopy(lang);
   const ref = useRef<HTMLDivElement | null>(null);
@@ -70,9 +74,9 @@ function UserMenuBody({ lang, user, viewer, isPro, theme, onToggleTheme, onChang
       onKeyDown={onKeyDown}
     >
       <div className={s.userHead}>
-        <UserAvatar size={38} className="rounded-xl shrink-0" />
+        {muc ? <AnhNguoiDung ten={name} co={38} muc={muc} tinh={tinh}><UserAvatar size={38} /></AnhNguoiDung> : <UserAvatar size={38} className="rounded-xl shrink-0" />}
         <div style={{ minWidth: 0 }}>
-          <div className={s.userName} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</div>
+          <div className={s.userName} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}><TenNguoiDung ten={name} muc={muc} tinh={tinh} /></div>
           {user?.email && <div className={s.userMail} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.email}</div>}
         </div>
       </div>

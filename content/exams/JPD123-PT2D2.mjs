@@ -123,16 +123,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "こんがつ"
+              "text": "こんがつ|||こんがつ"
             },
             {
-              "text": "いまつき"
+              "text": "いまつき|||いまつき"
             },
             {
-              "text": "こんかつ"
+              "text": "こんかつ|||こんかつ"
             },
             {
-              "text": "こんげつ"
+              "text": "こんげつ|||こんげつ"
             }
           ],
           "correctIndexes": [
@@ -147,16 +147,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "かさ"
+              "text": "かさ|||かさ"
             },
             {
-              "text": "かいしゃ"
+              "text": "かいしゃ|||かいしゃ"
             },
             {
-              "text": "しゃかい"
+              "text": "しゃかい|||しゃかい"
             },
             {
-              "text": "かいさ"
+              "text": "かいさ|||かいさ"
             }
           ],
           "correctIndexes": [
@@ -171,22 +171,22 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "はたらきます"
+              "text": "はたらきます|||はたらきます"
             },
             {
-              "text": "ききます"
+              "text": "ききます|||ききます"
             },
             {
-              "text": "かきます"
+              "text": "かきます|||かきます"
             },
             {
-              "text": "あるきます"
+              "text": "(This option cannot be read in the original paper.)|||(Phương án này không đọc được trong đề gốc.)"
             }
           ],
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>書きます is read かきます ('to write'). The distractors are other verbs: 働きます (はたらきます, to work), 聞きます (ききます, to listen/ask), 歩きます (あるきます, to walk). The sentence means 'Write your name here.' Note: options c and d fell in the seam between two screenshots of the original paper; c is certainly かきます because that is the only correct reading of 書きます, while the wording of option d could not be read.</p></div><div class=\"ml-vi\"><p>書きます đọc là かきます ('viết'). Các phương án nhiễu là những động từ khác: 働きます (はたらきます, làm việc), 聞きます (ききます, nghe/hỏi), 歩きます (あるきます, đi bộ). Câu có nghĩa: 'Hãy viết tên vào đây.' Lưu ý: hai lựa chọn c và d rơi đúng chỗ nối giữa hai ảnh chụp đề gốc; c chắc chắn là かきます vì đó là cách đọc đúng duy nhất của 書きます, còn nội dung lựa chọn d thì không đọc được.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>書きます is read かきます ('to write'). The distractors are other verbs: 働きます (はたらきます, to work), 聞きます (ききます, to listen/ask). The sentence means 'Write your name here.'</p></div><div class=\"ml-vi\"><p>書きます đọc là かきます ('viết'). Các phương án nhiễu là những động từ khác: 働きます (はたらきます, làm việc), 聞きます (ききます, nghe/hỏi). Câu có nghĩa: 'Hãy viết tên vào đây.'</p></div>"
         },
         {
           "kind": "MCQ",
@@ -195,16 +195,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "ゆうびんきょく"
+              "text": "ゆうびんきょく|||ゆうびんきょく"
             },
             {
-              "text": "がっこう"
+              "text": "がっこう|||がっこう"
             },
             {
-              "text": "たいいくかん"
+              "text": "たいいくかん|||たいいくかん"
             },
             {
-              "text": "としょかん"
+              "text": "としょかん|||としょかん"
             }
           ],
           "correctIndexes": [
@@ -219,16 +219,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "買い"
+              "text": "買い|||買い"
             },
             {
-              "text": "遭い"
+              "text": "遭い|||遭い"
             },
             {
-              "text": "合い"
+              "text": "合い|||合い"
             },
             {
-              "text": "会い"
+              "text": "会い|||会い"
             }
           ],
           "correctIndexes": [
@@ -243,16 +243,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "あたたかい"
+              "text": "あたたかい|||あたたかい"
             },
             {
-              "text": "さむい"
+              "text": "さむい|||さむい"
             },
             {
-              "text": "おいしい"
+              "text": "おいしい|||おいしい"
             },
             {
-              "text": "すずしい"
+              "text": "すずしい|||すずしい"
             }
           ],
           "correctIndexes": [
@@ -267,16 +267,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "つめたい"
+              "text": "つめたい|||つめたい"
             },
             {
-              "text": "にぎやか"
+              "text": "にぎやか|||にぎやか"
             },
             {
-              "text": "さむい"
+              "text": "さむい|||さむい"
             },
             {
-              "text": "おいしい"
+              "text": "おいしい|||おいしい"
             }
           ],
           "correctIndexes": [
@@ -291,16 +291,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "むずかしい"
+              "text": "むずかしい|||むずかしい"
             },
             {
-              "text": "かんたん"
+              "text": "かんたん|||かんたん"
             },
             {
-              "text": "たのしい"
+              "text": "たのしい|||たのしい"
             },
             {
-              "text": "ひま"
+              "text": "ひま|||ひま"
             }
           ],
           "correctIndexes": [
@@ -315,16 +315,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "からい"
+              "text": "からい|||からい"
             },
             {
-              "text": "たのしい"
+              "text": "たのしい|||たのしい"
             },
             {
-              "text": "たいへん"
+              "text": "たいへん|||たいへん"
             },
             {
-              "text": "おもしろい"
+              "text": "おもしろい|||おもしろい"
             }
           ],
           "correctIndexes": [
@@ -339,16 +339,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "やすかったです"
+              "text": "やすかったです|||やすかったです"
             },
             {
-              "text": "おいしかったです"
+              "text": "おいしかったです|||おいしかったです"
             },
             {
-              "text": "おもしろかったです"
+              "text": "おもしろかったです|||おもしろかったです"
             },
             {
-              "text": "きもちがよかったです"
+              "text": "きもちがよかったです|||きもちがよかったです"
             }
           ],
           "correctIndexes": [
@@ -363,16 +363,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "やすい"
+              "text": "やすい|||やすい"
             },
             {
-              "text": "ひろい"
+              "text": "ひろい|||ひろい"
             },
             {
-              "text": "はやい"
+              "text": "はやい|||はやい"
             },
             {
-              "text": "たのしい"
+              "text": "たのしい|||たのしい"
             }
           ],
           "correctIndexes": [
@@ -387,16 +387,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "コンサート"
+              "text": "コンサート|||コンサート"
             },
             {
-              "text": "チケット"
+              "text": "チケット|||チケット"
             },
             {
-              "text": "ドライブ"
+              "text": "ドライブ|||ドライブ"
             },
             {
-              "text": "セール"
+              "text": "セール|||セール"
             }
           ],
           "correctIndexes": [
@@ -411,16 +411,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "やくそく"
+              "text": "やくそく|||やくそく"
             },
             {
-              "text": "チケット"
+              "text": "チケット|||チケット"
             },
             {
-              "text": "ようじ"
+              "text": "ようじ|||ようじ"
             },
             {
-              "text": "おかね"
+              "text": "おかね|||おかね"
             }
           ],
           "correctIndexes": [
@@ -435,16 +435,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "ざんねん"
+              "text": "ざんねん|||ざんねん"
             },
             {
-              "text": "たいへん"
+              "text": "たいへん|||たいへん"
             },
             {
-              "text": "とても"
+              "text": "とても|||とても"
             },
             {
-              "text": "いっしょに"
+              "text": "いっしょに|||いっしょに"
             }
           ],
           "correctIndexes": [
@@ -459,16 +459,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "ざんねん"
+              "text": "ざんねん|||ざんねん"
             },
             {
-              "text": "たいへん"
+              "text": "たいへん|||たいへん"
             },
             {
-              "text": "いっしょに"
+              "text": "いっしょに|||いっしょに"
             },
             {
-              "text": "またこんど"
+              "text": "またこんど|||またこんど"
             }
           ],
           "correctIndexes": [
@@ -483,16 +483,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "X / で / が"
+              "text": "X / で / が|||X / で / が"
             },
             {
-              "text": "X / に / が"
+              "text": "X / に / が|||X / に / が"
             },
             {
-              "text": "は / に / が"
+              "text": "は / に / が|||は / に / が"
             },
             {
-              "text": "に / は / が"
+              "text": "に / は / が|||に / は / が"
             }
           ],
           "correctIndexes": [
@@ -507,16 +507,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "ね / か"
+              "text": "ね / か|||ね / か"
             },
             {
-              "text": "か / ね"
+              "text": "か / ね|||か / ね"
             },
             {
-              "text": "ね / ね"
+              "text": "ね / ね|||ね / ね"
             },
             {
-              "text": "よ / か"
+              "text": "よ / か|||よ / か"
             }
           ],
           "correctIndexes": [
@@ -531,16 +531,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "おかねがあります"
+              "text": "おかねがあります|||おかねがあります"
             },
             {
-              "text": "お台場（おだいば）ではなびがあります"
+              "text": "お台場（おだいば）ではなびがあります|||お台場（おだいば）ではなびがあります"
             },
             {
-              "text": "うちでケーキをつくります"
+              "text": "うちでケーキをつくります|||うちでケーキをつくります"
             },
             {
-              "text": "へやでゲームをします"
+              "text": "へやでゲームをします|||へやでゲームをします"
             }
           ],
           "correctIndexes": [
@@ -555,16 +555,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "ハッピースーパーでABスーパーがいちばんやすいです"
+              "text": "ハッピースーパーでABスーパーがいちばんやすいです|||ハッピースーパーでABスーパーがいちばんやすいです"
             },
             {
-              "text": "ハッピースーパーがいちばんやすいです"
+              "text": "ハッピースーパーがいちばんやすいです|||ハッピースーパーがいちばんやすいです"
             },
             {
-              "text": "ハッピースーパーとABスーパーとやすいです"
+              "text": "ハッピースーパーとABスーパーとやすいです|||ハッピースーパーとABスーパーとやすいです"
             },
             {
-              "text": "ハッピースーパーのほうがやすいです"
+              "text": "ハッピースーパーのほうがやすいです|||ハッピースーパーのほうがやすいです"
             }
           ],
           "correctIndexes": [
@@ -579,16 +579,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "いつ"
+              "text": "いつ|||いつ"
             },
             {
-              "text": "なん"
+              "text": "なん|||なん"
             },
             {
-              "text": "なに"
+              "text": "なに|||なに"
             },
             {
-              "text": "どちら"
+              "text": "どちら|||どちら"
             }
           ],
           "correctIndexes": [
@@ -603,16 +603,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "行きますか"
+              "text": "行きますか|||行きますか"
             },
             {
-              "text": "いいですね"
+              "text": "いいですね|||いいですね"
             },
             {
-              "text": "どうですか"
+              "text": "どうですか|||どうですか"
             },
             {
-              "text": "そうしますか"
+              "text": "そうしますか|||そうしますか"
             }
           ],
           "correctIndexes": [
@@ -627,16 +627,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "うちへかえりました"
+              "text": "うちへかえりました|||うちへかえりました"
             },
             {
-              "text": "えきをそうじしました"
+              "text": "えきをそうじしました|||えきをそうじしました"
             },
             {
-              "text": "どこもいきませんでした"
+              "text": "どこもいきませんでした|||どこもいきませんでした"
             },
             {
-              "text": "しぶやでしょくじしました"
+              "text": "しぶやでしょくじしました|||しぶやでしょくじしました"
             }
           ],
           "correctIndexes": [
@@ -651,16 +651,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "うちでおかしをつくりました"
+              "text": "うちでおかしをつくりました|||うちでおかしをつくりました"
             },
             {
-              "text": "デパートでふくをかいました"
+              "text": "デパートでふくをかいました|||デパートでふくをかいました"
             },
             {
-              "text": "よこはまへえいがをみにいきました"
+              "text": "よこはまへえいがをみにいきました|||よこはまへえいがをみにいきました"
             },
             {
-              "text": "レストランでしょくじをしました"
+              "text": "レストランでしょくじをしました|||レストランでしょくじをしました"
             }
           ],
           "correctIndexes": [
@@ -675,16 +675,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "どこへもいきませんでした"
+              "text": "どこへもいきませんでした|||どこへもいきませんでした"
             },
             {
-              "text": "かいませんでした"
+              "text": "かいませんでした|||かいませんでした"
             },
             {
-              "text": "デパートへかいにいきました"
+              "text": "デパートへかいにいきました|||デパートへかいにいきました"
             },
             {
-              "text": "うちでべんきょうしました"
+              "text": "うちでべんきょうしました|||うちでべんきょうしました"
             }
           ],
           "correctIndexes": [
@@ -699,16 +699,16 @@ export default {
           "imageUrl": null,
           "options": [
             {
-              "text": "スキーをし"
+              "text": "スキーをし|||スキーをし"
             },
             {
-              "text": "しょくじをし"
+              "text": "しょくじをし|||しょくじをし"
             },
             {
-              "text": "かぞくにあい"
+              "text": "かぞくにあい|||かぞくにあい"
             },
             {
-              "text": "にほんごをべんきょうし"
+              "text": "にほんごをべんきょうし|||にほんごをべんきょうし"
             }
           ],
           "correctIndexes": [

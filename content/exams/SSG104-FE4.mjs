@@ -518,9 +518,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Power-with&quot; is the expression of power based on relationships, mutual support, solidarity, and collaboration — it emerges from connection and bonding with others (and the broader environment), unlike power-over (control/coercion) or power-within (self-worth/self-knowledge).</p></div><div class=\"ml-vi\"><p>&quot;Quyền lực-cùng-nhau&quot; (Power-with) là hình thức quyền lực dựa trên mối quan hệ, sự hỗ trợ lẫn nhau, đoàn kết và hợp tác — nó nảy sinh từ sự kết nối, gắn bó với người khác (và với môi trường rộng hơn), khác với quyền lực-áp-chế (kiểm soát/cưỡng ép) hay quyền lực-từ-bên-trong (giá trị bản thân/tự nhận thức).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This is the sentence the slides use for power-from-within: &quot;arises from our sense of connection, our bonding with other human beings, and with the environment&quot; (Starhawk). Power-with is about being heard in a group of equals. (Course slides.)</p></div><div class=\"ml-vi\"><p>Slide dùng đúng câu này cho power-from-within: &quot;arises from our sense of connection, our bonding with other human beings, and with the environment&quot; (Starhawk). Power-with là được lắng nghe trong nhóm những người ngang hàng. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

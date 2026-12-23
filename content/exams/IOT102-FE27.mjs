@@ -403,7 +403,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer; &#39;Cloud and device&#39; chosen as best fit for end-to-end encryption in IoT cloud systems. Needs review.</p></div><div class=\"ml-vi\"><p>Không có đáp án đánh dấu trong ảnh nguồn để đối chiếu; chọn &#39;Cloud và thiết bị&#39; vì phù hợp với mã hoá đầu-cuối trong hệ thống IoT-cloud. Cần xem lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&#39;Cloud and device&#39; chosen as best fit for end-to-end encryption in IoT cloud systems.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Chọn &#39;Cloud và thiết bị&#39; vì phù hợp với mã hoá đầu-cuối trong hệ thống IoT-cloud.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -865,7 +865,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer; &#39;Prominent&#39; chosen as data sharing/privacy is a widely-discussed, high-profile topic today. Needs review.</p></div><div class=\"ml-vi\"><p>Không có đáp án đánh dấu trong ảnh nguồn để đối chiếu; chọn &#39;Nổi bật&#39; vì chia sẻ dữ liệu/quyền riêng tư là chủ đề được bàn luận rộng rãi ngày nay. Cần xem lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&#39;Prominent&#39; chosen as data sharing/privacy is a widely-discussed, high-profile topic today.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Chọn &#39;Nổi bật&#39; vì chia sẻ dữ liệu/quyền riêng tư là chủ đề được bàn luận rộng rãi ngày nay.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -889,7 +889,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer; &#39;Machine&#39; scale chosen to reflect that IoT operations occur autonomously without human intervention (M2M theme). Needs review.</p></div><div class=\"ml-vi\"><p>Không có đáp án đánh dấu trong ảnh nguồn để đối chiếu; chọn &#39;Máy móc&#39; vì hoạt động IoT diễn ra tự động không cần con người can thiệp (chủ đề M2M). Cần xem lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&#39;Machine&#39; scale chosen to reflect that IoT operations occur autonomously without human intervention (M2M theme).</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Chọn &#39;Máy móc&#39; vì hoạt động IoT diễn ra tự động không cần con người can thiệp (chủ đề M2M).</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1066,7 +1066,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer; BAN (Body Area Network) primarily provides network connectivity for on-body/wearable sensors. Needs review.</p></div><div class=\"ml-vi\"><p>Không có đáp án đánh dấu trong ảnh nguồn để đối chiếu; BAN (Body Area Network) chủ yếu cung cấp kết nối mạng cho cảm biến đeo trên người. Cần xem lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>BAN (Body Area Network) primarily provides network connectivity for on-body/wearable sensors.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>BAN (Body Area Network) chủ yếu cung cấp kết nối mạng cho cảm biến đeo trên người.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -811,7 +811,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Reflection across $y=-x$ maps $(x,y)\\to(-y,-x)$. So $T(2,1)=(-1,-2)$, matching (iii). NOTE: the scan does not show the outer lettered (A-E) choice panel, only the (i)-(iv) sub-options, which are used directly here.</p></div><div class=\"ml-vi\"><p>Phép đối xứng qua $y=-x$ biến $(x,y)\\to(-y,-x)$. Vậy $T(2,1)=(-1,-2)$, khớp (iii). LƯU Ý: ảnh scan không hiện bảng chữ cái A-E bên ngoài, chỉ có các đáp án con (i)-(iv), nên dùng trực tiếp các đáp án này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Reflection across $y=-x$ maps $(x,y)\\to(-y,-x)$. So $T(2,1)=(-1,-2)$, matching (iii). NOTE: the scan does not show the outer lettered (A-E) choice panel, only the (i)-(iv) sub-options, which are used directly here.</p></div><div class=\"ml-vi\"><p>Phép đối xứng qua $y=-x$ biến $(x,y)\\to(-y,-x)$. Vậy $T(2,1)=(-1,-2)$, khớp (iii). </p></div>"
         },
         {
           "kind": "MCQ",

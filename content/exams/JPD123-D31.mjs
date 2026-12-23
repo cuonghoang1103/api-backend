@@ -970,13 +970,13 @@ export default {
               "text": "ほしかった|||ほしかった"
             },
             {
-              "text": "ほしい|||ほしい"
+              "text": "ほしいい|||ほしいい"
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>ほしい (&#39;want&#39;) is an い-adjective; its plain present form pairs directly with です: ほしいです. ほし alone is an incomplete stem, ほしかった is past tense (not matching present desire), and ほしくないかった is an ungrammatical double-past-negative.</p></div><div class=\"ml-vi\"><p>ほしい (muốn) là tính từ đuôi い; thể hiện tại thông thường của nó đi trực tiếp với です: ほしいです. ほし một mình là thân từ chưa hoàn chỉnh, ほしかった là thì quá khứ (không khớp với mong muốn ở hiện tại), và ほしくないかった là lỗi ngữ pháp chia phủ định quá khứ hai lần.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>ほしい is an い-adjective. Its past form drops い and adds かった, so ほしかった (wanted) is the only correct form here. ほしくないかった should be ほしくなかった, ほし is an unfinished stem, and ほしいい has one い too many.</p></div><div class=\"ml-vi\"><p>ほしい là tính từ đuôi い. Muốn nói quá khứ thì bỏ い, thêm かった, nên ở đây chỉ có ほしかった (đã muốn có) đúng dạng. ほしくないかった phải viết là ほしくなかった, ほし là thân từ chưa đủ, còn ほしいい thừa một chữ い.</p></div>"
         }
       ]
     }

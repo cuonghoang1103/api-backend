@@ -49,6 +49,7 @@ interface RawTrack {
   linkGiayPhep?: string | null;
   linkNguon?: string | null;
   tamTrang?: string | null;
+  language?: string | null;
   coQuyenPhat?: boolean | null;
   nguonQuyen?: string | null;
   hocBai?: boolean | null;
@@ -86,6 +87,7 @@ export function normalizeTrack(raw: RawTrack): Track {
     linkGiayPhep: raw.linkGiayPhep ?? undefined,
     linkNguon: raw.linkNguon ?? undefined,
     tamTrang: raw.tamTrang ?? undefined,
+    language: raw.language ?? undefined,
     coQuyenPhat: raw.coQuyenPhat ?? undefined,
     nguonQuyen: raw.nguonQuyen ?? undefined,
     hocBai: raw.hocBai ?? undefined,
@@ -172,7 +174,7 @@ export function useTracks(params?: {
   page?: number;
   size?: number;
   keyword?: string;
-  category?: 'NORMAL' | 'REMIX';
+  category?: 'NORMAL' | 'REMIX' | 'KHONG_GIAN';
   /**
    * Nạp HẾT các trang (08/12/2026). Máy chủ chặn `size` ≤ 100 nên thư viện quá 100 bài
    * thì trang /music lặng lẽ chỉ thấy 100 bài mới nhất. Dừng ở 20 trang (2.000 bài).

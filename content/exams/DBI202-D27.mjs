@@ -859,13 +859,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D27/q37.png",
           "options": [
             {
-              "text": "Access. Constraint. Index. Data.|||Access. Constraint. Index. Data."
+              "text": "Access. Constraint. Index. Data.|||Truy cập (Access). Ràng buộc (Constraint). Chỉ mục (Index). Dữ liệu (Data)."
             },
             {
-              "text": "Access. Consistency. Isolation. Data|||Access. Consistency. Isolation. Data"
+              "text": "Access. Consistency. Isolation. Data|||Truy cập (Access). Nhất quán (Consistency). Cô lập (Isolation). Dữ liệu (Data)"
             },
             {
-              "text": "Atomicity. Consistency. Isolation. Durability|||Atomicity. Consistency. Isolation. Durability"
+              "text": "Atomicity. Consistency. Isolation. Durability|||Atomicity (tính nguyên tử). Consistency (tính nhất quán). Isolation (tính cô lập). Durability (tính bền vững)"
             },
             {
               "text": "None of the others|||Không có ý nào đúng"
@@ -1032,7 +1032,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Let we examine the following code:</p><pre><code><span class=\"hljs-keyword\">DECLARE</span> <span class=\"hljs-variable\">@a</span> <span class=\"hljs-type\">int</span>;\n<span class=\"hljs-keyword\">DECLARE</span> <span class=\"hljs-variable\">@b</span> <span class=\"hljs-type\">int</span>;</code></pre><p>SET @a = 1;</p><p>PRINT @a + @b;<br/>What is the output?</p><pre><code class=\"language-sql\"><span class=\"hljs-keyword\">DECLARE</span> <span class=\"hljs-variable\">@a</span> <span class=\"hljs-type\">int</span>;\n<span class=\"hljs-keyword\">DECLARE</span> <span class=\"hljs-variable\">@b</span> <span class=\"hljs-type\">int</span>;\n\n<span class=\"hljs-keyword\">SET</span> <span class=\"hljs-variable\">@a</span> <span class=\"hljs-operator\">=</span> <span class=\"hljs-number\">1</span>;\n\nPRINT <span class=\"hljs-variable\">@a</span> <span class=\"hljs-operator\">+</span> <span class=\"hljs-variable\">@b</span>;</code></pre></div><div class=\"ml-vi\"><p>Xét đoạn mã sau:</p><pre><code><span class=\"hljs-keyword\">DECLARE</span> <span class=\"hljs-variable\">@a</span> <span class=\"hljs-type\">int</span>;\n<span class=\"hljs-keyword\">DECLARE</span> <span class=\"hljs-variable\">@b</span> <span class=\"hljs-type\">int</span>;</code></pre><p>SET @a = 1;</p><p>PRINT @a + @b;<br/>Kết quả xuất ra là gì?</p><pre><code class=\"language-sql\"><span class=\"hljs-keyword\">DECLARE</span> <span class=\"hljs-variable\">@a</span> <span class=\"hljs-type\">int</span>;\n<span class=\"hljs-keyword\">DECLARE</span> <span class=\"hljs-variable\">@b</span> <span class=\"hljs-type\">int</span>;\n\n<span class=\"hljs-keyword\">SET</span> <span class=\"hljs-variable\">@a</span> <span class=\"hljs-operator\">=</span> <span class=\"hljs-number\">1</span>;\n\nPRINT <span class=\"hljs-variable\">@a</span> <span class=\"hljs-operator\">+</span> <span class=\"hljs-variable\">@b</span>;</code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>Let we examine the following code:</p><pre><code>DECLARE @a int;\nDECLARE @b int;\nSET @a = 1;</code></pre><p>PRINT @a + @b;<br/>What is the output?</p><pre><code class=\"language-sql\"><span class=\"hljs-keyword\">DECLARE</span> <span class=\"hljs-variable\">@a</span> <span class=\"hljs-type\">int</span>;\n<span class=\"hljs-keyword\">DECLARE</span> <span class=\"hljs-variable\">@b</span> <span class=\"hljs-type\">int</span>;\n\n<span class=\"hljs-keyword\">SET</span> <span class=\"hljs-variable\">@a</span> <span class=\"hljs-operator\">=</span> <span class=\"hljs-number\">1</span>;\n\nPRINT <span class=\"hljs-variable\">@a</span> <span class=\"hljs-operator\">+</span> <span class=\"hljs-variable\">@b</span>;</code></pre></div><div class=\"ml-vi\"><p>Xét đoạn mã sau:</p><pre><code>DECLARE @a int;\nDECLARE @b int;\nSET @a = 1;</code></pre><p>PRINT @a + @b;<br/>Kết quả xuất ra là gì?</p><pre><code class=\"language-sql\"><span class=\"hljs-keyword\">DECLARE</span> <span class=\"hljs-variable\">@a</span> <span class=\"hljs-type\">int</span>;\n<span class=\"hljs-keyword\">DECLARE</span> <span class=\"hljs-variable\">@b</span> <span class=\"hljs-type\">int</span>;\n\n<span class=\"hljs-keyword\">SET</span> <span class=\"hljs-variable\">@a</span> <span class=\"hljs-operator\">=</span> <span class=\"hljs-number\">1</span>;\n\nPRINT <span class=\"hljs-variable\">@a</span> <span class=\"hljs-operator\">+</span> <span class=\"hljs-variable\">@b</span>;</code></pre></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D27/q45.png",
           "options": [
             {

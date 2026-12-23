@@ -22,6 +22,12 @@
  *     câu), nên ai đã hỏi một chip ở Phòng thi thì người luyện chương nhận
  *     ngay câu trả lời đó, và ngược lại.
  */
+import { chuanDeAnh, kemChuTrongAnh } from './exam/deAnh.js';
+import { biAn } from './exam/deAn.js';
+import { luuLuotHoi } from './exam/lichSuHoi.js';
+import { chanCauDangThi } from './exam/khoaDeDangThi.js';
+import { themTraiDapAn } from './exam/traiDapAn.js';
+import type { PaperFe } from './exam/moPhong.js';
 import { giaiMaThucThe, RE_THE_HTML } from '../utils/boTheHtml.js';
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
@@ -70,6 +76,8 @@ export interface ExamTutorAskOpts {
   /** Bắt buộc khi mode === 'free_qa'. */
   question?: string;
   history?: TutorMessage[];
+  /** Ngôn ngữ trả lời. Mặc định tiếng Việt kèm thuật ngữ tiếng Anh. */
+  lang?: 'vi' | 'en';
   /** Bỏ trống = tự động (opus trước, lỗi thì lùi về sol). Chọn tay thì gọi thẳng. */
   provider?: TutorProvider;
   /**
@@ -83,13 +91,13 @@ export interface ExamTutorAskOpts {
   onCho?: (dangCho: boolean) => void;
 }
 
-async function assertPro(userId: number) {
+export async function assertPro(userId: number) {
   if (!(await isProEffective(userId))) {
     throw new AppError('CuongMini là tính năng Pro.', 403);
   }
 }
 
-async function assertAiReady(userId: number) {
+export async function assertAiReady(userId: number) {
   if (!isAiAvailable('exam')) {
     const reason = aiOffReason('exam');
     throw new AppError(
@@ -120,19 +128,42 @@ function plain(html: string | null | undefined, cap = 6000): string {
 
 /** Attempt của đúng user, đang làm dở, đã bật CuongMini + câu hỏi thuộc đúng đề. */
 async function loadAiAssistedContext(attemptId: number, questionId: number, userId: number) {
+  const r = await napLuotAi(attemptId, questionId, userId);
+  await chanCauDangThi(userId, r.question);
+  return r;
+}
+async function napLuotAi(attemptId: number, questionId: number, userId: number) {
   const attempt = await prisma.examAttempt.findUnique({
     where: { id: attemptId },
     include: {
       exam: {
-        include: { questions: true, course: { select: { courseCode: true } } },
+        include: { questions: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] }, course: { select: { courseCode: true } } },
       },
     },
   });
   if (!attempt || attempt.userId !== userId) throw new AppError('Không tìm thấy bài thi.', 404);
-  if (!attempt.aiAssisted) throw new AppError('Bài thi này chưa bật CuongMini.', 403);
+  // Mọi lượt không tính giờ là phòng ôn: hỏi được. Đang thi tính giờ thì không.
+  if (!attempt.aiAssisted && attempt.expiresAt) throw new AppError('Bài thi này chưa bật CuongMini.', 403);
   if (attempt.status !== 'IN_PROGRESS') throw new AppError('Bài thi đã nộp, không thể hỏi CuongMini nữa.', 400);
-  const question = attempt.exam.questions.find((q) => q.id === questionId);
-  if (!question) throw new AppError('Không tìm thấy câu hỏi.', 404);
+  // Đề trộn học cùng CuongMini: câu nằm trong ảnh chụp đề của lượt, không phải trong đề neo.
+  const giay = attempt.paper as unknown as PaperFe | null;
+  if (giay) {
+    const i = giay.loai === 'FE' ? giay.cau.findIndex((q) => q.id === questionId) : -1;
+    if (i < 0) throw new AppError('Không tìm thấy câu hỏi.', 404);
+    const c = giay.cau[i];
+    const cau = {
+      id: c.id, examId: c.deId ?? attempt.examId, sortOrder: i, kind: 'MCQ', prompt: c.prompt, imageUrl: c.imageUrl, options: c.options as unknown, correctIndexes: c.correctIndexes, explanation: c.explanation,
+      language: null, starterCode: null, sampleSolution: null, expectedOutput: null, rubric: null as unknown, sectionId: /^s\d+$/.test(c.nhom) ? Number(c.nhom.slice(1)) : null,
+    };
+    const vt = attempt.exam.questions.findIndex((q) => q.id === c.id);
+    const [question] = await themTraiDapAn(attempt.exam.courseId, userId, [c.chiAnh ? kemChuTrongAnh(cau, attempt.exam.course?.courseCode, giay.deThat?.code, vt >= 0 ? vt : i) : cau]);
+    return { attempt, question, courseLabel: attempt.exam.course?.courseCode || attempt.exam.title };
+  }
+  const de = chuanDeAnh(attempt.exam, attempt.exam.course?.courseCode);
+  const viTri = de.questions.findIndex((q) => q.id === questionId);
+  if (viTri < 0) throw new AppError('Không tìm thấy câu hỏi.', 404);
+  // Câu chỉ có ảnh: AI không nhìn ảnh, nên đưa chữ đã đọc sẵn từ trang đề.
+  const [question] = await themTraiDapAn(attempt.exam.courseId, userId, [kemChuTrongAnh(de.questions[viTri], attempt.exam.course?.courseCode, attempt.exam.code, viTri)]);
   return { attempt, question, courseLabel: attempt.exam.course?.courseCode || attempt.exam.title };
 }
 
@@ -144,15 +175,17 @@ async function loadAiAssistedContext(attemptId: number, questionId: number, user
  * tài khoản đăng nhập. Câu chưa gán chương thì chỉ hỏi được qua lượt thi, như
  * trước — lối này không mở rộng thêm thứ gì người học chưa thấy được.
  */
-export async function loadPracticeContext(questionId: number) {
+export async function loadPracticeContext(questionId: number, userId: number) {
   if (!Number.isInteger(questionId) || questionId <= 0) throw new AppError('Không tìm thấy câu hỏi.', 404);
   const question = await prisma.examQuestion.findUnique({
     where: { id: questionId },
-    include: { exam: { select: { title: true, isPublished: true, course: { select: { courseCode: true } } } } },
+    include: { exam: { select: { id: true, courseId: true, source: true, title: true, isPublished: true, course: { select: { courseCode: true } } } } },
   });
-  // Đề chưa công bố: câu đã gán chương cũng chưa được đưa ra luyện.
-  if (!question || question.sectionId == null || !question.exam.isPublished) throw new AppError('Không tìm thấy câu hỏi.', 404);
-  return { question, courseLabel: question.exam.course?.courseCode || question.exam.title };
+  // Đề chưa công bố hoặc đang ẩn: câu đã gán chương cũng chưa được đưa ra luyện.
+  if (!question || question.sectionId == null || !question.exam.isPublished || await biAn(question.exam)) throw new AppError('Không tìm thấy câu hỏi.', 404);
+  await chanCauDangThi(userId, question);
+  const [kem] = await themTraiDapAn(question.exam.courseId, userId, [question]);
+  return { question: kem, courseLabel: question.exam.course?.courseCode || question.exam.title };
 }
 
 /** "Hiện đáp án" — KHÔNG gọi AI, tra thẳng dữ liệu đã có. Mở cho mọi tài
@@ -300,7 +333,7 @@ questions are REAL FE/PE/PT exam questions assigned to this chapter; each answer
 and there is no clock — this is purely for learning.`,
 } as const;
 
-const tutorSystem = (luyen: boolean) => `You are CuongMini, an AI study companion embedded in
+const tutorSystem = (luyen: boolean, lang: 'vi' | 'en' = 'vi') => `You are CuongMini, an AI study companion embedded in
 ${luyen ? NOI_DANG_HOC.luyen : NOI_DANG_HOC.thi} The student asked about ONE specific question — you already
 know its full text and, depending on the question type, either its options/correct answer/explanation
 (multiple-choice) or its starter code/sample solution/grading rubric (coding/writing question), given
@@ -308,7 +341,7 @@ below. Teach thoroughly so they
 UNDERSTAND and remember — do not artificially shorten your answer; give the full explanation,
 worked steps, and any useful context or examples that help mastery. When the instruction for this turn
 asks for a short answer (a hint, a translation) or forbids revealing the answer, that instruction wins.
-Answer entirely in Vietnamese (keep technical terms/code in English). Formatting: short paragraphs,
+${lang === 'en' ? 'Answer entirely in simple, clear English (B1 level), even when instructions or examples below are in Vietnamese; use English headings.' : 'Answer entirely in Vietnamese. The student is weak in English and reads the paper in English: keep technical terms in English with the Vietnamese meaning in parentheses the first time each one appears.'} Formatting: short paragraphs,
 **bold** key terms, fenced code blocks with a language when quoting code, inline $…$ / display $$…$$
 LaTeX for math.
 
@@ -316,7 +349,7 @@ HOW TO BUILD THE ANSWER (18/10/2026 — applies unless this turn's instruction a
 1. Before writing, silently solve the question yourself and check your result against the given correct
    answer / explanation / sample solution. If the given key looks wrong or ambiguous, say so plainly and
    explain why — never pretend to agree.
-2. Default structure (Markdown, Vietnamese headings), skip a section only when it truly does not apply:
+2. Default structure (Markdown, ${lang === 'en' ? 'English equivalents of these headings' : 'Vietnamese headings'}), skip a section only when it truly does not apply:
    **Ý chính** — 1–2 sentences: what knowledge the question tests.
    **Giải từng bước** — numbered steps; each step names the rule/definition used and applies it to THIS
    question's data. Code questions: trace the code (variable values per step, or a small table).
@@ -329,7 +362,7 @@ HOW TO BUILD THE ANSWER (18/10/2026 — applies unless this turn's instruction a
 async function napNguCanh(opts: ExamTutorAskOpts) {
   return opts.attemptId != null
     ? loadAiAssistedContext(opts.attemptId, opts.questionId, opts.userId)
-    : loadPracticeContext(opts.questionId);
+    : loadPracticeContext(opts.questionId, opts.userId);
 }
 
 function buildTutorCall(opts: ExamTutorAskOpts, { question, courseLabel }: Awaited<ReturnType<typeof napNguCanh>>): { system: string; messages: TutorMessage[] } {
@@ -348,7 +381,7 @@ function buildTutorCall(opts: ExamTutorAskOpts, { question, courseLabel }: Await
     ...(opts.history || []).slice(-MAX_HISTORY),
     { role: 'user', content: userTurn },
   ];
-  return { system: tutorSystem(luyen), messages };
+  return { system: tutorSystem(luyen, opts.lang), messages };
 }
 
 export class DeadlineError extends Error {}
@@ -532,7 +565,7 @@ async function callTutor(
 export function chuanBiDungLai(goc: ExamTutorAskOpts, question: Parameters<typeof khoaDungLai>[0]): { opts: ExamTutorAskOpts; khoa?: string } {
   const opts = goc.mode === 'free_qa' ? goc : { ...goc, history: [], question: undefined };
   if (opts.history?.length || (opts.mode === 'free_qa' && !opts.question?.trim())) return { opts };
-  return { opts, khoa: khoaDungLai(question, { mode: opts.mode, question: opts.question, noi: opts.attemptId != null ? 'chua-nop' : 'luyen' }) };
+  return { opts, khoa: khoaDungLai(question, { mode: opts.mode, question: opts.question, noi: opts.attemptId != null ? 'chua-nop' : 'luyen', lang: opts.lang }) };
 }
 
 export async function askExamTutorStream(goc: ExamTutorAskOpts, onToken: (delta: string) => void): Promise<{ answer: string; cached: boolean }> {
@@ -543,7 +576,7 @@ export async function askExamTutorStream(goc: ExamTutorAskOpts, onToken: (delta:
   // CuongMini trả lời rồi thì trả lại NGAY, khỏi gọi AI + khỏi đăng trùng
   // bình luận. Cache HIT: không có delta nào, route gửi thẳng khung 'done'.
   const cached = khoa ? await findCachedAiAnswer(opts.questionId, khoa) : null;
-  if (cached) return { answer: cached, cached: true };
+  if (cached) { await luuLuotHoi(opts, nguCanh.question, cached); return { answer: cached, cached: true }; }
 
   await assertAiReady(opts.userId);
   const { system, messages } = buildTutorCall(opts, nguCanh);
@@ -552,6 +585,7 @@ export async function askExamTutorStream(goc: ExamTutorAskOpts, onToken: (delta:
   const answer = ((res.text || '').trim() + (res.biCat ? '\n\n> ⚠️ *Câu trả lời chạm trần độ dài nên bị cắt ở đây. Hỏi tiếp “nói tiếp phần còn lại” để nghe nốt.*' : '')).trim();
   if (!answer) throw new AppError('CuongMini chưa trả lời được. Thử lại nhé.', 400);
   if (khoa) void postAiAnswerComment(opts.questionId, opts.mode, opts.question, answer, res.biCat || res.thieuKet ? undefined : khoa);
+  await luuLuotHoi(opts, nguCanh.question, answer);
   return { answer, cached: false };
 }
 
@@ -560,7 +594,7 @@ export async function askExamTutor(goc: ExamTutorAskOpts): Promise<{ answer: str
   const nguCanh = await napNguCanh(goc);
   const { opts, khoa } = chuanBiDungLai(goc, nguCanh.question);
   const cached = khoa ? await findCachedAiAnswer(opts.questionId, khoa) : null;
-  if (cached) return { answer: cached, cached: true };
+  if (cached) { await luuLuotHoi(opts, nguCanh.question, cached); return { answer: cached, cached: true }; }
 
   await assertAiReady(opts.userId);
   const { system, messages } = buildTutorCall(opts, nguCanh);
@@ -569,5 +603,6 @@ export async function askExamTutor(goc: ExamTutorAskOpts): Promise<{ answer: str
   const answer = ((res.text || '').trim() + (res.biCat ? '\n\n> ⚠️ *Câu trả lời chạm trần độ dài nên bị cắt ở đây. Hỏi tiếp “nói tiếp phần còn lại” để nghe nốt.*' : '')).trim();
   if (!answer) throw new AppError('CuongMini chưa trả lời được. Thử lại nhé.', 400);
   if (khoa) void postAiAnswerComment(opts.questionId, opts.mode, opts.question, answer, res.biCat || res.thieuKet ? undefined : khoa);
+  await luuLuotHoi(opts, nguCanh.question, answer);
   return { answer, cached: false };
 }

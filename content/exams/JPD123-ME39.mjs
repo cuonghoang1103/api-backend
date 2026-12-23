@@ -621,7 +621,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.25,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage and choose the most appropriate answer to the question. Passage: きのうあめでしたから、どこへもいきませんでした。午前ルームメイトとへやのそうじをしました。それから、ルームメイトはせんたくしました。私はカレーとケーキをつくりました。カレーはすこしからかったですが、おいしかったです。ケーキはあまかったです。[text cut off at right edge] Q:きのう、どんなりょうりをつくりましたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án phù hợp nhất cho câu hỏi. Đoạn văn: きのうあめでしたから、どこへもいきませんでした。午前ルームメイトとへやのそうじをしました。それから、ルームメイトはせんたくしました。私はカレーとケーキをつくりました。カレーはすこしからかったですが、おいしかったです。ケーキはあまかったです。[chữ bị cắt ở mép phải] Q:きのう、どんなりょうりをつくりましたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage and choose the most appropriate answer to the question. Passage: きのうあめでしたから、どこへもいきませんでした。午前ルームメイトとへやのそうじをしました。それから、ルームメイトはせんたくしました。私はカレーとケーキをつくりました。カレーはすこしからかったですが、おいしかったです。ケーキはあまかったです。[…] Q:きのう、どんなりょうりをつくりましたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án phù hợp nhất cho câu hỏi. Đoạn văn: きのうあめでしたから、どこへもいきませんでした。午前ルームメイトとへやのそうじをしました。それから、ルームメイトはせんたくしました。私はカレーとケーキをつくりました。カレーはすこしからかったですが、おいしかったです。ケーキはあまかったです。[…] Q:きのう、どんなりょうりをつくりましたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME39/q26.png",
           "options": [
             {
@@ -640,7 +640,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The passage says curry was すこしからかった (a little spicy) and cake was あまかった (sweet, no すこし qualifier). Option A matches exactly: すこし辛いカレーと甘いケーキ. Note: the screenshot&#39;s text is cut off at the right edge after &quot;そ&quot; (a horizontal scrollbar is visible), but the visible portion already fully determines the answer.</p></div><div class=\"ml-vi\"><p>Đoạn văn nói cà ri すこしからかった (hơi cay) và bánh ケーキ あまかった (ngọt, không có すこし đi kèm). Đáp án A khớp chính xác. Lưu ý: ảnh chụp bị cắt cụt chữ ở mép phải sau &quot;そ&quot; (có thanh cuộn ngang), nhưng phần nhìn thấy đã đủ để xác định đáp án.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The passage says curry was すこしからかった (a little spicy) and cake was あまかった (sweet, no すこし qualifier). Option A matches exactly: すこし辛いカレーと甘いケーキ.</p></div><div class=\"ml-vi\"><p>Đoạn văn nói cà ri すこしからかった (hơi cay) và bánh ケーキ あまかった (ngọt, không có すこし đi kèm). Đáp án A khớp chính xác.</p></div>"
         },
         {
           "kind": "MCQ",

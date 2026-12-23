@@ -292,7 +292,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Weight each payoff by its probability, keeping the sign of a loss negative:<br/>$$E=\\dfrac{1}{33}(121)+\\dfrac{32}{33}(-7)=\\dfrac{121-224}{33}=\\dfrac{-103}{33}\\approx -3.12\\ \\text{USD}.$$<br/>The expectation is negative, so the game is unfavourable to the player. (Note: the option pre-selected in the source screenshot is not the correct one — 6.79 USD is what you get if the loss is entered as $+7$ instead of $-7$.)</p></div><div class=\"ml-vi\"><p>Nhân mỗi khoản được/mất với xác suất của nó, giữ dấu âm cho khoản thua:<br/>$$E=\\dfrac{1}{33}(121)+\\dfrac{32}{33}(-7)=\\dfrac{121-224}{33}=\\dfrac{-103}{33}\\approx -3{,}12\\ \\text{USD}.$$<br/>Kỳ vọng âm nên trò chơi bất lợi cho người chơi. (Lưu ý: phương án được đánh dấu sẵn trong ảnh gốc KHÔNG phải đáp án đúng — 6,79 USD là kết quả khi nhập khoản thua thành $+7$ thay vì $-7$.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Weight each payoff by its probability, keeping the sign of a loss negative:<br/>$$E=\\dfrac{1}{33}(121)+\\dfrac{32}{33}(-7)=\\dfrac{121-224}{33}=\\dfrac{-103}{33}\\approx -3.12\\ \\text{USD}.$$<br/>The expectation is negative, so the game is unfavourable to the player. </p></div><div class=\"ml-vi\"><p>Nhân mỗi khoản được/mất với xác suất của nó, giữ dấu âm cho khoản thua:<br/>$$E=\\dfrac{1}{33}(121)+\\dfrac{32}{33}(-7)=\\dfrac{121-224}{33}=\\dfrac{-103}{33}\\approx -3{,}12\\ \\text{USD}.$$<br/>Kỳ vọng âm nên trò chơi bất lợi cho người chơi. </p></div>"
         },
         {
           "kind": "MCQ",

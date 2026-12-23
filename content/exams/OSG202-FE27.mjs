@@ -21,7 +21,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>A computer with a 32-bit address uses a two-level page table. Virtual addresses are split into [text cut off in source image] page table field, an 12-bit second-level page table field, and an offset. How large are the pages of this system?</p></div><div class=\"ml-vi\"><p>Một máy tính dùng địa chỉ 32-bit với bảng trang hai cấp. Địa chỉ ảo được chia thành [đoạn văn bản bị cắt trong ảnh gốc] trường bảng trang cấp một, một trường bảng trang cấp hai 12-bit, và một offset. Kích thước trang của hệ thống này là bao nhiêu?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>A computer with a 32-bit address uses a two-level page table. Virtual addresses are split into […] page table field, an 12-bit second-level page table field, and an offset. How large are the pages of this system?</p></div><div class=\"ml-vi\"><p>Một máy tính dùng địa chỉ 32-bit với bảng trang hai cấp. Địa chỉ ảo được chia thành […] trường bảng trang cấp một, một trường bảng trang cấp hai 12-bit, và một offset. Kích thước trang của hệ thống này là bao nhiêu?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/OSG202/D27/q1.png",
           "options": [
             {
@@ -40,7 +40,8 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is the classic 32-bit two-level page table sizing question; with a typical 10/10/12-bit split the offset field is 12 bits, giving a page size of 2^12 = 4 KB. Part of the question text is cut off at the image edge (the first-level field&#39;s bit count is missing), so the exact split cannot be fully verified from this image, but 4-KB is the standard textbook answer for this well-known problem.</p></div><div class=\"ml-vi\"><p>Đây là dạng bài kinh điển về kích thước trang với địa chỉ 32-bit, bảng trang hai cấp; với cách chia phổ biến 10/10/12 bit, trường offset là 12 bit, cho kích thước trang 2^12 = 4 KB. Một phần văn bản câu hỏi bị cắt ở mép ảnh (thiếu số bit của trường cấp một) nên không thể xác minh đầy đủ, nhưng 4-KB là đáp án chuẩn cho dạng bài quen thuộc này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This is the classic 32-bit two-level page table sizing question; with a typical 10/10/12-bit split the offset field is 12 bits, giving a page size of 2^12 = 4 KB. Part of the question text is cut off at the image edge (the first-level field&#39;s bit count is missing), so the exact split cannot be fully verified from this image, but 4-KB is the standard textbook answer for this well-known problem.</p></div><div class=\"ml-vi\"><p>Đây là dạng bài kinh điển về kích thước trang với địa chỉ 32-bit, bảng trang hai cấp; với cách chia phổ biến 10/10/12 bit, trường offset là 12 bit, cho kích thước trang 2^12 = 4 KB. Một phần văn bản câu hỏi bị cắt ở mép ảnh (thiếu số bit của trường cấp một) nên không thể xác minh đầy đủ, nhưng 4-KB là đáp án chuẩn cho dạng bài quen thuộc này.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -1101,7 +1102,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>In order that CPU communicates with the control registers in the devices, the control register [text cut off in source image, likely: must be assigned a unique] ____</p></div><div class=\"ml-vi\"><p>Để CPU giao tiếp được với các thanh ghi điều khiển (control register) trong thiết bị, thanh ghi điều khiển [văn bản bị cắt trong ảnh gốc, có thể là: phải được gán một] ____ duy nhất</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In order that CPU communicates with the control registers in the devices, the control register is assigned:</p></div><div class=\"ml-vi\"><p>Để CPU có thể giao tiếp với các thanh ghi điều khiển (control register) trong thiết bị, thanh ghi điều khiển được gán:</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/OSG202/D27/q46.png",
           "options": [
             {
@@ -1120,7 +1121,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Each device control register must be assigned a unique I/O port number (in port-mapped I/O architectures like x86) so the CPU can address it individually via IN/OUT instructions. Part of the question text is cut off at the image edge, so this is the best-supported reading of the standard textbook phrasing.</p></div><div class=\"ml-vi\"><p>Mỗi thanh ghi điều khiển thiết bị phải được gán một số cổng I/O (I/O port number) duy nhất (trong kiến trúc I/O ánh xạ cổng như x86) để CPU có thể định địa chỉ riêng qua lệnh IN/OUT. Một phần văn bản câu hỏi bị cắt ở mép ảnh nên đây là cách hiểu phù hợp nhất với cách diễn đạt chuẩn trong giáo trình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Each device control register must be assigned a unique I/O port number (in port-mapped I/O architectures like x86) so the CPU can address it individually via IN/OUT instructions.</p><p>The picture of this question is cut off. The missing text comes from paper D23, question 19, which is the same question.</p></div><div class=\"ml-vi\"><p>Mỗi thanh ghi điều khiển thiết bị phải được gán một số cổng I/O (I/O port number) duy nhất (trong kiến trúc I/O ánh xạ cổng như x86) để CPU có thể định địa chỉ riêng qua lệnh IN/OUT.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D23, câu 19, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Deploy — dựng ảnh web ăn 23 GB, máy nhà treo hai lần (KIEURIENG2312)
+- **Triệu chứng:** lượt mười lăm đang dựng thì máy nhà hết RAM, dockerd chết, ssh không vào được 10 phút; đường GitHub (16 GB) quá 30 phút không xong.
+- **Nguyên nhân:** `next build` kiểm kiểu trong một tiến trình con lúc tiến trình webpack còn giữ 8,5 GB. Trần heap 16 GB cho MỖI tiến trình nên cộng lại vượt 31 GB. Mã càng nhiều càng gần vực, lượt mười ba đã chậm gấp đôi ở đúng bước này.
+- **Cách sửa:** `NEXT_KIEU_RIENG=1` tắt kiểm kiểu trong `next build`; `frontend/Dockerfile` chạy `tsc` riêng ngay sau đó. Máy nhà có thêm lính canh huỷ bản dựng khi RAM còn dưới 3 GB.
+- **Ảnh hưởng:** lên web trễ hơn một giờ, web đang chạy không bị gì.
+- **Bài học:** đọc log theo từng bước rồi mới đoán. Lúc đầu đổ cho trình soạn mã mới, trong khi bước biên dịch vẫn đúng bằng lượt trước.
+
 ### 23/12/2026 — Web (Bảng học) — tám khoá mới nằm ở nhóm "chưa xếp" (BANGHOC2312)
 - **Triệu chứng:** /bang-hoc gom Kubernetes CKA, Azure DevOps, Jenkins & GitLab CI, AWS DevOps Pro… vào "Khoá mới chưa xếp".
 - **Nguyên nhân:** `src/config/bangHoc.test.ts` bắt đúng lỗi này nhưng không nằm trong `npm test`, nên không ai thấy nó đỏ.

@@ -1,11 +1,21 @@
 /* Đặt lại thẻ bằng :where() để mọi lớp của module thắng được; viết `.goc p` là lề của .ghi, .nhan mất tác dụng. */
 /* Phòng thi — màu và nút dùng chung (theo Mau-phong-thi). Nền tối bám html.theme-dark của web, không dùng dark:. */
 .goc {
-  --n: #f3f4f6; --m: #fff; --m2: #e6e9ee; --v: #cfd4dc; --v2: #7d8593; --c: #14161a; --n2: #535a66; --ok: #0b7a4b; --cam: #a34700; --tr: #14161a; --trc: #fff; --roi: #23716a; --thanh: #2f9d90;
-  background: var(--n); color: var(--c); font: 400 15.5px/1.5 'Be Vietnam Pro', system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  --n: #f1f4f8; --m: #fff; --m2: #e5eaf1; --v: #ccd4df; --v2: #758194; --c: #121821; --n2: #4d5767; --ok: #087044; --cam: #a34700; --tr: #121821; --trc: #fff; --roi: #0f6b63; --thanh: #2f9d90;
+  /* Ba việc: thi (đỏ son), ôn (xanh ngọc), học (vàng chữ bìa môn). Ba học kỳ: xuân (hoa đào), hè (biển), thu (lá). */
+  --thi: #b23a12; --thi-c: #fff; --on: #0f6b63; --on-c: #fff; --hoc: #7a5300; --hoc-n: #f5c451; --hoc-c: #231800;
+  --xuan: #a92a58; --he: #0b62a0; --thu: #8a4b06;
+  /* Chữ: --fn giao diện, --fd tiêu đề, --ft tiêu đề lớn, --fde chữ trong đề. Không dùng 700 trở lên. Phông khai ở app/exam/layout.tsx. */
+  --fn: var(--phong-giao-dien, 'Be Vietnam Pro'), system-ui, sans-serif; --fd: var(--phong-doc, 'Be Vietnam Pro'), Georgia, serif; --ft: var(--phong-tieu-de, 'Be Vietnam Pro'), Georgia, serif; --fde: var(--fd);
+  --thuong: 400; --vua: 500; --dam: 560; --td: 450; --ke: color-mix(in srgb, var(--c) 13%, transparent);
+  background: var(--n); color: var(--c); font-family: var(--fn); font-size: 15.8px; line-height: 1.55; font-weight: var(--thuong); -webkit-font-smoothing: antialiased;
 }
 :global(html.theme-dark) .goc {
-  --n: #0f1012; --m: #17191d; --m2: #22252b; --v: #343942; --v2: #717986; --c: #f1f2f4; --n2: #a7adb8; --ok: #56c596; --cam: #ff9d5c; --tr: #f1f2f4; --trc: #101216; --roi: #2a7068; --thanh: #2f9d90;
+  --n: #0d1218; --m: #161d26; --m2: #212b37; --v: #323e4d; --v2: #72809a; --c: #eef2f6; --n2: #a5b0bf; --ok: #56c596; --cam: #ff9d5c; --tr: #eef2f6; --trc: #0d1218; --roi: #1f7a70; --thanh: #2f9d90;
+  --thi: #ff9670; --thi-c: #260d03; --on: #58d3c1; --on-c: #04211d; --hoc: #f5c451;
+  --xuan: #ff9fbd; --he: #7cc7ff; --thu: #f2b566;
+  /* Chữ sáng trên nền tối trông đậm hơn nên hạ một nấc. */
+  --thuong: 380; --vua: 480;
 }
 .goc, .goc * { box-sizing: border-box; }
 :where(.goc) button, :where(.goc) input, :where(.goc) select, :where(.goc) textarea { font: inherit; color: inherit; }
@@ -13,21 +23,43 @@
 :where(.goc) button:disabled { cursor: default; }
 :where(.goc) a { color: inherit; text-decoration: none; }
 :where(.goc) h1, :where(.goc) h2, :where(.goc) h3, :where(.goc) p, :where(.goc) ul, :where(.goc) ol { margin: 0; padding: 0; }
-:where(.goc) h1, :where(.goc) h2, :where(.goc) h3 { font-family: inherit; color: inherit; }
+:where(.goc) h1, :where(.goc) h2, :where(.goc) h3 { font-family: var(--fd); color: inherit; font-weight: var(--td); }
+:where(.goc) b, :where(.goc) strong { font-weight: var(--dam); }
+.goc :global(.font-bold), .goc :global(.font-semibold), .goc :global(.font-extrabold) { font-weight: var(--vua); }
+/* Nút nhìn mảnh 38px mà vùng bấm vẫn đủ 44px. */
+.goc :is(.chinh, .phu, .thi, .on, .hoc) { position: relative; }
+.goc :is(.chinh, .phu, .thi, .on, .hoc)::after { content: ''; position: absolute; inset: -3px 0; }
 :where(.goc) ul { list-style: none; }
 .goc :focus-visible { outline: 2px solid var(--cam); outline-offset: 2px; border-radius: 8px; }
 .goc [hidden] { display: none !important; }
 
-.goc .chinh { flex: none; min-height: 46px; padding: 0 20px; border-radius: 11px; background: var(--tr); color: var(--trc); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+.goc .chinh { flex: none; min-height: 38px; padding: 0 16px; border-radius: 7px; background: var(--tr); color: var(--trc); font-weight: var(--vua); display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-align: center; }
 .goc .chinh:hover { opacity: .88; }
 .goc .chinh:disabled { opacity: .5; }
-.goc .phu { flex: none; min-height: 44px; padding: 0 15px; border-radius: 10px; box-shadow: 0 0 0 1.5px var(--v) inset; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }
-.goc .phu:hover { background: var(--m2); }
-.goc .phu:disabled { opacity: .45; background: none; }
-.goc .phu[data-bat='true'] { box-shadow: 0 0 0 2px var(--cam) inset; color: var(--cam); }
-.goc .lk { color: var(--n2); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+.goc .phu { flex: none; min-height: 38px; padding: 0 13px; border-radius: 7px; border: 1px solid var(--ke); font-weight: var(--vua); display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-align: center; }
+.goc .phu:hover { border-color: var(--v2); }
+.goc .phu:disabled { opacity: .45; }
+/* Nút theo việc. Mặc định là nút đặc; data-nhe chỉ có chữ màu và viền mảnh, dùng trong danh sách dài. */
+.goc :is(.thi, .on, .hoc) { flex: none; min-height: 38px; padding: 0 15px; border-radius: 7px; font-weight: var(--vua); display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-align: center; transition: background-color .16s, border-color .16s; border: 1px solid transparent; --mv: var(--thi); }
+.goc .on { --mv: var(--on); }
+.goc .hoc { --mv: var(--hoc); }
+.goc .thi:not([data-nhe]) { background: var(--thi); color: var(--thi-c); }
+.goc .on:not([data-nhe]) { background: var(--on); color: var(--on-c); }
+.goc .hoc:not([data-nhe]) { background: var(--hoc-n); color: var(--hoc-c); }
+.goc :is(.thi, .on, .hoc)[data-nhe] { padding: 0 11px; color: var(--mv); border-color: color-mix(in srgb, var(--mv) 32%, transparent); }
+.goc :is(.thi, .on, .hoc):not([data-nhe]):hover { opacity: .9; }
+.goc :is(.thi, .on, .hoc)[data-nhe]:hover { background: color-mix(in srgb, var(--mv) 12%, transparent); border-color: var(--mv); }
+.goc :is(.thi, .on, .hoc):disabled { opacity: .55; }
+.goc [data-mua='SP'] { --mua: var(--xuan); }
+.goc [data-mua='SU'] { --mua: var(--he); }
+.goc [data-mua='FA'] { --mua: var(--thu); }
+/* Nền trang có chiều sâu: một vệt sáng rất nhạt trên đầu, không chuyển động. */
+.nenSau { background-image: radial-gradient(1200px 460px at 24% -120px, color-mix(in srgb, var(--on) 9%, transparent), transparent 74%); background-repeat: no-repeat; }
+
+.goc .phu[data-bat='true'] { border-color: var(--cam); color: var(--cam); }
+.goc .lk { color: var(--n2); font-weight: var(--vua); min-height: 44px; display: inline-flex; align-items: center; }
 .goc .lk:hover { color: var(--c); }
-.goc .gach { color: var(--cam); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
+.goc .gach { color: var(--cam); font-weight: var(--dam); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
 .mo { color: var(--n2); }
 
 /* Chấm đầu dòng của nội dung đề: màu chữ, không dùng tím của .rich-content chung. */
@@ -35,8 +67,8 @@
 
 /* Nền mờ + bảng trượt */
 .goc .nenmo { position: fixed; inset: 0; background: #000a; z-index: 90; width: 100%; border-radius: 0; }
-.hop { position: fixed; z-index: 91; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; background: var(--m); color: var(--c); border-radius: 20px; padding: 26px; display: grid; gap: 16px; }
-.hop h2 { font-size: 23px; line-height: 1.25; font-weight: 700; }
+.hop { position: fixed; z-index: 91; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; background: var(--m); color: var(--c); border-radius: 12px; border: 1px solid var(--ke); padding: 26px; display: grid; gap: 16px; }
+.hop h2 { font-size: 22px; line-height: 1.25; font-weight: var(--dam); }
 .nut { display: flex; gap: 9px; flex-wrap: wrap; }
 .nut > * { flex: 1 1 auto !important; }
 @media (max-width: 560px) { .hop { left: 0; right: 0; bottom: 0; top: auto; transform: none; width: 100%; border-radius: 20px 20px 0 0; padding: 22px 18px calc(22px + env(safe-area-inset-bottom, 0px)); max-height: 88dvh; } }

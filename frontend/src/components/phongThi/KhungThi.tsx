@@ -15,9 +15,12 @@ import { useAnKhungWeb } from '@/lib/phongThi/anKhungWeb';
 import type { BanChu, CauPhong, KetQuaCau, LuotPhong } from '@/lib/phongThi/api';
 import { loiCua } from '@/lib/phongThi/api';
 import { bangGio, docTraLoi } from '@/lib/phongThi/luot';
+import { lietKeChu } from '@/lib/phongThi/lietKe';
+import { laViet, tachDocMay, thoatHtml } from '@/lib/phongThi/docMay';
 import { tachNgu } from '@/lib/phongThi/haiNgu';
 import CongCuPhong, { NutThoat, TenDe, type TenGon, useCoChu } from './CongCuPhong';
 import HaiNgu, { ThanhNgu, useHaiNgu } from './HaiNgu';
+import TuKhoaDe from './TuKhoaDe';
 import TraTu, { type TuMo } from './TraTu';
 import TrangDeAnh from './TrangDeAnh';
 import SoanMa, { TEN_TEP } from './soanMa/SoanMa';
@@ -36,6 +39,8 @@ export interface PhongOn {
   /** Các câu đã hỏi CuongMini, đánh dấu nhỏ trên bảng số câu. */
   daHoi?: ReadonlySet<number>;
   dich?: (cauId: number) => Promise<BanChu>;
+  /** Tài khoản được dịch bằng AI: phòng tự dịch sẵn câu đang xem và ba câu kế ở nền. */
+  tuDich?: boolean;
   lamLai?: (cauIds: number[]) => Promise<unknown>;
 }
 export interface KhungThiProps {
@@ -70,6 +75,9 @@ export interface KhungThiProps {
   khiMoCau?: (c: CauPhong, viTri: number, chon: number[]) => void;
 }
 
+/** Tia sáng ngắn quanh ô chữ cái khi trả lời đúng. Tắt khi máy đặt giảm chuyển động. */
+const LapLanh = () => <span className={s.tia} aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} style={{ ['--g' as string]: `${i * 36}deg`, ['--x' as string]: i % 2 ? '25px' : '34px' }} />)}</span>;
+
 export default function KhungThi(p: KhungThiProps) {
   const { L, luot, cau, dau } = p;
   const t = chu(L);
@@ -98,6 +106,8 @@ export default function KhungThi(p: KhungThiProps) {
   const [hoi, setHoi] = useState<'nop' | 'thoat' | null>(null);
   const [dangNop, setDangNop] = useState(false);
   const [dangKiem, setDangKiem] = useState(false);
+  /** Phòng ôn: số câu đúng liền nhau trong lần mở này, và câu vừa đúng để ô chọn lấp lánh một lần. */
+  const [chuoi, setChuoi] = useState(0); const [mung, setMung] = useState<number | null>(null);
   const [luuTt, setLuuTt] = useState<{ loi: boolean; luc: Date | null }>({ loi: false, luc: null });
 
   // ── Phòng ôn ──
@@ -105,7 +115,7 @@ export default function KhungThi(p: KhungThiProps) {
   const [ngu, datNgu] = useHaiNgu();
   const [hienVi, setHienVi] = useState<Record<number, true>>({});
   const [ban, setBan] = useState<Record<number, BanChu>>(() => Object.fromEntries(cau.filter((c) => c.banChu).map((c) => [c.id, c.banChu!])));
-  const [dangDich, setDangDich] = useState<number | null>(null);
+  const [dangDich, setDangDich] = useState<ReadonlySet<number>>(new Set()); const [hongDich, setHongDich] = useState<Record<number, string>>({});
   const [traTu, setTraTu] = useState(false); const [tuMo, setTuMo] = useState<TuMo | null>(null);
   const cotRef = useRef<HTMLElement>(null);
   const chuaLuu = useRef(bd.tuMay); // có thay đổi chưa lưu
@@ -200,18 +210,35 @@ export default function KhungThi(p: KhungThiProps) {
   const kiem = useCallback(async () => {
     if (!c || !pRef.current.kiem || kq[c.id]) return;
     setDangKiem(true);
-    try { await luuNgay(); const r = await pRef.current.kiem(c.id, chon[String(c.id)] ?? []); setKq((x) => ({ ...x, [c.id]: r })); }
+    try { await luuNgay(); const r = await pRef.current.kiem(c.id, chon[String(c.id)] ?? []); setKq((x) => ({ ...x, [c.id]: r })); if (r.dung != null) { setChuoi((x) => (r.dung ? x + 1 : 0)); setMung(r.dung ? c.id : null); } }
     catch (e) { toast.error(loiCua(e, t('Chưa kiểm tra được câu này. Thử lại nhé.', 'Could not check this one. Please try again.'), L)); }
     finally { setDangKiem(false); }
   }, [c, kq, chon, luuNgay, t]);
 
-  const dich = useCallback(async () => {
-    const f = pRef.current.on?.dich; if (!c || !f) return;
-    setDangDich(c.id);
-    try { const b = await f(c.id); setBan((x) => ({ ...x, [c.id]: b })); }
-    catch (e) { toast.error((e as { response?: { status?: number } })?.response?.status === 403 ? chu(pRef.current.L)('Dịch đề bằng CuongMini cần tài khoản Pro.', 'Translating with CuongMini needs a Pro account.') : loiCua(e, chu(pRef.current.L)('CuongMini chưa dịch được câu này. Thử lại nhé.', 'CuongMini could not translate this one. Please try again.'), pRef.current.L)); }
-    finally { setDangDich(null); }
-  }, [c]);
+  // Dịch câu ảnh ở nền: câu đang xem trước, rồi ba câu kế, nhiều nhất hai lượt cùng lúc. Bản dịch dùng chung cho mọi người nên mỗi
+  // trang ảnh chỉ tốn một lần. Hết hạn mức hoặc không phải Pro thì dừng hẳn, không gửi tiếp cho từng câu.
+  const dangChay = useRef(new Set<number>()); const nghiDich = useRef(false); const hongRef = useRef(new Set<number>());
+  const xemRef = useRef({ i, ban, chu: true }); xemRef.current = { i, ban, chu: ngu.chu };
+  const bomDich = useCallback(() => {
+    const f = pRef.current.on; const ds = pRef.current.cau;
+    if (!f?.dich || !f.tuDich || nghiDich.current || !xemRef.current.chu) return;
+    for (let k = xemRef.current.i; k <= xemRef.current.i + 3 && k < ds.length; k++) {
+      const x = ds[k]; const dau2 = k === xemRef.current.i;
+      if (!x.chiAnh || !x.imageUrl || x.id <= 0 || xemRef.current.ban[x.id] || dangChay.current.has(x.id) || hongRef.current.has(x.id) || laViet(x.docMay ?? '')) continue;
+      if (dangChay.current.size >= (dau2 ? 3 : 2)) return;
+      dangChay.current.add(x.id); setDangDich(new Set(dangChay.current));
+      f.dich(x.id).then((b) => { xemRef.current.ban = { ...xemRef.current.ban, [x.id]: b }; setBan((y) => ({ ...y, [x.id]: b })); }).catch((e) => {
+        const ma = (e as { response?: { status?: number } })?.response?.status;
+        hongRef.current.add(x.id); if (ma === 400 || ma === 403 || ma === 429) nghiDich.current = true;
+        setHongDich((y) => ({ ...y, [x.id]: loiCua(e, chu(pRef.current.L)('Chưa dịch được câu này.', 'Could not translate this one.'), pRef.current.L) }));
+      }).finally(() => { dangChay.current.delete(x.id); setDangDich(new Set(dangChay.current)); bomDich(); });
+    }
+  }, []);
+  useEffect(() => { const h = setTimeout(bomDich, 300); return () => clearTimeout(h); }, [i, ngu.chu, on?.tuDich, bomDich]);
+  const thuLaiDich = (id: number) => { hongRef.current.delete(id); nghiDich.current = false; setHongDich(({ [id]: _, ...y }) => y); bomDich(); };
+  // Giữ chiều cao khối chữ lúc thay bản dịch vào, để ảnh đề và các ô đáp án bên dưới không nhảy.
+  const khoiChu = useRef<HTMLDivElement>(null); const caoChu = useRef<Record<number, number>>({});
+  useEffect(() => { if (c && !ban[c.id] && khoiChu.current) caoChu.current[c.id] = khoiChu.current.offsetHeight; });
   const lamLai = useCallback(async (ids: number[]) => {
     const f = pRef.current.on?.lamLai; if (!f || !ids.length) return;
     try {
@@ -246,19 +273,23 @@ export default function KhungThi(p: KhungThiProps) {
   const k = kq[c.id];
   const bc = on ? ban[c.id] : undefined;
   // Câu ảnh đã có bản chữ: phương án hiện bằng chữ Anh Việt, miễn là đủ số.
-  const pa = (c.options ?? []).map((x, y) => (bc && bc.options.length === c.options!.length ? { text: bc.options[y] } : x));
+  const may = on && c.chiAnh && !bc && c.docMay ? tachDocMay(c.docMay, c.options?.length ?? 0) : null;
+  const gocViet = laViet(c.docMay ?? '');
+  const pa = (c.options ?? []).map((x, y) => (bc && bc.options.length === c.options!.length ? { text: bc.options[y] } : may?.pa && chiChuCai(c) ? { text: thoatHtml(may.pa[y]) } : x));
   const coVi = !!on && (!!bc || tachNgu(c.prompt).vi != null || pa.some((x) => tachNgu(x.text).vi != null));
   const anVi = ngu.doan && ngu.muc === 'hai' && !hienVi[c.id] && !kq[c.id];
   const cauSai = on?.lamLai ? cau.filter((x) => kq[x.id]?.dung === false).map((x) => x.id) : [];
   const Chu = ({ html, inline, loiGiai }: { html: string; inline?: boolean; loiGiai?: boolean }) => (on ? <HaiNgu html={html} muc={ngu.muc} anVi={anVi && !loiGiai} inline={inline} loiGiai={loiGiai} /> : <ExamRichContent html={html} L={L} inline={inline} loiGiai={loiGiai} />);
   // Câu ảnh mà kho đã có đúng câu đó bằng chữ: hiện như câu chữ, trang gốc xem khi cần.
   const coHai = !!c.imageUrl && (!c.chiAnh || !!bc?.coSan) && c.kind === 'MCQ';
-  const laAnh = !!c.imageUrl && (coHai ? xemAnh : !!c.chiAnh);
-  const chiChu = laAnh && (!c.chiAnh || chiChuCai({ chiAnh: true, options: pa }));
+  const coAnh = coHai || (!!c.imageUrl && !!c.chiAnh); const anChu = !!on && coAnh && !ngu.chu;
+  const laAnh = !!c.imageUrl && (coHai ? (on ? anChu : xemAnh) : !!c.chiAnh);
+  const chiChu = laAnh && (anChu || !c.chiAnh || chiChuCai({ chiAnh: true, options: pa }));
   const trong = cau.findIndex((x) => !daLam(x)); const soTrong = cau.length - soLam;
   const phimMax = Math.max(...cau.map((x) => x.options?.length ?? 0), 0);
   const tt = (idx: number) => (k ? (k.dapAn.includes(idx) ? 'dung' : chonNay.includes(idx) && k.dung !== null ? 'sai' : undefined) : chonNay.includes(idx) ? 'chon' : undefined);
-  const ttO = (x: CauPhong) => { const r = kq[x.id]; return r && r.dung != null ? (r.dung ? 'roi' : 'sai') : daLam(x) ? 'roi' : undefined; };
+  const ttO = (x: CauPhong) => { const r = kq[x.id]; return r && r.dung != null ? (r.dung ? 'dung' : 'sai') : daLam(x) ? 'roi' : undefined; };
+  const soDung = on ? cau.filter((x) => kq[x.id]?.dung === true).length : 0; const soSai = on ? cau.filter((x) => kq[x.id]?.dung === false).length : 0; const soKiem = soDung + soSai;
   const chuDung = (d: number[]) => d.map((x) => CHU[x]).join(', ');
 
   return (
@@ -271,7 +302,7 @@ export default function KhungThi(p: KhungThiProps) {
         <button type="button" className={g.chinh} disabled={dangNop} onClick={() => { setMoDs(false); setHoi('nop'); }}>{dangNop ? t('Đang nộp', 'Submitting') : t('Nộp bài', 'Submit')}</button>
       </header>
       {tinhGio && <span className="sr-only" aria-live="assertive">{con <= 60_000 && con > 58_000 ? t('Còn một phút.', 'One minute left.') : con <= 300_000 && con > 298_000 ? t('Còn năm phút.', 'Five minutes left.') : ''}</span>}
-      <div className={s.vach} role="progressbar" aria-valuemin={0} aria-valuemax={cau.length} aria-valuenow={soLam} aria-label={t('Số câu đã làm', 'Questions done')}><i style={{ width: `${(soLam / cau.length) * 100}%` }} /></div>
+      <div className={s.vach} role="progressbar" aria-valuemin={0} aria-valuemax={cau.length} aria-valuenow={soLam} aria-label={t('Số câu đã làm', 'Questions done')}>{soKiem ? <><i style={{ width: `${(soDung / cau.length) * 100}%` }} /><i data-tt="sai" style={{ width: `${(soSai / cau.length) * 100}%` }} /><i data-tt="lam" style={{ width: `${(Math.max(0, soLam - soDung - soSai) / cau.length) * 100}%` }} /></> : <i style={{ width: `${(soLam / cau.length) * 100}%` }} />}</div>
 
       <div className={s.than} data-phai={p.phai ? (p.phai.mo ? 'mo' : 'dong') : undefined} style={p.phai ? { ['--rp' as string]: `${p.phai.rong}px` } : undefined}>
         <main className={`${s.cau} ${traTu ? o.tra : ''}`} ref={cotRef}>
@@ -279,7 +310,7 @@ export default function KhungThi(p: KhungThiProps) {
             {p.loiNhac && i === 0 && <p className={s.nhan} style={{ marginBottom: 14 }} role="note">{p.loiNhac}</p>}
             <div className={s.hq}>
               <b aria-live="polite">{t(`Câu ${i + 1} trên ${cau.length}`, `Question ${i + 1} of ${cau.length}`)}</b>
-              {coHai && (
+              {coHai && !on && (
                 <div className={s.xem} role="group" aria-label={t('Cách xem đề', 'Question view')}>
                   <button type="button" aria-pressed={!xemAnh} onClick={() => setXemAnh(false)}>{t('Chữ', 'Text')}</button>
                   <button type="button" aria-pressed={xemAnh} onClick={() => setXemAnh(true)}>{t('Trang đề gốc', 'Original page')}</button>
@@ -289,19 +320,25 @@ export default function KhungThi(p: KhungThiProps) {
               <button type="button" className={g.phu} data-bat={dg.has(c.id)} aria-pressed={dg.has(c.id)} onClick={danhDau}>{t('Xem lại sau', 'Review later')}</button>
             </div>
 
-            {on && <ThanhNgu L={L} v={ngu} dat={datNgu} coVi={coVi} traTu={traTu} datTraTu={(x) => { setTraTu(x); if (!x) setTuMo(null); }} />}
+            {on && <ThanhNgu L={L} v={ngu} dat={datNgu} coVi={coVi} coAnh={coAnh} traTu={traTu} datTraTu={(x) => { setTraTu(x); if (!x) setTuMo(null); }} />}
             {traTu && <p className={s.nhan} style={{ margin: '-8px 0 14px' }} role="status">{t('Bấm vào một từ tiếng Anh để xem nghĩa. Tắt Tra từ để chọn đáp án.', 'Click an English word for its meaning. Turn it off to pick an answer.')}</p>}
-            {bc && c.chiAnh && laAnh && <div className={s.hoi} style={{ marginBottom: 16 }}>{Chu({ html: bc.prompt })}</div>}
+            {/* Chữ của câu ảnh: chữ máy đọc có ngay, bản Anh Việt thay vào đúng chỗ đó khi dịch xong. */}
+            {on && c.chiAnh && laAnh && !anChu && (
+              <div className={o.khoiChu} key={`c${c.id}`} ref={khoiChu} style={bc && caoChu.current[c.id] ? { minHeight: caoChu.current[c.id] } : undefined}>
+                {bc ? <div className={s.hoi}>{Chu({ html: bc.prompt })}</div> : (<>
+                  {may && <p className={`${s.hoi} ${o.may}`} lang={gocViet ? 'vi' : undefined}>{lietKeChu(may.de)}</p>}
+                  {ngu.muc !== 'en' && dangDich.has(c.id) && <div className={o.cho} aria-hidden="true">{Array.from({ length: Math.min(5, Math.max(1, (may?.de ?? '').split('\n').length)) }, (_, y) => <i key={y} />)}</div>}
+                  <p className={o.tt} role="status" data-chay={dangDich.has(c.id)}>
+                    {dangDich.has(c.id) ? t('Đang dịch sang tiếng Việt. ', 'Translating into Vietnamese. ') : hongDich[c.id] ? <>{hongDich[c.id]} <button type="button" className={g.gach} onClick={() => thuLaiDich(c.id)}>{t('Thử lại', 'Try again')}</button> </> : on.dich && !on.tuDich && !gocViet ? <>{t('Bản tiếng Việt cần tài khoản Pro. ', 'The Vietnamese version needs Pro. ')}<a className={g.gach} href="/pro">{t('Xem gói Pro', 'See Pro')}</a> </> : ''}
+                    {may && t('Chữ bên trên do máy đọc từ ảnh, có thể sai vài ký tự.', 'The text above was read from the image and may contain small errors.')}
+                  </p>
+                </>)}
+              </div>)}
             {laAnh
               ? <TrangDeAnh key={c.id} url={c.imageUrl!} so={i + 1} L={L} />
               : <div className={s.hoi} key={c.id}>{Chu({ html: c.chiAnh && bc ? bc.prompt : c.prompt })}</div>}
-            {on && c.chiAnh && !bc && (
-              <div className={o.banChu}>
-                <h3>{c.docMay ? t('Chữ máy đọc từ ảnh, có thể sai vài ký tự', 'Read from the image by software, may contain small errors') : t('Câu này chưa có bản chữ', 'No text version of this one yet')}</h3>
-                {c.docMay && <p className={o.may} lang="en">{c.docMay}</p>}
-                {on.dich && <p style={{ marginTop: 12 }}><button type="button" className={g.chinh} disabled={dangDich === c.id} onClick={() => void dich()}>{dangDich === c.id ? t('CuongMini đang chép và dịch', 'CuongMini is translating') : t('Dịch đề sang tiếng Việt', 'Translate into Vietnamese')}</button></p>}
-              </div>)}
-            {on && anVi && coVi && <button type="button" className={`${g.phu} ${o.hienVi}`} data-khong-tra onClick={() => setHienVi((x) => ({ ...x, [c.id]: true }))}>{t('Hiện tiếng Việt câu này', 'Show the Vietnamese')}</button>}
+            {on && coHai && !anChu && <details className={o.goc} open={xemAnh} onToggle={(e) => setXemAnh(e.currentTarget.open)}><summary>{t('Xem trang đề gốc', 'See the original page')}</summary>{xemAnh && <TrangDeAnh key={c.id} url={c.imageUrl!} so={i + 1} L={L} />}</details>}
+            {on && anVi && coVi && !anChu && <button type="button" className={`${g.phu} ${o.hienVi}`} data-khong-tra onClick={() => setHienVi((x) => ({ ...x, [c.id]: true }))}>{t('Hiện tiếng Việt câu này', 'Show the Vietnamese')}</button>}
             {c.kind === 'MCQ' && c.multiSelect && <p className={s.nhan}>{c.selectCount > 1 ? t(`Chọn ${c.selectCount} đáp án`, `Choose ${c.selectCount} answers`) : t('Chọn một hoặc nhiều đáp án', 'Choose one or more answers')}</p>}
 
             {c.kind === 'MCQ' && (
@@ -309,7 +346,7 @@ export default function KhungThi(p: KhungThiProps) {
                 {pa.map((x0, x) => (
                   <button key={x} type="button" data-tt={tt(x)} aria-pressed={chonNay.includes(x)} aria-disabled={!!k} onClick={() => bam(x)}
                     aria-label={chiChu ? `${CHU[x]}${k?.dapAn.includes(x) ? t(', đáp án đúng', ', correct answer') : ''}` : undefined}>
-                    <kbd>{CHU[x]}</kbd>{!chiChu && <span className={s.chu}>{Chu({ html: x0.text, inline: true })}</span>}
+                    <kbd>{CHU[x]}{mung === c.id && k?.dung && k.dapAn.includes(x) && <LapLanh />}</kbd>{!chiChu && <span className={s.chu}>{Chu({ html: x0.text, inline: true })}</span>}
                   </button>
                 ))}
               </div>
@@ -327,20 +364,20 @@ export default function KhungThi(p: KhungThiProps) {
             </div>}
             {k && (
               <div className={s.gt} role="status">
-                <h3 data-dung={k.dung === null ? undefined : k.dung}>{c.kind !== 'MCQ' ? t('Bài mẫu', 'Model answer') : !k.dapAn.length ? t('Câu này chưa có đáp án', 'No answer key for this question yet') : k.dung ? t('Đúng rồi', 'Correct') : t(`Đáp án đúng là ${chuDung(k.dapAn)}`, `The correct answer is ${chuDung(k.dapAn)}`)}</h3>
+                <h3 data-dung={k.dung === null ? undefined : k.dung}>{c.kind !== 'MCQ' ? t('Bài mẫu', 'Model answer') : !k.dapAn.length ? t('Câu này chưa có đáp án', 'No answer key for this question yet') : k.dung ? <>{t('Đúng rồi', 'Correct')}{mung === c.id && chuoi > 1 && <em className={s.chuoi}>{t(`${chuoi} câu đúng liền nhau`, `${chuoi} in a row`)}</em>}</> : t(`Đáp án đúng là ${chuDung(k.dapAn)}`, `The correct answer is ${chuDung(k.dapAn)}`)}</h3>
                 {k.baiMau && <pre className={s.mau}>{k.baiMau}</pre>}
                 {k.giaiThich ? Chu({ html: k.giaiThich, loiGiai: true }) : k.dapAn.length > 0 && c.chiAnh && <p className={g.mo}>{t('Đáp án tham khảo, chưa có người soát.', 'Reference answer, not yet reviewed.')}</p>}
               </div>
             )}
             {k && on?.lamLai && c.kind === 'MCQ' && <div className={s.kiem}><button type="button" className={g.phu} onClick={() => void lamLai([c.id])}>{t('Làm lại câu này', 'Try this one again')}</button></div>}
-            {on && !!bc?.tu.length && <div className={o.hoiNhanh} data-khong-tra><h3>{t('Từ khoá trong đề, bấm để lưu vào sổ từ', 'Key words, tap to save')}</h3><div className={o.tuKhoa} style={{ marginTop: 0 }}>{bc.tu.map((x) => <button key={x.en} type="button" onClick={() => setTuMo({ tu: x.en, nghia: x.vi })}><b lang="en">{x.en}</b> <span lang="vi">{anVi ? '' : x.vi}</span></button>)}</div></div>}
+            {on && !anChu && <TuKhoaDe key={`t${c.id}`} ds={bc?.tuKhoa ?? c.tuKhoa ?? []} L={L} anNghia={anVi} mo={(x) => setTuMo({ tu: x.tu, nghia: x.vi, doc: x.doc ?? undefined, vd: x.vd, nn: x.nn })} />}
             {p.duoiCau?.(c, i, !!k)}
           </div>
         </main>
 
         {moDs && <button type="button" className={g.nenmo} tabIndex={-1} aria-label={t('Đóng danh sách câu', 'Close question list')} onClick={() => setMoDs(false)} />}
         <aside className={s.ben} data-mo={moDs} aria-label={t('Danh sách câu', 'Question list')}>
-          <h2>{t(`${soLam} trên ${cau.length} câu đã làm`, `${soLam} of ${dem(cau.length, 'question')} done`)}</h2>
+          <h2>{t(`${soLam} trên ${cau.length} câu đã làm`, `${soLam} of ${dem(cau.length, 'question')} done`)}{soKiem > 0 && <span><b data-tt="dung">{t(`${soDung} đúng`, `${soDung} right`)}</b>{soSai > 0 && <b data-tt="sai">{t(`${soSai} sai`, `${soSai} wrong`)}</b>}</span>}</h2>
           <div className={s.o10}>
             {cau.map((x, y) => (
               <button key={x.id} type="button" data-tt={ttO(x)} aria-current={y === i ? 'true' : undefined} onClick={() => di(y)}
@@ -350,8 +387,8 @@ export default function KhungThi(p: KhungThiProps) {
             ))}
           </div>
           <div className={s.cg}>
-            <span>{p.kiem ? t('Ô xanh: đúng hoặc đã làm', 'Green: correct or done') : t('Ô xanh: đã làm', 'Green: done')}</span>
-            {p.kiem && <span>{t('Ô cam: sai', 'Orange: wrong')}</span>}
+            <span>{t('Ô xanh: đã làm', 'Green: done')}</span>
+            {p.kiem && <span>{t('Dấu ✓: đúng. Dấu ×: sai', '✓: correct. ×: wrong')}</span>}
             <span>{t('Chấm cam: xem lại sau', 'Orange dot: review later')}</span>
             {!!on?.daHoi?.size && <span>{t('Gạch dưới: đã hỏi CuongMini', 'Underlined: asked CuongMini')}</span>}
           </div>

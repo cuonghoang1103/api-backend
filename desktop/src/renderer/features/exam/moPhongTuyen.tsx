@@ -1,4 +1,5 @@
 /** Trang làm bài của Phòng thi mô phỏng cho app — nạp chậm từ `TUYEN_WEB` (xem MoPhongWebPage.tsx). */
+import './phong-chu.css';
 import { useParams } from '../../shims/next-navigation';
 import ThiFeClient from '@/app/exam/mo-phong/fe/[attemptId]/ThiFeClient';
 import ThiPeClient from '@/app/exam/mo-phong/pe/[attemptId]/ThiPeClient';

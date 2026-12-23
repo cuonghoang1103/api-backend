@@ -1,26 +1,28 @@
-.the { display: flex; gap: 4px; margin-bottom: 18px; overflow-x: auto; scrollbar-width: none; }
-.the button { flex: none; min-height: 46px; padding: 0 16px !important; border-radius: 11px; font-weight: 600; color: var(--n2); }
-.the button[aria-selected='true'] { background: var(--m2); color: var(--c); }
-.o { background: var(--m); border-radius: 16px; padding: 20px; margin-top: 14px; }
-.o h2 { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+.the { display: flex; gap: 24px; margin-bottom: 18px; border-bottom: 1px solid var(--ke); overflow-x: auto; scrollbar-width: none; }
+.the button { flex: none; min-height: 44px; color: var(--n2); border-bottom: 1.5px solid transparent; }
+.the button[aria-selected='true'] { color: var(--c); font-weight: var(--vua); border-color: var(--on); }
+.o { padding: 20px 0; border-top: 1px solid var(--ke); }
+.o:first-child { border-top: 0; padding-top: 4px; }
+.o h2 { font-size: 19px; margin-bottom: 6px; }
 .o ol { padding-left: 1.3em; display: grid; gap: 8px; margin: 10px 0 0; list-style: decimal; }
 .o ul.cham { padding-left: 1.2em; list-style: disc; display: grid; gap: 6px; margin: 8px 0; }
 .o code { font: 500 .9em 'JetBrains Mono', monospace; background: var(--m2); border-radius: 6px; padding: .1em .35em; overflow-wrap: anywhere; }
-.tha { display: grid; place-items: center; text-align: center; gap: 4px; min-height: 130px; border-radius: 14px; border: 2px dashed var(--v2); padding: 18px; cursor: pointer; margin: 14px 0; overflow-wrap: anywhere; }
+.tha { display: grid; place-items: center; text-align: center; gap: 4px; min-height: 130px; border-radius: 9px; border: 1.2px dashed var(--v2); padding: 18px; cursor: pointer; margin: 14px 0; overflow-wrap: anywhere; }
 .tha[data-keo='true'] { border-color: var(--c); background: var(--m2); }
 .tha:focus-within { outline: 2px solid var(--cam); outline-offset: 2px; }
-.loi { color: var(--cam); font-weight: 600; }
-.ok { color: var(--ok); font-weight: 600; }
+.loi { color: var(--cam); font-weight: var(--vua); }
+.ok { color: var(--ok); font-weight: var(--vua); }
 .diem { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
 .diem > div:first-child { flex: 1; min-width: 200px; }
-.so { font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.so small { font-size: 19px; font-weight: 600; color: var(--n2); letter-spacing: 0; }
-.tc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--v); font-size: 15px; }
-.ba { display: flex; background: var(--m2); border-radius: 10px; padding: 3px; }
-.ba button { min-height: 44px; padding: 0 12px !important; border-radius: 8px; font-weight: 600; font-size: 14px; color: var(--n2); }
-.ba button[aria-pressed='true'] { background: var(--tr); color: var(--trc); }
-.thanh { height: 8px; border-radius: 4px; background: var(--m2); overflow: hidden; margin-top: 4px; }
+.so { font-family: var(--fd); font-size: 42px; line-height: 1; font-weight: var(--td); font-variant-numeric: tabular-nums; }
+.so small { font-size: 19px; font-weight: var(--vua); color: var(--n2); letter-spacing: 0; }
+.tc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--ke); font-size: 15px; }
+.ba { display: flex; border: 1px solid var(--ke); border-radius: 7px; overflow: hidden; }
+.ba button { min-height: 44px; padding: 0 12px !important; font-size: 14px; color: var(--n2); }
+.ba button + button { border-left: 1px solid var(--ke); }
+.ba button[aria-pressed='true'] { background: color-mix(in srgb, var(--on) 14%, transparent); color: var(--on); font-weight: var(--vua); }
+.thanh { height: 5px; border-radius: 3px; background: var(--ke); overflow: hidden; margin-top: 4px; }
 .thanh i { display: block; height: 100%; background: var(--thanh); }
 .dong { padding: 8px 0; }
 .dong > div:first-child { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; }
-@media (max-width: 620px) { .tc { grid-template-columns: minmax(0, 1fr); } .o { padding: 16px; } .ba button { flex: 1; text-align: center !important; } }
+@media (max-width: 620px) { .tc { grid-template-columns: minmax(0, 1fr); } .ba button { flex: 1; text-align: center !important; } }

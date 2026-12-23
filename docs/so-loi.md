@@ -5,6 +5,33 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Phòng thi — các ý i, ii, iii bị dồn vào một dòng (LIETKE2312)
+- **Triệu chứng:** "Regression testing should be performed: i. Every week; ii. After …" hiện thành một khối chữ, rất khó đọc và chọn. Chủ web nhắc đây là lỗi hay lặp lại.
+- **Nguyên nhân:** đề chép từ giấy thành một đoạn; `ExamRichContent.tsx › breakRomanList` cũ chỉ nhận đúng một kiểu "(i)".
+- **Cách sửa:** `lib/phongThi/lietKe.ts` nhận 17 kiểu nhãn, chỉ tách khi dãy tăng đúng từ mục đầu, hiện mỗi mục một dòng, nhãn thẳng cột. Dữ liệu đề giữ nguyên. Dùng chung cho đề, phương án, lời giải, quiz trong bài và câu trả lời của CuongMini.
+- **Ảnh hưởng:** 651 câu, 41 phương án có danh sách, 354 phương án hai vế ("i & ii are true, iii … false"). Không đụng mã, công thức, "(i) và (ii)" nhắc lại trong câu.
+- **Bài học:** nội dung mới có từ hai ý trở lên thì mỗi ý một dòng ngay từ lúc soạn; sửa ở lớp hiện chỉ là lưới đỡ.
+
+### 23/12/2026 — Phòng thi — đề tiếng Nhật hiện nguyên chữ "<br>" (BRCHU2312)
+- **Triệu chứng:** vài câu JPD hiện `<br>` giữa câu hội thoại.
+- **Nguyên nhân:** dữ liệu ghi `&lt;br&gt;` (bị thoát hai lần lúc chép), bộ lọc XSS giữ nguyên thành chữ.
+- **Cách sửa:** `lib/phongThi/chuDe.ts` đổi `&lt;br&gt;` thành xuống dòng, chỉ ở đề có chữ Nhật; đề môn web dạy thẻ `<br>` không bị đụng.
+- **Ảnh hưởng:** các câu JPD có `&lt;br&gt;`.
+- **Bài học:** đề dạy HTML và đề bị thoát hai lần trông giống nhau trong dữ liệu, phải dựa vào môn hay chữ để phân biệt.
+
+### 23/12/2026 — Mùa đông — gấu tuyết ở /exam đè lên bộ lọc "Nhóm môn" (GAUEXAM2312)
+- **Triệu chứng:** ở trang chọn môn, gấu góc trái dưới che vài dòng "Nhóm môn" trong cột lọc, bấm trúng gấu thay vì bộ lọc.
+- **Nguyên nhân:** `components/chuDeMua/v2/muaV2.module.css` ghim gấu ở góc trái dưới cho mọi trang trừ /chat; /exam vừa được bật tuyết mà có cột lọc đúng chỗ đó.
+- **Cách sửa:** `/exam` có luật riêng (`data-thi`): từ 1400px gấu đứng ở lề phải ngay trên robot; hẹp hơn thì ở khoảng trống của hàng tiêu đề và lánh đi khi cuộn quá 40px.
+- **Ảnh hưởng:** chỉ /exam khi bật chủ đề mùa đông. Kiểm 1440, 1100, 390.
+- **Bài học:** bật một lớp nổi cho trang mới thì soát góc nào của trang đó đang trống, đừng dùng lại chỗ mặc định.
+
+### 23/12/2026 — Phòng thi — nút Aa không đổi cỡ chữ của đề nằm trong đoạn văn (AADE2312)
+- **Triệu chứng:** bấm Aa, phương án to lên còn đề bài vẫn 16px.
+- **Nguyên nhân:** `globals.css › .rich-content p` đặt cỡ chữ riêng cho từng đoạn, thắng cỡ thừa hưởng từ khung đề.
+- **Cách sửa:** `phongThi/phong.module.css` cho p, li, div trong đề, phương án và lời giải kế thừa cỡ, dòng và độ đậm.
+- **Ảnh hưởng:** mọi câu chữ có thẻ <p> trong phòng thi; không đụng trang khác.
+- **Bài học:** đo `getComputedStyle` của chính thẻ chữ, đừng đo khung bọc ngoài.
 ### 23/12/2026 — Khoá Redis — ngưỡng dọn khoá hết hạn ghi 25%, từ Redis 6 là 10% (TTL10P2312)
 - **Triệu chứng:** bài 2.2 và lời giải đề PT1 ghi "hơn 25% mẫu đã hết hạn thì làm lại ngay".
 - **Nguyên nhân:** 25% là mức của Redis 5 trở về trước. Trong `src/expire.c` bản 7.4: `ACTIVE_EXPIRE_CYCLE_ACCEPTABLE_STALE 10`.

@@ -226,14 +226,14 @@ const TEN_ANH: Record<string, string> = {
 const HINH: Array<[string, RegExp]> = [
   ['ngoac', /^(PRF|PFP|PRP|PCP|typescript|nodejs)/], ['cay', /^(CSD|dsa-)/], ['csdl', /^(DBI|DBM|BDI|DSS|postgresql|prisma|redis)/],
   ['gach', /^(PRO|APO|AGU|FGU|PRU|GDC)/], ['coc', /^(PRJ|LAB|HSF)/], ['cuaso', /^(FER|WED|nextjs|web-foundations|tailwind)/],
-  ['bangtin', /^(SWR|ITA|ITE)/], ['kinhlup', /^(SWT|testing|observability)/], ['maychu', /^(SDN|SBA|PRC|deploy-vps|nginx|object-storage)/],
+  ['bangtin', /^(SWR|ITA|ITE)/], ['kinhlup', /^(SWT|testing|observability)/], ['maychu', /^(docker|media-processing|SDN|SBA|PRC|deploy-vps|nginx|object-storage)/],
   ['khoinha', /^(SWE|SWD|PRN|git$|github)/], ['dienthoai', /^(MMA|PRM)/], ['naoai', /^(AIL|NLP|REL|CPV|AIC)/], ['nhiphan', /^CSI/],
   ['chip', /^(CEA|ICI|SDI|FAP)/], ['banhrang', /^(OSG|LOS|ASI|AEE|linux)/], ['mang', /^(NWC|COS|networking|socket)/],
   ['machdt', /^(IOT|EBS|MCP|MIP|MCE|DCD|DIC|DGT|ELC|EEI|EMF)/], ['khoa', /^(IAA|IAM|IAO|IAP|FRS|HOD402|CRY|authentication)/],
   ['tichphan', /^MAE/], ['xucxac', /^MAD/], ['cotso', /^MAS/], ['nhat', /^(JPD|JIT)/], ['trung', /^(CHN|CHI)/], ['han', /^KOR/],
   ['butmay', /^(ENW|EAW|CMC|WMC|LIT)/], ['anh', /^(ENM|EAL|ECR|ELT)/], ['bongden', /^MLN111/], ['cancan', /^MLN122/], ['diacau', /^MLN131/],
   ['chinhtri', /^HCM/], ['lichsu', /^VNR/], ['giay', /^(WDU|AET|HOA|HOD|PST|RMD|DET)/],
-  ['loa', /^(MKT|BRA|PRE|IMC|CAA|CCM|CCO|MCO|MED|MMP|CSP|MSM|RMC|ISM201|EVN|media-processing)/], ['thung', /^(SCM|GLA|GLC|GLH|GLT|GSF|IEI|docker)/],
+  ['loa', /^(MKT|BRA|PRE|IMC|CAA|CCM|CCO|MCO|MED|MMP|CSP|MSM|RMC|ISM201|EVN)/], ['thung', /^(SCM|GLA|GLC|GLH|GLT|GSF|IEI)/],
   ['lich', /^(PMG|SPM)/], ['sotay', /^(SSL|SSA)/], ['bongbong', /^(SSG|SSB|DPS|VNC|OBE|IBC|IPR|LAE)/],
 ];
 const NHOM: Record<string, NhomMon> = {

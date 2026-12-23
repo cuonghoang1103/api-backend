@@ -23,6 +23,7 @@ import './exam.css'; // gồm cả luật ẩn thanh web khi đang trong phòng 
 import { memo, useEffect, useId, useLayoutEffect, useRef } from 'react';
 import { pickLang, sanitizeHtml, stripInlineColors } from '@/lib/utils';
 import { canGiuDong, chuanChuDe } from '@/lib/phongThi/chuDe';
+import { tachHaiVe, xuongDongLietKe } from '@/lib/phongThi/lietKe';
 import { tachDoLa } from '@/lib/phongThi/dauDoLa';
 import { toMauTrong } from '@/lib/toMauCode';
 // Static top-level import (not a dynamic import() inside the effect below) —
@@ -59,40 +60,20 @@ const useTruocKhiVe = typeof window === 'undefined' ? useEffect : useLayoutEffec
 
 const MATH_RE = /\$|\\\(|\\\[/;
 
-// Roman-numeral list markers "(i) (ii) (iii) …". FPTU papers list the choices
-// for a question inline ("(i) … (ii) … (iii) …"), which is cramped and hard to
-// read. Put each marker on its own line by inserting a <br> before it. Applied
-// to the PROMPT only (not inline option chips), so it works for every subject
-// and every question without touching the content. Longest alternatives first
-// so "(iv)"/"(vii)" aren't partial-matched by "(i)"/"(v)".
-const ROMAN_ITEM = /\s*(?:<br\s*\/?>)?\s*\((viii|vii|iii|ii|iv|ix|vi|xi|x|v|i)\)/gi;
-// Math segments must be skipped so "(x)" in $f(x)$ or "(i)" as an imaginary
-// unit is never split (dấu "$" là tiền đã được tachDoLa bọc trong <span>, không mở công thức) (which would inject a <br> INSIDE $…$ and break KaTeX).
-const MATH_SEG = /(<span>\$<\/span>|\$\$[\s\S]*?\$\$|\$[^$]*?\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g;
-function breakRomanList(html: string): string {
-  // split() with a capturing group keeps the math chunks at odd indices; only
-  // the even (non-math) text is eligible for reflow.
-  const parts = html.split(MATH_SEG);
-  let count = 0;
-  for (let i = 0; i < parts.length; i += 2) {
-    const m = parts[i].match(ROMAN_ITEM);
-    if (m) count += m.length;
-  }
-  if (count < 2) return html; // a lone "(i)" in prose → leave alone
-  for (let i = 0; i < parts.length; i += 2) parts[i] = parts[i].replace(ROMAN_ITEM, '<br>($1)');
-  return parts.join('').replace(/^(?:\s*<br\s*\/?>)+/, '');
-}
-
-function ExamRichContent({ html, L, className = '', inline = false, loiGiai = false }: {
+function ExamRichContent({ html, L, className = '', inline = false, loiGiai = false, soMuc }: {
   html: string; L: 'en' | 'vi'; className?: string; inline?: boolean;
   /** Lời giải: đổi thêm thẻ <b>, <code>… bị thoát thành thẻ thật (EX-13). Không dùng cho đề bài: ở đó `<b>` có thể là nội dung hỏi. */
   loiGiai?: boolean;
+  /** Số mục liệt kê phải ra đúng bằng này mới xuống dòng (bản Anh và bản Việt đi cặp). */
+  soMuc?: number;
 }) {
   const ref = useRef<HTMLElement>(null);
   const idBase = useId().replace(/[^a-zA-Z0-9]/g, '');
   // Dọn dấu vết công cụ (chuDe.ts) ⇒ lọc XSS ⇒ tách dấu "$" là tiền khỏi công thức. Bộ lọc luôn chạy SAU phần dọn.
   const clean = tachDoLa(sanitizeHtml(stripInlineColors(chuanChuDe(pickLang(html, L), loiGiai))));
-  const content = inline ? clean : breakRomanList(clean);
+  // Dãy "i. … ii. … iii. …" dồn một dòng ⇒ mỗi mục một dòng (lietKe.ts). Mã nhiều dòng trong phương án giữ xuống dòng của nguồn.
+  const giuDong = inline && canGiuDong(clean); const tach = xuongDongLietKe(clean, soMuc, giuDong);
+  const content = inline && tach === clean ? tachHaiVe(clean) : tach;
 
   // ── Math (KaTeX) — trước lần vẽ đầu của trình duyệt, để không nháy `$A\\oplus B$` thô (WEB-49). Thư viện chưa tải
   // xong thì giấu khối này (giữ chỗ), vẽ xong mới hiện; quá 2 giây hoặc tải hỏng thì hiện chữ thô còn hơn trống.
@@ -144,7 +125,7 @@ function ExamRichContent({ html, L, className = '', inline = false, loiGiai = fa
 
   const cls = `rich-content max-w-none ${className}`;
   if (inline) {
-    return <span ref={ref as React.RefObject<HTMLSpanElement>} className={cls} style={canGiuDong(content) ? { whiteSpace: 'pre-wrap' } : undefined} data-ml={L} dangerouslySetInnerHTML={{ __html: content }} />;
+    return <span ref={ref as React.RefObject<HTMLSpanElement>} className={cls} style={giuDong ? { whiteSpace: 'pre-wrap' } : undefined} data-ml={L} dangerouslySetInnerHTML={{ __html: content }} />;
   }
   return <div ref={ref as React.RefObject<HTMLDivElement>} className={cls} data-ml={L} dangerouslySetInnerHTML={{ __html: content }} />;
 }

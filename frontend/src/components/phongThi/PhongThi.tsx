@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { useNgonNguDe } from '@/app/exam/useNgonNguDe';
 import CuongMiniPanel, { type CheDoCuongMini } from '@/app/exam/[examId]/CuongMiniPanel';
 import ExamQuestionComments from '@/app/exam/ExamQuestionComments';
+import { usePro } from '@/hooks/usePro';
 import { examMockApi } from '@/lib/api';
 import { loiCua, phongThiApi, type CauPhong, type DuLieuPhong, type LuotHoi } from '@/lib/phongThi/api';
 import { useAnKhungWeb } from '@/lib/phongThi/anKhungWeb';
@@ -76,6 +77,7 @@ function usePhai(): [Phai, (b: Partial<Phai>) => void] {
 function PhongFe({ d, tieuDe, L }: { d: DuLieuPhong; tieuDe: string; L: 'en' | 'vi' }) {
   const t = chu(L);
   const luot = d.luot!; const cau = d.cau!; const dangThi = luot.cheDo === 'thi';
+  const { isPro } = usePro();
   const [phai, datPhai] = usePhai();
   const [hoiNgay, setHoiNgay] = useState<{ mode: CheDoCuongMini; cau?: string; lan: number; id?: number } | null>(null);
   const cauMo = useRef<number>();
@@ -106,11 +108,11 @@ function PhongFe({ d, tieuDe, L }: { d: DuLieuPhong; tieuDe: string; L: 'en' | '
     (await phongThiApi.nop(luot.id, { traLoi: b.traLoi, maCode: Object.fromEntries(Object.entries(b.maCode).filter(([, v]) => v.trim())), tinHieu: b.tinHieu })).data.data.duong, [luot.id]);
   const kiem = useMemo(() => (dangThi || chuaDap === cau.length ? undefined : async (id: number, chon: number[]) => (await phongThiApi.kiem(luot.id, id, chon)).data.data), [dangThi, chuaDap, cau.length, luot.id]);
   const on = useMemo<PhongOn | undefined>(() => (dangThi ? undefined : {
-    dich: async (id) => (await phongThiApi.dich(luot.id, id)).data.data,
+    dich: async (id) => (await phongThiApi.dich(luot.id, id)).data.data, tuDich: isPro,
     lamLai: async (ids) => phongThiApi.lamLai(luot.id, ids),
     hoi: (cau2) => { datPhai({ mo: true, the: 'cuongmini' }); setHoiNgay({ mode: 'free_qa', cau: cau2, lan: Date.now(), id: cauMo.current }); },
     daHoi,
-  }), [dangThi, luot.id, datPhai, daHoi]);
+  }), [dangThi, luot.id, datPhai, daHoi, isPro]);
 
   const c = dangMo?.c;
   const phaiMo = dangThi ? undefined : {

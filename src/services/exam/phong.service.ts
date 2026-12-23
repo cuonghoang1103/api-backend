@@ -7,6 +7,7 @@ import { chotLuotHetGio, dapAnDe, loadOwnedAttempt, submitFinalExam, traDeChoNgu
 import { assertAiReady, assertPro, revealAnswer } from '../examTutor.service.js';
 import { prisma } from '../../config/database.js';
 import { chuCuaCau, dichCauAnh, type ChuCau } from './chuDe.js';
+import { tuKhoaCuaCau, type CauDo } from './tuKhoa.js';
 import { chanCauDangThi } from './khoaDeDangThi.js';
 import { baiDaLuu, kiemCauLuyen, layDeFe, nopFe, MODE_LUYEN, MODE_STANDARD } from './moPhong.service.js';
 import { diemDat, hocKyDe, loaiDe, nhanDe } from './loaiDe.js';
@@ -19,6 +20,8 @@ export type KieuPhong = 'FE' | 'VIET' | 'NOI' | 'CODE' | 'ZIP';
 const AN_HAN_MS = 90_000;
 /** Câu ảnh ở phòng ôn: kèm chữ máy đọc và bản Anh Việt đã dịch. Lượt thi tính giờ không bao giờ đi qua đây. */
 const kemChu = <Q extends { id: number }>(cau: Q[], chu: Map<number, ChuCau>): Q[] => (chu.size ? cau.map((q) => ({ ...q, ...(chu.get(q.id) ?? {}) })) : cau);
+/** Phòng ôn: mỗi câu kèm từ khoá trong đề, có ngay, không gọi AI. */
+const kemTu = <Q extends object>(cau: Q[], ma: string | null): Q[] => cau.map((q) => ({ ...q, tuKhoa: tuKhoaCuaCau(ma, q as CauDo) }));
 const duongMon = (ma: string | null | undefined) => (ma ? `/exam/${encodeURIComponent(ma)}` : '/exam');
 
 export async function layPhong(attemptId: number, userId: number) {
@@ -38,7 +41,7 @@ export async function layPhong(attemptId: number, userId: number) {
       kieu: 'FE' as KieuPhong, trangThai: d.attempt.status, duongKetQua: ketQua, duongThoat: duongMon(ma),
       luot: { id: a.id, cheDo: (a.aiAssisted ? 'cuongmini' : luyen ? 'luyen' : 'thi') as CheDoPhong, batDau: d.attempt.startedAt, hetHan: d.attempt.expiresAt, gioMayChu: d.attempt.serverNow },
       de: { id: a.examId, ma, ngan: c?.courseCode ?? 'FE', ky: p?.deThat ? hocKyDe({ code: p.deThat.code ?? null, title: p.deThat.title })?.ky ?? null : null, ten: p?.deThat ? p.deThat.nhan ?? p.deThat.title : onLai ? `${d.questions.length} questions to review|||ôn lại ${d.questions.length} câu` : `mixed paper, ${d.questions.length} questions|||đề trộn ${d.questions.length} câu`, thangDiem: d.paper.thangDiem, diemDat: d.paper.diemDat, given: null, soDapAn: d.questions.filter((q) => q.coDapAn).length, thamKhao: d.questions.some((q) => q.chiAnh && q.coDapAn) },
-      cau: kemChu(d.questions.map((q) => ({ ...q, kind: 'MCQ' as const, nhom: q.nhomTen, points: 1, language: null, starterCode: null, expectedOutput: null })), chu),
+      cau: ((c2) => (luyen ? kemTu(c2, ma) : c2))(kemChu(d.questions.map((q) => ({ ...q, kind: 'MCQ' as const, nhom: q.nhomTen, points: 1, language: null, starterCode: null, expectedOutput: null })), chu)),
       traLoi: d.answers as Record<string, unknown>, co: d.progress.flags, viTri: d.progress.idx,
     };
   }
@@ -60,6 +63,7 @@ export async function layPhong(attemptId: number, userId: number) {
     const goc = new Map((await themTraiDapAn(a.exam.courseId, userId, a.exam.questions.filter((q) => xem.has(q.id)))).map((q) => [q.id, q]));
     cau = kemChu(cau, await chuCuaCau(cau.filter((q) => (q as { chiAnh?: boolean }).chiAnh).map((q) => q.id), ma))
       .map((q) => { const o = xem.has(q.id) ? goc.get(q.id) : undefined; return o ? { ...q, daKiem: true, correctIndexes: o.correctIndexes, explanation: o.explanation, baiMau: o.sampleSolution } : q; });
+    cau = kemTu(cau, ma);
   }
   const thang = Number(a.exam.totalPoints) || 10;
   return {
@@ -110,7 +114,8 @@ export async function dichPhong(attemptId: number, userId: number, cauId: number
   const q = p?.cau?.find((x) => x.id === cauId) ?? (p ? undefined : a.exam.questions.find((x) => x.id === cauId));
   if (!q) throw new AppError('Không tìm thấy câu hỏi.', 404);
   await chanCauDangThi(userId, { ...q, examId: (q as { deId?: number }).deId ?? a.examId });
-  return dichCauAnh(cauId, a.exam.course?.courseCode, userId, async () => { await assertPro(userId); await assertAiReady(userId); });
+  const banChu = await dichCauAnh(cauId, a.exam.course?.courseCode, userId, async () => { await assertPro(userId); await assertAiReady(userId); });
+  return { ...banChu, tuKhoa: tuKhoaCuaCau(a.exam.course?.courseCode, { banChu }) };
 }
 
 /** Trang kết quả và sổ tay: câu ảnh kèm bản chữ Anh Việt nếu kho đã có. Chỉ gọi khi lượt đã nộp hoặc câu đã lưu của chính mình. */

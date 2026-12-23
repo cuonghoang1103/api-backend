@@ -53,4 +53,13 @@
 }
 .goc[data-che-do='yen'] * { animation: none !important; }
 .goc[data-che-do='cham'] .den, .goc[data-che-do='cham'] .gauHinh { animation: none; }
+/* Trang chọn môn: màn rộng thì gấu đứng ở lề phải, ngay trên robot; hẹp hơn thì ở hàng tiêu đề, chỉ khi trang còn ở đầu. */
+.gau[data-thi] { left: auto; right: 12px; bottom: calc(var(--day) + 104px); }
+.gau[data-thi] .gauHinh { width: 58px; }
+@media (max-width: 1399px) {
+  .gau[data-thi] { left: 46%; right: auto; top: calc(var(--thanh) + 14px); bottom: auto; flex-direction: column-reverse; transition: opacity 0.2s; }
+  .gau[data-thi] .nut { position: absolute; left: calc(100% + 6px); top: 14px; margin: 0; }
+  .gau[data-thi]:not([data-dinh]) { opacity: 0; visibility: hidden; }
+}
+@media (max-width: 699px) { .gau[data-thi] { left: auto; right: 14px; top: calc(var(--thanh) + 10px); } .gau[data-thi] .gauHinh { width: 44px; } .gau[data-thi] .nut { left: auto; right: calc(100% + 6px); top: 0; flex-direction: row; } }
 @media print { .goc { display: none; } }

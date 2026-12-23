@@ -3,7 +3,6 @@
 /** Mảnh dùng chung của các trang phòng thi: chữ hai ngôn ngữ, nhãn đề, hộp thoại giữ tiêu điểm, nhớ vị trí cuộn. */
 import { useEffect, useRef, type ReactNode } from 'react';
 import type { LoaiDe, LuotThi, NhomMon } from '@/lib/phongThi/api';
-import { anhTuyetDoi } from '@/lib/anhTuyetDoi';
 import { giaiMaThucThe, pickLang } from '@/lib/utils';
 import g from './goc.module.css';
 
@@ -23,7 +22,6 @@ export const TEN_NHOM: Record<NhomMon, [string, string]> = {
 export const TEN_LOAI: Record<LoaiDe, [string, string]> = { FE: ['Cuối kỳ (FE)', 'Final exam (FE)'], PE: ['Thực hành (PE)', 'Practical exam (PE)'], PT: ['Kiểm tra (PT)', 'Progress test (PT)'] };
 /** Câu ảnh mà phương án cũng chỉ nằm trong ảnh: nút chỉ có chữ cái. Câu ảnh có chữ phương án thì hiện như câu chữ. */
 export const chiChuCai = (c: { chiAnh?: boolean; options: { text: string }[] | null }) => !!c.chiAnh && (c.options ?? []).every((o, i) => o.text === 'ABCDEFGH'[i]);
-export const anhMon = (hinh: string) => anhTuyetDoi(`/phong-thi/${hinh}.webp`);
 export const diem1 = (n: number, L: L) => (Math.round(n * 10) / 10).toLocaleString(L === 'vi' ? 'vi-VN' : 'en-GB', { maximumFractionDigits: 1 });
 
 export const tenLyDo = (l: LuotThi, L: L): string => {

@@ -34,6 +34,8 @@ import { kieuDe } from '../services/exam/deAnh.js';
 import { datNgayThi, deCuaMon, dsMon, monCuaToi, quenDsMon } from '../services/exam/dsMon.service.js';
 import { lichSuThi } from '../services/exam/lichSu.js';
 import { anhDangThi } from '../services/exam/anhDe.js';
+import { timMon } from '../services/exam/moPhong.service.js';
+import { ghiTuThuoc, tuCuaMon, tuThuoc } from '../services/exam/tuKhoa.js';
 import { dichPhong, kiemPhong, layPhong, nopPhong, themBanChu } from '../services/exam/phong.service.js';
 import { diemDat, hocKyDe, loaiDe, nhanDe } from '../services/exam/loaiDe.js';
 import { themTraiDapAn } from '../services/exam/traiDapAn.js';
@@ -117,6 +119,16 @@ router.get('/subjects/mine', authenticate, async (req, res: Response<ApiResponse
 // Ngày thi người học tự đặt cho một môn: { ma, ngay: 'YYYY-MM-DD' | null, loai }.
 router.put('/ngay-thi', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try { res.json({ success: true, data: await datNgayThi(req.userId!, req.body ?? {}) }); } catch (e) { next(e); }
+});
+// Từ khoá của cả môn (ôn thẻ) và danh sách từ đã đánh dấu thuộc: { them: ['en:matrix'], bo: [] }.
+router.get('/subjects/:ma/tu', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
+  try { const m = await timMon(req.params.ma); res.json({ success: true, data: await tuCuaMon(m.id, m.ma, m.ma === m.slug ? null : m.ma) }); } catch (e) { next(e); }
+});
+router.get('/tu-thuoc', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await tuThuoc(req.userId!) }); } catch (e) { next(e); }
+});
+router.put('/tu-thuoc', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await ghiTuThuoc(req.userId!, req.body ?? {}) }); } catch (e) { next(e); }
 });
 router.get('/subjects/:ma/papers', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
   try { res.json({ success: true, data: await deCuaMon(req.params.ma, req.userId ?? undefined) }); } catch (e) { next(e); }

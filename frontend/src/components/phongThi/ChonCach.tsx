@@ -7,6 +7,7 @@ import toast from 'react-hot-toast';
 import { examApi, examMockApi } from '@/lib/api';
 import { loiCua } from '@/lib/phongThi/api';
 import { useAuthStore } from '@/store/authStore';
+import { BtOn, BtThi } from './bia';
 import { chu, type L } from './dungChung';
 import g from './goc.module.css';
 import s from './trangMotMon.module.css';
@@ -61,7 +62,7 @@ export default function ChonCach({ de, ma, L, nutPhu, dau }: { de: DeChon; ma: s
   return (
     <>
       <div className={`${s.cds} ${de.kind === 'FE' && dsCach.length === 2 ? s.doi : ''}`} role="group" aria-label={t('Cách làm', 'Mode')}>
-        {dsCach.map(([k, a, b], i) => <button key={k} type="button" data-dau={i === 0 ? true : undefined} aria-pressed={cach === k} onClick={() => setCach(k)} style={{ padding: '11px 14px' }}><b>{a}</b><span>{b}</span></button>)}
+        {dsCach.map(([k, a, b], i) => <button key={k} type="button" data-dau={i === 0 ? true : undefined} aria-pressed={cach === k} onClick={() => setCach(k)} style={{ padding: '11px 14px' }} data-viec={k === 'thi' || k === 'ai' ? 'thi' : 'on'}><b>{k === 'thi' || k === 'ai' ? <BtThi /> : <BtOn />}{a}</b><span>{b}</span></button>)}
       </div>
       {coDao && (
         <label style={{ display: 'flex', gap: 12, alignItems: 'center', minHeight: 44, cursor: 'pointer' }}>
@@ -69,7 +70,7 @@ export default function ChonCach({ de, ma, L, nutPhu, dau }: { de: DeChon; ma: s
           <span>{t('Đảo thứ tự câu', 'Shuffle the questions')}<span className={g.mo} style={{ display: 'block', fontSize: 14 }}>{t('Phương án A, B, C, D giữ nguyên', 'Options A, B, C, D stay in place')}</span></span>
         </label>
       )}
-      <div className={g.nut}>{nutPhu}<button type="button" className={g.chinh} disabled={dangMo} onClick={() => void vao()}>{dangMo ? t('Đang mở đề', 'Opening') : cach === 'thi' || cach === 'ai' ? t('Vào thi', 'Start exam') : de.kind === 'FE' && cach === 'cuongmini' ? t('Vào phòng ôn', 'Open the study room') : t('Bắt đầu luyện', 'Start practice')}</button></div>
+      <div className={g.nut}>{nutPhu}<button type="button" className={cach === 'thi' || cach === 'ai' ? g.thi : g.on} disabled={dangMo} onClick={() => void vao()}>{cach === 'thi' || cach === 'ai' ? <BtThi /> : <BtOn />}{dangMo ? t('Đang mở đề', 'Opening') : cach === 'thi' || cach === 'ai' ? t('Vào thi', 'Start exam') : de.kind === 'FE' && cach === 'cuongmini' ? t('Vào phòng ôn', 'Open the study room') : t('Bắt đầu luyện', 'Start practice')}</button></div>
     </>
   );
 }

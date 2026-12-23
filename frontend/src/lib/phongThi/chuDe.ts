@@ -86,6 +86,8 @@ export function chuanChuDe(html: string, loiGiai = false): string {
   let s = html;
   if (loiGiai) s = hienThe(s);
   s = boThoatDoi(boRao(s));
+  // Đề tiếng Nhật chép từ giấy còn sót `<br>` bị thoát thành chữ. Đề hỏi về HTML không có chữ Nhật nên không bị đụng.
+  if (s.includes('&lt;br') && /[\u3040-\u30ff]/.test(s)) s = ngoaiMa(s, (k) => k.replace(/&lt;br\s?\/?&gt;/g, '<br>'));
   if (s.includes('`')) s = nhayThanhMa(s);
   return s.includes('<pre') ? thutKhoi(s) : s;
 }

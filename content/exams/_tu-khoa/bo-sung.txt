@@ -741,6 +741,7 @@ creative strategy | chiến lược sáng tạo
 creative brief | bản tóm tắt yêu cầu sáng tạo
 
 @luat
+appeal | kháng cáo
 claim | quyền yêu cầu, đòi hỏi
 dividend | cổ tức
 law | pháp luật
@@ -1565,3 +1566,15 @@ procrastination | sự trì hoãn
 note-taking | ghi chép
 self-esteem | lòng tự trọng
 goal setting | đặt mục tiêu
+
+@csdl
+field | trường (cột của bảng)
+record | bản ghi
+row | dòng, bộ
+column | cột
+table | bảng
+key | khoá
+value | giá trị
+query | câu truy vấn
+index | chỉ mục
+view | khung nhìn

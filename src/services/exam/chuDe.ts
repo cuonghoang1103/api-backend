@@ -124,6 +124,8 @@ export async function dichCauAnh(cauId: number, courseCode: string | null | unde
   let p = dangDich.get(k);
   if (!p) {
     p = (async () => {
+      // Người bấm trước có thể vừa dịch xong trong lúc lượt này kiểm quyền: đọc lại rồi mới gọi AI.
+      const vua = (await chuCuaCau([cauId], courseCode)).get(cauId)?.banChu; if (vua) return vua;
       const anh = await sharp(await anhDaXoaDapAn(cauId)).resize({ width: 1500, withoutEnlargement: true }).webp({ quality: 85 }).toBuffer();
       const t = docTho(await goi({ anh, chu: co.docMay, userId }));
       if (!t) throw new AppError('CuongMini chưa dịch được câu này. Thử lại nhé.', 502);

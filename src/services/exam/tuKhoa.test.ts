@@ -36,4 +36,8 @@ it('từ CuongMini chọn khi dịch đứng trước, không lặp', () => {
   assert.equal(ds[0].vi, 'hạng ma trận'); assert.equal(ds.filter((x) => x.tu.toLowerCase() === 'rank').length, 1); assert.ok(ds.some((x) => x.tu === 'matrix'));
 });
 it('từ có gạch nối khớp với mục viết rời', () => { assert.ok('linked list' in nghia('CSD201', 'In a circular linked-list we need a tail node.') || 'circular linked list' in nghia('CSD201', 'In a circular linked-list we need a tail node.')); });
+it('nghĩa theo ngữ cảnh: key benefit không phải khoá, field của bảng dữ liệu, appeal của luật', () => {
+  assert.equal(nghia('SWR302', 'What is a key benefit of using a requirements tool?').key, 'chính, then chốt'); assert.match(nghia('DBI202', 'Which key of the relation identifies a row?').key, /khoá/);
+  assert.match(nghia('DBI202', 'A table consists of fields and records.').field, /^trường/); assert.equal(nghia('LAW102', 'The court must take all cases appealed to it.').appeal, 'kháng cáo'); assert.match(nghia('IOT102', 'Which capacitor is used here?').capacitor, /tụ điện/);
+});
 it('dạng gốc', () => { assert.ok(dangGoc('matrices').includes('matrix') && dangGoc('queries').includes('query') && dangGoc('running').includes('run')); assert.ok(!dangGoc('focus').includes('focu')); });

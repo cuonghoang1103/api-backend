@@ -37,6 +37,7 @@ export const NHOM_TU: Record<string, string[]> = {
 const DOC_DE = new Set(['doc-de-thi', 'doc-de-thi-2']);
 /** Môn mà nhóm chung chưa đủ hoặc lệch nghĩa. */
 const RIENG: Array<[RegExp, string[]]> = [
+  [/^(?:DBI|DBM|DBS)/i, ['@csdl']], [/^IOT/i, ['@dien-tu']],
   [/^MAS/i, ['mas291']], [/^SSG/i, ['ssg104', '@ky-nang']], [/^PMG|^SPM/i, ['pmg201c']], [/^ENW/i, ['enw492c']], [/^WDU|^MED|^HOA|^DET|^AET/i, ['wdu203c']], [/^(?:AIL|NLP|CPV|REL|AIC|DSS|BDI|BDT|MIP|BPS)/i, ['@ai', 'mas291', 'mae101']],
   [/^(?:IA|HOD|CRY|FRS|IAP)|authentication/i, ['@bao-mat', 'nwc203c', 'osg202']], [/^(?:ELC|EMF|EEI|EBS|DIC|DGT|DCD|MCP|MCE|ICI|SDI|FAP)/i, ['@dien-tu', 'cea201', 'iot102', 'mae101']],
   [/^(?:ECO|IBC|IBF|IBI)/i, ['@kinh-te', '@kinh-doanh']], [/^(?:ACC|FIN|FIM)/i, ['@ke-toan', '@kinh-doanh', '@kinh-te']], [/^(?:LAW|IPR|IEI)/i, ['@luat', '@ke-toan', '@kinh-doanh']], [/^(?:GL|SCM|LOS|GSF)/i, ['tmdt-logistics', '@kinh-doanh']],
@@ -96,7 +97,7 @@ export function chonNghia(nghia: string, ma: string, nhom: string, viDe: string,
   // Chỉ dò trong phần nghĩa, không dò trong phần giảng giải sau gạch dài hay dấu hai chấm (chữ ở đó thuộc khái niệm khác).
   if (v) for (const p of phan) for (const x of p.than.replace(/\([^()]*\)/g, '').split(/[–—:]/)[0].split(/[;,/]/)) { const y = x.trim(); if (y.length >= 3 && y.length <= 40 && tron(y) !== tron(chu) && v.includes(tron(y))) return y; }
   const NHAN: Record<string, RegExp> = { toan: /toán|thống kê|đại số|phân phối/, 'lap-trinh': /lập trình|OOP|web|CSDL|HTML|CSS|CTDL|C\b|phần mềm|kiểm thử|SWR|SWT/, 'he-thong': /mạng|phần cứng|HĐH|bộ nhớ|mạch|CPU|kiến trúc/, 'kinh-doanh': /quy trình|PMG|kinh/ };
-  const dung = phan.find((p) => p.nhan && p.nhan.toUpperCase().includes(ma.toUpperCase())) ?? phan.find((p) => p.nhan && NHAN[nhom]?.test(p.nhan)) ?? phan[0];
+  const dung = phan.find((p) => p.nhan && p.nhan.toUpperCase().includes(ma.toUpperCase())) ?? phan.find((p) => p.nhan && NHAN[nhom]?.test(p.nhan) && !/[A-Z]{3}\d{3}/.test(p.nhan)) ?? phan[0];
   return ngan(dung.than);
 }
 
@@ -140,6 +141,7 @@ function doAnh(ma: string, d: DeDo): TuKhoa[] {
     for (const g of tk[k].d) { for (const t of bang.get(g) ?? []) if ((!hop || t.tu.length > hop.tu.length) && t.tu.every((x, n) => tk[k + n] && (tk[k + n].d.includes(x) || dangGoc(x)[0] === tk[k + n].d[0])) && (!t.hoa || tk[k].g === t.chu)) hop = t; if (hop && hop.tu.length > 1) break; }
     if (!hop) continue;
     for (let n = 0; n < hop.tu.length; n++) phu.add(k + n);
+    if (hop.chu.toLowerCase() === 'key' && tk[k + 1]?.d.some((x) => SAU_KEY.has(x))) hop = { ...hop, nghia: 'chính, then chốt' };
     const kh = hop.chu.toLowerCase(); if (!thay.has(kh)) { const c = tk[k + hop.tu.length - 1]; thay.set(kh, { t: hop, mon, i: tk[k].i, j: c.i + c.g.length }); }
   }
   const het = [...thay.values()]; const ds = het.filter((x) => !BO.has(x.t.chu.toLowerCase()));
@@ -148,6 +150,8 @@ function doAnh(ma: string, d: DeDo): TuKhoa[] {
   const khung = ds.length < 3 ? het.filter((x) => BO.has(x.t.chu.toLowerCase()) && x.t.tu.length > 1) : [];
   return [...mon, ...th, ...khung].slice(0, TRAN_TU).map((x) => ({ tu: x.t.chu, doc: x.t.doc || null, vi: chonNghia(x.t.nghia, ma, nhom, d.vi, x.t.chu), mon: x.mon, vd: cauChua(chu, x.i, x.j), nn: 'en' as const }));
 }
+/** "key benefit", "key element": key là tính từ, không phải khoá của bảng dữ liệu. */
+const SAU_KEY = new Set('benefit element feature characteristic factor concept difference role step principle point aspect advantage purpose component idea objective goal activity stakeholder issue challenge message term word driver task responsibility practice consideration part area process metric success requirement attribute property question limitation strength player skill trait resource reason input output deliverable performance information'.split(' '));
 /** Chữ của khung đề thi, câu nào cũng có nên không phải thứ cần học lại mỗi câu. */
 const BO = new Set(['is correct', 'is true', 'is false', 'are true', 'are correct', 'except', 'which of the following', 'which of the following statements', 'none of these', 'choose the correct answer', 'select the correct answer', 'one of the following', 'most correct', 'answer the question', 'is not', 'does not', 'do not', 'cannot', 'its', 'their', 'them', 'her', 'his', 'our', 'us', 'five', 'either', 'following', 'choose', 'answer', 'correct', 'question', 'picture', 'option', 'choice', 'statement', 'select', 'above', 'below', 'none of the above', 'all of the above', 'is', 'be', 'a', 'an', 'the', 'have', 'do', 'which', 'what', 'when', 'where', 'who', 'how', 'why', 'none', 'all', 'both', 'not', 'and', 'or', 'only', 'true', 'false', 'one', 'two', 'three', 'four', 'can', 'may', 'must', 'will', 'should', 'would', 'could', 'use', 'other', 'some', 'any', 'each', 'if', 'then', 'than', 'very', 'more', 'most', 'many', 'much']);
 

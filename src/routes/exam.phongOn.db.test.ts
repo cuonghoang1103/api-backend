@@ -156,7 +156,7 @@ describe('phòng ôn cùng CuongMini', { skip: RUN ? false : 'cần CSDL tạm' 
     assert.equal((await goi(u, `/attempts/${l}/phong`)).data.cau[0].banChu, null);
     const [a, b] = await Promise.all([1, 2].map(() => goi(u, `/attempts/${l}/phong/dich`, 'POST', { cauId: q.id })));
     assert.equal(a.status, 200, a.message); assert.equal(lan, 1, 'hai lượt bấm cùng lúc chỉ gọi một lần'); assert.deepEqual(b.data, a.data);
-    assert.deepEqual(a.data, { prompt: 'What is <code>useState</code>?|||<code>useState</code> là gì?', options: ['A hook|||Một hook', 'x &lt; 1', 'c', 'd'], tu: [{ en: 'hook', vi: 'móc' }] });
+    const { tuKhoa, ...ban } = a.data; assert.ok(Array.isArray(tuKhoa), 'bản dịch trả kèm từ khoá'); assert.deepEqual(ban, { prompt: 'What is <code>useState</code>?|||<code>useState</code> là gì?', options: ['A hook|||Một hook', 'x &lt; 1', 'c', 'd'], tu: [{ en: 'hook', vi: 'móc' }] });
     const l2 = (await goi(khac, `/${anh}/attempts`, 'POST', { aiAssisted: true })).data.attemptId;
     assert.equal((await goi(khac, `/attempts/${l2}/phong`)).data.cau[0].banChu.options.length, 4); assert.equal(lan, 1);
     const thi = (await goi(khac, `/${anh}/attempts`, 'POST', {})).data.attemptId;
@@ -184,5 +184,16 @@ describe('phòng ôn cùng CuongMini', { skip: RUN ? false : 'cần CSDL tạm' 
     assert.equal((await goi(u, `/hoi-ai/${h[cau[7]][0].id}`, 'DELETE')).data.daXoa, 1);
     assert.equal((await goi(u, `/hoi-ai/cau/${t.cau[0].khoa}`, 'DELETE')).data.daXoa, 1);
     assert.equal((await goi(khac, '/hoi-ai')).data.cau[0].luot.length, 1);
+  });
+
+  it('từ khoá: phòng ôn có sẵn từ kèm nghĩa, thi thật không có; từ của môn; từ đã thuộc nhớ riêng từng người', async () => {
+    const e = await prisma.exam.create({ data: { courseId, kind: 'FE', code: 'FE7-SP26', title: `${MA} — FE7`, isPublished: true } });
+    await prisma.examQuestion.create({ data: { examId: e.id, kind: 'MCQ', sortOrder: 0, prompt: 'A linked list stores each element in a node. Which node is the head?|||Danh sách liên kết lưu mỗi phần tử trong một nút. Nút nào là nút đầu?', options: [{ text: 'first' }, { text: 'last' }], correctIndexes: [0] } });
+    const on = (await goi(u, `/${e.id}/attempts`, 'POST', { aiAssisted: true })).data.attemptId; const tk = (await goi(u, `/attempts/${on}/phong`)).data.cau[0].tuKhoa;
+    assert.ok(tk.some((x: any) => x.tu === 'node' && x.vi === 'nút' && x.vd.includes('node')));
+    const thi = (await goi(khac, `/${e.id}/attempts`, 'POST', {})).data.attemptId; assert.ok(!JSON.stringify((await goi(khac, `/attempts/${thi}/phong`)).data).includes('tuKhoa'), 'thi thật không được gợi ý từ');
+    const m = (await goi(null, `/subjects/${MA}/tu`)).data; assert.ok(m.soCau > 0 && m.coTu > 0);
+    assert.deepEqual((await goi(u, '/tu-thuoc', 'PUT', { them: ['en:node', 'en:head', 5, 'node'], bo: [] })).data.sort(), ['en:head', 'en:node']);
+    assert.deepEqual((await goi(u, '/tu-thuoc', 'PUT', { bo: ['en:node'] })).data, ['en:head']); assert.deepEqual((await goi(khac, '/tu-thuoc')).data, []); assert.equal((await goi(null, '/tu-thuoc')).status, 401);
   });
 });

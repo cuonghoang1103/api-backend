@@ -394,7 +394,8 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>flex-wrap: wrap on .flex-container makes its direct flex-item children (the 12 &lt;div&gt; tags inside the container) wrap onto new lines when they don&#39;t fit on one line. The correct option must scope the wrapping to items inside the container.</p></div><div class=\"ml-vi\"><p>flex-wrap: wrap trên .flex-container khiến các phần tử con trực tiếp (12 thẻ div bên trong container) tự xuống dòng khi không đủ chỗ trên một hàng. Đáp án đúng phải giới hạn phạm vi &#39;xuống dòng&#39; cho các phần tử bên trong container.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>flex-wrap: wrap on .flex-container makes its direct flex-item children (the 12 &lt;div&gt; tags inside the container) wrap onto new lines when they don&#39;t fit on one line. The correct option must scope the wrapping to items inside the container.</p></div><div class=\"ml-vi\"><p>flex-wrap: wrap trên .flex-container khiến các phần tử con trực tiếp (12 thẻ div bên trong container) tự xuống dòng khi không đủ chỗ trên một hàng. Đáp án đúng phải giới hạn phạm vi &#39;xuống dòng&#39; cho các phần tử bên trong container.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

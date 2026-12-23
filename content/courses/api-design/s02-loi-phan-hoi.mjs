@@ -3299,7 +3299,7 @@ const fold = (s) =&gt; s.normalize('NFD').replace(/\\p{M}/gu, '').replace(/đ/g,
 <div class="callout ok"><ol>
   <li>Refactor your <code>throw</code>s to code + parameters, add <code>messages.js</code> and <code>i18n.js</code>, and reproduce the outputs above.</li>
   <li>Add Japanese for <code>LAB_NOT_FOUND</code> only (the JPD students asked): what happens for every other code when the request says <code>Accept-Language: ja</code>? Decide the rule — fall back per message, or keep the whole response in one language? Write it down and implement it.</li>
-  <li>Run <code>node unicode.mjs</code>. Then add a lab named “Phòng Điện tử” to <code>db.js</code> and find it with <code>?q=dien%20tu</code> — it only works because <code>fold</code> handles đ.</li>
+  <li>Run <code>node unicode.mjs</code>. Then add a lab named “Phòng Điện tử” to <code>db.js</code> and find it with <code>?q=dien%20tu</code> — it only works because <code>fold</code> handles đ (d with a stroke).</li>
   <li>Check every problem response has <code>Content-Language</code> and <code>Vary: Accept-Language</code> with <code>curl -s -D - -o /dev/null</code>.</li>
 </ol>
 <p><strong>Done when:</strong> the same request gives the same <code>type</code>, <code>code</code> and <code>errors[].pointer</code> in Vietnamese and English with only human text changed, unknown languages fall back to Vietnamese, every text input is stored in NFC, and accent-free search finds “Phòng Lab Mạng máy tính”.</p></div>

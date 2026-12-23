@@ -13,6 +13,7 @@ import { useMusicStore } from '@/store/musicStore';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
 import type { Le, Mua } from '@/lib/chuDeMua/logic';
+import { nhayDeu } from '@/lib/chuDeMua/nhayDeu';
 import { useMucHieuUng } from '@/lib/chuDeMua/useChuDeMua';
 import { KHOA_BAC, bacBanDau, type Bac } from '@/lib/chuDeMua/mucHieuUng';
 import { batAmMua, type AmMua } from './amMua';
@@ -48,8 +49,10 @@ function DayDen({ toi, yen }: { toi: boolean; yen: boolean }) {
   useEffect(() => { const h = window.setTimeout(() => setThanh(document.querySelector('.app-top-nav')), 0); return () => window.clearTimeout(h); }, [duong]);
   const [nho, setNho] = useState(() => window.innerWidth < 700); useEffect(() => { const m = window.matchMedia('(max-width: 699px)'), f = () => setNho(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
   const a = useMemo(() => veDayDen(toi, nho), [toi, nho]);
-  if (!thanh?.isConnected) return null;
-  return createPortal(<span className={s.dayDen} data-yen={yen || undefined} aria-hidden="true">{[a.nen, ...a.sang].map((u, k) => <i key={k} className={s.den} data-sang={k || undefined} style={{ height: a.cao, backgroundImage: `url(${u})`, backgroundSize: `${a.rong}px ${a.cao}px` }} />)}</span>, thanh);
+  const goc = useRef<HTMLSpanElement>(null); const coThanh = !!thanh?.isConnected;
+  useEffect(() => (coThanh && !yen && goc.current ? nhayDeu([...goc.current.querySelectorAll<HTMLElement>('[data-sang]')]) : undefined), [coThanh, thanh, yen, a]);
+  if (!thanh || !coThanh) return null;
+  return createPortal(<span ref={goc} className={s.dayDen} data-yen={yen || undefined} aria-hidden="true">{[a.nen, ...a.sang].map((u, k) => <i key={k} className={s.den} data-sang={k || undefined} style={{ height: a.cao, backgroundImage: `url(${u})`, backgroundSize: `${a.rong}px ${a.cao}px` }} />)}</span>, thanh);
 }
 function CanvasMua(o: { mua: Mua; toi: boolean; phaoHoa: boolean; it: boolean }) {
   const cv = useRef<HTMLCanvasElement>(null), { mua, toi, phaoHoa, it } = o;

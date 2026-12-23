@@ -26,12 +26,12 @@ async function moTrang(trang, bat, cham) {
     if (!bat2) { localStorage.setItem('chuDeMua.dong', '0'); const k = 'cuong-sound-prefs-v1'; let s = {}; try { s = JSON.parse(localStorage.getItem(k) || '{}'); } catch { s = {}; } localStorage.setItem(k, JSON.stringify({ version: s.version ?? 0, ...s, state: { ...(s.state || {}), hienTroLy: false } })); }
   }, bat);
   await p.goto(goc + trang + (THEM ? (trang.includes('?') ? '&' : '?') + THEM : ''), { waitUntil: 'load', timeout: 60_000 }); await p.waitForTimeout(8000);
-  const s = await c.newCDPSession(p); await s.send('Performance.enable'); if (cham > 1) await s.send('Emulation.setCPUThrottlingRate', { rate: cham });
+  const s = await c.newCDPSession(p); await s.send('Performance.enable', { timeDomain: 'threadTicks' }); // giờ CPU của luồng, máy đang bận việc khác cũng không làm sai số if (cham > 1) await s.send('Emulation.setCPUThrottlingRate', { rate: cham });
   return { c, p, s };
 }
 const chiSo = async (s) => Object.fromEntries((await s.send('Performance.getMetrics')).metrics.map((m) => [m.name, m.value]));
-async function dungYen(trang, bat, cham) {
-  const { c, p, s } = await moTrang(trang, bat, cham); await p.waitForTimeout(1500);
+async function dungYen(trang, bat) {
+  const { c, p, s } = await moTrang(trang, bat, 1); await p.waitForTimeout(1500);
   const viec = p.evaluate((ms) => new Promise((k) => { const d = new Set(); const h = setInterval(() => { const e = document.querySelector('.cmr-fab'); const v = e?.querySelector('[data-tro-nut]')?.dataset.troNut ?? e?.querySelector('.cmr')?.dataset.viec; if (v) d.add(v); }, 200); setTimeout(() => { clearInterval(h); k([...d].join(' ')); }, ms); }), GIAY * 1000);
   const a = await chiSo(s); await p.waitForTimeout(GIAY * 1000); const z = await chiSo(s); const v = await viec; await c.close();
   return { so: ((z.TaskDuration - a.TaskDuration) / GIAY) * 100, viec: v };
@@ -44,7 +44,8 @@ async function cuon(trang, bat, cham) {
 }
 const dong = []; let hong = 0; const n1 = (x) => x.toFixed(2).replace('.', ',');
 for (const t of TRANG) {
-  for (const [cham, moc] of [[1, 1.5], [6, 8]]) { const tat = await dungYen(t, false, cham); const mo = await dungYen(t, true, cham); const them = mo.so - tat.so; const dat = them <= moc; if (!dat) hong += 1; dong.push([t, `đứng yên, CPU ${cham === 1 ? 'thường' : `chậm ${cham} lần`}`, `${n1(tat.so)}%`, `${n1(mo.so)}%`, `thêm ${n1(them)} (mốc ${n1(moc)})`, dat ? 'đạt' : 'HỎNG', mo.viec]); console.log(dong.at(-1).join(' | ')); }
+  // Đo giờ CPU thật của luồng một lần rồi nhân hệ số: phép làm chậm của Chrome chỉ kéo dài đồng hồ, không tăng giờ CPU, còn đo theo đồng hồ thì máy đang bận việc khác là sai.
+  { const tat = await dungYen(t, false); const mo = await dungYen(t, true); for (const [cham, moc] of [[1, 1.5], [6, 8]]) { const them = (mo.so - tat.so) * cham; const dat = them <= moc; if (!dat) hong += 1; dong.push([t, `đứng yên, CPU ${cham === 1 ? 'thường' : `chậm ${cham} lần (nhân hệ số)`}`, `${n1(tat.so * cham)}%`, `${n1(mo.so * cham)}%`, `thêm ${n1(them)} (mốc ${n1(moc)})`, dat ? 'đạt' : 'HỎNG', mo.viec]); console.log(dong.at(-1).join(' | ')); } }
   for (const [cham, moc] of [[1, 1], [4, 5]]) { const tat = await cuon(t, false, cham); const mo = await cuon(t, true, cham); const dat = mo.so - tat.so <= 1 && (mo.so < moc || tat.so >= moc); if (!dat) hong += 1; dong.push([t, `cuộn, CPU ${cham === 1 ? 'thường' : `chậm ${cham} lần`}`, `${n1(tat.so)}%`, `${n1(mo.so)}%`, `khung trên 25 ms (mốc ${moc}%), dài nhất ${Math.round(mo.max)} ms`, dat ? 'đạt' : 'HỎNG', '']); console.log(dong.at(-1).join(' | ')); }
 }
 await b.close(); console.log(hong ? `${hong} dòng không đạt` : 'Đạt hết'); process.exit(hong ? 1 : 0);

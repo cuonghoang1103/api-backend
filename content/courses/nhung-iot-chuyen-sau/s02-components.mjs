@@ -4909,7 +4909,7 @@ cc -std=c11 -Wall -O2 -o 03-kep-chan 03-kep-chan.c
 
 <h3>Related knowledge: links to other lessons</h3>
 <ul>
-<li><a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-2-4-diode-led">Lesson 2.4 Diodes and LEDs</a>: LED current, worst case and protection diodes, the base of sections 6 and 7.</li>
+<li><a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-2-4-diode-led">Lesson 2.4 Diodes and LEDs</a>: LED current, worst case and protection diodes, background for sections 6 and 7.</li>
 <li><a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-2-2-tu-dien">Lesson 2.2 Capacitors</a>: why a 100 nF capacitor sits next to the supply pins (section 8).</li>
 <li><a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-4-1-so-do-nguyen-ly">Lesson 4.1 Schematics</a> and <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-4-4-muc-logic">lesson 4.4 Logic levels</a>: reading symbols and looking up VIH, VIL when joining a 5 V chip with a 3.3 V chip.</li>
 <li><a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-5-2-thanh-ghi">Lesson 5.2 Registers</a>: why writing a variable changes a real pin; <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-5-1-cau-truc-mcu">lesson 5.1</a> reads the chip's block diagram.</li>

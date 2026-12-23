@@ -811,7 +811,7 @@ it('409 on a duplicate slug', async () =&gt; {
 <p>The pyramid measurement showed supertest at 5.5ms per request and a long-lived server at 3.3ms. Supertest is not slow — it is doing more work:</p>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-t">supertest</span><span class="lz-d">every time <code>request(app)</code>: create the server → <code>listen(0)</code> → send → close the server. Perfectly safe with no leaked ports, at the price of a full server lifecycle per request</span></div>
-  <div class="lz-step"><span class="lz-t">a long-lived server</span><span class="lz-d">once <code>listen()</code> trong <code>beforeAll</code>, closed in <code>afterAll</code>; every request reuses it. Faster, but closing it is your responsibility</span></div>
+  <div class="lz-step"><span class="lz-t">a long-lived server</span><span class="lz-d">once <code>listen()</code> in <code>beforeAll</code>, closed in <code>afterAll</code>; every request reuses it. Faster, but closing it is your responsibility</span></div>
 </div>
 <p>At six tests per file the difference is two milliseconds and not worth a line of code. At six hundred it is 1.3 seconds per file. Measure before optimising; the shape of your suite decides which side of that line you are on.</p>
 <div class="callout"><p><strong>Re-measured for the video (08/11/2026).</strong> Six HTTP tests against PostgreSQL 17: 147 ms inside the file, 525 ms for the whole command. supertest 2.398 ms versus a long-lived server 2.110 ms per request — a gap of 0.29 ms, so six hundred requests cost about 0.17 s per file on that machine, not 1.3 s. The gap is a property of the machine; measure yours before you optimise.</p></div>

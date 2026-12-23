@@ -240,7 +240,7 @@ SELECT mssv, ho_ten FROM MuonSach_Phang WHERE mssv='HE180001';</code></pre>
 <table><tr><th>Level</th><th>Schema</th><th>Answers the question</th><th>Owned by</th><th>How many</th></tr>
 <tr><td>External</td><td>external schema, user view</td><td>What am I allowed to see?</td><td>end users, application programs</td><td>many</td></tr>
 <tr><td>Conceptual</td><td>conceptual schema</td><td>What is stored, and how is it linked?</td><td>DBA</td><td>one</td></tr>
-<tr><td>Internal / trong</td><td>internal schema</td><td>How is it stored on disk?</td><td>DBMS</td><td>one</td></tr></table>
+<tr><td>Internal</td><td>internal schema</td><td>How is it stored on disk?</td><td>DBMS</td><td>one</td></tr></table>
 <p class="pitfall">⚠️ The body text cites "(Figure 14.2)" while the caption under the picture says "Figure 11.2". Both refer to the same diagram — the deck renumbered Forouzan's Chapter 14 as Chapter 11 but did not update the in-text references. You will see the same mismatch on slides 14, 15, 16, 17 and 19. Never waste exam time hunting for a "Figure 14.2" that does not exist in this deck.</p>`,
         `<p class="y-chinh">🎯 Kiến trúc ba mức ANSI/SPARC, được gọi tên và vẽ ra: <strong>trong, khái niệm, ngoài</strong>. Hình 11.2 xếp chồng chúng — phần cứng (một hình trụ ổ đĩa) ở đáy, rồi khối đỏ <em>Internal level</em>, khối đen <em>Conceptual level</em>, khối xám <em>External level</em>, và ba ô <em>User view</em> riêng biệt trên cùng.</p>
 <ul>
@@ -426,8 +426,8 @@ SELECT * FROM v_TheThuVien;</code></pre>
 <li><strong>The honest summary of the history</strong> — the first two models made the <em>access paths</em> part of the data design, so a program had to know how to navigate. Codd's move was to throw navigation away entirely and connect records by <em>matching values</em> instead of by stored pointers. That is why the relational model won.</li>
 </ul>
 <table><tr><th>Model</th><th>Shape</th><th>Linked by</th><th>Access</th><th>Status</th></tr>
-<tr><td>Hierarchical</td><td>upside-down tree</td><td>con trỏ cha–con</td><td>a single path from the root</td><td>slide ghi: obsolete</td></tr>
-<tr><td>Network</td><td>graph</td><td>pointers in many directions</td><td>many paths</td><td>slide ghi: obsolete</td></tr>
+<tr><td>Hierarchical</td><td>upside-down tree</td><td>parent–child pointers</td><td>a single path from the root</td><td>the slide says: obsolete</td></tr>
+<tr><td>Network</td><td>graph</td><td>pointers in many directions</td><td>many paths</td><td>the slide says: obsolete</td></tr>
 <tr><td>Relational</td><td>two-dimensional tables</td><td>matching VALUES (keys)</td><td>any, chosen by the optimiser</td><td>dominant today</td></tr></table>
 <p class="dap-an">✅ Answer / correction: the figure labels Network and Hierarchical as <strong>"Non-relational"</strong>, which clashes with two things. First, with the slide's own text, which calls all three simply "models that have been in use". Second, with today's meaning of "non-relational / NoSQL", which denotes <em>document, key-value, column-family and graph</em> stores — a family born after 2007, not the 1960s navigational systems. Both hierarchical and network databases are pre-relational, not NoSQL. In an exam, answer with the textbook's three-model list and do not repeat the picture's two-branch split unless the question shows that picture.</p>
 <p class="pitfall">⚠️ The in-text reference is to "Figure 14.3" while the caption reads "Figure 11.3" — the same renumbering mismatch as slide 9. Also note that the last objective on slide 3 asks you to "list database types other than the relational model": the expected answer there is <em>distributed, object-oriented, and NoSQL</em> databases, not hierarchical and network, which are covered by a different objective.</p>`,

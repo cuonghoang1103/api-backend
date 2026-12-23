@@ -123,8 +123,8 @@ export default {
 </div>
 ${gallery('git-05', [
   [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['Your machine ↔ origin: three things called main', 'Máy bạn ↔ origin: ba thứ mang tên main']], [4, ['origin/main is not live', 'origin/main không phải bản trực tiếp']],
-  [5, ['git fetch only moves origin/main', 'git fetch chỉ dời origin/main']], [6, ['pull: merge hay rebase', 'pull: merge hay rebase']], [7, ['git 2.51: a bare pull refuses when the two sides have diverged', 'git 2.51: pull trần từ chối khi hai bên lệch nhau']],
-  [8, ['SSH key hay HTTPS + token', 'SSH key hay HTTPS + token']], [9, ['Fine-grained tokens and credential helpers', 'Token fine-grained và credential helper']], [10, ['Creating an ed25519 key and reading the error messages', 'Tạo khoá ed25519 và đọc thông báo lỗi']],
+  [5, ['git fetch only moves origin/main', 'git fetch chỉ dời origin/main']], [6, ['pull: merge or rebase', 'pull: merge hay rebase']], [7, ['git 2.51: a bare pull refuses when the two sides have diverged', 'git 2.51: pull trần từ chối khi hai bên lệch nhau']],
+  [8, ['SSH key or HTTPS + token', 'SSH key hay HTTPS + token']], [9, ['Fine-grained tokens and credential helpers', 'Token fine-grained và credential helper']], [10, ['Creating an ed25519 key and reading the error messages', 'Tạo khoá ed25519 và đọc thông báo lỗi']],
   [11, ['push -u links a branch to its upstream', 'push -u nối nhánh với upstream']], [12, ['Push rejected: fetch first and non-fast-forward', 'Push bị từ chối: fetch first và non-fast-forward']], [13, ['Delete the branch on the server, then fetch --prune', 'Xoá nhánh trên máy chủ, rồi fetch --prune']],
   [14, ['Tags do not travel with commits', 'Tag không tự đi theo commit']], [15, ['The triangle: upstream — origin — your machine', 'Tam giác upstream — origin — máy bạn']], [16, ['Syncing a fork from upstream', 'Đồng bộ fork từ upstream']],
   [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 5 practice', 'Thực hành chương 5']],
@@ -179,7 +179,7 @@ git log --oneline origin/main..main     <span class="tok-comment"># what do I ha
 <div class="callout ok"><code>git fetch</code> is always safe to run: it downloads commits and moves <code>origin/…</code>, and it leaves your branches and your files alone. Run it whenever you want to know what is going on — before starting work, before pushing, before deciding whether to rebase. Some people run it on a timer.</div>
 
 <h3>pull — fetch, then integrate</h3>
-${slide('git-05', 6, 'pull: merge hay rebase')}
+${slide('git-05', 6, 'pull: merge or rebase')}
 ${slide('git-05', 7, 'git 2.51: a bare pull refuses when the two sides have diverged')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">git fetch</div><div class="lz-d">Download and move origin/main. Safe.</div></div>
@@ -412,7 +412,7 @@ git clone --bare &lt;url&gt;           <span class="tok-comment"># không có th
 <p class="lead">GitHub removed password authentication for Git operations in 2021. Every push and every private-repository fetch now uses either an <strong>SSH key</strong> or a <strong>personal access token</strong>. Knowing which one you are using — and where it is stored — turns most "authentication failed" messages into a ten-second fix.</p>
 
 <h3>SSH vs HTTPS</h3>
-${slide('git-05', 8, 'SSH key hay HTTPS + token')}
+${slide('git-05', 8, 'SSH key or HTTPS + token')}
 <div class="kv-grid">
   <div class="kv"><span class="k">SSH — git@github.com:user/repo.git</span><span class="v">A key pair. Set up once (0.3), no expiry, nothing to paste. Blocked on some corporate networks that only allow port 443.</span></div>
   <div class="kv"><span class="k">HTTPS — https://github.com/user/repo.git</span><span class="v">A personal access token used as the password. Works through any firewall and proxy. Tokens expire, so you re-issue them periodically.</span></div>

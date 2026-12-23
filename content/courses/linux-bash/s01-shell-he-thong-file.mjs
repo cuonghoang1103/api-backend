@@ -46,7 +46,7 @@ ${gallery('lx-01', [
   [16, ['The FHS tree: each top-level folder has one job', 'Cây FHS']], [17, ['The right place for a file = 2 questions: who writes to it, does a reinstall lose it?', 'Ai ghi vào, cài lại có mất không']], [18, ['/bin is just a shortcut to /usr/bin; your scripts belong in /usr/local/bin', '/bin là lối tắt, /usr/local/bin là của bạn']],
   [19, ['/proc, /sys and /dev are not on disk', '/proc, /sys, /dev không nằm trên đĩa']], [20, ['Ubuntu · Fedora · macOS', 'Ubuntu · Fedora · macOS']], [21, ['Where does a new file go? 5 questions, and du shows what is eating the disk', 'File mới đi đâu và du']],
   [22, ['ls -l prints 7 columns: read them one by one', 'Bảy cột của ls -l']], [23, ['The first character is the file TYPE, then the rwx permission grid', 'Loại file và lưới quyền']], [24, ['Sort to answer a question: -S, -t, -r', 'Sắp xếp: -S, -t, -r']],
-  [25, ['stat: three timestamps; chmod changes ctime, not mtime', 'stat: ba dấu thời gian']], [26, ['file reads the CONTENT; the extension is only a promise', 'file đọc nội dung']], [27, ['You deleted the file but the disk is not freer: something still holds the inode', 'Xoá mà đĩa không trống']],
+  [25, ['stat: three timestamps; chmod changes ctime, not mtime', 'stat: ba dấu thời gian']], [26, ['file reads the CONTENT; the extension is only a promise', 'file đọc nội dung']], [27, ['You deleted the file but no disk space is freed: something still holds the inode', 'Xoá mà đĩa không trống']],
   [28, ['Common mistakes', 'Sai lầm hay gặp']], [29, ['Quick reference: Chapter 1 (1/2): moving around and looking things up', 'Bảng tra nhanh (1/2)']], [30, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [31, ['Chapter 1 practice', 'Thực hành chương 1']],
 ])}
 `,
@@ -1545,7 +1545,7 @@ file downloaded-thing
 head -20 downloaded-thing</code></pre>
 
 <h3>Inodes, and why deleting a file can free nothing</h3>
-${slide('lx-01', 27, 'You deleted the file but the disk is not freer: something still holds the inode')}
+${slide('lx-01', 27, 'You deleted the file but no disk space is freed: something still holds the inode')}
 <p>The number in <code>stat</code> labelled <code>Inode</code> is the file's real identity. The name in a directory is just a pointer to it. Two consequences that come up constantly:</p>
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">A name is a link, not the file</div><div class="lz-d">Several names can point at one inode (hard links, Chapter 2). Removing one name removes a pointer, not the data.</div></div>

@@ -45,7 +45,7 @@ ${gallery('dk-13', [
   [15, ['Integration tests need a REAL Postgres: use it once, throw it away', 'Postgres thật dùng một lần cho test']], [16, ['Postgres starts TWICE: wait for the second time', 'Postgres khởi động hai lần']], [17, ['tmpfs: 15× faster on Linux, no difference on a Mac', 'tmpfs: nhanh 15× trên Linux']],
   [18, ['compose.test.yaml + node --test: from nothing to green tests', 'compose.test.yaml + node --test']], [19, ['Testcontainers: the test suite starts and cleans up Postgres by itself', 'Testcontainers']], [20, ['In CI: a service container replaces compose', 'Service container trong CI']],
   [21, ['On Mac and Windows, Docker runs inside a Linux VIRTUAL MACHINE', 'Docker trên Mac/Windows là một máy ảo']], [22, ['Bind mounts go through VirtioFS: small files are up to 15 times slower', 'Bind mount qua VirtioFS chậm với file nhỏ']], [23, ['Windows + WSL2: keep the code in the Linux file system, not in /mnt/c', 'WSL2: mã trong hệ file Linux']],
-  [24, ['host.docker.internal: built in on a Mac, added by hand on Linux', 'host.docker.internal']], [25, ['arm64 and amd64: --platform, with Rosetta translating', 'arm64, amd64 và Rosetta']], [26, ['Docker Desktop, OrbStack hay Colima?', 'Docker Desktop, OrbStack hay Colima']],
+  [24, ['host.docker.internal: built in on a Mac, added by hand on Linux', 'host.docker.internal']], [25, ['arm64 and amd64: --platform, with Rosetta translating', 'arm64, amd64 và Rosetta']], [26, ['Docker Desktop, OrbStack or Colima?', 'Docker Desktop, OrbStack hay Colima']],
   [27, ['Common mistakes', 'Sai lầm hay gặp']], [28, ['Quick reference', 'Bảng tra nhanh']], [29, ['Chapter 13 practice', 'Thực hành chương 13']],
 ])}
 `,
@@ -1737,7 +1737,7 @@ alpine:3                294b683cb724       26.5MB         8.13MB
 <p>Check any image's architecture before shipping it: <code>docker image inspect -f '{{.Architecture}}' &lt;image&gt;</code>. It is the same family of bug as the course's 502 outage — a binary built for the wrong target (there: glibc vs musl; here: arm64 vs amd64) — and the same lesson: <em>a green build does not mean the image runs where it is going.</em></p>
 
 <h3>Docker Desktop, OrbStack or Colima?</h3>
-${slide('dk-13', 26, 'Docker Desktop, OrbStack hay Colima?')}
+${slide('dk-13', 26, 'Docker Desktop, OrbStack or Colima?')}
 <p>Docker Desktop is not the only way to get that Linux VM on a Mac. The facts that decide it, checked on the vendors' own pages (as of 09/2026):</p>
 <table>
 <tr><th></th><th>Docker Desktop</th><th>OrbStack (Mac only)</th><th>Colima (Mac and Linux)</th></tr>

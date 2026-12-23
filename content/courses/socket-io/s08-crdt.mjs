@@ -1220,7 +1220,7 @@ await prisma.note.update({
 </code></pre>
 
 <div class="callout warn">
-<p><strong>Snapshot lag sau Y.Doc live.</strong> The user edits until t=10s and the snapshot saves at t=15s. The search index holds the t=15s state. A user searching for something they typed at t=12s finds nothing for 3 seconds <em>(measured with the repo&#39;s settings: findable after 1508 / 1538 ms; worst case 10 s while typing non-stop)</em>. Acceptable for notes; not for realtime code search.</p>
+<p><strong>The snapshot lags behind the live Y.Doc.</strong> The user edits until t=10s and the snapshot saves at t=15s. The search index holds the t=15s state. A user searching for something they typed at t=12s finds nothing for 3 seconds <em>(measured with the repo&#39;s settings: findable after 1508 / 1538 ms; worst case 10 s while typing non-stop)</em>. Acceptable for notes; not for realtime code search.</p>
 </div>
 
 <h3>Garbage-collecting old updates</h3>

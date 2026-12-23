@@ -26,6 +26,7 @@ import s14 from './linux-bash/s14-linux-chuyen-sau.mjs';
 import s15 from './linux-bash/s15-macos-windows.mjs';
 import s16 from './linux-bash/s16-du-an-cuoi-khoa.mjs';
 import s17 from './linux-bash/s17-phu-luc.mjs';
+import s18 from './linux-bash/s18-kiem-soat-lenh-ai.mjs';
 import { themLab } from './linux-bash/_lab-bo-sung.mjs';
 
 export default {
@@ -69,5 +70,6 @@ export default {
     s15,
     s16,
     s17,
+    s18,
   ]),
 };

@@ -66,14 +66,15 @@ const tepHtml = (ten, src, n) => `<p><code>${esc(ten)}</code></p>\n<pre><code cl
 /**
  * Chạy tệp thật. { id, tep: { 'a.py': '…' }, lenh: 'python3 a.py' | […], go: 'dòng gõ vào\n', an: ['tệp không hiện mã'], cat: số dòng output tối đa }
  * `go` ⇒ chạy trong pty, chữ gõ hiện trong output như ngoài đời. Lệnh kết thúc bằng ` ⟨2⟩` ⇒ chỉ hiện 2 dòng cuối, trước đó là "…".
+ * `pg: true` ⇒ chạy khi có một PostgreSQL tạm (cụm mới trong thư mục tạm, chỉ nghe qua socket), biến PY_KHOA_PG_URL đặt sẵn. Mã trong bài chỉ nối khi có biến này, không bao giờ tự thử cổng 5432.
  * `motLan: true` ⇒ khối ĐO GIỜ: chỉ chạy một lần, bản EN và VI dùng chung một bộ số.
  * `win` = lệnh tương ứng trên Windows, bắt buộc khi lệnh không chỉ là `python3 …` (0.2 dặn: Windows gõ `python`).
  * Lời giải của phần thực hành: dòng `#---` tách định nghĩa với phần thử; phần thử + kết quả hiện ngay trong đề (xem bai()).
  */
 export const KHOI = [];
-export function chay({ id, tep = {}, lenh, go, an = [], chiMa = false, win, motLan }) {
+export function chay({ id, tep = {}, lenh, go, an = [], chiMa = false, win, pg, motLan }) {
   const tach = (b) => gon(b).split('#---\n');
-  const spec = { tep: Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, tach(b).join('')])), lenh: [lenh].flat(), ...(go !== undefined ? { go } : {}), ...(motLan ? { motLan } : {}) };
+  const spec = { tep: Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, tach(b).join('')])), lenh: [lenh].flat(), ...(go !== undefined ? { go } : {}), ...(pg ? { pg } : {}), ...(motLan ? { motLan } : {}) };
   const ra = ketQua('chay', id, spec);
   KHOI.push({ id, tep: spec.tep, lenh: spec.lenh, win, an });
   const kq = (n) => `<div class="out">${esc(ra[n]).trimEnd()}</div>${win ? `\n<p>Windows: ${[win].flat().map((x) => `<code>${esc(x)}</code>`).join(n ? ' rồi ' : ' then ')}</p>` : ''}`;

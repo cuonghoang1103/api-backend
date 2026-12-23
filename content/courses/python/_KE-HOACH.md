@@ -23,13 +23,14 @@ Bối cảnh ví dụ xuyên suốt: công ty giao hàng giả tưởng "Sao Mai
 | Phần | Trạng thái |
 |---|---|
 | Mục 0, Chương 1 tới 4 | xong 23/12/2026 |
-| Code Lab `python-practice` Chương 0 tới 9: 51 module, 97 đề | xong 23/12/2026 |
+| Code Lab `python-practice` Chương 0 tới 10: 56 module, 103 đề | xong 23/12/2026 |
 | Chương 5 | xong 23/12/2026 |
 | Chương 6 | xong 23/12/2026 |
 | Chương 7 | xong 23/12/2026 |
 | Chương 8 | xong 23/12/2026 |
 | Chương 9 | xong 23/12/2026 |
-| Chương 10, 11 | chưa |
+| Chương 10 | xong 23/12/2026 |
+| Chương 11 | chưa |
 | Chương 12 và đề cuối khoá | chưa |
 
 ## Xem lại khi khoá xong

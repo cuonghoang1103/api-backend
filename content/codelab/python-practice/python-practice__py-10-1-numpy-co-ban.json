@@ -1,0 +1,313 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-10-1-numpy-co-ban",
+  "lesson": {
+    "course": "python",
+    "slug": "py-10-1-numpy-co-ban"
+  },
+  "exercises": [
+    {
+      "title": "Shapes, axes and windows",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "axis",
+        "broadcasting",
+        "view"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p><code>t</code> has two rows (branches) and three columns (days).</p>\n<pre><code class=\"language-python\">import numpy as np\n\nt = np.array([[1, 2, 3], [4, 5, 6]])\nw = np.array([10, 20, 30])\npart = w[:2]</code></pre>\n<p>Type exactly what the Python prompt shows for each line. If the line fails, type only the name of the error, for example <code>ValueError</code>. The lines run one after the other in the same session.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Fill all 7 cells in the panel on the right, first in your head, then press Submit.</li>\n  <li>Texts carry their quotes, as in the real prompt: <code>'ab'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>t</code> có hai hàng (chi nhánh) và ba cột (ngày).</p>\n<pre><code class=\"language-python\">import numpy as np\n\nt = np.array([[1, 2, 3], [4, 5, 6]])\nw = np.array([10, 20, 30])\npart = w[:2]</code></pre>\n<p>Gõ đúng thứ mà dấu nhắc Python hiện ra cho từng dòng. Dòng nào lỗi thì chỉ gõ tên lỗi, ví dụ <code>ValueError</code>. Các dòng chạy lần lượt trong cùng một phiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Điền đủ 7 ô ở khung bên phải, nghĩ trong đầu trước rồi mới bấm Nộp.</li>\n  <li>Chuỗi có kèm dấu nháy như dấu nhắc thật: <code>'ab'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1",
+          "output": "2",
+          "explanation": "The prompt shows the value of the expression.|||Dấu nhắc hiện giá trị của biểu thức."
+        }
+      ],
+      "hintsJson": [
+        "Write the table on paper and mark the axis that disappears.|||Vẽ bảng ra giấy rồi đánh dấu trục biến mất.",
+        "<code>.tolist()</code> makes normal Python lists out of it.|||<code>.tolist()</code> biến nó thành list Python bình thường."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Shapes, axes and windows\n\nAnswer in the panel on the right.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Shapes, axes and windows: answers\n\n1. t.sum(axis=0).tolist()  ->  [5, 7, 9]\n2. (t * np.array([1, 10, 100])).tolist()[0]  ->  [1, 20, 300]\n3. (t > 2).sum().item()  ->  4\n4. part.fill(0) is None and w.tolist()  ->  [0, 0, 30]\n5. np.array([1.0, np.nan]).max().item() == 1.0  ->  False\n6. np.array([1, \"2\"]).dtype.kind  ->  'U'\n7. (t @ np.array([1, 1, 1])).tolist()  ->  [6, 15]\n\n(Python ran every line; the explanations are below.)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<ol><li><code>t.sum(axis=0).tolist()</code> → <code>[5, 7, 9]</code>: Axis 0 disappears: one sum per column.</li><li><code>(t * np.array([1, 10, 100])).tolist()[0]</code> → <code>[1, 20, 300]</code>: (2, 3) and (3,): each column gets its factor.</li><li><code>(t &gt; 2).sum().item()</code> → <code>4</code>: True counts as 1.</li><li><code>part.fill(0) is None and w.tolist()</code> → <code>[0, 0, 30]</code>: A slice is a window: <code>w</code> has changed.</li><li><code>np.array([1.0, np.nan]).max().item() == 1.0</code> → <code>False</code>: NaN infects the maximum, and NaN is equal to nothing.</li><li><code>np.array([1, \"2\"]).dtype.kind</code> → <code>'U'</code>: One text makes everything text: U for Unicode.</li><li><code>(t @ np.array([1, 1, 1])).tolist()</code> → <code>[6, 15]</code>: Each row times the vector, added up.</li></ol>",
+      "solutionExplanationHtmlVi": "<ol><li><code>t.sum(axis=0).tolist()</code> → <code>[5, 7, 9]</code>: Trục 0 biến mất: mỗi cột một tổng.</li><li><code>(t * np.array([1, 10, 100])).tolist()[0]</code> → <code>[1, 20, 300]</code>: (2, 3) và (3,): mỗi cột nhận hệ số của nó.</li><li><code>(t &gt; 2).sum().item()</code> → <code>4</code>: True tính là 1.</li><li><code>part.fill(0) is None and w.tolist()</code> → <code>[0, 0, 30]</code>: Lát cắt là cửa sổ: <code>w</code> đã đổi.</li><li><code>np.array([1.0, np.nan]).max().item() == 1.0</code> → <code>False</code>: NaN lây sang cả giá trị lớn nhất, và NaN không bằng gì cả.</li><li><code>np.array([1, \"2\"]).dtype.kind</code> → <code>'U'</code>: Có một chuỗi là tất cả thành chuỗi: U nghĩa là Unicode.</li><li><code>(t @ np.array([1, 1, 1])).tolist()</code> → <code>[6, 15]</code>: Mỗi hàng nhân với vector rồi cộng lại.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<pre><code class=\"language-python\">import numpy as np\n\nt = np.array([[1, 2, 3], [4, 5, 6]])\nw = np.array([10, 20, 30])\npart = w[:2]</code></pre>",
+            "cot": [
+              {
+                "ma": "g",
+                "ten": ">>>"
+              },
+              {
+                "ma": "r",
+                "ten": "Python",
+                "phanBietHoa": true
+              }
+            ],
+            "hang": [
+              {
+                "ma": "d1",
+                "o": {
+                  "g": "t.sum(axis=0).tolist()"
+                }
+              },
+              {
+                "ma": "d2",
+                "o": {
+                  "g": "(t * np.array([1, 10, 100])).tolist()[0]"
+                }
+              },
+              {
+                "ma": "d3",
+                "o": {
+                  "g": "(t > 2).sum().item()"
+                }
+              },
+              {
+                "ma": "d4",
+                "o": {
+                  "g": "part.fill(0) is None and w.tolist()"
+                }
+              },
+              {
+                "ma": "d5",
+                "o": {
+                  "g": "np.array([1.0, np.nan]).max().item() == 1.0"
+                }
+              },
+              {
+                "ma": "d6",
+                "o": {
+                  "g": "np.array([1, \"2\"]).dtype.kind"
+                }
+              },
+              {
+                "ma": "d7",
+                "o": {
+                  "g": "(t @ np.array([1, 1, 1])).tolist()"
+                }
+              }
+            ],
+            "dapAn": {
+              "d1.r": [
+                "[5, 7, 9]",
+                "[5,7,9]"
+              ],
+              "d2.r": [
+                "[1, 20, 300]",
+                "[1,20,300]"
+              ],
+              "d3.r": [
+                "4"
+              ],
+              "d4.r": [
+                "[0, 0, 30]",
+                "[0,0,30]"
+              ],
+              "d5.r": [
+                "False"
+              ],
+              "d6.r": [
+                "'U'",
+                "\"U\""
+              ],
+              "d7.r": [
+                "[6, 15]",
+                "[6,15]"
+              ]
+            },
+            "giaiThich": "<div><ol><li><code>t.sum(axis=0).tolist()</code> → <code>[5, 7, 9]</code>: Axis 0 disappears: one sum per column.</li><li><code>(t * np.array([1, 10, 100])).tolist()[0]</code> → <code>[1, 20, 300]</code>: (2, 3) and (3,): each column gets its factor.</li><li><code>(t &gt; 2).sum().item()</code> → <code>4</code>: True counts as 1.</li><li><code>part.fill(0) is None and w.tolist()</code> → <code>[0, 0, 30]</code>: A slice is a window: <code>w</code> has changed.</li><li><code>np.array([1.0, np.nan]).max().item() == 1.0</code> → <code>False</code>: NaN infects the maximum, and NaN is equal to nothing.</li><li><code>np.array([1, \"2\"]).dtype.kind</code> → <code>'U'</code>: One text makes everything text: U for Unicode.</li><li><code>(t @ np.array([1, 1, 1])).tolist()</code> → <code>[6, 15]</code>: Each row times the vector, added up.</li></ol><p><i>VI</i></p><ol><li><code>t.sum(axis=0).tolist()</code> → <code>[5, 7, 9]</code>: Trục 0 biến mất: mỗi cột một tổng.</li><li><code>(t * np.array([1, 10, 100])).tolist()[0]</code> → <code>[1, 20, 300]</code>: (2, 3) và (3,): mỗi cột nhận hệ số của nó.</li><li><code>(t &gt; 2).sum().item()</code> → <code>4</code>: True tính là 1.</li><li><code>part.fill(0) is None and w.tolist()</code> → <code>[0, 0, 30]</code>: Lát cắt là cửa sổ: <code>w</code> đã đổi.</li><li><code>np.array([1.0, np.nan]).max().item() == 1.0</code> → <code>False</code>: NaN lây sang cả giá trị lớn nhất, và NaN không bằng gì cả.</li><li><code>np.array([1, \"2\"]).dtype.kind</code> → <code>'U'</code>: Có một chuỗi là tất cả thành chuỗi: U nghĩa là Unicode.</li><li><code>(t @ np.array([1, 1, 1])).tolist()</code> → <code>[6, 15]</code>: Mỗi hàng nhân với vector rồi cộng lại.</li></ol></div>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reading <code>axis=0</code> as “per row”.|||Hiểu <code>axis=0</code> là “theo hàng”."
+        },
+        {
+          "loi": "Expecting a copy from a slice, as with lists.|||Tưởng lát cắt là bản chép, như với list."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A week with gaps, without a loop",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "numpy",
+        "nan",
+        "axis"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Each row is a branch, each column a day; <code>nan</code> means that nobody has reported. The table may have thousands of rows, so no <code>for</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>summary(parcels, days)</code> returns a dict of arrays with one value per branch: <code>total</code> (sum of the reported days), <code>missing</code> (number of gaps), <code>mean</code> (average of the <strong>reported</strong> days, one decimal), <code>best</code> (name of the best day, the first one if several are equal).</li>\n  <li>A branch that has reported nothing: total 0, mean <code>nan</code>, best an empty text. No warning may appear.</li>\n  <li>The array that was handed in stays as it is. No <code>for</code>, no comprehension.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi hàng là một chi nhánh, mỗi cột một ngày; <code>nan</code> nghĩa là không ai báo cáo. Bảng có thể có hàng nghìn hàng, nên không dùng <code>for</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>summary(parcels, days)</code> trả về dict các mảng, mỗi chi nhánh một giá trị: <code>total</code> (tổng các ngày có báo cáo), <code>missing</code> (số chỗ trống), <code>mean</code> (trung bình của các ngày <strong>có báo cáo</strong>, một chữ số lẻ), <code>best</code> (tên ngày cao nhất, bằng nhau thì lấy ngày đầu).</li>\n  <li>Chi nhánh không báo cáo ngày nào: tổng 0, trung bình <code>nan</code>, best là chuỗi rỗng. Không được hiện cảnh báo nào.</li>\n  <li>Mảng đưa vào giữ nguyên. Không <code>for</code>, không comprehension.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "import numpy as np\nn = np.nan\ndays = np.array([\"Mon\", \"Tue\", \"Wed\"])\n\n{k: v.tolist() for k, v in summary(np.array([[12.0, 15, 11], [7, 9, 9]]), days).items()}",
+          "output": "{'total': [38.0, 25.0], 'missing': [0, 0], 'mean': [12.7, 8.3], 'best': ['Tue', 'Tue']}"
+        },
+        {
+          "input": "import numpy as np\nn = np.nan\ndays = np.array([\"Mon\", \"Tue\", \"Wed\"])\n\n{k: v.tolist() for k, v in summary(np.array([[12.0, n, 15]]), days).items()}",
+          "output": "{'total': [27.0], 'missing': [1], 'mean': [13.5], 'best': ['Wed']}"
+        }
+      ],
+      "hintsJson": [
+        "<code>np.isnan(parcels).sum(axis=1)</code> counts the gaps, <code>np.nansum</code> adds without them.|||<code>np.isnan(parcels).sum(axis=1)</code> đếm chỗ trống, <code>np.nansum</code> cộng mà bỏ qua chúng.",
+        "<code>np.nanmean</code> and <code>np.nanargmax</code> warn or fail if a row is completely empty. Divide only where something was counted: <code>np.divide(…, where=…)</code>.|||<code>np.nanmean</code> và <code>np.nanargmax</code> cảnh báo hoặc hỏng khi cả hàng trống. Chỉ chia ở chỗ có đếm được: <code>np.divide(…, where=…)</code>.",
+        "For the best day replace the gaps by a number that can never win.|||Để tìm ngày cao nhất, hãy thay chỗ trống bằng một số không bao giờ thắng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def summary(parcels, days):\n    return {\"total\": parcels.sum(axis=1), \"missing\": 0,\n            \"mean\": parcels.mean(axis=1), \"best\": days[parcels.argmax(axis=1)]}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import numpy as np\n\n\ndef summary(parcels, days):\n    counted = np.isfinite(parcels).sum(axis=1)\n    total = np.nansum(parcels, axis=1)\n    empty = np.full(len(total), np.nan)\n    mean = np.divide(total, counted, out=empty, where=counted > 0)\n    filled = np.where(np.isfinite(parcels), parcels, -1)\n    best = np.where(counted > 0, days[filled.argmax(axis=1)], \"\")\n    return {\"total\": total, \"missing\": parcels.shape[1] - counted,\n            \"mean\": mean.round(1), \"best\": best}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>“Nobody has reported” and “0 parcels” are two different things. Whoever mixes them up reports a bad branch that only had no network.</p>",
+      "solutionExplanationHtmlVi": "<p>“Không ai báo cáo” và “0 kiện” là hai chuyện khác nhau. Lẫn lộn là đi phê bình một chi nhánh chỉ vì họ mất mạng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "{k: v.tolist() for k, v in summary(np.array([[12.0, 15, 11], [7, 9, 9]]), days).items()}",
+            "goi": "{k: v.tolist() for k, v in summary(np.array([[12.0, 15, 11], [7, 9, 9]]), days).items()}",
+            "truoc": "import numpy as np\nn = np.nan\ndays = np.array([\"Mon\", \"Tue\", \"Wed\"])\n",
+            "mongDoi": "{'total': [38.0, 25.0], 'missing': [0, 0], 'mean': [12.7, 8.3], 'best': ['Tue', 'Tue']}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one gap",
+              "vi": "một chỗ trống"
+            },
+            "goi": "{k: v.tolist() for k, v in summary(np.array([[12.0, n, 15]]), days).items()}",
+            "truoc": "import numpy as np\nn = np.nan\ndays = np.array([\"Mon\", \"Tue\", \"Wed\"])\n",
+            "mongDoi": "{'total': [27.0], 'missing': [1], 'mean': [13.5], 'best': ['Wed']}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a silent branch, without a warning",
+              "vi": "chi nhánh im lặng, không cảnh báo"
+            },
+            "goi": "(r[\"total\"].tolist(), r[\"best\"].tolist(), np.isnan(r[\"mean\"]).tolist())",
+            "truoc": "import numpy as np\nn = np.nan\ndays = np.array([\"Mon\", \"Tue\", \"Wed\"])\nimport warnings\nwarnings.simplefilter(\"error\")\nr = summary(np.array([[n, n, n], [1.0, 2, 3]]), days)",
+            "mongDoi": "([0.0, 6.0], ['', 'Wed'], [True, False])",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "zeros are reports",
+              "vi": "số 0 cũng là báo cáo"
+            },
+            "goi": "(summary(p, days)[\"best\"].tolist(), p.tolist())",
+            "truoc": "import numpy as np\nn = np.nan\ndays = np.array([\"Mon\", \"Tue\", \"Wed\"])\np = np.array([[0.0, 0, 0]])",
+            "mongDoi": "(['Mon'], [[0.0, 0.0, 0.0]])",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the table still has its gaps afterwards",
+              "vi": "xong việc thì bảng vẫn còn nguyên các chỗ trống"
+            },
+            "goi": "(summary(p, days)[\"best\"].tolist(), int(np.isnan(p).sum()))",
+            "truoc": "import numpy as np\nn = np.nan\ndays = np.array([\"Mon\", \"Tue\", \"Wed\"])\np = np.array([[n, 0, n], [3.0, n, 3]])",
+            "mongDoi": "(['Tue', 'Mon'], 3)",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "five thousand branches",
+              "vi": "năm nghìn chi nhánh"
+            },
+            "goi": "(r[\"total\"].shape, int(r[\"missing\"].sum()))",
+            "truoc": "import numpy as np\nn = np.nan\ndays = np.array([\"Mon\", \"Tue\", \"Wed\"])\nbig = np.arange(15000.0).reshape(5000, 3)\nbig[::7, 1] = n\nr = summary(big, days)",
+            "an": true,
+            "mongDoi": "((5000,), 715)"
+          },
+          {
+            "moTa": {
+              "en": "Source: no For, no ListComp, no GeneratorExp, no While",
+              "vi": "Mã nguồn: không dùng For, không dùng ListComp, không dùng GeneratorExp, không dùng While"
+            },
+            "kiem": "ma",
+            "cam": [
+              "node:For",
+              "node:ListComp",
+              "node:GeneratorExp",
+              "node:While"
+            ]
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>nan_to_num</code>: a gap becomes 0, and the average is too low.|||<code>nan_to_num</code>: chỗ trống thành 0, và trung bình bị thấp đi."
+        },
+        {
+          "loi": "<code>parcels[np.isnan(parcels)] = -1</code>: this changes the table of the caller.|||<code>parcels[np.isnan(parcels)] = -1</code>: làm đổi bảng của nơi gọi."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

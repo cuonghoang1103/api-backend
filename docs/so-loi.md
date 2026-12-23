@@ -162,6 +162,13 @@
 - **Ảnh hưởng:** chỉ bản tiếng Anh và hai cỡ màn hình đó.
 - **Bài học:** thêm trường ở API thì mở trang thật có dữ liệu thật ở trường đó; trường chưa có dữ liệu thì chưa được coi là đã nối.
 
+### 23/12/2026 — Khoá Python Chương 10 — khoá ngoại không được kiểm, ngày hỏng vẫn vào doanh thu, pandas đoán ngược ngày tháng (PYTHONCH102312)
+- **Triệu chứng:** làm theo bài 10.5 (`autocommit=False` rồi `PRAGMA foreign_keys = ON`) thì đơn của khách không tồn tại vẫn được nhận; lab 10.6 cộng cả dòng có ngày không đọc được và báo lệch oan khi tỉ lệ rơi đúng .x5; `load_month` của 10.2 đọc `03/12/2026` thành 12 tháng 3; `Seen.has()` giữ khoá đọc làm chương trình khác không ghi được; `pg.py` tự thử nối PostgreSQL mặc định của máy.
+- **Nguyên nhân:** `s10b-sql.mjs`, `s10c-lab-quiz.mjs`, `s10-du-lieu.mjs`: SQLite lặng lẽ bỏ qua PRAGMA này bên trong giao dịch; `NULL <> '2026-12'` rơi xuống `ELSE`; so hai con số đã làm tròn; `pd.to_datetime` trơn; `SELECT` cũng mở giao dịch; `psycopg.connect()` không địa chỉ dùng mặc định cổng 5432.
+- **Cách sửa:** ví dụ chạy thật cả hai cách bật khoá ngoại kèm cách hỏi lại; thêm lý do `no date`, so số đếm thô rồi mới tính phần trăm; tự đọc ngày theo một dạng; đặt câu hỏi trong `with self.db:`; ví dụ PostgreSQL đòi biến `PY_KHOA_PG_URL` và dùng bảng tạm.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** thiết lập nào "bật lên" thì phải hỏi lại xem đã bật chưa; ví dụ có nối mạng hay cơ sở dữ liệu phải đòi địa chỉ riêng, không dựa vào mặc định.
+
 ### 23/12/2026 — Khoá Python Chương 9 — bộ giữ nhịp async cho qua gấp đôi hạn, số đo khác nhau giữa bản Việt và bản Anh (PYTHONCH92312)
 - **Triệu chứng:** làm theo bài 9.2 (thay `time.sleep` bằng `await asyncio.sleep` trong bộ giữ nhịp) thì 20 việc cùng xuất phát một lúc; `measure.py` bản Việt in 7, bản Anh in 5 trong khi lời bài nói 4; lab 9.7 chết cả lô vì một trang bảo trì latin-1, và cắt dòng cụt bằng cách ghi lại cả tệp.
 - **Nguyên nhân:** `s09-async.mjs`: câu dặn được viết mà không chạy thử, có `await` giữa lúc đọc và lúc ghi `self.next`; `_chay.py` chạy riêng cho từng thứ tiếng nên khối đo giờ ra hai bộ số, mỗi bộ chỉ đo một lượt trên máy bận.

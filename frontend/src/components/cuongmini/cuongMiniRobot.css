@@ -11,6 +11,8 @@
 }
 html.theme-dark .cmr { --cmr-tuyet: #fff; }
 .cmr-lop, .cmr-noel { position: absolute; inset: 0; display: block; }
+/* Lớp hình bị thay giữa lúc nhấn và lúc nhả chuột thì trình duyệt không phát click ⇒ để cả khối nhận chuột. */
+.cmr > * { pointer-events: none; }
 .cmr svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: block; }
 .cmr-dau { transform-origin: 50.00% 63.03%; transition: transform .45s var(--cmr-em); }
 .cmr-ca { transform-origin: 50.00% 94.55%; }

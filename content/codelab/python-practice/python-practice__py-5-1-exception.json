@@ -1,0 +1,314 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-5-1-exception",
+  "lesson": {
+    "course": "python",
+    "slug": "py-5-1-exception"
+  },
+  "exercises": [
+    {
+      "title": "Which blocks run?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "try",
+        "else",
+        "finally"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p><code>path</code> returns the order in which the blocks were visited. The argument decides what happens in the <code>try</code> block.</p>\n<pre><code class=\"language-python\">def path(x):\n    seen = [\"try\"]\n    try:\n        10 / int(x)\n    except ValueError:\n        seen.append(\"except\")\n    else:\n        seen.append(\"else\")\n    finally:\n        seen.append(\"finally\")\n    return seen\n\n\ndef early():\n    try:\n        return \"first\"\n    finally:\n        log.append(\"tidy\")\n\n\nlog = []</code></pre>\n<p>Type exactly what the Python prompt shows for each line. If the line fails, type only the name of the error, for example <code>ValueError</code>. The lines run one after the other in the same session.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Fill all 6 cells in the panel on the right, first in your head, then press Submit.</li>\n  <li>Texts carry their quotes, as in the real prompt: <code>'ab'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>path</code> trả về thứ tự các khối đã đi qua. Đối số quyết định chuyện gì xảy ra trong khối <code>try</code>.</p>\n<pre><code class=\"language-python\">def path(x):\n    seen = [\"try\"]\n    try:\n        10 / int(x)\n    except ValueError:\n        seen.append(\"except\")\n    else:\n        seen.append(\"else\")\n    finally:\n        seen.append(\"finally\")\n    return seen\n\n\ndef early():\n    try:\n        return \"first\"\n    finally:\n        log.append(\"tidy\")\n\n\nlog = []</code></pre>\n<p>Gõ đúng thứ mà dấu nhắc Python hiện ra cho từng dòng. Dòng nào lỗi thì chỉ gõ tên lỗi, ví dụ <code>ValueError</code>. Các dòng chạy lần lượt trong cùng một phiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Điền đủ 6 ô ở khung bên phải, nghĩ trong đầu trước rồi mới bấm Nộp.</li>\n  <li>Chuỗi có kèm dấu nháy như dấu nhắc thật: <code>'ab'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1",
+          "output": "2",
+          "explanation": "The prompt shows the value of the expression.|||Dấu nhắc hiện giá trị của biểu thức."
+        }
+      ],
+      "hintsJson": [
+        "First ask: which error does the line in the <code>try</code> block raise?|||Trước hết hãy hỏi: dòng trong khối <code>try</code> ném lỗi gì?",
+        "An error that is not named in <code>except</code> leaves the function.|||Lỗi không được nêu tên ở <code>except</code> thì rời khỏi hàm."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Which blocks run?\n\nAnswer in the panel on the right.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Which blocks run?: answers\n\n1. path(\"5\")  ->  ['try', 'else', 'finally']\n2. path(\"abc\")  ->  ['try', 'except', 'finally']\n3. path(\"0\")  ->  ZeroDivisionError\n4. early(), log  ->  ('first', ['tidy'])\n5. path(None)  ->  TypeError\n6. issubclass(KeyError, Exception), issubclass(KeyboardInterrupt, Exception)  ->  (True, False)\n\n(Python ran every line; the explanations are below.)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<ol><li><code>path(\"5\")</code> → <code>['try', 'else', 'finally']</code>: No error: <code>else</code> runs, then <code>finally</code>.</li><li><code>path(\"abc\")</code> → <code>['try', 'except', 'finally']</code>: <code>int(\"abc\")</code> is a ValueError.</li><li><code>path(\"0\")</code> → <code>ZeroDivisionError</code>: Nobody catches the ZeroDivisionError; <code>finally</code> runs, then the error goes on.</li><li><code>early(), log</code> → <code>('first', ['tidy'])</code>: <code>finally</code> runs even after a <code>return</code>.</li><li><code>path(None)</code> → <code>TypeError</code>: <code>int(None)</code> is a TypeError, and only ValueError is caught.</li><li><code>issubclass(KeyError, Exception), issubclass(KeyboardInterrupt, Exception)</code> → <code>(True, False)</code>: Ctrl+C is not an <code>Exception</code>, so that <code>except Exception</code> cannot swallow it.</li></ol>",
+      "solutionExplanationHtmlVi": "<ol><li><code>path(\"5\")</code> → <code>['try', 'else', 'finally']</code>: Không lỗi: chạy <code>else</code>, rồi <code>finally</code>.</li><li><code>path(\"abc\")</code> → <code>['try', 'except', 'finally']</code>: <code>int(\"abc\")</code> là ValueError.</li><li><code>path(\"0\")</code> → <code>ZeroDivisionError</code>: Không ai bắt ZeroDivisionError; <code>finally</code> chạy, rồi lỗi đi tiếp.</li><li><code>early(), log</code> → <code>('first', ['tidy'])</code>: <code>finally</code> chạy cả khi đã <code>return</code>.</li><li><code>path(None)</code> → <code>TypeError</code>: <code>int(None)</code> là TypeError, mà chỉ bắt ValueError.</li><li><code>issubclass(KeyError, Exception), issubclass(KeyboardInterrupt, Exception)</code> → <code>(True, False)</code>: Ctrl+C không phải <code>Exception</code>, để <code>except Exception</code> không nuốt mất nó.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<pre><code class=\"language-python\">def path(x):\n    seen = [\"try\"]\n    try:\n        10 / int(x)\n    except ValueError:\n        seen.append(\"except\")\n    else:\n        seen.append(\"else\")\n    finally:\n        seen.append(\"finally\")\n    return seen\n\n\ndef early():\n    try:\n        return \"first\"\n    finally:\n        log.append(\"tidy\")\n\n\nlog = []</code></pre>",
+            "cot": [
+              {
+                "ma": "g",
+                "ten": ">>>"
+              },
+              {
+                "ma": "r",
+                "ten": "Python",
+                "phanBietHoa": true
+              }
+            ],
+            "hang": [
+              {
+                "ma": "d1",
+                "o": {
+                  "g": "path(\"5\")"
+                }
+              },
+              {
+                "ma": "d2",
+                "o": {
+                  "g": "path(\"abc\")"
+                }
+              },
+              {
+                "ma": "d3",
+                "o": {
+                  "g": "path(\"0\")"
+                }
+              },
+              {
+                "ma": "d4",
+                "o": {
+                  "g": "early(), log"
+                }
+              },
+              {
+                "ma": "d5",
+                "o": {
+                  "g": "path(None)"
+                }
+              },
+              {
+                "ma": "d6",
+                "o": {
+                  "g": "issubclass(KeyError, Exception), issubclass(KeyboardInterrupt, Exception)"
+                }
+              }
+            ],
+            "dapAn": {
+              "d1.r": [
+                "['try', 'else', 'finally']",
+                "[\"try\", \"else\", \"finally\"]",
+                "['try','else','finally']",
+                "[\"try\",\"else\",\"finally\"]"
+              ],
+              "d2.r": [
+                "['try', 'except', 'finally']",
+                "[\"try\", \"except\", \"finally\"]",
+                "['try','except','finally']",
+                "[\"try\",\"except\",\"finally\"]"
+              ],
+              "d3.r": [
+                "ZeroDivisionError"
+              ],
+              "d4.r": [
+                "('first', ['tidy'])",
+                "(\"first\", [\"tidy\"])",
+                "('first',['tidy'])",
+                "(\"first\",[\"tidy\"])"
+              ],
+              "d5.r": [
+                "TypeError"
+              ],
+              "d6.r": [
+                "(True, False)",
+                "(True,False)"
+              ]
+            },
+            "giaiThich": "<div><ol><li><code>path(\"5\")</code> → <code>['try', 'else', 'finally']</code>: No error: <code>else</code> runs, then <code>finally</code>.</li><li><code>path(\"abc\")</code> → <code>['try', 'except', 'finally']</code>: <code>int(\"abc\")</code> is a ValueError.</li><li><code>path(\"0\")</code> → <code>ZeroDivisionError</code>: Nobody catches the ZeroDivisionError; <code>finally</code> runs, then the error goes on.</li><li><code>early(), log</code> → <code>('first', ['tidy'])</code>: <code>finally</code> runs even after a <code>return</code>.</li><li><code>path(None)</code> → <code>TypeError</code>: <code>int(None)</code> is a TypeError, and only ValueError is caught.</li><li><code>issubclass(KeyError, Exception), issubclass(KeyboardInterrupt, Exception)</code> → <code>(True, False)</code>: Ctrl+C is not an <code>Exception</code>, so that <code>except Exception</code> cannot swallow it.</li></ol><p><i>VI</i></p><ol><li><code>path(\"5\")</code> → <code>['try', 'else', 'finally']</code>: Không lỗi: chạy <code>else</code>, rồi <code>finally</code>.</li><li><code>path(\"abc\")</code> → <code>['try', 'except', 'finally']</code>: <code>int(\"abc\")</code> là ValueError.</li><li><code>path(\"0\")</code> → <code>ZeroDivisionError</code>: Không ai bắt ZeroDivisionError; <code>finally</code> chạy, rồi lỗi đi tiếp.</li><li><code>early(), log</code> → <code>('first', ['tidy'])</code>: <code>finally</code> chạy cả khi đã <code>return</code>.</li><li><code>path(None)</code> → <code>TypeError</code>: <code>int(None)</code> là TypeError, mà chỉ bắt ValueError.</li><li><code>issubclass(KeyError, Exception), issubclass(KeyboardInterrupt, Exception)</code> → <code>(True, False)</code>: Ctrl+C không phải <code>Exception</code>, để <code>except Exception</code> không nuốt mất nó.</li></ol></div>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Thinking that <code>else</code> runs after <code>except</code>.|||Tưởng <code>else</code> chạy sau <code>except</code>."
+        },
+        {
+          "loi": "Forgetting that <code>finally</code> always runs.|||Quên rằng <code>finally</code> luôn chạy."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Try again, but only when it makes sense",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "except tuple",
+        "raise from",
+        "retry"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>A network error may be gone in a second, a wrong password will not. Write the function that every program with a network needs. (Waiting between the attempts comes in Lesson 8.2.)</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>retry(action, times, errors=(ConnectionError,))</code> calls <code>action()</code> at most <code>times</code> times and returns the first result. <code>None</code> and 0 are results.</li>\n  <li>Only the named errors lead to another attempt; every other error goes through at once.</li>\n  <li>When all attempts failed, it raises <code>RetryError</code> with a text such as <code>gave up after 3 attempts: line busy</code>, and the last error is its cause (<code>__cause__</code>).</li>\n</ul>",
+      "problemHtmlVi": "<p>Lỗi mạng có thể hết sau một giây, còn sai mật khẩu thì không. Hãy viết hàm mà chương trình nào có dùng mạng cũng cần. (Việc chờ giữa các lần thử nằm ở Bài 8.2.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>retry(action, times, errors=(ConnectionError,))</code> gọi <code>action()</code> nhiều nhất <code>times</code> lần và trả về kết quả đầu tiên. <code>None</code> và 0 cũng là kết quả.</li>\n  <li>Chỉ những lỗi được nêu tên mới được thử lại; lỗi khác đi qua ngay lập tức.</li>\n  <li>Khi mọi lần đều hỏng thì ném <code>RetryError</code> với câu kiểu <code>gave up after 3 attempts: line busy</code>, và lỗi cuối cùng là nguyên nhân (<code>__cause__</code>).</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from flaky import Flaky\na = Flaky(ConnectionError(\"busy\"), ConnectionError(\"busy\"))\n(retry(a, 3), a.calls)",
+          "output": "('ok', 3)"
+        },
+        {
+          "input": "from flaky import Flaky\nretry(Flaky(ConnectionError(\"a\"), ConnectionError(\"line busy\")), 2)",
+          "output": "RetryError"
+        },
+        {
+          "input": "from flaky import Flaky\na = Flaky(value=None)\n(retry(a, 5), a.calls)",
+          "output": "(None, 1)"
+        }
+      ],
+      "hintsJson": [
+        "<code>return action()</code> inside <code>try</code> ends everything as soon as a call works.|||<code>return action()</code> trong <code>try</code> kết thúc mọi thứ ngay khi có một lần gọi thành công.",
+        "<code>except errors as e:</code> accepts a tuple of classes. <code>e</code> disappears after the block, so keep it under another name.|||<code>except errors as e:</code> nhận một tuple các lớp. Hết khối thì <code>e</code> biến mất, nên hãy giữ nó dưới tên khác.",
+        "<code>raise … from last</code> sets the cause.|||<code>raise … from last</code> đặt nguyên nhân."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "class RetryError(Exception):\n    pass\n\n\ndef retry(action, times, errors=(ConnectionError,)):\n    for attempt in range(times):\n        try:\n            return action()\n        except Exception:\n            pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "class RetryError(Exception):\n    pass\n\n\ndef retry(action, times, errors=(ConnectionError,)):\n    for attempt in range(1, times + 1):\n        try:\n            return action()\n        except errors as e:              # only what may pass by itself\n            last = e\n    raise RetryError(f\"gave up after {times} attempts: {last}\") from last\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The caller decides which errors may pass by themselves. The new error speaks the language of the program and still carries the first one with it, so the log shows both.</p>",
+      "solutionExplanationHtmlVi": "<p>Nơi gọi quyết định lỗi nào có thể tự hết. Lỗi mới nói bằng ngôn ngữ của chương trình mà vẫn mang theo lỗi đầu tiên, nên log thấy được cả hai.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "tepDe": {
+          "flaky.py": "class Flaky:\n    \"\"\"raises the given errors one after the other, then returns the value\"\"\"\n\n    def __init__(self, *errors, value=\"ok\"):\n        self.errors, self.value, self.calls = list(errors), value, 0\n\n    def __call__(self):\n        self.calls += 1\n        if self.calls <= len(self.errors):\n            raise self.errors[self.calls - 1]\n        return self.value\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "(retry(a, 3), a.calls)",
+            "goi": "(retry(a, 3), a.calls)",
+            "truoc": "from flaky import Flaky\na = Flaky(ConnectionError(\"busy\"), ConnectionError(\"busy\"))",
+            "mongDoi": "('ok', 3)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "all attempts used up",
+              "vi": "hết lượt thử"
+            },
+            "goi": "retry(Flaky(ConnectionError(\"a\"), ConnectionError(\"line busy\")), 2)",
+            "truoc": "from flaky import Flaky",
+            "nem": "RetryError",
+            "chua": "gave up after 2 attempts: line busy"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "None is a result",
+              "vi": "None cũng là kết quả"
+            },
+            "goi": "(retry(a, 5), a.calls)",
+            "truoc": "from flaky import Flaky\na = Flaky(value=None)",
+            "mongDoi": "(None, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "another error goes through at once",
+              "vi": "lỗi khác đi qua ngay"
+            },
+            "goi": "a.calls",
+            "truoc": "from flaky import Flaky\na = Flaky(PermissionError(\"no\"))\ntry:\n    retry(a, 5)\nexcept PermissionError:\n    pass",
+            "an": true,
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the last error is the cause",
+              "vi": "lỗi cuối là nguyên nhân"
+            },
+            "goi": "cause",
+            "truoc": "from flaky import Flaky\ntry:\n    retry(Flaky(ConnectionError(\"one\"), ConnectionError(\"two\")), 2)\nexcept RetryError as e:\n    cause = repr(e.__cause__)",
+            "an": true,
+            "mongDoi": "\"ConnectionError('two')\""
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "other errors named",
+              "vi": "nêu tên lỗi khác"
+            },
+            "goi": "(retry(a, 4, errors=(TimeoutError, ValueError)), a.calls)",
+            "truoc": "from flaky import Flaky\na = Flaky(ValueError(\"x\"), TimeoutError(\"y\"))",
+            "an": true,
+            "mongDoi": "('ok', 3)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "not one call too many",
+              "vi": "không gọi thừa lần nào"
+            },
+            "goi": "a.calls",
+            "truoc": "from flaky import Flaky\na = Flaky(*[ConnectionError(\"x\")] * 9)\ntry:\n    retry(a, 4)\nexcept RetryError:\n    pass",
+            "an": true,
+            "mongDoi": "4"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>except Exception</code>: a wrong password is tried five times, and the account is locked.|||<code>except Exception</code>: sai mật khẩu mà thử năm lần là khoá tài khoản."
+        },
+        {
+          "loi": "Testing <code>if result:</code>: an empty answer is then asked for again.|||Viết <code>if result:</code>: câu trả lời rỗng sẽ bị hỏi lại."
+        },
+        {
+          "loi": "Returning None after the last attempt: the caller believes that None is the answer.|||Trả None sau lần cuối: nơi gọi tưởng None là câu trả lời."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -5,6 +5,7 @@
 import { createHash } from 'node:crypto';
 import { prisma } from '../../config/database.js';
 import { AppError } from '../../middleware/errorHandler.js';
+import { RE_THE_HTML } from '../../utils/boTheHtml.js';
 import { logger } from '../../utils/logger.js';
 import { laCauAnh } from './deAnh.js';
 import { deDangThi } from './khoaDeDangThi.js';
@@ -12,7 +13,7 @@ import { deDangThi } from './khoaDeDangThi.js';
 interface Cau { id: number; prompt: string; imageUrl?: string | null; examId?: number }
 /** Câu ảnh có lời dẫn giống hệt nhau nên băm theo đường ảnh; câu chữ băm theo chữ. Seed lại đề không đổi hai thứ này. */
 export function khoaCau(q: { prompt: string; imageUrl?: string | null }): string {
-  const chu = q.imageUrl ? q.imageUrl : String(q.prompt ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  const chu = q.imageUrl ? q.imageUrl : String(q.prompt ?? '').replace(RE_THE_HTML, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
   return createHash('sha256').update(chu).digest('hex').slice(0, 32);
 }
 

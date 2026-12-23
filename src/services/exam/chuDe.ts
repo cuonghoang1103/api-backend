@@ -49,10 +49,11 @@ const khoa = (url: string) => `exam_dich:${createHash('sha256').update(url).dige
 // ── Chữ máy đọc ──
 /** Vết in chìm của trang gốc và nút của phần mềm thi, máy đọc ra thành những dòng ngắn vô nghĩa. */
 const RAC = /^(?:[^\s]{0,5}(?:[ezxsé][aаe][mтtn]|ezam|exam|xaт|haт|ram|gem|gan|eam|fsam|zem)[iоono]?|.{0,2}A?W?[KК]|.?[NVJИ][KKA]|>?.?MVH|[EF]?O?S?L?o?a?de?r?|FOSLoader|EOSL?o?a?d?e?r?|EOSLO|SLoader|OSLoader|oices|[OU]A|\(\d+\)|Back(?: Next)?|Next|Zoom (?:In|Out)|Real size|Reading|\d{1,2}:\d{2}|[A-Z]{3}\d{3}[a-z]?|\d{1,2}|am|er|[abcde]:)$/i;
-const DAP_AN = /^\W*(?:answers?|đáp án(?: tham kh[aả]o)?|key)\s*(?:[:=].{0,12})?\W*$/i;
+/** Dòng chỉ ghi đáp án: "Answer", "Đáp án: B", "[Key: C]". Dò trên bản đã bỏ khoảng trắng, dòng dài không phải dạng này. */
+const DAP_AN = /^[[(_*]?(?:answers?|đápán(?:thamkh[aả]o)?|key)(?:[:=].{0,8})?[\])_*]?$/i;
 export function locChuMay(tho: string): string {
   const dong = tho.split('\n').map((x) => x.trim()).filter(Boolean);
-  return dong.filter((x) => !DAP_AN.test(x) && !(x.length <= 9 && RAC.test(x))).join('\n');
+  return dong.filter((x) => !(x.length <= 40 && DAP_AN.test(x.replace(/\s/g, ''))) && !(x.length <= 9 && RAC.test(x))).join('\n');
 }
 
 const thoat = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

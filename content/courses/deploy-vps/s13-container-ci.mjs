@@ -49,17 +49,17 @@ export default {
 <p>Slide 3–10 thuộc Bài 13.1 (đường ống, compose.yaml từng dòng, tag theo commit, bí mật ngoài ảnh, chính sách restart, trần log và RAM, bẫy inode của bind-mount, <code>down -v</code>), 11–16 thuộc 13.2 (dựng ở máy khác, glibc chép sang musl, vòng restart, chốt kiểm ảnh trước khi đẩy, arm64 sang amd64, dọn ảnh mà vẫn giữ đường lùi), 17–22 thuộc 13.3 (workflow hai trang, khoá CI một-lệnh, known_hosts ghim, <code>concurrency</code> làm gì và không làm gì, vì sao dự án bỏ push-to-deploy) và 23–27 thuộc 13.4 (request rơi khi <code>up -d</code>, <code>--wait</code> và <code>start_interval</code>, xanh/lam sau nginx, bản hỏng không bao giờ nhận request, nginx giữ IP cũ). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal là output THẬT ghi ngày 29/09/2026 trong phòng thí nghiệm (Docker Desktop trên Mac M1); không workflow nào được chạy trên GitHub thật.</p>
 </div>
 ${gallery('dv-13', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Một đường ống: build một lần, VPS chỉ tráo'],
-  [4, 'compose.yaml của một VPS, từng dòng'], [5, ':latest trỏ bản mới, VPS vẫn chạy bản cũ'], [6, 'Bí mật nằm ngoài ảnh'],
-  [7, 'Sau reboot: ai tự dậy, ai nằm im'], [8, 'Log và RAM phải có trần'], [9, 'Sửa nginx.conf bằng mv: container không thấy'],
-  [10, 'down giữ dữ liệu; down -v xoá sạch'], [11, 'Build ở máy mạnh, VPS chỉ kéo về'], [12, 'Build xanh, ảnh chết: glibc chép sang musl'],
-  [13, 'Restarting (1): cái vòng không ai thấy'], [14, 'Chốt kiểm ảnh: chạy engine trước khi đẩy'], [15, 'Mac arm64 tới VPS amd64'],
-  [16, 'Dọn ảnh cũ mà vẫn còn đường lùi'], [17, 'Workflow (1/2): build, chốt kiểm, push'], [18, 'Workflow (2/2): một khoá, một lệnh'],
-  [19, 'Khoá CI chỉ chạy được một lệnh'], [20, 'known_hosts ghim'], [21, 'concurrency chỉ xếp hàng trong một nhóm'],
-  [22, 'Vì sao dự án bỏ push-to-deploy'], [23, 'docker compose up -d rơi 83–134 request'], [24, '--wait sửa script, không sửa request'],
-  [25, 'Xanh/lam sau nginx: 940/940'], [26, 'Bản hỏng không bao giờ nhận request'], [27, 'nginx nhớ IP cũ tới khi reload'],
-  [28, 'Sai lầm hay gặp'], [29, 'Bảng tra nhanh (1/2)'], [30, 'Bảng tra nhanh (2/2)'],
-  [31, 'Thực hành chương 13'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['One pipeline: build once, the VPS only swaps', 'Một đường ống: build một lần, VPS chỉ tráo']],
+  [4, ['The compose.yaml of a VPS, line by line', 'compose.yaml của một VPS, từng dòng']], [5, [':latest points to the new version, the VPS still runs the old one', ':latest trỏ bản mới, VPS vẫn chạy bản cũ']], [6, ['Secrets live OUTSIDE the image, not in the Dockerfile', 'Bí mật nằm ngoài ảnh']],
+  [7, ['After a reboot: who gets up, who stays down', 'Sau reboot: ai tự dậy, ai nằm im']], [8, ['Logs and RAM need a limit', 'Log và RAM phải có trần']], [9, ['Editing nginx.conf with mv: the container does not see it', 'Sửa nginx.conf bằng mv: container không thấy']],
+  [10, ['down keeps the data; down -v wipes it', 'down giữ dữ liệu; down -v xoá sạch']], [11, ['Build on the strong machine, the VPS only pulls', 'Build ở máy mạnh, VPS chỉ kéo về']], [12, ['Build green, image dead: glibc copied onto musl', 'Build xanh, ảnh chết: glibc chép sang musl']],
+  [13, ['Restarting (1): the loop nobody notices', 'Restarting (1): cái vòng không ai thấy']], [14, ['An image check: run the engine before you push', 'Chốt kiểm ảnh: chạy engine trước khi đẩy']], [15, ['Mac arm64 → VPS amd64: the build is green and still wrong', 'Mac arm64 tới VPS amd64']],
+  [16, ['Cleaning old images while keeping a way back', 'Dọn ảnh cũ mà vẫn còn đường lùi']], [17, ['Workflow (1/2): build, check, then push', 'Workflow (1/2): build, chốt kiểm, push']], [18, ['Workflow (2/2): one key, one command, one machine', 'Workflow (2/2): một khoá, một lệnh']],
+  [19, ['A CI key that can run only ONE command', 'Khoá CI chỉ chạy được một lệnh']], [20, ['A pinned known_hosts: do not talk to strange machines', 'known_hosts ghim']], [21, ['concurrency only queues within ONE group', 'concurrency chỉ xếp hàng trong một nhóm']],
+  [22, ['Why the project dropped push-to-deploy', 'Vì sao dự án bỏ push-to-deploy']], [23, ['docker compose up -d drops 83–134 requests', 'docker compose up -d rơi 83–134 request']], [24, ['--wait fixes the script, not the requests', '--wait sửa script, không sửa request']],
+  [25, ['Xanh/lam sau nginx: 940/940 request 200', 'Xanh/lam sau nginx: 940/940']], [26, ['A broken version never receives a request', 'Bản hỏng không bao giờ nhận request']], [27, ['nginx remembers the old IP until it is reloaded', 'nginx nhớ IP cũ tới khi reload']],
+  [28, ['Common mistakes', 'Sai lầm hay gặp']], [29, ['Quick reference: Chapter 13', 'Bảng tra nhanh (1/2)']], [30, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']],
+  [31, ['Chapter 13 practice', 'Thực hành chương 13']],
 ])}
 
 `,

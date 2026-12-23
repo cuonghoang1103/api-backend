@@ -43,15 +43,15 @@ export default {
 <p>Slide 3–8 thuộc Bài 4.1 (cấu hình ngoài tạo tác, <code>/opt/&lt;app&gt;/.env</code>, luật loại trừ của rsync, biến thêm giữa lúc deploy, hỏng sớm, thứ tự ưu tiên của Compose), 9–13 thuộc 4.2 (lúc dựng và lúc chạy, khoá GIPHY, tham số dựng và <code>/proc/PID/environ</code>), 14–18 thuộc 4.3 (năm bộ nạp, <code>#</code> và <code>$</code>, CRLF, Docker và systemd, bộ luật), 19–23 thuộc 4.4 (lịch sử, gitleaks, xoay trước, ba lớp chặn, quyền tệp) và 24–28 thuộc 4.5 (bốn giai đoạn, <code>kid</code>, mật khẩu PostgreSQL, chứng minh lần xoay, bí mật nào xoay thế nào). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi ngày 29/09/2026: một VPS thí nghiệm Ubuntu 24.04 chạy systemd 255, Docker 29.8 cùng Compose v5.5 và Node 22.21 trên Mac M1, một bản dựng Next.js 15.5 thật, gitleaks 8.30.1, và PostgreSQL 16 trong container.</p>
 </div>
 ${gallery('dv-04', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Một tạo tác, nhiều môi trường'], [4, 'Deploy, đổi cấu hình, lùi bản'], [5, 'Loại .env* khỏi rsync'],
-  [6, 'Thêm biến giữa lúc deploy'], [7, 'Thiếu biến thì dừng; so .env.example'], [8, 'Cái gì là cấu hình, ai thắng khi trùng'],
-  [9, 'Lúc dựng và lúc chạy'], [10, 'NEXT_PUBLIC_* trên Next.js thật'], [11, 'Khoá bên thứ ba qua backend'],
-  [12, 'ARG trong docker history'], [13, '/proc/PID/environ'],
-  [14, 'Một tệp .env, năm bộ nạp'], [15, 'Dấu # và dấu $'], [16, 'CRLF'], [17, 'docker --env-file và systemd'], [18, 'Luật viết .env'],
-  [19, 'Xoá tệp không xoá lịch sử'], [20, 'gitleaks trên lịch sử'], [21, 'Xoay trước, dọn sau'], [22, 'Ba lớp chặn'], [23, 'chmod 600'],
-  [24, 'Xoay khoá bốn giai đoạn'], [25, 'Ký bằng khoá đầu, kiểm theo kid'], [26, 'Mật khẩu CSDL: hai user'], [27, 'Token cũ phải 401'], [28, 'Bí mật nào xoay thế nào'],
-  [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh (1/2): cấu hình'], [31, 'Bảng tra nhanh (2/2): bí mật'], [32, 'Thực hành chương 4'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['One artifact, many environments: configuration stays outside', 'Một tạo tác, nhiều môi trường']], [4, ['Deploy, change configuration, roll back: all three measured', 'Deploy, đổi cấu hình, lùi bản']], [5, ['Exclude .env* from rsync: the production .env survives every deploy', 'Loại .env* khỏi rsync']],
+  [6, ['A variable added during a deploy: the container does not see it', 'Thêm biến giữa lúc deploy']], [7, ['A missing variable means STOP; compare .env.example with the server', 'Thiếu biến thì dừng; so .env.example']], [8, ['What counts as configuration, and who wins on a clash', 'Cái gì là cấu hình, ai thắng khi trùng']],
+  [9, ['Two moments: BUILD time and RUN time', 'Lúc dựng và lúc chạy']], [10, ['Change NEXT_PUBLIC_* and restart: the browser still sees the old key', 'NEXT_PUBLIC_* trên Next.js thật']], [11, ['Third-party keys go through the backend, not the browser', 'Khoá bên thứ ba qua backend']],
+  [12, ['ARG leaks in docker history, a secret mount does not', 'ARG trong docker history']], [13, ['/proc/PID/environ: what the process really sees', '/proc/PID/environ']],
+  [14, ['One .env file, five loaders, five readings', 'Một tệp .env, năm bộ nạp']], [15, ['A wrong VALUE and no error: # and $', 'Dấu # và dấu $']], [16, ['CRLF: an invisible \\r at the end of the value', 'CRLF']], [17, ['docker --env-file: no quotes, no export; systemd drops odd lines', 'docker --env-file và systemd']], [18, ['Rules for an .env that survives every loader', 'Luật viết .env']],
+  [19, ['Deleting a file does not delete the history', 'Xoá tệp không xoá lịch sử']], [20, ['gitleaks: the working tree is clean, the history is not', 'gitleaks trên lịch sử']], [21, ['A leaked key: ROTATE first, clean the history later', 'Xoay trước, dọn sau']], [22, ['Three barriers: your machine, GitHub, CI', 'Ba lớp chặn']], [23, ['Secrets on the server: chmod 600, then try to read them', 'chmod 600']],
+  [24, ['Rotating a signing key in four phases, with nobody logged out', 'Xoay khoá bốn giai đoạn']], [25, ['Sign with the first key, verify by kid', 'Ký bằng khoá đầu, kiểm theo kid']], [26, ['Database password: add a new user, do not change the old one', 'Mật khẩu CSDL: hai user']], [27, ['Checking a rotation: the old token MUST give 401', 'Token cũ phải 401']], [28, ['How to rotate each kind of secret', 'Bí mật nào xoay thế nào']],
+  [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference: Chapter 4 (1/2): configuration', 'Bảng tra nhanh (1/2): cấu hình']], [31, ['Quick reference: Chapter 4 (2/2): secrets', 'Bảng tra nhanh (2/2): bí mật']], [32, ['Chapter 4 practice', 'Thực hành chương 4']],
 ])}
 `,
     },

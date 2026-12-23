@@ -39,17 +39,17 @@ export default {
 <p>Slide 3–7 thuộc Bài 1.1, 8–13 thuộc 1.2, 14–18 thuộc 1.3, 19–22 thuộc 1.4 và 23–28 thuộc 1.5 (gồm cả việc những ý đó trông thế nào khi tạo tác là một ảnh container — chủ đề của Chương 13). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi ngày 29/09/2026 — trên một "VPS thí nghiệm" (container Ubuntu 24.04 chạy sshd mà máy Mac SSH vào y như một máy chủ thuê thật) và trên Mac M1, nơi <code>gzip</code>, <code>tar</code> và <code>du</code> của Apple cư xử khác Linux theo những cách làm đổi cả kết quả.</p>
 </div>
 ${gallery('dv-01', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Cây làm việc → tạo tác'], [4, 'Gói ngây thơ chở theo mật khẩu'], [5, 'Phép thử: xoá thì có mất gì?'],
-  [6, 'Bốn file loại trừ, bốn luật'], [7, 'Kiểm kê 5 phút: ?? và !!'],
-  [8, 'git archive: bắt đầu từ số không'], [9, 'Cùng commit, Mac và Ubuntu: cùng sha256'], [10, 'Byte 5–8 của gzip là GIỜ'],
-  [11, 'tar thường và SOURCE_DATE_EPOCH'], [12, 'Bảng cờ tar tái lập — bsdtar không có'], [13, 'Script đóng gói từ chối cây bẩn'],
-  [14, 'npm ci từ chối, npm install tự sửa'], [15, 'node_modules từ Mac chết trên Linux'], [16, 'Hai lần npm ci: cùng một cây'],
-  [17, 'set -e tắt trong || và &&'], [18, 'Dựng ở đâu: khớp nền tảng'],
-  [19, 'Tên bản: UTC + commit'], [20, 'Tệp phiên bản gọi tên commit cha'], [21, 'Đóng dấu lúc dựng, hỏi /version'], [22, 'Trỏ symlink ≠ đang chạy bản đó'],
-  [23, 'Liên kết cứng: 30 MB thay vì 158 MB'], [24, 'cp ghi tại chỗ, mv thay mục'], [25, '--link-dest và mtime'], [26, 'Dọn theo số lượng, chừa bản đang chạy'],
-  [27, 'Đĩa đầy thật: cache build 7,6 GB'], [28, 'Tarball hay ảnh container'],
-  [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh (1/2)'], [31, 'Bảng tra nhanh (2/2)'], [32, 'Thực hành chương 1'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Working tree → artifact: what goes, what stays', 'Cây làm việc → tạo tác']], [4, ['The naive package carries passwords and rubbish (measured again 29/09)', 'Gói ngây thơ chở theo mật khẩu']], [5, ['The test: if it were deleted on the server, would anything be lost?', 'Phép thử: xoá thì có mất gì?']],
+  [6, ['Four exclude files, four different sets of rules', 'Bốn file loại trừ, bốn luật']], [7, ['A 5-minute inventory: ?? untracked, !! ignored', 'Kiểm kê 5 phút: ?? và !!']],
+  [8, ['git archive: starting from zero', 'git archive: bắt đầu từ số không']], [9, ['Same commit, Mac and Ubuntu: same sha256', 'Cùng commit, Mac và Ubuntu: cùng sha256']], [10, ['Bytes 5–8 of a gzip are the TIME, and the Mac always writes them', 'Byte 5–8 của gzip là GIỜ']],
+  [11, ['A plain tar differs on every clone; SOURCE_DATE_EPOCH fixes it', 'tar thường và SOURCE_DATE_EPOCH']], [12, ['The flags for a reproducible tar, which bsdtar lacks', 'Bảng cờ tar tái lập — bsdtar không có']], [13, ['A packaging script that refuses a dirty tree', 'Script đóng gói từ chối cây bẩn']],
+  [14, ['npm ci refuses; npm install changes things on its own', 'npm ci từ chối, npm install tự sửa']], [15, ['node_modules copied from a Mac die on Linux', 'node_modules từ Mac chết trên Linux']], [16, ['npm ci twice: the same tree, byte for byte', 'Hai lần npm ci: cùng một cây']],
+  [17, ['set -e is off inside || and && lists', 'set -e tắt trong || và &&']], [18, ['Where to build: match the PLATFORM, not the location', 'Dựng ở đâu: khớp nền tảng']],
+  [19, ['Naming a release: UTC time + commit', 'Tên bản: UTC + commit']], [20, ['A version file committed to the repo names the PARENT commit', 'Tệp phiên bản gọi tên commit cha']], [21, ['Stamp at build time, then ask the process: /version', 'Đóng dấu lúc dựng, hỏi /version']], [22, ['The symlink points there, but that version may not be running', 'Trỏ symlink ≠ đang chạy bản đó']],
+  [23, ['Hard links: 6 releases take 30 MB instead of 158 MB', 'Liên kết cứng: 30 MB thay vì 158 MB']], [24, ['cp writes in place and dirties EVERY release; mv does not', 'cp ghi tại chỗ, mv thay mục']], [25, ['--link-dest links only when the mtime matches too', '--link-dest và mtime']], [26, ['Clean up by count, but spare the running release', 'Dọn theo số lượng, chừa bản đang chạy']],
+  [27, ['A disk that really filled up: 7.6 GB of build cache', 'Đĩa đầy thật: cache build 7,6 GB']], [28, ['A tarball or a container image: the same idea', 'Tarball hay ảnh container']],
+  [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference: Chapter 1 (1/2)', 'Bảng tra nhanh (1/2)']], [31, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [32, ['Chapter 1 practice', 'Thực hành chương 1']],
 ])}
 `,
     },

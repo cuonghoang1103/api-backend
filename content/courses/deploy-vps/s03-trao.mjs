@@ -39,17 +39,17 @@ export default {
 <p>Slide 3–7 thuộc Bài 3.1 (cú tráo ngây thơ và cách đo nó), 8–12 thuộc 3.2 (tín hiệu và tắt tử tế), 13–17 thuộc 3.3 (xanh/lam sau nginx, chờ bao lâu sau reload, và vì sao nginx giữ IP cũ), 18–22 thuộc 3.4 (systemd: <code>Restart=</code>, bảng chỉ thị, giới hạn khởi động đặt sai mục, <code>systemctl restart</code> là một cú tráo ngây thơ) và 23–26 thuộc 3.5 (script hoàn chỉnh, một cú lùi tự gây 502, smoke-test, cái khoá bị thừa hưởng). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal là output THẬT, ghi ngày 29/09/2026 trên "VPS thí nghiệm" — một container Ubuntu 24.04 chạy sshd và systemd 255 mà máy Mac SSH vào như một máy chủ thuê — cùng một phép đo keepalive làm lại trên Mac M1.</p>
 </div>
 ${gallery('dv-03', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Dừng rồi chạy: 1,6 giây không ai trả lời'], [4, 'Dòng thời gian: nơi request rơi'], [5, 'Ba cửa sổ, ba cách sửa'],
-  [6, 'Bốn bước — bản ngây thơ làm ngược'], [7, 'Đo bằng vòng request'],
-  [8, 'Bốn cách dừng, mười request đang bay'], [9, 'Bộ xử lý SIGTERM đúng'], [10, 'Cờ xả đặt sai chỗ: 10 cú 503'],
-  [11, 'Cái gì giữ tiến trình lại khi tắt'], [12, 'Ai gửi tín hiệu, bạn được bao lâu'],
-  [13, 'Xanh/lam: cổng cố định thuộc về proxy'], [14, 'upstream.conf và bảng chỉ thị'], [15, 'Đổi thứ tự: 0 lỗi'],
-  [16, 'Dừng bản cũ ngay sau reload: vẫn rơi'], [17, 'nginx phân giải tên máy một lần'],
-  [18, 'nohup không hồi sinh; Restart= thì có'], [19, 'Unit systemd, từng dòng'], [20, 'Bảng chỉ thị Restart='],
-  [21, 'Chỉ thị sai mục: vòng lặp sập không dừng'], [22, 'systemctl restart cũng là tráo ngây thơ'],
-  [23, 'Script tráo bản systemd'], [24, 'Ba lần tráo + một lần lùi: 0 lỗi'], [25, 'Smoke-test: 404 là bản cũ'], [26, 'Con của script thừa hưởng khoá'],
-  [27, 'Sai lầm hay gặp'], [28, 'Bảng tra nhanh (1/2)'], [29, 'Bảng tra nhanh (2/2)'], [30, 'Thực hành chương 3'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Stop, then start: 1.6 seconds with nobody answering (re-measured 29/09)', 'Dừng rồi chạy: 1,6 giây không ai trả lời']], [4, ['Timeline: where requests are dropped, three swaps measured', 'Dòng thời gian: nơi request rơi']], [5, ['Three windows that drop requests, three fixes', 'Ba cửa sổ, ba cách sửa']],
+  [6, ['Four steps, and the naive version does them BACKWARDS', 'Bốn bước — bản ngây thơ làm ngược']], [7, ['Measure with a loop of requests, not one curl', 'Đo bằng vòng request']],
+  [8, ['Four ways to stop, with the same ten requests in flight', 'Bốn cách dừng, mười request đang bay']], [9, ['A correct SIGTERM handler: four parts', 'Bộ xử lý SIGTERM đúng']], [10, ['The drain flag in the WRONG place: 10 × 503', 'Cờ xả đặt sai chỗ: 10 cú 503']],
+  [11, ['What keeps the process alive at shutdown? Idle keep-alive vs TCP that never became a request', 'Cái gì giữ tiến trình lại khi tắt']], [12, ['Who sends the signal, and how long you get', 'Ai gửi tín hiệu, bạn được bao lâu']],
+  [13, ['Blue/green: the fixed port belongs to the proxy', 'Xanh/lam: cổng cố định thuộc về proxy']], [14, ['upstream.conf: the only file a deploy edits + the directive table', 'upstream.conf và bảng chỉ thị']], [15, ['The same deploy in a different order: 0 errors (measured again 29/09)', 'Đổi thứ tự: 0 lỗi']],
+  [16, ['Stopping the old version right after reload still drops requests: the 0 → 1 second table', 'Dừng bản cũ ngay sau reload: vẫn rơi']], [17, ['nginx resolves a hostname ONCE, when it loads', 'nginx phân giải tên máy một lần']],
+  [18, ['nohup does not bring it back; Restart= does (measured under load)', 'nohup không hồi sinh; Restart= thì có']], [19, ['The systemd unit, line by line', 'Unit systemd, từng dòng']], [20, ['The directive table: Restart= and friends', 'Bảng chỉ thị Restart=']],
+  [21, ['A directive in the wrong section: an endless crash loop', 'Chỉ thị sai mục: vòng lặp sập không dừng']], [22, ['systemctl restart is a naive swap too', 'systemctl restart cũng là tráo ngây thơ']],
+  [23, ['The swap script: lock · wait · switch · stop (systemd version)', 'Script tráo bản systemd']], [24, ['Three swaps + one rollback: 0 errors', 'Ba lần tráo + một lần lùi: 0 lỗi']], [25, ['Smoke test after the swap: 404 means the OLD version', 'Smoke-test: 404 là bản cũ']], [26, ['The script\'s children inherit the deploy lock (reproduced 29/09)', 'Con của script thừa hưởng khoá']],
+  [27, ['Common mistakes', 'Sai lầm hay gặp']], [28, ['Quick reference: Chapter 3 (1/2): signals and nginx', 'Bảng tra nhanh (1/2)']], [29, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [30, ['Chapter 3 practice', 'Thực hành chương 3']],
 ])}
 `,
     },

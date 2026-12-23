@@ -578,9 +578,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Write a check&quot; is one specific way of accomplishing the more general use case &quot;Pay a bill&quot;, so the two are linked by generalization.</p></div><div class=\"ml-vi\"><p>&quot;Write a check&quot; là một cách cụ thể để thực hiện use case tổng quát hơn là &quot;Pay a bill&quot;, nên hai use case này nối với nhau bằng quan hệ tổng quát hoá.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In the book’s Chemical Tracking System example, &quot;Pay a Bill&quot; always performs the steps of &quot;Write a Check&quot;, so those steps are pulled out and joined with an include relationship. Extend is for optional behavior, and generalization is for a special kind of the same use case. (&quot;Play a bill&quot; in the exam is a typo for &quot;Pay a bill&quot;.) (Wiegers &amp; Beatty, Software Requirements 3e, chapter 8.)</p></div><div class=\"ml-vi\"><p>Trong ví dụ Chemical Tracking System của sách, &quot;Pay a Bill&quot; luôn làm các bước của &quot;Write a Check&quot;, nên các bước đó được tách ra và nối bằng quan hệ include. Extend dành cho phần tuỳ chọn, generalization dành cho một dạng riêng của cùng use case. (&quot;Play a bill&quot; trong đề là gõ nhầm của &quot;Pay a bill&quot;.) (Wiegers &amp; Beatty, Software Requirements 3e, chương 8.)</p></div>"
         },
         {
           "kind": "MCQ",

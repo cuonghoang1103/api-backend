@@ -302,9 +302,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>When a PropTypes validator fails, React logs a warning/error to the console at runtime (in development) pointing out the prop type mismatch — it doesn&#39;t silently convert or skip the prop.</p></div><div class=\"ml-vi\"><p>Khi một validator PropTypes không đạt, React sẽ ghi ra một cảnh báo/lỗi trên console lúc runtime (ở môi trường development) chỉ ra prop sai kiểu — nó không tự chuyển đổi hay bỏ qua prop một cách âm thầm.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>PropTypes only checks and reports. On a mismatch React prints a warning in the console during development, and the component still renders with the value it was given. Nothing is thrown, and the value is not converted.</p></div><div class=\"ml-vi\"><p>PropTypes chỉ kiểm rồi báo. Sai kiểu thì lúc phát triển React in cảnh báo ra console, còn component vẫn hiển thị với đúng giá trị đã nhận. Không có lỗi nào bị ném, giá trị cũng không bị đổi kiểu.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -616,7 +616,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Clicking the button calls `toggleMessage`, which flips `showMessage` via `setShowMessage(!showMessage)` — the state update is the direct effect; whether the message ends up shown or hidden depends on its previous value, and the re-render is a consequence of the state change, not the click itself.</p></div><div class=\"ml-vi\"><p>Bấm nút gọi `toggleMessage`, hàm này đảo giá trị `showMessage` qua `setShowMessage(!showMessage)` — việc cập nhật state là hệ quả trực tiếp; còn thông điệp cuối cùng hiện hay ẩn còn tùy giá trị trước đó, và việc render lại là hệ quả của thay đổi state chứ không phải của riêng cú bấm.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Clicking the button calls `toggleMessage`, which flips `showMessage` via `setShowMessage(!showMessage)` — the state update is the direct effect; whether the message ends up shown or hidden depends on its previous value, and the re-render is a consequence of the state change, not the click itself.</p><p><strong>Note:</strong> The question itself is flawed. On the first click three things happen in order: the state is updated, the component renders again, and the message appears. Three options are true, and papers mark different ones.</p></div><div class=\"ml-vi\"><p>Bấm nút gọi `toggleMessage`, hàm này đảo giá trị `showMessage` qua `setShowMessage(!showMessage)` — việc cập nhật state là hệ quả trực tiếp; còn thông điệp cuối cùng hiện hay ẩn còn tùy giá trị trước đó, và việc render lại là hệ quả của thay đổi state chứ không phải của riêng cú bấm.</p><p><strong>Lưu ý:</strong> Bản thân đề có lỗi. Ở lần bấm đầu, ba việc xảy ra lần lượt: state được cập nhật, component hiển thị lại, và thông báo hiện ra. Ba phương án đều đúng, mỗi đề chấm một ý.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1000,7 +1000,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Installing Tailwind into a project starts with adding it as a local dependency via `npm install -D tailwindcss postcss autoprefixer`; the `npx tailwindcss init` step that follows only generates the config file, it isn&#39;t the install step itself. This is Tailwind 3, the version in the course; Tailwind 4 removed the init command.</p></div><div class=\"ml-vi\"><p>Cài Tailwind vào một dự án bắt đầu bằng việc thêm nó làm dependency cục bộ qua `npm install -D tailwindcss postcss autoprefixer`; bước `npx tailwindcss init` chạy sau đó chỉ để sinh file cấu hình, không phải là bước cài đặt. Đây là cách của Tailwind 3, bản môn học dùng; Tailwind 4 đã bỏ lệnh init.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Installing Tailwind into a project starts with adding it as a local dependency via `npm install -D tailwindcss postcss autoprefixer`; the `npx tailwindcss init` step that follows only generates the config file, it isn&#39;t the install step itself. This is Tailwind 3, the version in the course; Tailwind 4 removed the init command.</p><p><strong>Note:</strong> No option is fully right. The real command for Tailwind 3 is <code>npm install -D tailwindcss</code>; the package <code>tailwind-css</code> in some papers is a typo. <code>npx tailwindcss init</code> only creates the config file. Papers mark either the npm or the npx option.</p></div><div class=\"ml-vi\"><p>Cài Tailwind vào một dự án bắt đầu bằng việc thêm nó làm dependency cục bộ qua `npm install -D tailwindcss postcss autoprefixer`; bước `npx tailwindcss init` chạy sau đó chỉ để sinh file cấu hình, không phải là bước cài đặt. Đây là cách của Tailwind 3, bản môn học dùng; Tailwind 4 đã bỏ lệnh init.</p><p><strong>Lưu ý:</strong> Không phương án nào đúng trọn vẹn. Lệnh thật với Tailwind 3 là <code>npm install -D tailwindcss</code>; tên gói <code>tailwind-css</code> ở một số đề là gõ nhầm. <code>npx tailwindcss init</code> chỉ sinh tệp cấu hình. Có đề chấm câu npm, có đề chấm câu npx.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1145,7 +1145,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Code splitting breaks a large JavaScript bundle into smaller chunks loaded on demand, so the initial bundle sent to the browser is smaller and the app loads faster.</p></div><div class=\"ml-vi\"><p>Code splitting chia một bundle JavaScript lớn thành các chunk nhỏ hơn, tải theo yêu cầu, nên bundle ban đầu gửi tới trình duyệt nhỏ hơn và ứng dụng tải nhanh hơn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Code splitting breaks a large JavaScript bundle into smaller chunks loaded on demand, so the initial bundle sent to the browser is smaller and the app loads faster.</p><p><strong>Note:</strong> Papers mark this question differently. The course slides (Slot 15) say code splitting &quot;handles load-time User Experience (UX)&quot;. In theory the direct effect is a smaller first bundle, and the better load time follows from it.</p></div><div class=\"ml-vi\"><p>Code splitting chia một bundle JavaScript lớn thành các chunk nhỏ hơn, tải theo yêu cầu, nên bundle ban đầu gửi tới trình duyệt nhỏ hơn và ứng dụng tải nhanh hơn.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Slide môn (Slot 15) ghi code splitting &quot;handle load-time User Experience (UX)&quot;. Theo lý thuyết, tác dụng trực tiếp là gói tải đầu nhỏ hơn, nhờ đó tải nhanh hơn.</p></div>"
         },
         {
           "kind": "MCQ",

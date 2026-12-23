@@ -940,9 +940,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Welcoming change is a shared, explicit Agile principle, so &quot;methods vary; there is no single correct approach&quot; does not describe Agile change management.</p></div><div class=\"ml-vi\"><p>Đón nhận thay đổi là nguyên tắc chung, được nêu rõ của Agile, nên câu &quot;các phương pháp khác nhau, không có cách đúng duy nhất&quot; không mô tả quản lý thay đổi trong Agile.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The book says agile projects manage change by maintaining a dynamic backlog of work to be done. The option replaces &quot;dynamic&quot; with &quot;specific&quot;, which is why it is the false statement. The other three come from the same section of the book. (Wiegers &amp; Beatty, Software Requirements 3e, chapter 28.)</p></div><div class=\"ml-vi\"><p>Sách ghi: dự án agile quản lý thay đổi bằng một backlog &quot;dynamic&quot; (luôn thay đổi). Phương án này thay chữ &quot;dynamic&quot; bằng &quot;specific&quot; nên là câu sai. Ba câu kia lấy từ cùng mục trong sách. (Wiegers &amp; Beatty, Software Requirements 3e, chương 28.)</p></div>"
         },
         {
           "kind": "MCQ",

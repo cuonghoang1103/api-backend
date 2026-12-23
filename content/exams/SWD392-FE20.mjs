@@ -86,9 +86,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The component-and-connector view shows the software architecture&#39;s runtime elements (components) and how they interact through connectors, which is why it is classified as the dynamic view — as opposed to the module-hierarchy (static decomposition) view or the physical/allocation view.</p></div><div class=\"ml-vi\"><p>Component-and-connector view thể hiện các phần tử runtime (component) của kiến trúc phần mềm và cách chúng tương tác qua connector, đó là lý do nó được xem là khung nhìn động (dynamic view) — khác với khung nhìn theo cây module (tĩnh) hay khung nhìn vật lý/allocation.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The dynamic view shows the system while it runs: objects and the messages they exchange. Module hierarchy is the static view, components and connectors form the structural view, and nodes with links form the deployment view. (Gomaa, Software Modeling and Design, chapter 12 exercises.)</p></div><div class=\"ml-vi\"><p>Góc nhìn động cho thấy hệ thống lúc đang chạy: các đối tượng và thông điệp chúng gửi nhau. Cây mô-đun là góc nhìn tĩnh, component và connector là góc nhìn cấu trúc, các nút và liên kết là góc nhìn triển khai. (Bài tập chương 12, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -230,9 +230,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>A design strategy is a fundamental, generic paradigm (e.g. object-oriented vs. function-oriented design) that can be applied when designing a system; a graphical/textual description is a design notation, and a systematic step-by-step approach is a design method, which combines a strategy with a notation.</p></div><div class=\"ml-vi\"><p>Design strategy là một triết lý/tư tưởng nền tảng, tổng quát (ví dụ hướng đối tượng so với hướng chức năng) có thể áp dụng khi thiết kế hệ thống; mô tả bằng hình ảnh/văn bản là design notation, còn cách tiếp cận có hệ thống, từng bước là design method — thứ kết hợp một strategy với một notation.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A strategy is the overall plan and direction for the design. A concept is a fundamental idea, a notation is a graphical or textual description, and a method is a systematic approach. (Gomaa, Software Modeling and Design, chapter 1 exercises.)</p></div><div class=\"ml-vi\"><p>Strategy là kế hoạch và hướng đi chung của việc thiết kế. Ý tưởng nền tảng là concept, cách mô tả bằng hình hoặc chữ là notation, cách làm có hệ thống là method. (Bài tập chương 1, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -374,9 +374,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>A state-dependent control object is a control object whose response to an incoming event depends on an internal state machine — its behavior depends on the current state, not just the event alone, so it is defined as depending on a state machine rather than merely communicating with or executing one.</p></div><div class=\"ml-vi\"><p>State-dependent control object là một control object mà phản ứng của nó với một sự kiện đến phụ thuộc vào một state machine nội bộ — hành vi của nó phụ thuộc vào trạng thái hiện tại chứ không chỉ vào sự kiện, nên nó được định nghĩa là phụ thuộc vào (depends on) một state machine, chứ không đơn thuần là giao tiếp với hay thực thi nó.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A state-dependent control object executes a state machine: its actions depend on both the event and its current state. For example, the ATM Control object runs the ATM state machine. (Gomaa, Software Modeling and Design, chapter 8 exercises.)</p></div><div class=\"ml-vi\"><p>State-dependent control object thực thi một máy trạng thái: nó làm gì tuỳ vào sự kiện và trạng thái hiện tại. Ví dụ đối tượng ATM Control chạy máy trạng thái của máy ATM. (Bài tập chương 8, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1046,9 +1046,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A control subsystem is needed at the system-architecture level when there is a need to coordinate the execution of other subsystems — mirroring, at subsystem granularity, how an ordinary control object coordinates other objects within a single subsystem; controlling internal objects or I/O devices is control at the object level, not the subsystem level.</p></div><div class=\"ml-vi\"><p>Control subsystem cần thiết ở mức kiến trúc hệ thống khi cần điều phối việc thực thi của các subsystem khác — tương tự, ở mức subsystem, cách một control object thông thường điều phối các object khác trong cùng một subsystem; còn điều khiển internal object hay I/O device là điều khiển ở mức object, không phải mức subsystem.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A control subsystem controls a given part of the system: it receives input and controls the objects inside it, often with a state machine. Directing other subsystems is the job of a coordinator subsystem. (Gomaa, Software Modeling and Design, chapter 13 exercises.)</p></div><div class=\"ml-vi\"><p>Control subsystem điều khiển một phần của hệ thống: nhận dữ liệu vào và điều khiển các đối tượng bên trong nó, thường bằng máy trạng thái. Điều phối các subsystem khác là việc của coordinator subsystem. (Bài tập chương 13, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1141,7 +1141,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In UML, a realization relationship between a class and an interface means the class implements (provides a concrete implementation of) the operations declared by that interface — merely calling an interface, or having no relationship to it, is not what &#39;realizes&#39; means.</p></div><div class=\"ml-vi\"><p>Trong UML, quan hệ realization giữa một class và một interface nghĩa là class đó implement (cung cấp phần cài đặt cụ thể) cho các operation được khai báo trong interface — chỉ &#39;gọi&#39; interface, hay không có quan hệ gì với nó, không phải là ý nghĩa của &#39;realize&#39;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In UML, a realization relationship between a class and an interface means the class implements (provides a concrete implementation of) the operations declared by that interface — merely calling an interface, or having no relationship to it, is not what &#39;realizes&#39; means.</p><p><strong>Note:</strong> The answer list printed in the textbook (Gomaa, chapter 14) gives a different option, which goes against the book’s own text: a component that realizes an interface provides its implementation. The marked answer follows the text.</p></div><div class=\"ml-vi\"><p>Trong UML, quan hệ realization giữa một class và một interface nghĩa là class đó implement (cung cấp phần cài đặt cụ thể) cho các operation được khai báo trong interface — chỉ &#39;gọi&#39; interface, hay không có quan hệ gì với nó, không phải là ý nghĩa của &#39;realize&#39;.</p><p><strong>Lưu ý:</strong> Bảng đáp án in trong sách (Gomaa, chương 14) chọn phương án khác, trái với chính nội dung sách: thành phần hiện thực một interface là bên cung cấp phần cài đặt. Đáp án chấm theo nội dung.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1259,9 +1259,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Good subsystem design keeps entity objects independent of any particular user interface so the same entity data can be reused across different UIs; user interface objects and entity objects are therefore normally kept in separate subsystems, unlike the other pairs, which are natural scope-of-control groupings.</p></div><div class=\"ml-vi\"><p>Thiết kế subsystem tốt giữ entity object độc lập với bất kỳ user interface cụ thể nào, để cùng dữ liệu entity có thể được tái sử dụng cho nhiều UI khác nhau; do đó user interface object và entity object thường được đặt ở các subsystem khác nhau, khác với các cặp còn lại vốn là các nhóm scope-of-control tự nhiên.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Subsystems are split by separation of concerns: a coordinator directs several state-dependent control objects, so each controller sits in its own subsystem and the coordinator in another. The other pairs often work closely together in one subsystem. (Gomaa, Software Modeling and Design, chapter 13 exercises.)</p></div><div class=\"ml-vi\"><p>Subsystem được chia theo nguyên tắc tách mối quan tâm: coordinator điều phối nhiều state-dependent control object, nên mỗi bộ điều khiển nằm ở một subsystem, coordinator nằm ở subsystem khác. Các cặp còn lại thường làm việc sát nhau trong cùng một subsystem. (Bài tập chương 13, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1355,9 +1355,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The kernel system is the smallest possible member of a software product line, consisting solely of the mandatory kernel classes/features shared by every product in the line — no optional, default, or entity-specific classes are included beyond that minimal core.</p></div><div class=\"ml-vi\"><p>Kernel system là thành viên nhỏ nhất có thể có của một software product line, chỉ gồm các kernel class/feature bắt buộc dùng chung cho mọi sản phẩm trong họ — không bao gồm thêm bất kỳ optional class, default class hay entity class nào ngoài phần lõi tối thiểu đó.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The kernel system is the smallest member of a product line: all kernel classes plus any default classes it cannot run without. Optional classes are what other members add on top. (Gomaa, Software Modeling and Design, chapter 19 exercises.)</p></div><div class=\"ml-vi\"><p>Kernel system là thành viên nhỏ nhất của dòng sản phẩm: mọi lớp kernel cộng những lớp default mà thiếu thì không chạy được. Lớp optional là phần các thành viên khác thêm vào. (Bài tập chương 19, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",

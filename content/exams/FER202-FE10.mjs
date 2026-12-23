@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Setting up Tailwind CSS requires installing the package via npm and running &lt;code&gt;npx tailwindcss init&lt;/code&gt; to generate the config file, then configuring content paths and the build pipeline. This is Tailwind 3, the version in the course; Tailwind 4 removed the init command.</p></div><div class=\"ml-vi\"><p>Thiết lập Tailwind CSS cần cài gói qua npm rồi chạy &lt;code&gt;npx tailwindcss init&lt;/code&gt; để tạo file cấu hình, sau đó khai báo đường dẫn nội dung và pipeline build. Đây là cách của Tailwind 3, bản môn học dùng; Tailwind 4 đã bỏ lệnh init.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Setting up Tailwind CSS requires installing the package via npm and running &lt;code&gt;npx tailwindcss init&lt;/code&gt; to generate the config file, then configuring content paths and the build pipeline. This is Tailwind 3, the version in the course; Tailwind 4 removed the init command.</p><p><strong>Note:</strong> No option is fully right. The real command for Tailwind 3 is <code>npm install -D tailwindcss</code>; the package <code>tailwind-css</code> in some papers is a typo. <code>npx tailwindcss init</code> only creates the config file. Papers mark either the npm or the npx option.</p></div><div class=\"ml-vi\"><p>Thiết lập Tailwind CSS cần cài gói qua npm rồi chạy &lt;code&gt;npx tailwindcss init&lt;/code&gt; để tạo file cấu hình, sau đó khai báo đường dẫn nội dung và pipeline build. Đây là cách của Tailwind 3, bản môn học dùng; Tailwind 4 đã bỏ lệnh init.</p><p><strong>Lưu ý:</strong> Không phương án nào đúng trọn vẹn. Lệnh thật với Tailwind 3 là <code>npm install -D tailwindcss</code>; tên gói <code>tailwind-css</code> ở một số đề là gõ nhầm. <code>npx tailwindcss init</code> chỉ sinh tệp cấu hình. Có đề chấm câu npm, có đề chấm câu npx.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -64,7 +64,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same as the previous question with shuffled options: &lt;code&gt;npx tailwindcss init&lt;/code&gt; generates the required Tailwind config file after installing the package locally. This is Tailwind 3, the version in the course; Tailwind 4 removed the init command.</p></div><div class=\"ml-vi\"><p>Giống câu trước nhưng đảo thứ tự đáp án: &lt;code&gt;npx tailwindcss init&lt;/code&gt; tạo ra file cấu hình Tailwind cần thiết sau khi cài gói cục bộ. Đây là cách của Tailwind 3, bản môn học dùng; Tailwind 4 đã bỏ lệnh init.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same as the previous question with shuffled options: &lt;code&gt;npx tailwindcss init&lt;/code&gt; generates the required Tailwind config file after installing the package locally. This is Tailwind 3, the version in the course; Tailwind 4 removed the init command.</p><p><strong>Note:</strong> No option is fully right. The real command for Tailwind 3 is <code>npm install -D tailwindcss</code>; the package <code>tailwind-css</code> in some papers is a typo. <code>npx tailwindcss init</code> only creates the config file. Papers mark either the npm or the npx option.</p></div><div class=\"ml-vi\"><p>Giống câu trước nhưng đảo thứ tự đáp án: &lt;code&gt;npx tailwindcss init&lt;/code&gt; tạo ra file cấu hình Tailwind cần thiết sau khi cài gói cục bộ. Đây là cách của Tailwind 3, bản môn học dùng; Tailwind 4 đã bỏ lệnh init.</p><p><strong>Lưu ý:</strong> Không phương án nào đúng trọn vẹn. Lệnh thật với Tailwind 3 là <code>npm install -D tailwindcss</code>; tên gói <code>tailwind-css</code> ở một số đề là gõ nhầm. <code>npx tailwindcss init</code> chỉ sinh tệp cấu hình. Có đề chấm câu npm, có đề chấm câu npx.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -209,7 +209,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>By loading components only when needed, Code Splitting improves the perceived load-time experience for users, letting the app become interactive faster.</p></div><div class=\"ml-vi\"><p>Bằng cách chỉ tải component khi cần, Code Splitting cải thiện trải nghiệm cảm nhận về thời gian tải, giúp ứng dụng tương tác được nhanh hơn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>By loading components only when needed, Code Splitting improves the perceived load-time experience for users, letting the app become interactive faster.</p><p><strong>Note:</strong> Papers mark this question differently. The course slides (Slot 15) say code splitting &quot;handles load-time User Experience (UX)&quot;. In theory the direct effect is a smaller first bundle, and the better load time follows from it.</p></div><div class=\"ml-vi\"><p>Bằng cách chỉ tải component khi cần, Code Splitting cải thiện trải nghiệm cảm nhận về thời gian tải, giúp ứng dụng tương tác được nhanh hơn.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Slide môn (Slot 15) ghi code splitting &quot;handle load-time User Experience (UX)&quot;. Theo lý thuyết, tác dụng trực tiếp là gói tải đầu nhỏ hơn, nhờ đó tải nhanh hơn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -545,7 +545,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>In modern React Router (v6), each route is declared as its own &lt;code&gt;&amp;lt;Route&amp;gt;&lt;/code&gt; element, and multiple &lt;code&gt;&amp;lt;Route&amp;gt;&lt;/code&gt; elements are placed together inside a wrapping &lt;code&gt;&amp;lt;Routes&amp;gt;&lt;/code&gt; component.</p></div><div class=\"ml-vi\"><p>Trong React Router hiện đại (v6), mỗi route được khai báo bằng một phần tử &lt;code&gt;&amp;lt;Route&amp;gt;&lt;/code&gt; riêng, và nhiều phần tử &lt;code&gt;&amp;lt;Route&amp;gt;&lt;/code&gt; được đặt cùng nhau bên trong component bao ngoài &lt;code&gt;&amp;lt;Routes&amp;gt;&lt;/code&gt;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In modern React Router (v6), each route is declared as its own &lt;code&gt;&amp;lt;Route&amp;gt;&lt;/code&gt; element, and multiple &lt;code&gt;&amp;lt;Route&amp;gt;&lt;/code&gt; elements are placed together inside a wrapping &lt;code&gt;&amp;lt;Routes&amp;gt;&lt;/code&gt; component.</p><p><strong>Note:</strong> Papers mark this question differently, and the wording is loose. In React Router 6 you put several <code>&lt;Route&gt;</code> elements as children of one <code>&lt;Routes&gt;</code>; they are not an array.</p></div><div class=\"ml-vi\"><p>Trong React Router hiện đại (v6), mỗi route được khai báo bằng một phần tử &lt;code&gt;&amp;lt;Route&amp;gt;&lt;/code&gt; riêng, và nhiều phần tử &lt;code&gt;&amp;lt;Route&amp;gt;&lt;/code&gt; được đặt cùng nhau bên trong component bao ngoài &lt;code&gt;&amp;lt;Routes&amp;gt;&lt;/code&gt;.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau, và cách ghi trong đề chưa chuẩn. Ở React Router 6, bạn đặt nhiều thẻ <code>&lt;Route&gt;</code> làm con của một <code>&lt;Routes&gt;</code>, chúng không phải một mảng.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -953,9 +953,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The Bootstrap 5 accordion wraps each collapsible panel in an element carrying the &lt;code&gt;.accordion-collapse.collapse&lt;/code&gt; classes; &lt;code&gt;.collapse&lt;/code&gt; is the core class that makes a panel collapsible, while &lt;code&gt;.accordion&lt;/code&gt; is only the outer container class.</p></div><div class=\"ml-vi\"><p>Accordion của Bootstrap 5 bọc mỗi panel có thể thu gọn trong một phần tử mang class &lt;code&gt;.accordion-collapse.collapse&lt;/code&gt;; &lt;code&gt;.collapse&lt;/code&gt; là class cốt lõi khiến panel có thể thu gọn/mở rộng, còn &lt;code&gt;.accordion&lt;/code&gt; chỉ là class của container bên ngoài.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The Bootstrap 5 component is the accordion, and its container takes the class <code>.accordion</code>. <code>.collapse</code> is a smaller building block that hides and shows one panel; it does not make an accordion by itself. <code>.collapsible</code> and <code>.collapse-accordion</code> are not Bootstrap classes.</p></div><div class=\"ml-vi\"><p>Thành phần này của Bootstrap 5 tên là accordion, khung bao ngoài mang lớp <code>.accordion</code>. <code>.collapse</code> là mảnh nhỏ hơn, chỉ ẩn hiện một khối, dùng riêng thì chưa thành accordion. <code>.collapsible</code> và <code>.collapse-accordion</code> không phải lớp của Bootstrap.</p></div>"
         },
         {
           "kind": "MCQ",

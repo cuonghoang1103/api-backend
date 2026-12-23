@@ -261,7 +261,7 @@ export default {
             0,
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The standard pattern for activity-to-fragment data is: the activity builds a Bundle and calls setArguments() before the fragment is attached; the fragment later reads it back with getArguments() (typically in onCreate).</p></div><div class=\"ml-vi\"><p>Mẫu chuẩn để truyền dữ liệu từ activity sang fragment là: activity tạo một Bundle và gọi setArguments() trước khi fragment được gắn vào; fragment sau đó đọc lại bằng getArguments() (thường trong onCreate).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The standard pattern for activity-to-fragment data is: the activity builds a Bundle and calls setArguments() before the fragment is attached; the fragment later reads it back with getArguments() (typically in onCreate).</p><p><strong>Note:</strong> Papers mark this question differently. Sending is done with <code>setArguments(bundle)</code>. <code>getArguments()</code> runs inside the fragment to read the data, and some papers count it too.</p></div><div class=\"ml-vi\"><p>Mẫu chuẩn để truyền dữ liệu từ activity sang fragment là: activity tạo một Bundle và gọi setArguments() trước khi fragment được gắn vào; fragment sau đó đọc lại bằng getArguments() (thường trong onCreate).</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Gửi dữ liệu là <code>setArguments(bundle)</code>. <code>getArguments()</code> chạy trong fragment để đọc ra, một số đề tính cả ý này.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -765,7 +765,7 @@ export default {
             0,
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In Retrofit you can either hard-code a static query string directly in the endpoint URL of the @GET annotation, or add a method parameter annotated with @Query to supply it dynamically.</p></div><div class=\"ml-vi\"><p>Trong Retrofit bạn có thể viết cứng chuỗi query trực tiếp trong URL endpoint của annotation @GET, hoặc thêm một tham số hàm được đánh dấu @Query để cung cấp giá trị động.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In Retrofit you can either hard-code a static query string directly in the endpoint URL of the @GET annotation, or add a method parameter annotated with @Query to supply it dynamically.</p><p><strong>Note:</strong> Papers mark this question differently. Retrofit accepts both ways: a parameter with <code>@Query</code>, or a fixed query written in the URL of <code>@GET</code>. When only one answer is allowed, choose <code>@Query</code>.</p></div><div class=\"ml-vi\"><p>Trong Retrofit bạn có thể viết cứng chuỗi query trực tiếp trong URL endpoint của annotation @GET, hoặc thêm một tham số hàm được đánh dấu @Query để cung cấp giá trị động.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Retrofit nhận cả hai cách: tham số có <code>@Query</code>, hoặc ghi query cố định ngay trong URL của <code>@GET</code>. Khi chỉ được chọn một, hãy chọn <code>@Query</code>.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -889,7 +889,7 @@ export default {
             0,
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Notification channels let users group and control notification behavior per category, and any notification shown must belong to a channel (appearing in the status bar). Channels were introduced in Android 8.0 Oreo (API 26), not available on API 24 and below, and are exposed via NotificationCompat in the support/AndroidX library.</p></div><div class=\"ml-vi\"><p>Notification channel cho phép người dùng nhóm và kiểm soát hành vi thông báo theo từng danh mục, và mọi thông báo hiển thị phải thuộc về một channel (xuất hiện trên status bar). Channel được giới thiệu từ Android 8.0 Oreo (API 26), không có trên API 24 trở xuống, và được cung cấp qua NotificationCompat trong thư viện support/AndroidX.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Notification channels let users group and control notification behavior per category, and any notification shown must belong to a channel (appearing in the status bar). Channels were introduced in Android 8.0 Oreo (API 26), not available on API 24 and below, and are exposed via NotificationCompat in the support/AndroidX library.</p><p><strong>Note:</strong> Papers mark this question differently. The paper asks for two answers. The best supported pair is: channels group notifications so that the user can control them, and channels are not available in the old Support Library.</p></div><div class=\"ml-vi\"><p>Notification channel cho phép người dùng nhóm và kiểm soát hành vi thông báo theo từng danh mục, và mọi thông báo hiển thị phải thuộc về một channel (xuất hiện trên status bar). Channel được giới thiệu từ Android 8.0 Oreo (API 26), không có trên API 24 trở xuống, và được cung cấp qua NotificationCompat trong thư viện support/AndroidX.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Đề yêu cầu chọn hai đáp án. Cặp có căn cứ nhất là: channel gom nhóm thông báo để người dùng tự điều chỉnh, và channel chưa có trong Support Library cũ.</p></div>"
         },
         {
           "kind": "MCQ",

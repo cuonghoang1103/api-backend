@@ -42,7 +42,7 @@ export default {
             2,
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Room&#39;s core building blocks are Entity (table), DAO (data access object), and Database/Repository layer built on top. DatabaseHelper is the pre-Room SQLiteOpenHelper pattern, not part of Room.</p></div><div class=\"ml-vi\"><p>Ba thành phần cốt lõi của Room là Entity (bảng), DAO (đối tượng truy cập dữ liệu) và Repository (lớp bọc quanh Room). DatabaseHelper là mẫu SQLiteOpenHelper thời trước Room, không thuộc Room.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Room&#39;s core building blocks are Entity (table), DAO (data access object), and Database/Repository layer built on top. DatabaseHelper is the pre-Room SQLiteOpenHelper pattern, not part of Room.</p><p><strong>Note:</strong> The question itself is flawed. The third part of Room is Database, but this paper has no such option and offers Repository instead. Repository is a pattern you write on top of Room. Remember the three parts as Entity, DAO and Database.</p></div><div class=\"ml-vi\"><p>Ba thành phần cốt lõi của Room là Entity (bảng), DAO (đối tượng truy cập dữ liệu) và Repository (lớp bọc quanh Room). DatabaseHelper là mẫu SQLiteOpenHelper thời trước Room, không thuộc Room.</p><p><strong>Lưu ý:</strong> Bản thân đề có lỗi. Phần thứ ba của Room là Database, nhưng đề này không có phương án đó mà để Repository. Repository là lớp bạn tự viết bên trên Room. Hãy nhớ ba phần là Entity, DAO và Database.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -217,7 +217,7 @@ export default {
             1,
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Official docs: IntentService &#39;handles asynchronous requests (expressed as Intents) on demand&#39; — it processes intents on a worker thread. Option A describes Activity, D describes BroadcastReceiver.</p></div><div class=\"ml-vi\"><p>Theo tài liệu chính thức: IntentService &#39;xử lý các yêu cầu bất đồng bộ (được biểu diễn dưới dạng Intent) theo nhu cầu&#39; — nó xử lý các intent trên một worker thread. Đáp án A mô tả Activity, D mô tả BroadcastReceiver.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Official docs: IntentService &#39;handles asynchronous requests (expressed as Intents) on demand&#39; — it processes intents on a worker thread. Option A describes Activity, D describes BroadcastReceiver.</p><p><strong>Note:</strong> Papers mark this question differently. The Android documentation says IntentService handles asynchronous requests, expressed as Intents, on demand. Some papers therefore count both &quot;handles asynchronous requests&quot; and &quot;expresses requests as intents&quot;.</p></div><div class=\"ml-vi\"><p>Theo tài liệu chính thức: IntentService &#39;xử lý các yêu cầu bất đồng bộ (được biểu diễn dưới dạng Intent) theo nhu cầu&#39; — nó xử lý các intent trên một worker thread. Đáp án A mô tả Activity, D mô tả BroadcastReceiver.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Tài liệu Android ghi IntentService xử lý yêu cầu bất đồng bộ, được biểu diễn bằng Intent, theo nhu cầu. Vì vậy có đề tính cả hai ý &quot;xử lý yêu cầu bất đồng bộ&quot; và &quot;biểu diễn yêu cầu bằng intent&quot;.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -884,7 +884,7 @@ export default {
             0,
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The activity packs data into a Bundle and calls fragment.setArguments(bundle) before adding the fragment; the fragment later reads it back via getArguments(). Option C describes fragment-to-activity communication, and D is unrelated.</p></div><div class=\"ml-vi\"><p>Activity đóng gói dữ liệu vào một Bundle rồi gọi fragment.setArguments(bundle) trước khi thêm fragment; fragment sau đó đọc lại bằng getArguments(). Đáp án C mô tả chiều giao tiếp fragment gửi cho activity, còn D không liên quan.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The activity packs data into a Bundle and calls fragment.setArguments(bundle) before adding the fragment; the fragment later reads it back via getArguments(). Option C describes fragment-to-activity communication, and D is unrelated.</p><p><strong>Note:</strong> Papers mark this question differently. Sending is done with <code>setArguments(bundle)</code>. <code>getArguments()</code> runs inside the fragment to read the data, and some papers count it too.</p></div><div class=\"ml-vi\"><p>Activity đóng gói dữ liệu vào một Bundle rồi gọi fragment.setArguments(bundle) trước khi thêm fragment; fragment sau đó đọc lại bằng getArguments(). Đáp án C mô tả chiều giao tiếp fragment gửi cho activity, còn D không liên quan.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Gửi dữ liệu là <code>setArguments(bundle)</code>. <code>getArguments()</code> chạy trong fragment để đọc ra, một số đề tính cả ý này.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1324,7 +1324,7 @@ export default {
             0,
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Retrofit supports dynamic query parameters via the @Query annotation on a method parameter, and static queries can simply be included directly in the @GET(&quot;path?query=value&quot;) URL string. There is no Query class or addQuery() builder method.</p></div><div class=\"ml-vi\"><p>Retrofit hỗ trợ tham số query động thông qua annotation @Query trên tham số của hàm, còn query tĩnh có thể được ghi thẳng trong chuỗi URL của @GET(&quot;path?query=value&quot;). Không có lớp Query hay phương thức addQuery() trong builder.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Retrofit supports dynamic query parameters via the @Query annotation on a method parameter, and static queries can simply be included directly in the @GET(&quot;path?query=value&quot;) URL string. There is no Query class or addQuery() builder method.</p><p><strong>Note:</strong> Papers mark this question differently. Retrofit accepts both ways: a parameter with <code>@Query</code>, or a fixed query written in the URL of <code>@GET</code>. When only one answer is allowed, choose <code>@Query</code>.</p></div><div class=\"ml-vi\"><p>Retrofit hỗ trợ tham số query động thông qua annotation @Query trên tham số của hàm, còn query tĩnh có thể được ghi thẳng trong chuỗi URL của @GET(&quot;path?query=value&quot;). Không có lớp Query hay phương thức addQuery() trong builder.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Retrofit nhận cả hai cách: tham số có <code>@Query</code>, hoặc ghi query cố định ngay trong URL của <code>@GET</code>. Khi chỉ được chọn một, hãy chọn <code>@Query</code>.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1474,7 +1474,7 @@ export default {
             1,
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Notification channels let users group and control notification behavior per category — introduced in Android 8.0 Oreo (API 26), NOT available on API 24/Nougat or lower, and (per the official docs at the time) not yet supported in the Android Support Library.</p></div><div class=\"ml-vi\"><p>Notification channels cho phép nhóm và kiểm soát hành vi thông báo theo từng loại — được giới thiệu từ Android 8.0 Oreo (API 26), KHÔNG có trên API 24/Nougat trở xuống, và (theo tài liệu chính thức thời điểm đó) chưa được hỗ trợ trong Android Support Library.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Notification channels let users group and control notification behavior per category — introduced in Android 8.0 Oreo (API 26), NOT available on API 24/Nougat or lower, and (per the official docs at the time) not yet supported in the Android Support Library.</p><p><strong>Note:</strong> Papers mark this question differently. The paper asks for two answers. The best supported pair is: channels group notifications so that the user can control them, and channels are not available in the old Support Library.</p></div><div class=\"ml-vi\"><p>Notification channels cho phép nhóm và kiểm soát hành vi thông báo theo từng loại — được giới thiệu từ Android 8.0 Oreo (API 26), KHÔNG có trên API 24/Nougat trở xuống, và (theo tài liệu chính thức thời điểm đó) chưa được hỗ trợ trong Android Support Library.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Đề yêu cầu chọn hai đáp án. Cặp có căn cứ nhất là: channel gom nhóm thông báo để người dùng tự điều chỉnh, và channel chưa có trong Support Library cũ.</p></div>"
         },
         {
           "kind": "MCQ",

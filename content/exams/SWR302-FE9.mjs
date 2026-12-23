@@ -161,9 +161,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Defining the product vision and project scope happens before elicitation, when business requirements are established in the vision and scope document. Interviews, observation and modeling the application environment are elicitation activities.</p></div><div class=\"ml-vi\"><p>Việc xác định tầm nhìn sản phẩm và phạm vi dự án diễn ra TRƯỚC khi khai thác, khi lập tài liệu Vision &amp; Scope. Phỏng vấn, quan sát và mô hình hóa môi trường ứng dụng đều là hoạt động khai thác.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Modeling the application environment is an analysis activity in the course slides. Defining vision and scope, holding interviews and observing users at work are all listed under elicitation.</p></div><div class=\"ml-vi\"><p>Theo slide môn, mô hình hoá môi trường ứng dụng thuộc phần phân tích (analysis). Xác định tầm nhìn và phạm vi, phỏng vấn, quan sát người dùng làm việc đều nằm trong phần khơi gợi yêu cầu (elicitation).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -939,9 +939,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A, B and C are the textbook description of validation. D describes an outcome of building the solution, not what validation itself is - validation only assesses the requirements; it does not build anything.</p></div><div class=\"ml-vi\"><p>A, B, C là mô tả trong giáo trình về thẩm định. D nói về kết quả của việc xây dựng giải pháp, không phải bản chất của thẩm định - thẩm định chỉ đánh giá yêu cầu, không tự xây dựng gì.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Checking that requirements have the desired properties of high-quality requirements is verification: &quot;did we write them right?&quot;. Validation asks &quot;are they the right requirements?&quot;, tracing back to business objectives so that teams build the correct solution. (Wiegers &amp; Beatty, Software Requirements 3e, chapter 17.)</p></div><div class=\"ml-vi\"><p>Kiểm xem yêu cầu có đủ các tính chất của một yêu cầu tốt là verification: &quot;viết có đúng cách không?&quot;. Validation hỏi &quot;có đúng là yêu cầu cần không?&quot;, lần về mục tiêu kinh doanh để nhóm làm ra đúng giải pháp. (Wiegers &amp; Beatty, Software Requirements 3e, chương 17.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1253,7 +1253,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Certification is a classic tracing benefit: trace data proves to a certifying body that every regulatory/safety requirement was implemented and verified. Option D is self-contradictory (a requirement that fails to trace up is an orphan, not a missing one).</p></div><div class=\"ml-vi\"><p>Chứng nhận là lợi ích kinh điển của truy vết: dữ liệu truy vết chứng minh với cơ quan chứng nhận rằng mọi yêu cầu pháp lý/an toàn đã được hiện thực và kiểm chứng. Phương án D tự mâu thuẫn (yêu cầu không truy ngược lên được là yêu cầu &quot;mồ côi&quot;, không phải yêu cầu &quot;bị thiếu&quot;).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Certification is a classic tracing benefit: trace data proves to a certifying body that every regulatory/safety requirement was implemented and verified. Option D is self-contradictory (a requirement that fails to trace up is an orphan, not a missing one).</p><p><strong>Note:</strong> Papers mark this question differently, and no option matches the book word for word. In the book, a requirement that traces to no business requirement is an extra one (gold plating), not a missing one. Tracing helps certification, but it does not prove that the implementation is correct.</p></div><div class=\"ml-vi\"><p>Chứng nhận là lợi ích kinh điển của truy vết: dữ liệu truy vết chứng minh với cơ quan chứng nhận rằng mọi yêu cầu pháp lý/an toàn đã được hiện thực và kiểm chứng. Phương án D tự mâu thuẫn (yêu cầu không truy ngược lên được là yêu cầu &quot;mồ côi&quot;, không phải yêu cầu &quot;bị thiếu&quot;).</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau, và không phương án nào khớp nguyên văn sách. Theo sách, yêu cầu không lần được về business requirement là yêu cầu thừa (gold plating), không phải yêu cầu thiếu. Truy vết giúp việc chứng nhận nhưng không chứng minh phần cài đặt là đúng.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -584,9 +584,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>In COMET, a coordinator object is a control object that decides which entity objects to interact with (coordinating actions among them), without itself having complex state-dependent behavior driven by a statechart (that describes a state-dependent control object instead).</p></div><div class=\"ml-vi\"><p>Trong COMET, coordinator object là một control object quyết định tương tác với entity object nào (điều phối hành động giữa chúng), bản thân nó không có hành vi phức tạp phụ thuộc trạng thái theo statechart (đó là mô tả của state-dependent control object).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A coordinator object is an overall decision maker that decides the order of work for other objects, without a state machine. An object that decides by a state machine is a state-dependent control object. (Gomaa, Software Modeling and Design, chapter 8 exercises.)</p></div><div class=\"ml-vi\"><p>Coordinator object là đối tượng ra quyết định chung, sắp thứ tự việc cho các đối tượng khác mà không cần máy trạng thái. Đối tượng quyết định theo máy trạng thái là state-dependent control object. (Bài tập chương 8, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1328,9 +1328,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In Gomaa&#39;s SPL engineering, a feature group is a group of optional (variable) features subject to a particular constraint on their usage in a product line member, such as &quot;exactly one of&quot;, &quot;at least one of&quot;, or &quot;zero or one of&quot;.</p></div><div class=\"ml-vi\"><p>Trong kỹ nghệ SPL của Gomaa, feature group là một nhóm các tính năng tuỳ chọn (biến đổi) chịu ràng buộc nhất định về cách sử dụng của chúng trong một thành viên của dòng sản phẩm, ví dụ như &quot;chỉ đúng một trong&quot;, &quot;ít nhất một trong&quot;, hoặc &quot;không hoặc một trong&quot;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A feature group is a group of features with a constraint on how a member may use them, such as &quot;exactly one of&quot; or &quot;at least one of&quot;. The group may hold default or alternative features, so the word &quot;optional&quot; makes the other option too narrow. (Gomaa, Software Modeling and Design, chapter 19 exercises.)</p></div><div class=\"ml-vi\"><p>Feature group là nhóm tính năng có ràng buộc về cách một thành viên được dùng chúng, ví dụ &quot;đúng một trong số này&quot; hay &quot;ít nhất một&quot;. Nhóm có thể chứa cả tính năng default hoặc alternative, nên thêm chữ &quot;optional&quot; là quá hẹp. (Bài tập chương 19, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",

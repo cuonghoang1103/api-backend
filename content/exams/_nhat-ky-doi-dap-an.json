@@ -1,0 +1,1205 @@
+{
+ "ghiChu": "Mỗi lần đổi đáp án ghi một dòng để quay lại được. cau đếm từ 1, cu và moi là chỉ số phương án đếm từ 0.",
+ "doi": [
+  {
+   "ngay": "2026-12-23",
+   "tep": "FER202-FE10.mjs",
+   "de": "FE10-SP2024-RE",
+   "cau": 39,
+   "dong": 5,
+   "cu": [2],
+   "moi": [1],
+   "nguon": "getbootstrap.com, Accordion; slide môn Slot4,5 trang 36"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "FER202-FE4.mjs",
+   "de": "FE4-SU2024",
+   "cau": 47,
+   "dong": 5,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "getbootstrap.com, Accordion; slide môn Slot4,5 trang 36"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "FER202-FE5.mjs",
+   "de": "FE5-FA2024",
+   "cau": 12,
+   "dong": 6,
+   "cu": [0],
+   "moi": [2],
+   "nguon": "legacy.reactjs.org, Typechecking With PropTypes: \"a warning will be shown in the JavaScript console\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "FER202-FE6.mjs",
+   "de": "FE6-SU25-RE",
+   "cau": 11,
+   "dong": 6,
+   "cu": [0],
+   "moi": [2],
+   "nguon": "legacy.reactjs.org, Typechecking With PropTypes: \"a warning will be shown in the JavaScript console\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "FER202-FE9.mjs",
+   "de": "FE9-SU2024-B5",
+   "cau": 12,
+   "dong": 6,
+   "cu": [0],
+   "moi": [2],
+   "nguon": "legacy.reactjs.org, Typechecking With PropTypes: \"a warning will be shown in the JavaScript console\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "JPD123-D19.mjs",
+   "de": "D19",
+   "cau": 23,
+   "dong": 8,
+   "cu": [1],
+   "moi": [0],
+   "nguon": "ảnh đề: B trả lời いいえ nên câu hỏi là câu có/không"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "JPD123-D41.mjs",
+   "de": "D41",
+   "cau": 21,
+   "dong": 9,
+   "cu": [1],
+   "moi": [3],
+   "nguon": "ảnh đề: もう…ましたか, phủ định là いいえ、まだです"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRM392-FE10.mjs",
+   "de": "FE10",
+   "cau": 22,
+   "dong": 10,
+   "cu": [1],
+   "moi": [0,1,3],
+   "nguon": "developer.android.com, Intents and Intent Filters: component, action, data, category, extras, flags; URL không phải một mục"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRM392-FE4.mjs",
+   "de": "FE4",
+   "cau": 14,
+   "dong": 10,
+   "cu": [2],
+   "moi": [0,1,3],
+   "nguon": "developer.android.com, Intents and Intent Filters: component, action, data, category, extras, flags; URL không phải một mục"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRM392-FE10.mjs",
+   "de": "FE10",
+   "cau": 25,
+   "dong": 11,
+   "cu": [0],
+   "moi": [0,3],
+   "nguon": "slide môn, 10.DisplayImage_Menu trang 6: Picasso, Glide. Volley cũng tải được ảnh (ImageRequest, NetworkImageView)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRM392-FE4.mjs",
+   "de": "FE4",
+   "cau": 20,
+   "dong": 11,
+   "cu": [0],
+   "moi": [0,3],
+   "nguon": "slide môn, 10.DisplayImage_Menu trang 6: Picasso, Glide. Volley cũng tải được ảnh (ImageRequest, NetworkImageView)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRM392-FE10.mjs",
+   "de": "FE10",
+   "cau": 40,
+   "dong": 15,
+   "cu": [1],
+   "moi": [1,3],
+   "nguon": "developer.android.com, Broadcasts: sendOrderedBroadcast và sendBroadcast (Normal Broadcast)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRM392-FE10.mjs",
+   "de": "FE10",
+   "cau": 43,
+   "dong": 16,
+   "cu": [2],
+   "moi": [0,1,2],
+   "nguon": "slide môn 22.AndroidArchitecture"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRM392-FE10.mjs",
+   "de": "FE10",
+   "cau": 44,
+   "dong": 17,
+   "cu": [1],
+   "moi": [0,1],
+   "nguon": "slide môn 22.AndroidArchitecture trang 21: dễ bảo trì, dễ viết unit test; 'clarifies the structure' nên 'easier to understand' cũng có thể được tính"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRM392-FE10.mjs",
+   "de": "FE10",
+   "cau": 45,
+   "dong": 18,
+   "cu": [1],
+   "moi": [0,1],
+   "nguon": "slide môn 13.DataStorage trang 9 và 14: chỉ external storage phải xin quyền"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRM392-FE4.mjs",
+   "de": "FE4",
+   "cau": 24,
+   "dong": 18,
+   "cu": [1],
+   "moi": [0,1],
+   "nguon": "slide môn 13.DataStorage trang 9 và 14: chỉ external storage phải xin quyền"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRM392-FE4.mjs",
+   "de": "FE4",
+   "cau": 48,
+   "dong": 21,
+   "cu": [2],
+   "moi": [1,2],
+   "nguon": "developer.android.com, Android NDK: viết một phần app bằng C/C++"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRM392-FE4.mjs",
+   "de": "FE4",
+   "cau": 18,
+   "dong": 22,
+   "cu": [2],
+   "moi": [0,2],
+   "nguon": "slide môn 9.RecyclerView trang 7"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRM392-FE4.mjs",
+   "de": "FE4",
+   "cau": 44,
+   "dong": 24,
+   "cu": [0],
+   "moi": [0,1],
+   "nguon": "slide môn 21.BroadcastReceiver trang 16; ảnh đề ghi Choose 2 answers"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE3.mjs",
+   "de": "FE3-FA25-RE",
+   "cau": 9,
+   "dong": 26,
+   "cu": [1,2,3],
+   "moi": [0,1,2],
+   "nguon": "slide môn, CHAPTER_4 trang 5 (Lead đi với validation, Facilitate đi với prioritization)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE4.mjs",
+   "de": "FE4-FA25-FE",
+   "cau": 9,
+   "dong": 26,
+   "cu": [1,2,3],
+   "moi": [0,1,2],
+   "nguon": "slide môn, CHAPTER_4 trang 5 (Lead đi với validation, Facilitate đi với prioritization)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE10.mjs",
+   "de": "FE10-FA2024-B5-FE",
+   "cau": 27,
+   "dong": 27,
+   "cu": [3],
+   "moi": [1],
+   "nguon": "Wiegers & Beatty, Software Requirements 3e, đã mở bản chữ của sách: ch.17, \"Verifying requirements to ensure that they have all the desired properties…\" là verification"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE23.mjs",
+   "de": "FE23-FA2024-FE",
+   "cau": 32,
+   "dong": 27,
+   "cu": [3],
+   "moi": [1],
+   "nguon": "Wiegers & Beatty, Software Requirements 3e, đã mở bản chữ của sách: ch.17, \"Verifying requirements to ensure that they have all the desired properties…\" là verification"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE9.mjs",
+   "de": "FE9-SU2024-FE",
+   "cau": 37,
+   "dong": 27,
+   "cu": [3],
+   "moi": [1],
+   "nguon": "Wiegers & Beatty, Software Requirements 3e, đã mở bản chữ của sách: ch.17, \"Verifying requirements to ensure that they have all the desired properties…\" là verification"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE6.mjs",
+   "de": "FE6-SU25-RE",
+   "cau": 4,
+   "dong": 29,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Wiegers & Beatty, Software Requirements 3e, đã mở bản chữ của sách: ch.2, \"Some stakeholders are not customers, such as legal staff…\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE11.mjs",
+   "de": "FE11-SP2025-RE",
+   "cau": 5,
+   "dong": 30,
+   "cu": [0],
+   "moi": [3],
+   "nguon": "slide môn, CHAPTER_3 trang 7 và 8: thuộc phần phân tích"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE9.mjs",
+   "de": "FE9-SU2024-FE",
+   "cau": 6,
+   "dong": 30,
+   "cu": [0],
+   "moi": [3],
+   "nguon": "slide môn, CHAPTER_3 trang 7 và 8: thuộc phần phân tích"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE4.mjs",
+   "de": "FE4-FA25-FE",
+   "cau": 8,
+   "dong": 31,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Wiegers & Beatty, Software Requirements 3e, đã mở bản chữ của sách: ch.4, \"the project manager takes the lead in communicating project information\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE13.mjs",
+   "de": "FE13-SP2023-FE",
+   "cau": 8,
+   "dong": 32,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Wiegers & Beatty, Software Requirements 3e, đã mở bản chữ của sách: ch.1, \"synonymous with quality attributes, but that is overly restrictive\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE14.mjs",
+   "de": "FE14-SUM23-Slot2",
+   "cau": 48,
+   "dong": 32,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Wiegers & Beatty, Software Requirements 3e, đã mở bản chữ của sách: ch.1, \"synonymous with quality attributes, but that is overly restrictive\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE20.mjs",
+   "de": "FE20-SP2024-RE",
+   "cau": 5,
+   "dong": 32,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Wiegers & Beatty, Software Requirements 3e, đã mở bản chữ của sách: ch.1, \"synonymous with quality attributes, but that is overly restrictive\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE26.mjs",
+   "de": "FE26-FA2022-FE",
+   "cau": 11,
+   "dong": 33,
+   "cu": [1],
+   "moi": [0],
+   "nguon": "slide môn, CHAPTER_6 trang 13, Table 6-3"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE18.mjs",
+   "de": "FE18-FA2023-RE",
+   "cau": 14,
+   "dong": 34,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Wiegers & Beatty, Software Requirements 3e, đã mở bản chữ của sách: ch.5, đoạn mở mục 1 \"The business requirements describe the primary benefits…\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE14.mjs",
+   "de": "FE14-SUM23-Slot2",
+   "cau": 22,
+   "dong": 35,
+   "cu": [2],
+   "moi": [3],
+   "nguon": "Wiegers & Beatty, Software Requirements 3e, đã mở bản chữ của sách: ch.32, mục Requirements specification"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE14.mjs",
+   "de": "FE14-SUM23-Slot2",
+   "cau": 52,
+   "dong": 36,
+   "cu": [1],
+   "moi": [0],
+   "nguon": "slide môn, CHAPTER_6 trang 13, Table 6-3"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE26.mjs",
+   "de": "FE26-FA2022-FE",
+   "cau": 18,
+   "dong": 37,
+   "cu": [0],
+   "moi": [2],
+   "nguon": "Wiegers & Beatty, Software Requirements 3e, đã mở bản chữ của sách: \"Small projects typically spend 15 to 18 percent\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE15.mjs",
+   "de": "FE15-SUM23-2ndFE",
+   "cau": 19,
+   "dong": 38,
+   "cu": [1],
+   "moi": [0],
+   "nguon": "slide môn, CHAPTER_6 trang 13, Table 6-3"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE20.mjs",
+   "de": "FE20-SP2024-RE",
+   "cau": 39,
+   "dong": 40,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Wiegers & Beatty, Software Requirements 3e, đã mở bản chữ của sách: ch.18, \"written at a low level of abstraction\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE24.mjs",
+   "de": "FE24-FA2024-RE",
+   "cau": 38,
+   "dong": 42,
+   "cu": [3],
+   "moi": [1],
+   "nguon": "Wiegers & Beatty, Software Requirements 3e, đã mở bản chữ của sách: ch.28, sách ghi \"dynamic backlog\", đề đổi thành \"specific backlog\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE8.mjs",
+   "de": "FE8-SU2024-B5-FE",
+   "cau": 47,
+   "dong": 42,
+   "cu": [2],
+   "moi": [1],
+   "nguon": "Wiegers & Beatty, Software Requirements 3e, đã mở bản chữ của sách: ch.28, sách ghi \"dynamic backlog\", đề đổi thành \"specific backlog\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE7.mjs",
+   "de": "FE7-SU25-Final",
+   "cau": 23,
+   "dong": 43,
+   "cu": [2],
+   "moi": [0],
+   "nguon": "Wiegers & Beatty, Software Requirements 3e, đã mở bản chữ của sách: ch.8, hình 8-6: Pay a Bill include Write a Check"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWR302-FE8.mjs",
+   "de": "FE8-SU2024-B5-FE",
+   "cau": 16,
+   "dong": 43,
+   "cu": [1],
+   "moi": [0],
+   "nguon": "Wiegers & Beatty, Software Requirements 3e, đã mở bản chữ của sách: ch.8, hình 8-6: Pay a Bill include Write a Check"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWT301-FE17.mjs",
+   "de": "FE17-FA2023-FE",
+   "cau": 2,
+   "dong": 48,
+   "cu": [3],
+   "moi": [1],
+   "nguon": "slide SWT5 trang 68, 69"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWT301-FE18.mjs",
+   "de": "FE18-FA2023-RE",
+   "cau": 21,
+   "dong": 51,
+   "cu": [0],
+   "moi": [2],
+   "nguon": "slide SWR302 CHAPTER_1 trang 4: 82% công sửa lỗi là do yêu cầu; slide SWT3 trang 17"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWT301-FE22.mjs",
+   "de": "FE22-SU2024-FE",
+   "cau": 18,
+   "dong": 53,
+   "cu": [1],
+   "moi": [2],
+   "nguon": "slide môn, SWT2_tim trang 98 và 100: khi phần mềm đổi hoặc môi trường đổi"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWT301-FE3.mjs",
+   "de": "FE3-FA25-RE",
+   "cau": 39,
+   "dong": 53,
+   "cu": [1],
+   "moi": [2],
+   "nguon": "slide môn, SWT2_tim trang 98 và 100: khi phần mềm đổi hoặc môi trường đổi"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWT301-FE4.mjs",
+   "de": "FE4-SP2024-RE",
+   "cau": 28,
+   "dong": 54,
+   "cu": [1],
+   "moi": [3],
+   "nguon": "tự tính: 80% của 40 là 32; ba giá trị cùng một lớp 32 tới 40"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWT301-FE9.mjs",
+   "de": "FE9-FA2024-FE",
+   "cau": 20,
+   "dong": 55,
+   "cu": [2],
+   "moi": [1],
+   "nguon": "slide môn, SWT1_tim trang 86: Effective = Finds faults"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE1.mjs",
+   "de": "FE1",
+   "cau": 4,
+   "dong": 56,
+   "cu": [1],
+   "moi": [3],
+   "nguon": "Gomaa, bài tập chương 12 câu 4, bảng đáp án in: (d)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE10.mjs",
+   "de": "FE10",
+   "cau": 31,
+   "dong": 56,
+   "cu": [1],
+   "moi": [3],
+   "nguon": "Gomaa, bài tập chương 12 câu 4, bảng đáp án in: (d)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE20.mjs",
+   "de": "FE20",
+   "cau": 3,
+   "dong": 56,
+   "cu": [1],
+   "moi": [3],
+   "nguon": "Gomaa, bài tập chương 12 câu 4, bảng đáp án in: (d)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE1.mjs",
+   "de": "FE1",
+   "cau": 6,
+   "dong": 57,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 19 câu 9, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE12.mjs",
+   "de": "FE12",
+   "cau": 57,
+   "dong": 57,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 19 câu 9, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE16.mjs",
+   "de": "FE16",
+   "cau": 47,
+   "dong": 57,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 19 câu 9, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE19.mjs",
+   "de": "FE19",
+   "cau": 55,
+   "dong": 57,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 19 câu 9, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE20.mjs",
+   "de": "FE20",
+   "cau": 56,
+   "dong": 57,
+   "cu": [1],
+   "moi": [2],
+   "nguon": "Gomaa, bài tập chương 19 câu 9, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE5.mjs",
+   "de": "FE5",
+   "cau": 56,
+   "dong": 57,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 19 câu 9, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE1.mjs",
+   "de": "FE1",
+   "cau": 13,
+   "dong": 58,
+   "cu": [1],
+   "moi": [3],
+   "nguon": "Gomaa, bài tập chương 1 câu 6, bảng đáp án in: (d)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE20.mjs",
+   "de": "FE20",
+   "cau": 9,
+   "dong": 58,
+   "cu": [0],
+   "moi": [3],
+   "nguon": "Gomaa, bài tập chương 1 câu 6, bảng đáp án in: (d)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE1.mjs",
+   "de": "FE1",
+   "cau": 23,
+   "dong": 59,
+   "cu": [3],
+   "moi": [2],
+   "nguon": "Gomaa, bài tập chương 8 câu 4, bảng đáp án in: (c)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE3.mjs",
+   "de": "FE3",
+   "cau": 22,
+   "dong": 59,
+   "cu": [3],
+   "moi": [2],
+   "nguon": "Gomaa, bài tập chương 8 câu 4, bảng đáp án in: (c)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE8.mjs",
+   "de": "FE8",
+   "cau": 24,
+   "dong": 59,
+   "cu": [3],
+   "moi": [2],
+   "nguon": "Gomaa, bài tập chương 8 câu 4, bảng đáp án in: (c)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE1.mjs",
+   "de": "FE1",
+   "cau": 34,
+   "dong": 60,
+   "cu": [1],
+   "moi": [2],
+   "nguon": "Gomaa, bài tập chương 4 câu 7, bảng đáp án in: (c)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE2.mjs",
+   "de": "FE2",
+   "cau": 42,
+   "dong": 60,
+   "cu": [3],
+   "moi": [0],
+   "nguon": "Gomaa, bài tập chương 4 câu 7, bảng đáp án in: (c)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE21.mjs",
+   "de": "FE21",
+   "cau": 58,
+   "dong": 60,
+   "cu": [1],
+   "moi": [2],
+   "nguon": "Gomaa, bài tập chương 4 câu 7, bảng đáp án in: (c)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE1.mjs",
+   "de": "FE1",
+   "cau": 35,
+   "dong": 61,
+   "cu": [0],
+   "moi": [2],
+   "nguon": "Gomaa, bài tập chương 3 câu 1, bảng đáp án in: (c)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE21.mjs",
+   "de": "FE21",
+   "cau": 33,
+   "dong": 61,
+   "cu": [0],
+   "moi": [2],
+   "nguon": "Gomaa, bài tập chương 3 câu 1, bảng đáp án in: (c)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE1.mjs",
+   "de": "FE1",
+   "cau": 38,
+   "dong": 62,
+   "cu": [2],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 11 câu 5, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE10.mjs",
+   "de": "FE10",
+   "cau": 24,
+   "dong": 62,
+   "cu": [2],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 11 câu 5, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE21.mjs",
+   "de": "FE21",
+   "cau": 60,
+   "dong": 62,
+   "cu": [2],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 11 câu 5, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE1.mjs",
+   "de": "FE1",
+   "cau": 41,
+   "dong": 63,
+   "cu": [3],
+   "moi": [0],
+   "nguon": "Gomaa, bài tập chương 13 câu 10, bảng đáp án in: (a)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE11.mjs",
+   "de": "FE11",
+   "cau": 38,
+   "dong": 63,
+   "cu": [3],
+   "moi": [0],
+   "nguon": "Gomaa, bài tập chương 13 câu 10, bảng đáp án in: (a)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE12.mjs",
+   "de": "FE12",
+   "cau": 37,
+   "dong": 63,
+   "cu": [3],
+   "moi": [0],
+   "nguon": "Gomaa, bài tập chương 13 câu 10, bảng đáp án in: (a)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE16.mjs",
+   "de": "FE16",
+   "cau": 30,
+   "dong": 63,
+   "cu": [3],
+   "moi": [0],
+   "nguon": "Gomaa, bài tập chương 13 câu 10, bảng đáp án in: (a)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE20.mjs",
+   "de": "FE20",
+   "cau": 43,
+   "dong": 63,
+   "cu": [3],
+   "moi": [0],
+   "nguon": "Gomaa, bài tập chương 13 câu 10, bảng đáp án in: (a)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE3.mjs",
+   "de": "FE3",
+   "cau": 37,
+   "dong": 63,
+   "cu": [3],
+   "moi": [0],
+   "nguon": "Gomaa, bài tập chương 13 câu 10, bảng đáp án in: (a)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE1.mjs",
+   "de": "FE1",
+   "cau": 58,
+   "dong": 65,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 1 câu 1, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE2.mjs",
+   "de": "FE2",
+   "cau": 41,
+   "dong": 65,
+   "cu": [1],
+   "moi": [0],
+   "nguon": "Gomaa, bài tập chương 1 câu 1, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE21.mjs",
+   "de": "FE21",
+   "cau": 19,
+   "dong": 65,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 1 câu 1, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE10.mjs",
+   "de": "FE10",
+   "cau": 26,
+   "dong": 65,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 1 câu 1, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE12.mjs",
+   "de": "FE12",
+   "cau": 12,
+   "dong": 65,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 1 câu 1, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-PT3.mjs",
+   "de": "PT3",
+   "cau": 21,
+   "dong": 65,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 1 câu 1, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE10.mjs",
+   "de": "FE10",
+   "cau": 6,
+   "dong": 66,
+   "cu": [0],
+   "moi": [3],
+   "nguon": "Gomaa, bài tập chương 8 câu 3, bảng đáp án in: (d)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE17.mjs",
+   "de": "FE17",
+   "cau": 18,
+   "dong": 66,
+   "cu": [0],
+   "moi": [3],
+   "nguon": "Gomaa, bài tập chương 8 câu 3, bảng đáp án in: (d)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE20.mjs",
+   "de": "FE20",
+   "cau": 15,
+   "dong": 66,
+   "cu": [1],
+   "moi": [3],
+   "nguon": "Gomaa, bài tập chương 8 câu 3, bảng đáp án in: (d)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE21.mjs",
+   "de": "FE21",
+   "cau": 52,
+   "dong": 66,
+   "cu": [0],
+   "moi": [3],
+   "nguon": "Gomaa, bài tập chương 8 câu 3, bảng đáp án in: (d)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE10.mjs",
+   "de": "FE10",
+   "cau": 25,
+   "dong": 67,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 4 câu 10, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE10.mjs",
+   "de": "FE10",
+   "cau": 55,
+   "dong": 68,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 13 câu 7, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE20.mjs",
+   "de": "FE20",
+   "cau": 52,
+   "dong": 68,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 13 câu 7, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE3.mjs",
+   "de": "FE3",
+   "cau": 39,
+   "dong": 68,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 13 câu 7, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-PT4.mjs",
+   "de": "PT4",
+   "cau": 19,
+   "dong": 68,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 13 câu 7, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-PT5.mjs",
+   "de": "PT5",
+   "cau": 13,
+   "dong": 68,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 13 câu 7, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE10.mjs",
+   "de": "FE10",
+   "cau": 60,
+   "dong": 70,
+   "cu": [0],
+   "moi": [3],
+   "nguon": "Gomaa, bài tập chương 3 câu 5, bảng đáp án in: (d)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE11.mjs",
+   "de": "FE11",
+   "cau": 19,
+   "dong": 71,
+   "cu": [2],
+   "moi": [3],
+   "nguon": "Gomaa, bài tập chương 7 câu 4, bảng đáp án in: (d)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE11.mjs",
+   "de": "FE11",
+   "cau": 31,
+   "dong": 72,
+   "cu": [2],
+   "moi": [0],
+   "nguon": "Gomaa, bài tập chương 11 câu 8, bảng đáp án in: (a)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE16.mjs",
+   "de": "FE16",
+   "cau": 24,
+   "dong": 72,
+   "cu": [2],
+   "moi": [0],
+   "nguon": "Gomaa, bài tập chương 11 câu 8, bảng đáp án in: (a)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE11.mjs",
+   "de": "FE11",
+   "cau": 34,
+   "dong": 73,
+   "cu": [2],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 12 câu 8, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE11.mjs",
+   "de": "FE11",
+   "cau": 43,
+   "dong": 74,
+   "cu": [2],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 15 câu 2, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE2.mjs",
+   "de": "FE2",
+   "cau": 53,
+   "dong": 74,
+   "cu": [2],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 15 câu 2, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE11.mjs",
+   "de": "FE11",
+   "cau": 50,
+   "dong": 75,
+   "cu": [0],
+   "moi": [2],
+   "nguon": "Gomaa, bài tập chương 17 câu 5, bảng đáp án in: (c); mục 17"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE13.mjs",
+   "de": "FE13",
+   "cau": 23,
+   "dong": 76,
+   "cu": [1],
+   "moi": [2],
+   "nguon": "Gomaa, bài tập chương 8 câu 6, bảng đáp án in: (c)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE13.mjs",
+   "de": "FE13",
+   "cau": 56,
+   "dong": 77,
+   "cu": [0],
+   "moi": [2],
+   "nguon": "Gomaa, bài tập chương 19 câu 8, bảng đáp án in: (c)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE14.mjs",
+   "de": "FE14",
+   "cau": 37,
+   "dong": 79,
+   "cu": [0],
+   "moi": [3],
+   "nguon": "Gomaa, bài tập chương 13 câu 9, bảng đáp án in: (d)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE14.mjs",
+   "de": "FE14",
+   "cau": 43,
+   "dong": 80,
+   "cu": [2],
+   "moi": [3],
+   "nguon": "Gomaa, bài tập chương 15 câu 1, bảng đáp án in: (d)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE16.mjs",
+   "de": "FE16",
+   "cau": 11,
+   "dong": 81,
+   "cu": [2],
+   "moi": [3],
+   "nguon": "Gomaa, bài tập chương 5 câu 3, bảng đáp án in: (d)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE17.mjs",
+   "de": "FE17",
+   "cau": 47,
+   "dong": 83,
+   "cu": [0],
+   "moi": [3],
+   "nguon": "Gomaa, bài tập chương 19 câu 7, bảng đáp án in: (d)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE5.mjs",
+   "de": "FE5",
+   "cau": 55,
+   "dong": 83,
+   "cu": [0],
+   "moi": [3],
+   "nguon": "Gomaa, bài tập chương 19 câu 7, bảng đáp án in: (d)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE17.mjs",
+   "de": "FE17",
+   "cau": 60,
+   "dong": 84,
+   "cu": [3],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 10 câu 8, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE19.mjs",
+   "de": "FE19",
+   "cau": 54,
+   "dong": 85,
+   "cu": [1],
+   "moi": [2],
+   "nguon": "Gomaa, bài tập chương 18 câu 6, bảng đáp án in: (c)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE9.mjs",
+   "de": "FE9",
+   "cau": 28,
+   "dong": 85,
+   "cu": [1],
+   "moi": [2],
+   "nguon": "Gomaa, bài tập chương 18 câu 6, bảng đáp án in: (c)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-PT7.mjs",
+   "de": "PT7",
+   "cau": 14,
+   "dong": 85,
+   "cu": [1],
+   "moi": [2],
+   "nguon": "Gomaa, bài tập chương 18 câu 6, bảng đáp án in: (c)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE2.mjs",
+   "de": "FE2",
+   "cau": 2,
+   "dong": 86,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 15 câu 6, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE21.mjs",
+   "de": "FE21",
+   "cau": 34,
+   "dong": 87,
+   "cu": [3],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 19 câu 5, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE8.mjs",
+   "de": "FE8",
+   "cau": 55,
+   "dong": 87,
+   "cu": [3],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 19 câu 5, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE4.mjs",
+   "de": "FE4",
+   "cau": 57,
+   "dong": 87,
+   "cu": [3],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 19 câu 5, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE5.mjs",
+   "de": "FE5",
+   "cau": 29,
+   "dong": 88,
+   "cu": [3],
+   "moi": [1],
+   "nguon": "Gomaa, bài tập chương 10 câu 10, bảng đáp án in: (b)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-PT7.mjs",
+   "de": "PT7",
+   "cau": 30,
+   "dong": 90,
+   "cu": [1],
+   "moi": [3],
+   "nguon": "Gomaa, bài tập chương 15 câu 9, bảng đáp án in: (d)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE13.mjs",
+   "de": "FE13",
+   "cau": 37,
+   "dong": 91,
+   "cu": [0],
+   "moi": [1],
+   "nguon": "Gomaa mục 13.5: 'one of the most important decisions relates to what type of message communication is needed'"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE6.mjs",
+   "de": "FE6",
+   "cau": 47,
+   "dong": 92,
+   "cu": [2],
+   "moi": [1],
+   "nguon": "Gomaa mục 15.1: 'The simplest client/server architecture has one service and many clients'"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRM392-FE10.mjs",
+   "de": "FE10",
+   "cau": 30,
+   "dong": 12,
+   "cu": [0],
+   "moi": [0,2,3],
+   "nguon": "developer.android.com, Room: database class, data entities, DAO"
+  }
+ ]
+}

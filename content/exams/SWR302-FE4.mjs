@@ -218,9 +218,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The business analyst is the primary conduit through which requirements/project information flows between customers and the development team.</p></div><div class=\"ml-vi\"><p>Nhà phân tích nghiệp vụ là cầu nối chính để thông tin yêu cầu/dự án luân chuyển giữa khách hàng và đội phát triển.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The project manager takes the lead in communicating project information such as plan, status and risk. The business analyst takes the lead for requirements information. (Wiegers &amp; Beatty, Software Requirements 3e, chapter 4.)</p></div><div class=\"ml-vi\"><p>Quản lý dự án giữ vai trò chính trong việc truyền đạt thông tin dự án như kế hoạch, tiến độ, rủi ro. Business analyst giữ vai trò chính với thông tin về yêu cầu. (Wiegers &amp; Beatty, Software Requirements 3e, chương 4.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -242,11 +242,11 @@ export default {
             }
           ],
           "correctIndexes": [
+            0,
             1,
-            2,
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The BA identifies stakeholders/user classes, documents requirements, and leads prioritization. Business requirements are set by the sponsor/business owner, not defined by the BA.</p></div><div class=\"ml-vi\"><p>BA xác định bên liên quan/lớp người dùng, lập tài liệu yêu cầu và dẫn dắt xếp ưu tiên. Yêu cầu nghiệp vụ do người bảo trợ/chủ nghiệp vụ đặt ra, không do BA định nghĩa.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The course slides list these tasks of a business analyst: define business requirements, identify stakeholders and user classes, document requirements. For prioritization the analyst facilitates; the verb &quot;lead&quot; goes with validation, so &quot;Lead requirements prioritization&quot; is the trap.</p></div><div class=\"ml-vi\"><p>Slide môn liệt kê việc của business analyst: xác định business requirements, xác định stakeholder và nhóm người dùng, viết tài liệu yêu cầu. Với việc xếp ưu tiên, họ chỉ hỗ trợ (facilitate); chữ &quot;lead&quot; đi với validation, nên &quot;Lead requirements prioritization&quot; là bẫy.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -925,7 +925,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>“Evaluating a deliverable to determine whether it satisfies customer needs” is the definition of VALIDATION (building the right product); verification checks conformance to the specification. The stem’s wording (“is incorrect”) appears to be a typo in the paper.</p></div><div class=\"ml-vi\"><p>“Đánh giá sản phẩm bàn giao xem có thoả mãn nhu cầu khách hàng không” chính là định nghĩa của VALIDATION (làm đúng sản phẩm cần làm); verification mới là kiểm tra sự phù hợp với đặc tả. Chữ “is incorrect” trong đề có vẻ là lỗi đánh máy.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>“Evaluating a deliverable to determine whether it satisfies customer needs” is the definition of VALIDATION (building the right product); verification checks conformance to the specification. The stem’s wording (“is incorrect”) appears to be a typo in the paper.</p><p><strong>Note:</strong> The question itself is flawed: the words &quot;is incorrect&quot; do not fit. The sentence is the definition of validation. Verification checks a deliverable against its specification. Papers mark either validation or verification.</p></div><div class=\"ml-vi\"><p>“Đánh giá sản phẩm bàn giao xem có thoả mãn nhu cầu khách hàng không” chính là định nghĩa của VALIDATION (làm đúng sản phẩm cần làm); verification mới là kiểm tra sự phù hợp với đặc tả. Chữ “is incorrect” trong đề có vẻ là lỗi đánh máy.</p><p><strong>Lưu ý:</strong> Bản thân đề có lỗi: chữ &quot;is incorrect&quot; không khớp câu. Nội dung là định nghĩa của validation. Verification là kiểm sản phẩm so với đặc tả. Có đề chấm validation, có đề chấm verification.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1384,7 +1384,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Trace links expose orphans and gaps – functional requirements that trace back to nothing, and user/business requirements with no implementation.</p></div><div class=\"ml-vi\"><p>Các liên kết truy vết làm lộ ra “yêu cầu mồ côi” và khoảng trống – yêu cầu chức năng không truy về được nguồn nào, và yêu cầu người dùng/nghiệp vụ chưa được hiện thực.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Trace links expose orphans and gaps – functional requirements that trace back to nothing, and user/business requirements with no implementation.</p><p><strong>Note:</strong> Papers mark this question differently, and no option matches the book word for word. In the book, a requirement that traces to no business requirement is an extra one (gold plating), not a missing one. Tracing helps certification, but it does not prove that the implementation is correct.</p></div><div class=\"ml-vi\"><p>Các liên kết truy vết làm lộ ra “yêu cầu mồ côi” và khoảng trống – yêu cầu chức năng không truy về được nguồn nào, và yêu cầu người dùng/nghiệp vụ chưa được hiện thực.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau, và không phương án nào khớp nguyên văn sách. Theo sách, yêu cầu không lần được về business requirement là yêu cầu thừa (gold plating), không phải yêu cầu thiếu. Truy vết giúp việc chứng nhận nhưng không chứng minh phần cài đặt là đúng.</p></div>"
         },
         {
           "kind": "MCQ",

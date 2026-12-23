@@ -566,9 +566,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>B replies about places (どこも 行きませんでした, &quot;didn&#39;t go anywhere&quot;), so A must ask about a destination with 行きました: どこへ 行きましたか (&quot;where did you go?&quot;). どこかへ (&quot;somewhere&quot;) normally pairs with a yes/no-style question, not this open &quot;where&quot; question matched by どこも in the reply; なにか/なにを ask about things, not places.</p></div><div class=\"ml-vi\"><p>B trả lời về địa điểm (どこも 行きませんでした, &quot;không đi đâu cả&quot;), nên A phải hỏi về nơi đến với 行きました: どこへ 行きましたか (&quot;đã đi đâu vậy?&quot;). どこかへ (&quot;đi đâu đó&quot;) thường đi với câu hỏi dạng có/không, không khớp với câu hỏi mở này (khớp với どこも trong câu trả lời); なにか/なにを hỏi về vật, không phải nơi chốn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>B answers いいえ, so A asked a yes/no question: &quot;Did you go somewhere last weekend?&quot; That needs どこかへ (somewhere). どこへ asks &quot;where to?&quot;, and nobody answers that with いいえ.</p></div><div class=\"ml-vi\"><p>B trả lời いいえ, nên A hỏi câu có/không: &quot;Cuối tuần trước bạn có đi đâu không?&quot;. Vì vậy cần どこかへ (đâu đó). どこへ hỏi &quot;đi đâu?&quot;, không ai đáp bằng いいえ.</p></div>"
         },
         {
           "kind": "MCQ",

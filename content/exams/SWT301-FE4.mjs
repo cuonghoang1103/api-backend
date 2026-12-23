@@ -678,9 +678,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Partitions: 0-24 fail, 25-31 pass, 32-40 distinction. [câu hỏi mơ hồ] No option cleanly picks one value per class; 0,12,25 spans the fail and pass partitions, treated as the intended key.</p></div><div class=\"ml-vi\"><p>Các phân vùng: 0-24 trượt, 25-31 đậu, 32-40 giỏi. [câu hỏi mơ hồ] Không phương án nào lấy đúng một giá trị mỗi lớp; 0,12,25 trải qua vùng trượt và đậu, được coi là đáp án dự kiến.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>80% of 40 questions is 32, so distinction covers 32 to 40. The set 32, 37, 40 lies fully inside that one class, so any value in it stands for the others. The other sets mix values from different classes.</p></div><div class=\"ml-vi\"><p>80% của 40 câu là 32, nên mức xuất sắc là 32 tới 40. Bộ 32, 37, 40 nằm trọn trong một lớp, giá trị nào cũng đại diện được cho lớp. Các bộ khác trộn giá trị của nhiều lớp.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1106,7 +1106,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Cyclomatic complexity gives the number of independent paths (for branch/decision coverage), not statement coverage, so the statement is false.</p></div><div class=\"ml-vi\"><p>Độ phức tạp chu trình cho số đường độc lập (bao phủ nhánh/quyết định), không phải bao phủ câu lệnh, nên phát biểu sai.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Cyclomatic complexity gives the number of independent paths (for branch/decision coverage), not statement coverage, so the statement is false.</p><p><strong>Note:</strong> Papers mark this question differently. Cyclomatic complexity is an upper bound: that many tests are enough to cover every branch. The course slides (SWT4) show a program with complexity 3 where 2 tests are enough. The well-known version of this question marks True.</p></div><div class=\"ml-vi\"><p>Độ phức tạp chu trình cho số đường độc lập (bao phủ nhánh/quyết định), không phải bao phủ câu lệnh, nên phát biểu sai.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Độ phức tạp chu trình là cận trên: chừng đó test là đủ để phủ mọi nhánh. Slide môn (SWT4) có ví dụ độ phức tạp 3 mà chỉ cần 2 test. Bản quen thuộc của câu này chấm True.</p></div>"
         },
         {
           "kind": "MCQ",

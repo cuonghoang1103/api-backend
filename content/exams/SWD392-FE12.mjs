@@ -302,9 +302,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Software modeling is most generally the activity of developing models of software — abstract representations spanning structural, behavioral and architectural modeling. B narrows it to only pre-coding design (and wrongly folds use case modeling in as a fourth separate category); C and D list an incomplete or wrong set of modeling types.</p></div><div class=\"ml-vi\"><p>Software modeling nói chung nhất là hoạt động xây dựng các mô hình của phần mềm — các biểu diễn trừu tượng bao gồm structural, behavioral và architectural modeling. B thu hẹp sai thành chỉ thiết kế trước khi code (và gộp sai use case modeling như một loại thứ tư riêng biệt); C và D liệt kê tập hợp loại mô hình không đầy đủ hoặc sai.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The book defines software modeling as designing software applications before coding. Diagrams and prototypes are things you may produce along the way. &quot;Developing models of software&quot; only repeats the word and is not the marked answer. (Gomaa, Software Modeling and Design, chapter 1 exercises.)</p></div><div class=\"ml-vi\"><p>Sách định nghĩa mô hình hoá phần mềm là thiết kế ứng dụng trước khi viết mã. Sơ đồ và bản mẫu là thứ có thể tạo ra trong lúc làm. &quot;Xây dựng mô hình phần mềm&quot; chỉ nhắc lại chữ trong câu hỏi, không phải đáp án chấm. (Bài tập chương 1, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -400,7 +400,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A use case describes a sequence of interactions between an actor (user) and the system as a whole (a black box), yielding an observable result of value — it is not phrased in terms of internal objects, which only appear later during analysis/design.</p></div><div class=\"ml-vi\"><p>Use case mô tả một chuỗi tương tác giữa actor (người dùng) và hệ thống nói chung (như một hộp đen), mang lại một kết quả quan sát được có giá trị — nó không được diễn đạt theo các object nội bộ, thứ chỉ xuất hiện sau này trong phân tích/thiết kế.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A use case describes a sequence of interactions between an actor (user) and the system as a whole (a black box), yielding an observable result of value — it is not phrased in terms of internal objects, which only appear later during analysis/design.</p><p><strong>Note:</strong> The answer list printed in the textbook (Gomaa, chapter 6) gives &quot;between the user and the objects in the system&quot;, but the chapter itself says &quot;between the actor and the system&quot;. A use case treats the system as a black box, so the marked answer follows the chapter.</p></div><div class=\"ml-vi\"><p>Use case mô tả một chuỗi tương tác giữa actor (người dùng) và hệ thống nói chung (như một hộp đen), mang lại một kết quả quan sát được có giá trị — nó không được diễn đạt theo các object nội bộ, thứ chỉ xuất hiện sau này trong phân tích/thiết kế.</p><p><strong>Lưu ý:</strong> Bảng đáp án in trong sách (Gomaa, chương 6) chọn &quot;between the user and the objects in the system&quot;, nhưng nội dung chương lại ghi &quot;giữa actor và hệ thống&quot;. Use case xem hệ thống là hộp đen, nên đáp án chấm theo nội dung chương.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -902,9 +902,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A dedicated control subsystem is introduced when there is a need to control/coordinate the execution of other subsystems (e.g. sequencing, starting/stopping them) — a system-level concern beyond controlling internal objects, I/O devices, or client subsystems alone.</p></div><div class=\"ml-vi\"><p>Một control subsystem chuyên biệt được đưa vào khi cần điều khiển/điều phối việc thực thi của các subsystem khác (ví dụ tuần tự hóa, khởi động/dừng chúng) — đây là mối quan tâm ở cấp hệ thống, vượt ra ngoài việc chỉ điều khiển object nội bộ, thiết bị I/O, hay client subsystem.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A control subsystem controls a given part of the system: it receives input and controls the objects inside it, often with a state machine. Directing other subsystems is the job of a coordinator subsystem. (Gomaa, Software Modeling and Design, chapter 13 exercises.)</p></div><div class=\"ml-vi\"><p>Control subsystem điều khiển một phần của hệ thống: nhận dữ liệu vào và điều khiển các đối tượng bên trong nó, thường bằng máy trạng thái. Điều phối các subsystem khác là việc của coordinator subsystem. (Bài tập chương 13, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1384,9 +1384,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The kernel system is the smallest possible member of a software product line, consisting only of the mandatory kernel classes/features common to every product in the line — no optional, variant, or default classes are included.</p></div><div class=\"ml-vi\"><p>Kernel system là sản phẩm nhỏ nhất có thể có trong một software product line, chỉ gồm các kernel class/feature bắt buộc chung cho mọi sản phẩm trong dòng sản phẩm — không bao gồm bất kỳ class optional, variant hay default nào.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The kernel system is the smallest member of a product line: all kernel classes plus any default classes it cannot run without. Optional classes are what other members add on top. (Gomaa, Software Modeling and Design, chapter 19 exercises.)</p></div><div class=\"ml-vi\"><p>Kernel system là thành viên nhỏ nhất của dòng sản phẩm: mọi lớp kernel cộng những lớp default mà thiếu thì không chạy được. Lớp optional là phần các thành viên khác thêm vào. (Bài tập chương 19, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",

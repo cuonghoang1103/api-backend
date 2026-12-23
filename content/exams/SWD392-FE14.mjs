@@ -208,7 +208,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The best-known limitation of the pure waterfall model is that working software (and therefore customer feedback) only appears at the very end. Incremental development addresses this by delivering the system in smaller working increments throughout the project, allowing earlier feedback and reduced risk. Prototyping and phased development address related but narrower issues.</p></div><div class=\"ml-vi\"><p>Hạn chế nổi tiếng nhất của mô hình waterfall thuần túy là phần mềm chạy được (và do đó phản hồi của khách hàng) chỉ xuất hiện ở cuối dự án. Phát triển gia tăng (incremental development) khắc phục điều này bằng cách giao hệ thống theo từng phần chạy được xuyên suốt dự án, cho phép phản hồi sớm hơn và giảm rủi ro. Prototyping và phased development giải quyết các vấn đề liên quan nhưng hẹp hơn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The best-known limitation of the pure waterfall model is that working software (and therefore customer feedback) only appears at the very end. Incremental development addresses this by delivering the system in smaller working increments throughout the project, allowing earlier feedback and reduced risk. Prototyping and phased development address related but narrower issues.</p><p><strong>Note:</strong> In the textbook (Gomaa, chapter 3) this question refers to &quot;the previous question&quot;, about testing requirements only when a working system exists, and the printed answer there is throwaway prototyping. This paper dropped the previous question, so incremental development is also reasonable: the book says it helps overcome the waterfall limits as well.</p></div><div class=\"ml-vi\"><p>Hạn chế nổi tiếng nhất của mô hình waterfall thuần túy là phần mềm chạy được (và do đó phản hồi của khách hàng) chỉ xuất hiện ở cuối dự án. Phát triển gia tăng (incremental development) khắc phục điều này bằng cách giao hệ thống theo từng phần chạy được xuyên suốt dự án, cho phép phản hồi sớm hơn và giảm rủi ro. Prototyping và phased development giải quyết các vấn đề liên quan nhưng hẹp hơn.</p><p><strong>Lưu ý:</strong> Trong sách (Gomaa, chương 3), câu này nối với &quot;câu trước&quot;, nói về việc yêu cầu chỉ được thử khi đã có hệ thống chạy, và đáp án in là throwaway prototyping. Đề này mất câu trước, nên incremental development cũng hợp lý: sách nói cách này cũng khắc phục được hạn chế của mô hình thác nước.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -902,9 +902,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The Coordinator structuring pattern applies when several objects within a subsystem must be coordinated to perform a joint task, and centralized control over those internal objects is desirable rather than leaving them to coordinate themselves.</p></div><div class=\"ml-vi\"><p>Mẫu cấu trúc Coordinator áp dụng khi nhiều đối tượng bên trong một subsystem cần được điều phối để cùng thực hiện một nhiệm vụ, và cần có sự điều khiển tập trung đối với các đối tượng nội bộ đó thay vì để chúng tự phối hợp với nhau.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A coordinator subsystem coordinates the execution of other subsystems, such as several control subsystems. Controlling objects inside itself is what a control subsystem does. (Gomaa, Software Modeling and Design, chapter 13 exercises.)</p></div><div class=\"ml-vi\"><p>Coordinator subsystem điều phối việc chạy của các subsystem khác, ví dụ nhiều control subsystem. Điều khiển các đối tượng bên trong nó là việc của control subsystem. (Bài tập chương 13, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1046,9 +1046,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>In the client-server model used in this course, a client is defined as a subsystem that makes requests and waits for responses, while its counterpart, the server, is defined symmetrically as the subsystem that responds to requests from clients.</p></div><div class=\"ml-vi\"><p>Trong mô hình client-server dùng trong môn học, client được định nghĩa là subsystem gửi yêu cầu và chờ phản hồi, còn server được định nghĩa đối xứng là subsystem đáp ứng các yêu cầu từ client.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A server is a hardware/software system that provides one or more services for multiple clients. A service is the software that answers requests; a server is the system that hosts it. (Gomaa, Software Modeling and Design, chapter 15 exercises.)</p></div><div class=\"ml-vi\"><p>Server là hệ thống phần cứng/phần mềm cung cấp một hay nhiều dịch vụ cho nhiều client. Service là phần mềm trả lời yêu cầu, còn server là hệ thống chứa nó. (Bài tập chương 15, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",

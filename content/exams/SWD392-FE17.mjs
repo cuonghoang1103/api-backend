@@ -446,9 +446,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>A state-dependent control object is a control object whose own behavior/sequencing depends on a state machine — its actions and allowed transitions are governed by which state the associated state machine is currently in.</p></div><div class=\"ml-vi\"><p>Đối tượng điều khiển phụ thuộc trạng thái là một đối tượng điều khiển mà hành vi/trình tự của chính nó phụ thuộc vào một máy trạng thái — hành động và các chuyển tiếp được phép của nó bị chi phối bởi trạng thái hiện tại của máy trạng thái liên quan.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A state-dependent control object executes a state machine: its actions depend on both the event and its current state. For example, the ATM Control object runs the ATM state machine. (Gomaa, Software Modeling and Design, chapter 8 exercises.)</p></div><div class=\"ml-vi\"><p>State-dependent control object thực thi một máy trạng thái: nó làm gì tuỳ vào sự kiện và trạng thái hiện tại. Ví dụ đối tượng ATM Control chạy máy trạng thái của máy ATM. (Bài tập chương 8, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1142,9 +1142,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>SPL classes are stereotyped as either &lt;&lt;kernel&gt;&gt; (mandatory, present in every family member) or &lt;&lt;optional&gt;&gt; (present only in some members, and further specialized as variant where alternatives exist).</p></div><div class=\"ml-vi\"><p>Các lớp trong SPL được gán stereotype hoặc là &lt;&lt;kernel&gt;&gt; (bắt buộc, có mặt trong mọi thành viên của họ sản phẩm) hoặc là &lt;&lt;optional&gt;&gt; (chỉ có mặt trong một số thành viên, và có thể được chuyên biệt hóa thêm thành variant khi có các phương án thay thế).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A product line class carries two kinds of stereotype: a reuse stereotype (kernel, optional, variant) and an application role stereotype (entity, control, boundary). Kernel, optional and variant are all inside the first kind. (Gomaa, Software Modeling and Design, chapter 19 exercises.)</p></div><div class=\"ml-vi\"><p>Lớp trong dòng sản phẩm mang hai loại stereotype: loại về dùng lại (kernel, optional, variant) và loại về vai trò trong ứng dụng (entity, control, boundary). Kernel, optional, variant đều thuộc loại thứ nhất. (Bài tập chương 19, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1454,9 +1454,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A transition drawn out of the boundary of a composite (super) state is a shorthand for the same transition being available from every one of its substates — so it fires regardless of which substate is currently active, equivalent to a transition out of any one of the substates.</p></div><div class=\"ml-vi\"><p>Một chuyển tiếp được vẽ ra khỏi ranh giới của một trạng thái phức hợp (super state) là cách viết tắt cho việc chuyển tiếp đó có sẵn từ mọi trạng thái con của nó — nên nó xảy ra bất kể trạng thái con nào đang hoạt động, tương đương với một chuyển tiếp ra khỏi bất kỳ trạng thái con nào.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A transition drawn from the edge of a composite state is a shorthand for the same transition from each of its substates. Whichever substate is active, the event leaves the composite state. (Gomaa, Software Modeling and Design, chapter 10 exercises.)</p></div><div class=\"ml-vi\"><p>Mũi tên vẽ ra từ mép trạng thái phức hợp là cách viết gọn cho cùng một chuyển tiếp từ từng trạng thái con. Đang ở trạng thái con nào, gặp sự kiện đó cũng rời khỏi trạng thái phức hợp. (Bài tập chương 10, sách Gomaa, Software Modeling and Design.)</p></div>"
         }
       ]
     }

@@ -48,3 +48,27 @@ test('câu có ảnh đề gốc: thứ tự phương án chỉ đổi khi SỬA
   }
   assert.deepEqual(xao, []);
 });
+
+test('đáp án là phương án có thật, và đủ số lượng khi đề ghi "Choose N"', () => {
+  const SO = { one: 1, two: 2, three: 3, four: 4 };
+  // Đề đúng là thiếu đáp án nhưng CHƯA được duyệt đổi. Duyệt xong thì xoá dòng, đừng thêm dòng mới để test xanh.
+  const CHO_DUYET = new Set(['VNR202-FE22.mjs FE22 #59']);
+  const hong = [];
+  for (const { q, ten } of cau) {
+    if (q.kind !== 'MCQ') continue;
+    const k = q.correctIndexes ?? [];
+    if (!k.length || new Set(k).size !== k.length || k.some((i) => !Number.isInteger(i) || i < 0 || i >= (q.options?.length ?? 0))) hong.push(`${ten}: đáp án ${JSON.stringify(k)} không trỏ vào phương án`);
+    const en = String(q.prompt ?? '').split('class="ml-vi"')[0].split('|||')[0];
+    const m = /\((?:choose|select)\s+(?:the\s+)?(\d|one|two|three|four)\b(?!\))[^)]*\)/i.exec(en);
+    const n = m && (SO[m[1].toLowerCase()] ?? Number(m[1]));
+    if (n && n !== k.length && !CHO_DUYET.has(ten)) hong.push(`${ten}: đề ghi "${m[0]}" mà có ${k.length} đáp án`);
+  }
+  assert.deepEqual(hong, []);
+});
+
+test('nhật ký đổi đáp án khớp với đề đang có, để quay lại được', () => {
+  const { doi } = JSON.parse(fs.readFileSync(path.join(GOC, '_nhat-ky-doi-dap-an.json'), 'utf8'));
+  const M = new Map(cau.map((c) => [c.ten, c.q]));
+  const cuoi = new Map(doi.map((d) => [`${d.tep} ${d.de} #${d.cau}`, d])); // đổi nhiều lần thì lần sau cùng tính
+  assert.deepEqual([...cuoi].filter(([ten, d]) => JSON.stringify(M.get(ten)?.correctIndexes) !== JSON.stringify(d.moi)).map(([ten]) => ten), []);
+});

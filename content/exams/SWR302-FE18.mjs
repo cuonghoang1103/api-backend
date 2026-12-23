@@ -341,9 +341,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The Business Requirements section opens with Background, which summarizes the rationale, context and history that led to building the product; C and D describe its Business Opportunity and Business Objectives sub-sections.</p></div><div class=\"ml-vi\"><p>Phần Business Requirements mở đầu bằng mục Background — tóm tắt lý do, bối cảnh và lịch sử dẫn tới việc xây dựng sản phẩm; C và D mô tả các mục con Business Opportunity và Business Objectives.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The section opens with this sentence: business requirements describe the primary benefits the new system will provide to its sponsors, buyers and users. The other statements describe subsections: background, business opportunity and business objectives. (Wiegers &amp; Beatty, Software Requirements 3e, chapter 5.)</p></div><div class=\"ml-vi\"><p>Mục này mở đầu bằng đúng câu đó: business requirements mô tả lợi ích chính mà hệ thống mới mang lại cho nhà tài trợ, người mua và người dùng. Các câu còn lại tả từng mục con: bối cảnh, cơ hội kinh doanh, mục tiêu kinh doanh. (Wiegers &amp; Beatty, Software Requirements 3e, chương 5.)</p></div>"
         },
         {
           "kind": "MCQ",

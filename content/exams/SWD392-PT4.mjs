@@ -470,9 +470,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A user interface object belongs to the user interaction (client) subsystem, while an entity object stores persistent data and belongs to a service / data subsystem — usually on a different node entirely. The other three pairs naturally live together: a control subsystem holds its I/O objects, its state-dependent control object and its coordinator; a service subsystem holds business logic objects together with the entity objects they operate on.</p></div><div class=\"ml-vi\"><p>Đối tượng giao diện người dùng thuộc hệ thống con tương tác người dùng (client), còn đối tượng thực thể lưu dữ liệu bền vững và thuộc hệ thống con dịch vụ/dữ liệu — thường nằm hẳn trên một nút khác. Ba cặp còn lại đều tự nhiên đi cùng nhau: một hệ thống con điều khiển chứa các đối tượng I/O, đối tượng điều khiển phụ thuộc trạng thái và đối tượng điều phối của nó; một hệ thống con dịch vụ chứa các đối tượng logic nghiệp vụ cùng với các đối tượng thực thể mà chúng thao tác.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Subsystems are split by separation of concerns: a coordinator directs several state-dependent control objects, so each controller sits in its own subsystem and the coordinator in another. The other pairs often work closely together in one subsystem. (Gomaa, Software Modeling and Design, chapter 13 exercises.)</p></div><div class=\"ml-vi\"><p>Subsystem được chia theo nguyên tắc tách mối quan tâm: coordinator điều phối nhiều state-dependent control object, nên mỗi bộ điều khiển nằm ở một subsystem, coordinator nằm ở subsystem khác. Các cặp còn lại thường làm việc sát nhau trong cùng một subsystem. (Bài tập chương 13, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",

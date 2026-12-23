@@ -278,9 +278,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Design modeling produces the detailed static models (e.g. class diagrams showing structure) and dynamic models (e.g. sequence/statechart diagrams showing behavior) of the software, building on the use case/requirements models developed earlier.</p></div><div class=\"ml-vi\"><p>Design modeling tạo ra các static model chi tiết (ví dụ class diagram thể hiện cấu trúc) và dynamic model (ví dụ sequence/statechart diagram thể hiện hành vi) của phần mềm, dựa trên use case/requirements model đã xây dựng trước đó.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Design modeling is where the software architecture is developed. Use case models belong to requirements modeling, and static and dynamic models belong to analysis modeling. (Gomaa, Software Modeling and Design, chapter 5 exercises.)</p></div><div class=\"ml-vi\"><p>Kiến trúc phần mềm được xây dựng ở pha mô hình hoá thiết kế. Mô hình use case thuộc pha yêu cầu, còn mô hình tĩnh và động thuộc pha phân tích. (Bài tập chương 5, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -328,7 +328,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A use case describes a sequence of interactions between an actor (user) and the system, treated as a black box at the requirements stage — it does not yet reference internal objects, since those are only identified later during object/design modeling.</p></div><div class=\"ml-vi\"><p>Use case mô tả một chuỗi tương tác giữa actor (người dùng) và hệ thống, được xem như một hộp đen ở giai đoạn yêu cầu — nó chưa đề cập tới các object nội bộ, vì các object đó chỉ được xác định sau, trong giai đoạn mô hình hóa object/thiết kế.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A use case describes a sequence of interactions between an actor (user) and the system, treated as a black box at the requirements stage — it does not yet reference internal objects, since those are only identified later during object/design modeling.</p><p><strong>Note:</strong> The answer list printed in the textbook (Gomaa, chapter 6) gives &quot;between the user and the objects in the system&quot;, but the chapter itself says &quot;between the actor and the system&quot;. A use case treats the system as a black box, so the marked answer follows the chapter.</p></div><div class=\"ml-vi\"><p>Use case mô tả một chuỗi tương tác giữa actor (người dùng) và hệ thống, được xem như một hộp đen ở giai đoạn yêu cầu — nó chưa đề cập tới các object nội bộ, vì các object đó chỉ được xác định sau, trong giai đoạn mô hình hóa object/thiết kế.</p><p><strong>Lưu ý:</strong> Bảng đáp án in trong sách (Gomaa, chương 6) chọn &quot;between the user and the objects in the system&quot;, nhưng nội dung chương lại ghi &quot;giữa actor và hệ thống&quot;. Use case xem hệ thống là hộp đen, nên đáp án chấm theo nội dung chương.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -590,9 +590,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>State-dependent control objects should avoid sending events directly to each other, since that creates tight coupling and hidden dependencies between their statecharts; the recommended design is for them to communicate indirectly through a shared entity object that both update/observe.</p></div><div class=\"ml-vi\"><p>Các state-dependent control object nên tránh gửi event trực tiếp cho nhau, vì điều đó tạo ra sự kết hợp chặt (tight coupling) và các phụ thuộc ẩn giữa các statechart của chúng; cách thiết kế được khuyến nghị là giao tiếp gián tiếp thông qua một entity object dùng chung mà cả hai cùng cập nhật/quan sát.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Each controller runs its own state machine, so they talk by messages: an action in one state machine sends a message that arrives as an event in the other. (Gomaa, Software Modeling and Design, chapter 11 exercises.)</p></div><div class=\"ml-vi\"><p>Mỗi bộ điều khiển chạy máy trạng thái riêng, nên chúng nói chuyện bằng thông điệp: hành động ở máy này gửi thông điệp, tới máy kia thành một sự kiện. (Bài tập chương 11, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -640,7 +640,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>An architectural pattern (style) is a proven, reusable architectural solution/template that recurs across many different systems (e.g. client/server, layered, pipe-and-filter), distinct from a specific system&#39;s own architecture (A), its components/connectors (B), or a design pattern at the object level (C).</p></div><div class=\"ml-vi\"><p>Architectural pattern (style) là một giải pháp/khuôn mẫu kiến trúc đã được kiểm chứng, tái sử dụng được, lặp lại trong nhiều hệ thống khác nhau (ví dụ client/server, layered, pipe-and-filter), khác với kiến trúc riêng của một hệ thống cụ thể (A), các component/connector của nó (B), hay design pattern ở mức object (C).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An architectural pattern (style) is a proven, reusable architectural solution/template that recurs across many different systems (e.g. client/server, layered, pipe-and-filter), distinct from a specific system&#39;s own architecture (A), its components/connectors (B), or a design pattern at the object level (C).</p><p><strong>Note:</strong> The answer list printed in the textbook (Gomaa, chapter 12) gives &quot;the structure of the major subsystems of a system&quot;, while the glossary of the same book defines the term as a recurring architecture used in a variety of software applications. The marked answer follows the glossary.</p></div><div class=\"ml-vi\"><p>Architectural pattern (style) là một giải pháp/khuôn mẫu kiến trúc đã được kiểm chứng, tái sử dụng được, lặp lại trong nhiều hệ thống khác nhau (ví dụ client/server, layered, pipe-and-filter), khác với kiến trúc riêng của một hệ thống cụ thể (A), các component/connector của nó (B), hay design pattern ở mức object (C).</p><p><strong>Lưu ý:</strong> Bảng đáp án in trong sách (Gomaa, chương 12) chọn &quot;the structure of the major subsystems of a system&quot;, còn phần Glossary của chính sách định nghĩa là kiến trúc lặp lại, dùng trong nhiều ứng dụng. Đáp án chấm theo Glossary.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -734,9 +734,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A control subsystem is introduced specifically when there is a need to coordinate/control the execution (sequencing, starting, stopping) of other subsystems, acting at a higher level than control of individual objects or devices within one subsystem.</p></div><div class=\"ml-vi\"><p>Một control subsystem được đưa vào cụ thể khi cần điều phối/điều khiển việc thực thi (trình tự, khởi động, dừng) của các subsystem khác, hoạt động ở mức cao hơn việc điều khiển các object hay thiết bị riêng lẻ bên trong một subsystem.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A control subsystem controls a given part of the system: it receives input and controls the objects inside it, often with a state machine. Directing other subsystems is the job of a coordinator subsystem. (Gomaa, Software Modeling and Design, chapter 13 exercises.)</p></div><div class=\"ml-vi\"><p>Control subsystem điều khiển một phần của hệ thống: nhận dữ liệu vào và điều khiển các đối tượng bên trong nó, thường bằng máy trạng thái. Điều phối các subsystem khác là việc của coordinator subsystem. (Bài tập chương 13, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1000,7 +1000,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>A component&#39;s required interface lists the operations it needs from (depends on/uses) other components, as opposed to its provided interface, which lists the operations it offers/fulfills for others.</p></div><div class=\"ml-vi\"><p>Required interface của một component liệt kê các operation mà nó cần từ (phụ thuộc vào/sử dụng) các component khác, khác với provided interface, vốn liệt kê các operation mà nó cung cấp/thực hiện cho bên khác.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A component&#39;s required interface lists the operations it needs from (depends on/uses) other components, as opposed to its provided interface, which lists the operations it offers/fulfills for others.</p><p><strong>Note:</strong> The answer list printed in the textbook (Gomaa, chapter 17) gives &quot;the operations inside a component&quot;, which goes against the text of the chapter: a required interface is what the component uses from others. That is likely a printing mistake.</p></div><div class=\"ml-vi\"><p>Required interface của một component liệt kê các operation mà nó cần từ (phụ thuộc vào/sử dụng) các component khác, khác với provided interface, vốn liệt kê các operation mà nó cung cấp/thực hiện cho bên khác.</p><p><strong>Lưu ý:</strong> Bảng đáp án in trong sách (Gomaa, chương 17) chọn &quot;the operations inside a component&quot;, trái với nội dung chương: required interface là thứ component dùng của bên khác. Nhiều khả năng sách in nhầm.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1142,9 +1142,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The kernel system is the minimal (smallest possible) member of a software product line, consisting only of the mandatory kernel classes/features common to every product in the line — no optional, variant, or default classes.</p></div><div class=\"ml-vi\"><p>Kernel system là thành viên tối thiểu (nhỏ nhất có thể) của một software product line, chỉ gồm các kernel class/feature bắt buộc chung cho mọi sản phẩm trong dòng sản phẩm — không có bất kỳ class optional, variant, hay default nào.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The kernel system is the smallest member of a product line: all kernel classes plus any default classes it cannot run without. Optional classes are what other members add on top. (Gomaa, Software Modeling and Design, chapter 19 exercises.)</p></div><div class=\"ml-vi\"><p>Kernel system là thành viên nhỏ nhất của dòng sản phẩm: mọi lớp kernel cộng những lớp default mà thiếu thì không chạy được. Lớp optional là phần các thành viên khác thêm vào. (Bài tập chương 19, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",

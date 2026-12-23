@@ -326,9 +326,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A user interface object belongs to the user-interaction (client) subsystem, while entity objects are stored and managed by a service subsystem, typically on a different node. Client and server are usually geographically separated, so those two objects belong to DIFFERENT subsystems. The other three pairs sit naturally inside one control or service subsystem.</p></div><div class=\"ml-vi\"><p>Đối tượng giao diện người dùng thuộc phân hệ tương tác người dùng (phía client), còn đối tượng thực thể được lưu và quản lý bởi phân hệ dịch vụ, thường nằm trên nút khác. Client và server thường phân tán về mặt vị trí, nên hai đối tượng này thuộc các phân hệ KHÁC nhau. Ba cặp còn lại đều nằm gọn trong cùng một phân hệ điều khiển hoặc phân hệ dịch vụ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Subsystems are split by separation of concerns: a coordinator directs several state-dependent control objects, so each controller sits in its own subsystem and the coordinator in another. The other pairs often work closely together in one subsystem. (Gomaa, Software Modeling and Design, chapter 13 exercises.)</p></div><div class=\"ml-vi\"><p>Subsystem được chia theo nguyên tắc tách mối quan tâm: coordinator điều phối nhiều state-dependent control object, nên mỗi bộ điều khiển nằm ở một subsystem, coordinator nằm ở subsystem khác. Các cặp còn lại thường làm việc sát nhau trong cùng một subsystem. (Bài tập chương 13, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",

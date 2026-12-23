@@ -1096,7 +1096,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>A required interface lists the operations a component depends on / uses from other components, as opposed to a provided interface (operations it offers).</p></div><div class=\"ml-vi\"><p>Required interface liệt kê các operation mà component phụ thuộc vào / sử dụng từ các component khác, khác với provided interface (các operation mà nó cung cấp).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A required interface lists the operations a component depends on / uses from other components, as opposed to a provided interface (operations it offers).</p><p><strong>Note:</strong> The answer list printed in the textbook (Gomaa, chapter 17) gives &quot;the operations inside a component&quot;, which goes against the text of the chapter: a required interface is what the component uses from others. That is likely a printing mistake.</p></div><div class=\"ml-vi\"><p>Required interface liệt kê các operation mà component phụ thuộc vào / sử dụng từ các component khác, khác với provided interface (các operation mà nó cung cấp).</p><p><strong>Lưu ý:</strong> Bảng đáp án in trong sách (Gomaa, chương 17) chọn &quot;the operations inside a component&quot;, trái với nội dung chương: required interface là thứ component dùng của bên khác. Nhiều khả năng sách in nhầm.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1142,9 +1142,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The fundamental client/server architecture pattern consists of multiple client objects accessing multiple server objects (services), which may themselves be distributed across multiple servers.</p></div><div class=\"ml-vi\"><p>Mẫu kiến trúc client/server cơ bản gồm nhiều đối tượng client truy cập nhiều đối tượng server (service), các service này có thể được phân tán trên nhiều server khác nhau.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The simplest client/server architecture has one service and many clients. Versions with several services build on this one. (Gomaa, Software Modeling and Design, section 15.1.)</p></div><div class=\"ml-vi\"><p>Kiến trúc client/server đơn giản nhất có một dịch vụ và nhiều client. Các dạng nhiều dịch vụ được phát triển từ dạng này. (Gomaa, Software Modeling and Design, mục 15.1.)</p></div>"
         },
         {
           "kind": "MCQ",

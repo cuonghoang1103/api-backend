@@ -125,9 +125,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Wiegers lists quality factors, quality of service requirements and nonfunctional requirements as alternative names for quality attributes.</p></div><div class=\"ml-vi\"><p>Wiegers liệt kê &quot;quality factors&quot;, &quot;quality of service requirements&quot; và &quot;nonfunctional requirements&quot; như những tên gọi khác của thuộc tính chất lượng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Many people use the two terms as synonyms, but the book calls that overly restrictive. Nonfunctional requirements also include constraints and external interface requirements, so quality attributes are only one part of them. (Wiegers &amp; Beatty, Software Requirements 3e, chapter 1.)</p></div><div class=\"ml-vi\"><p>Nhiều người dùng hai từ như một, nhưng sách nói hiểu vậy là quá hẹp. Yêu cầu phi chức năng còn gồm ràng buộc và yêu cầu giao tiếp bên ngoài; thuộc tính chất lượng chỉ là một phần. (Wiegers &amp; Beatty, Software Requirements 3e, chương 1.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -912,9 +912,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>To be reusable across products in the same domain, domain requirements are written generically rather than tied to one implementation.</p></div><div class=\"ml-vi\"><p>Để tái sử dụng được cho nhiều sản phẩm trong cùng lĩnh vực, yêu cầu lĩnh vực được viết tổng quát chứ không gắn với một hiện thực cụ thể.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Requirements for one domain talk about the concrete things of that domain, so they are written at a low level of abstraction. General-purpose requirements that fit many domains sit at a higher level. (Wiegers &amp; Beatty, Software Requirements 3e, chapter 18.)</p></div><div class=\"ml-vi\"><p>Yêu cầu của riêng một lĩnh vực nói về những thứ cụ thể trong lĩnh vực đó, nên được viết ở mức trừu tượng thấp. Yêu cầu dùng chung cho nhiều lĩnh vực mới ở mức cao hơn. (Wiegers &amp; Beatty, Software Requirements 3e, chương 18.)</p></div>"
         },
         {
           "kind": "MCQ",

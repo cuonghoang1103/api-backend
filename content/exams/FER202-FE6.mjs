@@ -278,9 +278,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>When a PropTypes validator fails, React logs a warning/error to the console at runtime (in development) pointing out the prop type mismatch — it doesn&#39;t silently convert or skip the prop.</p></div><div class=\"ml-vi\"><p>Khi một validator PropTypes không đạt, React sẽ ghi ra một cảnh báo/lỗi trên console lúc runtime (ở môi trường development) chỉ ra prop sai kiểu — nó không tự chuyển đổi hay bỏ qua prop một cách âm thầm.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>PropTypes only checks and reports. On a mismatch React prints a warning in the console during development, and the component still renders with the value it was given. Nothing is thrown, and the value is not converted.</p></div><div class=\"ml-vi\"><p>PropTypes chỉ kiểm rồi báo. Sai kiểu thì lúc phát triển React in cảnh báo ra console, còn component vẫn hiển thị với đúng giá trị đã nhận. Không có lỗi nào bị ném, giá trị cũng không bị đổi kiểu.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -954,7 +954,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The real, well-known benefits of React&#39;s SyntheticEvent are a consistent cross-browser event interface (A, essentially restated as D) and carrying the propagation-related data/methods (stopPropagation, bubbles, etc. — B). &quot;Reduces the need for garbage collection&quot; describes the old event-pooling implementation detail (removed in React 17+) rather than a benefit developers rely on — it&#39;s the odd one out.</p></div><div class=\"ml-vi\"><p>Lợi ích thật sự, nổi tiếng của SyntheticEvent trong React là giao diện sự kiện nhất quán giữa các trình duyệt (A, về cơ bản lặp lại ở D) và mang theo dữ liệu/phương thức liên quan tới lan truyền sự kiện (stopPropagation, bubbles, v.v. — B). &quot;Giảm nhu cầu garbage collection&quot; mô tả một chi tiết triển khai cũ là event pooling (đã bị gỡ bỏ từ React 17+) chứ không phải một lợi ích lập trình viên thực sự dựa vào — đây là phương án lạc quẻ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The real, well-known benefits of React&#39;s SyntheticEvent are a consistent cross-browser event interface (A, essentially restated as D) and carrying the propagation-related data/methods (stopPropagation, bubbles, etc. — B). &quot;Reduces the need for garbage collection&quot; describes the old event-pooling implementation detail (removed in React 17+) rather than a benefit developers rely on — it&#39;s the odd one out.</p><p><strong>Note:</strong> Two papers mark this question differently. The course slides (Slot 11, 12) name two benefits of synthetic events: they work the same in every browser, and they carry the information needed for propagation. Garbage collection appears there as a cost of the old event pool. React 17 removed that pool.</p></div><div class=\"ml-vi\"><p>Lợi ích thật sự, nổi tiếng của SyntheticEvent trong React là giao diện sự kiện nhất quán giữa các trình duyệt (A, về cơ bản lặp lại ở D) và mang theo dữ liệu/phương thức liên quan tới lan truyền sự kiện (stopPropagation, bubbles, v.v. — B). &quot;Giảm nhu cầu garbage collection&quot; mô tả một chi tiết triển khai cũ là event pooling (đã bị gỡ bỏ từ React 17+) chứ không phải một lợi ích lập trình viên thực sự dựa vào — đây là phương án lạc quẻ.</p><p><strong>Lưu ý:</strong> Hai đề chấm câu này khác nhau. Slide môn (Slot 11, 12) nêu hai lợi ích của synthetic event: chạy như nhau trên mọi trình duyệt, và mang thông tin cần cho việc lan truyền sự kiện. Việc dọn rác được nêu là cái giá của bể sự kiện cũ. React 17 đã bỏ bể đó.</p></div>"
         },
         {
           "kind": "MCQ",

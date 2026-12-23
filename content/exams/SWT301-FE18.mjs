@@ -530,9 +530,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The earlier a fault is introduced, the more expensive it is to fix when found late; specifications are the earliest artifact here, so faults there are the most expensive.</p></div><div class=\"ml-vi\"><p>Lỗi được đưa vào càng sớm thì càng tốn kém khi phát hiện muộn; đặc tả là sản phẩm sớm nhất trong các lựa chọn nên lỗi ở đó tốn kém nhất.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The earlier a fault is made, the more work is built on top of it. A fault in the requirements spreads into the specification, design, code and tests, so it costs the most to fix.</p></div><div class=\"ml-vi\"><p>Lỗi sinh ra càng sớm thì càng nhiều thứ được xây lên trên nó. Lỗi ở yêu cầu lan sang đặc tả, thiết kế, mã và ca kiểm thử, nên sửa tốn nhất.</p></div>"
         },
         {
           "kind": "MCQ",

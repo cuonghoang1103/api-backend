@@ -1,0 +1,18 @@
+/** FDE 12.4 — hàm phí khi yêu cầu đổi giữa chừng: thêm giảm giá, và báo dữ liệu xấu thay vì tính bừa. */
+import { bai, mod, tn } from './_chung.mjs';
+
+export default mod('fde-12-4-dong-vai-khach', '12.4 One more thing', [
+  bai({
+    ten: 'Delivery fees, version two', kho: 'EASY', phut: 12, ham: 'fees', kieu: '(int[] grams, string[] zone, int[] discount) -> int[]', kn: ['validation', 'integer arithmetic'],
+    en: '<p>Compute the fee of each parcel. Zone <code>"in"</code> costs 20000, zone <code>"out"</code> 30000. The first 2000 grams are included, every <strong>started</strong> kilogram above costs 5000 more. After that the shop gets <code>discount[i]</code> percent off. Then the customer says: "Yesterday there was a negative fee." So: if the weight is not above 0, the zone is unknown, or the discount is not between 0 and 100, return <code>-1</code> for this parcel, which means "somebody has to look".</p>',
+    vi: '<p>Tính phí từng đơn. Vùng <code>"in"</code> giá 20000, vùng <code>"out"</code> giá 30000. Đã gồm 2000 gam đầu, sau đó mỗi ký, <strong>lẻ cũng tính tròn một ký</strong>, thêm 5000. Rồi shop được giảm <code>discount[i]</code> phần trăm. Khách lại nói: "Hôm qua có đơn phí bị âm." Vì vậy: nếu cân nặng không lớn hơn 0, vùng lạ, hoặc mức giảm không nằm trong khoảng 0 tới 100, thì trả về <code>-1</code> cho đơn đó, nghĩa là "cần người xem".</p>',
+    yc: [['All fees are whole numbers: the prices are multiples of 5000.', 'Phí nào cũng là số nguyên: các mức giá đều là bội của 5000.'], ['A discount of 100 gives a fee of 0. That is allowed.', 'Giảm 100 thì phí bằng 0. Vậy là hợp lệ.']],
+    goiY: [['Check first, calculate afterwards.', 'Kiểm trước, tính sau.'], ['Started kilograms: <code>(grams - 2000 + 999) / 1000</code> as a whole-number division, and not below 0.', 'Số ký tính tròn lên: <code>(grams - 2000 + 999) / 1000</code>, chia lấy phần nguyên, và không nhỏ hơn 0.']],
+    loi: [['Returning 0 for bad data. Then a wrong parcel travels for free, and nobody hears of it.', 'Dữ liệu xấu thì trả về 0. Khi đó đơn sai được đi miễn phí, mà không ai hay.'], ['Forgetting that a light parcel gives a negative extra weight: 1500 grams would be cheaper than 2000.', 'Quên rằng đơn nhẹ cho ra số ký thêm bị âm: 1500 gam lại rẻ hơn 2000.']],
+    gt: ['<p>In the interview say aloud what you add and why: "You spoke of a negative fee, so I check the input first." This sentence is worth as much as the function.</p>', '<p>Khi phỏng vấn, hãy nói to mình thêm gì và vì sao: "Anh vừa nhắc tới phí âm, nên em kiểm đầu vào trước." Câu đó đáng giá ngang với cả hàm.</p>'],
+    tns: [tn('input validation', 'kiểm dữ liệu đầu vào')],
+    dau: "/** Returns the fee of each parcel, or -1 if a person has to look at it */\nfunction fees(grams, zone, discount) {\n  // Write your solution here\n  return [];\n}\n",
+    giai: "function fees(grams, zone, discount) {\n  const result = [];\n  for (let i = 0; i < grams.length; i++) {\n    const base = zone[i] === 'in' ? 20000 : zone[i] === 'out' ? 30000 : -1;\n    if (grams[i] <= 0 || base < 0 || discount[i] < 0 || discount[i] > 100) {\n      result.push(-1);\n      continue;\n    }\n    const extra = Math.max(0, Math.ceil((grams[i] - 2000) / 1000));\n    result.push(((base + extra * 5000) * (100 - discount[i])) / 100);\n  }\n  return result;\n}\n",
+    cases: [{ args: [[1500, 4000, 2001], ['in', 'out', 'in'], [0, 0, 10]] }, { args: [[-200, 1000, 1000], ['in', 'island', 'out'], [0, 0, 120]] }, { args: [[2000, 5000], ['in', 'out'], [100, 10]] }, { args: [[0], ['in'], [0]], an: true }, { args: [[3000, 3001], ['out', 'out'], [0, 0]], an: true }, { args: [[], [], []], an: true }, { args: [[900], ['out'], [-5]], an: true }],
+  }),
+]);

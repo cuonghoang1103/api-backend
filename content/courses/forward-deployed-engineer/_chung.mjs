@@ -54,12 +54,13 @@ ${thaySo(L((a, b) => (e ? a : b), e), e)}
 `;
   return { title: `${so ? `${so} — ` : ''}${en}|||${so ? `${so} — ` : ''}${vi}`, slug, type, isFreePreview: true, description: haiNgon(moTa), content: mot(true) + mot(false) };
 };
-export const quiz = ({ slug, chuong, ten: [en, vi], moTa, giay = 900, cau }) => ({
+/** them(t, en): phần chữ đứng sau lời mở, ví dụ kịch bản phỏng vấn thử ở bài cuối khoá. */
+export const quiz = ({ slug, chuong, ten: [en, vi], moTa, giay = 900, cau, them }) => ({
   content: ['en', 'vi'].map((n) => `
 <div class="ml-${n}">
 <span class="eyebrow">${chuong === 0 ? (n === 'en' ? 'Section 0' : 'Mục 0') : `${n === 'en' ? 'Chapter' : 'Chương'} ${chuong}`} · ${n === 'en' ? 'Quiz' : 'Kiểm tra'}</span>
 <h2>${n === 'en' ? 'What would you do?' : 'Bạn sẽ làm gì?'}</h2>
-<p class="lead">${moTa.split('|||')[n === 'en' ? 0 : 1]} ${n === 'en' ? 'Read the explanation even when you were right.' : 'Đúng rồi cũng nên đọc lời giải.'}</p>
+<p class="lead">${moTa.split('|||')[n === 'en' ? 0 : 1]} ${n === 'en' ? 'Read the explanation even when you were right.' : 'Đúng rồi cũng nên đọc lời giải.'}</p>${them ? `\n${thaySo(them((a, b) => (n === 'en' ? a : b), n === 'en'), n === 'en')}` : ''}
 </div>
 `).join(''),
   title: `${chuong === 0 ? 'Section 0 quiz' : `Chapter ${chuong} quiz`} — ${en}|||${chuong === 0 ? 'Quiz Mục 0' : `Quiz Chương ${chuong}`} — ${vi}`,

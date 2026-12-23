@@ -11,6 +11,7 @@ Công ty và mọi người trong bộ này đều **không có thật**. / The 
 | `cotrang-postgres.sql` | Cùng dữ liệu, cho PostgreSQL / Same data for PostgreSQL |
 | `so-cod-tuan-47.xlsx` | Sổ tiền thu hộ kho Nam, một tuần / The accountant's cash-on-delivery sheet, South depot, one week |
 | `ke-toan/` | Phần mềm kế toán, Odoo và Jira giả, chạy trên máy bạn; dùng ở Chương 4 / Fake accounting, Odoo and Jira for Chapter 4 |
+| `bai-o-nha/` | Bài làm ở nhà của bài 12.3: hai sổ cân của một xưởng thép, khách khác / Take-home task of lesson 12.3: two weighing lists of a steel workshop, another customer |
 | `hoi.py` | Hỏi CSDL ở chế độ chỉ đọc / Query the database read-only |
 | `dap-an-nhan-50-phieu.csv` | Đáp án Lab 1, mở sau khi tự làm / Lab 1 answers, open after you try |
 

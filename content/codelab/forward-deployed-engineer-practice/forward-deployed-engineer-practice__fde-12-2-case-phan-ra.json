@@ -1,0 +1,268 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-12-2-case-phan-ra",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-12-2-case-phan-ra"
+  },
+  "exercises": [
+    {
+      "title": "The longest waiting",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "scan",
+        "maximum"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>One case goes through several steps. Step <em>i</em> begins at minute <code>start[i]</code> and ends at minute <code>end[i]</code>. The steps are in order and do not overlap. Between two steps the case lies on a table and <strong>waits</strong>. Return <code>[i, w]</code>: after which step (from 0) the case waits longest, and how many minutes <code>w</code>. If there are several, take the first.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>With fewer than two steps return <code>[-1, 0]</code>.</li>\n  <li>A waiting time of 0 is allowed.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một ca đi qua nhiều bước. Bước thứ <em>i</em> bắt đầu ở phút <code>start[i]</code> và xong ở phút <code>end[i]</code>. Các bước đã xếp theo thứ tự và không chồng lên nhau. Giữa hai bước, ca đó nằm trên bàn và <strong>chờ</strong>. Trả về <code>[i, w]</code>: sau bước nào (từ 0) thì chờ lâu nhất, và chờ bao nhiêu phút <code>w</code>. Có nhiều chỗ bằng nhau thì lấy chỗ đầu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Ít hơn hai bước thì trả về <code>[-1, 0]</code>.</li>\n  <li>Có thể chờ 0 phút.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "longestWait([0,32,37], [0,36,38])",
+          "output": "[0,32]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Waiting after step i: <code>start[i + 1] - end[i]</code>.|||Chờ sau bước i: <code>start[i + 1] - end[i]</code>.",
+        "Begin with <code>[-1, -1]</code> as the best so far, so that a waiting time of 0 also counts.|||Khởi đầu với giá trị tốt nhất là -1, để chỗ chờ 0 phút cũng được tính."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns [step, minutes] for the longest waiting after a step */\nfunction longestWait(start, end) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function longestWait(start, end) {\n  if (start.length < 2) return [-1, 0];\n  let where = 0;\n  let longest = -1;\n  for (let i = 0; i + 1 < start.length; i++) {\n    const wait = start[i + 1] - end[i];\n    if (wait > longest) {\n      longest = wait;\n      where = i;\n    }\n  }\n  return [where, longest];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>In a decomposition case you do this with a pencil: one case, the times, the gaps. At Co Trang the gap was the whole story.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Trong đề phân rã, bạn làm việc này bằng bút chì: một ca, các mốc giờ, các khoảng trống. Ở Cò Trắng, khoảng trống chính là cả câu chuyện.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: longestWait([0,32,37], [0,36,38])",
+              "vi": "Ca 1"
+            },
+            "goi": "longestWait([0,32,37], [0,36,38])",
+            "mongDoi": [
+              0,
+              32
+            ],
+            "du": {
+              "args": [
+                [
+                  0,
+                  32,
+                  37
+                ],
+                [
+                  0,
+                  36,
+                  38
+                ]
+              ],
+              "mong": [
+                0,
+                32
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: longestWait([0,10,30,50], [5,20,40,60])",
+              "vi": "Ca 2"
+            },
+            "goi": "longestWait([0,10,30,50], [5,20,40,60])",
+            "mongDoi": [
+              1,
+              10
+            ],
+            "du": {
+              "args": [
+                [
+                  0,
+                  10,
+                  30,
+                  50
+                ],
+                [
+                  5,
+                  20,
+                  40,
+                  60
+                ]
+              ],
+              "mong": [
+                1,
+                10
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: longestWait([7], [9])",
+              "vi": "Ca 3"
+            },
+            "goi": "longestWait([7], [9])",
+            "mongDoi": [
+              -1,
+              0
+            ],
+            "du": {
+              "args": [
+                [
+                  7
+                ],
+                [
+                  9
+                ]
+              ],
+              "mong": [
+                -1,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "longestWait([], [])",
+            "mongDoi": [
+              -1,
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                []
+              ],
+              "mong": [
+                -1,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "longestWait([0,5,9], [5,9,12])",
+            "mongDoi": [
+              0,
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  5,
+                  9
+                ],
+                [
+                  5,
+                  9,
+                  12
+                ]
+              ],
+              "mong": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "longestWait([0,60,61,200], [50,61,100,201])",
+            "mongDoi": [
+              2,
+              100
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  60,
+                  61,
+                  200
+                ],
+                [
+                  50,
+                  61,
+                  100,
+                  201
+                ]
+              ],
+              "mong": [
+                2,
+                100
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "longestWait",
+          "kieu": "(int[] start, int[] end) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] longestWait(int[] start, int[] end) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def longestWait(self, start: List[int], end: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Looking for the longest step instead of the longest gap. Then you speed up the work and nobody waits less.|||Đi tìm bước dài nhất thay vì khoảng trống dài nhất. Khi đó bạn làm cho việc nhanh hơn, mà không ai bớt chờ."
+        },
+        {
+          "loi": "Using <code>&gt;=</code>: with equal gaps you return the last one.|||Dùng <code>&gt;=</code>: hai khoảng bằng nhau thì trả về khoảng sau."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "lead time",
+          "vi": "thời gian từ đầu tới cuối"
+        }
+      ]
+    }
+  ]
+}

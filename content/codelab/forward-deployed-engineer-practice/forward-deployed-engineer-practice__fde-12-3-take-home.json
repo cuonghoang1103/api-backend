@@ -1,0 +1,215 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-12-3-take-home",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-12-3-take-home"
+  },
+  "exercises": [
+    {
+      "title": "Missing steel by scale and shift",
+      "language": "sql",
+      "difficulty": "HARD",
+      "estimatedMinutes": 20,
+      "points": 30,
+      "concepts": [
+        "DISTINCT",
+        "JOIN",
+        "CASE",
+        "text to number"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "postgresql",
+        "data cleaning",
+        "aggregate"
+      ],
+      "problemHtml": "<p>For every pair of <code>scale</code> and <code>shift</code> return <code>scale, shift, lots, missing_kg</code>: how many lots reached the warehouse, and how many kg fewer were weighed there than at the cutting table. Count every ticket once, and only lots that have arrived. Order by <code>scale</code>, then <code>shift</code>.</p>\n<p><b>Tables</b> (invented): <code>cut(lot, at, shift, scale, kg)</code>: tickets at the cutting table; the printer sometimes prints the <strong>same ticket twice</strong>. <code>store(lot, kg)</code>: the warehouse; <code>kg</code> is text, and with a comma it means <strong>tonnes</strong> (\"0,900\" is 900 kg). Lots still on their way are missing in <code>store</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>lots</code> and <code>missing_kg</code> are whole numbers.</li>\n  <li>Two tickets are the same if all columns are equal.</li>\n</ul>",
+      "problemHtmlVi": "<p>Với mỗi cặp <code>scale</code> và <code>shift</code>, trả về <code>scale, shift, lots, missing_kg</code>: bao nhiêu lô đã tới kho, và kho cân được ít hơn bàn cắt bao nhiêu kg. Mỗi phiếu chỉ tính một lần, và chỉ tính lô đã tới. Sắp theo <code>scale</code>, rồi <code>shift</code>.</p>\n<p><b>Các bảng</b> (đặt ra): <code>cut(lot, at, shift, scale, kg)</code>: phiếu cân ở bàn cắt; máy in thỉnh thoảng in <strong>cùng một phiếu hai lần</strong>. <code>store(lot, kg)</code>: kho; <code>kg</code> là chữ, có dấu phẩy thì là <strong>tấn</strong> (\"0,900\" là 900 kg). Lô còn trên đường thì chưa có trong <code>store</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>lots</code> và <code>missing_kg</code> là số nguyên.</li>\n  <li>Hai phiếu là một khi mọi cột đều giống nhau.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "scale | shift | lots | missing_kg\n------+-------+------+-----------\nA     | day   | 2    | 0         \nA     | night | 1    | 0         \nB     | day   | 1    | 18        \nB     | night | 2    | 36        ",
+          "explanation": "Expected result of check \"One day\" (row order does not matter).|||Kết quả mong đợi của kiểm \"Một ngày\" (thứ tự dòng không quan trọng)."
+        }
+      ],
+      "hintsJson": [
+        "First throw out double tickets, in a subquery with <code>DISTINCT</code>.|||Trước hết bỏ phiếu trùng, trong một truy vấn con có <code>DISTINCT</code>.",
+        "<code>REPLACE(kg, ',', '.')::numeric * 1000</code> turns tonnes into kg.|||<code>REPLACE(kg, ',', '.')::numeric * 1000</code> đổi tấn ra kg.",
+        "An inner join leaves out the lots that have not arrived.|||Nối trong (inner join) tự bỏ những lô chưa tới."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "thep-mini.sql",
+          "language": "sql",
+          "code": "-- thep-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- thep-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE cut (lot text, at timestamp, shift text, scale text, kg int);\nCREATE TABLE store (lot text PRIMARY KEY, kg text);\nINSERT INTO cut VALUES ('L1', '2026-10-05 08:00', 'day', 'A', 500), ('L2', '2026-10-05 09:00', 'day', 'A', 900), ('L3', '2026-10-05 10:00', 'day', 'B', 518), ('L4', '2026-10-05 20:00', 'night', 'B', 1018), ('L4', '2026-10-05 20:00', 'night', 'B', 1018),\n ('L5', '2026-10-05 21:00', 'night', 'B', 418), ('L6', '2026-10-05 22:00', 'night', 'A', 700), ('L7', '2026-10-05 23:50', 'night', 'B', 818);\nINSERT INTO store VALUES ('L1', '500'), ('L2', '0,900'), ('L3', '500'), ('L4', '1,000'), ('L5', '400'), ('L6', '700');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT c.scale, c.shift, COUNT(*)::int AS lots,\n       (SUM(c.kg) - SUM(CASE WHEN s.kg LIKE '%,%'\n                             THEN REPLACE(s.kg, ',', '.')::numeric * 1000   -- tonnes\n                             ELSE s.kg::numeric END))::int AS missing_kg\nFROM (SELECT DISTINCT * FROM cut) c        -- a ticket printed twice counts once\nJOIN store s ON s.lot = c.lot              -- lots on their way drop out here\nGROUP BY c.scale, c.shift\nORDER BY c.scale, c.shift;\n"
+        },
+        {
+          "name": "thep-mini.sql",
+          "language": "sql",
+          "code": "-- thep-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- thep-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE cut (lot text, at timestamp, shift text, scale text, kg int);\nCREATE TABLE store (lot text PRIMARY KEY, kg text);\nINSERT INTO cut VALUES ('L1', '2026-10-05 08:00', 'day', 'A', 500), ('L2', '2026-10-05 09:00', 'day', 'A', 900), ('L3', '2026-10-05 10:00', 'day', 'B', 518), ('L4', '2026-10-05 20:00', 'night', 'B', 1018), ('L4', '2026-10-05 20:00', 'night', 'B', 1018),\n ('L5', '2026-10-05 21:00', 'night', 'B', 418), ('L6', '2026-10-05 22:00', 'night', 'A', 700), ('L7', '2026-10-05 23:50', 'night', 'B', 818);\nINSERT INTO store VALUES ('L1', '500'), ('L2', '0,900'), ('L3', '500'), ('L4', '1,000'), ('L5', '400'), ('L6', '700');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>18 kg for every lot on scale B, in both shifts, and nothing on scale A. The table says it without accusing anybody.</p>",
+      "solutionExplanationHtmlVi": "<p>Lô nào trên cân B cũng lệch 18 kg, ca nào cũng vậy, còn cân A thì không lệch. Cái bảng nói ra điều đó mà không buộc tội ai.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pg",
+        "csdl": "CREATE TABLE cut (lot text, at timestamp, shift text, scale text, kg int);\nCREATE TABLE store (lot text PRIMARY KEY, kg text);\nINSERT INTO cut VALUES ('L1', '2026-10-05 08:00', 'day', 'A', 500), ('L2', '2026-10-05 09:00', 'day', 'A', 900), ('L3', '2026-10-05 10:00', 'day', 'B', 518), ('L4', '2026-10-05 20:00', 'night', 'B', 1018), ('L4', '2026-10-05 20:00', 'night', 'B', 1018),\n ('L5', '2026-10-05 21:00', 'night', 'B', 418), ('L6', '2026-10-05 22:00', 'night', 'A', 700), ('L7', '2026-10-05 23:50', 'night', 'B', 818);\nINSERT INTO store VALUES ('L1', '500'), ('L2', '0,900'), ('L3', '500'), ('L4', '1,000'), ('L5', '400'), ('L6', '700');",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "One day|||Một ngày",
+            "mongDoi": {
+              "cot": [
+                "scale",
+                "shift",
+                "lots",
+                "missing_kg"
+              ],
+              "hang": [
+                [
+                  "A",
+                  "day",
+                  2,
+                  0
+                ],
+                [
+                  "A",
+                  "night",
+                  1,
+                  0
+                ],
+                [
+                  "B",
+                  "day",
+                  1,
+                  18
+                ],
+                [
+                  "B",
+                  "night",
+                  2,
+                  36
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "Another double ticket and another lot on its way|||Thêm một phiếu trùng và một lô trên đường",
+            "an": true,
+            "themCsdl": "INSERT INTO cut VALUES ('L8', '2026-10-06 08:00', 'day', 'B', 318), ('L8', '2026-10-06 08:00', 'day', 'B', 318), ('L9', '2026-10-06 09:00', 'day', 'A', 999); INSERT INTO store VALUES ('L8', '300')",
+            "mongDoi": {
+              "cot": [
+                "scale",
+                "shift",
+                "lots",
+                "missing_kg"
+              ],
+              "hang": [
+                [
+                  "A",
+                  "day",
+                  2,
+                  0
+                ],
+                [
+                  "A",
+                  "night",
+                  1,
+                  0
+                ],
+                [
+                  "B",
+                  "day",
+                  2,
+                  36
+                ],
+                [
+                  "B",
+                  "night",
+                  2,
+                  36
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "Tonnes above one|||Trên một tấn",
+            "an": true,
+            "themCsdl": "INSERT INTO cut VALUES ('L10', '2026-10-06 20:00', 'night', 'A', 1250); INSERT INTO store VALUES ('L10', '1,250')",
+            "mongDoi": {
+              "cot": [
+                "scale",
+                "shift",
+                "lots",
+                "missing_kg"
+              ],
+              "hang": [
+                [
+                  "A",
+                  "day",
+                  2,
+                  0
+                ],
+                [
+                  "A",
+                  "night",
+                  2,
+                  0
+                ],
+                [
+                  "B",
+                  "day",
+                  1,
+                  18
+                ],
+                [
+                  "B",
+                  "night",
+                  2,
+                  36
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pg",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Grouping only by shift. The night looks guilty, because it uses scale B more often.|||Chỉ gộp theo ca. Ca đêm trông như có lỗi, vì họ dùng cân B nhiều hơn."
+        },
+        {
+          "loi": "A left join: a lot on its way counts as stolen.|||Nối trái: lô còn trên đường bị tính là mất."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "confounder",
+          "vi": "yếu tố gây nhiễu"
+        }
+      ]
+    }
+  ]
+}

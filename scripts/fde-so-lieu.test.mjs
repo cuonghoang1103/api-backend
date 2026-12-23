@@ -28,12 +28,20 @@ const CHUNG = [
   [/\b\d{1,3}(?:[–-]\d{1,3})? ?(?:minutes?|phút|hours?|giờ|tiếng|days?|ngày|weeks?|tuần|years?|năm|min|s|seconds?|giây|characters|chữ|words|USD|token)/g, 'thời lượng làm bài, thời gian biểu, giá giả định ghi rõ trong câu'],
   [/\b(?:lessons?|bài|Lesson|Bài|Chapters?|Chương|Section|Mục|Lab|app|Ch\.|Python|Rule|Quy tắc|tệp|file|phần|part|version|bản) \d+(?:\.\d+)?(?:[,–]\s?\d+)*|\b\d{1,2}\.\d(?= (?:is it|có|from|từ|bringing|mang|buổi|dạy|teaching|the|bản|hôm|where|FDE|vẽ|đo|dữ|cách|ngồi|draw|meas|is|ques|sit|có|chọn|tiêu|những|luật|a |phân|installing|cài|secrets|bí|CI|rolling|đưa|knowing|biết|updates|cập|two|hai|English|nói|three|ba|people|người|how|Viet|prices|báo|reading|đọc))/g, 'số bài, số chương, phiên bản'],
 ];
+/** Số bài trong ngoặc, ví dụ (12.2). */
+const SO_BAI = Object.fromEntries(['8.8', '10.2', '11.6', '12.1', '12.2', '12.3', '12.4', '12.5', '12.6', '12.7'].map((x) => [x, 'số bài']));
 const RIENG = {
+  's12/phan-ra.mjs': 'năm đề phân rã, công ty và con số đặt ra, bài ghi rõ', 's12/khach-that.mjs': 'mẫu thoả thuận, trang kết quả ví dụ (ghi rõ là đặt ra), thang điểm',
   's11/luat.mjs': 'số hiệu văn bản, số điều, mức trong luật; mỗi dòng ghi điều nào, có link bản gốc',
   's00/bat-dau-1.mjs': 'thị trường, có link nguồn', 's00/doc-tin.mjs': 'tin tuyển, có link nguồn, và ví dụ của Minh', 's00/tu-cham.mjs': 'thang tự chấm và nhân vật Minh, bịa có ghi rõ',
   's00/mot-tuan.mjs': 'tin nhắn minh hoạ, bài ghi rõ là đặt ra', 's00/ban-do.mjs': 'thang năng lực của khoá', 's00/bat-dau-2.mjs': 'quy mô công ty và nhịp học', 's00/vai-tro.mjs': 'tình huống chung', 's00/quiz.mjs': 'thị trường, có ở bài 0.8',
 };
 const TUNG_SO = {
+  's12/vong.mjs': { ...SO_BAI, 25: 'phần trăm đi lại, có link', 50: 'phần trăm đi lại, có link', 95: 'câu hỏi phỏng vấn mẫu', 60: 'cỡ Cò Trắng, bài 0.5' },
+  's12/take-home.mjs': { '0,770': 'ô đầu tiên ghi bằng tấn trong can-kho.csv', 100: 'mẫu số', 10: 'thang điểm', 60: 'cỡ bài tập', 24: 'bài tập hai lớp', 30: 'bài tập hai lớp' },
+  's12/dong-vai.mjs': { ...SO_BAI, 12: 'số bài', 6069: 'phiếu của chị Vy, đoạn thoại đặt ra', 20000: 'giá trong phi_1.py', '20,000': 'giá trong phi_1.py', '20.000': 'giá trong phi_1.py', '30,000': 'giá trong phi_1.py', '30.000': 'giá trong phi_1.py', '5,000': 'giá trong phi_1.py', '5.000': 'giá trong phi_1.py', 100: 'phần trăm', 10: 'thang điểm' },
+  's12/sau-chuyen.mjs': { ...SO_BAI, 10: 'tên bài pv-10-3', 400: 'ảnh đi chơi', 100: 'mẫu số', 32: 'ví dụ đặt ra', 9: 'ví dụ đặt ra', 71: 'ví dụ đặt ra' },
+  's12/quiz.mjs': { ...SO_BAI, 9.1: 'số bài', 9: 'tên bài pv-9-1', 10: 'số chương', 12: 'phút trong kịch bản; tiền trong tình huống', 14: 'mức đạt', 20: 'số câu, thang điểm; tiền trong tình huống', 30: 'phút trong kịch bản', 38: 'phút trong kịch bản', 42: 'phút trong kịch bản', 45: 'phút trong kịch bản', 2000: 'đề đặt ra', '2,000': 'đề đặt ra', '2.000': 'đề đặt ra', '45,000': 'đề đặt ra', '45.000': 'đề đặt ra', 70: 'mục tiêu', 100: 'mẫu số' },
   's00/gap-khach.mjs': { 10: 'LIMIT 10', '1.1': 'cỡ tệp zip', '1,1': 'cỡ tệp zip', 3.9: 'phiên bản Python', 40: 'số phiếu bấm giờ trong bảng tệp' },
   's01/truoc-khi-gap.mjs': { 35: 'lịch khảo sát', 30: 'phòng khám trong bài tập', 15: 'phòng khám', 60: 'phòng khám', 50: 'cỡ mẫu tự chọn', 24: 'thời hạn báo lộ dữ liệu' },
   's01/phong-van.mjs': { 50: '', 10: 'số câu hỏi trong bài đóng vai' },

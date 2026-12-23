@@ -31,9 +31,13 @@ function ghi(o) { mkdirSync(KHO, { recursive: true }); appendFileSync(path.join(
 export const soat = (prompt, o) => (MODEL_SOAT.startsWith('claude-') ? claude(prompt, o) : gemini(prompt, { ...o, model: MODEL_SOAT }));
 /** Viết: mặc định Gemini. QUIZ_MODEL_VIET=claude-… ⇒ viết bằng Claude Code (tốn hạn mức gói Claude — chỉ dùng khi được phép). */
 export const viet = (prompt, o) => (MODEL_VIET.startsWith('claude-') ? claude(prompt, { ...o, model: o.model || MODEL_VIET, giay: 1500 }) : gemini(prompt, o));
+const SAN_TUAN = Number(process.env.QUIZ_SAN_TUAN || 0); let kiemLuc = 0; // dừng khi hạn mức tuần (dùng chung với việc khác) xuống dưới sàn này
+/** % hạn mức tuần nhóm Gemini còn lại; không đọc được ⇒ null. */
+export async function conTuan() { const { ra } = await chay(path.join(BIN, 'agy'), ['usage'], '', 60); const m = /^Gemini Models\tWeekly Limit Remaining\t(\d+)%/m.exec(ra); return m ? Number(m[1]) : null; }
 let hetHan = null; // hết hạn mức ⇒ mọi lượt sau dừng ngay, không gõ cửa tiếp
 export async function gemini(prompt, { viec, giay = 900, model = MODEL_VIET } = {}) {
   if (hetHan) throw new Error(hetHan);
+  if (SAN_TUAN && Date.now() - kiemLuc > 180000) { kiemLuc = Date.now(); const con = await conTuan(); if (con !== null && con < SAN_TUAN) { hetHan = `Hạn mức Gemini tuần còn ${con}% < sàn ${SAN_TUAN}% — dừng để nhường việc khác`; process.exitCode = 3; throw new Error(hetHan); } }
   if (/carbon/i.test(model)) throw new Error('Không dùng model Carbon');
   for (let lan = 1; lan <= 2; lan++) {
     const t0 = Date.now(); const { ra, loi } = await chay(path.join(BIN, 'agy'), ['-p', prompt, '--model', model, '--sandbox', '--print-timeout', `${giay}s`, '--output-format', 'json'], '', giay + 30);

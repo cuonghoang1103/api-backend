@@ -552,8 +552,8 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'Express decides a function is an error handler by counting its declared parameters at registration time (<code>fn.length</code>). Drop the unused <code>next</code> and your error handling quietly disappears — no warning at startup. Keep the 4th parameter even when unused, and register the handler LAST (after the JSON 404).',
-            'Express xác định một hàm là error handler bằng cách đếm số tham số khai báo lúc đăng ký (<code>fn.length</code>). Bỏ tham số <code>next</code> không dùng tới là toàn bộ phần xử lý lỗi âm thầm biến mất — không có cảnh báo nào lúc khởi động. Hãy giữ tham số thứ 4 dù không dùng, và đăng ký handler CUỐI CÙNG (sau lệnh 404 JSON).' +
+            'Express decides a function is an error handler by counting its declared parameters (<code>fn.length</code>) when an error reaches it. Drop the unused <code>next</code> and your error handling quietly disappears — no warning at startup. Keep the 4th parameter even when unused, and register the handler LAST (after the JSON 404).',
+            'Express xác định một hàm là error handler bằng cách đếm số tham số khai báo (<code>fn.length</code>) khi có lỗi đi tới hàm đó. Bỏ tham số <code>next</code> không dùng tới là toàn bộ phần xử lý lỗi âm thầm biến mất — không có cảnh báo nào lúc khởi động. Hãy giữ tham số thứ 4 dù không dùng, và đăng ký handler CUỐI CÙNG (sau lệnh 404 JSON).' +
               sim('nodejs-error-handling', 'nodejs-5-4-xu-ly-loi', 'Xem mô phỏng đường đi của lỗi'),
           ),
         }),

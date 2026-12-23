@@ -594,7 +594,7 @@ shell  PID1=sh          dừng mất 1,2s   log: SAN-SANG 8
 slim   PID1=node        dừng mất 0,2s   log: SAN-SANG 1 | NHAN-SIGTERM | DA-DONG</div>
 
 <div class="danger">
-<p><strong>Two of the three never printed <code>NHAN-SIGTERM</code>.</strong> With <code>npm start</code>, npm received the signal, died, and reported <code>npm error signal SIGTERM</code> — its Node child was killed without ever being asked to shut down. With the shell form, <code>sh</code> received the signal and does not forward signals to its children, so the application heard nothing at all: its log ends at <code>SAN-SANG 8</code>. The graceful shutdown handler exists in the source, is correct, and has never once executed in production.</p>
+<p><strong>Two of the three never printed <code>NHAN-SIGTERM</code>.</strong> With <code>npm start</code>, npm received the signal and passed it to the shell it had started, not to Node. That shell died without telling Node, npm reported <code>npm error signal SIGTERM</code> and exited, and Node was killed along with the container without ever being asked to shut down. With the shell form, <code>sh</code> received the signal and does not forward signals to its children, so the application heard nothing at all: its log ends at <code>SAN-SANG 8</code>. The graceful shutdown handler exists in the source, is correct, and has never once executed in production.</p>
 </div>
 
 <h3>What that costs, measured</h3>
@@ -719,7 +719,7 @@ shell  PID1=sh          dừng mất 1,2s   log: SAN-SANG 8
 slim   PID1=node        dừng mất 0,2s   log: SAN-SANG 1 | NHAN-SIGTERM | DA-DONG</div>
 
 <div class="danger">
-<p><strong>Hai trong ba cách chưa từng in ra <code>NHAN-SIGTERM</code>.</strong> Với <code>npm start</code>, npm nhận tín hiệu, chết, và báo <code>npm error signal SIGTERM</code> — tiến trình Node con của nó bị giết mà chưa từng được hỏi ý kiến. Với dạng shell, <code>sh</code> nhận tín hiệu và <em>không</em> chuyển tiếp tín hiệu cho con, nên ứng dụng chẳng nghe thấy gì: log của nó dừng ở <code>SAN-SANG 8</code>. Cái handler tắt êm ấy tồn tại trong mã nguồn, hoàn toàn đúng, và chưa một lần nào được thực thi ở production.</p>
+<p><strong>Hai trong ba cách chưa từng in ra <code>NHAN-SIGTERM</code>.</strong> Với <code>npm start</code>, npm nhận tín hiệu rồi chuyển cho shell mà nó mở, không phải cho Node. Shell đó chết mà không báo cho Node, npm in <code>npm error signal SIGTERM</code> rồi thoát, và Node bị giết cùng container mà chưa từng được yêu cầu tắt êm. Với dạng shell, <code>sh</code> nhận tín hiệu và <em>không</em> chuyển tiếp tín hiệu cho con, nên ứng dụng chẳng nghe thấy gì: log của nó dừng ở <code>SAN-SANG 8</code>. Cái handler tắt êm ấy tồn tại trong mã nguồn, hoàn toàn đúng, và chưa một lần nào được thực thi ở production.</p>
 </div>
 
 <h3>Cái đó tốn gì, đo thật</h3>
@@ -1640,113 +1640,123 @@ git revert &lt;sha_xau&gt;
         timeLimitSeconds: 800,
         questions: [
           {
-            question: 'Four images of the same app measured 440,0MB (FROM node:22, COPY . ., npm install), 79,6MB (node:22-slim, npm ci --omit=dev), 58,8MB (alpine) and 77,5MB (multi-stage on slim). What accounts for almost all of the 440MB figure?|||Bốn ảnh của cùng một app đo được 440,0MB (FROM node:22, COPY . ., npm install), 79,6MB (node:22-slim, npm ci --omit=dev), 58,8MB (alpine) và 77,5MB (multi-stage trên slim). Cái gì chiếm gần như toàn bộ con số 440MB?',
+            question: 'Four images of the same app measured 440.0MB (FROM node:22, COPY . ., npm install), 79.6MB (node:22-slim, npm ci --omit=dev), 58.8MB (alpine) and 77.5MB (multi-stage on slim). What accounts for almost all of the 440MB figure?|||Bốn ảnh của cùng một app đo được 440,0MB (FROM node:22, COPY . ., npm install), 79,6MB (node:22-slim, npm ci --omit=dev), 58,8MB (alpine) và 77,5MB (multi-stage trên slim). Cái gì chiếm gần như toàn bộ con số 440MB?',
             options: [
-              'The application source code, which is larger than it looks once Docker stores it|||Mã nguồn ứng dụng, vốn lớn hơn vẻ ngoài khi Docker lưu lại',
-              'A 381MB base image carrying a full toolchain, plus devDependencies (typescript, vitest) and the host node_modules copied in by COPY . .|||Một ảnh nền 381MB mang theo cả toolchain đầy đủ, cộng devDependencies (typescript, vitest) và node_modules của máy host bị COPY . . chép vào',
-              'Docker layer metadata, which grows with the number of instructions|||Metadata tầng của Docker, thứ phình lên theo số lệnh trong Dockerfile',
-              'npm install caching the package tarballs inside the image|||npm install cache các gói tarball ngay bên trong ảnh',
+              'Application source code and `package.json` files duplicated across build layers|||Mã nguồn ứng dụng và file `package.json` bị nhân bản qua nhiều tầng khi build',
+              'The full `node:22` base image, `devDependencies`, and host `node_modules`|||Ảnh nền `node:22` đầy đủ, `devDependencies`, và `node_modules` từ máy host',
+              'Docker layer manifests, build logs, and `Dockerfile` metadata saved in the image|||Siêu dữ liệu tầng Docker, nhật ký build, và lịch sử `Dockerfile` lưu trong ảnh',
+              'Package tarballs cached in `~/.npm` by `npm install` inside `node:22`|||Gói tarball được `npm install` lưu cache trong `~/.npm` của `node:22`',
             ],
             correctIndex: 1,
+            explanation: 'The `node:22` base image alone is 381MB because it ships full Debian plus build tools like `gcc`, `make`, `python3`, `git`, and `curl`. Adding `devDependencies` like `typescript` and `vitest` plus host `node_modules` copied by `COPY . .` pushes it to 440MB. Source code is only a few kilobytes and is not duplicated across layers. Docker metadata adds negligible overhead compared to the base image, and the `~/.npm` cache is about 19MB, far short of 440MB.|||Riêng ảnh nền `node:22` đã nặng 381MB vì chứa Debian đầy đủ cùng bộ công cụ build như `gcc`, `make`, `python3`, `git` và `curl`. Cộng thêm `devDependencies` như `typescript`, `vitest` và `node_modules` từ máy host do `COPY . .` chép vào tạo nên con số 440MB. Mã nguồn app chỉ vài kilobyte và không bị nhân bản qua từng tầng. Siêu dữ liệu tầng Docker chiếm rất ít dung lượng, còn bộ nhớ đệm `~/.npm` chỉ khoảng 19MB, không phải phần chính của 440MB.',
             points: 1,
           },
           {
-            question: 'Changing one line in src/index.js and rebuilding took 3,00s with "COPY . . then RUN npm ci" and 0,54s with "COPY package*.json, RUN npm ci, then COPY src". Why?|||Sửa một dòng trong src/index.js rồi build lại mất 3,00s với "COPY . . rồi RUN npm ci" và 0,54s với "COPY package*.json, RUN npm ci, rồi COPY src". Vì sao?',
+            question: 'Changing one line in src/index.js and rebuilding took 3.00s with "COPY . . then RUN npm ci" and 0.54s with "COPY package*.json, RUN npm ci, then COPY src". Why?|||Sửa một dòng trong src/index.js rồi build lại mất 3,00s với "COPY . . rồi RUN npm ci" và 0,54s với "COPY package*.json, RUN npm ci, rồi COPY src". Vì sao?',
             options: [
-              'The second Dockerfile copies fewer files, so the COPY instruction itself is faster|||Dockerfile thứ hai chép ít file hơn nên bản thân lệnh COPY nhanh hơn',
-              'When an instruction’s inputs change, that layer and every layer after it rebuilds — putting COPY . . before npm ci makes every source edit invalidate the install|||Khi đầu vào của một lệnh đổi thì tầng đó và MỌI tầng sau nó bị build lại — đặt COPY . . trước npm ci làm mọi lần sửa mã nguồn đều vô hiệu hoá phần cài đặt',
-              'npm ci is faster when package.json is the only file in the working directory|||npm ci chạy nhanh hơn khi package.json là file duy nhất trong thư mục làm việc',
-              'BuildKit parallelises COPY and RUN when they are in that order|||BuildKit chạy song song COPY và RUN khi chúng nằm theo thứ tự đó',
+              'Copying fewer files in total makes the `COPY` step itself complete much more quickly|||Chép ít file hơn làm bản thân lệnh `COPY` chạy nhanh hơn nhiều khi build lại',
+              'A modified layer invalidates all later layers, so `COPY . .` forces `npm ci` again|||Tầng đổi làm mất cache mọi tầng sau, nên `COPY . .` buộc `npm ci` chạy lại',
+              'BuildKit runs `COPY` and `RUN` in parallel when `package*.json` is copied before `src`|||BuildKit chạy song song `COPY` và `RUN` nếu chép `package*.json` trước cả `src`',
+              '`npm ci` resolves packages faster when `src` is not yet present in `WORKDIR`|||`npm ci` cài gói nhanh hơn khi thư mục `src` chưa nằm trong `WORKDIR`',
             ],
             correctIndex: 1,
+            explanation: 'Docker reuses cached layers until an instruction\'s input changes, then rebuilds that layer and every layer after it. Putting `COPY package*.json` and `RUN npm ci` before `COPY src` lets `npm ci` stay cached across source edits until the lockfile changes. Copying a few source files takes milliseconds, not seconds. `npm ci` only reads `package.json` and `package-lock.json`, so having `src` present does not slow it down, and BuildKit cannot run `RUN npm ci` in parallel with the `COPY` step it depends on.|||Docker dùng lại cache từng tầng cho tới khi đầu vào của một lệnh thay đổi, rồi build lại tầng đó cùng mọi tầng đứng sau nó. Đặt `COPY package*.json` và `RUN npm ci` trước `COPY src` giúp tầng `npm ci` giữ nguyên cache khi sửa mã nguồn, chỉ chạy lại khi lockfile đổi. Bản thân việc chép vài file mã nguồn chỉ tốn vài mili giây. `npm ci` không đọc thư mục `src` nên sự có mặt của `src` không làm nó chậm đi, và BuildKit không thể chạy song song `RUN npm ci` với bước `COPY` mà nó phụ thuộc.',
             points: 1,
           },
           {
-            question: 'With "COPY . ." and no .dockerignore, the build transferred 64,27MB of context, took 6,33s and produced a 97,2MB image; with a four-line .dockerignore it transferred 235 bytes, took 3,06s and produced 79,6MB. Beyond speed and size, what danger did the 17,6MB represent?|||Với "COPY . ." và không có .dockerignore, lần build truyền 64,27MB context, mất 6,33s và cho ra ảnh 97,2MB; với một .dockerignore bốn dòng thì truyền 235 byte, mất 3,06s và cho ra 79,6MB. Ngoài tốc độ và dung lượng, 17,6MB đó đại diện cho mối nguy gì?',
+            question: 'With "COPY . ." and no .dockerignore, the build transferred 64.27MB of context, took 6.33s and produced a 97.2MB image; with a four-line .dockerignore it transferred 235 bytes, took 3.06s and produced 79.6MB. Beyond speed and size, what danger did the 17.6MB represent?|||Với "COPY . ." và không có .dockerignore, lần build truyền 64,27MB context, mất 6,33s và cho ra ảnh 97,2MB; với một .dockerignore bốn dòng thì truyền 235 byte, mất 3,06s và cho ra 79,6MB. Ngoài tốc độ và dung lượng, 17,6MB đó đại diện cho mối nguy gì?',
             options: [
-              'It was the .git directory, which slows down subsequent COPY operations|||Đó là thư mục .git, thứ làm chậm các lệnh COPY về sau',
-              'It was the host’s node_modules compiled for the wrong architecture, sitting inside the image ready to shadow the correct one installed by npm ci|||Đó là node_modules của máy host biên dịch cho SAI kiến trúc, nằm trong ảnh sẵn sàng che mất bản đúng do npm ci cài',
-              'It was build cache that would be invalidated on the next build anyway|||Đó là cache build mà lần build sau đằng nào cũng vô hiệu hoá',
-              'It was duplicated layer metadata that inflates registry storage costs|||Đó là metadata tầng bị nhân đôi làm phình chi phí lưu trữ ở registry',
+              'Stale `dist` bundles left on disk that trigger a Docker build failure|||Thư mục `dist` cũ trên máy làm quá trình build Docker bị lỗi ngay',
+              'Host `node_modules` built for the wrong architecture that can shadow `npm ci`|||`node_modules` của máy host sai kiến trúc, có thể che mất bản do `npm ci` cài',
+              'BuildKit cache layers that stay corrupted across subsequent rebuilds on the host|||Các tầng cache BuildKit bị hỏng và gây lỗi cho những lần build sau trên máy host',
+              'Duplicated layer metadata that breaks `docker pull` on the server|||Siêu dữ liệu tầng bị lặp khiến lệnh `docker pull` trên máy chủ thất bại',
             ],
             correctIndex: 1,
+            explanation: 'The extra 17.6MB in the image was the host\'s `node_modules`, which on a Mac contains arm64 native binaries inside a linux/amd64 image and can shadow packages installed by `npm ci`, crashing native addons at runtime. Copying a stale `dist` folder can cause confusion, but it does not make Docker fail the build. BuildKit cache is stored outside the image rather than transferred in the build context, and layer metadata is not duplicated into the image by `COPY . .` to break `docker pull`.|||17,6MB thừa trong ảnh chính là `node_modules` của máy host; trên máy Mac, nó chứa file nhị phân arm64 chui vào ảnh linux/amd64 và sẵn sàng che mất bản đúng do `npm ci` cài, làm module native sập lúc chạy. Chép thư mục `dist` cũ chỉ gây nhầm lẫn chứ không làm Docker báo lỗi khi build. Cache BuildKit nằm ở bộ build chứ không được gửi trong context, và `COPY . .` không nhân đôi siêu dữ liệu tầng làm hỏng `docker pull`.',
             points: 1,
           },
           {
             question: 'Three containers were stopped. With CMD ["npm","start"] the log showed "npm error signal SIGTERM"; with CMD node src/index.js (shell form) the log ended at startup; only with CMD ["node","src/index.js"] did the app log NHAN-SIGTERM and DA-DONG. What is the mechanism?|||Ba container được dừng. Với CMD ["npm","start"] log hiện "npm error signal SIGTERM"; với CMD node src/index.js (dạng shell) log dừng ở lúc khởi động; chỉ với CMD ["node","src/index.js"] thì app mới log ra NHAN-SIGTERM và DA-DONG. Cơ chế ở đây là gì?',
             options: [
-              'Docker sends SIGTERM only to processes started with the exec form|||Docker chỉ gửi SIGTERM tới tiến trình khởi bằng dạng exec',
-              'npm and sh intercept signals and convert them to SIGKILL before forwarding|||npm và sh chặn tín hiệu rồi chuyển thành SIGKILL trước khi chuyển tiếp',
-              'Docker sends SIGTERM to PID 1, and whatever CMD names becomes PID 1 — npm dies without asking its child, and sh does not forward signals to children at all|||Docker gửi SIGTERM tới PID 1, và thứ nào được CMD gọi tên sẽ là PID 1 — npm chết mà không hỏi ý con nó, còn sh thì hoàn toàn không chuyển tiếp tín hiệu cho con',
-              'The shell form runs in a subshell that exits before the signal is delivered|||Dạng shell chạy trong một subshell thoát ra trước khi tín hiệu được gửi tới',
+              'Docker sends `SIGTERM` to the exec form and sends `SIGKILL` directly to shell processes|||Docker gửi `SIGTERM` cho dạng exec và gửi thẳng `SIGKILL` cho tiến trình dạng shell',
+              'Both `npm` and `sh` intercept `SIGTERM` and convert it into `SIGKILL` for child processes|||Cả `npm` và `sh` đều chặn `SIGTERM` rồi chuyển thành `SIGKILL` trước khi báo cho con',
+              'Docker sends `SIGTERM` to PID 1, and with `npm` or `sh` in front it never reaches Node|||Docker gửi `SIGTERM` tới PID 1, mà có `npm` hay `sh` đứng trước thì Node không nhận được',
+              'The shell form launches Node in a detached subshell that exits before signals arrive|||Dạng shell chạy Node trong một subshell tách rời và thoát trước khi tín hiệu tới',
             ],
             correctIndex: 2,
+            explanation: 'Docker sends `SIGTERM` to PID 1, which is the process started by `CMD`. With `CMD ["npm","start"]`, `npm` is PID 1 and passes the signal only to the shell it started; that shell dies without telling Node. With shell form, `/bin/sh` is PID 1 and does not forward signals, so Docker eventually sends `SIGKILL`. Only exec form `CMD ["node","src/index.js"]` makes Node PID 1. Docker does not switch to `SIGKILL` based on `CMD` syntax, `npm` and `sh` do not translate `SIGTERM` into `SIGKILL`, and the shell stays alive rather than exiting early.|||Docker gửi `SIGTERM` tới đúng PID 1, tức tiến trình do `CMD` khởi chạy. Với `CMD ["npm","start"]`, `npm` là PID 1 và chỉ chuyển tín hiệu cho shell nó mở; shell đó chết mà không báo cho Node. Với dạng shell, `/bin/sh` là PID 1 và không chuyển tiếp tín hiệu nên Docker giết container bằng `SIGKILL` khi hết ân hạn. Chỉ dạng exec `CMD ["node","src/index.js"]` mới đặt Node ở PID 1. Docker không đổi sang `SIGKILL` theo cú pháp `CMD`, `npm` và `sh` không chuyển `SIGTERM` thành `SIGKILL`, và shell vẫn sống chứ không thoát trước khi tín hiệu tới.',
             points: 1,
           },
           {
-            question: 'On Docker 29.5.3, a container serving a 3-second request was killed after about 1,26s with exit code 137 by a bare "docker stop", three times out of three, while "docker stop -t 5" exited cleanly with code 0 and the client got its 200. What should you conclude?|||Trên Docker 29.5.3, một container đang phục vụ một request 3 giây bị giết sau khoảng 1,26s với mã thoát 137 bởi lệnh "docker stop" trần, ba lần trên ba, trong khi "docker stop -t 5" thoát sạch với mã 0 và client nhận được 200. Bạn nên kết luận gì?',
+            question: 'On Docker 29.5.3, a container serving a 3-second request was killed after about 1.26s with exit code 137 by a bare "docker stop", three times out of three, while "docker stop -t 5" exited cleanly with code 0 and the client got its 200. What should you conclude?|||Trên Docker 29.5.3, một container đang phục vụ một request 3 giây bị giết sau khoảng 1,26s với mã thoát 137 bởi lệnh "docker stop" trần, ba lần trên ba, trong khi "docker stop -t 5" thoát sạch với mã 0 và client nhận được 200. Bạn nên kết luận gì?',
             options: [
-              'Exit 137 is 128+9 (SIGKILL) — the grace period ran out mid-request, so stop_grace_period must be set explicitly rather than inherited from a default you have not measured|||Mã 137 là 128+9 (SIGKILL) — khoảng ân hạn hết giữa lúc đang xử lý request, nên phải đặt stop_grace_period tường minh chứ đừng thừa kế một mặc định bạn chưa đo',
-              'Exit 137 always means the container ran out of memory|||Mã 137 luôn có nghĩa là container hết bộ nhớ',
-              'The application’s SIGTERM handler is buggy and should call process.exit() immediately|||Handler SIGTERM của ứng dụng bị lỗi và nên gọi process.exit() ngay lập tức',
-              'The documented 10-second default applied and the request simply took longer than that|||Mặc định 10 giây như tài liệu ghi đã được áp dụng và request đơn giản là mất lâu hơn thế',
+              'Exit 137 means the grace period ended, so set `stop_grace_period` explicitly|||Mã 137 là hết ân hạn, nên cần đặt `stop_grace_period` tường minh',
+              'Exit 137 indicates the container hit its memory limit during the 3-second request|||Mã 137 cho thấy container bị hết bộ nhớ khi đang xử lý request 3 giây',
+              'The app `SIGTERM` handler is misconfigured and should call `process.exit(0)` at once|||Handler `SIGTERM` của app bị lỗi và nên gọi `process.exit(0)` ngay lập tức',
+              'The documented 10-second default applied, and the request simply took over ten seconds|||Mặc định 10 giây theo tài liệu đã áp dụng và request thật ra chạy quá mười giây',
             ],
             correctIndex: 0,
+            explanation: 'Exit code 137 equals 128 + 9 (`SIGKILL`). Here the default grace period expired around 1.26s while the 3-second request was still finishing, proving you must set `stop_grace_period` (or `docker stop -t`) explicitly instead of relying on an unmeasured default. Exit 137 can mean OOM in other cases, but passing `-t 5` succeeded cleanly with code 0, ruling out memory limits. Calling `process.exit(0)` immediately would cut off in-flight requests, and the container was killed at ~1.26s, not after 10 seconds.|||Mã thoát 137 là 128 + 9 (`SIGKILL`). Ở đây khoảng ân hạn mặc định đã hết sau khoảng 1,26 giây khi request 3 giây chưa xong, nên cần đặt `stop_grace_period` (hoặc `docker stop -t`) tường minh thay vì dựa vào mặc định chưa đo. Mã 137 có thể là hết RAM ở tình huống khác, nhưng khi thêm `-t 5` container thoát sạch với mã 0, loại trừ lỗi bộ nhớ. Gọi `process.exit(0)` ngay lập tức sẽ cắt đứt request đang chạy, và container bị giết sau ~1,26 giây chứ không phải sau 10 giây.',
             points: 1,
           },
           {
             question: 'A Dockerfile wrote a token into .npmrc, ran npm ci, and deleted the file with rm -f in the SAME RUN instruction. docker history --no-trunc still printed the token, and docker inspect printed the DATABASE_URL. Why?|||Một Dockerfile ghi một token vào .npmrc, chạy npm ci, rồi xoá file bằng rm -f trong CÙNG một lệnh RUN. docker history --no-trunc vẫn in ra cái token, và docker inspect in ra DATABASE_URL. Vì sao?',
             options: [
-              'rm -f only marks files as deleted; the bytes remain in the layer filesystem|||rm -f chỉ đánh dấu file là đã xoá; các byte vẫn nằm trong hệ thống tệp của tầng',
-              'docker history stores the command that created each layer with build args already substituted, and ENV values are written into Config.Env — neither is a file, so deleting files cannot help|||docker history lưu chính cái lệnh đã tạo ra mỗi tầng với build arg đã được thay vào, còn giá trị ENV thì được ghi vào Config.Env — cả hai đều không phải file, nên xoá file không cứu được',
-              'The token was cached in the BuildKit layer cache and leaked from there|||Token bị cache trong bộ nhớ đệm tầng của BuildKit và rò rỉ từ đó',
-              'npm wrote a copy of the token into package-lock.json during npm ci|||npm đã ghi một bản sao của token vào package-lock.json trong lúc chạy npm ci',
+              '`rm -f` hides the file path while raw bytes remain inside the `RUN` layer|||Lệnh `rm -f` che tên file còn các byte gốc vẫn nằm ở tầng `RUN` của ảnh',
+              'Image metadata stores expanded `RUN` commands and `ENV` lives in `Config.Env`|||Siêu dữ liệu ảnh lưu lệnh `RUN` đã thay biến, còn `ENV` ở trong `Config.Env`',
+              'BuildKit caches the secret in its local layer store and embeds it into the image|||BuildKit lưu bí mật vào bộ nhớ đệm tầng cục bộ rồi nhúng thẳng vào trong ảnh cuối',
+              '`npm ci` writes a copy of the auth token directly into `package-lock.json`|||`npm ci` ghi một bản sao của token xác thực vào file `package-lock.json`',
             ],
             correctIndex: 1,
+            explanation: 'Deleting `.npmrc` inside the same `RUN` keeps the file out of the layer filesystem, but `docker history` records each layer\'s command with build args already substituted, and `ENV` writes `DATABASE_URL` into `Config.Env`. Neither lives in a file, so `rm -f` cannot remove them; use BuildKit `--mount=type=secret` for build-time secrets and runtime env vars for production credentials. Whiteout markers happen when `rm` runs in a later layer, not the same `RUN`. BuildKit cache does not inject host cache into image history, and `npm ci` does not write tokens into `package-lock.json`.|||Xoá `.npmrc` trong cùng một lệnh `RUN` đúng là không để lại file trong hệ thống tệp của tầng, nhưng `docker history` lưu nguyên câu lệnh tạo tầng với biến `ARG` đã thay giá trị, còn `ENV` ghi `DATABASE_URL` vào `Config.Env`. Cả hai đều là siêu dữ liệu ảnh chứ không phải file, nên `rm -f` vô tác dụng; hãy dùng `--mount=type=secret` lúc build và biến môi trường lúc chạy. File chỉ bị che mà còn byte khi `rm` nằm ở tầng sau. Bộ nhớ đệm BuildKit không tự nhúng bí mật vào lịch sử ảnh, và `npm ci` không ghi token vào `package-lock.json`.',
             points: 1,
           },
           {
-            question: 'Measured during a deploy with a probe running throughout: "stop then start" lost 4 of 254 requests (1,5%); "start new container, health-check it, remove old, bind new to the real port" lost 4 of 250 (1,6%); "reverse proxy owns the public port, switch upstream" lost 0 of 327. What does the second result show?|||Đo trong lúc deploy với một bộ dò chạy suốt: "dừng rồi chạy lại" mất 4 trên 254 request (1,5%); "dựng container mới, kiểm khoẻ, bỏ cái cũ, gắn cái mới vào cổng thật" mất 4 trên 250 (1,6%); "reverse proxy giữ cổng công khai, đổi upstream" mất 0 trên 327. Kết quả thứ hai cho thấy điều gì?',
+            question: 'Measured during a deploy with a probe running throughout: "stop then start" lost 4 of 254 requests (1.6%); "start new container, health-check it, remove old, bind new to the real port" lost 4 of 250 (1.6%); "reverse proxy owns the public port, switch upstream" lost 0 of 327. What does the second result show?|||Đo trong lúc deploy với một bộ dò chạy suốt: "dừng rồi chạy lại" mất 4 trên 254 request (1,6%); "dựng container mới, kiểm khoẻ, bỏ cái cũ, gắn cái mới vào cổng thật" mất 4 trên 250 (1,6%); "reverse proxy giữ cổng công khai, đổi upstream" mất 0 trên 327. Kết quả thứ hai cho thấy điều gì?',
             options: [
-              'The health check was too slow, and a faster one would have closed the gap|||Phép kiểm khoẻ quá chậm, một cái nhanh hơn sẽ đóng được khe hở',
-              'Health-checking before removing the old container protects against a broken image but does nothing for the gap — the outage is the port rebind, so something long-lived must own the address|||Kiểm khoẻ trước khi bỏ container cũ bảo vệ bạn khỏi một ảnh hỏng nhưng không làm gì được cho khe hở — cú sập chính là lúc gắn lại cổng, nên phải có một thứ sống lâu sở hữu địa chỉ',
-              'Blue-green deployment does not work with Docker and requires Kubernetes|||Deploy blue-green không chạy với Docker và bắt buộc phải có Kubernetes',
-              'The two results are within noise; both are effectively zero-downtime|||Hai kết quả nằm trong sai số của nhau; cả hai coi như đều không gián đoạn',
+              'The health check interval was too slow to close the port cutover window|||Phép kiểm khoẻ chạy quá chậm nên không kịp đóng khe hở lúc gắn cổng',
+              'Health checks catch broken images, but port rebinding still drops requests|||Kiểm khoẻ chặn được ảnh hỏng, nhưng việc gắn lại cổng vẫn làm rớt request',
+              'Blue-green deploys need Kubernetes and cannot work with plain Docker|||Deploy blue-green cần Kubernetes và không thể chạy trên Docker thuần',
+              'Both request loss rates fall within noise and count as zero downtime|||Hai mức rớt request nằm trong sai số đo và đều coi như không gián đoạn',
             ],
             correctIndex: 1,
+            explanation: 'Health-checking the new container before removing the old one stops a broken image from taking over, but removing the old container and rebinding the public port still leaves a window where nothing listens. Zero downtime requires a long-lived reverse proxy owning the public port and switching upstreams. A faster health check cannot eliminate the port-rebind gap, the third test already proved blue-green works on plain Docker with a proxy, and losing 1.6% of requests is real user-facing downtime, not noise.|||Kiểm khoẻ container mới trước khi bỏ container cũ giúp chặn ảnh hỏng thay thế bản đang chạy, nhưng khoảnh khắc nhả cổng và gắn lại cổng công khai vẫn tạo khe hở không có ai lắng nghe. Để không gián đoạn, cần một reverse proxy sống lâu giữ cổng công khai và chỉ đổi upstream. Kiểm khoẻ nhanh hơn không xoá được khe hở gắn lại cổng, phép đo thứ ba đã chứng minh blue-green chạy được với Docker cùng proxy, và mất 1,6% request là lỗi người dùng thật chứ không phải sai số.',
             points: 1,
           },
           {
             question: 'During a real incident the GIF picker was dead while chat still worked. Unauthenticated curl returned 404 for /api/v1/gifs and 401 for /api/v1/messages/threads, even though the route file existed inside the image. What did that pair of status codes prove?|||Trong một sự cố thật, bộ chọn GIF chết trong khi chat vẫn chạy. Lệnh curl không xác thực trả 404 cho /api/v1/gifs và 401 cho /api/v1/messages/threads, dù file route có tồn tại bên trong ảnh. Cặp mã trạng thái đó chứng minh điều gì?',
             options: [
-              'The GIF route required authentication that had expired, so re-logging in would fix it|||Route GIF cần xác thực mà phiên đã hết hạn, nên đăng nhập lại là xong',
-              '401 means mounted-but-needs-auth while 404 means the route does not exist in the running process — so the container was running a stale build, not an auth problem|||401 nghĩa là ĐÃ GẮN nhưng cần xác thực, còn 404 nghĩa là route không tồn tại trong tiến trình đang chạy — nên container đang chạy một build cũ, không phải vấn đề xác thực',
-              'The nginx configuration was missing a location block for /gifs|||Cấu hình nginx thiếu một khối location cho /gifs',
-              'Nothing conclusive; both codes can be produced by an unauthenticated request|||Không kết luận được gì; cả hai mã đều có thể sinh ra từ một request không xác thực',
+              'The GIF route required a fresh session token, so logging in again would restore it|||Route GIF cần phiên đăng nhập mới, nên người dùng đăng nhập lại sẽ khắc phục được',
+              '`401` means mounted behind auth while `404` means missing, proving a stale build ran|||`401` là đã gắn và cần xác thực còn `404` là chưa gắn, chứng tỏ container chạy build cũ',
+              'The nginx proxy was missing a dedicated `location` block for `/api/v1/gifs`|||Cấu hình nginx đang thiếu một khối `location` riêng cho đường dẫn `/api/v1/gifs`',
+              'Neither code is conclusive since unauthenticated calls can trigger both|||Không kết luận được gì vì request không xác thực có thể nhận về cả hai mã',
             ],
             correctIndex: 1,
+            explanation: 'An unauthenticated `401` proves the route is mounted and only waiting for credentials, whereas `404` means the running process does not register `/api/v1/gifs` at all—even if the file exists in the image, a stale `dist/index.js` was running. Re-logging in cannot fix a missing route. Since `/api/v1/messages/threads` reached the app under the same `/api/v1/` prefix, nginx was forwarding API traffic fine. And the contrast between `401` and `404` on unauthenticated `curl` is specifically what separates an auth issue from a stale build.|||Mã `401` khi gọi không xác thực chứng tỏ route đã được gắn và chỉ đòi đăng nhập, còn `404` nghĩa là tiến trình đang chạy không hề có `/api/v1/gifs`, chứng minh container chạy bản `dist/index.js` cũ dù file route nằm trong ảnh. Đăng nhập lại không thể sửa một route chưa được gắn. Vì `/api/v1/messages/threads` vẫn tới được app dưới cùng tiền tố `/api/v1/`, nginx không thiếu cấu hình cho API. Chính sự đối lập giữa `401` và `404` qua `curl` giúp phân biệt ngay lỗi xác thực với build cũ.',
             points: 1,
           },
           {
             question: 'After that incident a smoke test was added to the deploy script, hitting ~20 GET routes unauthenticated and failing the deploy on any 404. What is the rule for which routes belong in that list?|||Sau sự cố đó, một smoke test được thêm vào script deploy, gọi khoảng 20 route GET không xác thực và làm hỏng lần deploy nếu có cái nào trả 404. Quy tắc để chọn route đưa vào danh sách đó là gì?',
             options: [
-              'Every route in the application, so coverage is complete|||Mọi route trong ứng dụng, để phủ cho đầy đủ',
-              'Only the routes that return 200, since 401 indicates a problem|||Chỉ những route trả 200, vì 401 là dấu hiệu có vấn đề',
-              'Only param-less GET routes that return non-404 on a bare unauthenticated request — adding a POST-only route like /auth/login makes every future deploy fail for the wrong reason|||Chỉ những route GET không cần tham số và trả khác 404 với một request trần không xác thực — thêm một route chỉ-POST như /auth/login sẽ làm mọi lần deploy về sau hỏng vì lý do sai',
-              'Only routes added in the current release, to keep the check fast|||Chỉ những route mới thêm ở bản phát hành hiện tại, để phép kiểm chạy nhanh',
+              'Every HTTP route in the app, including `POST` endpoints, for full coverage|||Mọi route HTTP trong app, gồm cả endpoint `POST`, để kiểm tra thật đầy đủ',
+              'Public `GET` routes returning `200`, since a `401` code signals a route error|||Các route `GET` công khai trả `200`, vì mã `401` báo hiệu route bị lỗi',
+              'Parameter-less `GET` routes that return non-`404` when called with no login|||Các route `GET` không tham số và trả khác `404` khi gọi trần không đăng nhập',
+              'Routes added or modified in the current release so the check stays quick|||Các route mới thêm hoặc vừa sửa ở bản phát hành hiện tại để kiểm tra cho nhanh',
             ],
             correctIndex: 2,
+            explanation: 'The smoke test issues bare unauthenticated `GET` requests and fails on `404`, so each entry must be a parameter-less `GET` route that returns `200`, `401`, or another non-`404` code when mounted. Including `POST`-only routes like `/auth/login` makes every deploy fail with `404` on `GET`, causing false alarms. Restricting to `200` routes misses protected endpoints where `401` already proves the route is mounted, and checking only new routes misses regressions in existing feature modules.|||Smoke test gửi yêu cầu `GET` trần không xác thực và báo hỏng khi gặp `404`, nên danh sách cần gồm các route `GET` không tham số trả về khác `404` (như `200` hay `401`) khi đã được gắn. Đưa cả route chỉ nhận `POST` như `/auth/login` sẽ khiến mọi lần deploy bị `404` và báo động giả. Chỉ giữ route trả `200` sẽ bỏ sót các route cần đăng nhập (vốn trả `401` khi đã gắn), còn chỉ kiểm tra route mới sẽ bỏ lọt lỗi ở các mô-đun cũ.',
             points: 1,
           },
           {
             question: 'A deploy that included a migration turns out to be bad and must be rolled back. What is the constraint that most often makes the rollback dangerous?|||Một lần deploy có kèm migration hoá ra là hỏng và phải quay lui. Ràng buộc nào thường làm cho việc quay lui trở nên nguy hiểm nhất?',
             options: [
-              'Reverting code does not revert the database — old code against a new schema can be worse than the bug, which is why migrations should be additive and individually reversible|||Quay lui code KHÔNG quay lui cơ sở dữ liệu — code cũ chọi lược đồ mới có thể tệ hơn cả con bug, đó là lý do migration nên chỉ cộng thêm và đảo ngược được từng bước',
-              'Docker cannot restart a previous image once a newer one has the same tag|||Docker không khởi động lại được ảnh trước đó khi một ảnh mới hơn đã mang cùng tag',
-              'git revert rewrites history and breaks other developers’ branches|||git revert viết lại lịch sử và làm hỏng nhánh của các lập trình viên khác',
-              'The rollback must wait for the full stop_grace_period on every container|||Việc quay lui phải chờ hết stop_grace_period trên mọi container',
+              'Reverting code leaves the new database schema behind for old code to hit|||Quay lui code không hoàn tác cơ sở dữ liệu, để code cũ chạy trên lược đồ mới',
+              'Docker refuses to restart an older image once a newer build reuses the same tag|||Docker từ chối khởi động lại ảnh cũ khi một bản build mới hơn đã dùng cùng tag',
+              'Running `git revert` rewrites commit history and breaks teammates\' branches|||Chạy `git revert` sẽ viết lại lịch sử commit chung và làm hỏng nhánh đồng đội',
+              'Each container must wait out `stop_grace_period` before rollback runs|||Mỗi container đều phải chờ hết `stop_grace_period` mới bắt đầu quay lui',
             ],
             correctIndex: 0,
+            explanation: 'Rolling back application code or restarting an older image does not undo a database migration, so old code may crash against dropped columns or changed types; that is why migrations should be additive and individually reversible. Tagging images by commit SHA avoids losing the previous image even when `:latest` moves. `git revert` creates a new commit rather than rewriting history, and waiting for `stop_grace_period` only adds seconds to the shutdown rather than risking data corruption.|||Quay lui mã nguồn hay chạy lại ảnh cũ không tự hoàn tác migration cơ sở dữ liệu, khiến code cũ chạy trên lược đồ mới có thể lỗi nặng nếu cột đã bị xoá hoặc đổi kiểu; vì vậy migration nên cộng thêm và đảo ngược được từng bước. Gắn tag ảnh theo mã commit giúp vẫn khởi động lại được ảnh cũ dù `:latest` đã trôi. `git revert` tạo commit mới chứ không viết lại lịch sử, còn chờ `stop_grace_period` chỉ tốn thêm vài giây khi tắt container chứ không gây rủi ro dữ liệu.',
             points: 1,
           },
         ],

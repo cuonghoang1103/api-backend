@@ -38,5 +38,7 @@ export default {
     'jgc-10-3-giam-sat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-03-giam-sat-762c307c.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-10-5-kho-artifact': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-05-kho-artifact-1bce4332.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-10-4-su-co': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-04-su-co-2d93ba4e.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-11-2-cau-hoi-gitlab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/11-phong-van/11-02-cau-hoi-gitlab-871d32b7.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-11-3-cau-chuyen': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/11-phong-van/11-03-cau-chuyen-15b0af64.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

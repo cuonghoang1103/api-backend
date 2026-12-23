@@ -49,7 +49,7 @@ select = ["E", "F", "I", "B", "UP", "DTZ", "S"]
 "tests/*" = ["S101"]
 # ⟦these three start other programs on purpose|||ba tệp này cố ý khởi động chương trình khác⟧
 "practice_bank.py" = ["S603"]
-"run_limited.py" = ["S603"]
+"run_limited.py" = ["E402", "S603", "S607"]
 "try_lock.py" = ["S603"]
 `;
 export const INIT = `

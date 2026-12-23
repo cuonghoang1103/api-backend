@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Hammer, History, ListChecks } from 'lucide-react';
 import { phanTichMoTa } from '@/lib/courseDescription';
 import { sanitizeHtml } from '@/lib/utils';
+import { useTranslation } from '@/context/LocaleContext';
 
 /**
  * Mô tả khoá học, dựng từ các khối của `phanTichMoTa`:
@@ -31,7 +32,14 @@ function Html({ html, className = '' }: { html: string; className?: string }) {
   return <span className={className} dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />;
 }
 
+const CHU = {
+  vi: { thuGon: 'Thu gọn', xemThem: 'Xem thêm', lichSu: 'Bối cảnh lịch sử', noiDung: 'Nội dung chính', chuDe: (_n: number) => 'chủ đề', cacChuDe: 'Các chủ đề của khoá', duAn: 'Dự án cuối khoá' },
+  en: { thuGon: 'Show less', xemThem: 'Show more', lichSu: 'Background', noiDung: 'What it covers', chuDe: (n: number) => (n === 1 ? 'topic' : 'topics'), cacChuDe: 'Course topics', duAn: 'Final project' },
+};
+const useChu = () => CHU[useTranslation().locale === 'vi' ? 'vi' : 'en'];
+
 function MucChuDe({ html, so }: { html: string; so: number }) {
+  const t = useChu();
   const [mo, setMo] = useState(false);
   const dai = html.replace(/<[^>]*>/g, '').length > MUC_DAI;
   return (
@@ -49,7 +57,7 @@ function MucChuDe({ html, so }: { html: string; so: number }) {
             aria-expanded={mo}
             className="mt-0.5 text-xs font-medium text-violet-700 hover:underline [.theme-dark_&]:text-violet-300"
           >
-            {mo ? 'Thu gọn' : 'Xem thêm'}
+            {mo ? t.thuGon : t.xemThem}
           </button>
         )}
       </span>
@@ -58,6 +66,7 @@ function MucChuDe({ html, so }: { html: string; so: number }) {
 }
 
 export function CourseDescription({ html, className = '' }: { html?: string | null; className?: string }) {
+  const t = useChu();
   const khoi = phanTichMoTa(html);
   if (!khoi.length) return null;
 
@@ -87,7 +96,7 @@ export function CourseDescription({ html, className = '' }: { html?: string | nu
                 </span>
                 <span className="min-w-0">
                   <span className="mb-0.5 block text-[11px] font-semibold uppercase tracking-wider text-amber-800 [.theme-dark_&]:text-amber-300">
-                    Bối cảnh lịch sử
+                    {t.lichSu}
                   </span>
                   <Html html={k.html} className="[&_strong]:font-semibold [&_strong]:text-text-primary" />
                 </span>
@@ -99,10 +108,10 @@ export function CourseDescription({ html, className = '' }: { html?: string | nu
               <div key={i}>
                 <h3 className="mb-2.5 flex items-center gap-2 text-sm font-semibold text-text-primary">
                   <ListChecks className="h-4 w-4 shrink-0 text-violet-600 [.theme-dark_&]:text-violet-300" />
-                  {k.dan ? <Html html={k.dan} /> : 'Nội dung chính'}
-                  <span className="text-xs font-normal text-text-muted">· {k.muc.length} chủ đề</span>
+                  {k.dan ? <Html html={k.dan} /> : t.noiDung}
+                  <span className="text-xs font-normal text-text-muted">· {k.muc.length} {t.chuDe(k.muc.length)}</span>
                 </h3>
-                <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label="Các chủ đề của khoá">
+                <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label={t.cacChuDe}>
                   {k.muc.map((m, j) => (
                     <MucChuDe key={j} html={m} so={j + 1} />
                   ))}
@@ -122,7 +131,7 @@ export function CourseDescription({ html, className = '' }: { html?: string | nu
                   </span>
                   <div className="min-w-0">
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 [.theme-dark_&]:text-emerald-300">
-                      {k.nhan || 'Dự án cuối khoá'}
+                      {k.nhan || t.duAn}
                     </p>
                     <Html
                       html={k.html}

@@ -1,0 +1,14 @@
+{
+"40d072434c4239d4": "Classes, properties, inheritance, polymorphism, interfaces, records.",
+"4127561b919d53ba": "You have taken PRO192 (OOP with Java) and DBI202 (databases). You need the .NET 8 SDK + Visual Studio 2022 (or VS Code + C# Dev Kit).",
+"548463bff2f774c8": "async/await, Task, Task.WhenAll, the .Result trap.",
+"71af9d217b96e924": "ORM, DbContext, code-first, CRUD with LINQ, migrations.",
+"8497da8d73fb4c70": ".NET Core vs Framework, CLR/IL, creating and running a .NET 8 project.",
+"a1971f437bd50a33": "The textbook and slides on FLM, books, official documentation, a roadmap.",
+"b8c799479c115fc3": "Goals, CLOs, how you are assessed, an 11-chapter roadmap.",
+"bdc793718e9b1ea3": "C# 12 and .NET 8; OOP in C#; Collections and Generics; Design Patterns (SOLID, Singleton, Factory, Observer/Strategy); Delegates, Events and LINQ; WPF with XAML + MVVM + data binding; Entity Framework Core (ORM, CRUD, migrations); File/Stream I/O; XML and JSON; async/await and Task.",
+"c32c52f8542060d1": "List/Dictionary/HashSet, writing generic types with constraints.",
+"c91ada30731b08d8": "Reading/writing files, streams, using, Path.",
+"dab30e397262f242": "<strong>PRN212 — Basis Cross-Platform Application Programming With .NET</strong> (Software Engineering major, Term 5). The content is built on the official FLM syllabus (11 chapters, 6 CLOs), is bilingual, and includes runnable C#/.NET 8 code and a quiz for each chapter.<br><br>You go from .NET and C# foundations → OOP → Collections/Generics → Design Patterns → Delegates/Events/LINQ → WPF (XAML, MVVM, data binding) → Entity Framework Core → File I/O → XML/JSON → concurrent programming (async/await). Prerequisite: PRO192, DBI202.",
+"e8f717405d0da215": "Types, type conversion, control flow, exception handling."
+}

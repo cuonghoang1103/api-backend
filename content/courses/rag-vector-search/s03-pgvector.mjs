@@ -17,25 +17,62 @@ LIMIT 4;
 `;
 
 const CONFTEST = `
-import os
-
 import pytest
+
+import room
+from load import main
 
 
 @pytest.fixture(scope="session")
 def db():
-    # ⟦every connection from now on looks into the test room first|||từ đây mọi kết nối nhìn vào căn phòng của test trước⟧
-    os.environ["PGOPTIONS"] = "-c search_path=test_rag,public"
-    from db import connect
-    from load import main
-
-    with connect() as db:
-        db.execute("DROP SCHEMA IF EXISTS test_rag CASCADE")
-        db.execute("CREATE SCHEMA test_rag")
+    with room.enter() as db:
+        # ⟦only now, and only here|||chỉ từ lúc này, và chỉ ở đây⟧
+        db.execute("DROP TABLE IF EXISTS chunks")
         main()
         yield db
-        db.execute("DROP SCHEMA test_rag CASCADE")
-    del os.environ["PGOPTIONS"]
+`;
+const TEST_PHONG = `
+import os
+
+import psycopg
+import pytest
+from psycopg.conninfo import conninfo_to_dict, make_conninfo
+
+import room
+from room import certain, practice_address
+
+SETTING = "options=-csearch_path%3Dpublic"
+
+
+@pytest.mark.parametrize("address", [
+    "postgresql://an@127.0.0.1:5433/saomai",
+    f"postgresql://an@127.0.0.1:5433/saomai?{SETTING}",
+    "host=127.0.0.1 port=5433 user=an dbname=saomai",
+    "postgresql://an@127.0.0.1:5433/saomai_test",
+])
+def test_always_the_other_database(address):
+    parts = conninfo_to_dict(practice_address(address))
+    assert parts == {"user": "an", "host": "127.0.0.1", "port": "5433",
+                     "dbname": "saomai_test"}
+
+
+@pytest.mark.parametrize("change", [
+    {"dbname": "postgres"},
+    {"options": "-c search_path=somewhere"},
+])
+def test_no_work_in_a_strange_place(db, change):
+    address = make_conninfo(os.environ["DATABASE_URL"], **change)
+    with psycopg.connect(address) as other, pytest.raises(RuntimeError):
+        certain(other)
+
+
+def test_enter_asks_before_it_opens_the_door(db, monkeypatch):
+    here = os.environ["DATABASE_URL"]
+    wrong = make_conninfo(here, dbname="postgres")
+    monkeypatch.setattr(room, "practice_address", lambda address: wrong)
+    with pytest.raises(RuntimeError):
+        room.enter()
+    assert os.environ["DATABASE_URL"] == here
 `;
 const TEST_TIM = `
 from datetime import date
@@ -73,7 +110,9 @@ def test_sql_and_python_find_the_same(db):
 
 def test_nothing_secret_and_nothing_expired(db):
     for q, vector in zip(ASKED, VECTORS, strict=True):
-        for passage, _ in found(db, q, vector, k=50):
+        rows = found(db, q, vector, k=50)
+        assert len(rows) == 50
+        for passage, _ in rows:
             assert allowed(PASSAGES[passage], q.as_of, q.role), (q.text, passage)
 
 
@@ -125,7 +164,7 @@ export DATABASE_URL="postgresql://localhost:5432/saomai"
 # way 3: a server that you already have, with the package of your system or provider
 export DATABASE_URL="postgresql://user:password@host:5432/saomai"
 `),
-    p('In PowerShell the last line is `$env:DATABASE_URL = "…"`. The container of way 1 has **no password** (`trust`). That is acceptable for one reason only: `127.0.0.1` in front of the port means that nobody but your own computer can reach it. Never do this without these nine characters.', 'Trong PowerShell, dòng cuối viết là `$env:DATABASE_URL = "…"`. Container của cách 1 **không có mật khẩu** (`trust`). Chấp nhận được chỉ vì một lý do: `127.0.0.1` đứng trước số cổng nghĩa là chỉ máy của bạn vào được. Thiếu chín ký tự đó thì đừng bao giờ làm vậy.'),
+    p('In PowerShell the last line is `$env:DATABASE_URL = "…"`. The container of way 1 has **no password** (`trust`). That is acceptable for one reason only: `127.0.0.1` in front of the port means that nobody but your own computer can reach it. Never do this without these nine characters. And the data live **inside** the container: `docker stop` and `docker start` keep them, `docker rm` deletes them. For this course that is fine, `load.py` brings everything back; for real work add a volume. Way 3 needs PostgreSQL 15 or newer.', 'Trong PowerShell, dòng cuối viết là `$env:DATABASE_URL = "…"`. Container của cách 1 **không có mật khẩu** (`trust`). Chấp nhận được chỉ vì một lý do: `127.0.0.1` đứng trước số cổng nghĩa là chỉ máy của bạn vào được. Thiếu chín ký tự đó thì đừng bao giờ làm vậy. Còn dữ liệu thì nằm **bên trong** container: `docker stop` rồi `docker start` vẫn còn, `docker rm` là mất. Với khoá này thì không sao, `load.py` nạp lại được hết; làm thật thì gắn thêm volume. Cách 3 cần PostgreSQL 15 trở lên.'),
     p('Two small files, for the rest of the course. `db.py` opens the connection, `sql.py` runs a file with SQL and prints what comes back, on every system:', 'Hai tệp nhỏ dùng tới hết khoá. `db.py` mở kết nối, `sql.py` chạy một tệp SQL rồi in kết quả, hệ máy nào cũng dùng được:'),
     ma('python', MA['db.py'].ma, 'db.py'),
     ma('python', MA['sql.py'].ma, 'sql.py'),
@@ -215,7 +254,7 @@ LIMIT 6;
 const B2 = bai({
   so: '3.2', slug: 'rag-3-2-index-hnsw-ivfflat', ten: ['Index types: HNSW vs IVFFlat', 'Loại index: HNSW so với IVFFlat'],
   h2: ['Faster, because it does not look everywhere', 'Nhanh hơn, vì nó không nhìn hết'],
-  moTa: 'Quét hết thì luôn đúng, và với 100.000 vector vẫn chỉ vài chục mili giây; HNSW là mạng đường đi, IVFFlat là chia khu; recall là gì và tự đo; mặc định có thể bỏ sót ba phần mười mà không báo; chỉnh ef_search và probes.',
+  moTa: 'Quét hết thì luôn đúng, và với 100.000 vector vẫn chỉ vài chục mili giây; HNSW là mạng đường đi, IVFFlat là chia khu; recall là gì và tự đo; trên 100.000 điểm bịa, mặc định bỏ sót ba phần mười mà không báo; chỉnh ef_search và probes.',
   lead: ['An ordinary index never lies: ask for order 4711, and you get order 4711. An index for vectors is another kind of animal. It saves time by **not looking** at most rows, and sometimes the best one is among those. It will not tell you.', 'Index thường không bao giờ nói dối: hỏi đơn 4711 là ra đơn 4711. Index cho vector là một loài khác. Nó tiết kiệm thời gian bằng cách **không nhìn** phần lớn các dòng, và đôi khi dòng tốt nhất nằm trong số đó. Nó sẽ không nói với bạn.'],
   khoi: [
     h('1. Without an index: exact', '1. Không index: chính xác'),
@@ -278,7 +317,8 @@ with connect() as db:
             db.execute("DROP INDEX v_idx")
 ` }, lenh: ['uv run many.py', 'uv run indexes.py'] }),
     p(`**On the real table** an exact search over 3,422 vectors takes about one millisecond. HNSW with its default of 40 finds ${O('few', 'hnsw.ef_search', 40)}% of the true neighbours, which sounds good, and saves half a millisecond, which nobody notices.`, `**Trên bảng thật**, tìm chính xác qua 3.422 vector mất chừng một mili giây. HNSW với mặc định 40 tìm được ${O('few', 'hnsw.ef_search', 40)}% hàng xóm thật, nghe ổn, và tiết kiệm nửa mili giây, thứ không ai nhận ra.`),
-    p(`**On the big table** the exact search takes ${lay('3-2-so', /many: exact search ([\d.]+)/)} ms, and the indexes are about ten times faster. But HNSW with the default loses three of ten neighbours, and in about one question of four even **the best row**. With 200 it finds ${O('many', 'hnsw.ef_search', 200)}%. No message, no warning; only this comparison shows it. (Our invented points lie closer together than most real texts, which makes it harder. How hard your data are only your data can tell.)`, `**Trên bảng lớn**, tìm chính xác mất ${lay('3-2-so', /many: exact search ([\d.]+)/)} ms, và index nhanh hơn chừng chục lần. Nhưng HNSW với mặc định làm mất ba trên mười hàng xóm, và cứ khoảng bốn câu hỏi thì một câu mất luôn **dòng tốt nhất**. Đặt 200 thì nó tìm được ${O('many', 'hnsw.ef_search', 200)}%. Không tin nhắn, không cảnh báo; chỉ phép so này mới cho thấy. (Các điểm bịa của ta nằm sát nhau hơn phần lớn văn bản thật, nên khó hơn. Dữ liệu của bạn khó tới đâu thì chỉ dữ liệu của bạn trả lời được.)`),
+    p(`**On the big table** the exact search takes ${lay('3-2-so', /many: exact search ([\d.]+)/)} ms. HNSW with the default is about ten times faster, loses three of ten neighbours, and in about one question of four even **the best row**. With 200 it finds ${O('many', 'hnsw.ef_search', 200)}% and is still several times faster. No message, no warning; only this comparison shows it.`, `**Trên bảng lớn**, tìm chính xác mất ${lay('3-2-so', /many: exact search ([\d.]+)/)} ms. HNSW với mặc định nhanh hơn chừng chục lần, làm mất ba trên mười hàng xóm, và cứ khoảng bốn câu hỏi thì một câu mất luôn **dòng tốt nhất**. Đặt 200 thì nó tìm được ${O('many', 'hnsw.ef_search', 200)}% và vẫn nhanh hơn mấy lần. Không tin nhắn, không cảnh báo; chỉ phép so này mới cho thấy.`),
+    p('Why does the big table lose more? Mainly because there are more rows, while the index still keeps only 40 candidates in mind. We tried it with invented points only: 3,422 of them gave 99%, 10,000 gave 98%, 30,000 gave 87%. So a recall that was measured last year on a small table says nothing about the table of today. How much your own data lose, you have to measure.', 'Vì sao bảng lớn mất nhiều hơn? Chủ yếu vì có nhiều dòng hơn mà index vẫn chỉ nhớ 40 ứng viên. Chúng tôi thử riêng với điểm bịa: 3.422 điểm được 99%, 10.000 điểm được 98%, 30.000 điểm còn 87%. Vậy recall đo năm ngoái trên bảng nhỏ không nói gì về bảng hôm nay. Dữ liệu của bạn mất bao nhiêu thì bạn phải tự đo.'),
     p(`The times come from a laptop that had other work to do, and an HNSW index is built with dice, so your numbers will differ a little.`, `Thời gian đo trên một chiếc laptop đang bận việc khác, và index HNSW dựng có dùng xúc xắc, nên số của bạn sẽ lệch chút ít.`),
     h('4. Which one?', '4. Chọn cái nào?'),
     bang([['', ''], 'HNSW', 'IVFFlat'],
@@ -286,7 +326,8 @@ with connect() as db:
       [['when to create it', 'tạo lúc nào'], ['any time, also on an empty table', 'lúc nào cũng được, kể cả bảng trống'], ['only when the data are there: the districts come from them', 'chỉ khi đã có dữ liệu: các khu được chia theo dữ liệu']],
       [['new rows later', 'thêm dòng về sau'], ['get their own roads', 'được nối đường riêng'], ['go into the old districts, even if these no longer fit', 'xếp vào khu cũ, kể cả khi cách chia không còn hợp']],
       [['the knob', 'cái núm'], ['`hnsw.ef_search`, 40', '`hnsw.ef_search`, 40'], ['`ivfflat.probes`, since 1.0 the root of `lists`, before that 1', '`ivfflat.probes`, từ bản 1.0 là căn bậc hai của `lists`, trước đó là 1']]),
-    p('HNSW is the usual first choice. And for Sao Mai with 359 rows: **none of them**. An exact search takes less than a millisecond and finds everything. An index would only cost time to build and hits to lose.', 'HNSW thường là lựa chọn đầu tiên. Còn với Sao Mai, 359 dòng: **không cái nào cả**. Tìm chính xác mất chưa tới một mili giây và tìm thấy hết. Index chỉ tốn công dựng và làm mất kết quả.'),
+    p('Look at the numbers above once more: IVFFlat is not the loser. At the same speed it finds even more here than HNSW, and it was built many times faster. People still take HNSW first because of the table here: it can be created before there are data, and new rows do not make it worse. If you load everything once a night and build the index afterwards, IVFFlat is a good choice.', 'Nhìn lại các con số phía trên: IVFFlat không hề thua. Cùng tốc độ thì ở đây nó còn tìm được nhiều hơn HNSW, mà dựng nhanh hơn nhiều lần. Người ta vẫn chọn HNSW trước vì những gì ghi trong bảng này: tạo được khi chưa có dữ liệu, và thêm dòng mới không làm nó kém đi. Nếu mỗi đêm bạn nạp lại tất cả một lần rồi mới dựng index, IVFFlat là lựa chọn tốt.'),
+    p('And for Sao Mai with 359 rows: **none of them**. An exact search takes less than a millisecond and finds everything. An index would only cost time to build and hits to lose.', 'Còn với Sao Mai, 359 dòng: **không cái nào cả**. Tìm chính xác mất chưa tới một mili giây và tìm thấy hết. Index chỉ tốn công dựng và làm mất kết quả.'),
     bay(['it became faster, so it is better', 'nhanh hơn rồi, vậy là tốt hơn'], 'You create the index, the search takes 2 ms instead of 30, everybody claps. Nobody notices that three of ten neighbours are gone, because the other seven are still there and look good. Build a recall check into the same script that creates the index: no index without this number.', 'Bạn tạo index, tìm kiếm còn 2 ms thay vì 30, ai cũng vỗ tay. Không ai để ý ba trên mười hàng xóm đã biến mất, vì bảy cái còn lại vẫn đó và trông vẫn ổn. Hãy đặt phép đo recall ngay trong script tạo index: không có con số này thì không có index.'),
     kexau('With an approximate index a rule can become **unfindable** without being deleted: it is in the table, everybody can see it there, and no question ever brings it up. Somebody who can add thousands of near copies of one text can crowd a region of the map, until the roads lead only to his copies.\nDefence: once a day take every important rule, ask with its own title, and check that it comes first. Do this through the same index that the users have.', 'Với index gần đúng, một quy định có thể trở nên **không ai tìm ra** mà không hề bị xoá: nó nằm trong bảng, ai cũng xem được ở đó, nhưng không câu hỏi nào gọi nó lên. Kẻ chèn được hàng nghìn bản na ná nhau của một đoạn chữ có thể làm chật cả một vùng bản đồ, tới khi mọi con đường chỉ dẫn vào bản sao của hắn.\nCách phòng: mỗi ngày một lần, lấy từng quy định quan trọng, hỏi bằng chính tên của nó, và kiểm nó có đứng đầu không. Làm việc này qua đúng cái index mà người dùng đang dùng.'),
   ],
@@ -333,7 +374,7 @@ for q in ((1, 2), (5.2, 1)):
 const B3 = bai({
   so: '3.3', slug: 'rag-3-3-truy-van-vector', ten: ['Querying nearest neighbours', 'Truy vấn hàng xóm gần nhất'],
   h2: ['ORDER BY, LIMIT, and the sieve in the right place', 'ORDER BY, LIMIT, và cái sàng đặt đúng chỗ'],
-  moTa: 'Hàm tìm dùng tới hết khoá: nhãn trong WHERE, khoảng cách trong ORDER BY; bốn kiểu viết làm index bị bỏ qua mà không báo; LIMIT trước rồi lọc sau thì gần như không còn gì; quét lặp của pgvector 1.0; lọc trước rồi tìm chính xác vừa nhanh hơn vừa đủ.',
+  moTa: 'Hàm tìm dùng tới hết khoá: nhãn trong WHERE, khoảng cách trong ORDER BY; bốn kiểu viết làm index bị bỏ qua mà không báo; LIMIT trước rồi lọc sau thì gần như không còn gì; quét lặp của pgvector 1.0; khi sàng chỉ còn vài nghìn dòng thì lọc trước rồi tìm chính xác vừa nhanh hơn vừa đủ, còn sàng rộng thì để index làm.',
   lead: ['One query does the whole work of Chapter 2: the date, the rights, the nearest five. It is ten lines long, and there are at least five ways to write it that look the same and are either slow or wrong.', 'Một truy vấn làm trọn việc của Chương 2: ngày, quyền, năm đoạn gần nhất. Nó dài mười dòng, và có ít nhất năm cách viết trông y như nhau mà hoặc chậm, hoặc sai.'],
   khoi: [
     h('1. The search of Sao Mai', '1. Cách tìm của Sao Mai'),
@@ -385,7 +426,7 @@ with connect() as db:
 ` }, lenh: 'uv run plans.py' }),
     p('“Seq Scan” means: every row is read. Four of five queries do not use the index, and none of them complains. `<->` is the Euclidean distance, and this index was built for `<=>` (`vector_cosine_ops`). For vectors of length 1 both give the same order (Lesson 1.3), but PostgreSQL does not know that. So the operator in the query and the one in the index must be a pair.', '“Seq Scan” nghĩa là: đọc hết mọi dòng. Bốn trên năm truy vấn không dùng index, và không cái nào kêu ca. `<->` là khoảng cách Euclid, còn index này dựng cho `<=>` (`vector_cosine_ops`). Với vector dài 1 thì hai bên cho cùng thứ tự (Bài 1.3), nhưng PostgreSQL không biết điều đó. Vậy toán tử trong truy vấn và trong index phải là một cặp.'),
     h('3. A sieve and an index', '3. Cái sàng gặp cái index'),
-    p('Now the hard case. In `many` each row belongs to one of 100 teams, and somebody may see only team 7, that is 1,000 of 100,000 rows. Four ways to ask for his ten nearest:', 'Giờ tới ca khó. Trong `many`, mỗi dòng thuộc một trong 100 nhóm, và có người chỉ được xem nhóm 7, tức 1.000 trên 100.000 dòng. Bốn cách hỏi mười dòng gần nhất cho người đó:'),
+    p('Now the hard case. In `many` each row belongs to one of 100 teams, and somebody may see only team 7, that is 1,000 of 100,000 rows. Five ways to ask for his ten nearest:', 'Giờ tới ca khó. Trong `many`, mỗi dòng thuộc một trong 100 nhóm, và có người chỉ được xem nhóm 7, tức 1.000 trên 100.000 dòng. Năm cách hỏi mười dòng gần nhất cho người đó:'),
     chay({ id: '3-3-sang', pg: true, motLan: true, truoc: ['uv run many.py'], co: NHIEU, tep: { 'sieved.py': `
 from db import connect
 from recall import ask, our_questions, recall
@@ -398,6 +439,7 @@ WAYS = {
         WHERE team = 7""",
     "WHERE, scan stops early": NEAREST,
     "WHERE, as pgvector 1.0 does it": NEAREST,
+    "WHERE, relaxed order": NEAREST,
     "team first, then exact": """
         WITH mine AS MATERIALIZED (SELECT id, v FROM many WHERE team = 7)
         SELECT id FROM mine ORDER BY v <=> %s LIMIT 10""",
@@ -410,6 +452,7 @@ with connect() as db:
     db.execute("ANALYZE many")
     for name, query in WAYS.items():
         mode = "off" if "stops" in name else "strict_order"
+        mode = "relaxed_order" if "relaxed" in name else mode
         db.execute(f"SET hnsw.iterative_scan = {mode}")
         found, ms = ask(db, query, asked)
         rows = sum(map(len, found)) / len(found)
@@ -418,8 +461,41 @@ with connect() as db:
 ` }, lenh: 'uv run sieved.py' }),
     p(`Read the lines from the top:`, `Đọc từng dòng, từ trên xuống:`),
     p(`**1.** The ten nearest of all teams, then the sieve: almost nothing is left. This is what happens when the sieve stands in your program and the \`LIMIT\` in the query.`, `**1.** Lấy mười dòng gần nhất của mọi nhóm rồi mới lọc: gần như không còn gì. Chuyện này xảy ra khi cái sàng nằm trong chương trình còn \`LIMIT\` nằm trong truy vấn.`),
-    p(`**2.** \`WHERE\` alone does not help if the index stops after its 40 candidates: hardly one of them belongs to team 7. **3.** Since version 1.0 the index goes on searching until ten rows have passed. Now ten come back; but it had to walk through thousands, took ${lay('3-3-sang', /1\.0 does it.*?([\d.]+) ms/)} ms, and still missed some.`, `**2.** Có \`WHERE\` cũng không cứu được, nếu index dừng sau 40 ứng viên của nó: hầu như không ai trong đó thuộc nhóm 7. **3.** Từ bản 1.0, index tìm tiếp tới khi đủ mười dòng lọt qua. Giờ thì có mười dòng; nhưng nó phải đi qua hàng nghìn dòng, mất ${lay('3-3-sang', /1\.0 does it.*?([\d.]+) ms/)} ms, mà vẫn sót.`),
-    p(`**4.** The simplest idea wins: with an ordinary index on \`team\` take its 1,000 rows, and compare these exactly. All ten are right, in ${lay('3-3-sang', /then exact.*?([\d.]+) ms/)} ms. \`MATERIALIZED\` tells PostgreSQL to do it in this order. **If the sieve leaves only some thousand rows, forget the vector index.** In a company almost every sieve is like this: one customer, one department, one project.`, `**4.** Ý đơn giản nhất lại thắng: nhờ một index thường trên \`team\`, lấy 1.000 dòng của nhóm rồi so chính xác. Đúng cả mười, trong ${lay('3-3-sang', /then exact.*?([\d.]+) ms/)} ms. \`MATERIALIZED\` bảo PostgreSQL làm theo đúng thứ tự này. **Nếu qua sàng chỉ còn vài nghìn dòng, hãy quên index vector đi.** Trong công ty, gần như cái sàng nào cũng vậy: một khách hàng, một phòng ban, một dự án.`),
+    p(`**2.** \`WHERE\` alone does not help if the index stops after its 40 candidates: hardly one of them belongs to team 7. **3.** Since version 1.0 the index goes on searching until ten rows have passed. Now ten come back; but it had to walk through thousands, took ${lay('3-3-sang', /1\.0 does it.*?([\d.]+) ms/)} ms, and still missed some. With \`relaxed_order\` it may hand over the ten slightly out of order, and misses fewer: ${lay('3-3-sang', /relaxed order.*?recall +(\d+)%/)}% instead of ${lay('3-3-sang', /1\.0 does it.*?recall +(\d+)%/)}%; sort the ten once more yourself. (Version 0.8 can already do both, but you have to say so: \`SET hnsw.iterative_scan = strict_order\`. For IVFFlat you have to say it in 1.0 as well. And the search gives up after \`hnsw.max_scan_tuples\`, 20,000 rows.)`, `**2.** Có \`WHERE\` cũng không cứu được, nếu index dừng sau 40 ứng viên của nó: hầu như không ai trong đó thuộc nhóm 7. **3.** Từ bản 1.0, index tìm tiếp tới khi đủ mười dòng lọt qua. Giờ thì có mười dòng; nhưng nó phải đi qua hàng nghìn dòng, mất ${lay('3-3-sang', /1\.0 does it.*?([\d.]+) ms/)} ms, mà vẫn sót. Với \`relaxed_order\` nó được phép trả mười dòng hơi lệch thứ tự, đổi lại sót ít hơn: ${lay('3-3-sang', /relaxed order.*?recall +(\d+)%/)}% thay vì ${lay('3-3-sang', /1\.0 does it.*?recall +(\d+)%/)}%; bạn tự sắp lại mười dòng đó một lần nữa. (Bản 0.8 đã làm được cả hai, nhưng phải tự bật: \`SET hnsw.iterative_scan = strict_order\`. Với IVFFlat thì ở 1.0 vẫn phải tự bật. Và việc tìm sẽ bỏ cuộc sau \`hnsw.max_scan_tuples\`, tức 20.000 dòng.)`),
+    p(`**4.** The simplest idea wins: with an ordinary index on \`team\` take its 1,000 rows, and compare these exactly. All ten are right, in ${lay('3-3-sang', /then exact.*?([\d.]+) ms/)} ms. \`MATERIALIZED\` tells PostgreSQL to do it in this order.`, `**4.** Ý đơn giản nhất lại thắng: nhờ một index thường trên \`team\`, lấy 1.000 dòng của nhóm rồi so chính xác. Đúng cả mười, trong ${lay('3-3-sang', /then exact.*?([\d.]+) ms/)} ms. \`MATERIALIZED\` bảo PostgreSQL làm theo đúng thứ tự này.`),
+    h('4. Narrow sieve, wide sieve', '4. Sàng hẹp, sàng rộng'),
+    p('Does “first the sieve, then exact” always win? In `many` the team is a number from 0 to 99, so `team < 5` leaves 5% of the rows. The same comparison from 1% to 95%, on one core:', 'Vậy “lọc trước rồi so chính xác” có thắng mãi không? Trong `many`, nhóm là một số từ 0 tới 99, nên `team < 5` để lại 5% số dòng. Cùng phép so đó, từ 1% tới 95%, trên một nhân:'),
+    chay({ id: '3-3-rong', pg: true, motLan: true, truoc: ['uv run many.py'], co: NHIEU, tep: { 'wide.py': `
+from db import connect
+from recall import ask, our_questions, recall
+
+asked = our_questions()
+FIRST = """
+WITH mine AS MATERIALIZED (SELECT id, v FROM many WHERE team < {})
+SELECT id FROM mine ORDER BY v <=> %s LIMIT 10"""
+INDEX = "SELECT id FROM many WHERE team < {} ORDER BY v <=> %s LIMIT 10"
+
+with connect() as db:
+    db.execute("SET maintenance_work_mem = '1GB'")
+    db.execute("SET max_parallel_workers_per_gather = 0")
+    db.execute("CREATE INDEX by_team ON many (team)")
+    percent = (1, 5, 10, 50, 95)
+    exact = {n: ask(db, FIRST.format(n), asked) for n in percent}
+    # ⟦now only the vector index is left, so that the planner has no choice|||giờ chỉ còn index vector, để PostgreSQL không còn lựa chọn khác⟧
+    db.execute("DROP INDEX by_team")
+    db.execute("CREATE INDEX ON many USING hnsw (v vector_cosine_ops)")
+    print("rows left   sieve first      HNSW, 40      HNSW, 200")
+    for n in percent:
+        right, ms = exact[n]
+        line = f"{n:>8}% {ms:5.0f} ms, 100%"
+        for wide in (40, 200):
+            db.execute(f"SET hnsw.ef_search = {wide}")
+            found, ms = ask(db, INDEX.format(n), asked)
+            line += f"{ms:5.0f} ms, {recall(found, right):4.0%}"
+        print(line)
+` }, lenh: 'uv run wide.py' }),
+    p('**If the sieve leaves only some thousand rows, forget the vector index.** One customer or one project is often like this. A sieve by date and rights is the opposite: at Sao Mai it keeps 325 of 359 chunks. For a big table with a wide sieve, let HNSW scan iteratively and raise `ef_search`; it becomes better the more rows are allowed.', '**Nếu qua sàng chỉ còn vài nghìn dòng, hãy quên index vector đi.** Sàng theo một khách hàng, một dự án thường như vậy. Sàng theo ngày và quyền thì ngược lại: ở Sao Mai nó giữ 325 trên 359 đoạn. Bảng lớn với sàng rộng thì để HNSW quét lặp và tăng `ef_search`; càng nhiều dòng được phép, nó càng tốt.'),
+    p('In between, at 5% or 10%, you choose: some ten milliseconds and everything, or a few milliseconds and four of five. And if there are a few **large** groups that never change, give each its own index: `CREATE INDEX … USING hnsw (…) WHERE team = 7`. (Here the teams are scattered over the whole map at random. If a customer’s texts all lie in one corner of it, your numbers look different.)', 'Khoảng giữa, 5% hay 10%, thì bạn chọn: vài chục mili giây mà đủ hết, hay vài mili giây mà được bốn phần năm. Còn nếu có vài nhóm **lớn** và cố định thì cho mỗi nhóm một index riêng: `CREATE INDEX … USING hnsw (…) WHERE team = 7`. (Ở đây các nhóm rải ngẫu nhiên khắp bản đồ. Nếu văn bản của một khách nằm hết trong một góc, số của bạn sẽ khác.)'),
     bay(['the first page is empty', 'trang đầu trống trơn'], 'With pgvector before 1.0 the second line was the normal behaviour. Tests with a small table do not show it, because there PostgreSQL reads all rows anyway. It appears in operation, first for the small teams and the new customers, as “no results”. Test the sieve with a rare value, on a table of real size.', 'Trước bản 1.0, dòng thứ hai là cách pgvector chạy bình thường. Thử với bảng nhỏ thì không thấy, vì ở đó PostgreSQL vẫn đọc hết mọi dòng. Nó lộ ra lúc chạy thật, trước hết ở các nhóm nhỏ và khách mới, dưới dạng “không có kết quả”. Hãy thử cái sàng với một giá trị hiếm, trên bảng có cỡ thật.'),
     kexau('The number of results is a message as well. If somebody without rights asks for “dismissals in the Hue branch” and gets two rows instead of five, he knows that three were hidden; and if the answer takes longer than usual, he knows that there was much to skip.\nDefence: sieve in `WHERE`, so that he always gets his own best five, and never report “3 results hidden”. The time is harder to hide; for really secret documents use a table of their own.', 'Số kết quả cũng là một lời nhắn. Người không có quyền hỏi “ai bị sa thải ở chi nhánh Huế” mà nhận hai dòng thay vì năm thì biết ba dòng đã bị giấu; còn nếu câu trả lời tới chậm hơn mọi khi thì biết có nhiều thứ phải bỏ qua.\nCách phòng: lọc trong `WHERE`, để ai cũng nhận đủ năm đoạn tốt nhất của mình, và đừng bao giờ báo “đã ẩn 3 kết quả”. Thời gian thì khó giấu hơn; tài liệu thật sự mật thì để hẳn một bảng riêng.'),
   ],
@@ -479,7 +555,7 @@ for plan in (good, bad, both, {"Node Type": "Result"}):
 const B4 = bai({
   so: '3.4', slug: 'rag-3-4-quy-mo', ten: ['Sizing and maintaining a vector index', 'Định cỡ và bảo trì index vector'],
   h2: ['How big, how fast, and from when on do I need all this?', 'Bao lớn, bao nhanh, và từ khi nào mới cần tới mấy thứ này?'],
-  moTa: 'Tính trước dung lượng: 4 byte mỗi con số, cộng index; halfvec giảm một nửa mà gần như không mất gì, còn 1 bit thì hỏng hẳn với mô hình của ta; thời gian tìm chính xác tăng đều theo số dòng; bộ nhớ lúc dựng index; dòng chết sau mỗi lần nhúng lại.',
+  moTa: 'Tính trước dung lượng: 4 byte mỗi con số, cộng index; halfvec giảm một nửa mà gần như không mất gì, còn 1 bit thì chỉ dùng được sau khi trừ vector trung bình và sắp lại; thời gian tìm chính xác của một nhân, và từ đó tính ra số nhân; bộ nhớ lúc dựng index; dòng chết sau mỗi lần nhúng lại.',
   lead: ['“Will this still work with a million passages?” is asked in every meeting. You can answer it with a pencil, because everything here grows in a straight line. Only two things have to be tried out: how much precision you may throw away, and how fast your computer is.', '“Một triệu đoạn thì còn chạy nổi không?” là câu cuộc họp nào cũng hỏi. Bạn trả lời được bằng bút chì, vì mọi thứ ở đây tăng đều theo đường thẳng. Chỉ hai điều phải thử: bỏ bớt được bao nhiêu độ chính xác, và máy của bạn nhanh tới đâu.'],
   khoi: [
     h('1. Space', '1. Chỗ chứa'),
@@ -502,31 +578,41 @@ FROM many m JOIN half h USING (id) JOIN bits b USING (id) WHERE id = 0;
     h('2. What may be thrown away?', '2. Bỏ bớt được gì?'),
     p('Half the bytes, or a thirty-second part of them: what does it cost? We compare with the exact search on the full numbers.', 'Còn một nửa số byte, hay một phần ba mươi hai: phải trả giá gì? Ta so với tìm chính xác trên con số đầy đủ.'),
     chay({ id: '3-4-nho', pg: true, motLan: true, truoc: ['uv run many.py'], co: NHIEU, tep: { 'smaller.py': `
+import numpy as np
+
 from db import connect
 from recall import ask, our_questions, recall
 
 asked = our_questions()
-BIT = "binary_quantize(v)::bit(384) <~> binary_quantize(%s::vector(384))"
+HALF = "SELECT id FROM few ORDER BY v::halfvec(384) <=> %s::halfvec(384) LIMIT 10"
+# ⟦rough: by one bit per number; then these few by the full vector|||thô: theo mỗi số một bit; rồi sắp lại số ít đó bằng vector đầy đủ⟧
+BITS = """
+SELECT id FROM (
+    SELECT id, v FROM few
+    ORDER BY binary_quantize(v - %(m)s)::bit(384)
+         <~> binary_quantize(%(q)s - %(m)s)::bit(384)
+    LIMIT {})
+ORDER BY v <=> %(q)s LIMIT 10"""
+
 with connect() as db:
-    nearest = "SELECT id FROM few ORDER BY v <=> %s LIMIT 10"
-    exact, _ = ask(db, nearest, asked)
-    for name, order in (
-        ("halfvec, 2 bytes per number", "v::halfvec(384) <=> %s::halfvec(384)"),
-        ("bit, 1 bit per number", BIT),
-    ):
-        found, _ = ask(db, f"SELECT id FROM few ORDER BY {order} LIMIT 10", asked)
-        print(f"{name:<34}recall {recall(found, exact):4.0%}")
-    # ⟦usual advice: fetch more with bits, then sort these with the full vector|||lời khuyên hay gặp: lấy nhiều hơn bằng bit, rồi sắp lại bằng vector đầy đủ⟧
-    for rough in (50, 200):
-        found = []
-        for q in asked:
-            first = f"SELECT id, v FROM few ORDER BY {BIT} LIMIT {rough}"
-            query = f"SELECT id FROM ({first}) ORDER BY v <=> %s LIMIT 10"
-            found.append([row[0] for row in db.execute(query, [q, q])])
-        name = f"best {rough} by bit, then full vector"
-        print(f"{name:<34}recall {recall(found, exact):4.0%}")
+    exact, _ = ask(db, "SELECT id FROM few ORDER BY v <=> %s LIMIT 10", asked)
+    found, _ = ask(db, HALF, asked)
+    print(f"halfvec, 2 bytes per number      recall {recall(found, exact):4.0%}")
+    mean = db.execute("SELECT avg(v) FROM few").fetchone()[0].to_numpy()
+    print("1 bit per number, best of        10     50    200")
+    for name, middle in (("as they are", 0 * mean), ("minus the mean", mean)):
+        line = f"   {name:<27}"
+        for rough in (10, 50, 200):
+            query = BITS.format(rough)
+            rows = [db.execute(query, {"q": q, "m": middle}) for q in asked]
+            found = [[row[0] for row in some] for some in rows]
+            line += f"{recall(found, exact):7.0%}"
+        print(line)
 ` }, lenh: 'uv run smaller.py' }),
-    p(`\`halfvec\` loses nothing here and saves half the space: take it as soon as space matters. One bit per number is a disaster with **our** model, and even the usual cure, fetching 200 by bit and sorting them with the full vector, brings back only half. The reason lies in Lesson 1.3: the numbers of e5 all crowd together, and whether one of them is above or below zero is nearly the same for all texts. With other models, above all larger ones, one bit works well. The same advice, two models, opposite results: that is why we measure.`, `\`halfvec\` ở đây không mất gì mà tiết kiệm nửa chỗ: hễ chỗ chứa bắt đầu là vấn đề thì dùng nó. Mỗi con số một bit thì với mô hình **của ta** là thảm hoạ, và cả cách chữa thường gặp, lấy 200 đoạn bằng bit rồi sắp lại bằng vector đầy đủ, cũng chỉ lấy lại được một nửa. Lý do nằm ở Bài 1.3: các con số của e5 chen chúc nhau, và mỗi số nằm trên hay dưới 0 thì gần như đoạn nào cũng giống đoạn nào. Với mô hình khác, nhất là loại lớn, một bit chạy tốt. Cùng một lời khuyên, hai mô hình, hai kết quả trái ngược: vì thế ta mới phải đo.`),
+    p('`halfvec` loses nothing here and saves half the space: take it as soon as space matters.', '`halfvec` ở đây không mất gì mà tiết kiệm nửa chỗ: hễ chỗ chứa bắt đầu là vấn đề thì dùng nó.'),
+    p('One bit per number says only “above zero” or “below zero”, and with **our** model that is a disaster. The reason lies in Lesson 1.3: the vectors of e5 all crowd together in one corner. In 258 of the 384 numbers more than 95% of all chunks have the same sign, so these bits say nothing. Even the usual cure, taking 200 by bit and sorting them again with the full vector, brings back only half.', 'Mỗi con số một bit chỉ nói được “trên 0” hay “dưới 0”, và với mô hình **của ta** thì đó là thảm hoạ. Lý do nằm ở Bài 1.3: các vector của e5 chen chúc trong một góc. Ở 258 trên 384 con số, hơn 95% các đoạn có cùng dấu, nên những bit đó chẳng nói lên điều gì. Cả cách chữa thường gặp, lấy 200 đoạn theo bit rồi sắp lại bằng vector đầy đủ, cũng chỉ lấy lại được một nửa.'),
+    p('Move the zero into the middle of the crowd, and the bits speak again. Subtract the **mean vector** of the collection from everything, the question as well, before you take the signs: the same 200 candidates now contain 93 of 100 true neighbours. For a million rows that is an index of about 330 MB instead of 2 GB, plus one look at 200 full vectors. The mean belongs to the collection: store it, and calculate it again when the collection has changed much.', 'Dời số 0 vào giữa đám đông thì các bit lại biết nói. Trừ **vector trung bình** của kho khỏi mọi vector, cả vector câu hỏi, rồi mới lấy dấu: cũng 200 ứng viên đó, giờ chứa 93 trên 100 hàng xóm thật. Với một triệu dòng, đó là index chừng 330 MB thay vì 2 GB, cộng một lần xem lại 200 vector đầy đủ. Vector trung bình đi theo kho: hãy lưu nó, và tính lại khi kho đã đổi nhiều.'),
+    p('“One bit is enough” is true for some models, useless for others, and for a third kind it needs one subtraction. That is why we measure.', '“Một bit là đủ” thì đúng với vài mô hình, vô dụng với mô hình khác, và với loại thứ ba thì cần thêm một phép trừ. Vì thế ta mới phải đo.'),
     h('3. From when on do I need an index?', '3. Từ khi nào thì cần index?'),
     chay({ id: '3-4-khi-nao', pg: true, motLan: true, truoc: ['uv run many.py'], co: NHIEU, tep: { 'grow.py': `
 from db import connect
@@ -545,7 +631,7 @@ with connect() as db:
         print(f"{rows:>7} rows: {ms:5.1f} ms, {rate:>4.0f} per second and core")
         db.execute("DROP TABLE t")
 ` }, lenh: 'uv run grow.py' }),
-    p('The time grows with the rows, from a fraction of a millisecond to some ten milliseconds. The language model needs one to several seconds for its answer; nobody notices the search before it. So the question is not “how many rows?” but “how many rows × how many questions per second, on how many cores?”. A company of 500 people asks perhaps one question per second at the worst moment. That is a small load even for an exact search in 100,000 passages.', 'Thời gian tăng theo số dòng, từ một phần mili giây tới vài chục mili giây. Mô hình ngôn ngữ cần từ một tới vài giây để trả lời; phần tìm ở phía trước thì chẳng ai nhận ra. Vậy câu hỏi không phải “bao nhiêu dòng?”, mà là “bao nhiêu dòng × bao nhiêu câu hỏi mỗi giây, trên bao nhiêu nhân?”. Một công ty 500 người, lúc cao điểm chắc cũng chỉ một câu mỗi giây. Tải đó nhẹ, kể cả khi tìm chính xác trong 100.000 đoạn.'),
+    p('From some thousand rows on, the time grows almost evenly with them. (Below that everything lies in the cache of the processor, and it is faster still.) The language model needs one to several seconds for its answer; nobody notices the search before it. So the question is not “how many rows?” but “how many rows × how many questions per second, on how many cores?”. A company of 500 people asks perhaps one question per second at the worst moment. That is a small load even for an exact search in 100,000 passages.', 'Từ vài nghìn dòng trở lên, thời gian tăng gần như đều theo số dòng. (Ít hơn nữa thì mọi thứ nằm gọn trong bộ đệm của chip, nên còn nhanh hơn.) Mô hình ngôn ngữ cần từ một tới vài giây để trả lời; phần tìm ở phía trước thì chẳng ai nhận ra. Vậy câu hỏi không phải “bao nhiêu dòng?”, mà là “bao nhiêu dòng × bao nhiêu câu hỏi mỗi giây, trên bao nhiêu nhân?”. Một công ty 500 người, lúc cao điểm chắc cũng chỉ một câu mỗi giây. Tải đó nhẹ, kể cả khi tìm chính xác trong 100.000 đoạn.'),
     h('4. Maintenance', '4. Bảo trì'),
     ul(['**Building** HNSW needs memory for the whole graph: `SET maintenance_work_mem = \'2GB\'` before `CREATE INDEX`. If it does not fit, PostgreSQL says so in a notice and becomes many times slower. Use `CREATE INDEX CONCURRENTLY` in operation, so that people can go on writing.', '**Dựng** HNSW cần bộ nhớ cho cả mạng: `SET maintenance_work_mem = \'2GB\'` trước `CREATE INDEX`. Không vừa thì PostgreSQL báo bằng một dòng notice và chậm đi nhiều lần. Lúc đang chạy thật thì dùng `CREATE INDEX CONCURRENTLY` để mọi người vẫn ghi được.'],
       ['**Load first, then create the index.** The other way round every single row is wired into the graph on its own.', '**Nạp dữ liệu trước, tạo index sau.** Làm ngược lại thì từng dòng một phải được nối vào mạng.'],
@@ -556,7 +642,7 @@ with connect() as db:
   ],
   lab: { phut: 40, viec: [
     ['Write `megabytes(rows, numbers, kind)` for the vectors alone, in MB (1 MB = 10⁶ bytes), rounded to a whole number. `kind` is `"vector"` (4 bytes per number), `"halfvec"` (2) or `"bit"` (1 bit); each value has 8 bytes on top.', 'Viết `megabytes(rows, numbers, kind)` cho riêng phần vector, tính bằng MB (1 MB = 10⁶ byte), làm tròn số nguyên. `kind` là `"vector"` (4 byte mỗi số), `"halfvec"` (2) hoặc `"bit"` (1 bit); mỗi giá trị cộng thêm 8 byte.'],
-    ['Write `cores(rows, per_second, ms_per_100k)`: how many cores an exact search needs if the time grows in a straight line and a core may be busy for at most half of the time. Round up, at least 1.', 'Viết `cores(rows, per_second, ms_per_100k)`: tìm chính xác cần bao nhiêu nhân, nếu thời gian tăng đều theo số dòng và mỗi nhân chỉ được bận nhiều nhất một nửa thời gian. Làm tròn lên, ít nhất 1.'],
+    ['Write `cores(rows, per_second, ms_per_100k)`: how many cores an exact search needs if the time grows in a straight line and a core may be busy for at most half of the time. Round up, at least 1. Take the time of **one core**, about 60 ms from `grow.py`, not the figure of Lesson 3.2: there PostgreSQL spreads one question over several cores.', 'Viết `cores(rows, per_second, ms_per_100k)`: tìm chính xác cần bao nhiêu nhân, nếu thời gian tăng đều theo số dòng và mỗi nhân chỉ được bận nhiều nhất một nửa thời gian. Làm tròn lên, ít nhất 1. Dùng thời gian của **một nhân**, chừng 60 ms theo `grow.py`, không dùng số ở Bài 3.2: ở đó PostgreSQL chia một câu hỏi cho nhiều nhân.'],
     ['Write `advice(rows, per_second, ms_per_100k, cores_free)`: `"exact"` if the cores suffice, otherwise `"index, and measure recall"`.', 'Viết `advice(rows, per_second, ms_per_100k, cores_free)`: `"exact"` nếu đủ nhân, không thì `"index, and measure recall"`.'],
   ], dat: ['the functions give the output below.', 'các hàm ra đúng kết quả bên dưới.'],
   giai: [chay({ id: '3-4-lab', tep: { 'size_it.py': `
@@ -583,11 +669,11 @@ def advice(rows: int, per_second: float, ms: float, cores_free: int) -> str:
 for kind in BITS:
     print(kind, megabytes(1_000_000, 384, kind), megabytes(1_000_000, 3072, kind))
 for rows, load in ((359, 5), (100_000, 1), (100_000, 50), (3_000_000, 2)):
-    print(f"{rows:>9} rows, {load:>2} per second: cores {cores(rows, load, 25)}, "
-          f"{advice(rows, load, 25, cores_free=2)}")
+    print(f"{rows:>9} rows, {load:>2} per second: cores {cores(rows, load, 60)}, "
+          f"{advice(rows, load, 60, cores_free=2)}")
 ` }, lenh: 'python3 size_it.py' })] },
   tu: [['halfvec', 'A vector with 2 bytes per number.', 'Vector dùng 2 byte mỗi con số.'], ['quantization', 'Storing numbers with fewer bits.', 'Lưu con số bằng ít bit hơn.', 'lượng tử hoá'], ['dead row', 'An old version that nobody sees any more, but which still takes space.', 'Bản cũ không ai thấy nữa nhưng vẫn chiếm chỗ.', 'dòng chết']],
-  chot: [['Rows × numbers × 4 bytes, and the index once more.', 'Số dòng × số chiều × 4 byte, rồi cộng thêm index.'], ['`halfvec` costs next to nothing; one bit must be measured first.', '`halfvec` gần như không mất gì; 1 bit thì phải đo trước đã.'], ['Rows × questions per second decides about an index, not rows alone.', 'Số dòng × số câu hỏi mỗi giây mới quyết định cần index, không phải riêng số dòng.']],
+  chot: [['Rows × numbers × 4 bytes, and the index once more.', 'Số dòng × số chiều × 4 byte, rồi cộng thêm index.'], ['`halfvec` costs next to nothing; one bit needs the mean subtracted, a second look, and a measurement.', '`halfvec` gần như không mất gì; 1 bit thì phải trừ trung bình, xem lại lần hai, và đo.'], ['Rows × questions per second decides about an index, not rows alone.', 'Số dòng × số câu hỏi mỗi giây mới quyết định cần index, không phải riêng số dòng.']],
   lien: [[['PostgreSQL: VACUUM and bloat', 'PostgreSQL: VACUUM và phình bảng'], ['Dead rows in detail.', 'Dòng chết, nói kỹ.'], '/courses/postgresql/learn?lessonSlug=postgresql-14-3-vacuum-bloat']],
 });
 
@@ -599,13 +685,13 @@ const B5 = bai({
   khoi: [
     h('1. Three kinds', '1. Ba loại'),
     bang([['Name', 'Tên'], ['What it is', 'Là gì'], ['Licence', 'Giấy phép'], ['Strong point', 'Điểm mạnh']],
-      ['FAISS', ['a **library**: indexes inside your program, no server, no labels, no saving by itself', '**thư viện**: index nằm trong chương trình của bạn, không máy chủ, không nhãn, không tự lưu'], 'MIT', ['research, very many kinds of indexes, graphics card', 'nghiên cứu, rất nhiều loại index, chạy card đồ hoạ']],
+      ['FAISS', ['a **library**: indexes inside your program, no server, no labels (it can only be told which ids are allowed), no saving by itself', '**thư viện**: index nằm trong chương trình của bạn, không máy chủ, không nhãn (chỉ nhận được danh sách id được phép), không tự lưu'], 'MIT', ['research, very many kinds of indexes, graphics card', 'nghiên cứu, rất nhiều loại index, chạy card đồ hoạ']],
       ['Chroma', ['a small database, runs inside Python or as a server', 'cơ sở dữ liệu nhỏ, chạy ngay trong Python hoặc làm máy chủ'], 'Apache 2.0', ['a prototype in five minutes', 'bản thử trong năm phút']],
       ['Qdrant', ['a server written in Rust', 'máy chủ viết bằng Rust'], 'Apache 2.0', ['the graph knows about labels: extra roads for each value of a filter', 'mạng đường biết về nhãn: có thêm đường cho từng giá trị lọc']],
       ['Weaviate', ['a server written in Go', 'máy chủ viết bằng Go'], ['BSD-3, some parts under their own licence', 'BSD-3, một số phần theo giấy phép riêng'], ['word search (BM25F) and vectors in one query', 'tìm theo từ (BM25F) và vector trong một truy vấn']],
       ['Milvus', ['a system of several services for very large collections', 'hệ thống gồm nhiều dịch vụ, cho kho rất lớn'], 'Apache 2.0', ['is built for many machines', 'được làm để chạy trên nhiều máy']],
       ['Pinecone', ['a service on the Internet, only for rent', 'dịch vụ trên Internet, chỉ thuê'], ['not open', 'không mở'], ['nobody has to run a server', 'không ai phải trông máy chủ']]),
-    p('(State of December 2026, from the pages of the projects. All of them can sieve by labels except FAISS, and all of them have an HNSW index or something similar. Qdrant, Weaviate and Milvus also search by words.)', '(Tình hình tháng 12/2026, theo trang của từng dự án. Trừ FAISS, cái nào cũng lọc theo nhãn được, và cái nào cũng có index HNSW hoặc tương tự. Qdrant, Weaviate và Milvus còn tìm được theo từ.)'),
+    p('(State of 23 December 2026, from the pages of the projects: FAISS 1.16, Chroma 1.5, Qdrant 1.21, Weaviate 1.41, Milvus 3.0. All of them can sieve by labels except FAISS, and all of them have an HNSW index or something similar. Qdrant, Weaviate and Milvus also rank by words; Chroma can only sieve by them.)', '(Tình hình ngày 23/12/2026, theo trang của từng dự án: FAISS 1.16, Chroma 1.5, Qdrant 1.21, Weaviate 1.41, Milvus 3.0. Trừ FAISS, cái nào cũng lọc theo nhãn được, và cái nào cũng có index HNSW hoặc tương tự. Qdrant, Weaviate và Milvus còn xếp hạng theo từ được; Chroma thì chỉ lọc theo từ.)'),
     h('2. The price that is not on the price list', '2. Cái giá không ghi trong bảng giá'),
     p('Your passages, users and rights stay in PostgreSQL anyway. With a second database every change has to arrive in **two** places. A rule is withdrawn, PostgreSQL knows it, the message to the other one is lost, and the assistant goes on quoting it. With pgvector this cannot happen: text, label and vector are changed in **one** transaction, or not at all.', 'Các đoạn, người dùng và quyền kiểu gì cũng vẫn nằm trong PostgreSQL. Có cơ sở dữ liệu thứ hai thì mỗi thay đổi phải tới được **hai** nơi. Một quy định bị rút, PostgreSQL biết, tin báo sang bên kia bị rơi, và trợ lý cứ thế trích tiếp. Với pgvector thì không thể xảy ra: chữ, nhãn và vector đổi trong **một** giao dịch, hoặc không đổi gì.'),
     ul(['One more server to update, to back up, to watch and to protect.', 'Thêm một máy chủ phải cập nhật, sao lưu, theo dõi và bảo vệ.'],
@@ -622,19 +708,19 @@ const B5 = bai({
   ],
   lab: { phut: 40, viec: [
     ['Three companies ask you. Write for each one: what you would take, the number that decides, and what would change your mind. **(a)** A law firm: 80,000 passages, 30 lawyers, PostgreSQL already there, each client’s files strictly apart. **(b)** A shop with 40 million product pictures, 800 searches per second in the evening, a sieve by price and size. **(c)** A student who wants to search his 500 lecture notes on the laptop.', 'Ba nơi hỏi ý bạn. Với mỗi nơi, viết ra: bạn sẽ chọn gì, con số nào quyết định, và điều gì làm bạn đổi ý. **(a)** Văn phòng luật: 80.000 đoạn, 30 luật sư, đã có PostgreSQL, hồ sơ mỗi khách phải tách bạch. **(b)** Cửa hàng có 40 triệu ảnh sản phẩm, buổi tối 800 lượt tìm mỗi giây, lọc theo giá và cỡ. **(c)** Một sinh viên muốn tìm trong 500 trang ghi chép trên laptop của mình.'],
-    ['Use `size_it.py` from Lesson 3.4 for (a) and (b): 512 numbers per vector, 25 ms per 100,000 rows.', 'Dùng `size_it.py` ở Bài 3.4 cho (a) và (b): mỗi vector 512 số, 25 ms cho 100.000 dòng.'],
+    ['Use `size_it.py` from Lesson 3.4 for (a) and (b): 512 numbers per vector, 60 ms per 100,000 rows on one core.', 'Dùng `size_it.py` ở Bài 3.4 cho (a) và (b): mỗi vector 512 số, một nhân mất 60 ms cho 100.000 dòng.'],
   ], dat: ['every answer has a number and a condition, and none begins with the name of a product.', 'câu trả lời nào cũng có một con số và một điều kiện, và không câu nào mở đầu bằng tên sản phẩm.'],
   giai: [chay({ id: '3-5-lab', tep: { 'three.py': `
-# ⟦25 ms per 100,000 rows; 512 numbers of 4 bytes and 8 bytes on top|||25 ms cho 100.000 dòng; 512 số, mỗi số 4 byte, cộng 8 byte⟧
+# ⟦one core: 60 ms per 100,000 rows; 512 numbers of 4 bytes and 8 bytes on top|||một nhân: 60 ms cho 100.000 dòng; 512 số, mỗi số 4 byte, cộng 8 byte⟧
 for name, rows, per_second in (
     ("law firm", 80_000, 0.1), ("shop", 40_000_000, 800), ("student", 500, 0.1)
 ):
-    seconds = rows / 100_000 * 0.025
+    seconds = rows / 100_000 * 0.060
     megabytes = rows * (512 * 4 + 8) / 1e6
     print(f"{name:<9}{seconds * 1000:>9.1f} ms{megabytes:>9.0f} MB, "
           f"cores busy: {seconds * per_second:.4f}")
-` }, lenh: 'python3 three.py' }), ul(['**(a)** 80,000 rows need about 20 ms and 164 MB. 30 people ask perhaps once in ten seconds: one core is bored. pgvector without an index; the client in `WHERE`, better still with Row Level Security (Chapter 11). What decides is the strict separation, not the speed. I would think again at some hundred times more questions.', '**(a)** 80.000 dòng cần chừng 20 ms và 164 MB. 30 người thì có lẽ mười giây một câu: một nhân còn thừa. pgvector, không index; mã khách nằm trong `WHERE`, tốt hơn nữa là dùng Row Level Security (Chương 11). Điều quyết định là sự tách bạch, không phải tốc độ. Tôi sẽ nghĩ lại khi số câu hỏi gấp vài trăm lần.'],
-      ['**(b)** An exact search would take 10 s and 82 GB: impossible. An index is needed, spread over several machines, and it has to work well together with the sieve. Here a trial is worth the money: a copy of 4 million rows in pgvector with `halfvec`, and in one of the dedicated servers, same recall, same sieve, 80 searches per second. The answer of the trial decides.', '**(b)** Tìm chính xác sẽ mất 10 giây và 82 GB: không thể. Cần index, trải trên nhiều máy, và phải chạy tốt cùng cái sàng. Ca này đáng bỏ tiền ra thử: một bản sao 4 triệu dòng trong pgvector dùng `halfvec`, và trong một máy chủ chuyên dụng, cùng recall, cùng bộ lọc, 80 lượt mỗi giây. Kết quả thử quyết định.'],
+` }, lenh: 'python3 three.py' }), ul(['**(a)** 80,000 rows need about 50 ms and 164 MB. 30 people ask perhaps once in ten seconds: one core is bored. pgvector without an index; the client in `WHERE`, better still with Row Level Security (Chapter 11). What decides is the strict separation, not the speed. I would think again at a hundred times more questions.', '**(a)** 80.000 dòng cần chừng 50 ms và 164 MB. 30 người thì có lẽ mười giây một câu: một nhân còn thừa. pgvector, không index; mã khách nằm trong `WHERE`, tốt hơn nữa là dùng Row Level Security (Chương 11). Điều quyết định là sự tách bạch, không phải tốc độ. Tôi sẽ nghĩ lại khi số câu hỏi gấp một trăm lần.'],
+      ['**(b)** An exact search would take 24 s and 82 GB: impossible. An index is needed, spread over several machines, and it has to work well together with the sieve. Here a trial is worth the money: a copy of 4 million rows in pgvector with `halfvec`, and in one of the dedicated servers, same recall, same sieve, 80 searches per second. The answer of the trial decides.', '**(b)** Tìm chính xác sẽ mất 24 giây và 82 GB: không thể. Cần index, trải trên nhiều máy, và phải chạy tốt cùng cái sàng. Ca này đáng bỏ tiền ra thử: một bản sao 4 triệu dòng trong pgvector dùng `halfvec`, và trong một máy chủ chuyên dụng, cùng recall, cùng bộ lọc, 80 lượt mỗi giây. Kết quả thử quyết định.'],
       ['**(c)** 500 vectors: numpy and a file, as in Chapter 0. Every server would be more work than the whole project. I would change my mind when a second person wants to write into it.', '**(c)** 500 vector: numpy và một tệp, như ở Mục 0. Máy chủ nào cũng tốn công hơn cả dự án. Tôi đổi ý khi có người thứ hai muốn ghi vào đó.'])] },
   tu: [['library, server, service', 'In your program; on your computer; on somebody else’s computer.', 'Trong chương trình của bạn; trên máy của bạn; trên máy người khác.', 'thư viện, máy chủ, dịch vụ'], ['outbox', 'A table with changes that still have to be sent, written in the same transaction.', 'Bảng ghi những thay đổi còn phải gửi, viết trong cùng giao dịch.', 'hộp thư đi'], ['p95', '95 of 100 questions are answered at least this fast.', '95 trên 100 câu được trả lời nhanh ít nhất chừng đó.']],
   chot: [['First the number that hurts, then the product.', 'Trước hết là con số đang đau, rồi mới tới sản phẩm.'], ['Two databases can disagree; one transaction cannot.', 'Hai cơ sở dữ liệu có thể lệch nhau; một giao dịch thì không.'], ['One day of trying with your own questions beats every diagram.', 'Một ngày thử bằng câu hỏi của mình đáng giá hơn mọi biểu đồ.']],
@@ -644,7 +730,7 @@ for name, rows, per_second in (
 const B6 = bai({
   so: '3.6', slug: 'rag-3-6-lab', ten: ['Lab: the collection in PostgreSQL, with tests', 'Lab: kho nằm trong PostgreSQL, có test'],
   h2: ['A search that proves itself', 'Một cách tìm tự chứng minh được'],
-  moTa: 'Lab: test cho hàm search trên cơ sở dữ liệu thật: khớp từng đoạn với cách tính bằng Python, không bao giờ trả đoạn kín hay hết hạn, vai lạ không mở được gì, nạp hai lần không nhân đôi; rồi phá bốn chỗ để chắc test bắt được.',
+  moTa: 'Lab: test cho hàm search trên cơ sở dữ liệu thật: khớp từng đoạn với cách tính bằng Python, không bao giờ trả đoạn kín hay hết hạn, vai lạ không mở được gì, nạp hai lần không nhân đôi; test chạy trong cơ sở dữ liệu riêng và từ chối chạy ở chỗ lạ; rồi phá bốn chỗ để chắc test bắt được.',
   lead: ['The search now lies in ten lines of SQL. Ten lines are quickly changed, by you in March or by a colleague in May. This lab writes down what must stay true, so that the computer checks it and not the memory of somebody.', 'Cách tìm giờ nằm trong mười dòng SQL. Mười dòng thì sửa nhanh lắm, bạn sửa vào tháng Ba hay đồng nghiệp sửa vào tháng Năm. Lab này viết ra những điều phải luôn đúng, để máy kiểm chứ không phải trí nhớ của ai đó.'],
   khoi: [
     h('1. What must stay true', '1. Những điều phải luôn đúng'),
@@ -654,21 +740,56 @@ const B6 = bai({
       ['**A strange role opens nothing.** `""`, `"NHAN-SU"` and `"nhan-su\' OR true --"` see exactly what everybody sees.', '**Vai lạ không mở được gì.** `""`, `"NHAN-SU"` và `"nhan-su\' OR true --"` thấy đúng những gì mọi người thấy.'],
       ['**Loading twice changes nothing**: the same number of rows, the same results.', '**Nạp hai lần không đổi gì**: cùng số dòng, cùng kết quả.']),
     h('2. A database only for the tests', '2. Một cơ sở dữ liệu chỉ dành cho test'),
-    p('`load.py` empties the table before it fills it. In a test this is harmless only if it is **not** the table with which people work. So the tests get a schema of their own, a room inside the same database: `SET search_path TO test_rag, public` says “look there first”.', '`load.py` dọn sạch bảng trước khi nạp. Trong test, việc đó vô hại chỉ khi đó **không phải** bảng mọi người đang dùng. Vì vậy test có một schema riêng, một căn phòng trong cùng cơ sở dữ liệu: `SET search_path TO test_rag, public` nghĩa là “tìm ở đó trước”.'),
+    p('`load.py` empties the table before it fills it. In a test this is harmless only if it is **not** the table with which people work. So the tests get a database of their own on the same server: next to `saomai` a `saomai_test`. And they do not **believe** that they are there. They ask the server, `SELECT current_database(), current_schema()`, before the first `DROP` or `TRUNCATE`, and stop if the answer is not the expected one.', '`load.py` dọn sạch bảng trước khi nạp. Trong test, việc đó vô hại chỉ khi đó **không phải** bảng mọi người đang dùng. Vì vậy test có một cơ sở dữ liệu riêng trên cùng máy chủ: cạnh `saomai` có thêm `saomai_test`. Và test không **tin** là mình đang ở đó. Nó hỏi máy chủ, `SELECT current_database(), current_schema()`, trước lệnh `DROP` hay `TRUNCATE` đầu tiên, và dừng nếu câu trả lời không như mong đợi.'),
+    bay(['the switch that somebody else has already turned', 'cái công tắc người khác đã gạt trước'], 'The first version of this lab used one database and a schema `test_rag`, switched on through the environment variable `PGOPTIONS`. A reviewer had `?options=…` in his `DATABASE_URL`. Then `PGOPTIONS` is ignored, without a message: the tests emptied the **real** table, filled it again, and were green, eight of eight. A row that he had added himself was gone. No test can notice that afterwards; only a question to the server **before** the first `DROP` can.', 'Bản đầu của lab này dùng chung một cơ sở dữ liệu với schema `test_rag`, bật bằng biến môi trường `PGOPTIONS`. Người soát bài có sẵn `?options=…` trong `DATABASE_URL`. Khi đó `PGOPTIONS` bị bỏ qua, không báo gì: test dọn sạch bảng **thật**, nạp lại, và xanh cả tám trên tám. Dòng anh ấy tự thêm vào thì mất. Chạy xong rồi thì không test nào nhận ra được nữa; chỉ có hỏi máy chủ **trước** lệnh `DROP` đầu tiên mới cứu được.'),
     h('3. How to mark your work', '3. Tự chấm điểm'),
     bang([['Points', 'Điểm'], ['For', 'Cho việc']],
       ['4', ['the five rules have a test each, and all are green', 'năm điều trên, mỗi điều một test, và tất cả đều xanh']],
-      ['2', ['the tests never touch the table `public.chunks`', 'test không bao giờ đụng tới bảng `public.chunks`']],
-      ['4', ['each of the four changes of point 3 below turns at least one test red', 'mỗi thay đổi trong bốn thay đổi ở ý 3 bên dưới đều làm ít nhất một test đỏ']]),
+      ['2', ['the tests never touch the real table, also with `?options=…` in the address, and refuse to work in a strange place', 'test không bao giờ đụng bảng thật, kể cả khi địa chỉ có `?options=…`, và từ chối làm việc ở chỗ lạ']],
+      ['4', ['each of the four changes described below turns at least one test red', 'mỗi thay đổi trong bốn thay đổi nêu bên dưới đều làm ít nhất một test đỏ']]),
   ],
   lab: { phut: 90, viec: [
-    ['Write `conftest.py` with a fixture `db`: a connection whose `search_path` is a fresh schema `test_rag`, filled once for all tests, and removed at the end. `load.py` opens its own connection; `ALTER DATABASE` is not needed: let the environment variable `PGOPTIONS` carry the search path.', 'Viết `conftest.py` có fixture `db`: một kết nối có `search_path` là schema `test_rag` mới tinh, nạp một lần cho mọi test, và xoá khi xong. `load.py` tự mở kết nối của nó; không cần `ALTER DATABASE`: hãy để biến môi trường `PGOPTIONS` mang theo search path.'],
-    ['Write `test_search.py` with the five rules.', 'Viết `test_search.py` cho năm điều trên.'],
+    ['Write `room.py`. `practice_address(address)`: the same address with the database `<name>_test` and without `options` (psycopg takes an address apart with `conninfo_to_dict` and puts it together with `make_conninfo`). `certain(db)`: an error if the connection is not in a database that ends with `_test`, or its schema is not `public`. `enter()`: creates the database if it is missing, points `DATABASE_URL` to it, because `load.py` opens its own connection, and gives back a connection that has passed `certain`.', 'Viết `room.py`. `practice_address(address)`: vẫn địa chỉ đó nhưng cơ sở dữ liệu là `<tên>_test` và không có `options` (psycopg tháo địa chỉ bằng `conninfo_to_dict` và lắp lại bằng `make_conninfo`). `certain(db)`: báo lỗi nếu kết nối không nằm trong cơ sở dữ liệu có tên kết thúc bằng `_test`, hoặc schema không phải `public`. `enter()`: tạo cơ sở dữ liệu nếu chưa có, trỏ `DATABASE_URL` vào đó, vì `load.py` tự mở kết nối của nó, và trả về một kết nối đã qua `certain`.'],
+    ['Write `conftest.py` with a fixture `db` that enters this room, and fills the table once for all tests.', 'Viết `conftest.py` có fixture `db` bước vào căn phòng đó và nạp bảng một lần cho mọi test.'],
+    ['Write `test_search.py` with the five rules, and `test_room.py`: four ways to write an address, all lead to `saomai_test`; and `certain` refuses a strange database and a strange schema.', 'Viết `test_search.py` cho năm điều trên, và `test_room.py`: bốn cách viết địa chỉ đều dẫn tới `saomai_test`; và `certain` từ chối cơ sở dữ liệu lạ cũng như schema lạ.'],
+    ['Prove it with your own hands: put a row of your own into the real table, run the tests with `?options=…` in the address, and look whether it is still there.', 'Tự tay chứng minh: thêm một dòng của bạn vào bảng thật, chạy test với `?options=…` trong địa chỉ, rồi xem dòng đó còn không.'],
     ['Break `search.py`, one change at a time, and put it back: remove the line with `access`; remove the line with `binding`; write `>` instead of `>=` at `valid_to`; sort by `1 - (…)` upwards. Is there a red test each time?', 'Phá `search.py`, mỗi lần một chỗ, rồi trả lại: bỏ dòng có `access`; bỏ dòng có `binding`; viết `>` thay cho `>=` ở `valid_to`; sắp theo `1 - (…)` tăng dần. Lần nào cũng có test đỏ chứ?'],
   ], dat: ['you have at least 8 of the 10 points in the table above.', 'bạn được ít nhất 8 trên 10 điểm trong bảng phía trên.'],
   giai: [
-    chay({ id: '3-6-test', pg: true, truoc: ['uv run load.py'], co: [...KHO, 'filters.py', 'search.py'], tep: { 'conftest.py': CONFTEST, 'test_search.py': TEST_TIM }, lenh: ['uv run pytest -q'] }),
-    chay({ id: '3-6-pha', pg: true, motLan: true, truoc: ['uv run load.py'], co: [...KHO, 'filters.py', 'search.py'], tep: { 'conftest.py': CONFTEST, 'test_search.py': TEST_TIM, 'break_it.py': `
+    ma('python', MA['room.py'].ma, 'room.py'),
+    chay({ id: '3-6-test', pg: true, truoc: ['uv run load.py'], co: [...KHO, 'filters.py', 'search.py', 'room.py'], tep: { 'conftest.py': CONFTEST, 'test_search.py': TEST_TIM, 'test_room.py': TEST_PHONG }, lenh: ['uv run pytest -q'] }),
+    p('And the proof that the real table is left alone, with three addresses that a colleague might have:', 'Và bằng chứng bảng thật không bị đụng tới, với ba kiểu địa chỉ mà một đồng nghiệp có thể đang dùng:'),
+    chay({ id: '3-6-that', pg: true, truoc: ['uv run load.py'], co: [...KHO, 'filters.py', 'search.py', 'room.py'], tep: { 'conftest.py': CONFTEST, 'test_search.py': TEST_TIM, 'test_room.py': TEST_PHONG, 'real_table.py': `
+import os
+import subprocess
+
+from psycopg.conninfo import make_conninfo
+
+from db import LOCAL, connect
+
+address = os.environ.get("DATABASE_URL", LOCAL)
+MINE = "UPDATE chunks SET title = 'written by me' WHERE passage = 'ST26-3'"
+LOOK = """
+SELECT count(*), count(*) FILTER (WHERE title = 'written by me') FROM chunks"""
+with connect() as db:
+    db.execute(MINE)
+    print("before:", *db.execute(LOOK).fetchone())
+    for name, url, more in (
+        ("plain", address, {}),
+        ("?options=", make_conninfo(address, options="-c search_path=public"), {}),
+        ("PGOPTIONS", address, {"PGOPTIONS": "-c search_path=elsewhere"}),
+    ):
+        world = {**os.environ, "DATABASE_URL": url, **more}
+        run = subprocess.run(["uv", "run", "pytest", "-q", "-x", "--tb=line"],
+                             capture_output=True, text=True, env=world)
+        why = [x for x in run.stdout.splitlines() if "not a place" in x][:1]
+        print(f"{name}: pytest says {run.returncode},", "real table:",
+              *db.execute(LOOK).fetchone())
+        for line in why:
+            print("   ", line.split("Error: ")[-1])
+` }, an: ['conftest.py', 'test_search.py', 'test_room.py'], lenh: 'uv run real_table.py' }),
+    p('Three times the same two numbers: 359 rows, and one of them is mine. In the last case the colleague has a search path in `PGOPTIONS`; there the tests do not run at all, and the message says why. That is the right behaviour: **if you are not sure where you are, stop.**', 'Ba lần vẫn hai con số đó: 359 dòng, và một dòng là của tôi. Ở ca cuối, đồng nghiệp có sẵn search path trong `PGOPTIONS`; khi đó test không chạy luôn, và lời báo nói rõ vì sao. Như vậy mới đúng: **không chắc mình đang ở đâu thì dừng.**'),
+    chay({ id: '3-6-pha', pg: true, motLan: true, truoc: ['uv run load.py'], co: [...KHO, 'filters.py', 'search.py', 'room.py'], tep: { 'conftest.py': CONFTEST, 'test_search.py': TEST_TIM, 'break_it.py': `
 import re
 import subprocess
 from pathlib import Path
@@ -686,6 +807,8 @@ for name, old, new in (
         file.write_text(good.replace(old, new), "utf-8")
         run = subprocess.run(["uv", "run", "pytest", "-q"],
                              capture_output=True, text=True)
+        if run.returncode not in (0, 1):  # ⟦not red, but broken|||không phải đỏ, mà là hỏng⟧
+            raise SystemExit(run.stdout)
         red = re.findall(r"^FAILED .*?::(\\w+)", run.stdout, re.M)
         print(name, *sorted(set(red)), sep="\\n   red: ")
     finally:
@@ -693,8 +816,8 @@ for name, old, new in (
 ` }, an: ['conftest.py', 'test_search.py'], lenh: 'uv run break_it.py' }),
     p('The rule about the borders was missing in the first version of this lab. All tests were green, we broke four things, and `>` instead of `>=` turned nothing red: among 64 questions there is none that is asked on exactly the last day of a rule. Only the breaking showed the hole in the net. A list of real questions does not replace a test for the borders.', 'Điều về ngày đầu và ngày cuối đã thiếu trong bản đầu tiên của lab này. Test nào cũng xanh, chúng tôi phá bốn chỗ, và `>` thay cho `>=` không làm test nào đỏ: trong 64 câu hỏi không có câu nào hỏi đúng vào ngày cuối của một quy định. Chỉ khi phá thử mới lộ ra lỗ thủng. Bộ câu hỏi thật không thay được test cho các mốc biên.'),
     p('`ORDER BY cosine` is the nastiest of the four: it is a valid query, it gives five rows, every one of them is allowed, and they are the five **worst**. Only the comparison with the calculation in Python notices it.', '`ORDER BY cosine` hiểm nhất trong bốn chỗ: truy vấn hợp lệ, ra đủ năm dòng, dòng nào cũng được phép, và đó là năm dòng **tệ nhất**. Chỉ phép so với cách tính bằng Python mới phát hiện ra.')] },
-  tu: [['fixture', 'Something that pytest prepares for the tests and clears away afterwards.', 'Thứ mà pytest chuẩn bị cho test rồi dọn đi sau đó.'], ['schema', 'A room inside a database, with tables of its own.', 'Một căn phòng trong cơ sở dữ liệu, có bảng riêng.'], ['mutation', 'Breaking something on purpose, to see whether a test notices.', 'Cố ý làm hỏng để xem test có nhận ra không.', 'phá thử']],
-  chot: [['Two independent ways to the same result are the best test of a search.', 'Hai cách độc lập ra cùng một kết quả là phép thử tốt nhất cho việc tìm.'], ['Tests get a room of their own.', 'Test có căn phòng riêng.'], ['A test that has never been red has proved nothing.', 'Test chưa bao giờ đỏ thì chưa chứng minh được gì.']],
+  tu: [['fixture', 'Something that pytest prepares for the tests and clears away afterwards.', 'Thứ mà pytest chuẩn bị cho test rồi dọn đi sau đó.'], ['schema', 'A room inside a database, with tables of its own; the usual one is called `public`.', 'Một căn phòng trong cơ sở dữ liệu, có bảng riêng; phòng mặc định tên là `public`.'], ['mutation', 'Breaking something on purpose, to see whether a test notices.', 'Cố ý làm hỏng để xem test có nhận ra không.', 'phá thử']],
+  chot: [['Two independent ways to the same result are the best test of a search.', 'Hai cách độc lập ra cùng một kết quả là phép thử tốt nhất cho việc tìm.'], ['Tests get a database of their own, and ask the server where they are before they empty anything.', 'Test có cơ sở dữ liệu riêng, và hỏi máy chủ mình đang ở đâu trước khi dọn bất cứ thứ gì.'], ['A test that has never been red has proved nothing.', 'Test chưa bao giờ đỏ thì chưa chứng minh được gì.']],
   lien: [[['Python 7: pytest and fixtures', 'Python 7: pytest và fixture'], ['If `conftest.py` is new to you.', 'Nếu `conftest.py` còn lạ.'], '/courses/python/learn?lessonSlug=py-7-2-fixture']],
 });
 
@@ -707,13 +830,13 @@ const B7 = quiz({
   cau: [
     [['Why is valid_from a column with NOT NULL and not a line in the text?', 'Vì sao valid_from là một cột NOT NULL chứ không phải một dòng trong đoạn chữ?'], [['The database can check and sieve it', 'Cơ sở dữ liệu kiểm và lọc được nó'], ['The vector becomes more exact with it', 'Có nó thì vector chính xác hơn'], ['Otherwise the text would be too long for the model', 'Nếu không thì đoạn chữ quá dài với mô hình'], ['pgvector demands a date for each vector', 'pgvector đòi mỗi vector phải có ngày']], ['In the text it would only be a few more word pieces, and nobody could sieve by it.', 'Nằm trong chữ thì nó chỉ là thêm vài mảnh chữ, không ai lọc theo nó được.']],
     [['Which query gives the five nearest chunks?', 'Truy vấn nào cho năm đoạn gần nhất?'], [['ORDER BY embedding <=> q LIMIT 5', 'ORDER BY embedding <=> q LIMIT 5'], ['ORDER BY embedding <=> q DESC LIMIT 5', 'ORDER BY embedding <=> q DESC LIMIT 5'], ['WHERE embedding = q LIMIT 5', 'WHERE embedding = q LIMIT 5'], ['ORDER BY 1 - (embedding <=> q) LIMIT 5', 'ORDER BY 1 - (embedding <=> q) LIMIT 5']], ['The operator gives a distance: small means near. With DESC, or sorted by 1 minus the distance, you get the five farthest.', 'Toán tử cho khoảng cách: nhỏ là gần. Thêm DESC, hoặc sắp theo 1 trừ khoảng cách, thì ra năm đoạn xa nhất.']],
-    [['After creating an HNSW index a search returns ten rows in 2 ms. What do you still not know?', 'Tạo index HNSW xong, tìm kiếm trả về mười dòng trong 2 ms. Bạn còn chưa biết điều gì?'], [['Whether they are the nearest ten', 'Đó có phải mười dòng gần nhất không'], ['Whether the index has been used for it', 'Lần đó index có được dùng không'], ['Whether the ten rows exist in the table', 'Mười dòng đó có thật trong bảng không'], ['Whether the rows are sorted by distance', 'Các dòng có xếp theo khoảng cách không']], ['An approximate index can miss some, and it does not say so. Compare with the exact search.', 'Index gần đúng có thể bỏ sót, và nó không báo. Hãy so với tìm chính xác.']],
+    [['After creating an HNSW index a search returns ten rows in 2 ms. What do you still not know?', 'Tạo index HNSW xong, tìm kiếm trả về mười dòng trong 2 ms. Bạn còn chưa biết điều gì?'], [['Whether they are the nearest ten', 'Đó có phải mười dòng gần nhất không'], ['Which table the ten rows come from', 'Mười dòng đó lấy từ bảng nào ra'], ['Whether the ten rows exist in the table', 'Mười dòng đó có thật trong bảng không'], ['Whether the rows are sorted by distance', 'Các dòng có xếp theo khoảng cách không']], ['An approximate index can miss some, and it does not say so. Compare with the exact search.', 'Index gần đúng có thể bỏ sót, và nó không báo. Hãy so với tìm chính xác.']],
     [['Recall is 70% with ef_search = 40. What do you try first?', 'Recall 70% khi ef_search = 40. Thử gì trước?'], [['Set ef_search higher and measure again', 'Tăng ef_search rồi đo lại'], ['Delete rows until recall is good enough', 'Xoá bớt dòng tới khi recall đủ tốt'], ['Take another model for the embeddings', 'Đổi sang mô hình embedding khác'], ['Ask the question twice and join the lists', 'Hỏi hai lần rồi gộp hai danh sách']], ['The knob lets the search look a little longer. It costs some milliseconds and no new index.', 'Cái núm này cho phép tìm kỹ thêm chút nữa. Tốn vài mili giây, không phải dựng lại index.']],
     [['359 passages, a handful of questions per minute. Which index?', '359 đoạn, mỗi phút vài câu hỏi. Dùng index nào?'], [['None, exact search is fast enough', 'Không cái nào, tìm chính xác đủ nhanh'], ['HNSW, because it is the usual first choice', 'HNSW, vì đó là lựa chọn đầu tiên thường gặp'], ['IVFFlat with one hundred districts', 'IVFFlat với một trăm khu'], ['Both of them, one for each kind of question', 'Cả hai, mỗi loại câu hỏi một cái']], ['Less than a millisecond, and nothing gets lost.', 'Chưa tới một mili giây, và không mất gì.']],
     [['The index was built with vector_cosine_ops, the query uses <->. What happens?', 'Index dựng bằng vector_cosine_ops, truy vấn dùng <->. Chuyện gì xảy ra?'], [['All rows are read, without a message', 'Đọc hết mọi dòng, không báo gì'], ['PostgreSQL stops with an error message', 'PostgreSQL dừng và báo lỗi'], ['The index is used and gives wrong rows', 'Index vẫn được dùng và cho dòng sai'], ['PostgreSQL builds the missing index itself', 'PostgreSQL tự dựng index còn thiếu']], ['Operator and index must be a pair. EXPLAIN shows the Seq Scan.', 'Toán tử và index phải là một cặp. EXPLAIN cho thấy Seq Scan.']],
     [['Somebody takes the ten nearest rows with LIMIT and then throws out those that are not allowed. What is the danger?', 'Có người lấy mười dòng gần nhất bằng LIMIT rồi mới bỏ dòng không được phép. Nguy hiểm ở đâu?'], [['Hardly any row may be left', 'Có khi chẳng còn mấy dòng'], ['The forbidden rows come back later', 'Các dòng bị cấm sẽ quay lại sau'], ['The query changes the table', 'Truy vấn làm thay đổi bảng'], ['The order of the rows is lost', 'Thứ tự các dòng bị mất']], ['With one allowed row in a hundred, 0 or 1 of ten remained in Lesson 3.3.', 'Khi trăm dòng mới có một dòng được phép, ở Bài 3.3 mười dòng chỉ còn 0 hoặc 1.']],
     [['You have installed pgvector 1.0, but extversion still says 0.8.2. What is missing?', 'Đã cài pgvector 1.0 mà extversion vẫn báo 0.8.2. Còn thiếu gì?'], [['ALTER EXTENSION vector UPDATE', 'ALTER EXTENSION vector UPDATE'], ['REINDEX DATABASE with the new version', 'REINDEX DATABASE bằng bản mới'], ['Calculating all vectors once more', 'Tính lại toàn bộ vector một lần nữa'], ['A new CREATE TABLE for the chunks', 'CREATE TABLE mới cho bảng chunks']], ['The package brings files; the database takes them over only on demand.', 'Gói chỉ mang tệp tới; cơ sở dữ liệu chỉ nhận khi được bảo.']],
-    [['Storing one bit per number kept only 13% of the neighbours with our model. What do you learn?', 'Lưu mỗi con số bằng một bit thì với mô hình của ta chỉ còn 13% hàng xóm. Rút ra điều gì?'], [['Saving must be measured with your own model', 'Muốn tiết kiệm thì đo bằng mô hình của mình'], ['Quantization never works, with any model at all', 'Lượng tử hoá không bao giờ dùng được, với mọi mô hình'], ['The table should have had many more rows', 'Đáng lẽ bảng phải có nhiều dòng hơn hẳn'], ['One bit is enough if the index is HNSW', 'Một bit là đủ nếu dùng index HNSW']], ['halfvec lost nothing on the same data. What fits depends on the model.', 'Trên cùng dữ liệu, halfvec không mất gì. Cái nào hợp là tuỳ mô hình.']],
+    [['Storing one bit per number kept only 13% of the neighbours with our model. What do you learn?', 'Lưu mỗi con số bằng một bit thì với mô hình của ta chỉ còn 13% hàng xóm. Rút ra điều gì?'], [['Saving must be measured with your own model', 'Muốn tiết kiệm thì đo bằng mô hình của mình'], ['Quantization never works, with any model at all', 'Lượng tử hoá không bao giờ dùng được, với mọi mô hình'], ['The table should have had many more rows', 'Đáng lẽ bảng phải có nhiều dòng hơn hẳn'], ['One bit is enough if the index is HNSW', 'Một bit là đủ nếu dùng index HNSW']], ['halfvec lost nothing on the same data. And after subtracting the mean vector and looking at 200 candidates again, one bit reached 93%.', 'Trên cùng dữ liệu, halfvec không mất gì. Còn khi trừ vector trung bình rồi xem lại 200 ứng viên thì một bit đạt 93%.']],
     [['What is the greatest hidden cost of a second database for the vectors?', 'Cái giá ẩn lớn nhất của cơ sở dữ liệu thứ hai dành cho vector là gì?'], [['Keeping both in step', 'Giữ cho hai bên khớp nhau'], ['Its licence is always expensive', 'Giấy phép lúc nào cũng đắt'], ['It cannot store more than a million vectors', 'Nó không chứa nổi quá một triệu vector'], ['The embedding model must be changed for it', 'Phải đổi mô hình embedding cho hợp với nó']], ['A withdrawn rule that survives in the second place is quoted on.', 'Quy định đã rút mà còn sót ở nơi thứ hai thì vẫn được trích tiếp.']],
   ],
 });

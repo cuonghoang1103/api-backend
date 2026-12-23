@@ -30,7 +30,7 @@ def pg_tam():
     d = tempfile.mkdtemp(prefix="pg", dir="/tmp")
     b, v = os.environ["RAG_PG_BIN"], os.environ["RAG_PGVECTOR"]   # pgvector 1.0.0 tự dựng, không đụng PostgreSQL của máy
     im = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL, "check": True}
-    subprocess.run([b + "/initdb", "-D", d + "/d", "-U", "an", "-A", "trust", "-E", "UTF8", "--locale=C"], **im)
+    subprocess.run([b + "/initdb", "-D", d + "/d", "-U", "an", "-A", "trust", "-E", "UTF8", "--locale=en_US.UTF-8"], **im)
     them = f"-k {d} -c listen_addresses='' -c fsync=off -c extension_control_path='{v}:$system' -c dynamic_library_path='{v}:$libdir'"
     subprocess.run([b + "/pg_ctl", "-D", d + "/d", "-w", "-l", d + "/log", "-o", them, "start"], **im)
     try:

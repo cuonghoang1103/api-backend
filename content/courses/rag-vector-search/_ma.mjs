@@ -824,7 +824,7 @@ import psycopg
 from pgvector.psycopg import register_vector
 
 # ⟦no password: this server listens only on your own computer|||không mật khẩu: máy chủ này chỉ nghe trên máy của bạn⟧
-LOCAL = "postgresql://postgres@localhost:5433/saomai"
+LOCAL = "postgresql://postgres@127.0.0.1:5433/saomai"
 
 
 def connect() -> psycopg.Connection:
@@ -927,6 +927,51 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+`;
+const ROOM = `
+"""⟦A database of its own for tests; nothing is emptied in a strange place.|||Cơ sở dữ liệu riêng cho test; ở chỗ lạ thì không dọn gì cả.⟧"""
+
+import os
+
+import psycopg
+from psycopg import sql
+from psycopg.conninfo import conninfo_to_dict, make_conninfo
+
+from db import LOCAL, connect
+
+ENDING = "_test"
+
+
+def practice_address(address: str) -> str:
+    """⟦the same server, another database, and no settings taken along|||cùng máy chủ, cơ sở dữ liệu khác, và không mang theo thiết lập nào⟧"""
+    parts = conninfo_to_dict(address)
+    parts.pop("options", None)
+    name = str(parts.get("dbname", "postgres")).removesuffix(ENDING) + ENDING
+    return make_conninfo("", **{**parts, "dbname": name})
+
+
+def certain(db: psycopg.Connection) -> None:
+    """⟦an error unless this connection looks into the practice database|||báo lỗi nếu kết nối này không nhìn vào cơ sở dữ liệu thử⟧"""
+    query = "SELECT current_database(), current_schema()"
+    database, schema = db.execute(query).fetchone()
+    if not database.endswith(ENDING) or schema != "public":
+        raise RuntimeError(f"not a place for tests: {database}, schema {schema}")
+
+
+def enter() -> psycopg.Connection:
+    """⟦from here on everybody who calls connect() lands in the practice database|||từ đây ai gọi connect() cũng vào cơ sở dữ liệu thử⟧"""
+    address = os.environ.get("DATABASE_URL", LOCAL)
+    practice = practice_address(address)
+    name = conninfo_to_dict(practice)["dbname"]
+    with psycopg.connect(address, autocommit=True) as real:
+        known = real.execute("SELECT 1 FROM pg_database WHERE datname = %s", [name])
+        if known.fetchone() is None:
+            # ⟦a name cannot be a parameter: sql.Identifier puts it into quotes|||tên thì không làm tham số được: sql.Identifier đặt nó trong dấu nháy⟧
+            real.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
+    with psycopg.connect(practice) as db:
+        certain(db)
+    os.environ["DATABASE_URL"] = practice
+    return connect()
 `;
 const MANY = `
 """⟦Two larger tables for experiments: real chunks, and a big invented one.|||Hai bảng lớn hơn để thử: đoạn thật, và một bảng to bịa ra.⟧"""
@@ -1099,6 +1144,7 @@ export default {
   'schema.sql': { bai: '3.1', ma: SCHEMA },
   'load.py': { bai: '3.1', ma: LOAD },
   'many.py': { bai: '3.2', ma: MANY },
+  'room.py': { bai: '3.6', ma: ROOM },
   'recall.py': { bai: '3.2', ma: RECALL },
   'search.py': { bai: '3.3', ma: SEARCH },
 };

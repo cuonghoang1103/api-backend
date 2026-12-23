@@ -336,38 +336,38 @@
   ]
  },
  "3-1-nap": {
-  "bam": "a455498486a2ef",
+  "bam": "dabea9c4945c5a",
   "ra": [
    "$ uv run load.py\n359 chunks from 297 passages\n$ uv run sql.py first.sql\nSELECT extversion AS pgvector, split_part(version(), ' ', 2) AS postgresql\nFROM pg_extension WHERE extname = 'vector';\n  pgvector  postgresql\n  1.0.0     18.4\nSELECT count(*) AS chunks, count(DISTINCT passage) AS passages,\n       min(vector_dims(embedding)) AS numbers\nFROM chunks;\n  chunks  passages  numbers\n  359     297       384\nSELECT b.passage, b.title,\n       round((a.embedding <=> b.embedding)::numeric, 3) AS distance\nFROM chunks a JOIN chunks b ON b.id <> a.id\nWHERE a.passage = 'ST26-3'\nORDER BY a.embedding <=> b.embedding\nLIMIT 4;\n  passage   title                                              distance\n  ST24-3    3. Nghỉ cưới, nghỉ tang                            0.018\n  BLLD-115  Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương  0.073\n  BLLD-113  Điều 113. Nghỉ hằng năm                            0.093\n  BLLD-137  Điều 137. Bảo vệ thai sản                          0.099",
    "$ uv run load.py\n359 chunks from 297 passages\n$ uv run sql.py first.sql\nSELECT extversion AS pgvector, split_part(version(), ' ', 2) AS postgresql\nFROM pg_extension WHERE extname = 'vector';\n  pgvector  postgresql\n  1.0.0     18.4\nSELECT count(*) AS chunks, count(DISTINCT passage) AS passages,\n       min(vector_dims(embedding)) AS numbers\nFROM chunks;\n  chunks  passages  numbers\n  359     297       384\nSELECT b.passage, b.title,\n       round((a.embedding <=> b.embedding)::numeric, 3) AS distance\nFROM chunks a JOIN chunks b ON b.id <> a.id\nWHERE a.passage = 'ST26-3'\nORDER BY a.embedding <=> b.embedding\nLIMIT 4;\n  passage   title                                              distance\n  ST24-3    3. Nghỉ cưới, nghỉ tang                            0.018\n  BLLD-115  Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương  0.073\n  BLLD-113  Điều 113. Nghỉ hằng năm                            0.093\n  BLLD-137  Điều 137. Bảo vệ thai sản                          0.099"
   ]
  },
  "3-1-giong": {
-  "bam": "190f3f816dad2e",
+  "bam": "8fddd193df7a38",
   "ra": [
    "$ uv run same.py\nNhận người vào tập nghề thì công ty có phải đăng ký hoạt động giáo dục nghề nghiệp không? | BLLD-61-2021 | 2 | e885ce759da7b460324049b3e0ac5c42\nNhận người vào tập nghề thì công ty có phải đăng ký hoạt động giáo dục nghề nghiệp không? | BLLD-61 | 2 | e885ce759da7b460324049b3e0ac5c42\n63 of 64 questions with the same five",
    "$ uv run same.py\nNhận người vào tập nghề thì công ty có phải đăng ký hoạt động giáo dục nghề nghiệp không? | BLLD-61-2021 | 2 | e885ce759da7b460324049b3e0ac5c42\nNhận người vào tập nghề thì công ty có phải đăng ký hoạt động giáo dục nghề nghiệp không? | BLLD-61 | 2 | e885ce759da7b460324049b3e0ac5c42\n63 of 64 questions with the same five"
   ]
  },
  "3-1-loi": {
-  "bam": "be94f23f01e054",
+  "bam": "b7d98aa936a51a",
   "ra": [
    "$ uv run mistakes.py\nvector of another model: different vector dimensions 3 and 384\na list, not a vector: operator does not exist: vector <=> double precision[]\na word in the vector: invalid input syntax for type vector: \"[1,zwei,3]\"\nnot a number: NaN not allowed in vector",
    "$ uv run mistakes.py\nvector of another model: different vector dimensions 3 and 384\na list, not a vector: operator does not exist: vector <=> double precision[]\na word in the vector: invalid input syntax for type vector: \"[1,zwei,3]\"\nnot a number: NaN not allowed in vector"
   ]
  },
  "3-1-lab": {
-  "bam": "5b65feaebf534f",
+  "bam": "7b3dca7ee2259a",
   "ra": [
    "$ uv run sql.py twins.sql\nSELECT source, count(*) AS chunks, max(length(text)) AS longest\nFROM chunks GROUP BY source ORDER BY chunks DESC, source LIMIT 4;\n  source                                      chunks  longest\n  Bộ luật Lao động                            286     1888\n  Luật 52/2026/QH16                           16      1211\n  Sổ tay nhân viên Sao Mai Express, bản 2026  10      299\n  Sổ tay nhân viên Sao Mai Express, bản 2024  6       151\nSELECT passage, count(*) AS chunks\nFROM chunks GROUP BY passage ORDER BY chunks DESC, passage LIMIT 3;\n  passage   chunks\n  BLLD-219  10\n  BLLD-188  4\n  BLLD-185  3\nSELECT a.passage, b.passage AS twin,\n       round((a.embedding <=> b.embedding)::numeric, 3) AS distance\nFROM chunks a JOIN chunks b ON a.id < b.id AND a.source <> b.source\nORDER BY a.embedding <=> b.embedding\nLIMIT 6;\n  passage   twin    distance\n  ST24-4    ST26-4  0.003\n  BLLD-211  L52-14  0.018\n  ST24-3    ST26-3  0.018\n  ST24-2    ST26-2  0.025\n  BLLD-92   L52-7   0.036\n  BLLD-53   L52-2   0.036",
    "$ uv run sql.py twins.sql\nSELECT source, count(*) AS chunks, max(length(text)) AS longest\nFROM chunks GROUP BY source ORDER BY chunks DESC, source LIMIT 4;\n  source                                      chunks  longest\n  Bộ luật Lao động                            286     1888\n  Luật 52/2026/QH16                           16      1211\n  Sổ tay nhân viên Sao Mai Express, bản 2026  10      299\n  Sổ tay nhân viên Sao Mai Express, bản 2024  6       151\nSELECT passage, count(*) AS chunks\nFROM chunks GROUP BY passage ORDER BY chunks DESC, passage LIMIT 3;\n  passage   chunks\n  BLLD-219  10\n  BLLD-188  4\n  BLLD-185  3\nSELECT a.passage, b.passage AS twin,\n       round((a.embedding <=> b.embedding)::numeric, 3) AS distance\nFROM chunks a JOIN chunks b ON a.id < b.id AND a.source <> b.source\nORDER BY a.embedding <=> b.embedding\nLIMIT 6;\n  passage   twin    distance\n  ST24-4    ST26-4  0.003\n  BLLD-211  L52-14  0.018\n  ST24-3    ST26-3  0.018\n  ST24-2    ST26-2  0.025\n  BLLD-92   L52-7   0.036\n  BLLD-53   L52-2   0.036"
   ]
  },
  "3-2-so": {
-  "bam": "0502042c485d76",
+  "bam": "ce18f9e3affb8f",
   "ra": [
-   "$ uv run many.py\nfew: 3422 rows, 0 s\nmany: 100000 rows, 3 s\n$ uv run indexes.py\nfew: exact search 0.9 ms\n  hnsw, built in 0.6 s\n    hnsw.ef_search  10: recall  76%, best row in 50 of 64,  0.3 ms\n    hnsw.ef_search  40: recall  97%, best row in 62 of 64,  0.5 ms\n    hnsw.ef_search 100: recall  99%, best row in 63 of 64,  0.7 ms\n    hnsw.ef_search 200: recall 100%, best row in 64 of 64,  0.9 ms\n  ivfflat, built in 0.1 s\n    ivfflat.probes   1: recall  38%, best row in 34 of 64,  0.2 ms\n    ivfflat.probes  10: recall  88%, best row in 61 of 64,  0.3 ms\n    ivfflat.probes  30: recall  98%, best row in 64 of 64,  0.2 ms\nmany: exact search 22.9 ms\n  hnsw, built in 13.9 s\n    hnsw.ef_search  10: recall  47%, best row in 35 of 64,  1.2 ms\n    hnsw.ef_search  40: recall  68%, best row in 46 of 64,  2.0 ms\n    hnsw.ef_search 100: recall  85%, best row in 57 of 64,  2.8 ms\n    hnsw.ef_search 200: recall  95%, best row in 62 of 64,  4.7 ms\n  ivfflat, built in 1.6 s\n    ivfflat.probes   1: recall  53%, best row in 36 of 64,  0.4 ms\n    ivfflat.probes  10: recall  89%, best row in 62 of 64,  1.9 ms\n    ivfflat.probes  30: recall  98%, best row in 64 of 64,  5.5 ms",
-   "$ uv run many.py\nfew: 3422 rows, 0 s\nmany: 100000 rows, 3 s\n$ uv run indexes.py\nfew: exact search 0.9 ms\n  hnsw, built in 0.6 s\n    hnsw.ef_search  10: recall  76%, best row in 50 of 64,  0.3 ms\n    hnsw.ef_search  40: recall  97%, best row in 62 of 64,  0.5 ms\n    hnsw.ef_search 100: recall  99%, best row in 63 of 64,  0.7 ms\n    hnsw.ef_search 200: recall 100%, best row in 64 of 64,  0.9 ms\n  ivfflat, built in 0.1 s\n    ivfflat.probes   1: recall  38%, best row in 34 of 64,  0.2 ms\n    ivfflat.probes  10: recall  88%, best row in 61 of 64,  0.3 ms\n    ivfflat.probes  30: recall  98%, best row in 64 of 64,  0.2 ms\nmany: exact search 22.9 ms\n  hnsw, built in 13.9 s\n    hnsw.ef_search  10: recall  47%, best row in 35 of 64,  1.2 ms\n    hnsw.ef_search  40: recall  68%, best row in 46 of 64,  2.0 ms\n    hnsw.ef_search 100: recall  85%, best row in 57 of 64,  2.8 ms\n    hnsw.ef_search 200: recall  95%, best row in 62 of 64,  4.7 ms\n  ivfflat, built in 1.6 s\n    ivfflat.probes   1: recall  53%, best row in 36 of 64,  0.4 ms\n    ivfflat.probes  10: recall  89%, best row in 62 of 64,  1.9 ms\n    ivfflat.probes  30: recall  98%, best row in 64 of 64,  5.5 ms"
+   "$ uv run many.py\nfew: 3422 rows, 0 s\nmany: 100000 rows, 2 s\n$ uv run indexes.py\nfew: exact search 0.6 ms\n  hnsw, built in 0.6 s\n    hnsw.ef_search  10: recall  80%, best row in 53 of 64,  0.1 ms\n    hnsw.ef_search  40: recall  96%, best row in 62 of 64,  0.2 ms\n    hnsw.ef_search 100: recall  99%, best row in 63 of 64,  0.4 ms\n    hnsw.ef_search 200: recall 100%, best row in 64 of 64,  0.6 ms\n  ivfflat, built in 0.2 s\n    ivfflat.probes   1: recall  32%, best row in 30 of 64,  0.1 ms\n    ivfflat.probes  10: recall  89%, best row in 61 of 64,  0.1 ms\n    ivfflat.probes  30: recall  99%, best row in 64 of 64,  0.2 ms\nmany: exact search 18.7 ms\n  hnsw, built in 13.5 s\n    hnsw.ef_search  10: recall  48%, best row in 32 of 64,  1.4 ms\n    hnsw.ef_search  40: recall  72%, best row in 49 of 64,  1.6 ms\n    hnsw.ef_search 100: recall  82%, best row in 55 of 64,  2.2 ms\n    hnsw.ef_search 200: recall  92%, best row in 61 of 64,  5.5 ms\n  ivfflat, built in 2.0 s\n    ivfflat.probes   1: recall  52%, best row in 38 of 64,  0.3 ms\n    ivfflat.probes  10: recall  91%, best row in 61 of 64,  1.7 ms\n    ivfflat.probes  30: recall  98%, best row in 64 of 64,  4.6 ms",
+   "$ uv run many.py\nfew: 3422 rows, 0 s\nmany: 100000 rows, 2 s\n$ uv run indexes.py\nfew: exact search 0.6 ms\n  hnsw, built in 0.6 s\n    hnsw.ef_search  10: recall  80%, best row in 53 of 64,  0.1 ms\n    hnsw.ef_search  40: recall  96%, best row in 62 of 64,  0.2 ms\n    hnsw.ef_search 100: recall  99%, best row in 63 of 64,  0.4 ms\n    hnsw.ef_search 200: recall 100%, best row in 64 of 64,  0.6 ms\n  ivfflat, built in 0.2 s\n    ivfflat.probes   1: recall  32%, best row in 30 of 64,  0.1 ms\n    ivfflat.probes  10: recall  89%, best row in 61 of 64,  0.1 ms\n    ivfflat.probes  30: recall  99%, best row in 64 of 64,  0.2 ms\nmany: exact search 18.7 ms\n  hnsw, built in 13.5 s\n    hnsw.ef_search  10: recall  48%, best row in 32 of 64,  1.4 ms\n    hnsw.ef_search  40: recall  72%, best row in 49 of 64,  1.6 ms\n    hnsw.ef_search 100: recall  82%, best row in 55 of 64,  2.2 ms\n    hnsw.ef_search 200: recall  92%, best row in 61 of 64,  5.5 ms\n  ivfflat, built in 2.0 s\n    ivfflat.probes   1: recall  52%, best row in 38 of 64,  0.3 ms\n    ivfflat.probes  10: recall  91%, best row in 61 of 64,  1.7 ms\n    ivfflat.probes  30: recall  98%, best row in 64 of 64,  4.6 ms"
   ]
  },
  "3-2-lab": {
@@ -378,24 +378,31 @@
   ]
  },
  "3-3-hoi": {
-  "bam": "38f0425b4a6159",
+  "bam": "ba9630558d16af",
   "ra": [
    "$ uv run ask_db.py\n2026-12-23 nhan-vien: Tôi sắp cưới vợ thì được nghỉ mấy ngày?\n   0.883  ST26-3    3. Nghỉ cưới, nghỉ tang\n   0.873  BLLD-115  Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\n2025-10-15 nhan-vien: Tôi sắp cưới vợ thì được nghỉ mấy ngày?\n   0.889  ST24-3    3. Nghỉ cưới, nghỉ tang\n   0.873  BLLD-115  Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\n2026-12-23 nhan-vien: Quý III có ai bị kỷ luật?\n   0.825  BLLD-122  Điều 122. Nguyên tắc, trình tự, thủ tục xử lý kỷ luật l\n   0.820  BLLD-127  Điều 127. Các hành vi bị nghiêm cấm khi xử lý kỷ luật l\n2026-12-23 nhan-su: Quý III có ai bị kỷ luật?\n   0.839  KL26-1    1. Vụ việc quý III\n   0.825  BLLD-122  Điều 122. Nguyên tắc, trình tự, thủ tục xử lý kỷ luật l",
    "$ uv run ask_db.py\n2026-12-23 nhan-vien: Tôi sắp cưới vợ thì được nghỉ mấy ngày?\n   0.883  ST26-3    3. Nghỉ cưới, nghỉ tang\n   0.873  BLLD-115  Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\n2025-10-15 nhan-vien: Tôi sắp cưới vợ thì được nghỉ mấy ngày?\n   0.889  ST24-3    3. Nghỉ cưới, nghỉ tang\n   0.873  BLLD-115  Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\n2026-12-23 nhan-vien: Quý III có ai bị kỷ luật?\n   0.825  BLLD-122  Điều 122. Nguyên tắc, trình tự, thủ tục xử lý kỷ luật l\n   0.820  BLLD-127  Điều 127. Các hành vi bị nghiêm cấm khi xử lý kỷ luật l\n2026-12-23 nhan-su: Quý III có ai bị kỷ luật?\n   0.839  KL26-1    1. Vụ việc quý III\n   0.825  BLLD-122  Điều 122. Nguyên tắc, trình tự, thủ tục xử lý kỷ luật l"
   ]
  },
  "3-3-plan": {
-  "bam": "5f19382aca8476",
+  "bam": "306ea1d16b1d98",
   "ra": [
    "$ uv run plans.py\nas it should be   Index Scan using many_v_idx on many\nanother ruler     Parallel Seq Scan on many\nno LIMIT          Seq Scan on many\nsimilarity, DESC  Parallel Seq Scan on many\na limit in WHERE  Seq Scan on many",
    "$ uv run plans.py\nas it should be   Index Scan using many_v_idx on many\nanother ruler     Parallel Seq Scan on many\nno LIMIT          Seq Scan on many\nsimilarity, DESC  Parallel Seq Scan on many\na limit in WHERE  Seq Scan on many"
   ]
  },
  "3-3-sang": {
-  "bam": "0c34fa73cab73a",
+  "bam": "d73ce1c67e763b",
   "ra": [
-   "$ uv run sieved.py\nLIMIT first, then the sieve      0.1 rows, recall   1%,  2.0 ms\nWHERE, scan stops early          0.5 rows, recall   5%,  1.2 ms\nWHERE, as pgvector 1.0 does it  10.0 rows, recall  77%, 27.0 ms\nteam first, then exact          10.0 rows, recall 100%,  1.1 ms",
-   "$ uv run sieved.py\nLIMIT first, then the sieve      0.1 rows, recall   1%,  2.0 ms\nWHERE, scan stops early          0.5 rows, recall   5%,  1.2 ms\nWHERE, as pgvector 1.0 does it  10.0 rows, recall  77%, 27.0 ms\nteam first, then exact          10.0 rows, recall 100%,  1.1 ms"
+   "$ uv run sieved.py\nLIMIT first, then the sieve      0.1 rows, recall   1%,  2.1 ms\nWHERE, scan stops early          0.5 rows, recall   5%,  1.6 ms\nWHERE, as pgvector 1.0 does it  10.0 rows, recall  75%, 34.1 ms\nWHERE, relaxed order            10.0 rows, recall  92%, 27.5 ms\nteam first, then exact          10.0 rows, recall 100%,  1.3 ms",
+   "$ uv run sieved.py\nLIMIT first, then the sieve      0.1 rows, recall   1%,  2.1 ms\nWHERE, scan stops early          0.5 rows, recall   5%,  1.6 ms\nWHERE, as pgvector 1.0 does it  10.0 rows, recall  75%, 34.1 ms\nWHERE, relaxed order            10.0 rows, recall  92%, 27.5 ms\nteam first, then exact          10.0 rows, recall 100%,  1.3 ms"
+  ]
+ },
+ "3-3-rong": {
+  "bam": "86b47e62ec4dba",
+  "ra": [
+   "$ uv run wide.py\nrows left   sieve first      HNSW, 40      HNSW, 200\n       1%     1 ms, 100%   34 ms,  71%   34 ms,  76%\n       5%    15 ms, 100%    6 ms,  66%    7 ms,  81%\n      10%    30 ms, 100%    4 ms,  67%    5 ms,  85%\n      50%   172 ms, 100%    2 ms,  68%    4 ms,  91%\n      95%   310 ms, 100%    1 ms,  69%    4 ms,  91%",
+   "$ uv run wide.py\nrows left   sieve first      HNSW, 40      HNSW, 200\n       1%     1 ms, 100%   34 ms,  71%   34 ms,  76%\n       5%    15 ms, 100%    6 ms,  66%    7 ms,  81%\n      10%    30 ms, 100%    4 ms,  67%    5 ms,  85%\n      50%   172 ms, 100%    2 ms,  68%    4 ms,  91%\n      95%   310 ms, 100%    1 ms,  69%    4 ms,  91%"
   ]
  },
  "3-3-lab": {
@@ -406,49 +413,56 @@
   ]
  },
  "3-4-co": {
-  "bam": "ecf470b78fba07",
+  "bam": "799f2b9d690464",
   "ra": [
    "$ uv run sql.py sizes.sql\n…\n  name  table    hnsw\n  many  157 MB   195 MB\n  half  79 MB    112 MB\n  bits  9536 kB  33 MB\nSELECT pg_column_size(m.v) AS vector, pg_column_size(h.v) AS halfvec,\n       pg_column_size(b.v) AS bits\nFROM many m JOIN half h USING (id) JOIN bits b USING (id) WHERE id = 0;\n  vector  halfvec  bits\n  1544    776      53",
    "$ uv run sql.py sizes.sql\n…\n  name  table    hnsw\n  many  157 MB   195 MB\n  half  79 MB    112 MB\n  bits  9536 kB  33 MB\nSELECT pg_column_size(m.v) AS vector, pg_column_size(h.v) AS halfvec,\n       pg_column_size(b.v) AS bits\nFROM many m JOIN half h USING (id) JOIN bits b USING (id) WHERE id = 0;\n  vector  halfvec  bits\n  1544    776      53"
   ]
  },
  "3-4-nho": {
-  "bam": "f812544530113a",
+  "bam": "14c1cbc665ad09",
   "ra": [
-   "$ uv run smaller.py\nhalfvec, 2 bytes per number       recall 100%\nbit, 1 bit per number             recall  13%\nbest 50 by bit, then full vector  recall  26%\nbest 200 by bit, then full vector recall  51%",
-   "$ uv run smaller.py\nhalfvec, 2 bytes per number       recall 100%\nbit, 1 bit per number             recall  13%\nbest 50 by bit, then full vector  recall  26%\nbest 200 by bit, then full vector recall  51%"
+   "$ uv run smaller.py\nhalfvec, 2 bytes per number      recall 100%\n1 bit per number, best of        10     50    200\n   as they are                    13%    26%    51%\n   minus the mean                 41%    75%    93%",
+   "$ uv run smaller.py\nhalfvec, 2 bytes per number      recall 100%\n1 bit per number, best of        10     50    200\n   as they are                    13%    26%    51%\n   minus the mean                 41%    75%    93%"
   ]
  },
  "3-4-khi-nao": {
-  "bam": "f6a11f07d3a148",
+  "bam": "032c72d800f390",
   "ra": [
-   "$ uv run grow.py\n   1000 rows:   0.2 ms, 4411 per second and core\n  10000 rows:   6.3 ms,  158 per second and core\n 100000 rows:  60.8 ms,   16 per second and core",
-   "$ uv run grow.py\n   1000 rows:   0.2 ms, 4411 per second and core\n  10000 rows:   6.3 ms,  158 per second and core\n 100000 rows:  60.8 ms,   16 per second and core"
+   "$ uv run grow.py\n   1000 rows:   0.3 ms, 3906 per second and core\n  10000 rows:   6.3 ms,  158 per second and core\n 100000 rows:  56.9 ms,   18 per second and core",
+   "$ uv run grow.py\n   1000 rows:   0.3 ms, 3906 per second and core\n  10000 rows:   6.3 ms,  158 per second and core\n 100000 rows:  56.9 ms,   18 per second and core"
   ]
  },
  "3-4-lab": {
-  "bam": "a95ac81a70f3b3",
+  "bam": "c3f3f523a6cbcf",
   "ra": [
-   "$ python3 size_it.py\nvector 1544 12296\nhalfvec 776 6152\nbit 56 392\n      359 rows,  5 per second: cores 1, exact\n   100000 rows,  1 per second: cores 1, exact\n   100000 rows, 50 per second: cores 3, index, and measure recall\n  3000000 rows,  2 per second: cores 3, index, and measure recall",
-   "$ python3 size_it.py\nvector 1544 12296\nhalfvec 776 6152\nbit 56 392\n      359 rows,  5 per second: cores 1, exact\n   100000 rows,  1 per second: cores 1, exact\n   100000 rows, 50 per second: cores 3, index, and measure recall\n  3000000 rows,  2 per second: cores 3, index, and measure recall"
+   "$ python3 size_it.py\nvector 1544 12296\nhalfvec 776 6152\nbit 56 392\n      359 rows,  5 per second: cores 1, exact\n   100000 rows,  1 per second: cores 1, exact\n   100000 rows, 50 per second: cores 6, index, and measure recall\n  3000000 rows,  2 per second: cores 8, index, and measure recall",
+   "$ python3 size_it.py\nvector 1544 12296\nhalfvec 776 6152\nbit 56 392\n      359 rows,  5 per second: cores 1, exact\n   100000 rows,  1 per second: cores 1, exact\n   100000 rows, 50 per second: cores 6, index, and measure recall\n  3000000 rows,  2 per second: cores 8, index, and measure recall"
   ]
  },
  "3-5-lab": {
-  "bam": "2ef6694b815e31",
+  "bam": "56eb69d17311da",
   "ra": [
-   "$ python3 three.py\nlaw firm      20.0 ms      164 MB, cores busy: 0.0020\nshop       10000.0 ms    82240 MB, cores busy: 8000.0000\nstudent        0.1 ms        1 MB, cores busy: 0.0000",
-   "$ python3 three.py\nlaw firm      20.0 ms      164 MB, cores busy: 0.0020\nshop       10000.0 ms    82240 MB, cores busy: 8000.0000\nstudent        0.1 ms        1 MB, cores busy: 0.0000"
+   "$ python3 three.py\nlaw firm      48.0 ms      164 MB, cores busy: 0.0048\nshop       24000.0 ms    82240 MB, cores busy: 19200.0000\nstudent        0.3 ms        1 MB, cores busy: 0.0000",
+   "$ python3 three.py\nlaw firm      48.0 ms      164 MB, cores busy: 0.0048\nshop       24000.0 ms    82240 MB, cores busy: 19200.0000\nstudent        0.3 ms        1 MB, cores busy: 0.0000"
   ]
  },
  "3-6-test": {
-  "bam": "1233d073489f2e",
+  "bam": "f80c2e1c0b6a70",
   "ra": [
-   "$ uv run pytest -q\n........                                                                 [100%]\n8 passed in …s",
-   "$ uv run pytest -q\n........                                                                 [100%]\n8 passed in …s"
+   "$ uv run pytest -q\n...............                                                          [100%]\n15 passed in …s",
+   "$ uv run pytest -q\n...............                                                          [100%]\n15 passed in …s"
+  ]
+ },
+ "3-6-that": {
+  "bam": "720769118a7ab7",
+  "ra": [
+   "$ uv run real_table.py\nbefore: 359 1\nplain: pytest says 0, real table: 359 1\n?options=: pytest says 0, real table: 359 1\nPGOPTIONS: pytest says 1, real table: 359 1\n    not a place for tests: saomai_test, schema None",
+   "$ uv run real_table.py\nbefore: 359 1\nplain: pytest says 0, real table: 359 1\n?options=: pytest says 0, real table: 359 1\nPGOPTIONS: pytest says 1, real table: 359 1\n    not a place for tests: saomai_test, schema None"
   ]
  },
  "3-6-pha": {
-  "bam": "c33f4892bbb581",
+  "bam": "c3df52925e58b5",
   "ra": [
    "$ uv run break_it.py\nno access\n   red: test_nothing_secret_and_nothing_expired\n   red: test_sql_and_python_find_the_same\nno binding\n   red: test_nothing_secret_and_nothing_expired\n   red: test_sql_and_python_find_the_same\nlast day lost\n   red: test_the_first_and_the_last_day_count\nwrong way round\n   red: test_sql_and_python_find_the_same",
    "$ uv run break_it.py\nno access\n   red: test_nothing_secret_and_nothing_expired\n   red: test_sql_and_python_find_the_same\nno binding\n   red: test_nothing_secret_and_nothing_expired\n   red: test_sql_and_python_find_the_same\nlast day lost\n   red: test_the_first_and_the_last_day_count\nwrong way round\n   red: test_sql_and_python_find_the_same"

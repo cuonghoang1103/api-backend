@@ -7,7 +7,7 @@
     {
       "id": "python",
       "muc": "ngay",
-      "soBai": 7,
+      "soBai": 13,
       "ghiChu": {
         "vi": "Mọi lab dùng Python 3.9 trở lên và thư viện có sẵn, không phải cài thêm gói nào.",
         "en": "Every lab uses Python 3.9 or newer and its standard library, with no extra packages."
@@ -27,7 +27,7 @@
       "id": "excel",
       "muc": "toi",
       "bai": "fde-1-6-du-lieu-co-that-khong",
-      "soBai": 2,
+      "soBai": 4,
       "ghiChu": {
         "vi": "Mở tệp thu hộ của chị Tâm. LibreOffice hoặc Google Sheets cũng mở được.",
         "en": "Opens Ms Tam's cash file. LibreOffice or Google Sheets can open it too."
@@ -50,6 +50,11 @@
     }
   ],
   "khongCai": [
+    {
+      "vi": "Luyện ngay trên web, không cần cài gì: Code Lab của khoá này.",
+      "en": "Practise on this site with nothing to install: the Code Lab for this course.",
+      "link": "/code-lab/forward-deployed-engineer-practice"
+    },
     {
       "vi": "Chưa cài được Python: dùng Google Colab, tải tệp zip của khách lên rồi chạy lệnh với dấu ! ở đầu.",
       "en": "No Python yet: use Google Colab, upload the customer's zip and run the commands with ! in front.",

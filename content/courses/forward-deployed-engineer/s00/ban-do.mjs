@@ -75,8 +75,8 @@ export default bai({
     'A family doctor does not operate on hearts. But she recognises a sick heart, does the first treatment herself, and knows whom to call. An FDE works like that. You go deep in two or three groups, you can manage in all the others, and you know when to bring in a specialist.',
     'Bác sĩ gia đình không mổ tim. Nhưng bác sĩ nhận ra trái tim có bệnh, tự xử lý bước đầu, và biết phải gọi ai. FDE cũng vậy. Bạn giỏi sâu hai ba nhóm, xoay xở được ở mọi nhóm còn lại, và biết lúc nào cần mời chuyên gia.')}</p>
 ${cl('info', `<p>${t(
-    'The levels are the view of this course, based on the ads in lessons 0.8 and 0.3. They are not an official standard. "Junior" means: enough to be useful in a team with an experienced FDE.',
-    'Các mức này là cách xếp của khoá, dựa trên tin tuyển ở bài 0.8 và 0.3, không phải chuẩn chính thức. "Junior" nghĩa là đủ để có ích trong một nhóm có FDE lâu năm.')}</p>`)}
+    `The levels are the view of this course, based on the ads in ${fd('fde-0-8-bat-dau-nghe-fde', 'Start here (1/2)')} and lesson 0.3. They are not an official standard. "Junior" means: enough to be useful in a team with an experienced FDE.`,
+    `Các mức này là cách xếp của khoá, dựa trên tin tuyển ở bài ${fd('fde-0-8-bat-dau-nghe-fde', 'Bắt đầu tại đây (1/2)')} và bài 0.3, không phải chuẩn chính thức. "Junior" nghĩa là đủ để có ích trong một nhóm có FDE lâu năm.`)}</p>`)}
 
 ${NHOM.map(([[gEn, gVi], ds]) => `
 <h3>${t(gEn, gVi)}</h3>

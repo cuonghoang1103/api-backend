@@ -25,9 +25,9 @@ loai = dict(sql('c15-loai.sql')); S['loai_trong'], S['loai_khac'] = loai['(bo tr
 
 # đơn
 tt = dict(sql('c05-trang-thai.sql')); S['so_trang_thai'] = len(tt); S['delivered'] = tt['DELIVERED']
-S['da_giao_khac'] = sum(tt[k] for k in ('Đã giao', 'da giao', 'DA GIAO', 'Giao xong', 'delivered')); S['tx'] = mot('SELECT COUNT(*) FROM drivers')
+S['da_giao_khac'] = sum(tt[k] for k in ('Đã giao', 'da giao', 'DA GIAO', 'Giao xong', 'delivered')); S['tx'] = mot('SELECT COUNT(*) FROM drivers'); S['don_tong'] = mot('SELECT COUNT(*) FROM orders')
 S['da_giao_1'], S['da_giao_2'], S['da_giao_3'] = tt['da giao'], tt['DA GIAO'], tt['delivered']
-shop = sql('c23-shop.sql'); S['shop_lon'], S['shop_vy'], S['shop_ba'] = shop[0][2], shop[1][2], shop[2][2]; assert shop[1][0] == 'Shop Mỹ phẩm Vy'
+shop = sql('c23-shop.sql'); S['shop_lon_don'], S['so_loai'] = shop[0][1], mot('SELECT COUNT(DISTINCT type) FROM tickets'); S['shop_lon'], S['shop_vy'], S['shop_ba'] = shop[0][2], shop[1][2], shop[2][2]; assert shop[1][0] == 'Shop Mỹ phẩm Vy'
 
 # nối phiếu với đơn, lượt quét
 S['ma_trong'], S['ma_trong_loi_nhan'] = sql('c16-ma-don.sql')[0][1:]; S['pct_ma_trong'] = round(100 * S['ma_trong'] / S['phieu'])
@@ -98,6 +98,22 @@ a, b = q('SELECT opened_at, first_reply_at FROM tickets WHERE id IN (?, ?) ORDER
 S['vy_cho'] = round((f(b[0]) - f(a[0])).total_seconds() / 60); S['vy_ngay_that'] = int(mot('SELECT delivered_at FROM orders WHERE code = ?', vd['don_vy'])[8:10])
 co = {int(c[2:]) for c in G.don}; dau = next(m for m in sorted(co) if m > 118000 and m + 1 in co and m + 2 not in co)     # ba mã liền nhau, hai mã có thật
 S['do_1'], S['do_2'], S['do_3'] = (f'CT{dau + k}' for k in range(3))
+# chương 3: hồ sơ trùng, làm sạch, đối chiếu sổ COD
+import shutil
+for f_ in ('quy-doi-trang-thai.csv',): shutil.copy(f'{GOC}/bai/{f_}', K)
+X, LS, DC, DS = (importlib.import_module(m) for m in ('shop_that', 'lam_sach', 'doi_chieu', 'doc_so'))
+sdt = Counter(X.so_sach(r[0]) for r in q('SELECT phone FROM customers')); S['ho_so'], S['sdt'], S['shop_trung'] = sum(sdt.values()), len(sdt), sum(v > 1 for v in sdt.values())
+S['dem_thang'], S['dem_nhan'], _ = (r[1] for r in sql('c32-nhan-doi.sql')); LS.lam_sach(); sc = sqlite3.connect('sach.db')
+S['don_23'] = sc.execute("SELECT COUNT(*) FROM don WHERE tao_luc LIKE '2026-11-23%'").fetchone()[0]
+for k, n in sc.execute('SELECT lower(trang_thai), COUNT(*) FROM don GROUP BY 1'): S[f'sach_{k}'] = n
+ht = dict(sc.execute(DC.HE_THONG)); sc.close(); so_, tong_ = DS.doc_so(); ket = DC.doi_chieu(ht, [(r['ma'], r['tien']) for r in so_])
+S['so_dong'], S['dc_lech'] = len(so_), round(abs(tong_ - sum(ht.values())) / 1e6, 1)
+for k, ten in (('khop', 'khớp'), ('thieu0', 'gõ thiếu một số 0'), ('thap', 'thấp hơn, chưa rõ vì sao'), ('hai', 'nhập hai lần'), ('thua', 'sổ có, hệ thống chưa giao'), ('quen', 'hệ thống đã giao, sổ không có')):
+    S[f'dc_{k}'] = len(ket[ten]); S[f'dc_{k}_tien'] = round(abs(sum(a - b for _, a, b in ket[ten])) / 1e6, 1)
+S['dc_goc'] = round(sum(abs(a - b) for ds in ket.values() for _, a, b in ds) / 1e6, 1); S['dc_can_xem'] = sum(len(v) for t_, v in ket.items() if t_ not in ('khớp', 'hệ thống đã giao, sổ không có'))
+os.environ['CHE_BI_MAT'] = 'chi-dung-de-hoc'; CH = importlib.import_module('che'); S['che_don'], S['che_sdt'] = CH.che('CT118007'), CH.che('0900 000 763')
+vd_ = next(r for r in so_ if r['ma'] in ht and r['tien'] == ht[r['ma']] // 10); S['dc_vd_dong'], S['dc_vd_so'], S['dc_vd_he'] = vd_['dong'], vd_['tien'], ht[vd_['ma']]
+for f_ in ('quy-doi-trang-thai.csv', 'sach.db'): os.remove(f_)
 with open(os.environ.get('FDE_RA', f'{GOC}/..') + '/_so.mjs', 'w', encoding='utf-8') as o:
     o.write('/** SINH TỰ ĐỘNG bởi _khach/so_lieu.py từ bộ dữ liệu Cò Trắng. Đừng sửa tay: bài gọi bằng {{tên}}. */\nexport const SO = ' + json.dumps(S, ensure_ascii=False, indent=1) + ';\n')
 print(len(S), 'con số')

@@ -45,6 +45,9 @@ const TUNG_SO = {
   's02/tieu-chi.mjs': { 20: 'mục tiêu xấu, ví dụ', 15: 'mục tiêu, cộng từ 5 + 5 + 5', 10: 'mục tiêu hụt, để so', 70: 'mục tiêu', 100: 'cỡ mẫu tuần', 40: 'ngưỡng dừng', 1: '' },
   's02/ban-pham-vi.mjs': { 0.5: 'giá giả định', 0.3: 'giá giả định', 15: 'mục tiêu', 100: 'cỡ mẫu tuần', 70: 'mục tiêu', 40: 'ngưỡng dừng', 20: 'câu mẫu; dự phòng', 36: 'giá giả định, bảng tách giá', 30: 'giá giả định', 25: 'ngày công giả định', 12: 'mỗi chặng', 3.2: 'mỗi tháng', 11: 'ngày trước Tết' },
   's02/noi-kho.mjs': { 99: 'lời hứa trong tình huống', 45: '' }, 's02/lab.mjs': 'phòng khám, đặt ra và ghi rõ trong bài',
+  's03/ca-nhan.mjs': { 47: 'thẻ gửi áo', 12: 'địa chỉ trong lời nhắn mẫu', 300: 'cỡ bộ kiểm, kế hoạch Chương 7', 20: 'cỡ mẫu' },
+  's03/doi-chieu.mjs': { 20000: 'sổ chi tiêu gia đình' }, 's03/excel.mjs': { 46: 'số dòng một trang sổ', 17: 'ngày sai kiểu', 11: 'ngày sai kiểu', 40: 'ví dụ', 1000: 'phép thử' },
+  's03/lab.mjs': { 10: 'thang điểm', 99: 'phép thử', 99000000: 'phép thử' }, 's03/lam-sach.mjs': { 2650000: 'ví dụ', 265000: 'ví dụ', 1900050: 'số đoán sai, ví dụ', 5000: 'số đoán sai, ví dụ' }, 's03/hoi-csdl.mjs': {}, 's03/quiz.mjs': { 12: 'số câu; địa chỉ mẫu', 9: 'giờ', 11: 'ngày', 23: 'ngày' },
   's02/quiz.mjs': { 14: 'số câu', 20000: 'phí giả định', 50: 'cỡ mẫu', 100: 'cỡ mẫu tuần', 300: 'phương án sai', 15: 'mục tiêu', 11: 'phòng khám', 20: 'phòng khám; giả định', 40: 'lời anh Dũng', 45: '' },
 };
 /** Chữ của bài sau khi bỏ mã, token, thuộc tính, chú thích. */

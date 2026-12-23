@@ -1,0 +1,166 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-12-4-lich-chay",
+  "lesson": {
+    "course": "python",
+    "slug": "py-12-4-lich-chay"
+  },
+  "exercises": [
+    {
+      "title": "Run it as often as you like",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "idempotent",
+        "try else",
+        "at least once"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The program starts three times each morning and calculates the last days again. Each report shall go out once, a changed one again, and a mail that failed must come next time.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>morning(days, report, sent, send)</code> goes through the days in ascending order. <code>report(day)</code> gives the text, <code>send(day, text)</code> sends it; both may raise an <code>OSError</code>.</li>\n  <li><code>sent</code> is a dict that survives between the runs. You decide what stands in it; at the beginning it is empty.</li>\n  <li>A report is sent if it differs from the <strong>last</strong> one that was sent for this day. When the numbers go 100, 60, 100, that makes three mails: whoever reads the last one must read the right number.</li>\n  <li>An <code>OSError</code> on one day does not stop the others. Any other error is a mistake of the program and goes on to the caller.</li>\n  <li>Result: <code>(sent days, [(day, reason), …])</code>, both in the order of the days.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chương trình chạy ba lần mỗi sáng và tính lại vài ngày gần nhất. Mỗi báo cáo gửi một lần, báo cáo đã đổi thì gửi lại, và thư gửi hỏng thì lần sau phải gửi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>morning(days, report, sent, send)</code> đi qua các ngày từ nhỏ tới lớn. <code>report(day)</code> cho nội dung, <code>send(day, text)</code> gửi đi; cả hai có thể ném <code>OSError</code>.</li>\n  <li><code>sent</code> là dict còn lại giữa các lượt chạy. Bạn tự quyết trong đó ghi gì; lúc đầu nó rỗng.</li>\n  <li>Báo cáo được gửi khi khác báo cáo <strong>gần nhất</strong> đã gửi cho ngày đó. Số đi 100, 60, rồi 100 thì có ba thư: ai đọc lá thư cuối cũng phải đọc được con số đúng.</li>\n  <li><code>OSError</code> ở một ngày không làm dừng các ngày khác. Lỗi loại khác là lỗi của chương trình và đi tiếp lên nơi gọi.</li>\n  <li>Kết quả: <code>(các ngày đã gửi, [(ngày, lý do), …])</code>, cả hai theo thứ tự ngày.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from world import World\nw, s = World(d1=\"a\", d2=\"b\"), {}\n(morning([\"d2\", \"d1\"], w.report, s, w.send), morning([\"d1\", \"d2\"], w.report, s, w.send), w.mails)",
+          "output": "((['d1', 'd2'], []), ([], []), [('d1', 'a'), ('d2', 'b')])"
+        },
+        {
+          "input": "from world import World\nw, s = World(d1=\"a\"), {}\nmorning([\"d1\"], w.report, s, w.send)\nw.reports[\"d1\"] = \"b\"\n(morning([\"d1\"], w.report, s, w.send), w.mails)",
+          "output": "((['d1'], []), [('d1', 'a'), ('d1', 'b')])"
+        },
+        {
+          "input": "from world import World\nw, s = World(d1=\"a\", d2=\"b\"), {}\nw.broken = {\"d1\"}\nfirst = morning([\"d1\", \"d2\"], w.report, s, w.send)\nw.broken = set()\n(first, morning([\"d1\", \"d2\"], w.report, s, w.send), w.mails)",
+          "output": "((['d2'], [('d1', 'no mail server')]), (['d1'], []), [('d2', 'b'), ('d1', 'a')])"
+        }
+      ],
+      "hintsJson": [
+        "Remember per day what the last mail <strong>said</strong>, not “has run”.|||Hãy nhớ theo từng ngày lá thư cuối <strong>nói gì</strong>, không nhớ “đã chạy”.",
+        "First send, then remember.|||Gửi trước, ghi nhớ sau.",
+        "<code>try … except OSError … else</code>: the <code>else</code> runs only when everything went well.|||<code>try … except OSError … else</code>: phần <code>else</code> chỉ chạy khi mọi thứ suôn sẻ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def morning(days, report, sent, send):\n    went = []\n    for day in days:\n        sent[day] = True\n        send(day, report(day))\n        went.append(day)\n    return went, []\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def morning(days, report, sent, send):\n    went, failed = [], []\n    for day in sorted(days):\n        try:\n            text = report(day)\n            if sent.get(day) == text:\n                continue\n            send(day, text)\n        except OSError as e:\n            failed.append((day, str(e)))\n        else:\n            sent[day] = text\n            went.append(day)\n    return went, failed\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The gap between sending and remembering stays: a power cut exactly there gives two mails. For a report this is the better mistake. For money you need the outbox pattern from the course Background Jobs.</p>",
+      "solutionExplanationHtmlVi": "<p>Khe giữa gửi và ghi nhớ vẫn còn: mất điện đúng lúc đó thì có hai thư. Với báo cáo, sai như vậy vẫn tốt hơn. Với tiền thì bạn cần mẫu outbox của khoá Background Jobs.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "tepDe": {
+          "world.py": "class World:\n    \"\"\"Reports and a mail server that sometimes fail.\"\"\"\n\n    def __init__(self, **reports):\n        self.reports, self.mails, self.broken = reports, [], set()\n\n    def report(self, day):\n        text = self.reports[day]\n        if isinstance(text, Exception):\n            raise text\n        return text\n\n    def send(self, day, text):\n        if day in self.broken:\n            raise OSError(\"no mail server\")\n        self.mails.append((day, text))\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two runs, one mail each",
+              "vi": "hai lượt, mỗi ngày một thư"
+            },
+            "goi": "(morning([\"d2\", \"d1\"], w.report, s, w.send), morning([\"d1\", \"d2\"], w.report, s, w.send), w.mails)",
+            "truoc": "from world import World\nw, s = World(d1=\"a\", d2=\"b\"), {}",
+            "mongDoi": "((['d1', 'd2'], []), ([], []), [('d1', 'a'), ('d2', 'b')])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the numbers have changed",
+              "vi": "số liệu đã đổi"
+            },
+            "goi": "(morning([\"d1\"], w.report, s, w.send), w.mails)",
+            "truoc": "from world import World\nw, s = World(d1=\"a\"), {}\nmorning([\"d1\"], w.report, s, w.send)\nw.reports[\"d1\"] = \"b\"",
+            "mongDoi": "((['d1'], []), [('d1', 'a'), ('d1', 'b')])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the mail server fails for one day",
+              "vi": "máy chủ thư hỏng ở một ngày"
+            },
+            "goi": "(first, morning([\"d1\", \"d2\"], w.report, s, w.send), w.mails)",
+            "truoc": "from world import World\nw, s = World(d1=\"a\", d2=\"b\"), {}\nw.broken = {\"d1\"}\nfirst = morning([\"d1\", \"d2\"], w.report, s, w.send)\nw.broken = set()",
+            "mongDoi": "((['d2'], [('d1', 'no mail server')]), (['d1'], []), [('d2', 'b'), ('d1', 'a')])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no bank for one day",
+              "vi": "không có ngân hàng cho một ngày"
+            },
+            "goi": "morning([\"d1\", \"d2\"], w.report, {}, w.send)",
+            "truoc": "from world import World\nw = World(d1=OSError(\"no bank\"), d2=\"b\")",
+            "mongDoi": "(['d2'], [('d1', 'no bank')])",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a mistake of the program",
+              "vi": "lỗi của chương trình"
+            },
+            "goi": "morning([\"d1\"], w.report, {}, w.send)",
+            "truoc": "from world import World\nw = World(d1=ZeroDivisionError(\"sum\"))",
+            "nem": "ZeroDivisionError",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "back to the old numbers",
+              "vi": "quay lại số cũ"
+            },
+            "goi": "(morning([\"d1\"], w.report, s, w.send), len(w.mails))",
+            "truoc": "from world import World\nw, s = World(d1=\"a\"), {}\nfor text in (\"a\", \"b\"):\n    w.reports[\"d1\"] = text\n    morning([\"d1\"], w.report, s, w.send)\nw.reports[\"d1\"] = \"a\"",
+            "mongDoi": "((['d1'], []), 3)",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two days with the same text",
+              "vi": "hai ngày cùng nội dung"
+            },
+            "goi": "(morning([\"d1\", \"d2\"], w.report, {}, w.send)[0])",
+            "truoc": "from world import World\nw = World(d1=\"all paid\", d2=\"all paid\")",
+            "mongDoi": "['d1', 'd2']",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Comparing with everything that was ever sent: after 100, 60, 100 the reader keeps the wrong 60.|||So với mọi thứ từng gửi: sau 100, 60, 100 thì người đọc giữ con số 60 sai."
+        },
+        {
+          "loi": "Remember before sending: when the mail server fails, the report is lost for ever.|||Ghi nhớ trước khi gửi: máy chủ thư hỏng là báo cáo mất luôn."
+        },
+        {
+          "loi": "<code>except Exception</code>: a wrong sum becomes “no mail today”, and nobody looks for the mistake.|||<code>except Exception</code>: tính sai mà thành “hôm nay không có thư”, và chẳng ai đi tìm lỗi."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

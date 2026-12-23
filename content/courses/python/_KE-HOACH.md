@@ -23,7 +23,7 @@ Bối cảnh ví dụ xuyên suốt: công ty giao hàng giả tưởng "Sao Mai
 | Phần | Trạng thái |
 |---|---|
 | Mục 0, Chương 1 tới 4 | xong 23/12/2026 |
-| Code Lab `python-practice` Chương 0 tới 10: 56 module, 103 đề | xong 23/12/2026 |
+| Code Lab `python-practice` Chương 0 tới 12: 63 module, 110 đề | xong 23/12/2026 |
 | Chương 5 | xong 23/12/2026 |
 | Chương 6 | xong 23/12/2026 |
 | Chương 7 | xong 23/12/2026 |
@@ -31,7 +31,14 @@ Bối cảnh ví dụ xuyên suốt: công ty giao hàng giả tưởng "Sao Mai
 | Chương 9 | xong 23/12/2026 |
 | Chương 10 | xong 23/12/2026 |
 | Chương 11 | xong 23/12/2026 (dự án `rainlate`, mã chung ở `_rainlate.mjs`; không có quiz vì là chương dự án) |
-| Chương 12 và đề cuối khoá | chưa |
+| Chương 12 và đề cuối khoá | xong 23/12/2026 (dự án `codcheck` ở `_cod.mjs`, 66 test; lab 12.6 ở `_bao-cao-sang.mjs`, 20 test; đề 40 câu) |
+
+## Việc còn lại
+
+- **Slide:** chưa có. Làm theo khuôn slide PostgreSQL, lấy con số từ khối đã chạy, không gõ tay.
+- **Video:** chưa có. Chờ Gemini sau 27/12/2026.
+- **Lệnh Windows:** mọi `win:` viết theo tài liệu, chưa chạy trên Windows thật. Ưu tiên thử: 12.4 (Task Scheduler, `run_limited` với `taskkill`), 0.1 (cài đặt), 6.5 tới 6.8 (đóng gói).
+- **Chưa thử thật:** SMTP có TLS với máy chủ thật, mở tệp bằng Excel thật, đẩy lên PyPI thật, notebook ở 10.4.
 
 ## Xem lại khi khoá xong
 

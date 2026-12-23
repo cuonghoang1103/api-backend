@@ -1,0 +1,138 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-12-3-bao-cao-excel",
+  "lesson": {
+    "course": "python",
+    "slug": "py-12-3-bao-cao-excel"
+  },
+  "exercises": [
+    {
+      "title": "Fill in the form of the office",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "openpyxl",
+        "template",
+        "control total"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The office gives you its form: a formula for the sum in <code>B2</code>, the table from row 5 on, and row 5 shows how a row has to look. Sometimes the form is an old report that still contains rows. The browser has no openpyxl; <code>form.py</code> therefore brings a small sheet that answers to the same calls (<code>sheet.cell(…)</code>, <code>sheet[\"B2\"]</code>, <code>sheet[5]</code>, <code>iter_rows</code>, <code>append</code>).</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>fill(sheet, rows)</code> writes the rows <code>(driver, amount)</code> into the sheet from row 5 on and returns nothing.</li>\n  <li>Each cell gets the font and the number format of the cell in row 5 of the same column.</li>\n  <li>Texts stay texts, also <code>=1+1</code> (<code>data_type</code> is <code>\"s\"</code>).</li>\n  <li>The formula in <code>B2</code> stays. In <code>C2</code> stands the sum that <strong>you</strong> have calculated, 0 without rows.</li>\n  <li>Rows of the old report that are still below the new ones are emptied.</li>\n</ul>",
+      "problemHtmlVi": "<p>Văn phòng đưa bạn mẫu của họ: công thức tổng ở <code>B2</code>, bảng bắt đầu từ dòng 5, và dòng 5 cho thấy một dòng phải trông thế nào. Đôi khi mẫu lại là một báo cáo cũ còn sót các dòng. Trình duyệt không có openpyxl, nên <code>form.py</code> có sẵn một trang tính nhỏ nhận đúng các lời gọi đó (<code>sheet.cell(…)</code>, <code>sheet[\"B2\"]</code>, <code>sheet[5]</code>, <code>iter_rows</code>, <code>append</code>).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>fill(sheet, rows)</code> ghi các dòng <code>(tài xế, số tiền)</code> vào trang từ dòng 5 và không trả về gì.</li>\n  <li>Mỗi ô nhận phông chữ và định dạng số của ô ở dòng 5 cùng cột.</li>\n  <li>Chữ thì vẫn là chữ, kể cả <code>=1+1</code> (<code>data_type</code> là <code>\"s\"</code>).</li>\n  <li>Công thức ở <code>B2</code> giữ nguyên. <code>C2</code> là tổng do <strong>bạn</strong> tính, không có dòng nào thì là 0.</li>\n  <li>Các dòng của báo cáo cũ còn sót bên dưới thì xoá trống.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from form import form, show\ns = form()\n(fill(s, [(\"An\", 300000), (\"Binh\", 150000)]), show(s, \"A5\", \"B5\", \"A6\", \"B6\", \"B2\", \"C2\"))",
+          "output": "(None, ['An', 300000, 'Binh', 150000, '=SUM(B5:B500)', 450000])"
+        },
+        {
+          "input": "from form import form, show\ns = form()\nfill(s, [(\"An\", 1), (\"Binh\", 2), (\"Chi\", 3)])\n(s[\"A7\"].font.b, s[\"B7\"].font.i, s[\"B7\"].number_format)",
+          "output": "(True, True, '#,##0')"
+        },
+        {
+          "input": "from form import form, show\ns = form()\nfill(s, [(\"An\", 1), (\"=1+1\", 2)])\n(s[\"A5\"].data_type, s[\"A6\"].data_type, s[\"B2\"].data_type)",
+          "output": "('s', 's', 'f')"
+        }
+      ],
+      "hintsJson": [
+        "<code>sheet.cell(row, column, value)</code> writes and returns the cell.|||<code>sheet.cell(dòng, cột, giá_trị)</code> ghi rồi trả về ô.",
+        "Styles are shared objects: take <code>copy(model.font)</code>.|||Kiểu dáng là đối tượng dùng chung: hãy lấy <code>copy(model.font)</code>.",
+        "Behind the last new row go on until a row is empty.|||Sau dòng mới cuối cùng, đi tiếp tới khi gặp dòng trống."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def fill(sheet, rows):\n    for row in rows:\n        sheet.append(row)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from copy import copy\n\n\ndef fill(sheet, rows, first=5):\n    for number, values in enumerate(rows):\n        for column, value in enumerate(values, start=1):\n            cell = sheet.cell(first + number, column, value)\n            if isinstance(value, str):\n                cell.data_type = \"s\"\n            model = sheet.cell(first, column)\n            cell.font = copy(model.font)\n            cell.number_format = model.number_format\n    row = first + len(rows)\n    while any(cell.value is not None for cell in sheet[row]):\n        for cell in sheet[row]:\n            cell.value = None\n        row += 1\n    sheet[\"C2\"] = sum(amount for _, amount in rows)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The two sums side by side, the formula of the office and your own, are the cheapest check there is: if they differ, somebody sees it without knowing Python.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai tổng đứng cạnh nhau, công thức của văn phòng và số của bạn, là phép kiểm rẻ nhất: lệch là có người thấy ngay, không cần biết Python.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "tepDe": {
+          "form.py": "import re\nfrom dataclasses import dataclass\n\n\n@dataclass\nclass Font:\n    b: bool = False\n    i: bool = False\n\n\nclass Cell:\n    \"\"\"A cell that behaves like one of openpyxl.\"\"\"\n\n    def __init__(self):\n        self.data_type, self.font, self.number_format = \"n\", Font(), \"General\"\n        self._value = None\n\n    @property\n    def value(self):\n        return self._value\n\n    @value.setter\n    def value(self, new):\n        self._value = new\n        self.data_type = \"n\"\n        if isinstance(new, str):\n            self.data_type = \"f\" if new.startswith(\"=\") else \"s\"\n\n\nclass Sheet:\n    \"\"\"The part of an openpyxl sheet that this exercise needs.\"\"\"\n\n    def __init__(self):\n        self.cells = {}\n\n    def cell(self, row, column, value=None):\n        found = self.cells.setdefault((row, column), Cell())\n        if value is not None:\n            found.value = value\n        return found\n\n    @property\n    def max_row(self):\n        return max((row for row, _ in self.cells), default=1)\n\n    def __getitem__(self, key):\n        if isinstance(key, int):\n            last = max((column for _, column in self.cells), default=1)\n            return tuple(self.cell(key, n) for n in range(1, last + 1))\n        letter, row = re.fullmatch(\"([A-Z])([0-9]+)\", key).groups()\n        return self.cell(int(row), ord(letter) - 64)\n\n    def __setitem__(self, key, value):\n        self[key].value = value\n\n    def iter_rows(self, min_row=1):\n        for row in range(min_row, self.max_row + 1):\n            yield self[row]\n\n    def append(self, values):\n        row = self.max_row + 1\n        for column, value in enumerate(values, start=1):\n            self.cell(row, column, value)\n\n\ndef form(old=()):\n    \"\"\"The form of the office: sum on top, table from row 5.\"\"\"\n    sheet = Sheet()\n    sheet[\"A1\"], sheet[\"B2\"] = \"COD\", \"=SUM(B5:B500)\"\n    sheet[\"A4\"], sheet[\"B4\"] = \"Driver\", \"Amount\"\n    sheet[\"A5\"].font, sheet[\"B5\"].font = Font(b=True), Font(i=True)\n    sheet[\"B5\"].number_format = \"#,##0\"\n    for row, values in enumerate(old, start=5):\n        for column, value in enumerate(values, start=1):\n            sheet.cell(row, column, value)\n    return sheet\n\n\ndef show(sheet, *names):\n    return [sheet[name].value for name in names]\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "(fill(s, [(\"An\", 300000), (\"Binh\", 150000)]), show(s, \"A5\", \"B5\", \"A6\", \"B6\", \"B2\", \"C2\"))",
+            "goi": "(fill(s, [(\"An\", 300000), (\"Binh\", 150000)]), show(s, \"A5\", \"B5\", \"A6\", \"B6\", \"B2\", \"C2\"))",
+            "truoc": "from form import form, show\ns = form()",
+            "mongDoi": "(None, ['An', 300000, 'Binh', 150000, '=SUM(B5:B500)', 450000])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the look of the third row",
+              "vi": "dáng vẻ của dòng thứ ba"
+            },
+            "goi": "(s[\"A7\"].font.b, s[\"B7\"].font.i, s[\"B7\"].number_format)",
+            "truoc": "from form import form, show\ns = form()\nfill(s, [(\"An\", 1), (\"Binh\", 2), (\"Chi\", 3)])",
+            "mongDoi": "(True, True, '#,##0')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "names are no formulas",
+              "vi": "tên không phải là công thức"
+            },
+            "goi": "(s[\"A5\"].data_type, s[\"A6\"].data_type, s[\"B2\"].data_type)",
+            "truoc": "from form import form, show\ns = form()\nfill(s, [(\"An\", 1), (\"=1+1\", 2)])",
+            "mongDoi": "('s', 's', 'f')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an old report with three rows",
+              "vi": "báo cáo cũ còn ba dòng"
+            },
+            "goi": "show(s, \"A5\", \"A6\", \"B6\", \"A7\", \"B7\", \"C2\")",
+            "truoc": "from form import form, show\ns = form([(\"X\", 1), (\"Y\", 2), (\"Z\", 3)])\nfill(s, [(\"An\", 9)])",
+            "mongDoi": "['An', None, None, None, None, 9]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a day without rows",
+              "vi": "một ngày không có dòng nào"
+            },
+            "goi": "show(s, \"A4\", \"A5\", \"B5\", \"C2\")",
+            "truoc": "from form import form, show\ns = form([(\"X\", 1)])\nfill(s, [])",
+            "mongDoi": "['Driver', None, None, 0]",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>sheet.append</code>: it writes below the last row that was ever used, without any look.|||<code>sheet.append</code>: nó ghi xuống dưới dòng cuối từng dùng, và không có dáng vẻ gì."
+        },
+        {
+          "loi": "Forgetting the old rows: the formula adds yesterday to today, and the table looks quite normal.|||Quên các dòng cũ: công thức cộng luôn số hôm qua vào hôm nay, mà bảng trông vẫn bình thường."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

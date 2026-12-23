@@ -1,0 +1,149 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-11-3-xu-ly-pandas",
+  "lesson": {
+    "course": "python",
+    "slug": "py-11-3-xu-ly-pandas"
+  },
+  "exercises": [
+    {
+      "title": "Is it more than chance?",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "permutation test",
+        "combinations",
+        "chance"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>On rainy days more orders were late. Or is it chance? In the lesson you shuffled a thousand times. With few days you can do better: try <strong>every</strong> way of choosing the rainy days, and count.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>rainy</code> and <code>dry</code> are lists with the late share of each day in percent, both not empty. All days weigh the same.</li>\n  <li><code>gap(rainy, dry)</code>: average of the rainy days minus average of the dry days.</li>\n  <li><code>chance(rainy, dry)</code>: of all ways to call <code>len(rainy)</code> of the days “rainy”, the share (0 to 1) whose gap is at least as large as the real one, up <strong>or</strong> down. The real way counts, too.</li>\n  <li><code>sentence(rainy, dry)</code>: <code>\"later\"</code> or <code>\"earlier\"</code> if the chance is below 0.05, otherwise <code>\"not enough data to say\"</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ngày mưa thì nhiều đơn trễ hơn. Hay chỉ là tình cờ? Trong bài bạn đã xáo một nghìn lần. Khi ít ngày thì làm được tốt hơn: thử <strong>mọi</strong> cách chọn ngày mưa, rồi đếm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>rainy</code> và <code>dry</code> là danh sách tỉ lệ trễ của từng ngày, tính bằng phần trăm, cả hai không rỗng. Mọi ngày nặng như nhau.</li>\n  <li><code>gap(rainy, dry)</code>: trung bình ngày mưa trừ trung bình ngày khô.</li>\n  <li><code>chance(rainy, dry)</code>: trong mọi cách gọi <code>len(rainy)</code> ngày là “mưa”, tỉ lệ (0 tới 1) các cách có mức chênh ít nhất bằng mức chênh thật, lên <strong>hoặc</strong> xuống. Cách chia thật cũng được tính.</li>\n  <li><code>sentence(rainy, dry)</code>: <code>\"later\"</code> hoặc <code>\"earlier\"</code> nếu tình cờ dưới 0,05, còn lại <code>\"not enough data to say\"</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "(gap([20, 22], [8, 10, 9]), chance([20, 22], [8, 10, 9]))",
+          "output": "(12.0, 0.1)"
+        },
+        {
+          "input": "(chance([20, 21, 22], [5, 6, 7]), sentence([20, 21, 22], [5, 6, 7]))",
+          "output": "(0.1, 'not enough data to say')"
+        },
+        {
+          "input": "(sentence([20, 21, 22, 23], [5, 6, 7, 8]), sentence([5, 6, 7, 8], [20, 21, 22, 23]))",
+          "output": "('later', 'earlier')"
+        }
+      ],
+      "hintsJson": [
+        "<code>itertools.combinations(range(n), k)</code> gives every choice of <code>k</code> places out of <code>n</code>.|||<code>itertools.combinations(range(n), k)</code> cho mọi cách chọn <code>k</code> chỗ trong <code>n</code> chỗ.",
+        "Choose <strong>places</strong>, not values: two days may have the same share.|||Hãy chọn <strong>vị trí</strong>, không chọn giá trị: hai ngày có thể có cùng tỉ lệ.",
+        "Compare with a little patience for floats: <code>&gt;= seen - 1e-9</code>.|||So sánh có nới cho số thực: <code>&gt;= seen - 1e-9</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def gap(rainy, dry):\n    return sum(rainy) / len(rainy) - sum(dry) / len(dry)\n\n\ndef chance(rainy, dry):\n    return 0\n\n\ndef sentence(rainy, dry):\n    if abs(gap(rainy, dry)) < 2:\n        return \"not enough data to say\"\n    return \"later\" if gap(rainy, dry) > 0 else \"earlier\"\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from itertools import combinations\n\n\ndef gap(rainy, dry):\n    return sum(rainy) / len(rainy) - sum(dry) / len(dry)\n\n\ndef chance(rainy, dry):\n    days, seen = [*rainy, *dry], abs(gap(rainy, dry))\n    hits = ways = 0\n    for chosen in combinations(range(len(days)), len(rainy)):\n        one = [days[i] for i in chosen]\n        rest = [days[i] for i in range(len(days)) if i not in chosen]\n        ways += 1\n        hits += abs(gap(one, rest)) >= seen - 1e-9\n    return hits / ways\n\n\ndef sentence(rainy, dry):\n    if chance(rainy, dry) >= 0.05:\n        return \"not enough data to say\"\n    return \"later\" if gap(rainy, dry) > 0 else \"earlier\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Six days can be split into three and three in 20 ways. Two of them are as extreme as a perfect separation, so the chance can never fall below 10%. The number of days decides what your data are able to say at all.</p>",
+      "solutionExplanationHtmlVi": "<p>Sáu ngày chia thành ba và ba có 20 cách. Hai cách trong đó cũng lệch hẳn như khi tách hoàn toàn, nên con số tình cờ không bao giờ xuống dưới 10%. Số ngày quyết định dữ liệu của bạn nói được tới đâu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "(gap([20, 22], [8, 10, 9]), chance([20, 22], [8, 10, 9]))",
+            "goi": "(gap([20, 22], [8, 10, 9]), chance([20, 22], [8, 10, 9]))",
+            "mongDoi": "(12.0, 0.1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "three and three days: never enough",
+              "vi": "ba ngày với ba ngày: không bao giờ đủ"
+            },
+            "goi": "(chance([20, 21, 22], [5, 6, 7]), sentence([20, 21, 22], [5, 6, 7]))",
+            "mongDoi": "(0.1, 'not enough data to say')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "four and four, clearly apart",
+              "vi": "bốn với bốn, tách hẳn nhau"
+            },
+            "goi": "(sentence([20, 21, 22, 23], [5, 6, 7, 8]), sentence([5, 6, 7, 8], [20, 21, 22, 23]))",
+            "mongDoi": "('later', 'earlier')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "all days equal",
+              "vi": "mọi ngày như nhau"
+            },
+            "goi": "(chance([10, 10], [10, 10]), sentence([10, 10], [10, 10]))",
+            "mongDoi": "(1.0, 'not enough data to say')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a gap that chance can do",
+              "vi": "mức chênh mà tình cờ làm được"
+            },
+            "goi": "(round(chance([9, 14, 12], [8, 11, 7, 10, 9]), 4), sentence([9, 14, 12], [8, 11, 7, 10, 9]))",
+            "an": true,
+            "mongDoi": "(0.1607, 'not enough data to say')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "equal gaps with rounding errors",
+              "vi": "mức chênh bằng nhau nhưng lệch ở số lẻ cuối"
+            },
+            "goi": "round(chance([11.8, 6.4, 10.8], [8.5, 6.3, 15.0, 5.5]), 4)",
+            "mongDoi": "0.8",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "days with the same share",
+              "vi": "các ngày có cùng tỉ lệ"
+            },
+            "goi": "round(chance([8, 8, 8], [6, 5, 8, 5]), 4)",
+            "mongDoi": "0.1429",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Only counting gaps upwards: “at least as unusual” has two directions.|||Chỉ đếm chênh lên: “ít nhất cũng lạ như vậy” có hai chiều."
+        },
+        {
+          "loi": "<code>&gt;</code> instead of <code>&gt;=</code>: the real way is not counted, and with three days each the result is 0% instead of 10%.|||<code>&gt;</code> thay vì <code>&gt;=</code>: cách chia thật không được đếm, và ba ngày mỗi bên thì ra 0% thay vì 10%."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

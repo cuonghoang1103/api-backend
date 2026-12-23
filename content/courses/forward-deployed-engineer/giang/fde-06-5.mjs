@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-06-5.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-06-5', 'The emergency stop', 'Nút dừng khẩn cấp', [
+  [1, 'The emergency stop', 'Nút dừng khẩn cấp',
+    '<p>In the scope paper you promised: “Hanh can switch it off at any time.” Does this sentence work now?</p>',
+    '<p>Trong bản phạm vi, bạn đã hứa: “Chị Hạnh được tắt bất cứ lúc nào.” Câu hứa đó giờ có chạy không?</p>'],
+  [2, 'The red button on the escalator', 'Nút đỏ ở thang cuốn',
+    '<p>Three sentences, and the design of today’s button is finished.</p>',
+    '<p>Ba câu đó là xong bản thiết kế cái nút của hôm nay.</p>'],
+  [3, 'Three decisions before the code', 'Ba quyết định trước khi viết code',
+    '<p>You have used it already: the button “Tắt trợ lý” on the page of lesson 6.3.</p>',
+    '<p>Bạn đã dùng nó rồi: nút “Tắt trợ lý” ở trang của bài 6.3.</p>'],
+  [4, 'It stops by itself', 'Tự dừng',
+    '<p>The output says: stopped after draft 12, three of the last twelve were rejected because of wrong facts. ⏸ Why does draft 4 not count?</p>',
+    '<p>⏸ Vì sao câu số 4 không được tính?</p>'],
+  [5, 'Why three in twenty? And careful', 'Vì sao ba trong hai mươi? Và cẩn thận',
+    '<p>You need not know what has changed in order to stop. That comes afterwards.</p>',
+    '<p>Muốn dừng thì chưa cần biết cái gì đã đổi. Chuyện đó để sau.</p>'],
+  [6, 'The drill, on an ordinary Tuesday', 'Diễn tập, vào một thứ Ba bình thường',
+    '<p>A fire extinguisher that nobody has ever held is a decoration.</p>',
+    '<p>Bình chữa cháy mà chưa ai từng cầm thì chỉ là đồ trang trí.</p>'],
+  [7, 'Trap: a stop that only you can press', 'Bẫy: nút dừng chỉ mình bạn bấm được',
+    '<p>To the team: press it first, we talk about the reason afterwards.</p>',
+    '<p>Nói với cả nhóm: cứ bấm trước, lý do nói sau.</p>'],
+  [8, 'Practice: when may it come back?', 'Thực hành: bao giờ thì được bật lại?',
+    '<p>One good answer: we know which tickets go wrong; the cause is repaired, or this type is taken out; the shops with a wrong message have been told. Then Hanh presses, not you.</p>',
+    '<p>Một đáp án tốt: biết loại phiếu nào bị sai; đã sửa nguyên nhân, hoặc tạm loại phiếu đó ra; shop nào nhận tin sai thì đã được báo. Rồi chị Hạnh bấm, không phải bạn.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next, 6.6: the decision log.</p>',
+    '<p>Bài 6.6: nhật ký quyết định.</p>'],
+]);

@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/py-06-1.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('py-06-1', 'Virtual environments and uv', 'Môi trường ảo và uv', [
+  [1, 'Virtual environments and uv', 'Môi trường ảo và uv',
+    '<p>One program does the work of npm, nvm and npx. And it knows a trick that Node.js does not have: a single file that brings its own libraries.</p>',
+    '<p>Một chương trình làm việc của cả npm, nvm và npx. Nó còn có một chiêu Node.js không có: một tệp duy nhất tự mang theo thư viện của mình.</p>'],
+  [2, 'One project, four commands', 'Một dự án, bốn lệnh',
+    '<p><code>uv add</code> writes the wish, writes the exact result, and installs. You never create or activate the environment yourself.</p>',
+    '<p><code>uv add</code> ghi điều mong muốn, ghi kết quả chính xác, rồi cài. Bạn không phải tự tạo hay kích hoạt môi trường.</p>'],
+  [3, 'The wish, the result, the folder', 'Điều mong muốn, kết quả, thư mục',
+    '<p>A colleague clones the project and types <code>uv sync</code>. He has the same versions down to the last digit, even the same Python. ⏸ What happens if you delete .venv now?</p>',
+    '<p>Đồng nghiệp clone dự án, gõ <code>uv sync</code>. Bạn ấy có đúng các phiên bản đó tới số cuối cùng, kể cả đúng bản Python. ⏸ Giờ xoá .venv đi thì sao?</p>'],
+  [4, 'One file that brings its libraries', 'Một tệp tự mang theo thư viện',
+    '<p>For Python the header is a comment. For uv it is an instruction (PEP 723).</p>',
+    '<p>Với Python, phần đầu tệp là chú thích. Với uv, nó là chỉ dẫn (PEP 723).</p>'],
+  [5, 'Use a tool without installing it', 'Dùng công cụ mà không cần cài',
+    '<p>One word wrong after <code>uvx</code>, and you download and run a stranger’s program in one step.</p>',
+    '<p>Gõ sai một chữ sau <code>uvx</code> là vừa tải vừa chạy chương trình của người lạ, trong một bước.</p>'],
+  [6, 'Coming from npm, or from pip', 'Từ npm sang, hoặc từ pip sang',
+    '<p>In old projects you will meet Poetry, Conda and Pipenv, too. The idea is always the same: a wish, an exact list, a folder of its own.</p>',
+    '<p>Trong dự án cũ bạn còn gặp Poetry, Conda và Pipenv. Ý tưởng luôn là: điều mong muốn, danh sách chính xác, thư mục riêng.</p>'],
+  [7, 'Trap: pip install in a uv project', 'Bẫy: pip install trong dự án dùng uv',
+    '<p>Look up unknown packages on pypi.org: age, source code, number of releases. Lesson 6.7 goes deeper.</p>',
+    '<p>Gói lạ thì xem trên pypi.org: tuổi đời, mã nguồn, số lần phát hành. Bài 6.7 đi sâu hơn.</p>'],
+  [8, 'Practice: a converter in one file', 'Thực hành: bộ chuyển đổi trong một tệp',
+    '<p>Twenty-five minutes. Done when 007 is still 007, and no <code>.venv</code> has grown in the folder.</p>',
+    '<p>Hai mươi lăm phút. Đạt khi 007 vẫn là 007, và thư mục không mọc ra <code>.venv</code>.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next, Lesson 6.2: TypeScript for Python, without a build step.</p>',
+    '<p>Tiếp theo, Bài 6.2: TypeScript cho Python, không cần bước build.</p>'],
+]);

@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/py-07-5.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('py-07-5', 'Lab: a safety net for an old script', 'Lab: lưới an toàn cho script cũ', [
+  [1, 'Lab: a safety net for an old script', 'Lab: lưới an toàn cho script cũ',
+    '<p>This script has written the drivers’ invoices for three years. On 15 December a driver complains: 3.5 km were paid like 3 km, although every started kilometre counts. Ninety minutes.</p>',
+    '<p>Script này đã viết hoá đơn cho tài xế ba năm nay. Ngày 15/12 một tài xế than phiền: 3,5 km chỉ được trả như 3 km, dù km nào đã bắt đầu thì phải tính. Bạn có 90 phút.</p>'],
+  [2, '⏸ Where does the half kilometre get lost?', '⏸ Nửa cây số rơi mất ở đâu?',
+    '<p>You see the place at once, don’t you? Keep your hands still. Repairing comes last.</p>',
+    '<p>Nhìn là thấy ngay phải không? Khoan đụng tay vào. Sửa là bước cuối cùng.</p>'],
+  [3, 'The order of the work', 'Thứ tự công việc',
+    '<p>The agreed prices come from the contract, not from the program.</p>',
+    '<p>Giá đã thống nhất lấy từ thoả thuận, không lấy từ chương trình.</p>'],
+  [4, 'Step 1: the net accepts everything', 'Bước 1: lưới chấp nhận mọi thứ',
+    '<p>⏸ Now you: write the net, change nothing else, and see it green.</p>',
+    '<p>⏸ Tới lượt bạn: viết lưới, chưa sửa gì khác, và nhìn nó xanh.</p>'],
+  [5, 'Step 3: the complaint gets a name', 'Bước 3: lời than phiền có tên',
+    '<p>A case called “complaint of 15 December” still explains itself in three years.</p>',
+    '<p>Một ca tên “complaint of 15 December” thì ba năm sau vẫn tự giải thích được.</p>'],
+  [6, 'Step 4: two lines', 'Bước 4: hai dòng',
+    '<p>Now the net turns red as well, and that is right. Change its expectation on purpose, line by line.</p>',
+    '<p>Giờ lưới cũng đỏ, và như vậy là đúng. Sửa phần mong đợi của nó một cách có chủ ý, nhìn kỹ từng dòng.</p>'],
+  [7, 'The net asked a second question', 'Lưới đặt ra câu hỏi thứ hai',
+    '<p>These two questions belong to the customer, not to you. Bring them together with the repair.</p>',
+    '<p>Hai câu này là của khách, không phải của bạn. Hãy mang chúng tới cùng lúc với bản sửa.</p>'],
+  [8, 'Points', 'Thang điểm',
+    '<p>Time left? With Hypothesis: a longer trip is never cheaper than a shorter one.</p>',
+    '<p>Còn thời gian? Dùng Hypothesis: chuyến dài hơn không bao giờ rẻ hơn chuyến ngắn hơn.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Then the quiz: ten situations. In Chapter 8 your program talks to other people’s servers.</p>',
+    '<p>Rồi tới quiz: mười tình huống. Sang Chương 8, chương trình của bạn nói chuyện với máy chủ của người khác.</p>'],
+]);

@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/py-06-5.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('py-06-5', 'Command-line tools', 'Công cụ dòng lệnh', [
+  [1, 'Command-line tools', 'Công cụ dòng lệnh',
+    '<p><code>sys.argv</code> is enough for one file name. With options you want help, checks and kind messages, and you want them for free.</p>',
+    '<p><code>sys.argv</code> là đủ khi chỉ có một tên tệp. Khi có tuỳ chọn, bạn cần phần trợ giúp, phép kiểm và lời báo tử tế, và cần chúng miễn phí.</p>'],
+  [2, 'argparse: describe it once', 'argparse: mô tả một lần',
+    '<p>A name without dashes must be there; a name with <code>--</code> may be there. <code>--help</code>, the usage line and exit code 2 come for free.</p>',
+    '<p>Tên không có gạch là bắt buộc; tên có <code>--</code> thì tuỳ chọn. <code>--help</code>, dòng cách dùng và mã thoát 2 đều có sẵn.</p>'],
+  [3, 'Subcommands: one function each', 'Lệnh con: mỗi lệnh một hàm',
+    '<p>And it returns a number instead of ending everything. Only the last line calls <code>sys.exit</code>.</p>',
+    '<p>Và nó trả về một con số thay vì kết thúc mọi thứ. Chỉ dòng cuối mới gọi <code>sys.exit</code>.</p>'],
+  [4, 'Two outputs and one number', 'Hai đầu ra và một con số',
+    '<p>⏸ At three in the morning nobody reads the text. What does the timer see? Only the number.</p>',
+    '<p>⏸ Ba giờ sáng chẳng ai đọc chữ. Vậy bộ hẹn giờ nhìn thấy gì? Chỉ con số.</p>'],
+  [5, 'The manners of the terminal', 'Phép lịch sự của terminal',
+    '<p>Follow these four, and your tool feels as if it had always been there.</p>',
+    '<p>Theo bốn điều này, công cụ của bạn cho cảm giác như vốn đã có sẵn từ lâu.</p>'],
+  [6, 'Typer: the type hints are the command line', 'Typer: type hint chính là dòng lệnh',
+    '<p>Half the lines, one dependency. Both are honest choices.</p>',
+    '<p>Một nửa số dòng, thêm một thư viện. Cả hai đều là lựa chọn đàng hoàng.</p>'],
+  [7, 'Trap: type=bool', 'Bẫy: type=bool',
+    '<p>Any text that is not empty is true in Python. Lesson 1.6 again.</p>',
+    '<p>Trong Python, chuỗi nào không rỗng cũng là đúng. Lại là Bài 1.6.</p>'],
+  [8, 'Practice: parcels', 'Thực hành: parcels',
+    '<p>Forty minutes. The second call throws standard error away, and the result is still clean.</p>',
+    '<p>Bốn mươi phút. Lần gọi thứ hai vứt đầu ra lỗi đi, mà kết quả vẫn sạch.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next, Lesson 6.6: one file that installs your tool on any computer.</p>',
+    '<p>Tiếp theo, Bài 6.6: một tệp cài được công cụ của bạn lên máy bất kỳ.</p>'],
+]);

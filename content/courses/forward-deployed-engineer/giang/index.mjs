@@ -37,6 +37,27 @@ import fde_04_6 from './fde-04-6.mjs';
 import fde_04_7 from './fde-04-7.mjs';
 import fde_04_8 from './fde-04-8.mjs';
 import fde_04_9 from './fde-04-9.mjs';
+import fde_05_1 from './fde-05-1.mjs';
+import fde_05_2 from './fde-05-2.mjs';
+import fde_05_3 from './fde-05-3.mjs';
+import fde_05_4 from './fde-05-4.mjs';
+import fde_05_5 from './fde-05-5.mjs';
+import fde_05_6 from './fde-05-6.mjs';
+import fde_05_7 from './fde-05-7.mjs';
+import fde_06_1 from './fde-06-1.mjs';
+import fde_06_2 from './fde-06-2.mjs';
+import fde_06_3 from './fde-06-3.mjs';
+import fde_06_4 from './fde-06-4.mjs';
+import fde_06_5 from './fde-06-5.mjs';
+import fde_06_6 from './fde-06-6.mjs';
+import fde_06_7 from './fde-06-7.mjs';
+import fde_07_1 from './fde-07-1.mjs';
+import fde_07_2 from './fde-07-2.mjs';
+import fde_07_3 from './fde-07-3.mjs';
+import fde_07_4 from './fde-07-4.mjs';
+import fde_07_5 from './fde-07-5.mjs';
+import fde_07_6 from './fde-07-6.mjs';
+import fde_07_7 from './fde-07-7.mjs';
 
 export const GIANG = {
   'fde-0-1-vai-tro': fde_00_1,
@@ -77,4 +98,25 @@ export const GIANG = {
   'fde-4-7-odoo-jira': fde_04_7,
   'fde-4-8-ke-toan-nhan-su': fde_04_8,
   'fde-4-9-lab-noi-erp': fde_04_9,
+  'fde-5-1-duoc-gui-di-dau': fde_05_1,
+  'fde-5-2-dau-ra-co-cau-truc': fde_05_2,
+  'fde-5-3-goi-cong-cu': fde_05_3,
+  'fde-5-4-tai-lieu-trich-nguon': fde_05_4,
+  'fde-5-5-chi-phi-do-tre': fde_05_5,
+  'fde-5-6-doi-nha-cung-cap': fde_05_6,
+  'fde-5-7-lab-soan-nhap': fde_05_7,
+  'fde-6-1-muc-tu-chu': fde_06_1,
+  'fde-6-2-man-hinh-duyet': fde_06_2,
+  'fde-6-3-dung-trang-duyet': fde_06_3,
+  'fde-6-4-rao-chan': fde_06_4,
+  'fde-6-5-dung-khan': fde_06_5,
+  'fde-6-6-nhat-ky-quyet-dinh': fde_06_6,
+  'fde-6-7-lab-tro-ly-co-duyet': fde_06_7,
+  'fde-7-1-bo-mau': fde_07_1,
+  'fde-7-2-do-dung': fde_07_2,
+  'fde-7-3-llm-cham': fde_07_3,
+  'fde-7-4-chong-tut': fde_07_4,
+  'fde-7-5-nghiem-thu': fde_07_5,
+  'fde-7-6-bao-cao-tuan': fde_07_6,
+  'fde-7-7-lab-evals': fde_07_7,
 };

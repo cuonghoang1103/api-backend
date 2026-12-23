@@ -221,7 +221,7 @@ const CHU_GHI_CHEP = {
     tatCa: 'Tất cả bài viết',
   },
   en: {
-    tieuDe: 'Technical notes I wrote',
+    tieuDe: 'Technical notes',
     moTa: 'Each piece goes all the way through one topic, written from things I actually built — finish it and you have something working.',
     docBai: 'Read',
     moNoiDung: 'Open',

@@ -26,8 +26,8 @@ const taiLieu = doc('ctm201c-0-0-tai-lieu', '📚 Course materials & references|
 </ul>
 <h3>⚖️ Vietnamese law (official text)</h3>
 <ul>
-<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Bộ luật Dân sự 2015 (Civil Code) — Cổng thông tin điện tử Chính phủ</a></li>
-<li><a href="https://thuvienphapluat.vn/" target="_blank" rel="noopener">Luật Thương mại 2005 (Commercial Law) — Thư viện Pháp luật</a></li>
+<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Civil Code 2015 (Bộ luật Dân sự) — Government portal</a></li>
+<li><a href="https://thuvienphapluat.vn/" target="_blank" rel="noopener">Commercial Law 2005 (Luật Thương mại) — thuvienphapluat.vn (legal document library)</a></li>
 </ul>
 <h3>▶️ YouTube channels</h3>
 <ul>

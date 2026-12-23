@@ -68,11 +68,11 @@ ${gallery('dv-09', [
 <p class="lead">Chapter 8 was about failures the kernel announces. This chapter is about noticing the ones it does not — and the first problem is that the number everybody reaches for first is the slowest one on the machine.</p>
 
 <h3>Why monitoring exists, and where the idea came from</h3>
-${slide('dv-09', 3, 'Giám sát: từ "gửi pager" tới canh từ ngoài — các mốc đã kiểm nguồn')}
+${slide('dv-09', 3, 'Monitoring: from "send a pager" to watching from outside, dates checked at the source')}
 <p>Monitoring (<em>giám sát</em> — watching a system so a human hears about trouble before the users do) is older than most of the tools you will read about. On 14 March 1999 Ethan Galstad released NetSaint 0.0.1, renamed Nagios in 2002: a program that ran checks on a schedule and, when one failed, sent an email or a pager message. Google started its Site Reliability Engineering team in 2003; SoundCloud began Prometheus in 2012 (the CNCF accepted it in 2016, its second project after Kubernetes); Torkel Ödegaard released Grafana in January 2014; O&#39;Reilly published the SRE book in 2016 with its "four golden signals"; and Uptime Kuma, the self-hosted uptime checker many small sites run today, appeared in 2021. The tools changed completely. The idea did not: <strong>check on a schedule, and when something is wrong, reach a person.</strong></p>
 <div class="callout warn"><p><strong>What happens without it.</strong> Without monitoring, your users are the alarm — and users do not report problems, they leave. For a student project that means finding out the evening before the defence, when the lecturer clicks the link and asks why it is dead. For a real site it means finding out from a support message hours later. Everything in this chapter is about shortening that gap, and about not replacing silence with noise.</p></div>
 <h3>Load average, measured against the truth</h3>
-${slide('dv-09', 4, 'Load average trễ cả phút, PSI thấy ngay (đo lại 29/09 trên VPS thí nghiệm)')}
+${slide('dv-09', 4, 'Load average lags by a minute, PSI sees it at once (measured again 29/09 on a lab VPS)')}
 <p>Four cores pinned at 100% starting at t=0, with the true load therefore 4.00. Sampling both numbers every ten seconds:</p>
 
 <div class="out">  truoc : 0.10 0.12 0.09
@@ -110,7 +110,7 @@ $ cat /proc/loadavg
 <tr><td><code>memory some / full</code></td><td>% of time stalled reclaiming memory</td><td><code>full</code> above a few % — the step before the OOM killer (Chapter 8)</td></tr>
 <tr><td><code>io some / full</code></td><td>% of time waiting on the disk</td><td>rises together with slow requests</td></tr></table>
 <h3>Computing CPU correctly</h3>
-${slide('dv-09', 5, 'CPU đúng = hai lần đọc /proc/stat, một phép trừ — cpu.sh từng dòng')}
+${slide('dv-09', 5, 'Correct CPU = read /proc/stat twice and subtract; cpu.sh line by line')}
 <p><code>/proc/stat</code> holds cumulative counters since boot, in units of 1/100 second (<code>getconf CLK_TCK</code> = 100 here). A single reading tells you nothing; you need two, and the difference between them:</p>
 
 <pre><code>head -1 /proc/stat
@@ -150,7 +150,7 @@ echo "ban $(( 100 * (dt - (I2 - I1)) / dt ))%  steal $(( 100 * (S2 - S1) / dt ))
 <p>Look at <code>delta tong=687</code> in the loaded run and <code>delta tong=1013</code> on the idle machine. With ten cores and one second you would expect about 1,000; under load, inside a Docker Desktop VM, the kernel accounted 687. That is exactly why the formula divides by the <em>measured</em> total and never by "100 × number of cores": the percentage stays right even when the tick count is not what you assumed.</p>
 <div class="callout ok"><p><strong>On Windows/WSL and macOS.</strong> macOS has no <code>/proc</code> at all — <code>top -l 1 | head</code> and <code>vm_stat</code> are the local equivalents, and none of the scripts here run on the Mac itself; run them on the VPS. WSL2 does have <code>/proc</code>, but it describes the WSL virtual machine, not Windows. In every case the numbers that matter are the ones on the server, read over SSH.</p></div>
 <h3>The four things worth watching on a small server</h3>
-${slide('dv-09', 6, 'Bốn tín hiệu vàng cho một VPS — và cái giá của việc đo')}
+${slide('dv-09', 6, 'Four golden signals for one VPS, and the price of measuring')}
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">saturation</span><span class="lz-lnote">CPU busy%, memory available, disk % and inodes, connection-pool depth. "How close to the wall am I?"</span></div>
 <div class="lz-layer"><span class="lz-lname">errors</span><span class="lz-lnote">5xx rate, restart count, the cgroup&#39;s <code>oom_kill</code> counter (8.1). "How often is it already broken?"</span></div>
@@ -493,7 +493,7 @@ ${slide('dv-09', 11, 'The 5% tail becomes what most people feel: 0.95 to the pow
 </div>
 
 <h3>Getting percentiles without a metrics stack</h3>
-${slide('dv-09', 9, 'Phân vị bằng sort + awk — pv.sh, và vì sao ít mẫu thì p95 nhảy')}
+${slide('dv-09', 9, 'Percentiles with sort + awk: pv.sh, and why p95 jumps with few samples')}
 <p>You do not need Prometheus for this. Nginx can log <code>$request_time</code> for every request — not in its default <code>combined</code> format, which has no duration field (Lesson 9.3 measures what that costs), but with one variable added to a <code>log_format</code> (the Nginx course covers the log format). With that field last on the line, the whole calculation is a sort:</p>
 
 <pre><code class="language-bash"><span class="tok-comment"># p50/p95/p99 tu mot tep log co truong thoi gian</span>
@@ -780,7 +780,7 @@ p95 THAT cua ca hai: 25.9 ms</div>
 <p class="lead">Metrics tell you something is wrong. Logs are supposed to tell you what. Whether they can depends entirely on decisions you made before the incident, and the most consequential one is which fields you wrote down.</p>
 
 <h3>The question</h3>
-${slide('dv-09', 12, 'Log thiếu trường: trả lời nhanh mà SAI — và log_format có đủ trường')}
+${slide('dv-09', 12, 'A log with missing fields: a fast and WRONG answer, and a log_format with all of them')}
 <p>200,000 requests written to two formats — the nginx <code>combined</code> default and one line of JSON per event — and then a question a real incident would produce: <em>which URIs are returning 5xx and taking more than two seconds?</em></p>
 
 <div class="out">--- tren log THUAN (combined) ---
@@ -842,7 +842,7 @@ ${slide('dv-09', 12, 'Log thiếu trường: trả lời nhanh mà SAI — và l
 </div>
 
 <h3>Reading JSON logs from journald with jq</h3>
-${slide('dv-09', 13, 'Log JSON: hỏi như hỏi cơ sở dữ liệu — và vì sao jq chết ở dòng 1')}
+${slide('dv-09', 13, 'JSON logs: query them like a database, and why jq died on line 1')}
 <p>On a VPS, an app run by systemd writes to stdout and journald stores it; <code>journalctl -u app</code> reads it back. The lab app writes one JSON object per request (<code>ts</code>, <code>level</code>, <code>path</code>, <code>status</code>, <code>ms</code>, <code>req_id</code>, <code>ban</code> = release). The obvious first query fails:</p>
 <div class="out">$ journalctl -u app -o cat | jq -r 'select(.level=="error") | .path'
 jq: parse error: Invalid numeric literal at line 1, column 8
@@ -863,7 +863,7 @@ $ journalctl -u app -o cat | jq -R -r 'fromjson? | select(.status&gt;=500 and .m
 <tr><td><code>-s</code> + <code>group_by(.status)</code></td><td>collect the whole stream into one array and group it</td></tr></table>
 
 <h3>journalctl, flag by flag — and why -p err finds nothing</h3>
-${slide('dv-09', 14, '-p err không thấy lỗi nào: journald không đọc JSON — bảng cờ journalctl')}
+${slide('dv-09', 14, '-p err shows no error at all: journald does not read JSON; the journalctl flag table')}
 <div class="out">$ journalctl -u app -p err
 -- No entries --
 $ journalctl -u app -o cat | grep -c '"level": "error"'
@@ -888,7 +888,7 @@ $ journalctl -u app -o cat | grep $R | jq -c '{ts,level,status,ms,ban}'
 <p>nginx says 983 ms, the app says 967.8 ms: about 15 ms is connection and proxy overhead, the rest is the app. Because the line also carries <code>"ban":"v42"</code>, "did this start with the last deploy?" becomes a query over the release field instead of a debate.</p>
 
 <h3>When the log exists but your search cannot see it</h3>
-${slide('dv-09', 16, 'Log có đó mà lệnh tìm không thấy: docker logs tách stderr; journald mất nhãn unit')}
+${slide('dv-09', 16, 'The log is there but the command misses it: docker logs splits stderr; journald loses the unit label')}
 <p>Two measurements where the line is in the log and the obvious command reports nothing. First, <code>docker logs</code> (a container that crashes with a library error, run on the Mac):</p>
 <div class="out">$ docker logs dv09-api | grep -c -i error
 Error: loading shared library libssl.so.3
@@ -1183,7 +1183,7 @@ $ journalctl --user -t canh-vps.sh -g HONG -o verbose -n 1 | grep -E "_SYSTEMD_U
 <p class="lead">An alert has one job: reach a human while there is still time to act. A threshold does not do that — it tells you how full something is, which is not the same as how long you have.</p>
 
 <h3>The two alarms, on identical data</h3>
-${slide('dv-09', 17, 'Ngưỡng 90% cho 5 giờ, xu hướng cho 24 giờ — cùng một bộ dữ liệu 48 giờ')}
+${slide('dv-09', 17, 'A 90% threshold gives 5 hours, a trend gives 24, on the same 48 hours of data')}
 <p>A 20 GB disk starting at 30% and growing 350 MB an hour, sampled hourly for 48 hours. One alarm fires at 90%. The other computes the rate from the last three samples and fires when the extrapolated time-to-full drops below 24 hours:</p>
 
 <div class="out">  gio | dung  |   %   | bao dong NGUONG | bao dong XU HUONG
@@ -1251,7 +1251,7 @@ awk -v tong="\$TONG" '
 </div>
 
 <h3>Deduplication: alert when the set of problems changes</h3>
-${slide('dv-09', 18, 'Báo khi TẬP LỖI đổi, không phải mỗi 5 phút — bao.sh và năm luật')}
+${slide('dv-09', 18, 'Alert when the SET OF ERRORS changes, not every 5 minutes: bao.sh and five rules')}
 <p>A check that runs every 5.5 minutes and messages you on every failed run sends 262 messages a day for one broken thing. Nobody reads the 262nd. The real home-machine monitor in Lesson 9.5 solves this with a small state file, and the lab version below does the same, plus one improvement that the real one learned the hard way:</p>
 <pre><code class="language-bash">#!/bin/bash
 # bao.sh — bao khi TAP LOI doi, nhac lai sau NHAC giay, bao khi binh thuong lai
@@ -1288,8 +1288,8 @@ else echo "  ok"; fi</code></pre>
 <tr><td><code>NOW=…</code></td><td>overridable clock, so a whole day can be simulated in one second</td></tr></table>
 
 <h3>Measured with a fake webhook</h3>
-${slide('dv-09', 19, 'Vân tay chứa con số = báo lại mỗi khi số đổi: 6 tin so với 1 tin')}
-${slide('dv-09', 20, 'Một ngày của bộ báo: nhắc lại, lỗi mới, tạm im có hạn, bình thường lại')}
+${slide('dv-09', 19, 'A fingerprint with a number in it = an alert each time the number changes: 6 messages against 1')}
+${slide('dv-09', 20, 'A day in the life of the alerter: reminder, new error, timed mute, back to normal')}
 <p>The "channel" is a fake webhook: twelve lines of Python on <code>127.0.0.1:9099</code> that accept a POST, append the body to <code>hook.log</code> and answer 200. It stands in for Telegram or ntfy, so the whole path can be tested without a real token and without messaging anyone. Twelve checks, 5.5 minutes apart, with a dead job container and a disk creeping from 90% to 95%:</p>
 <div class="out">$ VT=day_du bash mophong.sh
 lan  1  t=  0p   -&gt; GUI: HONG: 1 container da CHET (exited) Dia VPS 90%
@@ -1319,7 +1319,7 @@ lan 12  t= 60p   (im lang: da bao 60 phut truoc)
 <p>Five messages for a day with real events in it: broken; still broken after six hours; a new problem; the known one silenced (the message now names only the disk); fixed. Note what "DA BINH THUONG LAI" at 06:22 does not say — the dead container is still dead, only silenced until its expiry, after which it will alert again. A silence without an expiry is simply a check you deleted.</p>
 
 <h3>When the checker itself is broken</h3>
-${slide('dv-09', 21, 'Bộ kiểm hỏng thì im lặng trông như xanh — awk thiếu tệp, curl || echo 000')}
+${slide('dv-09', 21, 'A broken checker is silent and looks green: awk with a missing file, curl || echo 000')}
 <p>Two bugs, both mine or the real monitor&#39;s, both invisible because a broken checker looks exactly like a healthy system. The first version of <code>bao.sh</code> read the silence list as the first file of an <code>awk 'NR==FNR{…; next} …' da-biet.txt loi.txt 2&gt;/dev/null</code>. Before <code>da-biet.txt</code> existed:</p>
 <div class="out">$ VT=day_du bash mophong.sh
 lan  1  t=  0p   ok
@@ -1656,7 +1656,7 @@ $ MA=$(curl -s -o /dev/null -w "%{http_code}" --max-time 3 $U); echo "[\${MA:-00
 <p class="lead">Lesson 6.2 showed a health check returning 200 while every endpoint returned 500. This one is worse: the check goes through the real proxy, on the real port, down the path a real user takes — and still says everything is fine while the homepage is dead.</p>
 
 <h3>The measurement</h3>
-${slide('dv-09', 22, '/health 200 trong khi trang chủ 502 — đo lại 29/09 trên VPS thí nghiệm')}
+${slide('dv-09', 22, '/health gives 200 while the home page gives 502 (measured again 29/09 on a lab VPS)')}
 <p>An application on port 3361 answering everything correctly, behind nginx on 3360. The proxy has two location blocks, and one of them points at a port nobody is listening on:</p>
 
 <pre><code class="language-bash">location /health { proxy_pass http://127.0.0.1:3361; }   <span class="tok-comment"># dung</span>
@@ -1700,7 +1700,7 @@ location /       { proxy_pass http://127.0.0.1:3399; }   <span class="tok-commen
 <p>That last one is the argument in one line: <strong>a monitor on the machine it monitors cannot report the failures that matter most.</strong> When the server is unreachable, so is anything running on it.</p>
 
 <h3>What an external check should ask for</h3>
-${slide('dv-09', 23, 'Mã 200 chưa chứng minh trang chạy: kiểm NỘI DUNG, tên miền thật, hạn chứng chỉ')}
+${slide('dv-09', 23, 'A 200 does not prove the page works: check the CONTENT, the real domain, the certificate expiry')}
 <p>Not <code>/health</code>. The whole point is to exercise the path users take:</p>
 
 <pre><code class="language-bash"><span class="tok-comment"># kiem tu MOT MAY KHAC, dung ten mien that, va doi thu THAT SU co tren trang</span>
@@ -1770,8 +1770,8 @@ checkend 14 ngay: exit=1</div>
 </div>
 
 <h3>A real external monitor: the home machine watching the VPS</h3>
-${slide('dv-09', 24, 'Canh từ BÊN NGOÀI: máy nhà canh VPS — timer 5 phút + AccuracySec 30 s')}
-${slide('dv-09', 25, 'canh-vps.sh: sáu phép kiểm, một kênh báo, khoá SSH chỉ đọc')}
+${slide('dv-09', 24, 'Watching from OUTSIDE: the home machine watches the VPS, a 5-minute timer + AccuracySec 30 s')}
+${slide('dv-09', 25, 'canh-vps.sh: six checks, one alert channel, a read-only SSH key')}
 <p>Everything above, as it actually runs for cuongthai.com. On 18/08/2026 an audit found that the monitoring script on the VPS itself, <code>monitor.sh</code>, detected problems every five minutes and told nobody: the Telegram token was empty, the alert email was empty and <code>mail</code> was not installed. <code>send_alert()</code> wrote to a log file. The same day a replacement went live on the home machine (Fedora, the one that builds the images): <code>canh-vps.sh</code>, run by a <em>user</em> systemd timer.</p>
 <table><tr><th>Setting</th><th>Value</th><th>Effect</th></tr>
 <tr><td><code>OnBootSec=</code></td><td><code>3min</code></td><td>first run three minutes after the machine starts</td></tr>
@@ -1782,7 +1782,7 @@ ${slide('dv-09', 25, 'canh-vps.sh: sáu phép kiểm, một kênh báo, khoá SS
 <div class="pitfall co-tieu-de"><p><strong>A Telegram bot cannot message you first.</strong> Telegram only lets a bot send to a chat that has written to it. If you set up the bot and never press START, every request looks correct and no message ever arrives. It is the step most often forgotten when rebuilding the monitor — test it with a deliberate alert the day you set it up.</p></div>
 
 <h3>26 days red: the forgotten job container</h3>
-${slide('dv-09', 26, '26 ngày đỏ vì một container job bị quên — 43 ngày journal của bộ canh')}
+${slide('dv-09', 26, '26 days of red because of one forgotten container job: 43 days of the watcher\'s journal')}
 <p>The monitor&#39;s own journal (read-only, 18/08 → 29/09/2026) is the best argument in this chapter for everything in Lesson 9.4. About 263 checks a day. Green every day until 25/08, when the certificate warning started at 13 days left. On <strong>03/09 at 13:12</strong> a new problem appeared: <code>1 container da CHET (exited)</code>. A container from a one-off job (classifying exam questions for a course) had finished and been left behind — no <code>--rm</code> — and the check counted every exited container as dead. It stayed there until the container was deleted on <strong>29/09</strong>; the next check, at 02:00:08, printed "OK tat ca binh thuong".</p>
 <div class="kv-grid">
 <div class="kv"><span class="k">6,517 checks</span><span class="v">contained "1 container da CHET" between 03/09 and 29/09.</span></div>
@@ -1799,7 +1799,7 @@ dv09-api	Exited (1) 2 seconds ago</div>
 <p>Reproduced on the Mac: a finished job (<code>Exited (0)</code>) and a crashed API (<code>Exited (1)</code>) are both "exited". Filtering out <code>Exited (0)</code> keeps only the one that matters.</p>
 
 <h3>Tools: when to write your own and when not to</h3>
-${slide('dv-09', 27, 'Chọn công cụ: tự viết, Uptime Kuma, Prometheus + Grafana, Netdata')}
+${slide('dv-09', 27, 'Choosing a tool: your own script, Uptime Kuma, Prometheus + Grafana, Netdata')}
 <table><tr><th>Tool</th><th>What it is</th><th>Use when</th></tr>
 <tr><td>cron/systemd timer + curl + webhook</td><td>the 30–150 lines of shell in this chapter</td><td>one or two servers, and you want to understand every line</td></tr>
 <tr><td>Uptime Kuma</td><td>self-hosted web UI (since 2021; 2.5.5 released 16/09/2026): HTTP, keyword, TCP, DNS, Docker checks, 90+ notification services including Telegram</td><td>you want a status page and alerts without writing code — run it on a <em>different</em> machine</td></tr>
@@ -2082,8 +2082,8 @@ ${slide('dv-09', 27, 'Chọn công cụ: tự viết, Uptime Kuma, Prometheus + 
 <li>I can build an alert that fires on change, reminds, silences with an expiry and announces recovery — and test it with a fake webhook.</li>
 <li>I can check a site from another machine by content, hostname and certificate expiry, and count only real failures.</li>
 </ul>
-${slide('dv-09', 29, 'Bảng tra nhanh Chương 9 (1/2): đo và đọc log')}
-${slide('dv-09', 30, 'Bảng tra nhanh Chương 9 (2/2): báo động và canh ngoài')}
+${slide('dv-09', 29, 'Quick reference: Chapter 9 (1/2): measuring and reading logs')}
+${slide('dv-09', 30, 'Quick reference: Chapter 9 (2/2): alerts and outside monitoring')}
 </div>
 
 <div class="ml-vi">

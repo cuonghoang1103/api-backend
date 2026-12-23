@@ -58,7 +58,7 @@ ${gallery('dv-15', [[1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Toàn cảnh:
 <p class="lead">Your SWP391 team has three days before the defence, a clinic-booking app that runs on everyone's laptop, and a brand-new Ubuntu 24.04 VPS whose only contents are sshd and the provider's copy of your public key. Day 1 ends when a teammate on another network opens <code>https://phongkham.test/</code> and sees a "coming soon" page with a valid certificate — and when the path that got you there is a script you can run again tomorrow on a second machine. This lesson writes that script, runs it on a machine with nothing on it, and shows the five runs it took before it was right. None of the five failures was visible by reading the script.</p>
 
 <h3>The project that runs through the chapter</h3>
-${slide('dv-15', 3, 'Toàn cảnh dự án: năm máy, một ứng dụng')}
+${slide('dv-15', 3, 'The project at a glance: five machines, one application')}
 <p>The application is deliberately small so the chapter can be about shipping it rather than writing it: a 35-line Node 22 API using the <code>pg</code> driver, one table <code>lich_hen</code> (appointments), a static page, and a <code>migrate.js</code> that applies SQL files in order. What is not small is everything around it. Five machines take part, all of them containers on one Mac so that nothing real is ever at risk:</p>
 <table>
 <tr><th>Machine</th><th>Plays the part of</th><th>What runs there</th></tr>
@@ -91,7 +91,7 @@ ${slide('dv-15', 3, 'Toàn cảnh dự án: năm máy, một ứng dụng')}
 </table>
 
 <h3>Day 1 in six steps</h3>
-${slide('dv-15', 4, 'Ngày 1: sáu bước, 52 giây trên một máy mới tinh')}
+${slide('dv-15', 4, 'Day 1: six steps, 52 seconds on a brand-new machine')}
 <p>The VPS arrives the way most providers hand one over: root can log in with the key you uploaded, and nothing else is installed. <code>ngay1.sh</code> ("day 1") turns it into a machine ready for its first release. It runs as root once, over SSH, and running it again must change nothing. This is the final version, after the five runs described below:</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 <span class="tok-comment"># ngay1.sh — VPS Ubuntu 24.04 moi tinh -&gt; san sang nhan ban phat hanh dau tien.</span>
@@ -239,7 +239,7 @@ real	0m52.586s</div>
 <p>Read two lines carefully. <code>Hook 'deploy-hook' ran with error output</code> is not an error: nginx writes its <code>[notice] signal process started</code> to stderr, and certbot reports anything on stderr that way. And <code>(lan hoi thu 2)</code> — "second try" — is the reason for the last loop in the script, explained below.</p>
 
 <h3>Run for real: five runs before it was right</h3>
-${slide('dv-15', 5, 'Script Ngày 1 phải chạy năm lần mới đúng')}
+${slide('dv-15', 5, 'The Day 1 script needed five runs to get right')}
 <p>The first machine got the script in its early form. Every failure below is reproducible, and none of them shows up when you read the code:</p>
 <p><strong>Run 1 — 6 minutes 11 seconds of silence.</strong> The output stopped after one line:</p>
 <div class="out">[1/6] goi phan mem
@@ -271,20 +271,20 @@ ngay1: HONG o dong 83: curl -s -o /dev/null -w '  = https://%{url.host}/ -&gt; %
 <p><code>(publickey,password)</code> means the server still offers password login, although <code>sshd -T</code> inside the script had printed <code>passwordauthentication no</code>. <code>sshd -T</code> parses the configuration <em>files</em>; the sshd that is already running keeps the configuration it loaded at start until it is told to reload. After adding the reload (HUP to the pid in <code>/run/sshd.pid</code>, or <code>systemctl reload ssh</code> on a real VPS) the same attempt says <code>Permission denied (publickey).</code> This is the same family as the project's real SSH hardening story (CLAUDE.md, 18/09/2026), where a drop-in named <code>70-…</code> lost to cloud-init's <code>50-…</code>: "written" and "exit code 0" never meant "in effect". The acceptance test is always from outside.</p>
 
 <h3>Why <code>set -e</code> did not stop at <code>visudo</code></h3>
-${slide('dv-15', 6, 'set -e không bắt lỗi nằm giữa một chuỗi lệnh nối')}
+${slide('dv-15', 6, 'set -e does not catch a failure in the middle of a chained command')}
 <p>The early version checked and installed the sudoers file in one line:</p>
 <pre><code class="language-bash">visudo -cqf /tmp/sudoers.pk &amp;&amp; install -m 440 /tmp/sudoers.pk /etc/sudoers.d/phongkham &amp;&amp; ok "sudoers mot dong"</code></pre>
 <p>The Bash manual lists the cases where <code>set -e</code> does <em>not</em> exit. One of them: the failing command is "part of any command executed in a <code>&amp;&amp;</code> or <code>||</code> list except the command following the final <code>&amp;&amp;</code> or <code>||</code>". <code>visudo</code> failed with "command not found" (127), the list stopped, nothing was installed, and the script moved on to SSH — leaving a <code>deploy</code> user with no sudo line at all. The same thing happened to <code>nginx -t -q &amp;&amp; nginx -s reload &amp;&amp; ok</code>: the configuration was invalid, and the script continued until <code>curl</code>, a command standing on its own, failed and fired <code>trap … ERR</code>.</p>
 <p>The rule that follows is mechanical: <strong>a check that must pass stands on its own line</strong>. <code>&amp;&amp;</code> means "do B if A happened to succeed", not "A must succeed". The final script runs <code>visudo -cqf</code> alone, then uses <code>cmp -s … &amp;&amp; ok || install</code> only for the "is it already there?" decision, where either outcome is acceptable.</p>
 
 <h3>nginx: a directive that did not exist yet, and a reload that returns early</h3>
-${slide('dv-15', 7, 'reload trả về trước khi cấu hình mới chạy')}
+${slide('dv-15', 7, 'reload returns before the new configuration is running')}
 <p><strong><code>http2 on;</code></strong> is how the nginx documentation shows HTTP/2 today, and the documentation says why it failed: "This directive appeared in version 1.25.1." Ubuntu 24.04 ships nginx 1.24.0, where HTTP/2 is a parameter of <code>listen</code>: <code>listen 443 ssl http2;</code>. Copy configuration from the documentation of the version you run, not the latest page — and let <code>nginx -t</code> run before every reload, which is exactly what caught it.</p>
 <p><strong>The 000.</strong> <code>nginx -s reload</code> sends SIGHUP to the master process and exits immediately. According to nginx's "Controlling nginx" page, the master then checks the configuration, opens the new listening sockets, starts <em>new</em> worker processes and only then asks the old ones to finish gracefully. Port 443 did not exist in the previous configuration, so for a few hundred milliseconds after the command returned, nothing was listening there. The script now asks up to ten times, half a second apart, and prints which attempt succeeded — on the second machine it was attempt 2, so the race is real and not a one-off. Remember this for Lesson 15.2: every "right after the reload" check — smoke tests, reading the version — must retry with a limit.</p>
 <p>One more fix came from reading the fourth run's output rather than a failure: the early script rewrote the site as "port 80 only" in step 5 on <em>every</em> run, then added port 443 back in step 6. On a live server that is two reloads with a moment in between where HTTPS is not configured. 300 requests fired during a rerun all returned 200, so the window was not measurable here — but a script that briefly downgrades production has no reason to exist. Step 5 now writes the port-80-only site only when no certificate exists yet.</p>
 
 <h3>Acceptance from another machine</h3>
-${slide('dv-15', 8, 'Nghiệm thu Ngày 1 từ một máy khác')}
+${slide('dv-15', 8, 'Accepting Day 1 from another machine')}
 <p>Day 1 is not done when the script prints 200 on the VPS; it is done when another machine confirms four things. From <code>dv15-vps2</code>:</p>
 <div class="out">$ curl -sI http://phongkham.test/ | head -3
 HTTP/1.1 301 Moved Permanently
@@ -752,7 +752,7 @@ ssh -i khoa -o UserKnownHostsFile=./known_hosts -p 19152 root@127.0.0.1 \\
 <p class="lead">Day 1 left a server that serves a "coming soon" page. Day 2 builds the path every future version will take: one command on the build machine that produces an image from committed code only, refuses to push an image that cannot run, and asks the VPS to pull it, migrate the database once, start the new version next to the old one, check it, switch nginx, and retire the old one. Then it runs that path seven times while a client on another machine hammers the site — and three of those releases fail. Each failure is kept here, with the number of users it hurt, because each one changed the script.</p>
 
 <h3>Why the VPS builds nothing</h3>
-${slide('dv-15', 9, 'Bốn chặng của một lần phát hành — VPS không build gì cả')}
+${slide('dv-15', 9, 'Four stages of a release; the VPS builds nothing')}
 <p>Chapter 8 measured a small VPS killing <code>next build</code> with exit code 137, and Chapter 13.2 told the real story of 18/08: 7.6 GB of build cache filled the disk that Postgres lives on. Lesson 15.4 rebuilds that incident. The conclusion is already in the project's <code>deploy-nha.sh</code>: build on a strong machine, push to a registry, and let the VPS only pull and swap. The pipeline has four stages:</p>
 <ol>
 <li><strong>Build</strong> on the build machine, from <code>git archive HEAD</code> — only what is committed.</li>
@@ -811,7 +811,7 @@ EXPOSE 3000
 CMD ["node", "server.js"]</code></pre>
 
 <h3><code>deploy.sh</code>: only committed code can ship</h3>
-${slide('dv-15', 10, 'deploy.sh: chỉ bản đã commit mới được lên')}
+${slide('dv-15', 10, 'deploy.sh: only committed code may go up')}
 <pre><code class="language-bash">#!/usr/bin/env bash
 <span class="tok-comment"># deploy.sh — chay tren MAY BUILD (laptop/may nha): dung anh -&gt; kiem -&gt; day registry -&gt; VPS keo + trao.</span>
 <span class="tok-comment"># Giong duong cua deploy-nha.sh: VPS khong build gi ca.</span>
@@ -863,7 +863,7 @@ echo "  OK $ANH ($co)"</code></pre>
 <p>The <code>--init</code> on that line was found by running the check on an Alpine image in 15.4: it hung for more than three minutes. On Alpine, <code>timeout</code> is BusyBox's, which <code>exec</code>s the command so that <code>node</code> becomes PID 1 of the container — and PID 1 ignores SIGTERM unless it installed a handler, so the timeout never kills it. <code>docker run --init</code> puts a small init process at PID 1 that forwards signals. On Debian images (coreutils <code>timeout</code>) the problem does not appear, which is exactly why it went unnoticed until the check met a different base image.</p>
 
 <h3><code>phat-hanh.sh</code>: the release on the VPS</h3>
-${slide('dv-15', 11, 'phat-hanh.sh: khoá, migration, màu mới')}
+${slide('dv-15', 11, 'phat-hanh.sh: lock, migration, the new colour')}
 <p>This is the final version, after the fixes this lesson and the next one describe. Read it once top to bottom, then section by section below:</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 <span class="tok-comment"># phat-hanh.sh TAG | lui — chay TREN VPS bang sudo (dong sudoers duy nhat cua deploy).</span>
@@ -950,7 +950,7 @@ ghi "$TAG OK mau=$moi"</code></pre>
 </table>
 
 <h3>Blue/green behind nginx: switching is one line</h3>
-${slide('dv-15', 12, 'Xanh/lam sau nginx: tráo bằng một dòng upstream')}
+${slide('dv-15', 12, 'Blue/green behind nginx: swap with one upstream line')}
 <p>The site nginx serves on 443 does not name a port; it includes a one-line file:</p>
 <pre><code class="language-nginx">upstream phongkham_api {
     include /etc/nginx/phongkham-upstream.conf;   <span class="tok-comment"># MOT dong "server 127.0.0.1:300x;" — phat-hanh.sh ghi de tai cho</span>
@@ -973,7 +973,7 @@ server {
 <p>Blue (<code>pk-xanh</code>, port 3001) and green (<code>pk-lam</code>, port 3002) take turns. A release starts the colour that is not running, proves it answers, rewrites the one line, reloads nginx, waits until the front door reports the new version, and only then stops the old colour. At no moment are both absent. <code>keepalive 8</code> with <code>proxy_http_version 1.1</code> and an empty <code>Connection</code> header keeps connections to the app open between requests; Chapter 3 showed why a reload is still safe with them (old workers finish their connections, new workers open new ones).</p>
 
 <h3>Seven releases, measured from another machine</h3>
-${slide('dv-15', 13, 'Mỗi lần hỏng dạy script một điều')}
+${slide('dv-15', 13, 'Each failure teaches the script something')}
 <p>During every release a client on <code>dv15-vps2</code> ran this for 25 seconds — one new connection per request, like a browser opening the page:</p>
 <pre><code class="language-bash">#!/bin/bash
 <span class="tok-comment"># dem.sh GIAY [duong] — goi https://phongkham.test&lt;duong&gt; lien tuc tu may khac, dem ma tra ve</span>
@@ -1019,7 +1019,7 @@ $ dem.sh 25        # tren dv15-vps2, cung luc
     917 200</div>
 
 <h3>The broken release: 21 errors, then zero</h3>
-${slide('dv-15', 14, 'Bắt lỗi trước khi khách thấy: 21 request lỗi thành 0')}
+${slide('dv-15', 14, 'Catch errors before users do: 21 failed requests become 0')}
 <p><strong>Release 3 (<code>4f67bce</code>) — broken on purpose.</strong> The code now lists <code>so_dien_thoai</code> (phone number), and the commit "forgot" its migration — the most common real reason a deploy breaks a page. The health check only runs <code>select 1</code>, so it passed:</p>
 <div class="out">2026-09-29T09:35:11 4f67bce bat-dau mau=xanh
 khong co migration moi
@@ -1057,7 +1057,7 @@ $ dem.sh 25        # tren dv15-vps2, cung luc
 </table>
 
 <h3>A lock against overlapping releases — and a pipe that killed one</h3>
-${slide('dv-15', 15, 'flock chặn deploy chồng — và dấu ống vào head giết một lần deploy')}
+${slide('dv-15', 15, 'flock blocks overlapping deploys, and a pipe into head kills one')}
 <p>Two teammates deploying at the same minute was one of the project's real incidents (two sessions racing for the same ref). With the lock, the second one is refused immediately and says why:</p>
 <div class="out">$ sudo /opt/phongkham/bin/phat-hanh.sh ef8f9c5 &gt; /tmp/a.txt 2&gt;&amp;1 &amp;
 $ sudo /opt/phongkham/bin/phat-hanh.sh 2139d95; echo "exit=$?"
@@ -1586,7 +1586,7 @@ khong co ban nao truoc 10e26b6 de lui</div>
 <p>And the version that ended up running was <code>10e26b6</code> — the very first release, whose code knows nothing of <code>ho_ten</code> or <code>so_dien_thoai</code> — on a schema that has both. It worked, because every migration so far only <em>added</em>. That is the next section.</p>
 
 <h3>Expand, contract, and the door that only opens one way</h3>
-${slide('dv-15', 17, 'Mở rộng thì lùi được, thu hẹp thì đóng cửa')}
+${slide('dv-15', 17, 'An expand can be rolled back, a contract closes the door')}
 <p>The team wants to rename <code>ten_benh_nhan</code> (patient name) to <code>ho_ten</code> (full name). Chapter 5.2 taught the only safe way — expand, migrate the code, then contract — and this project did it for real:</p>
 <pre><code class="language-sql">-- 002_ho_ten_mo_rong.sql — MO RONG (Ch5.2): them cot moi, KHONG xoa cot cu -&gt; ban cu van chay duoc tren luoc do nay
 alter table lich_hen add column ho_ten text;
@@ -1642,7 +1642,7 @@ exit=4</div>
 <p>In that order, the code that is running when the column disappears (c) no longer reads it, so the 47 errors do not happen, and the one-way door is closed deliberately, not as a side effect of a feature release.</p>
 
 <h3>Backups: checked immediately, seven kept, readable by no one else</h3>
-${slide('dv-15', 18, 'Sao lưu: kiểm ngay, giữ 7 bản, không ai khác đọc được')}
+${slide('dv-15', 18, 'Backups: verify at once, keep 7, readable by nobody else')}
 <pre><code class="language-bash">#!/usr/bin/env bash
 <span class="tok-comment"># sao-luu.sh — chay bang root (cron 02:15 moi dem). Ban chup nhat quan (pg_dump -Fc), KIEM ngay, giu 7 ban.</span>
 set -Eeuo pipefail
@@ -1680,7 +1680,7 @@ cat: /var/backups/phongkham/moi-nhat.dump: Permission denied</div>
 <p>Scheduling is the Linux &amp; Bash course's job (Lesson 16.3: a systemd timer at 02:15 Vietnam time on a machine that runs in UTC). The lab VPS has no systemd, so here the script was run by hand and in a loop.</p>
 
 <h3>Pull, don't push: a key that can do exactly one thing</h3>
-${slide('dv-15', 19, 'Kéo chứ đừng đẩy: một khoá chỉ làm được một việc')}
+${slide('dv-15', 19, 'Pull, do not push: one key that can do only one job')}
 <p>A backup on the same machine dies with the machine, and a backup the VPS <em>pushes</em> elsewhere means the VPS holds credentials to delete it (Chapter 10.7). So the other machine pulls. On vps2, root generates a key; on the VPS, a user <code>keo</code> ("pull"), member of <code>saoluu</code>, gets it with two options:</p>
 <pre><code>restrict,command="cat /var/backups/phongkham/moi-nhat.dump" ssh-ed25519 AAAAC3Nz… keo-sao-luu@vps2</code></pre>
 <p>Tested from vps2, trying to do more than allowed:</p>
@@ -1753,7 +1753,7 @@ Command was: CREATE TABLE public.lich_hen (</div>
 <p>(The other two: 4.6 s and 3.9 s.) Note also which tag was restored: <code>95b548d</code>, the version that matches the schema <em>in the dump</em>. A restore is data plus the code that understands it — record the running tag next to every backup.</p>
 
 <h3>A watcher outside the server, which only speaks when the state changes</h3>
-${slide('dv-15', 21, 'Canh từ máy ngoài, chỉ báo khi đổi trạng thái')}
+${slide('dv-15', 21, 'Watch from an outside machine, alert only when the state changes')}
 <pre><code class="language-bash">#!/usr/bin/env bash
 <span class="tok-comment"># canh.sh — chay tren MAY KHAC (khong phai VPS): hoi cua truoc nhu nguoi dung, chi bao khi TRANG THAI DOI.</span>
 <span class="tok-comment"># Hai lan hong lien tiep moi tinh la SAP (mot goi tin rot khong dang danh thuc ai luc 3 gio sang).</span>
@@ -2170,7 +2170,7 @@ HOOK=http://dv15-hook:8080/canh canh.sh</code></pre>
 <p class="lead">The site is live, the lecturer has the link, and the next seven days are when things break — not because the team is careless, but because a live server meets situations a lab never staged. This lesson gives you a one-page runbook for every deploy, then stages eight incidents on purpose, on the same lab: each one is a failure this course's real project, or projects like it, actually had. For each: the symptom you see, the first command that tells you what it is, how to recover tonight, how to prevent it, and the chapter that explains it.</p>
 
 <h3>A one-page runbook</h3>
-${slide('dv-15', 22, 'Runbook một trang: trước, trong, sau')}
+${slide('dv-15', 22, 'A one-page runbook: before, during, after')}
 <p>A runbook is not documentation of the system; it is the list you follow when you are tired. Keep it as <code>RUNBOOK.md</code> in the repository, one page, and use it on every deploy until it is boring.</p>
 <table>
 <tr><th>When</th><th>Check</th><th>Why (chapter)</th></tr>
@@ -2188,7 +2188,7 @@ ${slide('dv-15', 22, 'Runbook một trang: trước, trong, sau')}
 </table>
 
 <h3>How to read an incident</h3>
-${slide('dv-15', 23, 'Tám sự cố kinh điển, dựng lại thật — một bảng')}
+${slide('dv-15', 23, 'Eight classic incidents, reproduced for real, in one table')}
 <p>Every incident below follows the same five steps, the shape Chapter 11 taught for reading the signature of a failure:</p>
 <ol>
 <li><strong>Symptom</strong> — what a user or the watcher sees, word for word.</li>
@@ -2210,7 +2210,7 @@ ${slide('dv-15', 23, 'Tám sự cố kinh điển, dựng lại thật — một
 </table>
 
 <h3>Incident 1 — the image built on the wrong libc</h3>
-${slide('dv-15', 24, 'Sự cố 1–2: ảnh sai libc · đĩa đầy')}
+${slide('dv-15', 24, 'Incidents 1–2: wrong libc in the image · disk full')}
 <p><strong>The real story (18/08):</strong> the image was built with the wrong Dockerfile; its Alpine (musl) base carried a Prisma engine compiled for glibc. Build green, push green, swap green — then the backend restarted forever and the API returned 502 for seven minutes. Rebuilt here with a smaller native library, <code>@node-rs/bcrypt</code>, installed on Debian and copied into Alpine "to make the image smaller":</p>
 <pre><code class="language-dockerfile"><span class="tok-comment"># SAI co chu dich: cai thu vien tren Debian (glibc), chay tren Alpine (musl) cho anh nho</span>
 FROM node:22-bookworm-slim AS dung
@@ -2286,7 +2286,7 @@ $ docker exec pk-db psql -U postgres -Atc "select count(*) from lich_hen"   # ha
 <p>289 MB in ten seconds without a cap; 27 MB, forever, with one. <strong>Prevent:</strong> never build on the server (15.2); set log rotation in <code>daemon.json</code> on Day 1 (it applies to containers created after the change); keep the database on a disk that images and logs cannot fill, and alert on the disk trend (Chapter 9.4), not at 100%.</p>
 
 <h3>Incident 3 — the database port that ufw did not close</h3>
-${slide('dv-15', 25, 'Sự cố 3–4: cổng DB lộ · chứng chỉ hết hạn')}
+${slide('dv-15', 25, 'Incidents 3–4: exposed DB port · expired certificate')}
 <p>"Just for tonight, so we can open the database in DBeaver": a teammate starts Postgres with <code>-p 5432:5432</code> on the VPS where ufw allows only 22/80/443. From vps2:</p>
 <div class="out">$ nmap -Pn -p 22,80,443,5432,3001,3002 phongkham.test
 22/tcp   open     ssh
@@ -2325,7 +2325,7 @@ $ pgrep -a cron || echo "(khong co tien trinh cron nao)"
 <p>(Lab note: Pebble keeps its accounts in memory, so after the restart certbot's saved account was unknown — <code>accountDoesNotExist</code> — and a new registration was needed. Let's Encrypt does not forget accounts; you will not see this in production.)</p>
 
 <h3>Incident 5 — "deploy succeeded", the old image is still running</h3>
-${slide('dv-15', 26, 'Sự cố 5–6: --no-build · bind-mount theo inode')}
+${slide('dv-15', 26, 'Incidents 5–6: --no-build · a bind mount by inode')}
 <p><strong>The real story (02/07):</strong> a <code>--no-build</code> deploy rsynced new code but did not rebuild, so the container kept running the old image and a new route returned 404. Rebuilt with compose on the VPS: version 1 of a tiny app, then a new route <code>/api/bac-si</code> (doctors) added to the code:</p>
 <div class="out">$ docker compose up -d --no-build
  Container su-co-5-api-1  Running
@@ -2357,7 +2357,7 @@ X-Ban: 3</div>
 <p>…or mount the <em>directory</em>, not the file. <code>phat-hanh.sh</code> writes its upstream file with <code>cat &gt;</code> for this reason, even though its nginx runs on the host.</p>
 
 <h3>Incident 7 — two releases at once</h3>
-${slide('dv-15', 27, 'Sự cố 7–8: chạy chồng · migration kẹt khoá')}
+${slide('dv-15', 27, 'Incidents 7–8: overlapping runs · a migration stuck on a lock')}
 <p>The lock was removed from a copy of <code>phat-hanh.sh</code>, and two releases were started one second apart, while vps2 counted:</p>
 <div class="out">2026-09-29T09:51:58 85065be bat-dau mau=lam
 2026-09-29T09:51:59 3c65eb7 bat-dau mau=lam
@@ -2808,9 +2808,9 @@ Phong: flock -n + ma thoat 3; moi lan deploy bao trong nhom chat</code></pre>
 <li>I keep a small VPS alive: no builds on it, rotated logs, only three ports, HTTPS renewed and checked from outside, backups restored against a stopwatch on another machine.</li>
 <li>I diagnose from the signature of a failure (status code, time, first command) and write a five-line postmortem that changes something.</li>
 </ul>
-${slide('dv-15', 32, 'Cả khoá trong một dự án')}
-${slide('dv-15', 29, 'Bảng tra nhanh Chương 15 (1/2): dựng máy và phát hành')}
-${slide('dv-15', 30, 'Bảng tra nhanh Chương 15 (2/2): sao lưu, canh và sự cố')}
+${slide('dv-15', 32, 'The whole course in one project')}
+${slide('dv-15', 29, 'Quick reference: Chapter 15 (1/2): building the machine and releasing')}
+${slide('dv-15', 30, 'Quick reference: Chapter 15 (2/2): backups, monitoring and incidents')}
 <h3>What you can do after this course</h3>
 <p>You can take a bare server and an application and put the application on the Internet under a name, over HTTPS, behind a firewall — and then change it every day without users noticing, go back when a change is wrong, get the data back when the machine dies, and hear about problems before your users tell you. That is the everyday work behind the words "backend", "DevOps" and "SRE", and behind every student project that has to survive its demo. The next steps on this site build directly on it: containers in depth (the Docker course), pipelines that call your release script (the GitHub Actions course), nginx in depth (the nginx course), and the operating system underneath all of it (the Linux &amp; Bash course).</p>
 </div>

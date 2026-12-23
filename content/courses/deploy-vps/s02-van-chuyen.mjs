@@ -68,7 +68,7 @@ ${gallery('dv-02', [
 <p class="lead">rsync is the default answer for moving files to a server, and it deserves to be — the algorithm is genuinely clever. It is also the transport with the sharpest edges, and both of them are silent.</p>
 
 <h3>The algorithm, measured</h3>
-${slide('dv-02', 3, 'rsync chỉ gửi những khối đã đổi — kể cả khi mọi byte đã dời chỗ')}
+${slide('dv-02', 3, 'rsync sends only the blocks that changed, even when every byte has moved')}
 <p>A single 20 MB file, synced three times: fresh, after changing 100 bytes in the middle, and after inserting 100 bytes at the very start — which shifts every byte in the file.</p>
 <div class="out">=== lan dau: 20 MB ===
   Literal data:     20,000,000 bytes
@@ -109,7 +109,7 @@ Total bytes sent: 20,005,198</div>
 <p>Twenty megabytes again instead of eighteen kilobytes. rsync turns the algorithm off by itself when source and destination are both local paths, because reading the whole destination to compute checksums costs more than simply copying. Across a network it is on by default, and that is the case that matters for deploying.</p>
 
 <h3>Danger one: <code>--delete</code> deletes</h3>
-${slide('dv-02', 7, '--delete xoá cả ảnh người dùng — chạy thử để thấy trước')}
+${slide('dv-02', 7, '--delete also removes user images; a dry run shows it first')}
 <p><code>--delete</code> is the flag that makes the destination match the source, which is what you want for a release directory. It is also indiscriminate:</p>
 <div class="out">  tren VPS truoc khi deploy:
     /srv/vps/dg/tai-len/quan-trong.jpg
@@ -128,7 +128,7 @@ rsync -a --delete --filter='protect tai-len/***' \\
 <p><code>--dry-run</code> before a first real deploy is the cheapest habit in this course. It prints every file it would send and every file it would delete, and changes nothing. The <code>protect</code> filter is the belt to that braces: it marks paths the receiving side must never delete, even when they are absent from the source.</p>
 
 <h3>Danger two: it is atomic per file, not per deploy</h3>
-${slide('dv-02', 4, 'Đường rsync: chép vào thư mục mới rồi mới tráo')}
+${slide('dv-02', 4, 'The rsync road: copy into a new folder, then swap')}
 <p>A directory of 400 files, all on version 1. An rsync of version 2, killed six seconds in:</p>
 <div class="out">=== rsync bi giet giua chung ===
   con PHIEN BAN 1:      310 tep
@@ -149,7 +149,7 @@ rsync -a --delete --link-dest=/srv/app/hien-tai/ ./ "vps:\$BAN/"
 ssh vps "ln -sfn '\$BAN' /srv/app/ht.moi &amp;&amp; mv -T /srv/app/ht.moi /srv/app/hien-tai"</code></pre>
 
 <h3>The flags worth knowing</h3>
-${slide('dv-02', 6, 'Bảng cờ rsync và phép đo -z')}
+${slide('dv-02', 6, 'The rsync flag table, and -z measured')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">-a</span><span class="lz-lnote">Archive: recursive, preserves symlinks, permissions, times, group and owner. Almost always what you want, and it is <em>not</em> the default.</span></div>
   <div class="lz-layer"><span class="lz-lname">-z</span><span class="lz-lnote">Compress in transit. Worth it over a slow link, pointless over a fast one, and actively wasteful for already-compressed files.</span></div>
@@ -159,7 +159,7 @@ ${slide('dv-02', 6, 'Bảng cờ rsync và phép đo -z')}
   <div class="lz-layer"><span class="lz-lname">--inplace</span><span class="lz-lnote">Write directly into the destination file instead of a temp-and-rename. It breaks the per-file atomicity above <em>and</em> corrupts hardlinked releases. Use only when you know why you want it.</span></div>
 </div>
 <h3>The trailing slash on the source, measured</h3>
-${slide('dv-02', 5, 'Dấu / cuối NGUỒN đổi cả cây thư mục')}
+${slide('dv-02', 5, 'The trailing / of the SOURCE changes the whole tree')}
 <p>One character decides the shape of the tree on the server, and nothing warns you when it is the wrong one:</p>
 <div class="out">$ rsync -a dist vps:/srv/app/s1/
 $ rsync -a dist/ vps:/srv/app/s2/
@@ -190,7 +190,7 @@ $ rsync -an -i --checksum dist/ vps:/srv/app/web/
 <div class="pitfall co-tieu-de"><strong>Trap — the exclude list is part of your artifact, and this repository has three real accidents to prove it.</strong> On 05/08/2026 an exclude rule written as <code>frontend/.next/</code> did not match a development build directory called <code>.next-dev-isolated</code>, and rsync shipped 245 MB of it to the VPS and into the Docker build context. For weeks <code>secrets.h</code> — the robot firmware's Wi-Fi and API keys — travelled to the server on every deploy because it did not match <code>.env*</code>. And <code>deploy.sh</code> carries a warning never to put a <code>#</code> line inside the backslash-continued rsync command: the comment would swallow every flag after it, including <code>--exclude='.env'</code>, and the production secrets would ship. Read your exclude list as carefully as your code, and read the dry-run output after every change to it.</div>
 
 <h3>On macOS, and on Windows/WSL</h3>
-${slide('dv-02', 8, 'Mac có openrsync, Windows không có rsync')}
+${slide('dv-02', 8, 'The Mac has openrsync, Windows has no rsync')}
 <p>The machine you deploy <em>from</em> may not have the rsync this lesson describes. Measured on 29/09/2026 from a Mac M1 (macOS 27) into the lab VPS, flag by flag:</p>
 <div class="out">$ /usr/bin/rsync --version | head -2
 openrsync: protocol version 29
@@ -506,7 +506,7 @@ ssh -F cfg vps hostname</code></pre>
 <p class="lead">Lesson 0.1 measured the reason to prefer git over rsync: a push carries only committed work, so the half-written file in your editor cannot reach production. This lesson turns that into a working deploy — a bare repository on the server, and a hook that runs when you push to it.</p>
 
 <h3>The bare repository</h3>
-${slide('dv-02', 9, 'git push vào kho trần — hook làm phần còn lại')}
+${slide('dv-02', 9, 'git push to a bare repository, and a hook does the rest')}
 <pre><code class="language-bash"><span class="tok-comment"># tren MAY CHU</span>
 git init --bare /srv/app/kho.git
 
@@ -516,7 +516,7 @@ git push vps master</code></pre>
 <p>A bare repository has no working tree — just the object database. It is a place to push to, and nothing runs from it. Everything below happens because of one hook file.</p>
 
 <h3>The hook</h3>
-${slide('dv-02', 10, 'Hook post-receive, từng dòng, và output thật')}
+${slide('dv-02', 10, 'The post-receive hook, line by line, with real output')}
 <pre><code class="language-bash"><span class="tok-comment">#!/bin/bash — /srv/app/kho.git/hooks/post-receive</span>
 set -euo pipefail
 DICH=/srv/app
@@ -580,7 +580,7 @@ done</code></pre>
   <div class="lz-layer"><span class="lz-lname">Do not choose "git pull on the server"</span><span class="lz-lnote">A working clone on the server can develop local changes — an edited config, a hotfix, a merge conflict — and then a deploy fails with a message about uncommitted work on a machine nobody was editing. A bare repository plus a checkout into a fresh directory has none of that surface.</span></div>
 </div>
 <h3>Committed work only, measured with a half-typed file</h3>
-${slide('dv-02', 11, 'Chỉ thứ ĐÃ COMMIT mới đi qua git push')}
+${slide('dv-02', 11, 'Only what is COMMITTED goes through git push')}
 <p>The same working tree, two transports. <code>src/app.js</code> has an uncommitted edit with a <code>TODO</code> in it, and <code>src/dat-lich.js</code> is a new file with half a function typed — exactly what a teammate's editor looks like mid-thought:</p>
 <div class="out">$ git status --short
  M src/app.js
@@ -597,7 +597,7 @@ hien-tai/src:  app.js
 <div class="callout warn"><strong>This repository learned it the expensive way.</strong> On 13/08/2026 the old <code>deploy.sh</code>, which rsyncs the working tree to the VPS and builds there, three times shipped files that another editing session was halfway through — a function not yet written, a variable left over — and the build on the VPS failed although the committed code was clean. <code>deploy-nha.sh</code> was written to make that impossible: it takes the code with git, never from the disk. Its first version ran <code>git archive HEAD</code>, which for this repository is 272 MB on every deploy; the current one does a <code>git push</code> into a bare repository on the home build machine — about 150 MB the first time, then a few tens of kilobytes. The deliberate price: an uncommitted change never reaches production, and the script asks <code>[y/N]</code> when the tree is dirty so nobody is surprised.</div>
 
 <h3>A failing hook, measured — and the hook that can say no</h3>
-${slide('dv-02', 12, 'post-receive hỏng, git push vẫn xanh; pre-receive mới chặn được')}
+${slide('dv-02', 12, 'post-receive fails and git push stays green; only pre-receive can block')}
 <div class="out"># hooks/post-receive: echo "build HONG" &gt;&amp;2; exit 1
 $ git push thu master; echo "exit=$?"
 remote:   [post-receive] build HONG
@@ -643,7 +643,7 @@ index.html
 <p>Run from the Mac against the lab VPS of Lesson 2.1. The first line, <code>Already on 'master'</code>, is <code>git checkout</code> talking on stderr — harmless, and a good reminder that everything the hook prints, from any command, comes back to your terminal. The release directory carries the commit it was built from, which is what makes "what is running?" answerable with one <code>readlink</code>.</p>
 
 <h3>On Windows: a hook saved with CRLF never runs</h3>
-${slide('dv-02', 13, 'Hook mang CRLF từ Windows thì không bao giờ chạy')}
+${slide('dv-02', 13, 'A hook with CRLF from Windows never runs')}
 <div class="out">$ od -c hooks/post-receive | head -1
 0000000   #   !   /   b   i   n   /   b   a   s   h  \\r  \\n   e   c   h
 $ git push crlf master; echo "exit=$?"
@@ -928,7 +928,7 @@ exit=0</div>
 <p class="lead">The third transport ships the runtime along with the code. It is the path this repository uses in production, and its economics are entirely explained by one property: an image is not a file, it is a list of content-addressed layers.</p>
 
 <h3>Two images, measured</h3>
-${slide('dv-02', 14, 'Ảnh là danh sách lớp — lớp trùng không đi lại')}
+${slide('dv-02', 14, 'An image is a list of layers; identical layers do not travel again')}
 <p>A base image, a 30 MB dependency layer, and a source layer of a few hundred bytes. Built twice, changing only the source:</p>
 <div class="out">=== ma bam lop ===
   app2:v1
@@ -954,7 +954,7 @@ ${slide('dv-02', 14, 'Ảnh là danh sách lớp — lớp trùng không đi l�
 <div class="note-ct"><strong>What was and was not measured here.</strong> The layer digests, the blob sizes and the shared package size are real measurements from a real Docker daemon. An actual <code>docker push</code> over a network was <em>not</em> measured — the registries were unreachable from this sandbox — so the "857 bytes on the wire" figure follows from the digests rather than from a captured transfer. The mechanism is the digest comparison, and that part is measured.</div>
 
 <h3>The push, measured this time — through a real registry</h3>
-${slide('dv-02', 15, 'Đẩy v2 lên registry: 27 KB thay vì 63 MB')}
+${slide('dv-02', 15, 'Pushing v2 to the registry: 27 KB instead of 63 MB')}
 <p>The note above was honest about a gap: in the original sandbox no registry was reachable, so the transfer was inferred from the digests. On 29/09/2026 the gap was closed in the lab: a build machine and a "VPS with Docker" (two <code>docker:27-dind</code> containers) and a <code>registry:2</code> between them, all on one private Docker network. The app is the small Express app used across this chapter, built with the correctly ordered Dockerfile below; bytes are counted on each machine's network card, so they include TCP and HTTP overhead.</p>
 <div class="out">  push v1 (registry rong)          4890 ms  gui   63462090  nhan     305903  rc=0
   push v2 (doi 1 dong)               79 ms  gui      27420  nhan      18019  rc=0
@@ -972,7 +972,7 @@ ${slide('dv-02', 15, 'Đẩy v2 lên registry: 27 KB thay vì 63 MB')}
 </div>
 
 <h3>Why layer order decides your deploy time</h3>
-${slide('dv-02', 16, 'Một dòng COPY . . đặt sai chỗ — đo thật')}
+${slide('dv-02', 16, 'One COPY . . line in the wrong place, measured')}
 <pre><code>FROM node:22-slim
 WORKDIR /app
 
@@ -987,7 +987,7 @@ CMD ["node", "src/app.js"]</code></pre>
 <p>Measured on the same app, changing one line each time: with the dependency install ordered first, the second push sent <strong>27,420 bytes</strong> and the rebuild took 789 ms. With <code>COPY . .</code> before <code>npm ci</code>, the second push sent <strong>1,997,645 bytes</strong> — the whole compressed dependency layer again, 73 times more — and the rebuild took 1,539 ms because <code>npm ci</code> ran from scratch. Express is small; on an app with Prisma and Next.js the dependency layer is hundreds of megabytes, and the same mistake costs minutes on every deploy.</p>
 
 <h3>Tags lie; digests do not</h3>
-${slide('dv-02', 17, 'Tag đổi được, digest thì không')}
+${slide('dv-02', 17, 'A tag can move, a digest cannot')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">A tag is a mutable pointer</span><span class="lz-d"><code>app:v2</code> can be moved to different content tomorrow, by anyone with push access. Two servers pulling <code>app:v2</code> a week apart can legitimately be running different code. So can the same server after a restart.</span></div>
   <div class="lz-step"><span class="lz-k">2</span><span class="lz-t"><code>:latest</code> is the worst of them</span><span class="lz-d">It means nothing — just the tag applied when none was given. A deploy that pulls <code>:latest</code> has no defined version, cannot be rolled back to a previous one, and cannot answer "what is running?" from Lesson 1.4.</span></div>
@@ -1032,7 +1032,7 @@ dv02-reg:5000/dat-lich@sha256:dd73b24b820188e8bd661477facbeb13641699bfd8e2c0af02
 <p>Same command, same name, different code a minute later — and nothing on the server said "your version changed", only "Downloaded newer image". The pull by digest returned the original bytes. That is the whole case for recording the digest of every deploy: a restart, a second server or a rollback then means exactly what it says.</p>
 
 <h3>Practising with a local registry, and what changes for GHCR</h3>
-${slide('dv-02', 18, 'Tập với registry cục bộ — GHCR chỉ khác địa chỉ')}
+${slide('dv-02', 18, 'Practise with a local registry; GHCR only changes the address')}
 <pre><code class="language-bash"># registry thu, chi nghe loopback (tranh cong 5000: tren Mac, AirPlay dang giu no)
 docker run -d --name reg -p 127.0.0.1:5055:5000 registry:2
 TAG=$(date -u +%F)-$(git rev-parse --short HEAD)
@@ -1326,7 +1326,7 @@ sha256:401de05a22539efa507a3bbbfd0defbb9cb99ea9023fc00ce14cda6f359cfea8</div>
 <p class="lead">Three transports, measured in the previous three lessons. Putting them side by side is harder than it looks, because the obvious comparison is not a comparison at all — and getting that wrong is how people end up with strong opinions built on a bad benchmark.</p>
 
 <h3>The comparison, done wrong first</h3>
-${slide('dv-02', 20, 'Đừng so lần đồng bộ ĐẦU với lần CHÊNH LỆCH')}
+${slide('dv-02', 20, 'Do not compare a FIRST sync with an INCREMENTAL one')}
 <div class="out">  rsync        310 ms    1.497.754 byte
   git push     293 ms          586 bytes</div>
 <p>rsync looked 2,500 times worse. It was not: the rsync destination directory was empty, so it did a <em>first</em> sync, while git pushed a delta against a repository that already had the history. Two different operations, one table.</p>
@@ -1337,7 +1337,7 @@ ${slide('dv-02', 20, 'Đừng so lần đồng bộ ĐẦU với lần CHÊNH L�
 <p>What the corrected table does establish is the thing worth taking away: <strong>both took about 300 milliseconds</strong>. Lesson 0.1 measured why — the SSH handshake dominates at this scale, and the payload is free. For a project of this size, transport speed is not a reason to choose anything.</p>
 
 <h3>So choose on the properties that differ</h3>
-${slide('dv-02', 21, 'Chọn đường theo tạo tác, không theo tốc độ')}
+${slide('dv-02', 21, 'Choose the road by artifact, not by speed')}
 <div class="kv-grid">
   <div class="kv"><span class="k">What can reach production</span><span class="v">rsync: whatever is in the directory, including a file you are mid-edit (Lesson 0.1). git: committed work only. Registry: whatever was built, which is committed work if the build is honest.</span></div>
   <div class="kv"><span class="k">What the server needs installed</span><span class="v">rsync: rsync. git: git, plus a build toolchain if the artifact is source. Registry: a container runtime, and nothing else — no compiler, no npm, no source.</span></div>
@@ -1352,7 +1352,7 @@ ${slide('dv-02', 21, 'Chọn đường theo tạo tác, không theo tốc độ'
 </div>
 
 <h3>Where the build happens is a separate question</h3>
-${slide('dv-02', 22, 'Dựng ở đâu là câu hỏi riêng')}
+${slide('dv-02', 22, 'Where to build is a separate question')}
 <p>Transport and build location are often conflated, and they are independent. You can build anywhere and ship by any transport — the constraint is only that the build must produce something that runs on the target.</p>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Build on the server</span><span class="lz-lnote">Simplest, and the platform matches by definition. Costs CPU, memory and disk on the machine that is also serving traffic — and Chapter 8 measures a build being killed by the OOM killer and a deploy dying with <em>no space left on device</em> on the disk holding the database.</span></div>
@@ -1372,7 +1372,7 @@ ${slide('dv-02', 22, 'Dựng ở đâu là câu hỏi riêng')}
 5. Runtime co phai thu toi can ghim khong?                → co: registry</code></pre>
 <div class="note-ct">One more thing all three share: none of them is the swap. Every measurement in this chapter stops the moment the bytes are on the server, and at that point nothing has changed for a single user — the old version is still running. Getting the new one to serve traffic without dropping a request is Chapter 3, and it is where the 3,070 ms outage from Lesson 0.1 finally goes away.</div>
 <h3>All three transports on the same one-line change, re-measured</h3>
-${slide('dv-02', 19, 'Ba đường, đo trên cùng một thay đổi một dòng')}
+${slide('dv-02', 19, 'Three roads, measured on the same one-line change')}
 <p>On 29/09/2026 the comparison was run again, with all three transports this time, in the lab: a laptop container and a VPS container on one Docker network (rsync and git over SSH), and two <code>docker:27-dind</code> machines with a <code>registry:2</code> between them. Bytes are counted on the network card, so every number includes SSH, TCP and HTTP overhead:</p>
 <div class="out">── LAN DAU (may chu chua co gi) ──
   rsync -az (ca node_modules)           312 ms   gui     648999 byte   nhan    24359 byte  rc=0
@@ -1626,7 +1626,7 @@ exec /bin/uname: exec format error</div>
 <p class="lead">Lesson 2.1 measured what an interrupted rsync leaves behind: 310 files from one release and 90 from another. This lesson covers the rest of the ways a transport goes wrong — and the one that produces the strangest outcome, where the deploy you started second is not the one that ends up running.</p>
 
 <h3>Cutting the connection mid-transfer, re-measured</h3>
-${slide('dv-02', 23, 'Đứt giữa chừng: 325 tệp mới trộn 75 tệp cũ')}
+${slide('dv-02', 23, 'Cut off halfway: 325 new files mixed with 75 old ones')}
 <p>Lesson 2.1's 310/90 figure was re-run on 29/09/2026 with a more honest cause than a plain kill: the laptop container's network was slowed to 4 Mbit/s with <code>tc qdisc … netem</code>, 400 files of version 2 were rsynced over 400 files of version 1, and the transfer was cut after four seconds — the shape of a Wi-Fi drop in the middle of a deploy. Then the same cut, but into a fresh release directory:</p>
 <div class="out">$ sudo tc qdisc add dev eth0 root netem rate 4mbit   # gia lap mang cham
 $ timeout -s KILL 4 rsync -a rel/ vps:/srv/app/song/
@@ -1653,7 +1653,7 @@ ban 3: 74</div>
 <p>Exit code 20 is rsync's "killed by a signal". The split differs run to run — 126 against 74 here — but a mixture is guaranteed whenever the cut lands in the middle.</p>
 
 <h3>Two deploys at once</h3>
-${slide('dv-02', 24, 'Hai lần deploy chồng nhau: bản CŨ thắng')}
+${slide('dv-02', 24, 'Two overlapping deploys: the OLD version wins')}
 <p>Two deploys of different versions, started 150 ms apart. The first is slower; the second finishes first:</p>
 <div class="out">════ HAI lan deploy chay chong nhau, KHONG co khoa ════
   [B] xong, hien-tai → B
@@ -1664,7 +1664,7 @@ ${slide('dv-02', 24, 'Hai lần deploy chồng nhau: bản CŨ thắng')}
 <p>This is not a rare shape. It happens when two people deploy at once, when a CI job overlaps a manual deploy, or when someone re-runs a deploy they thought had failed. This repository has a measured instance: eleven version bumps in four and a half hours from several sessions, of which <em>one was never released at all</em> — the version number moved, everyone believed it had shipped, and users stayed on the previous build with nothing anywhere comparing the two.</p>
 
 <h3>One lock fixes it, and the flag decides the semantics</h3>
-${slide('dv-02', 25, 'flock -n bỏ cuộc, flock -w chờ tới lượt')}
+${slide('dv-02', 25, 'flock -n gives up, flock -w waits its turn')}
 <pre><code class="language-bash"><span class="tok-comment"># mo mot mo ta tep tren tep khoa, roi giu khoa suot ca lan deploy</span>
 exec 9&gt;/var/lock/deploy.lock
 if ! flock -n 9; then
@@ -1689,7 +1689,7 @@ fi</code></pre>
 <div class="pitfall"><strong>Trap — <code>flock file cmd</code> and <code>exec 9&gt;file; flock 9</code> are not the same.</strong> The first holds the lock only for the duration of <code>cmd</code>; if your deploy is several commands, each one locks and unlocks and the gaps between them are unprotected. The file-descriptor form holds it for the life of the shell, which is what a multi-step deploy needs. And put the lock file somewhere that survives — <code>/var/lock</code> or <code>/run</code> — not inside the release directory you are about to replace.</div>
 
 <h3>Which failures are safe to retry</h3>
-${slide('dv-02', 27, 'Bước nào chạy lại được an toàn')}
+${slide('dv-02', 27, 'Which steps are safe to run again')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">✓</span><span class="lz-t">Transport into a new release directory</span><span class="lz-d">Fully safe. The target is a fresh directory nothing is serving, and re-running overwrites a partial copy with a complete one. Run it as many times as you like. This is the single largest benefit of the releases layout, beyond rollback.</span></div>
   <div class="lz-step"><span class="lz-k">✓</span><span class="lz-t">The symlink swap</span><span class="lz-d">Idempotent by nature — pointing a symlink at the directory it already points at changes nothing, and <code>rename(2)</code> cannot half-happen.</span></div>
@@ -1699,7 +1699,7 @@ ${slide('dv-02', 27, 'Bước nào chạy lại được an toàn')}
 <div class="callout ok"><strong>Design the transport step so retrying is always correct.</strong> Then a network blip, a timeout, or a laptop lid becomes an inconvenience instead of an incident: run it again. The property you want is that the operation can be repeated any number of times with the same end state, and the releases layout gives it to you almost for free — every deploy writes to a name nothing else uses.</div>
 
 <h3>Resuming rather than restarting</h3>
-${slide('dv-02', 26, '--partial nối tiếp, --timeout biến treo thành lỗi')}
+${slide('dv-02', 26, '--partial resumes, --timeout turns a hang into an error')}
 <pre><code class="language-bash"><span class="tok-comment"># giu phan da chuyen duoc, lan sau di tiep tu do</span>
 rsync -a --partial --partial-dir=.rsync-tam ./ vps:/srv/app/phat-hanh/&lt;ban&gt;/
 
@@ -2040,8 +2040,8 @@ rsync -a --bwlimit=100 rel/ vps:/srv/app/song/ &amp; sleep 3; kill $!</code></pr
 <li>I can compare transports fairly and choose one by what may reach production and what the server needs.</li>
 <li>I can make an interrupted transfer harmless (new directory + symlink) and two concurrent deploys safe (<code>flock -w</code> on the server).</li>
 </ul>
-${slide('dv-02', 29, 'Bảng tra nhanh Chương 2 (1/2): rsync')}
-${slide('dv-02', 30, 'Bảng tra nhanh Chương 2 (2/2): git, registry, khoá')}
+${slide('dv-02', 29, 'Quick reference: Chapter 2 (1/2): rsync')}
+${slide('dv-02', 30, 'Quick reference: Chapter 2 (2/2): git, registry, locks')}
 </div>
 
 <div class="ml-vi">

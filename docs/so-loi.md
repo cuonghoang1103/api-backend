@@ -4603,3 +4603,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `scripts/quiz-viet-lai/tu-dien-en.mjs` + `ap-tu-dien-en.mjs` dịch 4.408 đoạn, chỉ ở vế EN; khối dùng chung viết `EN|||VI` và lấy từng vế bằng `ve()`. Bộ đếm có danh sách miễn `MIEN` kèm lý do.
 - **Ảnh hưởng:** chỉ đổi nội dung, vế tiếng Việt giữ nguyên từng ký tự. Cần seed lại các khoá có đổi.
 - **Bài học:** hằng số chèn vào cả hai vế thì phải mang cả hai thứ tiếng ngay từ lúc viết.
+
+## 23/12/2026 — Bài "Slide chương" của bảy khoá hiện chú thích tiếng Việt cho người đọc tiếng Anh (ENGALLERY2312)
+- **Triệu chứng:** chọn EN mà 3.300 chú thích ảnh slide vẫn là tiếng Việt; bộ đếm báo 0.
+- **Nguyên nhân:** `gallery()` đứng ngoài hai khối `ml-en`/`ml-vi` và chỉ nhận một chuỗi; `dem-en-con-viet.mjs` chỉ đọc trong khối `ml-en`.
+- **Cách sửa:** `content/courses/_chung/chu-thich-slide.mjs` nhận chuỗi (HTML y cũ) hoặc cặp `['EN', 'VI']` với một thẻ ảnh; `frontend/src/lib/altAnhSlide.ts` đổi alt theo ngôn ngữ; bộ đếm đọc cả chữ ngoài hai khối.
+- **Ảnh hưởng:** chữ tiếng Việt giữ nguyên, khoá khác không đổi byte nào. Cần seed lại bảy khoá và deploy frontend. Còn 1.164 chú thích cùng kiểu ở web-foundations, Academy và chương 6 github-actions.
+- **Bài học:** bộ đếm chỉ nhìn nơi mình đoán có lỗi thì số 0 của nó không nói lên gì; đếm phần nằm ngoài trước khi báo xong.

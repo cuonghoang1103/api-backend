@@ -7,5 +7,13 @@ export default {
     'fde-0-2-mot-tuan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/00-nghe-fde/00-04-mot-tuan-779f8117.mp4' }, defaultVideoTrack: 'VI' },
     'fde-0-4-tu-cham': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/00-nghe-fde/00-06-tu-cham-8062497a.mp4' }, defaultVideoTrack: 'VI' },
     'fde-1-4-ve-quy-trinh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/01-khao-sat/01-04-ve-quy-trinh-c5960804.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-0-9-bat-dau-hoc-the-nao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/00-nghe-fde/00-02-bat-dau-hoc-the-nao-06c088c8.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-1-2-phong-van': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/01-khao-sat/01-02-phong-van-855e5c0a.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-1-5-do-muc-hien-tai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/01-khao-sat/01-05-do-muc-hien-tai-7cad5b01.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-1-6-du-lieu-co-that-khong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/01-khao-sat/01-06-du-lieu-that-3896d8d6.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-2-1-phan-ra': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/02-phan-ra-chot-pham-vi/02-01-phan-ra-76962ae7.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-2-3-dang-tien-khong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/02-phan-ra-chot-pham-vi/02-03-dang-tien-khong-677a9ea6.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-2-4-tieu-chi-thanh-cong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/02-phan-ra-chot-pham-vi/02-04-tieu-chi-thanh-cong-82e50f3b.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-2-5-ban-pham-vi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/02-phan-ra-chot-pham-vi/02-05-ban-pham-vi-61819b3c.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

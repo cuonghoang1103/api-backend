@@ -51,5 +51,6 @@ export default {
     'jgc-12-1-jenkins': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/12-du-an-cuoi-khoa/12-01-jenkins-61293d83.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-5-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-06-lab-jenkins-dam-xoa-dung-lai-292c0e8c.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-7-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/07-gitlab-ci-di-sau/07-06-lab-pipeline-nhanh-van-chan-d26858f9.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-10-1-sao-luu-nang-cap': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-01-sao-luu-nang-cap-1e396117.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

@@ -2563,7 +2563,7 @@
         {"t":1783.65,"vi":"Bài sau, bài 10.3: Control plane hỏng, xử lý thế nào khi chính apiserver biến mất."}
       ]
     },
-    "cka-10-3-control-plane-hong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/10-go-loi-cum/10-03-control-plane-hong-d5f47f89.mp4","durationSec":1510.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5e5e3f3e3a0b1b55","etag":"15ae2f09160877089993a5f9d26fa3a2","kichThuoc":106751673,"giay":1516,"goc":1797952881000,"noiDung":"61f4342723658ae3"},
+    "cka-10-3-control-plane-hong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/10-go-loi-cum/10-03-control-plane-hong-f5233950.mp4","durationSec":1510.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5e5e3f3e3a0b1b55","etag":"a8c1b6f1f4c562854eca217349e5a198","kichThuoc":103569731,"giay":1516,"goc":1798045042000,"noiDung":"3eaf128d1a998b4f"},
       "parts": [
         {"t":0,"den":101.31,"ten":"Ôn bài trước · hôm nay"},
         {"t":101.31,"den":210.34,"ten":"Thang phụ thuộc bốn nấc · Bốn bước khi kubectl không trả lời"},
@@ -2944,7 +2944,7 @@
         {"t":1302.11,"vi":"Bài sau, bài 10.5: log và chỉ số của cụm, giúp bạn gom dấu vết trước khi Pod Events biến mất."}
       ]
     },
-    "cka-10-5-log-chi-so-cum": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/10-go-loi-cum/10-05-log-chi-so-cum-e164f066.mp4","durationSec":1613.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7796cea615940cec","etag":"427f97da4200233a9f2aa7f999000ded","kichThuoc":146153138,"giay":1619,"goc":1797912002000,"noiDung":"62c61550051d5465"},
+    "cka-10-5-log-chi-so-cum": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/10-go-loi-cum/10-05-log-chi-so-cum-e773b649.mp4","durationSec":1613.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7796cea615940cec","etag":"9a863194b12ae8ad1bea546de338ff03","kichThuoc":104436024,"giay":1619,"goc":1798046318746,"noiDung":"a2675a93ceb4be56"},
       "parts": [
         {"t":0,"den":101.87,"ten":"Ôn bài trước · hôm nay · Ba điều mới · ẩn dụ toà nhà"},
         {"t":101.87,"den":240.33,"ten":"Bốn nguồn bằng chứng và thứ tự chụp"},

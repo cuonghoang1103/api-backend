@@ -80,7 +80,7 @@ export const checklistMoi = {
 <h3>☐ Process (20%)</h3>
 <ul>
 <li>☐ At least <strong>6 AI logs</strong>: ${L('log', '8.2 (a worked AI usage log)')}.</li>
-<li>☐ <strong>4 weekly reports</strong> with evidence: ${L('tuan', '4.7 (the weekly report)')}. The milestone is in week 3, so ask your teacher which four reports count.</li>
+<li>☐ <strong>4 weekly reports</strong> with evidence: ${L('tuan', '4.7 (the weekly report)')}. The milestone is in week 3, so ask your teacher which four reports count and on which day you present: the session list puts the review in sessions 19–21.</li>
 </ul>`,
   vi: `<h3>☐ Tài liệu SRS (30%)</h3>
 <ul>
@@ -98,7 +98,7 @@ export const checklistMoi = {
 <h3>☐ Quá trình (20%)</h3>
 <ul>
 <li>☐ Từ <strong>6 nhật ký dùng AI</strong>: ${L('log', '8.2 (nhật ký AI mẫu)')}.</li>
-<li>☐ <strong>4 báo cáo tuần</strong> kèm bằng chứng: ${L('tuan', '4.7 (báo cáo tuần)')}. Mốc này ở tuần 3, nên hãy hỏi giảng viên tính bốn báo cáo nào.</li>
+<li>☐ <strong>4 báo cáo tuần</strong> kèm bằng chứng: ${L('tuan', '4.7 (báo cáo tuần)')}. Mốc này ở tuần 3, nên hãy hỏi giảng viên tính bốn báo cáo nào và chấm đúng ngày nào: danh sách buổi học xếp phần chấm ở buổi 19–21.</li>
 </ul>`,
 };
 
@@ -122,11 +122,12 @@ export const L09 = {
   description: 'Bài đọc ngắn: đề cương FLM 04/09/2026 (sylID 14177) đòi gì ở tuần 3, tuần 8, tuần 10 và buổi thuyết trình cuối, mỗi việc dẫn tới bài học tương ứng.',
   content: bi(`<span class="eyebrow">Section 0 · Lesson 0.9 · FLM syllabus of 04/09/2026</span>
 <h2>Starting SWP391 under the new syllabus</h2>
-<p class="lead">First, ask your class teacher whether the class follows the lecturer's slides or the FLM syllabus of 04/09/2026 (sylID 14177). If it is the syllabus, the lists below are what you must have at each milestone. If it is the slides, stay with lessons 0.1 to 0.8.</p>
+<p class="lead">First, ask your class teacher whether the class follows the lecturer's slides or the FLM syllabus of 04/09/2026 (sylID 14177). If it is the syllabus, the lists below show what each milestone asks for. If it is the slides, stay with lessons 0.1 to 0.8.</p>
+<p>The syllabus refers to a separate Rubrics Document for every milestone. Ask your teacher for it in week 1.</p>
 <h3>The two plans side by side</h3>
 ${bangSoSanh.en}
 <h2>By week 3: milestone 1, requirements and design (15%)</h2>
-<p>Your team has 20 minutes to present, demo and answer questions.</p>
+<p>At each of the three milestones, a team has 20 minutes to present, demo and answer questions.</p>
 ${checklistMoi.en}
 <p class="nhan">A workable order</p>
 <ol>
@@ -142,6 +143,7 @@ ${checklistMoi.en}
 <li><strong>Process (20%)</strong> — at least <strong>8 commits per member</strong> and at least <strong>6 AI debugging logs</strong>: ${L('git', '1.4 (the daily Git cycle)')}, ${L('log', '8.2')}.</li>
 </ul>
 <h2>By week 10: milestone 3, the whole system and testing (25%)</h2>
+<p>The syllabus gives the numbers below as the "Excellent" level. With less, the milestone still counts but scores lower. Higher marks in every criterion also require strong, documented AI use.</p>
 <ul>
 <li><strong>Product (50%)</strong> — three workflows joined together: data setup, the main flow with at least 2 exceptions, and the dashboard. The demo has to run smoothly: ${L('gop', '4.6 (integrating every day)')}, ${L('theme', '4.5 (themes with charts)')}.</li>
 <li><strong>Testing and QA (30%)</strong> — at least <strong>25 test cases</strong>, some from AI and some by hand, at least <strong>80% passed</strong>, covering everything: ${L('tpl3', '5.2 (the test template)')}, ${L('p9', '5.4 (AI-generated tests)')}.</li>
@@ -160,11 +162,12 @@ ${checklistMoi.en}
 <div class="pitfall co-tieu-de"><strong>Do not drop the code in the first three weeks.</strong> Milestone 1 is graded on documents and design, but only five weeks separate it from two running workflows. One screen that saves to the database by week 4 shows the tools work.</div>`,
   `<span class="eyebrow">Mục 0 · Bài 0.9 · Đề cương FLM 04/09/2026</span>
 <h2>Bắt đầu SWP391 theo đề cương mới</h2>
-<p class="lead">Trước hết hãy hỏi giảng viên: lớp bạn theo slide của giảng viên hay theo đề cương FLM ngày 04/09/2026 (sylID 14177). Theo đề cương thì các danh sách dưới đây là thứ phải có ở từng mốc. Theo slide thì cứ học bài 0.1 tới 0.8.</p>
+<p class="lead">Trước hết hãy hỏi giảng viên: lớp bạn theo slide của giảng viên hay theo đề cương FLM ngày 04/09/2026 (sylID 14177). Theo đề cương thì các danh sách dưới đây cho biết từng mốc đòi những gì. Theo slide thì cứ học bài 0.1 tới 0.8.</p>
+<p>Ở mốc nào đề cương cũng dẫn tới một tài liệu rubric riêng (Rubrics Document). Hãy xin giảng viên ngay tuần 1.</p>
 <h3>Hai cách tổ chức đặt cạnh nhau</h3>
 ${bangSoSanh.vi}
 <h2>Tới tuần 3: mốc 1, yêu cầu và thiết kế (15%)</h2>
-<p>Mỗi nhóm có 20 phút để trình bày, demo và trả lời câu hỏi.</p>
+<p>Ở cả ba mốc, mỗi nhóm đều có 20 phút để trình bày, demo và trả lời câu hỏi.</p>
 ${checklistMoi.vi}
 <p class="nhan">Một thứ tự làm được</p>
 <ol>
@@ -180,6 +183,7 @@ ${checklistMoi.vi}
 <li><strong>Quá trình (20%)</strong> — từ <strong>8 commit mỗi người</strong> và từ <strong>6 nhật ký gỡ lỗi bằng AI</strong>: ${L('git', '1.4 (vòng Git hằng ngày)')}, ${L('log', '8.2')}.</li>
 </ul>
 <h2>Tới tuần 10: mốc 3, cả hệ thống và kiểm thử (25%)</h2>
+<p>Đề cương ghi các con số dưới đây cho mức "Excellent" (xuất sắc). Làm ít hơn thì mốc vẫn được tính, nhưng điểm thấp hơn. Muốn điểm cao ở mọi tiêu chí còn phải dùng AI rõ rệt và có ghi lại.</p>
 <ul>
 <li><strong>Sản phẩm (50%)</strong> — ba workflow nối liền nhau: nhập dữ liệu nền, luồng chính có từ 2 ngoại lệ, và dashboard. Demo phải chạy trơn tru: ${L('gop', '4.6 (tích hợp hằng ngày)')}, ${L('theme', '4.5 (theme có biểu đồ)')}.</li>
 <li><strong>Kiểm thử và QA (30%)</strong> — từ <strong>25 test case</strong>, vừa do AI vừa viết tay, đạt từ <strong>80%</strong>, phủ hết chức năng: ${L('tpl3', '5.2 (mẫu test)')}, ${L('p9', '5.4 (test do AI sinh)')}.</li>

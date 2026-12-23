@@ -121,13 +121,13 @@ function dong(c: CanvasRenderingContext2D, o: The, toi: boolean) {
 /** Pháo hoa nhỏ ở hai góc trên, mỗi bông 2 giây, cách nhau. */
 function phao(c: CanvasRenderingContext2D, k: Khung) {
   const MAU = k.toi ? ['#ffd166', '#ff7aa8', '#7ee0ff', '#b79bff'] : ['#d98200', '#d6336c', '#0b7fb8', '#6a45e0'];
-  for (let b = 0; b < 3; b++) {
-    const chu = 5.2 + b * 1.3, tt = k.t + b * 1.9, n = Math.floor(tt / chu), p = (tt % chu) / 2.1;
+  for (let b = 0; b < 4; b++) {
+    const chu = 4.4 + b * 1.1, tt = k.t + b * 1.9, n = Math.floor(tt / chu), p = (tt % chu) / 2.1;
     if (p >= 1) continue;
-    const trai = ngau(n, b + 20) > 0.5, le = Math.max(70, (k.w - k.rong) / 2);
+    const trai = ngau(n, b + 20) > 0.5, le = Math.min(k.w * 0.42, Math.max(190, (k.w - k.rong) / 2));
     const x = (trai ? 0 : k.w - le) + le * (0.2 + 0.6 * ngau(n, b + 21)), y = k.mat + 50 + ngau(n, b + 22) * k.h * 0.26;
     if (p < 0.24) { const q = p / 0.24; c.globalAlpha = 0.8; c.fillStyle = MAU[n % 4]; c.beginPath(); c.arc(x, y + (1 - q) * 110, 1.8, 0, TAU); c.fill(); continue; }
-    const q = (p - 0.24) / 0.76, R = (34 + ngau(n, 23) * 26) * (1 - Math.pow(1 - q, 3)); c.fillStyle = MAU[(n + b) % 4];
+    const q = (p - 0.24) / 0.76, R = (46 + ngau(n, 23) * 34) * (1 - Math.pow(1 - q, 3)); c.fillStyle = MAU[(n + b) % 4];
     for (let i = 0; i < 26; i++) { const a = (i * TAU) / 26, r = R * (i % 2 ? 1 : 0.62); c.globalAlpha = (1 - q) * (0.65 + 0.35 * Math.sin(k.t * 22 + i)); c.beginPath(); c.arc(x + Math.cos(a) * r, y + Math.sin(a) * r + q * q * 16, 2.1 * (1 - q * 0.6), 0, TAU); c.fill(); }
   }
 }

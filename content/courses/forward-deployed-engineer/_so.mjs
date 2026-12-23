@@ -199,6 +199,8 @@ export const SO = {
  "gs_thang": 93320,
  "gs_tet": 279961,
  "m_lon": 13,
+ "hm_goi": 83,
+ "ngay_hoi": 37,
  "g_lan": 12,
  "hm_lan": 125,
  "dp_phieu": 61,

@@ -17,7 +17,7 @@ export default bai({
 <li>${t('the facts, only for <code>DON_O_DAU</code> and only if the order belongs to the shop;', 'sự thật, chỉ với <code>DON_O_DAU</code> và chỉ khi đơn thuộc về shop đó;')}</li>
 <li>${t('a draft and the result of the check, or the reason why there is no draft.', 'câu nháp kèm kết quả kiểm, hoặc lý do vì sao không có nháp.')}</li>
 </ol>
-<p>${t('Write everything into <code>nhap-2026-11-24.json</code>, one entry per ticket. No ticket may disappear: if the model does not answer, the entry says so and the program goes on. Chapter 6 builds its screen on this file.', 'Ghi tất cả vào <code>nhap-2026-11-24.json</code>, mỗi phiếu một mục. Không phiếu nào được biến mất: mô hình không trả lời thì mục đó ghi rõ, và chương trình chạy tiếp. Chương 6 dựng màn hình trên chính tệp này.')}</p>
+<p>${t('Write everything into <code>nhap-2026-11-24.json</code>, one entry per ticket. No ticket may disappear: whatever goes wrong with the model (no answer, half an answer, wrong key, no money left), the entry says so, the program goes on, and the file is written at the end. Chapter 6 builds its screen on this file.', 'Ghi tất cả vào <code>nhap-2026-11-24.json</code>, mỗi phiếu một mục. Không phiếu nào được biến mất: mô hình gặp chuyện gì đi nữa (không trả lời, trả lời thiếu, sai khoá, hết hạn mức) thì mục đó ghi rõ, chương trình chạy tiếp, và cuối cùng vẫn ghi ra tệp. Chương 6 dựng màn hình trên chính tệp này.')}</p>
 
 <h3>${t('Task 2: read all {{d_nhap}} drafts (50 minutes)', 'Việc 2: đọc hết {{d_nhap}} câu nháp (50 phút)')}</h3>
 <p>${t('Yes, all of them, with the facts next to each. Make a table: ticket, sentence, what is wrong, how bad (annoying, wrong, dangerous). Three kinds of mistakes are in there which no check of lesson 5.3 finds. Do not open the solution before you have at least four entries.', 'Đúng, đọc hết, mỗi câu đặt cạnh sự thật của nó. Lập bảng: số phiếu, câu văn, sai ở đâu, nặng cỡ nào (khó chịu, sai, nguy hiểm). Trong đó có ba kiểu lỗi mà phép kiểm ở bài 5.3 không thấy. Chưa có ít nhất bốn dòng thì đừng mở lời giải.')}</p>
@@ -28,10 +28,12 @@ export default bai({
 <h3>${t('Task 4: half a page for Hanh (30 minutes)', 'Việc 4: nửa trang cho chị Hạnh (30 phút)')}</h3>
 <p>${t('She reads it standing. How many tickets, how many drafts, how many of them you would send unchanged, one good example, one bad example, and one question that only she can answer.', 'Chị đọc trong lúc đứng. Bao nhiêu phiếu, bao nhiêu câu nháp, bao nhiêu câu bạn dám gửi mà không sửa, một ví dụ hay, một ví dụ dở, và một câu hỏi mà chỉ chị trả lời được.')}</p>
 
+<p><strong>${t('Time left?', 'Còn thời gian?')}</strong> ${t('Your program asks one ticket after the other. If the provider hangs, each question waits up to 20 seconds. Calculate the worst case for this day, then read how <code>hoi()</code> limits it to one minute.', 'Chương trình của bạn hỏi từng phiếu một. Nhà cung cấp mà treo thì mỗi câu chờ tới 20 giây. Hãy tính ca xấu nhất cho ngày này, rồi xem <code>hoi()</code> giữ nó trong một phút bằng cách nào.')}</p>
+
 <h3>${t('Rubric (10 points, pass at 7)', 'Thang điểm (10 điểm, đạt từ 7)')}</h3>
 ${bang([t('Criterion', 'Tiêu chí'), t('Points', 'Điểm')], [
     [t('Every ticket of the day is in the file, with a label and a reason when there is no draft', 'Mọi phiếu trong ngày đều có trong tệp, có nhãn, và có lý do nếu không có nháp'), '2'],
-    [t('With the model switched off, the program still finishes', 'Tắt mô hình đi thì chương trình vẫn chạy tới cuối'), '1'],
+    [t('With the model switched off or a wrong key, the program still finishes and writes the file', 'Tắt mô hình hoặc đưa sai khoá thì chương trình vẫn chạy tới cuối và ghi ra tệp'), '1'],
     [t('Nothing leaves without the mask, no label outside the table is accepted', 'Không gì được gửi mà chưa che, không nhận nhãn ngoài bảng'), '1'],
     [t('At least four real mistakes found by reading, each with its severity', 'Đọc ra ít nhất bốn lỗi thật, mỗi lỗi có mức nặng nhẹ'), '3'],
     [t('At least two of them became a check, with one false alarm described', 'Ít nhất hai lỗi thành phép kiểm, có nêu một ca báo nhầm'), '2'],
@@ -40,12 +42,12 @@ ${bang([t('Criterion', 'Tiêu chí'), t('Points', 'Điểm')], [
 ${da(t('Sample for Task 1', 'Lời giải mẫu Việc 1'), `${py(CODE['mot_ngay.py'])}
 ${ra(OUT['mot_ngay.py'])}
 ${en ? '<p class="ghi-chu">{{d_phieu}} tickets. Labels by rules (luật) {{d_luat}}, by the model {{d_mh}}. Then the labels, the number of drafts, the reasons for having none ("no drafts for this kind", "no order code"), and the remarks on the drafts, which come from Task 3.</p>' : ''}
-<p>${t('And the same day with the model switched off. Every ticket is still there, and {{d_luat}} still have a label:', 'Và cũng ngày đó, khi tắt mô hình. Phiếu nào cũng còn, và {{d_luat}} phiếu vẫn có nhãn:')}</p>
+<p>${t('And the same day with a provider that does not answer. Every ticket is still there, {{d_luat}} still have a label, and after three failures nobody waits any more:', 'Và cũng ngày đó, khi nhà cung cấp không trả lời. Phiếu nào cũng còn, {{d_luat}} phiếu vẫn có nhãn, và sau ba lần hỏng thì không ai phải chờ nữa:')}</p>
 ${ra(OUT.mot_ngay_tat)}`)}
 ${da(t('What we found while reading (Task 2)', 'Bọn mình đọc ra được gì (Việc 2)'), `${bang([t('Ticket', 'Phiếu'), t('What is wrong', 'Sai ở đâu'), t('How bad', 'Mức độ')], [
     ['6071', t('The system says "delivered yesterday 18:07". The draft says only that there is no new scan, and leaves this out. The shop asks a driver to come who has long been there', 'Hệ thống ghi "đã giao 18:07 hôm qua". Câu nháp chỉ nói chưa có lượt quét mới, bỏ hẳn điều đó. Shop ngồi chờ một tài xế đã tới từ lâu'), t('Dangerous', 'Nguy hiểm')],
     ['6044', t('Scan from the evening before, the draft calls it older than 24 hours', 'Lượt quét mới tối hôm trước, câu nháp nói đã quá 24 giờ'), t('Wrong', 'Sai')],
-    ['6063', t('"Sorry that the parcel is late", but the promised date is tomorrow. It believed the customer instead of the facts', '"Xin lỗi vì đơn bị trễ", mà ngày hẹn là ngày mai. Nó tin lời khách thay vì tin sự thật'), t('Wrong', 'Sai')],
+    ['6063, 6048', t('"Sorry that the parcel is late", but the promised date is tomorrow, or today. It believed the customer instead of the facts', '"Xin lỗi vì đơn bị trễ", mà ngày hẹn là ngày mai, hoặc chính hôm nay. Nó tin lời khách thay vì tin sự thật'), t('Wrong', 'Sai')],
     ['6079', t('Asks about money ("ting ting"), gets an answer about the parcel. The mistake was made one step earlier, by the label', 'Hỏi tiền ("ting ting"), được trả lời về đơn hàng. Lỗi xảy ra trước đó một bước, ở nhãn'), t('Wrong', 'Sai')],
     [t('{{d_goi_tong}} of {{d_nhap}}', '{{d_goi_tong}} trên {{d_nhap}}'), t('Promise to call the driver. In {{d_goi_thua}} of them the scan is only hours old, so Hanh’s rule does not ask for a call', 'Hứa gọi tài xế. Trong đó {{d_goi_thua}} câu có lượt quét mới vài giờ, luật của chị Hạnh không bảo phải gọi'), t('Annoying, and expensive for Linh', 'Khó chịu, và tốn công Linh')],
   ])}

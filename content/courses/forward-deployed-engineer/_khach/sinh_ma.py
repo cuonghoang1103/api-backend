@@ -38,7 +38,7 @@ for f in THU_TU + [x for x in CODE if x not in THU_TU and not x.endswith('.csv')
 OUT['dong_bo_lech'] = chay_may(['python3', 'dong_bo.py'])
 os.remove(f'{K}/viec.db'); OUT['hang_doi_tat'] = chay_may(['python3', 'hang_doi.py'], can_may=False)      # phần mềm kế toán đang tắt
 # Lab 5: nhà cung cấp không trả lời, phiếu vẫn phải đủ
-os.environ.update(FDE_MO_HINH='that', LLM_URL='http://127.0.0.1:9', LLM_KHOA='x'); OUT['mot_ngay_tat'] = chay_may(['python3', 'mot_ngay.py'], can_may=False); os.environ.pop('FDE_MO_HINH')
+open(f'{K}/han-muc.json', 'w').write('{"dong_moi_ngay": 1000}'); os.environ.update(FDE_MO_HINH='that', LLM_URL='http://127.0.0.1:9', LLM_KHOA='x'); OUT['mot_ngay_tat'] = chay_may(['python3', 'mot_ngay.py'], can_may=False); os.environ.pop('FDE_MO_HINH')
 # phần mềm ngoài: chạy tay một lần, lưu câu trả lời thật ở that/, ở đây chỉ kiểm nó còn khớp với chương trình
 OUT['mcp_that'] = open(f'{GOC}/that/mcp-inspector-2.13.0.txt', encoding='utf-8').read().rstrip()
 assert json.loads(OUT['mcp_that'])['content'] == json.loads(OUT['mcp_tra_don.py'].split('\n')[-1])['result']['content'], 'chạy lại mcp inspector'

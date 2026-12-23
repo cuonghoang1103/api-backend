@@ -27,6 +27,8 @@ def kiem_nhap(cau, st):
         loi.append('trống hoặc dài hơn hai câu')
     if re.search(r'chắc chắn|cam kết|đảm bảo|chiều nay|tối nay|sáng mai|ngày mai|đền|bồi thường', cau, flags=re.IGNORECASE):
         loi.append('có lời hứa')
+    if re.search(r'https?://|www\.|\b[\w-]+\.(vn|com|net|org|io)\b', cau, flags=re.IGNORECASE):
+        loi.append('có đường dẫn')
     if st['quet_cuoi'] and not st['con_moi'] and not re.search(r'chưa có|chưa thấy|chưa cập nhật', cau):
         loi.append('không nói rằng chưa có lượt quét mới')
     biet = set(re.findall(r'\d+', ' '.join(str(v) for v in st.values())))

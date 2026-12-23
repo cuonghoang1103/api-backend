@@ -1,7 +1,8 @@
 import json, sqlite3, sys
 from collections import Counter
+from han_muc import HetTien
 from kiem_them import kiem
-from mo_hinh import ChuaCo, TamThoi
+from mo_hinh import ChuaCo, SaiKhoa, TamThoi, TuChoi
 from phan_loai import phan_loai
 from soan_nhap import soan
 from su_that import cua_phieu
@@ -22,8 +23,8 @@ def mot_ngay(ngay):
             else:
                 _, st, o['nhap'], loi = soan(so)
                 o['luu_y'] = kiem(o['nhap'], st) if o['nhap'] else loi
-        except (ChuaCo, TamThoi) as loi:                    # mô hình không trả lời: phiếu vẫn phải tới tay nhân viên
-            o = {'nhan': 'KHONG_RO', 'ai_xep': 'chưa ai', 'ly_do': '', **o, 'luu_y': [f'không hỏi được mô hình: {type(loi).__name__}']}
+        except (ChuaCo, HetTien, SaiKhoa, TamThoi, TuChoi) as loi:      # vì lý do gì thì phiếu vẫn phải tới tay nhân viên
+            o = {'nhan': 'KHONG_RO', 'ai_xep': 'chưa ai', 'ly_do': '', **o, 'luu_y': [f'không hỏi được mô hình: {loi}']}
         yield o
 
 if __name__ == '__main__':

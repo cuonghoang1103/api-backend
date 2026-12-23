@@ -1,0 +1,153 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-9-2-gather-task",
+  "lesson": {
+    "course": "python",
+    "slug": "py-9-2-gather-task"
+  },
+  "exercises": [
+    {
+      "title": "Many calls, a gate and a clock",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "Semaphore",
+        "timeout",
+        "TaskGroup"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The heart of the lab of Lesson 9.7. The machine measures with a virtual clock how long everything takes and how many calls run at once.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>async def fetch_many(get, codes, at_once, seconds)</code> calls <code>await get(code)</code> for each code and returns <code>(good, failed)</code>: dicts code → result and code → reason.</li>\n  <li>At most <code>at_once</code> at the same time, and no place stays empty as long as work is waiting.</li>\n  <li>Each call may take at most <code>seconds</code>; the waiting in front of the gate does not count. Reason then: <code>too slow</code>.</li>\n  <li>A <code>ConnectionError</code> gives its text as the reason. Every other error comes out (alone or in an <code>ExceptionGroup</code>), and the calls that are still running are cancelled.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phần cốt lõi của lab ở Bài 9.7. Máy đo bằng đồng hồ ảo xem cả lượt mất bao lâu và có bao nhiêu lời gọi chạy cùng lúc.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>async def fetch_many(get, codes, at_once, seconds)</code> gọi <code>await get(code)</code> cho từng mã và trả về <code>(good, failed)</code>: dict mã → kết quả và mã → lý do.</li>\n  <li>Cùng lúc nhiều nhất <code>at_once</code>, và còn việc đang chờ thì không để chỗ nào trống.</li>\n  <li>Mỗi lời gọi được nhiều nhất <code>seconds</code> giây; thời gian đứng chờ trước cổng không tính. Lý do khi đó: <code>too slow</code>.</li>\n  <li><code>ConnectionError</code> thì lấy câu chữ của nó làm lý do. Mọi lỗi khác bay ra ngoài (đứng riêng hoặc trong <code>ExceptionGroup</code>), và các lời gọi còn đang chạy bị huỷ.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()\n\n(run(fetch_many(p.get, [\"a\", \"down\", \"slow\"], 5, 2)), seconds())",
+          "output": "(({'a': 'A'}, {'down': 'refused', 'slow': 'too slow'}), 2.0)"
+        },
+        {
+          "input": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()\n\n(len(run(fetch_many(p.get, [f\"c{n}\" for n in range(20)], 5, 2))[0]), p.most, seconds())",
+          "output": "(20, 5, 4.0)"
+        },
+        {
+          "input": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()\nrun(fetch_many(p.get, [\"slow\", \"a\", \"b\", \"c\", \"d\"], 2, 4))\n(p.most, seconds())",
+          "output": "(2, 4.0)"
+        }
+      ],
+      "hintsJson": [
+        "A small coroutine <code>one(code)</code> with gate, clock and the expected errors.|||Một coroutine nhỏ <code>one(code)</code> lo cổng, đồng hồ và các lỗi dự tính.",
+        "<code>async with gate, asyncio.timeout(seconds):</code> enters from left to right.|||<code>async with gate, asyncio.timeout(seconds):</code> đi vào từ trái sang phải.",
+        "With a <code>TaskGroup</code> the cancelling is free.|||Dùng <code>TaskGroup</code> thì phần huỷ là có sẵn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "async def fetch_many(get, codes, at_once, seconds):\n    good, failed = {}, {}\n    for code in codes:\n        good[code] = await get(code)\n    return good, failed\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import asyncio\n\n\nasync def fetch_many(get, codes, at_once, seconds):\n    good, failed = {}, {}\n    gate = asyncio.Semaphore(at_once)\n\n    async def one(code):\n        try:\n            async with gate, asyncio.timeout(seconds):\n                good[code] = await get(code)\n        except TimeoutError:\n            failed[code] = \"too slow\"\n        except ConnectionError as e:\n            failed[code] = str(e)\n\n    async with asyncio.TaskGroup() as group:\n        for code in codes:\n            group.create_task(one(code))\n    return good, failed\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Expected failures become data inside <code>one</code>; what is left can only be a real mistake, and for that the group may stop everything. This function works for prices, mails, files and AI calls alike.</p>",
+      "solutionExplanationHtmlVi": "<p>Lỗi dự tính biến thành dữ liệu ngay trong <code>one</code>; thứ còn lại chỉ có thể là lỗi thật, và khi đó nhóm được phép dừng tất cả. Hàm này dùng được cho giá, thư, tệp và cả lời gọi AI.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "tepDe": {
+          "fake.py": "import asyncio\n\n\nclass Partner:\n    \"\"\"get(code) takes TIMES[code] (virtual) seconds, 1 if nothing stands there\"\"\"\n\n    TIMES = {\"slow\": 60, \"half\": 0.5}\n\n    def __init__(self):\n        self.running = self.most = self.cancelled = 0\n\n    async def get(self, code):\n        self.running += 1\n        self.most = max(self.most, self.running)\n        try:\n            await asyncio.sleep(self.TIMES.get(code, 1))\n            if code == \"down\":\n                raise ConnectionError(\"refused\")\n            if code == \"bug\":\n                raise KeyError(\"a mistake of your own\")\n            return code.upper()\n        except asyncio.CancelledError:\n            self.cancelled += 1\n            raise\n        finally:\n            self.running -= 1\n",
+          "virtual.py": "\"\"\"asyncio with a virtual clock: sleeping costs no real time, and every run gives\nthe same result. run(coro) starts a coroutine, seconds() tells how long the last one took.\"\"\"\nimport asyncio\n\n_last = 0.0\n\n\nclass _Selector:\n    \"\"\"instead of waiting, move the clock forward\"\"\"\n\n    def __init__(self, loop):\n        self.loop = loop\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"nothing left to do, and the coroutine is still waiting\")\n        self.loop.now += max(0, timeout)\n        return []\n\n\nclass _Loop(asyncio.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self.now = 0.0\n        self._selector = _Selector(self)\n        self._clock_resolution = 1e-9\n\n    def time(self):\n        return self.now\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n\ndef run(coro):\n    global _last\n    loop, outer = _Loop(), asyncio._get_running_loop()\n    asyncio._set_running_loop(None)            # the browser has a loop of its own\n    try:\n        return loop.run_until_complete(coro)\n    finally:\n        left = [task for task in asyncio.all_tasks(loop)]\n        for task in left:\n            task.cancel()\n        if left:\n            loop.run_until_complete(asyncio.gather(*left, return_exceptions=True))\n        _last = loop.now\n        loop.close()\n        asyncio._set_running_loop(outer)\n\n\ndef seconds():\n    return round(_last, 3)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "(run(fetch_many(p.get, [\"a\", \"down\", \"slow\"], 5, 2)), seconds())",
+            "goi": "(run(fetch_many(p.get, [\"a\", \"down\", \"slow\"], 5, 2)), seconds())",
+            "truoc": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()\n",
+            "mongDoi": "(({'a': 'A'}, {'down': 'refused', 'slow': 'too slow'}), 2.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "twenty calls, five at a time",
+              "vi": "hai mươi lời gọi, mỗi lúc năm"
+            },
+            "goi": "(len(run(fetch_many(p.get, [f\"c{n}\" for n in range(20)], 5, 2))[0]), p.most, seconds())",
+            "truoc": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()\n",
+            "mongDoi": "(20, 5, 4.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no empty places while a slow one runs",
+              "vi": "không để chỗ trống trong lúc có cái chậm đang chạy"
+            },
+            "goi": "(p.most, seconds())",
+            "truoc": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()\nrun(fetch_many(p.get, [\"slow\", \"a\", \"b\", \"c\", \"d\"], 2, 4))",
+            "mongDoi": "(2, 4.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "waiting in front of the gate is free",
+              "vi": "đứng chờ trước cổng không mất giờ"
+            },
+            "goi": "run(fetch_many(p.get, [f\"c{n}\" for n in range(6)], 1, 1.5))[1]",
+            "truoc": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()\n",
+            "mongDoi": "{}",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "your own mistake stops everything",
+              "vi": "lỗi của chính bạn dừng tất cả"
+            },
+            "goi": "(kind, p.cancelled, seconds())",
+            "truoc": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()\ntry:\n    run(fetch_many(p.get, [\"bug\", \"slow\", \"slow2\"], 3, 99))\nexcept BaseException as e:\n    kind = type(e.exceptions[0] if isinstance(e, BaseExceptionGroup) else e).__name__\nP = p",
+            "mongDoi": "('KeyError', 1, 1.0)",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing to do",
+              "vi": "không có việc gì"
+            },
+            "goi": "(run(fetch_many(p.get, [], 3, 1)), p.running)",
+            "truoc": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()\n",
+            "mongDoi": "(({}, {}), 0)",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The clock before the gate: whoever stands at the end of the line is always “too slow”.|||Bấm giờ trước khi qua cổng: ai đứng cuối hàng cũng thành “too slow”."
+        },
+        {
+          "loi": "Packets of five with <code>gather</code>: one slow call keeps four places empty.|||Chia gói năm cái rồi <code>gather</code>: một cái chậm làm bốn chỗ để trống."
+        },
+        {
+          "loi": "<code>except Exception</code> in <code>one</code>: a typing mistake looks like a failed order.|||<code>except Exception</code> trong <code>one</code>: gõ sai tên biến mà trông như đơn hỏng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

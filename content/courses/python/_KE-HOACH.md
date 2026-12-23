@@ -31,7 +31,7 @@ Bối cảnh ví dụ xuyên suốt: công ty giao hàng giả tưởng "Sao Mai
 | Chương 9 | xong 23/12/2026 |
 | Chương 10 | xong 23/12/2026 |
 | Chương 11 | xong 23/12/2026 (dự án `rainlate`, mã chung ở `_rainlate.mjs`; không có quiz vì là chương dự án) |
-| Chương 12 và đề cuối khoá | chưa |
+| Chương 12 và đề cuối khoá | xong 23/12/2026 (dự án `codcheck` ở `_cod.mjs`, 50 test; lab 12.6 ở `_bao-cao-sang.mjs`; đề 40 câu) |
 
 ## Xem lại khi khoá xong
 

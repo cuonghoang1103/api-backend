@@ -2245,5 +2245,12 @@
    "$ uv sync -q\n$ uv run python differences.py\n[]\nCOD!B2: 200000 -> 150000\nCOD!C2: None -> short\nCOD!A3: None -> Chi\nCOD!B3: None -> 1\nsheet Notes is missing\nsheet Extra is new",
    "$ uv sync -q\n$ uv run python differences.py\n[]\nCOD!B2: 200000 -> 150000\nCOD!C2: None -> short\nCOD!A3: None -> Chi\nCOD!B3: None -> 1\nsheet Notes is missing\nsheet Extra is new"
   ]
+ },
+ "12-6-lab": {
+  "bam": "6a2c9786708256",
+  "ra": [
+   "$ python3 make_week.py\n28 files\n$ python3 morning.py in --day 2026-12-22; echo \"exit code $?\"\nMorning report for 2026-12-22\n\n     branch     orders  delivered no minutes       late      usual\n         HN         19         19          0      47.4%       8.5%\n         DN         18         16          1       0.0%      10.5%\n        HUE          0          0          0          -       8.6%\n\nwaiting for 2 days or more: 2\n  2026-12-19 SM-502 HN Binh\n  2026-12-20 SM-503 DN Chi\nto check: 3\n  no file from HUE\n  price list.csv: unknown name, not read\n  DN_2026-12-20.csv, line 18: SM-504;Dung;delivered;two hours\n\nsent\nexit code 1\n$ python3 morning.py in --day 2026-12-22\n…\n\nnothing new\n$ python3 -m pytest -q\n.............                                                            [100%]\n13 passed in …s",
+   "$ python3 make_week.py\n28 files\n$ python3 morning.py in --day 2026-12-22; echo \"exit code $?\"\nMorning report for 2026-12-22\n\n     branch     orders  delivered no minutes       late      usual\n         HN         19         19          0      47.4%       8.5%\n         DN         18         16          1       0.0%      10.5%\n        HUE          0          0          0          -       8.6%\n\nwaiting for 2 days or more: 2\n  2026-12-19 SM-502 HN Binh\n  2026-12-20 SM-503 DN Chi\nto check: 3\n  no file from HUE\n  price list.csv: unknown name, not read\n  DN_2026-12-20.csv, line 18: SM-504;Dung;delivered;two hours\n\nsent\nexit code 1\n$ python3 morning.py in --day 2026-12-22\n…\n\nnothing new\n$ python3 -m pytest -q\n.............                                                            [100%]\n13 passed in …s"
+  ]
  }
 }

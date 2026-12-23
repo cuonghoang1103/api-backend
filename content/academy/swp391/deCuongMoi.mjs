@@ -59,7 +59,7 @@ const S = {
   map: 'swp391-3-1b-association-mapping', ai7: 'swp391-3-1e-ai-mysql-schema', log: 'swp391-8-2-ai-usage-log', tuan: 'swp391-4-weekly-ai-usage-report', code: 'swp391-4-code-one-screen-mvc',
   theme: 'swp391-4-ui-themes-tds', git: 'swp391-1-4-git-client-commit-push', gop: 'swp391-4-2-code-review-integration', tpl3: 'swp391-5-2-system-test-template3', p9: 'swp391-5-4-ai-test-cases-prompt9',
   deploy: 'swp391-6-3-deploy-java-web-mailtrap', cuoi: 'swp391-7-2-report-presentation', chay: 'swp391-7-3-presentation-template-demo-qa', qa: 'swp391-p-6-cau-hoi-hoi-dong',
-  nhom: 'swp391-7-1-teamwork-ethics', track: 'swp391-4-project-tracking-workbook', ck1: 'swp391-milestone-1-checklist', detai: 'swp391-0-5-ngan-hang-de-tai', moi: 'swp391-0-9-de-cuong-moi',
+  nhom: 'swp391-7-1-teamwork-ethics', track: 'swp391-4-project-tracking-workbook', ck1: 'swp391-milestone-1-checklist', detai: 'swp391-0-5-ngan-hang-de-tai', moi: 'swp391-0-9-de-cuong-moi', tt: 'swp391-3-11-so-do-trang-thai',
 };
 const L = (k, chu) => link(S[k], chu);
 
@@ -73,7 +73,7 @@ export const checklistMoi = {
 <h3>☐ Design artifacts (50%)</h3>
 <ul>
 <li>☐ An ERD with at least <strong>8 entities</strong>: ${L('erd', '3.6 (ERD and normalisation)')}.</li>
-<li>☐ A valid state diagram: <a href="/courses/swe202c-introduction-to-software-engineering/learn?lessonSlug=swe202c-d4-2-state-machine">SWE202c 4.2 (state machine diagrams)</a>, and what the sample team left out, ${L('g5', 'S.5')}.</li>
+<li>☐ A valid state diagram: ${L('tt', '3.11 (drawing a state diagram from zero)')}, and what the sample team left out, ${L('g5', 'S.5')}.</li>
 <li>☐ A clear architecture: ${L('kt', '3.3 (MVC and layers)')}, written up in ${L('sds', '3.5 (the SDS)')}.</li>
 <li>☐ A consistent UI: ${L('proto', '2.3 (prototyping)')}, ${L('theme', '4.5 (UI themes)')}.</li>
 </ul>
@@ -91,7 +91,7 @@ export const checklistMoi = {
 <h3>☐ Bản thiết kế (50%)</h3>
 <ul>
 <li>☐ ERD từ <strong>8 thực thể</strong>: ${L('erd', '3.6 (ERD và chuẩn hoá)')}.</li>
-<li>☐ Sơ đồ trạng thái đúng: <a href="/courses/swe202c-introduction-to-software-engineering/learn?lessonSlug=swe202c-d4-2-state-machine">SWE202c 4.2 (sơ đồ máy trạng thái)</a>, và chỗ nhóm mẫu bỏ sót, ${L('g5', 'S.5')}.</li>
+<li>☐ Sơ đồ trạng thái đúng: ${L('tt', '3.11 (vẽ sơ đồ trạng thái từ số 0)')}, và chỗ nhóm mẫu bỏ sót, ${L('g5', 'S.5')}.</li>
 <li>☐ Kiến trúc rõ ràng: ${L('kt', '3.3 (MVC và phân tầng)')}, viết thành tài liệu ở ${L('sds', '3.5 (SDS)')}.</li>
 <li>☐ Giao diện nhất quán: ${L('proto', '2.3 (prototype)')}, ${L('theme', '4.5 (UI theme)')}.</li>
 </ul>
@@ -100,6 +100,12 @@ export const checklistMoi = {
 <li>☐ Từ <strong>6 nhật ký dùng AI</strong>: ${L('log', '8.2 (nhật ký AI mẫu)')}.</li>
 <li>☐ <strong>4 báo cáo tuần</strong> kèm bằng chứng: ${L('tuan', '4.7 (báo cáo tuần)')}. Mốc này ở tuần 3, nên hãy hỏi giảng viên tính bốn báo cáo nào.</li>
 </ul>`,
+};
+
+/** Hộp đính chính ở đầu bài có video nói theo slide như thể đó là bản duy nhất. `muc` = [[mốc giờ, video nói, đúng là], …]. */
+export const dinhChinh = {
+  en: (muc) => `<div class="callout warn"><p>⚠️ <strong>Video correction.</strong> The video (in Vietnamese) has not been re-recorded yet. The text of this lesson is already right; trust it where the two differ.</p><ul>${muc.map(([t, a, b]) => `<li><strong>At ${t}</strong>, the video says: ${a}<br><strong>Correct:</strong> ${b}</li>`).join('')}</ul></div>`,
+  vi: (muc) => `<div class="callout warn"><p>⚠️ <strong>Đính chính video.</strong> Video chưa được dựng lại. Phần chữ của bài đã đúng; chỗ nào hai bên khác nhau thì tin phần chữ.</p><ul>${muc.map(([t, a, b]) => `<li><strong>Phút ${t}</strong>, video nói: ${a}<br><strong>Đúng là:</strong> ${b}</li>`).join('')}</ul></div>`,
 };
 
 /** Câu nhắc ngắn cho các bài viết theo slide giảng viên. */

@@ -18,7 +18,7 @@
  * PRIVACY: no student names, IDs, e-mails or usernames (the template and G5 files contain real ones).
  */
 import { walk, walkHead, bi, books } from './_slides.mjs';
-import { bangSoSanh, nhac, L09 } from './deCuongMoi.mjs';
+import { bangSoSanh, dinhChinh, nhac, L09 } from './deCuongMoi.mjs';
 
 const S = 'g-subject';
 const T = 'g-student';
@@ -33,6 +33,7 @@ const L01 = {
   content: [
     bi(`<span class="eyebrow">Section 0 · Lesson 0.1 · Subject Guides slides 1–3</span>
 <h2>About SWP391 — one web system, built in three iterations</h2>
+${dinhChinh.en([['5:18 · 5:25', '"milestone 1 is requirements" is a misunderstanding from an old version of this course.', 'it is one of two plans in use. The syllabus of 04/09/2026 grades milestone 1 in week 3 on requirements and design; the lecturer\'s slides give all three iterations the same shape.']])}
 <p><strong>Ask your class teacher first which plan your class follows</strong>: the lecturer's slides, taught in this lesson, or the FLM syllabus of 04/09/2026, compared below.</p>
 <p class="lead">SWP391 is a <strong>project course</strong>, not a lecture course. A team of 4–5 builds <strong>one web system</strong> (the teacher recommends a <em>management system</em>) and delivers it in <strong>three iterations</strong>. In every iteration each member takes his or her own 3–4 screens from requirement to working full-stack code.</p>
 <div class="callout"><strong>After this lesson you can:</strong>
@@ -59,6 +60,7 @@ ${bangSoSanh.en}
 <p>If your class follows the syllabus, go on to <a href="/courses/software-development-project/learn?lessonSlug=swp391-0-9-de-cuong-moi">lesson 0.9, Starting SWP391 under the new syllabus</a>.</p>`,
     `<span class="eyebrow">Mục 0 · Bài 0.1 · Subject Guides slide 1–3</span>
 <h2>Giới thiệu SWP391 — một hệ thống web, làm trong ba iteration</h2>
+${dinhChinh.vi([['5:18 · 5:25', '"milestone một là yêu cầu" là chỗ bản cũ của khoá học hiểu sai.', 'đó là một trong hai cách tổ chức đang dùng. Đề cương ngày 04/09/2026 chấm mốc 1 ở tuần 3 theo yêu cầu và thiết kế; còn slide giảng viên cho cả ba iteration cùng một hình dạng.']])}
 <p><strong>Việc đầu tiên: hỏi giảng viên lớp bạn theo bản nào</strong>, slide của giảng viên (dạy trong bài này) hay đề cương FLM ngày 04/09/2026 (so sánh bên dưới).</p>
 <p class="lead">SWP391 là <strong>môn đồ án</strong>, không phải môn lý thuyết. Nhóm 4–5 người xây <strong>một hệ thống web</strong> (thầy/cô khuyên chọn <em>hệ thống quản lý</em>) và bàn giao trong <strong>ba iteration</strong>. Ở mỗi iteration, từng thành viên tự đưa 3–4 màn hình của mình đi từ yêu cầu tới code full-stack chạy được.</p>
 <div class="callout"><strong>Học xong bài này bạn có thể:</strong>

@@ -16,11 +16,13 @@
  *                                                       g-design 36–55
  *   3.5 Filling the SDS — worked "Apply job" design     t-sds 1–9
  *   … database-design lessons from ch3db.mjs …
+ *   3.11 Drawing a state diagram from zero (reading)     ./soDoTrangThai.mjs
  *   Quiz 3 (system + database design)                    slug swp391-quiz-3 (kept)
  * The section title is kept EXACT (it is the anchor), so lesson order inside is free.
  */
 import { walk, walkHead, bi, books } from './_slides.mjs';
 import db from './ch3db.mjs';
+import { L311 } from './soDoTrangThai.mjs';
 
 const G = 'g-design';
 const S = 't-sds';
@@ -2452,5 +2454,5 @@ const QUIZ = {
 export default {
   title: 'Chapter 3 — System & database design|||Chương 3 — Thiết kế hệ thống & cơ sở dữ liệu',
   description: 'Thiết kế hệ thống theo phương pháp COMET (Slide3) và thiết kế CSDL (Slide4), viết tài liệu SDS — làm lại cho các màn hình của mỗi thành viên trong từng iteration.',
-  lessons: [L31, L32, L33, L34, L35, ...db.lessons, QUIZ],
+  lessons: [L31, L32, L33, L34, L35, ...db.lessons, L311, QUIZ],
 };

@@ -10,6 +10,7 @@ import { docOffice } from '../services/agent/docOffice.js';
 import { chiaDong, parseRawText, timEmail } from '../services/cv/import.service.js';
 import { donDong } from '../services/cv/tachMuc.js';
 import { markdownToHtml, titleFromMarkdown } from '../services/ghiNhanhNoiDung.js';
+import { slideTrongBai } from '../services/courseTutor.cauMau.js';
 import { goiYWhisper } from '../services/ielts/chamNoiNhatThuan.js';
 import { tachTu } from '../services/interview/khopY.js';
 import { detectInjection } from '../services/interview/scoring.js';
@@ -183,4 +184,10 @@ test('og:title có dấu lớn hơn, bé hơn; link có ngoặc trong địa ch�
   do_('plainText', plainText, ['[a](', '](', '(', '[a](b(', '![', '[a](b()'], 20_000); do_('excerptOf', (s) => excerptOf(s), ['[a](', '](', '(', '[a](b(', '[a](b()'], 20_000);
   for (const f of [layYoutubeId, maYouTube, parseYoutubeId]) do_(f.name, f, ['youtube.com/watch?', 'youtube.com/watch?a&', 'youtu.be/', 'v='], 200_000);
   assert.deepEqual(parseStateValues('Pending or\nApproved'), ['Pending', 'Approved']);
+});
+
+test('đọc slide trong bài (HTML 2 MB): chuỗi thẻ mở lặp lại; chú thích và ảnh thường đọc đúng', () => {
+  do_('slideTrongBai', slideTrongBai, ['<p class="chu-thich">', '<p class="chu-thich"><strong>', '<p class="chu-thich"><strong>A</strong> slide 1/2 ', '<img ', '<img alt="', '<img alt="A slide 1:" ', '<img alt="A slide 1:"> <p class="chu-thich"><span class="ml-en">', '<strong>', ' '], 2 * MB, '', 400);
+  const b = '<img src="x" alt="ACC &amp; B slide 3: Tài sản > nợ"> <p class="chu-thich"><span class="ml-en">📑 <strong>ACC &amp; B</strong> · slide 3/40 — Assets</span><span class="ml-vi">📑 <strong>ACC &amp; B</strong> · slide 3/40 — Tài sản</span></p><p class="chu-thich">không phải slide</p>';
+  const x = slideTrongBai(b).get('ACC & B#3'); assert.deepEqual([x?.ten[0], x?.ten.includes('Assets'), x?.so], ['Tài sản > nợ', true, 3]);
 });

@@ -10,6 +10,7 @@
  */
 import { createHash } from 'node:crypto';
 import { giaiMaThucThe } from '../utils/boTheHtml.js';
+import { RE_THE } from '../utils/chuTuyenTinh.js';
 import { boNgonNguKhac, type SlideHoi } from './courseTutor.context.js';
 import { khoaCacheDoan, laTrackRieng, moc, type DoanHoi, type PhanVideo, type TrackVideo } from './video/phuDeRieng.js';
 
@@ -58,7 +59,20 @@ export const cauSlide = (s: { bo: string; so: number; tong?: number; ten?: strin
   + 'ý chính là gì, vì sao nó quan trọng, và một ví dụ dễ hiểu.';
 
 export const chuan = (s: string) => giaiMaThucThe(s).normalize('NFC').replace(/\s+/g, ' ').replace(/\p{C}/gu, '').trim();
-const donTen = (s: string) => chuan(s.replace(/<[^>]+>/g, ' '));
+const donTen = (s: string) => chuan(s.replace(RE_THE, ' '));
+
+/**
+ * Đọc phần chữ từ `tu` tới `kim` gần nhất (không gồm `kim`), hoặc `null` khi không có hay dài quá mọi chú thích thật. Vị trí của mỗi `kim`
+ * được nhớ lại, nên hỏi liên tiếp theo chiều tăng của `tu` vẫn chỉ quét cả bài một lượt.
+ */
+function catDoan(s: string, tran = 5000): (tu: number, kim: string) => string | null {
+  const thap = s.toLowerCase().length === s.length ? s.toLowerCase() : s; const nho = new Map<string, { tu: number; o: number }>();
+  return (tu, kim) => {
+    let n = nho.get(kim);
+    if (!n || tu < n.tu || (n.o >= 0 && n.o < tu)) { n = { tu, o: thap.indexOf(kim, tu) }; nho.set(kim, n); }
+    return n.o < 0 || n.o - tu > tran ? null : s.slice(tu, n.o);
+  };
+}
 
 /** Để SO câu: bỏ hết khoảng trắng và cặp ngoặc tên rỗng. Tên slide rút từ PowerPoint hay kẹp ký hiệu gạch đầu dòng của font riêng. */
 const deSo = (s: string) => chuan(s).replace(/ /g, '').replace('(“”)', '');
@@ -83,13 +97,29 @@ export function slideTrongBai(html: string | null | undefined): Map<string, Slid
     const ten = donTen(tenTho);
     if (ten && !x.ten.includes(ten)) x.ten.push(ten);
   };
-  for (const m of s.matchAll(/<p class="chu-thich">(?:(?!<\/p>)[\s\S])*?<strong>([^<]+)<\/strong>(?:(?!<\/p>)[\s\S])*?slide\s+(\d+)\s*\/\s*(\d+)\s*(?:—|-|–)?\s*([^<]*)<\/p>/gi)) them(m[1], Number(m[2]), Number(m[3]), m[4]);
-  for (const m of s.matchAll(/<img[^>]*\balt="([^"]*?)\s+slide\s+(\d+)\s*:\s*([^"]*)"/gi)) them(m[1], Number(m[2]), 0, m[3]);
-  // Chú thích hai thứ tiếng viết bằng span: tên tiếng Anh chỉ nằm ở đây (alt trong CSDL là bản tiếng Việt).
-  for (const m of s.matchAll(/<img[^>]*\balt="([^"]*?)\s+slide\s+(\d+)\s*:[^"]*"[^>]*>\s*<p class="chu-thich"><span class="ml-en">((?:(?!<\/span>)[\s\S])*)<\/span>/gi)) {
-    const i = m[3].indexOf(' — ');
-    if (i >= 0) them(m[1], Number(m[2]), 0, m[3].slice(i + 3));
+  const cat = catDoan(s);
+  for (const m of s.matchAll(/<p class="chu-thich">/gi)) {
+    const trong = cat(m.index + m[0].length, '</p>');
+    const manh = trong && /<strong>([^<]+)<\/strong>/i.exec(trong);
+    if (!manh) continue;
+    const cuoi = trong.slice(Math.max(trong.lastIndexOf('<'), manh.index + manh[0].length)); // "… slide 3/40 — Tên" luôn nằm sau thẻ cuối cùng
+    const v = /slide\s+(\d+)\s*\/\s*(\d+)\s*(?:—|-|–)?\s*/i.exec(cuoi);
+    if (v) them(manh[1], Number(v[1]), Number(v[2]), cuoi.slice(v.index + v[0].length));
   }
+  const tiengAnh: [string, number, string][] = [];
+  for (const m of s.matchAll(/<img/gi)) {
+    const dau = cat(m.index, '>'); if (!dau) continue;
+    const a = /^[\s\S]*\balt="/i.exec(dau); if (!a) continue;
+    const tu = m.index + a[0].length; const alt = cat(tu, '"'); if (alt == null) continue;
+    const v = /(?<!\s)\s+slide\s+(\d+)\s*:\s*/i.exec(alt); if (!v) continue;
+    const bo = alt.slice(0, v.index); them(bo, Number(v[1]), 0, alt.slice(v.index + v[0].length));
+    // Chú thích hai thứ tiếng viết bằng span: tên tiếng Anh chỉ nằm ở đây (alt trong CSDL là bản tiếng Việt).
+    const het = cat(tu + alt.length + 1, '>'); if (het == null) continue;
+    const sau = tu + alt.length + 1 + het.length + 1; const mo = /^\s*<p class="chu-thich"><span class="ml-en">/i.exec(s.slice(sau, sau + 200)); if (!mo) continue;
+    const chu = cat(sau + mo[0].length, '</span>'); const k = chu?.indexOf(' — ') ?? -1;
+    if (chu && k >= 0) tiengAnh.push([bo, Number(v[1]), chu.slice(k + 3)]);
+  }
+  for (const [bo, so, ten] of tiengAnh) them(bo, so, 0, ten); // sau cùng: tên tiếng Việt đứng trước trong danh sách
   return ra;
 }
 

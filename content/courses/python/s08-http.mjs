@@ -204,18 +204,18 @@ get(httpx.Client(), "http://127.0.0.1:1/")
 ` }, an: ['partner.py'], lenh: 'python3 trouble.py' }),
     hinh(`
 httpx.HTTPError
- +-- HTTPStatusError        an answer: 4xx, 5xx   (only from raise_for_status)
+ +-- HTTPStatusError        an answer, not 2xx   (only from raise_for_status)
  +-- TransportError         there is none
       +-- TimeoutException   waited too long
       +-- NetworkError       connection refused, broken off, name not found
 `, `
 httpx.HTTPError
- +-- HTTPStatusError        có trả lời: 4xx, 5xx  (chỉ do raise_for_status)
+ +-- HTTPStatusError        có trả lời, khác 2xx  (chỉ do raise_for_status)
  +-- TransportError         không có trả lời
       +-- TimeoutException   chờ quá lâu
       +-- NetworkError       bị từ chối, đứt giữa chừng, không tìm ra tên máy
 `),
-    p('(`partner.py` is the file from Lesson 8.1, here and below.) `raise_for_status()` turns 4xx and 5xx into an exception and otherwise gives the answer back, so it can stand in the middle of the line. Without it a 500 walks on as if it were data.', '(`partner.py` là tệp ở Bài 8.1, ở đây và cả phần sau.) `raise_for_status()` biến 4xx và 5xx thành ngoại lệ, còn lại thì trả về chính câu trả lời, nên viết được ngay giữa dòng. Không có nó thì một mã 500 cứ thế đi tiếp như thể là dữ liệu.'),
+    p('(`partner.py` is the file from Lesson 8.1, here and below.) `raise_for_status()` turns everything that is not 2xx into an exception (4xx, 5xx, and also a redirect that was not followed) and otherwise gives the answer back, so it can stand in the middle of the line. Without it a 500 walks on as if it were data.', '(`partner.py` là tệp ở Bài 8.1, ở đây và cả phần sau.) `raise_for_status()` biến mọi mã không phải 2xx thành ngoại lệ (4xx, 5xx, và cả chuyển hướng chưa được đi theo), còn lại thì trả về chính câu trả lời, nên viết được ngay giữa dòng. Không có nó thì một mã 500 cứ thế đi tiếp như thể là dữ liệu.'),
     h('2. A decorator is a function around a function', '2. Decorator là một hàm bọc quanh một hàm'),
     chay({ id: '8-2-decorator', tep: { 'wrap.py': `
 import functools
@@ -267,6 +267,7 @@ with partner() as url, httpx.Client(base_url=url) as client:
 ` }, an: ['partner.py'], lenh: 'python3 use.py' }),
     bang([['What happened', 'Chuyện gì xảy ra'], ['Again?', 'Thử lại?'], ['Because', 'Vì']], [['no connection, time limit, 502, 503, 504', 'không kết nối được, hết giờ, 502, 503, 504'], ['yes', 'có'], ['may be over in a moment', 'lát nữa có thể hết']], ['429', ['yes, after `Retry-After`', 'có, sau `Retry-After`'], ['the server asks you to wait', 'máy chủ bảo bạn chờ']], ['400, 404, 422', ['no', 'không'], ['the same question gets the same answer', 'hỏi y như cũ thì trả lời y như cũ']], ['401, 403', ['no', 'không'], ['the account could be locked', 'coi chừng khoá tài khoản']], [['`POST` without a key against duplicates', '`POST` không có khoá chống trùng'], ['no', 'không'], ['perhaps it was booked, and only the answer was lost', 'có thể đã ghi rồi, chỉ mất câu trả lời']]),
     ul(['**Backoff with jitter**: 0.5, 1, 2, 4 … seconds, each multiplied by chance between a half and one. Without chance, 50 programs come back in the same millisecond.', '**Lùi dần có nhiễu**: 0,5, 1, 2, 4 … giây, mỗi lần nhân với một số ngẫu nhiên từ một nửa tới một. Không có phần ngẫu nhiên thì 50 chương trình quay lại đúng cùng một mili giây.'],
+      ['`Retry-After` may also contain a date instead of seconds. The function then falls back to its own backoff; that is good enough for most partners.', '`Retry-After` cũng có thể chứa một ngày giờ thay vì số giây. Khi đó hàm dùng cách lùi dần của mình; với phần lớn đối tác thì vậy là đủ.'],
       ['The last error is raised, not swallowed: the caller learns that it did not work.', 'Lỗi cuối cùng được ném ra, không nuốt: nơi gọi biết là không thành.'],
       ['`sleep` is a parameter: tests do not wait (Lesson 7.4).', '`sleep` là một tham số: test không phải chờ (Bài 7.4).'],
       ['`tenacity` and `stamina` are finished libraries for this. After writing your own you know which of their settings matter.', '`tenacity` và `stamina` là thư viện làm sẵn việc này. Tự viết một lần rồi thì bạn biết thiết lập nào của chúng là quan trọng.']),

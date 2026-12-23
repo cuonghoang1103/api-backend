@@ -1,21 +1,28 @@
 /* Lớp mùa của giao diện mới. z 38: trên nội dung, dưới thanh trên (40), menu, hộp thoại. */
 .goc { position: fixed; inset: 0; z-index: 38; overflow: hidden; pointer-events: none; contain: layout style paint; }
 .canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Lời nhắc khi tuyết phủ dày */
+.nhac { position: absolute; left: 50%; bottom: calc(var(--day) + 34px); transform: translateX(-50%); max-width: calc(100vw - 40px); padding: 9px 16px; border-radius: 10px; font-size: 14px; line-height: 1.4; text-align: center; color: #1d3358; background: rgba(255, 255, 255, 0.92); box-shadow: 0 2px 10px rgba(40, 70, 130, 0.25); animation: hienNhac 0.9s ease both; }
+@keyframes hienNhac { from { opacity: 0; } }
 /* Sương: hai quầng mờ ở góc dưới, trôi chậm */
 .suong i { position: absolute; bottom: -22vmin; width: 74vmin; height: 46vmin; border-radius: 50%; opacity: 0.5; background: radial-gradient(closest-side, rgba(190, 212, 246, 0.6), transparent); animation: troi 19s ease-in-out infinite alternate; }
 .suong i:nth-child(1) { left: -30vmin; } .suong i:nth-child(2) { right: -30vmin; animation-duration: 24s; animation-direction: alternate-reverse; }
 :global(html.theme-dark) .suong i { opacity: 0.32; background: radial-gradient(closest-side, rgba(150, 185, 245, 0.5), transparent); }
 @keyframes troi { to { transform: translate3d(7vmin, -3vmin, 0) scale(1.12); } }
 
-/* Dây đèn dưới thanh trên: mỗi bóng một nhịp võng, bốn màu, nháy lệch pha */
+/* Dây đèn dưới thanh trên: mỗi bóng một nhịp võng, bốn màu. Một hàng đèn mờ làm nền, ba hàng sáng chồng lên nháy lệch pha:
+   chỉ ba lớp chuyển động thay vì bốn mươi (trước đó riêng dây đèn tốn 8% CPU khi trang đứng yên). */
 .den { position: absolute; top: calc(var(--thanh) - 1px); left: 0; right: 0; height: 26px; display: flex; overflow: hidden; }
 .den i { position: relative; flex: 0 0 46px; height: 15px; border: solid #2f6b46; border-width: 0 0 2px; border-radius: 0 0 50% 50% / 0 0 100% 100%; margin-top: -4px; }
 :global(html.theme-dark) .den i { border-color: #4f8f68; }
 .den i::before { content: ''; position: absolute; left: calc(50% - 3px); bottom: -5px; width: 6px; height: 5px; border-radius: 1px; background: #3b5145; }
-.den i::after { content: ''; position: absolute; left: calc(50% - 4.5px); bottom: -14px; width: 9px; height: 11px; border-radius: 45% 45% 50% 50% / 35% 35% 65% 65%; background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--m) 45%); box-shadow: 0 0 9px 2px var(--m); animation: nhay 2.4s ease-in-out infinite; }
+.den i::after { content: ''; position: absolute; left: calc(50% - 4.5px); bottom: -14px; width: 9px; height: 11px; border-radius: 45% 45% 50% 50% / 35% 35% 65% 65%; background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--m) 45%); box-shadow: 0 0 9px 2px var(--m); }
 .den i:nth-child(4n + 1) { --m: #ff4d57; } .den i:nth-child(4n + 2) { --m: #ffc233; } .den i:nth-child(4n + 3) { --m: #2fd07c; } .den i:nth-child(4n) { --m: #4aa8ff; }
-.den i:nth-child(3n + 1)::after { animation-delay: -0.8s; } .den i:nth-child(3n + 2)::after { animation-delay: -1.6s; }
-@keyframes nhay { 0%, 38%, 100% { opacity: 1; } 62%, 78% { opacity: 0.35; } }
+.den:not([data-sang]) i::after { opacity: 0.4; box-shadow: none; }
+.den[data-sang] { animation: nhay 2.4s ease-in-out infinite; will-change: opacity; } .den[data-sang] i { border-color: transparent !important; } .den[data-sang] i::before { opacity: 0; } .den[data-sang] i::after { visibility: hidden; }
+.den[data-sang='1'] i:nth-child(3n + 1)::after, .den[data-sang='2'] i:nth-child(3n + 2)::after, .den[data-sang='3'] i:nth-child(3n)::after { visibility: visible; }
+.den[data-sang='1'] { animation-delay: -0.8s; } .den[data-sang='2'] { animation-delay: -1.6s; }
+@keyframes nhay { 0%, 38%, 100% { opacity: 1; } 62%, 78% { opacity: 0; } }
 
 /* Gấu tuyết ở góc trái dưới, trên mọi thanh cố định ở đáy */
 .gau { position: absolute; left: 14px; bottom: calc(var(--day) + 10px); display: flex; align-items: flex-end; flex-direction: column; }
@@ -27,6 +34,9 @@
 .nut button:hover, .nut button[aria-pressed='true'] { color: var(--accent-color); border-color: var(--accent-color); }
 .nut button:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 
+/* Trang chat có ô tài khoản ở góc trái dưới ⇒ gấu sang phải */
+.gau[data-phai] { left: auto; right: 14px; }
+
 /* Điện thoại: hai nút chỉ hiện sau khi chạm vào gấu */
 .gauNut { display: block; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; border-radius: 10px; }
 .gauNut:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
@@ -37,10 +47,10 @@
 @keyframes nhap { from { transform: translateY(-5px) rotate(-1.5deg); } to { transform: translateY(5px) rotate(1deg); } }
 
 @media (max-width: 699px) {
-  .gau { transition: transform 0.35s ease; } .gau[data-xuong] { transform: translateX(-80px); visibility: hidden; transition: transform 0.35s ease, visibility 0s 0.35s; }
-  .gauHinh { width: 48px; } .gau { left: 8px; bottom: calc(var(--day) + 6px); } .nut { display: none; flex-direction: column; } .nut[data-mo] { display: flex; } .nut button { width: 40px; height: 40px; }
+  .gau { transition: transform 0.35s ease; } .gau[data-xuong] { transform: translateX(-80px); visibility: hidden; transition: transform 0.35s ease, visibility 0s 0.35s; } .gau[data-phai][data-xuong] { transform: translateX(80px); }
+  .gauHinh { width: 48px; } .gau { left: 8px; bottom: calc(var(--day) + 6px); } .gau[data-phai] { right: 8px; } .gau[data-cao] { bottom: calc(var(--day) + 74px); } .nut { display: none; flex-direction: column; } .nut[data-mo] { display: flex; } .nut button { width: 40px; height: 40px; }
   .den i { flex-basis: 34px; height: 11px; } .den i::after { width: 7px; height: 8px; left: calc(50% - 3.5px); bottom: -10px; box-shadow: 0 0 6px 1px var(--m); } .den i::before { width: 5px; left: calc(50% - 2.5px); height: 4px; bottom: -3px; } .den { height: 18px; } .xeHinh { width: 118px; } .xe { top: calc(var(--thanh) + 12px); } .xe { animation-duration: 10s; }
 }
 .goc[data-che-do='yen'] * { animation: none !important; }
-.goc[data-che-do='cham'] .den i::after, .goc[data-che-do='cham'] .gauHinh { animation: none; }
+.goc[data-che-do='cham'] .den, .goc[data-che-do='cham'] .gauHinh { animation: none; }
 @media print { .goc { display: none; } }

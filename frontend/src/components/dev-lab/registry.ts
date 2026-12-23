@@ -41,6 +41,13 @@ export const DEV_LABS: Record<string, LabDef> = {
     presets: ['alias', 'rebind', 'function', 'copy'],
     load: () => import('./PyRefSim'),
   },
+  enter: {
+    en: 'You press Enter: what happens?', vi: 'Bấm Enter thì chuyện gì xảy ra?', chapterEn: 'Terminal', chapterVi: 'Terminal',
+    descEn: 'Follow one command from the terminal to the shell, the kernel, the program and back. Try a star, a typo, a file you may not read, two kinds of quotes and a pipe.',
+    descVi: 'Theo một lệnh đi từ terminal qua shell, kernel, chương trình rồi quay về. Thử dấu sao, gõ sai tên, tệp không được đọc, hai loại dấu nháy và ống dẫn.',
+    presets: ['glob', 'typo', 'denied', 'quotes', 'pipe'],
+    load: () => import('./EnterSim'),
+  },
   join: {
     en: 'JOIN and GROUP BY, row by row', vi: 'JOIN và GROUP BY, từng dòng một', chapterEn: 'SQL', chapterVi: 'SQL',
     descEn: 'Compare one pair of rows at a time: matches, rows without a match, NULL keys, rows multiplied by duplicate keys, then the groups filling up.',

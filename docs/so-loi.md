@@ -12,6 +12,13 @@
 - **Ảnh hưởng:** chỉ bộ kiểm và chữ tiêu đề khối slide; nội dung bài không lệch.
 - **Bài học:** đổi hình dạng nội dung bài thì chạy mọi bộ kiểm đọc nội dung đó, và sửa phép so cho đúng hình mới chứ đừng nới nó.
 
+### 23/12/2026 — Deploy — dựng ảnh web ăn 23 GB, máy nhà treo hai lần (KIEURIENG2312)
+- **Triệu chứng:** lượt mười lăm đang dựng thì máy nhà hết RAM, dockerd chết, ssh không vào được 10 phút; đường GitHub (16 GB) quá 30 phút không xong.
+- **Nguyên nhân:** `next build` kiểm kiểu trong một tiến trình con lúc tiến trình webpack còn giữ 8,5 GB. Trần heap 16 GB cho MỖI tiến trình nên cộng lại vượt 31 GB. Mã càng nhiều càng gần vực, lượt mười ba đã chậm gấp đôi ở đúng bước này.
+- **Cách sửa:** `NEXT_KIEU_RIENG=1` tắt kiểm kiểu trong `next build`; `frontend/Dockerfile` chạy `tsc` riêng ngay sau đó. Máy nhà có thêm lính canh huỷ bản dựng khi RAM còn dưới 3 GB.
+- **Ảnh hưởng:** lên web trễ hơn một giờ, web đang chạy không bị gì.
+- **Bài học:** đọc log theo từng bước rồi mới đoán. Lúc đầu đổ cho trình soạn mã mới, trong khi bước biên dịch vẫn đúng bằng lượt trước.
+
 ### 23/12/2026 — Web (Bảng học) — tám khoá mới nằm ở nhóm "chưa xếp" (BANGHOC2312)
 - **Triệu chứng:** /bang-hoc gom Kubernetes CKA, Azure DevOps, Jenkins & GitLab CI, AWS DevOps Pro… vào "Khoá mới chưa xếp".
 - **Nguyên nhân:** `src/config/bangHoc.test.ts` bắt đúng lỗi này nhưng không nằm trong `npm test`, nên không ai thấy nó đỏ.
@@ -92,6 +99,13 @@
 
 
 
+### 23/12/2026 — Hiệu ứng mùa — dây đèn Noel ăn CPU lúc trang đứng yên, gấu che ô tài khoản ở trang chat (TUYETQUET2312)
+- **Triệu chứng:** trang chat không ai động tới vẫn tốn 13,9% luồng chính; ở góc trái dưới trang chat, gấu tuyết nằm đè lên ô tài khoản và nhận mất cú bấm.
+- **Nguyên nhân:** 40 bóng đèn là 40 hoạt ảnh `opacity` riêng trên `::after`, mỗi khung phải tính lại kiểu; gấu đặt cố định ở góc trái cho mọi trang.
+- **Cách sửa:** một hàng đèn mờ đứng yên cộng ba hàng sáng nháy cả hàng (`muaV2.module.css`), còn 6,8%; ở `/chat` gấu sang phải. Vòng lặp canvas vẽ 30 khung/giây khi đứng yên, 4 khung/giây khi tuyết đã phủ kín.
+- **Ảnh hưởng:** mọi trang có hiệu ứng Noel từ lượt mười lăm.
+- **Bài học:** đo CPU lúc trang ĐỨNG YÊN chứ không chỉ đo khung hình; vật nổi có nút bấm thì phải thử ở trang có thanh bên.
+
 ### 23/12/2026 — Trang nhạc — nhạc nền tải sẵn lẫn vào thư viện của chủ máy (NHACNEN2312)
 - **Triệu chứng:** 56 bài giấy phép mở (mưa, giông, Chopin) nằm giữa "Tất cả bài hát", vào cả số bài, phát ngẫu nhiên, lịch sử và danh sách hay nghe.
 - **Nguyên nhân:** script nhập ghi chúng với `category = NORMAL` như bài thường; không truy vấn nào nhìn `ma_nguon`.
@@ -168,6 +182,13 @@
 - **Cách sửa:** hàm chung `baiDocTheoNgu` có test; chân khung cho xuống dòng; phép dò số không bắt đầu giữa một từ.
 - **Ảnh hưởng:** chỉ bản tiếng Anh và hai cỡ màn hình đó.
 - **Bài học:** thêm trường ở API thì mở trang thật có dữ liệu thật ở trường đó; trường chưa có dữ liệu thì chưa được coi là đã nối.
+
+### 23/12/2026 — Khoá Python Chương 11 — kết luận về một công ty từ số liệu bịa, và câu "có khác biệt" khi chỉ là tình cờ (PYTHONCH112312)
+- **Triệu chứng:** bài 11.3 viết "Quản lý nói đúng" từ bảng tính trên số giao hàng bịa; lời giải `sentence` báo "trễ hơn vào ngày mưa" ở 42 tới 70% số thành phố dù mưa không ảnh hưởng gì (3 ngày mỗi bên, ngưỡng 2 điểm). Mã `rainlate` còn: tên tệp đệm thiếu toạ độ, câu trả lời nén hỏng làm sập cả lô, `1.000` đơn đọc thành 1, đơn ngoài khoảng ngày bị bỏ im lặng.
+- **Nguyên nhân:** `s11-du-an.mjs`, `_rainlate.mjs`: lời văn quên nguồn số liệu; ngưỡng tự chọn mà chưa thử trên dữ liệu không có ảnh hưởng; bắt `TransportError` trong khi `DecodingError` là nhánh khác của `RequestError`.
+- **Cách sửa:** nhắc số liệu bịa ngay tại bảng và trong README, ghi rõ mưa là số mô hình; thêm mục "bao nhiêu phần là tình cờ" có mô phỏng chạy thật và phép thử hoán vị do người học viết (báo giả 9/200); vá mã, thêm 8 test (41 test).
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** luật nào đưa ra kết luận thì phải chạy thử trên dữ liệu bịa KHÔNG có gì để tìm, rồi đếm số lần nó vẫn kết luận.
 
 ### 23/12/2026 — Khoá Python Chương 10 — khoá ngoại không được kiểm, ngày hỏng vẫn vào doanh thu, pandas đoán ngược ngày tháng (PYTHONCH102312)
 - **Triệu chứng:** làm theo bài 10.5 (`autocommit=False` rồi `PRAGMA foreign_keys = ON`) thì đơn của khách không tồn tại vẫn được nhận; lab 10.6 cộng cả dòng có ngày không đọc được và báo lệch oan khi tỉ lệ rơi đúng .x5; `load_month` của 10.2 đọc `03/12/2026` thành 12 tháng 3; `Seen.has()` giữ khoá đọc làm chương trình khác không ghi được; `pg.py` tự thử nối PostgreSQL mặc định của máy.

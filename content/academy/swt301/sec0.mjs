@@ -771,7 +771,7 @@ const L05 = {
 </ul>
 <p class="meo">🧠 <strong>Mẹo nhớ:</strong> bản thân MoSCoW là một kỹ thuật ưu tiên — bạn sẽ gặp lại khi làm yêu cầu và rủi ro.</p>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — using the tips on a real FE question</h3>
+    bi(`<h3>Worked example — using the tips on a real FE question</h3>
 <p><strong>Q.</strong> "Which of the following will be the best definition for Testing?" (FE paper 1, question 1)</p>
 <ul>
 <li><strong>a)</strong> the purpose is to demonstrate that the program works</li>

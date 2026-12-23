@@ -575,7 +575,7 @@ const L91 = {
 <li><strong>Giúp tìm cách tự cải thiện</strong> — slide thêm vào; cầu nối sang retrospective.</li>
 </ol>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — which value, which principle?</h3>
+    bi(`<h3>Worked example — which value, which principle?</h3>
 <p>For each situation, name the Manifesto value or principle it follows (✔) or violates (✘).</p>
 <table>
 <thead><tr><th>#</th><th>Situation</th><th>Answer</th></tr></thead>
@@ -1319,7 +1319,7 @@ const L92 = {
 </ul>
 <p>Ngược lại, trong Scrum timebox sprint là bắt buộc và sprint backlog cố định trong suốt sprint. Nhiều đội trộn cả hai ("Scrumban").</p>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — a full test column on a Kanban board</h3>
+    bi(`<h3>Worked example — a full test column on a Kanban board</h3>
 <p>A team's board has the WIP limits <em>Build 3 · Test 2 · Done ∞</em>. Right now <em>Test</em> holds 2 stories (full), and developer Minh finishes a third story in <em>Build</em>. What should happen?</p>
 <ol>
 <li><strong>Minh may not push the card into Test</strong> — the Test station is at its limit (2/2). In Kanban the downstream station <em>pulls</em> when it has capacity.</li>
@@ -1855,7 +1855,7 @@ const L93 = {
 <ul>
 <li><strong>Slide pptx 58 — "CI Activities (Automated &amp; Daily)"</strong>. Một bản cũ bị ẩn của slide bạn đã thấy ở slide hiển thị số 58 (pptx 59): cùng tiêu đề, không còn nội dung chữ và không có ghi chú. Thầy/cô giữ bản có sơ đồ vòng CI sáu bước và ghi chú chi tiết; bỏ qua bản ẩn không mất gì.</li>
 </ul>`),
-    bi(`<h3>Ví dụ có lời giải · Worked example — INVEST-check the slide's own story, then see why CI must run per commit</h3>
+    bi(`<h3>Worked example — INVEST-check the slide's own story, then see why CI must run per commit</h3>
 <p><strong>Part A. Is "As Mary, I want to receive a response to any input in less than one second" a good story?</strong></p>
 <table>
 <thead><tr><th>Letter</th><th>Verdict</th><th>Reason / fix</th></tr></thead>
@@ -2199,7 +2199,7 @@ const L94 = {
 <p class="nhan">Lời giải thực tế</p>
 <p>Giữ test sát với story (acceptance criteria và kịch bản tự động như tài liệu sống), để story đổi thì test đổi ngay tại cùng một chỗ.</p>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — fill the next sprint by velocity, then plan the testing tasks</h3>
+    bi(`<h3>Worked example — fill the next sprint by velocity, then plan the testing tasks</h3>
 <p>The FU Bookstore team finished <strong>21, 18 and 24</strong> story points in its last three sprints. The release backlog (already estimated with planning poker, lesson 9.7) is ordered by the PO:</p>
 <table>
 <thead><tr><th>Order</th><th>Story</th><th>Points</th><th>Running total</th></tr></thead>
@@ -2477,7 +2477,7 @@ const L95 = {
 </tbody>
 </table>
 <p>Rủi ro tổ chức mà syllabus cảnh báo: tester <strong>mất tính độc lập</strong> và cái nhìn khách quan; trở nên <strong>dễ dãi với cách làm kém hiệu quả</strong>; <strong>không theo kịp</strong> dòng thay đổi trong các iteration bị giới hạn thời gian; mất kết nối với giới kiểm thử rộng hơn.</p>`),
-    bi(`<h3>Ví dụ có lời giải · Worked example — read a burndown chart like a tester</h3>
+    bi(`<h3>Worked example — read a burndown chart like a tester</h3>
 <p>The FU Bookstore team committed <strong>21 points</strong> for a 10-day sprint (US-17 5, US-12 8, US-09 3, US-20 5). Points burn only when a story is <em>Done</em>. Remaining points at the end of each day:</p>
 ${BURNDOWN_SVG}
 <table>
@@ -2854,7 +2854,7 @@ const L96 = {
 <li><strong>Lập kế hoạch test</strong> — diễn ra trong release và iteration planning (bài 9.4); task kiểm thử nằm trên task board.</li>
 <li><strong>Thực hành kiểm thử Agile</strong> — <em>pairing</em> (tester với developer, hoặc hai tester), <em>thiết kế test tăng dần</em> (test lớn lên cùng story, từ đơn giản tới phức tạp), và <em>mind mapping</em> để sắp xếp ý tưởng test.</li>
 </ul>`),
-    bi(`<h3>Ví dụ có lời giải 1 · Worked example — from a vague story to INVEST-checked acceptance criteria and Gherkin (ATDD/BDD)</h3>
+    bi(`<h3>Worked example 1 · from a vague story to INVEST-checked acceptance criteria and Gherkin (ATDD/BDD)</h3>
 <p><strong>Step 1 — the first draft from the business:</strong> <em>"As a customer, I want free shipping for big orders."</em> Not testable: how big? The tester's open questions in the three-amigos session (deck slide 51): What amount counts as "big"? Is the amount itself included? Is it checked before or after a voucher? What does the customer see when just below the limit? Which customers — guests too? What if an item is removed at checkout?</p>
 <p><strong>Step 2 — the story after the conversation:</strong> <em>"US-17 — As a registered customer of FU Bookstore, I want shipping to be free when my cart reaches 500,000 VND, so that I save the 30,000 VND fee when I buy more."</em></p>
 <p><strong>Step 3 — acceptance criteria (confirmation):</strong></p>
@@ -2906,7 +2906,7 @@ ${GHERKIN}
 <p><strong>Bước 5 — acceptance test viết bằng Gherkin</strong> (dữ liệu cụ thể; Scenario Outline áp dụng phân tích giá trị biên của Chương 4 — 499.999 / 500.000 là hai giá trị biên). Từ khoá Gherkin giữ nguyên tiếng Anh như công cụ yêu cầu:</p>
 ${GHERKIN}
 <p>Kiểm tra: 520.000 − 60.000 = 460.000 và 500.000 − 460.000 = 40.000; 520.000 − 50.000 = 470.000 &lt; 500.000 nên vẫn tính phí. Kịch bản cuối ghim chặt quy tắc mà phía nghiệp vụ chưa hề nghĩ tới ở bước 1 — một defect bị ngăn trước khi code.</p>`),
-    bi(`<h3>Ví dụ có lời giải 2 · Worked example — one TDD session in Java (JUnit 5, JDK 21, real output)</h3>
+    bi(`<h3>Worked example 2 · one TDD session in Java (JUnit 5, JDK 21, real output)</h3>
 <p>The developer implements AC1/AC2 of US-17 test-first. Everything below was compiled with <code>javac</code> 21.0.9 and run with the JUnit 5.12 engine through a tiny console runner (it prints PASS/FAIL per test and a total). Outputs are pasted exactly.</p>
 <p><strong>Cycle 1 · RED</strong> — write the test for the value just below the boundary. The class does not exist, so in Java the first "red" is a compile error:</p>
 ${TDD_TEST1}
@@ -2948,7 +2948,7 @@ ${TDD_CYCLE3}
 <li><strong>Q1 so với Q2</strong> — test TDD (Q1) mịn hơn kịch bản Gherkin (Q2): quy tắc tổng âm quan trọng với developer chứ không phải với nghiệp vụ.</li>
 <li><strong>ATDD dẫn đường cho TDD</strong> — test 1 và 2 chính là cặp biên 499.999 / 500.000 của Scenario Outline: ATDD đã chỉ cho developer phải viết unit test nào.</li>
 </ol>`),
-    bi(`<h3>Ví dụ có lời giải 3 · Worked example — put eight tests of US-17 into the quadrants</h3>
+    bi(`<h3>Worked example 3 · put eight tests of US-17 into the quadrants</h3>
 <p>Rule of thumb: first ask <em>who can judge the result</em> (business person → Q2/Q3; only a technical person or a tool → Q1/Q4), then <em>is it guiding the build or evaluating the finished thing</em> (support → Q1/Q2; critique → Q3/Q4).</p>
 <table>
 <thead><tr><th>#</th><th>Test</th><th>Quadrant</th><th>Reason</th></tr></thead>
@@ -3259,7 +3259,7 @@ const L97 = {
 <tr><td>Điện toán đám mây và ảo hoá</td><td>Máy ảo và container (Docker) để tạo môi trường và dữ liệu test theo yêu cầu, để tester không bị kẹt chờ môi trường</td></tr>
 </tbody>
 </table>`),
-    bi(`<h3>Ví dụ có lời giải · Worked example A — a quality-risk matrix for the next iteration</h3>
+    bi(`<h3>Worked example A — a quality-risk matrix for the next iteration</h3>
 <p>Likelihood (L) and impact (I) on a 1–3 scale; risk level = L × I; 6–9 = high, 3–4 = medium, 1–2 = low.</p>
 <table>
 <thead><tr><th>Risk</th><th>L</th><th>I</th><th>Level</th><th>Extent and kind of testing</th></tr></thead>
@@ -3272,7 +3272,7 @@ const L97 = {
 </tbody>
 </table>
 <p><em>Scores computed by a script.</em> Consequence for planning: US-12 and US-17 get their test tasks first on the board and the tester pairs with the developers there; R4 and R5 are accepted as low risks.</p>
-<h3>Ví dụ có lời giải · Worked example B — one planning-poker round for US-17</h3>
+<h3>Worked example B — one planning-poker round for US-17</h3>
 <p>Deck: 0, 1, 2, 3, 5, 8, 13, 20, 40, 100, ?. Team: Lan, Minh, Tuấn (developers), Hoa (tester). The PO reads US-17 and its five acceptance criteria.</p>
 <table>
 <thead><tr><th>Round</th><th>Lan</th><th>Minh</th><th>Tuấn</th><th>Hoa</th><th>What happens</th></tr></thead>
@@ -3283,7 +3283,7 @@ const L97 = {
 </tbody>
 </table>
 <p>Why it works: cards are shown simultaneously (no anchoring), only the extremes explain (fast), and the tester's view moves the estimate from 3 to 5 — without her the story would have been under-estimated by ignoring testing, exactly what deck slide 72 warns against. <em>Rounds checked by a script (values on the deck, consensus only in round 3).</em></p>
-<h3>Ví dụ có lời giải · Worked example C — a test charter for an exploratory session</h3>
+<h3>Worked example C — a test charter for an exploratory session</h3>
 <table>
 <tbody>
 <tr><td>Charter</td><td>Explore the checkout page with vouchers and item changes to discover wrong shipping fees or misleading messages</td></tr>

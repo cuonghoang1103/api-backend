@@ -22,9 +22,9 @@ const L111 = (en) => {
 
 <p>${t(
     'Note on course boundaries: if you are doing SWP391 (RDS format) or want to inspect a sample Capstone structure first, review ',
-    'Lưu ý không trùng lặp: nếu bạn đang làm SWP391 (định dạng RDS) hoặc muốn đọc cấu trúc một báo cáo capstone mẫu trước, hãy xem nhanh ')}${ac('software-development-project', 'swp391-7-4-rds-document', 'SWP391 7.4 — Tài liệu RDS')}${t(' and ', ' và ')}${ac('software-development-project', 'swp391-7-5-capstone-final-report', 'SWP391 7.5 — Đọc báo cáo capstone thật')}${t(
+    'Lưu ý không trùng lặp: nếu bạn đang làm SWP391 (định dạng RDS) hoặc muốn đọc cấu trúc một báo cáo capstone mẫu trước, hãy xem nhanh ')}${ac('software-development-project', 'swp391-7-4-rds-document', t('SWP391 7.4 — The RDS document', 'SWP391 7.4 — Tài liệu RDS'))}${t(' and ', ' và ')}${ac('software-development-project', 'swp391-7-5-capstone-final-report', t('SWP391 7.5 — Reading a real capstone report', 'SWP391 7.5 — Đọc báo cáo capstone thật'))}${t(
     ', plus ',
-    ', cùng ')}${ac('software-requirements', 'swr302-7-2-traceability', 'SWR302 7.2 — Truy vết yêu cầu')}${t(
+    ', cùng ')}${ac('software-requirements', 'swr302-7-2-traceability', t('SWR302 7.2 — Requirements tracing', 'SWR302 7.2 — Truy vết yêu cầu'))}${t(
     '. Here we focus on the practical <strong>5-hat assembly, RTM reconciliation, formatting engineering, and audit gate</strong> for your final dossier.',
     '. Ở đây ta tập trung sâu vào <strong>quy trình ghép hồ sơ 5 mũ, đối soát RTM hai chiều, kỹ thuật dàn trang không vỡ và cổng kiểm toán trước khi xuất PDF</strong>.')}</p>
 
@@ -173,7 +173,7 @@ ${tomTat([
   t('Use the bidirectional RTM (Main UC + BR + NFR tables) and its 4 coverage metrics to prove zero missing SDS diagrams, zero untested requirements, and zero orphan tests.', 'Dùng RTM hai chiều (bảng UC + BR + NFR) và 4 chỉ số độ phủ để chứng minh không sót sơ đồ SDS, không bỏ trống test và không có test mồ côi.'),
   t('Under hat C5, scrub all 6 dossier-fraud traps (ghost features, number drift, unsourced claims, sample leftovers, missing diagrams, plagiarism) before submission.', 'Dưới mũ C5, quét sạch 6 bẫy hồ sơ (tính năng ma, số lệch, tuyên bố không nguồn, sót bài mẫu, thiếu sơ đồ, rủi ro đạo văn) trước khi nộp.')
 ], en)}
-<p>${t('Cross-references: ', 'Đọc thêm: ')}${ac('software-development-project', 'swp391-7-4-rds-document', 'SWP391 7.4 — Tài liệu RDS')} · ${ac('software-development-project', 'swp391-7-5-capstone-final-report', 'SWP391 7.5 — Đọc báo cáo capstone thật')} · ${ac('software-requirements', 'swr302-7-8-ch29-rtm-procedure', 'SWR302 7.8 — Quy trình lập RTM')} · ${lf('Bộ tài liệu phải nộp — LabFlow AI')}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-11-2-slide-demo-plan-b', t('11.2 — Defense Slides & Live Demo Script (with a 30-Second Plan B)', '11.2 — Slide & kịch bản demo (kế hoạch B khi demo hỏng)'))}.</p>
+<p>${t('Cross-references: ', 'Đọc thêm: ')}${ac('software-development-project', 'swp391-7-4-rds-document', t('SWP391 7.4 — The RDS document', 'SWP391 7.4 — Tài liệu RDS'))} · ${ac('software-development-project', 'swp391-7-5-capstone-final-report', t('SWP391 7.5 — Reading a real capstone report', 'SWP391 7.5 — Đọc báo cáo capstone thật'))} · ${ac('software-requirements', 'swr302-7-8-ch29-rtm-procedure', t('SWR302 7.8 — Building an RTM', 'SWR302 7.8 — Quy trình lập RTM'))} · ${lf('Bộ tài liệu phải nộp — LabFlow AI')}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-11-2-slide-demo-plan-b', t('11.2 — Defense Slides & Live Demo Script (with a 30-Second Plan B)', '11.2 — Slide & kịch bản demo (kế hoạch B khi demo hỏng)'))}.</p>
 `);
 };
 

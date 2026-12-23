@@ -131,7 +131,7 @@ ${tomTat([
   t('Use Field + Transaction counts for Tracking <code>Level*</code> (≤7/≤3, ≤15/≤7, &gt;15/&gt;7), confirm SWP391 LOC S/M/C ratings with your lecturer, and enforce the Single-Name Rule.', 'Dùng số Trường + Giao dịch cho <code>Level*</code> của Tracking (≤7/≤3, ≤15/≤7, &gt;15/&gt;7), hỏi GV chốt mức LOC S/M/C của SWP391 và giữ Luật Một Tên Duy Nhất.'),
   t('Attach a real card ID (<code>LF-xx</code>) to every branch and commit as a proven change-traceability habit aligned with ISO/IEC 27001 A.8.32.', 'Gắn mã thẻ thật (<code>LF-xx</code>) vào mọi nhánh và commit như thói quen truy vết thay đổi phổ biến đáp ứng ISO/IEC 27001 A.8.32.')
 ], en)}
-<p>${t('Cross-references: ', 'Đọc thêm: ')}${cs('agile-teamwork', 'agl-2-1-ticket', 'Agile Teamwork 2.1 — Viết ticket')} · ${cs('agile-teamwork', 'agl-2-2-chia-nho', '2.2 — Chia nhỏ công việc')} · ${cs('huong-dan-ct-work', 'ctw-06-backlog-sprint-timeline', 'Hướng dẫn CT Work — Backlog & Timeline')}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-2-3-uoc-luong-lich', t('2.3 — Estimation & Scheduling', '2.3 — Ước lượng & lập lịch'))}.</p>
+<p>${t('Cross-references: ', 'Đọc thêm: ')}${cs('agile-teamwork', 'agl-2-1-ticket', t('Agile Teamwork 2.1 — Writing tickets', 'Agile Teamwork 2.1 — Viết ticket'))} · ${cs('agile-teamwork', 'agl-2-2-chia-nho', t('2.2 — Breaking work down', '2.2 — Chia nhỏ công việc'))} · ${cs('huong-dan-ct-work', 'ctw-06-backlog-sprint-timeline', t('CT Work guide — Backlog & Timeline', 'Hướng dẫn CT Work — Backlog & Timeline'))}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-2-3-uoc-luong-lich', t('2.3 — Estimation & Scheduling', '2.3 — Ước lượng & lập lịch'))}.</p>
 `);
 };
 

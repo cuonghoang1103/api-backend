@@ -10,7 +10,7 @@
  * Nguồn (GET 200, 24/11/2026): GitLab "Postmortem of database outage of January 31" (10/02/2017); PostgreSQL docs
  * (CREATE DATABASE … TEMPLATE, non-durable settings); Vitest docs (globalSetup, provide/inject).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const CSDL_CHUNG = `// setupFiles của project tích hợp: chạy trong MỖI tệp test, TRƯỚC khi tệp đó import src/ ⇒ đặt DATABASE_URL kịp cho db/prisma.ts.
 import { inject } from 'vitest';
@@ -363,18 +363,18 @@ const MERMAID_EN = `flowchart LR
   G -.->|"teardown: docker rm -f"| X["nothing left"]`;
 
 const THE = [
-  lienKet({ khoa: 'testing', bai: 'tst-4-1-vi-sao', title: 'Testing 4.1 — Vì sao CSDL thật hơn CSDL giả', sub: 'Những lỗi chỉ CSDL thật mới lộ: ràng buộc, kiểu, thứ tự, đồng thời.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-4-2-docker-db', title: 'Testing 4.2 — Postgres dùng một lần: Docker Compose, tmpfs', sub: 'Cùng ý với pg-mot-lan.ts, bằng Compose.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-4-3-testcontainers', title: 'Testing 4.3 — Testcontainers cho Node', sub: 'Thư viện làm hộ phần docker run / chờ sẵn sàng / dọn.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-4-4-co-lap', title: 'Testing 4.4 — Cô lập: transaction, xoá bảng và dữ liệu mẫu', sub: 'So TRUNCATE với rollback từng test.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-14-4-db-that', title: 'Node.js 14.4 — Kiểm thử trên cơ sở dữ liệu thật', sub: 'Góc nhìn Node thuần cho cùng chủ đề.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-4-1-vi-sao', title: 'Testing 4.1 — Why a real database beats a mocked one: the Chapter 2 race, fixed and proven|||Testing 4.1 — Vì sao CSDL thật hơn CSDL giả', sub: 'Bugs only a real database reveals: constraints, types, order, concurrency.|||Những lỗi chỉ CSDL thật mới lộ: ràng buộc, kiểu, thứ tự, đồng thời.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-4-2-docker-db', title: 'Testing 4.2 — Throwaway Postgres for tests: Docker Compose, tmpfs and a fresh schema|||Testing 4.2 — Postgres dùng một lần: Docker Compose, tmpfs', sub: 'The same idea as pg-mot-lan.ts, with Compose.|||Cùng ý với pg-mot-lan.ts, bằng Compose.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-4-3-testcontainers', title: 'Testing 4.3 — Testcontainers cho Node', sub: 'A library that does the docker run / wait until ready / clean up part for you.|||Thư viện làm hộ phần docker run / chờ sẵn sàng / dọn.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-4-4-co-lap', title: 'Testing 4.4 — Isolation: transactions, truncation and seed data|||Testing 4.4 — Cô lập: transaction, xoá bảng và dữ liệu mẫu', sub: 'TRUNCATE compared with rolling back each test.|||So TRUNCATE với rollback từng test.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-14-4-db-that', title: 'Node.js 14.4 — Testing against a real database|||Node.js 14.4 — Kiểm thử trên cơ sở dữ liệu thật', sub: 'The plain Node angle on the same topic.|||Góc nhìn Node thuần cho cùng chủ đề.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
   nguon('🦊', 'GitLab — Postmortem of database outage of January 31 (10/02/2017)', 'about.gitlab.com', 'https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/'),
   nguon('🐘', 'PostgreSQL — Template databases (CREATE DATABASE … TEMPLATE)', 'postgresql.org/docs', 'https://www.postgresql.org/docs/current/manage-ag-templatedbs.html'),
   nguon('🐘', 'PostgreSQL — Non-durable settings (fsync, synchronous_commit, full_page_writes)', 'postgresql.org/docs', 'https://www.postgresql.org/docs/current/non-durability.html'),
-  nguon('🧪', 'Vitest — globalSetup và provide/inject', 'vitest.dev', 'https://vitest.dev/config/globalsetup'),
+  nguon('🧪', 'Vitest — globalSetup and provide/inject|||Vitest — globalSetup và provide/inject', 'vitest.dev', 'https://vitest.dev/config/globalsetup'),
 ].join('\n');
 
 export default {
@@ -508,8 +508,8 @@ ${spring(true, 'Spring\'s equivalent is Testcontainers with <code>@ServiceConnec
 <li>The permission rule and the refresh race — invisible to unit tests — fail loudly here (20/20 winners without the condition).</li>
 <li>Close pools and wait for background work, or workers hang.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -635,8 +635,8 @@ ${spring(false, 'Bên Spring, tương đương là Testcontainers với <code>@S
 <li>Luật phân quyền và cuộc đua refresh — vô hình với unit test — đỏ ngay ở đây (bỏ điều kiện: 20/20 cùng thắng).</li>
 <li>Đóng pool và chờ việc nền, không thì worker treo.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -29,7 +29,7 @@ const taiLieu = doc('bfd301-0-0-tai-lieu', '📚 Course materials & references||
 <li><a href="https://www.mckinsey.com/industries/financial-services/our-insights" target="_blank" rel="noopener">McKinsey — Financial Services Insights</a></li>
 <li><a href="https://www2.deloitte.com/us/en/insights/industry/financial-services.html" target="_blank" rel="noopener">Deloitte — Financial Services Insights</a></li>
 <li><a href="https://www.worldbank.org/en/publication/globalfindex" target="_blank" rel="noopener">World Bank — Global Findex Database</a> (financial inclusion data)</li>
-<li><a href="https://www.sbv.gov.vn" target="_blank" rel="noopener">Ngân hàng Nhà nước Việt Nam (SBV)</a> — official regulator</li>
+<li><a href="https://www.sbv.gov.vn" target="_blank" rel="noopener">State Bank of Vietnam (SBV)</a> — official regulator</li>
 <li><a href="https://napas.com.vn" target="_blank" rel="noopener">NAPAS</a> — national payment switch, operates VietQR</li>
 </ul>
 <h3>▶️ YouTube channels</h3>

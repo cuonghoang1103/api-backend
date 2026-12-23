@@ -458,7 +458,7 @@ const c8 = doc('aba201c-8-1-ethics', '8.1 — Ethics, bias & data governance|||8
 <h3>Privacy &amp; the law</h3>
 <ul>
 <li><strong>GDPR</strong> (EU) — consent, right to access &amp; be forgotten, purpose limitation.</li>
-<li><strong>Nghị định 13/2023/NĐ-CP</strong> (Vietnam's Personal Data Protection Decree) — Vietnam's rules on collecting &amp; processing personal data: get consent, state the purpose, protect and don't over-collect.</li>
+<li><strong>Decree 13/2023/NĐ-CP</strong> (Vietnam's Personal Data Protection Decree) — Vietnam's rules on collecting &amp; processing personal data: get consent, state the purpose, protect and don't over-collect.</li>
 </ul>
 <h3>Explainable &amp; accountable AI</h3>
 <pre><code>Ask of any model in production:

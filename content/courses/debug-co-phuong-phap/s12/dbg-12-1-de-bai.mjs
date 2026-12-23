@@ -77,9 +77,9 @@ const KIEM_GI = (t) => bang(t, ['#', t('What the grader does', 'Bộ chấm làm
 ]);
 
 const LIEN_KET = [
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-1-5-lab', title: 'Bài 1.5 — Lab: Năm lỗi nhỏ, mỗi lỗi một nhật ký gỡ lỗi', sub: 'Nơi bạn viết nhật ký gỡ lỗi lần đầu — mẫu ở bài này là bản đầy đủ.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-11-4-lab', title: 'Bài 11.4 — Lab: Báo cáo, ghi bản sửa, postmortem', sub: 'Bộ chấm bằng máy cùng kiểu: chạy khối tái hiện trên bản lỗi và bản sửa.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'interview-prep', bai: 'pv-2-2-star', title: 'Interview Prep 2.2 — Câu chuyện STAR từ dự án của chính bạn', sub: 'Dự án này là nguồn câu chuyện "lỗi khó nhất tôi từng sửa".', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-1-5-lab', title: 'Lesson 1.5 — Lab: Five small bugs with a written debugging log|||Bài 1.5 — Lab: Năm lỗi nhỏ, mỗi lỗi một nhật ký gỡ lỗi', sub: 'Where you wrote your first debugging journal; the template here is the full version.|||Nơi bạn viết nhật ký gỡ lỗi lần đầu — mẫu ở bài này là bản đầy đủ.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-11-4-lab', title: 'Lesson 11.4 — Lab: Report, fix write-up and postmortem for one bug from Lab 8|||Bài 11.4 — Lab: Báo cáo, ghi bản sửa, postmortem', sub: 'The same kind of automatic grader: it runs the reproduction block on the broken and the fixed version.|||Bộ chấm bằng máy cùng kiểu: chạy khối tái hiện trên bản lỗi và bản sửa.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'interview-prep', bai: 'pv-2-2-star', title: 'Interview Prep 2.2 — STAR stories from your own projects: structure, "I" not "we", and numbers|||Interview Prep 2.2 — Câu chuyện STAR từ dự án của chính bạn', sub: 'This project is the source of your "hardest bug I ever fixed" story.|||Dự án này là nguồn câu chuyện "lỗi khó nhất tôi từng sửa".', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const SO_DO = `            trình duyệt  http://localhost:41200   (React 19 + Vite)
@@ -182,7 +182,7 @@ ${ds(t, [
 ], 'ol')}
 
 ${LIEN_KET}
-${nguon('📘', 'Google SRE Book — Effective Troubleshooting', 'Chương 12: triage, examine, diagnose, test — đúng vòng lặp của khoá này.', 'https://sre.google/sre-book/effective-troubleshooting/')}
+${nguon('📘', 'Google SRE Book — Effective Troubleshooting', 'Chapter 12: triage, examine, diagnose, test: exactly this course\'s loop.|||Chương 12: triage, examine, diagnose, test — đúng vòng lặp của khoá này.', 'https://sre.google/sre-book/effective-troubleshooting/')}
 `);
 
 export default {

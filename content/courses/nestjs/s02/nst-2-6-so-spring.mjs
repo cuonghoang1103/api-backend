@@ -6,20 +6,20 @@
  * đã lược 2 dòng tiêu đề cảnh báo JUL "Nov 24, 2026 … refresh"). Phía Nest: lab/c2/app/src/b26/vong.ts (CircularDependencyException) + output 2.2.
  */
 import G26 from '../giang/nst-02-6.mjs';
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'spring-boot', bai: 'sb-3-1-ioc-container', title: 'Spring Boot 3.1 — IoC container và bean', sub: 'ApplicationContext, bean, quét component.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-3-3-stereotype', title: 'Spring Boot 3.3 — @Configuration và @Bean', sub: 'Phía Java của useFactory.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-3-4-bean-lifecycle', title: 'Spring Boot 3.4 — Vòng đời bean và scope', sub: 'Phía Java của bài 2.4.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-3-1-ioc-container', title: 'Spring Boot 3.1 — The IoC container and beans|||Spring Boot 3.1 — IoC container và bean', sub: 'ApplicationContext, beans, component scanning.|||ApplicationContext, bean, quét component.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-3-3-stereotype', title: 'Spring Boot 3.3 — Stereotypes, @Configuration and @Bean|||Spring Boot 3.3 — @Configuration và @Bean', sub: 'The Java side of useFactory.|||Phía Java của useFactory.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-3-4-bean-lifecycle', title: 'Spring Boot 3.4 — Bean lifecycle and scopes|||Spring Boot 3.4 — Vòng đời bean và scope', sub: 'The Java side of lesson 2.4.|||Phía Java của bài 2.4.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'Spring Framework Reference — The IoC Container', 'Bean, scope, @Bean, @Qualifier, vòng phụ thuộc qua constructor.', 'https://docs.spring.io/spring-framework/reference/core/beans.html'),
-  nguon('📘', 'Spring Boot 2.6 Release Notes — Circular References Prohibited by Default', 'Từ Boot 2.6 (11/2021) vòng phụ thuộc bị cấm mặc định.', 'https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.6-Release-Notes'),
-  nguon('📘', 'NestJS Docs — Custom providers', 'Phía Nest của bảng dịch.', 'https://docs.nestjs.com/fundamentals/custom-providers'),
+  nguon('📘', 'Spring Framework Reference — The IoC Container', 'Beans, scopes, @Bean, @Qualifier, circular dependencies through constructors.|||Bean, scope, @Bean, @Qualifier, vòng phụ thuộc qua constructor.', 'https://docs.spring.io/spring-framework/reference/core/beans.html'),
+  nguon('📘', 'Spring Boot 2.6 Release Notes — Circular References Prohibited by Default', 'Since Boot 2.6 (11/2021), circular dependencies are forbidden by default.|||Từ Boot 2.6 (11/2021) vòng phụ thuộc bị cấm mặc định.', 'https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.6-Release-Notes'),
+  nguon('📘', 'NestJS Docs — Custom providers', 'The Nest side of the translation table.|||Phía Nest của bảng dịch.', 'https://docs.nestjs.com/fundamentals/custom-providers'),
 ].join('\n');
 const MA_JAVA = "import jakarta.annotation.PostConstruct;\nimport jakarta.annotation.PreDestroy;\nimport java.util.*;\nimport org.springframework.beans.factory.annotation.Qualifier;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\n\npublic class SoSanh {\n  // ≈ abstract class PaymentGateway của Nest — ở Java dùng interface, vì Java giữ kiểu lúc chạy\n  interface PaymentGateway { String charge(long vnd); }\n  static class VnpayGateway implements PaymentGateway {\n    public String charge(long vnd) { return \"VNPAY đã trừ \" + vnd + \"đ\"; }\n  }\n  record CauHinh(long phiDichVu) {}\n\n  @Service static class CheckoutService {\n    private final PaymentGateway gw; private final CauHinh cfg; private final Optional<String> km;\n    CheckoutService(PaymentGateway gw, @Qualifier(\"cauHinh\") CauHinh cfg, Optional<String> km) {  // ≈ @Inject(token), @Optional\n      this.gw = gw; this.cfg = cfg; this.km = km;\n      System.out.println(\"  tạo CheckoutService\");\n    }\n    String thanhToan(long vnd) { return gw.charge(vnd + cfg.phiDichVu()) + \", khuyến mãi: \" + km.orElse(\"không có\"); }\n    @PostConstruct void init() { System.out.println(\"  @PostConstruct ≈ onModuleInit\"); }\n    @PreDestroy void huy() { System.out.println(\"  @PreDestroy ≈ onModuleDestroy\"); }\n  }\n\n  @Configuration @ComponentScan(basePackageClasses = SoSanh.class, useDefaultFilters = false,\n      includeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = CheckoutService.class))\n  static class AppConfig {                                               // ≈ @Module\n    @Bean PaymentGateway gateway() { return new VnpayGateway(); }        // ≈ { provide: PaymentGateway, useClass }\n    @Bean CauHinh cauHinh() { return new CauHinh(2000); }                // ≈ useValue + token\n    @Bean @Scope(\"prototype\") StringBuilder nhap() { return new StringBuilder(); }  // ≈ Scope.TRANSIENT\n  }\n\n  // vòng phụ thuộc qua constructor\n  @Service static class A { A(B b) {} }\n  @Service static class B { B(A a) {} }\n  @Configuration @Import({A.class, B.class}) static class VongConfig {}\n\n  // thiếu bean\n  @Service static class NotifyService { NotifyService(Runnable mailer) {} }\n\n  public static void main(String[] a) {\n    System.out.println(\"## Spring 7.0.9 — cùng thí nghiệm 2.2\");\n    var ctx = new AnnotationConfigApplicationContext(AppConfig.class);\n    System.out.println(\"  \" + ctx.getBean(CheckoutService.class).thanhToan(150_000));\n    System.out.println(\"  singleton: \" + (ctx.getBean(CheckoutService.class) == ctx.getBean(CheckoutService.class))\n        + \" | prototype: \" + (ctx.getBean(\"nhap\") == ctx.getBean(\"nhap\")));\n    ctx.close();\n    for (Class<?> c : List.of(VongConfig.class, NotifyService.class)) {\n      System.out.println(\"## \" + c.getSimpleName());\n      try { new AnnotationConfigApplicationContext(c); }\n      catch (Exception e) { Throwable r = e; while (r.getCause() != null) r = r.getCause();\n        System.out.println(\"  ✗ \" + e.getClass().getSimpleName() + \"\\n    gốc: \" + r.getClass().getSimpleName() + \": \" + r.getMessage().lines().findFirst().orElse(\"\")); }\n    }\n  }\n}";
 const OUT_JAVA = "## Spring 7.0.9 — cùng thí nghiệm 2.2\n  tạo CheckoutService\n  @PostConstruct ≈ onModuleInit\n  VNPAY đã trừ 152000đ, khuyến mãi: không có\n  singleton: true | prototype: false\n  @PreDestroy ≈ onModuleDestroy\n## VongConfig\n  ✗ UnsatisfiedDependencyException\n    gốc: BeanCurrentlyInCreationException: Error creating bean with name 'SoSanh$A': Requested bean is currently in creation: Is there an unresolvable circular reference or an asynchronous initialization dependency?\n## NotifyService\n  ✗ UnsatisfiedDependencyException\n    gốc: NoSuchBeanDefinitionException: No qualifying bean of type 'java.lang.Runnable' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}";
@@ -107,8 +107,8 @@ ${DICH(true)}
 <li>Java interface ⇒ Nest abstract class or token.</li>
 <li>Both frameworks say the same about cycles: redesign.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.6</span>
@@ -163,8 +163,8 @@ ${DICH(false)}
 <li>Interface của Java ⇒ abstract class hoặc token ở Nest.</li>
 <li>Hai framework nói cùng một điều về vòng: thiết kế lại.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

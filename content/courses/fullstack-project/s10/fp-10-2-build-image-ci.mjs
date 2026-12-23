@@ -7,7 +7,7 @@
  * Nguồn (GET 200 25/11/2026): CircleCI "Jan 4, 2023 security incident report"; GitHub Docs Working with the Container registry;
  * Docker Docs Cache management with GitHub Actions.
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const CI_ANH = `  # Bài 10.2 — dựng ảnh Docker SAU KHI check + test xanh. PR: chỉ dựng (chứng minh Dockerfile còn dựng được), KHÔNG đẩy.
   # Push lên main: dựng + đẩy lên GHCR, tag theo mã commit (bất biến) — Chương 11 deploy đúng tag đó.
@@ -247,11 +247,11 @@ const NGUON = [
 ].join('\n');
 
 const THE = [
-  lienKet({ khoa: 'docker', bai: 'dk-5-4-cache-ci', title: 'Docker 5.4 — Chia sẻ cache với CI', sub: 'type=gha, type=registry, mode=max: đo kỹ hơn.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-16-3-ci-ghcr-deploy', title: 'Docker 16.3 — CI build, GHCR, deploy và quay lui', sub: 'Cùng đường đi, ở khoá Docker.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'github-actions', bai: 'ga-15-2-build-anh', title: 'GitHub Actions 15.2 — Dựng ảnh một lần: multi-stage, hai kiến trúc, ba tag', sub: 'Khi cần arm64 cho máy chủ ARM.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'github-actions', bai: 'ga-6-2-token', title: 'GitHub Actions 6.2 — GITHUB_TOKEN, và cái ranh giới nó không vượt được', sub: 'Vì sao packages: write chỉ ở một job.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'github-actions', bai: 'ga-6-3-oidc', title: 'GitHub Actions 6.3 — OIDC, và cái bí mật bạn thôi phải lưu', sub: 'Khi đẩy ảnh lên AWS/GCP thay vì GHCR.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-5-4-cache-ci', title: 'Docker 5.4 — Sharing the cache with CI|||Docker 5.4 — Chia sẻ cache với CI', sub: 'type=gha, type=registry, mode=max: measured more closely.|||type=gha, type=registry, mode=max: đo kỹ hơn.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-16-3-ci-ghcr-deploy', title: 'Docker 16.3 — Shipping it: CI builds, GHCR, deploy and rollback|||Docker 16.3 — CI build, GHCR, deploy và quay lui', sub: 'The same road, in the Docker course.|||Cùng đường đi, ở khoá Docker.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'github-actions', bai: 'ga-15-2-build-anh', title: 'GitHub Actions 15.2 — Building the image once: multi-stage, two architectures, three tags, a signature|||GitHub Actions 15.2 — Dựng ảnh một lần: multi-stage, hai kiến trúc, ba tag', sub: 'When you need arm64 for ARM servers.|||Khi cần arm64 cho máy chủ ARM.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'github-actions', bai: 'ga-6-2-token', title: 'GitHub Actions 6.2 — GITHUB_TOKEN, and the boundary it cannot cross|||GitHub Actions 6.2 — GITHUB_TOKEN, và cái ranh giới nó không vượt được', sub: 'Why packages: write appears in one job only.|||Vì sao packages: write chỉ ở một job.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'github-actions', bai: 'ga-6-3-oidc', title: 'GitHub Actions 6.3 — OIDC, and the secret you stop storing|||GitHub Actions 6.3 — OIDC, và cái bí mật bạn thôi phải lưu', sub: 'When pushing images to AWS/GCP instead of GHCR.|||Khi đẩy ảnh lên AWS/GCP thay vì GHCR.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -368,7 +368,7 @@ ${spring(true, 'Same job for Spring Boot: the Dockerfile from 17.1 (or mvn sprin
 <li>Remote cache with mode=max: 104 s ⇒ 12.5 s on a fresh builder; gha cache only works on GitHub itself.</li>
 </ul>
 ${NGUON}
-${THE}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -478,7 +478,7 @@ ${spring(false, 'Spring Boot cũng đúng job này: Dockerfile của 17.1 (hoặ
 <li>Cache từ xa với mode=max: 104 s ⇒ 12,5 s trên builder mới; cache gha chỉ chạy trên chính GitHub.</li>
 </ul>
 ${NGUON}
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

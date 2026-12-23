@@ -387,11 +387,11 @@ Thu tu PHAT SINH: mt-1 mt-10 mt-12 mt-16 mt-2 mt-20 mt-24 mt-3 mt-32 mt-4 mt-8
 </div>
 <div class="lz-stage lz-badge">
 <span class="lz-node"><span class="lz-ntitle">an ordinary CSS rule</span><span class="lz-nsub">a selector that does not look like Tailwind</span></span>
-<span class="lz-nbody">For example <code>.rich-content h2 { margin-top: 0 }</code> đè <code>.mt-4</code>. Cause: Chapter 7's 620 hand-written rules. Fix: check specificity at Q3, rather than reaching reflexively for an exclamation mark.</span>
+<span class="lz-nbody">For example <code>.rich-content h2 { margin-top: 0 }</code> override <code>.mt-4</code>. Cause: Chapter 7's 620 hand-written rules. Fix: check specificity at Q3, rather than reaching reflexively for an exclamation mark.</span>
 </div>
 <div class="lz-stage lz-badge">
 <span class="lz-node"><span class="lz-ntitle">inherited from a PARENT</span><span class="lz-nsub">no selector is struck through at all</span></span>
-<span class="lz-nbody">If the Styles panel strikes nothing through and the computed value still differs, the property is INHERITED from a parent. For example <code>color</code> và <code>font-family</code> always inherits. Fix: set it explicitly on the element itself.</span>
+<span class="lz-nbody">If the Styles panel strikes nothing through and the computed value still differs, the property is INHERITED from a parent. For example <code>color</code> and <code>font-family</code> always inherits. Fix: set it explicitly on the element itself.</span>
 </div>
 </div>
 
@@ -520,7 +520,7 @@ Thu tu PHAT SINH: mt-1 mt-10 mt-12 mt-16 mt-2 mt-20 mt-24 mt-3 mt-32 mt-4 mt-8
 <h3>Four ways to break the tie — ordered by cost</h3>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">REORDER the source (Q4)</span><span class="lz-d">Cost: nearly ZERO. Only applies when both sides have the SAME specificity. Example: two utilities in one string — let <code>cn()</code> resolve it. Another example: a single-class ordinary CSS rule losing to a utility because it was written BEFORE the Tailwind directives — move it below them.</span></div>
-<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">wrap <code>@layer</code> (Q4)</span><span class="lz-d">Cost: one line. Put the rule inside <code>@layer components</code> and Tailwind RELOCATES it between base and utilities (lesson 7.1). Use it only when you want utilities to <em>đè</em> it — a component default that still allows an override, say.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">wrap <code>@layer</code> (Q4)</span><span class="lz-d">Cost: one line. Put the rule inside <code>@layer components</code> and Tailwind RELOCATES it between base and utilities (lesson 7.1). Use it only when you want utilities to <em>override</em> it — a component default that still allows an override, say.</span></div>
 <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">RAISE the specificity (Q3)</span><span class="lz-d">Cost: a longer selector. Applies when Q3 says the rival has HIGHER specificity. Example: <code>.card &gt; .card__body</code> overrides a single <code>.p-4</code> utility because 0,2,0 &gt; 0,1,0. Fix: restructure the HTML so no double class is needed, or accept that the utility simply is not specific enough.</span></div>
 <div class="lz-step"><span class="lz-k">4</span><span class="lz-t"><code>!important</code></span><span class="lz-d">Cost: every FUTURE utility on that same property now also has to be <code>!important</code>. Applies IF AND ONLY IF you do not control the rival selector (a third party, a UI library). In this repo the legitimate scope is so small that none of the 620 <code>.rich-content</code> rules needs it.</span></div>
 </div>
@@ -532,7 +532,7 @@ Thu tu PHAT SINH: mt-1 mt-10 mt-12 mt-16 mt-2 mt-20 mt-24 mt-3 mt-32 mt-4 mt-8
 <span class="lz-nbody">Q1 YES. Q2's winner is <code>.mt-8</code>. Q3 puts both at 0,1,0 — a TIE. Q4: <code>.mt-8</code> is generated LATER in the CSS. Fix: <strong>number 1</strong> — run the string through <code>cn()</code>. Cost: none.</span>
 </div>
 <div class="lz-stage lz-badge">
-<span class="lz-node"><span class="lz-ntitle">Situation B</span><span class="lz-nsub"><code>.rich-content h2</code> đè <code>.mt-4</code></span></span>
+<span class="lz-node"><span class="lz-ntitle">Situation B</span><span class="lz-nsub"><code>.rich-content h2</code> override <code>.mt-4</code></span></span>
 <span class="lz-nbody">Q1 YES. Q2's winner is <code>.rich-content h2</code>. Q3 puts the rival at 0,1,1 against the utility's 0,1,0. Fix: <strong>number 3</strong> — accept that inside <code>.rich-content</code> the h2 elements have their OWN margins, and rewrite the h2 rule inside it if that needs changing. Not a place to hammer with a utility.</span>
 </div>
 <div class="lz-stage lz-badge">
@@ -699,7 +699,7 @@ const cls = &#96;text-\${size} \${isPrimary ? &#39;text-blue-500&#39; : &#39;tex
 
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">a</span><span class="lz-t">Q1 fail — the class name is split</span><span class="lz-d"><code>text-\${size}</code> — Tailwind only sees the string <code>text-</code>and never <code>text-xs</code> or <code>text-sm</code>. Lesson 0.1 measured it, and this is the number-one cause of Q1=NO.</span></div>
-<div class="lz-step"><span class="lz-k">b</span><span class="lz-t">Q4 fail — it never goes through <code>twMerge</code></span><span class="lz-d">If <code>extra</code> contains <code>text-red-500</code> và <code>cls</code> already has <code>text-blue-500</code>, both are generated and whichever comes LATER in the CSS wins — not whichever was written later in the string (lesson 3.2).</span></div>
+<div class="lz-step"><span class="lz-k">b</span><span class="lz-t">Q4 fail — it never goes through <code>twMerge</code></span><span class="lz-d">If <code>extra</code> contains <code>text-red-500</code> and <code>cls</code> already has <code>text-blue-500</code>, both are generated and whichever comes LATER in the CSS wins — not whichever was written later in the string (lesson 3.2).</span></div>
 <div class="lz-step"><span class="lz-k">c</span><span class="lz-t">accessibility gap</span><span class="lz-d">There is no way to know whether the string contains <code>focus-visible:ring</code> when <code>outline-none</code> is present (lesson 9.4). A static grep misses it because <code>${'${'}extra}</code>.</span></div>
 </div>
 
@@ -793,7 +793,7 @@ cva() KHONG bọc cn()                         : 12   file
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">tailwind-merge</span><span class="lc-sub">github.com/dcastil/tailwind-merge — thư viện làm việc Tailwind KHÔNG làm: hiểu quan hệ giữa các utility (<code>p</code> nuốt <code>px</code>, <code>my</code> nuốt <code>mt/mb</code>).</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">class-variance-authority (cva)</span><span class="lc-sub">cva.style — API full, và ghi chú &quot;CVA does NOT perform any Tailwind-specific merging&quot; ở giữa trang, dễ bỏ qua.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">eslint-plugin-tailwindcss</span><span class="lc-sub">github.com/francoismassart/eslint-plugin-tailwindcss — rule <code>enforces-shorthand</code> và <code>classnames-order</code> chặn được nhiều biến thể of a Habit 1.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">eslint-plugin-tailwindcss</span><span class="lc-sub">github.com/francoismassart/eslint-plugin-tailwindcss — rule <code>enforces-shorthand</code> and <code>classnames-order</code> chặn được nhiều biến thể of a Habit 1.</span></span></div>
 <div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 3 — where the model leaks</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — the emission-order mechanism that catches 76.3% of dynamic strings, with the table of what <code>cn()</code> recovers.</span></span></div>
 </div>
 <div class="ml-vi">

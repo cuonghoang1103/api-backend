@@ -4,14 +4,14 @@
  * PostgreSQL 16.16 nst-pg, Redis 7.4 nst-redis, Vitest 4.1.12): scratchpad/nst/lab/c11/moc11 (sao từ c10/moc10, 47 test xanh trước khi sửa)
  * ⇒ ../o11db.sh; lab/c11/o/moc11-*.txt. Cuối: 52/52 xanh; CI cục bộ ba job xanh (bài 11.3). Ghép: gen.mjs rồi ghep.sh 116 nst-11-6-moc-du-an.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-10-6-moc-du-an', title: 'NestJS 10.6 — Mốc dự án 10', sub: 'Điểm xuất phát: 47 test, gateway realtime, hai bản API qua Redis adapter.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-11-5-lab', title: 'NestJS 11.5 — Lab: stack compose', sub: 'Nơi phát hiện throttler nhân đôi, nginx giữ IP cũ, keep-alive giữ tắt.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — Đề dự án lab-booking', sub: 'Yêu cầu "chạy được bằng một lệnh, CI xanh" của rubric.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-10-6-moc-du-an', title: 'NestJS 10.6 — Project milestone 10: one real-time feature in your project|||NestJS 10.6 — Mốc dự án 10', sub: 'Starting point: 47 tests, the realtime gateway, two API instances through the Redis adapter.|||Điểm xuất phát: 47 test, gateway realtime, hai bản API qua Redis adapter.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-11-5-lab', title: 'NestJS 11.5 — Lab: stack compose', sub: 'Where we found the throttler doubling, nginx keeping an old IP, and keep-alive holding up shutdown.|||Nơi phát hiện throttler nhân đôi, nginx giữ IP cũ, keep-alive giữ tắt.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — The course project: pick a topic, and the lab-booking capstone|||NestJS 0.2 — Đề dự án lab-booking', sub: 'The rubric requirement "runs with one command, CI green".|||Yêu cầu "chạy được bằng một lệnh, CI xanh" của rubric.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
@@ -96,7 +96,7 @@ export default {
 <li>First run: one old test red for the right reason (new env default). Final: 52/52; three deliberate breaks each caught.</li>
 <li>Found while doing it: a shutdown hook called twice for one instance registered under two tokens — make hooks idempotent.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 ${NGUON}
 </div>
 
@@ -160,7 +160,7 @@ ${NGUON}
 <li>Lần chạy đầu: một test cũ đỏ đúng lý do (mặc định môi trường mới). Cuối: 52/52; ba lần cố tình phá đều bị bắt.</li>
 <li>Phát hiện khi làm: hook tắt bị gọi hai lần cho một instance đăng ký dưới hai token — viết hook gọi lại cũng không sao.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 ${NGUON}
 </div>
 `,

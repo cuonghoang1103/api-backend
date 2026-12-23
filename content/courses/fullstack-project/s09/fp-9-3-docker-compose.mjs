@@ -8,7 +8,7 @@
  * Nguồn: Docker docs "Packet filtering and firewalls" (cổng công bố đi vòng qua ufw), Express "Express behind proxies",
  * express-rate-limit error codes (GET 200 25/11/2026).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const COMPOSE = `# ChiaSe chạy cả hệ thống bằng một lệnh (bài 9.3):   cp .env.example .env  (điền khoá)  rồi   docker compose up -d --build --wait
 # Trình duyệt chỉ cần MỘT cổng: http://localhost:41830 (Nginx trong ảnh web). CSDL, kho ảnh, API không mở cổng ra máy.
@@ -213,18 +213,18 @@ $ docker compose up -d --force-recreate api
 
 
 const NGUON = [
-  nguon('🐳', 'Docker — Packet filtering and firewalls (cổng công bố đi vòng qua ufw)', 'docs.docker.com', 'https://docs.docker.com/engine/network/packet-filtering-firewalls/'),
+  nguon('🐳', 'Docker — Packet filtering and firewalls (published ports bypass ufw)|||Docker — Packet filtering and firewalls (cổng công bố đi vòng qua ufw)', 'docs.docker.com', 'https://docs.docker.com/engine/network/packet-filtering-firewalls/'),
   nguon('🚂', 'Express — Express behind proxies (trust proxy)', 'expressjs.com', 'https://expressjs.com/en/guide/behind-proxies.html'),
   nguon('🚦', 'express-rate-limit — Error codes (ERR_ERL_UNEXPECTED_X_FORWARDED_FOR, …PERMISSIVE_TRUST_PROXY)', 'express-rate-limit', 'https://express-rate-limit.mintlify.app/reference/error-codes'),
 ].join('\n');
 
 const THE = [
-  lienKet({ khoa: 'docker', bai: 'dk-9-3-thu-tu-khoi-dong', title: 'Docker 9.3 — depends_on, healthcheck, thứ tự khởi động', sub: 'service_healthy và service_completed_successfully.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-9-4-bien-profile', title: 'Docker 9.4 — Biến, .env, và profile', sub: '${VAR:?…} bắt buộc biến, nội suy lúc nào.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-8-2-cong-bo-cong', title: 'Docker 8.2 — Công bố cổng, và cái bẫy tường lửa', sub: 'Vì sao 127.0.0.1: và vì sao db không có ports.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-10-3-api-migration', title: 'Docker 10.3 — API, worker, và migration', sub: 'Việc một lần chạy trước API.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-7-2-volume', title: 'Docker 7.2 — Volume, đào sâu', sub: 'Dữ liệu sống qua down, chết với down -v.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nginx', bai: 'nginx-7-4-kich-thuoc-request', title: 'Nginx 7.4 — Kích thước request', sub: 'client_max_body_size và lỗi 413.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-9-3-thu-tu-khoi-dong', title: 'Docker 9.3 — depends_on, healthchecks, start order|||Docker 9.3 — depends_on, healthcheck, thứ tự khởi động', sub: 'service_healthy and service_completed_successfully.|||service_healthy và service_completed_successfully.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-9-4-bien-profile', title: 'Docker 9.4 — Variables, .env, and profiles|||Docker 9.4 — Biến, .env, và profile', sub: '${VAR:?…} makes a variable mandatory, and when interpolation happens.|||${VAR:?…} bắt buộc biến, nội suy lúc nào.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-8-2-cong-bo-cong', title: 'Docker 8.2 — Publishing ports, and the firewall trap|||Docker 8.2 — Công bố cổng, và cái bẫy tường lửa', sub: 'Why 127.0.0.1:, and why db has no ports.|||Vì sao 127.0.0.1: và vì sao db không có ports.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-10-3-api-migration', title: 'Docker 10.3 — The API, the worker, the migration|||Docker 10.3 — API, worker, và migration', sub: 'A one-off job that runs before the API.|||Việc một lần chạy trước API.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-7-2-volume', title: 'Docker 7.2 — Volumes in depth|||Docker 7.2 — Volume, đào sâu', sub: 'Data survives down and dies with down -v.|||Dữ liệu sống qua down, chết với down -v.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nginx', bai: 'nginx-7-4-kich-thuoc-request', title: 'Nginx 7.4 — Request size, and the rejection that arrives before the upload|||Nginx 7.4 — Kích thước request', sub: 'client_max_body_size and error 413.|||client_max_body_size và lỗi 413.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const MERMAID = `flowchart LR
@@ -346,8 +346,8 @@ ${spring(true, 'With Spring Boot the compose file is the same shape: postgres wi
 <li>Behind a proxy set trust proxy to the exact hop count — 0 locks everyone out together, one too many lets attackers forge IPs.</li>
 <li>Unhealthy is a signal, not a restart; restarts cost ~1 s of 502.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'en')}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -456,8 +456,8 @@ ${spring(false, 'Với Spring Boot tệp compose cùng hình dạng: postgres c�
 <li>Sau proxy, đặt trust proxy bằng đúng số lớp — 0 thì khoá chung mọi người, dư một lớp thì kẻ tấn công giả được IP.</li>
 <li>Unhealthy là tín hiệu, không phải lệnh khởi động lại; khởi động lại tốn ~1 s 502.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'vi')}
+${ve(THE, 'vi')}
 </div>
 `,
 };

@@ -5,18 +5,18 @@
  * vì ArgumentsHost của filter không có handler — test bắt được, đã đổi sang guard) — 6/6 xanh.
  * Sự cố thật: Equifax 2017 — chứng chỉ của thiết bị giám sát hết hạn 19 tháng ⇒ không thấy dữ liệu bị rút (House Oversight 12/2018).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-15-2-request-id', title: 'Node.js 15.2 — Một mã xuyên mọi tầng', sub: 'Đưa request id xuống tận service/repository bằng AsyncLocalStorage.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-0-8-bat-dau-tai-day', title: 'Testing — Bắt đầu tại đây', sub: 'Tư duy test; Chương 8 của khoá này dạy test Nest kỹ hơn.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-15-2-request-id', title: 'Node.js 15.2 — Correlation: one id through every layer|||Node.js 15.2 — Một mã xuyên mọi tầng', sub: 'Carrying the request id down to the service/repository with AsyncLocalStorage.|||Đưa request id xuống tận service/repository bằng AsyncLocalStorage.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-0-8-bat-dau-tai-day', title: 'Testing — Start here|||Testing — Bắt đầu tại đây', sub: 'Thinking about tests; Chapter 8 of this course covers Nest testing in more depth.|||Tư duy test; Chương 8 của khoá này dạy test Nest kỹ hơn.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('🛡️', 'OWASP Top 10 2021 — A09 Security Logging and Monitoring Failures', 'Không ghi, không giám sát thì không phát hiện được tấn công.', 'https://owasp.org/Top10/A09_2021-Security_Logging_and_Monitoring_Failures/'),
-  nguon('📰', 'House Oversight Committee — báo cáo Equifax (12/2018)', 'Chứng chỉ giám sát hết hạn 19 tháng: không thấy dữ liệu bị rút ra.', 'https://oversight.house.gov/report/committee-releases-report-revealing-new-information-on-equifax-data-breach/'),
+  nguon('🛡️', 'OWASP Top 10 2021 — A09 Security Logging and Monitoring Failures', 'No logging and no monitoring means attacks are not detected.|||Không ghi, không giám sát thì không phát hiện được tấn công.', 'https://owasp.org/Top10/A09_2021-Security_Logging_and_Monitoring_Failures/'),
+  nguon('📰', 'House Oversight Committee — the Equifax report (12/2018)|||House Oversight Committee — báo cáo Equifax (12/2018)', 'A monitoring certificate had been expired for 19 months: nobody saw the data being taken out.|||Chứng chỉ giám sát hết hạn 19 tháng: không thấy dữ liệu bị rút ra.', 'https://oversight.house.gov/report/committee-releases-report-revealing-new-information-on-equifax-data-breach/'),
 ].join('\n');
 const MA_RID = "import { Injectable, NestMiddleware } from '@nestjs/common';\nimport type { NextFunction, Request, Response } from 'express';\nimport { randomUUID } from 'node:crypto';\n\n/** YC1 — mọi request có id (nhận từ phía trước nếu hợp lệ), trả lại ở header x-request-id. */\n@Injectable()\nexport class RequestIdMiddleware implements NestMiddleware {\n  use(req: Request, res: Response, next: NextFunction) {\n    const goi = req.header('x-request-id');\n    const id = goi && /^[\\w-]{1,64}$/.test(goi) ? goi : randomUUID();\n    (req as any).id = id;\n    res.setHeader('x-request-id', id);\n    next();\n  }\n}";
 const MA_SINK = "import { Injectable } from '@nestjs/common';\n\nexport interface DongKiemToan {\n  reqId: string; nguoiDung: string | null; hanhDong: string; ketQua: number; ms: number;\n}\n/** Nơi ghi nhật ký kiểm toán. Thật: bảng audit_log hoặc dịch vụ log; ở lab: mảng + một dòng JSON ra stdout. */\n@Injectable()\nexport class AuditSink {\n  readonly dong: DongKiemToan[] = [];\n  ghi(d: DongKiemToan) { this.dong.push(d); if (process.env.IN_LOG) console.log(JSON.stringify(d)); }\n}";
@@ -119,8 +119,8 @@ export default {
 <li>Write tests that pin the order of layers, not only features.</li>
 <li>Log denials too — and log them where the handler is known (the guard).</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -203,8 +203,8 @@ ${NGUON}
 <li>Viết test ghim thứ tự các lớp, không chỉ test tính năng.</li>
 <li>Ghi cả lần bị từ chối — và ghi ở nơi biết handler (guard).</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

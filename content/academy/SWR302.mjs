@@ -377,7 +377,7 @@ export default {
 </table>
 <p>Common NFR categories (remember with the word "quality attributes"): <strong>Performance</strong>, <strong>Security</strong>, <strong>Usability</strong>, <strong>Reliability / Availability</strong>, <strong>Scalability</strong>, <strong>Maintainability</strong>, <strong>Portability</strong>. NFRs are where projects quietly fail — teams write the features but forget "it must handle 1,000 concurrent users."</p>
 <div class="pitfall"><b>Requirement vs design leak.</b> Beginners write "the system shall store users in a PostgreSQL table" — that names a technology, i.e. a design choice, not a need. Keep requirements <em>solution-free</em> so designers have room to choose the best implementation. Ask: "would this still be true if we built it a completely different way?"</div>
-<h3>Ví dụ có lời giải · Worked example (classify these requirements)</h3>
+<h3>Worked example (classify these requirements)</h3>
 <p>Label each of the following as Business (B), User (U), Functional (F) or Non-functional (N):</p>
 <div class="out"><b>Statements &amp; answers:</b>
 <br>1. "Cut checkout abandonment by 25% this year." → <b>B</b> (business objective, measurable value)
@@ -449,7 +449,7 @@ export default {
   <li><strong>Schedule &amp; budget overrun</strong> — endless "just one more change."</li>
   <li><strong>Frustrated users &amp; a mistrustful client</strong> — the demo reveals the gap too late.</li>
 </ul>
-<h3>Ví dụ có lời giải · Worked example (put a number on it)</h3>
+<h3>Worked example (put a number on it)</h3>
 <p>A team misreads a rule: they build "apply the discount to the subtotal" when the business meant "apply it after tax." Compare fixing it at two phases.</p>
 <div class="out"><b>If caught in a requirements review:</b> analyst edits one line in the SRS → ~15 minutes, cost ≈ 1 unit.
 <br><b>If caught in production:</b> bug report → reproduce → change code → re-test checkout → hotfix deploy → <em>refund customers who were overcharged</em> → ~2 weeks of several people + trust damage, cost ≈ 100+ units.
@@ -538,7 +538,7 @@ export default {
 <h3>Resolving conflicting requirements</h3>
 <p>Different stakeholders will want opposite things (marketing wants more data collection; users want more privacy). The BA doesn't pick a favorite — they surface the conflict, trace each need to a business objective, and escalate to the <strong>decision maker</strong> with the authority to resolve it. Document the decision and the rationale.</p>
 <div class="pitfall"><b>The "expansive users, cautious sponsor" trap.</b> Users always want more features; the sponsor pays the bill. If you gather requirements only from users you get an unaffordable wish-list. Always anchor user requests back to the business requirements — a feature that serves no business objective is a candidate to cut.</div>
-<h3>Ví dụ có lời giải · Worked example (map the stakeholders)</h3>
+<h3>Worked example (map the stakeholders)</h3>
 <p>For a university library app, list stakeholders and classify the users.</p>
 <div class="out"><b>Stakeholders:</b> Library director (sponsor), students &amp; lecturers (users), library staff (users), IT operations (support), university finance (billing/fines policy), data-protection officer (compliance).
 <br><b>User classes:</b> <b>Borrower</b> (search, reserve, borrow) · <b>Librarian</b> (check-in/out, manage catalog) · <b>Admin</b> (accounts, reports).
@@ -634,7 +634,7 @@ export default {
   </tbody>
 </table>
 <div class="pitfall"><b>Don't rely on interviews alone.</b> People describe the "official" process, not the messy reality — they forget the workarounds, exceptions and the sticky note on the monitor. That's why <em>observation</em> is priceless: it catches the assumed and implied requirements nobody says out loud.</div>
-<h3>Ví dụ có lời giải · Worked example (pick the technique)</h3>
+<h3>Worked example (pick the technique)</h3>
 <p>You must gather requirements for a new hospital nurse-station app. Match techniques to needs.</p>
 <div class="out"><b>Goal 1:</b> understand the real ward workflow &amp; time pressure → <b>Observation</b> (shadow a nurse for a shift).
 <br><b>Goal 2:</b> reconcile conflicting needs of nurses, doctors &amp; IT security → <b>Workshop</b> (all in one room).
@@ -717,7 +717,7 @@ export default {
   <li>Ask about the "unhappy paths": errors, empty states, concurrent users, security.</li>
 </ul>
 <div class="pitfall"><b>Some cautions about elicitation.</b> Beware <em>analysis paralysis</em> (eliciting forever without deciding), <em>designing during elicitation</em> (jumping to solutions before the need is clear), and <em>the loudest voice winning</em> (a dominant stakeholder drowning out quiet but important user classes). The facilitator's job is to keep the session on needs and give every class airtime.</div>
-<h3>Ví dụ có lời giải · Worked example (surface the implied requirement)</h3>
+<h3>Worked example (surface the implied requirement)</h3>
 <p>A client says: "Users log in with their email and password." Sounds complete. Hunt the implied requirements.</p>
 <div class="out"><b>Questions that surface hidden needs:</b>
 <br>• What if the password is wrong 5 times? → <em>account lockout</em> requirement (missing!).
@@ -810,7 +810,7 @@ export default {
 <p class="lead">A user requirement describes a <strong>goal a user wants to accomplish</strong>. The two dominant ways to write these are <strong>use cases</strong> (detailed, structured — favored in plan-driven projects) and <strong>user stories</strong> (short, conversational — favored in Agile). Both describe usage from the user's viewpoint, not the system's internals.</p>
 <h3>The use case</h3>
 <p>A use case describes a complete interaction between an <strong>actor</strong> (a user role, or another system) and the system to achieve a goal. Its power is the <strong>alternative and exception flows</strong> — they force you to think through what happens when things go wrong.</p>
-<h3>Ví dụ có lời giải · Worked example (a full use case)</h3>
+<h3>Worked example (a full use case)</h3>
 <div class="out"><b>Use Case UC-07: Withdraw cash from ATM</b>
 <br><b>Primary actor:</b> Cardholder
 <br><b>Preconditions:</b> Card is inserted; cardholder is authenticated (PIN verified).
@@ -940,7 +940,7 @@ export default {
 </div>
 <p>Other models Wiegers covers: <strong>swimlane diagrams</strong> (who does what across roles), <strong>state-transition diagrams &amp; state tables</strong> (an object's lifecycle — e.g. an order's states), <strong>decision tables/trees</strong> (complex conditional logic), and <strong>event-response tables</strong>.</p>
 <div class="pitfall"><b>A model is an aid, not the deliverable.</b> Don't model everything to death — draw the model that clarifies a <em>risky or complex</em> part. A DFD of a trivial CRUD screen wastes time; a state diagram of a complicated order lifecycle prevents bugs. Match the model to the difficulty.</div>
-<h3>Ví dụ có lời giải · Worked example (state-transition table)</h3>
+<h3>Worked example (state-transition table)</h3>
 <p>Model the lifecycle of a support ticket. States: New, Open, Pending, Resolved, Closed.</p>
 <div class="out"><b>State table (current state × event → next state):</b>
 <br>New + "agent picks up" → Open
@@ -1073,7 +1073,7 @@ export default {
 </table>
 <p>And the <em>collection</em> as a whole must be complete, consistent, and modifiable (well-organized so a change is easy).</p>
 <div class="pitfall"><b>Ambiguity words that make a requirement untestable:</b> "user-friendly", "fast", "efficient", "as appropriate", "etc.", "flexible", "robust", "minimal", "state-of-the-art". If you can't write a test for it, it's not a requirement yet — it's a wish. Replace every vague word with a measurable number.</div>
-<h3>Ví dụ có lời giải · Worked example (turn a vague wish into a good requirement)</h3>
+<h3>Worked example (turn a vague wish into a good requirement)</h3>
 <p>A customer says: <em>"The report screen should be fast and easy to use."</em> Let's fix it step by step.</p>
 <div class="out"><b>Step 1 — Spot the problems:</b> "fast" (unmeasurable), "easy to use" (unmeasurable), "should" (mandatory?), two requirements jammed in one sentence.
 <br><b>Step 2 — Split &amp; ask the numbers:</b> How fast? Under what load? Easy = how measured? Ask the customer: "≤ 3 seconds for up to 10,000 rows" and "a new user finds the export button without help."
@@ -1225,7 +1225,7 @@ export default {
 <pre>Given &lt;a context&gt;
 When  &lt;an action happens&gt;
 Then  &lt;an observable outcome&gt;</pre>
-<h3>Ví dụ có lời giải · Worked example (acceptance criteria for a story)</h3>
+<h3>Worked example (acceptance criteria for a story)</h3>
 <p>Story: <em>"As a member, I want to reset my password by email, so that I can regain access."</em> Write its acceptance criteria.</p>
 <div class="out"><b>AC-1 (happy path):</b> Given a registered email, When the user requests a reset, Then a reset link valid for 15 minutes is emailed within 60 seconds.
 <br><b>AC-2 (use the link):</b> Given a valid, unexpired link, When the user sets a new compliant password, Then the password is updated and the user can log in with it.
@@ -1319,7 +1319,7 @@ Then  &lt;một kết quả quan sát được&gt;</pre>
 </div>
 <p>The <strong>Change Control Board (CCB)</strong> is the group with authority to approve or reject changes — usually a small mix of sponsor, lead dev, BA and QA. <strong>Impact analysis</strong> is the key skill: before saying "yes", trace the change through everything it touches (that's where the traceability matrix in 7.2 earns its keep).</p>
 <div class="pitfall"><b>"It's just a small change."</b> The most dangerous sentence in software. A one-line requirement change can ripple into design, three modules, five tests and the user manual. Never approve a change on gut feel — run impact analysis first. Skipping it is how projects die by a thousand "small" changes.</div>
-<h3>Ví dụ có lời giải · Worked example (impact analysis of a change)</h3>
+<h3>Worked example (impact analysis of a change)</h3>
 <p>Change request: "Allow customers to pay with cryptocurrency." Do a quick impact analysis.</p>
 <div class="out"><b>Requirements touched:</b> payment use case (new alt flow), refund policy, receipt format, order_status enum (+CRYPTO_PENDING).
 <br><b>NFRs affected:</b> security (wallet handling), performance (blockchain confirmation delay breaks the "≤2s confirmation" NFR!).
@@ -1383,7 +1383,7 @@ Then  &lt;một kết quả quan sát được&gt;</pre>
 </ul>
 <h3>The requirements traceability matrix (RTM)</h3>
 <p>The RTM is a table linking each element in the chain. A common form traces <em>Business objective → User requirement → Functional requirement → Design → Code → Test case</em>.</p>
-<h3>Ví dụ có lời giải · Worked example (a small RTM)</h3>
+<h3>Worked example (a small RTM)</h3>
 <div class="out"><b>Requirements Traceability Matrix — password recovery feature</b></div>
 <table>
   <thead><tr><th>Business obj.</th><th>User req.</th><th>Functional req.</th><th>Design module</th><th>Test case</th></tr></thead>
@@ -1476,7 +1476,7 @@ Then  &lt;một kết quả quan sát được&gt;</pre>
   <div class="lz-step"><div class="lz-k">Verbs</div><div class="lz-t">Methods</div><div class="lz-d">placeOrder(), calculateTotal()</div></div>
   <div class="lz-step"><div class="lz-k">Relations</div><div class="lz-t">Associations</div><div class="lz-d">Customer places Order</div></div>
 </div>
-<h3>Ví dụ có lời giải · Worked example (requirement → classes)</h3>
+<h3>Worked example (requirement → classes)</h3>
 <p>Requirement: "A <u>customer</u> <u>places</u> an <u>order</u> containing one or more <u>books</u>; the system <u>calculates</u> the order <u>total</u> including tax."</p>
 <div class="out"><b>Candidate classes (nouns):</b> Customer, Order, OrderLine, Book.
 <br><b>Attributes:</b> Order.total, Order.tax, Book.price, OrderLine.quantity.
@@ -1619,7 +1619,7 @@ Then  &lt;một kết quả quan sát được&gt;</pre>
   </tbody>
 </table>
 <div class="pitfall"><b>"We're Agile, so we don't do requirements."</b> A dangerous myth. Agile does <em>more</em> requirements conversations, not fewer — just smaller and continuous. Teams that skip acceptance criteria and refinement don't become fast; they become a feature factory building the wrong things quickly. Agile removes the big up-front document, not the thinking.</div>
-<h3>Ví dụ có lời giải · Worked example (map a story)</h3>
+<h3>Worked example (map a story)</h3>
 <div class="out"><b>Epic:</b> "Customer buys a product."
 <br><b>Backbone (activities):</b> Browse → Select → Checkout → Pay → Track.
 <br><b>Stories under "Checkout":</b> apply coupon (Should), save cart (Could), guest checkout (Must), address book (Could).
@@ -1716,7 +1716,7 @@ Then  &lt;một kết quả quan sát được&gt;</pre>
 </div>
 <h3>Prioritization by value, cost &amp; risk</h3>
 <p>A more analytical approach scores each requirement on <strong>value</strong> (to the customer), <strong>cost</strong> (to build) and <strong>risk</strong>. A simple priority ≈ value ÷ (cost + risk) surfaces the "quick wins": high value, low cost. Do those first.</p>
-<h3>Ví dụ có lời giải · Worked example (rank four features)</h3>
+<h3>Worked example (rank four features)</h3>
 <div class="out"><b>Score 1–9 (higher value = better; higher cost/risk = worse). Priority = Value ÷ (Cost+Risk):</b>
 <br>• Guest checkout — V=9, C=3, R=2 → 9/5 = <b>1.80</b> → do FIRST (Must)
 <br>• Coupon codes — V=6, C=4, R=2 → 6/6 = <b>1.00</b> (Should)
@@ -1787,7 +1787,7 @@ Then  &lt;một kết quả quan sát được&gt;</pre>
   <li><strong>Monitoring &amp; drift requirements</strong> — the world changes, so accuracy decays; specify retraining triggers and monitoring.</li>
   <li><strong>Human-in-the-loop / fallback</strong> — what happens when confidence is low? Escalate to a human.</li>
 </ul>
-<h3>Ví dụ có lời giải · Worked example (turn an AI wish into requirements)</h3>
+<h3>Worked example (turn an AI wish into requirements)</h3>
 <p>Stakeholder: "Build an AI that reads receipts and enters the expense automatically." Draft real requirements.</p>
 <div class="out"><b>Functional:</b> FR — "The system shall extract vendor, date and total from an uploaded receipt image."
 <br><b>Model performance:</b> "Field-level extraction accuracy shall be ≥ 95% for total and date on the test set of 2,000 receipts."

@@ -5,13 +5,13 @@
  * giữ x-request-id sv-an-0001), production với khoá mốc 4 "admin-7c1e" ⇒ thoát mã 1 "khoá production cần ≥ 24 ký tự", production
  * đúng ⇒ log JSON, /docs 404. Bỏ RequestIdMiddleware + TimingInterceptor (pino-http thay), ApiKeyGuard đọc ConfigService.
  */
-import { lienKet } from '../_chung.mjs';
+import { lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — Dự án xuyên suốt', sub: 'Đề tài, 11 mốc và thang điểm 100 — mốc 5 nằm ở đâu trong lộ trình.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-4-6-moc-du-an', title: 'NestJS 4.6 — Mốc dự án 4', sub: 'Điểm xuất phát của mốc này: DTO, kiểm dữ liệu và OpenAPI.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — The course project: pick a topic, and the lab-booking capstone|||NestJS 0.2 — Dự án xuyên suốt', sub: 'The topic, the 11 milestones and the 100-point scale: where milestone 5 sits on the path.|||Đề tài, 11 mốc và thang điểm 100 — mốc 5 nằm ở đâu trong lộ trình.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-4-6-moc-du-an', title: 'NestJS 4.6 — Project milestone 4: DTOs, validation and API docs for your topic|||NestJS 4.6 — Mốc dự án 4', sub: 'Where this milestone starts: DTOs, validation and OpenAPI.|||Điểm xuất phát của mốc này: DTO, kiểm dữ liệu và OpenAPI.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 const MA_SCHEMA = "// env.schema.ts — mọi biến môi trường của lab-booking: kiểu, luật, mặc định. Thêm biến mới ⇒ thêm vào đây + .env.example\nimport { z } from 'zod';\n\nconst coDung = z.enum(['true', 'false']).transform((v) => v === 'true');\nconst danhSach = (phanTu: z.ZodType<string, string>) => z.string().transform((s) => s.split(',').map((x) => x.trim()).filter(Boolean)).pipe(z.array(phanTu));\n\nexport const EnvSchema = z.object({\n  NODE_ENV: z.enum(['development', 'test', 'production']),\n  PORT: z.coerce.number().int().min(1).max(65535).default(3000),\n  LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'silent']).default('info'),\n  API_KEYS: danhSach(z.string().min(8)).pipe(z.array(z.string()).min(1, 'cần ít nhất một khoá')),\n  SWAGGER: coDung.default(false),\n  BODY_LIMIT: z.string().regex(/^\\d+(kb|mb)$/).default('16kb'),\n}).superRefine((e, ctx) => {\n  if (e.NODE_ENV !== 'production') return;\n  if (e.SWAGGER) ctx.addIssue({ code: 'custom', path: ['SWAGGER'], message: 'không bật /docs ở production' });\n  if (e.LOG_LEVEL === 'debug') ctx.addIssue({ code: 'custom', path: ['LOG_LEVEL'], message: 'không dùng debug ở production' });\n  e.API_KEYS.forEach((k, i) => { if (k.length < 24) ctx.addIssue({ code: 'custom', path: ['API_KEYS', i], message: 'khoá production cần ≥ 24 ký tự' }); });\n});\nexport type Env = z.infer<typeof EnvSchema>;";
 const MA_CFG = "// app-config.module.ts — production chỉ tin biến của tiến trình (do Docker/CI cấp); dev/test đọc thêm .env.<môi trường>\nimport { Module } from '@nestjs/common';\nimport { ConfigModule } from '@nestjs/config';\nimport { EnvSchema } from './env.schema.js';\n\nconst moiTruong = process.env.NODE_ENV ?? 'development';\n@Module({\n  imports: [ConfigModule.forRoot({\n    isGlobal: true, cache: true, skipProcessEnv: true, validationSchema: EnvSchema,\n    ignoreEnvFile: moiTruong === 'production',\n    envFilePath: [`.env.${moiTruong}.local`, `.env.${moiTruong}`],\n  })],\n})\nexport class AppConfigModule {}";
@@ -83,7 +83,7 @@ export default {
 </tbody>
 </table>
 <p>Commit message suggestion: <code>feat(config): validated env schema, pino logging, request id (milestone 5)</code>.</p>
-${THE}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -136,7 +136,7 @@ ${THE}
 </tbody>
 </table>
 <p>Gợi ý thông điệp commit: <code>feat(config): validated env schema, pino logging, request id (milestone 5)</code>.</p>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

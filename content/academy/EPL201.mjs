@@ -188,7 +188,7 @@ const c3 = doc('epl201-3-1-privacy-data', '3.1 — Privacy & personal data|||3.1
   [[
     `<span class="eyebrow">EPL201 · Chapter 3 · Lesson 3.1</span>
 <h2>Privacy &amp; personal data</h2>
-<p class="lead">Modern marketing runs on data — but personal data belongs to the person, not the marketer. Two regimes set the rules: the EU's <strong>GDPR</strong> and Vietnam's <strong>Nghị định 13/2023/NĐ-CP</strong> (PDPD).</p>
+<p class="lead">Modern marketing runs on data — but personal data belongs to the person, not the marketer. Two regimes set the rules: the EU's <strong>GDPR</strong> and Vietnam's <strong>Decree 13/2023/NĐ-CP</strong> (PDPD).</p>
 <h3>GDPR core principles</h3>
 <ul>
 <li><strong>Lawful basis</strong> — you need a legal reason to process data; the strongest for marketing is <strong>consent</strong>.</li>

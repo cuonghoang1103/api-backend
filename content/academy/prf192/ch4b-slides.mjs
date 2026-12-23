@@ -77,7 +77,7 @@ printf("%d\\n", S);</code></pre>
 The value 0 here is called a <strong>sentinel</strong>: a data value that means "stop", not "add this". Adding it is harmless only because 0 is the neutral element of addition — for a product you would need <code>if (x != 0) P *= x;</code>.</li>
 <li><strong>The question that identifies a loop</strong> — "does the same kind of step happen more than once, with something changing between the steps?" If yes, loop. What changes between steps is your loop variable.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: Example 1 → fixed loop, 100 lượt, S = 5050 (đã chạy thật). Example 2 → variable loop, số lượt do người dùng quyết định, dừng khi gặp sentinel 0.</p>`,
+<p class="dap-an">✅ Answer: Example 1 → fixed loop, 100 passes, S = 5050 (really run). Example 2 → variable loop: the user decides the number of passes, and it stops at the sentinel 0.</p>`,
         `<p class="y-chinh">🎯 Trước khi viết code, bạn phải <em>nhận ra</em> bài toán cần vòng lặp. Dấu hiệu là một động từ lặp lại: "some additions are performed", "accept and add numbers".</p>
 <ul>
 <li><strong>Ví dụ 1 trên slide</strong> — "Calculate S = 1 + 2 + 3 + 4 + 5 + 6 + 7 + … + 100". Lập luận của chính slide: <em>có nhiều phép cộng được thực hiện → Loop</em>. Một dấu <code>+</code> là một câu lệnh; chín mươi chín dấu cộng theo một quy luật là một vòng lặp.</li>
@@ -156,7 +156,7 @@ int main(void) {
 }</code></pre></li>
 </ul>
 <p class="pitfall">⚠️ The parity test <code>n % 2 == 1</code> is <strong>false for negative odd numbers in C</strong>: measured, <code>-3 % 2</code> is <code>-1</code>, not <code>1</code>. Here it is harmless (for n ≤ 0 the loop never runs), but as a habit write <code>n % 2 != 0</code>, which is correct for every sign.</p>
-<p class="dap-an">✅ Đáp án: expr1 n=7 → 16, n=8 → 20 · expr2 n=10 → 30, n=9 → 25 · expr3 n=3 → 2,611111. Cả ba đều đã biên dịch bằng <code>cc -Wall … -lm</code> và chạy thật.</p>`,
+<p class="dap-an">✅ Answer: expr1 n=7 → 16, n=8 → 20 · expr2 n=10 → 30, n=9 → 25 · expr3 n=3 → 2.611111. All three were compiled with <code>cc -Wall … -lm</code> and really run.</p>`,
         `<p class="y-chinh">🎯 Ba biểu thức khó hơn, mỗi cái giải bằng đúng công thức ba dòng — và mỗi cái giấu một cái bẫy khác nhau: tính chẵn lẻ, đếm lùi, và một lời gọi thư viện.</p>
 <ul>
 <li><strong>Biểu thức 1</strong> — S = 0 khi n ≤ 0; S = 1+3+5+…+n khi n lẻ; S = 2+4+6+…+n khi n chẵn. Đáp án của slide: <code>S = 0; i = (n%2==1) ? 1 : 2;</code> · điều kiện <code>i &lt;= n</code> · việc làm <code>S += i; i += 2;</code>. Một toán tử điều kiện thay cho cả hai nhánh.</li>
@@ -239,20 +239,20 @@ int main(void) {
 }</code></pre></li>
 <li><strong>Trace table for n = 5</strong> — one row per test of the condition:
 <table>
-<tr><th>Lượt</th><th>i (trước thân)</th><th>i &lt;= 5 ?</th><th>sum += i</th><th>i++ → i</th></tr>
-<tr><td>khởi tạo</td><td>1</td><td>—</td><td>sum = 0</td><td>—</td></tr>
-<tr><td>1</td><td>1</td><td>đúng</td><td>0 + 1 = 1</td><td>2</td></tr>
-<tr><td>2</td><td>2</td><td>đúng</td><td>1 + 2 = 3</td><td>3</td></tr>
-<tr><td>3</td><td>3</td><td>đúng</td><td>3 + 3 = 6</td><td>4</td></tr>
-<tr><td>4</td><td>4</td><td>đúng</td><td>6 + 4 = 10</td><td>5</td></tr>
-<tr><td>5</td><td>5</td><td>đúng</td><td>10 + 5 = 15</td><td>6</td></tr>
-<tr><td>6</td><td>6</td><td><strong>sai → thoát</strong></td><td>—</td><td>—</td></tr>
+<tr><th>Pass</th><th>i (before the body)</th><th>i &lt;= 5 ?</th><th>sum += i</th><th>i++ → i</th></tr>
+<tr><td>initialisation</td><td>1</td><td>—</td><td>sum = 0</td><td>—</td></tr>
+<tr><td>1</td><td>1</td><td>true</td><td>0 + 1 = 1</td><td>2</td></tr>
+<tr><td>2</td><td>2</td><td>true</td><td>1 + 2 = 3</td><td>3</td></tr>
+<tr><td>3</td><td>3</td><td>true</td><td>3 + 3 = 6</td><td>4</td></tr>
+<tr><td>4</td><td>4</td><td>true</td><td>6 + 4 = 10</td><td>5</td></tr>
+<tr><td>5</td><td>5</td><td>true</td><td>10 + 5 = 15</td><td>6</td></tr>
+<tr><td>6</td><td>6</td><td><strong>false → exit</strong></td><td>—</td><td>—</td></tr>
 </table></li>
 <li><strong>Off-by-one, the classic</strong> — change <code>i &lt;= n</code> to <code>i &lt; n</code> and for n = 10 the answer drops from <strong>55</strong> to <strong>45</strong>: the last term n is silently missing. Both compile, both run, only one is right. Measured, not guessed.</li>
 <li><strong>How to check for off-by-one in two seconds</strong> — count the repetitions, not the values. <code>for (i = 0; i &lt; n; i++)</code> runs exactly n times; <code>for (i = 1; i &lt;= n; i++)</code> also runs exactly n times; <code>for (i = 0; i &lt;= n; i++)</code> runs <strong>n + 1</strong> times. Memorise the third one as the usual bug.</li>
 <li><strong>The slide's own homework</strong> — "Requirement: Students practice other structures of for and give feedback", i.e. rewrite this same program with each of the four forms from slide 28. Do it: the loop that counts down (<code>for (i = n; i &gt;= 1; i--)</code>) gives the same 15 and proves the order of addition does not matter here.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: n = 5 → Sum = 15 · n = 10 → 55 · n = 100 → 5050 (đã chạy thật). Bản viết nhầm <code>i &lt; n</code> với n = 10 cho 45.</p>`,
+<p class="dap-an">✅ Answer: n = 5 → Sum = 15 · n = 10 → 55 · n = 100 → 5050 (really run). The mistyped version <code>i &lt; n</code> with n = 10 gives 45.</p>`,
         `<p class="y-chinh">🎯 Ví dụ giải đầy đủ của slide: đọc n, tính 1+2+3+…+n, in ra. Các cột phân tích chính là công thức ba dòng của slide 26.</p>
 <ul>
 <li><strong>Phân tích, nguyên văn trên slide</strong> — Biến nhận vào: <code>int n</code> · Tổng 1..N: <code>int sum</code> · Giải thuật: nhận n → Vòng lặp (Khởi tạo i = 1, sum = 0 · Điều kiện i &lt;= n · Việc làm: sum += i; i++) → in sum.</li>
@@ -419,7 +419,7 @@ do {
 <li><strong>The classic failure of the <code>while</code> version</strong> — deleting or misplacing <code>code = code + 1;</code>. The program then prints code 0 forever. With <code>for</code>, forgetting the step is much harder because the header looks incomplete. This is the strongest practical argument for using <code>for</code> whenever you are counting.</li>
 <li><strong>How to answer this in an exam</strong> — write the three parts as comments first (<code>/* init */ /* condition */ /* step */</code>), then place them according to the keyword. You will never lose the step again.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: cả ba bản (for / while / do…while) in ra 256 dòng giống hệt nhau; đã kiểm bằng cách chạy đoạn 65..69 và so từng cột: A 65 101 41 · B 66 102 42 · C 67 103 43 · D 68 104 44 · E 69 105 45.</p>`,
+<p class="dap-an">✅ Answer: all three versions (for / while / do…while) print the same 256 lines; checked by running the range 65..69 and comparing each column: A 65 101 41 · B 66 102 42 · C 67 103 43 · D 68 104 44 · E 69 105 45.</p>`,
         `<p class="y-chinh">🎯 Practice 4 là Practice 3 lặp lại y nguyên từng chữ — cùng bảng ASCII, cùng phần phân tích — nhưng giờ phải viết bằng <code>while</code> và bằng <code>do … while</code>. Ý ở đây là ba phần không biến mất; chúng chỉ đổi chỗ.</p>
 <ul>
 <li><strong>Phân tích y hệt slide 30</strong> — ASCII code: 0 → 255 · Khởi tạo: <code>int code = 0</code> · Điều kiện: <code>code &lt; 256</code> · Việc làm: in mã ở 4 định dạng, rồi <code>code = code + 1</code>. Giảng viên lặp lại slide có chủ ý: bài toán giống hệt, từ khoá khác.</li>
@@ -463,26 +463,26 @@ int main(void) {
 <li><strong>Why <code>sum += x;</code> before the test is safe</strong> — the terminator is 0, and adding 0 changes nothing. The algorithm is therefore allowed to be sloppy on purpose. Change the requirement to a <em>product</em> and the same shape becomes a bug: every run would return 0.</li>
 <li><strong>Trace table, data set 1: 10, 20, 30, 0</strong>:
 <table>
-<tr><th>Lượt</th><th>x đọc vào</th><th>sum += x</th><th>x != 0 ?</th></tr>
-<tr><td>khởi tạo</td><td>—</td><td>sum = 0</td><td>—</td></tr>
-<tr><td>1</td><td>10</td><td>0 + 10 = 10</td><td>đúng → lặp tiếp</td></tr>
-<tr><td>2</td><td>20</td><td>10 + 20 = 30</td><td>đúng → lặp tiếp</td></tr>
-<tr><td>3</td><td>30</td><td>30 + 30 = 60</td><td>đúng → lặp tiếp</td></tr>
-<tr><td>4</td><td>0</td><td>60 + 0 = 60</td><td><strong>sai → thoát</strong></td></tr>
+<tr><th>Pass</th><th>x read</th><th>sum += x</th><th>x != 0 ?</th></tr>
+<tr><td>initialisation</td><td>—</td><td>sum = 0</td><td>—</td></tr>
+<tr><td>1</td><td>10</td><td>0 + 10 = 10</td><td>true → loop again</td></tr>
+<tr><td>2</td><td>20</td><td>10 + 20 = 30</td><td>true → loop again</td></tr>
+<tr><td>3</td><td>30</td><td>30 + 30 = 60</td><td>true → loop again</td></tr>
+<tr><td>4</td><td>0</td><td>60 + 0 = 60</td><td><strong>false → exit</strong></td></tr>
 </table>
 Output measured: <code>Sum = 60</code>.</li>
 <li><strong>Trace table, data set 2: 7, -3, 0</strong>:
 <table>
-<tr><th>Lượt</th><th>x</th><th>sum</th><th>x != 0 ?</th></tr>
-<tr><td>khởi tạo</td><td>—</td><td>0</td><td>—</td></tr>
-<tr><td>1</td><td>7</td><td>7</td><td>đúng</td></tr>
-<tr><td>2</td><td>-3</td><td>4</td><td>đúng</td></tr>
-<tr><td>3</td><td>0</td><td>4</td><td><strong>sai → thoát</strong></td></tr>
+<tr><th>Pass</th><th>x</th><th>sum</th><th>x != 0 ?</th></tr>
+<tr><td>initialisation</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>1</td><td>7</td><td>7</td><td>true</td></tr>
+<tr><td>2</td><td>-3</td><td>4</td><td>true</td></tr>
+<tr><td>3</td><td>0</td><td>4</td><td><strong>false → exit</strong></td></tr>
 </table>
 Output measured: <code>Sum = 4</code>. Negative inputs are accepted — the requirement says "integers", not "positive integers".</li>
 <li><strong>Trace table, data set 3 (the edge case): 0 straight away</strong> — one repetition runs, x = 0, sum stays 0, the test fails, output measured: <code>Sum = 0</code>. A <code>while</code> version would print 0 as well here, but only because <code>sum</code> was initialised; with <code>while (x != 0)</code> and no initial read, <code>x</code> would be used uninitialised — undefined behaviour.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: 10 20 30 0 → <strong>Sum = 60</strong> · 7 -3 0 → <strong>Sum = 4</strong> · 0 → <strong>Sum = 0</strong>. Cả ba đều đã biên dịch bằng <code>cc -Wall</code> và chạy thật với dữ liệu đưa qua đường ống.</p>
+<p class="dap-an">✅ Answer: 10 20 30 0 → <strong>Sum = 60</strong> · 7 -3 0 → <strong>Sum = 4</strong> · 0 → <strong>Sum = 0</strong>. All three were compiled with <code>cc -Wall</code> and really run with input sent through a pipe.</p>
 <p class="pitfall">⚠️ If the user types a letter instead of a number, <code>scanf("%d", &amp;x)</code> returns 0, leaves <code>x</code> untouched and leaves the letter in the input buffer — the loop then spins forever on the same bad character. The professional fix is to test the return value: <code>if (scanf("%d", &amp;x) != 1) break;</code>.</p>`,
         `<p class="y-chinh">🎯 Exercise 1: "in ra tổng các số nguyên người dùng nhập. Việc nhập kết thúc khi người dùng gõ 0." Slide cho sẵn giải thuật; ở đây nó được hiện thực, chạy thật và lập bảng vết.</p>
 <ul>
@@ -552,12 +552,12 @@ int main(void) {
 }</code></pre></li>
 <li><strong>Trace table for the slide's own input <code>abc1234fGH+-*/?</code> then ENTER</strong> — the branch taken, repetition by repetition:
 <table>
-<tr><th>Lượt</th><th>c</th><th>Nhánh</th><th>noDigits</th><th>noLetters</th><th>noOthers</th><th>c != 10 ?</th></tr>
-<tr><td>1–3</td><td>a b c</td><td>letter</td><td>0</td><td>3</td><td>0</td><td>đúng</td></tr>
-<tr><td>4–7</td><td>1 2 3 4</td><td>digit</td><td>4</td><td>3</td><td>0</td><td>đúng</td></tr>
-<tr><td>8–10</td><td>f G H</td><td>letter</td><td>4</td><td>6</td><td>0</td><td>đúng</td></tr>
-<tr><td>11–15</td><td>+ - * / ?</td><td>other</td><td>4</td><td>6</td><td>5</td><td>đúng</td></tr>
-<tr><td>16</td><td>ENTER (10)</td><td><strong>other</strong></td><td>4</td><td>6</td><td><strong>6</strong></td><td><strong>sai → thoát</strong></td></tr>
+<tr><th>Pass</th><th>c</th><th>Nhánh</th><th>noDigits</th><th>noLetters</th><th>noOthers</th><th>c != 10 ?</th></tr>
+<tr><td>1–3</td><td>a b c</td><td>letter</td><td>0</td><td>3</td><td>0</td><td>true</td></tr>
+<tr><td>4–7</td><td>1 2 3 4</td><td>digit</td><td>4</td><td>3</td><td>0</td><td>true</td></tr>
+<tr><td>8–10</td><td>f G H</td><td>letter</td><td>4</td><td>6</td><td>0</td><td>true</td></tr>
+<tr><td>11–15</td><td>+ - * / ?</td><td>other</td><td>4</td><td>6</td><td>5</td><td>true</td></tr>
+<tr><td>16</td><td>ENTER (10)</td><td><strong>other</strong></td><td>4</td><td>6</td><td><strong>6</strong></td><td><strong>false → exit</strong></td></tr>
 </table></li>
 <li><strong>What the program actually prints (measured, not assumed)</strong> — <code>Digits = 4, Letters = 6, Others = 6</strong></code>. Two more data sets confirm the pattern: <code>a1+</code> + ENTER → 1, 1, <strong>2</strong>; pressing ENTER alone → 0, 0, <strong>1</strong>.</li>
 <li><strong>The slide's algorithm counts the ENTER key itself as an "other key"</strong> — because the classification runs <em>before</em> the condition is re-tested. Strictly, the user pressed five other keys (+ - * / ?), so the expected answer is 5 and the program reports 6. This is a real flaw in the slide, not a typo in this lesson; the slide is reproduced as it is. The minimal fix keeps the same structure:
@@ -570,7 +570,7 @@ int main(void) {
 }</code></pre>
 Measured with the fix: <code>Digits = 4, Letters = 6, Others = 5</code>.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: chạy ĐÚNG như slide viết, đầu vào <code>abc1234fGH+-*/?</code> + ENTER cho <strong>4 chữ số · 6 chữ cái · 6 phím khác</strong> (đã biên dịch và chạy thật). Con số "6 phím khác" bao gồm chính phím ENTER — slide đếm dư 1. Bản vá thêm một dòng <code>if (c == ENTER) continue;</code> cho <strong>4 · 6 · 5</strong>, là con số người dùng thật sự gõ. Ở đây <strong>không sửa slide</strong>, chỉ nêu rõ sai lệch.</p>
+<p class="dap-an">✅ Answer: it runs EXACTLY as the slide says: the input <code>abc1234fGH+-*/?</code> + ENTER gives <strong>4 digits · 6 letters · 6 other keys</strong> (compiled and really run). The "6 other keys" include the ENTER key itself, so the slide counts one too many. The fix adds the line <code>if (c == ENTER) continue;</code> and gives <strong>4 · 6 · 5</strong>, the number of keys the user really typed. Here we <strong>do not change the slide</strong>, we only point out the difference.</p>
 <p class="pitfall">⚠️ Two more traps in this exercise. (1) <code>getchar()</code> returns <code>int</code>, not <code>char</code> — storing it in a <code>char</code> loses the ability to detect <code>EOF</code> (-1), so a redirected input file that ends without ENTER loops forever. (2) The letter test must be written with parentheses around each range, as the slide does: dropping them lets <code>&amp;&amp;</code> bind tighter than <code>||</code> in the wrong place and silently miscounts.</p>`,
         `<p class="y-chinh">🎯 Exercise 2: đọc ký tự cho tới khi gặp ENTER (mã 10), rồi in ra có bao nhiêu chữ số, bao nhiêu chữ cái, bao nhiêu phím khác. Slide cố ý chọn <code>while</code> — và chính lựa chọn đó tạo ra một sai số đếm rất đáng học.</p>
 <ul>
@@ -750,7 +750,7 @@ Both compiled and run: both print <strong>25</strong> (1+3+5+7+9).</li>
 <li><strong>The same rule with multiple skips</strong> — two <code>continue</code>s become one combined condition: <code>if (C1) continue; if (C2) continue; REST;</code> is <code>if (!C1 &amp;&amp; !C2) { REST; }</code>, which De Morgan also lets you write as <code>if (!(C1 || C2))</code>. Choose whichever reads closer to the requirement's own wording.</li>
 <li><strong>Connection to the style guide</strong> — slide 46's "Avoid goto, continue, break except in switch" is exactly this transformation applied as policy. Slide 47's "Avoid iterations with empty bodies — reserve the body for the algorithm" is the same instinct: the body should say what the algorithm <em>is</em>.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: hai bản (dùng <code>continue</code> và dùng <code>if</code>) cùng cho <strong>25</strong> — đã biên dịch bằng <code>cc -Wall</code> và chạy thật, in ra "continue -&gt; 25 ; if -&gt; 25".</p>`,
+<p class="dap-an">✅ Answer: both versions (with <code>continue</code> and with <code>if</code>) give <strong>25</strong>; compiled with <code>cc -Wall</code> and really run, printing "continue -&gt; 25 ; if -&gt; 25".</p>`,
         `<p class="y-chinh">🎯 Phép biến đổi đầu tiên và dễ nhất: mọi <code>continue</code> đều bỏ được bằng cách đảo ngược điều kiện của nó và bọc phần còn lại của thân vào một <code>if</code>. Slide ghi nhãn đúng câu này: "Use if instead of continue".</p>
 <ul>
 <li><strong>Quy tắc máy móc</strong> — <code>if (C) continue; PHẦN_CÒN_LẠI;</code> thành <code>if (!C) { PHẦN_CÒN_LẠI; }</code>. Không đổi gì khác. Không cần thêm biến nào, và đó là lý do đây luôn là phép biến đổi nên thử trước nhất.</li>
@@ -791,7 +791,7 @@ Written as <code>while</code> it is simply <code>i = 0; while (i &lt; 3) i++;</c
 <li><strong>The one place working C programmers still use it</strong> — a single forward <code>goto cleanup;</code> to free resources on an error path in a long function. Even there it is a forward jump to one exit label, so it respects "one exit" in spirit. Backward jumps to fake a loop have no defence at all.</li>
 <li><strong>What PRF192 expects of you</strong> — slide 46 says "Avoid goto"; slide 37 lists "The abolition of all goto statements" first. In an exam, a <code>goto</code> loop where a <code>for</code> would do loses marks even if the output is correct, because the marking rubric is this section.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: vòng lặp bằng <code>goto</code> ở trên chạy đúng <strong>3</strong> lượt (đã biên dịch và chạy). Bản <code>while</code> tương đương cho cùng kết quả — <code>goto</code> ở đây không mang lại gì ngoài việc làm mất chữ "lặp" khỏi mã nguồn.</p>
+<p class="dap-an">✅ Answer: the <code>goto</code> loop above runs exactly <strong>3</strong> passes (compiled and run). The equivalent <code>while</code> version gives the same result: <code>goto</code> brings nothing here except removing the word "loop" from the source code.</p>
 <p class="pitfall">⚠️ A <code>goto</code> that jumps backwards over the statement that changes the loop variable produces an infinite loop with <strong>no syntax error, no warning, and no output</strong> — the hardest kind of bug to find, because the program looks busy while doing nothing. Slide 39's caption "Loop infinitively" is describing exactly that.</p>`,
         `<p class="y-chinh">🎯 Slide cho thấy <code>goto</code> được dùng để dựng một vòng lặp ("Loop infinitively") — cách lặp cổ xưa nhất, và cũng là thứ mà lập trình có cấu trúc ra đời để thay thế.</p>
 <ul>
@@ -831,7 +831,7 @@ if (found) printf("found %d at index %d\\n", key, pos);
 else       printf("%d not found\\n", key);</code></pre></li>
 <li><strong>"Same output" — measured, not assumed</strong>:
 <table>
-<tr><th>Phiên bản</th><th>key = 15</th><th>key = 100</th></tr>
+<tr><th>Version</th><th>key = 15</th><th>key = 100</th></tr>
 <tr><td>No flag (break)</td><td>found 15 at index 2</td><td>15 not found</td></tr>
 <tr><td>A flag is used</td><td>found 15 at index 2</td><td>found = 0, pos = -1 → not found</td></tr>
 </table>
@@ -839,8 +839,8 @@ Both versions stop at the <strong>first</strong> match (index 2), not the second
 <li><strong>The trap the flag version hides</strong> — in <code>for (i = 0; i &lt; N &amp;&amp; !found; i++)</code>, the step <code>i++</code> still runs on the repetition that sets the flag. Measured: after finding the value at index 2, <code>i</code> equals <strong>3</strong>, not 2. That is exactly why the code above saves <code>pos = i</code> at the moment of the match instead of reading <code>i</code> afterwards.</li>
 <li><strong>Which one to submit</strong> — PRF192's own style guide (slides 37 and 46) asks for the flag version, and it is strictly more informative: <code>found</code> and <code>pos</code> are two named facts you can print, return from a function, or feed into the next <code>if</code>. The <code>break</code> version stores the same knowledge implicitly in a loop counter, which is the kind of implicitness the whole section is arguing against.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: cả hai bản cùng in "found 15 at index 2" với mảng {4, 9, 15, 7, 15, 2}, và cùng báo không tìm thấy với key = 100 — đã biên dịch bằng <code>cc -Wall</code> và chạy thật, đúng như chữ "Same output" trên slide. Bẫy đo được: sau vòng lặp có cờ, <code>i</code> bằng 3 chứ không bằng 2, nên phải lưu <code>pos</code> ngay lúc khớp.</p>
-<p class="meo">💡 Cách nhớ cả mục 36–40 trong một câu: <em>đừng nhảy ra khỏi vòng lặp, hãy ghi lại điều vừa xảy ra rồi để điều kiện của vòng lặp tự đưa bạn ra</em>. Cái tên bạn đặt cho biến cờ chính là câu trả lời cho câu hỏi mà vòng lặp sinh ra để trả lời.</p>`,
+<p class="dap-an">✅ Answer: both versions print "found 15 at index 2" for the array {4, 9, 15, 7, 15, 2}, and both report not found for key = 100; compiled with <code>cc -Wall</code> and really run, just as the slide says "Same output". A measured trap: after the loop with a flag, <code>i</code> is 3, not 2, so <code>pos</code> must be saved at the moment of the match.</p>
+<p class="meo">💡 Sections 36–40 in one sentence: <em>do not jump out of the loop; record what just happened and let the loop condition take you out</em>. The name you give the flag is the answer to the question the loop was written to answer.</p>`,
         `<p class="y-chinh">🎯 Slide cuối của mục, và cũng là phần thu hoạch: cùng một phép tìm kiếm viết hai lần — "A flag is used" và "No flag is used" — với dòng chú thích <strong>"Same output"</strong>. Hành vi y hệt, cấu trúc khác nhau.</p>
 <ul>
 <li><strong>Quy tắc biến đổi</strong> — <code>while (C) { … if (E) break; … }</code> thành <code>flag = 0; while (C &amp;&amp; !flag) { … if (E) flag = 1; … }</code>. Sự kiện trước đây gây ra cú nhảy thì nay tự ghi lại mình, còn việc rời vòng lặp trả về cho chính điều kiện của vòng lặp.</li>

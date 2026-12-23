@@ -3,17 +3,17 @@
  * Output + mã chạy THẬT: _out-2-5.mjs (Express 4.22.2 mặc định lộ stack khi NODE_ENV khác production; script lam-sach.sh che bí mật).
  * Token trong log mẫu là giả rõ ràng (FAKE-TOKEN-0000, FAKE.JWT.TOKEN) để gitleaks sạch.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { P } from './_out-2-5.mjs';
 
 const O = (k) => `<div class="out">${P[k]}</div>`;
 const C = (k, lang) => `<pre><code class="language-${lang}">${P[k]}</code></pre>`;
 
 const NGUON = [
-  nguon('🛡️', 'OWASP — Error Handling Cheat Sheet', 'Không trả chi tiết lỗi cho client; ghi chi tiết ở server, trả mã tham chiếu.', 'https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html'),
-  nguon('🚂', 'Express — Production best practices: security', 'Đặt NODE_ENV=production, tắt X-Powered-By, xử lý lỗi đúng cách.', 'https://expressjs.com/en/advanced/best-practice-security.html'),
-  nguon('🐙', 'GitHub Docs — Searching issues and pull requests', 'Cú pháp is:issue, repo:, in:title để tìm đúng lỗi trong kho của thư viện.', 'https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests'),
-  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-10-8-log-cau-truc', title: 'Log từ A đến Z — Log có cấu trúc', sub: 'Ghi log sao cho dễ tìm và không chứa bí mật ngay từ đầu.', cta: 'Mở bài →' }),
+  nguon('🛡️', 'OWASP — Error Handling Cheat Sheet', 'Do not return error details to the client; log them on the server and return a reference id.|||Không trả chi tiết lỗi cho client; ghi chi tiết ở server, trả mã tham chiếu.', 'https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html'),
+  nguon('🚂', 'Express — Production best practices: security', 'Set NODE_ENV=production, turn off X-Powered-By, handle errors properly.|||Đặt NODE_ENV=production, tắt X-Powered-By, xử lý lỗi đúng cách.', 'https://expressjs.com/en/advanced/best-practice-security.html'),
+  nguon('🐙', 'GitHub Docs — Searching issues and pull requests', 'The is:issue, repo:, in:title syntax for finding the right issue in a library\'s repository.|||Cú pháp is:issue, repo:, in:title để tìm đúng lỗi trong kho của thư viện.', 'https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests'),
+  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-10-8-log-cau-truc', title: 'Log from A to Z — Structured logs|||Log từ A đến Z — Log có cấu trúc', sub: 'Writing logs that are easy to search and free of secrets from the start.|||Ghi log sao cho dễ tìm và không chứa bí mật ngay từ đầu.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -96,7 +96,7 @@ ${O('E2')}
 <li>Express 4 shows stack traces to anyone unless <code>NODE_ENV=production</code>; return a generic message + reference id.</li>
 <li>Clean logs before pasting them anywhere outside your team.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.5</span>
@@ -171,7 +171,7 @@ ${O('E2')}
 <li>Express 4 cho mọi người xem stack trace trừ khi <code>NODE_ENV=production</code>; trả thông điệp chung + mã tham chiếu.</li>
 <li>Làm sạch log trước khi dán ra bất cứ đâu ngoài nhóm.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

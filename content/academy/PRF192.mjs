@@ -188,7 +188,7 @@ export default {
 <div class="callout ok">The most effective way to study this course: <strong>retype every example and run it</strong>, don't just read. Programming is a skill — like swimming, watching others won't teach you.</div>
 <a class="link-card exphub" href="/exp-hub/prf192-cai-dat-moi-truong-c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh" target="_blank" rel="noopener">
   <span class="lc-ico">🛠️</span>
-  <span class="lc-body"><span class="lc-title">Cài đặt môi trường C — hướng dẫn & tải về</span><span class="lc-sub">Guide chi tiết DevC++ / VS Code + GCC, link tải chính thức và cách dùng — trên Exp Hub.</span></span>
+  <span class="lc-body"><span class="lc-title">Setting up C — guide & downloads</span><span class="lc-sub">A detailed guide to DevC++ / VS Code + GCC, official download links and how to use them, on Exp Hub.</span></span>
   <span class="lc-cta">EXP HUB →</span>
 </a>
 </div>

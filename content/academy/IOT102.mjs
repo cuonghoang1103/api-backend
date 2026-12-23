@@ -603,7 +603,7 @@ export default {
 </div>
 <div class="out"><b>Ohm's Law:</b> V = I × R. Rearranged: I = V / R — the current through a component is voltage divided by resistance.</div>
 
-<h3>Ví dụ có lời giải · Why an LED needs a resistor</h3>
+<h3>Why an LED needs a resistor</h3>
 <div class="out">An LED drops ~2V and safely takes ~20mA (0.02A). Arduino gives 5V. The resistor must absorb the extra 3V:<br>
 R = V / I = (5 − 2) / 0.02 = 3 / 0.02 = <b>150Ω</b> (a 220Ω resistor is the common safe choice).<br>
 Without it, the full current burns the LED out instantly.</div>
@@ -748,7 +748,7 @@ In darkness the LDR rises to 100kΩ: V<sub>out</sub> = 5 × 10000 / 110000 = <b>
 <div class="out">P = V × I (and, using Ohm, P = I²R).<br>
 <b>Worked example:</b> the LED resistor from Lesson 3.1 drops 3V at 20mA → P = 3 × 0.02 = 0.06 W. A standard resistor handles 0.25 W, so it stays cool. Now switch to a 12V supply: it drops 10V at 20mA → 0.2 W, uncomfortably close to the limit.</div>
 
-<h3>Ví dụ có lời giải · Three LEDs, one pin?</h3>
+<h3>Three LEDs, one pin?</h3>
 <div class="out">Each LED needs 20 mA. Three in parallel on one pin = 60 mA — <b>over the 20 mA per-pin limit and heading for the 40 mA absolute maximum</b>. Correct answers: one pin per LED (3 × 20 mA = 60 mA, still under the 200 mA chip total), or one pin driving a transistor that switches all three from the 5V rail.</div>
 
 <div class="pitfall"><b>Never build a voltage divider to power something.</b> A divider sets a voltage only while almost no current is drawn. Feed a motor or a servo from a divider and the voltage collapses instantly. Dividers are for <em>sensing</em>; for supplying power you need a regulator or a proper supply.</div>
@@ -2685,7 +2685,7 @@ EEPROM.<span class="tok-function">get</span>(10, threshold);        <span class=
   <div class="lz-layer"><b>Reads are free</b> and unlimited; only writes wear the cells.</div>
 </div>
 
-<h3>Ví dụ có lời giải · A remembered threshold</h3>
+<h3>A remembered threshold</h3>
 <pre><code class="language-java"><span class="tok-keyword">const int</span> ADDR_MAGIC = 0, ADDR_THRESHOLD = 1;
 <span class="tok-keyword">const byte</span> MAGIC = 0xA5;      <span class="tok-comment">// "this EEPROM has been initialised"</span>
 <span class="tok-type">int</span> threshold;

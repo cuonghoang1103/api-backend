@@ -37,11 +37,13 @@
  *    bài (scratchpad/sdi101m/kiem.py — 70+ giá trị). Không con số nào là đoán.
  * Seed: node scripts/academy-seed-course.mjs --file ./content/academy/SDI101m.mjs --apply
  */
-const bi = (en, vi) => `<div class="ml-en">${en}</div>\n<div class="ml-vi">${vi}</div>`;
+/** Khối dùng chung cho hai thứ tiếng viết 'EN|||VI': mỗi vế lấy phần của mình. */
+const ve = (html, ngon) => html.replace(/(\s*)([^<>]*?)\|\|\|([^<>]*?)(\s*)(?=[<>]|$)/g, (_, truoc, en, vi, sau) => truoc + (ngon === 'en' ? en : vi) + sau);
+const bi = (en, vi) => `<div class="ml-en">${ve(en, 'en')}</div>\n<div class="ml-vi">${ve(vi, 'vi')}</div>`;
 const doc = (slug, title, desc, pairs) => ({ title, slug, type: 'DOCUMENT', description: desc, content: pairs.map(([e, v]) => bi(e, v)).join('\n') });
 const quiz = (slug, title, questions, timeLimitSeconds = 480) => ({ title, slug, type: 'QUIZ', description: 'Kiểm tra nhanh kiến thức chương.', quiz: { timeLimitSeconds, questions } });
 
-const NGUON = 'Nguồn: FLM · Syllabus 12239 · QĐ 1286/QĐ-ĐHFPT ngày 22/11/2024';
+const NGUON = 'Source: FLM · Syllabus 12239 · Decision 1286/QĐ-ĐHFPT of 22/11/2024|||Nguồn: FLM · Syllabus 12239 · QĐ 1286/QĐ-ĐHFPT ngày 22/11/2024';
 
 /**
  * Bài KHUNG (chương 2 → hết). m = {

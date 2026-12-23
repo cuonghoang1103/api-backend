@@ -438,7 +438,7 @@ Sort by id -&gt; deterministic! Ket qua giong nhau bat ke thu tu apply.
 </code></pre>
 
 <div class="callout ok">
-<p><strong>This is a mathematical property.</strong> Update <code>u</code> và <code>v</code> commute: <code>apply(apply(D, u), v) === apply(apply(D, v), u)</code>. That is why client and server always converge on the SAME state, no matter how large the network delay.</p>
+<p><strong>This is a mathematical property.</strong> Update <code>u</code> and <code>v</code> commute: <code>apply(apply(D, u), v) === apply(apply(D, v), u)</code>. That is why client and server always converge on the SAME state, no matter how large the network delay.</p>
 </div>
 
 <h3>The trade — CRDTs are not free</h3>

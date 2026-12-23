@@ -8,17 +8,17 @@
  * (3) node_modules cài trên glibc chép vào alpine ⇒ Vitest "Cannot find native binding" (rolldown) — để dành chương 11.
  */
 import G01 from '../giang/nst-00-1.mjs';
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-0-3-cai-dat', title: 'Node.js 0.3 — Cài đặt môi trường làm việc', sub: 'Cài Node, VS Code, terminal từ đầu — nếu máy bạn chưa có gì.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-0-5-bat-dau-tai-day', title: 'Docker — Bắt đầu tại đây', sub: 'Chưa dùng Docker bao giờ? Ta chỉ cần docker run cho PostgreSQL và Redis.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-0-3-cai-dat', title: 'Node.js 0.3 — Setting up your environment|||Node.js 0.3 — Cài đặt môi trường làm việc', sub: 'Install Node, VS Code and a terminal from scratch, if your machine has nothing yet.|||Cài Node, VS Code, terminal từ đầu — nếu máy bạn chưa có gì.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-0-5-bat-dau-tai-day', title: 'Docker — Start here|||Docker — Bắt đầu tại đây', sub: 'Never used Docker? We only need docker run for PostgreSQL and Redis.|||Chưa dùng Docker bao giờ? Ta chỉ cần docker run cho PostgreSQL và Redis.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS Docs — First steps', 'Cài CLI, nest new, cấu trúc dự án gốc.', 'https://docs.nestjs.com/first-steps'),
-  nguon('🏷️', 'NestJS v12.0.0 release notes', 'Node 20.19+/22.12+, nest new hỏi CommonJS hay ESM, Vitest cho ESM, Jest cho CommonJS.', 'https://github.com/nestjs/nest/releases/tag/v12.0.0'),
-  nguon('🧪', 'Jest Docs — ECMAScript Modules: require(esm)', 'Jest nạp gói ESM bằng require chỉ từ Node 24.9+.', 'https://jestjs.io/docs/ecmascript-modules'),
+  nguon('📘', 'NestJS Docs — First steps', 'Installing the CLI, nest new, the original project structure.|||Cài CLI, nest new, cấu trúc dự án gốc.', 'https://docs.nestjs.com/first-steps'),
+  nguon('🏷️', 'NestJS v12.0.0 release notes', 'Node 20.19+/22.12+, nest new asks CommonJS or ESM, Vitest for ESM, Jest for CommonJS.|||Node 20.19+/22.12+, nest new hỏi CommonJS hay ESM, Vitest cho ESM, Jest cho CommonJS.', 'https://github.com/nestjs/nest/releases/tag/v12.0.0'),
+  nguon('🧪', 'Jest Docs — ECMAScript Modules: require(esm)', 'Jest can load ESM packages through require only from Node 24.9+.|||Jest nạp gói ESM bằng require chỉ từ Node 24.9+.', 'https://jestjs.io/docs/ecmascript-modules'),
 ].join('\n');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -255,8 +255,8 @@ nest new nst-lab --type esm --package-manager npm</code></pre>
 <li><code>main.ts</code> → <code>NestFactory.create(AppModule)</code> → module tree → routes → <code>listen</code>.</li>
 <li>Keep databases bound to 127.0.0.1 in development; keep <code>nest info</code> output when asking for help.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Bài 0.1</span>
@@ -358,8 +358,8 @@ nest new nst-lab --type esm --package-manager npm</code></pre>
 <li><code>main.ts</code> → <code>NestFactory.create(AppModule)</code> → cây module → route → <code>listen</code>.</li>
 <li>Ở máy dev chỉ mở cơ sở dữ liệu trên 127.0.0.1; khi nhờ giúp, gửi kèm <code>nest info</code>.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

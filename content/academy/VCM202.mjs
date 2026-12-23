@@ -40,7 +40,9 @@
  * Bảng 60 buổi (0.5) và các thẻ sách dựng bằng nối chuỗi thường (biến +
  * "chuỗi"), không dùng template literal lồng, để tránh chính lỗi đó.
  */
-const bi = (en, vi) => `<div class="ml-en">${en}</div>\n<div class="ml-vi">${vi}</div>`;
+/** Khối dùng chung cho hai thứ tiếng viết 'EN|||VI': mỗi vế lấy phần của mình. */
+const ve = (html, ngon) => html.replace(/(\s*)([^<>]*?)\|\|\|([^<>]*?)(\s*)(?=[<>]|$)/g, (_, truoc, en, vi, sau) => truoc + (ngon === 'en' ? en : vi) + sau);
+const bi = (en, vi) => `<div class="ml-en">${ve(en, 'en')}</div>\n<div class="ml-vi">${ve(vi, 'vi')}</div>`;
 const doc = (slug, title, desc, pairs) => ({ title, slug, type: 'DOCUMENT', description: desc, content: pairs.map(([e, v]) => bi(e, v)).join('\n') });
 const quiz = (slug, title, questions) => ({ title, slug, type: 'QUIZ', description: 'Kiểm tra nhanh kiến thức chương.', quiz: { timeLimitSeconds: 480, questions } });
 
@@ -56,7 +58,7 @@ const sachDavisHunt =
   '<span class="sach-than">' +
   '<span class="sach-ten">Visual Communication Design</span>' +
   '<span class="sach-phu">Meredith Davis &amp; Jamer Hunt · Bloomsbury · 2017 · 2nd ed · ISBN 9781350031838</span>' +
-  '<span class="sach-nhan-nhom"><span class="sach-nhan chinh">Giáo trình chính</span><span class="sach-nhan giay">Sách giấy — không có link</span></span>' +
+  '<span class="sach-nhan-nhom"><span class="sach-nhan chinh">Main textbook|||Giáo trình chính</span><span class="sach-nhan giay">Printed book, no link|||Sách giấy — không có link</span></span>' +
   '</span>' +
   '</div></div>';
 
@@ -67,7 +69,7 @@ const sachArntson =
   '<span class="sach-than">' +
   '<span class="sach-ten">Graphic Design Basics</span>' +
   '<span class="sach-phu">Amy E. Arntson · Cengage Learning · 2011 · 6th ed · ISBN 9781111347178</span>' +
-  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Tham khảo</span><span class="sach-nhan giay">Sách giấy — không có link</span></span>' +
+  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Reference|||Tham khảo</span><span class="sach-nhan giay">Printed book, no link|||Sách giấy — không có link</span></span>' +
   '</span>' +
   '</div></div>';
 
@@ -78,7 +80,7 @@ const sachLester =
   '<span class="sach-than">' +
   '<span class="sach-ten">Visual Communication — Images with messages</span>' +
   '<span class="sach-phu">Paul Martin Lester · Michael Rosenberg · 2014 · ISBN 9781133308645</span>' +
-  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Tham khảo</span><span class="sach-nhan giay">Sách giấy — không có link</span></span>' +
+  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Reference|||Tham khảo</span><span class="sach-nhan giay">Printed book, no link|||Sách giấy — không có link</span></span>' +
   '</span>' +
   '</div></div>';
 
@@ -89,7 +91,7 @@ const sachBaldwinRoberts =
   '<span class="sach-than">' +
   '<span class="sach-ten">Visual Communication from Theory to Practice</span>' +
   '<span class="sach-phu">Jonathan Baldwin, Lucienne Roberts · Bloomsbury · 2019 · 2nd ed · ISBN 9782940373093</span>' +
-  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Tham khảo</span><span class="sach-nhan giay">Sách giấy — không có link</span></span>' +
+  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Reference|||Tham khảo</span><span class="sach-nhan giay">Printed book, no link|||Sách giấy — không có link</span></span>' +
   '</span>' +
   '</div></div>' +
   '<div class="note-ct"><p>ISBN của cuốn này (9782940373093) có tiền tố <strong>978-2</strong> — thuộc khối nhà xuất bản Pháp/Thuỵ Sĩ (thường là AVA Publishing), trong khi cột "Publisher" của FLM ghi <strong>Bloomsbury</strong>. Chúng tôi giữ nguyên đúng như FLM công bố; đây là chỗ dữ liệu gốc có thể cần trường kiểm lại, không phải lỗi chúng tôi thêm vào.</p></div>';
@@ -121,7 +123,7 @@ const m01 = doc('vcm202-0-1-overview', '0.1 — Course profile (FLM Syllabus 133
 </table>
 <div class="callout"><span class="badge">Self-check</span> Every figure above is taken verbatim from FLM — Syllabus ID <strong>13360</strong>, issued under Decision <strong>932/QĐ-ĐHFPT dated 08/22/2025</strong>. Original: <a href="https://flm.fpt.edu.vn/gui/role/student/SyllabusDetails?sylID=13360" target="_blank" rel="noopener">flm.fpt.edu.vn (SyllabusDetails?sylID=13360)</a>.</div>
 <p><em>Course description (FLM):</em> This course provides an introduction to visual communication design for students and provides them with the knowledge and skills to communicate their ideas and processes in a visual form more effectively. As a means of questioning and applying fundamental theories, concepts, and techniques, students produce visually meaningful projects. The course examines the basic elements of visual communication and how context shapes visual forms production and reception. Students will also learn to analyze the attention-getting qualities of form that engage people in compelling interactions.</p>
-<p><em>Nguồn: FLM · Syllabus 13360 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360 · Decision 932/QĐ-ĐHFPT of 22/08/2025.</em></p>`,
     `<span class="eyebrow">VCM202 · Mục 0 · 0.1 · Hồ sơ môn</span>
 <h2>Hồ sơ môn — Visual Communication (VCM202)</h2>
 <p class="lead">Toàn bộ thông tin dưới đây lấy nguyên văn từ <strong>FLM</strong> (hệ thống syllabus của FPTU) để bạn tự đối chiếu.</p>
@@ -163,7 +165,7 @@ const m02 = doc('vcm202-0-2-cach-tinh-diem', '0.2 — Grading breakdown: 6 items
 </table>
 <p><strong>Total: 10% + 15% + 15% + 20% + 30% + 10% = 100%.</strong></p>
 <div class="callout warn"><span class="badge">⚠️ Contradiction kept as-is</span> Section 0.6 (Student Tasks) still says you must <em>"attend at least 80% of class hours in order to be accepted to the final examination"</em> — even though, as the table above shows, this course has <strong>no final examination</strong>. This is FLM's own wording; we report it rather than silently fixing it. Read it as: attendance is still graded via <strong>Participation (10%)</strong> and required to sit any in-class assessment.</div>
-<p><em>Nguồn: FLM · Syllabus 13360 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360 · Decision 932/QĐ-ĐHFPT of 22/08/2025.</em></p>`,
     `<span class="eyebrow">VCM202 · Mục 0 · 0.2 · Cách tính điểm</span>
 <h2>Cách tính điểm — 6 đầu điểm, tổng 100%</h2>
 <div class="callout danger"><span class="badge">⚠️ KHÔNG thi cuối kỳ</span> Môn này <strong>KHÔNG có thi cuối kỳ</strong>. Toàn bộ điểm là <strong>5 bài tập lớn (assignment) studio + chuyên cần</strong>. <strong>Riêng Assignment 5 đã chiếm 30%</strong> — đầu điểm lớn nhất môn.</div>
@@ -207,7 +209,7 @@ const m03 = doc('vcm202-0-3-clo', '0.3 — Course Learning Outcomes (6 CLO)|||0.
 <tr><td>CLO6</td><td>1-60 (xuyên suốt)</td><td>Participation (10%)</td></tr>
 </table>
 <p class="ghi-chu">Bảng ánh xạ là bản tóm tắt theo cột CLO của từng buổi trong 0.5 — xem bảng 60 buổi để biết chính xác CLO của một buổi cụ thể.</p>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Mục 0 · 0.3 · Chuẩn đầu ra</span>
 <h2>Chuẩn đầu ra môn học — 6 CLO</h2>
 <table>
@@ -257,7 +259,7 @@ const m04 = doc('vcm202-0-0-tai-lieu', '0.4 — Course materials & tools (4 book
 <li>Suitable Generative AI tools</li>
 <li>Video recording equipment</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Mục 0 · 0.4 · Giáo trình &amp; công cụ</span>
 <h2>Giáo trình &amp; công cụ</h2>
 <p class="lead">Đủ <strong>4</strong> tài liệu chính thức của FLM cho VCM202, và cả 4 đều là <strong>sách giấy</strong> — FLM <strong>không công bố link</strong> cho bất kỳ cuốn nào. Tài liệu <strong>chính</strong> là <em>Visual Communication Design</em> (Davis &amp; Hunt).</p>
@@ -345,7 +347,7 @@ const buoiData = [
   [59, 'ASSIGNMENT 5. VISUAL STORYTELLING (30%) — same as Session 48', 'BÀI TẬP 5. KỂ CHUYỆN BẰNG HÌNH ẢNH (30%) — như buổi 48', 'CLO2, CLO4, CLO5', 'Ch.10 · 10.2'],
   [60, 'ASSIGNMENT 5. VISUAL STORYTELLING (Continue) — Grading and Evaluating Assignment 05', 'BÀI TẬP 5. KỂ CHUYỆN BẰNG HÌNH ẢNH (Tiếp tục) — Chấm &amp; đánh giá Bài tập 05', 'CLO2, CLO4, CLO5', 'Ch.10 · 10.3'],
 ];
-const rowHtml = (r) => '<tr><td>Buổi ' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td></tr>';
+const rowHtml = (r) => '<tr><td>Session ' + r[0] + '|||Buổi ' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td></tr>';
 const buoiRowsHtml = buoiData.map(rowHtml).join('');
 const buoiTableEn =
   '<table><tr><th>Session</th><th>Topic (English, verbatim FLM)</th><th>Chủ đề (Việt)</th><th>CLO</th><th>Lesson on site</th></tr>' +
@@ -363,7 +365,7 @@ const m05 = doc('vcm202-0-5-ke-hoach-60-buoi', '0.5 — Full 60-session plan|||0
     buoiTableEn +
     '<div class="callout"><span class="badge">⚠️ Numbering jumps — kept as FLM published</span><p>The sub-item numbering inside a session\'s topic is inconsistent in FLM\'s own table: Session 15 starts at item "7" (items 1-6 missing); Session 22 lists items "1, 2, 5, 6" (items 3-4 missing); Session 23 restarts at item "5" (same number as Session 22); Session 32 jumps from item 3 (Session 31) to item 5 (item 4 missing); Session 46 lists items "1, 3, 4" (item 2 missing). We report these exactly as FLM published rather than renumbering them.</p></div>' +
     '<div class="callout"><span class="badge">Repeated sessions</span><p>Sessions 7-9, 16-18, 24-26, 33-35 and 48-59 repeat their block\'s topic verbatim in FLM\'s table — these are in-class studio/working sessions for the assignment, not new lecture content.</p></div>' +
-    '<p><em>Nguồn: FLM · Syllabus 13360 · thu thập 19/09/2026.</em></p>',
+    '<p><em>Source: FLM · Syllabus 13360 · collected 19/09/2026.</em></p>',
     '<span class="eyebrow">VCM202 · Mục 0 · 0.5 · Kế hoạch 60 buổi</span>' +
     '<h2>Kế hoạch đủ 60 buổi (nguyên văn chủ đề FLM)</h2>' +
     '<p class="lead">Đủ 45 giờ lên lớp (60 buổi) đúng như FLM xếp lịch. Cột cuối cho biết bài nào trên web phủ buổi đó — Chương 1 dạy đầy đủ; Chương 2-10 hiện là khung, sẽ bổ sung chi tiết sau.</p>' +
@@ -388,7 +390,7 @@ const m06 = doc('vcm202-0-6-nhiem-vu-sinh-vien', '0.6 — Student tasks (7 items
 <li>Complete course's Portfolio with full contents of exercises and submit to the teacher after the course.</li>
 </ol>
 <div class="callout warn"><span class="badge">⚠️ See 0.2</span> Item 1 mentions <em>"final examination"</em> even though this course has none (0.2) — an inconsistency in FLM's own text, kept verbatim.</div>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Mục 0 · 0.6 · Nhiệm vụ sinh viên</span>
 <h2>Nhiệm vụ sinh viên (nguyên văn FLM, dịch)</h2>
 <ol>
@@ -416,7 +418,7 @@ const c1_1 = doc('vcm202-1-1-what-is-vc', '1.1 — Sensing, Selecting, Perceivin
     `<span class="eyebrow">VCM202 · Chapter 1 · Lesson 1.1 · Session 1 · CLO1</span>
 <h2>Sensing, Selecting, Perceiving — the chain that IS "seeing"</h2>
 <p class="lead">FLM topic (Session 1): <em>"INTRODUCTION TO VISUAL COMMUNICATION — Sensing; Selecting; Perceiving. Sensing + selecting + perceiving = seeing."</em> This one equation is the spine of the entire course.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13360 · buổi 1 — "INTRODUCTION TO VISUAL COMMUNICATION — Sensing; Selecting; Perceiving. Sensing + selecting + perceiving = seeing"</p>
+<p class="nhan">Source: FLM · Syllabus 13360 · session 1 — "INTRODUCTION TO VISUAL COMMUNICATION — Sensing; Selecting; Perceiving. Sensing + selecting + perceiving = seeing"</p>
 <h3>"Seeing" is not automatic — it is built from three steps</h3>
 <table>
 <thead><tr><th>Step</th><th>What happens</th><th>Who controls it</th></tr></thead>
@@ -480,7 +482,7 @@ const c1_2 = doc('vcm202-1-2-trai-nghiem-thoi-gian-ai', '1.2 — Experience, Tim
   [[
     `<span class="eyebrow">VCM202 · Chapter 1 · Lesson 1.2 · Session 2 · CLO1, CLO2</span>
 <h2>Making sense of experience: time, media &amp; generative AI</h2>
-<p class="nhan">Nguồn: FLM · Syllabus 13360 · buổi 2 — "INTRODUCTION TO VISUAL COMMUNICATION — 1. Making sense of experience; 2. Experience and Time; 3. Experience and Media; 4. Introduction to generative AI in Visual Communication"</p>
+<p class="nhan">Source: FLM · Syllabus 13360 · session 2 — "INTRODUCTION TO VISUAL COMMUNICATION — 1. Making sense of experience; 2. Experience and Time; 3. Experience and Media; 4. Introduction to generative AI in Visual Communication"</p>
 <h3>Experience and time</h3>
 <p>A single poster is read in seconds; a comic strip or a short film unfolds meaning across minutes, frame by frame. The <strong>time budget</strong> a viewer gives your work changes what it can communicate: a fast glance can only carry one clear idea, while a longer engagement can carry layered detail.</p>
 <h3>Experience and media</h3>
@@ -496,7 +498,7 @@ const c1_2 = doc('vcm202-1-2-trai-nghiem-thoi-gian-ai', '1.2 — Experience, Tim
 <div class="pitfall"><strong>Common mistake.</strong> Designing one layout and reusing it for every medium without asking how long a viewer will actually look at it — a billboard with magazine-level detail is unreadable at 60 km/h.</div>
 <h3>Introduction to generative AI in Visual Communication</h3>
 <p>Several assignments in this syllabus explicitly allow using tools "to generate references for inspiration." Generative AI is useful in this course for <strong>fast moodboards, reference images, and exploring variations</strong> — but the syllabus (CLO2) expects you to <em>apply knowledge</em> using it as one tool among traditional and digital ones, not to submit raw AI output as your own composition. You still need to choose, edit and justify what you keep.</p>
-<div class="note-ct"><p><strong>Bổ sung của CuongThai (không phải quy định của trường):</strong> khi dùng AI để lấy tài liệu tham khảo, hãy ghi lại prompt bạn dùng và lý do chọn/loại ảnh nào — đó là bằng chứng cho thấy bạn đưa ra quyết định thiết kế, không chỉ chép nguyên output.</p></div>
+<div class="note-ct"><p><strong>Added by CuongThai (not a university rule):</strong> khi dùng AI để lấy tài liệu tham khảo, hãy ghi lại prompt bạn dùng và lý do chọn/loại ảnh nào — đó là bằng chứng cho thấy bạn đưa ra quyết định thiết kế, không chỉ chép nguyên output.</p></div>
 <h3>✏️ Self-practice exercise</h3>
 <p><strong>Task:</strong> Find one product package and one magazine advertisement for a similar type of product (e.g. a drink, a skincare product). Compare: how much text/detail does each carry, and how long would a viewer realistically look at each one? Write 3-4 sentences explaining the difference.</p>
 <p><strong>Hint:</strong> Count the words and count the distinct visual elements on each — the one with fewer elements is usually built for a shorter exposure time.</p>`,
@@ -529,7 +531,7 @@ const c1_3 = doc('vcm202-2-1-elements', '1.3 — Basic elements: Point, Line, Sh
   [[
     `<span class="eyebrow">VCM202 · Chapter 1 · Lesson 1.3 · Sessions 3-4 · CLO2</span>
 <h2>Basic elements: Point, Line, Shape, Background</h2>
-<p class="nhan">Nguồn: FLM · Syllabus 13360 · buổi 3-4 — "DEFINITION OF BASIC ARTS AND GRAPHIC ELEMENTS — 1. Point; 2. Line; 3. Shape; 4. Background"</p>
+<p class="nhan">Source: FLM · Syllabus 13360 · sessions 3-4 — "DEFINITION OF BASIC ARTS AND GRAPHIC ELEMENTS — 1. Point; 2. Line; 3. Shape; 4. Background"</p>
 <p class="lead">These four elements are the syllabus's own building blocks (not a longer generic list) — every visual you will ever make is built from them.</p>
 <table>
 <thead><tr><th>Element</th><th>What it communicates</th><th>Real example</th></tr></thead>
@@ -580,7 +582,7 @@ const c1_4 = doc('vcm202-3-1-principles', '1.4 — Composition: a worked example
   [[
     `<span class="eyebrow">VCM202 · Chapter 1 · Lesson 1.4 · Session 5 · CLO2</span>
 <h2>Composition: how the four elements are arranged together</h2>
-<p class="nhan">Nguồn: FLM · Syllabus 13360 · buổi 5 — "COMPOSITION — Example"</p>
+<p class="nhan">Source: FLM · Syllabus 13360 · session 5 — "COMPOSITION — Example"</p>
 <p class="lead">The syllabus names this session simply "Example" — so this lesson works the way that session likely does: walk through one real layout step by step and see how point, line, shape and background combine to guide the eye and carry a message.</p>
 <h3>Worked example: reading a poster's eye-path</h3>
 <p>Take a typical event poster: a large title (shape made of type) near the top, a bold central image below it, and a mostly empty band at the bottom for logos. Here is how the four elements cooperate:</p>
@@ -643,7 +645,7 @@ const c1_5 = doc('vcm202-6-1-type-layout', '1.5 — Code and style (buổi 6, CL
   [[
     `<span class="eyebrow">VCM202 · Chapter 1 · Lesson 1.5 · Session 6 · CLO2</span>
 <h2>Code and style: meaning depends on context</h2>
-<p class="nhan">Nguồn: FLM · Syllabus 13360 · buổi 6 — "CODE AND STYLE"</p>
+<p class="nhan">Source: FLM · Syllabus 13360 · session 6 — "CODE AND STYLE"</p>
 <p class="lead">A <strong>code</strong> is a shared, learned convention for what a visual choice means; a <strong>style</strong> is a recognisable, repeated set of visual choices that identifies a group, brand, era, or trend. Neither is universal — both depend on who is looking.</p>
 <h3>Code: the same colour, opposite meanings</h3>
 <table>
@@ -718,14 +720,14 @@ const k21 = doc('vcm202-2-1-assignment1-brief', '2.1 — Assignment 1: Drawing b
     `<span class="eyebrow">VCM202 · Chapter 2 · Lesson 2.1 · Sessions 7-9 · CLO1, CLO2 · Khung</span>
 <h2>Assignment 1 — Drawing as a means of communication</h2>
 <ul>
-<li><strong>Buổi:</strong> 7-9 (buổi 8-9 lặp lại y nguyên buổi 7 — làm bài tại lớp).</li>
+<li><strong>Sessions:</strong> 7-9 (buổi 8-9 lặp lại y nguyên buổi 7 — làm bài tại lớp).</li>
 <li><strong>CLO:</strong> CLO1, CLO2.</li>
-<li><strong>Đầu điểm:</strong> Assignment 1 — <strong>10%</strong>.</li>
-<li><strong>Đề bài (nguyên văn FLM):</strong> Draw a black-and-white piece of visual idea/concept to create a mood or send a message. Use any FORM (dots, lines, shapes) that helps communicate the message. Use observational, visualization and presentation drawing. May use tools to generate references for inspiration.</li>
+<li><strong>Grade item:</strong> Assignment 1 — <strong>10%</strong>.</li>
+<li><strong>Brief (verbatim from FLM):</strong> Draw a black-and-white piece of visual idea/concept to create a mood or send a message. Use any FORM (dots, lines, shapes) that helps communicate the message. Use observational, visualization and presentation drawing. May use tools to generate references for inspiration.</li>
 <li><strong>Nộp:</strong> một bức vẽ đen trắng hoàn chỉnh (đưa vào Portfolio cuối khoá).</li>
 <li><strong>Ghi chú:</strong> Khung — bài giảng đầy đủ (kỹ thuật vẽ quan sát/hình dung/trình bày) bổ sung sau.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 2 · Bài 2.1 · Buổi 7-9 · CLO1, CLO2 · Khung</span>
 <h2>Bài tập 1 — Vẽ để truyền đạt</h2>
 <ul>
@@ -745,13 +747,13 @@ const k22 = doc('vcm202-2-2-assignment1-tiep-cham', '2.2 — Assignment 1: Conti
     `<span class="eyebrow">VCM202 · Chapter 2 · Lesson 2.2 · Sessions 10-12 · CLO1, CLO2 · Khung</span>
 <h2>Assignment 1 — Continue &amp; Grading</h2>
 <ul>
-<li><strong>Buổi:</strong> 10-12.</li>
+<li><strong>Sessions:</strong> 10-12.</li>
 <li><strong>CLO:</strong> CLO1, CLO2.</li>
-<li><strong>Đầu điểm:</strong> Assignment 1 — <strong>10%</strong> (buổi 12: Grading and Evaluating Assignment 01).</li>
+<li><strong>Grade item:</strong> Assignment 1 — <strong>10%</strong> (buổi 12: Grading and Evaluating Assignment 01).</li>
 <li><strong>Nội dung FLM:</strong> Tiếp tục hoàn thiện bài vẽ; buổi 12 giảng viên chấm &amp; đánh giá trực tiếp trên lớp.</li>
-<li><strong>Ghi chú:</strong> Khung — bài giảng đầy đủ bổ sung sau.</li>
+<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 2 · Bài 2.2 · Buổi 10-12 · CLO1, CLO2 · Khung</span>
 <h2>Bài tập 1 — Tiếp tục &amp; Chấm điểm</h2>
 <ul>
@@ -770,12 +772,12 @@ const k31 = doc('vcm202-5-1-color', '3.1 — Getting attention: Contrast, figure
     `<span class="eyebrow">VCM202 · Chapter 3 · Lesson 3.1 · Sessions 13-14 · CLO3 · Khung</span>
 <h2>Getting attention — Contrast, figure-ground &amp; colour; scale, layering, symmetry</h2>
 <ul>
-<li><strong>Buổi:</strong> 13-14.</li>
+<li><strong>Sessions:</strong> 13-14.</li>
 <li><strong>CLO:</strong> CLO3.</li>
 <li><strong>Nội dung FLM:</strong> buổi 13 — Contrast; Figure-ground and colour. Buổi 14 — Size constancy, scale, and proportion; Layering; Symmetry/Asymmetry.</li>
-<li><strong>Ghi chú:</strong> Khung — bài giảng đầy đủ bổ sung sau.</li>
+<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 3 · Bài 3.1 · Buổi 13-14 · CLO3 · Khung</span>
 <h2>Gây chú ý — Tương phản, hình-nền &amp; màu sắc; tỉ lệ, xếp lớp, đối xứng</h2>
 <ul>
@@ -793,13 +795,13 @@ const k32 = doc('vcm202-3-2-gay-chu-y-pattern-nhip-dieu', '3.2 — Getting atten
     `<span class="eyebrow">VCM202 · Chapter 3 · Lesson 3.2 · Session 15 · CLO3 · Khung</span>
 <h2>Getting attention — Pattern, series/sequences, rhythm &amp; motion</h2>
 <ul>
-<li><strong>Buổi:</strong> 15.</li>
+<li><strong>Sessions:</strong> 15.</li>
 <li><strong>CLO:</strong> CLO3.</li>
 <li><strong>Nội dung FLM:</strong> Pattern; Series and Sequences; Rhythm and pacing; Motion.</li>
 <li><strong>⚠️ Ghi chú FLM:</strong> mục trong syllabus bắt đầu từ số "7" (thiếu mục 1-6) — xem 0.5, giữ nguyên.</li>
-<li><strong>Ghi chú:</strong> Khung — bài giảng đầy đủ bổ sung sau.</li>
+<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 3 · Bài 3.2 · Buổi 15 · CLO3 · Khung</span>
 <h2>Gây chú ý — Hoa văn, chuỗi &amp; trình tự, nhịp điệu &amp; chuyển động</h2>
 <ul>
@@ -818,14 +820,14 @@ const k41 = doc('vcm202-4-1-assignment2-brief', '4.1 — Assignment 2: Compositi
     `<span class="eyebrow">VCM202 · Chapter 4 · Lesson 4.1 · Sessions 16-18 · CLO2, CLO3 · Khung</span>
 <h2>Assignment 2 — Composition</h2>
 <ul>
-<li><strong>Buổi:</strong> 16-18 (buổi 17-18 lặp lại y nguyên buổi 16 — làm bài tại lớp).</li>
+<li><strong>Sessions:</strong> 16-18 (buổi 17-18 lặp lại y nguyên buổi 16 — làm bài tại lớp).</li>
 <li><strong>CLO:</strong> CLO2, CLO3.</li>
-<li><strong>Đầu điểm:</strong> Assignment 2 — <strong>15%</strong>.</li>
-<li><strong>Đề bài (nguyên văn FLM):</strong> Use the vocabulary of visual message and apply principles to make a set of composition that conveys a message about a chosen topic. Free method of expressing. May use tools to generate references for inspiration.</li>
+<li><strong>Grade item:</strong> Assignment 2 — <strong>15%</strong>.</li>
+<li><strong>Brief (verbatim from FLM):</strong> Use the vocabulary of visual message and apply principles to make a set of composition that conveys a message about a chosen topic. Free method of expressing. May use tools to generate references for inspiration.</li>
 <li><strong>Nộp:</strong> một bộ (set) bố cục về chủ đề tự chọn (đưa vào Portfolio cuối khoá).</li>
-<li><strong>Ghi chú:</strong> Khung — bài giảng đầy đủ bổ sung sau.</li>
+<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 4 · Bài 4.1 · Buổi 16-18 · CLO2, CLO3 · Khung</span>
 <h2>Bài tập 2 — Bố cục</h2>
 <ul>
@@ -845,13 +847,13 @@ const k42 = doc('vcm202-4-2-assignment2-tiep-cham', '4.2 — Assignment 2: Conti
     `<span class="eyebrow">VCM202 · Chapter 4 · Lesson 4.2 · Sessions 19-21 · CLO2, CLO3 · Khung</span>
 <h2>Assignment 2 — Continue, developing with AI/digital tools &amp; Grading</h2>
 <ul>
-<li><strong>Buổi:</strong> 19-21.</li>
+<li><strong>Sessions:</strong> 19-21.</li>
 <li><strong>CLO:</strong> CLO2, CLO3.</li>
-<li><strong>Đầu điểm:</strong> Assignment 2 — <strong>15%</strong> (buổi 21: Grading and Evaluating Assignment 02).</li>
+<li><strong>Grade item:</strong> Assignment 2 — <strong>15%</strong> (buổi 21: Grading and Evaluating Assignment 02).</li>
 <li><strong>Nội dung FLM:</strong> Developing and executing ideas; from buổi 20 onward using AI and digital tools.</li>
-<li><strong>Ghi chú:</strong> Khung — bài giảng đầy đủ bổ sung sau.</li>
+<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 4 · Bài 4.2 · Buổi 19-21 · CLO2, CLO3 · Khung</span>
 <h2>Bài tập 2 — Tiếp tục, phát triển bằng công cụ AI/số &amp; Chấm điểm</h2>
 <ul>
@@ -870,13 +872,13 @@ const k51 = doc('vcm202-4-1-gestalt', '5.1 — Orienting for use & interpretatio
     `<span class="eyebrow">VCM202 · Chapter 5 · Lesson 5.1 · Sessions 22-23 · CLO3, CLO4 · Khung</span>
 <h2>Orienting for use and interpretation</h2>
 <ul>
-<li><strong>Buổi:</strong> 22-23.</li>
+<li><strong>Sessions:</strong> 22-23.</li>
 <li><strong>CLO:</strong> CLO3, CLO4.</li>
 <li><strong>Nội dung FLM:</strong> buổi 22 — Affordances; Feedback; Hierarchy; Reading Pattern. Buổi 23 — Mapping; Wayfinding; Edge relationships; Direction; Point of view.</li>
 <li><strong>⚠️ Ghi chú FLM:</strong> buổi 22 thiếu mục 3-4; buổi 23 lại bắt đầu từ mục 5 (trùng số buổi 22) — xem 0.5, giữ nguyên.</li>
-<li><strong>Ghi chú:</strong> Khung — bài giảng đầy đủ bổ sung sau.</li>
+<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 5 · Bài 5.1 · Buổi 22-23 · CLO3, CLO4 · Khung</span>
 <h2>Định hướng sử dụng &amp; diễn giải</h2>
 <ul>
@@ -895,14 +897,14 @@ const k61 = doc('vcm202-6-1-assignment3-brief', '6.1 — Assignment 3: Collage b
     `<span class="eyebrow">VCM202 · Chapter 6 · Lesson 6.1 · Sessions 24-26 · CLO3, CLO4 · Khung</span>
 <h2>Assignment 3 — Collage</h2>
 <ul>
-<li><strong>Buổi:</strong> 24-26 (buổi 25-26 lặp lại y nguyên buổi 24 — làm bài tại lớp).</li>
+<li><strong>Sessions:</strong> 24-26 (buổi 25-26 lặp lại y nguyên buổi 24 — làm bài tại lớp).</li>
 <li><strong>CLO:</strong> CLO3, CLO4.</li>
-<li><strong>Đầu điểm:</strong> Assignment 3 — <strong>15%</strong>.</li>
-<li><strong>Đề bài (nguyên văn FLM):</strong> Research theme; research materials (photos, magazines, printed materials), test different textures, apply colour theory to create moods and special effects. May use tools to generate references for inspiration.</li>
+<li><strong>Grade item:</strong> Assignment 3 — <strong>15%</strong>.</li>
+<li><strong>Brief (verbatim from FLM):</strong> Research theme; research materials (photos, magazines, printed materials), test different textures, apply colour theory to create moods and special effects. May use tools to generate references for inspiration.</li>
 <li><strong>Nộp:</strong> một tác phẩm collage (cắt dán) hoàn chỉnh (đưa vào Portfolio cuối khoá).</li>
 <li><strong>Ghi chú:</strong> Khung — <strong>cần vật tư thật</strong> (báo/tạp chí cũ, kéo, keo — xem 0.4). Bài giảng đầy đủ bổ sung sau.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 6 · Bài 6.1 · Buổi 24-26 · CLO3, CLO4 · Khung</span>
 <h2>Bài tập 3 — Collage (cắt dán)</h2>
 <ul>
@@ -922,13 +924,13 @@ const k62 = doc('vcm202-6-2-assignment3-tiep', '6.2 — Assignment 3: Continue (
     `<span class="eyebrow">VCM202 · Chapter 6 · Lesson 6.2 · Sessions 27-29 · CLO2, CLO4 · Khung</span>
 <h2>Assignment 3 — Collage (Continue)</h2>
 <ul>
-<li><strong>Buổi:</strong> 27-29.</li>
+<li><strong>Sessions:</strong> 27-29.</li>
 <li><strong>CLO:</strong> CLO2, CLO4.</li>
-<li><strong>Đầu điểm:</strong> Assignment 3 — <strong>15%</strong>.</li>
+<li><strong>Grade item:</strong> Assignment 3 — <strong>15%</strong>.</li>
 <li><strong>Nội dung FLM:</strong> "ASSIGNMENT 3. COLLAGE (Continue)" lặp lại nguyên văn 3 buổi liền — thời gian thực hành tại lớp.</li>
-<li><strong>Ghi chú:</strong> Khung — bài giảng đầy đủ bổ sung sau.</li>
+<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 6 · Bài 6.2 · Buổi 27-29 · CLO2, CLO4 · Khung</span>
 <h2>Bài tập 3 — Collage (Tiếp tục)</h2>
 <ul>
@@ -947,12 +949,12 @@ const k63 = doc('vcm202-6-3-assignment3-cham', '6.3 — Assignment 3: Grading (k
     `<span class="eyebrow">VCM202 · Chapter 6 · Lesson 6.3 · Session 30 · CLO2, CLO4 · Khung</span>
 <h2>Assignment 3 — Grading and Evaluating</h2>
 <ul>
-<li><strong>Buổi:</strong> 30.</li>
+<li><strong>Sessions:</strong> 30.</li>
 <li><strong>CLO:</strong> CLO2, CLO4.</li>
-<li><strong>Đầu điểm:</strong> Assignment 3 — <strong>15%</strong> — chấm &amp; đánh giá tại lớp.</li>
-<li><strong>Ghi chú:</strong> Khung — bài giảng đầy đủ bổ sung sau.</li>
+<li><strong>Grade item:</strong> Assignment 3 — <strong>15%</strong> — graded &amp; reviewed in class.</li>
+<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 6 · Bài 6.3 · Buổi 30 · CLO2, CLO4 · Khung</span>
 <h2>Bài tập 3 — Chấm &amp; đánh giá</h2>
 <ul>
@@ -970,13 +972,13 @@ const k71 = doc('vcm202-7-1-semiotics', '7.1 — Interacting, interpreting & exp
     `<span class="eyebrow">VCM202 · Chapter 7 · Lesson 7.1 · Sessions 31-32 · CLO3, CLO4 · Khung</span>
 <h2>Interacting, interpreting and experiencing</h2>
 <ul>
-<li><strong>Buổi:</strong> 31-32.</li>
+<li><strong>Sessions:</strong> 31-32.</li>
 <li><strong>CLO:</strong> CLO3, CLO4.</li>
 <li><strong>Nội dung FLM:</strong> buổi 31 — The nature of signs; Icon, index and symbol; Denotation and Connotation. Buổi 32 — Abstraction; Materiality; Substitution; Metaphor; Appropriation; Ambiguity.</li>
 <li><strong>⚠️ Ghi chú FLM:</strong> buổi 32 nhảy từ mục 3 (buổi 31) sang mục 5, thiếu mục 4 — xem 0.5, giữ nguyên.</li>
-<li><strong>Ghi chú:</strong> Khung — bài giảng đầy đủ bổ sung sau.</li>
+<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 7 · Bài 7.1 · Buổi 31-32 · CLO3, CLO4 · Khung</span>
 <h2>Tương tác, diễn giải &amp; trải nghiệm</h2>
 <ul>
@@ -995,14 +997,14 @@ const k81 = doc('vcm202-8-1-assignment4-brief', '8.1 — Assignment 4: Multiple 
     `<span class="eyebrow">VCM202 · Chapter 8 · Lesson 8.1 · Sessions 33-35 · CLO2, CLO3, CLO4 · Khung</span>
 <h2>Assignment 4 — Multiple frame story</h2>
 <ul>
-<li><strong>Buổi:</strong> 33-35 (buổi 34-35 lặp lại y nguyên buổi 33 — làm bài tại lớp).</li>
+<li><strong>Sessions:</strong> 33-35 (buổi 34-35 lặp lại y nguyên buổi 33 — làm bài tại lớp).</li>
 <li><strong>CLO:</strong> CLO2, CLO3, CLO4.</li>
-<li><strong>Đầu điểm:</strong> Assignment 4 — <strong>20%</strong>.</li>
-<li><strong>Đề bài (nguyên văn FLM):</strong> Research a specific theme, idea; deconstruct a story by setting, characters, objects, events; free media chosen; practice in group. May use tools to generate references for inspiration and materials.</li>
+<li><strong>Grade item:</strong> Assignment 4 — <strong>20%</strong>.</li>
+<li><strong>Brief (verbatim from FLM):</strong> Research a specific theme, idea; deconstruct a story by setting, characters, objects, events; free media chosen; practice in group. May use tools to generate references for inspiration and materials.</li>
 <li><strong>Nộp:</strong> một tác phẩm kể chuyện nhiều khung hình (nhóm), phương tiện tự chọn (đưa vào Portfolio cuối khoá).</li>
-<li><strong>Ghi chú:</strong> Khung — bài tập NHÓM. Bài giảng đầy đủ bổ sung sau.</li>
+<li><strong>Ghi chú:</strong> Outline only, a GROUP assignment. The full lesson will be added later.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 8 · Bài 8.1 · Buổi 33-35 · CLO2, CLO3, CLO4 · Khung</span>
 <h2>Bài tập 4 — Truyện nhiều khung hình</h2>
 <ul>
@@ -1022,12 +1024,12 @@ const k82 = doc('vcm202-8-2-assignment4-tiep', '8.2 — Assignment 4: Continue �
     `<span class="eyebrow">VCM202 · Chapter 8 · Lesson 8.2 · Sessions 36-44 · CLO2, CLO3, CLO4 · Khung</span>
 <h2>Assignment 4 — Continue (group studio time)</h2>
 <ul>
-<li><strong>Buổi:</strong> 36-44 — 9 buổi liên tiếp, FLM ghi nguyên văn "ASSIGNMENT 4. MULTIPLE FRAME STORY (Continue)" cho mọi buổi này.</li>
+<li><strong>Sessions:</strong> 36-44 — 9 buổi liên tiếp, FLM ghi nguyên văn "ASSIGNMENT 4. MULTIPLE FRAME STORY (Continue)" cho mọi buổi này.</li>
 <li><strong>CLO:</strong> CLO2, CLO3, CLO4.</li>
-<li><strong>Đầu điểm:</strong> Assignment 4 — <strong>20%</strong>.</li>
+<li><strong>Grade item:</strong> Assignment 4 — <strong>20%</strong>.</li>
 <li><strong>Ghi chú:</strong> Khung — đây là khối buổi thực hành nhóm dài nhất môn (9 buổi); bài giảng đầy đủ (mốc tiến độ theo tuần) bổ sung sau.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 8 · Bài 8.2 · Buổi 36-44 · CLO2, CLO3, CLO4 · Khung</span>
 <h2>Bài tập 4 — Tiếp tục (thời gian thực hành nhóm)</h2>
 <ul>
@@ -1045,12 +1047,12 @@ const k83 = doc('vcm202-8-3-assignment4-cham', '8.3 — Assignment 4: Grading (k
     `<span class="eyebrow">VCM202 · Chapter 8 · Lesson 8.3 · Session 45 · CLO2, CLO3, CLO4 · Khung</span>
 <h2>Assignment 4 — Grading and Evaluating</h2>
 <ul>
-<li><strong>Buổi:</strong> 45.</li>
+<li><strong>Sessions:</strong> 45.</li>
 <li><strong>CLO:</strong> CLO2, CLO3, CLO4.</li>
-<li><strong>Đầu điểm:</strong> Assignment 4 — <strong>20%</strong> — chấm &amp; đánh giá tại lớp.</li>
-<li><strong>Ghi chú:</strong> Khung — bài giảng đầy đủ bổ sung sau.</li>
+<li><strong>Grade item:</strong> Assignment 4 — <strong>20%</strong> — graded &amp; reviewed in class.</li>
+<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 8 · Bài 8.3 · Buổi 45 · CLO2, CLO3, CLO4 · Khung</span>
 <h2>Bài tập 4 — Chấm &amp; đánh giá</h2>
 <ul>
@@ -1068,13 +1070,13 @@ const k91 = doc('vcm202-9-1-ghi-nho-mo-rong-nghia', '9.1 — Retaining & extendi
     `<span class="eyebrow">VCM202 · Chapter 9 · Lesson 9.1 · Sessions 46-47 · CLO5 · Khung</span>
 <h2>Retaining and extending meaning</h2>
 <ul>
-<li><strong>Buổi:</strong> 46-47.</li>
+<li><strong>Sessions:</strong> 46-47.</li>
 <li><strong>CLO:</strong> CLO5.</li>
 <li><strong>Nội dung FLM:</strong> buổi 46 — Memory; Stereotypes; Archetypes. Buổi 47 — Narrative; Mnemonics; Chunking; Redundancy.</li>
 <li><strong>⚠️ Ghi chú FLM:</strong> buổi 46 thiếu mục 2 (liệt kê 1, 3, 4) — xem 0.5, giữ nguyên.</li>
-<li><strong>Ghi chú:</strong> Khung — bài giảng đầy đủ bổ sung sau.</li>
+<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 9 · Bài 9.1 · Buổi 46-47 · CLO5 · Khung</span>
 <h2>Ghi nhớ &amp; mở rộng nghĩa</h2>
 <ul>
@@ -1094,14 +1096,14 @@ const k101 = doc('vcm202-8-1-applications', '10.1 — Assignment 5: Visual story
 <h2>Assignment 5 — Visual storytelling</h2>
 <div class="callout danger"><span class="badge">⚠️ Biggest single grade</span> Assignment 5 alone is worth <strong>30%</strong> of the whole course — bigger than any other single item (see 0.2).</div>
 <ul>
-<li><strong>Buổi:</strong> 48-50 (buổi 49-59 lặp lại y nguyên buổi 48 — làm bài tại lớp, xem 0.5).</li>
+<li><strong>Sessions:</strong> 48-50 (buổi 49-59 lặp lại y nguyên buổi 48 — làm bài tại lớp, xem 0.5).</li>
 <li><strong>CLO:</strong> CLO2, CLO4, CLO5.</li>
-<li><strong>Đầu điểm:</strong> Assignment 5 — <strong>30%</strong>.</li>
-<li><strong>Đề bài (nguyên văn FLM):</strong> Research a specific theme, idea; construct a complete story and create a method to present it. Students can choose between photographic collage, illustrative presentation, video, interactive product, or model making. Work in groups; free media chosen.</li>
+<li><strong>Grade item:</strong> Assignment 5 — <strong>30%</strong>.</li>
+<li><strong>Brief (verbatim from FLM):</strong> Research a specific theme, idea; construct a complete story and create a method to present it. Students can choose between photographic collage, illustrative presentation, video, interactive product, or model making. Work in groups; free media chosen.</li>
 <li><strong>Nộp:</strong> một sản phẩm kể chuyện hoàn chỉnh (nhóm) — collage ảnh, minh hoạ, video, sản phẩm tương tác, hoặc mô hình (đưa vào Portfolio cuối khoá).</li>
 <li><strong>Ghi chú:</strong> Khung — bài tập NHÓM, đầu điểm lớn nhất môn. Bài giảng đầy đủ bổ sung sau.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 10 · Bài 10.1 · Buổi 48-50 · CLO2, CLO4, CLO5 · Khung</span>
 <h2>Bài tập 5 — Kể chuyện bằng hình ảnh</h2>
 <div class="callout danger"><span class="badge">⚠️ Đầu điểm lớn nhất</span> Riêng Assignment 5 đã chiếm <strong>30%</strong> toàn môn — lớn hơn bất kỳ đầu điểm đơn lẻ nào khác (xem 0.2).</div>
@@ -1122,12 +1124,12 @@ const k102 = doc('vcm202-10-2-assignment5-tiep', '10.2 — Assignment 5: Continu
     `<span class="eyebrow">VCM202 · Chapter 10 · Lesson 10.2 · Sessions 51-59 · CLO2, CLO4, CLO5 · Khung</span>
 <h2>Assignment 5 — Continue (group studio time)</h2>
 <ul>
-<li><strong>Buổi:</strong> 51-59 — 9 buổi liên tiếp, FLM ghi nguyên văn cùng chủ đề Assignment 5 cho mọi buổi này.</li>
+<li><strong>Sessions:</strong> 51-59 — 9 buổi liên tiếp, FLM ghi nguyên văn cùng chủ đề Assignment 5 cho mọi buổi này.</li>
 <li><strong>CLO:</strong> CLO2, CLO4, CLO5.</li>
-<li><strong>Đầu điểm:</strong> Assignment 5 — <strong>30%</strong>.</li>
+<li><strong>Grade item:</strong> Assignment 5 — <strong>30%</strong>.</li>
 <li><strong>Ghi chú:</strong> Khung — khối buổi thực hành nhóm dài nhất môn cùng Assignment 4; bài giảng đầy đủ (mốc tiến độ theo tuần) bổ sung sau.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 10 · Bài 10.2 · Buổi 51-59 · CLO2, CLO4, CLO5 · Khung</span>
 <h2>Bài tập 5 — Tiếp tục (thời gian thực hành nhóm)</h2>
 <ul>
@@ -1145,12 +1147,12 @@ const k103 = doc('vcm202-10-3-assignment5-cham', '10.3 — Assignment 5: Grading
     `<span class="eyebrow">VCM202 · Chapter 10 · Lesson 10.3 · Session 60 · CLO2, CLO4, CLO5 · Khung</span>
 <h2>Assignment 5 — Grading and Evaluating (final session)</h2>
 <ul>
-<li><strong>Buổi:</strong> 60 — buổi cuối cùng của môn.</li>
+<li><strong>Sessions:</strong> 60 — buổi cuối cùng của môn.</li>
 <li><strong>CLO:</strong> CLO2, CLO4, CLO5.</li>
-<li><strong>Đầu điểm:</strong> Assignment 5 — <strong>30%</strong> — chấm &amp; đánh giá tại lớp.</li>
+<li><strong>Grade item:</strong> Assignment 5 — <strong>30%</strong> — graded &amp; reviewed in class.</li>
 <li><strong>Ghi chú:</strong> Khung. <strong>Nhắc lại 0.6, mục 7:</strong> nộp Portfolio đầy đủ nội dung mọi bài tập cho giảng viên sau khi kết thúc khoá học.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13360.</em></p>`,
+<p><em>Source: FLM · Syllabus 13360.</em></p>`,
     `<span class="eyebrow">VCM202 · Chương 10 · Bài 10.3 · Buổi 60 · CLO2, CLO4, CLO5 · Khung</span>
 <h2>Bài tập 5 — Chấm &amp; đánh giá (buổi cuối)</h2>
 <ul>

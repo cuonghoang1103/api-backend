@@ -4,19 +4,19 @@
  * lab/c12/o/123-service-ngay-tho.ts; bộ chấm ../chay-cham.sh; ép tải cham/ep.mjs; test ../o12db.sh ⇒ lab/c12/o/123-*.txt.
  * Ghép: gen.mjs rồi ghep.sh 123 nst-12-3-dat-lich.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-6-5-chong-dat-trung', title: 'NestJS 6.5 — Chống đặt trùng', sub: 'EXCLUDE constraint và khoá lạc quan — nền của mục 4.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-7-4-so-huu', title: 'NestJS 7.4 — Quyền theo chủ sở hữu (CASL)', sub: 'Vì sao ẩn thì 404, thấy mà không được làm thì 403.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-12-4-nguyen-tu-rate-limit-lock', title: 'Node.js 12.4 — Thao tác nguyên tử, khoá Redis', sub: 'Cùng bài toán "đếm rồi ghi", giải ở tầng Redis.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-9-2-schedule', title: 'NestJS 9.2 — Lịch cron và múi giờ', sub: 'TZ=UTC làm 7 giờ thành 14 giờ; sự cố Azure 29/02/2012.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-6-5-chong-dat-trung', title: 'NestJS 6.5 — No double booking: constraints, exclusion constraints and optimistic locking|||NestJS 6.5 — Chống đặt trùng', sub: 'EXCLUDE constraints and optimistic locking: the base of section 4.|||EXCLUDE constraint và khoá lạc quan — nền của mục 4.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-7-4-so-huu', title: 'NestJS 7.4 — Ownership and policies: stopping IDOR, and CASL for fine-grained rules|||NestJS 7.4 — Quyền theo chủ sở hữu (CASL)', sub: 'Why hidden means 404, and visible but not allowed means 403.|||Vì sao ẩn thì 404, thấy mà không được làm thì 403.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-12-4-nguyen-tu-rate-limit-lock', title: 'Node.js 12.4 — Atomicity: rate limiting and locks done right|||Node.js 12.4 — Thao tác nguyên tử, khoá Redis', sub: 'The same "count then write" problem, solved at the Redis layer.|||Cùng bài toán "đếm rồi ghi", giải ở tầng Redis.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-9-2-schedule', title: 'NestJS 9.2 — Scheduling with @nestjs/schedule: cron, intervals, and running once across replicas|||NestJS 9.2 — Lịch cron và múi giờ', sub: 'TZ=UTC turns 7 hours into 14; the Azure incident of 29/02/2012.|||TZ=UTC làm 7 giờ thành 14 giờ; sự cố Azure 29/02/2012.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 const NGUON = [
-  nguon('📘', 'PostgreSQL 16 — B.5 POSIX Time Zone Specifications', '"The positive sign is used for zones west of Greenwich" — ngược ISO-8601.', 'https://www.postgresql.org/docs/16/datetime-posix-timezone-specs.html'),
-  nguon('📘', 'PostgreSQL 16 — Advisory Locks', 'pg_advisory_xact_lock: khoá theo số, tự nhả khi transaction kết thúc.', 'https://www.postgresql.org/docs/16/explicit-locking.html#ADVISORY-LOCKS'),
+  nguon('📘', 'PostgreSQL 16 — B.5 POSIX Time Zone Specifications', '"The positive sign is used for zones west of Greenwich": the opposite of ISO-8601.|||"The positive sign is used for zones west of Greenwich" — ngược ISO-8601.', 'https://www.postgresql.org/docs/16/datetime-posix-timezone-specs.html'),
+  nguon('📘', 'PostgreSQL 16 — Advisory Locks', 'pg_advisory_xact_lock: lock by number, released when the transaction ends.|||pg_advisory_xact_lock: khoá theo số, tự nhả khi transaction kết thúc.', 'https://www.postgresql.org/docs/16/explicit-locking.html#ADVISORY-LOCKS'),
 ].join('\n');
 const MA_GIO = "// gio-mo-cua.ts — mốc 12: lịch phải nằm trọn trong giờ mở cửa của phòng, tính theo giờ VIỆT NAM. Hàm thuần: test không cần DB.\n// Vì sao lệch cố định +07:00 mà không dùng Intl/tz database: Việt Nam không đổi giờ mùa hè từ 1975, và ảnh node:alpine\n// không mang đủ dữ liệu múi giờ (ADR-004, bài 12.2). Nếu một ngày phòng lab mở ở nước có giờ mùa hè ⇒ đổi sang Temporal/Intl.\nexport const LECH_VN_PHUT = 7 * 60;\n\n/** Ngày (đếm từ 1970-01-01 theo giờ VN) và phút trong ngày của một thời điểm */\nexport function gioVN(d: Date) {\n  const t = Math.floor(d.getTime() / 60_000) + LECH_VN_PHUT;\n  return { ngay: Math.floor(t / 1440), phut: ((t % 1440) + 1440) % 1440 };\n}\nexport const hhmm = (phut: number) => `${String(Math.floor(phut / 60)).padStart(2, '0')}:${String(phut % 60).padStart(2, '0')}`;\nexport const docHhmm = (s: string) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3, 5));\n\n/** null = hợp lệ; chuỗi = lý do từ chối (đưa thẳng vào thông báo lỗi 400) */\nexport function ngoaiGioMoCua(start: Date, end: Date, openMin: number, closeMin: number): string | null {\n  const a = gioVN(start), b = gioVN(end);\n  const cuoi = b.ngay === a.ngay + 1 && b.phut === 0 ? 1440 : b.phut;          // kết thúc đúng 24:00 vẫn là \"trong ngày\"\n  if (b.ngay !== a.ngay && cuoi !== 1440) return 'lịch phải bắt đầu và kết thúc trong cùng một ngày (giờ Việt Nam)';\n  if (a.phut < openMin || cuoi > closeMin) return `phòng mở ${hhmm(openMin)}–${hhmm(closeMin)} (giờ Việt Nam), lịch xin ${hhmm(a.phut)}–${hhmm(cuoi)}`;\n  return null;\n}";
 const MA_NGAY_THO = "    const ngoai = ngoaiGioMoCua(s, e, room.openMin, room.closeMin);                                  // mốc 12\n    if (ngoai) throw new BadRequestException(ngoai, { errorCode: 'OUTSIDE_OPENING_HOURS' });\n    if (u.role !== 'ADMIN') {\n      // mốc 12 — BẢN NGÂY THƠ: đếm rồi mới ghi, hai câu lệnh rời nhau\n      const dangCho = await this.db.booking.count({ where: { userId: u.id, status: 'PENDING', start: { gt: this.clock.now() } } });\n      if (dangCho >= TOI_DA_CHO_DUYET) throw new ConflictException(`bạn đã có ${dangCho} lịch chờ duyệt (tối đa ${TOI_DA_CHO_DUYET})`, { errorCode: 'PENDING_LIMIT' });\n    }";
@@ -146,8 +146,8 @@ ${bangTT(false)}
 <li>Count-then-insert let 8 of 10 concurrent requests through; a per-user advisory lock in the transaction gives exactly 3, no 5xx at 200 requests.</li>
 <li>Four old reds, three causes; 65/65 green; both protections proven by breaking them.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -242,8 +242,8 @@ ${bangTT(true)}
 <li>Đếm-rồi-ghi cho 8 trên 10 request đồng thời lọt; khoá tư vấn theo người trong transaction cho đúng 3, 200 request vẫn không có lỗi 5xx.</li>
 <li>Bốn test cũ đỏ, ba nguyên nhân; 65/65 xanh; cả hai lớp bảo vệ đã chứng minh bằng cách cố tình phá.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -4,11 +4,11 @@
  * một chương trình khác giữ cổng 41810 (socket Python LISTEN 0.0.0.0:41810), clone sạch + npm ci (135 gói). Repo: scratchpad/fsp/chiase, tag ch1.
  * Nội dung script (hằng SCRIPT) chèn nguyên văn từ chiase/scripts/checkpoint-1.mjs bằng python (thoát HTML rồi thoát template literal).
  */
-import { lienKet, spring } from '../_chung.mjs';
+import { lienKet, spring, ve } from '../_chung.mjs';
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-moc-4', title: 'Node.js — Mốc dự án 4: Dự án ai clone về cũng chạy được', sub: 'Cùng tinh thần: kiểm trên bản clone sạch, không tin máy mình.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-3-5-http-server', title: 'Node.js 3.5 — Server HTTP không dùng framework', sub: 'Nếu muốn hiểu fetch/HTTP mà script checkpoint dùng ở mức thấp hơn.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-moc-4', title: 'Node.js — Project milestone 4: a project anyone can clone and run|||Node.js — Mốc dự án 4: Dự án ai clone về cũng chạy được', sub: 'The same spirit: check on a clean clone, do not trust your own machine.|||Cùng tinh thần: kiểm trên bản clone sạch, không tin máy mình.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-3-5-http-server', title: 'Node.js 3.5 — An HTTP server with no framework|||Node.js 3.5 — Server HTTP không dùng framework', sub: 'If you want to understand the fetch/HTTP used by the checkpoint script at a lower level.|||Nếu muốn hiểu fetch/HTTP mà script checkpoint dùng ở mức thấp hơn.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const SCRIPT = `// Checkpoint 1 — tự chấm: repo chạy được và kế hoạch đã viết ra giấy.
@@ -314,7 +314,7 @@ ${spring(true, 'The Spring Boot course has the same "day 0" milestone: a skeleto
 <li>Verified in four real situations: uncommitted, leaked .env, busy port, clean clone.</li>
 <li>The clean clone is the test that matters; then merge and tag <code>ch1</code>.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Checkpoint</span>
@@ -411,7 +411,7 @@ ${spring(false, 'Khoá Spring Boot có đúng mốc "ngày 0" này: bộ khung k
 <li>Đã kiểm trong bốn tình huống thật: chưa commit, lộ .env, cổng bận, clone sạch.</li>
 <li>Bản clone sạch là phép thử tính điểm; sau đó merge và gắn tag <code>ch1</code>.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

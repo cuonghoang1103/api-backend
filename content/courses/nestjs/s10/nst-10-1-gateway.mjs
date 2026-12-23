@@ -4,21 +4,21 @@
  * scratchpad/nst/lab/c10/app/src/b101 + b101.sh/k101.mjs (co-ban, loi, kiem, kiem PIPE_WS=1, tran, tran PIPE_GLOBAL=1, ws ADAPTER=ws, ws-sio) ⇒ lab/c10/o/101-*.txt;
  * bài tập: src/b101bt (B=b101bt ./b101.sh bt). Ghép: web-tool/c10/gen.mjs rồi ghep.sh 101 nst-10-1-gateway.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-11-1-websocket-co-ban', title: 'Node.js 11.1 — WebSocket từ cái bắt tay', sub: 'Polling tốn bao nhiêu, bắt tay in từng byte, máy chủ nhỏ nhất — bài này không giảng lại.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-11-2-ws-vs-socketio-rooms', title: 'Node.js 11.2 — ws hay Socket.IO, room và ack', sub: 'Bộ nhớ mỗi kết nối, mô hình địa chỉ room — nền của mục 1 và 5.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-3-2-exception-filter', title: 'NestJS 3.2 — Exception filter', sub: 'Filter HTTP; mục 3 cho thấy bản WebSocket khác ở đâu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-4-1-dto-validation', title: 'NestJS 4.1 — DTO và ValidationPipe', sub: 'Cùng DTO, cùng pipe — mục 4 đo nó chạy trên socket.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-11-1-websocket-co-ban', title: 'Node.js 11.1 — From asking repeatedly to being told: WebSocket|||Node.js 11.1 — WebSocket từ cái bắt tay', sub: 'What polling costs, the handshake printed byte by byte, the smallest server: not explained again here.|||Polling tốn bao nhiêu, bắt tay in từng byte, máy chủ nhỏ nhất — bài này không giảng lại.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-11-2-ws-vs-socketio-rooms', title: 'Node.js 11.2 — ws or Socket.IO: what convenience costs|||Node.js 11.2 — ws hay Socket.IO, room và ack', sub: 'Memory per connection, the room addressing model: the base of sections 1 and 5.|||Bộ nhớ mỗi kết nối, mô hình địa chỉ room — nền của mục 1 và 5.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-3-2-exception-filter', title: 'NestJS 3.2 — Exception filter', sub: 'HTTP filters; section 3 shows where the WebSocket version differs.|||Filter HTTP; mục 3 cho thấy bản WebSocket khác ở đâu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-4-1-dto-validation', title: 'NestJS 4.1 — DTOs with class-validator and ValidationPipe — and Standard Schema (Zod) in Nest 12|||NestJS 4.1 — DTO và ValidationPipe', sub: 'The same DTO, the same pipe; section 4 measures it running on a socket.|||Cùng DTO, cùng pipe — mục 4 đo nó chạy trên socket.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS docs — Gateways', '@WebSocketGateway, @SubscribeMessage, @MessageBody, @ConnectedSocket, ack và { event, data }, lifecycle hook.', 'https://docs.nestjs.com/websockets/gateways'),
-  nguon('📘', 'NestJS docs — Exception filters (WebSockets)', 'WsException, BaseWsExceptionFilter và sự kiện "exception".', 'https://docs.nestjs.com/websockets/exception-filters'),
-  nguon('📘', 'NestJS docs — Adapters', 'IoAdapter (mặc định), WsAdapter của @nestjs/platform-ws, tự viết adapter.', 'https://docs.nestjs.com/websockets/adapter'),
+  nguon('📘', 'NestJS docs — Gateways', '@WebSocketGateway, @SubscribeMessage, @MessageBody, @ConnectedSocket, ack and { event, data }, lifecycle hooks.|||@WebSocketGateway, @SubscribeMessage, @MessageBody, @ConnectedSocket, ack và { event, data }, lifecycle hook.', 'https://docs.nestjs.com/websockets/gateways'),
+  nguon('📘', 'NestJS docs — Exception filters (WebSockets)', 'WsException, BaseWsExceptionFilter and the "exception" event.|||WsException, BaseWsExceptionFilter và sự kiện "exception".', 'https://docs.nestjs.com/websockets/exception-filters'),
+  nguon('📘', 'NestJS docs — Adapters', 'IoAdapter (the default), WsAdapter from @nestjs/platform-ws, writing your own adapter.|||IoAdapter (mặc định), WsAdapter của @nestjs/platform-ws, tự viết adapter.', 'https://docs.nestjs.com/websockets/adapter'),
 ].join('\n');
 const MA_BT = "\n  @SubscribeMessage('roi')\n  roi(@MessageBody() phong: string, @ConnectedSocket() client: Socket) {\n    void client.leave(`phong:${phong}`);\n    return { ok: true };\n  }\n\n  @SubscribeMessage('dem')\n  async dem(@MessageBody() phong: unknown) {\n    if (typeof phong !== 'string' || !/^L\\d{1,2}$/.test(phong)) return { ok: false, loi: 'MA_PHONG_SAI' };   // lỗi đi trong ack\n    return { ok: true, phong, dangXem: (await this.server.in(`phong:${phong}`).fetchSockets()).length };\n  }";
 const OUT_BT = "dem L1 ⇒ {\"ok\":true,\"phong\":\"L1\",\"dangXem\":2}\n[Binh] roi L1 ⇒ {\"ok\":true}\ndem L1 ⇒ {\"ok\":true,\"phong\":\"L1\",\"dangXem\":1}\ndem 'L1; DROP' ⇒ {\"ok\":false,\"loi\":\"MA_PHONG_SAI\"}";
@@ -132,8 +132,8 @@ ${esc(OUT_WSSIO)}</div>
 <li>ValidationPipe on sockets needs <code>exceptionFactory ⇒ WsException</code>; global pipes do apply to gateways in a normal app.</li>
 <li>The adapter is a protocol choice, not a config switch.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -227,8 +227,8 @@ ${esc(OUT_WSSIO)}</div>
 <li>ValidationPipe trên socket cần <code>exceptionFactory ⇒ WsException</code>; pipe toàn cục có áp cho gateway trong ứng dụng thường.</li>
 <li>Adapter là lựa chọn giao thức, không phải công tắc cấu hình.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

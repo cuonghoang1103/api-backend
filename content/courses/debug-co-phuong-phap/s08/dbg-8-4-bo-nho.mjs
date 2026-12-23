@@ -3,7 +3,7 @@
  * Output THẬT: Node 22.22 (--inspect + CDP HeapProfiler.takeHeapSnapshot, phân tích snapshot bằng tools/js/heap.mjs), docker --memory (node:22-alpine,
  * eclipse-temurin:25-jdk), JDK 25 (jcmd GC.class_histogram, jstat -gcutil, HeapDumpOnOutOfMemoryError) — scratchpad/dbg/lab/ch8 (tools/c84-*.sh; o-84-*.txt).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { RO_JS, HEAP_JS, TAI_JS, J_RO } from './_ma-8.mjs';
 import { TANG, SO, GIU, RO_SUA, OOM_V8, OOM, OOM_GH, J_HIST, J_JSTAT, J_OOM, J_HPROF } from './_ra-8.mjs';
 
@@ -52,14 +52,14 @@ const BANG_DAU_HIEU_VI = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  nguon('🟩', 'Node.js — Using heap snapshots', 'Ba cách chụp snapshot, --heapsnapshot-signal, --heapsnapshot-near-heap-limit, và cách so sánh.', 'https://nodejs.org/en/learn/diagnostics/memory/using-heap-snapshot'),
-  nguon('🧭', 'Chrome DevTools — Record heap snapshots', 'Các chế độ Summary / Comparison / Containment; Shallow size, Retained size, Retainers.', 'https://developer.chrome.com/docs/devtools/memory-problems/heap-snapshots'),
-  nguon('🐳', 'Docker — Resource constraints', '--memory, --memory-swap, và hành vi OOM của nhân trong container.', 'https://docs.docker.com/engine/containers/resource_constraints/'),
-  nguon('☕', 'JDK 25 — jcmd', 'GC.class_histogram, GC.heap_info, GC.heap_dump, Thread.print — gắn vào JVM đang chạy, không cần khởi động lại.', 'https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html'),
-  nguon('🛡', 'CCC 38C3 — "Wir wissen wo dein Auto steht" (12/2024)', 'Heap dump của Spring Boot Actuator để lộ ở Cariad (Volkswagen) chứa khoá cloud ⇒ dữ liệu vị trí khoảng 800.000 xe điện.', 'https://media.ccc.de/v/38c3-wir-wissen-wo-dein-auto-steht-volksdaten-von-volkswagen'),
-  lienKet({ khoa: 'performance-load-testing', bai: 'perf-6-5-bo-nho', title: 'Kiểm thử hiệu năng & tải 6.5 — Bộ nhớ Node.js', sub: 'Profiling heap chuyên sâu — bài này chỉ dừng ở mức nhận biết.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'performance-load-testing', bai: 'perf-7-3-gc', title: 'Kiểm thử hiệu năng & tải 7.3 — GC của Java', sub: 'JFR, nhật ký GC, chọn bộ thu gom và cỡ heap.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-3-4-attach', title: 'Bài 3.4 — --inspect và an toàn cổng 9229', sub: 'Chỉ bind 127.0.0.1; cổng inspector mở ra mạng = chạy mã tuỳ ý.', cta: 'Mở bài →' }),
+  nguon('🟩', 'Node.js — Using heap snapshots', 'Three ways to take a snapshot, --heapsnapshot-signal, --heapsnapshot-near-heap-limit, and how to compare them.|||Ba cách chụp snapshot, --heapsnapshot-signal, --heapsnapshot-near-heap-limit, và cách so sánh.', 'https://nodejs.org/en/learn/diagnostics/memory/using-heap-snapshot'),
+  nguon('🧭', 'Chrome DevTools — Record heap snapshots', 'The Summary / Comparison / Containment views; Shallow size, Retained size, Retainers.|||Các chế độ Summary / Comparison / Containment; Shallow size, Retained size, Retainers.', 'https://developer.chrome.com/docs/devtools/memory-problems/heap-snapshots'),
+  nguon('🐳', 'Docker — Resource constraints', '--memory, --memory-swap, and how the kernel\'s OOM killer behaves in a container.|||--memory, --memory-swap, và hành vi OOM của nhân trong container.', 'https://docs.docker.com/engine/containers/resource_constraints/'),
+  nguon('☕', 'JDK 25 — jcmd', 'GC.class_histogram, GC.heap_info, GC.heap_dump, Thread.print: attached to a running JVM, no restart needed.|||GC.class_histogram, GC.heap_info, GC.heap_dump, Thread.print — gắn vào JVM đang chạy, không cần khởi động lại.', 'https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html'),
+  nguon('🛡', 'CCC 38C3 — "Wir wissen wo dein Auto steht" (12/2024)', 'An exposed Spring Boot Actuator heap dump at Cariad (Volkswagen) contained cloud keys ⇒ location data of about 800,000 electric cars.|||Heap dump của Spring Boot Actuator để lộ ở Cariad (Volkswagen) chứa khoá cloud ⇒ dữ liệu vị trí khoảng 800.000 xe điện.', 'https://media.ccc.de/v/38c3-wir-wissen-wo-dein-auto-steht-volksdaten-von-volkswagen'),
+  lienKet({ khoa: 'performance-load-testing', bai: 'perf-6-5-bo-nho', title: 'Performance & Load Testing 6.5 — Node.js memory|||Kiểm thử hiệu năng & tải 6.5 — Bộ nhớ Node.js', sub: 'Heap profiling in depth; this lesson stops at recognising the problem.|||Profiling heap chuyên sâu — bài này chỉ dừng ở mức nhận biết.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'performance-load-testing', bai: 'perf-7-3-gc', title: 'Performance & Load Testing 7.3 — Java GC|||Kiểm thử hiệu năng & tải 7.3 — GC của Java', sub: 'JFR, GC logs, choosing a collector and a heap size.|||JFR, nhật ký GC, chọn bộ thu gom và cỡ heap.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-3-4-attach', title: 'Lesson 3.4 — Attaching to a running process: --inspect, --inspect-brk and Docker|||Bài 3.4 — --inspect và an toàn cổng 9229', sub: 'Bind 127.0.0.1 only; an inspector port open to the network = arbitrary code execution.|||Chỉ bind 127.0.0.1; cổng inspector mở ra mạng = chạy mã tuỳ ý.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -151,7 +151,7 @@ ${ra(J_HPROF)}
 <li>Java: <code>GC.class_histogram</code> twice, <code>jstat -gcutil</code>, heap dump on OOM.</li>
 <li>Heap dumps and snapshots contain secrets — protect them like passwords.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -236,7 +236,7 @@ ${ra(J_HPROF)}
 <li>Java: <code>GC.class_histogram</code> hai lần, <code>jstat -gcutil</code>, heap dump khi OOM.</li>
 <li>Heap dump và snapshot chứa bí mật — bảo vệ như mật khẩu.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

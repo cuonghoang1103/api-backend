@@ -8,7 +8,7 @@
  * single-flight ở frontend. 15 lần đo đăng nhập sinh 15 họ token ⇒ bảng phình, cần dọn định kỳ.
  * Nguồn (GET 200, 24/11/2026): RFC 9700 (01/2025) §2.2.2, §4.14.2; Cloudflare blog 2023 (Okta, 18/10/2023).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const MA_CONFIG = `// Đọc cấu hình MỘT lần, ở MỘT chỗ. Thiếu biến bắt buộc ⇒ dừng ngay lúc khởi động, không đợi tới request đầu tiên.
 function batBuoc(ten: string): string {
@@ -337,18 +337,18 @@ $ docker exec chiase-pg psql -U chiase -c "SELECT count(*) FILTER (WHERE revoked
 (1 row)`;
 
 const THE = [
-  lienKet({ khoa: 'authentication', bai: 'auth-4-1-giai-ma-bang-tay', title: 'Authentication 4.1 — Tự tay giải mã một JWT', sub: 'Header, payload, chữ ký — từng byte.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-4-3-cac-claim', title: 'Authentication 4.3 — Bảy claim, và cú tấn công cho mỗi cái bạn bỏ qua', sub: 'exp, iss, aud, sub… vì sao phải kiểm từng cái.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-5-2-xoay-vong', title: 'Authentication 5.2 — Xoay vòng, và cú tái dùng tố giác kẻ cắp', sub: 'Họ token và phát hiện dùng lại, chuyên sâu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-5-5-cuoc-dua-refresh', title: 'Authentication 5.5 — Cuộc đua refresh, và cú cảnh báo giả', sub: 'Đúng cái lỗi 1/20 lần bài này đo được, và các cách xử lý.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-2-3-luong-dang-nhap', title: 'Authentication 2.3 — Luồng đăng nhập, với mọi nhánh bằng nhau', sub: 'Mã băm giả và thời gian bằng nhau.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-8-2-jwt-access-refresh', title: 'Node.js 8.2 — JWT, refresh token và xoay vòng', sub: 'Bài khái niệm gốc mà bài này RÁP vào dự án.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-4-1-giai-ma-bang-tay', title: 'Authentication 4.1 — Decode one by hand|||Authentication 4.1 — Tự tay giải mã một JWT', sub: 'Header, payload, signature, byte by byte.|||Header, payload, chữ ký — từng byte.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-4-3-cac-claim', title: 'Authentication 4.3 — Seven claims, and the attack for each you skip|||Authentication 4.3 — Bảy claim, và cú tấn công cho mỗi cái bạn bỏ qua', sub: 'exp, iss, aud, sub… and why each one must be checked.|||exp, iss, aud, sub… vì sao phải kiểm từng cái.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-5-2-xoay-vong', title: 'Authentication 5.2 — Rotation, and the reuse that gives the thief away|||Authentication 5.2 — Xoay vòng, và cú tái dùng tố giác kẻ cắp', sub: 'Token families and reuse detection, in depth.|||Họ token và phát hiện dùng lại, chuyên sâu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-5-5-cuoc-dua-refresh', title: 'Authentication 5.5 — The refresh race, and the false positive that kills the feature|||Authentication 5.5 — Cuộc đua refresh, và cú cảnh báo giả', sub: 'The very 1-in-20 error this lesson measured, and the ways to handle it.|||Đúng cái lỗi 1/20 lần bài này đo được, và các cách xử lý.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-2-3-luong-dang-nhap', title: 'Authentication 2.3 — The login flow, with every branch equal|||Authentication 2.3 — Luồng đăng nhập, với mọi nhánh bằng nhau', sub: 'The dummy hash and equal response time.|||Mã băm giả và thời gian bằng nhau.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-8-2-jwt-access-refresh', title: 'Node.js 8.2 — JWT, refresh tokens and rotation|||Node.js 8.2 — JWT, refresh token và xoay vòng', sub: 'The original concept lesson, which this one ASSEMBLES into the project.|||Bài khái niệm gốc mà bài này RÁP vào dự án.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'RFC 9700 — OAuth 2.0 Security Best Current Practice (01/2025)', '§2.2.2: refresh token của client công khai PHẢI ràng buộc người gửi hoặc xoay vòng; §4.14.2: token đã vô hiệu xuất hiện lại ⇒ thu hồi token đang sống.', 'https://datatracker.ietf.org/doc/html/rfc9700'),
-  nguon('📰', 'Cloudflare — How Cloudflare mitigated yet another Okta compromise (2023)', 'Ngày 18/10/2023 Cloudflare phát hiện tấn công dùng token xác thực bị lộ từ hệ thống hỗ trợ của Okta; Okta được báo từ 02/10/2023.', 'https://blog.cloudflare.com/how-cloudflare-mitigated-yet-another-okta-compromise/'),
-  nguon('📘', 'jose (panva) — jwtVerify', 'algorithms, issuer, audience; lỗi JWTExpired.', 'https://github.com/panva/jose/blob/main/docs/jwt/verify/functions/jwtVerify.md'),
+  nguon('📘', 'RFC 9700 — OAuth 2.0 Security Best Current Practice (01/2025)', '§2.2.2: refresh tokens of public clients MUST be sender-constrained or rotated; §4.14.2: if an invalidated token shows up again ⇒ revoke the active token.|||§2.2.2: refresh token của client công khai PHẢI ràng buộc người gửi hoặc xoay vòng; §4.14.2: token đã vô hiệu xuất hiện lại ⇒ thu hồi token đang sống.', 'https://datatracker.ietf.org/doc/html/rfc9700'),
+  nguon('📰', 'Cloudflare — How Cloudflare mitigated yet another Okta compromise (2023)', 'On 18/10/2023 Cloudflare detected an attack using an authentication token leaked from Okta\'s support system; Okta had been told on 02/10/2023.|||Ngày 18/10/2023 Cloudflare phát hiện tấn công dùng token xác thực bị lộ từ hệ thống hỗ trợ của Okta; Okta được báo từ 02/10/2023.', 'https://blog.cloudflare.com/how-cloudflare-mitigated-yet-another-okta-compromise/'),
+  nguon('📘', 'jose (panva) — jwtVerify', 'algorithms, issuer, audience; the JWTExpired error.|||algorithms, issuer, audience; lỗi JWTExpired.', 'https://github.com/panva/jose/blob/main/docs/jwt/verify/functions/jwtVerify.md'),
   nguon('📘', 'MDN — Set-Cookie', 'HttpOnly, Secure, SameSite, Path, Max-Age.', 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie'),
 ].join('\n');
 
@@ -503,8 +503,8 @@ ${spring(true, 'In Spring Boot you sign and verify JWTs with <code>spring-securi
 <li>Rotation + reuse detection revokes the whole family (RFC 9700).</li>
 <li>Two tabs refreshing at once logged the user out 1 time in 20 — fixed in Chapter 6.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -634,8 +634,8 @@ ${spring(false, 'Ở Spring Boot, bạn ký và kiểm JWT bằng <code>spring-s
 <li>Xoay vòng + phát hiện dùng lại thu hồi cả họ (RFC 9700).</li>
 <li>Hai tab refresh cùng lúc làm người dùng bị đăng xuất 1 lần trong 20 — Chương 6 sửa.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

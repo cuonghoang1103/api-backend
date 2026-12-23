@@ -9,7 +9,7 @@
  * Nguồn (GET 200, 24/11/2026): Auth0 blog — Tim McLean "Critical vulnerabilities in JSON Web Token libraries" (cập nhật 20/04/2015);
  * Wikipedia "2022 Optus data breach".
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const MA_REQUIRE = `import type { NextFunction, Request, Response } from 'express';
 import { kiemAccessToken } from '../lib/tokens.js';
@@ -162,18 +162,18 @@ $ curl -s -o /dev/null -w "%{http_code}\\n" -X POST localhost:41815/api/auth/log
 429`;
 
 const THE = [
-  lienKet({ khoa: 'authentication', bai: 'auth-4-2-truong-alg', title: 'Authentication 4.2 — Cái token TỰ NÓI cho máy chủ cách kiểm nó', sub: 'alg=none và nhầm thuật toán, chuyên sâu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-5-3-nam-su-kien', title: 'Authentication 5.3 — Năm sự kiện bắt buộc phải kết thúc một phiên', sub: 'Đăng xuất, đổi mật khẩu… và cửa sổ 15 phút của access token.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-8-3-requireauth-phan-quyen', title: 'Node.js 8.3 — requireAuth, phân quyền, và xoá bỏ AUTHOR_ID = 1', sub: 'Bài khái niệm gốc của middleware bảo vệ.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-8-4-cookie-csrf-thu-hoi', title: 'Node.js 8.4 — Cookie, CSRF, thu hồi phiên và chặn dò mật khẩu', sub: 'Giới hạn tần suất và thu hồi, chuyên sâu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-1-3-status', title: 'API Design 1.3 — Mã trạng thái có ý nghĩa: 401 và 403…', sub: 'Chọn đúng mã trạng thái cho từng tình huống.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-4-2-truong-alg', title: 'Authentication 4.2 — The token tells the server how to check it|||Authentication 4.2 — Cái token TỰ NÓI cho máy chủ cách kiểm nó', sub: 'alg=none and algorithm confusion, in depth.|||alg=none và nhầm thuật toán, chuyên sâu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-5-3-nam-su-kien', title: 'Authentication 5.3 — Five events that must end a session|||Authentication 5.3 — Năm sự kiện bắt buộc phải kết thúc một phiên', sub: 'Logout, password change… and the 15-minute window of the access token.|||Đăng xuất, đổi mật khẩu… và cửa sổ 15 phút của access token.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-8-3-requireauth-phan-quyen', title: 'Node.js 8.3 — requireAuth, roles, and deleting AUTHOR_ID = 1|||Node.js 8.3 — requireAuth, phân quyền, và xoá bỏ AUTHOR_ID = 1', sub: 'The original concept lesson on protection middleware.|||Bài khái niệm gốc của middleware bảo vệ.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-8-4-cookie-csrf-thu-hoi', title: 'Node.js 8.4 — Cookies, CSRF, revocation and rate limiting|||Node.js 8.4 — Cookie, CSRF, thu hồi phiên và chặn dò mật khẩu', sub: 'Rate limiting and revocation, in depth.|||Giới hạn tần suất và thu hồi, chuyên sâu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-1-3-status', title: 'API Design 1.3 — Status codes that mean something: 201, 400 vs 422, 401 vs 403, 404 vs 410, 409|||API Design 1.3 — Mã trạng thái có ý nghĩa: 401 và 403…', sub: 'Choosing the right status code for each situation.|||Chọn đúng mã trạng thái cho từng tình huống.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📰', 'Auth0 blog — Critical vulnerabilities in JSON Web Token libraries (Tim McLean, 2015)', 'Thuật toán "none" và nhầm RS256/HS256: thư viện tin trường alg do token tự khai.', 'https://auth0.com/blog/critical-vulnerabilities-in-json-web-token-libraries/'),
-  nguon('📰', 'Wikipedia — 2022 Optus data breach', '09/2022: tới 10 triệu khách hàng bị lộ dữ liệu; người trong nội bộ và Chính phủ Úc nói lỗi con người làm hở một API, Optus phủ nhận và gọi là tấn công tinh vi.', 'https://en.wikipedia.org/wiki/2022_Optus_data_breach'),
-  nguon('📘', 'MDN — WWW-Authenticate', 'Header đi kèm 401: cho client biết cần kiểu xác thực nào.', 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/WWW-Authenticate'),
-  nguon('📘', 'Express — Express behind proxies', 'trust proxy và X-Forwarded-For khi chạy sau Nginx.', 'https://expressjs.com/en/guide/behind-proxies.html'),
+  nguon('📰', 'Auth0 blog — Critical vulnerabilities in JSON Web Token libraries (Tim McLean, 2015)', 'The "none" algorithm and RS256/HS256 confusion: a library trusting the alg field the token declares about itself.|||Thuật toán "none" và nhầm RS256/HS256: thư viện tin trường alg do token tự khai.', 'https://auth0.com/blog/critical-vulnerabilities-in-json-web-token-libraries/'),
+  nguon('📰', 'Wikipedia — 2022 Optus data breach', '09/2022: data of up to 10 million customers exposed; insiders and the Australian Government said human error left an API open, Optus denied it and called it a sophisticated attack.|||09/2022: tới 10 triệu khách hàng bị lộ dữ liệu; người trong nội bộ và Chính phủ Úc nói lỗi con người làm hở một API, Optus phủ nhận và gọi là tấn công tinh vi.', 'https://en.wikipedia.org/wiki/2022_Optus_data_breach'),
+  nguon('📘', 'MDN — WWW-Authenticate', 'The header that goes with 401: it tells the client which authentication scheme is needed.|||Header đi kèm 401: cho client biết cần kiểu xác thực nào.', 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/WWW-Authenticate'),
+  nguon('📘', 'Express — Express behind proxies', 'trust proxy and X-Forwarded-For behind Nginx.|||trust proxy và X-Forwarded-For khi chạy sau Nginx.', 'https://expressjs.com/en/guide/behind-proxies.html'),
 ].join('\n');
 
 const MERMAID = `flowchart TD
@@ -303,8 +303,8 @@ ${spring(true, 'Spring Security puts JWT checking in a filter (<code>BearerToken
 <li><code>router.use(requireAuth)</code> turned 404 into 401 — per-route guards + a test instead.</li>
 <li>Logout ends refresh, not the 15-minute access token; rate limit 10/15 min with known trade-offs.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -416,8 +416,8 @@ ${spring(false, 'Spring Security đặt việc kiểm JWT trong một filter (<c
 <li><code>router.use(requireAuth)</code> biến 404 thành 401 — thay bằng gắn từng route + phép thử.</li>
 <li>Đăng xuất kết thúc refresh, không kết thúc access token 15 phút; giới hạn 10 lần/15 phút với các đánh đổi đã biết.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

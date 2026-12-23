@@ -3,7 +3,7 @@
  * Output THẬT: nginx 1.27.5 ($request_id) → API node:http (AsyncLocalStorage) → Spring Boot 4.1.1 (MDC, Tomcat 11) —
  * scratchpad/dbg/lab/ch6 (tools/c64-tuong-quan.sh truoc|sau, o-64-*.txt). Mã: s06/_ma-6.mjs.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const ma = (s, lang = 'js') => `<pre><code class="language-${lang}">${s}</code></pre>`;
 
@@ -107,14 +107,14 @@ $ curl -s -i -H 'X-Request-Id: gia-mao-123' 127.0.0.1:41610/api/phong | grep X-R
 X-Request-Id: 22560f5f899a727d6976989a65318ac4        ← the edge overwrote the client's value</div>`;
 
 const NGUON = [
-  nguon('📗', 'nginx — $request_id (ngx_http_core_module)', 'Biến 16 byte ngẫu nhiên dạng hex, có từ nginx 1.11.0.', 'https://nginx.org/en/docs/http/ngx_http_core_module.html#var_request_id'),
-  nguon('📘', 'Node.js — AsyncLocalStorage', 'Giữ ngữ cảnh (request hiện tại) xuyên qua các hàm bất đồng bộ.', 'https://nodejs.org/api/async_context.html#class-asynclocalstorage'),
-  nguon('📙', 'SLF4J / Logback — Mapped Diagnostic Context (MDC)', 'Gắn khoá–giá trị vào luồng hiện tại, in bằng %X{rid}.', 'https://logback.qos.ch/manual/mdc.html'),
-  nguon('🌐', 'W3C Trace Context (traceparent)', 'Chuẩn header mang trace id giữa các hệ thống khác nhau — OpenTelemetry dùng nó.', 'https://www.w3.org/TR/trace-context/'),
-  nguon('🔥', 'NVD — CVE-2021-44228 (Log4Shell, 12/2021)', 'Log4j thực thi chuỗi ${jndi:…} có trong dữ liệu được ghi log — kể cả header như User-Agent.', 'https://nvd.nist.gov/vuln/detail/CVE-2021-44228'),
-  lienKet({ khoa: 'observability-monitoring', bai: 'obs-3-4-trace-context', title: 'Observability 3.4 — W3C Trace Context', sub: 'Cái id mà người khác cũng hiểu — bản đầy đủ của bài này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'observability-monitoring', bai: 'obs-3-3-qua-ranh-gioi', title: 'Observability 3.3 — Đi qua ranh giới', sub: 'Mang id qua proxy, cơ sở dữ liệu, hàng đợi, worker.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-10-7-java-mdc-json-hieu-nang', title: 'Log từ A đến Z 10.7 — MDC và correlation id', sub: 'Log Java trên production: MDC, JSON, hiệu năng.', cta: 'Mở bài →' }),
+  nguon('📗', 'nginx — $request_id (ngx_http_core_module)', 'A variable holding 16 random bytes in hex, available since nginx 1.11.0.|||Biến 16 byte ngẫu nhiên dạng hex, có từ nginx 1.11.0.', 'https://nginx.org/en/docs/http/ngx_http_core_module.html#var_request_id'),
+  nguon('📘', 'Node.js — AsyncLocalStorage', 'Keeping context (the current request) across async functions.|||Giữ ngữ cảnh (request hiện tại) xuyên qua các hàm bất đồng bộ.', 'https://nodejs.org/api/async_context.html#class-asynclocalstorage'),
+  nguon('📙', 'SLF4J / Logback — Mapped Diagnostic Context (MDC)', 'Attaching key–value pairs to the current thread, printed with %X{rid}.|||Gắn khoá–giá trị vào luồng hiện tại, in bằng %X{rid}.', 'https://logback.qos.ch/manual/mdc.html'),
+  nguon('🌐', 'W3C Trace Context (traceparent)', 'The standard header that carries a trace id between different systems; OpenTelemetry uses it.|||Chuẩn header mang trace id giữa các hệ thống khác nhau — OpenTelemetry dùng nó.', 'https://www.w3.org/TR/trace-context/'),
+  nguon('🔥', 'NVD — CVE-2021-44228 (Log4Shell, 12/2021)', 'Log4j executed ${jndi:…} strings found in logged data, including headers such as User-Agent.|||Log4j thực thi chuỗi ${jndi:…} có trong dữ liệu được ghi log — kể cả header như User-Agent.', 'https://nvd.nist.gov/vuln/detail/CVE-2021-44228'),
+  lienKet({ khoa: 'observability-monitoring', bai: 'obs-3-4-trace-context', title: 'Observability 3.4 — W3C Trace Context', sub: 'An id that others understand too: the full version of this lesson.|||Cái id mà người khác cũng hiểu — bản đầy đủ của bài này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'observability-monitoring', bai: 'obs-3-3-qua-ranh-gioi', title: 'Observability 3.3 — Crossing boundaries: proxy, database, queue, worker|||Observability 3.3 — Đi qua ranh giới', sub: 'Carrying the id through proxies, databases, queues and workers.|||Mang id qua proxy, cơ sở dữ liệu, hàng đợi, worker.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-10-7-java-mdc-json-hieu-nang', title: 'Log from A to Z 10.7 — Java logging in production: MDC and correlation ids, JSON output, performance traps, and Log4Shell|||Log từ A đến Z 10.7 — MDC và correlation id', sub: 'Java logging in production: MDC, JSON, performance.|||Log Java trên production: MDC, JSON, hiệu năng.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -198,7 +198,7 @@ ${OUT_GIA_MAO}
 <li>Watch the traps: duplicate headers, ids not forwarded on outgoing calls, MDC cleared before the exception is logged, status logged too early.</li>
 <li>Never trust an id (or any header) from the internet inside a plain-text log.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -275,7 +275,7 @@ ${OUT_GIA_MAO}
 <li>Coi chừng các bẫy: header trùng, id không được chuyền sang lời gọi đi ra, MDC bị xoá trước khi ngoại lệ được ghi, mã trạng thái ghi quá sớm.</li>
 <li>Đừng bao giờ tin id (hay header nào) tới từ Internet trong một log dạng chữ thường.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

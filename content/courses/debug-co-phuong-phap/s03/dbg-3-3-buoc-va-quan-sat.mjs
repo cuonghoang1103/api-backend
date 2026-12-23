@@ -4,7 +4,7 @@
  * + `node inspect` (watch, next). Restart frame bị V8 từ chối trên hàm async ("Restarting frame failed") — chạy thật.
  * Mã: scratchpad/dbg/lab/app (LabFlow) + ch3/3-2/nhap-phong.js.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const MA_ROUTE = `<pre><code class="language-ts">// src/routes/phong.ts
 phongRouter.get('/phong/:id/lich', async (req, res) =&gt; {
@@ -120,10 +120,10 @@ const OUT_RESTART = `<div class="out"># sync function: works
   [restart frame] BỊ TỪ CHỐI: Restarting frame failed</div>`;
 
 const NGUON = [
-  nguon('🟦', 'VS Code — Debug actions, Call Stack, Watch, Debug Console', 'F10/F11/Shift+F11, chọn frame, Watch, Debug Console REPL.', 'https://code.visualstudio.com/docs/debugtest/debugging#_debug-actions'),
-  nguon('🟦', 'VS Code — Skipping uninteresting code (skipFiles)', 'Mẫu glob, <node_internals>, bật/tắt bỏ qua ngay trong Call Stack.', 'https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_skipping-uninteresting-code'),
-  nguon('📜', 'CDP — Debugger.setBlackboxPatterns, restartFrame', 'Hai lệnh nằm dưới skipFiles và Restart Frame.', 'https://chromedevtools.github.io/devtools-protocol/v8/Debugger/#method-setBlackboxPatterns'),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-1-3-khoanh-vung', title: 'Bài 1.3 — khoanh vùng theo tầng', sub: 'Step into/over là khoanh vùng theo tầng làm bằng tay: route → service → ORM.', cta: 'Ôn lại →' }),
+  nguon('🟦', 'VS Code — Debug actions, Call Stack, Watch, Debug Console', 'F10/F11/Shift+F11, choosing a frame, Watch, the Debug Console REPL.|||F10/F11/Shift+F11, chọn frame, Watch, Debug Console REPL.', 'https://code.visualstudio.com/docs/debugtest/debugging#_debug-actions'),
+  nguon('🟦', 'VS Code — Skipping uninteresting code (skipFiles)', 'Glob patterns, <node_internals>, toggling skipping right in the Call Stack.|||Mẫu glob, <node_internals>, bật/tắt bỏ qua ngay trong Call Stack.', 'https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_skipping-uninteresting-code'),
+  nguon('📜', 'CDP — Debugger.setBlackboxPatterns, restartFrame', 'The two commands under skipFiles and Restart Frame.|||Hai lệnh nằm dưới skipFiles và Restart Frame.', 'https://chromedevtools.github.io/devtools-protocol/v8/Debugger/#method-setBlackboxPatterns'),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-1-3-khoanh-vung', title: 'Lesson 1.3 — Isolating: binary search across layers, code and data|||Bài 1.3 — khoanh vùng theo tầng', sub: 'Step into/over is narrowing down by layer, done by hand: route → service → ORM.|||Step into/over là khoanh vùng theo tầng làm bằng tay: route → service → ORM.', cta: 'Review →|||Ôn lại →' }),
 ].join('\n');
 
 export default {
@@ -225,7 +225,7 @@ ${OUT_RESTART}
 <li>"is not defined" while paused: select the frame that actually sees the name.</li>
 <li>Restart Frame works for sync functions only; side effects stay done.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Bài 3.3</span>
@@ -319,7 +319,7 @@ ${OUT_RESTART}
 <li>"is not defined" khi đang dừng: chọn khung thật sự nhìn thấy cái tên đó.</li>
 <li>Restart Frame chỉ chạy với hàm đồng bộ; tác dụng phụ vẫn đã xảy ra.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

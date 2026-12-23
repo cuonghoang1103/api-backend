@@ -373,7 +373,7 @@ can bang "int f(int a[10]) { return a[0]; }" -&gt; CAN</pre>
 <tr><td>Effect on order</td><td>reverses</td><td>preserves</td></tr>
 <tr><td>Typical use</td><td>call stack, Undo, brackets, postfix</td><td>print spooler, CPU ready queue, BFS on a tree or graph</td></tr>
 </table>
-<p class="meo">💡 Vietnamese mnemonic that sticks: a stack is <em>chồng đĩa</em> — you take from the top; a queue is <em>xếp hàng mua vé</em> — whoever came first gets the ticket first. If a question is about fairness, it is a queue; if it is about undoing or reversing, it is a stack.</p>
+<p class="meo">💡 Vietnamese mnemonic that sticks: a stack is <em>a pile of plates</em> — you take from the top; a queue is <em>a ticket queue</em> — whoever came first gets the ticket first. If a question is about fairness, it is a queue; if it is about undoing or reversing, it is a stack.</p>
 <p class="pitfall">⚠️ Careful with the word "front". In a queue, <code>front</code> is the <em>oldest</em> element — the one that has waited longest — not the newest. Students who picture "front of the line = just arrived" get every dequeue answer backwards.</p>`,
         `<p class="y-chinh">🎯 Ảnh soi gương của stack: queue là danh sách tuyến tính chỉ được chèn vào <strong>đuôi (rear)</strong> và chỉ được xoá ở <strong>đầu (front)</strong> — nên các phần tử rời đi theo đúng thứ tự chúng đã đến. <strong>Vào trước, ra trước</strong>.</p>
 <ul>

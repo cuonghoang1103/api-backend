@@ -5,7 +5,7 @@
  * Ứng dụng mẫu LabFlow web Chương 5 (React 19.3 + Vite 8.3, API node:http) — mã ở s05/_ma-5.mjs; lab ở vbg-dp/scratchpad/dbg/lab/ch5.
  * Máy soạn không có màn hình: không có ảnh chụp giao diện DevTools; thao tác UI theo tài liệu developer.chrome.com.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { APP, API, API_JS, MAIN, VITE, INDEX, CHAY } from './_ma-5.mjs';
 
 const ma = (s, lang = 'jsx') => `<pre><code class="language-${lang}">${s}</code></pre>`;
@@ -110,13 +110,13 @@ const OUT_KHONG_DUNG = `<div class="out"># API stopped (node api.mjs killed), pa
 + 2152ms &lt;option&gt; elements in the room picker: 0            ← and the debugger never paused</div>`;
 
 const NGUON = [
-  nguon('📖', 'Chrome DevTools — Console features reference', 'Mức log, bộ lọc (kể cả lọc phủ định -text, url:), Preserve log, Selected context only, Group similar.', 'https://developer.chrome.com/docs/devtools/console/reference'),
+  nguon('📖', 'Chrome DevTools — Console features reference', 'Log levels, filters (including negative -text and url:), Preserve log, Selected context only, Group similar.|||Mức log, bộ lọc (kể cả lọc phủ định -text, url:), Preserve log, Selected context only, Group similar.', 'https://developer.chrome.com/docs/devtools/console/reference'),
   nguon('🧰', 'Chrome DevTools — Console Utilities API', '$0–$4, $_, $(), $$(), $x(), copy(), getEventListeners(), monitorEvents(), queryObjects().', 'https://developer.chrome.com/docs/devtools/console/utilities'),
-  nguon('👁', 'Chrome DevTools — Live expressions', 'Biểu thức được tính lại liên tục trên đầu Console.', 'https://developer.chrome.com/docs/devtools/console/live-expressions'),
-  nguon('⏸', 'Chrome DevTools — Pause on exceptions', 'Dừng ở ngoại lệ caught/uncaught; Ignore list để bỏ qua mã thư viện.', 'https://developer.chrome.com/docs/devtools/javascript/breakpoints#exceptions'),
-  nguon('⚛', 'React — Error boundaries', 'Lỗi khi render không được bắt sẽ gỡ cả cây; error boundary hiện giao diện dự phòng.', 'https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary'),
-  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-9-1-console', title: 'Khoá Log từ A đến Z — 9.1 Console', sub: 'Đọc Console như đọc log: mức, nguồn, gom lỗi phía người dùng (Sentry…).', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'web-foundations', bai: 'wf-10-2-reading-errors-debugging', title: 'Nền tảng Web 10.2 — đọc lỗi và gỡ lỗi', sub: 'Bản nhập môn; bài này là bản chuyên sâu.', cta: 'Mở bài →' }),
+  nguon('👁', 'Chrome DevTools — Live expressions', 'Expressions re-evaluated continuously at the top of the Console.|||Biểu thức được tính lại liên tục trên đầu Console.', 'https://developer.chrome.com/docs/devtools/console/live-expressions'),
+  nguon('⏸', 'Chrome DevTools — Pause on exceptions', 'Pausing on caught/uncaught exceptions; the Ignore list for skipping library code.|||Dừng ở ngoại lệ caught/uncaught; Ignore list để bỏ qua mã thư viện.', 'https://developer.chrome.com/docs/devtools/javascript/breakpoints#exceptions'),
+  nguon('⚛', 'React — Error boundaries', 'An uncaught render error unmounts the whole tree; an error boundary shows a fallback UI.|||Lỗi khi render không được bắt sẽ gỡ cả cây; error boundary hiện giao diện dự phòng.', 'https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary'),
+  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-9-1-console', title: 'Log from A to Z — 9.1 Console|||Khoá Log từ A đến Z — 9.1 Console', sub: 'Reading the Console like a log: levels, sources, collecting user-side errors (Sentry…).|||Đọc Console như đọc log: mức, nguồn, gom lỗi phía người dùng (Sentry…).', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'web-foundations', bai: 'wf-10-2-reading-errors-debugging', title: 'Web Foundations 10.2 — Reading errors & the debugging loop|||Nền tảng Web 10.2 — đọc lỗi và gỡ lỗi', sub: 'The introduction; this lesson is the in-depth version.|||Bản nhập môn; bài này là bản chuyên sâu.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -221,7 +221,7 @@ ${OUT_KHONG_DUNG}
 <li>The Console is a REPL with helpers; React handlers live on <code>#root</code>, not on the button.</li>
 <li>Preserve log for anything that navigates; Pause on caught exceptions + Ignore list for swallowed errors; network failures need the Network panel.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Bài 5.1</span>
@@ -318,7 +318,7 @@ ${OUT_KHONG_DUNG}
 <li>Console là REPL có trợ giúp; handler React nằm ở <code>#root</code>, không nằm trên nút.</li>
 <li>Preserve log cho mọi thứ có chuyển trang; Pause on caught exceptions + Ignore list cho lỗi bị nuốt; lỗi mạng cần tab Network.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

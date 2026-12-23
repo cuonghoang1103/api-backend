@@ -15,12 +15,12 @@ const goiY = (t, a, b, c) => [
 const giai = (t, ...noi) => mo(t('Walkthrough (open after your own attempt)', 'Lời giải (mở sau khi đã tự làm)'), ...noi);
 
 const LIEN_KET = [
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-1-race', title: 'Bài 8.1 — Race condition', sub: 'Đặt trùng, mất cập nhật, UNIQUE và transaction.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-7-4-khoa', title: 'Bài 7.4 — Khoá và deadlock', sub: 'pg_locks, pg_stat_activity, đọc log deadlock.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-4-bo-nho', title: 'Bài 8.4 — Rò rỉ bộ nhớ', sub: 'Hai heap snapshot, Comparison, Retainers.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-3-cache', title: 'Bài 8.3 — "Sửa rồi mà vẫn lỗi"', sub: 'Bộ đệm ở mọi tầng, kiểm bản đang chạy bằng /health.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-9-1-bisect-run', title: 'Bài 9.1 — git bisect run', sub: 'Mã thoát 0 / 1 / 125 của script kiểm.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'postgresql', bai: 'postgresql-11-4-khoa-deadlock', title: 'PostgreSQL 11.4 — Khoá và deadlock', sub: 'Các mức khoá dòng, thứ tự khoá.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-1-race', title: 'Lesson 8.1 — Race conditions: double booking, lost updates, check-then-act|||Bài 8.1 — Race condition', sub: 'Double booking, lost updates, UNIQUE and transactions.|||Đặt trùng, mất cập nhật, UNIQUE và transaction.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-7-4-khoa', title: 'Lesson 7.4 — Locks and deadlocks: pg_locks, pg_stat_activity, "idle in transaction"|||Bài 7.4 — Khoá và deadlock', sub: 'pg_locks, pg_stat_activity, reading a deadlock log.|||pg_locks, pg_stat_activity, đọc log deadlock.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-4-bo-nho', title: 'Lesson 8.4 — Memory leaks, recognition level: growing heap, heap snapshots, OOMKilled|||Bài 8.4 — Rò rỉ bộ nhớ', sub: 'Hai heap snapshot, Comparison, Retainers.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-3-cache', title: 'Lesson 8.3 — Stale state: "I fixed it but it still fails" — browser, CDN, Redis, old builds|||Bài 8.3 — "Sửa rồi mà vẫn lỗi"', sub: 'Caches at every layer, checking the running version with /health.|||Bộ đệm ở mọi tầng, kiểm bản đang chạy bằng /health.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-9-1-bisect-run', title: 'Lesson 9.1 — git bisect run with an automatic test script|||Bài 9.1 — git bisect run', sub: 'Exit codes 0 / 1 / 125 of the check script.|||Mã thoát 0 / 1 / 125 của script kiểm.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'postgresql', bai: 'postgresql-11-4-khoa-deadlock', title: 'PostgreSQL 11.4 — Row locks, lost updates and deadlocks|||PostgreSQL 11.4 — Khoá và deadlock', sub: 'Row lock levels, lock ordering.|||Các mức khoá dòng, thứ tự khoá.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const noiDung = song((t) => `
@@ -56,7 +56,7 @@ ${mo('db/sua-06.sql · dat-cho.mjs (bản phát hành)', ma(SUA_06, 'sql'), ma(D
 <p><strong>${t('🕵️ Real incident:', '🕵️ Sự cố thật:')}</strong> ${t(
   'In 2015 Egor Homakov sent two Starbucks gift-card transfers at the same moment from two sessions; on the sixth try both succeeded — two $5 transfers out of a $5 card, $15 + $5 = $20 in total, and he bought $16.70 of food with it before reporting. His note: limiting requests, random delays or "DB transactions used the wrong way" do not stop races; a pessimistic lock does.',
   'Năm 2015, Egor Homakov gửi hai lệnh chuyển tiền thẻ quà tặng Starbucks cùng lúc từ hai phiên; tới lần thứ sáu cả hai cùng thành công — hai lần chuyển 5 USD từ một thẻ chỉ có 5 USD, tổng cộng 15 + 5 = 20 USD, và anh mua đồ ăn 16,70 USD trước khi báo lỗi. Ghi chú của anh: giới hạn số request, chờ ngẫu nhiên hay "dùng transaction sai cách" không chặn được race; khoá bi quan thì chặn được.')}</p>
-${nguon('🕵️', 'Egor Homakov (2015) — Hacking Starbucks for unlimited coffee', 'Race condition trên chuyển tiền thẻ quà tặng.', 'https://sakurity.com/blog/2015/05/21/starbucks.html')}
+${nguon('🕵️', 'Egor Homakov (2015) — Hacking Starbucks for unlimited coffee', 'A race condition on gift card transfers.|||Race condition trên chuyển tiền thẻ quà tặng.', 'https://sakurity.com/blog/2015/05/21/starbucks.html')}
 
 <h3>${t('Bug 7 · LAB-1207 — "deadlock detected" on swap', 'Lỗi 7 · LAB-1207 — "deadlock detected" khi đổi giờ')}</h3>
 <p>${t('Technique required: reproduce with opposite orders in parallel; read <code>pg_stat_activity</code> + <code>pg_blocking_pids()</code> while it hangs; read the PostgreSQL deadlock report.', 'Kỹ thuật bắt buộc: tái hiện bằng hai chiều ngược nhau chạy song song; đọc <code>pg_stat_activity</code> + <code>pg_blocking_pids()</code> lúc đang treo; đọc báo cáo deadlock của PostgreSQL.')}</p>
@@ -148,10 +148,10 @@ ${ds(t, [
 ], 'ol')}
 
 ${LIEN_KET}
-${nguon('📘', 'PostgreSQL 16 — Explicit Locking (13.3.4 Deadlocks, 13.3.5 Advisory Locks)', 'Khoá theo thứ tự nhất quán; pg_advisory_xact_lock.', 'https://www.postgresql.org/docs/16/explicit-locking.html')}
-${nguon('📘', 'PostgreSQL 16 — CREATE TABLE … EXCLUDE', 'Ràng buộc loại trừ cho khoảng thời gian.', 'https://www.postgresql.org/docs/16/sql-createtable.html')}
-${nguon('📘', 'PostgreSQL 16 — NOTIFY', 'LISTEN/NOTIFY, payload, khi nào thông báo được gửi.', 'https://www.postgresql.org/docs/16/sql-notify.html')}
-${nguon('📘', 'git-bisect', 'bisect run và mã thoát 125.', 'https://git-scm.com/docs/git-bisect')}
+${nguon('📘', 'PostgreSQL 16 — Explicit Locking (13.3.4 Deadlocks, 13.3.5 Advisory Locks)', 'Locking in a consistent order; pg_advisory_xact_lock.|||Khoá theo thứ tự nhất quán; pg_advisory_xact_lock.', 'https://www.postgresql.org/docs/16/explicit-locking.html')}
+${nguon('📘', 'PostgreSQL 16 — CREATE TABLE … EXCLUDE', 'Exclusion constraints for time ranges.|||Ràng buộc loại trừ cho khoảng thời gian.', 'https://www.postgresql.org/docs/16/sql-createtable.html')}
+${nguon('📘', 'PostgreSQL 16 — NOTIFY', 'LISTEN/NOTIFY, payloads, when a notification is sent.|||LISTEN/NOTIFY, payload, khi nào thông báo được gửi.', 'https://www.postgresql.org/docs/16/sql-notify.html')}
+${nguon('📘', 'git-bisect', 'bisect run and exit code 125.|||bisect run và mã thoát 125.', 'https://git-scm.com/docs/git-bisect')}
 `);
 
 export default {

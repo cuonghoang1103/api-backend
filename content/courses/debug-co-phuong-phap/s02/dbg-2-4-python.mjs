@@ -2,7 +2,7 @@
  * 2.4 — Python: traceback đọc từ dưới lên, ngoại lệ lồng nhau (soạn 22/11/2026).
  * Output chạy THẬT /tmp/dbg-lab/ch2/2-4 (Python 3.15.2, macOS arm64): o1–o5.txt chép NGUYÊN vào chỗ @@Pn@@ bằng script.
  */
-import { nguon } from '../_chung.mjs';
+import { nguon, ve } from '../_chung.mjs';
 import { P } from './_out-2-4.mjs';
 
 const MA1 = `<pre><code class="language-python"># diem_danh.py — absence rate per class
@@ -73,8 +73,8 @@ const BANG = (en) => en ? `<table>
 </table>`;
 
 const NGUON = [
-  nguon('🐍', 'Python Tutorial — Errors and Exceptions', 'Traceback, raise … from, và chuỗi ngoại lệ (exception chaining).', 'https://docs.python.org/3/tutorial/errors.html'),
-  nguon('🐍', 'Python Docs — traceback module', 'Định dạng traceback và hai câu nối "direct cause" / "during handling".', 'https://docs.python.org/3/library/traceback.html'),
+  nguon('🐍', 'Python Tutorial — Errors and Exceptions', 'Tracebacks, raise … from, and exception chaining.|||Traceback, raise … from, và chuỗi ngoại lệ (exception chaining).', 'https://docs.python.org/3/tutorial/errors.html'),
+  nguon('🐍', 'Python Docs — traceback module', 'The traceback format and the two connecting lines "direct cause" / "during handling".|||Định dạng traceback và hai câu nối "direct cause" / "during handling".', 'https://docs.python.org/3/library/traceback.html'),
 ].join('\n');
 
 export default {
@@ -150,7 +150,7 @@ ${BANG(true)}
 <li>"…direct cause…" = deliberate wrapping with <code>raise … from</code>; the first block holds the root detail.</li>
 <li>Skip standard-library and <code>site-packages</code> frames, as you skip <code>node_modules</code>.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.4</span>
@@ -218,7 +218,7 @@ ${BANG(false)}
 <li>"…direct cause…" = bọc có chủ đích bằng <code>raise … from</code>; khối đầu chứa chi tiết gốc.</li>
 <li>Bỏ qua frame của thư viện chuẩn và <code>site-packages</code>, như bỏ qua <code>node_modules</code>.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

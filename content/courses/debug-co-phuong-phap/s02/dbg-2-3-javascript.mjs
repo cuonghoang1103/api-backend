@@ -4,7 +4,7 @@
  * cổng 127.0.0.1:18230). Phát hiện khi chạy: lỗi trong route async của Express 4 KHÔNG tới error handler mà làm SẬP cả server
  * (curl exit 52 "empty reply") — đưa vào bài thay cho "request treo" như khung dự kiến.
  */
-import { nguon } from '../_chung.mjs';
+import { nguon, ve } from '../_chung.mjs';
 
 const MA_ASYNC = `<pre><code class="language-js">// async.js
 const cho = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
@@ -165,9 +165,9 @@ TypeError: Cannot read properties of undefined (reading 'toFixed')
     at Object.&lt;anonymous&gt; (/private/tmp/dbg-lab/ch2/2-3/ts/src/tinh-diem.ts:14:13)</div>`;
 
 const NGUON = [
-  nguon('🟢', 'Node.js CLI — --unhandled-rejections', 'Chế độ mặc định "throw": promise bị từ chối mà không ai bắt sẽ làm tiến trình thoát.', 'https://nodejs.org/api/cli.html#--unhandled-rejectionsmode'),
-  nguon('🟢', 'Node.js CLI — --enable-source-maps', 'Bật source map để stack trace trỏ về tệp gốc (.ts).', 'https://nodejs.org/api/cli.html#--enable-source-maps'),
-  nguon('🚂', 'Express — Error handling', 'Express 4 phải chuyển lỗi async bằng next(err); Express 5 tự bắt promise bị từ chối.', 'https://expressjs.com/en/guide/error-handling.html'),
+  nguon('🟢', 'Node.js CLI — --unhandled-rejections', 'The default "throw" mode: a rejected promise nobody handles ends the process.|||Chế độ mặc định "throw": promise bị từ chối mà không ai bắt sẽ làm tiến trình thoát.', 'https://nodejs.org/api/cli.html#--unhandled-rejectionsmode'),
+  nguon('🟢', 'Node.js CLI — --enable-source-maps', 'Turning on source maps so stack traces point to the original file (.ts).|||Bật source map để stack trace trỏ về tệp gốc (.ts).', 'https://nodejs.org/api/cli.html#--enable-source-maps'),
+  nguon('🚂', 'Express — Error handling', 'Express 4 needs async errors passed on with next(err); Express 5 catches rejected promises itself.|||Express 4 phải chuyển lỗi async bằng next(err); Express 5 tự bắt promise bị từ chối.', 'https://expressjs.com/en/guide/error-handling.html'),
 ].join('\n');
 
 export default {
@@ -239,7 +239,7 @@ ${OUT_TS}
 <li>A missing expected log line means "not reached", not "behaved wrongly".</li>
 <li>TypeScript: <code>--enable-source-maps</code> makes traces point to <code>.ts</code>; do not serve source maps publicly by accident.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.3</span>
@@ -303,7 +303,7 @@ ${OUT_TS}
 <li>Thiếu một dòng log đáng lẽ phải có nghĩa là "không chạy tới", không phải "chạy sai".</li>
 <li>TypeScript: <code>--enable-source-maps</code> làm trace trỏ về <code>.ts</code>; đừng vô tình phục vụ source map công khai.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

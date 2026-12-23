@@ -3,7 +3,7 @@
  * Output THẬT: dòng thời gian + số liệu ảnh hưởng dựng bằng script từ dữ liệu của lần chạy Lab 10.5 (log thay đổi, log cờ,
  * cảnh báo, 43.951 dòng access log nginx) — scratchpad/dbg/lab/ch11/c113 (dong-thoi-gian.mjs, du-lieu/, out/o-113-*.txt).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { DTG as DTG_MA } from './_ma-11.mjs';
 import { DTG } from './_ra-11.mjs';
 
@@ -128,15 +128,15 @@ const LOI_VI = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  nguon('📘', 'Google SRE Book — Postmortem Culture: Learning from Failure', 'Không đổ lỗi: tìm yếu tố góp phần, giả định mọi người đã làm đúng với thông tin họ có.', 'https://sre.google/sre-book/postmortem-culture/'),
-  nguon('📘', 'John Allspaw — The Infinite Hows (or, the Dangers of the Five Whys), 2014', 'Vì sao một chuỗi "vì sao" duy nhất dừng ở chỗ ta thôi tìm, và hay dừng ở một con người.', 'https://www.kitchensoap.com/2014/11/14/the-infinite-hows-or-the-dangers-of-the-five-whys/'),
-  nguon('🧯', 'GitLab — Postmortem of database outage of January 31 (2017)', 'Phần phân tích hỏi "vì sao" theo nhiều nhánh: vì sao sập, vì sao xoá nhầm, vì sao khôi phục lâu.', 'https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/'),
-  nguon('🧯', 'AWS — Summary of the Amazon S3 Service Disruption (2017)', 'Viết về một lệnh gõ sai mà không đổ lỗi; hành động là sửa công cụ.', 'https://aws.amazon.com/message/41926/'),
-  nguon('✈️', 'NASA ASRS — Aviation Safety Reporting System', 'Hàng không báo sự cố bảo mật danh tính, có chính sách miễn trừ — để người ta dám báo.', 'https://asrs.arc.nasa.gov/overview/summary.html'),
-  lienKet({ khoa: 'incident-response', bai: 'ir-10-2-mau', title: 'Incident Response 10.2 — Mẫu postmortem, từng mục một', sub: 'Bản đầy đủ cho sự cố lớn.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'incident-response', bai: 'ir-10-3-nguyen-nhan', title: 'Incident Response 10.3 — Vượt qua "nguyên nhân gốc"', sub: '5 Whys, yếu tố góp phần, hệ thống phức tạp — đào sâu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'incident-response', bai: 'ir-10-5-buoi-hop', title: 'Incident Response 10.5 — Tổ chức buổi họp rà soát postmortem', sub: 'Khi postmortem cần cả đội cùng đọc.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-10-5-lab', title: 'Bài 10.5 — Lab: sự cố chỉ có log và số đo', sub: 'Sự cố mà postmortem của bài này viết về.', cta: 'Mở bài →' }),
+  nguon('📘', 'Google SRE Book — Postmortem Culture: Learning from Failure', 'No blame: look for contributing factors, assume everyone acted properly on the information they had.|||Không đổ lỗi: tìm yếu tố góp phần, giả định mọi người đã làm đúng với thông tin họ có.', 'https://sre.google/sre-book/postmortem-culture/'),
+  nguon('📘', 'John Allspaw — The Infinite Hows (or, the Dangers of the Five Whys), 2014', 'Why a single chain of "whys" stops where we stop looking, and often stops at a person.|||Vì sao một chuỗi "vì sao" duy nhất dừng ở chỗ ta thôi tìm, và hay dừng ở một con người.', 'https://www.kitchensoap.com/2014/11/14/the-infinite-hows-or-the-dangers-of-the-five-whys/'),
+  nguon('🧯', 'GitLab — Postmortem of database outage of January 31 (2017)', 'The analysis asks "why" along several branches: why it crashed, why the wrong data was deleted, why recovery took so long.|||Phần phân tích hỏi "vì sao" theo nhiều nhánh: vì sao sập, vì sao xoá nhầm, vì sao khôi phục lâu.', 'https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/'),
+  nguon('🧯', 'AWS — Summary of the Amazon S3 Service Disruption (2017)', 'Writing about a mistyped command without blame; the action is to fix the tool.|||Viết về một lệnh gõ sai mà không đổ lỗi; hành động là sửa công cụ.', 'https://aws.amazon.com/message/41926/'),
+  nguon('✈️', 'NASA ASRS — Aviation Safety Reporting System', 'Aviation safety reports are confidential about identity and come with an immunity policy, so people dare to report.|||Hàng không báo sự cố bảo mật danh tính, có chính sách miễn trừ — để người ta dám báo.', 'https://asrs.arc.nasa.gov/overview/summary.html'),
+  lienKet({ khoa: 'incident-response', bai: 'ir-10-2-mau', title: 'Incident Response 10.2 — The postmortem template, section by section|||Incident Response 10.2 — Mẫu postmortem, từng mục một', sub: 'The full version for major incidents.|||Bản đầy đủ cho sự cố lớn.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'incident-response', bai: 'ir-10-3-nguyen-nhan', title: 'Incident Response 10.3 — Beyond "root cause": 5 whys, contributing factors and complex systems|||Incident Response 10.3 — Vượt qua "nguyên nhân gốc"', sub: '5 Whys, contributing factors, complex systems, in depth.|||5 Whys, yếu tố góp phần, hệ thống phức tạp — đào sâu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'incident-response', bai: 'ir-10-5-buoi-hop', title: 'Incident Response 10.5 — Running the postmortem review meeting|||Incident Response 10.5 — Tổ chức buổi họp rà soát postmortem', sub: 'When the whole team has to read the postmortem.|||Khi postmortem cần cả đội cùng đọc.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-10-5-lab', title: 'Lesson 10.5 — Lab: Diagnose a "production" incident from logs and metrics only|||Bài 10.5 — Lab: sự cố chỉ có log và số đo', sub: 'The incident this lesson\'s postmortem is about.|||Sự cố mà postmortem của bài này viết về.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -218,7 +218,7 @@ ${MAU_EN}
 <li>Actions change the system, have one owner and a date; "be careful" is not an action.</li>
 <li>Name actions, not culprits — people keep reporting only where reporting is safe.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -293,7 +293,7 @@ ${MAU_VI}
 <li>Hành động phải đổi hệ thống, có một người và một hạn; "cẩn thận hơn" không phải hành động.</li>
 <li>Nêu tên hành động, đừng tìm thủ phạm — người ta chỉ tiếp tục báo cáo ở nơi báo cáo là an toàn.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -679,7 +679,7 @@ CREATE DATABASE quanlylop;
 -- PostgreSQL cannot "USE" a database mid-session — you switch by
 -- reconnecting to it:
 \\c quanlylop</code></pre>
-That <code>\\c</code> reconnect is the one real structural difference: SQL Server lets one connection jump between databases with <code>USE</code>; PostgreSQL always opens a new connection into the specific database you want. <a href="/courses/postgresql/learn?lessonSlug=postgresql-3-1-khoa-chinh">Học tiếp PostgreSQL — bài khoá chính</a>.
+That <code>\\c</code> reconnect is the one real structural difference: SQL Server lets one connection jump between databases with <code>USE</code>; PostgreSQL always opens a new connection into the specific database you want. <a href="/courses/postgresql/learn?lessonSlug=postgresql-3-1-khoa-chinh">Continue with PostgreSQL — the primary key lesson</a>.
 </div>
 <p class="meo">🧠 Database names in T-SQL are conventionally PascalCase (<code>QuanLyLop</code>); PostgreSQL names are conventionally all lower-case (<code>quanlylop</code>) — PostgreSQL folds unquoted identifiers to lower-case automatically, so mixed-case names silently become confusing later. This course follows that convention throughout: T-SQL examples use PascalCase, PostgreSQL examples use lower_snake_case.</p>`,
     `<h2>Bước 1 — CREATE DATABASE (cú pháp — gõ trên máy của bạn, không chạy ở đây)</h2>
@@ -761,7 +761,7 @@ CREATE TABLE sinhvien (                                          -- table for st
 <tr><td>sinhvien</td></tr>
 </tbody>
 </table>
-<a href="/courses/postgresql/learn?lessonSlug=postgresql-3-4-alter-chuan-hoa">Học tiếp PostgreSQL — ràng buộc &amp; ALTER</a>.
+<a href="/courses/postgresql/learn?lessonSlug=postgresql-3-4-alter-chuan-hoa">Continue with PostgreSQL — constraints &amp; ALTER</a>.
 </div>`,
     `<h2>Bước 2 — CREATE TABLE: hai bảng, một khoá chính, một khoá ngoại, một CHECK</h2>
 <p>Đến nội dung thật sự của môn học: mô tả <em>hình dạng</em> dữ liệu bằng một lược đồ, trước khi có bất kỳ dữ liệu nào. Đọc từng dòng — đúng hình dạng này (bảng cha, bảng con tham chiếu tới nó) là hình dạng gặp nhiều nhất trong đề PE.</p>
@@ -880,7 +880,7 @@ SELECT id, ten FROM thunghiem ORDER BY id;</code></pre>
 <tr><td>1</td><td>Nguyễn Văn Cường</td></tr>
 </tbody>
 </table>
-<a href="/courses/postgresql/learn?lessonSlug=postgresql-2-2-text">Học tiếp PostgreSQL — kiểu chuỗi văn bản</a>.
+<a href="/courses/postgresql/learn?lessonSlug=postgresql-2-2-text">Continue with PostgreSQL — text types</a>.
 </div>`,
     `<h2>Bước 3 — INSERT: thêm dữ liệu, và cái bẫy N''</h2>
 <pre><code class="language-sql">INSERT INTO Lop (maLop, tenLop) VALUES               -- một câu INSERT, nhiều dòng
@@ -1027,7 +1027,7 @@ SELECT id, ten FROM thunghiem ORDER BY id;</code></pre>
 <tr><td>Hoàng Văn Đức</td><td><em>NULL</em></td></tr>
 </tbody>
 </table>
-<a href="/courses/postgresql/learn?lessonSlug=postgresql-4-3-order-limit-distinct">Học tiếp PostgreSQL — ORDER BY, LIMIT, DISTINCT</a>.
+<a href="/courses/postgresql/learn?lessonSlug=postgresql-4-3-order-limit-distinct">Continue with PostgreSQL — ORDER BY, LIMIT, DISTINCT</a>.
 </div>`,
     `<h2>Bước 4 — SELECT: xem dữ liệu bốn kiểu</h2>
 <p>Từ đây, ta làm việc trên một QuanLyLop đã có sẵn đủ 5 sinh viên và 2 lớp từ bước 3.</p>
@@ -1239,7 +1239,7 @@ SELECT COUNT(*) AS soluong FROM sinhvien;</code></pre>
 <tr><td>4</td></tr>
 </tbody>
 </table>
-<a href="/courses/postgresql/learn?lessonSlug=postgresql-4-4-update-delete">Học tiếp PostgreSQL — UPDATE, DELETE</a>.
+<a href="/courses/postgresql/learn?lessonSlug=postgresql-4-4-update-delete">Continue with PostgreSQL — UPDATE, DELETE</a>.
 </div>`,
     `<h2>Bước 6 — DELETE: xoá dòng</h2>
 <pre><code class="language-sql">SELECT COUNT(*) AS soLuong FROM SinhVien;                 -- trước khi xoá

@@ -7,21 +7,21 @@
  * có .swcrc thì bỏ qua lỗi kiểu, nhanh ~2×; Vitest 4.1.12 chạy được dự án CJS (6 xanh); vi.hoisted; Vitest coi done là test context ⇒ khẳng định
  * sai vẫn xanh. Bản Jest gốc chép ở lab/c8/nst11-ban-jest.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'testing', bai: 'tst-3-2-mock-module', title: 'Testing 3.2 — Mock module: vi.mock, vi.hoisted, MSW', sub: 'Hoisting của mock module giải thích kỹ — bài này chỉ chỉ ra chỗ Jest và Vitest khác nhau.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-8-4-toc-do', title: 'Testing 8.4 — Tốc độ bộ test', sub: 'Đo trước khi tối ưu: transform, cô lập, song song.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-1-2-nest-new', title: 'NestJS 1.2 — Giải phẫu ứng dụng', sub: 'SWC biên dịch không kiểm kiểu — cùng chuyện với @swc/jest ở bài này.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-3-2-mock-module', title: 'Testing 3.2 — Mock module: vi.mock, vi.hoisted, MSW', sub: 'Module mock hoisting explained in depth; this lesson only shows where Jest and Vitest differ.|||Hoisting của mock module giải thích kỹ — bài này chỉ chỉ ra chỗ Jest và Vitest khác nhau.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-8-4-toc-do', title: 'Testing 8.4 — Keeping the suite fast|||Testing 8.4 — Tốc độ bộ test', sub: 'Measure before optimising: transform, isolation, parallelism.|||Đo trước khi tối ưu: transform, cô lập, song song.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-1-2-nest-new', title: 'NestJS 1.2 — Anatomy of a Nest app: main.ts, NestFactory, AppModule, build and watch|||NestJS 1.2 — Giải phẫu ứng dụng', sub: 'SWC compiles without type checking: the same story as @swc/jest in this lesson.|||SWC biên dịch không kiểm kiểu — cùng chuyện với @swc/jest ở bài này.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'Jest docs — ECMAScript Modules (require of ESM)', 'Jest 30 chỉ nạp được gói ESM qua require(esm) từ Node 24.9 — lý do dự án Nest 12 trên Node 22 hỏng.', 'https://jestjs.io/docs/ecmascript-modules'),
-  nguon('📘', 'Jest CLI — --detectOpenHandles, --forceExit', 'Hai cờ hay bị dùng sai khi Jest không thoát.', 'https://jestjs.io/docs/cli'),
-  nguon('📘', 'Vitest — Migrating from Jest', 'jest.* ⇒ vi.*, globals, done callback, và các khác biệt chính thức.', 'https://vitest.dev/guide/migration#jest'),
-  nguon('📘', 'NestJS 12 release notes', 'Nest 12: mẫu dự án mới mặc định ESM + Vitest.', 'https://github.com/nestjs/nest/releases'),
+  nguon('📘', 'Jest docs — ECMAScript Modules (require of ESM)', 'Jest 30 can load ESM packages through require(esm) only from Node 24.9: why a Nest 12 project on Node 22 breaks.|||Jest 30 chỉ nạp được gói ESM qua require(esm) từ Node 24.9 — lý do dự án Nest 12 trên Node 22 hỏng.', 'https://jestjs.io/docs/ecmascript-modules'),
+  nguon('📘', 'Jest CLI — --detectOpenHandles, --forceExit', 'Two flags often misused when Jest does not exit.|||Hai cờ hay bị dùng sai khi Jest không thoát.', 'https://jestjs.io/docs/cli'),
+  nguon('📘', 'Vitest — Migrating from Jest', 'jest.* ⇒ vi.*, globals, done callbacks, and the official list of differences.|||jest.* ⇒ vi.*, globals, done callback, và các khác biệt chính thức.', 'https://vitest.dev/guide/migration#jest'),
+  nguon('📘', 'NestJS 12 release notes', 'Nest 12: the new project template defaults to ESM + Vitest.|||Nest 12: mẫu dự án mới mặc định ESM + Vitest.', 'https://github.com/nestjs/nest/releases'),
 ].join('\n');
 const OUT_J12 = "FAIL src/app.controller.spec.ts\n  ● Test suite failed to run\n\n    Must use import to load ES Module: /home/sv/app/node_modules/@nestjs/testing/index.js\n\n    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:\n      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)\n      - If the file is in \"node_modules\", allow it to be transformed by adjusting \"transformIgnorePatterns\" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)\n      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)\n\n    > 1 | import { Test, TestingModule } from '@nestjs/testing';\n        | ^\n      2 | import { AppController } from './app.controller';\n…\nTest Suites: 1 failed, 1 total";
 const MA_PKG = "{\n  \"scripts\": {\n    \"test\": \"jest\",\n    \"test:e2e\": \"jest --config ./test/jest-e2e.json\"\n  },\n  \"dependencies\": {\n    \"@nestjs/core\": \"11.1.6\"\n  },\n  \"devDependencies\": {\n    \"jest\": \"^30.1.3\",\n    \"ts-jest\": \"^29.4.1\",\n    \"@nestjs/testing\": \"11.1.6\",\n    \"typescript\": \"^5.9.2\"\n  },\n  \"jest\": {\n    \"moduleFileExtensions\": [\n      \"js\",\n      \"json\",\n      \"ts\"\n    ],\n    \"rootDir\": \"src\",\n    \"testRegex\": \".*\\\\.spec\\\\.ts$\",\n    \"transform\": {\n      \"^.+\\\\.(t|j)s$\": \"ts-jest\"\n    },\n    \"collectCoverageFrom\": [\n      \"**/*.(t|j)s\"\n    ],\n    \"coverageDirectory\": \"../coverage\",\n    \"testEnvironment\": \"node\"\n  }\n}";
@@ -167,8 +167,8 @@ export default {
 <li>Vitest runs a CommonJS Nest project after renaming <code>jest.*</code> to <code>vi.*</code>.</li>
 <li><code>done</code>-callback tests turn green on Vitest even when wrong — rewrite them before migrating.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -285,8 +285,8 @@ ${NGUON}
 <li>Vitest chạy được dự án Nest CommonJS sau khi đổi <code>jest.*</code> thành <code>vi.*</code>.</li>
 <li>Test kiểu <code>done</code> chạy trên Vitest xanh cả khi sai — viết lại trước khi chuyển.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

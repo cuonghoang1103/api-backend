@@ -6,7 +6,7 @@
  * + oxlint bắt biến bai không dùng; clone sạch + npm ci + Postgres/MinIO mới: chưa migrate 3/2 trượt ⇒ chưa chuẩn bị kho:
  * PUT 404 (thêm gợi ý lệnh) ⇒ đủ bước 23/23.
  */
-import { lienKet, spring } from '../_chung.mjs';
+import { lienKet, spring, ve } from '../_chung.mjs';
 
 const TAI_LEN = `# tai_len &lt;token&gt; &lt;tệp&gt; &lt;contentType&gt;  ⇒ in khoá tmp/ sau khi PUT xong (cùng luồng mà frontend sẽ làm ở Chương 6)
 tai_len() {
@@ -383,9 +383,9 @@ git tag ch4
 docker stop chiase-pg chiase-minio`;
 
 const THE = [
-  lienKet({ khoa: 'testing', bai: 'tst-0-8-bat-dau-tai-day', title: 'Testing — Bắt đầu tại đây', sub: 'Chương 8 biến các kịch bản checkpoint thành test Vitest + Supertest thật.', cta: 'Mở khoá →' }),
-  lienKet({ khoa: 'object-storage', bai: 'os-6-3-orphans', title: 'Object Storage 6.3 — Object mồ côi', sub: 'Kiểm định kỳ dòng ↔ object, chuyên sâu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-6-2-phan-quyen', title: 'API Design 6.2 — Phân quyền theo đối tượng (BOLA)', sub: 'Cách viết phép thử hai người dùng cho mọi endpoint.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-0-8-bat-dau-tai-day', title: 'Testing — Start here|||Testing — Bắt đầu tại đây', sub: 'Chapter 8 turns the checkpoint scripts into real Vitest + Supertest tests.|||Chương 8 biến các kịch bản checkpoint thành test Vitest + Supertest thật.', cta: 'Open course →|||Mở khoá →' }),
+  lienKet({ khoa: 'object-storage', bai: 'os-6-3-orphans', title: 'Object Storage 6.3 — Orphans: rows without objects, objects without rows|||Object Storage 6.3 — Object mồ côi', sub: 'Periodic row ↔ object checks, in depth.|||Kiểm định kỳ dòng ↔ object, chuyên sâu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-6-2-phan-quyen', title: 'API Design 6.2 — Authorisation and object-level access (BOLA): exploit, fix, matrix|||API Design 6.2 — Phân quyền theo đối tượng (BOLA)', sub: 'How to write the two-user test for every endpoint.|||Cách viết phép thử hai người dùng cho mọi endpoint.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -495,7 +495,7 @@ ${spring(true, 'In a Spring Boot project the same checkpoint is an integration t
 <li>Three real failures: unformatted files, a check that could not fail, a "temporary" commented line.</li>
 <li>Clean clone: migrate, seed, <code>kho:chuan-bi</code>, then 23/23; merge and tag <code>ch4</code>.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -598,7 +598,7 @@ ${spring(false, 'Trong dự án Spring Boot, checkpoint này là một bộ test
 <li>Ba lần trượt thật: tệp chưa định dạng, phép kiểm không thể trượt, một dòng chú thích "tạm thời".</li>
 <li>Clone sạch: migrate, seed, <code>kho:chuan-bi</code>, rồi 23/23; merge và tag <code>ch4</code>.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

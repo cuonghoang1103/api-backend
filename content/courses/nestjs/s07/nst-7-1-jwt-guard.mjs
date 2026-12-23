@@ -5,22 +5,22 @@
  * ~600 nghìn khoá/giây), thieu-khoa.ts (register đọc process.env lúc import ⇒ khởi động được, /login 500), bt.ts (Zod chặn khoá < 32 ký tự).
  * Sự cố: CVE-2015-9235 (jsonwebtoken < 4.2.2) + bài Auth0 31/03/2015.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'authentication', bai: 'auth-4-1-giai-ma-bang-tay', title: 'Authentication 4.1 — Tự tay giải mã một JWT', sub: 'Header, payload, chữ ký — phần nền bài này không dạy lại.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-4-2-truong-alg', title: 'Authentication 4.2 — Trường alg', sub: 'Vì sao phải ghim thuật toán: alg none và nhầm RS/HS.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-4-3-cac-claim', title: 'Authentication 4.3 — Bảy claim', sub: 'exp, iss, aud… và cú tấn công cho mỗi cái bạn bỏ qua.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-3-4-guard', title: 'NestJS 3.4 — Guard', sub: 'Cơ chế guard, APP_GUARD, @Public — bài này chỉ thay khoá API bằng JWT.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-4-1-giai-ma-bang-tay', title: 'Authentication 4.1 — Decode one by hand|||Authentication 4.1 — Tự tay giải mã một JWT', sub: 'Header, payload, signature: the base this lesson does not repeat.|||Header, payload, chữ ký — phần nền bài này không dạy lại.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-4-2-truong-alg', title: 'Authentication 4.2 — The token tells the server how to check it|||Authentication 4.2 — Trường alg', sub: 'Why you must pin the algorithm: alg none and RS/HS confusion.|||Vì sao phải ghim thuật toán: alg none và nhầm RS/HS.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-4-3-cac-claim', title: 'Authentication 4.3 — Seven claims, and the attack for each you skip|||Authentication 4.3 — Bảy claim', sub: 'exp, iss, aud… and the attack behind each one you skip.|||exp, iss, aud… và cú tấn công cho mỗi cái bạn bỏ qua.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-3-4-guard', title: 'NestJS 3.4 — Guard', sub: 'How guards work, APP_GUARD, @Public; this lesson only replaces the API key with JWT.|||Cơ chế guard, APP_GUARD, @Public — bài này chỉ thay khoá API bằng JWT.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS docs — Authentication', 'JwtModule, AuthGuard tự viết, @Public với APP_GUARD.', 'https://docs.nestjs.com/security/authentication'),
+  nguon('📘', 'NestJS docs — Authentication', 'JwtModule, a hand-written AuthGuard, @Public with APP_GUARD.|||JwtModule, AuthGuard tự viết, @Public với APP_GUARD.', 'https://docs.nestjs.com/security/authentication'),
   nguon('📘', 'NestJS docs — Passport (recipe)', 'PassportStrategy, AuthGuard(\'jwt\'), validate().', 'https://docs.nestjs.com/recipes/passport'),
-  nguon('🕵️', 'NVD — CVE-2015-9235', 'jsonwebtoken < 4.2.2: token ký HS bằng khoá công khai RS vẫn qua verify.', 'https://nvd.nist.gov/vuln/detail/CVE-2015-9235'),
-  nguon('🕵️', 'Auth0 — Critical vulnerabilities in JSON Web Token libraries (31/03/2015)', 'Bài gốc công bố lỗi alg none / nhầm thuật toán ở nhiều thư viện.', 'https://auth0.com/blog/critical-vulnerabilities-in-json-web-token-libraries/'),
+  nguon('🕵️', 'NVD — CVE-2015-9235', 'jsonwebtoken < 4.2.2: a token HS-signed with the RS public key still passes verify.|||jsonwebtoken < 4.2.2: token ký HS bằng khoá công khai RS vẫn qua verify.', 'https://nvd.nist.gov/vuln/detail/CVE-2015-9235'),
+  nguon('🕵️', 'Auth0 — Critical vulnerabilities in JSON Web Token libraries (31/03/2015)', 'The original post announcing the alg none / algorithm confusion flaw in many libraries.|||Bài gốc công bố lỗi alg none / nhầm thuật toán ở nhiều thư viện.', 'https://auth0.com/blog/critical-vulnerabilities-in-json-web-token-libraries/'),
 ].join('\n');
 const MA_GUARD = "// —— cách 1: guard tự viết, 20 dòng ——\n@Injectable()\nexport class JwtAuthGuard implements CanActivate {\n  constructor(private readonly jwt: JwtService) {}\n  async canActivate(ctx: ExecutionContext): Promise<boolean> {\n    const req = ctx.switchToHttp().getRequest<Request & { user?: NguoiDung }>();\n    const [kieu, token] = req.headers.authorization?.split(' ') ?? [];\n    if (kieu !== 'Bearer' || !token) throw new UnauthorizedException('Thiếu Bearer token');\n    try {\n      const p = process.env.GUARD === 'decode'\n        ? this.jwt.decode<Payload>(token)                 // ✗ SAI: chỉ giải mã base64, KHÔNG kiểm chữ ký\n        : await this.jwt.verifyAsync<Payload>(token);     // ✓ kiểm chữ ký, alg, exp, iss, aud\n      req.user = { id: Number(p.sub), roles: p.roles };\n      return true;\n    } catch (e) {\n      throw new UnauthorizedException((e as Error).message);\n    }\n  }\n}";
 const MA_PASSPORT = "// —— cách 2: Passport — cùng việc, chia thành strategy + guard dựng sẵn ——\n@Injectable()\nclass JwtStrategy extends PassportStrategy(Strategy, 'jwt') {\n  constructor(cfg: ConfigService) {\n    super({ jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(), secretOrKey: cfg.getOrThrow('JWT_SECRET'),\n      algorithms: ['HS256'], issuer: 'lab-booking', audience: 'lab-booking-api' });\n  }\n  validate(p: Payload): NguoiDung { return { id: Number(p.sub), roles: p.roles }; }   // kết quả gắn vào req.user\n}";
@@ -137,8 +137,8 @@ export default {
 <li><code>decode</code> in a guard accepts forged, unsigned and expired tokens while the happy path still works — test the bad tokens.</li>
 <li>A weak HS256 secret is cracked offline from one token; an undefined secret shows up only at the first login as 500.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -235,8 +235,8 @@ ${NGUON}
 <li><code>decode</code> trong guard nhận token giả, không chữ ký, hết hạn — trong khi đường thuận vẫn chạy; hãy test các token hỏng.</li>
 <li>Khoá HS256 yếu bị bẻ ngoại tuyến từ một token; khoá undefined chỉ lộ ra ở lần đăng nhập đầu tiên với mã 500.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

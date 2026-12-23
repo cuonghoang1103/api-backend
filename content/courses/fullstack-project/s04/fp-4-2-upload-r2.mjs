@@ -10,7 +10,7 @@
  * Nguồn (GET 200, 24/11/2026): Cloudflare R2 docs — Presigned URLs, CORS; GitHub aws-sdk-js-v3 #6810 (16/01/2025);
  * GitHub minio/minio (README "THIS REPOSITORY IS NO LONGER MAINTAINED", archived); Wikipedia Uber (sự cố 2016).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const MINIO_LOI = `$ docker run -d --name fsp-minio --memory 2g --memory-swap 2g --cpus 2 -p 127.0.0.1:41813:9000 -p 127.0.0.1:41814:9001 -e MINIO_ROOT_USER=chiase-dev -e MINIO_ROOT_PASSWORD=chiase-dev-matkhau cgr.dev/chainguard/minio:latest server /data --console-address :9001
 $ docker logs fsp-minio 2&gt;&amp;1 | head -3
@@ -268,19 +268,19 @@ CÓ signableHeaders — X-Amz-SignedHeaders=content-length;content-type;host
   ảnh gấp đôi kích thước đã khai                 → 403 SignatureDoesNotMatch`;
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-10-1-nhan-file-multipart', title: 'Node.js 10.1 — Nhận file: multipart, base64, và cái giá phải trả', sub: 'Đo thật khi tệp đi XUYÊN máy chủ Node.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-10-2-object-storage-presigned', title: 'Node.js 10.2 — Object storage và URL ký sẵn', sub: 'Bài khái niệm gốc của presigned URL.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'object-storage', bai: 'os-4-2-sigv4-bug', title: 'Object Storage 4.2 — Bug SigV4 signableHeaders XSS', sub: 'Vì sao Content-Type không được ký lại thành lỗ XSS — chuyên sâu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'object-storage', bai: 'os-5-1-vi-sao-cors', title: 'Object Storage 5.1 — Vì sao CORS: browser chặn cross-origin PUT', sub: 'CORS cho upload từ trình duyệt.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'object-storage', bai: 'os-2-2-quirks', title: 'Object Storage 2.2 — R2 quirks: region auto, path style, header', sub: 'Những điểm R2 khác S3.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-10-1-nhan-file-multipart', title: 'Node.js 10.1 — Receiving a file: multipart, base64, and the price in RAM|||Node.js 10.1 — Nhận file: multipart, base64, và cái giá phải trả', sub: 'Real measurements when a file goes THROUGH the Node server.|||Đo thật khi tệp đi XUYÊN máy chủ Node.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-10-2-object-storage-presigned', title: 'Node.js 10.2 — Object storage and presigned URLs|||Node.js 10.2 — Object storage và URL ký sẵn', sub: 'The original concept lesson on presigned URLs.|||Bài khái niệm gốc của presigned URL.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'object-storage', bai: 'os-4-2-sigv4-bug', title: 'Object Storage 4.2 — Bug SigV4 signableHeaders XSS', sub: 'Why an unsigned Content-Type becomes an XSS hole, in depth.|||Vì sao Content-Type không được ký lại thành lỗ XSS — chuyên sâu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'object-storage', bai: 'os-5-1-vi-sao-cors', title: 'Object Storage 5.1 — Why CORS: browser blocks cross-origin PUT|||Object Storage 5.1 — Vì sao CORS: browser chặn cross-origin PUT', sub: 'CORS for uploads from the browser.|||CORS cho upload từ trình duyệt.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'object-storage', bai: 'os-2-2-quirks', title: 'Object Storage 2.2 — R2 quirks: region auto, path style, header', sub: 'Where R2 differs from S3.|||Những điểm R2 khác S3.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'Cloudflare R2 — Presigned URLs', 'Giới hạn Content-Type, hạn ngắn; presigned URL chỉ chạy trên miền S3 API (&lt;ACCOUNT_ID&gt;.r2.cloudflarestorage.com), không chạy trên tên miền riêng.', 'https://developers.cloudflare.com/r2/api/s3/presigned-urls/'),
-  nguon('📘', 'Cloudflare R2 — Configure CORS', 'CORS theo bucket cho upload từ trình duyệt.', 'https://developers.cloudflare.com/r2/buckets/cors/'),
-  nguon('🐙', 'GitHub aws-sdk-js-v3 #6810 — Announcement: S3 default integrity change (16/01/2025)', 'Từ v3.729.0 client S3 mặc định thêm checksum; dịch vụ tương thích S3 bên thứ ba có thể chưa hỗ trợ ⇒ WHEN_REQUIRED.', 'https://github.com/aws/aws-sdk-js-v3/issues/6810'),
-  nguon('🐙', 'GitHub minio/minio', 'README: "THIS REPOSITORY IS NO LONGER MAINTAINED" — repo đã archive.', 'https://github.com/minio/minio'),
-  nguon('📰', 'Wikipedia — Uber (mục sự cố bảo mật 2016)', 'Khoá AWS nằm trong repo GitHub riêng ⇒ dữ liệu 57 triệu khách + 600.000 tài xế.', 'https://en.wikipedia.org/wiki/Uber'),
+  nguon('📘', 'Cloudflare R2 — Presigned URLs', 'Restricting Content-Type, short expiry; presigned URLs only work on the S3 API domain (&lt;ACCOUNT_ID&gt;.r2.cloudflarestorage.com), not on a custom domain.|||Giới hạn Content-Type, hạn ngắn; presigned URL chỉ chạy trên miền S3 API (&lt;ACCOUNT_ID&gt;.r2.cloudflarestorage.com), không chạy trên tên miền riêng.', 'https://developers.cloudflare.com/r2/api/s3/presigned-urls/'),
+  nguon('📘', 'Cloudflare R2 — Configure CORS', 'Per-bucket CORS for uploads from the browser.|||CORS theo bucket cho upload từ trình duyệt.', 'https://developers.cloudflare.com/r2/buckets/cors/'),
+  nguon('🐙', 'GitHub aws-sdk-js-v3 #6810 — Announcement: S3 default integrity change (16/01/2025)', 'Since v3.729.0 the S3 client adds checksums by default; third-party S3-compatible services may not support them yet ⇒ WHEN_REQUIRED.|||Từ v3.729.0 client S3 mặc định thêm checksum; dịch vụ tương thích S3 bên thứ ba có thể chưa hỗ trợ ⇒ WHEN_REQUIRED.', 'https://github.com/aws/aws-sdk-js-v3/issues/6810'),
+  nguon('🐙', 'GitHub minio/minio', 'README: "THIS REPOSITORY IS NO LONGER MAINTAINED": the repo is archived.|||README: "THIS REPOSITORY IS NO LONGER MAINTAINED" — repo đã archive.', 'https://github.com/minio/minio'),
+  nguon('📰', 'Wikipedia — Uber (the 2016 security incident section)|||Wikipedia — Uber (mục sự cố bảo mật 2016)', 'AWS keys sitting in a private GitHub repo ⇒ data of 57 million customers + 600,000 drivers.|||Khoá AWS nằm trong repo GitHub riêng ⇒ dữ liệu 57 triệu khách + 600.000 tài xế.', 'https://en.wikipedia.org/wiki/Uber'),
 ].join('\n');
 
 const MERMAID = `sequenceDiagram
@@ -375,7 +375,7 @@ export default {
 <h3>On a real job</h3>
 <p>Two tickets you will meet. "Upload works in Postman but the browser says CORS error" — the browser sends a preflight <code>OPTIONS</code> to the storage, not to your API; fix the bucket's CORS (or MinIO's variable), not Express's. "Uploads to S3 fail with SignatureDoesNotMatch after we bumped the SDK" — compare <code>X-Amz-SignedHeaders</code> and the extra query parameters before and after; the checksum change of SDK 3.729 broke many S3-compatible setups.</p>
 
-${spring(false, 'Spring Boot does the same with the AWS SDK for Java v2: <code>S3Presigner.presignPutObject(...)</code> returns a presigned URL; the controller only validates type/size and returns the key + URL, exactly like <code>POST /api/uploads</code> here. The Spring Boot course has no dedicated upload lesson — the concepts are in the Node.js/Object Storage lessons linked below; these Spring lessons cover the surrounding pieces.', [
+${spring(true, 'Spring Boot does the same with the AWS SDK for Java v2: <code>S3Presigner.presignPutObject(...)</code> returns a presigned URL; the controller only validates type/size and returns the key + URL, exactly like <code>POST /api/uploads</code> here. The Spring Boot course has no dedicated upload lesson — the concepts are in the Node.js/Object Storage lessons linked below; these Spring lessons cover the surrounding pieces.', [
   ['sb-4-2-dto', 'Spring Boot 4.2 — DTOs: why not return the entity (key ⇒ URL in the response)'],
   ['sb-3-7-profile-config', 'Spring Boot 3.7 — Profiles and typed configuration (S3_* per environment)'],
   ['sb-10-5-rate-limit-secret', 'Spring Boot 10.5 — Rate limits, secrets and exposed Actuator'],
@@ -424,8 +424,8 @@ ${spring(false, 'Spring Boot does the same with the AWS SDK for Java v2: <code>S
 <li>Measured: the SDK does not sign Content-Type by default — use <code>signableHeaders</code>; and disable the empty-body checksum with <code>WHEN_REQUIRED</code>.</li>
 <li>A signature checks headers, not bytes; store keys, not URLs.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -550,8 +550,8 @@ ${spring(false, 'Spring Boot làm y hệt với AWS SDK for Java v2: <code>S3Pre
 <li>Đo thật: SDK mặc định không ký Content-Type — dùng <code>signableHeaders</code>; tắt checksum body rỗng bằng <code>WHEN_REQUIRED</code>.</li>
 <li>Chữ ký kiểm header, không kiểm byte; lưu khoá, không lưu URL.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -134,8 +134,8 @@ ${nguon('📘', 'sudoers(5) — logging', 'What sudo writes for each command', '
 ${nguon('📰', 'Threatpost (2020) — FritzFrog botnet', 'Guardicore Labs: SSH brute force + authorized_keys backdoor', 'https://threatpost.com/fritzfrog-botnet-millions-ssh-servers/158489/')}
 ${nguon('📰', 'ESET WeLiveSecurity (2024) — Ebury', '400,000 servers compromised since 2009', 'https://www.welivesecurity.com/en/eset-research/ebury-alive-unseen-400k-linux-servers-compromised-cryptotheft-financial-gain/')}
 ${nguon('🛡', 'MITRE ATT&CK T1110.003', 'Brute Force: Password Spraying', 'https://attack.mitre.org/techniques/T1110/003/')}
-${lienKet({ khoa: 'network-security', bai: 'netsec-4-5-chong-do', title: 'Network Security 4.5 — Stopping password guessing', sub: 'fail2ban / CrowdSec — blocking, not just reading' })}
-${lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-14-1-brute-force', title: 'Lesson 14.1 — Brute force across sources', sub: 'The same pattern in Windows, web and VPN logs' })}
+${lienKet({ khoa: 'network-security', bai: 'netsec-4-5-chong-do', title: 'Network Security 4.5 — Stopping password guessing', sub: 'fail2ban / CrowdSec — blocking, not just reading', cta: 'Open lesson' })}
+${lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-14-1-brute-force', title: 'Lesson 14.1 — Brute force across sources', sub: 'The same pattern in Windows, web and VPN logs', cta: 'Open lesson' })}
 </div>
 
 <div class="ml-vi">

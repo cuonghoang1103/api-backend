@@ -4,22 +4,22 @@
  * @nestjs/cache-manager 12.0.5 + cache-manager 7.2.9; npm audit trên moc11; nâng Nest 11.1.6 → 12.6.0 trên lab/c11/nang (bản sao lab/c8/nst11)
  * ⇒ lab/c11/o/114-*.txt. Nguồn đã GET 24/11/2026: GHSA-7589-6fvf-x4pw, GHSA-85cg-cmq5-qjm7 (CVE-2025-54782). Ghép: gen.mjs rồi ghep.sh 114 nst-11-4-hieu-nang-bao-mat.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-12-2-cache-aside', title: 'Node.js 12.2 — Cache-aside: khuôn mẫu và bốn lần nó phản chủ', sub: 'Lý thuyết cache, TTL, vô hiệu hoá — bài này chỉ thêm bẫy của CacheInterceptor.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-8-4-jest-du-an-cu', title: 'NestJS 8.4 — Jest trên dự án Nest 10/11', sub: 'Vì sao Nest 12 + Jest kén phiên bản Node — bài này đo đủ điều kiện.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-0-9-bat-dau-khi-khong-co', title: 'NestJS 0.9 — CVE-2025-54782', sub: 'Lỗ RCE ở gói devtools của Nest — vì sao gói chỉ-cho-máy-dev phải ở đúng chỗ.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'github-actions', bai: 'ga-14-2-bao-mat-chuoi-cung-ung', title: 'GitHub Actions 14.2 — Bảo mật chuỗi cung ứng, Dependabot', sub: 'Tự động hoá việc cập nhật mà bài này làm bằng tay.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-12-2-cache-aside', title: 'Node.js 12.2 — Cache-aside: the pattern and its four betrayals|||Node.js 12.2 — Cache-aside: khuôn mẫu và bốn lần nó phản chủ', sub: 'Cache theory, TTL, invalidation; this lesson only adds the CacheInterceptor traps.|||Lý thuyết cache, TTL, vô hiệu hoá — bài này chỉ thêm bẫy của CacheInterceptor.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-8-4-jest-du-an-cu', title: 'NestJS 8.4 — Jest on a running Nest 10/11 project, and moving between Jest and Vitest|||NestJS 8.4 — Jest trên dự án Nest 10/11', sub: 'Why Nest 12 + Jest is picky about the Node version; this lesson measures every condition.|||Vì sao Nest 12 + Jest kén phiên bản Node — bài này đo đủ điều kiện.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-0-9-bat-dau-khi-khong-co', title: 'NestJS 0.9 — CVE-2025-54782', sub: 'An RCE hole in Nest\'s devtools package: why dev-only packages must sit in the right place.|||Lỗ RCE ở gói devtools của Nest — vì sao gói chỉ-cho-máy-dev phải ở đúng chỗ.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'github-actions', bai: 'ga-14-2-bao-mat-chuoi-cung-ung', title: 'GitHub Actions 14.2 — Supply-chain security: pull_request_target, injection, scanners, Dependabot|||GitHub Actions 14.2 — Bảo mật chuỗi cung ứng, Dependabot', sub: 'Automating the updates this lesson does by hand.|||Tự động hoá việc cập nhật mà bài này làm bằng tay.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('🛡', 'GitHub Advisory GHSA-7589-6fvf-x4pw — effect: ReDoS (19/11/2026)', 'effect ≤ 3.22.0, vá 3.22.1; lọt vào dự án qua prisma 7.10.1 → @prisma/config.', 'https://github.com/advisories/GHSA-7589-6fvf-x4pw'),
-  nguon('🛡', 'GitHub Advisory GHSA-85cg-cmq5-qjm7 — @nestjs/devtools-integration (CVE-2025-54782)', 'CSRF tới thoát sandbox ⇒ RCE trên máy lập trình viên; ≤ 0.2.0, vá 0.2.1 (01/08/2025).', 'https://github.com/advisories/GHSA-85cg-cmq5-qjm7'),
-  nguon('📘', 'NestJS docs — Performance (Fastify) và Caching', 'FastifyAdapter; CacheInterceptor chỉ cache GET, khoá theo URL, trackBy().', 'https://docs.nestjs.com/techniques/performance'),
-  nguon('📘', 'npm docs — overrides', 'Ép phiên bản một phụ thuộc bắc cầu.', 'https://docs.npmjs.com/cli/configuring-npm/package-json#overrides'),
+  nguon('🛡', 'GitHub Advisory GHSA-7589-6fvf-x4pw — effect: ReDoS (19/11/2026)', 'effect ≤ 3.22.0, patched in 3.22.1; it entered the project through prisma 7.10.1 → @prisma/config.|||effect ≤ 3.22.0, vá 3.22.1; lọt vào dự án qua prisma 7.10.1 → @prisma/config.', 'https://github.com/advisories/GHSA-7589-6fvf-x4pw'),
+  nguon('🛡', 'GitHub Advisory GHSA-85cg-cmq5-qjm7 — @nestjs/devtools-integration (CVE-2025-54782)', 'CSRF to sandbox escape ⇒ RCE on the developer\'s machine; ≤ 0.2.0, patched in 0.2.1 (01/08/2025).|||CSRF tới thoát sandbox ⇒ RCE trên máy lập trình viên; ≤ 0.2.0, vá 0.2.1 (01/08/2025).', 'https://github.com/advisories/GHSA-85cg-cmq5-qjm7'),
+  nguon('📘', 'NestJS docs — Performance (Fastify) and Caching|||NestJS docs — Performance (Fastify) và Caching', 'FastifyAdapter; CacheInterceptor caches GET only, keyed by URL, trackBy().|||FastifyAdapter; CacheInterceptor chỉ cache GET, khoá theo URL, trackBy().', 'https://docs.nestjs.com/techniques/performance'),
+  nguon('📘', 'npm docs — overrides', 'Forcing the version of a transitive dependency.|||Ép phiên bản một phụ thuộc bắc cầu.', 'https://docs.npmjs.com/cli/configuring-npm/package-json#overrides'),
 ].join('\n');
 const OUT_DO = "/rooms NEN=express                 7751 req/s · p99 14 ms · lỗi 0 · non2xx 0\n/rooms NEN=express DAY=1           7028 req/s · p99 17 ms · lỗi 0 · non2xx 0\n/rooms NEN=fastify                36931 req/s · p99 4 ms · lỗi 0 · non2xx 0\n/rooms NEN=fastify DAY=1          30884 req/s · p99 5 ms · lỗi 0 · non2xx 0\n/rooms NEN=express                 8108 req/s · p99 15 ms · lỗi 0 · non2xx 0\n/rooms NEN=express DAY=1          10087 req/s · p99 14 ms · lỗi 0 · non2xx 0\n/rooms NEN=fastify                47359 req/s · p99 2 ms · lỗi 0 · non2xx 0\n/rooms NEN=fastify DAY=1          34785 req/s · p99 3 ms · lỗi 0 · non2xx 0";
 const MA_B114 = "// main.ts — thí nghiệm 11.4. NEN=express|fastify; DAY=1 ⇒ thêm ValidationPipe + guard + interceptor toàn cục (như app thật);\n// CACHE=1 ⇒ CacheInterceptor toàn cục (bẫy: khoá cache = URL, không theo người dùng)\nimport { CallHandler, CanActivate, Controller, ExecutionContext, Get, Headers, Injectable, Module, NestInterceptor, Param, ParseIntPipe, ValidationPipe } from '@nestjs/common';\nimport { APP_GUARD, APP_INTERCEPTOR, NestFactory } from '@nestjs/core';\nimport { FastifyAdapter } from '@nestjs/platform-fastify';\nimport { CacheInterceptor, CacheModule } from '@nestjs/cache-manager';\nimport { map } from 'rxjs';\n\nconst PHONG = Array.from({ length: 20 }, (_, i) => ({ id: i + 1, code: `AL-${200 + i}`, building: 'Alpha', capacity: 30 }));\n\n@Controller()\nclass PhongController {\n  @Get('rooms') ds() { return PHONG; }\n  @Get('rooms/:id') mot(@Param('id', ParseIntPipe) id: number) { return PHONG[id - 1]; }\n  @Get('me/bookings') cuaToi(@Headers('x-user') u: string) { return { user: u, bookings: [`lịch riêng của ${u}`] }; }   // giả lập route theo người đăng nhập\n}\n@Injectable() class Gac implements CanActivate { canActivate(c: ExecutionContext) { return !!c; } }\n@Injectable() class Boc implements NestInterceptor { intercept(_: ExecutionContext, n: CallHandler) { return n.handle().pipe(map((d) => d)); } }\n\n// CACHE=2 ⇒ bản sửa: chỉ cache request ẩn danh — có danh tính (Authorization / x-user) thì không cache, không đọc cache\n@Injectable() class CacheAnDanh extends CacheInterceptor {\n  protected trackBy(c: ExecutionContext) {\n    const req = c.switchToHttp().getRequest();\n    return req.headers.authorization || req.headers['x-user'] ? undefined : super.trackBy(c);\n  }\n}\nconst day = process.env.DAY === '1', cache = !!process.env.CACHE;\n@Module({\n  imports: cache ? [CacheModule.register({ ttl: 30_000 })] : [],\n  controllers: [PhongController],\n  providers: [\n    ...(day ? [{ provide: APP_GUARD, useClass: Gac }, { provide: APP_INTERCEPTOR, useClass: Boc }] : []),\n    ...(cache ? [{ provide: APP_INTERCEPTOR, useClass: process.env.CACHE === '2' ? CacheAnDanh : CacheInterceptor }] : []),\n  ],\n})\nclass AppModule {}\n\nconst app = process.env.NEN === 'fastify'\n  ? await NestFactory.create(AppModule, new FastifyAdapter(), { logger: ['error', 'warn'] })\n  : await NestFactory.create(AppModule, { logger: ['error', 'warn'] });\nif (day) app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));\nawait app.listen(Number(process.env.PORT ?? 42141), '127.0.0.1');";
@@ -135,8 +135,8 @@ export default {
 <li>Advisory in <code>effect</code> via <code>prisma</code>: <code>--force</code> downgrades Prisma; an override to 3.22.5 is clean and CI stays green.</li>
 <li>Nest 11 → 12: all <code>@nestjs/*</code> together, CLI needs TS 6 (new defaults), Jest needs Node ≥ 24.9 + <code>--experimental-vm-modules</code>.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -232,8 +232,8 @@ ${NGUON}
 <li>Khuyến cáo ở <code>effect</code> qua <code>prisma</code>: <code>--force</code> hạ Prisma; override lên 3.22.5 thì sạch và CI vẫn xanh.</li>
 <li>Nest 11 → 12: mọi <code>@nestjs/*</code> cùng lúc, CLI cần TS 6 (mặc định mới), Jest cần Node ≥ 24.9 + <code>--experimental-vm-modules</code>.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

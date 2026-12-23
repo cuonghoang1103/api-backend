@@ -7,20 +7,20 @@
  * b65/version.ts — không version: B ghi đè APPROVED; có version: B nhận 409, DB giữ APPROVED version 2.
  * Chú ý: lần đo đầu (chưa làm nóng) cả ba cách đều 1×201 — race chỉ lộ khi request thật sự đồng thời.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'api-design', bai: 'api-12-2-xay-dung', title: 'API Design 12.3 — Dựng trên PostgreSQL: luật do CSDL giữ', sub: 'Exclusion constraint cho LabFlow viết bằng SQL thuần — cùng ý tưởng, không qua ORM.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-7-3-khoa', title: 'Prisma ORM 7.3 — Khoá: bi quan, lạc quan, advisory', sub: 'SELECT … FOR UPDATE, advisory lock — các lời giải khác cho cùng bài toán.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-5-4-dong-thoi', title: 'API Design 5.4 — Khoá lạc quan bằng ETag, If-Match và 412', sub: 'Đưa version ra hợp đồng HTTP cho client.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'postgresql', bai: 'postgresql-11-4-khoa-deadlock', title: 'PostgreSQL 11.4 — Khoá dòng, lost update và deadlock', sub: 'Lost update ở tầng SQL.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-12-2-xay-dung', title: 'API Design 12.3 — Building on PostgreSQL: one pool, transactions, and rules the database enforces|||API Design 12.3 — Dựng trên PostgreSQL: luật do CSDL giữ', sub: 'An exclusion constraint for LabFlow in plain SQL: the same idea, without an ORM.|||Exclusion constraint cho LabFlow viết bằng SQL thuần — cùng ý tưởng, không qua ORM.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-7-3-khoa', title: 'Prisma ORM 7.3 — Locking: pessimistic, optimistic, advisory|||Prisma ORM 7.3 — Khoá: bi quan, lạc quan, advisory', sub: 'SELECT … FOR UPDATE, advisory locks: other solutions to the same problem.|||SELECT … FOR UPDATE, advisory lock — các lời giải khác cho cùng bài toán.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-5-4-dong-thoi', title: 'API Design 5.4 — Concurrency: optimistic locking with ETag, If-Match and 412|||API Design 5.4 — Khoá lạc quan bằng ETag, If-Match và 412', sub: 'Exposing the version in the HTTP contract for clients.|||Đưa version ra hợp đồng HTTP cho client.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'postgresql', bai: 'postgresql-11-4-khoa-deadlock', title: 'PostgreSQL 11.4 — Row locks, lost updates and deadlocks|||PostgreSQL 11.4 — Khoá dòng, lost update và deadlock', sub: 'Lost updates at SQL level.|||Lost update ở tầng SQL.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'PostgreSQL 16 — Range Types (exclusion constraints)', 'tstzrange, toán tử &&, EXCLUDE USING gist, btree_gist.', 'https://www.postgresql.org/docs/16/rangetypes.html'),
-  nguon('🧯', 'Sakurity — Hacking Starbucks for unlimited coffee (2015)', 'Race condition khi chuyển tiền giữa thẻ quà tặng: hai request cùng lúc.', 'https://sakurity.com/blog/2015/05/21/starbucks.html'),
+  nguon('📘', 'PostgreSQL 16 — Range Types (exclusion constraints)', 'tstzrange, the && operator, EXCLUDE USING gist, btree_gist.|||tstzrange, toán tử &&, EXCLUDE USING gist, btree_gist.', 'https://www.postgresql.org/docs/16/rangetypes.html'),
+  nguon('🧯', 'Sakurity — Hacking Starbucks for unlimited coffee (2015)', 'A race condition when moving money between gift cards: two requests at the same time.|||Race condition khi chuyển tiền giữa thẻ quà tặng: hai request cùng lúc.', 'https://sakurity.com/blog/2015/05/21/starbucks.html'),
 ].join('\n');
 const MA_RACE = "const trungVoi = (b: Don) => ({ roomId: b.roomId, status: { not: 'REJECTED' }, start: { lt: new Date(b.end) }, end: { gt: new Date(b.start) } });\n\n@Injectable()\nclass BookingsService {\n  constructor(private readonly db: PrismaService) {}\n  async kiemRoiGhi(b: Don, db: Prisma.TransactionClient = this.db) {\n    if (await db.booking.findFirst({ where: trungVoi(b) })) throw new ConflictException('trùng lịch');   // 1. kiểm\n    return db.booking.create({ data: { ...b, start: new Date(b.start), end: new Date(b.end) } });      // 2. ghi\n  }\n  create(b: Don) {\n    switch (process.env.CACH) {\n      case 'tx': return this.db.$transaction((tx) => this.kiemRoiGhi(b, tx));\n      case 'serializable': return this.db.$transaction((tx) => this.kiemRoiGhi(b, tx), { isolationLevel: 'Serializable', maxWait: 10000 })\n      case 'rang-buoc': return this.db.booking.create({ data: { ...b, start: new Date(b.start), end: new Date(b.end) } })  // DB tự chặn\n      default: return this.kiemRoiGhi(b);\n    }\n  }\n}";
 const OUT_RACE = "CACH=kiem-roi-ghi · mã trả về: {\"201\":49,\"409\":1} · DB có 49 booking cho cùng khung giờ\nCACH=kiem-roi-ghi · mã trả về: {\"201\":49,\"409\":1} · DB có 49 booking cho cùng khung giờ\nCACH=kiem-roi-ghi · mã trả về: {\"201\":49,\"409\":1} · DB có 49 booking cho cùng khung giờ\nCACH=tx · mã trả về: {\"201\":10,\"409\":40} · DB có 10 booking cho cùng khung giờ\nCACH=tx · mã trả về: {\"201\":10,\"409\":40} · DB có 10 booking cho cùng khung giờ\nCACH=tx · mã trả về: {\"201\":10,\"409\":40} · DB có 10 booking cho cùng khung giờ\nCACH=serializable · mã trả về: {\"201\":1,\"409\":40,\"500\":9} · DB có 1 booking cho cùng khung giờ\nCACH=serializable · mã trả về: {\"201\":1,\"409\":40,\"500\":9} · DB có 1 booking cho cùng khung giờ\nCACH=serializable · mã trả về: {\"201\":1,\"409\":40,\"500\":9} · DB có 1 booking cho cùng khung giờ";
@@ -122,8 +122,8 @@ export default {
 <li>An exclusion constraint (written as a hand-edited Prisma migration) gave exactly one booking every run.</li>
 <li>For concurrent edits of one row, a version column and a conditional update prevent lost updates without holding locks.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -208,8 +208,8 @@ ${NGUON}
 <li>Exclusion constraint (viết bằng migration Prisma sửa tay) cho đúng một booking ở mọi lần chạy.</li>
 <li>Với sửa đồng thời một dòng, cột version và cập nhật có điều kiện chặn lost update mà không giữ khoá.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

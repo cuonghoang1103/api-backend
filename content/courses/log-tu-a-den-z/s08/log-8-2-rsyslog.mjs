@@ -160,7 +160,7 @@ ${nguon('📘', 'rsyslog — omfwd', 'Forwarding over UDP/TCP/TLS', 'https://www
 ${nguon('📘', 'rsyslog — queues', 'In-memory, disk and disk-assisted queues', 'https://www.rsyslog.com/doc/concepts/queues.html')}
 ${nguon('✍️', 'Rainer Gerhards (2008) — On the (un)reliability of plain tcp syslog', 'Why RELP exists', 'https://rainer.gerhards.net/2008/04/on-unreliability-of-plain-tcp-syslog.html')}
 ${nguon('🛡', 'MITRE ATT&CK T1562.006', 'Impair Defenses: Indicator Blocking', 'https://attack.mitre.org/techniques/T1562/006/')}
-${lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-11-1-router-wifi', title: 'Lesson 11.1 — Router and Wi-Fi logs', sub: 'Send router logs to this rsyslog server' })}
+${lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-11-1-router-wifi', title: 'Lesson 11.1 — Router and Wi-Fi logs', sub: 'Send router logs to this rsyslog server', cta: 'Open lesson' })}
 </div>
 
 <div class="ml-vi">

@@ -5,7 +5,7 @@
  * Phát hiện thật: Hibernate nạp entity bằng reflection ⇒ field watchpoint KHÔNG bắt được lần gán đó (chỉ bắt putfield trong bytecode).
  * Phiên: s42a/s42b (suspend), s42c (watchpoint), s42d (NPE), jdi-*.out.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { MAPPER, BAOCAO, JDI } from './_ma-4.mjs';
 
 const ma = (s, lang = 'java') => `<pre><code class="language-${lang}">${s}</code></pre>`;
@@ -92,10 +92,10 @@ exec-3[1] where
 
 const NGUON = [
   nguon('🧠', 'IntelliJ IDEA — Breakpoints (types, properties)', 'Line, method, field watchpoint, exception; Condition, Suspend, Evaluate and log, Remove once hit, Disable until hit.', 'https://www.jetbrains.com/help/idea/using-breakpoints.html'),
-  nguon('🐢', 'IntelliJ IDEA — Method breakpoints can slow down debugging', 'Khuyến cáo chính thức; tuỳ chọn "Emulated" cho method breakpoint.', 'https://www.jetbrains.com/help/idea/using-breakpoints.html#method_breakpoint'),
-  nguon('☕', 'Oracle — JVM TI: FieldModification event', 'Sự kiện sinh ra khi code Java (putfield) hoặc JNI ghi trường — nền của field watchpoint.', 'https://docs.oracle.com/en/java/javase/25/docs/specs/jvmti.html#FieldModification'),
-  nguon('📘', 'JEP 358 — Helpful NullPointerExceptions', 'Thông báo NPE nói biểu thức nào null (JDK 14+).', 'https://openjdk.org/jeps/358'),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-3-2-breakpoint', title: 'Bài 3.2 — breakpoint chuyên sâu trong VS Code', sub: 'Cùng ý tưởng phía Node.js: điều kiện, đếm lượt, logpoint, ngoại lệ caught.', cta: 'Mở bài →' }),
+  nguon('🐢', 'IntelliJ IDEA — Method breakpoints can slow down debugging', 'The official advice; the "Emulated" option for method breakpoints.|||Khuyến cáo chính thức; tuỳ chọn "Emulated" cho method breakpoint.', 'https://www.jetbrains.com/help/idea/using-breakpoints.html#method_breakpoint'),
+  nguon('☕', 'Oracle — JVM TI: FieldModification event', 'The event fired when Java code (putfield) or JNI writes a field: the base of field watchpoints.|||Sự kiện sinh ra khi code Java (putfield) hoặc JNI ghi trường — nền của field watchpoint.', 'https://docs.oracle.com/en/java/javase/25/docs/specs/jvmti.html#FieldModification'),
+  nguon('📘', 'JEP 358 — Helpful NullPointerExceptions', 'The NPE message says which expression was null (JDK 14+).|||Thông báo NPE nói biểu thức nào null (JDK 14+).', 'https://openjdk.org/jeps/358'),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-3-2-breakpoint', title: 'Lesson 3.2 — Breakpoints in depth: conditional, hit count, logpoints, exception and function breakpoints|||Bài 3.2 — breakpoint chuyên sâu trong VS Code', sub: 'The same ideas on the Node.js side: conditions, hit counts, logpoints, caught exceptions.|||Cùng ý tưởng phía Node.js: điều kiện, đếm lượt, logpoint, ngoại lệ caught.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -181,7 +181,7 @@ ${OUT_NPE}
 <li>Field watchpoint answers "who changed it" — for code, not for ORM loading.</li>
 <li>Exception breakpoint finds exceptions hidden by catch-all blocks; filter by class to skip library noise.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.2</span>
@@ -259,7 +259,7 @@ ${OUT_NPE}
 <li>Field watchpoint trả lời "ai đã đổi" — với code, không với lúc ORM nạp dữ liệu.</li>
 <li>Exception breakpoint tìm ngoại lệ bị catch-all giấu; lọc theo lớp để bỏ nhiễu thư viện.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

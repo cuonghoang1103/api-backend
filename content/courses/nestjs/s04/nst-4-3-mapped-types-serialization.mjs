@@ -6,20 +6,20 @@
  * và @SerializeOptions({ type }) chỉ còn 3 trường), bt.ts (DTO lồng @Type, groups admin, getter).
  * Sự cố: Peloton 05/05/2021 (TechCrunch; Pen Test Partners) — API trả dữ liệu hồ sơ riêng tư mà giao diện đã ẩn.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'api-design', bai: 'api-6-3-owasp-api', title: 'API Design 6.3 — OWASP API Security Top 10 (2023)', sub: 'API3: lộ thuộc tính và mass assignment, thành bộ kiểm tự động.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'typescript', bai: 'typescript-13-3-schema-source-of-truth', title: 'TypeScript 13.3 — Schema là nguồn sự thật duy nhất', sub: 'Cùng ý tưởng "một nguồn, nhiều kiểu" của mapped types, phía Zod.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-6-3-owasp-api', title: 'API Design 6.3 — OWASP API Security Top 10 (2023)', sub: 'API3: property exposure and mass assignment, turned into an automated check suite.|||API3: lộ thuộc tính và mass assignment, thành bộ kiểm tự động.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'typescript', bai: 'typescript-13-3-schema-source-of-truth', title: 'TypeScript 13.3 — Schema as the single source of truth|||TypeScript 13.3 — Schema là nguồn sự thật duy nhất', sub: 'The same "one source, many types" idea as mapped types, on the Zod side.|||Cùng ý tưởng "một nguồn, nhiều kiểu" của mapped types, phía Zod.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS Docs — Mapped types', 'PartialType, PickType, OmitType, IntersectionType; bản @nestjs/swagger cho OpenAPI.', 'https://docs.nestjs.com/techniques/validation#mapped-types'),
+  nguon('📘', 'NestJS Docs — Mapped types', 'PartialType, PickType, OmitType, IntersectionType; the @nestjs/swagger versions for OpenAPI.|||PartialType, PickType, OmitType, IntersectionType; bản @nestjs/swagger cho OpenAPI.', 'https://docs.nestjs.com/techniques/validation#mapped-types'),
   nguon('📘', 'NestJS Docs — Serialization', 'ClassSerializerInterceptor, @Exclude, @Expose, @SerializeOptions({ type }).', 'https://docs.nestjs.com/techniques/serialization'),
-  nguon('📰', 'TechCrunch (05/05/2021) — Peloton’s leaky API let anyone grab riders’ private account data', 'Phát hiện của Jan Masters (Pen Test Partners): dữ liệu hồ sơ riêng tư vẫn trả qua API.', 'https://techcrunch.com/2021/05/05/peloton-bug-account-data-leak/'),
-  nguon('📘', 'OWASP API3:2023 — Broken Object Property Level Authorization', 'Trả thừa thuộc tính và cho ghi thuộc tính không được phép.', 'https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/'),
+  nguon('📰', 'TechCrunch (05/05/2021) — Peloton’s leaky API let anyone grab riders’ private account data', 'Found by Jan Masters (Pen Test Partners): private profile data was still returned by the API.|||Phát hiện của Jan Masters (Pen Test Partners): dữ liệu hồ sơ riêng tư vẫn trả qua API.', 'https://techcrunch.com/2021/05/05/peloton-bug-account-data-leak/'),
+  nguon('📘', 'OWASP API3:2023 — Broken Object Property Level Authorization', 'Returning extra properties and allowing writes to properties that should be off limits.|||Trả thừa thuộc tính và cho ghi thuộc tính không được phép.', 'https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/'),
 ].join('\n');
 
 const MA_43 = "import 'reflect-metadata';\nimport { Body, ClassSerializerInterceptor, Controller, Get, Module, Patch, SerializeOptions, UseInterceptors, ValidationPipe } from '@nestjs/common';\nimport { NestFactory } from '@nestjs/core';\nimport { OmitType, PartialType, PickType } from '@nestjs/mapped-types';\nimport { Exclude, Expose, plainToInstance } from 'class-transformer';\nimport { IsEmail, IsEnum, IsString, Length, MinLength } from 'class-validator';\nimport { goi } from '../goi.js';\n\n// ---- Mapped types: một nguồn luật, nhiều DTO\nclass CreateUserDto {\n  @IsString() @Length(2, 50) name: string;\n  @IsEmail() email: string;\n  @IsString() @MinLength(12) password: string;\n  @IsEnum(['STUDENT', 'LECTURER']) role: 'STUDENT' | 'LECTURER';\n}\nclass UpdateUserDto extends PartialType(OmitType(CreateUserDto, ['password', 'role'] as const)) {}\nclass LoginDto extends PickType(CreateUserDto, ['email', 'password'] as const) {}\n\n// ---- \"Bản ghi DB\": ORM như Prisma trả về object THƯỜNG, không phải instance của class\nconst rowDb = () => ({ id: 7, name: 'An', email: 'an@fpt.edu.vn', passwordHash: '$argon2id$v=19$m=65536…', role: 'STUDENT', resetToken: 'f3a9c1…', lop: { id: 2, ten: 'SE1801', giangVienEmail: 'gv@fe.edu.vn' } });\n\nclass UserEntity {\n  id: number; name: string; email: string; role: string;\n  @Exclude() passwordHash: string;\n  @Exclude() resetToken: string;\n  lop: object;\n  constructor(p: Partial<UserEntity>) { Object.assign(this, p); }\n}\n// DTO trả về: chỉ những gì client được thấy — chặn mặc định, mở từng trường\n@Exclude() class UserResponse {\n  @Expose() id: number;\n  @Expose() name: string;\n  @Expose() email: string;\n}\n\n@Controller('users')\n@UseInterceptors(ClassSerializerInterceptor)\nclass C {\n  @Get('thang') thang() { return rowDb(); }                                   // trả thẳng bản ghi\n  @Get('entity-thuong') eThuong() { return rowDb() as unknown as UserEntity; }  // \"ép kiểu\" — vẫn object thường\n  @Get('entity') e() { return new UserEntity(rowDb()); }                      // instance thật ⇒ @Exclude chạy\n  @Get('response') r() { return plainToInstance(UserResponse, rowDb()); }\n  @Get('serialize-type') @SerializeOptions({ type: UserResponse }) s() { return rowDb(); }\n  @Patch('7') u(@Body(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true })) d: UpdateUserDto) { return d; }\n  @Patch('login') l(@Body(new ValidationPipe()) d: LoginDto) { return { ok: true }; }\n}\n@Module({ controllers: [C] }) class AppModule {}\nconst app = await NestFactory.create(AppModule, { logger: false });\nawait app.listen(3000);\nawait goi([\n  ['GET', '/users/thang'],\n  ['GET', '/users/entity-thuong'],\n  ['GET', '/users/entity'],\n  ['GET', '/users/response'],\n  ['GET', '/users/serialize-type'],\n  ['PATCH', '/users/7', { name: 'Bình' }],\n  ['PATCH', '/users/7', { name: 'B' }],\n  ['PATCH', '/users/7', { role: 'LECTURER' }],\n  ['PATCH', '/users/login', { email: 'an@fpt.edu.vn' }],\n], 22);\nawait app.close();";
@@ -92,8 +92,8 @@ export default {
 <li>Use <code>@SerializeOptions({ type })</code> (or <code>plainToInstance</code>) per route; one DTO per audience.</li>
 <li>Hidden in the UI ≠ protected: the server decides per field (Peloton 2021).</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -154,8 +154,8 @@ ${NGUON}
 <li>Dùng <code>@SerializeOptions({ type })</code> (hoặc <code>plainToInstance</code>) theo từng route; mỗi đối tượng xem một DTO.</li>
 <li>Ẩn trên giao diện ≠ được bảo vệ: máy chủ quyết định từng trường (Peloton 2021).</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

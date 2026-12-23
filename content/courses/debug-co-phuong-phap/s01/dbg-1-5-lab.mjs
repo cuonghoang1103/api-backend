@@ -3,7 +3,7 @@
  * Output chạy THẬT /tmp/dbg-lab/ch1/1-5 (đỏ 5/5) và /tmp/dbg-lab/ch1/1-5-sua (bản sửa tham chiếu, xanh 5/5) · Node v26.8.1.
  * Bài không đưa đáp án code — chỉ gợi ý 3 tầng; bản sửa tham chiếu chỉ dùng để kiểm đề làm được.
  */
-import { nguon } from '../_chung.mjs';
+import { nguon, ve } from '../_chung.mjs';
 
 const MA = `<pre><code class="language-js">// phan-trang.js — page 1 is the FIRST page (the UI shows "Page 1, 2, 3…")
 function trang(ds, soTrang, kichThuoc) {
@@ -101,9 +101,9 @@ const OUT_XANH = `<div class="out">$ node --test nam-loi.test.js        # after 
 ℹ fail 0</div>`;
 
 const NGUON = [
-  nguon('📗', 'MDN — Array.prototype.sort()', 'Vì sao sort() mặc định so sánh dạng chuỗi, và cách truyền hàm so sánh.', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort'),
-  nguon('📗', 'MDN — Date() constructor', 'monthIndex bắt đầu từ 0 (0 = tháng Một).', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date'),
-  nguon('📗', 'MDN — Default parameters', 'Giá trị mặc định được tính mỗi lần gọi — nhưng một biến bên ngoài thì vẫn là cùng một đối tượng.', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters'),
+  nguon('📗', 'MDN — Array.prototype.sort()', 'Why sort() compares as strings by default, and how to pass a comparator.|||Vì sao sort() mặc định so sánh dạng chuỗi, và cách truyền hàm so sánh.', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort'),
+  nguon('📗', 'MDN — Date() constructor', 'monthIndex starts at 0 (0 = January).|||monthIndex bắt đầu từ 0 (0 = tháng Một).', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date'),
+  nguon('📗', 'MDN — Default parameters', 'Default values are evaluated on every call, but an outside variable is still the same object.|||Giá trị mặc định được tính mỗi lần gọi — nhưng một biến bên ngoài thì vẫn là cùng một đối tượng.', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters'),
 ].join('\n');
 
 export default {
@@ -192,7 +192,7 @@ ${OUT_XANH}
 <li>Run the whole suite after every fix.</li>
 <li>Your extra tests are what stop the variant of the bug next month.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Lab</span>
@@ -273,7 +273,7 @@ ${OUT_XANH}
 <li>Chạy cả bộ test sau mỗi bản sửa.</li>
 <li>Test tự viết thêm là thứ chặn biến thể của lỗi vào tháng sau.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

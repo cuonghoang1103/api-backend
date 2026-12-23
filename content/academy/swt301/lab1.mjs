@@ -524,7 +524,7 @@ const L1 = {
 <li><strong>Rồi tới Advance</strong> cho các quy tắc chi tiết.</li>
 <li><strong>Một defect, một ID</strong> — một defect có thể vi phạm nhiều mục: chỉ log <strong>một lần</strong> với một ID và ghi ID đó ở từng dòng mục liên quan.</li>
 </ol></div>`),
-    bi(`<h3>Ví dụ có lời giải · Worked example — filling five rows of the Basic sheet</h3>
+    bi(`<h3>Worked example — filling five rows of the Basic sheet</h3>
 <table>
 <thead><tr><th>#</th><th>Category</th><th>Result</th><th>DefectID</th><th>Line</th><th>Note</th></tr></thead>
 <tbody>

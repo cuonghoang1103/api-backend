@@ -421,7 +421,7 @@ export default {
   <div class="lz-step"><div class="lz-k">new</div><div class="lz-t">create an object</div><div class="lz-d">an instance in memory</div></div>
   <div class="lz-step"><div class="lz-k">Object</div><div class="lz-t">concrete thing</div><div class="lz-d">its own data values</div></div>
 </div>
-<h3>Ví dụ có lời giải · Worked example (a first object)</h3>
+<h3>Worked example (a first object)</h3>
 <pre><span class="tok-keyword">class</span> <span class="tok-type">Student</span> {
     <span class="tok-type">String</span> name;  <span class="tok-type">double</span> gpa;
     <span class="tok-function">Student</span>(<span class="tok-type">String</span> n, <span class="tok-type">double</span> g) { name = n; gpa = g; }
@@ -502,7 +502,7 @@ export default {
 <div class="pitfall">Java is strongly typed and case-sensitive, and every statement ends with <code>;</code>. Unlike C, you cannot forget the class wrapper — a "loose" function will not compile. And <code>==</code> compares object references, not contents: to compare Strings, use <code>.equals()</code>.</div>
 <h3>Formulas · Anatomy of a Java program &amp; how to run it</h3>
 <div class="formula"><span class="lbl">Structure</span>public class Name { public static void main(String[] args) { … } }    <span class="lbl">Compile &amp; run</span>javac Name.java → Name.class ; then: java Name</div>
-<h3>Ví dụ có lời giải · Worked example (loop + average)</h3>
+<h3>Worked example (loop + average)</h3>
 <pre><code class="language-java"><span class="tok-keyword">int</span>[] diem = {8, 6, 9, 7};
 <span class="tok-keyword">int</span> tong = 0;
 <span class="tok-keyword">for</span> (<span class="tok-keyword">int</span> d : diem) tong += d;          <span class="tok-comment">// enhanced for-loop</span>
@@ -625,7 +625,7 @@ export default {
 <p>The keyword <code>new</code> calls the constructor and creates an object in memory. <code>this</code> refers to "the current object," letting you distinguish the field <code>this.name</code> from the parameter <code>name</code>.</p>
 <h3>Formulas · The class pattern</h3>
 <div class="formula"><span class="lbl">Class = fields + constructor + methods</span>class C { Type field;  C(params){ this.field = …; }  ret method(){ … } }    <span class="lbl">Create an object</span>C obj = new C(args);</div>
-<h3>Ví dụ có lời giải · Worked example (one class, two objects)</h3>
+<h3>Worked example (one class, two objects)</h3>
 <pre><code class="language-java"><span class="tok-keyword">class</span> <span class="tok-type">Rectangle</span> {
     <span class="tok-keyword">double</span> w, h;
     <span class="tok-function">Rectangle</span>(<span class="tok-keyword">double</span> w, <span class="tok-keyword">double</span> h) { <span class="tok-keyword">this</span>.w = w; <span class="tok-keyword">this</span>.h = h; }
@@ -754,7 +754,7 @@ export default {
 </table>
 <h3>Abstraction</h3>
 <p><strong>Abstraction</strong> is the flip side: expose <em>what</em> an object does, hide <em>how</em>. You call <code>account.deposit(100)</code> without knowing the internal logic — just like driving a car without understanding the engine.</p>
-<h3>Ví dụ có lời giải · Worked example (validation in action)</h3>
+<h3>Worked example (validation in action)</h3>
 <pre><code class="language-java"><span class="tok-keyword">class</span> <span class="tok-type">BankAccount</span> {
     <span class="tok-keyword">private double</span> balance = 0;
     <span class="tok-keyword">public double</span> <span class="tok-function">getBalance</span>() { <span class="tok-keyword">return</span> balance; }
@@ -860,7 +860,7 @@ acc.<span class="tok-function">deposit</span>(-50);   <span class="tok-comment">
     }
 }</code></pre>
 <div class="pitfall">Java allows only <strong>single inheritance</strong> (one parent class) — unlike C++. To combine multiple behaviors, you use interfaces (Chapter 5). Also prefer inheritance only for true "is-a" relationships; for "has-a," use composition (a field) instead.</div>
-<h3>Ví dụ có lời giải · Worked example (super &amp; override)</h3>
+<h3>Worked example (super &amp; override)</h3>
 <pre><code class="language-java"><span class="tok-keyword">class</span> <span class="tok-type">Animal</span> {
     <span class="tok-type">String</span> name;
     <span class="tok-function">Animal</span>(<span class="tok-type">String</span> n) { name = n; }
@@ -956,7 +956,7 @@ acc.<span class="tok-function">deposit</span>(-50);   <span class="tok-comment">
   <div class="lz-step"><div class="lz-k">Object</div><div class="lz-t">really a Dog/Cat</div><div class="lz-d">its true class</div></div>
   <div class="lz-step"><div class="lz-k">Call eat()</div><div class="lz-t">runs the real one</div><div class="lz-d">dynamic dispatch</div></div>
 </div>
-<h3>Ví dụ có lời giải · Worked example (one loop, three behaviors)</h3>
+<h3>Worked example (one loop, three behaviors)</h3>
 <pre><code class="language-java"><span class="tok-type">Animal</span>[] zoo = { <span class="tok-keyword">new</span> <span class="tok-function">Dog</span>(<span class="tok-string">"Rex"</span>), <span class="tok-keyword">new</span> <span class="tok-function">Cat</span>(<span class="tok-string">"Miu"</span>), <span class="tok-keyword">new</span> <span class="tok-function">Dog</span>(<span class="tok-string">"Bin"</span>) };
 <span class="tok-keyword">for</span> (<span class="tok-type">Animal</span> x : zoo) x.<span class="tok-function">eat</span>();   <span class="tok-comment">// Cat overrides eat(); Dog inherits it</span></code></pre>
 <div class="out"><b>Output:</b><br>Rex is eating<br>Miu eats fish quietly<br>Bin is eating</div>
@@ -1052,7 +1052,7 @@ acc.<span class="tok-function">deposit</span>(-50);   <span class="tok-comment">
   <div class="lz-layer"><div class="lz-lt">Abstract class — "is-a" with shared code</div><div class="lz-ld">Use when subclasses share fields/implementation. One parent only.</div></div>
   <div class="lz-layer"><div class="lz-lt">Interface — "can-do" capability</div><div class="lz-ld">Use to give unrelated classes a shared ability. A class can implement many.</div></div>
 </div>
-<h3>Ví dụ có lời giải · Worked example (abstract type, real areas)</h3>
+<h3>Worked example (abstract type, real areas)</h3>
 <pre><code class="language-java"><span class="tok-type">Shape</span>[] shapes = { <span class="tok-keyword">new</span> <span class="tok-function">Circle</span>(2), <span class="tok-keyword">new</span> <span class="tok-function">Rectangle</span>(3, 4) };
 <span class="tok-keyword">for</span> (<span class="tok-type">Shape</span> s : shapes) s.<span class="tok-function">describe</span>();   <span class="tok-comment">// describe() calls each shape's own area()</span></code></pre>
 <div class="out"><b>Output:</b><br>Area = 12.56636<br>Area = 12.0</div>
@@ -1168,7 +1168,7 @@ acc.<span class="tok-function">deposit</span>(-50);   <span class="tok-comment">
   <div class="lz-layer"><div class="lz-lt">Unchecked exceptions (e.g. NullPointerException)</div><div class="lz-ld">Runtime bugs the compiler does not force you to catch — usually you fix the code instead.</div></div>
 </div>
 <p>You can raise your own with <code>throw new Exception("message")</code> to signal an error condition to the caller.</p>
-<h3>Ví dụ có lời giải · Worked example (skip bad input)</h3>
+<h3>Worked example (skip bad input)</h3>
 <pre><code class="language-java"><span class="tok-type">String</span>[] inputs = {<span class="tok-string">"12"</span>, <span class="tok-string">"9x"</span>, <span class="tok-string">"7"</span>};
 <span class="tok-keyword">int</span> tong = 0;
 <span class="tok-keyword">for</span> (<span class="tok-type">String</span> s : inputs) {
@@ -1277,7 +1277,7 @@ students[2] = <span class="tok-keyword">new</span> <span class="tok-function">St
   <div class="lz-node"><div class="lz-badge">2</div><div class="lz-nbody"><div class="lz-ntitle">Menu loop</div><div class="lz-nsub">Add · Display · Search · Update · Exit</div></div></div>
   <div class="lz-node"><div class="lz-badge">3</div><div class="lz-nbody"><div class="lz-ntitle">Methods per action</div><div class="lz-nsub">one method does one job</div></div></div>
 </div>
-<h3>Ví dụ có lời giải · Worked example (average &amp; count)</h3>
+<h3>Worked example (average &amp; count)</h3>
 <pre><code class="language-c"><span class="tok-type">Student</span>[] st = { <span class="tok-keyword">new</span> <span class="tok-function">Student</span>(<span class="tok-string">"An"</span>, 3.6), <span class="tok-keyword">new</span> <span class="tok-function">Student</span>(<span class="tok-string">"Binh"</span>, 3.1), <span class="tok-keyword">new</span> <span class="tok-function">Student</span>(<span class="tok-string">"Chi"</span>, 2.8) };
 <span class="tok-keyword">double</span> sum = 0; <span class="tok-keyword">int</span> pass = 0;
 <span class="tok-keyword">for</span> (<span class="tok-type">Student</span> s : st) { sum += s.gpa; <span class="tok-keyword">if</span> (s.gpa &gt;= 2.0) pass++; }
@@ -1386,7 +1386,7 @@ ages.<span class="tok-function">put</span>(<span class="tok-string">"An"</span>,
 <span class="tok-type">System</span>.out.<span class="tok-function">println</span>(ages.<span class="tok-function">get</span>(<span class="tok-string">"An"</span>));  <span class="tok-comment">// 20</span></code></pre>
 <div class="out"><b>Output:</b><br>An<br>20</div>
 <p>The <code>&lt;String&gt;</code> part is <strong>generics</strong> — it tells the collection what type it holds, so the compiler catches type errors and you avoid casting. A <code>List&lt;Student&gt;</code> can only hold Students.</p>
-<h3>Ví dụ có lời giải · Worked example (all three at once)</h3>
+<h3>Worked example (all three at once)</h3>
 <pre><code class="language-java"><span class="tok-type">List</span>&lt;<span class="tok-type">String</span>&gt; list = <span class="tok-keyword">new</span> <span class="tok-function">ArrayList</span>&lt;&gt;(<span class="tok-type">Arrays</span>.<span class="tok-function">asList</span>(<span class="tok-string">"An"</span>, <span class="tok-string">"Binh"</span>, <span class="tok-string">"An"</span>));
 <span class="tok-type">Set</span>&lt;<span class="tok-type">String</span>&gt; set = <span class="tok-keyword">new</span> <span class="tok-function">HashSet</span>&lt;&gt;(list);   <span class="tok-comment">// duplicates dropped</span>
 <span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, <span class="tok-type">Integer</span>&gt; diem = <span class="tok-keyword">new</span> <span class="tok-function">HashMap</span>&lt;&gt;();
@@ -1495,7 +1495,7 @@ diem.<span class="tok-function">put</span>(<span class="tok-string">"An"</span>,
     }
 } <span class="tok-keyword">catch</span> (<span class="tok-type">IOException</span> e) { <span class="tok-comment">/* handle */</span> }</code></pre>
 <p>Notice file I/O throws <strong>checked exceptions</strong> (IOException) — the compiler forces you to handle them (Chapter 6). And <strong>try-with-resources</strong> automatically closes the file even if an error occurs, preventing resource leaks.</p>
-<h3>Ví dụ có lời giải · Worked example (write then read back)</h3>
+<h3>Worked example (write then read back)</h3>
 <pre><code class="language-java"><span class="tok-comment">// 1) write two records, then 2) read them back</span>
 <span class="tok-keyword">try</span> (<span class="tok-type">BufferedWriter</span> w = <span class="tok-keyword">new</span> <span class="tok-function">BufferedWriter</span>(<span class="tok-keyword">new</span> <span class="tok-function">FileWriter</span>(<span class="tok-string">"data.txt"</span>))) {
     w.<span class="tok-function">write</span>(<span class="tok-string">"An,3.6"</span>); w.<span class="tok-function">newLine</span>();

@@ -4,7 +4,7 @@
  * đã commit (15/15), clone sạch + npm ci (282 gói, postinstall sinh client không cần .env) + Postgres MỚI (13/15 → db:migrate → 15/15).
  * Prisma Studio 7.10.1 chạy thật cổng 41816 (HTTP 200). Repo scratchpad/fsp/chiase, tag ch2 = merge 36c6a1a.
  */
-import { lienKet, spring } from '../_chung.mjs';
+import { lienKet, spring, ve } from '../_chung.mjs';
 
 const SCRIPT = `// Checkpoint 2 — tự chấm: CSDL + migration + Prisma + API có /api/health thật.
 // Cần: Postgres đang chạy (bài 2.2) và apps/api/.env có DATABASE_URL.
@@ -179,8 +179,8 @@ $ curl -s -o /dev/null -w "studio: %{http_code}\\n" localhost:41816/
 studio: 200`;
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-moc-7', title: 'Node.js — Mốc dự án 7: Cơ sở dữ liệu thật', sub: 'Cùng chặng đường ở khoá Node.js: schema, migration, một repository.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-0-3-nam-phut', title: 'Prisma ORM 0.3 — Năm phút đầu tiên của bạn', sub: 'Prisma Studio và vòng sửa schema → migrate → generate, chậm rãi hơn.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-moc-7', title: 'Node.js — Project milestone 7: a real database|||Node.js — Mốc dự án 7: Cơ sở dữ liệu thật', sub: 'The same stretch in the Node.js course: schema, migration, one repository.|||Cùng chặng đường ở khoá Node.js: schema, migration, một repository.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-0-3-nam-phut', title: 'Prisma ORM 0.3 — Your first five minutes|||Prisma ORM 0.3 — Năm phút đầu tiên của bạn', sub: 'Prisma Studio and the edit schema → migrate → generate loop, at a slower pace.|||Prisma Studio và vòng sửa schema → migrate → generate, chậm rãi hơn.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const BANG_LOI = [
@@ -302,7 +302,7 @@ ${spring(true, 'In the Spring Boot course the matching milestone is a Flyway-man
 <li>A good check prints the reason and the fix, not just ✘.</li>
 <li>Prisma Studio shows raw data (including omitted fields); keep it local.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Checkpoint</span>
@@ -396,7 +396,7 @@ ${spring(false, 'Ở khoá Spring Boot, mốc tương ứng là lược đồ do
 <li>Phép kiểm tốt in ra lý do và cách sửa, không chỉ một dấu ✘.</li>
 <li>Prisma Studio hiện dữ liệu thô (kể cả trường bị omit); chỉ dùng cục bộ.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

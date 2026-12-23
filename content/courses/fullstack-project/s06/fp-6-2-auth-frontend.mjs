@@ -11,7 +11,7 @@
  * Nguồn (GET 200, 24/11/2026): Wikipedia "British Airways data breach" (2018, Magecart, 22 dòng JS, ICO £20m 10/2020);
  * MDN Web Locks API; OWASP Unvalidated Redirects and Forwards Cheat Sheet; React StrictMode.
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const CLIENT_DAU = `import { ApiError, docLoi } from './loi';
 
@@ -319,11 +319,11 @@ export function duongTiep(tiep: string | null): string {
 }`;
 
 const THE = [
-  lienKet({ khoa: 'authentication', bai: 'auth-4-5-cat-token-o-dau', title: 'Authentication 4.5 — Cất token ở đâu trong trình duyệt', sub: 'localStorage, bộ nhớ, cookie httpOnly — so từng cách với XSS và CSRF.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-5-5-cuoc-dua-refresh', title: 'Authentication 5.5 — Cuộc đua refresh', sub: 'Vì sao xoay vòng + phát hiện dùng lại sinh ra cảnh báo giả, và các cách gỡ.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-3-4-csrf', title: 'Authentication 3.4 — CSRF, ba lớp phòng', sub: 'Cookie tự đi theo request: SameSite là lớp đầu tiên ChiaSe đang dựa vào.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'react', bai: 'rx-14-1-xac-thuc', title: 'React 14.1 — Xác thực phía client', sub: 'Token, route bảo vệ, 401 → làm mới → thử lại trong một app React lớn hơn.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'react', bai: 'rx-7-2-layout', title: 'React 7.2 — Layout, route lồng nhau, trang cần đăng nhập', sub: 'Route layout làm cổng, Navigate với replace.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-4-5-cat-token-o-dau', title: 'Authentication 4.5 — Where to keep a token in the browser|||Authentication 4.5 — Cất token ở đâu trong trình duyệt', sub: 'localStorage, memory, httpOnly cookies: each compared against XSS and CSRF.|||localStorage, bộ nhớ, cookie httpOnly — so từng cách với XSS và CSRF.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-5-5-cuoc-dua-refresh', title: 'Authentication 5.5 — The refresh race, and the false positive that kills the feature|||Authentication 5.5 — Cuộc đua refresh', sub: 'Why rotation + reuse detection produces false alarms, and the ways to fix them.|||Vì sao xoay vòng + phát hiện dùng lại sinh ra cảnh báo giả, và các cách gỡ.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-3-4-csrf', title: 'Authentication 3.4 — CSRF, and the three defences ranked|||Authentication 3.4 — CSRF, ba lớp phòng', sub: 'Cookies travel with every request: SameSite is the first layer ChiaSe relies on.|||Cookie tự đi theo request: SameSite là lớp đầu tiên ChiaSe đang dựa vào.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'react', bai: 'rx-14-1-xac-thuc', title: 'React 14.1 — Client auth: tokens, protected routes, 401 → refresh once, sign out everywhere|||React 14.1 — Xác thực phía client', sub: 'Tokens, protected routes, 401 → refresh → retry in a larger React app.|||Token, route bảo vệ, 401 → làm mới → thử lại trong một app React lớn hơn.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'react', bai: 'rx-7-2-layout', title: 'React 7.2 — Layouts, nested routes, route errors and pages that need a login|||React 7.2 — Layout, route lồng nhau, trang cần đăng nhập', sub: 'A layout route as a gate, Navigate with replace.|||Route layout làm cổng, Navigate với replace.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
@@ -433,7 +433,7 @@ export default {
 <h3>On a real job</h3>
 <p>"Users get logged out randomly" is one of the most common tickets on a project with rotating refresh tokens, and it is almost never random: open two tabs, let the token expire, come back. When you inherit an SPA, check three things on day one: where the token is stored (grep for <code>localStorage</code>), whether refresh is merged, and whether multiple tabs are handled. In an interview, describing this race and its fix is a strong signal of real experience.</p>
 
-${spring(false, 'The frontend in this lesson works unchanged against a Spring backend that follows the same contract: login returns the access token in the body and sets the refresh cookie (<code>ResponseCookie</code> with <code>httpOnly</code>, <code>secure</code>, <code>sameSite("Strict")</code>, <code>path("/api/auth")</code>), refresh rotates and detects reuse, and errors carry a stable code so the client can tell an expired token from a bad one.', [
+${spring(true, 'The frontend in this lesson works unchanged against a Spring backend that follows the same contract: login returns the access token in the body and sets the refresh cookie (<code>ResponseCookie</code> with <code>httpOnly</code>, <code>secure</code>, <code>sameSite("Strict")</code>, <code>path("/api/auth")</code>), refresh rotates and detects reuse, and errors carry a stable code so the client can tell an expired token from a bad one.', [
   ['sb-21-2-jwt-refresh-cookie', 'Spring Boot 21.2 — Login, access token in memory, refresh token in an httpOnly cookie'],
   ['sb-moc-22', 'Spring Boot — Project milestone 22: React ↔ Spring end to end'],
 ])}
@@ -481,7 +481,7 @@ ${spring(false, 'The frontend in this lesson works unchanged against a Spring ba
 <li>Refresh only on <code>TOKEN_HET_HAN</code>, retry once: three 401s became one refresh and three 200s.</li>
 <li>The gate is UX; the API is the security. Redirect targets are validated as in-site paths.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 ${NGUON}
 </div>
 
@@ -612,7 +612,7 @@ ${spring(false, 'Frontend của bài này chạy nguyên với backend Spring th
 <li>Chỉ refresh với <code>TOKEN_HET_HAN</code>, thử lại một lần: ba 401 thành một refresh và ba 200.</li>
 <li>Cổng là trải nghiệm; API mới là bảo mật. Đích chuyển hướng được kiểm là đường dẫn trong site.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 ${NGUON}
 </div>
 `,

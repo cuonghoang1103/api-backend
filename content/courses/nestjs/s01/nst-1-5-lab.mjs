@@ -6,18 +6,18 @@
  * wc -l: Express 81 dòng, Nest 93 dòng. Vitest 4.1.12 trên máy nhà (Node v22.22.2): 2 test đơn vị + 2 e2e (supertest) xanh.
  */
 import G15 from '../giang/nst-01-5.mjs';
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-5-notes-api', title: 'Node.js 5.5 — Lắp ráp Notes API', sub: 'Bản Express gốc của lab này: cùng hợp đồng, cùng mã lỗi.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-0-8-bat-dau-tai-day', title: 'Testing — Bắt đầu tại đây', sub: 'Chưa quen test đơn vị/e2e? Khoá Testing dạy tư duy; chương 8 khoá này dạy phần riêng của Nest.', cta: 'Mở khoá →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-5-notes-api', title: 'Node.js 5.5 — Assembling the Notes API|||Node.js 5.5 — Lắp ráp Notes API', sub: 'The original Express version of this lab: same contract, same error codes.|||Bản Express gốc của lab này: cùng hợp đồng, cùng mã lỗi.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-0-8-bat-dau-tai-day', title: 'Testing — Start here|||Testing — Bắt đầu tại đây', sub: 'New to unit/e2e tests? The Testing course teaches the thinking; chapter 8 here teaches the Nest-specific part.|||Chưa quen test đơn vị/e2e? Khoá Testing dạy tư duy; chương 8 khoá này dạy phần riêng của Nest.', cta: 'Open course →|||Mở khoá →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS Docs — Testing', 'Test.createTestingModule, ghi đè provider, e2e với supertest.', 'https://docs.nestjs.com/fundamentals/testing'),
-  nguon('📘', 'NestJS Docs — Exception filters', 'Body của HttpException khi truyền object; dạng lỗi mặc định.', 'https://docs.nestjs.com/exception-filters'),
+  nguon('📘', 'NestJS Docs — Testing', 'Test.createTestingModule, overriding providers, e2e with supertest.|||Test.createTestingModule, ghi đè provider, e2e với supertest.', 'https://docs.nestjs.com/fundamentals/testing'),
+  nguon('📘', 'NestJS Docs — Exception filters', 'The HttpException body when you pass an object; the default error shape.|||Body của HttpException khi truyền object; dạng lỗi mặc định.', 'https://docs.nestjs.com/exception-filters'),
 ].join('\n');
 const MA_KB = "# kich-ban.sh — cùng một loạt curl cho cả hai bản\nc() { echo \"\\$ curl $*\"; curl -s -w '   [%{http_code}]' \"$@\" | sed 's/\"createdAt\":\"[^\"]*\"/\"createdAt\":\"…\"/g'; echo; }\nH='Content-Type: application/json'\nc -X POST localhost:3000/api/v1/notes -H \"$H\" -d '{\"title\":\"Learning Nest\",\"body\":\"chapter 1\"}'\nc -X POST localhost:3000/api/v1/notes -H \"$H\" -d '{\"title\":\"Second note\"}'\nc -X POST localhost:3000/api/v1/notes -H \"$H\" -d '{\"body\":\"no title\"}'\necho \"\\$ curl -sI -X POST …  (xem header Location)\"; curl -s -D - -o /dev/null -X POST localhost:3000/api/v1/notes -H \"$H\" -d '{\"title\":\"third\"}' | grep -i '^location'\nc \"localhost:3000/api/v1/notes?page=1&limit=2\"\nc \"localhost:3000/api/v1/notes?q=nest\"\nc localhost:3000/api/v1/notes/999\nc -X PATCH localhost:3000/api/v1/notes/1 -H \"$H\" -d '{\"body\":\"edited\"}'\nc -X DELETE localhost:3000/api/v1/notes/2\nc -X DELETE localhost:3000/api/v1/notes/2\nc localhost:3000/api/v1/khong-co\nc -X POST localhost:3000/api/v1/notes -H \"$H\" -d '{\"title\":'";
 const MA_SVC = "import { Injectable } from '@nestjs/common';\n\nexport interface Note { id: number; title: string; body: string; createdAt: string }\n\n@Injectable()\nexport class NotesService {                      // không biết gì về HTTP\n  private notes = new Map<number, Note>();\n  private nextId = 1;\n\n  list({ page, limit, q }: { page: number; limit: number; q?: string }) {\n    let items = [...this.notes.values()];\n    if (q) items = items.filter((n) => n.title.toLowerCase().includes(q.toLowerCase()));\n    return { items: items.slice((page - 1) * limit, page * limit), page, limit, total: items.length };\n  }\n  get(id: number) { return this.notes.get(id); }\n  create(d: { title: string; body: string }): Note {\n    const note = { id: this.nextId++, ...d, createdAt: new Date().toISOString() };\n    this.notes.set(note.id, note);\n    return note;\n  }\n  update(id: number, patch: Partial<Pick<Note, 'title' | 'body'>>) {\n    const note = this.notes.get(id);\n    if (note) Object.assign(note, patch);\n    return note;\n  }\n  remove(id: number) { return this.notes.delete(id); }\n}";
@@ -133,8 +133,8 @@ export default {
 <li>Nest is not shorter; it is more uniform, and its pieces are replaceable in tests.</li>
 <li>Services stay free of HTTP; controllers translate; exceptions replace manual status codes.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -231,8 +231,8 @@ ${NGUON}
 <li>Nest không ngắn hơn; nó đồng đều hơn, và các mảnh thay được khi test.</li>
 <li>Service không dính HTTP; controller lo dịch; ngoại lệ thay cho tự đặt mã trạng thái.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

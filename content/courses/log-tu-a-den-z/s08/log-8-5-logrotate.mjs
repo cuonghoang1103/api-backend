@@ -118,8 +118,8 @@ ${kv([
 ${nguon('📘', 'logrotate(8)', 'All directives: create, copytruncate, maxsize, dateext, su', 'https://man7.org/linux/man-pages/man8/logrotate.8.html')}
 ${nguon('🛡', 'NVD — CVE-2016-1247', 'nginx packages on Debian/Ubuntu: root via log symlink', 'https://nvd.nist.gov/vuln/detail/CVE-2016-1247')}
 ${nguon('🔎', 'Dawid Golunski (2016) — advisory', 'How the logrotate path was abused', 'https://legalhackers.com/advisories/Nginx-Exploit-Deb-Root-PrivEsc-CVE-2016-1247.html')}
-${lienKet({ khoa: 'docker', bai: 'dk-11-3-log', title: 'Docker 11.3 — Container logs', sub: 'Rotating container logs (json-file max-size/max-file)' })}
-${lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-10-6-java-slf4j-cau-hinh', title: 'Lesson 10.6 — SLF4J, Logback, Log4j2', sub: 'Rolling files inside a Java app instead of logrotate' })}
+${lienKet({ khoa: 'docker', bai: 'dk-11-3-log', title: 'Docker 11.3 — Container logs', sub: 'Rotating container logs (json-file max-size/max-file)', cta: 'Open lesson' })}
+${lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-10-6-java-slf4j-cau-hinh', title: 'Lesson 10.6 — SLF4J, Logback, Log4j2', sub: 'Rolling files inside a Java app instead of logrotate', cta: 'Open lesson' })}
 </div>
 
 <div class="ml-vi">

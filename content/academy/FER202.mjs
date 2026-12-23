@@ -405,7 +405,7 @@ btn.<span class="tok-function">addEventListener</span>(<span class="tok-string">
 <div class="out"><b>Result:</b> click → "Likes: 1" → "Likes: 2" … React updates the number, you never touch the DOM.</div>
 <h3>React in one line</h3>
 <p>React is a <strong>library</strong> (not a full framework) for building UI from components. This course uses React 18. Version 19 adds Actions, improved Suspense and support for a separate compiler, and the core mental model you learn here stays the same.</p>
-<h3>Ví dụ có lời giải · Worked example (SPA vs multi-page)</h3>
+<h3>Worked example (SPA vs multi-page)</h3>
 <p>A traditional site loads a new HTML page per click (full reload). A React app is a <strong>Single-Page Application (SPA)</strong>: the browser loads one HTML shell + JS bundle once, then JavaScript swaps the visible content instantly. That's why Gmail or Facebook feel instant after the first load — no white flash between pages. Chapter 9 (Routing) makes this navigation work without full reloads.</p>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>The Virtual DOM &amp; reconciliation.</b> React never reads the real DOM to decide changes. It keeps a lightweight in-memory tree (the <em>virtual DOM</em>). On each state change it builds a new tree, <b>diffs</b> it against the previous one, and applies only the minimal set of real-DOM operations. This "diff then patch" step is called <b>reconciliation</b> — it is why React is fast even though your component re-runs entirely on every render. <em>Understanding this explains almost every React performance rule you will meet later.</em></div>
 <a class="link-card codelab" href="/code-lab/react?ref=%2Fcourses%2Ffront-end-web-development-with-react%2Flearn&reflabel=FER202" target="_blank" rel="noopener">
@@ -489,7 +489,7 @@ npm install
 <span class="tok-comment"># Run a script defined in package.json</span>
 npm run dev</code></pre>
 <div class="pitfall">Never commit the <code>node_modules/</code> folder to Git — it's huge and regenerable. Add it to <code>.gitignore</code>. Anyone who clones just runs <code>npm install</code> to rebuild it from <code>package.json</code>.</div>
-<h3>Ví dụ có lời giải · Worked example (reading package.json)</h3>
+<h3>Worked example (reading package.json)</h3>
 <pre><code class="language-javascript"><span class="tok-comment">// package.json (excerpt)</span>
 {
   <span class="tok-string">"scripts"</span>: { <span class="tok-string">"dev"</span>: <span class="tok-string">"vite"</span>, <span class="tok-string">"build"</span>: <span class="tok-string">"vite build"</span> },
@@ -602,7 +602,7 @@ count = 1;              <span class="tok-comment">// ok</span>
 <span class="tok-keyword">const</span> msg = <span class="tok-string">&#96;Hello \${user}, welcome!&#96;</span>;</code></pre>
 <div class="out"><b>msg</b> → "Hello An, welcome!"</div>
 <div class="pitfall">Arrow functions don't have their own <code>this</code> — they inherit it from the surrounding scope. In class components this is exactly why arrow handlers "just work" without <code>.bind(this)</code>. In function components (what you'll write) there's no <code>this</code> at all, which removes a whole class of bugs.</div>
-<h3>Ví dụ có lời giải · Worked example (default &amp; rest params)</h3>
+<h3>Worked example (default &amp; rest params)</h3>
 <pre><code class="language-javascript"><span class="tok-comment">// default parameter + rest parameter</span>
 <span class="tok-keyword">const</span> sum = (start = 0, ...nums) =&gt;
   nums.<span class="tok-function">reduce</span>((a, n) =&gt; a + n, start);
@@ -713,7 +713,7 @@ count = 1;              <span class="tok-comment">// ok</span>
 <span class="tok-comment">// App.jsx</span>
 <span class="tok-keyword">import</span> Button, { SIZE } <span class="tok-keyword">from</span> <span class="tok-string">"./Button.jsx"</span>;</code></pre>
 <div class="pitfall">A file can have <strong>one</strong> <code>default</code> export but many <strong>named</strong> exports. Default imports pick any name (<code>import Btn from ...</code>); named imports must match the exact name in <code>{ }</code>. Mixing them up ("X is not exported") is the most common beginner import error.</div>
-<h3>Ví dụ có lời giải · Worked example (immutable update)</h3>
+<h3>Worked example (immutable update)</h3>
 <pre><code class="language-javascript"><span class="tok-keyword">const</span> todos = [{ id: 1, done: <span class="tok-keyword">false</span> }];
 <span class="tok-comment">// mark id 1 as done — WITHOUT mutating the original</span>
 <span class="tok-keyword">const</span> updated = todos.<span class="tok-function">map</span>(t =&gt;
@@ -863,7 +863,7 @@ count = 1;              <span class="tok-comment">// ok</span>
   <li>A component must return <strong>one</strong> root element.</li>
 </ul>
 <div class="pitfall">Only <strong>expressions</strong> go inside <code>{ }</code> — not statements. <code>{if (x) ...}</code> is a syntax error; use a ternary <code>{x ? a : b}</code> or compute the value before the <code>return</code>. Also: <code>{ }</code> renders numbers and strings, but an object <code>{ {a:1} }</code> throws "Objects are not valid as a React child".</div>
-<h3>Ví dụ có lời giải · Worked example (rendering a list)</h3>
+<h3>Worked example (rendering a list)</h3>
 <pre><code class="language-javascript"><span class="tok-keyword">function</span> <span class="tok-function">Fruits</span>() {
   <span class="tok-keyword">const</span> fruits = [<span class="tok-string">"Apple"</span>, <span class="tok-string">"Mango"</span>, <span class="tok-string">"Kiwi"</span>];
   <span class="tok-keyword">return</span> (
@@ -980,7 +980,7 @@ count = 1;              <span class="tok-comment">// ok</span>
 <span class="tok-comment">// 3) early return in the component</span>
 <span class="tok-keyword">if</span> (loading) <span class="tok-keyword">return</span> &lt;Spinner /&gt;;</code></pre>
 <div class="pitfall">JSX conditional blocks are the #1 source of broken layouts: a missing <code>)</code> or an unbalanced tag inside <code>{cond &amp;&amp; (...)}</code> silently breaks the build. Always keep the parentheses and closing tags matched — this exact class of bug has broken real production builds.</div>
-<h3>Ví dụ có lời giải · Worked example (loading / error / data)</h3>
+<h3>Worked example (loading / error / data)</h3>
 <pre><code class="language-javascript"><span class="tok-keyword">function</span> <span class="tok-function">UserCard</span>({ loading, error, user }) {
   <span class="tok-keyword">if</span> (loading) <span class="tok-keyword">return</span> &lt;p&gt;Loading…&lt;/p&gt;;
   <span class="tok-keyword">if</span> (error)   <span class="tok-keyword">return</span> &lt;p className=<span class="tok-string">"err"</span>&gt;{error}&lt;/p&gt;;
@@ -1090,7 +1090,7 @@ count = 1;              <span class="tok-comment">// ok</span>
 <div class="out"><b>Result:</b> the same responsive layout plus a styled primary button.</div>
 <p>Setup: <code>npm install react-bootstrap bootstrap</code>, then import the CSS once in <code>main.jsx</code>: <code>import "bootstrap/dist/css/bootstrap.min.css";</code></p>
 <div class="pitfall">Forgetting to import the Bootstrap CSS is the classic "why is nothing styled?" bug — React-Bootstrap ships the components but <strong>not</strong> the stylesheet. Import <code>bootstrap.min.css</code> exactly once at the app entry, not in every component.</div>
-<h3>Ví dụ có lời giải · Worked example (a card + navbar)</h3>
+<h3>Worked example (a card + navbar)</h3>
 <pre><code class="language-javascript"><span class="tok-keyword">import</span> { Navbar, Nav, Card } <span class="tok-keyword">from</span> <span class="tok-string">"react-bootstrap"</span>;
 
 &lt;Navbar bg=<span class="tok-string">"dark"</span> variant=<span class="tok-string">"dark"</span>&gt;
@@ -1223,7 +1223,7 @@ count = 1;              <span class="tok-comment">// ok</span>
 }
 &lt;Panel&gt;&lt;p&gt;Anything here&lt;/p&gt;&lt;/Panel&gt;</code></pre>
 <div class="pitfall">Props are read-only: writing <code>props.name = "x"</code> throws in strict mode and is always a design error. If you feel the urge to change a prop, you actually need <strong>state</strong> (next lesson) or to lift the change up to the parent.</div>
-<h3>Ví dụ có lời giải · Worked example (composition)</h3>
+<h3>Worked example (composition)</h3>
 <pre><code class="language-javascript"><span class="tok-keyword">function</span> <span class="tok-function">Avatar</span>({ url }) { <span class="tok-keyword">return</span> &lt;img src={url} className=<span class="tok-string">"av"</span> /&gt;; }
 <span class="tok-keyword">function</span> <span class="tok-function">UserRow</span>({ user }) {
   <span class="tok-keyword">return</span> (
@@ -1339,7 +1339,7 @@ count = 1;              <span class="tok-comment">// ok</span>
 }</code></pre>
 <p>Both work, but function components + hooks are the standard today — less boilerplate, no <code>this</code>, easier to reuse logic.</p>
 <div class="pitfall">State updates are <strong>asynchronous</strong> and batched. Right after <code>setCount(count + 1)</code>, reading <code>count</code> still shows the old value — the new value appears on the next render. To update based on the previous value safely, use the functional form: <code>setCount(c =&gt; c + 1)</code>.</div>
-<h3>Ví dụ có lời giải · Worked example (the +2 trap)</h3>
+<h3>Worked example (the +2 trap)</h3>
 <pre><code class="language-javascript"><span class="tok-comment">// BUG: both read the same stale count</span>
 <span class="tok-function">setCount</span>(count + 1);
 <span class="tok-function">setCount</span>(count + 1); <span class="tok-comment">// count only goes up by 1!</span>
@@ -1499,7 +1499,7 @@ count = 1;              <span class="tok-comment">// ok</span>
   );
 }</code></pre>
 <div class="out"><b>Result:</b> typing updates state; Submit shows the current name (no page reload).</div>
-<h3>Ví dụ có lời giải · Worked example (preventDefault)</h3>
+<h3>Worked example (preventDefault)</h3>
 <p>By default an HTML form <code>submit</code> reloads the page. In a SPA that wipes your state. <code>e.preventDefault()</code> stops the browser's default and lets your JavaScript handle the submit — you'll do this in every React form.</p>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Controlled vs uncontrolled inputs.</b> A <em>controlled</em> input binds <code>value</code> to state and updates on every keystroke — predictable, validatable, but re-renders on each key. An <em>uncontrolled</em> input lets the DOM keep its own value; you read it via a <code>ref</code> only when needed (<code>inputRef.current.value</code>) — fewer renders, closer to plain HTML. The exam favours controlled inputs, but knowing refs matters for file inputs (<code>&lt;input type="file"&gt;</code> is <em>always</em> uncontrolled) and integrating non-React widgets.</div>
 <a class="link-card codelab" href="/code-lab/react?ref=%2Fcourses%2Ffront-end-web-development-with-react%2Flearn&reflabel=FER202" target="_blank" rel="noopener">
@@ -1641,7 +1641,7 @@ count = 1;              <span class="tok-comment">// ok</span>
 }</code></pre>
 <div class="out"><b>Result:</b> Button reads "dark" directly — Layout and Header never touch theme.</div>
 <div class="pitfall">Don't reach for Context too early. For 1-2 levels, plain props are clearer. Context shines for truly global data: current user, theme, language. Overusing it makes components hard to reuse (they now depend on a provider being present).</div>
-<h3>Ví dụ có lời giải · Worked example (auth context)</h3>
+<h3>Worked example (auth context)</h3>
 <pre><code class="language-javascript"><span class="tok-keyword">const</span> AuthContext = <span class="tok-function">createContext</span>(<span class="tok-keyword">null</span>);
 <span class="tok-keyword">function</span> <span class="tok-function">Navbar</span>() {
   <span class="tok-keyword">const</span> user = <span class="tok-function">useContext</span>(AuthContext);
@@ -1733,7 +1733,7 @@ count = 1;              <span class="tok-comment">// ok</span>
 &lt;MouseTracker render={(p) =&gt; &lt;span&gt;{p.x}, {p.y}&lt;/span&gt;} /&gt;</code></pre>
 <div class="out"><b>Result:</b> the tracker owns the mouse logic; the caller decides how to display it.</div>
 <div class="pitfall">Render props were the pre-hooks way to share stateful logic. They work but create "wrapper hell" (deeply nested render callbacks). Today the same reuse is done more cleanly with <strong>custom hooks</strong> — you'll see this once you know hooks (Chapter 8).</div>
-<h3>Ví dụ có lời giải · Worked example (custom hook preview)</h3>
+<h3>Worked example (custom hook preview)</h3>
 <pre><code class="language-javascript"><span class="tok-comment">// The modern replacement for the render-prop tracker</span>
 <span class="tok-keyword">function</span> <span class="tok-function">useMousePosition</span>() {
   <span class="tok-keyword">const</span> [pos, setPos] = <span class="tok-function">useState</span>({ x: 0, y: 0 });
@@ -1877,7 +1877,7 @@ count = 1;              <span class="tok-comment">// ok</span>
   <li><code>useEffect(fn, [id])</code> — runs when <code>id</code> changes.</li>
 </ul>
 <div class="pitfall">Forgetting to <strong>clean up</strong> (return a function) leaks intervals, listeners and subscriptions — they pile up on every re-render. Also: an empty <code>[]</code> when the effect actually uses a prop/state creates a <strong>stale closure</strong> (it keeps the first value forever). List every value the effect reads in the dependency array.</div>
-<h3>Ví dụ có lời giải · Worked example (fetch on mount)</h3>
+<h3>Worked example (fetch on mount)</h3>
 <pre><code class="language-javascript"><span class="tok-keyword">function</span> <span class="tok-function">Users</span>() {
   <span class="tok-keyword">const</span> [users, setUsers] = <span class="tok-function">useState</span>([]);
   <span class="tok-function">useEffect</span>(() =&gt; {
@@ -1987,7 +1987,7 @@ count = 1;              <span class="tok-comment">// ok</span>
 <div class="pitfall">A reducer must be a <strong>pure</strong> function: given the same state and action it always returns the same new state, with no side effects (no fetch, no mutation of the old state). Return a <em>new</em> object; never write <code>state.count++</code> and return <code>state</code>.</div>
 <h3>useReducer + useContext = mini Redux</h3>
 <p>Combine them: put <code>state</code> and <code>dispatch</code> into a Context, and any component can read state or dispatch actions — a lightweight global store without any library. This is exactly the mental bridge to Redux (Chapter 12).</p>
-<h3>Ví dụ có lời giải · Worked example (useState vs useReducer)</h3>
+<h3>Worked example (useState vs useReducer)</h3>
 <p>Rule of thumb: reach for <code>useReducer</code> when (a) the next state depends on the previous in complex ways, (b) several values change together, or (c) you want update logic outside the component (testable). For a single boolean or number, <code>useState</code> is simpler — don't over-engineer.</p>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>The Rules of Hooks &amp; why order matters.</b> Hooks must be called (1) only at the <em>top level</em> of a component — never inside <code>if</code>, loops, or nested functions — and (2) only from React functions. Why? React tracks hooks <b>by call order</b>, not by name. It keeps an internal list and matches each <code>useState</code>/<code>useEffect</code> to a slot by the order it runs. Put a hook behind an <code>if</code> and the order shifts between renders, so React hands the wrong state to the wrong hook. This one rule explains the <code>eslint-plugin-react-hooks</code> warnings you'll see constantly.</div>
 <a class="link-card codelab" href="/code-lab/react?ref=%2Fcourses%2Ffront-end-web-development-with-react%2Flearn&reflabel=FER202" target="_blank" rel="noopener">
@@ -2144,7 +2144,7 @@ count = 1;              <span class="tok-comment">// ok</span>
 }</code></pre>
 <div class="out"><b>/users/42</b> → renders "User #42"</div>
 <div class="pitfall">Always use <code>&lt;Link to="/about"&gt;</code>, never a plain <code>&lt;a href="/about"&gt;</code> for internal navigation. A raw <code>&lt;a&gt;</code> triggers a <strong>full page reload</strong>, throwing away all your React state and defeating the SPA. Use <code>&lt;a&gt;</code> only for external URLs.</div>
-<h3>Ví dụ có lời giải · Worked example (programmatic navigation)</h3>
+<h3>Worked example (programmatic navigation)</h3>
 <pre><code class="language-javascript"><span class="tok-keyword">import</span> { useNavigate } <span class="tok-keyword">from</span> <span class="tok-string">"react-router-dom"</span>;
 <span class="tok-keyword">function</span> <span class="tok-function">LoginButton</span>() {
   <span class="tok-keyword">const</span> navigate = <span class="tok-function">useNavigate</span>();
@@ -2281,7 +2281,7 @@ count = 1;              <span class="tok-comment">// ok</span>
 &lt;/Routes&gt;</code></pre>
 <p>Lazy-loading per route means users only download the code for pages they actually visit — the biggest real-world win.</p>
 <div class="pitfall">Don't lazy-load <strong>everything</strong>. Splitting a tiny component adds a network round-trip and a loading flash that costs more than it saves. Lazy-load big, rarely-visited chunks: heavy pages, charts, editors, admin sections. A lazy component <strong>must</strong> be a <code>default</code> export.</div>
-<h3>Ví dụ có lời giải · Worked example (simulating latency)</h3>
+<h3>Worked example (simulating latency)</h3>
 <p>To see Suspense's fallback during development, you can delay the import. In real apps the delay is the network. The mental model: React "suspends" rendering the lazy subtree, shows the nearest <code>Suspense</code> fallback, then swaps in the real component once its code arrives — all automatic.</p>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Dynamic import() &amp; tree-shaking.</b> <code>import("./X")</code> (with parentheses) is a runtime, promise-returning import — the bundler (Vite/webpack) sees it and emits a separate chunk automatically. Pair this with <b>tree-shaking</b>: bundlers statically analyse your <em>static</em> <code>import { a } from "lib"</code> statements and drop any exported code you never use, shrinking the bundle. That's why named imports from a library are better than importing the whole thing — and why side-effectful modules can accidentally defeat tree-shaking.</div>
 <a class="link-card codelab" href="/code-lab/react?ref=%2Fcourses%2Ffront-end-web-development-with-react%2Flearn&reflabel=FER202" target="_blank" rel="noopener">
@@ -2399,7 +2399,7 @@ count = 1;              <span class="tok-comment">// ok</span>
 }</code></pre>
 <p><code>await</code> pauses the async function until the promise settles, then gives you the value. Wrap it in <code>try/catch</code> for errors.</p>
 <div class="pitfall">A big gotcha: <code>fetch</code> does <strong>not</strong> reject on HTTP errors like 404 or 500 — the promise fulfills. You must check <code>res.ok</code> (or <code>res.status</code>) yourself. <code>fetch</code> only rejects on a <em>network</em> failure. Forgetting this ships bugs where a 500 is treated as success.</div>
-<h3>Ví dụ có lời giải · Worked example (fetch in a component)</h3>
+<h3>Worked example (fetch in a component)</h3>
 <pre><code class="language-javascript"><span class="tok-keyword">function</span> <span class="tok-function">UserList</span>() {
   <span class="tok-keyword">const</span> [users, setUsers] = <span class="tok-function">useState</span>([]);
   <span class="tok-keyword">const</span> [error, setError] = <span class="tok-function">useState</span>(<span class="tok-keyword">null</span>);
@@ -2519,8 +2519,8 @@ count = 1;              <span class="tok-comment">// ok</span>
   <thead><tr><th></th><th>fetch</th><th>axios</th></tr></thead>
   <tbody>
     <tr><td>JSON parsing</td><td>manual res.json()</td><td>automatic res.data</td></tr>
-    <tr><td>HTTP errors</td><td>must check res.ok|||phải kiểm res.ok</td><td>rejects automatically|||tự reject</td></tr>
-    <tr><td>Built-in?</td><td>yes|||có</td><td>needs npm install|||cần npm install</td></tr>
+    <tr><td>HTTP errors</td><td>must check res.ok</td><td>rejects automatically</td></tr>
+    <tr><td>Built-in?</td><td>yes</td><td>needs npm install</td></tr>
   </tbody>
 </table>
 <h3>json-server — a fake API in seconds</h3>
@@ -2531,7 +2531,7 @@ count = 1;              <span class="tok-comment">// ok</span>
 npx json-server --watch db.json --port 3001</code></pre>
 <div class="out"><b>Result:</b> GET/POST/PUT/DELETE on http://localhost:3001/users work instantly — no back-end code.</div>
 <div class="pitfall">CORS: when your React dev server (5173) calls a different origin (3001), the browser may block it unless the server sends CORS headers. json-server allows CORS by default; a real back-end must be configured. In dev you can also use Vite's proxy to route <code>/api</code> to the server and avoid CORS entirely.</div>
-<h3>Ví dụ có lời giải · Worked example (axios interceptor)</h3>
+<h3>Worked example (axios interceptor)</h3>
 <pre><code class="language-javascript"><span class="tok-comment">// Attach an auth token to every request, once</span>
 axios.interceptors.request.<span class="tok-function">use</span>(config =&gt; {
   config.headers.Authorization = <span class="tok-string">&#96;Bearer \${token}&#96;</span>;
@@ -2671,7 +2671,7 @@ axios.interceptors.request.<span class="tok-function">use</span>(config =&gt; {
 <div class="out"><b>Result:</b> any component can read <code>value</code> and dispatch <code>inc()</code> — shared, predictable state.</div>
 <p>Wrap the app in <code>&lt;Provider store={store}&gt;</code> once at the root so all components can reach the store.</p>
 <div class="pitfall">RTK's <code>createSlice</code> lets you write "mutating" code (<code>state.value += 1</code>) because it uses <strong>Immer</strong> under the hood to produce an immutable update. But this only works <em>inside</em> <code>createSlice</code> reducers. Anywhere else (a plain reducer, component state) you must still update immutably.</div>
-<h3>Ví dụ có lời giải · Worked example (payload)</h3>
+<h3>Worked example (payload)</h3>
 <p><code>dispatch(addBy(5))</code> sends an action <code>{ type: "counter/addBy", payload: 5 }</code>. In the reducer, <code>action.payload</code> is <code>5</code>. The <strong>payload</strong> carries the data an action needs — the amount to add, the item to remove, the user that logged in.</p>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Redux vs Context — when to use which.</b> Both share state, but they solve different scales. <b>Context</b> is a distribution mechanism — great for low-frequency global values (theme, current user). <b>Redux</b> is a full state <em>management</em> system — it adds a predictable update pipeline, dev-tools time-travel debugging, middleware, and efficient subscriptions so only components reading the changed slice re-render. Rule of thumb: reach for Context (or useReducer) first; adopt Redux when global state is large, updated often, and you need traceability. Don't add Redux "just because".</div>
 <a class="link-card codelab" href="/code-lab/react?ref=%2Fcourses%2Ffront-end-web-development-with-react%2Flearn&reflabel=FER202" target="_blank" rel="noopener">
@@ -2760,7 +2760,7 @@ axios.interceptors.request.<span class="tok-function">use</span>(config =&gt; {
 <span class="tok-comment">// component: dispatch(fetchUsers());</span></code></pre>
 <p>It auto-dispatches <code>pending</code>, <code>fulfilled</code>, and <code>rejected</code> actions you handle in <code>extraReducers</code> — perfect for loading/success/error state.</p>
 <div class="pitfall">Never put async calls or side effects <strong>inside a reducer</strong> — reducers must be pure and synchronous. All async (fetch, timers) belongs in thunks/middleware. Breaking this makes state updates unpredictable and dev-tools time-travel impossible.</div>
-<h3>Ví dụ có lời giải · Worked example (a logger middleware)</h3>
+<h3>Worked example (a logger middleware)</h3>
 <pre><code class="language-javascript"><span class="tok-comment">// Custom middleware: log every action &amp; the next state</span>
 <span class="tok-keyword">const</span> logger = (store) =&gt; (next) =&gt; (action) =&gt; {
   <span class="tok-function">console</span>.log(<span class="tok-string">"dispatch"</span>, action);
@@ -2904,7 +2904,7 @@ axios.interceptors.request.<span class="tok-function">use</span>(config =&gt; {
 <span class="tok-keyword">const</span> handleClick = <span class="tok-function">useCallback</span>(() =&gt; <span class="tok-function">doThing</span>(id), [id]);</code></pre>
 <div class="out"><b>Why:</b> a memoized child compares props by reference; a fresh function each render would break its memoization. <code>useCallback</code> keeps the reference stable.</div>
 <div class="pitfall">Don't sprinkle <code>useMemo</code>/<code>useCallback</code> everywhere — they have a cost (memory + a dependency check) and often save nothing. Measure first with the React DevTools Profiler. Premature memoization makes code harder to read for no real gain. Optimize the proven-slow spots, not every line.</div>
-<h3>Ví dụ có lời giải · Worked example (stable callback + memo child)</h3>
+<h3>Worked example (stable callback + memo child)</h3>
 <pre><code class="language-javascript"><span class="tok-keyword">const</span> Child = React.<span class="tok-function">memo</span>(({ onClick }) =&gt; {
   <span class="tok-function">console</span>.log(<span class="tok-string">"Child render"</span>);
   <span class="tok-keyword">return</span> &lt;button onClick={onClick}&gt;Go&lt;/button&gt;;
@@ -3020,7 +3020,7 @@ axios.interceptors.request.<span class="tok-function">use</span>(config =&gt; {
 });</code></pre>
 <p>You simulate a real click with <code>userEvent</code>, then assert the visible result — exactly what a user experiences.</p>
 <div class="pitfall">RTL's guiding principle: test <strong>behaviour, not implementation</strong>. Don't reach into state or call internal methods — query the rendered output by what the user sees (<code>getByRole</code>, <code>getByText</code>, <code>getByLabelText</code>). Tests tied to internal details break on every refactor even when the UI still works.</div>
-<h3>Ví dụ có lời giải · Worked example (query priority)</h3>
+<h3>Worked example (query priority)</h3>
 <p>RTL recommends queries in this priority: <code>getByRole</code> (accessible, closest to how users and screen readers find things) → <code>getByLabelText</code> (form fields) → <code>getByText</code> → and only as a last resort <code>getByTestId</code>. Preferring role-based queries also nudges you toward accessible markup — a two-for-one win.</p>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>The testing trophy vs the testing pyramid.</b> The old "pyramid" said write mostly unit tests. Kent C. Dodds (RTL's author) argues for a "trophy": a few end-to-end tests, <em>lots</em> of integration tests (render a feature, interact, assert), fewer isolated unit tests, plus static checks (TypeScript, ESLint) at the base. The insight: integration tests give the most confidence per line because they test components working together the way users use them — which is exactly what RTL makes easy.</div>
 <a class="link-card exphub" href="/exp-hub?ref=%2Fcourses%2Ffront-end-web-development-with-react%2Flearn&reflabel=FER202" target="_blank" rel="noopener">
@@ -3131,7 +3131,7 @@ npx create-next-app@latest my-app
   <li><strong>API routes</strong> — build back-end endpoints in the same project.</li>
 </ul>
 <div class="pitfall">Don't confuse React and Next.js: React is a <strong>library</strong> for UI; Next.js is a <strong>framework</strong> that uses React and adds structure (routing, SSR, bundling). Everything you learned in FER202 still applies inside Next.js — components, hooks, props are identical. You're adding a framework around the same core.</div>
-<h3>Ví dụ có lời giải · Worked example (why SSR helps SEO)</h3>
+<h3>Worked example (why SSR helps SEO)</h3>
 <p>A plain React SPA ships an almost-empty HTML shell; content appears only after JS runs. Search-engine crawlers and social-preview bots may see nothing. Next.js renders the HTML <strong>on the server</strong> so the first response already contains the content — better SEO, faster first paint, correct link previews. This is why content sites (blogs, e-commerce) choose Next.js over a bare SPA.</p>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Hydration — the SSR handshake.</b> With SSR the server sends ready-made HTML, then the same React code runs in the browser and "adopts" that HTML, attaching event handlers and state — a process called <b>hydration</b>. The catch: the server-rendered markup must <em>exactly match</em> what React renders on the client, or you get a "hydration mismatch" error. Common causes: rendering <code>Date.now()</code>, random values, or browser-only APIs during render. Understanding hydration explains a whole category of Next.js bugs — and why <code>useEffect</code> (client-only) is the escape hatch for browser-specific code.</div>
 <a class="link-card codelab" href="/code-lab/javascript?ref=%2Fcourses%2Ffront-end-web-development-with-react%2Flearn&reflabel=FER202" target="_blank" rel="noopener">

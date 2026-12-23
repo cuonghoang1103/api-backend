@@ -6,7 +6,7 @@
  * rồi print Runtime.exec("id") ⇒ uid=0(root). Sự cố có nguồn: Wiz Research 07/2025 (JDWP lộ ra Internet bị cài XMRig trong vài giờ), jdwp-shellifier (IOActive).
  * SSH tunnel: KHÔNG chạy được trên máy soạn (không có máy chủ SSH thử) — ghi rõ trong bài. Phiên: s45.txt, container.sh.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { CONTAINER } from './_ma-4.mjs';
 
 const ma = (s, lang = 'java') => `<pre><code class="language-${lang}">${s}</code></pre>`;
@@ -79,13 +79,13 @@ exec-1[1] print new java.lang.String(java.lang.Runtime.getRuntime().exec("cat /e
 "                                   ← any command, as the user running the JVM (root in this image)</div>`;
 
 const NGUON = [
-  nguon('🧠', 'IntelliJ IDEA — Remote debug (Remote JVM Debug configuration)', 'Tạo cấu hình, sinh dòng -agentlib, chọn module để khớp mã nguồn.', 'https://www.jetbrains.com/help/idea/tutorial-remote-debug.html'),
-  nguon('☕', 'Oracle — JDWP agent options (transport, server, suspend, address)', 'Từ JDK 9, address chỉ có cổng ⇒ chỉ nghe localhost; dùng *:cổng để nghe mọi giao diện.', 'https://docs.oracle.com/en/java/javase/25/docs/specs/jpda/conninv.html#oracle-vm-invocation-options'),
-  nguon('🕵️', 'Wiz Research — Exposed JDWP Exploited in the Wild (07/2025)', 'Honeypot TeamCity có JDWP lộ ra bị khai thác trong vài giờ: dropper cài XMRig giả tên logrotate, cron giữ chỗ; hơn 6.000 IP quét JDWP trong 90 ngày (GreyNoise).', 'https://www.wiz.io/blog/exposed-jdwp-exploited-in-the-wild'),
-  nguon('📰', 'The Hacker News — Exposed JDWP interfaces lead to crypto mining (07/2025)', 'Tóm tắt báo cáo Wiz, kèm botnet Hpingbot.', 'https://thehackernews.com/2025/07/alert-exposed-jdwp-interfaces-lead-to.html'),
-  nguon('🛠️', 'IOActive — jdwp-shellifier', 'Công cụ công khai từ 2014: biến một cổng JDWP mở thành shell. Có từ lâu, nên quét tự động là chuyện thường.', 'https://github.com/IOActive/jdwp-shellifier'),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-3-4-attach', title: 'Bài 3.4 — attach Node.js và cổng 9229', sub: 'Cùng bài học bảo mật ở phía Node: inspector mở = chạy mã tuỳ ý.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-13-2-hot-reload-debug', title: 'Docker 13.2 — debugger trong container', sub: 'Compose, volume, hot reload; bài này chỉ thêm phần JVM.', cta: 'Mở bài →' }),
+  nguon('🧠', 'IntelliJ IDEA — Remote debug (Remote JVM Debug configuration)', 'Creating the configuration, generating the -agentlib line, choosing the module so sources match.|||Tạo cấu hình, sinh dòng -agentlib, chọn module để khớp mã nguồn.', 'https://www.jetbrains.com/help/idea/tutorial-remote-debug.html'),
+  nguon('☕', 'Oracle — JDWP agent options (transport, server, suspend, address)', 'Since JDK 9, an address with only a port ⇒ listens on localhost only; use *:port to listen on every interface.|||Từ JDK 9, address chỉ có cổng ⇒ chỉ nghe localhost; dùng *:cổng để nghe mọi giao diện.', 'https://docs.oracle.com/en/java/javase/25/docs/specs/jpda/conninv.html#oracle-vm-invocation-options'),
+  nguon('🕵️', 'Wiz Research — Exposed JDWP Exploited in the Wild (07/2025)', 'A TeamCity honeypot with exposed JDWP was exploited within hours: a dropper installed XMRig disguised as logrotate, with cron for persistence; over 6,000 IPs scanned JDWP in 90 days (GreyNoise).|||Honeypot TeamCity có JDWP lộ ra bị khai thác trong vài giờ: dropper cài XMRig giả tên logrotate, cron giữ chỗ; hơn 6.000 IP quét JDWP trong 90 ngày (GreyNoise).', 'https://www.wiz.io/blog/exposed-jdwp-exploited-in-the-wild'),
+  nguon('📰', 'The Hacker News — Exposed JDWP interfaces lead to crypto mining (07/2025)', 'A summary of the Wiz report, plus the Hpingbot botnet.|||Tóm tắt báo cáo Wiz, kèm botnet Hpingbot.', 'https://thehackernews.com/2025/07/alert-exposed-jdwp-interfaces-lead-to.html'),
+  nguon('🛠️', 'IOActive — jdwp-shellifier', 'A public tool since 2014: it turns an open JDWP port into a shell. It is old, so automated scanning is routine.|||Công cụ công khai từ 2014: biến một cổng JDWP mở thành shell. Có từ lâu, nên quét tự động là chuyện thường.', 'https://github.com/IOActive/jdwp-shellifier'),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-3-4-attach', title: 'Lesson 3.4 — Attaching to a running process: --inspect, --inspect-brk and Docker|||Bài 3.4 — attach Node.js và cổng 9229', sub: 'The same security lesson on the Node side: an open inspector = arbitrary code execution.|||Cùng bài học bảo mật ở phía Node: inspector mở = chạy mã tuỳ ý.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-13-2-hot-reload-debug', title: 'Docker 13.2 — debugger trong container', sub: 'Compose, volumes, hot reload; this lesson only adds the JVM part.|||Compose, volume, hot reload; bài này chỉ thêm phần JVM.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -175,7 +175,7 @@ ${OUT_RCE}
 <li>Remote servers: SSH tunnel; production: never.</li>
 <li>An open JDWP port is remote code execution — exploited in the wild within hours (Wiz, 2025).</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.5</span>
@@ -257,7 +257,7 @@ ${OUT_RCE}
 <li>Server ở xa: đường hầm SSH; production: không bao giờ.</li>
 <li>Cổng JDWP mở là chạy mã từ xa — bị khai thác ngoài đời trong vài giờ (Wiz, 2025).</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

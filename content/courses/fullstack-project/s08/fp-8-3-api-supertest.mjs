@@ -10,7 +10,7 @@
  * Nguồn (GET 200, 24/11/2026): Pen Test Partners — Jan Masters, "Tour de Peloton: Exposed user data" (05/05/2021);
  * supertest README; OWASP API Security Top 10 2023 (API1 BOLA, API2 Broken Authentication).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const TRO_GIUP = `// Công cụ cho test API: tạo người dùng thật (mật khẩu băm thật) và đăng nhập qua ĐÚNG endpoint như trình duyệt.
 import request from 'supertest';
@@ -378,10 +378,10 @@ const MERMAID_EN = `sequenceDiagram
   T->>T: expect(...) — temporary port closed`;
 
 const THE = [
-  lienKet({ khoa: 'testing', bai: 'tst-5-1-supertest', title: 'Testing 5.1 — Supertest: gửi request mà không cần bật server', sub: 'Nền của bài này: request(app), agent, expect.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-5-2-xac-thuc', title: 'Testing 5.2 — Test xác thực và phân quyền: 401, 403, 404', sub: 'Bảng route × vai trò, cách không bỏ sót route.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-5-4-hop-dong', title: 'Testing 5.4 — Contract test và OpenAPI', sub: 'Khi frontend và backend lệch nhau về hình dạng JSON.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-14-3-supertest', title: 'Node.js 14.3 — Kiểm tầng HTTP bằng supertest', sub: 'Cùng công cụ, góc nhìn Node thuần.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-5-1-supertest', title: 'Testing 5.1 — Supertest: requests without a running server|||Testing 5.1 — Supertest: gửi request mà không cần bật server', sub: 'The base of this lesson: request(app), agent, expect.|||Nền của bài này: request(app), agent, expect.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-5-2-xac-thuc', title: 'Testing 5.2 — Testing authentication and authorisation: 401, 403, 404|||Testing 5.2 — Test xác thực và phân quyền: 401, 403, 404', sub: 'The route × role table, and how not to miss a route.|||Bảng route × vai trò, cách không bỏ sót route.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-5-4-hop-dong', title: 'Testing 5.4 — Contract testing and OpenAPI: when frontend and backend disagree|||Testing 5.4 — Contract test và OpenAPI', sub: 'When frontend and backend disagree on the JSON shape.|||Khi frontend và backend lệch nhau về hình dạng JSON.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-14-3-supertest', title: 'Node.js 14.3 — Testing the HTTP layer with supertest|||Node.js 14.3 — Kiểm tầng HTTP bằng supertest', sub: 'The same tool from the plain Node angle.|||Cùng công cụ, góc nhìn Node thuần.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
@@ -522,7 +522,7 @@ ${spring(true, 'Spring tests this layer with MockMvc: <code>@WebMvcTest</code> f
 <li>Peloton's "fix" passed every 401 test — authorization needs its own tests.</li>
 <li>WebSockets: one server on port 0 per file, positive and negative assertions.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 ${NGUON}
 </div>
 
@@ -650,7 +650,7 @@ ${spring(false, 'Spring test tầng này bằng MockMvc: <code>@WebMvcTest</code
 <li>Bản "sửa" của Peloton qua hết test 401 — phân quyền cần test riêng.</li>
 <li>WebSocket: một máy chủ cổng 0 mỗi tệp, khẳng định cả ca có lẫn ca không.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 ${NGUON}
 </div>
 `,

@@ -5,21 +5,21 @@
  * 07:30 ⇒ 200 (đề 0.2: chỉ trước giờ bắt đầu). Sửa: migration ghi_chu_300 + policy started; 6/6 xanh. Vitest projects unit (16 test, không DB,
  * 0,7 s) / db; tổng 51 test 5,2 s; độ phủ 93,01% dòng, ngưỡng 90 ⇒ mã 0, ngưỡng 95 ⇒ mã 1; dot-bien 8/8. Thăm dò: lịch 6 tháng ⇒ 201 (hỏi BA).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — Đề dự án và thang điểm', sub: 'Đề lab-booking — nguồn của mọi test theo đặc tả trong mốc này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-1-4-ham-thuan', title: 'Testing 1.4 — Phân vùng, giá trị biên, bảng quyết định', sub: 'Kỹ thuật chọn ca 200/300/301 — bài này áp vào API thật.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-9-3-bat-buoc', title: 'Testing 9.3 — Test bắt buộc trên CI', sub: 'Biến test:unit/test:db thành cổng chặn merge — làm tiếp ở Chương 11.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-7-7-moc-du-an', title: 'NestJS 7.7 — Mốc dự án 7', sub: 'Điểm xuất phát của mốc này: tài khoản, vai trò, CASL.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — The course project: pick a topic, and the lab-booking capstone|||NestJS 0.2 — Đề dự án và thang điểm', sub: 'The lab-booking brief: the source of every spec-based test in this milestone.|||Đề lab-booking — nguồn của mọi test theo đặc tả trong mốc này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-1-4-ham-thuan', title: 'Testing 1.4 — Testing pure functions: partitions, boundaries, decision tables, properties|||Testing 1.4 — Phân vùng, giá trị biên, bảng quyết định', sub: 'Techniques for choosing cases 200/300/301; this lesson applies them to a real API.|||Kỹ thuật chọn ca 200/300/301 — bài này áp vào API thật.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-9-3-bat-buoc', title: 'Testing 9.3 — Required checks and branch protection|||Testing 9.3 — Test bắt buộc trên CI', sub: 'Turning test:unit/test:db into a gate that blocks merges; continued in Chapter 11.|||Biến test:unit/test:db thành cổng chặn merge — làm tiếp ở Chương 11.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-7-7-moc-du-an', title: 'NestJS 7.7 — Project milestone 7: accounts, roles and ownership in your project|||NestJS 7.7 — Mốc dự án 7', sub: 'Where this milestone starts: accounts, roles, CASL.|||Điểm xuất phát của mốc này: tài khoản, vai trò, CASL.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'Vitest — Test projects', 'Nhiều project trong một cấu hình: unit và db chạy riêng hoặc cùng nhau.', 'https://vitest.dev/guide/projects'),
-  nguon('📘', 'Vitest — Coverage thresholds', 'coverage.thresholds: dưới ngưỡng thì lần chạy thoát mã 1.', 'https://vitest.dev/config/#coverage-thresholds'),
-  nguon('📘', 'PostgreSQL 16 — Character types', 'VARCHAR(n) từ chối chuỗi dài hơn n: "value too long for type character varying".', 'https://www.postgresql.org/docs/16/datatype-character.html'),
+  nguon('📘', 'Vitest — Test projects', 'Several projects in one configuration: unit and db run separately or together.|||Nhiều project trong một cấu hình: unit và db chạy riêng hoặc cùng nhau.', 'https://vitest.dev/guide/projects'),
+  nguon('📘', 'Vitest — Coverage thresholds', 'coverage.thresholds: below the threshold, the run exits with code 1.|||coverage.thresholds: dưới ngưỡng thì lần chạy thoát mã 1.', 'https://vitest.dev/config/#coverage-thresholds'),
+  nguon('📘', 'PostgreSQL 16 — Character types', 'VARCHAR(n) rejects strings longer than n: "value too long for type character varying".|||VARCHAR(n) từ chối chuỗi dài hơn n: "value too long for type character varying".', 'https://www.postgresql.org/docs/16/datatype-character.html'),
 ].join('\n');
 const OUT_DO = " ✓ src/bookings/dac-ta.e2e.spec.ts > ghi chú: DTO công bố tối đa 300 ký tự > note 0 ký tự ⇒ 201 65ms\n ✓ src/bookings/dac-ta.e2e.spec.ts > ghi chú: DTO công bố tối đa 300 ký tự > note 200 ký tự ⇒ 201 11ms\n × src/bookings/dac-ta.e2e.spec.ts > ghi chú: DTO công bố tối đa 300 ký tự > note 300 ký tự ⇒ 201 18ms\n   → expected { n: 300, status: 500 } to deeply equal { n: 300, status: 201 }\n ✓ src/bookings/dac-ta.e2e.spec.ts > ghi chú: DTO công bố tối đa 300 ký tự > note 301 ký tự ⇒ 400 13ms\n ✓ src/bookings/dac-ta.e2e.spec.ts > đề 0.2: \"người đặt được HUỶ trước giờ bắt đầu\" > trước giờ bắt đầu ⇒ huỷ được 30ms\n × src/bookings/dac-ta.e2e.spec.ts > đề 0.2: \"người đặt được HUỶ trước giờ bắt đầu\" > đã bắt đầu (07:30, bây giờ 08:00) ⇒ không huỷ được 16ms\n   → expected { status: 200, detail: undefined } to deeply equal { status: 403, …(1) }\n      Tests  2 failed | 4 passed (6)";
 const MA_DACTA = "// dac-ta.e2e.spec.ts — mốc 8: mỗi test là MỘT câu trong đề (bài 0.2) hoặc một giới hạn đã công bố (DTO, OpenAPI)\nimport request from 'supertest';\nimport type { NestExpressApplication } from '@nestjs/platform-express';\nimport { taoApp } from '../test/tao-app.js';\nimport { bearer } from '../test/auth.js';\n\nlet bayGio = new Date('2026-12-01T00:00:00Z');\nlet app: NestExpressApplication;\nbeforeAll(async () => { app = await taoApp({ now: () => bayGio }); });   // đồng hồ đọc biến bayGio ⇒ test tua giờ được\nafterAll(() => app.close());\nconst http = () => request(app.getHttpServer());\nconst dat = (ngay: string, them: object = {}) => http().post('/bookings').set(bearer(app, 'an'))\n  .send({ roomId: 1, start: `2027-02-${ngay}T07:30:00+07:00`, end: `2027-02-${ngay}T09:30:00+07:00`, attendees: 5, ...them });\n\ndescribe('ghi chú: DTO công bố tối đa 300 ký tự', () => {\n  it.each([[0, 201], [200, 201], [300, 201], [301, 400]])('note %i ký tự ⇒ %i', async (n, ma) => {\n    const r = await dat(String(10 + (n % 17)).padStart(2, '0'), { note: 'x'.repeat(n) });\n    expect({ n, status: r.status }).toEqual({ n, status: ma });\n  });\n});\n\ndescribe('đề 0.2: \"người đặt được HUỶ trước giờ bắt đầu\"', () => {\n  it('trước giờ bắt đầu ⇒ huỷ được', async () => {\n    const id = (await dat('03').expect(201)).body.id;\n    await http().delete(`/bookings/${id}`).set(bearer(app, 'an')).expect(200);\n  });\n  it('đã bắt đầu (07:30, bây giờ 08:00) ⇒ không huỷ được', async () => {\n    const id = (await dat('04').expect(201)).body.id;\n    bayGio = new Date('2027-02-04T08:00:00+07:00');\n    const r = await http().delete(`/bookings/${id}`).set(bearer(app, 'an'));\n    bayGio = new Date('2026-12-01T00:00:00Z');\n    expect({ status: r.status, detail: r.body.detail }).toEqual({ status: 403, detail: 'Lịch đã bắt đầu' });\n  });\n});";
@@ -114,8 +114,8 @@ export default {
 
 ## Open questions
 - Maximum booking duration? (6 months is accepted today)</code></pre>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -191,8 +191,8 @@ ${NGUON}
 
 ## Câu hỏi mở
 - Một lịch dài tối đa bao lâu? (hiện nhận cả 6 tháng)</code></pre>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

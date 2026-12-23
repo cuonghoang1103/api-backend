@@ -389,7 +389,7 @@ export default {
 <h3>On a real job</h3>
 <p>Typical OJT tickets: "user photos appear sideways on some phones" (EXIF orientation not applied — <code>rotate()</code>), "the storage bill keeps growing although users delete posts" (no cleanup, no lifecycle rule), "security scan: uploaded file served as text/html" (content type trusted from the client). You now know where each one lives in the code — and the Checkpoint 4 script checks the EXIF and cleanup ones automatically.</p>
 
-${spring(false, 'In Spring Boot the gate is the same service method: check the key prefix against the authenticated user, <code>headObject</code>, read the first bytes, decode and re-encode with an image library (for example Thumbnailator or a libvips binding), then <code>putObject</code> to the public prefix — and the response DTO exposes <code>imageUrl</code>, not the key.', [
+${spring(true, 'In Spring Boot the gate is the same service method: check the key prefix against the authenticated user, <code>headObject</code>, read the first bytes, decode and re-encode with an image library (for example Thumbnailator or a libvips binding), then <code>putObject</code> to the public prefix — and the response DTO exposes <code>imageUrl</code>, not the key.', [
   ['sb-4-2-dto', 'Spring Boot 4.2 — DTOs: why not return the entity'],
   ['sb-10-2-idor', 'Spring Boot 10.2 — IDOR (an image key that belongs to someone else)'],
   ['sb-3-7-profile-config', 'Spring Boot 3.7 — Profiles and typed configuration (MEDIA_BASE_URL)'],

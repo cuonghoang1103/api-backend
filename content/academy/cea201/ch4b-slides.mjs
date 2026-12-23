@@ -394,7 +394,7 @@ export default {
 <li><strong>The "×" notation is the multicore era.</strong> "6 × 32 kB" is per-core private cache; the single L3 figure is shared by all cores. That split between private and shared is what makes coherency (slide 30) a hardware necessity rather than an academic worry.</li>
 <li><strong>IBM mainframes have a fourth level.</strong> The z13 line reads "64 MB L3, 480 MB L4" — half a gigabyte of cache. Mainframe workloads are transaction streams over huge working sets, so the hierarchy simply gets one more rung.</li>
 </ul>
-<p class="dap-an">✅ Đáp án — the slide is defective and you should say so, not copy it: the <strong>"Year of Introduction" column reads 1968 in all twenty rows</strong>. Only the first row can be right (the IBM 360/85's cache was indeed announced in 1968). The Intel Core i9-7900X shipped in 2017, the IBM z13 in 2015, the Pentium 4 in 2000. Verified by reading the rendered slide image, so this is an error on the slide itself, not a text-extraction artefact. The same row also misprints the processor's name as "Intel Core <strong>i0</strong>-7900X" (it is i9) and spells "Workstaton". The cache-size figures themselves are consistent with the textbook and are safe to use.</p>
+<p class="dap-an">✅ Answer — the slide is defective and you should say so, not copy it: the <strong>"Year of Introduction" column reads 1968 in all twenty rows</strong>. Only the first row can be right (the IBM 360/85's cache was indeed announced in 1968). The Intel Core i9-7900X shipped in 2017, the IBM z13 in 2015, the Pentium 4 in 2000. Verified by reading the rendered slide image, so this is an error on the slide itself, not a text-extraction artefact. The same row also misprints the processor's name as "Intel Core <strong>i0</strong>-7900X" (it is i9) and spells "Workstaton". The cache-size figures themselves are consistent with the textbook and are safe to use.</p>
 <p class="pitfall">⚠️ Do not memorise this table. No CEA201 paper asks for the L2 size of an Itanium. What it can ask is the <em>pattern</em>: L1 small and split, L2 medium and per-core, L3 large and shared, all growing over time.</p>`,
         `<p class="y-chinh">🎯 Hai mươi cỗ máy thật, từ một máy lớn năm 1968 tới một chip máy trạm hiện đại, cho thấy phân cấp cache lớn lên từ "một L1 bé" thành "L1/L2/L3 cho mỗi lõi, cộng thêm L4 trên máy lớn". Đây là slide LỊCH SỬ, không phải slide công thức — nhưng nó chứa một lỗi bạn nên nhìn ra.</p>
 <table>
@@ -460,14 +460,14 @@ export default {
 <li><strong>Why <code>j mod m</code> is free in hardware.</strong> Because m is a power of two, <code>j mod m</code> is simply the low <code>log<sub>2</sub>m</code> bits of the block number — no divider, no arithmetic, just wires. That is the entire cost advantage of direct mapping.</li>
 <li><strong>And that is also its fatal weakness.</strong> If a program repeatedly touches two blocks whose numbers differ by exactly a multiple of m, they collide on the same line forever, evicting each other on every reference. The cache can be 99% empty and still miss every time. This is called <strong>thrashing</strong>, or a <em>conflict miss</em>.</li>
 </ul>
-<p class="nhan">Ví dụ số cụ thể · A concrete numeric example</p>
+<p class="nhan">A concrete numeric example</p>
 <p>Take a direct-mapped cache of <strong>32 kB</strong> with <strong>64-byte lines</strong> on a 32-bit machine. Lines = 32768 / 64 = <strong>512</strong>, so the split is <code>tag 17 | line 9 | offset 6</code>. Now take two addresses exactly one cache-size apart:</p>
 <table>
 <tr><th>Address</th><th>Binary (tag · line · offset)</th><th>Tag</th><th>Line</th></tr>
 <tr><td><code>0x00010000</code></td><td>00000000000000010 · 000000000 · 000000</td><td>0x02</td><td><strong>0</strong></td></tr>
 <tr><td><code>0x00018000</code></td><td>00000000000000011 · 000000000 · 000000</td><td>0x03</td><td><strong>0</strong></td></tr>
 </table>
-<p class="dap-an">✅ Đáp án: the two addresses differ by 0x8000 = 32768 = exactly the cache size, so their <em>line</em> fields are identical (both 0) while their <em>tags</em> differ (0x02 versus 0x03). Alternating between them produces a miss <strong>every single access</strong>, on a cache that has 511 empty lines. Verified with python3 by splitting each address and rebuilding it from (tag, line, offset).</p>
+<p class="dap-an">✅ Answer: the two addresses differ by 0x8000 = 32768 = exactly the cache size, so their <em>line</em> fields are identical (both 0) while their <em>tags</em> differ (0x02 versus 0x03). Alternating between them produces a miss <strong>every single access</strong>, on a cache that has 511 empty lines. Verified with python3 by splitting each address and rebuilding it from (tag, line, offset).</p>
 <p class="nhan">Đo THẬT bằng C · Measured, not asserted</p>
 <pre>/* 24 luồng đọc, cách nhau STRIDE byte. Dữ liệu thật chỉ 24 × 4 byte. */
 for (long it = 0; it &lt; ITER; it++) {
@@ -483,7 +483,7 @@ for (long it = 0; it &lt; ITER; it++) {
 <tr><td><strong>32768 B</strong></td><td><strong>32 kB — conflicts</strong></td><td><strong>3.24–3.59 ns</strong></td></tr>
 <tr><td>32832 B</td><td>32768 + 64 B of padding</td><td>1.64–1.66 ns</td></tr>
 </table>
-<p class="dap-an">✅ Đáp án: adding <strong>64 bytes of padding</strong> — nothing else changed, same data, same number of reads — makes the loop <strong>2.1× faster</strong>. The working set is under 2 kB and fits in any cache; the only thing that hurt was that the addresses shared an index field.</p>
+<p class="dap-an">✅ Answer: adding <strong>64 bytes of padding</strong> — nothing else changed, same data, same number of reads — makes the loop <strong>2.1× faster</strong>. The working set is under 2 kB and fits in any cache; the only thing that hurt was that the addresses shared an index field.</p>
 <p class="pitfall">⚠️ Exam trap: "a miss happens because the cache is full". Not necessarily. A <em>conflict</em> miss happens because the one line you are allowed to use is occupied, no matter how much of the rest of the cache is idle. Direct mapping is the only organization where this can happen with a single competing block.</p>`,
         `<p class="y-chinh">🎯 Hai bức hình định nghĩa hai đầu mút. Ở <strong>(a) Direct mapping</strong>, các mũi tên SONG SONG: <em>m</em> khối đầu tiên của bộ nhớ chính (bằng đúng kích thước cache) đi thẳng sang các dòng L<sub>0</sub> … L<sub>m−1</sub>. Ở <strong>(b) Associative mapping</strong>, mũi tên XOÈ RA: một khối bộ nhớ chính chỉ vào MỌI dòng cùng lúc.</p>
 <ul>
@@ -526,7 +526,7 @@ for (long it = 0; it &lt; ITER; it++) {
 <tr><td><strong>Line number</strong></td><td><code>r</code> bits</td><td>Indexes the line array — the green highlighted row in the figure. <strong>One</strong> line is read, never several</td></tr>
 <tr><td><strong>Offset</strong></td><td><code>w</code> bits</td><td>Feeds the <strong>Select</strong> unit, picking the requested word out of the block → <em>Data to CPU</em></td></tr>
 </table>
-<p class="nhan">Ba công thức phải thuộc · The three formulas</p>
+<p class="nhan">The three formulas</p>
 <table>
 <tr><th>Field</th><th>Formula</th><th>Read it as</th></tr>
 <tr><td>Offset (Word) = <em>w</em></td><td><code>w = log<sub>2</sub>(block size in BYTES)</code></td><td>How many bytes must I be able to point at inside one block?</td></tr>
@@ -538,7 +538,7 @@ for (long it = 0; it &lt; ITER; it++) {
 <li><strong>Why only ONE comparator appears in the figure.</strong> Because the Line field has already chosen the single line where this block is allowed to live. Compare Figure 5.10 (slide 18), where every line needs its own comparator, and the cost difference becomes visual.</li>
 <li><strong>Note Stallings' symbols.</strong> He uses <em>s</em> for the number of bits identifying a <strong>block</strong> (so address = s + w bits) and <em>r</em> for the line bits, making the tag <em>s − r</em>. It is the same partition, just named from the block's point of view.</li>
 </ul>
-<p class="nhan">Bài tập 1 · Worked problem 1</p>
+<p class="nhan">Worked problem 1</p>
 <p><em>24-bit address · 4-byte blocks · 16 kB direct-mapped cache. Split the address <code>0xAB1234</code>.</em></p>
 <table>
 <tr><th>Step</th><th>Working</th><th>Result</th></tr>
@@ -548,8 +548,8 @@ for (long it = 0; it &lt; ITER; it++) {
 <tr><td>4. Binary</td><td colspan="2"><code>0xAB1234</code> = <code>1010 1011 0001 0010 0011 0100</code></td></tr>
 <tr><td>5. Split 10 · 12 · 2</td><td colspan="2"><code>1010101100</code> | <code>010010001101</code> | <code>00</code></td></tr>
 </table>
-<p class="dap-an">✅ Đáp án: <strong>Tag = 1010101100<sub>2</sub> = 0x2AC = 684 · Line = 010010001101<sub>2</sub> = 0x48D = 1165 · Offset = 0</strong>. The address lands in line 1165 of 4096, and the block it belongs to spans <code>0xAB1234</code>–<code>0xAB1237</code>. Checked with python3, including rebuilding <code>(684 &lt;&lt; 14) | (1165 &lt;&lt; 2) | 0 = 0xAB1234</code>.</p>
-<p class="nhan">Bài tập 2 · Worked problem 2</p>
+<p class="dap-an">✅ Answer: <strong>Tag = 1010101100<sub>2</sub> = 0x2AC = 684 · Line = 010010001101<sub>2</sub> = 0x48D = 1165 · Offset = 0</strong>. The address lands in line 1165 of 4096, and the block it belongs to spans <code>0xAB1234</code>–<code>0xAB1237</code>. Checked with python3, including rebuilding <code>(684 &lt;&lt; 14) | (1165 &lt;&lt; 2) | 0 = 0xAB1234</code>.</p>
+<p class="nhan">Worked problem 2</p>
 <p><em>32-bit address · 64-byte blocks · 32 kB direct-mapped cache. Split <code>0xDEADBEEF</code>.</em></p>
 <table>
 <tr><th>Step</th><th>Working</th><th>Result</th></tr>
@@ -559,7 +559,7 @@ for (long it = 0; it &lt; ITER; it++) {
 <tr><td>4. Binary</td><td colspan="2"><code>1101 1110 1010 1101 1011 1110 1110 1111</code></td></tr>
 <tr><td>5. Split 17 · 9 · 6</td><td colspan="2"><code>11011110101011011</code> | <code>011111011</code> | <code>101111</code></td></tr>
 </table>
-<p class="dap-an">✅ Đáp án: <strong>Tag = 0x1BD5B = 114011 · Line = 011111011<sub>2</sub> = 0xFB = 251 · Offset = 101111<sub>2</sub> = 47</strong>. So the byte lives at offset 47 inside the block that occupies <code>0xDEADBEC0</code>–<code>0xDEADBEFF</code>, and that block is only ever allowed in line 251. Verified by rebuilding the address from the three fields.</p>
+<p class="dap-an">✅ Answer: <strong>Tag = 0x1BD5B = 114011 · Line = 011111011<sub>2</sub> = 0xFB = 251 · Offset = 101111<sub>2</sub> = 47</strong>. So the byte lives at offset 47 inside the block that occupies <code>0xDEADBEC0</code>–<code>0xDEADBEFF</code>, and that block is only ever allowed in line 251. Verified by rebuilding the address from the three fields.</p>
 <p class="pitfall">⚠️ The two most common ways to lose these marks: (1) using the <strong>whole cache size</strong> instead of the <strong>number of lines</strong> for <code>r</code> — always divide by the block size first; (2) taking the tag from the <em>low</em> end. The tag is the <strong>high-order</strong> bits, always.</p>`,
         `<p class="y-chinh">🎯 <strong>ĐÂY LÀ SLIDE ĐI THI.</strong> Địa chỉ từ CPU được vẽ tách thành ba trường — <code>Tag (s − r bit) | Line number (r bit) | Offset (w bit)</code> — và phần cứng bên dưới cho thấy chính xác mỗi trường làm gì: trường Line <em>CHỌN</em> một dòng, trường Tag được <em>ĐEM SO</em>, trường Offset <em>CHỌN MỘT BYTE</em> bên trong khối.</p>
 <table>
@@ -605,7 +605,7 @@ for (long it = 0; it &lt; ITER; it++) {
 <p class="pitfall">⚠️ Hai cách mất điểm phổ biến nhất: (1) lấy <strong>TOÀN BỘ kích thước cache</strong> thay vì <strong>SỐ DÒNG</strong> để tính <code>r</code> — luôn chia cho kích thước khối trước đã; (2) lấy tag từ đầu THẤP. Tag luôn là các bit <strong>CAO NHẤT</strong>, không có ngoại lệ.</p>`],
       [15, 'Figure 5.8 — Direct Mapping Example (16 MB memory, 4-byte blocks, 16K-line cache)',
         `<p class="y-chinh">🎯 The textbook's own worked example, and the template for every exam question of this type. Its parameters are printed at the bottom of the figure: <strong>Main memory address = Tag (8 bits) | Line (14 bits) | Word (2 bits)</strong>, over a <strong>16 MByte main memory</strong> and a <strong>16 K-line cache</strong> whose data field is 32 bits wide.</p>
-<p class="nhan">Đọc ra tham số từ hình · Recovering the parameters</p>
+<p class="nhan">Recovering the parameters</p>
 <table>
 <tr><th>Given on the figure</th><th>Derivation</th><th>Value</th></tr>
 <tr><td>16 MB main memory</td><td>2<sup>24</sup> bytes</td><td><strong>24-bit address</strong> (8 + 14 + 2 ✓)</td></tr>
@@ -614,7 +614,7 @@ for (long it = 0; it &lt; ITER; it++) {
 <tr><td>Cache data capacity</td><td>16384 × 4 B</td><td><strong>64 kB</strong></td></tr>
 <tr><td>Blocks in main memory</td><td>2<sup>24</sup> ÷ 4</td><td><strong>4 194 304</strong> — i.e. 256 blocks per line, and 2<sup>8</sup> = 256 ✓ matches the 8-bit tag</td></tr>
 </table>
-<p class="nhan">Kiểm từng địa chỉ trên hình · Every address on the figure, checked</p>
+<p class="nhan">Every address on the figure, checked</p>
 <table>
 <tr><th>Address (binary on the slide)</th><th>Hex</th><th>Tag</th><th>Line</th><th>Word</th><th>Data on the slide</th></tr>
 <tr><td>0000 0000 0000 0000 0000 0000</td><td>0x000000</td><td>00</td><td>0000</td><td>00</td><td>13579246</td></tr>
@@ -625,13 +625,13 @@ for (long it = 0; it &lt; ITER; it++) {
 <tr><td>1111 1111 1111 1111 1111 1000</td><td>0xFFFFF8</td><td>FF</td><td>3FFE</td><td>00</td><td>11223344</td></tr>
 <tr><td>1111 1111 1111 1111 1111 1100</td><td>0xFFFFFC</td><td>FF</td><td>3FFF</td><td>00</td><td>24682468</td></tr>
 </table>
-<p class="dap-an">✅ Đáp án: every line number and tag printed on the slide is correct. Checked with python3 by splitting each address into 8/14/2 and rebuilding it as <code>(tag &lt;&lt; 16) | (line &lt;&lt; 2) | word</code>. The cache snapshot on the right is consistent too: line 0000 holds tag <strong>00</strong> (data 13579246), line 0001 holds tag <strong>16</strong>, line 0CE7 holds tag <strong>16</strong>, line 3FFE holds tag <strong>FF</strong>, line 3FFF holds tag <strong>16</strong>.</p>
-<p class="nhan">Chỗ hay nhất của hình — hai khối đá nhau · The collision hidden in the figure</p>
+<p class="dap-an">✅ Answer: every line number and tag printed on the slide is correct. Checked with python3 by splitting each address into 8/14/2 and rebuilding it as <code>(tag &lt;&lt; 16) | (line &lt;&lt; 2) | word</code>. The cache snapshot on the right is consistent too: line 0000 holds tag <strong>00</strong> (data 13579246), line 0001 holds tag <strong>16</strong>, line 0CE7 holds tag <strong>16</strong>, line 3FFE holds tag <strong>FF</strong>, line 3FFF holds tag <strong>16</strong>.</p>
+<p class="nhan">The collision hidden in the figure</p>
 <ul>
 <li><strong>0x000000 and 0x160000 both have line = 0000.</strong> The figure shows line 0 currently holding tag <strong>00</strong>, so the block at 0x160000 (data 77777777) is <em>not</em> in the cache even though its data is drawn right there in main memory. The two addresses differ by 0x160000 = 1 441 792 = <strong>22 × 64 kB</strong> — an exact multiple of the cache size, which is exactly the thrashing condition from slide 13.</li>
 <li><strong>0x16FFFC and 0xFFFFFC both have line = 3FFF.</strong> The cache is currently holding tag 16 there, so 0xFFFFFC (24682468) would miss. Same story, at the other end of memory.</li>
 </ul>
-<p class="nhan">Bài tập 3 — số nhỏ, làm nhẩm được · Small numbers, do it in your head</p>
+<p class="nhan">Small numbers, do it in your head</p>
 <p><em>16-bit address · 8-byte blocks · 2 kB direct-mapped cache. Split <code>0x5A7C</code>.</em></p>
 <table>
 <tr><th>Step</th><th>Working</th><th>Result</th></tr>
@@ -641,8 +641,8 @@ for (long it = 0; it &lt; ITER; it++) {
 <tr><td>Binary</td><td colspan="2"><code>0x5A7C</code> = <code>0101 1010 0111 1100</code></td></tr>
 <tr><td>Split 5 · 8 · 3</td><td colspan="2"><code>01011</code> | <code>01001111</code> | <code>100</code></td></tr>
 </table>
-<p class="dap-an">✅ Đáp án: <strong>Tag = 01011<sub>2</sub> = 11 = 0x0B · Line = 01001111<sub>2</sub> = 79 = 0x4F · Offset = 4</strong>. The byte is the 5th byte (index 4) of the block spanning <code>0x5A78</code>–<code>0x5A7F</code>, and that block may only sit in line 79 of 256. Rebuilt as <code>(11 &lt;&lt; 11) | (79 &lt;&lt; 3) | 4 = 0x5A7C</code> ✓.</p>
-<p class="nhan">Bài tập 4 · Worked problem 4</p>
+<p class="dap-an">✅ Answer: <strong>Tag = 01011<sub>2</sub> = 11 = 0x0B · Line = 01001111<sub>2</sub> = 79 = 0x4F · Offset = 4</strong>. The byte is the 5th byte (index 4) of the block spanning <code>0x5A78</code>–<code>0x5A7F</code>, and that block may only sit in line 79 of 256. Rebuilt as <code>(11 &lt;&lt; 11) | (79 &lt;&lt; 3) | 4 = 0x5A7C</code> ✓.</p>
+<p class="nhan">Worked problem 4</p>
 <p><em>32-bit address · 16-byte blocks · 8 kB direct-mapped cache. Split <code>0x00C0FFEE</code>.</em></p>
 <table>
 <tr><th>Step</th><th>Working</th><th>Result</th></tr>
@@ -652,8 +652,8 @@ for (long it = 0; it &lt; ITER; it++) {
 <tr><td>Binary</td><td colspan="2"><code>0000 0000 1100 0000 1111 1111 1110 1110</code></td></tr>
 <tr><td>Split 19 · 9 · 4</td><td colspan="2"><code>0000000011000000111</code> | <code>111111110</code> | <code>1110</code></td></tr>
 </table>
-<p class="dap-an">✅ Đáp án: <strong>Tag = 0x607 = 1543 · Line = 111111110<sub>2</sub> = 0x1FE = 510 · Offset = 1110<sub>2</sub> = 14</strong>. Block range <code>0x00C0FFE0</code>–<code>0x00C0FFEF</code>, line 510 of 512. Verified by rebuilding.</p>
-<p class="nhan">Bài NGƯỢC — cho dòng và tag, dựng lại dải địa chỉ · The reverse question</p>
+<p class="dap-an">✅ Answer: <strong>Tag = 0x607 = 1543 · Line = 111111110<sub>2</sub> = 0x1FE = 510 · Offset = 1110<sub>2</sub> = 14</strong>. Block range <code>0x00C0FFE0</code>–<code>0x00C0FFEF</code>, line 510 of 512. Verified by rebuilding.</p>
+<p class="nhan">The reverse question</p>
 <p><em>32-bit address · 64-byte blocks · 32 kB direct-mapped cache (so w = 6, r = 9, tag = 17). A cache line numbered <code>0x1A3</code> currently stores tag <code>0x0C5</code>. Which addresses does it hold?</em></p>
 <table>
 <tr><th>Step</th><th>Working</th></tr>
@@ -661,7 +661,7 @@ for (long it = 0; it &lt; ITER; it++) {
 <tr><td>2. Put the line back in the next 9 bits</td><td>0x1A3 = 419, shift left by 6 → 419 × 64 = 26 816</td></tr>
 <tr><td>3. Offset runs 0 … 63</td><td>base = 6 455 296 + 26 816 = 6 482 112 = <code>0x0062E8C0</code></td></tr>
 </table>
-<p class="dap-an">✅ Đáp án: the line holds the 64 bytes from <strong><code>0x0062E8C0</code> to <code>0x0062E8FF</code></strong>. Checked both ways with python3: splitting <code>0x0062E8C0</code> back into 17/9/6 gives tag 0x0C5, line 0x1A3, offset 0 ✓.</p>
+<p class="dap-an">✅ Answer: the line holds the 64 bytes from <strong><code>0x0062E8C0</code> to <code>0x0062E8FF</code></strong>. Checked both ways with python3: splitting <code>0x0062E8C0</code> back into 17/9/6 gives tag 0x0C5, line 0x1A3, offset 0 ✓.</p>
 <p class="meo">💡 The reverse question is just the forward one run backwards: <code>address = (tag &lt;&lt; (r + w)) | (line &lt;&lt; w) | offset</code>. Write that one line on your formula card and both directions are covered.</p>
 <p class="pitfall">⚠️ Note the figure's caption: "Memory address values are in <strong>binary</strong> representation; other values are in <strong>hexadecimal</strong>." Mixing the two bases while reading this figure is the classic way to get a wrong tag — the left column already gives you the tag in hex, so use it to check your binary work.</p>`,
         `<p class="y-chinh">🎯 Ví dụ giải mẫu của chính giáo trình, và là khuôn cho mọi câu thi dạng này. Tham số in ngay dưới hình: <strong>Địa chỉ bộ nhớ chính = Tag (8 bit) | Line (14 bit) | Word (2 bit)</strong>, trên một <strong>bộ nhớ chính 16 MByte</strong> và một <strong>cache 16 K dòng</strong> có trường dữ liệu rộng 32 bit.</p>
@@ -733,7 +733,7 @@ for (long it = 0; it &lt; ITER; it++) {
 <li><strong>What it returns.</strong> "If the content is found, the CAM returns the <strong>address where the match is found</strong> and, in some architectures, also returns the associated data word."</li>
 <li><strong>The headline number.</strong> "This process takes only <strong>one clock cycle</strong>." A linear search through m lines would take m cycles; the CAM does it in one, at the price of area and power.</li>
 </ul>
-<p class="nhan">Vì sao mục này nằm đúng chỗ này · Why this slide sits here</p>
+<p class="nhan">Why this slide sits here</p>
 <table>
 <tr><th>Mapping</th><th>What must be compared</th><th>Memory technology needed</th></tr>
 <tr><td>Direct</td><td>1 tag</td><td>Plain SRAM + one comparator</td></tr>
@@ -858,7 +858,7 @@ for (long it = 0; it &lt; ITER; it++) {
 <tr><td>Where a block may sit</td><td>Exactly one line</td><td><strong>Any of the 16384 lines</strong></td></tr>
 <tr><td>Tag of address 0x16339C</td><td>16 (line 0CE7)</td><td><strong>058CE7</strong></td></tr>
 </table>
-<p class="nhan">Cách tính tag kết hợp · How the associative tag is computed</p>
+<p class="nhan">How the associative tag is computed</p>
 <p>With no line field, the tag is simply <strong>the address with the word bits removed</strong> — i.e. the block number: <code>tag = address &gt;&gt; w</code>. Checked with python3 against every value printed on the slide:</p>
 <table>
 <tr><th>Address</th><th>address &gt;&gt; 2</th><th>Tag printed on the slide</th><th>Data</th></tr>
@@ -868,8 +868,8 @@ for (long it = 0; it &lt; ITER; it++) {
 <tr><td>0xFFFFF8</td><td>0x3FFFFE</td><td>3FFFFE</td><td>11223344</td></tr>
 <tr><td>0xFFFFFC</td><td>0x3FFFFF</td><td>3FFFFF</td><td>24682468</td></tr>
 </table>
-<p class="dap-an">✅ Đáp án: all five tags on the slide are correct, and the relationship is exactly <code>tag = address ÷ 4</code> because the block size is 4 bytes. Sanity check on the width: 22 bits gives 2<sup>22</sup> = 4 194 304 distinct tags, which is precisely the number of 4-byte blocks in a 16 MB memory — so the tag identifies the block <em>uniquely</em>, with nothing left over. That is the definition of a fully associative tag.</p>
-<p class="nhan">Điều hình này chứng minh mà Figure 5.8 không làm được · What this figure proves</p>
+<p class="dap-an">✅ Answer: all five tags on the slide are correct, and the relationship is exactly <code>tag = address ÷ 4</code> because the block size is 4 bytes. Sanity check on the width: 22 bits gives 2<sup>22</sup> = 4 194 304 distinct tags, which is precisely the number of 4-byte blocks in a 16 MB memory — so the tag identifies the block <em>uniquely</em>, with nothing left over. That is the definition of a fully associative tag.</p>
+<p class="nhan">What this figure proves</p>
 <ul>
 <li><strong>Look at the cache snapshot on the right.</strong> Line 0000 holds tag 3FFFFE, line 0001 holds tag 058CE7, line 3FFD holds 3FFFFD, line 3FFE holds 000000, line 3FFF holds 3FFFFF. The tags are in no particular order — because there <em>is</em> no order. A block went wherever there was room.</li>
 <li><strong>Compare that with Figure 5.8, where line 0CE7 could only ever hold a block whose line field was 0CE7.</strong> Here the block with tag 058CE7 sits in line 0001 and would have been equally happy in line 9999.</li>
@@ -916,7 +916,7 @@ for (long it = 0; it &lt; ITER; it++) {
 <li><strong>Why k = 2 already buys most of the benefit.</strong> Direct mapping fails when <em>two</em> hot blocks share an index — the commonest case by far. A 2-way set holds both. Going 4-way and 8-way keeps helping, but with sharply diminishing returns, which is why Figure 5.15 (slide 24) plots hit ratio against associativity and the curves converge.</li>
 <li><strong>The two endpoints are special cases, and saying so is worth marks.</strong> <code>k = 1</code> → v = m sets of one line → <strong>direct mapping</strong>. <code>v = 1</code> → one set of m lines → <strong>fully associative</strong>. Set associative is the general case containing both.</li>
 </ul>
-<p class="dap-an">✅ Đáp án — re-run the thrashing test from slide 13 mentally under 2-way associativity: addresses 0x00010000 and 0x00018000 still land in the same set, but the set now has two lines, so both blocks stay resident and the alternating loop hits every time instead of missing every time. One extra comparator removed a 2.1× slowdown — which is precisely the trade this slide is selling.</p>
+<p class="dap-an">✅ Answer — re-run the thrashing test from slide 13 mentally under 2-way associativity: addresses 0x00010000 and 0x00018000 still land in the same set, but the set now has two lines, so both blocks stay resident and the alternating loop hits every time instead of missing every time. One extra comparator removed a 2.1× slowdown — which is precisely the trade this slide is selling.</p>
 <p class="pitfall">⚠️ Terminology trap. "<strong>k-way</strong>" counts the lines <em>per set</em>, not the number of sets. A 4-way 32 kB cache with 64-byte lines has 512 lines and <strong>128 sets</strong>, not 4 sets. Get that backwards and every bit count in the question comes out wrong.</p>`,
         `<p class="y-chinh">🎯 Slide phát biểu nó như một phi vụ đổi chác: "<strong>một thoả hiệp phát huy điểm mạnh của cả cách trực tiếp lẫn cách kết hợp trong khi giảm bớt nhược điểm của cả hai</strong>". Giữ lại phép đánh chỉ số rẻ tiền của ánh xạ trực tiếp, nhưng cho một khối được chọn giữa dăm ba dòng thay vì đúng một dòng.</p>
 <ul>

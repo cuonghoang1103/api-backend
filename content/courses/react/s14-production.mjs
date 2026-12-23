@@ -1548,7 +1548,7 @@ const CAU_PV = [
    '/courses/react/learn?lessonSlug=rx-14-3-build-deploy', 'Bài 10.4 · 14.3'],
 ];
 const cauPv = (en) => CAU_PV.map(([qEn, aEn, qVi, aVi, href, bai], i) =>
-  '<details><summary>' + (i + 1) + '. ' + (en ? qEn : qVi) + '</summary><p>' + H(en ? aEn : aVi) + '</p><p><em>' + (en ? 'Review: ' : 'Ôn lại: ') + '<a href="' + href + '">' + bai + '</a></em></p></details>').join('\n');
+  '<details><summary>' + (i + 1) + '. ' + (en ? qEn : qVi) + '</summary><p>' + H(en ? aEn : aVi) + '</p><p><em>' + (en ? 'Review: ' : 'Ôn lại: ') + '<a href="' + href + '">' + (en ? bai.replace('Bài', bai.includes('·') ? 'Lessons' : 'Lesson') : bai) + '</a></em></p></details>').join('\n');
 
 const L4 = {
     title: '14.4 — Production checklist, middle-level interview checklist, 15 questions|||14.4 — Checklist production, checklist phỏng vấn middle và 15 câu kèm ý trả lời',

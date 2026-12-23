@@ -4,7 +4,7 @@
  * còn đăng nhập được bằng khoá, lần 2 26/26 sau PermitRootLogin no), bảng năng lực cả khoá, việc mở rộng tiếp theo,
  * nơi tìm lời giải mẫu, và gợi ý bảo vệ dự án (đồ án SWP391 / phỏng vấn OJT).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const CP1 = `$ NODE_EXTRA_CA_CERTS=/usr/local/share/ca-certificates/pebble-root.crt node scripts/checkpoint-11.mjs --mien chiase.test --ssh deployer@chiase.test
 == 1. Từ chỗ người dùng đứng (https://chiase.test)
@@ -145,19 +145,19 @@ const sl = tren(
 
 
 const NGUON = [
-  nguon('🧰', 'Node.js — tls.connect / getPeerCertificate (đọc hạn chứng chỉ)', 'nodejs.org', 'https://nodejs.org/api/tls.html#tlssocketgetpeercertificatedetailed'),
+  nguon('🧰', 'Node.js — tls.connect / getPeerCertificate (reading certificate expiry)|||Node.js — tls.connect / getPeerCertificate (đọc hạn chứng chỉ)', 'nodejs.org', 'https://nodejs.org/api/tls.html#tlssocketgetpeercertificatedetailed'),
   nguon('🔐', 'Node.js — NODE_EXTRA_CA_CERTS', 'nodejs.org', 'https://nodejs.org/api/cli.html#node_extra_ca_certsfile'),
-  nguon('📘', 'GitHub Docs — Managing environments for deployment (người duyệt trước khi deploy)', 'docs.github.com', 'https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment'),
+  nguon('📘', 'GitHub Docs — Managing environments for deployment (approvers before a deploy)|||GitHub Docs — Managing environments for deployment (người duyệt trước khi deploy)', 'docs.github.com', 'https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment'),
 ].join('\n');
 
 const THE = [
-  lienKet({ khoa: 'deploy-vps', bai: 'deploy-13-3-github-actions-deploy', title: 'Deploy VPS 13.3 — Deploy từ GitHub Actions qua SSH: một khoá, một lệnh', sub: 'Bước tiếp theo tự nhiên của deploy.sh.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'github-actions', bai: 'ga-9-4-moi-truong', title: 'GitHub Actions 9.4 — Environment, và CON NGƯỜI như một biện pháp kiểm soát', sub: 'Người duyệt trước khi production đổi.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'deploy-vps', bai: 'deploy-9-5-cua-truoc', title: 'Deploy VPS 9.5 — Kiểm từ CHỖ NGƯỜI DÙNG ĐỨNG', sub: 'Biến phần 1 của checkpoint thành giám sát mỗi phút.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'deploy-vps', bai: 'deploy-14-1-staging-preview', title: 'Deploy VPS 14.1 — Dev, staging và production: một ảnh, nhiều cấu hình', sub: 'Thêm môi trường staging cho ChiaSe.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'deploy-vps', bai: 'deploy-15-4-ra-mat-tuan-dau', title: 'Deploy VPS 15.4 — Ra mắt và tuần đầu: runbook một trang', sub: 'Viết runbook cho ChiaSe theo mẫu này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nginx', bai: 'nginx-9-5-deploy-khong-rot-request', title: 'Nginx 9.5 — Deploy mà không rớt một request nào', sub: 'Xoá chín giây 502 của bài 11.3.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-16-4-van-hanh-su-co', title: 'Docker 16.4 — Tuần đầu trên production: sao lưu, log và tám sự cố', sub: 'Tám sự cố để luyện tay trên ChiaSe.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'deploy-vps', bai: 'deploy-13-3-github-actions-deploy', title: 'Deploy VPS 13.3 — Deploying from GitHub Actions over SSH: one key, one command, one deploy at a time|||Deploy VPS 13.3 — Deploy từ GitHub Actions qua SSH: một khoá, một lệnh', sub: 'The natural next step after deploy.sh.|||Bước tiếp theo tự nhiên của deploy.sh.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'github-actions', bai: 'ga-9-4-moi-truong', title: 'GitHub Actions 9.4 — Environments, and the human as a control|||GitHub Actions 9.4 — Environment, và CON NGƯỜI như một biện pháp kiểm soát', sub: 'Approvers before production changes.|||Người duyệt trước khi production đổi.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'deploy-vps', bai: 'deploy-9-5-cua-truoc', title: 'Deploy VPS 9.5 — Checking from where the user stands|||Deploy VPS 9.5 — Kiểm từ CHỖ NGƯỜI DÙNG ĐỨNG', sub: 'Turning part 1 of the checkpoint into monitoring every minute.|||Biến phần 1 của checkpoint thành giám sát mỗi phút.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'deploy-vps', bai: 'deploy-14-1-staging-preview', title: 'Deploy VPS 14.1 — Dev, staging and production: one image, many configs, and feature flags|||Deploy VPS 14.1 — Dev, staging và production: một ảnh, nhiều cấu hình', sub: 'Adding a staging environment for ChiaSe.|||Thêm môi trường staging cho ChiaSe.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'deploy-vps', bai: 'deploy-15-4-ra-mat-tuan-dau', title: 'Deploy VPS 15.4 — Launch and the first week: a one-page runbook and eight classic incidents, rebuilt|||Deploy VPS 15.4 — Ra mắt và tuần đầu: runbook một trang', sub: 'Writing a runbook for ChiaSe from this template.|||Viết runbook cho ChiaSe theo mẫu này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nginx', bai: 'nginx-9-5-deploy-khong-rot-request', title: 'Nginx 9.5 — Deploying without dropping a request|||Nginx 9.5 — Deploy mà không rớt một request nào', sub: 'Removing the nine seconds of 502 from lesson 11.3.|||Xoá chín giây 502 của bài 11.3.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-16-4-van-hanh-su-co', title: 'Docker 16.4 — The first week in production: backups, logs and eight classic incidents|||Docker 16.4 — Tuần đầu trên production: sao lưu, log và tám sự cố', sub: 'Eight incidents to practise on ChiaSe.|||Tám sự cố để luyện tay trên ChiaSe.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -276,8 +276,8 @@ ${spring(true, 'The Spring Boot course ends with its own capstone (LabFlow) buil
 <li>Next: monitoring from outside, deploy from CI with approval, logs off the container.</li>
 <li>Defend with one demo, one diagram, one number, one bug you caught.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'en')}
+${ve(THE, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 11 · Tổng kết</span>
@@ -388,8 +388,8 @@ ${spring(false, 'Khoá Spring Boot kết thúc bằng dự án cuối khoá riê
 <li>Tiếp theo: giám sát từ bên ngoài, deploy từ CI có người duyệt, log ra khỏi container.</li>
 <li>Bảo vệ bằng một demo, một sơ đồ, một con số, một con bọ bạn đã bắt.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'vi')}
+${ve(THE, 'vi')}
 </div>
 `,
 };

@@ -5,18 +5,18 @@
  * get()/resolve() với scope REQUEST, compile() chưa gọi onModuleInit, useValue thiếu hàm ⇒ TypeError), mock-noi-doi.spec ('CANCELED':
  * mock xanh, DB thật đỏ), bt.spec (setStatus 4 xanh). Chạy: lab/c8/o.sh 81-… vitest.thu.config.ts b81/…
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'testing', bai: 'tst-3-1-phan-loai', title: 'Testing 3.1 — Stub, mock, spy, fake', sub: 'Bốn loại "đồ giả" là gì — bài này dùng chúng trong TestingModule mà không giảng lại.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-3-3-qua-da', title: 'Testing 3.3 — Khi mock làm test vô giá trị', sub: 'Một lỗi cài sẵn, một thay đổi vô hại: thước đo để biết mình mock quá tay.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-2-2-provider', title: 'NestJS 2.2 — Sáu kiểu provider', sub: 'useValue/useClass/useFactory — đúng những thứ overrideProvider dùng lại.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-3-1-phan-loai', title: 'Testing 3.1 — Stub, mock, spy, fake', sub: 'What the four kinds of "fakes" are; this lesson uses them in TestingModule without explaining them again.|||Bốn loại "đồ giả" là gì — bài này dùng chúng trong TestingModule mà không giảng lại.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-3-3-qua-da', title: 'Testing 3.3 — When mocks make tests worthless: one planted bug, one harmless change|||Testing 3.3 — Khi mock làm test vô giá trị', sub: 'One planted bug, one harmless change: a gauge for whether you mock too much.|||Một lỗi cài sẵn, một thay đổi vô hại: thước đo để biết mình mock quá tay.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-2-2-provider', title: 'NestJS 2.2 — Providers in depth: useClass, useValue, useFactory, useExisting, tokens and @Inject|||NestJS 2.2 — Sáu kiểu provider', sub: 'useValue/useClass/useFactory: exactly what overrideProvider reuses.|||useValue/useClass/useFactory — đúng những thứ overrideProvider dùng lại.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS docs — Testing', 'Test.createTestingModule, overrideProvider, useMocker, resolve() cho provider có scope.', 'https://docs.nestjs.com/fundamentals/testing'),
+  nguon('📘', 'NestJS docs — Testing', 'Test.createTestingModule, overrideProvider, useMocker, resolve() for scoped providers.|||Test.createTestingModule, overrideProvider, useMocker, resolve() cho provider có scope.', 'https://docs.nestjs.com/fundamentals/testing'),
   nguon('📘', 'Vitest — Mocking', 'vi.fn, mockResolvedValue, vi.mocked, resetAllMocks.', 'https://vitest.dev/guide/mocking'),
 ].join('\n');
 const MA_DONVI = "// b81/don-vi.spec.ts — BookingsService KHÔNG cần PostgreSQL: thay PrismaService và Clock\nimport { Test } from '@nestjs/testing';\nimport { BookingsService } from '../../bookings/bookings.service.js';\nimport { PrismaService } from '../../prisma/prisma.service.js';\nimport { Clock } from '../../common/clock.module.js';\n\nconst AN = { id: 4, role: 'STUDENT', studentCode: 'SE170001' } as const;\nconst PHONG = { id: 1, code: 'AL-201', building: 'Alpha', capacity: 30, managerId: 2 };\nconst gio = (h: string) => `2026-12-01T${h}:00+07:00`;\nconst dongHo = { now: () => new Date(gio('08:00')) };\n\n// —— cách 1: new trực tiếp\ndescribe('cách 1 — new BookingsService(fake, clock)', () => {\n  it('quá sức chứa ⇒ 400, không ghi gì', async () => {\n    const db = { room: { findUnique: vi.fn().mockResolvedValue(PHONG) }, booking: { create: vi.fn() } };\n    const svc = new BookingsService(db as unknown as PrismaService, dongHo);\n    await expect(svc.create({ roomId: 1, start: gio('09:00'), end: gio('10:00'), attendees: 31 }, AN)).rejects.toThrow('chỉ chứa 30');\n    expect(db.booking.create).not.toHaveBeenCalled();\n  });\n});\n\n// —— cách 2: TestingModule + overrideProvider\ndescribe('cách 2 — Test.createTestingModule', () => {\n  let svc: BookingsService;\n  const db = { room: { findUnique: vi.fn() }, booking: { create: vi.fn() } };\n  beforeEach(async () => {\n    vi.resetAllMocks();\n    const m = await Test.createTestingModule({\n      providers: [BookingsService, { provide: PrismaService, useValue: db }, { provide: Clock, useValue: dongHo }],\n    }).compile();\n    svc = m.get(BookingsService);\n  });\n  it('phòng không có ⇒ ROOM_NOT_FOUND', async () => {\n    db.room.findUnique.mockResolvedValue(null);\n    await expect(svc.create({ roomId: 9, start: gio('09:00'), end: gio('10:00'), attendees: 3 }, AN)).rejects.toMatchObject({ status: 404, errorCode: 'ROOM_NOT_FOUND' });\n  });\n  it('chủ lịch lấy từ người đăng nhập', async () => {\n    db.room.findUnique.mockResolvedValue(PHONG);\n    db.booking.create.mockImplementation(async ({ data }) => ({ id: 1, ...data }));\n    await svc.create({ roomId: 1, start: gio('09:00'), end: gio('10:00'), attendees: 3 }, AN);\n    expect(db.booking.create).toHaveBeenCalledWith({ data: expect.objectContaining({ userId: 4, studentId: 'SE170001', createdBy: 'user:4' }) });\n  });\n  it('DB báo 23P01 ⇒ 409 BOOKING_CONFLICT', async () => {\n    db.room.findUnique.mockResolvedValue(PHONG);\n    db.booking.create.mockRejectedValue({ cause: { originalCode: '23P01' } });\n    await expect(svc.create({ roomId: 1, start: gio('09:00'), end: gio('10:00'), attendees: 3 }, AN)).rejects.toMatchObject({ status: 409, errorCode: 'BOOKING_CONFLICT' });\n  });\n});";
@@ -112,8 +112,8 @@ export default {
 <li>Know the four traps: missing provider message, <code>useMocker</code>, <code>resolve()</code> for scoped providers, <code>init()</code> for hooks — plus untyped <code>useValue</code>.</li>
 <li>A mock cannot judge a query: one wrong letter was green with a fake and red against PostgreSQL.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -193,8 +193,8 @@ ${NGUON}
 <li>Nhớ bốn bẫy: câu báo thiếu provider, <code>useMocker</code>, <code>resolve()</code> cho provider có scope, <code>init()</code> cho hook — cộng thêm <code>useValue</code> không kiểm kiểu.</li>
 <li>Mock không phán được truy vấn: sai một chữ vẫn xanh với đồ giả và đỏ với PostgreSQL.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

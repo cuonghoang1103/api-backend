@@ -6,15 +6,15 @@
  * (khác Spring proxy). tx-dai.ts: gọi ngoài 6 s ⇒ P2028 ở 6.0 s, DB trống sau đó; pool 2 + hai tx 3 s ⇒ truy vấn thường chờ tới 3.0 s;
  * DB_POOL=1 + service cũ ⇒ tự chờ, P2028 sau 5 s, tổng 5.8 s, dòng NOTIFY vẫn ghi.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-7-1-hai-dang', title: 'Prisma ORM 7.1 — Hai dạng $transaction', sub: 'Mảng lệnh và hàm callback: phần nền, kể cả timeout và maxWait.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-7-2-muc-co-lap', title: 'Prisma ORM 7.2 — Mức cô lập, dựng lại tận mắt', sub: 'Read Committed, Repeatable Read, Serializable — bài này không dạy lại.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-6-5-transaction', title: 'Spring Boot 6.5 — @Transactional', sub: 'Để so: proxy, propagation và bẫy gọi nội bộ ở Spring.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'postgresql', bai: 'postgresql-11-1-giao-dich', title: 'PostgreSQL 11.1 — Giao dịch: được tất cả, hoặc không gì cả', sub: 'BEGIN/COMMIT/ROLLBACK ở tầng SQL.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-7-1-hai-dang', title: 'Prisma ORM 7.1 — Two kinds of `$transaction`|||Prisma ORM 7.1 — Hai dạng $transaction', sub: 'Arrays of commands and callback functions: the base, including timeout and maxWait.|||Mảng lệnh và hàm callback: phần nền, kể cả timeout và maxWait.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-7-2-muc-co-lap', title: 'Prisma ORM 7.2 — Isolation levels, demonstrated|||Prisma ORM 7.2 — Mức cô lập, dựng lại tận mắt', sub: 'Read Committed, Repeatable Read, Serializable: not repeated in this lesson.|||Read Committed, Repeatable Read, Serializable — bài này không dạy lại.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-6-5-transaction', title: 'Spring Boot 6.5 — @Transactional', sub: 'For comparison: proxies, propagation and the self-invocation trap in Spring.|||Để so: proxy, propagation và bẫy gọi nội bộ ở Spring.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'postgresql', bai: 'postgresql-11-1-giao-dich', title: 'PostgreSQL 11.1 — Transactions: all of it, or none of it|||PostgreSQL 11.1 — Giao dịch: được tất cả, hoặc không gì cả', sub: 'BEGIN/COMMIT/ROLLBACK at SQL level.|||BEGIN/COMMIT/ROLLBACK ở tầng SQL.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
@@ -125,7 +125,7 @@ export default {
 <li>Any service that injects <code>PrismaService</code> directly escapes the CLS transaction — and with a small pool can deadlock it.</li>
 <li>Keep transactions short: no network calls, side effects after commit.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 ${NGUON}
 </div>
 
@@ -217,7 +217,7 @@ ${NGUON}
 <li>Service nào tiêm thẳng <code>PrismaService</code> là thoát khỏi transaction CLS — và với pool nhỏ có thể làm nó tự kẹt.</li>
 <li>Giữ transaction ngắn: không gọi mạng, tác dụng bên ngoài làm sau commit.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 ${NGUON}
 </div>
 `,

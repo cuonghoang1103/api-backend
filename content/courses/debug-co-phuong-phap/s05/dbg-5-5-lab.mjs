@@ -4,7 +4,7 @@
  * Đáp án = output THẬT của tools/lab5.mjs (Chrome 150 headless + CDP) trên bản lỗi (o-lab5-loi.txt), bản sửa (o-lab5-sua.txt)
  * và đường nâng cấp service worker (o-lab5-nang-cap.txt). Đáp án nằm cuối bài, che bằng <details>.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { L_API, L_APP, L_MAIN, L_API_JS, L_SW, L_VITE, L_PKG, L_INDEX, L_CHAY, L_DUNG, L_DIFF, L_KIEM, MO } from './_ma-5.mjs';
 
 const ma = (s, lang = 'js') => `<pre><code class="language-${lang}">${s}</code></pre>`;
@@ -68,10 +68,10 @@ reload 2: Cache storage []                   ← new worker activated, deleted "
 logged in, reload: h1 "LabFlow — xin chào SE1804"</div>`;
 
 const NGUON = [
-  nguon('📋', 'Mẫu nhật ký gỡ lỗi — Lab 1.5', 'Triệu chứng → tái hiện → giả thuyết → bằng chứng → nguyên nhân → sửa → kiểm.', '/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-5-lab'),
+  nguon('📋', 'The debugging journal template — Lab 1.5|||Mẫu nhật ký gỡ lỗi — Lab 1.5', 'Symptom → reproduce → hypothesis → evidence → cause → fix → verify.|||Triệu chứng → tái hiện → giả thuyết → bằng chứng → nguyên nhân → sửa → kiểm.', '/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-5-lab'),
   nguon('🌐', 'Chrome DevTools — Network features reference', 'Initiator, Cookies tab, "show filtered out request cookies".', 'https://developer.chrome.com/docs/devtools/network/reference'),
-  nguon('⚙️', 'web.dev — Service worker lifecycle', 'install / waiting / activate, skipWaiting, clients.claim, cập nhật sw.js.', 'https://web.dev/articles/service-worker-lifecycle'),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-11-1-bug-report', title: 'Bài 11.1 — bug report người khác làm được ngay', sub: 'Viết lại 5 bug report của lab này cho chuẩn.', cta: 'Mở bài →' }),
+  nguon('⚙️', 'web.dev — Service worker lifecycle', 'install / waiting / activate, skipWaiting, clients.claim, updating sw.js.|||install / waiting / activate, skipWaiting, clients.claim, cập nhật sw.js.', 'https://web.dev/articles/service-worker-lifecycle'),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-11-1-bug-report', title: 'Lesson 11.1 — A bug report people can act on|||Bài 11.1 — bug report người khác làm được ngay', sub: 'Rewrite this lab\'s 5 bug reports to the standard.|||Viết lại 5 bug report của lab này cho chuẩn.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const BAI = (en) => `
@@ -174,7 +174,7 @@ ${BAI(true)}
 <details><summary>The fix (diff) and the run on the fixed version</summary>${ma(L_DIFF, 'diff')}${OUT_SUA}</details>
 <details><summary>BUG-505: users who already have the old worker</summary>${OUT_NANGCAP}
 <p>The first load after the deploy is still served by the old worker; the new worker installs, activates (it calls <code>skipWaiting</code> + <code>clients.claim</code>) and deletes the old cache, so the second load is clean. Tell support: "if a customer still sees the old version, one more reload fixes it; Clear site data if not".</p></details>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Lab</span>
@@ -261,7 +261,7 @@ ${BAI(false)}
 <details><summary>Bản sửa (diff) và lần chạy trên bản đã sửa</summary>${ma(L_DIFF, 'diff')}${OUT_SUA}</details>
 <details><summary>BUG-505: người dùng đã có worker cũ</summary>${OUT_NANGCAP}
 <p>Lần tải đầu tiên sau deploy vẫn do worker cũ trả lời; worker mới cài đặt, kích hoạt (nó gọi <code>skipWaiting</code> + <code>clients.claim</code>) và xoá bộ đệm cũ, nên lần tải thứ hai sạch. Dặn đội hỗ trợ: "khách còn thấy bản cũ thì tải lại thêm một lần; chưa được thì Clear site data".</p></details>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

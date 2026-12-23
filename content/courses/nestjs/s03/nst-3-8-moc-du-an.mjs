@@ -4,12 +4,12 @@
  * RoomsController dùng ParseIntPipe + @Public; BookingsService có errorCode). Output THẬT: moc3.sh trong container nst-run-* cho cả moc2 (TRƯỚC) và moc3 (SAU);
  * API_KEYS rỗng ⇒ exit 1; Vitest trên máy nhà: lần đầu 2 test cũ ĐỎ (spec cũ import AppModule ⇒ kéo guard toàn cục) ⇒ sửa spec chỉ import module cần ⇒ 6/6 xanh.
  */
-import { lienKet } from '../_chung.mjs';
+import { lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — Dự án xuyên suốt', sub: 'Đề tài, 11 mốc và thang điểm 100 — mốc 3 nằm ở đâu trong lộ trình.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — The course project: pick a topic, and the lab-booking capstone|||NestJS 0.2 — Dự án xuyên suốt', sub: 'The topic, the 11 milestones and the 100-point scale: where milestone 3 sits on the path.|||Đề tài, 11 mốc và thang điểm 100 — mốc 3 nằm ở đâu trong lộ trình.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const README = `## Dây chuyền request (mốc 3)
@@ -87,7 +87,7 @@ export default {
 <div class="callout ok">
 <p><strong>Self-check before committing:</strong> every error response of your API has the same shape and a <code>requestId</code>; a 500 shows no internal detail; a new controller with no decorators answers 401; the app refuses to start without keys; no <code>+id</code> left (<code>grep -rn "(+" src/</code>); all tests green, including old ones.</p>
 </div>
-${THE}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -135,7 +135,7 @@ ${THE}
 <div class="callout ok">
 <p><strong>Tự kiểm trước khi commit:</strong> mọi phản hồi lỗi của API có cùng một dạng và có <code>requestId</code>; lỗi 500 không lộ chi tiết bên trong; một controller mới không gắn decorator nào trả 401; ứng dụng từ chối khởi động khi thiếu khoá; không còn <code>+id</code> nào (<code>grep -rn "(+" src/</code>); mọi test xanh, kể cả test cũ.</p>
 </div>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

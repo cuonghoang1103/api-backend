@@ -291,7 +291,7 @@ export default {
 </table>
 <p>Responses carry a <strong>status code</strong>: 200 OK, 404 Not Found, 500 Server Error, 302 Redirect — you saw these while debugging in earlier courses.</p>
 
-<h3>Ví dụ có lời giải · Your first Servlet</h3>
+<h3>Your first Servlet</h3>
 <pre><span class="tok-keyword">@WebServlet</span>(<span class="tok-string">"/hello"</span>)
 <span class="tok-keyword">public class</span> <span class="tok-type">HelloServlet</span> <span class="tok-keyword">extends</span> <span class="tok-type">HttpServlet</span> {
     <span class="tok-keyword">protected void</span> <span class="tok-function">doGet</span>(<span class="tok-type">HttpServletRequest</span> req, <span class="tok-type">HttpServletResponse</span> resp)
@@ -1597,7 +1597,7 @@ s.<span class="tok-function">invalidate</span>();                           <spa
 <span class="tok-type">&lt;/session-config&gt;</span></pre>
 <div class="note-ct">Two unit traps in one lesson: <span class="badge">setMaxInactiveInterval</span> takes <b>seconds</b>, <span class="badge">&lt;session-timeout&gt;</span> is in <b>minutes</b>, and <span class="badge">Cookie.setMaxAge</span> is in seconds. Mixing them up gives sessions that expire in 30 seconds or last 30 hours.</div>
 
-<h3>Ví dụ có lời giải · "Remember my username"</h3>
+<h3>"Remember my username"</h3>
 <pre><code class="language-java"><span class="tok-comment">// on successful login</span>
 req.<span class="tok-function">getSession</span>().<span class="tok-function">setAttribute</span>(<span class="tok-string">"user"</span>, account);       <span class="tok-comment">// identity → session</span>
 
@@ -2414,7 +2414,7 @@ Gọi executeQuery cho một câu UPDATE sẽ ném ngoại lệ, và ngược l�
   <div class="lz-layer"><b>Controller</b> — the Servlet. Receives the request, calls the Model, decides which View to show.</div>
 </div>
 
-<h3>Ví dụ có lời giải · The full request flow (a login)</h3>
+<h3>The full request flow (a login)</h3>
 <div class="lz-flow">
   <div class="lz-step">1 · Browser POSTs username/password to /login</div>
   <div class="lz-step">2 · LoginServlet (Controller) reads params</div>

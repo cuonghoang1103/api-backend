@@ -362,7 +362,7 @@ ${AV(`A — Kỹ thuật black-box`, `Use case là một dạng đặc tả.`)}`
 <li><strong>White-box</strong> — statement, decision.</li>
 <li><strong>Dựa kinh nghiệm</strong> — error guessing, exploratory, checklist-based.</li>
 </ul>`),
-    bi(`<h3>Ví dụ có lời giải · Worked example — classify eight activities</h3>
+    bi(`<h3>Worked example — classify eight activities</h3>
 <p>For each activity decide the category and name the test basis. Cover the right column and try first.</p>
 <table>
 <thead><tr><th>#</th><th>Activity</th><th>Category · technique · test basis</th></tr></thead>
@@ -883,7 +883,7 @@ ${AE(`D — 5,800 – 28,000 – 32,000`, `All three fall in the 22% band.`)}`,
 <div class="pitfall">Đọc "$28.000" như một mốc. Mốc trên của bậc 22% là 5.500 + 28.000 = 33.500.</div>
 ${AV(`D — 5.800 – 28.000 – 32.000`, `Cả ba đều thuộc bậc 22%.`)}`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example 1 — re-checking slide 20 with a script</h3>
+    bi(`<h3>Worked example 1 — re-checking slide 20 with a script</h3>
 <p>Partition function: balance &lt; 0 → invalid; ≤ 100 → 3%; &lt; 1000 → 5%; otherwise 7%. Real output of the check script (Python):</p>
 <pre><code>[-10, 55, 270, 1260] ['3%', '5%', '7%', 'invalid&lt;0'] 4/4 = 100%
 naive 50..800: ['3%', '5%'] 2/4 = 50%</code></pre>
@@ -1426,7 +1426,7 @@ ${AE(`C — 10`, `Two values at each of the five boundaries.`)}`,
 </ul>
 ${AV(`C — 10`, `hai giá trị ở mỗi biên trong năm biên.`)}`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — the full PE FA23 Question 3</h3>
+    bi(`<h3>Worked example — the full PE FA23 Question 3</h3>
 <p><strong>The paper</strong> (SWT301 FA23 PE, 4 points): black-box test the function <em>Create the inspection decision</em> (actor: Department Head).</p>
 <p class="nhan">Business rules</p>
 <ul>
@@ -2106,7 +2106,7 @@ ${AE(`C — DT2, DT4`, `DT2 covers R3 and DT4 covers R2.`)}`,
 <p class="ghi-chu">Slide đánh nhãn hai phương án cuối đều là "C" — phương án thứ hai ("DT3, DT4") thực ra là D. Hàng outcome của DT1–DT4 không quyết định test phủ rule nào; chỉ các điều kiện mới quyết định.</p>
 ${AV(`C — DT2, DT4`, `DT2 phủ R3 và DT4 phủ R2.`)}`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — the SWT-course table, complete and rationalised</h3>
+    bi(`<h3>Worked example — the SWT-course table, complete and rationalised</h3>
 <p><strong>Step 1 — full table</strong> (script output, the action computed from the four business rules):</p>
 <pre><code>1 S=T E=T CS=T -&gt; ERROR (impossible: student &amp; employed)
 2 S=T E=T CS=F -&gt; ERROR (impossible: student &amp; employed)
@@ -2622,7 +2622,7 @@ ${AE(`C — 4`, `Three success paths + one lock-out path.`)}`,
 <p class="ghi-chu">Lưu ý: nếu vẽ thêm "sau 10 phút → Lần 1" và cho test bị khoá chạy tiếp tới thành công thì 3 test là đủ (script: <code>3 tests if lock-&gt;A1 is modelled: 7 of 7</code>). Vì đề không có phương án 3, mô hình mà đề muốn là test kết thúc ở trạng thái khoá, giống "Nuốt thẻ".</p>
 ${AV(`C — 4`, `ba đường thành công + một đường bị khoá.`)}`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — an online order: diagram → state table → tests</h3>
+    bi(`<h3>Worked example — an online order: diagram → state table → tests</h3>
 <p><strong>Spec.</strong> A new order is <em>Created</em>. Paying moves it to <em>Paid</em>. A paid order can be shipped (<em>Shipped</em>), and a shipped order delivered (<em>Delivered</em>). A created or paid order can be cancelled (<em>Cancelled</em>; a paid order is refunded). Delivered and Cancelled are final.</p>
 <p><strong>Step 1 — state table</strong> (5 states × 4 events = 20 cells; "–" = invalid transition):</p>
 <table>
@@ -3010,7 +3010,7 @@ ${AE(`C — 3`, `Three valid partitions, no invalid one.`)}`,
 </ul>
 ${AV(`C — 3`, `ba vùng valid, không có vùng invalid.`)}`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — "Withdraw cash": from use case to tests, and where the other techniques plug in</h3>
+    bi(`<h3>Worked example — "Withdraw cash": from use case to tests, and where the other techniques plug in</h3>
 <table>
 <thead><tr><th>Step</th><th>Main success scenario (A = customer, S = ATM)</th></tr></thead>
 <tbody>

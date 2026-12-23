@@ -6,20 +6,20 @@
  * cfg5.ts (registerAs + ConfigType), bt.ts (danh sách + bẫy z.coerce.boolean). Đã đọc config.module.js: forRoot là async ở bản 12,
  * validationSchema nhận Standard Schema (không còn Joi), validatePredefined mặc định true.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'docker', bai: 'dk-4-4-arg-env', title: 'Docker 4.4 — ARG và ENV: lúc dựng so với lúc chạy', sub: 'Biến môi trường đi vào container từ đâu — phần nền của bài này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'typescript', bai: 'typescript-13-1-boundary-zod', title: 'TypeScript 13.1 — Vấn đề tại biên & Zod', sub: 'Zod từ số 0: schema, coerce, transform, safeParse.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-4-4-arg-env', title: 'Docker 4.4 — ARG and ENV: build time versus run time|||Docker 4.4 — ARG và ENV: lúc dựng so với lúc chạy', sub: 'Where environment variables enter a container from: the base of this lesson.|||Biến môi trường đi vào container từ đâu — phần nền của bài này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'typescript', bai: 'typescript-13-1-boundary-zod', title: 'TypeScript 13.1 — The boundary problem & Zod|||TypeScript 13.1 — Vấn đề tại biên & Zod', sub: 'Zod from scratch: schema, coerce, transform, safeParse.|||Zod từ số 0: schema, coerce, transform, safeParse.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
   nguon('📘', 'NestJS Docs — Configuration', 'ConfigModule, envFilePath, validationSchema, registerAs, ConfigType.', 'https://docs.nestjs.com/techniques/configuration'),
-  nguon('📘', 'The Twelve-Factor App — III. Config', 'Cấu hình nằm ở biến môi trường, tách khỏi mã.', 'https://12factor.net/config'),
-  nguon('📘', 'Node.js — --env-file', 'Node 20.6+ tự đọc tệp .env, không cần thư viện.', 'https://nodejs.org/api/cli.html#--env-fileconfig'),
-  nguon('📘', 'Standard Schema', 'Giao diện chung mà Zod, Valibot, ArkType cùng hiện thực — Nest 12 dùng nó để kiểm cấu hình.', 'https://standardschema.dev/'),
+  nguon('📘', 'The Twelve-Factor App — III. Config', 'Configuration lives in environment variables, separate from the code.|||Cấu hình nằm ở biến môi trường, tách khỏi mã.', 'https://12factor.net/config'),
+  nguon('📘', 'Node.js — --env-file', 'Node 20.6+ reads .env files by itself, no library needed.|||Node 20.6+ tự đọc tệp .env, không cần thư viện.', 'https://nodejs.org/api/cli.html#--env-fileconfig'),
+  nguon('📘', 'Standard Schema', 'The common interface implemented by Zod, Valibot and ArkType; Nest 12 uses it to validate configuration.|||Giao diện chung mà Zod, Valibot, ArkType cùng hiện thực — Nest 12 dùng nó để kiểm cấu hình.', 'https://standardschema.dev/'),
 ].join('\n');
 const MA_MAIL = "// mail.module.ts — đọc process.env NGAY LÚC NẠP TỆP (lỗi hay gặp)\nimport { Injectable, Module } from '@nestjs/common';\n\nconst SMTP_HOST = process.env.SMTP_HOST;            // chạy khi tệp được import — trước ConfigModule.forRoot()\n\n@Injectable()\nexport class MailService {\n  hostLucNap = SMTP_HOST;\n  hostLucGoi() { return process.env.SMTP_HOST; }   // đọc lúc gọi — khi đó .env đã nạp\n}\n@Module({ providers: [MailService], exports: [MailService] })\nexport class MailModule {}";
 const MA_MAIL_DUNG = "@Injectable()\nclass MailService {\n  readonly host: string;\n  constructor(c: ConfigService) { this.host = c.getOrThrow<string>('SMTP_HOST'); }   // chạy khi container tạo provider\n}\n@Module({ providers: [MailService], exports: [MailService] })\nclass MailModule {}";
@@ -121,8 +121,8 @@ export default {
 <li><code>skipProcessEnv</code> stops ConfigService from exposing every variable of the machine.</li>
 <li>One <code>forRoot({ isGlobal: true })</code>; namespaces with <code>registerAs</code> for typed slices.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -208,8 +208,8 @@ ${NGUON}
 <li><code>skipProcessEnv</code> ngăn ConfigService lộ mọi biến của máy.</li>
 <li>Một <code>forRoot({ isGlobal: true })</code>; namespace bằng <code>registerAs</code> cho từng phần có kiểu.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

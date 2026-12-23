@@ -3,7 +3,7 @@
  * Output chạy THẬT /tmp/dbg-lab/ch1/1-4 (Node v26.8.1, macOS): EADDRINUSE khi chạy server.js lần hai; MODULE_NOT_FOUND
  * khi require('./cau-hinh') mà tệp tên cauHinh.js. lsof chỉ in PID (-t) để không lộ tên tài khoản máy.
  */
-import { nguon } from '../_chung.mjs';
+import { nguon, ve } from '../_chung.mjs';
 
 const OUT_PORT = `<div class="out">$ node server.js
 node:events:505
@@ -55,9 +55,9 @@ const MAU_HOI = `<pre><code class="language-markdown">**Goal:** GET /api/dat-lic
 **Question:** where should the string → Date conversion live in our project: repo or import script?</code></pre>`;
 
 const NGUON = [
-  nguon('📘', 'Google SRE Book — Effective Troubleshooting (Pitfalls)', '"Correlation is not causation", ưu tiên giải thích phổ biến, kiểm giả thuyết bằng thay đổi có kiểm soát.', 'https://sre.google/sre-book/effective-troubleshooting/'),
-  nguon('🟢', 'Node.js — Errors: common system errors', 'Danh sách mã lỗi hệ thống EADDRINUSE, ECONNREFUSED, ENOENT… và nghĩa của từng mã.', 'https://nodejs.org/api/errors.html#common-system-errors'),
-  nguon('🦆', 'The Pragmatic Programmer — Rubber duck debugging', 'Giải thích từng dòng cho một con vịt cao su: nói ra là thấy giả định sai.', 'https://en.wikipedia.org/wiki/Rubber_duck_debugging'),
+  nguon('📘', 'Google SRE Book — Effective Troubleshooting (Pitfalls)', '"Correlation is not causation", preferring common explanations, testing hypotheses with controlled changes.|||"Correlation is not causation", ưu tiên giải thích phổ biến, kiểm giả thuyết bằng thay đổi có kiểm soát.', 'https://sre.google/sre-book/effective-troubleshooting/'),
+  nguon('🟢', 'Node.js — Errors: common system errors', 'The list of system error codes EADDRINUSE, ECONNREFUSED, ENOENT… and what each one means.|||Danh sách mã lỗi hệ thống EADDRINUSE, ECONNREFUSED, ENOENT… và nghĩa của từng mã.', 'https://nodejs.org/api/errors.html#common-system-errors'),
+  nguon('🦆', 'The Pragmatic Programmer — Rubber duck debugging', 'Explaining every line to a rubber duck: say it aloud and the wrong assumption appears.|||Giải thích từng dòng cho một con vịt cao su: nói ra là thấy giả định sai.', 'https://en.wikipedia.org/wiki/Rubber_duck_debugging'),
 ].join('\n');
 
 export default {
@@ -153,7 +153,7 @@ ${MAU_HOI}
 <li>Beware confirmation bias and correlation-as-causation; test directly.</li>
 <li>Stuck 30 minutes without new information: ask, with your log, a specific question — and no secrets.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Bài 1.4</span>
@@ -241,7 +241,7 @@ ${MAU_HOI}
 <li>Cảnh giác thiên kiến xác nhận và nhầm tương quan với nhân quả; kiểm thẳng.</li>
 <li>Bí 30 phút không có thông tin mới: hỏi, kèm nhật ký, một câu hỏi cụ thể — và không có bí mật.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

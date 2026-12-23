@@ -5,7 +5,7 @@
  * hook tự từ chối xoá/force push trước CI (git chỉ xét receive.denyNonFastForwards/denyDeletes SAU hook — Checkpoint 10 bắt được); output: push xanh nhận, push đỏ bị từ chối, force push/xoá bị từ chối,
  * nhánh tính năng nhận. Job tổng ci-xanh (if: always()) vì GitHub tính "skipped" là ĐẠT.
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const CI_TONG = `  # Bài 10.3 — MỘT check tổng duy nhất để branch protection bắt buộc. Vì sao không bắt buộc thẳng "image":
   # job bị bỏ qua (skipped) được GitHub tính là ĐẠT ⇒ test đỏ ⇒ image skipped ⇒ PR vẫn merge được.
@@ -151,15 +151,15 @@ Error: Job 'test' failed`;
 const NGUON = [
   nguon('📘', 'GitHub Docs — About protected branches', 'docs.github.com', 'https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches'),
   nguon('📘', 'GitHub Docs — About rulesets', 'docs.github.com', 'https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets'),
-  nguon('📘', 'GitHub Docs — Troubleshooting required status checks (skipped = đạt, 7 ngày, nguồn lạ)', 'docs.github.com', 'https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks'),
+  nguon('📘', 'GitHub Docs — Troubleshooting required status checks (skipped = passed, 7 days, unexpected source)|||GitHub Docs — Troubleshooting required status checks (skipped = đạt, 7 ngày, nguồn lạ)', 'docs.github.com', 'https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks'),
 ].join('\n');
 
 const THE = [
-  lienKet({ khoa: 'testing', bai: 'tst-9-3-bat-buoc', title: 'Testing 9.3 — Check bắt buộc và bảo vệ nhánh', sub: 'Cùng ý, nhìn từ phía người viết test.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'github-actions', bai: 'ga-14-1-cong-chat-luong', title: 'GitHub Actions 14.1 — Cổng chất lượng: check bắt buộc, job tổng hợp, paths', sub: 'Job tổng hợp và bẫy paths: đo kỹ hơn.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'github-actions', bai: 'ga-1-4-merge-commit', title: 'GitHub Actions 1.4 — pull_request chạy trên một commit KHÔNG nằm trên nhánh', sub: 'Vì sao "up to date before merging" tồn tại.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'github-actions', bai: 'ga-9-4-moi-truong', title: 'GitHub Actions 9.4 — Environment, và CON NGƯỜI như một biện pháp kiểm soát', sub: 'Chương 11 dùng environment để duyệt trước khi deploy.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'git', bai: 'git-12-4-chinh-sach-may-chu', title: 'Git 12.3 — Cưỡng chế thật: hook phía máy chủ, ruleset và CI', sub: 'pre-receive chạy ở đâu, khi nào, và vì sao nó chặn được push.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-9-3-bat-buoc', title: 'Testing 9.3 — Required checks and branch protection|||Testing 9.3 — Check bắt buộc và bảo vệ nhánh', sub: 'The same idea seen from the test author\'s side.|||Cùng ý, nhìn từ phía người viết test.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'github-actions', bai: 'ga-14-1-cong-chat-luong', title: 'GitHub Actions 14.1 — Quality gates: required checks, the summary job, paths, rulesets and merge queues|||GitHub Actions 14.1 — Cổng chất lượng: check bắt buộc, job tổng hợp, paths', sub: 'The summary job and the paths: trap, measured more closely.|||Job tổng hợp và bẫy paths: đo kỹ hơn.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'github-actions', bai: 'ga-1-4-merge-commit', title: 'GitHub Actions 1.4 — pull_request runs on a commit that is not on your branch|||GitHub Actions 1.4 — pull_request chạy trên một commit KHÔNG nằm trên nhánh', sub: 'Why "up to date before merging" exists.|||Vì sao "up to date before merging" tồn tại.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'github-actions', bai: 'ga-9-4-moi-truong', title: 'GitHub Actions 9.4 — Environments, and the human as a control|||GitHub Actions 9.4 — Environment, và CON NGƯỜI như một biện pháp kiểm soát', sub: 'Chapter 11 uses an environment to approve before deploying.|||Chương 11 dùng environment để duyệt trước khi deploy.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'git', bai: 'git-12-4-chinh-sach-may-chu', title: 'Git 12.3 — Enforcing it for real: server-side hooks, rulesets and CI|||Git 12.3 — Cưỡng chế thật: hook phía máy chủ, ruleset và CI', sub: 'Where and when pre-receive runs, and why it can block a push.|||pre-receive chạy ở đâu, khi nào, và vì sao nó chặn được push.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -262,8 +262,8 @@ ${spring(true, 'Nothing changes for a Spring project: the rule protects main, th
 <li>The server-side mechanism is a pre-receive hook — demonstrated for real.</li>
 <li>Pin the expected source so nobody can paint a green tick.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'en')}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -359,8 +359,8 @@ ${spring(false, 'Dự án Spring không khác gì: luật bảo vệ main, check
 <li>Cơ chế phía máy chủ là hook pre-receive — đã chạy thật.</li>
 <li>Ghim nguồn dự kiến để không ai tô được dấu tích xanh.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'vi')}
+${ve(THE, 'vi')}
 </div>
 `,
 };

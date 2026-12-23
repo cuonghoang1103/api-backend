@@ -6,21 +6,21 @@
  * ⇒ required null; URI versioning /v1 /v2; NODE_ENV=production ⇒ /docs 404. Máy nhà: openapi-typescript 7.13.0 (peer typescript ^5 ⇒
  * không cài chung dự án TS 6, chạy bằng npx riêng) sinh api.d.ts; tsc 6 bắt 2 lỗi gọi sai của frontend.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'api-design', bai: 'api-7-1-openapi', title: 'API Design 7.1 — Viết OpenAPI 3.1', sub: 'Đọc và viết tay hợp đồng OpenAPI từ số 0 (design-first).', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-7-2-sinh-code', title: 'API Design 7.3 — Sinh tài liệu, client có kiểu và bộ validate từ một tệp', sub: 'openapi-typescript, client sinh tự động, kiểm hợp đồng.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-7-1-openapi', title: 'API Design 7.1 — Writing OpenAPI 3.1: LabFlow’s contract as one file|||API Design 7.1 — Viết OpenAPI 3.1', sub: 'Reading and hand-writing an OpenAPI contract from scratch (design-first).|||Đọc và viết tay hợp đồng OpenAPI từ số 0 (design-first).', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-7-2-sinh-code', title: 'API Design 7.3 — Generating docs, typed clients and validators from one file|||API Design 7.3 — Sinh tài liệu, client có kiểu và bộ validate từ một tệp', sub: 'openapi-typescript, generated clients, contract checks.|||openapi-typescript, client sinh tự động, kiểm hợp đồng.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
   nguon('📘', 'NestJS Docs — OpenAPI: Introduction', 'DocumentBuilder, SwaggerModule.setup, /docs-json.', 'https://docs.nestjs.com/openapi/introduction'),
-  nguon('📘', 'NestJS Docs — OpenAPI: CLI Plugin', 'introspectComments, classValidatorShim; chỉ chạy qua nest build.', 'https://docs.nestjs.com/openapi/cli-plugin'),
-  nguon('📘', 'NestJS Docs — Versioning', 'URI, header, media type; @Version trên route.', 'https://docs.nestjs.com/techniques/versioning'),
-  nguon('📘', 'openapi-typescript', 'Sinh kiểu TypeScript từ tệp OpenAPI 3.0/3.1.', 'https://openapi-ts.dev'),
-  nguon('📘', 'OWASP API9:2023 — Improper Inventory Management', 'API không có danh mục/tài liệu là API không ai quản lý được.', 'https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/'),
+  nguon('📘', 'NestJS Docs — OpenAPI: CLI Plugin', 'introspectComments, classValidatorShim; only runs through nest build.|||introspectComments, classValidatorShim; chỉ chạy qua nest build.', 'https://docs.nestjs.com/openapi/cli-plugin'),
+  nguon('📘', 'NestJS Docs — Versioning', 'URI, header, media type; @Version on a route.|||URI, header, media type; @Version trên route.', 'https://docs.nestjs.com/techniques/versioning'),
+  nguon('📘', 'openapi-typescript', 'Generating TypeScript types from an OpenAPI 3.0/3.1 file.|||Sinh kiểu TypeScript từ tệp OpenAPI 3.0/3.1.', 'https://openapi-ts.dev'),
+  nguon('📘', 'OWASP API9:2023 — Improper Inventory Management', 'An API with no inventory or documentation is an API nobody can manage.|||API không có danh mục/tài liệu là API không ai quản lý được.', 'https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/'),
 ].join('\n');
 
 const MA_DTO = "import { ApiHideProperty, ApiProperty, PartialType } from '@nestjs/swagger';\nimport { IsEnum, IsInt, IsISO8601, IsOptional, IsString, Length, Matches, Max, Min } from 'class-validator';\n\nexport enum Loai { hoc = 'hoc', thi = 'thi', clb = 'clb' }\n\nexport class CreateBookingDto {\n  /** Mã phòng lab, ví dụ 1 = Lab 401 */\n  @IsInt() @Min(1) roomId: number;\n  /** Mã số sinh viên */\n  @Matches(/^SE\\d{6}$/) studentId: string;\n  /** Giờ bắt đầu, ISO 8601 có múi giờ */\n  @IsISO8601({ strict: true }) start: string;\n  @IsISO8601({ strict: true }) end: string;\n  @IsInt() @Min(1) @Max(40) attendees: number;\n  @IsEnum(Loai) loai: Loai;\n  @IsOptional() @IsString() @Length(0, 200) note?: string;\n}\nexport class UpdateBookingDto extends PartialType(CreateBookingDto) {}\n\nexport class BookingResponse {\n  id: string;\n  roomId: number;\n  start: string;\n  end: string;\n  @ApiProperty({ enum: ['PENDING', 'APPROVED', 'REJECTED'] }) status: string;\n  @ApiHideProperty() internalNote?: string;\n}";
@@ -119,8 +119,8 @@ $ curl -s localhost:3000/docs-json | jq -c '.paths["/v1/bookings"].post.response
 <li>Version with URI when a contract must break; additive changes do not need a version.</li>
 <li>Generate frontend types from <code>/docs-json</code>; hiding <code>/docs</code> is not security — guards and an endpoint inventory are.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -201,8 +201,8 @@ $ curl -s localhost:3000/docs-json | jq -c '.paths["/v1/bookings"].post.response
 <li>Lên phiên bản bằng URI khi buộc phải phá hợp đồng; thay đổi kiểu thêm vào không cần phiên bản.</li>
 <li>Sinh kiểu frontend từ <code>/docs-json</code>; giấu <code>/docs</code> không phải bảo mật — guard và danh mục endpoint mới là bảo mật.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

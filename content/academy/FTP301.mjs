@@ -32,7 +32,7 @@ const taiLieu = doc('ftp301-0-0-tai-lieu', '📚 Course materials & references||
 <ul>
 <li><a href="https://www.bis.org/cpmi/index.htm" target="_blank" rel="noopener">BIS Committee on Payments and Market Infrastructures (CPMI)</a></li>
 <li><a href="https://napas.com.vn" target="_blank" rel="noopener">NAPAS — National Payment Corporation of Vietnam</a></li>
-<li><a href="https://sbv.gov.vn" target="_blank" rel="noopener">Ngân hàng Nhà nước Việt Nam (SBV)</a> — legal stance on cryptocurrency in Vietnam</li>
+<li><a href="https://sbv.gov.vn" target="_blank" rel="noopener">State Bank of Vietnam (SBV)</a> — legal stance on cryptocurrency in Vietnam</li>
 </ul>
 <h3>▶️ YouTube channels</h3>
 <ul>

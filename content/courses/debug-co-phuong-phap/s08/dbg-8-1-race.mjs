@@ -3,7 +3,7 @@
  * Output THẬT: PostgreSQL 16 (dbg-pg), API Express 5 + Prisma 6.19.3 (Node 22, cổng 41810), dịch vụ Spring Boot 4.1.1 + Hibernate 7 (JDK 25, cổng 41812),
  * jcmd Thread.print — scratchpad/dbg/lab/ch8 (node/thu/dua.mjs, java/thu/*.java, tools/c81.sh, tools/c81-java.sh; o-81-*.txt).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { APP_TS, DUA, J_APP, J_DUA, J_KHOA as MA_KHOA, J_DEM as MA_DEM, KHOANG_SQL } from './_ma-8.mjs';
 import { DAT, MUON, PHIEU, UNIQUE_500, SUA, VERSION, KHOANG, J_DUA as RA_J_DUA, J_DUMP_DEM, J_DUMP, J_DUMP_DUA, J_KHOA, J_DEM } from './_ra-8.mjs';
 
@@ -95,15 +95,15 @@ const BANG_CHON_VI = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  nguon('🐘', 'PostgreSQL 16 — Range types: constraints on ranges', 'EXCLUDE USING gist với btree_gist: cấm hai khoảng chồng nhau cho cùng một phòng.', 'https://www.postgresql.org/docs/16/rangetypes.html'),
-  nguon('🌱', 'Spring Data JPA — Locking', '@Version (khoá lạc quan) và @Lock(PESSIMISTIC_WRITE) trên repository.', 'https://docs.spring.io/spring-data/jpa/reference/jpa/locking.html'),
-  nguon('🌱', 'Spring Framework — Using @Transactional', 'Proxy bao quanh lời gọi: transaction bắt đầu trước và commit sau thân hàm.', 'https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html'),
-  nguon('☕', 'JDK 25 — jcmd', 'Thread.print (thread dump, tự phát hiện deadlock), GC.class_histogram, GC.heap_dump.', 'https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html'),
-  nguon('🛡', 'PortSwigger Research — Smashing the state machine (2023)', 'Kỹ thuật "single-packet attack" bắn 20–30 request trong cùng một gói để khai thác race trên web thật.', 'https://portswigger.net/research/smashing-the-state-machine'),
-  nguon('☕', 'Sakurity — Hacking Starbucks for unlimited coffee (2015)', 'Race condition khi chuyển tiền giữa hai thẻ quà tặng: gửi song song ⇒ số dư được cộng hai lần.', 'https://sakurity.com/blog/2015/05/21/starbucks.html'),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-7-5-khoa-lac-quan', title: 'Spring Boot 7.5 — Khoá lạc quan và bi quan', sub: 'Lý thuyết @Version / @Lock đầy đủ — bài này chỉ dạy cách tái hiện và chứng minh.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-7-3-khoa', title: 'Prisma ORM 7.3 — Khoá: bi quan, lạc quan, advisory', sub: 'FOR UPDATE qua $queryRaw, cột version, advisory lock.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-7-4-khoa', title: 'Bài 7.4 — Khoá và deadlock trong PostgreSQL', sub: 'Khi KHOÁ quá tay: ai đang chặn ai, deadlock giữa hai request.', cta: 'Mở bài →' }),
+  nguon('🐘', 'PostgreSQL 16 — Range types: constraints on ranges', 'EXCLUDE USING gist with btree_gist: forbid two overlapping ranges for the same room.|||EXCLUDE USING gist với btree_gist: cấm hai khoảng chồng nhau cho cùng một phòng.', 'https://www.postgresql.org/docs/16/rangetypes.html'),
+  nguon('🌱', 'Spring Data JPA — Locking', '@Version (optimistic locking) and @Lock(PESSIMISTIC_WRITE) on a repository.|||@Version (khoá lạc quan) và @Lock(PESSIMISTIC_WRITE) trên repository.', 'https://docs.spring.io/spring-data/jpa/reference/jpa/locking.html'),
+  nguon('🌱', 'Spring Framework — Using @Transactional', 'A proxy around the call: the transaction begins before the method body and commits after it.|||Proxy bao quanh lời gọi: transaction bắt đầu trước và commit sau thân hàm.', 'https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html'),
+  nguon('☕', 'JDK 25 — jcmd', 'Thread.print (thread dump, detects deadlocks itself), GC.class_histogram, GC.heap_dump.|||Thread.print (thread dump, tự phát hiện deadlock), GC.class_histogram, GC.heap_dump.', 'https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html'),
+  nguon('🛡', 'PortSwigger Research — Smashing the state machine (2023)', 'The "single-packet attack" technique: 20–30 requests in one packet to exploit races on real websites.|||Kỹ thuật "single-packet attack" bắn 20–30 request trong cùng một gói để khai thác race trên web thật.', 'https://portswigger.net/research/smashing-the-state-machine'),
+  nguon('☕', 'Sakurity — Hacking Starbucks for unlimited coffee (2015)', 'A race condition when moving money between two gift cards: sent in parallel ⇒ the balance was added twice.|||Race condition khi chuyển tiền giữa hai thẻ quà tặng: gửi song song ⇒ số dư được cộng hai lần.', 'https://sakurity.com/blog/2015/05/21/starbucks.html'),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-7-5-khoa-lac-quan', title: 'Spring Boot 7.5 — Optimistic and pessimistic locking|||Spring Boot 7.5 — Khoá lạc quan và bi quan', sub: 'The full @Version / @Lock theory; this lesson only teaches reproducing and proving the bug.|||Lý thuyết @Version / @Lock đầy đủ — bài này chỉ dạy cách tái hiện và chứng minh.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-7-3-khoa', title: 'Prisma ORM 7.3 — Locking: pessimistic, optimistic, advisory|||Prisma ORM 7.3 — Khoá: bi quan, lạc quan, advisory', sub: 'FOR UPDATE through $queryRaw, a version column, advisory locks.|||FOR UPDATE qua $queryRaw, cột version, advisory lock.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-7-4-khoa', title: 'Lesson 7.4 — Locks and deadlocks: pg_locks, pg_stat_activity, "idle in transaction"|||Bài 7.4 — Khoá và deadlock trong PostgreSQL', sub: 'When you LOCK too much: who is blocking whom, deadlock between two requests.|||Khi KHOÁ quá tay: ai đang chặn ai, deadlock giữa hai request.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -217,7 +217,7 @@ ${ra(J_DEM)}
 <li><code>synchronized</code> + <code>@Transactional</code> does not protect a read-modify-write, and never across instances.</li>
 <li>Thread dump: find <code>waiting to lock &lt;X&gt;</code>, then the thread that <code>locked &lt;X&gt;</code>.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -324,7 +324,7 @@ ${ra(J_DEM)}
 <li><code>synchronized</code> + <code>@Transactional</code> không bảo vệ được đọc-sửa-ghi, và không bao giờ bảo vệ được giữa các instance.</li>
 <li>Thread dump: tìm <code>waiting to lock &lt;X&gt;</code>, rồi tìm luồng <code>locked &lt;X&gt;</code>.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

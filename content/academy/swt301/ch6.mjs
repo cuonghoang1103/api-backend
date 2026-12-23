@@ -326,7 +326,7 @@ const L61 = {
 </ul>
 ` + AV('C — Kỹ thuật test dùng để đoán chỗ developer nhiều khả năng đã mắc sai sót', 'Chữ "đoán" không có vấn đề — việc đoán dựa trên danh sách xây từ kinh nghiệm và dữ liệu lỗi.')],
     ]),
-    bi(`<h3>Ví dụ có lời giải 1 · Error guessing — a fault-attack list for a real PE form</h3>
+    bi(`<h3>Worked example 1 · Error guessing — a fault-attack list for a real PE form</h3>
 <p>FA23 PE Question 3 describes the form <em>"Tạo quyết định kiểm tra"</em> (create an inspection decision):</p>
 <ul>
 <li><strong>Decision name</strong> — 50–255 characters; the first character must not be a digit; no special characters or blanks.</li>
@@ -351,7 +351,7 @@ const L61 = {
 </tbody>
 </table></div>
 <p>Attacks 2 and 3 also expose a <strong>specification gap</strong>: "no special characters or blanks" does not say whether Vietnamese letters are allowed, and a Vietnamese decision name without blanks is unusual. Error guessing often ends in a question to the analyst, not only in a bug report.</p>
-<h3>Ví dụ có lời giải 2 · Exploratory testing — a test charter and a session sheet</h3>
+<h3>Worked example 2 · Exploratory testing — a test charter and a session sheet</h3>
 <p>Session-based test management (SBTM, Jonathan and James Bach) gives exploratory testing the structure of slide 104. Below is a <em>sample</em> charter and session sheet for the same form — an illustration of what a tester writes, not the log of a real system.</p>
 <div class="table-wrap"><table>
 <tbody>
@@ -374,7 +374,7 @@ const L61 = {
 <li><strong>Feelings</strong> — confidence in validation is low.</li>
 </ol>
 <p>The debrief is how the test manager measures exploratory work (number of sessions, % on charter, bugs per session) — the answer to "coverage is hard to assess" on slide 101.</p>
-<h3>Ví dụ có lời giải 3 · Checklist-based testing — the course's own UI checklist</h3>
+<h3>Worked example 3 · Checklist-based testing — the course's own UI checklist</h3>
 <p>The course template <em>CheckList_UT_Blackbox_UI.xlsx</em> (columns No · Large item · Medium item · Check item · Result · Note) is a ready-made checklist. Selected items from its "screen operation" and "validation" groups, applied to the same form:</p>
 <div class="table-wrap"><table>
 <thead><tr><th>No</th><th>Check item (translated from the template)</th><th>Result on the form</th></tr></thead>
@@ -653,7 +653,7 @@ const L62 = {
 <ol><li>rủi ro</li><li>yêu cầu của khách hàng/hợp đồng</li><li>loại hệ thống</li><li>yêu cầu quy định</li><li>thời gian và ngân sách</li></ol></li>
 </ul>
 <p>Mục nào cũng khớp với slide 111–112 (vd "likely defects" = loại defect dự kiến, "models used" = mô hình đứng sau công cụ sẵn có). Cách chia nhóm vẫn là mẹo nhớ tiện: <em>bên trong</em> = những gì đội test biết và có; <em>bên ngoài</em> = những gì dự án, khách hàng và luật áp đặt. Câu hỏi thi kiểu cũ có thể hỏi "đâu là yếu tố bên ngoài?" — đáp án sẽ là một trong năm mục ở slide pptx 115.</p>`),
-    bi(`<h3>Ví dụ có lời giải · "Which technique would you choose?"</h3>
+    bi(`<h3>"Which technique would you choose?"</h3>
 <p><strong>Part 1 — five short scenarios</strong> (the exam style). For each: the deciding factor, then the technique.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>Scenario</th><th>Deciding factor(s)</th><th>Choose</th></tr></thead>

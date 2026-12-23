@@ -4,7 +4,7 @@
  * Bẫy "middleware lỗi 3 tham số" chạy thật 24/11 18:57: Express trả trang HTML kèm stack trace + đường dẫn tệp trên máy.
  * Node 22.22.2 có type stripping (process.features.typescript = 'strip') nhưng import đuôi .js ⇒ ERR_MODULE_NOT_FOUND (chạy thật).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const HTTP_ERROR = `// Lỗi "có chủ đích": service ném HttpError(404, 'KHONG_TIM_THAY', '…') ⇒ middleware lỗi trả đúng mã + JSON.
 // Mọi lỗi KHÁC (bug, mất CSDL…) ⇒ 500 và KHÔNG lộ chi tiết cho client.
@@ -137,15 +137,15 @@ Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/…/chiase/apps/api/src/
 }`;
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-3-middleware', title: 'Node.js 5.3 — Middleware: sợi dây chuyền mọi request đi qua', sub: 'next(), thứ tự đăng ký, middleware ứng dụng vs router — đào sâu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-4-xu-ly-loi', title: 'Node.js 5.4 — Xử lý lỗi tập trung', sub: 'Vì sao middleware lỗi có 4 tham số, lỗi async trong Express 4 và 5.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-2-dinh-tuyen', title: 'Node.js 5.2 — Định tuyến: params, query và Router', sub: 'Router() và gắn router con dưới một tiền tố.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-3-middleware', title: 'Node.js 5.3 — Middleware: the chain every request walks|||Node.js 5.3 — Middleware: sợi dây chuyền mọi request đi qua', sub: 'next(), registration order, application vs router middleware, in depth.|||next(), thứ tự đăng ký, middleware ứng dụng vs router — đào sâu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-4-xu-ly-loi', title: 'Node.js 5.4 — Centralised error handling|||Node.js 5.4 — Xử lý lỗi tập trung', sub: 'Why error middleware has 4 parameters; async errors in Express 4 and 5.|||Vì sao middleware lỗi có 4 tham số, lỗi async trong Express 4 và 5.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-2-dinh-tuyen', title: 'Node.js 5.2 — Routing: params, query and Router|||Node.js 5.2 — Định tuyến: params, query và Router', sub: 'Router(), and mounting a child router under a prefix.|||Router() và gắn router con dưới một tiền tố.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'Express — Error handling', 'Express 5: promise bị reject trong handler được chuyển thẳng tới middleware lỗi; middleware lỗi có 4 tham số.', 'https://expressjs.com/en/guide/error-handling.html'),
-  nguon('📘', 'Express — Production best practices: security', 'Tắt X-Powered-By; không để lộ stack trace ở production.', 'https://expressjs.com/en/advanced/best-practice-security.html'),
-  nguon('📘', 'Node.js — Running TypeScript natively', 'Type stripping: Node chạy .ts trực tiếp nhưng KHÔNG đổi đuôi import.', 'https://nodejs.org/api/typescript.html'),
+  nguon('📘', 'Express — Error handling', 'Express 5: a promise rejected in a handler goes straight to the error middleware; error middleware has 4 parameters.|||Express 5: promise bị reject trong handler được chuyển thẳng tới middleware lỗi; middleware lỗi có 4 tham số.', 'https://expressjs.com/en/guide/error-handling.html'),
+  nguon('📘', 'Express — Production best practices: security', 'Turn off X-Powered-By; do not leak stack traces in production.|||Tắt X-Powered-By; không để lộ stack trace ở production.', 'https://expressjs.com/en/advanced/best-practice-security.html'),
+  nguon('📘', 'Node.js — Running TypeScript natively', 'Type stripping: Node runs .ts directly but does NOT rewrite import extensions.|||Type stripping: Node chạy .ts trực tiếp nhưng KHÔNG đổi đuôi import.', 'https://nodejs.org/api/typescript.html'),
 ].join('\n');
 
 const CAY = `apps/api/src/
@@ -290,8 +290,8 @@ ${spring(true, 'Spring Boot gives you the same layers by convention: @RestContro
 <li>X-Powered-By off; a three-parameter error handler leaks stack traces and file paths.</li>
 <li>tsx watch in development; Node's own type stripping does not rewrite <code>.js</code> imports.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Khung backend</span>
@@ -406,8 +406,8 @@ ${spring(false, 'Spring Boot cho bạn đúng các lớp này theo quy ước: @
 <li>Tắt X-Powered-By; middleware lỗi ba tham số làm lộ stack trace và đường dẫn tệp.</li>
 <li>tsx watch khi phát triển; cơ chế bóc kiểu của Node không sửa import <code>.js</code>.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

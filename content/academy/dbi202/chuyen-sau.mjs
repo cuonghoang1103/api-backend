@@ -64,7 +64,7 @@ const L_cs1_1 = {
 <li>The first working version (called ICS/DL/I) was completed in 1967 on the IBM System/360, and went live in August 1968 — this became <strong>IBM IMS</strong> (Information Management System), which IBM still sells today.</li>
 <li>Data is a tree: Department → Employee → Dependent, for example. Every record has <strong>exactly one</strong> parent.</li>
 </ul>
-<div class="callout">🐘 <strong>On PostgreSQL</strong> — nothing to run here (no SQL yet in 1966), but the tree shape reappears in modern PostgreSQL as recursive CTEs and as JSON documents; see the CTE lesson later in this course. <a href="/courses/postgresql/learn?lessonSlug=postgresql-1-1-mo-hinh-quan-he">bài mô hình quan hệ của khoá PostgreSQL</a></div>
+<div class="callout">🐘 <strong>On PostgreSQL</strong> — nothing to run here (no SQL yet in 1966), but the tree shape reappears in modern PostgreSQL as recursive CTEs and as JSON documents; see the CTE lesson later in this course. <a href="/courses/postgresql/learn?lessonSlug=postgresql-1-1-mo-hinh-quan-he">the relational model lesson of the PostgreSQL course</a></div>
 <p class="pitfall">⚠️ Trap: "hierarchical = old and useless" is wrong. IMS is still in production at large banks and airlines today because it is extremely fast for strictly tree-shaped data.</p>`,
         `<p class="y-chinh">🎯 Mô hình CSDL được dùng rộng rãi đầu tiên: dữ liệu tổ chức thành cây, mỗi bản ghi con có đúng một cha.</p>
 <ul>
@@ -526,7 +526,7 @@ SELECT pg_typeof(now()) AS kieu_cua_now;   -- type of the current timestamp (the
 </tbody>
 </table>
 <p class="nhan">The last line prints the <strong>type</strong> of <code>now()</code> (its value changes every run): <code>timestamp with time zone</code> — PostgreSQL keeps the time zone, whereas SQL Server’s <code>GETDATE()</code> returns a zone-less <code>datetime</code>. At work, store instants as <code>timestamptz</code> (see ⭐ CS.6).</p>
-<a href="/courses/postgresql/learn?lessonSlug=postgresql-4-3-order-limit-distinct">bài LIMIT/ORDER BY/DISTINCT của khoá PostgreSQL</a></div>
+<a href="/courses/postgresql/learn?lessonSlug=postgresql-4-3-order-limit-distinct">the LIMIT/ORDER BY/DISTINCT lesson of the PostgreSQL course</a></div>
 <p>The same idea applies to reading an execution plan: SQL Server shows a graphical Execution Plan inside SSMS, PostgreSQL uses the text/JSON output of <code>EXPLAIN ANALYZE</code> — deck CS.3 (indexes) runs both side by side.</p>
 <p class="pitfall">⚠️ Trap: copying T-SQL straight into PostgreSQL and getting a "syntax error" — both engines share the same SQL core, but the extensions (TOP, IDENTITY, date/string functions…) always differ and must be looked up per engine.</p>`,
         `<p class="y-chinh">🎯 Cùng một chuẩn SQL nền, khác phần mở rộng — bốn khác biệt hay gặp nhất, minh hoạ trên cùng một bảng nhỏ chạy thật: TOP so với LIMIT, IDENTITY, ISNULL so với COALESCE, nối chuỗi, và thời điểm hiện tại.</p>
@@ -9419,13 +9419,13 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 SELECT @v = so_du FROM tk WHERE id = 1;            -- must wait for A's X lock
 INSERT @nk VALUES (5, 'B', N'↳ SELECT ở bước 3 chạy xong', @v);</code></pre>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN TRAN; UPDATE tk SET so_du = 70</td><td>1 dòng — CHƯA commit</td></tr>
 <tr><td>2</td><td>B</td><td>(READ UNCOMMITTED) SELECT so_du</td><td>70</td></tr>
-<tr><td>3</td><td>B</td><td>(READ COMMITTED) SELECT so_du</td><td>⏳ bị chặn — chờ khoá của A (LCK_M_S)</td></tr>
+<tr><td>3</td><td>B</td><td>(READ COMMITTED) SELECT so_du</td><td>⏳ blocked, waiting for session A's lock (LCK_M_S)</td></tr>
 <tr><td>4</td><td>A</td><td>ROLLBACK</td><td>so_du trở lại 100</td></tr>
-<tr><td>5</td><td>B</td><td>↳ SELECT ở bước 3 chạy xong</td><td>100</td></tr>
+<tr><td>5</td><td>B</td><td>↳ the SELECT of step 3 completes</td><td>100</td></tr>
 </tbody>
 </table>
 <p>Step 2: under READ UNCOMMITTED, B reads <strong>70</strong> — A's uncommitted value. Step 3: under the default READ COMMITTED, B asks for a shared lock and has to wait (<code>LCK_M_S</code> = waiting for an S lock) behind A's exclusive lock. After A's ROLLBACK, B's read finishes with the true value, 100.</p>
@@ -9438,7 +9438,7 @@ CALL chay('A', 'ROLLBACK');
 CALL chay('B', 'COMMIT');</code></pre>
 <div class="out">INSERT 0 1</div>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN</td><td>BEGIN</td></tr>
 <tr><td>2</td><td>A</td><td>UPDATE tk SET so_du = 70 WHERE id = 1</td><td>UPDATE 1</td></tr>
@@ -9533,13 +9533,13 @@ EXEC cho 'A', 2;
 UPDATE ve SET gia = 150 WHERE chuyen = 'VN123';          -- blocked by A's S lock
 INSERT @nk VALUES (8, 'B', N'↳ UPDATE ở bước 5 chạy xong', N'1 dòng');</code></pre>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>(READ COMMITTED) BEGIN TRAN; SELECT gia</td><td>100</td></tr>
 <tr><td>2</td><td>B</td><td>UPDATE ve SET gia = 120 (tự commit)</td><td>1 dòng</td></tr>
 <tr><td>3</td><td>A</td><td>SELECT gia (lần 2, cùng giao dịch)</td><td>120</td></tr>
 <tr><td>4</td><td>A</td><td>(REPEATABLE READ) BEGIN TRAN; SELECT gia</td><td>120</td></tr>
-<tr><td>5</td><td>B</td><td>UPDATE ve SET gia = 150</td><td>⏳ bị chặn — chờ khoá của A (LCK_M_X)</td></tr>
+<tr><td>5</td><td>B</td><td>UPDATE ve SET gia = 150</td><td>⏳ blocked, waiting for session A's lock (LCK_M_X)</td></tr>
 <tr><td>6</td><td>A</td><td>SELECT gia (lần 2, cùng giao dịch)</td><td>120</td></tr>
 <tr><td>7</td><td>A</td><td>COMMIT</td><td>nhả khoá S</td></tr>
 <tr><td>8</td><td>B</td><td>↳ UPDATE ở bước 5 chạy xong</td><td>1 dòng</td></tr>
@@ -9562,7 +9562,7 @@ CALL chay('A', 'COMMIT');
 CALL chay('A', 'SELECT gia FROM ve');</code></pre>
 <div class="out">INSERT 0 1</div>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN</td><td>BEGIN</td></tr>
 <tr><td>2</td><td>A</td><td>SELECT gia FROM ve</td><td>100</td></tr>
@@ -9685,13 +9685,13 @@ EXEC cho 'A', 2;
 INSERT INTO ghe VALUES ('VN123', '2B', 1);             -- blocked by a key-range lock
 INSERT @nk VALUES (8, 'B', N'↳ INSERT ở bước 5 chạy xong', N'1 dòng');</code></pre>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>(REPEATABLE READ) BEGIN TRAN; đếm ghế trống</td><td>2</td></tr>
 <tr><td>2</td><td>B</td><td>INSERT ghế 2A (trống)</td><td>1 dòng</td></tr>
 <tr><td>3</td><td>A</td><td>đếm ghế trống (lần 2)</td><td>3</td></tr>
 <tr><td>4</td><td>A</td><td>(SERIALIZABLE) BEGIN TRAN; đếm ghế trống</td><td>3</td></tr>
-<tr><td>5</td><td>B</td><td>INSERT ghế 2B (trống)</td><td>⏳ bị chặn — chờ khoá của A (LCK_M_RIn_NL)</td></tr>
+<tr><td>5</td><td>B</td><td>INSERT ghế 2B (trống)</td><td>⏳ blocked, waiting for session A's lock (LCK_M_RIn_NL)</td></tr>
 <tr><td>6</td><td>A</td><td>đếm ghế trống (lần 2)</td><td>3</td></tr>
 <tr><td>7</td><td>A</td><td>COMMIT</td><td>nhả khoá khoảng</td></tr>
 <tr><td>8</td><td>B</td><td>↳ INSERT ở bước 5 chạy xong</td><td>1 dòng</td></tr>
@@ -9707,7 +9707,7 @@ CALL chay('A', 'COMMIT');
 CALL chay('A', 'SELECT count(*) FROM ghe WHERE trong');</code></pre>
 <div class="out">INSERT 0 3</div>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN ISOLATION LEVEL REPEATABLE READ</td><td>BEGIN</td></tr>
 <tr><td>2</td><td>A</td><td>SELECT count(*) FROM ghe WHERE trong</td><td>2</td></tr>
@@ -9804,13 +9804,13 @@ UPDATE tk SET so_du = @v - 50 WHERE id = 1;           -- app computes 100 - 50
 COMMIT;
 INSERT @nk VALUES (3, 'B', N'UPDATE so_du = 100 − 50; COMMIT', N'so_du = ' + CAST(@v - 50 AS NVARCHAR(10)));</code></pre>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN TRAN; SELECT so_du</td><td>100</td></tr>
 <tr><td>2</td><td>B</td><td>BEGIN TRAN; SELECT so_du</td><td>100</td></tr>
 <tr><td>3</td><td>B</td><td>UPDATE so_du = 100 − 50; COMMIT</td><td>so_du = 50</td></tr>
 <tr><td>4</td><td>A</td><td>UPDATE so_du = 100 − 30; COMMIT</td><td>so_du = 70</td></tr>
-<tr><td>5</td><td>A</td><td>SELECT so_du (sau cùng)</td><td>70 — lẽ ra 20: mất lần rút 50 của B</td></tr>
+<tr><td>5</td><td>A</td><td>SELECT so_du (sau cùng)</td><td>70, should be 20: B's withdrawal of 50 is lost</td></tr>
 </tbody>
 </table>
 <p>Nobody waited, nobody got an error, the database is "consistent" — and 50 is gone. This runs under READ COMMITTED, the default of <strong>both</strong> systems: READ COMMITTED only promises you never read uncommitted data, nothing about stale data you already read.</p>
@@ -9834,7 +9834,7 @@ CALL chay('A', 'UPDATE tk SET so_du = so_du - 30 WHERE id = 1');
 CALL chay('A', 'ROLLBACK');</code></pre>
 <div class="out">INSERT 0 1</div>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN</td><td>BEGIN</td></tr>
 <tr><td>2</td><td>A</td><td>SELECT so_du FROM tk WHERE id = 1</td><td>100</td></tr>
@@ -9944,13 +9944,13 @@ EXEC cho 'B', 2;
 SELECT @v = COUNT(*) FROM truc_ca WHERE dang_truc = 1;
 INSERT @nk VALUES (5, 'A', N'đếm người đang trực (sau cùng)', CAST(@v AS NVARCHAR(10)) + N' — vi phạm luật "ít nhất 1"');</code></pre>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>A</td><td>(SNAPSHOT) An: đếm người đang trực</td><td>2</td></tr>
-<tr><td>2</td><td>B</td><td>(SNAPSHOT) Bình: đếm người đang trực</td><td>2</td></tr>
-<tr><td>3</td><td>A</td><td>IF còn ≥ 2 THEN An nghỉ; COMMIT</td><td>COMMIT thành công — 1 dòng đổi</td></tr>
-<tr><td>4</td><td>B</td><td>IF còn ≥ 2 THEN Bình nghỉ; COMMIT</td><td>COMMIT thành công — 1 dòng đổi</td></tr>
-<tr><td>5</td><td>A</td><td>đếm người đang trực (sau cùng)</td><td>0 — vi phạm luật "ít nhất 1"</td></tr>
+<tr><td>1</td><td>A</td><td>(SNAPSHOT) An: count people on duty</td><td>2</td></tr>
+<tr><td>2</td><td>B</td><td>(SNAPSHOT) Bình: count people on duty</td><td>2</td></tr>
+<tr><td>3</td><td>A</td><td>IF ≥ 2 left THEN An goes off duty; COMMIT</td><td>COMMIT succeeds: 1 row changed</td></tr>
+<tr><td>4</td><td>B</td><td>IF ≥ 2 left THEN Bình goes off duty; COMMIT</td><td>COMMIT succeeds: 1 row changed</td></tr>
+<tr><td>5</td><td>A</td><td>count people on duty (at the end)</td><td>0: breaks the "at least 1" rule</td></tr>
 </tbody>
 </table>
 <p>Both commits succeed and nobody is on call (step 5). No row was written twice, so snapshot isolation sees no conflict. The fix on SQL Server: lock what you read. With <code>WITH (UPDLOCK, HOLDLOCK)</code> on the count, Bình's count waits for An to finish, then sees 1 and stays:</p>
@@ -9968,14 +9968,14 @@ EXEC cho 'B', 1;
 SELECT @v = COUNT(*) FROM truc_ca WHERE dang_truc = 1;
 INSERT @nk VALUES (6, 'A', N'đếm người đang trực (sau cùng)', CAST(@v AS NVARCHAR(10)) + N' — luật được giữ');</code></pre>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>An: đếm người trực WITH (UPDLOCK, HOLDLOCK)</td><td>2</td></tr>
-<tr><td>2</td><td>B</td><td>Bình: đếm người trực WITH (UPDLOCK, HOLDLOCK)</td><td>⏳ bị chặn — chờ khoá của A (LCK_M_RS_U)</td></tr>
-<tr><td>3</td><td>A</td><td>IF còn ≥ 2 THEN An nghỉ; COMMIT</td><td>1 dòng đổi</td></tr>
-<tr><td>4</td><td>B</td><td>↳ Bình: đếm ở bước 2 chạy xong</td><td>1</td></tr>
-<tr><td>5</td><td>B</td><td>IF còn ≥ 2 THEN Bình nghỉ; COMMIT</td><td>0 dòng đổi — chỉ còn 1 người nên không được nghỉ</td></tr>
-<tr><td>6</td><td>A</td><td>đếm người đang trực (sau cùng)</td><td>1 — luật được giữ</td></tr>
+<tr><td>2</td><td>B</td><td>Bình: đếm người trực WITH (UPDLOCK, HOLDLOCK)</td><td>⏳ blocked, waiting for session A's lock (LCK_M_RS_U)</td></tr>
+<tr><td>3</td><td>A</td><td>IF ≥ 2 left THEN An goes off duty; COMMIT</td><td>1 row changed</td></tr>
+<tr><td>4</td><td>B</td><td>↳ Bình: the count of step 2 completes</td><td>1</td></tr>
+<tr><td>5</td><td>B</td><td>IF ≥ 2 left THEN Bình goes off duty; COMMIT</td><td>0 rows changed: only 1 person left, so no leave</td></tr>
+<tr><td>6</td><td>A</td><td>count people on duty (at the end)</td><td>1: the rule holds</td></tr>
 </tbody>
 </table>
 <div class="callout">🐘 <strong>On PostgreSQL</strong> REPEATABLE READ lets the same write skew through (0 on call); SERIALIZABLE (SSI — Serializable Snapshot Isolation, since PostgreSQL 9.1) detects the read/write dependency and fails the second COMMIT with <code>40001</code>:
@@ -10002,7 +10002,7 @@ CALL chay('B', 'COMMIT');
 CALL chay('A', 'SELECT count(*) FROM truc_ca WHERE dang_truc');</code></pre>
 <div class="out">INSERT 0 2</div>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN ISOLATION LEVEL REPEATABLE READ</td><td>BEGIN</td></tr>
 <tr><td>2</td><td>B</td><td>BEGIN ISOLATION LEVEL REPEATABLE READ</td><td>BEGIN</td></tr>
@@ -10595,7 +10595,7 @@ CALL chay('B', 'SELECT ctid || '' so_du='' || so_du FROM tk');</code></pre>
 </tbody>
 </table>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN</td><td>BEGIN</td></tr>
 <tr><td>2</td><td>A</td><td>UPDATE tk SET so_du = 70 WHERE id = 1</td><td>UPDATE 1</td></tr>
@@ -10670,15 +10670,15 @@ CALL dem_xac('pgstattuple(''don'') sau VACUUM — A đã COMMIT');</code></pre>
 <div class="out">INSERT 0 10000<br>
 UPDATE 10000</div>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN ISOLATION LEVEL REPEATABLE READ</td><td>BEGIN</td></tr>
 <tr><td>2</td><td>A</td><td>SELECT count(*) FROM don</td><td>10000</td></tr>
 <tr><td>3</td><td>B</td><td>VACUUM don</td><td>VACUUM</td></tr>
-<tr><td>4</td><td>-</td><td>pgstattuple('don') sau VACUUM — A vẫn mở giao dịch</td><td>sống 10000, chết (dead) 10000</td></tr>
+<tr><td>4</td><td>-</td><td>pgstattuple('don') after VACUUM, A's transaction still open</td><td>sống 10000, chết (dead) 10000</td></tr>
 <tr><td>5</td><td>A</td><td>COMMIT</td><td>COMMIT</td></tr>
 <tr><td>6</td><td>B</td><td>VACUUM don</td><td>VACUUM</td></tr>
-<tr><td>7</td><td>-</td><td>pgstattuple('don') sau VACUUM — A đã COMMIT</td><td>sống 10000, chết (dead) 0</td></tr>
+<tr><td>7</td><td>-</td><td>pgstattuple('don') sau VACUUM — A đã COMMIT</td><td>live 10000, dead 0</td></tr>
 </tbody>
 </table>
 <p>While A is open: 10,000 dead versions survive VACUUM — A's snapshot might still need them. Once A commits, VACUUM removes all 10,000 (the small DO loop repeats VACUUM if some other snapshot — a background worker, say — still covers the rows for a moment; ANY open snapshot counts, not only A's). In production the "A" is often an app that ran <code>BEGIN</code> and then waited for a user, or a crashed worker whose connection stayed <strong>idle in transaction</strong>.</p>
@@ -10743,10 +10743,10 @@ EXEC xong 'A';</code></pre>
 </tbody>
 </table>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN TRAN; UPDATE tk SET so_du = 70</td><td>1 dòng — CHƯA commit</td></tr>
-<tr><td>2</td><td>B</td><td>(READ COMMITTED) SELECT so_du</td><td>100 — không bị chặn, đọc bản đã commit</td></tr>
+<tr><td>2</td><td>B</td><td>(READ COMMITTED) SELECT so_du</td><td>100: not blocked, reads the committed version</td></tr>
 <tr><td>3</td><td>A</td><td>số bản cũ MỚI xuất hiện trong version store (tempdb)</td><td>1</td></tr>
 <tr><td>4</td><td>A</td><td>COMMIT</td><td>so_du = 70 đã chốt</td></tr>
 <tr><td>5</td><td>B</td><td>(READ COMMITTED) SELECT so_du</td><td>70</td></tr>
@@ -10773,7 +10773,7 @@ END CATCH
 SELECT @v = so_du FROM tk WHERE id = 1;
 INSERT @nk VALUES (6, 'A', N'SELECT so_du (sau cùng)', @v);</code></pre>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>(SNAPSHOT) BEGIN TRAN; SELECT so_du</td><td>100</td></tr>
 <tr><td>2</td><td>B</td><td>UPDATE so_du = so_du − 50 (tự commit)</td><td>so_du = 50</td></tr>
@@ -10997,7 +10997,7 @@ INSERT @nk VALUES (5, 'B', N'UPDATE tk … WHERE id = 1 (chờ A → vòng tròn
 COMMIT;
 INSERT @nk VALUES (6, 'B', N'COMMIT', N'thành công');</code></pre>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN TRAN; UPDATE tk … WHERE id = 1</td><td>giữ khoá X dòng 1</td></tr>
 <tr><td>2</td><td>B</td><td>BEGIN TRAN; UPDATE tk … WHERE id = 2</td><td>giữ khoá X dòng 2</td></tr>
@@ -11080,15 +11080,15 @@ CALL chay('A', 'ROLLBACK');
 CALL chay('B', 'COMMIT');</code></pre>
 <div class="out">INSERT 0 2</div>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN</td><td>BEGIN</td></tr>
 <tr><td>2</td><td>B</td><td>BEGIN</td><td>BEGIN</td></tr>
 <tr><td>3</td><td>A</td><td>UPDATE tk SET so_du = so_du - 10 WHERE id = 1</td><td>UPDATE 1</td></tr>
 <tr><td>4</td><td>B</td><td>UPDATE tk SET so_du = so_du - 10 WHERE id = 2</td><td>UPDATE 1</td></tr>
-<tr><td>5</td><td>B</td><td>UPDATE tk SET so_du = so_du + 10 WHERE id = 1</td><td>⏳ bị chặn — chờ khoá của phiên A</td></tr>
+<tr><td>5</td><td>B</td><td>UPDATE tk SET so_du = so_du + 10 WHERE id = 1</td><td>⏳ blocked, waiting for session A's lock</td></tr>
 <tr><td>6</td><td>A</td><td>UPDATE tk SET so_du = so_du + 10 WHERE id = 2</td><td>❌ 40P01: deadlock detected</td></tr>
-<tr><td>7</td><td>B</td><td>↳ (lệnh đang chờ ở trên chạy xong)</td><td>UPDATE 1</td></tr>
+<tr><td>7</td><td>B</td><td>↳ (the waiting command above completes)</td><td>UPDATE 1</td></tr>
 <tr><td>8</td><td>A</td><td>ROLLBACK</td><td>ROLLBACK</td></tr>
 <tr><td>9</td><td>B</td><td>COMMIT</td><td>COMMIT</td></tr>
 </tbody>
@@ -11164,15 +11164,15 @@ UPDATE tk SET so_du = @v - 50 WHERE id = 1;
 COMMIT;
 INSERT @nk VALUES (6, 'B', N'UPDATE so_du = ' + CAST(@v AS NVARCHAR(10)) + N' − 50; COMMIT', N'so_du = ' + CAST(@v - 50 AS NVARCHAR(10)));</code></pre>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN TRAN; SELECT so_du … WITH (UPDLOCK, ROWLOCK)</td><td>100</td></tr>
-<tr><td>2</td><td>B</td><td>BEGIN TRAN; SELECT so_du … WITH (UPDLOCK, ROWLOCK)</td><td>⏳ bị chặn — chờ khoá của A (LCK_M_U)</td></tr>
+<tr><td>2</td><td>B</td><td>BEGIN TRAN; SELECT so_du … WITH (UPDLOCK, ROWLOCK)</td><td>⏳ blocked, waiting for session A's lock (LCK_M_U)</td></tr>
 <tr><td>3</td><td>A</td><td>UPDATE so_du = 100 − 30</td><td>so_du = 70</td></tr>
 <tr><td>4</td><td>A</td><td>COMMIT</td><td>nhả khoá U/X</td></tr>
 <tr><td>5</td><td>B</td><td>↳ SELECT … WITH (UPDLOCK) ở bước 2 chạy xong</td><td>70</td></tr>
 <tr><td>6</td><td>B</td><td>UPDATE so_du = 70 − 50; COMMIT</td><td>so_du = 20</td></tr>
-<tr><td>7</td><td>A</td><td>SELECT so_du (sau cùng)</td><td>20 — đúng: 100 − 30 − 50</td></tr>
+<tr><td>7</td><td>A</td><td>SELECT so_du (sau cùng)</td><td>20, correct: 100 − 30 − 50</td></tr>
 </tbody>
 </table>
 <p>B's read waits on <code>LCK_M_U</code> (an update lock can only be held by one session), then reads 70, not a stale 100 — final balance 20, correct. The U lock is the key: plain HOLDLOCK would give both sessions an S lock, and both would then deadlock trying to upgrade to X.</p>
@@ -11194,15 +11194,15 @@ CALL chay('B', 'SELECT so_du FROM tk WHERE id = 1 FOR UPDATE NOWAIT');
 CALL chay('A', 'COMMIT');</code></pre>
 <div class="out">INSERT 0 1</div>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN</td><td>BEGIN</td></tr>
 <tr><td>2</td><td>A</td><td>SELECT so_du FROM tk WHERE id = 1 FOR UPDATE</td><td>100</td></tr>
 <tr><td>3</td><td>B</td><td>BEGIN</td><td>BEGIN</td></tr>
-<tr><td>4</td><td>B</td><td>SELECT so_du FROM tk WHERE id = 1 FOR UPDATE</td><td>⏳ bị chặn — chờ khoá của phiên A</td></tr>
+<tr><td>4</td><td>B</td><td>SELECT so_du FROM tk WHERE id = 1 FOR UPDATE</td><td>⏳ blocked, waiting for session A's lock</td></tr>
 <tr><td>5</td><td>A</td><td>UPDATE tk SET so_du = 70 WHERE id = 1</td><td>UPDATE 1</td></tr>
 <tr><td>6</td><td>A</td><td>COMMIT</td><td>COMMIT</td></tr>
-<tr><td>7</td><td>B</td><td>↳ (lệnh đang chờ ở trên chạy xong)</td><td>70</td></tr>
+<tr><td>7</td><td>B</td><td>↳ (the waiting command above completes)</td><td>70</td></tr>
 <tr><td>8</td><td>B</td><td>UPDATE tk SET so_du = 20 WHERE id = 1</td><td>UPDATE 1</td></tr>
 <tr><td>9</td><td>B</td><td>COMMIT</td><td>COMMIT</td></tr>
 <tr><td>10</td><td>A</td><td>SELECT so_du FROM tk WHERE id = 1</td><td>20</td></tr>
@@ -11315,10 +11315,10 @@ BEGIN CATCH
   INSERT @nk VALUES (3, 'B', N'SET LOCK_TIMEOUT 0; lấy việc 1 WITH (UPDLOCK, ROWLOCK)', dbo.gon(ERROR_MESSAGE()));
 END CATCH</code></pre>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>A</td><td>BEGIN TRAN; lấy 1 việc WITH (UPDLOCK, READPAST, ROWLOCK)</td><td>nhận việc số 1 (chưa commit)</td></tr>
-<tr><td>2</td><td>B</td><td>lấy 1 việc WITH (UPDLOCK, READPAST, ROWLOCK)</td><td>nhận việc số 2 — không phải chờ</td></tr>
+<tr><td>1</td><td>A</td><td>BEGIN TRAN; lấy 1 việc WITH (UPDLOCK, READPAST, ROWLOCK)</td><td>takes job 1 (not committed)</td></tr>
+<tr><td>2</td><td>B</td><td>lấy 1 việc WITH (UPDLOCK, READPAST, ROWLOCK)</td><td>takes job 2, no waiting</td></tr>
 <tr><td>3</td><td>B</td><td>SET LOCK_TIMEOUT 0; lấy việc 1 WITH (UPDLOCK, ROWLOCK)</td><td>Msg 1222: Lock request time out period exceeded.</td></tr>
 <tr><td>4</td><td>A</td><td>COMMIT</td><td>xong</td></tr>
 </tbody>
@@ -11343,7 +11343,7 @@ CALL chay('A', 'COMMIT');
 CALL chay('B', 'COMMIT');</code></pre>
 <div class="out">INSERT 0 3</div>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN</td><td>BEGIN</td></tr>
 <tr><td>2</td><td>A</td><td>SELECT id FROM viec WHERE trang_thai = 'cho' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED</td><td>1</td></tr>
@@ -11673,7 +11673,7 @@ CALL chay('A', 'COMMIT');                                                      -
 CALL chay('A', 'SELECT string_agg(id || ''='' || so_du, '', '' ORDER BY id) FROM tk');</code></pre>
 <div class="out">INSERT 0 2</div>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN</td><td>BEGIN</td></tr>
 <tr><td>2</td><td>A</td><td>UPDATE tk SET so_du = so_du - 50 WHERE id = 1</td><td>UPDATE 1</td></tr>
@@ -11811,13 +11811,13 @@ END
 SELECT @v = so_du FROM tk WHERE id = 1;
 INSERT @nk VALUES (5, 'A', N'SELECT so_du (sau cùng)', CAST(@v AS NVARCHAR(10)) + N' — đúng: 100 − 50 − 30');</code></pre>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>lần thử 1: BEGIN TRAN (SNAPSHOT); SELECT so_du</td><td>100</td></tr>
 <tr><td>2</td><td>B</td><td>UPDATE so_du = so_du − 50 (tự commit)</td><td>1 dòng</td></tr>
-<tr><td>3</td><td>A</td><td>lần thử 1: UPDATE − 30</td><td>Msg 3960: Snapshot isolation transaction aborted due to update conflic…</td></tr>
-<tr><td>4</td><td>A</td><td>lần thử 2: đọc 50, UPDATE − 30, COMMIT</td><td>thành công</td></tr>
-<tr><td>5</td><td>A</td><td>SELECT so_du (sau cùng)</td><td>20 — đúng: 100 − 50 − 30</td></tr>
+<tr><td>3</td><td>A</td><td>attempt 1: UPDATE − 30</td><td>Msg 3960: Snapshot isolation transaction aborted due to update conflic…</td></tr>
+<tr><td>4</td><td>A</td><td>attempt 2: read 50, UPDATE − 30, COMMIT</td><td>thành công</td></tr>
+<tr><td>5</td><td>A</td><td>SELECT so_du (sau cùng)</td><td>20, correct: 100 − 50 − 30</td></tr>
 </tbody>
 </table>
 <p>Attempt 1 hits 3960; attempt 2 re-reads (50, not 100) and succeeds; final 20 — correct. Re-reading is the point: retrying only the failed UPDATE with old values would recreate the lost update.</p>
@@ -11845,14 +11845,14 @@ END $$;
 CALL chay('A', 'SELECT so_du FROM tk WHERE id = 1');</code></pre>
 <div class="out">INSERT 0 1</div>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN ISOLATION LEVEL SERIALIZABLE</td><td>BEGIN</td></tr>
 <tr><td>2</td><td>A</td><td>SELECT so_du FROM tk WHERE id = 1</td><td>100</td></tr>
 <tr><td>3</td><td>B</td><td>UPDATE tk SET so_du = so_du - 50 WHERE id = 1</td><td>UPDATE 1</td></tr>
 <tr><td>4</td><td>A</td><td>UPDATE tk SET so_du = so_du - 30 WHERE id = 1</td><td>❌ 40001: could not serialize access due to concurrent update</td></tr>
 <tr><td>5</td><td>A</td><td>COMMIT</td><td>ROLLBACK</td></tr>
-<tr><td>6</td><td>A</td><td>→ gặp 40001: ROLLBACK rồi thử lại, lần 2</td><td></td></tr>
+<tr><td>6</td><td>A</td><td>→ hits 40001: ROLLBACK, then retry, attempt 2</td><td></td></tr>
 <tr><td>7</td><td>A</td><td>ROLLBACK</td><td>ROLLBACK</td></tr>
 <tr><td>8</td><td>A</td><td>BEGIN ISOLATION LEVEL SERIALIZABLE</td><td>BEGIN</td></tr>
 <tr><td>9</td><td>A</td><td>SELECT so_du FROM tk WHERE id = 1</td><td>50</td></tr>
@@ -11989,12 +11989,12 @@ SELECT 'A' AS phien, open_transaction_count FROM sys.dm_exec_sessions WHERE sess
 </tbody>
 </table>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN TRAN; UPDATE … (rồi để đó, chưa COMMIT)</td><td>1 dòng</td></tr>
 <tr><td>2</td><td>B</td><td>SELECT so_du FROM tk WHERE id = 1</td><td>⏳ bị chặn</td></tr>
-<tr><td>3</td><td>A</td><td>COMMIT (cuối cùng)</td><td>nhả khoá</td></tr>
-<tr><td>4</td><td>B</td><td>↳ SELECT ở bước 2 chạy xong</td><td>70</td></tr>
+<tr><td>3</td><td>A</td><td>COMMIT (cuối cùng)</td><td>releases the lock</td></tr>
+<tr><td>4</td><td>B</td><td>↳ the SELECT of step 2 completes</td><td>70</td></tr>
 </tbody>
 </table>
 <p>The views say it plainly: B's SELECT waits on <code>LCK_M_S</code>, blocked by A; A holds KEY X (GRANT) while B's KEY S is in state WAIT; A has 1 open transaction. On a busy system this becomes a <strong>blocking chain</strong>: C waits for B who waits for A.</p>
@@ -12015,13 +12015,13 @@ ORDER BY 1;</code></pre>
 </tbody>
 </table>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN</td><td>BEGIN</td></tr>
 <tr><td>2</td><td>A</td><td>UPDATE tk SET so_du = 70 WHERE id = 1</td><td>UPDATE 1</td></tr>
-<tr><td>3</td><td>B</td><td>UPDATE tk SET so_du = so_du - 50 WHERE id = 1</td><td>⏳ bị chặn — chờ khoá của phiên A</td></tr>
+<tr><td>3</td><td>B</td><td>UPDATE tk SET so_du = so_du - 50 WHERE id = 1</td><td>⏳ blocked, waiting for session A's lock</td></tr>
 <tr><td>4</td><td>A</td><td>COMMIT</td><td>COMMIT</td></tr>
-<tr><td>5</td><td>B</td><td>↳ (lệnh đang chờ ở trên chạy xong)</td><td>UPDATE 1</td></tr>
+<tr><td>5</td><td>B</td><td>↳ (the waiting command above completes)</td><td>UPDATE 1</td></tr>
 </tbody>
 </table>
 </div>
@@ -12223,13 +12223,13 @@ INSERT @nk VALUES (5, 'A', N'SELECT so_du (sau cùng)', CAST(@v AS NVARCHAR(10))
 <pre><code class="language-sql">UPDATE tk SET so_du = so_du - 80 WHERE id = 1 AND so_du &gt;= 80;   -- waits for A, then re-checks
 INSERT @nk VALUES (4, 'B', N'↳ UPDATE ở bước 2 chạy xong', CAST(@@ROWCOUNT AS NVARCHAR(10)) + N' dòng — không đủ tiền, không rút');</code></pre>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>A</td><td>UPDATE so_du = so_du − 80 WHERE so_du &gt;= 80</td><td>1 dòng (chưa commit)</td></tr>
-<tr><td>2</td><td>B</td><td>UPDATE so_du = so_du − 80 WHERE so_du &gt;= 80</td><td>⏳ bị chặn — chờ khoá của A (LCK_M_U)</td></tr>
+<tr><td>1</td><td>A</td><td>UPDATE so_du = so_du − 80 WHERE so_du &gt;= 80</td><td>1 row (not committed)</td></tr>
+<tr><td>2</td><td>B</td><td>UPDATE so_du = so_du − 80 WHERE so_du &gt;= 80</td><td>⏳ blocked, waiting for session A's lock (LCK_M_U)</td></tr>
 <tr><td>3</td><td>A</td><td>COMMIT</td><td>so_du = 20</td></tr>
-<tr><td>4</td><td>B</td><td>↳ UPDATE ở bước 2 chạy xong</td><td>0 dòng — không đủ tiền, không rút</td></tr>
-<tr><td>5</td><td>A</td><td>SELECT so_du (sau cùng)</td><td>20 — không bao giờ âm</td></tr>
+<tr><td>4</td><td>B</td><td>↳ UPDATE ở bước 2 chạy xong</td><td>0 rows: not enough money, no withdrawal</td></tr>
+<tr><td>5</td><td>A</td><td>SELECT so_du (sau cùng)</td><td>20, never negative</td></tr>
 </tbody>
 </table>
 <p>B's UPDATE waits on A's lock (<code>LCK_M_U</code>); once A commits, SQL Server re-reads the row (20) and the condition <code>so_du &gt;= 80</code> is false → <strong>0 rows</strong>: the second ATM must say "insufficient funds". Final balance 20, never negative, and nothing was lost.</p>
@@ -12242,13 +12242,13 @@ CALL nhan('B');                                          -- B re-checks the NEW 
 CALL chay('A', 'SELECT so_du FROM tk WHERE id = 1');</code></pre>
 <div class="out">INSERT 0 1</div>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN</td><td>BEGIN</td></tr>
 <tr><td>2</td><td>A</td><td>UPDATE tk SET so_du = so_du - 80 WHERE id = 1 AND so_du &gt;= 80</td><td>UPDATE 1</td></tr>
-<tr><td>3</td><td>B</td><td>UPDATE tk SET so_du = so_du - 80 WHERE id = 1 AND so_du &gt;= 80</td><td>⏳ bị chặn — chờ khoá của phiên A</td></tr>
+<tr><td>3</td><td>B</td><td>UPDATE tk SET so_du = so_du - 80 WHERE id = 1 AND so_du &gt;= 80</td><td>⏳ blocked, waiting for session A's lock</td></tr>
 <tr><td>4</td><td>A</td><td>COMMIT</td><td>COMMIT</td></tr>
-<tr><td>5</td><td>B</td><td>↳ (lệnh đang chờ ở trên chạy xong)</td><td>UPDATE 0</td></tr>
+<tr><td>5</td><td>B</td><td>↳ (the waiting command above completes)</td><td>UPDATE 0</td></tr>
 <tr><td>6</td><td>A</td><td>SELECT so_du FROM tk WHERE id = 1</td><td>20</td></tr>
 </tbody>
 </table>
@@ -12331,13 +12331,13 @@ EXEC cho 'B', 2;
 SELECT @v = COUNT(*) FROM truc_ca WHERE dang_truc = 1;
 INSERT @nk VALUES (5, 'A', N'đếm người đang trực (sau cùng)', CAST(@v AS NVARCHAR(10)) + N' — luật được giữ');</code></pre>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>A</td><td>(REPEATABLE READ) An: đếm người đang trực</td><td>2</td></tr>
-<tr><td>2</td><td>B</td><td>(REPEATABLE READ) Bình: đếm người đang trực</td><td>2</td></tr>
+<tr><td>1</td><td>A</td><td>(REPEATABLE READ) An: count people on duty</td><td>2</td></tr>
+<tr><td>2</td><td>B</td><td>(REPEATABLE READ) Bình: count people on duty</td><td>2</td></tr>
 <tr><td>3</td><td>A</td><td>IF còn ≥ 2 THEN An nghỉ</td><td>Msg 1205: Transaction (Process ID …) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.</td></tr>
-<tr><td>4</td><td>B</td><td>IF còn ≥ 2 THEN Bình nghỉ; COMMIT</td><td>COMMIT thành công — 1 dòng đổi</td></tr>
-<tr><td>5</td><td>A</td><td>đếm người đang trực (sau cùng)</td><td>1 — luật được giữ</td></tr>
+<tr><td>4</td><td>B</td><td>IF ≥ 2 left THEN Bình goes off duty; COMMIT</td><td>COMMIT succeeds: 1 row changed</td></tr>
+<tr><td>5</td><td>A</td><td>count people on duty (at the end)</td><td>1: the rule holds</td></tr>
 </tbody>
 </table>
 <p>Both counts take S locks on BOTH rows and keep them (REPEATABLE READ). An's UPDATE needs X on An's row — Bình holds S on it — wait. Bình's UPDATE needs X on Bình's row — An holds S — wait. A cycle: SQL Server kills A (it asked for <code>DEADLOCK_PRIORITY LOW</code>) with Msg 1205, B leaves, and 1 doctor stays on call. The rule is kept — but through a deadlock, so the application still needs a retry.</p>
@@ -12404,10 +12404,10 @@ UPDATE tk SET so_du = so_du - 10 WHERE id = 2;
 COMMIT;
 INSERT @nk VALUES (5, 'B', N'UPDATE id = 2 (−10); COMMIT', N'thành công');</code></pre>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN TRAN; UPDATE id = 1 (−10)</td><td>giữ khoá dòng 1</td></tr>
-<tr><td>2</td><td>B</td><td>BEGIN TRAN; UPDATE id = 1 (+10)</td><td>⏳ bị chặn — chờ khoá của A (LCK_M_X)</td></tr>
+<tr><td>2</td><td>B</td><td>BEGIN TRAN; UPDATE id = 1 (+10)</td><td>⏳ blocked, waiting for session A's lock (LCK_M_X)</td></tr>
 <tr><td>3</td><td>A</td><td>UPDATE id = 2 (+10); COMMIT</td><td>thành công — không có vòng chờ</td></tr>
 <tr><td>4</td><td>B</td><td>↳ UPDATE id = 1 (+10) chạy xong</td><td>1 dòng</td></tr>
 <tr><td>5</td><td>B</td><td>UPDATE id = 2 (−10); COMMIT</td><td>thành công</td></tr>
@@ -12433,15 +12433,15 @@ CALL chay('B', 'UPDATE tk SET so_du = so_du - 10 WHERE id = 2');
 CALL chay('B', 'COMMIT');</code></pre>
 <div class="out">INSERT 0 2</div>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN</td><td>BEGIN</td></tr>
 <tr><td>2</td><td>B</td><td>BEGIN</td><td>BEGIN</td></tr>
 <tr><td>3</td><td>A</td><td>UPDATE tk SET so_du = so_du - 10 WHERE id = 1</td><td>UPDATE 1</td></tr>
-<tr><td>4</td><td>B</td><td>UPDATE tk SET so_du = so_du + 10 WHERE id = 1</td><td>⏳ bị chặn — chờ khoá của phiên A</td></tr>
+<tr><td>4</td><td>B</td><td>UPDATE tk SET so_du = so_du + 10 WHERE id = 1</td><td>⏳ blocked, waiting for session A's lock</td></tr>
 <tr><td>5</td><td>A</td><td>UPDATE tk SET so_du = so_du + 10 WHERE id = 2</td><td>UPDATE 1</td></tr>
 <tr><td>6</td><td>A</td><td>COMMIT</td><td>COMMIT</td></tr>
-<tr><td>7</td><td>B</td><td>↳ (lệnh đang chờ ở trên chạy xong)</td><td>UPDATE 1</td></tr>
+<tr><td>7</td><td>B</td><td>↳ (the waiting command above completes)</td><td>UPDATE 1</td></tr>
 <tr><td>8</td><td>B</td><td>UPDATE tk SET so_du = so_du - 10 WHERE id = 2</td><td>UPDATE 1</td></tr>
 <tr><td>9</td><td>B</td><td>COMMIT</td><td>COMMIT</td></tr>
 </tbody>
@@ -12595,7 +12595,7 @@ CALL chay('A', 'CALL chuyen_tien(1, 99, 10)');       -- no such account
 CALL chay('A', 'SELECT string_agg(id || ''='' || so_du, '', '' ORDER BY id) FROM tk');</code></pre>
 <div class="out">INSERT 0 2</div>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>CALL chuyen_tien(1, 2, 30)</td><td>CALL</td></tr>
 <tr><td>2</td><td>A</td><td>CALL chuyen_tien(1, 2, 500)</td><td>❌ 23514: new row for relation "tk" violates check constraint "tk_so_du_check"</td></tr>
@@ -12734,12 +12734,12 @@ CALL chay('A', 'SELECT string_agg(id || ''='' || so_du, '', '' ORDER BY id) FROM
 </tbody>
 </table>
 <table>
-<thead><tr><th>bước</th><th>phiên</th><th>lệnh</th><th>kết quả</th></tr></thead>
+<thead><tr><th>step</th><th>session</th><th>command</th><th>result</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A</td><td>BEGIN TRAN; UPDATE … (rồi để đó, chưa COMMIT)</td><td>1 dòng</td></tr>
 <tr><td>2</td><td>B</td><td>SELECT so_du FROM tk WHERE id = 1</td><td>⏳ bị chặn</td></tr>
-<tr><td>3</td><td>A</td><td>COMMIT (cuối cùng)</td><td>nhả khoá</td></tr>
-<tr><td>4</td><td>B</td><td>↳ SELECT ở bước 2 chạy xong</td><td>70</td></tr>
+<tr><td>3</td><td>A</td><td>COMMIT (cuối cùng)</td><td>releases the lock</td></tr>
+<tr><td>4</td><td>B</td><td>↳ the SELECT of step 2 completes</td><td>70</td></tr>
 </tbody>
 </table>
 <p class="nhan">Model answer</p>

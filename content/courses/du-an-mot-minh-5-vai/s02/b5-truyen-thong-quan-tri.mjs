@@ -116,7 +116,7 @@ ${tomTat([
   t('Practice the No-Surprises Escalation Ladder: flag Amber/Red slips early using Situation → Impact → 2 Options → Recommendation.', 'Áp dụng Thang Leo thang Không bất ngờ: báo cờ Vàng/Đỏ sớm theo khung Tình huống → Tác động → 2 Phương án → Đề xuất.'),
   t('Protect data hygiene across every channel: zero real PII in screenshots/reports and zero secrets pasted in chat or public AI.', 'Giữ vệ sinh dữ liệu trên mọi kênh: không lộ PII thật trong ảnh chụp/báo cáo và không dán bí mật vào chat hay AI công cộng.')
 ], en)}
-<p>${t('Cross-references: ', 'Đọc thêm: ')}${cs('agile-teamwork', 'agl-6-3-bao-cao', 'Agile Teamwork 6.3 — Báo cáo')} · ${cs('agile-teamwork', 'agl-9-5-qa-cr', '9.5 — Q&A & CR')} · ${cs('agile-teamwork', 'agl-9-7-bao-cao-hourensou', '9.7 — Hourensou')} · ${cs('huong-dan-ct-work', 'ctw-10-cong-khach-hang', 'Cổng khách CT Work')}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-2-6-report1-report2', t('2.6 — Report 1 & Report 2 (PMP + Project Tracking)', '2.6 — Report 1 & Report 2 (PMP + Project Tracking)'))}.</p>
+<p>${t('Cross-references: ', 'Đọc thêm: ')}${cs('agile-teamwork', 'agl-6-3-bao-cao', t('Agile Teamwork 6.3 — Reporting', 'Agile Teamwork 6.3 — Báo cáo'))} · ${cs('agile-teamwork', 'agl-9-5-qa-cr', '9.5 — Q&A & CR')} · ${cs('agile-teamwork', 'agl-9-7-bao-cao-hourensou', '9.7 — Hourensou')} · ${cs('huong-dan-ct-work', 'ctw-10-cong-khach-hang', t('CT Work client portal', 'Cổng khách CT Work'))}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-2-6-report1-report2', t('2.6 — Report 1 & Report 2 (PMP + Project Tracking)', '2.6 — Report 1 & Report 2 (PMP + Project Tracking)'))}.</p>
 `);
 };
 

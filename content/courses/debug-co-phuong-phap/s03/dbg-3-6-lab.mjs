@@ -3,7 +3,7 @@
  * Mã + output THẬT (Node v22.22.2, Linux): _ma-3-6.mjs sinh từ ~/dbg-lab/ch3/lab; bản sửa chạy ở ch3/lab-sua. Đáp án ở cuối bài, khối riêng.
  * Phiên đáp án: node inspect (điều kiện, logpoint dạng điều kiện in rồi false, attach -p PID sau SIGUSR1) + cdp.mjs (ngoại lệ caught).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { TAO, L1, L2, L3, L4 } from './_ma-3-6.mjs';
 
 const ma = (s) => `<pre><code class="language-js">${s}</code></pre>`;
@@ -96,9 +96,9 @@ số lượt đọc được: 4
 {"nguoiId":12,"ten":"Bình","luc":"2026-11-23T20:40:39.689Z"}</div>`;
 
 const NGUON = [
-  nguon('🟦', 'VS Code — Node.js debugging', 'Tra lại cách đặt từng loại breakpoint và attach khi làm lab.', 'https://code.visualstudio.com/docs/nodejs/nodejs-debugging'),
-  nguon('📘', 'MDN — Array.prototype.sort (compareFn)', 'Hàm so sánh phải trả số âm / 0 / dương, không phải true/false.', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort'),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-0-9-bat-dau-khi-khong-co', title: 'Mẫu nhật ký gỡ lỗi năm dòng', sub: 'Mỗi lỗi trong lab nộp đúng mẫu này.', cta: 'Ôn lại →' }),
+  nguon('🟦', 'VS Code — Node.js debugging', 'Look up how to set each kind of breakpoint and attach while doing the lab.|||Tra lại cách đặt từng loại breakpoint và attach khi làm lab.', 'https://code.visualstudio.com/docs/nodejs/nodejs-debugging'),
+  nguon('📘', 'MDN — Array.prototype.sort (compareFn)', 'A comparator must return negative / 0 / positive, not true/false.|||Hàm so sánh phải trả số âm / 0 / dương, không phải true/false.', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort'),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-0-9-bat-dau-khi-khong-co', title: 'The five-line debugging journal template|||Mẫu nhật ký gỡ lỗi năm dòng', sub: 'Hand in each bug of the lab in exactly this format.|||Mỗi lỗi trong lab nộp đúng mẫu này.', cta: 'Review →|||Ôn lại →' }),
 ].join('\n');
 
 export default {
@@ -175,7 +175,7 @@ ${ma(L4)}
 
 <h3>🛠 Project milestone</h3>
 <p>Apply this to your own course project: add a committed (or documented) <code>launch.json</code> with launch + attach configurations, <code>skipFiles</code>, and one README line "how to debug". Pick one real bug from your project's backlog and solve it debugger-only, with a log.</p>
-${NGUON}
+${ve(NGUON, 'en')}
 
 <h3>Answers (check only after writing yours)</h3>
 <div class="callout">
@@ -258,7 +258,7 @@ ${ma(L4)}
 
 <h3>🛠 Mốc dự án</h3>
 <p>Áp vào dự án cuối khoá của bạn: thêm <code>launch.json</code> (commit hoặc ghi trong tài liệu) có cấu hình launch + attach, <code>skipFiles</code>, và một dòng README "cách debug". Chọn một lỗi thật trong backlog dự án của bạn và giải nó chỉ bằng debugger, có nhật ký.</p>
-${NGUON}
+${ve(NGUON, 'vi')}
 
 <h3>Đáp án (chỉ xem sau khi đã viết câu trả lời của mình)</h3>
 <div class="callout">

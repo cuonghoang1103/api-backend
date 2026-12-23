@@ -4,17 +4,17 @@
  * Output THẬT (máy nhà, Node 22.22, Nest 12.6.0, BullMQ 6.7.8, Socket.IO 4.8, Redis 7.4, PostgreSQL 16): lab/c12/moc12 — test
  * src/notifications/moc12.e2e.spec.ts; ../o12db.sh ⇒ lab/c12/o/124-*.txt. Ghép: gen.mjs rồi ghep.sh 124 nst-12-4-hang-doi-realtime.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-9-4-lab', title: 'NestJS 9.4 — Lab: giết worker giữa chừng', sub: 'Bốn bước idempotent và phép thử SIGKILL — mục rubric "không gửi trùng".', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-9-3-events', title: 'NestJS 9.3 — Sự kiện trong tiến trình', sub: 'Vì sao module đặt lịch phát sự kiện thay vì gọi thẳng thông báo.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-10-2-ws-auth-scale', title: 'NestJS 10.2 — Xác thực socket, Redis adapter', sub: 'Hai bản API cùng phát cho mọi socket — nền của "room-hours".', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-9-4-lab', title: 'NestJS 9.4 — Lab: Booking approval and reminder emails through a queue|||NestJS 9.4 — Lab: giết worker giữa chừng', sub: 'The four idempotency steps and the SIGKILL test; rubric item "no duplicate sends".|||Bốn bước idempotent và phép thử SIGKILL — mục rubric "không gửi trùng".', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-9-3-events', title: 'NestJS 9.3 — Events with @nestjs/event-emitter: decoupling modules inside one app|||NestJS 9.3 — Sự kiện trong tiến trình', sub: 'Why the booking module emits an event instead of calling notifications directly.|||Vì sao module đặt lịch phát sự kiện thay vì gọi thẳng thông báo.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-10-2-ws-auth-scale', title: 'NestJS 10.2 — Authenticating sockets, rooms per resource, and scaling with the Redis adapter|||NestJS 10.2 — Xác thực socket, Redis adapter', sub: 'Two API instances both broadcasting to every socket: the base of "room-hours".|||Hai bản API cùng phát cho mọi socket — nền của "room-hours".', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 const NGUON = [
-  nguon('📘', 'BullMQ Docs — Job Ids', 'jobId tự đặt chống thêm trùng; không dùng dấu ":".', 'https://docs.bullmq.io/guide/jobs/job-ids'),
+  nguon('📘', 'BullMQ Docs — Job Ids', 'A custom jobId prevents duplicate adds; do not use ":" in it.|||jobId tự đặt chống thêm trùng; không dùng dấu ":".', 'https://docs.bullmq.io/guide/jobs/job-ids'),
 ].join('\n');
 const MA_EV = "/** mốc 12: admin đổi giờ mở cửa; bookingIds = lịch sắp tới nằm ngoài giờ mới (không bị huỷ — chủ lịch được báo) */\nexport class RoomHoursChanged {\n  static readonly TEN = 'room.hours-changed';\n  constructor(readonly roomId: number, readonly open: string, readonly close: string, readonly bookingIds: number[]) {}\n}";
 const MA_Q = "  /** mốc 12: một job cho mỗi lịch bị ảnh hưởng. jobId gồm cả giờ mới ⇒ admin bấm lại cùng giờ không thêm job; đổi giờ khác thì báo lần nữa */\n  async doiGio(e: RoomHoursChanged) {\n    const ma = `${e.open}${e.close}`.replaceAll(':', '');                       // BullMQ không nhận ':' trong jobId tự đặt\n    await this.q.addBulk(e.bookingIds.map((bookingId) => ({ name: 'doigio', data: { bookingId, open: e.open, close: e.close }, opts: { jobId: `doigio-${bookingId}-${ma}` } })));\n  }\n  // … (trong ThongBaoListener)\n  @OnEvent(RoomHoursChanged.TEN, { suppressErrors: false })\n  khiDoiGio(e: RoomHoursChanged) { return e.bookingIds.length ? this.thongBao.doiGio(e) : undefined; }";
@@ -101,8 +101,8 @@ export default {
 <li>Hours changed ⇒ one event, a job per affected booking (id includes the new hours) and a <code>room-hours</code> socket event.</li>
 <li>Removing the job id stayed green; a job-count assertion now covers that layer. 68/68 green.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -173,8 +173,8 @@ ${NGUON}
 <li>Đổi giờ ⇒ một sự kiện, mỗi lịch bị ảnh hưởng một job (id chứa giờ mới) và một sự kiện socket <code>room-hours</code>.</li>
 <li>Bỏ id job vẫn xanh; thêm phép đếm job để lớp đó cũng có test. 68/68 xanh.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

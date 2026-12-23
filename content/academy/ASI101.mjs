@@ -88,7 +88,9 @@
  * ⚠️ KHÔNG backtick lồng hay ${ } trong chuỗi nội dung — thẻ sách & bảng 60
  * buổi dựng bằng nối chuỗi thường (biến + "chuỗi").
  */
-const bi = (en, vi) => `<div class="ml-en">${en}</div>\n<div class="ml-vi">${vi}</div>`;
+/** Khối dùng chung cho hai thứ tiếng viết 'EN|||VI': mỗi vế lấy phần của mình. */
+const ve = (html, ngon) => html.replace(/(\s*)([^<>]*?)\|\|\|([^<>]*?)(\s*)(?=[<>]|$)/g, (_, truoc, en, vi, sau) => truoc + (ngon === 'en' ? en : vi) + sau);
+const bi = (en, vi) => `<div class="ml-en">${ve(en, 'en')}</div>\n<div class="ml-vi">${ve(vi, 'vi')}</div>`;
 const doc = (slug, title, desc, pairs) => ({ title, slug, type: 'DOCUMENT', description: desc, content: pairs.map(([e, v]) => bi(e, v)).join('\n') });
 const quiz = (slug, title, questions) => ({ title, slug, type: 'QUIZ', description: 'Kiểm tra nhanh kiến thức chương.', quiz: { timeLimitSeconds: 480, questions } });
 
@@ -104,7 +106,7 @@ const sachChinh =
   '<span class="sach-than">' +
   '<span class="sach-ten">Automotive Systems: Principles and Practice</span>' +
   '<span class="sach-phu">G.K. Awari, V.S. Kumbhar, R.B. Tirpude &middot; CRC Press &middot; 2021 &middot; 1st ed &middot; ISBN 9780367498504</span>' +
-  '<span class="sach-nhan-nhom"><span class="sach-nhan chinh">Giáo trình chính</span><span class="sach-nhan giay">Sách giấy</span></span>' +
+  '<span class="sach-nhan-nhom"><span class="sach-nhan chinh">Main textbook|||Giáo trình chính</span><span class="sach-nhan giay">Printed book|||Sách giấy</span></span>' +
   '</span>' +
   '</div></div>';
 
@@ -115,7 +117,7 @@ const sachRef01 =
   '<span class="sach-than">' +
   '<span class="sach-ten">Automotive Software Architectures: An Introduction</span>' +
   '<span class="sach-phu">Miroslaw Staron &middot; Springer &middot; 2021 &middot; 2nd ed &middot; ISBN 9783030659387 &middot; Ref textbook 01 (buổi 43-53)</span>' +
-  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Tham khảo</span><span class="sach-nhan giay">Sách giấy</span></span>' +
+  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Reference|||Tham khảo</span><span class="sach-nhan giay">Printed book|||Sách giấy</span></span>' +
   '</span>' +
   '</div></div>';
 
@@ -126,7 +128,7 @@ const sachRef02 =
   '<span class="sach-than">' +
   '<span class="sach-ten">Introduction to Automotive Engineering</span>' +
   '<span class="sach-phu">R. Sakthivel, Faisal O. Mahroogi, S. Narayan, S. Abudbaker, M. U. Kaisan, Youssef Alammari &middot; Wiley-Scrivener &middot; 2019 &middot; 1st ed &middot; ISBN 9781119479802 &middot; Ref textbook 02 (buổi 39-42)</span>' +
-  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Tham khảo</span><span class="sach-nhan giay">Sách giấy</span></span>' +
+  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Reference|||Tham khảo</span><span class="sach-nhan giay">Printed book|||Sách giấy</span></span>' +
   '</span>' +
   '</div></div>';
 
@@ -159,7 +161,7 @@ const m01 = doc('asi101-0-1-overview', '0.1 — Course profile (FLM Syllabus 144
 <div class="callout warn"><span class="badge">⚠️ No session count published</span> "Time Allocation" gives hours, not sessions. The full 60-session plan (section 0.5) shows 45 contact hours split across <strong>60 sessions</strong> — about <strong>45 minutes per session</strong>. FLM does not state this division explicitly; we computed it from the two published numbers, we did not invent a new one.</div>
 <div class="callout"><span class="badge">No LAB</span> Every one of the 60 sessions is tagged <strong>"Offline"</strong> in the Learning-Teaching Type column of the FLM plan — this course has no lab slot, unlike many other Kỳ 1 subjects.</div>
 <p><em>Course description (FLM):</em> This course equips students with knowledge about car structures, including knowledge related to the structure and operating principles of cars. This knowledge will help students understand cars and be helpful in their future work in programming car systems. The module content also introduces software applications in the automotive industry. In addition, the module also equips students with career orientation, soft skills as well as professional ethical foundation, customer care and initial experiences with cars.</p>
-<p><em>Nguồn: FLM · Syllabus 14453 · QĐ 1028/QĐ-ĐHFPT ngày 21/08/2026.</em></p>`,
+<p><em>Source: FLM · Syllabus 14453 · Decision 1028/QĐ-ĐHFPT of 21/08/2026.</em></p>`,
     `<span class="eyebrow">ASI101 · Mục 0 · 0.1 · Hồ sơ môn</span>
 <h2>Hồ sơ môn — Nhập môn ô tô (ASI101)</h2>
 <p class="lead">Toàn bộ thông tin dưới đây lấy nguyên văn từ <strong>FLM</strong> (hệ thống syllabus của FPTU) để bạn tự đối chiếu.</p>
@@ -205,7 +207,7 @@ const m02 = doc('asi101-0-2-cach-tinh-diem', '0.2 — Grading: 4 items, 100%, fi
 <div class="callout"><span class="badge">Assignment 2's brief, verbatim</span> The Knowledge &amp; Skill column names Assignment 2 explicitly: <strong>"Simulate Ackermann Kinematic Model with Steering Angle Constraints"</strong> — a Matlab simulation task, matching Tools = "Internet ; Matlab simulation online" and session 6's "2.9 Introduction to Matlab Simulation Tool".</div>
 <div class="callout warn"><span class="badge">⚠️ "Project Presentation" vs the grading table</span> Sessions 58-60 are titled "Project Presentation" in the session plan, but the grading table has <strong>no item named "Project"</strong> — the closest match is "Presentation" (20%). We flag the naming gap; we do not assume they are the same grade item.</div>
 <div class="callout"><span class="badge">Two rounds each</span> Assignment has Part=2 and Progress test has Part=2 in the FLM table — each of those two grade items is split into <strong>two rounds</strong>: Assignment 1 (sessions 19-20) + Assignment 2 (sessions 35-36); Progress Test 1 (session 30) + Progress Test 2 (session 54). Each round is roughly worth half of the item's 20%, i.e. ~10%.</div>
-<p><em>Nguồn: FLM · Syllabus 14453 · QĐ 1028/QĐ-ĐHFPT ngày 21/08/2026.</em></p>`,
+<p><em>Source: FLM · Syllabus 14453 · Decision 1028/QĐ-ĐHFPT of 21/08/2026.</em></p>`,
     `<span class="eyebrow">ASI101 · Mục 0 · 0.2 · Cách tính điểm</span>
 <h2>Cách tính điểm — 4 đầu điểm, tổng 100%</h2>
 <table>
@@ -250,7 +252,7 @@ const m03 = doc('asi101-0-3-clo', '0.3 — Course Learning Outcomes (7 CLO)|||0.
 <li><strong>CLO5 + CLO7</strong> — simulation and soft skills, tagged ONLY on the two Assignment blocks (sessions 19-20, 35-36).</li>
 </ul></div>
 <div class="callout warn"><span class="badge">⚠️ Session 1 skips CLO1</span> Session 1 ("Automobile Evaluation and Market Review") is tagged CLO2, CLO6 — <strong>not CLO1</strong>, even though CLO1 is literally "understand the basic structure of vehicles". We report the tag as published; this may simply be because session 1 is market history, not structure yet, but FLM does not explain the gap.</div>
-<p><em>Nguồn: FLM · Syllabus 14453.</em></p>`,
+<p><em>Source: FLM · Syllabus 14453.</em></p>`,
     `<span class="eyebrow">ASI101 · Mục 0 · 0.3 · Chuẩn đầu ra</span>
 <h2>Chuẩn đầu ra môn học — 7 CLO</h2>
 <table>
@@ -288,7 +290,7 @@ const m04 = doc('asi101-0-0-tai-lieu', '0.4 — Course materials & tools (3 book
 <h3>Tools (FLM, verbatim)</h3>
 <p><strong>Internet ; Matlab simulation online</strong> — session 6 introduces "2.9 Introduction to Matlab Simulation Tool", and Matlab is used again for Assignment 2 (sessions 35-36, simulating the Ackermann steering model).</p>
 <div class="callout"><span class="badge">⚠️ FLM has slides &amp; an assignment file we cannot mirror here</span> The S-Download column of the session plan lists two files: <strong>ASI101_Slide</strong> and <strong>ASI101_Assignment</strong> — so the school DOES publish its own slide deck and assignment brief, but only downloadable from inside FLM (you must sign in with your FPTU account). We do not have a copy of those files, and the URLs column for all 60 sessions is empty (no external link either).</div>
-<p><em>Nguồn: FLM · Syllabus 14453.</em></p>`,
+<p><em>Source: FLM · Syllabus 14453.</em></p>`,
     `<span class="eyebrow">ASI101 · Mục 0 · 0.4 · Giáo trình &amp; công cụ</span>
 <h2>Giáo trình &amp; công cụ</h2>
 <p class="lead">Đủ <strong>3</strong> tài liệu chính thức của FLM cho ASI101. Tài liệu <strong>chính</strong> (Is Main Material = True) là sách của Awari/Kumbhar/Tirpude; hai tài liệu còn lại là sách tham khảo dùng ở nửa sau kế hoạch (xem mục 0.5).</p>
@@ -312,7 +314,7 @@ const m06 = doc('asi101-0-6-nhiem-vu-sinh-vien', '0.6 — Student tasks (verbati
 <li>Student is responsible to do all exercises given by instructor in class or at home and submit on time.</li>
 <li>Constantly follow announcements on LMS at <a href="https://flm.fpt.edu.vn" target="_blank" rel="noopener">flm.fpt.edu.vn</a> for up-to-date course information regarding assignment submission and feedback on assignments and project work.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 14453.</em></p>`,
+<p><em>Source: FLM · Syllabus 14453.</em></p>`,
     `<span class="eyebrow">ASI101 · Mục 0 · 0.6 · Nhiệm vụ sinh viên</span>
 <h2>Nhiệm vụ sinh viên (nguyên văn FLM, dịch)</h2>
 <ul>
@@ -386,7 +388,7 @@ const buoiData = [
   [59, 'Project Presentation', 'Thuyết trình đồ án (Project Presentation)', 'CLOs 1-7', '15.3'],
   [60, 'Project Presentation', 'Thuyết trình đồ án (Project Presentation)', 'CLOs 1-7', '15.3'],
 ];
-const rowHtml = (r) => '<tr><td>Buổi ' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td></tr>';
+const rowHtml = (r) => '<tr><td>Session ' + r[0] + '|||Buổi ' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td></tr>';
 const buoiRowsHtml = buoiData.map(rowHtml).join('');
 const buoiTableEn =
   '<table><tr><th>Session</th><th>Topic (English, verbatim FLM)</th><th>Chủ đề (Việt)</th><th>CLO</th><th>Lesson on site</th></tr>' +
@@ -403,7 +405,7 @@ const m05 = doc('asi101-0-5-ke-hoach-60-buoi', '0.5 — Full 60-session plan|||0
     '<p class="lead">All 45 contact hours (60 sessions) exactly as scheduled by FLM. The last column shows which lesson on this site covers each session — Chapter 1 (sessions 1-6) is fully taught; Chapters 2-15 are a framework (skeleton) for now.</p>' +
     buoiTableEn +
     '<div class="callout warn"><span class="badge">⚠️ Kept as FLM published it</span><p>Sessions <strong>50 and 51</strong> are word-for-word identical ("18.3 AUTOSAR Development Methodology 18.4 AUTOSAR Meta-Model Meta-Model", itself a typo with "Meta-Model" doubled). Session <strong>48</strong> numbers a sub-item "17.1" twice (Introduction, then Requirements — the second should likely be "17.2"). Session <strong>44</strong> ends with a stray closing quote mark in the raw table. Session <strong>1</strong> is tagged CLO2, CLO6 without CLO1. We report all four exactly as published rather than silently correcting them.</p></div>' +
-    '<p><em>Nguồn: FLM · Syllabus 14453 · thu thập 20/09/2026.</em></p>',
+    '<p><em>Source: FLM · Syllabus 14453 · collected 20/09/2026.</em></p>',
     '<span class="eyebrow">ASI101 · Mục 0 · 0.5 · Kế hoạch 60 buổi</span>' +
     '<h2>Kế hoạch đủ 60 buổi (nguyên văn chủ đề FLM)</h2>' +
     '<p class="lead">Đủ 45 giờ lên lớp (60 buổi) đúng như FLM xếp lịch. Cột cuối cho biết bài nào trên web phủ buổi đó — Chương 1 (buổi 1-6) dạy đầy đủ; Chương 2-15 hiện là khung, sẽ bổ sung chi tiết sau.</p>' +
@@ -424,7 +426,7 @@ const l11 = doc('asi101-1-1-thi-truong-oto', '1.1 — Automobile evaluation & th
     `<span class="eyebrow">ASI101 · Chapter 1 · Lesson 1.1 · Session 1-3 · CLO2, CLO6</span>
 <h2>Automobile evaluation &amp; the automotive market</h2>
 <p class="lead">FLM topics (sessions 1-3): <em>"1. Automobile Evaluation and Market Review — 1.1 Introduction, 1.2 History and Evolution of Vehicles"</em>, <em>"1.3 Indian Automotive Market, 1.4 Global Automotive Market"</em>, <em>"1.5 Automotive Research Perspectives, 1.6 Indian and Global OEMs, 1.7 Indian and Global Auto Components Manufacturers"</em>.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 14453 · buổi 1-3.</p>
+<p class="nhan">Source: FLM · Syllabus 14453 · sessions 1-3.</p>
 <h3>History and evolution of vehicles</h3>
 <p>The automobile did not appear overnight — it evolved through distinct eras, and each era answers a "why" that still shapes today's cars.</p>
 <table>
@@ -449,10 +451,10 @@ const l11 = doc('asi101-1-1-thi-truong-oto', '1.1 — Automobile evaluation & th
 <div class="pitfall"><strong>⚠️ Common mistake.</strong> Calling a components supplier an "OEM" — in the automotive industry, OEM specifically means the vehicle brand, not the parts supplier. Bosch is a components manufacturer that supplies many different OEMs; Bosch itself does not sell a "Bosch car".</div>
 <h3>Automotive research perspectives</h3>
 <p>Research in this field spans several angles: engineering research (better engines, lighter materials), market research (what buyers want, pricing), policy research (emission standards, safety law), and — increasingly — software/AI research (autonomous driving, connected vehicles). A software engineer entering this field usually sits at the intersection of the last one with the first three.</p>
-<div class="note-ct"><strong>Bổ sung của CuongThai (không phải quy định của trường):</strong> Giáo trình chính nhìn từ góc Ấn Độ, nhưng vì bạn học tại Việt Nam, dưới đây là bức tranh thị trường ô tô Việt Nam để đối chiếu.
+<div class="note-ct"><strong>Added by CuongThai (not a university rule):</strong> Giáo trình chính nhìn từ góc Ấn Độ, nhưng vì bạn học tại Việt Nam, dưới đây là bức tranh thị trường ô tô Việt Nam để đối chiếu.
 <h4>Bối cảnh Việt Nam</h4>
 <table>
-<tr><th>Hãng</th><th>Kiểu OEM</th><th>Đặc điểm</th></tr>
+<tr><th>Hãng</th><th>OEM type</th><th>Features</th></tr>
 <tr><td><strong>VinFast</strong></td><td>OEM nội địa, thuần điện</td><td>Hãng xe Việt duy nhất tự thiết kế &amp; sản xuất, chuyển hẳn sang xe điện (VF 3, VF 5, VF 8, VF 9...).</td></tr>
 <tr><td><strong>THACO</strong></td><td>OEM lắp ráp trong nước cho nhiều thương hiệu ngoại</td><td>Lắp ráp Kia, Mazda, Peugeot tại Chu Lai — mô hình gần giống Maruti Suzuki lắp ráp cho Suzuki tại Ấn Độ.</td></tr>
 <tr><td><strong>TC Motor (Thành Công)</strong></td><td>OEM lắp ráp &amp; phân phối cho Hyundai</td><td>Đối tác lắp ráp Hyundai tại Việt Nam, một trong những hãng bán chạy nhất thị trường.</td></tr>
@@ -509,7 +511,7 @@ const l12 = doc('asi101-1-1-tong-quan-oto', '1.2 — Vehicle classification, cha
     `<span class="eyebrow">ASI101 · Chapter 1 · Lesson 1.2 · Session 4-6 · CLO1, CLO2</span>
 <h2>Vehicle classification, chassis, body &amp; layouts</h2>
 <p class="lead">FLM topics (sessions 4-6): <em>"2. Vehicle Classification, Structure and Layouts"</em>, <em>"2.3-2.5 Chassis, body, terminology &amp; legislative requirements per CMVR/MVA, vehicle systems"</em>, <em>"2.6-2.9 Chassis frame types, loads &amp; deformation, vehicle layouts, Matlab intro"</em>.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 14453 · buổi 4-6.</p>
+<p class="nhan">Source: FLM · Syllabus 14453 · sessions 4-6.</p>
 <h3>How vehicles are classified</h3>
 <table>
 <tr><th>By</th><th>Categories</th></tr>
@@ -672,135 +674,135 @@ const khung = (slug, titleEn, titleVi, desc, chuong, baiSo, buoi, clo, taiLieu, 
 
 // ── Chương 2 — Động cơ (buổi 7-12), CLO1/CLO2, Textbook chính ──
 const k21 = khung('asi101-2-1-dong-co', 'Engine working principle, classification & SI fuel supply', 'Nguyên lý động cơ, phân loại & hệ cấp nhiên liệu SI',
-  'Buổi 7-8, CLO1/CLO2. Khung.', 2, '2.1', '7-8', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 3',
+  'Buổi 7-8, CLO1/CLO2. Khung.', 2, '2.1', '7-8', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 3|||Textbook chính (Awari/Kumbhar/Tirpude), chương 3',
   'Introduction, working principle &amp; terminology of the engine; components of the IC engine; classification; two-stroke vs four-stroke; comparison of engines &amp; selection; SI engine fuel supply system layout; carburetion &amp; carburettor types.',
   'Giới thiệu, nguyên lý &amp; thuật ngữ động cơ; các bộ phận động cơ đốt trong; phân loại; động cơ 2 kỳ so với 4 kỳ; so sánh &amp; chọn động cơ; sơ đồ hệ cấp nhiên liệu động cơ SI; chế hoà khí &amp; các loại bộ chế hoà khí.');
 
 const k22 = khung('asi101-2-2-he-thong-phun-nhien-lieu', 'Advanced SI/CI fuel injection systems', 'Hệ phun nhiên liệu SI/CI nâng cao',
-  'Buổi 9-10, CLO1/CLO2. Khung.', 2, '2.2', '9-10', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 3',
+  'Buổi 9-10, CLO1/CLO2. Khung.', 2, '2.2', '9-10', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 3|||Textbook chính (Awari/Kumbhar/Tirpude), chương 3',
   'Continuous &amp; timed injection; single-point TBI and MPFI; CI engine fuel supply; TDI &amp; CRDI systems; fuel injection pump types; fuel injectors &amp; nozzles; electronically controlled injection; injection timing; spray characteristics.',
   'Hệ phun liên tục &amp; phun định thời; TBI một điểm &amp; MPFI; hệ cấp nhiên liệu động cơ CI; hệ TDI &amp; CRDI; các loại bơm phun; kim phun &amp; vòi phun; hệ phun điều khiển điện tử; thời điểm phun; đặc tính tia phun.');
 
 const k23 = khung('asi101-2-3-boi-tron-lam-mat', 'Engine lubrication, cooling & management', 'Bôi trơn, làm mát & quản lý động cơ',
-  'Buổi 11-12, CLO1/CLO2. Khung.', 2, '2.3', '11-12', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 3',
+  'Buổi 11-12, CLO1/CLO2. Khung.', 2, '2.3', '11-12', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 3|||Textbook chính (Awari/Kumbhar/Tirpude), chương 3',
   'Friction &amp; wear mechanics; lubricants; wet/dry sump &amp; mist lubrication; cooling system principles (liquid vs air); current cooling advancements; air intake &amp; exhaust; engine electronics &amp; management system.',
   'Cơ chế ma sát &amp; mài mòn; dầu bôi trơn; bôi trơn các-te ướt/khô &amp; kiểu sương dầu; nguyên lý hệ làm mát (chất lỏng so với không khí); tiến bộ làm mát hiện nay; nạp khí &amp; xả; điện tử &amp; hệ quản lý động cơ.');
 
 // ── Chương 3 — Ly hợp (buổi 13-15), CLO1/CLO2, Textbook chính ──
 const k31 = khung('asi101-3-1-ly-hop-nguyen-ly', 'Clutch: necessity, working principle & classification', 'Ly hợp: sự cần thiết, nguyên lý & phân loại',
-  'Buổi 13, CLO1/CLO2. Khung.', 3, '3.1', '13', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 4',
+  'Buổi 13, CLO1/CLO2. Khung.', 3, '3.1', '13', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 4|||Textbook chính (Awari/Kumbhar/Tirpude), chương 4',
   'Introduction to automotive clutches; necessity &amp; functions; working principle; classification of clutches; requirements; torque transmission capacity.',
   'Giới thiệu ly hợp ô tô; sự cần thiết &amp; chức năng; nguyên lý làm việc; phân loại ly hợp; yêu cầu đối với ly hợp; khả năng truyền mô-men.');
 
 const k32 = khung('asi101-3-2-cau-tao-ly-hop', 'Clutch types: single/multi-plate, centrifugal, electromagnetic', 'Các loại ly hợp: đĩa đơn/đa đĩa, ly tâm, điện từ',
-  'Buổi 14-15, CLO1/CLO2. Khung.', 3, '3.2', '14-15', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 4',
+  'Buổi 14-15, CLO1/CLO2. Khung.', 3, '3.2', '14-15', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 4|||Textbook chính (Awari/Kumbhar/Tirpude), chương 4',
   'Construction &amp; working of single-plate clutch (diaphragm), multi-plate clutch, centrifugal clutch, electromagnetic clutch; operating mechanisms (mechanical &amp; hydraulic); design aspects of the automotive clutch.',
   'Cấu tạo &amp; hoạt động ly hợp đĩa đơn (diaphragm), ly hợp đa đĩa, ly hợp ly tâm, ly hợp điện từ; cơ cấu vận hành (cơ khí &amp; thuỷ lực); các khía cạnh thiết kế ly hợp ô tô.');
 
 // ── Chương 4 — Hộp số tay & transaxle (buổi 16-18), CLO1/CLO2 ──
 const k41 = khung('asi101-4-1-can-thiet-hop-so', 'Resistances, tractive effort & the need for a gearbox', 'Lực cản, lực kéo & sự cần thiết của hộp số',
-  'Buổi 16, CLO1/CLO2. Khung.', 4, '4.1', '16', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 5',
+  'Buổi 16, CLO1/CLO2. Khung.', 4, '4.1', '16', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 5|||Textbook chính (Awari/Kumbhar/Tirpude), chương 5',
   'Introduction to manual transmission &amp; transaxles; various types of resistances; motive power, traction &amp; tractive efforts; necessity of the gear box.',
   'Giới thiệu hộp số sàn &amp; transaxle; các loại lực cản chuyển động; công suất kéo, lực bám &amp; lực kéo; sự cần thiết của hộp số.');
 
 const k42 = khung('asi101-4-2-ty-so-truyen-hop-so-san', 'Gear ratios & manual gearbox types', 'Tỉ số truyền & các loại hộp số sàn',
-  'Buổi 17, CLO1/CLO2. Khung.', 4, '4.2', '17', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 5',
+  'Buổi 17, CLO1/CLO2. Khung.', 4, '4.2', '17', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 5|||Textbook chính (Awari/Kumbhar/Tirpude), chương 5',
   'Calculation of gear ratios; construction &amp; working of constant mesh, sliding mesh, and synchromesh gear boxes; overdrive.',
   'Tính tỉ số truyền; cấu tạo &amp; hoạt động hộp số ăn khớp thường trực (constant mesh), ăn khớp trượt (sliding mesh), đồng tốc (synchromesh); số truyền tăng (overdrive).');
 
 const k43 = khung('asi101-4-3-transfer-box-transaxle', 'Transfer box, heavy-vehicle gearboxes & transaxle', 'Hộp số phụ, hộp số xe tải nặng & transaxle',
-  'Buổi 18, CLO1/CLO2. Khung.', 4, '4.3', '18', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 5',
+  'Buổi 18, CLO1/CLO2. Khung.', 4, '4.3', '18', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 5|||Textbook chính (Awari/Kumbhar/Tirpude), chương 5',
   'Transfer box construction &amp; working; heavy vehicle gear boxes; gear shifting mechanisms; gear box lubrication &amp; sealing; transaxle construction &amp; working.',
   'Cấu tạo &amp; hoạt động hộp số phụ (transfer box); hộp số xe tải nặng; cơ cấu sang số; bôi trơn &amp; làm kín hộp số; cấu tạo &amp; hoạt động transaxle.');
 
 // ── Chương 5 — Assignment 1 (buổi 19-20), CLO1/CLO2/CLO5/CLO7 ──
 const k51 = khung('asi101-5-1-assignment-1', 'Assignment 1', 'Assignment 1',
-  'Buổi 19-20, CLO1/CLO2/CLO5/CLO7. Khung.', 5, '5.1', '19-20', 'CLO1, CLO2, CLO5, CLO7', 'Đề do giảng viên ra (theo bảng điểm, xem 0.2)',
+  'Buổi 19-20, CLO1/CLO2/CLO5/CLO7. Khung.', 5, '5.1', '19-20', 'CLO1, CLO2, CLO5, CLO7', 'Set by the lecturer (per the grading table, see 0.2)|||Đề do giảng viên ra (theo bảng điểm, xem 0.2)',
   'Assignment 1 — done in class, guided by the instructor. Counts toward the 20% Assignment grade (first of two rounds, see 0.2). FLM does not publish the exact brief here (Knowledge &amp; Skill column says "Assignment 1: By instructor").',
   'Assignment 1 — làm tại lớp, dưới hướng dẫn giảng viên. Tính vào đầu điểm Assignment 20% (lần 1 trong 2 lần, xem mục 0.2). FLM không công bố đề cụ thể ở đây (cột Knowledge &amp; Skill ghi "Assignment 1: By instructor").');
 
 // ── Chương 6 — Hộp số tự động (buổi 21-22), CLO1/CLO2 ──
 const k61 = khung('asi101-6-1-bien-mo-hanh-tinh', 'Fluid flywheel, torque converter & planetary gear box', 'Bánh đà thuỷ lực, bộ biến mô & hộp số hành tinh',
-  'Buổi 21, CLO1/CLO2. Khung.', 6, '6.1', '21', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 6',
+  'Buổi 21, CLO1/CLO2. Khung.', 6, '6.1', '21', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 6|||Textbook chính (Awari/Kumbhar/Tirpude), chương 6',
   'Introduction to semiautomatic &amp; automatic transmission; fluid flywheel &amp; its limitations; torque converter; planetary gear box.',
   'Giới thiệu hộp số bán tự động &amp; tự động; bánh đà thuỷ lực &amp; hạn chế; bộ biến mô (torque converter); hộp số hành tinh.');
 
 const k62 = khung('asi101-6-2-cvt-tu-dong-amt', 'CVT, automatic transmission & AMT', 'Hộp số vô cấp (CVT), tự động & AMT',
-  'Buổi 22, CLO1/CLO2. Khung.', 6, '6.2', '22', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 6',
+  'Buổi 22, CLO1/CLO2. Khung.', 6, '6.2', '22', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 6|||Textbook chính (Awari/Kumbhar/Tirpude), chương 6',
   'Continuous variable transmission (CVT); automatic transmission for passenger cars &amp; heavy vehicles; automatic transaxles; hydraulic &amp; electrohydraulic control systems; automated manual transmission (AMT).',
   'Hộp số vô cấp (CVT); hộp số tự động cho xe con &amp; xe tải nặng; automatic transaxle; hệ điều khiển thuỷ lực &amp; điện-thuỷ lực; hộp số tự động hoá (AMT).');
 
 // ── Chương 7 — Truyền động, vi sai, cầu sau (buổi 23-24), CLO1/CLO2 ──
 const k71 = khung('asi101-7-1-truc-cac-dang-khop-noi', 'Driveline arrangements, propeller shaft & joints', 'Bố trí driveline, trục các-đăng & khớp nối',
-  'Buổi 23, CLO1/CLO2. Khung.', 7, '7.1', '23', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 7',
+  'Buổi 23, CLO1/CLO2. Khung.', 7, '7.1', '23', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 7|||Textbook chính (Awari/Kumbhar/Tirpude), chương 7',
   'Introduction to propeller shaft, differential &amp; rear axles; driveline arrangements; propeller shaft; universal joint; slip joint; constant velocity (CV) joints.',
   'Giới thiệu trục các-đăng, vi sai &amp; cầu sau; cách bố trí driveline; trục các-đăng; khớp các-đăng (universal joint); khớp trượt (slip joint); khớp đồng tốc (CV joint).');
 
 const k72 = khung('asi101-3-1-truyen-dong', 'Final drive, differential & rear axle types', 'Truyền lực cuối, vi sai & các loại cầu sau',
-  'Buổi 24, CLO1/CLO2. Khung.', 7, '7.2', '24', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 7',
+  'Buổi 24, CLO1/CLO2. Khung.', 7, '7.2', '24', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 7|||Textbook chính (Awari/Kumbhar/Tirpude), chương 7',
   'Final drive gears &amp; bearings; differential; rear axle construction &amp; types; loads acting on rear axles; tandem axle drive for heavy vehicles.',
   'Bánh răng &amp; ổ bi truyền lực cuối; vi sai; cấu tạo &amp; các loại cầu sau; tải trọng tác động lên cầu sau; dẫn động cầu đôi (tandem axle) cho xe tải nặng.');
 
 // ── Chương 8 — Treo & phanh (buổi 25-28), CLO1/CLO2 ──
 const k81 = khung('asi101-4-1-khung-gam', 'Suspension system: functions, classification & independent/dependent types', 'Hệ thống treo: chức năng, phân loại & treo độc lập/phụ thuộc',
-  'Buổi 25, CLO1/CLO2. Khung.', 8, '8.1', '25', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 8',
+  'Buổi 25, CLO1/CLO2. Khung.', 8, '8.1', '25', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 8|||Textbook chính (Awari/Kumbhar/Tirpude), chương 8',
   'Introduction to suspension system; basic ride considerations; functions of the suspension system; classification; independent suspension; dependent suspension systems.',
   'Giới thiệu hệ thống treo; các yếu tố êm dịu cơ bản của xe; chức năng hệ treo; phân loại hệ treo; treo độc lập; treo phụ thuộc.');
 
 const k82 = khung('asi101-8-2-treo-khi-giam-chan', 'Air/rubber suspension, springs, dampers & adaptive suspension', 'Treo khí/cao su, lò xo, giảm chấn & treo thích ứng',
-  'Buổi 26, CLO1/CLO2. Khung.', 8, '8.2', '26', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 8',
+  'Buổi 26, CLO1/CLO2. Khung.', 8, '8.2', '26', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 8|||Textbook chính (Awari/Kumbhar/Tirpude), chương 8',
   'Air suspension; rubber suspensions; types of springs used in the suspension system; dampers; adaptive suspension system.',
   'Treo khí nén; treo cao su; các loại lò xo dùng trong hệ treo; giảm chấn; hệ thống treo thích ứng.');
 
 const k83 = khung('asi101-8-3-phanh-tang-trong-dia', 'Braking systems: classification, drum/disc & hydraulic brakes', 'Hệ thống phanh: phân loại, phanh tang trống/đĩa & phanh thuỷ lực',
-  'Buổi 27, CLO1/CLO2. Khung.', 8, '8.3', '27', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 9',
+  'Buổi 27, CLO1/CLO2. Khung.', 8, '8.3', '27', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 9|||Textbook chính (Awari/Kumbhar/Tirpude), chương 9',
   'Introduction to braking systems; classification of brakes; drum brakes and disc brakes; hydraulic braking system construction &amp; working.',
   'Giới thiệu hệ thống phanh; phân loại phanh; phanh tang trống &amp; phanh đĩa; cấu tạo &amp; hoạt động hệ phanh thuỷ lực.');
 
 const k84 = khung('asi101-8-4-phanh-khi-abs-do', 'Air brakes, ABS & parking brakes', 'Phanh khí nén, ABS & phanh tay/đỗ',
-  'Buổi 28, CLO1/CLO2. Khung.', 8, '8.4', '28', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 9',
+  'Buổi 28, CLO1/CLO2. Khung.', 8, '8.4', '28', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 9|||Textbook chính (Awari/Kumbhar/Tirpude), chương 9',
   'Air brakes &amp; system actuation; antilock braking systems (ABS); parking brakes.',
   'Phanh khí nén &amp; cơ cấu kích hoạt hệ thống; hệ thống chống bó cứng phanh (ABS); phanh tay/đỗ.');
 
 // ── Chương 9 — Thân xe + Progress Test 1 (buổi 29-31), CLO1/CLO2/CLO3 ──
 const k91 = khung('asi101-9-1-than-xe-chuc-nang', 'Vehicle body engineering: functions, requirements & car body construction', 'Kỹ thuật thân xe: chức năng, yêu cầu & kết cấu thân xe con',
-  'Buổi 29, CLO1/CLO2. Khung.', 9, '9.1', '29', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 10',
+  'Buổi 29, CLO1/CLO2. Khung.', 9, '9.1', '29', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 10|||Textbook chính (Awari/Kumbhar/Tirpude), chương 10',
   'Introduction to vehicle body engineering; functions of the vehicle body; requirements; classification of vehicle body; car body construction.',
   'Giới thiệu kỹ thuật thân xe; chức năng thân xe; yêu cầu đối với thân xe; phân loại thân xe; kết cấu thân xe con.');
 
 const k92 = khung('asi101-9-2-progress-test-1', 'Progress Test 1', 'Kiểm tra tiến độ 1 (Progress Test 1)',
-  'Buổi 30, CLO1/CLO2/CLO3 (⚠️ lệch với bảng điểm, xem 0.2). Khung.', 9, '9.2', '30', 'CLO1, CLO2, CLO3 (⚠️ xem cảnh báo)', 'Nội dung buổi 1-10',
+  'Buổi 30, CLO1/CLO2/CLO3 (⚠️ lệch với bảng điểm, xem 0.2). Khung.', 9, '9.2', '30', 'CLO1, CLO2, CLO3 (⚠️ xem cảnh báo)', 'Content of sessions 1-10|||Nội dung buổi 1-10',
   'Progress Test 1 — covers content from sessions 1-10. Session-plan CLO tag is CLO1, CLO2, CLO3, which does NOT match the grading table\'s Test 1 tag (CLO1-CLO6) — see the discrepancy flagged in 0.2. Counts toward the 20% Progress test grade (first of two rounds).',
   'Kiểm tra tiến độ 1 — phủ nội dung buổi 1-10. Kế hoạch buổi gắn CLO1, CLO2, CLO3, KHÔNG khớp với bảng điểm (Test 1 = CLO1-CLO6) — xem lệch đã nêu ở mục 0.2. Tính vào đầu điểm Progress test 20% (lần 1 trong 2 lần).');
 
 const k93 = khung('asi101-9-3-than-xe-buyt-vat-lieu', 'Bus body, body mounting, materials & trends', 'Thân xe buýt, gắn thân, vật liệu & xu hướng',
-  'Buổi 31, CLO1/CLO2. Khung.', 9, '9.3', '31', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 10',
+  'Buổi 31, CLO1/CLO2. Khung.', 9, '9.3', '31', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 10|||Textbook chính (Awari/Kumbhar/Tirpude), chương 10',
   'Bus body construction; body mounting; body materials; loads acting on the vehicle body; anthropometric &amp; ergonomic considerations; upcoming trends in vehicle body manufacturing.',
   'Kết cấu thân xe buýt; gắn thân lên khung; vật liệu thân xe; tải trọng tác động lên thân xe; yếu tố nhân trắc &amp; công thái học; xu hướng mới trong chế tạo thân xe.');
 
 // ── Chương 10 — Cầu trước, hệ thống lái, bánh & lốp (buổi 32-34, 37-38) ──
 const k101 = khung('asi101-10-1-cau-truoc-ackermann', 'Front axle & Ackermann steering mechanism', 'Cầu trước & cơ cấu lái Ackermann',
-  'Buổi 32, CLO1/CLO2. Khung.', 10, '10.1', '32', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 11',
+  'Buổi 32, CLO1/CLO2. Khung.', 10, '10.1', '32', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 11|||Textbook chính (Awari/Kumbhar/Tirpude), chương 11',
   'Introduction to front axle &amp; steering systems; functions &amp; constructional details of the front axle; requirements of steering; principle of correct steering; Ackerman\'s steering gear mechanism.',
   'Giới thiệu cầu trước &amp; hệ thống lái; chức năng &amp; cấu tạo chi tiết cầu trước; yêu cầu đối với hệ lái; nguyên lý lái đúng; cơ cấu lái Ackermann.');
 
 const k102 = khung('asi101-10-2-bo-tri-co-cau-lai', 'Steering linkage layouts, gear boxes & power-assisted steering', 'Bố trí dẫn động lái, hộp cơ cấu lái & trợ lực lái',
-  'Buổi 33, CLO1/CLO2. Khung.', 10, '10.2', '33', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 11',
+  'Buổi 33, CLO1/CLO2. Khung.', 10, '10.2', '33', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 11|||Textbook chính (Awari/Kumbhar/Tirpude), chương 11',
   'Steering linkage arrangements; axle beam suspension steering layout; independent suspension steering layout; steering gear boxes; power-assisted steering.',
   'Bố trí dẫn động lái (linkage); bố trí hệ lái với treo dầm cầu; bố trí hệ lái với treo độc lập; hộp cơ cấu lái; trợ lực lái.');
 
 const k103 = khung('asi101-10-3-banh-xe-phan-loai', 'Wheels: requirements, classification & construction', 'Bánh xe: yêu cầu, phân loại & cấu tạo',
-  'Buổi 34, CLO1/CLO2. Khung.', 10, '10.3', '34', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 12',
+  'Buổi 34, CLO1/CLO2. Khung.', 10, '10.3', '34', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 12|||Textbook chính (Awari/Kumbhar/Tirpude), chương 12',
   'Introduction to wheels &amp; tyres; requirements of the wheel; classification of wheels; construction of wired and pressed disc wheels.',
   'Giới thiệu bánh xe &amp; lốp; yêu cầu đối với bánh xe; phân loại bánh xe; cấu tạo bánh nan hoa &amp; bánh đĩa dập.');
 
 const k104 = khung('asi101-10-4-vanh-can-bang-lop', 'Rim types, wheel alignment/balancing & cornering properties', 'Các loại vành, cân chỉnh/cân bằng bánh xe & đặc tính vào cua',
-  'Buổi 37, CLO1/CLO2. Khung.', 10, '10.4', '37', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 12',
+  'Buổi 37, CLO1/CLO2. Khung.', 10, '10.4', '37', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 12|||Textbook chính (Awari/Kumbhar/Tirpude), chương 12',
   'Types of rims &amp; constructional details; wheel alignment &amp; balancing; tyre characteristics; cornering properties of the tyre; requirements of tyres.',
   'Các loại vành &amp; cấu tạo; cân chỉnh &amp; cân bằng bánh xe; đặc tính lốp; đặc tính lốp khi vào cua; yêu cầu đối với lốp.');
 
 const k105 = khung('asi101-10-5-phan-loai-cau-tao-lop', 'Tyre classification, construction, treads & size designations', 'Phân loại lốp, cấu tạo, gai lốp & ký hiệu kích cỡ',
-  'Buổi 38, CLO1/CLO2. Khung.', 10, '10.5', '38', 'CLO1, CLO2', 'Textbook chính (Awari/Kumbhar/Tirpude), chương 12',
+  'Buổi 38, CLO1/CLO2. Khung.', 10, '10.5', '38', 'CLO1, CLO2', 'Main textbook (Awari/Kumbhar/Tirpude), chapter 12|||Textbook chính (Awari/Kumbhar/Tirpude), chương 12',
   'Classification of tyres; tyre construction; tyre treads; tyre size &amp; designations; factors affecting tyre (performance/wear).',
   'Phân loại lốp; cấu tạo lốp; gai lốp; ký hiệu &amp; kích cỡ lốp; các yếu tố ảnh hưởng tới lốp (hiệu năng/mài mòn).');
 
@@ -812,17 +814,17 @@ const k111 = khung('asi101-11-1-assignment-2', 'Assignment 2: Simulate Ackermann
 
 // ── Chương 12 — Xe hybrid & xe tự hành (buổi 39-42), CLO1/CLO2/CLO3, Ref textbook 02 ──
 const k121 = khung('asi101-12-1-xe-hybrid-lich-su', 'Hybrid cars: history, background & production types', 'Xe hybrid: lịch sử, bối cảnh & các loại sản xuất',
-  'Buổi 39-40, CLO1/CLO2/CLO3. Khung.', 12, '12.1', '39-40', 'CLO1, CLO2, CLO3', 'Ref textbook 02 (Sakthivel và cộng sự), chương 7',
+  'Buổi 39-40, CLO1/CLO2/CLO3. Khung.', 12, '12.1', '39-40', 'CLO1, CLO2, CLO3', 'Reference textbook 02 (Sakthivel et al.), chapter 7|||Ref textbook 02 (Sakthivel và cộng sự), chương 7',
   'Introduction to hybrid cars; history; background; production of hybrid electric vehicles; types of vehicles (motorcycles, automobiles &amp; light trucks, taxis, buses).',
   'Giới thiệu xe hybrid; lịch sử; bối cảnh; sản xuất xe hybrid điện; các loại xe (xe máy, ô tô con &amp; tải nhẹ, taxi, xe buýt).', sachRef02);
 
 const k122 = khung('asi101-12-2-hybrid-tai-nang-quan-su', 'Hybrid heavy trucks, military vehicles & locomotives', 'Xe hybrid tải nặng, quân sự & đầu máy',
-  'Buổi 41, CLO1/CLO2/CLO3. Khung.', 12, '12.2', '41', 'CLO1, CLO2, CLO3', 'Ref textbook 02 (Sakthivel và cộng sự), chương 7',
+  'Buổi 41, CLO1/CLO2/CLO3. Khung.', 12, '12.2', '41', 'CLO1, CLO2, CLO3', 'Reference textbook 02 (Sakthivel et al.), chapter 7|||Ref textbook 02 (Sakthivel và cộng sự), chương 7',
   'Hybrid trucks; military vehicles; locomotives.',
   'Xe tải hybrid; xe quân sự; đầu máy xe lửa.');
 
 const k123 = khung('asi101-8-1-an-toan-adas', 'Autonomous cars: ethics, mobility & safety concept', 'Xe tự hành: đạo đức, di chuyển & khái niệm an toàn',
-  'Buổi 42, CLO1/CLO2/CLO3. Khung.', 12, '12.3', '42', 'CLO1, CLO2, CLO3', 'Ref textbook 02 (Sakthivel và cộng sự), chương 8',
+  'Buổi 42, CLO1/CLO2/CLO3. Khung.', 12, '12.3', '42', 'CLO1, CLO2, CLO3', 'Reference textbook 02 (Sakthivel et al.), chapter 8|||Ref textbook 02 (Sakthivel và cộng sự), chương 8',
   'Introduction to autonomous cars; implementable ethics for autonomous vehicles; mobility &amp; autonomous driving; safety concept for autonomous vehicles.',
   'Giới thiệu xe tự hành; đạo đức áp dụng được cho xe tự hành; di chuyển &amp; lái tự động; khái niệm an toàn cho xe tự hành.');
 
@@ -880,17 +882,17 @@ const k145 = khung('asi101-14-5-autosar-tuong-lai', 'AUTOSAR evolution & future'
 
 // ── Chương 15 — Progress Test 2, ôn tập & thuyết trình đồ án (buổi 54-60) ──
 const k151 = khung('asi101-15-1-progress-test-2', 'Progress Test 2', 'Kiểm tra tiến độ 2 (Progress Test 2)',
-  'Buổi 54, CLO1/CLO2/CLO4/CLO6 (⚠️ lệch với bảng điểm, xem 0.2). Khung.', 15, '15.1', '54', 'CLO1, CLO2, CLO4, CLO6 (⚠️ xem cảnh báo)', 'Nội dung buổi 11-18',
+  'Buổi 54, CLO1/CLO2/CLO4/CLO6 (⚠️ lệch với bảng điểm, xem 0.2). Khung.', 15, '15.1', '54', 'CLO1, CLO2, CLO4, CLO6 (⚠️ xem cảnh báo)', 'Content of sessions 11-18|||Nội dung buổi 11-18',
   'Progress Test 2 — covers content from sessions 11-18. Session-plan CLO tag is CLO1, CLO2, CLO4, CLO6, which does NOT match the grading table\'s Test 2 tag (CLO1, CLO2, CLO3) — see the discrepancy flagged in 0.2. Counts toward the 20% Progress test grade (second of two rounds).',
   'Kiểm tra tiến độ 2 — phủ nội dung buổi 11-18. Kế hoạch buổi gắn CLO1, CLO2, CLO4, CLO6, KHÔNG khớp với bảng điểm (Test 2 = CLO1, CLO2, CLO3) — xem lệch đã nêu ở mục 0.2. Tính vào đầu điểm Progress test 20% (lần 2 trong 2 lần).');
 
 const k152 = khung('asi101-15-2-on-tap-cuoi-ky', 'Final Review', 'Ôn tập cuối kỳ (Final Review)',
-  'Buổi 55-57, CLOs 1-7. Khung.', 15, '15.2', '55-57', 'CLOs 1-7', 'Toàn bộ giáo trình & slide',
+  'Buổi 55-57, CLOs 1-7. Khung.', 15, '15.2', '55-57', 'CLOs 1-7', 'The whole textbook & slides|||Toàn bộ giáo trình & slide',
   'Final Review — three sessions of review before the final exam, covering all subjects in the syllabus (CLO1-CLO7).',
   'Ôn tập cuối kỳ — ba buổi ôn tập trước thi cuối kỳ, phủ toàn bộ nội dung syllabus (CLO1-CLO7).');
 
 const k153 = khung('asi101-15-3-thuyet-trinh-do-an', 'Project Presentation', 'Thuyết trình đồ án (Project Presentation)',
-  'Buổi 58-60, CLOs 1-7 (⚠️ tên đầu điểm không khớp bảng điểm, xem 0.2). Khung.', 15, '15.3', '58-60', 'CLOs 1-7', 'Đồ án nhóm theo hướng dẫn giảng viên',
+  'Buổi 58-60, CLOs 1-7 (⚠️ tên đầu điểm không khớp bảng điểm, xem 0.2). Khung.', 15, '15.3', '58-60', 'CLOs 1-7', 'Group project, following the lecturer\'s instructions|||Đồ án nhóm theo hướng dẫn giảng viên',
   'Project Presentation — three sessions presenting the team project. ⚠️ The grading table (0.2) has no item literally named "Project" — the closest match is "Presentation" (20%); we flag the naming gap rather than assuming they are the same grade item.',
   'Thuyết trình đồ án — ba buổi trình bày đồ án nhóm. ⚠️ Bảng điểm (mục 0.2) không có đầu điểm nào tên đúng là "Project" — gần nhất là "Presentation" (20%); chúng tôi nêu chỗ chưa khớp tên thay vì tự suy là cùng một đầu điểm.');
 

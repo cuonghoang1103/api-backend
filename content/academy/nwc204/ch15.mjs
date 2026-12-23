@@ -62,7 +62,7 @@ const L1 = {
       `<span class="eyebrow">NWC204 · Chapter 15 · Lesson 15.1 · FLM session 49 of 60 · CLO7, CLO9 · Cisco Module 16</span>
 <h2>The chapter that assumes somebody is already looking</h2>
 <p class="lead">After this lesson you can use the words asset, vulnerability, threat, exploit and risk without blurring them, sort any incident into one of three attack families and say what that classification rules out, and explain why a firewall is blind to the traffic that worries an experienced administrator most.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 14520 · buổi 49 — "15. Network Security Fundamentals · 15.1 Security Threats and Vulnerabilities · 15.2 Network Attacks"; LO: CLO7, CLO9; ITU: T; tài liệu "Module 16: Network Security Fundamentals", nhiệm vụ "Read Module 16"</p>
+<p class="nhan">Source: FLM · Syllabus 14520 · session 49 — "15. Network Security Fundamentals · 15.1 Security Threats and Vulnerabilities · 15.2 Network Attacks"; LO: CLO7, CLO9; ITU: T; material "Module 16: Network Security Fundamentals", task "Read Module 16"</p>
 <p><strong>Opening question.</strong> A server with a public address has been online for a week. Nobody has announced it, nobody has linked to it, and the only people who know it exists are you. You open the authentication log and find this shape of entry, over and over, from addresses in a dozen countries:</p>
 <pre><code class="language-plaintext">Failed password for invalid user admin from 45.x.x.x port 51244 ssh2
 Failed password for invalid user test from 193.x.x.x port 40112 ssh2
@@ -277,7 +277,7 @@ Failed password for root from 61.x.x.x port 58330 ssh2</code></pre>
     ),
 
     bi(
-      `<h3>🔍 Cách tự kiểm - what is actually exposed, and what is knocking</h3>
+      `<h3>🔍 Check it yourself - what is actually exposed, and what is knocking</h3>
 <p>Three questions, three commands, on a machine you own. None of them touch anybody else's system.</p>
 <pre><code class="language-bash">ss -tlnp                                   # what is listening, and on which address
 sudo lastb | head -20                       # failed logins that reached this host
@@ -382,7 +382,7 @@ const L2 = {
       `<span class="eyebrow">NWC204 · Chapter 15 · Lesson 15.2 · FLM session 50 of 60 · CLO7, CLO10 · Cisco Module 16</span>
 <h2>The state a device should already be in</h2>
 <p class="lead">After this lesson you can build a mitigation argument from the property being protected rather than from a product list, harden a Cisco device from <code>enable</code> onwards with SSH and no Telnet, harden a Linux host so that password login cannot succeed at all, and — the part that separates the two — <strong>prove</strong> each change took effect instead of trusting the file you just wrote.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 14520 · buổi 50 — "15.3 Network Attack Mitigation · 15.4 Device Security · 15.5 Integrate AI Tools for Explaining Concepts (Self Learning)"; LO: CLO7, CLO10; ITU: T; tài liệu "Module 16: Network Security Fundamentals", nhiệm vụ "Read Module 16"</p>
+<p class="nhan">Source: FLM · Syllabus 14520 · session 50 — "15.3 Network Attack Mitigation · 15.4 Device Security · 15.5 Integrate AI Tools for Explaining Concepts (Self Learning)"; LO: CLO7, CLO10; ITU: T; material "Module 16: Network Security Fundamentals", task "Read Module 16"</p>
 <p><strong>Opening question.</strong> On a real server, a drop-in file was written to disable password login. The syntax checker passed, the reload succeeded, and the command returned 0:</p>
 <pre><code class="language-bash">sudo sshd -t              # exit 0
 sudo systemctl reload ssh # exit 0</code></pre>
@@ -842,7 +842,7 @@ EXPOSE 3000        # không phải 80: tiến trình không đặc quyền khôn
     ),
 
     bi(
-      `<h3>🔍 Cách tự kiểm - prove the hardening, do not describe it</h3>
+      `<h3>🔍 Check it yourself - prove the hardening, do not describe it</h3>
 <p>Four commands, in this order, on a host you own. Each one asks a different thing, and the last one asks from outside.</p>
 <pre><code class="language-bash">sshd -T | grep -E '^(passwordauthentication|permitrootlogin|kbdinteractiveauthentication)'
 ss -tlnp | grep -E ':(22|5432|3000)\\b'

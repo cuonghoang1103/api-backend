@@ -69,9 +69,9 @@ ${ds(t, [
 <p>${t('Record yourself answering questions 1, 2 and 4 (phone camera is enough). Watch it once: did you say a number? did you say "I"? did you finish under two minutes? Then do a full mock with a friend using the scoring sheet in Interview Prep 3.5.', 'Quay lại cảnh mình trả lời câu 1, 2 và 4 (camera điện thoại là đủ). Xem lại một lần: có nói con số không? có nói "em" không? có xong dưới hai phút không? Rồi phỏng vấn thử trọn vẹn với một người bạn, dùng phiếu chấm ở Interview Prep 3.5.')}</p>
 
 ${[
-  lienKet({ khoa: 'interview-prep', bai: 'pv-2-2-star', title: 'Interview Prep 2.2 — STAR từ dự án của bạn', sub: 'Cấu trúc, "em" thay vì "bọn em", con số.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'interview-prep', bai: 'pv-3-4-ngan-hang', title: 'Interview Prep 3.4 — 30 câu hỏi hành vi', sub: 'Khung trả lời cho từng câu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'interview-prep', bai: 'pv-3-5-lab-mock-hanh-vi', title: 'Interview Prep 3.5 — Phỏng vấn thử 30 phút', sub: 'Kịch bản và phiếu chấm.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'interview-prep', bai: 'pv-2-2-star', title: 'Interview Prep 2.2 — STAR stories from your own projects: structure, "I" not "we", and numbers|||Interview Prep 2.2 — STAR từ dự án của bạn', sub: 'Structure, "I" instead of "we", numbers.|||Cấu trúc, "em" thay vì "bọn em", con số.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'interview-prep', bai: 'pv-3-4-ngan-hang', title: 'Interview Prep 3.4 — A bank of 30 behavioural questions, each with an answer frame and the story to use|||Interview Prep 3.4 — 30 câu hỏi hành vi', sub: 'An answer frame for each question.|||Khung trả lời cho từng câu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'interview-prep', bai: 'pv-3-5-lab-mock-hanh-vi', title: 'Interview Prep 3.5 — Lab 3: a 30-minute behavioural mock interview with a script and a scoring sheet|||Interview Prep 3.5 — Phỏng vấn thử 30 phút', sub: 'The scenario and the grading sheet.|||Kịch bản và phiếu chấm.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n')}
 `);
 

@@ -4,20 +4,20 @@
  * scratchpad/nst/lab/c10/app/src/b103 + b103.sh (co-ban, cham, loi, sap, pipe [PIPE_GLOBAL=1], lai [KE_THUA=1], SVC=2 hai-ban [TRANSPORT=redis], bt) ⇒ lab/c10/o/103-*.txt.
  * Ghép: gen.mjs rồi ghep.sh 103 nst-10-3-microservice.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-9-1-bullmq', title: 'NestJS 9.1 — Hàng đợi với @nestjs/bullmq', sub: 'Khi sự kiện không được phép mất: job bền trong Redis, thử lại, idempotency.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'distributed-systems', bai: 'dist-1-2-mang-khong-tin-cay', title: 'Hệ phân tán 1.2 — Mạng không tin cậy', sub: 'Không phân biệt được chậm và chết — nền của mục 2 và 4.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'kafka', bai: 'kafka-2-3-acks-retry', title: 'Kafka 2.3 — acks, thử lại và độ bền', sub: 'Transport có consumer group và lưu bền, nếu bạn cần hơn Redis pub/sub.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-9-1-bullmq', title: 'NestJS 9.1 — Queues with @nestjs/bullmq: producers, processors, retries and idempotency|||NestJS 9.1 — Hàng đợi với @nestjs/bullmq', sub: 'When an event must not be lost: durable jobs in Redis, retries, idempotency.|||Khi sự kiện không được phép mất: job bền trong Redis, thử lại, idempotency.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'distributed-systems', bai: 'dist-1-2-mang-khong-tin-cay', title: 'Distributed Systems 1.2 — Unreliable networks|||Hệ phân tán 1.2 — Mạng không tin cậy', sub: 'Slow and dead cannot be told apart: the base of sections 2 and 4.|||Không phân biệt được chậm và chết — nền của mục 2 và 4.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'kafka', bai: 'kafka-2-3-acks-retry', title: 'Kafka 2.3 — acks, retries and durability|||Kafka 2.3 — acks, thử lại và độ bền', sub: 'A transport with consumer groups and durable storage, if you need more than Redis pub/sub.|||Transport có consumer group và lưu bền, nếu bạn cần hơn Redis pub/sub.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS docs — Microservices: Basics', 'createMicroservice, @MessagePattern, @EventPattern, ClientsModule, send/emit, timeout bằng rxjs.', 'https://docs.nestjs.com/microservices/basics'),
-  nguon('📘', 'NestJS docs — Hybrid application', 'connectMicroservice, startAllMicroservices, inheritAppConfig cho pipe/guard/filter toàn cục.', 'https://docs.nestjs.com/faq/hybrid-application'),
-  nguon('📘', 'NestJS docs — Redis / NATS / RabbitMQ transport', 'Redis là pub/sub (mọi bản đều nhận); NATS có queue group, RabbitMQ có hàng đợi cạnh tranh.', 'https://docs.nestjs.com/microservices/redis'),
+  nguon('📘', 'NestJS docs — Microservices: Basics', 'createMicroservice, @MessagePattern, @EventPattern, ClientsModule, send/emit, timeouts with rxjs.|||createMicroservice, @MessagePattern, @EventPattern, ClientsModule, send/emit, timeout bằng rxjs.', 'https://docs.nestjs.com/microservices/basics'),
+  nguon('📘', 'NestJS docs — Hybrid application', 'connectMicroservice, startAllMicroservices, inheritAppConfig for global pipes/guards/filters.|||connectMicroservice, startAllMicroservices, inheritAppConfig cho pipe/guard/filter toàn cục.', 'https://docs.nestjs.com/faq/hybrid-application'),
+  nguon('📘', 'NestJS docs — Redis / NATS / RabbitMQ transport', 'Redis is pub/sub (every instance receives); NATS has queue groups, RabbitMQ has competing consumers.|||Redis là pub/sub (mọi bản đều nhận); NATS có queue group, RabbitMQ có hàng đợi cạnh tranh.', 'https://docs.nestjs.com/microservices/redis'),
 ].join('\n');
 const MA_BT = "// Bài tập 10.3: lỗi từ dịch vụ khác ⇒ mã HTTP đúng nghĩa ở cổng API (không để mọi thứ thành 500)\nimport { BadGatewayException, BadRequestException, GatewayTimeoutException, HttpException, NotFoundException } from '@nestjs/common';\nimport { catchError, type Observable, throwError, timeout } from 'rxjs';\n\nconst BANG: Record<string, (m: string) => HttpException> = {\n  PHONG_KHONG_CO: (m) => new NotFoundException(m),\n  DU_LIEU_SAI: (m) => new BadRequestException(m),\n};\n\nexport const rpcSangHttp = <T>(ms = 1000) => (nguon: Observable<T>) => nguon.pipe(\n  timeout(ms),\n  catchError((e) => {\n    if (e?.name === 'TimeoutError') return throwError(() => new GatewayTimeoutException('Dịch vụ phòng không trả lời'));\n    const tao = BANG[e?.code];\n    if (tao) return throwError(() => tao(e.message ?? e.code));\n    return throwError(() => new BadGatewayException('Dịch vụ phòng lỗi'));   // lỗi lạ: 502, không lộ chi tiết\n  }),\n);";
 const OUT_BT = "$ curl -s localhost:41981/loi-map/rpc\n{\"message\":\"Không có phòng L9\",\"error\":\"Not Found\",\"statusCode\":404}  (HTTP 404, 0.024438s)\n$ curl -s localhost:41981/loi-map/http\n{\"message\":\"Dịch vụ phòng lỗi\",\"error\":\"Bad Gateway\",\"statusCode\":502}  (HTTP 502, 0.004184s)\n$ curl -s localhost:41981/cham-map\n{\"message\":\"Dịch vụ phòng không trả lời\",\"error\":\"Gateway Timeout\",\"statusCode\":504}  (HTTP 504, 1.002948s)";
@@ -133,8 +133,8 @@ ${esc(OUT_LAIK)}</div>
 <li>Redis transport + 2 replicas = every message handled twice.</li>
 <li>Hybrid apps: <code>inheritAppConfig</code> for global pipes; pipes need an RPC-aware <code>exceptionFactory</code>.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -229,8 +229,8 @@ ${esc(OUT_LAIK)}</div>
 <li>Transport Redis + 2 bản = mọi message xử lý hai lần.</li>
 <li>Ứng dụng lai: <code>inheritAppConfig</code> cho pipe toàn cục; pipe cần <code>exceptionFactory</code> hiểu RPC.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

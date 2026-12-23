@@ -4,12 +4,12 @@
  * Nguồn: Cloudflare blog 12/07/2019 (sự cố 02/07/2019); SEC press release 2013-222 + lệnh 34-70694 (Knight Capital) —
  * khung ghi "440 triệu USD", nguồn SEC ghi "more than $460 million" ⇒ dùng số của SEC.
  */
-import { nguon } from '../_chung.mjs';
+import { nguon, ve } from '../_chung.mjs';
 
 const NGUON = [
-  nguon('☁️', 'Cloudflare — Details of the Cloudflare outage on July 2, 2019', 'Bài phân tích của chính Cloudflare: regex, CPU 100%, 27 phút, "global terminate".', 'https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/'),
-  nguon('⚖️', 'SEC — Press release 2013-222: Knight Capital', 'Uỷ ban Chứng khoán Mỹ: lỗi phần mềm, hơn 460 triệu USD, 45 phút, phạt 12 triệu USD.', 'https://www.sec.gov/news/press-release/2013-222'),
-  nguon('⚖️', 'SEC — Order 34-70694 (Knight Capital, PDF)', 'Chi tiết: mã Power Peg cũ, cờ bị dùng lại, một trong tám máy chủ không được cập nhật.', 'https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf'),
+  nguon('☁️', 'Cloudflare — Details of the Cloudflare outage on July 2, 2019', 'Cloudflare\'s own analysis: a regex, 100% CPU, 27 minutes, "global terminate".|||Bài phân tích của chính Cloudflare: regex, CPU 100%, 27 phút, "global terminate".', 'https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/'),
+  nguon('⚖️', 'SEC — Press release 2013-222: Knight Capital', 'The US Securities and Exchange Commission: a software error, over 460 million USD, 45 minutes, a 12 million USD fine.|||Uỷ ban Chứng khoán Mỹ: lỗi phần mềm, hơn 460 triệu USD, 45 phút, phạt 12 triệu USD.', 'https://www.sec.gov/news/press-release/2013-222'),
+  nguon('⚖️', 'SEC — Order 34-70694 (Knight Capital, PDF)', 'The details: old Power Peg code, a reused flag, one of eight servers not updated.|||Chi tiết: mã Power Peg cũ, cờ bị dùng lại, một trong tám máy chủ không được cập nhật.', 'https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf'),
 ].join('\n');
 
 const NHAT_KY = `<pre><code class="language-markdown">## Lỗi: &lt;một câu triệu chứng&gt;
@@ -125,7 +125,7 @@ ${NHAT_KY}
 <li>Knight Capital 2012: a reused flag, dead code and one un-updated server cost more than 460 million dollars in 45 minutes.</li>
 <li>Every bug in this course gets a five-line debugging log; ask for help after 30 minutes without new information.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Bắt đầu tại đây</span>
@@ -226,7 +226,7 @@ ${NHAT_KY}
 <li>Knight Capital 2012: cờ dùng lại, code chết và một máy chủ không được cập nhật — hơn 460 triệu USD trong 45 phút.</li>
 <li>Mỗi lỗi trong khoá có nhật ký năm dòng; bí 30 phút không có thông tin mới thì hỏi.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

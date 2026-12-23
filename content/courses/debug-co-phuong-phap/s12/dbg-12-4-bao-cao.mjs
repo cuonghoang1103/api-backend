@@ -61,10 +61,10 @@ Bản sửa đầu (ràng buộc EXCLUDE) chặn được đặt trùng nhưng t
 Bản sửa lỗi đồng thời phải được chứng minh bằng nhiều vòng có tải thật, và bảo đảm cuối cùng nên nằm trong CSDL.`;
 
 const LIEN_KET = [
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-11-3-postmortem-nho', title: 'Bài 11.3 — Postmortem nhỏ', sub: 'Mẫu một trang, 5 Whys và chỗ nó dẫn sai.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'incident-response', bai: 'ir-14-4-postmortem-cuoi', title: 'Incident Response 14.4 — Postmortem cuối khoá', sub: 'Postmortem cho sự cố lớn, sau buổi diễn tập.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'interview-prep', bai: 'pv-10-3-nam-cau-chuyen', title: 'Interview Prep 10.3 — Năm câu chuyện STAR', sub: 'Biến LAB-1206 thành câu chuyện "lỗi khó nhất".', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'tieng-anh-ky-thuat-di-lam', bai: 'tak-3-2-pr', title: 'Tiếng Anh kỹ thuật — Viết PR', sub: 'Mô tả PR bằng tiếng Anh cho khách nước ngoài.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-11-3-postmortem-nho', title: 'Lesson 11.3 — A mini postmortem: timeline, five whys, actions, no blame|||Bài 11.3 — Postmortem nhỏ', sub: 'The one-page template, 5 Whys and where it misleads.|||Mẫu một trang, 5 Whys và chỗ nó dẫn sai.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'incident-response', bai: 'ir-14-4-postmortem-cuoi', title: 'Incident Response 14.4 — Postmortem, improvements and interview story|||Incident Response 14.4 — Postmortem cuối khoá', sub: 'A postmortem for a major incident, after the drill.|||Postmortem cho sự cố lớn, sau buổi diễn tập.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'interview-prep', bai: 'pv-10-3-nam-cau-chuyen', title: 'Interview Prep 10.3 — Deliverable D4: five STAR stories every candidate needs, with full models from real projects|||Interview Prep 10.3 — Năm câu chuyện STAR', sub: 'Turning LAB-1206 into a "hardest bug" story.|||Biến LAB-1206 thành câu chuyện "lỗi khó nhất".', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'tieng-anh-ky-thuat-di-lam', bai: 'tak-3-2-pr', title: 'Technical English — Writing PRs|||Tiếng Anh kỹ thuật — Viết PR', sub: 'Describing a PR in English for foreign customers.|||Mô tả PR bằng tiếng Anh cho khách nước ngoài.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const noiDung = song((t) => `
@@ -114,7 +114,7 @@ ${ds(t, [
 ], 'ol')}
 
 ${LIEN_KET}
-${nguon('📘', 'Google SRE Book — Postmortem Culture', 'Postmortem không đổ lỗi.', 'https://sre.google/sre-book/postmortem-culture/')}
+${nguon('📘', 'Google SRE Book — Postmortem Culture', 'Blameless postmortems.|||Postmortem không đổ lỗi.', 'https://sre.google/sre-book/postmortem-culture/')}
 `);
 
 export default {

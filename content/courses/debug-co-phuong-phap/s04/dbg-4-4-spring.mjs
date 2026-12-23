@@ -5,7 +5,7 @@
  * (profile zalo), log SQL Hibernate kèm tham số (org.hibernate.SQL + org.hibernate.orm.jdbc.bind). Phiên: s44.txt, s44-csrf.log, s44-sql.log.
  * Quan sát thật: trước khi permitAll("/error"), cùng request đó trả 401 thay vì 403 (lần forward sang /error bị denyAll chặn).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { BAOMAT, SV_CONTROLLER, ZALO, THONGBAO } from './_ma-4.mjs';
 
 const ma = (s, lang = 'java') => `<pre><code class="language-${lang}">${s}</code></pre>`;
@@ -96,14 +96,14 @@ const MA_SUA_BAOMAT = `<pre><code class="language-java">// Option A — this API
 // (CookieCsrfTokenRepository.withHttpOnlyFalse(); the SPA reads XSRF-TOKEN and sends X-XSRF-TOKEN)</code></pre>`;
 
 const NGUON = [
-  nguon('🔐', 'Spring Security — Debugging (logging.level.org.springframework.security=TRACE)', 'Cách chính thức để thấy filter nào xử lý và từ chối request.', 'https://docs.spring.io/spring-security/reference/servlet/architecture.html#servlet-logging'),
-  nguon('🛡️', 'Spring Security — CSRF (when to disable)', 'Bảo vệ mặc định cho mọi request không phải GET/HEAD/OPTIONS/TRACE; tắt chỉ khi API không dùng cookie để xác thực.', 'https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html'),
-  nguon('📈', 'Spring Boot — Actuator endpoints (mappings, beans, conditions)', 'Xem route → controller, bean nào tồn tại, auto-config nào bật/tắt.', 'https://docs.spring.io/spring-boot/reference/actuator/endpoints.html'),
-  nguon('🗄️', 'Hibernate ORM 7 — Logging (org.hibernate.SQL, org.hibernate.orm.jdbc.bind)', 'Tên logger in câu SQL và giá trị tham số.', 'https://docs.jboss.org/hibernate/orm/7.0/userguide/html_single/Hibernate_User_Guide.html#best-practices-logging'),
-  nguon('🧠', 'IntelliJ IDEA — Download sources / Debug library code', 'Tải mã nguồn thư viện từ Maven để đặt breakpoint trong Spring.', 'https://www.jetbrains.com/help/idea/library.html'),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-9-1-security-filter-chain', title: 'Spring Boot 9.1 — chuỗi filter của Spring Security', sub: 'Học kỹ 12 filter ở log trên; bài này chỉ dạy cách soi chúng khi gỡ lỗi.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-3-4-csrf', title: 'Authentication 3.4 — CSRF', sub: 'Vì sao có CSRF, khi nào cookie cần token, khi nào API JWT thì không.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-7-1-n-cong-1', title: 'Spring Boot 7.1 — vấn đề N+1', sub: 'Hai câu select phong ở log SQL trên là N+1; cách sửa bằng fetch join / EntityGraph.', cta: 'Mở bài →' }),
+  nguon('🔐', 'Spring Security — Debugging (logging.level.org.springframework.security=TRACE)', 'The official way to see which filter handles and rejects a request.|||Cách chính thức để thấy filter nào xử lý và từ chối request.', 'https://docs.spring.io/spring-security/reference/servlet/architecture.html#servlet-logging'),
+  nguon('🛡️', 'Spring Security — CSRF (when to disable)', 'Protection is on by default for every request that is not GET/HEAD/OPTIONS/TRACE; turn it off only when the API does not authenticate with cookies.|||Bảo vệ mặc định cho mọi request không phải GET/HEAD/OPTIONS/TRACE; tắt chỉ khi API không dùng cookie để xác thực.', 'https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html'),
+  nguon('📈', 'Spring Boot — Actuator endpoints (mappings, beans, conditions)', 'See route → controller, which beans exist, which auto-configs are on or off.|||Xem route → controller, bean nào tồn tại, auto-config nào bật/tắt.', 'https://docs.spring.io/spring-boot/reference/actuator/endpoints.html'),
+  nguon('🗄️', 'Hibernate ORM 7 — Logging (org.hibernate.SQL, org.hibernate.orm.jdbc.bind)', 'The logger names that print SQL statements and parameter values.|||Tên logger in câu SQL và giá trị tham số.', 'https://docs.jboss.org/hibernate/orm/7.0/userguide/html_single/Hibernate_User_Guide.html#best-practices-logging'),
+  nguon('🧠', 'IntelliJ IDEA — Download sources / Debug library code', 'Downloading library sources from Maven to set breakpoints inside Spring.|||Tải mã nguồn thư viện từ Maven để đặt breakpoint trong Spring.', 'https://www.jetbrains.com/help/idea/library.html'),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-9-1-security-filter-chain', title: 'Spring Boot 9.1 — The Spring Security filter chain|||Spring Boot 9.1 — chuỗi filter của Spring Security', sub: 'A close study of the 12 filters in the log above; this lesson only teaches how to inspect them while debugging.|||Học kỹ 12 filter ở log trên; bài này chỉ dạy cách soi chúng khi gỡ lỗi.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-3-4-csrf', title: 'Authentication 3.4 — CSRF', sub: 'Why CSRF exists, when cookies need a token, and when a JWT API does not.|||Vì sao có CSRF, khi nào cookie cần token, khi nào API JWT thì không.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-7-1-n-cong-1', title: 'Spring Boot 7.1 — The N+1 problem: detect and fix|||Spring Boot 7.1 — vấn đề N+1', sub: 'The two select phong statements in the SQL log above are N+1; fixed with fetch join / EntityGraph.|||Hai câu select phong ở log SQL trên là N+1; cách sửa bằng fetch join / EntityGraph.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -187,7 +187,7 @@ ${OUT_SQL}
 <li>Start-up failure: read Spring's description and action fully; it names the bean and the fix.</li>
 <li>SQL: org.hibernate.SQL + org.hibernate.orm.jdbc.bind; count the queries.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.4</span>
@@ -263,7 +263,7 @@ ${OUT_SQL}
 <li>Lỗi khởi động: đọc hết Description và Action; Spring nêu tên bean và cách sửa.</li>
 <li>SQL: org.hibernate.SQL + org.hibernate.orm.jdbc.bind; đếm số câu truy vấn.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

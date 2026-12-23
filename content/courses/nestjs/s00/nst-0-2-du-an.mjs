@@ -4,11 +4,11 @@
  * Bài không có mã chạy; mốc từng chương trỏ tới slug bài mốc trong khung (nst-N-M-moc-du-an).
  */
 import G02 from '../giang/nst-00-2.mjs';
-import { lienKet } from '../_chung.mjs';
+import { lienKet, ve } from '../_chung.mjs';
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-0-4-du-an', title: 'Node.js 0.4 — Dự án xuyên suốt cả khoá', sub: 'Đã làm dự án bằng Express ở khoá Node.js? Bạn được phép viết lại chính đề tài đó bằng Nest — so sánh hai bản là bài học rất đáng giá.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-12-1-de-bai', title: 'Debug có phương pháp 12.1 — Ứng dụng đặt lịch phòng lab có 10 lỗi', sub: 'Cùng miền nghiệp vụ đặt lịch phòng lab — học xong khoá này, sang đó săn lỗi trên chính kiểu hệ thống bạn đã dựng.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-0-4-du-an', title: 'Node.js 0.4 — The project we build together|||Node.js 0.4 — Dự án xuyên suốt cả khoá', sub: 'Already built a project with Express in the Node.js course? You may rewrite that same topic with Nest; comparing the two versions is a very valuable lesson.|||Đã làm dự án bằng Express ở khoá Node.js? Bạn được phép viết lại chính đề tài đó bằng Nest — so sánh hai bản là bài học rất đáng giá.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-12-1-de-bai', title: 'Methodical Debugging 12.1 — The brief: the app, the 10 bug reports, rules and grading|||Debug có phương pháp 12.1 — Ứng dụng đặt lịch phòng lab có 10 lỗi', sub: 'The same lab-booking domain: finish this course, then go there to hunt bugs in the kind of system you have just built.|||Cùng miền nghiệp vụ đặt lịch phòng lab — học xong khoá này, sang đó săn lỗi trên chính kiểu hệ thống bạn đã dựng.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const DE_TAI_EN = `<table>
@@ -130,7 +130,7 @@ ${RUBRIC_EN}
 <li>Every topic needs ≥ 2 roles, a rule that concurrency can break, and a background job — that is where Nest's features matter.</li>
 <li>The capstone is graded on correctness under concurrency, security, structure, tests, async, operations and defence.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Bài 0.2</span>
@@ -173,7 +173,7 @@ ${RUBRIC_VI}
 <li>Đề tài nào cũng cần ≥ 2 vai trò, một quy tắc có thể bị phá khi đồng thời, và một tác vụ nền — đó là chỗ tính năng của Nest phát huy.</li>
 <li>Dự án cuối được chấm theo: đúng khi đồng thời, bảo mật, cấu trúc, test, bất đồng bộ, vận hành và phần bảo vệ.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

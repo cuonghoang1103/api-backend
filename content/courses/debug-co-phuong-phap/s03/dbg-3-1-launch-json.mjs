@@ -4,7 +4,7 @@
  * TypeScript 7.0.2 · tsx 4.23.15 · nodemon 3.1.14. Ứng dụng mẫu /tmp/dbg-lab/app (LabFlow API), lưu ở scratchpad/dbg/lab/app.
  * Cổng inspector của lab là 49229 (mặc định của Node là 9229) để không đụng tiến trình khác trên máy soạn.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const CAY = `<div class="out">~/dbg-lab/app/            the LabFlow API used from Chapter 3 on
 ├── package.json         scripts: dev (tsx watch) · build (tsc) · start · seed
@@ -142,11 +142,11 @@ $ curl -s http://127.0.0.1:43000/api/nguoi-dung/42/tong-gio
     ["2026-11-24T04:00:00.000Z",null]</div>`;
 
 const NGUON = [
-  nguon('🟦', 'VS Code — Node.js debugging', 'launch/attach, cấu hình npm script, nodemon, source map, auto attach, JavaScript Debug Terminal.', 'https://code.visualstudio.com/docs/nodejs/nodejs-debugging'),
-  nguon('🟦', 'VS Code — Debugging (chung)', 'Thanh công cụ debug, launch.json, biến \${workspaceFolder}, preLaunchTask.', 'https://code.visualstudio.com/docs/debugtest/debugging'),
-  nguon('🟢', 'Node.js — Debugging guide', '--inspect, --inspect-brk, /json/list và cảnh báo bảo mật cổng inspector.', 'https://nodejs.org/en/learn/getting-started/debugging'),
-  nguon('📜', 'Chrome DevTools Protocol — Debugger domain', 'Các lệnh setBreakpointByUrl, stepInto, evaluateOnCallFrame mà mọi debugger JS dùng.', 'https://chromedevtools.github.io/devtools-protocol/v8/Debugger/'),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-2-3-javascript', title: 'Bài 2.3 — source map trong stack trace', sub: 'Bật --enable-source-maps để trace trỏ về .ts; bài này dùng cùng source map đó cho breakpoint.', cta: 'Ôn lại →' }),
+  nguon('🟦', 'VS Code — Node.js debugging', 'launch/attach, npm script configurations, nodemon, source maps, auto attach, the JavaScript Debug Terminal.|||launch/attach, cấu hình npm script, nodemon, source map, auto attach, JavaScript Debug Terminal.', 'https://code.visualstudio.com/docs/nodejs/nodejs-debugging'),
+  nguon('🟦', 'VS Code — Debugging (chung)', 'The debug toolbar, launch.json, ${workspaceFolder}, preLaunchTask.|||Thanh công cụ debug, launch.json, biến \${workspaceFolder}, preLaunchTask.', 'https://code.visualstudio.com/docs/debugtest/debugging'),
+  nguon('🟢', 'Node.js — Debugging guide', '--inspect, --inspect-brk, /json/list and the security warning about the inspector port.|||--inspect, --inspect-brk, /json/list và cảnh báo bảo mật cổng inspector.', 'https://nodejs.org/en/learn/getting-started/debugging'),
+  nguon('📜', 'Chrome DevTools Protocol — Debugger domain', 'The setBreakpointByUrl, stepInto and evaluateOnCallFrame commands that every JS debugger uses.|||Các lệnh setBreakpointByUrl, stepInto, evaluateOnCallFrame mà mọi debugger JS dùng.', 'https://chromedevtools.github.io/devtools-protocol/v8/Debugger/'),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-2-3-javascript', title: 'Lesson 2.3 — JavaScript and Node: async traces, unhandled rejections, source maps|||Bài 2.3 — source map trong stack trace', sub: 'Turning on --enable-source-maps so traces point to .ts; this lesson uses the same source map for breakpoints.|||Bật --enable-source-maps để trace trỏ về .ts; bài này dùng cùng source map đó cho breakpoint.', cta: 'Review →|||Ôn lại →' }),
 ].join('\n');
 
 export default {
@@ -255,7 +255,7 @@ ${OUT_CDP}
 <li>TypeScript breakpoints work only through source maps (sourceMap: true + outFiles, or tsx).</li>
 <li>NODE_OPTIONS=--inspect on npm scripts makes npm take the port; use the JavaScript Debug Terminal instead.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Bài 3.1</span>
@@ -356,7 +356,7 @@ ${OUT_CDP}
 <li>Breakpoint TypeScript chỉ chạy qua source map (sourceMap: true + outFiles, hoặc tsx).</li>
 <li>NODE_OPTIONS=--inspect với npm script làm npm chiếm cổng; dùng JavaScript Debug Terminal thay vào.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

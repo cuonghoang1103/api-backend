@@ -4,19 +4,19 @@
  * typescript-eslint 8.74.0 (peer typescript <6.1.0), oxlint 1.90.0, tsc 7.0.2, Prettier 3.10.1, concurrently 10.0.7, Vite 8.3.8, Express 5.3.0.
  * Repo: scratchpad/fsp/chiase (tag ch1). Bẫy 3 (EADDRINUSE do cổng tạm của kết nối đi ra + Express 5 truyền lỗi listen vào callback) gặp THẬT 24/11 18:40. Sự cố có nguồn (GET 200, 24/11/2026): Wikipedia "Uber" — vụ 2016 công bố 11/2017.
  */
-import { nguon, lienKet, spring, esc } from '../_chung.mjs';
+import { nguon, lienKet, spring, esc, ve } from '../_chung.mjs';
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-4-1-package-json', title: 'Node.js 4.1 — package.json và npm scripts', sub: 'Mọi trường trong package.json dùng ở bài này, giải thích kỹ.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-4-2-semver-lockfile', title: 'Node.js 4.2 — Semver và lockfile', sub: 'Vì sao ~7.0.2 khác ^7.0.2, và vì sao package-lock.json phải được commit.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'typescript', bai: 'typescript-9-1-tsc-and-tsconfig', title: 'TypeScript 9.1 — tsc làm gì & tsconfig căn bản', sub: 'Từng tuỳ chọn trong tsconfig của API.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-9-4-bi-mat-va-phu-thuoc', title: 'Node.js 9.4 — Bí mật, phụ thuộc, và những gì lỗi của bạn khai ra', sub: 'Đào sâu chuyện cất bí mật và quét phụ thuộc.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-4-1-package-json', title: 'Node.js 4.1 — package.json and npm scripts|||Node.js 4.1 — package.json và npm scripts', sub: 'Every package.json field used in this lesson, explained carefully.|||Mọi trường trong package.json dùng ở bài này, giải thích kỹ.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-4-2-semver-lockfile', title: 'Node.js 4.2 — Semver and the lockfile|||Node.js 4.2 — Semver và lockfile', sub: 'Why ~7.0.2 differs from ^7.0.2, and why package-lock.json must be committed.|||Vì sao ~7.0.2 khác ^7.0.2, và vì sao package-lock.json phải được commit.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'typescript', bai: 'typescript-9-1-tsc-and-tsconfig', title: 'TypeScript 9.1 — What tsc does & tsconfig basics|||TypeScript 9.1 — tsc làm gì & tsconfig căn bản', sub: 'Each option in the API\'s tsconfig.|||Từng tuỳ chọn trong tsconfig của API.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-9-4-bi-mat-va-phu-thuoc', title: 'Node.js 9.4 — Secrets, dependencies and what your errors give away|||Node.js 9.4 — Bí mật, phụ thuộc, và những gì lỗi của bạn khai ra', sub: 'Going deeper into storing secrets and scanning dependencies.|||Đào sâu chuyện cất bí mật và quét phụ thuộc.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📖', 'Wikipedia — Uber (2016 data breach)', 'Mật khẩu nhân viên bị lộ ⇒ vào repo GitHub riêng ⇒ thấy khoá AWS ⇒ dữ liệu 57 triệu khách và 600.000 tài xế.', 'https://en.wikipedia.org/wiki/Uber'),
-  nguon('📘', 'npm Docs — workspaces', 'Một repo, nhiều gói; npm install một lần ở gốc.', 'https://docs.npmjs.com/cli/v10/using-npm/workspaces'),
-  nguon('📘', 'Vite — Env Variables and Modes', 'Chỉ biến bắt đầu bằng VITE_ được đưa vào mã phía trình duyệt.', 'https://vite.dev/guide/env-and-mode'),
+  nguon('📖', 'Wikipedia — Uber (2016 data breach)', 'An employee password leaked ⇒ access to a private GitHub repo ⇒ AWS keys found ⇒ data of 57 million customers and 600,000 drivers.|||Mật khẩu nhân viên bị lộ ⇒ vào repo GitHub riêng ⇒ thấy khoá AWS ⇒ dữ liệu 57 triệu khách và 600.000 tài xế.', 'https://en.wikipedia.org/wiki/Uber'),
+  nguon('📘', 'npm Docs — workspaces', 'One repo, several packages; a single npm install at the root.|||Một repo, nhiều gói; npm install một lần ở gốc.', 'https://docs.npmjs.com/cli/v10/using-npm/workspaces'),
+  nguon('📘', 'Vite — Env Variables and Modes', 'Only variables starting with VITE_ are put into browser code.|||Chỉ biến bắt đầu bằng VITE_ được đưa vào mã phía trình duyệt.', 'https://vite.dev/guide/env-and-mode'),
 ].join('\n');
 
 const CAY = `chiase/
@@ -420,8 +420,8 @@ ${spring(true, 'With Spring Boot the backend skeleton comes from Spring Initiali
 <li>Secrets: .env ignored, .env.example committed, VITE_ is public; Uber 2016 shows "private repo" is not a safe.</li>
 <li>Lint (with --deny-warnings), typecheck and Prettier each proven by breaking them once.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Dựng khung</span>
@@ -567,8 +567,8 @@ ${spring(false, 'Với Spring Boot, khung backend lấy từ Spring Initializr (
 <li>Bí mật: .env bị ignore, .env.example được commit, VITE_ là công khai; Uber 2016 cho thấy "repo riêng tư" không phải két sắt.</li>
 <li>Lint (có --deny-warnings), kiểm kiểu và Prettier — mỗi cái được chứng minh bằng một lần làm hỏng.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

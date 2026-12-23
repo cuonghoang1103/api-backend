@@ -6,21 +6,21 @@
  * mỗi worker một DB (TEMPLATE) 7/7 xanh 4,62 s (trước: 8,71 s lần lượt), lab/c8/app/src/b83/fastify (inject không cần ready(); quên init ⇒ 404),
  * bt.e2e (10 request ⇒ 1×201 + 9×409).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'testing', bai: 'tst-5-1-supertest', title: 'Testing 5.1 — Supertest', sub: 'Request không cần mở cổng, mã trạng thái là hợp đồng — nền của bài này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-4-3-testcontainers', title: 'Testing 4.3 — Testcontainers', sub: 'Để chính lần chạy test bật PostgreSQL — thay cho container dựng tay ở bài này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-4-4-co-lap', title: 'Testing 4.4 — Cô lập: transaction, truncate, dữ liệu mẫu', sub: 'Ba cách dọn DB giữa các test và giá của từng cách.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-8-3-flaky', title: 'Testing 8.3 — Test chập chờn', sub: 'Vì sao test lúc xanh lúc đỏ — chia sẻ trạng thái là thủ phạm số một.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-5-1-supertest', title: 'Testing 5.1 — Supertest', sub: 'Requests without opening a port, status codes as a contract: the base of this lesson.|||Request không cần mở cổng, mã trạng thái là hợp đồng — nền của bài này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-4-3-testcontainers', title: 'Testing 4.3 — Testcontainers', sub: 'Letting the test run itself start PostgreSQL, instead of the hand-started container here.|||Để chính lần chạy test bật PostgreSQL — thay cho container dựng tay ở bài này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-4-4-co-lap', title: 'Testing 4.4 — Isolation: transactions, truncation and seed data|||Testing 4.4 — Cô lập: transaction, truncate, dữ liệu mẫu', sub: 'Three ways to clean the DB between tests, and what each one costs.|||Ba cách dọn DB giữa các test và giá của từng cách.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-8-3-flaky', title: 'Testing 8.3 — Flaky tests: finding and fixing them|||Testing 8.3 — Test chập chờn', sub: 'Why tests go green, then red: shared state is culprit number one.|||Vì sao test lúc xanh lúc đỏ — chia sẻ trạng thái là thủ phạm số một.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS docs — Testing: end-to-end testing', 'createNestApplication, app.init(), supertest, và inject() cho Fastify.', 'https://docs.nestjs.com/fundamentals/testing#end-to-end-testing'),
-  nguon('📘', 'Vitest — Parallelism / VITEST_POOL_ID', 'Tệp test chạy song song theo worker; VITEST_POOL_ID cho biết số của worker.', 'https://vitest.dev/guide/parallelism'),
-  nguon('📘', 'PostgreSQL 16 — Template databases', 'CREATE DATABASE … TEMPLATE: chép nguyên một DB đã migrate, nhanh hơn chạy lại migration.', 'https://www.postgresql.org/docs/16/manage-ag-templatedbs.html'),
+  nguon('📘', 'NestJS docs — Testing: end-to-end testing', 'createNestApplication, app.init(), supertest, and inject() for Fastify.|||createNestApplication, app.init(), supertest, và inject() cho Fastify.', 'https://docs.nestjs.com/fundamentals/testing#end-to-end-testing'),
+  nguon('📘', 'Vitest — Parallelism / VITEST_POOL_ID', 'Test files run in parallel per worker; VITEST_POOL_ID gives the worker number.|||Tệp test chạy song song theo worker; VITEST_POOL_ID cho biết số của worker.', 'https://vitest.dev/guide/parallelism'),
+  nguon('📘', 'PostgreSQL 16 — Template databases', 'CREATE DATABASE … TEMPLATE: copy a whole migrated DB, faster than running the migrations again.|||CREATE DATABASE … TEMPLATE: chép nguyên một DB đã migrate, nhanh hơn chạy lại migration.', 'https://www.postgresql.org/docs/16/manage-ag-templatedbs.html'),
 ].join('\n');
 const MA_TRAN = "// b83/main-khac.e2e.spec.ts — ứng dụng trong test KHÔNG chạy main.ts: thứ gì cấu hình ở main.ts thì test không có\nimport 'reflect-metadata';\nimport { Test } from '@nestjs/testing';\nimport request from 'supertest';\nimport type { NestExpressApplication } from '@nestjs/platform-express';\nconst { AppModule } = await import('../../app.module.js');\n\nconst to = { email: 'an@fpt.edu.vn', password: 'x'.repeat(50_000) };   // ~50 KB; BODY_LIMIT = 16kb\nit('createNestApplication trần', async () => {\n  const m = await Test.createTestingModule({ imports: [AppModule] }).compile();\n  const app = m.createNestApplication<NestExpressApplication>({ logger: false }); await app.init();\n  const r = await request(app.getHttpServer()).post('/auth/login').send(to);\n  console.log('test (không main.ts) → POST /auth/login 50 KB:', r.status, r.body.errors ?? r.body.detail);\n  console.log('trust proxy =', app.getHttpAdapter().getInstance().get('trust proxy'));\n  await app.close();\n});";
 const OUT_TRAN = " RUN  v4.1.12 /home/sv/app\ntest (không main.ts) → POST /auth/login 50 KB: 400 [ 'password must be shorter than or equal to 128 characters' ]\ntrust proxy = false\n ✓ src/thu/b83/main-khac.e2e.spec.ts > createNestApplication trần 134ms";
@@ -125,8 +125,8 @@ export default {
 <li>Always close the app; leaked pools fail other tests later.</li>
 <li>Parallel files need separate databases: 5/7 files red on one DB, 7/7 green and 2× faster with one DB per worker.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -207,8 +207,8 @@ ${NGUON}
 <li>Luôn đóng app; pool bị rò sẽ làm test khác đỏ về sau.</li>
 <li>Tệp song song cần DB riêng: 5/7 tệp đỏ trên một DB, 7/7 xanh và nhanh gấp đôi khi mỗi worker một DB.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

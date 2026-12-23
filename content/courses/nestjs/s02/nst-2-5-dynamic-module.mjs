@@ -6,17 +6,17 @@
  * @nestjs/config chưa cài ở lab này — ConfigModule thật dạy ở Chương 5; ở đây dùng EnvService tí hon.
  */
 import G25 from '../giang/nst-02-5.mjs';
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'spring-boot', bai: 'sb-3-7-profile-config', title: 'Spring Boot 3.7 — Profile và cấu hình có kiểu', sub: '@ConfigurationProperties ≈ đối tượng tuỳ chọn mà forRoot nhận.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-3-7-profile-config', title: 'Spring Boot 3.7 — Profiles and type-safe configuration|||Spring Boot 3.7 — Profile và cấu hình có kiểu', sub: '@ConfigurationProperties ≈ the options object that forRoot receives.|||@ConfigurationProperties ≈ đối tượng tuỳ chọn mà forRoot nhận.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
   nguon('📘', 'NestJS Docs — Dynamic modules', 'register/forRoot/forFeature, ConfigurableModuleBuilder, setExtras, forRootAsync.', 'https://docs.nestjs.com/fundamentals/dynamic-modules'),
-  nguon('📘', 'NestJS Docs — Configuration', 'ConfigModule.forRoot — ví dụ dynamic module bạn dùng nhiều nhất (Chương 5).', 'https://docs.nestjs.com/techniques/configuration'),
+  nguon('📘', 'NestJS Docs — Configuration', 'ConfigModule.forRoot: the dynamic module you will use most (Chapter 5).|||ConfigModule.forRoot — ví dụ dynamic module bạn dùng nhiều nhất (Chương 5).', 'https://docs.nestjs.com/techniques/configuration'),
 ].join('\n');
 
 const BANG = `register(o)      mỗi lần import một cấu hình riêng      HttpModule.register({ timeout })
@@ -92,8 +92,8 @@ export default {
 <li><code>ConfigurableModuleBuilder</code> generates the methods, the async variant and the options token.</li>
 <li>Throw in the options factory to refuse to start on bad config.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.5</span>
@@ -149,8 +149,8 @@ ${NGUON}
 <li><code>ConfigurableModuleBuilder</code> sinh phương thức, bản bất đồng bộ và token tuỳ chọn.</li>
 <li>Ném lỗi trong factory tuỳ chọn để từ chối khởi động khi cấu hình sai.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -738,7 +738,7 @@ CREATE TABLE Appointment (
 );</code></pre>
 <ul>
 <li><code>NVARCHAR</code> for every text a human types in Vietnamese; <code>VARCHAR</code> only for codes you control (username, role, status).</li>
-<li><code>DECIMAL(12,0)</code> for đồng — never <code>FLOAT</code>/<code>REAL</code> for money (0.1 + 0.2 is not 0.3 in binary floating point).</li>
+<li><code>DECIMAL(12,0)</code> for dong amounts — never <code>FLOAT</code>/<code>REAL</code> for money (0.1 + 0.2 is not 0.3 in binary floating point).</li>
 <li><code>TIME(0)</code>: a time without fractions of a second; slots are compared with <code>=</code>, so <code>08:30:00.0000001</code> must not exist.</li>
 <li><code>CK_Appointment_result</code>: a DONE appointment without a diagnosis is impossible — even if a bug in Java tries.</li>
 </ul>
@@ -10307,7 +10307,7 @@ Content-Type: text/html;charset=UTF-8
 <tr><td>TC-07-1</td><td>UC07 pay</td><td>HD2 of another patient</td><td>403</td><td>as expected (tt-cua-nguoi-khac, ASM.5)</td></tr>
 <tr><td>TC-07-4</td><td>UC07 pay</td><td>same IPN twice</td><td>02, invoice paid once</td><td>as expected (ipn-lan-2, ASM.5)</td></tr>
 <tr><td>TC-07-5</td><td>UC07 pay</td><td>IPN with edited code, old checksum</td><td>97</td><td>as expected (ipn-sai-chu-ky, ASM.5)</td></tr>
-<tr><td>TC-14-1</td><td>UC14 report</td><td>01/10–05/11</td><td>2 invoices, 380.000 đ</td><td>as expected (bao-cao, ASM.6)</td></tr>
+<tr><td>TC-14-1</td><td>UC14 report</td><td>01/10–05/11</td><td>2 invoices, 380,000 VND</td><td>as expected (bao-cao, ASM.6)</td></tr>
 </tbody>
 </table>
 <div class="pitfall">The two most common analysis mistakes: a "use case" list that is really a list of screens ("trang đăng nhập", "trang danh sách"), and an ERD that does not match <code>setup.sql</code> (a column renamed in week 4, never in the diagram). Generate the ERD from the final script, the use-case table from the final URL map — the day before submitting, not week 1.</div>`,

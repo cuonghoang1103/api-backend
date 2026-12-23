@@ -538,7 +538,7 @@ private final Map&lt;String, Action&gt; routes = Map.of(
     req.getRequestDispatcher(VIEWS + view).forward(req, resp);                              // pick the View
 }</code></pre>
 <p>Notice what is <em>not</em> there: no SQL, no HTML, no rule like "quantity ≤ 999". The controller is the only class that knows about <code>HttpServletRequest</code>, parameters, status codes, forward and redirect — the HTTP side of the app.</p>
-<p class="meo">🧠 Map the slide's buttons: Tìm kiếm → <code>GET /devices?q=…</code>; Đăng nhập / Tạo tài khoản → a <code>POST</code> that changes state, then a redirect. A "read" is a GET, a "change" is a POST — the controller enforces that.</p>`,
+<p class="meo">🧠 Map the slide's buttons: Search (Tìm kiếm) → <code>GET /devices?q=…</code>; Log in (Đăng nhập) / Create account (Tạo tài khoản) → a <code>POST</code> that changes state, then a redirect. A "read" is a GET, a "change" is a POST — the controller enforces that.</p>`,
         `<p class="y-chinh">🎯 Controller là mối nối giữa view và model: nó nhận và phản hồi các sự kiện — thường là thao tác của người dùng — và gọi các thay đổi trên model, có thể cả trên view.</p>
 <p>Hình trên slide là các nút Facebook: <em>Đăng nhập</em>, <em>Thích</em>, <em>Bình luận</em>, <em>Tìm kiếm</em>, <em>Tạo tài khoản mới</em>. Trên web mỗi cú bấm như thế thành một <strong>HTTP request</strong>, và mỗi request cần đúng một đoạn code controller. Trong app của ta danh sách "sự kiện" đó được viết ra thành một bảng định tuyến (routing table):</p>
 <p class="ghi-chu">📄 <code>mvc-thiet-bi/src/main/java/controller/DeviceController.java</code> (trích)</p>

@@ -28,6 +28,15 @@ import fde_03_4 from './fde-03-4.mjs';
 import fde_03_5 from './fde-03-5.mjs';
 import fde_03_6 from './fde-03-6.mjs';
 import fde_03_7 from './fde-03-7.mjs';
+import fde_04_1 from './fde-04-1.mjs';
+import fde_04_2 from './fde-04-2.mjs';
+import fde_04_3 from './fde-04-3.mjs';
+import fde_04_4 from './fde-04-4.mjs';
+import fde_04_5 from './fde-04-5.mjs';
+import fde_04_6 from './fde-04-6.mjs';
+import fde_04_7 from './fde-04-7.mjs';
+import fde_04_8 from './fde-04-8.mjs';
+import fde_04_9 from './fde-04-9.mjs';
 
 export const GIANG = {
   'fde-0-1-vai-tro': fde_00_1,
@@ -59,4 +68,13 @@ export const GIANG = {
   'fde-3-5-doi-chieu': fde_03_5,
   'fde-3-6-du-lieu-ca-nhan': fde_03_6,
   'fde-3-7-lab-du-lieu-sach': fde_03_7,
+  'fde-4-1-goi-api-la': fde_04_1,
+  'fde-4-2-thu-lai-chong-trung': fde_04_2,
+  'fde-4-3-webhook': fde_04_3,
+  'fde-4-4-hang-doi': fde_04_4,
+  'fde-4-5-dang-nhap-sso': fde_04_5,
+  'fde-4-6-n8n-mcp': fde_04_6,
+  'fde-4-7-odoo-jira': fde_04_7,
+  'fde-4-8-ke-toan-nhan-su': fde_04_8,
+  'fde-4-9-lab-noi-erp': fde_04_9,
 };

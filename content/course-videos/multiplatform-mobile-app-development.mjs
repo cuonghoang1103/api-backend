@@ -39,5 +39,6 @@ export default {
     'mma301-d1-4-moi-truong-expo': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-04-moi-truong-expo-11e21039.mp4' }, defaultVideoTrack: 'VI'},
     'mma301-6-1-defense': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/06-project-van-dap-on-thi/06-01-project-demo-van-dap-0389105b.mp4' }, defaultVideoTrack: 'VI'},
     'mma301-6-2-exam-question-bank': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/06-project-van-dap-on-thi/06-02-on-thi-pe-fe-ngan-hang-clo-6c484724.mp4' }, defaultVideoTrack: 'VI'},
+    'mma301-d1-6-component-cot-loi-sau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-06-component-cot-loi-sau-12b1e305.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

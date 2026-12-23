@@ -53,5 +53,6 @@ export default {
     'k8s-8-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/08-bao-mat/08-05-lab-bao-mat-bf4f9d5a.mp4' }, defaultVideoTrack: 'VI'},
     'k8s-3-3-ingress': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/03-service-va-mang/03-03-ingress-bf49864e.mp4' }, defaultVideoTrack: 'VI'},
     'k8s-0-1-cum-cuc-bo': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/00-vi-sao-kubernetes/00-03-cum-cuc-bo-ee600184.mp4' }, defaultVideoTrack: 'VI' },
+    'k8s-11-3-gitops': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-03-gitops-0d3d93f3.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

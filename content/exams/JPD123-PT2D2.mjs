@@ -180,13 +180,13 @@ export default {
               "text": "かきます|||かきます"
             },
             {
-              "text": "あるきます|||あるきます"
+              "text": "(This option cannot be read in the original paper.)|||(Phương án này không đọc được trong đề gốc.)"
             }
           ],
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>書きます is read かきます ('to write'). The distractors are other verbs: 働きます (はたらきます, to work), 聞きます (ききます, to listen/ask), 歩きます (あるきます, to walk). The sentence means 'Write your name here.' Note: options c and d fell in the seam between two screenshots of the original paper; c is certainly かきます because that is the only correct reading of 書きます, while the wording of option d could not be read.</p></div><div class=\"ml-vi\"><p>書きます đọc là かきます ('viết'). Các phương án nhiễu là những động từ khác: 働きます (はたらきます, làm việc), 聞きます (ききます, nghe/hỏi), 歩きます (あるきます, đi bộ). Câu có nghĩa: 'Hãy viết tên vào đây.' Lưu ý: hai lựa chọn c và d rơi đúng chỗ nối giữa hai ảnh chụp đề gốc; c chắc chắn là かきます vì đó là cách đọc đúng duy nhất của 書きます, còn nội dung lựa chọn d thì không đọc được.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>書きます is read かきます ('to write'). The distractors are other verbs: 働きます (はたらきます, to work), 聞きます (ききます, to listen/ask). The sentence means 'Write your name here.'</p></div><div class=\"ml-vi\"><p>書きます đọc là かきます ('viết'). Các phương án nhiễu là những động từ khác: 働きます (はたらきます, làm việc), 聞きます (ききます, nghe/hỏi). Câu có nghĩa: 'Hãy viết tên vào đây.'</p></div>"
         },
         {
           "kind": "MCQ",

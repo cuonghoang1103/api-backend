@@ -280,7 +280,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Web services are usually described as composable, platform-independent and modular; &quot;simple&quot; is not one of the formally cited desirable properties in this material, though the exact source wording is hard to verify from the image alone, so treat this answer cautiously.</p></div><div class=\"ml-vi\"><p>Web service thường được mô tả là composable, platform-independent và modular; &quot;simple&quot; không phải là một trong các đặc tính được nêu chính thức trong tài liệu này, tuy văn bản gốc khó xác nhận chỉ từ ảnh chụp nên cần xem lại câu trả lời này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Composability, modularity, and platform-independence are standard, formally cited characteristics of good web service/SOA design (enabling orchestration, reuse, and interoperability across platforms). &quot;Simple&quot; is not a formally recognized characteristic in this list — web services are often coarse-grained and can be quite complex internally while still exposing clean interfaces.</p></div><div class=\"ml-vi\"><p>Composable, modular và platform-independent là các đặc điểm chuẩn, thường được nêu trong thiết kế web service/SOA tốt (hỗ trợ orchestration, tái sử dụng, và khả năng liên vận giữa các nền tảng). &quot;Simple&quot; không phải là đặc điểm được công nhận chính thức trong danh sách này — web service thường thô hạt (coarse-grained) và có thể khá phức tạp bên trong dù vẫn phơi bày interface gọn gàng.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -928,7 +928,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>XML, HTML and JSON are all formats for structuring/expressing content and data; CSS only describes presentation/styling, it does not structure content itself.</p></div><div class=\"ml-vi\"><p>XML, HTML và JSON đều là các định dạng để cấu trúc/biểu diễn nội dung và dữ liệu; CSS chỉ mô tả cách trình bày/định dạng hiển thị, bản thân nó không cấu trúc nội dung. Đây là câu hỏi số 38 của đề gốc — số 38 không có ảnh chụp trong bộ 59 ảnh nguồn nên không thể phục hồi.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>XML, HTML and JSON are all formats for structuring/expressing content and data; CSS only describes presentation/styling, it does not structure content itself.</p></div><div class=\"ml-vi\"><p>XML, HTML và JSON đều là các định dạng để cấu trúc/biểu diễn nội dung và dữ liệu; CSS chỉ mô tả cách trình bày/định dạng hiển thị, bản thân nó không cấu trúc nội dung.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1051,7 +1051,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A more portable system (less tied to a specific platform) tends to be easier to reuse across different environments, so Portability positively affects Reusability. This mapping between quality attributes is drawn from a specific relationship chart that could not be fully verified from the image alone.</p></div><div class=\"ml-vi\"><p>Một hệ thống có tính di động cao (ít phụ thuộc nền tảng cụ thể) thường dễ tái sử dụng hơn ở các môi trường khác nhau, nên Portability có tác động tích cực lên Reusability. Mối liên hệ giữa các thuộc tính chất lượng này dựa trên một bảng quan hệ cụ thể mà không thể xác nhận đầy đủ chỉ từ ảnh chụp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A more portable system (less tied to a specific platform) tends to be easier to reuse across different environments, so Portability positively affects Reusability.</p></div><div class=\"ml-vi\"><p>Một hệ thống có tính di động cao (ít phụ thuộc nền tảng cụ thể) thường dễ tái sử dụng hơn ở các môi trường khác nhau, nên Portability có tác động tích cực lên Reusability.</p></div>"
         },
         {
           "kind": "MCQ",

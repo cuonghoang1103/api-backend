@@ -234,23 +234,23 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.17,
-          "prompt": "<div class=\"ml-en\"><p>Institutions are classified according to: Systemic-structure approach; the way the role of the subject/actor is exercised with respect to the developmental process, according to the constituent core areas of society, and according to the structure of organizations participating in society...</p></div><div class=\"ml-vi\"><p>Thể chế được phân loại theo: Cách tiếp cận cấu trúc hệ thống, phương thức phát huy vai trò của chủ thể đối với quá trình [phát triển], theo cấu thành các lĩnh vực cốt lõi của xã hội và theo cấu trúc các tổ chức tham gia vào xã hội...</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Institutions are classified according to:</p></div><div class=\"ml-vi\"><p>Thể chế được phân loại theo:</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/FE7/q10.png",
           "options": [
             {
-              "text": "Systemic-structure approach; the role of the subject/actor in the developmental process; by the constituent core areas of society; by the structure of organizations participating in society…|||Cách tiếp cận cấu trúc hệ thống, phương thức phát huy vai trò của chủ thể đối với quá trình phát triển, theo cấu thành các lĩnh vực cốt lõi của xã hội và theo cấu trúc các tổ chức tham gia vào xã hội…"
+              "text": "A systems-structure approach, the way subjects exercise their role in the development process, the composition of the society&#39;s core areas, and the structure of organizations participating in society|||Cách tiếp cận cấu trúc hệ thống, phương thức phát huy vai trò của chủ thể đối với quá trình phát triển, theo cấu thành các lĩnh vực cốt lõi của xã hội và theo cấu trúc các tổ chức tham gia vào xã hội"
             },
             {
-              "text": "Systemic-structure approach; the role of the enterprise in the developmental process; by the constituent core areas of society; by the structure of organizations participating in society…|||Cách tiếp cận cấu trúc hệ thống, phương thức phát huy vai trò của doanh nghiệp với quá trình phát triển, theo cấu thành các lĩnh vực cốt lõi của xã hội và theo cấu trúc các tổ chức tham gia vào xã hội…"
+              "text": "A systems-structure approach, the way enterprises exercise their role in the development process, the composition of the society&#39;s core areas, and the structure of organizations participating in society|||Cách tiếp cận cấu trúc hệ thống, phương thức phát huy vai trò của doanh nghiệp với quá trình phát triển, theo cấu thành các lĩnh vực cốt lõi của xã hội và theo cấu trúc các tổ chức tham gia vào xã hội"
             },
             {
-              "text": "Internal-vs-external division approach; the role of the enterprise/subject in the developmental process; by the constituent core areas of society; by the structure of organizations participating in society…|||Cách tiếp cận sự phân chia bên trong hay bên ngoài, phương thức phát huy vai trò của doanh nghiệp/chủ thể trong quá trình phát triển, theo cấu thành các lĩnh vực cốt lõi của xã hội và theo cấu trúc các tổ chức tham gia vào xã hội…"
+              "text": "An internal/external division approach, the way enterprises exercise their role in the development process, the composition of the society&#39;s core areas, and the structure of organizations participating in society|||Cách tiếp cận sự phân chia bên trong hay bên ngoài, phương thức phát huy vai trò của doanh nghiệp với quá trình phát triển, theo cấu thành các lĩnh vực cốt lõi của xã hội và theo cấu trúc các tổ chức tham gia vào xã hội"
             }
           ],
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The question and all three options are cut off at the right edge in the source screenshot (the crop is narrower than the line of text), so the precise difference between the options cannot be fully determined, and no matching question was found in the sibling FE decks for cross-reference. Option A is only a best guess based on how the textbook commonly phrases institutional classification (emphasizing the role of &#39;subjects/actors&#39; generally); confidence is low.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Câu hỏi và cả ba phương án đều bị cắt ở lề phải trong ảnh gốc (dòng chữ dài hơn bề rộng của ảnh chụp màn hình), nên không thể xác định đầy đủ và chắc chắn sự khác biệt giữa các phương án, và không tìm thấy câu hỏi tương ứng trong các đề FE khác để đối chiếu. Lựa chọn A chỉ là phỏng đoán tốt nhất dựa trên cách diễn đạt phổ biến của giáo trình khi mô tả việc phân loại thể chế (nhấn mạnh vai trò &#39;chủ thể&#39; nói chung); độ tin cậy thấp.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The textbook classifies institutions by systems-structure approach, by the role of subjects (not specifically enterprises) in development, by core societal areas, and by organizational structure.</p><p>The picture of this question is cut off. The missing text comes from paper FE16, question 9, which is the same question.</p></div><div class=\"ml-vi\"><p>Giáo trình phân loại thể chế theo cách tiếp cận cấu trúc hệ thống, theo phương thức phát huy vai trò của các chủ thể (không riêng doanh nghiệp) đối với phát triển, theo lĩnh vực cốt lõi của xã hội và theo cấu trúc tổ chức tham gia xã hội.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề FE16, câu 9, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

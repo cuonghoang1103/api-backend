@@ -30,7 +30,7 @@ import { damBaoMfaAdmin } from '../services/mfa/adminMfa.js';
 import { kyHopLe, nhomSapRaMat, xepChuongTrinh } from '../config/chuongTrinhKhoaHoc.js';
 import { SAP_RA_MAT, chanSapRaMat, laSapRaMat } from '../services/khoaSapRaMat.js';
 import {
-  RIENG_ADMIN, assertCanAccessCourseContent, chanBaiKhongQuyen, chanTaiLieu, coQuyenHocKhoa, laAdminNguoiDung, laRiengAdmin, loiBaiKhoa, quyenXemBai,
+  GHI_DANH_CON_HIEU_LUC, RIENG_ADMIN, assertCanAccessCourseContent, chanBaiKhongQuyen, chanTaiLieu, coQuyenHocKhoa, laAdminNguoiDung, laRiengAdmin, loiBaiKhoa, quyenXemBai,
 } from '../services/course/quyenNoiDung.js';
 import { baiHocThuCuaKhoa } from '../services/course/hocThu.js';
 import { toMauBai } from '../services/course/toMau/index.js';
@@ -773,7 +773,7 @@ async function khoaVaoHocDuoc(userId: number | undefined, ds: HangTheKhoa[], chi
     const h = hieuLuc(c, cfg);
     const g = theoKhoa.get(c.id);
     const hetHan = Boolean(g?.expiresAt && g.expiresAt.getTime() < Date.now());
-    const conQuyen = g?.status === 'ACTIVE' && (g.source === 'CODE' || daTra.has(c.id) || Boolean(h.giuTu && g.enrolledAt < h.giuTu));
+    const conQuyen = g !== undefined && GHI_DANH_CON_HIEU_LUC.includes(g.status) && (g.source === 'CODE' || daTra.has(c.id) || Boolean(h.giuTu && g.enrolledAt < h.giuTu));
     if (h.kieu === 'FREE' || pro || c.instructorId === userId || hetHan || conQuyen) ra.add(c.id);
   }
   return ra;
@@ -1038,7 +1038,7 @@ router.get('/featured', async (req, res: Response<ApiResponse>, next) => {
 router.get('/my', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
     const enrollments = await prisma.enrollment.findMany({
-      where: { userId: req.userId, status: 'ACTIVE' },
+      where: { userId: req.userId, status: { in: GHI_DANH_CON_HIEU_LUC } }, // khoá học xong vẫn nằm trong "Khoá của tôi"
       // CHỈ lấy cột cần dùng (21/12/2026): trước đây `include` kéo NGUYÊN hàng mọi bài học (cả nội dung bài) của
       // mọi khoá đã ghi danh ⇒ tài khoản ghi danh nhiều khoá chờ ~26 s, nút chính ở trang chủ kẹt ô giữ chỗ.
       select: {

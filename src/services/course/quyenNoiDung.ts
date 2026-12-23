@@ -18,6 +18,8 @@ export type AccessMode = 'enrolled' | 'preview' | 'admin-or-enrolled';
  * Dùng cho khoá học cá nhân của chủ web (vd. nang-cap-ban-than).
  */
 export const RIENG_ADMIN = 'ADMIN_ONLY';
+/** Trạng thái ghi danh còn quyền học. Học xong vẫn được mở lại bài; EXPIRED, REFUNDED… thì không. */
+export const GHI_DANH_CON_HIEU_LUC: string[] = ['ACTIVE', 'COMPLETED'];
 export const laRiengAdmin = (c: { status?: string | null }) => c.status === RIENG_ADMIN;
 
 export async function laAdminNguoiDung(userId: number): Promise<boolean> {
@@ -142,11 +144,13 @@ export async function assertCanAccessCourseContent(
   }
   // Ghi danh hết hạn / bị ngưng: ở mode preview coi như chưa ghi danh (vẫn học thử được như khách), mode khác thì báo lỗi.
   const hetHan = Boolean(enrollment.expiresAt && enrollment.expiresAt.getTime() < Date.now());
-  if (mode === 'preview' && (hetHan || enrollment.status !== 'ACTIVE')) {
+  // COMPLETED = đã học xong, không phải hết quyền: POST /:id/progress tự đổi ACTIVE ⇒ COMPLETED khi tích bài cuối.
+  const conHieuLuc = GHI_DANH_CON_HIEU_LUC.includes(enrollment.status);
+  if (mode === 'preview' && (hetHan || !conHieuLuc)) {
     if (!course.isPublished) throw new AppError('Course not available', 404);
     return { isAdmin: false, isEnrolled: false, isFree: false, hasCodeEnrollment: false };
   }
-  if (enrollment.status !== 'ACTIVE') {
+  if (!conHieuLuc) {
     throw new AppError(
       `Enrollment khong con active (status=${enrollment.status})`,
       403,

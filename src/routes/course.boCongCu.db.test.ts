@@ -62,6 +62,21 @@ describe('Bài Bộ công cụ không tính vào tiến độ', { skip: !RUN }, 
     assert.ok(certXong, 'đủ bài mà không cấp tờ');
     assert.equal((await prisma.certificate.findFirstOrThrow({ where: { userId: uid, courseId: khoa } })).soBai, 2);
   });
+  it('học xong KHÔNG mất quyền: khoá cần mã, tích hết bài ⇒ vẫn mở lại được bài, vẫn nằm trong Khoá của tôi; ghi danh bị thu thì khoá', async () => {
+    const { quyenXemBai } = await import('../services/course/quyenNoiDung.js');
+    const c = await prisma.course.create({ data: { slug: `${tag}-ma`, title: `${tag}-ma`, status: 'PUBLISHED', isPublished: true, accessType: 'CODE', isFree: false, price: 100000,
+      sections: { create: [{ title: 'Chương 1', sortOrder: 0, lessons: { create: [1, 2, 3].map((i) => ({ title: `m${i}`, slug: `${tag}-m${i}`, sortOrder: i, isPublished: true, lessonType: 'VIDEO' })) } }] }, enrollments: { create: { userId: uid, source: 'CODE' } } } as any, include: { sections: { include: { lessons: true } } } });
+    try {
+      const ds: number[] = (c as any).sections[0].lessons.map((x: any) => x.id); const cuoi = { id: ds[2]!, courseId: c.id, isPublished: true };
+      for (const id of ds) assert.equal((await goi(`/api/v1/courses/${c.id}/progress`, { lessonId: id, isCompleted: true })).status, 200);
+      assert.equal((await dong(c.id)).status, 'COMPLETED');
+      assert.equal((await quyenXemBai(uid, cuoi)).day, true, 'học xong thì vẫn mở lại được bài');
+      assert.equal((await goi(`/api/v1/courses/${c.id}/progress`, { lessonId: ds[2], isCompleted: false })).status, 200, 'bỏ tích được');
+      assert.equal((await dong(c.id)).status, 'ACTIVE'); await prisma.enrollment.updateMany({ where: { courseId: c.id }, data: { status: 'COMPLETED' } });
+      const cua = (await goi('/api/v1/courses/my')).body.data.find((x: any) => x.courseId === c.id); assert.ok(cua, 'khoá đã xong biến mất khỏi Khoá của tôi');
+      await prisma.enrollment.updateMany({ where: { courseId: c.id }, data: { status: 'REVOKED' } }); assert.equal((await quyenXemBai(uid, cuoi)).day, false);
+    } finally { await prisma.certificate.deleteMany({ where: { courseId: c.id } }); await prisma.course.delete({ where: { id: c.id } }); }
+  });
   it('khoá có quiz: xong hết bài ⇒ vẫn 100 % + COMPLETED, nhưng CHƯA cấp tờ tới khi quiz đạt; bài nháp, bài khoá khác không ảnh hưởng', async () => {
     const quizData = { questions: Array.from({ length: 5 }, (_, i) => ({ id: `q${i}`, question: `Câu ${i}`, options: ['a', 'b'], correctIndex: 1, points: 1 })) };
     const c = await prisma.course.create({ data: { slug: `${tag}-quiz`, title: `${tag}-quiz`, status: 'PUBLISHED', isPublished: true, accessType: 'FREE', isFree: true,

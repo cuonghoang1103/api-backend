@@ -92,7 +92,7 @@ export function HopNgayThi({ L, ma, mon, dangCo, dong, xong }: {
     if (!hop) return;
     setLuu(true);
     try { const r = await phongThiApi.datNgayThi({ ma: hop.ma, ngay: bo ? null : ngay, loai }); toast.success(bo ? t('Đã bỏ ngày thi', 'Exam date removed') : t('Đã đặt ngày thi', 'Exam date saved')); xong(r.data.data); }
-    catch (e) { setLuu(false); toast.error(loiCua(e, t('Chưa lưu được. Thử lại nhé.', 'Could not save. Please try again.'))); }
+    catch (e) { setLuu(false); toast.error(loiCua(e, t('Chưa lưu được. Thử lại nhé.', 'Could not save. Please try again.'), L)); }
   };
   const o = { minHeight: 48, borderRadius: 11, border: 0, background: 'var(--m2)', padding: '0 14px', width: '100%', colorScheme: 'inherit' } as const;
   return (

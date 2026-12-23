@@ -1,7 +1,7 @@
 /** npx tsx --test src/services/exam/loaiDe.test.ts */
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
-import { diemDat, diemDatCuaLuot, hocKyDe, laFeLuuNhamPe, loaiDe, nhanDe } from './loaiDe.js';
+import { diemDat, diemDatCuaLuot, hocKyDe, laFeLuuNhamPe, loaiDe, ngonMon, nhanDe } from './loaiDe.js';
 
 const anh = (code: string) => ({ kind: 'PE', peType: 'WRITE', code, title: 'X — Y (original paper)|||X — Y (đề gốc)' });
 const fe = (code: string, title = '') => ({ kind: 'FE', peType: null, code, title });
@@ -45,4 +45,8 @@ it('EX-07: đạt từ 5,0; 5,0 là đạt; lượt cũ đã "đạt" ở mức 
   assert.equal(diemDatCuaLuot(10, 4.6, true), 4);
   assert.equal(diemDatCuaLuot(10, 5, true), 5);
   assert.equal(diemDatCuaLuot(10, 4.6, false), 5);
+});
+it('đề thực hành của môn viết mã thì làm trên máy hoặc gõ mã tại phòng; môn tài liệu, ngôn ngữ thì viết', () => {
+  assert.deepEqual(['CSD201', 'prn232', 'PRP201c', 'DBI202'].map(ngonMon), ['java', 'csharp', 'python', 'sql']);
+  assert.deepEqual(['SWT301', 'SWR302', 'ENW492c', null].map(ngonMon), [null, null, null, null]);
 });

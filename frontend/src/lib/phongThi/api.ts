@@ -20,7 +20,7 @@ export interface DeCuaMon {
   id: number; nguon: 'EXAM' | 'CODELAB'; loai: LoaiDe; ma: string | null; ky: string | null; nam: number | null; nhan: string; soCau: number | null; phut: number;
   dang: 'CHU' | 'ANH' | 'CHU_ANH'; kind: 'FE' | 'PE'; peType: string | null; coDapAn: 'DU' | 'MOT_PHAN' | 'KHONG'; thamKhao: boolean; coGiven: boolean; coMayCham: boolean;
   that: boolean; luu: boolean; peZip: boolean;
-  my: { diem: number | null; thang: number; dat: boolean | null; luot: number | null; dangDo: { duong: string; daLam: number; soCau: number } | null } | null;
+  my: { diem: number | null; thang: number; dat: boolean | null; luot: number | null; dangDo: { duong: string; daLam: number; soCau: number; cheDo: LuotThi['cheDo'] } | null } | null;
 }
 export interface TrangMon {
   mon: Omit<MonThi, 'kys' | 'coTron'> & { slug: string; courseId: number; diemDat: number };
@@ -33,8 +33,12 @@ export interface CauPhong {
   points: number; nhom?: string | null; language: string | null; starterCode: string | null; expectedOutput: string | null;
   speakingPrompts?: { text: string; imageUrl?: string }[] | null;
   /** Câu đã xem đáp án ở chế độ luyện (máy chủ gửi lại khi mở tiếp). */
-  daKiem?: boolean; correctIndexes?: number[]; explanation?: string | null;
+  daKiem?: boolean; correctIndexes?: number[]; explanation?: string | null; baiMau?: string | null;
+  /** Câu ảnh ở phòng ôn: chữ máy đọc sẵn, và bản chữ Anh Việt đã dịch (nếu có người từng dịch). */
+  docMay?: string | null; banChu?: BanChu | null;
 }
+/** `prompt` và `options` cùng dạng "EN|||VI" với câu chữ. */
+export interface BanChu { prompt: string; options: string[]; tu: { en: string; vi: string }[]; /** Lấy từ câu chữ có sẵn trong kho đề, không phải AI dịch. */ coSan?: boolean }
 export interface LuotPhong { id: number; cheDo: 'thi' | 'luyen' | 'cuongmini'; batDau: string; hetHan: string | null; gioMayChu: string; daoCau?: boolean }
 /** `ngan` = mã môn (khoá web: loại đề), `ky` = học kỳ: hai mảnh của tên gọn trên điện thoại. */
 export interface DePhong { id: number; ma: string | null; ten: string; ngan?: string; ky?: string | null; thangDiem: number; diemDat: number; given: { url: string; ten: string } | null; soDapAn?: number; thamKhao?: boolean }
@@ -46,7 +50,15 @@ export interface DuLieuPhong {
 }
 export interface KetQuaCau { dung: boolean | null; dapAn: number[]; giaiThich: string | null; chon: number[]; baiMau?: string | null; ketQuaMau?: string | null }
 
+/** Một lượt đã hỏi CuongMini của chính mình. `hoi` null = bấm nút dựng sẵn (`mode`). */
+export interface LuotHoi { id: number; mode: string; hoi: string | null; tra: string; lang: 'vi' | 'en'; luc: string }
+export interface CauDaHoi { khoa: string; cauId: number; ma: string | null; prompt: string; imageUrl: string | null; dangThi: boolean; luot: LuotHoi[] }
+
 export const phongThiApi = {
+  hoiCuaLuot: (luot: number): R<Record<string, LuotHoi[]>> => api.get(`/exams/attempts/${luot}/hoi-ai`),
+  daHoi: (ma?: string, truoc?: number | null): R<{ mon: { ma: string; ten: string; soCau: number }[]; conNua: boolean; moc: number | null; cau: CauDaHoi[] }> => api.get('/exams/hoi-ai', { params: { ...(ma ? { ma } : {}), ...(truoc ? { truoc } : {}) } }),
+  xoaHoi: (id: number): R<{ daXoa: number }> => api.delete(`/exams/hoi-ai/${id}`),
+  xoaHoiCau: (khoa: string): R<{ daXoa: number }> => api.delete(`/exams/hoi-ai/cau/${khoa}`),
   mon: (): R<MonThi[]> => api.get('/exams/subjects'),
   cuaToi: (): R<{ diem: Record<string, number>; dangDo: LuotThi[]; soLuot: number; ngayThi: Record<string, { ngay: string; loai: LoaiDe }> }> => api.get('/exams/subjects/mine'),
   datNgayThi: (b: { ma: string; ngay: string | null; loai: LoaiDe }): R<Record<string, { ngay: string; loai: LoaiDe }>> => api.put('/exams/ngay-thi', b),
@@ -54,11 +66,12 @@ export const phongThiApi = {
   lichSu: (): R<LuotThi[]> => api.get('/exams/attempts/lich-su'),
   phong: (luot: number): R<DuLieuPhong> => api.get(`/exams/attempts/${luot}/phong`),
   kiem: (luot: number, cauId: number, chon: number[]): R<KetQuaCau> => api.post(`/exams/attempts/${luot}/phong/kiem`, { cauId, chon }),
+  dich: (luot: number, cauId: number): R<BanChu> => api.post(`/exams/attempts/${luot}/phong/dich`, { cauId }, { timeout: 120000 }),
+  lamLai: (luot: number, cauIds: number[]): R<{ soCau: number }> => api.post(`/exams/attempts/${luot}/phong/lai`, { cauIds }),
   nop: (luot: number, b: { traLoi: Record<string, number[]>; maCode?: Record<string, string>; tinHieu?: unknown }): R<{ duong: string }> =>
     api.post(`/exams/attempts/${luot}/phong/nop`, b, { timeout: 180000 }),
   luuCauSai: (luot: number): R<{ them: number; tong: number; cauIds: number[] }> => api.post(`/exams/attempts/${luot}/luu-cau-sai`),
   anDe: (b: { id?: number; nguon?: string; an: boolean }): R<{ ids: number[]; nguon: string[] }> => api.put('/exams/admin/an', b),
 };
 
-export const loiCua = (e: unknown, macDinh: string): string =>
-  (e as { response?: { data?: { message?: string } } })?.response?.data?.message || macDinh;
+export { loiCua } from './loi';

@@ -64,7 +64,7 @@ export default function LichSuThi({ L, mon }: { L: L; mon: MonThi[] }) {
             <button type="button" className={g.chinh} onClick={async () => {
               const id = xoa.id; setXoa(null);
               try { await examApi.deleteAttempt(id); setDs((x) => (x ?? []).filter((l) => l.id !== id)); toast.success(t('Đã xoá lượt thi', 'Attempt deleted')); }
-              catch (e) { toast.error(loiCua(e, t('Chưa xoá được', 'Could not delete it'))); }
+              catch (e) { toast.error(loiCua(e, t('Chưa xoá được', 'Could not delete it'), L)); }
             }}>{t('Xoá lượt này', 'Delete attempt')}</button>
           </div>
         </Hop>

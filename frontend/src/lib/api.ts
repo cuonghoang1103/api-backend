@@ -1944,7 +1944,7 @@ export const examApi = {
     api.get<{ data: ExamHeader[] }>(`/exams/course/${courseIdOrSlug}`),
   // Taking
   getForTaking: (examId: number) =>
-    api.get<{ data: ExamHeader & { questions: ExamTakingQuestion[]; peTaiPea?: string | null } }>(`/exams/${examId}/take`),
+    api.get<{ data: ExamHeader & { questions: ExamTakingQuestion[]; peTaiPea?: string | null; peZip?: boolean } }>(`/exams/${examId}/take`),
   // daoThuTu (12/12/2026): đảo thứ tự CÂU cho lượt mới; `thuTuCau` = id câu theo thứ tự hiển thị (null = giữ nguyên).
   start: (examId: number, opts?: { aiAssisted?: boolean; daoThuTu?: boolean }) =>
     api.post<{ data: { attemptId: number; startedAt: string; expiresAt: string | null; serverNow?: string; resumed: boolean; aiAssisted: boolean; thuTuCau?: number[] | null; saved?: { answers: Record<string, unknown>; flags: number[]; idx: number; thuTuCau?: number[] | null } } }>(`/exams/${examId}/attempts`, opts),
@@ -1966,7 +1966,7 @@ export const examApi = {
     api.put(`/exams/comments/${commentId}`, { content }),
   deleteQuestionComment: (commentId: number) =>
     api.delete(`/exams/comments/${commentId}`),
-  aiAsk: (attemptId: number, body: { questionId: number; mode: string; question?: string; history?: { role: string; content: string }[]; provider?: 'opus' | 'sol' }) =>
+  aiAsk: (attemptId: number, body: { questionId: number; mode: string; question?: string; history?: { role: string; content: string }[]; provider?: 'opus' | 'sol'; lang?: 'vi' | 'en' }) =>
     api.post<{ data: { answer: string; cached: boolean } }>(`/exams/attempts/${attemptId}/ai/ask`, body, { timeout: 180000 }),
   // CuongMini khi LUYỆN CHƯƠNG ở Academy — không cần lượt thi (xem
   // `ChapterQuiz` + `HoiAICauLuyen`). Đường lùi khi SSE hỏng.
@@ -2083,6 +2083,8 @@ export interface MockPeAttempt {
   };
   huongDanMoiTruong: string[];
   loaiPe?: 'node' | 'chung';
+  /** Ngôn ngữ mặc định khi gõ mã tại phòng; null = môn không viết mã. */
+  ngon?: string | null;
   nop: { tenTep: string; kichThuoc: number; soTep: number; tep: string[]; canhBao: string[]; luc: string } | null;
   tuCham: { score: number; passed: boolean; chon: Record<string, Record<string, number>>; theoCau: { questionId: number; diem: number; toiDa: number }[] } | null;
   chamTuDong: { score: number; maxScore: number; dat: number; tong: number; nhom: { ma: string; ten: string; diem: number; dat: number; tong: number; diemDat: number }[]; luc: string } | null;
@@ -2100,7 +2102,7 @@ export const examMockApi = {
   mon: () => api.get<{ data: MockMon[] }>('/exams/mock/mon'),
   overview: (courseCode: string) => api.get<{ data: MockOverview }>(`/exams/mock/${courseCode}/overview`),
   history: (courseCode: string) => api.get<{ data: MockHistory }>(`/exams/mock/${courseCode}/history`),
-  startFe: (courseCode: string, body: { soCau?: number; phut?: number; cheDo: 'thi' | 'luyen' | 'cuongmini'; nguon?: 'mix' | 'real' | 'quiz'; nhom?: string[]; deId?: number }) =>
+  startFe: (courseCode: string, body: { soCau?: number; phut?: number; cheDo: 'thi' | 'luyen' | 'cuongmini'; nguon?: 'mix' | 'real' | 'quiz'; nhom?: string[]; deId?: number; cauIds?: number[] }) =>
     api.post<{ data: { attemptId: number; soCau: number } }>(`/exams/mock/${courseCode}/fe`, body),
   startPe: (courseCode: string, body: { examId?: number; exerciseId?: number; cheDo: 'thi' | 'luyen' }) =>
     api.post<{ data: { attemptId: number } }>(`/exams/mock/${courseCode}/pe`, body),

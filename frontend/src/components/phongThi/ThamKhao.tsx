@@ -31,7 +31,7 @@ export function BaoSai({ cauId, so, tenDe, L }: { cauId: number; so: number; ten
       try {
         await gopYApi.gui({ loai: 'CONTENT', tieuDe: `Phòng thi: báo sai câu ${so}, ${tenDe}`.slice(0, 180), noiDung: `Câu hỏi #${cauId}\n${v.trim() || '(không ghi lý do)'}`, trang: window.location.pathname });
         setTt('xong');
-      } catch (x) { setLoi(loiCua(x, t('Chưa gửi được. Thử lại nhé.', 'Could not send. Please try again.'))); setTt('mo'); }
+      } catch (x) { setLoi(loiCua(x, t('Chưa gửi được. Thử lại nhé.', 'Could not send. Please try again.'), L)); setTt('mo'); }
     }}>
       <label style={{ display: 'block', fontWeight: 600 }}>{t('Sai ở đâu? Đáp án đúng theo bạn là gì?', 'What is wrong? Which answer do you think is right?')}
         <textarea value={v} onChange={(e) => setV(e.target.value)} rows={2} maxLength={800} style={{ display: 'block', width: '100%', marginTop: 8, padding: '11px 12px', borderRadius: 10, border: 0, boxShadow: '0 0 0 1.5px var(--v) inset', background: 'transparent', color: 'inherit', font: 'inherit', fontWeight: 400, resize: 'vertical' }} /></label>

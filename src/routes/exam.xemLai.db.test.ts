@@ -143,7 +143,8 @@ describe('Xem lại bài thi khi đề đổi', { skip: !RUN ? 'cần CSDL tạm
       assert.doesNotMatch(JSON.stringify(d), LO, ten);
       for (const q of d.questions) assert.ok(!q.correctIndexes?.length, `${ten}: lộ đáp án câu ${q.id}`);
     };
-    for (const aiAssisted of [false, true]) {
+    // Phòng CuongMini trước: đang thi tính giờ thì phòng đó khoá (khoaDeDangThi.ts, test ở exam.phongOn.db.test.ts).
+    for (const aiAssisted of [true, false]) {
       const bd = await call(`/${de.id}/attempts`, 'POST', { aiAssisted });
       assert.doesNotMatch(JSON.stringify(bd), LO);
       await call(`/attempts/${bd.attemptId}/progress`, 'PUT', { answers: { [mcq.id]: [1] }, flags: [], idx: 0 });

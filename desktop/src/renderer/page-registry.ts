@@ -146,6 +146,10 @@ const CHU_CAY: ReadonlyArray<readonly [string, ComponentType]> = [
   /* Học viện + Courses — cả cây là trang web (08/11/2026): `/academy/so-do-mon-hoc`, `/courses/:slug/learn`… */
   ['/academy', HocVienWebPage],
   ['/courses', HocVienWebPage],
+  /* Từ điển lệnh, Bộ công cụ, Khám phá: thêm vào bảng tuyến web mà quên ở đây nên trong app ra "Không tìm thấy" (23/12/2026). */
+  ['/tu-dien-lenh', HocVienWebPage],
+  ['/bo-cong-cu', HocVienWebPage],
+  ['/kham-pha', HocVienWebPage],
   ['/work', CtWorkPage],
   /* `/notes/graph` (Đồ thị liên kết) — ⌘K và trang chủ Sổ tay trỏ tới. Chỉ
      trang CON; `/notes` vẫn khớp chính xác ở `NATIVE_PAGES`. `NotesPage` tự

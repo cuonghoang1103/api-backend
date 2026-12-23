@@ -20,6 +20,9 @@ cuối khoá của trang Chứng nhận dùng lại được nguyên khung. Tài
   kiem={async (cauId, chon) => ketQua}   // chỉ truyền khi luyện: có nút "Kiểm tra" từng câu
   khiRoi={(lan) => {}}                   // mỗi lần rời cửa sổ, lan = tổng số lần
   loiNhac="Thi trực tuyến, không có người giám sát."
+  on={{ hoi, daHoi, dich, lamLai }}      // CHỈ phòng ôn: đề Anh Việt, tra từ, hiện đáp án, làm lại. Không truyền khi đang thi
+  phai={{ mo, rong, noiDung }}           // CHỈ phòng ôn: cột phải (bình luận, CuongMini)
+  nutDuoi={<>nút mở cột phải ở điện thoại</>}
   duoiCau={(cau, viTri, daXem) => null}
   nutCau={(cau, viTri) => null}
 />
@@ -68,3 +71,26 @@ cùng lúc thì lần sau nhận 409. `PaperFe` chụp cả câu lẫn đáp án
 
 `content/exams/_de-anh.json` giữ số phương án, đáp án, chỗ cần xoá (`che`) và chữ phương án của trang phải cắt phương án khỏi ảnh (`chuPa`); dựng lại bằng `scripts/exam-de-anh/dung.mjs`.
 Sửa một đáp án sai: thêm vào `content/exams/_de-anh-tay.json` (thắng mọi nguồn khác) rồi chạy lại với `--ghi`.
+
+## Phòng ôn cùng CuongMini (23/12/2026)
+
+Mọi lượt không tính giờ (`luot.cheDo` khác `thi`) là phòng ôn. Lượt thi tính giờ không nhận bản dịch, chữ đọc sẵn, bình luận hay CuongMini.
+
+- **Đề Anh Việt cùng lúc**: `HaiNgu.tsx`, ba mức EN + VI, EN, VI (nhớ theo máy), "Đoán nghĩa trước" ẩn tiếng Việt. Dữ liệu là `EN|||VI` hoặc cặp `.ml-en`, `.ml-vi` có sẵn.
+- **Câu chỉ có ảnh** (`src/services/exam/chuDe.ts`), theo thứ tự: (1) câu chữ hai thứ tiếng đã có trong kho đề, ghép sẵn ở
+  `content/exams/_de-anh-song-ngu.json` bằng `scripts/exam-de-anh/ghep-song-ngu.mjs --ghi` (chạy lại khi thêm đề chữ hay đề ảnh);
+  (2) bản CuongMini đã chép và dịch, lưu ở `app_settings` khoá `exam_dich:<băm đường ảnh>`, dùng chung cho mọi người;
+  (3) chữ máy đọc từ ảnh, kèm nút "Dịch đề sang tiếng Việt".
+- **Lịch sử hỏi CuongMini**: bảng `exam_ai_turns`, riêng từng người, theo câu (`lichSuHoi.ts`). Hiện ở cột phải, trang kết quả và thẻ "Đã hỏi" của `/exam`.
+- **Khoá khi đang thi**: `khoaDeDangThi.ts`. Có lượt tính giờ chưa nộp (tới 24 giờ sau khi hết giờ) thì câu của chính đề đó không ra ở luyện chương,
+  luyện từng câu, phòng CuongMini, ôn lại câu sai, sổ tay, lịch sử hỏi. Lỗi 409 `DE_DANG_THI`. Tắt: `EXAM_KHOA_DANG_THI=0`.
+- **Gõ mã tại phòng**: `soanMa/SoanMa.tsx` (Monaco nạp từ gói của web, chỉ khi mở câu code), nhiều tệp, lúc nộp gói thành .zip và đi đúng đường nộp cũ.
+
+| Đường | Việc |
+|---|---|
+| `POST /exams/attempts/:id/phong/dich` | `{ cauId }`: chép và dịch một câu ảnh. Đã có bản dịch thì ai cũng nhận được, phải gọi AI thì cần Pro |
+| `POST /exams/attempts/:id/phong/lai` | `{ cauIds }`: bỏ dấu đã xem đáp án để làm lại |
+| `GET /exams/attempts/:id/hoi-ai` | Câu đã hỏi trong lượt này, theo mã câu |
+| `GET /exams/hoi-ai?ma=&truoc=` | Mọi câu đã hỏi, gom theo câu, 20 câu mỗi trang |
+| `DELETE /exams/hoi-ai/:id`, `DELETE /exams/hoi-ai/cau/:khoa` | Xoá một lượt hỏi, hoặc mọi lượt của một câu |
+| `POST /exams/mock/:ma/fe` | thêm `cauIds`: ôn lại đúng các câu đó (chỉ khi `cheDo` là `luyen` hoặc `cuongmini`) |

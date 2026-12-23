@@ -1,6 +1,9 @@
 /** cd frontend && npx tsx --test src/lib/phongThi/phongThi.test.ts */
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { it } from 'node:test';
+import { dangGoc, tachNgu, tuTai } from './haiNgu';
+import { loiCua } from './loi';
 import { chuyenPhongThi, duongCu } from './duongCu';
 import { bangGio, docTraLoi } from './luot';
 import { conNgay, ngayVn } from './ngayThi';
@@ -66,4 +69,35 @@ it('middleware: đường cũ đổi sang đường mới, đường mới để
   const d = (u: string) => { const x = new URL(u, 'https://a.b'); return chuyenPhongThi(x.pathname, x.searchParams); };
   assert.deepEqual(['/exam/mo-phong', '/exam/mo-phong?course=CSD201', '/exam/mo-phong/fe/12', '/exam?course=JPD113&kind=READING'].map(d), ['/exam', '/exam/CSD201', '/exam/phong/12', '/exam/JPD113?the=fe']);
   assert.deepEqual(['/exam', '/exam?ky=5&co=pe', '/exam?muc=lich-su', '/exam?course=//evil.com'].map(d), [null, null, null, null]);
+});
+
+it('đề hai thứ tiếng: tách "EN|||VI", bản giống nhau chỉ hiện một', () => {
+  assert.deepEqual(tachNgu('What is JSX?|||JSX là gì?'), { en: 'What is JSX?', vi: 'JSX là gì?' });
+  assert.deepEqual(tachNgu('<code>useState</code>|||<code>useState</code>'), { en: '<code>useState</code>', vi: null });
+  assert.deepEqual(tachNgu('|||Chỉ tiếng Việt'), { en: 'Chỉ tiếng Việt', vi: null });
+  assert.deepEqual(tachNgu('$x^2$'), { en: '$x^2$', vi: null });
+});
+it('tra từ: lấy đúng từ dưới con trỏ và đưa về dạng gốc', () => {
+  const c = 'Which hook modifies the store\u2019s state?';
+  assert.deepEqual([tuTai(c, 7), tuTai(c, 0), tuTai(c, 5), tuTai(c, 14)], ['hook', 'Which', 'Which', 'modifies']);
+  assert.deepEqual([dangGoc('Hooks')[1], dangGoc('applied').includes('apply'), dangGoc('running').includes('run'), dangGoc('used').includes('use'), dangGoc('classes').includes('class')], ['hook', true, true, true, true]);
+});
+it('lỗi máy chủ tiếng Việt không hiện ra ở bản tiếng Anh', () => {
+  const e = (message: string, code?: string) => ({ response: { data: { message, code } } });
+  assert.equal(loiCua(e('Không tìm thấy đề thi'), 'Could not open.', 'en'), 'Could not open.');
+  assert.equal(loiCua(e('Không tìm thấy đề thi'), 'x'), 'Không tìm thấy đề thi');
+  assert.match(loiCua(e('Bạn đang thi…', 'DE_DANG_THI'), 'x', 'en'), /timed attempt/);
+});
+it('các chốt của phòng thi còn nguyên trên giao diện mới', () => {
+  const doc = (p: string) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
+  const phong = doc('../../components/phongThi/PhongThi.tsx'); const khung = doc('../../components/phongThi/KhungThi.tsx'); const panel = doc('../../app/exam/[examId]/CuongMiniPanel.tsx');
+  // Đang thi tính giờ: không cột phải, không phòng ôn, không nút hỏi, gửi cờ chặn cho CuongMini nổi.
+  for (const x of ['on = useMemo<PhongOn | undefined>(() => (dangThi ? undefined', 'phaiMo = dangThi ? undefined', 'nutCau={dangThi ? undefined', 'nutDuoi={dangThi ? undefined', 'duoiCau={dangThi ? undefined', 'chan: dangThi']) assert.ok(phong.includes(x), x);
+  assert.match(khung, /const bc = on \? ban\[c\.id\] : undefined/);
+  // Dòng chờ khi phải xếp hàng, nút huỷ, và lỗi quá nhiều câu.
+  assert.match(panel, /<DangSoanCau cho=\{t\.cho\} onHuy=\{\(\) => dangHoi\.current\?\.abort\(\)\}/); assert.match(panel, /onCho: \(cho\) => patch/); assert.match(panel, /laQuaNhieuCau\(loi\)/);
+  assert.match(panel, /useEffect\(\(\) => \(\) => dangHoi\.current\?\.abort\(\), \[\]\)/, 'đổi câu là dừng hỏi');
+  // Bình luận khoá khi đang thi; sơ đồ theo sáng tối bằng bộ vẽ chung; luật ẩn thanh web.
+  assert.match(doc('../../app/exam/ExamQuestionComments.tsx'), /r\.data\.dangThi \?/);
+  const giau = doc('../../app/exam/ExamRichContent.tsx'); assert.ok(giau.includes('thayBangSoDo') && giau.includes("import './exam.css'") && !giau.includes("theme: 'dark'"));
 });

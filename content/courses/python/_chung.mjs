@@ -11,6 +11,7 @@
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { GIANG } from './giang/index.mjs';
 
 const TEP = new URL('./_ket-qua.json', import.meta.url);
 const KQ = fs.existsSync(TEP) ? JSON.parse(fs.readFileSync(TEP, 'utf8')) : {};
@@ -130,7 +131,7 @@ export function bai(b) {
     ...(b.nguon ?? []).map(([t, s, u]) => the('🐍', t, s, u, n)),
     ...(b.lien ?? []).map(([t, s, u]) => the('🔗', t, s, u, n)),   // kiến thức nền đã có ở khoá khác: nhắc ngắn + link, không dạy lại
   ].join('\n');
-  return { title: `${b.so} — ${b.ten[0]}|||${b.so} — ${b.ten[1]}`, slug: b.slug, type: 'LESSON', isFreePreview: true, description: b.moTa, content: `\n<div class="ml-en">\n${mot(0)}\n</div>\n<div class="ml-vi">\n${mot(1)}\n</div>\n` };
+  return { title: `${b.so} — ${b.ten[0]}|||${b.so} — ${b.ten[1]}`, slug: b.slug, type: 'LESSON', isFreePreview: true, description: b.moTa, content: `${GIANG[b.slug] ?? ''}\n<div class="ml-en">\n${mot(0)}\n</div>\n<div class="ml-vi">\n${mot(1)}\n</div>\n` };
 }
 /** Quiz: cau = [[đề(cặp), [phương án (chuỗi|cặp)…] — ĐÚNG đứng đầu, giải thích(cặp)]…]; vị trí đáp án rải theo thứ tự `vt`. */
 export function quiz({ so, slug, ten, moTa, lead, tuKiem, cau, vt = [1, 3, 0, 2, 3, 1, 2, 0, 1, 3, 0, 2, 2, 1, 3, 0, 1, 2, 0, 3], giay = 900 }) {

@@ -1,6 +1,7 @@
 /**
  * _render-slides.mjs — render một bộ slide (dữ liệu .mjs) thành ảnh webp 1280x720.
  *   node scripts/_render-slides.mjs --deck scripts/slides-src/mae101-ch1.mjs --out /tmp/mae101-slides
+ *   … --ngon-ngu vi   bản tiếng Việt của deck hai thứ tiếng ⇒ <out>/<deck.key>-vi/
  * Ra: <out>/<deck.key>/001.webp, 002.webp, ...  (đúng chuẩn upload-academy-slides.mjs)
  */
 import { chromium } from 'playwright';
@@ -16,7 +17,10 @@ const DECK_PATH = val('--deck'); const OUT = val('--out') || '/tmp/slides';
 if (!DECK_PATH) { console.error('cần --deck <file.mjs>'); process.exit(1); }
 
 const mod = await import(pathToFileURL(path.resolve(DECK_PATH)).href);
-const { deck, slides } = mod;
+// --ngon-ngu vi: deck hai thứ tiếng (khuôn _fde-chung.mjs) có thêm slidesVi ⇒ ra thư mục <key>-vi
+const VI = val('--ngon-ngu') === 'vi';
+if (VI && !mod.slidesVi) { console.error(`✗ ${DECK_PATH} không có slidesVi`); process.exit(1); }
+const deck = VI ? { ...mod.deck, key: `${mod.deck.key}-vi` } : mod.deck, slides = VI ? mod.slidesVi : mod.slides;
 const W = 1280, H = 720;
 const katexCss = fs.readFileSync('node_modules/katex/dist/katex.min.css', 'utf8');
 const katexJs = fs.readFileSync('node_modules/katex/dist/katex.min.js', 'utf8');

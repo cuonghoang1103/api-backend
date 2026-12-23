@@ -12634,7 +12634,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The course divides the users of a DBMS into end users and application programs, because a program can also use the database. The database administrator is one kind of end user. (Course slides.)</p></div><div class=\"ml-vi\"><p>Môn học chia người dùng DBMS thành end user và chương trình ứng dụng, vì chương trình cũng dùng cơ sở dữ liệu. Quản trị viên là một loại end user. (Slide môn học.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The course divides the users of a DBMS into end users and application programs, because a program can also use the database. (Course slides.)</p></div><div class=\"ml-vi\"><p>Môn học chia người dùng DBMS thành end user và chương trình ứng dụng, vì chương trình cũng dùng cơ sở dữ liệu. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

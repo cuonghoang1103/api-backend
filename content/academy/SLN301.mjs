@@ -31,7 +31,7 @@ const taiLieu = doc('sln301-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>🇻🇳 Vietnam market</h3>
 <ul>
-<li><a href="https://younetmedia.com/" target="_blank" rel="noopener">YouNet Media</a> — social listening cho thị trường Việt</li>
+<li><a href="https://younetmedia.com/" target="_blank" rel="noopener">YouNet Media</a> — social listening for the Vietnamese market</li>
 <li><a href="https://buzzmetrics.com/" target="_blank" rel="noopener">Buzzmetrics</a> — báo cáo ngành &amp; social index</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
@@ -163,7 +163,7 @@ const c2 = doc('sln301-2-1-data-ecosystem', '2.1 — The social-data ecosystem||
 <ul>
 <li><strong>Social networks</strong> — Facebook, TikTok, Instagram, YouTube, X/Threads.</li>
 <li><strong>Forums &amp; communities</strong> — Reddit, Voz, Tinh tế, group Facebook.</li>
-<li><strong>News &amp; blogs</strong> — báo điện tử, bài PR, blog cá nhân.</li>
+<li><strong>News &amp; blogs</strong> — online newspapers, PR articles, personal blogs.</li>
 <li><strong>Reviews &amp; e-commerce</strong> — Shopee/Lazada reviews, Google Maps, app stores.</li>
 </ul>
 <h3>Two words you'll use daily</h3>
@@ -500,7 +500,7 @@ neg spike on delivery time -> add SLA + apology template -> Ops
 <h3>Ethics &amp; privacy</h3>
 <ul>
 <li><strong>Public ≠ free-for-all.</strong> Analyse aggregate patterns; don't build creepy profiles of named individuals.</li>
-<li><strong>Personal data law</strong> — Vietnam's <strong>Nghị định 13/2023/NĐ-CP (PDPD)</strong> and the EU <strong>GDPR</strong> govern how personal data is collected and used.</li>
+<li><strong>Personal data law</strong> — Vietnam's <strong>Decree 13/2023/NĐ-CP (PDPD)</strong> and the EU <strong>GDPR</strong> govern how personal data is collected and used.</li>
 <li><strong>Platform terms</strong> — respect each network's terms of service and rate limits.</li>
 <li><strong>No manipulation</strong> — listen to understand, not to astroturf or harass.</li>
 </ul>

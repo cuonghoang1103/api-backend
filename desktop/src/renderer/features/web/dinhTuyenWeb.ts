@@ -205,8 +205,9 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   /* Sự cố (debug thật) — web thêm sau 04/10; app thiếu tuyến nên mở ra "Không tìm thấy" (08/11/2026). TĨNH trước động. */
   { mau: '/code-lab/su-co', nap: () => import('@/app/code-lab/su-co/page') },
   { mau: '/code-lab/su-co/:id', nap: () => import('@/app/code-lab/su-co/[id]/page') },
-  { mau: '/code-lab/:trackSlug', nap: () => import('@/app/code-lab/[trackSlug]/page') },
-  { mau: '/code-lab/:trackSlug/:exerciseSlug', nap: () => import('@/app/code-lab/[trackSlug]/[exerciseSlug]/page') },
+  /* Hai page.tsx dưới đây của web là server component (24/12/2026) ⇒ nạp thẳng component client, tự tải dữ liệu như trước. */
+  { mau: '/code-lab/:trackSlug', nap: () => import('@/app/code-lab/[trackSlug]/TrangMonClient') },
+  { mau: '/code-lab/:trackSlug/:exerciseSlug', nap: () => import('@/app/code-lab/[trackSlug]/[exerciseSlug]/TrangBaiClient') },
 
   /* ── CV Builder ──
      Đo 22/08/2026: 12 tệp, 3.048 dòng, dính Next.js 16 chỗ (9 `next/link`,

@@ -55,6 +55,7 @@ import '@fontsource/jetbrains-mono/500.css'
 import '@fontsource-variable/fraunces/opsz.css'
 import dynamic from 'next/dynamic'
 import SiteNav from '@/components/layout/nav/SiteNav'
+import LienKetSan from '@/components/layout/nav/LienKetSan'
 import CartDrawer from '@/components/shop/CartDrawer'
 import { CART_ENABLED } from '@/lib/featureFlags'
 import AuthProvider from '@/components/providers/AuthProvider'
@@ -425,7 +426,7 @@ export default function RootLayout({
           <LocaleWrapper>
             <ServiceWorkerRegister />
             <AppBootSplash />
-            <ClientOnly>
+            <ClientOnly fallback={<LienKetSan />}>
               <SiteNav />
               {CART_ENABLED && <CartDrawer />}
             </ClientOnly>

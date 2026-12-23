@@ -1091,3 +1091,8 @@ html.theme-dark .cl-toc-cokind > [data-kind="lab"] { background: #e2e8f0; color:
 }
 .cl-suco-banner.is-pv .cl-suco-ic,
 .cl-suco-banner.is-pv .cl-suco-go { color: var(--c-accent-text); background: var(--c-accent-soft); }
+
+/* Đề do máy chủ dựng luôn là bản EN. Người đã chọn đọc bản VI: giữ kín thân đề tới khi trang chạy (script nhỏ ở page.tsx đặt
+   data-cl-vi trước lần vẽ đầu) để không nháy EN → VI. Quá 3 giây (JavaScript hỏng) thì vẫn hiện. */
+@keyframes cl-hien-de { to { visibility: visible; } }
+html[data-cl-vi] .cl-ws[data-cho="vi"] .cl-ws-leftbody { visibility: hidden; animation: cl-hien-de 0s 3s forwards; }

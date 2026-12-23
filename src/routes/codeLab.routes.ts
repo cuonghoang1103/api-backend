@@ -220,10 +220,10 @@ router.get('/exercises/:slug/meta', async (req, res: Response<ApiResponse>, next
   } catch (e) { next(e); }
 });
 
-// GET /exercises/:slug — full exercise
+// GET /exercises/:slug — full exercise. `?dem=0`: máy chủ web dựng HTML, không tính lượt xem (trình duyệt gọi lại mới tính).
 router.get('/exercises/:slug', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
   try {
-    const data = await codeLab.getExerciseBySlug(req.params.slug, { admin: isEditor(req), signedIn: !!req.user?.userId, userId: req.user?.userId ?? null });
+    const data = await codeLab.getExerciseBySlug(req.params.slug, { admin: isEditor(req), signedIn: !!req.user?.userId, userId: req.user?.userId ?? null, khongDem: req.query.dem === '0' });
     res.json({ success: true, data });
   } catch (e) { next(e); }
 });

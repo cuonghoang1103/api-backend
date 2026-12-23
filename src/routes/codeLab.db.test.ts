@@ -201,6 +201,18 @@ describe('Code Lab đợt 1 (HTTP + DB thật)', { skip: !RUN ? 'không có CSDL
     assert.equal((await call(null, `/exercises/${ids.pubDraftEx}`)).status, 404);
   });
 
+  it('?dem=0 (máy chủ web dựng HTML): cùng nội dung công khai nhưng không tính lượt xem', async () => {
+    const xem = async () => (await prisma.codeExercise.findUniqueOrThrow({ where: { slug: ids.pubEx as string }, select: { viewCount: true } })).viewCount;
+    const cho = () => new Promise((r) => setTimeout(r, 150)); // bộ đếm chạy sau khi đã trả lời
+    await cho();
+    const truoc = await xem();
+    const r = await call(null, `/exercises/${ids.pubEx}?dem=0`); await cho();
+    assert.equal(r.status, 200); assert.equal('solutionCodeJson' in r.data, false);
+    assert.equal(await xem(), truoc);
+    await call(null, `/exercises/${ids.pubEx}`); await cho();
+    assert.equal(await xem(), truoc + 1);
+  });
+
   it('lời giải: khách không nhận trong payload đề; người đăng nhập vẫn nhận (tương thích app desktop) + endpoint riêng', async () => {
     const anon = await call(null, `/exercises/${ids.pubEx}`);
     assert.equal(anon.status, 200);

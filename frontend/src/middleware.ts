@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { SHOP_ENABLED, CART_ENABLED, COMMERCE_ENABLED } from '@/lib/featureFlags';
 import { DUONG_KHONG_CO, coCookiePhien, kiemKhoa, slugTrangKhoa } from '@/lib/khoaTonTai';
+import { diaChiCodeLab, ipChuyenTiep, kiemCodeLab } from '@/lib/codelabTonTai';
 import { chuyenPhongThi } from '@/lib/phongThi/duongCu';
 import { getServerApiBaseUrl } from '@/lib/server-api';
 
@@ -54,6 +55,19 @@ export async function middleware(request: NextRequest) {
  if (slugKhoa !== null) {
   const khongCo = !coCookiePhien(request.headers.get('cookie') ?? '') && (await kiemKhoa(slugKhoa, getServerApiBaseUrl())) === 'khong-co';
   return khongCo ? NextResponse.rewrite(new URL(DUONG_KHONG_CO, request.url)) : NextResponse.next();
+ }
+
+ // Code Lab (24/12/2026): môn/bài không có ⇒ 404 thật; bài có thật mà sai môn ⇒ 308 về đúng địa chỉ. Đã đăng nhập thì để trang
+ // tự hỏi bằng phiên của họ (bài nháp của admin trả 404 cho khách). Backend lỗi tạm ⇒ cho qua.
+ const codeLab = diaChiCodeLab(pathname);
+ if (codeLab) {
+  if (coCookiePhien(request.headers.get('cookie') ?? '')) return NextResponse.next();
+  const { trangThai, monDung } = await kiemCodeLab(codeLab, getServerApiBaseUrl(), ipChuyenTiep(request.headers));
+  if (trangThai === 'khong-co') return NextResponse.rewrite(new URL(DUONG_KHONG_CO, request.url));
+  if (!monDung) return NextResponse.next();
+  const dung = new URL(request.url); // giữ ?bai=, ?ref=…
+  dung.pathname = `/code-lab/${encodeURIComponent(monDung)}/${encodeURIComponent(codeLab.bai!)}`;
+  return NextResponse.redirect(dung, 308);
  }
 
  // Phòng thi gộp (23/12/2026): đường cũ trả 308 thật. permanentRedirect() trong page.tsx chỉ ra 200 kèm thẻ meta vì trang đã bắt đầu chảy.
@@ -221,6 +235,8 @@ export const config = {
    // ⚠️ PHẢI có mẫu `([^/.]+)`: Next 14 nối `(.json)?` vào sau source, `/courses/:slug` trần thành mẫu chỉ khớp `X.json` ⇒ không bao giờ chạy (prod 22/12).
    // Trang khoá: chỉ lượt tải TRANG (không phải điều hướng/prefetch trong app — những lượt đó trang tự xử lý).
    { source: '/courses/:slug([^/.]+)', missing: [{ type: 'header', key: 'rsc' }] },
+   { source: '/code-lab/:mon([^/.]+)', missing: [{ type: 'header', key: 'rsc' }] },
+   { source: '/code-lab/:mon([^/.]+)/:bai([^/.]+)', missing: [{ type: 'header', key: 'rsc' }] },
    '/admin/:path*', '/admin', '/creator/:path*', '/creator', '/learn/:path*',
    '/phong-video/:path*',
    '/my-courses',

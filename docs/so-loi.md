@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Code Lab — HTML gốc trống, bài không tồn tại vẫn trả 200, Google bỏ qua hàng nghìn trang (CODELABSEO2412)
+- **Triệu chứng:** Search Console báo 214 trang `/code-lab` là "404 mềm" và phần lớn trang "đã quét nhưng chưa lập chỉ mục" cũng là Code Lab. Tắt JavaScript thì trang chỉ có vòng quay; địa chỉ bịa trả 200 kèm `index, follow`.
+- **Nguyên nhân:** `code-lab/[trackSlug]/page.tsx` và `[exerciseSlug]/page.tsx` là client component, đề chỉ tải sau khi trang chạy. Không nơi nào kiểm bài có tồn tại; gọi `notFound()` trong trang cũng muộn vì `app/loading.tsx` bọc Suspense nên mã 200 đã gửi. Menu cũng chỉ dựng ở trình duyệt nên HTML không có link tới `/courses`.
+- **Cách sửa:** page.tsx thành server component, đưa phần đọc của đề xuống `TrangBaiClient` / `TrangMonClient` qua danh sách trắng `lib/codelabCongKhai.ts`; middleware + `lib/codelabTonTai.ts` trả 404 thật, chỉ khi backend trả đúng 404; `LienKetSan.tsx` đặt link menu vào HTML. Kiểm web thật: `node scripts/kiem-codelab-seo.mjs`.
+- **Ảnh hưởng:** khoảng 12.600 trang bài và 75 trang môn. Người đã đăng nhập và app desktop vẫn tải như trước. Lời giải, gợi ý, bộ kiểm, mã khởi đầu không nằm trong HTML (test vẽ thật hơn 5.000 đề).
+- **Bài học:** trang muốn được tìm thấy thì phải thử bằng `curl` lúc làm xong, không chỉ nhìn trong trình duyệt; đưa dữ liệu ra HTML thì chọn từng trường được phép, đừng gửi cả gói rồi bỏ bớt.
+
 ### 24/12/2026 — Dựng ảnh web — một dòng CSS làm hỏng cả lượt deploy (CSSTHUAN2412)
 - **Triệu chứng:** `next build` ở máy nhà dừng sau 3 phút: `Selector "li[data-thuoc='true'] :is(b, span)…" is not pure`. Web không bị ảnh hưởng vì chưa tráo ảnh.
 - **Nguyên nhân:** `components/phongThi/tuKhoa.module.css:20` có bộ chọn chỉ gồm thẻ và thuộc tính; CSS module bắt buộc có ít nhất một lớp của tệp. tsc, npm test và bản dựng thử bằng esbuild đều không kiểm điều này.

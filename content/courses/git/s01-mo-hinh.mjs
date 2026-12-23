@@ -164,7 +164,7 @@ ${gallery('git-01', [
 </div>
 
 <h3>The cycle, in one picture</h3>
-${slide('git-01', 3, 'Ba cái cây và lệnh chuyển giữa chúng')}
+${slide('git-01', 3, 'The three trees, and the commands that move between them')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">edit</div><div class="lz-t">Working directory</div><div class="lz-d">You change a file in your editor. Git knows nothing yet.</div></div>
   <div class="lz-step"><div class="lz-k">git add</div><div class="lz-t">Index</div><div class="lz-d">You choose which changes belong in the next commit. Content is copied into the index.</div></div>
@@ -177,7 +177,7 @@ ${slide('git-01', 3, 'Ba cái cây và lệnh chuyển giữa chúng')}
 <div class="callout ok">The staging area is what makes <code>git add -p</code> possible: staging <em>part</em> of a file, hunk by hunk. You will meet it in 1.3, and it is the moment most people stop resenting the index.</div>
 
 <h3>Reading git status as a map</h3>
-${slide('git-01', 4, 'git status là tấm bản đồ ba cây')}
+${slide('git-01', 4, 'git status is the map of the three trees')}
 <p>Make three different kinds of change in the playground repo from 0.4 and look at the result:</p>
 <pre><code class="language-bash">cd ~/git-lab
 <span class="tok-keyword">echo</span> <span class="tok-string">"staged change"</span> &gt;&gt; a.txt   &amp;&amp; git add a.txt   <span class="tok-comment"># edited AND staged</span>
@@ -390,7 +390,7 @@ MM a.txt          <span class="tok-comment"># M trái = đã staging (a2), M ph�
 <p class="lead">Almost everyone's first mental model of Git is wrong in the same way: they picture a commit as a list of changes — "line 12 changed, line 40 deleted". It is not. <strong>A commit stores the complete state of every tracked file at that moment.</strong> Git shows you differences because differences are useful to read, but it computes them on demand from two full snapshots.</p>
 
 <h3>What is inside one commit</h3>
-${slide('git-01', 5, 'Một commit là một tấm ảnh trọn dự án')}
+${slide('git-01', 5, 'A commit is a photo of the whole project')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">tree</span><span class="lz-v">A pointer to the full directory listing at that moment — every file and folder, with the content of each.</span></div>
   <div class="lz-layer"><span class="lz-k">parent</span><span class="lz-v">The commit that came before. Zero parents for the very first commit; two for a merge commit.</span></div>
@@ -412,7 +412,7 @@ commit number 10</div>
 <div class="callout ok">This is why <code>git checkout</code> of a ten-year-old commit is instant, while a system that stores diffs would have to replay ten years of patches. Snapshots trade a little disk for a lot of speed — and thanks to content addressing plus compression, they often use <em>less</em> disk than the diff-based systems they replaced.</div>
 
 <h3>Where the hash comes from</h3>
-${slide('git-01', 6, 'Đổi một byte là đổi cả tên')}
+${slide('git-01', 6, 'Change one byte and the whole name changes')}
 <p>Every object in Git — file content, directory listing, commit — is stored under the SHA-1 hash of its own bytes. Anything you can name in Git, you name by content:</p>
 <pre><code class="language-bash"><span class="tok-comment"># The hash of a piece of content, computed the way Git computes it:</span>
 <span class="tok-keyword">echo</span> <span class="tok-string">"hello"</span> | git hash-object --stdin</code></pre>
@@ -424,7 +424,7 @@ ${slide('git-01', 6, 'Đổi một byte là đổi cả tên')}
 </div>
 
 <h3>The chain — and why rewriting history renames everything</h3>
-${slide('git-01', 7, 'Lịch sử là chuỗi con trỏ cha')}
+${slide('git-01', 7, 'History is a chain of parent pointers')}
 <div class="lz-map">
   <div class="lz-stage">A commit names its parent by hash, so the chain is welded</div>
   <div class="lz-node"><div class="lz-badge">A</div><div class="lz-nbody"><div class="lz-ntitle">8f3c1a2 — "first commit"</div><div class="lz-nsub">parent: none. The root of the project.</div></div></div>
@@ -435,7 +435,7 @@ ${slide('git-01', 7, 'Lịch sử là chuỗi con trỏ cha')}
 <div class="callout warn">That single fact explains all of Chapter 8. When you amend, squash or rebase, you are not editing commits — you are <em>creating new ones</em> and abandoning the old. Locally that is harmless. Once other people have the old hashes, their history and yours have silently diverged, which is why rewriting shared history needs a conversation first.</div>
 
 <h3>Naming commits without typing 40 characters</h3>
-${slide('git-01', 8, 'Các cách gọi tên commit')}
+${slide('git-01', 8, 'Ways to name a commit')}
 <pre><code class="language-bash">git show 1a2b3c4          <span class="tok-comment"># a unique prefix is enough — usually 7 characters</span>
 git show HEAD             <span class="tok-comment"># where you are now</span>
 git show HEAD~1           <span class="tok-comment"># one commit back (parent)</span>
@@ -597,7 +597,7 @@ git add &lt;paths&gt;       <span class="tok-comment"># choose what belongs in t
 git commit -m <span class="tok-string">"…"</span>     <span class="tok-comment"># seal it, with an explanation</span></code></pre>
 
 <h3>The three faces of git diff</h3>
-${slide('git-01', 9, 'Vòng lặp hằng ngày và ba kiểu git diff')}
+${slide('git-01', 9, 'The daily loop and three kinds of git diff')}
 <p>This trips up nearly everyone, and it is the direct consequence of the three trees from 1.1. <code>git diff</code> compares two of the three, and <em>which two</em> depends on the flag:</p>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">git diff</span><span class="lz-v">index ↔ working directory. "What have I changed that is <strong>not yet staged</strong>?"</span></div>
@@ -607,7 +607,7 @@ ${slide('git-01', 9, 'Vòng lặp hằng ngày và ba kiểu git diff')}
 <div class="callout ok">Make <code>git diff --staged</code> the last thing you run before every commit. It is the only view that shows what you are actually about to record — and it catches the classic mistake from 1.1 (staged an old version, kept editing) plus the worse one: a stray <code>console.log</code> or a hard-coded password riding along.</div>
 
 <h3>Reading a diff</h3>
-${slide('git-01', 10, 'Đọc một diff trong 10 giây')}
+${slide('git-01', 10, 'Reading a diff in 10 seconds')}
 <pre><code class="language-bash">git diff</code></pre>
 <div class="out">diff --git a/src/auth.js b/src/auth.js
 index 7c4a1b2..9e8f3d1 100644
@@ -642,7 +642,7 @@ git add -A                   <span class="tok-comment"># everything, including d
 <div class="callout warn"><code>git add .</code> is a habit worth breaking. It sweeps in whatever happens to be lying around — a <code>.env</code> you were testing with, a 40 MB debug log, a scratch file. Naming the paths you mean takes three extra seconds and is the cheapest security control in this course. When you do use it, follow it with <code>git diff --staged --stat</code> and actually read the list.</div>
 
 <h3>git add -p: the feature that justifies the staging area</h3>
-${slide('git-01', 11, 'add -p: một file, hai commit gọn')}
+${slide('git-01', 11, 'add -p: one file, two tidy commits')}
 <p>When one file contains two unrelated changes, stage them separately. <code>-p</code> (patch) walks you through hunk by hunk:</p>
 <pre><code class="language-bash">git add -p src/auth.js</code></pre>
 <div class="out">@@ -12,7 +12,7 @@ async function login(email, password) {
@@ -826,7 +826,7 @@ git restore src/auth.js            <span class="tok-comment"># thư mục làm v
 <p class="lead">Git generates the snapshot, the hash, the timestamp and the parent link. The message is the one thing that requires judgement — and the one thing that decides whether your history is an asset or noise. In two years nobody will read your code comments as often as they read <code>git log</code> while trying to work out why a line exists.</p>
 
 <h3>The shape of a good message</h3>
-${slide('git-01', 12, 'Giải phẫu một lời nhắn commit tốt')}
+${slide('git-01', 12, 'Anatomy of a good commit message')}
 <pre><code>fix: reject expired refresh tokens on /auth/refresh
 
 A token whose exp had passed was still accepted because we called
@@ -1068,7 +1068,7 @@ git commit            <span class="tok-comment"># VS Code mở ra; lưu + đóng
 <p class="lead">A repository should contain <em>sources</em> — the things a human wrote and from which everything else can be rebuilt. Everything else is noise at best and a security incident at worst. <code>.gitignore</code> is how you draw that line, and it is worth drawing before the first commit rather than after.</p>
 
 <h3>The four categories that never belong in Git</h3>
-${slide('git-01', 14, 'Bốn nhóm không bao giờ commit')}
+${slide('git-01', 14, 'Four groups you never commit')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Secrets</span><span class="lz-v"><code>.env</code>, private keys, tokens, service-account JSON. The serious one — see the box below. Committing a secret means rotating it, not deleting it.</span></div>
   <div class="lz-layer"><span class="lz-k">Dependencies</span><span class="lz-v"><code>node_modules/</code>, <code>vendor/</code>, <code>.venv/</code>. Rebuildable from a lockfile, and enormous. Commit the <strong>lockfile</strong>; never the folder.</span></div>
@@ -1379,7 +1379,7 @@ ${MOC_2[3]}
 <li>I know why adding an already-committed <code>.env</code> to .gitignore does nothing, and what to run instead.</li>
 </ul>
 <p><strong>Questions 11–20</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide('git-01', 15, 'Bảng tra nhanh Chương 1')}
+${slide('git-01', 15, 'Quick reference: Chapter 1')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Kiểm tra</span>

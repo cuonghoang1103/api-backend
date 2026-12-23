@@ -60,7 +60,7 @@ ${gallery('git-15', [
 <p class="lead">An internship application for a web role almost always has a field for "GitHub". Whoever screens it has a pile of forty applications and will give your profile about half a minute. They are not reading code yet. They are deciding whether there is anything worth reading — and that decision is made by a photo, three lines of text, six repository cards and one README.</p>
 
 <h3>The first thirty seconds</h3>
-${slide('git-15', 3, 'Nhà tuyển dụng nhìn gì trong 30 giây')}
+${slide('git-15', 3, 'What a recruiter sees in 30 seconds')}
 <p>Watch someone open a profile they have never seen and the order is always the same. The eye goes to the avatar and the one-line bio, then to the top of the profile README, then across the pinned repositories, and then — if something caught — into exactly one repository. The contribution graph gets a glance; nobody counts the squares.</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Avatar + bio (~5 s)</span><span class="v">A real photo or a clean avatar, your name, and one line: what you study, what you are looking for. "IT student at FPTU · looking for a Web/Backend internship · Next.js, Node, Prisma".</span></div>
@@ -71,7 +71,7 @@ ${slide('git-15', 3, 'Nhà tuyển dụng nhìn gì trong 30 giây')}
 <p>None of this is about stars or followers. A second-year student with three honest projects, clear READMEs and one merged pull request in a real open-source project looks better than a profile with fifty forked tutorials.</p>
 
 <h3>The profile README: a repository named after you</h3>
-${slide('git-15', 4, 'Profile README: repo trùng tên tài khoản')}
+${slide('git-15', 4, 'Profile README: a repo named after your account')}
 <p>The text box at the top of a profile is not a setting — it is the <code>README.md</code> of a special repository. GitHub shows it when all four conditions hold (docs.github.com, as of 09/2026):</p>
 <ul>
 <li>the repository name is exactly your username — for Cường, <code>cuonghoang1103/cuonghoang1103</code>;</li>
@@ -110,7 +110,7 @@ Third-year IT student at FPT University, looking for a **Web/Backend internship 
 </ul>
 
 <h3>A project README that a stranger can use</h3>
-${slide('git-15', 5, 'README dự án tốt và tệ')}
+${slide('git-15', 5, 'Good and bad project READMEs')}
 <p>The default README that <code>npm create vite</code> writes starts with <code># React + Vite</code> and explains the template. Many student repositories are submitted exactly like that. Write for someone who has never heard of your project and will spend two minutes on it:</p>
 <pre><code class="language-markdown"># Clinic Booking — SWP391 (Group 3)
 
@@ -151,7 +151,7 @@ MIT</code></pre>
 </div>
 
 <h3>Topics, the About box, and a license</h3>
-${slide('git-15', 6, 'License và topics')}
+${slide('git-15', 6, 'Licence and topics')}
 <p>The gear icon next to <strong>About</strong> on a repository page holds three things that matter for a profile: a one-line description, a website link (your demo), and <strong>topics</strong> — subject tags such as <code>react</code>, <code>vite</code>, <code>portfolio</code>, <code>spring-boot</code>. Topics make a repository findable under <code>github.com/topics/&lt;topic&gt;</code>. GitHub’s rules: lowercase letters, numbers and hyphens, at most 50 characters each, no more than 20 per repository.</p>
 <p>The license is the one most students skip, and the consequence surprises them. GitHub’s documentation is blunt: without a license, default copyright law applies — you keep all rights, and nobody may reproduce, distribute or create derivative works from your code. Public on GitHub only means people can view and fork it there. If you want others to be able to reuse your portfolio template, pick a license:</p>
 <div class="kv-grid">
@@ -374,7 +374,7 @@ ${slide('git-15', 6, 'License và topics')}
 <p class="lead">A recruiter will click a link far more readily than they will clone a repository. GitHub Pages turns a repository into a website at <code>https://&lt;user&gt;.github.io/…</code>, free for public repositories, with HTTPS included. For a React/Vite portfolio the whole setup is one config line and one workflow file — and one classic mistake that produces a blank white page with no error at all.</p>
 
 <h3>What Pages is — and what it is not</h3>
-${slide('git-15', 7, 'GitHub Pages: hai cách xuất bản')}
+${slide('git-15', 7, 'GitHub Pages: two ways to publish')}
 <p>GitHub’s own definition is precise: a <strong>static</strong> site hosting service that takes HTML, CSS and JavaScript files from a repository, optionally runs a build, and publishes them. There is no server of yours running. Your React app is fine — after <code>vite build</code> it is just files — but the Express API behind cuongthai.com, a Spring Boot backend, PHP, or anything that needs a database cannot run on Pages.</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">User site</span><span class="v">A repository named exactly <code>&lt;user&gt;.github.io</code> is published at <code>https://&lt;user&gt;.github.io</code>. One per account.</span></div>
@@ -407,7 +407,7 @@ dist/assets/index-D4lLP2T1.js   220.20 kB │ gzip: 68.97 kB
 <p>The build works, and <code>npm run preview</code> shows the page on your machine. That is exactly why the next problem is so confusing: nothing is wrong locally.</p>
 
 <h3>The base path: why the page is white</h3>
-${slide('git-15', 9, 'Base path /tên-repo/ và lỗi trang trắng')}
+${slide('git-15', 9, 'The base path /repo-name/ and the blank page error')}
 <p>A project site lives in a sub-folder of the domain: <code>https://cuonghoang1103.github.io/portfolio/</code>. Vite, by default, assumes the site lives at the root <code>/</code>, and writes absolute paths into <code>dist/index.html</code>:</p>
 <pre><code class="language-bash">grep -o <span class="tok-string">'src="[^"]*"'</span> dist/index.html</code></pre>
 <div class="out">src="/assets/index-D4lLP2T1.js"</div>
@@ -436,7 +436,7 @@ export default defineConfig({
 <div class="callout warn"><strong>Refreshing a deep link.</strong> Pages only serves files that exist. With client-side routing, <code>/portfolio/projects</code> works when you click to it but returns 404 when you reload it, because there is no <code>projects/index.html</code>. For a one-page portfolio this never comes up; if you add routes, either use hash URLs (<code>#/projects</code>) or give Pages a custom <code>404.html</code> — GitHub serves it for missing paths (still with a 404 status code), and many SPA setups make it load the app.</div>
 
 <h3>The deploy workflow</h3>
-${slide('git-15', 8, 'Luồng deploy portfolio bằng Actions')}
+${slide('git-15', 8, 'Deploying a portfolio with Actions')}
 <p>First switch the source: <strong>Settings → Pages → Build and deployment → Source → GitHub Actions</strong>. Then commit this file as <code>.github/workflows/deploy.yml</code>. It follows the workflow in Vite’s deployment guide, with each action at its current major version (checked 09/2026):</p>
 <pre><code class="language-yaml">name: Deploy portfolio to Pages
 
@@ -488,7 +488,7 @@ jobs:
 <p>Push to <code>main</code>, open the <strong>Actions</strong> tab, and when the run is green the link under the <code>deploy</code> job opens your site.</p>
 
 <h3>A custom domain, with HTTPS</h3>
-${slide('git-15', 10, 'Domain riêng và HTTPS')}
+${slide('git-15', 10, 'A custom domain and HTTPS')}
 <p>The Student Pack includes a free domain for a year (15.3), and <code>cuong.dev</code> reads better on a CV than a sub-folder of github.io. Two pieces, in this order:</p>
 <ol>
 <li><strong>DNS at your registrar.</strong> For a subdomain like <code>www</code> or <code>portfolio</code>: a <code>CNAME</code> record pointing to <code>&lt;user&gt;.github.io</code>. For the bare (apex) domain: four <code>A</code> records — <code>185.199.108.153</code>, <code>185.199.109.153</code>, <code>185.199.110.153</code>, <code>185.199.111.153</code> — or an <code>ALIAS</code>/<code>ANAME</code> record if your DNS provider offers it.</li>
@@ -502,7 +502,7 @@ ${slide('git-15', 10, 'Domain riêng và HTTPS')}
 </ul>
 
 <h3>Limits (as of 09/2026)</h3>
-${slide('git-15', 11, 'Giới hạn của GitHub Pages')}
+${slide('git-15', 11, 'The limits of GitHub Pages')}
 <table>
 <tr><th>Limit</th><th>Value (docs.github.com)</th></tr>
 <tr><td>Published site size</td><td>at most 1 GB</td></tr>
@@ -793,7 +793,7 @@ ${slide('git-15', 12, 'GitHub Student Developer Pack')}
 <div class="callout ok">A useful combination for Cường: GitHub Pro for Pages, a free <code>.dev</code> or <code>.me</code> domain pointed at the portfolio (15.2), and one cloud credit for the API behind a project demo. Pick what you will use this semester; activating everything on day one just starts timers.</div>
 
 <h3>Codespaces: a development machine in the browser</h3>
-${slide('git-15', 13, 'Codespaces: máy dev trong trình duyệt')}
+${slide('git-15', 13, 'Codespaces: a dev machine in the browser')}
 <p>A <strong>codespace</strong> is a development environment hosted by GitHub: a Docker container running on a Linux virtual machine, from 2 cores / 8 GB RAM up to 32 cores / 128 GB RAM. You connect from the browser (VS Code for the web), from VS Code on your machine, or with <code>gh codespace ssh</code>. It clones the repository into <code>/workspaces/&lt;repo&gt;</code> and you work as if it were local.</p>
 <p>Why this matters to a student: the lab machine at school has an old Node; a teammate on Windows cannot get the project to start; your Mac is at home. A codespace built from the repository gives everyone the same environment in about a minute. You describe that environment in a file:</p>
 <pre><code class="language-json"><span class="tok-comment">// .devcontainer/devcontainer.json</span>
@@ -826,7 +826,7 @@ ${slide('git-15', 13, 'Codespaces: máy dev trong trình duyệt')}
 <div class="callout warn">A codespace is a machine you do not watch. Commit and push from it like from your laptop — uncommitted work in a codespace that gets deleted after 30 days is gone. And never paste real production secrets into it; use Codespaces secrets in your settings if a project needs keys.</div>
 
 <h3>Copilot for students</h3>
-${slide('git-15', 14, 'Copilot cho sinh viên')}
+${slide('git-15', 14, 'Copilot for students')}
 <p>As of 09/2026 GitHub lists a dedicated <strong>Copilot Student</strong> plan: free for verified students, with a monthly allowance of GitHub AI Credits, automatic model selection, and agents included except third-party agents. For comparison, Copilot Free is available to anyone with limited access, and Copilot Pro costs $10 USD per month. GitHub re-evaluates student eligibility every month.</p>
 <ol>
 <li>Get approved on GitHub Education.</li>
@@ -1007,7 +1007,7 @@ ${slide('git-15', 14, 'Copilot cho sinh viên')}
 <p class="lead">A merged pull request in a project you do not own is the strongest line a student GitHub profile can have: it proves you can read someone else’s code, follow their rules and take review from strangers. Chapter 5.4 set up the fork-and-upstream mechanics and Chapter 6 the pull request itself. This lesson is the part those chapters left out — the human side of a first contribution, in the order it actually happens.</p>
 
 <h3>The whole journey</h3>
-${slide('git-15', 15, 'Hành trình PR mã nguồn mở đầu tiên')}
+${slide('git-15', 15, 'The journey of a first open-source PR')}
 <ol>
 <li><strong>Find an issue</strong> labelled <code>good first issue</code> or <code>help wanted</code> in a project that is alive.</li>
 <li><strong>Read the rules</strong>: <code>CONTRIBUTING.md</code>, <code>CODE_OF_CONDUCT.md</code>, the PR template.</li>
@@ -1037,7 +1037,7 @@ Does that sound right?</code></pre>
 <p>This one comment avoids the two most common ways a first PR is wasted: someone else is already doing it, or the maintainer wanted a different fix. Wait for a reply — a day or two is normal.</p>
 
 <h3>Fork, clone, upstream — and a signed-off commit</h3>
-${slide('git-15', 16, 'Fork, upstream và đồng bộ')}
+${slide('git-15', 16, 'Fork, upstream and syncing')}
 <p>With the GitHub CLI, <code>gh repo fork &lt;owner&gt;/&lt;repo&gt; --clone</code> creates your fork and clones it; check the remotes with <code>git remote -v</code>. Without it, fork on the web and wire up the original yourself. The lab below uses two local bare repositories in place of GitHub — <code>oss-upstream.git</code> is the project, <code>oss-fork.git</code> is your fork — so the output is real:</p>
 <pre><code class="language-bash">git remote add upstream ../oss-upstream.git
 git remote -v</code></pre>
@@ -1350,7 +1350,7 @@ src/slots.js
 <li>I can fork a project, add <code>upstream</code>, sign off a commit, and sync my branch before pushing it again.</li>
 </ul>
 <p><strong>Questions 11–20</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide('git-15', 17, 'Bảng tra nhanh Chương 15')}
+${slide('git-15', 17, 'Quick reference: Chapter 15')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 15 · Kiểm tra</span>

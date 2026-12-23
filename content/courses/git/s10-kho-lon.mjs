@@ -140,7 +140,7 @@ HEAD is now at 3f8a1c9 refactor(api): extract pagination</div>
 </div>
 
 <h3>Managing them</h3>
-${slide('git-10', 4, 'Vá gấp trong worktree thứ hai, nhánh đang dở đứng yên')}
+${slide('git-10', 4, 'An urgent fix in a second worktree while your branch stays untouched')}
 <pre><code class="language-bash">git worktree list</code></pre>
 <div class="out">/home/an/projects/api-backend  3f8a1c9 [feature/login]
 /home/an/projects/api-hotfix   9e2d4b7 [main]</div>
@@ -162,13 +162,13 @@ git worktree prune                          <span class="tok-comment"># clean up
 </div>
 
 <h3>What lives where</h3>
-${slide('git-10', 3, 'Một .git dùng chung, mỗi worktree một HEAD và index')}
+${slide('git-10', 3, 'One shared .git, a HEAD and an index for each worktree')}
 <pre><code class="language-bash">cat ../api-hotfix/.git</code></pre>
 <div class="out">gitdir: /home/an/projects/api-backend/.git/worktrees/api-hotfix</div>
 <p>A linked worktree has a <code>.git</code> <em>file</em>, not a directory — it points back at the main repository. Per-worktree state (HEAD, index, reflog) lives under <code>.git/worktrees/&lt;name&gt;/</code>; objects and refs stay shared. That is exactly the design that makes them cheap.</p>
 
 <h3>Things to know before relying on it</h3>
-${slide('git-10', 5, 'Luật của worktree: ba lỗi hay gặp')}
+${slide('git-10', 5, 'The rules of worktrees: three common errors')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Ignored files are not copied</span><span class="v">A new worktree has no <code>node_modules</code>, no <code>.env</code>, no build cache. You install once per worktree — still far cheaper than reinstalling on every branch switch.</span></div>
   <div class="kv"><span class="k">Deleting the folder is not enough</span><span class="v">Git keeps the administrative entry. Use <code>git worktree remove</code>, or <code>git worktree prune</code> afterwards.</span></div>
@@ -331,7 +331,7 @@ git fetch origin pull/431/head:pr-431 &amp;&amp; git switch pr-431</code></pre>
 <p class="lead">You have a shared component library and three applications that use it. Git offers two mechanisms, they behave very differently, and both have a reputation for pain. This lesson explains what each actually does, so you can pick — or decline both, which is often correct.</p>
 
 <h3>Submodule — a pinned pointer</h3>
-${slide('git-10', 6, 'submodule là con trỏ gitlink (mode 160000)')}
+${slide('git-10', 6, 'A submodule is a gitlink pointer (mode 160000)')}
 <pre><code class="language-bash">git submodule add https://github.com/cuonghoang1103/ui-kit.git vendor/ui-kit
 git commit -m <span class="tok-string">"chore: add ui-kit as a submodule"</span></code></pre>
 <pre><code class="language-bash">cat .gitmodules</code></pre>
@@ -343,7 +343,7 @@ git commit -m <span class="tok-string">"chore: add ui-kit as a submodule"</span>
 <div class="callout ok">Mode <strong>160000</strong> is the giveaway: it is not a blob and not a tree, it is a <em>gitlink</em> — a pointer to one specific commit in another repository. Your repository stores forty characters, not the library's code. That is the whole design, and every quirk below follows from it.</div>
 
 <h3>The commands you must remember</h3>
-${slide('git-10', 7, 'Vòng đời submodule: dấu -, dấu cách, dấu +')}
+${slide('git-10', 7, 'The submodule life cycle: the -, space and + marks')}
 <pre><code class="language-bash">git clone --recurse-submodules &lt;url&gt;        <span class="tok-comment"># clone and fill them in</span>
 git submodule update --init --recursive      <span class="tok-comment"># after a normal clone</span>
 git submodule update --remote                <span class="tok-comment"># move the pin to the submodule's latest</span>
@@ -358,7 +358,7 @@ git submodule status</code></pre>
 git config --global submodule.recurse true</code></pre>
 
 <h3>Why submodules have their reputation</h3>
-${slide('git-10', 8, 'Bẫy: push kho cha trước kho con')}
+${slide('git-10', 8, 'A trap: pushing the parent repo before the submodule')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">A plain clone gives empty folders</span><span class="lz-v">Forget <code>--recurse-submodules</code> and the build fails in a way that never mentions submodules. Every new team member hits this once.</span></div>
   <div class="lz-layer"><span class="lz-k">The pin does not follow branches</span><span class="lz-v">A submodule tracks a <em>commit</em>, not a branch. New upstream work never arrives until someone runs <code>--remote</code> and commits the new pin.</span></div>
@@ -368,7 +368,7 @@ ${slide('git-10', 8, 'Bẫy: push kho cha trước kho con')}
 </div>
 
 <h3>Subtree — the code, merged in</h3>
-${slide('git-10', 9, 'subtree chép mã và lịch sử vào kho')}
+${slide('git-10', 9, 'subtree copies code and history into the repo')}
 <pre><code class="language-bash">git subtree add --prefix vendor/ui-kit \\
   https://github.com/cuonghoang1103/ui-kit.git main --squash</code></pre>
 <p>This copies the library's files into <code>vendor/ui-kit/</code> as <strong>real files in your repository</strong>. Clone works normally, no extra commands, no empty folders, and someone who has never heard of subtree can work in the repository without noticing.</p>
@@ -380,7 +380,7 @@ git subtree push --prefix vendor/ui-kit &lt;url&gt; feature/from-app</code></pre
 <div class="callout warn">The cost is repository size and history noise: the library's files live in your history forever, and every update adds a merge. <code>--squash</code> keeps it to one commit per update, which is almost always what you want. And the commands are long enough that people forget them — write them into a Makefile or a script the day you adopt subtree.</div>
 
 <h3>Choosing</h3>
-${slide('git-10', 10, 'Submodule, subtree, gói npm hay monorepo')}
+${slide('git-10', 10, 'Submodule, subtree, npm package or monorepo')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Submodule</span><span class="v">Small parent repository · exact version pinning · you also develop the dependency. Costs: everyone must learn the commands.</span></div>
   <div class="kv"><span class="k">Subtree</span><span class="v">Consumers need no special knowledge · clone just works · easy local patching. Costs: larger repository, noisier history, awkward push-back.</span></div>
@@ -558,8 +558,8 @@ git ls-files --stage vendor/ui-kit                <span class="tok-comment"># tr
 <p class="lead">A monorepo holds twelve applications and you touch one. A design repository holds 8 GB of Photoshop files. Git handles both, but the defaults are wrong for them: you do not want every file on disk, and you do not want binaries in the object database at all.</p>
 
 <h3>sparse-checkout — fewer files in the working directory</h3>
-${slide('git-10', 11, 'partial clone và sparse-checkout bằng số đo thật')}
-${slide('git-10', 12, 'sparse-checkout trong thực tế (cone mode)')}
+${slide('git-10', 11, 'Partial clone and sparse-checkout in measured numbers')}
+${slide('git-10', 12, 'sparse-checkout in practice (cone mode)')}
 <pre><code class="language-bash">git clone --filter=blob:none --sparse &lt;url&gt;    <span class="tok-comment"># partial clone (9.3) + sparse</span>
 cd monorepo
 git sparse-checkout set apps/web packages/ui</code></pre>
@@ -575,7 +575,7 @@ git sparse-checkout disable              <span class="tok-comment"># back to a f
 <div class="callout ok"><strong>Cone mode</strong> (the default since Git 2.37) restricts patterns to whole directories rather than arbitrary globs. That sounds limiting and is the reason it is fast: Git can decide inclusion by directory prefix instead of matching every path against every pattern. Use <code>--no-cone</code> only if you genuinely need file-level patterns, and expect it to be slower.</div>
 
 <h3>Running CI only on what changed</h3>
-${slide('git-10', 13, 'Monorepo: CI chỉ chạy phần đã đổi')}
+${slide('git-10', 13, 'Monorepo: CI runs only the part that changed')}
 <pre><code class="language-bash"><span class="tok-comment"># Which top-level packages did this branch touch?</span>
 git diff --name-only origin/main...HEAD | cut -d/ -f1-2 | sort -u</code></pre>
 <div class="out">apps/web
@@ -587,7 +587,7 @@ on:
 <div class="callout warn">Path filters interact badly with required status checks: a job that never runs never reports, and the pull request waits forever (6.4). Either add a companion job with the same name that reports success for skipped paths, or use a dedicated change-detection step inside a job that always runs.</div>
 
 <h3>Git LFS — large binaries, stored elsewhere</h3>
-${slide('git-10', 14, 'Git LFS: con trỏ trong Git, file thật ở kho LFS')}
+${slide('git-10', 14, 'Git LFS: a pointer in Git, the real file in LFS storage')}
 <p>Git is built for text: it diffs it, delta-compresses it, and merges it. A 200 MB video does none of that. Every version is stored whole, in every clone, forever (9.3). <strong>Git LFS</strong> replaces the file in the repository with a small pointer and keeps the bytes on a separate server.</p>
 <pre><code class="language-bash">git lfs install
 git lfs track <span class="tok-string">"*.psd"</span> <span class="tok-string">"*.mp4"</span> <span class="tok-string">"*.zip"</span>
@@ -606,7 +606,7 @@ git lfs pull                     <span class="tok-comment"># fetch the real cont
 GIT_LFS_SKIP_SMUDGE=1 git clone  <span class="tok-comment"># clone pointers only — fast, for CI that does not need assets</span></code></pre>
 
 <h3>What LFS does not fix</h3>
-${slide('git-10', 15, 'LFS không có hiệu lực ngược')}
+${slide('git-10', 15, 'LFS does not work backwards')}
 <div class="kv-grid">
   <div class="kv"><span class="k">It is not retroactive</span><span class="v">Files committed before you enabled LFS stay in history at full size. Migrating means rewriting history (<code>git lfs migrate import</code>) with the coordination cost of 8.3.</span></div>
   <div class="kv"><span class="k">Everyone needs the client</span><span class="v">Without <code>git lfs install</code>, a colleague checks out the three-line pointer instead of the image — and the application silently fails to load an asset that "looks committed".</span></div>
@@ -810,7 +810,7 @@ ${DEMO_MOC_11}
 <li>I know what a teammate without git-lfs gets, and why enabling LFS does not shrink existing history.</li>
 </ul>
 <p><strong>Questions 11–20</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide('git-10', 17, 'Bảng tra nhanh Chương 10')}
+${slide('git-10', 17, 'Quick reference: Chapter 10')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Kiểm tra</span>

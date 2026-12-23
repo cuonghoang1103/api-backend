@@ -65,12 +65,12 @@ git reflog -15             <span class="tok-comment"># where HEAD has been (4.4)
 <div class="callout ok"><strong>The rule that makes all of this survivable:</strong> if it was ever committed, it is recoverable for at least 30 days. Only <em>uncommitted</em> work can truly be lost. So before attempting any fix on a dirty tree: <code>git stash -u</code>. One second, and the destructive command becomes reversible.</div>
 
 <h3>Which recipe? Start from the map</h3>
-${slide('git-13', 3, 'Luật sống sót: Git chỉ cứu thứ nó đã thấy')}
-${slide('git-13', 4, 'Sơ đồ chọn lệnh cứu theo sự cố')}
+${slide('git-13', 3, 'The survival rule: Git can rescue only what it has seen')}
+${slide('git-13', 4, 'A chart for choosing the rescue command')}
 <p>Two questions place every emergency on this map: <em>was the lost work ever committed?</em> and <em>has it been pushed?</em> Uncommitted work is the only truly dangerous zone. Commits that live only on your machine can always be brought back with the reflog. Pushed commits are fixed by <em>adding</em> commits (revert), never by rewriting what your teammates already have.</p>
 
 <h3>1. I committed to the wrong branch</h3>
-${slide('git-13', 5, 'Công thức 1: commit nhầm lên main')}
+${slide('git-13', 5, 'Recipe 1: committed to main by mistake')}
 <pre><code class="language-bash"><span class="tok-comment"># Not pushed. Move the last commit to the right branch:</span>
 git switch -c feature/right-branch      <span class="tok-comment"># brings the commit with you</span>
 git switch main
@@ -82,7 +82,7 @@ git switch main &amp;&amp; git reset --hard HEAD~2</code></pre>
 <p>One command shorter, without leaving main: <code>git branch feature/cart</code> then <code>git reset --hard HEAD~1</code> (exactly the slide above, real output). The order is everything: <strong>create the branch label FIRST</strong>, then move main back. Reverse the order and the commit is orphaned — still recoverable through the reflog, but you have just made a second emergency.</p>
 
 <h3>2. I ran reset --hard and lost commits</h3>
-${slide('git-13', 6, 'Công thức 2: lỡ reset --hard mất hai commit')}
+${slide('git-13', 6, 'Recipe 2: reset --hard lost two commits')}
 <pre><code class="language-bash">git reflog -10</code></pre>
 <div class="out">e8b4d92 HEAD@{0}: reset: moving to HEAD~3
 c7f1a30 HEAD@{1}: commit: test(auth): cover the expired-token path</div>
@@ -90,7 +90,7 @@ c7f1a30 HEAD@{1}: commit: test(auth): cover the expired-token path</div>
 <p>The entry <em>just before</em> the destructive one is where you were. Uncommitted changes at that moment are still gone — that is the one gap (4.4).</p>
 
 <h3>3. I deleted a branch</h3>
-${slide('git-13', 7, 'Công thức 3: xoá nhầm nhánh chưa push')}
+${slide('git-13', 7, 'Recipe 3: deleted a branch that was never pushed')}
 <pre><code class="language-bash">git reflog | grep <span class="tok-string">"feature/login"</span>
 git switch -c feature/login c7f1a30</code></pre>
 <p><code>git branch -D</code> even prints the hash as it deletes: "Deleted branch feature/login (was c7f1a30)". Scroll up before panicking.</p>
@@ -107,7 +107,7 @@ git push --force --all &amp;&amp; git push --force --tags
 <span class="tok-comment"># then: everyone re-clones (8.3)</span></code></pre>
 
 <h3>5. Someone force-pushed over my commits</h3>
-${slide('git-13', 11, 'Khi sự cố đã lên GitHub — luật đổi hẳn')}
+${slide('git-13', 11, 'When the accident has reached GitHub, the rules change')}
 <pre><code class="language-bash">git reflog                              <span class="tok-comment"># if you still have them locally</span>
 git switch -c rescue e8b4d92
 git rebase origin/feature/login rescue
@@ -118,7 +118,7 @@ gh api repos/OWNER/REPO/events \\
 git fetch origin &lt;before-sha&gt;</code></pre>
 
 <h3>6. Detached HEAD, and I made commits there</h3>
-${slide('git-13', 9, 'Công thức 5: HEAD lìa cành, và tôi đã commit ở đó')}
+${slide('git-13', 9, 'Recipe 5: detached HEAD, and I committed there')}
 <pre><code class="language-bash">git switch -c rescue        <span class="tok-comment"># do this BEFORE switching away</span></code></pre>
 <pre><code class="language-bash"><span class="tok-comment"># Already switched away? They are unreferenced but alive:</span>
 git reflog
@@ -127,7 +127,7 @@ git switch -c rescue &lt;hash&gt;
 git fsck --lost-found</code></pre>
 
 <h3>7. A merge or rebase went wrong, mid-flight</h3>
-${slide('git-13', 8, 'Công thức 4: merge nhầm nhánh làm dở vào main')}
+${slide('git-13', 8, 'Recipe 4: merged an unfinished branch into main')}
 <pre><code class="language-bash">git merge --abort           <span class="tok-comment"># mid-merge: back to before</span>
 git rebase --abort          <span class="tok-comment"># mid-rebase: back to before</span>
 git cherry-pick --abort
@@ -156,7 +156,7 @@ git cat-file -t \$(git rev-parse HEAD)</code></pre>
 <div class="callout ok">Chapter 9 turns this from mysticism into a checklist. <code>HEAD</code> names a ref; the ref holds a hash; the hash resolves to a commit object. Whichever link breaks tells you what to repair — and the last resort always works: clone fresh from the remote, then recover local-only work from the old <code>.git</code> with <code>git fsck --lost-found</code>.</div>
 
 <h3>Bonus: I dropped a stash I still needed</h3>
-${slide('git-13', 10, 'Công thức 6: lỡ drop stash — git fsck tìm lại')}
+${slide('git-13', 10, 'Recipe 6: dropped a stash; git fsck finds it')}
 <p>A stash is a commit that only <code>refs/stash</code> points to. <code>git stash drop</code> — or a <code>pop</code> you did not mean — removes that pointer <em>and</em> its reflog entry, so <code>git reflog</code> will not show it. The commit itself stays in the object database, dangling, until garbage collection prunes it (by default, unreachable objects older than two weeks). First, scroll up: drop prints the full hash.</p>
 <pre><code class="language-bash">git stash drop</code></pre>
 <div class="out">Dropped refs/stash@{0} (07d8f6f75ecade3d5036b06cfaa658b93576f776)</div>
@@ -170,7 +170,7 @@ git stash apply 07d8f6f</code></pre>
 <pre><code class="language-bash">git fsck --no-reflogs | awk <span class="tok-string">'/dangling commit/ {print $3}'</span> | xargs git show -s --format=<span class="tok-string">"%h %s"</span></code></pre>
 
 <h3>The panic checklist</h3>
-${slide('git-13', 12, 'Danh sách kiểm lúc hoảng')}
+${slide('git-13', 12, 'A checklist for the moment of panic')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">Stop typing</div><div class="lz-d">Every extra command makes the state harder to read. Nothing is on fire that one minute makes worse.</div></div>
   <div class="lz-step"><div class="lz-k">2</div><div class="lz-t">Protect the tree</div><div class="lz-d"><code>git stash -u</code>, or copy the whole folder. Uncommitted work is the only thing genuinely at risk.</div></div>
@@ -452,7 +452,7 @@ echo "Đã dựng 5 sự cố trong $(pwd). Cứu xong thì chạy: bash tham-ho
 <p class="lead">Every chapter so far gave you a mechanism. This one shows a workflow that a real production site arrived at, and — more usefully — <em>why</em>, because each rule below exists because something broke.</p>
 
 <h3>The flow</h3>
-${slide('git-13', 14, 'cuongthai.com: push không deploy — deploy là một script')}
+${slide('git-13', 14, 'cuongthai.com: a push does not deploy, a script does')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">Branch from main</div><div class="lz-d">GitHub flow (7.1). One branch per change, short-lived.</div></div>
   <div class="lz-step"><div class="lz-k">2</div><div class="lz-t">Run the checks locally</div><div class="lz-d">Type check, frontend build, and the seed if the schema moved.</div></div>
@@ -471,7 +471,7 @@ ${slide('git-13', 14, 'cuongthai.com: push không deploy — deploy là một sc
 gh run list --limit 8 --branch main       <span class="tok-comment"># what really fired on the last pushes</span></code></pre>
 
 <h3>Reviewing your own diff — the highest-value five minutes</h3>
-${slide('git-13', 15, 'Tự review diff — năm phút đáng giá nhất')}
+${slide('git-13', 15, 'Reviewing your own diff: the best five minutes')}
 <pre><code class="language-bash"><span class="tok-comment"># 1. What am I about to send?</span>
 git log --oneline @{u}..HEAD
 
@@ -488,7 +488,7 @@ git grep -n <span class="tok-string">"console.log\\|TODO\\|FIXME\\|&lt;&lt;&lt;&
 <div class="callout warn"><strong>If <code>@{u}</code> fails:</strong> on a branch you have never pushed, <code>git log --oneline @{u}..HEAD</code> stops with <code>fatal: no upstream configured for branch 'feature/dat-lich'</code> (real output, git 2.51). Nothing is broken — the branch simply has no upstream yet. Compare against the branch your pull request will target instead: <code>git log --oneline origin/main..HEAD</code> and <code>git diff --stat origin/main..HEAD</code>. On slide 15 that second command is what exposes a <code>.env</code> file nobody meant to commit.</div>
 
 <h3>Working alongside AI agents on the same repository</h3>
-${slide('git-13', 16, 'Làm việc cùng agent AI: mỗi phiên một worktree')}
+${slide('git-13', 16, 'Working with an AI agent: one worktree per session')}
 <p>An agent commits like a colleague, but it commits <em>fast</em> and it cannot see your terminal. Three rules, all learned the hard way:</p>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Never git add -A when a session is running</span><span class="lz-v">It sweeps up whatever another session is midway through writing. Name the paths you mean — the advice from 1.3, with teeth.</span></div>
@@ -502,7 +502,7 @@ git worktree add ../api-agent-b -b agent/add-tests</code></pre>
 <div class="callout warn">Review an agent's diff the same way you review a colleague's — read it, do not skim it. An agent writes plausible code quickly, which means a wrong assumption arrives as forty confident lines rather than a question. The <code>git diff --stat</code> habit above matters more here, not less.</div>
 
 <h3>Where each chapter shows up in a working week</h3>
-${slide('git-13', 13, 'Một ngày làm việc thật của đồ án nhóm')}
+${slide('git-13', 13, 'A real working day in a team project')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Every hour</span><span class="v"><code>status</code>, <code>diff</code>, <code>add -p</code>, <code>commit</code>, <code>switch</code> — Chapters 1 and 3.</span></div>
   <div class="kv"><span class="k">Every day</span><span class="v"><code>fetch</code>, <code>pull --rebase</code>, <code>push</code>, opening a pull request — Chapters 5 and 6.</span></div>
@@ -512,7 +512,7 @@ ${slide('git-13', 13, 'Một ngày làm việc thật của đồ án nhóm')}
 </div>
 
 <h3>The cheat sheet</h3>
-${slide('git-13', 17, 'Bảng tra nhanh Chương 13')}
+${slide('git-13', 17, 'Quick reference: Chapter 13')}
 <pre><code class="language-bash"><span class="tok-comment"># ── SEE ──────────────────────────────────────────</span>
 git status --short                     <span class="tok-comment"># two columns: index | working dir</span>
 git diff / --staged / HEAD             <span class="tok-comment"># the three trees (1.3)</span>
@@ -859,7 +859,7 @@ HEAD is now at 988ef81 feat(login): remember me
 <li>I run a self-review before every push, and I finished the disaster lab with six ✅.</li>
 </ul>
 <p><strong>Questions 11–20</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide('git-13', 17, 'Bảng tra nhanh Chương 13')}
+${slide('git-13', 17, 'Quick reference: Chapter 13')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 13 · Kiểm tra</span>

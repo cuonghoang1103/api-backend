@@ -145,7 +145,7 @@ ${gallery('git-11', [
 <p class="lead">A commit says what changed. An <strong>issue</strong> says what should change and why — and it exists before the code does. Used well, the issue is where a decision is argued out once, and every later "why did we build it this way?" has an answer with a URL.</p>
 
 <h3>What makes an issue useful</h3>
-${slide('git-11', 4, 'Một issue làm được việc và nhãn ba trục')}
+${slide('git-11', 4, 'An issue you can act on, and three-axis labels')}
 <pre><code><span class="tok-comment"># Title: the symptom, not the guess</span>
 Feed returns 500 when a post has no author
 
@@ -171,7 +171,7 @@ status:blocked  good-first-issue  help-wanted</code></pre>
 <div class="callout ok">Prefixed labels sort together in the picker and read unambiguously in a list. Three axes — <em>what kind</em>, <em>how urgent</em>, <em>which part of the system</em> — cover almost every filtering need. A repository with forty unprefixed labels ends up with nobody labelling anything, which is worse than no labels at all.</div>
 
 <h3>Milestones and Projects</h3>
-${slide('git-11', 5, 'Projects: bảng kanban tự chạy theo PR')}
+${slide('git-11', 5, 'Projects: a kanban board that moves with the PRs')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Milestone</span><span class="lz-v">A dated bucket: "v1.6.0" or "Sprint 34". One per issue. Gives a progress bar and answers "what is left for this release?".</span></div>
   <div class="lz-layer"><span class="lz-k">Project (board)</span><span class="lz-v">A cross-repository view with custom fields — status, estimate, iteration, owner. This is where planning happens.</span></div>
@@ -198,7 +198,7 @@ body:
 <p>A form with required fields is the cheapest way to stop receiving issues that say only "doesn't work". Add <code>.github/ISSUE_TEMPLATE/config.yml</code> with <code>blank_issues_enabled: false</code> to route everything through a template.</p>
 
 <h3>Linking issues to code</h3>
-${slide('git-11', 3, 'Issue → nhánh → PR “Closes #12” → tự đóng')}
+${slide('git-11', 3, 'Issue → branch → PR “Closes #12” → closes itself')}
 <pre><code class="language-bash">git commit -m <span class="tok-string">"fix(feed): render a placeholder when a post has no author
 
 Closes #412"</span></code></pre>
@@ -210,7 +210,7 @@ Closes #412"</span></code></pre>
 </div>
 
 <h3>The gh CLI — the whole platform without a browser</h3>
-${slide('git-11', 6, 'CLI gh: những lệnh dùng hằng ngày')}
+${slide('git-11', 6, 'The gh CLI: everyday commands')}
 <pre><code class="language-bash">gh auth login                         <span class="tok-comment"># once</span>
 
 gh issue list --label type:bug --state open
@@ -439,8 +439,8 @@ Closes #12        <span class="tok-comment"># output thật trong kho thử củ
 </div>
 
 <h3>A workflow that earns its keep</h3>
-${slide('git-11', 7, 'Actions: sự kiện → workflow → job → step')}
-${slide('git-11', 8, 'Giải phẫu một workflow ci.yml')}
+${slide('git-11', 7, 'Actions: event → workflow → job → step')}
+${slide('git-11', 8, 'Anatomy of a ci.yml workflow')}
 <pre><code class="language-bash"><span class="tok-comment"># .github/workflows/ci.yml</span>
 name: CI
 on:
@@ -489,7 +489,7 @@ jobs:
 <div class="callout warn"><strong>Deployment should not be a side effect of pushing.</strong> cuongthai.com learned this the expensive way: two deploy workflows once triggered on every push to <code>main</code> and raced each other into real outages — a backend recreate race that left <code>Exited(137)</code> and orphan containers. Both are now <code>workflow_dispatch</code> only, and deploying is a script somebody runs. If two workflows can touch production, give them a shared <code>concurrency.group</code> at minimum.</div>
 
 <h3>Making it fast</h3>
-${slide('git-11', 11, 'Cache: key, restore-keys, giới hạn')}
+${slide('git-11', 11, 'Cache: key, restore-keys, limits')}
 <pre><code class="language-bash">      - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }      <span class="tok-comment"># dependency cache, one line</span>
 
@@ -507,7 +507,7 @@ ${slide('git-11', 11, 'Cache: key, restore-keys, giới hạn')}
 </div>
 
 <h3>Matrix builds</h3>
-${slide('git-11', 10, 'Matrix: nhiều job song song')}
+${slide('git-11', 10, 'Matrix: many parallel jobs')}
 <pre><code class="language-bash">  test:
     strategy:
       fail-fast: false          <span class="tok-comment"># do not cancel the others on the first failure</span>
@@ -518,7 +518,7 @@ ${slide('git-11', 10, 'Matrix: nhiều job song song')}
 <p>Four jobs, in parallel. <code>fail-fast: false</code> matters when you are debugging: you want to know whether it fails on Windows <em>and</em> Node 20, not just that something failed first.</p>
 
 <h3>Secrets and permissions</h3>
-${slide('git-11', 12, 'Secrets và quyền')}
+${slide('git-11', 12, 'Secrets and permissions')}
 <pre><code class="language-bash">      - run: ./deploy.sh
         env:
           SSH_KEY: &#36;{{ secrets.VPS_SSH_PRIVATE_KEY }}
@@ -533,7 +533,7 @@ jobs:
 <div class="callout ok">Prefer the automatic <code>GITHUB_TOKEN</code> over a stored personal access token (5.2): it is minted per run, scoped to that repository, and expires when the job ends. A leaked PAT is your whole account.</div>
 
 <h3>Reading a failure</h3>
-${slide('git-11', 9, 'Kiểm trên máy trước khi push: actionlint và npm test')}
+${slide('git-11', 9, 'Check locally before you push: actionlint and npm test')}
 <pre><code class="language-bash">gh run list --limit 5
 gh run view --log-failed        <span class="tok-comment"># only the failing step</span>
 gh run rerun 1234567 --failed   <span class="tok-comment"># re-run just the failed jobs</span>
@@ -541,7 +541,7 @@ gh run watch                    <span class="tok-comment"># live, in the termina
 <p>And the habit from the CuongThai runbook: when CI goes red, check <em>which step</em> failed and whether your commit even touches that part of the tree (<code>git show --stat</code>) before assuming it is your diff.</p>
 
 <h3>Three mistakes that make CI untrustworthy</h3>
-${slide('git-11', 13, 'CI chặn merge qua ruleset')}
+${slide('git-11', 13, 'CI blocks the merge through a ruleset')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Required check with a path filter</span><span class="v">It never runs on an unrelated PR, so GitHub waits forever (6.4). Add a same-named companion job that reports success.</span></div>
   <div class="kv"><span class="k">Flaky tests left in</span><span class="v">One red run in five teaches everyone to press "re-run" without reading. From then on CI is decoration. Fix or quarantine flakes the day you notice them.</span></div>
@@ -773,7 +773,7 @@ ${slide('git-11', 13, 'CI chặn merge qua ruleset')}
 <p class="lead">A repository is only as safe as the weakest account that can push to it. For a student team that means five personal accounts, one shared <code>main</code>, a <code>package.json</code> full of other people's code, and at least one <code>.env</code> file that someone will eventually try to commit. GitHub has a free answer for each of those — most of them are one click in Settings, and almost nobody turns them on until after the incident.</p>
 
 <h3>Layer 1 — your account: 2FA and passkeys</h3>
-${slide('git-11', 14, 'Bảo mật kho: sáu lớp')}
+${slide('git-11', 14, 'Repository security: six layers')}
 <p>Everything else in this lesson assumes that the person pushing is really you. A password alone does not prove that: passwords are reused, phished and leaked. GitHub requires two-factor authentication for accounts that contribute code, so if you have not been asked yet, you will be.</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Where</span><span class="v">Profile picture → <strong>Settings</strong> → <strong>Password and authentication</strong> → <strong>Enable two-factor authentication</strong>.</span></div>
@@ -785,7 +785,7 @@ ${slide('git-11', 14, 'Bảo mật kho: sáu lớp')}
 <div class="callout warn">Recovery codes belong in a password manager or on paper — never in a repository, a note synced to the group drive, or a screenshot in your camera roll. And note what 2FA does <em>not</em> protect: a personal access token or an SSH key already on your laptop (5.2) still works without a second factor. Give tokens an expiry date and delete the ones you no longer use.</div>
 
 <h3>Layer 2 — who can get in: collaborators, organisations and roles</h3>
-${slide('git-11', 16, 'Quyền, SECURITY.md và nhật ký bảo mật')}
+${slide('git-11', 16, 'Permissions, SECURITY.md and the security log')}
 <p>A repository under your personal account has exactly two levels: you, the owner, and <strong>collaborators</strong>. Collaborators can push, merge pull requests, and manage issues and labels — and on a private personal repository there is no read-only option: everyone you invite gets write access. That is fine for two people. For a team of five with a mentor who should only watch, it is the wrong tool.</p>
 <p>A free <strong>organisation</strong> gives you real roles, assigned per person or — better — per <strong>team</strong>:</p>
 <table>
@@ -799,7 +799,7 @@ ${slide('git-11', 16, 'Quyền, SECURITY.md và nhật ký bảo mật')}
 <p>For an SWP391 group: create an organisation for the project, a team <code>developers</code> with <strong>Write</strong>, give the lead <strong>Maintain</strong> or <strong>Admin</strong>, and the lecturer <strong>Read</strong>. When someone leaves the group, remove them from the team the same day — and remember the warning in GitHub's own docs: a <strong>deploy key</strong> keeps working for anyone holding the private key, even after they are removed from the organisation. Rotate it.</p>
 
 <h3>Layer 3 — the code you did not write: Dependabot</h3>
-${slide('git-11', 15, 'Dependabot và push protection')}
+${slide('git-11', 15, 'Dependabot and push protection')}
 <p>A Next.js project pulls in hundreds of packages. When a vulnerability is published for one of them, the question is not whether you read the announcement — you did not — but whether something tells you. Dependabot is three separate features that are easy to confuse:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Dependabot alerts</span><span class="v">GitHub reads your manifest and lock files (the <em>dependency graph</em>), compares them with the GitHub Advisory Database, and raises an alert when a version you use is vulnerable. Works on any repository, public or private.</span></div>
@@ -1046,7 +1046,7 @@ ${DEMO_MOC_12}
 <li>I have 2FA and a passkey on my account, and I know which roles, Dependabot settings and secret protections a team repository needs.</li>
 </ul>
 <p><strong>Questions 11–20</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide('git-11', 17, 'Bảng tra nhanh Chương 11')}
+${slide('git-11', 17, 'Quick reference: Chapter 11')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 11 · Kiểm tra</span>

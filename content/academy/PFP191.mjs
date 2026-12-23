@@ -275,7 +275,7 @@ const l01 = { ...doc('pfp191-gioi-thieu',
 <p class="nhan">${NGUON}</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Subject code</span><span class="v">PFP191</span></div>
-  <div class="kv"><span class="k">Syllabus name</span><span class="v">Programming Fundamentals with Python_Cơ sở lập trình (với Python)</span></div>
+  <div class="kv"><span class="k">Syllabus name</span><span class="v">Programming Fundamentals with Python (Cơ sở lập trình với Python)</span></div>
   <div class="kv"><span class="k">Course name (English)</span><span class="v">Programming Fundamentals with Python</span></div>
   <div class="kv"><span class="k">Credits</span><span class="v">3</span></div>
   <div class="kv"><span class="k">Degree level</span><span class="v">Bachelor</span></div>

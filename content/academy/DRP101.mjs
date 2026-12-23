@@ -1043,27 +1043,28 @@ const c1quiz = quiz('drp101-quiz-1', 'Quiz — Chapter 1 (Unit 1, sessions 1-12)
 // ─────────────────────────────────────────────────────────────────────────
 const escAmp = (s) => s.replace(/&/g, '&amp;');
 const khung = (slug, titleEn, titleVi, desc, chuong, baiSo, buoi, clo, practice, trongSo, lamGiEn, lamGiVi, nopGiEn, nopGiVi) => {
+  const [buoiEn, buoiVi = buoiEn] = String(buoi).split('|||'); const [tinhEn, tinhVi = tinhEn] = practice.split('|||');
   const enHtml =
-    '<span class="eyebrow">DRP101 · Chapter ' + chuong + ' · Lesson ' + baiSo + ' · Session ' + buoi + ' · ' + clo + ' · Framework</span>' +
+    '<span class="eyebrow">DRP101 · Chapter ' + chuong + ' · Lesson ' + baiSo + ' · Session ' + buoiEn + ' · ' + clo + ' · Framework</span>' +
     '<h2>' + escAmp(titleEn) + '</h2>' +
     '<div class="note-ct"><strong>Web\'s own division:</strong> the raw FLM plan (0.5) only says "Practice" / "Evaluation and grading" for these sessions — the stage title above ("' + escAmp(titleEn) + '") is how THIS SITE groups them, not FLM\'s own wording.</div>' +
     '<ul>' +
-    '<li><strong>Session(s):</strong> ' + buoi + '.</li>' +
+    '<li><strong>Session(s):</strong> ' + buoiEn + '.</li>' +
     '<li><strong>CLO:</strong> ' + clo + '.</li>' +
-    '<li><strong>Counts toward:</strong> ' + practice + ' (' + trongSo + ' of the total grade, see 0.2).</li>' +
+    '<li><strong>Counts toward:</strong> ' + tinhEn + ' (' + trongSo + ' of the total grade, see 0.2).</li>' +
     '<li><strong>What to do:</strong> ' + lamGiEn + '</li>' +
     '<li><strong>What to submit:</strong> ' + nopGiEn + '</li>' +
     '<li><strong>Note:</strong> Framework only — full step-by-step lesson content is added later.</li>' +
     '</ul>' +
     '<p><em>Source: FLM &middot; Syllabus 13344 &middot; QD 932/QD-DHFPT dated 08/22/2025.</em></p>';
   const viHtml =
-    '<span class="eyebrow">DRP101 · Chương ' + chuong + ' · Bài ' + baiSo + ' · Buổi ' + buoi + ' · ' + clo + ' · Khung</span>' +
+    '<span class="eyebrow">DRP101 · Chương ' + chuong + ' · Bài ' + baiSo + ' · Buổi ' + buoiVi + ' · ' + clo + ' · Khung</span>' +
     '<h2>' + escAmp(titleVi) + '</h2>' +
     '<div class="note-ct"><strong>Cách chia của web:</strong> bảng gốc FLM (0.5) chỉ ghi "Practice" / "Evaluation and grading" cho các buổi này — tên giai đoạn ở trên ("' + escAmp(titleVi) + '") là cách TRANG WEB NÀY nhóm lại, không phải chữ của FLM.</div>' +
     '<ul>' +
-    '<li><strong>Buổi:</strong> ' + buoi + '.</li>' +
+    '<li><strong>Buổi:</strong> ' + buoiVi + '.</li>' +
     '<li><strong>CLO:</strong> ' + clo + '.</li>' +
-    '<li><strong>Tính vào:</strong> ' + practice + ' (' + trongSo + ' tổng điểm, xem 0.2).</li>' +
+    '<li><strong>Tính vào:</strong> ' + tinhVi + ' (' + trongSo + ' tổng điểm, xem 0.2).</li>' +
     '<li><strong>Làm gì:</strong> ' + lamGiVi + '</li>' +
     '<li><strong>Nộp gì:</strong> ' + nopGiVi + '</li>' +
     '<li><strong>Ghi chú:</strong> Khung — bài giảng đầy đủ từng bước sẽ bổ sung sau.</li>' +
@@ -1155,7 +1156,7 @@ const k61 = khung('drp101-6-1-progress-test', 'Progress Test — reviewing all 1
   'Theo đúng hình thức Progress Test yêu cầu — FLM không công bố thêm chi tiết ngoài "30 phút, tại lớp" và số câu hỏi bị gõ lỗi "25;".');
 
 const k62 = khung('drp101-6-2-portfolio-tong-ket', 'Portfolio & course wrap-up', 'Tổng kết môn & nộp Portfolio',
-  'Sau buổi 60, StudentTasks (⚠️ mâu thuẫn với "không thi cuối kỳ", xem 0.2/0.6). Khung.', 6, '6.2', 'sau buổi 60', '—', 'Portfolio (điều kiện StudentTasks)', '—',
+  'Sau buổi 60, StudentTasks (⚠️ mâu thuẫn với "không thi cuối kỳ", xem 0.2/0.6). Khung.', 6, '6.2', 'after 60|||sau buổi 60', '—', 'Portfolio (the StudentTasks condition)|||Portfolio (điều kiện StudentTasks)', '—',
   'FLM (verbatim, StudentTasks): "Complete course\'s Portfolio with full contents of exercises and submit to the teacher 1 day after the course." Gather all five graded drawings (practice 1-5) plus supporting sketches into one Portfolio.',
   'FLM (nguyên văn, StudentTasks): "Hoàn thành Portfolio môn học đủ nội dung các bài tập và nộp cho giảng viên 1 ngày sau khi kết thúc môn." Gom đủ 5 bài vẽ đã chấm (practice 1-5) cùng các phác thảo hỗ trợ vào một Portfolio.',
   'The complete Portfolio: all 5 graded drawings (Unit 1-5) plus supporting sketches, submitted within 1 day of the course ending.',

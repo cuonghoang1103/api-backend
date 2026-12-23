@@ -506,6 +506,216 @@ def save(name: str, result: Result) -> None:
 def load(name: str) -> Result:
     return json.loads(Path(f"runs/{name}.json").read_text(encoding="utf-8"))
 `;
+const CUTTING = `
+"""⟦Is a way of cutting good? The same questions, the same amount of text to read.|||Cách cắt này có tốt không? Cùng bộ câu hỏi, cùng lượng chữ được đọc.⟧"""
+
+from functools import cache
+from pathlib import Path
+
+from data import Question, passages, questions
+from embed import Embedder
+from measure import order
+from vector_cache import Cache
+
+# ⟦word pieces that we put into one prompt|||số mảnh chữ ta đưa vào một lời hỏi⟧
+BUDGET = 1500
+RECIPE = "e5-small@614241f|passage: |512"
+
+
+@cache
+def model() -> Embedder:
+    return Embedder()
+
+
+@cache
+def size(text: str) -> int:
+    return len(model().tokenizer.encode(text).ids)
+
+
+def documents() -> list[str]:
+    """⟦whole documents again, put together from the clean passages|||ghép lại thành tài liệu nguyên, từ các đoạn đã sạch⟧"""
+    result: dict[tuple[str, str], str] = {}
+    for p in passages():
+        key = p.source, p.valid_to
+        result[key] = result.get(key, "") + p.full + "\\n"
+    return list(result.values())
+
+
+def answers(text: str, question: Question) -> bool:
+    """⟦does this text contain the words that give the answer?|||đoạn này có chứa những chữ cho ra câu trả lời không?⟧"""
+    flat = " ".join(text.split())
+    return any(all(part in flat for part in parts) for parts in question.evidence)
+
+
+def fits(texts: list[str], budget: int = BUDGET) -> list[str]:
+    """⟦from the best to the worst, whatever still fits|||từ tốt nhất tới kém nhất, cái nào còn vừa thì lấy⟧"""
+    taken = []
+    for text in texts:
+        if size(text) <= budget:
+            taken.append(text)
+            budget -= size(text)
+    return taken
+
+
+def judge(name: str, chunks: list[str], kind: str = "normal") -> list[int | None]:
+    """⟦for each question: 1 if the answer gets into the prompt, otherwise None|||mỗi câu hỏi: 1 nếu đáp án vào được lời hỏi, không thì None⟧"""
+    Path("index").mkdir(exist_ok=True)
+    store = Cache("index/cache.db", RECIPE, model().passages)
+    vectors, asked = store.get(chunks), questions(kind)
+    result: list[int | None] = []
+    for q in asked:
+        near = order(vectors @ model().questions([q.text])[0])
+        prompt = fits([chunks[i] for i in near[:100]])
+        result.append(1 if any(answers(text, q) for text in prompt) else None)
+    whole = sum(any(answers(text, q) for text in chunks) for q in asked)
+    average = sum(map(size, chunks)) / len(chunks)
+    print(
+        f"{name:<24}{len(chunks):>5} chunks of {average:>5.0f}   whole answers:"
+        f" {whole}/{len(asked)}   in the prompt: {result.count(1)}/{len(asked)}"
+    )
+    return result
+`;
+const CUT = `
+"""⟦Cuts a text into chunks of nearly equal size, with some overlap.|||Cắt chữ thành các đoạn gần bằng nhau, có chồng lấn.⟧"""
+
+import re
+
+from cutting import size
+
+
+def fixed(text: str, most: int, overlap: int = 0) -> list[str]:
+    words = [
+        (m.start(), m.end(), size(m[0]) - 2) for m in re.finditer(r"\\S+", text)
+    ]
+    chunks, start = [], 0
+    while start < len(words):
+        end, used = start, 0
+        while end < len(words) and (end == start or used + words[end][2] <= most):
+            used += words[end][2]
+            end += 1
+        chunks.append(text[words[start][0] : words[end - 1][1]])
+        if end == len(words):
+            break
+        # ⟦go back a few words, so that the next chunk repeats them|||lùi lại vài từ, để đoạn sau lặp lại chúng⟧
+        back, repeated = end, 0
+        while back > start + 1 and repeated + words[back - 1][2] <= overlap:
+            back -= 1
+            repeated += words[back][2]
+        start = back
+    return chunks
+`;
+const STRUCTURE = `
+"""⟦Cuts where the document itself has borders.|||Cắt ở chỗ tài liệu vốn đã có ranh giới.⟧"""
+
+import re
+
+from cutting import size
+
+ITEM = re.compile(r"\\d+[a-zđ]?\\. ")
+
+
+def items(text: str) -> list[str]:
+    """⟦the numbered items of an article; a), b) and tables stay with theirs|||các khoản của một điều; điểm a), b) và bảng đi cùng khoản của nó⟧"""
+    result: list[str] = []
+    for line in text.split("\\n"):
+        if ITEM.match(line) or not result:
+            result.append(line)
+        else:
+            result[-1] += "\\n" + line
+    return result
+
+
+def pieces(title: str, text: str, most: int = 300) -> list[str]:
+    """⟦the article as a whole, or if it is long some items at a time, with the title|||cả điều; dài quá thì vài khoản một, kèm tên điều⟧"""
+    if size(f"{title}\\n{text}") <= most:
+        return [f"{title}\\n{text}"]
+    result: list[str] = []
+    for item in items(text):
+        if result and size(f"{result[-1]}\\n{item}") <= most:
+            result[-1] += "\\n" + item
+        else:
+            result.append(f"{title}\\n{item}")
+    return result
+`;
+const FILTERS = `
+"""⟦Which passages may be used at all, for this day and this person?|||Vào ngày này, với người này, được dùng những đoạn nào?⟧"""
+
+from data import Passage
+
+
+def allowed(p: Passage, as_of: str, role: str) -> bool:
+    in_force = p.valid_from <= as_of and (not p.valid_to or as_of <= p.valid_to)
+    may_read = p.access in ("moi-nguoi", role)
+    return in_force and may_read and p.binding
+`;
+const READ_PDF = `
+"""⟦From the PDF of the gazette to clean articles.|||Từ tệp PDF của Công báo tới các điều luật sạch.⟧"""
+
+import re
+from pathlib import Path
+
+from pypdf import PdfReader
+
+LAW = Path("data/law/bo-luat-lao-dong-cong-bao-131.pdf")
+HEADER = re.compile(r"^\\s*(\\d+\\s+)?CÔNG BÁO/Số \\d+/Ngày [\\d-]+(\\s+\\d+)?\\s*")
+# ⟦a line that starts with the number of a footnote and then with one of its phrases|||dòng mở đầu bằng số chú thích rồi tới một trong các câu quen⟧
+FOOTNOTE = re.compile(
+    r"\\s*\\d ?\\d? ?((Khoản|Điểm|Điều|Mục) này được|Luật .+ có căn cứ|Điều \\d+ của Luật)"
+)
+ARTICLE = re.compile(r"(?m)^\\s*Điều (\\d+)\\.\\s")
+CHAPTER = re.compile(r"(?m)^\\s*(?:Chương [IVXL]+|Mục \\d+)\\s")
+NEW_ITEM = re.compile(r"(\\d+[a-zđ]?\\.|[a-zđ]\\))\\s")
+
+
+def pages(path: Path = LAW) -> list[str]:
+    return [page.extract_text() or "" for page in PdfReader(path).pages]
+
+
+def without_header(page: str) -> str:
+    return HEADER.sub("", page)
+
+
+def without_footnotes(page: str) -> str:
+    lines = page.split("\\n")
+    for number, line in enumerate(lines):
+        if FOOTNOTE.match(line):
+            return "\\n".join(lines[:number])
+    return page
+
+
+def without_marks(line: str) -> str:
+    """⟦1.44 Lao động … -> 1. Lao động …   and   a)22Thành lập -> a) Thành lập|||1.44 Lao động … -> 1. Lao động …   và   a)22Thành lập -> a) Thành lập⟧"""
+    line = re.sub(r"^(\\d+[a-zđ]?)\\.\\d{1,2}\\s", r"\\1. ", line)
+    return re.sub(r"^([a-zđ]\\))\\d{1,2}", r"\\1 ", line)
+
+
+def joined(text: str) -> str:
+    """⟦The lines of the paper disappear, the items of the law stay.|||Bỏ chỗ xuống dòng của trang giấy, giữ các khoản của luật.⟧"""
+    result: list[str] = []
+    for line in map(str.strip, text.split("\\n")):
+        line = without_marks(line)
+        if not line:
+            continue
+        after_title = len(result) == 1 and line[0].isupper()
+        if NEW_ITEM.match(line) or not result or after_title:
+            result.append(line)
+        else:
+            result[-1] += " " + line
+    return re.sub(r"[ \\t]+", " ", "\\n".join(result))
+
+
+def articles(text: str) -> dict[int, str]:
+    """⟦number -> title and text; only the first article with each number|||số điều -> tên và chữ của điều⟧"""
+    found = list(ARTICLE.finditer(text))
+    ends = [x.start() for x in found[1:]] + [len(text)]
+    result: dict[int, str] = {}
+    for match, end in zip(found, ends, strict=True):
+        body = CHAPTER.split(text[match.end() : end])[0]
+        # ⟦law 219 quotes articles of other laws; only the next number counts|||Điều 219 chép lại điều của luật khác; chỉ nhận số kế tiếp⟧
+        if int(match[1]) == len(result) + 1:
+            result[int(match[1])] = joined(body)
+    return result
+`;
 export const PROJECT = `
 [project]
 name = "hoi-sao-mai"
@@ -539,4 +749,9 @@ export default {
   'experiment.py': { bai: '1.1', ma: EXPERIMENT },
   'vector_cache.py': { bai: '1.4', ma: CACHE },
   'runs.py': { bai: '1.5', ma: RUNS },
+  'cutting.py': { bai: '2.1', ma: CUTTING },
+  'cut.py': { bai: '2.2', ma: CUT },
+  'structure.py': { bai: '2.3', ma: STRUCTURE },
+  'filters.py': { bai: '2.4', ma: FILTERS },
+  'read_pdf.py': { bai: '2.5', ma: READ_PDF },
 };

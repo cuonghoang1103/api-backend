@@ -53,7 +53,7 @@ def chay_tep(v):
     shutil.copytree(os.path.join(BO, "data"), os.path.join(GOC, "data"))
     os.symlink(os.path.join(BO, "model"), os.path.join(GOC, "model"))
     shutil.copy(os.path.join(BO, "pyproject.toml"), GOC)
-    if "index.py" in v["tep"]:                       # chỉ mục đã dựng sẵn (python index.py trong RAG_BO), để mỗi khối khỏi chờ nửa phút
+    if "index.py" in v["tep"] or "cutting.py" in v["tep"]:                       # chỉ mục đã dựng sẵn (python index.py trong RAG_BO), để mỗi khối khỏi chờ nửa phút
         shutil.copytree(os.path.join(BO, "index"), os.path.join(GOC, "index"))
     for ten, nd in v["tep"].items():
         os.makedirs(os.path.dirname(os.path.join(GOC, ten)) or GOC, exist_ok=True)
@@ -100,6 +100,8 @@ def chay_tep(v):
                 t = "…\n" + "\n".join(t.split("\n")[-giu:])
             if t:
                 ra.append(t)
+    if "cutting.py" in v["tep"]:                     # giữ bộ nhớ đệm vector cho lần chạy sau; vector chỉ phụ thuộc chữ và mô hình nên kết quả không đổi
+        shutil.copy(os.path.join(GOC, "index", "cache.db"), os.path.join(BO, "index"))
     return sach("\n".join(ra))
 
 

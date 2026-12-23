@@ -24,3 +24,12 @@ test('chọn tiếng trả lời: nút > câu hỏi > ngôn ngữ web > tiếng 
   assert.equal(laKhoaNgoaiNgu('JPD113', null) && laKhoaNgoaiNgu('ENW492c', null) && laKhoaNgoaiNgu(null, 'tieng-anh-ky-thuat-di-lam'), true);
   assert.equal(laKhoaNgoaiNgu('FER202', 'front-end-web-development-with-react') || laKhoaNgoaiNgu(null, 'redis') || laKhoaNgoaiNgu('CSI106', null), false);
 });
+
+test('câu dài bất thường không làm đứng tiến trình (REDOSNGONNGU2312)', () => {
+  for (const xau of ['a' + '.'.repeat(300_000) + 'b', 'a' + "'".repeat(300_000) + '_', '`'.repeat(300_000), '<'.repeat(300_000), '"'.repeat(300_000)]) {
+    const t = performance.now(); ngonNguCauHoi(xau); const ms = performance.now() - t;
+    assert.ok(ms < 200, `${JSON.stringify(xau.slice(0, 3))}: ${ms.toFixed(0)} ms`);
+  }
+  assert.equal(ngonNguCauHoi('What is the difference between these two...'), 'en');
+  assert.equal(ngonNguCauHoi("giải thích cho mình câu này nhé..."), 'vi');
+});

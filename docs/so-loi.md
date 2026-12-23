@@ -4673,3 +4673,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `src/services/exam/khoaBinhLuan.ts`: có lượt thi chưa nộp, còn trong hạn (cộng 90 giây máy chủ vẫn nhận bài), chứa câu đó thì trả mảng rỗng + `dangThi` + số bình luận; xét cả đề mô phỏng trộn câu. Lượt cùng CuongMini và mô phỏng kiểu luyện không khoá. Code Lab dùng chung luật ở `courseTutor.luu.ts`.
 - **Ảnh hưởng:** không migration. App bản cũ nhận mảng rỗng, hiện "chưa có bình luận".
 - **Bài học:** ẩn ở giao diện không phải là khoá; xét lượt thi theo hạn, vì lượt bỏ dở giữ trạng thái IN_PROGRESS mãi.
+
+## 23/12/2026 — Câu hỏi rất dài làm đứng tiến trình máy chủ (REDOSNGONNGU2312)
+- **Triệu chứng:** gửi gia sư một câu dài toàn dấu chấm thì Node bận nhiều giây, mọi yêu cầu khác phải chờ.
+- **Nguyên nhân:** `src/utils/ngonNguCauHoi.ts` dùng `/[.']+$/` trên từng chữ, thời gian tăng theo bình phương độ dài; chốt độ dài câu hỏi lại nằm SAU bước đoán tiếng.
+- **Cách sửa:** chỉ xét 2.000 ký tự đầu, bỏ dấu ở cuối bằng vòng lặp; test đo thời gian với chuỗi 300.000 ký tự.
+- **Ảnh hưởng:** mọi lượt hỏi gia sư bài học; chưa thấy sự cố thật.
+- **Bài học:** chữ do client gửi phải bị cắt trần TRƯỚC regex đầu tiên. Regex dạng `[x]+$` trên chữ dài là bẫy.

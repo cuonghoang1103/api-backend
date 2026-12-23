@@ -10,13 +10,22 @@ const TU_ANH = new Set(('the is are was were what why how when where which who d
 const TU_VIET = new Set(('la gi khong sao nhu nao cho em minh bai cau giai thich vi tai duoc cua va voi trong nay toi ban lam hoi dap dung sai'
   + ' cai nhung neu thi khi nhe nha ah a voi gium giup hieu chua roi hay luon tra loi viet dich').split(' '));
 
+/** Đoán tiếng chỉ cần phần đầu câu; cắt TRƯỚC mọi regex để thời gian chạy không phụ thuộc độ dài client gửi (REDOSNGONNGU2312). */
+const TRAN_XET = 2000;
+/** Bỏ dấu `.` và `'` ở cuối. Vòng lặp thay cho /[.']+$/ vì regex đó tốn thời gian theo BÌNH PHƯƠNG độ dài. */
+function boDuoi(w: string): string {
+  let n = w.length;
+  while (n > 0 && (w[n - 1] === '.' || w[n - 1] === "'")) n--;
+  return w.slice(0, n);
+}
+
 export function ngonNguCauHoi(cau: string): 'vi' | 'en' | null {
-  const t = String(cau ?? '')
+  const t = String(cau ?? '').slice(0, TRAN_XET)
     .replace(/```[\s\S]*?(```|$)/g, ' ').replace(/`[^`]*`/g, ' ')       // mã
     .replace(/["“”«»][^"“”«»]{1,200}["“”«»]/g, ' ')                     // chữ trích của người khác
     .replace(/https?:\/\/\S+/g, ' ').replace(/<[^>]{1,200}>/g, ' ');
   // Định danh (useEffect, user_id, a.b) không thuộc tiếng nào.
-  const tu = (t.match(/[\p{L}\p{M}_$][\p{L}\p{M}\p{N}_$.']*/gu) ?? []).map((w) => w.replace(/[.']+$/, ''))
+  const tu = (t.match(/[\p{L}\p{M}_$][\p{L}\p{M}\p{N}_$.']*/gu) ?? []).map(boDuoi)
     .filter((w) => w && !/[_$.]/.test(w) && !/[a-z][A-Z]/.test(w));
   if (!tu.length) return null;
   const dau = tu.filter((w) => CO_DAU.test(w)).length;

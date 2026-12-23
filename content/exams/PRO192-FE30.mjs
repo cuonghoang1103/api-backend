@@ -791,7 +791,8 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>SortByAge.compare returns o1.getAge() - o2.getAge(). That is negative when o1 is younger, so it orders the list ASCENDING by age. With ages A=25, B=20, C=22 the ascending order is 20, 22, 25, i.e. B, C, A - option B. (Option D is the exact reverse, which is what you would get from o2.getAge() - o1.getAge(); options A and C are not sorted by age at all.)</p></div><div class=\"ml-vi\"><p>SortByAge.compare trả về o1.getAge() - o2.getAge(). Giá trị này âm khi o1 trẻ hơn, nên danh sách được sắp TĂNG DẦN theo tuổi. Với A=25, B=20, C=22 thì thứ tự tăng dần là 20, 22, 25, tức B, C, A — phương án B. (Phương án D là thứ tự ngược lại, ứng với o2.getAge() - o1.getAge(); còn A và C thì không sắp theo tuổi.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>SortByAge.compare returns o1.getAge() - o2.getAge(). That is negative when o1 is younger, so it orders the list ASCENDING by age. With ages A=25, B=20, C=22 the ascending order is 20, 22, 25, i.e. B, C, A - option B. (Option D is the exact reverse, which is what you would get from o2.getAge() - o1.getAge(); options A and C are not sorted by age at all.)</p></div><div class=\"ml-vi\"><p>SortByAge.compare trả về o1.getAge() - o2.getAge(). Giá trị này âm khi o1 trẻ hơn, nên danh sách được sắp TĂNG DẦN theo tuổi. Với A=25, B=20, C=22 thì thứ tự tăng dần là 20, 22, 25, tức B, C, A — phương án B. (Phương án D là thứ tự ngược lại, ứng với o2.getAge() - o1.getAge(); còn A và C thì không sắp theo tuổi.)</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

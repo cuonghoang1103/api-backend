@@ -117,26 +117,26 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.4,
-          "prompt": "<div class=\"ml-en\"><p>What is NOT true about the leader-member exchange theory?<br/>A. It focuses attention on consequences associated with the leadership proce...<br/>B. It views leadership as consisting of a number of dyadic relationships linkin...<br/>C. Low-quality exchange relationships tend to be associated with lower levels of performance, commitment, and satisfaction.<br/>D. The quality of the relationship is reflected by the degree of success in task...</p></div><div class=\"ml-vi\"><p>Điều nào KHÔNG ĐÚNG về thuyết trao đổi lãnh đạo-thành viên (leader-member exchange theory - LMX)?<br/>A. Nó tập trung vào những hệ quả liên quan đến quá trình lãnh đạo...<br/>B. Nó xem lãnh đạo là một chuỗi các mối quan hệ song phương (dyadic) liên kết...<br/>C. Các mối quan hệ trao đổi chất lượng thấp thường đi kèm với hiệu suất, sự cam kết và sự hài lòng thấp hơn.<br/>D. Chất lượng của mối quan hệ được phản ánh qua mức độ thành công trong công việc...</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>What is NOT true about the leader-member exchange theory?</p></div><div class=\"ml-vi\"><p>Điều nào KHÔNG ĐÚNG về thuyết trao đổi lãnh đạo-thành viên (leader-member exchange theory - LMX)?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SSG104/FE22/q5.png",
           "options": [
             {
-              "text": "It focuses attention on consequences associated with the leadership process...|||Nó tập trung vào những hệ quả liên quan đến quá trình lãnh đạo..."
+              "text": "It focuses attention on consequences associated with the leadership proce[…]|||Nó tập trung vào những hệ quả liên quan đến quá trình lãnh đạo […]"
             },
             {
-              "text": "It views leadership as consisting of a number of dyadic relationships linking leader and followers...|||Nó xem lãnh đạo là một chuỗi các mối quan hệ song phương liên kết lãnh đạo và cấp dưới..."
+              "text": "It views leadership as consisting of a number of dyadic relationships linkin[…]|||Nó xem lãnh đạo là một chuỗi các mối quan hệ song phương liên kết lãnh đạo và cấp dưới […]"
             },
             {
               "text": "Low-quality exchange relationships tend to be associated with lower levels of performance, commitment, and satisfaction.|||Các mối quan hệ trao đổi chất lượng thấp thường đi kèm với hiệu suất, cam kết và hài lòng thấp hơn."
             },
             {
-              "text": "The quality of the relationship is reflected by the degree of success in task...|||Chất lượng mối quan hệ được phản ánh qua mức độ thành công trong công việc..."
+              "text": "The quality of the relationship is reflected by the degree of success in task […]|||Chất lượng mối quan hệ được phản ánh qua mức độ thành công trong công việc […]"
             }
           ],
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>LMX theory is fundamentally about dyadic leader-follower relationships (in-group/out-group), and low-quality exchanges are indeed linked to lower performance, commitment and satisfaction — both true. Relationship quality is primarily defined by trust, respect and mutual obligation established early on, not simply &#39;success in a task&#39;, making option D the most likely inaccurate statement. Right edge of the image is cut off for all options (source-scrape limitation), so this is a best-effort call.</p></div><div class=\"ml-vi\"><p>Thuyết LMX tập trung vào các mối quan hệ song phương lãnh đạo-cấp dưới (nhóm trong/nhóm ngoài), và quan hệ trao đổi chất lượng thấp thực sự gắn với hiệu suất, cam kết, hài lòng thấp hơn - cả hai đều đúng. Chất lượng mối quan hệ chủ yếu được xác định qua sự tin tưởng, tôn trọng, nghĩa vụ qua lại hình thành từ sớm, chứ không chỉ đơn thuần là &#39;thành công trong công việc&#39;, nên phương án D nhiều khả năng là câu sai. Các phương án đều bị cắt chữ ở lề phải (giới hạn của nguồn ảnh), nên đây là suy luận tốt nhất có thể.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>LMX theory is fundamentally about dyadic leader-follower relationships (in-group/out-group), and low-quality exchanges are indeed linked to lower performance, commitment and satisfaction — both true. Relationship quality is primarily defined by trust, respect and mutual obligation established early on, not simply &#39;success in a task&#39;, making option D the most likely inaccurate statement.</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Thuyết LMX tập trung vào các mối quan hệ song phương lãnh đạo-cấp dưới (nhóm trong/nhóm ngoài), và quan hệ trao đổi chất lượng thấp thực sự gắn với hiệu suất, cam kết, hài lòng thấp hơn - cả hai đều đúng. Chất lượng mối quan hệ chủ yếu được xác định qua sự tin tưởng, tôn trọng, nghĩa vụ qua lại hình thành từ sớm, chứ không chỉ đơn thuần là &#39;thành công trong công việc&#39;, nên phương án D nhiều khả năng là câu sai.</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",

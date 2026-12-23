@@ -795,7 +795,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>How we can understand about this statement:<br/>&quot;All aggregate functions are deterministic&quot;?</p></div><div class=\"ml-vi\"><p>Có thể hiểu phát biểu sau như thế nào:<br/>&quot;All aggregate functions are deterministic&quot; (mọi hàm tổng hợp đều xác định - deterministic)?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>How we can understand about this statement:<br/>&quot;All aggregate functions are deterministic&quot;?</p></div><div class=\"ml-vi\"><p>Nên hiểu phát biểu sau như thế nào:<br/>&quot;Mọi hàm tổng hợp (aggregate function) đều có tính xác định (deterministic)&quot;?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D21/q34.png",
           "options": [
             {
@@ -808,13 +808,13 @@ export default {
               "text": "This means aggregate functions return the same value any time they are called by using any set of input values|||Nghĩa là hàm tổng hợp trả về cùng một giá trị mỗi lần được gọi với BẤT KỲ tập giá trị đầu vào nào"
             },
             {
-              "text": "None of the others|||Không đáp án nào ở trên"
+              "text": "None of the others|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Deterministic&quot; in SQL Server documentation means: a function always returns the same result any time it is called with a specific/identical set of input values. So the underlying concept requires &quot;return the same value ... given the same input values&quot;, ruling out option B (which claims different values, the opposite of deterministic). </p></div><div class=\"ml-vi\"><p>&quot;Deterministic&quot; trong tài liệu SQL Server nghĩa là: một hàm luôn trả về cùng một kết quả mỗi khi được gọi với một tập giá trị đầu vào cụ thể/giống nhau. Vậy khái niệm cốt lõi đòi hỏi &quot;trả về cùng giá trị ... với cùng giá trị đầu vào&quot;, loại bỏ đáp án B (khẳng định giá trị khác nhau, ngược với deterministic). Phần chữ cuối câu phân biệt đáp án A và C bị cắt ở mép phải ảnh chụp màn hình gốc ở cả hai trường hợp, nên không thể khôi phục chính xác sự khác biệt câu chữ giữa chúng; đáp án A được chọn vì gần nhất với cách diễn đạt chuẩn trong tài liệu (&quot;một tập giá trị đầu vào cụ thể&quot;), nhưng nên xem đây là suy luận tốt nhất có thể chứ chưa chắc chắn tuyệt đối.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;Deterministic&quot; for a function means: given the SAME specific set of input values, it always returns the SAME result, every time it&#39;s called (this matches the standard definition used e.g. by SQL Server for deterministic functions). Option B describes non-determinism (the opposite). Option C is nonsensical — a function returning the identical value for ANY/every different set of inputs would be a constant function, not what &quot;deterministic&quot; means.</p><p>The picture of this question is cut off. The missing text comes from paper D23, question 44, which is the same question.</p></div><div class=\"ml-vi\"><p>&quot;Deterministic&quot; (tính xác định) đối với một hàm nghĩa là: với CÙNG một tập giá trị đầu vào cụ thể, nó luôn trả về CÙNG một kết quả, mỗi lần được gọi (khớp với định nghĩa chuẩn, ví dụ SQL Server dùng cho hàm deterministic). Đáp án B mô tả tính KHÔNG xác định (ngược lại). Đáp án C vô lý — một hàm trả về cùng giá trị với BẤT KỲ/mọi tập đầu vào khác nhau sẽ là một hàm hằng số, không phải ý nghĩa của &quot;deterministic&quot;.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D23, câu 44, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

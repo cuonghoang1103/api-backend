@@ -1114,7 +1114,8 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Since rotation preserves area, area$(T(u),T(v))=$ area$(u,v)=|u_1v_2-u_2v_1|=4|u_1|$ (as $v=(0,4)$). Assuming a typical $u=(3,\\cdot)$ (the exact $u$ is missing from the image), this gives $12$, matching option A.</p></div><div class=\"ml-vi\"><p>Vì phép quay bảo toàn diện tích, diện tích$(T(u),T(v))=$ diện tích$(u,v)=|u_1v_2-u_2v_1|=4|u_1|$ (do $v=(0,4)$). Giả sử $u=(3,\\cdot)$ dạng thường gặp (giá trị $u$ chính xác bị thiếu trong ảnh), kết quả là $12$, khớp đáp án A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Since rotation preserves area, area$(T(u),T(v))=$ area$(u,v)=|u_1v_2-u_2v_1|=4|u_1|$ (as $v=(0,4)$). Assuming a typical $u=(3,\\cdot)$ (the exact $u$ is missing from the image), this gives $12$, matching option A.</p></div><div class=\"ml-vi\"><p>Vì phép quay bảo toàn diện tích, diện tích$(T(u),T(v))=$ diện tích$(u,v)=|u_1v_2-u_2v_1|=4|u_1|$ (do $v=(0,4)$). Giả sử $u=(3,\\cdot)$ dạng thường gặp (giá trị $u$ chính xác bị thiếu trong ảnh), kết quả là $12$, khớp đáp án A.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -1249,7 +1250,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The line must pass through $P(2,-1,3)$ (ruling out C and D, which use a different point) with direction equal to the plane&#39;s normal vector. Without the plane equation visible, the normal cannot be confirmed with certainty; option A is chosen as the best guess.</p></div><div class=\"ml-vi\"><p>Đường thẳng phải đi qua $P(2,-1,3)$ (loại C và D vì dùng điểm khác) với vectơ chỉ phương chính là pháp vectơ của mặt phẳng. Do không thấy phương trình mặt phẳng, không thể xác nhận chắc chắn pháp vectơ; chọn đáp án A là phỏng đoán hợp lý nhất.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The plane $2x+y=1$ has normal vector $(2,1,0)$. A line perpendicular to the plane has direction $(2,1,0)$, giving $(x,y,z)=(2,-1,3)+t(2,1,0)$.</p><p>The picture of this question is cut off. The missing text comes from paper D37, question 35, which is the same question.</p></div><div class=\"ml-vi\"><p>Mặt phẳng $2x+y=1$ có vectơ pháp tuyến $(2,1,0)$. Đường thẳng vuông góc với mặt phẳng có phương $(2,1,0)$, cho $(x,y,z)=(2,-1,3)+t(2,1,0)$.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D37, câu 35, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -106,7 +106,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The socialist revolution has multiple contents (political, economic, ideological-cultural), but in essence it is first and foremost a POLITICAL revolution — the working class and laboring people must seize state power and establish a new type of state before economic, cultural, and ideological transformation can proceed. The question stem appears truncated/ambiguous, so confidence is medium.</p></div><div class=\"ml-vi\"><p>Cách mạng xã hội chủ nghĩa bao gồm nhiều nội dung (chính trị, kinh tế, tư tưởng - văn hóa), nhưng trước hết và về thực chất đó là cuộc cách mạng CHÍNH TRỊ — giai cấp công nhân và nhân dân lao động phải giành lấy chính quyền, thiết lập nhà nước kiểu mới thì mới có thể tiến hành cải tạo kinh tế, văn hóa, tư tưởng. Câu hỏi bị cắt ngắn/mơ hồ nên độ tin cậy ở mức trung bình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The socialist revolution has multiple contents (political, economic, ideological-cultural), but in essence it is first and foremost a POLITICAL revolution — the working class and laboring people must seize state power and establish a new type of state before economic, cultural, and ideological transformation can proceed.</p></div><div class=\"ml-vi\"><p>Cách mạng xã hội chủ nghĩa bao gồm nhiều nội dung (chính trị, kinh tế, tư tưởng - văn hóa), nhưng trước hết và về thực chất đó là cuộc cách mạng CHÍNH TRỊ — giai cấp công nhân và nhân dân lao động phải giành lấy chính quyền, thiết lập nhà nước kiểu mới thì mới có thể tiến hành cải tạo kinh tế, văn hóa, tư tưởng.</p></div>"
         },
         {
           "kind": "MCQ",

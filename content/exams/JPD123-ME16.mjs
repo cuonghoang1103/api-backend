@@ -405,7 +405,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2439,
-          "prompt": "<div class=\"ml-en\"><p>Read the following passage and choose the best answer, from a, b, c, d.</p><p>たけしさんのしゅみはサッカーをみることです。まいにち、サッカーをみています。ともだちとサッカーをみています。とてもおもしろいです。とくに日本のサッカーせんしゅがすきです。日本のゆうめいなせんしゅはたなかです。たけしさんはスポーツがあまりじょうずじゃありませんが、サッカーがだいすきです。ときどき、こうえんで…（原文はこの先で画面の端で切れており、続きは読み取れません。せんしゅ：tuyển thủ）</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất</p><p>たけしさんのしゅみはサッカーをみることです。まいにち、サッカーをみています。ともだちとサッカーをみています。とてもおもしろいです。とくに日本のサッカーせんしゅがすきです。日本のゆうめいなせんしゅはたなかです。たけしさんはスポーツがあまりじょうずじゃありませんが、サッカーがだいすきです。ときどき、こうえんで…（原文はこの先で画面の端で切れており、続きは読み取れません。せんしゅ：tuyển thủ）</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the following passage and choose the best answer, from a, b, c, d.</p><p>たけしさんのしゅみはサッカーをみることです。まいにち、サッカーをみています。ともだちとサッカーをみています。とてもおもしろいです。とくに日本のサッカーせんしゅがすきです。日本のゆうめいなせんしゅはたなかです。たけしさんはスポーツがあまりじょうずじゃありませんが、サッカーがだいすきです。ときどき、こうえんで[…]<br/>せんしゅ：tuyển thủ</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất</p><p>たけしさんのしゅみはサッカーをみることです。まいにち、サッカーをみています。ともだちとサッカーをみています。とてもおもしろいです。とくに日本のサッカーせんしゅがすきです。日本のゆうめいなせんしゅはたなかです。たけしさんはスポーツがあまりじょうずじゃありませんが、サッカーがだいすきです。ときどき、こうえんで[…]<br/>せんしゅ：tuyển thủ</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME16/q17.png",
           "options": [
             {
@@ -424,7 +424,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The passage states たけしさんはスポーツがあまりじょうずじゃありませんが、サッカーがだいすきです (&quot;Takeshi isn&#39;t very good at sports, but loves soccer&quot;). あまりじょうずじゃない matches option A (&quot;bad at sports&quot;). B and C contradict だいすき (&quot;loves it&quot;); D contradicts あまりじょうずじゃない. </p></div><div class=\"ml-vi\"><p>Đoạn văn viết たけしさんはスポーツがあまりじょうずじゃありませんが、サッカーがだいすきです (&quot;Takeshi không giỏi thể thao lắm, nhưng rất thích bóng đá&quot;). あまりじょうずじゃない khớp với đáp án A (&quot;không giỏi thể thao&quot;). B và C mâu thuẫn với だいすき (&quot;rất thích&quot;); D mâu thuẫn với あまりじょうずじゃない. </p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The passage states たけしさんはスポーツがあまりじょうずじゃありませんが、サッカーがだいすきです (&quot;Takeshi isn&#39;t very good at sports, but loves soccer&quot;). あまりじょうずじゃない matches option A (&quot;bad at sports&quot;). B and C contradict だいすき (&quot;loves it&quot;); D contradicts あまりじょうずじゃない. </p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Đoạn văn viết たけしさんはスポーツがあまりじょうずじゃありませんが、サッカーがだいすきです (&quot;Takeshi không giỏi thể thao lắm, nhưng rất thích bóng đá&quot;). あまりじょうずじゃない khớp với đáp án A (&quot;không giỏi thể thao&quot;). B và C mâu thuẫn với だいすき (&quot;rất thích&quot;); D mâu thuẫn với あまりじょうずじゃない. </p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",

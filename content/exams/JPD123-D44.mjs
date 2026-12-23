@@ -1053,7 +1053,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2174,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage and answer the question below:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…]。それから、おんせんに はいりました。おんせんは すこし あつかったです。きもちが よかったです。</p><p>Question 1: やまの けしきは どうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và trả lời câu hỏi dưới đây:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…]。それから、おんせんに はいりました。おんせんは すこし あつかったです。きもちが よかったです。</p><p>Câu hỏi 1: やまの けしきは どうでしたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage and answer the question below:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが ありますから、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べました。それから、おんせんに はいりました。おんせんは すこし あつかったですが、きもちが よかったです。</p><p>Question 1: やまの けしきは どうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và trả lời câu hỏi dưới đây:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが ありますから、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べました。それから、おんせんに はいりました。おんせんは すこし あつかったですが、きもちが よかったです。</p><p>Câu hỏi 1: やまの けしきは どうでしたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D44/q44.png",
           "options": [
             {
@@ -1072,12 +1072,12 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The passage explicitly states 「やまの けしきは とても きれいでした」(&quot;the mountain scenery was very beautiful&quot;), directly matching option C.</p></div><div class=\"ml-vi\"><p>Đoạn văn ghi rõ 「やまの けしきは とても きれいでした」(&quot;cảnh núi rất đẹp&quot;), khớp trực tiếp với đáp án C.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The passage explicitly states 「やまの けしきは とても きれいでした」(&quot;the mountain scenery was very beautiful&quot;), directly matching option C.</p><p>The picture of this question is cut off. The missing text comes from paper D17, question 45, which is the same question.</p></div><div class=\"ml-vi\"><p>Đoạn văn ghi rõ 「やまの けしきは とても きれいでした」(&quot;cảnh núi rất đẹp&quot;), khớp trực tiếp với đáp án C.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D17, câu 45, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
           "points": 0.2174,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage and answer the question below:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…]。それから、おんせんに はいりました。おんせんは すこし あつかったです。きもちが よかったです。</p><p>Question 2: Choose the appropriate word for blank ②.</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và trả lời câu hỏi dưới đây:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…]。それから、おんせんに はいりました。おんせんは すこし あつかったです。きもちが よかったです。</p><p>Câu hỏi 2: Chọn từ thích hợp điền vào chỗ trống ②.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage and answer the question below:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが ありますから、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べました。それから、おんせんに はいりました。おんせんは すこし あつかったですが、きもちが よかったです。</p><p>Question 2: Choose the appropriate word for blank ②.</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và trả lời câu hỏi dưới đây:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが ありますから、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べました。それから、おんせんに はいりました。おんせんは すこし あつかったですが、きもちが よかったです。</p><p>Câu hỏi 2: Chọn từ thích hợp điền vào chỗ trống ②.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D44/q44.png",
           "options": [
             {
@@ -1096,12 +1096,12 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>写真を撮る (&quot;to take a photo&quot;) — とりました is the standard verb, matching &quot;[I] also took photos of the mountain&quot;.</p></div><div class=\"ml-vi\"><p>写真を撮る (&quot;chụp ảnh&quot;) — とりました là động từ chuẩn, khớp với &quot;[tôi] cũng chụp ảnh núi&quot;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>写真を撮る (&quot;to take a photo&quot;) — とりました is the standard verb, matching &quot;[I] also took photos of the mountain&quot;.</p><p>The picture of this question is cut off. The missing text comes from paper D17, question 45, which is the same question.</p></div><div class=\"ml-vi\"><p>写真を撮る (&quot;chụp ảnh&quot;) — とりました là động từ chuẩn, khớp với &quot;[tôi] cũng chụp ảnh núi&quot;.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D17, câu 45, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
           "points": 0.2174,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage and answer the question below:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…]。それから、おんせんに はいりました。おんせんは すこし あつかったです。きもちが よかったです。</p><p>Question 3: Choose the appropriate word for blank ①.</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và trả lời câu hỏi dưới đây:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…]。それから、おんせんに はいりました。おんせんは すこし あつかったです。きもちが よかったです。</p><p>Câu hỏi 3: Chọn từ thích hợp điền vào chỗ trống ①.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage and answer the question below:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが ありますから、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べました。それから、おんせんに はいりました。おんせんは すこし あつかったですが、きもちが よかったです。</p><p>Question 3: Choose the appropriate word for blank ①.</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và trả lời câu hỏi dưới đây:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが ありますから、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べました。それから、おんせんに はいりました。おんせんは すこし あつかったですが、きもちが よかったです。</p><p>Câu hỏi 3: Chọn từ thích hợp điền vào chỗ trống ①.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D44/q44.png",
           "options": [
             {
@@ -1120,7 +1120,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>山に登る (&quot;to climb a mountain&quot;) — のぼりました is the standard verb for blank ①. はいりました (&quot;entered&quot;) is a distractor already used later in the passage for おんせんに はいりました (&quot;entered the hot spring&quot;), not mountains.</p></div><div class=\"ml-vi\"><p>山に登る (&quot;leo núi&quot;) — のぼりました là động từ chuẩn cho chỗ trống ①. はいりました (&quot;vào&quot;) là đáp án gây nhiễu, vì từ này đã dùng sau đó trong đoạn văn cho おんせんに はいりました (&quot;vào suối nước nóng&quot;), không dùng cho núi.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>山に登る (&quot;to climb a mountain&quot;) — のぼりました is the standard verb for blank ①. はいりました (&quot;entered&quot;) is a distractor already used later in the passage for おんせんに はいりました (&quot;entered the hot spring&quot;), not mountains.</p><p>The picture of this question is cut off. The missing text comes from paper D17, question 45, which is the same question.</p></div><div class=\"ml-vi\"><p>山に登る (&quot;leo núi&quot;) — のぼりました là động từ chuẩn cho chỗ trống ①. はいりました (&quot;vào&quot;) là đáp án gây nhiễu, vì từ này đã dùng sau đó trong đoạn văn cho おんせんに はいりました (&quot;vào suối nước nóng&quot;), không dùng cho núi.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D17, câu 45, cùng một câu hỏi.</p></div>"
         }
       ]
     }

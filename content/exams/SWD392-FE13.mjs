@@ -669,7 +669,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.17,
-          "prompt": "<div class=\"ml-en\"><p>Which UML diagram is primarily used for modeling relationships between (classes)?</p></div><div class=\"ml-vi\"><p>Sơ đồ UML nào chủ yếu được dùng để mô hình hóa mối quan hệ giữa (các lớp)?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which UML diagram is primarily used for modeling relationships between classes and interfaces?</p></div><div class=\"ml-vi\"><p>Sơ đồ UML nào được dùng chủ yếu để mô hình hóa quan hệ giữa các lớp và interface?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE13/q28.png",
           "options": [
             {
@@ -688,7 +688,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The question stem is cropped after &quot;relationships between&quot; but the intended meaning is clear from context: a class diagram models classes and the relationships (association, aggregation, composition, generalization) between them.</p></div><div class=\"ml-vi\"><p>Phần đề bị cắt sau chữ &quot;mối quan hệ giữa&quot; nhưng ý nghĩa vẫn rõ từ ngữ cảnh: sơ đồ lớp (class diagram) mô hình hóa các lớp và mối quan hệ giữa chúng (association, aggregation, composition, generalization).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A class diagram models classes and the relationships (association, aggregation, composition, generalization) between them.</p><p>The picture of this question is cut off. The missing text comes from paper FE6, question 14, which is the same question.</p></div><div class=\"ml-vi\"><p>Sơ đồ lớp (class diagram) mô hình hóa các lớp và mối quan hệ giữa chúng (association, aggregation, composition, generalization).</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề FE6, câu 14, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

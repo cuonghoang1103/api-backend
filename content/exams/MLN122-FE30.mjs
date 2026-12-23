@@ -1130,7 +1130,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.18,
-          "prompt": "<div class=\"ml-en\"><p>The achievements and the limitations of capitalism both stem from the basic contradiction of capitalism. That contradiction is:</p></div><div class=\"ml-vi\"><p>Những thành tựu và hạn chế của chủ nghĩa tư bản bắt nguồn từ mâu thuẫn cơ bản của chủ nghĩa tư bản. Mâu thuẫn đó là:</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>The achievements and the limitations of capitalism both stem from the basic contradiction of capitalism […]</p></div><div class=\"ml-vi\"><p>Những thành tựu và hạn chế của chủ nghĩa tư bản bắt nguồn từ mâu thuẫn cơ bản của chủ nghĩa tư bản […]</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/FE30/q52.png",
           "options": [
             {
@@ -1149,7 +1149,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The basic contradiction of capitalism is stated precisely: between the highly SOCIALISED productive forces and PRIVATE CAPITALIST OWNERSHIP of the means of production. B and C name its class expression, not the contradiction itself; D drops the decisive words &#39;high&#39; and &#39;private capitalist ownership&#39; and so becomes a general statement true of every mode of production. </p></div><div class=\"ml-vi\"><p>Mâu thuẫn cơ bản của chủ nghĩa tư bản được phát biểu rất chính xác: giữa trình độ XÃ HỘI HOÁ CAO của lực lượng sản xuất với QUAN HỆ SỞ HỮU TƯ NHÂN TƯ BẢN CHỦ NGHĨA về tư liệu sản xuất. B và C là biểu hiện về mặt giai cấp của mâu thuẫn ấy chứ không phải bản thân nó; D bỏ mất hai chữ quyết định &quot;cao&quot; và &quot;sở hữu tư nhân tư bản chủ nghĩa&quot; nên trở thành một câu chung chung đúng với mọi phương thức sản xuất. </p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The basic contradiction of capitalism is stated precisely: between the highly SOCIALISED productive forces and PRIVATE CAPITALIST OWNERSHIP of the means of production. B and C name its class expression, not the contradiction itself; D drops the decisive words &#39;high&#39; and &#39;private capitalist ownership&#39; and so becomes a general statement true of every mode of production. </p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Mâu thuẫn cơ bản của chủ nghĩa tư bản được phát biểu rất chính xác: giữa trình độ XÃ HỘI HOÁ CAO của lực lượng sản xuất với QUAN HỆ SỞ HỮU TƯ NHÂN TƯ BẢN CHỦ NGHĨA về tư liệu sản xuất. B và C là biểu hiện về mặt giai cấp của mâu thuẫn ấy chứ không phải bản thân nó; D bỏ mất hai chữ quyết định &quot;cao&quot; và &quot;sở hữu tư nhân tư bản chủ nghĩa&quot; nên trở thành một câu chung chung đúng với mọi phương thức sản xuất. </p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",

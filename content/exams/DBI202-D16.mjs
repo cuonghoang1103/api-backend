@@ -46,22 +46,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D16/q2.png",
           "options": [
             {
-              "text": "A hierarchical data model is a data model in which the data is organized into a tree-like structure, where each record has a single parent (owner) and can have multiple child records, connected by links.|||Mô hình dữ liệu phân cấp là mô hình dữ liệu trong đó dữ liệu được tổ chức thành cấu trúc dạng cây, mỗi bản ghi chỉ có một cha (owner) duy nhất và có thể có nhiều bản ghi con, được nối với nhau bằng các liên kết."
+              "text": "A hierarchical data model is a data model in which the data is organized into a tree-like structure|||Mô hình dữ liệu phân cấp là mô hình dữ liệu trong đó dữ liệu được tổ chức thành một cấu trúc dạng cây"
             },
             {
-              "text": "A hierarchical data model is a data model in which the data is organized into a table-like structure, with rows and columns representing records and their attributes.|||Mô hình dữ liệu phân cấp là mô hình dữ liệu trong đó dữ liệu được tổ chức thành cấu trúc dạng bảng, với các dòng và cột đại diện cho bản ghi và thuộc tính của chúng."
+              "text": "A hierarchical data model is a data model in which the data is organized into a table-like structure|||Mô hình dữ liệu phân cấp là mô hình dữ liệu trong đó dữ liệu được tổ chức thành một cấu trúc dạng bảng"
             },
             {
-              "text": "A hierarchical data model is a data model in which the data is organized into a graph-like structure, where records can have multiple parents and children connected in a network.|||Mô hình dữ liệu phân cấp là mô hình dữ liệu trong đó dữ liệu được tổ chức thành cấu trúc dạng đồ thị, các bản ghi có thể có nhiều cha và nhiều con nối thành mạng."
+              "text": "A hierarchical data model is a data model in which the data is organized into a graph-like structure|||Mô hình dữ liệu phân cấp là mô hình dữ liệu trong đó dữ liệu được tổ chức thành một cấu trúc dạng đồ thị"
             },
             {
-              "text": "None of the others|||Không phải các đáp án trên"
+              "text": "None of the others|||Không phải các đáp án còn lại"
             }
           ],
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The hierarchical data model organizes records into a tree: each record (child) has exactly one parent (single-parent constraint), forming one-to-many links from parent to children — this is a tree-like structure, matching option A. A table-like structure (B) describes the relational model, and a graph-like structure with multiple parents (C) describes the network model, not the hierarchical model.</p></div><div class=\"ml-vi\"><p>Mô hình dữ liệu phân cấp tổ chức các bản ghi thành cây: mỗi bản ghi con chỉ có đúng một cha (ràng buộc một cha duy nhất), tạo thành các liên kết một-nhiều từ cha xuống con — đây chính là cấu trúc dạng cây, khớp phương án A. Cấu trúc dạng bảng (B) mô tả mô hình quan hệ, còn cấu trúc dạng đồ thị với nhiều cha (C) mô tả mô hình mạng (network), không phải mô hình phân cấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The hierarchical data model organizes data as a tree, with each child record having exactly one parent (a strict parent-child, one-to-many structure) — this predates the relational (table-based) model. A table-like structure describes the relational model, and a graph-like structure describes the network data model (which allows multiple parents), not the hierarchical model.</p><p>The picture of this question is cut off. The missing text comes from paper D20, question 38, which is the same question.</p></div><div class=\"ml-vi\"><p>Mô hình dữ liệu phân cấp tổ chức dữ liệu thành một cây, với mỗi bản ghi con có đúng một bản ghi cha (cấu trúc cha-con nghiêm ngặt, một-nhiều) — mô hình này có trước mô hình quan hệ (dạng bảng). Cấu trúc dạng bảng mô tả mô hình quan hệ, còn cấu trúc dạng đồ thị mô tả mô hình dữ liệu mạng (network model, cho phép nhiều cha), không phải mô hình phân cấp.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D20, câu 38, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -73,10 +73,10 @@ export default {
               "text": "The UNION operator sorts the selected result set.|||Toán tử UNION sắp xếp tập kết quả được chọn."
             },
             {
-              "text": "The UNION operator combines the results of two or more queries into one result that includes all distinct rows from the queries.|||Toán tử UNION kết hợp kết quả của hai hay nhiều truy vấn thành một kết quả duy nhất, chỉ gồm các dòng phân biệt (distinct) từ các truy vấn."
+              "text": "The UNION operator combines the results of two or more queries into one result that inc[…] distinctive rows from the queries.|||Toán tử UNION kết hợp kết quả của hai hay nhiều truy vấn thành một kết quả duy nhất, chỉ gồm các dòng phân biệt (distinct) từ các truy vấn."
             },
             {
-              "text": "The UNION operator combines the results of two or more queries into one result that includes all rows, including duplicates, from the queries.|||Toán tử UNION kết hợp kết quả của hai hay nhiều truy vấn thành một kết quả duy nhất, gồm tất cả các dòng kể cả trùng lặp từ các truy vấn."
+              "text": "The UNION operator combines the results of two or more queries into one result that incl[…] from the queries.|||Toán tử UNION kết hợp kết quả của hai hay nhiều truy vấn thành một kết quả duy nhất, gồm […] từ các truy vấn."
             },
             {
               "text": "The UNION operator behaves the same as the JOIN SQL clause.|||Toán tử UNION hoạt động giống hệt mệnh đề JOIN trong SQL."
@@ -85,7 +85,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>UNION combines rows from two or more result sets into a single result set and automatically removes duplicate rows (keeps only distinct rows) — that is option B. Option C describes UNION ALL (which keeps duplicates), not UNION. UNION does not sort by itself (that needs ORDER BY), and it stacks rows vertically, unlike JOIN which combines columns horizontally.</p></div><div class=\"ml-vi\"><p>UNION kết hợp các dòng từ hai hay nhiều tập kết quả thành một tập kết quả duy nhất và tự động loại bỏ các dòng trùng lặp (chỉ giữ dòng phân biệt) — đó là phương án B. Phương án C mô tả UNION ALL (giữ lại trùng lặp), không phải UNION. UNION tự nó không sắp xếp (cần ORDER BY), và nó xếp chồng các dòng theo chiều dọc, khác với JOIN kết hợp theo cột (chiều ngang).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>UNION combines rows from two or more result sets into a single result set and automatically removes duplicate rows (keeps only distinct rows) — that is option B. Option C describes UNION ALL (which keeps duplicates), not UNION. UNION does not sort by itself (that needs ORDER BY), and it stacks rows vertically, unlike JOIN which combines columns horizontally.</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>UNION kết hợp các dòng từ hai hay nhiều tập kết quả thành một tập kết quả duy nhất và tự động loại bỏ các dòng trùng lặp (chỉ giữ dòng phân biệt) — đó là phương án B. Phương án C mô tả UNION ALL (giữ lại trùng lặp), không phải UNION. UNION tự nó không sắp xếp (cần ORDER BY), và nó xếp chồng các dòng theo chiều dọc, khác với JOIN kết hợp theo cột (chiều ngang).</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",

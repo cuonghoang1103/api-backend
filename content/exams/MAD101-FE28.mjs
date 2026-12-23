@@ -712,7 +712,8 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Best guess, assuming the amount was effectively 0 (blank/omitted), 0 coins are needed. This answer is unverified due to missing source text.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Đoán tốt nhất, giả sử số tiền coi như bằng 0 (bị bỏ trống), cần 0 đồng xu. Đáp án này chưa thể xác minh do thiếu văn bản nguồn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Best guess, assuming the amount was effectively 0 (blank/omitted), 0 coins are needed. This answer is unverified due to missing source text.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Đoán tốt nhất, giả sử số tiền coi như bằng 0 (bị bỏ trống), cần 0 đồng xu. Đáp án này chưa thể xác minh do thiếu văn bản nguồn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -1204,7 +1205,8 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The actual argument text is cut off at the bottom of the source screenshot (only the rule-reference table and the header ‘Determine the rule used in the argument:’ are visible), so which specific argument was given cannot be recovered. Best guess is Modus ponens, the most commonly tested rule, but this is unverified.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Nội dung lập luận thực tế bị cắt mất ở cuối ảnh chụp màn hình nguồn (chỉ thấy bảng quy tắc suy luận và dòng tiêu đề ‘Determine the rule used in the argument:’), nên không thể khôi phục lập luận cụ thể. Đoán tốt nhất là Modus ponens, quy tắc thường gặp nhất, nhưng chưa thể xác minh.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The actual argument text is cut off at the bottom of the source screenshot (only the rule-reference table and the header ‘Determine the rule used in the argument:’ are visible), so which specific argument was given cannot be recovered. Best guess is Modus ponens, the most commonly tested rule, but this is unverified.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Nội dung lập luận thực tế bị cắt mất ở cuối ảnh chụp màn hình nguồn (chỉ thấy bảng quy tắc suy luận và dòng tiêu đề ‘Determine the rule used in the argument:’), nên không thể khôi phục lập luận cụ thể. Đoán tốt nhất là Modus ponens, quy tắc thường gặp nhất, nhưng chưa thể xác minh.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

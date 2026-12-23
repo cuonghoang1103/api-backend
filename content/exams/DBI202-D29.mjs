@@ -114,7 +114,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Here are three relations, R(A,B), S(C,D), and T(E,F): <table><tr><th colspan=\"2\">R</th><th colspan=\"2\">S</th><th colspan=\"2\">T</th></tr><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table> Compute the result of the query:</p><pre><code><span class=\"hljs-keyword\">SELECT</span> A, F, <span class=\"hljs-built_in\">SUM</span>(C), <span class=\"hljs-built_in\">SUM</span>(D)\n<span class=\"hljs-keyword\">FROM</span> R, S, T\n<span class=\"hljs-keyword\">WHERE</span> B = C <span class=\"hljs-keyword\">AND</span> D = <span class=\"hljs-built_in\">E</span>\n<span class=\"hljs-keyword\">GROUP</span> <span class=\"hljs-keyword\">BY</span> A, F</code></pre><p>HAVING COUNT(*) &gt; 1 Identify, in the list below, the row that appears in the result.</p></div><div class=\"ml-vi\"><p>Cho ba quan hệ R(A,B), S(C,D), T(E,F): <table><tr><th colspan=\"2\">R</th><th colspan=\"2\">S</th><th colspan=\"2\">T</th></tr><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table> Tính kết quả của truy vấn:</p><pre><code><span class=\"hljs-keyword\">SELECT</span> A, F, <span class=\"hljs-built_in\">SUM</span>(C), <span class=\"hljs-built_in\">SUM</span>(D)\n<span class=\"hljs-keyword\">FROM</span> R, S, T\n<span class=\"hljs-keyword\">WHERE</span> B = C <span class=\"hljs-keyword\">AND</span> D = <span class=\"hljs-built_in\">E</span>\n<span class=\"hljs-keyword\">GROUP</span> <span class=\"hljs-keyword\">BY</span> A, F</code></pre><p>HAVING COUNT(*) &gt; 1 Hãy xác định, trong danh sách dưới đây, dòng xuất hiện trong kết quả.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Here are three relations, R(A,B), S(C,D), and T(E,F). (see figure)</p><p><table><tr><th>R</th><th></th></tr><tr><td>A</td><td>B</td></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td></tr></table><br/><table><tr><th>S</th><th></th></tr><tr><td>C</td><td>D</td></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td></tr></table><br/><table><tr><th>T</th><th></th></tr><tr><td>E</td><td>F</td></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td></tr></table></p><p>Compute the result of the query. Identify, in the list below, the row that appears in the result.</p><pre><code class=\"language-sql\"><span class=\"hljs-keyword\">SELECT</span> A, F, <span class=\"hljs-built_in\">SUM</span>(C), <span class=\"hljs-built_in\">SUM</span>(D)\n<span class=\"hljs-keyword\">FROM</span> R, S, T\n<span class=\"hljs-keyword\">WHERE</span> B <span class=\"hljs-operator\">=</span> C <span class=\"hljs-keyword\">AND</span> D <span class=\"hljs-operator\">=</span> E\n<span class=\"hljs-keyword\">GROUP</span> <span class=\"hljs-keyword\">BY</span> A, F\n<span class=\"hljs-keyword\">HAVING</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-operator\">&gt;</span> <span class=\"hljs-number\">1</span></code></pre></div><div class=\"ml-vi\"><p>Cho ba quan hệ R(A,B), S(C,D) và T(E,F) (xem hình).</p><p><table><tr><th>R</th><th></th></tr><tr><td>A</td><td>B</td></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td></tr></table><br/><table><tr><th>S</th><th></th></tr><tr><td>C</td><td>D</td></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td></tr></table><br/><table><tr><th>T</th><th></th></tr><tr><td>E</td><td>F</td></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td></tr></table></p><p>Hãy tính kết quả của truy vấn. Xác định, trong danh sách bên dưới, dòng nào xuất hiện trong kết quả.</p><pre><code class=\"language-sql\"><span class=\"hljs-keyword\">SELECT</span> A, F, <span class=\"hljs-built_in\">SUM</span>(C), <span class=\"hljs-built_in\">SUM</span>(D)\n<span class=\"hljs-keyword\">FROM</span> R, S, T\n<span class=\"hljs-keyword\">WHERE</span> B <span class=\"hljs-operator\">=</span> C <span class=\"hljs-keyword\">AND</span> D <span class=\"hljs-operator\">=</span> E\n<span class=\"hljs-keyword\">GROUP</span> <span class=\"hljs-keyword\">BY</span> A, F\n<span class=\"hljs-keyword\">HAVING</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-operator\">&gt;</span> <span class=\"hljs-number\">1</span></code></pre></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D29/q5.png",
           "options": [
             {
@@ -133,7 +133,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>T&#39;s F column is cut off at the edge of the source screenshot, but T follows the same (0,1)/(1,0)/(1,1) pattern as R and S, so T = {(E=0,F=1),(E=1,F=0),(E=1,F=1)}. Joining R x S on B=C, then with T on D=E, and grouping by (A,F): the group A=1,F=1 gets 3 rows (from R3xS2xT1, R2xS1xT3, R3xS3xT3) with SUM(C)=0+1+1=2 and SUM(D)=1+0+1=2, i.e. row (1,1,2,2) - matching option A exactly and confirming the count(*)&gt;1 condition. The other qualifying groups are (A=0,F=1,SUM(C)=2,SUM(D)=1) and (A=1,F=0,SUM(C)=1,SUM(D)=2), neither of which is offered as an option.</p></div><div class=\"ml-vi\"><p>Cột F của T bị cắt ở mép ảnh gốc, nhưng T theo đúng mẫu (0,1)/(1,0)/(1,1) giống R và S, nên T = {(E=0,F=1),(E=1,F=0),(E=1,F=1)}. Join R với S theo B=C, rồi join với T theo D=E, sau đó gộp theo (A,F): nhóm A=1,F=1 có 3 dòng (từ R3xS2xT1, R2xS1xT3, R3xS3xT3) với SUM(C)=0+1+1=2 và SUM(D)=1+0+1=2, tức dòng (1,1,2,2) - khớp chính xác phương án A và thoả điều kiện count(*)&gt;1. Các nhóm thoả điều kiện khác là (A=0,F=1,SUM(C)=2,SUM(D)=1) và (A=1,F=0,SUM(C)=1,SUM(D)=2), không nhóm nào trong số này được đưa vào các phương án.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>From the tables, T = {(E=0,F=1),(E=1,F=0),(E=1,F=1)}. Joining R x S on B=C, then with T on D=E, and grouping by (A,F): the group A=1,F=1 gets 3 rows (from R3xS2xT1, R2xS1xT3, R3xS3xT3) with SUM(C)=0+1+1=2 and SUM(D)=1+0+1=2, i.e. row (1,1,2,2) - matching option A exactly and confirming the count(*)&gt;1 condition. The other qualifying groups are (A=0,F=1,SUM(C)=2,SUM(D)=1) and (A=1,F=0,SUM(C)=1,SUM(D)=2), neither of which is offered as an option.</p><p>The picture of this question is cut off. The missing text comes from paper D30, question 4, which is the same question.</p></div><div class=\"ml-vi\"><p>Theo bảng, T = {(E=0,F=1),(E=1,F=0),(E=1,F=1)}. Join R với S theo B=C, rồi join với T theo D=E, sau đó gộp theo (A,F): nhóm A=1,F=1 có 3 dòng (từ R3xS2xT1, R2xS1xT3, R3xS3xT3) với SUM(C)=0+1+1=2 và SUM(D)=1+0+1=2, tức dòng (1,1,2,2) - khớp chính xác phương án A và thoả điều kiện count(*)&gt;1. Các nhóm thoả điều kiện khác là (A=0,F=1,SUM(C)=2,SUM(D)=1) và (A=1,F=0,SUM(C)=1,SUM(D)=2), không nhóm nào trong số này được đưa vào các phương án.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D30, câu 4, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -439,26 +439,26 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Why the intersection operator is not called a primitive relational algebra operator?</p></div><div class=\"ml-vi\"><p>Vì sao phép giao (intersection) không được gọi là một toán tử đại số quan hệ cơ bản (primitive)?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Why the intersection operator is not called a primitive relational algebra operator?</p></div><div class=\"ml-vi\"><p>Vì sao toán tử intersection (giao) không được gọi là một toán tử đại số quan hệ nguyên thủy (primitive)?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D29/q19.png",
           "options": [
             {
-              "text": "Because the intersection operator can be expressed through the union operator and the difference operator|||Vì phép giao có thể được biểu diễn thông qua phép hợp và phép trừ"
+              "text": "Because the intersection operator can be expressed through the union operator and the difference operator|||Vì toán tử intersection có thể được biểu diễn qua toán tử union (hợp) và toán tử difference (trừ)"
             },
             {
-              "text": "Because the intersection operator can be expressed through the selection operator and the projection operator|||Vì phép giao có thể được biểu diễn thông qua phép chọn và phép chiếu"
+              "text": "Because the intersection operator can be expressed through the selection operator and the projection operator|||Vì toán tử intersection có thể được biểu diễn qua toán tử selection (chọn) và toán tử projection (chiếu)"
             },
             {
-              "text": "Because the intersection operator can be expressed through the product operator and the projection operator|||Vì phép giao có thể được biểu diễn thông qua phép tích và phép chiếu"
+              "text": "Because the intersection operator can be expressed through the product operator and the projection operator|||Vì toán tử intersection có thể được biểu diễn qua toán tử product (tích) và toán tử projection (chiếu)"
             },
             {
-              "text": "Because the intersection operator can be expressed through the selection operator and the product operator|||Vì phép giao có thể được biểu diễn thông qua phép chọn và phép tích"
+              "text": "Because the intersection operator can be expressed through the selection operator and the product operator|||Vì toán tử intersection có thể được biểu diễn qua toán tử selection (chọn) và toán tử product (tích)"
             }
           ],
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The classic primitive relational algebra operators are SELECT, PROJECT, UNION, SET DIFFERENCE, CARTESIAN PRODUCT, and RENAME. INTERSECTION is a derived (non-primitive) operator because it can be expressed with the other set operators, e.g. R INTERSECT S = R - (R - S), i.e. via union/difference-style set operations rather than needing its own primitive. The right-hand edge of the option text is cut off in the source image, so the exact wording of the second operator named in each option could not be fully verified, but option A (union + difference, the standard textbook explanation) is the best-supported choice.</p></div><div class=\"ml-vi\"><p>Các toán tử đại số quan hệ cơ bản (primitive) kinh điển là SELECT, PROJECT, UNION, SET DIFFERENCE, CARTESIAN PRODUCT và RENAME. INTERSECTION là toán tử dẫn xuất (không cơ bản) vì có thể biểu diễn bằng các toán tử tập hợp khác, ví dụ R INTERSECT S = R - (R - S), tức thông qua các phép toán kiểu hợp/trừ chứ không cần một toán tử cơ bản riêng. Phần chữ bên phải của các phương án bị cắt ở mép ảnh gốc nên không thể xác minh đầy đủ tên toán tử thứ hai trong mỗi phương án, nhưng phương án A (hợp + trừ, cách giải thích chuẩn trong giáo trình) có cơ sở vững nhất.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The primitive (core) relational algebra operators are: selection, projection, union, set difference, cartesian product, and rename. Intersection is redundant given these — concretely R ∩ S = R − (R − S), built purely from set difference (itself one of the primitives alongside union). Selection, projection and product have nothing to do with computing set intersection, so options B, C and D describe unrelated operators.</p><p>The picture of this question is cut off. The missing text comes from paper D10, question 9, which is the same question.</p></div><div class=\"ml-vi\"><p>Các toán tử đại số quan hệ nguyên thủy (cốt lõi) là: selection, projection, union, set difference, cartesian product và rename. Intersection là dư thừa vì có thể suy ra từ các toán tử này — cụ thể R ∩ S = R − (R − S), chỉ dùng phép trừ tập hợp (vốn là một trong các toán tử nguyên thủy, cùng nhóm với union). Selection, projection và product không liên quan gì đến việc tính giao tập hợp, nên các đáp án B, C, D mô tả sai các toán tử không liên quan.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D10, câu 9, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -593,10 +593,10 @@ export default {
               "text": "The UNION operator sorts the selected result set.|||Toán tử UNION sắp xếp tập kết quả được chọn."
             },
             {
-              "text": "The UNION operator combines the results of two or more queries into one result that includes only distinctive (distinct) rows from the queries.|||Toán tử UNION gộp kết quả của hai hay nhiều truy vấn thành một kết quả chỉ gồm các dòng phân biệt (distinct) từ các truy vấn."
+              "text": "The UNION operator combines the results of two or more queries into one result that inc[…] distinctive rows from the queries.|||Toán tử UNION gộp kết quả của hai hay nhiều truy vấn thành một kết quả chỉ gồm các dòng phân biệt (distinct) từ các truy vấn."
             },
             {
-              "text": "The UNION operator combines the results of two or more queries into one result that includes all rows (including duplicates) from the queries.|||Toán tử UNION gộp kết quả của hai hay nhiều truy vấn thành một kết quả gồm tất cả các dòng (kể cả trùng lặp) từ các truy vấn."
+              "text": "The UNION operator combines the results of two or more queries into one result that incl[…] from the queries.|||Toán tử UNION gộp kết quả của hai hay nhiều truy vấn thành một kết quả gồm […] từ các truy vấn."
             },
             {
               "text": "The UNION operator behaves the same as the JOIN SQL clause.|||Toán tử UNION hoạt động giống như mệnh đề JOIN trong SQL."
@@ -605,7 +605,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>UNION combines result sets and removes duplicate rows, keeping only distinct rows (unlike UNION ALL, which keeps all rows including duplicates - described incorrectly here as UNION in option C).</p></div><div class=\"ml-vi\"><p>UNION gộp các tập kết quả và loại bỏ các dòng trùng lặp, chỉ giữ lại các dòng phân biệt (khác với UNION ALL, vốn giữ tất cả các dòng kể cả trùng lặp - điều mà phương án C mô tả nhầm là UNION).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>UNION combines result sets and removes duplicate rows, keeping only distinct rows (unlike UNION ALL, which keeps all rows including duplicates - described incorrectly here as UNION in option C).</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>UNION gộp các tập kết quả và loại bỏ các dòng trùng lặp, chỉ giữ lại các dòng phân biệt (khác với UNION ALL, vốn giữ tất cả các dòng kể cả trùng lặp - điều mà phương án C mô tả nhầm là UNION).</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -679,26 +679,26 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>How we can understand about this statement: &quot;All aggregate functions are deterministic&quot;?</p></div><div class=\"ml-vi\"><p>Hiểu phát biểu sau như thế nào: &quot;Mọi hàm gộp (aggregate function) đều là deterministic (xác định)&quot;?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>How we can understand about this statement:<br/>&quot;All aggregate functions are deterministic&quot;?</p></div><div class=\"ml-vi\"><p>Nên hiểu phát biểu sau như thế nào:<br/>&quot;Mọi hàm tổng hợp (aggregate function) đều có tính xác định (deterministic)&quot;?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D29/q29.png",
           "options": [
             {
-              "text": "This means aggregate functions return the same value any time they are called by using a specific set of input values|||Nghĩa là các hàm gộp luôn trả về cùng một giá trị mỗi khi được gọi với cùng một tập giá trị đầu vào cụ thể"
+              "text": "This means aggregate functions return the same value any time they are called by using a specific set of input values|||Nghĩa là hàm tổng hợp trả về cùng một giá trị mỗi lần được gọi với một tập giá trị đầu vào CỤ THỂ, cố định"
             },
             {
-              "text": "This means aggregate functions return different values each time they are called by using the same set of input values|||Nghĩa là các hàm gộp trả về các giá trị khác nhau mỗi khi được gọi dù dùng cùng một tập giá trị đầu vào"
+              "text": "This means aggregate functions return the different values each time they are called by using a specific set of input values|||Nghĩa là hàm tổng hợp trả về các giá trị KHÁC NHAU mỗi lần được gọi với cùng một tập giá trị đầu vào cụ thể"
             },
             {
-              "text": "This means aggregate functions return the same value any time they are called by using different sets of input values|||Nghĩa là các hàm gộp luôn trả về cùng một giá trị dù được gọi với các tập giá trị đầu vào khác nhau"
+              "text": "This means aggregate functions return the same value any time they are called by using any set of input values|||Nghĩa là hàm tổng hợp trả về cùng một giá trị mỗi lần được gọi với BẤT KỲ tập giá trị đầu vào nào"
             },
             {
-              "text": "None of the others|||Không phải các phương án trên"
+              "text": "None of the others|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A deterministic function always returns the same result whenever it is called with the same specific set of input values (and the same database state). Option B describes non-deterministic behavior (wrong), and option C would describe a constant function ignoring its inputs (wrong). The right-hand edge of options A and C is cut off in the source image, making the exact wording hard to fully verify, but option A matches the standard definition of &#39;deterministic&#39; used in SQL Server documentation.</p></div><div class=\"ml-vi\"><p>Một hàm deterministic (xác định) luôn trả về cùng kết quả mỗi khi được gọi với cùng một tập giá trị đầu vào cụ thể (và cùng trạng thái cơ sở dữ liệu). Phương án B mô tả hành vi non-deterministic (sai), còn phương án C sẽ mô tả một hàm hằng số bỏ qua đầu vào (sai). Phần chữ bên phải của phương án A và C bị cắt ở mép ảnh gốc nên khó xác minh đầy đủ, nhưng phương án A khớp với định nghĩa chuẩn của &#39;deterministic&#39; trong tài liệu SQL Server.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;Deterministic&quot; for a function means: given the SAME specific set of input values, it always returns the SAME result, every time it&#39;s called (this matches the standard definition used e.g. by SQL Server for deterministic functions). Option B describes non-determinism (the opposite). Option C is nonsensical — a function returning the identical value for ANY/every different set of inputs would be a constant function, not what &quot;deterministic&quot; means.</p><p>The picture of this question is cut off. The missing text comes from paper D23, question 44, which is the same question.</p></div><div class=\"ml-vi\"><p>&quot;Deterministic&quot; (tính xác định) đối với một hàm nghĩa là: với CÙNG một tập giá trị đầu vào cụ thể, nó luôn trả về CÙNG một kết quả, mỗi lần được gọi (khớp với định nghĩa chuẩn, ví dụ SQL Server dùng cho hàm deterministic). Đáp án B mô tả tính KHÔNG xác định (ngược lại). Đáp án C vô lý — một hàm trả về cùng giá trị với BẤT KỲ/mọi tập đầu vào khác nhau sẽ là một hàm hằng số, không phải ý nghĩa của &quot;deterministic&quot;.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D23, câu 44, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -412,7 +412,7 @@ export default {
               "text": "A manager object|||Một đối tượng quản lý (manager object)"
             },
             {
-              "text": "A coordinator object makes its decision based on the input it receives and is not state-de…|||Đối tượng điều phối ra quyết định dựa trên dữ liệu đầu vào nó nhận được và KHÔNG phụ thuộc trạng thái…"
+              "text": "A coordinator object makes its decision based on the input it receives and is not state-dep[…]|||Đối tượng điều phối ra quyết định dựa trên dữ liệu đầu vào nó nhận được và KHÔNG phụ thuộc trạng thái"
             },
             {
               "text": "A decision-making object|||Một đối tượng ra quyết định"
@@ -424,7 +424,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A coordinator object is an overall decision-making object that determines the sequence in which several use cases or control objects are executed. Crucially it is NOT state-dependent: it decides purely from the input it receives, which is exactly what distinguishes it from a state-dependent control object. Note: in the original scan option B is cut off at the right edge after &quot;state-de&quot;; the word is &quot;state-dependent&quot;, and only that option gives the full textbook definition — the others are one-line labels.</p></div><div class=\"ml-vi\"><p>Đối tượng điều phối là đối tượng ra quyết định ở mức tổng thể, xác định thứ tự thực hiện của nhiều ca sử dụng hoặc nhiều đối tượng điều khiển. Điểm mấu chốt: nó KHÔNG phụ thuộc trạng thái — nó quyết định thuần tuý dựa trên dữ liệu đầu vào nhận được, và đó chính là chỗ phân biệt nó với đối tượng điều khiển phụ thuộc trạng thái. Lưu ý: trong ảnh đề gốc, phương án B bị cắt ở mép phải sau chữ &quot;state-de&quot;; từ đầy đủ là &quot;state-dependent&quot;. Chỉ phương án này nêu trọn định nghĩa của giáo trình, các phương án còn lại chỉ là nhãn một dòng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A coordinator object is an overall decision-making object that determines the sequence in which several use cases or control objects are executed. Crucially it is NOT state-dependent: it decides purely from the input it receives, which is exactly what distinguishes it from a state-dependent control object. Only that option gives the full textbook definition — the others are one-line labels.</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Đối tượng điều phối là đối tượng ra quyết định ở mức tổng thể, xác định thứ tự thực hiện của nhiều ca sử dụng hoặc nhiều đối tượng điều khiển. Điểm mấu chốt: nó KHÔNG phụ thuộc trạng thái — nó quyết định thuần tuý dựa trên dữ liệu đầu vào nhận được, và đó chính là chỗ phân biệt nó với đối tượng điều khiển phụ thuộc trạng thái. Chỉ phương án này nêu trọn định nghĩa của giáo trình, các phương án còn lại chỉ là nhãn một dòng.</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -592,7 +592,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In an object-oriented, use case-driven method, requirements modeling captures the functional requirements as actors and use cases. Option A is the structured-analysis view (functions, inputs, outputs) — its text is cut off in the scan but the phrase is enough to rule it out. Option C is how a use case is written down, not what the phase produces, and option D is an elicitation technique, not a model.</p></div><div class=\"ml-vi\"><p>Trong phương pháp hướng đối tượng, điều khiển bởi ca sử dụng, giai đoạn mô hình hoá yêu cầu ghi lại yêu cầu chức năng dưới dạng TÁC NHÂN và CA SỬ DỤNG. Phương án A là góc nhìn của phân tích có cấu trúc (hàm, đầu vào, đầu ra) — chữ bị cắt trong ảnh nhưng chừng đó đã đủ để loại. Phương án C nói cách VIẾT một ca sử dụng chứ không phải sản phẩm của giai đoạn, còn D là kỹ thuật thu thập yêu cầu, không phải một mô hình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In an object-oriented, use case-driven method, requirements modeling captures the functional requirements as actors and use cases. Option A is the structured-analysis view (functions, inputs, outputs). Option C is how a use case is written down, not what the phase produces, and option D is an elicitation technique, not a model.</p></div><div class=\"ml-vi\"><p>Trong phương pháp hướng đối tượng, điều khiển bởi ca sử dụng, giai đoạn mô hình hoá yêu cầu ghi lại yêu cầu chức năng dưới dạng TÁC NHÂN và CA SỬ DỤNG. Phương án A là góc nhìn của phân tích có cấu trúc (hàm, đầu vào, đầu ra). Phương án C nói cách VIẾT một ca sử dụng chứ không phải sản phẩm của giai đoạn, còn D là kỹ thuật thu thập yêu cầu, không phải một mô hình.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -625,13 +625,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/PT1/q26.png",
           "options": [
             {
-              "text": "It allows defining a new BUILDING BLOCK that is derived from an existing UML modeling element… the modeler&#39;s problem…|||Cho phép định nghĩa một KHỐI XÂY DỰNG (building block) mới, DẪN XUẤT từ một phần tử mô hình hoá UML đã có… bài toán của người mô hình hoá…"
+              "text": "It allows defining a new BUILDING BLOCK that is derived from an existing UML modeling element […] the modeler&#39;s problem|||Cho phép định nghĩa một KHỐI XÂY DỰNG (building block) mới, DẪN XUẤT từ một phần tử mô hình hoá UML đã có […] bài toán của người mô hình hoá"
             },
             {
-              "text": "It allows defining a new BUILDING BLOCK that is not based on existing UML modeling elemen…|||Cho phép định nghĩa một KHỐI XÂY DỰNG mới, KHÔNG dựa trên phần tử mô hình hoá UML nào đã có…"
+              "text": "It allows defining a new BUILDING BLOCK that is not based on existing UML modeling elemen[…]|||Cho phép định nghĩa một KHỐI XÂY DỰNG mới, KHÔNG dựa trên phần tử mô hình hoá UML nào đã có"
             },
             {
-              "text": "It allows defining a new ELEMENT that is derived from an existing UML modeling element b… modeler&#39;s problem…|||Cho phép định nghĩa một PHẦN TỬ mới, dẫn xuất từ một phần tử mô hình hoá UML đã có… bài toán của người mô hình hoá…"
+              "text": "It allows defining a new ELEMENT that is derived from an existing UML modeling element […] modeler&#39;s problem|||Cho phép định nghĩa một PHẦN TỬ mới, dẫn xuất từ một phần tử mô hình hoá UML đã có […] bài toán của người mô hình hoá"
             },
             {
               "text": "It allows defining a new ELEMENT that is not based on existing UML modeling elements|||Cho phép định nghĩa một PHẦN TỬ mới, KHÔNG dựa trên các phần tử mô hình hoá UML đã có"
@@ -640,7 +640,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The textbook definition: a stereotype is a UML extension mechanism that allows defining a new BUILDING BLOCK derived from an existing UML modeling element but specific to the modeler&#39;s problem. Two things decide the answer: it must be DERIVED from something that already exists (so B and D are out — UML is extended, not bypassed), and the term used is &quot;building block&quot; (so C, which says &quot;element&quot;, is the weaker paraphrase). Note the right-hand edge of the original scan is cut off on options A, B and C; the words shown are still enough to tell them apart.</p></div><div class=\"ml-vi\"><p>Định nghĩa trong giáo trình: stereotype là cơ chế mở rộng của UML, cho phép định nghĩa một KHỐI XÂY DỰNG mới được DẪN XUẤT từ một phần tử mô hình hoá UML đã có nhưng riêng cho bài toán của người mô hình hoá. Hai điểm quyết định đáp án: nó phải DẪN XUẤT từ thứ đã có (nên loại B và D — UML được mở rộng chứ không bị bỏ qua), và thuật ngữ dùng là &quot;building block&quot; (nên C nói &quot;element&quot; chỉ là cách diễn đạt yếu hơn). Lưu ý mép phải ảnh đề gốc bị cắt ở các phương án A, B, C; phần chữ còn thấy được vẫn đủ để phân biệt.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The textbook definition: a stereotype is a UML extension mechanism that allows defining a new BUILDING BLOCK derived from an existing UML modeling element but specific to the modeler&#39;s problem. Two things decide the answer: it must be DERIVED from something that already exists (so B and D are out — UML is extended, not bypassed), and the term used is &quot;building block&quot; (so C, which says &quot;element&quot;, is the weaker paraphrase).</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Định nghĩa trong giáo trình: stereotype là cơ chế mở rộng của UML, cho phép định nghĩa một KHỐI XÂY DỰNG mới được DẪN XUẤT từ một phần tử mô hình hoá UML đã có nhưng riêng cho bài toán của người mô hình hoá. Hai điểm quyết định đáp án: nó phải DẪN XUẤT từ thứ đã có (nên loại B và D — UML được mở rộng chứ không bị bỏ qua), và thuật ngữ dùng là &quot;building block&quot; (nên C nói &quot;element&quot; chỉ là cách diễn đạt yếu hơn).</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",

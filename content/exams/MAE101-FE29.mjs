@@ -889,7 +889,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The value $f(6)$ was cut off in this deck&#39;s screenshot, but the identical table (with $f(6)=1.3$) appears uncropped in two other decks with this same question (FE20 n=23, FE30 n=17, both conf=high), confirming $f(6)=1.3$. With $h=1$: $T=\\frac{h}{2}[f(1)+2(f(2)+f(3)+f(4)+f(5))+f(6)] = \\frac12[3.2+2(1.6+2.4+3.8+4.4)+1.3] = \\frac12[3.2+24.4+1.3]=\\frac{28.9}{2}=14.45$, which is option B.</p></div><div class=\"ml-vi\"><p>Giá trị $f(6)$ bị cắt trong ảnh chụp của đề này, nhưng bảng giống hệt (với $f(6)=1.3$) xuất hiện đầy đủ không bị cắt ở hai đề khác dùng cùng câu hỏi (FE20 câu 23, FE30 câu 17, đều conf=high), xác nhận $f(6)=1.3$. Với $h=1$: $T=\\frac{h}{2}[f(1)+2(f(2)+f(3)+f(4)+f(5))+f(6)] = \\frac12[3.2+2(1.6+2.4+3.8+4.4)+1.3] = \\frac12[3.2+24.4+1.3]=\\frac{28.9}{2}=14.45$, là đáp án B.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>With $h=1$: $T=\\frac{h}{2}[f(1)+2(f(2)+f(3)+f(4)+f(5))+f(6)] = \\frac12[3.2+2(1.6+2.4+3.8+4.4)+1.3] = \\frac12[3.2+24.4+1.3]=\\frac{28.9}{2}=14.45$, which is option B.</p></div><div class=\"ml-vi\"><p>Với $h=1$: $T=\\frac{h}{2}[f(1)+2(f(2)+f(3)+f(4)+f(5))+f(6)] = \\frac12[3.2+2(1.6+2.4+3.8+4.4)+1.3] = \\frac12[3.2+24.4+1.3]=\\frac{28.9}{2}=14.45$, là đáp án B.</p></div>"
         },
         {
           "kind": "MCQ",

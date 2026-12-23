@@ -193,7 +193,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRM392/FE-FA2022FE/q8.png",
           "options": [
             {
-              "text": "the onSaveInstanceState() method is not fired when an activity is being unloaded from the stack (e.g. user presses Back)|||Phương thức onSaveInstanceState() không được gọi khi activity bị gỡ khỏi ngăn xếp (ví dụ người dùng nhấn Back)"
+              "text": "the onSaveInstanceState() method is not fired when an activity is being unloaded from the […]|||Phương thức onSaveInstanceState() không được gọi khi activity bị gỡ khỏi […]"
             },
             {
               "text": "onPause() method is always fired whenever an activity is killed or pushed into the background|||Phương thức onPause() luôn được gọi bất cứ khi nào activity bị kill hoặc đưa xuống nền"
@@ -208,7 +208,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>This question is ambiguous from the cropped text alone; each individual statement (A, B, C) is a commonly-cited true fact about the two lifecycle methods in Android training material, so the composite option &#39;All of the others&#39; is the intended answer in this question bank.</p></div><div class=\"ml-vi\"><p>Câu hỏi này khó xác định tuyệt đối chỉ từ phần văn bản bị cắt; từng phát biểu riêng lẻ (A, B, C) đều là các sự kiện thường được nêu trong tài liệu về vòng đời Android, nên đáp án tổng hợp &#39;Tất cả các đáp án trên&#39; được cho là đáp án dự kiến của ngân hàng đề này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Each individual statement (A, B, C) is a commonly-cited true fact about the two lifecycle methods in Android training material, so the composite option &#39;All of the others&#39; is the intended answer in this question bank.</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Từng phát biểu riêng lẻ (A, B, C) đều là các sự kiện thường được nêu trong tài liệu về vòng đời Android, nên đáp án tổng hợp &#39;Tất cả các đáp án trên&#39; được cho là đáp án dự kiến của ngân hàng đề này.</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",

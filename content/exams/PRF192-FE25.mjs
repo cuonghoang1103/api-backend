@@ -381,26 +381,26 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>In C, we cannot use the assignment operator (=) directly to copy the value of one string into another. So how do we assign the value of one string to another?</p></div><div class=\"ml-vi\"><p>Trong C, chúng ta không thể dùng toán tử gán (=) trực tiếp để sao chép giá trị của một chuỗi sang chuỗi khác. Vậy làm thế nào để gán giá trị của một chuỗi cho chuỗi khác?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In C, we can not use assignment operator directly. So how do we assign the value of one string […]</p></div><div class=\"ml-vi\"><p>Trong C, chúng ta không dùng toán tử gán trực tiếp được. Vậy làm thế nào để gán giá trị của một chuỗi […]</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRF192/D25/q16.png",
           "options": [
             {
-              "text": "It is not possible to do that directly|||Không thể làm điều đó một cách trực tiếp"
+              "text": "[…] that|||[…] điều đó"
             },
             {
-              "text": "By using a (fake) stringcopy function|||Dùng một hàm stringcopy (không có thật)"
+              "text": "[…]ingcopy function|||Hàm […]ingcopy"
             },
             {
-              "text": "By using the strcpy function|||Dùng hàm strcpy"
+              "text": "[…]cpy function|||Hàm […]cpy"
             },
             {
-              "text": "By using the strcmp function|||Dùng hàm strcmp"
+              "text": "[…]cmp function|||Hàm […]cmp"
             }
           ],
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>C provides the standard library function strcpy(dest, src) specifically to copy string content, since character arrays cannot be assigned with &#39;=&#39;. </p></div><div class=\"ml-vi\"><p>Thư viện chuẩn C cung cấp hàm strcpy(dest, src) để sao chép nội dung chuỗi, vì mảng ký tự không thể gán bằng &#39;=&#39;. </p></div>"
+          "explanation": "<div class=\"ml-en\"><p>C provides the standard library function strcpy(dest, src) specifically to copy string content, since character arrays cannot be assigned with &#39;=&#39;. </p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Thư viện chuẩn C cung cấp hàm strcpy(dest, src) để sao chép nội dung chuỗi, vì mảng ký tự không thể gán bằng &#39;=&#39;. </p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",

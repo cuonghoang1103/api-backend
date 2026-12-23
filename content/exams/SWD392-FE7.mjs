@@ -1176,11 +1176,11 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.17,
-          "prompt": "<div class=\"ml-en\"><p>Which of these is NOT an advantage of event-based architecture? (The original picture is cut off, so some options are incomplete.)</p></div><div class=\"ml-vi\"><p>Điều nào dưới đây KHÔNG phải là ưu điểm của kiến trúc hướng sự kiện (event-based architecture)? (Ảnh đề gốc bị cắt nên thiếu một phần phương án.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of these is NOT an advantage of event-based architecture?</p></div><div class=\"ml-vi\"><p>Điều nào dưới đây KHÔNG phải là ưu điểm của kiến trúc hướng sự kiện (event-based architecture)?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE7/q49.png",
           "options": [
             {
-              "text": "The event source cannot determine [which components will respond, or in what order]|||Bên phát sự kiện không thể xác định [thành phần nào sẽ phản hồi, hay theo thứ tự nào]"
+              "text": "The event source cannot determine|||Nguồn sự kiện không thể xác định (ai sẽ xử lý)"
             },
             {
               "text": "Reliability may be an issue|||Reliability có thể là vấn đề"
@@ -1195,7 +1195,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The standard drawbacks taught for event-based/implicit-invocation style are loss of control over processing order (the announcer doesn&#39;t know who will react or when), reliability of data exchange between components, and difficulty of testing due to non-deterministic execution order; &quot;difficult to maintain&quot; is not one of the classic three drawbacks, making it the likely intended odd one out — but option A&#39;s text was truncated in the source screenshot, so this answer is uncertain.</p></div><div class=\"ml-vi\"><p>Ba nhược điểm kinh điển được dạy cho kiến trúc hướng sự kiện/implicit-invocation là: mất quyền kiểm soát thứ tự xử lý (bên phát sự kiện không biết ai sẽ phản hồi hay khi nào), độ tin cậy trong trao đổi dữ liệu giữa các thành phần, và khó kiểm thử do thứ tự thực thi không xác định; &quot;khó bảo trì hệ thống&quot; không nằm trong ba nhược điểm kinh điển đó nên nhiều khả năng là đáp án lạc lõng — nhưng văn bản phương án A bị cắt cụt trong ảnh chụp gốc nên câu trả lời này chưa chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The standard drawbacks taught for event-based/implicit-invocation style are loss of control over processing order (the announcer doesn&#39;t know who will react or when), reliability of data exchange between components, and difficulty of testing due to non-deterministic execution order; &quot;difficult to maintain&quot; is not one of the classic three drawbacks, making it the likely intended odd one out.</p></div><div class=\"ml-vi\"><p>Ba nhược điểm kinh điển được dạy cho kiến trúc hướng sự kiện/implicit-invocation là: mất quyền kiểm soát thứ tự xử lý (bên phát sự kiện không biết ai sẽ phản hồi hay khi nào), độ tin cậy trong trao đổi dữ liệu giữa các thành phần, và khó kiểm thử do thứ tự thực thi không xác định; &quot;khó bảo trì hệ thống&quot; không nằm trong ba nhược điểm kinh điển đó nên nhiều khả năng là đáp án lạc lõng.</p></div>"
         },
         {
           "kind": "MCQ",

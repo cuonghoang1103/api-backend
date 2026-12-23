@@ -717,7 +717,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.17,
-          "prompt": "<div class=\"ml-en\"><p>Which UML diagram is primarily used for modeling relationships between classes?</p></div><div class=\"ml-vi\"><p>Sơ đồ UML nào chủ yếu dùng để mô hình hóa mối quan hệ giữa các lớp (class)?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which UML diagram is primarily used for modeling relationships between classes and interfaces?</p></div><div class=\"ml-vi\"><p>Sơ đồ UML nào được dùng chủ yếu để mô hình hóa quan hệ giữa các lớp và interface?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE12/q30.png",
           "options": [
             {
@@ -736,7 +736,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The question&#39;s trailing text (&quot;...relationships between&quot;) is cropped in the source image, but among the four options only the Class Diagram is about structural relationships (associations, generalization, aggregation/composition) between classes, so it is the only sensible answer regardless of the missing word.</p></div><div class=\"ml-vi\"><p>Phần cuối câu hỏi (&quot;...mối quan hệ giữa&quot;) bị cắt trong ảnh gốc, nhưng trong bốn lựa chọn chỉ có Class Diagram nói về quan hệ cấu trúc (association, generalization, aggregation/composition) giữa các class, nên đây là đáp án hợp lý duy nhất dù thiếu từ cuối.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Among the four options only the Class Diagram is about structural relationships (associations, generalization, aggregation/composition) between classes.</p><p>The picture of this question is cut off. The missing text comes from paper FE6, question 14, which is the same question.</p></div><div class=\"ml-vi\"><p>Trong bốn lựa chọn chỉ có Class Diagram nói về quan hệ cấu trúc (association, generalization, aggregation/composition) giữa các class.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề FE6, câu 14, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

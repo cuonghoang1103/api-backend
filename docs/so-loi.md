@@ -257,6 +257,20 @@
 - **Ảnh hưởng:** hai bộ slide Python trên nhánh; số slide và thứ tự ở v2 không đổi nên trang đang trỏ v2 không vỡ.
 - **Bài học:** soát slide phải đọc cả mã trong tiêu đề. Trước khi đẩy R2, tra `scripts/so-slide.json` xem đường đó đã có chưa; có rồi thì tăng phiên bản.
 
+### 24/12/2026 — Khoá RAG Chương 12 — kết luận đi xa hơn con số (RAGCH122412)
+- **Triệu chứng:** mọi con số chạy lại đều đúng nhưng năm câu kết luận thì không: 4 lên 13 trên 16 được ghi công cho việc ghép vector với từ (thật ra là bước thêm dấu lại); giám khảo bằng mô hình được gọi là "đáng" dù phần khoá chưa chứng minh; biểu thức tách câu "thắng" vòng lặp vì có chữ lấy từ chính câu đem đo; "mười trên không, 0,2%" đếm theo câu hỏi trong khi chỉ có bảy quy định; 40 trên 59 quy hết cho học tủ dù phần khoá nhiều câu về luật hơn.
+- **Nguyên nhân:** `content/courses/rag-vector-search/s12-nang-cao.mjs` (bản 8f1821de3): lời kết viết từ trí nhớ, không dò lại phép đo nào sinh ra con số; và không hỏi hai nhóm đem so có cùng thành phần không.
+- **Cách sửa:** đã tự chạy lại cả năm chỗ trước khi sửa. Bỏ các chữ vừa khớp đề khỏi biểu thức, thêm dòng "tìm một lần lấy 8" để so công bằng (6, 6, 6); đếm theo quy định còn sáu trên không, chừng 3%; thêm khối `by_subject.py` in tỉ lệ đúng theo chuyện được hỏi. `_kiem.mjs` nay soát mọi chỗ dẫn "Bài N.M" có thật và không trỏ vào bài kiểm tra. Kèm theo: tách tên giám khảo và trọng tài, giải thích "mẩu" ở 4.1, bước đệm pytest và fixture ở Lab 2.6 và 3.6, thay phương án nhiễu quá lộ trong đề cuối khoá.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** trước mỗi câu "vì thế", hỏi hai điều: con số này do bước nào làm ra, và hai bên đem so có khác nhau ở chỗ nào khác không.
+
+### 24/12/2026 — Khoá RAG Chương 11 — bốn ổ khoá trông chắc hơn thật (RAGCH112412)
+- **Triệu chứng:** ứng dụng đăng nhập bằng quản trị viên nên đang ở vai nhân viên chỉ cần `RESET ROLE` là thấy đủ bốn đoạn kín; `asking_as` nằm trong giao dịch có sẵn thì ra khỏi khối vẫn giữ vai nhân sự; số tài khoản giả bị chặn ở câu trả lời nhưng trang nguồn mở cả đoạn nên vẫn hiện; cửa duyệt chỉ canh `handbook/`, còn `changes.txt` của luật bảo hiểm đi thẳng vào kho.
+- **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (RIGHTS_SQL, ASKING, CONTACTS, RELEASED, SAFE): test đầu tiên chỉ thử đúng đường mà người soạn nghĩ tới; `SET LOCAL` sống theo giao dịch ngoài cùng chứ không theo khối.
+- **Cách sửa:** đã chạy lại từng chỗ trước khi sửa. Vai đăng nhập riêng `saomai_web`; `asking_as` từ chối chạy trong giao dịch đang mở; đoạn nào có số liên hệ thì không trích gì; `FILES` khai mọi tệp nguồn, nguồn chưa khai thì ở ngoài, chỉ tính lần duyệt cuối; bài nói thẳng ổ khoá này không chặn người chèn được SQL. Lượt soát hai bắt thêm một khe: số tài khoản nằm trong TÊN tài liệu hay tiêu đề mục vẫn hiện trên trang nguồn, vì chỉ xét chữ của đoạn; nay `shown()` xét mọi thứ trang in ra, và `Safe` từ chối kết nối không phải `saomai_web`. Test 23 thành 54; phá thử 19 kiểu thì test đỏ cả 19 (lượt đầu lọt một: bỏ `without_contacts` khỏi `Safe`). Phần đoán ngược từ vector thêm phép thử 870 cặp tên; phần luật thêm ngoại lệ ở Điều 14.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** ổ khoá phải thử từ bên trong (kẻ đã vào được thì ra bằng lối nào) và thử ở mọi chỗ dữ liệu hiện ra, không chỉ ở chỗ vừa chặn.
+
 ### 24/12/2026 — Khoá RAG Chương 10 — bài bảo chạy lệnh đêm không để lại dấu, và nói sai là không có bản luật chính thức (RAGCH102412)
 - **Triệu chứng:** làm theo Bài 10.2 (đêm chạy `two_laws.py`) thì sáng ra bản tin báo đêm qua không chạy, và mất luôn chốt mô hình lẫn chốt tệp cụt của Chương 9. Bài 10.1 và README của gói tải về viết "chỉ tìm được bản hợp nhất trên trang tư nhân" trong khi có trên Công báo số 133. Bản tin in "could not use nothing deleted", không ai hiểu. Trợ lý không biết dữ liệu của mình hết chắc từ 01/3/2027.
 - **Nguyên nhân:** `content/courses/rag-vector-search/s10-du-an.mjs` gọi thẳng `sync`; `_ma.mjs` (NIGHT) ghép tên khoá "nothing deleted" như tên tệp; người soạn tìm luật bằng máy tìm kiếm mà không vào trang Công báo.

@@ -26,6 +26,13 @@
 - **Ảnh hưởng:** mọi trang ở chủ đề Noel.
 - **Bài học:** thứ phải đi cùng nhau thì đặt làm con của nhau, đừng đo toạ độ rồi đuổi theo.
 
+### 24/12/2026 — Khoá học — vài tuyến không xét khoá đã xuất bản hay ghi danh đang bị ngưng (KHOANHAP2412)
+- **Triệu chứng:** thấy khi rà mã sau TIENDOQUYEN2412. Người bị ngưng nhập mã thấy báo thành công, mất một lượt mã mà vẫn không vào được.
+- **Nguyên nhân:** `course.routes.ts` (ghi danh, đánh giá, nộp bài tập), `ghiNhanh.service.ts` và `hocTap` tự tra khoá thay vì hỏi chốt chung; `academy.routes.ts` và `chungNhan/dichVu.ts` không xét trạng thái ghi danh.
+- **Cách sửa:** `chanKhoaNhap` và `chanBaiKhongQuyen` cho các tuyến đó, khoá chưa xuất bản trả 404 thống nhất; ghi danh bị ngưng hoặc quá ngày thì nhập mã nhận 403 `ENROLLMENT_INACTIVE`, mã giữ nguyên lượt; ghi danh bị ngưng không được cấp chứng nhận mới. 14 ca ở `course.khoaNhap.db.test.ts`.
+- **Ảnh hưởng:** người học bình thường không thấy khác. Tờ chứng nhận đã cấp giữ nguyên.
+- **Bài học:** tuyến mới nhận mã khoá hay mã bài thì gọi chốt ở `quyenNoiDung.ts`, không tự tra bảng rồi tự kiểm.
+
 ### 24/12/2026 — Khoá học — lưu tiến độ có thể đổi trạng thái ghi danh ngoài ý muốn (TIENDOQUYEN2412)
 - **Triệu chứng:** thấy khi đọc lại mã, chưa có ai báo: trạng thái ghi danh do admin hoặc hệ thống đặt có thể bị việc lưu tiến độ ghi đè.
 - **Nguyên nhân:** `POST /:id/progress` (`course.routes.ts`) chỉ hỏi chốt quyền khi chưa có ghi danh, và ghi trạng thái mà không xét trạng thái đang có; cũng không kiểm bài có thuộc khoá.

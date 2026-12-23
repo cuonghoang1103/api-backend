@@ -139,9 +139,12 @@ test('trình duyệt: cookie, nút ngôn ngữ và hydrate', async (t) => {
       datDuong({ pathname: duong }, w); w.__day = [];
       const hoi = []; w.__api = async (_pt, u) => { const l = /lang=(\w+)/.exec(u)[1]; hoi.push(l); return { data: { data: w.JSON.parse(JSON.stringify(l === 'vi' ? VI : BAI)) } }; };
       w.eval(ma); w.__gan('giao-trinh', w.JSON.parse(JSON.stringify(goi)), loi);
-      const cho = () => new Promise((r) => setTimeout(r, 200)); await cho();
+      // Chờ tối thiểu 200 ms, rồi chờ tiếp tới khi đủ điều kiện (tối đa 20 giây): máy bận thì giờ cố định không đủ.
+      const cho = async (du = () => true) => { await new Promise((r) => setTimeout(r, 200)); for (let i = 0; i < 200 && !du(); i++) await new Promise((r) => setTimeout(r, 100)); };
+      const cookieLa = () => /locale=(\w+)/.exec(w.document.cookie)?.[1] ?? null;
+      await cho(() => bam || (hoi.length > 0 && w.document.documentElement.lang === lang));
       assert.deepEqual(loi, []);
-      if (bam) { w.document.querySelector(`main a[hreflang="${bam}"]`).dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true })); await cho(); }
+      if (bam) { w.document.querySelector(`main a[hreflang="${bam}"]`).dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true })); await cho(() => cookieLa() === cookieSau && w.__day.length >= (toi ? 1 : 0)); }
       else { assert.equal(w.document.querySelector('h1').textContent, lang === 'vi' ? 'Image' : 'Images'); assert.equal(w.document.documentElement.lang, lang); assert.deepEqual([...new Set(hoi)], [ngon]); }
       assert.equal(/locale=(\w+)/.exec(w.document.cookie)?.[1] ?? null, cookieSau);
       assert.deepEqual([...w.__day], toi ? [toi] : []);

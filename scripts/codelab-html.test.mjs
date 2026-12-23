@@ -153,9 +153,12 @@ test('hydrate trong jsdom: không lệch HTML; tải xong thì khung làm bài h
       w.__api = async (_pt, u) => { goi.push(u); if (!c.full) throw Object.assign(new Error('503'), { response: { status: 503 } }); return { data: { success: true, data: w.JSON.parse(JSON.stringify({ ...c.full, testsJson: c.full.testsJson && { ...c.full.testsJson, soKiem: c.full.testsJson.kiem?.length } })) } }; };
       w.eval(ma);
       w.__gan(c.loai, w.JSON.parse(JSON.stringify(c.banDau)), loi);
+      // Chờ theo điều kiện, không theo giờ cố định: máy đang tải nặng thì 400 ms chưa đủ để vẽ xong đề lớn.
+      const sau = w.document.getElementById('goc');
+      const xong = () => goi.length > 0 && (c.loai !== 'bai' || (c.full ? sau.querySelector('.cl-ws-actions') : /Chưa tải được khung làm bài/.test(sau.textContent)));
+      for (let i = 0; i < 200 && !xong(); i++) await new Promise((r) => setTimeout(r, 100));
       await new Promise((r) => setTimeout(r, 400));
       assert.deepEqual(loi, []);
-      const sau = w.document.getElementById('goc');
       assert.equal(sau.querySelectorAll('h1').length, 1);
       if (c.loai === 'bai') {
         assert.equal(goi.filter((u) => u.includes('/tracks/')).length, 0, 'đã có sẵn bài trước/sau thì không tải lại cả môn');

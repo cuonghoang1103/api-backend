@@ -84,9 +84,12 @@ test('hydrate trong jsdom: không lệch HTML, kể cả khách đã chọn ngà
       datDuong(c.duongTrinhDuyet ?? c.duong, w);
       w.__api = async (_pt, u) => { const d = c.hong ? null : traLoi(u); if (!d) throw Object.assign(new Error('503'), { response: { status: 503 } }); return { data: { success: true, data: w.JSON.parse(JSON.stringify(d)) } }; };
       w.eval(ma); w.__gan(c.loai, c.banDau && w.JSON.parse(JSON.stringify(c.banDau)), loi);
-      await new Promise((r) => setTimeout(r, 400));
-      assert.deepEqual(loi, []);
       const g = w.document.getElementById('goc');
+      // Chờ theo điều kiện (tối đa 20 giây), không theo giờ cố định: máy bận thì 400 ms chưa vẽ xong.
+      const xong = () => (c.loai === 'chan-trang' ? g.querySelector('footer a[href="/courses"]') : g.querySelectorAll('h1').length === 1 && !g.querySelector('[data-ac-cho]') && g.querySelectorAll('details a[href^="/courses/"]').length === 63);
+      await new Promise((r) => setTimeout(r, 400));
+      for (let i = 0; i < 200 && !xong(); i++) await new Promise((r) => setTimeout(r, 100));
+      assert.deepEqual(loi, []);
       if (c.loai === 'chan-trang') assert.ok(g.querySelector('footer a[href="/courses"]'));
       else {
         assert.equal(g.querySelectorAll('h1').length, 1);

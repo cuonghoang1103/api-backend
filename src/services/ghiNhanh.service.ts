@@ -24,6 +24,7 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { chanBaiKhongQuyen } from './course/quyenNoiDung.js';
 import { updateNote } from './notes.service.js';
 import {
   docToHtml, htmlToDoc, markdownToDoc, markdownToHtml, titleFromMarkdown, findTemplate, NOTE_TEMPLATES,
@@ -389,7 +390,7 @@ function clientIdKhoa(slug: string): string {
   return `khoa:${slug.slice(0, 48)}~${h.toString(36)}`.slice(0, 64);
 }
 
-async function khoaVaBai(slug: string, lessonId: number) {
+async function khoaVaBai(userId: number, slug: string, lessonId: number) {
   if (!slug || slug.length > 255) throw new AppError('Khoá học không hợp lệ', 400, 'INVALID_INPUT');
   if (!Number.isInteger(lessonId) || lessonId <= 0) throw new AppError('lessonId không hợp lệ', 400, 'INVALID_ID');
   // Tên khoá/bài lấy từ CSDL, không tin chuỗi client gửi lên.
@@ -398,6 +399,7 @@ async function khoaVaBai(slug: string, lessonId: number) {
     select: { id: true, title: true, section: { select: { course: { select: { id: true, slug: true, title: true } } } } },
   });
   if (!lesson) throw new AppError('Bài học không thuộc khoá này', 404, 'NOT_FOUND');
+  await chanBaiKhongQuyen(userId, lessonId); // chỉ lưu được từ bài mình đọc được
   const course = lesson.section.course;
   return {
     course: { id: course.id, slug: course.slug, ten: tenTiengViet(course.title) || course.slug },
@@ -415,7 +417,7 @@ export async function luuDoanBaiHoc(userId: number, body: Record<string, unknown
   const lessonId = Number(body.lessonId);
   const text = str(body.text, 5000, 'Đoạn bôi đen', true);
   const laCode = body.laCode === true;
-  const { course, bai } = await khoaVaBai(slug, lessonId);
+  const { course, bai } = await khoaVaBai(userId, slug, lessonId);
 
   const mon = await damBaoMon(userId, clientIdKhoa(course.slug), {
     name: `📘 ${course.ten}`,

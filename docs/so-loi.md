@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Khoá RAG Chương 4 — `sync.py` ghi vector theo vị trí cột, đổi tên cột là vector rơi vào chỗ khác mà không báo (RAGCH42412B)
+- **Triệu chứng:** làm theo Bài 9.1 (thêm cột cho mô hình embedding mới rồi đổi tên), tệp nào lưu sau đó thì quy định của nó biến mất khỏi khâu tìm; không lỗi, chạy lại ban đêm cũng không chữa.
+- **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (SYNC, hàm `save`): `INSERT INTO pieces VALUES (%s, %s, %s, %s)` không ghi tên cột.
+- **Cách sửa:** ghi rõ `(passage_id, part, text, embedding)`; thêm test đổi tên cột ở Lab 4.5 (16 test). Bài 3.6 còn gọi mô hình AI bằng "anh ấy", đã sửa.
+- **Ảnh hưởng:** chỉ người học nào thêm hoặc đổi cột mới gặp; dữ liệu của khoá và các con số không đổi.
+- **Bài học:** INSERT trong mã dạy và mã thật luôn ghi tên cột.
+
 ### 24/12/2026 — Khoá RAG — bài viết để người đọc hiểu là có người thật kiểm, trong khi đều do AI làm (RAGAICHAM2412)
 - **Triệu chứng:** Bài 8.3 ghi "điểm do chúng tôi tự chấm", "vì đã tự đọc"; các bài 0.4, 2.5, 3.6, 4.3, 5.5, 6.5, 7.5, 8.1 kể "người thứ hai", "người soát"; bản đọc trước trong gói tải về ghi "so bằng mắt". Cả hai lượt chấm và mọi lượt soát đều do mô hình AI làm, chưa có người nào đọc 52 câu trả lời.
 - **Nguyên nhân:** `content/courses/rag-vector-search/s00…s08`, `_du-lieu/DOC-TRUOC.md`: mô hình soạn bài viết ngôi "chúng tôi" như một nhóm người.

@@ -1220,7 +1220,9 @@ def save(db: psycopg.Connection, origin: str, p: Passage, store: Cache) -> None:
         db.execute(SAVE, values | {"valid_to": p.valid_to or None})
         db.execute("DELETE FROM pieces WHERE passage_id = %s", [p.id])
         db.cursor().executemany(
-            "INSERT INTO pieces VALUES (%s, %s, %s, %s)",
+            # ⟦with their names: somebody may add or rename a column|||ghi rõ tên: có thể có người thêm hay đổi tên cột⟧
+            "INSERT INTO pieces (passage_id, part, text, embedding) "
+            "VALUES (%s, %s, %s, %s)",
             [
                 (p.id, n, t, v)
                 for n, (t, v) in enumerate(zip(texts, vectors), start=1)

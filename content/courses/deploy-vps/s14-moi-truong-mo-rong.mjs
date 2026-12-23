@@ -57,7 +57,7 @@ ${gallery('dv-14', [[1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Một ảnh, 
 <p class="lead">A SWP391 team has exactly one server. The evening before the defence, one member wants to try a migration "just to see", another wants to show the lecturer a half-finished screen, and the demo for tomorrow runs on that same machine. Every experiment is an experiment on production. This lesson builds the copies that let a team try things without touching what users see — a staging copy, a copy per pull request — and the one rule that makes them worth having: the thing you tested must be the thing you ship.</p>
 
 <h3>Three environments, one image</h3>
-${slide('dv-14', 3, 'Build một lần, chạy staging và production từ CÙNG một ảnh, chỉ khác tệp env')}
+${slide('dv-14', 3, 'Build once, run staging and production from the SAME image, with only the env file different')}
 <p>An <em>environment</em> (môi trường) is one complete running copy of the system: app, database, cache, domain, secrets. Most projects need three:</p>
 <table>
 <tr><th>Environment</th><th>Who uses it</th><th>Data</th><th>Typical address</th></tr>
@@ -88,7 +88,7 @@ $ curl -s 127.0.0.1:19146/ ; curl -s 127.0.0.1:19147/
 <p>Read it the way you will read it after every release: the same <code>sha256</code> on both lines means the bytes are identical; the same <code>ban</code> (version) means the same commit; only <code>env</code> and <code>db</code> differ, and they differ because the <em>env file</em> differs. That is the whole contract. Chapter 13 pins image tags to commits; here you add the check that staging and production point at the same digest.</p>
 
 <h3>Configuration baked into the image cannot be promoted</h3>
-${slide('dv-14', 4, 'Cấu hình nướng vào ảnh lúc build: production gọi API của staging; sửa bằng đọc env lúc chạy')}
+${slide('dv-14', 4, 'Configuration baked in at build time: production calls the staging API; fixed by reading env at run time')}
 <p>Chapter 4.2 showed that build time and run time are different moments. Here is what that costs when you have two environments. Frontend frameworks read some variables <em>at build time</em> and copy their values into the JavaScript files — Next.js does this for every <code>NEXT_PUBLIC_*</code> variable. The lab reproduces it with a two-line Dockerfile:</p>
 <pre><code class="language-dockerfile">FROM nginx:1.27-alpine
 ARG NEXT_PUBLIC_API_URL                                    <span class="tok-comment"># chỉ có lúc BUILD</span>
@@ -116,7 +116,7 @@ $ docker inspect -f '{{.State.ExitCode}}' dv14-fe-thieu
 <p>Same image (<code>b7e9f01</code>), two containers, two APIs. The <code>\${API_URL:?message}</code> form makes the shell stop with an error if the variable is missing, so a forgotten variable is a container that refuses to start — loud — instead of a page that silently calls <code>undefined</code>. Chapter 4.2 has the full list of what is really build-time; the test here is simple: <strong>if a value differs between staging and production, it must not be read at build time.</strong></p>
 
 <h3>Staging data: realistic, and anonymised</h3>
-${slide('dv-14', 5, 'Dữ liệu staging: dump rồi ẩn danh bằng một câu UPDATE, kiểm lại không còn email thật')}
+${slide('dv-14', 5, 'Staging data: dump, anonymise with one UPDATE, check that no real email is left')}
 <p>Staging with ten test rows hides every bug that appears at 5,000 rows: the slow query, the page that assumes one appointment per patient, the export that times out. So teams copy production. A raw copy, though, puts real names, phone numbers and — for a clinic booking app — health notes on a machine that is less protected, that more people can log into, and whose backups nobody watches. It also lets staging send real emails and SMS to real people. In Vietnam personal data is regulated (the Personal Data Protection Law No. 91/2025/QH15 and Decree 356/2025/ND-CP, which replaced Decree 13/2023/ND-CP from 1 January 2026); outside any law, it is simply the patients' data, not the team's.</p>
 <p>The lab database has 5,000 patients and 20,000 appointments. The anonymising step replaces every column that identifies a person and keeps everything else — ids, foreign keys, dates, statuses — so the data still behaves like production:</p>
 <pre><code class="language-sql">BEGIN;
@@ -159,7 +159,7 @@ $ psql … -c "SELECT count(*) AS lich_hen, count(DISTINCT benh_nhan_id) AS bn F
 </table>
 
 <h3>A preview address per pull request</h3>
-${slide('dv-14', 6, 'Preview theo PR: một nginx bắt số PR trong tên miền, chuyển tới container cùng số')}
+${slide('dv-14', 6, 'A preview for each PR: one nginx takes the PR number from the domain and forwards to that container')}
 <p>Staging holds one version at a time; a team of five with three open pull requests queues up for it. A <em>preview environment</em> gives each pull request its own address — <code>pr-12.preview.vidu.test</code> — so a reviewer (or the lecturer) clicks and sees exactly that branch. Vercel and Render do this automatically; on your own server it is one nginx rule and one container per PR:</p>
 <pre><code class="language-nginx">server {
     listen 80;
@@ -201,7 +201,7 @@ jobs:
 <p>The line people forget is the <code>closed</code> branch. Without it, every PR ever opened leaves a container running on a 2 GB server; after a month the machine is out of memory for reasons nobody can see in <code>git log</code>.</p>
 
 <h3>Feature flags: deploying is not releasing</h3>
-${slide('dv-14', 7, 'Feature flag: mã mới đã lên máy nhưng người dùng chỉ thấy khi bật cờ, 10% → 100% → tắt')}
+${slide('dv-14', 7, 'Feature flags: the new code is deployed, users see it only when the flag is on, 10% → 100% → off')}
 <p>Everything so far ties "the code is on the server" to "users see it". A <em>feature flag</em> (cờ tính năng) cuts that tie: the new checkout is deployed but hidden behind an <code>if</code>, and a value you can change at run time decides who sees it. The lab app reads the percentage from Redis on every request and gives each user a fixed bucket 0–99:</p>
 <pre><code class="language-python">def bucket(user):
     return zlib.crc32(user.encode()) % 100      <span class="tok-comment"># cùng một người ⇒ luôn cùng một số</span>
@@ -233,7 +233,7 @@ $ curl -s "127.0.0.1:19141/checkout?u=cuong"
 <div class="callout warn"><strong>A flag is debt.</strong> Each flag doubles the paths through that code. When a release flag reaches 100%, remove the flag and the old branch in one pull request. A project with thirty forgotten flags has code paths that no one has run in a year — and the day someone flips one back, it breaks.</div>
 
 <h3>What staging must share with production — and what it must not</h3>
-${slide('dv-14', 8, 'Staging giống production ở mã, phần mềm, tên biến, migration; khác ở dữ liệu, bên thứ ba, quyền vào')}
+${slide('dv-14', 8, 'Staging matches production in code, software, variable names, migrations; it differs in data, third parties, access')}
 <table>
 <tr><th></th><th>The same as production</th><th>Different on purpose</th></tr>
 <tr><td>Code</td><td>the same image digest</td><td>new versions arrive here first</td></tr>
@@ -579,7 +579,7 @@ staging</div>
 <p class="lead">Every chapter so far had one machine, so every problem with that machine — a kernel update that needs a reboot, a full disk, a provider's maintenance window, an OOM kill — was a problem for every user at once. The usual next step is a second server and a <em>load balancer</em> (bộ cân bằng tải) in front of both. This lesson builds exactly that from three lab VPSes, pulls the network cable of one under load, and finds out what breaks: the obvious things (sessions, uploads) and one that was not obvious at all.</p>
 
 <h3>What a load balancer adds, and what it does not</h3>
-${slide('dv-14', 9, 'Một bộ cân bằng tải trước hai máy app; Redis và Postgres dùng chung; LB và DB vẫn là điểm chết')}
+${slide('dv-14', 9, 'One load balancer in front of two app machines; Redis and Postgres shared; the LB and the DB are still single points of failure')}
 <p>The lab is three Ubuntu 24.04 containers with sshd on one Docker network, reached from the Mac over SSH like rented servers:</p>
 <table>
 <tr><th>Machine</th><th>Address</th><th>SSH from the Mac</th><th>Runs</th></tr>
@@ -592,7 +592,7 @@ ${slide('dv-14', 9, 'Một bộ cân bằng tải trước hai máy app; Redis v
 <p>A load balancer gives you three things: users keep being served when one app server dies; you can deploy one server at a time; and you can add capacity by adding servers. It does <strong>not</strong> remove every single point of failure. The balancer itself is now one machine, and the database is one machine. Providers sell a managed load balancer (several machines behind one address) and managed databases with replicas precisely for that; a student project can accept both, as long as it knows it did.</p>
 
 <h3>nginx as a load balancer, and the <code>zone</code> it needs</h3>
-${slide('dv-14', 10, 'nginx upstream: thiếu zone thì mười worker mỗi cái tự đếm, mười request mới đều về vps1')}
+${slide('dv-14', 10, 'nginx upstream: without a zone ten workers count separately, and ten new requests all go to vps1')}
 <p>An <code>upstream</code> block lists the servers; <code>proxy_pass</code> sends requests to the group (cú pháp đầy đủ: <code>/courses/nginx</code>):</p>
 <pre><code class="language-nginx">upstream app {
     zone app 64k;                                             <span class="tok-comment"># trạng thái CHUNG cho mọi worker</span>
@@ -636,7 +636,7 @@ $ for i in $(seq 1 10); do curl -s localhost/; done | sort | uniq -c
 <p><code>worker_processes auto</code> started ten workers (one per CPU the container sees). Without a zone, each worker keeps its own round-robin position, starting at the first server. Ten new connections landed on ten different workers, and each worker's "first turn" was vps1. With real traffic it evens out over time, but the per-worker state also means one worker can keep sending to a server another worker already knows is dead. The <code>zone</code> is one line; put it in every upstream.</p>
 
 <h3>Pull the network cable of one server under load</h3>
-${slide('dv-14', 11, 'Rút mạng một máy lúc có tải: nginx để một request treo, HAProxy chỉ chậm hai request rồi đánh dấu DOWN')}
+${slide('dv-14', 11, 'Unplugging a machine under load: nginx leaves one request hanging, HAProxy slows two and marks it DOWN')}
 <p>A small load script on <code>dv14-lb</code> sends requests back to back and writes one line per request — second, status, time, which server answered:</p>
 <pre><code class="language-bash">#!/bin/bash
 <span class="tok-comment"># tai.sh &lt;giây&gt; &lt;url&gt; — bắn request liên tục; mỗi dòng: giây-thứ  mã  thời-gian  máy-trả-lời</span>
@@ -665,7 +665,7 @@ $ sudo cat /var/log/nginx/error.log
 <p>One request hung: it had already been sent on a kept-alive connection to vps2 when the cable was pulled, so nginx was waiting for a reply that would never come. <code>curl -m 10</code> gave up at 10 s; a browser would have waited for nginx's <code>proxy_read_timeout</code>, 60 s by default. The next request that tried vps2 paid the 2-second <code>proxy_connect_timeout</code> and was retried on vps1; then vps2 was skipped for <code>fail_timeout</code>. That is <em>passive</em> health checking: nginx (the free version) learns that a server is dead only when a real user's request fails on it.</p>
 
 <h3>HAProxy asks each server every second</h3>
-${slide('dv-14', 12, 'HAProxy kiểm sức khoẻ chủ động: GET /health mỗi giây, hai lần hỏng là DOWN, xem bằng show stat')}
+${slide('dv-14', 12, 'HAProxy\'s active health check: GET /health every second, two failures mean DOWN, seen with show stat')}
 <p>HAProxy is a dedicated load balancer. Its main advantage here is <em>active</em> health checks: it calls <code>/health</code> on each server on its own schedule, with no user involved.</p>
 <pre><code class="language-ini">global
     stats socket /run/haproxy.sock mode 660 level admin   <span class="tok-comment"># cổng điều khiển lúc chạy</span>
@@ -708,7 +708,7 @@ app,BACKEND,UP,,0,43,</div>
 <p>Many setups use both: nginx for TLS and static files, HAProxy (or a cloud load balancer) to spread requests. For two servers, either is fine as long as the timeouts are set on purpose.</p>
 
 <h3>State has to leave the machine</h3>
-${slide('dv-14', 13, 'Phiên trong bộ nhớ: đăng nhập ở vps1, sang vps2 thành chưa đăng nhập; ảnh lưu ở vps1 thì vps2 404; phiên ra Redis thì hết')}
+${slide('dv-14', 13, 'Sessions in memory: log in on vps1, be logged out on vps2; an image saved on vps1 is a 404 on vps2; sessions in Redis fix it')}
 <p>With one server, "store the session in memory" and "save the upload to <code>/srv/uploads</code>" both work. With two, they become random failures:</p>
 <div class="out">$ curl -s -c jar -X POST "localhost/login?u=cuong"
 {"dang_nhap": "cuong", "may": "dv14-vps1"}
@@ -752,7 +752,7 @@ $ docker exec dv14-redis redis-cli -n 1 TTL sess:aa3d78235bbd0d3f
 <p><em>Sticky sessions</em> (<code>ip_hash</code>, or a cookie the balancer reads) are the band-aid: each user stays on one server. It hides the problem until that server dies or is taken out for a deploy — at which point its users are logged out anyway — and it spreads load unevenly when many users share one IP (a whole university behind one NAT). Use it only as a bridge while moving state out.</p>
 
 <h3>A graceful stop that wasn't: the old process kept serving</h3>
-${slide('dv-14', 14, 'Tiến trình cũ đã thôi nghe cổng nhưng giữ kết nối keep-alive của nginx nên vẫn phục vụ; sửa bằng Connection close + timeout')}
+${slide('dv-14', 14, 'The old process no longer listens but keeps nginx\'s keep-alive connection and still serves; fixed with Connection close + timeout')}
 <p>The Redis switch above did not work the first time. After <code>app-restart</code> on both machines, half the requests still said "not logged in" — from vps1, which had the new setting. The machine told the story:</p>
 <div class="out">$ pgrep -af app.py
 231 python3 /srv/app/current/app.py
@@ -841,7 +841,7 @@ dv14-vps2: v3 len
 <p>The "mixed versions" column is the catch of rolling deploys: for a few seconds v2 and v3 serve at once, so v3 must work with v2's data and v2 must survive v3's database changes. That is exactly the expand/contract migration rule of Chapter 5 — with two servers it stops being optional.</p>
 
 <h3>Canary: let 10% try it first</h3>
-${slide('dv-14', 16, 'Canary: đặt trọng số 9:1 trên HAProxy lúc chạy, 100 trên 1000 request tới bản mới')}
+${slide('dv-14', 16, 'Canary: set 9:1 weights on HAProxy at run time, 100 of 1000 requests go to the new version')}
 <div class="out"># dv14-vps2 runs v5 (the canary), dv14-vps1 still v4
 $ echo "set weight app/vps1 9" | sudo socat stdio /run/haproxy.sock
 $ echo "set weight app/vps2 1" | sudo socat stdio /run/haproxy.sock
@@ -1265,7 +1265,7 @@ $ ./rolling.sh v2
 <p class="lead">"Where do we deploy?" is usually settled by whoever has used something before. This lesson settles it with two questions instead: <em>which layers do you still have to look after</em>, and <em>what will it cost this month and in the month the project gets popular</em>. The prices are read from each provider's official page on 29/09/2026 — they will change, so the method matters more than the numbers.</p>
 
 <h3>Who looks after which layer</h3>
-${slide('dv-14', 17, 'Bảng trách nhiệm: VPS bạn lo mọi tầng từ hệ điều hành; PaaS lo build, tráo, HTTPS; serverless lo cả mở rộng')}
+${slide('dv-14', 17, 'The responsibility table: on a VPS you own every layer from the OS up; a PaaS handles build, swap, HTTPS; serverless handles scaling too')}
 <p>Section 0 introduced seven places a website can run. Here the four that matter for a real project are compared layer by layer:</p>
 <table>
 <tr><th>Layer</th><th>VPS (Chapters 1–13)</th><th>PaaS (Render, Railway, Fly.io)</th><th>Serverless (Vercel Functions, AWS Lambda)</th><th>Kubernetes</th></tr>
@@ -1285,7 +1285,7 @@ ${slide('dv-14', 17, 'Bảng trách nhiệm: VPS bạn lo mọi tầng từ hệ
 </ul>
 
 <h3>Real VPS prices (as of 09/2026)</h3>
-${slide('dv-14', 18, 'Giá VPS thật tính đến 09/2026: DigitalOcean theo RAM, Hetzner rẻ ở châu Âu nhưng xa Việt Nam')}
+${slide('dv-14', 18, 'Real VPS prices as of 09/2026: DigitalOcean by RAM, Hetzner cheap in Europe but far from Vietnam')}
 <table>
 <tr><th>DigitalOcean Basic (Regular)</th><th>RAM · vCPU · SSD</th><th>Outbound transfer</th><th>$/month</th></tr>
 <tr><td>smallest</td><td>512 MiB · 1 · 10 GB</td><td>500 GiB</td><td>4</td></tr>
@@ -1306,7 +1306,7 @@ ${slide('dv-14', 18, 'Giá VPS thật tính đến 09/2026: DigitalOcean theo RA
 <p>The same money buys very different machines depending on where they are: a 4 GB Hetzner server in Germany costs about a third of a smaller one in Singapore. Lesson 14.4 measures what that distance costs a user in Vietnam — about 200 ms per round trip.</p>
 
 <h3>Real PaaS and serverless prices (as of 09/2026)</h3>
-${slide('dv-14', 19, 'Giá PaaS và serverless 09/2026 kèm bẫy: Vercel Hobby phi thương mại, Render free ngủ 15 phút, Postgres free 30 ngày')}
+${slide('dv-14', 19, 'PaaS and serverless prices 09/2026 with their traps: Vercel Hobby is non-commercial, Render free sleeps after 15 minutes, free Postgres lasts 30 days')}
 <table>
 <tr><th>Platform</th><th>Free</th><th>Smallest paid</th><th>Catch</th></tr>
 <tr><td><strong>Vercel</strong></td><td>Hobby $0: 100 GB Fast Data Transfer, 1M function invocations, 4 h Active CPU per month; usage is capped, no overage</td><td>Pro $20 per developer seat per month: 1 TB then $0.15/GB</td><td>Hobby is for <strong>non-commercial, personal use only</strong> (Vercel's fair-use guidelines)</td></tr>
@@ -1354,7 +1354,7 @@ $ ps -o rss=,cmd= -C python3    # inside dv14-vps1
 <p>Whatever you choose, keep the way out open: a Dockerfile, configuration in environment variables (14.1), a standard PostgreSQL rather than a provider-only database API, uploads in S3-compatible storage. Then moving from PaaS to a VPS (or back) is a weekend, not a rewrite — Lesson 14.4 does exactly such a move.</p>
 
 <h3>Kubernetes, next to what you already built</h3>
-${slide('dv-14', 21, 'Manifest Deployment của Kubernetes ánh xạ đúng từng việc của bài 14.2: replicas, readinessProbe, rollingUpdate')}
+${slide('dv-14', 21, 'A Kubernetes Deployment manifest maps to each job of lesson 14.2: replicas, readinessProbe, rollingUpdate')}
 <p>Kubernetes is easier to understand once you have done its job by hand. The Deployment below (shown for comparison, <strong>not run</strong> in this course) describes what Lesson 14.2 built with two servers, HAProxy and <code>rolling.sh</code>:</p>
 <pre><code class="language-yaml">apiVersion: apps/v1
 kind: Deployment
@@ -1637,7 +1637,7 @@ arm64</div>
 <p class="lead">Sooner or later every project moves: the trial credit runs out, a cheaper provider appears, the machine is too small, or it is on the wrong continent. Moving a website is easy. Moving it <em>without losing the bookings made during the move</em> is the part people get wrong — and nobody notices until a patient arrives for an appointment the new server has never heard of. This lesson chooses a new server by measuring, moves a live database and its uploads between two lab VPSes, and measures what the shortcut costs.</p>
 
 <h3>Choosing a VPS: four numbers, and where it is</h3>
-${slide('dv-14', 22, 'Độ trễ đo từ Việt Nam: Singapore 37 ms, châu Âu và Mỹ 180–235 ms mỗi vòng đi-về')}
+${slide('dv-14', 22, 'Latency measured from Vietnam: Singapore 37 ms, Europe and the US 180–235 ms per round trip')}
 <p>Four numbers decide whether a plan fits: <strong>RAM</strong> (a group project with Postgres, an API and a Next.js server needs about 2 GB; cuongthai.com runs on 6 GB), <strong>vCPU</strong> (1–2 is plenty until you build on the server — Chapter 8 says don't), <strong>disk</strong> (at least 40 GB: images, logs and Docker's build cache filled cuongthai.com's disk once) and <strong>outbound transfer</strong> per month. The fifth thing is not on the plan: the distance to your users. It was measured from a Fedora machine at home in Vietnam, against the public speed-test hosts Hetzner runs in each location:</p>
 <pre><code class="language-bash">for h in sin fsn1 hel1 ash hil; do
   printf "%-24s" $h-speed.hetzner.com
@@ -1653,7 +1653,7 @@ hil-speed.hetzner.com   0.180569</div>
 <p><code>time_connect</code> is the time for the TCP handshake, which is about one round trip (RTT). Taking the minimum of seven removes the noise of a busy home network (run from the Mac on another network, three tries to Singapore gave 85, 138 and 326 ms, so measure somewhere quiet). Singapore is 37 ms away; Falkenstein in Germany 213 ms, Helsinki 235 ms, Virginia 223 ms, Oregon 181 ms. Opening a new HTTPS page costs roughly three to four round trips (TCP, TLS, the request) before the first byte, so the German server adds about 0.5–0.7 s to every first page load for a user in Vietnam — more than any code optimisation will win back. That is why the cheap CX23 in Germany (14.3) is the wrong machine for a Vietnamese audience, and the right one for a European one.</p>
 
 <h3>Measure the new machine before moving in</h3>
-${slide('dv-14', 23, 'Đo máy mới: nproc, free, memory.max, fio 4k ngẫu nhiên, iperf3 — trong container chỉ là minh hoạ')}
+${slide('dv-14', 23, 'Measuring a new machine: nproc, free, memory.max, fio 4k random, iperf3; in a container these are only an illustration')}
 <p>A plan's description is a promise; measure it on the day you get the machine, with commands you will run the same way on the next provider. On the lab VPS:</p>
 <div class="out">$ nproc; free -h | head -2; df -h / | tail -1
 10
@@ -1684,7 +1684,7 @@ $ iperf3 -c 172.30.14.102 -t 5
 <p><code>iperf3 -s</code> on one machine and <code>iperf3 -c &lt;ip&gt;</code> on the other measure the network between an app server and a database server (14.2). Run each test on the old and the new server; the comparison, not the absolute number, is what you are buying.</p>
 
 <h3>Lower the TTL first — it only works after the old TTL</h3>
-${slide('dv-14', 24, 'Hạ TTL trong zone nhưng resolver vẫn giữ số cũ 110 giây; lịch chuyển nhà T trừ một ngày tới T cộng vài ngày')}
+${slide('dv-14', 24, 'The TTL is lowered in the zone, but a resolver keeps the old one for 110 seconds; the migration calendar from T minus one day to T plus a few days')}
 <p>Chapter 12.1 showed that a resolver keeps an answer until its TTL runs out. The consequence for a move is easy to get wrong: lowering the TTL does not take effect immediately either. In the lab, the record had a TTL of 120 s; a resolver had just cached it; the zone was then changed to 20 s:</p>
 <pre><code class="language-ini">$TTL 120                                   <span class="tok-comment"># trước khi hạ</span>
 @   IN SOA ns1.vidu.test. admin.vidu.test. ( 2026092901 3600 600 86400 30 )
@@ -1712,7 +1712,7 @@ resolver đệm   : vidu.test. 104 IN A 172.30.14.201
 </table>
 
 <h3>The move, in one script</h3>
-${slide('dv-14', 25, 'Script cắt chuyển: đóng băng ghi, dump sang máy mới qua SSH, rsync lượt 2, so số dòng và md5, máy cũ chuyển tiếp, đổi A')}
+${slide('dv-14', 25, 'The cut-over script: freeze writes, dump to the new machine over SSH, second rsync, compare row counts and md5, the old machine forwards, change A')}
 <p>The lab has an "old" server <code>dv14-old</code> (172.30.14.201) with Postgres 16 holding the clinic database (20,000 appointments) and 400 uploaded images (60 MB), and a small writer that keeps adding an appointment and an image every half second — the live site. The "new" server <code>dv14-new</code> (172.30.14.202) has Postgres installed and an empty database. First, while the site is still live, copy the bulk of the files:</p>
 <div class="out">$ time rsync -aH --stats deploy@172.30.14.201:/srv/uploads/ /srv/uploads/    # pass 1: old site STILL running
 Number of files: 412 (reg: 411, dir: 1)
@@ -1774,7 +1774,7 @@ may: dv14-new
 <p><strong>The freeze in a real app</strong> is a maintenance flag: the API returns 503 with <code>Retry-After</code> for writes (or the whole site shows a maintenance page) while reads may continue. Announce it; three seconds in the lab becomes a few minutes with a real database, which is why it is scheduled at night.</p>
 
 <h3>Copying while the site still writes loses data</h3>
-${slide('dv-14', 26, 'Dump lúc web cũ vẫn ghi rồi đổi ngay: 19 lịch hẹn chỉ nằm trên máy cũ; làm đúng thì đóng băng khoảng 3 giây')}
+${slide('dv-14', 26, 'A dump while the old site still writes, then an immediate switch: 19 bookings exist only on the old machine; done right, writes freeze for about 3 seconds')}
 <p>The tempting shortcut skips the freeze: dump, restore, switch DNS, done. The lab ran exactly that with the writer still going, and compared ten seconds later:</p>
 <div class="out"># dump taken while the old site was STILL writing; DNS switched at once; 10 seconds later:
 dv14-old lich_hen=20239
@@ -1782,7 +1782,7 @@ dv14-new lich_hen=20220</div>
 <p>Nineteen appointments were booked on the old server after the dump started — each user saw "booked successfully" — and they exist only there. Nothing errors. The new server is missing them forever, and the old server keeps receiving more from everyone whose DNS has not changed yet. The fix is the rule the script follows: <strong>at any moment, exactly one server accepts writes.</strong> For a database of tens of gigabytes, where a dump takes an hour, the freeze would be too long; the tool then is a streaming replica on the new server, kept in sync while the old one runs, and promoted at the cut-over — the same rule, a shorter freeze (<code>/courses/postgresql</code>).</p>
 
 <h3>Where surprise bills come from</h3>
-${slide('dv-14', 27, 'Hoá đơn bất ngờ: băng thông ra, snapshot tích mãi, máy quên tắt, IPv4, serverless vọt, DB có quản lý')}
+${slide('dv-14', 27, 'Surprise bills: outbound traffic, snapshots piling up, forgotten machines, IPv4, serverless spikes, managed databases')}
 <table>
 <tr><th>Item</th><th>Why it surprises</th><th>Figures (as of 09/2026)</th><th>Prevent</th></tr>
 <tr><td>Outbound bandwidth</td><td>video/images served straight from the VPS; a scraper downloads everything</td><td>DigitalOcean $0.01/GiB beyond the pool; Vercel Pro and Render $0.15/GB</td><td>media through a CDN / R2 (Chapter 12.4); a billing alert</td></tr>
@@ -2106,8 +2106,8 @@ $ which rsync
 <li>I can deploy one server at a time, run a canary, and compare VPS, PaaS, serverless and Kubernetes by responsibilities and real prices.</li>
 <li>I can move to a new server: lower the TTL in time, freeze writes, dump/restore, rsync twice, compare, forward, and switch DNS.</li>
 </ul>
-${slide('dv-14', 29, 'Bảng tra nhanh Chương 14 (1/2): môi trường và nhiều máy')}
-${slide('dv-14', 30, 'Bảng tra nhanh Chương 14 (2/2): nền tảng, chi phí, chuyển nhà')}
+${slide('dv-14', 29, 'Quick reference: Chapter 14 (1/2): environments and several machines')}
+${slide('dv-14', 30, 'Quick reference: Chapter 14 (2/2): platforms, costs, migration')}
 <div class="callout">
 <p><strong>What this chapter established.</strong> One image started twice with two env files gave identical digests and different databases, while a URL baked in at build time made "production" call the staging API; writing <code>config.js</code> at start-up fixed it, and a missing variable stopped the container with exit code 2. An anonymising <code>UPDATE</code> left 0 real emails and all 20,000 appointments linked; a Redis flag moved a feature from 0% to 90, 495 and 1,000 of 1,000 users and back to 0 without a restart (14.1). Behind a balancer, an nginx upstream without <code>zone</code> sent 10 of 10 new requests to one server; pulling a server's network left one request hanging behind nginx and none failing behind HAProxy's active checks; sessions in memory logged users out on every other click; an old process kept serving through keep-alive connections until shutdown closed them; a rolling deploy had 0 errors where restarting both servers had 325 (14.2). Real prices put the same student project between about $8 and $45 a month, with two free tiers that sleep or expire (14.3). And a scripted move froze writes for about three seconds and matched counts and checksums on both sides, while skipping the freeze lost 19 appointments in ten seconds (14.4).</p>
 </div>

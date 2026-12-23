@@ -68,7 +68,7 @@ ${gallery('dk-03', [
 <p class="lead"><code>nginx</code> looks like a name. It is actually four fields with three of them left blank, and Docker fills the blanks in with defaults you never see. Knowing what those defaults are is the difference between "it pulled something" and knowing exactly what you are about to run on your server.</p>
 
 <h3>The four parts</h3>
-${slide('dk-03', 3, '“nginx” là 4 trường — Docker tự điền 3')}
+${slide('dk-03', 3, '“nginx” has 4 fields; Docker fills in 3 of them')}
 <pre><code class="language-bash"><span class="tok-comment"># The full form, with nothing left out:</span>
 docker.io/library/nginx:1.27-alpine
 <span class="tok-comment"># ^^^^^^^^ ^^^^^^^ ^^^^^ ^^^^^^^^^^^</span>
@@ -99,7 +99,7 @@ nginx:1.27-alpine 65645c7bb6a0</div>
 
 
 <h3>How Docker splits a name: the dot, colon or localhost rule</h3>
-${slide('dk-03', 4, 'Có dấu chấm, dấu hai chấm hay localhost ⇒ mới là registry')}
+${slide('dk-03', 4, 'A dot, a colon or localhost ⇒ only then is it a registry')}
 <p>Everything before the first <code>/</code> is ambiguous: it could be a registry host (<code>ghcr.io</code>) or a Docker Hub account (<code>bitnami</code>). Docker settles it with one mechanical rule — no lookup, no guessing. The first component is a <strong>registry</strong> only if it contains a <code>.</code> (a domain), contains a <code>:</code> (a port), or is exactly <code>localhost</code>. Otherwise it is a <strong>namespace</strong> on Docker Hub. A name with no <code>/</code> at all gets both defaults: registry <code>docker.io</code>, namespace <code>library</code>.</p>
 <table>
 <tr><th>You type</th><th>First component is…</th><th>Docker actually asks for</th></tr>
@@ -138,7 +138,7 @@ docker image inspect nginx:1.27-alpine --format '{{index .RepoDigests 0}}'</code
 <li>Break it on purpose with <code>myregistry/app</code>, <code>myregistry:5000/app</code> and <code>NGINX</code>, and match each error to a row of the table above.</li>
 </ol>
 <h3>Official images and everything else</h3>
-${slide('dk-03', 5, 'Phần trước dấu / cho biết ai chịu trách nhiệm về ảnh')}
+${slide('dk-03', 5, 'The part before / tells you who is responsible for the image')}
 <pre><code class="language-bash">docker pull nginx:1.27-alpine        <span class="tok-comment"># official: library namespace, no slash</span>
 docker pull bitnami/nginx:latest     <span class="tok-comment"># a company's image</span>
 docker pull ghcr.io/jqlang/jq:latest <span class="tok-comment"># a project's own registry</span>
@@ -158,7 +158,7 @@ ghcr.io/jqlang/jq   latest         5.24MB</div>
 
 
 <h3>What is actually in there: the manifest</h3>
-${slide('dk-03', 6, 'Một tag trỏ tới một chỉ mục — bên dưới là nhiều ảnh')}
+${slide('dk-03', 6, 'One tag points to an index, with several images underneath')}
 <pre><code class="language-bash">docker buildx imagetools inspect nginx:1.27-alpine | head -12</code></pre>
 <div class="out">Name:      docker.io/library/nginx:1.27-alpine
 MediaType: application/vnd.oci.image.index.v1+json
@@ -211,7 +211,7 @@ docker image inspect nginx:1.27-alpine --format '{{json .Config.Labels}}' | tr '
 
 
 <h3>Labels vs annotations: where the provenance of an official image really is</h3>
-${slide('dk-03', 7, 'Nguồn gốc ảnh nằm ở annotation — không phải ở label')}
+${slide('dk-03', 7, 'An image\'s origin is in its annotations, not in its labels')}
 <p>There are two places metadata can be attached to an image, and they are easy to confuse. A <strong>label</strong> lives inside the image <em>config</em> — you write it with <code>LABEL</code> in a Dockerfile or <code>--label</code> on <code>docker build</code>, and <code>docker image inspect</code> shows it under <code>.Config.Labels</code>. An <strong>annotation</strong> is attached to a <em>manifest or index</em> in the registry — <code>docker image inspect</code> does not show it at all; <code>docker buildx imagetools inspect</code> does. Docker's official-images pipeline records the source repository, commit and version as annotations, so that is where to look:</p>
 <pre><code class="language-bash">docker buildx imagetools inspect nginx:1.27-alpine | sed -n '9,17p'</code></pre>
 <div class="out">  Annotations:
@@ -557,7 +557,7 @@ done</code></pre>
 <p class="lead">A tag is a <em>label stuck on an image</em>, and labels can be peeled off and stuck on something else. That one sentence is behind a large share of "it worked yesterday" incidents, and the fix costs one line.</p>
 
 <h3>Watch a tag move</h3>
-${slide('dk-03', 8, 'Tag là nhãn dán: docker tag dời nó đi không cảnh báo')}
+${slide('dk-03', 8, 'A tag is a sticker: docker tag moves it without a warning')}
 <pre><code class="language-bash">docker pull alpine:3.20
 docker tag alpine:3.20 demo:v1
 docker images demo --format '{{.Repository}}:{{.Tag}} {{.ID}}'
@@ -576,7 +576,7 @@ demo:v1 73aaf090f3d8</div>
 
 
 <h3>Where &lt;none&gt; images really come from: pulling a tag that moved</h3>
-${slide('dk-03', 9, 'Kéo lại một tag đã dời ⇒ ảnh cũ thành mồ côi')}
+${slide('dk-03', 9, 'Pull a tag that has moved ⇒ the old image becomes an orphan')}
 <p>The realistic way to manufacture dangling images is the deploy loop of a small project: a build machine pushes a new image under the same tag (<code>:latest</code>, or <code>:main</code>), and the server runs <code>docker pull</code>. The server's local tag follows the registry to the new image, and the previous image — which had no other name on that server — is left nameless. We reproduced it with the course's two machines: the Mac built and pushed to a local <code>registry:2</code>, the Linux box played the server.</p>
 <pre><code class="language-bash"><span class="tok-comment"># on the server (Linux, Docker 29.6) — release A is running</span>
 docker pull localhost:18030/dk03-web:latest
@@ -593,7 +593,7 @@ dk03-web 85cc7a3cc38a Exited (0) 3 seconds ago</div>
 <p>Three things to read in that output. The new image <code>bd97053ba6fc</code> took the name. The old one <code>85cc7a3cc38a</code> is now <code>&lt;none&gt;:&lt;none&gt;</code>. And the container that was created from release A now shows only an ID in its IMAGE column — it has lost the name too, which is why "which version is this container running?" becomes hard to answer. We then removed the container and pushed a third release: the dangling list grew to two. One more dangling image per deploy, forever, until somebody prunes (Lesson 3.5).</p>
 <div class="callout"><strong>Measured on Docker 29: rebuilding does not leave &lt;none&gt; behind — pulling does.</strong> On the classic image store, <code>docker build -t app:dev .</code> twice left the first build as <code>&lt;none&gt;</code>. On both course machines (Docker 29, containerd image store) rebuilding the same tag twice left <em>nothing</em>: <code>docker images -a</code> no longer lists the previous build at all, even while a stopped container still references it. So on a developer machine dangling images mostly come from pulls and from older Docker versions; on a server that pulls on every deploy, they pile up exactly as shown above.</div>
 <h3>What :latest actually means</h3>
-${slide('dk-03', 10, ':latest chỉ là tên mặc định — hôm nay nó là Postgres 18')}
+${slide('dk-03', 10, ':latest is only the default name; today it is Postgres 18')}
 <div class="kv-grid">
   <div class="kv"><span class="k">It is a default, not a superlative</span><span class="v"><code>latest</code> is simply the tag name Docker assumes when you do not give one. It has no built-in relationship to time or version numbers.</span></div>
   <div class="kv"><span class="k">It may not be the newest</span><span class="v">Many projects point <code>latest</code> at the newest <em>stable</em> release, so a prerelease is newer. Others stop updating it entirely — a repository can have a <code>latest</code> from 2021 and a <code>3.20</code> from last week.</span></div>
@@ -642,7 +642,7 @@ exited 1</div>
 
 
 <h3>Digests: the immutable name</h3>
-${slide('dk-03', 11, 'Digest = SHA-256 của chính các byte manifest')}
+${slide('dk-03', 11, 'A digest = the SHA-256 of the manifest\'s own bytes')}
 <pre><code class="language-bash">docker image inspect nginx:1.27-alpine --format '{{index .RepoDigests 0}}'
 docker pull nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
 docker images nginx --format '{{.Repository}}:{{.Tag}} {{.ID}}'</code></pre>
@@ -696,7 +696,7 @@ docker buildx imagetools inspect --format '{{.Manifest.Digest}}' postgres:16-alp
 
 
 <h3>Two kinds of digest, seen failing — and which one wins over a tag</h3>
-${slide('dk-03', 12, 'Hai loại digest: của chỉ mục (đúng) và của một nền tảng (bẫy)')}
+${slide('dk-03', 12, 'Two kinds of digest: of the index (right) and of one platform (a trap)')}
 <p>The warning above is easy to nod at and hard to picture, so here it is for real. The Mac built <code>dk03-multi:1</code> for two platforms (Lesson 3.4) and pushed it; its <em>index</em> digest is <code>e2ff2c8a…</code>, and inside it the <code>linux/arm64</code> manifest has its own digest <code>5d668cf2…</code>. On the amd64 Linux machine:</p>
 <pre><code class="language-bash">docker run --rm localhost:18030/dk03-multi:1
 docker run --rm localhost:18030/dk03-multi@sha256:5d668cf2c0455d7ab88dc05757876e5b59fd95c5dd7bde06a62a05e37dd8b6ba; echo "exit=$?"</code></pre>
@@ -720,7 +720,7 @@ docker.io/library/nginx:latest@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3
 </div>
 
 <h3>Tagging your own images</h3>
-${slide('dk-03', 13, 'Ghim tag@digest và chiến lược đặt tag')}
+${slide('dk-03', 13, 'Pinning tag@digest, and a tagging strategy')}
 <pre><code class="language-bash"><span class="tok-comment"># One build, several names — tags are cheap; the image is stored once</span>
 GIT_SHA=\$(git rev-parse --short HEAD)
 docker build -t app:latest \\
@@ -1100,7 +1100,7 @@ docker buildx imagetools inspect postgres:latest --format '{{json (index .Image 
 <p class="lead">A registry is a web server that speaks one small standard HTTP API for storing and serving image layers. That is the whole idea — which is why Docker Hub, GitHub's registry, AWS ECR and a container you run yourself are interchangeable as far as <code>docker pull</code> is concerned.</p>
 
 <h3>Logging in, and where the password goes</h3>
-${slide('dk-03', 16, 'config.json: mật khẩu chỉ được base64 — không phải mã hoá')}
+${slide('dk-03', 16, 'config.json: the password is only base64, not encrypted')}
 <pre><code class="language-bash">echo "\$DOCKER_TOKEN" | docker login -u cuonghoang1103 --password-stdin
 cat ~/.docker/config.json</code></pre>
 <div class="out">Login Succeeded
@@ -1160,7 +1160,7 @@ cuong:matkhau123</div>
 </div>
 
 <h3>Pushing an image</h3>
-${slide('dk-03', 14, 'Registry chỉ là một API HTTP — đẩy là vài lệnh PUT')}
+${slide('dk-03', 14, 'A registry is just an HTTP API; a push is a few PUT requests')}
 <pre><code class="language-bash"><span class="tok-comment"># The repository name must match where it is going — tag, then push</span>
 docker pull alpine:3.20
 docker tag alpine:3.20 cuonghoang1103/demo:1.0
@@ -1176,7 +1176,7 @@ docker push ghcr.io/cuonghoang1103/demo:1.0</code></pre>
 <p><code>Mounted from library/alpine</code> is the registry telling you it already has that layer and did not need the upload. Push a 200MB image based on a common base and only your own layers actually travel — which is Lesson 1.2's content-addressed storage paying off across the network.</p>
 <p class="note-ct">The push output above (to Docker Hub) is illustrative — this course does not push to real accounts, and its digest line was not from a real run. Below is the same mechanism, recorded for real against a local <code>registry:2</code>.</p>
 <h3>What docker push actually sends — watched on your own registry</h3>
-${slide('dk-03', 15, 'Tầng registry đã có ⇒ Mounted from, không tải lên lại')}
+${slide('dk-03', 15, 'The registry already has the layer ⇒ Mounted from, no upload')}
 <p>A push is not one upload. For every layer the client first asks "do you already have <code>sha256:…</code>?" (<code>HEAD /v2/&lt;repo&gt;/blobs/&lt;digest&gt;</code>). Only the missing layers are uploaded (<code>POST</code> then <code>PUT /v2/&lt;repo&gt;/blobs/uploads/…</code>). If the registry holds that layer under a <em>different</em> repository, the client asks it to <strong>mount</strong> the blob across instead of sending it. Last comes <code>PUT /v2/&lt;repo&gt;/manifests/&lt;tag&gt;</code>: only now does the tag exist. On the course Mac, with a registry on port 18030 that already held <code>goc/alpine</code> and <code>dk03-web</code>:</p>
 <pre><code class="language-bash">docker build -t localhost:18030/nhom/dk03-api:1.0 .     <span class="tok-comment"># FROM alpine:3.20 + one COPY</span>
 docker push localhost:18030/nhom/dk03-api:1.0</code></pre>
@@ -1206,7 +1206,7 @@ af79558cf9ed: Pushed
 </div>
 
 <h3>Pull rate limits</h3>
-${slide('dk-03', 17, 'Docker Hub đếm lượt kéo — ẩn danh thì đếm theo IP')}
+${slide('dk-03', 17, 'Docker Hub counts pulls; anonymous pulls are counted per IP')}
 <pre><code class="language-bash">curl -s "https://auth.docker.io/token?service=registry.docker.io&amp;scope=repository:library/alpine:pull" \\
   | jq -r .token \\
   | { read T; curl -sI -H "Authorization: Bearer \$T" \\
@@ -1238,7 +1238,7 @@ ratelimit-remaining: 32;w=3600</div>
 </div>
 
 <h3>Your own registry, in one command</h3>
-${slide('dk-03', 18, 'Gương kéo xuyên: cả nhóm kéo từ một máy trong mạng')}
+${slide('dk-03', 18, 'A pull-through mirror: the whole team pulls from one machine on the network')}
 <pre><code class="language-bash">docker run -d --name registry -p 5000:5000 -v regdata:/var/lib/registry registry:2
 docker tag alpine:3.20 localhost:5000/alpine:3.20
 docker push localhost:5000/alpine:3.20
@@ -1649,7 +1649,7 @@ docker rmi localhost:5000/alpine:3.20 cuonghoang1103/demo:1.0 &gt;/dev/null 2&gt
 <p class="lead">A container shares the host kernel and runs native machine code (Lesson 1.1), so an image is architecture-specific. Since Apple moved to ARM and most servers stayed on x86, this stopped being a niche concern and became the single most common "it built fine and the server refuses to start it" story.</p>
 
 <h3>The failure, in full</h3>
-${slide('dk-03', 19, 'Ảnh sai kiến trúc chết theo hai kiểu khác nhau')}
+${slide('dk-03', 19, 'A wrong-architecture image dies in two different ways')}
 <div class="out">$ docker run --rm myapp:1.0
 exec /usr/local/bin/node: exec format error
 
@@ -1695,7 +1695,7 @@ exit=255</div>
 exit=255</div>
 So read the path in the message. <code>exec /usr/local/bin/node</code> or <code>exec /bin/sh</code> (a real binary) ⇒ architecture. <code>exec /run.sh</code> or <code>exec /docker-entrypoint.sh</code> (your script) ⇒ check its first line: a missing <code>#!</code>, or a Windows line ending turning it into <code>#!/bin/sh\\r</code> (then the message is <code>exec /run.sh: no such file or directory</code> — measured the same way). The <code>WARNING … does not match the detected host platform</code> line appears only in the architecture case.</div>
 <h3>Reading an index</h3>
-${slide('dk-03', 20, 'Mỗi máy tự chọn mục khớp CPU của nó trong chỉ mục')}
+${slide('dk-03', 20, 'Each machine picks the entry in the index that matches its CPU')}
 <pre><code class="language-bash">docker buildx imagetools inspect --raw node:22-alpine \\
   | jq -r '.manifests[] | "\\(.platform.os)/\\(.platform.architecture)\\(.platform.variant // "") \\(.digest[0:19])"'</code></pre>
 <div class="out">linux/amd64 sha256:b64da1de5a51
@@ -1719,7 +1719,7 @@ amd64</div>
 <p class="note-ct">That output is from an amd64 server. The same two commands on the course Mac print <code>linux/arm64</code> and <code>arm64</code>, and on the Linux machine <code>docker version --format '{{.Server.Arch}}'</code> prints <code>amd64</code> while <code>uname -m</code> prints <code>x86_64</code> — the same CPU under the two naming schemes.</p>
 
 <h3>--platform, and what it really costs</h3>
-${slide('dk-03', 21, 'Rosetta gần như miễn phí, QEMU chậm khoảng 3 lần')}
+${slide('dk-03', 21, 'Rosetta is almost free; QEMU is about 3 times slower')}
 <pre><code class="language-bash"><span class="tok-comment"># Ask for a specific platform explicitly</span>
 docker pull --platform linux/arm64 alpine:3.20
 docker run --rm --platform linux/arm64 alpine uname -m
@@ -1770,7 +1770,7 @@ done</code></pre>
 </table>
 <p>(An empty <code>docker run --rm alpine:3.20 true</code> takes 0.25 s, so the container overhead is small here.) Two practical lessons. On a Mac, running an amd64-only image — an old tool, a vendor image — is cheap enough for daily development. But emulation cost depends heavily on the workload: a sequential hash is Rosetta's best case, while compiling native modules, JIT-heavy runtimes and anything that probes CPU features can be far slower or break. And the plain Linux box has <em>no</em> emulator at all — that is why Form 2 above ended in <code>exec format error</code> instead of running slowly.</p>
 <h3>Building for both</h3>
-${slide('dk-03', 22, 'Docker 29: một lệnh dựng hai kiến trúc, --load thẳng về máy')}
+${slide('dk-03', 22, 'Docker 29: one command builds two architectures, --load puts them on your machine')}
 <pre><code class="language-bash">docker buildx create --name multi --driver docker-container --use
 docker buildx inspect --bootstrap | head -6</code></pre>
 <div class="out">Name:          multi
@@ -1851,7 +1851,7 @@ docker buildx imagetools inspect localhost:18030/dk03-multi:1 | grep -E 'Digest|
   Platform:    unknown/unknown</div>
 <p>And the Linux server, pulling the same tag, got its own entry and ran natively: <code>dung tren linux/arm64 cho linux/amd64</code> / <code>x86_64</code>. The build happened on the Mac, the <code>RUN</code> step ran natively on arm64, and yet the amd64 server received a correct amd64 image — the next section explains how.</p>
 <h3>Pinning platform where it matters</h3>
-${slide('dk-03', 23, 'Biên dịch chéo: dựng trên máy mình, cho máy đích')}
+${slide('dk-03', 23, 'Cross-compiling: build on your machine, for the target machine')}
 <pre><code><span class="tok-comment"># In a Dockerfile, when a stage must run on the BUILD machine</span>
 FROM --platform=\$BUILDPLATFORM node:22-alpine AS build
 
@@ -2260,7 +2260,7 @@ services:
 <p class="lead">Docker never deletes anything on its own. Every image you have ever pulled, every intermediate build layer, every stopped container and every anonymous volume stays until something removes it — and on a server that builds and deploys regularly, that is tens of gigabytes a month. A full disk takes the database down with it, so this is worth twenty minutes now.</p>
 
 <h3>Where the space actually is</h3>
-${slide('dk-03', 24, 'docker system df: máy dựng ở nhà đang ôm 355 GB bộ đệm')}
+${slide('dk-03', 24, 'docker system df: the home build server is holding 355 GB of cache')}
 <pre><code class="language-bash">docker system df
 docker system df -v | head -20
 df -h /var/lib/docker | tail -1</code></pre>
@@ -2313,7 +2313,7 @@ Build Cache     875       0         355.1GB   305.8GB
 </table>
 <p>Two lessons hide in those numbers. First, the reclaimable figures overlap and are estimates — 478 GB "reclaimable" on a disk with 294 GB used cannot all be real, because images and build cache share content in the containerd store. Treat RECLAIMABLE as a ranking ("build cache first"), not a promise. Second, a machine that builds is a different animal from a machine that only runs: the VPS of the same project once died mid-deploy with <code>no space left on device</code> when its build cache reached 7.6 GB on a small disk that also held PostgreSQL. The cure was structural — build on the big home machine, let the VPS only pull and run — plus the automatic cleanup at the end of this lesson.</p>
 <h3>The cleanup ladder</h3>
-${slide('dk-03', 25, 'Thang dọn đĩa: leo từ dưới lên, rủi ro tăng mỗi bậc')}
+${slide('dk-03', 25, 'The disk clean-up ladder: climb from the bottom, more risk at each step')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Build cache — zero risk</span><span class="lz-t">docker builder prune -f</span><span class="lz-d">Costs only a slower next build. Often frees more than everything else combined. Start here, always.</span></div>
   <div class="lz-step"><span class="lz-k">2 · Dangling images — zero risk</span><span class="lz-t">docker image prune -f</span><span class="lz-d">Untagged images only. Nothing can reference them by name, so nothing can break.</span></div>
@@ -2349,7 +2349,7 @@ Build Cache     0         0         0B        0B</div>
 <p>16.6GB from three zero-risk commands. That is the usual shape: most of what accumulates is cache and dangling layers, and clearing it requires no judgement at all.</p>
 
 <h3>Filters, so you keep what matters</h3>
-${slide('dk-03', 26, 'prune -a xoá luôn bản bạn định quay lui về')}
+${slide('dk-03', 26, 'prune -a also deletes the version you meant to roll back to')}
 <pre><code class="language-bash"><span class="tok-comment"># Everything unused older than a week, but keep anything labelled as protected</span>
 docker image prune -a -f \\
   --filter "until=168h" \\
@@ -2392,7 +2392,7 @@ docker image prune -a -f --filter "until=336h"
 docker build --label keep=true -t app:1.4.2 .
 docker image prune -a -f --filter "label!=keep=true"</code></pre>
 <h3>Volumes deserve their own paragraph</h3>
-${slide('dk-03', 27, 'volume prune chỉ xoá volume vô danh — vẫn phải nhìn trước')}
+${slide('dk-03', 27, 'volume prune only deletes anonymous volumes, but still look first')}
 <pre><code class="language-bash">docker volume ls -f dangling=true
 docker volume inspect \$(docker volume ls -qf dangling=true | head -1) \\
   --format '{{.Name}} {{.Mountpoint}} {{.CreatedAt}}'
@@ -2444,7 +2444,7 @@ pg_logical
 <p>Then decide: back it up (<code>docker run --rm -v $V:/v:ro -v "$PWD":/out alpine:3.20 tar czf /out/pg-cu.tgz -C /v .</code>), re-attach it to a new Postgres (Lesson 1.4), or remove it by name with <code>docker volume rm $V</code> once you are sure. On the Mac, the same listing <code>docker volume ls -f dangling=true</code> showed 46 unused volumes from other projects — which is exactly why you inspect <em>one by name</em> instead of pruning the lot.</p>
 <p class="note-ct">The same run also confirmed the named/anonymous rule on Docker 29: <code>docker volume create --label dkhoc=03 dk03-named</code>, then <code>docker volume prune -f --filter label=dkhoc=03</code> printed <code>Total reclaimed space: 0B</code> and left it alone; only <code>docker volume prune -a -f --filter label=dkhoc=03</code> printed <code>Deleted Volumes: dk03-named</code>.</p>
 <h3>Automate the safe part</h3>
-${slide('dk-03', 28, 'Tự động hoá phần an toàn, để phần nguy hiểm cho người')}
+${slide('dk-03', 28, 'Automate the safe part, leave the dangerous part to a person')}
 <pre><code><span class="tok-comment"># /etc/systemd/system/docker-prune.service</span>
 [Unit]
 Description=Reclaim Docker build cache and dangling images
@@ -2864,7 +2864,7 @@ Sun 2026-08-24 04:00:00 UTC 1 day 6h  -     -       docker-prune.timer  docker-p
 <li>I can diagnose <code>no matching manifest</code> and <code>exec format error</code>, and build one image for amd64 and arm64.</li>
 <li>I can free disk space with the safe rungs of the ladder and say what <code>-a</code> and <code>--volumes</code> would have cost.</li>
 </ul>
-${slide('dk-03', 30, 'Bảng tra nhanh Chương 3')}
+${slide('dk-03', 30, 'Quick reference: Chapter 3')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Kiểm tra</span>

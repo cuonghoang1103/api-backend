@@ -68,7 +68,7 @@ ${gallery('dv-03', [
 
 <h3>The measurement</h3>
 ${slide('dv-03', 3, 'Stop, then start: 1.6 seconds with nobody answering (re-measured 29/09)')}
-${slide('dv-03', 4, 'Dòng thời gian: nơi request rơi — ba lần tráo đo thật')}
+${slide('dv-03', 4, 'Timeline: where requests are dropped, three swaps measured')}
 <p>A client sending requests continuously for six seconds, across a deploy that kills the old process and starts the new one. The application takes 1.5 seconds to become ready:</p>
 <div class="out">════ A) DUNG roi KHOI DONG LAI (ung dung khoi dong 1,5s) ════
   200: 346   loi ket noi: 168   ma khac: 0
@@ -81,7 +81,7 @@ ${slide('dv-03', 4, 'Dòng thời gian: nơi request rơi — ba lần tráo đo
 </div>
 
 <h3>Three separate windows, three separate fixes</h3>
-${slide('dv-03', 5, 'Ba cửa sổ rơi request, ba cách sửa')}
+${slide('dv-03', 5, 'Three windows that drop requests, three fixes')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Before the kill — requests already in flight</span><span class="lz-d">Requests the old process accepted and has not answered yet. Killing it abandons them: the client gets a closed connection mid-response. Fixed by <em>graceful shutdown</em> — Lesson 3.2, where a measured SIGKILL drops them and a correct SIGTERM does not.</span></div>
   <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Between the kill and the new process binding the port</span><span class="lz-d">Nothing is listening. Every connection is refused instantly. This is the bulk of the 168, and no amount of care inside the application can fix it — the fix has to be structural, so that something is always listening. Lesson 3.3.</span></div>
@@ -90,7 +90,7 @@ ${slide('dv-03', 5, 'Ba cửa sổ rơi request, ba cách sửa')}
 <div class="callout warn"><strong>Window 2 is the one people try to shrink instead of remove.</strong> Faster startup, a smaller bundle, lazy initialisation — all real improvements, and none of them a fix. They make the outage shorter. The measurement in Lesson 0.1 is the proof: the same deploy on a fast-starting application still dropped a request. The only difference between one dropped request and 168 is how long you were unlucky for.</div>
 
 <h3>The shape of the fix</h3>
-${slide('dv-03', 6, 'Bốn bước — và bản ngây thơ làm NGƯỢC')}
+${slide('dv-03', 6, 'Four steps, and the naive version does them BACKWARDS')}
 <p>Every zero-downtime deploy, at every scale, is the same four steps in the same order:</p>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">1. Start the new version alongside the old</span><span class="lz-lnote">Both running at once, briefly. This is what removes window 2 entirely — there is never a moment with nothing listening.</span></div>
@@ -157,7 +157,7 @@ $ awk '{print $2}' /tmp/vong.txt | sort | uniq -c
 $ awk '$2!=200' /tmp/vong.txt | sed -n '1p;$p'
 1005 502
 2615 502</div>
-${slide('dv-03', 7, 'Đo bằng vòng request, không bằng một curl')}
+${slide('dv-03', 7, 'Measure with a loop of requests, not one curl')}
 <table>
 <tr><th>Piece</th><th>What it does</th></tr>
 <tr><td><code>date +%s%3N</code></td><td>Seconds since 1970 followed by the first three digits of the nanoseconds — milliseconds. GNU date only.</td></tr>
@@ -441,10 +441,10 @@ $ perl -MTime::HiRes=time -e 'printf "%d\\n", time*1000'
     [S] SIGTERM — thoi nhan ket noi moi, phuc vu not cai dang co
     [S] da dong sach sau 272ms
   socket con nghe cong 3107: 0</div>
-${slide('dv-03', 8, 'Bốn cách dừng, cùng mười request đang bay')}
+${slide('dv-03', 8, 'Four ways to stop, with the same ten requests in flight')}
 <div class="callout warn"><strong>No <code>process.on('SIGTERM')</code> means you get SIGKILL behaviour.</strong> The default action of <code>SIGTERM</code> is to terminate the process, and Node's default handler exits at once with code <code>128 + 15 = 143</code>. So <code>kill</code>, <code>systemctl stop</code> and <code>docker stop</code> are only "graceful" if your code makes them so — ten out of ten in-flight requests got no response either way.</div>
 <h3>SIGTERM: catchable, and therefore useful</h3>
-${slide('dv-03', 9, 'Bộ xử lý SIGTERM đúng: bốn phần')}
+${slide('dv-03', 9, 'A correct SIGTERM handler: four parts')}
 <pre><code class="language-javascript">process.on('SIGTERM', () =&gt; {
   dang_dong = true;
   sv.close(() =&gt; { console.log('da dong sach'); process.exit(0); });
@@ -453,7 +453,7 @@ ${slide('dv-03', 9, 'Bộ xử lý SIGTERM đúng: bốn phần')}
 <p><code>server.close()</code> in Node stops accepting new connections, keeps serving the ones already accepted, and runs its callback when the last one finishes. The <code>setTimeout</code> is the deadline: if something never finishes, exit anyway rather than hanging forever.</p>
 
 <h3>And then the version I got wrong</h3>
-${slide('dv-03', 10, 'Cờ xả đặt SAI chỗ: 10 cú 503')}
+${slide('dv-03', 10, 'The drain flag in the WRONG place: 10 × 503')}
 <p>The first implementation set a <code>dang_dong</code> flag and had the request handler check it. Same ten in-flight requests, same <code>SIGTERM</code>:</p>
 <div class="out">════ SIGTERM, ban DAU ════
   ma tra ve cho 10 request dang bay: 503 503 503 503 503 503 503 503 503 503
@@ -509,7 +509,7 @@ ${slide('dv-03', 10, 'Cờ xả đặt SAI chỗ: 10 cú 503')}
 # (kieu 'trong', them sv.closeIdleConnections())
   …
   IDLE=1, TCP trong: thoat sau 10019ms</div>
-${slide('dv-03', 11, 'Cái gì giữ tiến trình lại khi tắt? keepalive rỗi vs TCP chưa thành request')}
+${slide('dv-03', 11, 'What keeps the process alive at shutdown? Idle keep-alive vs TCP that never became a request')}
 <table>
 <tr><th>Connection open at SIGTERM</th><th>Does <code>close()</code> wait for it?</th><th>Measured</th></tr>
 <tr><td>Idle keepalive (request already answered)</td><td>No — closed immediately (Node ≥ 19, and 18.19 as shipped by Ubuntu)</td><td>1–8 ms</td></tr>
@@ -519,7 +519,7 @@ ${slide('dv-03', 11, 'Cái gì giữ tiến trình lại khi tắt? keepalive r�
 <p>In practice the third row is a slow or misbehaving client, a load balancer's pre-opened connection, or a port scanner. It is exactly why the deadline in step 4 is not optional — and why the supervisor's own timeout (<code>TimeoutStopSec</code>, <code>stop_grace_period</code>) must be longer than it.</p>
 
 <h3>Who sends the signal, and how long you get</h3>
-${slide('dv-03', 12, 'Ai gửi tín hiệu, bạn được bao lâu')}
+${slide('dv-03', 12, 'Who sends the signal, and how long you get')}
 <table>
 <tr><th>Signal</th><th>Number</th><th>Who sends it</th><th>Can your code catch it?</th></tr>
 <tr><td><code>SIGTERM</code></td><td>15</td><td><code>kill PID</code>, <code>systemctl stop</code>, <code>docker stop</code></td><td>Yes — this is the "please stop" signal; without a handler Node exits at once with code 143</td></tr>
@@ -773,7 +773,7 @@ ${slide('dv-03', 12, 'Ai gửi tín hiệu, bạn được bao lâu')}
 <p class="lead">Lesson 3.1 measured 168 failures out of 514. This lesson runs the identical deploy — same application, same 1.5-second startup, same client hammering it — with the four steps in the right order.</p>
 
 <h3>The result first</h3>
-${slide('dv-03', 15, 'Cùng lần deploy, đổi thứ tự: 0 lỗi (đo lại 29/09)')}
+${slide('dv-03', 15, 'The same deploy in a different order: 0 errors (measured again 29/09)')}
 <div class="out">════ B) TRIEN KHAI XANH-LAM ════
   ban B san sang sau 1500ms
   da chuyen upstream sang 3102
@@ -783,8 +783,8 @@ ${slide('dv-03', 15, 'Cùng lần deploy, đổi thứ tự: 0 lỗi (đo lại 
 <p>Seven hundred and thirty-three requests, none failed, and the version distribution shows the handover: A answered 207, B answered 526, and there is no gap between them. The 168 failures are gone, and nothing about the application changed — it still takes 1.5 seconds to start.</p>
 
 <h3>The arrangement</h3>
-${slide('dv-03', 13, 'Xanh/lam: cổng cố định thuộc về proxy')}
-${slide('dv-03', 14, 'upstream.conf: tệp duy nhất lần deploy sửa + bảng chỉ thị')}
+${slide('dv-03', 13, 'Blue/green: the fixed port belongs to the proxy')}
+${slide('dv-03', 14, 'upstream.conf: the only file a deploy edits + the directive table')}
 <div class="lz-map">
   <div class="lz-stage">
     <span class="lz-badge">Before</span>
@@ -896,7 +896,7 @@ $ ps -eo pid,etimes,args | grep '[n]ginx:'      # ~20 ms sau nginx -s reload
    3270       0 nginx: worker process
    3271       0 nginx: worker process
    …</div>
-${slide('dv-03', 16, 'Dừng bản cũ ngay sau reload: vẫn rơi — bảng 0 → 1 giây')}
+${slide('dv-03', 16, 'Stopping the old version right after reload still drops requests: the 0 → 1 second table')}
 <div class="callout warn"><strong><code>nginx -s reload</code> returns before the switch has finished.</strong> It only signals the master process. The master starts new workers with the new config and tells the old ones to shut down gracefully — and for a few tens of milliseconds, old workers are still passing requests to the old backend. Stop that backend inside that window and Nginx gets a refusal and answers 502: nine of them with no pause at all, zero from 0.3 s on, on this machine. The script uses a full second because it costs nothing and leaves room for a slower server; the honest rule is to measure yours with the request loop from Lesson 3.1.</div>
 
 <h3>When the upstream is a hostname: Nginx resolves it once</h3>
@@ -911,7 +911,7 @@ ${slide('dv-03', 16, 'Dừng bản cũ ngay sau reload: vẫn rơi — bảng 0 
   cua so hong: tu 1562ms den 4662ms (3100ms)
 $ sudo grep 'connect() failed' /var/log/nginx/error.log | tail -1
 … connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: , request: "GET / HTTP/1.1", upstream: "http://127.0.0.2:3101/", host: "127.0.0.1"</div>
-${slide('dv-03', 17, 'nginx phân giải tên máy MỘT lần, lúc nạp')}
+${slide('dv-03', 17, 'nginx resolves a hostname ONCE, when it loads')}
 <div class="pitfall co-tieu-de"><strong>Trap — a new IP behind the same name is invisible to Nginx until it reloads.</strong> <code>getent hosts</code> already returned the new address, and every request for 3.1 seconds still went to 127.0.0.2, because Nginx resolved the name when it loaded its configuration and kept the result. 240 × 502 until <code>nginx -s reload</code>. The same happens with containers: <code>docker compose up -d</code> recreates the app container, it comes back with a new IP on the Docker network, and an Nginx container that is not reloaded keeps sending traffic to the old IP. The fixes are to reload Nginx as part of the swap (what this chapter does), or to make Nginx re-resolve at request time with a <code>resolver</code> (Docker's is <code>127.0.0.11</code>) and a variable in <code>proxy_pass</code>. Chapter 13.4 does the container version end to end.</div>
 
 <h3>When to use which</h3>
@@ -1223,7 +1223,7 @@ ${slide('dv-03', 17, 'nginx phân giải tên máy MỘT lần, lúc nạp')}
 <p class="lead">Every measurement so far started the application with <code>setsid nohup node app.mjs &amp;</code>. That is enough to survive the SSH session ending, and it is enough for nothing else. This lesson measures what it does not cover, and replaces it.</p>
 
 <h3>What <code>nohup</code> does when the application crashes</h3>
-${slide('dv-03', 18, 'nohup không hồi sinh; Restart= thì có — đo dưới tải')}
+${slide('dv-03', 18, 'nohup does not bring it back; Restart= does (measured under load)')}
 <div class="out">════ KHONG co trinh giam sat ════
   truoc khi sap:      ma=200  socket=1
   sau khi sap:        ma=000  socket=0
@@ -1263,8 +1263,8 @@ Sep 29 01:52:48.411618 f9cfa190e24e systemd[1]: Started app.service - Ung dung w
   <div class="kv"><span class="k">The journal has millisecond timestamps</span><span class="v"><code>journalctl -o short-precise</code> prints microseconds — the fastest way to see exactly how long each phase took.</span></div>
 </div>
 <h3>The unit file</h3>
-${slide('dv-03', 19, 'Unit systemd, từng dòng')}
-${slide('dv-03', 20, 'Bảng chỉ thị: Restart= và những người bạn')}
+${slide('dv-03', 19, 'The systemd unit, line by line')}
+${slide('dv-03', 20, 'The directive table: Restart= and friends')}
 <table>
 <tr><th>Directive</th><th>Value</th><th>Meaning — use when</th></tr>
 <tr><td><code>Restart=</code></td><td><code>no</code> (default)</td><td>Never restart. Only for one-shot jobs.</td></tr>
@@ -1309,7 +1309,7 @@ WantedBy=multi-user.target</code></pre>
 </div>
 
 <h3><code>systemd-analyze verify</code>, and the line it caught</h3>
-${slide('dv-03', 21, 'Chỉ thị sai mục: vòng lặp sập không dừng')}
+${slide('dv-03', 21, 'A directive in the wrong section: an endless crash loop')}
 <p>The first version of that unit had <code>StartLimitBurst</code> and <code>StartLimitIntervalSec</code> in the <code>[Service]</code> section, which looks natural — they are about restarting a service. Run through the validator:</p>
 <div class="out">$ systemd-analyze verify /tmp/app.service
 
@@ -1360,7 +1360,7 @@ systemctl show app -p NRestarts      <span class="tok-comment"># no da sap bao n
 <div class="note-ct"><code>NRestarts</code> is the one worth putting in a dashboard. A service that is up but has restarted forty times today is a service in trouble, and every other check — the port is open, the health endpoint answers — reports it as healthy between crashes. Chapter 9 covers what else is worth watching.</div>
 
 <h3>Where this meets the swap</h3>
-${slide('dv-03', 22, 'systemctl restart cũng là tráo ngây thơ')}
+${slide('dv-03', 22, 'systemctl restart is a naive swap too')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Simple: one unit, restart after the symlink moves</span><span class="lz-lnote"><code>ln -sfn … &amp;&amp; systemctl restart app</code>. Costs the outage measured in Lesson 3.1, so it suits a low-traffic site where 94 ms and one dropped request is acceptable.</span></div>
   <div class="lz-layer"><span class="lz-lname">Zero-downtime: two units, one proxy</span><span class="lz-lnote"><code>app-blue.service</code> and <code>app-green.service</code> on two ports, with the Lesson 3.3 switch between them. The service manager handles crashes and reboots; the proxy handles the swap.</span></div>
@@ -1756,7 +1756,7 @@ CONG=3108</div>
 <div class="callout ok"><strong>1,653 requests across three version changes, zero failures.</strong> The port ping-pongs between 3101 and 3102 — there is no "blue is always primary", just two slots and whichever one is not in use. All four versions appear in the distribution, so every swap really happened.</div>
 
 <h3>The bug in the first version</h3>
-${slide('dv-03', 26, 'Con của script thừa hưởng khoá deploy (dựng lại 29/09)')}
+${slide('dv-03', 26, 'The script\'s children inherit the deploy lock (reproduced 29/09)')}
 <p>The first run deployed once, correctly, and then every subsequent deploy printed this:</p>
 <div class="out">  co lan trao khac dang chay
   ma thoat: 1</div>
@@ -1835,7 +1835,7 @@ ExecStart=/usr/bin/node app.mjs
 Restart=on-failure
 RestartSec=2s
 TimeoutStopSec=15s</code></pre>
-${slide('dv-03', 23, 'Script tráo: khoá · chờ · chuyển · dừng (bản systemd)')}
+${slide('dv-03', 23, 'The swap script: lock · wait · switch · stop (systemd version)')}
 <p>Three swaps under continuous load with 300 ms requests, then a fourth to a version that is missing a route — the smoke test catches it and the script switches back while the old version is still running:</p>
 <div class="out">════ H) ba lan trao lien tiep bang systemd app@.service, request 300ms ════
   3101 → 3102  xong
@@ -1847,7 +1847,7 @@ SMOKE HONG — lui ve 3102
   ma thoat: 1
   tong: 1607   200: 1607
   phan bo ban: {"v1":324,"v2":245,"v3":244,"v4":794}</div>
-${slide('dv-03', 24, 'Ba lần tráo + một lần lùi: 0 lỗi')}
+${slide('dv-03', 24, 'Three swaps + one rollback: 0 errors')}
 <div class="pitfall co-tieu-de"><strong>Trap — the rollback path has the same bug the main path avoided.</strong> The first version of the rollback reloaded Nginx and stopped the new version immediately — without the <code>sleep 1</code> the main path has — and that rollback produced its own failures:
 <div class="out">  HONG  404  /api/moi   ← route khong ton tai: tien trinh dang chay ban CU?
 SMOKE HONG — lui ve 3102
@@ -1887,7 +1887,7 @@ $ bash smoke.sh
   ok    401  /api/moi
   ma thoat: 0
 $ sudo readlink /proc/$(systemctl show web -p MainPID --value)/cwd → /srv/app/phat-hanh/v2</div>
-${slide('dv-03', 25, 'Smoke-test sau tráo: 404 nghĩa là bản CŨ')}
+${slide('dv-03', 25, 'Smoke test after the swap: 404 means the OLD version')}
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>/health</code> was 200 the whole time</span><span class="v">The old process was perfectly healthy. Only a route that exists in the new version could tell the two apart.</span></div>
   <div class="kv"><span class="k">401 counts as a pass</span><span class="v">"Needs login" proves the route is mounted. That is why the smoke test uses unauthenticated calls and accepts 200 or 401.</span></div>
@@ -2234,8 +2234,8 @@ ${slide('dv-03', 25, 'Smoke-test sau tráo: 404 nghĩa là bản CŨ')}
 <li>I can write and verify a systemd unit with <code>Restart=on-failure</code> and a start limit in the right section, and read restart timing from the journal.</li>
 <li>I can add a smoke test that proves the new code answers, and a rollback branch that does not cause its own failures.</li>
 </ul>
-${slide('dv-03', 28, 'Bảng tra nhanh Chương 3 (1/2): tín hiệu và nginx')}
-${slide('dv-03', 29, 'Bảng tra nhanh Chương 3 (2/2): systemd')}
+${slide('dv-03', 28, 'Quick reference: Chapter 3 (1/2): signals and nginx')}
+${slide('dv-03', 29, 'Quick reference: Chapter 3 (2/2): systemd')}
 <div class="callout">
 <p><strong>What this chapter established.</strong> The naive stop-then-start deploy lost <strong>168 of 514</strong> requests, all as connection errors with no HTTP status at all, and the outage lasted exactly as long as the application's startup time (3.1). <code>SIGKILL</code> abandoned ten in-flight requests with no response; <code>SIGTERM</code> kept them — but the first drain implementation answered all ten with <code>503</code>, because the handler consulted the shutdown flag <em>after</em> accepting the request, which from the user's side is a failed request either way. Serving them unchanged and adding only <code>Connection: close</code> produced ten <code>200</code>s with the listening socket already gone (3.2). Reordering the same deploy — start new, wait for readiness, switch traffic, stop old — produced <strong>733 requests and zero failures</strong>; and <code>reusePort: true</code> was accepted by Node v20.20.2 and did nothing, the second process still failing with <code>EADDRINUSE</code> (3.3). <code>nohup</code> does not restart anything: after a crash the port stayed closed indefinitely — and <code>systemd-analyze verify</code> found <code>StartLimitIntervalSec</code> in the wrong section, where systemd ignores it silently (3.4). Finally, the assembled script deployed once and then locked itself out forever, because the application it started inherited the lock file descriptor and held <code>/run/lock/trao.lock</code> for its entire life; <code>9&gt;&amp;-</code> fixed it, and three consecutive swaps then ran 1,653 requests with zero failures (3.5).</p>
 </div>

@@ -33,7 +33,7 @@ export default {
 <p>This lesson and the next are the start of the course. The next one tells real stories of deploys that went wrong — with official sources — and gives you a way to practise where breaking things costs nothing. After that, lessons 0.1–0.4 measure the four steps of every deploy on a real SSH server.</p>
 
 <h3>An everyday picture first: moving into a rented apartment</h3>
-${slide('dv-00', 3, 'Deploy giống dọn nhà sang căn hộ thuê')}
+${slide('dv-00', 3, 'Deploying is like moving into a rented flat')}
 <p>Forget the jargon for a minute. You live in a small room: your laptop. Your furniture is your code. Only you can walk in, and when you close the laptop, the room disappears. Now you want friends — hundreds of them, at any hour — to visit. They cannot come into your room. So you rent an apartment that is open all day and night, pack your things into labelled boxes, hire a truck, carry the boxes in, set everything up, and then check that the lights actually turn on before you hand out the address.</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">📦 The labelled boxes</span><span class="v">The <strong>artifact</strong>: exactly the things you decided to move — a git commit, a tarball, a container image. Not "whatever happened to be on the floor".</span></div>
@@ -45,7 +45,7 @@ ${slide('dv-00', 3, 'Deploy giống dọn nhà sang căn hộ thuê')}
 <div class="callout ok"><strong>One sentence to keep:</strong> a deploy is four steps — decide what ships (artifact), move it (transport), make it live (swap), prove it works (verify). Every tool you will ever meet, from a ten-line script to a thousand-line CI pipeline, is doing these four things.</div>
 
 <h3>Follow one real request</h3>
-${slide('dv-00', 4, 'Một request thật đi qua tên miền, IP, máy chủ')}
+${slide('dv-00', 4, 'One real request passes through the domain, the IP, the server')}
 <p>Here is what happens when a browser opens <code>https://example.com</code>, recorded on a Mac on a school network in September 2026:</p>
 <pre><code class="language-bash">dig example.com A +noall +answer
 curl -sI https://example.com | head -4
@@ -65,7 +65,7 @@ dns 0.003685s | tcp 0.038726s | tls 0.099313s | tong 0.140719s | ma 200 | ip 104
 </div>
 
 <h3>Seven places a website can run</h3>
-${slide('dv-00', 5, 'Bảy chỗ chạy web: càng cao càng ít việc, ít quyền')}
+${slide('dv-00', 5, 'Seven places to run a website: the higher, the less work and the less control')}
 <p>"Where should we deploy?" has seven common answers. The honest way to compare them is not by brand but by one question: <em>what do you still have to look after, and what does someone else look after for you?</em></p>
 <table>
   <tr><th>Option</th><th>You manage</th><th>They manage</th><th>Entry price (checked 09/2026)</th><th>Good for</th></tr>
@@ -81,7 +81,7 @@ ${slide('dv-00', 5, 'Bảy chỗ chạy web: càng cao càng ít việc, ít quy
 <div class="note-ct">Prices change often. The figures above were read from the providers' official pages on 29 September 2026: DigitalOcean's pricing page, Hetzner's price-adjustment notice (new prices from 15 June 2026), Vercel's and Render's pricing pages, and AWS Lambda's pricing page. Always check before you pay.</div>
 
 <h3>Thirty-five years in one picture</h3>
-${slide('dv-00', 6, 'Dòng thời gian 1985 → 2020')}
+${slide('dv-00', 6, 'Timeline 1985 → 2020')}
 <p>Deploying did not start with Docker. Every milestone below removed one manual chore — and each one is still in use somewhere today:</p>
 <ul>
 <li><strong>1985 — FTP.</strong> RFC 959 (October 1985) standardised the File Transfer Protocol (the first FTP spec, RFC 114, dates from April 1971). For two decades "deploying" meant dragging files onto a server with an FTP client.</li>
@@ -101,11 +101,11 @@ ${slide('dv-00', 6, 'Dòng thời gian 1985 → 2020')}
 <div class="callout"><strong>What did not change in thirty-five years:</strong> the four steps. FTP did all four by hand. Capistrano scripted the swap. Heroku hid the build and the swap. Docker changed what the artifact is. CI moved the whole thing to another machine. Every tool automated one step and hid it — and a hidden step is exactly where a beginner gets stuck when it breaks.</div>
 
 <h3>Why each step forward happened</h3>
-${slide('dv-00', 7, 'Mỗi bước tiến lịch sử bỏ đi một việc làm tay')}
+${slide('dv-00', 7, 'Each step in history removes one manual job')}
 <p>Each generation fixed the most painful failure of the one before. With FTP there was no "version": halfway through an upload the site ran half old code, half new. Capistrano fixed that with one directory per release and a symlink flip. Heroku removed the need to own a server at all, at the price of not being able to see it. Docker attacked "it works on my machine" by shipping the machine's libraries along with the code. CI removed "it only deploys when Cường's laptop is on". Knowing <em>which</em> pain each tool removes is what lets you pick one — and notice when a tool is solving a problem you do not have.</p>
 
 <h3>Why it matters: code is worth something only when someone else can use it</h3>
-${slide('dv-00', 8, 'Học deploy giúp gì cho bạn')}
+${slide('dv-00', 8, 'What learning to deploy gives you')}
 <p>A project on <code>localhost</code> is a private draft. The moment it has a URL, it becomes something a teacher, a recruiter or a user can touch. Concretely, this course pays off in four places:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">🎓 Group projects (SWP391 and friends)</span><span class="v">The committee clicks a real link instead of watching a screen recording. And you stop being the team that says "it worked on my laptop" the night before the defence while the home page is blank.</span></div>
@@ -115,7 +115,7 @@ ${slide('dv-00', 8, 'Học deploy giúp gì cho bạn')}
 </div>
 
 <h3>Where this course takes you: 16 parts</h3>
-${slide('dv-00', 9, 'Lộ trình 16 phần, bốn cung')}
+${slide('dv-00', 9, 'A 16-part road map in four stages')}
 <p>Section 0 (you are here) → Chapters 1–3: the artifact, transport and the swap, done properly → Chapters 4–7: configuration and secrets, database migrations, rollback, and a deploy script that fails loudly → Chapters 8–11: living on a small machine, monitoring, backups you have actually restored, diagnosis and the core exam → Chapters 12–15, added in September 2026: from a domain name to HTTPS, deploying with containers, a registry and CI, several environments and more than one server, and a capstone where you ship a whole app end to end. The course points to the Linux &amp; Bash, Docker, Nginx and GitHub Actions courses instead of re-teaching them.</p>
 
 <div class="pitfall co-tieu-de"><strong>Two ideas that trip beginners up.</strong> First: "A PaaS means I never need to understand this." It means you do not need to understand it <em>until something breaks</em> — and then you need all of it at once, with less visibility. Second: "Deploying is a one-off chore at the end of the project." It is the thing you will do most often in the project's life. Doing it once by hand, then turning it into a script you trust, is the most time-saving hour of any group project.</div>
@@ -403,7 +403,7 @@ ${slide('dv-00', 9, 'Lộ trình 16 phần, bốn cung')}
 <p class="lead">Every story in this lesson really happened, and every one is checked against the organisation's own account or a regulator's findings — links at the end. They are not here to scare you. Each one is a deploy that <em>reported success</em>, or a change pushed everywhere at once, and each one is prevented by a habit this course teaches. After the stories comes the part that matters more: why beginners are afraid of deploying, and a practice setup where breaking a server costs you 1.6 seconds.</p>
 
 <h3>Knight Capital, 1 August 2012: seven servers right, one wrong</h3>
-${slide('dv-00', 10, 'Knight Capital 2012: bảy máy đúng, một máy sai')}
+${slide('dv-00', 10, 'Knight Capital 2012: seven machines right, one wrong')}
 <p>Knight Capital was one of the largest traders on the US stock market. For a new exchange programme it deployed new code to SMARS, its order-routing system, which ran on eight servers. According to the U.S. Securities and Exchange Commission's order (Release No. 70694, October 2013), a technician copied the new code by hand and <strong>did not copy it to one of the eight servers</strong>; nobody reviewed the deployment, and there was no written procedure requiring it. The new code reused a flag that, on the one stale server, switched on long-dead logic called Power Peg.</p>
 <p>When the market opened on 1 August 2012, that one server began sending orders it was never meant to send. In about 45 minutes Knight executed about 4 million trades in 154 stocks, and — in the SEC's words — "lost more than $460 million". The SEC later fined the firm $12 million.</p>
 <div class="kv-grid">
@@ -413,18 +413,18 @@ ${slide('dv-00', 10, 'Knight Capital 2012: bảy máy đúng, một máy sai')}
 </div>
 
 <h3>Four more, each teaching one deploy habit</h3>
-${slide('dv-00', 11, 'Bốn sự cố lớn, mỗi cái một bài học deploy')}
+${slide('dv-00', 11, 'Four major incidents, one deploy lesson each')}
 <p><strong>GitLab.com, 31 January 2017.</strong> While fighting a database replication problem late at night, an engineer ran a deletion on the <em>primary</em> database server, believing he was on the secondary. According to GitLab's own post-mortem, about 300 GB of data was gone before he stopped it. Then the backups failed one after another: the scheduled dumps had not been working, and disk snapshots were not enabled for the database servers. The data was restored from a copy taken about six hours earlier, so roughly six hours of data — around 5,000 projects, 5,000 comments and 700 new accounts — was lost. <em>Habit:</em> a backup you have never restored is a hope, not a backup (Chapter 10), and know which machine you are on before a destructive command.</p>
 <p><strong>Cloudflare, 2 July 2019.</strong> A new rule for Cloudflare's web application firewall contained a regular expression that backtracked enormously. It was deployed to every server worldwide at once, CPU usage jumped to nearly 100%, and Cloudflare's network went down for 27 minutes. Cloudflare's write-up notes that its procedure allowed a non-emergency rule change "to go globally into production without a staged rollout". <em>Habit:</em> roll out in stages and watch between them (Chapters 3 and 14).</p>
 <p><strong>Facebook, 4 October 2021.</strong> During routine maintenance, a command meant to assess the capacity of Facebook's backbone network took down every backbone connection. An audit tool that should have blocked the command had a bug. With the data centres unreachable, Facebook's DNS servers withdrew their BGP routes, so the whole company vanished from the internet — including the tools engineers needed to fix it. Wikipedia puts the outage at six to seven hours. <em>Habit:</em> the checker must be checked too; a gate that silently passes is worse than no gate (Chapter 7).</p>
 <p><strong>CrowdStrike, 19 July 2024.</strong> At 04:09 UTC CrowdStrike released a content configuration update for its Falcon sensor on Windows; it was reverted at 05:27 UTC. In between, affected machines crashed and could not boot back normally. Microsoft estimated 8.5 million Windows devices were affected. CrowdStrike's own review commits to "a staggered deployment strategy … starting with a canary deployment". <em>Habit:</em> never push a change to everyone at once, and make rollback fast (Chapters 6 and 14).</p>
 
 <h3>The pattern: pushing to everyone at once</h3>
-${slide('dv-00', 12, 'Cùng một kiểu hỏng: đẩy ra tất cả cùng lúc')}
+${slide('dv-00', 12, 'The same kind of failure: pushed out everywhere at once')}
 <p>Cloudflare and CrowdStrike are the same failure at different scales: a change that went to 100% of machines in one step. The alternative has a name borrowed from coal mines — a <strong>canary</strong> (miners carried a canary; if it stopped singing, they left). You give the new version to a small slice first — one server, one percent of users — watch for errors, and only then continue. If the first step fails, 99% of users never saw it. Your group project on one VPS can do a small version of this: run the new version next to the old one on another port, check it, and only then switch traffic. Chapter 3 builds exactly that.</p>
 
 <h3>Real incidents from one student project</h3>
-${slide('dv-00', 13, 'Sự cố thật của một dự án sinh viên')}
+${slide('dv-00', 13, 'Real incidents from a student project')}
 <p>Big companies are not the only ones. These come from one student-run site — Next.js, Express, PostgreSQL and nginx in Docker on a 6 GB Ubuntu VPS — deployed almost daily in 2026. Every one of them was a deploy whose log said "success":</p>
 <table>
   <tr><th>Date</th><th>What users saw</th><th>Why the deploy "succeeded"</th><th>Chapter</th></tr>
@@ -438,7 +438,7 @@ ${slide('dv-00', 13, 'Sự cố thật của một dự án sinh viên')}
 <p>What each one taught became a line in the project's deploy script: a smoke test that fails on 404, a lock against concurrent deploys, a C-library check before pushing an image, a checksum comparison from <em>inside</em> the container. That is the real lesson: incidents are how a deploy script earns its lines.</p>
 
 <h3>Why beginners are afraid of deploying — and the cure for each fear</h3>
-${slide('dv-00', 14, 'Vì sao người mới sợ deploy — và cách chữa')}
+${slide('dv-00', 14, 'Why beginners fear deploying, and the cure')}
 <div class="kv-grid">
   <div class="kv"><span class="k">💥 "I'll break the real thing"</span><span class="v">Then do not practise on the real thing. The practice below gives you a disposable "VPS" in a container that you can destroy and rebuild in seconds.</span></div>
   <div class="kv"><span class="k">🔍 "The errors make no sense"</span><span class="v">They make sense in a fixed order. Ask four questions — does a request get an answer, is the process alive, is the port open, what does the log say — and one of them always names the problem.</span></div>
@@ -447,7 +447,7 @@ ${slide('dv-00', 14, 'Vì sao người mới sợ deploy — và cách chữa')}
 </div>
 
 <h3>Reading a failed deploy: four questions, in order</h3>
-${slide('dv-00', 15, 'Deploy hỏng: hỏi bốn câu, theo thứ tự')}
+${slide('dv-00', 15, 'A deploy failed: ask four questions, in order')}
 <p>A deploy has just "finished" and the site is down. Recorded on the course's practice VPS:</p>
 <pre><code class="language-bash">curl -sS http://127.0.0.1:3000/health
 pgrep -af "^node"
@@ -791,10 +791,10 @@ ${gallery('dv-00', [
 <div class="callout"><strong>The four steps are independent.</strong> You can change transport without touching the swap, or add verification to a deploy that has none. Treating "deploy" as one indivisible thing is what makes it feel unfixable — there is no single knob, but there are four small ones.</div>
 
 <h3>The four steps at a glance</h3>
-${slide('dv-00', 17, 'Bốn bước, bốn câu hỏi, bốn kiểu hỏng')}
+${slide('dv-00', 17, 'Four steps, four questions, four kinds of failure')}
 <p>Each step answers one question, and each has its own typical way of failing. Keep this picture in mind for the rest of the course: when something breaks, the first job is to say which of the four boxes it broke in.</p>
 <h3>Step 1 is not optional: what an artifact excludes</h3>
-${slide('dv-00', 18, 'rsync cây làm việc gửi luôn cả tệp gõ dở')}
+${slide('dv-00', 18, 'rsyncing the working tree also sends half-typed files')}
 <p>Two deploys of the same project, at the same moment, from the same directory. One uses <code>rsync</code> of the working tree; the other pushes a git commit. In between, a file is being edited and is not finished:</p>
 <div class="out">  cay lam viec bay gio CO mot tep hong, CHUA commit:
      M src/server.js
@@ -809,7 +809,7 @@ ${slide('dv-00', 18, 'rsync cây làm việc gửi luôn cả tệp gõ dở')}
 <p>That is the whole argument for step 1. An artifact is a decision about which bytes ship, made once, deliberately. "Whatever is in the directory right now" is not a decision; it is the absence of one.</p>
 
 <h3>Step 2, measured: rsync versus git</h3>
-${slide('dv-00', 19, 'rsync và git đều chỉ gửi phần chênh lệch')}
+${slide('dv-00', 19, 'rsync and git both send only the difference')}
 <p>A 42-file project, 176 KB, deployed over real SSH to a real server. First the bytes actually sent:</p>
 <div class="out">=== rsync ===
   lan dau:    Total file size: 108,720 bytes
@@ -839,7 +839,7 @@ rsync -azin --delete --exclude .git ./ vps:/srv/app/
 git push --progress 2&gt;&amp;1 | grep -E 'Writing|Total'</code></pre>
 <div class="note-ct">The <code>-n</code> in the second command is <code>--dry-run</code> and the <code>-i</code> is <code>--itemize-changes</code>. Together they answer "what would this deploy change?" without changing anything — the single most useful habit to build before running a deploy against production for the first time.</div>
 <h3>Deep dive: reading a dry run, flag by flag</h3>
-${slide('dv-00', 20, 'Chạy thử trước: đọc từng dòng -i')}
+${slide('dv-00', 20, 'Dry run first: read every -i line')}
 <p>A dry run is only useful if you can read what it prints. Here it is for real, from a Mac to the course's practice VPS: the first run into an empty directory, then again after editing one file.</p>
 <pre><code class="language-bash">rsync -azin --delete --exclude .git ./ vps:app/
 <span class="tok-comment"># ... rsync that for real (drop -n), edit src/server.js, then dry-run again:</span>
@@ -879,7 +879,7 @@ cd+++++++ src/
 <div class="callout ok"><strong>This is why deploy scripts should reuse one SSH connection.</strong> A script that runs eight separate <code>ssh</code> commands pays that ~280 ms eight times before doing any work. OpenSSH solves it with <code>ControlMaster</code> — one connection, many commands — and Lesson 0.2 measures exactly what that saves.</div>
 
 <h3>Step 3, measured: what the simplest swap costs</h3>
-${slide('dv-00', 21, 'Tráo ngây thơ: gián đoạn dài bằng lúc khởi động')}
+${slide('dv-00', 21, 'The naive swap: the outage lasts as long as the startup')}
 <p>The most common swap is: kill the old process, start the new one. Measured by polling <code>/health</code> every 50 ms across the swap, on a trivial Node application:</p>
 <div class="out">=== TRIEN KHAI 'dung roi khoi dong lai' ===
   tong 200 phep do, 1 cai HONG
@@ -895,7 +895,7 @@ ${slide('dv-00', 21, 'Tráo ngây thơ: gián đoạn dài bằng lúc khởi đ
 <div class="note-ct">Read the resolution honestly: polling every 50 ms means a single failure could represent anywhere from a moment to about 100 ms of downtime. That is why the second figure — <em>time until the first 200 after the kill</em> — is the more trustworthy of the two, and it is the one that grew from 94 ms to 3,070 ms.</div>
 
 <h3>Step 4: what "it worked" has to mean</h3>
-${slide('dv-00', 22, '“Nó chạy rồi” có bốn mức — chỉ mức 3 đáng tin')}
+${slide('dv-00', 22, '“It works” has four levels, and only level 3 can be trusted')}
 <p>The failure mode that matters most is a deploy that <em>reports success</em> and leaves the site broken. Every incident in this project's history is one of those: an image that built green, pushed green, swapped green, and then restarted forever because its Prisma engine was built for a different C library. A script exiting 0 proves the script ran, not that the site works.</p>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Weakest: the script exited 0</span><span class="lz-lnote">Proves the commands ran. Says nothing about the application, which may not have started, or may be crash-looping.</span></div>
@@ -1138,7 +1138,7 @@ ban git archive: 0</div>
 <p class="lead">A fresh VPS is reachable from the entire internet within seconds of being created, and the automated login attempts start about as fast. This lesson makes four changes and measures each one — not by quoting a checklist, but by looking at what an attacker actually sees before and after.</p>
 
 <h3>First, read what is actually in effect</h3>
-${slide('dv-00', 23, 'Đọc cấu hình ĐANG hiệu lực, đừng đọc tệp')}
+${slide('dv-00', 23, 'Read the configuration IN EFFECT, not the file')}
 <p>Do not read <code>/etc/ssh/sshd_config</code> to find out what SSH allows. That file is a wish; it has commented-out defaults, <code>Include</code> directives pulling in <code>sshd_config.d/*.conf</code>, and settings that a later line silently overrides. <code>sshd -T</code> prints the values the daemon will actually use:</p>
 <div class="out">$ sshd -T | grep -iE 'permitroot|password|pubkey|maxauth|forwarding'
 
@@ -1181,7 +1181,7 @@ kbdinteractiveauthentication no</div>
   <tr><td><code>X11Forwarding</code></td><td><code>no</code></td><td>graphical forwarding nobody needs on a server</td></tr>
 </table>
 <h3>What an attacker sees, before and after</h3>
-${slide('dv-00', 24, 'sshd -T nói “sẽ thế”; máy khách nói “đang thế”')}
+${slide('dv-00', 24, 'sshd -T says “it will be so”; the client says “it is so”')}
 <p>Two daemons, one default and one hardened, asked for a password login by a user that does not exist:</p>
 <div class="out">=== cong 2222 (mac dinh) ===
   Permission denied, please try again.
@@ -1214,7 +1214,7 @@ khongcoai@127.0.0.1: Permission denied (publickey).</div>
 <p>Before the reload the running server still offered passwords; after it, only keys. The client's view is the truth, because it is the attacker's view. Two habits follow: always reload after editing, and always confirm from a second terminal that you can still log in <em>before</em> closing the first one.</p>
 <div class="callout warn"><strong>On Ubuntu 24.04, <code>ssh.socket</code> changes the rules for <code>Port</code>.</strong> SSH there is started by socket activation: systemd holds port 22 and hands connections to sshd. A <code>Port</code> line in <code>sshd_config</code> therefore does not take effect with a plain reload — systemd has to regenerate the socket (<code>systemctl daemon-reload</code> and a restart of <code>ssh.socket</code>). Check <code>systemctl is-enabled ssh.socket</code> before changing ports, and keep a second session open. The Linux &amp; Bash course (Chapter 9) walks through it.</div>
 <h3>A key that cannot become a shell</h3>
-${slide('dv-00', 25, 'Một khoá deploy không thể biến thành shell')}
+${slide('dv-00', 25, 'A deploy key that cannot become a shell')}
 <p>A deploy key lives in CI, or in a script, or on a laptop. If it is stolen, the default outcome is a full shell on the server. It does not have to be. Prefixing the key in <code>authorized_keys</code> with a forced command means that key runs one program and nothing else:</p>
 <pre><code><span class="tok-comment"># ~/.ssh/authorized_keys — tat ca tren MOT dong</span>
 command="/srv/vps/chi-duoc-deploy.sh",no-agent-forwarding,no-port-forwarding,\\
@@ -1234,7 +1234,7 @@ no-pty,no-X11-forwarding ssh-ed25519 AAAAC3Nza... deploy@ci</code></pre>
 <div class="note-ct">Since OpenSSH 7.2 there is a shorter, safer spelling: <code>restrict,command="/srv/vps/chi-duoc-deploy.sh" ssh-ed25519 …</code>. <code>restrict</code> switches off every forwarding and the terminal in one word — including any new kind of forwarding a future OpenSSH version adds — so you do not have to list them. Inside the forced-command script, log <code>$SSH_ORIGINAL_COMMAND</code> with a timestamp: if the key is ever stolen, that log is the record of what the thief tried.</div>
 
 <h3>Reuse the connection: 228 ms becomes 8 ms</h3>
-${slide('dv-00', 26, 'Dùng chung một kết nối SSH: 134 → 15 ms/lệnh')}
+${slide('dv-00', 26, 'Sharing one SSH connection: 134 → 15 ms per command')}
 <p>Lesson 0.1 measured that an <code>rsync</code> takes about 280 ms regardless of payload, because the SSH handshake is the cost. A deploy script runs many SSH commands, and each one pays it again. OpenSSH can multiplex them over a single connection:</p>
 <div class="out">=== 8 lenh ssh RIENG LE (moi cai mot ket noi) ===
   1830 ms  (228 ms/lenh)
@@ -1257,7 +1257,7 @@ Host vps
 <div class="callout warn"><strong>Windows:</strong> the OpenSSH client built into Windows does not support connection multiplexing, so <code>ControlMaster</code> does nothing useful there. Run deploy scripts from WSL, where the normal Linux OpenSSH is used.</div>
 
 <h3>The ownership bug every rsync guide skips</h3>
-${slide('dv-00', 27, 'rsync bằng root: tệp đổi chủ, app hết ghi được')}
+${slide('dv-00', 27, 'rsync as root: files change owner and the app can no longer write')}
 <p>The application should not run as root, so it gets its own user. The directory is created and given to that user. Then the deploy runs — as root, because that is who has the SSH key — and this happens:</p>
 <div class="out">  /srv/vps/app2 thuoc: trienkhai:trienkhai
 === rsync bang root vao thu muc cua trienkhai ===
@@ -1526,7 +1526,7 @@ ${slide('dv-00', 27, 'rsync bằng root: tệp đổi chủ, app hết ghi đư�
 <p class="lead">Before automating anything, do it once by hand and watch each step. The script you write afterwards is only worth having if you already know what it is supposed to check — and the measurement below shows that the obvious checks are the ones that do not work.</p>
 
 <h3>The four steps, as commands</h3>
-${slide('dv-00', 28, 'Deploy bằng tay: bốn bước thành bốn lệnh')}
+${slide('dv-00', 28, 'Deploying by hand: four steps become four commands')}
 <pre><code class="language-bash"><span class="tok-comment"># BUOC 1 — tao tac: chi lay thu DA COMMIT (bai 0.1)</span>
 git archive --format=tar HEAD | gzip &gt; /tmp/ban-phat-hanh.tar.gz
 
@@ -1544,7 +1544,7 @@ ssh vps 'curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:3000/health'</c
 <p><code>git archive</code> is worth knowing: it writes a tarball of exactly one commit, with no <code>.git</code> directory and no working-tree changes. It is the smallest honest answer to "which bytes are we shipping" — an artifact, in one command, with no build system involved.</p>
 
 <h3>Deep dive: the pattern that makes <code>pkill</code> kill the deploy itself</h3>
-${slide('dv-00', 29, 'pkill -f tự giết luôn cái shell đang deploy')}
+${slide('dv-00', 29, 'pkill -f kills the very shell that is deploying')}
 <p>The step-3 line above anchors its pattern: <code>pkill -f "^node src/server.js"</code>. An earlier version of this lesson printed it without the <code>^</code>, and on the practice VPS that version fails in a way worth seeing. <code>-f</code> matches against the <em>whole command line</em> of every process. When you run <code>ssh vps '…'</code>, the server starts <code>bash -c '…'</code> — and that shell's command line contains the very text you are searching for:</p>
 <pre><code class="language-bash">ssh vps 'echo "shell cua lenh nay: PID $$"; pgrep -af "node src/server.js"; echo "---"; pgrep -af "^node src/server.js"; true'</code></pre>
 <div class="out">shell cua lenh nay: PID 1037
@@ -1564,7 +1564,7 @@ ssh ma thoat: 0
 <div class="note-ct">One detail you may notice when experimenting: when the <em>last</em> command in <code>bash -c '…'</code> is a simple command, bash replaces itself with it instead of forking, so the self-match can disappear. That is why the demonstration above ends with <code>; true</code> — and why this bug comes and goes as you edit the line.</div>
 
 <h3>Measured: how long ssh hangs without <code>&lt;/dev/null</code></h3>
-${slide('dv-00', 30, 'Quên chuyển hướng /dev/null: ssh treo theo tiến trình nền')}
+${slide('dv-00', 30, 'Forget to redirect to /dev/null: ssh hangs on the background process')}
 <p>The trap described above, measured on the practice VPS with a background <code>sleep 5</code> standing in for the application:</p>
 <pre><code class="language-bash">time ssh vps 'setsid nohup sleep 5 &amp;'
 time ssh vps 'setsid nohup sleep 5 &gt;/dev/null 2&gt;&amp;1 &lt;/dev/null &amp;'
@@ -1574,7 +1574,7 @@ chuyen huong ca 3 dong: ssh tra ve sau .14 s
 ssh vps true: .15 s</div>
 <p>Without redirection <code>ssh</code> waited the full five seconds, because the background process still held the session's output streams. With all three redirected it returned in 0.14 s — the same as doing nothing. A real application never exits, so the unredirected deploy never returns. A subtler variant, also measured: <code>ssh vps 'cd ~/app &amp;&amp; setsid nohup node src/server.js &gt;~/app.log 2&gt;&amp;1 &lt;/dev/null &amp;'</code> was <em>still</em> hanging after 8 seconds, although node's streams are redirected. The <code>&amp;</code> applies to the whole <code>cd … &amp;&amp; setsid …</code> list, so bash forks a subshell for it; <code>ps</code> on the server showed that subshell (<code>bash -c cd ~/app &amp;&amp; setsid nohup node …</code>) alive as the parent of <code>node</code>, holding the session's streams. With the <code>cd</code> on its own — <code>cd ~/app; setsid nohup node … &amp;</code> — ssh returned in 0.18 s.</p>
 <h3>Step 4, measured on three deploys</h3>
-${slide('dv-00', 31, 'Ba bản deploy, bốn phép kiểm: chỉ một cái bắt đủ')}
+${slide('dv-00', 31, 'Three deploys, four checks: only one catches them all')}
 <p>The same deploy script, with four levels of verification in it, run three times: once on a good build, once on a build whose entry file does not exist, and once on a build that starts perfectly and is nonetheless broken.</p>
 <div class="out">════ A) trien khai mot ban TOT ════
   a) script thoat ra 0?          → 0
@@ -1607,7 +1607,7 @@ ${slide('dv-00', 31, 'Ba bản deploy, bốn phép kiểm: chỉ một cái bắ
 <div class="callout warn"><strong>A missing environment variable is the most common shape of case C.</strong> The code is fine, the artifact is fine, the transport worked, the swap worked. One value that lives on the server rather than in the repository was not set, and every request fails — while the process list, the port table and the exit code all report health. Chapter 4 is entirely about where that value should live so this cannot happen.</div>
 
 <h3>What a health endpoint should and should not do</h3>
-${slide('dv-00', 32, 'Health: “còn sống” khác “sẵn sàng nhận khách”')}
+${slide('dv-00', 32, 'Health: “alive” is not “ready for users”')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">It must exercise the thing that breaks</span><span class="lz-d">A <code>/health</code> that returns a hardcoded <code>200</code> passes case C. If your application needs a database, the health check should touch the database — otherwise it is checking that Node can serve a string.</span></div>
   <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">It must not be expensive</span><span class="lz-d">A load balancer polls it every second forever. A <code>SELECT 1</code> is right; counting rows in a large table is a self-inflicted outage waiting for traffic.</span></div>
@@ -1850,7 +1850,7 @@ ${slide('dv-00', 33, 'Rolling back: switching the symlink takes 4.8 ms, unpackin
 <p>The structural difference matters more than the timing. Rolling back by re-extracting needs the old artifact to still exist somewhere — the tarball, the git tag, the registry image, the network to fetch it. Rolling back by symlink needs nothing but a directory that is already on the disk. The moment you most need to roll back is often the moment something else is also broken, and a rollback that depends on the network is a rollback you may not get.</p>
 
 <h3>Deep dive: is <code>ln -sfn</code> atomic? Ask strace</h3>
-${slide('dv-00', 34, 'ln -sfn có nguyên tử không? Tuỳ bản ln')}
+${slide('dv-00', 34, 'Is ln -sfn atomic? It depends on which ln')}
 <p>"Atomic" means another process can never see a half-finished state: at every instant, <code>hien-tai</code> either points to the old release or to the new one, never to nothing. The way to find out what a command really does is to watch its system calls. On the practice VPS (GNU coreutils 9.4), and in an Alpine container (BusyBox 1.36.1), replacing an existing link:</p>
 <pre><code class="language-bash">strace -e trace=symlink,symlinkat,unlink,unlinkat,rename,renameat,renameat2 ln -sfn phat-hanh/b2 hien-tai</code></pre>
 <div class="out"># GNU coreutils 9.4 (Ubuntu 24.04) — 8.32 on Ubuntu 22.04 printed the same pattern
@@ -1870,8 +1870,8 @@ symlinkat("b", AT_FDCWD, "cur")         = 0</div>
 <div class="out">dang chay: phat-hanh/a13a968
 lui ban xong: phat-hanh/f04662d — mat 2486 micro giay</div>
 <h3>The rest of the course, and what each chapter closes</h3>
-${slide('dv-00', 35, 'Năm lỗ hổng của deploy tay → năm chương')}
-${slide('dv-00', 9, 'Lộ trình 16 phần, bốn cung')}
+${slide('dv-00', 35, 'Five holes in a manual deploy → five chapters')}
+${slide('dv-00', 9, 'A 16-part road map in four stages')}
 <p>Since September 2026 the course has sixteen parts: the twelve described below, plus Chapters 12–15, which are added at the end of the same list.</p>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1–2</span><span class="lz-t">The artifact, and getting it there</span><span class="lz-d">What exactly ships, and the three transports compared properly — rsync, git, and a container registry — including what changes when the artifact has to be <em>built</em> rather than copied, and where that build should happen.</span></div>
@@ -2071,8 +2071,8 @@ lui ban xong: phat-hanh/f04662d — mat 2486 micro giay</div>
 <li>I can start a remote process that neither hangs <code>ssh</code> nor gets killed by its own <code>pkill</code>.</li>
 <li>I can roll back by moving a symlink atomically, and I have a practice VPS I can rebuild in seconds.</li>
 </ul>
-${slide('dv-00', 37, 'Bảng tra nhanh Mục 0 (1/2)')}
-${slide('dv-00', 38, 'Bảng tra nhanh Mục 0 (2/2)')}
+${slide('dv-00', 37, 'Quick reference: Section 0 (1/2)')}
+${slide('dv-00', 38, 'Quick reference: Section 0 (2/2)')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Kiểm tra</span>

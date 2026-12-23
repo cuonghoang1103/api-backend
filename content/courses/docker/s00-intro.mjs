@@ -32,7 +32,7 @@ export default {
 <p>This lesson and the next one are the front door of the course. The second one tells real stories of what goes wrong <em>without</em> Docker (and when Docker is used carelessly), then gives you a study plan that does not burn you out. After that, lesson 0.1 goes deeper into the three failures Docker ends, 0.2 installs it and explains what you installed, and 0.3 runs a web server and a database on your own machine in five minutes.</p>
 
 <h3>What Docker is — an everyday picture first</h3>
-${slide('dk-00', 3, 'Docker là “thùng hàng tiêu chuẩn” cho phần mềm')}
+${slide('dk-00', 3, 'Docker is the “standard shipping container” for software')}
 <p>Forget the textbook definition for a moment. Picture a port in 1950. Every ship is loaded by hand: barrels, sacks, pianos, crates of wine, each a different shape, each packed differently by each port. Loading one ship takes days; things break and go missing. Then, on 26 April 1956, a trucking businessman called Malcom McLean sent a converted tanker, the <em>Ideal-X</em>, from Newark to Houston carrying 58 identical steel boxes. Between 1968 and 1970 the sizes of those boxes were standardised internationally. From then on it did not matter what was inside a container: every crane, every ship, every truck in the world could move it the same way, without opening it.</p>
 <p>Software had the same problem, and still does wherever Docker is not used. Your application is not just your code: it is your code <em>plus</em> a specific version of Node or Java, plus system libraries, plus configuration, plus a database of a certain version. Every machine it lands on — your laptop, your teammate's Windows laptop, the lecturer's machine at the demo, a server — has a slightly different set of those things. <strong>Docker is the standard shipping container for software</strong>: you pack your application together with everything it needs into one box, and every machine that has Docker runs that box the same way, without caring what is inside.</p>
 <div class="kv-grid">
@@ -49,11 +49,11 @@ ${slide('dk-00', 3, 'Docker là “thùng hàng tiêu chuẩn” cho phần mề
 <div class="callout ok"><strong>One sentence to keep:</strong> Docker packs your application and its entire environment into an image, and runs that image as a container that behaves the same on every machine — your laptop, your teammate's, the CI server and production.</div>
 
 <h3>Image and container — the mould and what comes out of it</h3>
-${slide('dk-00', 4, 'Image là cái khuôn, container là bản đang chạy từ khuôn đó')}
+${slide('dk-00', 4, 'An image is the mould; a container is a running copy made from it')}
 <p>If you have studied Java or C#, you already know this relationship: an image is a <code>class</code>, a container is an object made with <code>new</code>. One image can start ten containers; each has its own scratch space, and deleting a container does not touch the image. You get images in two ways: you <strong>pull</strong> a ready-made one from a <strong>registry</strong> (an image store — Docker Hub is the default one, with official images for <code>nginx</code>, <code>postgres</code>, <code>node</code>, <code>python</code>…), or you <strong>build</strong> your own from a recipe file called a <code>Dockerfile</code> (Chapter 4). Three verbs cover most of daily life: <code>docker pull</code>, <code>docker build</code>, <code>docker run</code>.</p>
 
 <h3>"Docker" is a family of things — do not mix up six names</h3>
-${slide('dk-00', 5, '“Docker” là cả một họ — đừng nhầm sáu cái tên')}
+${slide('dk-00', 5, '“Docker” is a whole family: do not mix up the six names')}
 <p>Much of the confusion beginners feel comes from one word meaning six different things. When someone says "install Docker" or "Docker is slow", ask yourself which of these they mean:</p>
 <table>
   <tr><th>Name</th><th>What it really is</th><th>Where you meet it</th></tr>
@@ -67,7 +67,7 @@ ${slide('dk-00', 5, '“Docker” là cả một họ — đừng nhầm sáu c�
 <div class="callout warn"><strong>Beginner misunderstanding no. 1: "Docker is a small virtual machine".</strong> It leads people to SSH into containers, <code>apt install</code> things by hand inside a running container, and then lose all of it the moment the container is recreated. A container is a fenced-off <em>process</em>, and its contents come from the image. If you want something inside it permanently, you change the <em>recipe</em> (the Dockerfile) and rebuild — never the running copy.</div>
 
 <h3>Container vs virtual machine — side by side</h3>
-${slide('dk-00', 6, 'Container KHÔNG phải máy ảo thu nhỏ')}
+${slide('dk-00', 6, 'A container is NOT a small virtual machine')}
 <p>A virtual machine (VirtualBox, VMware, the VMs your cloud provider rents out) pretends to be a whole computer: virtual hardware, and on top of it a complete guest operating system with its own kernel that has to boot. A container skips all of that. It uses the <strong>host's</strong> kernel directly; only the files above the kernel (libraries, runtime, your app) come from the image. That single difference explains almost every number in this table:</p>
 <table>
   <tr><th></th><th>Virtual machine</th><th>Container</th></tr>
@@ -82,7 +82,7 @@ ${slide('dk-00', 6, 'Container KHÔNG phải máy ảo thu nhỏ')}
 <p>They are not rivals. Cloud servers are usually VMs, and Docker runs <em>inside</em> them. On your Mac, Docker Desktop is itself a small VM with containers inside. Lesson 0.2 comes back to this, because it explains why a Mac shows less memory to Docker than it really has.</p>
 
 <h3>How Docker was born — 45 years of groundwork</h3>
-${slide('dk-00', 7, '45 năm dọn đường: từ chroot 1979 tới Docker 2013')}
+${slide('dk-00', 7, '45 years of groundwork: from chroot in 1979 to Docker in 2013')}
 <p>Docker did not invent the idea of isolating a process. It stands on a long line of operating-system features, each solving one piece of the puzzle:</p>
 <ul>
   <li><strong>1979 — <code>chroot</code>.</strong> Added during the development of Version 7 Unix: it changes what a process sees as the root directory <code>/</code>. A process can be given its own little filesystem. That is still the core of what an image is.</li>
@@ -95,7 +95,7 @@ ${slide('dk-00', 7, '45 năm dọn đường: từ chroot 1979 tới Docker 2013
 <p><strong>March 2013 — Docker.</strong> A small platform-as-a-service company called dotCloud had built internal tooling to run its customers' apps in containers. On 21 March 2013, at the PyCon conference in Santa Clara, its founder Solomon Hykes gave a short lightning talk called "The future of Linux Containers" and showed the tool to the public for the first time; it was released as open source the same month. The recording is still on YouTube (link at the end of this lesson). What made the audience sit up was not a new kernel trick — it was <em>usability</em>: one command to run something, one file format for images, one place to share them. The first versions even used LXC underneath; version 0.9 (2014) replaced it with Docker's own library written in Go.</p>
 
 <h3>After 2013 — from one company's tool to an industry standard</h3>
-${slide('dk-00', 8, 'Sau 2013: container thành CHUẨN chung của cả ngành')}
+${slide('dk-00', 8, 'After 2013: containers become the STANDARD of the whole industry')}
 <ul>
   <li><strong>2013</strong> — dotCloud renames itself Docker, Inc.</li>
   <li><strong>9 June 2014 — Docker 1.0</strong>, the first release the company called ready for production.</li>
@@ -108,7 +108,7 @@ ${slide('dk-00', 8, 'Sau 2013: container thành CHUẨN chung của cả ngành'
 <p>The lesson of this history for you: the <em>concepts</em> you learn in this course — image, layer, container, registry, volume — are not one company's product features. They are the shared vocabulary of the whole industry, and they will outlive any particular tool.</p>
 
 <h3>Why it was born — the problem it solves</h3>
-${slide('dk-00', 9, 'Vì sao nó ra đời: “máy em chạy được mà thầy!”')}
+${slide('dk-00', 9, 'Why it was created: “but it works on my machine!”')}
 <p>Every developer has said it: <em>"but it works on my machine!"</em>. Here is the most common real cause, measured on the course's Mac. Native Node modules such as <code>sharp</code> or <code>bcrypt</code> are compiled for one specific Node "ABI number":</p>
 <pre><code class="language-bash">docker run --rm node:18-alpine node -p process.versions.modules
 docker run --rm node:20-alpine node -p process.versions.modules
@@ -119,7 +119,7 @@ docker run --rm node:22-alpine node -p process.versions.modules</code></pre>
 <p>A module built on a laptop with Node 22 carries the number 127. Copy it to a server running Node 18 (108) and it refuses to load. Nobody wrote a bug; the <em>environment</em> was different, and the environment was never part of what you shipped. Before Docker the answers were long README files ("install exactly Node 22.3, PostgreSQL 16, libvips…"), manual deployment by SSH, and hope. With Docker the Node version is one line at the top of a Dockerfile, and the image that passed your tests is byte-for-byte the image that runs in production. Lesson 0.1 walks through three such failures in detail.</p>
 
 <h3>What Docker is used for</h3>
-${slide('dk-00', 10, 'Ai dùng Docker, để làm gì?')}
+${slide('dk-00', 10, 'Who uses Docker, and for what?')}
 <table>
   <tr><th>Job</th><th>In plain words</th><th>Where you learn it</th></tr>
   <tr><td>Run databases and services without installing them</td><td>PostgreSQL, MySQL, Redis, MongoDB — one command each, deleted cleanly afterwards</td><td>0.3, Ch 7, 14</td></tr>
@@ -138,7 +138,7 @@ ${slide('dk-00', 11, 'How much it matters: 71.1% of developers use Docker')}
 <p>In plain terms: Docker is no longer a DevOps speciality. It is a basic tool, like Git, that a backend or full-stack developer is simply expected to know.</p>
 
 <h3>What it does for YOU</h3>
-${slide('dk-00', 12, 'Docker giúp gì cho BẠN — từ đồ án tới đi làm')}
+${slide('dk-00', 12, 'What Docker gives YOU, from school projects to work')}
 <div class="kv-grid">
   <div class="kv"><span class="k">SWP391 and other team projects</span><span class="v">Four or five people, three operating systems, one database. With a <code>compose.yaml</code> in the repository, a new teammate clones it, runs one command and has the web app, the API and a database with sample data — the same versions as everyone else. The demo on the lecturer's machine becomes "install Docker, run one command" instead of an afternoon of installing.</span></div>
   <div class="kv"><span class="k">Learning and experimenting</span><span class="v">Want to try MySQL for a database course, MongoDB for a side project, Redis for caching? Each is one command, and deleting the container leaves your laptop clean. No uninstallers, no leftover services eating RAM.</span></div>
@@ -148,7 +148,7 @@ ${slide('dk-00', 12, 'Docker giúp gì cho BẠN — từ đồ án tới đi l�
 </div>
 
 <h3>Where this course takes you</h3>
-${slide('dk-00', 13, 'Lộ trình toàn khoá — 17 phần')}
+${slide('dk-00', 13, 'The course road map: 17 parts')}
 <p>Seventeen parts: this Section 0, then Chapters 1–3 (the model: what a container really is, running containers, images and registries), 4–6 (building images: Dockerfile, layers and cache, small and safe images), 7–10 (data, networking, Compose and a real full stack), 11–12 (production and diagnosis), and the four chapters added in 09/2026 — 13 (Docker in your daily dev loop), 14 (Docker for everything: tools, self-hosting, AI), 15 (advanced: BuildKit, rootless and Podman, Swarm, Kubernetes) and 16 (a capstone project that ends with the 20-question final exam). You do not need all of it for your first team project — the next lesson gives you a two-week minimum route.</p>
 
 <div class="pitfall co-tieu-de"><strong>How beginners start in the wrong place.</strong> A new student installs Docker Desktop, finds a <code>docker-compose.yml</code> for "Node + MySQL" on a blog, runs it, and it works. Two weeks later the MySQL container is recreated after a small change and every table is empty; the port is taken by another project and nothing starts; the image is 1.5 GB and takes six minutes to build. None of these is hard — each is one idea from Chapters 1, 5, 7 or 8 — but without those ideas the student concludes "Docker is fragile" and goes back to installing everything by hand. Copying a working file is fine; <em>not knowing what each line does</em> is what hurts. This course explains every line you will copy.</div>
@@ -457,19 +457,19 @@ This message shows that your installation appears to be working correctly.
 <p class="lead">In the previous lesson you met Docker. This one answers the two questions every beginner quietly asks: "Is life really that bad without it?" and "Will I actually manage to learn this, or will I quit after the first wall of red error text?" First the stories — some documented by regulators and security researchers, some from the student project this course takes its examples from, some so typical of student teams that you have probably lived one already. Then a plan.</p>
 
 <h3>One week of a team project without Docker</h3>
-${slide('dk-00', 14, 'Một tuần đồ án nhóm: không Docker vs có Docker (minh hoạ)')}
+${slide('dk-00', 14, 'One week of a team project: without Docker vs with Docker (illustration)')}
 <p><em>(An illustrative scenario, not a real team.)</em> Monday: An installs PostgreSQL 16 on her Mac, Bình installs version 14 on Ubuntu because that is what <code>apt</code> gave him, and Chi, on Windows, uses SQL Server "because that is what we used last semester". Tuesday: a migration that runs perfectly on An's machine fails on Bình's with a syntax error — a feature his older version does not have. They lose the evening. Wednesday: Chi's build script breaks on Windows paths with <code>\\</code>. Thursday: somebody finally gets everything running on one laptop and nobody dares touch it. Friday, demo day: the lecturer's machine has no Redis, the session code crashes, and the committee watches a white page.</p>
 <p>Now the same week with Docker: a <code>compose.yaml</code> in the repository pins <code>postgres:16-alpine</code> and <code>redis:7-alpine</code>; every machine runs <code>docker compose up</code> and gets the same versions and the same sample data; Chi works inside WSL2, which is the same Linux as everyone else; and the demo has already run in CI on a machine none of them owns. Nothing about this is advanced — it is Chapters 9 and 10.</p>
 
 <h3>Real incidents — checked against their sources</h3>
-${slide('dk-00', 15, 'Ba sự cố có thật — đã kiểm nguồn')}
+${slide('dk-00', 15, 'Three real incidents, sources checked')}
 <p>Three stories that really happened, each with its source at the end of the lesson. Read them for the <em>lesson</em>, not the drama — and notice that one of them is a Docker disaster, not a disaster Docker prevents. Honesty about that is part of using the tool well.</p>
 <div class="callout danger"><strong>💸 Knight Capital, 1 August 2012 — a manual deploy that missed one server.</strong><br><strong>What happened:</strong> according to the US Securities and Exchange Commission's order, Knight deployed new trading code by hand, server by server. A technician did not copy the new code to one of the eight servers, no second person reviewed the deployment, and there were no written deployment procedures. On that eighth server, a long-unused old function woke up when a flag was reused.<br><strong>Consequence:</strong> in about 45 minutes after the market opened, the system sent more than 4 million orders while trying to fill 212 customer orders; the SEC puts the loss at more than 460 million US dollars. Knight also paid a 12 million dollar penalty.<br><strong>How containers help (honestly):</strong> Docker alone would not have stopped a bad flag. What it removes is the "copy files to each server by hand" step: every server pulls <em>one</em> image by its exact tag or digest, and <code>docker ps</code> / <code>docker inspect</code> tells you in one command which version each server is actually running. "Seven servers new, one old" becomes something you can see. <strong>Learn it in:</strong> Chapter 3 (tags vs digests), Chapter 11 (deploying and verifying), Chapter 16.</div>
 <div class="callout warn"><strong>🪱 Graboid, October 2019 — Docker used carelessly.</strong><br><strong>What happened:</strong> researchers at Palo Alto Networks' Unit 42 found a worm that spread through more than 2,000 Docker Engines whose API was exposed to the internet with no authentication. The worm told each exposed daemon to run its container, mined the Monero cryptocurrency, and used the machine to find the next victim.<br><strong>The lesson for you:</strong> whoever can talk to the Docker daemon controls the machine as root (lesson 0.2 shows this in two commands). Never open the daemon's TCP port (2375) to a network; talk to remote Docker over SSH instead. <strong>Learn it in:</strong> lesson 0.2 (the docker group), Chapter 11 (production), Chapter 15 (rootless).</div>
 <div class="callout warn"><strong>☠️ 17 poisoned images on Docker Hub, 2017–2018.</strong><br><strong>What happened:</strong> one account uploaded 17 "handy" images that were pulled about 5 million times. Security firms Kromtech and Fortinet found that they installed cryptocurrency miners and backdoors; the attackers earned roughly 90,000 US dollars in Monero before Docker removed the images in 2018.<br><strong>The lesson for you:</strong> <code>docker pull</code> runs a stranger's software on your machine. Prefer <em>Docker Official Images</em> and verified publishers, pin versions, and read a Dockerfile before you trust an image from an unknown account. <strong>Learn it in:</strong> Chapter 3 (registries), Chapter 6 (scanning and safe images).</div>
 
 <h3>Four real incidents from one student project</h3>
-${slide('dk-00', 16, 'Bốn sự cố THẬT của một dự án sinh viên chạy Docker')}
+${slide('dk-00', 16, 'Four REAL incidents from one student project running Docker')}
 <p>This course is written by and for a student who runs a real website — Next.js, an Express API, Prisma, PostgreSQL, Redis and nginx — with Docker Compose on one Ubuntu VPS. These four things actually happened to that project. Each one is ordinary, each one hurt, and each one is a lesson later in this course:</p>
 <table>
   <tr><th>What happened</th><th>Consequence</th><th>Real cause</th><th>How Docker, used properly, prevents it</th><th>Chapter</th></tr>
@@ -481,7 +481,7 @@ ${slide('dk-00', 16, 'Bốn sự cố THẬT của một dự án sinh viên ch�
 <p>Notice the pattern: none of these was fixed by "learning more commands". Each was fixed in minutes once the <em>model</em> was clear — what an image contains, where the build cache lives, what exit 137 means, how a bind mount works. That is exactly why Chapter 1 comes first.</p>
 
 <h3>Illustrative situations — probably your team</h3>
-${slide('dk-00', 17, 'Tình huống minh hoạ — rất có thể là nhóm bạn')}
+${slide('dk-00', 17, 'An illustrative situation: quite possibly your own team')}
 <p>These five are <em>illustrations</em>, not reports of real events — but ask any senior student and they will tell you their own version.</p>
 <table>
   <tr><th>Situation</th><th>What it costs</th><th>How Docker (used properly) prevents it</th><th>Chapter</th></tr>
@@ -495,7 +495,7 @@ ${slide('dk-00', 17, 'Tình huống minh hoạ — rất có thể là nhóm b�
 <div class="pitfall co-tieu-de"><strong>Do not learn the wrong lesson from these stories.</strong> Two traps. First: "Docker keeps my data safe." It does the opposite by default — a container's own files disappear when it is removed, and a database is only safe in a <em>volume</em> that you back up (Chapter 7). Second: "Containers are isolated, so running any image is fine." Graboid and the poisoned images show that Docker is powerful precisely because it runs whatever it is told to, as root. Docker makes environments reproducible; it does not make careless choices safe.</div>
 
 <h3>Why beginners give up on Docker</h3>
-${slide('dk-00', 18, 'Vì sao người mới hay bỏ Docker — và cách chữa')}
+${slide('dk-00', 18, 'Why beginners often give up on Docker, and the cure')}
 <p>If you tried Docker before and gave up, you are in large company. It is rarely a lack of ability. It is usually one of these:</p>
 <ul>
   <li><strong>English jargon everywhere.</strong> Image, layer, volume, bind mount, daemon, registry, tag, digest — ten new words before your first container. <em>Fix in this course:</em> every term gets its Vietnamese meaning right next to it, and every lesson ends with a 🗂 glossary.</li>
@@ -507,7 +507,7 @@ ${slide('dk-00', 18, 'Vì sao người mới hay bỏ Docker — và cách chữ
 </ul>
 
 <h3>How to read a Docker error — start from the end</h3>
-${slide('dk-00', 19, 'Đọc lỗi Docker: bỏ qua phần đầu, đọc cụm cuối')}
+${slide('dk-00', 19, 'Reading a Docker error: skip the beginning, read the last phrase')}
 <p>Almost every Docker error has the same shape: <code>docker: Error response from daemon:</code> (meaning "the Engine refused"), then a chain of increasingly specific reasons separated by colons, and the <em>real</em> cause at the very end. Four real ones from the course's Mac, Docker 29.8:</p>
 <pre><code class="language-bash">docker run -d -p 18000:80 nginx:1.27-alpine     <span class="tok-comment"># port 18000 already used by another container</span>
 docker run -d --name web nginx:1.27-alpine        <span class="tok-comment"># a container named web already exists</span>
@@ -540,7 +540,7 @@ failed to connect to the docker API at unix:///…/docker.sock; check if the pat
 </ol>
 
 <h3>A minimum route and a full route</h3>
-${slide('dk-00', 20, 'Lộ trình: tối thiểu 2 tuần cho đồ án · đầy đủ 17 phần')}
+${slide('dk-00', 20, 'Road map: 2 weeks minimum for a project · the full 17 parts')}
 <p><strong>Minimum route — enough for a team project, about two weeks (around 10 sittings of an hour):</strong></p>
 <table>
   <tr><th>Week</th><th>Study</th><th>You can then…</th></tr>
@@ -550,7 +550,7 @@ ${slide('dk-00', 20, 'Lộ trình: tối thiểu 2 tuần cho đồ án · đầ
 <p><strong>Full route:</strong> all 17 parts, one lesson per sitting, Chapters 1–10 in order. After your project deadline, come back for Chapter 3 (images and registries), 5 and 6 (fast builds, small and safe images) and — before you put anything on a server — Chapter 11. Chapter 12 is a cookbook you can open in the middle of any incident; Chapters 13–16 turn Docker into an everyday tool and end with a capstone project and the final exam.</p>
 
 <h3>The rhythm of one sitting, and milestones to celebrate</h3>
-${slide('dk-00', 21, 'Nhịp một buổi học (~60 phút) và các mốc “mình làm được”')}
+${slide('dk-00', 21, 'The rhythm of one session (~60 minutes) and the “I can do it” milestones')}
 <p>About an hour: <strong>look at the slides</strong> of the lesson (5 minutes — get the picture), <strong>read the lesson</strong> (about 20 minutes), <strong>type the commands yourself</strong> in <code>~/thu-docker</code> (do not copy-paste; your fingers need to learn too), do the <strong>🧪 practice</strong> (15–20 minutes), and at the end of each chapter take the <strong>10-question quiz</strong>, reading the explanation even for the questions you got right. Stop while you still want to continue — the next sitting will be easier.</p>
 <p>Mark these milestones when you reach them. Each one is a real skill:</p>
 <ul>
@@ -876,7 +876,7 @@ ${gallery('dk-00', [
 <p class="lead">Every explanation of Docker starts with the word "container", which explains nothing to anyone who has not already understood it. So this course starts somewhere else: with three failures you have probably lived through, and the specific mechanism that makes each of them impossible.</p>
 
 <h3>Failure 1 — "it works on my machine"</h3>
-${slide('dk-00', 22, 'Ba cú hỏng quen thuộc — ba cơ chế chấm dứt chúng')}
+${slide('dk-00', 22, 'Three familiar failures, and the three mechanisms that end them')}
 <div class="out">$ npm run build
 ✓ built in 4.21s
 
@@ -933,7 +933,7 @@ Error: libssl.so.3: cannot open shared object file: No such file or directory</d
 <p>A container carries its own userland — its own libssl, its own libc, its own everything above the kernel. Upgrading the host does not reach inside it. And when a deploy does go wrong, the previous image is still there, so rolling back is retagging one thing rather than reinstalling packages under pressure (Chapter 11).</p>
 
 <h3>What Docker gives you, stated plainly</h3>
-${slide('dk-00', 23, 'Bốn thứ Docker cho bạn — và bốn thứ nó KHÔNG phải')}
+${slide('dk-00', 23, 'Four things Docker gives you, and four things it is NOT')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Reproducibility</span><span class="v">The same image produces the same running environment on your laptop, in CI, and on the server. This is the whole point; everything else follows from it.</span></div>
   <div class="kv"><span class="k">Isolation</span><span class="v">Two projects can need Node 18 and Node 22, or PostgreSQL 14 and 16, on one machine, and never know about each other. No version managers, no conflicts, nothing to uninstall afterwards.</span></div>
@@ -942,7 +942,7 @@ ${slide('dk-00', 23, 'Bốn thứ Docker cho bạn — và bốn thứ nó KHÔN
 </div>
 
 <h3>What Docker is NOT</h3>
-${slide('dk-00', 24, 'Image = file chỉ-đọc + cách chạy; container = bản đang chạy')}
+${slide('dk-00', 24, 'Image = read-only files + how to run them; container = the running copy')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Not a virtual machine</span><span class="v">There is no guest kernel. A container is a normal Linux process with a restricted view of the system — you can see it in <code>ps</code> on the host. Chapter 1 shows exactly what the restriction consists of, and why it makes containers start in milliseconds while VMs take a minute.</span></div>
   <div class="kv"><span class="k">Not a security boundary you can lean on</span><span class="v">It is a real boundary and a useful one, but a container shares the host kernel. Running untrusted code from strangers needs more than the defaults — Chapter 6 covers what "more" means and which defaults matter.</span></div>
@@ -973,7 +973,7 @@ ${slide('dk-00', 24, 'Image = file chỉ-đọc + cách chạy; container = bả
 </div>
 
 <h3>The roadmap</h3>
-${slide('dk-00', 13, 'Lộ trình toàn khoá — 17 phần')}
+${slide('dk-00', 13, 'The course road map: 17 parts')}
 <div class="lz-map">
   <div class="lz-stage">Part 1 — The model (Ch 1–3)</div>
   <div class="lz-node"><div class="lz-badge">1</div><div class="lz-nbody"><div class="lz-ntitle">Containers &amp; images: the mental model</div><div class="lz-nsub">Namespaces, cgroups and layers — what a container actually is, and the lifecycle every container follows</div></div></div>
@@ -1008,7 +1008,7 @@ ${slide('dk-00', 13, 'Lộ trình toàn khoá — 17 phần')}
 </div>
 
 <h3>How to read this course</h3>
-${slide('dk-00', 25, 'Đọc khoá này thế nào: phần đầu theo thứ tự, phần sau để tra')}
+${slide('dk-00', 25, 'How to read this course: the first part in order, the rest as reference')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Chapters 1–3</span><span class="lz-t">In order, at a terminal</span><span class="lz-d">These build the model everything else assumes. Skipping them is why people find Docker confusing three months in — the commands work but nothing means anything.</span></div>
   <div class="lz-step"><span class="lz-k">Chapters 4–6</span><span class="lz-t">In order, with your own project open</span><span class="lz-d">Write the Dockerfile for something you actually have. The lessons are built so each one improves the file you are holding.</span></div>
@@ -1322,7 +1322,7 @@ ${slide('dk-00', 25, 'Đọc khoá này thế nào: phần đầu theo thứ t�
 <p class="lead">Docker on Linux and "Docker" on macOS or Windows are not the same shape of thing, and knowing the difference explains several confusing behaviours later — why file access is slow on a Mac, why your Windows paths behave strangely, and why the same command needs <code>sudo</code> on one machine and not another.</p>
 
 <h3>Engine, Desktop, and the alternatives</h3>
-${slide('dk-00', 26, 'Linux chạy Docker thẳng; Mac và Windows có một máy ảo ở giữa')}
+${slide('dk-00', 26, 'Linux runs Docker directly; Mac and Windows have a virtual machine in between')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Docker Engine (Linux)</span><span class="v">The real thing: a daemon (<code>dockerd</code>) running directly on your kernel plus a CLI that talks to it. Free, open source, no GUI. This is what runs on every server, and what this course's outputs come from.</span></div>
   <div class="kv"><span class="k">Docker Desktop (macOS / Windows)</span><span class="v">A Linux virtual machine with Engine inside it, plus a GUI and file-sharing glue. Containers are Linux processes, so a Linux kernel has to exist somewhere — on a Mac that is a VM. <strong>Requires a paid subscription for large companies</strong>; free for personal use, education and small businesses.</span></div>
@@ -1333,7 +1333,7 @@ ${slide('dk-00', 26, 'Linux chạy Docker thẳng; Mac và Windows có một má
 <p><strong>The Docker Desktop licence, precisely (as of 09/2026):</strong> free for personal use, education, non-commercial open-source projects and businesses with <em>fewer than 250 employees and less than 10 million US dollars</em> in annual revenue. A company over either limit needs a paid plan (Pro, Team or Business). As a student learning or doing a school project, you are covered; when you join a company, ask which tool it licenses — many large companies use Docker Desktop under a Business plan, others standardise on Colima, OrbStack or Rancher Desktop.</p>
 
 <h3>Ubuntu / Debian: the official repository</h3>
-${slide('dk-00', 27, 'Bạn cài năm gói — và lệnh docker chỉ là MÁY KHÁCH')}
+${slide('dk-00', 27, 'You install five packages, and the docker command is only the CLIENT')}
 <p>Use the apt repository, not <code>apt install docker.io</code> (Ubuntu's own package lags by a lot) and not the <code>get.docker.com</code> script (convenient, but it pipes a remote script into your shell as root and gives you no upgrade path).</p>
 <pre><code class="language-bash"><span class="tok-comment"># 1. Remove anything old and conflicting</span>
 for p in docker.io docker-doc docker-compose podman-docker containerd runc; do
@@ -1395,7 +1395,7 @@ Client 29.6.2 linux/amd64 · Server 29.6.2 linux/amd64</div>
 <p>(Real output on the course's Linux machine — Fedora 44, Docker Engine 29.6.2; on Ubuntu the group list differs but the three answers read the same.) <code>inactive</code> on line 1 means start it with <code>sudo systemctl enable --now docker</code>; no <code>docker</code> on line 2 means the next section; an error on line 3 after two good answers usually means you added yourself to the group but have not logged in again.</p>
 
 <h3>Running without sudo — and what it costs</h3>
-${slide('dk-00', 29, 'Vào nhóm docker = có quyền root, không cần mật khẩu')}
+${slide('dk-00', 29, 'Joining the docker group = root rights, no password needed')}
 <pre><code class="language-bash">sudo usermod -aG docker \$USER      <span class="tok-comment"># -aG: append, never plain -G</span>
 newgrp docker                      <span class="tok-comment"># or log out and back in</span>
 docker run hello-world             <span class="tok-comment"># no sudo now</span>
@@ -1411,7 +1411,7 @@ uid=0(root) gid=0(root) groups=0(root),0(root),1(bin),2(daemon),3(sys),4(adm),6(
 <p>The user cannot read <code>/etc/shadow</code>. One <code>docker run</code> later, a process running as <code>uid=0(root)</code> reads it through a bind mount. No password was asked, nothing went to the sudo log. The daemon runs as root and does what anyone in the group asks — which is also why an exposed Docker API is a disaster (the Graboid worm, lesson "Start here 2/2").</p>
 
 <h3>macOS</h3>
-${slide('dk-00', 30, 'Trên Mac: máy ảo có RAM riêng, và file phải vượt biên')}
+${slide('dk-00', 30, 'On a Mac: the VM has its own RAM, and files must cross a boundary')}
 <pre><code class="language-bash"><span class="tok-comment"># Option A — Docker Desktop (GUI, easiest)</span>
 brew install --cask docker         <span class="tok-comment"># then launch it once from Applications</span>
 
@@ -1441,7 +1441,7 @@ ok</div>
 <div class="pitfall"><strong>Pitfall:</strong> keeping your project on <code>C:\\Users\\…</code> and reaching it from WSL through <code>/mnt/c/</code>. Every file read then crosses the Windows–Linux filesystem bridge, and an <code>npm install</code> that takes 20 seconds natively can take four minutes. Symptoms include hot reload that never fires (inotify does not work across the bridge) and builds that are inexplicably slow. Keep the repository inside the WSL filesystem — <code>/home/&lt;you&gt;/projects/…</code>, which is what <code>pwd</code> above shows — and open it with VS Code's WSL remote extension. This single change is usually a 10× improvement.</div>
 
 <h3>Verify, and read what it tells you</h3>
-${slide('dk-00', 28, 'docker version in HAI phần vì có HAI chương trình')}
+${slide('dk-00', 28, 'docker version prints TWO parts because there are TWO programs')}
 <pre><code class="language-bash">docker version
 docker info | head -25
 docker compose version
@@ -1497,7 +1497,7 @@ Build Cache     87      0        2.409GB   2.409GB</div>
 <div class="callout ok"><strong>Note <code>DockerRootDir</code> now.</strong> Everything Docker stores — every image layer, every volume, every build cache entry — lives under that path, which on a default Linux install is <code>/var/lib/docker</code> on your root filesystem. It grows quietly and steadily; <code>docker system df</code> is the command that tells you how much, and Chapter 11 covers reclaiming it before a full disk takes a database down.</div>
 
 <h3>hello-world, line by line</h3>
-${slide('dk-00', 31, 'hello-world: năm bước gói trong một lệnh')}
+${slide('dk-00', 31, 'hello-world: five steps wrapped in one command')}
 <p>The output you ran above is a five-step story, and every step is something you will do deliberately later:</p>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Unable to find image locally</span><span class="lz-t">the CLI asked the daemon; the daemon checked its local store</span><span class="lz-d">Images are cached on the machine. The second run of this command prints none of these lines because nothing needs fetching.</span></div>
@@ -1882,7 +1882,7 @@ hello-world:latest   5e2309035332       22.6kB         10.3kB   U</div>
 <p class="lead">Nothing about Docker makes sense in the abstract. This lesson is a guided tour with your hands on the keyboard: a real web server, a real database, a look inside both, and a clean machine at the end. Every command here is explained properly in Chapters 1–3 — right now the point is to see what the thing does.</p>
 
 <h3>A web server, in one command</h3>
-${slide('dk-00', 32, 'Giải phẫu một lệnh docker run')}
+${slide('dk-00', 32, 'Anatomy of a docker run command')}
 <pre><code class="language-bash">docker run -d --name web -p 8080:80 nginx:1.27-alpine
 curl -s localhost:8080 | head -5</code></pre>
 <div class="out">Unable to find image 'nginx:1.27-alpine' locally
@@ -1907,7 +1907,7 @@ Status: Downloaded newer image for nginx:1.27-alpine
 <p>A small real example of "tags move": on the course's Mac, the <code>alpine:latest</code> cached weeks ago is Alpine 3.24.1, while pulling <code>alpine:3.24</code> today gives 3.24.2. Docker never refreshes a cached tag by itself — two teammates can run "the same" <code>alpine:latest</code> and get different files. A precise tag like <code>1.27-alpine</code> narrows that; a digest removes it (Chapter 3).</p>
 
 <h3>How -p works — and why the log shows a strange address</h3>
-${slide('dk-00', 33, '-p MÁY:CONTAINER — gõ cửa máy, Docker chuyển vào trong')}
+${slide('dk-00', 33, '-p HOST:CONTAINER: knock on the host, Docker passes it inside')}
 <p>Inside its own network namespace the container has its own IP address and its own port 80. Nobody outside can reach that directly. <code>-p 8080:80</code> tells Docker: "listen on port 8080 of <em>this machine</em>, and forward whatever arrives to port 80 of the container". Two commands show both halves (real output, course Mac, port 18000 instead of 8080):</p>
 <pre><code class="language-bash">docker port web
 docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' web</code></pre>
@@ -1958,7 +1958,7 @@ d9c3098effe2   web    0.00%     8.336MiB / 7.748GiB   0.11%     1.3kB / 1.36kB  
 </table>
 
 <h3>Go inside</h3>
-${slide('dk-00', 34, 'Bên trong chỉ có vài tiến trình — và chúng hiện ra ở máy chủ')}
+${slide('dk-00', 34, 'Only a few processes inside, and they show up on the host')}
 <pre><code class="language-bash">docker exec -it web sh</code></pre>
 <div class="out">/ # ls /
 bin  dev  docker-entrypoint.d  etc  home  lib  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
@@ -1993,7 +1993,7 @@ root    40122  40100  0   20:12   ?     00:00:00   nginx: master process nginx -
 <div class="callout ok"><strong>This is the whole idea in one observation.</strong> PID 1 inside the container and PID 40122 on the host are <em>the same process</em>. Nothing is emulated, nothing is virtualised, and there is no second kernel — the process simply has its own view of what exists. Chapter 1 names the mechanism (namespaces) and shows you where the boundary is drawn.</div>
 
 <h3>Change what it serves</h3>
-${slide('dk-00', 35, 'Bind mount: gắn cả THƯ MỤC, đừng gắn một file lẻ')}
+${slide('dk-00', 35, 'Bind mounts: mount the whole FOLDER, not a single file')}
 <pre><code class="language-bash">echo '&lt;h1&gt;Hello from a container&lt;/h1&gt;' &gt; index.html
 docker rm -f web
 docker run -d --name web -p 8080:80 \\
@@ -2021,7 +2021,7 @@ sh: can't create /usr/share/nginx/html/a.html: Read-only file system</div>
 <p>The last line shows what <code>:ro</code> buys you: the container cannot write into your folder. (Real output, course Mac, port 18000. Even an in-place edit is not always instant on a Mac: right after one, the course's Mac once served a half-updated page, and the full new content two seconds later — Docker Desktop's file sharing caches briefly — so refresh twice before assuming it failed.)</p>
 
 <h3>A database, also in one command</h3>
-${slide('dk-00', 36, 'Postgres một lệnh — nhưng dữ liệu nằm ở volume vô danh')}
+${slide('dk-00', 36, 'Postgres in one command, but the data sits in an anonymous volume')}
 <pre><code class="language-bash">docker run -d --name db \\
   -e POSTGRES_PASSWORD=devpass \\
   -e POSTGRES_DB=app_dev \\
@@ -2067,7 +2067,7 @@ docker run --rm -it alpine sh</code></pre>
 }</div>
 
 <h3>Clean up completely</h3>
-${slide('dk-00', 37, 'Container dùng một lần — rồi dọn sạch thật sự')}
+${slide('dk-00', 37, 'Use a container once, then clean up for real')}
 <pre><code class="language-bash">docker rm -f web db                  <span class="tok-comment"># -f stops them first</span>
 docker ps -a
 docker images
@@ -2454,7 +2454,7 @@ hello-world   latest       d2c94e258dcb   14 months ago 13.3kB</div>
 <li>I can run nginx with <code>-p host:container</code>, look inside with <code>exec</code>, and serve my own folder with a bind mount.</li>
 <li>I know what happens to PostgreSQL's data when I <code>rm -f</code> its container, and how to clean up by name without touching other projects.</li>
 </ul>
-${slide('dk-00', 39, 'Bảng tra nhanh Mục 0')}
+${slide('dk-00', 39, 'Quick reference: Section 0')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Kiểm tra</span>

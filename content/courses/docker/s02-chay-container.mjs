@@ -70,7 +70,7 @@ ${gallery('dk-02', [
 <p class="lead"><code>docker run</code> has over a hundred options and you will use about fifteen. This lesson is those fifteen, grouped by what they do, plus the one structural rule that explains every "why did my flag get ignored" question.</p>
 
 <h3>The shape of the command</h3>
-${slide('dk-02', 4, 'Mọi thứ sau tên ảnh thuộc về container — kể cả “-it”')}
+${slide('dk-02', 4, 'Everything after the image name belongs to the container, even “-it”')}
 <pre><code class="language-bash">docker run [OPTIONS] IMAGE [COMMAND] [ARG...]
 <span class="tok-comment">#          ^^^^^^^^^ ^^^^^ ^^^^^^^^^^^^^^^^^^</span>
 <span class="tok-comment">#          for Docker | the image | for the process INSIDE</span>
@@ -86,7 +86,7 @@ ok</div>
 <p>Re-run on Docker 29.8 (Mac, September 2026), the failing line prints <code>… runc create failed: unable to start container process: error during container init: exec: "-it": executable file not found in $PATH</code> and the exit code is <strong>127</strong> — "command not found", the same code your shell uses. Two side effects catch people out. The container was still <em>created</em> — <code>docker ps -a</code> shows it with status <code>Created</code> — and because it has a name if you gave it one, the next <code>docker run --name x …</code> fails with <code>Conflict. The container name "/x" is already in use</code> (exit 125) until you <code>docker rm x</code>.</p>
 
 <h3>Anatomy of one real command, piece by piece</h3>
-${slide('dk-02', 3, 'Giải phẫu một câu lệnh docker run: mỗi mẩu một việc')}
+${slide('dk-02', 3, 'Anatomy of a docker run command: each piece has one job')}
 <p>Here is the kind of command you will actually type for a service: an nginx serving a folder from your project, reachable only from your own machine, restarting on its own, with a memory ceiling. Read it top to bottom exactly as Docker does — everything before the image name configures the container, the image name is the boundary, and anything after it would replace the image's default command.</p>
 <pre><code class="language-bash">mkdir -p ~/thu-docker/web &amp;&amp; echo '&lt;h1&gt;xin chao&lt;/h1&gt;' &gt; ~/thu-docker/web/index.html
 cd ~/thu-docker
@@ -130,7 +130,7 @@ CONTAINER ID   IMAGE               COMMAND                  CREATED             
   <div class="lz-node"><div class="lz-nbody"><span class="lz-ntitle">Overriding the image</span><span class="lz-nsub">a trailing command · <code>--entrypoint</code> — replacing what the image says to run.</span></div></div>
 </div>
 <h3>Group 1 — how it runs</h3>
-${slide('dk-02', 5, 'Bảng cờ (1/2): chạy · mạng · dữ liệu')}
+${slide('dk-02', 5, 'Flag table (1/2): running · network · data')}
 <div class="kv-grid">
   <div class="kv"><span class="k">-d, --detach</span><span class="v">Background it and print the container ID. Without it you are attached: the container's output is your terminal, and Ctrl-C signals the container.</span></div>
   <div class="kv"><span class="k">-it</span><span class="v">Two flags: <code>-i</code> keeps stdin open, <code>-t</code> allocates a pseudo-TTY. Together they make an interactive shell behave normally. Lesson 2.3 explains when you want only one of them.</span></div>
@@ -141,7 +141,7 @@ ${slide('dk-02', 5, 'Bảng cờ (1/2): chạy · mạng · dữ liệu')}
 </div>
 
 <h3>Group 2 — networking</h3>
-${slide('dk-02', 7, '-p mở cho cả LAN — thêm 127.0.0.1: là chỉ mình bạn')}
+${slide('dk-02', 7, '-p opens to the whole LAN; add 127.0.0.1: and it is only you')}
 <pre><code class="language-bash">docker run -d --name a -p 8080:80 nginx:1.27-alpine            <span class="tok-comment"># host:container</span>
 docker run -d --name b -p 127.0.0.1:8081:80 nginx:1.27-alpine  <span class="tok-comment"># localhost only</span>
 docker run -d --name c -P nginx:1.27-alpine                    <span class="tok-comment"># random high port</span>
@@ -204,7 +204,7 @@ drwxr-xr-x  2 admin  wheel  64 Sep 23 21:01 khong-co</div>
 <p>Read it line by line: <code>:ro</code> really is read-only; <code>--mount</code> refuses a path that does not exist (exit 125, before any container is made); and <code>-v</code> with the same typo "succeeds", quietly creates an empty <code>khong-co</code> folder on your machine and mounts it — so your app starts against an empty directory and you debug the wrong thing. On a Mac the error also reveals that Docker Desktop sees your files under <code>/host_mnt/…</code>: they are shared into the Linux VM, which is why bind mounts are slower on Mac and Windows than on Linux (Chapter 7).</p>
 
 <h3>Group 4 — configuration</h3>
-${slide('dk-02', 6, 'Bảng cờ (2/2): cấu hình · giới hạn · ghi đè ảnh')}
+${slide('dk-02', 6, 'Flag table (2/2): configuration · limits · overriding the image')}
 <pre><code class="language-bash">docker run --rm -e GREETING=hello -e NAME alpine env | grep -E '^(GREETING|NAME)='
 printf 'DB_HOST=db\\nDB_PORT=5432\\n' &gt; app.env
 docker run --rm --env-file app.env alpine env | grep DB_
@@ -228,7 +228,7 @@ l 3.586MiB / 256MiB 0.00%</div>
 <p>Note that <code>docker stats</code> now shows <code>/ 256MiB</code> rather than the host's total. Inside the container, tools that read cgroup limits — modern JVMs, and Node's heap sizing and <code>os.availableParallelism()</code> — size their heaps and worker counts to that number instead of the host's, which is a large part of why setting limits matters even on a machine with plenty of RAM. Not everything is that clever: measured on Docker 29 with <code>--cpus 1</code>, Python's <code>os.cpu_count()</code> and Node's <code>os.cpus().length</code> still report all 10 CPUs of the host (Lesson 2.5 shows the numbers).</p>
 
 <h3>Group 6 — overriding the image</h3>
-${slide('dk-02', 8, 'ENTRYPOINT + CMD = lệnh thật chạy; tham số chỉ thay CMD')}
+${slide('dk-02', 8, 'ENTRYPOINT + CMD = the command that really runs; arguments only replace CMD')}
 <pre><code class="language-bash">docker image inspect nginx:1.27-alpine --format 'ENTRYPOINT={{.Config.Entrypoint}} CMD={{.Config.Cmd}}'
 docker run --rm nginx:1.27-alpine nginx -v                 <span class="tok-comment"># replaces CMD</span>
 docker run --rm --entrypoint sh nginx:1.27-alpine -c 'echo replaced entrypoint'
@@ -639,7 +639,7 @@ no postgres:16-alpine</div>
 <p class="lead">A container is opaque by default: no SSH, no <code>/var/log</code> you would think to read, no process list you can see from the host without asking. Docker gives you five commands that make it transparent, and knowing which one answers which question turns most debugging into a thirty-second job.</p>
 
 <h3>Six questions, six commands</h3>
-${slide('dk-02', 9, 'Sáu câu hỏi khi container có vấn đề — mỗi câu một lệnh')}
+${slide('dk-02', 9, 'Six questions when a container has a problem, one command each')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">What did it SAY?</span><span class="lz-t">docker logs --since 10m --tail 50 -f</span><span class="lz-d">The first command, every time. Bound it to a window; a bare <code>docker logs</code> on a busy container is a mistake you make once.</span></div>
   <div class="lz-step"><span class="lz-k">What IS it?</span><span class="lz-t">docker inspect --format</span><span class="lz-d">Configuration, environment, mounts, exit code, OOM flag, restart count, health. Everything Docker knows, in one queryable document.</span></div>
@@ -649,7 +649,7 @@ ${slide('dk-02', 9, 'Sáu câu hỏi khi container có vấn đề — mỗi câ
   <div class="lz-step"><span class="lz-k">What HAPPENED?</span><span class="lz-t">docker events --since 1h</span><span class="lz-d">The daemon's own record: creates, starts, dies, OOM kills, health status changes. The answer to "what went on while I was asleep?".</span></div>
 </div>
 <h3>docker logs, and where the logs actually are</h3>
-${slide('dk-02', 10, 'docker logs = stdout + stderr của PID 1, cất trong file JSON')}
+${slide('dk-02', 10, 'docker logs = stdout + stderr of PID 1, stored in a JSON file')}
 <pre><code class="language-bash">docker run -d --name web -p 8080:80 nginx:1.27-alpine
 curl -s localhost:8080 &gt;/dev/null; curl -s localhost:8080/missing &gt;/dev/null
 
@@ -700,7 +700,7 @@ docker run --rm -v /var/lib/docker/containers/\$CID:/c:ro alpine \\
 </table>
 
 <h3>stdout is the contract</h3>
-${slide('dk-02', 11, 'File log và bộ đệm làm docker logs trống trơn')}
+${slide('dk-02', 11, 'Log files and buffering leave docker logs empty')}
 <pre><code class="language-bash">docker run -d --name filelog alpine sh -c \\
   'while true; do echo "to a file" &gt;&gt; /var/log/app.log; sleep 2; done'
 docker logs filelog                     <span class="tok-comment"># nothing — it never wrote to stdout</span>
@@ -723,7 +723,7 @@ py2:        5 lines</div>
 <p>Same code, same seconds. <code>py1</code> is not stuck — its lines are sitting in a 8 KB buffer because stdout is a pipe to Docker, not a terminal. Add <code>ENV PYTHONUNBUFFERED=1</code> to every Python Dockerfile and this whole class of "the app is hanging" false alarms disappears.</p>
 
 <h3>docker inspect: everything, in JSON</h3>
-${slide('dk-02', 12, 'docker inspect: một dòng phân loại mọi container')}
+${slide('dk-02', 12, 'docker inspect: one line to sort every container')}
 <pre><code class="language-bash">docker inspect web | head -12
 docker inspect web --format '{{.State.Status}} · pid {{.State.Pid}} · started {{.State.StartedAt}}'
 docker inspect web --format '{{range \$n, \$c := .NetworkSettings.Networks}}{{\$n}} {{\$c.IPAddress}}{{end}}'
@@ -762,7 +762,7 @@ die</div>
 <p>Read left to right: <code>exited</code> (it is not coming back), <code>137</code> (SIGKILL), <code>oom=true</code> (the memory limit did it, not a person), <code>restarts=4</code> (the policy gave up after four tries). <code>docker events</code> tells the same story as a timeline. And <code>docker logs api</code> was empty — <code>dd</code> was killed before it printed anything, which is why the logs are the first place to look but never the only one.</p>
 
 <h3>stats, top, port, diff</h3>
-${slide('dk-02', 13, 'stats · top · port · diff: đọc output từng cột')}
+${slide('dk-02', 13, 'stats · top · port · diff: reading the output column by column')}
 <pre><code class="language-bash">docker stats --no-stream --format 'table {{.Name}}\\t{{.CPUPerc}}\\t{{.MemUsage}}\\t{{.NetIO}}\\t{{.PIDs}}'
 docker top web -o pid,user,args
 docker port web
@@ -804,7 +804,7 @@ PID                 USER                COMMAND
 </table>
 
 <h3>A thirty-second sweep</h3>
-${slide('dk-02', 14, 'Cuộc quét 30 giây — và bẫy: hai --filter khác loại là “VÀ”')}
+${slide('dk-02', 14, 'The 30-second sweep, and a trap: two different --filter flags mean “AND”')}
 <pre><code class="language-bash">{
   echo "=== running ==="; docker ps --format 'table {{.Names}}\\t{{.Status}}\\t{{.Ports}}'
   echo "=== exited ==="; docker ps -a --filter 'status=exited' --format '{{.Names}} {{.Status}}'
@@ -1178,7 +1178,7 @@ api</div>
 <p class="lead">Reading logs tells you what a container said. Getting inside tells you what it <em>is</em> — which files exist, what the environment really contains, whether it can reach the database. This lesson is the two ways in, the difference between them (one of which can take down your app), and what to do when the image deliberately contains no shell at all.</p>
 
 <h3>exec: a new process in the same namespaces</h3>
-${slide('dk-02', 15, 'exec mở tiến trình MỚI — attach nối vào chính PID 1')}
+${slide('dk-02', 15, 'exec starts a NEW process; attach joins PID 1 itself')}
 <pre><code class="language-bash">docker run -d --name web -p 8080:80 nginx:1.27-alpine
 docker exec -it web sh -c 'ls /etc/nginx; echo; id; echo; hostname'
 docker exec web cat /etc/nginx/conf.d/default.conf | head -5
@@ -1221,7 +1221,7 @@ ubuntu has bash</div>
 </table>
 
 <h3>attach: connecting to PID 1's own terminal</h3>
-${slide('dk-02', 16, 'Đo thật: tín hiệu gửi vào docker attach đi thẳng tới app')}
+${slide('dk-02', 16, 'Measured: a signal sent to docker attach goes straight to the app')}
 <pre><code class="language-bash">docker run -d --name t alpine sh -c 'while true; do date; sleep 2; done'
 timeout -k 3 4 docker attach t              <span class="tok-comment"># SIGTERM after 4 s, SIGKILL 3 s later</span>
 docker ps --filter name=t --format '{{.Names}} {{.Status}}'
@@ -1243,7 +1243,7 @@ docker attach repl                                        <span class="tok-comme
 <span class="tok-comment"># type: 2 ** 32   then Ctrl-P Ctrl-Q to leave it running</span></code></pre>
 
 <h3>What -i and -t actually do</h3>
-${slide('dk-02', 17, '-i giữ stdin, -t cấp terminal — dùng sai là hỏng im lặng')}
+${slide('dk-02', 17, '-i keeps stdin, -t gives a terminal; the wrong choice fails silently')}
 <div class="lz-map">
   <div class="lz-stage">-i (interactive)</div>
   <div class="lz-node"><div class="lz-nbody"><span class="lz-ntitle">Keeps stdin open and connected</span><span class="lz-nsub">Without it the container's stdin is closed immediately, so anything reading input sees EOF at once. This is the flag you need when PIPING data in.</span></div></div>
@@ -1268,7 +1268,7 @@ hi^M
 <p>Re-run on Docker 29 (course Mac). The second command is the dangerous one: stdin was never connected, so jq saw empty input, printed <strong>nothing</strong> and still exited <strong>0</strong> — a script would carry on as if it had worked. (An earlier version of this lesson showed a jq error message there; that was wrong.) The last two show why <code>-t</code> in a pipeline is a mistake: the TTY turns every newline into <code>\\r\\n</code> (the <code>^M</code>), and <code>ls</code>, seeing a terminal, switches to colour escape codes and columns — all of it lands in the text your script is trying to parse. A program can check this itself: <code>[ -t 1 ]</code> prints <code>KHONG</code> without <code>-t</code> and <code>TTY</code> with it. <strong>Human at a keyboard: <code>-it</code>. Script or pipe: <code>-i</code> only.</strong></p>
 
 <h3>When the image has no shell</h3>
-${slide('dk-02', 18, 'Ảnh không có shell? Cho một container phụ ngồi cạnh')}
+${slide('dk-02', 18, 'No shell in the image? Sit a helper container next to it')}
 <pre><code class="language-bash">docker run -d --name api -p 18023:80 traefik/whoami   <span class="tok-comment"># a real web server built FROM scratch</span>
 docker exec api sh; echo "exit=\$?"
 docker exec api ls; echo "exit=\$?"
@@ -1306,7 +1306,7 @@ LISTEN 0      4096               *:80              *:*    users:(("whoami",pid=1
 <p>Read the output line by line: PID 1 is <code>/whoami</code> — the sidecar sees the target's processes, not its own world; <code>/proc/1/root</code> lists the six entries of a scratch image (no <code>bin</code>, no <code>sh</code>); and <code>ss</code> shows the server listening on <code>*:80</code>, owned by pid 1. The sidecar ran as root and the target also runs as root; if the target runs as another user, add <code>--cap-add SYS_PTRACE</code> so root in the sidecar is allowed to look inside it. netshoot is big (918 MB on disk) — pull it once, before the night you need it.</p>
 
 <h3>From the host, with nsenter</h3>
-${slide('dk-02', 19, 'Bốn đường vào một container — chọn theo cái bạn có')}
+${slide('dk-02', 19, 'Four ways into a container: choose by what you have')}
 <pre><code>PID=\$(docker inspect -f '{{.State.Pid}}' web)
 sudo nsenter -t \$PID -n ss -tlnp          <span class="tok-comment"># enter only the NETWORK namespace</span>
 sudo nsenter -t \$PID -m ls /etc/nginx | head -3</code></pre>
@@ -1635,7 +1635,7 @@ Hostname: f91e522a2e37</div>
 <p class="lead">Three small subjects that cause a disproportionate share of real problems: a variable that is set but not the value you expected, files on a mounted directory owned by root, and an argument that goes to the wrong program. Each has a rule, and the rules are short.</p>
 
 <h3>Where environment variables come from</h3>
-${slide('dk-02', 20, 'Bốn nguồn biến môi trường — nguồn sau đè nguồn trước')}
+${slide('dk-02', 20, 'Four sources of environment variables, the later one wins')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">1. The image's ENV instructions</span><span class="lz-lnote">Baked in at build time and visible to anyone with the image (<code>docker history</code>). The base layer of defaults: <code>NODE_VERSION</code>, <code>PATH</code>, <code>LANG</code>.</span></div>
   <div class="lz-layer"><span class="lz-lname">2. --env-file, in file order</span><span class="lz-lnote">Read verbatim by Docker. Later files override earlier ones, and later lines override earlier lines within a file.</span></div>
@@ -1665,7 +1665,7 @@ URL=postgres://&#36;{USER}@db/app     <span class="tok-comment"># NO expansion: 
 No quote stripping, no variable expansion, no <code>export</code>, and a trailing space is part of the value. A password ending up wrapped in quote characters is one of the most common "the credentials are right but authentication fails" causes in Compose setups. Write values bare, and verify with <code>docker exec c env</code>.</div>
 
 <h3>Run it step by step: what --env-file really passes</h3>
-${slide('dk-02', 21, '--env-file không phải shell: giữ NGUYÊN VĂN mọi thứ')}
+${slide('dk-02', 21, '--env-file is not a shell: it keeps everything LITERALLY')}
 <p>Don't take the pitfall on trust — feed Docker one file containing every trap and print each value between brackets, so quotes and trailing spaces become visible:</p>
 <pre><code class="language-bash">printf 'PASSWORD="p@ss word"\\nGREETING=hello world\\nURL=postgres://&#36;{USER}@db/app\\nTRAIL=abc \\nX=1 # not a comment\\n# comment line\\n' &gt; q.env
 docker run --rm --env-file q.env alpine sh -c \\
@@ -1685,7 +1685,7 @@ X=[1 # not a comment]</div>
 <div class="callout"><strong>Compose is different.</strong> The <code>.env</code> file that <code>docker compose</code> reads for variable substitution DOES strip surrounding quotes and expand <code>&#36;{VAR}</code> (Chapter 9). The same file can therefore behave differently with <code>docker run --env-file</code> and with Compose — test the path you actually deploy with.</div>
 
 <h3>Environment variables are not secret</h3>
-${slide('dk-02', 22, 'Biến môi trường KHÔNG bí mật: ai gõ docker cũng đọc được')}
+${slide('dk-02', 22, 'Environment variables are NOT secret: anyone who can run docker can read them')}
 <pre><code class="language-bash">docker run -d --name db -e POSTGRES_PASSWORD=hunter2 postgres:16-alpine
 docker inspect db --format '{{json .Config.Env}}' | tr ',' '\\n' | grep -i pass
 docker exec db env | grep -i pass</code></pre>
@@ -1710,7 +1710,7 @@ sleep 5; docker inspect db --format '{{json .Config.Env}}' | tr ',' '\\n' | grep
 <p>The secret is now a path, not a value. It is still readable by root on the host — nothing makes a secret invisible to the machine running the process — but it no longer appears in <code>inspect</code> output, in crash dumps, or in the environment of every child process.</p>
 
 <h3>Users, and the bind-mount ownership problem</h3>
-${slide('dk-02', 23, 'root trong container ghi file ⇒ trên Linux file thuộc root thật')}
+${slide('dk-02', 23, 'root in a container writes a file ⇒ on Linux the file belongs to the real root')}
 <pre><code class="language-bash">mkdir -p out
 docker run --rm -v "\$PWD/out:/out" alpine sh -c 'echo hi &gt; /out/root-made.txt'
 ls -l out/</code></pre>
@@ -1760,7 +1760,7 @@ entrypoint replaced</div>
 <div class="callout ok"><strong>That empty last line is a real finding, not a missing output.</strong> <code>/docker-entrypoint-initdb.d</code> exists and is empty — which is exactly the hook you use to seed a database: any <code>.sql</code> or <code>.sh</code> file mounted there runs once, on first initialisation of an empty data directory. Chapter 10 uses it for migrations and seeds, and the "runs only when the data directory is empty" part is the detail that catches everyone.</div>
 
 <h3>Time zones: why container logs look seven hours behind</h3>
-${slide('dk-02', 24, 'Container chạy giờ UTC — TZ chỉ ăn khi ảnh có tzdata')}
+${slide('dk-02', 24, 'Containers run on UTC; TZ works only when the image has tzdata')}
 <p>Lesson 1.1 showed there is only one clock; a container just displays it in UTC unless told otherwise. The usual fix is <code>-e TZ=Asia/Ho_Chi_Minh</code> — but <code>TZ</code> is only a name, and the image needs the time-zone database (<code>tzdata</code>) to turn that name into +07. Measured on the course Mac, all at the same moment:</p>
 <pre><code class="language-bash">date
 docker run --rm alpine date
@@ -2076,7 +2076,7 @@ python:3.12-alpine: Wed Sep 23 21:23:13 +07 2026</div>
 <p class="lead">By default a container can use every byte of RAM and every CPU on the machine. That is fine on your laptop and a genuine outage risk on a server, because one leaking process takes down the database sharing the host with it. Three groups of flags fix that, and the third one — healthchecks — does something different from what most people assume.</p>
 
 <h3>Memory</h3>
-${slide('dk-02', 25, 'Không có --memory = container được lấy cả cái máy')}
+${slide('dk-02', 25, 'No --memory = the container may take the whole machine')}
 <pre><code class="language-bash">docker run -d --name unbounded nginx:1.27-alpine
 docker stats --no-stream unbounded --format '{{.Name}} {{.MemUsage}}'
 
@@ -2091,7 +2091,7 @@ bounded 3.598MiB / 256MiB</div>
   <div class="kv"><span class="k">--oom-kill-disable</span><span class="v">Almost always a mistake. The container freezes instead of dying when it hits the limit, and a frozen process that holds locks is harder to recover from than a dead one that restarts.</span></div>
 </div>
 <h3>Hit the wall on purpose</h3>
-${slide('dk-02', 26, 'Thử chạm trần: phải cấp phát thật và tắt swap mới thấy OOM')}
+${slide('dk-02', 26, 'Testing the limit: allocate for real and turn swap off to see the OOM')}
 <pre><code class="language-bash"><span class="tok-comment"># Hit the wall on purpose and read the aftermath</span>
 docker run --name oomtest --memory 128m --memory-swap 128m alpine \\
   dd if=/dev/zero of=/dev/null bs=200M count=1 2&gt;/dev/null
@@ -2110,7 +2110,7 @@ docker run --rm --privileged alpine dmesg | grep -i 'killed process' | tail -1</
 </table>
 
 <h3>CPU</h3>
-${slide('dk-02', 27, '--cpus là hạn ngạch cứng — và app tự đo lại chính nó')}
+${slide('dk-02', 27, '--cpus is a hard quota, and the app measures itself')}
 <pre><code class="language-bash">docker run -d --name half --cpus 0.5 alpine sh -c 'while :; do :; done'
 docker run -d --name full alpine sh -c 'while :; do :; done'
 sleep 3; docker stats --no-stream --format '{{.Name}} {{.CPUPerc}}' half full
@@ -2186,7 +2186,7 @@ docker events --since 30s --until 0s --filter container=flapping --format '{{.Ti
 </table>
 
 <h3>Healthchecks — and what they do NOT do</h3>
-${slide('dk-02', 29, 'Healthcheck chỉ BÁO — unhealthy mà vẫn Up')}
+${slide('dk-02', 29, 'A healthcheck only REPORTS: unhealthy, yet still Up')}
 <pre><code class="language-bash">docker run -d --name api -p 8080:80 \\
   --health-cmd 'wget -qO- http://localhost/ &gt;/dev/null || exit 1' \\
   --health-interval 5s --health-timeout 2s --health-retries 3 --health-start-period 10s \\
@@ -2542,7 +2542,7 @@ unhealthy restarts=0 policy=unless-stopped</div>
 <li>I can find the real value of an environment variable inside a container, and keep a secret out of <code>inspect</code>.</li>
 <li>I can tell an OOM kill from a normal stop, and I know what a healthcheck will and will not do.</li>
 </ul>
-${slide('dk-02', 31, 'Bảng tra nhanh Chương 2')}
+${slide('dk-02', 31, 'Quick reference: Chapter 2')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Kiểm tra</span>

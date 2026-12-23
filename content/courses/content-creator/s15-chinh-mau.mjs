@@ -85,7 +85,7 @@ ${gallery('cr-15', SLIDES)}
 <p class="lead">Lesson 5.4 told you Log footage looks flat and grey on purpose, and promised you'd fix it "in Chapter 15." This is that chapter. Before touching a single wheel or curve, you need two things: the difference between two jobs colorists call correction and grading, and a screen you can actually trust while you do either one.</p>
 
 <h3>Color correction vs. color grading — two different jobs, in a strict order</h3>
-${slide('cr-15', 3, 'Correction và Grading — hai việc khác nhau')}
+${slide('cr-15', 3, 'Correction and Grading: two different jobs')}
 <p><strong>Color correction</strong> is not creative — it is the mandatory cleanup: exposure that is actually correct, white balance that matches reality, and every clip in a scene looking like it was shot in the same room even if it came from two different cameras. Nobody watches a finished video and thinks "nice correction" — they only notice when it is missing, as a shot that looks "off" for a reason they cannot name.</p>
 <p><strong>Color grading</strong> is the creative layer on top: a deliberate warm or cool tone, higher contrast, a signature look you repeat across a whole series. Grading is optional — plenty of good videos are corrected but never graded. Correction is not optional if you want a result that looks professional.</p>
 <p>The order matters and cannot be reversed: grade before correction is finished and every decision you make is calibrated against wrong data. Push a stylized teal-and-orange look onto a clip that is still 15% underexposed, and the teal shifts again the moment you fix the exposure — you were adjusting a moving target.</p>
@@ -94,7 +94,7 @@ ${slide('cr-15', 3, 'Correction và Grading — hai việc khác nhau')}
 <p>Lesson 5.4 already told you what Log <em>is</em> — the flattest, widest-dynamic-range recording your sensor can produce, saved as raw material. This lesson tells you what it is flat <em>relative to</em>. <strong>Rec.709</strong> is the standard color space and gamma curve nearly every screen expects a finished SDR video to already be in — the "final language" a delivered YouTube or TikTok video speaks. A camera shooting Normal or HLG (Lesson 5.4) does that Rec.709 conversion internally, before writing the file. Log deliberately skips the step: it records in a much wider space — Apple's own original Apple Log, for instance, is defined against the wider <strong>Rec.2020</strong> gamut, the same wide color space behind most HDR standards — and uses a logarithmic-style gamma curve instead of Rec.709's, so more of the sensor's real dynamic range survives into the file. Feed that wide, log-curved data straight to a screen expecting Rec.709, with no conversion in between, and every value gets squeezed into the middle of the visible range — which is exactly why Log footage reads as grey and low-contrast, "silver." Nothing is broken. It is unconverted data, waiting for the exact step this chapter teaches: a LUT or Color Space Transform (Lesson 15.3) that translates it back to Rec.709 correctly, followed by the correction and grading passes described above.</p>
 
 <h3>A trustworthy screen, or none of this means anything</h3>
-${slide('cr-15', 4, 'Màn hình tham chiếu: MacBook Pro XDR · Mac Studio · iPad Pro M5')}
+${slide('cr-15', 4, 'Reference displays: MacBook Pro XDR · Mac Studio · iPad Pro M5')}
 <p>Every judgment in this chapter — "is this shot too warm," "did that curve crush the shadows" — is made with your eyes on a screen. If that screen quietly lies to you (auto-brightness kicking in, True Tone warming the whites, a panel that was never accurate to begin with), you are correcting a color that only exists on your display, not in the actual file. Apple's own support documentation describes a <strong>Reference Mode</strong> built into recent Apple displays specifically for this: a mode that locks the screen to a known, accurate standard — including Rec.709/BT.709 — instead of quietly optimizing itself for whatever room you happen to be sitting in.</p>
 <div class="kv-grid">
 <div class="kv"><span class="k">MacBook Pro (Liquid Retina XDR)</span><span class="v">System Settings → Displays → pick a Reference Mode/preset. This turns off True Tone and auto-brightness for the session and locks the panel to a known standard — confirmed on Apple's own page for using presets and reference modes.</span></div>
@@ -204,16 +204,16 @@ ${slide('cr-15', 4, 'Màn hình tham chiếu: MacBook Pro XDR · Mac Studio · i
 <p class="lead">Lesson 5.2 already made the case for reading exposure with waveform, zebra and false colour instead of trusting a camera's own screen. Color grading is the same trap wearing a different hat: a screen you cannot fully trust (Lesson 15.1), a room whose lighting keeps shifting your perception, and a brain that adapts to whatever is already on screen within seconds. Scopes do not adapt. This lesson is the four graphs colorists actually watch while they work.</p>
 
 <h3>Waveform — brightness, revisited for grading</h3>
-${slide('cr-15', 5, 'Đọc waveform: thiếu sáng · đủ · cháy · Log chưa chỉnh')}
+${slide('cr-15', 5, 'Reading a waveform: under · correct · clipped · ungraded Log')}
 <p>You already know the shape: brightness (luma) from 0–100 plotted across the horizontal position of the frame. Lesson 5.2 used it to catch bad exposure on set. In the grading room it does one more job: it is the fastest way to confirm a LUT or Color Space Transform actually did its work. Flat Log footage produces a waveform squeezed into a narrow middle band — the fourth panel above. The moment a correct LUT is applied, that band should stretch back out to fill close to the full 0–100 range, the same shape as the "ĐỦ SÁNG" panel. If it does not stretch out after the LUT, the transform is wrong, not your eyes.</p>
 
 <h3>Vectorscope — where waveform cannot help you</h3>
-${slide('cr-15', 6, 'Vectorscope: cân bằng trắng đúng và lệch')}
+${slide('cr-15', 6, 'Vectorscope: white balance right and off')}
 <p>Waveform only tells you brightness — it is colour-blind by design. <strong>Vectorscope</strong> plots the opposite: colour, with no brightness information at all. Every pixel becomes one dot, placed by direction (its hue — red, yellow, green, cyan, blue, magenta, arranged around a circle) and by distance from the centre (its saturation — the further out, the more intense the colour). The six labelled boxes (R, Mg, B, Cy, G, Yl) mark the theoretical maximum for each of those six primary/secondary colours in the current color space.</p>
 <p>The single most useful feature for you specifically: a <strong>skin tone line</strong>, a diagonal reference sitting between the R and Yl targets, commonly documented at roughly <strong>123°</strong>. Human skin, across essentially every ethnicity, clusters along approximately this same hue angle — what differs between people is mostly luminance and saturation, not this particular hue direction. Isolate a face in frame and watch where its cluster of dots lands: on the correct panel above, the "skin" cloud sits right on that line; on the incorrect one, white balance has pushed it away, toward red. That gives you an objective target for correcting skin tone that "does the shot look natural" never quite gives you.</p>
 
 <h3>RGB Parade — which channel, and where in the frame</h3>
-<p>${slide('cr-15', 7, 'RGB Parade (minh hoạ) — lệch cân bằng trắng theo từng kênh màu')}</p>
+<p>${slide('cr-15', 7, 'RGB Parade (illustration): a white balance shift channel by channel')}</p>
 <p>Neither waveform nor vectorscope answers one specific, very common question: "is my white balance tilted toward one particular colour channel, and where in the frame is it worst?" <strong>RGB Parade</strong> splits the waveform into three side-by-side waveforms — one per channel (red, green, blue) — each still plotted against the actual horizontal position in your frame. A correctly white-balanced, neutral grey card should land all three channels at roughly the same height. Push white balance too warm and the red channel rides visibly higher than blue, exactly like the simplified illustration above: a genuine parade view in DaVinci Resolve's Color page shows this per-column, so you can also see <em>where</em> — top-left brighter than bottom-right, for instance — not just <em>which channel</em>.</p>
 
 <h3>Histogram — the one that ignores position entirely</h3>
@@ -328,7 +328,7 @@ ${slide('cr-15', 6, 'Vectorscope: cân bằng trắng đúng và lệch')}
 <p>A <strong>LUT</strong> (Look-Up Table) is a pre-computed table of colour-in → colour-out values — apply it and every pixel gets remapped according to that table, instantly, with no manual adjustment. The confusing part is the name: some LUTs really are creative "looks" (a stylized teal-and-orange preset, for instance), but the LUT this lesson cares about is a <strong>technical</strong> one — it does exactly one job, converting a specific Log curve back to Rec.709, and nothing more. Mixing the two ideas up is the single most common beginner mistake with LUTs: a technical D-Log M→Rec.709 LUT belongs at the very first node in your chain (Lesson 15.4); a creative "look" LUT, if you use one at all, belongs near the end, after correction is already finished.</p>
 
 <h3>DJI Osmo Pocket 3 (D-Log M) — an actual downloadable file</h3>
-${slide('cr-15', 8, 'Từ Log tới Rec.709: LUT hoặc Color Space Transform')}
+${slide('cr-15', 8, 'From Log to Rec.709: a LUT or a Color Space Transform')}
 <p>DJI publishes an official <strong>D-Log M to Rec.709</strong> LUT for the Osmo Pocket 3 directly on its own download centre, under the Transcoders section — a real <code>.cube</code> file you download once and reuse forever. Import it into DaVinci Resolve (Color page → right-click a clip → LUT, or drop it into the first node's LUT slot) and it does the same job as the Color Space Transform below, just as a pre-baked table instead of a live calculation.</p>
 
 <h3>iPhone (Apple Log) — no file to download, and that is by design</h3>
@@ -336,7 +336,7 @@ ${slide('cr-15', 8, 'Từ Log tới Rec.709: LUT hoặc Color Space Transform')}
 <p>DaVinci Resolve takes the other route: <strong>Color Space Transform (CST)</strong> is a node effect that calculates the conversion live from a formula instead of a lookup table. Set a node's Input Color Space to <strong>Apple Log</strong> (Resolve has supported this directly since roughly version 18.6) and Output Color Space to Rec.709, and CST computes the same kind of transform a LUT would give you, without needing a file at all. Because the original Apple Log is defined against the wider Rec.2020 gamut (Lesson 15.1), that is generally the input space CST expects — if your footage looks visibly wrong after applying it, that gamut mismatch is the first thing worth checking.</p>
 
 <h3>The one real gap: D-Log M has no official Resolve preset</h3>
-${slide('cr-15', 9, 'LUT chính hãng: D-Log M và Apple Log')}
+${slide('cr-15', 9, 'Official LUTs: D-Log M and Apple Log')}
 <p>DaVinci Resolve's Color Space Transform ships with a built-in preset for DJI footage, labelled <strong>"DJI D-Gamut/D-Log."</strong> It is tempting to reach for it on Pocket 3 footage since the names look related — resist that. That built-in preset was tuned for DJI's <em>older</em> D-Log format (pre-dating the "M" revision), and applying it to D-Log M footage is reported to produce visibly oversaturated, off results, because D-Log M is not the same curve. There is currently no official CST preset built specifically for D-Log M. The reliable path for Pocket 3 footage is the DJI-published <code>.cube</code> LUT from the previous section, not this built-in preset — treat that as the default, and only experiment with CST for D-Log M if you have a specific reason to and are watching the vectorscope closely while you do it.</p>
 
 <h3>Real numbers: what "flat" costs you, measured with ffmpeg</h3>
@@ -472,7 +472,7 @@ da-chinh.png (mô phỏng đã chỉnh):    YMIN=18   YAVG=129.2  YMAX=216  SATA
 <p class="lead">You now have the two halves this chapter promised: what correction and grading are (15.1), how to read color as numbers (15.2), and the exact LUT/CST for your two cameras (15.3). This lesson assembles them into one repeatable chain — a node tree — then uses that chain to solve the real problem this course has been building toward: two different cameras, one consistent look.</p>
 
 <h3>The node tree: five steps, each one only doing its own job</h3>
-${slide('cr-15', 10, 'Cây node chỉnh màu kiểu DaVinci Resolve')}
+${slide('cr-15', 10, 'A DaVinci Resolve-style grading node tree')}
 <p>A <strong>node</strong> is one self-contained adjustment in a chain — Resolve's Color page lets you stack them left to right, each one receiving the output of the one before it. The order below is not arbitrary; it is the order that makes every later node's adjustments meaningful instead of guesswork:</p>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Balance</span><span class="lz-d">The LUT or CST from Lesson 15.3, plus any remaining exposure/white balance correction. Nothing downstream means anything until this node is right.</span></div>
@@ -487,13 +487,13 @@ ${slide('cr-15', 10, 'Cây node chỉnh màu kiểu DaVinci Resolve')}
 <p>Node 2 is usually a <strong>curve</strong> — a graph mapping input brightness (horizontal) to output brightness (vertical), with a straight diagonal line meaning "no change." Pull the upper portion up and the lower portion down and you get an S-shape: shadows deepen, highlights lift, contrast increases — exactly what Lesson 15.3's measured demonstration showed happening to saturation and range when "grading" was simulated with &#96;eq&#96;. Pull the black end of the curve upward instead and you get a deliberately faded, lower-contrast look — a legitimate creative choice, not a mistake, when used on purpose.</p>
 
 <h3>Lift, Gamma, Gain — the three wheels, and what each actually touches</h3>
-${slide('cr-15', 11, 'Bánh xe màu: Lift · Gamma · Gain')}
+${slide('cr-15', 11, 'Colour wheels: Lift · Gamma · Gain')}
 <p>Resolve's primary color wheels split the tonal range into three zones you can push independently: <strong>Lift</strong> controls shadows, <strong>Gamma</strong> controls midtones, <strong>Gain</strong> controls highlights. Nudge Lift slightly toward blue/teal and Gain slightly toward orange, and you get the "teal and orange" look that shows up constantly in film and streaming color grading — not because it is a secret formula, but because cool shadows next to warm skin in the highlights is a genuinely pleasant, high-contrast color relationship. A light touch (small movements, as in the slide) reads as intentional; a heavy one reads as a beginner who just discovered the wheels exist.</p>
 
 <h3>Matching Pocket 3 and iPhone in the same scene</h3>
-${slide('cr-15', 13, 'Trước/sau: D-Log M phẳng → đã chỉnh')}
+${slide('cr-15', 13, 'Before/after: flat D-Log M → graded')}
 <p>Once both cameras' footage has gone through node 1 (their own correct LUT/CST from Lesson 15.3), both clips are finally speaking the same language — Rec.709 — which is the precondition for matching them at all. They will still not look identical: different sensor, different lens, different in-camera processing before the Log encode even happens. Matching is node 2 and 3's job, done by eye against the scopes from Lesson 15.2, not by assuming the LUT alone finishes the work.</p>
-${slide('cr-15', 14, 'Khớp màu: Pocket 3 và iPhone trong cùng một cảnh')}
+${slide('cr-15', 14, 'Matching colour: Pocket 3 and iPhone in one scene')}
 <p>A practical routine: grade the A-cam clip first, reading its waveform and vectorscope until it looks right. Then apply the <em>same</em> node tree to the B-cam clip as a starting point (copy the nodes, do not rebuild from scratch), and use the scopes to check whether skin tone on both clips now clusters near the same vectorscope position and the same waveform range. Small secondary adjustments close the remaining gap — a slightly different Gain push, a touch more saturation on one camera — until a viewer genuinely cannot tell which shot came from which device.</p>
 
 <h3>Saving a grade so you never redo this work</h3>

@@ -64,7 +64,7 @@ ${gallery('cr-14', SLIDES)}
 
 <h3>Selects and string-out — preparing before you assemble</h3>
 <p>Before opening the timeline, watch all the footage once and pick out <strong>selects</strong> — the best take for each shot in your shot list (Chapter 4). In DaVinci Resolve, mark them with the <strong>M</strong> key (marker — covered in Chapter 13) right on the clip in the Media Pool. CapCut has no dedicated "mark this take as good" button, so the practical move is to delete the NG (no-good) takes from the folder before dragging anything into the Media panel — the leaner that panel is, the less footage that will never get used is competing for your attention. Joining the selects in order, with no trimming yet, is called a <strong>string-out</strong>.</p>
-${slide('cr-14', 3, 'Bốn lượt dựng: assembly → rough → fine → lock')}
+${slide('cr-14', 3, 'Four editing passes: assembly → rough → fine → lock')}
 
 <h3>Four passes, four different goals</h3>
 <div class="kv-grid">
@@ -75,7 +75,7 @@ ${slide('cr-14', 3, 'Bốn lượt dựng: assembly → rough → fine → lock'
 </div>
 
 <div class="callout warn"><p><strong>Why this order is not arbitrary:</strong> Auto captions (Ch.12) are timed against each clip's exact timecode. Color nodes (Ch.15) are applied per clip on the timeline. Re-cutting a section after either of those exists means re-timing every caption after the cut and rebuilding the node chain that just went out of sync — the same effort you already spent, plus more.</p></div>
-${slide('cr-14', 4, 'Trước khi khoá — chốt đúng cách')}
+${slide('cr-14', 4, 'Before you lock: finalising properly')}
 
 <h3>Watch with "fresh eyes" before locking</h3>
 <p>After a few hours staring at the same cut, your brain stops seeing it the way a first-time viewer would — editors call this "editor's blindness": you automatically fill in gaps because you already KNOW what it says. Two cheap fixes: (1) export a draft and watch it on your actual <strong>phone</strong> — small screen, real network speed, the exact place your audience will watch it; (2) let the cut sit overnight and re-watch before locking. If the deadline does not allow overnight, at minimum step away, do something else for 20–30 minutes, then come back.</p>
@@ -185,13 +185,13 @@ ${slide('cr-14', 4, 'Trước khi khoá — chốt đúng cách')}
 <span class="eyebrow">Chapter 14 · Lesson 14.2</span>
 <h2>Eight cut types are not eight random choices — each one answers a different question</h2>
 <p class="lead">Lesson 14.1 split editing into four passes. During the fine cut, the question you ask hundreds of times is: "what kind of cut does THIS join need?" This lesson gives you eight named answers, the two ideas behind them (the Kuleshov effect, Walter Murch's Rule of Six), and how to apply both in CapCut and DaVinci Resolve.</p>
-${slide('cr-14', 5, 'Tám kiểu cắt — bản đồ thuật ngữ')}
+${slide('cr-14', 5, 'Eight kinds of cut: a map of the terms')}
 
 <h3>Hard cut, jump cut — the default, and when jump cuts start to grate</h3>
 <p>A <strong>hard cut</strong> (a clean change of shot, no effect) is the cut behind more than 90% of any good video's runtime — Lesson 12.3 already advised no transition by default, and a hard cut IS that "no transition." A <strong>jump cut</strong> (two clips of the same shot size/angle, only differing in time — the subject "jumps" slightly) was already taught mechanically in Lesson 12.2 (Q/W in CapCut, ripple/roll trimming in Resolve — Ch.13); the question here is judgment. For social talking-head content, audiences are used to this rhythm. For a formal interview or anything that needs to feel unbroken, a string of bare jump cuts grates because it keeps reminding the viewer "this is an edited video" — the fix is to COVER the important ones with B-roll or a cutaway, leaving bare jump cuts only where speed itself is the goal.</p>
 
 <h3>J-cut and L-cut — same trimming technique, different emotional intent</h3>
-${slide('cr-14', 7, 'J-cut và L-cut')}
+${slide('cr-14', 7, 'J-cut and L-cut')}
 <p>Resolve names these two offset trims in Ch.13 (a roll trim between video and audio tracks); CapCut does it by unlinking a clip's audio and dragging just that edge (Ch.12.2). What neither chapter said is WHY you would pick one over the other:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">J-cut</span><span class="v">The NEXT scene's audio starts before its picture — the ear arrives first, creating anticipation, pulling attention FORWARD. Use it moving from a question to the person answering.</span></div>
@@ -211,11 +211,11 @@ ${slide('cr-14', 7, 'J-cut và L-cut')}
 <p>A <strong>dissolve</strong> (Ch.12.3 said keep only one gentle transition) signals "time or place just made a big jump" — use it for day/chapter changes; use it between two genuinely continuous moments and the viewer wrongly assumes a gap happened.</p>
 
 <h3>The Kuleshov effect — why the audience "acts" the emotion for the actor</h3>
-${slide('cr-14', 10, 'Hiệu ứng Kuleshov')}
+${slide('cr-14', 10, 'The Kuleshov effect')}
 <p>In the 1920s, Lev Kuleshov paired the exact SAME expressionless close-up of actor Ivan Mosjoukine with three follow-ups: a bowl of soup, a girl in a coffin, a woman on a divan. Viewers of the three versions described his acting as hungry, grief-stricken, and full of desire — though the face never changed by a millimeter. Director Vsevolod Pudovkin recounted the experiment in 1929; the original footage does not survive, so we know it mainly through his written account. The lesson: viewers automatically BUILD MEANING from what sits next to what — place the right shot after a neutral reaction, and neither an actor nor you need to overact; the audience does the rest.</p>
 
 <h3>Walter Murch's Rule of Six — when two cuts both work, which wins</h3>
-${slide('cr-14', 11, 'Rule of Six của Walter Murch')}
+${slide('cr-14', 11, 'Walter Murch\'s Rule of Six')}
 <p>Walter Murch — an Oscar-winning editor (Apocalypse Now, The English Patient) — wrote in <em>In the Blink of an Eye: A Perspective on Film Editing</em> (Silman-James Press, 1995/2001) six criteria for a good cut:</p>
 <table>
 <tr><th>#</th><th>Criterion</th><th>Weight</th></tr>
@@ -362,7 +362,7 @@ ${slide('cr-14', 11, 'Rule of Six của Walter Murch')}
 
 <h3>Cutting to the beat</h3>
 <p>For music-driven montages, cutting exactly ON the beat (usually every 1, 2, or 4 beats) makes a cut feel "right" instinctively, even though the viewer cannot say why. In CapCut, select the music clip and press <strong>⌘J</strong> to auto-mark its beats (already mentioned in Ch.12.3). DaVinci Resolve has no automatic beat-detection covered in this course yet — the manual method: listen to the track, press <strong>M</strong> (marker — Ch.13) exactly on each beat, then drag the video clips' edges to line up with each marker.</p>
-${slide('cr-14', 12, 'Không phải khoảng dừng nào cũng nên cắt')}
+${slide('cr-14', 12, 'Not every pause should be cut')}
 
 <h3>Not every pause deserves to be cut</h3>
 <p>Lesson 12.2 taught HOW to cut silence, filler words, and ruined takes with Q/W. But "cut out every single pause" is not always correct — a well-placed pause (before an important idea, after a line that needs a moment to land) is a rhythm tool, exactly like a rest in music. Cutting out every pause makes the voice sound unnaturally rushed, relentless enough that the viewer is tired before the video ends. The question to ask at EVERY pause: is it deliberate (emphasis, giving the audience a moment to think), or just hesitation while you were recording? The first, KEEP. The second, CUT.</p>
@@ -372,7 +372,7 @@ ${slide('cr-14', 12, 'Không phải khoảng dừng nào cũng nên cắt')}
 
 <h3>The first thirty seconds need a denser rhythm than the rest</h3>
 <p>Chapter 3.1 already taught writing a hook for the first 3 and 30 seconds. At the editing stage, a great hook is not enough if the cutting rhythm of those same 30 seconds is as slow as the rest of the video — this is the stretch where the viewer has NOT yet committed to staying, so the density of pattern interrupts (cuts, text, sound) should be HIGHER than what you use mid-video. Once the first 30 seconds are past, the viewer has invested some time already, and the rhythm can naturally relax.</p>
-${slide('cr-14', 13, 'Đọc đồ thị giữ chân')}
+${slide('cr-14', 13, 'Reading the retention graph')}
 
 <h3>Reading a retention graph to know what to fix</h3>
 <p>YouTube Studio and TikTok Studio plot the percentage of viewers still watching at every second (Chapter 26 teaches reading this metric in depth, on your channel's REAL numbers). Here, just understand the SHAPE: a drop in the first few seconds is normal (some viewers always leave the instant they see this is not what they were looking for); but a SUDDEN, extra drop at one specific stretch — not the opening — is a clear signal that stretch is losing viewers: maybe the pacing is too slow (not enough pattern interrupts), maybe a meaningless pause runs too long, maybe an explanation drags on. Conversely, a stretch of the line that stays nearly FLAT (little viewer loss) is a sign that section is doing something right — study it to repeat the formula in your next video.</p>
@@ -486,7 +486,7 @@ ${slide('cr-14', 13, 'Đọc đồ thị giữ chân')}
 
 <h3>Cutting music to the song's structure, not just its beat</h3>
 <p>Lesson 14.3 covered cutting picture exactly on individual beats. Zoom out one level: a song has a STRUCTURE (build-up, drop, verse, chorus), and picture pacing should shift when the music does — faster cuts as the track builds and drops, calmer, longer shots during a quieter verse. Cutting on individual beats but ignoring the song's larger shape is why some music-synced edits still feel "off" despite every cut technically landing on a beat.</p>
-${slide('cr-14', 14, 'Nhạc, hiệu ứng âm thanh và ducking cùng lúc')}
+${slide('cr-14', 14, 'Music, sound effects and ducking together')}
 
 <h3>Ducking — the principle behind the technique</h3>
 <p>Chapter 12.3 already taught the CapCut mechanics: drop the music clip's volume roughly <strong>−15 to −20 dB</strong> under your voice, with keyframes so the change ramps instead of jumping. In DaVinci Resolve, the same idea lives on Fairlight through a volume automation curve (Chapter 16 goes deeper into both tools' mixing). The principle behind the number: the human ear prioritizes speech, but music and voice sitting at similar volumes still make the voice feel "buried" even when the raw level looks fine on a meter — Chapter 16 teaches measuring this properly with LUFS; for now, trust your ears plus ducking.</p>

@@ -68,7 +68,7 @@ ${gallery('lx-12', [
 <p>The method below is not clever. It is deliberately boring, because clever is what fails at 3am when you are the only person awake.</p>
 
 <h3>The loop</h3>
-${slide('lx-12', 4, 'Vòng lặp chẩn đoán 6 bước')}
+${slide('lx-12', 4, 'The 6-step diagnosis loop')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Observe, before touching anything</span><span class="lz-t">the 60-second sweep, below</span><span class="lz-d">Wide and cheap. You are not looking for the cause yet — you are looking for which HALF of the machine is unhappy. Restarting things now destroys the evidence that would have told you.</span></div>
   <div class="lz-step"><span class="lz-k">2 · Establish the timeline</span><span class="lz-t">when did it start, and what changed just before</span><span class="lz-d">"It broke at 14:07" plus "we deployed at 14:05" is a solved incident. Most outages have a cause you can name in the last hour of history.</span></div>
@@ -79,7 +79,7 @@ ${slide('lx-12', 4, 'Vòng lặp chẩn đoán 6 bước')}
 </div>
 
 <h3>The first sixty seconds</h3>
-${slide('lx-12', 5, 'Cuộc quét 60 giây: script + output thật')}
+${slide('lx-12', 5, 'The 60-second sweep: script + real output')}
 <p>One paste, no arguments, safe on any machine — it reads and changes nothing. Run it before you form any opinion at all.</p>
 <pre><code class="language-bash">{
   echo "=== who and when ==="; uptime; who; last reboot | head -3
@@ -122,7 +122,7 @@ Swap:             0B          0B          0B</div>
 </div>
 
 <h3>The USE method, entry level</h3>
-${slide('lx-12', 6, 'USE: dùng · nghẽn · lỗi cho từng tài nguyên')}
+${slide('lx-12', 6, 'USE: utilisation · saturation · errors for each resource')}
 <p>The sweep tells you which half of the machine is unhappy. When the answer is "the machine itself", you need a way to look at it that does not depend on luck. Brendan Gregg's <strong>USE method</strong> is the simplest one that works: list every <strong>resource</strong> (CPU, memory, disk I/O, disk capacity, network) and ask each one the same three questions.</p>
 <table>
 <tr><th>Resource</th><th>U — Utilisation: how busy?</th><th>S — Saturation: is work queuing?</th><th>E — Errors: is anything failing?</th></tr>
@@ -134,7 +134,7 @@ ${slide('lx-12', 6, 'USE: dùng · nghẽn · lỗi cho từng tài nguyên')}
 </table>
 <p>Two habits make this work. First, <strong>walk the whole table before digging into any cell</strong> — the point is to find the resource that is exhausted, not the one that is interesting, and people routinely spend an hour on a 60% CPU while the disk queue sits at 74. Second, <strong>treat "every cell is fine" as a result</strong>: it means the machine is innocent and the time is going into waiting on something else, which is Recipe 6 of Lesson 12.3. This is the entry-level version; Chapter 14.2 does USE properly, with <code>mpstat</code>, <code>pidstat</code>, <code>sar</code> and <code>perf</code>.</p>
 <h3>Three questions that halve the problem</h3>
-${slide('lx-12', 3, 'Cây quyết định: chết · chậm · lạ')}
+${slide('lx-12', 3, 'The decision tree: dead · slow · strange')}
 <div class="lz-map">
   <div class="lz-stage">
     <span class="lz-badge">Question 1</span>
@@ -159,7 +159,7 @@ curl -sS -o /dev/null -w '%{http_code}\\n' https://example.com/health     <span 
 <p>App healthy, proxy healthy, the outside world getting nothing. In three seconds you have eliminated everything you were about to spend an hour reading, and the remaining suspects are DNS, TLS, the firewall and the provider's network — a list of four, not a list of everything.</p>
 
 <h3>Build the timeline</h3>
-${slide('lx-12', 7, 'Mốc thời gian: cái gì đã đổi')}
+${slide('lx-12', 7, 'The timeline: what changed')}
 <p>Almost every outage has a "just before". Finding it is usually faster than understanding the failure, and it frequently makes understanding the failure unnecessary.</p>
 <pre><code class="language-bash"><span class="tok-comment"># When did the machine last change?</span>
 journalctl --since '2 hours ago' -p warning --no-pager | head -30
@@ -177,7 +177,7 @@ Aug 22 14:07:02 vps-1 sudo[38844]: deploy : TTY=pts/1 ; PWD=/etc/nginx ; USER=ro
 <div class="callout"><strong><code>ls -lt /etc | head</code> is the single most underrated diagnostic on this page.</strong> Configuration files do not change themselves. A file in <code>/etc</code> with a modification time inside your incident window is either the cause or the failed attempt to fix it, and either way you want to know before you start reading code.</div>
 
 <h3>The rule about restarting</h3>
-${slide('lx-12', 8, 'Thu bằng chứng 15 giây + nhật ký sự cố')}
+${slide('lx-12', 8, '15 seconds of evidence + an incident log')}
 <p>"Have you tried restarting it?" fixes a real percentage of problems, and that is exactly why it is dangerous: it converts a diagnosable failure into an undiagnosable one that will return, usually at a worse hour, with no evidence left behind.</p>
 <pre><code class="language-bash"><span class="tok-comment"># If you MUST restart, spend fifteen seconds capturing state first</span>
 T=/tmp/evidence-\$(date +%H%M%S); mkdir -p "\$T"
@@ -213,7 +213,7 @@ ls -l "\$T"</code></pre>
 </div>
 
 <h3>Symptom → first command → how to read the output</h3>
-${slide('lx-12', 30, 'Bảng tra: triệu chứng → lệnh đầu tiên → đọc gì')}
+${slide('lx-12', 30, 'Reference: symptom → first command → what to read')}
 <p>The rest of this chapter is organised by symptom. This table is the index: the one command worth running first for each, and the part of its output that decides where you go next. Every row was reproduced for real in an Ubuntu 24.04 container while this chapter was written; the lesson number says where the full recipe lives.</p>
 <table>
 <tr><th>Symptom</th><th>First command</th><th>How to read it</th><th>Recipe</th></tr>
@@ -639,7 +639,7 @@ real	0m0.031s</div>
 <p class="lead">Six recipes for the failures where something is simply not answering. Each one is a symptom, what it actually means, a ladder of commands, and the fix. Read them out of order; that is what a cookbook is for.</p>
 
 <h3>Recipe 1 — the service will not start</h3>
-${slide('lx-12', 9, 'Mã thoát systemd: 203 thì log rỗng')}
+${slide('lx-12', 9, 'systemd exit codes: with 203 the log is empty')}
 <pre><code class="language-bash">systemctl status backend --no-pager -l        <span class="tok-comment"># the headline and the last few log lines</span>
 journalctl -u backend -n 50 --no-pager        <span class="tok-comment"># the real story</span>
 systemctl cat backend                         <span class="tok-comment"># the unit AS LOADED, drop-ins included</span></code></pre>
@@ -666,7 +666,7 @@ systemctl cat backend                         <span class="tok-comment"># the un
 </div>
 
 <h3>Recipe 2 — "address already in use"</h3>
-${slide('lx-12', 10, 'Cổng bị chiếm: ss · fuser · lsof · TERM')}
+${slide('lx-12', 10, 'A port already taken: ss · fuser · lsof · TERM')}
 <pre><code>sudo ss -tlnp | grep ':3000'         <span class="tok-comment"># who is listening, and their PID</span>
 sudo fuser -n tcp 3000               <span class="tok-comment"># same answer, shorter</span>
 sudo lsof -i :3000                   <span class="tok-comment"># if lsof is installed</span>
@@ -682,7 +682,7 @@ sudo kill -9 41288</code></pre>
 <div class="callout"><strong>Two lookalikes that are NOT a held port.</strong> First, sockets in <code>TIME_WAIT</code>: <code>ss -tan | grep 3000</code> shows dozens, nothing is listening, and a normal server binds fine — <code>SO_REUSEADDR</code> handles it and your app almost certainly sets it. Second, binding to an address that does not exist: <code>EADDRNOTAVAIL</code> looks similar in a stack trace but means the IP is not on this machine (<code>ip addr</code>), not that the port is taken. Read the errno, not the summary line.</div>
 
 <h3>Recipe 3 — refused, timeout, or reset?</h3>
-${slide('lx-12', 11, 'Refused · timeout · reset · tên: gói tin dừng ở đâu')}
+${slide('lx-12', 11, 'Refused · timeout · reset · name: where the packet stops')}
 <p>Three different failures that people describe with the same words. Telling them apart is the single highest-value distinction in network debugging, because each points at a different layer.</p>
 <div class="lz-map">
   <div class="lz-stage">
@@ -713,7 +713,7 @@ nc: connect to 10.0.0.9 port 5432 (tcp) timed out: Operation now in progress</di
 <div class="callout warn"><strong>Always give <code>nc</code> a timeout.</strong> Without <code>-w</code>, a dropped packet makes <code>nc</code> wait for the operating system's own TCP timeout. Measured in the lab container against an address that drops everything, <code>nc -vz 10.255.255.1 5432</code> sat silent for <strong>1 minute 15 seconds</strong> before giving up; with <code>-w 3</code> it printed <code>timed out: Operation now in progress</code> after three. The message itself is also a clue: "timed out" only appears when YOU set the limit. An earlier version of this recipe showed that message for a command without <code>-w</code>; the command above is now the one that actually produces it.</div>
 
 <h3>Recipe 4 — nginx returns 502 Bad Gateway</h3>
-${slide('lx-12', 12, '502 so với 504, và bẫy localhost/IPv6')}
+${slide('lx-12', 12, '502 against 504, and the localhost/IPv6 trap')}
 <p>502 means nginx could not get a valid response from the thing behind it. nginx is working — that is what makes 502 useful. Its error log names the reason precisely:</p>
 <pre><code class="language-bash">sudo tail -20 /var/log/nginx/error.log
 sudo ss -tlnp | grep -E ':(3000|8080)'
@@ -733,7 +733,7 @@ sudo nginx -T | grep -A3 proxy_pass          <span class="tok-comment"># what ng
 <div class="pitfall"><strong>Pitfall:</strong> <code>localhost</code> in <code>proxy_pass</code> on a dual-stack machine. <code>localhost</code> resolves to both <code>::1</code> and <code>127.0.0.1</code>, and nginx turns the two addresses into a small upstream group. With <code>proxy_pass http://localhost:3000</code> and an app that listens on IPv4 only, nginx tries IPv6 first, gets refused, logs it, and <em>passes the request on</em> to <code>127.0.0.1</code> — so users get a 200 while <code>curl http://127.0.0.1:3000</code> also works, and the only evidence is one error-log line per request: <code>upstream: "http://[::1]:3000/…"</code>. Measured with nginx 1.24 on Ubuntu 24.04: three requests, three <code>200</code>s, three <code>connect() failed (111: Connection refused)</code> lines. (An earlier version of this lesson said you get a 502 here — you do not, and that wrong belief sends people hunting for a crash that is not happening.) The version that really returns <strong>502</strong> is the mirror image, also measured: an app listening on <code>[::1]</code> only, behind <code>proxy_pass http://127.0.0.1:3000</code>. Recent Node.js versions can end up exactly there when told to listen on <code>'localhost'</code>. Either way, write one explicit address — <code>127.0.0.1</code> — in <code>proxy_pass</code> and make the app bind that same address.</div>
 
 <h3>Recipe 5 — the container restarts forever</h3>
-${slide('lx-12', 13, 'Container quay vòng: ExitCode + OOMKilled')}
+${slide('lx-12', 13, 'A container in a restart loop: ExitCode + OOMKilled')}
 <pre><code class="language-bash">docker ps -a --format 'table {{.Names}}\\t{{.Status}}\\t{{.Image}}'
 docker logs --tail 50 --timestamps cuonghoangdev_backend
 docker inspect cuonghoangdev_backend --format '{{.State.ExitCode}} {{.State.OOMKilled}} {{.RestartCount}}'</code></pre>
@@ -775,7 +775,7 @@ Error: DATABASE_URL is not set
 </table>
 <p>Two things surprised us when measuring. First, a shell script that dies from <code>\${DATABASE_URL:?}</code> exits with <strong>127</strong>, not 1 — so "127 = command not found" is a strong hint, not a law; read <code>docker logs</code> before concluding. Second, the two entrypoint mistakes fail at different moments. A CRLF script gets as far as starting and dies with <strong>255</strong> and the line <code>exec /entry.sh: no such file or directory</code>; a script without <code>+x</code> is refused while the container is being created, so there is no container exit code at all — <code>docker run</code> prints the long <code>OCI runtime create failed</code> message and exits <strong>126</strong> itself. (Re-measured on Docker 29.8.0 on 13/11/2026; an earlier version of this page recorded 255 for both.) Exit codes move between Docker versions; the error text is the reliable part.</p>
 <h3>Recipe 6 — you cannot SSH in at all</h3>
-${slide('lx-12', 14, 'Không SSH được: phía máy chủ nói rõ')}
+${slide('lx-12', 14, 'Cannot SSH in: the server side says why')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Is the machine there?</span><span class="lz-t">ping -c3 IP · then the provider's console</span><span class="lz-d">No ping proves little (ICMP is often blocked), but a reply proves the host is up and routed — that alone eliminates half the possibilities.</span></div>
   <div class="lz-step"><span class="lz-k">2 · Is the port open?</span><span class="lz-t">nc -vz IP 22</span><span class="lz-d">Refused = sshd is down; the machine is fine. Timed out = firewall or security group. Two different fixes, and neither involves your key.</span></div>
@@ -1231,7 +1231,7 @@ ControlCe  1307 admin   11u  IPv4 0x38e6a7466b04f758      0t0  TCP *:5000 (LISTE
 <p class="lead">"Down" is easy — something is not answering and you go find it. "Slow" is harder, because everything is technically working and the machine will happily tell you it is fine. Six recipes for finding the resource that has run out, including the case where none of them have.</p>
 
 <h3>Recipe 1 — what "load" actually means</h3>
-${slide('lx-12', 15, 'Load = hàng chạy + hàng chờ D')}
+${slide('lx-12', 15, 'Load = the run queue + the D-state queue')}
 <pre><code class="language-bash">uptime; nproc
 cat /proc/pressure/cpu /proc/pressure/io /proc/pressure/memory   <span class="tok-comment"># PSI, kernel 4.20+</span></code></pre>
 <div class="out">$ uptime
@@ -1263,7 +1263,7 @@ full avg10=44.10 avg60=42.55 avg300=30.09 total=612004112</div>
 </div>
 
 <h3>Recipe 2 — CPU pinned</h3>
-${slide('lx-12', 16, 'CPU 100%: một luồng kẹt vĩnh viễn')}
+${slide('lx-12', 16, 'CPU at 100%: one thread stuck forever')}
 <pre><code>top -b -n1 | head -12                       <span class="tok-comment"># snapshot, script-friendly</span>
 ps -eo pid,ppid,%cpu,%mem,etime,cmd --sort=-%cpu | head -6
 top -H -p 41288 -b -n1 | head -14           <span class="tok-comment"># per THREAD inside one process</span>
@@ -1297,7 +1297,7 @@ $ for i in 1 2 3; do ps -o etimes=,times= -p 3845; sleep 5; done
      30       30</div>
 <p>Read it the way this recipe says. The whole machine is 89.6% idle because it has 10 cores and one of them is full — 1 ÷ 10 ≈ 10% — which is exactly why a single stuck request thread hides so well in a dashboard. <code>top -H</code> splits the process into threads: 3847 is in state <code>R</code> and owns all the CPU, while the main thread 3845 sleeps. And CPU seconds advancing exactly as fast as wall-clock seconds is the signature of a thread that never waits for anything.</p>
 <h3>Recipe 3 — waiting on the disk</h3>
-${slide('lx-12', 17, 'Chờ đĩa: vmstat + iostat đọc từng cột')}
+${slide('lx-12', 17, 'Waiting for disk: vmstat + iostat, column by column')}
 <pre><code>vmstat 1 5                        <span class="tok-comment"># the wa column, and bi/bo</span>
 iostat -xz 1 3                    <span class="tok-comment"># apt install sysstat</span>
 sudo iotop -bon2 | head -12       <span class="tok-comment"># which process, if iotop is installed</span></code></pre>
@@ -1322,7 +1322,7 @@ done | sort -k2 -rn | head -5</code></pre>
 
 <div class="pitfall co-tieu-de"><strong>Two bugs this lesson used to have, and why they matter at 3am.</strong> The "who is writing?" loop above used to be <code>sudo find /proc … | while read f</code> with <code>tr -d '\\0'</code>. Measured in the lab with a process that wrote 60 MB, that version printed <code>python3/root/w.py 60MB</code>: <code>sudo</code> applied only to <code>find</code>, so the loop itself could not read other users' <code>/proc/PID/io</code>; deleting the NUL bytes glued the arguments together; and no PID was printed, so you could not act on the result. The corrected loop prints <code>4303 60MB python3 /root/w.py</code> — PID first, the number you sort by second, the command last. The same kind of slip hid in the RSS one-liner below: without <code>--no-headers</code>, <code>awk</code> turns the header into <code>PID 0MB ELAPSED CMD</code>. A diagnostic command that prints the wrong thing is worse than none, so test yours on a machine you control before you need it.</div>
 <h3>Recipe 4 — memory pressure</h3>
-${slide('lx-12', 18, 'Bộ nhớ: available, và OOM giết im lặng')}
+${slide('lx-12', 18, 'Memory: available, and the silent OOM kill')}
 <pre><code class="language-bash">free -h
 vmstat 1 5                    <span class="tok-comment"># si/so columns = swap in/out</span>
 ps aux --sort=-%mem | head -6
@@ -1346,7 +1346,7 @@ ps -eo pid,rss,etimes,cmd --sort=-rss --no-headers | head -5 | awk '{\$2=int(\$2
 <div class="callout"><strong>Growing RSS plus a long <code>etimes</code> is the signature of a leak.</strong> Sample it three times ten minutes apart; a leak climbs monotonically while normal usage plateaus. Restarting buys you time proportional to how fast it climbs — useful during an incident, useless as a fix, and worth writing in the follow-up column (Lesson 12.1).</div>
 
 <h3>Recipe 5 — the disk filled up mid-incident</h3>
-${slide('lx-12', 19, 'Đĩa đầy: file đã xoá còn mở, inode cạn')}
+${slide('lx-12', 19, 'Disk full: a deleted file still open, inodes used up')}
 <p>Chapter 10 covered this properly. Mid-incident you want the three commands that find the cause fastest, in order:</p>
 <pre><code>df -h | grep -vE 'tmpfs|udev'; df -i | grep -vE 'tmpfs|udev'
 sudo du -x --max-depth=1 / 2&gt;/dev/null | sort -rn | head -8      <span class="tok-comment"># -x: stay on one filesystem</span>
@@ -1362,7 +1362,7 @@ node    41288 deploy 9w REG  253,1  44023414784     0  918 /var/log/app/debug.lo
 <div class="pitfall"><strong>Pitfall:</strong> "the disk is not full, so it is not a disk problem" — with 96% of inodes used and a normal-looking <code>df -h</code>. Every write then fails with <code>No space left on device</code> while gigabytes remain free, and the usual culprit is millions of tiny files: a session directory, a cache, or a mail spool. <code>df -i</code> belongs next to <code>df -h</code> in every sweep, which is why it is in the one in Lesson 12.1.</div>
 
 <h3>Recipe 6 — slow, but nothing is busy</h3>
-${slide('lx-12', 20, 'Chậm mà rảnh: curl -w và hàng chờ accept')}
+${slide('lx-12', 20, 'Slow but idle: curl -w and the accept queue')}
 <p>The hardest and most common case: requests take eight seconds, CPU is 4%, disk is idle, memory is fine. Nothing is busy because nothing is <em>working</em> — everything is waiting on something else.</p>
 <pre><code class="language-bash"><span class="tok-comment"># Break one request into its phases — this is the whole diagnosis</span>
 curl -sS -o /dev/null -w 'dns=%{time_namelookup} connect=%{time_connect} tls=%{time_appconnect} ttfb=%{time_starttransfer} total=%{time_total}\\n' \\
@@ -1899,7 +1899,7 @@ connect=7.199762 ttfb=24.818435 total=24.818498</div>
 <p class="lead">The failures in this lesson share one property: the obvious explanation is wrong. The permissions are correct and it still says denied. The file exists and the shell says not found. The code is deployed and the old behaviour persists. Six recipes for the bugs that make people distrust the machine.</p>
 
 <h3>Recipe 1 — "Permission denied" with correct permissions</h3>
-${slide('lx-12', 21, 'namei -l: thủ phạm ở thư mục cha')}
+${slide('lx-12', 21, 'namei -l: the culprit is a parent directory')}
 <pre><code class="language-bash">ls -l /srv/app/run.sh
 namei -l /srv/app/run.sh          <span class="tok-comment"># EVERY component of the path, with modes</span>
 findmnt -T /srv/app               <span class="tok-comment"># mount options for this path</span>
@@ -1923,7 +1923,7 @@ drwxr-xr-x deploy deploy app
 </div>
 
 <h3>Recipe 2 — "command not found" for a file that exists</h3>
-${slide('lx-12', 22, 'CRLF trong shebang và mã 126/127')}
+${slide('lx-12', 22, 'CRLF in the shebang, and codes 126/127')}
 <pre><code class="language-bash">ls -l ./deploy.sh &amp;&amp; ./deploy.sh
 file ./deploy.sh
 head -c 40 ./deploy.sh | cat -A | head -2       <span class="tok-comment"># -A shows \\r as ^M</span>
@@ -1945,7 +1945,7 @@ file ./deploy.sh</code></pre>
 </div>
 
 <h3>Recipe 3 — the code is deployed and the old behaviour persists</h3>
-${slide('lx-12', 23, 'Tiến trình vẫn đứng trong bản cũ')}
+${slide('lx-12', 23, 'A process still standing in the old release')}
 <p>A route returns 404 after you added it; a fix does not appear; a bug you deleted still happens. In every case, the question is not "is the code right" but <strong>"is this process running the code I think it is?"</strong></p>
 <pre><code class="language-bash"><span class="tok-comment"># Is the route mounted at all? 401/200 = live, 404 = stale build</span>
 curl -s -o /dev/null -w '%{http_code}\\n' https://example.com/api/v1/reports
@@ -1965,7 +1965,7 @@ Mon Aug 19 09:12:44 2026</div>
 <div class="pitfall"><strong>Pitfall:</strong> a static asset server that indexed its files at startup. Next.js decides what exists under <code>public/</code> when the <em>server process starts</em>; rebuild the assets while it runs and it returns 404 for files that are visibly on disk — no error, no log line, just a page that never finishes loading because its JavaScript never arrives. Anything under <code>public/</code> changing means restarting the server. And kill it by PORT (<code>lsof -ti:3000 | xargs -r kill -9</code>), because Node renames its own process to <code>next-server</code> and every <code>pkill -f</code> pattern you would naturally try silently matches nothing.</div>
 
 <h3>Recipe 4 — TLS and the clock</h3>
-${slide('lx-12', 24, 'Lỗi chứng chỉ = lỗi đồng hồ máy khách')}
+${slide('lx-12', 24, 'A certificate error = a wrong clock on the client')}
 <pre><code class="language-bash">curl -vI https://example.com 2&gt;&amp;1 | grep -E 'expire|subject|issuer|SSL'
 echo | openssl s_client -connect example.com:443 -servername example.com 2&gt;/dev/null \\
   | openssl x509 -noout -dates -subject -issuer
@@ -2005,7 +2005,7 @@ $ getent hosts api.example.com
 <div class="callout"><strong><code>dig</code> and your app do not resolve names the same way.</strong> <code>dig</code> talks to a DNS server. Your application calls <code>getaddrinfo()</code>, which consults <code>/etc/hosts</code> first, then possibly mDNS, then DNS, in the order given by <code>/etc/nsswitch.conf</code>. When <code>dig</code> gives the right answer and the app still connects to the wrong place, the difference is a <code>hosts</code> entry — and <code>getent hosts</code> is the command that sees it.</div>
 
 <h3>Recipe 6 — "but it works on my machine"</h3>
-${slide('lx-12', 26, 'Sáu thứ khác nhau giữa hai máy')}
+${slide('lx-12', 26, 'Six things that differ between two machines')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Case sensitivity</span><span class="lz-lnote">macOS filesystems are case-INSENSITIVE by default; Linux is not. <code>import './Button'</code> resolving a file named <code>button.tsx</code> works locally and fails in the container. It is the single most common cause of "the build passed on my laptop".</span></div>
   <div class="lz-layer"><span class="lz-lname">Locale</span><span class="lz-lnote"><code>LANG</code> and <code>LC_ALL</code> change how <code>sort</code> orders, how <code>printf</code> formats decimals, and how some tools parse dates. Servers often run <code>C.UTF-8</code>; your terminal does not. Set <code>LC_ALL=C</code> in scripts that parse output (Lesson 8.3).</span></div>
@@ -2032,7 +2032,7 @@ UTF-8
 case-sensitive: YES</div>
 
 <h3>Recipe 7 — a pile of &lt;defunct&gt; processes that <code>kill -9</code> cannot remove</h3>
-${slide('lx-12', 25, 'Zombie: sửa ở tiến trình cha, hoặc --init')}
+${slide('lx-12', 25, 'Zombies: fix the parent process, or use --init')}
 <p>Chapter 5 explained what a zombie is: a process that has exited but whose parent has not yet collected its exit code with <code>wait()</code>. The diagnostic question is different — you meet them as a symptom. While this chapter's lab was being built, zombies appeared on their own, which makes them a perfect real example:</p>
 <pre><code class="language-bash">ps -eo stat,pid,ppid,etime,cmd | awk 'NR==1 || \$1 ~ /^Z/'
 ps -o pid,cmd -p 1
@@ -2540,7 +2540,7 @@ exit=0</div>
 <div class="callout ok"><strong>Update (September 2026): the course no longer ends here.</strong> This lesson still closes the original twelve chapters, and everything below remains true. But four new chapters now follow it — advanced Bash, Linux in depth, your Linux skills on macOS and Windows, and a capstone project with the real final exam. The section "Inside this course: Chapters 13–16" further down says what each one adds and in which order to take them.</div>
 
 <h3>The four arcs</h3>
-${slide('lx-12', 27, 'Bốn cung đường + bốn chương nâng cao')}
+${slide('lx-12', 27, 'Four parts of the course + four advanced chapters')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Arc 1 · Chapters 0–2 — Moving around</span><span class="lz-lnote">What a shell is, the filesystem as one tree, paths, and creating, copying, moving and deleting files without fear. The arc that turns the terminal from a black box into a place you can navigate.</span></div>
   <div class="lz-layer"><span class="lz-lname">Arc 2 · Chapters 3–6 — Composing</span><span class="lz-lnote">Streams, pipes and redirection; <code>grep</code>, <code>sed</code>, <code>awk</code>; permissions and users; processes and signals; variables, quoting and expansion. This is the arc where the shell stops being a file browser and becomes a language.</span></div>
@@ -2550,7 +2550,7 @@ ${slide('lx-12', 27, 'Bốn cung đường + bốn chương nâng cao')}
 <p>If you can open a terminal on an unfamiliar server, find out what it runs, read why something failed, fix it, and leave behind a change that will still be correct after a reboot — that is the whole course, and it is a genuinely portable skill. Nothing here expires with a framework.</p>
 
 <h3>The commands that carry the work</h3>
-${slide('lx-12', 31, 'Bảng tra nhanh: lệnh và cờ của chương chẩn đoán')}
+${slide('lx-12', 31, 'Quick reference: commands and flags of the diagnosis chapter')}
 <p>There are thousands of commands on a Linux box. In practice a few dozen do almost everything. Keep this card; the rest you can look up.</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Move and look</span><span class="v"><code>cd</code> · <code>ls -la</code> · <code>pwd</code> · <code>tree -L 2</code> · <code>less</code> · <code>tail -f</code> · <code>file</code> · <code>stat</code> · <code>realpath</code></span></div>
@@ -2567,7 +2567,7 @@ ${slide('lx-12', 31, 'Bảng tra nhanh: lệnh và cờ của chương chẩn đ
 <div class="callout ok"><strong>You are not expected to remember flags.</strong> You are expected to remember that the capability exists — that <code>df</code> has an inode mode, that <code>curl</code> can print timings, that <code>ss</code> can filter by state. Knowing a thing is possible is the hard part; <code>man</code>, <code>--help</code> and <code>tldr</code> supply the rest in five seconds. Every experienced person you have watched work fast is doing exactly this.</div>
 
 <h3>Five habits worth more than any command</h3>
-${slide('lx-12', 29, 'Sai lầm hay gặp — mặt trái của năm thói quen')}
+${slide('lx-12', 29, 'Common mistakes: the other side of five habits')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Look before you change</span><span class="lz-t">ls before rm · --dry-run before rsync · print before delete</span><span class="lz-d">Every destructive command has a rehearsal mode. Using it costs two seconds and has saved more data than every backup system ever written.</span></div>
   <div class="lz-step"><span class="lz-k">2 · Make failure loud</span><span class="lz-t">set -Eeuo pipefail · exit codes · check the return value</span><span class="lz-d">The default in shell is to carry on after an error. Almost every scripting disaster in Chapter 7 is a script that kept going after step three failed.</span></div>
@@ -2880,7 +2880,7 @@ ${slide('lx-12', 29, 'Sai lầm hay gặp — mặt trái của năm thói quen'
 <li>I can prove which code a process is running with <code>/proc/PID/cwd</code> and <code>ps -o lstart=</code>.</li>
 <li>I know why <code>kill -9</code> does nothing to a zombie, and what <code>--init</code> fixes.</li>
 </ul>
-${slide('lx-12', 30, 'Bảng tra nhanh Chương 12')}
+${slide('lx-12', 30, 'Quick reference: Chapter 12')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 12 · Kiểm tra</span>

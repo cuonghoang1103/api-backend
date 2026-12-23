@@ -67,8 +67,8 @@ ${gallery('dv-01', [
 <p class="lead">"Deploy the project" sounds like it names a set of files. It does not. The directory you work in contains several categories of thing, and only one of them belongs on a server — the trouble is that the other categories are larger, and one of them holds your production password.</p>
 
 <h3>A real working tree, measured</h3>
-${slide('dv-01', 3, 'Cây làm việc → tạo tác: cái gì đi, cái gì ở lại')}
-${slide('dv-01', 4, 'Gói ngây thơ chở theo mật khẩu và rác (đo lại 29/09)')}
+${slide('dv-01', 3, 'Working tree → artifact: what goes, what stays')}
+${slide('dv-01', 4, 'The naive package carries passwords and rubbish (measured again 29/09)')}
 <div class="out">=== cay lam viec THAT ===
   tong: 3.8M
     node_modules     3.1M  (780 tep)
@@ -106,7 +106,7 @@ ${slide('dv-01', 4, 'Gói ngây thơ chở theo mật khẩu và rác (đo lại
 <div class="pitfall"><strong>Trap — <code>node_modules</code> from your laptop is not the same as <code>node_modules</code> on the server.</strong> 786 entries went across. Packages with native code compile against the machine that installed them: build on macOS and deploy to Linux, or build on Alpine and run on Debian, and the binary is for the wrong platform. This is exactly the shape of the outage in this repository's own history — a Prisma engine built for glibc inside a musl image, which passed every check and then restart-looped for seven minutes. Install dependencies <em>on the target</em>, or inside an image built for it. Never copy them from a developer machine.</div>
 
 <h3>Four categories, and where each belongs</h3>
-${slide('dv-01', 5, 'Phép thử: xoá trên máy chủ thì có mất gì?')}
+${slide('dv-01', 5, 'The test: if it were deleted on the server, would anything be lost?')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">1. Source — committed, and it ships</span><span class="lz-lnote">Your code, templates, migrations, package manifests and lockfiles. This is the artifact. Everything else on this list is not.</span></div>
   <div class="lz-layer"><span class="lz-lname">2. Derived — rebuilt, never copied</span><span class="lz-lnote"><code>node_modules</code>, <code>dist</code>, <code>.next</code>, compiled assets. Produced <em>from</em> source by a build step that must run on the target platform. Lesson 1.3.</span></div>
@@ -116,7 +116,7 @@ ${slide('dv-01', 5, 'Phép thử: xoá trên máy chủ thì có mất gì?')}
 <div class="callout ok"><strong>The test is a question, not a list.</strong> For each path: <em>if this were deleted on the server, would I lose anything?</em> Source — no, it comes from git. Derived — no, rebuild it. Runtime state — <strong>yes</strong>, it is gone forever. Configuration — <strong>yes</strong>, and the site stops. Anything you answered "yes" for must not be inside the thing a deploy overwrites.</div>
 
 <h3>Two exclusion lists that are not the same list</h3>
-${slide('dv-01', 6, 'Bốn file loại trừ, bốn luật khác nhau')}
+${slide('dv-01', 6, 'Four exclude files, four different sets of rules')}
 <p>A common mistake is to assume <code>.gitignore</code> protects the deploy. It does not — it governs what git tracks, and a raw <code>rsync</code> or <code>tar</code> never consults it. Something ignored by git is exactly the kind of thing most dangerous to ship, because nobody has ever reviewed it.</p>
 <pre><code class="language-bash"><span class="tok-comment"># .gitignore — cai gi KHONG vao kho ma</span>
 node_modules/
@@ -134,7 +134,7 @@ rsync -az --delete \\
 <p>If you must use rsync, at least make the two lists one list: <code>rsync --exclude-from=.gitignore</code> reuses what you already maintain. It is not a perfect translation — rsync's pattern syntax overlaps with git's rather than matching it — but one list that is sometimes imprecise beats two lists that drift apart.</p>
 
 <h3>A five-minute audit of your own project</h3>
-${slide('dv-01', 7, 'Kiểm kê 5 phút: ?? chưa theo dõi, !! bị bỏ qua')}
+${slide('dv-01', 7, 'A 5-minute inventory: ?? untracked, !! ignored')}
 <pre><code class="language-bash"><span class="tok-comment"># 1. Cai gi to nhat trong cay lam viec?</span>
 du -sh --exclude=.git . &amp;&amp; du -sh */ | sort -rh | head -10
 
@@ -485,7 +485,7 @@ ssh -i ./khoa -o UserKnownHostsFile=./known_hosts -p 19012 deploy@127.0.0.1</cod
 <p class="lead">An artifact should be a function of a commit: the same input gives the same output, every time, on any machine. When it is, you can compare a checksum and know whether two servers are running the same thing. When it is not, "the same version" is a claim you cannot check.</p>
 
 <h3>Start from included, not excluded</h3>
-${slide('dv-01', 8, 'git archive: bắt đầu từ số không')}
+${slide('dv-01', 8, 'git archive: starting from zero')}
 <p>Lesson 1.1 ended with the argument: an exclude list is a list you forget. <code>git archive</code> inverts it — it starts from nothing and writes exactly the files at one commit:</p>
 <pre><code class="language-bash"><span class="tok-comment"># tep nen cua DUNG mot commit — khong .git, khong thu chua commit</span>
 git archive --format=tar HEAD | gzip &gt; ban-phat-hanh.tar.gz
@@ -515,8 +515,8 @@ docs/           export-ignore
 <div class="note-ct">This lives in the repository, next to the code, and is version-controlled with it — so unlike a deploy script's exclude list, it is reviewed when it changes and it travels with a clone. One warning: <code>export-ignore</code> affects <code>git archive</code> only. A <code>git clone</code> or a <code>git pull</code> deploy still gets everything, so if you deploy that way the rules are decoration.</div>
 
 <h3>Is it reproducible? Measured</h3>
-${slide('dv-01', 9, 'Cùng commit, Mac và Ubuntu: cùng sha256')}
-${slide('dv-01', 10, 'Byte 5–8 của gzip là GIỜ — Mac luôn ghi')}
+${slide('dv-01', 9, 'Same commit, Mac and Ubuntu: same sha256')}
+${slide('dv-01', 10, 'Bytes 5–8 of a gzip are the TIME, and the Mac always writes them')}
 <p>Two archives of the same commit, made a second apart:</p>
 <div class="out">=== git archive CUNG mot commit, hai lan ===
   tar lan 1: 318b4c3400cb12ef107bcfacbbad5a77
@@ -547,7 +547,7 @@ ${slide('dv-01', 10, 'Byte 5–8 của gzip là GIỜ — Mac luôn ghi')}
 <div class="callout warn"><strong>Measured with GNU gzip, on Linux.</strong> "Compress from a pipe" is only safe there. Apple's gzip on macOS writes the current time into MTIME even when it reads a pipe — two runs 1.2 seconds apart gave two different checksums. See "A correction for Mac users" below; <code>gzip -n</code> is the rule that holds everywhere.</div>
 
 <h3>The recipe</h3>
-${slide('dv-01', 13, 'Script đóng gói từ chối cây bẩn')}
+${slide('dv-01', 13, 'A packaging script that refuses a dirty tree')}
 <pre><code class="language-bash"><span class="tok-comment">#!/bin/bash</span>
 set -euo pipefail
 
@@ -594,8 +594,8 @@ $ echo hi | gzip -n | xxd -s 4 -l 4
 <div class="callout warn"><strong>So the rule is <code>gzip -n</code>, always — not "use a pipe".</strong> The recipe below already does it. The case where it bites is the laptop script: a teammate builds the artifact on a Mac, you build it on Linux, the contents are identical and the checksums never match, and someone "fixes" it by turning the checksum check off.</div>
 
 <h3>When you have to use tar: SOURCE_DATE_EPOCH</h3>
-${slide('dv-01', 11, 'tar thường khác nhau mỗi lần clone — SOURCE_DATE_EPOCH sửa được')}
-${slide('dv-01', 12, 'Bảng cờ tar tái lập được — bsdtar không có')}
+${slide('dv-01', 11, 'A plain tar differs on every clone; SOURCE_DATE_EPOCH fixes it')}
+${slide('dv-01', 12, 'The flags for a reproducible tar, which bsdtar lacks')}
 <p><code>git archive</code> is the easy case. Sometimes the thing you package is not a commit — a <code>dist/</code> directory produced by a build, a directory of generated assets — and then you are back to <code>tar</code>. Two fresh clones of the same commit, two seconds apart, packaged with an ordinary <code>tar czf</code>:</p>
 <div class="out">$ sha256sum tar-b1.tgz tar-b2.tgz
 93349a073ebb98eeab748f6107ac9c2e68207b41944430f874a938aa04ffde6d  tar-b1.tgz
@@ -945,7 +945,7 @@ $ git -c core.autocrlf=true archive --worktree-attributes --format=tar HEAD | sh
 <p class="lead"><code>git archive</code> is deterministic because it only copies. Real projects need a build — dependencies installed, TypeScript compiled, assets bundled — and every one of those steps is a place where the output can stop being a function of the input. This lesson measures the largest of them.</p>
 
 <h3>Two commands that are not the same command</h3>
-${slide('dv-01', 14, 'npm ci từ chối — npm install tự ý sửa')}
+${slide('dv-01', 14, 'npm ci refuses; npm install changes things on its own')}
 <p>A project whose <code>package.json</code> asks for <code>semver ^6.0.0</code> while its lockfile pins <code>7.8.5</code> — the state you get when someone edits a version by hand, or when a merge takes <code>package.json</code> from one branch and the lockfile from another.</p>
 <div class="out">── npm ci gap mau thuan ──
   npm error code EUSAGE
@@ -969,7 +969,7 @@ ${slide('dv-01', 14, 'npm ci từ chối — npm install tự ý sửa')}
 <div class="note-ct">On this three-package project both commands took about 370 ms, so speed is not the argument — it is often quoted as one and it does not hold at small sizes. The difference that matters is behavioural, and it does not depend on project size at all.</div>
 
 <h3>An aside that cost me an hour: <code>set -e</code> is not always on</h3>
-${slide('dv-01', 17, 'set -e tắt trong danh sách || và &&')}
+${slide('dv-01', 17, 'set -e is off inside || and && lists')}
 <p>Demonstrating the above, the obvious test was written like this — and it printed the wrong answer:</p>
 <div class="out">── A) subshell nam trong mot danh sach || (viet SAI) ──
      ...DI TIEP (set -e KHONG co tac dung o day)
@@ -985,7 +985,7 @@ echo "di tiep"</code></pre>
 <div class="pitfall"><strong>Trap — <code>set -e</code> is disabled for any command that is part of a <code>&amp;&amp;</code> or <code>||</code> list.</strong> This is documented in <code>man bash</code> and it is easy to walk into: the moment you write <code>lenh || xu-ly-loi</code>, the failure inside <code>lenh</code> no longer aborts anything — including failures several commands deep inside a subshell. In case A the failing <code>npm ci</code> was invisible and the script cheerfully continued. A deploy script full of <code>|| echo "canh bao"</code> has quietly turned off its own safety, and every step after the first failure runs against a half-built release. Chapter 7 builds a script that does not have this hole.</div>
 
 <h3>Where the build should happen</h3>
-${slide('dv-01', 18, 'Dựng ở đâu: khớp NỀN TẢNG, không phải vị trí')}
+${slide('dv-01', 18, 'Where to build: match the PLATFORM, not the location')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">On the target machine — simplest, and the default answer</span><span class="lz-d">Ship source, run <code>npm ci</code> there. Native modules compile against the machine that will run them, which removes an entire category of failure. The cost is CPU and memory on a server that may not have much of either — Chapter 8 measures a build being killed for exactly that reason.</span></div>
   <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">In an image built for the target — the container answer</span><span class="lz-d">The build runs wherever you like, but inside the same base image the server will run. The platform match is what matters, not the location. This is the path this repository uses: build at home, push to a registry, the server only swaps.</span></div>
@@ -995,7 +995,7 @@ ${slide('dv-01', 18, 'Dựng ở đâu: khớp NỀN TẢNG, không phải vị 
 <div class="callout"><strong>The failure this repository actually had.</strong> An image was built from the wrong Dockerfile — <code>node:22-alpine</code>, which is musl — while carrying a Prisma engine compiled for <code>debian-openssl-3.0.x</code>, which is glibc. The build was green, the push was green, the swap was green, and then the backend restart-looped and the API returned 502 for seven minutes. Nothing before production could see it, because every check up to that point was checking the <em>build</em>, and the build was fine. The lesson written afterwards was: a green build does not mean a runnable image.</div>
 
 <h3>What a lockfile can and cannot promise</h3>
-${slide('dv-01', 15, 'node_modules chép từ Mac chết trên Linux')}
+${slide('dv-01', 15, 'node_modules copied from a Mac die on Linux')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">It pins the version and the integrity hash</span><span class="lz-lnote">Same versions, same contents, verified. This is the part that works, and it is most of the value.</span></div>
   <div class="lz-layer"><span class="lz-lname">It does not pin the platform</span><span class="lz-lnote">A native module resolves to a different binary on a different OS or architecture. The lockfile is satisfied; the artifact is not portable.</span></div>
@@ -1010,7 +1010,7 @@ npm run build
 <span class="tok-comment"># tao tac gio la: nguon + node_modules + dist, dung tren MAY NAY</span></code></pre>
 <div class="note-ct"><code>--omit=dev</code> leaves out development dependencies, which is usually most of the tree — but only if your build does not need them. If <code>npm run build</code> needs TypeScript and TypeScript is a dev dependency, install everything, build, then prune with <code>npm prune --omit=dev</code>. Getting this backwards produces a build that fails on the server and works everywhere else.</div>
 <h3>Run it: node_modules from a Mac on a Linux server</h3>
-${slide('dv-01', 16, 'Hai lần npm ci: cùng một cây tới từng byte')}
+${slide('dv-01', 16, 'npm ci twice: the same tree, byte for byte')}
 <p>The pitfall in Lesson 1.1 said native packages break when copied between platforms. Here it is happening. A two-package project — just <code>esbuild@0.24.0</code>, a bundler whose real work is done by a compiled Go binary — installed on the Mac, then its <code>node_modules</code> copied to the lab VPS:</p>
 <div class="out">$ ls node_modules/@esbuild
 darwin-arm64
@@ -1340,7 +1340,7 @@ ma thoat cua C: 0</div>
 <p class="lead">"Which version is production running?" should be answerable in one command, by anyone, at any time. Without a deliberate answer it is guessed from a deploy log, or from whoever remembers deploying last — and the measurement below shows that even a deliberate answer can be confidently wrong.</p>
 
 <h3>Three naming schemes, sorted</h3>
-${slide('dv-01', 19, 'Tên bản: thời gian UTC + commit')}
+${slide('dv-01', 19, 'Naming a release: UTC time + commit')}
 <div class="out">  chi ma bam:       0f92aa a3f1c9 b8e402 c1d773
     → thu tu tren dia VO NGHIA: khong biet cai nao moi nhat
 
@@ -1361,7 +1361,7 @@ ${slide('dv-01', 19, 'Tên bản: thời gian UTC + commit')}
 </div>
 
 <h3>Now ask the running server</h3>
-${slide('dv-01', 21, 'Đóng dấu lúc dựng, hỏi tiến trình /version')}
+${slide('dv-01', 21, 'Stamp at build time, then ask the process: /version')}
 <p>A name on a directory tells you what was deployed. It does not tell you what is <em>running</em> — the process could have been started from a different directory, or never restarted after the swap. The only authority is the process itself:</p>
 <pre><code class="language-javascript">import { readFileSync } from 'fs';
 const pb = JSON.parse(readFileSync(new URL('./phien-ban.json', import.meta.url)));
@@ -1377,7 +1377,7 @@ if (req.url === '/version') {
 <p>One request, one answer, no guessing. Except that this answer is wrong.</p>
 
 <h3>The version file that cannot name its own commit</h3>
-${slide('dv-01', 20, 'Tệp phiên bản commit vào kho gọi tên CHA')}
+${slide('dv-01', 20, 'A version file committed to the repo names the PARENT commit')}
 <div class="out">  HEAD hien tai:                       962ceea
   commit ghi trong src/phien-ban.json: 4d0c4ac
   → cha cua HEAD:                      4d0c4ac
@@ -1423,7 +1423,7 @@ diff &lt;(curl -s https://cuongthai.com/version | jq -r .commit) \\
   &amp;&amp; echo "dung ban vua deploy" || echo "KHAC — trao chua xong hoac chua restart"</code></pre>
 <div class="note-ct">That last check is worth adding to the end of a deploy script, and it catches a specific failure the other checks miss: the files were swapped but the process was never restarted, so it is still executing the previous release from memory. The health check passes, the site works, and it is the old code. The version endpoint is the only thing that notices.</div>
 <h3>Run it: a rollback that forgot to restart</h3>
-${slide('dv-01', 22, 'Trỏ symlink xong chưa chắc đang chạy bản đó')}
+${slide('dv-01', 22, 'The symlink points there, but that version may not be running')}
 <p>The last check above catches one specific failure, and it is worth watching it happen. On the lab VPS, six releases named <code>YYYYMMDD-HHMMSS-commit</code> were built with the stamping step (<code>git archive</code> into a temporary directory, then <code>src/phien-ban.json</code> written, then moved into <code>/srv/app/phat-hanh/</code>). A small Node server reads the file once, at start-up, from <code>/srv/app/hien-tai</code>:</p>
 <div class="out">$ ls -1 /srv/app/phat-hanh
 20260929-011058-fdba636
@@ -1686,7 +1686,7 @@ v1.0.0-6-g9310ba1-dirty</div>
 <p class="lead">Lesson 0.4 made the case for keeping every release in its own directory: rollback becomes a symlink move that takes five milliseconds and needs no network. The obvious objection is disk. On a small VPS it is a real objection — and it has a good answer, which comes with a sharp edge.</p>
 
 <h3>The cost, measured</h3>
-${slide('dv-01', 23, 'Liên kết cứng: 6 bản 30 MB thay vì 158 MB')}
+${slide('dv-01', 23, 'Hard links: 6 releases take 30 MB instead of 158 MB')}
 <p>Five releases of a 48 MB project — 12,000 files, the shape of a tree with <code>node_modules</code> in it — each differing from the last by one line in one file:</p>
 <div class="out">=== A) 5 ban phat hanh, moi ban mot ban SAO DAY DU ===
   tong: 236M
@@ -1709,7 +1709,7 @@ rsync -a --delete --link-dest=/srv/app/phat-hanh/&lt;ban-truoc&gt; \\
 <div class="note-ct"><code>--link-dest</code> is the form worth using. rsync compares each incoming file against the reference directory; identical files become hardlinks, changed files are written fresh. One command produces a complete release directory that shares everything it can, and it is the mechanism behind almost every snapshot backup tool.</div>
 
 <h3>The sharp edge, measured</h3>
-${slide('dv-01', 24, 'cp ghi tại chỗ làm bẩn MỌI bản — mv thì không')}
+${slide('dv-01', 24, 'cp writes in place and dirties EVERY release; mv does not')}
 <p>A hardlink is not a copy. Two names, one inode, one set of blocks — so writing through either name writes to both. Two names linked together, then three different ways of changing one of them:</p>
 <div class="out">  a.txt va b.txt: 2 lien ket, inode 992893
 
@@ -1726,7 +1726,7 @@ ${slide('dv-01', 24, 'cp ghi tại chỗ làm bẩn MỌI bản — mv thì khô
 <div class="callout warn"><strong>Two rules make hardlinked releases safe.</strong> Treat a release directory as read-only once it is created — never edit a file inside it, on any release, for any reason including a "quick fix in production". And keep everything writable outside the releases entirely, in the shared directory from Lesson 0.4: uploads, logs, caches. If nothing ever writes into a release, the sharp edge cannot cut you.</div>
 
 <h3>Pruning, and the way it goes wrong</h3>
-${slide('dv-01', 26, 'Dọn theo số lượng — chừa bản đang chạy')}
+${slide('dv-01', 26, 'Clean up by count, but spare the running release')}
 <div class="out">=== giu 3 ban gan nhat, xoa phan con lai ===
   truoc: 5 ban, 236M
     xoa v1
@@ -1762,7 +1762,7 @@ done</code></pre>
   <div class="lz-layer"><span class="lz-lname">Prune before the deploy, not after</span><span class="lz-lnote">Pruning after means the peak usage is N+1 releases, and the peak is when you run out. Pruning first also means a failed deploy does not leave the disk fuller than it found it.</span></div>
 </div>
 <h3><code>--link-dest</code> links only what is identical in its attributes too</h3>
-${slide('dv-01', 25, '--link-dest chỉ nối khi cả mtime cũng giống')}
+${slide('dv-01', 25, '--link-dest links only when the mtime matches too')}
 <p>The 236 MB → 49 MB result depends on something easy to miss. Rebuilt on the lab VPS, six releases of the lab project made with <code>rsync -a --link-dest</code> took 30 MB where six full copies took 158 MB, and one file shows why:</p>
 <div class="out">$ du -sh /srv/app/phat-hanh
 30M	/srv/app/phat-hanh
@@ -1829,7 +1829,7 @@ ${slide('dv-01', 27, 'A disk that really filled up: 7.6 GB of build cache')}
 <div class="callout warn"><strong>Three lessons, all about artifacts.</strong> Anything kept to make the next deploy faster — build cache, old images, old releases — is an artifact too, and it needs a ceiling and something that enforces it. Prune <em>before</em> the deploy, when you still have room to work. And keep the build off the disk that holds the database: the fix here was to build on a machine at home and have the VPS only pull and swap (Chapter 13), so the VPS holds no build cache at all.</div>
 
 <h3>When the artifact is a container image</h3>
-${slide('dv-01', 28, 'Tarball hay ảnh container: cùng một ý')}
+${slide('dv-01', 28, 'A tarball or a container image: the same idea')}
 <p>Everything in this chapter carries over when the artifact is an image, only the nouns change: the sha256 of a tarball becomes the image <em>digest</em>; the release directory name becomes a tag such as <code>:9310ba1</code> (never only <code>:latest</code>, which names nothing); <code>git archive</code>'s exclusion becomes <code>.dockerignore</code>; <code>npm ci</code> on the server becomes <code>npm ci</code> inside the build, on the right base image and <code>--platform</code>; <code>chung/.env</code> becomes an <code>env_file</code> and a volume outside the image; and "keep five releases" becomes "keep the previous image tags and prune with a filter". Chapter 13 builds that pipeline.</p>
 
 <h3>On macOS</h3>
@@ -2119,8 +2119,8 @@ $ readlink -f src/../package.json
 <li>I can name releases in UTC with the commit, stamp a version file during the build and check <code>/version</code> after a deploy.</li>
 <li>I can keep hardlinked releases, prune them without deleting the running one, and explain why pruning freed so little.</li>
 </ul>
-${slide('dv-01', 30, 'Bảng tra nhanh Chương 1 (1/2)')}
-${slide('dv-01', 31, 'Bảng tra nhanh Chương 1 (2/2)')}
+${slide('dv-01', 30, 'Quick reference: Chapter 1 (1/2)')}
+${slide('dv-01', 31, 'Quick reference: Chapter 1 (2/2)')}
 <div class="callout">
 <p><strong>What this chapter established.</strong> A real working tree was 3.8 MB of which 84 KB was source; the naive package carried the <code>.env</code> with a live database password, user uploads, logs, an editor backup and 786 <code>node_modules</code> entries, while <code>git archive</code> carried none of them (1.1). <code>git archive</code> is byte-reproducible because it stamps the <em>commit</em> time, and <code>gzip</code> is too when it reads from a pipe — but compressing a named file records that file's mtime in bytes 5–8, so identical content produced two different checksums two seconds apart (1.2). <code>npm ci</code> and <code>npm install</code> given the same lockfile conflict did opposite things: one named the conflict and exited <strong>1</strong>, the other installed a different major version, rewrote the lockfile and exited <strong>0</strong> — and while measuring it, <code>set -e</code> turned out to be inert inside a <code>||</code> list, which hid the failure entirely (1.3). A version file committed to the repository always names its parent commit, so the server reported <code>4d0c4ac</code> while running <code>962ceea</code>; stamping it during the build instead made it match (1.4). And five releases cost 236 MB as copies or 49 MB as hardlinks — but <code>cp</code> over a hardlinked file rewrote every release sharing it, because <code>cp</code> truncates in place and keeps the inode, while <code>mv</code> replaces the directory entry and does not (1.5).</p>
 </div>

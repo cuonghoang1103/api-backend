@@ -65,13 +65,13 @@ ${gallery('dk-13', [
 <p>This lesson builds that file line by line, starts it for real with the official command-line tool (no VS Code needed, so every output here is reproducible), and hits the one trap that catches almost every team that adds a database to it.</p>
 
 <h3>The idea: your code stays on your machine, your tools move into a container</h3>
-${slide('dk-13', 3, 'Dev Container: mã ở máy bạn, công cụ ở trong container')}
+${slide('dk-13', 3, 'Dev Containers: the code on your machine, the tools in a container')}
 <p>Three things happen when VS Code opens a folder "in a container". It reads <code>.devcontainer/devcontainer.json</code> and creates a container from the image (or Dockerfile, or compose file) it names. It bind-mounts your project folder into that container, by default at <code>/workspaces/&lt;folder-name&gt;</code> — so the files are still the real files on your disk, and <code>git</code> on your machine still sees every change. And it installs a small server inside the container and connects the VS Code window to it: the window is only a screen and a keyboard, while the terminal, the language server, ESLint and the debugger all run <strong>inside</strong>.</p>
 <p>The payoff is that "which Node do you have?" stops being a question. Everyone runs the Node that is in the image. A new teammate clones the repo, opens it, clicks <em>Reopen in Container</em>, and ten minutes later runs the same <code>npm test</code> as everyone else. The recipe is versioned with the code, so checking out last month's commit also checks out last month's toolchain.</p>
 <div class="callout warn"><strong>It is not a VM and not a deployment image.</strong> A dev container is an ordinary container (Chapter 1), usually fatter than your production image because it carries compilers, git, a shell and debuggers. Keep the two separate: the production image comes from your multi-stage Dockerfile (Chapter 6); the dev container is for typing in.</div>
 
 <h3>devcontainer.json, line by line</h3>
-${slide('dk-13', 4, 'devcontainer.json: vài dòng là cả nhóm chung một môi trường')}
+${slide('dk-13', 4, 'devcontainer.json: a few lines give the whole team one environment')}
 <p>The smallest useful file names an image and nothing else. This is the one used for the measurements in this lesson, plus two lines — a name for our safety rule and a label — that you would not normally need:</p>
 <pre><code class="language-json">{
   "name": "swp391-api",
@@ -125,7 +125,7 @@ dk13-devc	node:22-bookworm-slim	Up 8 seconds	</div>
 <p>Two facts hide in that output. The file you wrote on the Mac is there, because of the bind mount. And the <code>Ports</code> column is <strong>empty</strong> even though the file says <code>"forwardPorts": [3000]</code>: forwarding is something VS Code does through its own connection, not a Docker port mapping. If you use the CLI (or another editor) and need the port, add <code>"appPort": [3000]</code> or <code>"runArgs": ["-p", "3000:3000"]</code>. Running <code>up</code> a second time took 0.95 s: the container already existed, so the tool found it by label and reused it.</p>
 
 <h3>Four ways to describe the environment</h3>
-${slide('dk-13', 6, 'Ba cách khai môi trường: image, Dockerfile, compose')}
+${slide('dk-13', 6, 'Three ways to declare the environment: image, Dockerfile, compose')}
 <p>An image is the fastest start, but sooner or later the project needs something the image lacks. There are three ways up the ladder:</p>
 <ul>
 <li><strong>Dockerfile</strong> — <code>"build": { "dockerfile": "Dockerfile" }</code>. You write <code>FROM node:22-bookworm-slim</code> plus <code>RUN apt-get install -y openssl postgresql-client</code>. Everything you learned in Chapters 4–6 applies; the first open builds the image, later opens reuse the cache.</li>
@@ -144,7 +144,7 @@ vsc-devc2-914dfa02dce51fc6f09fcf0df61b12109d4b951aae53c964ab7e3663e9c0d57d-featu
 <p>56 seconds the first time (it ran <code>apt-get</code> for 70-odd packages), 4.9 seconds on the next start with a warm cache, and an image that grew from 349 MB to 641 MB on disk. Note the generated name <code>vsc-&lt;folder&gt;-&lt;hash&gt;-features</code>: those images pile up, one per project, and <code>docker images</code> is where you find and delete them. Rule of thumb: start with <code>image</code>, move to a Dockerfile when you need system packages, add compose when the app needs services.</p>
 
 <h3>The compose version, and the trap everyone hits</h3>
-${slide('dk-13', 7, 'postCreateCommand chạy TRƯỚC khi Postgres sẵn sàng')}
+${slide('dk-13', 7, 'postCreateCommand runs BEFORE Postgres is ready')}
 <p>Here is a realistic two-service setup: an <code>app</code> container you work in, and a Postgres that lives only as long as the dev session (<code>tmpfs</code>, Lesson 13.3). The <code>postCreateCommand</code> checks that the database is reachable — a stand-in for the <code>npx prisma migrate dev</code> a real project would run there.</p>
 <pre><code class="language-yaml"><span class="tok-comment"># .devcontainer/compose.yaml — first attempt</span>
 name: swp391-dev
@@ -190,7 +190,7 @@ real 3.84</div>
 <div class="pitfall co-tieu-de"><strong>"It works on my machine" moves into the devcontainer.</strong> On a fast Mac the race above can go your way by luck, so the author never sees it; on a teammate's slower Windows laptop the database needs two more seconds and <code>postCreateCommand</code> fails every time — and because the tool then <em>skips every later command</em>, <code>npm ci</code> never runs either and the teammate sees a sea of red imports. Any lifecycle command that touches another service needs a healthcheck gate. Lesson 13.3 shows why <code>pg_isready</code> should also get <code>-h 127.0.0.1</code>.</div>
 
 <h3>When it is worth it — and when it is not</h3>
-${slide('dk-13', 8, 'Dev Container đáng dùng khi nào — và khi nào KHÔNG')}
+${slide('dk-13', 8, 'When a Dev Container is worth it, and when it is NOT')}
 <table>
 <tr><th>Situation</th><th>Dev container?</th><th>Why</th></tr>
 <tr><td>Team project, mixed Mac/Windows laptops</td><td>Yes</td><td>One toolchain, versioned in git; onboarding in minutes</td></tr>
@@ -481,7 +481,7 @@ ${slide('dk-13', 8, 'Dev Container đáng dùng khi nào — và khi nào KHÔNG
 <p>Everything here was measured on one small Express app (one route that prints a message from <code>src/msg.js</code> plus the time the process started), so you can see <em>when</em> the process restarted, not just whether the text changed.</p>
 
 <h3>Two ways to get new code into a container</h3>
-${slide('dk-13', 9, 'Hai đường đưa mã mới vào container')}
+${slide('dk-13', 9, 'Two ways to bring new code into a container')}
 <p>The image contains a copy of your code taken at build time. To see an edit without rebuilding, the container needs the new file by some other route. There are exactly two:</p>
 <ul>
 <li><strong>Bind mount</strong> (<code>-v .:/app</code>, Chapter 7): the container reads your folder directly. Nothing is copied; a save on your side is instantly a changed file on its side.</li>
@@ -490,7 +490,7 @@ ${slide('dk-13', 9, 'Hai đường đưa mã mới vào container')}
 <p>Either way, the file changing is only half the job. Something inside the container has to notice and reload: <code>node --watch</code>, <code>nodemon</code>, <code>next dev</code>, <code>vite</code>. Those watchers rely on file-change notifications from the kernel (<em>inotify</em> on Linux). Whether those notifications arrive — and they do not always — is the thread that runs through this lesson and the next one.</p>
 
 <h3>The node_modules trap</h3>
-${slide('dk-13', 10, 'Bẫy node_modules: bind mount PHỦ lên thư mục của ảnh')}
+${slide('dk-13', 10, 'The node_modules trap: a bind mount COVERS the image\'s folder')}
 <p>The Dockerfile is the usual one: <code>COPY package*.json ./</code>, <code>RUN npm ci</code>, <code>COPY . .</code>. The image therefore has <code>/app/node_modules</code> with Express in it. Your project folder does not — you never ran <code>npm install</code> on the Mac, which is the whole point. Now mount the folder over <code>/app</code>:</p>
 <pre><code class="language-yaml"><span class="tok-comment"># compose.bind.yaml — first attempt</span>
 services:
@@ -528,7 +528,7 @@ phiên bản 44 (tiến trình bật lúc 00:27:29.061)</div>
 <p>Why does a brand-new, empty volume suddenly contain Express? Because of a rule from Chapter 7: when an <em>empty</em> volume is mounted over a path that has content in the image, Docker copies the image's content into the volume first. The volume starts as a copy of the image's <code>node_modules</code>. Two consequences: after you add a dependency and rebuild, the old volume still holds the old copy — recreate it with <code>docker compose down -v</code> (the <code>-v</code> removes the project's anonymous volumes too); and if you ever see a mysteriously stale library, that volume is the first suspect.</p>
 
 <h3>node_modules from your Mac does not run in Linux</h3>
-${slide('dk-13', 11, 'node_modules cài trên Mac KHÔNG chạy được trong Linux')}
+${slide('dk-13', 11, 'node_modules installed on a Mac do NOT run on Linux')}
 <p>The opposite mistake is to run <code>npm install</code> on the Mac "so the editor has autocompletion" and let the bind mount carry that folder into the container. Pure JavaScript packages survive this. Packages with compiled code do not, because npm downloads a binary for the machine that ran the install:</p>
 <pre><code class="language-bash">npm i esbuild                 <span class="tok-comment"># on the Mac</span>
 ls node_modules/@esbuild/
@@ -551,7 +551,7 @@ situation by installing esbuild on Windows or macOS and copying "node_modules"
 <p>esbuild is polite and explains itself. <code>bcrypt</code>, <code>sharp</code> or a Prisma query engine often just crash with <code>invalid ELF header</code> or "cannot open shared object file" — the same root cause as the course's 502 story, where an Alpine (musl) image carried a Prisma engine built for glibc. The rule: <strong>the container's <code>node_modules</code> is installed inside the container</strong> — at build time, or with <code>docker compose exec api npm ci</code> — and lives in its own volume. If your editor wants types, install a second copy on the host; the two never meet.</p>
 
 <h3>docker compose watch: three actions for three kinds of change</h3>
-${slide('dk-13', 12, 'compose watch: ba hành động cho ba loại thay đổi')}
+${slide('dk-13', 12, 'compose watch: three actions for three kinds of change')}
 <pre><code class="language-yaml">name: dk13-watch
 services:
   api:
@@ -588,7 +588,7 @@ Syncing service "api" after 1 changes were detected
 service(s) ["api"] restarted</div>
 
 <h3>Measured: from Save to seeing the new text</h3>
-${slide('dk-13', 13, 'Đo thật: từ lúc Lưu tới lúc thấy chữ mới')}
+${slide('dk-13', 13, 'Measured: from pressing Save to seeing the new text')}
 <p>A small script wrote a new version into <code>src/msg.js</code>, then polled the endpoint every 20 ms until the new text appeared, five times per setup. The numbers:</p>
 <table>
 <tr><th>Setup</th><th>Save → new text</th><th>What is going on</th></tr>
@@ -637,7 +637,7 @@ phiên bản 24: 20005 ms  → TIMEOUT</div>
 <p><strong>Which one should you use?</strong> On Linux (your home machine, a VPS), a bind mount is simplest and fastest. On Mac and Windows it is also fine for a project of a few hundred source files, as long as <code>node_modules</code> lives in a volume. <code>compose watch</code> earns its place when you want the container's filesystem to be its own (no host <code>node_modules</code> confusion, no permission clashes) and when you want <code>rebuild</code> on <code>package.json</code> for free.</p>
 
 <h3>A debugger inside the container</h3>
-${slide('dk-13', 14, 'Debugger: 0.0.0.0 bên trong, 127.0.0.1 bên ngoài')}
+${slide('dk-13', 14, 'Debugger: 0.0.0.0 inside, 127.0.0.1 outside')}
 <p>Node's inspector listens on port 9229. The trap is the default address: <code>--inspect</code> means <code>127.0.0.1:9229</code>, and inside a container 127.0.0.1 is the container itself (Chapter 8). Port publishing delivers traffic to the container's network interface, where nobody is listening:</p>
 <pre><code class="language-bash">docker run -d --rm --name dk13-dbg-sai -p 127.0.0.1:18132:9229 -p 18133:3000 \\
   dk13-watch-api:dev node --inspect src/server.js
@@ -1035,7 +1035,7 @@ debug&gt; 1</div>
 <p>This lesson builds that container three ways — by hand, with a compose file, and from inside the test code with Testcontainers — measures what <code>tmpfs</code> really buys you, and fixes the startup race that makes integration tests "flaky".</p>
 
 <h3>The shape of a throwaway test database</h3>
-${slide('dk-13', 15, 'Test tích hợp cần Postgres THẬT — dùng một lần rồi vứt')}
+${slide('dk-13', 15, 'Integration tests need a REAL Postgres: use it once, throw it away')}
 <p>Every good setup has the same four steps: <strong>start</strong> a fresh database and wait until it really accepts connections; <strong>seed</strong> it with the schema and a little known data; <strong>run</strong> the tests against it; <strong>throw it away</strong> so the next run starts clean. The single command version:</p>
 <pre><code class="language-bash">docker run -d --rm --name pg-test \\
   -e POSTGRES_PASSWORD=test \\
@@ -1064,7 +1064,7 @@ vol: socket sẵn sàng sau 0.81s · TCP sẵn sàng sau 1.01s</div>
 <p>Under a second either way, which kills the old excuse that "spinning up a database per test run is too slow". Look closely, though: the socket was "ready" about 0.2 s <em>before</em> TCP. That gap is the next section.</p>
 
 <h3>Postgres starts twice — wait for the second one</h3>
-${slide('dk-13', 16, 'Postgres khởi động HAI lần — hãy chờ lần thứ hai')}
+${slide('dk-13', 16, 'Postgres starts TWICE: wait for the second time')}
 <pre><code class="language-bash">docker logs dk13-pglog 2&gt;&amp;1 | grep -nE "ready to accept|shutting down|listening on|PostgreSQL init process complete|shut down"</code></pre>
 <div class="out">31:2026-09-24 00:31:21.660 UTC [42] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
 32:2026-09-24 00:31:21.661 UTC [45] LOG:  database system was shut down at 2026-09-24 00:31:21 UTC
@@ -1087,7 +1087,7 @@ ${slide('dk-13', 16, 'Postgres khởi động HAI lần — hãy chờ lần th�
 <p>The short <code>interval</code> matters too: the default is 30 s, which means Compose would not even look for the first half-minute. For tests, poll every second.</p>
 
 <h3>How much does tmpfs really help?</h3>
-${slide('dk-13', 17, 'tmpfs: nhanh 15× trên Linux — không khác gì trên Mac')}
+${slide('dk-13', 17, 'tmpfs: 15× faster on Linux, no difference on a Mac')}
 <p>Every blog says "put the test database on tmpfs, it is much faster". Measured with <code>pgbench</code> — 8 seconds, one client, the default TPC-B-like workload where every transaction ends with a <code>COMMIT</code> — on three setups per machine:</p>
 <pre><code class="language-bash">docker exec pgb pgbench -U postgres -h 127.0.0.1 -i -s 5 -q postgres
 docker exec pgb pgbench -U postgres -h 127.0.0.1 -n -c 1 -T 8 postgres</code></pre>
@@ -1114,7 +1114,7 @@ tps = 2103.108054 (without initial connection time)</div>
 <p>On Linux, tmpfs is <strong>15.7 times</strong> faster than a volume on an NVMe drive: each <code>COMMIT</code> waits for the disk to confirm the write (<code>fsync</code>), and RAM has nothing to wait for. The third row proves that fsync is the whole story — keeping the volume but starting Postgres with <code>-c fsync=off -c synchronous_commit=off -c full_page_writes=off</code> gives the same speed as tmpfs. On the Mac, there is <strong>no</strong> gain: the Docker Desktop VM's virtual disk answers fsync quickly, so the volume was even a little faster. The honest conclusion: tmpfs matters where your tests run most — CI runners are Linux — and hardly at all on your MacBook. Either trick is for tests only; the PostgreSQL manual lists these settings under "non-durable" for a reason.</p>
 
 <h3>Run it step by step: compose file, seed, test, tear down</h3>
-${slide('dk-13', 18, 'compose.test.yaml + node --test: từ số 0 tới test xanh')}
+${slide('dk-13', 18, 'compose.test.yaml + node --test: from nothing to green tests')}
 <p>A team needs this in a file, not in someone's shell history. The seed goes in a folder mounted at <code>/docker-entrypoint-initdb.d</code>: the image runs every <code>.sql</code> and <code>.sh</code> there, in name order, <strong>only when the data directory is empty</strong> — which with tmpfs is every time.</p>
 <pre><code class="language-sql"><span class="tok-comment">-- seed/01-schema.sql</span>
 CREATE TABLE lich_hen (
@@ -1197,7 +1197,7 @@ save
 <div class="pitfall co-tieu-de"><strong>"I changed the seed file and nothing happened."</strong> Init scripts in <code>/docker-entrypoint-initdb.d</code> run only when the data directory is <em>empty</em>. If your test database uses a named volume — often copied from the dev compose file — the second run finds an initialised database and silently skips every seed script, so tests run against last week's schema. Use tmpfs (or <code>down -v</code>) for test databases, and never "fix" a test database by hand: if it needs fixing, the seed is wrong.</div>
 
 <h3>Testcontainers: the test starts its own database</h3>
-${slide('dk-13', 19, 'Testcontainers: bộ test tự bật và tự dọn Postgres')}
+${slide('dk-13', 19, 'Testcontainers: the test suite starts and cleans up Postgres by itself')}
 <p>A compose file relies on someone (or a script) running <code>up</code> before the tests. Testcontainers moves that into the test code: a library that talks to the Docker API, starts a container before your tests, waits for it, hands you the connection string, and removes it afterwards. It exists for Java, Go, .NET, Python and Node.</p>
 <pre><code class="language-bash">npm i -D pg testcontainers @testcontainers/postgresql</code></pre>
 <pre><code class="language-js">import { test, before, after } from 'node:test';
@@ -1637,7 +1637,7 @@ ${slide('dk-13', 20, 'Trong CI: service container thay cho compose')}
 <p>This lesson makes the VM visible, measures what it costs, and gives the rules that make a Mac, a Windows laptop and a Linux server behave the same for your team.</p>
 
 <h3>The VM behind the curtain</h3>
-${slide('dk-13', 21, 'Trên Mac và Windows, Docker chạy trong một MÁY ẢO Linux')}
+${slide('dk-13', 21, 'On Mac and Windows, Docker runs inside a Linux VIRTUAL MACHINE')}
 <pre><code class="language-bash">docker info | grep -E "Operating System|Kernel|Architecture|CPUs|Total Memory|Docker Root|Storage Driver|driver-type"
 uname -r</code></pre>
 <div class="out"> Storage Driver: overlayfs
@@ -1658,7 +1658,7 @@ du -sh ~/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw</code><
 <p>926 GB! Do not panic: it is a <em>sparse</em> file. <code>ls</code> shows the size it may grow to, <code>du</code> the space it really occupies — 75 GB here, all images, volumes and build cache of every project on the machine. Deleting things inside Docker (Chapter 11's careful prune, <code>docker system df</code> first) is what shrinks it; deleting the file deletes everything Docker has. On Windows the equivalent is the virtual disk of the <code>docker-desktop</code> WSL distribution.</p>
 
 <h3>File sharing: why a bind mount is slow with many small files</h3>
-${slide('dk-13', 22, 'Bind mount đi qua VirtioFS: file nhỏ chậm tới 15 lần')}
+${slide('dk-13', 22, 'Bind mounts go through VirtioFS: small files are up to 15 times slower')}
 <p>A named volume lives on the VM's own ext4 disk. A bind mount of a Mac folder has to cross the VM wall: every open, stat, read and write becomes a request to macOS through a shared-filesystem protocol. Docker Desktop's default is VirtioFS, which the documentation says cut filesystem operation time by up to 98% compared with the older methods — but "much better" is not "free":</p>
 <pre><code class="language-bash">docker run --rm -v "$PWD":/w -v data:/v alpine:3 sh -c 'grep -E " /w | /v " /proc/mounts'</code></pre>
 <div class="out">/dev/vda1 /v ext4 rw,relatime,discard 0 0
@@ -1681,7 +1681,7 @@ Mac gốc : ghi 3000 file: 218 ms · stat: 8 ms · đọc: 54 ms · xoá: 152 ms
 <p>(<em>ghi</em> = write, <em>đọc</em> = read, <em>xoá</em> = delete.) Through the bind mount, writing is 15 times slower than a volume and stat 16 times — and even slower than the Mac's own disk. The volume inside the VM beats the native Mac filesystem. That is the whole argument for the pattern from Lesson 13.2: <strong>source code through a bind mount</strong> (a few hundred files you edit, where the delay is invisible), <strong>dependency and build folders in volumes</strong> (<code>- /app/node_modules</code>, <code>- /app/.next</code>), where thousands of files are written at once. On a Linux machine none of this applies: a bind mount there is just the same disk.</p>
 
 <h3>Windows: WSL2, and where your code must live</h3>
-${slide('dk-13', 23, 'Windows + WSL2: để mã trong hệ file Linux, không ở /mnt/c')}
+${slide('dk-13', 23, 'Windows + WSL2: keep the code in the Linux file system, not in /mnt/c')}
 <p>On Windows, Docker Desktop uses WSL2 — a real Linux kernel in a lightweight VM — as its backend. That adds a second wall: files on the Windows drive (<code>C:\\Users\\an\\swp391</code>) appear inside Linux as <code>/mnt/c/Users/an/swp391</code>, served across the VM boundary, while files inside the Linux distribution's own home directory (<code>~/swp391</code>, i.e. <code>\\\\wsl$\\Ubuntu\\home\\an\\swp391</code> seen from Windows) are on a native Linux filesystem. Docker's WSL best-practice page is blunt about the consequences: bind mounts are much faster from the Linux filesystem, and <strong>Linux containers only receive file change events (inotify) when the original files are stored in the Linux filesystem</strong>. Code on <code>C:</code> means slow <code>npm ci</code> <em>and</em> a nodemon or <code>next dev</code> that never reloads.</p>
 <p>The course had no Windows machine to measure on, so here are the steps from the official documentation for the teammate on Windows, not a transcript:</p>
 <div class="lz-flow">
@@ -1693,7 +1693,7 @@ ${slide('dk-13', 23, 'Windows + WSL2: để mã trong hệ file Linux, không �
 <p>Two more Windows traps that look like Docker bugs. Git on Windows may convert line endings to CRLF, and a shell script with CRLF fails inside a Linux container with <code>/bin/sh^M: bad interpreter</code>-style errors; a <code>.gitattributes</code> line <code>*.sh text eol=lf</code> in the repo fixes it for everyone. And paths: write compose paths relative (<code>./data</code>) — never <code>C:\\…</code> — so the same file works on every machine.</p>
 
 <h3>Reaching your own machine: host.docker.internal</h3>
-${slide('dk-13', 24, 'host.docker.internal: Mac có sẵn, Linux phải xin thêm')}
+${slide('dk-13', 24, 'host.docker.internal: built in on a Mac, added by hand on Linux')}
 <p>Sometimes a container must call something running directly on your laptop — a Postgres you installed with Homebrew, a mock server, the dev server of another project. <code>localhost</code> will not work: inside the container it is the container (Chapter 8). Docker Desktop provides a special name instead. With a tiny web server on the Mac listening <em>only</em> on 127.0.0.1:</p>
 <pre><code class="language-bash">python3 -m http.server 18137 --bind 127.0.0.1 -d hostsrv &amp;
 docker run --rm alpine:3 sh -c 'getent hosts host.docker.internal; wget -qO- http://host.docker.internal:18137/; echo "---localhost:"; wget -qO- -T 2 http://localhost:18137/ || echo "localhost THẤT BẠI"'</code></pre>
@@ -1710,7 +1710,7 @@ docker run --rm --add-host=host.docker.internal:host-gateway alpine:3 getent hos
 <p><code>host-gateway</code> is a magic value meaning "the host's address on the Docker bridge". Two consequences for a team: put <code>extra_hosts: ["host.docker.internal:host-gateway"]</code> in the compose file so it works on Linux too (it is harmless on Desktop), and on Linux the service on the host must listen on the bridge address (or 0.0.0.0, firewalled), because 127.0.0.1 on a Linux host is <em>not</em> reachable from containers the way Docker Desktop made it look.</p>
 
 <h3>arm64 and amd64: the chip under the image</h3>
-${slide('dk-13', 25, 'arm64 và amd64: --platform, và Rosetta dịch giùm')}
+${slide('dk-13', 25, 'arm64 and amd64: --platform, with Rosetta translating')}
 <p>An M1/M2/M3 Mac is arm64. Most school PCs, Windows laptops and VPSs are amd64 (x86-64). An image contains machine code for one CPU architecture; multi-platform images carry several variants and Docker picks yours:</p>
 <pre><code class="language-bash">docker run --rm alpine:3 uname -m
 docker run --rm --platform linux/amd64 alpine:3 uname -m
@@ -2033,7 +2033,7 @@ ${slide('dk-13', 26, 'Docker Desktop, OrbStack hay Colima?')}
 <li>I can start a throwaway Postgres on tmpfs, wait for it correctly, seed it and run tests against it.</li>
 <li>I can explain what Docker Desktop's VM changes: memory, bind mount speed, WSL paths, <code>host.docker.internal</code> and CPU architecture.</li>
 </ul>
-${slide('dk-13', 28, 'Bảng tra nhanh Chương 13')}
+${slide('dk-13', 28, 'Quick reference: Chapter 13')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 13 · Trắc nghiệm</span>

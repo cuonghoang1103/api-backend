@@ -68,7 +68,7 @@ ${gallery('lx-04', [
 <p class="lead">Linux permissions are simpler than their reputation: three classes of user, three permissions each, nine bits total. What makes them <em>feel</em> complicated is that <code>r</code>, <code>w</code> and <code>x</code> mean something completely different on a directory than on a file — and almost nobody is taught that explicitly. That one fact explains most "Permission denied" errors that make no sense.</p>
 
 <h3>Reading the ten characters</h3>
-${slide('lx-04', 3, 'Mười ký tự: 1 loại + 3 lớp rwx, mỗi lớp một chữ số hệ tám')}
+${slide('lx-04', 3, 'Ten characters: 1 type + 3 rwx classes, one octal digit for each class')}
 <pre><code class="language-bash">ls -l deploy.sh</code></pre>
 <div class="out">-rwxr-xr--  1 deploy  developers  2048 Aug 22 10:14 deploy.sh</div>
 <div class="lz-stack">
@@ -81,7 +81,7 @@ ${slide('lx-04', 3, 'Mười ký tự: 1 loại + 3 lớp rwx, mỗi lớp một
 <div class="callout"><strong>Only one class applies to you</strong>, and the kernel picks it in this order: if you are the owner, the <em>user</em> bits decide — full stop. Otherwise, if you are in the group, the <em>group</em> bits decide. Otherwise <em>other</em>. This is why a file can be <code>r--rwxrwx</code> and its own owner still cannot write to it: being the owner means the user bits apply, and they say read-only. The permissions are not cumulative and the most permissive class does not win.</div>
 
 <h3>How the kernel picks your class — and what root skips</h3>
-${slide('lx-04', 4, 'Nhân chỉ chọn MỘT lớp — lớp khớp đầu tiên, không cộng dồn')}
+${slide('lx-04', 4, 'The kernel picks only ONE class, the first that matches; they do not add up')}
 <p>Every <code>open()</code>, every program start and every step through a directory goes through the same short decision. The kernel never looks at your user <em>name</em>; it looks at the process's <strong>effective UID</strong> (EUID — the identity the process is currently acting as) and its list of groups:</p>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">EUID = 0?</span><span class="lz-d">Root. Read and write checks are skipped completely. One exception: to <em>execute</em> a regular file, at least one of its three x bits must be set, even for root.</span></div>
@@ -111,7 +111,7 @@ chay</div>
 </div>
 
 <h3>What rwx means on a DIRECTORY — the part that matters</h3>
-${slide('lx-04', 5, 'Trên thư mục, rwx là quyền trên danh sách tên')}
+${slide('lx-04', 5, 'On a directory, rwx means rights over the list of names')}
 <p>A directory is a file whose contents are a list of names mapped to inode numbers (Lesson 2.4). Permissions apply to <em>that list</em>, which produces three meanings you would never guess:</p>
 <div class="lz-map">
   <div class="lz-stage">
@@ -138,7 +138,7 @@ hunter2</div>
 <div class="callout ok">A directory with <code>x</code> but not <code>r</code> is a real technique, not a curiosity: it is how <code>/home</code> is often configured. You can reach <code>/home/you</code>, but you cannot enumerate who else has an account. Web servers use the same trick for upload directories — files are servable by exact URL, but the directory cannot be browsed.</div>
 
 <h3>The consequence that surprises everyone</h3>
-${slide('lx-04', 6, 'Xoá file là sửa THƯ MỤC')}
+${slide('lx-04', 6, 'Deleting a file is editing the DIRECTORY')}
 <pre><code class="language-bash">ls -l notes.txt
 <span class="tok-comment"># -r--r--r--  root root  notes.txt   ← owned by root, read-only</span>
 ls -ld .
@@ -152,7 +152,7 @@ ls: cannot access 'notes.txt': No such file or directory</div>
 <div class="callout warn">This is why "make the config read-only so nothing can overwrite it" does not work as a safety measure. An attacker — or a careless script — with write access to the directory can delete your file and create a new one with the same name. To actually protect a file you need to restrict the <em>directory</em>, or use the immutable attribute: <code>sudo chattr +i important.conf</code>, which even root must undo deliberately with <code>-i</code>.</div>
 
 <h3>Every component of the path is checked</h3>
-${slide('lx-04', 7, 'Mọi thư mục trên đường dẫn cần x — namei -l chỉ ra chỗ gãy')}
+${slide('lx-04', 7, 'Every directory on the path needs x; namei -l shows where it breaks')}
 <pre><code class="language-bash">cat /srv/app/config/db.yml</code></pre>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">/</span><span class="lz-t">need x</span><span class="lz-d">Traverse the root directory. Essentially always granted.</span></div>
@@ -490,7 +490,7 @@ hunter2</div>
 <p class="lead">Three commands cover almost all permission work: <code>chmod</code> changes the bits, <code>chown</code> changes who owns them, and <code>umask</code> decides what every <em>new</em> file gets before you touch it. The third is the one nobody configures and everyone eventually trips over.</p>
 
 <h3>chmod: two syntaxes for the same nine bits</h3>
-${slide('lx-04', 8, 'chmod: ký hiệu chỉnh vài bit, hệ tám đặt lại cả 9 bit')}
+${slide('lx-04', 8, 'chmod: symbolic changes a few bits, octal resets all 9')}
 <pre><code class="language-bash"><span class="tok-comment"># Octal — sets ALL nine bits at once, absolutely</span>
 chmod 644 notes.txt
 chmod 755 deploy.sh
@@ -510,7 +510,7 @@ chmod u=rw,g=r,o= config.yml  <span class="tok-comment"># several clauses at onc
 <div class="callout">The classes are <code>u</code> (user/owner), <code>g</code> (group), <code>o</code> (other) and <code>a</code> (all). The operators are <code>+</code> add, <code>-</code> remove, and <code>=</code> set exactly — <code>=</code> is the one to reach for when you want to clear bits you may not know about. There is also <code>chmod --reference=other.txt file</code>, which copies another file's mode; handy when one file in a directory is right and the rest are not.</div>
 
 <h3>The recursive trap</h3>
-${slide('lx-04', 9, 'chmod -R 755 và chữ X hoa')}
+${slide('lx-04', 9, 'chmod -R 755, and the capital X')}
 <pre><code class="language-bash">chmod -R 755 /srv/app        <span class="tok-comment"># WRONG — every .env, .jpg and .json is now executable</span></code></pre>
 <p><code>-R</code> applies the same mode to files and directories alike, but directories need <code>x</code> and data files must not have it. The correct form uses the capital <code>X</code>, which means "execute, but <strong>only</strong> for directories and for files that already have some execute bit":</p>
 <pre><code class="language-bash">chmod -R u=rwX,go=rX /srv/app      <span class="tok-comment"># directories get x, plain files do not</span>
@@ -533,7 +533,7 @@ drwxr-xr-x ./config
 <p>The repair after the fact is the explicit <code>find -type f</code> reset, then putting back by hand the few things that really must differ: the script's <code>x</code>, the secret's <code>600</code>. That is why the note at the end of this lesson says to list what a recursive change will touch <em>before</em> running it.</p>
 
 <h3>chown and chgrp: who owns it</h3>
-${slide('lx-04', 11, 'Đổi chủ cần root; đổi nhóm chỉ sang nhóm mình đang ở')}
+${slide('lx-04', 11, 'Changing the owner needs root; you can only change to a group you are in')}
 <pre><code class="language-bash">sudo chown deploy file.txt              <span class="tok-comment"># change owner</span>
 sudo chown deploy:developers file.txt   <span class="tok-comment"># owner AND group</span>
 sudo chown :developers file.txt         <span class="tok-comment"># group only (note the colon)</span>
@@ -543,7 +543,7 @@ sudo chown --reference=other.txt f.txt  <span class="tok-comment"># copy another
 <div class="callout warn">Changing the owner <strong>requires root</strong>, always — even to give your own file away. That is deliberate: on a system with disk quotas, being able to hand a file to another user would let you dump your storage onto their account. Changing the <em>group</em> is allowed without root, but only to a group you belong to. So <code>chgrp developers f</code> works if you are in <code>developers</code>, and fails otherwise.</div>
 
 <h3>umask: the permissions of files you have not created yet</h3>
-${slide('lx-04', 10, 'umask là mặt nạ gỡ bit, không phải phép trừ')}
+${slide('lx-04', 10, 'umask is a mask that removes bits, not a subtraction')}
 <pre><code>umask</code></pre>
 <div class="out">0022</div>
 <p><code>umask</code> is a <em>mask</em>: it lists the bits to <strong>remove</strong> from the default. Programs ask for 666 when creating a file and 777 when creating a directory; the kernel subtracts the umask:</p>
@@ -572,7 +572,7 @@ docker exec -u an lx04-u bash -c umask   <span class="tok-comment"># no PAM at a
 <div class="callout"><strong><code>+x</code> and <code>a+x</code> are not the same.</strong> When the "who" letter is left out, chmod applies the umask to the change: under <code>umask 077</code>, <code>chmod +x p</code> gives <code>-rwx------</code>, while <code>chmod a+x p</code> gives <code>-rwx--x--x</code>. Write <code>u+x</code> or <code>a+x</code> when it matters.</div>
 
 <h3>Where this bites in practice</h3>
-${slide('lx-04', 12, 'SSH bỏ qua khoá riêng mà người khác đọc được')}
+${slide('lx-04', 12, 'SSH ignores a private key that other people can read')}
 <pre><code class="language-bash">ssh vps
 <span class="tok-comment"># Permissions 0644 for '/home/you/.ssh/id_ed25519' are too open.</span>
 <span class="tok-comment"># It is required that your private key files are NOT accessible by others.</span>
@@ -965,7 +965,7 @@ chown: changing ownership of 'f022': Operation not permitted</div>
 </div>
 
 <h3>setuid: how passwd works</h3>
-${slide('lx-04', 13, 'setuid: passwd chạy với EUID của chủ file')}
+${slide('lx-04', 13, 'setuid: passwd runs with the EUID of the file\'s owner')}
 <pre><code class="language-bash">ls -l /usr/bin/passwd
 ls -l /etc/shadow</code></pre>
 <div class="out">-rwsr-xr-x 1 root root 68208 Mar 23 14:57 /usr/bin/passwd
@@ -995,7 +995,7 @@ find / -perm -2000 -type f 2&gt;/dev/null | sort</code></pre>
 <p>That list should look roughly like this on a stock Ubuntu. Anything unexpected in it — especially in <code>/tmp</code>, <code>/home</code> or an application directory — is worth investigating, because "drop a setuid-root shell somewhere" is a classic way to keep root access after an intrusion.</p>
 
 <h3>setgid on a directory: the one you will actually use</h3>
-${slide('lx-04', 14, 'setgid trên thư mục: file mới theo nhóm của thư mục')}
+${slide('lx-04', 14, 'setgid on a directory: new files take the directory\'s group')}
 <p>Normally a new file gets <em>your</em> primary group. In a shared directory that is wrong: files created by different people end up in different groups, and the team loses access to each other's work. setgid on the directory fixes it:</p>
 <pre><code class="language-bash">sudo mkdir /srv/shared
 sudo chgrp developers /srv/shared
@@ -1010,7 +1010,7 @@ ls -l /srv/shared/</code></pre>
 <div class="callout ok">setgid handles the <em>group</em>. To also make new files group-writable you need <code>umask 002</code> in that context (Lesson 4.2), because the default <code>022</code> strips group write before setgid ever applies. The complete recipe for a shared directory is therefore: <strong>chgrp + chmod 2775 + umask 002</strong>. Missing the umask is the reason a "correctly configured" shared directory still produces read-only files for teammates.</div>
 
 <h3>The sticky bit: how /tmp survives</h3>
-${slide('lx-04', 15, 'Bit dính: ai cũng ghi, chỉ xoá được file của mình')}
+${slide('lx-04', 15, 'The sticky bit: everyone writes, each deletes only their own files')}
 <pre><code class="language-bash">ls -ld /tmp</code></pre>
 <div class="out">drwxrwxrwt 10 root root 4096 Aug 22 11:10 /tmp</div>
 <p><code>/tmp</code> is <code>777</code> — every user can create files there, which is the point. But recall Lesson 4.1: <code>w</code> on a directory means you may delete <em>any</em> entry in it. Without protection, any user could delete every other user's temporary files, including the socket your database is listening on.</p>
@@ -1029,7 +1029,7 @@ ls -ld /srv/scratch</code></pre>
 <p>The capital-letter forms are a built-in warning. If <code>ls -l</code> shows you an <code>S</code> or a <code>T</code>, a special bit was set on something that cannot use it — usually a <code>chmod</code> typo, occasionally something more interesting.</p>
 
 <h3>Setting and clearing them</h3>
-${slide('lx-04', 16, 's/S, t/T — và chmod 775 không gỡ setgid của thư mục')}
+${slide('lx-04', 16, 's/S, t/T, and chmod 775 does not remove setgid from a directory')}
 <pre><code class="language-bash">chmod 4755 prog        <span class="tok-comment"># setuid, octal</span>
 chmod u+s prog         <span class="tok-comment"># setuid, symbolic</span>
 chmod 2775 dir         <span class="tok-comment"># setgid</span>
@@ -1046,7 +1046,7 @@ drwxrwsr-x 3 root developers 4096 Sep 28 09:30 /srv/shared
 drwxrwxr-x 3 root developers 4096 Sep 28 09:30 /srv/shared</div>
 
 <h3>POSIX ACLs in practice: one more person, without changing owner or group</h3>
-${slide('lx-04', 17, 'ACL: cấp cho đúng một người, không đổi chủ hay nhóm')}
+${slide('lx-04', 17, 'ACL: give rights to exactly one person without changing owner or group')}
 <p>The nine bits give you exactly one owner and one group. Real life asks for more: "nginx must be able to write the uploads directory, but it belongs to <code>an</code> and should stay that way". An <strong>ACL</strong> (Access Control List) adds named entries — one user or one group each — on top of the bits. Ubuntu needs the small <code>acl</code> package for the two commands; the kernel and ext4/xfs/btrfs support it already.</p>
 <pre><code class="language-bash">ls -ld uploads
 su -s /bin/bash www-data -c 'touch uploads/t.txt'
@@ -1074,7 +1074,7 @@ other::---</div>
 <p>When to use which: a whole team sharing a directory → group + setgid (simpler, visible in <code>ls -l</code>). One service or one extra person who must not become a member of your group → ACL. On macOS the equivalent is <code>chmod +a "user:_www allow read" f</code> and <code>ls -le</code>, a different (NFSv4-style) ACL system with its own syntax.</p>
 
 <h3>What these bits cannot do</h3>
-${slide('lx-04', 18, 'Rà file setuid; capability là lối thay thế')}
+${slide('lx-04', 18, 'Auditing setuid files; capabilities are the alternative')}
 <p>The three special bits are the whole of the classic Unix model, and it is coarse: one owner, one group, three classes. Modern systems layer more on top, and knowing the names is enough for now:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">POSIX ACLs</span><span class="v"><code>setfacl -m u:alice:rw file</code> — per-user permissions beyond the single owner/group. <code>getfacl</code> reads them; a <code>+</code> at the end of the <code>ls -l</code> mode means a file has one.</span></div>
@@ -1405,7 +1405,7 @@ total 4
 <p class="lead">A Linux "user" is not a person. It is a number, a home directory, a shell and a set of group memberships, recorded in three text files you can read right now. Most of what feels magical about accounts and <code>sudo</code> becomes obvious once you have looked at those files.</p>
 
 <h3>/etc/passwd — the account list</h3>
-${slide('lx-04', 19, '/etc/passwd 7 trường — UID mới là danh tính')}
+${slide('lx-04', 19, '/etc/passwd has 7 fields, and the UID is the real identity')}
 <pre><code class="language-bash">grep -E '^(root|deploy):' /etc/passwd</code></pre>
 <div class="out">root:x:0:0:root:/root:/bin/bash
 deploy:x:1001:1001:Deploy user:/home/deploy:/bin/bash</div>
@@ -1433,7 +1433,7 @@ deploy 1001 /bin/bash</div>
 <div class="callout ok">This is a pattern to copy. When you deploy an application, give it its own user (<code>sudo useradd -r -s /usr/sbin/nologin appname</code>) rather than running it as root or as yourself. It costs one command, and it means a bug in your app cannot reach anything the app does not own.</div>
 
 <h3>/etc/shadow and /etc/group</h3>
-${slide('lx-04', 20, 'Nhóm chính ở passwd, nhóm phụ ở group — id gộp cả hai')}
+${slide('lx-04', 20, 'Primary group in passwd, extra groups in group; id shows both')}
 <pre><code class="language-bash">sudo grep deploy /etc/shadow
 grep developers /etc/group</code></pre>
 <div class="out">deploy:\$y\$j9T\$Xk2...redacted...:19958:0:99999:7:::
@@ -1446,7 +1446,7 @@ deploy : deploy developers sudo</div>
 <p><code>id</code> is the command that answers "who am I, really". Run it whenever a permission question comes up — before guessing about groups, look.</p>
 
 <h3>Managing accounts</h3>
-${slide('lx-04', 21, 'usermod -G trần thay cả danh sách nhóm — luôn -aG')}
+${slide('lx-04', 21, 'A bare usermod -G replaces the whole group list; always use -aG')}
 <pre><code>sudo adduser alice                       <span class="tok-comment"># Debian/Ubuntu: interactive, sets up the home dir</span>
 sudo useradd -m -s /bin/bash alice       <span class="tok-comment"># portable and scriptable: -m makes the home dir</span>
 sudo useradd -r -s /usr/sbin/nologin app <span class="tok-comment"># -r: a system account for a service</span>
@@ -1480,7 +1480,7 @@ uid=1001(alice) gid=1002(alice) groups=1002(alice),1001(developers),1005(docker)
 <p>One missing letter and <code>developers</code> was gone. If that group had been <code>sudo</code> and Alice your only admin, the next step would have been the provider's recovery console. <code>useradd -r</code> is worth a test too: <code>useradd -r -s /usr/sbin/nologin cuongapp</code> produced <code>cuongapp:x:999:999::/home/cuongapp:/usr/sbin/nologin</code>, and <code>su cuongapp -c id</code> answered <code>This account is currently not available.</code> — exactly what a service account should do.</p>
 
 <h3>Group membership does not apply until you log in again</h3>
-${slide('lx-04', 22, 'Nhóm mới không vào shell đang chạy')}
+${slide('lx-04', 22, 'A new group does not reach a shell that is already running')}
 <pre><code class="language-bash">sudo usermod -aG docker \$USER
 docker ps</code></pre>
 <div class="out">permission denied while trying to connect to the Docker daemon socket</div>
@@ -1501,7 +1501,7 @@ alice sudo developers docker</div>
 <p>Same user, same second, two answers. The running shell kept the list it was given; every new login reads the files again. A systemd service is no different — it keeps its groups until <code>systemctl restart</code>.</p>
 
 <h3>sudo versus su</h3>
-${slide('lx-04', 23, 'sudo hỏi mật khẩu của bạn; su hỏi mật khẩu của đích')}
+${slide('lx-04', 23, 'sudo asks for your password; su asks for the target\'s password')}
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>sudo cmd</code></span><span class="v">Run ONE command as root. Asks for <strong>your own</strong> password, logs who ran what, and can be restricted per-command. The default on Ubuntu and the right answer almost always.</span></div>
   <div class="kv"><span class="k"><code>sudo -i</code></span><span class="v">A full root login shell — root's environment, root's home, root's <code>PATH</code>. Use when you have several things to do.</span></div>
@@ -1515,7 +1515,7 @@ sudo !!                                  <span class="tok-comment"># re-run the 
 <div class="callout ok"><code>sudo -u www-data</code> is a diagnostic tool worth remembering. When an application says it cannot read a file, running the exact same command as the application's user answers "is this really a permission problem?" in one step, instead of reasoning about it.</div>
 
 <h3>sudoers: granting narrow permission</h3>
-${slide('lx-04', 24, 'sudoers: ai · máy = (chạy như) lệnh — kiểm bằng visudo -c')}
+${slide('lx-04', 24, 'sudoers: who · host = (run as) command; check it with visudo -c')}
 <pre><code>sudo visudo                              <span class="tok-comment"># ALWAYS edit through visudo</span>
 sudo visudo -f /etc/sudoers.d/deploy     <span class="tok-comment"># better: a separate file per rule</span></code></pre>
 <pre><code><span class="tok-comment"># /etc/sudoers.d/deploy</span>
@@ -1941,7 +1941,7 @@ sudo: a password is required</div>
 <p class="lead">Three words, and at least eight distinct causes — several of which are not permission problems at all. This lesson is the procedure that turns the guess into a reading. It takes about thirty seconds to run, and it ends with you changing one specific thing rather than escalating until the error goes away.</p>
 
 <h3>The procedure</h3>
-${slide('lx-04', 25, 'Chẩn đoán 6 bước: đọc ra nguyên nhân, đừng vớ sudo')}
+${slide('lx-04', 25, 'A 6-step diagnosis: read out the cause, do not reach for sudo')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Who</span><span class="lz-t">id</span><span class="lz-d">Which UID and which groups is the failing process ACTUALLY running as? For a service, not you — check the unit or use ps.</span></div>
   <div class="lz-step"><span class="lz-k">2 · What path</span><span class="lz-t">namei -l /full/path/to/thing</span><span class="lz-d">Prints the mode and owner of EVERY component. The failing one is usually a directory partway up, not the file at the end.</span></div>
@@ -1976,7 +1976,7 @@ sudo chmod o+x /srv/app
 sudo chgrp -R webread /srv/app/config &amp;&amp; sudo usermod -aG webread www-data</code></pre>
 
 <h3>Step 3: reproduce as the right user</h3>
-${slide('lx-04', 26, 'Thử bằng đúng danh tính — rồi đọc câu báo lỗi')}
+${slide('lx-04', 26, 'Test as the right identity, then read the error message')}
 <pre><code>sudo -u www-data cat /srv/app/config/db.yml
 sudo -u www-data test -r /srv/app/config/db.yml &amp;&amp; echo readable || echo NOT readable
 sudo -u postgres psql -c 'select 1'</code></pre>
@@ -1995,7 +1995,7 @@ NOT readable</div>
 </div>
 
 <h3>Three messages, three different problems</h3>
-${slide('lx-04', 27, 'Chỉ-đọc, bất biến, noexec: chmod vô dụng')}
+${slide('lx-04', 27, 'Read-only, immutable, noexec: chmod is useless')}
 <p>Before running any fix, read <em>which</em> of three sentences you got. They come from three different error numbers, and each points somewhere else:</p>
 <table>
 <tr><th>Message</th><th>errno</th><th>What it usually means</th><th>First check</th></tr>
@@ -2100,7 +2100,7 @@ ls: cannot open directory '/srv/app': Permission denied</div>
 <p>The last two lines are the elegant part: <code>751</code> gives <code>www-data</code> only the traverse bit on <code>app</code>. It can reach the one file whose path it is configured with, and it still cannot list what else lives there — the least access that makes the error go away.</p>
 
 <h3>On macOS and Fedora: what is different</h3>
-${slide('lx-04', 28, 'macOS và Fedora khác gì: ACL, dscl, nhãn SELinux')}
+${slide('lx-04', 28, 'How macOS and Fedora differ: ACLs, dscl, SELinux labels')}
 <ul>
 <li><strong>Fedora adds SELinux</strong>, a mandatory layer above the bits (it is <code>Enforcing</code> on <code>linux-nha</code>). The trailing <code>.</code> in <code>ls -l</code> means a label is attached; <code>ls -Z</code> shows it: <code>system_u:object_r:shadow_t:s0 /etc/shadow</code>. A web server may be refused a file with perfect bits because its label is wrong — Chapter 14 covers <code>ausearch</code>/<code>audit2why</code>. On the same machine <code>/etc/shadow</code> is <code>----------</code> (mode 000): only root, which skips the bits, can read it.</li>
 <li><strong>Ubuntu uses AppArmor</strong> instead: profiles per program, denials in <code>dmesg</code>/<code>journalctl -k</code> as <code>apparmor="DENIED"</code> (Step 5).</li>
@@ -2428,8 +2428,8 @@ ${slide('lx-04', 28, 'macOS và Fedora khác gì: ACL, dscl, nhãn SELinux')}
 <li>I can create accounts, add groups with <code>-aG</code>, and write a narrow sudoers rule checked by <code>visudo -c</code>.</li>
 <li>I can tell "Permission denied", "Operation not permitted" and "Read-only file system" apart and test as the failing user.</li>
 </ul>
-${slide('lx-04', 30, 'Bảng tra nhanh Chương 4 (1/2): đọc và đổi quyền')}
-${slide('lx-04', 31, 'Bảng tra nhanh Chương 4 (2/2): người dùng, sudo, chẩn đoán')}
+${slide('lx-04', 30, 'Quick reference: Chapter 4 (1/2): reading and changing permissions')}
+${slide('lx-04', 31, 'Quick reference: Chapter 4 (2/2): users, sudo, diagnosis')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Kiểm tra</span>

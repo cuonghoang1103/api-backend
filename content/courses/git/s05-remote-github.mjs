@@ -155,8 +155,8 @@ git remote show origin                                         <span class="tok-
 <div class="callout ok">A repository can have as many remotes as you like, and they need not be GitHub. A remote can be a GitLab URL, a bare repository on your own server, or even a folder on the same disk — <code>git remote add nha /srv/repos/api.git</code> works. That is what "distributed" means in practice.</div>
 
 <h3>Three kinds of branch</h3>
-${slide('git-05', 3, 'Máy bạn ↔ origin: ba thứ mang tên main')}
-${slide('git-05', 4, 'origin/main không phải bản trực tiếp')}
+${slide('git-05', 3, 'Your machine ↔ origin: three things called main')}
+${slide('git-05', 4, 'origin/main is not live')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">main</span><span class="lz-v">A <strong>local branch</strong>. Yours. You commit on it and it moves.</span></div>
   <div class="lz-layer"><span class="lz-k">origin/main</span><span class="lz-v">A <strong>remote-tracking branch</strong>. Your local record of where <code>main</code> was on the server the last time you talked to it. You cannot commit on it; Git updates it for you.</span></div>
@@ -165,7 +165,7 @@ ${slide('git-05', 4, 'origin/main không phải bản trực tiếp')}
 <div class="callout warn">This is the source of most remote confusion. <code>origin/main</code> is <strong>not live</strong>. It is a cached snapshot that only changes when you run <code>fetch</code>, <code>pull</code> or <code>push</code>. If a colleague pushed five minutes ago, your <code>origin/main</code> still points at yesterday's commit until you fetch — and <code>git log origin/main</code> will confidently show you stale information.</div>
 
 <h3>fetch — download, change nothing</h3>
-${slide('git-05', 5, 'git fetch chỉ dời origin/main')}
+${slide('git-05', 5, 'git fetch only moves origin/main')}
 <pre><code class="language-bash">git fetch origin</code></pre>
 <div class="out">remote: Enumerating objects: 24, done.
 From github.com:cuonghoang1103/api-backend
@@ -180,7 +180,7 @@ git log --oneline origin/main..main     <span class="tok-comment"># what do I ha
 
 <h3>pull — fetch, then integrate</h3>
 ${slide('git-05', 6, 'pull: merge hay rebase')}
-${slide('git-05', 7, 'git 2.51: pull trần từ chối khi hai bên lệch nhau')}
+${slide('git-05', 7, 'git 2.51: a bare pull refuses when the two sides have diverged')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">git fetch</div><div class="lz-d">Download and move origin/main. Safe.</div></div>
   <div class="lz-step"><div class="lz-k">2</div><div class="lz-t">git merge origin/main</div><div class="lz-d">Integrate into your branch. Can conflict, can create a merge commit, changes your working directory.</div></div>
@@ -429,7 +429,7 @@ ${slide('git-05', 8, 'SSH key hay HTTPS + token')}
 Your remote URLs stay exactly as they are. (GitHub Docs, "Using SSH over the HTTPS port", checked 09/2026.)</div>
 
 <h3>Personal access tokens</h3>
-${slide('git-05', 9, 'Token fine-grained và credential helper')}
+${slide('git-05', 9, 'Fine-grained tokens and credential helpers')}
 <p>GitHub offers two kinds. Prefer the newer one:</p>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Fine-grained (recommended)</span><span class="lz-v">Scoped to <strong>specific repositories</strong> with per-permission control (Contents: read/write, Pull requests: read). A leak exposes only what you granted.</span></div>
@@ -460,7 +460,7 @@ git credential reject &lt;&lt;&lt; <span class="tok-string">'protocol=https
 host=github.com'</span></code></pre>
 
 <h3>Debugging authentication</h3>
-${slide('git-05', 10, 'Tạo khoá ed25519 và đọc thông báo lỗi')}
+${slide('git-05', 10, 'Creating an ed25519 key and reading the error messages')}
 <pre><code class="language-bash">ssh -T git@github.com          <span class="tok-comment"># is SSH working at all?</span>
 ssh -vT git@github.com         <span class="tok-comment"># verbose: WHICH key is being offered</span></code></pre>
 <div class="out">Hi cuonghoang1103! You've successfully authenticated, but GitHub does not provide shell access.</div>
@@ -689,7 +689,7 @@ To github.com:cuonghoang1103/api-backend.git
 <p>Read the last line as "on the remote, <code>main</code> moved from <code>7b3e9d1</code> to <code>5f7a9c2</code>". That is literally all a push does: transfer objects, then move a ref.</p>
 
 <h3>-u, and what "upstream" means</h3>
-${slide('git-05', 11, 'push -u nối nhánh với upstream')}
+${slide('git-05', 11, 'push -u links a branch to its upstream')}
 <pre><code class="language-bash">git push -u origin feature/login</code></pre>
 <div class="out">To github.com:cuonghoang1103/api-backend.git
  * [new branch]      feature/login -&gt; feature/login
@@ -707,7 +707,7 @@ git config --global push.autoSetupRemote true    <span class="tok-comment"># do 
 <div class="callout ok">That last setting removes the most common daily papercut: pushing a new branch and being told "fatal: The current branch has no upstream branch". With <code>push.autoSetupRemote</code> on, the first <code>git push</code> creates the remote branch and the link in one go.</div>
 
 <h3>The three refusals, and what each one means</h3>
-${slide('git-05', 12, 'Push bị từ chối: fetch first và non-fast-forward')}
+${slide('git-05', 12, 'Push rejected: fetch first and non-fast-forward')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">! [rejected] … (fetch first)</span><span class="lz-v">The remote has commits you do not. Someone pushed while you were working. <strong>Pull (or fetch + rebase), then push.</strong> Never force.</span></div>
   <div class="lz-layer"><span class="lz-k">! [rejected] … (non-fast-forward)</span><span class="lz-v">Your history diverged — usually you rewrote commits the remote still has. Fix with <code>--force-with-lease</code>, <em>only</em> if that branch is yours (8.2).</span></div>
@@ -729,7 +729,7 @@ hint: the same ref.</div>
 So a plain "fetched but did not integrate" also shows up as non-fast-forward. Check <code>git status</code> before reaching for <code>--force-with-lease</code>: if it says <em>diverged</em> and you never ran rebase or amend, the answer is still <code>git pull --rebase</code>, not a force.</div>
 
 <h3>Pushing to a different name, and deleting</h3>
-${slide('git-05', 13, 'Xoá nhánh trên máy chủ, rồi fetch --prune')}
+${slide('git-05', 13, 'Delete the branch on the server, then fetch --prune')}
 <pre><code class="language-bash">git push origin feature/login                    <span class="tok-comment"># same name on both sides</span>
 git push origin feature/login:review/login       <span class="tok-comment"># local:remote — different names</span>
 git push origin --delete feature/login           <span class="tok-comment"># delete the REMOTE branch</span>
@@ -741,7 +741,7 @@ git branch -d feature/login               <span class="tok-comment"># local</spa
 git fetch --prune                         <span class="tok-comment"># drop the stale origin/feature/login ref</span></code></pre>
 
 <h3>Tags do not travel with commits</h3>
-${slide('git-05', 14, 'Tag không tự đi theo commit')}
+${slide('git-05', 14, 'Tags do not travel with commits')}
 <pre><code class="language-bash">git tag -a v1.5.0 -m <span class="tok-string">"Release 1.5.0"</span>
 git push origin main</code></pre>
 <div class="out">   7b3e9d1..5f7a9c2  main -&gt; main</div>
@@ -941,7 +941,7 @@ git push --dry-run origin main    <span class="tok-comment"># cho xem thứ SẼ
 </div>
 
 <h3>Setting it up</h3>
-${slide('git-05', 15, 'Tam giác upstream — origin — máy bạn')}
+${slide('git-05', 15, 'The triangle: upstream — origin — your machine')}
 <pre><code class="language-bash"><span class="tok-comment"># After clicking Fork on GitHub:</span>
 git clone git@github.com:cuonghoang1103/some-project.git
 cd some-project
@@ -975,7 +975,7 @@ git push -u origin fix/null-author-500</code></pre>
 <p>GitHub then shows a "Compare &amp; pull request" banner on your fork. The pull request goes <em>from</em> <code>cuonghoang1103:fix/null-author-500</code> <em>into</em> <code>original-owner:main</code>.</p>
 
 <h3>Keeping your fork in sync</h3>
-${slide('git-05', 16, 'Đồng bộ fork từ upstream')}
+${slide('git-05', 16, 'Syncing a fork from upstream')}
 <p>A fork does not update itself. A week later, <code>origin/main</code> is a week behind the real project — and branching from it produces a pull request full of conflicts.</p>
 <pre><code class="language-bash">git fetch upstream
 git switch main
@@ -1235,7 +1235,7 @@ ${MOC_6[3]}
 <li>I can set up <code>origin</code> + <code>upstream</code> for a fork and bring a stale fork up to date.</li>
 </ul>
 <p><strong>Questions 11–20</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide('git-05', 17, 'Bảng tra nhanh Chương 5')}
+${slide('git-05', 17, 'Quick reference: Chapter 5')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Kiểm tra</span>

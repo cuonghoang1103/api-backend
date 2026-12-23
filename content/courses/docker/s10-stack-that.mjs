@@ -68,7 +68,7 @@ ${gallery('dk-10', [
 <p class="lead">Nine chapters of pieces; this one assembles them. We are building the shape almost every small production application has — a browser-facing frontend, an API, a database, a cache, and a reverse proxy in front — and doing it with the network split, healthchecks and migration ordering from the previous chapters rather than bolting them on later.</p>
 
 <h3>What we are building</h3>
-${slide('dk-10', 3, 'Bảy dịch vụ, hai mạng — chỉ nginx mở cổng')}
+${slide('dk-10', 3, 'Seven services, two networks; only nginx opens a port')}
 <div class="lz-map">
   <div class="lz-stage">
     <span class="lz-badge">public network</span>
@@ -90,7 +90,7 @@ ${slide('dk-10', 3, 'Bảy dịch vụ, hai mạng — chỉ nginx mở cổng')
 </div>
 
 <h3>Who may talk to whom</h3>
-${slide('dk-10', 4, 'Hai mạng là một chính sách: nginx không phân giải nổi db')}
+${slide('dk-10', 4, 'Two networks are a policy: nginx cannot resolve db')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Browser → nginx</span><span class="v">The only path in. Ports 80 and 443 published on all interfaces; everything else is invisible from outside the host.</span></div>
   <div class="kv"><span class="k">nginx → web, api</span><span class="v">By service name on the public network. <code>/</code> and <code>/_next</code> to <code>web:3000</code>, <code>/api</code> to <code>api:3000</code>.</span></div>
@@ -141,7 +141,7 @@ api ra được Internet</div>
 └── src/                       <span class="tok-comment"># the API source</span></code></pre>
 
 <h3>Four decisions that shape everything else</h3>
-${slide('dk-10', 7, 'Cây thư mục và bốn quyết định')}
+${slide('dk-10', 7, 'The folder tree and four decisions')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Exactly one service publishes ports</span><span class="lz-t">nginx, and nothing else</span><span class="lz-d">Every other service is reachable only over a container network. This removes the entire class of accidents from Lesson 8.2 — there is no database port to forget about, because there never was one.</span></div>
   <div class="lz-step"><span class="lz-k">2 · Migrations are a service, not an entrypoint hack</span><span class="lz-t">a container that runs and exits 0</span><span class="lz-d">With <code>service_completed_successfully</code> the API cannot start against an un-migrated schema, and a failed migration aborts the deploy instead of producing a half-working app.</span></div>
@@ -150,7 +150,7 @@ ${slide('dk-10', 7, 'Cây thư mục và bốn quyết định')}
 </div>
 
 <h3>The skeleton, before we fill it in</h3>
-${slide('dk-10', 5, 'compose.yaml đọc như một bản vẽ: mạng trước, dịch vụ sau')}
+${slide('dk-10', 5, 'Read compose.yaml like a blueprint: networks first, services after')}
 <pre><code class="language-bash">name: blog
 
 services:
@@ -174,7 +174,7 @@ volumes:
 <div class="callout ok"><strong>Read the <code>networks</code> lines as an access-control policy, because that is what they are.</strong> <code>api</code> appears on both lists and is the only service that does; that single fact is what lets a request cross from the outside world to the database, and nothing else can make that crossing. Deciding this <em>before</em> writing the services is much easier than retrofitting it — and it is the part of a compose file that a reviewer should read first.</div>
 
 <h3>Run it step by step: bring the stack up and watch who waits for whom</h3>
-${slide('dk-10', 6, 'depends_on + healthcheck = thứ tự khởi động có điều kiện, số đo thật')}
+${slide('dk-10', 6, 'depends_on + healthcheck = a conditional startup order, with real numbers')}
 <p>A <code>depends_on</code> with a <code>condition</code> turns compose from "start everything at once" into a graph that it walks: start what depends on nothing, wait until each condition is met, then start the next layer. You cannot see that graph in the YAML. You can see it in the timestamps Docker records for every container — so bring the real stack up and read them.</p>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Step 1 · start</span><span class="lz-t">docker compose up -d</span><span class="lz-d">Compose creates the two networks and the named volumes first, then starts the services that depend on nothing: <code>db</code> and <code>cache</code>.</span></div>
@@ -599,7 +599,7 @@ api: ra được Internet</div>
 <p class="lead">These two services carry everything that matters and are the two you least want to get wrong. Both are simple to declare and both have a handful of behaviours — one-time initialisation, persistence modes, memory policy — that are invisible until the day they surprise you.</p>
 
 <h3>PostgreSQL, completely</h3>
-${slide('dk-10', 8, 'Dịch vụ db: mỗi dòng trả lời một câu hỏi')}
+${slide('dk-10', 8, 'The db service: each line answers a question')}
 <pre><code class="language-bash">  db:
     image: postgres:16.4-alpine
     environment:
@@ -636,7 +636,7 @@ ${slide('dk-10', 8, 'Dịch vụ db: mỗi dòng trả lời một câu hỏi')}
 </div>
 
 <h3>The initialisation directory runs exactly once</h3>
-${slide('dk-10', 9, 'initdb.d chạy đúng một lần — lúc thư mục dữ liệu còn rỗng')}
+${slide('dk-10', 9, 'initdb.d runs exactly once, while the data folder is still empty')}
 <pre><code class="language-bash"><span class="tok-comment"># ops/postgres-init/01-extensions.sql</span>
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS pg_trgm;          <span class="tok-comment"># trigram search</span>
@@ -665,7 +665,7 @@ docker compose logs db --no-log-prefix --since 20s | grep -E 'Skipping|starting'
 2026-09-24 02:19:20.518 +07 [1] LOG:  starting PostgreSQL 16.4 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 13.2.1_git20240309) 13.2.1 20240309, 64-bit</div>
 
 <h3>Run it step by step: change the password the wrong way, then the right way</h3>
-${slide('dk-10', 10, 'Đổi POSTGRES_PASSWORD trong .env: DB phớt lờ, migrate chết, site 502')}
+${slide('dk-10', 10, 'Change POSTGRES_PASSWORD in .env: the DB ignores it, migrate dies, the site gives 502')}
 <p>The callout above says <code>POSTGRES_PASSWORD</code> is read once. Here is what that looks like on the real seven-service stack when someone changes it in <code>.env</code> — say, because the old password was accidentally committed to GitHub. <code>.env</code> holds both <code>POSTGRES_PASSWORD</code> (read by the database image) and <code>DATABASE_URL</code> (read by the API, worker and migration), and both were changed together, as you would.</p>
 <pre><code class="language-bash">sed -i '' 's/dk10-mat-khau-thu/dk10-mat-khau-MOI/g' .env     <span class="tok-comment"># Linux: sed -i 's/…/…/g' .env</span>
 docker compose up -d
@@ -709,7 +709,7 @@ curl -s -o /dev/null -w '%{http_code}\\n' localhost:18100/api/v1/posts</code></p
 </table>
 
 <h3>Redis, with the two decisions that matter</h3>
-${slide('dk-10', 11, 'Redis: lưu lâu dài + maxmemory')}
+${slide('dk-10', 11, 'Redis: persistence + maxmemory')}
 <pre><code>  cache:
     image: redis:7.4-alpine
     command:
@@ -765,7 +765,7 @@ REDIS_URL=redis://cache:6379</code></pre>
 <div class="callout"><strong><code>connection_limit</code> is not optional advice on a small server.</strong> Prisma opens a pool per process; with an API, a worker and a migration container all connecting, three pools of the default size can exhaust <code>max_connections=100</code> on their own — and then every request fails with "too many clients". Set it explicitly, and set it low: <code>10</code> per service is generous for a small application, and leaves headroom for <code>psql</code> when you need to look at something. This works for the Prisma 5.22 used here and for Prisma 6. <strong>Prisma 7 ignores <code>connection_limit</code> in the URL</strong>: there you write <code>max: 10</code> on the driver adapter.</div>
 
 <h3>Upgrading a major version</h3>
-${slide('dk-10', 12, 'Nâng 16 → 17: đổ ra, đổ lại')}
+${slide('dk-10', 12, 'Upgrading 16 → 17: dump it out, load it back')}
 <pre><code class="language-bash"><span class="tok-comment"># Postgres does NOT migrate a data directory across major versions. Dump, upgrade, restore.</span>
 docker compose exec -T db pg_dumpall -U blog &gt; dump-before-17.sql
 docker compose down
@@ -1168,7 +1168,7 @@ ket noi OK</div>
 <p class="lead">One image, three roles. The API serves HTTP, the worker processes jobs, and the migration container runs once and exits — all from the same build, differing only in <code>command</code>. That is not a saving of disk space; it is a guarantee that the worker cannot be running last week's code.</p>
 
 <h3>Dockerfile.backend</h3>
-${slide('dk-10', 13, 'Dockerfile.backend: ba tầng, chỉ tầng cuối được ship')}
+${slide('dk-10', 13, 'Dockerfile.backend: three stages, only the last one ships')}
 <pre><code class="language-bash"><span class="tok-comment"># syntax=docker/dockerfile:1</span>
 FROM node:22.11-alpine AS deps
 WORKDIR /app
@@ -1228,7 +1228,7 @@ generator client {
 client loads</div></div>
 
 <h3>Run it step by step: build the image and look inside before you trust it</h3>
-${slide('dk-10', 15, 'Engine Prisma phải khớp libc VÀ kiến trúc của ảnh chạy')}
+${slide('dk-10', 15, 'The Prisma engine must match the libc AND the architecture of the runtime image')}
 <p>The course built exactly this Dockerfile for a small Express + Prisma 5.22 API (TypeScript, one <code>Post</code> and one <code>Job</code> model) on a Mac M1. Four commands tell you whether the image is what you think it is — run them after every change to the Dockerfile, not after the deploy fails.</p>
 <pre><code class="language-bash">docker compose build api
 docker images dk10-api
@@ -1269,7 +1269,7 @@ Add "linux-musl-arm64-openssl-3.0.x" to &#96;binaryTargets&#96; in the "schema.p
   <div class="lz-layer"><span class="lz-lname">seed · npx prisma db seed</span><span class="lz-lnote">Same image, behind a profile. Never runs on a production deploy; invoked deliberately with <code>compose run --rm seed</code>.</span></div>
 </div>
 <h3>Three services from one image</h3>
-${slide('dk-10', 14, 'Một ảnh, bốn vai — khác nhau đúng một dòng command')}
+${slide('dk-10', 14, 'One image, four roles, one command line apart')}
 <pre><code class="language-bash">  api:
     image: ghcr.io/me/api:&#36;{TAG:-latest}
     build: { context: ., dockerfile: Dockerfile.backend, target: production }
@@ -1328,7 +1328,7 @@ ${slide('dk-10', 14, 'Một ảnh, bốn vai — khác nhau đúng một dòng c
 <div class="callout ok"><strong>That ordering is the whole point of the chapter's third decision.</strong> The database becomes healthy, the migration runs to completion and exits 0, and only then do the API and worker start — against a schema they can rely on. If <code>prisma migrate deploy</code> exits non-zero, compose stops and reports it; nothing starts against a half-migrated database.</div>
 
 <h3>When the migration fails: what the gate protects, and what it does not</h3>
-${slide('dk-10', 16, 'Migration hỏng: cổng chặn giữ schema, KHÔNG giữ site')}
+${slide('dk-10', 16, 'A failed migration: the gate protects the schema, NOT the site')}
 <p>The callout above is true, and it is easy to read more into it than it says. The course broke the migration on purpose (Lesson 10.2 showed the same shape with a wrong password) and watched what <code>docker compose up -d</code> did. Compose works in two phases: first it <em>recreates</em> every container whose image or configuration changed — which removes the old container — and only then starts them in dependency order. So when <code>migrate</code> exits non-zero:</p>
 <ul>
 <li>the new <code>api</code> is never started (<code>Created</code>): nothing runs against a half-migrated schema — the promise holds;</li>
@@ -1356,7 +1356,7 @@ api: 200</div>
 <p><code>000</code> is curl's way of saying "no HTTP answer at all" — nothing listens on the port any more. After the same failure through <code>run --rm migrate</code>, the running API was never touched and still answered <code>200</code>. (psql exits with code 3 when a script stops on an error under <code>ON_ERROR_STOP=1</code>; Prisma exits with 1.)</p>
 
 <h3>P3018, then P3009: a failed Prisma migration blocks every later deploy</h3>
-${slide('dk-10', 17, 'P3018 rồi P3009: một migration hỏng chặn mọi lần deploy sau')}
+${slide('dk-10', 17, 'P3018 then P3009: one failed migration blocks every later deploy')}
 <p>With Prisma there is a second consequence. <code>prisma migrate deploy</code> records every migration it starts in a table called <code>_prisma_migrations</code>. When one fails, the row stays there with no finish time, and from then on Prisma refuses to apply anything. On the course's stack, with a migration that adds <code>"slug" TEXT NOT NULL</code> to a table with three rows:</p>
 <pre><code class="language-bash">TAG=1.0.1 docker compose run --rm migrate          <span class="tok-comment"># lần 1</span>
 TAG=1.0.1 docker compose run --rm migrate          <span class="tok-comment"># lần 2, không sửa gì</span>
@@ -1401,7 +1401,7 @@ app.get('/health', async (_req, res) =&gt; {
 <p>Two design points. The image has no <code>curl</code> and does not need one — <code>node -e</code> is already there. And the endpoint touches Postgres and Redis, so an <code>(unhealthy)</code> status means "this instance cannot serve requests", not merely "the process is alive". A health endpoint that returns 200 unconditionally tells you nothing you did not already know from the container being up.</p>
 
 <h3>Seeds, behind a profile</h3>
-${slide('dk-10', 18, 'Seed sau profile — và cái bẫy tsx đã bị prune')}
+${slide('dk-10', 18, 'Seeding behind a profile, and the trap of a pruned tsx')}
 <pre><code class="language-bash">  seed:
     image: ghcr.io/me/api:&#36;{TAG:-latest}
     command: ["npx", "prisma", "db", "seed"]
@@ -1909,7 +1909,7 @@ api: 200</div>
 <p class="lead">A Next.js container is where two Docker ideas collide with a framework that has strong opinions about both: what happens at build time versus run time, and what "the API URL" means when the same code runs on a server and in a browser. Get those two right and the rest is an ordinary multi-stage build.</p>
 
 <h3>The standalone build</h3>
-${slide('dk-10', 19, 'frontend/Dockerfile: standalone chỉ cần chép ba thứ')}
+${slide('dk-10', 19, 'frontend/Dockerfile: standalone needs only three things copied')}
 <pre><code class="language-javascript"><span class="tok-comment">// next.config.js</span>
 module.exports = {
   output: 'standalone',              <span class="tok-comment">// trace exactly the files needed to run</span>
@@ -1954,7 +1954,7 @@ web-full:1.4.2	1.31GB</div>
 </div>
 
 <h3>Run it step by step: build the frontend and measure what standalone saves</h3>
-${slide('dk-10', 20, 'standalone: cùng trang web, ảnh nhỏ đi hơn ba lần')}
+${slide('dk-10', 20, 'standalone: the same website, an image more than three times smaller')}
 <p>The course built this exact Dockerfile for a small Next.js 15.5 app (one server-rendered page that fetches posts from the API, one client component, one logo in <code>public/</code>). To compare with a non-standalone image, the <code>build</code> stage itself was tagged — that is everything <code>next build</code> needs, the same thing a one-stage Dockerfile would ship.</p>
 <pre><code class="language-bash">docker compose build web                                      <span class="tok-comment"># ~1 phút trên Mac M1</span>
 docker build --target build -t dk10-web-full:1.0.2 ./frontend
@@ -1972,7 +1972,7 @@ dk10-web:1.0.2        362bb21e989f        318MB         78.2MB   U
 <p>Two things the build taught along the way. First, <code>COPY --from=build /app/public ./public</code> fails the whole build if the project has no <code>public/</code> folder — <code>"/app/public": not found</code> — so keep one, even empty. Second, the build stage does all the heavy work: <code>next build</code> is the step that runs out of memory on a small server, which is why this chapter builds the backend and the frontend one after the other.</p>
 
 <h3>The NEXT_PUBLIC trap</h3>
-${slide('dk-10', 21, 'NEXT_PUBLIC_* nướng vào JS lúc build — env lúc chạy vô ích')}
+${slide('dk-10', 21, 'NEXT_PUBLIC_* is baked into the JS at build time; runtime env is useless')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Server-side variables</span><span class="lz-t">read at RUN time, from the container's environment</span><span class="lz-d">Anything used only in <code>getServerSideProps</code>, a route handler, or a server component. Change it and restart the container — no rebuild.</span></div>
   <div class="lz-step"><span class="lz-k">NEXT_PUBLIC_* variables</span><span class="lz-t">substituted into the JS bundle at BUILD time</span><span class="lz-d">They become string literals in the files the browser downloads. Setting one in <code>environment:</code> has no effect whatsoever — the value was fixed when <code>npm run build</code> ran.</span></div>
@@ -1996,7 +1996,7 @@ docker run --rm -e NEXT_PUBLIC_SITE_URL=https://khac.example dk10-web:1.0.2 \\
 <div class="callout warn"><strong>This is also a security rule, not just an operational one.</strong> Because <code>NEXT_PUBLIC_*</code> values are literally shipped to every visitor's browser, a third-party API key with that prefix is a published secret. This project learned it the hard way: a GIF picker called GIPHY directly from the client with <code>NEXT_PUBLIC_GIPHY_API_KEY</code>, the variable was missing at build time, the client silently fell back to GIPHY's revoked public beta key, and the feature returned 403 for everyone. The fix was a small authenticated backend proxy — the key stays server-side as runtime env, responses get cached, and rotating it is a container restart rather than a rebuild.</div>
 
 <h3>Two URLs for the same API</h3>
-${slide('dk-10', 22, 'SSR gọi api:3000, trình duyệt gọi /api — hai URL, một API')}
+${slide('dk-10', 22, 'SSR calls api:3000, the browser calls /api: two URLs, one API')}
 <pre><code class="language-javascript"><span class="tok-comment">// lib/api.ts — the same file runs in both places</span>
 const BASE = typeof window === 'undefined'
   ? process.env.INTERNAL_API_URL       <span class="tok-comment">// http://api:3000  — container network</span>
@@ -2037,7 +2037,7 @@ logo-2f8c91.svg</div>
 <div class="callout"><strong>Update for Next.js 15 (09/2026).</strong> The <code>apk add vips-dev</code> and <code>NEXT_SHARP_PATH</code> lines above come from older Next versions, where production image optimisation needed <code>sharp</code> installed by hand. In Next 15, <code>sharp</code> is installed with Next and traced into the standalone output: the course's image contains <code>node_modules/sharp</code> plus prebuilt <code>@img/sharp-linuxmusl-arm64</code>, and <code>docker compose exec web node -e "const s=require('sharp'); console.log('sharp', s.versions.sharp, 'libvips', s.versions.vips)"</code> printed <code>sharp 0.35.4 libvips 8.18.6</code> with no extra packages. Check your own version the same way before adding system libraries.</div>
 
 <h3>HOSTNAME, precisely: why Next "starts fine" and still cannot be reached</h3>
-${slide('dk-10', 23, 'HOSTNAME: Docker tự đặt nó = ID container, Next nghe theo nó')}
+${slide('dk-10', 23, 'HOSTNAME: Docker sets it to the container ID, and Next obeys it')}
 <p>The standalone server decides where to listen with one line, and Docker quietly fills in the variable it reads. Measured:</p>
 <pre><code class="language-bash">docker run --rm alpine printenv HOSTNAME                       <span class="tok-comment"># ảnh KHÔNG khai HOSTNAME</span>
 docker run --rm dk10-web:1.0.2 grep -n HOSTNAME server.js
@@ -2396,7 +2396,7 @@ export default function Home() { return &lt;p&gt;site: {process.env.NEXT_PUBLIC_
 <p class="lead">The last service, and then the assembled result. nginx does four jobs here: it terminates TLS, routes <code>/api</code> to the backend and everything else to Next.js, serves static assets with long cache headers, and is the only container with a published port.</p>
 
 <h3>The proxy configuration</h3>
-${slide('dk-10', 24, 'ops/nginx.conf: từng dòng làm một việc')}
+${slide('dk-10', 24, 'ops/nginx.conf: each line does one job')}
 <pre><code class="language-bash"><span class="tok-comment"># ops/nginx.conf</span>
 upstream web { server web:3000; keepalive 32; }
 upstream api { server api:3000; keepalive 32; }
@@ -2463,7 +2463,7 @@ server {
 <div class="callout warn"><strong>The trailing slash in <code>proxy_pass</code> changes the path.</strong> <code>proxy_pass http://api;</code> passes <code>/api/v1/posts</code> through unchanged; <code>proxy_pass http://api/;</code> strips the <code>/api/</code> prefix and sends <code>/v1/posts</code>. Both are legitimate, and picking the wrong one gives you a 404 from a backend that is working perfectly. Decide once, then verify with <code>curl -s -o /dev/null -w "%{http_code}"</code> against a route you know exists.</div>
 
 <h3>Run it step by step: break the path with one slash, and edit the config safely</h3>
-${slide('dk-10', 25, 'Dấu / cuối proxy_pass cắt mất /api — backend khoẻ vẫn 404')}
+${slide('dk-10', 25, 'The trailing / of proxy_pass cuts off /api: a healthy backend still gives 404')}
 <p>On the course's stack the proxy block is the one above (plain HTTP on port 80, published on <code>127.0.0.1:18100</code>). Add the slash, check, reload, call a route that exists:</p>
 <pre><code class="language-bash">sed 's#proxy_pass http://api;#proxy_pass http://api/;#' nginx.conf.goc &gt; ops/nginx.conf   <span class="tok-comment"># ghi ĐÈ tại chỗ</span>
 docker compose exec nginx nginx -t
@@ -2480,7 +2480,7 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful
 <p>Notice <em>how</em> the file was changed: <code>… &gt; ops/nginx.conf</code> writes into the existing file. That is not a style choice.</p>
 
 <h3>Why <code>sed -i</code> on a bind-mounted config file does nothing (Linux) or breaks it (Mac)</h3>
-${slide('dk-10', 26, 'sed -i + bind mount một file: Linux đọc bản CŨ, Mac mất file')}
+${slide('dk-10', 26, 'sed -i + a single-file bind mount: Linux reads the OLD file, the Mac loses it')}
 <p>The compose file mounts a single file: <code>./ops/nginx.conf:/etc/nginx/conf.d/default.conf:ro</code>. Docker binds that file by its <em>inode</em> — the file's identity on disk — when the container starts, not by its path. <code>sed -i</code>, <code>mv</code>, <code>rsync</code> and many editors save by writing a new file and renaming it over the old one, which gives the path a new inode. Measured on both machines:</p>
 <pre><code class="language-bash"><span class="tok-comment"># máy Linux nhà (Engine 29.6): nginx gắn a.conf, rồi sửa bằng sed -i</span>
 ls -i a.conf; sed -i s/ban-cu/ban-moi/ a.conf; ls -i a.conf
@@ -2550,7 +2550,7 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful
   <div class="lz-step"><span class="lz-k">4 · api → db:5432, cache:6379</span><span class="lz-t">the private, internal network</span><span class="lz-d">No published ports, no route to the internet, and no interface that nginx or web can see. The request has crossed three boundaries and only <code>api</code> could make the last one.</span></div>
 </div>
 <h3>One request, three boundaries — what the headers really do</h3>
-${slide('dk-10', 27, 'Một request qua ba ranh giới — header nào đi theo')}
+${slide('dk-10', 27, 'One request across three boundaries, and which headers go along')}
 <p>The course's API has a small <code>/api/v1/whoami</code> route that echoes <code>req.ip</code>, <code>req.protocol</code> and the <code>X-Forwarded-For</code> header it received, with <code>app.set('trust proxy', 1)</code>. Three measurements through nginx:</p>
 <pre><code class="language-bash">curl -s -H 'X-Forwarded-For: 1.2.3.4' localhost:18100/api/v1/whoami
 head -c 30000000 /dev/zero | curl -s -o /dev/null -w 'POST 30MB: %{http_code}\\n' --data-binary @- localhost:18100/api/v1/jobs
@@ -2611,7 +2611,7 @@ volumes:
 <p>Written inline to fit on a page; in the repository each service is the full block from Lessons 10.2 to 10.4, with healthchecks, environment and tuning. What matters is the shape: seven services, two networks, three volumes, exactly one service publishing ports, and a migration gate the API cannot start without.</p>
 
 <h3>A deploy, end to end</h3>
-${slide('dk-10', 28, 'Deploy: build → migrate riêng → up → smoke test')}
+${slide('dk-10', 28, 'Deploy: build → a separate migrate → up → smoke test')}
 <pre><code class="language-bash"><span class="tok-comment"># On the build machine — tag by commit, never :latest on a server</span>
 export TAG=$(git rev-parse --short HEAD)
 docker compose -f compose.yaml -f compose.prod.yaml build
@@ -3128,7 +3128,7 @@ ban-moi-2</div>
 <li>I can prove where a <code>NEXT_PUBLIC_*</code> value lives, and why a Next container needs <code>HOSTNAME=0.0.0.0</code>.</li>
 <li>I can change an nginx config on a running stack without the trailing-slash and bind-mount traps, and finish a deploy with a smoke test.</li>
 </ul>
-${slide('dk-10', 31, 'Bảng tra nhanh Chương 10')}
+${slide('dk-10', 31, 'Quick reference: Chapter 10')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Trắc nghiệm</span>

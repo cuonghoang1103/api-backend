@@ -61,7 +61,7 @@ ${gallery('dv-12', [[1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Tên miền �
 <p>Before DNS, every computer on the ARPANET resolved names from a single file, <code>HOSTS.TXT</code>, which the Network Information Center at SRI maintained by hand — Elizabeth Feinler's team ran that Host Naming Registry from 1972 to 1989 — and which every site downloaded periodically. It did not scale: one file, one editor, every change copied to every machine. Paul Mockapetris designed the Domain Name System in 1983 (RFC 882 and 883, November 1983), and RFC 1034 and 1035 replaced those in November 1987. Those two RFCs are still the core of what your VPS uses today. The old idea never disappeared either: <code>/etc/hosts</code> on every Linux, macOS and Windows machine is the direct descendant of <code>HOSTS.TXT</code>, and, as the end of this lesson shows, it still wins over DNS.</p>
 
 <h3>Three parties, not one</h3>
-${slide('dv-12', 3, 'Tên miền đi qua ba bên: registrar, nhà DNS, VPS — số liệu thật của cuongthai.com')}
+${slide('dv-12', 3, 'A domain goes through three parties: registrar, DNS provider, VPS; real data from cuongthai.com')}
 <p>"I bought a domain" hides three different roles, often at three different companies. Reading the public records of the domain this course runs on (read-only, 29/09/2026):</p>
 <div class="out">$ dig cuongthai.com NS +noall +answer
 cuongthai.com.  1200  IN  NS  kyrie.ns.cloudflare.com.
@@ -93,7 +93,7 @@ last update of RDAP database 2026-09-29T07:26:13Z</div>
 </ul>
 
 <h3>The seven record types you will actually type</h3>
-${slide('dv-12', 4, 'Bảy loại bản ghi, ví dụ đọc từ tên miền thật')}
+${slide('dv-12', 4, 'Seven record types, with examples read from real domains')}
 <div class="out">$ dig cuongthai.com MX +noall +answer
 cuongthai.com.  1200  IN  MX  10 cuongthai.com.
 cuongthai.com.  1200  IN  MX  20 fwd2.porkbun.com.
@@ -120,7 +120,7 @@ media.cuongthai.com.  240  IN  A  104.21.90.200</div>
 <p>And no CAA record, which means every public CA is allowed to issue for the name. Adding <code>0 issue "letsencrypt.org"</code> costs nothing and turns a mis-issuance by any other CA into a refusal.</p>
 
 <h3>Reading DNS with <code>dig</code></h3>
-${slide('dv-12', 5, 'dig: hỏi DNS và đọc từng cột')}
+${slide('dv-12', 5, 'dig: asking DNS and reading each column')}
 <div class="out">$ dig example.com +noall +answer
 example.com.  48  IN  A  172.66.147.243
 example.com.  48  IN  A  104.20.23.154</div>
@@ -153,7 +153,7 @@ $ dig +trace example.com
 <p><strong>On Windows and macOS.</strong> macOS ships <code>dig</code>. Windows does not; in PowerShell use <code>Resolve-DnsName example.com -Type A</code> (add <code>-Server 1.1.1.1</code> to pick a server), or install the BIND tools, or run <code>dig</code> inside WSL. <code>nslookup</code> exists everywhere but hides the TTL unless asked, which is exactly the column you need here.</p>
 
 <h3>TTL and caching, measured: why a changed IP "has not taken effect"</h3>
-${slide('dv-12', 6, 'TTL đếm ngược: máy có thẩm quyền đổi ngay, resolver giữ IP cũ tới hết TTL')}
+${slide('dv-12', 6, 'TTL counts down: the authoritative server changes at once, a resolver keeps the old IP until the TTL ends')}
 <p>To watch caching happen rather than guess at it, the lab has two DNS servers of its own: <code>dv12-dns</code> running bind9 as the <strong>authoritative</strong> server for <code>vidu.test</code> (the one the owner edits), and <code>dv12-res</code> running unbound as a <strong>caching resolver</strong> — the role 1.1.1.1, 8.8.8.8 or your ISP plays. The zone:</p>
 <pre><code>$TTL 60
 @   IN SOA ns1.vidu.test. admin.vidu.test. ( 2026092901 3600 600 86400 30 )
@@ -202,7 +202,7 @@ api : status: NOERROR</div>
 <p><strong>Try it step by step on the lab.</strong> (1) Run bind9 with the zone above and unbound with a <code>stub-zone</code> pointing at it. (2) <code>dig @resolver vidu.test +noall +answer</code> and note the TTL. (3) Edit the zone, raise the serial, reload bind (<code>kill -HUP</code> or <code>rndc reload</code>). (4) Ask both servers every ten seconds and write down the moment the resolver switches. If the zone file is bind-mounted into a container, write it in place (<code>cat new &gt; db.vidu.test</code>): <code>sed -i</code> replaces the inode and the container keeps reading the old file — the same trap as nginx.conf in Chapter 13.</p>
 
 <h3>Orange or grey: whether your server's real IP is public</h3>
-${slide('dv-12', 7, 'Cloudflare cam hay xám: cuongthai.com lộ IP thật, media.cuongthai.com thì không')}
+${slide('dv-12', 7, 'Cloudflare orange or grey: cuongthai.com shows its real IP, media.cuongthai.com does not')}
 <p>Cloudflare, as a DNS host, lets you mark A, AAAA and CNAME records as "proxied" (the orange cloud) or "DNS only" (grey). Its documentation is direct: a query for a proxied record is answered with Cloudflare anycast IP addresses, a DNS-only record with the actual origin IP; only A, AAAA and CNAME can be proxied (MX and TXT are always DNS-only); and proxied records have a TTL of "Auto", 300 seconds, which cannot be edited. The two names above show both:</p>
 <ul>
 <li><code>cuongthai.com</code> answers <code>160.187.1.208</code> with the TTL the owner set (1200) — grey. The VPS certificate, the VPS firewall and the VPS bandwidth face the whole Internet directly.</li>
@@ -219,7 +219,7 @@ ${slide('dv-12', 7, 'Cloudflare cam hay xám: cuongthai.com lộ IP thật, medi
 <div class="callout warn"><strong>Turning the cloud orange does not hide an IP that is already known.</strong> Old A records live on in public DNS history services; <code>MX cuongthai.com</code> points mail at the same machine; and the VPS still accepts connections from anyone who types the IP. Hiding the origin means also restricting ports 80/443 to Cloudflare's published address ranges. And never pick the SSL mode "Flexible": it serves HTTPS to the browser and plain HTTP from Cloudflare to your server, so the second half travels unencrypted.</div>
 
 <h3><code>/etc/hosts</code> still wins, and Docker has a DNS of its own</h3>
-${slide('dv-12', 8, '/etc/hosts thắng DNS; container có DNS nhúng 127.0.0.11')}
+${slide('dv-12', 8, '/etc/hosts beats DNS; containers have the embedded DNS 127.0.0.11')}
 <div class="out">$ grep -v "^#" /etc/resolv.conf | grep .
 nameserver 127.0.0.11
 options ndots:0
@@ -533,7 +533,7 @@ sed: cannot rename /etc/sedk9TLIa: Device or resource busy</div>
 <p>Until the mid-2010s a certificate was something you bought, installed by hand, and renewed by hand a year or two later — which is why so many small sites stayed on plain HTTP. Let's Encrypt was announced on 18 November 2014, issued its first certificate on 14 September 2015, opened a public beta on 3 December 2015 and left beta on 12 April 2016; it passed one billion certificates on 27 February 2020. The idea that changed things was not the free price but the protocol: ACME (Automatic Certificate Management Environment), standardised as RFC 8555 in March 2019, lets a program prove control of a name and get a certificate with no human involved. HSTS (RFC 6797, 2012) made "always HTTPS" something a site can demand of browsers. The consequence for you: certificates are short-lived and renewed by software — and that software is now a part of your deployment that can fail.</p>
 
 <h3>Why the app does not listen on 443 itself</h3>
-${slide('dv-12', 9, 'App không nghe thẳng 443: nginx đứng trước, giữ chứng chỉ và đường ACME')}
+${slide('dv-12', 9, 'The app does not listen on 443: nginx stands in front, holding the certificate and the ACME path')}
 <p>Your Express or Next.js app can serve HTTPS. On a VPS it almost never should:</p>
 <table>
 <tr><th>Reason</th><th>What goes wrong otherwise</th></tr>
@@ -545,7 +545,7 @@ ${slide('dv-12', 9, 'App không nghe thẳng 443: nginx đứng trước, giữ 
 <p>So nginx (or Caddy) terminates TLS — decrypts it — on 80/443, and forwards plain HTTP to the app on <code>127.0.0.1:3000</code>, which nobody outside can reach (Lesson 12.3 checks that). The syntax of <code>server</code>, <code>location</code>, <code>proxy_pass</code>, the certificate chain and cipher choices is in the Nginx course (<code>/courses/nginx</code>) (Chapters 3 and 6); this lesson does not repeat it.</p>
 
 <h3>ACME, step by step</h3>
-${slide('dv-12', 10, 'ACME HTTP-01: certbot, CA và nginx nói gì với nhau')}
+${slide('dv-12', 10, 'ACME HTTP-01: what certbot, the CA and nginx say to each other')}
 <ol>
 <li><strong>Account.</strong> The client (certbot, Caddy, acme.sh…) creates a key pair and registers it with the CA. Every later request is signed with that key.</li>
 <li><strong>Order.</strong> "I want a certificate for <code>vidu.test</code> and <code>www.vidu.test</code>." The CA answers with one <em>authorization</em> per name, each offering challenges.</li>
@@ -574,7 +574,7 @@ docker run -d --name dv12-vps --network dv12-net \\
 <p>Pebble's own HTTPS certificate is valid for <code>pebble</code> and <code>localhost</code>, not for the container name. Adding the network alias <code>pebble</code> and pointing certbot at <code>https://pebble:14000/dir</code> fixed it, together with <code>REQUESTS_CA_BUNDLE=/usr/local/share/pebble-minica.pem</code> so certbot's Python HTTP client trusts Pebble's API certificate. Neither line exists against the real Let's Encrypt.</p>
 
 <h3>Getting the certificate, measured</h3>
-${slide('dv-12', 11, 'certbot certonly --webroot: lỗi khi cổng 80 tắt, thành công khi nginx chạy')}
+${slide('dv-12', 11, 'certbot certonly --webroot: it fails when port 80 is off, and works when nginx is running')}
 <pre><code class="language-bash">sudo certbot certonly --webroot -w /var/www/html \\
   -d vidu.test -d www.vidu.test \\
   --server https://pebble:14000/dir \\
@@ -616,7 +616,7 @@ real	0m3.690s</div>
 </div>
 
 <h3>HTTP-01 or DNS-01</h3>
-${slide('dv-12', 12, 'HTTP-01 hay DNS-01: wildcard chỉ đi được DNS-01, hai TXT cùng tên')}
+${slide('dv-12', 12, 'HTTP-01 or DNS-01: wildcards need DNS-01, with two TXT records of the same name')}
 <table>
 <tr><th></th><th>HTTP-01</th><th>DNS-01</th><th>TLS-ALPN-01</th></tr>
 <tr><td>The CA checks</td><td>a file at <code>http://name/.well-known/acme-challenge/…</code>, port 80 only (redirects allowed only to 80/443)</td><td>a TXT record at <code>_acme-challenge.name</code></td><td>a special certificate offered on port 443</td></tr>
@@ -653,7 +653,7 @@ updating zone 'vidu.test/IN': deleting an RR at _acme-challenge.vidu.test TXT</d
 <div class="callout warn"><strong>An API key on the web server is the price of DNS-01.</strong> Let's Encrypt's own documentation warns that putting full DNS API credentials on your web server increases the damage if it is hacked: whoever reads that key can repoint your whole domain. Use a token limited to one zone and to DNS edits, or delegate only <code>_acme-challenge</code> with a CNAME to a zone that exists for nothing else.</div>
 
 <h3>Wiring it into nginx</h3>
-${slide('dv-12', 13, 'nginx HTTPS: cổng 80 chỉ còn đường ACME và chuyển hướng')}
+${slide('dv-12', 13, 'nginx with HTTPS: port 80 only keeps the ACME path and the redirect')}
 <pre><code class="language-nginx">server {
     listen 80;
     server_name vidu.test www.vidu.test;
@@ -682,7 +682,7 @@ strict-transport-security: max-age=300</div>
 <p>One line in the first version did not survive <code>nginx -t</code>: <code>http2 on;</code>. That directive exists from nginx 1.25.1; Ubuntu 24.04 ships 1.24.0, which answers <code>unknown directive "http2"</code> and keeps its previous configuration. On 1.24 the form is <code>listen 443 ssl http2;</code>. Copying config from a newer tutorial onto an older distribution package is a common source of "deploy succeeded, nothing changed".</p>
 
 <h3>Renewed on disk, still old on the wire</h3>
-${slide('dv-12', 14, 'Gia hạn xong: tệp mới trên đĩa, nginx vẫn đưa số seri cũ tới khi reload')}
+${slide('dv-12', 14, 'After renewal: a new file on disk, and nginx still serves the old serial number until a reload')}
 <p>The measurement that justifies this lesson: force a renewal, then compare the certificate's serial number on disk with the one nginx actually presents to clients.</p>
 <div class="out">$ sudo certbot renew --force-renewal --no-random-sleep-on-renew
 Renewing an existing certificate for vidu.test and www.vidu.test
@@ -709,7 +709,7 @@ sau    : serial=618F45BE66DFA322</div>
 <div class="pitfall co-tieu-de"><strong>Trap — "renewal is automatic" checked by reading files.</strong> <code>certbot certificates</code>, <code>ls -l live/</code> and the timer's success all describe the disk. Users see what nginx loaded, possibly weeks ago. The only check that means anything is the serial or expiry read from the wire with <code>openssl s_client</code> — and from a machine other than the server, so DNS, firewall and CDN are in the path. Chapter 9 turns that into an alert with <code>-checkend</code>.</div>
 
 <h3>The timer, and two surprises when running it by hand</h3>
-${slide('dv-12', 15, 'certbot.timer, tệp renewal, --dry-run đi staging, chờ ngẫu nhiên khi không có TTY')}
+${slide('dv-12', 15, 'certbot.timer, the renewal file, --dry-run goes to staging, a random wait when there is no TTY')}
 <pre><code class="language-ini"># /usr/lib/systemd/system/certbot.timer (Ubuntu 24.04 package)
 [Timer]
 OnCalendar=*-*-* 00,12:00:00
@@ -733,7 +733,7 @@ Congratulations, all simulated renewals succeeded:
 <p>Renewing "30 days before" is also becoming too simple a rule. Let's Encrypt recommends ACME Renewal Information (ARI, RFC 9773), where the CA tells the client when to renew; ARI renewals are exempt from all rate limits. Caddy already uses it — its stored certificate metadata in the lab contained a <code>renewal_info.suggestedWindow</code>.</p>
 
 <h3>certbot or Caddy</h3>
-${slide('dv-12', 16, 'certbot so với Caddy: Caddy tự xin, tự gia hạn, tự chuyển hướng')}
+${slide('dv-12', 16, 'certbot against Caddy: Caddy requests, renews and redirects by itself')}
 <pre><code class="language-bash">{
     acme_ca https://pebble:14000/dir
     acme_ca_root /etc/pebble-minica.pem
@@ -759,7 +759,7 @@ Location: https://caddy.test/abc</div>
 <div class="callout warn"><strong>In a container, certificates must live in a volume.</strong> Caddy stores them under <code>/data/caddy</code>, certbot under <code>/etc/letsencrypt</code>. If that path is inside the container's writable layer, every recreate asks the CA for a new certificate and a new account — and five identical certificates in a week is a hard limit.</div>
 
 <h3>Check the expiry from outside</h3>
-${slide('dv-12', 17, 'Kiểm hạn trên dây bằng openssl s_client; hạn chứng chỉ Let’s Encrypt đang ngắn lại')}
+${slide('dv-12', 17, 'Checking expiry on the wire with openssl s_client; Let’s Encrypt lifetimes are getting shorter')}
 <pre><code class="language-bash">echo | openssl s_client -connect vidu.test:443 -servername vidu.test 2&gt;/dev/null \\
   | openssl x509 -noout -subject -issuer -dates -serial -ext subjectAltName
 echo | openssl s_client -connect vidu.test:443 -servername vidu.test 2&gt;/dev/null \\
@@ -786,7 +786,7 @@ exit=1</div>
 <p>Two facts make this check more important than it used to be. Let's Encrypt stopped sending expiry reminder emails on 4 June 2025 — nothing will warn you any more. And lifetimes are shrinking, on the schedule Let's Encrypt announced: the opt-in <code>tlsserver</code> profile moved to 45-day certificates on 13 May 2026; the default <code>classic</code> profile moves to 64 days on 10 February 2027 and to 45 days on 16 February 2028; six-day certificates are already available. Their announcement says it plainly: renewing at a hardcoded 60-day interval will no longer be enough. The cron-style "renew monthly" script you might copy from an old tutorial will fail on those dates.</p>
 
 <h3>Let's Encrypt's limits (as of 09/2026)</h3>
-${slide('dv-12', 18, 'Giới hạn của Let’s Encrypt: 5 chứng chỉ trùng/tuần, 5 lần sai/giờ')}
+${slide('dv-12', 18, 'Let’s Encrypt limits: 5 duplicate certificates/week, 5 failures/hour')}
 <table>
 <tr><th>Limit</th><th>Value</th><th>You hit it when</th></tr>
 <tr><td>New certificates per registered domain</td><td>50 per 7 days</td><td>each subdomain gets its own certificate</td></tr>
@@ -1183,7 +1183,7 @@ ${slide('dv-12', 18, 'Giới hạn của Let’s Encrypt: 5 chứng chỉ trùng
 <p>Everything else is attack surface with no user. Two mechanisms decide whether a port is reachable: what address the process <em>listens</em> on, and what the firewall lets through. You need to read both.</p>
 
 <h3>Reading <code>ss -tlnp</code></h3>
-${slide('dv-12', 19, 'ss -tlnp: ai đang nghe, nghe ở địa chỉ nào — 8080 lẽ ra chỉ nên là 127.0.0.1')}
+${slide('dv-12', 19, 'ss -tlnp: who is listening, and on which address; 8080 should only be on 127.0.0.1')}
 <div class="out">$ sudo ss -tlnp
 State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
 LISTEN 0      511          0.0.0.0:8080       0.0.0.0:*    users:(("nginx",pid=372,fd=10))
@@ -1231,7 +1231,7 @@ To                         Action      From
 <p>Note the line <code>deny (routed)</code>. It is about to matter.</p>
 
 <h3>Rebuilt in the lab: ufw is on, and Postgres is open</h3>
-${slide('dv-12', 20, 'ufw đang bật mà Postgres vẫn mở ra ngoài, đăng nhập được từ máy khác')}
+${slide('dv-12', 20, 'ufw is on and Postgres is still open to the outside: login works from another machine')}
 <p>The lab machine <code>dv12-fw</code> is an Ubuntu 24.04 container run <code>--privileged</code> for a short time so it can have its own iptables, ufw 0.36.2 and a Docker 29.1.3 daemon inside it — a VPS with Docker, in miniature. <code>dv12-vps</code> plays "another machine on the Internet". On <code>dv12-fw</code>, ufw as above, a Postgres container published the way the team did it, and — for comparison — a plain process listening on 6379:</p>
 <div class="out">$ sudo ufw status
 Status: active
@@ -1267,7 +1267,7 @@ PostgreSQL 16.14 on aarch64-unknown-linux-musl, compiled by </div>
 </div>
 
 <h3>Why: Docker rewrites the packet before ufw looks at it</h3>
-${slide('dv-12', 21, 'Docker DNAT ở PREROUTING ⇒ gói đi FORWARD, ufw chỉ canh INPUT')}
+${slide('dv-12', 21, 'Docker\'s DNAT in PREROUTING ⇒ the packet takes FORWARD, while ufw only guards INPUT')}
 <p>ufw is a front-end for iptables, and its rules live in the <code>INPUT</code> chain — packets addressed to this machine. Docker's documentation states what happens to a published port: traffic to it is diverted before it goes through ufw, because Docker routes it in the <code>nat</code> table, before the packet reaches the <code>INPUT</code> and <code>OUTPUT</code> chains ufw uses. On the lab machine:</p>
 <div class="out">$ sudo iptables -t nat -L DOCKER -n
 Chain DOCKER (2 references)
@@ -1299,7 +1299,7 @@ ufw-after-input  0    --  0.0.0.0/0            0.0.0.0/0</div>
 <p>This is not a bug in either tool; it is two tools each managing iptables for their own purpose. The practical conclusion: <strong>for Docker-published ports, ufw is not your firewall</strong>. The address you publish on is.</p>
 
 <h3>Three ways to close it, all measured</h3>
-${slide('dv-12', 22, 'Ba cách đóng cổng DB: 127.0.0.1, không publish, DOCKER-USER — cả ba filtered')}
+${slide('dv-12', 22, 'Three ways to close the DB port: 127.0.0.1, not publishing, DOCKER-USER; all three show filtered')}
 <p><strong>A. Publish on loopback only.</strong></p>
 <div class="out">$ docker run -d --name db -e POSTGRES_PASSWORD=12345 -p 127.0.0.1:5432:5432 postgres:16-alpine
 $ sudo ss -tlnp | grep 5432 | sed "s/  */ /g"
@@ -1340,7 +1340,7 @@ Chain DOCKER-USER (1 references)
 </table>
 
 <h3>Scan yourself from somewhere else</h3>
-${slide('dv-12', 23, 'Tự quét máy mình từ máy khác: nmap -p- và -sV')}
+${slide('dv-12', 23, 'Scanning your own machine from another one: nmap -p- and -sV')}
 <div class="out">$ nmap -Pn -p- vidu.test
 Nmap scan report for vidu.test (172.22.0.3)
 Host is up (0.0000070s latency).
@@ -1713,7 +1713,7 @@ com.docke 15848 admin  274u  IPv4 0xd4eaacd3eaf3a556      0t0  TCP 127.0.0.1:191
 <p>Every byte your VPS sends costs CPU, bandwidth and, on a 6&nbsp;GB machine, memory that the database would rather have. Most bytes on a web page never change between deploys — JavaScript bundles, CSS, fonts, images. If a browser or a CDN edge keeps them, the VPS only answers for HTML and API calls. The whole game is telling every cache, correctly, what it may keep and for how long — with the <code>Cache-Control</code> header. The mechanics of ETag, conditional requests and <code>expires</code> in nginx are measured in the Nginx course, Chapter 4; this lesson is about the deploy-time consequences.</p>
 
 <h3>Two kinds of file, two policies</h3>
-${slide('dv-12', 24, 'HTML no-cache, tệp có mã băm immutable một năm')}
+${slide('dv-12', 24, 'HTML no-cache, hashed files immutable for a year')}
 <pre><code class="language-nginx">server {
     listen 8080;
     root /var/www/site;
@@ -1750,7 +1750,7 @@ Cache-Control: public, max-age=31536000, immutable</div>
 </table>
 
 <h3>A small CDN in the lab: MISS, then HIT</h3>
-${slide('dv-12', 25, 'CDN đứng giữa người dùng và VPS: lần đầu MISS, lần sau HIT')}
+${slide('dv-12', 25, 'A CDN between users and the VPS: first a MISS, then a HIT')}
 <p>A CDN edge is, at heart, a caching reverse proxy near the user. nginx with <code>proxy_cache</code> behaves the same way for this purpose — it stores what the origin's <code>Cache-Control</code> allows, and <code>$upstream_cache_status</code> tells you what happened:</p>
 <pre><code class="language-nginx">proxy_cache_path /var/cache/cdn keys_zone=cdn:10m max_size=100m inactive=7d;
 server {
@@ -1782,7 +1782,7 @@ X-Cache-Status: MISS
 <p>The image: MISS (fetched from the origin), then HIT (served from the edge; the origin never saw the second request). The HTML: MISS twice — nginx's cache does not store a <code>no-cache</code> response at all, so every request goes to the origin. That is the behaviour you want for HTML. Real CDNs differ in detail, so read their rules; Cloudflare's documentation (read 29/09/2026) says it does not cache HTML or JSON by default, caches by file extension (js, css, png, webp, fonts, video…), does not cache when the origin sends <code>private</code>, <code>no-store</code>, <code>no-cache</code> or <code>max-age=0</code>, and when the origin sends no cache header at all keeps a 200 for 120 minutes. Its equivalent of <code>X-Cache-Status</code> is the <code>cf-cache-status</code> response header.</p>
 
 <h3>Same name, new content: the CDN serves the old bytes</h3>
-${slide('dv-12', 26, 'Ghi đè cùng tên: gốc đã mới, CDN vẫn HIT bản cũ; tiền tố v2 thì MISS bản mới')}
+${slide('dv-12', 26, 'Overwriting the same name: the origin is new, the CDN still HITs the old one; a v2 prefix MISSes and gets the new one')}
 <div class="out"># deploy: sua anh, GIU TEN
 $ curl -s http://127.0.0.1:8080/slides/v1/005.webp   # goc
 ANH SLIDE 5 - ban moi (da sua)
@@ -1811,7 +1811,7 @@ X-Cache-Status: MISS
 <div class="pitfall co-tieu-de"><strong>Trap — overwriting a long-cached file and trusting a purge.</strong> "I uploaded the fixed file and purged the CDN, but some users still see the old one" is not a CDN bug. <code>immutable</code> told their browsers never to ask again, and a purge cannot reach inside a browser. If content can change, the name must change: hash in the filename, a version prefix, or a <code>?v=</code> query that the CDN is configured to include in its cache key. Keep old names around for a while after a deploy, too: a page loaded before the deploy may still request the previous bundle.</div>
 
 <h3>When nginx swallows the header the app set</h3>
-${slide('dv-12', 27, 'proxy_hide_header gỡ Cache-Control của app rồi dán no-store — chuyện thật 23/08')}
+${slide('dv-12', 27, 'proxy_hide_header removes the app\'s Cache-Control and pastes no-store: a true story from 23/08')}
 <p>The app (here a stand-in on <code>127.0.0.1:3000</code>) sets a correct, year-long header for its hashed files, as Next.js does for <code>/_next/static/</code>. The nginx in front was configured the way this project's <code>location /</code> once was:</p>
 <pre><code class="language-nginx">location /_next/ {                       # ban SAI: nuot header cua app
     proxy_pass http://127.0.0.1:3000;
@@ -1831,7 +1831,7 @@ Cache-Control: no-store</div>
 <p>And the check is always the same: <code>curl -I</code> through the <strong>front door</strong> — the real domain, through the CDN — never the app's config.</p>
 
 <h3>User uploads belong in object storage</h3>
-${slide('dv-12', 28, 'Ảnh người dùng: trình duyệt PUT thẳng vào R2/S3, CDN phục vụ, VPS chỉ ký URL')}
+${slide('dv-12', 28, 'User images: the browser PUTs straight to R2/S3, the CDN serves, the VPS only signs URLs')}
 <table>
 <tr><th>Uploads on the VPS disk</th><th>Uploads in object storage (S3, Cloudflare R2…)</th></tr>
 <tr><td>Share the disk with Postgres: when it fills, the database dies with it (this project's disk-full incident on 18/08 was build cache, but the mechanism is the same)</td><td>Capacity is not your problem; you pay per GB stored</td></tr>
@@ -2099,8 +2099,8 @@ ${slide('dv-12', 28, 'Ảnh người dùng: trình duyệt PUT thẳng vào R2/S
 <li>I can read <code>ss -tlnp</code>, explain why Docker-published ports bypass ufw, and close them three ways.</li>
 <li>I can set cache headers for HTML and hashed assets, rename on change, and catch a proxy that swallows the app's header.</li>
 </ul>
-${slide('dv-12', 30, 'Bảng tra nhanh Chương 12 (1/2): DNS và chứng chỉ')}
-${slide('dv-12', 31, 'Bảng tra nhanh Chương 12 (2/2): cổng và cache')}
+${slide('dv-12', 30, 'Quick reference: Chapter 12 (1/2): DNS and certificates')}
+${slide('dv-12', 31, 'Quick reference: Chapter 12 (2/2): ports and caching')}
 <div class="callout">
 <p><strong>What this chapter established.</strong> A domain is three parties — for cuongthai.com, Porkbun as registrar, Cloudflare as DNS host, a VPS at the end — and reading its public records turned up two SPF records (a permerror) and no CAA (12.1). On a lab resolver an edited A record stayed old for the 46 seconds of TTL it had left, and a name queried before it existed stayed NXDOMAIN for the SOA's 30 seconds. A certificate from Pebble took 3.7 seconds; the failure that matters came after: a forced renewal left nginx presenting the old serial until it was reloaded, and a deploy hook fixed it (12.2). With ufw denying everything but 22/80/443, a Docker-published Postgres was <code>open</code> and accepted a login from another machine, because Docker's DNAT sends the packet through FORWARD; loopback publishing, no publishing and a <code>DOCKER-USER</code> rule each turned it <code>filtered</code> (12.3). And a small CDN kept serving an overwritten image as a HIT until it moved to a <code>v2</code> name, while nginx replaced the app's year-long cache header with <code>no-store</code> (12.4).</p>
 </div>

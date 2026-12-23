@@ -64,7 +64,7 @@ ${gallery('lx-01', [
 <span class="eyebrow">Chapter 1 · Lesson 1.1</span>
 <h2>The prompt is a status bar</h2>
 <p class="lead">Before typing anything, read what is already on the line. A default prompt carries four pieces of information, and two of them decide whether the next command is safe.</p>
-${slide('lx-01', 3, 'Dấu nhắc là thanh trạng thái: đọc 4 mẩu trước khi gõ')}
+${slide('lx-01', 3, 'The prompt is a status bar: read its 4 pieces before you type')}
 
 <pre><code>an@lab:~/projects/api$ </code></pre>
 <div class="lz-stack">
@@ -82,7 +82,7 @@ ${slide('lx-01', 3, 'Dấu nhắc là thanh trạng thái: đọc 4 mẩu trư�
 <p>"Print working directory". Every shell has a current directory, every relative path is resolved from it, and a surprising number of "the command did nothing" problems are really "I was somewhere else". It is the cheapest command in Linux and the one to run whenever something is confusing.</p>
 
 <h3>ls — what is here?</h3>
-${slide('lx-01', 6, 'ls giấu file dấu chấm — ls -A để thấy .env')}
+${slide('lx-01', 6, 'ls hides dotfiles; ls -A shows .env')}
 <pre><code>ls</code></pre>
 <div class="out">README.md  node_modules  package.json  src  tests</div>
 <pre><code class="language-bash">ls -l</code></pre>
@@ -108,7 +108,7 @@ drwxr-xr-x  8 an an 4.0K Aug 21 14:20 .git
 <div class="callout ok">"Hidden" files are not protected or special — the rule is simply that <code>ls</code> skips names starting with <code>.</code> unless you ask. That convention is why configuration lives in <code>~/.bashrc</code> and <code>.env</code>: it keeps a home directory readable, and nothing more.</div>
 
 <h3>cd — move</h3>
-${slide('lx-01', 5, 'pwd hỏi “tôi ở đâu”, cd di chuyển, cd - quay lại')}
+${slide('lx-01', 5, 'pwd asks “where am I”, cd moves, cd - goes back')}
 <pre><code class="language-bash">cd src              <span class="tok-comment"># into a subdirectory</span>
 cd ..               <span class="tok-comment"># up one level</span>
 cd ~                <span class="tok-comment"># home. Plain 'cd' does the same.</span>
@@ -122,7 +122,7 @@ cd /var/log         <span class="tok-comment"># an absolute path, from anywhere<
 <div class="callout warn"><strong>How to read the output above.</strong> <code>cd</code> itself prints nothing when it succeeds — silence is success. The four lines show where <code>pwd</code> would put you after the first four commands; the only <code>cd</code> that prints on its own is <code>cd -</code>, which echoes the directory it returned to (it printed <code>/home/an/projects/api</code> above). If you run the block and see nothing, nothing is wrong.</div>
 
 <h3>The shape of every command</h3>
-${slide('lx-01', 4, 'Mọi câu lệnh cùng một hình dạng — dấu cách là dao chẻ')}
+${slide('lx-01', 4, 'Every command has the same shape, and the space is the knife that cuts it')}
 <pre><code class="language-bash">ls   -l   --sort=size   /var/log
 │     │        │            │
 │     │        │            └─ arguments: what to act on
@@ -154,7 +154,7 @@ sudo !!                <span class="tok-comment"># repeat it with sudo — the c
   545  history | tail -5</div>
 
 <h3>Finding help without leaving the terminal: type first</h3>
-${slide('lx-01', 7, 'Trước khi tra cứu, hỏi type: lệnh này là loại gì?')}
+${slide('lx-01', 7, 'Before looking something up, ask type: what kind of command is this?')}
 <p>Every command you type is one of four kinds, and each kind keeps its documentation in a different place. Asking <code>man</code> about the wrong kind is the most common reason beginners decide "the manual is useless". So the first question is not "what does it do?" but "what <em>is</em> it?" — and <code>type</code> answers in one line.</p>
 <pre><code>type -a ls
 type cd
@@ -177,7 +177,7 @@ cd: cd [-L|[-P [-e]] [-@]] [dir]
 <p>Why is <code>cd</code> a builtin at all? Because it cannot be anything else. A program runs as a child process, and a child cannot change its parent's current directory — a separate <code>/usr/bin/cd</code> would change its own directory and exit, leaving your shell exactly where it was. The same logic makes <code>export</code> and <code>source</code> builtins. Chapter 8 goes further into <code>type</code>, <code>command -v</code> and why <code>which</code> can mislead.</p>
 
 <h3>Man pages come in numbered sections</h3>
-${slide('lx-01', 8, 'man chia mục: passwd(1) là lệnh, passwd(5) là định dạng file')}
+${slide('lx-01', 8, 'man has sections: passwd(1) is the command, passwd(5) is the file format')}
 <p>The manual is split into sections, and the same name can live in more than one. <code>passwd</code> is both a command (section 1) and the format of <code>/etc/passwd</code> (section 5). That is what the number in brackets means whenever documentation writes <code>crontab(5)</code> or <code>sshd(8)</code>.</p>
 <pre><code>man -f passwd              <span class="tok-comment"># which sections have a page called passwd? (= whatis)</span>
 man 5 passwd | head -5     <span class="tok-comment"># ask for section 5 explicitly</span></code></pre>
@@ -201,7 +201,7 @@ NAME
 <div class="callout ok">Plain <code>man passwd</code> shows the first page found in the search order, and section 1 comes before 5 — so you get the command, not the file format. When you are editing a configuration file, the page you want is almost always in section 5: <code>man 5 sshd_config</code> lists every directive the SSH server understands, which is exactly the page that would have explained the <code>PasswordAuthentication</code> surprise of Chapter 14.</div>
 
 <h3>Reading a man page in less</h3>
-${slide('lx-01', 9, 'man mở trong less: / tìm, n tới, q thoát — cách đọc SYNOPSIS')}
+${slide('lx-01', 9, 'man opens in less: / searches, n goes on, q quits; how to read SYNOPSIS')}
 <p><code>man</code> does not display the page itself; it hands it to a <strong>pager</strong>, normally <code>less</code>. The same program opens when you run <code>git log</code>, <code>systemctl status</code> or <code>journalctl</code>, so the keys below pay off far beyond manuals.</p>
 <table>
 <tr><th>Key</th><th>What it does</th></tr>
@@ -237,7 +237,7 @@ less -i app.log           <span class="tok-comment"># searches ignore case unles
 <div class="callout ok">Searching for <code>-r</code> alone lands on every word containing "-r". Anchoring to the start of the line with <code>^</code> and allowing the indentation with <code> *</code> takes you straight to the definition — a pattern that works in every man page.</div>
 
 <h3>When you do not know the command's name</h3>
-${slide('lx-01', 10, 'Không nhớ tên lệnh? apropos. Nhớ tên, quên cờ? --help | grep')}
+${slide('lx-01', 10, 'Forgot the command name? apropos. Know the name, forgot the flag? --help | grep')}
 <pre><code class="language-bash">apropos -s 1 compress | wc -l                        <span class="tok-comment"># search the one-line descriptions, section 1 only</span>
 apropos -s 1 compress | grep -E "^(gzip|xz|zstd) "
 ls --help | grep -i "by file size"                   <span class="tok-comment"># know the command, forgot the flag</span>
@@ -642,7 +642,7 @@ pwd is a shell builtin</div>
 <span class="eyebrow">Chapter 1 · Lesson 1.2</span>
 <h2>One tree, one root, no drive letters</h2>
 <p class="lead">Windows has <code>C:\\</code>, <code>D:\\</code> and a separate tree per drive. Linux has exactly one tree, starting at <code>/</code>. A second disk, a USB stick, a network share — all of them appear as a directory <em>inside</em> that single tree. Once you accept that, every path in this course reads the same way.</p>
-${slide('lx-01', 11, 'Linux có MỘT cây, gốc là / — ổ đĩa thứ hai chỉ là một thư mục')}
+${slide('lx-01', 11, 'Linux has ONE tree rooted at /; a second disk is just a folder')}
 
 <pre><code>/                          <span class="tok-comment"># the root of everything</span>
 /home                      <span class="tok-comment"># a directory inside root</span>
@@ -652,7 +652,7 @@ ${slide('lx-01', 11, 'Linux có MỘT cây, gốc là / — ổ đĩa thứ hai 
 <div class="callout ok">The leading <code>/</code> means "start from the root". Every other <code>/</code> is just a separator between names. That single character at the front is the entire difference between an absolute and a relative path — and it is the most consequential character in this lesson.</div>
 
 <h3>Absolute vs relative</h3>
-${slide('lx-01', 12, 'Tuyệt đối đi từ gốc, tương đối đi từ chỗ bạn đang đứng')}
+${slide('lx-01', 12, 'Absolute starts from the root, relative starts from where you stand')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Absolute — starts with /</span><span class="lz-v"><code>/var/log/nginx/error.log</code>. Means the same thing from anywhere on the machine. Use it in scripts, in cron jobs, in systemd units.</span></div>
   <div class="lz-layer"><span class="lz-k">Relative — does not start with /</span><span class="lz-v"><code>src/app.ts</code>. Resolved from your current directory. Shorter to type, and meaningless without knowing where you are.</span></div>
@@ -670,7 +670,7 @@ cat /home/an/projects/api/src/app.ts        <span class="tok-comment"># still fi
 <div class="callout warn">This is why a script that works when you run it by hand fails from <code>cron</code> or <code>systemd</code>: those start it in a different directory, so every relative path breaks. Chapter 7 gives the fix — but the rule is simple enough to adopt now: <strong>relative paths for typing, absolute paths for anything automated</strong>.</div>
 
 <h3>The four shortcuts</h3>
-${slide('lx-01', 13, 'Bốn lối tắt . .. ~ - do shell khai triển')}
+${slide('lx-01', 13, 'Four shortcuts . .. ~ - expanded by the shell')}
 <div class="kv-grid">
   <div class="kv"><span class="k">.</span><span class="v">The current directory. <code>cp file.txt .</code> means "copy it here".</span></div>
   <div class="kv"><span class="k">..</span><span class="v">The parent. Stackable: <code>../../etc</code> goes up twice, then into <code>etc</code>.</span></div>
@@ -689,7 +689,7 @@ pwd</code></pre>
 <div class="callout ok">The quoted version stays literal, which tells you <code>~</code> is a <em>shell</em> feature, not something <code>echo</code> understands. Same for <code>*</code> (Chapter 2) and <code>\$VAR</code> (Chapter 6): the shell rewrites your line first, and the program only ever sees the result.</div>
 
 <h3>Why ./script.sh needs the dot</h3>
-${slide('lx-01', 14, './deploy.sh cần ./ vì thư mục hiện tại không nằm trong PATH')}
+${slide('lx-01', 14, './deploy.sh needs ./ because the current folder is not in PATH')}
 <pre><code class="language-bash">ls
 ./deploy.sh            <span class="tok-comment"># works</span>
 deploy.sh              <span class="tok-comment"># bash: deploy.sh: command not found</span></code></pre>
@@ -705,7 +705,7 @@ deploy.sh              <span class="tok-comment"># bash: deploy.sh: command not 
 <p>Read right to left when you want the file, left to right when you want to understand where it sits. Long paths are rarely as complex as they look; they are a category, then a narrowing, then a name.</p>
 
 <h3>Paths with spaces and awkward characters</h3>
-${slide('lx-01', 15, 'Tên có dấu cách hay bắt đầu bằng “-”: bọc nháy, ./ và --')}
+${slide('lx-01', 15, 'Names with spaces or starting with “-”: quotes, ./ and --')}
 <pre><code class="language-bash"><span class="tok-comment"># Wrong — the shell sees two arguments:</span>
 cd My Documents
 <span class="tok-comment"># bash: cd: too many arguments</span>
@@ -1010,10 +1010,10 @@ hi</div>
 <pre><code class="language-bash">ls /</code></pre>
 <div class="out">bin  boot  dev  etc  home  lib  media  mnt  opt  proc  root  run
 sbin  srv  sys  tmp  usr  var</div>
-${slide('lx-01', 16, 'Cây FHS: mỗi thư mục gốc có một nhiệm vụ')}
+${slide('lx-01', 16, 'The FHS tree: each top-level folder has one job')}
 
 <h3>The three you will actually use</h3>
-${slide('lx-01', 17, 'Đặt file đúng chỗ = trả lời 2 câu: ai ghi vào, cài lại có mất không?')}
+${slide('lx-01', 17, 'The right place for a file = 2 questions: who writes to it, does a reinstall lose it?')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">/etc</span><span class="lz-v"><strong>Configuration.</strong> Plain text, edited by administrators, machine-specific. <code>/etc/nginx/</code>, <code>/etc/ssh/sshd_config</code>, <code>/etc/hosts</code>. Never binaries, never data.</span></div>
   <div class="lz-layer"><span class="lz-k">/var</span><span class="lz-v"><strong>Variable data.</strong> Things that grow while the system runs: <code>/var/log</code> (logs), <code>/var/lib</code> (databases), <code>/var/www</code> (websites). This is the directory that fills your disk.</span></div>
@@ -1036,7 +1036,7 @@ syslog
 unattended-upgrades</div>
 
 <h3>Where programs live</h3>
-${slide('lx-01', 18, '/bin chỉ là lối tắt vào /usr/bin; script của bạn ở /usr/local/bin')}
+${slide('lx-01', 18, '/bin is just a shortcut to /usr/bin; your scripts belong in /usr/local/bin')}
 <div class="kv-grid">
   <div class="kv"><span class="k">/usr/bin</span><span class="v">Almost every command you type. <code>ls</code>, <code>grep</code>, <code>python3</code>. Managed by the package manager.</span></div>
   <div class="kv"><span class="k">/usr/sbin</span><span class="v">System binaries, normally for root: <code>sshd</code>, <code>useradd</code>, <code>iptables</code>.</span></div>
@@ -1055,7 +1055,7 @@ python3 is /bin/python3</div>
 <div class="callout ok"><strong>Put your own scripts in <code>/usr/local/bin</code>.</strong> It is in <code>PATH</code> on every distribution, and no package upgrade will overwrite them — which is exactly the risk of dropping a script into <code>/usr/bin</code>. Chapter 7 finishes the story with the shebang line and the executable bit.</div>
 
 <h3>The virtual ones — not files at all</h3>
-${slide('lx-01', 19, '/proc, /sys, /dev không nằm trên đĩa')}
+${slide('lx-01', 19, '/proc, /sys and /dev are not on disk')}
 <pre><code class="language-bash">cat /proc/uptime
 cat /sys/class/net/eth0/address
 ls -l /dev/null /dev/urandom | head -2</code></pre>
@@ -1072,7 +1072,7 @@ crw-rw-rw- 1 root root 1, 9 Aug 21 09:00 /dev/urandom</div>
 <p>None of these exist on disk. They are the kernel presenting itself through the file interface from 0.2, which is why <code>cat</code> and <code>grep</code> work on them.</p>
 
 <h3>The temporary ones</h3>
-${slide('lx-01', 20, 'Ba máy, ba bản đồ: Ubuntu · Fedora · macOS')}
+${slide('lx-01', 20, 'Three machines, three maps: Ubuntu · Fedora · macOS')}
 <div class="kv-grid">
   <div class="kv"><span class="k">/tmp</span><span class="v">Anyone can write. <strong>Cleared on reboot</strong>, and often sooner. Perfect for scratch work; never for anything you want tomorrow.</span></div>
   <div class="kv"><span class="k">/var/tmp</span><span class="v">Also temporary, but survives a reboot. For work in progress that spans a restart.</span></div>
@@ -1081,7 +1081,7 @@ ${slide('lx-01', 20, 'Ba máy, ba bản đồ: Ubuntu · Fedora · macOS')}
 <div class="callout warn"><code>/tmp</code> is world-writable, which makes it a classic attack surface: a script that writes to a predictable name like <code>/tmp/backup.sql</code> can be tricked into overwriting a file someone else created there first. Use <code>mktemp</code> instead — Chapter 7 shows the safe pattern.</div>
 
 <h3>The rule for deciding where a new file goes</h3>
-${slide('lx-01', 21, 'File mới đi đâu? 5 câu hỏi — và du chỉ ra ai ăn đĩa')}
+${slide('lx-01', 21, 'Where does a new file go? 5 questions, and du shows what is eating the disk')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">Is it configuration a human edits?</div><div class="lz-d">→ <code>/etc</code> for the system, or <code>~/.config</code> for one user.</div></div>
   <div class="lz-step"><div class="lz-k">2</div><div class="lz-t">Does it grow while the service runs?</div><div class="lz-d">→ <code>/var</code>. Logs in <code>/var/log</code>, data in <code>/var/lib/&lt;app&gt;</code>.</div></div>
@@ -1498,12 +1498,12 @@ lrwxrwxrwx  1 root   root       19 Aug 19 10:03 syslog -> /var/log/syslog.1
   <div class="lz-layer"><span class="lz-k">Aug 21 14:20</span><span class="lz-v">Modification time. Within the last six months you get a clock; older than that, a year instead.</span></div>
   <div class="lz-layer"><span class="lz-k">-&gt; /var/log/syslog.1</span><span class="lz-v">Only on links: what it points at. Chapter 2 covers links properly.</span></div>
 </div>
-${slide('lx-01', 22, 'ls -l in 7 cột — đọc từng cột một')}
-${slide('lx-01', 23, 'Ký tự đầu là LOẠI file — lưới quyền rwx')}
+${slide('lx-01', 22, 'ls -l prints 7 columns: read them one by one')}
+${slide('lx-01', 23, 'The first character is the file TYPE, then the rwx permission grid')}
 <div class="callout warn">The size column for a <em>directory</em> misleads everybody once. <code>drwxr-xr-x 2 root root 4096</code> does not mean the directory holds 4 KB — it means the listing itself occupies one 4 KB block. To find out how much is inside, you need <code>du</code> (Chapter 10), which walks the tree and adds it up.</div>
 
 <h3>Sorting a listing to answer a question</h3>
-${slide('lx-01', 24, 'Sắp xếp để trả lời một câu hỏi: -S, -t, -r')}
+${slide('lx-01', 24, 'Sort to answer a question: -S, -t, -r')}
 <pre><code class="language-bash">ls -lhS /var/log | head -4          <span class="tok-comment"># biggest first — what is filling this?</span>
 ls -lt /var/log | head -4            <span class="tok-comment"># newest first — what changed just now?</span>
 ls -ltr /var/log | tail -4           <span class="tok-comment"># newest LAST — the most useful form</span></code></pre>
@@ -1514,7 +1514,7 @@ ls -ltr /var/log | tail -4           <span class="tok-comment"># newest LAST —
 <div class="callout ok"><code>ls -ltr</code> is worth making a habit. Reversing the sort puts the newest entries at the <em>bottom</em>, right above your prompt — so on a directory with two hundred files you see what you came for without scrolling. The same reasoning applies to any long output: end it where your eyes already are.</div>
 
 <h3>Three timestamps, not one</h3>
-${slide('lx-01', 25, 'stat: ba dấu thời gian — chmod đổi ctime, không đổi mtime')}
+${slide('lx-01', 25, 'stat: three timestamps; chmod changes ctime, not mtime')}
 <pre><code>stat /var/log/auth.log</code></pre>
 <div class="out">  File: /var/log/auth.log
   Size: 184320    	Blocks: 360        IO Block: 4096   regular file
@@ -1531,7 +1531,7 @@ Change: 2026-08-21 14:20:51.882 +0700</div>
 <div class="callout warn">There is no portable "creation time" on Linux. <code>ctime</code> is <strong>change</strong> time, and the mistake is common enough to matter: a file <code>chmod</code>-ed yesterday has yesterday's ctime and an unchanged mtime from last year. Modern filesystems can record a birth time (<code>stat</code> shows <code>Birth:</code> on ext4 with newer tools), but nothing in this course should depend on it.</div>
 
 <h3>What is this file, really?</h3>
-${slide('lx-01', 26, 'file đọc NỘI DUNG — đuôi tên chỉ là lời hứa')}
+${slide('lx-01', 26, 'file reads the CONTENT; the extension is only a promise')}
 <pre><code>file /usr/bin/ls /etc/hostname /var/log/nginx /dev/null report.pdf</code></pre>
 <div class="out">/usr/bin/ls:     ELF 64-bit LSB pie executable, x86-64, dynamically linked
 /etc/hostname:   ASCII text
@@ -1545,7 +1545,7 @@ file downloaded-thing
 head -20 downloaded-thing</code></pre>
 
 <h3>Inodes, and why deleting a file can free nothing</h3>
-${slide('lx-01', 27, 'Xoá file mà đĩa không trống: inode vẫn còn người giữ')}
+${slide('lx-01', 27, 'You deleted the file but the disk is not freer: something still holds the inode')}
 <p>The number in <code>stat</code> labelled <code>Inode</code> is the file's real identity. The name in a directory is just a pointer to it. Two consequences that come up constantly:</p>
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">A name is a link, not the file</div><div class="lz-d">Several names can point at one inode (hard links, Chapter 2). Removing one name removes a pointer, not the data.</div></div>
@@ -1994,8 +1994,8 @@ sleep   4087 root    3w   REG   0,68 524288000     0 61724 /srv/log/access.log (
 <li>I can read all seven columns of <code>ls -l</code> and the three timestamps of <code>stat</code>.</li>
 <li>I can explain why deleting a file sometimes frees no space, and find the culprit.</li>
 </ul>
-${slide('lx-01', 29, 'Bảng tra nhanh Chương 1 (1/2): di chuyển và tự tra cứu')}
-${slide('lx-01', 30, 'Bảng tra nhanh Chương 1 (2/2): cây thư mục và nhìn kỹ một file')}
+${slide('lx-01', 29, 'Quick reference: Chapter 1 (1/2): moving around and looking things up')}
+${slide('lx-01', 30, 'Quick reference: Chapter 1 (2/2): the directory tree and a close look at one file')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Kiểm tra</span>

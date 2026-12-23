@@ -67,7 +67,7 @@ ${gallery('lx-15', [
 <p class="lead">Open Terminal on a Mac and almost everything from this course works: <code>ls</code>, pipes, <code>grep</code>, permissions, <code>ssh</code>. That is exactly the trap. The shape is identical, so you stop checking — and then <code>sed -i</code> reports a nonsense error, a script that ran on the VPS dies on line 40, and <code>date -d</code> does not exist. This lesson collects every Mac difference the course has mentioned so far, measures each one on a real Mac, and ends with a script that behaves the same on your laptop and on your server.</p>
 
 <h3>Same family, different house</h3>
-${slide('lx-15', 3, 'macOS là Unix có chứng nhận — nhưng không phải Linux')}
+${slide('lx-15', 3, 'macOS is certified Unix, but it is not Linux')}
 <p>Section 0 drew the family tree; here is the part that matters for daily work. macOS is built on <strong>Darwin</strong>, whose kernel <strong>XNU</strong> combines the Mach microkernel with a layer taken from BSD Unix. The command-line tools Apple ships — <code>sed</code>, <code>grep</code>, <code>date</code>, <code>stat</code>, <code>find</code> — are mostly <strong>BSD</strong> versions. Linux is only a kernel; a distribution such as Ubuntu wraps it in <strong>GNU</strong> tools. Both families descend from the Unix ideas of 1969, but they are separate codebases, and the flags drifted apart over forty years.</p>
 <pre><code class="language-bash">sw_vers
 uname -srm
@@ -83,7 +83,7 @@ ls: /proc: No such file or directory</div>
 <div class="callout ok"><strong>"Unix" is a trademark with a test suite behind it.</strong> The Open Group's register lists <em>macOS version 26.0 Tahoe on Apple silicon-based Mac computers</em> as certified to the <strong>UNIX 03</strong> standard (registered 29/08/2025; checked September 2026). Most Linux distributions never apply for that certificate — they aim at POSIX compatibility instead. So the answer to "is a Mac Unix?" is literally yes, and the answer to "is a Mac Linux?" is no. Your servers run the second one.</div>
 
 <h3>Why the default shell is zsh, and why /bin/bash is from 2007</h3>
-${slide('lx-15', 4, 'zsh mặc định từ 2019 vì bash mới là GPLv3')}
+${slide('lx-15', 4, 'zsh by default since 2019, because new bash is GPLv3')}
 <pre><code class="language-bash">echo \$SHELL
 zsh --version
 /bin/bash --version | head -1
@@ -102,7 +102,7 @@ GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)
 <p>Section 0.3 showed the <code>declare -A</code> and <code>\${x^^}</code> errors; Lesson 8.2 showed which startup files zsh reads (<code>.zshenv</code> → <code>.zprofile</code> → <code>.zshrc</code> → <code>.zlogin</code>). This lesson does not repeat those — it adds what trips people up when they <em>type</em> and <em>script</em> in zsh.</p>
 
 <h3>zsh is not bash: four differences that bite</h3>
-${slide('lx-15', 5, 'zsh không phải bash: mảng từ 1, không tách từ, glob không khớp báo lỗi, # khi gõ tay')}
+${slide('lx-15', 5, 'zsh is not bash: arrays from 1, no word splitting, unmatched globs fail, # when typing')}
 <p>The same five-line file, run by both shells on the Mac. <code>zsh -f</code> starts zsh without reading any startup file, so what you see is zsh's default behaviour, not someone's configuration:</p>
 <pre><code class="language-bash"><span class="tok-comment"># z1.sh</span>
 arr=(tao cam le)
@@ -145,7 +145,7 @@ tao</div>
 <div class="callout warn"><strong>The practical rule: type in zsh, script in bash.</strong> Keep zsh as your interactive shell — its completion and history are excellent — but every script you write starts with <code>#!/usr/bin/env bash</code> and runs under bash, even on the Mac. Do not <code>source</code> a bash script into your zsh session and expect identical behaviour; run it as a program (<code>./script.sh</code> or <code>bash script.sh</code>) so the shebang decides.</div>
 
 <h3>BSD versus GNU: the measured table</h3>
-${slide('lx-15', 6, 'BSD vs GNU: cùng tên lệnh, khác cờ')}
+${slide('lx-15', 6, 'BSD vs GNU: the same command names, different flags')}
 <p>Every row below was run on the same day on the Mac (Apple's BSD tools, called by absolute path so no alias or function interferes) and in the Ubuntu 24.04 container (GNU coreutils 9.4, GNU sed 4.9, GNU grep 3.11). Earlier chapters met some of these one at a time — <code>sed -i ''</code> in Lesson 3.5, <code>grep</code> BRE and <code>\\|</code> in 3.3, <code>readlink -f</code> in 7.1 — this is the whole list in one place.</p>
 <table>
 <tr><th>Task</th><th>GNU (Ubuntu)</th><th>BSD (macOS) — measured</th><th>Works on both</th></tr>
@@ -163,7 +163,7 @@ ${slide('lx-15', 6, 'BSD vs GNU: cùng tên lệnh, khác cờ')}
 </table>
 
 <h3>Reading the errors, not just avoiding them</h3>
-${slide('lx-15', 7, 'Lỗi thật khi đem lệnh GNU sang Mac — và đọc lỗi đầu tiên cho đúng')}
+${slide('lx-15', 7, 'Real errors from taking GNU commands to a Mac, and reading the first error correctly')}
 <pre><code class="language-bash">printf 'mode=yes\\n' &gt; m.conf
 sed -i 's/yes/no/' m.conf</code></pre>
 <div class="out">sed: 1: "m.conf
@@ -176,7 +176,7 @@ sed -i 's/yes/no/' m.conf</code></pre>
 <div class="callout">Notice "GNU compatible" in the grep banner: Apple's grep accepts many GNU long options, but not <code>-P</code>. And Apple's <code>sort</code> is actually derived from GNU sort, so <code>sort -h</code> and <code>sort -V</code> work. "It's BSD, so it won't have X" is a guess; running the command is a measurement.</div>
 
 <h3>What is already the same — and the differences that make no noise</h3>
-${slide('lx-15', 8, 'Có thứ đã giống — và có thứ khác mà IM LẶNG (xargs với đầu vào rỗng)')}
+${slide('lx-15', 8, 'Some things are already the same, others differ SILENTLY (xargs with empty input)')}
 <p>Older blog posts are full of "macOS doesn't have <code>readlink -f</code>". On macOS 27, measured: <code>readlink -f ../lx-15/m.conf</code> prints the absolute path; <code>ls --color=auto</code> works; <code>sed -E</code> means extended regex on both; <code>xargs -r</code> is accepted. Apple has quietly closed some gaps. Others remain: <code>ls --time-style</code> is <code>unrecognized option</code>, <code>du -sb</code> is <code>invalid option -- b</code>.</p>
 <p>The dangerous differences are the ones that produce <em>no error</em>:</p>
 <pre><code>printf '' | xargs echo chay</code></pre>
@@ -191,7 +191,7 @@ g/a/y.log
 g/x.log</div>
 
 <h3>A script that runs in both places: detect capabilities, not machine names</h3>
-${slide('lx-15', 9, 'Script chạy cả hai nơi: dò khả năng, đừng dò tên máy')}
+${slide('lx-15', 9, 'Scripts that run on both: detect the feature, not the machine\'s name')}
 <pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
 case "\$(uname -s)" in
@@ -638,7 +638,7 @@ khong co timeout</div>
 <p class="lead">Lesson 15.1 was about the things a Mac does <em>differently</em>. This one is about the things it does <em>instead</em>: there is no <code>apt</code>, so there is Homebrew; there is no systemd and no cron worth using, so there is launchd; and there is a set of small commands — <code>pbcopy</code>, <code>open</code>, <code>mdfind</code>, <code>caffeinate</code>, <code>defaults</code>, <code>security</code> — that have no Linux equivalent and that make a Mac terminal genuinely pleasant. Every command here was run on the course Mac with read-only options; the few that would change the machine (installing a package, loading an agent) are printed, explained, and left for you to run on your own Mac.</p>
 
 <h3>Homebrew: the package manager macOS does not ship</h3>
-${slide('lx-15', 10, 'Homebrew: trình quản lý gói mà macOS không có sẵn')}
+${slide('lx-15', 10, 'Homebrew: the package manager macOS does not come with')}
 <p>On Ubuntu, <code>apt</code> installs into <code>/usr</code> and the system owns it (Chapter 10). macOS has no general package manager, and <code>/usr/bin</code> is protected by System Integrity Protection — not even root may write there. Homebrew fills the gap by installing everything under its own prefix, owned by your user, so <code>brew install</code> never needs <code>sudo</code>:</p>
 <pre><code class="language-bash">brew --prefix
 brew --version
@@ -685,7 +685,7 @@ git version 2.51.1
 </table>
 
 <h3>GNU tools on a Mac, and a Brewfile for the whole team</h3>
-${slide('lx-15', 11, 'GNU trên Mac: gọi tên có chữ g, hoặc đặt gnubin trước; Brewfile')}
+${slide('lx-15', 11, 'GNU on a Mac: call the g-prefixed name, or put gnubin first; Brewfile')}
 <p>Lesson 15.1's table has a simple escape hatch: install the GNU versions. They arrive with a <code>g</code> prefix so they do not shadow Apple's tools — Homebrew's own caveat, printed by <code>brew info coreutils</code>, says so:</p>
 <div class="out">==&gt; Caveats
 Commands also provided by macOS and the commands dir, dircolors, vdir have been installed with the prefix "g".
@@ -711,7 +711,7 @@ brew bundle cleanup                  <span class="tok-comment"># help: "Uninstal
 <p>Those four descriptions come from <code>brew bundle --help</code> on the course Mac (Homebrew 7.0.6), which also lists VS Code extensions, npm and Go packages among what a Brewfile can hold. It is the Mac equivalent of a <code>package.json</code> for the whole machine — a new teammate clones the repo, runs <code>brew bundle install</code>, and has the same major versions as everyone else.</p>
 
 <h3>launchd: one daemon replaces systemd and cron</h3>
-${slide('lx-15', 12, 'launchd thay cả systemd lẫn cron trên Mac')}
+${slide('lx-15', 12, 'launchd replaces both systemd and cron on a Mac')}
 <p>On Linux, systemd starts services and cron (or systemd timers) runs scheduled jobs — Chapter 11. On a Mac both jobs belong to <strong>launchd</strong>, which is process 1. A job is described by a <strong>property list</strong> (<code>.plist</code>, an XML file) instead of an INI-style unit file, but the ideas map almost one to one:</p>
 <table>
 <tr><th>Job</th><th>systemd / cron (Chapter 11)</th><th>launchd key</th></tr>
@@ -728,7 +728,7 @@ ${slide('lx-15', 12, 'launchd thay cả systemd lẫn cron trên Mac')}
 <p><code>cron</code> still exists on macOS, but a Mac sleeps. <code>man launchd.plist</code> on macOS 27 puts it plainly under <code>StartCalendarInterval</code>: "Unlike cron which skips job invocations when the computer is asleep, launchd will start the job the next time the computer wakes up" (several missed runs are merged into one). On a laptop, that is the difference between a backup that happens and one that does not.</p>
 
 <h3>A real LaunchAgent, written for you by brew services</h3>
-${slide('lx-15', 13, 'Một LaunchAgent thật: brew services viết plist hộ bạn — và PATH mặc định của launchd')}
+${slide('lx-15', 13, 'A real LaunchAgent: brew services writes the plist for you, and launchd\'s default PATH')}
 <p>The course Mac already has one: the PostgreSQL 14 that Homebrew runs in the background. Reading it touches nothing:</p>
 <pre><code class="language-bash">brew services list
 launchctl list | grep postgres
@@ -771,7 +771,7 @@ redis         none
 <div class="callout warn"><strong>launchd gives jobs <code>PATH=/usr/bin:/bin:/usr/sbin:/sbin</code> — no Homebrew.</strong> This is the cron lesson from Chapter 8 all over again, on a Mac. A plist whose <code>ProgramArguments</code> starts with <code>node</code> or whose script calls <code>jq</code> fails to find them, even though both work in your Terminal. Use absolute paths (<code>/opt/homebrew/bin/node</code>), or set <code>PATH</code> in <code>EnvironmentVariables</code>. And <code>~/.zshrc</code> is never read: launchd does not start a shell.</div>
 
 <h3>Writing your own agent: lint first, then bootstrap</h3>
-${slide('lx-15', 14, 'Tự viết plist: plutil -lint trước khi nạp; bootstrap/bootout thay load/unload')}
+${slide('lx-15', 14, 'Writing your own plist: plutil -lint before loading; bootstrap/bootout replace load/unload')}
 <p>A nightly backup at 03:00, as a user agent. This file was written in the lesson's scratch folder and checked with <code>plutil</code>; it was <strong>not</strong> loaded into launchd on the course Mac.</p>
 <pre><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 &lt;!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"&gt;
@@ -814,7 +814,7 @@ launchctl bootout gui/\$(id -u)/vn.cuongthai.sao-luu                            
 <div class="callout ok"><strong>Read <code>last exit code</code> the way you read a systemd status.</strong> <code>0</code> is success; a positive number is your script's exit code (Lesson 6.4); <code>127</code> almost always means the PATH problem above. The same <code>man launchctl</code> also warns that the output of <code>print</code> "is not guaranteed to remain stable across releases" and is meant for humans — read it, but do not parse it in scripts.</div>
 
 <h3>Commands only a Mac has</h3>
-${slide('lx-15', 15, 'Những lệnh chỉ Mac mới có — pbcopy, open, mdfind, caffeinate, defaults, security')}
+${slide('lx-15', 15, 'Commands only a Mac has: pbcopy, open, mdfind, caffeinate, defaults, security')}
 <p>These have no standard Linux equivalent, and each one replaces a mouse habit. Output measured on the course Mac; the clipboard demo uses the little-used "ruler" pasteboard so as not to overwrite anyone's real clipboard, and the Keychain demo uses a throw-away keychain file that was deleted afterwards.</p>
 <pre><code class="language-bash">echo "lenh da chep" | pbcopy -pboard ruler
 pbpaste -pboard ruler
@@ -856,7 +856,7 @@ rc=44</div>
 <p>On your own Mac you omit the keychain path and the item goes into your login keychain: <code>API_TOKEN=\$(security find-generic-password -s my-api -w)</code> inside a script, nothing on disk in plain text. <code>list-keychains -d user</code> was checked before and after the demo and showed only the login keychain both times.</p>
 
 <h3>Translating Linux diagnostics to macOS</h3>
-${slide('lx-15', 16, 'Dịch lệnh chẩn đoán Linux → macOS')}
+${slide('lx-15', 16, 'Translating diagnosis commands Linux → macOS')}
 <p>Lesson 12.5 had a short version of this table; here it is complete, every macOS command run on the course Mac:</p>
 <pre><code>sysctl -n hw.ncpu hw.memsize
 vm_stat | head -3
@@ -1347,7 +1347,7 @@ date | pbcopy -pboard ruler; pbpaste -pboard ruler</code></pre>
 <p class="lead">Half of a typical student project team works on Windows. For them, "learn Linux" starts with a choice they may not know they are making — WSL2, Git Bash, or something else — and the most common bug in a mixed team is invisible in every editor: a carriage return at the end of each line. This lesson explains the choice, how WSL2 is built and configured, and then takes the CRLF bug apart completely, reproduced for real in an Ubuntu container. <strong>A note on sources:</strong> the course has no Windows machine. Every <code>wsl</code> command and setting below is taken from Microsoft's documentation on learn.microsoft.com (read September 2026) and marked as such; no Windows output is shown, because none could be recorded honestly.</p>
 
 <h3>Three ways to get bash on Windows — only one is Linux</h3>
-${slide('lx-15', 17, 'Ba cách có bash trên Windows — chỉ một cách là Linux')}
+${slide('lx-15', 17, 'Three ways to get bash on Windows, and only one is Linux')}
 <table>
 <tr><th></th><th>WSL2 + Ubuntu</th><th>Git Bash</th><th>MSYS2 / Cygwin</th></tr>
 <tr><td>What it is</td><td>A real Linux kernel in a lightweight virtual machine, with a real distribution on top</td><td>"a BASH emulation used to run Git from the command line" (gitforwindows.org), with a small set of Unix tools</td><td>"a collection of tools and libraries providing you with an easy-to-use environment for building, installing and running native Windows software" (msys2.org), with <code>pacman</code></td></tr>
@@ -1358,7 +1358,7 @@ ${slide('lx-15', 17, 'Ba cách có bash trên Windows — chỉ một cách là 
 <p>The deciding question is simple: <em>will this script run on a Linux server?</em> If yes, test it where Linux is — WSL2 (or a container). Git Bash runs bash, but the programs around it are Windows programs pretending, so a script that "works in Git Bash" has not been tested on Linux. And <code>uname -s</code> tells a script which one it is in: <code>Linux</code> in WSL, a string starting with <code>MINGW64_NT</code> in Git Bash — which is why the portable script in Lesson 15.1 has a <code>MINGW*|MSYS*|CYGWIN*)</code> branch.</p>
 
 <h3>WSL2 is a real Linux virtual machine — just a very light one</h3>
-${slide('lx-15', 18, 'WSL2 là một máy ảo Linux thật — chỉ là rất nhẹ')}
+${slide('lx-15', 18, 'WSL2 is a real Linux virtual machine, just a very light one')}
 <p>Microsoft's comparison page states the architecture directly: WSL 2 "uses the latest and greatest in virtualization technology to run a Linux kernel inside of a lightweight utility virtual machine (VM). WSL2 runs Linux distributions as isolated containers inside the managed VM." The kernel "is built by Microsoft from the latest stable branch, based on the source available at kernel.org" and is updated through Windows Update. That is why WSL2 has full system-call compatibility — Docker, systemd and everything in Chapters 1–14 behave as on a server — while WSL1, the older translation layer, did not.</p>
 <p>Section 0.3 gave the install commands; here is the reference you will actually come back to (PowerShell or CMD; from <em>inside</em> Linux you must type <code>wsl.exe</code>, per Microsoft's "Basic commands for WSL"):</p>
 <table>
@@ -1376,7 +1376,7 @@ ${slide('lx-15', 18, 'WSL2 là một máy ảo Linux thật — chỉ là rất 
 <div class="callout ok"><strong><code>wsl --export</code> is your undo button.</strong> Before you try something risky from Chapter 14 (or before a Windows reinstall), <code>wsl --export Ubuntu D:\\backup\\ubuntu.tar</code> captures the whole distribution — installed packages, your <code>~</code>, everything — and <code>wsl --import</code> brings it back as a new distribution. It is the WSL equivalent of throwing a container away and starting a new one.</div>
 
 <h3>Keep your code in Linux's ~, not on /mnt/c</h3>
-${slide('lx-15', 19, 'Để mã nguồn trong ~ của Linux, đừng để ở /mnt/c')}
+${slide('lx-15', 19, 'Keep source code in Linux\'s ~, not in /mnt/c')}
 <p>A WSL2 distribution has its own ext4 disk. Your Windows drives are visible inside it under <code>/mnt/c</code>, <code>/mnt/d</code>…, and the Linux files are visible from Windows at <code>\\\\wsl$</code> in File Explorer. Both directions work — but crossing the boundary is slow, and Microsoft says so plainly in "Working across file systems": "For the fastest performance speed, store your files in the WSL file system if you are working in a Linux command line … If you're working in a Windows command line (PowerShell, Command Prompt), store your files in the Windows file system." Its example: use <code>/home/&lt;user name&gt;/Project</code>, not <code>/mnt/c/Users/&lt;user name&gt;/Project</code>. The feature table on "Comparing WSL Versions" marks "Performance across OS file systems" as a WSL1 strength and a WSL2 weakness — and <code>npm install</code>, <code>git status</code> on a large repo or a build touch thousands of small files, which is exactly the slow case.</p>
 <pre><code class="language-bash">cd ~ &amp;&amp; mkdir -p du-an &amp;&amp; cd du-an          <span class="tok-comment"># Linux side</span>
 git clone https://github.com/&lt;nhom&gt;/swp391.git
@@ -1393,7 +1393,7 @@ explorer.exe .                                 <span class="tok-comment"># open 
 <div class="callout warn"><strong>Two more reasons to stay off <code>/mnt/c</code> for code.</strong> Windows is case-insensitive and Linux is case-sensitive (Microsoft's own warning), so <code>Logo.png</code> and <code>logo.png</code> can collide on <code>/mnt/c</code> and a Linux-built project can behave differently there. And Linux permissions on Windows drives are only emulated: by default the <code>[automount]</code> <code>metadata</code> option is off, so <code>chmod +x deploy.sh</code> on <code>/mnt/c</code> does not stick — a script "loses" its executable bit for no visible reason.</div>
 
 <h3>wsl.conf for one distribution, .wslconfig for the whole VM</h3>
-${slide('lx-15', 20, 'wsl.conf cho MỘT distro, .wslconfig cho CẢ máy ảo — và luật 8 giây')}
+${slide('lx-15', 20, 'wsl.conf for ONE distro, .wslconfig for the WHOLE VM, and the 8-second rule')}
 <p>Microsoft's "Advanced settings configuration in WSL" separates the two files cleanly: <code>/etc/wsl.conf</code> lives inside a distribution and configures that distribution (boot, automount, network, interop, default user); <code>%UserProfile%\\.wslconfig</code> lives on the Windows side and configures the virtual machine that all WSL2 distributions share (memory, processors, networking mode).</p>
 <pre><code class="language-ini"># /etc/wsl.conf — inside the distribution (sudo nano /etc/wsl.conf)
 [boot]
@@ -1417,7 +1417,7 @@ networkingMode=mirrored      # Windows 11 22H2 or later</code></pre>
 <p><strong>Networking.</strong> The default mode is NAT. From Windows you can reach a server running in WSL at <code>localhost</code> (<code>localhost:3000</code> in your Windows browser works); from WSL to a server running on Windows you need the Windows host's IP, which Microsoft shows as <code>ip route show | grep -i default | awk '{ print \$3}'</code>. With <code>networkingMode=mirrored</code> (Windows 11 22H2+), Microsoft lists the benefits as IPv6 support, connecting to Windows servers from Linux with <code>127.0.0.1</code>, better VPN compatibility, multicast, and reaching WSL directly from the LAN. One practical consequence: a dev server that must be reached from another machine usually has to listen on <code>0.0.0.0</code>, not <code>127.0.0.1</code> — the same rule as Chapter 9.</p>
 
 <h3>CRLF: the bug that reaches your server</h3>
-${slide('lx-15', 21, "CRLF: script của bạn Windows vỡ trên Linux — $'\\r': command not found")}
+${slide('lx-15', 21, "CRLF: a Windows teammate's script breaks on Linux: $'\\r': command not found")}
 <p>Windows ends a line of text with two bytes, carriage return + line feed (<code>\\r\\n</code>, "CRLF"); Linux and macOS with one (<code>\\n</code>, "LF"). An editor hides the difference. Bash does not. Section 0.5 told the story; here is the complete anatomy, rebuilt in an Ubuntu 24.04 container from a four-line script saved with Windows line endings:</p>
 <pre><code>printf '#!/bin/bash\\r\\n\\r\\necho "Xin chao"\\r\\ncd /tmp\\r\\n' &gt; deploy.sh; chmod +x deploy.sh
 ./deploy.sh
@@ -1465,7 +1465,7 @@ rc=3
 <p>The port "looks" like 3000 in <code>echo</code>, yet curl rejects the URL. Lesson 6.5 showed the <code>\${v%\$'\\r'}</code> trim for values read in a loop; the real fix is to stop the <code>\\r</code> entering the repository at all.</p>
 
 <h3>Stop CRLF at the source: .gitattributes beats core.autocrlf</h3>
-${slide('lx-15', 22, 'Chặn CRLF từ gốc: .gitattributes thắng core.autocrlf')}
+${slide('lx-15', 22, 'Stop CRLF at the root: .gitattributes beats core.autocrlf')}
 <p>Git can convert line endings for you. GitHub's documentation describes <code>core.autocrlf true</code> on Windows as making checked-out files "correct for Windows" while converting "to Unix style when you commit". The Git for Windows installer offers that setting during installation. The problem is that <code>core.autocrlf</code> is a setting on <em>each person's machine</em>. Simulated in the container — <code>autocrlf=true</code> is exactly what a Windows checkout does:</p>
 <pre><code class="language-bash">git config --global core.autocrlf true
 git clone -q goc may-win; cd may-win
@@ -1902,7 +1902,7 @@ git ls-files --eol; file deploy.sh</code></pre>
 <p class="lead">Sooner or later you will need to automate something on Windows itself — a teammate's setup script, a Windows service, a build on a Windows CI runner — and the native tool there is PowerShell. You do not have to start from zero: pipes, variables, exit codes and "read the error" all carry over. What changes is one big idea — PowerShell pipes <em>objects</em>, not text — plus a vocabulary of long, regular command names. All PowerShell output in this lesson is real, from <strong>PowerShell 7.6.6</strong> (the official <code>linux-arm64</code> build) running inside the course's Ubuntu 24.04 container; PowerShell 7 is cross-platform, so the language behaves the same on Windows, macOS and Linux. Windows-only behaviour (aliases, execution policy defaults) is quoted from Microsoft's documentation and marked as such.</p>
 
 <h3>The one idea: objects in the pipe, not lines of text</h3>
-${slide('lx-15', 23, 'PowerShell chuyền ĐỐI TƯỢNG qua ống, không phải chữ')}
+${slide('lx-15', 23, 'PowerShell passes OBJECTS through the pipe, not text')}
 <p>Everything in Chapter 3 rests on text: <code>ls -l</code> prints lines, and <code>sort -k5 -n</code> and <code>awk '{print \$9}'</code> work because you <em>know</em> that column 5 is the size and column 9 the name. It works — until a file name contains a space, or <code>ls</code> on another system prints a different number of columns. Here is "the biggest file in <code>logs</code>" both ways, measured in the container:</p>
 <pre><code class="language-bash">ls -l logs | sort -k5 -n | tail -1 | awk '{print \$9}'           <span class="tok-comment"># bash: parse text</span></code></pre>
 <pre><code class="language-powershell">Get-ChildItem logs | Sort-Object Length | Select-Object -Last 1 | ForEach-Object Name</code></pre>
@@ -1925,7 +1925,7 @@ ls /tmp/logs | ForEach-Object { \$_.GetType().Name } | Select-Object -First 1</c
 String</div>
 
 <h3>The translation table</h3>
-${slide('lx-15', 24, 'Bảng dịch bash → PowerShell')}
+${slide('lx-15', 24, 'The bash → PowerShell translation table')}
 <p>PowerShell commands (<em>cmdlets</em>) are named <strong>Verb-Noun</strong> — <code>Get-Process</code>, <code>Stop-Process</code>, <code>Get-Content</code> — so once you know the pattern you can guess names, and <code>Get-Command -Noun Process</code> lists them all (<code>Debug-Process, Get-Process, Start-Process, Stop-Process, Switch-Process, Wait-Process</code> in the container). Parameters are named too, and can be shortened as long as they stay unambiguous.</p>
 <table>
 <tr><th>Task</th><th>bash</th><th>PowerShell</th></tr>
@@ -1949,7 +1949,7 @@ ${slide('lx-15', 24, 'Bảng dịch bash → PowerShell')}
 <p>Two details that trip bash users: comparison operators are words (<code>-eq</code>, <code>-ne</code>, <code>-gt</code>, <code>-lt</code>, <code>-like</code>, <code>-match</code>), because <code>&gt;</code> is redirection — the same reason bash's <code>[</code> uses <code>-gt</code> (Lesson 6.4). And the escape character is the backtick (<code>&#96;n</code> is a newline), not the backslash — which is why Windows paths like <code>C:\\Users</code> need no escaping.</p>
 
 <h3>PowerShell 7 running for real on Linux</h3>
-${slide('lx-15', 25, 'PowerShell 7 chạy thật trên Linux: đo trong container')}
+${slide('lx-15', 25, 'PowerShell 7 running for real on Linux: measured in a container')}
 <p>Microsoft publishes PowerShell 7 for Windows, macOS and Linux; the executable is <code>pwsh</code>, a name chosen, per Microsoft's "Differences between Windows PowerShell 5.1 and PowerShell 7.x", to support "side-by-side installations of Windows PowerShell and PowerShell". So a Windows machine usually has two: the built-in <strong>Windows PowerShell 5.1</strong> (<code>powershell.exe</code>, blue window) and, if installed, <strong>PowerShell 7</strong> (<code>pwsh.exe</code>). Everything in this lesson targets 7. The course installed it in the Ubuntu container because the <code>mcr.microsoft.com/powershell</code> image has no arm64 build (its manifest lists only amd64, arm and Windows); on your Mac, <code>brew info powershell</code> reports <code>powershell: stable 7.6.6 (bottled)</code>.</p>
 <pre><code class="language-powershell">Select-String ERROR logs/app.log
 Get-ChildItem logs | Where-Object Length -gt 100 | ForEach-Object Name
@@ -1983,7 +1983,7 @@ PSCustomObject</div>
 <p>And variables cross the boundary the way Chapter 8 taught: <code>\$env:APP_ENV = "prod"; bash -c 'echo \$APP_ENV'</code> printed <code>prod</code> — <code>\$env:</code> variables are real environment variables, inherited by child processes of any kind.</p>
 
 <h3>&amp;&amp; checks whether the command succeeded — not whether it printed True</h3>
-${slide('lx-15', 26, '&& của PowerShell xét LỆNH chạy được, không xét True/False')}
+${slide('lx-15', 26, 'PowerShell\'s && asks whether the COMMAND ran, not True/False')}
 <p>Microsoft's <code>about_Pipeline_Chain_Operators</code>: "Beginning in PowerShell 7, PowerShell implements the <code>&amp;&amp;</code> and <code>||</code> operators", and "these operators use the <code>\$?</code> and <code>\$LASTEXITCODE</code> variables to determine if a pipeline failed". Read that carefully, because a bash user's instinct produces this, measured:</p>
 <pre><code class="language-powershell">Test-Path /khongco &amp;&amp; "co" || "khong"
 if (Test-Path /khongco) { "co" } else { "khong" }</code></pre>
@@ -2012,7 +2012,7 @@ echo Write-Output</div>
 <p>(Error line shortened; PowerShell prints it with a line/column frame.) So <code>ls | Sort-Object Length</code> sorts objects on Windows and sorts <em>strings</em> on Linux. A <code>.ps1</code> meant to run everywhere spells out full cmdlet names — which is also what the PowerShell linter PSScriptAnalyzer asks for (it flags aliases used in scripts).</p>
 
 <h3>Writing and running a .ps1 script</h3>
-${slide('lx-15', 27, 'Chạy script .ps1: tham số, mã thoát, execution policy')}
+${slide('lx-15', 27, 'Running .ps1 scripts: parameters, exit codes, execution policy')}
 <p>A PowerShell script declares its parameters with <code>param()</code> — typed, named and defaulted, with no <code>getopts</code> loop to write (compare Lesson 7.2):</p>
 <pre><code class="language-powershell"># dem-loi.ps1
 param(
@@ -2047,7 +2047,7 @@ Unblock-File .\\setup.ps1                                   # clear the "downloa
 <div class="pitfall co-tieu-de"><strong>Do not "fix" a blocked script by opening the whole machine.</strong> The advice most often pasted into group chats is <code>Set-ExecutionPolicy Unrestricted</code> as Administrator. It works, and it is the wrong lesson. Microsoft's own documentation says "the execution policy isn't a security boundary, it's defense in depth" — it exists to stop you running a script <em>by accident</em>, and anyone can bypass it on purpose. The proportionate fix is <code>Set-ExecutionPolicy RemoteSigned -Scope CurrentUser</code> (your account only, no admin), plus <code>Unblock-File</code> for one script you downloaded and actually read. The same instinct from Chapter 4 applies: do not reach for the biggest hammer (<code>chmod 777</code>, <code>sudo</code>, <code>Unrestricted</code>) because the error message was annoying.</div>
 
 <h3>When to use which</h3>
-${slide('lx-15', 28, 'Khi nào dùng cái nào — bash, WSL2, Git Bash, PowerShell, zsh + Homebrew')}
+${slide('lx-15', 28, 'When to use which: bash, WSL2, Git Bash, PowerShell, zsh + Homebrew')}
 <table>
 <tr><th>Job</th><th>Use</th><th>Why</th></tr>
 <tr><td>Deploy script for the Ubuntu VPS</td><td>bash, <code>#!/usr/bin/env bash</code></td><td>the server has bash; Chapters 7 and 13</td></tr>
@@ -2482,8 +2482,8 @@ x=5, x+1=6
 <li>I can recognise CRLF from its error messages, prove it with <code>file</code>/<code>cat -A</code>, and stop it with <code>.gitattributes</code>.</li>
 <li>I can translate a simple bash pipeline into PowerShell and explain what <code>&amp;&amp;</code> checks there.</li>
 </ul>
-${slide('lx-15', 30, 'Bảng tra nhanh Chương 15 (1/2): macOS')}
-${slide('lx-15', 31, 'Bảng tra nhanh Chương 15 (2/2): Windows, WSL, CRLF, PowerShell')}
+${slide('lx-15', 30, 'Quick reference: Chapter 15 (1/2): macOS')}
+${slide('lx-15', 31, 'Quick reference: Chapter 15 (2/2): Windows, WSL, CRLF, PowerShell')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 15 · Kiểm tra</span>

@@ -67,7 +67,7 @@ ${gallery('dk-11', [
 <p class="lead">A container that has crashed is not automatically a problem; a container that stays crashed is. Restart policies are the cheapest resilience Docker offers — one word per service — and the difference between the right word and the wrong one shows up at three in the morning, or after a power cut you did not know about.</p>
 
 <h3>The four policies</h3>
-${slide('dk-11', 3, 'Bốn chính sách restart — unless-stopped là mặc định đúng')}
+${slide('dk-11', 3, 'Four restart policies; unless-stopped is the right default')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">no</span><span class="lz-t">the default; never restarted</span><span class="lz-d">Correct for migrations, seeds, one-off jobs, anything whose <em>job</em> is to exit. Wrong for every long-running service, and it is what you get by omitting the key.</span></div>
   <div class="lz-step"><span class="lz-k">on-failure[:5]</span><span class="lz-t">only on a non-zero exit, optionally capped</span><span class="lz-d">A clean exit is respected. Right for a batch worker that legitimately finishes; the count limit stops an unfixable failure from retrying forever.</span></div>
@@ -81,7 +81,7 @@ sleep 25 &amp;&amp; docker inspect -f '{{ .RestartCount }} restarts, state={{ .S
 <p>Docker does not hammer: the delay doubles from 100ms up to a one-minute ceiling, and resets once the container stays up for ten seconds. That is why a container failing every two seconds shows seven restarts in twenty-five seconds (measured on Docker Engine 29.6), not twelve — and why a genuinely broken service settles into a slow, quiet loop instead of consuming the machine.</p>
 
 <h3>Run it step by step: time the backoff yourself</h3>
-${slide('dk-11', 4, 'Độ trễ restart nhân đôi — đo thật bằng docker events')}
+${slide('dk-11', 4, 'The restart delay doubles each time, measured with docker events')}
 <p>"The delay doubles" is easy to read and hard to picture. You can watch it happen in two terminals. The container below sleeps two seconds and exits with code 1 — a stand-in for an API that crashes because the database is not up yet.</p>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Step 1 · start a container that always fails</span><span class="lz-t">docker run -d --name flaky --restart on-failure alpine:3.20 sh -c 'sleep 2; exit 1'</span><span class="lz-d"><code>--restart on-failure</code> means "restart me only when I exit with a non-zero code", and <code>exit 1</code> guarantees that.</span></div>
@@ -113,7 +113,7 @@ docker events --filter container=flaky --filter event=start --filter event=die \
 <div class="callout"><strong>On a Mac the same demo works</strong>, with one difference: <code>timeout</code> does not exist in macOS's shell, so stop the <code>docker events</code> window with <code>Ctrl+C</code>. The delays are decided by the daemon inside Docker Desktop's VM and follow the same doubling.</div>
 
 <h3>Change a policy without recreating the container</h3>
-${slide('dk-11', 5, 'docker update sửa chính sách tại chỗ; on-failure:3 bỏ cuộc sau 3 lần')}
+${slide('dk-11', 5, 'docker update changes the policy in place; on-failure:3 gives up after 3 tries')}
 <p>Two small facts save a lot of pain on a live server. First, you do not need to delete a container to fix a forgotten <code>--restart</code>: <code>docker update</code> changes the policy of a running container in place, keeping its writable layer and its logs. Second, a capped <code>on-failure</code> really does give up — and when it does, the container just sits in <code>Exited</code>, with nothing else to tell you.</p>
 <pre><code class="language-bash">docker run -d --name cap --restart on-failure:3 alpine sh -c 'exit 3'
 sleep 5
@@ -132,7 +132,7 @@ unless-stopped</div>
 <p>Real output from a Mac (Docker Desktop, Engine 29.8). In Compose you do not use <code>docker update</code>: write <code>restart: unless-stopped</code> in the file and run <code>docker compose up -d</code>, which recreates only the services whose configuration changed.</p>
 
 <h3>A reboot does not always bring the stack back</h3>
-${slide('dk-11', 6, 'Reboot: dockerd dựng lại container theo chính sách — không theo depends_on')}
+${slide('dk-11', 6, 'Reboot: dockerd brings containers back by policy, not by depends_on')}
 <pre><code class="language-bash">systemctl is-enabled docker
 docker info --format '{{ .LiveRestoreEnabled }}'
 sudo reboot
@@ -199,7 +199,7 @@ systemctl status blog --no-pager | head -4</code></pre>
 </table>
 
 <h3>Reading a crash loop</h3>
-${slide('dk-11', 7, 'Ba con số đọc một vòng lặp sập trước khi đọc log')}
+${slide('dk-11', 7, 'Three numbers that explain a crash loop before you read the log')}
 <pre><code class="language-bash">docker ps -a --format 'table {{.Names}}\\t{{.Status}}' | head -4
 docker inspect -f '{{ .RestartCount }} {{ .State.ExitCode }} {{ .State.OOMKilled }}' blog-api-1
 docker compose logs --tail 5 api</code></pre>
@@ -490,7 +490,7 @@ blog-api-1  |    triggerUncaughtException(err)</div>
 <p class="lead">Without limits, a container may use every byte and every core on the machine. That is convenient right up to the moment one leaking process takes the whole server down — the database included — instead of just itself. Limits turn a total outage into one restarted container, which is the entire trade.</p>
 
 <h3>The failure they prevent</h3>
-${slide('dk-11', 8, 'Không hạn mức: một chỗ rò kéo chết luôn Postgres')}
+${slide('dk-11', 8, 'No limits: one leak takes Postgres down with it')}
 <pre><code class="language-bash"><span class="tok-comment"># No limit: this container will happily consume the host</span>
 docker run --rm alpine:3.20 sh -c 'x=""; while :; do x="$x$(head -c 1M /dev/zero | tr "\\0" "a")"; done' &amp;
 free -m | head -2</code></pre>
@@ -503,7 +503,7 @@ docker run --rm -m 128m --name greedy alpine:3.20 \\
 <div class="callout warn"><strong>Exit 137 is 128 + 9: the process was killed by SIGKILL.</strong> On a container with a memory limit that almost always means the cgroup OOM killer, but not always — a <code>docker kill</code> produces the same code. <code>docker inspect -f '{{ .State.OOMKilled }}'</code> is the field that tells you which, and it is worth checking before you go looking for a memory leak that is not there.</div>
 
 <h3>Run it step by step: an OOM kill and its three pieces of evidence</h3>
-${slide('dk-11', 9, 'Exit 137, sự kiện oom và dòng dmesg — ba bằng chứng của một cú OOM')}
+${slide('dk-11', 9, 'Exit 137, the oom event and the dmesg line: three proofs of an OOM kill')}
 <p>The loop above works, but it takes a while and on a host with swap it may not die at all (Lesson 1.1: the real ceiling is RAM + swap). This version is instant and certain: <code>dd</code> asks for one 200 MB buffer inside a 128 MB container that is not allowed any swap.</p>
 <pre><code class="language-bash">docker run --name oom --memory 128m --memory-swap 128m \\
   alpine dd if=/dev/zero of=/dev/null bs=200M count=1 ; echo "exit: $?"
@@ -530,7 +530,7 @@ Memory cgroup out of memory: Killed process 511503 (dd) total-vm:206436kB, anon-
 <div class="callout"><strong>On a Mac</strong> the first two commands give exactly the same <code>exit: 137</code> and <code>OOMKilled=true</code>. The <code>dmesg</code> line comes from Docker Desktop's VM kernel, not from macOS.</div>
 
 <h3>Setting limits in compose</h3>
-${slide('dk-11', 10, 'deploy.resources trong compose = mấy con số ghi vào cgroup')}
+${slide('dk-11', 10, 'deploy.resources in compose = a few numbers written to the cgroup')}
 <pre><code class="language-bash">services:
   api:
     deploy:
@@ -561,7 +561,7 @@ ${slide('dk-11', 10, 'deploy.resources trong compose = mấy con số ghi vào c
 </div>
 
 <h3>CPU runs out slowly, memory runs out suddenly</h3>
-${slide('dk-11', 11, 'Hết CPU thì CHẬM, hết RAM thì CHẾT')}
+${slide('dk-11', 11, 'Out of CPU it gets SLOW, out of RAM it DIES')}
 <p>The two limits look alike in YAML and behave completely differently. Memory is a wall: one byte over and the kernel kills the process. CPU is a tap: the container gets a fixed share of time per 100 ms and simply runs slower when it wants more. You can see the tap closing with an infinite loop that would happily use a whole core:</p>
 <pre><code class="language-yaml">services:
   burn:
@@ -585,7 +585,7 @@ dk11-lim-burn-1   49.77%    660KiB / 64MiB</div>
 </table>
 
 <h3>Swap: the ceiling you did not set</h3>
-${slide('dk-11', 12, 'Chỉ đặt memory thì swap được gấp đôi; mem_swappiness bị bỏ qua trên cgroup v2')}
+${slide('dk-11', 12, 'Set only memory and swap may double it; mem_swappiness is ignored on cgroup v2')}
 <p>Set only a memory limit and Docker quietly allows the same amount again in swap. Here is the <code>burn</code> service above, which set <code>memory: 64M</code> and nothing else, and then the old <code>mem_swappiness</code> trick:</p>
 <pre><code class="language-bash">docker inspect -f 'mem={{.HostConfig.Memory}} swap={{.HostConfig.MemorySwap}}' dk11-lim-burn-1
 docker run --rm --memory 128m --memory-swappiness 0 alpine echo ok</code></pre>
@@ -620,7 +620,7 @@ blog-worker-1  0.44%     88.7MiB / 256MiB      34.65%</div>
 <div class="callout ok"><strong>Pick limits from measurement, not from a round number you liked.</strong> Run the service under realistic load, watch <code>MEM USAGE</code> for a day, and set the limit at roughly twice the steady-state peak. Too tight and you get restarts under normal traffic spikes; too loose and the limit never fires, which means it is not protecting anything. And leave headroom on the host: the sum of all limits should be comfortably below total RAM, because limits cap containers, not the kernel, the daemon, or your ssh session.</div>
 
 <h3>The runtime has its own idea of memory</h3>
-${slide('dk-11', 13, 'Node 20+ tự đọc trần cgroup — Node 18 thì không')}
+${slide('dk-11', 13, 'Node 20+ reads the cgroup limit by itself; Node 18 does not')}
 <pre><code class="language-javascript">docker run --rm -m 512m node:22-alpine \\
   node -e "console.log('heap cap:', (require('v8').getHeapStatistics().heap_size_limit/1048576).toFixed(0)+'MB')"
 docker run --rm -m 512m -e NODE_OPTIONS=--max-old-space-size=384 node:22-alpine \\
@@ -947,7 +947,7 @@ heap cap: 387MB</div>
 <p class="lead">Docker captures whatever your process writes to stdout and stderr and stores it on the host. That is a good design, and it has one dangerous default: with the standard <code>json-file</code> driver, nothing rotates unless you say so. A chatty service will fill the disk, and on a small VPS the disk it fills is the one holding your database.</p>
 
 <h3>Where the logs actually are</h3>
-${slide('dk-11', 14, 'Log đi đâu: stdout → dockerd → một file JSON trên máy chủ')}
+${slide('dk-11', 14, 'Where logs go: stdout → dockerd → a JSON file on the host')}
 <pre><code class="language-bash">docker inspect -f '{{ .LogPath }}' blog-api-1
 sudo ls -lh "$(docker inspect -f '{{ .LogPath }}' blog-api-1)"
 docker inspect -f '{{ .HostConfig.LogConfig.Type }} {{ .HostConfig.LogConfig.Config }}' blog-api-1</code></pre>
@@ -995,7 +995,7 @@ Containers      38        11        882.6MB   553.8MB (62%)
 <p>Real output, same Mac, a few seconds later. <code>docker ps -s</code> reports the container's <em>writable layer</em> — 4.1 kB — and the 33 MB log file is not part of it. <code>docker system df</code> counts images, containers' writable layers, volumes and build cache, and the log file is none of those. The only honest instruments are <code>du</code> on <code>/var/lib/docker/containers</code> and, in the end, <code>df -h /var/lib/docker</code>.</p>
 
 <h3>Rotation, two places to set it</h3>
-${slide('dk-11', 18, 'Đặt xoay vòng ở hai nơi — daemon.json phải RESTART, không phải reload')}
+${slide('dk-11', 18, 'Set rotation in two places; daemon.json needs a RESTART, not a reload')}
 <pre><code><span class="tok-comment"># Per service, in compose — explicit and reviewable</span>
 services:
   api:
@@ -1028,7 +1028,7 @@ docker info --format 'driver={{ .LoggingDriver }}'</code></pre>
 </div>
 
 <h3>Cleaning up after it has already happened</h3>
-${slide('dk-11', 17, 'rm một file đang mở KHÔNG trả chỗ — truncate thì trả ngay')}
+${slide('dk-11', 17, 'rm on an open file does NOT free the space; truncate frees it at once')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Confirm it is logs</span><span class="lz-t">du -sh on the containers directory</span><span class="lz-d">Compare against <code>docker system df</code>. Big number here and a small one there means log files, not images or volumes.</span></div>
   <div class="lz-step"><span class="lz-k">2 · Truncate, do not delete</span><span class="lz-t">truncate -s 0 the log file</span><span class="lz-d">Deleting the file while the container holds it open frees nothing — the space returns only when the process exits. Truncating reclaims it immediately, with the container still running.</span></div>
@@ -1448,7 +1448,7 @@ blog-api-1  | closed cleanly in 412ms</div>
 <p class="note-ct">That 10 s is the Linux engine. Re-measured on 13/11/2026 on a Mac with Docker Desktop (Engine 29.8), a Node process without a handler was killed after about <strong>3.19 s</strong> — still SIGKILL, still exit 137, still every in-flight request dropped, just sooner. The grace period you get depends on where Docker runs, which is one more reason to handle SIGTERM yourself and state <code>stop_grace_period</code> explicitly instead of relying on the default.</p>
 
 <h3>Build elsewhere, swap here</h3>
-${slide('dk-11', 21, 'Dựng ở máy khác, VPS chỉ kéo về và tráo — ba sự cố thật khi dựng trên VPS')}
+${slide('dk-11', 21, 'Build elsewhere, the VPS only pulls and swaps: three real incidents from building on the VPS')}
 <p>Three real incidents from one student project running on a 6 GB VPS explain this section better than any rule. <strong>First</strong>, building the frontend and backend images in parallel on the server killed <code>next build</code> with exit 137 — the same OOM as Lesson 11.2, but during a build, so the deploy simply failed; the fix at the time was to build one image after the other, which took about 15 minutes. <strong>Second</strong>, the build cache grew to 7.6 GB on the very disk that held Postgres, and one deploy died halfway with <code>no space left on device</code> while <code>next build</code> was writing. <strong>Third</strong>, after moving builds to a home machine, a script built the wrong Dockerfile: an Alpine (musl) base carrying a Prisma engine compiled for glibc. The build was green, the push was green, the swap was green — and the API restarted forever and answered 502 for seven minutes. A green build does not prove the image runs; that project now checks the libc ↔ engine pair before pushing.</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Do not build on the production host</span><span class="v">A build competes for CPU and memory with the running site, and it fills the disk with cache. On a 6GB VPS, parallel frontend and backend builds have been OOM-killed here; on the same machine, build cache once grew to 7.6GB on the disk holding Postgres.</span></div>
@@ -1493,7 +1493,7 @@ jobs:
 <div class="callout warn"><strong>Do not make deploying a side effect of <code>git push</code>.</strong> This repository ran two deploy workflows on every push to <code>main</code> and they raced each other into real outages twice: once a feed returning 500 because the schema lagged the image, once a backend recreate race leaving <code>Exited(137)</code> and orphan containers. Both workflows are now <code>workflow_dispatch</code> only, and deploying is a script a person runs. Pushing code and changing production are different decisions; keep them separate, and if you do wire them together, add a <code>concurrency</code> group so two deploys can never overlap.</div>
 
 <h3>A deploy workflow you can copy — started by hand, one at a time</h3>
-${slide('dk-11', 22, 'Deploy là một script NGƯỜI chạy — không phải hệ quả của git push')}
+${slide('dk-11', 22, 'A deploy is a script a PERSON runs, not a side effect of git push')}
 <p>The workflow above is "the shape". Here is a complete version with the two lessons of that project built in: it only starts when a person clicks <em>Run workflow</em>, and a <code>concurrency</code> group makes a second run wait instead of racing the first. It is written for learning and was not run on GitHub for this course; the action versions are the current major releases as of 09/2026. The GitHub Actions course on this site explains every line of Actions itself, and the Deploy to VPS course covers the server side (users, SSH keys, firewall).</p>
 <pre><code class="language-yaml"># .github/workflows/deploy.yml
 name: deploy
@@ -1556,7 +1556,7 @@ jobs:
 </table>
 
 <h3>Run it step by step: tag by commit, ship a broken version, roll back</h3>
-${slide('dk-11', 23, 'Tag theo commit ⇒ biết đang chạy bản nào, quay lui là một lệnh')}
+${slide('dk-11', 23, 'Tag by commit ⇒ you know what is running, and rolling back is one command')}
 <p>The same small API, three commits. v3 is deliberately broken: it answers every request with HTTP 500, like a release whose code expects a schema the database does not have.</p>
 <pre><code class="language-bash">git log --oneline
 TAG=5b502fc docker compose up -d ; sleep 3 ; curl -s -w '%{http_code}\\n' localhost:18110
@@ -1582,7 +1582,7 @@ api       api:e76553c   Up 3 seconds</div>
 <p>Real output from a Mac (names shortened from <code>dk11-api</code>/<code>dk11-blog</code>). The rollback command itself took 0.35 s; the service was answering again after its own 2-second start. Nothing had to be rebuilt, and nothing had to be guessed: the previous version has a name.</p>
 
 <h3>Let the deploy notice a broken release: up --wait</h3>
-${slide('dk-11', 24, 'up -d --wait bắt ảnh hỏng NGAY lúc deploy (exit 1)')}
+${slide('dk-11', 24, 'up -d --wait catches a broken image DURING the deploy (exit 1)')}
 <p>Plain <code>up -d</code> returned 0 for the broken v3 above — it only reports that the container <em>started</em>. Add a healthcheck and <code>--wait</code>, and compose waits until the container is healthy, or fails:</p>
 <pre><code class="language-yaml">    healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:3000/"]   <span class="tok-comment"># busybox wget exists in node:22-alpine</span>
@@ -1602,7 +1602,7 @@ unhealthy wget: server returned error: HTTP/1.1 500 Internal Server Error</div>
 <p>Real output from a Mac: the good version became healthy in 6 seconds; the broken one was reported unhealthy after 14 seconds and the command exited with 1. That exit code is what turns "we found out from users" into "the script rolled back by itself": <code>TAG=$NEW docker compose up -d --wait || TAG=$PREV docker compose up -d --no-build --wait</code>. One limit to know: <code>--wait</code> catches a release that is broken <em>on start</em>. A bug that appears only for some requests needs the smoke test and the monitoring of Lesson 11.5.</p>
 
 <h3>Rolling back in forty seconds</h3>
-${slide('dk-11', 25, 'Có migration thì quay lui KHÔNG còn là một lệnh')}
+${slide('dk-11', 25, 'With a migration, rolling back is NO longer one command')}
 <pre><code class="language-bash"><span class="tok-comment"># The best case: the previous image is still on the host</span>
 docker images --format '{{.Repository}}:{{.Tag}}\\t{{.CreatedSince}}' | grep api | head -3
 TAG=&lt;previous-sha&gt; docker compose -f compose.yaml -f compose.prod.yaml up -d --no-build api
@@ -2041,7 +2041,7 @@ a91c4e7b2f60	213MB</div>
 <p class="lead">Docker accumulates. Images you replaced, containers you stopped, build cache from every deploy, volumes from experiments — all of it stays until something removes it. On a single-disk VPS that accumulation eventually meets your database, and the failure is total rather than gradual.</p>
 
 <h3>The four things that grow</h3>
-${slide('dk-11', 26, 'Bốn thứ phình ra — docker system df trên máy Mac của người viết')}
+${slide('dk-11', 26, 'Four things that grow: docker system df on the author\'s Mac')}
 <pre><code class="language-bash">docker system df</code></pre>
 <div class="out">TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
 Images          24        6         8.412GB   6.109GB (72%)
@@ -2057,7 +2057,7 @@ Build Cache     412       0         7.611GB   7.611GB</div>
 </div>
 
 <h3>Safe cleanup, and the flag that is not</h3>
-${slide('dk-11', 27, 'Thang prune: bắt đầu ở bậc an toàn, dừng lại trước bậc đỏ')}
+${slide('dk-11', 27, 'The prune ladder: start on the safe step, stop before the red one')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">docker builder prune -f</span><span class="lz-t">safest and usually the biggest win</span><span class="lz-d">Removes build cache only. Nothing running is affected; the next build is slower and that is the entire cost. Start here.</span></div>
   <div class="lz-step"><span class="lz-k">docker image prune -f</span><span class="lz-t">removes dangling (untagged) images</span><span class="lz-d">Layers no tag points at any more. Safe, though it is also where a rollback image may be hiding if the tag was reused (Lesson 11.4).</span></div>
@@ -2117,7 +2117,7 @@ Total:	580.9MB</div>
 </table>
 
 <h3>A cleanup job that runs itself</h3>
-${slide('dk-11', 28, 'Dọn tự động, nhưng phải báo cả khi THÀNH CÔNG')}
+${slide('dk-11', 28, 'Clean up automatically, but report SUCCESS too')}
 <pre><code class="language-bash"><span class="tok-comment"># /etc/cron.weekly/docker-cleanup — or a scheduled CI job over ssh</span>
 #!/usr/bin/env bash
 set -Eeuo pipefail
@@ -2135,7 +2135,7 @@ echo "docker-cleanup: &#36;{BEFORE}G → &#36;{AFTER}G free"
 <div class="callout ok"><strong>Note the last line: it reports success <em>and</em> failure to a heartbeat service.</strong> A cleanup job that silently stops running is worse than no cleanup job, because you have stopped watching the disk on the assumption that something else is. Pinging on success means the absence of a ping is itself an alert — the pattern from Lesson 7.5, and the reason this project runs a weekly VPS cleanup workflow whose secrets are documented as never-delete.</div>
 
 <h3>The minimum monitoring worth having</h3>
-${slide('dk-11', 29, 'Giám sát tối thiểu: 5 phép kiểm bắt gần hết những gì làm sập trang nhỏ')}
+${slide('dk-11', 29, 'Minimum monitoring: 5 checks that catch almost everything that takes a small site down')}
 <pre><code class="language-bash"><span class="tok-comment"># ops/watch.sh — five checks, one cron, no infrastructure</span>
 #!/usr/bin/env bash
 set -Eeuo pipefail
@@ -2529,7 +2529,7 @@ blog-api-1 38.12%
 <li>I can deploy by commit tag, measure the gap, catch a broken release with <code>up -d --wait</code> and roll back with one command.</li>
 <li>I can clean a disk in a safe order and name the prune that would delete a named volume.</li>
 </ul>
-${slide('dk-11', 31, 'Bảng tra nhanh Chương 11')}
+${slide('dk-11', 31, 'Quick reference: Chapter 11')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 11 · Trắc nghiệm</span>

@@ -76,7 +76,7 @@ ${gallery('cr-21', SLIDES)}
 
 <h3>Every day already has a want, an obstacle, and a change — you just have to notice them</h3>
 <p>Lesson 3.2 taught the "but / therefore" rule: a real story connects events with consequence, not with "and then." A day you actually lived already has this shape if you look for it, because days rarely go exactly as planned. You wanted to finish a feature before your 9am class, <strong>but</strong> a migration broke on the CI server, <strong>therefore</strong> you debugged it standing in line for coffee, and by evening the thing that changed is either "it shipped" or "it's still broken and here's the plan for tomorrow." That is a complete three-act structure — context, conflict, payoff — sitting inside an ordinary Tuesday.</p>
-${slide('cr-21', 3, 'Một ngày vlog — sáu khung hình')}
+${slide('cr-21', 3, 'A vlog day in six frames')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Muốn gì (want)</span><span class="v">What you set out to do that day — finish a bug, get to class on time, hit a deadline for cuongthai.com. State it in one sentence before you leave the house.</span></div>
   <div class="kv"><span class="k">Vướng gì (obstacle)</span><span class="v">What actually got in the way — this is the part beginners cut because it feels embarrassing. It is also the only part that makes the video worth watching.</span></div>
@@ -85,7 +85,7 @@ ${slide('cr-21', 3, 'Một ngày vlog — sáu khung hình')}
 <p>You do not need to invent any of this. You need to notice it happening in real time and point the camera at it — which is a completely different skill from scripting a video from zero, and it is the one this lesson is actually teaching.</p>
 
 <h3>Four vlog shapes worth knowing by name</h3>
-${slide('cr-21', 4, 'Bốn kiểu vlog cho kênh của bạn')}
+${slide('cr-21', 4, 'Four kinds of vlog for your channel')}
 <p>You do not need to invent a format either. Four shapes cover almost everything creators post, and each one gives you a different kind of natural three-act structure for free:</p>
 <table>
   <tr><th>Kiểu</th><th>Cấu trúc có sẵn</th><th>Hợp khi nào</th></tr>
@@ -206,7 +206,7 @@ ${slide('cr-21', 4, 'Bốn kiểu vlog cho kênh của bạn')}
 <p class="lead">Lesson 21.1 told you to shoot short, separate clips aimed at real moments instead of one long take. This lesson is the "how" — the exact Pocket 3 settings and buttons that let you pull the camera out, frame yourself, and start recording before the moment passes. Everything below is confirmed straight from DJI's own specs page and the Osmo Pocket 3 User Manual v1.0, checked 09/2026.</p>
 
 <h3>Selfie framing: FT (Selfie), and the gimbal turning to face you</h3>
-${slide('cr-21', 5, 'Cài đặt Pocket 3 cho một buổi vlog')}
+${slide('cr-21', 5, 'Pocket 3 settings for a vlog session')}
 <p>Pocket 3's touchscreen control menu has a dedicated <strong>FT (Selfie)</strong> icon. DJI's own manual describes it plainly: "When enabled, the camera will automatically recognize and follow your face to ensure the best selfie angle." Turn it on once before you head out and you no longer have to eyeball your own framing every time you pull the camera out mid-walk.</p>
 <p>Two settings make this even faster to reach for. <strong>Gimbal Startup Direction</strong>, set to <strong>Backward</strong>, means the camera physically rotates to face you the instant you power it on — no manual flip needed before your first shot of the day. And <strong>Selfie Flip</strong> mirrors the preview image automatically, the same way a phone's front camera does, so on-screen text and your own movements read naturally while you are looking at yourself instead of the lens.</p>
 <div class="kv-grid">
@@ -217,12 +217,12 @@ ${slide('cr-21', 5, 'Cài đặt Pocket 3 cho một buổi vlog')}
 <p>One more manual-confirmed feature is built for exactly the "moment already passing" problem: <strong>Screen Rotate & Capture</strong>. DJI describes it as "the quickest way to start shooting and never miss a moment of the action" — enable it, and rotating the touchscreen clockwise both powers the camera on <em>and</em> starts recording in one motion, with the shooting mode you preset (Video, Hyperlapse, Low-Light, or a Custom Mode). For a daily vlog specifically, this is the single most useful setting in this lesson: it collapses "pull out camera → power on → find the record button" into one physical gesture.</p>
 
 <h3>Which gimbal mode for walking and talking?</h3>
-${slide('cr-21', 6, 'Ba chế độ gimbal — chọn đúng cho vlog')}
+${slide('cr-21', 6, 'Three gimbal modes: the right one for a vlog')}
 <p>Chapter 6 already introduced Pocket 3's three gimbal modes and named Follow as the right default. For vlogging specifically, DJI's own manual settles the question directly — its exact description of Follow mode is: it "is suitable for most scenarios, <strong>including vlogs and selfie videos</strong>." That is not a guess this course is making on your behalf; it is the manufacturer naming your exact use case.</p>
 <p>The other two modes still have a place. <strong>Tilt Locked</strong> — pan follows your hand, tilt stays fixed, roll stays level — is DJI's own recommendation for "scenarios such as where the camera position switches between high and low," which covers a vlog-specific case Follow does not handle as cleanly: sitting down at a desk mid-walk-and-talk, or filming yourself going up and down stairs, where you do not want every hand-height change tilting the shot. <strong>FPV</strong> — rotating freely with your hand — is explicitly the least stable of the three and exists for continuously spinning, dynamic shots, not for a talking segment.</p>
 
 <h3>Shooting at night: what Low-Light Video actually gives you</h3>
-${slide('cr-21', 7, 'Quay đêm — Low-Light Video')}
+${slide('cr-21', 7, 'Filming at night: Low-Light Video')}
 <p>Pocket 3's 1-inch sensor (confirmed in Chapters 5–6) is what makes low-light footage usable at all, but the dedicated <strong>Low-Light Video</strong> mode is not just "the same recording with more brightness." DJI's manual describes the mode as automatically adjusting exposure parameters intelligently for low-light environments — and it trades away options to do it. Confirmed on DJI's own specs page: Low-Light Video is capped at <strong>4K or 1080p, at 24/25/30fps only</strong> — no 2.7K, no square or vertical formats, and none of the 48/50/60fps options Normal Video offers. The PRO parameter table in the manual confirms the same trade-off: Low-Light mode drops Focus Mode and Colors (D-Log M/HLG) entirely, leaving only Exposure, White Balance, Image Adjustment, Glamour Effects and Audio.</p>
 <div class="callout warn"><p><strong>The one thing you cannot lean on at night:</strong> ActiveTrack and the Smart Gimbal Mode (Face Auto-Detect) are both on DJI's own exclusion list for Low-Light Video — confirmed the same way Chapter 10 already established for other excluded modes. At night, you frame yourself manually and hold still, or use FT (Selfie) from earlier in this lesson, which sits on a different system than ActiveTrack and is not affected by this exclusion.</p></div>
 
@@ -230,7 +230,7 @@ ${slide('cr-21', 7, 'Quay đêm — Low-Light Video')}
 <p>Chapter 9 covered microphone placement in general. One Pocket 3-specific setting matters for vlogging in particular: <strong>Directional Audio</strong>, set from Video mode's PRO audio parameters. DJI's manual lists three options for the built-in microphone array: <strong>Front</strong> enhances sound from in front of the camera (your voice, when you are talking to the lens), <strong>Front and Back</strong> enhances both directions, and <strong>All</strong> records sound from every direction around the camera evenly. For B-roll of the environment around you — street noise, a café, a lecture hall — <strong>All</strong> is the setting that actually captures that atmosphere instead of suppressing it in favor of your voice. One limit worth knowing before you rely on it: DJI's manual states plainly that Directional Audio is <strong>not supported when an external microphone is used</strong> — it only affects the built-in mics, so switching to a DJI Mic 2/3 for a talking segment removes this control entirely.</p>
 
 <h3>Shot types that make up a vlog day</h3>
-${slide('cr-21', 8, 'Kiểu shot & chuyển cảnh trong vlog')}
+${slide('cr-21', 8, 'Shots & transitions in a vlog')}
 <p>Beyond selfie talking segments, four shot types round out a vlog day — three of them already fully taught elsewhere, so this lesson only points you to the right place. <strong>POV</strong> (camera at eye or hand height, your face out of frame) puts the viewer "in your shoes," and pairs naturally with Follow mode. <strong>Establishing shots</strong> (WS/EWS, Lesson 7.1) open each new beat. <strong>Environment B-roll</strong> (Lesson 10.2) is where Directional Audio's "All" setting above earns its keep. <strong>Time-compressed transitions</strong> — Timelapse, Hyperlapse, Motionlapse — were taught in full in Lesson 17.3; the only new part is WHEN to reach for them in a vlog: Hyperlapse for a walk you want condensed to a few seconds, Timelapse for a static shot of light or a room changing while you work.</p>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — trusting ActiveTrack or Face Auto-Detect for a night shoot because they worked fine an hour earlier in daylight.</strong> Lesson 10.3 already warned that these tracking systems are excluded from several specific modes — Low-Light Video is one of them, confirmed directly above. If your last test was in Normal mode before the sun went down, that test tells you nothing about how the camera behaves once you switch to Low-Light. Test the actual mode you will shoot in, in the actual light you will shoot in.</p></div>
@@ -351,7 +351,7 @@ ${slide('cr-21', 8, 'Kiểu shot & chuyển cảnh trong vlog')}
 <p class="lead">You now have five to eight short clips from a real day. This lesson turns them into a finished vlog — one structure that works for almost any day, one technique for cutting a montage to music, and a short map of which editing tools you already own (Chapters 14, 15 and 17) actually belong in this specific format. Nothing here is a new tool; it is where the tools you already learned go.</p>
 
 <h3>The structure: cold open → title → beats → ending</h3>
-${slide('cr-21', 9, 'Cấu trúc dựng: cold open → tiêu đề → nhịp → kết')}
+${slide('cr-21', 9, 'The edit: cold open → title → beats → ending')}
 <p>Lesson 3.1 already taught you why the first seconds decide everything — a <strong>cold open</strong> is that lesson applied to a vlog specifically: open on the single best moment from later in the day, with no context and no explanation yet, purely to earn the next ten seconds. Only after that does a short title card mark "this is officially the vlog now" — a second or two, just your channel or the day's theme. From there, the middle of the video moves through the beats from your loose plan (Lesson 21.1) in whatever order tells the story best, not necessarily the order they happened in — the same "but/therefore over and-then" logic from Lesson 3.2 applies to reordering a real day exactly as it applies to a scripted video. The video closes by paying back the cold open: if you opened on a bug finally getting fixed, close on the fix, or on your honest reflection about it, then one call to action — not more than one, exactly as Lesson 3.3 taught.</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Cold open</span><span class="v">Best moment from later, no context yet — the hook (Ch3.1) applied to a real day.</span></div>
@@ -361,11 +361,11 @@ ${slide('cr-21', 9, 'Cấu trúc dựng: cold open → tiêu đề → nhịp �
 </div>
 
 <h3>Cutting a montage to the beat</h3>
-${slide('cr-21', 10, 'Montage theo nhạc')}
+${slide('cr-21', 10, 'A montage cut to music')}
 <p>Several beats in a vlog usually do not need dialogue at all — a few seconds each of walking, working, or an environment shot, cut together under music. Lesson 12.3 already taught you the exact mechanic for this: mark beats on a music clip in CapCut with <strong>⌘J</strong>, then cut your video clips so the cut points land on those markers instead of wherever the raw footage happens to end. The slide shows the shape of it: four clips of different lengths, all landing their cuts exactly where the music markers sit. This is not new technique — it is the one specific place in a vlog where Lesson 12.3's beat-marking earns its keep, because a montage without dialogue is the one segment where the music's rhythm, not the words, carries the pacing.</p>
 
 <h3>Three tools you already own, applied to vlog editing</h3>
-${slide('cr-21', 11, 'Dựng vlog tự nhiên — dùng lại kỹ thuật đã học')}
+${slide('cr-21', 11, 'Editing a natural vlog with techniques you already know')}
 <table>
   <tr><th>Kỹ thuật</th><th>Áp dụng vào vlog</th><th>Đã dạy ở đâu</th></tr>
   <tr><td>J-cut / L-cut</td><td>Let your voiceover from one beat start over the tail of the previous shot, or let a shot's audio continue a beat after the picture has cut — a vlog stitched entirely with hard cuts feels choppy in a way viewers notice even without naming it.</td><td>Lesson 14.2</td></tr>
@@ -479,13 +479,13 @@ ${slide('cr-21', 11, 'Dựng vlog tự nhiên — dùng lại kỹ thuật đã 
 <p>Lesson 1.3 asked you to write an audience persona at the intersection of what you are good at, what people need, and what you can sustain long-term — and named "a Vietnamese IT student's real self-study journey" as a strong fit for exactly this channel. A study vlog is that persona turned into a format: "study with me" sessions (long, mostly silent footage of focused work, sometimes with a productivity timer visible), or "a day in the life of an FPTU student" using the full day-shape from Lesson 21.1 — want (finish reviewing before an exam), obstacle (a concept that will not click, a scheduling conflict), change (understood it, or an honest plan for tomorrow). Both formats work because the viewer watching them is picturing their own version of that same day — which is a stronger connection than almost any other vlog subject could build with this specific audience.</p>
 
 <h3>Build in public: filming the parts most creators cut</h3>
-${slide('cr-21', 12, 'Build in public — quay tiến độ cuongthai.com')}
+${slide('cr-21', 12, 'Build in public: filming the progress of cuongthai.com')}
 <p>"Build in public" means filming the process of making something — here, cuongthai.com itself — including the parts that do not look polished: a bug you have not solved yet, a design you are unsure about, a deploy that went wrong. The instinct to cut all of that out and post only the finished result is exactly backwards for this format; the unfinished, honest middle is what makes a build-in-public video different from a generic feature announcement.</p>
 <div class="callout ok"><p><strong>Four steps, not a whole day's worth of footage:</strong> pick ONE real milestone (shipping a specific feature, fixing one significant bug) rather than "working on the site" in general. Shoot before, during and after using the same three-column checklist Lesson 10.4 already gave you. Record a voiceover that explains the real decisions and where you got something wrong — not just a tour of the finished result. End with a call to action pointing at the exact page or feature you just built, not the homepage.</p></div>
 <p>This is also where a study vlog and a build-in-public vlog naturally merge for this specific channel: "a day of building cuongthai.com while also studying for an exam" is simultaneously both formats, and it is the single most honest representation of what this audience's actual life looks like.</p>
 
 <h3>The loop that makes any of this a brand instead of a one-off video</h3>
-${slide('cr-21', 13, 'Vòng lặp thương hiệu đều đặn')}
+${slide('cr-21', 13, 'A steady branding loop')}
 <p>Lesson 1.4 already established that your website is the hub every channel should point back to, and Lesson 2.3 already taught that consistency beats volume for a student's realistic posting rhythm. Vlogging fits into that same loop, not a separate one: shoot (build-in-public and everyday moments woven together) → edit (the cold-open structure from Lesson 21.3) → post with a link — in the description and pinned comment, pointing at cuongthai.com specifically, not generically → measure how much of that traffic actually reached the site (Chapter 26 covers reading this data in full) → repeat next week, consistently rather than in occasional bursts.</p>
 <p>The habit worth building here is small but specific: every single vlog gets exactly one link, and that link points at the most relevant page for that specific video — the feature you just built, the course chapter you just studied from, not always the homepage. A generic homepage link measures nothing about which content actually pulled people in; a specific link tells you which day-in-the-life beats are worth repeating.</p>
 

@@ -60,7 +60,7 @@ ${gallery('cr-27', SLIDES)}
 
 <h3>What a capstone actually is</h3>
 <p>Lesson 0.4 already named it: a <strong>capstone</strong> is the project that uses everything you learned, not a new topic on top of it. If you have been following the shortcuts from Lesson 0.4 and skipping around, this is the chapter that asks you to go back and actually finish two full loops of the 10-step workflow from Lesson 0.3 — idea through measure — start to finish, published, not just edited.</p>
-${slide('cr-27', 3, 'Vòng lặp 10 bước — lần này chạy hết')}
+${slide('cr-27', 3, 'The 10-step loop, this time run in full')}
 <p>"Published" is the operative word. A video sitting in <code>/creator/pipeline</code> at "Editing" is not a finished loop — it has not been through packaging, publishing, or measuring, and none of those steps get easier by skipping them again.</p>
 
 <h3>The 30-day target: a ceiling and a lighter path</h3>
@@ -76,7 +76,7 @@ ${slide('cr-27', 3, 'Vòng lặp 10 bước — lần này chạy hết')}
 <div class="callout warn"><p><strong>Choose the ceiling only if this is genuinely a light week.</strong> Sixteen hours a week on top of an FPTU course load is not sustainable during exams. This chapter’s two required projects (Lessons 27.2 and 27.3) fit inside the <em>lighter</em> plan’s numbers — the ceiling is extra, not the passing bar.</p></div>
 
 <h3>Four weeks, plus two days to look back</h3>
-${slide('cr-27', 5, 'Lịch 30 ngày')}
+${slide('cr-27', 5, 'The 30-day calendar')}
 <p>The calendar above is a template, not a prediction of your exact dates — fill your own into <code>/creator/calendar</code>. The shape that makes it work:</p>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Week 1 — build the channel</span><span class="lz-d">Profile and banner on every platform (Lesson 1.4), 10+ ideas scored in /creator/ideas, script and shot list for the long video.</span></div>
@@ -88,7 +88,7 @@ ${slide('cr-27', 5, 'Lịch 30 ngày')}
 
 <h3>Running both projects through /creator</h3>
 <p>Nothing here is a new tool — it is the same four surfaces from Lesson 0.4, now carrying two live projects instead of one practice card:</p>
-${slide('cr-27', 6, '/creator đi cùng suốt 30 ngày')}
+${slide('cr-27', 6, '/creator alongside you for all 30 days')}
 <div class="kv-grid">
   <div class="kv"><span class="k">/creator/ideas</span><span class="v">Capture ideas for both projects here first — Captured → Refined → Promoted, exactly as Lesson 2.1–2.2 taught.</span></div>
   <div class="kv"><span class="k">/creator/calendar</span><span class="v">One filming date and one publish date per project — amber and emerald dots, nothing else.</span></div>
@@ -210,9 +210,9 @@ ${slide('cr-27', 6, '/creator đi cùng suốt 30 ngày')}
 <p class="lead">This is not a video that has to be perfect. It is a video that has to go through <em>all ten steps</em> — the proof that the workflow from Lesson 0.3 is now something you run, not something you read about. Work through this checklist over Week 2 of your plan; each row links back to the lesson that already taught it.</p>
 
 <h3>The six stages, in order</h3>
-${slide('cr-27', 7, 'Dự án 1 — các chặng')}
+${slide('cr-27', 7, 'Project 1: the stages')}
 <p>Compress the ten steps from Lesson 0.3 into working sessions and the project stops feeling abstract:</p>
-${slide('cr-27', 8, 'Checklist Dự án 1')}
+${slide('cr-27', 8, 'Project 1 checklist')}
 <table>
 <tr><th>Stage</th><th>Lesson(s)</th><th>What you walk away with</th></tr>
 <tr><td>Idea + score</td><td>2.1–2.2</td><td>One idea scoring 4–5 stars, a draft title you would click</td></tr>
@@ -355,7 +355,7 @@ ${slide('cr-27', 8, 'Checklist Dự án 1')}
 <p class="lead">Project 1 tested the long-form loop. Project 2 tests the opposite muscle: batching — planning tight enough that one setup produces four finished, published pieces in a single session. This is the rhythm you will actually use most weeks after this course ends.</p>
 
 <h3>The chain, compressed</h3>
-${slide('cr-27', 9, 'Dự án 2 — các chặng')}
+${slide('cr-27', 9, 'Project 2: the stages')}
 <p>Four scripts before you touch a camera, one shoot day, one fast edit pass, four posts. No stage here takes as long as it did for the long video — that is the point.</p>
 
 <h3>Writing four scripts in one sitting</h3>
@@ -365,7 +365,7 @@ ${slide('cr-27', 9, 'Dự án 2 — các chặng')}
 <p>A workable set for one afternoon: three shorts pulled from the same well as Lesson 2.1’s idea list — a coding mistake you just fixed, a tool you use daily, a one-sentence answer to a question you keep hearing — plus one vlog covering the same day from the outside: getting ready, the shoot itself, a short reflection at the end. The shorts and the vlog can literally reuse footage: a shot of you setting up lights for the shorts becomes a vlog beat for free.</p>
 
 <h3>One shoot day, four outputs</h3>
-${slide('cr-27', 10, 'Một buổi quay dồn')}
+${slide('cr-27', 10, 'One batch filming session')}
 <p>Set up once. Let the vlog run in the background of the whole session — it is footage of you actually working, not a separate performance (Lesson 21.2). Slot the three shorts and any B-roll into natural pauses. This is exactly the batching principle from Lesson 2.3 and the "shoot for the edit" discipline from Lesson 4.1, now applied to a single afternoon instead of a single clip.</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Camera</span><span class="v">Pocket 3 on the gimbal for the vlog and any walking shots; iPhone locked on a tripod for the shorts’ talking-head takes.</span></div>
@@ -377,7 +377,7 @@ ${slide('cr-27', 10, 'Một buổi quay dồn')}
 <h3>Editing fast, publishing cross-platform</h3>
 <p>The vlog itself edits differently from the three shorts — Lesson 21.3 already covered structuring a vlog’s footage into a story with music underneath, rather than the beat-by-beat retention cuts a short needs. Edit the vlog first while the day is still fresh in your memory, then batch the three shorts afterward using the same source footage.</p>
 <p>CapCut (Chapter 12) is the right tool here — this is exactly the fast-turnaround workflow it is built for, not DaVinci Resolve’s deeper toolset. Cut each short for retention (Lesson 20.3), keep captions inside the vertical safe zone (Lesson 7.3), use CapCut’s auto captions and correct them by hand (Lesson 12.3), then publish following Lesson 24.3’s rules for cross-posting. Each platform from Lesson 1.1 has its own texture — a caption that works on TikTok can read strangely on Instagram, and YouTube Shorts favours a title-like first line over a caption at all. Write three short variants, not one copy-pasted three times.</p>
-${slide('cr-27', 11, 'Đăng chéo đúng luật')}
+${slide('cr-27', 11, 'Cross-posting by the rules')}
 <div class="pitfall co-tieu-de"><p><strong>Trap — re-uploading a watermarked export.</strong> Downloading a video you already posted to one app and re-uploading it to another. Lesson 2.4 already established why that backfires: platforms tend to recommend watermarked, cross-posted video less. Export one clean master and cut the vertical version yourself in CapCut.</p></div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — skipping the shot list because "it is just a short".</strong> A 60-second video still needs 5–8 shots to cut well — treating it as casual and improvising on the spot is how a batching session runs long and still comes home with repetitive, unusable footage. Lesson 4.3’s mini shot list applies here too, just shorter.</p></div>
 
@@ -478,11 +478,11 @@ ${slide('cr-27', 11, 'Đăng chéo đúng luật')}
 <p class="lead">Lesson 0.3 had you film one unscripted, uncut, unedited 60-second clip and write down three things to fix. That clip is still sitting in your camera roll or on your card. This lesson has you film it again, under the exact same rule, and put a number on what changed.</p>
 
 <h3>Reshoot it — same constraint, on purpose</h3>
-${slide('cr-27', 12, 'Trước / sau — cùng một bài tập 60 giây')}
+${slide('cr-27', 12, 'Before / after: the same 60-second exercise')}
 <p>Talk to camera for 60 seconds introducing yourself. One take. No cuts, no retakes, no edit. That constraint is not a formality — filming under the exact same rule as Lesson 0.3 isolates what actually improved: your in-camera skills (framing, light, sound, delivery), not your editing skills. An edited comparison would only prove you can use DaVinci Resolve, which you already know. This proves something else.</p>
 
 <h3>Score both clips, and both projects, on one rubric</h3>
-${slide('cr-27', 13, 'Rubric tự chấm 8 tiêu chí')}
+${slide('cr-27', 13, 'An 8-criterion self-assessment rubric')}
 <table>
 <tr><th>Criterion</th><th>1–2 looks like</th><th>4–5 looks like</th></tr>
 <tr><td>Hook</td><td>"Hi everyone, today I will…"</td><td>Straight into the point within 3 seconds</td></tr>
@@ -502,7 +502,7 @@ ${slide('cr-27', 13, 'Rubric tự chấm 8 tiêu chí')}
 <div class="pitfall co-tieu-de"><p><strong>Trap — treating day 30 as the finish line.</strong> Two published projects is proof the workflow runs, not a reason to stop. Step 10 of the loop from Lesson 0.3 feeds back into step 1 — a channel is dozens of laps of this loop, not one capstone.</p></div>
 
 <h3>Where to go next</h3>
-${slide('cr-27', 14, 'Học tiếp gì')}
+${slide('cr-27', 14, 'What to learn next')}
 <p>Four directions worth naming, each building on a skill you already have some of:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Multi-guest podcast</span><span class="v">Dual-system audio recording and syncing (Lesson 9.4) plus multi-camera sync (Lesson 13.3) are already the technical foundation — a podcast just adds a second person’s mic and camera.</span></div>

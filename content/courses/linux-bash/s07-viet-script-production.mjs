@@ -69,7 +69,7 @@ ${gallery('lx-07', [
 <p class="lead">A script that runs on your laptop and a script that runs unattended at 3am are different artefacts. The difference is almost entirely in the first six lines. This lesson is those lines — and, more importantly, the three cases where the famous <code>set -e</code> does <em>not</em> save you, because believing it always works is worse than not using it.</p>
 
 <h3>The shebang</h3>
-${slide('lx-07', 4, 'Shebang chọn trình thông dịch — /bin/sh trên Ubuntu là dash')}
+${slide('lx-07', 4, 'The shebang picks the interpreter; /bin/sh on Ubuntu is dash')}
 <pre><code>#!/usr/bin/env bash        <span class="tok-comment"># portable — finds bash via PATH</span>
 #!/bin/bash                <span class="tok-comment"># fixed path — fine on Linux, wrong on some systems</span>
 #!/bin/sh                  <span class="tok-comment"># POSIX sh — NOT bash, most of this course does not apply</span></code></pre>
@@ -80,7 +80,7 @@ ${slide('lx-07', 4, 'Shebang chọn trình thông dịch — /bin/sh trên Ubunt
 <div class="callout warn">macOS still ships <strong>bash 3.2</strong> from 2007 as <code>/bin/bash</code>, because bash 4 changed licence. So <code>mapfile</code>, <code>\${var^^}</code>, associative arrays and <code>&amp;&gt;&gt;</code> are all missing there. <code>#!/usr/bin/env bash</code> picks up a Homebrew bash 5 if one is installed — which is why the portable form matters even when you only ever target Linux servers.</div>
 
 <h3>set -euo pipefail, one flag at a time</h3>
-${slide('lx-07', 5, 'Strict mode: mỗi cờ chặn một kiểu hỏng')}
+${slide('lx-07', 5, 'Strict mode: each flag blocks one kind of failure')}
 <pre><code>set -e            <span class="tok-comment"># exit immediately if a command fails</span>
 set -u            <span class="tok-comment"># error on an undefined variable</span>
 set -o pipefail   <span class="tok-comment"># a pipeline fails if ANY stage fails</span>
@@ -102,7 +102,7 @@ rm -rf "\$PREFX/data"</code></pre>
 <div class="out">./script.sh: line 4: PREFX: unbound variable</div>
 
 <h3>The three places -e does not fire</h3>
-${slide('lx-07', 6, 'set -e KHÔNG dừng ở những chỗ này — đo từng ca')}
+${slide('lx-07', 6, 'set -e does NOT stop in these places: every case measured')}
 <p>This is the part most guides omit, and it is why <code>set -e</code> has a reputation for being unreliable. It is reliable — it just has clearly defined exceptions, and if you do not know them you will trust it where it does not apply.</p>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Inside a condition</span><span class="lz-t">if cmd; then · while cmd · cmd &amp;&amp; other · ! cmd</span><span class="lz-d">A command whose status is being TESTED never triggers -e. That is deliberate and necessary — otherwise every if-statement would abort the script.</span></div>
@@ -136,7 +136,7 @@ count=\$(grep -c pattern file || true) <span class="tok-comment"># capture, tole
 <p><code>|| true</code> is the standard way to say "I know this can fail and that is fine". Used sparingly it documents intent; scattered everywhere it disables strict mode one line at a time, which is worse than not enabling it.</p>
 
 <h3>The skeleton to copy</h3>
-${slide('lx-07', 3, 'Bộ khung chuẩn: mỗi dòng đầu chặn một kiểu hỏng')}
+${slide('lx-07', 3, 'The standard skeleton: each opening line blocks one kind of failure')}
 <pre><code class="language-bash">#!/usr/bin/env bash
 #
 # deploy.sh — build and deploy the application
@@ -217,7 +217,7 @@ bash -c 'set -e
 <div class="callout ok"><strong>Where <code>-E</code> comes from.</strong> The skeleton on slide 3 uses <code>set -Eeuo pipefail</code> — one extra letter. <code>-E</code> (errtrace) makes a <code>trap … ERR</code> fire inside functions and <code>\$( )</code> too. It changes nothing until you add an ERR trap (Lesson 7.3), but most real scripts put everything inside <code>main()</code>, and there the ERR trap is completely silent without it — measured in Lesson 7.3. Put the <code>E</code> in from day one.</div>
 
 <h3>A real story: cd fails, the whole &amp;&amp; chain is skipped — and the script reports success</h3>
-${slide('lx-07', 7, 'cd hỏng trong chuỗi &&: cả chuỗi bị bỏ, script vẫn báo xong')}
+${slide('lx-07', 7, 'cd fails inside an && chain: the whole chain is skipped and the script still says done')}
 <p>A student project deploys with one line, <code>cd /srv/app &amp;&amp; git pull &amp;&amp; docker compose up -d</code>. One day someone renames the folder (or types <code>/srv/ap</code>). This is the script, with strict mode switched on, run for real:</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
@@ -238,7 +238,7 @@ exit: 1</div>
 <div class="callout warn">Rule of thumb: in a script, <strong>never put a command whose failure matters in the middle of an <code>&amp;&amp;</code> chain</strong>. Chains are for the interactive prompt, where you are watching. ShellCheck flags the bare form as SC2164 ("Use 'cd ... || exit'").</div>
 
 <h3>Scripts from Windows: <code>\$'\\r': command not found</code></h3>
-${slide('lx-07', 8, 'Script từ Windows: $\'\\r\': command not found')}
+${slide('lx-07', 8, 'A script from Windows: $\'\\r\': command not found')}
 <p>A teammate on Windows edits <code>deploy.sh</code> in an editor set to Windows line endings and pushes it. Windows ends every line with two characters, <code>\\r\\n</code> (carriage return + newline); Linux uses only <code>\\n</code>. bash therefore sees an invisible <code>\\r</code> glued to the last word of every line. Rebuilt in a container:</p>
 <pre><code class="language-bash">printf 'cd /tmp\\r\\npwd\\r\\n' &gt; crlf.sh
 bash crlf.sh; echo "exit=\$?"
@@ -292,7 +292,7 @@ crlf.sh: line 2: \$'pwd\\r': command not found
 <p>Reading it: the shebang <code>#!/bin/sh</code> handed the file to <code>dash</code>, which does not know <code>\${ten^^}</code>; the same file under <code>bash</code> printed <code>AN</code>. <code>local</code> swallowed the <code>false</code>, so -e never fired. The CRLF file failed on every line until <code>sed</code> removed the <code>\\r</code>. (Ubuntu 24.04 container, user <code>an</code>; on the Mac, use <code>sed -i ''</code> instead of <code>sed -i</code>.)</p>
 
 <h3>On macOS and WSL: what is different</h3>
-${slide('lx-07', 28, 'Trên Mac: bash 3.2, mktemp và sed kiểu BSD, không có flock')}
+${slide('lx-07', 28, 'On a Mac: bash 3.2, BSD mktemp and sed, no flock')}
 <table>
 <tr><th>Thing in this lesson</th><th>Ubuntu / WSL2</th><th>macOS 27 (tested)</th></tr>
 <tr><td><code>/bin/bash --version</code></td><td>5.2.21</td><td><strong>3.2.57</strong> (2007) — Apple never shipped bash 4+, because it is GPLv3</td></tr>
@@ -703,7 +703,7 @@ ${slide('lx-07', 28, 'Trên Mac: bash 3.2, mktemp và sed kiểu BSD, không có
   <div class="lz-step"><span class="lz-k">4 · Do the work</span><span class="lz-t">only now, and ideally through a run() wrapper</span><span class="lz-d">By this point the script either completes or fails on something genuinely unforeseeable.</span></div>
 </div>
 <h3>Positional arguments</h3>
-${slide('lx-07', 9, '"$@" giữ nguyên từng tham số — $@ trần chẻ tên có dấu cách')}
+${slide('lx-07', 9, '"$@" keeps each argument intact; a bare $@ splits names with spaces')}
 <pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
 
@@ -725,7 +725,7 @@ after shift: --dry-run</div>
 <div class="callout"><code>shift</code> is how you consume arguments one at a time: read <code>\$1</code>, act on it, <code>shift</code>, repeat until <code>\$#</code> is zero. It is the basis of every option-parsing loop below, and it is also how you separate "the options" from "everything after them".</div>
 
 <h3>getopts: short flags, POSIX, built in</h3>
-${slide('lx-07', 10, 'getopts ":vo:fh": mỗi ký tự trong chuỗi là một luật')}
+${slide('lx-07', 10, 'getopts ":vo:fh": each character of the string is a rule')}
 <pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
 
@@ -761,7 +761,7 @@ unknown option: -z</div>
 <div class="callout warn"><code>getopts</code> handles <strong>short options only</strong>. There is no <code>--verbose</code>, and no way to add one. That is the reason for the manual loop below. Do not confuse it with <code>getopt</code> (no s) — a separate external program with a different interface and real portability problems; the built-in <code>getopts</code> is the one to use.</div>
 
 <h3>Long options: a while/case loop</h3>
-${slide('lx-07', 11, 'Cờ dài: vòng while/case + shift, và -- để kết thúc cờ')}
+${slide('lx-07', 11, 'Long flags: a while/case loop + shift, and -- to end the flags')}
 <pre><code class="language-bash">dry_run=0
 env=""
 tag="latest"
@@ -809,7 +809,7 @@ EOF
 <p>A quoted-delimiter heredoc (Lesson 3.1) would print <code>\${SCRIPT_NAME}</code> literally; leaving the delimiter unquoted lets the variable expand, so the help text always shows the name the script was actually invoked as. Include at least one example — it is the part people read.</p>
 
 <h3>Preconditions: check everything before doing anything</h3>
-${slide('lx-07', 12, 'Bốn cửa: phân tích → kiểm giá trị → tiền kiểm → mới làm')}
+${slide('lx-07', 12, 'Four gates: parse → validate → preflight → only then act')}
 <pre><code class="language-bash">require_cmd() {
   command -v "\$1" &gt;/dev/null || die "\$1 is required but not installed"
 }
@@ -856,7 +856,7 @@ esac</code></pre>
 <div class="callout warn">That last check is not paranoia. A script that takes a path from an argument, an environment variable or a webhook payload and interpolates it into <code>rm -rf "\$base/\$target"</code> will happily delete <code>/</code> when <code>target</code> is <code>../../..</code>. Validate anything that reaches a destructive command, and prefer building paths with <code>realpath -e</code> so you can compare the resolved result against the base directory.</div>
 
 <h3>A dry-run mode worth having</h3>
-${slide('lx-07', 13, 'run() + --dry-run: in ra đúng thứ SẼ chạy')}
+${slide('lx-07', 13, 'run() + --dry-run: print exactly what WOULD run')}
 <pre><code class="language-bash">run() {
   if (( dry_run )); then
     printf '[dry-run] %s\\n' "\$*" &gt;&amp;2
@@ -1381,7 +1381,7 @@ mã=2</div>
 <p class="lead">A script that creates a temporary file and deletes it on the last line works — until it exits early, or hits <code>set -e</code>, or someone presses Ctrl-C. Then the file stays, forever, and the disk fills up over months. <code>trap</code> is how you attach cleanup to <em>leaving</em> rather than to a particular line.</p>
 
 <h3>trap EXIT: the one that always runs</h3>
-${slide('lx-07', 14, 'Script chết giữa chừng: bẫy nào chạy, mã thoát bao nhiêu?')}
+${slide('lx-07', 14, 'The script dies halfway: which trap runs, what is the exit code?')}
 <pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
 
@@ -1401,7 +1401,7 @@ jq '.items' "\$tmpdir/data.json" &gt; result.json</code></pre>
 <div class="callout ok"><strong>Trap <code>EXIT</code>, not <code>INT TERM</code>.</strong> <code>EXIT</code> is a pseudo-signal that bash runs whenever the shell terminates for any reason — including after an <code>INT</code> or <code>TERM</code> handler has finished. Trapping <code>EXIT</code> alone covers every case except SIGKILL, with one line and no duplication.</div>
 
 <h3>mktemp: never build a temp path by hand</h3>
-${slide('lx-07', 16, 'mktemp: tên không đoán được, quyền 600 — đừng /tmp/x.$$')}
+${slide('lx-07', 16, 'mktemp: an unguessable name, mode 600; never /tmp/x.$$')}
 <pre><code>tmpfile=\$(mktemp)                       <span class="tok-comment"># /tmp/tmp.8kqW2nHxYz</span>
 tmpdir=\$(mktemp -d)                     <span class="tok-comment"># a directory</span>
 tmpfile=\$(mktemp -t deploy.XXXXXX)      <span class="tok-comment"># with a recognisable prefix</span>
@@ -1411,7 +1411,7 @@ trap 'rm -f "\$tmpfile"' EXIT</code></pre>
 <div class="callout warn"><strong>Never write <code>/tmp/myscript.\$\$</code>.</strong> PIDs are reused, so two runs can collide; and <code>/tmp</code> is world-writable (Lesson 4.3), so another user can pre-create that exact path as a symlink pointing at a file you have permission to write — and your script then overwrites <em>their</em> chosen target with your content, as you. That is a real privilege-escalation pattern with a name (symlink attack), and <code>mktemp</code> exists specifically to prevent it: it creates the file atomically with mode <code>600</code> and an unpredictable name.</div>
 
 <h3>Cleaning up more than one thing</h3>
-${slide('lx-07', 15, 'Bẫy INT mà quên exit: Ctrl-C xong script CHẠY TIẾP')}
+${slide('lx-07', 15, 'Trap INT and forget exit: after Ctrl-C the script KEEPS RUNNING')}
 <pre><code class="language-bash">cleanup() {
   local rc=\$?                          <span class="tok-comment"># capture the exit code FIRST</span>
   rm -rf "\${tmpdir:-}"
@@ -1428,7 +1428,7 @@ trap cleanup EXIT</code></pre>
 </div>
 
 <h3>trap ERR: report where it broke</h3>
-${slide('lx-07', 17, 'trap ERR chỉ vào được trong hàm khi có set -E')}
+${slide('lx-07', 17, 'trap ERR enters functions only with set -E')}
 <pre><code class="language-bash">set -euo pipefail
 
 on_error() {
@@ -1442,7 +1442,7 @@ trap 'on_error \$LINENO' ERR</code></pre>
 <div class="callout">Single quotes on <code>trap '…' ERR</code> matter. With double quotes, <code>\$LINENO</code> is expanded once when the <code>trap</code> line runs, so every error reports that same line number. The handler body must stay unexpanded until it fires.</div>
 
 <h3>flock: stop two copies running at once</h3>
-${slide('lx-07', 18, 'flock: khoá nằm ở fd đang mở — kể cả của tiến trình con')}
+${slide('lx-07', 18, 'flock: the lock lives in the open fd, child processes included')}
 <pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
 
@@ -1464,7 +1464,7 @@ already running</div>
 <p>A five-minute cron job whose work sometimes takes six minutes will otherwise pile up copies until the machine falls over. This is the single most common cause of a server that was fine for months and then died at 4am, and it is one word of prevention.</p>
 
 <h3>Idempotency: safe to run twice</h3>
-${slide('lx-07', 19, 'Chạy hai lần không hỏng: kiểm rồi mới làm')}
+${slide('lx-07', 19, 'Running it twice breaks nothing: check, then act')}
 <pre><code class="language-bash"><span class="tok-comment"># Not idempotent — a second run fails or duplicates</span>
 mkdir /srv/app/data
 echo "PATH=/opt/bin:\$PATH" &gt;&gt; ~/.bashrc
@@ -2059,7 +2059,7 @@ mã=130
 <p class="lead">The instinct when a script misbehaves is to add <code>echo</code> lines, run it, add more, and remove them all afterwards — usually missing one. Bash has better tools: it can print every command it runs, with variables already expanded, showing exactly what the shell built rather than what you wrote.</p>
 
 <h3>set -x: trace execution</h3>
-${slide('lx-07', 20, 'set -x in lệnh SAU khai triển; PS4 thêm file:dòng:hàm')}
+${slide('lx-07', 20, 'set -x prints commands AFTER expansion; PS4 adds file:line:function')}
 <pre><code class="language-bash">#!/usr/bin/env bash
 set -x                      <span class="tok-comment"># trace from here on</span>
 name="Binh"
@@ -2112,7 +2112,7 @@ process() {
   <div class="lz-layer"><span class="lz-lname">Last · echo</span><span class="lz-lnote">Adding print statements. Useful, but everything above finds the bug faster and leaves nothing to clean up.</span></div>
 </div>
 <h3>Checking before running</h3>
-${slide('lx-07', 21, 'Năm bậc gỡ lỗi trước khi rắc echo')}
+${slide('lx-07', 21, 'Five debugging steps before you scatter echo everywhere')}
 <pre><code>bash -n script.sh          <span class="tok-comment"># syntax check ONLY — does not execute anything</span>
 bash -v script.sh          <span class="tok-comment"># print each line as read, before expansion</span>
 bash -uxn script.sh        <span class="tok-comment"># combine flags</span></code></pre>
@@ -2120,7 +2120,7 @@ bash -uxn script.sh        <span class="tok-comment"># combine flags</span></cod
 <div class="callout warn"><code>bash -n</code> catches unbalanced quotes, a missing <code>fi</code> or <code>done</code>, and an unterminated heredoc — the errors that would otherwise appear only when execution reaches them, which in a deploy script may be after it has already changed something. Run it as a pre-commit check; it takes milliseconds and it is the shell equivalent of <code>tsc --noEmit</code>.</div>
 
 <h3>ShellCheck: the tool that finds the bugs you cannot see</h3>
-${slide('lx-07', 22, 'ShellCheck đọc ra những lỗi mắt không thấy')}
+${slide('lx-07', 22, 'ShellCheck finds the errors your eyes miss')}
 <pre><code>shellcheck deploy.sh
 shellcheck -S warning deploy.sh      <span class="tok-comment"># only warnings and errors</span>
 shellcheck -x deploy.sh              <span class="tok-comment"># follow 'source'd files</span></code></pre>
@@ -2174,7 +2174,7 @@ $ LOG_LEVEL=debug ./deploy.sh
 <p>Twelve lines, and you can leave diagnostic output in the script permanently instead of adding and removing it. Everything goes to stderr, so the script stays composable, and the timestamps mean a log from last week is still readable.</p>
 
 <h3>Four failure modes and how to catch each</h3>
-${slide('lx-07', 23, 'Tay chạy được, cron hỏng: env -i tái hiện môi trường trống')}
+${slide('lx-07', 23, 'Works by hand, fails in cron: env -i reproduces the empty environment')}
 <div class="kv-grid">
   <div class="kv"><span class="k">"It does nothing"</span><span class="v">Usually an unmatched glob or an empty variable. <code>set -x</code> shows the command with an empty argument, or with a literal <code>*.log</code> — both invisible in the source.</span></div>
   <div class="kv"><span class="k">"It works interactively, fails in cron"</span><span class="v">A different environment: <code>PATH</code>, no <code>HOME</code>, no TTY, a different working directory. Compare <code>env</code> in both, and use absolute paths. Chapter 11 covers this properly.</span></div>
@@ -2787,7 +2787,7 @@ shellcheck -S warning sc.sh | grep -c '^In'            <span class="tok-comment"
 <p class="lead">Everything in this chapter, assembled into one script you could put in a repository today. Read it block by block — each one is a lesson you have already done, and the value is in seeing how they fit together rather than in any individual line.</p>
 
 <h3>The whole thing</h3>
-${slide('lx-07', 24, 'Script hoàn chỉnh = 9 khối, mỗi khối là một bài đã học')}
+${slide('lx-07', 24, 'A finished script = 9 blocks, each one a lesson you have done')}
 <pre><code class="language-bash">#!/usr/bin/env bash
 #
 # deploy.sh — build, push and release the application
@@ -2968,13 +2968,13 @@ main "\$@"</code></pre>
 <div class="callout ok">Notice the <code>production</code> + <code>latest</code> guard in <code>preflight</code>. It encodes a policy — "never release a floating tag to production" — as a check the script enforces rather than a rule people are asked to remember. That is the highest-leverage kind of line in an operations script: it turns a thing that must not happen into a thing that <em>cannot</em>.</div>
 
 <h3>Functions return data on stdout, status via exit code</h3>
-${slide('lx-07', 25, 'stdout mang giá trị, stderr mang log — nên $(…) hứng sạch')}
+${slide('lx-07', 25, 'stdout carries the value, stderr carries the log, so $(…) captures cleanly')}
 <pre><code>image=\$(build_and_push)      <span class="tok-comment"># captures ONLY the printf on the last line</span>
 release "\$image"</code></pre>
 <p><code>build_and_push</code> writes its progress with <code>info</code> — which goes to stderr — and prints the image name to stdout. So the caller captures a clean value while the human still sees the log. That separation (Lesson 6.5) is what makes shell functions composable; a function that logs to stdout can never have its output captured.</p>
 
 <h3>When to stop using bash</h3>
-${slide('lx-07', 27, 'Khi nào thôi dùng bash — và 7 mục kiểm trước khi commit')}
+${slide('lx-07', 27, 'When to stop using bash, and 7 checks before you commit')}
 <p>Shell is excellent at orchestrating other programs and poor at almost everything else. These are the signals that a script has outgrown it:</p>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Data structures</span><span class="lz-lnote">You need nested data, or a list of records with fields. Bash has one-dimensional arrays and associative arrays, and neither nests. Parsing JSON with <code>jq</code> inside a loop is a warning sign; building JSON with <code>printf</code> is a red flag.</span></div>
@@ -3002,7 +3002,7 @@ run docker build --build-arg "MANIFEST=\$manifest" .</code></pre>
 </div>
 
 <h3>What running the complete script revealed</h3>
-${slide('lx-07', 26, 'Chạy lại bản cũ lộ hai lỗi thật: IFS và thiếu -E')}
+${slide('lx-07', 26, 'Running the old version again exposes two real bugs: IFS and a missing -E')}
 <p>The script above was run for real on 28/09/2026 in an Ubuntu 24.04 container, from <code>/srv/app</code>: a clean git repository, a <code>.env.production</code> containing <code>DEPLOY_HOST=vps</code>, and a stand-in <code>docker</code> (a two-line file that just exits 0), because only <code>--dry-run</code> was being exercised. The version published before that date had three lines that looked right and were not; all three are fixed in the listing above and marked "fixed".</p>
 <p><strong>Bug 1 — the dry-run output fell apart.</strong> Real output of the old version:</p>
 <div class="out">10:19:48 [INFO] building ghcr.io/cuonghoang1103/myapp:v1.4
@@ -3040,7 +3040,7 @@ exit=1</div>
 <p>One inconsistency you may want to fix in your own copy: an unknown option goes through <code>die</code> and exits 1, while "no arguments" exits 2. Lesson 7.2's convention would use 2 for both.</p>
 
 <h3>Chapter 7's common mistakes in one table</h3>
-${slide('lx-07', 29, 'Sai lầm hay gặp ở Chương 7')}
+${slide('lx-07', 29, 'Common mistakes in Chapter 7')}
 <table>
 <tr><th>Symptom</th><th>Real cause</th><th>Fix</th></tr>
 <tr><td>"Deploy xong" but nothing changed</td><td>a failing <code>cd</code> inside an <code>&amp;&amp;</code> chain (exempt from -e)</td><td><code>cd … || die</code>, one step per line</td></tr>
@@ -3080,7 +3080,7 @@ git add -A &amp;&amp; git -c user.name=an -c user.email=a@b commit -qm init
 <p>This is a server script; it is meant to run on Linux. The practical rule for a mixed team is: edit anywhere, but run and test in the same environment as production — an <code>ubuntu:24.04</code> container, WSL2, or the VPS itself.</p>
 
 <h3>🧪 Practice (15–20 min)</h3>
-${slide('lx-07', 32, 'Thực hành Chương 7 (45 phút): gia cố backup.sh của nhóm')}
+${slide('lx-07', 32, 'Chapter 7 practice (45 minutes): harden the team\'s backup.sh')}
 <div class="callout ok"><p><strong>Situation:</strong> your SWP391 team wants to adopt this script for its own project, whose health route is <code>/api/health</code> and whose image lives in a different registry. Adapt it and prove it works without touching a real server.</p><ol>
 <li>Change <code>REGISTRY</code>, the smoke-test URL and the service name; keep every guard.</li>
 <li>Set it up in a container as in "Run it step by step" and run <code>shellcheck deploy.sh</code> (<code>apt-get install -y shellcheck</code>) until it is clean.</li>
@@ -3538,8 +3538,8 @@ ${slide('lx-07', 32, 'Thực hành Chương 7 (45 phút): gia cố backup.sh c�
 <li>I can debug with <code>shellcheck</code>, <code>bash -n</code>, <code>bash -x</code> + <code>PS4</code> and <code>env -i</code>.</li>
 <li>I can recognise and fix a CRLF script, and I know what differs on a Mac (bash 3.2, BSD <code>mktemp</code>, no <code>flock</code>).</li>
 </ul>
-${slide('lx-07', 30, 'Bảng tra nhanh Chương 7 (1/2): khung, tham số, kiểm tra')}
-${slide('lx-07', 31, 'Bảng tra nhanh Chương 7 (2/2): dọn dẹp, khoá, gỡ lỗi')}
+${slide('lx-07', 30, 'Quick reference: Chapter 7 (1/2): skeleton, arguments, checks')}
+${slide('lx-07', 31, 'Quick reference: Chapter 7 (2/2): cleanup, locks, debugging')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 7 · Kiểm tra</span>

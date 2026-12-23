@@ -61,12 +61,12 @@ ${gallery('cr-03', SLIDES)}
 
 <h3>Why the opening carries so much weight</h3>
 <p>On TikTok, Reels and Shorts, your video starts playing in a feed where the next video is one swipe away. On YouTube the viewer already clicked, but they are checking whether the video will give them what the title promised — and the back button is just as close. Either way, the first seconds are a test you pass or fail before you have said anything important.</p>
-${slide('cr-03', 3, 'Người xem quyết định rất sớm')}
+${slide('cr-03', 3, 'Viewers decide very early')}
 <p>YouTube Studio shows this directly as the <strong>audience retention</strong> graph (tỉ lệ giữ chân khán giả): the percentage of viewers still watching at each moment. Almost every video loses people fastest at the very beginning — that early slope is called the <strong>intro drop</strong>. A good hook does not remove the drop; it makes it shallower. The curve on the slide is an illustration of the typical shape, not measured data; Chapter 26 teaches you to read your own graphs.</p>
 <p class="note-ct"><strong>What "hook" means:</strong> the opening moment designed to make a viewer want to see what happens next. In fishing, the hook is what keeps the fish from swimming away. Same job here.</p>
 
 <h3>A hook has three layers, and they fire together</h3>
-${slide('cr-03', 4, 'Một hook có ba lớp — cùng lúc')}
+${slide('cr-03', 4, 'A hook has three layers at the same time')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Visual layer</span><span class="v">What the viewer <em>sees</em> in the first frame: the finished result, an unusual shot, movement. Never a logo or a black screen. <small>For a coding video: the working app, or the red error you are about to fix.</small></span></div>
   <div class="kv"><span class="k">Text layer</span><span class="v">One large line on screen stating the promise. Many people scroll with the sound off, so the text has to work alone. <small>Example: "3 Git mistakes that cost me a whole night".</small></span></div>
@@ -75,7 +75,7 @@ ${slide('cr-03', 4, 'Một hook có ba lớp — cùng lúc')}
 <p>When all three say the same thing at the same moment, the viewer understands the video's promise in about two seconds, even if they only catch one of the layers.</p>
 
 <h3>Eight hook types, with examples for your channel</h3>
-${slide('cr-03', 5, '8 kiểu hook — ví dụ cho kênh của bạn')}
+${slide('cr-03', 5, '8 kinds of hook, with examples for your channel')}
 <table>
   <tr><th>Type</th><th>Example</th><th>Why it works</th></tr>
   <tr><td>Result first</td><td>"This is the site I built in two hours. Now I will build it again from zero."</td><td>Shows the destination, so the journey feels worth it.</td></tr>
@@ -109,7 +109,7 @@ each one with the exact commands to avoid it.
 I made all three while building my own website, so you don't have to.
 Mistake number one…"</div>
 
-${slide('cr-03', 6, 'Mở đầu dở và mở đầu tốt')}
+${slide('cr-03', 6, 'A bad opening and a good one')}
 <div class="pitfall co-tieu-de"><p><strong>Trap — the polite opening.</strong> "Hello everyone, my name is…, welcome back to my channel, today I am going to…". It feels friendly to you and empty to a stranger. Every word before the promise is a reason to swipe. Say who you are after the viewer has decided to stay — or let the end screen do it.</p></div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — a hook the video does not pay back.</strong> Promising "fix it in 5 minutes" and taking 15, or teasing a result you never show. Viewers leave, and they leave unhappy. On YouTube, satisfaction signals such as surveys and "Not interested" feed into recommendations — a misleading hook wins the click and loses the viewer.</p></div>
 <div class="callout ok"><p><strong>Tip:</strong> test the hook with the sound off. Watch your first three seconds muted on your phone. If the picture and the on-screen text do not say what the video is about, fix them before you worry about the words.</p></div>
@@ -244,7 +244,7 @@ ${slide('cr-03', 6, 'Mở đầu dở và mở đầu tốt')}
 <p class="lead">You can explain Git branching perfectly and still lose people halfway. The problem is rarely the facts; it is their order. A story has a question at the start, trouble in the middle and an answer at the end, and that shape keeps people watching even when the topic is technical. This lesson gives you that shape and a ready-made frame for each kind of video you will make.</p>
 
 <h3>Three acts, adapted for a YouTube video</h3>
-${slide('cr-03', 7, 'Cấu trúc 3 hồi cho video 8 phút')}
+${slide('cr-03', 7, 'A 3-act structure for an 8-minute video')}
 <p>The <strong>three-act structure</strong> (cấu trúc ba hồi) comes from theatre and film, and it maps neatly onto an 8-minute video:</p>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">Hook</span><span class="lz-t">0:00–0:15</span><span class="lz-d">The promise, in picture, text and words (Lesson 3.1).</span></div>
@@ -256,7 +256,7 @@ ${slide('cr-03', 7, 'Cấu trúc 3 hồi cho video 8 phút')}
 <p>The proportions are a guide, not a law. What matters is that the middle is the biggest part and that the end pays what the beginning promised.</p>
 
 <h3>The "but / therefore" rule</h3>
-${slide('cr-03', 8, 'Luật "nhưng / vì vậy" thay cho "và rồi"')}
+${slide('cr-03', 8, 'The "but / therefore" rule instead of "and then"')}
 <p>Trey Parker and Matt Stone, the creators of <em>South Park</em>, described a simple test to a class of NYU students: write your story as a list of beats (<strong>beat</strong> — nhịp, one small event or idea). If the word between two beats is "and then", the story is flat. It should be "<strong>but</strong>" (something goes wrong) or "<strong>therefore</strong>" (because of that, this happens). Each beat then causes the next one, and the viewer feels pulled forward.</p>
 <table>
   <tr><th>"And then" — a diary</th><th>"But / therefore" — a story</th></tr>
@@ -272,7 +272,7 @@ ${slide('cr-03', 8, 'Luật "nhưng / vì vậy" thay cho "và rồi"')}
 <p>Video is a visual medium. "This command is fast" is telling. Running it, and letting the timer on screen show 0.3 seconds, is showing. When you write a beat, ask what the viewer <em>sees</em> at that moment. If the answer is "my face explaining", look for a demo, a result, a before-and-after or a diagram instead — that is also what makes the shot list in Chapter 4 easy.</p>
 
 <h3>A frame for each kind of video</h3>
-${slide('cr-03', 9, 'Khung cho từng loại video')}
+${slide('cr-03', 9, 'A frame for each type of video')}
 <p>You do not need to invent the structure every time. These frames match the templates already built into the <strong>Script</strong> tab of <code>/creator/projects</code>:</p>
 <table>
   <tr><th>Video type</th><th>Frame</th></tr>
@@ -422,7 +422,7 @@ ${slide('cr-03', 9, 'Khung cho từng loại video')}
 </div>
 
 <h3>Rules for writing for the ear</h3>
-${slide('cr-03', 10, 'Viết cho tai, không phải cho mắt')}
+${slide('cr-03', 10, 'Write for the ear, not for the eye')}
 <ul>
   <li><strong>One idea per sentence.</strong> If a sentence needs a comma and a "which", split it.</li>
   <li><strong>Short sentences.</strong> Aim for sentences you can say in one breath.</li>
@@ -434,7 +434,7 @@ ${slide('cr-03', 10, 'Viết cho tai, không phải cho mắt')}
 </ul>
 
 <h3>The two-column script: PICTURE | SOUND</h3>
-${slide('cr-03', 11, 'Kịch bản 2 cột: HÌNH | LỜI')}
+${slide('cr-03', 11, 'The 2-column script: PICTURE | WORDS')}
 <p>An <strong>A/V script</strong> (kịch bản hai cột — Audio/Video) puts what the viewer <em>sees</em> on the left and what they <em>hear</em> on the right, line by line. It forces you to decide a picture for every sentence — and the left column becomes your shot list in Chapter 4 almost unchanged. Here is a complete 60-second short:</p>
 <table>
   <tr><th>Time</th><th>PICTURE</th><th>SOUND (spoken)</th></tr>
@@ -448,7 +448,7 @@ ${slide('cr-03', 11, 'Kịch bản 2 cột: HÌNH | LỜI')}
 <p>The spoken words add up to roughly 75 — well under the budget, because a third of this short is screen demo with no talking. That is normal for tutorials: the budget is for your voice, not for the whole runtime.</p>
 
 <h3>How long will it run? Count, then measure</h3>
-${slide('cr-03', 12, 'Số chữ ↔ thời lượng')}
+${slide('cr-03', 12, 'Word count ↔ running time')}
 <p>The "Short video — one idea" template in <code>/creator</code> uses a budget of about <strong>150 words for 60 seconds</strong>. Treat that as a starting point, then measure your own speed once:</p>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Take a 150-word paragraph</span><span class="lz-d">Any paragraph of your own script.</span></div>
@@ -622,7 +622,7 @@ ${slide('cr-03', 12, 'Số chữ ↔ thời lượng')}
 <p>Each problem has a mechanical fix. You do not need to become more confident first; the fixes make you look confident.</p>
 
 <h3>A teleprompter with your iPad and /creator</h3>
-${slide('cr-03', 13, 'Teleprompter trên iPad — phím tắt của /creator')}
+${slide('cr-03', 13, 'A teleprompter on iPad: /creator shortcuts')}
 <p>A <strong>teleprompter</strong> (máy nhắc lời) scrolls your script near the lens so you can read without looking away. You already own one: open <code>cuongthai.com/creator</code> on the iPad, open the project and switch to the <strong>Teleprompter</strong> tab. It reads from the Script tab by default. With a keyboard (or the on-screen buttons):</p>
 <table>
   <tr><th>Key</th><th>What it does</th></tr>
@@ -649,7 +649,7 @@ ${slide('cr-03', 13, 'Teleprompter trên iPad — phím tắt của /creator')}
 <p>Look into the <strong>lens</strong>, not at the screen. The lens is the viewer's eye; the screen shows your own face, and looking at it makes you appear to look slightly down or to the side. Two tricks: put a small sticker or arrow right next to the lens, and imagine one specific friend sitting behind it — you are explaining to that one person, not to "an audience". On the Pocket 3, the rotating screen makes it tempting to watch yourself; check the framing once, then look at the lens.</p>
 
 <h3>Energy and voice</h3>
-${slide('cr-03', 14, 'Lên hình tự nhiên — 4 thói quen')}
+${slide('cr-03', 14, 'Natural on camera: 4 habits')}
 <div class="kv-grid">
   <div class="kv"><span class="k">A little more than normal</span><span class="v">Speak a bit louder and brighter than in conversation. What feels "too much" in the room usually plays back as normal.</span></div>
   <div class="kv"><span class="k">Slower, with pauses</span><span class="v">Pause between ideas. Pauses sound confident and give the editor clean places to cut.</span></div>

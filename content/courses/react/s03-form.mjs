@@ -415,7 +415,7 @@ ${gallery('rx-03', [
 <p>This lesson builds both kinds side by side, then measures what each one costs: how many times React re-renders while you type, what React prints when you mix the two, and what each kind can do that the other cannot. Everything below ran in the chapter&#39;s test project (React 19.3.0, Vitest 5.0.1, a real Chromium 141 through Playwright). Outputs are pasted, not paraphrased.</p>
 
 <h3>An input already has a memory</h3>
-${slide('rx-03', 3, 'Ô input tự có bộ nhớ — bạn chọn ai là nguồn sự thật')}
+${slide('rx-03', 3, 'An input has its own memory; you choose who is the source of truth')}
 <p>Open any plain HTML page with an <code>&lt;input&gt;</code>, type "Trần Thu Hà", and the text stays there. No JavaScript was involved: the browser stores the current text on the DOM element itself, in its <code>value</code> property. When you use that input inside React, two owners are possible for the same piece of text:</p>
 <ul>
 <li><strong>Uncontrolled.</strong> The DOM keeps the value. React renders the input once (optionally with a starting value via <code>defaultValue</code>) and then stays out of the way. When you need the text — usually at submit time — you go and read it from the element.</li>
@@ -437,7 +437,7 @@ ${pre('tsx', SN.khongKiemSoat)}
 ${SD.khongKiemSoatEn}
 
 <h3>Controlled: state is the source of truth</h3>
-${slide('rx-03', 4, 'Ô kiểm soát: value + onChange, mỗi phím đi hết một vòng render')}
+${slide('rx-03', 4, 'A controlled input: value + onChange, each key goes through a full render')}
 <p>The controlled version keeps the text in state and hands it to the input on every render:</p>
 ${pre('tsx', SN.kiemSoat)}
 <p>Follow one keystroke through it, because every controlled input in every React app works this way:</p>
@@ -452,7 +452,7 @@ ${SD.kiemSoatEn}
 <p>The payoff is that the text now lives in your component. The greeting line <code>Xin chào, {ten}</code> updates as you type, without reading anything from the DOM. Anything else in the component — a character counter, a disabled button, a preview — can use <code>ten</code> directly.</p>
 
 <h3>What only a controlled input can do — and what it costs</h3>
-${slide('rx-03', 5, 'Đo thật: ô kiểm soát commit 12 lần, ô không kiểm soát 0 lần')}
+${slide('rx-03', 5, 'Measured: controlled commits 12 times, uncontrolled 0 times')}
 <p>Because every keystroke passes through your code before it reaches the screen, a controlled input can <em>change</em> what the user typed on the way in. The classic example is formatting a phone number while typing:</p>
 ${pre('tsx', SN.dinhDangSdt)}
 <p>The test types a deliberately messy string, including a letter and a dot:</p>
@@ -465,7 +465,7 @@ ${out(OUT.commit)}
 <p>A small honest note about the phone formatter: it has limits. <code>dinhDangSdt(&#39;+84 901 234 567&#39;)</code> returns <code>&#39;8490 123 456&#39;</code> — it does not understand the country code and silently drops the last digit. The test pins that result on purpose. Formatting while typing is a UX nicety; <em>validation</em> belongs in a schema, which handles <code>+84</code> properly in 3.2.</p>
 
 <h3>The two warnings React will throw at you</h3>
-${slide('rx-03', 6, 'Hai cảnh báo kinh điển của React về ô kiểm soát')}
+${slide('rx-03', 6, 'React\'s two classic warnings about controlled inputs')}
 <p>Mixing the two models produces two warnings that every React developer has seen. The test file captures <code>console.error</code> so you can read React&#39;s real text.</p>
 <p><strong>1. A value with no way to change it.</strong></p>
 ${pre('tsx', SN.valueKhongOnChange)}
@@ -478,7 +478,7 @@ ${out(OUT.canhBaoUndef)}
 <div class="pitfall co-tieu-de"><strong>Trap — data from an API with <code>null</code> fields.</strong> The most common way to hit warning 2 at work is not <code>useState()</code>. It is loading a patient record where <code>ghiChu</code> is <code>null</code> in the database and writing <code>value={benhNhan.ghiChu}</code>. The first render gets <code>null</code> (uncontrolled), the user types, and React warns — or worse, after a refetch the field silently snaps back to empty. Normalise at the edge: <code>value={benhNhan.ghiChu ?? &#39;&#39;}</code>, or better, give the form proper default values (React Hook Form&#39;s <code>defaultValues</code>, 3.2) so no field ever starts as <code>null</code>.</div>
 
 <h3>Many inputs, one object, one handler</h3>
-${slide('rx-03', 7, 'Mỗi loại ô đọc và ghi giá trị ở một chỗ khác nhau')}
+${slide('rx-03', 7, 'Each kind of input reads and writes its value in a different place')}
 <p>A real form has several fields. Writing one <code>useState</code> and one handler per field works, but gets long. The usual hand-written pattern keeps the whole form in one object and uses the input&#39;s <code>name</code> to decide which field to update:</p>
 ${pre('tsx', SN.nhieuO)}
 <div class="callout"><p><strong>JS quick reminder — three pieces of syntax in one line.</strong> <code>const { name, value } = e.target</code> is <em>object destructuring</em>: it creates two variables from two properties of <code>e.target</code>. <code>{ ...cu, [name]: giaTri }</code> is an <em>object spread</em> (copy every field of <code>cu</code>) followed by a <em>computed property name</em>: the square brackets mean "use the value of the variable <code>name</code> as the key", so when <code>name</code> is <code>"hoTen"</code> it writes <code>hoTen: giaTri</code>. And <code>setBn((cu) =&gt; …)</code> is the updater form from Chapter 2, so fast typing never uses a stale copy.</p></div>
@@ -498,7 +498,7 @@ ${out(OUT.nhieuO)}
 </tbody></table>
 
 <h3>useRef: a box that does not re-render</h3>
-${slide('rx-03', 8, 'useRef: hộp nhớ không gây render, hợp để đưa focus')}
+${slide('rx-03', 8, 'useRef: a memory box that causes no render, good for moving focus')}
 <p>You have now used <code>useRef</code> once, to read an input. Its real job is broader: it gives a component a mutable box, <code>{ current }</code>, that lives as long as the component and that React <strong>never</strong> watches. Changing <code>ref.current</code> does not cause a render. That makes it perfect for two things in forms: reaching the DOM element (focus, scroll, measuring) and keeping flags that the screen does not need to show (you will use one to block double submissions in 3.3).</p>
 <p>A very common use is putting the cursor back after clearing a field:</p>
 ${pre('tsx', SN.focusRef)}
@@ -818,7 +818,7 @@ ${pre('tsx', SN.rhfZod)}
 <p>The test runs one scenario against all three with <code>test.each</code>: type "A" as the name and "12345" as the phone, press "Gửi". All three show the same two messages and none calls <code>onGui</code>. So the difference is not <em>what</em> they do. It is how much code you write, where the rules live, how many renders it costs, and what TypeScript can check. The rest of the lesson is about those four things.</p>
 
 <h3>Install, then connect: useForm, register, handleSubmit</h3>
-${slide('rx-03', 9, 'React Hook Form: register nối ô vào form bằng ref')}
+${slide('rx-03', 9, 'React Hook Form: register connects an input to the form through a ref')}
 <p>Three packages: the form library, the schema library, and the small bridge between them. On the build machine, starting from the Chapter 2 project:</p>
 ${out(OUT.npmInstall)}
 ${out(OUT.npmLs)}
@@ -835,7 +835,7 @@ ${out(OUT.rhfRender)}
 <p>Zero, against twelve for the <code>useState</code> version in 3.1. RHF re-renders only when something you <em>read</em> from <code>formState</code> changes — for example when a new error appears or <code>isSubmitting</code> flips. That subscription model is the main idea of the library.</p>
 
 <h3>Zod: write the rules once</h3>
-${slide('rx-03', 10, 'Zod: MỘT schema viết luật, sinh kiểu TypeScript, sinh câu báo lỗi')}
+${slide('rx-03', 10, 'Zod: ONE schema writes the rules, the TypeScript type and the error messages')}
 <p>Rules written inside <code>register(&#39;hoTen&#39;, { minLength: … })</code> work, but they live inside a component, only the browser uses them, and TypeScript does not know them. Zod moves them into a plain object that describes the data:</p>
 <ul>
 <li><code>z.object({ … })</code> — "an object with these fields".</li>
@@ -847,7 +847,7 @@ ${slide('rx-03', 10, 'Zod: MỘT schema viết luật, sinh kiểu TypeScript, s
 ${SD.rhfEn}
 
 <h3>The clinic&#39;s real schema</h3>
-${slide('rx-03', 11, 'z.input khác z.output: người dùng gõ bẩn, form gửi đi sạch')}
+${slide('rx-03', 11, 'z.input is not z.output: the user types messy data, the form sends clean data')}
 <p>This is the schema the booking form uses. It lives in its own file, <code>src/schema/dat-lich.ts</code>, because later chapters (and the server) import it:</p>
 ${pre('ts', SN.schema)}
 <p>Walk through it field by field; every line is there for a reason you can test.</p>
@@ -868,14 +868,14 @@ In Zod 4 a failed format check does not stop later checks unless it "aborts". Ad
 <p>In the component you do not write any of these types by hand. <code>useForm({ resolver: zodResolver(datLichSchema) })</code> infers both: <code>defaultValues</code> and <code>register</code> use <code>z.input</code>, and the function you pass to <code>handleSubmit</code> receives <code>z.output</code>. You can see the result in the form test in 3.3: the user types <code>&#39;  Nguyễn Thị Ánh &#39;</code> and <code>&#39;0901 234 567&#39;</code>, and <code>onGui</code> receives <code>&#39;Nguyễn Thị Ánh&#39;</code> and <code>&#39;0901234567&#39;</code>.</p>
 
 <h3>TypeScript guards the field names</h3>
-${slide('rx-03', 12, 'Gõ sai tên trường: TypeScript bắt trước khi bạn chạy thử')}
+${slide('rx-03', 12, 'A mistyped field name: TypeScript catches it before you run anything')}
 <p>In a hand-written form, field names are strings (<code>e.target.name</code>), so a typo compiles fine and the data simply never arrives. With RHF + Zod, the list of valid names is computed from the schema. Two deliberate mistakes:</p>
 ${pre('tsx', SN.loiTsc)}
 ${out(OUT.tscLoi)}
 <p>The first error lists every legal path, including the nested ones. The second one catches a field that does not exist in the schema at all. Your editor underlines both while you type; nobody has to click through the form to find out.</p>
 
 <h3>mode: when do errors appear?</h3>
-${slide('rx-03', 13, 'mode quyết định LÚC NÀO lỗi hiện ra — đo thật')}
+${slide('rx-03', 13, 'mode decides WHEN errors appear (measured)')}
 <p><code>useForm({ mode })</code> decides when validation runs <em>before</em> the first submit. The RHF docs list five values; the test measures four of them with one scenario — type "A" in the name, then Tab to the next field — and counts the error messages on screen after each step:</p>
 ${out(OUT.mode)}
 <table>
@@ -890,7 +890,7 @@ ${out(OUT.mode)}
 <p>After the first submit, <code>reValidateMode</code> (default <code>onChange</code>) takes over, which is why fixing a field after pressing submit clears its error immediately. The booking form uses <code>onTouched</code>; many teams do the same.</p>
 
 <h3>watch() versus useWatch()</h3>
-${slide('rx-03', 14, 'watch() ở gốc vẽ lại cả form; useWatch() chỉ vẽ lại con cần nó')}
+${slide('rx-03', 14, 'watch() at the root redraws the whole form; useWatch() redraws only the child that needs it')}
 <p>Sometimes the screen does need a value while the user types — the booking form shows "33/500" under the reason box. RHF offers two ways to read a live value, and they cost very differently:</p>
 ${pre('tsx', SN.watchGoc)}
 ${pre('tsx', SN.useWatchCon)}
@@ -1154,7 +1154,7 @@ ${LINK('https://github.com/react-hook-form/resolvers', '📄', 'GitHub — react
 <p>The booking form (<code>FormDatLich</code>) is the one you finish in the chapter&#39;s project section. It uses the schema from 3.2, talks to a <em>fake</em> server that waits 800 ms (Chapter 6 replaces it with a real API mocked by MSW), and every behaviour below is covered by a test in the project.</p>
 
 <h3>Errors belong under their input — and in the accessibility tree</h3>
-${slide('rx-03', 15, 'Lỗi nằm dưới ô, đọc được bằng trình đọc màn hình')}
+${slide('rx-03', 15, 'Errors under the input, readable by a screen reader')}
 <p>Here is one field of the booking form, exactly as it is in the project:</p>
 ${pre('tsx', SN.oHoTen)}
 <p>Five small details do most of the work:</p>
@@ -1172,7 +1172,7 @@ ${out(OUT.focus)}
 ${out(OUT.loiForm)}
 
 <h3>The four states of a submit</h3>
-${slide('rx-03', 16, 'Bốn trạng thái của một lần gửi — ảnh chụp thật')}
+${slide('rx-03', 16, 'Four states of one submit: real screenshots')}
 <p>From the user&#39;s point of view, a form goes through four states. React Hook Form tracks each of them in <code>formState</code>, and you read only the ones you need:</p>
 <table>
 <thead><tr><th>State</th><th>RHF gives you</th><th>What the screen does</th></tr></thead>
@@ -1190,7 +1190,7 @@ ${out(OUT.duLieuGui)}
 <p>While frozen, the button reads "Đang gửi…" and is disabled. After the promise resolves, the confirmation appears. For ③, the form catches the error from <code>onGui</code> and calls <code>setError(&#39;root.server&#39;, { message })</code>. The RHF docs note that a <code>root</code> error does not persist between submissions, and that calling <code>setError</code> in the catch block keeps <code>isSubmitSuccessful</code> <code>false</code>. The test checks that the alert appears, the button is enabled again, and what the user typed is still there — retrying must not mean retyping.</p>
 
 <h3>Double submission, measured five ways</h3>
-${slide('rx-03', 17, 'Bấm đúp thật trong Chromium: hai cách viết gửi hai lần')}
+${slide('rx-03', 17, 'A real double click in Chromium: two versions submit twice')}
 <p>"Disable the button while sending" is the standard advice. Whether it works depends on <em>how</em> you disable it. The lesson file has five versions of the same tiny form. The first sends every time; the second adds a state flag; the third uses a ref:</p>
 ${pre('tsx', SN.khongChan)}
 ${pre('tsx', SN.chanState)}
@@ -1205,7 +1205,7 @@ ${out(OUT.chromium)}
 <div class="pitfall co-tieu-de"><strong>Trap — forgetting <code>await</code> (or <code>return</code>) in the submit function.</strong> <code>handleSubmit((du) =&gt; { onGui(du); })</code> starts the request and returns immediately with <code>undefined</code>. <code>handleSubmit</code> has nothing to wait for, so <code>isSubmitting</code> goes <code>true</code> and back to <code>false</code> in the same moment; the button never stays disabled, and the measured double-click sends twice. The screenshot on the slide shows it: form 4 still says "Gửi" 0.3 seconds after the double-click, while the server is still working. Always <code>await</code> the request inside the submit function (or <code>return</code> its promise).</div>
 
 <h3>Why isSubmitting is not the whole answer</h3>
-${slide('rx-03', 18, 'isSubmitting khoá nút SAU một lần render — ref khoá NGAY')}
+${slide('rx-03', 18, 'isSubmitting locks the button AFTER a render; a ref locks it NOW')}
 <p>The second block of the Chromium output is different: the page runs <code>form.requestSubmit(); form.requestSubmit();</code> — two submits in one piece of JavaScript, with no chance for React to render in between. Now the state flag and even the correct RHF version send twice. Only the ref holds. The same thing in the test suite:</p>
 ${pre('tsx', SN.testCungNhip)}
 ${out(OUT.cungNhip)}
@@ -1214,7 +1214,7 @@ ${SD.cungNhipEn}
 <p>How often does "two submits in one task" happen? With a mouse, rarely — the measurements above show a double-click is already handled. It happens with scripts, some browser extensions, automated tests, keyboard shortcuts wired to <code>requestSubmit</code>, and slow devices where events queue up. For a form that books a limited slot or takes money, "rarely" is not good enough, so the booking form adds the ref as a second lock. The final lock always lives on the server (an idempotency key, "khoá chống lặp", so the same request twice creates one booking) — that is Chapter 14 territory.</p>
 
 <h3>Put the ref lock in the right place</h3>
-${slide('rx-03', 19, 'Chốt ref đặt sai chỗ: form báo “đã gửi” khi lần đầu còn treo')}
+${slide('rx-03', 19, 'The ref guard in the wrong place: the form says “sent” while the first request still hangs')}
 <p>The obvious place for the ref is at the top of the submit function you pass to <code>handleSubmit</code>. The first version of <code>FormDatLich</code> did exactly that, and its "same task" test failed. Real output:</p>
 ${out(OUT.refOnValid)}
 <p>What happened: two <code>handleSubmit</code> calls both validated the data and both called the submit function. The second call hit the ref and <code>return</code>ed immediately — successfully, from RHF&#39;s point of view. So RHF set <code>isSubmitSuccessful</code> and the form replaced itself with "Đã gửi…" while the first request was still in flight. A lock inside the handler that RHF waits on changes what RHF believes. The fix is to lock <em>before</em> <code>handleSubmit</code> ever runs:</p>
@@ -1225,7 +1225,7 @@ ${out(OUT.appCungNhip)}
 <div class="callout"><p><strong>JS quick reminder — <code>try / catch / finally</code> and <code>.finally()</code>.</strong> In an <code>async</code> function, <code>await</code> pauses until a promise settles; if it rejects, the <code>catch</code> block runs with the error. <code>finally</code> runs last in every case. On a promise, <code>.finally(fn)</code> is the same idea without <code>async/await</code>: "when this promise settles, one way or the other, run <code>fn</code>".</p></div>
 
 <h3>Errors from the server, under the right field</h3>
-${slide('rx-03', 20, 'Máy chủ vẫn phải kiểm — lỗi nó trả về gắn vào đúng ô')}
+${slide('rx-03', 20, 'The server still has to validate; its errors attach to the right input')}
 <p>Some errors only the server can know: "this phone number already has a pending booking", "this slot was just taken". In 3.2 the server handler answered with <code>400</code> and a list of <code>{ truong, loi }</code>. The form can put each one exactly where a client-side error would go:</p>
 ${pre('tsx', SN.loiMayChu)}
 <p><code>setError(truong, { type: &#39;server&#39;, message }, { shouldFocus })</code> puts the message into <code>errors</code> under that field, so the same <code>&lt;p className="loi"&gt;</code> shows it, and <code>shouldFocus</code> moves the cursor there. Anything the form cannot attach to a field — the network is down, the server crashed — goes to <code>root.server</code> and appears at the top with <code>role="alert"</code>. Both tests in the lesson file pass: the phone field shows "Số này đã có lịch chờ xác nhận" and has focus; a network error shows the general message.</p>
@@ -1447,7 +1447,7 @@ ${LINK('https://react.dev/learn/state-as-a-snapshot', '📄', 'react.dev — Sta
 <p class="lead">Most form tutorials are tested by people typing English. Your users type "Nguyễn Thị Ánh" with Telex or VNI, through Unikey or EVKey on Windows, the built-in Vietnamese keyboard on macOS and iOS, or Gboard and Laban Key on Android. Those tools are <strong>input method editors (IME, bộ gõ)</strong>, and they create bugs that never show up in an English-only test: messages sent half-typed, letters doubled, names that "look the same" but do not match. This lesson reproduces each one, fixes it, and is honest about which parts could only be simulated on the build machine.</p>
 
 <h3>An IME composes text before committing it</h3>
-${slide('rx-03', 21, 'Bộ gõ “soạn” chữ trước khi chốt — ba sự kiện composition')}
+${slide('rx-03', 21, 'An input method “composes” text before committing: three composition events')}
 <p>With many IMEs, typing an accented word is a two-phase process. While you type, the IME shows a provisional, often underlined, piece of text — the <strong>composition</strong>. When you finish the word (space, Enter, or a key that cannot continue it), the IME <strong>commits</strong> the final text. The browser reports this with three events: <code>compositionstart</code>, <code>compositionupdate</code> (for every change), and <code>compositionend</code>. Normal <code>input</code> events still fire in between, which means React&#39;s <code>onChange</code> runs <em>during</em> composition with text that is not final yet.</p>
 ${SD.imeEn}
 <p>Here is the real sequence recorded in Chromium 141 on the chapter&#39;s demo page, typing "cảm" the VNI way (c, a, m, 3):</p>
@@ -1458,7 +1458,7 @@ ${pre('js', SN.cdp)}
 <!-- CHAY-O-MAY: trên máy thật, mở trang vi-du/?bai=4 của dự án ch03 và gõ bằng (1) Unikey Telex + VNI trên Windows/Chrome, (2) bộ gõ Tiếng Việt của macOS trên Safari và Chrome, (3) Gboard/Laban Key trên Android Chrome: ghi lại thứ tự sự kiện (compositionstart/update/end, keydown Enter isComposing/keyCode) và kết quả của 4 ô ví dụ -->
 
 <h3>Enter while composing belongs to the IME</h3>
-${slide('rx-03', 22, 'Enter lúc đang soạn là của bộ gõ — kiểm isComposing')}
+${slide('rx-03', 22, 'Enter during composition belongs to the input method: check isComposing')}
 <p>A chat box or a quick note that sends on Enter is the classic victim. The naive version:</p>
 ${pre('tsx', SN.nhanTinSai)}
 <p>In the recorded sequence, while "cảm" is still being composed, the user presses Enter to finish the word. Chromium delivers a <code>keydown</code> with <code>key === &#39;Enter&#39;</code> <em>and</em> <code>isComposing === true</code>. The naive handler sends. Real result in Chromium:</p>
@@ -1476,7 +1476,7 @@ ${pre('tsx', SN.testIme)}
 <!-- CHAY-O-MAY: với form đặt lịch (FormDatLich), gõ họ tên bằng bộ gõ thật rồi nhấn Enter khi chữ cuối còn gạch chân: form có bị gửi không (Chrome, Safari, Firefox)? -->
 
 <h3>Do not rewrite the value while the IME is composing</h3>
-${slide('rx-03', 23, 'Sửa value giữa lúc soạn: “nguyễn” thành “Nnguyễn”')}
+${slide('rx-03', 23, 'Editing value during composition: “nguyễn” becomes “Nnguyễn”')}
 <p>Lesson 3.1 praised controlled inputs because they can rewrite text on the way in. With an IME that power becomes a bug. A "capitalise each word as you type" field:</p>
 ${pre('tsx', SN.vietHoaSai)}
 <p>The simulation composes "n, ng, ngu, nguy, nguye, nguyê, nguyên, nguyễn" and then commits. Result:</p>
@@ -1486,7 +1486,7 @@ ${pre('tsx', SN.vietHoaDung)}
 <p>Good news for the booking form: React Hook Form registers <strong>uncontrolled</strong> inputs, so it never writes to <code>value</code> while you type, and this whole class of bug cannot happen. Cleaning (trim, normalise, formatting the phone number) happens in the Zod schema at submit time instead. That is one more reason, beyond render counts, to let the form library own the inputs.</p>
 
 <h3>NFC and NFD: the same letters, different strings</h3>
-${slide('rx-03', 24, 'Cùng chữ “Nguyễn”, hai chuỗi: NFC 6 đơn vị, NFD 8 đơn vị')}
+${slide('rx-03', 24, 'The same word “Nguyễn”, two strings: NFC 6 units, NFD 8 units')}
 <p>Unicode can write "ễ" two ways. <strong>NFC</strong> (composed, "dựng sẵn") uses one code point, U+1EC5. <strong>NFD</strong> (decomposed, "tổ hợp") uses three: a plain "e", a combining circumflex U+0302 and a combining tilde U+0303. On screen they look identical. To JavaScript they are different strings:</p>
 ${out(OUT.nfc)}
 <p>Where does NFD come from? Unikey has a "Unicode tổ hợp" character set option; macOS stores file names in a decomposed form, so text copied from a file name can arrive decomposed; and documents pasted from other systems can carry either form. You do not control which one a user sends you. The consequences are practical: a search for "Nguyễn" does not find the NFD "Nguyễn" (<code>includes</code> is <code>false</code> above), two records for the "same" patient do not match, a 500-character limit counts wrong, and a unique index in the database lets both through.</p>
@@ -1500,7 +1500,7 @@ ${out(OUT.demKyTu)}
 <p><code>length</code> counts UTF-16 code units, <code>[...s]</code> counts code points, and <code>Intl.Segmenter</code> counts what a human calls characters (grapheme clusters). An emoji with a skin tone is 4 code units and 1 visible character. For a limit shown to users ("33/500") on text that is NFC-normalised, <code>length</code> is a reasonable, predictable choice, and it matches what the server will count; that is what the project uses.</p>
 
 <h3>Name rules that do not reject your own users</h3>
-${slide('rx-03', 25, 'Regex tên: [a-zA-Z] loại người Việt, À-ỹ nhận cả chữ Hy Lạp')}
+${slide('rx-03', 25, 'Name regexes: [a-zA-Z] rejects Vietnamese people, À-ỹ accepts Greek letters too')}
 <p>Three regexes you will find in real codebases for "a name contains only letters":</p>
 ${pre('ts', SN.regexTen)}
 ${out(OUT.regex)}
@@ -1512,7 +1512,7 @@ ${out(OUT.regex)}
 <p>The booking schema uses the third. It still rejects digits and symbols ("An 2" fails, as the schema test shows) while accepting a foreign patient called "O&#39;Connor" or "Jean-Luc". Be strict about what is clearly wrong and generous about names; the person filling the form knows their name better than your regex.</p>
 
 <h3>What was simulated, and what needs a real keyboard</h3>
-${slide('rx-03', 26, 'Mô phỏng được gì — và phải thử bằng bộ gõ THẬT cái gì')}
+${slide('rx-03', 26, 'What can be simulated, and what must be tried with a REAL input method')}
 <table>
 <thead><tr><th>Behaviour</th><th>Build machine (simulated)</th><th>Still to try by hand</th></tr></thead>
 <tbody>
@@ -1524,7 +1524,7 @@ ${slide('rx-03', 26, 'Mô phỏng được gì — và phải thử bằng bộ 
 <!-- CHAY-O-MAY: bảng trên — chạy trang vi-du/?bai=4 với từng bộ gõ thật, chụp ảnh 4 ô sau khi gõ "cảm" + Enter và "nguyễn", ghi keyCode/isComposing thật vào bài -->
 
 <h3>The chapter&#39;s common mistakes</h3>
-${slide('rx-03', 28, 'Sai lầm hay gặp ở Chương 3')}
+${slide('rx-03', 28, 'Common mistakes in Chapter 3')}
 <p>Before the project section, the six mistakes this chapter measured, in one place: <code>value</code> without <code>onChange</code> (read-only input); <code>useState()</code> without an initial string (uncontrolled → controlled warning); a submit function that forgets <code>await</code> (double submission on a real double-click); trusting <code>disabled</code> alone (two submits in one task slip through); Enter handlers that ignore the IME (half-typed messages, duplicates); and never normalising Unicode (search misses, wrong lengths).</p>
 
 <div class="callout"><p><strong>🎓 At FER202 you do it this way — 💼 at work they do it that way.</strong></p>
@@ -1545,10 +1545,10 @@ ${slide('rx-03', 28, 'Sai lầm hay gặp ở Chương 3')}
 ${out(OUT.bai4Tong)}
 
 <h3>🛠 Keep building the project</h3>
-${slide('rx-03', 27, 'Kết quả chương: FormDatLich chạy thật trong ứng dụng')}
+${slide('rx-03', 27, 'The chapter\'s result: FormDatLich really running in the app')}
 <p><strong>Starting point:</strong> the project after Chapter 2 — <code>src/types.ts</code>, <code>src/du-lieu/bac-si.ts</code> (<code>danhSachBacSi</code>), <code>src/du-lieu/chuyen-khoa.ts</code> (<code>TEN_CHUYEN_KHOA</code>), <code>src/logic/loc-bac-si.ts</code>, <code>src/logic/yeu-thich.ts</code>, and the components <code>Header</code>, <code>Footer</code>, <code>TheBacSi</code>, <code>DanhSachBacSi</code>, <code>ChipChuyenKhoa</code>, <code>OTimBacSi</code>, <code>ChiTietBacSi</code>, <code>KhuBacSi</code>. On the build machine that project has 16 green tests.</p>
 <p><strong>Goal:</strong> when the user opens a doctor&#39;s details, a booking form appears under them: name, Vietnamese mobile number, date of birth, reason (≤ 500). Errors under the right field, a sending state, no double submission, a server error at the top, a confirmation at the end.</p>
-${slide('rx-03', 30, 'Tự gõ tiếp dự án: FormDatLich bằng React Hook Form + Zod')}
+${slide('rx-03', 30, 'Type the project further: FormDatLich with React Hook Form + Zod')}
 <ol>
 <li><strong>Install</strong> <code>react-hook-form zod @hookform/resolvers</code> if your project does not have them yet.</li>
 <li><strong>Copy the acceptance tests first</strong> (below) into <code>src/schema/dat-lich.test.ts</code> and <code>src/components/FormDatLich.test.tsx</code>, and add the new test to <code>src/components/KhuBacSi.test.tsx</code>. Run <code>npx vitest run</code> and watch them fail — they are the specification.</li>
@@ -1822,7 +1822,7 @@ ${LINK('https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global
 <li>I can prevent double submission and explain why <code>isSubmitting</code> alone is not enough.</li>
 <li>I can handle Enter during IME composition and normalise Vietnamese text to NFC.</li>
 </ul>
-${slide('rx-03', 29, 'Bảng tra nhanh Chương 3')}
+${slide('rx-03', 29, 'Quick reference: Chapter 3')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Kiểm tra</span>

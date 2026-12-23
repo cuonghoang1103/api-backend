@@ -68,7 +68,7 @@ ${gallery('lx-10', [
 <p class="lead">A full disk breaks things in ways that look like other problems: a database refuses writes, a deploy fails halfway, logging stops silently, and the machine may not even let you log in. This lesson is the sequence that finds the cause in about a minute — including the two cases where <code>df</code> tells you there is plenty of space and there is not.</p>
 
 <h3>df and du answer different questions</h3>
-${slide('lx-10', 3, 'df đếm khối đã cấp, du cộng file nó thấy — khoảng chênh là manh mối')}
+${slide('lx-10', 3, 'df counts allocated blocks, du adds up the files it sees; the gap is the clue')}
 <pre><code>df -h                       <span class="tok-comment"># what the FILESYSTEM reports</span>
 du -sh /var/log             <span class="tok-comment"># what the FILES in a directory add up to</span></code></pre>
 <div class="out">Filesystem      Size  Used Avail Use% Mounted on
@@ -84,7 +84,7 @@ tmpfs           3.9G     0  3.9G   0% /dev/shm
 <div class="callout"><strong>When they disagree, the difference is the interesting part.</strong> <code>df</code> saying 75 GB used while <code>du -sh /</code> totals 40 GB means 35 GB is held by something not visible as a file: a deleted-but-open file, a filesystem mounted over a directory that still has data underneath, or reserved blocks. All three appear below, and the gap is the clue.</div>
 
 <h3>Reading df and du, column by column and flag by flag</h3>
-${slide('lx-10', 4, 'Đọc df từng cột; df -i; bẫy -BG làm tròn lên')}
+${slide('lx-10', 4, 'Reading df column by column; df -i; the trap of -BG rounding up')}
 <p>Most people glance at <code>Use%</code> and stop. Each column answers a different question, and two of them hide a trap:</p>
 <table>
 <tr><th>Column</th><th>Meaning</th><th>Watch out</th></tr>
@@ -125,7 +125,7 @@ Avail
 <div class="callout warn"><strong>Measured: <code>-BG</code> rounds UP.</strong> A filesystem with 2 MB free printed <code>1G</code>. That matters for the deploy guard at the end of this lesson: a check written as <code>df -BG … (( free_gb &gt;= 5 ))</code> lets through a disk with 4.01 GB free, because it prints <code>5G</code>. Compare in megabytes (<code>-BM</code>) or bytes (<code>-B1</code>) whenever a script makes a decision on the number.</div>
 
 <h3>Finding the big directories</h3>
-${slide('lx-10', 5, 'du -d1 | sort -h: bốn lệnh từ cả máy xuống đúng thủ phạm')}
+${slide('lx-10', 5, 'du -d1 | sort -h: four commands from the whole machine to the culprit')}
 <pre><code>du -h --max-depth=1 / 2&gt;/dev/null | sort -h | tail -15</code></pre>
 <div class="out">1.1G    /home
 4.8G    /usr
@@ -183,7 +183,7 @@ sudo find / -xdev -type f -size +500M -mtime -1 -exec ls -lh {} + 2&gt;/dev/null
 <p><code>-size +500M</code> means "larger than 500 MiB", <code>-mtime -1</code> "modified within the last 24 hours", <code>-xdev</code> the same "one filesystem" rule as <code>du -x</code>, and <code>-exec ls -lh {} +</code> prints them with readable sizes in one <code>ls</code> call (Lesson 2.3).</p>
 
 <h3>Case one: inodes, not bytes</h3>
-${slide('lx-10', 6, 'Hết inode: còn 64M trống mà không tạo nổi file')}
+${slide('lx-10', 6, 'Out of inodes: 64M free and you still cannot create a file')}
 <pre><code>df -h /                     <span class="tok-comment"># 42% used — plenty of room</span>
 df -i /                     <span class="tok-comment"># the OTHER number</span></code></pre>
 <div class="out">Filesystem      Size  Used Avail Use% Mounted on
@@ -221,7 +221,7 @@ bash: /data/moi.txt: No space left on device
 <p>Read the two <code>tail -1</code> lines side by side: <strong>0% of the bytes, 100% of the inodes</strong>, and every write fails with exactly the message you would get from a full disk. 1998 empty files is all it took (the directory itself and <code>sess/</code> used the other two). <code>du --inodes</code> (GNU coreutils) is the quick way to find the directory holding them; the <code>find … -exec sh -c</code> loop above does the same on systems without it. On Fedora's default btrfs the question does not arise the same way: btrfs allocates inodes on demand, and <code>df -i</code> shows <code>0</code> and <code>-</code> there (measured on Fedora 44).</p>
 
 <h3>Case two: deleted files that are still open</h3>
-${slide('lx-10', 7, 'rm một file log đang mở: tên mất, inode còn, df không nhúc nhích')}
+${slide('lx-10', 7, 'rm on an open log file: the name is gone, the inode stays, df does not move')}
 <pre><code>df -h /                     <span class="tok-comment"># 98% used</span>
 du -sh /* 2&gt;/dev/null | sort -h | tail -3   <span class="tok-comment"># adds up to far less</span>
 
@@ -256,7 +256,7 @@ tmpfs            64M     0   64M   0% /data</div>
 <p>Everything in the story shows up in real output: after <code>rm</code>, <code>df</code> still says 40M used while <code>du</code> finds nothing; <code>lsof +L1</code> ("files with fewer than 1 link") names the process, its file descriptor (<code>3w</code> = fd 3, open for writing), the size and <code>NLINK 0</code>; and emptying the file through <code>/proc/PID/fd/3</code> hands the 40 MB back instantly, without stopping the process. Read the <code>lsof</code> columns this way: <code>FD</code> is the descriptor number plus its mode (<code>r</code>/<code>w</code>/<code>u</code>), <code>SIZE/OFF</code> the size in bytes, <code>NLINK</code> how many names the file still has — 0 means none.</p>
 
 <h3>Case three: something mounted over a full directory</h3>
-${slide('lx-10', 8, 'Ổ gắn đè che dữ liệu cũ — mount --bind để nhìn xuống')}
+${slide('lx-10', 8, 'A mount hides the old data underneath; mount --bind lets you look below')}
 <pre><code>df -h /var/lib/docker
 mount | grep -E ' / | /var'
 findmnt -t ext4,xfs,btrfs</code></pre>
@@ -836,8 +836,8 @@ exit</code></pre>
 <p class="lead">A package manager does three things: it knows what is available, it resolves dependencies, and it records what it installed so it can be removed cleanly. Everything that goes wrong with packages is a violation of the third property — usually because something was installed outside the package manager and it no longer knows the truth.</p>
 
 <h3>update is not upgrade</h3>
-${slide('lx-10', 10, 'apt đi 4 chặng: kho → danh mục → .deb → dpkg')}
-${slide('lx-10', 11, 'update làm mới danh mục — upgrade mới là cài')}
+${slide('lx-10', 10, 'apt goes through 4 stages: repository → index → .deb → dpkg')}
+${slide('lx-10', 11, 'update refreshes the index; upgrade is what installs')}
 <pre><code class="language-bash">sudo apt update              <span class="tok-comment"># refresh the CATALOGUE. Installs nothing.</span>
 sudo apt upgrade             <span class="tok-comment"># install newer versions of what you have</span>
 sudo apt full-upgrade        <span class="tok-comment"># …and allow removing packages to do it</span></code></pre>
@@ -886,7 +886,7 @@ Reading state information...
 <p><code>Hit</code> means "that index has not changed since last time", <code>Get</code> means "downloaded a newer one", and <code>Ign</code> "skipped, not an error". The last line is only a count; nothing has been installed.</p>
 
 <h3>Installing and removing</h3>
-${slide('lx-10', 12, 'remove giữ cấu hình, purge xoá, dữ liệu thì không ai xoá; dpkg -l')}
+${slide('lx-10', 12, 'remove keeps the configuration, purge deletes it, nobody deletes the data; dpkg -l')}
 <pre><code class="language-bash">sudo apt install nginx
 sudo apt install nginx=1.24.0-2ubuntu7   <span class="tok-comment"># a specific version</span>
 sudo apt install --no-install-recommends nginx   <span class="tok-comment"># skip optional extras</span>
@@ -1005,7 +1005,7 @@ Canceled hold on perl-base.</div>
 <p>The update waiting for <code>perl-base</code> came from <code>noble-security</code> (the <code>apt list --upgradable</code> line said <code>noble-updates,noble-security</code>), and the hold stopped it as quietly as it stops any other update: one line, "kept back". On Fedora the equivalent is <code>dnf versionlock add</code> (built into dnf5); on Homebrew, <code>brew pin</code>.</p>
 
 <h3>Third-party repositories and keys</h3>
-${slide('lx-10', 14, 'Một chữ ký bảo vệ cả chuỗi — signed-by giới hạn khoá')}
+${slide('lx-10', 14, 'One signature protects the whole chain; signed-by limits the key')}
 <pre><code class="language-bash"><span class="tok-comment"># The modern, correct way: a keyring file plus a signed-by line</span>
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg \\
   | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
@@ -1061,7 +1061,7 @@ sudo unattended-upgrade --dry-run --debug</code></pre>
 <div class="callout ok">Security updates applied automatically are, for most servers, clearly better than security updates applied never. The default configuration installs only from the <code>-security</code> pocket and does not reboot — a reasonable balance. Enable <code>Unattended-Upgrade::Remove-Unused-Kernel-Packages</code> as well, or <code>/boot</code> will fill and the next kernel upgrade will fail at the worst moment.</div>
 
 <h3>dnf, briefly</h3>
-${slide('lx-10', 16, 'Cùng việc, bốn trình quản lý gói: apt · dnf · brew')}
+${slide('lx-10', 16, 'The same job, four package managers: apt · dnf · brew')}
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>apt update</code></span><span class="v"><code>dnf check-update</code> — dnf usually refreshes metadata automatically.</span></div>
   <div class="kv"><span class="k"><code>apt upgrade</code></span><span class="v"><code>dnf upgrade</code></span></div>
@@ -1082,7 +1082,7 @@ ID Command line                           Date and time       Action(s) Altered
 
 <h3>What not to install globally</h3>
 <h3>Verifying a download: sha256sum and gpg</h3>
-${slide('lx-10', 15, 'File tải về: sha256sum -c, rồi gpg --verify file tổng')}
+${slide('lx-10', 15, 'A downloaded file: sha256sum -c, then gpg --verify the checksum file')}
 <p>Not everything comes from apt. A binary from GitHub Releases, an ISO, an installer script — each arrives with no chain of trust unless you check it yourself. Projects publish a <strong>checksum file</strong> (a list of SHA-256 hashes) next to the downloads, and serious ones also <strong>sign</strong> that file. Two commands cover both.</p>
 <pre><code class="language-bash">curl -fLO https://github.com/jqlang/jq/releases/download/jq-1.8.1/jq-linux-arm64
 curl -fLO https://github.com/jqlang/jq/releases/download/jq-1.8.1/sha256sum.txt
@@ -1680,7 +1680,7 @@ exit</code></pre>
 <p class="lead">When something breaks, the log already contains the answer — the difficulty is that it also contains four hundred thousand other lines. This lesson is about filtering: by service, by time, by priority, and by following along live. Get those four right and reading logs stops being archaeology.</p>
 
 <h3>Two systems, side by side</h3>
-${slide('lx-10', 17, 'Hai đường của log: journald hứng, file tự ghi')}
+${slide('lx-10', 17, 'Two roads for logs: journald collects, or the app writes a file')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">journald</span><span class="lz-lnote">A structured binary store, indexed and queryable. Everything systemd starts logs here automatically — anything a service writes to stdout or stderr is captured. Read with <code>journalctl</code>.</span></div>
   <div class="lz-layer"><span class="lz-lname">Plain files in /var/log</span><span class="lz-lnote">What applications write themselves: <code>nginx/access.log</code>, <code>mysql/error.log</code>, your own app. Read with <code>less</code>, <code>tail</code>, <code>grep</code> (Chapter 3). Rotated by <code>logrotate</code>.</span></div>
@@ -1693,7 +1693,7 @@ auth.log.2.gz              kern.log.1                syslog.2.gz</div>
 <p>On an Ubuntu <em>server</em> the two systems overlap: the <code>rsyslog</code> package receives every journal line (Ubuntu ships a drop-in, <code>/usr/lib/systemd/journald.conf.d/syslog.conf</code>, that sets <code>ForwardToSyslog=yes</code> — measured) and writes the same lines as text into <code>/var/log/syslog</code> and <code>/var/log/auth.log</code>. So an SSH login appears in both <code>journalctl -u ssh</code> and <code>auth.log</code> — two views of one event, not two events. On Fedora the journal is the primary system log (1.7 GB of it on the machine measured for this lesson) and rsyslog is an optional extra.</p>
 
 <h3>journalctl: the filters that matter</h3>
-${slide('lx-10', 18, 'journalctl lọc theo 4 trục: unit · thời gian · mức · theo dõi')}
+${slide('lx-10', 18, 'journalctl filters on 4 axes: unit · time · level · follow')}
 <pre><code class="language-bash">journalctl -u nginx                    <span class="tok-comment"># one unit</span>
 journalctl -u nginx -f                 <span class="tok-comment"># follow, like tail -f</span>
 journalctl -u nginx -n 50              <span class="tok-comment"># last 50 lines</span>
@@ -1744,7 +1744,7 @@ slow query: 2300 ms (SELECT * FROM posts)</div>
 <p>Four things to read off these outputs. The PID in brackets changes on every restart (163, 170, 175) — that is how you <em>see</em> a restart loop in a log. <code>-p err</code> shows only the program's own error line; systemd's "Failed with result" is logged at warning (4), so it appears only once you widen to <code>warning..err</code>. <code>--since</code>/<code>--until</code> accept a bare time, meaning today, in the machine's time zone. And <code>-o cat</code> drops date, host and PID, which is what you want before <code>sort | uniq -c</code>.</p>
 
 <h3>Priorities, and the out-of-memory kill that -p err misses</h3>
-${slide('lx-10', 19, 'Mức ưu tiên 0–7: -p err bỏ sót cả lần bị OOM giết')}
+${slide('lx-10', 19, 'Priority 0–7: -p err even misses an OOM kill')}
 <p>A second service in the same container was given <code>MemoryMax=60M</code> and a program that allocates memory until it is stopped. The journal records each line with a <code>PRIORITY</code> field, which <code>-o json</code> exposes:</p>
 <pre><code class="language-bash">journalctl -u anram -o json | jq -r '[.PRIORITY, .MESSAGE] | @tsv'
 journalctl -u anram -p err
@@ -1768,7 +1768,7 @@ Sep 28 15:22:57 vps kernel: Memory cgroup out of memory: Killed process 64868 (p
 </table>
 
 <h3>Beyond units: other selectors</h3>
-${slide('lx-10', 20, '-o json: mỗi dòng log là một bản ghi có trường')}
+${slide('lx-10', 20, '-o json: each log line is a record with fields')}
 <pre><code class="language-bash">journalctl _PID=5012                   <span class="tok-comment"># one process</span>
 journalctl _UID=1001                   <span class="tok-comment"># one user</span>
 journalctl /usr/sbin/nginx             <span class="tok-comment"># one executable</span>
@@ -1808,7 +1808,7 @@ Sep 28 15:23:30 vps python3[203]: ERROR connection refused (db:5432)</div>
 <p>The rules, precisely: several <code>-u</code> options are already OR (either unit); different fields are AND (<code>_SYSTEMD_UNIT=… _PID=…</code> means both); and <code>+</code> is an OR placed between <code>FIELD=value</code> terms, not between options. For counting and grouping, pipe <code>-o json</code> into <code>jq</code> (the JSON tool; <code>apt install jq</code>): <code>journalctl -u myapp -o json --since today | jq -r 'select(.PRIORITY=="3") | .MESSAGE' | sort | uniq -c | sort -rn</code> counts error messages by text.</p>
 
 <h3>Keeping the journal from eating the disk</h3>
-${slide('lx-10', 21, 'Journal cần trần: mặc định 10% đĩa, tối đa 4G')}
+${slide('lx-10', 21, 'The journal needs a limit: by default 10% of the disk, 4G at most')}
 <pre><code class="language-bash">journalctl --disk-usage</code></pre>
 <div class="out">Archived and active journals take up 2.1G in the file system.</div>
 <pre><code class="language-bash">sudo journalctl --vacuum-size=500M     <span class="tok-comment"># trim to 500 MB now</span>
@@ -1840,7 +1840,7 @@ MaxRetentionSec=1month</div>
 <p>journald announces the limit it is using every time it starts — <code>max 4.0G</code> with no configuration on a large disk, <code>max 500.0M</code> after the drop-in — so that line is the proof the setting took effect, better than re-reading the file you just wrote. <code>systemd-analyze cat-config</code> prints the main file plus every drop-in in the order they apply. <code>--vacuum-size</code> deletes only <em>archived</em> journal files; the active one stays, which is why measured here a vacuum to 1M freed 4.4M and still left 8.0M in use.</p>
 
 <h3>logrotate: for the file-based logs</h3>
-${slide('lx-10', 22, 'logrotate đổi tên file — app vẫn ghi vào inode cũ')}
+${slide('lx-10', 22, 'logrotate renames the file, and the app keeps writing to the old inode')}
 <pre><code class="language-bash">cat /etc/logrotate.d/nginx                   <span class="tok-comment"># Ubuntu 24.04, nginx 1.24</span></code></pre>
 <div class="out">/var/log/nginx/*.log {
         daily
@@ -1959,7 +1959,7 @@ Aug 22 03:14:52 vps kernel: oom_reaper: reaped process 5012 (node), now anon-rss
 </div>
 
 <h3>UTC in the container, +07 on your machine</h3>
-${slide('lx-10', 23, 'Container giờ UTC, máy +07: lệch đúng 7 tiếng')}
+${slide('lx-10', 23, 'The container is on UTC, the host on +07: exactly 7 hours apart')}
 <p>The course's own incident list includes a cron job that ran seven hours off. The cause is visible in two commands:</p>
 <pre><code class="language-bash">date                                            <span class="tok-comment"># on the Mac</span>
 docker run --rm ubuntu:24.04 date
@@ -2555,8 +2555,8 @@ systemctl --user reset-failed lx10-thu</code></pre>
 <li>I can verify a download with <code>sha256sum -c</code> and a signed checksum list with <code>gpg --verify</code>.</li>
 <li>I can bound <code>journalctl</code> by unit, time and priority, know what <code>-p err</code> hides, rotate an open log without losing it, and compare logs across time zones.</li>
 </ul>
-${slide('lx-10', 26, 'Bảng tra nhanh Chương 10 (1/2)')}
-${slide('lx-10', 27, 'Bảng tra nhanh Chương 10 (2/2)')}
+${slide('lx-10', 26, 'Quick reference: Chapter 10 (1/2)')}
+${slide('lx-10', 27, 'Quick reference: Chapter 10 (2/2)')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Kiểm tra</span>

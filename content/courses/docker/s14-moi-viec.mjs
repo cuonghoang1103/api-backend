@@ -66,7 +66,7 @@ ${gallery('dk-14', [
 <p>Everything in this lesson is one pattern with small variations. Learn the pattern once, understand every flag in it, and you can run almost any command-line tool that has a Docker image — which is nearly all of them.</p>
 
 <h3>The pattern: five pieces</h3>
-${slide('dk-14', 3, 'Một lệnh thay cho một lần cài')}
+${slide('dk-14', 3, 'One command instead of an installation')}
 <pre><code class="language-bash">docker run --rm -v "$PWD":/w -w /w mwader/static-ffmpeg:9.0.2 -i demo.mp4 demo.gif</code></pre>
 <p>Read it left to right. <code>docker run</code> starts a container. <code>--rm</code> deletes it the moment the command exits — without it, every run leaves a stopped container in <code>docker ps -a</code>, and a week of "just converting one file" leaves forty of them. <code>-v "$PWD":/w</code> bind-mounts the folder you are standing in into the container at <code>/w</code> — it is the same folder, not a copy, so whatever the tool writes there appears on your disk. <code>-w /w</code> makes <code>/w</code> the working directory, so relative paths like <code>demo.mp4</code> resolve inside your folder. Then comes the image (with a pinned tag), and everything after the image name is passed to the tool as its arguments.</p>
 <table>
@@ -87,7 +87,7 @@ ${slide('dk-14', 3, 'Một lệnh thay cho một lần cài')}
 <div class="callout warn"><strong>Windows teammates.</strong> <code>$PWD</code> is a Unix shell variable. In PowerShell write <code>-v &#36;{PWD}:/w</code>; in the old <code>cmd.exe</code>, <code>-v %cd%:/w</code>. In Git Bash, MSYS rewrites paths that start with <code>/</code> into Windows paths and silently breaks <code>-w /w</code> — prefix the command with <code>MSYS_NO_PATHCONV=1</code>. Inside WSL2 the Linux form works as-is, and is also much faster if the project folder lives in the WSL file system (Chapter 13).</div>
 
 <h3>Two Node versions side by side</h3>
-${slide('dk-14', 4, 'Hai bản Node cạnh nhau — không đụng bản đã cài')}
+${slide('dk-14', 4, 'Two Node versions side by side, without touching the installed one')}
 <p>A small script that prints the Node version and whether two newer JavaScript features exist — the kind of thing that decides whether an old project runs:</p>
 <pre><code class="language-bash">cat ver.js
 docker run --rm -v "$PWD":/w -w /w node:20-alpine node ver.js
@@ -101,7 +101,7 @@ Node v22.21.0 | Iterator: function | Set.union: function</div>
 <p>Notice the third line: the Node on the Mac is 22.21.0 while <code>node:22-alpine</code> is 22.23.2 today. The tag <code>22-alpine</code> moves every time Node 22 gets a patch release. That is usually what you want for tools; when an exact result matters (a formatter the whole team must agree on), pin the full version, <code>node:22.23.2-alpine</code>, or even the digest.</p>
 
 <h3>A toolbox: one small image per job</h3>
-${slide('dk-14', 5, 'Hộp đồ nghề: mỗi việc một ảnh nhỏ, ghim phiên bản')}
+${slide('dk-14', 5, 'The toolbox: one small image per job, versions pinned')}
 <p>Four real jobs from a student's week, each done without installing anything. First, generate a five-second test video and turn it into a GIF for the README:</p>
 <pre><code class="language-bash">docker run --rm -v "$PWD":/w -w /w mwader/static-ffmpeg:9.0.2 -hide_banner -loglevel error \\
   -f lavfi -i testsrc=duration=5:size=1280x720:rate=30 -c:v libx264 -pix_fmt yuv420p demo.mp4
@@ -148,7 +148,7 @@ exit=1</div>
 <p>"Download" is the CONTENT SIZE column of <code>docker images</code> in Docker 29, "on disk" is DISK USAGE (Chapter 1 explains the two). Measured on the Mac (arm64). Other tools follow the same pattern — the AWS CLI (<code>amazon/aws-cli</code>, 140 MB, mount <code>~/.aws</code> read-only for credentials), or the image scanner <code>trivy</code> that Chapter 6 uses — but were not run for this lesson.</p>
 
 <h3>On Linux, forget -u and your files belong to root</h3>
-${slide('dk-14', 6, 'Trên Linux, quên -u là file thuộc root')}
+${slide('dk-14', 6, 'On Linux, forget -u and the files belong to root')}
 <p>Almost every tool image runs as root. On Linux there is no translation layer between the container and your disk, and user ID 0 inside is user ID 0 outside (Chapter 1: the user namespace is shared). So everything the tool creates in your folder belongs to root. On the course's Linux machine, as a normal user without sudo:</p>
 <pre><code class="language-bash">docker run --rm -v "$PWD":/w -w /w alpine:3 sh -c \\
   "echo xin chao &gt; bao-cao.txt; mkdir dist; echo x &gt; dist/app.js"
@@ -173,7 +173,7 @@ rm: cannot remove 'dist/app.js': Permission denied</div>
 <p><code>-u</code> has one side effect worth knowing: the user you invent may not exist in the image. In <code>alpine:3</code>, <code>-u 1000:1000</code> gives <code>whoami: unknown uid 1000</code> and <code>HOME=/</code>. Most tools do not care; tools that write a cache to <code>~</code> fail with "permission denied" on <code>/</code>. Pass <code>-e HOME=/tmp</code> to give them somewhere to write. (In <code>node</code> images, uid 1000 happens to be the built-in <code>node</code> user with <code>HOME=/home/node</code>, so it just works.)</p>
 
 <h3>Wrap it in a zsh function — pinned, and with a cache</h3>
-${slide('dk-14', 7, 'Gói lệnh dài thành hàm zsh — và giữ cache lại')}
+${slide('dk-14', 7, 'Wrap long commands in zsh functions, and keep the cache')}
 <p>Nobody types that pattern twice. Put it in <code>~/.zshrc</code> as a function (a function, not an <code>alias</code>, because you want <code>"$@"</code> — every argument you type — to land in the right place):</p>
 <pre><code class="language-bash"><span class="tok-comment"># ~/.zshrc</span>
 node20() {
@@ -198,7 +198,7 @@ node20 is a shell function from zsh</div>
 </div>
 
 <h3>When to install for real</h3>
-${slide('dk-14', 8, 'Khi nào dùng container, khi nào cài thật')}
+${slide('dk-14', 8, 'When to use a container, when to install for real')}
 <table>
 <tr><th>Question</th><th>Install it when…</th><th>Borrow it through a container when…</th></tr>
 <tr><td>How often?</td><td>you type it hundreds of times a day (<code>git</code>, your main project's <code>node</code>)</td><td>a few times a month (ffmpeg, pandoc, <code>aws</code>)</td></tr>
@@ -512,7 +512,7 @@ ${slide('dk-14', 8, 'Khi nào dùng container, khi nào cài thật')}
 <p>This lesson runs eight such services for real, then digs into the three things that trip people up: how the first-start initialisation works, how to get data in and out, and what happens when the company behind an image changes its mind.</p>
 
 <h3>Eight services, eight commands</h3>
-${slide('dk-14', 9, 'Tám dịch vụ, tám lệnh — mỗi cái ăn bao nhiêu RAM')}
+${slide('dk-14', 9, 'Eight services, eight commands, and how much RAM each one takes')}
 <p>Each line below is complete — copy it and you have that service. The ports are bound to <code>127.0.0.1</code>, so only your own machine can connect; with a bare <code>-p 5432:5432</code> anybody on the same café Wi-Fi can try your password.</p>
 <pre><code class="language-bash">docker run -d --name pg    -e POSTGRES_PASSWORD=matkhau -p 127.0.0.1:5432:5432 -v pgdata:/var/lib/postgresql/data postgres:16-alpine
 docker run -d --name mysql -e MYSQL_ROOT_PASSWORD=matkhau -e MYSQL_DATABASE=phongkham -p 127.0.0.1:3306:3306 -v mysqldata:/var/lib/mysql mysql:8.0
@@ -538,7 +538,7 @@ docker run -d --name adminer -p 127.0.0.1:8080:8080 adminer:6.1.0</code></pre>
 <p>Adminer is a one-file web UI for Postgres, MySQL, SQLite and more — handy when your teammate does not have DBeaver or pgAdmin. To reach the database by name it must be on the same Docker network; in Compose that is automatic, and <code>ADMINER_DEFAULT_SERVER=db</code> pre-fills the server field.</p>
 
 <h3>Postgres in one command: environment variables and an init folder</h3>
-${slide('dk-14', 10, 'Postgres một lệnh: biến môi trường + thư mục init')}
+${slide('dk-14', 10, 'Postgres in one command: environment variables + the init folder')}
 <p>Official database images read a few environment variables on their <em>first</em> start and create the user and database for you. They also run any <code>.sql</code> or <code>.sh</code> file they find in <code>/docker-entrypoint-initdb.d</code>, in file-name order. Mount a folder there and your schema and sample data are ready the moment the container is:</p>
 <pre><code class="language-bash">cat init/01-schema.sql
 docker run -d --name pg \\
@@ -566,7 +566,7 @@ INSERT INTO lich_hen (benh_nhan, gio) VALUES ('An', '2026-09-25 08:00+07'), ('Bi
 </table>
 
 <h3>The init scripts run only when the data folder is empty</h3>
-${slide('dk-14', 11, 'Script khởi tạo chỉ chạy khi thư mục dữ liệu RỖNG')}
+${slide('dk-14', 11, 'The init script runs only when the data folder is EMPTY')}
 <p>Add a second script and start the container again on the same volume:</p>
 <pre><code class="language-bash">echo "INSERT INTO lich_hen (benh_nhan, gio) VALUES ('Cuong', now());" &gt; init/02-them.sql
 docker stop pg &amp;&amp; docker rm pg
@@ -580,7 +580,7 @@ docker exec pg psql -U postgres -d phongkham -tAc "select count(*) from lich_hen
 <div class="pitfall co-tieu-de"><strong>"I changed POSTGRES_PASSWORD in compose.yaml and the new password does not work."</strong> The password was written into the database files on the very first start. Every later start sees a non-empty volume and ignores the variable entirely — the old password is still the password. Either change it inside the database (<code>ALTER USER postgres PASSWORD '…';</code>), or, if the data is disposable, remove the volume so the next start is a first start again. The same thing happens with <code>POSTGRES_DB</code>, <code>MYSQL_DATABASE</code> and every init script you add later: to change a running database, run a migration; do not edit the init folder and hope.</div>
 
 <h3>Dump and restore through docker exec — with the container's own tools</h3>
-${slide('dk-14', 12, 'Dump/restore qua docker exec — dùng pg_dump CỦA container')}
+${slide('dk-14', 12, 'Dump/restore through docker exec: use the CONTAINER\'s pg_dump')}
 <p>The obvious way is to point the <code>pg_dump</code> installed on your laptop at the published port. On the course Mac that went like this:</p>
 <pre><code class="language-bash">pg_dump -h 127.0.0.1 -p 18140 -U postgres phongkham</code></pre>
 <div class="out">pg_dump: error: server version: 16.14; pg_dump version: 14.19 (Homebrew)
@@ -622,7 +622,7 @@ restore exit=0</div>
 <p>MySQL works the same way: <code>docker exec mysql sh -c 'mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" phongkham' &gt; pk.sql</code> (the single quotes make the container's shell expand the variable, not yours). For MongoDB, <code>mongodump --archive</code> writes to stdout in the same spirit; it was not run for this lesson.</p>
 
 <h3>Mailpit catches mail, MinIO pretends to be S3</h3>
-${slide('dk-14', 13, 'Mailpit bắt thư, MinIO giả làm S3')}
+${slide('dk-14', 13, 'Mailpit catches mail, MinIO pretends to be S3')}
 <p>Two services that make an app "believe" it is in production. Mailpit is an SMTP server that accepts every message and delivers none: your app sends to port 1025, you read the result in a web inbox on 8025. On the Mac, sending one message with plain <code>curl</code> and reading it back through Mailpit's API:</p>
 <pre><code class="language-bash">curl -s smtp://127.0.0.1:18147 --mail-from phongkham@vidu.test --mail-rcpt an@vidu.test -T mail.txt
 curl -s http://127.0.0.1:18146/api/v1/messages | python3 -c '…print total, from, to, subject…'</code></pre>
@@ -641,7 +641,7 @@ r ls s3:anh-benh-nhan</code></pre>
 <p>(Each call also printed <code>NOTICE: Config file "/config/rclone/rclone.conf" not found - using defaults</code> — expected, the configuration came from the variables.) <code>host.docker.internal</code> is how a container on Docker Desktop reaches a port published on your Mac; on Linux, put both containers on one network and use the container name.</p>
 
 <h3>An image can disappear: MinIO, 2025–2026</h3>
-${slide('dk-14', 14, 'Ảnh của bên thứ ba có thể biến mất: chuyện MinIO')}
+${slide('dk-14', 14, 'Third-party images can disappear: the MinIO story')}
 <p>Notice that the MinIO command above uses <code>cgr.dev/chainguard/minio</code>, an image built from the MinIO source by Chainguard, not the <code>minio/minio</code> every tutorial shows. On 24 September 2026, on the course Mac:</p>
 <pre><code class="language-bash">docker pull minio/minio:latest
 docker logs minio | grep Version</code></pre>
@@ -1042,7 +1042,7 @@ mail      Up 2 seconds (healthy)   127.0.0.1:18147-&gt;1025/tcp, 127.0.0.1:18146
 <p>This lesson builds the part that sits in front of everything — a reverse proxy that handles HTTPS by itself — runs one real service behind it, and then goes through the three chores that decide whether self-hosting is a good idea: backups, updates and exposure. Everything was run locally on the Mac; nothing in this lesson opens a port to the Internet.</p>
 
 <h3>Caddy: four lines instead of nginx + certbot</h3>
-${slide('dk-14', 15, 'Caddy: bốn dòng thay cho cả khối nginx + certbot')}
+${slide('dk-14', 15, 'Caddy: four lines replace the whole nginx + certbot block')}
 <p>In the nginx course (<a href="/courses/nginx">/courses/nginx</a>) and Chapter 10 of this one, HTTPS meant nginx plus certbot plus a renewal timer plus a server block that redirects port 80. Caddy is a web server and reverse proxy written in Go whose headline feature is <em>automatic HTTPS</em>: give it a host name and it obtains, installs and renews the certificate, redirects HTTP to HTTPS, and turns on HTTP/2 and HTTP/3. Here is the complete configuration used in this lesson:</p>
 <pre><code class="language-bash">vault.localhost:18140 {
 	tls internal
@@ -1086,7 +1086,7 @@ docker compose logs caddy | grep -o '"msg":"[^"]*"' | grep -iE "root|trusts|obta
 <p>Which one to choose is not a contest. nginx is everywhere and worth knowing (this course's production stack uses it). For a small box with several self-hosted services, Caddy's defaults remove a whole class of mistakes — like the certificate that silently expired because the renewal cron was never installed.</p>
 
 <h3>tls internal: real HTTPS, trusted only by whoever trusts Caddy's CA</h3>
-${slide('dk-14', 16, 'tls internal: HTTPS thật, nhưng chỉ ai tin CA của Caddy mới tin')}
+${slide('dk-14', 16, 'tls internal: real HTTPS, but only for those who trust Caddy\'s CA')}
 <pre><code class="language-bash">curl https://vault.localhost:18140/
 docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt ./caddy-root.crt
 curl --cacert caddy-root.crt -sI https://vault.localhost:18140/ | grep -iE "^HTTP|^via|^server|alt-svc"
@@ -1106,7 +1106,7 @@ notAfter=Sep 24 12:28:10 2026 GMT</div>
 <p>Two more details from Caddy's automatic-HTTPS documentation: names like <code>localhost</code>, <code>*.localhost</code>, <code>*.local</code> and <code>*.internal</code> get an internal certificate even without <code>tls internal</code>, because no public CA would issue one for them; and <code>tls internal</code> is what you write when you want the same behaviour for any other name (a LAN-only host name, for example).</p>
 
 <h3>Three services worth self-hosting — images checked</h3>
-${slide('dk-14', 17, 'Ba dịch vụ đáng tự host — ảnh chính thức, đã kiểm')}
+${slide('dk-14', 17, 'Three services worth self-hosting: official images, tested')}
 <table>
 <tr><th>Service</th><th>What for</th><th>Image named by the project (09/2026)</th><th>Download</th><th>Port · data</th><th>Watch out</th></tr>
 <tr><td><strong>Vaultwarden</strong></td><td>A password vault for the team; works with the official Bitwarden apps</td><td><code>vaultwarden/server:1.37.3-alpine</code></td><td>64 MB</td><td>80 · <code>/data</code></td><td>Needs HTTPS (below). An unofficial, community server for the Bitwarden API</td></tr>
@@ -1122,7 +1122,7 @@ caddy Up 16 seconds
 vaultwarden Up 16 seconds (health: starting)</div>
 
 <h3>Backups are tar through a helper container; updates are a deliberate tag change</h3>
-${slide('dk-14', 18, 'Sao lưu = tar qua container phụ; cập nhật = đổi tag có chủ đích')}
+${slide('dk-14', 18, 'Backup = tar through a helper container; update = change the tag on purpose')}
 <p>A named volume is a folder Docker manages; you cannot <code>cp</code> it from the Mac. The universal trick is a one-shot container that mounts the volume read-only and your folder read-write, and runs <code>tar</code> between them. Stop the service first: Vaultwarden keeps its data in SQLite, and copying a database file while it is being written gives you a backup that may not open.</p>
 <pre><code class="language-bash">docker compose stop vaultwarden
 docker run --rm -v tuhost_vw_data:/data:ro -v "$PWD":/backup alpine:3 \\
@@ -1152,7 +1152,7 @@ docker compose up -d</code></pre>
 <p>(Nothing changed here, so nothing was recreated: "Running".) Tools that update containers automatically exist; for a service that holds your team's passwords, an update you did not read about is exactly the risk you are trying to avoid.</p>
 
 <h3>Editing the Caddyfile: mount the folder, not the file</h3>
-${slide('dk-14', 19, 'Sửa Caddyfile bằng mv: container thấy “No such file”')}
+${slide('dk-14', 19, 'Editing a Caddyfile with mv: the container sees “No such file”')}
 <p>The first version of this lesson's Compose file mounted the single file <code>./Caddyfile:/etc/caddy/Caddyfile:ro</code>. Then a new version of the file was written the way many editors and <code>sed -i</code> do it — write a new file, rename it over the old one — and Caddy was asked to reload:</p>
 <pre><code class="language-bash">mv Caddyfile.moi Caddyfile
 docker compose exec caddy grep -c ping /etc/caddy/Caddyfile
@@ -1168,7 +1168,7 @@ curl --cacert caddy-root.crt https://vault.localhost:18140/ping</code></pre>
 pong v2</div>
 
 <h3>Opening a port to the Internet: what it costs</h3>
-${slide('dk-14', 20, 'Mở cổng ra Internet: -p đi vòng qua tường lửa')}
+${slide('dk-14', 20, 'Opening a port to the Internet: -p goes around the firewall')}
 <p>Everything above ran bound to <code>127.0.0.1</code>. On a real VPS the moment of truth is <code>ports:</code>. Docker's documentation on packet filtering is blunt about the classic surprise: Docker and ufw both use firewall rules, and traffic to a published container port "gets diverted before it goes through the ufw firewall settings". In other words <code>ufw deny 5432</code> does not protect a <code>-p 5432:5432</code>. Chapter 8 measured this; Chapter 16 has it as a production incident.</p>
 <ul>
 <li><strong>One door.</strong> Only the proxy publishes 80 and 443. Services behind it have no <code>ports:</code> at all — Caddy reaches them by name on the Compose network.</li>
@@ -1508,7 +1508,7 @@ ${slide('dk-14', 20, 'Mở cổng ra Internet: -p đi vòng qua tường lửa')
 <div class="callout warn"><strong>What was and was not run for this lesson.</strong> The course's Linux machine has an NVIDIA RTX 3060 (12 GB) that is busy with the user's own AI work. So the rule was: read-only probes only — <code>nvidia-smi</code> on the host, and <code>docker run --rm --gpus all alpine:3 true</code>, which fails before any container starts. No model was downloaded or run, no VRAM was taken, nothing was installed. The Ollama and Docker Model Runner sections follow the official documentation as checked on 24/09/2026, and every output shown is real.</div>
 
 <h3>How a GPU gets into a container</h3>
-${slide('dk-14', 21, 'Container thấy GPU nhờ một mảnh ghép ở MÁY CHỦ')}
+${slide('dk-14', 21, 'A container sees the GPU thanks to an adapter on the HOST')}
 <p>A container is a process on the host's kernel (Chapter 1). So is the NVIDIA driver: the kernel module and the device files <code>/dev/nvidia0</code>, <code>/dev/nvidiactl</code>, <code>/dev/nvidia-uvm</code>, plus the user-space library <code>libcuda.so</code> that must match the driver version exactly. None of that belongs in an image — an image built on your laptop has no idea which driver the server will have. What is missing is someone who, at container start, bind-mounts the right device files and the right driver libraries into the container. That someone is the <strong>NVIDIA Container Toolkit</strong>.</p>
 <ul>
 <li><strong>The driver</strong> stays on the host. You install it once, like any driver.</li>
@@ -1525,7 +1525,7 @@ ${slide('dk-14', 21, 'Container thấy GPU nhờ một mảnh ghép ở MÁY CH�
 </table>
 
 <h3>A GPU without the toolkit: the error, measured</h3>
-${slide('dk-14', 22, 'Có GPU mà thiếu toolkit: --gpus báo lỗi ngay')}
+${slide('dk-14', 22, 'A GPU but no toolkit: --gpus fails at once')}
 <p>On the course's Linux machine (Fedora 44, Docker Engine 29.6), as a normal user without sudo:</p>
 <pre><code class="language-bash">nvidia-smi --query-gpu=name,memory.total,memory.used,utilization.gpu,driver_version --format=csv
 ls /dev/nvidia*
@@ -1562,7 +1562,7 @@ docker run --rm --runtime=nvidia --gpus all ubuntu nvidia-smi</code></pre>
 <div class="pitfall co-tieu-de"><strong>"sudo systemctl restart docker" stops every container on the machine.</strong> Installing the toolkit ends with a Docker restart. Unless <code>live-restore</code> is enabled (Chapter 1), every running container stops — your project's database, the demo site, a teammate's service — and only those with a <code>restart:</code> policy come back. On a shared machine, announce it, pick a quiet moment, and check <code>docker ps</code> afterwards. The same goes for anything else that edits <code>/etc/docker/daemon.json</code>.</div>
 
 <h3>On a Mac, the GPU cannot enter a container</h3>
-${slide('dk-14', 23, 'Trên Mac: GPU không vào được container — chạy AI ở ngoài')}
+${slide('dk-14', 23, 'On a Mac the GPU cannot enter a container; run AI outside it')}
 <p>Docker Desktop runs containers inside a Linux virtual machine (Chapter 13). The Apple GPU is reachable through Apple's Metal API on macOS; there is no Linux driver for it inside that VM. Docker's documentation is explicit: "GPU support in Docker Desktop is only available on Windows with the WSL2 backend", with NVIDIA GPUs. On the course Mac:</p>
 <pre><code class="language-bash">docker run --rm --gpus all alpine:3 true</code></pre>
 <div class="out">docker: Error response from daemon: failed to discover GPU vendor from CDI: no known GPU vendor found</div>
@@ -1573,7 +1573,7 @@ ${slide('dk-14', 23, 'Trên Mac: GPU không vào được container — chạy A
 </ul>
 
 <h3>Ollama in Docker: an image of a few GB, models in a volume</h3>
-${slide('dk-14', 24, 'Ollama trong Docker: ảnh vài GB, model để trong volume')}
+${slide('dk-14', 24, 'Ollama in Docker: an image of a few GB, models kept in a volume')}
 <p>The commands from the official <code>ollama/ollama</code> page on Docker Hub:</p>
 <pre><code class="language-bash"><span class="tok-comment"># CPU only</span>
 docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
@@ -1610,7 +1610,7 @@ volumes:
 <p>(<code>count: all</code> is stored as <code>-1</code>.) The sizes explain the volume: on 24/09/2026 Docker Hub listed <code>ollama/ollama:latest</code> at 3.7 GB compressed for amd64 (it carries CUDA libraries) and 2.8 GB for arm64; the Ollama library lists <code>llama3.2:3b</code> at 2.0 GB and <code>llama3.2:1b</code> at 1.3 GB. The image is the part you replace on every update; the models are the part that takes an evening to download. Keeping models in a named volume means a new Ollama version is a quick pull, and <code>docker compose down -v</code> is the command that costs you the evening.</p>
 
 <h3>Docker Model Runner: models as OCI artifacts, an OpenAI-style API</h3>
-${slide('dk-14', 25, 'Docker Model Runner: model là artifact OCI, API kiểu OpenAI')}
+${slide('dk-14', 25, 'Docker Model Runner: a model is an OCI artifact, with an OpenAI-style API')}
 <p>Docker Model Runner (DMR) is Docker's own way to run models: they are pulled from Docker Hub (the <code>ai/</code> namespace) or Hugging Face like images, and served through an API compatible with OpenAI's and Ollama's. Docker announced it as generally available on 18 September 2025. The course Mac has the CLI plugin but the feature switched off:</p>
 <pre><code class="language-bash">docker model version
 docker model status</code></pre>
@@ -1648,7 +1648,7 @@ models:
 <p>That file also passed <code>docker compose config</code> on the Mac. The attraction for a project is the last row: the app reads a URL and a model name from environment variables, and whether the model runs on a teammate's Mac GPU or a Linux box with NVIDIA is no longer the app's problem.</p>
 
 <h3>Which path for local AI?</h3>
-${slide('dk-14', 26, 'Chọn đường nào cho AI cục bộ?')}
+${slide('dk-14', 26, 'Which road for local AI?')}
 <table>
 <tr><th>Situation</th><th>Use</th><th>Why</th></tr>
 <tr><td>Mac M1, want to try a model quickly</td><td>Ollama for macOS, or Docker Model Runner</td><td>Both run outside the VM ⇒ Apple GPU</td></tr>
@@ -1972,7 +1972,7 @@ ${slide('dk-14', 26, 'Chọn đường nào cho AI cục bộ?')}
 <li>I can put Caddy with <code>tls internal</code> in front of a service, back up its volume with <code>tar</code>, and explain why only the proxy should publish ports.</li>
 <li>I can tell, with one harmless command, whether my machine can pass a GPU into a container — and what to do on a Mac.</li>
 </ul>
-${slide('dk-14', 28, 'Bảng tra nhanh Chương 14')}
+${slide('dk-14', 28, 'Quick reference: Chapter 14')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 14 · Kiểm tra</span>

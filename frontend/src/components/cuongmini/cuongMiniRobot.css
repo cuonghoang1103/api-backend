@@ -17,9 +17,10 @@ html.theme-dark .cmr { --cmr-tuyet: #fff; --cmr-z: #c3cdff; }
 .cmr-dau { transform-origin: 50.00% 63.03%; transition: transform .45s var(--cmr-em); }
 .cmr-ca { transform-origin: 50.00% 94.55%; }
 .cmr-nhin { transition: transform .16s ease-out; }
-/* Liếc chỗ khác, cúi nhìn, hoặc nhắm mắt thở một hơi (dieuKhienRobot.ts › chonMat). */
+/* Liếc chỗ khác, cúi nhìn, hoặc nhắm mắt nghỉ một hơi (dieuKhienRobot.ts › chonMat). */
 .cmr[data-liec='trai'] .cmr-nhin { transform: translate(calc(var(--cmr-u) * -7), calc(var(--cmr-u) * 1.5)) !important; } .cmr[data-liec='phai'] .cmr-nhin { transform: translate(calc(var(--cmr-u) * 7), calc(var(--cmr-u) * 1.5)) !important; } .cmr[data-liec='xuong'] .cmr-nhin { transform: translate(calc(var(--cmr-u) * -2), calc(var(--cmr-u) * 6)) !important; }
-.cmr[data-liec] .cmr-nhin { transition-duration: .32s; } .cmr[data-liec='tho'] .cmr-ca { animation: cmr-tho-nguoi 2.8s ease-in-out 1; }
+/* Mắt đổi hướng trong 90 ms, không hoạt hình dài: đo 24/12/2026, mỗi giây có hoạt hình là một giây trình duyệt phải dựng khung, mà việc này lặp suốt lúc đứng yên. */
+.cmr[data-liec] .cmr-nhin { transition-duration: .09s; }
 
 /* Mùa đông: mũ Noel và tuyết trên vai. Hết mùa hoặc tắt chủ đề trong Cài đặt thì tự ẩn. */
 .cmr-noel, .cmr [data-lop='cmr-noel'] { display: none; }

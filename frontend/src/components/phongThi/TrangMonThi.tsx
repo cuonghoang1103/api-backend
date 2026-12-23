@@ -240,7 +240,7 @@ export default function TrangMonThi() {
               {!bang ? (
                 <div className={s.luoi}>
                   {kq.slice(0, soHien).map((m) => (
-                    <a key={m.ma} className={s.mon} style={{ ['--nh' as string]: MAU_NHOM[m.nhom] }} {...the(m)}>
+                    <a key={m.ma} className={s.mon} {...the(m)}>
                       <BiaMon m={m} L={L} className={s.bia}>
                         {toi?.diem[m.ma] != null && <em title={t('Điểm cao nhất của bạn', 'Your best score')}><Vong co={44} phan={toi.diem[m.ma] / 10} kieu={toi.diem[m.ma] >= 5 ? 'dat' : 'chua'}><span className="sr-only">{t('Điểm cao nhất ', 'Best score ')}</span>{diem1(toi.diem[m.ma], L)}</Vong></em>}
                       </BiaMon>
@@ -283,7 +283,7 @@ export default function TrangMonThi() {
               <div className={s.viec}>
                 {x.coTron && <button type="button" className={g.thi} data-dau disabled={!!dangMo} onClick={() => void moNgay(x, 'thi')}><BtThi />{dangMo === 'thi' ? t('Đang mở đề', 'Opening') : t('Thi thử ngay', 'Start a mock exam')}</button>}
                 {x.coTron && <button type="button" className={g.on} disabled={!!dangMo} onClick={() => void moNgay(x, 'cuongmini')}><BtOn />{dangMo === 'cuongmini' ? t('Đang mở đề', 'Opening') : t('Ôn cùng CuongMini', 'Study with CuongMini')}</button>}
-                <a className={g.phu} href={`/exam/${x.ma}`} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); router.push(`/exam/${x.ma}`); }}><Files size={18} strokeWidth={2.1} aria-hidden="true" />{t('Xem tất cả đề', 'See all papers')}</a>
+                <a className={g.phu} href={`/exam/${x.ma}`} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); router.push(`/exam/${x.ma}`); }}><Files size={18} strokeWidth={1.6} aria-hidden="true" />{t('Xem tất cả đề', 'See all papers')}</a>
                 {x.hoc && <Link className={g.hoc} href={x.hoc}><BtHoc />{t('Học môn này', 'Take this course')}</Link>}
               </div>
               <ul className={s.loai}>

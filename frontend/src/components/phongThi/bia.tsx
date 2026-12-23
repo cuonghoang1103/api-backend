@@ -19,17 +19,17 @@ export function BiaMon({ m, L, className, children }: { m: Pick<MonDau, 'ma' | '
 }
 
 /** Ba việc của phòng thi, mỗi việc một biểu tượng và một màu ở mọi trang (lớp g.thi, g.on, g.hoc). */
-export const BtThi = () => <Timer size={18} strokeWidth={2.2} aria-hidden="true" />;
-export const BtOn = () => <BookOpenCheck size={18} strokeWidth={2.2} aria-hidden="true" />;
-export const BtHoc = () => <GraduationCap size={19} strokeWidth={2.2} aria-hidden="true" />;
+export const BtThi = () => <Timer size={16} strokeWidth={1.7} aria-hidden="true" />;
+export const BtOn = () => <BookOpenCheck size={16} strokeWidth={1.7} aria-hidden="true" />;
+export const BtHoc = () => <GraduationCap size={17} strokeWidth={1.7} aria-hidden="true" />;
 
 const BT_LOAI: Record<LoaiDe, LucideIcon> = { FE: ListChecks, PE: Laptop, PT: ClipboardCheck };
-export function BtLoai({ loai, co = 18 }: { loai: LoaiDe; co?: number }) { const X = BT_LOAI[loai]; return <X size={co} strokeWidth={2.1} aria-hidden="true" />; }
+export function BtLoai({ loai, co = 18 }: { loai: LoaiDe; co?: number }) { const X = BT_LOAI[loai]; return <X size={co} strokeWidth={1.6} aria-hidden="true" />; }
 
 export type MuaThi = 'SP' | 'SU' | 'FA';
 export const muaCua = (ky: string | null | undefined): MuaThi | undefined => (/^(SP|SU|FA)/.exec(ky ?? '')?.[1] as MuaThi | undefined);
 const BT_MUA: Record<MuaThi, LucideIcon> = { SP: Flower2, SU: Sun, FA: Leaf };
-export function BtMua({ mua, co = 18 }: { mua: MuaThi; co?: number }) { const X = BT_MUA[mua]; return <X size={co} strokeWidth={2.1} aria-hidden="true" />; }
+export function BtMua({ mua, co = 18 }: { mua: MuaThi; co?: number }) { const X = BT_MUA[mua]; return <X size={co} strokeWidth={1.6} aria-hidden="true" />; }
 export const tenKy = (ky: string, L: L) => { const m = muaCua(ky); const nam = `20${ky.slice(2)}`; return m ? { SP: chu(L)(`Xuân ${nam}`, `Spring ${nam}`), SU: chu(L)(`Hè ${nam}`, `Summer ${nam}`), FA: chu(L)(`Thu ${nam}`, `Fall ${nam}`) }[m] : ky; };
 
 /** Vòng tiến độ có số ở giữa. `phan` từ 0 tới 1. */

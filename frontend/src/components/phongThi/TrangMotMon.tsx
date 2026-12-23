@@ -156,7 +156,7 @@ export default function TrangMotMon({ ma, dau }: { ma: string; dau?: MonDau | nu
               {mon && <button type="button" className={g.on} disabled={dangTao || !coOn} onClick={() => vaoNhanh('cuongmini')}><BtOn />{t('Ôn cùng CuongMini', 'Study with CuongMini')}</button>}
               {mon?.hoc && <Link className={g.hoc} href={mon.hoc}><BtHoc />{t('Học môn này', 'Take this course')}</Link>}
               {mon && dangNhap && toi && (
-                <button type="button" className={s.ngayThi} onClick={() => setDatNgay(true)}><CalendarDays size={17} strokeWidth={2.1} aria-hidden="true" />
+                <button type="button" className={s.ngayThi} onClick={() => setDatNgay(true)}><CalendarDays size={17} strokeWidth={1.6} aria-hidden="true" />
                   {ngay ? t(`Thi ${ngay.loai} ngày ${new Date(`${ngay.ngay}T00:00:00`).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' })}`, `${ngay.loai} on ${new Date(`${ngay.ngay}T00:00:00`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })}`) : t('Đặt ngày thi', 'Set exam date')}
                 </button>
               )}
@@ -289,10 +289,10 @@ function HangDe({ x, L, moi, mo }: { x: DeCuaMon; L: L; moi: boolean; mo: (cach?
   const my = x.my; const doDang = my?.dangDo; const tenDay = `${ten(x.nhan, L)} ${x.ky ?? ''}`.trim();
   return (
     <div className={s.de}>
-      <span className={s.bt} title={TEN_LOAI[x.loai][L === 'vi' ? 0 : 1]}><BtLoai loai={x.loai} co={20} /></span>
+      <span className={s.bt} title={TEN_LOAI[x.loai][L === 'vi' ? 0 : 1]}><BtLoai loai={x.loai} co={18} /></span>
       <div className={s.tenDe}><h3>{ten(x.nhan, L)}{moi && <mark>{t('Mới', 'New')}</mark>}</h3><p>{phuDe(x, L)}<span>{dang}</span></p></div>
-      {doDang && x.kind === 'FE' ? <span className={s.dm} title={t('Đang làm dở', 'In progress')}><Vong phan={doDang.soCau ? doDang.daLam / doDang.soCau : 0} kieu="do" co={50}><small>{doDang.daLam}/{doDang.soCau}</small></Vong></span>
-        : my?.diem != null ? <Link className={s.dm} href={`/exam/attempt/${my.luot}`} title={t('Xem lại lần gần nhất', 'Review your last attempt')} aria-label={t(`Điểm ${diem1(my.diem, L)} trên ${my.thang}, xem lại`, `Score ${diem1(my.diem, L)} out of ${my.thang}, review`)}><Vong phan={my.thang ? my.diem / my.thang : 0} kieu={my.dat === false ? 'chua' : 'dat'} co={50}>{diem1(my.diem, L)}</Vong></Link>
+      {doDang && x.kind === 'FE' ? <span className={s.dm} title={t('Đang làm dở', 'In progress')}><Vong phan={doDang.soCau ? doDang.daLam / doDang.soCau : 0} kieu="do" co={42}><small>{doDang.daLam}/{doDang.soCau}</small></Vong></span>
+        : my?.diem != null ? <Link className={s.dm} href={`/exam/attempt/${my.luot}`} title={t('Xem lại lần gần nhất', 'Review your last attempt')} aria-label={t(`Điểm ${diem1(my.diem, L)} trên ${my.thang}, xem lại`, `Score ${diem1(my.diem, L)} out of ${my.thang}, review`)}><Vong phan={my.thang ? my.diem / my.thang : 0} kieu={my.dat === false ? 'chua' : 'dat'} co={42}>{diem1(my.diem, L)}</Vong></Link>
           : <span className={s.dm} />}
       {x.kind === 'PE' ? <div className={s.nuts2}>{doDang ? <Link className={`${g.thi} ${s.nutDe}`} href={doDang.duong}><BtThi />{t('Làm tiếp', 'Resume')}</Link>
         : <button type="button" className={`${g.thi} ${s.nutDe}`} data-nhe onClick={() => mo()} aria-label={`${t('Làm đề', 'Open')}: ${tenDay}`}><BtThi />{t('Làm đề', 'Open')}</button>}</div> : (

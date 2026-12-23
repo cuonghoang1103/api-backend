@@ -36,7 +36,7 @@ export function ThanhNgu({ L, v, dat, traTu, datTraTu, coVi, coAnh = false }: { 
   const t = chu(L);
   return (
     <div className={s.thanh}>
-      {coAnh && <button type="button" className={s.tich} role="switch" aria-checked={v.chu} onClick={() => dat({ chu: !v.chu })}><i aria-hidden="true">{v.chu && <Check size={15} strokeWidth={3.4} />}</i>{t('Hiện đề chữ', 'Show text')}</button>}
+      {coAnh && <button type="button" className={s.tich} role="switch" aria-checked={v.chu} onClick={() => dat({ chu: !v.chu })}><i aria-hidden="true">{v.chu && <Check size={13} strokeWidth={2.6} />}</i>{t('Hiện đề chữ', 'Show text')}</button>}
       {(!coAnh || v.chu) && <><div className={s.muc} role="group" aria-label={t('Ngôn ngữ của đề', 'Question language')}>
         {([['hai', 'EN + VI'], ['en', 'EN'], ['vi', 'VI']] as const).map(([k, n]) => <button key={k} type="button" aria-pressed={v.muc === k} aria-label={{ hai: t('Tiếng Anh kèm tiếng Việt', 'English with Vietnamese'), en: t('Chỉ tiếng Anh', 'English only'), vi: t('Chỉ tiếng Việt', 'Vietnamese only') }[k]} onClick={() => dat({ muc: k })}>{n}</button>)}
       </div>

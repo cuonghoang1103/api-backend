@@ -1,7 +1,7 @@
 /* Bìa môn: ảnh 16:9 của Academy, nhãn EXAM ở góc dưới trái (chỗ trống của mọi bìa), cỡ theo bề ngang bìa. */
 .bia { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: #17122e; container-type: inline-size; }
 .bia .anh { display: block; width: 100%; height: 100%; object-fit: cover; }
-.exam { position: absolute; left: 0; bottom: 0; display: inline-flex; align-items: center; gap: 1.5cqw; padding: 1.5cqw 4.2cqw 1.5cqw 3.4cqw; border-top-right-radius: 4cqw; background: #fff3d1; color: #1a1206; font-weight: 800; font-size: clamp(10px, 5cqw, 26px); line-height: 1.25; letter-spacing: .12em; }
+.exam { position: absolute; left: 0; bottom: 0; display: inline-flex; align-items: center; gap: 1.5cqw; padding: 1.5cqw 4.2cqw 1.5cqw 3.4cqw; border-top-right-radius: 4cqw; background: #fff3d1; color: #1a1206; font-weight: 700; font-size: clamp(10px, 5cqw, 26px); line-height: 1.25; letter-spacing: .12em; }
 /* Bốn ô tròn của phiếu trả lời, ô thứ hai đã tô. */
 .exam i { width: 2.7cqw; height: 2.7cqw; border-radius: 50%; border: max(1px, .45cqw) solid #1a1206; flex: none; }
 .exam i:first-of-type { margin-left: 1cqw; }
@@ -13,7 +13,7 @@
 .vong[data-kieu='chua'] { --mau: var(--cam); }
 .vong[data-kieu='do'] { --mau: var(--on); }
 .vong svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-.vong circle { fill: none; stroke: var(--v); stroke-width: 4; }
+.vong circle { fill: none; stroke: var(--ke); stroke-width: 2.6; }
 .vong circle + circle { stroke: var(--mau); stroke-linecap: round; transition: stroke-dasharray .5s cubic-bezier(.2, .7, .2, 1); }
-.vong > span { position: relative; font-weight: 700; font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums; }
+.vong > span { position: relative; font-weight: var(--vua); font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .vong circle + circle { transition: none; } }

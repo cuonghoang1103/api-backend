@@ -1198,7 +1198,8 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same question repeated within this deck&#39;s source images (q50 and q51 identical).</p></div><div class=\"ml-vi\"><p>Câu hỏi lặp lại trong ảnh nguồn của đề này (q50 và q51 giống hệt nhau).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same question repeated within this deck&#39;s source images (q50 and q51 identical).</p></div><div class=\"ml-vi\"><p>Câu hỏi lặp lại trong ảnh nguồn của đề này (q50 và q51 giống hệt nhau).</p></div>",
+          "an": true
         }
       ]
     }

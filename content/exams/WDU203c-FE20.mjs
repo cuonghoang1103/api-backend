@@ -178,7 +178,8 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Wireframes typically use placeholder content to test structure/functionality/layout/navigation, not the correctness of actual finalized content ordering.</p></div><div class=\"ml-vi\"><p>Wireframe thường dùng nội dung giữ chỗ để kiểm tra cấu trúc/chức năng/bố cục/điều hướng, chứ không phải để kiểm tra thứ tự nội dung thật đã hoàn thiện.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Wireframes typically use placeholder content to test structure/functionality/layout/navigation, not the correctness of actual finalized content ordering.</p></div><div class=\"ml-vi\"><p>Wireframe thường dùng nội dung giữ chỗ để kiểm tra cấu trúc/chức năng/bố cục/điều hướng, chứ không phải để kiểm tra thứ tự nội dung thật đã hoàn thiện.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

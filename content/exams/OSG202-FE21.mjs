@@ -979,7 +979,8 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>None of the standard page table entry fields (present/absent, caching disabled, referenced, modified) precisely map to &#39;locked&#39;; locking a page in memory is closest conceptually to keeping it forcibly present/resident, so Present/absent bit is the best fit among the given choices, but this is uncertain.</p></div><div class=\"ml-vi\"><p>Không có trường entry bảng trang chuẩn nào (present/absent, caching disabled, referenced, modified) khớp chính xác với &#39;khóa trang&#39;; khóa trang trong bộ nhớ gần nhất về khái niệm với việc buộc trang luôn hiện diện, nên bit Present/absent là lựa chọn phù hợp nhất trong các đáp án cho, nhưng không chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>None of the standard page table entry fields (present/absent, caching disabled, referenced, modified) precisely map to &#39;locked&#39;; locking a page in memory is closest conceptually to keeping it forcibly present/resident, so Present/absent bit is the best fit among the given choices, but this is uncertain.</p></div><div class=\"ml-vi\"><p>Không có trường entry bảng trang chuẩn nào (present/absent, caching disabled, referenced, modified) khớp chính xác với &#39;khóa trang&#39;; khóa trang trong bộ nhớ gần nhất về khái niệm với việc buộc trang luôn hiện diện, nên bit Present/absent là lựa chọn phù hợp nhất trong các đáp án cho, nhưng không chắc chắn.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

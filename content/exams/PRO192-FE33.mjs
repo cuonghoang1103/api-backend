@@ -40,7 +40,8 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Test does not override toString(), so t1 prints Object&#39;s default form ClassName@hexHash → &quot;Test@7852e922&quot;. People DOES override toString() to return its id, so p1 prints &quot;101&quot; instead of &quot;People@...&quot;. Concatenating gives &quot;Test@7852e922 101&quot; → option B. (Note: as printed in the exam the body is `return id;` with id declared int, which would not actually compile — String is required; the intended body is `return &quot;&quot; + id;`. The intended answer is still B.)</p></div><div class=\"ml-vi\"><p>Lớp Test KHÔNG ghi đè toString() nên t1 in ra dạng mặc định của Object là TênLớp@mãBăm → &quot;Test@7852e922&quot;. Lớp People CÓ ghi đè toString() trả về id nên p1 in ra &quot;101&quot; chứ không phải &quot;People@...&quot;. Nối lại được &quot;Test@7852e922 101&quot; → phương án B. (Lưu ý: đúng như in trong đề thì `return id;` với id kiểu int sẽ KHÔNG biên dịch được vì toString() phải trả String; ý đồ của đề là `return &quot;&quot; + id;`. Đáp án vẫn là B.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Test does not override toString(), so t1 prints Object&#39;s default form ClassName@hexHash → &quot;Test@7852e922&quot;. People DOES override toString() to return its id, so p1 prints &quot;101&quot; instead of &quot;People@...&quot;. Concatenating gives &quot;Test@7852e922 101&quot; → option B. (Note: as printed in the exam the body is `return id;` with id declared int, which would not actually compile — String is required; the intended body is `return &quot;&quot; + id;`. The intended answer is still B.)</p></div><div class=\"ml-vi\"><p>Lớp Test KHÔNG ghi đè toString() nên t1 in ra dạng mặc định của Object là TênLớp@mãBăm → &quot;Test@7852e922&quot;. Lớp People CÓ ghi đè toString() trả về id nên p1 in ra &quot;101&quot; chứ không phải &quot;People@...&quot;. Nối lại được &quot;Test@7852e922 101&quot; → phương án B. (Lưu ý: đúng như in trong đề thì `return id;` với id kiểu int sẽ KHÔNG biên dịch được vì toString() phải trả String; ý đồ của đề là `return &quot;&quot; + id;`. Đáp án vẫn là B.)</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -109,7 +110,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Person declares an explicit constructor Person(String), so it has NO no-arg constructor. Every Student constructor must therefore begin with an explicit super(name) call — an implicit super() would not compile. Writing only this.name = name; would leave the compiler inserting super(), which does not exist → compile error. So [Blank A] must be super(name); and toString() then prints &quot;John Vu - 7.5&quot;. </p></div><div class=\"ml-vi\"><p>Lớp Person khai báo constructor tường minh Person(String) nên nó KHÔNG còn constructor không tham số. Vì vậy mọi constructor của Student phải bắt đầu bằng lời gọi super(name) tường minh — nếu để trình biên dịch tự chèn super() thì không biên dịch được. Nếu chỉ viết this.name = name; thì trình biên dịch vẫn chèn super() vốn không tồn tại → lỗi biên dịch. Vậy [Blank A] phải là super(name); và toString() in ra &quot;John Vu - 7.5&quot;. CẢNH BÁO: danh sách phương án bị cuộn khuất khỏi ảnh chụp; các phương án ở đây lấy theo bộ chuẩn của cùng dạng câu này trong các đề anh em.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Person declares an explicit constructor Person(String), so it has NO no-arg constructor. Every Student constructor must therefore begin with an explicit super(name) call — an implicit super() would not compile. Writing only this.name = name; would leave the compiler inserting super(), which does not exist → compile error. So [Blank A] must be super(name); and toString() then prints &quot;John Vu - 7.5&quot;. </p></div><div class=\"ml-vi\"><p>Lớp Person khai báo constructor tường minh Person(String) nên nó KHÔNG còn constructor không tham số. Vì vậy mọi constructor của Student phải bắt đầu bằng lời gọi super(name) tường minh — nếu để trình biên dịch tự chèn super() thì không biên dịch được. Nếu chỉ viết this.name = name; thì trình biên dịch vẫn chèn super() vốn không tồn tại → lỗi biên dịch. Vậy [Blank A] phải là super(name); và toString() in ra &quot;John Vu - 7.5&quot;.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -524,7 +525,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The file is stated to be readable, so neither the FileInputStream constructor nor din.read() throws — the catch block never runs and &quot;flytwick&quot; is never printed (rules out A). The finally block always executes on the way out of the try, printing &quot;fliton&quot;. Then return -1 runs. Total output: only &quot;fliton&quot; → B. </p></div><div class=\"ml-vi\"><p>Đề nói file đọc được, nên cả constructor FileInputStream lẫn din.read() đều không ném ngoại lệ — khối catch không bao giờ chạy và &quot;flytwick&quot; không được in (loại A). Khối finally LUÔN chạy khi rời khỏi try, in ra &quot;fliton&quot;. Sau đó return -1. Tổng output: chỉ &quot;fliton&quot; → B. LƯU Ý: phương án C và D bị cuộn khuất khỏi ảnh chụp; chỉ A và B nhìn thấy được, và đáp án đúng nằm trong hai phương án này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The file is stated to be readable, so neither the FileInputStream constructor nor din.read() throws — the catch block never runs and &quot;flytwick&quot; is never printed (rules out A). The finally block always executes on the way out of the try, printing &quot;fliton&quot;. Then return -1 runs. Total output: only &quot;fliton&quot; → B. </p></div><div class=\"ml-vi\"><p>Đề nói file đọc được, nên cả constructor FileInputStream lẫn din.read() đều không ném ngoại lệ — khối catch không bao giờ chạy và &quot;flytwick&quot; không được in (loại A). Khối finally LUÔN chạy khi rời khỏi try, in ra &quot;fliton&quot;. Sau đó return -1. Tổng output: chỉ &quot;fliton&quot; → B.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -620,7 +621,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>In SpecVase(String,int,int) the statement this.type=type; comes BEFORE super(color,price);. Java requires an explicit super(...) (or this(...)) call to be the very FIRST statement of a constructor, so javac rejects it with &quot;call to super must be first statement in constructor&quot; and the program never runs. (Had the order been fixed, the output would have been &quot;(null,5,5)&quot; then &quot;(Hoa,20,10)&quot; — that is what distractor B is modelling.) → A. </p></div><div class=\"ml-vi\"><p>Trong SpecVase(String,int,int), câu lệnh this.type=type; đứng TRƯỚC super(color,price);. Java bắt buộc lời gọi super(...) (hoặc this(...)) tường minh phải là câu lệnh ĐẦU TIÊN của constructor, nên javac báo &quot;call to super must be first statement in constructor&quot; và chương trình không bao giờ chạy. (Nếu sửa đúng thứ tự thì output sẽ là &quot;(null,5,5)&quot; rồi &quot;(Hoa,20,10)&quot; — chính là mồi nhử B.) → A. LƯU Ý: danh sách phương án bị cuộn khuất khỏi ảnh chụp; bộ phương án ở đây lấy từ đúng câu này trong đề anh em FE21.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In SpecVase(String,int,int) the statement this.type=type; comes BEFORE super(color,price);. Java requires an explicit super(...) (or this(...)) call to be the very FIRST statement of a constructor, so javac rejects it with &quot;call to super must be first statement in constructor&quot; and the program never runs. (Had the order been fixed, the output would have been &quot;(null,5,5)&quot; then &quot;(Hoa,20,10)&quot; — that is what distractor B is modelling.) → A. </p></div><div class=\"ml-vi\"><p>Trong SpecVase(String,int,int), câu lệnh this.type=type; đứng TRƯỚC super(color,price);. Java bắt buộc lời gọi super(...) (hoặc this(...)) tường minh phải là câu lệnh ĐẦU TIÊN của constructor, nên javac báo &quot;call to super must be first statement in constructor&quot; và chương trình không bao giờ chạy. (Nếu sửa đúng thứ tự thì output sẽ là &quot;(null,5,5)&quot; rồi &quot;(Hoa,20,10)&quot; — chính là mồi nhử B.) → A.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -881,12 +882,18 @@ export default {
             },
             {
               "text": "third second first Peter 42|||third second first Peter 42"
+            },
+            {
+              "text": "first second third Peter 42|||first second third Peter 42"
+            },
+            {
+              "text": "third first second Peter 42|||third first second Peter 42"
             }
           ],
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Constructor chaining unwinds innermost-first. new Person() → this(&quot;Peter&quot;) → this(42,&quot;Peter&quot;). The deepest constructor Person(int,String) runs its body first: sets age=42, name=&quot;Peter&quot;, prints &quot;third &quot;. Control returns to Person(String), which prints &quot;second &quot;. Control returns to Person(), which prints &quot;first &quot;. Only AFTER the object is fully constructed does line 33 run, printing &quot;Peter 42&quot;. Final output: &quot;third second first Peter 42&quot;. </p></div><div class=\"ml-vi\"><p>Chuỗi gọi constructor được gỡ từ trong ra ngoài. new Person() → this(&quot;Peter&quot;) → this(42,&quot;Peter&quot;). Constructor sâu nhất Person(int,String) chạy thân trước: gán age=42, name=&quot;Peter&quot;, in &quot;third &quot;. Quay về Person(String), in &quot;second &quot;. Quay về Person(), in &quot;first &quot;. Chỉ SAU KHI đối tượng dựng xong, dòng 33 mới chạy và in &quot;Peter 42&quot;. Output cuối: &quot;third second first Peter 42&quot;. LƯU Ý: trong ảnh chụp chỉ nhìn thấy phương án A và B (C–E bị cuộn khuất); chuỗi đúng được bổ sung ở đây làm phương án thứ ba.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Constructor chaining unwinds innermost-first. new Person() → this(&quot;Peter&quot;) → this(42,&quot;Peter&quot;). The deepest constructor Person(int,String) runs its body first: sets age=42, name=&quot;Peter&quot;, prints &quot;third &quot;. Control returns to Person(String), which prints &quot;second &quot;. Control returns to Person(), which prints &quot;first &quot;. Only AFTER the object is fully constructed does line 33 run, printing &quot;Peter 42&quot;. Final output: &quot;third second first Peter 42&quot;. </p></div><div class=\"ml-vi\"><p>Chuỗi gọi constructor được gỡ từ trong ra ngoài. new Person() → this(&quot;Peter&quot;) → this(42,&quot;Peter&quot;). Constructor sâu nhất Person(int,String) chạy thân trước: gán age=42, name=&quot;Peter&quot;, in &quot;third &quot;. Quay về Person(String), in &quot;second &quot;. Quay về Person(), in &quot;first &quot;. Chỉ SAU KHI đối tượng dựng xong, dòng 33 mới chạy và in &quot;Peter 42&quot;. Output cuối: &quot;third second first Peter 42&quot;.</p></div>"
         },
         {
           "kind": "MCQ",

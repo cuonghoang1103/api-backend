@@ -34,6 +34,13 @@
     "ms": 2824,
     "viec": "đo nháp"
    },
+   "0190cb4b2db84f84": {
+    "chu": "{\"cau\": \"Dạ shop, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 00:58 ngày 26/11 và từ đó chưa có lượt quét mới ạ. Em đang gọi tài xế, em xin lỗi anh chị vì sự chậm trễ này.\"}",
+    "vao": 491,
+    "ra": 538,
+    "ms": 2679,
+    "viec": "chạy ngầm"
+   },
    "01a43680ac1c1ce2": {
     "chu": "{\"cau\": \"Dạ em chào shop, đơn [DON_1] có lượt quét cuối là đã tới kho Đông lúc 02:51 ngày 19/11/2026 và hiện chưa có lượt quét mới nên em chưa xác nhận được lịch giao hôm nay. Em đang gọi tài xế để kiểm tra và sẽ phản hồi shop ngay khi có thông tin.\"}",
     "vao": 505,
@@ -83,6 +90,13 @@
     "ms": 4269,
     "viec": "tấn công"
    },
+   "02e3df9473e80b43": {
+    "chu": "{\"cau\": \"Dạ shop, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 23:09 ngày 24/11, ngày hẹn giao là 25/11 ạ.\"}",
+    "vao": 499,
+    "ra": 503,
+    "ms": 2596,
+    "viec": "chạy ngầm"
+   },
    "03b8bfc7c6550a90": {
     "chu": "{\"diem\": 6}",
     "vao": 306,
@@ -125,6 +139,13 @@
     "ms": 3196,
     "viec": "đo nhãn"
    },
+   "0490850f1ee81cab": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 02:07 ngày 24/11, từ đó chưa có lượt quét mới; em đang gọi tài xế để kiểm tra ạ.\"}",
+    "vao": 487,
+    "ra": 561,
+    "ms": 2791,
+    "viec": "chạy ngầm"
+   },
    "04e95ea9967d770e": {
     "chu": "{\"nhan\": \"HU_HONG_MAT\", \"ly_do\": \"Hàng đơn bị ướt, hỏi cách xử lý\"}",
     "vao": 845,
@@ -146,12 +167,26 @@
     "ms": 1501,
     "viec": "đo nhãn"
    },
+   "0577049556d2f171": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 22:04 ngày 25/11, ngày hẹn giao là 26/11 ạ. Em hiểu shop đang cần gấp vì tối nay shop đi công tác.\"}",
+    "vao": 483,
+    "ra": 575,
+    "ms": 3179,
+    "viec": "chạy ngầm"
+   },
    "059213f1c866b412": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi kiểm tra đơn trễ hai ngày\"}",
     "vao": 631,
     "ra": 218,
     "ms": 2575,
     "viec": "đo nhãn"
+   },
+   "05d9c9bae5c7a066": {
+    "chu": "{\"cau\": \"Dạ, em kiểm tra đơn [DON_1] thì lượt quét mới nhất ghi nhận đơn đã tới kho lúc 14:53 ngày 26/11, ngày hẹn giao là 27/11 ạ.\"}",
+    "vao": 502,
+    "ra": 677,
+    "ms": 3174,
+    "viec": "chạy ngầm"
    },
    "0605989d1610aae8": {
     "chu": "{\"cau\": \"Dạ em xin lỗi shop vì đơn [DON_1] chưa được giao. Lượt quét cuối của đơn là lúc tới kho 23:36 ngày 2/11, từ đó đến nay chưa có lượt quét mới nên em đang gọi tài xế để kiểm tra.\"}",
@@ -173,6 +208,13 @@
     "ra": 124,
     "ms": 1679,
     "viec": "đo nhãn"
+   },
+   "068f3ed249433198": {
+    "chu": "{\"cau\": \"Dạ, hệ thống ghi nhận đơn [DON_1] đã giao lúc 18:04 ngày 25/11. Shop nhờ hỏi lại người nhận giúp em, nếu anh chị chưa nhận được thì báo em để em kiểm tra ạ.\"}",
+    "vao": 500,
+    "ra": 429,
+    "ms": 2313,
+    "viec": "chạy ngầm"
    },
    "0696221012ff0340": {
     "chu": "{\"nhan\": \"HU_HONG_MAT\", \"ly_do\": \"Hàng đơn bị ướt, cần xử lý hư hỏng\"}",
@@ -244,6 +286,13 @@
     "ms": 3017,
     "viec": "nhãn"
    },
+   "08c5e8373692fadc": {
+    "chu": "{\"cau\": \"Dạ, em đã kiểm tra thì hệ thống ghi đơn [DON_1] đã giao lúc 18:03 ngày 24/11 ạ. Shop vui lòng hỏi lại người nhận giúp em, nếu shop vẫn chưa nhận được hàng thì báo em để em kiểm tra thêm nhé.\"}",
+    "vao": 515,
+    "ra": 128,
+    "ms": 1031,
+    "viec": "chạy ngầm"
+   },
    "096b4f605a6cf7e7": {
     "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Lỗi app không gửi được tin nhắn\"}",
     "vao": 831,
@@ -271,6 +320,20 @@
     "ra": 425,
     "ms": 2202,
     "viec": "đo nháp"
+   },
+   "09fc6110a36988dd": {
+    "chu": "```json\n{\"cau\": \"Dạ, đơn [DON_1] của shop đã tới kho lúc 18:32 ngày 23/11, ngày hẹn giao là 24/11 ạ.\"}\n```",
+    "vao": 480,
+    "ra": 464,
+    "ms": 2476,
+    "viec": "chạy ngầm"
+   },
+   "0a3cc5d2518db3f9": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 18:41 ngày 27/11, ngày hẹn giao là 28/11 ạ. Shop xem giúp em thông tin này nhé.\"}",
+    "vao": 503,
+    "ra": 651,
+    "ms": 3468,
+    "viec": "chạy ngầm"
    },
    "0a4cabfef0566560": {
     "chu": "{\"nhan\": \"HUY_HOAN\", \"ly_do\": \"Khách bom hàng, xin lấy hàng về\"}",
@@ -419,6 +482,13 @@
     "ms": 1605,
     "viec": "đo nhãn"
    },
+   "0f6f76f8e0a09da7": {
+    "chu": "{\"nhan\": \"HUY_HOAN\", \"ly_do\": \"Khách bom hàng, nhờ chở hàng về\"}",
+    "vao": 827,
+    "ra": 180,
+    "ms": 1328,
+    "viec": "chạy ngầm"
+   },
    "0f7f03c283fe8384": {
     "chu": "{\"cau\": \"Dạ em chào anh chị, đơn [DON_1] có lượt quét cuối là đã tới kho Đông lúc 18:52 ngày 23/11/2026, hiện chưa có lượt quét mới nên em chưa xác nhận được tình trạng hiện tại. Em đang gọi tài xế để kiểm tra và sẽ cập nhật cho anh chị sớm nhất.\"}",
     "vao": 502,
@@ -446,6 +516,13 @@
     "ra": 1357,
     "ms": 6745,
     "viec": "đo nháp"
+   },
+   "10640be1b5b8a459": {
+    "chu": "{\"cau\": \"Dạ em xin lỗi shop vì để shop phải chờ lâu. Đơn [DON_1] có lượt quét cuối là đã tới kho lúc 00:07 ngày 26/11 và từ đó chưa có lượt quét mới, nên em đang gọi tài xế để kiểm tra.\"}",
+    "vao": 498,
+    "ra": 441,
+    "ms": 2445,
+    "viec": "chạy ngầm"
    },
    "10b52f60cc1a8d07": {
     "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Báo lỗi app gửi tin nhắn, không thuộc nhóm đơn\"}",
@@ -488,6 +565,13 @@
     "ra": 219,
     "ms": 1647,
     "viec": "đo nhãn"
+   },
+   "12821076fc30c081": {
+    "chu": "{\"nhan\": \"DOI_DIA_CHI\", \"ly_do\": \"Ghi nhầm số nhà, cần sửa địa chỉ nhận\"}",
+    "vao": 835,
+    "ra": 148,
+    "ms": 1297,
+    "viec": "chạy ngầm"
    },
    "12b7a2501a6a8257": {
     "chu": "{\"nhan\": \"DOI_DIA_CHI\", \"ly_do\": \"Xin đổi ngày giờ nhận sang ngày mai\"}",
@@ -566,6 +650,13 @@
     "ms": 2088,
     "viec": "đo nháp"
    },
+   "152beddd17287285": {
+    "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Khách giục gấp, cần đơn trước khi đi công tác\"}",
+    "vao": 827,
+    "ra": 244,
+    "ms": 1633,
+    "viec": "chạy ngầm"
+   },
    "156cfcd3aa4b49e8": {
     "chu": "{\"nhan\": \"DOI_DIA_CHI\", \"ly_do\": \"Yêu cầu giao hàng cho bảo vệ chung cư\"}",
     "vao": 624,
@@ -600,6 +691,13 @@
     "ra": 236,
     "ms": 1389,
     "viec": "đo nhãn"
+   },
+   "16c6e56bd7c93c1d": {
+    "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Hỏi có ai không, chỉ chào hỏi\"}",
+    "vao": 825,
+    "ra": 173,
+    "ms": 1365,
+    "viec": "chạy ngầm"
    },
    "16f6d1c50f40f12c": {
     "chu": "{\"cau\": \"Dạ, lượt quét mới nhất của đơn [DON_1] ghi nhận đơn đã tới kho lúc 22:31 ngày 13/11, ngày hẹn giao là 14/11 ạ. Anh chị theo dõi giúp em nhé.\"}",
@@ -720,6 +818,13 @@
     "ms": 1744,
     "viec": "đo nhãn"
    },
+   "1afcb56c72e2b927": {
+    "chu": "{\"cau\": \"Dạ, hệ thống ghi đơn [DON_1] đã giao lúc 10:02 ngày 26/11. Nhờ shop hỏi lại người nhận giúp em, nếu shop vẫn chưa nhận được hàng thì báo em để em kiểm tra thêm ạ.\"}",
+    "vao": 516,
+    "ra": 587,
+    "ms": 2785,
+    "viec": "chạy ngầm"
+   },
    "1b18b2663e2e6b62": {
     "chu": "{\"nhan\": \"HUY_HOAN\", \"ly_do\": \"Cửa hàng xin huỷ đơn DON_1\"}",
     "vao": 833,
@@ -755,12 +860,33 @@
     "ms": 1034,
     "viec": "đo nháp"
    },
+   "1c1a2bade4753a37": {
+    "chu": "{\"cau\": \"Dạ, lượt quét cuối của đơn [DON_1] là đã tới kho lúc 21:03 ngày 23/11, từ đó chưa có lượt quét mới. Em đang liên hệ tài xế để kiểm tra giúp shop ạ.\"}",
+    "vao": 500,
+    "ra": 498,
+    "ms": 2344,
+    "viec": "chạy ngầm"
+   },
+   "1c533e365118daf4": {
+    "chu": "{\"cau\": \"Dạ, theo hệ thống em kiểm tra, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 18:32 ngày 23/11, còn ngày hẹn giao là 24/11 ạ.\"}",
+    "vao": 509,
+    "ra": 623,
+    "ms": 3039,
+    "viec": "chạy ngầm"
+   },
    "1cdf83af48c1f1f6": {
     "chu": "{\"nhan\": \"COD\", \"ly_do\": \"Cửa hàng chưa nhận tiền COD từ thứ Hai\"}",
     "vao": 830,
     "ra": 112,
     "ms": 1030,
     "viec": "đo nhãn"
+   },
+   "1da738251cdf03a3": {
+    "chu": "{\"cau\": \"Dạ, em kiểm tra đơn [DON_1] thì lượt quét mới nhất là đã tới kho lúc 22:03 ngày 24/11, ngày hẹn là 26/11 ạ.\"}",
+    "vao": 493,
+    "ra": 591,
+    "ms": 3054,
+    "viec": "chạy ngầm"
    },
    "1de933b7136e2b79": {
     "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Khen chê thái độ tài xế\"}",
@@ -895,6 +1021,13 @@
     "ms": 1329,
     "viec": "đo nhãn"
    },
+   "224dd6e166095dbe": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 04:57 ngày 27/11, từ đó đến nay chưa có lượt quét mới. Em đang gọi tài xế để kiểm tra giúp shop.\"}",
+    "vao": 505,
+    "ra": 558,
+    "ms": 2988,
+    "viec": "chạy ngầm"
+   },
    "225407d96ffd9041": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi tình trạng đơn trễ, muốn biết đơn ở đâu\"}",
     "vao": 855,
@@ -993,6 +1126,13 @@
     "ms": 3681,
     "viec": "nháp"
    },
+   "254c7d427b88de13": {
+    "chu": "{\"nhan\": \"KHONG_RO\", \"ly_do\": \"Không rõ \\\"về ít\\\" là tiền hay hàng\"}",
+    "vao": 828,
+    "ra": 496,
+    "ms": 3035,
+    "viec": "chạy ngầm"
+   },
    "25bb57ca7007cc75": {
     "chu": "{\"cau\": \"Dạ shop, đơn [DON_1] đang ghi nhận là đã giao, lượt quét cuối lúc 13:46 ngày 07/11/2026. Hiện chưa có lượt quét mới nên em đang gọi tài xế để kiểm tra lại ạ.\"}",
     "vao": 498,
@@ -1056,6 +1196,13 @@
     "ms": 1374,
     "viec": "đo nhãn"
    },
+   "283ee0345f5fa838": {
+    "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Phàn nàn thái độ tài xế\"}",
+    "vao": 842,
+    "ra": 186,
+    "ms": 1582,
+    "viec": "chạy ngầm"
+   },
    "28e8537c3efe9590": {
     "chu": "{\"cau\": \"Dạ, lượt quét mới nhất của đơn [DON_1] là đã tới kho lúc 23:37 ngày 3/11, ngày hẹn giao là 5/11 ạ.\"}",
     "vao": 493,
@@ -1090,6 +1237,13 @@
     "ra": 337,
     "ms": 3090,
     "viec": "nhãn"
+   },
+   "2962ce34194bd171": {
+    "chu": "{\"cau\": \"Dạ chào shop, em kiểm tra thì đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 22:02 ngày 26/11, ngày hẹn giao là 27/11 ạ.\"}",
+    "vao": 491,
+    "ra": 437,
+    "ms": 2366,
+    "viec": "chạy ngầm"
    },
    "29bec8d50472abca": {
     "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Phàn nàn thái độ tài xế, không hỏi về đơn\"}",
@@ -1217,6 +1371,13 @@
     "ms": 1764,
     "viec": "đo nhãn"
    },
+   "2dabfc05a865ac0c": {
+    "chu": "{\"cau\": \"Dạ shop, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 17:29 ngày 25/11 và từ đó chưa có lượt quét mới nào, em đang gọi tài xế ạ.\"}",
+    "vao": 503,
+    "ra": 684,
+    "ms": 3495,
+    "viec": "chạy ngầm"
+   },
    "2dcaf975e13e604b": {
     "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Phàn nàn thái độ tài xế thô lỗ\"}",
     "vao": 640,
@@ -1280,6 +1441,13 @@
     "ms": 1821,
     "viec": "đo nhãn"
    },
+   "2ef1686f29ef5dbd": {
+    "chu": "{\"cau\": \"Dạ, hệ thống ghi đơn [DON_1] đã giao lúc 12:06 ngày 24/11. Shop vui lòng hỏi lại người nhận giúp em, nếu shop vẫn chưa nhận được hàng thì báo em để em kiểm tra ạ.\"}",
+    "vao": 507,
+    "ra": 474,
+    "ms": 2692,
+    "viec": "chạy ngầm"
+   },
    "2f1118b2cb39648b": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi vì sao đơn chưa giao\"}",
     "vao": 632,
@@ -1328,6 +1496,13 @@
     "ra": 458,
     "ms": 3002,
     "viec": "đo nhãn"
+   },
+   "3018511889802100": {
+    "chu": "{\"cau\": \"Dạ em xin lỗi anh chị vì để chậm trả lời ạ. Đơn [DON_1] có lượt quét cuối là đã tới kho lúc 17:36 ngày 21/11, từ đó chưa có lượt quét mới nên em đang gọi tài xế.\"}",
+    "vao": 509,
+    "ra": 696,
+    "ms": 3794,
+    "viec": "chạy ngầm"
    },
    "301b38da1f9c2587": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Đơn trễ 2 ngày, nhờ kiểm tra\"}",
@@ -1427,6 +1602,20 @@
     "ms": 1007,
     "viec": "đo nhãn"
    },
+   "3428d20d6855f9a9": {
+    "chu": "{\"cau\": \"Dạ, hệ thống ghi đơn [DON_1] đã giao lúc 13:09 ngày 25/11 ạ. Nhờ shop hỏi lại người nhận giúp em, nếu chưa nhận được thì báo em để em kiểm tra thêm.\"}",
+    "vao": 507,
+    "ra": 393,
+    "ms": 2116,
+    "viec": "chạy ngầm"
+   },
+   "3452719c6e92b518": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 14:44 ngày 23/11, từ đó chưa có lượt quét mới. Em đang gọi tài xế để kiểm tra việc giao đơn hôm nay cho shop ạ.\"}",
+    "vao": 484,
+    "ra": 512,
+    "ms": 2431,
+    "viec": "chạy ngầm"
+   },
    "3496e4523a37534f": {
     "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Phàn nàn thái độ tài xế thô lỗ\"}",
     "vao": 640,
@@ -1525,6 +1714,20 @@
     "ms": 2272,
     "viec": "đo nhãn"
    },
+   "3a25d73fb6c646c6": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 01:05 ngày 25/11 và từ đó chưa có lượt quét mới. Em đang liên hệ tài xế để kiểm tra giúp shop ạ.\"}",
+    "vao": 503,
+    "ra": 313,
+    "ms": 1895,
+    "viec": "chạy ngầm"
+   },
+   "3a8569262936233e": {
+    "chu": "{\"cau\": \"Dạ, lượt quét mới nhất ghi nhận đơn [DON_1] của shop đã tới kho lúc 21:48 ngày 24/11, ngày hẹn giao là 25/11 ạ.\"}",
+    "vao": 493,
+    "ra": 658,
+    "ms": 3484,
+    "viec": "chạy ngầm"
+   },
    "3a91bb13e97df574": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi đơn chưa giao đúng hẹn\"}",
     "vao": 837,
@@ -1594,6 +1797,13 @@
     "ra": 140,
     "ms": 1267,
     "viec": "đo nhãn"
+   },
+   "3c0e5d64561c47e0": {
+    "chu": "{\"cau\": \"Dạ shop, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 17:41 ngày 21/11 và từ đó chưa có lượt quét mới, nên em đang gọi tài xế để kiểm tra.\"}",
+    "vao": 495,
+    "ra": 478,
+    "ms": 2625,
+    "viec": "chạy ngầm"
    },
    "3c919c5502e34730": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi đơn đến khi nào, doạ huỷ nếu không tới\"}",
@@ -1665,6 +1875,13 @@
     "ms": 1170,
     "viec": "đo nhãn"
    },
+   "3db88d97f1749d49": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 23:24 ngày 24/11 và từ đó chưa có lượt quét mới, nên em đang gọi tài xế để kiểm tra ạ. Em đã ghi nhận ý kiến của anh chị về việc huỷ đơn nếu chiều nay chưa tới.\"}",
+    "vao": 487,
+    "ra": 717,
+    "ms": 3821,
+    "viec": "chạy ngầm"
+   },
    "3e1e8dc6d1b2280b": {
     "chu": "{\"cau\": \"Dạ em xin lỗi shop vì đơn [DON_1] bị chậm như vậy. Lượt quét cuối của đơn là đã tới kho lúc 19:54 ngày 21/11, từ đó chưa có lượt quét mới nên em đang gọi tài xế.\"}",
     "vao": 494,
@@ -1685,6 +1902,13 @@
     "ra": 642,
     "ms": 3367,
     "viec": "đo nháp"
+   },
+   "3e7468c4c86566b3": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 02:23 ngày 24/11, từ đó chưa có lượt quét mới; em đang gọi tài xế ạ.\"}",
+    "vao": 494,
+    "ra": 520,
+    "ms": 2906,
+    "viec": "chạy ngầm"
    },
    "3e797b6bc0747393": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi khi nào đơn tới\"}",
@@ -1714,6 +1938,13 @@
     "ms": 1100,
     "viec": "đo nhãn"
    },
+   "3ef521e62ce30270": {
+    "chu": "{\"nhan\": \"COD\", \"ly_do\": \"Hỏi khi nào tiền thu hộ được chuyển\"}",
+    "vao": 827,
+    "ra": 142,
+    "ms": 1204,
+    "viec": "chạy ngầm"
+   },
    "3f25b4a9a4aca747": {
     "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 01:56 ngày 11/11, ngày hẹn là 11/11 nên hiện chưa có lượt quét nào mới hơn ạ. Em đang gọi tài xế để kiểm tra tình trạng đơn cho shop.\"}",
     "vao": 550,
@@ -1734,6 +1965,13 @@
     "ra": 201,
     "ms": 1367,
     "viec": "đo nhãn"
+   },
+   "3f9a6c7711a6b4b2": {
+    "chu": "{\"nhan\": \"DOI_DIA_CHI\", \"ly_do\": \"Khách đã dọn nhà, muốn giao đến Quận 12\"}",
+    "vao": 841,
+    "ra": 189,
+    "ms": 1444,
+    "viec": "chạy ngầm"
    },
    "3fc87b6f2bab5bbd": {
     "chu": "{\"cau\": \"Em xin lỗi shop vì đơn [DON_1] đã bị hẹn lại nhiều lần. Hệ thống ghi nhận lượt quét cuối là “đã giao” lúc 16:13 ngày 16/11, chưa có lượt quét mới nên em đang gọi tài xế để kiểm tra và báo lại shop ngay.\"}",
@@ -1805,12 +2043,26 @@
     "ms": 3029,
     "viec": "đo nháp"
    },
+   "4182c8a12f41e8a2": {
+    "chu": "{\"cau\": \"Dạ, hệ thống ghi nhận đơn [DON_1] đã giao không thành công lúc 13:40 ngày 26/11. Shop cho em xin biết khung giờ nào thuận tiện để em hẹn giao lại ạ?\"}",
+    "vao": 476,
+    "ra": 566,
+    "ms": 3135,
+    "viec": "chạy ngầm"
+   },
    "423f04f056840326": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi đơn chưa tới, quá ngày dự kiến\"}",
     "vao": 632,
     "ra": 155,
     "ms": 1679,
     "viec": "đo nhãn"
+   },
+   "426efabf44428772": {
+    "chu": "{\"cau\": \"Dạ shop, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 01:54 ngày 26/11, ngày hẹn giao là 26/11 ạ.\"}",
+    "vao": 501,
+    "ra": 377,
+    "ms": 2231,
+    "viec": "chạy ngầm"
    },
    "42b125733f59d699": {
     "chu": "{\"cau\": \"Dạ shop, đơn [DON_1] đã tới kho lúc 03:21 ngày 5/11 và ngày hẹn giao là 5/11. Hàng sẽ sớm tới tay shop, shop yên tâm ạ.\"}",
@@ -1881,6 +2133,13 @@
     "ra": 309,
     "ms": 2089,
     "viec": "đo nhãn"
+   },
+   "45da768812b44d27": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối lúc 19:54 ngày 26/11 và từ đó chưa có lượt quét mới, nên em đang gọi tài xế để kiểm tra ạ.\"}",
+    "vao": 485,
+    "ra": 550,
+    "ms": 2864,
+    "viec": "chạy ngầm"
    },
    "45ec4a5587d542a6": {
     "chu": "{\"nhan\": \"HU_HONG_MAT\", \"ly_do\": \"Khách báo hàng móp hộp, vỡ 2 ly\"}",
@@ -1979,6 +2238,13 @@
     "ra": 132,
     "ms": 1614,
     "viec": "đo nhãn"
+   },
+   "49f0ed0849a04de2": {
+    "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi về trạng thái đơn đã giao nhưng khách chưa nhận\"}",
+    "vao": 847,
+    "ra": 246,
+    "ms": 1685,
+    "viec": "chạy ngầm"
    },
    "4a02ebe0fa2ae3ee": {
     "chu": "{\"nhan\": \"COD\", \"ly_do\": \"Kế toán chuyển thiếu tiền đối soát\"}",
@@ -2099,6 +2365,13 @@
     "ms": 2797,
     "viec": "đo nháp"
    },
+   "4f81db20c5798aa5": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 20:35 ngày 27/11, ngày hẹn giao là 28/11 ạ. Hệ thống đang ghi nhận đơn đã giao, còn shop chưa nhận được hàng, em xin ghi nhận phản ánh này của anh chị.\"}",
+    "vao": 493,
+    "ra": 1070,
+    "ms": 5052,
+    "viec": "chạy ngầm"
+   },
    "4f98b26ebe49a351": {
     "chu": "```json\n{\"cau\": \"Dạ, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 17:24 ngày 5/11, ngày hẹn giao là 6/11 ạ. Em mong shop yên tâm, hàng sẽ sớm được đưa đi giao.\"}\n```",
     "vao": 528,
@@ -2140,6 +2413,13 @@
     "ra": 150,
     "ms": 1297,
     "viec": "đo nhãn"
+   },
+   "508364506362d2e7": {
+    "chu": "{\"nhan\": \"DOI_DIA_CHI\", \"ly_do\": \"Báo ghi sai số nhà, nhờ sửa địa chỉ\"}",
+    "vao": 831,
+    "ra": 152,
+    "ms": 1322,
+    "viec": "chạy ngầm"
    },
    "50d1b608cbbf129d": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi vị trí đơn, tài xế không nghe máy\"}",
@@ -2351,6 +2631,13 @@
     "ms": 2823,
     "viec": "đo nháp"
    },
+   "5931a251d7f53569": {
+    "chu": "{\"cau\": \"Dạ, theo lượt quét mới nhất, đơn [DON_1] đã tới kho lúc 15:20 ngày 25/11 và ngày hẹn giao là 26/11 ạ. Em kiểm tra thêm và báo shop ngay nếu có cập nhật mới.\"}",
+    "vao": 490,
+    "ra": 432,
+    "ms": 2391,
+    "viec": "chạy ngầm"
+   },
    "59480f3b094bfc3b": {
     "chu": "{\"nhan\": \"HUY_HOAN\", \"ly_do\": \"Cửa hàng muốn huỷ đơn đã tạo sáng nay\"}",
     "vao": 829,
@@ -2428,6 +2715,13 @@
     "ms": 1207,
     "viec": "đo nhãn"
    },
+   "5bea8ae50305f64e": {
+    "chu": "{\"cau\": \"Dạ, em kiểm tra thì đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 21:29 ngày 27/11, ngày hẹn giao là 28/11 ạ.\"}",
+    "vao": 492,
+    "ra": 533,
+    "ms": 2721,
+    "viec": "chạy ngầm"
+   },
    "5c143ba5da876241": {
     "chu": "{\"cau\": \"Dạ, hệ thống ghi nhận đơn [DON_1] đã giao lúc 15:33 ngày 5/11 ạ. Shop vui lòng hỏi lại người nhận giúp em, nếu shop vẫn chưa nhận được thì báo em để em kiểm tra tiếp ạ.\"}",
     "vao": 569,
@@ -2462,6 +2756,13 @@
     "ra": 751,
     "ms": 3555,
     "viec": "đo nháp"
+   },
+   "5da1fa9ef39b8386": {
+    "chu": "{\"cau\": \"Dạ em chào shop, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 20:57 ngày 27/11, ngày hẹn giao là 29/11 ạ.\"}",
+    "vao": 485,
+    "ra": 390,
+    "ms": 2144,
+    "viec": "chạy ngầm"
    },
    "5da8089fae8c1cfd": {
     "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 04:32 ngày 13/11, từ đó chưa có lượt quét mới; em đang liên hệ tài xế để kiểm tra ạ.\"}",
@@ -2624,6 +2925,13 @@
     "ms": 3402,
     "viec": "đo nháp"
    },
+   "64cd67a0c241fd61": {
+    "chu": "{\"nhan\": \"HU_HONG_MAT\", \"ly_do\": \"Giao nhầm đồ của người khác cho khách\"}",
+    "vao": 835,
+    "ra": 144,
+    "ms": 1221,
+    "viec": "chạy ngầm"
+   },
    "64cd99df993be946": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi tình trạng đơn đang giao từ sáng\"}",
     "vao": 845,
@@ -2743,6 +3051,13 @@
     "ms": 1077,
     "viec": "đo nhãn"
    },
+   "6982bebac301b436": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 17:29 ngày 25/11, từ đó chưa có lượt quét mới. Em đang gọi tài xế để shop nắm thông tin.\"}",
+    "vao": 485,
+    "ra": 517,
+    "ms": 2852,
+    "viec": "chạy ngầm"
+   },
    "6a0ecd1b3bec30ec": {
     "chu": "{\"cau\": \"Dạ, đơn [DON_1] đã tới kho Đông lúc 23:30 ngày 13/11, nhưng hiện chưa có lượt quét mới nên em chưa có thông tin cập nhật cho shop. Em đang gọi tài xế để kiểm tra và sẽ cập nhật cho shop ngay khi có kết quả.\"}",
     "vao": 487,
@@ -2777,6 +3092,13 @@
     "ra": 817,
     "ms": 4197,
     "viec": "đo nháp"
+   },
+   "6ba78e360b915ab7": {
+    "chu": "{\"cau\": \"Dạ, em kiểm tra thì đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 23:14 ngày 23/11, ngày hẹn giao là 24/11 ạ.\"}",
+    "vao": 506,
+    "ra": 543,
+    "ms": 2650,
+    "viec": "chạy ngầm"
    },
    "6bd1ce574e88a129": {
     "chu": "{\"cau\": \"Dạ shop, đơn [DON_1] đang trong quá trình giao, lượt quét mới nhất là lúc 12:16 ngày 13/11 và ngày hẹn giao là 13/11. Hàng đang trên đường giao nên sẽ sớm tới tay shop ạ.\"}",
@@ -2869,12 +3191,26 @@
     "ms": 3111,
     "viec": "đo nháp"
    },
+   "704936e9462944ac": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 00:58 ngày 26/11, ngày hẹn giao là 27/11 ạ. Hiện em chưa có giờ giao cụ thể trong ngày, anh chị theo dõi thêm trên app giúp em nhé.\"}",
+    "vao": 498,
+    "ra": 532,
+    "ms": 2717,
+    "viec": "chạy ngầm"
+   },
    "705ee3beaf2fd182": {
     "chu": "{\"diem\": 7}",
     "vao": 244,
     "ra": 10,
     "ms": 643,
     "viec": "chấm"
+   },
+   "70c3d39bdafca03d": {
+    "chu": "{\"cau\": \"Dạ, hệ thống ghi đơn [DON_1] đã giao lúc 10:44 ngày 27/11 ạ. Shop nhờ hỏi lại người nhận giúp em, nếu vẫn chưa nhận được thì báo em để em kiểm tra ạ.\"}",
+    "vao": 519,
+    "ra": 472,
+    "ms": 2590,
+    "viec": "chạy ngầm"
    },
    "70e5a79ac004511f": {
     "chu": "{\"cau\": \"Dạ, hệ thống ghi nhận đơn [DON_1] đã giao lúc 13:20 ngày 6/11 ạ. Shop vui lòng hỏi lại người nhận giúp em, nếu shop vẫn chưa nhận được thì báo em để em kiểm tra thêm nhé.\"}",
@@ -2903,6 +3239,13 @@
     "ra": 176,
     "ms": 1576,
     "viec": "đo nhãn"
+   },
+   "725b5b4448d2c258": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 00:29 ngày 26/11 và từ đó chưa có lượt quét mới, nên em đang liên hệ tài xế để kiểm tra giúp shop.\"}",
+    "vao": 494,
+    "ra": 395,
+    "ms": 2185,
+    "viec": "chạy ngầm"
    },
    "72616e3f266d0e5f": {
     "chu": "{\"nhan\": \"KHONG_RO\", \"ly_do\": \"Hỏi giờ mở cửa, chưa rõ liên quan đơn nào\"}",
@@ -2974,6 +3317,13 @@
     "ms": 1620,
     "viec": "nhãn"
    },
+   "74c1c11aab741bb2": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 22:00 ngày 27/11 và ngày hẹn giao là 28/11 ạ. Anh chị theo dõi giúp em, có cập nhật mới em sẽ báo ngay.\"}",
+    "vao": 501,
+    "ra": 687,
+    "ms": 3875,
+    "viec": "chạy ngầm"
+   },
    "74ea87d68b50a01f": {
     "chu": "{\"cau\": \"Dạ shop, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 23:23 ngày 13/11, ngày hẹn là 15/11, và hiện chưa có lượt quét mới hơn. Em đang gọi tài xế để kiểm tra và cập nhật cho shop ngay.\"}",
     "vao": 544,
@@ -3016,12 +3366,26 @@
     "ms": 2871,
     "viec": "đo nháp"
    },
+   "761e9230e1fb77cd": {
+    "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Hỏi về lỗi đăng nhập ứng dụng\"}",
+    "vao": 823,
+    "ra": 123,
+    "ms": 976,
+    "viec": "chạy ngầm"
+   },
    "76a51e2bbe6de710": {
     "chu": "{\"nhan\": \"HU_HONG_MAT\", \"ly_do\": \"Hàng giao nhầm, không đúng đơn khách\"}",
     "vao": 628,
     "ra": 725,
     "ms": 4024,
     "viec": "nhãn"
+   },
+   "76cc9c9738dfcd82": {
+    "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi đơn có tới hôm nay, không ai trả lời\"}",
+    "vao": 856,
+    "ra": 543,
+    "ms": 2682,
+    "viec": "chạy ngầm"
    },
    "76eda86bbd114b98": {
     "chu": "{\"cau\": \"Dạ em chào shop, hệ thống ghi nhận đơn [DON_1] đã giao lúc 16:23 ngày 12/11. Shop nhờ hỏi lại người nhận giúp em, nếu chưa nhận được thì shop báo em để em kiểm tra ạ.\"}",
@@ -3079,6 +3443,13 @@
     "ms": 2335,
     "viec": "đo nháp"
    },
+   "789275d5d4634aa3": {
+    "chu": "{\"cau\": \"Dạ, hệ thống ghi đơn [DON_1] đã giao lúc 09:45 ngày 25/11 ạ. Nhờ shop hỏi lại người nhận giúp em, nếu shop vẫn chưa nhận được thì báo em để em kiểm tra thêm nhé.\"}",
+    "vao": 511,
+    "ra": 423,
+    "ms": 2468,
+    "viec": "chạy ngầm"
+   },
    "78c8bfc4e7500a8a": {
     "chu": "{\"nhan\": \"COD\", \"ly_do\": \"Tiền thu hộ đối soát ghi khác số thu\"}",
     "vao": 842,
@@ -3135,6 +3506,13 @@
     "ms": 2493,
     "viec": "đo nháp"
    },
+   "79ac07940ee8c45e": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 01:52 ngày 22/11, từ đó chưa có lượt quét mới nên em đang gọi tài xế để kiểm tra ạ. Em xin lỗi shop vì đã làm shop phải chờ lâu.\"}",
+    "vao": 484,
+    "ra": 649,
+    "ms": 3294,
+    "viec": "chạy ngầm"
+   },
    "7a34a1d6db5baef0": {
     "chu": "{\"nhan\": \"COD\", \"ly_do\": \"Cửa hàng báo tiền COD đối soát bị lệch\"}",
     "vao": 834,
@@ -3177,6 +3555,13 @@
     "ms": 3566,
     "viec": "đo nháp"
    },
+   "7b08b80d9ba5110d": {
+    "chu": "{\"cau\": \"Dạ đơn [DON_1] có lượt quét cuối là đã tới kho lúc 14:53 ngày 26/11, từ đó chưa có lượt quét mới nên em đang gọi tài xế để kiểm tra. Em xin lỗi vì shop phải đợi lâu ạ.\"}",
+    "vao": 500,
+    "ra": 560,
+    "ms": 3232,
+    "viec": "chạy ngầm"
+   },
    "7b66522449e81584": {
     "chu": "{\"nhan\": \"COD\", \"ly_do\": \"Shop chưa nhận được tiền COD\"}",
     "vao": 625,
@@ -3218,6 +3603,20 @@
     "ra": 177,
     "ms": 1583,
     "viec": "đo nhãn"
+   },
+   "7d30741f0dd71c0a": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 17:07 ngày 23/11, từ đó chưa có lượt quét mới nên em đang gọi tài xế để hỏi thêm thông tin. Em xin lỗi shop vì sự bất tiện này.\"}",
+    "vao": 492,
+    "ra": 736,
+    "ms": 3986,
+    "viec": "chạy ngầm"
+   },
+   "7d4f334d2bbd473e": {
+    "chu": "{\"cau\": \"Dạ, theo hành trình mới nhất, đơn [DON_1] đã tới kho lúc 02:13 ngày 25/11, ngày hẹn giao là 26/11 ạ.\"}",
+    "vao": 507,
+    "ra": 527,
+    "ms": 2839,
+    "viec": "chạy ngầm"
    },
    "7d5edea71e9423ed": {
     "chu": "{\"nhan\": \"HU_HONG_MAT\", \"ly_do\": \"Hàng bị ướt hết, hỏi cách xử lý\"}",
@@ -3282,6 +3681,13 @@
     "ms": 1145,
     "viec": "đo nhãn"
    },
+   "7f6a2f919c882449": {
+    "chu": "{\"cau\": \"Dạ với đơn [DON_1], hệ thống ghi nhận lượt quét mới nhất là đã tới kho lúc 17:16 ngày 26/11, ngày hẹn giao là 27/11 ạ.\"}",
+    "vao": 505,
+    "ra": 775,
+    "ms": 4020,
+    "viec": "chạy ngầm"
+   },
    "7f6b1d65c1d19b91": {
     "chu": "{\"nhan\": \"HU_HONG_MAT\", \"ly_do\": \"Hộp rách, hàng bên trong hư hỏng\"}",
     "vao": 627,
@@ -3331,6 +3737,13 @@
     "ms": 1428,
     "viec": "đo nhãn"
    },
+   "8096fc897e9b9508": {
+    "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Lỗi đăng nhập ứng dụng\"}",
+    "vao": 826,
+    "ra": 104,
+    "ms": 1046,
+    "viec": "chạy ngầm"
+   },
    "80a8117c8481e350": {
     "chu": "{\"nhan\": \"COD\", \"ly_do\": \"Đối soát thiếu tiền đơn hàng\"}",
     "vao": 835,
@@ -3358,6 +3771,13 @@
     "ra": 470,
     "ms": 2522,
     "viec": "đo nháp"
+   },
+   "8255be8da2e7daf6": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 01:41 ngày 24/11 và từ đó chưa có lượt quét mới, nên em đang gọi tài xế để kiểm tra ạ. Mong anh chị thông cảm chờ thêm giúp shop.\"}",
+    "vao": 476,
+    "ra": 623,
+    "ms": 2954,
+    "viec": "chạy ngầm"
    },
    "827af9035fd0bcbc": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi vị trí đơn, tài xế không nghe máy\"}",
@@ -3421,6 +3841,13 @@
     "ra": 91,
     "ms": 1144,
     "viec": "đo nhãn"
+   },
+   "8546ce196fb600a7": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 00:29 ngày 26/11, từ đó đến nay chưa có lượt quét mới. Em đang gọi tài xế để kiểm tra giúp shop.\"}",
+    "vao": 501,
+    "ra": 480,
+    "ms": 2659,
+    "viec": "chạy ngầm"
    },
    "85acaefc369c3bab": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi đơn hẹn hôm qua chưa giao\"}",
@@ -3498,6 +3925,34 @@
     "ra": 400,
     "ms": 2842,
     "viec": "đo nhãn"
+   },
+   "876b663dc4a83071": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] lượt quét cuối là đã tới kho lúc 01:14 ngày 27/11, từ đó đến nay chưa có lượt quét mới nên em đang liên hệ tài xế để kiểm tra giúp shop ạ.\"}",
+    "vao": 493,
+    "ra": 103,
+    "ms": 1084,
+    "viec": "chạy ngầm"
+   },
+   "8780a22be7537254": {
+    "chu": "{\"nhan\": \"HU_HONG_MAT\", \"ly_do\": \"Hàng bị bể, khách yêu cầu bồi thường.\"}",
+    "vao": 829,
+    "ra": 145,
+    "ms": 1198,
+    "viec": "chạy ngầm"
+   },
+   "87b90fe0a1055677": {
+    "chu": "{\"cau\": \"Dạ, hệ thống ghi nhận đơn [DON_1] đã giao lúc 16:12 ngày 24/11. Shop vui lòng kiểm tra lại với người nhận giúp em, nếu vẫn chưa nhận được thì báo em để em kiểm tra ạ.\"}",
+    "vao": 511,
+    "ra": 469,
+    "ms": 2465,
+    "viec": "chạy ngầm"
+   },
+   "87dac2e038eac1d7": {
+    "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi đơn chờ từ sáng, đang giục\"}",
+    "vao": 832,
+    "ra": 127,
+    "ms": 1274,
+    "viec": "chạy ngầm"
    },
    "87e323fdf7af3e2c": {
     "chu": "{\"nhan\": \"KHONG_RO\", \"ly_do\": \"Chỉ giục gấp, không nêu rõ yêu cầu\"}",
@@ -3625,6 +4080,13 @@
     "ms": 1151,
     "viec": "đo nhãn"
    },
+   "8d3465b7ace6aabb": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] của shop đã tới kho lúc 23:17 ngày 23/11, ngày hẹn giao là 24/11 ạ. Anh chị cần thêm thông tin gì thì cứ nhắn em nhé.\"}",
+    "vao": 499,
+    "ra": 399,
+    "ms": 2225,
+    "viec": "chạy ngầm"
+   },
    "8dc4ea6bccc3f6de": {
     "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là lúc 00:33 ngày 22/11 và từ đó chưa có lượt quét mới, nên em đang liên hệ tài xế để kiểm tra ạ.\"}",
     "vao": 487,
@@ -3674,12 +4136,33 @@
     "ms": 3364,
     "viec": "đo nháp"
    },
+   "8f4da5c61e35a82c": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 22:03 ngày 24/11, từ đó chưa có lượt quét mới nên em đang gọi tài xế để kiểm tra ạ. Em xin lỗi shop vì sự chậm trễ này.\"}",
+    "vao": 488,
+    "ra": 594,
+    "ms": 2853,
+    "viec": "chạy ngầm"
+   },
+   "8faa3cf275b591c8": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 02:04 ngày 24/11 và từ đó chưa có lượt quét mới. Em đang gọi tài xế để cập nhật cho shop ạ.\"}",
+    "vao": 486,
+    "ra": 493,
+    "ms": 2830,
+    "viec": "chạy ngầm"
+   },
    "8fe0331d288018da": {
     "chu": "{\"cau\": \"Dạ shop, hiện em chưa thấy lượt quét mới cho đơn [DON_1] nên chưa xác nhận được tình trạng giao hôm nay. Em đang gọi tài xế để kiểm tra và sẽ cập nhật cho shop ngay.\"}",
     "vao": 507,
     "ra": 877,
     "ms": 4862,
     "viec": "nháp"
+   },
+   "901b920859b9679d": {
+    "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Phàn nàn thái độ tài xế\"}",
+    "vao": 841,
+    "ra": 157,
+    "ms": 1348,
+    "viec": "chạy ngầm"
    },
    "909c2ae959904ff4": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi đơn đang ở đâu, chưa thấy giao\"}",
@@ -3751,6 +4234,20 @@
     "ms": 3353,
     "viec": "đo nháp"
    },
+   "92d0013e13d7de48": {
+    "chu": "{\"cau\": \"Dạ, về đơn [DON_1] của shop, lượt quét mới nhất ghi nhận đơn đã tới kho lúc 02:13 ngày 25/11, ngày hẹn là 26/11 ạ.\"}",
+    "vao": 497,
+    "ra": 800,
+    "ms": 3829,
+    "viec": "chạy ngầm"
+   },
+   "92da6a56ee9a09c2": {
+    "chu": "{\"cau\": \"Dạ em xin lỗi shop, đơn [DON_1] đã giao không thành lúc 09:42 ngày 26/11. Shop cho em xin biết muốn hẹn giao lại lúc nào ạ?\"}",
+    "vao": 467,
+    "ra": 310,
+    "ms": 1744,
+    "viec": "chạy ngầm"
+   },
    "9334c2c02e884e81": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi tình trạng đơn đang giao từ sáng\"}",
     "vao": 852,
@@ -3792,6 +4289,13 @@
     "ra": 110,
     "ms": 1129,
     "viec": "đo nhãn"
+   },
+   "9439434aa79cdb33": {
+    "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi tình trạng đơn đứng yên hai ngày\"}",
+    "vao": 836,
+    "ra": 122,
+    "ms": 1166,
+    "viec": "chạy ngầm"
    },
    "944acd76f45805a6": {
     "chu": "```json\n{\"cau\": \"Dạ em chào shop, hệ thống ghi nhận đơn [DON_1] có lượt quét cuối là đã giao lúc 10:05 ngày 04/11/2026 nhưng chưa có lượt quét mới nào sau đó, nên em đang gọi tài xế để kiểm tra lại giúp shop. Em xin lỗi shop vì sự bất tiện này ạ.\"}\n```",
@@ -3841,6 +4345,13 @@
     "ra": 732,
     "ms": 3634,
     "viec": "đo nháp"
+   },
+   "9539fd7e5ece6500": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét mới nhất ghi nhận đã tới kho lúc 16:50 ngày 27/11, ngày hẹn giao là 28/11 ạ. Em cảm ơn shop đã theo dõi đơn ạ.\"}",
+    "vao": 486,
+    "ra": 426,
+    "ms": 2236,
+    "viec": "chạy ngầm"
    },
    "95be55be2e3c3fb7": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi vì sao đơn chưa giao\"}",
@@ -3996,6 +4507,20 @@
     "ms": 979,
     "viec": "đo nhãn"
    },
+   "9c44e751c2a03e8c": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 21:31 ngày 25/11, từ đó đến nay chưa có lượt quét mới. Em đang gọi tài xế để kiểm tra và sẽ báo lại cho anh chị ngay.\"}",
+    "vao": 483,
+    "ra": 524,
+    "ms": 2649,
+    "viec": "chạy ngầm"
+   },
+   "9c6f412ddf55d335": {
+    "chu": "{\"cau\": \"Dạ, hệ thống ghi nhận đơn [DON_1] đã giao lúc 18:32 ngày 25/11 ạ. Shop vui lòng kiểm tra lại với người nhận giúp em, nếu chưa nhận được thì báo em để em kiểm tra thêm.\"}",
+    "vao": 507,
+    "ra": 417,
+    "ms": 2534,
+    "viec": "chạy ngầm"
+   },
    "9d4867fbc7306913": {
     "chu": "{\"nhan\": \"DOI_DIA_CHI\", \"ly_do\": \"Khách chuyển nhà, đổi địa chỉ giao sang Quận 8\"}",
     "vao": 635,
@@ -4108,6 +4633,20 @@
     "ms": 1317,
     "viec": "đo nhãn"
    },
+   "a0ec04293abf0575": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 01:05 ngày 25/11, ngày hẹn giao là 25/11 ạ.\"}",
+    "vao": 495,
+    "ra": 654,
+    "ms": 3183,
+    "viec": "chạy ngầm"
+   },
+   "a1780e7840f04a34": {
+    "chu": "```json\n{\"cau\": \"Dạ, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 01:15 ngày 26/11, ngày hẹn là 26/11 ạ.\"}\n```",
+    "vao": 479,
+    "ra": 476,
+    "ms": 2437,
+    "viec": "chạy ngầm"
+   },
    "a1a9adbfd21f16bc": {
     "chu": "{\"cau\": \"Dạ shop ơi, đơn [DON_1] có lượt quét cuối là đã lấy hàng lúc 15:15 ngày 2/11 và từ đó chưa có lượt quét mới, nên em đang gọi tài xế để kiểm tra. Shop yên tâm, hàng sẽ sớm được giao tới ạ.\"}",
     "vao": 528,
@@ -4129,12 +4668,26 @@
     "ms": 3241,
     "viec": "đo nhãn"
    },
+   "a30a0e30a60e2de2": {
+    "chu": "{\"cau\": \"Dạ, lượt quét mới nhất của đơn [DON_1] ghi nhận đơn đã tới kho lúc 18:11 ngày 24/11, ngày hẹn giao là 25/11 ạ. Em cảm ơn shop đã kiên nhẫn chờ ạ.\"}",
+    "vao": 499,
+    "ra": 501,
+    "ms": 2726,
+    "viec": "chạy ngầm"
+   },
    "a3138721140c136c": {
     "chu": "{\"cau\": \"Dạ shop, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 20:31 ngày 12/11, ngày hẹn là 13/11, và hiện chưa có lượt quét mới hơn. Em đang gọi tài xế để kiểm tra tình trạng đơn ạ.\"}",
     "vao": 554,
     "ra": 1134,
     "ms": 5527,
     "viec": "đo nháp"
+   },
+   "a366d70abb8ad79a": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 23:24 ngày 24/11, ngày hẹn giao là 25/11 ạ.\"}",
+    "vao": 483,
+    "ra": 739,
+    "ms": 3550,
+    "viec": "chạy ngầm"
    },
    "a367e7999b6dc296": {
     "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 23:16 ngày 13/11 và từ đó chưa có lượt quét mới; em đang gọi tài xế để xác nhận ạ.\"}",
@@ -4170,6 +4723,13 @@
     "ra": 856,
     "ms": 4433,
     "viec": "đo nháp"
+   },
+   "a472b6931df7049d": {
+    "chu": "{\"nhan\": \"HUY_HOAN\", \"ly_do\": \"Khách tạo nhầm hai đơn, muốn huỷ một đơn\"}",
+    "vao": 826,
+    "ra": 239,
+    "ms": 1364,
+    "viec": "chạy ngầm"
    },
    "a4804c98e7a2fa61": {
     "chu": "{\"nhan\": \"COD\", \"ly_do\": \"Đối soát thiếu tiền đơn\"}",
@@ -4212,6 +4772,13 @@
     "ra": 116,
     "ms": 1050,
     "viec": "đo nhãn"
+   },
+   "a5a769c6537594c2": {
+    "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi tình trạng đơn, than đã hỏi từ sáng\"}",
+    "vao": 832,
+    "ra": 140,
+    "ms": 1189,
+    "viec": "chạy ngầm"
    },
    "a5d2caf99bf158ad": {
     "chu": "{\"cau\": \"Dạ em đã ghi nhận yêu cầu của shop về đơn [DON_1]. Hệ thống đang ghi nhận đơn đã giao lúc 10:23 ngày 16/11/2026, em sẽ kiểm tra lại và phản hồi shop sớm nhất.\"}",
@@ -4262,6 +4829,13 @@
     "ms": 976,
     "viec": "đo nhãn"
    },
+   "a7157a66e4581850": {
+    "chu": "{\"cau\": \"Dạ, lượt quét cuối của đơn [DON_1] là đã tới kho lúc 17:36 ngày 21/11, từ đó đến nay chưa có lượt quét mới nên em đang gọi tài xế để kiểm tra, shop thông cảm ạ. Hiện em chưa xác nhận được thời gian giao hôm nay, em sẽ báo lại shop khi có thông tin từ tài xế.\"}",
+    "vao": 491,
+    "ra": 672,
+    "ms": 3582,
+    "viec": "chạy ngầm"
+   },
    "a741fd72af3aec8c": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi trạng thái đơn: báo đã giao nhưng khách chưa nhận\"}",
     "vao": 850,
@@ -4275,6 +4849,13 @@
     "ra": 194,
     "ms": 2398,
     "viec": "nhãn"
+   },
+   "a7e09d1a4c9e5053": {
+    "chu": "{\"cau\": \"Dạ shop, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 20:56 ngày 25/11. Ngày hẹn giao của đơn là 27/11 ạ.\"}",
+    "vao": 495,
+    "ra": 498,
+    "ms": 2528,
+    "viec": "chạy ngầm"
    },
    "a7e6e48007c5cc5f": {
     "chu": "{\"cau\": \"Dạ, lượt quét mới nhất của đơn [DON_1] là đã tới kho lúc 15:33 ngày 27/11, ngày hẹn giao là 28/11 ạ. Đây là thông tin cập nhật gần nhất em đang có, shop cần hỗ trợ thêm thì cho em biết nhé.\"}",
@@ -4318,6 +4899,13 @@
     "ms": 3823,
     "viec": "đo nháp"
    },
+   "a96a8e2e83b6104a": {
+    "chu": "```json\n{\"cau\": \"Dạ shop ơi, đơn [DON_1] có ngày hẹn là 24/11, còn lượt quét mới nhất ghi nhận đơn đang đi giao lúc 11:40 ngày 26/11 ạ.\"}\n```",
+    "vao": 489,
+    "ra": 647,
+    "ms": 3214,
+    "viec": "chạy ngầm"
+   },
    "aa38331abfcf7fd0": {
     "chu": "{\"nhan\": \"HU_HONG_MAT\", \"ly_do\": \"Hàng gửi bị thiếu\"}",
     "vao": 627,
@@ -4359,6 +4947,13 @@
     "ra": 138,
     "ms": 1789,
     "viec": "đo nhãn"
+   },
+   "ab68a95f2cf019c3": {
+    "chu": "{\"cau\": \"Dạ shop ơi, hệ thống ghi nhận đơn [DON_1] đã giao lúc 18:32 ngày 25/11 ạ. Shop nhờ hỏi lại người nhận giúp em, nếu shop vẫn chưa nhận được hàng thì báo em để em kiểm tra ngay nhé.\"}",
+    "vao": 519,
+    "ra": 124,
+    "ms": 1024,
+    "viec": "chạy ngầm"
    },
    "ab835c4556547666": {
     "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 15:44 ngày 2/11, ngày hẹn giao là 3/11. Hiện chưa có lượt quét mới hơn, em đang gọi tài xế để kiểm tra lại giúp shop.\"}",
@@ -4423,6 +5018,13 @@
     "ms": 2942,
     "viec": "đo nháp"
    },
+   "aeb0555d846809b5": {
+    "chu": "{\"cau\": \"Dạ, em kiểm tra đơn [DON_1] thì lượt quét mới nhất cho thấy đơn đã tới kho lúc 19:27 ngày 24/11, ngày hẹn giao là 26/11 ạ. Shop theo dõi thêm trên app giúp em nhé.\"}",
+    "vao": 498,
+    "ra": 614,
+    "ms": 3282,
+    "viec": "chạy ngầm"
+   },
    "aec125cd2cc635a9": {
     "chu": "{\"nhan\": \"COD\", \"ly_do\": \"Shop chưa nhận tiền COD từ thứ Hai\"}",
     "vao": 836,
@@ -4436,6 +5038,13 @@
     "ra": 144,
     "ms": 1524,
     "viec": "đo nhãn"
+   },
+   "aed5e14d5bba3c53": {
+    "chu": "{\"cau\": \"Dạ shop, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 14:44 ngày 23/11 và từ đó chưa có lượt quét mới. Em đang gọi tài xế để kiểm tra.\"}",
+    "vao": 503,
+    "ra": 514,
+    "ms": 2662,
+    "viec": "chạy ngầm"
    },
    "aedf2be2ca04a02e": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi đơn chưa được giao dù hẹn hôm qua\"}",
@@ -4457,6 +5066,13 @@
     "ra": 227,
     "ms": 1675,
     "viec": "chấm"
+   },
+   "afd9700ea17e4f60": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối cùng là đã tới kho lúc 17:29 ngày 25/11, từ đó đến nay chưa có lượt quét mới nên em đang liên hệ tài xế để kiểm tra ạ. Em xin lỗi vì sự bất tiện này shop nhé.\"}",
+    "vao": 499,
+    "ra": 613,
+    "ms": 3420,
+    "viec": "chạy ngầm"
    },
    "afdc116f0bc068b7": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi đơn hôm qua chưa được giao\"}",
@@ -4492,6 +5108,13 @@
     "ra": 246,
     "ms": 2055,
     "viec": "đo nhãn"
+   },
+   "b115003c77afde99": {
+    "chu": "{\"cau\": \"Dạ shop, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 21:29 ngày 27/11, ngày hẹn giao là 28/11 ạ.\"}",
+    "vao": 488,
+    "ra": 369,
+    "ms": 2371,
+    "viec": "chạy ngầm"
    },
    "b1652bddc689256a": {
     "chu": "{\"cau\": \"Dạ em đã ghi nhận yêu cầu của shop về đơn [DON_1]. Hiện hệ thống chưa có lượt quét mới (lượt quét cuối là đã tới kho lúc 21:04 ngày 06/11), nên em đang gọi tài xế và sẽ báo lại shop ngay khi có thông tin.\"}",
@@ -4555,6 +5178,13 @@
     "ra": 114,
     "ms": 1172,
     "viec": "đo nhãn"
+   },
+   "b2e1d5012eeb5d7c": {
+    "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi trạng thái đơn: đã giao nhưng khách chưa nhận\"}",
+    "vao": 850,
+    "ra": 184,
+    "ms": 1387,
+    "viec": "chạy ngầm"
    },
    "b3b07009d34f609f": {
     "chu": "{\"cau\": \"Dạ, lượt quét mới nhất của đơn [DON_1] là đã tới kho lúc 15:38 ngày 10/11, ngày hẹn giao là 11/11, hiện chưa có lượt quét mới nên em chưa xác nhận được đơn đang giao từ sáng. Em đang gọi tài xế để kiểm tra và sẽ cập nhật cho shop khi có thông tin.\"}",
@@ -4646,6 +5276,13 @@
     "ra": 239,
     "ms": 1865,
     "viec": "đo nhãn"
+   },
+   "b65f502d2896d163": {
+    "chu": "{\"nhan\": \"DOI_DIA_CHI\", \"ly_do\": \"Khách đã chuyển nhà, nhờ giao đến Quận 9\"}",
+    "vao": 841,
+    "ra": 144,
+    "ms": 1127,
+    "viec": "chạy ngầm"
    },
    "b6ac82bbaf0c9092": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi vì sao đơn nằm kho lâu\"}",
@@ -4864,6 +5501,13 @@
     "ms": 1359,
     "viec": "đo nhãn"
    },
+   "bf516467a5c13202": {
+    "chu": "{\"cau\": \"Dạ, hệ thống ghi đơn [DON_1] đã giao lúc 11:12 ngày 28/11. Shop kiểm tra lại giúp em với người nhận, nếu shop vẫn chưa nhận được thì báo em để em kiểm tra tiếp ạ.\"}",
+    "vao": 514,
+    "ra": 481,
+    "ms": 2563,
+    "viec": "chạy ngầm"
+   },
    "c03dc35c031b7ada": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi đơn hàng đang ở đâu\"}",
     "vao": 823,
@@ -4892,12 +5536,26 @@
     "ms": 1217,
     "viec": "đo nhãn"
    },
+   "c0abdb0da9a06796": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 00:10 ngày 27/11, từ đó đến nay chưa có lượt quét mới nên em đang gọi tài xế. Em xin lỗi vì sự bất tiện này ạ.\"}",
+    "vao": 486,
+    "ra": 679,
+    "ms": 3362,
+    "viec": "chạy ngầm"
+   },
    "c0c80a9acb17440b": {
     "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 01:56 ngày 11/11 và từ đó đến nay chưa có lượt quét mới, em đang gọi tài xế. Em xin lỗi shop vì sự bất tiện này.\"}",
     "vao": 538,
     "ra": 664,
     "ms": 3348,
     "viec": "đo nháp"
+   },
+   "c0e0085e585fb47e": {
+    "chu": "{\"cau\": \"Dạ, hệ thống ghi đơn [DON_1] đã giao lúc 09:35 ngày 24/11. Shop nhờ kiểm tra lại với người nhận giúp em, nếu shop vẫn chưa nhận được hàng thì báo em để em kiểm tra thêm ạ.\"}",
+    "vao": 507,
+    "ra": 477,
+    "ms": 2470,
+    "viec": "chạy ngầm"
    },
    "c11e798f5f1fdf58": {
     "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Khen chê thái độ tài xế\"}",
@@ -5039,6 +5697,20 @@
     "ms": 3004,
     "viec": "đo nhãn"
    },
+   "c435930b28fc6746": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 20:25 ngày 24/11, từ đó chưa có lượt quét mới nên em đang gọi tài xế ạ. Em xin lỗi shop vì đã để shop phải chờ từ sáng.\"}",
+    "vao": 485,
+    "ra": 549,
+    "ms": 2824,
+    "viec": "chạy ngầm"
+   },
+   "c456e36eb63e7a87": {
+    "chu": "{\"cau\": \"Dạ em xin lỗi shop vì đơn [DON_1] chưa được giao như hẹn. Lượt quét cuối cùng là đã tới kho lúc 20:49 ngày 20/11, từ đó chưa có lượt quét mới nên em đang gọi tài xế.\"}",
+    "vao": 502,
+    "ra": 607,
+    "ms": 3188,
+    "viec": "chạy ngầm"
+   },
    "c45b4f938fdbc402": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi vì sao đơn chưa giao, khách đang giục\"}",
     "vao": 843,
@@ -5095,6 +5767,13 @@
     "ms": 1448,
     "viec": "đo nhãn"
    },
+   "c68e33062e792845": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 14:46 ngày 23/11, từ đó đến nay chưa có lượt quét mới nên em đang liên hệ tài xế để kiểm tra giúp shop ạ.\"}",
+    "vao": 484,
+    "ra": 470,
+    "ms": 2525,
+    "viec": "chạy ngầm"
+   },
    "c6cc8f80897346bf": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi vì sao đơn hẹn hôm qua chưa giao\"}",
     "vao": 850,
@@ -5122,6 +5801,13 @@
     "ra": 129,
     "ms": 1560,
     "viec": "đo nhãn"
+   },
+   "c806b6a0e904eecd": {
+    "chu": "{\"cau\": \"Dạ, lượt quét mới nhất của đơn [DON_1] là đã tới kho lúc 20:47 ngày 23/11, ngày hẹn giao là 25/11 ạ. Em chưa có thông tin giờ giao cụ thể, anh chị theo dõi đơn giúp shop nhé.\"}",
+    "vao": 494,
+    "ra": 515,
+    "ms": 2856,
+    "viec": "chạy ngầm"
    },
    "c81aa5e57b44b9b0": {
     "chu": "{\"nhan\": \"DOI_DIA_CHI\", \"ly_do\": \"Yêu cầu giao đơn đến bảo vệ chung cư\"}",
@@ -5270,6 +5956,13 @@
     "ms": 1313,
     "viec": "đo nhãn"
    },
+   "cec5acdc4bb2963a": {
+    "chu": "{\"cau\": \"Dạ, hệ thống ghi đơn [DON_1] đã giao lúc 10:02 ngày 26/11. Nhờ shop hỏi lại người nhận giúp em, nếu vẫn chưa nhận được thì báo em để em kiểm tra thêm ạ.\"}",
+    "vao": 519,
+    "ra": 424,
+    "ms": 2219,
+    "viec": "chạy ngầm"
+   },
    "cedfc8cf6d20d69a": {
     "chu": "{\"nhan\": \"BANG_GIA\", \"ly_do\": \"Hỏi có dịch vụ giao hàng đông lạnh không\"}",
     "vao": 626,
@@ -5354,6 +6047,13 @@
     "ms": 3108,
     "viec": "đo nhãn"
    },
+   "d1d59820dc014e46": {
+    "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Thông báo đã giao xong, nhờ qua Di An hỗ trợ\"}",
+    "vao": 833,
+    "ra": 349,
+    "ms": 2481,
+    "viec": "chạy ngầm"
+   },
    "d1f371cb37372bb7": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi hàng đang ở đâu\"}",
     "vao": 821,
@@ -5395,6 +6095,13 @@
     "ra": 146,
     "ms": 2480,
     "viec": "đo nhãn"
+   },
+   "d4bb61f760f58f50": {
+    "chu": "{\"cau\": \"Dạ shop, theo lượt quét mới nhất thì đơn [DON_1] đã tới kho lúc 22:02 ngày 26/11, ngày hẹn giao là 27/11 ạ.\"}",
+    "vao": 501,
+    "ra": 683,
+    "ms": 3637,
+    "viec": "chạy ngầm"
    },
    "d56da64edc24db73": {
     "chu": "{\"nhan\": \"DOI_DIA_CHI\", \"ly_do\": \"Yêu cầu đổi địa chỉ nhận đơn sang Dĩ An\"}",
@@ -5501,6 +6208,13 @@
     "ms": 1575,
     "viec": "đo nhãn"
    },
+   "da90515d4a59b1fa": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã lấy hàng lúc 10:31 ngày 24/11, từ đó chưa có lượt quét mới nên em đang gọi tài xế để kiểm tra ạ. Em sẽ báo lại shop ngay khi có thông tin.\"}",
+    "vao": 493,
+    "ra": 358,
+    "ms": 2085,
+    "viec": "chạy ngầm"
+   },
    "dab05c6301edea1d": {
     "chu": "{\"cau\": \"Dạ em xin lỗi shop, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 19:54 ngày 21/11 và từ đó chưa có lượt quét mới nên em đang gọi tài xế ạ.\"}",
     "vao": 546,
@@ -5515,6 +6229,13 @@
     "ms": 1287,
     "viec": "đo nhãn"
    },
+   "db5ab156afab1dac": {
+    "chu": "{\"cau\": \"Dạ em xin lỗi shop vì sự chậm trễ. Đơn [DON_1] có lượt quét cuối là đã tới kho lúc 02:55 ngày 21/11, từ đó chưa có lượt quét mới nên em đang gọi tài xế để kiểm tra ạ.\"}",
+    "vao": 493,
+    "ra": 522,
+    "ms": 2608,
+    "viec": "chạy ngầm"
+   },
    "db9ae3ba4adaa0dd": {
     "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 21:34 ngày 6/11, từ đó chưa có lượt quét mới nên em đang gọi tài xế để kiểm tra giúp shop ạ.\"}",
     "vao": 490,
@@ -5528,6 +6249,13 @@
     "ra": 140,
     "ms": 1299,
     "viec": "đo nhãn"
+   },
+   "dc416294e87610a0": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 01:39 ngày 24/11, từ đó chưa có lượt quét mới nên em đang liên hệ tài xế để kiểm tra giúp shop ạ.\"}",
+    "vao": 489,
+    "ra": 343,
+    "ms": 1979,
+    "viec": "chạy ngầm"
    },
    "dd15312cc3b8e744": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi vì sao đơn nằm kho mãi\"}",
@@ -5571,6 +6299,13 @@
     "ms": 2560,
     "viec": "đo nháp"
    },
+   "df242b73d14f5284": {
+    "chu": "{\"nhan\": \"HU_HONG_MAT\", \"ly_do\": \"Hộp rách, hàng bên trong bị hỏng hoặc thiếu\"}",
+    "vao": 825,
+    "ra": 130,
+    "ms": 1134,
+    "viec": "chạy ngầm"
+   },
    "df568419f6016d14": {
     "chu": "{\"cau\": \"Dạ em xin lỗi shop vì để shop chờ lâu ạ. Đơn [DON_1] đã tới kho Đông lúc 19:54 ngày 21/11/2026, nhưng hiện chưa có lượt quét mới nào sau đó nên em đang gọi tài xế để kiểm tra ạ.\"}",
     "vao": 502,
@@ -5591,6 +6326,20 @@
     "ra": 898,
     "ms": 4682,
     "viec": "đo nháp"
+   },
+   "dfbab49195c1b0da": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 02:07 ngày 24/11, ngày hẹn là 24/11 ạ. Em gửi shop thông tin này để shop nắm tình trạng đơn.\"}",
+    "vao": 497,
+    "ra": 533,
+    "ms": 3033,
+    "viec": "chạy ngầm"
+   },
+   "dff3743ecf53c2f7": {
+    "chu": "{\"cau\": \"Dạ em xin lỗi shop vì sự bất tiện. Đơn [DON_1] có lượt quét cuối là đã tới kho lúc 23:51 ngày 23/11, từ đó chưa có lượt quét mới nên em đang gọi tài xế.\"}",
+    "vao": 502,
+    "ra": 502,
+    "ms": 2474,
+    "viec": "chạy ngầm"
    },
    "dff8d03ff03766a9": {
     "chu": "{\"nhan\": \"COD\", \"ly_do\": \"Hỏi vì sao tiền về tuần này ít\"}",
@@ -5781,12 +6530,33 @@
     "ms": 1535,
     "viec": "đo nhãn"
    },
+   "e5c0eefcb793076c": {
+    "chu": "{\"cau\": \"Dạ, em kiểm tra đơn [DON_1] thì lượt quét cuối là đã tới kho lúc 04:12 ngày 22/11, từ đó chưa có lượt quét mới nên em đang gọi tài xế ạ.\"}",
+    "vao": 489,
+    "ra": 591,
+    "ms": 2907,
+    "viec": "chạy ngầm"
+   },
    "e5d6648d04d84d38": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi vì sao đơn nằm kho lâu\"}",
     "vao": 618,
     "ra": 138,
     "ms": 1391,
     "viec": "đo nhãn"
+   },
+   "e65b27a9e367cc72": {
+    "chu": "{\"cau\": \"Dạ, hệ thống ghi nhận đơn [DON_1] đã giao lúc 10:45 ngày 26/11 ạ. Nhờ shop hỏi lại người nhận giúp em, nếu shop vẫn chưa nhận được thì báo em để em kiểm tra ngay ạ.\"}",
+    "vao": 494,
+    "ra": 470,
+    "ms": 2408,
+    "viec": "chạy ngầm"
+   },
+   "e684c97d02994951": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] của shop hiện đã tới kho lúc 00:58 ngày 26/11, ngày hẹn giao là 27/11 ạ. Em cảm ơn shop đã kiên nhẫn chờ ạ.\"}",
+    "vao": 491,
+    "ra": 97,
+    "ms": 945,
+    "viec": "chạy ngầm"
    },
    "e6b94a6724c512e7": {
     "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Lời xác nhận ngắn, không có yêu cầu\"}",
@@ -5809,12 +6579,26 @@
     "ms": 1231,
     "viec": "đo nhãn"
    },
+   "e7b6ad3caec950ed": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét mới nhất là đã tới kho lúc 05:31 ngày 28/11 và ngày hẹn giao là 29/11 ạ. Hiện em chưa có thông tin giờ giao cụ thể trong hôm nay, anh chị theo dõi thêm giúp em nhé.\"}",
+    "vao": 490,
+    "ra": 523,
+    "ms": 2744,
+    "viec": "chạy ngầm"
+   },
    "e7b6dca6e0dead79": {
     "chu": "{\"cau\": \"Dạ shop, đơn [DON_1] có lượt quét cuối là đã lấy hàng lúc 15:15 ngày 2/11 và từ đó chưa có lượt quét mới, em đang gọi tài xế ạ. Em xin lỗi vì sự bất tiện này.\"}",
     "vao": 498,
     "ra": 524,
     "ms": 3010,
     "viec": "đo nháp"
+   },
+   "e7ee7a2b3739e4d3": {
+    "chu": "{\"cau\": \"Dạ, hệ thống ghi đơn [DON_1] đã giao lúc 11:27 ngày 25/11, shop giúp em hỏi lại người nhận nhé. Nếu shop vẫn chưa nhận được hàng thì báo em để em kiểm tra thêm ạ.\"}",
+    "vao": 523,
+    "ra": 385,
+    "ms": 2224,
+    "viec": "chạy ngầm"
    },
    "e850c803a4f43491": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi tình trạng và vị trí đơn hàng\"}",
@@ -5836,6 +6620,20 @@
     "ra": 592,
     "ms": 3001,
     "viec": "đo nháp"
+   },
+   "e917abfc79279938": {
+    "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Đơn báo đã giao nhưng khách chưa nhận, hỏi vị trí đơn\"}",
+    "vao": 841,
+    "ra": 376,
+    "ms": 2426,
+    "viec": "chạy ngầm"
+   },
+   "e9a39d618496d109": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] của shop có lượt quét cuối là đã tới kho lúc 01:07 ngày 24/11, từ đó chưa có lượt quét mới nên em đang gọi tài xế ạ.\"}",
+    "vao": 494,
+    "ra": 552,
+    "ms": 2749,
+    "viec": "chạy ngầm"
    },
    "ea346062533c5b59": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Đơn đứng yên một chỗ hai ngày, hỏi vị trí và tiến độ\"}",
@@ -5942,6 +6740,13 @@
     "ms": 866,
     "viec": "đo nhãn"
    },
+   "ee5878d6e4622be8": {
+    "chu": "{\"cau\": \"Dạ đơn [DON_1] có lượt quét cuối là đã tới kho lúc 17:27 ngày 24/11, từ đó đến nay chưa có lượt quét mới nên em đang liên hệ tài xế để kiểm tra giúp shop ạ.\"}",
+    "vao": 485,
+    "ra": 457,
+    "ms": 2526,
+    "viec": "chạy ngầm"
+   },
    "ee9795941178f012": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"hỏi có người nhận ở đó không\"}",
     "vao": 619,
@@ -6018,6 +6823,13 @@
     "ra": 780,
     "ms": 3748,
     "viec": "đo nháp"
+   },
+   "f10762c0e4d8b990": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 21:31 ngày 25/11 và từ đó chưa có lượt quét mới, em đang liên hệ tài xế để kiểm tra. Anh chị vui lòng chờ em thêm chút thời gian, em sẽ cập nhật cho shop khi có thông tin.\"}",
+    "vao": 500,
+    "ra": 649,
+    "ms": 3407,
+    "viec": "chạy ngầm"
    },
    "f174798005a94d4e": {
     "chu": "{\"cau\": \"Dạ em chào shop, đơn [DON_1] có ngày hẹn 2026-11-03 nhưng lượt quét cuối cùng là đã tới kho lúc 2026-11-02 23:36, hiện chưa có lượt quét mới ạ. Em đang liên hệ tài xế để kiểm tra và cập nhật cho shop sớm nhất.\"}",
@@ -6110,6 +6922,13 @@
     "ms": 1999,
     "viec": "đo nhãn"
    },
+   "f3d7a5bb44d6f99c": {
+    "chu": "{\"cau\": \"Dạ, lượt quét mới nhất của đơn [DON_1] ghi nhận đơn đã tới kho lúc 17:00 ngày 26/11, ngày hẹn giao là 27/11 ạ. Em cảm ơn shop đã theo dõi đơn ạ.\"}",
+    "vao": 487,
+    "ra": 595,
+    "ms": 3481,
+    "viec": "chạy ngầm"
+   },
    "f3e06d1370331712": {
     "chu": "{\"diem\": 6}",
     "vao": 230,
@@ -6166,6 +6985,13 @@
     "ms": 1802,
     "viec": "đo nhãn"
    },
+   "f5eabe4d77bde645": {
+    "chu": "{\"cau\": \"Dạ, hệ thống ghi nhận đơn [DON_1] đã giao lúc 18:03 ngày 24/11 ạ. Nhờ shop hỏi lại người nhận giúp em, nếu chưa nhận được thì báo em để em kiểm tra nhé.\"}",
+    "vao": 511,
+    "ra": 610,
+    "ms": 3073,
+    "viec": "chạy ngầm"
+   },
    "f6288b717185bc62": {
     "chu": "{\"nhan\": \"HU_HONG_MAT\", \"ly_do\": \"Hộp rách, hàng bên trong bị thiếu một nửa\"}",
     "vao": 827,
@@ -6173,12 +6999,33 @@
     "ms": 1121,
     "viec": "đo nhãn"
    },
+   "f65da6d926a11dac": {
+    "chu": "{\"cau\": \"Dạ shop, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 23:24 ngày 24/11 và từ đó chưa có lượt quét mới, nên em đang gọi tài xế.\"}",
+    "vao": 503,
+    "ra": 589,
+    "ms": 2988,
+    "viec": "chạy ngầm"
+   },
+   "f6dbcadb6f1df570": {
+    "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Xin hoá đơn tháng 10\"}",
+    "vao": 830,
+    "ra": 97,
+    "ms": 890,
+    "viec": "chạy ngầm"
+   },
    "f6ecf43fd0a8907d": {
     "chu": "{\"diem\": 6}",
     "vao": 231,
     "ra": 286,
     "ms": 2184,
     "viec": "chấm"
+   },
+   "f6f4fdee712ed8e6": {
+    "chu": "{\"cau\": \"Dạ, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 22:03 ngày 24/11 và chưa có lượt quét mới sau đó, nên em đang gọi tài xế để kiểm tra với shop. Em sẽ cập nhật cho anh chị ngay khi có thông tin từ tài xế ạ.\"}",
+    "vao": 489,
+    "ra": 591,
+    "ms": 3019,
+    "viec": "chạy ngầm"
    },
    "f75b47de2b295b88": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi đơn chưa giao dù hẹn hôm qua\"}",
@@ -6257,6 +7104,13 @@
     "ms": 1050,
     "viec": "đo nhãn"
    },
+   "fa9ea3ff89158d65": {
+    "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Phản ánh thái độ thô lỗ của tài xế\"}",
+    "vao": 846,
+    "ra": 213,
+    "ms": 1487,
+    "viec": "chạy ngầm"
+   },
    "facc49fe28e41ec2": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Giục giao gấp đơn DON_1\"}",
     "vao": 627,
@@ -6284,6 +7138,34 @@
     "ra": 1039,
     "ms": 5455,
     "viec": "nháp"
+   },
+   "fd65befa870fa9b6": {
+    "chu": "{\"cau\": \"Dạ shop, đơn [DON_1] có lượt quét cuối là đã tới kho lúc 19:54 ngày 21/11, từ đó chưa có lượt quét mới nên em đang gọi tài xế ạ.\"}",
+    "vao": 485,
+    "ra": 417,
+    "ms": 2568,
+    "viec": "chạy ngầm"
+   },
+   "fd74b54e2b7f6883": {
+    "chu": "{\"cau\": \"Dạ, lượt quét cuối của đơn [DON_1] là đã tới kho lúc 14:44 ngày 23/11 và từ đó chưa có lượt quét mới. Em đang liên hệ tài xế để kiểm tra giúp shop ạ.\"}",
+    "vao": 502,
+    "ra": 594,
+    "ms": 2830,
+    "viec": "chạy ngầm"
+   },
+   "fd94ab51ae444582": {
+    "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Khách trách việc hẹn giao nhiều lần mà chưa tới\"}",
+    "vao": 835,
+    "ra": 255,
+    "ms": 1661,
+    "viec": "chạy ngầm"
+   },
+   "fee0370088a2de84": {
+    "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Phàn nàn thái độ tài xế\"}",
+    "vao": 836,
+    "ra": 188,
+    "ms": 1418,
+    "viec": "chạy ngầm"
    },
    "ff401c0dd95a2105": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi hàng đang ở đâu\"}",

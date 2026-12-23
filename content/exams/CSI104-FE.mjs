@@ -272,7 +272,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><b>Microprogramming</b> implements each complex machine instruction as a sequence of simple micro-operations controlled by microcode, rather than hard-wired control logic.</div><div class=\"ml-vi\"><b>Vi lập trình</b> hiện thực mỗi lệnh máy phức tạp thành một chuỗi vi thao tác đơn giản do vi mã điều khiển, thay vì dùng logic điều khiển nối cứng.</div>"
+          "explanation": "<div class=\"ml-en\"><b>Microprogramming</b> implements each complex machine instruction as a sequence of simple micro-operations controlled by microcode, rather than hard-wired control logic.<p>Paper D15, question 12 marks \"Microoperations\" for the same question. No sure source backs this answer yet.</p></div><div class=\"ml-vi\"><b>Vi lập trình</b> hiện thực mỗi lệnh máy phức tạp thành một chuỗi vi thao tác đơn giản do vi mã điều khiển, thay vì dùng logic điều khiển nối cứng.<p>Đề D15, câu 12 chấm \"Microoperations\" cho cùng câu này. Đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -2007,7 +2007,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><b>Microprogramming</b> implements each complex machine instruction as a sequence of simple micro-operations controlled by microcode.</div><div class=\"ml-vi\"><b>Vi lập trình</b> hiện thực mỗi lệnh máy phức tạp thành một chuỗi vi thao tác đơn giản do vi mã điều khiển.</div>"
+          "explanation": "<div class=\"ml-en\"><b>Microprogramming</b> implements each complex machine instruction as a sequence of simple micro-operations controlled by microcode.<p>Paper D15, question 12 marks \"Microoperations\" for the same question. No sure source backs this answer yet.</p></div><div class=\"ml-vi\"><b>Vi lập trình</b> hiện thực mỗi lệnh máy phức tạp thành một chuỗi vi thao tác đơn giản do vi mã điều khiển.<p>Đề D15, câu 12 chấm \"Microoperations\" cho cùng câu này. Đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

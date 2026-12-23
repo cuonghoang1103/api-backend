@@ -189,26 +189,26 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>In a collision-free reservation system that has a large number of light-traffic stations, and the delay-bandwidth product is larger than 1. Which of following MAC protocol is a good fit for stations to</p></div><div class=\"ml-vi\"><p>Trong một hệ thống đặt chỗ không xung đột (collision-free reservation) có nhiều trạm với lưu lượng thấp, và tích trễ-băng thông lớn hơn 1. Giao thức MAC nào phù hợp để các trạm</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In a collision-free reservation system that has a large number of light-traffic stations, and the delay-bandwidth product is larger than 1. Which of following MAC protocol is a good fit for stations to reserve mini-slots?</p></div><div class=\"ml-vi\"><p>Trong một hệ thống đặt chỗ không xung đột có rất nhiều trạm lưu lượng thấp, và tích [trễ - băng thông] lớn hơn 1. Giao thức MAC nào sau đây phù hợp để các trạm đặt chỗ [kênh truyền]?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE5/q8.png",
           "options": [
             {
-              "text": "reserve mini-slots?|||đặt chỗ bằng mini-slot?"
-            },
-            {
-              "text": "persistent CSMA|||CSMA kiên trì (persistent CSMA)"
+              "text": "1-persistent CSMA|||CSMA 1-persistent"
             },
             {
               "text": "Slotted ALOHA|||Slotted ALOHA"
             },
             {
               "text": "CSMA/CD|||CSMA/CD"
+            },
+            {
+              "text": "None of the others|||Không đáp án nào ở trên"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>With many light-traffic stations and a delay-bandwidth product above 1, carrier-sensing schemes (CSMA, CSMA/CD) degrade, so a reservation scheme using short mini-slots to book the channel is the good fit.</p></div><div class=\"ml-vi\"><p>Với nhiều trạm lưu lượng thấp và tích trễ-băng thông lớn hơn 1, các cơ chế cảm nhận sóng mang (CSMA, CSMA/CD) hoạt động kém, nên cơ chế đặt chỗ dùng mini-slot ngắn để giữ kênh là phù hợp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>When the delay-bandwidth product is larger than 1, a station cannot hear the others in time, so carrier sensing (CSMA, CSMA/CD) does not help. Slotted ALOHA is the usual choice for booking the short mini-slots when there are many light-traffic stations.</p><p>The original picture prints the last words of the question as option A.</p></div><div class=\"ml-vi\"><p>Khi tích trễ-băng thông lớn hơn 1, trạm không kịp nghe thấy trạm khác nên cảm nhận sóng mang (CSMA, CSMA/CD) không giúp gì. Slotted ALOHA là lựa chọn thường dùng để giành các mini-slot ngắn khi có nhiều trạm lưu lượng thấp.</p><p>Ảnh đề gốc in nhầm mấy chữ cuối của câu hỏi thành phương án A.</p></div>"
         },
         {
           "kind": "MCQ",

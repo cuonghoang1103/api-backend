@@ -38,6 +38,7 @@ import { timMon } from '../services/exam/moPhong.service.js';
 import { ghiTuThuoc, tuCuaMon, tuThuoc } from '../services/exam/tuKhoa.js';
 import { dichPhong, kiemPhong, layPhong, nopPhong, themBanChu } from '../services/exam/phong.service.js';
 import { diemDat, hocKyDe, loaiDe, nhanDe } from '../services/exam/loaiDe.js';
+import { themTraiDapAn } from '../services/exam/traiDapAn.js';
 
 const router = Router();
 const zipUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 30 * 1024 * 1024 } });
@@ -248,7 +249,7 @@ router.get('/practice/by-section/:sectionId', authenticate, async (req, res: Res
       select: {
         id: true, examId: true, points: true, prompt: true, imageUrl: true,
         options: true, correctIndexes: true, explanation: true,
-        exam: { select: { kind: true } },
+        exam: { select: { kind: true, courseId: true } },
       },
       orderBy: [{ examId: 'asc' }, { sortOrder: 'asc' }],
     });
@@ -277,6 +278,7 @@ router.get('/practice/by-section/:sectionId', authenticate, async (req, res: Res
       for (let i = data.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [data[i], data[j]] = [data[j], data[i]]; }
     }
     if (limit > 0) data = data.slice(0, limit);
+    data = await themTraiDapAn(qs[0]?.exam?.courseId, req.userId!, data);
 
     res.json({ success: true, data, ...(biKhoa && dangThi ? { dangThi: { soCau: biKhoa, duong: `/exam/phong/${dangThi.attemptId}` } } : {}) } as ApiResponse);
   } catch (e) { next(e); }

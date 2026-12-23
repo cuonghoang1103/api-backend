@@ -8,9 +8,17 @@
  *   K.vet(id)                                                bảng vết chạy do Python tính
  */
 import fs from 'node:fs';
-import { lamHai, bg, two } from './_fde-chung.mjs';
+import { lamHai, bg } from './_fde-chung.mjs';
 import * as G from './_ts-chung.mjs';
 export * from './_fde-chung.mjs';
+/** Hai cột; cột nào có dòng mã dài hơn thì rộng hơn, để mã không bị cắt ở mép (đo bằng số chữ của dòng dài nhất). */
+const dai = (h) => Math.max(0, ...[...h.matchAll(/<pre[^>]*>([\s\S]*?)<\/pre>/g)].flatMap((m) => m[1].replace(/<span class="ln[^>]*>|<br>|<\/div>/g, '\n').replace(/<[^>]*>/g, '').replace(/&#?\w+;/g, '#').split('\n').map((x) => x.length)));
+export const two = (a, b, ti = '') => {
+  const x = dai(a), y = dai(b); if (Math.max(x, y) <= 57 || ti) return `<div class="hai ${ti}">${a}${b}</div>`;
+  const k = Math.min(0.66, Math.max(0.34, (x || 45) / ((x || 45) + (y || 45))));
+  const nho = x + y > 114 ? `zoom:${Math.max(0.88, 114 / (x + y)).toFixed(3)};` : '';
+  return `<div class="hai" style="${nho}grid-template-columns:${k.toFixed(3)}fr ${(1 - k).toFixed(3)}fr">${a}${b}</div>`;
+};
 
 process.env.PY_CHAY = '1';                       // để _chung.mjs gom nguồn của mọi khối vào VIEC
 const GOC = new URL('../../content/courses/python/', import.meta.url);
@@ -34,11 +42,11 @@ export const lamPy = ({ so, chuong }, noiDung) => lamHai(MD, { so, chuong: CH[ch
   const n = en ? 0 : 1;
   const K = {
     nguon: (id, tep) => { const { v } = lay(id), o = v.viec[n]; const ten = tep ?? Object.keys(o.tep ?? {})[0]; return { ten, src: o.src ?? o.tep[ten] }; },
-    ma: (id, { tep, dong, hl, sm, nhan = true } = {}) => { const { ten, src } = K.nguon(id, tep); return `<div style="display:flex;flex-direction:column;gap:16px;min-width:0">${nhan && ten ? tepNhan(ten) : ''}${G.sql(cat(src, dong).replace(/\n{3,}/g, '\n\n'), { lang: LANG[(ten ?? 'x.py').split('.').pop()] ?? 'plaintext', sm, hl })}</div>`; },
+    ma: (id, { tep, dong, hl, sm, nhan = true } = {}) => { const { ten, src } = K.nguon(id, tep); return `<div style="display:flex;flex-direction:column;gap:16px;min-width:0">${nhan && ten ? tepNhan(ten) : ''}${G.sql(cat(src, dong).replace(/\n{3,}/g, '\n\n').split('\n').map((x) => (x.length > 58 ? x.replace(/(\S) {3,}#/, '$1  #') : x)).join('\n'), { lang: LANG[(ten ?? 'x.py').split('.').pop()] ?? 'plaintext', sm, hl })}</div>`; },
     tho: (src, ten) => `<div style="display:flex;flex-direction:column;gap:16px">${tepNhan(ten)}${G.sql(src, { lang: 'plaintext' })}</div>`,
     out: (id, { dong, hl, sm = true, title = 'terminal — Python 3.15.3', wrap = 98 } = {}) => G.tc(cat(lay(id).ra[n], dong), { title, sm, hl, wrap }),
     chay: (id, o = {}) => { const a = K.ma(id, { tep: o.tep, dong: o.dong, hl: o.hl, sm: o.sm ?? !o.doc }), b = K.out(id, { dong: o.dongOut, hl: o.hlOut, wrap: o.wrap ?? (o.doc ? 98 : 52) }); return o.doc ? a + b : two(a, b); },
-    vet: (id, { hl = [], fs: co = 19, dong } = {}) => { const ca = JSON.parse(lay(id).ra[n]).buoc, b = dong ? ca.slice(dong[0] - 1, dong[1]) : ca; return bg([t('Step', 'Bước'), t('Line just run', 'Dòng vừa chạy'), t('Names now', 'Các tên lúc này')], b.map((x, i) => [i + 1, `<code>${G.esc(x.ma)}</code>`, Object.entries(x.bien).map(([k, v]) => `<code>${G.esc(k)} → ${G.esc(v)}</code>`).join('<br>')]), { hl, fs: co }); },
+    vet: (id, { hl = [], fs: co = 19, dong, ngang = false } = {}) => { const ca = JSON.parse(lay(id).ra[n]).buoc, b = dong ? ca.slice(dong[0] - 1, dong[1]) : ca; return bg([t('Step', 'Bước'), t('Line just run', 'Dòng vừa chạy'), t('Names now', 'Các tên lúc này')], b.map((x, i) => [i + 1, `<code>${G.esc(x.ma)}</code>`, Object.entries(x.bien).map(([k, v]) => `<code>${G.esc(k)} → ${G.esc(v)}</code>`).join(ngang ? ' &nbsp; ' : '<br>')]), { hl, fs: co }); },
   };
   return noiDung(t, en, K);
 });

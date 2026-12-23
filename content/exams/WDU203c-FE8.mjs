@@ -163,7 +163,8 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Uncertain reconstruction: all four options resemble standard wireframe-feedback questions from UX coursework. Best guess is D, reasoning that adequate navigation is better validated with an interactive prototype than a static wireframe, but this is not verified against the original source material.</p></div><div class=\"ml-vi\"><p>Không chắc chắn: cả bốn lựa chọn đều giống các câu hỏi phản hồi wireframe tiêu chuẩn trong tài liệu UX. Suy đoán tốt nhất là D, vì khả năng điều hướng đầy đủ thường cần một prototype tương tác để kiểm chứng hơn là một wireframe tĩnh, nhưng chưa xác minh được với tài liệu gốc.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Uncertain reconstruction: all four options resemble standard wireframe-feedback questions from UX coursework. Best guess is D, reasoning that adequate navigation is better validated with an interactive prototype than a static wireframe, but this is not verified against the original source material.</p></div><div class=\"ml-vi\"><p>Không chắc chắn: cả bốn lựa chọn đều giống các câu hỏi phản hồi wireframe tiêu chuẩn trong tài liệu UX. Suy đoán tốt nhất là D, vì khả năng điều hướng đầy đủ thường cần một prototype tương tác để kiểm chứng hơn là một wireframe tĩnh, nhưng chưa xác minh được với tài liệu gốc.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

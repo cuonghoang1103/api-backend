@@ -477,7 +477,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2083,
-          "prompt": "<div class=\"ml-en\"><p>A basketball player is asked to shoot free throws in sets of 4 free throws. The probability distribution for the number of made free throws is given below. Determine the standard deviation of this probability distribution.<br/>$X$: 0, 1, 2, 3, 4<br/>$P(X)$: 0.02, 0.07, 0.22, 0.14, 0.55</p></div><div class=\"ml-vi\"><p>Một cầu thủ bóng rổ được yêu cầu ném phạt theo từng loạt 4 quả. Phân phối xác suất của số quả ném phạt thành công được cho dưới đây. Xác định độ lệch chuẩn của phân phối xác suất này.<br/>$X$: 0, 1, 2, 3, 4<br/>$P(X)$: 0,02; 0,07; 0,22; 0,14; 0,55</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>A basketball player is asked to shoot free throws in sets of four. The player shoots 100 sets of 4 free throws. The probability distribution for making a particular number of free throws is given below. Determine the standard deviation for this discrete probability distribution.<br/><br/>$X$: 0, 1, 2, 3, 4<br/>$P(X)$: 0.02, 0.07, 0.22, 0.27, 0.42</p></div><div class=\"ml-vi\"><p>Một cầu thủ bóng rổ ném phạt theo từng lượt 4 quả. Anh ta thực hiện 100 lượt, mỗi lượt 4 quả ném phạt. Phân phối xác suất cho số quả ném trúng được cho dưới đây. Hãy xác định <strong>độ lệch chuẩn</strong> của phân phối xác suất rời rạc này.<br/><br/>$X$: 0, 1, 2, 3, 4<br/>$P(X)$: 0.02, 0.07, 0.22, 0.27, 0.42</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAS291/D17/q19.png",
           "options": [
             {
@@ -497,10 +497,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>$\\mu=E(X)=0(0.02)+1(0.07)+2(0.22)+3(0.14)+4(0.55)=3.13$. $E(X^{2})=0+1(0.07)+4(0.22)+9(0.14)+16(0.55)=11.01$. $\\sigma^{2}=11.01-3.13^{2}=11.01-9.7969=1.2131$, so $\\sigma=\\sqrt{1.2131}=1.10$. Note that 1.21 is the VARIANCE — the classic distractor for a standard-deviation question.<br/>&lt;em&gt;Transcription note: the two right-hand columns of the source table ($X=3$ and $X=4$) were cut off by the exam window. They are reconstructed as 0.14 and 0.55 because those are the only values that make the probabilities sum to 1 while reproducing BOTH offered numbers exactly to two decimals ($\\sigma=1.10$, $\\sigma^{2}=1.21$).&lt;/em&gt;</p></div><div class=\"ml-vi\"><p>$\\mu=E(X)=0(0{,}02)+1(0{,}07)+2(0{,}22)+3(0{,}14)+4(0{,}55)=3{,}13$. $E(X^{2})=0+1(0{,}07)+4(0{,}22)+9(0{,}14)+16(0{,}55)=11{,}01$. $\\sigma^{2}=11{,}01-3{,}13^{2}=11{,}01-9{,}7969=1{,}2131$, nên $\\sigma=\\sqrt{1{,}2131}=1{,}10$. Chú ý 1,21 chính là PHƯƠNG SAI — bẫy kinh điển của câu hỏi về độ lệch chuẩn.<br/>&lt;em&gt;Ghi chú khi chép đề: hai cột bên phải của bảng gốc ($X=3$ và $X=4$) bị cửa sổ thi cắt mất. Chúng được khôi phục là 0,14 và 0,55 vì đó là bộ giá trị duy nhất vừa làm tổng xác suất bằng 1 vừa tái tạo CHÍNH XÁC tới hai chữ số thập phân cả hai con số có trong đáp án ($\\sigma=1{,}10$; $\\sigma^{2}=1{,}21$).&lt;/em&gt;</p></div>",
-          "an": true
+          "explanation": "<div class=\"ml-en\"><p>First the mean:<br/>$$\\mu = 0(0.02)+1(0.07)+2(0.22)+3(0.27)+4(0.42) = 0.07+0.44+0.81+1.68 = 3.00$$<br/>Then $E[X^2] = 0 + 1(0.07)+4(0.22)+9(0.27)+16(0.42) = 0.07+0.88+2.43+6.72 = 10.10$.<br/>$$\\sigma^2 = E[X^2]-\\mu^2 = 10.10 - 9.00 = 1.10 \\quad\\Rightarrow\\quad \\sigma = \\sqrt{1.10} \\approx 1.05$$<br/>1.10 is the <strong>variance</strong>, a classic trap.</p><p>The picture of this question is cut off. The missing text comes from paper D12, question 15, which is the same question.</p></div><div class=\"ml-vi\"><p>Trước hết tính kỳ vọng:<br/>$$\\mu = 0(0.02)+1(0.07)+2(0.22)+3(0.27)+4(0.42) = 0.07+0.44+0.81+1.68 = 3.00$$<br/>Tiếp theo $E[X^2] = 0 + 1(0.07)+4(0.22)+9(0.27)+16(0.42) = 0.07+0.88+2.43+6.72 = 10.10$.<br/>$$\\sigma^2 = E[X^2]-\\mu^2 = 10.10 - 9.00 = 1.10 \\quad\\Rightarrow\\quad \\sigma = \\sqrt{1.10} \\approx 1.05$$<br/>1.10 là <strong>phương sai</strong> — cái bẫy kinh điển.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D12, câu 15, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -88,7 +88,8 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>DATA ISSUE: the source screenshot q3.png is byte-for-byte identical to q2.png — a duplicate-capture artifact in the original scrape, not a distinct question. The real question 3 of this 60-question exam was never captured and its actual content is unknown. This entry mirrors q2 only to keep the file&#39;s 1..60 numbering complete; treat it as missing/unverified data for position 3, not as a confirmed transcription.</p></div><div class=\"ml-vi\"><p>VẤN ĐỀ DỮ LIỆU: ảnh chụp nguồn q3.png giống hệt từng byte với q2.png — đây là lỗi chụp trùng (duplicate-capture) trong lần thu thập gốc, không phải một câu hỏi riêng biệt. Câu hỏi 3 thật sự của đề 60 câu này chưa từng được chụp lại và nội dung thật của nó không xác định được. Mục này chỉ lặp lại nội dung của q2 để giữ số thứ tự 1..60 liền mạch; hãy xem đây là dữ liệu thiếu/chưa xác minh cho vị trí số 3, không phải bản chép chính xác.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>DATA ISSUE: the source screenshot q3.png is byte-for-byte identical to q2.png — a duplicate-capture artifact in the original scrape, not a distinct question. The real question 3 of this 60-question exam was never captured and its actual content is unknown. This entry mirrors q2 only to keep the file&#39;s 1..60 numbering complete; treat it as missing/unverified data for position 3, not as a confirmed transcription.</p></div><div class=\"ml-vi\"><p>VẤN ĐỀ DỮ LIỆU: ảnh chụp nguồn q3.png giống hệt từng byte với q2.png — đây là lỗi chụp trùng (duplicate-capture) trong lần thu thập gốc, không phải một câu hỏi riêng biệt. Câu hỏi 3 thật sự của đề 60 câu này chưa từng được chụp lại và nội dung thật của nó không xác định được. Mục này chỉ lặp lại nội dung của q2 để giữ số thứ tự 1..60 liền mạch; hãy xem đây là dữ liệu thiếu/chưa xác minh cho vị trí số 3, không phải bản chép chính xác.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -280,7 +281,8 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>DATA ISSUE: the source screenshot q11.png is byte-for-byte identical to q10.png — a duplicate-capture artifact in the original scrape, not a distinct question. The real question 11 of this 60-question exam was never captured and its actual content is unknown. This entry mirrors q10 only to keep the file&#39;s 1..60 numbering complete; treat it as missing/unverified data for position 11, not as a confirmed transcription.</p></div><div class=\"ml-vi\"><p>VẤN ĐỀ DỮ LIỆU: ảnh chụp nguồn q11.png giống hệt từng byte với q10.png — đây là lỗi chụp trùng trong lần thu thập gốc, không phải một câu hỏi riêng biệt. Câu hỏi 11 thật sự của đề 60 câu này chưa từng được chụp lại và nội dung thật của nó không xác định được. Mục này chỉ lặp lại nội dung của q10 để giữ số thứ tự liền mạch; hãy xem đây là dữ liệu thiếu/chưa xác minh cho vị trí số 11.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>DATA ISSUE: the source screenshot q11.png is byte-for-byte identical to q10.png — a duplicate-capture artifact in the original scrape, not a distinct question. The real question 11 of this 60-question exam was never captured and its actual content is unknown. This entry mirrors q10 only to keep the file&#39;s 1..60 numbering complete; treat it as missing/unverified data for position 11, not as a confirmed transcription.</p></div><div class=\"ml-vi\"><p>VẤN ĐỀ DỮ LIỆU: ảnh chụp nguồn q11.png giống hệt từng byte với q10.png — đây là lỗi chụp trùng trong lần thu thập gốc, không phải một câu hỏi riêng biệt. Câu hỏi 11 thật sự của đề 60 câu này chưa từng được chụp lại và nội dung thật của nó không xác định được. Mục này chỉ lặp lại nội dung của q10 để giữ số thứ tự liền mạch; hãy xem đây là dữ liệu thiếu/chưa xác minh cho vị trí số 11.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -880,7 +882,8 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>DATA ISSUE: the source screenshot q36.png is byte-for-byte identical to q35.png — a duplicate-capture artifact in the original scrape, not a distinct question. The real question 36 of this 60-question exam was never captured and its actual content is unknown. This entry mirrors q35 only to keep the file&#39;s 1..60 numbering complete; treat it as missing/unverified data for position 36.</p></div><div class=\"ml-vi\"><p>VẤN ĐỀ DỮ LIỆU: ảnh chụp nguồn q36.png giống hệt từng byte với q35.png — đây là lỗi chụp trùng trong lần thu thập gốc, không phải một câu hỏi riêng biệt. Câu hỏi 36 thật sự của đề 60 câu này chưa từng được chụp lại và nội dung thật của nó không xác định được. Mục này chỉ lặp lại nội dung của q35 để giữ số thứ tự liền mạch; hãy xem đây là dữ liệu thiếu/chưa xác minh cho vị trí số 36.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>DATA ISSUE: the source screenshot q36.png is byte-for-byte identical to q35.png — a duplicate-capture artifact in the original scrape, not a distinct question. The real question 36 of this 60-question exam was never captured and its actual content is unknown. This entry mirrors q35 only to keep the file&#39;s 1..60 numbering complete; treat it as missing/unverified data for position 36.</p></div><div class=\"ml-vi\"><p>VẤN ĐỀ DỮ LIỆU: ảnh chụp nguồn q36.png giống hệt từng byte với q35.png — đây là lỗi chụp trùng trong lần thu thập gốc, không phải một câu hỏi riêng biệt. Câu hỏi 36 thật sự của đề 60 câu này chưa từng được chụp lại và nội dung thật của nó không xác định được. Mục này chỉ lặp lại nội dung của q35 để giữ số thứ tự liền mạch; hãy xem đây là dữ liệu thiếu/chưa xác minh cho vị trí số 36.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -1120,7 +1123,8 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>DATA ISSUE: the source screenshot q46.png is byte-for-byte identical to q45.png — a duplicate-capture artifact in the original scrape, not a distinct question. The real question 46 of this 60-question exam was never captured and its actual content is unknown. This entry mirrors q45 only to keep the file&#39;s 1..60 numbering complete; treat it as missing/unverified data for position 46.</p></div><div class=\"ml-vi\"><p>VẤN ĐỀ DỮ LIỆU: ảnh chụp nguồn q46.png giống hệt từng byte với q45.png — đây là lỗi chụp trùng trong lần thu thập gốc, không phải một câu hỏi riêng biệt. Câu hỏi 46 thật sự của đề 60 câu này chưa từng được chụp lại và nội dung thật của nó không xác định được. Mục này chỉ lặp lại nội dung của q45 để giữ số thứ tự liền mạch; hãy xem đây là dữ liệu thiếu/chưa xác minh cho vị trí số 46.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>DATA ISSUE: the source screenshot q46.png is byte-for-byte identical to q45.png — a duplicate-capture artifact in the original scrape, not a distinct question. The real question 46 of this 60-question exam was never captured and its actual content is unknown. This entry mirrors q45 only to keep the file&#39;s 1..60 numbering complete; treat it as missing/unverified data for position 46.</p></div><div class=\"ml-vi\"><p>VẤN ĐỀ DỮ LIỆU: ảnh chụp nguồn q46.png giống hệt từng byte với q45.png — đây là lỗi chụp trùng trong lần thu thập gốc, không phải một câu hỏi riêng biệt. Câu hỏi 46 thật sự của đề 60 câu này chưa từng được chụp lại và nội dung thật của nó không xác định được. Mục này chỉ lặp lại nội dung của q45 để giữ số thứ tự liền mạch; hãy xem đây là dữ liệu thiếu/chưa xác minh cho vị trí số 46.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

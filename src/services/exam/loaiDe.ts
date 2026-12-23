@@ -56,7 +56,7 @@ const COSO: Record<string, [string, string]> = {
 const TEN_KY_NANG: Record<KyNang, [string, string]> = { NGHE: ['Listening', 'phần Nghe'], NOI: ['Speaking', 'phần Nói'], DOC: ['Reading', 'phần Đọc'], VIET: ['Writing', 'phần Viết'] };
 
 /** Số thứ tự đề: số của trường (NO3) trước, rồi số ghi trong tên ("Đề 14", "Đề số 7", "Đề 7a"), rồi số trong mã. */
-function soDe(e: DeTho): string | null {
+export function soDe(e: DeTho): string | null {
   const code = String(e.code || '').toUpperCase();
   const t = String(e.title || '');
   const m = /(?:^|[-_])NO(\d{1,2})/.exec(code) ?? /Đề(?: thi (?:cuối kỳ|thực hành))?(?: số)? (\d{1,3}[a-zA-Z]?)(?![\da-zA-Z])/.exec(t)

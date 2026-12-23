@@ -1249,7 +1249,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.17,
-          "prompt": "<div class=\"ml-en\"><p>After overthrowing the ruling class, which of the following does the working class&#39;s historical mission NOT continue to carry out (it has already been achieved at the moment of overthrow)?</p></div><div class=\"ml-vi\"><p>Sau khi lật đổ được giai cấp thống trị, sứ mệnh lịch sử của giai cấp công nhân được (không) tiếp tục thực hiện điều gì?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>After overthrowing the ruling class, which of the following does the working class&#39;s historical mission (not) continue to carry out?</p></div><div class=\"ml-vi\"><p>Sau khi lật đổ được giai cấp thống trị, sứ mệnh lịch sử của giai cấp công nhân được (không) tiếp tục thực hiện điều gì?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN131/FE-SU2025FEKTS/q52.png",
           "options": [
             {
@@ -1268,7 +1268,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The question&#39;s original wording is ambiguous (likely a print/exam-bank error). Establishing the new state occurs at the very moment of overthrow (direct result of the revolution), whereas building socialist democracy, exercising mastery, and continuing the liberation struggle are ongoing tasks afterward. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Câu hỏi có cách diễn đạt không rõ ràng trong ảnh gốc (khả năng lỗi in ấn đề thi). Việc thiết lập nhà nước kiểu mới xảy ra ngay tại thời điểm lật đổ giai cấp thống trị (kết quả trực tiếp của cách mạng), trong khi xây dựng dân chủ XHCN, thực hiện quyền làm chủ và tiếp tục đấu tranh giải phóng là những nhiệm vụ còn tiếp diễn sau đó. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The wording of this question is not clear, and papers mark it differently. This paper marks A: the new state is set up right when the ruling class is overthrown, so it is not something that &quot;continues&quot;. Paper 33 asks almost the same question and marks D: the fight to free the working class belongs to the stage before power is taken.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Câu hỏi này viết không rõ, và các đề chấm khác nhau. Đề này chọn A: nhà nước kiểu mới được lập ngay khi lật đổ giai cấp thống trị, nên không phải việc &quot;tiếp tục&quot; làm. Đề số 33 hỏi gần y hệt và chọn D: đấu tranh giải phóng giai cấp công nhân thuộc giai đoạn trước khi giành chính quyền.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

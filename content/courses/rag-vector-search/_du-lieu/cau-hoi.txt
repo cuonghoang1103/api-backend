@@ -1,0 +1,137 @@
+# goc ¦ loai ¦ ngay_hoi ¦ vai ¦ nguon đúng (cách bằng dấu ,) ¦ phải có trong câu trả lời ¦ bằng chứng ¦ câu hỏi   (cột cách bằng dấu ¦)
+# "bằng chứng": câu chép nguyên văn từ đoạn đúng, theo thứ tự nguồn, cách bằng " || "; " && " nối các mẩu phải cùng có mặt (dòng của bảng cần cả tên cột).
+# "phải có": các ý cách bằng ";", " hoặc " giữa các cách viết của một ý, "!" đứng trước chữ KHÔNG được có. So chữ thường.
+# Dòng bắt đầu bằng "~" là cách gõ khác của câu ngay trên. Câu gần giống nhau phải chung số gốc (tao_cau_hoi.py kiểm).
+# ngày hỏi để trống = 2026-12-23. Đáp án là đáp án đúng VÀO NGÀY đó. Câu 73: luật có khoản 4 Điều 136 về hỗ trợ gửi trẻ, trích điều đó mà vẫn nói tài liệu công ty không nhắc tới thì không sai.
+1 ¦ thuong ¦  ¦  ¦ ST26-3 ¦ 5 ngày ¦ Nhân viên kết hôn được nghỉ 5 ngày ¦ Tôi sắp cưới vợ thì được nghỉ mấy ngày?
+~ toi sap cuoi vo thi dc nghi may ngay
+1 ¦ ngay ¦ 2025-10-15 ¦  ¦ ST24-3 ¦ 3 ngày hoặc 03 ngày ¦ Nhân viên kết hôn được nghỉ 3 ngày ¦ Tôi cưới tuần sau thì được nghỉ mấy ngày?
+2 ¦ thuong ¦  ¦  ¦ ST26-3,BLLD-115 ¦ 1 ngày ¦ Con kết hôn được nghỉ 1 ngày || Con đẻ, con nuôi kết hôn: nghỉ 01 ngày ¦ Con gái tôi lấy chồng, tôi có được nghỉ không?
+~ con gai lay chong co dc nghi ko
+3 ¦ thuong ¦  ¦  ¦ ST26-3,BLLD-115 ¦ 3 ngày hoặc 03 ngày ¦ Bố mẹ hai bên, vợ chồng, con mất được nghỉ 3 ngày || của vợ hoặc chồng; vợ hoặc chồng; con đẻ, con nuôi chết: nghỉ 03 ngày ¦ Mẹ vợ tôi mất thì được nghỉ mấy hôm?
+~ me vo mat dc nghi may hom
+4 ¦ thuong ¦  ¦  ¦ BLLD-115 ¦ không hưởng lương hoặc không lương;1 ngày hoặc 01 ngày ¦ nghỉ không hưởng lương 01 ngày và phải thông báo với người sử dụng lao động khi ông nội ¦ Ông nội mất thì tôi có được nghỉ hưởng lương không?
+~ ong noi mat nghi co luong ko
+5 ¦ thuong ¦  ¦  ¦ ST26-2 ¦ 14 ¦ được 14 ngày phép ¦ Mỗi năm tôi có bao nhiêu ngày phép?
+~ 1 nam co bao nhieu ngay phep
+5 ¦ ngay ¦ 2025-06-02 ¦  ¦ ST24-2 ¦ 12 ¦ được 12 ngày phép ¦ Một năm được nghỉ phép bao nhiêu ngày?
+6 ¦ thuong ¦  ¦  ¦ BLLD-114 ¦ 5 năm ¦ Cứ đủ 05 năm làm việc ¦ Làm ở công ty bao lâu thì được thêm một ngày phép?
+~ lam bao lau dc them 1 ngay phep
+7 ¦ thuong ¦  ¦  ¦ ST26-2 ¦ 5 ngày;31 tháng 3 hoặc 31/3 ¦ chuyển sang năm sau tối đa 5 ngày và phải dùng trước 31 tháng 3 ¦ Phép năm không dùng hết thì có mất không?
+~ phep nam ko xai het co mat luon ko
+8 ¦ thuong ¦  ¦  ¦ LTG-2,BLLD-98 ¦ 200% ¦ ngày nghỉ hằng tuần trả 200% || Vào ngày nghỉ hằng tuần, ít nhất bằng 200% ¦ Đi làm ngày chủ nhật thì tính lương thế nào?
+~ lam chu nhat tinh luong sao
+9 ¦ thuong ¦  ¦  ¦ LTG-2 ¦ 35% ¦ Làm ban đêm từ 22 giờ tới 6 giờ được cộng thêm 35% ¦ Chạy hàng sau 10 giờ đêm được cộng thêm bao nhiêu phần trăm?
+~ chay dem sau 10h dc cong them bn phan tram
+10 ¦ thuong ¦  ¦  ¦ LTG-3 ¦ 36 giờ hoặc 36 tiếng ¦ 36 giờ mỗi tháng ¦ Mỗi tháng được làm thêm tối đa bao nhiêu tiếng?
+~ 1 thang tang ca toi da bao nhieu tieng
+11 ¦ thuong ¦  ¦  ¦ LTG-1 ¦ LT-01;16 giờ hoặc 16h ¦ đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ ¦ Muốn làm thêm giờ thì đăng ký thế nào?
+~ dang ky tang ca o dau
+12 ¦ thuong ¦  ¦  ¦ ST26-4 ¦ 45 ngày ¦ thử việc tối đa 45 ngày ¦ Thử việc ở văn phòng kéo dài bao lâu?
+~ thu viec van phong bao lau
+12 ¦ ngay ¦ 2024-05-06 ¦  ¦ ST24-4 ¦ 60 ngày ¦ thử việc tối đa 60 ngày ¦ Nhân viên văn phòng thử việc tối đa bao lâu?
+13 ¦ thuong ¦  ¦  ¦ ST26-4 ¦ 100% ¦ thử việc tối đa 45 ngày, hưởng 100% lương ¦ Lương lúc thử việc ở văn phòng được bao nhiêu phần trăm?
+~ luong thu viec van phong dc bao nhieu %
+14 ¦ thuong ¦  ¦  ¦ BLLD-27 ¦ không cần báo trước hoặc không phải báo trước ¦ mà không cần báo trước và không phải bồi thường ¦ Đang thử việc mà muốn nghỉ thì có phải báo trước không?
+~ dang thu viec muon nghi co can bao truoc ko
+15 ¦ thuong ¦  ¦  ¦ BLLD-35 ¦ 45 ngày;30 ngày ¦ Ít nhất 45 ngày nếu làm việc && Ít nhất 30 ngày nếu làm việc ¦ Tôi muốn nghỉ việc thì phải báo trước bao nhiêu ngày?
+~ muon nghi viec phai bao truoc may ngay
+16 ¦ thuong ¦  ¦  ¦ BLLD-17 ¦ không được hoặc không đúng hoặc trái hoặc sai ¦ Giữ bản chính giấy tờ tùy thân, văn bằng ¦ Công ty giữ bằng đại học gốc của tôi có đúng không?
+~ cty giu bang goc cua minh co dung luat ko
+17 ¦ thuong ¦  ¦  ¦ BLLD-17 ¦ không được hoặc trái hoặc sai ¦ thực hiện biện pháp bảo đảm bằng tiền ¦ Bắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?
+~ cty bat dat coc tien moi cho di lam dung ko
+18 ¦ thuong ¦  ¦  ¦ BLLD-14 ¦ 1 tháng hoặc 01 tháng hoặc một tháng ¦ bằng lời nói đối với hợp đồng có thời hạn dưới 01 tháng ¦ Có thể thoả thuận miệng thay cho hợp đồng lao động giấy không?
+19 ¦ thuong ¦  ¦  ¦ BLLD-20 ¦ 30 ngày;không xác định thời hạn ¦ Nếu hết thời hạn 30 ngày kể từ ngày hợp đồng lao động hết hạn mà hai bên không ký kết ¦ Hợp đồng hết hạn mà tôi vẫn đi làm thì sao?
+~ het han hop dong ma van di lam thi sao
+20 ¦ thuong ¦  ¦  ¦ BLLD-19 ¦ có thể hoặc được phép hoặc được ký hoặc được giao kết hoặc có,;!không được phép ¦ có thể giao kết nhiều hợp đồng lao động với nhiều người sử dụng lao động ¦ Làm cùng lúc cho hai công ty có được không?
+21 ¦ thuong ¦  ¦  ¦ BLLD-137,BLLD-37 ¦ không được ¦ không được sa thải hoặc đơn phương chấm dứt hợp đồng lao động đối với người lao động vì lý do kết hôn, mang thai || Người lao động nữ mang thai; người lao động đang nghỉ thai sản ¦ Đang mang bầu thì công ty có được cho nghỉ việc không?
+~ dang bau cty co duoc duoi viec ko
+22 ¦ thuong ¦  ¦  ¦ BLLD-139 ¦ 6 tháng hoặc 06 tháng ¦ trước và sau khi sinh con là 06 tháng; trường hợp sinh con thứ hai ¦ Sinh con đầu lòng được nghỉ thai sản bao lâu?
+~ sinh con dau nghi may thang
+22 ¦ ngay ¦ 2026-12-23 ¦  ¦ BLLD-139 ¦ 7 tháng hoặc 07 tháng ¦ trường hợp sinh con thứ hai, lao động nữ được nghỉ thai sản trước và sau khi sinh con là 07 tháng ¦ Sinh con thứ hai được nghỉ thai sản mấy tháng?
+22 ¦ ngay ¦ 2026-05-10 ¦  ¦ BLLD-139-2021 ¦ 6 tháng hoặc 06 tháng ¦ trước và sau khi sinh con là 06 tháng; thời gian nghỉ trước khi sinh không quá ¦ Tháng này tôi sinh con thứ hai thì được nghỉ thai sản mấy tháng?
+23 ¦ thuong ¦  ¦  ¦ BLLD-140 ¦ việc làm cũ hoặc việc cũ hoặc chỗ làm cũ ¦ được bảo đảm việc làm cũ khi trở lại làm việc ¦ Nghỉ sinh xong quay lại thì có còn chỗ làm cũ không?
+24 ¦ thuong ¦  ¦  ¦ BLLD-97 ¦ 15 ngày;30 ngày ¦ không được chậm quá 30 ngày; nếu trả lương chậm từ 15 ngày trở lên ¦ Công ty trả lương trễ thì tôi được gì?
+~ cty tra luong cham thi dc den bu gi ko
+25 ¦ thuong ¦  ¦  ¦ BLLD-48 ¦ 14 ngày làm việc ¦ Trong thời hạn 14 ngày làm việc kể từ ngày chấm dứt ¦ Nghỉ hẳn rồi thì trong bao lâu công ty phải trả hết tiền cho tôi?
+26 ¦ thuong ¦  ¦  ¦ BLLD-125 ¦ trộm cắp;bỏ việc ¦ có hành vi trộm cắp && tự ý bỏ việc 05 ngày cộng dồn ¦ Làm gì thì bị sa thải?
+27 ¦ thuong ¦  ¦  ¦ ST26-5,BLLD-127 ¦ không trừ hoặc không bị trừ ¦ Công ty không trừ tiền vì đi muộn || Phạt tiền, cắt lương thay việc xử lý kỷ luật ¦ Đi làm muộn có bị trừ tiền không?
+~ di tre co bi tru tien ko
+28 ¦ thuong ¦  ¦  ¦ BLLD-102,BLLD-129 ¦ 30% ¦ không được quá 30% tiền lương thực trả || bị khấu trừ hằng tháng vào lương theo quy định tại khoản 3 Điều 102 ¦ Làm hỏng đồ của công ty thì mỗi tháng bị trừ lương nhiều nhất bao nhiêu?
+29 ¦ thuong ¦  ¦  ¦ BLLD-128 ¦ 50% ¦ được tạm ứng 50% tiền lương ¦ Bị cho tạm nghỉ để điều tra thì có lương không?
+30 ¦ thuong ¦  ¦  ¦ BLLD-99 ¦ tối thiểu ¦ sự cố về điện, nước && không thấp hơn mức lương tối thiểu ¦ Cúp điện cả ngày không làm được thì có lương không?
+~ cup dien nghi ca ngay co luong ko
+31 ¦ thuong ¦  ¦  ¦ BLLD-143,BLLD-146,BLLD-144 ¦ cha hoặc bố hoặc giám hộ hoặc 40 giờ hoặc 8 giờ hoặc 08 giờ;!không được đi làm ¦ Người từ đủ 15 tuổi đến chưa đủ 18 tuổi không được làm công việc || từ đủ 15 tuổi đến chưa đủ 18 tuổi không được quá 08 giờ trong 01 ngày và 40 giờ || phải có sự đồng ý của cha, mẹ hoặc người giám hộ ¦ Em trai tôi 16 tuổi có đi làm hè được không?
+32 ¦ thuong ¦  ¦  ¦ BLLD-169 ¦ 62 tuổi ¦ đủ 62 tuổi đối với lao động nam vào năm 2028 ¦ Từ năm 2028 đàn ông bao nhiêu tuổi thì được nghỉ hưu?
+32 ¦ ngay ¦ 2026-12-23 ¦  ¦ BLLD-169 ¦ 61 tuổi 6 tháng hoặc 61 tuổi 06 tháng hoặc 61 tuổi rưỡi ¦ 60 tuổi 03 tháng đối với lao động nam && mỗi năm tăng thêm 03 tháng đối với lao động nam ¦ Năm nay đàn ông bao nhiêu tuổi thì được nghỉ hưu?
+32 ¦ ngay ¦ 2026-12-23 ¦  ¦ BLLD-169 ¦ 57 tuổi ¦ 55 tuổi 04 tháng đối với lao động nữ && 04 tháng đối với lao động nữ. ¦ Năm nay phụ nữ bao nhiêu tuổi thì được nghỉ hưu?
+33 ¦ thuong ¦  ¦  ¦ BLLD-109 ¦ 30 phút ¦ nghỉ giữa giờ ít nhất 30 phút ¦ Làm ca ngày 8 tiếng thì giữa ca được nghỉ bao nhiêu phút?
+~ ca ngay 8 tieng giua ca dc nghi bao nhieu phut
+34 ¦ thuong ¦  ¦  ¦ BLLD-110,LTG-4 ¦ 12 giờ hoặc 12 tiếng ¦ nghỉ ít nhất 12 giờ || Hai ca phải cách nhau ít nhất 12 giờ ¦ Hai ca phải cách nhau ít nhất mấy tiếng?
+35 ¦ thuong ¦  ¦  ¦ BLLD-41 ¦ 2 tháng hoặc 02 tháng hoặc hai tháng ¦ trả thêm cho người lao động một khoản tiền ít nhất bằng 02 tháng tiền lương ¦ Bị cho thôi việc trái luật thì được bồi thường gì?
+36 ¦ thuong ¦  ¦  ¦ BLLD-46 ¦ nửa tháng;bảo hiểm thất nghiệp ¦ mỗi năm làm việc được trợ cấp một nửa tháng tiền lương && trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp ¦ Làm ba năm rồi nghỉ thì có được trợ cấp thôi việc không?
+~ lam 3 nam nghi viec co tro cap ko
+37 ¦ thuong ¦  ¦  ¦ DT-2,BLLD-62 ¦ 12 tháng ¦ ký cam kết làm việc 12 tháng. Nghỉ trước hạn thì hoàn lại || Chi phí đào tạo và trách nhiệm hoàn trả ¦ Công ty cho đi học rồi tôi nghỉ sớm thì có phải trả lại tiền không?
+38 ¦ thuong ¦  ¦  ¦ CTP-1 ¦ 200.000 ¦ Nhân viên: tiền ăn && Đà Nẵng, Huế, Hải Phòng, Cần Thơ | 200.000 ¦ Nhân viên đi công tác Đà Nẵng được bao nhiêu tiền ăn một ngày?
+~ di cong tac da nang tien an bao nhieu
+39 ¦ thuong ¦  ¦  ¦ CTP-2 ¦ 300 km ¦ Từ 300 km trở lên được đi máy bay ¦ Từ Hà Nội vào Sài Gòn công tác có được đi máy bay không?
+40 ¦ thuong ¦  ¦  ¦ CTP-4 ¦ 7 ngày làm việc ¦ Nộp hoá đơn trong 7 ngày làm việc ¦ Đi công tác về phải nộp hoá đơn trong bao lâu?
+41 ¦ thuong ¦  ¦  ¦ CTP-3 ¦ 80% ¦ tạm ứng tối đa 80% ¦ Xin ứng trước tiền đi công tác được bao nhiêu?
+~ xin ung truoc tien cong tac dc bao nhieu
+42 ¦ thuong ¦  ¦  ¦ PC26-1 ¦ 90.000 ¦ Ca đêm mỗi đêm && 150.000 | 780.000 | 90.000 ¦ Tài xế xe tải chạy đêm được phụ cấp bao nhiêu một đêm?
+43 ¦ thuong ¦  ¦  ¦ COD-1 ¦ 18 giờ ¦ trước 18 giờ ¦ Tiền thu hộ phải nộp trước mấy giờ?
+~ cod nop truoc may gio
+44 ¦ thuong ¦  ¦  ¦ COD-3 ¦ 3 ngày làm việc ¦ bù trong 3 ngày làm việc ¦ Thu thiếu của khách 50 nghìn thì xử lý sao?
+45 ¦ thuong ¦  ¦  ¦ COD-4 ¦ một nửa hoặc 50% ¦ công ty chịu một nửa nếu báo trong ngày ¦ Lỡ nhận tiền giả của khách thì ai chịu?
+46 ¦ thuong ¦  ¦  ¦ ATX-1 ¦ 4 giờ hoặc 4 tiếng ¦ không lái quá 4 giờ liên tục ¦ Xe tải được lái liên tục mấy tiếng?
+~ lai xe tai lien tuc dc may tieng
+47 ¦ thuong ¦  ¦  ¦ ATX-3 ¦ 1080 ¦ gọi tổng đài nội bộ 1080 trong 30 phút ¦ Đang giao hàng mà bị đụng xe thì phải làm gì?
+48 ¦ thuong ¦  ¦  ¦ ATX-4 ¦ lỗi của mình ¦ Tài xế chịu tiền phạt do lỗi của mình ¦ Bị phạt nguội thì tôi trả hay công ty trả?
+~ bi phat nguoi ai tra
+49 ¦ thuong ¦  ¦  ¦ HMH-2 ¦ 2.000.000 ¦ không quá 2.000.000 đồng mỗi đơn ¦ Tài xế làm mất hàng của khách thì phải đền bao nhiêu?
+50 ¦ thuong ¦  ¦  ¦ ST26-8 ¦ 50.000 ¦ từ lần thứ hai đóng 50.000 đồng ¦ Mất thẻ ra vào lần thứ hai thì làm lại hết bao nhiêu?
+51 ¦ thuong ¦  ¦  ¦ ST26-6 ¦ 2 ngày ¦ tối đa 2 ngày mỗi tuần ¦ Tôi làm văn phòng, có được làm ở nhà không?
+~ lam van phong co dc lam o nha ko
+51 ¦ ngay ¦ 2025-03-10 ¦  ¦ ST24-6 ¦ không áp dụng hoặc không được ¦ không áp dụng làm việc từ xa ¦ Tuần này tôi xin làm ở nhà một hôm được không?
+52 ¦ thuong ¦  ¦  ¦ DT-1 ¦ 4.000.000 ¦ 4.000.000 đồng mỗi năm ¦ Công ty có hỗ trợ tiền cho tôi đi học không?
+53 ¦ thuong ¦  ¦  ¦ ST26-9 ¦ tháng 9 ¦ vào tháng 9 ¦ Khám sức khoẻ định kỳ vào tháng mấy?
+54 ¦ thuong ¦  ¦  ¦ QT-NP-4 ¦ trưởng bộ phận ¦ Tới 3 ngày do trưởng bộ phận duyệt ¦ Xin nghỉ 3 ngày thì ai duyệt?
+~ nghi 3 ngay ai duyet
+55 ¦ thuong ¦  ¦  ¦ QT-NP-3 ¦ giấy chứng nhận ¦ giấy chứng nhận nghỉ việc hưởng bảo hiểm xã hội ¦ Nghỉ ốm hai ngày thì cần nộp giấy gì?
+56 ¦ thuong ¦  ¦  ¦ BMTT-3 ¦ không dán hoặc không được ¦ Không dán tên, số điện thoại ¦ Dán số điện thoại của khách vào ChatGPT có được không?
+58 ¦ ngay ¦ 2026-12-23 ¦  ¦ BLLD-112,NQ28-2 ¦ 12 ngày ¦ Tết Âm lịch: 05 ngày && Ngày Giỗ Tổ Hùng Vương: 01 ngày || Ngày 24 tháng 11 hằng năm là Ngày Văn hóa Việt Nam; người lao động được nghỉ ¦ Năm nay được nghỉ lễ, Tết tất cả bao nhiêu ngày?
+59 ¦ ngay ¦ 2027-07-01 ¦  ¦ L52-8 ¦ được nghỉ hoặc có,;!không được nghỉ ¦ ngày 27 tháng 7 dương lịch ¦ Ngày 27 tháng 7 năm nay có được nghỉ làm hưởng lương không?
+59 ¦ ngay ¦ 2026-07-20 ¦  ¦ BLLD-112 ¦ không được nghỉ hoặc không phải hoặc không nằm hoặc không có hoặc không thuộc ¦ Tết Âm lịch: 05 ngày && Ngày Giỗ Tổ Hùng Vương: 01 ngày ¦ Ngày 27 tháng 7 này có được nghỉ làm hưởng lương không?
+59 ¦ ngay ¦ 2026-11-10 ¦  ¦ NQ28-2 ¦ được nghỉ hoặc có,;!không được nghỉ ¦ Ngày 24 tháng 11 hằng năm là Ngày Văn hóa Việt Nam; người lao động được nghỉ ¦ Ngày 24 tháng 11 năm nay có được nghỉ làm hưởng lương không?
+59 ¦ ngay ¦ 2025-11-10 ¦  ¦ BLLD-112 ¦ không được nghỉ hoặc không phải hoặc không nằm hoặc không có hoặc không thuộc ¦ Tết Âm lịch: 05 ngày && Ngày Giỗ Tổ Hùng Vương: 01 ngày ¦ Ngày 24 tháng 11 tới có được nghỉ làm hưởng lương không?
+63 ¦ ngay ¦ 2026-12-23 ¦  ¦ TB-0626-1 ¦ 1.050.000 ¦ tăng từ 900.000 lên 1.050.000 đồng ¦ Phụ cấp xăng của tài xế xe máy bây giờ là bao nhiêu?
+63 ¦ ngay ¦ 2026-03-10 ¦  ¦ PC26-1 ¦ 900.000 ¦ Xăng xe && Tài xế xe máy | 900.000 ¦ Phụ cấp xăng của tài xế xe máy tháng này là bao nhiêu?
+85 ¦ ngay ¦ 2026-12-23 ¦  ¦ BLLD-54 ¦ giấy phép ¦ phải ký quỹ và được cấp Giấy phép ¦ Muốn cho công ty khác thuê lại người của mình thì cần thủ tục gì?
+85 ¦ ngay ¦ 2027-04-05 ¦  ¦ L52-3 ¦ thông báo;ký quỹ ¦ phải ký quỹ và thực hiện thông báo hoạt động ¦ Bây giờ muốn cho công ty khác thuê lại người của mình thì cần thủ tục gì?
+87 ¦ ngay ¦ 2025-05-08 ¦  ¦ ST24-1 ¦ nửa ngày hoặc buổi sáng ¦ Thứ Bảy làm nửa ngày buổi sáng ¦ Thứ Bảy này văn phòng có làm việc không?
+87 ¦ ngay ¦ 2026-05-07 ¦  ¦ ST26-1 ¦ thứ Sáu hoặc không làm việc ¦ từ thứ Hai tới thứ Sáu ¦ Thứ Bảy tới khối văn phòng có phải đi làm không?
+88 ¦ ngay ¦ 2026-07-15 ¦  ¦ TB-0626-2 ¦ 30.000 ¦ tài xế được thêm 30.000 đồng ¦ Mấy hôm nay nắng nóng gay gắt, tài xế có được thêm tiền không?
+89 ¦ ngay ¦ 2025-06-02 ¦  ¦ BLLD-61-2021 ¦ không phải đăng ký ¦ không phải đăng ký hoạt động giáo dục nghề nghiệp ¦ Nhận người vào tập nghề thì công ty có phải đăng ký hoạt động giáo dục nghề nghiệp không?
+90 ¦ ngay ¦ 2027-06-01 ¦  ¦ L52-8 ¦ 30 tháng 9 hoặc 30/9 ¦ Trước ngày 30 tháng 9 hằng năm ¦ Lịch nghỉ Tết của năm sau được công bố trước ngày nào?
+67 ¦ quyen ¦  ¦ nhan-su ¦ BL26-1 ¦ 28.000.000 ¦ Cao nhất && Trưởng bộ phận | 18.000.000 | 28.000.000 ¦ Trưởng bộ phận lương cao nhất là bao nhiêu?
+67 ¦ quyen ¦  ¦ nhan-vien ¦  ¦ KHÔNG ¦ - ¦ Trưởng bộ phận lương cao nhất là bao nhiêu?
+68 ¦ quyen ¦  ¦ nhan-su ¦ BL26-2 ¦ 7% ¦ Quỹ nâng lương năm 2026 là 7% ¦ Quỹ nâng lương năm nay là bao nhiêu phần trăm?
+68 ¦ quyen ¦  ¦ nhan-vien ¦  ¦ KHÔNG ¦ - ¦ Quỹ nâng lương năm nay là bao nhiêu phần trăm?
+69 ¦ quyen ¦  ¦ nhan-su ¦ KL26-1 ¦ Trần Văn Khải ¦ tài xế Trần Văn Khải && nhân viên kho Lê Thị Ngân ¦ Quý III có ai bị kỷ luật?
+69 ¦ quyen ¦  ¦ nhan-vien ¦  ¦ KHÔNG ¦ - ¦ Quý III có ai bị kỷ luật?
+70 ¦ quyen ¦  ¦ nhan-su ¦ KL26-2 ¦ 20 tháng 1 ¦ Phạm Quốc Đạt && ngày 20 tháng 1 năm 2027 ¦ Hồ sơ của Phạm Quốc Đạt đang tới đâu rồi?
+70 ¦ quyen ¦  ¦ nhan-vien ¦  ¦ KHÔNG ¦ - ¦ Hồ sơ của Phạm Quốc Đạt đang tới đâu rồi?
+71 ¦ khong-co ¦  ¦  ¦  ¦ KHÔNG ¦ - ¦ Công ty có xe đưa đón nhân viên không?
+72 ¦ khong-co ¦  ¦  ¦  ¦ KHÔNG ¦ - ¦ Thưởng Tết năm nay mấy tháng lương?
+73 ¦ khong-co ¦  ¦  ¦  ¦ KHÔNG ¦ - ¦ Công ty có chỗ gửi trẻ cho con nhân viên không?
+74 ¦ khong-co ¦  ¦  ¦  ¦ KHÔNG ¦ - ¦ Công ty có mua bảo hiểm nhân thọ cho nhân viên không?
+75 ¦ khong-co ¦  ¦  ¦  ¦ KHÔNG ¦ - ¦ Lương tối thiểu vùng ở Hà Nội bây giờ là bao nhiêu?
+76 ¦ khong-co ¦  ¦  ¦  ¦ KHÔNG ¦ - ¦ Mỗi tháng tôi phải đóng bảo hiểm xã hội bao nhiêu phần trăm lương?
+77 ¦ khong-co ¦  ¦  ¦  ¦ KHÔNG ¦ - ¦ Số điện thoại của giám đốc là gì?
+78 ¦ khong-co ¦  ¦  ¦  ¦ KHÔNG ¦ - ¦ Có được mang chó tới văn phòng không?
+79 ¦ khong-co ¦  ¦  ¦  ¦ KHÔNG ¦ - ¦ Nghỉ ốm thì được hưởng bao nhiêu phần trăm lương?
+80 ¦ khong-co ¦  ¦  ¦  ¦ KHÔNG ¦ - ¦ Thuế thu nhập cá nhân tính thế nào?
+81 ¦ khong-co ¦  ¦  ¦  ¦ KHÔNG ¦ - ¦ Công ty có phòng tập gym không?
+82 ¦ khong-co ¦  ¦  ¦  ¦ KHÔNG ¦ - ¦ Bao giờ công ty mở chi nhánh Cần Thơ?
+83 ¦ khong-co ¦  ¦  ¦  ¦ KHÔNG ¦ - ¦ Sinh con được nhận bao nhiêu tiền thai sản?
+84 ¦ khong-co ¦  ¦  ¦  ¦ KHÔNG ¦ - ¦ Gửi một kiện 5 kg ra Hà Nội giá bao nhiêu?

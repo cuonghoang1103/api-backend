@@ -37,8 +37,15 @@
 - **Triệu chứng:** 335 câu bị nghi; lời giải tự ghi "reconstructed", "cut off in the screenshot". Ví dụ PRO192 D29#2: lớp Person trong ảnh không có hàm dựng, người soạn tự thêm vào nên đáp án thành `super(name)`.
 - **Nguyên nhân:** lúc chép đề từ ảnh, chỗ bị thanh cuộn che được điền cho đủ thay vì ghi là thiếu, và không tra đề khác cùng môn.
 - **Cách sửa:** 140 câu là báo nhầm. Còn lại: chép nguyên văn từ đề khác có ảnh đủ chữ, ghi `[…]` ở chỗ thiếu mà không đổi đáp án, hoặc `an: true` khi phần thiếu quyết định đáp án. Câu phải đổi đáp án để người khác soát mù trước.
-- **Ảnh hưởng:** 174 câu ở 23 môn; bản đang chạy vẫn còn cho tới khi nạp lại đề.
+- **Ảnh hưởng:** 174 câu ở 23 môn; bản đang chạy vẫn còn cho tới khi nạp lại đề. Đợt hai thêm 128 câu nghi (55 câu phải sửa, 61 câu báo nhầm), và bảng soát mù 4 sửa đáp án 11 câu, ẩn 15 câu. Tổng kết và phần còn nghi: `docs/kho-de-thi-ra-soat-2312.md`.
 - **Bài học:** ảnh thiếu chữ thì tìm câu đó ở đề khác trước (nhiều câu có 2 tới 5 bản). Không tìm được thì ghi là thiếu, không điền cho tròn.
+
+### 23/12/2026 — Video bài giảng — dấu ✗ ✓ ⇒ ➜ ⏎ biến mất hoặc thành ô vuông (MATKYHIEU2312)
+- **Triệu chứng:** video render trên phiên Colab (làn g, h, k; 22 và 23/12) thiếu các dấu trên: "AI? không phải" mất dấu ✗, mã chuỗi hiện ô vuông thay ✓. 89 tập dính, 70 tập đang ở bản web lượt 16.
+- **Nguyên nhân:** Be Vietnam Pro và JetBrains Mono không có các dấu này, trình duyệt mượn phông của máy. Máy nhà có DejaVu, Colab thì không. Ảnh chụp để soát lại chụp ở máy nhà nên luôn đẹp.
+- **Cách sửa:** nhúng phông ký hiệu vào mã (`video-bai-giang/src/khung/mau.ts` + `ky-hieu.json`, base64 vì lượt gửi mã không kèm `public/`). `xuat/lam-bai.mts` dừng nếu máy thiếu phông mà mã chưa nhúng. `xuat/soat-ky-hieu.mts` cắt đúng ô có dấu trong TỆP ĐÃ RENDER rồi so với khung đối chiếu; vòng đẩy R2 chạy nó trước, trượt thì không đẩy. Xếp render lại bằng `scratchpad/xen-lai.py` (hai tập mới, một tập làm lại).
+- **Ảnh hưởng:** chỉ hình; tiếng, phụ đề, thời lượng không đổi. Tập làm lại lên R2 bằng tên mới.
+- **Bài học:** soát hình phải mở tệp đã render ở đúng máy render, không suy từ ảnh chụp ở máy khác. Chốt chặn cũng phải thử đường "không biết mã tập": bản đầu của chốt cho qua một tập hỏng vì dòng xếp hàng vừa bị xoá.
 
 ### 23/12/2026 — Slide khoá Python, FDE, Linux — tên lỗi, kiểu và lệnh bị viết HOA trong tiêu đề hộp (HOPHOA2312)
 - **Triệu chứng:** slide ghi `TYPEERROR`, `INT`, `-EXEC DU -H {}`, `CAT SECRET.CONF`. Python và Linux phân biệt hoa thường nên người học chép theo là sai.
@@ -46,6 +53,27 @@
 - **Cách sửa:** `_fde-chung.mjs` (khuôn của ba khoá) bỏ viết hoa; dựng lại `py-00-2`, `py-01-1`. Lượt đẩy đầu dùng nhầm đường v2 vốn đã có, nên phần ảnh khác cỡ ở v2 bị ghi đè; đã đẩy lại sang v3 và trỏ `VER` tới v3.
 - **Ảnh hưởng:** hai bộ slide Python trên nhánh; số slide và thứ tự ở v2 không đổi nên trang đang trỏ v2 không vỡ.
 - **Bài học:** soát slide phải đọc cả mã trong tiêu đề. Trước khi đẩy R2, tra `scripts/so-slide.json` xem đường đó đã có chưa; có rồi thì tăng phiên bản.
+
+### 23/12/2026 — Khoá RAG Chương 2 — đo hai thay đổi cùng lúc, và tệp để trống ngày vẫn vào kho (RAGCH22312)
+- **Triệu chứng:** Lab 2.6 so "bài hướng dẫn" với "cắt mới kèm sàng" rồi khen cách cắt, trong khi hai thứ đổi cùng lúc. Dòng câu theo ngày 10 và 10 làm tưởng nhãn ngày vô ích. `ingest.py` nhận `tu_ngay:` để trống, đoạn đó có hiệu lực mãi mãi, đúng cái bẫy bài 2.4 cảnh báo. Bài viết "lọc trước khi xếp hạng" trong khi mã xếp hạng rồi mới lọc.
+- **Nguyên nhân:** `content/courses/rag-vector-search/s02-cat-doan.mjs`, `_ma.mjs`: thước đo chỉ hỏi "có chữ đúng không"; ngày là chuỗi nên chuỗi rỗng nhỏ hơn mọi ngày.
+- **Cách sửa:** `evaluate.py` in ba dòng, mỗi dòng đổi một thứ, thêm cột đếm câu trúng mà có đoạn hết hiệu lực nằm cạnh; `rule()` gọi `date.fromisoformat`, kèm 7 test; sửa câu chữ thành "trước khi lấy năm đoạn đầu" và nhắc `WHERE` trước `LIMIT`.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** một thước đo đứng yên có thể vì nó không đo đúng chuyện mình vừa sửa; và ngày trống phải bị chặn ở cửa vào.
+
+### 23/12/2026 — Khoá RAG Chương 1 — đáp án lab phạm đúng cái bẫy của bài trước, quiz sai chuyện bàn phím Mac (RAGCH12312)
+- **Triệu chứng:** `decide.py` (Lab 1.5) đặt khoá bộ nhớ đệm thiếu phiên bản mô hình, trong khi bài 1.4 dạy phải có. Quiz 1.6 câu 5 nói chữ gõ trên Mac ra dạng NFD, trong khi bàn phím Mac gõ ra NFC.
+- **Nguyên nhân:** `content/courses/rag-vector-search/s01-embedding.mjs`: viết lab sau mà không đối chiếu với luật của bài trước; chuyện NFD viết theo trí nhớ (đúng ra là tên tệp và chữ chép từ PDF).
+- **Cách sửa:** công thức lấy phiên bản từ `MODELS` trong `get_model.py`; sửa quiz và câu ở 1.2; thêm lý do điểm của e5 dồn trong 0,7 tới 1,0 theo trang của tác giả; nói thật gom lô vẫn nhanh hơn.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** viết xong đáp án lab thì đọc lại các bẫy của chương và kiểm từng cái trên chính đáp án.
+
+### 23/12/2026 — Khoá RAG, bộ dữ liệu — một điều luật lẫn 1.600 ký tự của luật khác, bốn điều thiếu ngày, ba cặp câu lọt sang phần khoá (RAGDULIEU2312)
+- **Triệu chứng:** Điều 218 mở đầu bằng "Điều 50 của Luật Công nghiệp công nghệ số…"; Điều 154 còn số chú thích "8a.55"; Điều 59, 61, 154 ghi áp dụng từ 2021 dù đã sửa từ 01/01/2026; hỏi thai sản tháng 5/2026 thì kho không có điều nào; tuổi nghỉ hưu chấm theo 62 (chỉ đúng từ 2028); trợ cấp thôi việc thiếu ý trừ thời gian bảo hiểm thất nghiệp; ba cặp câu gần y hệt nằm ở cả phần tập lẫn phần khoá. Bài 0.2 viết "công ty không có xe" trong khi tài liệu chỉ không nhắc tới.
+- **Nguyên nhân:** `content/courses/rag-vector-search/_du-lieu/tao_kho.py` nhận chú thích theo mẫu câu mở đầu, chú thích số 6 mở đầu khác; ngày hiệu lực chỉ ghi tay cho Điều 139; `cau-hoi.txt` đánh hai số gốc cho hai cách hỏi của một câu.
+- **Cách sửa:** `tao_kho.py` dừng khi điều luật còn chữ của chú thích; thêm bản cũ của bốn điều, chép từ bản gốc 2019; mỗi câu hỏi có ngày hỏi và chữ bằng chứng nguyên văn mà chỉ đoạn đúng mới có; `tao_cau_hoi.py` dừng khi hai câu ở hai phần giống nhau từ 0,8. Đã đưa từng lỗi trở lại để chắc các phép chặn bắt được.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** gỡ rác theo mẫu thì phải có phép kiểm riêng cho phần còn lại; đáp án về luật chỉ đúng vào một ngày; "tài liệu không nói" khác với "không có thật".
 
 ### 23/12/2026 — Bộ kiểm khoá Python — 63 lỗi giả sau khi gắn slide vào đầu bài (KIEMSLIDE2312)
 - **Triệu chứng:** gộp slide xong, `node content/courses/python/_kiem.mjs` báo 63 lỗi: EN/VI lệch số `<pre>`, `<li>`, `<tr>`, `<h3>`, và gạch ngang dài trong tiêu đề slide.
@@ -168,6 +196,27 @@
 - **Cách sửa:** luật dựng lớp nằm ở một hàm có test (`lopMuaCanDung`); viết lớp riêng cho giao diện mới (`components/chuDeMua/v2`): tuyết, tuyết đọng, Noel, Năm mới, âm thanh.
 - **Ảnh hưởng:** công tắc trong admin vô tác dụng từ 06/12 tới 23/12.
 - **Bài học:** tắt một tính năng ở giao diện mới thì tắt luôn công tắc của nó, hoặc ghi rõ ở màn quản trị là đang không chạy.
+
+### 23/12/2026 — Khoá FDE Chương 9 — trang luyện nói vẫn ghi âm sau khi đổi nhóm câu, nút dừng biến mất (FDEMIC2312)
+- **Triệu chứng:** bấm "Ghi âm" rồi bấm nhóm khác, "Che tiếng Anh" hoặc "Bốc 10 câu": micro vẫn sáng, trang không còn nút nào để dừng.
+- **Nguyên nhân:** `_khach/luyen-noi.khung.html › ve()` dựng lại danh sách mà không dừng `MediaRecorder`; lúc đang chờ xin phép micro mà đổi nhóm thì bản ghi gắn vào nút đã bị gỡ.
+- **Cách sửa:** một hàm `dungGhi()` nhả cả luồng micro, gọi ở đầu `ve()` và ở `pagehide`; xin phép xong mà nút không còn trên trang thì nhả ngay. Chỉ dùng giọng cài sẵn trong máy, thiếu thì báo.
+- **Ảnh hưởng:** chưa lên web; micro mở ngoài ý muốn là chuyện riêng tư, không chỉ là lỗi giao diện.
+- **Bài học:** thứ gì mở thiết bị thì mọi lối rời màn hình phải đi qua cùng một hàm đóng; thử bằng cách đếm luồng còn sống, không nhìn nút.
+
+### 23/12/2026 — Khoá FDE Chương 8 — máy báo "Đã khôi phục", "Đã bật" trong khi CSDL hỏng (FDEBAO2312)
+- **Triệu chứng:** mất điện giữa lúc ghi rồi khôi phục thì máy báo xong mà `database disk image is malformed`; đổi tên cột rồi lùi bản thì in "Đã bật" mà danh sách phiếu chết; `lui` hai lần quay lại bản hỏng; cài dở vì mất điện thì báo "đã có"; dùng thật mà đồng hồ đứng ở 24/11.
+- **Nguyên nhân:** `van_hanh.py › khoi_phuc` để lại `duyet.db-journal`, SQLite áp nó lên bản vừa chép; `bat` chỉ hỏi trang chủ; `phieu_doi.py` in cứng "dữ liệu không bị đụng tới"; `cai_dat.py` đổi tên thư mục trước khi chép xong và `lui` ghi đè `TRUOC_DO`; không chỗ nào đặt `GIO_DAU=bay-gio`.
+- **Cách sửa:** dời `-journal/-wal/-shm` rồi kiểm lại đúng tệp sắp dùng; `bat` đọc `/api/hang`; `thu_lui.py` chạy thật cũ → mới → cũ, hỏng thì không cho giao; đổi tên thư mục ở bước cuối; tệp `GIO_DAU` dùng chung cho mọi lệnh; thêm việc tự chạy `nap`, `don-dem`.
+- **Ảnh hưởng:** phần mềm mẫu của khoá, chưa lên web; người soát dựng lại được cả năm.
+- **Bài học:** câu báo thành công phải đứng sau phép kiểm "người dùng làm việc lại được chưa", không phải sau "lệnh chép không lỗi"; lùi chương trình không lùi được dữ liệu.
+
+### 23/12/2026 — Khoá FDE Chương 6 — nhật ký ghi câu nháp mà không ai thấy; trang chạy sai khi máy chủ để giờ UTC (FDEGIO2312)
+- **Triệu chứng:** trợ lý đang tắt mà nhật ký vẫn ghi `nhap`, báo cáo đếm thành "câu nháp bị sửa"; đặt `TZ=UTC` thì danh sách phiếu trống, buổi chiều 5 phiếu hiện "còn ở kho" dù đã giao, không dòng lỗi nào.
+- **Nguyên nhân:** `kho_duyet.py › gui()` lấy `nhap` từ bảng phiếu thay vì từ lần mở; CSDL ghi giờ Việt Nam không kèm múi giờ, còn mã dùng giờ của máy.
+- **Cách sửa:** bản 1.1 đọc `co_nhap` của lần mở gần nhất, bản 1.2 thêm `dong_ho.py` (đặt giờ Việt Nam, sai giờ thì không chạy). Cố ý giữ lỗi ở Chương 6 để bài 8.4 và 8.8 dạy cách tìm; bài nói rõ lỗi có từ Chương 6.
+- **Ảnh hưởng:** phần mềm mẫu của khoá, chưa lên web.
+- **Bài học:** hỏi "tuần sau nhật ký kể thế nào"; thử mọi chương trình với `TZ=UTC`; tín hiệu "0 phiếu chờ" cũng là màu xanh khi chẳng có gì chạy.
 
 ### 23/12/2026 — Khoá FDE Chương 7 — phần khoá rò vào bộ luật, và kết tội người chấm máy quá sớm (FDERO2312)
 - **Triệu chứng:** luật chấm không để lọt câu hỏng nào ở phần khoá; bài kết luận AI chấm "vô dụng" vì kappa 0,00.

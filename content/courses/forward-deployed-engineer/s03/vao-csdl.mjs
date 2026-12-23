@@ -87,7 +87,7 @@ ${bay(t('Trap — "just use my login".', 'Bẫy — "dùng tạm tài khoản c�
     'Anh Khoa bận và đưa luôn mật khẩu quản trị cho bạn. Hôm nay đỡ được mười phút. Tới tháng Ba có thứ bị xoá, nhật ký ghi "khoa", và cả hai không ai chứng minh được gì. Hãy cảm ơn, và gửi lại script.'))}
 ${cauAnh([
     ['Which hours should I stay away from the system?', 'Giờ nào em không nên đụng vào hệ thống ạ?', 'Before the first query', 'Trước câu truy vấn đầu tiên'],
-    ['Please switch my account off first and call me afterwards.', 'Anh cứ khoá tài khoản em trước, gọi em sau.', 'Giving IT the power to stop you', 'Trao cho IT quyền dừng mình'],
+    ['If you see a problem, switch my account off first. Then call me.', 'Thấy có gì lạ thì anh cứ khoá tài khoản em trước, rồi gọi em sau.', 'Giving IT the power to stop you', 'Trao cho IT quyền dừng mình'],
     ['I would rather have my own account, so that the log shows who did what.', 'Em xin tài khoản riêng, để nhật ký ghi rõ ai làm gì.', 'Somebody offers you a shared password', 'Khi ai đó đưa mật khẩu dùng chung'],
   ], en)}
 ${tap(en, t('write the request for a school', 'viết lời xin cho một trường học'), 20, `<p>${t('Your real customer is a school office. You want to read the class lists and the attendance sheet, stored in SQL Server. Write the email: which tables, which limits, which hours to avoid, how they can stop you.', 'Khách thật của bạn là văn phòng một trường. Bạn muốn đọc danh sách lớp và bảng điểm danh, lưu trong SQL Server. Viết email: bảng nào, giới hạn gì, tránh giờ nào, họ dừng bạn bằng cách nào.')}</p>`,

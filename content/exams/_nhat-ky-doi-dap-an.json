@@ -2846,6 +2846,126 @@
    "cu": [1],
    "moi": [2],
    "nguon": "đổi bộ phương án theo bản đủ chữ (từ PRO192 D32#25); đáp án không đổi nghĩa"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MAD101-FE28.mjs",
+   "de": "D28",
+   "cau": 27,
+   "dong": "5-D28#27",
+   "cu": [0],
+   "moi": [4],
+   "nguon": "bảng soát mù 4 (từ MAD101 PT2-D1#3)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MAS291-FE17.mjs",
+   "de": "D17",
+   "cau": 19,
+   "dong": "5-D17#19",
+   "cu": [1],
+   "moi": [3],
+   "nguon": "bảng soát mù 4 (từ MAS291 D12#15)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MAS291-FE28.mjs",
+   "de": "D28",
+   "cau": 17,
+   "dong": "5-D28#17",
+   "cu": [1],
+   "moi": [2],
+   "nguon": "bảng soát mù 4 (từ MAS291 D30#40)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "NWC203c-FE5.mjs",
+   "de": "D5",
+   "cau": 8,
+   "dong": "5-D5#8",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "bảng soát mù 4 (từ NWC203c D14#14)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRO192-FE20.mjs",
+   "de": "D20",
+   "cau": 28,
+   "dong": "5-D20#28",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "bảng soát mù 4 (từ PRO192 D22#1)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRO192-FE29.mjs",
+   "de": "D29",
+   "cau": 9,
+   "dong": "5-D29#9",
+   "cu": [3],
+   "moi": [0],
+   "nguon": "bảng soát mù 4 (từ PRO192 D21#49)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRO192-FE30.mjs",
+   "de": "D30",
+   "cau": 31,
+   "dong": "5-D30#31",
+   "cu": [1],
+   "moi": [2],
+   "nguon": "bảng soát mù 4 (từ PRO192 D32#25)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE3.mjs",
+   "de": "FE3",
+   "cau": 17,
+   "dong": "5-FE3#17",
+   "cu": [1],
+   "moi": [3],
+   "nguon": "Gomaa, Software Modeling and Design, trang 92, chương 6, bài tập 6, phương án (c); bảng đáp án trang 537: 6. (c). Ảnh đề thiếu phương án này"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SWD392-FE4.mjs",
+   "de": "FE4",
+   "cau": 17,
+   "dong": "5-FE4#17",
+   "cu": [2],
+   "moi": [3],
+   "nguon": "Gomaa, Software Modeling and Design, trang 92, chương 6, bài tập 6, phương án (c); bảng đáp án trang 537: 6. (c). Ảnh đề thiếu phương án này"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MAD101-FE18.mjs",
+   "de": "D18",
+   "cau": 45,
+   "dong": "6-D18#45",
+   "cu": [1],
+   "moi": [2],
+   "nguon": "bảng soát mù 5 (bỏ chữ tự thêm, đáp án hf theo cách của Rosen)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRF192-FE23.mjs",
+   "de": "D23",
+   "cau": 47,
+   "dong": "6-D23#47",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "bảng soát mù 5 (từ PRF192 D25#48)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRJ301-FE12.mjs",
+   "de": "FE12",
+   "cau": 17,
+   "dong": "6-FE12#17",
+   "cu": [2],
+   "moi": [0],
+   "nguon": "bảng soát mù 5 (ServletContext.getContext lấy được context của ứng dụng khác (Java EE 7 API))"
   }
  ]
 }

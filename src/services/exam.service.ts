@@ -24,6 +24,7 @@ import { chuanCauAnh, chuanDeAnh, duDeCham, kieuDe, laCauAnh, soPhaiChon, tinhDa
 import { biAn, deHien, NGUON_KHO } from './exam/deAn.js';
 import { chanDeDangThi, deDangThi } from './exam/khoaDeDangThi.js';
 import { diemDat, diemDatCuaLuot, hocKyDe, loaiDe, ngonMon, nhanDe } from './exam/loaiDe.js';
+import { themTraiDapAn, type CauCoLoiGiai } from './exam/traiDapAn.js';
 
 // ── Shapes ────────────────────────────────────────────────────────────
 export type ExamKind = 'FE' | 'PE';
@@ -448,7 +449,11 @@ export async function submitFinalExam(
 export async function buildReview(attemptId: number, userId: number) {
   const attempt = await loadOwnedAttempt(attemptId, userId);
   // Lượt "Phòng thi mô phỏng": đề nằm trong ảnh chụp `paper`, không phải exam.questions.
-  if (attempt.paper) return xemLaiMoPhong(attempt, examHeader(attempt.exam, attempt.exam.course?.courseCode, 0));
+  if (attempt.paper) {
+    const xem = xemLaiMoPhong(attempt, examHeader(attempt.exam, attempt.exam.course?.courseCode, 0));
+    // Chưa nộp thì đáp án đã bị bỏ trống ⇒ hàm này không nối gì.
+    return { ...xem, questions: await themTraiDapAn(attempt.exam.courseId, userId, xem.questions as CauCoLoiGiai[]) as typeof xem.questions };
+  }
   const answers = (attempt.answers ?? {}) as Record<string, unknown>;
   const feedback = (attempt.feedback ?? {}) as Record<string, unknown>;
 
@@ -525,7 +530,7 @@ export async function buildReview(attemptId: number, userId: number) {
       passMark: diemDatCuaLuot(num(attempt.exam.totalPoints), attempt.score == null ? null : num(attempt.score), attempt.passed),
     },
     examBookmarked: !!(await prisma.examBookmark.findUnique({ where: { uk_exam_bookmark: { userId, examId: attempt.examId } }, select: { id: true } })),
-    questions,
+    questions: daNop ? await themTraiDapAn(attempt.exam.courseId, userId, questions) : questions,
   };
 }
 
@@ -679,7 +684,7 @@ export async function listMyQuestionBookmarks(userId: number) {
   });
   // Câu của đề đang thi tính giờ chưa nộp: vẫn thấy đề, chưa thấy đáp án.
   const dangThi = rows.length ? await deDangThi(userId) : null;
-  return rows.map((b0) => ({ ...b0, khoa: !!dangThi?.coCau({ ...b0.question, examId: b0.examId }), question: chuanCauAnh(b0.question, b0.exam, b0.exam.course?.courseCode) })).map((b) => ({
+  const ra = rows.map((b0) => ({ ...b0, khoa: !!dangThi?.coCau({ ...b0.question, examId: b0.examId }), question: chuanCauAnh(b0.question, b0.exam, b0.exam.course?.courseCode) })).map((b) => ({
     khoa: b.khoa,
     id: b.id, note: b.note, createdAt: b.createdAt, questionId: b.questionId, examId: b.examId,
     question: {
@@ -695,6 +700,11 @@ export async function listMyQuestionBookmarks(userId: number) {
     course: b.exam.course ? { title: b.exam.course.title, slug: b.exam.course.slug, courseCode: b.exam.course.courseCode } : null,
     semester: b.exam.course?.semester ? { name: b.exam.course.semester.name, ordinal: b.exam.course.semester.ordinal, code: b.exam.course.semester.code } : null,
   }));
+  // Câu đang khoá không có đáp án nên không có lời chú.
+  const theoMon = new Map<number, typeof ra>();
+  for (const x of ra) if (x.exam.courseId) theoMon.set(x.exam.courseId, [...(theoMon.get(x.exam.courseId) ?? []), x]);
+  for (const [courseId, ds] of theoMon) (await themTraiDapAn(courseId, userId, ds.map((x) => x.question))).forEach((q, i) => { ds[i].question = q; });
+  return ra;
 }
 
 // ─────────────────────────────────────────────────────────────────────

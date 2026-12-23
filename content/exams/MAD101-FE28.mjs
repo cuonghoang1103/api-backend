@@ -687,7 +687,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>What is the total number of coins when using the Greedy Change-Making algorithm to make […] cents using quarters (25 cents), dimes (10 cents), nickles (5 cents) and pennies (1 cent)?</p></div><div class=\"ml-vi\"><p>Tổng số đồng xu khi dùng thuật toán tham lam (Greedy Change-Making) để trả […] xu bằng các đồng quarter (25 xu), dime (10 xu), nickel (5 xu) và penny (1 xu) là bao nhiêu?</p></div>",
+          "prompt": "What is the total number of coins when using the Greedy Change-Making algorithm to make a change for 87 cents using quarters (25 cents), dimes (10 cents), nickles (5 cents) and pennies (1 cent)?|||Tổng số đồng xu khi dùng thuật toán tham lam đổi 87 cent bằng quarter(25c), dime(10c), nickel(5c), penny(1c)?",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D28/q27.png",
           "options": [
             {
@@ -710,10 +710,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            4
           ],
-          "explanation": "<div class=\"ml-en\"><p>Best guess, assuming the amount was effectively 0 (blank/omitted), 0 coins are needed. This answer is unverified due to missing source text.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Đoán tốt nhất, giả sử số tiền coi như bằng 0 (bị bỏ trống), cần 0 đồng xu. Đáp án này chưa thể xác minh do thiếu văn bản nguồn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>",
-          "an": true
+          "explanation": "<div class=\"ml-en\">$87=3\\times25+1\\times10+0\\times5+2\\times1$ (75+10+0+2=87): 3 quarters, 1 dime, 0 nickels, 2 pennies $\\Rightarrow3+1+0+2=6$.<p>The picture of this question is cut off. The missing text comes from paper PT2-D1, question 3, which is the same question.</p></div><div class=\"ml-vi\">$87=3\\times25+1\\times10+0\\times5+2\\times1$: 3 quarter, 1 dime, 0 nickel, 2 penny $\\Rightarrow6$ đồng xu.<p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề PT2-D1, câu 3, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

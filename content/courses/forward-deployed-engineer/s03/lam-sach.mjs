@@ -61,7 +61,7 @@ ${bay(t('Trap — cleaning too much.', 'Bẫy — làm sạch quá tay.'), t(
     'You see an amount of 2,650,000 and "correct" it to 265,000 because it looks too high. Perhaps it was a sewing machine. Cleaning means writing the same fact in one form. Changing a fact is the customer’s job, so put it on a list and ask.',
     'Bạn thấy số tiền 2.650.000 và "sửa" thành 265.000 vì trông cao quá. Có khi đó là cái máy may. Làm sạch là viết cùng một sự thật theo một kiểu. Đổi sự thật là việc của khách, nên hãy ghi vào danh sách rồi hỏi.'))}
 ${cauAnh([
-    ['Could you confirm what this status means, and may I write your name next to it?', 'Chị xác nhận giúp trạng thái này nghĩa là gì, và cho em ghi tên chị bên cạnh nhé?', 'Going through the mapping table', 'Khi soát bảng quy đổi'],
+    ['What does this status mean? May I write your name next to it?', 'Trạng thái này nghĩa là gì ạ? Cho em ghi tên chị bên cạnh nhé?', 'Going through the mapping table', 'Khi soát bảng quy đổi'],
     ['I stopped the report on purpose. There is a value I do not know.', 'Em cố ý dừng báo cáo. Có một giá trị em chưa biết.', 'At 7:05 in the morning', 'Lúc 7:05 sáng'],
   ], en)}
 ${tap(en, t('the nineteenth spelling', 'cách viết thứ mười chín'), 20, `<p>${t('Delete the line "Đi giao" from your copy of the mapping table and run <code>kiem_sang.py</code>. Then put it back, but with the meaning <code>DA_GIAO</code>. Which of the four checks notices the second mistake?', 'Xoá dòng "Đi giao" trong bảng quy đổi của bạn rồi chạy <code>kiem_sang.py</code>. Sau đó thêm lại, nhưng ghi nghĩa là <code>DA_GIAO</code>. Phép kiểm nào trong bốn phép phát hiện lỗi thứ hai?')}</p>`,

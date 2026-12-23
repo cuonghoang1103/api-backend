@@ -26,6 +26,7 @@ import { chuanDeAnh, kemChuTrongAnh } from './exam/deAnh.js';
 import { biAn } from './exam/deAn.js';
 import { luuLuotHoi } from './exam/lichSuHoi.js';
 import { chanCauDangThi } from './exam/khoaDeDangThi.js';
+import { themTraiDapAn } from './exam/traiDapAn.js';
 import type { PaperFe } from './exam/moPhong.js';
 import { giaiMaThucThe, RE_THE_HTML } from '../utils/boTheHtml.js';
 import { prisma } from '../config/database.js';
@@ -155,13 +156,14 @@ async function napLuotAi(attemptId: number, questionId: number, userId: number) 
       language: null, starterCode: null, sampleSolution: null, expectedOutput: null, rubric: null as unknown, sectionId: /^s\d+$/.test(c.nhom) ? Number(c.nhom.slice(1)) : null,
     };
     const vt = attempt.exam.questions.findIndex((q) => q.id === c.id);
-    return { attempt, question: c.chiAnh ? kemChuTrongAnh(cau, attempt.exam.course?.courseCode, giay.deThat?.code, vt >= 0 ? vt : i) : cau, courseLabel: attempt.exam.course?.courseCode || attempt.exam.title };
+    const [question] = await themTraiDapAn(attempt.exam.courseId, userId, [c.chiAnh ? kemChuTrongAnh(cau, attempt.exam.course?.courseCode, giay.deThat?.code, vt >= 0 ? vt : i) : cau]);
+    return { attempt, question, courseLabel: attempt.exam.course?.courseCode || attempt.exam.title };
   }
   const de = chuanDeAnh(attempt.exam, attempt.exam.course?.courseCode);
   const viTri = de.questions.findIndex((q) => q.id === questionId);
   if (viTri < 0) throw new AppError('Không tìm thấy câu hỏi.', 404);
   // Câu chỉ có ảnh: AI không nhìn ảnh, nên đưa chữ đã đọc sẵn từ trang đề.
-  const question = kemChuTrongAnh(de.questions[viTri], attempt.exam.course?.courseCode, attempt.exam.code, viTri);
+  const [question] = await themTraiDapAn(attempt.exam.courseId, userId, [kemChuTrongAnh(de.questions[viTri], attempt.exam.course?.courseCode, attempt.exam.code, viTri)]);
   return { attempt, question, courseLabel: attempt.exam.course?.courseCode || attempt.exam.title };
 }
 
@@ -177,12 +179,13 @@ export async function loadPracticeContext(questionId: number, userId: number) {
   if (!Number.isInteger(questionId) || questionId <= 0) throw new AppError('Không tìm thấy câu hỏi.', 404);
   const question = await prisma.examQuestion.findUnique({
     where: { id: questionId },
-    include: { exam: { select: { id: true, source: true, title: true, isPublished: true, course: { select: { courseCode: true } } } } },
+    include: { exam: { select: { id: true, courseId: true, source: true, title: true, isPublished: true, course: { select: { courseCode: true } } } } },
   });
   // Đề chưa công bố hoặc đang ẩn: câu đã gán chương cũng chưa được đưa ra luyện.
   if (!question || question.sectionId == null || !question.exam.isPublished || await biAn(question.exam)) throw new AppError('Không tìm thấy câu hỏi.', 404);
   await chanCauDangThi(userId, question);
-  return { question, courseLabel: question.exam.course?.courseCode || question.exam.title };
+  const [kem] = await themTraiDapAn(question.exam.courseId, userId, [question]);
+  return { question: kem, courseLabel: question.exam.course?.courseCode || question.exam.title };
 }
 
 /** "Hiện đáp án" — KHÔNG gọi AI, tra thẳng dữ liệu đã có. Mở cho mọi tài

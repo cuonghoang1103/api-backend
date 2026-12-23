@@ -416,12 +416,15 @@ export default {
             },
             {
               "text": "To describe a use case that includes other use cases|||Để mô tả một use case bao gồm các use case khác"
+            },
+            {
+              "text": "To describe functionality that is common to more than one use case|||Để mô tả chức năng chung của nhiều hơn một use case"
             }
           ],
           "correctIndexes": [
-            2
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Only three options were visible in the source image (no D option present). An inclusion/include relationship lets a base use case factor out common or lengthy behavior into a separate use case that gets included; option C is the closest available description of this composing relationship among use cases. A is a circular restatement, and B mischaracterizes it as being only about interaction length rather than reuse of common behavior.</p><p><strong>Note:</strong> The question itself is flawed: the right option is missing. In the textbook (Gomaa, chapter 6) the answer is &quot;to describe functionality that is common to more than one use case&quot;. Remember that one; papers mark different options here.</p></div><div class=\"ml-vi\"><p>Chỉ có ba đáp án xuất hiện trong ảnh gốc (không có đáp án D). Quan hệ include cho phép một use case cơ sở tách hành vi chung/dài ra thành một use case riêng được bao hàm vào; đáp án C là mô tả gần đúng nhất trong số các lựa chọn có sẵn về quan hệ kết hợp giữa các use case. A chỉ lặp vòng vo, còn B mô tả sai khi cho rằng chỉ liên quan đến độ dài tương tác thay vì tái sử dụng hành vi chung.</p><p><strong>Lưu ý:</strong> Bản thân đề có lỗi: thiếu phương án đúng. Trong sách (Gomaa, chương 6), đáp án là &quot;to describe functionality that is common to more than one use case&quot; (tả chức năng chung của nhiều use case). Hãy nhớ ý này; mỗi đề ở đây chấm một ý khác.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An inclusion use case holds the steps that several use cases share, so each of them can include it instead of repeating them (D). A only repeats the name. B is not a reason to split. C describes the base use case, the one that includes.</p><p>Option D: This option is missing in the original picture; it was added from the textbook (Gomaa, Software Modeling and Design, chapter 6, exercise 6, page 92, answer c).</p></div><div class=\"ml-vi\"><p>Inclusion use case chứa các bước mà nhiều use case dùng chung, để mỗi use case gộp vào thay vì viết lại (D). A chỉ lặp lại tên gọi. B không phải lý do để tách. C tả use case gốc, tức bên đi gộp.</p><p>Phương án D: Ảnh đề gốc thiếu phương án này; phần thêm lấy từ sách (Gomaa, Software Modeling and Design, chương 6, bài tập 6, trang 92, đáp án c).</p></div>"
         },
         {
           "kind": "MCQ",

@@ -10,7 +10,7 @@
  * write through the same providers, so they stay in step with this page.
  */
 
-import { Monitor, Moon, Sun, Languages, Sparkles, Check, Bot } from 'lucide-react';
+import { Monitor, Moon, Sun, Languages, Sparkles, Check, Bot, Crown } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { useLocaleContext } from '@/context/LocaleContext';
 import { usePreferencesStore } from '@/store/preferencesStore';
@@ -18,6 +18,9 @@ import {
   SettingsPage, SettingsCard, SettingsRow, Toggle, SyncBadge,
 } from '@/components/settings/primitives';
 import { cn } from '@/lib/utils';
+import { AnhNguoiDung, TenNguoiDung, mucCuaToi } from '@/components/nguoi-dung';
+import { usePro } from '@/hooks/usePro';
+import { useAuthStore } from '@/store/authStore';
 import CaiDatChuDeMua from '@/components/chuDeMua/CaiDatChuDeMua';
 
 function OptionCard({
@@ -73,6 +76,12 @@ export default function AppearanceSettingsPage() {
   const { locale, setLocale } = useLocaleContext();
 
   const reduceMotion = usePreferencesStore((s) => s.reduceMotion);
+  const hieuUngTen = usePreferencesStore((s) => s.hieuUngTen) !== false;
+  const setHieuUngTen = usePreferencesStore((s) => s.setHieuUngTen);
+  const { status } = usePro();
+  const mucToi = mucCuaToi(status);
+  const toi = useAuthStore((s) => s.user);
+  const tenToi = toi?.displayName || toi?.fullName || toi?.username || '';
   const setReduceMotion = usePreferencesStore((s) => s.setReduceMotion);
   // `!== false` — người dùng cũ chưa có khoá này, mặc định là BẬT.
   const hienTroLy = usePreferencesStore((s) => s.hienTroLy) !== false;
@@ -153,6 +162,20 @@ export default function AppearanceSettingsPage() {
           }
         />
       </SettingsCard>
+
+      {mucToi && (
+        <SettingsCard title="Khung ảnh và tên" icon={<Crown className="h-4 w-4" />}>
+          <div className="mb-3 flex items-center gap-4 rounded-xl px-4 py-4" style={{ background: 'var(--bg-surface)' }}>
+            <AnhNguoiDung src={toi?.avatarUrl} ten={tenToi} co={56} muc={mucToi} tinh={!hieuUngTen} />
+            <span className="min-w-0 text-base font-semibold"><TenNguoiDung ten={tenToi} muc={mucToi} tinh={!hieuUngTen} /></span>
+          </div>
+          <SettingsRow
+            label="Hiệu ứng khung và tên của tôi"
+            description="Mọi người thấy vòng sáng quanh ảnh và ánh kim lướt qua tên bạn ở bình luận, trang cá nhân, bảng xếp hạng. Tắt đi thì khung, màu tên và huy hiệu vẫn còn, chỉ đứng yên."
+            control={<Toggle checked={hieuUngTen} onChange={setHieuUngTen} label="Hiệu ứng khung và tên của tôi" />}
+          />
+        </SettingsCard>
+      )}
 
       <SettingsCard title="Chuyển động" icon={<Sparkles className="h-4 w-4" />}>
         <SettingsRow

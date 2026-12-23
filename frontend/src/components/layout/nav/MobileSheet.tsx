@@ -24,6 +24,9 @@ import { X } from '@phosphor-icons/react/dist/csr/X';
 import { Translate } from '@phosphor-icons/react/dist/csr/Translate';
 import { lockScroll, unlockScroll } from '@/lib/scrollLock';
 import { UserAvatar } from '@/components/common/UserAvatar';
+import { TenNguoiDung, mucCuaToi } from '@/components/nguoi-dung';
+import { usePro } from '@/hooks/usePro';
+import { usePreferencesStore } from '@/store/preferencesStore';
 import { MENU_HUE, MENU_LABEL, MENU_ORDER, CONTACT, menuForPath, uiCopy, type MenuId } from './navLabels';
 import { ACCOUNT_LINKS, NAV_TREE, TONE, isActivePath, isVisible, toneOf, visibleMenu, type NavItem, type Viewer } from './navTree';
 import { logoutEverywhere } from './navActions';
@@ -72,6 +75,8 @@ function Row({ it, hue, tone, lang, pathname, onClose }: { it: NavItem; hue: str
 export default function MobileSheet(props: MobileSheetProps) {
   const { open, lang, viewer, pathname, user, isPro, theme, onClose } = props;
   const reduce = useReducedMotion();
+  const mucToi = mucCuaToi(usePro().status);
+  const tinhToi = usePreferencesStore((p) => p.hieuUngTen) === false;
   const t = uiCopy(lang);
   const sheetRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
@@ -167,7 +172,7 @@ export default function MobileSheet(props: MobileSheetProps) {
                 <motion.div className={s.sheetAccount} {...rise(1)}>
                   <UserAvatar size={40} className="rounded-xl shrink-0" />
                   <div style={{ minWidth: 0 }}>
-                    <div className={s.userName} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</div>
+                    <div className={s.userName} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}><TenNguoiDung ten={name} muc={mucToi} tinh={tinhToi} /></div>
                     {user?.email && <div className={s.userMail} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.email}</div>}
                   </div>
                 </motion.div>

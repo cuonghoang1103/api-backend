@@ -12,6 +12,7 @@ import { MessageSquare, Loader2, Pencil, Trash2, Send, X, Sparkles, ChevronDown,
 import { examApi, type ExamQuestionComment } from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
+import { AnhNguoiDung, TenNguoiDung, docMuc } from '@/components/nguoi-dung';
 
 /** Ngôn ngữ của phòng thi (nút EN/VI của trang), không phải ngôn ngữ chung. App desktop không truyền ⇒ tiếng Việt như cũ. */
 const NgonNgu = createContext(true);
@@ -135,14 +136,7 @@ function Avatar({ author, isAi }: { author: ExamQuestionComment['author']; isAi:
       </div>
     );
   }
-  return author.avatarUrl ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={author.avatarUrl} alt={name(author)} className="h-8 w-8 shrink-0 rounded-full object-cover" />
-  ) : (
-    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-[var(--text-primary)]" style={{ background: 'var(--bg-surface-hover, var(--border-color))' }}>
-      {name(author).slice(0, 1).toUpperCase()}
-    </div>
-  );
+  return <AnhNguoiDung src={author.avatarUrl} ten={name(author)} co={32} muc={docMuc(author)} tinh={author.tinh} anDau />;
 }
 
 // Ngưỡng "dài" tính theo SỐ KÝ TỰ, quyết định ngay lúc render — không đo
@@ -235,7 +229,7 @@ function CommentItem({ comment, myId, isAuthed, onChanged, onReply, posting }: {
       <div className="min-w-0 flex-1">
         <div className="rounded-xl border px-3 py-2" style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)' }}>
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>{comment.isAi ? 'CuongMini' : name(comment.author)}</span>
+            <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>{comment.isAi ? 'CuongMini' : <TenNguoiDung ten={name(comment.author)} muc={docMuc(comment.author)} tinh={comment.author.tinh} />}</span>
             {comment.isAi && (
               <span className="rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase text-[var(--bg-card)]" style={{ background: 'var(--text-primary)' }}>AI</span>
             )}

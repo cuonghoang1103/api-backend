@@ -173,7 +173,7 @@ sharp.concurrency(2)   // cap libvips to 2 threads per operation
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — API documentation</span><span class="lc-sub">sharp.pixelplumbing.com/api-constructor — the constructor, clone(), and chaining contract.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">libvips — How it works</span><span class="lc-sub">libvips.github.io/libvips/API/current/How-it-opens-files.html — the demand-driven streaming model.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — Performance</span><span class="lc-sub">sharp.pixelplumbing.com/performance — benchmark vs ImageMagick/GraphicsMagick.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/imageOptimizer.ts</span><span class="lc-sub">Hai try/catch đặt đúng ở <code>metadata()</code> và <code>toBuffer()</code> — hai chỗ duy nhất libvips fail được.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/imageOptimizer.ts</span><span class="lc-sub">Two try/catch blocks, exactly around <code>metadata()</code> and <code>toBuffer()</code>, the only two places where libvips can fail.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Bài 1.1</span>

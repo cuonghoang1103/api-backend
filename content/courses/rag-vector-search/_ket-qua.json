@@ -938,7 +938,7 @@
   ]
  },
  "9-1-ngay": {
-  "bam": "4338ec454a057e",
+  "bam": "e9adfc4f579fe2",
   "ra": [
    "$ uv run a_day.py\n3 jobs\n   handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\n   handbook/cong-tac-phi.md: ValueError, try 1\n   handbook/tien-thu-ho.md: ValueError, try 1\nleft: handbook/cong-tac-phi.md handbook/tien-thu-ho.md\n297 rules",
    "$ uv run a_day.py\n3 jobs\n   handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\n   handbook/cong-tac-phi.md: ValueError, try 1\n   handbook/tien-thu-ho.md: ValueError, try 1\nleft: handbook/cong-tac-phi.md handbook/tien-thu-ho.md\n297 rules"
@@ -952,7 +952,7 @@
   ]
  },
  "9-1-trao": {
-  "bam": "b6db579209fe80",
+  "bam": "4a712df88d1021",
   "ra": [
    "$ uv run new_model.py\nfilled: 359 | asks with e5-small@614241f|passage: |512 1\nsaved: handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\nempty in next: 1\nexchanged, 1 filled late | asks with paraphrase||128 1\nold worker: the column holds 'paraphrase||128', you write 'e5-small@614241f|passage: |512'\nsaved: handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\nway back, filled: 1 | place 1",
    "$ uv run new_model.py\nfilled: 359 | asks with e5-small@614241f|passage: |512 1\nsaved: handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\nempty in next: 1\nexchanged, 1 filled late | asks with paraphrase||128 1\nold worker: the column holds 'paraphrase||128', you write 'e5-small@614241f|passage: |512'\nsaved: handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\nway back, filled: 1 | place 1"
@@ -1036,17 +1036,17 @@
   ]
  },
  "9-5-sang": {
-  "bam": "6db956fafaff93",
+  "bam": "3206958d32f8ae",
   "ra": [
    "$ uv run bad_morning.py\nTuesday, half past six:\n   (nothing)\nWednesday, half past six:\n   no night run since midnight, the last one: 09/12 02:30\n   silent: 17 of 40, before 140 of 1120\n   file is not read: handbook/lam-them-gio.md (ValueError)\n   ends on 2025-12-31 without a successor: ST24-6\n   quoted for the first time: NB-7",
    "$ uv run bad_morning.py\nTuesday, half past six:\n   (nothing)\nWednesday, half past six:\n   no night run since midnight, the last one: 09/12 02:30\n   silent: 17 of 40, before 140 of 1120\n   file is not read: handbook/lam-them-gio.md (ValueError)\n   ends on 2025-12-31 without a successor: ST24-6\n   quoted for the first time: NB-7"
   ]
  },
  "9-5-test": {
-  "bam": "527170d11ce917",
+  "bam": "d42e4ab0c535a0",
   "ra": [
-   "$ uv run pytest -q test_upkeep.py\n.........................                                                [100%]\n25 passed in …s",
-   "$ uv run pytest -q test_upkeep.py\n.........................                                                [100%]\n25 passed in …s"
+   "$ uv run pytest -q test_upkeep.py\n..........................                                               [100%]\n26 passed in …s",
+   "$ uv run pytest -q test_upkeep.py\n..........................                                               [100%]\n26 passed in …s"
   ]
  },
  "10-1-doc": {

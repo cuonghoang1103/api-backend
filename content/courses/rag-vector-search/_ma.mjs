@@ -2399,7 +2399,23 @@ UPDATE jobs SET tries = tries + 1, problem = %s,
     not_before = clock_timestamp() + interval '1 minute' * 2 ^ tries
 WHERE origin = %s
 """
+WHICH = """
+SELECT col_description(attrelid, attnum) FROM pg_attribute
+WHERE attrelid = 'pieces'::regclass AND attname = 'embedding'
+"""
 type Read = Callable[[str], list[Passage]]
+
+
+def asks_with(db: psycopg.Connection) -> str | None:
+    """⟦with which model must a question be asked now?|||bây giờ phải hỏi bằng mô hình nào?⟧"""
+    return db.execute(WHICH).fetchone()[0]
+
+
+def check_model(db: psycopg.Connection, writes_with: str) -> None:
+    """⟦whoever writes calls this first; no comment yet: there was no exchange|||ai sắp ghi thì gọi hàm này trước; chưa có ghi chú: chưa từng tráo⟧"""
+    holds = asks_with(db)
+    if holds and holds != writes_with:
+        raise ValueError(f"the column holds {holds!r}, you write {writes_with!r}")
 
 
 def want(db: psycopg.Connection, origin: str) -> None:
@@ -2426,6 +2442,7 @@ def sync_file(
 
 def work(db: psycopg.Connection, read: Read, store: Cache) -> str:
     """⟦one job, or "" if there is none for us just now|||làm một việc, hoặc "" nếu lúc này không có việc⟧"""
+    check_model(db, store.recipe)
     with db.transaction():
         # ⟦the same sign on the door as in sync.py: workers together, the night alone|||cùng tấm biển với sync.py: thợ làm chung được, ca đêm thì làm một mình⟧
         door = "SELECT pg_try_advisory_xact_lock_shared(20261223)"
@@ -2652,7 +2669,7 @@ def concerns(db: psycopg.Connection, today: date) -> list[str]:
     if last is None or last < end:
         when = f"{last.astimezone(VIET_NAM):%d/%m %H:%M}" if last else "never"
         result.append(f"no night run since midnight, the last one: {when}")
-    result += [f"the night run could not use {origin}" for origin in problems]
+    result += [f"the night run {problem}" for problem in problems]
     if deleted:
         result.append(f"the night run deleted {deleted} rules: was that wanted?")
     now, before = counts(db, start, end), counts(db, past, start)
@@ -2702,10 +2719,6 @@ from embed import Embedder
 MISSING = "SELECT passage_id, part, text FROM pieces WHERE {} IS NULL ORDER BY 1, 2"
 # ⟦AND text: if somebody has just changed the words, this vector belongs to nobody|||AND text: nếu có người vừa đổi chữ thì vector này không còn là của ai⟧
 SET = "UPDATE pieces SET {} = %s WHERE passage_id = %s AND part = %s AND text = %s"
-WHICH = """
-SELECT col_description(attrelid, attnum) FROM pg_attribute
-WHERE attrelid = 'pieces'::regclass AND attname = 'embedding'
-"""
 
 
 def begin(db: psycopg.Connection, old: str, new: str) -> None:
@@ -2714,18 +2727,6 @@ def begin(db: psycopg.Connection, old: str, new: str) -> None:
     for column, model in (("embedding", old), ("next", new)):
         note = sql.SQL("COMMENT ON COLUMN pieces.{} IS {}")
         db.execute(note.format(sql.Identifier(column), sql.Literal(model)))
-
-
-def asks_with(db: psycopg.Connection) -> str | None:
-    """⟦with which model must a question be asked now?|||bây giờ phải hỏi bằng mô hình nào?⟧"""
-    return db.execute(WHICH).fetchone()[0]
-
-
-def check_model(db: psycopg.Connection, writes_with: str) -> None:
-    """⟦whoever writes calls this first; no comment yet: there was no exchange|||ai sắp ghi thì gọi hàm này trước; chưa có ghi chú: chưa từng tráo⟧"""
-    holds = asks_with(db)
-    if holds and holds != writes_with:
-        raise ValueError(f"the column holds {holds!r}, you write {writes_with!r}")
 
 
 def fill(db: psycopg.Connection, column: str, model: Embedder) -> int:
@@ -2756,7 +2757,7 @@ const NIGHT_SQL = `
 CREATE TABLE IF NOT EXISTS runs (
     name     text NOT NULL,
     at       timestamptz NOT NULL DEFAULT now(),
-    problems text[] NOT NULL,        -- ⟦which files it could not use|||những tệp không dùng được⟧
+    problems text[] NOT NULL,        -- ⟦what a person must look at|||những gì cần người xem⟧
     deleted  int NOT NULL            -- ⟦how many rules it has deleted|||đã xoá bao nhiêu quy định⟧
 );
 `;
@@ -2769,9 +2770,9 @@ from collections.abc import Callable, Collection
 
 import psycopg
 
-from change_model import check_model
 from data import Passage
 from db import connect
+from jobs import check_model
 from sync import Readers, everything, prepare, sync
 from vector_cache import Cache
 
@@ -2823,13 +2824,19 @@ def night(
     check_model(db, store.recipe)
     (start,) = db.execute("SELECT clock_timestamp()").fetchone()
     readers = careful(db, readers, may_lose)
-    count, problems = patiently(lambda: sync(db, readers, store), tries, pause)
+    try:
+        count, problems = patiently(lambda: sync(db, readers, store), tries, pause)
+    except ValueError as e:
+        # ⟦one rule in two files, perhaps moved: nothing written, and we say why|||một quy định ở hai tệp, có khi vừa chuyển: chưa ghi gì, và nói vì sao⟧
+        db.execute(RAN, [[f"stopped: {e}"], 0])
+        return {"everything": str(e)}
     # ⟦read well tonight: no job any more, unless somebody has saved it since|||đêm nay đọc tốt: hết việc, trừ khi từ đó có người lưu lại⟧
     good = [origin for origin in readers if origin not in problems]
     db.execute(
         "DELETE FROM jobs WHERE origin = ANY(%s) AND wanted < %s", [good, start]
     )
-    db.execute(RAN, [sorted(problems), count["deleted"]])
+    unused = [f"could not use {origin}" for origin in sorted(problems)]
+    db.execute(RAN, [unused, count["deleted"]])
     return problems
 
 

@@ -144,6 +144,12 @@ echo
 echo "6) Sitemap"
 # 7.6k URL ~ vài MB và route là force-dynamic, 60s từng là quá chật.
 sm=$(curl -sS --max-time 180 "$BASE/sitemap.xml" 2>/dev/null)
+# Từ 24/12/2026 sitemap.xml là mục lục ⇒ gộp các tệp con (đổi tên miền về $BASE để kiểm được cả bản ở máy).
+if printf '%s' "$sm" | grep -q '<sitemapindex'; then
+  con=$(printf '%s' "$sm" | grep -oE '<loc>[^<]+</loc>' | sed -E 's#</?loc>##g; s#^https://[^/]+##')
+  sm=""; for u in $con; do t=$(curl -sS --max-time 180 "$BASE$u" 2>/dev/null); printf '     %-28s %s URL\n' "$u" "$(printf '%s' "$t" | grep -c '<loc>')"; sm="$sm
+$t"; done
+fi
 tot=$(printf '%s' "$sm" | grep -c '<loc>')
 cl=$(printf '%s' "$sm" | grep -c '<loc>[^<]*/code-lab/')
 echo "     tổng URL: $tot   (trong đó /code-lab/: $cl)"

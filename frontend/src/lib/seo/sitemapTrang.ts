@@ -6,7 +6,8 @@ import { STAGES as PROCESS_STAGES } from '@/app/about/quy-trinh/data'
 import { khoaCongKhai, layMoiTrang, ngayThat, type Trang } from '@/lib/seo/sitemapData'
 
 /**
- * sitemap.xml — auto-generated at build time + ISR'd by Next.
+ * sitemap-trang.xml — mọi trang NGOÀI bài giáo trình (24/12/2026: /sitemap.xml thành mục lục của các tệp sitemap,
+ * xem app/sitemap.xml/route.ts). Hàm này chỉ kê URL; XML do lib/seo/sitemapXml.ts viết.
  *
  * Strategy:
  * - Static pages (homepage, courses list, etc.) are hard-coded.
@@ -24,9 +25,6 @@ import { khoaCongKhai, layMoiTrang, ngayThat, type Trang } from '@/lib/seo/sitem
  * lastModified (22/12/2026): chỉ ghi khi có ngày THẬT. Trang tĩnh, từ điển lệnh… không có ngày ⇒ bỏ hẳn; ghi "giờ hiện
  * tại" ở mọi lượt gọi khiến Google bỏ qua lastmod của cả site. Khoá học và dự án cũng BỎ: xem ghi chú ở courseUrls.
  *
- * `revalidate = 3600` re-runs the data fetch every hour without
- * a full rebuild. Combined with Next's static caching, this means
- * a fresh sitemap within an hour of a new course / post going live.
  */
 
 const SITE_URL = 'https://cuongthai.com'
@@ -37,7 +35,7 @@ const SITE_URL = 'https://cuongthai.com'
 // carries the full URL set (never a static-only subset). The fetches below run
 // in parallel with a tight 3s timeout, so the live render stays fast (≤3s
 // worst-case) — which is what avoids Google Search Console's fetch timeout.
-export const dynamic = 'force-dynamic'
+// (`dynamic = 'force-dynamic'` nằm ở app/sitemap-trang.xml/route.ts.)
 
 type ListResp<T> = {
   success: boolean
@@ -66,7 +64,7 @@ async function layTrang<T>(path: string, timeoutMs = 3000): Promise<Trang<T> | n
 
 const safeFetch = async <T,>(path: string): Promise<T[]> => (await layTrang<T>(path))?.data ?? []
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default async function sitemapTrang(): Promise<MetadataRoute.Sitemap> {
   // ── Static pages ──────────────────────────────────────────
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, changeFrequency: 'weekly', priority: 1.0 },

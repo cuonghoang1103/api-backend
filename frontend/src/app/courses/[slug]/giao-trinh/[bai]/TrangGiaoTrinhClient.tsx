@@ -6,6 +6,7 @@ import { coursesApi } from '@/lib/api';
 import { useTheme } from '@/context/ThemeContext';
 import { useTranslation } from '@/context/LocaleContext';
 import { useAuthStore } from '@/store/authStore';
+import { duongGiaoTrinh } from '@/lib/seo/giaoTrinhSeo';
 import GiaoTrinh from '@/components/courses/giao-trinh/GiaoTrinh';
 import type { GiaoTrinhBai } from '@/components/courses/giao-trinh/kieu';
 import s from './trang.module.css';
@@ -46,6 +47,12 @@ export default function TrangGiaoTrinhClient({ slug, bai, banDau, ngonBanDau }: 
             ? <GiaoTrinh bai={d} ngon={ngonD} daDangNhap={dangNhap} duongVe={`/courses/${slug}/giao-trinh/${bai}`} />
             : d.moTa && <p>{d.moTa}</p>}
           <p className={s.cuoi}><Link href={vaoHoc}>{en ? 'Open the full lesson' : 'Vào học bài đầy đủ'}</Link></p>
+          {(d.lienTruoc || d.lienSau) && (
+            <nav className={s.lienKe} aria-label={en ? 'Lessons before and after' : 'Bài trước và bài sau'}>
+              {d.lienTruoc && <Link href={duongGiaoTrinh(slug, d.lienTruoc.slug)}><small>{en ? 'Previous lesson' : 'Bài trước'}</small>{d.lienTruoc.ten}</Link>}
+              {d.lienSau && <Link href={duongGiaoTrinh(slug, d.lienSau.slug)} className={s.sau}><small>{en ? 'Next lesson' : 'Bài sau'}</small>{d.lienSau.ten}</Link>}
+            </nav>
+          )}
         </>}
         {!d && hong && <p role="alert">{ngon === 'en' ? 'This lesson could not be loaded. Try again in a moment.' : 'Chưa tải được bài này. Bạn thử lại sau một lát.'}</p>}
       </div>

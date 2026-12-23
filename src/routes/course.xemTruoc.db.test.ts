@@ -12,6 +12,7 @@ import jwt from 'jsonwebtoken';
 import { config } from '../config/env.js';
 import { prisma } from '../config/database.js';
 import { errorHandler } from '../middleware/errorHandler.js';
+import { _quenChiMuc } from '../services/course/xemTruoc/chiMuc.js';
 import { _demNoiDung, dongBoKhoa, napRoadmapCu, napTepHinh, napTepSoan } from '../services/course/xemTruoc/index.js';
 
 const RUN = process.env.WORK_DB_TEST === '1';
@@ -144,6 +145,25 @@ describe('Xem trước và giáo trình', { skip: !RUN }, () => {
     const r = await goi(`/${khoa.slug}/bai/${bai.mot!.slug}/giao-trinh`);
     assert.equal(r.d.hinh.alt, 'cuốn sổ'); assert.doesNotMatch(JSON.stringify(r.d), /LOI-NHAC/);
     assert.equal((await napTepHinh(khoa.slug, {})).go, 1);
+  });
+
+  it('chi-muc: kê đúng bài công khai, đếm đúng phần khách đọc được; khoá nháp, khoá riêng, bài nháp không có mặt', async () => {
+    _quenChiMuc();
+    const r = await goi(`/giao-trinh/chi-muc?lang=vi&khoa=${khoa.slug},${kin.slug},${rieng.slug},khong-co-that,../../x`);
+    assert.equal(r.ma, 200);
+    assert.deepEqual(r.d.map((b: any) => b.slug), ['mot', 'hai', 'ba'].map((n) => bai[n]!.slug));
+    for (const b of r.d) { assert.equal(b.mienPhi, true); assert.equal(b.loai, 'VIDEO'); assert.match(b.ten, /\|\|\|/); assert.doesNotMatch(JSON.stringify(b), /BI-MAT/); }
+    // Lệnh bị khoá với khách không được tính là chữ đọc được; số ở trang bài và ở danh sách là một.
+    const d = (await goi(`/${khoa.slug}/bai/${bai.ba!.slug}/giao-trinh`)).d;
+    assert.ok(d.khoaPhan.includes('lenh')); assert.equal(d.seo.soChu, r.d[2].soChu); assert.ok(d.seo.soChu > 40 && d.seo.soChu < 600, String(d.seo.soChu));
+    assert.equal((await goi('/giao-trinh/chi-muc')).d.length, 0);
+  });
+
+  it('bài liền trước / liền sau theo thứ tự khoá, bỏ bài nháp', async () => {
+    const ke = async (n: string) => { const { d } = await goi(`/${khoa.slug}/bai/${bai[n]!.slug}/giao-trinh`); return [d.lienTruoc?.slug ?? null, d.lienSau?.slug ?? null]; };
+    assert.deepEqual(await ke('mot'), [null, bai.hai!.slug]);
+    assert.deepEqual(await ke('hai'), [bai.mot!.slug, bai.ba!.slug]);
+    assert.deepEqual(await ke('ba'), [bai.hai!.slug, null]);
   });
 
   it('?mau=1 trả bản tô màu; không có tham số thì đúng từng ký tự như CSDL', async () => {

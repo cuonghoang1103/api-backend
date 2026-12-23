@@ -137,11 +137,14 @@ export interface TrangKhoaV2Props {
   setReviewContent: (v: string) => void;
   submittingReview: boolean;
   submitReview: () => Promise<void>;
+  /** Đặt dưới cùng, trong khung nội dung (mục "Đọc từng bài" do page.tsx đưa vào). */
+  cuoiTrang?: ReactNode;
 }
 
 const PHAN_CACH_MUC = 'mt-12 border-t border-ct-border pt-10';
 
 export default function TrangKhoaV2({
+  cuoiTrang,
   course,
   locale,
   en,
@@ -913,6 +916,7 @@ export default function TrangKhoaV2({
             )}
           </div>
         </div>
+        {cuoiTrang}
       </div>
 
       {coNutChinh && (

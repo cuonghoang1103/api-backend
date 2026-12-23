@@ -14,9 +14,11 @@ import { logger } from '../../../utils/logger.js';
 import { taoLruByte } from '../../../utils/lruByte.js';
 import { pickLang } from '../../../utils/songNgu.js';
 import { laRiengAdmin, quyenXemBai } from '../quyenNoiDung.js';
+import { COT_QUYEN, hieuLucKhoa } from '../cheDoQuyen.js';
 import { loai, toHtml, toMau, LOP, type Mau } from '../toMau/toMauLenh.js';
 import { LA_SHELL, tenShiki, toMauKhoi } from '../toMau/toMauKhoi.js';
 import { chonCauHoi, type CauQuiz } from './cauHoi.js';
+import { soChuKhach } from './chiMuc.js';
 import { NHAY_THAT } from './dom.js';
 import { COT_RUT, COT_SOAN, type BaiSoan, type CauHoiBai, type HinhBai, type Khoi, type ManhNghia, type Phan, type TepSoan } from './kieu.js';
 import { laTiengViet, noiBai, PHIEN_BAN_RUT, rutXemTruoc, soCuaBai, type BaiNoi, type KetQuaRut, type LenhRut, type MoXeRut, type NgonNgu } from './rut.js';
@@ -378,7 +380,7 @@ export async function docGiaoTrinh(khoaSlug: string, bai: string, userId: number
     where: { ...loc, section: { course: { slug: khoaSlug } } },
     select: {
       id: true, slug: true, title: true, description: true, isPublished: true, videoDurationSeconds: true, sortOrder: true, lessonType: true, xemTruoc: true,
-      section: { select: { id: true, title: true, sortOrder: true, course: { select: { id: true, slug: true, title: true, status: true, isPublished: true } } } },
+      section: { select: { id: true, title: true, sortOrder: true, course: { select: { ...COT_QUYEN, slug: true, title: true, status: true, isPublished: true } } } },
     },
   });
   const khoa = l?.section.course;
@@ -404,7 +406,17 @@ export async function docGiaoTrinh(khoaSlug: string, bai: string, userId: number
   const ke = await prisma.lesson.findFirst({
     where: { isPublished: true, sectionId: l.section.id, OR: [{ sortOrder: { gt: l.sortOrder } }, { sortOrder: l.sortOrder, id: { gt: l.id } }] }, orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }], select: { slug: true, title: true },
   });
+  // Bài liền trước / liền sau trong CẢ khoá (qua ranh giới chương), chỉ tính bài đọc được ở trang này.
+  const thuTu = await prisma.lesson.findMany({
+    where: { isPublished: true, slug: { not: null }, xemTruoc: { some: {} }, section: { courseId: khoa.id }, ...BAI_TINH_TIEN_DO },
+    orderBy: [{ section: { sortOrder: 'asc' } }, { sectionId: 'asc' }, { sortOrder: 'asc' }, { id: 'asc' }], select: { id: true, slug: true, title: true },
+  });
+  const o = thuTu.findIndex((x) => x.id === l.id);
+  const lienKe = (i: number) => { const x = o < 0 ? undefined : thuTu[i]; return x ? { slug: x.slug!, ten: pickLang(x.title, ngon) } : null; };
   const goc = {
+    lienTruoc: lienKe(o - 1), lienSau: lienKe(o + 1),
+    // Số liệu cho luật lập chỉ mục của web (frontend/src/lib/seo/giaoTrinhSeo.ts).
+    seo: { ten: l.title, chuong: l.section.title, loai: l.lessonType, mienPhi: (await hieuLucKhoa(khoa)).kieu === 'FREE', soChu: h ? soChuKhach(h) : 0 },
     id: l.id, slug: l.slug, so, ten: ten!.trim(), tenPhu: phu.join(': ').trim() || null, videoGiay: l.videoDurationSeconds,
     khoa: { slug: khoa.slug, ten: pickLang(khoa.title, ngon) }, chuong: pickLang(l.section.title, ngon), xem,
     nenHocTruoc: (vi?.nenHocTruoc ?? []).map((i) => lienQuan.get(i)).filter(Boolean), dungLaiO: (vi?.dungLaiO ?? []).map((i) => lienQuan.get(i)).filter(Boolean),

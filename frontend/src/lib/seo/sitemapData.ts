@@ -1,5 +1,5 @@
 /**
- * Phần THUẦN của sitemap.xml — tách khỏi app/sitemap.ts để test được bằng node:test.
+ * Phần THUẦN của sitemap.xml — tách khỏi sitemapTrang.ts để test được bằng node:test.
  * Chạy test từ gốc repo: npx tsx --test frontend/src/lib/seo/seo.test.ts
  */
 

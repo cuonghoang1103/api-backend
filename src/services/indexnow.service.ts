@@ -28,6 +28,10 @@ export interface IndexNowResult {
   error?: string;
 }
 
+/** THUẦN. Mọi `<loc>` của site trong một tệp sitemap (hoặc mục lục sitemap); `<image:loc>` không tính. */
+export const urlTrongSitemap = (xml: string): string[] =>
+  [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map((m) => m[1]!.trim()).filter((u) => u.startsWith(`https://${HOST}`));
+
 /**
  * Lấy mọi URL trong sitemap.xml rồi nộp cho IndexNow.
  *
@@ -52,21 +56,17 @@ export async function submitSitemapToIndexNow(): Promise<IndexNowResult> {
       logger.warn('IndexNow: không tải được sitemap', { status: sitemapRes.status });
       return { ok: false, submitted: 0, status: sitemapRes.status, error: 'sitemap fetch failed' };
     }
-    const xml = await sitemapRes.text();
 
-    // ── 2. Rút mọi URL trong <loc>…</loc>, chỉ giữ URL của site ──
-    const urlList: string[] = [];
-    const seen = new Set<string>();
-    const locRegex = /<loc>\s*([^<]+?)\s*<\/loc>/gi;
-    let m: RegExpExecArray | null;
-    while ((m = locRegex.exec(xml)) !== null) {
-      const url = m[1].trim();
-      if (url.startsWith(`https://${HOST}`) && !seen.has(url)) {
-        seen.add(url);
-        urlList.push(url);
-        if (urlList.length >= MAX_URLS) break;
-      }
-    }
+    // ── 2. Rút mọi URL của site. Từ 24/12/2026 sitemap.xml là MỤC LỤC ⇒ mở từng tệp con; tệp con hỏng thì thiếu tệp đó. ──
+    const xml = await sitemapRes.text();
+    const tep = /<sitemapindex[\s>]/i.test(xml)
+      ? await Promise.all(urlTrongSitemap(xml).map(async (u) => {
+        const r = await fetch(u, { signal: AbortSignal.timeout(30_000) }).catch(() => null);
+        if (!r?.ok) { logger.warn('IndexNow: không tải được sitemap con', { url: u, status: r?.status }); return ''; }
+        return r.text();
+      }))
+      : [xml];
+    const urlList = [...new Set(tep.flatMap(urlTrongSitemap))].slice(0, MAX_URLS);
 
     if (urlList.length === 0) {
       logger.warn('IndexNow: sitemap không có URL nào của site', { host: HOST });

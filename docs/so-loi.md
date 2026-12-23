@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Khoá học — mọi bài giáo trình khai địa chỉ chính là /courses (CANONICALGT2412)
+- **Triệu chứng:** thẻ canonical của `/courses/<khoá>/giao-trinh/<bài>` trỏ về `https://cuongthai.com/courses`, tức tự nhận là bản sao của trang danh sách.
+- **Nguyên nhân:** `app/courses/layout.tsx` khai canonical cho riêng trang danh sách nhưng layout truyền xuống mọi trang con; trang bài không khai lại. Trang cũng `noindex` cả khi backend lỗi tạm.
+- **Cách sửa:** `giao-trinh/[bai]/page.tsx` tự khai canonical theo slug ở mọi nhánh; chỉ 404 mới noindex. Bài nào cho Google do MỘT luật quyết: `lib/seo/giaoTrinhSeo.ts` (robots, sitemap và mục "Đọc từng bài" cùng hỏi).
+- **Ảnh hưởng:** chưa mất gì vì các trang này đang noindex, nhưng bỏ noindex mà không sửa thì Google gộp hết về /courses.
+- **Bài học:** đừng đặt canonical ở layout; thêm trang con thì xem thẻ canonical trong HTML thật.
+
 ### 24/12/2026 — Code Lab — HTML gốc trống, bài không tồn tại vẫn trả 200, Google bỏ qua hàng nghìn trang (CODELABSEO2412)
 - **Triệu chứng:** Search Console báo 214 trang `/code-lab` là "404 mềm" và phần lớn trang "đã quét nhưng chưa lập chỉ mục" cũng là Code Lab. Tắt JavaScript thì trang chỉ có vòng quay; địa chỉ bịa trả 200 kèm `index, follow`.
 - **Nguyên nhân:** `code-lab/[trackSlug]/page.tsx` và `[exerciseSlug]/page.tsx` là client component, đề chỉ tải sau khi trang chạy. Không nơi nào kiểm bài có tồn tại; gọi `notFound()` trong trang cũng muộn vì `app/loading.tsx` bọc Suspense nên mã 200 đã gửi. Menu cũng chỉ dựng ở trình duyệt nên HTML không có link tới `/courses`.

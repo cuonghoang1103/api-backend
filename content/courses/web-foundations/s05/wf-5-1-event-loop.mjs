@@ -4,6 +4,7 @@
  */
 import { walkWf, ma, ra, nguon, lienKet } from '../_slides.mjs';
 import { CODE, OUT } from '../_ma.mjs';
+import { labEmbed } from '../../../_labs.mjs';
 
 const G = walkWf('wf-5-1', 'The event loop', 'Event loop', [
   [1, 'The event loop',
@@ -70,6 +71,9 @@ ${ra(OUT['5-1/thu-tu'])}
 <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Take the next task</span><span class="lz-d">The timer, even at 0 ms. Then back to step 2.</span></div>
 </div>
 <p>The rule: <strong>synchronous code first, then all microtasks, then one macrotask</strong>. Promise callbacks always beat timers that were scheduled at the same time.</p>
+
+<p>Now do it one line at a time. Put the four lines in the order you expect, press Run, and watch each callback wait in its queue. The other tabs show the plain call stack, microtasks between two timers, and async/await.</p>
+${labEmbed('dev-lab', 'js', 'loop', 'en', 'four lines, one stack, two queues')}
 
 <h3>Step 3 — a timer cannot interrupt your code</h3>
 ${ma('javascript', CODE['5-1/chan.js'])}
@@ -170,6 +174,9 @@ ${ra(OUT['5-1/thu-tu'])}
 <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Lấy task tiếp theo</span><span class="lz-d">Hẹn giờ, kể cả 0 ms. Rồi quay lại bước 2.</span></div>
 </div>
 <p>Luật: <strong>mã đồng bộ trước, rồi mọi microtask, rồi một macrotask</strong>. Callback của promise luôn thắng hẹn giờ được lên lịch cùng lúc.</p>
+
+<p>Giờ chạy từng dòng một. Xếp bốn dòng theo thứ tự bạn đoán, bấm chạy, rồi xem từng callback đợi trong hàng của nó. Các thẻ còn lại là call stack thuần, microtask chen giữa hai timer, và async/await.</p>
+${labEmbed('dev-lab', 'js', 'loop', 'vi', 'bốn dòng mã, một stack, hai hàng đợi')}
 
 <h3>Bước 3 — hẹn giờ không ngắt được mã của bạn</h3>
 ${ma('javascript', CODE['5-1/chan.js'])}

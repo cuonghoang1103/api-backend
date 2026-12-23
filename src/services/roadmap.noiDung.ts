@@ -57,7 +57,7 @@ export function docNoiDung(slug: string): Record<string, NoiDungBuoc> {
   return d;
 }
 
-const TUYEN_NOI_BO = /^\/(courses|simulation|code-lab|algorithms|cpu-lab|net-lab|os-lab|roadmap|interview|exp-hub|toc-do-mang|exam|language|cv|ct-work|work|tu-dien-lenh|tech-trends|creator|projects)(\/|\?|$)/;
+const TUYEN_NOI_BO = /^\/(courses|simulation|code-lab|algorithms|cpu-lab|net-lab|os-lab|dev-lab|roadmap|interview|exp-hub|toc-do-mang|exam|language|cv|ct-work|work|tu-dien-lenh|tech-trends|creator|projects)(\/|\?|$)/;
 
 /** Lỗi cấu trúc của một mục nội dung (rỗng = hợp lệ). Không kiểm tồn tại bài — việc đó làm ở script với chỉ mục bài. */
 export function kiemNoiDung(nd: NoiDungBuoc): string[] {

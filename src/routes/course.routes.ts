@@ -38,7 +38,7 @@ import { dongBoTheoBai } from '../services/course/xemTruoc/index.js';
 import { cauHinhQuyen, hieuLuc, hieuLucKhoa, quyenHocCongKhai, truongQuyen, type CauHinhQuyen } from '../services/course/cheDoQuyen.js';
 import { isProEffective } from '../services/pro.service.js';
 import { demBaiDaSoan, laDangSoan, tinhBaoGom } from '../services/khoaDaSoan.js';
-import { BAI_TINH_TIEN_DO, laBaiKhongTinh } from '../services/course/baiKhongTinh.js';
+import { baiTinhCuaKhoa, BAI_TINH_TIEN_DO, laBaiKhongTinh } from '../services/course/baiKhongTinh.js';
 import { chiThamKhao, chotThoiLuong, coVideo, giayTiengAnh, giayTin, tongThoiLuong, tongThoiLuongTheoKhoa, type BaiVideo, type TongThoiLuong } from '../services/course/thoiLuongVideo.js';
 import { tinHieuKhachDong } from '../utils/khachDong.js';
 import { laAppIos } from '../utils/appIos.js';
@@ -2360,13 +2360,14 @@ router.post('/:id/progress', authenticate, async (req, res: Response<ApiResponse
     });
 
     const courseLessons = await prisma.lesson.count({
-      where: { section: { courseId }, ...BAI_TINH_TIEN_DO },
+      where: baiTinhCuaKhoa(courseId),
     });
+    // Cùng một tập bài ở tử số và mẫu số: bài nháp không chặn ai ở 99 %, tích bài của khoá khác không cộng vào khoá này.
     const completedCount = await prisma.lessonProgress.count({
       where: {
         enrollmentId: enrollment.id,
         isCompleted: true,
-        lesson: BAI_TINH_TIEN_DO,
+        lesson: baiTinhCuaKhoa(courseId),
       },
     });
 

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Chứng nhận — học xong 100% vẫn không được cấp tờ nếu chưa tích bài Bộ công cụ (CHUNGNHANBCC2412)
+- **Triệu chứng:** khoá đã 100% và "Hoàn thành" nhưng không có chứng nhận; trang Của tôi báo còn thiếu bài. Test `course.boCongCu.db.test.ts` đỏ ở phép kiểm mã chứng nhận.
+- **Nguyên nhân:** hai việc làm song song gặp nhau ở `b608319c7` (lượt chín, 23/12): bài 🧰 Bộ công cụ không tính vào tiến độ, nhưng `chungNhan/dieuKien.ts` và `tongQuan.ts` đếm mọi bài đã xuất bản, kể cả bài đó. Kèm theo: `POST /:id/progress` tính cả bài nháp ở mẫu số và bài của khoá khác ở tử số.
+- **Cách sửa:** một định nghĩa chung `baiTinhCuaKhoa` (`services/course/baiKhongTinh.ts`) cho phần trăm, "xong khoá" và chứng nhận; test tách "xong khoá" khỏi "được cấp tờ" (khoá có quiz vẫn cần quiz từ 80%).
+- **Ảnh hưởng:** người học xong một trong 143 khoá có bài Bộ công cụ từ 23/12. Không mất dữ liệu: vào trang Chứng nhận bấm nhận là được cấp.
+- **Bài học:** test CSDL không chạy trong `npm test` thường (thiếu CSDL thì tự bỏ qua) nên đỏ mười lượt không ai thấy; gộp hai nhánh cùng đụng một luật thì chạy test CSDL của cả hai.
+
 ### 24/12/2026 — Khoá học — khoá nào cũng chiếu cùng một video cài công cụ (VIDEOCONGCU2412)
 - **Triệu chứng:** vào khoá mạng hay DDoS, bài "Bộ công cụ" mở đầu bằng video lấy PostgreSQL làm ví dụ. Mọi khoá đều như vậy, người học tưởng phải cài PostgreSQL.
 - **Nguyên nhân:** `scripts/lib/bo-cong-cu.mjs › dungBai()` gắn video chung `tool-0-1` làm video chính cho mọi khoá, không hỏi khoá cần cài gì. Phần "Một việc, hai cách" hiện video nhóm chỉ vì khoá có dính một công cụ trong nhóm, kể cả công cụ để tới sau.

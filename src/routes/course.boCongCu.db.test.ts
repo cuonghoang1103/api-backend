@@ -18,7 +18,7 @@ const RUN = process.env.WORK_DB_TEST === '1';
 const tag = `bcc-${randomBytes(3).toString('hex')}`;
 
 describe('Bài Bộ công cụ không tính vào tiến độ', { skip: !RUN }, () => {
-  let base = '', server: import('node:http').Server, uid = 0, khoa = 0, tk = '';
+  let base = '', server: import('node:http').Server, uid = 0, khoa = 0, tk = '', certXong: string | undefined;
   const bai: Record<string, number> = {};
   const goi = async (p: string, body?: unknown) => {
     const r = await fetch(`${base}${p}`, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tk}` }, body: body ? JSON.stringify(body) : undefined });
@@ -51,11 +51,34 @@ describe('Bài Bộ công cụ không tính vào tiến độ', { skip: !RUN }, 
     const e = await prisma.enrollment.findFirst({ where: { userId: uid, courseId: khoa } }); assert.equal(Number(e!.progressPercent), 0);
     assert.equal((await ghiDanh())?.progressPercent, 0);
   });
-  it('một bài thật ⇒ 50 %, đủ hai bài thật ⇒ 100 % + chứng nhận, không cần bài Bộ công cụ', async () => {
+  const dong = (courseId = khoa) => prisma.enrollment.findFirstOrThrow({ where: { userId: uid, courseId } });
+  it('XONG KHOÁ: một bài thật ⇒ 50 %, đủ hai bài thật ⇒ 100 % + COMPLETED, không cần bài Bộ công cụ', async () => {
     await xong(bai.a!); assert.equal((await ghiDanh())?.progressPercent, 50);
     await prisma.lessonProgress.deleteMany({ where: { lessonId: bai.bo! } });
-    const r = await xong(bai.b!); assert.equal(r.isCourseComplete, true); assert.ok(r.certificateNumber);
-    const e = await prisma.enrollment.findFirst({ where: { userId: uid, courseId: khoa } }); assert.equal(Number(e!.progressPercent), 100); assert.equal(e!.status, 'COMPLETED');
+    const r = await xong(bai.b!); assert.equal(r.isCourseComplete, true); certXong = r.certificateNumber;
+    const e = await dong(); assert.equal(Number(e.progressPercent), 100); assert.equal(e.status, 'COMPLETED');
+  });
+  it('CHỨNG NHẬN: khoá không có quiz thì xong bài là được cấp, bài Bộ công cụ chưa tích không chặn; số bài trên tờ không tính nó', async () => {
+    assert.ok(certXong, 'đủ bài mà không cấp tờ');
+    assert.equal((await prisma.certificate.findFirstOrThrow({ where: { userId: uid, courseId: khoa } })).soBai, 2);
+  });
+  it('khoá có quiz: xong hết bài ⇒ vẫn 100 % + COMPLETED, nhưng CHƯA cấp tờ tới khi quiz đạt; bài nháp, bài khoá khác không ảnh hưởng', async () => {
+    const quizData = { questions: Array.from({ length: 5 }, (_, i) => ({ id: `q${i}`, question: `Câu ${i}`, options: ['a', 'b'], correctIndex: 1, points: 1 })) };
+    const c = await prisma.course.create({ data: { slug: `${tag}-quiz`, title: `${tag}-quiz`, status: 'PUBLISHED', isPublished: true, accessType: 'FREE', isFree: true,
+      sections: { create: [{ title: 'Chương 1', sortOrder: 0, lessons: { create: [
+        { title: 'bai', slug: `${tag}-q-bai`, sortOrder: 0, isPublished: true, lessonType: 'VIDEO' }, { title: 'bo', slug: `bo-cong-cu-${tag}-q`, sortOrder: 1, isPublished: true, lessonType: 'TOOLKIT' },
+        { title: 'quiz', slug: `${tag}-q-quiz`, sortOrder: 2, isPublished: true, lessonType: 'QUIZ', details: { create: { quizData } } }, { title: 'nhap', slug: `${tag}-q-nhap`, sortOrder: 3, isPublished: false, lessonType: 'VIDEO' },
+      ] } }] }, enrollments: { create: { userId: uid } } } as any, include: { sections: { include: { lessons: true } } } });
+    try {
+      const l = Object.fromEntries((c as any).sections[0].lessons.map((x: any) => [x.title, x.id])) as Record<string, number>;
+      const tich = async (id: number) => (await goi(`/api/v1/courses/${c.id}/progress`, { lessonId: id, isCompleted: true })).body.data;
+      assert.equal((await tich(l.bai!)).isCourseComplete, false);
+      assert.equal((await tich(bai.a!)).isCourseComplete, false, 'bài của khoá khác không được cộng cho đủ số'); assert.equal(Number((await dong(c.id)).progressPercent), 50);
+      const r = await tich(l.quiz!); assert.equal(r.isCourseComplete, true); assert.equal(r.certificateNumber, undefined, 'quiz chưa đạt thì chưa có tờ');
+      const e = await dong(c.id); assert.equal(Number(e.progressPercent), 100); assert.equal(e.status, 'COMPLETED');
+      const n = await goi(`/api/v1/courses/lessons/${l.quiz}/quiz/submit`, { answers: Object.fromEntries(quizData.questions.map((q) => [q.id, [1]])) });
+      assert.match(n.body.data.certificateNumber, /^CT-/, JSON.stringify(n.body));
+    } finally { await prisma.certificate.deleteMany({ where: { courseId: c.id } }); await prisma.course.delete({ where: { id: c.id } }); }
   });
   it('khoá chưa có video của mình ⇒ bộ seed GỠ video chung cũ, chạy lần hai không ghi gì', async () => {
     // @ts-expect-error tệp .mjs của bộ seed, không có kiểu

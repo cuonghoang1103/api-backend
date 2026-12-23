@@ -257,7 +257,7 @@ export default {
 <li><strong>"Interactive modules"</strong> — each layer uses the layer below and serves the layer above, and only its immediate neighbours. HTTP never talks to Ethernet directly. That strict rule is what lets you run HTTP over Wi-Fi, over 5G, or over fibre with no change to HTTP.</li>
 <li><strong>Where the two names in "TCP/IP" live</strong> — TCP is at layer 4, IP is at layer 3. The suite is named after its two most famous members, the way a band is named after the singer; the suite also contains UDP, SCTP, ICMP, ARP, DNS, HTTP and hundreds more.</li>
 </ul>
-<p class="meo">💡 Learn the five layers in Vietnamese-friendly order from the top: <em>Ứng dụng · Giao vận · Mạng · Liên kết dữ liệu · Vật lý</em>. In English, "All PeopleTicking Down Passwords" is a serviceable mnemonic for Application–Presentation–… but for the five-layer stack just use <strong>A-T-N-D-P</strong>.</p>`,
+<p class="meo">💡 Learn the five layers in Vietnamese-friendly order from the top: <em>Application · Transport · Network · Data link · Physical</em>. In English, "All PeopleTicking Down Passwords" is a serviceable mnemonic for Application–Presentation–… but for the five-layer stack just use <strong>A-T-N-D-P</strong>.</p>`,
         `<p class="y-chinh">🎯 Bóc cái tên ra: <strong>TCP/IP = Transmission Control Protocol / Internet Protocol</strong>, và nó là một <em>bộ</em> — "một tập giao thức được tổ chức thành các tầng khác nhau" — chứ không phải một giao thức. Nó "phân cấp, gồm các mô-đun tương tác, mỗi mô-đun cung cấp một chức năng cụ thể".</p>
 <table>
 <tr><th>OSI (7 tầng)</th><th>TCP/IP kiểu 4 tầng</th><th>TCP/IP kiểu 5 tầng (môn này dùng)</th></tr>

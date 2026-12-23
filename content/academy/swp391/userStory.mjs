@@ -16,6 +16,7 @@ const ma = (s) => `<pre><code class="language-text">${s.trim().replace(/</g, '&l
 
 export const vietUserStory = bi(`<h3>Writing user stories</h3>
 <p>A <strong>user story</strong> says in one sentence who wants something, what they want, and why. The syllabus of 04/09/2026 asks for at least <strong>12</strong> of them in the SRS at milestone 1. If your class follows the lecturer's slides, the same sentence goes into the <em>Description</em> field of a use case.</p>
+<p>Under the new syllabus, add a table to section 1.3 (User Requirements) of the SRS with the columns ID, user story, use case and priority, then list the acceptance criteria below it. The template has no section for stories, so check this place with your teacher.</p>
 ${ma(`
 As a <role>,
 I want to <do something>,
@@ -57,7 +58,7 @@ ${ma(`
 AC1  Given a CONFIRMED booking that starts at 9:00
      When  I scan its QR code at 9:10
      Then  the booking is CHECKED_IN
-AC2  Given the same booking
+AC2  Given a CONFIRMED booking that starts at 9:00
      When  I scan its QR code at 8:30
      Then  the system refuses and shows the time check-in opens, 8:45`)}
 <p>Notice the numbers: 40 seats, 12:30, 8:45. "The system handles it properly" cannot be tested; "the booking is CANCELLED" can.</p>
@@ -75,7 +76,7 @@ ${bang(['Letter', 'Question', 'Warning sign'], [
     ['<strong>N</strong>egotiable', 'Does it leave the design open?', '"I want a blue button at the top right"'],
     ['<strong>V</strong>aluable', 'Does the person in the story gain something?', '"As a developer, I want a reservation table"'],
     ['<strong>E</strong>stimable', 'Can the team guess the effort?', 'Nobody knows what "smart search" means'],
-    ['<strong>S</strong>mall', 'Can one member finish it within one iteration, and several of them?', '"As an Admin, I want to manage everything"'],
+    ['<strong>S</strong>mall', 'Is it small enough for one member to finish several like it in one iteration?', '"As an Admin, I want to manage everything"'],
     ['<strong>T</strong>estable', 'Can someone else run the criteria and say pass or fail?', '"The page should be fast and easy to use"'],
   ])}
 <h4>Try it</h4>
@@ -83,16 +84,35 @@ ${bang(['Letter', 'Question', 'Warning sign'], [
 <details><summary>One good answer</summary><div class="dap-an"><p>As a <strong>Lab Manager</strong>, I want to reject a booking request with a reason so that the student can fix it and ask again.</p>
 ${ma(`
 AC1  Given a booking that is PENDING_APPROVAL
-     When  I reject it and write "Room closed for repair"
+     When  I reject it and write "Please add the course name to the purpose"
      Then  the booking is REJECTED, the time slot is free, and the student gets the reason by email
-AC2  Given the same booking
+AC2  Given a booking that is PENDING_APPROVAL
      When  I reject it and leave the reason empty
      Then  the system refuses and asks for a reason`)}
 <p>The role is a real actor, the action is one decision, and both criteria can be tested.</p></div></details>
+<h4>What a list of 12 looks like</h4>
+<p>This is a <strong>sample</strong> so that you can picture the finished table. It belongs to LabFlow; your team must write the stories of its own topic. The priorities follow MoSCoW: Must, Should, Could.</p>
+${bang(["ID", "User story", "Use case", "Priority"], [
+    ["US-01", "As a Student, I want to book a free lab room so that I have a place to do my lab work.", "Book a room", "Must"],
+    ["US-02", "As a Student, I want to cancel my booking so that other students can use the room.", "Cancel a booking", "Must"],
+    ["US-04", "As a Student, I want to join the waiting list when a room is full so that I get the room if someone cancels.", "Join the waiting list", "Could"],
+    ["US-05", "As a Student, I want to see my bookings so that I remember where and when to go.", "View my bookings", "Must"],
+    ["US-06", "As a Student, I want to check out when I leave so that the room is recorded as returned.", "Check out", "Should"],
+    ["US-03", "As Lab Staff, I want to scan a student's QR code so that I know who is using the room.", "Check in", "Must"],
+    ["US-07", "As Lab Staff, I want to see today's bookings so that I can prepare the rooms in time.", "View today's bookings", "Should"],
+    ["US-08", "As a Lab Manager, I want to approve a request for a large room so that it is used for a good reason.", "Approve a request", "Must"],
+    ["US-09", "As a Lab Manager, I want to reject a request with a reason so that the student can fix it and ask again.", "Reject a request", "Must"],
+    ["US-10", "As a Lab Manager, I want to see the requests waiting for approval so that I answer the oldest ones first.", "View the approval queue", "Should"],
+    ["US-11", "As an Admin, I want to add a room with its number of seats so that students can book it.", "Add a room", "Must"],
+    ["US-12", "As an Admin, I want to change the opening hours of a room so that nobody books it while it is closed.", "Set opening hours", "Should"],
+  ])}
+<p>To make yours, list the actors first, then write down what each one comes to the system to finish.</p>
+<p class="ghi-chu">To go deeper: <a href="/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-4-5-user-story-ac">user stories and acceptance criteria in the course "One-person project, five roles"</a>.</p>
 <div class="callout"><strong>For milestone 1 (syllabus of 04/09/2026):</strong> 12 stories is the minimum. Three to five stories for each main actor usually gets you there. Check that every ${c('status')} change in your ${link('swp391-3-11-so-do-trang-thai', 'state diagram (3.11)')} belongs to a story or a timer rule.</div>`,
 
 `<h3>Viết user story</h3>
 <p><strong>User story</strong> nói trong một câu: ai muốn, muốn gì, và để làm gì. Đề cương 04/09/2026 đòi từ <strong>12</strong> user story trong SRS ở mốc 1. Nếu lớp bạn theo slide giảng viên, chính câu này điền vào trường <em>Description</em> của use case.</p>
+<p>Theo đề cương mới, thêm một bảng vào mục 1.3 (User Requirements) của SRS với các cột mã, user story, use case, độ ưu tiên, rồi ghi tiêu chí chấp nhận bên dưới. Mẫu SRS không có mục riêng cho story, nên hãy hỏi giảng viên đặt ở đây có được không.</p>
 ${ma(`
 Là <vai trò>,
 tôi muốn <làm một việc>,
@@ -135,7 +155,7 @@ ${ma(`
 AC1  Given một lượt đặt CONFIRMED bắt đầu lúc 9:00
      When  tôi quét mã QR lúc 9:10
      Then  lượt đặt chuyển sang CHECKED_IN
-AC2  Given cùng lượt đặt đó
+AC2  Given một lượt đặt CONFIRMED bắt đầu lúc 9:00
      When  tôi quét mã QR lúc 8:30
      Then  hệ thống từ chối và hiện giờ bắt đầu nhận check-in là 8:45`)}
 <p>Để ý các con số: 40 chỗ, 12:30, 8:45. "Hệ thống xử lý hợp lý" thì không kiểm thử được; "lượt đặt ở CANCELLED" thì được.</p>
@@ -153,7 +173,7 @@ ${bang(['Chữ', 'Câu hỏi', 'Dấu hiệu hỏng'], [
     ['<strong>N</strong>egotiable (còn bàn được)', 'Có để ngỏ cách thiết kế không?', '"Tôi muốn nút màu xanh ở góc phải"'],
     ['<strong>V</strong>aluable (có ích)', 'Người trong story có được lợi gì không?', '"Là lập trình viên, tôi muốn có bảng reservation"'],
     ['<strong>E</strong>stimable (ước lượng được)', 'Nhóm đoán được công sức không?', 'Không ai rõ "tìm kiếm thông minh" là gì'],
-    ['<strong>S</strong>mall (nhỏ)', 'Một người làm xong trong một iteration, và làm được vài cái như vậy?', '"Là admin, tôi muốn quản lý mọi thứ"'],
+    ['<strong>S</strong>mall (nhỏ)', 'Có đủ nhỏ để một người làm xong vài cái như vậy trong một iteration không?', '"Là admin, tôi muốn quản lý mọi thứ"'],
     ['<strong>T</strong>estable (kiểm thử được)', 'Người khác chạy theo tiêu chí rồi nói được đạt hay không?', '"Trang phải nhanh và dễ dùng"'],
   ])}
 <h4>Tự làm</h4>
@@ -161,10 +181,28 @@ ${bang(['Chữ', 'Câu hỏi', 'Dấu hiệu hỏng'], [
 <details><summary>Một đáp án tốt</summary><div class="dap-an"><p>Là <strong>quản lý phòng lab</strong>, tôi muốn từ chối một yêu cầu đặt phòng kèm lý do để sinh viên sửa và xin lại.</p>
 ${ma(`
 AC1  Given một lượt đặt đang PENDING_APPROVAL
-     When  tôi từ chối và ghi "Phòng đang sửa"
+     When  tôi từ chối và ghi "Hãy ghi thêm tên môn vào mục đích"
      Then  lượt đặt ở REJECTED, khung giờ được trả lại, và sinh viên nhận lý do qua email
-AC2  Given cùng lượt đặt đó
+AC2  Given một lượt đặt đang PENDING_APPROVAL
      When  tôi từ chối mà để trống lý do
      Then  hệ thống không cho và yêu cầu ghi lý do`)}
 <p>Vai trò là một actor thật, thao tác là một quyết định, và cả hai tiêu chí đều kiểm thử được.</p></div></details>
+<h4>Danh sách 12 story trông ra sao</h4>
+<p>Đây là danh sách <strong>mẫu để hình dung</strong> bảng hoàn chỉnh. Nó là của LabFlow; nhóm bạn phải viết story của đề tài mình. Độ ưu tiên ghi theo MoSCoW: Must (bắt buộc), Should (nên có), Could (có thì tốt).</p>
+${bang(["Mã", "User story", "Use case", "Ưu tiên"], [
+    ["US-01", "Là sinh viên, tôi muốn đặt một phòng lab còn trống để có chỗ làm bài lab.", "Đặt phòng", "Must"],
+    ["US-02", "Là sinh viên, tôi muốn huỷ lượt đặt của mình để sinh viên khác dùng được phòng.", "Huỷ lượt đặt", "Must"],
+    ["US-04", "Là sinh viên, tôi muốn vào danh sách chờ khi phòng đã kín để có phòng nếu ai đó huỷ.", "Vào danh sách chờ", "Could"],
+    ["US-05", "Là sinh viên, tôi muốn xem các lượt đặt của mình để nhớ phải tới đâu và lúc nào.", "Xem lượt đặt của tôi", "Must"],
+    ["US-06", "Là sinh viên, tôi muốn trả phòng khi ra về để hệ thống ghi nhận phòng đã được trả.", "Trả phòng", "Should"],
+    ["US-03", "Là nhân viên phòng lab, tôi muốn quét mã QR của sinh viên để biết ai đang dùng phòng.", "Check-in", "Must"],
+    ["US-07", "Là nhân viên phòng lab, tôi muốn xem các lượt đặt hôm nay để chuẩn bị phòng kịp giờ.", "Xem lượt đặt hôm nay", "Should"],
+    ["US-08", "Là quản lý phòng lab, tôi muốn duyệt yêu cầu mượn phòng lớn để phòng được dùng đúng việc.", "Duyệt yêu cầu", "Must"],
+    ["US-09", "Là quản lý phòng lab, tôi muốn từ chối một yêu cầu kèm lý do để sinh viên sửa và xin lại.", "Từ chối yêu cầu", "Must"],
+    ["US-10", "Là quản lý phòng lab, tôi muốn xem các yêu cầu đang chờ duyệt để trả lời yêu cầu cũ nhất trước.", "Xem hàng chờ duyệt", "Should"],
+    ["US-11", "Là admin, tôi muốn thêm một phòng kèm số chỗ để sinh viên đặt được phòng đó.", "Thêm phòng", "Must"],
+    ["US-12", "Là admin, tôi muốn đổi giờ mở cửa của một phòng để không ai đặt vào lúc phòng đóng.", "Đặt giờ mở cửa", "Should"],
+  ])}
+<p>Để làm bảng của nhóm, hãy kê các actor trước, rồi ghi việc mỗi người vào hệ thống để làm cho xong.</p>
+<p class="ghi-chu">Muốn học sâu hơn: <a href="/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-4-5-user-story-ac">user story và tiêu chí chấp nhận ở khoá "Dự án một mình 5 vai"</a>.</p>
 <div class="callout"><strong>Cho mốc 1 (đề cương 04/09/2026):</strong> 12 story là mức tối thiểu. Mỗi actor chính có ba tới năm story thì thường là đủ. Kiểm thêm: mỗi lần đổi ${c('status')} trong ${link('swp391-3-11-so-do-trang-thai', 'sơ đồ trạng thái (3.11)')} phải thuộc về một story hoặc một luật hẹn giờ.</div>`);

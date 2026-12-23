@@ -8,15 +8,15 @@ const BANK = {
   /* ───────────── Chapter 1 — Overview & Setup ───────────── */
   ch1: [
     {
-      question: 'Which command creates a new React project using Vite?',
+      question: 'Which command creates a new React project using Create React App?',
       options: [
+        'npx create-react-app my-app',
+        'npm install create-react-app my-app',
         'npm create vite@latest my-app -- --template react',
-        'npm install vite@latest my-app --template react',
-        'npm init react-app my-app -- --template vite',
-        'npx create-react-app my-app --template vite',
+        'npx react-scripts create my-app',
       ],
       correctIndex: 0, points: 1,
-      explanation: 'npm create vite@latest runs the Vite project generator, and --template react picks the React template (react-ts for TypeScript). The extra -- passes the flag through npm to the generator. npm install adds packages to a project and does not scaffold one. npm init react-app and npx create-react-app both run Create React App, not Vite.|||npm create vite@latest chạy trình tạo dự án của Vite, còn --template react chọn mẫu React (react-ts nếu dùng TypeScript). Dấu -- giúp npm chuyển cờ đó sang trình tạo. npm install dùng để thêm gói vào dự án, không dựng khung dự án mới. npm init react-app và npx create-react-app đều chạy Create React App, không phải Vite.',
+      explanation: 'npx create-react-app my-app downloads the generator, creates the my-app folder and installs React. npm install only adds packages to the current project. npm create vite@latest builds a Vite project, a different tool that many new projects use. react-scripts only knows start, build, test and eject. Some past exams print this command as "npm create-react-app my-app"; pick that option there, but on a real machine npm rejects it, so type npx.|||npx create-react-app my-app tải trình tạo dự án, tạo thư mục my-app rồi cài React. npm install chỉ thêm gói vào dự án đang mở. npm create vite@latest tạo dự án Vite, một công cụ khác mà nhiều dự án mới đang dùng. react-scripts chỉ có start, build, test và eject. Vài đề cũ in lệnh này là "npm create-react-app my-app"; gặp thì chọn phương án đó, còn trên máy thật npm sẽ báo lỗi nên hãy gõ npx.',
     },
     {
       question: 'What is the difference between "dependencies" and "devDependencies" in package.json?',
@@ -30,24 +30,24 @@ const BANK = {
       explanation: 'Packages the app needs when it runs, such as react and react-dom, go in dependencies. Tools used to develop and build, such as Vite, ESLint or testing libraries, go in devDependencies (npm install -D). Both groups are installed into the project, not globally. Both can use version ranges, while exact versions are recorded in package-lock.json. Saying devDependencies are for users running the app reverses the two roles.|||Gói ứng dụng cần khi chạy, như react và react-dom, nằm ở dependencies. Công cụ để phát triển và build, như Vite, ESLint hay thư viện test, nằm ở devDependencies (npm install -D). Cả hai nhóm đều được cài vào dự án, không cài toàn cục. Cả hai đều có thể ghi khoảng phiên bản, còn phiên bản chính xác nằm trong package-lock.json. Nói devDependencies dành cho lúc người dùng chạy app là đảo ngược hai vai trò.',
     },
     {
-      question: 'In the package.json below, what happens when you run "npm run dev"?',
+      question: 'In the package.json below, what happens when you run "npm start"?',
       code: `{
   "name": "my-app",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test"
   }
 }`,
       codeLang: 'javascript',
       options: [
-        'It runs the build script, which writes an optimized bundle into dist/',
+        'It runs the build script, which writes an optimized bundle into build/',
         'It installs the dev dependencies, then opens the app in a browser',
-        'It runs the dev script, which starts Vite\'s local development server',
-        'It runs the preview script, which serves the built files from dist/',
+        'It runs the start script, which starts the local development server',
+        'It runs the test script, which starts the test runner in watch mode',
       ],
       correctIndex: 2, points: 1,
-      explanation: 'npm run <name> executes the command stored under scripts.<name>. Here dev is "vite", which starts the development server with hot reload, by default at http://localhost:5173. Writing an optimized bundle into dist/ is npm run build. Serving those built files is npm run preview. Installing packages is done by npm install, which npm run does not do for you.|||npm run <tên> chạy lệnh ghi ở scripts.<tên>. Ở đây dev là "vite", lệnh này bật server phát triển có hot reload, mặc định tại http://localhost:5173. Tạo bundle tối ưu vào dist/ là việc của npm run build. Phục vụ các file đã build đó là npm run preview. Cài gói là việc của npm install, npm run không tự làm việc này.',
+      explanation: 'npm start is short for npm run start, so it executes the command stored under scripts.start. In a Create React App project that is react-scripts start, a development server with hot reload at http://localhost:3000. Writing the optimized bundle into build/ is npm run build. Running the tests is npm test. Installing packages is npm install, which npm start does not do for you. Vite projects name this script dev, so there you type npm run dev.|||npm start là cách viết ngắn của npm run start, nên nó chạy lệnh ghi ở scripts.start. Với dự án Create React App, đó là react-scripts start: server phát triển có hot reload tại http://localhost:3000. Tạo bundle tối ưu vào build/ là việc của npm run build. Chạy test là npm test. Cài gói là việc của npm install, npm start không tự làm. Dự án Vite đặt tên script này là dev, nên ở đó gõ npm run dev.',
     },
     {
       question: 'What is the main purpose of package-lock.json?',
@@ -61,15 +61,15 @@ const BANK = {
       explanation: 'package-lock.json records the exact resolved dependency tree, so teammates and other machines can get the same versions. Commit it to Git. The version ranges you want, such as ^19.0.0, are declared in package.json. The lock file holds metadata, not the package code itself. It does not freeze the project for good: npm update can move to newer versions within the ranges and rewrite the lock file.|||package-lock.json ghi lại đúng cây dependency đã cài, nhờ đó đồng đội và máy khác nhận được cùng phiên bản. Nên commit file này lên Git. Khoảng phiên bản bạn muốn, như ^19.0.0, được khai báo trong package.json. File lock chứa thông tin mô tả, không chứa mã của gói. Nó cũng không đóng băng dự án: npm update vẫn có thể lên bản mới hơn trong khoảng cho phép và ghi lại file lock.',
     },
     {
-      question: 'You clone a React project from GitHub and run "npm run dev", but get "vite: command not found". What is the most likely fix?',
+      question: 'You clone a Create React App project from GitHub and run "npm start", but get "react-scripts: command not found". What is the most likely fix?',
       options: [
         'Run npm init -y, since the clone needs a new package.json',
-        'Reinstall Node.js, since Vite is a built-in part of Node',
+        'Reinstall Node.js, since react-scripts is a built-in part of Node',
         'Run npm install, since the clone does not include node_modules',
-        'Run npm run build, since Vite is created by the first build',
+        'Run npm run build, since react-scripts is created by the first build',
       ],
       correctIndex: 2, points: 1,
-      explanation: 'node_modules is listed in .gitignore, so a fresh clone has no installed packages, including Vite. npm install reads package.json and the lock file and installs them, after which npm run dev can find vite. npm run build also needs Vite already installed, so it would fail too. The cloned repo already has its package.json. Vite is a separate npm package, not part of Node.js.|||node_modules nằm trong .gitignore nên bản clone mới chưa có gói nào, kể cả Vite. npm install đọc package.json và file lock rồi cài các gói, sau đó npm run dev sẽ tìm thấy vite. npm run build cũng cần Vite được cài sẵn nên cũng sẽ lỗi. Repo clone về đã có sẵn package.json. Vite là một gói npm riêng, không nằm trong Node.js.',
+      explanation: 'node_modules is listed in .gitignore, so a fresh clone has no installed packages, including react-scripts. npm install reads package.json and the lock file and installs them, after which npm start works. npm run build also needs react-scripts, so it would fail too. The cloned repo already has its package.json. react-scripts is a separate npm package, not part of Node.js. In a Vite project the message is "vite: command not found", and the fix is the same.|||node_modules nằm trong .gitignore nên bản clone mới chưa có gói nào, kể cả react-scripts. npm install đọc package.json và file lock rồi cài các gói, sau đó npm start sẽ chạy. npm run build cũng cần react-scripts nên cũng sẽ lỗi. Repo clone về đã có sẵn package.json. react-scripts là một gói npm riêng, không nằm trong Node.js. Ở dự án Vite, thông báo là "vite: command not found" và cách sửa y như vậy.',
     },
     {
       question: 'Which sequence correctly pushes a brand-new local project to an empty GitHub repository for the first time?',
@@ -127,10 +127,10 @@ createRoot(document.getElementById('root')).render(<App />);`,
       explanation: 'index.html already contains a div with id="root". document.getElementById finds it, createRoot turns it into a React root, and render mounts the App tree inside it. This is the API introduced in React 18. The code runs in the browser, so it does not copy markup at build time. getElementById looks up an existing element and does not create one. The rest of the body is not replaced, because React manages the content of the chosen element.|||index.html đã có sẵn một thẻ div mang id="root". document.getElementById tìm thẻ đó, createRoot biến nó thành React root, rồi render gắn cây component App vào bên trong. Đây là API có từ React 18. Đoạn code chạy trong trình duyệt nên không phải là chép markup lúc build. getElementById chỉ tìm phần tử đã có chứ không tạo mới. Phần còn lại của body không bị thay thế, vì React quản lý nội dung của phần tử được chọn.',
     },
     {
-      question: 'After running "npm run build" in a Vite React project, where is the optimized production output placed by default?',
-      options: ['build/', 'public/', 'dist/', 'node_modules/.vite/'],
-      correctIndex: 2, points: 1,
-      explanation: 'By default, `vite build` writes the optimized production files to dist/, and this can be changed with the build.outDir setting. public/ is an input folder for static assets, which are copied as they are into the output. node_modules/.vite/ is Vite\'s cache for pre-bundled dependencies used during development, not the production output. build/ is the default output folder of Create React App, not of Vite.|||Mặc định, `vite build` ghi các file production đã tối ưu vào dist/, và có thể đổi bằng cấu hình build.outDir. public/ là thư mục đầu vào chứa file tĩnh, được chép nguyên sang thư mục output. node_modules/.vite/ là cache của Vite cho các dependency được pre-bundle khi phát triển, không phải nơi chứa bản production. build/ là thư mục output mặc định của Create React App, không phải của Vite.',
+      question: 'After running "npm run build" in a project made with Create React App, where is the optimized production output placed by default?',
+      options: ['build/', 'public/', 'dist/', 'node_modules/.cache/'],
+      correctIndex: 0, points: 1,
+      explanation: 'react-scripts build writes the optimized production files to build/. public/ is an input folder for static files such as index.html, which are copied into the output. dist/ is the default output folder of Vite, not of Create React App. node_modules/.cache/ keeps files that make the next build faster, not the output you deploy.|||react-scripts build ghi các file production đã tối ưu vào build/. public/ là thư mục đầu vào chứa file tĩnh như index.html, được chép sang thư mục output. dist/ là thư mục output mặc định của Vite, không phải của Create React App. node_modules/.cache/ giữ các file giúp lần build sau nhanh hơn, không phải bản để triển khai.',
     },
   ],
 
@@ -728,7 +728,7 @@ Price.propTypes = { value: PropTypes.number.isRequired };
         'Events are read-only copies, so preventDefault() on them has no real effect',
       ],
       correctIndex: 1, points: 1,
-      explanation: 'Up to React 16, synthetic events were pooled and their fields were cleared after the handler returned. React 17 removed pooling, so e.target can be read later and e.persist() no longer does anything. Class and function components both receive SyntheticEvent. Calling preventDefault() on it works and cancels the browser\'s default action. Needing e.persist() was true for React 16 and earlier.|||Tới React 16, synthetic event được gộp để tái dùng (pooling) và các trường bị xoá sau khi handler chạy xong. React 17 đã bỏ pooling, nên có thể đọc e.target về sau và e.persist() không còn tác dụng gì. Cả class component lẫn function component đều nhận SyntheticEvent. Gọi preventDefault() trên nó vẫn huỷ được hành vi mặc định của trình duyệt. Việc cần e.persist() chỉ đúng với React 16 trở về trước.',
+      explanation: 'Up to React 16, synthetic events were pooled and their fields were cleared after the handler returned. React 17 removed pooling, so e.target can be read later and e.persist() no longer does anything. Class and function components both receive SyntheticEvent. Calling preventDefault() on it works and cancels the browser\'s default action. Needing e.persist() was true for React 16 and earlier. The school\'s slides and 6 of the 11 past FE papers still teach event pooling as current. If a paper asks, pick "reusing event objects" for what it is and "reduces memory usage" for its advantage.|||Tới React 16, synthetic event được gộp để tái dùng (pooling) và các trường bị xoá sau khi handler chạy xong. React 17 đã bỏ pooling, nên có thể đọc e.target về sau và e.persist() không còn tác dụng gì. Cả class component lẫn function component đều nhận SyntheticEvent. Gọi preventDefault() trên nó vẫn huỷ được hành vi mặc định của trình duyệt. Việc cần e.persist() chỉ đúng với React 16 trở về trước. Slide của trường và 6 trong 11 đề FE cũ vẫn dạy event pooling như đang có. Gặp câu đó thì chọn "reusing event objects" (dùng lại object sự kiện) cho câu hỏi nó là gì, và "reduces memory usage" (đỡ tốn bộ nhớ) cho câu hỏi lợi ích.',
     },
     {
       question: 'In a controlled checkbox <input type="checkbox" checked={agree} onChange={handleChange} />, which value should handleChange read to update agree?',
@@ -1042,7 +1042,7 @@ return <p>{count}</p>;`,
       explanation: 'Put both values in a provider, `<StoreContext.Provider value={{ state, dispatch }}>`, then any component below can call `useContext(StoreContext)`. This works like a lightweight global store. localStorage holds strings, so it cannot keep the `dispatch` function or trigger re-renders. State and `dispatch` are created inside a component, so the file cannot export them. Calling `useReducer` in each child creates a separate state for each one, even with the same reducer.|||Đặt cả hai vào provider, `<StoreContext.Provider value={{ state, dispatch }}>`, rồi component nào bên dưới cũng gọi được `useContext(StoreContext)`. Cách này giống một store toàn cục gọn nhẹ. localStorage lưu chuỗi nên không giữ được hàm `dispatch` và cũng không làm component render lại. State và `dispatch` được tạo bên trong component nên file không export ra được. Gọi `useReducer` ở mỗi component con sẽ tạo state riêng cho từng cái, dù dùng chung reducer.',
     },
     {
-      question: 'In development, with the app wrapped in <React.StrictMode>, what is logged when the component below mounts?',
+      question: 'Beyond FER202: In development, with the app wrapped in <React.StrictMode>, what is logged when the component below mounts?|||Nâng cao, ngoài đề FER202: In development, with the app wrapped in <React.StrictMode>, what is logged when the component below mounts?',
       code: `function Mount() {
   useEffect(() => {
     console.log('mounted');

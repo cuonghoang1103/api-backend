@@ -4561,3 +4561,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** đảo lại 8.999 chuỗi, so từng chuỗi với bản cũ. `scripts/quiz-song-ngu.test.mjs` (trong `npm test`) chặn đảo vế, số kiểu Việt ở vế tiếng Anh và mã HTML trong quiz. Đổi luôn số ở 101 câu của 16 đề tự soạn.
 - **Ảnh hưởng:** đảo tên làm 12 môn (DMD301, EAI201…) có chương cũ trùng tên chương tự soạn, `scripts/lib/academy-muc0-flm.mjs` lọc trùng theo tên nên bỏ mất cả chương; nay lọc theo tên và bài chung. Danh sách chương sau ghép giống hệt trước.
 - **Bài học:** đổi một chuỗi hiển thị thì tìm xem có mã nào dùng nó làm khoá không; so cấu trúc sau bước ghép, không chỉ so chuỗi.
+
+## 23/12/2026 — Quiz FER202 hỏi Vite và React 17 trong khi đề thi hỏi Create React App và event pooling (QUIZFER2312)
+- **Triệu chứng:** 5 câu ở quiz chương 1 và phần tổng hợp chỉ hỏi Vite; câu SyntheticEvent chỉ dạy "đã bỏ pooling"; 34 câu nâng cao trộn vào quiz mà không có nhãn.
+- **Nguyên nhân:** câu soạn theo React hiện hành, chưa đối chiếu slide của trường và 11 đề FE cũ (Create React App ở 6 đề, event pooling ở 6 đề).
+- **Cách sửa:** `content/academy/fer202/quizFe1.mjs`, `quizFe2.mjs`, `FER202.mjs`: đổi 5 câu sang Create React App, ghi nhãn "Nâng cao, ngoài đề FER202" cho 34 câu, thêm dòng "Đề thi hỏi theo slide" ở bốn bài.
+- **Ảnh hưởng:** cần seed lại FER202. Quiz chương 12, A1, A2, A3 vẫn cần câu nâng cao mới đủ 80% cho chứng nhận.
+- **Bài học:** quiz của môn đại học thì đối chiếu slide và đề cũ trước, bản mới của công nghệ ghi thành chú thích.

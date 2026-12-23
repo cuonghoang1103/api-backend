@@ -82,9 +82,9 @@ class Partner(BaseHTTPRequestHandler):
 
 
 @contextmanager
-def partner():
+def partner(handler=Partner):
     """⟦with partner() as url: the server lives as long as the block|||with partner() as url: máy chủ sống đúng bằng khối⟧"""
-    server = ThreadingHTTPServer(("127.0.0.1", 0), Partner)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
     server.hits = Counter()
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:

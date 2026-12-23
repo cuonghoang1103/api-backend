@@ -1526,42 +1526,42 @@
   ]
  },
  "8-1-dau": {
-  "bam": "372ce416191b98",
+  "bam": "b170c51ebb9411",
   "ra": [
    "$ python3 first.py\n200 application/json\n7 {'code': 'SM-3', 'city': 'HN', 'amount': 3000}\n201 {'booked': 'SM-99'}\n404",
    "$ python3 first.py\n200 application/json\n7 {'code': 'SM-3', 'city': 'HN', 'amount': 3000}\n201 {'booked': 'SM-99'}\n404"
   ]
  },
  "8-1-het-gio": {
-  "bam": "f041df8812cb81",
+  "bam": "45bbf9f585520a",
   "ra": [
    "$ python3 patience.py\nTimeout(timeout=5.0)\n{'slept': True}\nReadTimeout timed out",
    "$ python3 patience.py\nTimeout(timeout=5.0)\n{'slept': True}\nReadTimeout timed out"
   ]
  },
  "8-1-pydantic": {
-  "bam": "0b64bb6303a5dd",
+  "bam": "1ee97967f4640d",
   "ra": [
    "$ python3 checked.py\n23 code='SM-1' city='DN' amount=1000 276000\nnot what was agreed: Invalid JSON: expected value at line 1 column",
    "$ python3 checked.py\n23 code='SM-1' city='DN' amount=1000 276000\nnot what was agreed: Invalid JSON: expected value at line 1 column"
   ]
  },
  "8-1-stream": {
-  "bam": "32e45d4c302270",
+  "bam": "d026b5c02d2df7",
   "ra": [
    "$ python3 download.py\n1140 1140",
    "$ python3 download.py\n1140 1140"
   ]
  },
  "8-1-lab": {
-  "bam": "5fa3a8ec5a4350",
+  "bam": "85966d40495283",
   "ra": [
    "$ python3 city_report.py\nHN 7 orders 84,000\nDN 8 orders 92,000\nHCM 8 orders 100,000\nHue 0 orders 0",
    "$ python3 city_report.py\nHN 7 orders 84,000\nDN 8 orders 92,000\nHCM 8 orders 100,000\nHue 0 orders 0"
   ]
  },
  "8-2-cay": {
-  "bam": "72a4118a6208b3",
+  "bam": "1a0339b05ae0dd",
   "ra": [
    "$ python3 trouble.py\n{'code': 'SM-1', 'city': 'DN', 'amount': 1000}\nanswered, but no: 404\nanswered, but no: 503\nno answer at all: ReadTimeout\nno answer at all: ConnectError",
    "$ python3 trouble.py\n{'code': 'SM-1', 'city': 'DN', 'amount': 1000}\nanswered, but no: 404\nanswered, but no: 503\nno answer at all: ReadTimeout\nno answer at all: ConnectError"
@@ -1575,7 +1575,7 @@
   ]
  },
  "8-2-retry": {
-  "bam": "0b79284ee8ac08",
+  "bam": "dfc5f87703d180",
   "ra": [
    "$ python3 use.py\n  waiting less than 1s\n  waiting less than 1s\n{'attempt': 3}\n  waiting 1s\n{'attempt': 2}\nat once: 404",
    "$ python3 use.py\n  waiting less than 1s\n  waiting less than 1s\n{'attempt': 3}\n  waiting 1s\n{'attempt': 2}\nat once: 404"
@@ -1589,14 +1589,14 @@
   ]
  },
  "8-2-lab": {
-  "bam": "9c6a70c5338a90",
+  "bam": "d195207679ab30",
   "ra": [
    "$ python3 use.py\n{'attempt': 3}\n404\n[('fetch', True), ('fetch', False)]",
    "$ python3 use.py\n{'attempt': 3}\n404\n[('fetch', True), ('fetch', False)]"
   ]
  },
  "8-3-dau": {
-  "bam": "89538014be6a34",
+  "bam": "832485c6b6e243",
   "ra": [
    "$ python3 who.py\n401 {}\n$ PARTNER_KEY=demo-key python3 who.py\n200 {'hello': 'Sao Mai'}",
    "$ python3 who.py\n401 {}\n$ PARTNER_KEY=demo-key python3 who.py\n200 {'hello': 'Sao Mai'}"
@@ -1617,10 +1617,73 @@
   ]
  },
  "8-3-lab": {
-  "bam": "93108390b652d5",
+  "bam": "93b748d6f98297",
   "ra": [
    "$ python3 connect.py\ncannot start: PARTNER_KEY is missing\ncannot start: PARTNER_KEY was refused (401)\nconnected: {'hello': 'Sao Mai'}",
    "$ python3 connect.py\ncannot start: PARTNER_KEY is missing\ncannot start: PARTNER_KEY was refused (401)\nconnected: {'hello': 'Sao Mai'}"
+  ]
+ },
+ "8-4-do": {
+  "bam": "1fcd1d76400264",
+  "ra": [
+   "$ python3 compare.py\none by one: 2.1 s\ntogether  : 0.3 s, 10 answers",
+   "$ python3 compare.py\none by one: 2.1 s\ntogether  : 0.3 s, 10 answers"
+  ]
+ },
+ "8-4-hong": {
+  "bam": "5eb3d12a137ed7",
+  "ra": [
+   "$ python3 partly.py\nSM-1 1000\nSM-404 failed: 404\nSM-3 3000",
+   "$ python3 partly.py\nSM-1 1000\nSM-404 failed: 404\nSM-3 3000"
+  ]
+ },
+ "8-4-lab": {
+  "bam": "f144b6ff7bf250",
+  "ra": [
+   "$ python3 load_all.py\n({'SM-9': 9000, 'SM-2': 2000}, ['SM-0', 'SM-404'])",
+   "$ python3 load_all.py\n({'SM-9': 9000, 'SM-2': 2000}, ['SM-0', 'SM-404'])"
+  ]
+ },
+ "8-5-trang": {
+  "bam": "ec6559488d3dcc",
+  "ra": [
+   "$ python3 pages.py\n276000\n23\nfirst big one: SM-3",
+   "$ python3 pages.py\n276000\n23\nfirst big one: SM-3"
+  ]
+ },
+ "8-5-kiem": {
+  "bam": "83e60e59b70ae2",
+  "ra": [
+   "$ python3 check.py\n['A', 'B', 'C', 'D']\nthe partner says 5, we have 4: ask again tonight",
+   "$ python3 check.py\n['A', 'B', 'C', 'D']\nthe partner says 5, we have 4: ask again tonight"
+  ]
+ },
+ "8-5-nhip": {
+  "bam": "1507c2a019a117",
+  "ra": [
+   "$ python3 pace.py\n11 calls in 0.5 s",
+   "$ python3 pace.py\n11 calls in 0.5 s"
+  ]
+ },
+ "8-5-dau-trang": {
+  "bam": "17de4b5712f307",
+  "ra": [
+   "$ python3 resume.py\ncrash: the line is dead | {\"after\": \"SM-20\", \"size\": 969}\n23 orders, 23 different ones",
+   "$ python3 resume.py\ncrash: the line is dead | {\"after\": \"SM-20\", \"size\": 969}\n23 orders, 23 different ones"
+  ]
+ },
+ "8-5-lab": {
+  "bam": "1009668e71f6ea",
+  "ra": [
+   "$ python3 read_all.py\n['A', 'B', 'C']\nstopped: cursor 'p2' came twice\nstopped: more than 1 pages",
+   "$ python3 read_all.py\n['A', 'B', 'C']\nstopped: cursor 'p2' came twice\nstopped: more than 1 pages"
+  ]
+ },
+ "8-6-lab": {
+  "bam": "8c49d2b8b4fa5a",
+  "ra": [
+   "$ python3 main.py\n39 good, bad: ['SM-17'] complete: True\nkg: 401.5\ncalls: 7 too fast: 0\n$ pytest -q\n.....                                                                    [100%]\n5 passed in …s",
+   "$ python3 main.py\n39 good, bad: ['SM-17'] complete: True\nkg: 401.5\ncalls: 7 too fast: 0\n$ pytest -q\n.....                                                                    [100%]\n5 passed in …s"
   ]
  }
 }

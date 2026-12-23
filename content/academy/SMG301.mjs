@@ -21,7 +21,7 @@ const taiLieu = doc('smg301-0-0-tai-lieu', '📚 Course materials & references||
 <li><em>Sales Management: Analysis and Decision Making</em> — Ingram, LaForge, Avila, Schwepker, Williams</li>
 <li><em>Management of a Sales Force</em> — Spiro, Rich, Stanton</li>
 </ul>
-<p>Slide bài giảng chính thức của SMG301 có trên <a href="https://flm.fpt.edu.vn" target="_blank" rel="noopener">FLM (flm.fpt.edu.vn)</a> — đăng nhập bằng tài khoản FPTU.</p>
+<p>The official SMG301 lecture slides are on <a href="https://flm.fpt.edu.vn" target="_blank" rel="noopener">FLM (flm.fpt.edu.vn)</a> — log in with your FPTU account.</p>
 <h3>🌐 Official / free resources</h3>
 <ul>
 <li><a href="https://www.hubspot.com/sales" target="_blank" rel="noopener">HubSpot Sales Resources</a> — sales management guides, templates, forecasting tools</li>

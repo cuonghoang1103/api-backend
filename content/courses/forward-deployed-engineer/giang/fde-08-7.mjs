@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-08-7.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-08-7', 'The runbook', 'Sổ tay vận hành', [
+  [1, 'The runbook', 'Sổ tay vận hành',
+    '<p>He did not write your program. He last thought of it nine days ago. What does he need to read now?</p>',
+    '<p>Anh không viết ra chương trình của bạn. Lần cuối anh nghĩ tới nó là chín ngày trước. Lúc này anh cần đọc cái gì?</p>'],
+  [2, 'First make the work small', 'Trước hết làm cho việc nhỏ lại',
+    '<p>The output: version 1.0 is on, practice clock, 22 tickets waiting. Backed up and opened for a test: 22 tickets.</p>',
+    '<p>Một chương trình, van_hanh.py, đặt cạnh cai_dat.py.</p>'],
+  [3, 'Small decisions, because it is 21:40', 'Quyết định nhỏ, vì đang là 21:40',
+    '<p>⏸ Stop: your program has just failed at night. Which section does its message name?</p>',
+    '<p>⏸ Dừng lại: chương trình của bạn vừa hỏng lúc nửa đêm. Câu báo lỗi của nó chỉ vào mục nào?</p>'],
+  [4, '"Done", says the machine', '"Xong rồi", máy nói vậy',
+    '<p>While it writes, SQLite keeps the old pages in a second file. After a power cut it uses it to undo the half-done part. Very good, as long as it still belongs to this database. Way 1 copies the backup over it: broken. Way 2 moves the journal away first: 400 tickets, healthy. Our own first version forgot this line.</p>',
+    '<p>Trong lúc ghi, SQLite cất các trang cũ vào một tệp thứ hai để gỡ phần làm dở. Rất tốt, với điều kiện nó vẫn đi cùng đúng CSDL đó. Bản đầu của bọn mình thiếu dòng dời tệp này.</p>'],
+  [5, 'Check what the person wants to know', 'Kiểm đúng điều người ta muốn biết',
+    '<p>It is rare that a power cut hits exactly while the page writes. Rare means: on a Sunday evening, and it hits somebody else.</p>',
+    '<p>Hiếm khi mất điện đúng lúc đang ghi. Hiếm có nghĩa là: vào một tối Chủ nhật, và người gặp là người khác.</p>'],
+  [6, 'The page: type this, see that', 'Trang giấy: gõ gì, thấy gì',
+    '<p>The page reads: 4. The database is broken. Type off, see “off”. Type restore, see “restored from”. Type on. And a program follows the page word by word, so that it cannot grow old without anybody noticing: ten commands, all correct.</p>',
+    '<p>Sổ tay thì sẽ cũ đi. Vì mục nào cũng cùng một dạng, nên chương trình làm theo được từng chữ rồi so: mười lệnh, đều đúng.</p>'],
+  [7, 'Second test: Khoa reads, you are silent', 'Phép thử thứ hai: anh Khoa đọc, bạn im lặng',
+    '<p>The story is invented, the damage is real: in Lab 8 you overwrite the same 6,000 bytes. Break it on a copy, of course.</p>',
+    '<p>Câu chuyện là đặt ra, còn cú hỏng thì thật: ở Lab 8, bạn ghi đè đúng 6.000 byte đó. Dĩ nhiên là trên bản sao.</p>'],
+  [8, 'From practice to real use', 'Từ bản tập sang dùng thật',
+    '<p>A list with the words “not done” is worth more than a list without them. Practice, 25 minutes: half a page for a job at home that only you can do. Give it to somebody and go to another room.</p>',
+    '<p>Một danh sách có chữ “chưa làm” đáng giá hơn một danh sách không có. Thực hành 25 phút: nửa trang cho một việc mà ở nhà chỉ bạn làm được, đưa cho một người, rồi đi sang phòng khác.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next: 8.8, an incident.</p>',
+    '<p>Bài tiếp: 8.8, sự cố.</p>'],
+]);

@@ -1,9 +1,9 @@
 /** Mức hiển thị của một người và bộ chữ, thuần dữ liệu (test: muc.test.ts). Máy chủ tính ở src/services/nguoiDung/mucHoSo.ts. */
 export type MucHoSo = 'pro' | 'vinh-vien' | 'giang-vien' | 'quan-tri';
 export interface CoMuc { muc?: MucHoSo | null; tinh?: boolean | null }
-/** Ba phương án khung + tên. `aurora` là mặc định; đổi mặc định ở đúng một chỗ này. */
+/** Ba phương án khung + tên. `huy-chuong` là mặc định (chủ web chọn 23/12); đổi mặc định ở đúng một chỗ này. */
 export type KieuKhung = 'aurora' | 'sao-bang' | 'huy-chuong';
-export const KIEU_MAC_DINH: KieuKhung = 'aurora';
+export const KIEU_MAC_DINH: KieuKhung = 'huy-chuong';
 
 export const NHAN_MUC: Record<MucHoSo, { ngan: { vi: string; en: string }; day: { vi: string; en: string } }> = {
   pro: { ngan: { vi: 'PRO', en: 'PRO' }, day: { vi: 'Thành viên Pro', en: 'Pro member' } },

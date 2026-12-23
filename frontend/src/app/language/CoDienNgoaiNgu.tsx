@@ -11,9 +11,11 @@ import { KHOA_CHINH } from '@/lib/khoaChinh';
 import { CHU } from './chuNgoaiNgu';
 import { DanhSach } from './DanhSach';
 import { useNgoaiNgu, useTuCuaNgay } from './useNgoaiNgu';
+import { useLopHtml } from '@/hooks/useLopHtml';
 import s from './coDienNgoaiNgu.module.css';
 
 export default function CoDienNgoaiNgu({ daiApp }: { daiApp?: ReactNode }) {
+  useLopHtml('vo-noi');
   const nn = useTranslation().locale === 'vi' ? 'vi' : 'en';
   const c = CHU[nn];
   const { tiem, tiep, sanSang, sapMo, dangNhap, loi, vangNgay, streak } = useNgoaiNgu();

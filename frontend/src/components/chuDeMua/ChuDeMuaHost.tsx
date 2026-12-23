@@ -10,7 +10,7 @@
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { apChuDeLenDom, napChuDeWeb, useChuDeMua, useDatLe, useDomChuDe } from '@/lib/chuDeMua/useChuDeMua';
+import { apChuDeLenDom, napChuDeWeb, useChuDeMua, useDatLe, useDomChuDe, useMucHieuUng } from '@/lib/chuDeMua/useChuDeMua';
 import { giaiLe, lopMuaCanDung, type Mua } from '@/lib/chuDeMua/logic';
 
 const NenMuaCanvas = dynamic(() => import('./NenMuaCanvas'), { ssr: false });
@@ -34,7 +34,7 @@ export default function ChuDeMuaHost() {
   const pathname = usePathname() || '/';
   const { chuDe, hieuUngDong } = useChuDeMua();
   const { mua, yen, toi, giamClass } = useDomChuDe();
-  const giamHdh = useGiamHeDieuHanh();
+  const giamHdh = useGiamHeDieuHanh(), { muc } = useMucHieuUng(); // đổi mức ⇒ dựng lại lớp
   const datLe = useDatLe();
   const [uiV2, setUiV2] = useState<boolean | null>(null);
   useEffect(() => {
@@ -54,7 +54,7 @@ export default function ChuDeMuaHost() {
   if (uiV2 === null) return null; // chưa biết giao diện nào ⇒ đợi, đừng dựng nhầm rồi gỡ
   const lop = lopMuaCanDung({ mua, yen, uiV2, hieuUng: hieuUngDong });
   if (!lop) return null;
-  if (lop === 'v2') return <LopMuaV2 mua={mua as Mua} le={giaiLe(datLe)} toi={toi} giam={giamHdh} dungYen={giamClass} />;
+  if (lop === 'v2') return <LopMuaV2 key={muc} mua={mua as Mua} le={giaiLe(datLe)} toi={toi} giam={giamHdh} dungYen={giamClass} />;
   // 27/10/2026: "Giảm chuyển động" của HỆ ĐIỀU HÀNH (nhiều Mac bật sẵn để tiết kiệm pin) không còn làm đứng yên hẳn —
   // chỉ chậm còn một nửa. Đứng yên khi người dùng tắt "Hiệu ứng động" hoặc bật Giảm chuyển động của CHÍNH web.
   const chay = hieuUngDong && !giamClass;

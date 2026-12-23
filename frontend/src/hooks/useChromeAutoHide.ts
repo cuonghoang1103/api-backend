@@ -36,7 +36,7 @@ export function useChromeAutoHide(enabled: boolean): void {
     let lastY = window.scrollY;
     let ticking = false;
 
-    const clear = () => root.classList.remove('chrome-hidden');
+    const clear = () => { if (root.classList.contains('chrome-hidden')) root.classList.remove('chrome-hidden'); };
 
     const evaluate = () => {
       ticking = false;
@@ -70,12 +70,15 @@ export function useChromeAutoHide(enabled: boolean): void {
 
     // Rotating / resizing to a desktop width must drop the class and stop
     // reacting; back to mobile re-arms it.
+    // Máy tính không ẩn khung bao giờ ⇒ không nghe cuộn, khỏi đọc bố cục mỗi khung hình (24/12/2026).
     const onMqChange = () => {
-      if (!mq.matches) clear();
+      window.removeEventListener('scroll', onScroll);
+      if (!mq.matches) { clear(); return; }
       lastY = window.scrollY;
+      window.addEventListener('scroll', onScroll, { passive: true });
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
+    onMqChange();
     mq.addEventListener?.('change', onMqChange);
 
     return () => {

@@ -19,6 +19,8 @@
  * Lượt mười bốn: thêm kubernetes-admin-cka, MMA301, WDP301, trả lại SWP391 (bài 3.11 đã có video).
  * Lượt mười bốn: GỠ aws-devops-pro (58/60 bài) và cloud-aws (25/98 bài): đủ video nhưng chữ + slide trong bài còn là đề cương; viết xong thì gắn lại.
  * Lượt mười sáu: GỠ linux-bash (thêm Chương 18, bốn bài chưa có video), có video thì gắn lại.
+ * 24/12/2026 (lượt mười chín), đếm lại trên web thật sau lượt mười bảy: TRẢ LẠI linux-bash (Chương 18 đủ video) và prn212 (bài 8.1 đã có video), THÊM huong-dan-ct-work.
+ * Chưa gắn statistics-and-probability: hai bài giảng 2.7 (Bayes đi sâu) và 7.3 (khoảng tin cậy khi biết σ) còn chưa có video; discrete-mathematics còn 31 bài chữ chưa có video.
  * Lượt mười hai: GỠ software-development-project (bài 3.11 sơ đồ trạng thái mới soạn, chưa video), có video thì gắn lại.
  * GỠ prn212 (bài 8.1 EF Core chưa video). Chưa gắn: discrete-mathematics (còn 29 bài), multiplatform-mobile-app-development (3), web-development-project (2).
  * NGOẠI LỆ statistics-and-probability (23/12/2026): bốn bài LUYỆN ĐỀ mas291-pt1-luyen-de, mas291-pt2-luyen-de, mas291-pt3-luyen-de và mas291-de-fe-mau
@@ -92,6 +94,9 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'software-architecture-and-design': { mau: 'do', ngay: '23/12/2026', ghiChu: '96/96 bài giảng có video giọng mới' },
   'spring-boot': { mau: 'do', ngay: '23/12/2026', ghiChu: '122/122 bài giảng có video giọng mới' },
   'tailwind-css': { mau: 'do', ngay: '23/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },
+  'huong-dan-ct-work': { mau: 'do', ngay: '24/12/2026', ghiChu: '12/12 bài có video giọng mới' },
+  'linux-bash': { mau: 'do', ngay: '24/12/2026', ghiChu: '96/96 bài giảng có video giọng mới' },
+  'prn212-basis-cross-platform-application-programming-with-net': { mau: 'do', ngay: '24/12/2026', ghiChu: 'PRN212 · 22/22 bài giảng có video giọng mới' },
   'tieng-anh-ky-thuat-di-lam': { mau: 'do', ngay: '23/12/2026', ghiChu: '38/38 bài giảng có video giọng mới' },
 });
 

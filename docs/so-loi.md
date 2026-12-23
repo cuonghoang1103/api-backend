@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Video bài giảng — bản dựng lại đã đúng mà web vẫn chiếu bản cũ (DUNGLAI2312)
+- **Triệu chứng:** CKA 0.8 và 6.5 đã đọc lại giọng và dựng lại sáng 23/12 để sửa kiến thức sai, nhưng tới 23:45 web vẫn chiếu bản sai, không nơi nào báo.
+- **Nguyên nhân:** `video-bai-giang/xuat/goi-youtube.mts` ghi lại `thong-tin.json` khi dựng lại, giữ `r2Url` cũ nhưng bỏ `r2Goc`. Vòng đẩy `xuat/tu-day-r2-nha.mjs` chỉ nhìn `r2Url` nên coi là đã lên R2.
+- **Cách sửa:** vòng đẩy coi "có `r2Url` mà không có `r2Goc`" là chưa đẩy, và chỉ báo xong khi có cả hai. Đẩy lại hai tập, thay link, gỡ hộp "Đính chính video" ở 9 bài mà video đã nói đúng. Azure 7.3 thêm câu đính chính vào lời, đang chờ dựng.
+- **Ảnh hưởng:** đã so giờ tệp R2 với giờ đọc giọng gần nhất của 1.707 video tháng 12: chỉ hai tập này và CSI104 0.5 (chờ dựng 3D) là cũ hơn. 85 tập đang dựng lại vì mất dấu cũng sẽ kẹt đúng kiểu này nếu không sửa.
+- **Bài học:** dựng lại xong chưa phải là lên web. Phép kiểm cuối phải so tệp người xem thật sự nhận được với bản giọng mới nhất.
+
 ### 23/12/2026 — Video bài giảng — dấu ✗ ✓ ⇒ ➜ ⏎ biến mất hoặc thành ô vuông (MATKYHIEU2312)
 - **Triệu chứng:** video render trên phiên Colab (làn g, h, k; 22 và 23/12) thiếu các dấu trên: "AI? không phải" mất dấu ✗, mã chuỗi hiện ô vuông thay ✓. 89 tập dính, 70 tập đang ở bản web lượt 16.
 - **Nguyên nhân:** Be Vietnam Pro và JetBrains Mono không có các dấu này, trình duyệt mượn phông của máy. Máy nhà có DejaVu, Colab thì không. Ảnh chụp để soát lại chụp ở máy nhà nên luôn đẹp.

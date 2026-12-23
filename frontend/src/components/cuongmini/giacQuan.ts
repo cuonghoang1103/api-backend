@@ -10,7 +10,7 @@
  * Nội dung người dùng gõ KHÔNG được đọc ở đây, chỉ biết là có gõ.
  */
 import { useSyncExternalStore } from 'react';
-import type { ViecRobot } from './hinhRobot';
+import type { ViecRobot } from './dang';
 
 export const NGU_SAU = 75_000; export const NGU_TOI_DA = 120_000; const NGAP = 2600; const GIAT = 700; const DUI = 1900; const CHAO = 2200; const THOI_GO = 2600;
 export type Giac = 'thuc' | 'ngap' | 'ngu' | 'giat' | 'dui' | 'vay';

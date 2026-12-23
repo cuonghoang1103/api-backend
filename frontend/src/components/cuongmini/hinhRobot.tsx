@@ -25,29 +25,34 @@ export const Lop = ({ c, children }: { c: string; children: ReactNode }) => <Bao
 
 const M = 'var(--cmr-eye)'; const NET = { stroke: M, strokeLinecap: 'round', strokeLinejoin: 'round', fill: 'none' } as const;
 const Doi = ({ ve }: { ve: (x: number, s: 1 | -1) => ReactNode }) => <>{ve(65, -1)}{ve(103, 1)}</>;
+type KieuMatNghi = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
+/** ĐỔI MẶT NGHỈ = đổi một chữ ở đây; mọi nét mặt mở mắt khác theo cùng. Tạm dùng F trong lúc chủ web chọn (24/12/2026). */
+export const MAT_DANG_DUNG = 'F' as KieuMatNghi;
 /**
  * Mắt nửa vầng, mí cong mềm, hơi lim dim. `cao` 0..1 = mở tới đâu.
  * 24/12/2026, chủ web chê hai lần: mắt to mở trừng thì xấu, mắt chấm tròn sáng kèm miệng cười thì đáng sợ. Đừng vẽ mắt tròn, đừng thêm đốm sáng trắng;
  * lúc nghỉ không có miệng, chỉ cười khi chào, trả lời xong hoặc ăn mừng.
  */
-const nua = (x: number, cao = 1) => { const y = 75 + (1 - cao) * 8; const h = 2.6 + 2.8 * cao; return `M${x - 11.4} ${y} C${x - 11.4} ${y - h * 0.74} ${x - 8.4} ${y - h * 0.94} ${x} ${y - h} C${x + 8.4} ${y - h * 0.94} ${x + 11.4} ${y - h * 0.74} ${x + 11.4} ${y} v${2.2 * cao} a11.4 ${4.6 + 6.4 * cao} 0 0 1 -22.8 0 z`; };
+const nuaCong = (x: number, cao = 1) => { const y = 75 + (1 - cao) * 8; const h = 2.6 + 2.8 * cao; return `M${x - 11.4} ${y} C${x - 11.4} ${y - h * 0.74} ${x - 8.4} ${y - h * 0.94} ${x} ${y - h} C${x + 8.4} ${y - h * 0.94} ${x + 11.4} ${y - h * 0.74} ${x + 11.4} ${y} v${2.2 * cao} a11.4 ${4.6 + 6.4 * cao} 0 0 1 -22.8 0 z`; };
 /** Mắt của bản đầu tiên: phẳng trên, tròn dưới. */
-const nuaPhang = (x: number) => `M${x - 11} 74 h22 a2.5 2.5 0 0 1 2.5 2.5 v4 a13.5 13.5 0 0 1 -27 0 v-4 a2.5 2.5 0 0 1 2.5 -2.5 z`;
+const nuaPhang = (x: number, cao = 1) => { const y = 74 + (1 - cao) * 9; return `M${x - 11} ${y} h22 a2.5 2.5 0 0 1 2.5 2.5 v${4 * cao} a13.5 ${5 + 8.5 * cao} 0 0 1 -27 0 v${-4 * cao} a2.5 2.5 0 0 1 2.5 -2.5 z`; };
+const nuaNho = (x: number, cao = 1) => `M${x - 8.4} ${78 + (1 - cao) * 3} h16.8 a8.4 ${3.6 + 6 * cao} 0 0 1 -16.8 0z`;
+const nua = MAT_DANG_DUNG === 'A' ? nuaPhang : MAT_DANG_DUNG === 'C' || MAT_DANG_DUNG === 'E' ? nuaNho : nuaCong;
 const cong = (y1: number, y2: number, w: number) => <Doi ve={(x) => <path key={x} d={`M${x - 10.3} ${y1} Q${x} ${y2} ${x + 10.3} ${y1}`} {...NET} strokeWidth={w} />} />;
 
 /**
- * Mặt lúc nghỉ, sáu phương án chờ chủ web chọn (24/12/2026). Đang dùng 'A'. Chọn xong thì giữ một, bỏ các nhánh kia.
+ * Mặt lúc nghỉ, sáu phương án chờ chủ web chọn (24/12/2026). Chọn xong thì giữ một, bỏ các nhánh kia. Context chỉ để vẽ bảng so sánh.
  * A nửa vầng như bản đầu · B gạch cong buồn ngủ · C hai chấm thấp, cách xa, má hồng · D cung nhạt hiền · E bầu dục có mí, hơi nhìn xuống ·
  * F bản 23/12 (mí cong), bỏ miệng cười.
  */
-export const KieuMat = createContext<'A' | 'B' | 'C' | 'D' | 'E' | 'F'>('A');
+export const KieuMat = createContext<KieuMatNghi>(MAT_DANG_DUNG);
 function MatNghi() {
   const k = useContext(KieuMat); const ma = (o: number) => <><ellipse cx="50" cy="91" rx="8" ry="4.8" fill="#ff9db5" opacity={o} /><ellipse cx="118" cy="91" rx="8" ry="4.8" fill="#ff9db5" opacity={o} /></>;
   if (k === 'B') return <Lop c="cmr-nhin"><Doi ve={(x) => <path key={x} d={`M${x - 9.5} 78 Q${x} 82.4 ${x + 9.5} 78`} {...NET} strokeWidth="5.4" />} />{ma(0.3)}</Lop>;
   if (k === 'C') return <Lop c="cmr-nhin"><ellipse cx="61" cy="82" rx="5" ry="5.6" fill={M} /><ellipse cx="107" cy="82" rx="5" ry="5.6" fill={M} />{ma(0.45)}</Lop>;
   if (k === 'D') return <Lop c="cmr-nhin"><g opacity=".82"><Doi ve={(x) => <path key={x} d={`M${x - 8.6} 81.5 Q${x} 72.5 ${x + 8.6} 81.5`} {...NET} strokeWidth="4.6" />} /></g>{ma(0.35)}</Lop>;
   if (k === 'E') return <Lop c="cmr-nhin"><g transform="translate(-1.5 3)"><Doi ve={(x) => <g key={x}><path d={`M${x - 8.4} 77 h16.8 a8.4 9.6 0 0 1 -16.8 0z`} fill={M} /><path d={`M${x - 10.4} 76.6 Q${x} 72.4 ${x + 10.4} 76.6`} {...NET} strokeWidth="3" opacity=".75" /></g>} /></g>{ma(0.28)}</Lop>;
-  if (k === 'F') return <Lop c="cmr-nhin"><Doi ve={(x) => <g key={x}><path d={nua(x)} fill={M} /><circle cx={x - 4.2} cy="76.4" r="2.3" fill="#fff" opacity=".55" /></g>} />{ma(0.25)}</Lop>;
+  if (k === 'F') return <Lop c="cmr-nhin"><Doi ve={(x) => <g key={x}><path d={nuaCong(x)} fill={M} /><circle cx={x - 4.2} cy="76.4" r="2.3" fill="#fff" opacity=".55" /></g>} />{ma(0.25)}</Lop>;
   return <Lop c="cmr-nhin"><Doi ve={(x) => <path key={x} d={nuaPhang(x)} fill={M} />} /></Lop>;
 }
 

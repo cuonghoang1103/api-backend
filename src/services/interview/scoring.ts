@@ -57,7 +57,7 @@ const INJECTION_PATTERNS: RegExp[] = [
 ];
 
 export function detectInjection(rawAnswer: string): boolean {
-  const s = String(rawAnswer || '').slice(0, 5000);
+  const s = String(rawAnswer || '').slice(0, 20_000);
   return INJECTION_PATTERNS.some((re) => re.test(s));
 }
 

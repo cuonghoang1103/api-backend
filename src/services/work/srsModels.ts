@@ -153,7 +153,7 @@ export function dfdLevel1(d: { systemName: string; actors: ActorLite[]; useCases
 /** "Pending, Approved | Rejected; Fulfilled" ⇒ ['Pending','Approved','Rejected','Fulfilled'] (bỏ trùng, giữ thứ tự). */
 export function parseStateValues(values: string | null | undefined): string[] {
   // Xuống dòng cũng là dấu ngăn ⇒ đổi thành ";" trước khi gộp khoảng trắng.
-  const raw = String(values ?? '').slice(0, 20_000).trim().replace(/\n/g, ';').replace(/\s+/g, ' ').replace(/^(?:one of|values?|trạng thái) ?:? ?/i, '');
+  const raw = String(values ?? '').slice(0, 20_000).trim().replace(/(?<!\s)\s+(or|hoặc)\s+/gi, ' $1 ').replace(/\n/g, ';').replace(/\s+/g, ' ').replace(/^(?:one of|values?|trạng thái) ?:? ?/i, '');
   const parts = raw.split(/[,;|/]| or | hoặc |→|->/i).map((x) => boCuoi(x.trim().replace(/^["'“”]+/, ''), '"\'“”.').trim()).filter((x) => x && x.length <= 60);
   return [...new Map(parts.map((p) => [p.toLowerCase(), p])).values()];
 }

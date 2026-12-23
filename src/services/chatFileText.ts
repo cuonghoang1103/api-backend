@@ -12,7 +12,7 @@
  * người dùng nhìn thấy.
  */
 import { Zip } from './agent/docOffice.js';
-import { coHan } from '../utils/coHan.js';
+import { coHan, QuaHan } from '../utils/coHan.js';
 import { khoiXml, thuocTinh, trongThe } from '../utils/xmlTuyenTinh.js';
 
 /** Hạn đọc một tệp: bảng thật xong trong vài chục mili giây. */
@@ -49,12 +49,19 @@ function oCsv(s: string): string {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-export async function extractXlsx(buf: Buffer): Promise<{ text: string; pages: number }> { return coHan(HAN_DOC_MS, () => docXlsx(buf)); }
+export async function extractXlsx(buf: Buffer): Promise<{ text: string; pages: number }> {
+  const ra = { phan: [] as string[], pages: 0, thieu: false };
+  // Prompt chỉ dùng vài trăm dòng đầu mỗi trang, nên tệp lớn hay quá hạn thì trả phần đã đọc, không từ chối cả tệp.
+  try { coHan(HAN_DOC_MS, () => docXlsx(buf, ra)); } catch (e) { if (!(e instanceof QuaHan) || !ra.phan.length) throw e; ra.thieu = true; }
+  return { text: ra.phan.join('\n\n') + (ra.thieu ? '\n\n[… tệp quá lớn, các trang tính sau chưa đọc]' : ''), pages: ra.pages };
+}
 export async function extractPptx(buf: Buffer): Promise<{ text: string; pages: number }> { return coHan(HAN_DOC_MS, () => docPptx(buf)); }
 
-function docXlsx(buf: Buffer): { text: string; pages: number } {
+function docXlsx(buf: Buffer, ra: { phan: string[]; pages: number; thieu: boolean }): void {
   const zip = new Zip(buf);
-  const shared = [...khoiXml(zip.doc('xl/sharedStrings.xml') ?? '', 'si')].map((k) => chuTrong(k.trong ?? '', 't'));
+  // Bảng chữ dùng chung xếp theo thứ tự xuất hiện, nên phần đầu của nó đủ cho các dòng đầu.
+  const sst = zip.docDau('xl/sharedStrings.xml');
+  const shared = [...khoiXml(sst?.chu ?? '', 'si')].map((k) => chuTrong(k.trong ?? '', 't'));
 
   // Tên trang theo thứ tự trong workbook ↔ file sheetN qua quan hệ rId.
   const wb = zip.doc('xl/workbook.xml') ?? '';
@@ -64,10 +71,12 @@ function docXlsx(buf: Buffer): { text: string; pages: number } {
   const trang = [...khoiXml(wb, 'sheet')].map((k) => ({ ten: thuocTinh(k.thuoc, 'name'), rid: thuocTinh(k.thuoc, 'r:id') })).filter((x) => x.ten && x.rid)
     .map((x) => ({ ten: giaiMaXml(x.ten!), file: `xl/${(dich.get(x.rid!) ?? '').replace(/^\/?xl\//, '')}` }));
 
-  const phan: string[] = [];
+  ra.pages = trang.length;
   for (const { ten, file } of trang) {
-    const xml = zip.doc(file);
-    if (!xml) continue;
+    const muc = zip.docDau(file);
+    if (!muc) continue;
+    if (muc.cat && !muc.chu) { ra.thieu = true; continue; }
+    const xml = muc.chu;
     const dong: string[] = [];
     let soDong = 0;
     let bi_cat = false;
@@ -81,7 +90,7 @@ function docXlsx(buf: Buffer): { text: string; pages: number } {
         // `<v></v>` rỗng (openpyxl ghi thế cho ô công thức chưa tính) = chưa có giá trị.
         const v = trongThe(than, 'v') || undefined;
         let gt = '';
-        if (kieu === 's' && v !== undefined) gt = shared[Number(v)] ?? '';
+        if (kieu === 's' && v !== undefined) gt = shared[Number(v)] ?? (sst?.cat ? '[…]' : '');
         else if (kieu === 'inlineStr') gt = chuTrong(than, 't');
         else if (v !== undefined) gt = giaiMaXml(v);
         // Ô công thức CHƯA có giá trị đã tính (file do thư viện ghi, chưa mở
@@ -97,10 +106,10 @@ function docXlsx(buf: Buffer): { text: string; pages: number } {
       }
       if (o.some((x) => x !== '')) { dong.push(o.map(oCsv).join(',')); soDong++; }
     }
-    if (!dong.length) continue;
-    phan.push(`## Trang tính "${ten}"\n${dong.join('\n')}${bi_cat ? `\n[… chỉ lấy ${TRAN_DONG} dòng đầu]` : ''}`);
+    if (!dong.length) { if (muc.cat) ra.thieu = true; continue; }
+    if (muc.cat) bi_cat = true;
+    ra.phan.push(`## Trang tính "${ten}"\n${dong.join('\n')}${bi_cat ? `\n[… chỉ lấy ${soDong} dòng đầu]` : ''}`);
   }
-  return { text: phan.join('\n\n'), pages: trang.length };
 }
 
 function docPptx(buf: Buffer): { text: string; pages: number } {

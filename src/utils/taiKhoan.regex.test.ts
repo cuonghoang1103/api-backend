@@ -25,6 +25,13 @@ import { looksLikeCsv, normalizeUrl, parseImport } from '../services/work/resour
 import { acceptanceCriteria, aiCoAuthorIn } from '../services/work/specFidelity.js';
 import { parseStateValues } from '../services/work/srsModels.js';
 import { readXlsx } from '../services/work/xlsxStyled.js';
+import { pickMeta } from '../services/hub.service.js';
+import { layYoutubeId } from '../services/khamPha/khamPha.js';
+import { maYouTube } from '../services/nhac/nguonPhat.js';
+import { parseYoutubeId } from '../services/voiceHub/voice.service.js';
+import { plainText } from '../services/work/chatRules.js';
+import { importFile, parseDrawio } from '../services/work/diagramImport.js';
+import { markdownToTiptap } from '../services/work/docMarkdown.js';
 import { coHan, QuaHan } from './coHan.js';
 import { nhanh, ngauNhien } from './doNhanh.testkit.js';
 import { khoiXml, thuocTinh, trongThe } from './xmlTuyenTinh.js';
@@ -111,7 +118,6 @@ test('Excel, PowerPoint, Word: tệp nhỏ nở ra 800.000 ký tự thẻ mở',
 
 test('Excel: ô ghi địa chỉ rất xa, quá nhiều chữ sau giải nén ⇒ từ chối; bảng thường đọc đúng', async () => {
   assert.throws(() => readXlsx(xlsx('<row r="9"><c r="A1048576"><v>1</v></c></row>')), /XLSX_TOO_BIG/); assert.throws(() => readXlsx(xlsx('<row r="9"><c r="XFD1"><v>1</v></c></row>')), /XLSX_TOO_BIG/);
-  await assert.rejects(extractXlsx(xlsx(`<row><c r="A1"><v>1</v></c></row>${' '.repeat(31 * 1024 * 1024)}`)));
   const b = xlsx('<sheetData><row r="1"><c r="A1" t="s"><v>0</v></c><c r="B1"/><c r="C1"><v>2.5</v></c></row><row r="2"/><row r="3"><c r="B3" t="inlineStr"><is><t>x &amp; y</t></is></c><c r="C3"><f>A1*2</f></c></row></sheetData>', '<sst><si><r><t>Xin </t></r><r><t xml:space="preserve">chào</t></r></si></sst>');
   assert.equal((await extractXlsx(b)).text, '## Trang tính "A"\nXin chào,,2.5\n,x & y,=A1*2');
   const [s] = readXlsx(b); assert.deepEqual([...s.cells], [['A1', 'Xin chào'], ['C1', 2.5], ['B3', 'x & y'], ['C3', '=A1*2']]); assert.deepEqual([s.maxRow, s.maxCol], [3, 3]);
@@ -125,4 +131,47 @@ test('khoiXml: như regex cũ trên XML đúng chuẩn; thẻ tự đóng không
   }
   assert.deepEqual([...khoiXml('<x:t>a</x:t><t>b</t><tab/>', 't', true)].map((k) => k.trong), ['a', 'b']); assert.equal(trongThe('<v/><v>1</v>', 'v'), '1');
   assert.equal(thuocTinh(' r:Id="x" Id="y"', 'Id'), 'y'); assert.equal(thuocTinh(' name=""', 'name'), ''); assert.equal(thuocTinh(' a="1"', 'b'), undefined);
+});
+
+test('AI Chat đọc Excel lớn: lấy các dòng đầu rồi dừng, không từ chối cả tệp', async () => {
+  const dong = (i: number) => `<row r="${i + 1}">${Array.from({ length: 10 }, (_, c) => `<c r="${'ABCDEFGHIJ'[c]}${i + 1}" t="s"><v>${i * 10 + c}</v></c>`).join('')}</row>`;
+  const N = 120_000; const si: string[] = []; const ds: string[] = [];
+  for (let i = 0; i < N; i++) { ds.push(dong(i)); for (let c = 0; c < 10; c++) si.push(`<si><t>Sinh viên số ${i} cột ${c}</t></si>`); }
+  const b = xlsx(`<sheetData>${ds.join('')}</sheetData>`, `<sst>${si.join('')}</sst>`); const t = performance.now(); const { text, pages } = await extractXlsx(b);
+  assert.ok(performance.now() - t < 4_000); const d = text.split('\n'); assert.equal(pages, 1); assert.equal(d.length, 402);
+  assert.equal(d[1], Array.from({ length: 10 }, (_, c) => `Sinh viên số 0 cột ${c}`).join(',')); assert.match(d[400], /^Sinh viên số 399 cột 0,.*cột 9$/); assert.equal(d[401], '[… chỉ lấy 400 dòng đầu]');
+  // Tệp nở quá trần ở phần đuôi vẫn đọc được phần đầu; phần đầu không có gì thì báo là chưa đọc.
+  assert.match((await extractXlsx(xlsx(`<row><c r="A1"><v>1</v></c></row>${' '.repeat(31 * 1024 * 1024)}`))).text, /^## Trang tính "A"\n1\n\[… chỉ lấy 1 dòng đầu\]$/);
+  assert.match((await extractXlsx(xlsx(' '.repeat(31 * 1024 * 1024)))).text, /quá lớn/);
+});
+
+const VE = (trong: string) => `<mxfile><diagram name="Trang">${`<mxGraphModel><root>${trong}</root></mxGraphModel>`}</diagram></mxfile>`;
+test('nhập draw.io: chuỗi thẻ mở lặp lại 3 MB; tệp thường đọc đúng', () => {
+  for (const m of ['<object>', '<object><mxCell>', '<mxCell>', '<mxCell id="a" ', '<UserObject label="a">', '<mxCell id="1" vertex="1"><mxGeometry>', '<mxGeometry ', '<diagram>']) {
+    for (const s of [VE(m.repeat(3 * MB / m.length)), `<mxfile>${m.repeat(3 * MB / m.length)}`]) nhanh(`parseDrawio ${m}`, () => thu(() => parseDrawio(s)), 400);
+  }
+  nhanh('mxPoint', () => thu(() => parseDrawio(VE(`<mxCell id="1" vertex="1"><mxGeometry>${'<mxPoint as="offset"'.repeat(50_000)}</mxGeometry></mxCell>`))), 400);
+  const [p] = parseDrawio(VE('<mxCell id="0"/><object label="Khách &lt;b&gt;hàng&lt;/b&gt;" id="a"><mxCell style="rhombus" vertex="1" parent="0"><mxGeometry x="5" y="6" width="70" height="30" as="geometry"/></mxCell></object><mxCell id="b" value="Đơn" vertex="1" parent="0"><mxGeometry x="1" y="2" width="3" height="4" as="geometry"><mxPoint x="9" y="8" as="offset"/></mxGeometry></mxCell><mxCell id="e" edge="1" source="a" target="b" value="đặt" parent="0"/>'));
+  assert.deepEqual(p.nodes.map((n) => [n.id, n.label, n.shape, n.x, n.w]), [['a', 'Khách hàng', 'rhombus', 5, 70], ['b', 'Đơn', 'rect', 1, 3]]); assert.deepEqual(p.edges.map((e) => [e.source, e.target, e.label]), [['a', 'b', 'đặt']]);
+  assert.throws(() => importFile({ fileName: 'x.sql', content: '[' }), /CREATE TABLE/);
+});
+
+test('trang Docs từ Markdown: dấu nhấn và danh sách lồng dở dang bị cắt theo hạn với câu lỗi rõ, trang thường không đổi', () => {
+  for (const m of ['**a', '1. ', '> ']) {
+    const t = performance.now(); assert.throws(() => markdownToTiptap(m.repeat(300_000 / m.length)), /too complex/); assert.ok(performance.now() - t < 6_000);
+  }
+  assert.equal(markdownToTiptap('# Tiêu đề\n\n- a\n- **b**').title, 'Tiêu đề');
+});
+
+test('og:title có dấu lớn hơn, bé hơn; link có ngoặc trong địa chỉ', () => {
+  const m = (h: string) => pickMeta(h, ['og:title']);
+  assert.equal(m('<meta property="og:title" content="Docs > API <v2>">'), 'Docs > API <v2>'); assert.equal(m("<meta content='It\'s' name=x><meta content='a > b' property='og:title' />"), 'a > b');
+  assert.equal(m('<meta name="og:title" content=Ngắn>'), 'Ngắn'); assert.equal(m('<meta property="og:title" content="hở'), null);
+  do_('pickMeta', m, ['<meta ', '<meta a="', "<meta a='", '<meta a=b ', '<meta "', '<'], 2 * MB);
+  const L = '[Java](https://en.wikipedia.org/wiki/Java_(programming_language))';
+  assert.equal(plainText(`Xem ${L} nhé`), 'Xem Java nhé'); assert.equal(excerptOf(`Xem ${L} nhé`), 'Xem Java nhé');
+  assert.deepEqual(parseImport(`- ${L}`).rows.map((x) => [x.title, x.url]), [['Java', 'https://en.wikipedia.org/wiki/Java_(programming_language)']]);
+  do_('plainText', plainText, ['[a](', '](', '(', '[a](b(', '![', '[a](b()'], 20_000); do_('excerptOf', (s) => excerptOf(s), ['[a](', '](', '(', '[a](b(', '[a](b()'], 20_000);
+  for (const f of [layYoutubeId, maYouTube, parseYoutubeId]) do_(f.name, f, ['youtube.com/watch?', 'youtube.com/watch?a&', 'youtu.be/', 'v='], 200_000);
+  assert.deepEqual(parseStateValues('Pending or\nApproved'), ['Pending', 'Approved']);
 });

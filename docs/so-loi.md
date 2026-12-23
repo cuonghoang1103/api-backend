@@ -4604,6 +4604,13 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** mọi lượt hỏi gia sư bài học; chưa thấy sự cố thật.
 - **Bài học:** chữ do client gửi phải bị cắt trần TRƯỚC regex đầu tiên. Regex dạng `[x]+$` trên chữ dài là bẫy.
 
+## 23/12/2026 — Bộ lọc SVG để lọt thẻ viết méo; nhập draw.io, Markdown và SVG lớn làm web đứng (SVGLOC2312)
+- **Triệu chứng:** người soát thấy một kiểu thẻ script viết sai cú pháp còn nguyên sau khi lọc ảnh sơ đồ; tệp draw.io, trang Docs bằng Markdown và ảnh SVG chứa chuỗi lặp lại giữ máy chủ từ vài giây tới nhiều phút.
+- **Nguyên nhân:** lọc bằng chuỗi phép thay regex nên thẻ méo rơi ngoài khuôn; các phép đọc khối quét lại từ mỗi thẻ mở; thư viện Markdown chậm theo bình phương.
+- **Cách sửa:** `src/utils/svgSach.ts` đọc từng thẻ một lượt, lọc xong kiểm lại, còn thứ bị cấm hoặc không đọc được thì từ chối cả ảnh. draw.io đọc bằng `khoiXml`. Hạn giờ: SVG 2 giây, draw.io và Markdown 3 giây, Excel của CT Work 5 giây. AI Chat đọc phần đầu của Excel lớn thay vì từ chối.
+- **Ảnh hưởng:** chưa thấy ai lợi dụng. 17 loại sơ đồ Mermaid vẽ thật qua bộ lọc mới giống từng ký tự, trừ journey dùng chữ thay thế có sẵn.
+- **Bài học:** lọc bằng danh sách phép thay thì phải kiểm lại kết quả; đọc theo cú pháp chắc hơn vá thêm một phép thay.
+
 ## 23/12/2026 — Regex chạy chậm trên chữ rất dài làm đứng cả web (REGEXTREO2312)
 - **Triệu chứng:** một yêu cầu có chữ rất dài, hoặc tệp Excel vài KB nở ra nhiều khi giải nén, giữ tiến trình Node bận từ vài giây tới nhiều phút; mọi người dùng khác phải chờ.
 - **Nguyên nhân:** nhiều regex kiểm email, bỏ thẻ HTML, cắt khoảng trắng cuối, đọc XML tốn thời gian theo bình phương hoặc lập phương độ dài, và chạy trước bước kiểm độ dài.

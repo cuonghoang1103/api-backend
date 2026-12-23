@@ -12,6 +12,7 @@
 // back to <title>/<meta name=description> when og:* tags are absent.
 
 import { khoiThe } from '../utils/chuTuyenTinh.js';
+import { theMeta } from '../utils/svgSach.js';
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { goiMotChang, ipCongKhai, LoiTai } from './linkNgoai/taiAnToan.js';
@@ -1051,13 +1052,8 @@ async function uniquePublicSlug(): Promise<string> {
   return `${nanoid(8)}${Date.now().toString(36)}`;
 }
 
-/** Thẻ `<meta>`: thuộc tính của từng thẻ, đọc một lượt. */
-function theMeta(html: string): Map<string, string>[] {
-  return [...html.matchAll(/<meta\b([^<>]{0,4000})>/gi)].slice(0, 500).map((m) => new Map(
-    [...m[1].matchAll(/(?<![\w:-])([\w:-]{1,40})\s{0,5}=\s{0,5}(?:"([^"]*)"|'([^']*)')/g)].map((a) => [a[1].toLowerCase(), a[2] ?? a[3] ?? '']),
-  ));
-}
-function pickMeta(html: string, names: string[]): string | null {
+/** Giá trị thẻ meta đầu tiên khớp một trong các tên. */
+export function pickMeta(html: string, names: string[]): string | null {
   const ds = theMeta(html);
   for (const name of names) {
     const n = name.toLowerCase();

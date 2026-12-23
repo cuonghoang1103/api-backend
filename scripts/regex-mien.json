@@ -55,9 +55,6 @@
   "src/services/work/diagramFill.ts": [
    "/^Figure\\s*\\d*\\s*:?\\s*D-\\d+\\b/"
   ],
-  "src/services/work/plantuml.ts": [
-   "/(href|xlink:href)\\s*=\\s*(\"|')\\s*(?!#)[^\"']*\\2/gi"
-  ],
   "src/services/work/sds.service.ts": [
    "/src\\/main\\/(java|kotlin)\\/.+\\.(java|kt)$/"
   ],

@@ -376,7 +376,7 @@ export function zipXmlReader(zip: AdmZip, maxTotal = WORK_LIMITS.zipXmlBytes): (
 }
 
 /** Một ô ghi địa chỉ rất xa cũng làm nơi đọc lặp qua cả vùng trống ⇒ chặn số dòng, số cột, tổng số ô, và cả thời gian đọc. */
-const XLSX_MAX = { rows: 200_000, cols: 2_000, cells: 1_000_000, ms: 15_000 };
+const XLSX_MAX = { rows: 200_000, cols: 2_000, cells: 1_000_000, ms: 5_000 };
 
 export function readXlsx(buf: Buffer): RSheet[] {
   try { return coHan(XLSX_MAX.ms, () => readXlsxSync(buf)); } catch (e) { throw e instanceof QuaHan ? new Error('XLSX_TOO_BIG') : e; }

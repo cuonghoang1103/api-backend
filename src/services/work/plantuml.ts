@@ -11,6 +11,7 @@
  */
 
 import { deflateRawSync } from 'node:zlib';
+import { locSvg } from '../../utils/svgSach.js';
 import type { DiagramType } from './diagram.js';
 
 export const PLANTUML_EXT = /\.(puml|plantuml|pu|iuml|wsd)$/i;
@@ -65,13 +66,8 @@ export function typeFromPlantUml(src: string): DiagramType {
 }
 
 /** Làm sạch SVG trả về (máy render tự host vẫn coi là không tin cậy). */
-export function sanitizeSvg(svg: string): string {
-  return String(svg ?? '')
-    .replace(/<\?xml[^<>]*\?>/g, '')
-    .replace(/<script[\s\S]*?<\/script\s*>/gi, '')
-    .replace(/<foreignObject[\s\S]*?<\/foreignObject\s*>/gi, '')
-    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-    .replace(/(href|xlink:href)\s*=\s*("|')\s*(?!#)[^"']*\2/gi, '$1="#"');
+export function sanitizeSvg(svg: string): string | null {
+  return locSvg(String(svg ?? '').trim(), { href: (v) => v.startsWith('#'), hrefKhac: 'rong', boNgoai: true });
 }
 
 export class PlantUmlUnavailable extends Error {}
@@ -93,5 +89,7 @@ export async function renderPlantUml(source: string): Promise<string> {
   })();
   // plantuml-server trả 400 kèm SVG báo lỗi cú pháp — vẫn là SVG hợp lệ để người xem chỗ sai.
   if (!r.text.includes('<svg')) throw new PlantUmlUnavailable(`The PlantUML server answered HTTP ${r.status} without an SVG`);
-  return sanitizeSvg(r.text);
+  const sach = r.text.length <= 20_000_000 ? sanitizeSvg(r.text) : null;
+  if (!sach) throw new PlantUmlUnavailable('The PlantUML server returned an SVG that could not be cleaned safely');
+  return sach;
 }

@@ -19,6 +19,8 @@
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
+import { BadRequestError } from '../../middleware/errorHandler.js';
+import { coHan, QuaHan } from '../../utils/coHan.js';
 
 export interface PmMark { type: string; attrs?: Record<string, unknown> }
 export interface PmNode {
@@ -46,6 +48,8 @@ interface Md {
   children?: Md[];
 }
 
+/** Thư viện đọc Markdown chậm theo bình phương với dấu nhấn và danh sách lồng dở dang. Trang thật 1 MB xong trong khoảng một giây. */
+const HAN_DOC_MS = 3_000;
 const parser = unified().use(remarkParse).use(remarkGfm);
 
 /**
@@ -223,6 +227,14 @@ export interface ConvertedDoc {
  * có ô tiêu đề riêng, giữ lại thì thấy hai lần).
  */
 export function markdownToTiptap(md: string, opts: { dropTitle?: boolean } = {}): ConvertedDoc {
+  try { return coHan(HAN_DOC_MS, () => chuyen(md, opts)); } catch (e) {
+    // `RangeError`: danh sách hay trích dẫn lồng hàng nghìn tầng làm tràn ngăn xếp.
+    if (e instanceof QuaHan || e instanceof RangeError) throw new BadRequestError('This Markdown is too complex to convert. Split it into smaller pages.', 'MARKDOWN_TOO_COMPLEX');
+    throw e;
+  }
+}
+
+function chuyen(md: string, opts: { dropTitle?: boolean }): ConvertedDoc {
   const tree = parser.parse(md.replace(/\r\n?/g, '\n')) as unknown as Md;
   const content = blocks(tree.children);
   const firstH1 = content.findIndex((b) => b.type === 'heading' && b.attrs?.level === 1);

@@ -58,8 +58,8 @@ ${bang(['', t('A: repair', 'A: sửa gốc'), t('B: assist', 'B: trợ giúp'), 
   ])}
 <p class="ghi-chu">${t('The weeks are estimates for this exercise.', 'Số tuần là ước lượng cho bài tập này.')}</p>
 ${bay(t('Trap — precision as decoration.', 'Bẫy — con số lẻ để trang trí.'), t(
-    '"The project will save 1,098,500 VND a month" sounds scientific. With two guessed inputs, "about one million" is the honest figure. Round until the number is as sure as its weakest input.',
-    '"Dự án sẽ tiết kiệm 1.098.500 đồng một tháng" nghe rất khoa học. Với hai số phỏng đoán ở đầu vào thì "chừng một triệu" mới là con số trung thực. Hãy làm tròn cho tới khi nó chắc bằng đúng số yếu nhất đưa vào.'))}
+    '"The project will save 1,109,062 VND a month" sounds scientific. With two guessed inputs, "about one million" is the honest figure. Round until the number is as sure as its weakest input.',
+    '"Dự án sẽ tiết kiệm 1.109.062 đồng một tháng" nghe rất khoa học. Với hai số phỏng đoán ở đầu vào thì "chừng một triệu" mới là con số trung thực. Hãy làm tròn cho tới khi nó chắc bằng đúng số yếu nhất đưa vào.'))}
 ${cauAnh([
     ['On saved hours alone, this project does not pay off.', 'Nếu chỉ tính giờ công tiết kiệm thì dự án này không đáng.', 'Saying the unexpected result', 'Nói ra kết quả không ai chờ'],
     ['This figure is an assumption. Can you help me check it?', 'Con số này là giả định. Anh giúp em kiểm lại được không?', 'Turning a weak number into a shared one', 'Biến con số yếu thành con số chung'],

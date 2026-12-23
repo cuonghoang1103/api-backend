@@ -73,7 +73,7 @@ ${bang([t('Symbol', 'Ký hiệu'), t('Means', 'Nghĩa'), t('In Mermaid', 'Trong 
 <h3>${t('One ticket at Co Trang, today', 'Một phiếu ở Cò Trắng, hôm nay')}</h3>
 ${ve(t(HIEN.en, HIEN.vi))}
 <details><summary>${t('Mermaid source', 'Mã Mermaid')}</summary>${chu(t(HIEN.en, HIEN.vi))}</details>
-<p>${t('Follow the left side: no code, no scan. That customer waits for three searches and two phone calls. Now follow the right side: code given, scan present, no call. In our 40 timed tickets, those without a call took under 4 minutes on average and those with a call about 7. The average hides two very different tickets.', 'Đi theo nhánh khó: không có mã, không có lượt quét. Khách đó phải chờ ba lần tìm và hai cuộc gọi. Giờ đi theo nhánh dễ: có mã, có lượt quét, không phải gọi. Trong 40 phiếu bấm giờ, phiếu không gọi mất trung bình chưa tới 4 phút, phiếu có gọi chừng 7 phút. Con số trung bình đang che hai loại phiếu rất khác nhau.')}</p>
+<p>${t('Follow the hard path: no code, no scan. That customer waits for three searches and two phone calls. Now follow the easy path: code given, scan present, no call. In our 40 timed tickets, those without a call took under 4 minutes on average and those with a call about 7. The average hides two very different tickets.', 'Đi theo nhánh khó: không có mã, không có lượt quét. Khách đó phải chờ ba lần tìm và hai cuộc gọi. Giờ đi theo nhánh dễ: có mã, có lượt quét, không phải gọi. Trong 40 phiếu bấm giờ, phiếu không gọi mất trung bình chưa tới 4 phút, phiếu có gọi chừng 7 phút. Con số trung bình đang che hai loại phiếu rất khác nhau.')}</p>
 
 <h3>${t('How to draw it', 'Vẽ thế nào')}</h3>
 <ol>

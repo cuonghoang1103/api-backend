@@ -28,7 +28,7 @@ ${bang([t('What the ad describes', 'Tin mô tả'), t('Kind', 'Loại'), t('The 
     [t('Nice to have: n8n, Superset, Odoo or SAP, Jira, evals, MCP', 'Lợi thế: n8n, Superset, Odoo hoặc SAP, Jira, evals, MCP'), t('Bonus', 'Điểm cộng'), t('Have you met business software before?', 'Bạn từng gặp phần mềm doanh nghiệp chưa?'), '4, 7'],
   ])}
 <p>${t(
-    'Notice what is missing: no number of years, no degree, no list of ten frameworks. The hard line is the third from the bottom: <strong>real users and a measured result</strong>.',
+    'Notice what is missing: no number of years, no degree, no list of ten frameworks. The hard line is the last but one: <strong>real users and a measured result</strong>.',
     'Để ý những thứ không có: không ghi số năm, không đòi bằng cấp, không có danh sách mười framework. Dòng khó là dòng áp chót: <strong>người dùng thật và kết quả đo được</strong>.')}</p>
 
 <h3>${t('Turn the ad into a to-do list', 'Biến tin tuyển thành danh sách việc')}</h3>

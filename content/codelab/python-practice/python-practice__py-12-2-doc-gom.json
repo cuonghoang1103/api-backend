@@ -1,0 +1,149 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-12-2-doc-gom",
+  "lesson": {
+    "course": "python",
+    "slug": "py-12-2-doc-gom"
+  },
+  "exercises": [
+    {
+      "title": "Tables out of a letter",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "email",
+        "attachment",
+        "fullmatch"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The branches send their day as an attachment. You get the saved mail (<code>.eml</code>) as bytes and want the tables, and only the tables.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>tables(data)</code> returns a dict <code>(branch, day)</code> → list of the lines (texts without line end).</li>\n  <li>Only attachments whose whole name is <code>HN_2026-12-22.csv</code> count: capital letters, underscore, day, <code>.csv</code>. A browser may have added a number: <code>HN_2026-12-22 (1).csv</code>. Everything else is skipped, also names with folders in them.</li>\n  <li>The tables are UTF-8, perhaps with the invisible mark of Excel at the beginning, which must not be in the result.</li>\n  <li>If the same branch and day come twice, the later attachment wins.</li>\n</ul>",
+      "problemHtmlVi": "<p>Các chi nhánh gửi số liệu trong ngày dạng tệp đính kèm. Bạn nhận lá thư đã lưu (<code>.eml</code>) dưới dạng byte và chỉ muốn các bảng trong đó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>tables(data)</code> trả về dict <code>(chi nhánh, ngày)</code> → danh sách các dòng (chữ, không có ký tự xuống dòng).</li>\n  <li>Chỉ tính tệp đính kèm có tên đúng dạng <code>HN_2026-12-22.csv</code>: chữ hoa, gạch dưới, ngày, <code>.csv</code>. Trình duyệt có thể đã thêm số: <code>HN_2026-12-22 (1).csv</code>. Mọi thứ khác bỏ qua, kể cả tên có kèm thư mục.</li>\n  <li>Bảng ghi bằng UTF-8, có thể mở đầu bằng dấu vô hình của Excel; dấu đó không được nằm trong kết quả.</li>\n  <li>Cùng chi nhánh, cùng ngày mà có hai lần thì tệp đính kèm sau thắng.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from letter import letter\n\ntables(letter((\"HN_2026-12-22.csv\", \"code;cod\\nSM-1;5\\n\")))",
+          "output": "{('HN', '2026-12-22'): ['code;cod', 'SM-1;5']}"
+        },
+        {
+          "input": "from letter import letter\n\nlist(tables(letter((\"logo.gif\", b\"GIF\"), (\"DN_2026-12-22 (2).csv\", \"a\"), (\"price list.csv\", \"b\"), (\"HN_2026-12-22.csv.exe\", \"c\"))))",
+          "output": "[('DN', '2026-12-22')]"
+        },
+        {
+          "input": "from letter import letter\n\ntables(letter((\"HN_2026-12-22.csv\", b\"\\xef\\xbb\\xbfcode\\r\\nHoa\\xcc\\x80\\r\\n\")))",
+          "output": "{('HN', '2026-12-22'): ['code', 'Hoà']}"
+        }
+      ],
+      "hintsJson": [
+        "<code>from email import policy</code> and <code>message_from_bytes(data, policy=policy.default)</code>: only then <code>iter_attachments()</code> exists.|||<code>from email import policy</code> rồi <code>message_from_bytes(data, policy=policy.default)</code>: có vậy mới có <code>iter_attachments()</code>.",
+        "<code>part.get_payload(decode=True)</code> gives the bytes, whatever the coding of the mail was.|||<code>part.get_payload(decode=True)</code> cho các byte, bất kể thư mã hoá kiểu gì.",
+        "<code>fullmatch</code> with groups: branch and day come out at once.|||<code>fullmatch</code> có nhóm: chi nhánh và ngày ra cùng lúc."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import email\n\n\ndef tables(data):\n    mail = email.message_from_bytes(data)\n    return {}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import email\nimport re\nfrom email import policy\n\nNAME = re.compile(r\"([A-Z]+)_([0-9]{4}-[0-9]{2}-[0-9]{2})(?: \\([0-9]+\\))?\\.csv\")\n\n\ndef tables(data):\n    mail = email.message_from_bytes(data, policy=policy.default)\n    found = {}\n    for part in mail.iter_attachments():\n        match = NAME.fullmatch(part.get_filename() or \"\")\n        if match:\n            text = part.get_payload(decode=True).decode(\"utf-8-sig\")\n            found[match[1], match[2]] = text.splitlines()\n    return found\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Allow what you know instead of forbidding what you fear: one pattern for good names is shorter and safer than a list of bad endings.</p>",
+      "solutionExplanationHtmlVi": "<p>Cho phép thứ mình biết, thay vì cấm thứ mình sợ: một mẫu cho tên tốt thì ngắn hơn và an toàn hơn một danh sách đuôi xấu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "tepDe": {
+          "letter.py": "from email.message import EmailMessage\n\n\ndef letter(*files, body=\"See the attachments\"):\n    mail = EmailMessage()\n    mail[\"Subject\"] = \"Đơn hôm qua\"\n    mail.set_content(body)\n    for name, data in files:\n        data = data if isinstance(data, bytes) else data.encode()\n        mail.add_attachment(data, maintype=\"application\", subtype=\"octet-stream\",\n                            filename=name)\n    return mail.as_bytes()\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "tables(letter((\"HN_2026-12-22.csv\", \"code;cod\\nSM-1;5\\n\")))",
+            "goi": "tables(letter((\"HN_2026-12-22.csv\", \"code;cod\\nSM-1;5\\n\")))",
+            "truoc": "from letter import letter\n",
+            "mongDoi": "{('HN', '2026-12-22'): ['code;cod', 'SM-1;5']}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "only the right names",
+              "vi": "chỉ những tên đúng"
+            },
+            "goi": "list(tables(letter((\"logo.gif\", b\"GIF\"), (\"DN_2026-12-22 (2).csv\", \"a\"), (\"price list.csv\", \"b\"), (\"HN_2026-12-22.csv.exe\", \"c\"))))",
+            "truoc": "from letter import letter\n",
+            "mongDoi": "[('DN', '2026-12-22')]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the mark of Excel, Windows line ends",
+              "vi": "dấu của Excel, xuống dòng kiểu Windows"
+            },
+            "goi": "tables(letter((\"HN_2026-12-22.csv\", b\"\\xef\\xbb\\xbfcode\\r\\nHoa\\xcc\\x80\\r\\n\")))",
+            "truoc": "from letter import letter\n",
+            "mongDoi": "{('HN', '2026-12-22'): ['code', 'Hoà']}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a correction in the same mail",
+              "vi": "bản sửa trong cùng thư"
+            },
+            "goi": "tables(letter((\"HN_2026-12-22.csv\", \"old\"), (\"HN_2026-12-22 (1).csv\", \"new\")))",
+            "truoc": "from letter import letter\n",
+            "mongDoi": "{('HN', '2026-12-22'): ['new']}",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no attachment at all",
+              "vi": "không có tệp đính kèm nào"
+            },
+            "goi": "tables(letter(body=\"HN_2026-12-22.csv comes tomorrow\"))",
+            "truoc": "from letter import letter\n",
+            "mongDoi": "{}",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "names that only look right",
+              "vi": "tên chỉ trông giống"
+            },
+            "goi": "tables(letter((\"../../HN_2026-12-22.csv\", \"x\"), (\"hn_2026-12-22.csv\", \"x\"), (\"HN_2026-12-22_csv\", \"x\")))",
+            "truoc": "from letter import letter\n",
+            "mongDoi": "{}",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>match</code> or <code>search</code> instead of <code>fullmatch</code>: <code>HN_….csv.exe</code> gets in.|||Dùng <code>match</code> hay <code>search</code> thay cho <code>fullmatch</code>: <code>HN_….csv.exe</code> lọt vào."
+        },
+        {
+          "loi": "Cutting the folders off a name with <code>../..</code>: whoever sends such a name does not want to help you. Skip it.|||Cắt bỏ phần thư mục của tên có <code>../..</code>: người gửi cái tên như vậy đâu có ý giúp bạn. Hãy bỏ qua."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

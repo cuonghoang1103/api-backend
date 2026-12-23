@@ -344,6 +344,48 @@
       "name": "10.6 Lab: numbers with a bridge",
       "level": "INTERMEDIATE",
       "description": "Luyện: Lab: three numbers and a bridge"
+    },
+    {
+      "slug": "py-11-2-xay-dung-goi-api",
+      "name": "11.2 A cache that never lies",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Keep only complete answers"
+    },
+    {
+      "slug": "py-11-3-xu-ly-pandas",
+      "name": "11.3 More than chance?",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Is it more than chance?"
+    },
+    {
+      "slug": "py-12-1-nhan-viec",
+      "name": "12.1 Small amounts, whole month",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Nine thousand every evening"
+    },
+    {
+      "slug": "py-12-2-doc-gom",
+      "name": "12.2 Letters with tables",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Tables out of a letter"
+    },
+    {
+      "slug": "py-12-3-bao-cao-excel",
+      "name": "12.3 Their form, your numbers",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Fill in the form of the office"
+    },
+    {
+      "slug": "py-12-4-lich-chay",
+      "name": "12.4 Send each report once",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Run it as often as you like"
+    },
+    {
+      "slug": "py-12-5-van-hanh-ban-giao",
+      "name": "12.5 Alive, failing or silent",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Is the night job alive?"
     }
   ]
 }

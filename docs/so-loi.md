@@ -15,9 +15,16 @@
 ### 23/12/2026 — Deploy — dựng ảnh web ăn 23 GB, máy nhà treo hai lần (KIEURIENG2312)
 - **Triệu chứng:** lượt mười lăm đang dựng thì máy nhà hết RAM, dockerd chết, ssh không vào được 10 phút; đường GitHub (16 GB) quá 30 phút không xong.
 - **Nguyên nhân:** `next build` kiểm kiểu trong một tiến trình con lúc tiến trình webpack còn giữ 8,5 GB. Trần heap 16 GB cho MỖI tiến trình nên cộng lại vượt 31 GB. Mã càng nhiều càng gần vực, lượt mười ba đã chậm gấp đôi ở đúng bước này.
-- **Cách sửa:** `NEXT_KIEU_RIENG=1` tắt kiểm kiểu trong `next build`; `frontend/Dockerfile` chạy `tsc` riêng ngay sau đó. Máy nhà có thêm lính canh huỷ bản dựng khi RAM còn dưới 3 GB.
+- **Cách sửa:** `NEXT_KIEU_RIENG=1` tắt kiểm kiểu trong `next build`; `frontend/Dockerfile` chạy `tsc -p tsconfig.anh.json` riêng ngay sau đó (bỏ tệp test, vì chúng cần thư mục ngoài gói; lần đầu quên nên hỏng thêm một lượt). Máy nhà có thêm lính canh huỷ bản dựng khi RAM còn dưới 3 GB.
 - **Ảnh hưởng:** lên web trễ hơn một giờ, web đang chạy không bị gì.
 - **Bài học:** đọc log theo từng bước rồi mới đoán. Lúc đầu đổ cho trình soạn mã mới, trong khi bước biên dịch vẫn đúng bằng lượt trước.
+
+### 23/12/2026 — Khoá Linux, Chương 18 — script lab và mẫu "chạy thử an toàn" có thể đụng vào thư mục thật (LAB18NGOAI2312)
+- **Triệu chứng:** soát trước khi lên web thấy hai chỗ. Mẫu thư mục nháp ở bài 18.4: `cp` hỏng thì `cd` bị bỏ qua, còn lệnh xoá ở dòng dưới vẫn chạy trong thư mục thật. `chuan-bi.sh`: `mkdir` hỏng mà script vẫn chạy tiếp, ghi `.env`, `.gitignore` và commit vào thư mục đang đứng.
+- **Nguyên nhân:** `set -e` không dừng khi lệnh hỏng nằm giữa một chuỗi `&&` (`mkdir … && cd …`); lệnh xoá nằm ở dòng riêng, ngoài chuỗi. `content/courses/linux-bash/ai/{_lab,_viec}.mjs`.
+- **Cách sửa:** `mkdir` và `cd` hai dòng riêng, so `$PWD` với đích trước khi ghi file đầu tiên; lệnh xoá là mắt xích cuối của chuỗi `&&`; lệnh có ghi của lab đi qua `sua.sh` tự về đúng thư mục; tên file mang tiền tố `lab18-`; địa chỉ mẫu dùng `.invalid`. Thêm `ai/lab.test.mjs` (6 ca hỏng) vào `npm test`.
+- **Ảnh hưởng:** chưa ai gặp, chương chưa lên web.
+- **Bài học:** script cho người học chạy thì phải thử cả lúc hỏng: thư mục đích là file, không có quyền ghi, đứng trong kho git khác, chạy lần hai.
 
 ### 23/12/2026 — Web (Bảng học) — tám khoá mới nằm ở nhóm "chưa xếp" (BANGHOC2312)
 - **Triệu chứng:** /bang-hoc gom Kubernetes CKA, Azure DevOps, Jenkins & GitLab CI, AWS DevOps Pro… vào "Khoá mới chưa xếp".
@@ -182,6 +189,13 @@
 - **Cách sửa:** hàm chung `baiDocTheoNgu` có test; chân khung cho xuống dòng; phép dò số không bắt đầu giữa một từ.
 - **Ảnh hưởng:** chỉ bản tiếng Anh và hai cỡ màn hình đó.
 - **Bài học:** thêm trường ở API thì mở trang thật có dữ liệu thật ở trường đó; trường chưa có dữ liệu thì chưa được coi là đã nối.
+
+### 23/12/2026 — Khoá Python Chương 12 — kế toán giữ con số sai sau 100, 70, 100; một tệp lạ chặn cả buổi sáng (PYTHONCH122312)
+- **Triệu chứng:** codcheck: chi nhánh gửi 100, sửa nhầm 70, gửi lại 100 thì báo cáo cuối vẫn là 70; tệp gõ nhầm năm 2027 chiếm chỗ "ba ngày gần nhất" mãi; tệp sửa cho ngày cũ bị cất im lặng; CSV hỏng nháy làm chương trình dừng sáng nào cũng vậy; `120.00` đọc thành 120; trên Windows thiếu múi giờ nên không khởi động. Lab 12.6: đơn chờ quá bảy ngày biến mất, ngày 30/2 và tệp không phải UTF-8 làm văng lỗi. `run_limited` chỉ dừng `uv`, Python con vẫn chạy và giữ khoá.
+- **Nguyên nhân:** `_cod.mjs`, `_bao-cao-sang.mjs`, `s12b-van-hanh.mjs`: so với "mọi lần từng thấy" thay vì lần gần nhất; lọc theo ba ngày lớn nhất; chỉ bắt `ValueError` mà quên `csv.Error`; tin Pydantic đọc số; quên `tzdata`; `subprocess.run(timeout=)` chỉ giết con trực tiếp.
+- **Cách sửa:** tệp tới sau cùng luôn được tính, báo cáo so với lá thư gần nhất; bảng `open_days` ghi cùng giao dịch; từ chối ngày tương lai; mọi lỗi của một tệp thành `Refused`; `whole_dong` từ chối số mập mờ; thêm `tzdata`; giết cả nhóm tiến trình. Thêm 16 test cho codcheck (66), 7 test cho lab (20). Đề Code Lab 12.4 đổi luật theo.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** "đã từng thấy" không bằng "lần gần nhất thấy"; hãy thử dãy A, B, A với mọi thứ có trí nhớ.
 
 ### 23/12/2026 — Khoá Python Chương 11 — kết luận về một công ty từ số liệu bịa, và câu "có khác biệt" khi chỉ là tình cờ (PYTHONCH112312)
 - **Triệu chứng:** bài 11.3 viết "Quản lý nói đúng" từ bảng tính trên số giao hàng bịa; lời giải `sentence` báo "trễ hơn vào ngày mưa" ở 42 tới 70% số thành phố dù mưa không ảnh hưởng gì (3 ngày mỗi bên, ngưỡng 2 điểm). Mã `rainlate` còn: tên tệp đệm thiếu toạ độ, câu trả lời nén hỏng làm sập cả lô, `1.000` đơn đọc thành 1, đơn ngoài khoảng ngày bị bỏ im lặng.

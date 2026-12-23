@@ -1,0 +1,153 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-12-1-nhan-viec",
+  "lesson": {
+    "course": "python",
+    "slug": "py-12-1-nhan-viec"
+  },
+  "exercises": [
+    {
+      "title": "Nine thousand every evening",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "dict.get",
+        "running total",
+        "sorted key"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Differences below 10,000 dong are often ignored. Somebody has noticed this. Look at the whole month instead of the single day.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>days</code> is a list of days in order; each day is a list of <code>(driver, expected, paid)</code> in whole dong. A driver stands at most once per day; on some days he does not work.</li>\n  <li>For each driver add up <code>expected - paid</code> over all days (too much on one day makes up for too little on another), and find the longest run of <strong>his working days</strong> on which something was missing. A day off neither continues nor breaks the run.</li>\n  <li><code>suspicious(days, limit)</code> returns <code>(driver, total missing, longest run)</code> for everybody whose total is at least <code>limit</code> <strong>or</strong> whose run is at least 5 days: largest total first, equal totals by name.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chênh dưới 10.000 đồng thường được bỏ qua. Có người đã nhận ra điều đó. Hãy nhìn cả tháng thay vì từng ngày.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>days</code> là danh sách các ngày theo thứ tự; mỗi ngày là danh sách <code>(tài xế, phải thu, đã nộp)</code> tính bằng đồng. Mỗi tài xế có nhiều nhất một dòng mỗi ngày; có ngày không đi làm.</li>\n  <li>Với từng tài xế, cộng <code>expected - paid</code> qua mọi ngày (hôm nộp dư bù cho hôm nộp thiếu), và tìm chuỗi dài nhất các <strong>ngày đi làm của người đó</strong> mà ngày nào cũng thiếu. Ngày nghỉ không kéo dài cũng không cắt đứt chuỗi.</li>\n  <li><code>suspicious(days, limit)</code> trả về <code>(tài xế, tổng thiếu, chuỗi dài nhất)</code> của những ai có tổng thiếu từ <code>limit</code> trở lên <strong>hoặc</strong> chuỗi từ 5 ngày trở lên: tổng lớn trước, bằng nhau thì theo tên.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "suspicious([[(\"An\", 100, 91), (\"Binh\", 100, 100)]] * 5, 1000)",
+          "output": "[('An', 45, 5)]"
+        },
+        {
+          "input": "suspicious([[(\"An\", 100, 50)], [(\"An\", 100, 100)], [(\"An\", 100, 40)]], 100)",
+          "output": "[('An', 110, 1)]"
+        },
+        {
+          "input": "suspicious([[(\"An\", 100, 0)], [(\"An\", 100, 150)]], 60)",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Three dicts: total, current run, longest run.|||Ba dict: tổng, chuỗi đang chạy, chuỗi dài nhất.",
+        "The current run becomes 0 when a working day is complete.|||Chuỗi đang chạy về 0 khi có một ngày đi làm nộp đủ.",
+        "<code>key=lambda x: (-x[1], x[0])</code> sorts large totals first and equal ones by name.|||<code>key=lambda x: (-x[1], x[0])</code> xếp tổng lớn trước, bằng nhau thì theo tên."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def suspicious(days, limit):\n    found = []\n    for lines in days:\n        for driver, expected, paid in lines:\n            if expected - paid >= limit:\n                found.append((driver, expected - paid, 1))\n    return found\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def suspicious(days, limit):\n    missing, streak, longest = {}, {}, {}\n    for lines in days:\n        for driver, expected, paid in lines:\n            short = expected - paid\n            missing[driver] = missing.get(driver, 0) + short\n            streak[driver] = streak.get(driver, 0) + 1 if short > 0 else 0\n            longest[driver] = max(longest.get(driver, 0), streak[driver])\n    found = [\n        (driver, total, longest[driver])\n        for driver, total in missing.items()\n        if total >= limit or longest[driver] >= 5\n    ]\n    return sorted(found, key=lambda x: (-x[1], x[0]))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The rule “ignore below 10,000” and the check “sum over the month” belong together. The result is a reason to ask, not a proof: perhaps the machine at the bank takes no coins.</p>",
+      "solutionExplanationHtmlVi": "<p>Luật “bỏ qua dưới 10.000” phải đi cùng phép kiểm “cộng cả tháng”. Kết quả là lý do để hỏi, không phải bằng chứng: có khi máy ở ngân hàng không nhận tiền xu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nine every evening",
+              "vi": "tối nào cũng thiếu chín"
+            },
+            "goi": "suspicious([[(\"An\", 100, 91), (\"Binh\", 100, 100)]] * 5, 1000)",
+            "mongDoi": "[('An', 45, 5)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the total reaches the limit",
+              "vi": "tổng chạm ngưỡng"
+            },
+            "goi": "suspicious([[(\"An\", 100, 50)], [(\"An\", 100, 100)], [(\"An\", 100, 40)]], 100)",
+            "mongDoi": "[('An', 110, 1)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "paid back later",
+              "vi": "hôm sau nộp bù"
+            },
+            "goi": "suspicious([[(\"An\", 100, 0)], [(\"An\", 100, 150)]], 60)",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "days off do not count",
+              "vi": "ngày nghỉ không tính"
+            },
+            "goi": "suspicious([[(\"An\", 9, 8)], [], [(\"Binh\", 9, 9)], [(\"An\", 9, 8)], [(\"An\", 9, 8)], [(\"An\", 9, 8)], [(\"An\", 9, 8)]], 100)",
+            "mongDoi": "[('An', 5, 5)]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an honest day breaks the run",
+              "vi": "một ngày đủ là đứt chuỗi"
+            },
+            "goi": "suspicious([[(\"An\", 9, 8)]] * 4 + [[(\"An\", 9, 9)]] + [[(\"An\", 9, 8)]] * 4, 100)",
+            "mongDoi": "[]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "order of the list",
+              "vi": "thứ tự danh sách"
+            },
+            "goi": "suspicious([[(\"C\", 50, 0), (\"B\", 50, 0), (\"D\", 70, 0), (\"A\", 49, 0)]], 50)",
+            "mongDoi": "[('D', 70, 1), ('B', 50, 1), ('C', 50, 1)]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the run was earlier in the month",
+              "vi": "chuỗi nằm ở đầu tháng"
+            },
+            "goi": "suspicious([[(\"An\", 9, 8)]] * 6 + [[(\"An\", 9, 99)]], 100)",
+            "mongDoi": "[('An', -84, 6)]",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Looking only at the current run at the end: a run at the beginning of the month is forgotten.|||Cuối cùng chỉ nhìn chuỗi đang chạy: chuỗi hồi đầu tháng bị quên."
+        },
+        {
+          "loi": "Filtering single days by the limit first: exactly the small amounts disappear that you are looking for.|||Lọc từng ngày theo ngưỡng trước: đúng những khoản nhỏ cần tìm lại biến mất."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

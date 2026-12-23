@@ -1,0 +1,159 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-12-5-van-hanh-ban-giao",
+  "lesson": {
+    "course": "python",
+    "slug": "py-12-5-van-hanh-ban-giao"
+  },
+  "exercises": [
+    {
+      "title": "Is the night job alive?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "datetime",
+        "time zone",
+        "heartbeat"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>A second program looks at the list of runs of the first one. The most important answer is the one nobody thinks of: it does not run at all any more.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>runs</code> is a list of <code>(time, exit code)</code> in any order, times as ISO text <strong>with</strong> a zone, perhaps with different zones. <code>now</code> is such a text, too. Runs later than <code>now</code> (a wrong clock) are ignored.</li>\n  <li><code>health(runs, now, patience=26)</code> returns <code>(answer, number of runs after the last good one)</code>. Good means exit code 0.</li>\n  <li><code>\"ok\"</code>: the last good run is at most <code>patience</code> hours old. Otherwise <code>\"failing\"</code> if there were runs after it, and <code>\"silent\"</code> if there were none.</li>\n  <li><code>\"never\"</code>: there was no good run at all; the number then counts all runs.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chương trình thứ hai nhìn danh sách các lượt chạy của chương trình thứ nhất. Câu trả lời quan trọng nhất là câu chẳng ai nghĩ tới: nó không còn chạy nữa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>runs</code> là danh sách <code>(giờ, mã thoát)</code> theo thứ tự bất kỳ, giờ là chuỗi ISO <strong>có</strong> múi giờ, có thể khác múi giờ nhau. <code>now</code> cũng là chuỗi như vậy. Lượt chạy muộn hơn <code>now</code> (đồng hồ sai) thì bỏ qua.</li>\n  <li><code>health(runs, now, patience=26)</code> trả về <code>(câu trả lời, số lượt chạy sau lượt tốt gần nhất)</code>. Tốt nghĩa là mã thoát 0.</li>\n  <li><code>\"ok\"</code>: lượt tốt gần nhất cách đây nhiều nhất <code>patience</code> giờ. Không thì <code>\"failing\"</code> nếu sau đó còn có lượt chạy, và <code>\"silent\"</code> nếu không có lượt nào.</li>\n  <li><code>\"never\"</code>: chưa từng có lượt tốt; khi đó con số đếm mọi lượt.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "health([(\"2026-12-22T06:30:00+07:00\", 0), (\"2026-12-23T06:30:00+07:00\", 0)], \"2026-12-23T09:00:00+07:00\")",
+          "output": "('ok', 0)"
+        },
+        {
+          "input": "health([(\"2026-12-20T06:30:00+07:00\", 0)], \"2026-12-23T09:00:00+07:00\")",
+          "output": "('silent', 0)"
+        },
+        {
+          "input": "health([(\"2026-12-21T06:30:00+07:00\", 0), (\"2026-12-22T06:30:00+07:00\", 1), (\"2026-12-23T06:30:00+07:00\", 2)], \"2026-12-23T09:00:00+07:00\")",
+          "output": "('failing', 2)"
+        }
+      ],
+      "hintsJson": [
+        "Turn all texts into <code>datetime</code> first; with zones they compare correctly.|||Đổi mọi chuỗi thành <code>datetime</code> trước; có múi giờ thì chúng so với nhau đúng.",
+        "Find the last <strong>good</strong> run, not the last run.|||Tìm lượt <strong>tốt</strong> gần nhất, không phải lượt gần nhất.",
+        "<code>sum(condition for …)</code> counts.|||<code>sum(điều kiện for …)</code> là đếm."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def health(runs, now, patience=26):\n    if runs[-1][1] == 0:\n        return \"ok\", 0\n    return \"failing\", len(runs)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from datetime import datetime, timedelta\n\n\ndef health(runs, now, patience=26):\n    now = datetime.fromisoformat(now)\n    done = [(datetime.fromisoformat(at), code) for at, code in runs]\n    done = sorted(run for run in done if run[0] <= now)\n    good = [at for at, code in done if code == 0]\n    if not good:\n        return \"never\", len(done)\n    since = sum(at > good[-1] for at, _ in done)\n    if now - good[-1] <= timedelta(hours=patience):\n        return \"ok\", since\n    return (\"failing\" if since else \"silent\"), since\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>“Silent” and “failing” need different people: silent means the scheduler or the computer, failing means the program or its partners. A good alarm already says which.</p>",
+      "solutionExplanationHtmlVi": "<p>“silent” và “failing” cần những người khác nhau: im lặng là chuyện của trình đặt lịch hoặc cái máy, còn hỏng là chuyện của chương trình hoặc đối tác. Báo động tốt thì nói luôn là bên nào.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "health([(\"2026-12-22T06:30:00+07:00\", 0), (\"2026-12-23T06:30:00+07:00\", 0)], \"2026-12-23T09:00:00+07:00\")",
+            "goi": "health([(\"2026-12-22T06:30:00+07:00\", 0), (\"2026-12-23T06:30:00+07:00\", 0)], \"2026-12-23T09:00:00+07:00\")",
+            "mongDoi": "('ok', 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "it stopped running",
+              "vi": "nó thôi không chạy nữa"
+            },
+            "goi": "health([(\"2026-12-20T06:30:00+07:00\", 0)], \"2026-12-23T09:00:00+07:00\")",
+            "mongDoi": "('silent', 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "it runs, but not well",
+              "vi": "có chạy, nhưng không ổn"
+            },
+            "goi": "health([(\"2026-12-21T06:30:00+07:00\", 0), (\"2026-12-22T06:30:00+07:00\", 1), (\"2026-12-23T06:30:00+07:00\", 2)], \"2026-12-23T09:00:00+07:00\")",
+            "mongDoi": "('failing', 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one failure after a good run",
+              "vi": "một lượt hỏng sau lượt tốt"
+            },
+            "goi": "health([(\"2026-12-23T06:30:00+07:00\", 0), (\"2026-12-23T08:00:00+07:00\", 1)], \"2026-12-23T09:00:00+07:00\")",
+            "mongDoi": "('ok', 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "never a good run",
+              "vi": "chưa từng có lượt tốt"
+            },
+            "goi": "[health(r, \"2026-12-23T09:00:00+07:00\") for r in ([], [(\"2026-12-23T06:30:00+07:00\", 3)])]",
+            "mongDoi": "[('never', 0), ('never', 1)]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "exactly 26 hours, another zone",
+              "vi": "đúng 26 giờ, khác múi giờ"
+            },
+            "goi": "[health([(\"2026-12-22T07:00:00+07:00\", 0)], n) for n in (\"2026-12-23T02:00:00+00:00\", \"2026-12-23T02:00:01+00:00\")]",
+            "mongDoi": "[('ok', 0), ('silent', 0)]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "another zone, a wrong clock",
+              "vi": "khác múi giờ, có đồng hồ sai"
+            },
+            "goi": "health([(\"2026-12-23T01:00:00+00:00\", 1), (\"2026-12-23T06:30:00+07:00\", 0), (\"2027-01-01T06:30:00+07:00\", 0)], \"2026-12-23T09:00:00+07:00\")",
+            "mongDoi": "('ok', 1)",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a list in no order",
+              "vi": "danh sách lộn xộn"
+            },
+            "goi": "health([(\"2026-12-23T06:30:00+07:00\", 0), (\"2026-12-23T01:00:00+00:00\", 0), (\"2026-12-23T07:00:00+07:00\", 1), (\"2026-12-20T06:30:00+07:00\", 0)], \"2026-12-23T09:00:00+07:00\")",
+            "mongDoi": "('ok', 0)",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Comparing the texts: <code>…T01:00:00+00:00</code> stands before <code>…T06:30:00+07:00</code> in the alphabet, but it is later.|||So các chuỗi: <code>…T01:00:00+00:00</code> đứng trước <code>…T06:30:00+07:00</code> theo bảng chữ cái, nhưng lại muộn hơn."
+        },
+        {
+          "loi": "<code>runs[-1]</code> with an empty list: the watchman himself dies exactly when nothing has ever run.|||<code>runs[-1]</code> với danh sách rỗng: chính người canh lại chết đúng lúc chưa có gì từng chạy."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

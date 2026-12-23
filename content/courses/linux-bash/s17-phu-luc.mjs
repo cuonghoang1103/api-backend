@@ -1167,6 +1167,8 @@ comm -12 old.sorted new.sorted      <span class="tok-comment"># unchanged servic
   <div class="kv"><span class="k">comm</span><span class="v">Compares two <em>sorted</em> files line by line into 3 columns: only in file 1, only in file 2, and common to both.</span></div>
 </div>
 
+<div class="callout"><strong>Is it an AI that wrote the unknown command?</strong> Then you also have to decide whether it may run. <a href="/courses/linux-bash/learn?lessonSlug=lnx-18-3-mo-mot-lenh-dai">Lesson 18.3</a> shows how to take a long line apart, <a href="/courses/linux-bash/learn?lessonSlug=lnx-18-4-nam-cau-hoi">lesson 18.4</a> gives you five questions for the decision.</div>
+
 <h3>📌 Summary</h3>
 <ul>
 <li>Follow the 5-minute loop for any unfamiliar command: <code>type</code> → <code>--help</code> → <code>man</code> (SYNOPSIS + <code>/</code> search) → <code>tldr</code>/<code>explainshell</code> → tiny test in a throwaway container.</li>
@@ -1299,6 +1301,8 @@ comm -12 old.sorted new.sorted      <span class="tok-comment"># dịch vụ gi�
   <div class="kv"><span class="k">column (căn cột bảng)</span><span class="v">Biến dữ liệu tách bằng dấu phẩy/khoảng trắng thành bảng thẳng hàng dễ đọc trên terminal.</span></div>
   <div class="kv"><span class="k">comm (so hai file đã sắp xếp)</span><span class="v">So sánh hai file <em>đã sort</em> theo từng dòng ra 3 cột: chỉ ở file 1, chỉ ở file 2 và chung cả hai.</span></div>
 </div>
+
+<div class="callout"><strong>Lệnh lạ đó do AI viết?</strong> Vậy bạn còn phải quyết có cho nó chạy hay không. <a href="/courses/linux-bash/learn?lessonSlug=lnx-18-3-mo-mot-lenh-dai">Bài 18.3</a> chỉ cách mổ một dòng dài, <a href="/courses/linux-bash/learn?lessonSlug=lnx-18-4-nam-cau-hoi">bài 18.4</a> cho bạn năm câu hỏi để quyết.</div>
 
 <h3>📌 Tóm tắt</h3>
 <ul>

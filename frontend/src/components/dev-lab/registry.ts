@@ -62,6 +62,13 @@ export const DEV_LABS: Record<string, LabDef> = {
     presets: ['expire', 'keep', 'stampede', 'lock', 'race'],
     load: () => import('./TtlSim'),
   },
+  bean: {
+    en: 'Spring: the life of a bean', vi: 'Spring: đời của một bean', chapterEn: 'Spring', chapterVi: 'Spring',
+    descEn: 'Follow the running line of a small Spring class and the objects it makes: constructor, injection, the stand-in in front of your bean, one field shared by all requests, and what kill −9 leaves behind.',
+    descVi: 'Theo dòng đang chạy của một lớp Spring nhỏ và những đối tượng nó tạo ra: constructor, tiêm phụ thuộc, vật thế thân đứng trước bean, một trường mà mọi request dùng chung, và kill −9 để lại gì.',
+    presets: ['start', 'proto', 'shared', 'proxy', 'stop'],
+    load: () => import('./BeanSim'),
+  },
   agent: {
     en: 'The agent loop, with a person in it', vi: 'Vòng lặp agent, có người duyệt', chapterEn: 'AI', chapterVi: 'AI',
     descEn: 'A model asks for tools, your program decides what may run, and you approve the refund. Includes an order hidden in the data and a loop that never stops.',

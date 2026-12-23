@@ -254,7 +254,16 @@
 .w .tlKho small { font: 500 12px/1.4 Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: var(--ol-muted); white-space: nowrap; } .w .tlKho small.mvLoi { color: var(--ol-bad); font-weight: 700; } .w .tlThanh { flex: 1; height: 5px; border-radius: 3px; background: var(--ol-border); overflow: hidden; } .w .tlThanh u { display: block; height: 100%; background: var(--ol-accent); }
 .w .tlKho li.tlCham { border-color: var(--ol-accent); } .w .tlKho li.tlHet { border-style: dashed; border-color: var(--ol-warn); } .w .tlKho li.tlHet small { color: var(--ol-warn); font-weight: 600; } .w .tlKho li.tlTrong { border-style: dashed; color: var(--ol-muted); font-size: 13px; }
 
+/* bean */
+.w .maAi { font: 700 11.5px/1.5 Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; margin-left: 10px; padding: 1px 7px; border: 1px solid var(--ol-warn); border-radius: 5px; color: var(--ol-warn); background: var(--ol-warn-bg); }
+.w .bnPhai { display: grid; gap: 10px; align-content: start; min-width: 0; } .w .bnGoi { min-height: 20px; font: 600 12.5px/1.5 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; color: var(--ol-accent); overflow-wrap: anywhere; }
+.w .bnVat { display: grid; gap: 7px; align-content: start; } .w .bnVo { border: 1.5px dashed var(--ol-muted); border-radius: 9px; padding: 6px 8px 8px; display: grid; gap: 6px; } .w .bnVo > small { font-size: 12px; color: var(--ol-muted); overflow-wrap: anywhere; } .w .bnVo.bnBat { border-color: var(--ol-accent); background: var(--ol-accent-bg); } .w .bnVo.bnBat > small { color: var(--ol-accent); font-weight: 600; }
+.w .bnO { border: 1px solid var(--ol-border); border-radius: 7px; padding: 6px 10px; background: var(--ol-bg); display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; font: 13px/1.5 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; } .w .bnO.bnBat { border-color: var(--ol-accent); box-shadow: inset 0 0 0 1px var(--ol-accent); } .w .bnO.bnMat { border-style: dashed; opacity: .55; }
+.w .bnO > span { color: var(--ol-muted); } .w .bnO > span b { color: var(--ol-text); font-weight: 600; } .w .bnO > span b.bnNull { color: var(--ol-bad); }
+.w .bnCon { min-height: 128px; }
+
 @media (max-width: 760px) {
+  .w .bnCon { min-height: 60px; } .w .bnHai .ma { font-size: 11.5px; line-height: 1.45; } .w .bnGoi:empty { display: none; }
   .w .tlPhai { order: -1; } .w .tlKho { min-height: 0 !important; }
   .w .mvPhien li:not(.mvGan) { display: none; } .w .mvPhien li { border-top: 0; padding: 2px 0; } .w .mvPhien { min-height: 74px; } .w .mvBang th small { display: none; }
   .w .phim { display: none; }

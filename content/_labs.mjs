@@ -93,6 +93,7 @@ export const DEV_SIMS = {
   redux: ['loop', 'selector', 'thunk'],
   pyref: ['alias', 'rebind', 'function', 'copy'],
   git: ['branch', 'ff', 'merge', 'rebase', 'shared'],
+  bean: ['start', 'proto', 'shared', 'proxy', 'stop'],
   ttl: ['expire', 'keep', 'stampede', 'lock', 'race'],
   mvcc: ['read', 'snapshot', 'lost', 'lock', 'deadlock'],
   agent: ['answer', 'approve', 'inject', 'limit'],

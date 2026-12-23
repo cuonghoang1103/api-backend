@@ -8,7 +8,7 @@ import {
   Network, Route, ScanSearch, ShieldAlert, Shuffle, Timer, Type, Workflow, Zap,
   ArrowDownUp, KeyRound, Container, Layers3, RadioTower, Table2, AlarmClock, Hourglass,
   ChartGantt, Disc3, Split, TrendingUp, Grid3x3, Flame, Waypoints, MonitorSmartphone,
-  Package, Router, Plug, ChartNoAxesGantt, ListOrdered, TableProperties, FolderTree, MousePointerClick, PlugZap, RefreshCw, Spline, SquareTerminal, Bot, FileSearch, GitMerge, Users, AlarmClockOff,
+  Package, Router, Plug, ChartNoAxesGantt, ListOrdered, TableProperties, FolderTree, MousePointerClick, PlugZap, RefreshCw, Spline, SquareTerminal, Bot, FileSearch, GitMerge, Users, AlarmClockOff, Bean,
 } from 'lucide-react';
 import type { L } from './tour/types';
 import type { LabNs } from './selector';
@@ -22,7 +22,7 @@ export const SIM_ICON: Record<LabNs, Record<string, ComponentType<{ className?: 
     'gantt-exam': ChartGantt, 'disk-arm': Disc3, 'addr-split': Split, amdahl: TrendingUp, cacheline: Grid3x3, flamegraph: Flame, 'coordinated-omission': Waypoints, osmap: MonitorSmartphone,
   },
   'net-lab': { encap: Package, arp: Router, socket: Plug, waterfall: ChartNoAxesGantt },
-  'dev-lab': { js: ListOrdered, react: MousePointerClick, effect: PlugZap, redux: RefreshCw, pyref: Spline, enter: SquareTerminal, agent: Bot, rag: FileSearch, git: GitMerge, mvcc: Users, ttl: AlarmClockOff, join: TableProperties, scan: FolderTree, container: Container },
+  'dev-lab': { js: ListOrdered, react: MousePointerClick, effect: PlugZap, redux: RefreshCw, pyref: Spline, enter: SquareTerminal, agent: Bot, rag: FileSearch, git: GitMerge, mvcc: Users, ttl: AlarmClockOff, bean: Bean, join: TableProperties, scan: FolderTree, container: Container },
 };
 export const FALLBACK_ICON = ScanSearch;
 export const NET_ICON = Network;
@@ -77,6 +77,7 @@ export const SIM_HINT: Record<LabNs, Record<string, L>> = {
     git: ['Read the picture from the bottom up. The labels are names, and only names move.', 'Đọc hình từ dưới lên. Các nhãn là những cái tên, và chỉ có tên mới di chuyển.'],
     mvcc: ['Two people type into the same table. Look at the letters A and B on the right: they show who sees which version.', 'Hai người cùng gõ vào một bảng. Nhìn hai chữ A và B ở cột bên phải: chúng cho biết ai thấy phiên bản nào.'],
     ttl: ['Each step is one command. Watch the memory: a key can be past its time and still lie there.', 'Mỗi bước là một lệnh. Để ý phần bộ nhớ: khoá quá hạn rồi mà vẫn có thể còn nằm đó.'],
+    bean: ['The code on the left, the objects on the right. Guess what the console shows, then press Step.', 'Mã bên trái, đối tượng bên phải. Đoán console hiện gì, rồi bấm Bước.'],
     rag: ['Watch the scores. Only the pieces with a blue frame reach the model.', 'Nhìn các con số điểm. Chỉ mảnh có viền xanh mới tới được model.'],
     agent: ['Watch the list of messages grow. When the model asks for a refund, the loop waits for you.', 'Nhìn danh sách tin dài ra. Khi model xin hoàn tiền, vòng lặp chờ bạn quyết.'],
     enter: ['Pick a command, make a guess, then press Step. The box with the blue frame is the one working right now.', 'Chọn một lệnh, đoán thử, rồi bấm Bước. Ô có viền xanh là ô đang làm việc.'],

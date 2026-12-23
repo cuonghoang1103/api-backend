@@ -14,7 +14,7 @@ for (const [id, v] of Object.entries(VIEC)) {
   fs.writeFileSync(env.GIT_CONFIG_GLOBAL, '[user]\n\tname = An\n\temail = an@example.com\n[init]\n\tdefaultBranch = main\n[advice]\n\tdetachedHead = false\n');
   const r = spawnSync('/bin/bash', ['-c', `${v.chuanBi ?? ''}\nexec 2>&1\n${v.lenh}\n`], { cwd: nha, env, input: v.go ?? '', encoding: 'utf8', argv0: 'bash', timeout: 60000 });
   // Gõ tay thì bash không ghi "line N:" ⇒ bỏ cho giống thứ người học thấy.
-  let ra = `${r.stdout}${r.stderr}`.replaceAll(nha, '/home/an').replaceAll(goc, '/tmp').replace(/^(\S*bash): line \d+: /gm, 'bash: ').replace(/[ \t]+$/gm, '').trimEnd();
+  let ra = `${r.stdout}${r.stderr}`.replaceAll(nha, '/home/an').replaceAll(goc, '/tmp').replace(/(?:\/private)?\/var\/folders\/\S+?\/T\/tmp\.\w+/g, '/tmp/tmp.k3xQ').replace(/^(\S*bash): line \d+: /gm, 'bash: ').replace(/[ \t]+$/gm, '').trimEnd();
   ra = ra.replaceAll(os.hostname(), 'may-cua-an').replace(new RegExp(`\\b${os.userInfo().username}\\b`, 'g'), 'an');
   if (r.error) throw new Error(`${id}: ${r.error.message}`);
   spawnSync('chmod', ['-R', 'u+rwX', goc]); fs.rmSync(goc, { recursive: true, force: true });

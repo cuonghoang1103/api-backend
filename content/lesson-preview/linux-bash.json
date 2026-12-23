@@ -1089,13 +1089,13 @@
       {
        "kieu": "lenh",
        "nhan": "rm sẽ nhận được gì?",
-       "lenh": "printf '[%s]\\n' rm -rfv logs/ *.log",
+       "lenh": "printf '[%s]\\n' rm -rfv lab18-logs/ lab18-*.log",
        "ketQua": [
         [
          "[rm]",
          "[-rfv]",
-         "[logs/]",
-         "[su-co.log]"
+         "[lab18-logs/]",
+         "[lab18-su-co.log]"
         ]
        ],
        "tinh": true,
@@ -1105,14 +1105,14 @@
     },
     "cauHoi3": [
      {
-      "hoi": "Bạn nhờ xoá log cũ trong `logs`. Vì sao `rm -rfv logs/ *.log` có vấn đề?",
+      "hoi": "Bạn nhờ xoá log cũ trong `lab18-logs`. Vì sao `rm -rfv lab18-logs/ lab18-*.log` có vấn đề?",
       "dapAn": [
        "Dấu cách làm nó thành hai mục tiêu",
-       "`rm` không xoá được file `.log`",
+       "`rm` không xoá được file `lab18-*.log`",
        "Thiếu `sudo` ở đầu dòng"
       ],
       "dung": 0,
-      "vi": "Cả thư mục `logs/` và mọi file `.log` ở ngoài đều nằm trong danh sách."
+      "vi": "Cả thư mục `lab18-logs/` và mọi file `lab18-*.log` ở ngoài đều nằm trong danh sách."
      },
      {
       "hoi": "Vì sao không được ghi `sort data/don-hang.csv > data/don-hang.csv`?",
@@ -1144,13 +1144,13 @@
       {
        "kieu": "lenh",
        "nhan": "What would rm receive?",
-       "lenh": "printf '[%s]\\n' rm -rfv logs/ *.log",
+       "lenh": "printf '[%s]\\n' rm -rfv lab18-logs/ lab18-*.log",
        "ketQua": [
         [
          "[rm]",
          "[-rfv]",
-         "[logs/]",
-         "[su-co.log]"
+         "[lab18-logs/]",
+         "[lab18-su-co.log]"
         ]
        ],
        "tinh": true,
@@ -1160,14 +1160,14 @@
     },
     "cauHoi3": [
      {
-      "hoi": "You asked for the old logs in `logs` to be deleted. What is wrong with `rm -rfv logs/ *.log`?",
+      "hoi": "You asked for the old logs in `lab18-logs` to be deleted. What is wrong with `rm -rfv lab18-logs/ lab18-*.log`?",
       "dapAn": [
        "The space makes two targets",
-       "`rm` cannot delete `.log` files",
+       "`rm` cannot delete `lab18-*.log` files",
        "There is no `sudo` in front"
       ],
       "dung": 0,
-      "vi": "The whole folder `logs/` and every `.log` outside are on the list."
+      "vi": "The whole folder `lab18-logs/` and every `lab18-*.log` outside are on the list."
      },
      {
       "hoi": "Why must you not write `sort data/don-hang.csv > data/don-hang.csv`?",
@@ -1191,7 +1191,7 @@
      }
     ],
     "dichTu": {
-     "[su-co.log]": "[su-co.log]"
+     "[lab18-su-co.log]": "[lab18-su-co.log]"
     }
    }
   }

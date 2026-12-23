@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Khoá Linux, Chương 18 — script lab và mẫu "chạy thử an toàn" có thể đụng vào thư mục thật (LAB18NGOAI2312)
+- **Triệu chứng:** soát trước khi lên web thấy hai chỗ. Mẫu thư mục nháp ở bài 18.4: `cp` hỏng thì `cd` bị bỏ qua, còn lệnh xoá ở dòng dưới vẫn chạy trong thư mục thật. `chuan-bi.sh`: `mkdir` hỏng mà script vẫn chạy tiếp, ghi `.env`, `.gitignore` và commit vào thư mục đang đứng.
+- **Nguyên nhân:** `set -e` không dừng khi lệnh hỏng nằm giữa một chuỗi `&&` (`mkdir … && cd …`); lệnh xoá nằm ở dòng riêng, ngoài chuỗi. `content/courses/linux-bash/ai/{_lab,_viec}.mjs`.
+- **Cách sửa:** `mkdir` và `cd` hai dòng riêng, so `$PWD` với đích trước khi ghi file đầu tiên; lệnh xoá là mắt xích cuối của chuỗi `&&`; lệnh có ghi của lab đi qua `sua.sh` tự về đúng thư mục; tên file mang tiền tố `lab18-`; địa chỉ mẫu dùng `.invalid`. Thêm `ai/lab.test.mjs` (6 ca hỏng) vào `npm test`.
+- **Ảnh hưởng:** chưa ai gặp, chương chưa lên web.
+- **Bài học:** script cho người học chạy thì phải thử cả lúc hỏng: thư mục đích là file, không có quyền ghi, đứng trong kho git khác, chạy lần hai.
+
 ### 23/12/2026 — Web (Bảng học) — tám khoá mới nằm ở nhóm "chưa xếp" (BANGHOC2312)
 - **Triệu chứng:** /bang-hoc gom Kubernetes CKA, Azure DevOps, Jenkins & GitLab CI, AWS DevOps Pro… vào "Khoá mới chưa xếp".
 - **Nguyên nhân:** `src/config/bangHoc.test.ts` bắt đúng lỗi này nhưng không nằm trong `npm test`, nên không ai thấy nó đỏ.

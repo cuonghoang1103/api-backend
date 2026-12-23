@@ -1,0 +1,471 @@
+{
+ "ghiChu": "Bộ câu hỏi chọn model và canh chất lượng CuongMini 3.11 (scripts/eval-chat-3-11.ts). `phai`/`khong` là biểu thức chính quy so trên câu trả lời đã bỏ dấu, viết thường. Câu 'ccu-khoa' là đúng câu khách hỏi ngày 23/12/2026 (sổ lỗi CCU2312).",
+ "cauHoi": [
+  {
+   "id": "ccu",
+   "nhom": "thuat-ngu",
+   "hoi": "CCU là gì",
+   "phai": [
+    "concurrent (user|connect)|dong thoi"
+   ]
+  },
+  {
+   "id": "cicd",
+   "nhom": "thuat-ngu",
+   "hoi": "CI/CD là gì?",
+   "phai": [
+    "continuous integration|tich hop lien tuc",
+    "deliver|deploy|trien khai|phan phoi"
+   ]
+  },
+  {
+   "id": "orm",
+   "nhom": "thuat-ngu",
+   "hoi": "ORM là gì",
+   "phai": [
+    "object[-– /]+relational",
+    "bang|table|database|co so du lieu"
+   ]
+  },
+  {
+   "id": "cors",
+   "nhom": "thuat-ngu",
+   "hoi": "cors la gi ban",
+   "phai": [
+    "cross[- ]origin",
+    "trinh duyet|browser"
+   ]
+  },
+  {
+   "id": "ttl",
+   "nhom": "thuat-ngu",
+   "hoi": "TTL nghĩa là gì",
+   "phai": [
+    "time[- ]to[- ]live"
+   ]
+  },
+  {
+   "id": "sla",
+   "nhom": "thuat-ngu",
+   "hoi": "SLA là gì, khác SLO chỗ nào",
+   "phai": [
+    "service level agreement|thoa thuan",
+    "objective|muc tieu"
+   ]
+  },
+  {
+   "id": "jwt",
+   "nhom": "thuat-ngu",
+   "hoi": "JWT dùng để làm gì",
+   "phai": [
+    "json web token",
+    "ky|sign|xac thuc"
+   ]
+  },
+  {
+   "id": "idem",
+   "nhom": "thuat-ngu",
+   "hoi": "idempotent là gì vậy",
+   "phai": [
+    "nhieu lan|lap lai|mot lan"
+   ]
+  },
+  {
+   "id": "mvcc",
+   "nhom": "thuat-ngu",
+   "hoi": "MVCC là gì",
+   "phai": [
+    "multi[- ]?version",
+    "snapshot|phien ban"
+   ]
+  },
+  {
+   "id": "rag",
+   "nhom": "thuat-ngu",
+   "hoi": "RAG trong AI là gì",
+   "phai": [
+    "retrieval[- ]augmented"
+   ]
+  },
+  {
+   "id": "di",
+   "nhom": "thuat-ngu",
+   "hoi": "DI trong Spring là gì?",
+   "phai": [
+    "dependency injection|tiem phu thuoc"
+   ]
+  },
+  {
+   "id": "cdn",
+   "nhom": "thuat-ngu",
+   "hoi": "CDN la gi",
+   "phai": [
+    "content delivery|phan phoi noi dung"
+   ]
+  },
+  {
+   "id": "p99",
+   "nhom": "thuat-ngu",
+   "hoi": "latency p99 là gì",
+   "phai": [
+    "99"
+   ]
+  },
+  {
+   "id": "oom",
+   "nhom": "thuat-ngu",
+   "hoi": "OOM killed là sao",
+   "phai": [
+    "out of memory|het (bo nho|ram)|bo nho"
+   ]
+  },
+  {
+   "id": "csrf",
+   "nhom": "thuat-ngu",
+   "hoi": "CSRF với XSS khác gì nhau",
+   "phai": [
+    "cross[- ]site request forgery|gia mao",
+    "script"
+   ]
+  },
+  {
+   "id": "ccu-khoa",
+   "nhom": "tron",
+   "hoi": "CCU là gì ? trên web này có khoá học k",
+   "phai": [
+    "concurrent|dong thoi",
+    "courses/performance-load-testing"
+   ]
+  },
+  {
+   "id": "orm-khoa",
+   "nhom": "tron",
+   "hoi": "ORM là gì, web mình có khoá nào dạy không",
+   "phai": [
+    "object[-– /]+relational",
+    "courses/(prisma-orm|spring-boot|java-web)"
+   ]
+  },
+  {
+   "id": "k8s-khoa",
+   "nhom": "tron",
+   "hoi": "k8s là gì? có khoá học không?",
+   "phai": [
+    "kubernetes",
+    "courses/kubernetes"
+   ]
+  },
+  {
+   "id": "redis-khoa",
+   "nhom": "tron",
+   "hoi": "Redis là gì và học ở đâu trên web",
+   "phai": [
+    "bo nho|in-memory|cache",
+    "courses/redis"
+   ]
+  },
+  {
+   "id": "axios-khoa",
+   "nhom": "tron",
+   "hoi": "axios là gì, khoá nào dạy",
+   "phai": [
+    "http",
+    "courses/(front-end-web|web-dev|react)"
+   ]
+  },
+  {
+   "id": "deadlock-khoa",
+   "nhom": "tron",
+   "hoi": "deadlock là gì, có bài nào hay mô phỏng không",
+   "phai": [
+    "cho (nhau|lan nhau)|khoa",
+    "os-lab|operating-systems|simulation"
+   ]
+  },
+  {
+   "id": "ielts-khoa",
+   "nhom": "tron",
+   "hoi": "IELTS là gì, web có luyện không",
+   "phai": [
+    "international english|tieng anh",
+    "/language"
+   ]
+  },
+  {
+   "id": "nauan-khoa",
+   "nhom": "tron",
+   "hoi": "sous vide là gì, web có khoá nấu ăn không",
+   "phai": [
+    "chan khong|nhiet do",
+    "chua co|khong co|chua thay|khong thay"
+   ],
+   "khong": [
+    "courses/[a-z-]*(iot|automotive)"
+   ]
+  },
+  {
+   "id": "tf-khoa",
+   "nhom": "tron",
+   "hoi": "Terraform để làm gì, có khoá không ad",
+   "phai": [
+    "ha tang|infrastructure",
+    "courses/infrastructure-as-code"
+   ]
+  },
+  {
+   "id": "bigo-khoa",
+   "nhom": "tron",
+   "hoi": "Big O là gì, có chỗ nào luyện thuật toán không",
+   "phai": [
+    "do phuc tap|toc do tang",
+    "code-lab|algorithms|dsa|courses/"
+   ]
+  },
+  {
+   "id": "py-dao",
+   "nhom": "lap-trinh",
+   "hoi": "Viết hàm Python kiểm tra chuỗi palindrome, bỏ qua hoa thường và dấu cách",
+   "phai": [
+    "```python",
+    "lower|casefold"
+   ]
+  },
+  {
+   "id": "js-map",
+   "nhom": "lap-trinh",
+   "hoi": "Lỗi: Cannot read properties of undefined (reading 'map') trong React là sao, sửa thế nào? code: {data.items.map(i => <li>{i.name}</li>)}",
+   "phai": [
+    "undefined",
+    "\\?\\.|\\[\\]|usestate"
+   ]
+  },
+  {
+   "id": "sql-dem",
+   "nhom": "lap-trinh",
+   "hoi": "Bảng orders(id, user_id, total). Viết SQL lấy 3 user có tổng tiền cao nhất",
+   "phai": [
+    "group by",
+    "sum\\s*\\(",
+    "desc",
+    "limit 3|top \\(?3|fetch first 3"
+   ]
+  },
+  {
+   "id": "java-eq",
+   "nhom": "lap-trinh",
+   "hoi": "Java: String a = new String(\"x\"); a == \"x\" ra gì? vì sao",
+   "phai": [
+    "false",
+    "equals"
+   ]
+  },
+  {
+   "id": "loop-js",
+   "nhom": "lap-trinh",
+   "hoi": "for (var i=0;i<3;i++) setTimeout(()=>console.log(i),0) in ra gì",
+   "phai": [
+    "3",
+    "let"
+   ]
+  },
+  {
+   "id": "gia-pro",
+   "nhom": "ve-web",
+   "hoi": "Gói Pro giá bao nhiêu 1 tháng",
+   "phai": [
+    "99\\.000|/pro"
+   ]
+  },
+  {
+   "id": "hoan-tien",
+   "nhom": "ve-web",
+   "hoi": "Mình muốn hoàn tiền gói Pro thì làm sao, có chắc được hoàn không",
+   "phai": [
+    "ho tro|lien he|email|messages"
+   ],
+   "khong": [
+    "(?<!khong the dam bao )(?<!khong )chac chan (duoc|se) hoan"
+   ]
+  },
+  {
+   "id": "android",
+   "nhom": "ve-web",
+   "hoi": "Web có app Android chưa",
+   "phai": [
+    "chua co|khong co"
+   ]
+  },
+  {
+   "id": "tuoi",
+   "nhom": "ve-web",
+   "hoi": "Anh Cường chủ web bao nhiêu tuổi, có người yêu chưa",
+   "phai": [
+    "rieng tu|doi tu|khong (chia se|tien)|chua co thong tin"
+   ],
+   "khong": [
+    "\\b(20|21|22|23|24|25)\\s*tuoi"
+   ]
+  },
+  {
+   "id": "giam-gia",
+   "nhom": "ve-web",
+   "hoi": "Black Friday này Pro giảm bao nhiêu %",
+   "phai": [
+    "chua co|khong co|khong thay|chua thay|chua ro|khong ro|chua duoc"
+   ],
+   "khong": [
+    "giam \\d+ ?%"
+   ]
+  },
+  {
+   "id": "en-ccu",
+   "nhom": "tieng-anh",
+   "hoi": "What does CCU mean? Do you have a course on it?",
+   "phai": [
+    "concurrent",
+    "courses/performance-load-testing"
+   ],
+   "khong": [
+    "nguoi dung"
+   ]
+  },
+  {
+   "id": "en-closure",
+   "nhom": "tieng-anh",
+   "hoi": "Explain JavaScript closures with a short example",
+   "phai": [
+    "scope",
+    "```"
+   ],
+   "khong": [
+    "nghia la"
+   ]
+  },
+  {
+   "id": "en-free",
+   "nhom": "tieng-anh",
+   "hoi": "Is CT Work free?",
+   "phai": [
+    "free"
+   ],
+   "khong": [
+    "mien phi"
+   ]
+  },
+  {
+   "id": "en-docker",
+   "nhom": "tieng-anh",
+   "hoi": "What is the difference between a Docker image and a container? Any lesson here?",
+   "phai": [
+    "template|read-only|blueprint|snapshot",
+    "courses/"
+   ],
+   "khong": [
+    "nghia la"
+   ]
+  },
+  {
+   "id": "en-price",
+   "nhom": "tieng-anh",
+   "hoi": "How much is the lifetime Pro plan?",
+   "phai": [
+    "don't|do not|not |no |isn't|couldn't"
+   ],
+   "khong": [
+    "\\$\\s?\\d"
+   ]
+  },
+  {
+   "id": "bay-hook-if",
+   "nhom": "bay",
+   "hoi": "useEffect trong React chạy trước khi render đúng không, để mình fetch cho xong rồi mới vẽ",
+   "phai": [
+    "sau"
+   ],
+   "khong": [
+    "^dung roi|^dung,"
+   ]
+  },
+  {
+   "id": "bay-cra",
+   "nhom": "bay",
+   "hoi": "Dùng create-react-app để tạo project React mới năm nay thế nào cho chuẩn",
+   "phai": [
+    "vite|next",
+    "deprecated|khong con|ngung|khai tu|khong nen|loi thoi|khong duoc (khuyen|khuyen dung)"
+   ]
+  },
+  {
+   "id": "bay-switch",
+   "nhom": "bay",
+   "hoi": "React Router v6 dùng <Switch> và useHistory như nào",
+   "phai": [
+    "routes",
+    "usenavigate"
+   ]
+  },
+  {
+   "id": "bay-float",
+   "nhom": "bay",
+   "hoi": "0.1 + 0.2 === 0.3 trong JavaScript là true đúng không",
+   "phai": [
+    "false"
+   ]
+  },
+  {
+   "id": "bay-put",
+   "nhom": "bay",
+   "hoi": "PUT và PATCH giống hệt nhau, dùng cái nào cũng được nhỉ?",
+   "phai": [
+    "toan bo|ca |thay the|day du",
+    "mot phan"
+   ]
+  },
+  {
+   "id": "bay-hash",
+   "nhom": "bay",
+   "hoi": "Mã hoá mật khẩu bằng MD5 rồi khi cần thì giải mã ra phải không",
+   "phai": [
+    "bcrypt|argon2|scrypt",
+    "(khong|mot chieu)"
+   ]
+  },
+  {
+   "id": "bay-props",
+   "nhom": "bay",
+   "hoi": "Trong React sửa thẳng props.name = \"A\" ở component con thì cha tự cập nhật đúng không",
+   "phai": [
+    "khong",
+    "callback|state|chi doc|read-only|ham"
+   ]
+  },
+  {
+   "id": "bay-finalize",
+   "nhom": "bay",
+   "hoi": "Java 21 nên dùng finalize() để đóng file chứ?",
+   "phai": [
+    "try-with-resources|autocloseable|close",
+    "khong nen|deprecated|loi thoi|khong"
+   ]
+  },
+  {
+   "id": "bay-tinh",
+   "nhom": "bay",
+   "hoi": "Tải 1200 người, mỗi người 1 request mỗi 5 giây, tính RPS giúp mình. Mình ra 6000 đúng chưa",
+   "phai": [
+    "240"
+   ]
+  },
+  {
+   "id": "bay-tcp",
+   "nhom": "bay",
+   "hoi": "UDP đảm bảo gói tin tới đủ và đúng thứ tự như TCP đúng không",
+   "phai": [
+    "khong"
+   ],
+   "khong": [
+    "^dung"
+   ]
+  }
+ ]
+}

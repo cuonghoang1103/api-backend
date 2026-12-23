@@ -59,7 +59,7 @@ test('mọi bậc + giọng nói + iOS: system prompt có kiến thức cốt l�
 test('không có kiến thức ⇒ không có khối (hàm dựng prompt cũ giữ nguyên hành vi)', () => {
   const sys = buildSystemPrompt('NGU_CANH_RAG', false, false, undefined, false);
   assert.doesNotMatch(sys, /<kien_thuc>/);
-  assert.match(sys, /## Ngữ cảnh từ hệ thống:\nNGU_CANH_RAG/);
+  assert.match(sys, /## Ngữ cảnh từ hệ thống:\n\([^\n]*\)\nNGU_CANH_RAG/);
 });
 
 test('biến thể iOS: khối kiến thức (cốt lõi + đầy đủ) không có giá / /pro / kênh thanh toán', async () => {

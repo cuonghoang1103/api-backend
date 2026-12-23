@@ -9,7 +9,7 @@
 import { useCallback, useSyncExternalStore } from 'react';
 import {
   ATTR_MUA, ATTR_YEN, KHOA_CHU_DE, KHOA_CHU_DE_WEB, KHOA_HIEU_UNG,
-  chonChuDe, maHoaChuDeWeb, parseChuDe, trangThaiDom, type ChuDe,
+  KHOA_LE_WEB, chonChuDe, maHoaChuDeWeb, parseChuDe, parseDatLe, trangThaiDom, type ChuDe, type DatLe,
 } from './logic';
 
 // Giá trị dự phòng khi localStorage bị chặn — vẫn đổi được trong phiên.
@@ -47,6 +47,8 @@ export function napChuDeWeb() {
       .then((j) => {
         const d = j?.data;
         if (!d) return;
+        const le = parseDatLe(d.leHoi);
+        if (le !== docDatLe()) { leTam = le; ghi(KHOA_LE_WEB, le); bao(); }
         const ma = maHoaChuDeWeb(parseChuDe(d.chuDeMacDinh), d.epTatCa === true);
         if (ma === (webTam ?? doc(KHOA_CHU_DE_WEB))) return;
         webTam = ma;
@@ -59,6 +61,12 @@ export function napChuDeWeb() {
   const ric = (window as unknown as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => void }).requestIdleCallback;
   if (ric) ric(chay, { timeout: 4000 }); else setTimeout(chay, 1500);
 }
+let leTam: DatLe | null = null;
+export function docDatLe(): DatLe {
+  if (typeof window === 'undefined') return 'tuDong';
+  return leTam ?? parseDatLe(doc(KHOA_LE_WEB));
+}
+export const useDatLe = (): DatLe => useSyncExternalStore(dangKy, docDatLe, () => 'tuDong' as DatLe);
 export function docHieuUngDong(): boolean {
   if (typeof window === 'undefined') return true;
   return dongTam ?? doc(KHOA_HIEU_UNG) !== '0';

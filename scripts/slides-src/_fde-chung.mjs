@@ -20,7 +20,7 @@ const MAC_DINH = {
   vi: { khoa: 'Forward Deployed Engineer', duong: 'courses/forward-deployed-engineer', bieuTuong: '🧭', khau: 'từ buổi gặp đầu tới lúc dùng hằng ngày' },
 };
 /** Khối đứng dưới nhau cách nhau một khoảng đều (khuôn gốc để khối dính sát). */
-const GIAN = '<style>.pg .tst-fit{display:flex;flex-direction:column;gap:20px}.pg .tst-fit>*{margin-top:0!important;margin-bottom:0!important}.pg .to .kw{margin:3px 0}</style>';
+const GIAN = '<style>.pg .tst-fit{display:flex;flex-direction:column;gap:20px}.pg .tst-fit>*{margin-top:0!important;margin-bottom:0!important}.pg .to .kw{margin:3px 0}.pg .nd .o .h{text-transform:none;letter-spacing:0;font-size:19px}</style>';
 /** Hai bộ slide từ một nguồn. so: '0.1' hoặc nhãn riêng ['Start 1/2', 'Bắt đầu 1/2']. */
 export const lamFde = (dau, noiDung) => lamHai(MAC_DINH, dau, noiDung);
 /** Như lamFde cho khoá khác: MD = { en: { khoa, duong, bieuTuong, khau }, vi: {…} }. */

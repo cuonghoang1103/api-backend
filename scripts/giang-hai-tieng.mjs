@@ -2,14 +2,14 @@
  * giang-hai-tieng.mjs — SINH phần "học theo slide" từ chính các deck hai thứ tiếng (khuôn scripts/slides-src/_fde-chung.mjs, _py-chung.mjs).
  * Chỉ sinh cho deck đã có ảnh trên R2 (có trong scripts/so-slide.json); deck đang soạn thì bỏ qua, không gắn ảnh 404 vào bài.
  * Lời giảng `g` nằm trong deck ⇒ số slide, tiêu đề và lời giảng không thể lệch nhau.
- *   node scripts/giang-hai-tieng.mjs [fde|py]          ⇒ ghi content/courses/<khoá>/giang/<deck>.mjs + index.mjs
- *   node scripts/giang-hai-tieng.mjs [fde|py] --kho    ⇒ chỉ kiểm, thoát 1 nếu tệp sinh ra khác tệp đang có
+ *   node scripts/giang-hai-tieng.mjs [fde|py|lx]          ⇒ ghi content/courses/<khoá>/giang/<deck>.mjs + index.mjs
+ *   node scripts/giang-hai-tieng.mjs [fde|py|lx] --kho    ⇒ chỉ kiểm, thoát 1 nếu tệp sinh ra khác tệp đang có
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const KHOA = { fde: 'forward-deployed-engineer', py: 'python' };
+const KHOA = { fde: 'forward-deployed-engineer', py: 'python', lx: 'linux-bash' };   // lx: chỉ Chương 18 (lx-18-N); lx-NN là slide cả chương, kiểu cũ
 const KHO = process.argv.includes('--kho'), chon = process.argv.slice(2).filter((x) => KHOA[x]), SRC = path.resolve('scripts/slides-src');
 const s = (x) => `'${String(x).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n')}'`, ten = (k) => k.replace(/-/g, '_');
 let lech = 0;

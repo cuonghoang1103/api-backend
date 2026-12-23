@@ -15,6 +15,7 @@
  * `node scripts/lx-ghep-chuong.mjs <file chương> --render <dir> [--cdn]`.
  */
 import { anhSlide } from '../_chung/chu-thich-slide.mjs';
+import { lamWalk } from '../_chung/slide-hai-tieng.mjs';
 export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/LX';
 
 /** Deck nào đã phải dựng lại thì ghi phiên bản ở đây, vd { 'lx-05': 'v2' }. */
@@ -38,3 +39,6 @@ export function slide(deck, n, caption) {
 
 /** Cả bộ: rows = [[n, caption], …]; caption là chuỗi, hoặc cặp ['EN', 'VI'] khi gallery đứng ngoài hai khối ml-en/ml-vi. */
 export const gallery = (deck, rows) => rows.map(([n, c]) => slide(deck, n, c)).join('\n');
+
+/** Chương 18: slide theo từng bài, có bản Anh và bản Việt (deck lx-18-N; lời giảng ở ./giang, SINH bằng scripts/giang-hai-tieng.mjs lx). */
+export const { walk } = lamWalk({ goc: 'LX', tien: 'lx', VER });

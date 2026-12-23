@@ -1,7 +1,7 @@
 /**
  * Linux & Bash — Chương 18: Đọc và kiểm soát lệnh AI chạy (23/12/2026). Đứng sau Phụ lục (17.x) để số chương chạy liền.
  * Nội dung từng bài ở ./ai/*.mjs, mỗi bài viết một lần cho hai thứ tiếng; mọi output chạy thật bằng ./ai/_chay.mjs (macOS, bash 3.2).
- * Chưa có slide: khi có deck lx-18 thì thêm bài lnx-18-0-slides vào ĐẦU mảng lessons.
+ * Slide theo từng bài, hai thứ tiếng (deck lx-18-1 … lx-18-4), tự chèn đầu bài từ ../giang; chương này không có bài 18.0 slide riêng.
  */
 import b1 from './ai/b1.mjs';
 import b2 from './ai/b2.mjs';

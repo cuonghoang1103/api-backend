@@ -22,6 +22,7 @@ import { cauHoiVeBuoc } from '@/lib/nguCanhTrang';
 import { roadmapApi, type ResourceItemT, type RoadmapLessonT, type RoadmapNodeBodyT, type RoadmapNodeT } from '@/lib/api';
 import { roadmapIcon } from './icons';
 import { LESSON_KIND, RES_KIND, type Lang, type Strings } from './roadmapUi';
+import { baiDocTheoNgu } from './v2/nhomLoTrinhV2';
 
 const ChatMarkdown = dynamic(() => import('@/components/chat/ChatMarkdown'), {
   ssr: false,
@@ -171,7 +172,7 @@ export default function StepPanel({
    * NGỮ CẢNH cho CuongMini (21/12/2026): bước roadmap đang mở — lộ trình, giai đoạn, vị trí, mô tả, bài đọc tự đủ,
    * chỗ học trên web. uuTien 1 ⇒ thắng ngữ cảnh tổng quan của trang Roadmap khi khung bước đang mở.
    */
-  const bodyNC = chiTiet?.body?.trim();
+  const bodyNC = baiDocTheoNgu(chiTiet, lang);
   useNguCanhTrang({
     loai: 'roadmap',
     tieuDe: `Roadmap ${slug} · ${node.title}`,
@@ -192,7 +193,7 @@ export default function StepPanel({
   const resources = node.resources ?? [];
   const free = resources.filter((r) => !r.premium);
   const premium = resources.filter((r) => r.premium);
-  const body = chiTiet?.body?.trim();
+  const body = baiDocTheoNgu(chiTiet, lang);
 
   return createPortal(
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}

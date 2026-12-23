@@ -1,0 +1,614 @@
+// Lộ trình FDE (23/12/2026). Kế hoạch: ~/Documents/Skydive/KHOA-FDE-ke-hoach.md. Sửa xong chạy:
+//   python3 -I scripts/roadmap-dung-dinh-huong.py <repo.jsonl> <web.jsonl> --chi fde
+// Khoá đang soạn (Python, RAG, AI Agents, FastAPI, Forward Deployed Engineer) ghi ở dòng `soan:`; khi khoá có bài thật thì thêm ref vào `hoc:` rồi bỏ dòng đó.
+@slug fde
+@title Forward Deployed Engineer (FDE)
+@type role
+@icon Rocket
+@color #0f766e
+@gio_tuan 10
+@mota Kỹ sư ngồi cùng khách hàng: tìm đúng việc cần làm, dựng phần mềm có AI chạy trên dữ liệu thật, đưa vào vận hành rồi bàn giao. Bốn chặng cho sinh viên năm cuối, mỗi chặng có một sản phẩm nộp được, kèm đường ngắn nhất tới tin tuyển junior ở Việt Nam.
+# 1 · Nền: xây được sản phẩm | Nền: xây được sản phẩm
+## Đọc tin tuyển FDE thật và chọn đường đi | Read real FDE job ads and pick a route | hoc | 90
+ngan: 90 | Làm trọn bước này.
+vi: FDE là tên việc mới, mỗi công ty dùng một nghĩa. Đọc tin thật trước thì bạn học đúng thứ người ta trả tiền, không học theo tin đồn.
+y: FDE giải một bài toán của khách từ đầu tới cuối: khảo sát, chốt phạm vi, xây, đưa vào chạy, sửa khi hỏng, bàn giao ;; Khác lập trình viên sản phẩm: khách ở ngay cạnh, yêu cầu chưa rõ, dữ liệu là dữ liệu thật ;; Khác tư vấn: bạn viết code và chịu trách nhiệm khi nó chạy sai ;; Tin của Vietmap (TP.HCM, đăng 20/11/2026, 15–20 triệu) cần: Python, JavaScript cơ bản, SQL có JOIN và gộp nhóm, một hệ thống trên API Claude hoặc OpenAI, một dự án có người dùng thật và số đo ;; Tin của OpenAI ở San Francisco cần từ 5 năm kinh nghiệm. Đó là đích xa, không phải tin nộp ngay khi ra trường
+loi: Tin số liệu "tăng mấy trăm phần trăm" mà không hỏi ai đếm và đếm ở đâu ;; Học hết mọi framework AI trước khi đọc một tin tuyển nào
+lam: Mở ba tin tuyển ở phần nguồn. Lập bảng ba cột: yêu cầu, bằng chứng mình đang có, việc cần làm. Rồi chọn một trong hai đường dưới đây. Số giờ là ước tính để xếp lịch. {BANG_CHANG} **Đường ngắn nhất tới tin junior** bám đúng yêu cầu của Vietmap. Nó giả định bạn đã biết một ngôn ngữ lập trình và HTML, CSS cơ bản: {DUONG_NGAN} Đi đường ngắn thì sau khi nộp đơn, quay lại học phần đã bỏ qua: TypeScript, triển khai ở môi trường khách và tiếng Anh.
+dat: Bảng có ít nhất 12 yêu cầu lấy từ tin thật, mỗi yêu cầu ghi rõ đã có bằng chứng hay chưa, và bạn đã chọn một đường.
+hoi: Yêu cầu nào xuất hiện ở cả ba tin? ;; Trong bảng của bạn, dòng nào là "biết" nhưng chưa có gì để cho người khác xem?
+hoc: pv:0.1 pv:0.2 pv:pv-0-3-lab-bang-ung-tuyen
+soan: Forward Deployed Engineer
+duoc: Nói được FDE làm gì, tin tuyển đòi gì và mình còn thiếu gì.
+nguon: Vietmap — FDE job ad (viewed 23 Dec 2026) => https://freehire.me/jobs/forward-deployed-engineer-fde-vietmap-7risfqrh ;; *OpenAI — Forward Deployed Engineer, SF => https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/ ;; 185 FDE postings read one by one (the author sells this service) => https://meethayat.com/blog/forward-deployed-engineer-role-responsibilities-2026-10-02 ;; SVPG — Forward Deployed Engineers => https://www.svpg.com/forward-deployed-engineers/
+## Python: tệp, dữ liệu, hàm và lỗi | Python: files, data, functions and errors | hoc | 1500
+ngan: 1200 | Đủ để tự viết script xử lý tệp; bỏ qua lớp nâng cao, decorator, đa luồng.
+vi: Python là ngôn ngữ có mặt nhiều nhất trong tin FDE, và phần lớn việc đầu tiên ở chỗ khách là một script đọc dữ liệu lộn xộn.
+y: Biến, danh sách, dict, vòng lặp, hàm, module ;; Đọc ghi tệp văn bản, CSV, JSON, để ý mã hoá tiếng Việt (UTF-8) ;; Bắt lỗi đúng chỗ và báo rõ dòng nào hỏng ;; Môi trường ảo và tệp khai thư viện, để máy khác chạy lại được ;; Hàm nhỏ có test
+loi: Bọc cả chương trình trong một `try/except` rồi in "có lỗi" ;; Cài thư viện thẳng vào máy, sang máy khác không chạy ;; Xem video mà không gõ lại
+lam: Viết script đọc một tệp CSV 1.000 dòng có dòng thiếu cột, ngày sai và số có dấu phẩy. Ghi ra hai tệp: dòng sạch, và dòng hỏng kèm lý do.
+dat: Tổng số dòng hai tệp bằng tệp gốc, và có ít nhất 5 test cho hàm đọc ngày, đọc số.
+hoi: Khi một dòng hỏng, nên dừng hẳn hay bỏ qua và ghi lại? Vì sao? ;; Người khác tải về thì chạy lệnh gì để có đúng thư viện như bạn?
+hoc: py:py-0-8-bat-dau-tai-day dbg:2.4 trang:/roadmap/python=Lộ_trình_Python
+soan: Python for Backend & AI
+truoc: Đọc tin tuyển FDE thật và chọn đường đi
+duoc: Viết được script Python đọc, kiểm và ghi dữ liệu, có test.
+nguon: *Python — The Python Tutorial => https://docs.python.org/3/tutorial/ ;; Harvard CS50P — Introduction to Programming with Python => https://cs50.harvard.edu/python/ ;; Automate the Boring Stuff with Python => https://automatetheboringstuff.com/
+## Python gọi API và làm sạch bảng tính | Python for APIs and messy spreadsheets | thuc-hanh | 600
+ngan: 600 | Làm trọn, đây là việc tuần đầu ở chỗ khách.
+vi: Dữ liệu của khách thường nằm trong Excel và trong một API có tài liệu cũ. Ghép được hai thứ đó là bạn đã có ích.
+y: Gọi HTTP có thời hạn chờ, thử lại có giãn cách, đọc mã trạng thái ;; Đọc nhiều sheet, ô gộp, tiêu đề ở dòng thứ ba ;; Chuẩn hoá tên, mã, ngày, tiền trước khi ghép ;; Lấy hết các trang của API có phân trang ;; Khoá API để ở biến môi trường
+loi: Ghép hai bảng theo tên người, trong khi tên trùng nhau ;; Không đặt thời hạn chờ nên script treo cả đêm ;; Sửa tay trong Excel rồi quên mất đã sửa gì
+lam: Lấy một tệp Excel có ít nhất hai sheet và một API công khai. Ghép chúng theo mã, xuất báo cáo, in ra số dòng không ghép được.
+dat: Chạy lại lần hai ra đúng kết quả cũ, và báo cáo có danh sách dòng không ghép được kèm lý do.
+hoi: API trả 429 thì script của bạn làm gì? ;; Bạn chứng minh không mất dòng nào bằng con số nào?
+hoc: llm:1.3 api:3.1 tst:10B.4
+soan: Python for Backend & AI;;FastAPI
+truoc: Python: tệp, dữ liệu, hàm và lỗi
+duoc: Ghép được dữ liệu từ bảng tính và API, biết rõ dòng nào không khớp.
+nguon: *pandas — Getting started => https://pandas.pydata.org/docs/getting_started/index.html ;; *HTTPX — Quickstart => https://www.python-httpx.org/quickstart/ ;; *openpyxl — Tutorial => https://openpyxl.readthedocs.io/en/stable/tutorial.html
+## JavaScript cho màn hình người dùng | JavaScript for user-facing screens | hoc | 720
+ngan: 300 | Biến, hàm, mảng, DOM, `fetch` và `async/await`. Đủ để dựng một màn hình có nút Duyệt.
+vi: Người dùng nghiệp vụ không mở terminal. Họ cần một màn hình để xem, sửa và bấm nút.
+y: Mảng, object, hàm và module ;; Sự kiện và cập nhật DOM ;; `fetch` với `async/await`, trạng thái đang tải và lỗi ;; Biểu mẫu có kiểm dữ liệu ;; React khi màn hình bắt đầu nhiều trạng thái
+loi: Chỉ làm lúc mọi thứ chạy tốt, không có trạng thái lỗi và trạng thái rỗng ;; Dựng React cho một trang chỉ có một nút
+lam: Dựng trang hiện 20 dòng từ một API, có ô lọc, nút Duyệt và nút Từ chối, và báo lỗi khi mất mạng.
+dat: Tắt mạng thì người dùng thấy câu báo lỗi hiểu được, bấm thử lại là chạy tiếp.
+hoi: Bấm Duyệt hai lần liền thì chuyện gì xảy ra? ;; Người dùng biết việc đã lưu nhờ dấu hiệu nào?
+hoc: wf:4.5 wf:5.3 wf:5.4 wf:wf-moc-5 dbg:5.2
+duoc: Dựng được màn hình đọc và ghi dữ liệu qua API, có đủ trạng thái lỗi.
+nguon: The Modern JavaScript Tutorial => https://javascript.info/
+## TypeScript ở chỗ dữ liệu vào và ra | TypeScript at the data boundary | hoc | 480
+vi: Dữ liệu của khách đổi hình dạng mà không báo trước. Kiểm ở cửa vào thì lỗi hiện ngay chỗ nó xảy ra.
+y: Kiểu cho dữ liệu của API ;; Thu hẹp kiểu trước khi dùng ;; Kiểm lúc chạy bằng schema, vì kiểu của TypeScript mất khi biên dịch ;; Bật chế độ strict từ đầu
+loi: Ép kiểu bằng `as` cho dữ liệu từ ngoài vào ;; Dùng `any` rồi tin là đã có kiểu
+lam: Thêm TypeScript và một schema cho màn hình vừa làm. Đổi tên một trường ở API giả rồi xem lỗi hiện ở đâu.
+dat: Sai hình dạng dữ liệu thì báo lỗi ngay ở lớp gọi API, có tên trường.
+hoi: Vì sao biên dịch xanh mà lúc chạy vẫn hỏng? ;; Chỗ nào trong ứng dụng của bạn là "cửa vào"?
+hoc: ts:1.2 ts:5.1 ts:9.2 ts:13.1 ts:13.3
+truoc: JavaScript cho màn hình người dùng
+duoc: Chặn được dữ liệu sai hình dạng ngay ở cửa vào.
+nguon: *TypeScript — Narrowing => https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+## SQL: JOIN, gộp nhóm và câu hỏi nhiều bước | SQL: joins, grouping and multi-step questions | hoc | 1200
+ngan: 780 | Chương 4 tới 7 của khoá PostgreSQL: truy vấn, JOIN, gộp nhóm, CTE.
+vi: Câu trả lời cho hầu hết câu hỏi của khách nằm trong cơ sở dữ liệu của họ. Tin Vietmap ghi rõ: JOIN, nhóm và điều kiện phức tạp.
+y: Lọc, sắp xếp, đếm ;; INNER JOIN và LEFT JOIN khác nhau ở dòng không khớp ;; GROUP BY, HAVING, FILTER ;; CTE để chia một câu hỏi khó thành các bước đọc được ;; Hàm cửa sổ cho xếp hạng và so với kỳ trước ;; EXPLAIN khi truy vấn chậm
+loi: JOIN rồi cộng tiền, tổng bị nhân lên vì dòng lặp ;; Chép truy vấn AI viết mà không kiểm tổng
+lam: Với cơ sở dữ liệu CT Shop trong khoá, trả lời 10 câu hỏi kinh doanh, câu nào cũng kèm một truy vấn kiểm chéo.
+dat: Mười câu trả lời đều khớp truy vấn kiểm chéo, và bạn giải thích được từng JOIN.
+hoi: Vì sao LEFT JOIN kèm điều kiện ở WHERE có thể biến thành INNER JOIN? ;; Truy vấn nào của bạn chạy chậm nhất, vì sao?
+hoc: pg:4.2 pg:5.1 pg:5.2 pg:6.2 pg:7.3 pg:postgresql-lab-3-bao-cao-doanh-thu-ct-shop cl:postgresql-practice=Luyện_PostgreSQL trang:/roadmap/sql=Lộ_trình_SQL
+duoc: Trả lời được câu hỏi kinh doanh nhiều bước bằng SQL và tự kiểm được kết quả.
+nguon: *PostgreSQL — Joins between tables => https://www.postgresql.org/docs/current/tutorial-join.html ;; SQLBolt — Interactive SQL lessons => https://sqlbolt.com/
+## SQL kiểm số: NULL, trùng dòng, lệch tổng | SQL checks: NULLs, duplicates, wrong totals | thuc-hanh | 300
+ngan: 240 | Làm trọn phần kiểm NULL, trùng và tổng.
+vi: Kế toán chỉ cần thấy một con số lệch là thôi tin cả hệ thống. FDE phải tìm ra chỗ lệch trước họ.
+y: Đếm dòng trước và sau mỗi JOIN ;; Tìm khoá trùng bằng GROUP BY và HAVING ;; NULL không bằng NULL, và bẫy của NOT IN ;; Múi giờ làm lệch ngày chốt sổ ;; So tổng với báo cáo cũ của khách rồi giải thích phần chênh
+loi: Thấy lệch 0,3% thì coi như làm tròn ;; Sửa dữ liệu gốc của khách để hai bên khớp
+lam: Lấy một báo cáo bất kỳ, cố ý thêm 5 dòng trùng, 3 ngày NULL và 2 đơn lúc nửa đêm. Viết bộ truy vấn tìm ra cả mười.
+dat: Bộ truy vấn tìm đủ 10 lỗi và không báo nhầm trên dữ liệu sạch.
+hoi: Con số của bạn và của khách lệch nhau, bạn kiểm ba thứ gì trước? ;; Khi nào thì số của khách mới là số sai?
+hoc: pg:5.4 pg:6.4 pg:7.2 pg:2.3 dbg:7.2 dbg:7.5
+truoc: SQL: JOIN, gộp nhóm và câu hỏi nhiều bước
+duoc: Tìm và giải thích được chỗ lệch giữa hai con số.
+nguon: *PostgreSQL — Joins between tables => https://www.postgresql.org/docs/current/tutorial-join.html
+## API: gọi, dựng và đọc tài liệu người khác | APIs: call, build, read someone else's docs | hoc | 720
+ngan: 420 | Request, response, mã trạng thái, REST, một định dạng lỗi, xác thực bằng khoá.
+vi: Tích hợp là việc hằng ngày của FDE. Bạn nối những hệ thống mình không viết, có khi tài liệu đã cũ.
+y: Phương thức, mã trạng thái, header, JSON ;; Lỗi có một định dạng chung ;; Khoá API, token và quyền tối thiểu ;; Dựng API nhỏ bằng FastAPI hoặc Express ;; Đọc OpenAPI và thử bằng `curl` trước khi viết code
+loi: Trả 200 kèm chữ "error" trong thân ;; Tin tài liệu mà không gọi thử
+lam: Dựng API cho bảng dữ liệu ở bước trên: danh sách có lọc, sửa một dòng, từ chối kèm lý do. Viết tệp OpenAPI cho nó.
+dat: Một người khác chỉ đọc OpenAPI là gọi được cả ba endpoint.
+hoi: 401 và 403 khác nhau thế nào? ;; Hệ thống kia trả lỗi 500, bạn cần gửi gì cho họ để họ tìm được lỗi?
+hoc: wf:6.1 wf:6.3 api:2.1 api:6.1 api:7.1 dbg:6.2
+soan: FastAPI
+duoc: Dựng được một API nhỏ có tài liệu và gọi được API lạ.
+nguon: *FastAPI — Tutorial => https://fastapi.tiangolo.com/tutorial/ ;; *Microsoft — Web API design best practices => https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design
+## Git và pull request | Git and pull requests | hoc | 300
+ngan: 120 | Nhánh, commit rõ nghĩa, pull request, hoàn tác.
+vi: Ở chỗ khách có người khác đọc và chạy tiếp code của bạn. Lịch sử sạch giúp họ không phải gọi bạn lúc nửa đêm.
+y: Mỗi việc một nhánh ;; Commit nói vì sao ;; Pull request nhỏ, ghi cách đã kiểm ;; Hoàn tác an toàn ;; Bí mật không bao giờ vào Git
+loi: Một commit "update" gồm 40 tệp ;; Lỡ đưa khoá lên Git, xoá tệp rồi tưởng đã xong
+lam: Đưa code ba bước trước lên GitHub thành ba pull request, mỗi cái có mô tả và cách kiểm.
+dat: Nhìn mô tả là biết đổi gì, vì sao và kiểm bằng lệnh nào.
+hoi: Khoá API đã lên Git thì việc đầu tiên là gì? ;; Khi nào dùng `revert`, khi nào dùng `reset`?
+hoc: git:6.1 git:7.1 wf:1.3 wf:10.3 ws:7.2
+duoc: Làm việc theo nhánh và pull request để người khác đọc tiếp được.
+nguon: *GitHub — GitHub flow => https://docs.github.com/en/get-started/using-github/github-flow
+## Đưa một dịch vụ nhỏ lên mạng | Put a small service online | thuc-hanh | 480
+ngan: 300 | Một dịch vụ, một cơ sở dữ liệu, có HTTPS, chạy bằng Compose hoặc một nền tảng có sẵn.
+vi: Sản phẩm chưa có địa chỉ để người khác mở thì chưa có người dùng thật.
+y: Đóng gói bằng Docker để chạy giống nhau ở mọi máy ;; Cấu hình nằm ngoài code ;; HTTPS và chỉ mở đúng cổng cần mở ;; Biết bản nào đang chạy ;; Quay về bản cũ được trong vài phút
+loi: Chạy được trên máy mình là dừng ;; Mở cổng cơ sở dữ liệu ra Internet
+lam: Đưa API và màn hình của bạn lên một địa chỉ HTTPS. Phát hành bản hai, rồi quay về bản một.
+dat: Người khác mở được bằng điện thoại, và bạn quay về bản cũ dưới 5 phút.
+hoi: Máy chủ khởi động lại thì dịch vụ có tự lên không? ;; Bí mật của bạn đang nằm ở đâu?
+hoc: doc:4.1 doc:9.1 dep:0.1 dep:4.1 dep:12.2 dep:6.1
+truoc: API: gọi, dựng và đọc tài liệu người khác
+duoc: Đưa được một dịch vụ lên mạng và quay lui được.
+nguon: *Docker — Use Compose in production => https://docs.docker.com/compose/how-tos/production/ ;; The Twelve-Factor App — Config => https://12factor.net/config
+## Kiểm tra chặng: Nền xây sản phẩm | Stage check: building foundations | kiem-tra | 90
+ngan: 60 | Làm câu 1, 2 và 4.
+vi: Chặng sau dựa thẳng vào chặng này. Thiếu SQL hay Python thì phần AI chỉ là bản trình diễn.
+y: Không mở tài liệu, chỉ được chạy code ;; Bốn câu: ghép hai bảng lệch mã bằng Python; tìm dòng trùng bằng SQL; thêm một endpoint; đọc một lỗi lạ và khoanh vùng ;; Ghi giờ bắt đầu và kết thúc từng câu
+lam: Tự làm bốn câu trong 90 phút trên dữ liệu của dự án. Nhờ một người, hoặc CuongMini, đọc lời giải và hỏi lại ba câu.
+dat: Ít nhất ba câu chạy đúng, và bạn trả lời được cả ba câu hỏi lại.
+hoi: Câu nào bạn phải đoán? ;; Bước nào cần học lại trước khi sang chặng hai?
+hoc: pg:postgresql-pe2-chua-tron-de cl:api-design-practice=Luyện_thiết_kế_API
+duoc: Biết phần nền nào đã chắc và phần nào phải học lại.
+## Dự án chặng 1: công cụ nội bộ cho một người dùng thật | Stage 1 project: an internal tool for one real user | du-an | 1200
+ngan: 900 | Cùng phạm vi, màn hình tối giản.
+vi: Một công cụ nhỏ có người dùng mỗi ngày đáng giá hơn mười bài tập chép lại, và đúng yêu cầu "có người dùng thật" trong tin tuyển.
+y: Chọn một người có việc lặp lại bằng Excel: người nhà bán hàng, câu lạc bộ, phòng lab ;; Nhập Excel vào PostgreSQL, có API, có màn hình ;; Đo thời gian làm việc đó trước và sau ;; Chưa cần AI ở chặng này
+loi: Tự nghĩ ra người dùng ;; Thêm tính năng trước khi người dùng mở lần đầu
+lam: Ngồi xem người đó làm việc 30 phút, chọn MỘT việc, làm trong hai tuần, đưa họ dùng một tuần rồi sửa theo điều bạn thấy.
+dat: Người đó tự mở lại ít nhất ba ngày trong một tuần mà bạn không nhắc, và bạn có số phút trước và sau.
+nop: Công cụ nội bộ đang chạy, kho GitHub và một trang ghi số phút trước, sau ;; Tệp OpenAPI và hướng dẫn cài lại trong 10 phút ;; Ghi chép buổi ngồi xem người dùng làm việc
+xong: Tự dựng một công cụ từ bảng tính tới địa chỉ web cho người khác dùng ;; Tự kiểm số liệu và nói được chỗ lệch ;; Tự nối một API lạ vào sản phẩm của mình
+hoi: Người dùng bỏ qua phần nào bạn từng nghĩ là quan trọng? ;; Bỏ công cụ này đi thì họ có đòi lại không?
+hoc: wf:wf-moc-6 pg:postgresql-moc-14 dm5:2.1
+truoc: SQL kiểm số: NULL, trùng dòng, lệch tổng;;Đưa một dịch vụ nhỏ lên mạng;;JavaScript cho màn hình người dùng
+duoc: Có một công cụ nội bộ đang được một người dùng thật.
+nguon: The Mom Test — asking about real behaviour => https://www.momtestbook.com/
+du: Bạn đưa công cụ cho người thứ hai mà không phải ngồi cạnh giải thích.
+# 2 · AI chạy thật | AI chạy thật
+## Gọi API của LLM: tin nhắn, lỗi, token, chi phí | Call an LLM API: messages, errors, tokens, cost | hoc | 480
+ngan: 300 | Cấu trúc tin nhắn, xử lý lỗi, đếm token, đặt trần tiền.
+vi: Mọi thứ phía sau (tool, RAG, agent) đều là cùng một lời gọi này với nhiều dữ liệu hơn.
+y: Vai trò system, user, assistant ;; Model không nhớ gì giữa hai lần gọi ;; Lỗi 429, 5xx và hết thời gian chờ: thử lại có giãn cách ;; Token vào và ra tính giá khác nhau ;; Chọn model theo việc, đo rồi mới chọn
+loi: Gửi cả lịch sử dài vào mọi lần gọi ;; Để khoá API ở phía trình duyệt ;; Không có trần chi phí theo ngày
+lam: Viết một hàm Python gọi model, có thời hạn chờ, thử lại, ghi log số token và số tiền ước tính của từng lần gọi.
+dat: Ngắt mạng giữa chừng thì hàm báo lỗi rõ, và bạn đọc được tổng tiền của 50 lần gọi.
+hoi: Vì sao cùng một câu hỏi có thể ra hai câu trả lời? ;; Người dùng dán vào 200 trang thì chuyện gì xảy ra?
+hoc: llm:0.1 llm:1.1 llm:1.3 llm:6.2 llm:llm-1-5-lab
+soan: Python for Backend & AI
+truoc: Dự án chặng 1: công cụ nội bộ cho một người dùng thật
+duoc: Gọi được LLM từ code, chịu được lỗi và biết mình tốn bao nhiêu.
+nguon: *Claude — Tool use overview => https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+## Đầu ra có cấu trúc | Structured output | hoc | 360
+ngan: 300 | Schema, kiểm lại bằng code, xử lý khi sai.
+vi: Phần mềm không đọc được một đoạn văn hay. Nó cần đúng trường, đúng kiểu, và biết khi nào model không chắc.
+y: Khai schema, bắt model trả đúng schema ;; Kiểm lại bằng code, vì đúng hình dạng chưa chắc đúng nội dung ;; Có trường cho "không tìm thấy" để model khỏi bịa ;; Bắt model chép nguyên đoạn nguồn làm chứng ;; Dữ liệu ra ngoài danh mục cho phép thì chuyển người xem
+loi: Dùng biểu thức chính quy để nhặt JSON trong đoạn văn ;; Schema bắt buộc mọi trường nên model phải bịa cho đủ
+lam: Trích từ 30 email khiếu nại giao hàng: mã đơn, loại lỗi, mức gấp, câu trích làm chứng. So với bản bạn tự gán.
+dat: Có bảng đúng sai từng trường, và mọi mã đơn trả về đều có thật trong email.
+hoi: Trường nào hay sai nhất, vì sao? ;; Khi thiếu thông tin, hệ thống của bạn trả gì?
+hoc: llm:4.1 llm:4.3 llm:4.4 llm:llm-4-5-lab llm:9.2
+truoc: Gọi API của LLM: tin nhắn, lỗi, token, chi phí
+duoc: Lấy được dữ liệu có cấu trúc từ văn bản và biết trường nào không tin được.
+nguon: *Claude — Structured outputs => https://platform.claude.com/docs/en/build-with-claude/structured-outputs ;; *OpenAI — Structured outputs => https://developers.openai.com/api/docs/guides/structured-outputs
+## Tool calling: cho model dùng hàm của bạn | Tool calling: let the model use your functions | hoc | 480
+ngan: 420 | Làm trọn, tin Vietmap nêu đích danh.
+vi: Tool là chỗ AI chạm vào hệ thống thật. Tool thiết kế ẩu thì AI làm hỏng thật.
+y: Model chỉ đề nghị gọi hàm, code của bạn mới chạy nó ;; Tên và mô tả tool là phần model đọc để chọn ;; Kiểm tham số như kiểm dữ liệu người dùng ;; Quyền theo người đang đăng nhập, không theo model ;; Trả lỗi bằng câu giúp model sửa
+loi: Một tool chạy được SQL bất kỳ ;; Mười tool gần giống nhau làm model chọn nhầm ;; Tin mã khách hàng do model điền
+lam: Viết ba tool cho cơ sở dữ liệu của bạn: tìm đơn, xem lịch sử giao, đề xuất đổi trạng thái. Tool thứ ba chỉ tạo đề xuất, không ghi thẳng.
+dat: 20 câu thử, tool được chọn đúng ít nhất 18, và không câu nào đọc được dữ liệu ngoài quyền.
+hoi: Tham số sai thì tool của bạn trả gì cho model? ;; Vì sao tool "chạy SQL" nguy hiểm hơn ba tool hẹp?
+hoc: llm:5.1 llm:5.2 llm:5.3 llm:llm-5-5-lab
+truoc: Đầu ra có cấu trúc
+duoc: Thiết kế được bộ tool hẹp, có kiểm quyền, model dùng đúng.
+nguon: *Claude — Tool use overview => https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview ;; *OpenAI — Function calling => https://developers.openai.com/api/docs/guides/function-calling ;; *Anthropic — Writing effective tools for AI agents => https://www.anthropic.com/engineering/writing-tools-for-agents
+## RAG: trả lời có trích nguồn | RAG: answers with citations | hoc | 900
+ngan: 720 | Chia đoạn, tìm bằng pgvector cộng từ khoá, trích nguồn, biết nói không có.
+vi: Khách hỏi "câu này lấy ở đâu ra". Không chỉ được nguồn thì câu trả lời không dùng được trong công việc.
+y: Chia tài liệu theo mục, giữ tên tài liệu và số trang ;; Embedding và pgvector; ghép thêm tìm theo từ khoá cho mã số, tên riêng ;; Đo phần tìm riêng, phần trả lời riêng ;; Trích đúng đoạn, bấm là mở được nguồn ;; Không tìm thấy thì nói không có ;; Tài liệu cũ và quyền xem tài liệu
+loi: Đổi prompt mãi trong khi đoạn đúng chưa bao giờ được tìm ra ;; Đưa tài liệu mật vào chung một kho cho mọi người hỏi
+lam: Dựng hỏi đáp trên 20 trang quy định giao hàng, 40 câu hỏi, trong đó 8 câu không có đáp án trong tài liệu.
+dat: Đo riêng tỉ lệ tìm đúng đoạn và tỉ lệ trả lời đúng; ít nhất 6 trong 8 câu không có đáp án được từ chối.
+hoi: Câu sai của bạn sai ở khâu tìm hay khâu viết? ;; Tài liệu đổi bản mới thì kho cập nhật thế nào?
+hoc: rag:rag-0-8-bat-dau-tai-day rag:rag-0-9-bat-dau-khi-khong-co asa:int609-schema asa:int609-grounding-core pg:13.3 trang:/roadmap/ai-engineer=Lộ_trình_AI_Engineer
+soan: RAG, Embeddings & Vector Search
+truoc: Đầu ra có cấu trúc
+duoc: Dựng được hỏi đáp trên tài liệu của khách, câu nào cũng chỉ được nguồn.
+nguon: *pgvector — README => https://github.com/pgvector/pgvector ;; *Anthropic — Contextual retrieval => https://www.anthropic.com/engineering/contextual-retrieval ;; *Claude — Citations => https://platform.claude.com/docs/en/build-with-claude/citations
+## Evals: bộ mẫu có đáp án và đo mỗi lần sửa | Evals: a labelled set, measured on every change | thuc-hanh | 720
+ngan: 540 | Bộ mẫu 60 dòng, chấm bằng code, báo cáo theo loại lỗi.
+vi: "Trông có vẻ tốt hơn" không thuyết phục được khách. Con số trên bộ mẫu do chính họ gán thì có.
+y: Lấy mẫu từ dữ liệu thật, gồm ca khó và ca hiếm ;; Người làm nghiệp vụ gán đáp án, hai người gán lệch nhau thì chốt lại luật ;; Chấm bằng code trước khi nghĩ tới chấm bằng LLM ;; Tách bộ để sửa và bộ để chấm ;; Báo theo loại lỗi, không chỉ một con số chung ;; Chạy lại mỗi khi đổi prompt, model hoặc tool
+loi: Bộ mẫu toàn ca dễ ;; Sửa prompt theo đúng những câu trong bộ chấm ;; Đổi model mà không đo lại
+lam: Gán đáp án cho 60 email khiếu nại, viết lệnh chấm một phát ra bảng, rồi thử hai prompt khác nhau.
+dat: Một lệnh ra bảng đúng, sai theo từng loại lỗi, và bạn chọn prompt dựa trên bảng đó.
+hoi: Sai loại nào tốn tiền nhất cho khách? ;; Bộ mẫu của bạn thiếu tình huống nào?
+hoc: llm:2.4 llm:llm-2-5-lab dbg:11.2 agt:agt-0-9-bat-dau-khi-khong-co
+soan: AI Agents & LLM Evaluation
+truoc: Đầu ra có cấu trúc
+duoc: Đo được chất lượng AI bằng một lệnh và nói được nó sai ở đâu.
+nguon: *Claude — Define success criteria and build evaluations => https://platform.claude.com/docs/en/test-and-evaluate/develop-tests ;; Hamel Husain — Your AI product needs evals => https://hamel.dev/blog/posts/evals/ ;; *OpenAI — Evaluation best practices => https://developers.openai.com/api/docs/guides/evaluation-best-practices
+## Chấm bằng LLM và cái bẫy của nó | LLM as a judge, and its trap | hoc | 180 | tuychon
+vi: Có những thứ code không chấm được, như giọng văn hay độ đầy đủ. LLM chấm được, với điều kiện bạn đã chấm chính nó.
+y: Hỏi từng tiêu chí đạt hay không đạt, tránh thang 1 tới 10 ;; So người chấm máy với người thật trên 50 mẫu ;; Coi chừng thiên vị câu dài và câu đứng trước ;; Kèm lý do để soát lại
+loi: Tin điểm trung bình 8,7 mà chưa ai kiểm người chấm
+lam: Viết người chấm cho tiêu chí "câu trả lời có bịa quy định không", so với 50 nhãn của bạn.
+dat: Có bảng khớp và lệch giữa máy và người, và biết máy hay bỏ sót loại nào.
+hoi: Người chấm máy sai kiểu nào thì nguy hiểm hơn? ;; Khi nào chỉ cần code là đủ?
+hoc: llm:2.4 llm:7.3
+soan: AI Agents & LLM Evaluation
+truoc: Evals: bộ mẫu có đáp án và đo mỗi lần sửa
+duoc: Dùng được LLM để chấm và biết tin nó tới đâu.
+nguon: Hamel Husain — Using LLM-as-a-judge => https://hamel.dev/blog/posts/llm-judge/
+## Agent: vòng lặp, giới hạn, và lúc không cần | Agents: the loop, the limits, when not to | hoc | 600
+ngan: 360 | Tự viết vòng lặp, có số bước tối đa. Bỏ qua nhiều agent phối hợp.
+vi: Nhiều việc khách gọi là "agent" thật ra là một quy trình ba bước cố định. Biết phân biệt giúp bạn làm rẻ và chắc hơn.
+y: Agent là model, tool và một vòng lặp có điều kiện dừng ;; Biết trước các bước thì viết quy trình, không cần agent ;; Giới hạn số bước, thời gian và tiền ;; Ghi lại từng bước để xem lại ;; Trạng thái lưu ngoài model để chạy tiếp được khi đứt
+loi: Dùng khung nhiều agent cho việc một lời gọi làm được ;; Không giới hạn số bước, sáng ra thấy hoá đơn
+lam: Tự viết vòng lặp agent chừng 100 dòng, dùng ba tool ở bước trước, tối đa 8 bước. Làm lại đúng việc đó bằng quy trình cố định rồi so.
+dat: Có bảng so hai cách: tỉ lệ đúng, số token, thời gian, và một câu kết luận nên dùng cách nào.
+hoi: Agent của bạn dừng vì những lý do nào? ;; Người dùng xem lại từng bước ở đâu?
+hoc: agt:agt-0-8-bat-dau-tai-day llm:5.4 vjw:prj301-ai-s51
+soan: AI Agents & LLM Evaluation
+truoc: Tool calling: cho model dùng hàm của bạn;;Evals: bộ mẫu có đáp án và đo mỗi lần sửa
+duoc: Dựng được agent có giới hạn và biết khi nào không nên dùng agent.
+nguon: *Anthropic — Building effective agents => https://www.anthropic.com/engineering/building-effective-agents ;; *Anthropic — Demystifying evals for AI agents => https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+## Màn hình duyệt: chấp nhận, sửa, từ chối | A review screen: accept, edit, reject | thuc-hanh | 600
+ngan: 540 | Làm trọn, tin Vietmap nêu đích danh.
+vi: AI đề xuất, người chịu trách nhiệm quyết định. Màn hình duyệt vừa giữ an toàn vừa sinh ra dữ liệu để đo.
+y: Hiện đề xuất cạnh dữ liệu gốc và đoạn làm chứng ;; Ba nút: chấp nhận, sửa, từ chối kèm lý do ;; Nhật ký: ai, lúc nào, AI đề xuất gì, người chọn gì, bản prompt và model nào ;; Mỗi lần sửa là một mẫu mới cho bộ evals ;; Duyệt hàng loạt chỉ cho loại đã có số đo tốt
+loi: Nút Duyệt tất cả ngay từ ngày đầu ;; Chỉ lưu kết quả cuối, mất đề xuất ban đầu ;; Người duyệt bấm theo quán tính vì không thấy bằng chứng
+lam: Dựng màn hình duyệt cho đề xuất đổi trạng thái đơn. Nhờ hai người duyệt 30 đề xuất, trong đó bạn cài 5 cái sai.
+dat: Nhật ký trả lời được "ai duyệt đề xuất này và vì sao", và bạn biết mấy trong 5 cái sai bị bắt.
+hoi: Người duyệt mất bao nhiêu giây cho một đề xuất? ;; Làm sao phát hiện người duyệt đang bấm bừa?
+hoc: auth:11.4 llm:8.1 api:5.1 ts:16.1
+truoc: Agent: vòng lặp, giới hạn, và lúc không cần;;JavaScript cho màn hình người dùng
+duoc: Dựng được màn hình duyệt có bằng chứng và nhật ký quyết định.
+nguon: *n8n — Human-in-the-loop for tools => https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/
+## Rào chắn: chỉ đọc, hạn mức, dừng khẩn cấp | Guardrails: read-only, limits, a kill switch | thuc-hanh | 480
+ngan: 420 | Làm trọn bốn rào chắn.
+vi: Prompt dặn "đừng xoá" không phải rào chắn. Tài khoản không có quyền xoá mới là rào chắn.
+y: Tài khoản cơ sở dữ liệu chỉ đọc cho mọi truy vấn của AI ;; Giới hạn thời gian và số dòng mỗi truy vấn ;; Giới hạn số bản ghi được đổi trong một lượt ;; Chặn thao tác phá huỷ ở tầng code và tầng quyền ;; Công tắc dừng khẩn mà người trực bấm được, không cần deploy
+loi: Lọc chữ DELETE trong câu SQL rồi coi là an toàn ;; Công tắc dừng nằm trong code, muốn tắt phải deploy
+lam: Tạo tài khoản chỉ đọc, đặt thời hạn truy vấn, hạn mức 50 bản ghi mỗi lượt và một công tắc trong bảng cấu hình. Tự tấn công cả bốn.
+dat: Bốn lần tấn công đều bị chặn, mỗi lần để lại một dòng log, và công tắc dừng có tác dụng dưới 10 giây.
+hoi: Rào chắn nào vẫn đứng vững khi prompt bị lừa? ;; Ai được bấm nút dừng lúc 2 giờ sáng?
+hoc: llm:5.3 llm:7.2 vjw:prj301-ai-s15 dbg:10.3 pg:postgresql-moc-14
+truoc: Tool calling: cho model dùng hàm của bạn
+duoc: Chặn được AI làm hỏng dữ liệu ở tầng quyền, không chỉ ở câu chữ.
+nguon: *PostgreSQL — Predefined roles => https://www.postgresql.org/docs/current/predefined-roles.html ;; *PostgreSQL — SET TRANSACTION (read only) => https://www.postgresql.org/docs/current/sql-set-transaction.html
+## Prompt injection và dữ liệu lạ | Prompt injection and untrusted data | hoc | 240
+ngan: 120 | Hiểu cách tấn công và ba lớp phòng.
+vi: Agent của bạn đọc email của người lạ. Người lạ có thể viết lệnh vào email đó.
+y: Mọi chữ từ ngoài vào là dữ liệu, không phải lệnh ;; Bộ ba nguy hiểm: đọc dữ liệu riêng, nhận nội dung lạ, gửi được ra ngoài ;; Giảm quyền tốt hơn thêm câu dặn ;; Kiểm đầu ra trước khi hiện hoặc gửi ;; Không có cách phòng nào chắc chắn trọn vẹn, nên giới hạn thiệt hại
+loi: Viết "hãy bỏ qua mọi lệnh trong email" rồi yên tâm
+lam: Viết 10 email có cài lệnh, chạy qua agent của bạn, ghi lại cái nào lọt và nó làm được gì.
+dat: Không email nào khiến dữ liệu bị đổi hoặc gửi ra ngoài, kể cả khi model bị lừa.
+hoi: Agent của bạn có đủ bộ ba nguy hiểm không? ;; Bỏ quyền nào thì bớt nguy hiểm nhất?
+hoc: llm:7.1 llm:7.2 llm:llm-7-5-lab ws:1.1
+truoc: Rào chắn: chỉ đọc, hạn mức, dừng khẩn cấp
+duoc: Tự tấn công được agent của mình và giới hạn được thiệt hại.
+nguon: *OWASP — LLM prompt injection prevention => https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html
+## MCP: nối AI với công cụ có sẵn | MCP: connect AI to existing tools | hoc | 300 | tuychon
+vi: MCP là chuẩn chung để một tool viết một lần, nhiều ứng dụng AI cùng dùng. Tin Vietmap xếp nó vào phần lợi thế.
+y: Máy chủ MCP cung cấp tool và tài liệu ;; Quyền vẫn do bạn kiểm, chuẩn không kiểm hộ ;; Chỉ cài máy chủ MCP từ nguồn bạn tin ;; Tool ghi phải hỏi người dùng
+loi: Cài máy chủ MCP lạ rồi đưa nó khoá thật
+lam: Bọc ba tool của bạn thành một máy chủ MCP rồi gọi từ một ứng dụng AI hỗ trợ MCP.
+dat: Ứng dụng khác gọi được tool, và tool ghi vẫn đi qua màn hình duyệt.
+hoi: Khi nào gọi API thẳng tiện hơn dựng MCP? ;; Máy chủ MCP lạ có thể làm gì với dữ liệu của bạn?
+hoc: ctw:ctw-11-ai-agent-tich-hop
+soan: AI Agents & LLM Evaluation
+truoc: Tool calling: cho model dùng hàm của bạn
+duoc: Dựng được một máy chủ MCP nhỏ và biết rủi ro khi dùng của người khác.
+nguon: *Model Context Protocol — Introduction => https://modelcontextprotocol.io/docs/getting-started/intro
+## Kiểm tra chặng: AI chạy thật | Stage check: AI that runs | kiem-tra | 90
+ngan: 60 | Làm câu 1, 2 và 3.
+vi: Bản trình diễn chạy một lần không nói lên gì. Phần này kiểm xem bạn đo và chặn được hay chưa.
+y: Bốn câu: thêm một trường vào schema và đo lại; thêm một tool hẹp có kiểm quyền; tìm vì sao RAG trả lời sai một câu cho trước; chỉ ra ba cách phá agent của mình ;; Được dùng tài liệu, không được dùng AI viết hộ câu bốn
+lam: Tự làm trong 90 phút trên dự án của bạn. Ghi số đo trước và sau từng câu.
+dat: Câu nào cũng có số đo hoặc log làm chứng.
+hoi: Phần nào bạn vẫn giải thích bằng cảm giác? ;; Nếu khách hỏi "sao tin được", bạn mở trang nào ra?
+hoc: llm:10.3 llm:0.4 llm:4.6
+duoc: Biết hệ AI của mình đo được tới đâu và chặn được tới đâu.
+## Dự án chặng 2: trợ lý xử lý phiếu có người duyệt | Stage 2 project: a ticket assistant with human review | du-an | 1800
+ngan: 1200 | Một loại phiếu, 60 mẫu, đủ bốn rào chắn.
+vi: Đây là câu trả lời cho dòng "đã xây dựng ít nhất một hệ thống trên API của Claude hoặc OpenAI" trong tin tuyển.
+y: Khách giả lập là một công ty giao hàng có hộp phiếu khiếu nại và cơ sở dữ liệu bừa bộn ;; Trợ lý đọc phiếu, tra đơn, tra quy định, đề xuất cách xử lý kèm nguồn ;; Người duyệt chấp nhận, sửa hoặc từ chối ;; Có evals, rào chắn, nhật ký và trần chi phí
+loi: Làm bảy loại phiếu cùng lúc ;; Quay video lúc nó chạy đúng, giấu số đo lúc nó sai
+lam: Chọn một loại phiếu hay gặp nhất, làm trọn vòng từ phiếu tới quyết định, đo mỗi tuần, chỉ thêm loại thứ hai khi loại đầu đạt ngưỡng bạn đặt trước.
+dat: Có bảng số đo ít nhất ba lần sửa, bốn rào chắn có test, và một người khác dùng thử được theo hướng dẫn.
+nop: Trợ lý xử lý phiếu chạy được, kèm bảng evals ba lần đo ;; Video 5 phút có cả một ca sai và cách hệ thống xử lý ;; Tài liệu một trang: phạm vi, rào chắn, chi phí mỗi phiếu
+xong: Tự dựng một hệ AI có tool, có trích nguồn và có người duyệt ;; Tự đo độ đúng và nói được nó sai kiểu gì ;; Tự chặn AI ở tầng quyền và tắt được nó trong vài giây
+hoi: Mỗi phiếu tốn bao nhiêu tiền và tiết kiệm bao nhiêu phút? ;; Ngưỡng nào thì bạn cho chạy không cần duyệt, và ai ký quyết định đó?
+hoc: llm:10.1 llm:10.2 llm:llm-7-5-lab
+soan: Forward Deployed Engineer
+truoc: RAG: trả lời có trích nguồn;;Màn hình duyệt: chấp nhận, sửa, từ chối;;Rào chắn: chỉ đọc, hạn mức, dừng khẩn cấp;;Prompt injection và dữ liệu lạ
+duoc: Có một hệ AI chạy thật, có số đo, có người duyệt và có nút dừng.
+nguon: *Anthropic — Demystifying evals for AI agents => https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+du: Bạn đổi model và biết trong 10 phút là nên giữ hay quay lại.
+# 3 · Ở chỗ khách | Ở chỗ khách
+## Khảo sát: hỏi đúng và ngồi cạnh xem làm | Discovery: ask well, then watch the work | hoc | 300
+ngan: 240 | Một buổi hỏi và một buổi ngồi xem.
+vi: Người ta kể quy trình đúng như trong sổ tay. Ngồi cạnh xem thì thấy tờ giấy dán trên màn hình và ba bước không ai kể.
+y: Hỏi lần gần nhất họ làm việc đó, đừng hỏi "anh có muốn tính năng này không" ;; Ngồi cạnh xem ít nhất một ca trọn vẹn ;; Gặp cả người làm, người duyệt và người chịu tiền ;; Ghi nguyên văn, tách điều thấy khỏi điều đoán ;; Gửi biên bản cho họ sửa trong ngày
+loi: Vào họp đã có sẵn lời giải ;; Chỉ gặp sếp, không gặp người bấm chuột
+lam: Phỏng vấn 30 phút và ngồi xem 45 phút một người làm việc lặp lại bằng máy tính. Viết biên bản một trang.
+dat: Biên bản có ít nhất 3 bước mà lúc phỏng vấn họ không nhắc tới, và chính họ xác nhận đúng.
+hoi: Câu hỏi nào của bạn đã gài sẵn câu trả lời? ;; Ai bị ảnh hưởng mà bạn chưa gặp?
+hoc: swr:3.1 swr:2.1 dm5:4.1 tak:4.2
+soan: Forward Deployed Engineer
+truoc: Dự án chặng 2: trợ lý xử lý phiếu có người duyệt
+duoc: Khảo sát được một quy trình bằng cả hỏi và quan sát.
+nguon: *NN/g — Contextual inquiry => https://www.nngroup.com/articles/contextual-inquiry/ ;; The Mom Test => https://www.momtestbook.com/
+## Vẽ quy trình và đo mức hiện tại | Map the process, measure the baseline | thuc-hanh | 240
+ngan: 180 | Một sơ đồ và bốn con số.
+vi: Không có số trước thì sau này không ai chứng minh được bạn đã giúp gì.
+y: Vẽ ai làm gì, theo thứ tự nào, chờ ở đâu ;; Bốn số: khối lượng mỗi ngày, phút mỗi việc, tỉ lệ sai, thời gian chờ ;; Đo bằng log hoặc bấm giờ, không hỏi ước lượng suông ;; Đánh dấu bước nào cần phán đoán của người
+loi: Vẽ quy trình trên lý thuyết ;; Chỉ đo lúc rảnh, bỏ qua cuối tháng
+lam: Vẽ sơ đồ làn bơi cho quy trình vừa khảo sát và đo bốn con số trên ít nhất 20 việc.
+dat: Người làm việc đó nhìn sơ đồ và nói "đúng rồi", và số đo có ngày, có cách đo.
+hoi: Bước nào lâu vì làm và bước nào lâu vì chờ? ;; Bước nào AI không nên đụng vào?
+hoc: swr:swr302-lab-swimlane dm5:3.3 csd:1.1
+truoc: Khảo sát: hỏi đúng và ngồi cạnh xem làm
+duoc: Có sơ đồ quy trình và mức hiện tại đo được, khách đã xác nhận.
+nguon: *NN/g — Field studies => https://www.nngroup.com/articles/field-studies/
+## Phân rã bài toán, chốt phạm vi, nói không | Break down the problem, set scope, say no | hoc | 360
+ngan: 240 | Viết được tài liệu phạm vi một trang.
+vi: "Làm AI cho phòng kế toán" không phải bài toán. Chẻ nó thành việc kiểm được là kỹ năng FDE bị hỏi nhiều nhất khi phỏng vấn.
+y: Chẻ mục tiêu thành từng việc, mỗi việc có đầu vào, đầu ra, tiêu chí đạt ;; Xếp theo giá trị, độ khó và dữ liệu đã có hay chưa ;; Chọn lát cắt nhỏ nhất mà người dùng thấy lợi trong hai tuần ;; Ghi rõ phần KHÔNG làm ;; Luật rõ ràng thì viết luật; AI chỉ cho chỗ cần đọc hiểu
+loi: Hứa theo sếp khách trong buổi họp đầu ;; Dùng AI cho phép cộng ;; Phạm vi không có dòng "không làm"
+lam: Nhận đề "giảm khiếu nại giao hàng". Viết một trang: vấn đề, số hiện tại, lát cắt đầu, tiêu chí xong, phần không làm, rủi ro.
+dat: Người khác đọc một trang đó và nói lại đúng việc hai tuần tới.
+hoi: Nếu chỉ còn một tuần thì bạn bỏ gì? ;; Chỗ nào trong bài này một câu `if` làm tốt hơn AI?
+hoc: sysd:0.2 dm5:2.1 dm5:3.5 agl:11.4 swr:10.1
+soan: Forward Deployed Engineer
+truoc: Vẽ quy trình và đo mức hiện tại
+duoc: Biến đề mơ hồ thành phạm vi một trang có tiêu chí xong và phần không làm.
+nguon: Shape Up — Set boundaries => https://basecamp.com/shapeup/1.2-chapter-03
+## Kiểm dữ liệu có thật trong hệ thống nguồn | Check the data really exists | thuc-hanh | 240
+ngan: 180 | Kiểm đủ, đúng và mới cho các trường cần dùng.
+vi: Dự án AI hay chết vì trường "lý do trả hàng" trống tới 70%, và người ta phát hiện vào tuần thứ sáu.
+y: Xin quyền chỉ đọc, bằng văn bản ;; Với mỗi trường cần dùng: tỉ lệ trống, số giá trị khác nhau, ngày mới nhất ;; Hỏi người nhập liệu trường đó thật sự được dùng để làm gì ;; Nguồn nào là chuẩn khi hai hệ thống lệch nhau ;; Báo khách ngay khi dữ liệu không đủ
+loi: Xem 10 dòng đầu rồi kết luận dữ liệu tốt ;; Chép dữ liệu khách về máy cá nhân
+lam: Viết một script chấm mọi trường của ba bảng: tỉ lệ trống, số giá trị, ngày mới nhất. Đánh dấu trường không dùng được.
+dat: Có bảng chấm dữ liệu một trang, mỗi trường xấu kèm một câu hỏi gửi đúng người.
+hoi: Trường nào có số liệu nhưng nghĩa đã đổi theo năm? ;; Thiếu trường này thì phạm vi đổi thế nào?
+hoc: pg:6.1 pg:postgresql-lab-8-sao-luu-nhan-ban-ct-shop agl:10.3 dbg:10.1
+truoc: Phân rã bài toán, chốt phạm vi, nói không
+duoc: Biết trong một ngày là dữ liệu có đủ cho bài toán hay không.
+nguon: *PostgreSQL — Predefined roles => https://www.postgresql.org/docs/current/predefined-roles.html
+## Tích hợp hệ thống cũ: webhook, chống trùng, thử lại | Legacy integration: webhooks, dedupe, retries | hoc | 720
+ngan: 360 | Webhook, khoá chống trùng, thử lại, hàng đợi đơn giản.
+vi: Mạng đứt, hệ thống kia gửi hai lần, và máy chủ của họ bảo trì lúc trưa. Tích hợp tốt là chịu được những ngày đó.
+y: Webhook: kiểm chữ ký, trả lời nhanh, xử lý sau ;; Cùng một sự kiện tới hai lần chỉ làm một lần ;; Thử lại có giãn cách và có hồi kết ;; Việc hỏng vào một chỗ để người xem lại ;; Giới hạn tần suất của phía bên kia ;; Đối soát hằng ngày để bắt cái bị rớt
+loi: Xử lý nặng ngay trong webhook ;; Thử lại vô hạn làm sập hệ thống của khách
+lam: Dựng một ERP giả hay lỗi: 10% trả 500, 5% gửi trùng, có lúc im lặng. Nối vào trợ lý phiếu của bạn.
+dat: Sau 1.000 sự kiện, đối soát ra không mất và không trùng bản ghi nào.
+hoi: Bạn phân biệt "chưa tới" và "đã mất" bằng cách nào? ;; Khoá chống trùng của bạn lấy từ đâu?
+hoc: api:5.1 api:10.6 bg:2.1 bg:2.2 bg:5.2 bg:3.2
+soan: Forward Deployed Engineer
+truoc: Kiểm dữ liệu có thật trong hệ thống nguồn
+duoc: Nối được hai hệ thống hay lỗi mà không mất, không trùng dữ liệu.
+nguon: *Stripe — Receive webhook events => https://docs.stripe.com/webhooks
+## n8n: luồng tự động người nghiệp vụ đọc được | n8n: automation business users can read | thuc-hanh | 300 | tuychon
+vi: Nhiều việc nối ba ứng dụng không cần viết dịch vụ riêng. Tin Vietmap xếp n8n vào phần lợi thế.
+y: Dùng cho việc nối và thông báo, không nhét luật nghiệp vụ phức tạp vào đó ;; Có nhánh lỗi và người nhận cảnh báo ;; Xuất luồng ra tệp, cất vào Git ;; Bước ghi phải chờ người duyệt
+loi: Luồng 60 nút không ai dám sửa ;; Khoá thật nằm trong luồng rồi chụp màn hình gửi đi
+lam: Dựng luồng: phiếu mới tới, gọi trợ lý của bạn, chờ người duyệt trong tin nhắn, ghi kết quả.
+dat: Tắt trợ lý đi thì luồng báo lỗi cho người trực, phiếu không mất.
+hoi: Khi nào nên chuyển luồng này thành code? ;; Ai sửa được luồng khi bạn nghỉ phép?
+hoc: bg:6.4 bg:4.2
+truoc: Tích hợp hệ thống cũ: webhook, chống trùng, thử lại
+duoc: Dựng được luồng tự động có duyệt và có nhánh lỗi.
+nguon: *n8n — Documentation => https://docs.n8n.io/ ;; *n8n — Human fallback for AI workflows => https://docs.n8n.io/advanced-ai/examples/human-fallback/
+## ERP: đọc và ghi Odoo qua API | ERP: read and write Odoo over its API | hoc | 360 | tuychon
+vi: Kế toán, kho và nhân sự của khách sống trong ERP. Biết một hệ thì đọc hệ khác nhanh hơn nhiều.
+y: Hiểu chứng từ đi từ đơn hàng tới hoá đơn tới sổ cái ;; Dùng API chính thức, không ghi thẳng vào cơ sở dữ liệu của ERP ;; Tài khoản riêng cho tích hợp, quyền hẹp ;; Thử trên bản sao trước ;; Odoo 19 có API JSON-2, đọc đúng tài liệu theo bản khách đang chạy
+loi: Ghi thẳng vào bảng của ERP làm lệch sổ
+lam: Chạy Odoo bản cộng đồng trên máy, tạo 20 đơn hàng, đọc chúng bằng API và ghi một ghi chú vào đơn.
+dat: Script đọc đủ 20 đơn và ghi chú hiện đúng trong giao diện Odoo.
+hoi: Vì sao không ghi thẳng vào bảng? ;; Khách nâng bản ERP thì tích hợp của bạn hỏng ở đâu trước?
+hoc: ism302-enterprise-resource-planning:1.1 ism302-enterprise-resource-planning:7.1
+truoc: Tích hợp hệ thống cũ: webhook, chống trùng, thử lại
+duoc: Đọc và ghi được dữ liệu ERP qua đường chính thức.
+nguon: *Odoo 19 — External JSON-2 API => https://www.odoo.com/documentation/19.0/developer/reference/external_api.html
+## Triển khai trong môi trường của khách | Deploy inside the customer's environment | thuc-hanh | 600
+vi: Máy chủ của khách có tường lửa, không ra Internet tự do, và người giữ khoá là người khác. Kịch bản quen thuộc trên máy bạn không áp dụng được.
+y: Hỏi trước: chạy ở đâu, ai cấp quyền, dữ liệu có được ra ngoài không ;; Đóng gói một lần, cấu hình theo môi trường ;; Đăng nhập một lần qua hệ thống của khách ;; Bí mật do khách giữ, xoay được ;; Danh sách địa chỉ cần mở, xin trước hai tuần ;; Quay lui đã diễn tập
+loi: Tới ngày cài mới biết máy chủ không gọi được API của LLM ;; Dùng tài khoản cá nhân của mình để chạy hệ thống của khách
+lam: Cài dự án lên một máy ảo chỉ mở hai cổng và chặn mọi đường ra trừ một địa chỉ. Viết danh sách những gì phải xin.
+dat: Người khác cài lại được từ tài liệu của bạn trong một giờ, và quay lui đã chạy thử.
+hoi: Khách cấm dữ liệu rời khỏi mạng nội bộ thì thiết kế đổi ra sao? ;; Khoá hết hạn thì ai biết trước?
+hoc: doc:16.2 dep:4.5 dep:12.3 dep:14.1 auth:8.1 ws:7.1
+soan: Forward Deployed Engineer
+truoc: Tích hợp hệ thống cũ: webhook, chống trùng, thử lại
+duoc: Triển khai được trong mạng hạn chế, có danh sách xin quyền và quay lui.
+nguon: *Docker — Use Compose in production => https://docs.docker.com/compose/how-tos/production/
+## Đo hằng tuần và cảnh báo đúng chỗ | Weekly measurement and useful alerts | thuc-hanh | 360
+ngan: 240 | Bảng số hằng tuần và ba cảnh báo.
+vi: Dữ liệu của khách đổi theo mùa, nên hệ AI tốt hôm nay có thể sai dần mà không ai thấy lỗi nào.
+y: Bốn nhóm số: có dùng không, đúng không, nhanh không, tốn bao nhiêu ;; Mỗi tuần lấy ngẫu nhiên một mẫu cho người chấm lại ;; Tỉ lệ người duyệt sửa hoặc từ chối là tín hiệu sớm ;; Cảnh báo phải kèm việc cần làm ;; Đề xuất chuyển giai đoạn bằng số, không bằng cảm giác
+loi: Bảng 30 biểu đồ không ai mở ;; Chỉ báo khi máy chết, không báo khi AI sai nhiều hơn
+lam: Dựng trang số đo tuần cho trợ lý phiếu và ba cảnh báo: tỉ lệ từ chối tăng, chi phí vượt trần, hàng chờ dài.
+dat: Bạn cố ý làm hỏng prompt và cảnh báo nổ trước khi người dùng phàn nàn.
+hoi: Số nào khiến bạn đề nghị khách DỪNG dự án? ;; Người dùng ít đi vì hết việc hay vì hết tin?
+hoc: obs:1.2 obs:4.5 obs:9.1 obs:10.1 log:10.8
+soan: Forward Deployed Engineer
+truoc: Tích hợp hệ thống cũ: webhook, chống trùng, thử lại
+duoc: Biết hệ thống có còn đúng và còn được dùng hay không, mỗi tuần.
+nguon: *Apache Superset — Documentation => https://superset.apache.org/docs/intro
+## Sự cố ở chỗ khách | Incidents at the customer's site | thuc-hanh | 300
+ngan: 180 | Một lần diễn tập và một biên bản.
+vi: Khách nhớ cách bạn xử lý sự cố lâu hơn nhớ tính năng. Báo sớm, nói thật và có giờ hẹn là phần lớn của việc đó.
+y: Giảm thiệt hại trước, tìm nguyên nhân sau ;; Báo trong 15 phút: chuyện gì, ai bị ảnh hưởng, đang làm gì, báo lại lúc nào ;; Ghi dòng thời gian ngay lúc đang làm ;; Sai dữ liệu nghiêm trọng hơn sập ;; Biên bản không đổ lỗi, có việc chặn tái diễn
+loi: Im lặng tới khi sửa xong ;; Sửa thẳng dữ liệu của khách không ghi lại
+lam: Nhờ bạn bè cài một lỗi vào hệ thống lúc bạn không biết. Xử lý, báo tin theo mẫu, viết biên bản một trang.
+dat: Tin báo đầu tiên đi trong 15 phút, và biên bản có ít nhất một việc chặn tái diễn đã làm xong.
+hoi: Bạn bấm nút dừng khẩn ở phút thứ mấy, dựa vào đâu? ;; Khách cần biết gì mà bạn định giấu?
+hoc: obs:11.1 dep:11.1 dbg:11.3 agl:5.4 tak:4.4
+truoc: Đo hằng tuần và cảnh báo đúng chỗ
+duoc: Xử lý và báo tin một sự cố theo cách khách còn tin mình.
+nguon: *Google SRE — Managing incidents => https://sre.google/sre-book/managing-incidents/ ;; *Google SRE — Postmortem culture => https://sre.google/sre-book/postmortem-culture/
+## Dữ liệu cá nhân và hợp đồng ở Việt Nam | Personal data and contracts in Vietnam | hoc | 240
+ngan: 90 | Nắm luật nào đang hiệu lực và ba câu phải hỏi khách.
+vi: Phiếu khiếu nại có tên, số điện thoại và địa chỉ. Gửi chúng cho một dịch vụ AI là một việc luật có quy định.
+y: Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 có hiệu lực từ 01/01/2026; đọc bản gốc và văn bản hướng dẫn đang hiệu lực ;; Chỉ lấy dữ liệu cần cho việc, che phần không cần trước khi gửi model ;; Hỏi: mục đích gì, lưu ở đâu, xoá khi nào ;; Hợp đồng ghi ai sở hữu code, dữ liệu, prompt và ai chịu khi AI sai ;; Không tự diễn giải luật, việc khó hỏi pháp chế
+loi: Dán dữ liệu khách vào tài khoản AI cá nhân ;; Làm trước, xin phép sau
+lam: Vẽ đường đi của số điện thoại khách trong dự án của bạn, từ phiếu tới log. Chỗ nào không cần thì che hoặc bỏ.
+dat: Sơ đồ có đủ nơi lưu và thời hạn, và log không còn số điện thoại nào.
+hoi: Khách hàng cuối đòi xoá dữ liệu thì bạn xoá ở những đâu? ;; Điều khoản nào bạn phải hỏi trước khi gọi API ở nước ngoài?
+hoc: agl:10.2 agl:10.3 log:log-16-3-khong-log-bi-mat obs:7.3 llm:7.4 pdl:pdl-0-8-bat-dau-tai-day
+duoc: Biết dữ liệu cá nhân đi đâu trong hệ thống và phải hỏi gì trước khi làm.
+nguon: *Vietnam — Personal Data Protection Law 91/2025/QH15 => https://vanban.chinhphu.vn/?pageid=27160&docid=214590
+## Demo, cập nhật tuần và báo tin xấu | Demos, weekly updates and bad news | hoc | 240
+ngan: 120 | Mẫu cập nhật tuần và một buổi demo.
+vi: 175 trong 185 tin FDE của một khảo sát tháng 10/2026 nhắc tới làm việc trực tiếp với khách. Viết và nói rõ là phần việc chính.
+y: Cập nhật tuần năm dòng: đã xong, số đo, vướng gì, cần ai quyết, tuần tới ;; Demo bằng dữ liệu của họ, theo việc của họ ;; Tin xấu nói sớm, kèm ảnh hưởng và lựa chọn ;; Nói không bằng lựa chọn khác ;; Chốt bằng văn bản sau mỗi cuộc họp
+loi: Demo trên dữ liệu đẹp tự bịa ;; "Sắp xong rồi" ba tuần liền
+lam: Demo dự án 10 phút cho một người ngoài ngành, ghi âm. Viết bản cập nhật tuần có một tin xấu thật.
+dat: Người nghe nói lại được bạn giải quyết việc gì, và bản cập nhật đọc xong dưới một phút.
+hoi: Chỗ nào người nghe ngừng nhìn màn hình? ;; Tin xấu của bạn có kèm lựa chọn nào không?
+hoc: agl:7.4 agl:6.3 dm5:7.4 tak:6.2 tak:4.3
+soan: Forward Deployed Engineer
+duoc: Demo, báo tiến độ và báo tin xấu mà khách vẫn tin.
+nguon: SVPG — Forward Deployed Engineers => https://www.svpg.com/forward-deployed-engineers/
+## Bàn giao và playbook | Handover and the playbook | thuc-hanh | 300
+ngan: 180 | Hướng dẫn dùng, runbook và danh sách phần dùng lại.
+vi: Bạn rời đi mà hệ thống dừng lại thì dự án chưa xong. Playbook còn giúp khách sau nhanh gấp đôi.
+y: Hướng dẫn cho người dùng khác tài liệu cho người vận hành ;; Runbook: dấu hiệu, việc làm, gọi ai ;; Chuyển quyền sở hữu: tài khoản, khoá, tên miền, hoá đơn ;; Đo xem người dùng còn dùng sau bốn tuần không ;; Ghi phần nào dùng lại được cho khách sau và phần nào cần báo đội sản phẩm
+loi: Bàn giao bằng một buổi họp và một tệp nén ;; Vẫn giữ quyền quản trị sau khi đã xong
+lam: Viết trọn bộ bàn giao cho dự án của bạn, đưa cho một người chưa từng thấy nó làm ba việc: dùng, tắt, khôi phục.
+dat: Người đó làm được cả ba mà không hỏi bạn.
+hoi: Câu hỏi nào người nhận hỏi mà tài liệu chưa có? ;; Phần nào của dự án này đem sang khách khác được ngay?
+hoc: dep:15.4 dm5:10.4 auth:11.5 dbg:11.1
+soan: Forward Deployed Engineer
+truoc: Sự cố ở chỗ khách
+duoc: Bàn giao được để người khác dùng, tắt và khôi phục không cần bạn.
+nguon: Diataxis — four kinds of documentation => https://diataxis.fr/
+## Kiểm tra chặng: Ở chỗ khách | Stage check: at the customer's site | kiem-tra | 90
+ngan: 60 | Một lần đóng vai và một trang phạm vi.
+vi: Phần này không chấm code. Nó chấm cách bạn hỏi, chốt và nói thật.
+y: Nhờ bạn bè hoặc CuongMini đóng vai trưởng phòng vận hành khó tính trong 25 phút ;; Đề mơ hồ: "giao hàng dạo này kém quá, làm AI đi" ;; Sau đó viết phạm vi một trang trong 40 phút ;; Người đóng vai chấm theo năm câu hỏi ở phần tự kiểm
+lam: Đóng vai, ghi âm, viết phạm vi, rồi nghe lại và đánh dấu mỗi chỗ bạn nói nhiều hơn khách.
+dat: Phạm vi có số hiện tại, lát cắt đầu, tiêu chí xong và phần không làm; khách nói hơn một nửa thời gian.
+hoi: Bạn hỏi mấy câu trước khi đề xuất? ;; Khách có nói con số nào mà bạn bỏ qua không? ;; Bạn đã hỏi ai quyết định và ai trả tiền chưa? ;; Phần không làm có được nói ra thành lời không? ;; Bạn hẹn việc tiếp theo vào ngày nào?
+hoc: agl:11.5 dm5:4.7
+duoc: Biết mình hỏi, chốt phạm vi và nói không tốt tới đâu.
+## Dự án chặng 3: chạy thử trọn vòng ở khách giả lập | Stage 3 project: a full pilot at a mock customer | du-an | 1500
+ngan: 900 | Một quy trình, hai tuần chạy thử, một lần sự cố.
+vi: Chặng hai chứng minh bạn xây được. Chặng này chứng minh bạn đưa được nó vào công việc của người khác.
+y: Dùng trợ lý phiếu ở chặng hai, nối với ERP giả hay lỗi ;; Một người đóng vai khách từ đầu tới cuối và đổi ý một lần giữa chừng ;; Chạy thử hai tuần có số đo hằng tuần ;; Có một sự cố diễn tập ;; Kết thúc bằng bàn giao và một buổi trình bày
+loi: Bỏ qua khảo sát vì "mình biết rồi" ;; Đổi ý giữa chừng thì làm luôn, không ghi thay đổi
+lam: Đi đủ vòng: biên bản khảo sát, phạm vi, tích hợp, chạy thử, số đo, sự cố, bàn giao. Mỗi mốc một tài liệu không quá một trang.
+dat: Người đóng vai khách ký nhận bàn giao, và báo cáo cuối so được trước, sau bằng bốn con số.
+nop: Hồ sơ chạy thử: phạm vi, số đo từng tuần, biên bản sự cố, bộ bàn giao ;; Hệ thống đang chạy có nối ERP giả ;; Bản trình bày 10 phút cho người quyết định
+xong: Tự vào một chỗ lạ, hỏi ra bài toán và chốt phạm vi ;; Tự nối hệ thống cũ mà không mất dữ liệu ;; Tự xử lý sự cố, báo tin và bàn giao để người khác chạy tiếp
+hoi: Nếu làm lại, bạn cắt phần nào từ ngày đầu? ;; Con số nào không đẹp mà bạn vẫn đưa vào báo cáo?
+hoc: agl:9.5 dm5:9.6 dep:15.4
+soan: Forward Deployed Engineer
+truoc: Phân rã bài toán, chốt phạm vi, nói không;;Bàn giao và playbook;;Demo, cập nhật tuần và báo tin xấu
+duoc: Đi trọn một dự án FDE, từ khảo sát tới bàn giao, có số đo.
+nguon: *PagerDuty — Incident response guide => https://docs.pagerduty.com/ops-guides/incident-response-guide
+du: Bạn kể được cả dự án trong 5 phút bằng số trước, số sau và một việc đã làm sai.
+# 4 · Xin việc | Xin việc
+## Làm lại với một khách thật nhỏ | Repeat it with one small real customer | thuc-hanh | 900
+ngan: 600 | Một khách, một việc, bốn tuần. Bắt đầu tìm khách từ khi còn ở chặng hai.
+vi: Tin Vietmap ghi: một sản phẩm có người dùng thật, kết quả đo được, không bắt buộc là công việc chính thức. Bước này là để có đúng dòng đó.
+y: Tìm quanh mình: cửa hàng của người nhà, câu lạc bộ, trung tâm dạy thêm, phòng của trường ;; Chọn việc lặp lại mỗi ngày, sai cũng sửa được ;; Xin phép bằng văn bản khi có dữ liệu cá nhân ;; Hẹn bốn tuần và số đo ngay từ đầu ;; Không đụng tiền, y tế hay hồ sơ mật ở dự án đầu tay
+loi: Đợi có ý tưởng lớn ;; Làm không công mãi, không có hạn dừng
+lam: Liệt kê 10 người, nhắn năm người, gặp hai, chọn một. Làm trọn vòng ở chặng ba với quy mô nhỏ nhất.
+dat: Có người ngoài bạn dùng hằng tuần, có số trước và sau, và họ đồng ý cho bạn kể lại.
+hoi: Ai trong mười người đó than phiền nhiều nhất về việc giấy tờ? ;; Họ đồng ý cho nêu tên hay chỉ nêu ngành?
+hoc: dm5:4.1 agl:7.4 pv:1.2
+soan: Forward Deployed Engineer
+truoc: Dự án chặng 3: chạy thử trọn vòng ở khách giả lập
+duoc: Có một dự án với người dùng thật và kết quả đo được.
+nguon: The Mom Test => https://www.momtestbook.com/
+## Viết case study có số đo | Write a case study with numbers | thuc-hanh | 300
+ngan: 240 | Một bài cho dự án khách thật.
+vi: Người tuyển đọc CV trong vài chục giây. Một trang case study trả lời được câu "bạn đã làm gì cho ai".
+y: Năm phần: khách và vấn đề, số trước, bạn đã làm gì, số sau, điều sai và cách sửa ;; Một sơ đồ hệ thống, một ảnh màn hình đã che dữ liệu ;; Nói rõ cỡ mẫu và cách đo ;; Phần nào AI làm, phần nào bạn quyết định
+loi: Viết "tăng hiệu suất 300%" từ ba lần thử ;; Lộ tên khách khi chưa được phép
+lam: Viết case study cho dự án khách thật, dưới 600 chữ, đăng lên GitHub hoặc trang cá nhân.
+dat: Người lạ đọc hai phút và nói lại đúng vấn đề, việc bạn làm và kết quả.
+hoi: Con số nào người phỏng vấn sẽ hỏi vặn đầu tiên? ;; Bạn có tệp gốc để chứng minh con số đó không?
+hoc: pv:1.2 pv:1.3 dm5:12.2 git:15.1
+truoc: Làm lại với một khách thật nhỏ
+duoc: Có một trang case study người lạ đọc là hiểu và kiểm được.
+## CV và hồ sơ bám theo tin tuyển | A CV that matches the ad | thuc-hanh | 300
+ngan: 240 | Một bản tiếng Việt cho tin junior, một bản tiếng Anh.
+vi: Cùng một người, CV viết theo tin FDE khác hẳn CV viết theo tin backend.
+y: Mở đầu bằng dự án có người dùng thật ;; Mỗi yêu cầu trong tin có một bằng chứng bấm vào được ;; Dùng đúng từ của tin khi bạn thật sự làm được ;; Một trang ;; LinkedIn và GitHub nói cùng một câu chuyện
+loi: Liệt kê 25 công nghệ ;; Ghi "thành thạo Odoo" sau một buổi cài thử
+lam: Lấy bảng yêu cầu ở bước đầu tiên của lộ trình, điền bằng chứng mới, rồi viết CV từ bảng đó.
+dat: Ít nhất 80% yêu cầu bắt buộc của một tin junior có đường dẫn làm chứng.
+hoi: Dòng nào trong CV bạn không muốn bị hỏi? ;; Ba giây đầu người đọc thấy gì?
+hoc: pv:1.1 pv:1.4 pv:pv-1-5-lab-cv trang:/cv=Trình_tạo_CV
+truoc: Viết case study có số đo
+duoc: Có CV một trang, yêu cầu nào của tin cũng có bằng chứng.
+## Tiếng Anh cho FDE: viết, demo, họp | English for FDEs: writing, demos, meetings | hoc | 1200
+vi: Tin Vietmap chỉ đòi tiếng Việt rõ ràng. Muốn làm cho công ty nước ngoài thì tiếng Anh nói là cửa đầu tiên.
+y: Viết trước, nói sau: cập nhật tuần, email hỏi lại, biên bản ;; Demo 3 phút theo kịch bản rồi bỏ dần kịch bản ;; Mẫu câu xin nhắc lại, xác nhận, không đồng ý ;; Nghe nhiều giọng ;; 20 phút mỗi ngày đều hơn một buổi dài
+loi: Đợi giỏi rồi mới nói ;; Dịch từng chữ từ tiếng Việt
+lam: Ghi âm demo dự án bằng tiếng Anh 3 phút, mỗi tuần một lần trong sáu tuần, giữ lại cả sáu bản.
+dat: Bản thứ sáu nói trôi không nhìn giấy, và người nghe ghi lại đúng ba ý chính.
+hoi: Câu nào bạn phải chuẩn bị sẵn để kéo dài thời gian nghĩ? ;; Từ nào bạn đọc sai mãi?
+hoc: tak:3.2 tak:4.2 tak:6.2 tak:6.3 pv:8.2 trang:/language=Khoá_ngoại_ngữ
+duoc: Demo và họp được bằng tiếng Anh về chính dự án của mình.
+## Case phân rã: trả lời một đề mơ hồ | Decomposition case: answer a vague prompt | thuc-hanh | 480
+ngan: 240 | Bốn đề, mỗi đề 45 phút.
+vi: Người phỏng vấn FDE hay đưa một đề mơ hồ và xem bạn hỏi gì trước khi vẽ. Đây đúng là việc bạn sẽ làm hằng ngày.
+y: Hỏi mục tiêu, người dùng, số hiện tại, ràng buộc ;; Chẻ bài toán, chọn lát cắt đầu, nói vì sao ;; Dữ liệu cần gì, có chưa ;; Chỗ nào dùng AI, chỗ nào không ;; Đo thành công thế nào, hỏng thì sao ;; Tóm lại trong một phút
+loi: Nhảy vào vẽ kiến trúc ở phút thứ hai ;; Không nêu điều mình giả định
+lam: Làm bốn đề: đối soát hoá đơn, chia tuyến giao hàng, sàng lọc hồ sơ, trả lời khách ngoài giờ. Ghi âm và tự chấm theo sáu ý trên.
+dat: Ở đề thứ tư bạn chạm đủ sáu ý trong 45 phút.
+hoi: Câu hỏi đầu tiên của bạn có làm đổi lời giải không? ;; Đề nào bạn nên khuyên khách đừng dùng AI?
+hoc: pv:7.3 sysd:0.2 sysd:1.1
+soan: Forward Deployed Engineer
+truoc: Phân rã bài toán, chốt phạm vi, nói không
+duoc: Trả lời được đề mở bằng câu hỏi, phạm vi và cách đo.
+## Bài làm ở nhà và code trực tiếp | Take-homes and live coding | thuc-hanh | 600
+ngan: 360 | Hai bài làm ở nhà nhỏ, mười bài SQL và Python có giờ.
+vi: Bài thử FDE thường là một tệp dữ liệu xấu và một yêu cầu mơ hồ, ít khi là thuật toán khó.
+y: Đọc đề, hỏi lại, ghi giả định vào README ;; Chạy được bằng một lệnh ;; Có test cho phần dễ sai ;; Nói rõ phần nào dùng AI và bạn đã kiểm thế nào ;; Code trực tiếp: nói thành tiếng, chạy sớm, kiểm ca biên
+loi: Nộp thêm năm tính năng không ai xin ;; Im lặng 10 phút khi code trực tiếp
+lam: Làm một bài 4 giờ: từ CSV khiếu nại tới API phân loại có evals. Rồi luyện mười bài SQL và Python, mỗi bài 25 phút.
+dat: Người khác chạy bài của bạn bằng một lệnh, và bạn giải đúng ít nhất 7 trong 10 bài có giờ.
+hoi: README của bạn có nói điều gì chưa làm không? ;; Bạn sẽ bảo vệ dòng code AI viết thế nào?
+hoc: pv:7.4 pv:7.2 pv:4.2 pv:7.1 cl:postgresql-practice=Luyện_PostgreSQL
+duoc: Nộp được bài làm ở nhà gọn, chạy được và tự bảo vệ được.
+## Kể chuyện STAR về khách và sự cố | STAR stories about customers and incidents | thuc-hanh | 240
+ngan: 120 | Bốn câu chuyện, mỗi câu 90 giây.
+vi: Họ sẽ hỏi lúc khách đổi ý, lúc bạn sai, lúc bạn nói không. Chặng ba đã cho bạn chuyện thật để kể.
+y: Tình huống, việc của bạn, hành động, kết quả có số ;; Nói "em đã làm", không nói "nhóm em" ;; Có một chuyện thất bại thật ;; Kèm một câu bài học
+loi: Chuyện không có kết quả ;; Đổ lỗi cho khách
+lam: Viết và ghi âm bốn chuyện: khách đổi yêu cầu, sự cố, nói không, làm việc với người khó. Mỗi chuyện 90 giây.
+dat: Người nghe nói lại được bạn đã quyết định gì và kết quả ra sao.
+hoi: Chuyện nào của bạn thiếu con số? ;; Nếu họ hỏi "sao không làm khác đi", bạn trả lời gì?
+hoc: pv:2.2 pv:2.3 pv:3.1 pv:3.2
+truoc: Làm lại với một khách thật nhỏ
+duoc: Có bốn câu chuyện thật, ngắn và có số.
+nguon: Tech Interview Handbook — Behavioral interviews => https://www.techinterviewhandbook.org/behavioral-interview/
+## Nộp đơn: FDE và những việc lân cận | Apply: FDE and its neighbours | thuc-hanh | 240
+ngan: 180 | Danh sách 20 nơi, nộp 10 đơn.
+vi: Tin ghi đúng chữ FDE cho người mới ở Việt Nam còn ít. Nhiều việc khác tên nhưng cùng nội dung, vào được là học được nghề.
+y: Tìm cả: AI engineer, automation engineer, solution engineer, implementation engineer, kỹ sư triển khai ;; Đọc phần mô tả việc, không chỉ đọc tên ;; Thư ngắn: một câu về họ, một dự án, một con số ;; Theo dõi ngày nộp và hẹn hỏi lại ;; Thực tập và OJT ở đội làm AI nội bộ cũng tính
+loi: Chỉ nộp tin có chữ FDE ;; Gửi một CV cho 50 nơi
+lam: Lập bảng 20 nơi, chấm độ khớp với bảng bằng chứng của bạn, nộp 10 nơi khớp nhất, mỗi nơi một thư riêng.
+dat: Mười đơn đã gửi, có ngày hỏi lại, và bạn biết mỗi nơi cần gì mình còn thiếu.
+hoi: Tin nào lặp lại yêu cầu bạn chưa có? ;; Sau 10 đơn không ai gọi, bạn sửa CV, sửa dự án hay sửa danh sách?
+hoc: pv:0.1 pv:pv-0-3-lab-bang-ung-tuyen pv:9.2 pv:9.3 trang:/interview=Luyện_phỏng_vấn
+truoc: CV và hồ sơ bám theo tin tuyển
+duoc: Nộp được 10 đơn có chọn lọc và biết mình còn thiếu gì.
+nguon: Vietmap — FDE job ad (viewed 23 Dec 2026) => https://freehire.me/jobs/forward-deployed-engineer-fde-vietmap-7risfqrh
+## Kiểm tra chặng: phỏng vấn thử FDE | Stage check: a mock FDE interview | kiem-tra | 120
+ngan: 90 | Một buổi đủ ba phần, 90 phút.
+vi: Lần đầu trả lời nên là với người quen, không phải với công ty bạn muốn vào nhất.
+y: Ba phần: case phân rã 40 phút, hỏi sâu dự án 25 phút, hành vi 15 phút ;; Người hỏi cầm tin tuyển thật ;; Chấm bốn mục: hỏi đúng, kỹ thuật, nói rõ, trung thực với số
+lam: Nhờ một người đã đi làm, hoặc CuongMini, phỏng vấn theo ba phần. Ghi âm, tự chấm trước rồi mới nghe họ chấm.
+dat: Cả bốn mục đạt từ mức "khá" theo người hỏi, và có ba việc sửa trong tuần.
+hoi: Bạn trả lời quá dài ở câu nào? ;; Câu nào bạn nên nói "em chưa biết" mà lại vòng vo?
+hoc: pv:9.1 pv:9.4 pv:10.4
+truoc: Case phân rã: trả lời một đề mơ hồ;;Kể chuyện STAR về khách và sự cố
+duoc: Biết mình yếu ở phần nào của một buổi phỏng vấn FDE.
+## Dự án chặng 4: hồ sơ FDE nộp được | Stage 4 project: an FDE portfolio you can send | du-an | 600
+ngan: 300 | Gom những gì đã có, không làm thêm dự án mới.
+vi: Một đường dẫn duy nhất chứa đủ bằng chứng giúp người tuyển tin bạn trong năm phút.
+y: Một trang: bạn là ai, hai case study, ba đường dẫn chạy được, cách liên hệ ;; Dự án chính mở được bằng điện thoại ;; Video 3 phút, có phụ đề tiếng Anh nếu nộp công ty nước ngoài ;; Nhờ người trong nghề đọc và sửa
+loi: Đường dẫn chết ngay hôm phỏng vấn ;; Năm dự án dở thay vì một dự án trọn
+lam: Dựng trang hồ sơ, đưa cho hai người trong nghề đọc, sửa theo góp ý, rồi gửi kèm mười đơn.
+dat: Hai người đọc xong nói được bạn hợp việc gì, và mọi đường dẫn sống khi mở từ mạng khác.
+nop: Trang hồ sơ FDE: CV, hai case study, sản phẩm chạy được, video 3 phút ;; Mười đơn đã gửi có theo dõi ;; Bốn câu chuyện STAR đã ghi âm
+xong: Tự chứng minh từng yêu cầu của tin tuyển bằng một đường dẫn ;; Tự trả lời một đề mơ hồ trong 45 phút ;; Tự tìm và làm việc với một khách nhỏ không cần ai giao
+hoi: Người tuyển chỉ bấm một đường dẫn thì họ bấm vào đâu? ;; Ba tháng tới bạn làm gì nếu chưa có việc?
+hoc: pv:10.2 pv:1.3 git:git-moc-16 dm5:12.2
+truoc: Viết case study có số đo;;CV và hồ sơ bám theo tin tuyển;;Kiểm tra chặng: phỏng vấn thử FDE
+duoc: Có bộ hồ sơ FDE gửi được ngay, bằng chứng nào cũng mở được.
+du: Bạn được mời phỏng vấn, và trong buổi đó bạn kể việc đã làm chứ không kể việc định học.

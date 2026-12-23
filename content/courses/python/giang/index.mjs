@@ -12,6 +12,11 @@ import py_02_2 from './py-02-2.mjs';
 import py_02_3 from './py-02-3.mjs';
 import py_02_4 from './py-02-4.mjs';
 import py_02_5 from './py-02-5.mjs';
+import py_03_1 from './py-03-1.mjs';
+import py_03_2 from './py-03-2.mjs';
+import py_03_3 from './py-03-3.mjs';
+import py_03_4 from './py-03-4.mjs';
+import py_03_5 from './py-03-5.mjs';
 
 export const GIANG = {
   'py-0-1-cai-dat': py_00_1,
@@ -27,4 +32,9 @@ export const GIANG = {
   'py-2-3-module': py_02_3,
   'py-2-4-package': py_02_4,
   'py-2-5-lab': py_02_5,
+  'py-3-1-list-tuple': py_03_1,
+  'py-3-2-dict-set': py_03_2,
+  'py-3-3-comprehension': py_03_3,
+  'py-3-4-iterator-generator': py_03_4,
+  'py-3-5-lab': py_03_5,
 };

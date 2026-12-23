@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/py-03-3.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('py-03-3', 'Comprehensions for list, dict and set', 'Comprehension cho list, dict và set', [
+  [1, 'Comprehension', 'Comprehension',
+    '<p>You have met <code>[x for x in xs if …]</code> already. Here you learn to read and write all forms of it, and just as important: when a normal loop is easier to read.</p>',
+    '<p>Bạn đã gặp <code>[x for x in xs if …]</code> rồi. Ở đây bạn học đọc và viết mọi dạng của nó, và quan trọng không kém: khi nào vòng lặp thường mới dễ đọc hơn.</p>'],
+  [2, 'The pattern', 'Khuôn chung',
+    '<p>Do not read it from left to right. Start in the middle: for each o, if it took more than 60 minutes, take its code. After a week your eyes do that by themselves.</p>',
+    '<p>Đừng đọc từ trái sang phải. Bắt đầu từ giữa: với từng o, nếu mất hơn 60 phút, thì lấy mã của nó. Một tuần sau mắt bạn sẽ tự làm vậy.</p>'],
+  [3, 'Every form in one program', 'Mọi dạng trong một chương trình',
+    '<p>Curly brackets with a colon make a dict, without a colon a set. Inside <code>sum</code>, <code>any</code> and <code>all</code> you do not need the square brackets at all.</p>',
+    '<p>Ngoặc nhọn có dấu hai chấm tạo dict, không có thì tạo set. Bên trong <code>sum</code>, <code>any</code>, <code>all</code> thì khỏi cần ngoặc vuông.</p>'],
+  [4, 'From JavaScript', 'Từ JavaScript sang',
+    '<p>If you like <code>map</code> and <code>filter</code>, this table is your translator. Python has them too, but colleagues expect the right-hand column.</p>',
+    '<p>Nếu bạn quen <code>map</code> và <code>filter</code> thì bảng này là người phiên dịch. Python cũng có hai hàm đó, nhưng đồng nghiệp chờ thấy cách viết ở cột giữa.</p>'],
+  [5, 'Small pieces you will use again', 'Những mẩu nhỏ hay dùng',
+    '<p>Look at the line with <code>zip(header, line)</code>. It turns a table with a header into a list of dicts. That is exactly what <code>csv.DictReader</code> does in Chapter 5.</p>',
+    '<p>Nhìn dòng có <code>zip(header, line)</code>. Nó biến một bảng có dòng tiêu đề thành list các dict. Đó chính là việc <code>csv.DictReader</code> làm ở Chương 5.</p>'],
+  [6, 'When a loop is better', 'Khi vòng lặp thường tốt hơn',
+    '<p>The lesson has the same task written in both ways: once as one long expression with two loops, once in three named steps. Compare them and decide which one you want to repair on a Friday evening.</p>',
+    '<p>Trong bài đọc có cùng một việc viết theo hai cách: một biểu thức dài với hai vòng lặp, và ba bước có tên. Hãy so rồi tự hỏi: tối thứ Sáu bạn muốn ngồi sửa cái nào.</p>'],
+  [7, 'Trap: overwritten in silence', 'Bẫy: ghi đè trong im lặng',
+    '<p>One parcel has disappeared from the report and nobody was told. Before you write a dict comprehension, ask whether the key is really unique.</p>',
+    '<p>Một đơn hàng biến mất khỏi báo cáo mà không ai được báo. Trước khi viết dict comprehension, hãy hỏi: khoá này có thật sự không trùng không?</p>'],
+  [8, 'Practice: the staff list', 'Thực hành: danh sách nhân viên',
+    '<p>Twenty minutes, six lines of output. Every tuple can be unpacked right behind <code>for</code>; use an underscore for what you do not need.</p>',
+    '<p>Hai mươi phút, sáu dòng output. Mỗi tuple tháo gói được ngay sau chữ <code>for</code>; phần nào không cần thì đặt tên bằng dấu gạch dưới.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Take away the square brackets and something strange happens: nothing is calculated any more until somebody asks. That is the generator of Lesson 3.4.</p>',
+    '<p>Bỏ cặp ngoặc vuông đi thì có chuyện lạ: không còn gì được tính cho tới khi có người hỏi. Đó là generator ở Bài 3.4.</p>'],
+]);

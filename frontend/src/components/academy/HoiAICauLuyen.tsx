@@ -16,7 +16,7 @@
  *  • ô gõ tự do để hỏi tiếp.
  *
  * Hai vỏ, một khung:
- *  • `robot` = nằm trong con robot nổi: LUÔN nền tối, cao hết khung, ô nhập
+ *  • `robot` = nằm trong con robot nổi: cao hết khung, ô nhập
  *    dính đáy — y như `GiaSuTrongRobot`;
  *  • mặc định = thẻ nằm ngay dưới câu hỏi, ăn theo chủ đề sáng/tối của web.
  *
@@ -30,13 +30,13 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle, BookOpen, Brain, CheckCircle2, ChevronDown, Circle, ClipboardList, Compass,
-  Crown, Languages, Lightbulb, ListOrdered, Loader2, Repeat, Send, Sparkles, Trash2, User, X, XCircle,
+  Crown, Languages, Lightbulb, ListOrdered, Loader2, Repeat, Send, Trash2, User, X, XCircle,
 } from 'lucide-react';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
 import { useAuthStore } from '@/store/authStore';
 import { usePro } from '@/hooks/usePro';
 import type { CauTomTat } from '@/store/hoiCauLuyenStore';
-import RobotAI from './RobotAI';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import DangSoanCau from './giaSu/DangSoanCau';
 import { chipChoCau, NHAN_EN, nhanTiengAnh, useHoiCauLuyen, useLuotCua, type CheDoHoi } from './useHoiCauLuyen';
 import { useNoi } from '@/lib/noi';
@@ -53,31 +53,19 @@ const BIEU_TUONG: Record<Exclude<CheDoHoi, 'free_qa'>, typeof Lightbulb> = {
   summary_rule: ClipboardList,
 };
 
-/** Bảng màu của hai vỏ. Tối = đúng bảng của khung robot (`GiaSuTrongRobot`). */
-function bangMau(toi: boolean) {
-  return toi
-    ? {
-      vien: 'rgba(34,211,238,0.16)', vienManh: 'rgba(34,211,238,0.4)',
-      chu: '#e2e8f0', chuPhu: '#cbd5e1', chuMo: '#64748b', nhan: '#22d3ee',
-      nenO: '#0d1117', nenNhap: '#0a0a0f', nenTra: '#0f172a', nenHoi: '#1e293b', nenNhan: 'rgba(34,211,238,0.12)',
-      ok: '#4ade80', sai: '#f87171',
-    }
-    : {
-      vien: 'var(--border-color)', vienManh: 'var(--accent-color, #8b5cf6)',
-      chu: 'var(--text-primary)', chuPhu: 'var(--text-secondary)', chuMo: 'var(--text-muted)', nhan: 'var(--accent-color, #8b5cf6)',
-      nenO: 'var(--bg-surface)', nenNhap: 'var(--bg-surface)', nenTra: 'var(--bg-surface-active, var(--bg-surface))', nenHoi: 'var(--bg-surface)',
-      nenNhan: 'color-mix(in srgb, var(--accent-color, #8b5cf6) 12%, transparent)',
-      ok: 'var(--exam-ok, #22c55e)', sai: 'var(--exam-bad, #ef4444)',
-    };
-}
+/** Một bảng màu cho cả hai vỏ, theo chủ đề sáng/tối của web (24/12/2026: khung nổi không còn luôn nền tối). */
+const m = {
+  vien: 'var(--border-color)', chu: 'var(--text-primary)', chuPhu: 'var(--text-secondary)', chuMo: 'var(--text-muted)', nhan: 'var(--accent-color, #8b5cf6)',
+  nenO: 'var(--bg-surface)', nenNhap: 'var(--bg-surface)', nenTra: 'var(--bg-surface-active, var(--bg-surface))', nenHoi: 'var(--bg-surface)',
+  nenNhan: 'color-mix(in srgb, var(--accent-color, #8b5cf6) 12%, transparent)', ok: 'var(--exam-ok, #22c55e)', sai: 'var(--exam-bad, #ef4444)',
+};
 
 // ── "Hỏi theo câu" — y khuôn "Hỏi theo slide" (`ChonSlide`) ──────────────
-function ChonCau({ dsCau, idx, onChon, khoa, toi }: {
-  dsCau: CauTomTat[]; idx: number; onChon: (i: number) => void; khoa?: boolean; toi: boolean;
+function ChonCau({ dsCau, idx, onChon, khoa }: {
+  dsCau: CauTomTat[]; idx: number; onChon: (i: number) => void; khoa?: boolean;
 }) {
   const noi = useNoi();
   const [mo, datMo] = useState(false);
-  const m = bangMau(toi);
   if (dsCau.length < 2) return null;
   const soXong = dsCau.filter((c) => c.trangThai !== 'chua').length;
   return (
@@ -99,7 +87,7 @@ function ChonCau({ dsCau, idx, onChon, khoa, toi }: {
       </button>
       {mo && (
         /* `max-h` + cuộn: bộ "làm tất cả" có thể tới 200 câu. */
-        <div className="mt-1.5 max-h-60 overflow-y-auto rounded-lg border" style={{ borderColor: m.vien, background: toi ? m.nenNhap : undefined }}>
+        <div className="mt-1.5 max-h-60 overflow-y-auto rounded-lg border" style={{ borderColor: m.vien }}>
           {dsCau.map((c, i) => {
             const dangXem = i === idx;
             return (
@@ -140,7 +128,7 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
   idx: number;
   onChonCau: (i: number) => void;
   onDong?: () => void;
-  /** `true` = nằm trong con robot nổi (nền tối, cao hết khung). */
+  /** `true` = nằm trong con robot nổi (cao hết khung). */
   robot?: boolean;
   /** Tên chương — chỉ hiện ở vỏ robot, vì vỏ web đã nằm ngay dưới chương. */
   tieuDe?: string;
@@ -152,7 +140,6 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
   const luot = useLuotCua(cau.id);
   const [nhap, datNhap] = useState('');
   const khungTroRef = useRef<HTMLDivElement>(null);
-  const m = bangMau(robot);
 
   const daLam = cau.trangThai !== 'chua';
   const cauNayDangHoi = dangHoi === cau.id;
@@ -223,9 +210,9 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
           {noi('CuongMini giảng riêng từng câu: gợi ý không lộ đáp án, dịch đề sang tiếng Việt, cách làm từng bước, vì sao các đáp án khác sai… Đây là tính năng Pro.',
             'CuongMini explains each question: hints without the answer, translation into Vietnamese, step-by-step solutions, why the other options are wrong. This is a Pro feature.')}
         </p>
-        <Link href="/pro" className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold text-text-primary"
-          style={{ background: 'linear-gradient(90deg,#f59e0b,#f97316)' }}>
-          <Crown size={14} /> {noi('Nâng cấp Pro để hỏi CuongMini', 'Upgrade to Pro to ask CuongMini')}
+        <Link href="/pro" className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold"
+          style={{ background: '#6d4ae0', color: '#fff' }}>
+          <Crown size={14} /> {noi('Nâng cấp tài khoản Pro', 'Upgrade to Pro')}
         </Link>
       </div>
     );
@@ -249,11 +236,11 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
                   <span className="mt-1 shrink-0">
                     {t.role === 'user'
                       ? <User size={14} style={{ color: m.chuMo }} />
-                      : <Sparkles size={14} style={{ color: m.nhan }} />}
+                      : <CuongMiniRobot size={26} tinh />}
                   </span>
                   <div className="min-w-0 flex-1">
                     <div
-                      className={`${t.role === 'user' ? '' : robot ? 'ct-robot-tra' : 'ct-answer'} rounded-xl px-3 py-2 text-[13.5px] leading-relaxed`}
+                      className={`${t.role === 'user' ? '' : 'ct-answer'} rounded-xl px-3 py-2 text-[13.5px] leading-relaxed`}
                       /* ⚠️ `overflow-wrap:anywhere`: một khối mã dài hoặc URL liền
                          mạch sẽ đẩy rộng cả khung, người học phải cuộn ngang. */
                       style={{ background: t.role === 'user' ? m.nenHoi : m.nenTra, color: m.chu, overflowWrap: 'anywhere' }}
@@ -307,7 +294,7 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
           if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); gui(); }
         }}
         rows={robot ? 2 : 1}
-        placeholder={`Ask more about question ${cau.soThuTu}… (e.g. why not C?)`}
+        placeholder={noi('Hỏi thêm về câu này…', 'Ask more about this question…')}
         className="min-w-0 flex-1 resize-none rounded-xl border px-3 py-2 text-[13px] outline-none"
         style={{ borderColor: m.vien, background: m.nenNhap, color: m.chu }}
       />
@@ -316,8 +303,8 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
         onClick={gui}
         disabled={khoa || !nhap.trim()}
         aria-label={noi('Gửi câu hỏi cho CuongMini', 'Send to CuongMini')}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-text-primary disabled:opacity-35"
-        style={{ background: robot ? 'rgba(34,211,238,0.2)' : 'var(--accent-color, #8b5cf6)', color: robot ? '#22d3ee' : '#fff' }}
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl disabled:opacity-35"
+        style={{ background: '#6d4ae0', color: '#fff' }}
       >
         {cauNayDangHoi ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
       </button>
@@ -326,7 +313,7 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
 
   const dau = (
     <div className="flex items-center gap-2.5">
-      <RobotAI size={robot ? 30 : 34} dangNghi={cauNayDangHoi} />
+      <CuongMiniRobot size={robot ? 44 : 40} mood={!cauNayDangHoi ? 'thuong' : luot[luot.length - 1]?.role === 'assistant' && luot[luot.length - 1].content ? 'noi' : 'nghi'} />
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-bold" style={{ color: m.chu }}>CuongMini · {noi('Câu', 'Question')} {cau.soThuTu}{dsCau.length > 1 ? `/${dsCau.length}` : ''}</p>
         <p className="truncate text-[11px]" style={{ color: m.chuMo }}>
@@ -346,12 +333,12 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
   if (robot) {
     return (
       <>
-        <div className="border-b px-4 py-2.5" style={{ borderColor: m.vien, background: 'rgba(34,211,238,0.05)' }}>{dau}</div>
+        <div className="border-b px-4 py-2.5" style={{ borderColor: m.vien }}>{dau}</div>
         <div ref={khungTroRef} className="flex-1 overflow-y-auto overflow-x-hidden px-4 py-3">
-          <ChonCau dsCau={dsCau} idx={idx} onChon={onChonCau} khoa={khoa} toi />
+          <ChonCau dsCau={dsCau} idx={idx} onChon={onChonCau} khoa={khoa} />
           {than}
         </div>
-        {oNhap && <div className="border-t px-3 py-2.5" style={{ borderColor: m.vien, background: 'rgba(13,17,23,0.7)' }}>{oNhap}</div>}
+        {oNhap && <div className="border-t px-3 py-2.5" style={{ borderColor: m.vien }}>{oNhap}</div>}
       </>
     );
   }
@@ -365,7 +352,7 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
     >
       <div className="border-b px-3.5 py-2.5" style={{ borderColor: 'var(--border-color)' }}>{dau}</div>
       <div className="p-3.5">
-        <ChonCau dsCau={dsCau} idx={idx} onChon={onChonCau} khoa={khoa} toi={false} />
+        <ChonCau dsCau={dsCau} idx={idx} onChon={onChonCau} khoa={khoa} />
         {than}
         {oNhap && <div className="mt-3">{oNhap}</div>}
       </div>

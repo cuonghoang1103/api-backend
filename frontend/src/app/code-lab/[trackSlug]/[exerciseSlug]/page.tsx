@@ -28,7 +28,7 @@ import Link from 'next/link';
 import { useParams, usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   ArrowLeft, Loader2, CheckCircle2, Save, Play, ChevronLeft, ChevronRight, FileText, KeyRound, Sparkles,
-  GraduationCap, Code2, X, Terminal, Lightbulb, Bug, History, Upload, MonitorPlay, ListChecks, Youtube, Lock, MessageCircle, Square,
+  GraduationCap, Code2, X, Terminal, Lightbulb, Bug, History, Upload, MonitorPlay, ListChecks, Youtube, Lock, Square,
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { codeLabApi } from '@/lib/code-lab-api';
@@ -59,6 +59,7 @@ import {
 import { bienDichReact, dungTrangDom, dungTrangReact } from '@/components/code-lab/cham/chamKhung';
 import { docKieu } from '@/components/code-lab/cham/daNgon.mjs';
 import { TEN_NGON, laTepCua, ngonCuaLuot, tepCuaLuot, filesSauKhiNap, seMatBanNhap } from '@/components/code-lab/luotNop';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 
 /** Đề đa ngôn ngữ (07/12/2026): mọi tệp ở chung `files` (lưu/nộp một lần), editor chỉ hiện tệp của ngôn ngữ đang chọn — `laTepCua` (luotNop.ts). */
 const TEP_KHOI_DAU: Record<Exclude<NgonLam, 'javascript'>, string> = { java: 'Solution.java', python: 'solution.py' };
@@ -603,7 +604,7 @@ export default function ExerciseDetailPage() {
             title="Hỏi CuongMini về đề này — đề, code đang viết và kết quả chạy gần nhất tự đi kèm"
             aria-label="Hỏi CuongMini về đề này"
           >
-            <MessageCircle size={15} aria-hidden /> <span className="hidden md:inline">Hỏi CuongMini</span>
+            <CuongMiniRobot size={22} tinh /> <span className="hidden md:inline">Hỏi CuongMini</span>
           </button>
           {video && (
             <Link href={video} className="cl-navbtn" title="Xem lại đoạn video bài giảng của đề này">

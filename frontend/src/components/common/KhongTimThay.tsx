@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { BookOpen, Compass, House, Search } from 'lucide-react';
+import { BookOpen, House, Search } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useTranslation } from '@/context/LocaleContext';
 import { OPEN_PALETTE_EVENT } from '@/components/layout/nav/navLabels';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 
 const CHU = {
   en: {
@@ -30,10 +31,12 @@ export default function KhongTimThay() {
   return (
     <div className="mx-auto flex min-h-[80vh] max-w-2xl items-center justify-center px-4 pb-16 pt-24">
       <div className="w-full">
-        <p className="text-center font-ct-heading text-ct-display text-ct-text-3" aria-hidden="true">404</p>
+        <div className="flex items-end justify-center gap-3" aria-hidden="true">
+          <CuongMiniRobot size={132} mood="boiRoi" />
+          <p className="pb-3 font-ct-heading text-ct-display text-ct-text-3">404</p>
+        </div>
         <h1 className="sr-only">{tieuDe}</h1>
         <EmptyState
-          icon={<Compass />}
           title={tieuDe}
           description={moTa}
           className="py-6"

@@ -35,6 +35,10 @@ import {
   ArtifactsView, CustomizeView, ProjectView, ProjectsView, RecentsView, SearchDialog,
 } from '@/components/chat/claude/CtcViews';
 import { CuongMiniPanda, CuongMiniWordmark } from '@/components/chat/claude/CuongMiniPanda';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
+import { useChuDeMua, useDomChuDe } from '@/lib/chuDeMua/useChuDeMua';
+import { HetLuot } from '@/components/cuongmini/NoiRieng';
+import { docLoiModel, modelGui, useKhoLuotModel, type LoiModel } from '@/lib/cuongmini/luotModel';
 import { thanTuyChinh, useCtcPrefs } from '@/components/chat/claude/ctcPrefs';
 import { ID_KY_NANG_MAY_CHU, KY_NANG } from '@/components/chat/claude/ctcCatalog';
 import { CodeHome, EffortPicker, RepoPicker, type DoKy, type KhoInfo } from '@/components/chat/claude/CtcCode';
@@ -349,6 +353,10 @@ export default function ChatPage() {
     catch { setSessions(cu); toast.error(L('Không ghim được', 'Could not pin')); }
   }, [setSessions]);
 
+  /** Mùa đông: CuongMini đang chơi tuyết trên mép ô chat (chuDeMua/v2/CuongMiniDong) ⇒ lời chào không vẽ thêm con thứ hai. */
+  const { mua, yen: muaYen } = useDomChuDe(); const { hieuUngDong } = useChuDeMua(); const coConChoi = mua === 'dong' && !muaYen && hieuUngDong;
+  /** Câu bị chặn vì model đã chọn hết lượt hoặc cần tài khoản (docs/cuongmini-luot-model.md). */
+  const [biChan, datBiChan] = useState<{ loi: LoiModel; phien: string; text: string; attach?: CtcAttach } | null>(null);
   /**
    * Gửi một lượt hỏi. TRẢ VỀ câu trả lời đã hoàn tất (chế độ GỌI cần chuỗi đó để đọc lên).
    */
@@ -356,13 +364,14 @@ export default function ChatPage() {
     text: string,
     forceStatic = false,
     attach?: CtcAttach,
-    opts?: { voice?: boolean },
+    opts?: { voice?: boolean; model?: string },
   ): Promise<string> => {
     const images = attach?.images;
     const documents = attach?.documents;
     const documentNames = attach?.documentNames;
     const hasAttach = (images?.length ?? 0) > 0 || (documents?.length ?? 0) > 0;
     if ((!text.trim() && !hasAttach) || useChatStore.getState().isStreaming) return '';
+    datBiChan(null);
 
     let sessionId = useChatStore.getState().currentSessionId;
     let isNewLocalSession = false;
@@ -455,7 +464,7 @@ export default function ChatPage() {
           message: text.trim(),
           sessionId: sessionId || undefined,
           topK: 5,
-          model: useChatModelStore.getState().modelId,
+          ...((): Record<string, unknown> => { const k = useKhoLuotModel.getState(); const chon = useChatModelStore.getState().modelId; return k.co ? { model: opts?.model ?? modelGui(k.luot, true, chon, false), hoiKhiHet: true } : { model: opts?.model ?? chon }; })(),
           history: historyPayload,
           images: anhGui?.length ? anhGui : undefined,
           documents: documents?.length ? documents : undefined,
@@ -471,6 +480,8 @@ export default function ChatPage() {
         let loi = L(`Máy chủ trả lỗi ${res.status}`, `Server error ${res.status}`);
         try {
           const j = await res.json();
+          const lm = docLoiModel(j);
+          if (lm) { datBiChan({ loi: lm, phien: sessionId, text, ...(attach ? { attach } : {}) }); void useKhoLuotModel.getState().nap(true); return ''; }
           loi = j?.error?.message || j?.message || (typeof j?.error === 'string' ? j.error : loi);
         } catch { /* thân không phải JSON */ }
         addMessage(sessionId, { id: tempId + 1, sessionId, role: 'assistant', content: `> ⚠️ **${loi}**`, createdAt: new Date().toISOString() });
@@ -550,7 +561,7 @@ export default function ChatPage() {
               }
               continue;
             }
-            if (data.type === 'done') { if (typeof data.messageId === 'number') resolvedMessageId = data.messageId; continue; }
+            if (data.type === 'done') { useKhoLuotModel.getState().capNhat(data.luot); if (typeof data.messageId === 'number') resolvedMessageId = data.messageId; continue; }
             if (data.type === 'error') {
               const loi = typeof data.error === 'string' ? data.error : L('Không lấy được câu trả lời', 'Could not get an answer');
               if (!assistantContent.trim()) {
@@ -661,6 +672,13 @@ export default function ChatPage() {
       try { await api.post(`/ai/chat/sessions/${sid}/cat`, { tuChiSo: idx }); } catch { /* máy chủ lỗi: lượt mới vẫn gửi được */ }
     }
   }, [setMessages, chiOMay]);
+
+  /** Hết lượt: gửi lại đúng câu đó bằng model còn hỏi được. */
+  const dungTiep = (model: string) => {
+    const c = biChan; if (!c) return; useChatModelStore.getState().setModelId(model);
+    const ds = useChatStore.getState().messages[c.phien] || []; if (ds[ds.length - 1]?.role === 'user') setMessages(c.phien, ds.slice(0, -1));
+    void sendMessage(c.text, false, c.attach, { model });
+  };
 
   const suaTin = useCallback(async (idx: number, text: string) => {
     const sid = useChatStore.getState().currentSessionId;
@@ -931,7 +949,7 @@ export default function ChatPage() {
               {L('Chế độ tiết kiệm · thử lại', 'Saver mode · retry')}
             </button>
           )}
-          <span className="ctc-hide-sm"><QuotaIndicator compact /></span>
+          <QuotaIndicator />
         </header>
 
         {view === 'recents' ? (
@@ -960,7 +978,7 @@ export default function ChatPage() {
         ) : empty ? (
           <div className="ctc-home">
             <div className="ctc-home-hello">
-              <CuongMiniPanda size={58} className="ctc-home-panda" />
+              {!coConChoi && <CuongMiniRobot size={72} className="ctc-home-panda" title="CuongMini" />}
               <h1>{loiChao(L, tenGoi)}</h1>
             </div>
             <div className="ctc-dock-inner">{composer}</div>
@@ -1002,6 +1020,7 @@ export default function ChatPage() {
                     onRegenerate={() => void taoLai(i)}
                   />
                 )))}
+                {biChan && biChan.phien === currentSessionId && !isStreaming && <HetLuot loi={biChan.loi} coTep={!!(biChan.attach?.images?.length || biChan.attach?.documents?.length)} onDungTiep={dungTiep} />}
                 {!isStreaming && !boQuaCatMach && soKyTu >= NGUONG_HOI && currentSessionId && (
                   <div className="ctc-notice" data-tone="warn">
                     <span style={{ flex: 1 }}>{L('Cuộc này đã dài — mỗi câu hỏi đang gửi lại ~', 'This chat is long: every question resends ~')}{Math.round(soKyTu / 1000)}{L('k ký tự. Bắt đầu mạch mới để trả lời nhanh và gọn hơn.', 'k characters. Start a fresh thread for faster, tighter answers.')}</span>
@@ -1042,7 +1061,7 @@ export default function ChatPage() {
             onClose={() => setCallOpen(false)}
             skin="studio"
             brand={<><CuongMiniPanda size={26} /><CuongMiniWordmark size={18} /></>}
-            renderMascot={({ dangNghi }) => <CuongMiniPanda size={112} state={dangNghi ? 'thinking' : 'idle'} title="CuongMini" />}
+            renderMascot={({ dangNghi, dangNoi }) => <CuongMiniRobot size={132} mood={dangNghi ? 'nghi' : dangNoi ? 'noi' : 'nghe'} title="CuongMini" />}
             onAsk={(text) => sendMessage(text, false, undefined, { voice: true })}
           />
         )}

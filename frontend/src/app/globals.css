@@ -6546,7 +6546,6 @@ html.theme-dark .chat-studio {
 @media (min-width: 1024px) {
   html.cm-ben-mo .app-main {
     padding-right: var(--cm-ben, 0px);
-    transition: padding-right 0.2s ease;
   }
 }
 /* Lớp phủ cố định của trang học (vd. StepPanel Roadmap, z 200) khi khung CuongMini đang mở: hạ xuống DƯỚI nền mờ

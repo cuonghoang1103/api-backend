@@ -34,6 +34,8 @@ import KhungSoanGiaSu from '@/components/academy/giaSu/KhungSoanGiaSu';
 import { cauHienThi } from '@/components/academy/giaSu/cauHienThi';
 import { CHU_GIA_SU, useChuGiaSu } from '@/components/academy/giaSu/chuGiaSu';
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
+import ChonModel, { useModelCuongMini } from '@/components/cuongmini/ChonModel';
+import { HetLuot, TuyetKhung } from '@/components/cuongmini/NoiRieng';
 import { useCamXucGiaSu } from '@/components/cuongmini/useCamXucGiaSu';
 import { CAU_TOM_TAT_VIDEO, KHOA_TOM_TAT_VIDEO, doanQuanhGiay } from '@/lib/mucLucVideo';
 import { moc } from '@/lib/mocThoiGian';
@@ -50,6 +52,8 @@ const BIEU_TUONG_GOI_Y: Record<string, string> = { start: '🧭', exercises: '�
 export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHoc; rong: boolean; nutPhai?: ReactNode }) {
   const isAuthed = useAuthStore((s) => s.isAuthenticated);
   const { isPro } = usePro();
+  /* Máy chủ có lượt theo model thì tài khoản thường cũng hỏi được; chưa có thì giữ cổng Pro như cũ. */
+  const { co } = useModelCuongMini(); const hoiDuoc = isPro || co === true;
   const chu = useChuGiaSu();
 
   /*
@@ -68,11 +72,11 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
   const faq = useFaqGiaSu(`/courses/lessons/${bai.lessonId}/ai/asks`, bai.lessonId);
 
   const cuoi = turns[turns.length - 1];
-  const mood = useCamXucGiaSu({ dangHoi: asking, coChu: !!(cuoi?.streaming && cuoi.content), soLoi: g.soLoi });
+  const mood = useCamXucGiaSu({ dangHoi: asking, coChu: !!(cuoi?.streaming && cuoi.content), soLoi: g.soLoi, hetLuot: !!g.biChan });
 
   /* Cuộn xuống theo câu trả lời đang gõ — `auto` chứ không `smooth` (gọi lại mỗi mẩu delta thì cuộn mượt tự huỷ). */
   const cuoiRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { cuoiRef.current?.scrollIntoView({ block: 'end', behavior: 'auto' }); }, [turns]);
+  useEffect(() => { cuoiRef.current?.scrollIntoView({ block: 'end', behavior: 'auto' }); }, [turns, g.biChan]);
 
   const ten = bai.lessonTitle || bai.courseTitle || chu.baiDangHoc;
 
@@ -131,7 +135,7 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
     );
   }
 
-  if (!isAuthed || !isPro) {
+  if (!isAuthed || !hoiDuoc) {
     return (
       <div className="gsb" style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
         {dau}
@@ -286,10 +290,13 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
           onHoiLaiMoi={hoiLaiMoi}
           onHuy={g.huyHoi}
         />
+        {g.biChan && <HetLuot loi={g.biChan.loi} coTep={g.biChan.coAnh} onDungTiep={g.dungTiep} />}
         <div ref={cuoiRef} />
       </div>
 
+      <TuyetKhung lan={asking ? 0 : turns.length} />
       <KhungSoanGiaSu
+        duoi={co ? <ChonModel khoa={asking} /> : undefined}
         question={g.question}
         setQuestion={g.setQuestion}
         asking={asking}

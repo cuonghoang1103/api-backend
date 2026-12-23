@@ -1,0 +1,27 @@
+/* CuongMini chơi tuyết. Mọi chuyển động là transform/opacity trên thẻ HTML; khung đặt theo toạ độ trang nên cuộn cùng ô chat. */
+.goc { position: absolute; left: 0; top: 0; width: 108px; height: 60px; pointer-events: none; }
+.canh { position: absolute; inset: 0; animation: hien 0.45s ease both; }
+@keyframes hien { from { opacity: 0; } }
+.robot { position: absolute; left: 0; bottom: -2px; width: 52px; height: 51px; transform-origin: 26px 48px; transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0.1, 0.4, 1); }
+.lat { display: block; }
+.nguoi { position: absolute; left: 2px; bottom: 0; transition: opacity 0.6s ease; } .nguoi[data-an] { opacity: 0; }
+.nguoi svg, .bang svg, .luoi svg, .vun svg, .bong svg { display: block; }
+.bang { position: absolute; left: 0; bottom: -4px; }
+.luoi { position: absolute; left: 0; bottom: -1px; }
+.bong { position: absolute; left: 48px; top: -6px; animation: roiBong 2.2s cubic-bezier(0.4, 0, 0.7, 1) both; }
+@keyframes roiBong { 0% { opacity: 0; transform: translate(16px, -14px); } 15% { opacity: 1; } 35% { transform: translate(-6px, 0); } 65% { transform: translate(7px, 14px); } 92% { opacity: 1; transform: translate(0, 28px); } 100% { opacity: 0; transform: translate(0, 30px); } }
+.vun { position: absolute; left: 0; bottom: 2px; animation: bung 0.55s ease-out both; }
+@keyframes bung { from { opacity: 1; transform: scale(0.35, 0.5); } to { opacity: 0; transform: scale(1.15, 1); } }
+.hoi i { position: absolute; left: 80px; bottom: 24px; width: 4px; height: 9px; border-radius: 4px; background: rgba(214, 226, 250, 0.85); opacity: 0; animation: hoi 2.8s steps(9) infinite; } .hoi i:nth-child(2) { left: 85px; animation-delay: 1.3s; }
+@keyframes hoi { 0% { opacity: 0; transform: translate(0, 4px); } 30% { opacity: 0.8; } 100% { opacity: 0; transform: translate(4px, -20px); } }
+/* Vùng bấm chỉ ôm robot */
+.nut { position: absolute; left: 26px; bottom: 0; width: 58px; height: 54px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; border-radius: 14px; }
+.nut:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.phu { position: absolute; right: 100%; bottom: 4px; display: flex; gap: 4px; margin-right: 2px; opacity: 0; transition: opacity 0.15s; }
+.goc:hover .phu, .goc:focus-within .phu { opacity: 1; } .goc:hover .phu button, .goc:focus-within .phu button { pointer-events: auto; }
+.phu button { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; cursor: pointer; color: var(--text-secondary); background: var(--bg-card); border: 1px solid var(--border-color); }
+.phu button:hover, .phu button[aria-pressed='true'] { color: var(--accent-color); border-color: var(--accent-color); }
+.phu button:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+@media (hover: none) { .phu button { width: 36px; height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .robot { transition: none; } .hoi i, .bong, .vun { animation: none; opacity: 0; } }
+@media print { .goc { display: none; } }

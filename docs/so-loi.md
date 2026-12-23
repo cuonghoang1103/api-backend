@@ -5,6 +5,27 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — CuongMini — mắt lồi ra và bong bóng "…" treo trên đầu lúc trả lời (ROBOT2412)
+- **Triệu chứng:** đang trả lời thì robot đổi sang mắt tròn to, trên đầu nổi bong bóng ba chấm; mỗi trang một con khác nhau (robot, gấu pixel, gấu trúc, biểu tượng lấp lánh). Chủ web chê xấu.
+- **Nguyên nhân:** ảnh Lottie cũ dùng chung một kiểu "đang gõ" cho cả lúc chờ lẫn lúc viết; các mặt CuongMini do nhiều đợt làm riêng.
+- **Cách sửa:** một bản vẽ duy nhất `components/cuongmini/hinhRobot.tsx`: chờ thì chống cằm, có chữ thì cười và viết vở. `CuongMiniPanda`, `MiniCuong`, `RobotAI` chỉ còn là tên cũ gọi sang con này.
+- **Ảnh hưởng:** khung nổi, khung bài học, /chat, phòng thi, Code Lab, CT Work, 404, trang lỗi, trang mất mạng.
+- **Bài học:** linh vật là một thành phần dùng chung như nút bấm; mặt mới thì thêm `mood`, không vẽ con mới.
+
+### 24/12/2026 — CuongMini — hoạt hình đặt trong svg làm luồng chính bận dù robot đứng yên (ROBOTNHE2412)
+- **Triệu chứng:** Chrome tốn 1,8% luồng chính lúc robot trả lời và 0,4% cả khi không làm gì.
+- **Nguyên nhân:** phần tử bên trong svg, `translate(%)`, và hai hoạt hình chồng trên một phần tử đều bị Chrome kéo về luồng chính.
+- **Cách sửa:** mỗi phần cử động là một thẻ span xếp lớp, chỉ dùng transform và opacity, đơn vị `--cmr-u`; lúc rảnh không có vòng lặp nào. Còn 0,76% và 0,02%. Test `cuongMiniRobot.test.ts` giữ luật này.
+- **Ảnh hưởng:** mọi trang có robot.
+- **Bài học:** "chỉ dùng transform" chưa đủ để nhẹ; phải đo trên Chrome thật.
+
+### 24/12/2026 — CuongMini — bấm vào robot mà khung không mở (ROBOTBAM2412)
+- **Triệu chứng:** bấm đúng vào con robot ở nút nổi, thỉnh thoảng không có gì xảy ra.
+- **Nguyên nhân:** rê chuột tới là robot đổi dáng, lớp svg dưới con trỏ bị thay giữa lúc nhấn và lúc nhả, trình duyệt bỏ luôn cú bấm.
+- **Cách sửa:** `cuongMiniRobot.css`: `.cmr > * { pointer-events: none; }`, cú bấm luôn rơi vào nút.
+- **Ảnh hưởng:** mọi nút có robot bên trong, từ bản 23b196c0c.
+- **Bài học:** hình động nằm trong nút thì không được nhận chuột.
+
 ### 24/12/2026 — Dựng ảnh web — một dòng CSS làm hỏng cả lượt deploy (CSSTHUAN2412)
 - **Triệu chứng:** `next build` ở máy nhà dừng sau 3 phút: `Selector "li[data-thuoc='true'] :is(b, span)…" is not pure`. Web không bị ảnh hưởng vì chưa tráo ảnh.
 - **Nguyên nhân:** `components/phongThi/tuKhoa.module.css:20` có bộ chọn chỉ gồm thẻ và thuộc tính; CSS module bắt buộc có ít nhất một lớp của tệp. tsc, npm test và bản dựng thử bằng esbuild đều không kiểm điều này.

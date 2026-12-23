@@ -138,8 +138,8 @@ RUN node scripts/stamp-sw.mjs
 
 # Build Next.js (standalone output)
 # Kiểm kiểu tách ra chạy SAU (lúc đó đã có .next/types), trong tiến trình riêng: đỉnh RAM là số lớn hơn của hai bước, không phải tổng.
-# Lỗi kiểu vẫn làm hỏng cả lượt dựng ảnh.
-RUN NEXT_KIEU_RIENG=1 npm run build && NODE_OPTIONS=--max-old-space-size=8192 npx tsc --noEmit --incremental false
+# Lỗi kiểu vẫn làm hỏng cả lượt dựng ảnh. tsconfig.anh.json bỏ tệp test (chúng cần content/, scripts/ ngoài gói này), như Next vẫn làm.
+RUN NEXT_KIEU_RIENG=1 npm run build && NODE_OPTIONS=--max-old-space-size=8192 npx tsc --noEmit -p tsconfig.anh.json
 
 # ─── Stage 3: Runner (production container) ───────────────────
 # NOTE: Use node:22-slim (Debian-based) instead of node:22-alpine because

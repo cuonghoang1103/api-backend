@@ -1,0 +1,268 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-10-4-playbook",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-10-4-playbook"
+  },
+  "exercises": [
+    {
+      "title": "Ready to be shared",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "map",
+        "distinct count"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>Your notebook: in line <em>i</em> you needed the part <code>part[i]</code> at <code>customer[i]</code>. Return all parts that were needed at <strong>at least <code>times</code> different customers</strong>, in alphabetical order.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Five times at the same customer is one customer.</li>\n  <li>All names are lower-case letters and hyphens.</li>\n</ul>",
+      "problemHtmlVi": "<p>Sổ tay của bạn: ở dòng <em>i</em>, bạn cần phần <code>part[i]</code> tại <code>customer[i]</code>. Trả về mọi phần đã cần tới ở <strong>ít nhất <code>times</code> khách khác nhau</strong>, theo thứ tự chữ cái.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Năm lần ở cùng một khách thì chỉ là một khách.</li>\n  <li>Mọi tên chỉ gồm chữ thường và dấu gạch nối.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "readyToShare([\"co-trang\",\"books\",\"clinic\",\"co-trang\",\"co-trang\",\"co-trang\"], [\"installer\",\"installer\",\"installer\",\"depot-switch\",\"depot-switch\",\"depot-switch\"], 3)",
+          "output": "[\"installer\"]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "For every part keep a set of customers.|||Với mỗi phần, giữ một tập hợp các khách.",
+        "The size of the set decides, not the number of lines.|||Kích thước của tập hợp mới quyết định, không phải số dòng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns the parts needed at enough different customers, sorted */\nfunction readyToShare(customer, part, times) {\n  // Write your solution here\n  return ['?'];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function readyToShare(customer, part, times) {\n  const seen = new Map();\n  for (let i = 0; i < part.length; i++) {\n    if (!seen.has(part[i])) seen.set(part[i], new Set());\n    seen.get(part[i]).add(customer[i]);\n  }\n  return [...seen.keys()].filter((p) => seen.get(p).size >= times).sort();\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>One customer is a story, two are a coincidence. With three different ones you know which places have to be settings.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Một khách là một câu chuyện, hai khách là tình cờ. Có ba khách khác nhau thì bạn mới biết chỗ nào phải thành tuỳ chọn.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: readyToShare([\"co-trang\",\"books\",\"clinic\",\"co-trang\",\"co-trang\",\"co-trang\"], [\"installe...",
+              "vi": "Ca 1"
+            },
+            "goi": "readyToShare([\"co-trang\",\"books\",\"clinic\",\"co-trang\",\"co-trang\",\"co-trang\"], [\"installer\",\"installer\",\"installer\",\"depot-switch\",\"depot-switch\",\"depot-switch\"], 3)",
+            "mongDoi": [
+              "installer"
+            ],
+            "du": {
+              "args": [
+                [
+                  "co-trang",
+                  "books",
+                  "clinic",
+                  "co-trang",
+                  "co-trang",
+                  "co-trang"
+                ],
+                [
+                  "installer",
+                  "installer",
+                  "installer",
+                  "depot-switch",
+                  "depot-switch",
+                  "depot-switch"
+                ],
+                3
+              ],
+              "mong": [
+                "installer"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: readyToShare([\"a\",\"b\",\"a\",\"b\"], [\"gate\",\"gate\",\"backup\",\"backup\"], 2)",
+              "vi": "Ca 2"
+            },
+            "goi": "readyToShare([\"a\",\"b\",\"a\",\"b\"], [\"gate\",\"gate\",\"backup\",\"backup\"], 2)",
+            "mongDoi": [
+              "backup",
+              "gate"
+            ],
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "a",
+                  "b"
+                ],
+                [
+                  "gate",
+                  "gate",
+                  "backup",
+                  "backup"
+                ],
+                2
+              ],
+              "mong": [
+                "backup",
+                "gate"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: readyToShare([], [], 1)",
+              "vi": "Ca 3"
+            },
+            "goi": "readyToShare([], [], 1)",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [],
+                [],
+                1
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "readyToShare([\"a\",\"a\",\"b\",\"c\"], [\"z\",\"z\",\"z\",\"y\"], 2)",
+            "mongDoi": [
+              "z"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "a",
+                  "b",
+                  "c"
+                ],
+                [
+                  "z",
+                  "z",
+                  "z",
+                  "y"
+                ],
+                2
+              ],
+              "mong": [
+                "z"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "readyToShare([\"a\",\"b\",\"c\"], [\"log\",\"csv\",\"app\"], 1)",
+            "mongDoi": [
+              "app",
+              "csv",
+              "log"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                [
+                  "log",
+                  "csv",
+                  "app"
+                ],
+                1
+              ],
+              "mong": [
+                "app",
+                "csv",
+                "log"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "readyToShare([\"a\",\"b\"], [\"log\",\"log\"], 3)",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "b"
+                ],
+                [
+                  "log",
+                  "log"
+                ],
+                3
+              ],
+              "mong": []
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "readyToShare",
+          "kieu": "(string[] customer, string[] part, int times) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] readyToShare(String[] customer, String[] part, int times) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def readyToShare(self, customer: List[str], part: List[str], times: int) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting lines. The most annoying customer then decides what becomes shared.|||Đếm số dòng. Khi đó khách phiền nhất sẽ quyết định cái gì thành của chung."
+        },
+        {
+          "loi": "Returning the parts in the order of the notebook.|||Trả về theo thứ tự trong sổ tay."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "rule of three",
+          "vi": "luật ba lần"
+        }
+      ]
+    }
+  ]
+}

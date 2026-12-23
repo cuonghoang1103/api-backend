@@ -193,6 +193,20 @@
 - **Ảnh hưởng:** hai bộ slide Python trên nhánh; số slide và thứ tự ở v2 không đổi nên trang đang trỏ v2 không vỡ.
 - **Bài học:** soát slide phải đọc cả mã trong tiêu đề. Trước khi đẩy R2, tra `scripts/so-slide.json` xem đường đó đã có chưa; có rồi thì tăng phiên bản.
 
+### 24/12/2026 — Khoá RAG Chương 9 — xoá rồi mà chữ còn trên đĩa, tệp chép dở làm mất nửa quy định, đổi mô hình làm mất quy định vừa sửa (RAGCH92412)
+- **Triệu chứng:** Bài 9.2 kết luận `VACUUM` là đủ, trong khi chỉ mục và chỗ trống vẫn còn chữ, và phép dò không thấy chữ bị nén. Bài 9.1: tệp mới chép 60% làm mất năm trên mười quy định mà vẫn báo thành công; đổi mô hình theo bài thì quy định sửa trong lúc chuyển bị trống vector. Ca đêm gặp thợ đang làm là bỏ cả đêm. `morning.py` không chạy trông y như ngày yên ổn. Bài 8.1 lộ đáp án của bốn câu trong bài tự chấm ở 8.3.
+- **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (JOBS, MORNING), `s09-van-hanh.mjs`, `s08-do-luong.mjs`: chốt xoá đặt ở mức "hơn một nửa"; phép dò chỉ nhìn tệp của bảng; quy trình hai cột quên lượt lưu xen giữa.
+- **Cách sửa:** thợ không bao giờ xoá, chỉ ca đêm xoá; `VACUUM FULL` và dò cả chỉ mục, nói rõ "không tìm thấy chưa phải là chứng minh"; thêm `change_model.py` (điền sau mỗi lần lưu, `SET NOT NULL` trước khi tráo, đường lùi cũng điền) và `night.py` (đợi thợ, dọn việc đã đọc tốt, để lại dấu đã chạy); bản tin luôn có dòng ngày giờ; phần tự chấm chuyển lên 8.1. Lượt soát thứ hai thấy hai lỗi quay lại qua ca đêm, đã chặn trong mã: `check_model` từ chối chương trình còn ghi bằng mô hình cũ; tệp còn mà thiếu quy định thì `night.py` coi là tệp hỏng, chỉ xoá khi có người cho phép; `runs` ghi tệp không dùng được và số quy định đã xoá, bản tin in cả hai. 25 test, có hạn chờ khoá nên không treo.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** muốn nói "đã xoá" thì phép dò phải từng tìm thấy thứ cần xoá ở mọi chỗ trước khi xoá; quy trình chuyển đổi phải tính cả những gì được ghi trong lúc đang chuyển; chặn một lối xoá thì phải hỏi còn lối nào khác xoá được không.
+
+### 24/12/2026 — Khoá RAG Chương 4 — `sync.py` ghi vector theo vị trí cột, đổi tên cột là vector rơi vào chỗ khác mà không báo (RAGCH42412B)
+- **Triệu chứng:** làm theo Bài 9.1 (thêm cột cho mô hình embedding mới rồi đổi tên), tệp nào lưu sau đó thì quy định của nó biến mất khỏi khâu tìm; không lỗi, chạy lại ban đêm cũng không chữa.
+- **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (SYNC, hàm `save`): `INSERT INTO pieces VALUES (%s, %s, %s, %s)` không ghi tên cột.
+- **Cách sửa:** ghi rõ `(passage_id, part, text, embedding)`; thêm test đổi tên cột ở Lab 4.5 (16 test). Bài 3.6 còn gọi mô hình AI bằng "anh ấy", đã sửa.
+- **Ảnh hưởng:** chỉ người học nào thêm hoặc đổi cột mới gặp; dữ liệu của khoá và các con số không đổi.
+- **Bài học:** INSERT trong mã dạy và mã thật luôn ghi tên cột.
+
 ### 24/12/2026 — Khoá RAG — bài viết để người đọc hiểu là có người thật kiểm, trong khi đều do AI làm (RAGAICHAM2412)
 - **Triệu chứng:** Bài 8.3 ghi "điểm do chúng tôi tự chấm", "vì đã tự đọc"; các bài 0.4, 2.5, 3.6, 4.3, 5.5, 6.5, 7.5, 8.1 kể "người thứ hai", "người soát"; bản đọc trước trong gói tải về ghi "so bằng mắt". Cả hai lượt chấm và mọi lượt soát đều do mô hình AI làm, chưa có người nào đọc 52 câu trả lời.
 - **Nguyên nhân:** `content/courses/rag-vector-search/s00…s08`, `_du-lieu/DOC-TRUOC.md`: mô hình soạn bài viết ngôi "chúng tôi" như một nhóm người.

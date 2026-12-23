@@ -1,5 +1,5 @@
 /**
- * RAG, Embeddings & Vector Search — khoá học CuongThai (Courses, GENERAL). Đang soạn thật từ 23/12/2026 (xong Mục 0, Chương 1 tới 8). KHUNG dựng 25/09/2026 (công khai ngay theo cách
+ * RAG, Embeddings & Vector Search — khoá học CuongThai (Courses, GENERAL). Đang soạn thật từ 23/12/2026 (xong Mục 0, Chương 1 tới 9). KHUNG dựng 25/09/2026 (công khai ngay theo cách
  * làm của 11 khoá khung trước — status PUBLISHED, bài chưa soạn hiện "Đang soạn"), chi tiết soạn sau. Nằm trong lộ trình
  * ở ~/Documents/LO-TRINH-HOC.md. Nối tiếp khoá LLM Apps; dùng PostgreSQL + pgvector, đúng hạ tầng site đang chạy
  * (xem reference_pgvector_tren_prod trong bộ nhớ). Xem _chung/khung.mjs.
@@ -106,6 +106,8 @@ export default {
       ['xoa-du-lieu', 'Deleting and expiring stale content', 'Xoá và loại bỏ nội dung đã cũ', 'Xoá chunk khi tài liệu gốc bị xoá (cascade) · Đánh dấu "hết hạn" cho nội dung theo thời gian (ví dụ tin tức) · Kiểm định kỳ dữ liệu mồ côi (chunk không còn tài liệu gốc)'],
       ['giam-sat', 'Monitoring retrieval quality in production', 'Giám sát chất lượng tìm kiếm ở production', 'Log câu hỏi + đoạn được truy xuất để soát lại sau · Theo dõi độ trễ từng bước (embed, search, rerank, LLM) · Cảnh báo khi tỉ lệ "không tìm thấy nguồn" tăng bất thường'],
       ['chi-phi-quy-mo', 'Cost at scale: embeddings, storage, rerank calls', 'Chi phí khi mở rộng quy mô: embedding, lưu trữ, gọi rerank', 'Chi phí tăng theo số tài liệu và tần suất truy vấn · Cache kết quả cho câu hỏi lặp lại · Giới hạn top-k đưa vào rerank để kiểm soát chi phí'],
+      ['lab', 'Lab: half past six in the morning', 'Lab: sáu rưỡi sáng', 'Bản tin sáng chỉ in việc cần người · Test cho hàng đợi, nhật ký, bộ nhớ đệm'],
+      ['quiz', 'Chapter 9 quiz', 'Kiểm tra Chương 9', '10 câu có giải thích'],
     ]],
     ['Chapter 10 — Capstone: RAG search with citations', 'Chương 10 — Dự án cuối khoá: tìm kiếm RAG có trích nguồn', 'Ráp toàn bộ pipeline trên một tập tài liệu thật.', [
       ['chon-du-lieu', 'Choosing and preparing a real document set', 'Chọn và chuẩn bị một tập tài liệu thật', 'Một bộ tài liệu có cấu trúc rõ (ví dụ tài liệu kỹ thuật hoặc chính sách) · Trích xuất văn bản sạch trước khi chunk · Ước lượng số chunk và chi phí embedding trước khi chạy'],

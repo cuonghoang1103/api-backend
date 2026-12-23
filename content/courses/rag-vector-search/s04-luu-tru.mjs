@@ -212,6 +212,15 @@ def test_one_id_from_two_places_stops_everything(db, store):
     assert texts(db) == {"A-1": "14 days."}
 
 
+def test_vectors_go_to_the_right_name_and_not_to_the_fourth_place(db, store):
+    db.execute("ALTER TABLE pieces RENAME embedding TO previous")
+    db.execute("ALTER TABLE pieces ALTER previous DROP NOT NULL")
+    db.execute("ALTER TABLE pieces ADD embedding vector(384)")
+    sync(db, files(a=[LEAVE]), store)
+    query = "SELECT embedding IS NULL, previous IS NULL FROM pieces"
+    assert db.execute(query).fetchall() == [(False, True)]
+
+
 def test_a_file_may_get_a_new_name(db, store):
     sync(db, files(old=[LEAVE]), store)
     count, problems = sync(db, files(new=[LEAVE]), store)
@@ -769,7 +778,7 @@ for rows, share in ((100, 1.0), (100_000, 0.005), (100_000, 0.5),
 const B5 = bai({
   so: '4.5', slug: 'rag-4-5-lab', ten: ['Lab: load, change, delete, and nothing is lost', 'Lab: nạp, sửa, xoá, và không mất gì'],
   h2: ['Break it on Friday, not on Monday', 'Phá nó vào thứ Sáu, đừng để tới thứ Hai'],
-  moTa: 'Lab: mười lăm test cho chương trình đồng bộ, dùng mô hình giả cho nhanh: đi rồi quay lại, tệp hỏng, thư mục trống, thư mục nhỏ biến mất sau lưng bộ luật lớn, một mã từ hai nguồn, mô hình chết giữa chừng, người đọc xen vào giữa giao dịch, hai lượt chạy cùng lúc; sau đó phá mười sáu chỗ trong mã xem test có bắt.',
+  moTa: 'Lab: mười sáu test cho chương trình đồng bộ, dùng mô hình giả cho nhanh: đi rồi quay lại, tệp hỏng, thư mục trống, thư mục nhỏ biến mất sau lưng bộ luật lớn, một mã từ hai nguồn, mô hình chết giữa chừng, người đọc xen vào giữa giao dịch, hai lượt chạy cùng lúc; sau đó phá mười sáu chỗ trong mã xem test có bắt.',
   lead: ['A synchronisation runs at night, alone. If it makes a mistake, nobody sits beside it. So everything that can happen at night has to happen in a test first, during the day, while you are watching.', 'Chương trình đồng bộ chạy ban đêm, một mình. Nó làm sai thì không ai ngồi cạnh. Vì vậy mọi thứ có thể xảy ra ban đêm phải xảy ra trong test trước, giữa ban ngày, khi bạn đang nhìn.'],
   khoi: [
     h('1. Tests without the model', '1. Test không cần mô hình'),

@@ -36,6 +36,7 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
   'csd201-practice': 'data-structures-and-algorithms',
   'python-practice': 'python',
   'linux-bash-practice': 'linux-bash',
+  'rag-practice': 'rag-vector-search',
 });
 
 /**
@@ -224,6 +225,22 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     10: 'Dữ liệu: numpy, pandas và SQL',
     11: 'Dự án: công cụ dữ liệu bất đồng bộ',
     12: 'Dự án cuối: tự động hoá việc văn phòng',
+  },
+  // RAG & Vector Search (24/12/2026) — số chương theo khoá /courses/rag-vector-search.
+  'rag-practice': {
+    0: 'Vector, bộ câu hỏi và thước đo',
+    1: 'Mô hình embedding',
+    2: 'Cắt đoạn và làm sạch tài liệu',
+    3: 'pgvector: tìm chính xác và index',
+    4: 'Lưu, đồng bộ, lọc',
+    5: 'Tìm theo từ và ghép hai cách',
+    6: 'Ứng viên và giám khảo',
+    7: 'Câu trả lời có bằng chứng',
+    8: 'Đo và chẩn đoán',
+    9: 'Vận hành',
+    10: 'Dự án cuối khoá',
+    11: 'Quyền xem và an toàn',
+    12: 'Khi RAG đơn giản chưa đủ',
   },
   // CSD201 (01/11/2026) — số chương theo khoá data-structures-and-algorithms (content/academy/CSD201.mjs); 9 = Nâng cao,
   // 10 = ⭐ Chuyên sâu, 11 = Luyện PE bằng đề thật (tên module "N.M …" do content/codelab/csd201-practice đặt).

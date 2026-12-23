@@ -1,0 +1,131 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-4-1-schema-vector",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-4-1-schema-vector"
+  },
+  "exercises": [
+    {
+      "title": "Two tables that hang together",
+      "language": "sql",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "foreign key",
+        "ON DELETE CASCADE",
+        "composite key"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "pgvector"
+      ],
+      "problemHtml": "<p>Create the table <code>parts</code> with <code>rule_id</code>, <code>part</code> (number of the piece), <code>text</code> and <code>embedding vector(4)</code>. A piece belongs to exactly one rule and disappears together with it.</p>\n<p><b>Given:</b> table <code>rules (id text primary key, title text, valid_to date)</code> with the rules <code>ST26-2</code> and <code>LTG-2</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Everything is required.</li>\n  <li>The same rule cannot have piece 1 twice; two rules can both have a piece 1.</li>\n  <li>A piece without its rule is refused.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tạo bảng <code>parts</code> gồm <code>rule_id</code>, <code>part</code> (số thứ tự của mẩu), <code>text</code> và <code>embedding vector(4)</code>. Mỗi mẩu thuộc đúng một quy định và biến mất cùng quy định đó.</p>\n<p><b>Có sẵn:</b> bảng <code>rules (id text primary key, title text, valid_to date)</code> với hai quy định <code>ST26-2</code> và <code>LTG-2</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Cột nào cũng bắt buộc.</li>\n  <li>Một quy định không có hai mẩu số 1; hai quy định thì mỗi cái có một mẩu số 1 được.</li>\n  <li>Mẩu mà không có quy định thì bị từ chối.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "rule_id | part\n--------+-----\nST26-2  | 1   ",
+          "explanation": "Expected result of check \"Deleting a rule takes its pieces along\" (row order does not matter).|||Kết quả mong đợi của kiểm \"Xoá quy định thì các mẩu mất theo\" (thứ tự dòng không quan trọng)."
+        }
+      ],
+      "hintsJson": [
+        "The primary key can consist of two columns: <code>PRIMARY KEY (rule_id, part)</code>.|||Khoá chính có thể gồm hai cột: <code>PRIMARY KEY (rule_id, part)</code>.",
+        "What happens to the pieces when a rule is deleted is said after <code>REFERENCES</code>.|||Xoá quy định thì các mẩu ra sao: điều đó ghi ngay sau <code>REFERENCES</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE rules (id text PRIMARY KEY, title text NOT NULL, valid_to date);\nINSERT INTO rules VALUES ('ST26-2', 'Nghỉ phép năm', NULL), ('LTG-2', 'Mức trả làm thêm giờ', NULL);\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "CREATE TABLE parts (\n  rule_id    text NOT NULL REFERENCES rules(id) ON DELETE CASCADE,   -- goes when its rule goes\n  part       int  NOT NULL,\n  text       text NOT NULL,\n  embedding  vector(4) NOT NULL,\n  PRIMARY KEY (rule_id, part)                                        -- both together are unique\n);\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE rules (id text PRIMARY KEY, title text NOT NULL, valid_to date);\nINSERT INTO rules VALUES ('ST26-2', 'Nghỉ phép năm', NULL), ('LTG-2', 'Mức trả làm thêm giờ', NULL);\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Labels such as <code>valid_to</code> stand once, at the rule. The pieces only carry text and vector. Whoever ends a rule changes one row, and no vector can be forgotten.</p>",
+      "solutionExplanationHtmlVi": "<p>Nhãn như <code>valid_to</code> chỉ nằm một chỗ, ở quy định. Mẩu chỉ mang chữ và vector. Ai kết thúc một quy định thì sửa đúng một dòng, và không vector nào bị bỏ quên.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pgvector",
+        "csdl": "CREATE TABLE rules (id text PRIMARY KEY, title text NOT NULL, valid_to date);\nINSERT INTO rules VALUES ('ST26-2', 'Nghỉ phép năm', NULL), ('LTG-2', 'Mức trả làm thêm giờ', NULL);",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "chay-duoc",
+            "moTa": "Two rules, each with a piece 1|||Hai quy định, mỗi cái có mẩu 1",
+            "thu": "INSERT INTO parts VALUES ('ST26-2', 1, 'a', '[1,0,0,0]'), ('LTG-2', 1, 'b', '[0,1,0,0]'), ('LTG-2', 2, 'c', '[0,0,1,0]')"
+          },
+          {
+            "kiem": "sau-lenh",
+            "moTa": "Deleting a rule takes its pieces along|||Xoá quy định thì các mẩu mất theo",
+            "kiemTra": "INSERT INTO parts VALUES ('ST26-2', 1, 'a', '[1,0,0,0]'), ('LTG-2', 1, 'b', '[0,1,0,0]'), ('LTG-2', 2, 'c', '[0,0,1,0]'); DELETE FROM rules WHERE id = 'LTG-2'; SELECT rule_id, part FROM parts",
+            "mongDoi": {
+              "cot": [
+                "rule_id",
+                "part"
+              ],
+              "hang": [
+                [
+                  "ST26-2",
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "bi-chan",
+            "moTa": "The same piece twice|||Hai lần cùng một mẩu",
+            "thu": "INSERT INTO parts VALUES ('ST26-2', 1, 'a', '[1,0,0,0]'), ('ST26-2', 1, 'b', '[1,0,0,0]')",
+            "maLoi": "23505"
+          },
+          {
+            "kiem": "bi-chan",
+            "moTa": "A piece of an unknown rule|||Mẩu của quy định không tồn tại",
+            "thu": "INSERT INTO parts VALUES ('X-9', 1, 'a', '[1,0,0,0]')",
+            "maLoi": "23503",
+            "an": true
+          },
+          {
+            "kiem": "bi-chan",
+            "moTa": "A piece without a vector|||Mẩu không có vector",
+            "thu": "INSERT INTO parts (rule_id, part, text) VALUES ('ST26-2', 1, 'a')",
+            "maLoi": "23502",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "sql-pgvector",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>REFERENCES</code> without <code>ON DELETE CASCADE</code>: deleting is refused, and somebody will write a program that forgets the vectors.|||<code>REFERENCES</code> mà thiếu <code>ON DELETE CASCADE</code>: lệnh xoá bị từ chối, và rồi sẽ có người viết chương trình xoá mà quên vector."
+        },
+        {
+          "loi": "<code>part</code> alone as primary key: there can be only one piece 1 in the whole company.|||Chỉ lấy <code>part</code> làm khoá chính: cả công ty chỉ có được một mẩu số 1."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-6-4-ket-hop-luong",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-6-4-ket-hop-luong"
+  },
+  "exercises": [
+    {
+      "title": "Three outcomes of a judge",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "fallback",
+        "exceptions"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p>Write <code>select(question, rows, judge, k=5)</code>. <code>judge(question, rows)</code> gives the numbers of the useful rows, beginning with 1. Return a tuple <code>(chosen rows, note)</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>The judge answers: these rows in his order, at most <code>k</code>, note <code>\"judged\"</code>. An empty list from him means: nothing helps, result <code>[]</code>.</li>\n  <li>The judge fails with any <code>Exception</code>: the first <code>k</code> rows, note <code>\"search order: \"</code> plus the name of the error, for example <code>search order: TimeoutError</code>.</li>\n  <li>No rows: do not ask him at all, result <code>([], \"nothing found\")</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết <code>select(question, rows, judge, k=5)</code>. <code>judge(question, rows)</code> trả về số thứ tự các dòng có ích, tính từ 1. Trả về một tuple <code>(các dòng được chọn, ghi chú)</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giám khảo trả lời: lấy các dòng đó theo thứ tự của nó, nhiều nhất <code>k</code>, ghi chú <code>\"judged\"</code>. Nó trả danh sách rỗng nghĩa là không dòng nào giúp được, kết quả <code>[]</code>.</li>\n  <li>Giám khảo hỏng với bất kỳ <code>Exception</code> nào: lấy <code>k</code> dòng đầu, ghi chú <code>\"search order: \"</code> cộng tên lỗi, ví dụ <code>search order: TimeoutError</code>.</li>\n  <li>Không có dòng nào: không hỏi nó, kết quả <code>([], \"nothing found\")</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "select(\"?\", [\"a\", \"b\", \"c\"], lambda q, r: [3, 1])",
+          "output": "(['c', 'a'], 'judged')"
+        },
+        {
+          "input": "select(\"?\", [\"a\", \"b\"], lambda q, r: [])",
+          "output": "([], 'judged')"
+        },
+        {
+          "input": "def slow(q, r):\n    raise TimeoutError\nselect(\"?\", list(\"abcdefg\"), slow)",
+          "output": "(['a', 'b', 'c', 'd', 'e'], 'search order: TimeoutError')"
+        }
+      ],
+      "hintsJson": [
+        "An empty list from the judge and an error are two different things. Only the error leads back to the order of the search.|||Danh sách rỗng từ giám khảo và lỗi là hai chuyện khác nhau. Chỉ khi lỗi mới quay về thứ tự của khâu tìm.",
+        "<code>type(e).__name__</code> is the name of the error class.|||<code>type(e).__name__</code> là tên lớp lỗi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def select(question, rows, judge, k=5):\n    return [rows[n - 1] for n in judge(question, rows)][:k], \"judged\"\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def select(question, rows, judge, k=5):\n    if not rows:\n        return [], \"nothing found\"\n    try:\n        chosen = [rows[n - 1] for n in judge(question, rows)]\n    except Exception as e:\n        # better a rough order than no answer, but somebody must see it\n        return rows[:k], f\"search order: {type(e).__name__}\"\n    return chosen[:k], \"judged\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The judge is an improvement, not a condition. If he fails, the assistant becomes a little worse, not silent, and the note makes sure that somebody repairs him.</p>",
+      "solutionExplanationHtmlVi": "<p>Giám khảo là phần làm tốt thêm, không phải điều kiện để chạy. Nó hỏng thì trợ lý kém đi một chút chứ không câm, và ghi chú bảo đảm sẽ có người sửa.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the order of the judge",
+              "vi": "theo thứ tự của giám khảo"
+            },
+            "goi": "select(\"?\", [\"a\", \"b\", \"c\"], lambda q, r: [3, 1])",
+            "mongDoi": "(['c', 'a'], 'judged')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "he says: nothing helps",
+              "vi": "nó nói: không dòng nào"
+            },
+            "goi": "select(\"?\", [\"a\", \"b\"], lambda q, r: [])",
+            "mongDoi": "([], 'judged')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "he does not answer",
+              "vi": "nó không trả lời"
+            },
+            "goi": "select(\"?\", list(\"abcdefg\"), slow)",
+            "truoc": "def slow(q, r):\n    raise TimeoutError",
+            "mongDoi": "(['a', 'b', 'c', 'd', 'e'], 'search order: TimeoutError')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a row that does not exist",
+              "vi": "dòng không có thật"
+            },
+            "goi": "select(\"?\", [\"a\"], lambda q, r: [7])",
+            "mongDoi": "(['a'], 'search order: IndexError')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nobody is asked",
+              "vi": "không hỏi ai"
+            },
+            "goi": "select(\"?\", [], broken)",
+            "truoc": "def broken(q, r):\n    raise AssertionError(\"must not be called\")",
+            "mongDoi": "([], 'nothing found')",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "at most k",
+              "vi": "nhiều nhất k"
+            },
+            "goi": "select(\"?\", list(\"abc\"), lambda q, r: [1, 2, 3], k=2)",
+            "mongDoi": "(['a', 'b'], 'judged')",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>if not chosen: return rows[:k]</code>: the judge has said that nothing helps, and the model gets five useless passages all the same.|||<code>if not chosen: return rows[:k]</code>: giám khảo đã nói không đoạn nào giúp được, vậy mà mô hình vẫn nhận năm đoạn vô ích."
+        },
+        {
+          "loi": "Swallowing the error without a note: the judge has been dead for three weeks, and nobody knows.|||Nuốt lỗi mà không ghi chú: giám khảo chết ba tuần rồi mà không ai biết."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

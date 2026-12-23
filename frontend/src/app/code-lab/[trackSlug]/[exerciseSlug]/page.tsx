@@ -872,6 +872,14 @@ export default function ExerciseDetailPage() {
             </details>
           )}
 
+          {loai === 'sql-pgvector' && (
+            <details className="cl-note-sql">
+              <summary>🐘 <b>Chạy trên PostgreSQL 18 + pgvector (WASM) trong trình duyệt</b></summary>
+              <p className="mt-1">PostgreSQL nguyên bản, đã bật sẵn <code>vector</code> (0.8.1) và <code>unaccent</code>: kiểu <code>vector(n)</code>, các toán tử <code>&lt;=&gt;</code> <code>&lt;#&gt;</code> <code>&lt;-&gt;</code>, index HNSW và IVFFlat. Khoá học dùng bản 1.0; mọi đề ở đây chạy giống nhau trên cả hai bản. Mỗi kiểm chạy trên CSDL mẫu sạch rồi huỷ. Lần chạy đầu tải ~5 MB.</p>
+              <p className="mt-1 opacity-80">Native PostgreSQL 18 (WASM) with <code>vector</code> 0.8.1 and <code>unaccent</code> switched on. The course uses 1.0; every task here behaves the same on both. Each check runs on a fresh sample database and is rolled back.</p>
+            </details>
+          )}
+
           {loai === 'mutation' && (
             <details className="cl-note-sql">
               <summary>🧬 <b>Bài viết TEST — chấm bằng đột biến (mutation testing)</b> · Vitest thu gọn chạy ngay trong trình duyệt</summary>

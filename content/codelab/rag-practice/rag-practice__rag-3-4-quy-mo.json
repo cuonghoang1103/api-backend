@@ -1,0 +1,163 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-3-4-quy-mo",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-3-4-quy-mo"
+  },
+  "exercises": [
+    {
+      "title": "halfvec next to vector",
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "halfvec",
+        "generated column",
+        "pg_column_size"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "pgvector"
+      ],
+      "problemHtml": "<p><code>halfvec</code> stores each number in 2 bytes instead of 4. Add a column <code>small</code> of type <code>halfvec(4)</code> to <code>pieces</code> that PostgreSQL always fills <strong>by itself</strong> from <code>embedding</code>. Then show <code>passage_id</code>, <code>part</code>, the bytes of both columns (<code>bytes_vector</code>, <code>bytes_half</code>) for the rule <code>LTG-2</code>, ordered by <code>part</code>.</p>\n<p><b>Sample database <code>saomai.sql</code></b>: nine invented rules of the company Sao Mai in ten pieces. The vectors have only four numbers and were made up by hand, so that you can follow them.</p>\n<pre>passages  id · title · source · valid_from · valid_to (NULL: open end) · access ('moi-nguoi' | 'nhan-su')\npieces    passage_id → passages.id · part · text · embedding vector(4)</pre>\n<h4>Requirements</h4>\n<ul>\n  <li><code>small</code> is a stored generated column.</li>\n  <li><code>pg_column_size(x)</code> gives the bytes of a value.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>halfvec</code> lưu mỗi con số trong 2 byte thay vì 4. Thêm vào <code>pieces</code> cột <code>small</code> kiểu <code>halfvec(4)</code> mà PostgreSQL <strong>tự</strong> điền từ <code>embedding</code>. Rồi in ra <code>passage_id</code>, <code>part</code>, số byte của hai cột (<code>bytes_vector</code>, <code>bytes_half</code>) cho quy định <code>LTG-2</code>, xếp theo <code>part</code>.</p>\n<p><b>CSDL mẫu <code>saomai.sql</code></b>: chín quy định bịa của công ty Sao Mai, cắt thành mười mẩu. Vector chỉ có bốn con số và do người soạn đặt tay, để bạn dò được bằng mắt.</p>\n<pre>passages  id · title · source · valid_from · valid_to (NULL: open end) · access ('moi-nguoi' | 'nhan-su')\npieces    passage_id → passages.id · part · text · embedding vector(4)</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>small</code> là cột sinh, có lưu sẵn.</li>\n  <li><code>pg_column_size(x)</code> cho biết số byte của một giá trị.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "passage_id | part | bytes_vector | bytes_half\n-----------+------+--------------+-----------\nLTG-2      | 1    | 21           | 13        \nLTG-2      | 2    | 21           | 13        ",
+          "explanation": "Expected result of check \"Bytes of both columns\" (row order matters).|||Kết quả mong đợi của kiểm \"Số byte của hai cột\" (đúng thứ tự dòng)."
+        }
+      ],
+      "hintsJson": [
+        "<code>embedding::halfvec(4)</code> converts one value.|||<code>embedding::halfvec(4)</code> đổi một giá trị.",
+        "<code>GENERATED ALWAYS AS (…) STORED</code>, as with the column of words in Lesson 5.2.|||<code>GENERATED ALWAYS AS (…) STORED</code>, như cột từ ở Bài 5.2."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE passages (\n  id          text PRIMARY KEY,\n  title       text NOT NULL,\n  source      text NOT NULL,\n  valid_from  date NOT NULL,\n  valid_to    date,                       -- NULL: open end\n  access      text NOT NULL DEFAULT 'moi-nguoi'\n);\nCREATE TABLE pieces (\n  passage_id  text NOT NULL REFERENCES passages(id) ON DELETE CASCADE,\n  part        int  NOT NULL,\n  text        text NOT NULL,\n  embedding   vector(4) NOT NULL,         -- made up by hand: leave, money, time, danger\n  PRIMARY KEY (passage_id, part)\n);\nINSERT INTO passages VALUES\n  ('ST24-2',   'Nghỉ phép năm',         'Sổ tay 2024',      '2024-01-01', '2025-12-31', 'moi-nguoi'),\n  ('ST26-2',   'Nghỉ phép năm',         'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('ST26-3',   'Nghỉ kết hôn',          'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('BLLD-115', 'Nghỉ việc riêng',       'Bộ luật Lao động', '2021-01-01', NULL,         'moi-nguoi'),\n  ('PC26-1',   'Phụ cấp ăn ca',         'Phụ cấp 2026',     '2026-01-01', '2026-12-31', 'moi-nguoi'),\n  ('BL26-1',   'Khung lương tài xế',    'Bảng lương 2026',  '2026-01-01', '2026-12-31', 'nhan-su'),\n  ('LTG-2',    'Mức trả làm thêm giờ',  'Làm thêm giờ',     '2025-07-01', NULL,         'moi-nguoi'),\n  ('COD-3',    'Thiếu tiền thu hộ',     'Tiền thu hộ',      '2025-03-01', NULL,         'moi-nguoi'),\n  ('GH-1',     'Đụng xe khi giao hàng', 'Giao hàng',        '2025-03-01', NULL,         'moi-nguoi');\nINSERT INTO pieces VALUES\n  ('ST24-2',   1, 'Mỗi năm được nghỉ phép 12 ngày làm việc.',            '[0.95,0.08,0.10,0]'),\n  ('ST26-2',   1, 'Mỗi năm được nghỉ phép 14 ngày làm việc.',            '[0.94,0.10,0.12,0]'),\n  ('ST26-3',   1, 'Kết hôn được nghỉ 5 ngày, hưởng nguyên lương.',       '[0.80,0.35,0,0]'),\n  ('BLLD-115', 1, 'Kết hôn: nghỉ 03 ngày. Con kết hôn: nghỉ 01 ngày.',   '[0.90,0.20,0.02,0]'),\n  ('PC26-1',   1, 'Ăn ca 35.000 đồng cho mỗi ngày làm việc.',            '[0.05,0.90,0.20,0]'),\n  ('BL26-1',   1, 'Bậc 1 từ 7.500.000 đồng, bậc 2 từ 9.000.000 đồng.',   '[0.02,0.99,0.05,0]'),\n  ('LTG-2',    1, 'Làm thêm ngày thường được trả 150%.',                 '[0.05,0.70,0.60,0]'),\n  ('LTG-2',    2, 'Làm thêm ban đêm được cộng 30% và thêm 20%.',         '[0.05,0.60,0.75,0]'),\n  ('COD-3',    1, 'Thiếu tiền thu hộ thì báo tổ trưởng trong ngày.',     '[0,0.60,0.10,0.50]'),\n  ('GH-1',     1, 'Dừng xe, giữ an toàn, gọi 113 rồi báo tổ trưởng.',    '[0,0.05,0.20,0.95]');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "ALTER TABLE pieces\n  ADD COLUMN small halfvec(4) GENERATED ALWAYS AS (embedding::halfvec(4)) STORED;\n\nSELECT passage_id, part,\n       pg_column_size(embedding) AS bytes_vector,      -- 8 bytes of head + 4 for each number\n       pg_column_size(small)     AS bytes_half         -- 8 bytes of head + 2 for each number\nFROM pieces\nWHERE passage_id = 'LTG-2'\nORDER BY part;\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE passages (\n  id          text PRIMARY KEY,\n  title       text NOT NULL,\n  source      text NOT NULL,\n  valid_from  date NOT NULL,\n  valid_to    date,                       -- NULL: open end\n  access      text NOT NULL DEFAULT 'moi-nguoi'\n);\nCREATE TABLE pieces (\n  passage_id  text NOT NULL REFERENCES passages(id) ON DELETE CASCADE,\n  part        int  NOT NULL,\n  text        text NOT NULL,\n  embedding   vector(4) NOT NULL,         -- made up by hand: leave, money, time, danger\n  PRIMARY KEY (passage_id, part)\n);\nINSERT INTO passages VALUES\n  ('ST24-2',   'Nghỉ phép năm',         'Sổ tay 2024',      '2024-01-01', '2025-12-31', 'moi-nguoi'),\n  ('ST26-2',   'Nghỉ phép năm',         'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('ST26-3',   'Nghỉ kết hôn',          'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('BLLD-115', 'Nghỉ việc riêng',       'Bộ luật Lao động', '2021-01-01', NULL,         'moi-nguoi'),\n  ('PC26-1',   'Phụ cấp ăn ca',         'Phụ cấp 2026',     '2026-01-01', '2026-12-31', 'moi-nguoi'),\n  ('BL26-1',   'Khung lương tài xế',    'Bảng lương 2026',  '2026-01-01', '2026-12-31', 'nhan-su'),\n  ('LTG-2',    'Mức trả làm thêm giờ',  'Làm thêm giờ',     '2025-07-01', NULL,         'moi-nguoi'),\n  ('COD-3',    'Thiếu tiền thu hộ',     'Tiền thu hộ',      '2025-03-01', NULL,         'moi-nguoi'),\n  ('GH-1',     'Đụng xe khi giao hàng', 'Giao hàng',        '2025-03-01', NULL,         'moi-nguoi');\nINSERT INTO pieces VALUES\n  ('ST24-2',   1, 'Mỗi năm được nghỉ phép 12 ngày làm việc.',            '[0.95,0.08,0.10,0]'),\n  ('ST26-2',   1, 'Mỗi năm được nghỉ phép 14 ngày làm việc.',            '[0.94,0.10,0.12,0]'),\n  ('ST26-3',   1, 'Kết hôn được nghỉ 5 ngày, hưởng nguyên lương.',       '[0.80,0.35,0,0]'),\n  ('BLLD-115', 1, 'Kết hôn: nghỉ 03 ngày. Con kết hôn: nghỉ 01 ngày.',   '[0.90,0.20,0.02,0]'),\n  ('PC26-1',   1, 'Ăn ca 35.000 đồng cho mỗi ngày làm việc.',            '[0.05,0.90,0.20,0]'),\n  ('BL26-1',   1, 'Bậc 1 từ 7.500.000 đồng, bậc 2 từ 9.000.000 đồng.',   '[0.02,0.99,0.05,0]'),\n  ('LTG-2',    1, 'Làm thêm ngày thường được trả 150%.',                 '[0.05,0.70,0.60,0]'),\n  ('LTG-2',    2, 'Làm thêm ban đêm được cộng 30% và thêm 20%.',         '[0.05,0.60,0.75,0]'),\n  ('COD-3',    1, 'Thiếu tiền thu hộ thì báo tổ trưởng trong ngày.',     '[0,0.60,0.10,0.50]'),\n  ('GH-1',     1, 'Dừng xe, giữ an toàn, gọi 113 rồi báo tổ trưởng.',    '[0,0.05,0.20,0.95]');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Half the numbers after the decimal point are enough to say who stands near. In the course it changed almost no result. Usually one keeps <code>vector</code> in the table and builds only the <strong>index</strong> on <code>halfvec</code>; the generated column shows the same idea in the open.</p>",
+      "solutionExplanationHtmlVi": "<p>Bớt một nửa độ chính xác vẫn đủ để nói ai đứng gần. Trong khoá, việc này gần như không đổi kết quả nào. Thường người ta giữ <code>vector</code> trong bảng và chỉ dựng <strong>index</strong> trên <code>halfvec</code>; cột sinh ở đây cho thấy rõ cùng ý đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pgvector",
+        "csdl": "CREATE TABLE passages (\n  id          text PRIMARY KEY,\n  title       text NOT NULL,\n  source      text NOT NULL,\n  valid_from  date NOT NULL,\n  valid_to    date,                       -- NULL: open end\n  access      text NOT NULL DEFAULT 'moi-nguoi'\n);\nCREATE TABLE pieces (\n  passage_id  text NOT NULL REFERENCES passages(id) ON DELETE CASCADE,\n  part        int  NOT NULL,\n  text        text NOT NULL,\n  embedding   vector(4) NOT NULL,         -- made up by hand: leave, money, time, danger\n  PRIMARY KEY (passage_id, part)\n);\nINSERT INTO passages VALUES\n  ('ST24-2',   'Nghỉ phép năm',         'Sổ tay 2024',      '2024-01-01', '2025-12-31', 'moi-nguoi'),\n  ('ST26-2',   'Nghỉ phép năm',         'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('ST26-3',   'Nghỉ kết hôn',          'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('BLLD-115', 'Nghỉ việc riêng',       'Bộ luật Lao động', '2021-01-01', NULL,         'moi-nguoi'),\n  ('PC26-1',   'Phụ cấp ăn ca',         'Phụ cấp 2026',     '2026-01-01', '2026-12-31', 'moi-nguoi'),\n  ('BL26-1',   'Khung lương tài xế',    'Bảng lương 2026',  '2026-01-01', '2026-12-31', 'nhan-su'),\n  ('LTG-2',    'Mức trả làm thêm giờ',  'Làm thêm giờ',     '2025-07-01', NULL,         'moi-nguoi'),\n  ('COD-3',    'Thiếu tiền thu hộ',     'Tiền thu hộ',      '2025-03-01', NULL,         'moi-nguoi'),\n  ('GH-1',     'Đụng xe khi giao hàng', 'Giao hàng',        '2025-03-01', NULL,         'moi-nguoi');\nINSERT INTO pieces VALUES\n  ('ST24-2',   1, 'Mỗi năm được nghỉ phép 12 ngày làm việc.',            '[0.95,0.08,0.10,0]'),\n  ('ST26-2',   1, 'Mỗi năm được nghỉ phép 14 ngày làm việc.',            '[0.94,0.10,0.12,0]'),\n  ('ST26-3',   1, 'Kết hôn được nghỉ 5 ngày, hưởng nguyên lương.',       '[0.80,0.35,0,0]'),\n  ('BLLD-115', 1, 'Kết hôn: nghỉ 03 ngày. Con kết hôn: nghỉ 01 ngày.',   '[0.90,0.20,0.02,0]'),\n  ('PC26-1',   1, 'Ăn ca 35.000 đồng cho mỗi ngày làm việc.',            '[0.05,0.90,0.20,0]'),\n  ('BL26-1',   1, 'Bậc 1 từ 7.500.000 đồng, bậc 2 từ 9.000.000 đồng.',   '[0.02,0.99,0.05,0]'),\n  ('LTG-2',    1, 'Làm thêm ngày thường được trả 150%.',                 '[0.05,0.70,0.60,0]'),\n  ('LTG-2',    2, 'Làm thêm ban đêm được cộng 30% và thêm 20%.',         '[0.05,0.60,0.75,0]'),\n  ('COD-3',    1, 'Thiếu tiền thu hộ thì báo tổ trưởng trong ngày.',     '[0,0.60,0.10,0.50]'),\n  ('GH-1',     1, 'Dừng xe, giữ an toàn, gọi 113 rồi báo tổ trưởng.',    '[0,0.05,0.20,0.95]');",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "Bytes of both columns|||Số byte của hai cột",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "passage_id",
+                "part",
+                "bytes_vector",
+                "bytes_half"
+              ],
+              "hang": [
+                [
+                  "LTG-2",
+                  1,
+                  21,
+                  13
+                ],
+                [
+                  "LTG-2",
+                  2,
+                  21,
+                  13
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "sau-lenh",
+            "moTa": "New rows are filled as well|||Dòng mới cũng được điền",
+            "kiemTra": "INSERT INTO pieces (passage_id, part, text, embedding) VALUES ('GH-1', 2, 'x', '[0.5,0.25,0,1]'); SELECT small::text AS small FROM pieces WHERE passage_id = 'GH-1' AND part = 2",
+            "mongDoi": {
+              "cot": [
+                "small"
+              ],
+              "hang": [
+                [
+                  "[0.5,0.25,0,1]"
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "sau-lenh",
+            "moTa": "And changed ones|||Dòng bị sửa cũng vậy",
+            "kiemTra": "UPDATE pieces SET embedding = '[1,1,1,1]' WHERE passage_id = 'COD-3'; SELECT small::text AS small FROM pieces WHERE passage_id = 'COD-3'",
+            "an": true,
+            "mongDoi": {
+              "cot": [
+                "small"
+              ],
+              "hang": [
+                [
+                  "[1,1,1,1]"
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "sau-lenh",
+            "moTa": "The nearest piece is the same with half the bytes|||Nửa số byte vẫn ra mẩu gần nhất đó",
+            "kiemTra": "SELECT passage_id FROM pieces ORDER BY small <=> '[0.8,0.4,0,0]' LIMIT 1",
+            "an": true,
+            "mongDoi": {
+              "cot": [
+                "passage_id"
+              ],
+              "hang": [
+                [
+                  "ST26-3"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pgvector",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Filling the column once with <code>UPDATE</code>: tomorrow’s rules have an empty <code>small</code>, and the search does not find them.|||Điền cột một lần bằng <code>UPDATE</code>: quy định ngày mai có <code>small</code> trống, và khâu tìm không thấy nó."
+        },
+        {
+          "loi": "Expecting exactly half: every value carries 8 bytes of head. With 384 numbers that no longer matters (1,544 and 776).|||Chờ đúng một nửa: mỗi giá trị còn mang 8 byte phần đầu. Với 384 con số thì chuyện đó không đáng kể nữa (1.544 và 776)."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-0-1-embedding-la-gi",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-0-1-embedding-la-gi"
+  },
+  "exercises": [
+    {
+      "title": "Who stands nearest?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "vector",
+        "distance",
+        "sorting"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p>On a map of meanings each sentence is a point. Write <code>nearest(q, points, k)</code>: <code>points</code> is a dict of name and coordinates, <code>q</code> are the coordinates of the question. Give the <code>k</code> names that stand nearest, the nearest first.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Straight-line distance; the points may have 2 or 384 coordinates.</li>\n  <li>Equally far: by name.</li>\n  <li>Fewer than <code>k</code> points: give all of them.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trên bản đồ nghĩa, mỗi câu là một điểm. Viết <code>nearest(q, points, k)</code>: <code>points</code> là dict gồm tên và toạ độ, <code>q</code> là toạ độ của câu hỏi. Trả về <code>k</code> tên đứng gần nhất, gần nhất đứng trước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Khoảng cách theo đường thẳng; điểm có thể có 2 hay 384 toạ độ.</li>\n  <li>Xa bằng nhau thì xếp theo tên.</li>\n  <li>Ít hơn <code>k</code> điểm thì trả về hết.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "nearest((0, 0), {\"wedding\": (1, 0), \"wages\": (5, 5), \"holiday\": (1, 1)}, 2)",
+          "output": "['wedding', 'holiday']"
+        },
+        {
+          "input": "nearest((0, 0), {\"b\": (0, 2), \"a\": (2, 0), \"c\": (0, 1)}, 3)",
+          "output": "['c', 'a', 'b']"
+        },
+        {
+          "input": "nearest((1, 2, 3, 4), {\"x\": (1, 2, 3, 5), \"y\": (1, 2, 3, 4)}, 1)",
+          "output": "['y']"
+        }
+      ],
+      "hintsJson": [
+        "<code>math.dist(p, q)</code> works with any number of coordinates.|||<code>math.dist(p, q)</code> dùng được với bao nhiêu toạ độ cũng được.",
+        "Sort pairs of distance and name, and take the names of the first <code>k</code>.|||Xếp các cặp khoảng cách và tên, rồi lấy tên của <code>k</code> cặp đầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def nearest(q, points, k):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from math import dist\n\n\ndef nearest(q, points, k):\n    # a pair (distance, name): equal distances are then sorted by name by themselves\n    order = sorted((dist(q, place), name) for name, place in points.items())\n    return [name for _, name in order[:k]]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>This is the whole search in one function: measure to all, sort, take the first ones. With 300 rules and 384 numbers each a computer needs less than a millisecond for it; an index is only a way to look at fewer points.</p>",
+      "solutionExplanationHtmlVi": "<p>Cả khâu tìm nằm gọn trong một hàm: đo tới mọi điểm, xếp, lấy mấy cái đầu. Với 300 quy định, mỗi cái 384 con số, máy tính làm chưa tới một mili giây; index chỉ là cách để nhìn ít điểm hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two of three",
+              "vi": "hai trong ba"
+            },
+            "goi": "nearest((0, 0), {\"wedding\": (1, 0), \"wages\": (5, 5), \"holiday\": (1, 1)}, 2)",
+            "mongDoi": "['wedding', 'holiday']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "equally far: by name",
+              "vi": "xa bằng nhau: theo tên"
+            },
+            "goi": "nearest((0, 0), {\"b\": (0, 2), \"a\": (2, 0), \"c\": (0, 1)}, 3)",
+            "mongDoi": "['c', 'a', 'b']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "four coordinates",
+              "vi": "bốn toạ độ"
+            },
+            "goi": "nearest((1, 2, 3, 4), {\"x\": (1, 2, 3, 5), \"y\": (1, 2, 3, 4)}, 1)",
+            "mongDoi": "['y']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fewer points than k",
+              "vi": "ít điểm hơn k"
+            },
+            "goi": "nearest((0, 0), {\"a\": (3, 3)}, 5)",
+            "an": true,
+            "mongDoi": "['a']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "negative coordinates",
+              "vi": "toạ độ âm"
+            },
+            "goi": "nearest((0, 0), {\"far\": (-9, 0), \"near\": (4, 0)}, 1)",
+            "mongDoi": "['near']",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding the differences without squares or <code>abs</code>: a point far to the left gets a negative distance and wins.|||Cộng các hiệu mà không bình phương hay lấy <code>abs</code>: điểm ở xa bên trái có khoảng cách âm và thắng."
+        },
+        {
+          "loi": "<code>sorted(points, key=...)</code> with only the distance: equal points stay in the order of the dict.|||<code>sorted(points, key=...)</code> chỉ theo khoảng cách: các điểm bằng nhau giữ thứ tự trong dict."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

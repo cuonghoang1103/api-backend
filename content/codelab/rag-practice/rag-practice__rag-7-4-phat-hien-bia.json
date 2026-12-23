@@ -1,0 +1,153 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-7-4-phat-hien-bia",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-7-4-phat-hien-bia"
+  },
+  "exercises": [
+    {
+      "title": "A check without a second model",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 25,
+      "points": 30,
+      "concepts": [
+        "grounding",
+        "re",
+        "unicodedata"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p>Write <code>problems(text, quote, question, passage)</code>: a list of what is wrong with a sentence of the assistant. The entries are <code>\"quote\"</code> and <code>\"number X\"</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>\"quote\"</code>: the quote does not stand in the passage. Differences in blanks, line breaks, capital letters and Unicode form (NFC, NFD) do not count. Quotes with fewer than 5 letters prove nothing: also <code>\"quote\"</code>.</li>\n  <li><code>\"number X\"</code> for each number of <code>text</code> that stands neither in the passage nor in the question, in the order of <code>text</code>, without doubles.</li>\n  <li>A number is what <code>\\d+(?:[.,]\\d+)*</code> finds; <code>03</code> and <code>3</code> are the same number, <code>1.5</code> and <code>15</code> are not.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết <code>problems(text, quote, question, passage)</code>: danh sách những gì sai ở một câu của trợ lý. Các mục là <code>\"quote\"</code> và <code>\"number X\"</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>\"quote\"</code>: câu trích không nằm trong đoạn. Khác nhau ở dấu cách, xuống dòng, chữ hoa và dạng Unicode (NFC, NFD) thì không tính. Câu trích dưới 5 ký tự chẳng chứng minh gì: cũng là <code>\"quote\"</code>.</li>\n  <li><code>\"number X\"</code> cho mỗi con số trong <code>text</code> mà không có trong đoạn cũng không có trong câu hỏi, theo thứ tự trong <code>text</code>, không lặp.</li>\n  <li>Con số là thứ <code>\\d+(?:[.,]\\d+)*</code> tìm ra; <code>03</code> và <code>3</code> là một, <code>1.5</code> và <code>15</code> thì không.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "problems(\"Bạn được nghỉ 5 ngày.\", \"được nghỉ 5 ngày\", \"Cưới nghỉ mấy ngày?\", \"Kết hôn được nghỉ  5\\nngày, hưởng lương.\")",
+          "output": "[]"
+        },
+        {
+          "input": "problems(\"Bạn được nghỉ 7 ngày.\", \"được nghỉ 7 ngày\", \"?\", \"Kết hôn được nghỉ 5 ngày.\")",
+          "output": "['quote', 'number 7']"
+        },
+        {
+          "input": "problems(\"Làm 12 năm thì được 11 ngày.\", \"cứ 5 năm\", \"Tôi làm 12 năm rồi\", \"Cứ 5 năm thêm 01 ngày.\")",
+          "output": "['number 11']"
+        }
+      ],
+      "hintsJson": [
+        "Send both sides through the same small function before you compare: NFC, small letters, one blank.|||Cho cả hai bên đi qua cùng một hàm nhỏ trước khi so: NFC, chữ thường, một dấu cách.",
+        "Compare <strong>sets of numbers</strong>, not <code>n in passage</code>: “5” also stands in “15”.|||So <strong>tập các con số</strong>, đừng dùng <code>n in passage</code>: “5” cũng nằm trong “15”."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def problems(text, quote, question, passage):\n    return []\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import re\nimport unicodedata\n\nNUMBER = re.compile(r\"\\d+(?:[.,]\\d+)*\")\n\n\ndef plain(text):\n    return \" \".join(unicodedata.normalize(\"NFC\", text).lower().split())\n\n\ndef numbers(text):\n    # 03 and 3 are the same; 0 itself must not disappear\n    return [n.lstrip(\"0\") or \"0\" for n in NUMBER.findall(text)]\n\n\ndef problems(text, quote, question, passage):\n    found = []\n    if len(plain(quote)) < 5 or plain(quote) not in plain(passage):\n        found.append(\"quote\")\n    known = set(numbers(passage) + numbers(question))\n    strange = [n for n in dict.fromkeys(numbers(text)) if n not in known]\n    return found + [f\"number {n}\" for n in strange]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Twenty lines, no second model, no waiting. In the course they found the one wrong sentence among 96. And they are blind: a lost “không” beside a genuine quote passes. So the source stays one tap away.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai mươi dòng, không cần mô hình thứ hai, không phải chờ. Trong khoá, chúng bắt đúng một câu sai giữa 96 câu. Và chúng cũng mù: một chữ “không” bị rơi bên cạnh câu trích thật vẫn lọt. Vì vậy nguồn luôn chỉ cách một cái chạm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a good sentence, other blanks",
+              "vi": "câu tốt, khác dấu cách"
+            },
+            "goi": "problems(\"Bạn được nghỉ 5 ngày.\", \"được nghỉ 5 ngày\", \"Cưới nghỉ mấy ngày?\", \"Kết hôn được nghỉ  5\\nngày, hưởng lương.\")",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "invented quote and number",
+              "vi": "bịa cả câu trích lẫn con số"
+            },
+            "goi": "problems(\"Bạn được nghỉ 7 ngày.\", \"được nghỉ 7 ngày\", \"?\", \"Kết hôn được nghỉ 5 ngày.\")",
+            "mongDoi": "['quote', 'number 7']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a number from the question is allowed",
+              "vi": "số lấy từ câu hỏi thì được"
+            },
+            "goi": "problems(\"Làm 12 năm thì được 11 ngày.\", \"cứ 5 năm\", \"Tôi làm 12 năm rồi\", \"Cứ 5 năm thêm 01 ngày.\")",
+            "mongDoi": "['number 11']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "03 and 3",
+              "vi": "03 và 3"
+            },
+            "goi": "problems(\"Nghỉ 3 ngày.\", \"nghỉ 03 ngày\", \"?\", \"Kết hôn: nghỉ 03 ngày.\")",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a scrap proves nothing",
+              "vi": "một mẩu chữ không chứng minh gì"
+            },
+            "goi": "problems(\"Có.\", \"nghỉ\", \"?\", \"Kết hôn được nghỉ.\")",
+            "mongDoi": "['quote']",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "1.5 is not 15; no doubles",
+              "vi": "1.5 không phải 15; không lặp"
+            },
+            "goi": "problems(\"Trả 15 lần, 15 lần!\", \"trả 1.5 lần\", \"?\", \"Trả 1.5 lần.\")",
+            "mongDoi": "['number 15']",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "capital letters and NFD",
+              "vi": "chữ hoa và dạng NFD"
+            },
+            "goi": "problems(\"Đụng xe thì gọi 113.\", \"GỌI 113 NGAY\", \"?\", unicodedata.normalize(\"NFD\", \"Đụng xe: gọi 113 ngay.\"))",
+            "truoc": "import unicodedata",
+            "mongDoi": "[]",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>str(number) in passage</code>: every small number stands in some larger one.|||<code>str(số) in passage</code>: số nhỏ nào cũng nằm trong một số lớn hơn."
+        },
+        {
+          "loi": "<code>lstrip(\"0\")</code> without <code>or \"0\"</code>: the number 0 becomes an empty text.|||<code>lstrip(\"0\")</code> mà thiếu <code>or \"0\"</code>: số 0 thành chữ rỗng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

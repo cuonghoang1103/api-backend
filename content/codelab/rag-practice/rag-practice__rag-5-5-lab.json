@@ -1,0 +1,144 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-5-5-lab",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-5-5-lab"
+  },
+  "exercises": [
+    {
+      "title": "Learn the accents from the collection",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "Counter",
+        "unicodedata",
+        "counting"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p>Write <code>learn(texts)</code> and <code>restore(question, known)</code>. <code>learn</code> counts which accented syllable stands behind each bare one: after reading rules, <code>duoc</code> is almost always <code>được</code>. <code>restore</code> replaces each syllable of a question by the most frequent one. (The lab in the course also looks at the neighbours; here each syllable stands alone.)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Small letters everywhere; a syllable is what <code>re.findall(r\"\\w+\", text)</code> finds.</li>\n  <li><code>bare(\"Được\")</code> is <code>duoc</code>; <code>đ</code> becomes <code>d</code>.</li>\n  <li>Equally frequent: the first in alphabetical order (<code>min</code>). Unknown syllables stay as they are.</li>\n  <li>A question that already contains an accent comes back unchanged.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết <code>learn(texts)</code> và <code>restore(question, known)</code>. <code>learn</code> đếm xem sau mỗi tiếng không dấu là tiếng có dấu nào: đọc quy định xong thì <code>duoc</code> gần như luôn là <code>được</code>. <code>restore</code> thay từng tiếng của câu hỏi bằng tiếng hay gặp nhất. (Lab trong khoá còn nhìn cả tiếng bên cạnh; ở đây mỗi tiếng đứng một mình.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mọi thứ viết thường; một tiếng là thứ <code>re.findall(r\"\\w+\", text)</code> tìm ra.</li>\n  <li><code>bare(\"Được\")</code> là <code>duoc</code>; <code>đ</code> thành <code>d</code>.</li>\n  <li>Bằng nhau thì lấy tiếng đứng trước theo thứ tự chữ (<code>min</code>). Tiếng lạ thì giữ nguyên.</li>\n  <li>Câu hỏi đã có dấu ở đâu đó thì trả về nguyên vẹn.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "TEXTS = [\"Kết hôn được nghỉ 5 ngày.\", \"Cưới được nghỉ mấy ngày?\", \"Nghỉ phép 14 ngày.\", \"Máy bay\"]\nrestore(\"cuoi duoc nghi may ngay\", learn(TEXTS))",
+          "output": "'cưới được nghỉ máy ngày'"
+        },
+        {
+          "input": "learn([\"nghỉ nghỉ nghĩ\", \"Nghĩ ngợi\"])[\"nghi\"]",
+          "output": "'nghĩ'"
+        },
+        {
+          "input": "restore(\"tiền thu ho\", {\"tien\": \"tiền\", \"ho\": \"hộ\"})",
+          "output": "'tiền thu ho'"
+        }
+      ],
+      "hintsJson": [
+        "<code>learn</code> needs a dict of <code>Counter</code>: bare syllable → how often each accented one.|||<code>learn</code> cần một dict các <code>Counter</code>: tiếng không dấu → mỗi tiếng có dấu gặp bao nhiêu lần.",
+        "<code>re.sub(r\"\\w+\", function, text)</code> replaces words and leaves blanks and question marks alone.|||<code>re.sub(r\"\\w+\", hàm, text)</code> thay từng từ mà không đụng tới dấu cách và dấu hỏi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import unicodedata\n\n\ndef bare(text):\n    text = text.lower().replace(\"đ\", \"d\")\n    parts = unicodedata.normalize(\"NFD\", text)\n    return \"\".join(c for c in parts if not unicodedata.combining(c))\n\n\ndef learn(texts):\n    pass\n\n\ndef restore(question, known):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import re\nimport unicodedata\nfrom collections import Counter\n\n\ndef bare(text):\n    text = text.lower().replace(\"đ\", \"d\")\n    parts = unicodedata.normalize(\"NFD\", text)\n    return \"\".join(c for c in parts if not unicodedata.combining(c))\n\n\ndef learn(texts):\n    counts = {}\n    for text in texts:\n        # NFC first: otherwise the accents are signs of their own and split the words\n        for word in re.findall(r\"\\w+\", unicodedata.normalize(\"NFC\", text).lower()):\n            counts.setdefault(bare(word), Counter())[word] += 1\n    return {b: min(c, key=lambda w: (-c[w], w)) for b, c in counts.items()}\n\n\ndef restore(question, known):\n    if bare(question) != question.lower():\n        return question                       # this person types with accents\n    return re.sub(r\"\\w+\", lambda m: known.get(m[0].lower(), m[0]), question)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Look at the first check: <code>may</code> becomes <code>máy</code>, although <code>mấy</code> was meant. Both occur once, and the program knows nothing about the words around it. Exactly this is what the lab repairs with pairs of neighbours; and it is good enough for a search all the same.</p>",
+      "solutionExplanationHtmlVi": "<p>Nhìn phép kiểm đầu: <code>may</code> thành <code>máy</code>, trong khi người ta muốn nói <code>mấy</code>. Mỗi tiếng gặp một lần, và chương trình không biết gì về chữ xung quanh. Đúng chỗ này lab trong khoá sửa bằng cặp tiếng đứng cạnh nhau; dù vậy, để tìm kiếm thì thế này đã khá dùng được.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a whole question",
+              "vi": "cả một câu"
+            },
+            "goi": "restore(\"cuoi duoc nghi may ngay\", learn(TEXTS))",
+            "truoc": "TEXTS = [\"Kết hôn được nghỉ 5 ngày.\", \"Cưới được nghỉ mấy ngày?\", \"Nghỉ phép 14 ngày.\", \"Máy bay\"]",
+            "mongDoi": "'cưới được nghỉ máy ngày'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a tie: the first in the alphabet",
+              "vi": "bằng nhau: theo thứ tự chữ"
+            },
+            "goi": "learn([\"nghỉ nghỉ nghĩ\", \"Nghĩ ngợi\"])[\"nghi\"]",
+            "mongDoi": "'nghĩ'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one accent is there: leave it",
+              "vi": "đã có một dấu: để yên"
+            },
+            "goi": "restore(\"tiền thu ho\", {\"tien\": \"tiền\", \"ho\": \"hộ\"})",
+            "mongDoi": "'tiền thu ho'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "unknown syllables and signs stay",
+              "vi": "tiếng lạ và dấu câu giữ nguyên"
+            },
+            "goi": "restore(\"Gui xe o dau?\", {\"gui\": \"gửi\", \"dau\": \"đâu\"})",
+            "mongDoi": "'gửi xe o đâu?'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "text in the form NFD",
+              "vi": "chữ ở dạng NFD"
+            },
+            "goi": "learn([unicodedata.normalize(\"NFD\", \"Đụng xe\")])",
+            "truoc": "import unicodedata",
+            "mongDoi": "{'dung': 'đụng', 'xe': 'xe'}",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an empty question",
+              "vi": "câu trống"
+            },
+            "goi": "restore(\"\", {})",
+            "mongDoi": "''",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>question.split()</code>: <code>đâu?</code> with its question mark is not in the dictionary.|||<code>question.split()</code>: <code>đâu?</code> dính dấu hỏi nên không có trong từ điển."
+        },
+        {
+          "loi": "Forgetting NFC: files from a Mac are often in the form NFD, and <code>ệ</code> falls into three signs.|||Quên NFC: tệp chép từ máy Mac hay ở dạng NFD, và <code>ệ</code> vỡ thành ba ký hiệu."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

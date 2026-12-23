@@ -1,0 +1,134 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-3-1-cai-dat-pgvector",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-3-1-cai-dat-pgvector"
+  },
+  "exercises": [
+    {
+      "title": "A table for chunks",
+      "language": "sql",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "vector(n)",
+        "NOT NULL",
+        "CHECK"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "pgvector"
+      ],
+      "problemHtml": "<p>Create the table <code>chunks</code>: <code>id</code> (whole number, primary key), <code>text</code>, <code>embedding</code> with <strong>3</strong> numbers, <code>valid_from</code> and <code>valid_to</code> (dates), <code>access</code> (text). The database shall refuse what could only be a mistake.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>All columns are required, except <code>valid_to</code> (empty: open end).</li>\n  <li>A last day before the first day must be refused.</li>\n  <li>Without a value <code>access</code> becomes <code>nhan-su</code>: whoever forgets the label must not publish a secret.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tạo bảng <code>chunks</code>: <code>id</code> (số nguyên, khoá chính), <code>text</code>, <code>embedding</code> có <strong>3</strong> con số, <code>valid_from</code> và <code>valid_to</code> (ngày), <code>access</code> (chữ). Cơ sở dữ liệu phải từ chối những gì chỉ có thể là nhầm lẫn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mọi cột đều bắt buộc, trừ <code>valid_to</code> (trống: chưa có ngày hết).</li>\n  <li>Ngày hết trước ngày bắt đầu thì phải bị từ chối.</li>\n  <li>Không ghi gì thì <code>access</code> là <code>nhan-su</code>: ai quên nhãn thì cũng không làm lộ bí mật.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "id | access  | open_end\n---+---------+---------\n1  | nhan-su | true    ",
+          "explanation": "Expected result of check \"Without a label the row is closed\" (row order does not matter).|||Kết quả mong đợi của kiểm \"Không ghi nhãn thì dòng đó đóng\" (thứ tự dòng không quan trọng)."
+        }
+      ],
+      "hintsJson": [
+        "The number of coordinates stands in the type: <code>vector(3)</code>.|||Số chiều nằm ngay trong kiểu: <code>vector(3)</code>.",
+        "<code>CHECK (valid_to &gt;= valid_from)</code> lets <code>NULL</code> through, because the comparison is then unknown and not false.|||<code>CHECK (valid_to &gt;= valid_from)</code> cho <code>NULL</code> qua, vì khi đó phép so là “không biết” chứ không phải sai."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "CREATE TABLE chunks (\n  id          int PRIMARY KEY,\n  text        text NOT NULL,\n  embedding   vector(3) NOT NULL,                 -- a vector of another length is refused\n  valid_from  date NOT NULL,\n  valid_to    date CHECK (valid_to >= valid_from),   -- NULL passes a CHECK\n  access      text NOT NULL DEFAULT 'nhan-su'     -- closed unless somebody opens it\n);\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A label that is a real column can be checked by the database; one that stands in the text cannot. The strictest line is the last one: a forgotten label costs an employee an answer, not the company its secret.</p>",
+      "solutionExplanationHtmlVi": "<p>Nhãn là cột thật thì cơ sở dữ liệu kiểm được; nhãn nằm trong chữ thì không. Dòng cuối là dòng chặt nhất: quên nhãn thì một nhân viên mất một câu trả lời, chứ công ty không mất bí mật.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pgvector",
+        "csdl": "",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "chay-duoc",
+            "moTa": "A complete row|||Một dòng đầy đủ",
+            "thu": "INSERT INTO chunks VALUES (1, 'Nghỉ cưới 5 ngày.', '[1,0,0]', '2026-01-01', NULL, 'moi-nguoi')"
+          },
+          {
+            "kiem": "sau-lenh",
+            "moTa": "Without a label the row is closed|||Không ghi nhãn thì dòng đó đóng",
+            "kiemTra": "INSERT INTO chunks (id, text, embedding, valid_from) VALUES (1, 'x', '[1,0,0]', '2026-01-01'); SELECT id, access, valid_to IS NULL AS open_end FROM chunks",
+            "mongDoi": {
+              "cot": [
+                "id",
+                "access",
+                "open_end"
+              ],
+              "hang": [
+                [
+                  1,
+                  "nhan-su",
+                  true
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "bi-chan",
+            "moTa": "Four numbers are refused|||Bốn con số thì bị từ chối",
+            "thu": "INSERT INTO chunks VALUES (2, 'x', '[1,0,0,0]', '2026-01-01', NULL, 'moi-nguoi')"
+          },
+          {
+            "kiem": "bi-chan",
+            "moTa": "No date, no row|||Thiếu ngày thì không vào",
+            "thu": "INSERT INTO chunks (id, text, embedding) VALUES (3, 'x', '[1,0,0]')",
+            "maLoi": "23502"
+          },
+          {
+            "kiem": "bi-chan",
+            "moTa": "Ends before it begins|||Hết trước khi bắt đầu",
+            "thu": "INSERT INTO chunks VALUES (4, 'x', '[1,0,0]', '2026-02-01', '2026-01-31', 'moi-nguoi')",
+            "maLoi": "23514",
+            "an": true
+          },
+          {
+            "kiem": "chay-duoc",
+            "moTa": "Valid for one single day|||Chỉ có hiệu lực một ngày",
+            "thu": "INSERT INTO chunks VALUES (5, 'x', '[1,0,0]', '2026-02-01', '2026-02-01', 'moi-nguoi')",
+            "an": true
+          },
+          {
+            "kiem": "bi-chan",
+            "moTa": "A row without a vector|||Dòng không có vector",
+            "thu": "INSERT INTO chunks VALUES (6, 'x', NULL, '2026-02-01', NULL, 'moi-nguoi')",
+            "maLoi": "23502",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "sql-pgvector",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>vector</code> without a number: the table takes vectors of any length, and the first search with <code>&lt;=&gt;</code> ends with an error.|||<code>vector</code> không ghi số: bảng nhận vector dài ngắn bất kỳ, và lần tìm đầu tiên bằng <code>&lt;=&gt;</code> sẽ báo lỗi."
+        },
+        {
+          "loi": "<code>DEFAULT 'moi-nguoi'</code>: comfortable, until somebody loads the wage list without a label.|||<code>DEFAULT 'moi-nguoi'</code>: tiện, cho tới khi có người nạp bảng lương mà quên ghi nhãn."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

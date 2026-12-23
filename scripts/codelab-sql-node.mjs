@@ -37,35 +37,40 @@ export async function napMayCham() {
 }
 
 /** Thư mục node_modules có @electric-sql/pglite đúng bản ghim (cài nếu thiếu). */
-async function thuMucPglite(phienBan) {
+async function thuMucPglite(phienBan, vec) {
   const ung = [process.env.PGLITE_DIR, GOC, path.join(os.homedir(), '.cache/cuongthai-pglite', phienBan)].filter(Boolean);
   for (const d of ung) {
     const pj = path.join(d, 'node_modules/@electric-sql/pglite/package.json');
-    if (fs.existsSync(pj) && JSON.parse(fs.readFileSync(pj, 'utf8')).version === phienBan) return d;
+    const pv = path.join(d, 'node_modules/@electric-sql/pglite-pgvector/package.json');
+    const dung = (f, v) => fs.existsSync(f) && JSON.parse(fs.readFileSync(f, 'utf8')).version === v;
+    if (dung(pj, phienBan) && dung(pv, vec)) return d;
   }
   const dich = ung[ung.length - 1];
   fs.mkdirSync(dich, { recursive: true });
   if (!fs.existsSync(path.join(dich, 'package.json'))) fs.writeFileSync(path.join(dich, 'package.json'), '{"private":true}\n');
   console.error(`[sql] cài @electric-sql/pglite@${phienBan} vào ${dich} (một lần)…`);
-  execFileSync('npm', ['i', '--prefix', dich, `@electric-sql/pglite@${phienBan}`, '--no-audit', '--no-fund', '--save-exact'], { stdio: 'inherit' });
+  execFileSync('npm', ['i', '--prefix', dich, `@electric-sql/pglite@${phienBan}`, `@electric-sql/pglite-pgvector@${vec}`, '--no-audit', '--no-fund', '--save-exact'], { stdio: 'inherit' });
   return dich;
 }
 
 const _may = new Map();
 /**
  * Máy SQL (một phiên PGlite dùng lại cho mỗi chế độ) — cùng giao diện `chay(kb)` với worker trình duyệt.
- * cheDo: 'sqlserver' (loại 'sql', mặc định) | 'pg' (loại 'sql-pg' — PostgreSQL nguyên bản).
+ * cheDo: 'sqlserver' (loại 'sql', mặc định) | 'pg' (loại 'sql-pg' — PostgreSQL nguyên bản) | 'pgvector' (loại 'sql-pgvector').
  */
 export async function layMaySql(cheDo = 'sqlserver') {
   if (_may.has(cheDo)) return _may.get(cheDo);
   const { runner } = await napMayCham();
-  const d = await thuMucPglite(runner.PGLITE_PHIEN_BAN);
+  const d = await thuMucPglite(runner.PGLITE_PHIEN_BAN, runner.PGVECTOR_PHIEN_BAN);
   const req = createRequire(path.join(d, 'package.json'));
   const goi = (ten) => import(pathToFileURL(req.resolve(ten)).href);
-  const [{ PGlite }, { citext }] = await Promise.all([goi('@electric-sql/pglite'), goi('@electric-sql/pglite/contrib/citext')]);
+  const { PGlite } = await goi('@electric-sql/pglite');
+  let moRong = null;
+  if (cheDo === 'sqlserver') moRong = { citext: (await goi('@electric-sql/pglite/contrib/citext')).citext };
+  if (cheDo === 'pgvector') moRong = { vector: (await goi('@electric-sql/pglite-pgvector')).vector, unaccent: (await goi('@electric-sql/pglite/contrib/unaccent')).unaccent };
   // eslint-disable-next-line no-new-func
   const CL = new Function(`${runner.SQL_RUNNER_SRC}\nreturn __CL_SQL__;`)();
-  const may = await CL.tao(PGlite, citext, cheDo);
+  const may = await CL.tao(PGlite, moRong, cheDo);
   _may.set(cheDo, may);
   return may;
 }
@@ -99,7 +104,7 @@ const CAN_MONG = new Set(['ket-qua', 'sau-lenh']);
 export async function dienMongDoiSql(ex, saiMau = []) {
   const tj = ex.testsJson;
   const loi = [];
-  if (!tj || (tj.loai !== 'sql' && tj.loai !== 'sql-pg')) return loi;
+  if (!tj || !['sql', 'sql-pg', 'sql-pgvector'].includes(tj.loai)) return loi;
   const giai = Object.fromEntries((ex.solutionCodeJson || []).map((b) => [b.name, b.code]));
   const dau = Object.fromEntries((ex.starterCodeJson || []).map((b) => [b.name, b.code]));
   for (const [i, k] of (tj.kiem || []).entries()) {

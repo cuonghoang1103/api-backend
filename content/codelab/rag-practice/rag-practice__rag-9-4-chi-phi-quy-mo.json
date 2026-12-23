@@ -1,0 +1,158 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-9-4-chi-phi-quy-mo",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-9-4-chi-phi-quy-mo"
+  },
+  "exercises": [
+    {
+      "title": "When may an old answer be used again?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "cache key",
+        "rights"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p>Write a class <code>Answers</code> with <code>get(question, role, day)</code>, <code>put(question, role, day, answer)</code> and <code>collection_changed()</code>. An answer may be used again only for the same question, the same role, the same day and the same state of the collection.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>The same question: capital letters, blanks at the ends and several blanks in between do not count. Accents and all other signs do.</li>\n  <li>Not known: <code>None</code>.</li>\n  <li>Answers that begin with <code>\"Trục trặc\"</code> are not stored: the next one shall get a real one.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết lớp <code>Answers</code> có <code>get(question, role, day)</code>, <code>put(question, role, day, answer)</code> và <code>collection_changed()</code>. Câu trả lời chỉ được dùng lại cho cùng câu hỏi, cùng vai, cùng ngày và cùng trạng thái của kho.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Cùng câu hỏi: không tính chữ hoa, dấu cách hai đầu và nhiều dấu cách ở giữa. Dấu tiếng Việt và mọi ký tự khác thì có tính.</li>\n  <li>Chưa có: <code>None</code>.</li>\n  <li>Câu trả lời mở đầu bằng <code>\"Trục trặc\"</code> thì không lưu: người sau phải nhận được câu thật.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "A = Answers()\nA.put(\"Cưới nghỉ mấy ngày?\", \"nhan-vien\", \"2026-12-23\", \"5 ngày\")\nA.get(\"  cưới nghỉ  MẤY ngày?\", \"nhan-vien\", \"2026-12-23\")",
+          "output": "'5 ngày'"
+        },
+        {
+          "input": "A = Answers()\nA.put(\"Lương tài xế bậc 2?\", \"nhan-su\", \"2026-12-23\", \"9 triệu\")\nA.get(\"Lương tài xế bậc 2?\", \"nhan-vien\", \"2026-12-23\")",
+          "output": "None"
+        },
+        {
+          "input": "A = Answers()\nA.put(\"Phép mấy ngày?\", \"nhan-vien\", \"2025-12-31\", \"12 ngày\")\nA.get(\"Phép mấy ngày?\", \"nhan-vien\", \"2026-01-01\")",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "The key is a tuple of everything on which the answer depends.|||Khoá là một tuple gồm mọi thứ mà câu trả lời phụ thuộc vào.",
+        "Create the dict in <code>__init__</code>; a dict in the class body is shared by all objects.|||Tạo dict trong <code>__init__</code>; dict đặt trong thân lớp thì mọi đối tượng dùng chung."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "class Answers:\n    def get(self, question, role, day):\n        pass\n\n    def put(self, question, role, day, answer):\n        pass\n\n    def collection_changed(self):\n        pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "class Answers:\n    def __init__(self):\n        self.known = {}\n        self.version = 0\n\n    def _key(self, question, role, day):\n        return \" \".join(question.lower().split()), role, day, self.version\n\n    def get(self, question, role, day):\n        return self.known.get(self._key(question, role, day))\n\n    def put(self, question, role, day, answer):\n        if not answer.startswith(\"Trục trặc\"):\n            self.known[self._key(question, role, day)] = answer\n\n    def collection_changed(self):\n        # old answers can never be found again; empty the store as well\n        self.version += 1\n        self.known.clear()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A cache is quickly built and quickly wrong. Ask for each part: if this changes, may the answer stay? And before all that ask what a month costs without it.</p>",
+      "solutionExplanationHtmlVi": "<p>Bộ nhớ đệm dựng nhanh mà sai cũng nhanh. Với từng phần hãy hỏi: thứ này đổi thì câu trả lời có được giữ không? Và trước hết hãy hỏi: không có nó thì một tháng tốn bao nhiêu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "blanks and capital letters",
+              "vi": "dấu cách và chữ hoa"
+            },
+            "goi": "A.get(\"  cưới nghỉ  MẤY ngày?\", \"nhan-vien\", \"2026-12-23\")",
+            "truoc": "A = Answers()\nA.put(\"Cưới nghỉ mấy ngày?\", \"nhan-vien\", \"2026-12-23\", \"5 ngày\")",
+            "mongDoi": "'5 ngày'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "another role",
+              "vi": "vai khác"
+            },
+            "goi": "A.get(\"Lương tài xế bậc 2?\", \"nhan-vien\", \"2026-12-23\")",
+            "truoc": "A = Answers()\nA.put(\"Lương tài xế bậc 2?\", \"nhan-su\", \"2026-12-23\", \"9 triệu\")",
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "another day",
+              "vi": "ngày khác"
+            },
+            "goi": "A.get(\"Phép mấy ngày?\", \"nhan-vien\", \"2026-01-01\")",
+            "truoc": "A = Answers()\nA.put(\"Phép mấy ngày?\", \"nhan-vien\", \"2025-12-31\", \"12 ngày\")",
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the collection has changed",
+              "vi": "kho đã thay đổi"
+            },
+            "goi": "A.get(\"x\", \"r\", \"d\")",
+            "truoc": "A = Answers()\nA.put(\"x\", \"r\", \"d\", \"cũ\")\nA.collection_changed()",
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "out of order is not kept",
+              "vi": "trục trặc thì không lưu"
+            },
+            "goi": "A.get(\"x\", \"r\", \"d\")",
+            "truoc": "A = Answers()\nA.put(\"x\", \"r\", \"d\", \"Trục trặc, thử lại sau.\")",
+            "mongDoi": "None",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "accents count",
+              "vi": "có tính dấu"
+            },
+            "goi": "A.get(\"nghi may ngay\", \"r\", \"d\"), A.get(\"nghỉ mấy ngày\", \"r\", \"d\")",
+            "truoc": "A = Answers()\nA.put(\"nghỉ mấy ngày\", \"r\", \"d\", \"5\")",
+            "mongDoi": "(None, '5')",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two stores do not share anything",
+              "vi": "hai kho không dùng chung gì"
+            },
+            "goi": "B.get(\"x\", \"r\", \"d\")",
+            "truoc": "A, B = Answers(), Answers()\nA.put(\"x\", \"r\", \"d\", \"của A\")",
+            "mongDoi": "None",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Leaving out the role: the first question from human resources publishes the wages.|||Bỏ sót vai: câu hỏi đầu tiên của phòng nhân sự làm lộ bảng lương."
+        },
+        {
+          "loi": "Leaving out the day: on 1 January everybody hears about twelve days of vacation, from the handbook of last year.|||Bỏ sót ngày: mùng 1 tháng Giêng ai cũng nghe nói mười hai ngày phép, theo sổ tay năm ngoái."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

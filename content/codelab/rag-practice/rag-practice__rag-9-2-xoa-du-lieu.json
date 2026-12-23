@@ -1,0 +1,175 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-9-2-xoa-du-lieu",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-9-2-xoa-du-lieu"
+  },
+  "exercises": [
+    {
+      "title": "Rules that end without a successor",
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "NOT EXISTS",
+        "dates"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "pgvector"
+      ],
+      "problemHtml": "<p>Today is <strong>2026-12-10</strong>. List the rules that are still in force today, end within the next <strong>30 days</strong>, and have no rule on the same topic that is in force on the day after. Return <code>id</code>, <code>valid_to</code> and <code>days_left</code>.</p>\n<p><b>Given:</b> <code>rules (id, topic, valid_from, valid_to)</code>. Several rules can have the same topic; <code>valid_to</code> is the last day.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>days_left</code>: days from today to the last day (<code>date - date</code>).</li>\n  <li>Ordered by <code>valid_to</code>, <code>id</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hôm nay là <strong>2026-12-10</strong>. Liệt kê những quy định hôm nay còn hiệu lực, sẽ hết trong vòng <strong>30 ngày</strong> tới, mà không có quy định nào cùng chủ đề có hiệu lực vào ngày kế tiếp. Trả về <code>id</code>, <code>valid_to</code> và <code>days_left</code>.</p>\n<p><b>Có sẵn:</b> <code>rules (id, topic, valid_from, valid_to)</code>. Nhiều quy định có thể cùng một chủ đề; <code>valid_to</code> là ngày cuối còn hiệu lực.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>days_left</code>: số ngày từ hôm nay tới ngày cuối (<code>date - date</code>).</li>\n  <li>Xếp theo <code>valid_to</code>, <code>id</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "id   | valid_to   | days_left\n-----+------------+----------\nPC26 | 2026-12-31 | 21       ",
+          "explanation": "Expected result of check \"Only the allowances are left alone\" (row order matters).|||Kết quả mong đợi của kiểm \"Chỉ có phụ cấp bị bỏ lửng\" (đúng thứ tự dòng)."
+        }
+      ],
+      "hintsJson": [
+        "<code>date + 30</code> is a date, <code>date - date</code> a number of days.|||<code>date + 30</code> ra ngày, <code>date - date</code> ra số ngày.",
+        "The day after is <code>valid_to + 1</code>. A successor must have begun by then and must not have ended.|||Ngày kế tiếp là <code>valid_to + 1</code>. Bản thay phải bắt đầu chậm nhất ngày đó và chưa hết."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE rules (id text PRIMARY KEY, topic text NOT NULL, valid_from date NOT NULL, valid_to date);\nINSERT INTO rules VALUES ('PC26', 'phụ cấp', '2026-01-01', '2026-12-31'), ('BL26', 'khung lương', '2026-01-01', '2026-12-31'), ('BL27', 'khung lương', '2027-01-01', NULL), ('ST26', 'sổ tay', '2026-01-01', NULL), ('CTP', 'công tác phí', '2025-01-01', '2027-06-30'), ('TB-1', 'nghỉ lễ', '2026-04-01', '2026-05-05');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT id, valid_to, valid_to - date '2026-12-10' AS days_left\nFROM rules r\nWHERE valid_from <= '2026-12-10'\n  AND valid_to BETWEEN '2026-12-10' AND date '2026-12-10' + 30\n  AND NOT EXISTS (                                  -- nobody takes over on the next day\n    SELECT 1 FROM rules n\n    WHERE n.topic = r.topic AND n.id <> r.id\n      AND n.valid_from <= r.valid_to + 1\n      AND (n.valid_to IS NULL OR n.valid_to > r.valid_to)\n  )\nORDER BY valid_to, id;\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE rules (id text PRIMARY KEY, topic text NOT NULL, valid_from date NOT NULL, valid_to date);\nINSERT INTO rules VALUES ('PC26', 'phụ cấp', '2026-01-01', '2026-12-31'), ('BL26', 'khung lương', '2026-01-01', '2026-12-31'), ('BL27', 'khung lương', '2027-01-01', NULL), ('ST26', 'sổ tay', '2026-01-01', NULL), ('CTP', 'công tác phí', '2025-01-01', '2027-06-30'), ('TB-1', 'nghỉ lễ', '2026-04-01', '2026-05-05');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>On the first of January nobody notices that the allowances have ended; the assistant only becomes silent about them. This query belongs into the morning report, a month before.</p>",
+      "solutionExplanationHtmlVi": "<p>Ngày mùng một tháng Giêng không ai để ý là phụ cấp đã hết hiệu lực; chỉ có trợ lý lặng lẽ thôi trả lời. Truy vấn này nên nằm trong bản tin sáng, từ một tháng trước.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pgvector",
+        "csdl": "CREATE TABLE rules (id text PRIMARY KEY, topic text NOT NULL, valid_from date NOT NULL, valid_to date);\nINSERT INTO rules VALUES ('PC26', 'phụ cấp', '2026-01-01', '2026-12-31'), ('BL26', 'khung lương', '2026-01-01', '2026-12-31'), ('BL27', 'khung lương', '2027-01-01', NULL), ('ST26', 'sổ tay', '2026-01-01', NULL), ('CTP', 'công tác phí', '2025-01-01', '2027-06-30'), ('TB-1', 'nghỉ lễ', '2026-04-01', '2026-05-05');",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "Only the allowances are left alone|||Chỉ có phụ cấp bị bỏ lửng",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "id",
+                "valid_to",
+                "days_left"
+              ],
+              "hang": [
+                [
+                  "PC26",
+                  "2026-12-31",
+                  21
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "A successor that begins one day too late|||Bản thay bắt đầu trễ một ngày",
+            "an": true,
+            "themCsdl": "INSERT INTO rules VALUES ('PC27', 'phụ cấp', '2027-01-02', NULL)",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "id",
+                "valid_to",
+                "days_left"
+              ],
+              "hang": [
+                [
+                  "PC26",
+                  "2026-12-31",
+                  21
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "A successor without a gap|||Bản thay nối liền",
+            "an": true,
+            "themCsdl": "INSERT INTO rules VALUES ('PC27', 'phụ cấp', '2027-01-01', NULL), ('X-1', 'gửi xe', '2026-01-01', '2026-12-10'), ('X-2', 'đồng phục', '2026-01-01', '2027-01-09'), ('X-3', 'đào tạo', '2026-01-01', '2027-01-10')",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "id",
+                "valid_to",
+                "days_left"
+              ],
+              "hang": [
+                [
+                  "X-1",
+                  "2026-12-10",
+                  0
+                ],
+                [
+                  "X-2",
+                  "2027-01-09",
+                  30
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "An older rule on the same topic is no successor|||Quy định cũ cùng chủ đề không phải bản thay",
+            "an": true,
+            "themCsdl": "INSERT INTO rules VALUES ('PC25', 'phụ cấp', '2025-01-01', '2025-12-31')",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "id",
+                "valid_to",
+                "days_left"
+              ],
+              "hang": [
+                [
+                  "PC26",
+                  "2026-12-31",
+                  21
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pgvector",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting any rule on the same topic as a successor: the one of 2025 replaces nothing.|||Coi bất kỳ quy định nào cùng chủ đề là bản thay: bản năm 2025 chẳng thay được gì."
+        },
+        {
+          "loi": "A successor that begins on 2 January leaves a hole of one day, and just on that day somebody asks.|||Bản thay bắt đầu ngày 02/01 để hở đúng một ngày, và đúng ngày đó có người hỏi."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

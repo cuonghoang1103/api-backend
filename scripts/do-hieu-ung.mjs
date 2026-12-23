@@ -16,7 +16,7 @@ import path from 'node:path';
 
 const [goc = 'https://cuongthai.com', ...co] = process.argv.slice(2);
 const lay = (k, md) => co.find((x) => x.startsWith(`--${k}=`))?.slice(k.length + 3) ?? md;
-const TRANG = lay('trang', '/,/courses,/courses/linux-bash/learn').split(','); const GIAY = Number(lay('giay', '40')); const THEM = lay('truyvan', ''); const CHI = lay('chi', '');
+const TRANG = lay('trang', '/,/courses,/courses/linux-bash/learn').split(','); const GIAY = Number(lay('giay', '40')); const THEM = lay('truyvan', ''); const CHI = lay('chi', ''); const LAN = Number(lay('lan', '3'));
 const req = createRequire(path.resolve(lay('playwright', process.cwd()), 'package.json')); const { chromium } = req('playwright');
 const b = await chromium.launch({ headless: co.includes('--an'), executablePath: lay('chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome') });
 
@@ -48,6 +48,6 @@ const dong = []; let hong = 0; const n1 = (x) => x.toFixed(2).replace('.', ',');
 for (const t of TRANG) {
   // Đo giờ CPU thật của luồng một lần rồi nhân hệ số: phép làm chậm của Chrome chỉ kéo dài đồng hồ, không tăng giờ CPU, còn đo theo đồng hồ thì máy đang bận việc khác là sai.
   if (CHI !== 'cuon') { const tat = await dungYen(t, false); const mo = await dungYen(t, true); for (const [cham, moc] of [[1, 1.5], [6, 8]]) { const them = (mo.so - tat.so) * cham; const dat = them <= moc; if (!dat) hong += 1; dong.push([t, `đứng yên, CPU ${cham === 1 ? 'thường' : `chậm ${cham} lần (nhân hệ số)`}`, `${n1(tat.so * cham)}%`, `${n1(mo.so * cham)}%`, `thêm ${n1(them)} (mốc ${n1(moc)})`, dat ? 'đạt' : 'HỎNG', mo.viec]); console.log(dong.at(-1).join(' | ')); } }
-  if (CHI !== 'yen') for (const [cham, moc] of [[1, 1], [4, 5]]) { const tat = await cuon(t, false, cham); const mo = await cuon(t, true, cham); const dat = mo.so - tat.so <= 1 && (mo.so < moc || tat.so >= moc); if (!dat) hong += 1; dong.push([t, `cuộn, CPU ${cham === 1 ? 'thường' : `chậm ${cham} lần`}`, `${n1(tat.so)}%`, `${n1(mo.so)}%`, `khung trên 25 ms (mốc ${moc}%), dài nhất ${Math.round(mo.max)} ms`, dat ? 'đạt' : 'HỎNG', '']); console.log(dong.at(-1).join(' | ')); }
+  if (CHI !== 'yen') for (const [cham, moc] of [[1, 1], [4, 5]]) { const tat = { so: 0, max: 0 }; const mo = { so: 0, max: 0 }; for (let i = 0; i < LAN; i += 1) for (const [o, bat] of [[tat, false], [mo, true]]) { const r = await cuon(t, bat, cham); o.so += r.so / LAN; o.max = Math.max(o.max, r.max); } // đo xen kẽ rồi lấy trung bình: một lượt dao động cỡ 1 điểm const dat = mo.so - tat.so <= 1 && (mo.so < moc || tat.so >= moc); if (!dat) hong += 1; dong.push([t, `cuộn, CPU ${cham === 1 ? 'thường' : `chậm ${cham} lần`}`, `${n1(tat.so)}%`, `${n1(mo.so)}%`, `khung trên 25 ms (mốc ${moc}%), dài nhất ${Math.round(mo.max)} ms`, dat ? 'đạt' : 'HỎNG', '']); console.log(dong.at(-1).join(' | ')); }
 }
 await b.close(); console.log(hong ? `${hong} dòng không đạt` : 'Đạt hết'); process.exit(hong ? 1 : 0);

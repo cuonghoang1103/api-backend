@@ -1384,5 +1384,138 @@
    "$ uv sync -q\n$ uv run ruff check\nAll checks passed!\n$ uv run ruff format --check\n4 files already formatted\n$ uv run pyright\n0 errors, 0 warnings, 0 informations\n$ uv build --wheel -q\n$ mkdir colleague\n$ cp dist/*.whl day.csv colleague\n$ cd colleague\n$ uv venv -q\n$ uv pip install -q *.whl\n$ .venv/bin/dayreport total day.csv\nĐà Nẵng         20,000\nHà Nội         180,000\nTotal          200,000\n$ .venv/bin/dayreport total day.csv --city dn\nĐà Nẵng         20,000\nTotal           20,000\n$ .venv/bin/dayreport check day.csv; echo \"exit code $?\"\nday.csv:3: amount 'see mail'\nexit code 1\n$ .venv/bin/dayreport total no.csv; echo \"exit code $?\"\ndayreport: no.csv: no such file\nexit code 3\n$ .venv/bin/dayreport --version\n1.0.0",
    "$ uv sync -q\n$ uv run ruff check\nAll checks passed!\n$ uv run ruff format --check\n4 files already formatted\n$ uv run pyright\n0 errors, 0 warnings, 0 informations\n$ uv build --wheel -q\n$ mkdir colleague\n$ cp dist/*.whl day.csv colleague\n$ cd colleague\n$ uv venv -q\n$ uv pip install -q *.whl\n$ .venv/bin/dayreport total day.csv\nĐà Nẵng         20,000\nHà Nội         180,000\nTotal          200,000\n$ .venv/bin/dayreport total day.csv --city dn\nĐà Nẵng         20,000\nTotal           20,000\n$ .venv/bin/dayreport check day.csv; echo \"exit code $?\"\nday.csv:3: amount 'see mail'\nexit code 1\n$ .venv/bin/dayreport total no.csv; echo \"exit code $?\"\ndayreport: no.csv: no such file\nexit code 3\n$ .venv/bin/dayreport --version\n1.0.0"
   ]
+ },
+ "7-1-dau": {
+  "bam": "10bb44fe5bebae",
+  "ra": [
+   "$ pytest\n============================= test session starts ==============================\nplatform darwin -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0\nrootdir: /home/an/hoc-python\ncollected 3 items\n\ntest_fees.py ..F                                                         [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_orders_per_city _____________________________\n\n    def test_orders_per_city():\n>       assert {\"HN\": 2, \"DN\": 1} == {\"HN\": 2, \"DN\": 3}\nE       AssertionError: assert {'HN': 2, 'DN': 1} == {'HN': 2, 'DN': 3}\nE         \nE         Omitting 1 identical items, use -vv to show\nE         Differing items:\nE         {'DN': 1} != {'DN': 3}\nE         Use -v to get more diff\n\ntest_fees.py:13: AssertionError\n=========================== short test summary info ============================\nFAILED test_fees.py::test_orders_per_city - AssertionError: assert {'HN': 2, ...\n========================= 1 failed, 2 passed in …s ==========================",
+   "$ pytest\n============================= test session starts ==============================\nplatform darwin -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0\nrootdir: /home/an/hoc-python\ncollected 3 items\n\ntest_fees.py ..F                                                         [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_orders_per_city _____________________________\n\n    def test_orders_per_city():\n>       assert {\"HN\": 2, \"DN\": 1} == {\"HN\": 2, \"DN\": 3}\nE       AssertionError: assert {'HN': 2, 'DN': 1} == {'HN': 2, 'DN': 3}\nE         \nE         Omitting 1 identical items, use -vv to show\nE         Differing items:\nE         {'DN': 1} != {'DN': 3}\nE         Use -v to get more diff\n\ntest_fees.py:13: AssertionError\n=========================== short test summary info ============================\nFAILED test_fees.py::test_orders_per_city - AssertionError: assert {'HN': 2, ...\n========================= 1 failed, 2 passed in …s =========================="
+  ]
+ },
+ "7-1-cong-cu": {
+  "bam": "0036334a3147df",
+  "ra": [
+   "$ pytest -v\n============================= test session starts ==============================\nplatform darwin -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /home/an/hoc-python/.venv/bin/python\nrootdir: /home/an/hoc-python\ncollecting ... collected 4 items\n\ntest_more.py::test_zero_kg_is_refused PASSED                             [ 25%]\ntest_more.py::test_average PASSED                                        [ 50%]\ntest_more.py::test_prints_the_price PASSED                               [ 75%]\ntest_more.py::test_writes_a_file PASSED                                  [100%]\n\n============================== 4 passed in …s ===============================",
+   "$ pytest -v\n============================= test session starts ==============================\nplatform darwin -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /home/an/hoc-python/.venv/bin/python\nrootdir: /home/an/hoc-python\ncollecting ... collected 4 items\n\ntest_more.py::test_zero_kg_is_refused PASSED                             [ 25%]\ntest_more.py::test_average PASSED                                        [ 50%]\ntest_more.py::test_prints_the_price PASSED                               [ 75%]\ntest_more.py::test_writes_a_file PASSED                                  [100%]\n\n============================== 4 passed in …s ==============================="
+  ]
+ },
+ "7-1-cau-hinh": {
+  "bam": "a0955b6746af7f",
+  "ra": [
+   "$ pytest -q\n…\ntests/test_time.py:5: DeprecationWarning\n=========================== short test summary info ============================\nFAILED tests/test_time.py::test_old_function - DeprecationWarning: use the ne...\n1 failed in …s",
+   "$ pytest -q\n…\ntests/test_time.py:5: DeprecationWarning\n=========================== short test summary info ============================\nFAILED tests/test_time.py::test_old_function - DeprecationWarning: use the ne...\n1 failed in …s"
+  ]
+ },
+ "7-1-lab": {
+  "bam": "759910f273adec",
+  "ra": [
+   "$ pytest -q\n.....                                                                    [100%]\n5 passed in …s\n$ python3 break.py\n$ pytest -q\n…\nFAILED test_amounts.py::test_an_unclear_number_is_not_guessed - AssertionErro...\n1 failed, 4 passed in …s",
+   "$ pytest -q\n.....                                                                    [100%]\n5 passed in …s\n$ python3 break.py\n$ pytest -q\n…\nFAILED test_amounts.py::test_an_unclear_number_is_not_guessed - AssertionErro...\n1 failed, 4 passed in …s"
+  ]
+ },
+ "7-2-dau": {
+  "bam": "7739b463056342",
+  "ra": [
+   "$ pytest -q -s\nprepared\n.tidied up\nprepared\n.tidied up\n\n2 passed in …s",
+   "$ pytest -q -s\nprepared\n.tidied up\nprepared\n.tidied up\n\n2 passed in …s"
+  ]
+ },
+ "7-2-conftest": {
+  "bam": "3982f7673ab9c2",
+  "ra": [
+   "$ pytest -q -s\n.\n[loaded once]\n..\n3 passed in …s",
+   "$ pytest -q -s\n.\n[loaded once]\n..\n3 passed in …s"
+  ]
+ },
+ "7-2-caplog": {
+  "bam": "e3987327a662e7",
+  "ra": [
+   "$ pytest -q\n.                                                                        [100%]\n1 passed in …s",
+   "$ pytest -q\n.                                                                        [100%]\n1 passed in …s"
+  ]
+ },
+ "7-2-lab": {
+  "bam": "c8e153b3c2dcf7",
+  "ra": [
+   "$ pytest -q\n....                                                                     [100%]\n4 passed in …s",
+   "$ pytest -q\n....                                                                     [100%]\n4 passed in …s"
+  ]
+ },
+ "7-3-bang": {
+  "bam": "ce987faaee3c56",
+  "ra": [
+   "$ pytest -v\n============================= test session starts ==============================\nplatform darwin -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /home/an/hoc-python/.venv/bin/python\nrootdir: /home/an/hoc-python\ncollecting ... collected 5 items\n\ntest_fees.py::test_fee[light] PASSED                                     [ 20%]\ntest_fees.py::test_fee[exactly 2 kg] PASSED                              [ 40%]\ntest_fees.py::test_fee[just above] PASSED                                [ 60%]\ntest_fees.py::test_fee[heavy, outer] PASSED                              [ 80%]\ntest_fees.py::test_fee[heavy, inner] FAILED                              [100%]\n\n=================================== FAILURES ===================================\n____________________________ test_fee[heavy, inner] ____________________________\n\nweight = 4, zone = 'inner', expected = 20000\n\n    @pytest.mark.parametrize(\n        (\"weight\", \"zone\", \"expected\"),\n        [\n            pytest.param(1, \"inner\", 15_000, id=\"light\"),\n            pytest.param(2, \"inner\", 15_000, id=\"exactly 2 kg\"),\n            pytest.param(2.1, \"inner\", 15_500, id=\"just above\"),\n            pytest.param(4, \"outer\", 35_000, id=\"heavy, outer\"),\n            pytest.param(4, \"inner\", 20_000, id=\"heavy, inner\"),\n        ],\n    )\n    def test_fee(weight, zone, expected):\n>       assert fee(weight, zone) == expected\nE       AssertionError: assert 25000 == 20000\nE        +  where 25000 = fee(4, 'inner')\n\ntest_fees.py:16: AssertionError\n=========================== short test summary info ============================\nFAILED test_fees.py::test_fee[heavy, inner] - AssertionError: assert 25000 ==...\n========================= 1 failed, 4 passed in …s ==========================",
+   "$ pytest -v\n============================= test session starts ==============================\nplatform darwin -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /home/an/hoc-python/.venv/bin/python\nrootdir: /home/an/hoc-python\ncollecting ... collected 5 items\n\ntest_fees.py::test_fee[light] PASSED                                     [ 20%]\ntest_fees.py::test_fee[exactly 2 kg] PASSED                              [ 40%]\ntest_fees.py::test_fee[just above] PASSED                                [ 60%]\ntest_fees.py::test_fee[heavy, outer] PASSED                              [ 80%]\ntest_fees.py::test_fee[heavy, inner] FAILED                              [100%]\n\n=================================== FAILURES ===================================\n____________________________ test_fee[heavy, inner] ____________________________\n\nweight = 4, zone = 'inner', expected = 20000\n\n    @pytest.mark.parametrize(\n        (\"weight\", \"zone\", \"expected\"),\n        [\n            pytest.param(1, \"inner\", 15_000, id=\"light\"),\n            pytest.param(2, \"inner\", 15_000, id=\"exactly 2 kg\"),\n            pytest.param(2.1, \"inner\", 15_500, id=\"just above\"),\n            pytest.param(4, \"outer\", 35_000, id=\"heavy, outer\"),\n            pytest.param(4, \"inner\", 20_000, id=\"heavy, inner\"),\n        ],\n    )\n    def test_fee(weight, zone, expected):\n>       assert fee(weight, zone) == expected\nE       AssertionError: assert 25000 == 20000\nE        +  where 25000 = fee(4, 'inner')\n\ntest_fees.py:16: AssertionError\n=========================== short test summary info ============================\nFAILED test_fees.py::test_fee[heavy, inner] - AssertionError: assert 25000 ==...\n========================= 1 failed, 4 passed in …s =========================="
+  ]
+ },
+ "7-3-xfail": {
+  "bam": "3d4ad13aa08032",
+  "ra": [
+   "$ pytest -q -rx\n..x                                                                      [100%]\n=========================== short test summary info ============================\nXFAIL test_phone.py::test_clean_phone[84912345678-0912345678] - ticket SM-88: 84 without a plus\n2 passed, 1 xfailed in …s",
+   "$ pytest -q -rx\n..x                                                                      [100%]\n=========================== short test summary info ============================\nXFAIL test_phone.py::test_clean_phone[84912345678-0912345678] - ticket SM-88: 84 without a plus\n2 passed, 1 xfailed in …s"
+  ]
+ },
+ "7-3-csv": {
+  "bam": "6d5563c0eb34e3",
+  "ra": [
+   "$ pytest -v\n…\ntest_cases.py::test_agreed_cases[cheapest parcel] PASSED                 [ 33%]\ntest_cases.py::test_agreed_cases[border] PASSED                          [ 66%]\ntest_cases.py::test_agreed_cases[the case of 12 March] PASSED            [100%]\n\n============================== 3 passed in …s ===============================",
+   "$ pytest -v\n…\ntest_cases.py::test_agreed_cases[cheapest parcel] PASSED                 [ 33%]\ntest_cases.py::test_agreed_cases[border] PASSED                          [ 66%]\ntest_cases.py::test_agreed_cases[the case of 12 March] PASSED            [100%]\n\n============================== 3 passed in …s ==============================="
+  ]
+ },
+ "7-3-hypothesis": {
+  "bam": "fb528399e47ad8",
+  "ra": [
+   "$ pytest -q\n…\nE       Failing test case: test_groups_have_three_digits(\nE           amount=-100,\nE       )\n\ntest_money.py:14: AssertionError\n=========================== short test summary info ============================\nFAILED test_money.py::test_groups_have_three_digits - AssertionError: assert ...\n1 failed, 1 passed in …s",
+   "$ pytest -q\n…\nE       Failing test case: test_groups_have_three_digits(\nE           amount=-100,\nE       )\n\ntest_money.py:14: AssertionError\n=========================== short test summary info ============================\nFAILED test_money.py::test_groups_have_three_digits - AssertionError: assert ...\n1 failed, 1 passed in …s"
+  ]
+ },
+ "7-3-lab": {
+  "bam": "fab4a6e236b764",
+  "ra": [
+   "$ pytest -q\n.......                                                                  [100%]\n7 passed in …s",
+   "$ pytest -q\n.......                                                                  [100%]\n7 passed in …s"
+  ]
+ },
+ "7-4-tham-so": {
+  "bam": "7f2e528699033a",
+  "ra": [
+   "$ pytest -q\n..                                                                       [100%]\n2 passed in …s",
+   "$ pytest -q\n..                                                                       [100%]\n2 passed in …s"
+  ]
+ },
+ "7-4-monkeypatch": {
+  "bam": "4d23c86523b26f",
+  "ra": [
+   "$ pytest -q\n...                                                                      [100%]\n3 passed in …s",
+   "$ pytest -q\n...                                                                      [100%]\n3 passed in …s"
+  ]
+ },
+ "7-4-cho-va": {
+  "bam": "230def16b6d00c",
+  "ra": [
+   "$ pytest -q\n…\n=========================== short test summary info ============================\nFAILED test_report.py::test_wrong_place - RuntimeError: a real mail would lea...\n1 failed, 1 passed in …s",
+   "$ pytest -q\n…\n=========================== short test summary info ============================\nFAILED test_report.py::test_wrong_place - RuntimeError: a real mail would lea...\n1 failed, 1 passed in …s"
+  ]
+ },
+ "7-4-autospec": {
+  "bam": "9b7bb1631ce49b",
+  "ra": [
+   "$ pytest -q\n…\n=========================== short test summary info ============================\nFAILED test_partner.py::test_with_autospec - TypeError: missing a required ar...\n1 failed, 1 passed in …s",
+   "$ pytest -q\n…\n=========================== short test summary info ============================\nFAILED test_partner.py::test_with_autospec - TypeError: missing a required ar...\n1 failed, 1 passed in …s"
+  ]
+ },
+ "7-4-lab": {
+  "bam": "037c40ff1d35d5",
+  "ra": [
+   "$ pytest -q\n..                                                                       [100%]\n2 passed in …s",
+   "$ pytest -q\n..                                                                       [100%]\n2 passed in …s"
+  ]
+ },
+ "7-5-lab": {
+  "bam": "3b1e8c0261b194",
+  "ra": [
+   "$ pytest -q step1\n.                                                                        [100%]\n1 passed in …s\n$ pytest -q step3\n........                                                                 [100%]\n8 passed in …s",
+   "$ pytest -q step1\n.                                                                        [100%]\n1 passed in …s\n$ pytest -q step3\n........                                                                 [100%]\n8 passed in …s"
+  ]
  }
 }

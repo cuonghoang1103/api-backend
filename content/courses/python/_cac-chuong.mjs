@@ -12,5 +12,7 @@ import S06 from './s06-cong-cu.mjs';
 import S06B from './s06b-du-an-cli.mjs';
 import S06C from './s06c-dong-goi.mjs';
 import S06D from './s06d-lab-quiz.mjs';
+import S07 from './s07-pytest.mjs';
+import S07B from './s07b-lab-quiz.mjs';
 
-export default [S00, S01, S02, S03, S04, [...S05, ...S05B, ...S05C, ...S05D], [...S06, ...S06B, ...S06C, ...S06D]];
+export default [S00, S01, S02, S03, S04, [...S05, ...S05B, ...S05C, ...S05D], [...S06, ...S06B, ...S06C, ...S06D], [...S07, ...S07B]];

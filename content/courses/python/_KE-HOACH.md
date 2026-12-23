@@ -26,7 +26,7 @@ Bối cảnh ví dụ xuyên suốt: công ty giao hàng giả tưởng "Sao Mai
 | Code Lab `python-practice` Chương 0 tới 6: 36 module, 79 đề | xong 23/12/2026 |
 | Chương 5 | xong 23/12/2026 |
 | Chương 6 | xong 23/12/2026 |
-| Chương 7 | chưa |
+| Chương 7 | xong 23/12/2026, chưa có Code Lab |
 | Chương 8, 9, 10, 11 | chưa |
 | Chương 12 và đề cuối khoá | chưa |
 
@@ -44,7 +44,7 @@ Không trỏ người học sang bài còn "Đang soạn": thứ cần ngay thì
 | 4 | dataclass, dunder, Protocol, Pydantic cho dữ liệu vào của script | thiết kế dễ test: `testing` 3.4 · Pydantic làm hợp đồng API, settings, response model: `fastapi` Chương 1, 2 · kiểm đầu ra LLM: `llm-apps` 9.2 |
 | 5 | `raise from`, nhóm ngoại lệ, `with` tự viết, pathlib, csv, openpyxl, dữ liệu bẩn tiếng Việt, module `logging`, zoneinfo, module `re` | đọc log, trường chung, log có cấu trúc: `log-tu-a-den-z` 10.8 · cú pháp regex: `ide-va-do-nghe-dev` Chương 4, `web-foundations` 11.5 · chất lượng dữ liệu của kho phân tích: `data-engineering` Chương 8 (đang soạn, chưa link) · đối chiếu dữ liệu với khách: FDE Chương 3 |
 | 6 | uv, type hint, pyright, ruff, argparse và Typer, wheel, PyPI | semver, chuỗi cung ứng: `nodejs` 4.2, 4.3 · phát hành trong CI: `github-actions` Chương 14 |
-| 7 | pytest: fixture, parametrize, monkeypatch, tmp_path, MockTransport | thế nào là test tốt, stub/mock/fake, TDD, độ phủ: `testing` Chương 1, 3, 8, 10 |
+| 7 | pytest: fixture, parametrize, monkeypatch, tmp_path, autospec, Hypothesis (máy chủ giả MockTransport dạy ở Chương 8, sau khi đã biết httpx) | thế nào là test tốt, stub/mock/fake, TDD, độ phủ: `testing` Chương 1, 3, 8, 10 |
 | 8 | httpx, retry viết bằng decorator, generator đi qua các trang, client sống được với API trục trặc | HTTP và mã trạng thái: `web-foundations` Chương 6 · lùi dần, idempotency, thiết kế phân trang phía máy chủ: `api-design` Chương 3, 5 · hạn mức của API AI: `llm-apps` 6.3 · tích hợp hệ thống cũ của khách: FDE Chương 4 |
 | 9 | coroutine khác Promise, TaskGroup, Semaphore; 9.5 chọn và viết `concurrent.futures` cho việc văn phòng; 9.6 `timeit`, `tracemalloc`, đọc `cProfile` của script | GIL, threading, multiprocessing, asyncio có đo: `operating-systems-for-developers` 4.4 · profiler: `operating-systems-for-developers` 15.4 · event loop: `web-foundations` 5.1, `nodejs` 2.2 · gọi nhiều tool AI song song: `llm-apps` 9.3 |
 | 10 | numpy vừa đủ, pandas cho bảng văn phòng, giá trị thiếu trong Excel thật, merge có kiểm, sqlite3 và psycopg | numpy và pandas cho mô hình: `machine-learning` Chương 3, 4 (đang soạn, chưa link) · thống kê, EDA: `statistics-data-science` (đang soạn, chưa link) · SQL: `postgresql` · ETL, Airflow, dbt: `data-engineering` |

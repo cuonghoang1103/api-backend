@@ -5,6 +5,8 @@
  * < > trong code → &lt; &gt;; & → &amp;. Khối .out đóng bằng </div>. KHÔNG dùng <svg>.
  * Gạch chéo ngược PHẢI viết đôi (\\n), xem scripts/course-content-check.mjs.
  */
+import { labEmbed } from '../../_labs.mjs';
+
 const REF = '?ref=%2Fcourses%2Fredis%2Flearn&reflabel=Redis';
 
 export default {
@@ -329,11 +331,14 @@ redis-cli SET k v EX 100 &gt;/dev/null; redis-cli APPEND k "!" &gt;/dev/null; re
 (integer) 100</div>
 <div class="callout warn"><strong><code>SET</code> and <code>GETSET</code> clear the TTL; <code>APPEND</code> keeps it.</strong> The rule is whether the command conceptually creates a new value or modifies the existing one — and it is not always obvious which category a command falls into. This is the mechanism behind the most common Redis memory leak: a session store that refreshes sessions with a plain <code>SET</code>, so every active user's session becomes permanent, and the keyspace grows forever while <code>expires</code> in <code>INFO keyspace</code> quietly falls behind the key count.</div>
 
+<p>One session, saved again and again. Guess what <code>TTL</code> answers after the plain <code>SET</code>.</p>
+${labEmbed('dev-lab', 'ttl', 'keep', 'en', 'a plain SET, SET … EX, SET … KEEPTTL and APPEND on the same key')}
+
 <h3>Lazy and active expiration</h3>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Lazy: on access</span><span class="lz-t">every read checks the TTL first</span><span class="lz-d">Touch an expired key and Redis deletes it and answers as though it were absent. Costs nothing when nobody looks — and means a key nobody reads can sit in memory long past its TTL.</span></div>
-  <div class="lz-step"><span class="lz-k">Active: sampled, 10× per second</span><span class="lz-t">20 random keys from the expires dict</span><span class="lz-d">If more than 25% of the sample was expired, do it again immediately. Probabilistic, and deliberately capped so it cannot monopolise the single thread.</span></div>
-  <div class="lz-step"><span class="lz-k">The guarantee that results</span><span class="lz-t">at most ~25% of keys are expired-but-present, statistically</span><span class="lz-d">Not a hard bound and not a deadline. If a million keys expire at the same instant, they are removed over the following seconds, not immediately.</span></div>
+  <div class="lz-step"><span class="lz-k">Active: sampled, 10× per second</span><span class="lz-t">20 random keys from the expires dict</span><span class="lz-d">If more than 10% of the sample was expired, do it again immediately (before Redis 6 the limit was 25%). Probabilistic, and deliberately capped so it cannot monopolise the single thread.</span></div>
+  <div class="lz-step"><span class="lz-k">The guarantee that results</span><span class="lz-t">about 10% of keys may be expired-but-present, statistically</span><span class="lz-d">Not a hard bound and not a deadline. If a million keys expire at the same instant, they are removed over the following seconds, not immediately.</span></div>
   <div class="lz-step"><span class="lz-k">Under memory pressure</span><span class="lz-t">eviction handles what expiration has not</span><span class="lz-d">With <code>maxmemory</code> set and a <code>volatile-*</code> policy, keys with a TTL are candidates for eviction — which can remove them well <em>before</em> their TTL (Chapter 9).</span></div>
 </div>
 <pre><code><span class="tok-comment"># Write 200,000 keys that all expire at the same moment, then watch them go</span>
@@ -351,6 +356,9 @@ done</code></pre>
  5s  keys=21440    expired=178560
  8s  keys=0        expired=200000</div>
 <div class="callout ok"><strong>Eight seconds to remove 200,000 keys that all expired at second five.</strong> Nothing is wrong — this is active expiration doing exactly what it is designed to do, deliberately spreading the work so the single thread stays responsive. The operational consequence is that <code>DBSIZE</code> and <code>used_memory</code> lag reality after a mass expiry, so a memory graph that stays flat for a few seconds after a TTL wave is normal rather than alarming.</div>
+
+<p>The same on three keys only. Watch the memory on the right, not only the answers.</p>
+${labEmbed('dev-lab', 'ttl', 'expire', 'en', 'expired at second 5, deleted later')}
 
 <h3>Replicas do not expire keys themselves</h3>
 <pre><code><span class="tok-comment"># On the replica, reading a logically expired key</span>
@@ -451,11 +459,14 @@ redis-cli SET k v EX 100 &gt;/dev/null; redis-cli APPEND k "!" &gt;/dev/null; re
 (integer) 100</div>
 <div class="callout warn"><strong><code>SET</code> và <code>GETSET</code> xoá TTL; <code>APPEND</code> thì giữ.</strong> Cái luật nằm ở chỗ câu lệnh đó về mặt khái niệm là TẠO RA một giá trị mới hay SỬA giá trị đang có — và không phải lúc nào cũng hiển nhiên một câu lệnh rơi vào nhóm nào. Đây chính là cơ chế đằng sau chỗ rò bộ nhớ phổ biến nhất của Redis: một kho phiên đăng nhập làm mới phiên bằng một lệnh <code>SET</code> trơn, nên phiên của mọi người dùng đang hoạt động trở thành vĩnh viễn, và không gian khoá phình ra mãi trong khi con số <code>expires</code> trong <code>INFO keyspace</code> lặng lẽ tụt lại sau số khoá.</div>
 
+<p>Một phiên đăng nhập được lưu đi lưu lại. Đoán xem sau lệnh <code>SET</code> trơn thì <code>TTL</code> trả lời gì.</p>
+${labEmbed('dev-lab', 'ttl', 'keep', 'vi', 'SET trơn, SET … EX, SET … KEEPTTL và APPEND trên cùng một khoá')}
+
 <h3>Hết hạn lười và hết hạn chủ động</h3>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Lười: khi có người truy cập</span><span class="lz-t">mọi lệnh đọc đều kiểm TTL trước</span><span class="lz-d">Chạm vào một khoá đã hết hạn thì Redis xoá nó rồi trả lời như thể nó vắng mặt. Không tốn gì khi không ai ngó tới — và điều đó nghĩa là một khoá không ai đọc có thể nằm trong bộ nhớ rất lâu sau TTL của nó.</span></div>
-  <div class="lz-step"><span class="lz-k">Chủ động: lấy mẫu, 10 lần mỗi giây</span><span class="lz-t">20 khoá ngẫu nhiên từ từ điển expires</span><span class="lz-d">Nếu hơn 25% mẫu đã hết hạn thì làm lại ngay lập tức. Mang tính xác suất, và bị chặn trần một cách có chủ đích để nó không độc chiếm được cái luồng duy nhất.</span></div>
-  <div class="lz-step"><span class="lz-k">Cái bảo đảm rút ra được</span><span class="lz-t">về mặt thống kê, tối đa ~25% số khoá là đã-hết-hạn-mà-còn-đó</span><span class="lz-d">Không phải một cận cứng và không phải một cái hạn chót. Nếu một triệu khoá cùng hết hạn tại một thời điểm thì chúng được gỡ đi trong vài giây sau đó, không phải ngay lập tức.</span></div>
+  <div class="lz-step"><span class="lz-k">Chủ động: lấy mẫu, 10 lần mỗi giây</span><span class="lz-t">20 khoá ngẫu nhiên từ từ điển expires</span><span class="lz-d">Nếu hơn 10% mẫu đã hết hạn thì làm lại ngay lập tức (trước Redis 6, mức này là 25%). Mang tính xác suất, và bị chặn trần một cách có chủ đích để nó không độc chiếm được cái luồng duy nhất.</span></div>
+  <div class="lz-step"><span class="lz-k">Cái bảo đảm rút ra được</span><span class="lz-t">về mặt thống kê, chừng 10% số khoá có thể đã hết hạn mà còn đó</span><span class="lz-d">Không phải một cận cứng và không phải một cái hạn chót. Nếu một triệu khoá cùng hết hạn tại một thời điểm thì chúng được gỡ đi trong vài giây sau đó, không phải ngay lập tức.</span></div>
   <div class="lz-step"><span class="lz-k">Khi bộ nhớ căng</span><span class="lz-t">việc đẩy khoá lo nốt phần hết hạn chưa lo</span><span class="lz-d">Với <code>maxmemory</code> đã đặt và một chính sách <code>volatile-*</code>, những khoá có TTL trở thành ứng viên bị đẩy đi — thứ có thể gỡ chúng đi rất lâu TRƯỚC TTL của chúng (Chương 9).</span></div>
 </div>
 <pre><code><span class="tok-comment"># Ghi 200.000 khoá cùng hết hạn tại một thời điểm, rồi nhìn chúng biến đi</span>
@@ -473,6 +484,9 @@ done</code></pre>
  5s  keys=21440    expired=178560
  8s  keys=0        expired=200000</div>
 <div class="callout ok"><strong>Tám giây để gỡ 200.000 khoá vốn đều hết hạn ở giây thứ năm.</strong> Không có gì sai cả — đây là hết hạn chủ động đang làm đúng thứ nó được thiết kế để làm, cố ý rải công việc ra để cái luồng duy nhất vẫn đáp ứng được. Hệ quả vận hành là <code>DBSIZE</code> và <code>used_memory</code> tụt lại sau thực tế sau một đợt hết hạn hàng loạt, nên một biểu đồ bộ nhớ nằm ngang vài giây sau một làn sóng TTL là chuyện bình thường chứ không đáng báo động.</div>
+
+<p>Vẫn chuyện đó, chỉ với ba khoá. Hãy nhìn phần bộ nhớ, đừng chỉ nhìn câu trả lời.</p>
+${labEmbed('dev-lab', 'ttl', 'expire', 'vi', 'hết hạn ở giây thứ 5, bị xoá sau đó')}
 
 <h3>Bản sao KHÔNG tự làm hết hạn khoá</h3>
 <pre><code><span class="tok-comment"># Trên bản sao, đọc một khoá đã hết hạn về mặt lô-gíc</span>

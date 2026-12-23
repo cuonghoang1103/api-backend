@@ -48,6 +48,27 @@ export const DEV_LABS: Record<string, LabDef> = {
     presets: ['branch', 'ff', 'merge', 'rebase', 'shared'],
     load: () => import('./GitSim'),
   },
+  mvcc: {
+    en: 'Two sessions, one table', vi: 'Hai phiên, một bảng', chapterEn: 'SQL', chapterVi: 'SQL',
+    descEn: 'Two PostgreSQL sessions work on the same row. See which version each of them reads, who waits for whom, how an update gets lost, and how a deadlock ends.',
+    descVi: 'Hai phiên PostgreSQL làm việc trên cùng một dòng. Thấy mỗi bên đọc phiên bản nào, ai chờ ai, một lần ghi bị mất ra sao, và deadlock kết thúc thế nào.',
+    presets: ['read', 'snapshot', 'lost', 'lock', 'deadlock'],
+    load: () => import('./MvccSim'),
+  },
+  ttl: {
+    en: 'Redis: when a key ends', vi: 'Redis: khi một khoá hết hạn', chapterEn: 'Redis', chapterVi: 'Redis',
+    descEn: 'A key can be expired and still take up memory. See what a plain SET does to the time limit, why everybody misses at once, and how an old price gets back into the cache.',
+    descVi: 'Khoá có thể đã hết hạn mà vẫn chiếm bộ nhớ. Thấy lệnh SET trơn làm gì với thời hạn, vì sao mọi người cùng trượt một lúc, và giá cũ quay lại cache bằng đường nào.',
+    presets: ['expire', 'keep', 'stampede', 'lock', 'race'],
+    load: () => import('./TtlSim'),
+  },
+  bean: {
+    en: 'Spring: the life of a bean', vi: 'Spring: đời của một bean', chapterEn: 'Spring', chapterVi: 'Spring',
+    descEn: 'Follow the running line of a small Spring class and the objects it makes: constructor, injection, the stand-in in front of your bean, one field shared by all requests, and what kill −9 leaves behind.',
+    descVi: 'Theo dòng đang chạy của một lớp Spring nhỏ và những đối tượng nó tạo ra: constructor, tiêm phụ thuộc, vật thế thân đứng trước bean, một trường mà mọi request dùng chung, và kill −9 để lại gì.',
+    presets: ['start', 'proto', 'shared', 'proxy', 'stop'],
+    load: () => import('./BeanSim'),
+  },
   agent: {
     en: 'The agent loop, with a person in it', vi: 'Vòng lặp agent, có người duyệt', chapterEn: 'AI', chapterVi: 'AI',
     descEn: 'A model asks for tools, your program decides what may run, and you approve the refund. Includes an order hidden in the data and a loop that never stops.',

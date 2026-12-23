@@ -80,7 +80,7 @@ Mọi lượt không tính giờ (`luot.cheDo` khác `thi`) là phòng ôn. Lư�
 - **Câu chỉ có ảnh** (`src/services/exam/chuDe.ts`), theo thứ tự: (1) câu chữ hai thứ tiếng đã có trong kho đề, ghép sẵn ở
   `content/exams/_de-anh-song-ngu.json` bằng `scripts/exam-de-anh/ghep-song-ngu.mjs --ghi` (chạy lại khi thêm đề chữ hay đề ảnh);
   (2) bản CuongMini đã chép và dịch, lưu ở `app_settings` khoá `exam_dich:<băm đường ảnh>`, dùng chung cho mọi người;
-  (3) chữ máy đọc từ ảnh, kèm nút "Dịch đề sang tiếng Việt".
+  (3) chữ máy đọc từ ảnh, hiện ngay (tách sẵn đề và phương án bằng `lib/phongThi/docMay.ts`) trong lúc chờ bản dịch.
 - **Lịch sử hỏi CuongMini**: bảng `exam_ai_turns`, riêng từng người, theo câu (`lichSuHoi.ts`). Hiện ở cột phải, trang kết quả và thẻ "Đã hỏi" của `/exam`.
 - **Khoá khi đang thi**: `khoaDeDangThi.ts`. Có lượt tính giờ chưa nộp (tới 24 giờ sau khi hết giờ) thì câu của chính đề đó không ra ở luyện chương,
   luyện từng câu, phòng CuongMini, ôn lại câu sai, sổ tay, lịch sử hỏi. Lỗi 409 `DE_DANG_THI`. Tắt: `EXAM_KHOA_DANG_THI=0`.
@@ -94,3 +94,13 @@ Mọi lượt không tính giờ (`luot.cheDo` khác `thi`) là phòng ôn. Lư�
 | `GET /exams/hoi-ai?ma=&truoc=` | Mọi câu đã hỏi, gom theo câu, 20 câu mỗi trang |
 | `DELETE /exams/hoi-ai/:id`, `DELETE /exams/hoi-ai/cau/:khoa` | Xoá một lượt hỏi, hoặc mọi lượt của một câu |
 | `POST /exams/mock/:ma/fe` | thêm `cauIds`: ôn lại đúng các câu đó (chỉ khi `cheDo` là `luyen` hoặc `cuongmini`) |
+
+## Diện mạo và dịch nền (23/12/2026, đợt 3)
+
+- **Bìa môn** = ảnh `Course.thumbnailUrl` qua đúng component `AnhBia` của Academy, thêm nhãn EXAM (`components/phongThi/bia.tsx › BiaMon`). Môn không có ảnh tự
+  rơi về `BiaDuPhong`. `GET /exams/subjects` trả `bia` và `hoc` (đường dẫn khoá, null khi khoá chưa mở hoặc chưa có bài). Hình 3D cũ đã gỡ.
+- **Ba việc, ba màu, ba biểu tượng** ở mọi trang: `g.thi` (đồng hồ), `g.on` (sách mở), `g.hoc` (mũ tốt nghiệp); `data-nhe` là bản nhạt cho danh sách dài.
+  Học kỳ: thuộc tính `data-mua="SP|SU|FA"` đặt biến `--mua`. Mọi cặp màu đạt 4,5 ở sáng và tối; thêm màu mới thì đo lại.
+- **Hiện đề chữ** (`useHaiNgu().chu`, nhớ theo máy ở `pt-hai-ngu`): tắt thì câu có ảnh trang đề chỉ còn ảnh và các ô chữ cái, và không gọi dịch.
+- **Dịch nền** (`KhungThi › bomDich`): câu đang xem và ba câu kế, nhiều nhất hai lượt cùng lúc (ba nếu người học nhảy câu); gặp 400/403/429 thì nghỉ cho tới khi
+  bấm "Thử lại". Chỉ chạy khi `on.tuDich` (tài khoản Pro). Trần hạn mức vẫn kiểm ở máy chủ, kết quả dùng chung như trước.

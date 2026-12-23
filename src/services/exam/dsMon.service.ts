@@ -15,13 +15,22 @@ import { MO_PHONG_MON } from './moPhongConfig.js';
 import { thongTinMon, type NhomMon } from './monThi.js';
 
 export interface MonThi {
-  ma: string; ten: string; ky: number | null; nhom: NhomMon; hinh: string; web: boolean; tuKhoa: string;
+  ma: string; ten: string; ky: number | null; nhom: NhomMon; web: boolean; tuKhoa: string;
+  /** Ảnh bìa của khoá, đúng ảnh Academy và Courses đang hiện. */
+  bia: string | null;
+  /** Đường dẫn khoá học của môn; null khi khoá chưa mở hoặc chưa có bài nào. */
+  hoc: string | null;
   fe: number; pe: number; pt: number;
   /** Học kỳ của các đề ("SU26"), để tìm "FER202 SP26". */
   kys: string[];
   /** Đủ câu dạng chữ có đáp án để tạo đề trộn. */
   coTron: boolean;
 }
+
+/** Trường của khoá để dựng bìa và nút "Học môn này". Đếm bài thật thay cho cột total_lessons (cột đó có thể cũ). */
+const CHON_KHOA = { slug: true, thumbnailUrl: true, status: true, isPublished: true, sections: { where: { lessons: { some: { isPublished: true } } }, take: 1, select: { id: true } } } as const;
+const biaVaHoc = (c: { slug: string; thumbnailUrl: string | null; status: string; isPublished: boolean; sections: Array<{ id: number }> }) =>
+  ({ bia: c.thumbnailUrl || null, hoc: c.isPublished && c.status === 'PUBLISHED' && c.sections.length ? `/courses/${c.slug}` : null });
 
 const soKy = (ten?: string | null) => Number(/(\d+)/.exec(ten ?? '')?.[1]) || null;
 let nho: { luc: number; v: MonThi[] } | null = null;
@@ -32,9 +41,10 @@ export async function dsMon(): Promise<MonThi[]> {
     where: await deHien(),
     select: {
       kind: true, peType: true, code: true, title: true, _count: { select: { questions: true } },
-      course: { select: { id: true, title: true, slug: true, courseCode: true, academyType: true, semester: { select: { name: true } } } },
+      courseId: true,
     },
   });
+  const khoa = new Map((await prisma.course.findMany({ where: { id: { in: [...new Set(de.map((e) => e.courseId))] } }, select: { id: true, title: true, courseCode: true, academyType: true, semester: { select: { name: true } }, ...CHON_KHOA } })).map((c) => [c.id, c]));
   const peLab = await prisma.codeExercise.groupBy({ by: ['trackId'], where: { kind: 'pe', status: 'PUBLISHED', track: { status: 'PUBLISHED', slug: { endsWith: '-practice' } } }, _count: { _all: true } });
   const track = await prisma.codeTrack.findMany({ where: { id: { in: peLab.map((x) => x.trackId) } }, select: { id: true, slug: true } });
   const labTheoMa = new Map(track.map((t) => [t.slug.replace(/-practice$/, ''), peLab.find((x) => x.trackId === t.id)?._count._all ?? 0]));
@@ -46,12 +56,13 @@ export async function dsMon(): Promise<MonThi[]> {
   const m = new Map<number, MonThi & { ds: Set<string> }>();
   for (const e of de) {
     if (!e._count.questions) continue; // đề chưa có câu thì không đếm (EX-08)
-    const c = e.course;
+    const c = khoa.get(e.courseId)!;
     const web = c.academyType !== 'FPT' || !c.courseCode;
     const ma = web ? c.slug : c.courseCode!;
     let a = m.get(c.id);
     if (!a) {
-      a = { ma, ...thongTinMon(ma, c.title), ky: web ? null : soKy(c.semester?.name), web, fe: 0, pe: web ? 0 : labTheoMa.get(ma.toLowerCase()) ?? 0, pt: 0, kys: [], coTron: (chu.get(c.id) ?? 0) >= 10, ds: new Set() };
+      const { ten, nhom, tuKhoa } = thongTinMon(ma, c.title);
+      a = { ma, ten, nhom, tuKhoa, ...biaVaHoc(c), ky: web ? null : soKy(c.semester?.name), web, fe: 0, pe: web ? 0 : labTheoMa.get(ma.toLowerCase()) ?? 0, pt: 0, kys: [], coTron: (chu.get(c.id) ?? 0) >= 10, ds: new Set() };
       m.set(c.id, a);
     }
     a[loaiDe(e).toLowerCase() as 'fe' | 'pe' | 'pt'] += 1;
@@ -75,7 +86,7 @@ export interface DeCuaMon {
 
 export async function deCuaMon(ma: string, userId?: number) {
   const mon = await timMon(ma);
-  const course = await prisma.course.findUniqueOrThrow({ where: { id: mon.id }, select: { semester: { select: { name: true } } } });
+  const course = await prisma.course.findUniqueOrThrow({ where: { id: mon.id }, select: { semester: { select: { name: true } }, ...CHON_KHOA } });
   const web = mon.ma === mon.slug;
   const rows = await prisma.exam.findMany({
     where: { courseId: mon.id, ...(await deHien()) },
@@ -125,10 +136,10 @@ export async function deCuaMon(ma: string, userId?: number) {
   for (const e of lab) {
     de.push({ id: e.id, nguon: 'CODELAB', loai: 'PE', ma: null, ky: null, nam: null, nhan: e.title.includes('|||') ? e.title : `${e.title}|||${e.title}`, soCau: null, phut: e.estimatedMinutes || 85, dang: 'CHU', kind: 'PE', peType: 'CODE', coDapAn: 'DU', thamKhao: false, coGiven: true, coMayCham: coMayChamTrinhDuyet(e.testsJson, e.gradeKind), that: false, luu: false, peZip: true, my: null });
   }
-  const tt = thongTinMon(mon.ma, mon.title);
+  const { ten, nhom, tuKhoa } = thongTinMon(mon.ma, mon.title);
   return {
     mon: {
-      ma: mon.ma, slug: mon.slug, courseId: mon.id, ...tt, web, ky: web ? null : soKy(course.semester?.name),
+      ma: mon.ma, slug: mon.slug, courseId: mon.id, ten, nhom, tuKhoa, ...biaVaHoc(course), web, ky: web ? null : soKy(course.semester?.name),
       fe: de.filter((d) => d.loai === 'FE').length, pe: de.filter((d) => d.loai === 'PE').length, pt: de.filter((d) => d.loai === 'PT').length, diemDat: diemDat(10),
     },
     de,

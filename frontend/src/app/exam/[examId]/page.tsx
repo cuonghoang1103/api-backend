@@ -24,7 +24,7 @@ async function layBia(ma: string): Promise<MonDau | null> {
     } catch { /* dùng bản cũ nếu có */ }
   }
   const m = nho?.ds.find((x) => x.ma.toLowerCase() === ma.toLowerCase());
-  return m ? { ma: m.ma, ten: m.ten, ky: m.ky, nhom: m.nhom, hinh: m.hinh, web: m.web, tuKhoa: '', fe: m.fe, pe: m.pe, pt: m.pt } : null;
+  return m ? { ma: m.ma, ten: m.ten, ky: m.ky, nhom: m.nhom, bia: m.bia ?? null, hoc: m.hoc ?? null, web: m.web, tuKhoa: '', fe: m.fe, pe: m.pe, pt: m.pt } : null;
 }
 
 export async function generateMetadata({ params }: { params: { examId: string } }): Promise<Metadata> {

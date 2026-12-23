@@ -101,3 +101,11 @@ it('các chốt của phòng thi còn nguyên trên giao diện mới', () => {
   assert.match(doc('../../app/exam/ExamQuestionComments.tsx'), /r\.data\.dangThi \?/);
   const giau = doc('../../app/exam/ExamRichContent.tsx'); assert.ok(giau.includes('thayBangSoDo') && giau.includes("import './exam.css'") && !giau.includes("theme: 'dark'"));
 });
+
+it('chữ máy đọc: tách phương án khi đủ và đúng thứ tự, không đủ thì giữ nguyên', async () => {
+  const { tachDocMay } = await import('./docMay');
+  assert.deepEqual(tachDocMay('(See picture)\nPick one\n(i) x\nA. (i)\nNK\nB. (ii)\nc. 3', 3), { de: '(See picture)\nPick one\n(i) x', pa: ['(i)\nNK', '(ii)', '3'] });
+  // Danh sách a, b của đề nằm trước cụm phương án.
+  assert.deepEqual(tachDocMay('Choose:\na. one\nb. two\nA. only a\nB. both', 2), { de: 'Choose:\na. one\nb. two', pa: ['only a', 'both'] });
+  assert.equal(tachDocMay('Pick\nA. 1\nC. 3', 3).pa, null); assert.equal(tachDocMay('A. 1\nB. 2', 2).pa, null);
+});

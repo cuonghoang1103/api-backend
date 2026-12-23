@@ -5,15 +5,18 @@
  * Bộ lọc, chữ tìm và phần đang mở nằm trong địa chỉ, nên quay lại hoặc gửi liên kết đều ra đúng màn hình cũ (EX-05).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import toast from 'react-hot-toast';
+import { Files } from 'lucide-react';
 import { useAcademyProfile } from '@/hooks/useAcademyProfile';
 import { useNgonNguDe } from '@/app/exam/useNgonNguDe';
 import { examMockApi } from '@/lib/api';
-import { loiCua, phongThiApi, type MonThi, type NhomMon } from '@/lib/phongThi/api';
+import { loiCua, phongThiApi, type LoaiDe, type MonThi, type NhomMon } from '@/lib/phongThi/api';
 import { boDau, chuoiTim, goiYMa, khop, tachTu } from '@/lib/phongThi/timMon';
 import { useAuthStore } from '@/store/authStore';
-import { anhMon, chu, dem, diem1, ghiDiaChi, Hop, MAU_NHOM, ten, TEN_NHOM, useNhoCuon, type L } from './dungChung';
+import { BiaMon, BtHoc, BtLoai, BtOn, BtThi, Vong } from './bia';
+import { chu, dem, diem1, ghiDiaChi, Hop, MAU_NHOM, ten, TEN_LOAI, TEN_NHOM, useNhoCuon, type L } from './dungChung';
 import LichSuThi from './LichSuThi';
 import SoTayThi from './SoTayThi';
 import DaHoiThi from './DaHoiThi';
@@ -53,7 +56,7 @@ export default function TrangMonThi() {
   const [loi, setLoi] = useState(false);
   const [toi, setToi] = useState<CuaToi | null>(null);
   const [nganhMa, setNganhMa] = useState<Map<string, number> | null>(null);
-  const [dangMo, setDangMo] = useState(false);
+  const [dangMo, setDangMo] = useState<'thi' | 'cuongmini' | null>(null);
 
   const nap = useCallback(() => {
     setLoi(false);
@@ -126,19 +129,19 @@ export default function TrangMonThi() {
 
   const dat = (f: () => void) => { f(); setSoHien(BUOC); };
   const x = mo ? chuan.find((m) => m.ma === mo) ?? null : null;
-  const mauSo = (m: MonThi) => ([['fe', 'FE'], ['pe', 'PE'], ['pt', t('kiểm tra', m.pt === 1 ? 'test' : 'tests')]] as const).filter(([k]) => m[k] > 0);
+  const mauSo = (m: MonThi) => ([['fe', 'FE'], ['pe', 'PE'], ['pt', 'PT']] as const).filter(([k]) => m[k] > 0);
   const tieuDe = (() => {
     const n = t(`${kq.length} môn`, dem(kq.length, 'course'));
     if (tu.length) return t(`${kq.length} môn khớp`, `${dem(kq.length, 'course')} found`);
     return [n, ky ? t(`kỳ ${ky}`, `term ${ky}`) : '', nhom ? TEN_NHOM[nhom][L === 'vi' ? 0 : 1].toLowerCase() : ''].filter(Boolean).join(', ');
   })();
 
-  const thiNgay = async (m: MonThi) => {
+  const moNgay = async (m: MonThi, cheDo: 'thi' | 'cuongmini') => {
     if (!dangNhap) { router.push(`/login?callbackUrl=${encodeURIComponent(`/exam/${m.ma}`)}`); return; }
     if (!m.coTron) { router.push(`/exam/${m.ma}`); return; }
-    setDangMo(true);
-    try { const r = await examMockApi.startFe(m.ma, { cheDo: 'thi' }); router.push(`/exam/phong/${r.data.data.attemptId}`); }
-    catch (e) { setDangMo(false); toast.error(loiCua(e, t('Chưa mở được đề. Thử lại nhé.', 'Could not open a paper. Please try again.'), L)); }
+    setDangMo(cheDo);
+    try { const r = await examMockApi.startFe(m.ma, { cheDo }); router.push(`/exam/phong/${r.data.data.attemptId}`); }
+    catch (e) { setDangMo(null); toast.error(loiCua(e, t('Chưa mở được đề. Thử lại nhé.', 'Could not open a paper. Please try again.'), L)); }
   };
 
   const the = (m: (typeof chuan)[number]) => ({
@@ -147,7 +150,7 @@ export default function TrangMonThi() {
   });
 
   return (
-    <div className={g.goc} data-ml={L}>
+    <div className={`${g.goc} ${g.nenSau}`} data-ml={L}>
       <div className={s.bao}>
         <header className={s.dau}>
           <h1>{t('Phòng thi', 'Exam Room')}</h1>
@@ -197,7 +200,7 @@ export default function TrangMonThi() {
                 <h2>{t('Có đề', 'Has papers')}</h2>
                 <div className={s.o4}>
                   {([['fe', 'FE', t('Thi cuối kỳ, trắc nghiệm', 'Final exam, multiple choice')], ['pe', 'PE', t('Thi thực hành', 'Practical exam')], ['pt', 'PT', t('Kiểm tra tiến độ, quiz', 'Progress tests and quizzes')]] as Array<[Co, string, string]>).map(([k, n, y]) => (
-                    <button key={k} type="button" aria-pressed={co === k} title={y} aria-label={`${n}: ${y}`} onClick={() => dat(() => setCo(co === k ? '' : k))}>{n}</button>
+                    <button key={k} type="button" aria-pressed={co === k} title={y} aria-label={`${n}: ${y}`} onClick={() => dat(() => setCo(co === k ? '' : k))}><BtLoai loai={n as LoaiDe} co={17} />{n}</button>
                   ))}
                 </div>
               </div>
@@ -237,15 +240,15 @@ export default function TrangMonThi() {
               {!bang ? (
                 <div className={s.luoi}>
                   {kq.slice(0, soHien).map((m) => (
-                    <a key={m.ma} className={s.mon} {...the(m)}>
-                      <div className={s.anh} style={{ background: MAU_NHOM[m.nhom] }}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={anhMon(m.hinh)} alt="" loading="lazy" width={640} height={440} />
-                        {toi?.diem[m.ma] != null && <em title={t('Điểm cao nhất của bạn', 'Your best score')}><span className="sr-only">{t('Điểm cao nhất ', 'Best score ')}</span>{diem1(toi.diem[m.ma], L)}</em>}
+                    <a key={m.ma} className={s.mon} style={{ ['--nh' as string]: MAU_NHOM[m.nhom] }} {...the(m)}>
+                      <BiaMon m={m} L={L} className={s.bia}>
+                        {toi?.diem[m.ma] != null && <em title={t('Điểm cao nhất của bạn', 'Your best score')}><Vong co={44} phan={toi.diem[m.ma] / 10} kieu={toi.diem[m.ma] >= 5 ? 'dat' : 'chua'}><span className="sr-only">{t('Điểm cao nhất ', 'Best score ')}</span>{diem1(toi.diem[m.ma], L)}</Vong></em>}
+                      </BiaMon>
+                      <div className={s.thanMon}>
+                        <b className={s.ma}>{m.web ? ten(m.ten, L) : m.ma}</b>
+                        {!m.web && <h3>{ten(m.ten, L)}</h3>}
+                        <div className={s.so}>{mauSo(m).map(([k, n]) => <span key={k} title={TEN_LOAI[n][L === 'vi' ? 0 : 1]}><BtLoai loai={n} co={16} /><b>{m[k]}</b> {n}</span>)}</div>
                       </div>
-                      <b className={s.ma}>{m.web ? ten(m.ten, L) : m.ma}</b>
-                      {!m.web && <h3>{ten(m.ten, L)}</h3>}
-                      <div className={s.so}>{mauSo(m).map(([k, n]) => <span key={k}><b>{m[k]}</b> {n}</span>)}</div>
                     </a>
                   ))}
                 </div>
@@ -253,8 +256,7 @@ export default function TrangMonThi() {
                 <div className={s.bang}>
                   {kq.slice(0, soHien).map((m) => (
                     <a key={m.ma} className={s.hang} {...the(m)}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={anhMon(m.hinh)} alt="" loading="lazy" width={64} height={44} style={{ background: MAU_NHOM[m.nhom] }} />
+                      <BiaMon m={m} L={L} className={s.biaNho} />
                       <b className={s.an}>{m.web ? '' : m.ma}</b>
                       <span className={s.ten}>{ten(m.ten, L)}</span>
                       <span className={s.hep}>{kyCua(m) ? t(`Kỳ ${kyCua(m)}`, `Term ${kyCua(m)}`) : ''}</span>
@@ -271,23 +273,22 @@ export default function TrangMonThi() {
         {x && (
           <Hop nhan={t(`Xem nhanh ${x.ma}`, `Quick view of ${x.ma}`)} dong={() => setMo(null)} lop={s.ngan} nhanDong={t('Đóng', 'Close')}>
             <button type="button" className={s.dongn} onClick={() => setMo(null)}>{t('Đóng', 'Close')}</button>
-            <div className={s.anh} style={{ background: MAU_NHOM[x.nhom] }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={anhMon(x.hinh)} alt="" />
-            </div>
+            <BiaMon m={x} L={L} className={s.biaTo} />
             <div className={s.trongn}>
               <div>
                 <b className={s.ma} style={x.web ? { fontSize: 30 } : undefined}>{x.web ? ten(x.ten, L) : x.ma}</b>
                 {!x.web && <h2>{ten(x.ten, L)}</h2>}
                 <p className={g.mo}>{[L === 'vi' && !x.web && x.ten.split('|||')[0] !== x.ten.split('|||')[1] ? x.ten.split('|||')[0] : '', x.web ? t('Khoá web', 'Web course') : kyCua(x) ? t(`kỳ ${kyCua(x)}`, `term ${kyCua(x)}`) : ''].filter(Boolean).join(', ')}</p>
               </div>
-              <div className={g.nut}>
-                {x.coTron && <button type="button" className={g.chinh} data-dau disabled={dangMo} onClick={() => void thiNgay(x)}>{dangMo ? t('Đang mở đề', 'Opening') : t('Thi thử ngay', 'Start a mock exam')}</button>}
-                <a className={x.coTron ? g.phu : g.chinh} href={`/exam/${x.ma}`} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); router.push(`/exam/${x.ma}`); }}>{t('Mở trang môn', 'Open course page')}</a>
+              <div className={s.viec}>
+                {x.coTron && <button type="button" className={g.thi} data-dau disabled={!!dangMo} onClick={() => void moNgay(x, 'thi')}><BtThi />{dangMo === 'thi' ? t('Đang mở đề', 'Opening') : t('Thi thử ngay', 'Start a mock exam')}</button>}
+                {x.coTron && <button type="button" className={g.on} disabled={!!dangMo} onClick={() => void moNgay(x, 'cuongmini')}><BtOn />{dangMo === 'cuongmini' ? t('Đang mở đề', 'Opening') : t('Ôn cùng CuongMini', 'Study with CuongMini')}</button>}
+                <a className={g.phu} href={`/exam/${x.ma}`} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); router.push(`/exam/${x.ma}`); }}><Files size={18} strokeWidth={2.1} aria-hidden="true" />{t('Xem tất cả đề', 'See all papers')}</a>
+                {x.hoc && <Link className={g.hoc} href={x.hoc}><BtHoc />{t('Học môn này', 'Take this course')}</Link>}
               </div>
               <ul className={s.loai}>
-                {([[x.fe, t('Đề cuối kỳ (FE)', 'Final exams (FE)'), t('Trắc nghiệm, chấm ngay', 'Multiple choice, marked at once')], [x.pe, t('Đề thực hành (PE)', 'Practical exams (PE)'), t('Làm trên máy hoặc viết, có tiêu chí chấm', 'On your machine or in writing, with a rubric')], [x.pt, t('Kiểm tra tiến độ (PT)', 'Progress tests (PT)'), t('Đề ngắn theo chương', 'Short papers by chapter')]] as Array<[number, string, string]>)
-                  .filter(([n]) => n > 0).map(([n, a, b]) => <li key={a}><b>{n}</b><div>{a}<br /><span>{b}</span></div></li>)}
+                {([['FE', x.fe, t('Đề cuối kỳ (FE)', 'Final exams (FE)'), t('Trắc nghiệm, chấm ngay', 'Multiple choice, marked at once')], ['PE', x.pe, t('Đề thực hành (PE)', 'Practical exams (PE)'), t('Làm trên máy hoặc viết, có tiêu chí chấm', 'On your machine or in writing, with a rubric')], ['PT', x.pt, t('Kiểm tra tiến độ (PT)', 'Progress tests (PT)'), t('Đề ngắn theo chương', 'Short papers by chapter')]] as Array<[LoaiDe, number, string, string]>)
+                  .filter(([, n]) => n > 0).map(([k, n, a, b]) => <li key={a}><i><BtLoai loai={k} co={20} /></i><b>{n}</b><div>{a}<br /><span>{b}</span></div></li>)}
               </ul>
             </div>
           </Hop>

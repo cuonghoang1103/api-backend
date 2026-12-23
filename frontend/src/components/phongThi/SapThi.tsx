@@ -7,7 +7,8 @@ import toast from 'react-hot-toast';
 import { examMockApi } from '@/lib/api';
 import { loiCua, phongThiApi, type LuotThi, type MonThi } from '@/lib/phongThi/api';
 import { conNgay, ngayVn } from '@/lib/phongThi/ngayThi';
-import { anhMon, chu, dem, Hop, MAU_NHOM, ten, type L } from './dungChung';
+import { BiaMon, BtOn, BtThi } from './bia';
+import { chu, dem, Hop, ten, type L } from './dungChung';
 import g from './goc.module.css';
 import s from './trangMonThi.module.css';
 
@@ -44,15 +45,14 @@ export default function SapThi({ L, toi, mon, dangNhap, doi }: { L: L; toi: CuaT
           const m = mauMon(l.ma); const conPhut = l.hetHan ? Math.max(0, Math.round((Date.parse(l.hetHan) - Date.now()) / 60_000)) : null;
           return (
             <div key={l.id}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={anhMon(m?.hinh ?? 'xu')} alt="" style={{ background: m ? MAU_NHOM[m.nhom] : undefined }} />
+              <BiaMon m={m ?? { ma: l.ma, ten: l.tenMon, web: false, bia: null }} L={L} className={s.biaLam} />
               <div className={s.giua}>
                 <p>{l.cheDo === 'thi' ? t('Đang làm dở', 'In progress') : l.cheDo === 'luyen' ? t('Đang luyện dở', 'Practice in progress') : t('Đang học cùng CuongMini', 'Studying with CuongMini')}</p>
                 <b>{[m?.web ? ten(m.ten, L) : l.ma, ten(l.nhan, L).replace(/^./, (c) => c.toLowerCase()), l.ky].filter(Boolean).join(', ')}</b>
                 {l.loai !== 'PE' && <p>{t(`Đã làm ${l.daLam} trên ${l.soCau} câu`, `${l.daLam} of ${dem(l.soCau, 'question')} done`)}{conPhut != null ? t(`, còn ${conPhut} phút`, `, ${conPhut} min left`) : ''}</p>}
                 {l.loai !== 'PE' && l.soCau > 0 && <div className={s.vach}><i style={{ width: `${Math.min(100, (l.daLam / l.soCau) * 100)}%` }} /></div>}
               </div>
-              <Link className={g.chinh} href={`/exam/phong/${l.id}`}>{t('Làm tiếp', 'Resume')}</Link>
+              <Link className={l.cheDo === 'thi' ? g.thi : g.on} href={`/exam/phong/${l.id}`}>{l.cheDo === 'thi' ? <BtThi /> : <BtOn />}{l.cheDo === 'thi' ? t('Làm tiếp', 'Resume') : t('Ôn tiếp', 'Resume')}</Link>
             </div>
           );
         })}
@@ -64,7 +64,7 @@ export default function SapThi({ L, toi, mon, dangNhap, doi }: { L: L; toi: CuaT
               <b>{mauMon(dau.ma)?.web ? ten(mauMon(dau.ma)!.ten, L) : dau.ma}, {dau.loai}</b>
               <p>{chuong?.ma === dau.ma && chuong.tong > 0 ? (chuong.da < chuong.tong ? t(`Mới luyện ${chuong.da} trên ${chuong.tong} chương`, `${chuong.da} of ${dem(chuong.tong, 'chapter')} practised`) : t('Đã luyện đủ các chương', 'All chapters practised')) : new Date(`${dau.ngay}T00:00:00`).toLocaleDateString(L === 'vi' ? 'vi-VN' : 'en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' })}</p>
             </div>
-            <Link className={g.phu} href={`/exam/${dau.ma}?the=chuong`}>{t('Ôn', 'Revise')}</Link>
+            <Link className={g.on} data-nhe href={`/exam/${dau.ma}?the=chuong`}><BtOn />{t('Ôn', 'Revise')}</Link>
             <button type="button" className={g.lk} onClick={() => setDat(dau.ma)}>{t('Sửa', 'Edit')}</button>
           </div>
         )}

@@ -14,9 +14,24 @@ span.vi[data-kem='true'] { margin-top: .2em; }
 
 .hienVi { margin-top: 10px; }
 .tra, .tra button { cursor: help !important; }
-.banChu { margin-top: 14px; padding: 16px 18px; border-radius: 13px; background: var(--m); }
-.banChu h3 { font-size: 15px; font-weight: 600; color: var(--n2); margin-bottom: 8px; }
-.banChu .may { white-space: pre-wrap; overflow-wrap: anywhere; font-size: calc(17px * var(--co, 1)); line-height: 1.55; }
+.thanh .tich { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 14px 0 11px; border-radius: 10px; font-weight: 700; font-size: 15px; color: var(--on); background: color-mix(in srgb, var(--on) 12%, var(--m)); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--on) 40%, transparent) inset; }
+.tich i { width: 22px; height: 22px; border-radius: 6px; box-shadow: 0 0 0 2px var(--on) inset; display: grid; place-items: center; }
+.tich[aria-checked='true'] i { background: var(--on); color: var(--on-c); }
+.khoiChu { margin-bottom: 16px; }
+.khoiChu .may { white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 500; }
+.cho { display: grid; gap: 11px; padding: 10px 0 4px; }
+.cho i { height: calc(15px * var(--co, 1)); border-radius: 5px; background: var(--m2); animation: tho 1.5s ease-in-out infinite; }
+.cho i:last-child { width: 58%; }
+@keyframes tho { 50% { opacity: .5; } }
+.tt { color: var(--n2); font-size: 14px; line-height: 1.5; margin-top: 8px; }
+.tt[data-chay='true']::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border-radius: 50%; border: 2px solid var(--v); border-top-color: var(--on); animation: quay .8s linear infinite; }
+@keyframes quay { to { transform: rotate(1turn); } }
+.goc { margin-top: 14px; }
+.goc summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; gap: 9px; font-weight: 600; color: var(--n2); list-style: none; }
+.goc summary::-webkit-details-marker { display: none; }
+.goc summary::before { content: ''; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2.2px 2.2px 0; transform: rotate(-45deg); }
+.goc[open] summary::before { transform: rotate(45deg) translate(-2px, -2px); }
+.goc summary:hover { color: var(--c); }
 .tuKhoa { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .tuKhoa button { min-height: 44px; padding: 6px 13px; border-radius: 10px; background: var(--m2); font-size: 15px; line-height: 1.35; }
 .tuKhoa button b { font-weight: 700; }

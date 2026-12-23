@@ -6,7 +6,9 @@ export type LoaiDe = 'FE' | 'PE' | 'PT';
 export type NhomMon = 'lap-trinh' | 'he-thong' | 'toan' | 'ngon-ngu' | 'chinh-tri' | 'thiet-ke' | 'kinh-doanh' | 'ky-nang';
 
 export interface MonThi {
-  ma: string; ten: string; ky: number | null; nhom: NhomMon; hinh: string; web: boolean; tuKhoa: string;
+  ma: string; ten: string; ky: number | null; nhom: NhomMon; web: boolean; tuKhoa: string;
+  /** Ảnh bìa của khoá (cùng nguồn với Academy) và đường dẫn khoá học, null khi khoá chưa mở. */
+  bia: string | null; hoc: string | null;
   fe: number; pe: number; pt: number; kys: string[]; coTron: boolean;
 }
 /** Phần bìa của một môn. */

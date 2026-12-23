@@ -1,11 +1,16 @@
 /* Đặt lại thẻ bằng :where() để mọi lớp của module thắng được; viết `.goc p` là lề của .ghi, .nhan mất tác dụng. */
 /* Phòng thi — màu và nút dùng chung (theo Mau-phong-thi). Nền tối bám html.theme-dark của web, không dùng dark:. */
 .goc {
-  --n: #f3f4f6; --m: #fff; --m2: #e6e9ee; --v: #cfd4dc; --v2: #7d8593; --c: #14161a; --n2: #535a66; --ok: #0b7a4b; --cam: #a34700; --tr: #14161a; --trc: #fff; --roi: #23716a; --thanh: #2f9d90;
+  --n: #f1f4f8; --m: #fff; --m2: #e5eaf1; --v: #ccd4df; --v2: #758194; --c: #121821; --n2: #4d5767; --ok: #087044; --cam: #a34700; --tr: #121821; --trc: #fff; --roi: #0f6b63; --thanh: #2f9d90;
+  /* Ba việc: thi (đỏ son), ôn (xanh ngọc), học (vàng chữ bìa môn). Ba học kỳ: xuân (hoa đào), hè (biển), thu (lá). */
+  --thi: #b23a12; --thi-c: #fff; --on: #0f6b63; --on-c: #fff; --hoc: #7a5300; --hoc-n: #f5c451; --hoc-c: #231800;
+  --xuan: #a92a58; --he: #0b62a0; --thu: #8a4b06;
   background: var(--n); color: var(--c); font: 400 15.5px/1.5 'Be Vietnam Pro', system-ui, sans-serif; -webkit-font-smoothing: antialiased;
 }
 :global(html.theme-dark) .goc {
-  --n: #0f1012; --m: #17191d; --m2: #22252b; --v: #343942; --v2: #717986; --c: #f1f2f4; --n2: #a7adb8; --ok: #56c596; --cam: #ff9d5c; --tr: #f1f2f4; --trc: #101216; --roi: #2a7068; --thanh: #2f9d90;
+  --n: #0d1218; --m: #161d26; --m2: #212b37; --v: #323e4d; --v2: #72809a; --c: #eef2f6; --n2: #a5b0bf; --ok: #56c596; --cam: #ff9d5c; --tr: #eef2f6; --trc: #0d1218; --roi: #1f7a70; --thanh: #2f9d90;
+  --thi: #ff9670; --thi-c: #260d03; --on: #58d3c1; --on-c: #04211d; --hoc: #f5c451;
+  --xuan: #ff9fbd; --he: #7cc7ff; --thu: #f2b566;
 }
 .goc, .goc * { box-sizing: border-box; }
 :where(.goc) button, :where(.goc) input, :where(.goc) select, :where(.goc) textarea { font: inherit; color: inherit; }
@@ -24,6 +29,23 @@
 .goc .phu { flex: none; min-height: 44px; padding: 0 15px; border-radius: 10px; box-shadow: 0 0 0 1.5px var(--v) inset; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }
 .goc .phu:hover { background: var(--m2); }
 .goc .phu:disabled { opacity: .45; background: none; }
+/* Nút theo việc. Mặc định là nút đặc; data-nhe là bản nhạt cho danh sách dài. */
+.goc :is(.thi, .on, .hoc) { flex: none; min-height: 46px; padding: 0 18px; border-radius: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center; transition: transform .16s, box-shadow .16s, background-color .16s; --mv: var(--thi); }
+.goc .on { --mv: var(--on); }
+.goc .hoc { --mv: var(--hoc); }
+.goc .thi:not([data-nhe]) { background: var(--thi); color: var(--thi-c); }
+.goc .on:not([data-nhe]) { background: var(--on); color: var(--on-c); }
+.goc .hoc:not([data-nhe]) { background: var(--hoc-n); color: var(--hoc-c); }
+.goc :is(.thi, .on, .hoc)[data-nhe] { min-height: 44px; padding: 0 14px; color: var(--mv); background: color-mix(in srgb, var(--mv) 12%, var(--m)); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--mv) 38%, transparent) inset; }
+.goc :is(.thi, .on, .hoc):hover { transform: translateY(-1px); box-shadow: 0 5px 14px color-mix(in srgb, var(--mv) 30%, transparent); }
+.goc :is(.thi, .on, .hoc)[data-nhe]:hover { background: color-mix(in srgb, var(--mv) 20%, var(--m)); box-shadow: 0 0 0 1.5px var(--mv) inset; }
+.goc :is(.thi, .on, .hoc):disabled { opacity: .55; transform: none; box-shadow: none; }
+.goc [data-mua='SP'] { --mua: var(--xuan); }
+.goc [data-mua='SU'] { --mua: var(--he); }
+.goc [data-mua='FA'] { --mua: var(--thu); }
+/* Nền trang có chiều sâu: một vệt sáng rất nhạt trên đầu, không chuyển động. Phòng thi (.pt) không dùng. */
+.nenSau { background-image: radial-gradient(1100px 420px at 18% -60px, color-mix(in srgb, var(--on) 11%, transparent), transparent 72%), radial-gradient(900px 380px at 88% -80px, color-mix(in srgb, var(--hoc-n) 10%, transparent), transparent 70%); background-repeat: no-repeat; }
+
 .goc .phu[data-bat='true'] { box-shadow: 0 0 0 2px var(--cam) inset; color: var(--cam); }
 .goc .lk { color: var(--n2); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
 .goc .lk:hover { color: var(--c); }
@@ -40,4 +62,4 @@
 .nut { display: flex; gap: 9px; flex-wrap: wrap; }
 .nut > * { flex: 1 1 auto !important; }
 @media (max-width: 560px) { .hop { left: 0; right: 0; bottom: 0; top: auto; transform: none; width: 100%; border-radius: 20px 20px 0 0; padding: 22px 18px calc(22px + env(safe-area-inset-bottom, 0px)); max-height: 88dvh; } }
-@media (prefers-reduced-motion: reduce) { .goc *, .goc { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .goc *, .goc { transition: none !important; animation: none !important; } .goc :is(.thi, .on, .hoc):hover { transform: none; } }

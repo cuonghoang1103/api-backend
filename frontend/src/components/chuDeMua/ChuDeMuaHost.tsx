@@ -15,6 +15,7 @@ import { giaiLe, lopMuaCanDung, type Mua } from '@/lib/chuDeMua/logic';
 
 const NenMuaCanvas = dynamic(() => import('./NenMuaCanvas'), { ssr: false });
 const BangChonChuDe = dynamic(() => import('./BangChonChuDe'), { ssr: false });
+const LopCanh = dynamic(() => import('./canh/LopCanh'), { ssr: false });
 const LopMuaV2 = dynamic(() => import('./v2/LopMuaV2'), { ssr: false });
 
 /** `prefers-reduced-motion` của hệ điều hành (class `reduce-motion` là công tắc của web, đọc ở useDomChuDe). */
@@ -60,6 +61,8 @@ export default function ChuDeMuaHost() {
   if (uiV2 === null) return null; // chưa biết giao diện nào ⇒ đợi, đừng dựng nhầm rồi gỡ
   const lop = lopMuaCanDung({ mua, yen, uiV2, hieuUng: hieuUngDong });
   if (!lop) return bangChon;
+  // Tuyết chỉ của mùa đông, Noel và Năm mới; mọi chủ đề khác là một cảnh nhỏ (canh/LopCanh.tsx)
+  if (lop === 'v2' && mua !== 'dong') return <>{bangChon}<LopCanh key={giaiLe(datLe) ?? mua} mua={mua as Mua} le={giaiLe(datLe)} yen={giamHdh || giamClass} /></>;
   if (lop === 'v2') return <>{bangChon}<LopMuaV2 key={`${muc}${giaiLe(datLe) ?? ''}${mua}`} mua={mua as Mua} le={giaiLe(datLe)} toi={toi} giam={giamHdh} dungYen={giamClass} /></>;
   // 27/10/2026: "Giảm chuyển động" của HỆ ĐIỀU HÀNH (nhiều Mac bật sẵn để tiết kiệm pin) không còn làm đứng yên hẳn —
   // chỉ chậm còn một nửa. Đứng yên khi người dùng tắt "Hiệu ứng động" hoặc bật Giảm chuyển động của CHÍNH web.

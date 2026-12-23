@@ -12,7 +12,7 @@ import { useNutNoiStore } from './nutNoiStore';
 
 const KHOA = 'cm.daChao';
 export default function ChoTrangChu({ en }: { en: boolean }) {
-  const bat = usePreferencesStore((s) => s.hienTroLy) !== false; const ref = useRef<HTMLButtonElement>(null); const datChoTrang = useNutNoiStore((s) => s.datChoTrang); const mo = useNutNoiStore((s) => s.mo); const ban = useNutNoiStore((s) => s.ban);
+  const bat = usePreferencesStore((s) => s.hienTroLy) !== false; const ref = useRef<HTMLButtonElement>(null); const datChoTrang = useNutNoiStore((s) => s.datChoTrang); const mo = useNutNoiStore((s) => s.mo); const ban = useNutNoiStore((s) => s.ban); const coCanh = useNutNoiStore((s) => s.coCanh);
   const [re, datRe] = useState(false); const [chao, datChao] = useState(false);
   useEffect(() => {
     const el = ref.current; if (!bat || !el) return undefined; const io = new IntersectionObserver(([x]) => { const thay = x.isIntersecting; khiNgungCuon(el, () => datChoTrang(thay)); }, { rootMargin: '-64px 0px 0px 0px', threshold: 0.35 }); io.observe(el);
@@ -25,7 +25,7 @@ export default function ChoTrangChu({ en }: { en: boolean }) {
   if (!bat) return null;
   const ten = en ? 'Ask CuongMini' : 'Hỏi CuongMini';
   return (
-    <div className="cm-cho">
+    <div className="cm-cho" style={coCanh ? { visibility: 'hidden' } : undefined}>
       <span className="cm-cho-chao" data-hien={chao || undefined} role="status">{chao && (en ? 'I am CuongMini. Ask me anything.' : 'Mình là CuongMini, hỏi mình gì cũng được.')}</span>
       <button ref={ref} type="button" className="cmr-fab cm-cho-nut" onClick={() => { datChao(false); mo(); }} onMouseEnter={() => datRe(true)} onMouseLeave={() => datRe(false)} aria-label={ten} title={ten}>
         <CuongMiniRobot size={84} mood={chao ? 'vay' : 'thuong'} hover={re && !ban} tinh={ban} />

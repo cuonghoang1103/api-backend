@@ -15,7 +15,7 @@ import { CalendarDays, Check, Flower2, Languages, Leaf, Loader2, Palette, Snowfl
 import { PageHeader, Section } from '@/components/admin/ui';
 import { datNenAdminTam, type GiaoDienWeb, type NenAdmin } from '@/components/admin/shell/useNenAdmin';
 import { KHOA_DA_CO_BAN_MOI, MAC_DINH_KHOA, TEN_KHOA_VO, type Vo } from '@/lib/voGiaoDien';
-import { LE_SAN_SANG, CAC_LE, TEN_LUA_CHON, type DatLe } from '@/lib/chuDeMua/leHoi';
+import { DA_CO_CANH, CAC_LE, TEN_LUA_CHON, type DatLe } from '@/lib/chuDeMua/leHoi';
 import { CAC_CHU_DE, TEN_CHU_DE, TEN_MUA, giaiMua, parseDatLe, type ChuDe } from '@/lib/chuDeMua/logic';
 
 const CanvasXemTruoc = dynamic(() => import('@/components/chuDeMua/CanvasXemTruoc'), { ssr: false });
@@ -33,7 +33,7 @@ const NEN: Array<{ id: NenAdmin; ten: string; mo: string; mau: string }> = [
 
 const DAT_LE: ReadonlyArray<{ id: DatLe; ten: string; mo: string }> = [
   { id: 'tuDong', ten: 'Theo lịch', mo: 'Tết và Trung thu tính theo âm lịch' }, { id: 'tat', ten: 'Không lễ', mo: 'Chỉ có hiệu ứng của mùa' },
-  ...CAC_LE.filter((l) => LE_SAN_SANG.has(l)).map((l) => ({ id: l, ten: TEN_LUA_CHON[l].ten.vi, mo: TEN_LUA_CHON[l].moTa.vi })),
+  ...CAC_LE.filter((l) => DA_CO_CANH.has(l)).map((l) => ({ id: l, ten: TEN_LUA_CHON[l].ten.vi, mo: TEN_LUA_CHON[l].moTa.vi })),
 ];
 
 const CAC_VO: Array<{ id: Vo; ten: string }> = [{ id: 'moi', ten: 'Bản mới' }, { id: 'cu', ten: 'Bản cũ' }];

@@ -355,7 +355,7 @@ export default function ChatPage() {
   }, [setSessions]);
 
   /** Mùa đông: CuongMini đang chơi tuyết trên mép ô chat (chuDeMua/v2/CuongMiniDong) ⇒ lời chào không vẽ thêm con thứ hai. */
-  const { mua, yen: muaYen } = useDomChuDe(); const { hieuUngDong } = useChuDeMua(); const coConChoi = !!mua && !muaYen && hieuUngDong;
+  const { mua, yen: muaYen } = useDomChuDe(); const { hieuUngDong } = useChuDeMua(); const coConChoi = mua === 'dong' && !muaYen && hieuUngDong;
   /** Câu bị chặn vì model đã chọn hết lượt hoặc cần tài khoản (docs/cuongmini-luot-model.md). */
   const [biChan, datBiChan] = useState<{ loi: LoiModel; phien: string; text: string; attach?: CtcAttach } | null>(null);
   /**

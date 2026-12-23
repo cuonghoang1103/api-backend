@@ -79,6 +79,8 @@ export function docHieuUngDong(): boolean {
 
 /** Đồ CuongMini đang mang; CSS ở components/cuongmini đọc thuộc tính này. */
 const ATTR_DO = 'data-do';
+/** Lễ đang bật, không có lễ thì không có thuộc tính. Trang khác (sảnh ngoại ngữ) đọc để dựng theo. */
+const ATTR_LE = 'data-le';
 /** Gắn đúng thuộc tính lên <html> cho đường dẫn hiện tại. Mặc định ⇒ gỡ sạch (không để lại gì). */
 export function apChuDeLenDom(pathname: string = typeof location !== 'undefined' ? location.pathname : '/') {
   if (typeof document === 'undefined') return;
@@ -87,7 +89,8 @@ export function apChuDeLenDom(pathname: string = typeof location !== 'undefined'
   if (mua) {
     if (h.getAttribute(ATTR_MUA) !== mua) h.setAttribute(ATTR_MUA, mua);
   } else if (h.hasAttribute(ATTR_MUA)) h.removeAttribute(ATTR_MUA);
-  const mac = doCuaRobot(mua, mua ? giaiLe(docDatLe()) : null);
+  const le = mua ? giaiLe(docDatLe()) : null; if (le) { if (h.getAttribute(ATTR_LE) !== le) h.setAttribute(ATTR_LE, le); } else if (h.hasAttribute(ATTR_LE)) h.removeAttribute(ATTR_LE);
+  const mac = doCuaRobot(mua, le);
   if (mac) { if (h.getAttribute(ATTR_DO) !== mac) h.setAttribute(ATTR_DO, mac); } else if (h.hasAttribute(ATTR_DO)) h.removeAttribute(ATTR_DO);
   if (mua && yen) {
     if (!h.hasAttribute(ATTR_YEN)) h.setAttribute(ATTR_YEN, '');

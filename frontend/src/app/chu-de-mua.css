@@ -273,9 +273,6 @@ html[data-mua]:not([data-mua-yen]) .app-main .min-h-screen[style*="var(--bg-prim
   background-color: transparent !important;
 }
 
-/* Phông mùa của giao diện mới (components/chuDeMua/v2/PhongCanh.tsx, 24/12/2026): thẻ gốc của trang trong suốt, lớp phông bên dưới tô lại đúng màu cũ. */
-html[data-mua]:not([data-mua-yen]) [data-nen-trong] { background-color: transparent !important; }
-
 /* /courses + /courses/<slug> (chuongTrinh.module.css, 01/11/2026) tự tô nền đặc và bảng --k-* riêng như /academy
    ⇒ KHÔNG trỏ về token mùa nữa (bảng --p-* cũ đã bỏ). Thanh điều hướng/khung app vẫn theo mùa. */
 

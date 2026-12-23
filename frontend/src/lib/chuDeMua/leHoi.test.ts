@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { CAC_DAT_LE, CAC_LUA_CHON, LE_SAN_SANG, TEN_LUA_CHON, doCuaRobot, giaiLe, laLe, leTheoNgay, ngayTet, ngayTrungThu, raLuaChon, tuLuaChon } from './leHoi';
+import { CAC_DAT_LE, CAC_LUA_CHON, DA_CO_CANH, TEN_LUA_CHON, doCuaRobot, giaiLe, laLe, leTheoNgay, ngayTet, ngayTrungThu, raLuaChon, tuLuaChon } from './leHoi';
 
 const md = (d: Date) => `${d.getMonth() + 1}/${d.getDate()}`;
 const le = (y: number, m: number, d: number) => leTheoNgay(new Date(y, m - 1, d), true);
@@ -27,14 +27,14 @@ describe('lịch lễ tự động', () => {
     assert.equal(le(2029, 2, 14), 'tet'); // mùng 2
   });
   it('lễ tự bật nào cũng có trong bảng chọn thì không tự bật và không có trong bảng chọn', () => {
-    for (let d = new Date(2027, 0, 1); d.getFullYear() < 2028; d.setDate(d.getDate() + 1)) { const l = giaiLe('tuDong', d); if (l) assert.ok(LE_SAN_SANG.has(l), l); }
-    for (const l of CAC_LUA_CHON) if (laLe(l)) assert.ok(LE_SAN_SANG.has(l));
+    for (let d = new Date(2027, 0, 1); d.getFullYear() < 2028; d.setDate(d.getDate() + 1)) { const l = giaiLe('tuDong', d); if (l) assert.ok(DA_CO_CANH.has(l), l); }
+    for (const l of CAC_LUA_CHON) if (l !== 'tat' && l !== 'tuDong') assert.ok(DA_CO_CANH.has(l));
   });
 });
 
 describe('lựa chọn của người dùng', () => {
   it('đi và về đúng một lựa chọn; đủ tên hai thứ tiếng', () => { for (const l of CAC_LUA_CHON) { const { chuDe, le: d } = tuLuaChon(l); assert.equal(raLuaChon(chuDe, d), l); for (const x of [TEN_LUA_CHON[l].ten, TEN_LUA_CHON[l].moTa]) assert.ok(x.vi && x.en); } });
-  it('đồ của robot: đông thường vẫn mũ Noel, lễ trang nghiêm không đội gì, tắt thì không mang gì', () => assert.deepEqual([doCuaRobot('dong', null), doCuaRobot('thu', null), doCuaRobot('xuan', 'tet'), doCuaRobot('ha', 'quocLe'), doCuaRobot(null, 'noel')], ['noel', 'thu', 'tet', null, null]));
+  it('đồ của robot: đông thường vẫn mũ Noel, quốc lễ cầm cờ, tắt thì không mang gì', () => assert.deepEqual([doCuaRobot('dong', null), doCuaRobot('thu', null), doCuaRobot('xuan', 'tet'), doCuaRobot('ha', 'quocLe'), doCuaRobot(null, 'noel')], ['noel', 'thu', 'tet', 'quocLe', null]));
   it('máy chủ nhận đúng danh sách lễ của web', () => {
     const s = readFileSync(fileURLToPath(new URL('../../../../src/services/giaoDien/giaoDienWeb.ts', import.meta.url)), 'utf8'), m = /LE_HOP_LE = \[([^\]]+)\]/.exec(s); assert.ok(m);
     assert.deepEqual([...m[1].matchAll(/'(\w+)'/g)].map((x) => x[1]).sort(), [...CAC_DAT_LE].sort());

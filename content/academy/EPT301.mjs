@@ -29,7 +29,7 @@ const taiLieu = doc('ept301-0-0-tai-lieu', '📚 Course materials & references||
 <li><a href="https://developer.mastercard.com/" target="_blank" rel="noopener">Mastercard Developers</a> — network specs, APIs, sandbox docs</li>
 <li><a href="https://www.napas.com.vn/" target="_blank" rel="noopener">NAPAS</a> — Vietnam's national payment switch (247 real-time transfer, VietQR)</li>
 <li><a href="https://www.pcisecuritystandards.org/" target="_blank" rel="noopener">PCI Security Standards Council</a> — official PCI-DSS documents</li>
-<li><a href="https://www.sbv.gov.vn/" target="_blank" rel="noopener">State Bank of Vietnam (SBV)</a> — quy định thanh toán điện tử trong nước</li>
+<li><a href="https://www.sbv.gov.vn/" target="_blank" rel="noopener">State Bank of Vietnam (SBV)</a> — domestic rules on electronic payments</li>
 </ul>
 <h3>▶️ YouTube channels</h3>
 <ul>

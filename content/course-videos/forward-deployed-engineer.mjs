@@ -24,5 +24,8 @@ export default {
     'fde-3-4-lam-sach': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/03-du-lieu-cua-khach/03-04-lam-sach-5072f59e.mp4' }, defaultVideoTrack: 'VI' },
     'fde-2-2-chon-cong-cu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/02-phan-ra-chot-pham-vi/02-02-chon-cong-cu-a64f460d.mp4' }, defaultVideoTrack: 'VI' },
     'fde-3-2-sql-tren-du-lieu-la': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/03-du-lieu-cua-khach/03-02-sql-tren-du-lieu-la-38b2b0b7.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-3-5-doi-chieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/03-du-lieu-cua-khach/03-05-doi-chieu-3c59c8cd.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-3-6-du-lieu-ca-nhan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/03-du-lieu-cua-khach/03-06-du-lieu-ca-nhan-525ccb86.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-3-7-lab-du-lieu-sach': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/03-du-lieu-cua-khach/03-07-lab-du-lieu-sach-7f6829f0.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

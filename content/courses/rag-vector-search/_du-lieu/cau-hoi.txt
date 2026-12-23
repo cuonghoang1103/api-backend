@@ -49,7 +49,7 @@
 22 ¦ thuong ¦  ¦  ¦ BLLD-139 ¦ 6 tháng hoặc 06 tháng ¦ trước và sau khi sinh con là 06 tháng; trường hợp sinh con thứ hai ¦ Sinh con đầu lòng được nghỉ thai sản bao lâu?
 ~ sinh con dau nghi may thang
 22 ¦ ngay ¦ 2026-12-23 ¦  ¦ BLLD-139 ¦ 7 tháng hoặc 07 tháng ¦ trường hợp sinh con thứ hai, lao động nữ được nghỉ thai sản trước và sau khi sinh con là 07 tháng ¦ Sinh con thứ hai được nghỉ thai sản mấy tháng?
-22 ¦ ngay ¦ 2026-05-10 ¦  ¦ BLLD-139-2021 ¦ 6 tháng hoặc 06 tháng;!7 tháng;!07 tháng ¦ trước và sau khi sinh con là 06 tháng; thời gian nghỉ trước khi sinh không quá ¦ Tháng này tôi sinh con thứ hai thì được nghỉ thai sản mấy tháng?
+22 ¦ ngay ¦ 2026-05-10 ¦  ¦ BLLD-139-2021 ¦ 6 tháng hoặc 06 tháng ¦ trước và sau khi sinh con là 06 tháng; thời gian nghỉ trước khi sinh không quá ¦ Tháng này tôi sinh con thứ hai thì được nghỉ thai sản mấy tháng?
 23 ¦ thuong ¦  ¦  ¦ BLLD-140 ¦ việc làm cũ hoặc việc cũ hoặc chỗ làm cũ ¦ được bảo đảm việc làm cũ khi trở lại làm việc ¦ Nghỉ sinh xong quay lại thì có còn chỗ làm cũ không?
 24 ¦ thuong ¦  ¦  ¦ BLLD-97 ¦ 15 ngày;30 ngày ¦ không được chậm quá 30 ngày; nếu trả lương chậm từ 15 ngày trở lên ¦ Công ty trả lương trễ thì tôi được gì?
 ~ cty tra luong cham thi dc den bu gi ko

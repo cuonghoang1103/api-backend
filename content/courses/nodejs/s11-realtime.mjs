@@ -1074,7 +1074,7 @@ ws.send(payload);</code></pre>
             points: 1,
           },
           {
-            question: 'A logged-in user with a fully valid token emitted thread:join with a thread id belonging to two other people, and started receiving that conversation&#39;s messages live. What was missing?|||Một người dùng đã đăng nhập với token hoàn toàn hợp lệ emit thread:join kèm id cuộc trò chuyện của hai người khác, và bắt đầu nhận tin nhắn của cuộc đó theo thời gian thực. Thứ còn thiếu là gì?',
+            question: 'A logged-in user with a fully valid token emitted thread:join with a thread id belonging to two other people, and started receiving that conversation\'s messages live. What was missing?|||Một người dùng đã đăng nhập với token hoàn toàn hợp lệ emit thread:join kèm id cuộc trò chuyện của hai người khác, và bắt đầu nhận tin nhắn của cuộc đó theo thời gian thực. Thứ còn thiếu là gì?',
             options: [
               'Token validation inside the initial `io.use` handshake middleware|||Kiểm tra chữ ký token trong middleware bắt tay `io.use` lúc kết nối',
               'Per-event authorization checks inside the `thread:join` handler|||Kiểm tra phân quyền cho từng sự kiện trong handler `thread:join`',
@@ -1110,7 +1110,7 @@ ws.send(payload);</code></pre>
             points: 1,
           },
           {
-            question: 'Two Socket.IO processes, no adapter: a client on process A got nothing when process B emitted to its room, and B&#39;s emit() returned in 0.42ms reporting success. Why is this so dangerous?|||Hai tiến trình Socket.IO, không adapter: client ở tiến trình A không nhận được gì khi tiến trình B phát vào phòng của nó, và emit() của B trả về sau 0,42ms báo thành công. Vì sao chuyện này nguy hiểm đến thế?',
+            question: 'Two Socket.IO processes, no adapter: a client on process A got nothing when process B emitted to its room, and B\'s emit() returned in 0.42ms reporting success. Why is this so dangerous?|||Hai tiến trình Socket.IO, không adapter: client ở tiến trình A không nhận được gì khi tiến trình B phát vào phòng của nó, và emit() của B trả về sau 0,42ms báo thành công. Vì sao chuyện này nguy hiểm đến thế?',
             options: [
               'Because Redis went down in the background without triggering an alert|||Vì dịch vụ Redis đã sập ngầm phía sau mà không phát ra cảnh báo nào',
               'Because B\'s local room was empty, so `emit()` gave no log or error|||Vì phòng của B rỗng nên `emit()` im lặng không báo lỗi hay log',

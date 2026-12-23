@@ -1351,7 +1351,7 @@ file kẻ tấn công ghi ra: [["DATABASE_URL","postgres://prod:sieu-mat@db:5432
             points: 1,
           },
           {
-            question: 'Input &lt;scr&lt;script&gt;ipt&gt;alert(1)&lt;/scr&lt;/script&gt;ipt&gt; passed through a home-made filter that strips &lt;script&gt;…&lt;/script&gt; and the output was &lt;script&gt;. What happened?|||Đầu vào &lt;scr&lt;script&gt;ipt&gt;alert(1)&lt;/scr&lt;/script&gt;ipt&gt; đi qua một bộ lọc tự chế chuyên xoá &lt;script&gt;…&lt;/script&gt; và kết quả in ra là &lt;script&gt;. Chuyện gì đã xảy ra?',
+            question: 'Input <scr<script>ipt>alert(1)</scr</script>ipt> passed through a home-made filter that strips <script>…</script> and the output was <script>. What happened?|||Đầu vào <scr<script>ipt>alert(1)</scr</script>ipt> đi qua một bộ lọc tự chế chuyên xoá <script>…</script> và kết quả in ra là <script>. Chuyện gì đã xảy ra?',
             options: [
               'The filter worked fine because an empty `<script>` tag cannot run any JavaScript|||Bộ lọc chạy đúng vì thẻ `<script>` rỗng còn lại không thể chạy mã JavaScript',
               'One pass stripped the inner match and joined the outer halves into `<script>`|||Một lần xoá bỏ phần khớp giữa đã ghép hai mảnh ngoài thành thẻ `<script>`',

@@ -494,7 +494,7 @@ Build Cache     41.06GB   21.27GB</div>
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-17-2-cache-tang" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 17.2 — Layer cache: the line order that makes builds 5,6× slower</span><span class="lc-sub">These rules applied to a real API, measuring how line order makes the build 5.6× slower.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 17.2 — Layer cache: the line order that makes builds 5.6× slower</span><span class="lc-sub">These rules applied to a real API, measuring how line order makes the build 5.6× slower.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/github-actions/learn?lessonSlug=ga-5-1-cache-mua-gi" target="_blank" rel="noopener">

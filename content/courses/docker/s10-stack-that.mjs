@@ -1877,7 +1877,7 @@ api: 200</div>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-17-1-anh-docker" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 17.1 — The image: 440MB down to 58,8MB</span><span class="lc-sub">A Docker image for Node, from 440 MB down to 58.8 MB.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 17.1 — The image: 440MB down to 58.8MB</span><span class="lc-sub">A Docker image for Node, from 440 MB down to 58.8 MB.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>

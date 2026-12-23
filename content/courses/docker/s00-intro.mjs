@@ -1289,7 +1289,7 @@ ${slide('dk-00', 25, 'Đọc khoá này thế nào: phần đầu theo thứ t�
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-17-1-anh-docker" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 17.1 — The image: 440MB down to 58,8MB</span><span class="lc-sub">A real Node.js API packaged as a Docker image, from 440 MB down to 58.8 MB.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 17.1 — The image: 440MB down to 58.8MB</span><span class="lc-sub">A real Node.js API packaged as a Docker image, from 440 MB down to 58.8 MB.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>

@@ -3270,7 +3270,7 @@ A. 2 cột; A chiếm hàng 1 · B. 3 cột; A chiếm hàng 1–2 ở cột 1 �
 <h3>Colour contrast: measure it with a formula, not by eye</h3>
 <p>Your eyes — good screen, indoors, young — see pale grey text as "still readable"; older people, low-vision users, or you outdoors in sunlight do not. WCAG measures with the <strong>contrast ratio</strong> between two colours, from <strong>1:1</strong> (identical) to <strong>21:1</strong> (black on white). How it is computed: each colour has a <em>relative luminance</em> L (0 = black, 1 = white, computed from R, G, B with weights 0.2126 / 0.7152 / 0.0722 — the eye is most sensitive to green); ratio = (brighter L + 0.05) ÷ (darker L + 0.05). The AA thresholds:</p>
 <div class="kv-grid">
-  <div class="kv"><span class="k">Normal text</span><span class="v">≥ 4,5 : 1</span></div>
+  <div class="kv"><span class="k">Normal text</span><span class="v">≥ 4.5 : 1</span></div>
   <div class="kv"><span class="k">Large text (≥ 24px, or ≥ ~18.7px and bold)</span><span class="v">≥ 3 : 1</span></div>
   <div class="kv"><span class="k">UI components and graphics (input borders, icons, focus ring)</span><span class="v">≥ 3 : 1 (1.4.11)</span></div>
 </div>

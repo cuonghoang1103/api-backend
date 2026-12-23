@@ -414,7 +414,7 @@ export default {
 </table>
 <p class="dap-an">✅ Result S<sub>3</sub>S<sub>2</sub>S<sub>1</sub>S<sub>0</sub> = <strong>0001</strong> with C<sub>3</sub> = <strong>1</strong> → the true answer is 1 0001 = 17. With only 4 sum lines the 17 does not fit, and the carry-out is the alarm. That is why the slide labels C<sub>3</sub> "Overflow signal".</p>
 <ul>
-<li><strong>The cost of rippling.</strong> Bit 3 cannot settle until bit 2's carry is valid, which waits on bit 1, which waits on bit 0. Delay is <strong>proportional to the number of bits</strong>. Taking a full adder as 2 gate levels and 1 ns per gate: 4 bits → 8 ns (max 125 MHz), 8 bits → 16 ns, 32 bits → 64 ns (max 15,6 MHz). All computed, not guessed.</li>
+<li><strong>The cost of rippling.</strong> Bit 3 cannot settle until bit 2's carry is valid, which waits on bit 1, which waits on bit 0. Delay is <strong>proportional to the number of bits</strong>. Taking a full adder as 2 gate levels and 1 ns per gate: 4 bits → 8 ns (max 125 MHz), 8 bits → 16 ns, 32 bits → 64 ns (max 15.6 MHz). All computed, not guessed.</li>
 <li><strong>What real CPUs do instead.</strong> Carry-lookahead: compute every carry directly from A and B with extra logic, so delay grows like log n instead of n. Ch.11 (Computer Arithmetic) works it out; this figure is the slow baseline it is measured against.</li>
 </ul>
 <p class="meo">💡 Remember the shape: <strong>n full adders in a chain = n-bit adder; the only special wire is the 0 at the right end and the overflow at the left end.</strong></p>
@@ -489,11 +489,11 @@ export default {
 </ul>
 <table>
 <tr><th>Design of a 32-bit adder</th><th>Carry path length</th><th>Delay @ 2 gate levels, 1 ns/gate</th><th>Max clock</th></tr>
-<tr><td>32 full adders, pure ripple</td><td>32 stages</td><td>64 ns</td><td>15,6 MHz</td></tr>
+<tr><td>32 full adders, pure ripple</td><td>32 stages</td><td>64 ns</td><td>15.6 MHz</td></tr>
 <tr><td>4 × 8-bit blocks, ripple between blocks</td><td>4 block hops</td><td>depends on the block, but only 4 hops</td><td>far higher</td></tr>
 <tr><td>Full 32-bit carry-lookahead</td><td>~log n levels</td><td>smallest</td><td>highest, most gates</td></tr>
 </table>
-<p class="dap-an">✅ Machine-computed ripple figures for reference: 4-bit 8 ns (125 MHz), 8-bit 16 ns (62,5 MHz), 32-bit 64 ns (15,6 MHz), 64-bit 128 ns (7,8 MHz). A pure 64-bit ripple adder alone would cap a CPU below 8 MHz — which is the entire reason carry-lookahead exists.</p>
+<p class="dap-an">✅ Machine-computed ripple figures for reference: 4-bit 8 ns (125 MHz), 8-bit 16 ns (62.5 MHz), 32-bit 64 ns (15.6 MHz), 64-bit 128 ns (7.8 MHz). A pure 64-bit ripple adder alone would cap a CPU below 8 MHz — which is the entire reason carry-lookahead exists.</p>
 <ul>
 <li><strong>Subtle labelling wrinkle on the slide.</strong> The leftmost block's inputs are printed <code>A31 B31 … A31 B31</code>, i.e. the same pair twice, where the pattern of the other blocks (<code>A23 B23 … A16 B16</code>) says it should read A<sub>31</sub>B<sub>31</sub> … A<sub>24</sub>B<sub>24</sub>. Treat it as a typo in the original figure; the sum outputs below it (<code>S31 … S24</code>) confirm the block really covers bits 24–31.</li>
 <li><strong>Where you meet this in the CPU.</strong> The ALU of Ch.11 and Ch.16 is built exactly like this; the "word size" of a machine (32-bit, 64-bit) is literally how many of these stages are chained.</li>
@@ -1104,11 +1104,11 @@ export default {
 </ul>
 <table>
 <tr><th>Counter width n</th><th>Ripple worst-case delay = n × t<sub>d</sub></th><th>Max clock frequency</th><th>Synchronous delay</th><th>Synchronous max clock</th></tr>
-<tr><td>3 bits</td><td>30 ns</td><td>33,3 MHz</td><td>10 ns</td><td>100 MHz</td></tr>
+<tr><td>3 bits</td><td>30 ns</td><td>33.3 MHz</td><td>10 ns</td><td>100 MHz</td></tr>
 <tr><td>4 bits</td><td>40 ns</td><td>25 MHz</td><td>10 ns</td><td>100 MHz</td></tr>
-<tr><td>8 bits</td><td>80 ns</td><td>12,5 MHz</td><td>10 ns</td><td>100 MHz</td></tr>
-<tr><td>16 bits</td><td>160 ns</td><td>6,25 MHz</td><td>10 ns</td><td>100 MHz</td></tr>
-<tr><td>32 bits</td><td>320 ns</td><td>3,12 MHz</td><td>10 ns</td><td>100 MHz</td></tr>
+<tr><td>8 bits</td><td>80 ns</td><td>12.5 MHz</td><td>10 ns</td><td>100 MHz</td></tr>
+<tr><td>16 bits</td><td>160 ns</td><td>6.25 MHz</td><td>10 ns</td><td>100 MHz</td></tr>
+<tr><td>32 bits</td><td>320 ns</td><td>3.12 MHz</td><td>10 ns</td><td>100 MHz</td></tr>
 </table>
 <p class="dap-an">✅ The ripple counter's maximum frequency is <strong>inversely proportional to its width</strong>: a 32-bit ripple program counter would cap the CPU at about <strong>3 MHz</strong>, while the synchronous version stays at 100 MHz regardless of width — <strong>32× faster</strong> at 32 bits. That single ratio is the whole reason the slide says synchronous "is the kind used in CPUs".</p>
 <ul>

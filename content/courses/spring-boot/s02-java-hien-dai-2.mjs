@@ -594,7 +594,7 @@ ${OUT23_THREADS}
   <li><code>run()</code> is just a method call — it ran on <code>main</code>. Only <code>start()</code> asks the OS for a new thread. Mixing them up is a classic interview trap.</li>
   <li><code>join()</code> waits for a thread to finish.</li>
   <li>An "idle" JVM already has 6 Java threads (main, Reference Handler, Finalizer, Signal Dispatcher, …) plus GC and JIT threads you do not see here.</li>
-  <li>Starting and joining 10 000 platform threads took ≈ 3,5 s: each one costs a system call, kernel bookkeeping and a reserved stack (1 MB by default on 64-bit Linux, <code>-Xss</code>). That is why servers <strong>reuse</strong> threads in a pool instead of creating one per task.</li>
+  <li>Starting and joining 10 000 platform threads took ≈ 3.5 s: each one costs a system call, kernel bookkeeping and a reserved stack (1 MB by default on 64-bit Linux, <code>-Xss</code>). That is why servers <strong>reuse</strong> threads in a pool instead of creating one per task.</li>
 </ul>
 
 <h3>ExecutorService: a pool of reusable threads and a queue of work</h3>
@@ -631,8 +631,8 @@ ${MA23_CTRL}
 ${OUT23_WHO}
 <p>Two requests, two threads from Tomcat's pool: <code>http-nio-8080-exec-2</code>, <code>exec-3</code>. Now fire <strong>1 000 requests at the same moment</strong>, each waiting 1 s on the server (load generator: <code>Load.java</code> in the lab folder, one TCP connection per request):</p>
 ${OUT23_LOADP}
-<p>Exactly <strong>200 distinct threads</strong> served the requests — <code>server.tomcat.threads.max</code> defaults to 200. 1 000 requests ÷ 200 threads = 5 waves of 1 s ⇒ ≈ 5,2 s; the median client waited 3 s for a request that needs 1 s of work. That is the "thread-per-request" model's ceiling: while a thread sleeps waiting for I/O it does nothing, yet it cannot serve anyone else. (We raised <code>server.tomcat.accept-count</code> from 100 to 2 000 so that the operating system's connection queue would not drop connections and blur the measurement — in production a reverse proxy usually sits in front.)</p>
-<p>Two ways out: more threads (memory-expensive, lesson 2.5 shows 10 000 platform threads) or threads that cost almost nothing while they wait — <strong>virtual threads</strong>, lesson 2.5, where the same test finishes in ≈ 1,3 s.</p>
+<p>Exactly <strong>200 distinct threads</strong> served the requests — <code>server.tomcat.threads.max</code> defaults to 200. 1 000 requests ÷ 200 threads = 5 waves of 1 s ⇒ ≈ 5.2 s; the median client waited 3 s for a request that needs 1 s of work. That is the "thread-per-request" model's ceiling: while a thread sleeps waiting for I/O it does nothing, yet it cannot serve anyone else. (We raised <code>server.tomcat.accept-count</code> from 100 to 2 000 so that the operating system's connection queue would not drop connections and blur the measurement — in production a reverse proxy usually sits in front.)</p>
+<p>Two ways out: more threads (memory-expensive, lesson 2.5 shows 10 000 platform threads) or threads that cost almost nothing while they wait — <strong>virtual threads</strong>, lesson 2.5, where the same test finishes in ≈ 1.3 s.</p>
 
 <h3>On the job — the slow dependency that takes the whole app down</h3>
 <p>A typical incident: an external payment or SMS API starts answering in 30 s instead of 300 ms. Each request that calls it holds a Tomcat thread for 30 s; within seconds all 200 threads are stuck there, and even <code>/health</code> and the login page time out — the app looks "down" although CPU is idle. The defences, all covered later in the course: a <strong>timeout on every outbound call</strong> (as with <code>get(300 ms)</code> and <code>orTimeout</code> above), a separate bounded pool for the risky call (a "bulkhead"), and a circuit breaker that fails fast while the dependency is sick.</p>
@@ -850,7 +850,7 @@ const L24_EN = `
 <h3>Lost updates: <code>count++</code> is three steps</h3>
 ${MA24_COUNTER}
 ${OUT24_COUNTER}
-<p>Four million increments, 1,3 million survived. Why? Disassemble a one-line method:</p>
+<p>Four million increments, 1.3 million survived. Why? Disassemble a one-line method:</p>
 ${MA24_INC}
 ${OUT24_JAVAP}
 <p><code>getfield</code> reads, <code>iadd</code> adds, <code>putfield</code> writes back. Two threads can both read 41, both compute 42, both write 42 — one increment is lost. That interleaving is a <strong>race condition</strong>: the result depends on the timing of threads. It is invisible in testing on a laptop with one user and appears under load in production.</p>
@@ -1160,8 +1160,8 @@ ${MA25_VT}
 ${OUT25_VT}
 <ul>
   <li><code>VirtualThread[#22,vt-demo]/runnable@ForkJoinPool-1-worker-1</code>: the virtual thread is currently mounted on carrier <code>worker-1</code>.</li>
-  <li>10 000 platform threads: the process really had <strong>10 023 OS threads</strong> and 374 MB resident memory, and needed 1,8 s for a 1 s sleep (creating threads takes time).</li>
-  <li>10 000 virtual threads: still <strong>27 OS threads</strong>, 232 MB, finished in 1,04 s. 100 000 virtual threads: 27 OS threads, 307 MB, 1,34 s.</li>
+  <li>10 000 platform threads: the process really had <strong>10 023 OS threads</strong> and 374 MB resident memory, and needed 1.8 s for a 1 s sleep (creating threads takes time).</li>
+  <li>10 000 virtual threads: still <strong>27 OS threads</strong>, 232 MB, finished in 1.04 s. 100 000 virtual threads: 27 OS threads, 307 MB, 1.34 s.</li>
   <li>The limit did not disappear — it moved to the heap. Pushing the same program to 1 000 000 virtual threads in this 2 GB container with the default heap (¼ of RAM) ended in <code>OutOfMemoryError</code>: each sleeping virtual thread keeps its stack and its <code>Future</code> on the heap.</li>
 </ul>
 <p>The promise from lesson 2.1 — 16 slow calls that took 800 ms in a parallel stream:</p>
@@ -1179,13 +1179,13 @@ spring:
 ${OUT25_WHO}
 ${OUT25_LOADP}
 ${OUT25_LOAD}
-<p>From ≈ 5,2 s to ≈ 1,3–1,7 s, and 1 000 distinct threads instead of 200 — no code change. The p50 dropped from ≈ 3 s to ≈ 1,1–1,4 s: nobody waits for a free thread any more.</p>
+<p>From ≈ 5.2 s to ≈ 1.3–1.7 s, and 1 000 distinct threads instead of 200 — no code change. The p50 dropped from ≈ 3 s to ≈ 1.1–1.4 s: nobody waits for a free thread any more.</p>
 
 <h3>The trap on Java 21: pinning</h3>
 <p>On Java 21, a virtual thread that blocks <strong>inside a <code>synchronized</code> block or method</strong> cannot unmount — it stays <em>pinned</em> to its carrier, and with only one carrier per core, a few pinned threads stall everything:</p>
 ${MA25_PIN}
 ${OUT25_PIN}
-<p>100 independent tasks (no lock contention at all) took 2,5 s with <code>synchronized</code>: 4 carriers × 25 rounds × 100 ms. The same work with <code>ReentrantLock</code> took 0,1 s, because a virtual thread waiting inside a <code>java.util.concurrent</code> lock does unmount. <code>-Djdk.tracePinnedThreads=short</code> prints the line that pinned (<code>reason:MONITOR</code>, <code>Pinning.java:8</code>). Java 24 (JEP 491) removed this limitation for <code>synchronized</code>, but Spring Boot 4 projects on Java 21 LTS — most of them in 2026 — still have it: replace <code>synchronized</code> around I/O with <code>ReentrantLock</code>, and keep libraries (JDBC drivers, HTTP clients) up to date, since most have done the same.</p>
+<p>100 independent tasks (no lock contention at all) took 2.5 s with <code>synchronized</code>: 4 carriers × 25 rounds × 100 ms. The same work with <code>ReentrantLock</code> took 0.1 s, because a virtual thread waiting inside a <code>java.util.concurrent</code> lock does unmount. <code>-Djdk.tracePinnedThreads=short</code> prints the line that pinned (<code>reason:MONITOR</code>, <code>Pinning.java:8</code>). Java 24 (JEP 491) removed this limitation for <code>synchronized</code>, but Spring Boot 4 projects on Java 21 LTS — most of them in 2026 — still have it: replace <code>synchronized</code> around I/O with <code>ReentrantLock</code>, and keep libraries (JDBC drivers, HTTP clients) up to date, since most have done the same.</p>
 
 <h3>🕵️ Real incident — Netflix, 2024</h3>
 <div class="callout warn"><p>Netflix moved services to Java 21 with virtual threads in Spring Boot and in July 2024 published what happened next on its tech blog ("Java 21 Virtual Threads — Dude, Where's My Lock?"). Some instances <strong>stopped serving traffic completely</strong> while the JVM stayed alive; connections piled up in <code>CLOSE_WAIT</code>. A heap dump showed the cause: on 4-vCPU instances, all <strong>4 carrier threads were pinned</strong> by virtual threads blocked inside <code>synchronized</code> code (in a tracing library), while the virtual thread that would release the lock they were waiting for could not get a carrier to run on — a deadlock that no ordinary thread dump showed. Their fixes: avoid <code>synchronized</code> around blocking calls, and the problem was finally removed in the JDK itself by JEP 491 (Java 24).</p>
@@ -1222,8 +1222,8 @@ ${OUT25_DB}
   <li>In <code>DbPool.java</code>, change the semaphore to 50 permits. Predict, run, and explain why a real PostgreSQL might be slower than your prediction.</li>
   <li>Rewrite <code>Cf.java</code> from lesson 2.3 so that the three calls run on <code>Executors.newVirtualThreadPerTaskExecutor()</code>, and confirm the total stays ≈ 400 ms.</li>
 </ol>
-<p><strong>Done when:</strong> exercise 1 shows ≈ 1,3 s for <code>synchronized</code>, exercise 2 shows ≈ 2 s, and exercise 3 prints the same page in ≈ 400 ms.</p></div>
-${giai('Show the reasoning', `<p>1 — 8 carriers: 100 pinned tasks of 100 ms run in ⌈100 / 8⌉ = 13 rounds ≈ 1,3 s. The <code>ReentrantLock</code> version is unchanged (≈ 0,1 s).</p>
+<p><strong>Done when:</strong> exercise 1 shows ≈ 1.3 s for <code>synchronized</code>, exercise 2 shows ≈ 2 s, and exercise 3 prints the same page in ≈ 400 ms.</p></div>
+${giai('Show the reasoning', `<p>1 — 8 carriers: 100 pinned tasks of 100 ms run in ⌈100 / 8⌉ = 13 rounds ≈ 1.3 s. The <code>ReentrantLock</code> version is unchanged (≈ 0.1 s).</p>
 <p>2 — 1 000 queries ÷ 50 connections = 20 rounds × 100 ms ≈ 2 s. A real database does not run 50 queries as fast as 10: they compete for CPU, disk and locks, so query time grows with concurrency — which is why bigger pools are not automatically better (Chapter 16 measures it).</p>
 ${java(`
 try (ExecutorService io = Executors.newVirtualThreadPerTaskExecutor()) {
@@ -1244,7 +1244,7 @@ try (ExecutorService io = Executors.newVirtualThreadPerTaskExecutor()) {
 <h3>📌 Summary</h3>
 <ul>
   <li>Virtual threads make blocking cheap: 100 000 sleeping threads on 27 OS threads.</li>
-  <li>One property in Spring Boot: 1 000 slow requests from 5,2 s to ≈ 1,3 s, same code.</li>
+  <li>One property in Spring Boot: 1 000 slow requests from 5.2 s to ≈ 1.3 s, same code.</li>
   <li>Java 21 pinning: no blocking I/O inside <code>synchronized</code> — use <code>ReentrantLock</code> (fixed in Java 24).</li>
   <li>The DB pool, CPU and downstream services remain limits; don't pool virtual threads, limit with a semaphore.</li>
 </ul>
@@ -1457,7 +1457,7 @@ ${OUT26_OOMK}
 <h3>Tools: jcmd and Java Flight Recorder</h3>
 <p><code>jcmd</code> talks to a running JVM: <code>GC.heap_info</code>, <code>GC.class_histogram</code>, <code>Thread.print</code> (lesson 2.4), <code>GC.heap_dump</code>, <code>VM.flags</code>. <strong>JDK Flight Recorder</strong> (JFR) records GC, allocation, locks, I/O and CPU samples with about 1 % overhead — safe to leave on in production — and <code>jfr view</code> (JDK 21) summarises a recording in the terminal:</p>
 ${OUT26_JFR}
-<p>2 977 pauses in 10 s, median 0,32 ms, maximum 6,8 ms — matching the probe's 9,7 ms worst delay. And <code>allocation-by-site</code> names the method responsible for 99,97 % of allocation. On a real service this is how you find the endpoint that creates 2 GB of garbage per minute. Spring Boot Actuator (Chapter 15) exposes the same data as metrics: <code>jvm.gc.pause</code>, <code>jvm.memory.used</code>.</p>
+<p>2 977 pauses in 10 s, median 0.32 ms, maximum 6.8 ms — matching the probe's 9.7 ms worst delay. And <code>allocation-by-site</code> names the method responsible for 99.97 % of allocation. On a real service this is how you find the endpoint that creates 2 GB of garbage per minute. Spring Boot Actuator (Chapter 15) exposes the same data as metrics: <code>jvm.gc.pause</code>, <code>jvm.memory.used</code>.</p>
 
 <h3>🕵️ Real incident — Discord, 2020</h3>
 <div class="callout warn"><p>Discord's "Read States" service tracks which messages each user has read, with a large in-memory LRU cache. In February 2020 they explained on their blog why they rewrote it: every two minutes latency and CPU spiked. The cause was the garbage collector — the Go runtime forced a collection at least every 2 minutes, and each one had to scan the whole huge cache even though almost nothing in it was garbage. Tuning did not remove the spikes; the team rewrote the service in Rust, which has no GC. (That service was in Go, but the lesson is runtime-independent.)</p>
@@ -1491,7 +1491,7 @@ static final Map<Long, byte[]> REPORT_CACHE = new LinkedHashMap<>(16, 0.75f, tru
         return size() > 100;                                                       // at most 100 × 100 KB = 10 MB
     }
 };`)}
-<p>2 — Real run: 350m and 600m die with <code>OutOfMemoryError</code> while the cache is being built (<code>Hiccup.java:19</code>); 700m runs (worst delay 6,8 ms). G1 divides the heap into regions of 1 MB at these sizes. An object of more than half a region is <strong>humongous</strong>: it gets its own contiguous regions. A <code>byte[1024 * 1024]</code> is 1 MB plus a 16-byte header, so each one occupies <em>two</em> regions — 300 "MB" of cache needs ≈ 600 MB of heap, plus head-room for the garbage. Lessons: large arrays cost more than their size under G1 (log tag <code>gc+humongous</code>), and a heap barely larger than the live data is the most common self-inflicted GC problem.</p>
+<p>2 — Real run: 350m and 600m die with <code>OutOfMemoryError</code> while the cache is being built (<code>Hiccup.java:19</code>); 700m runs (worst delay 6.8 ms). G1 divides the heap into regions of 1 MB at these sizes. An object of more than half a region is <strong>humongous</strong>: it gets its own contiguous regions. A <code>byte[1024 * 1024]</code> is 1 MB plus a 16-byte header, so each one occupies <em>two</em> regions — 300 "MB" of cache needs ≈ 600 MB of heap, plus head-room for the garbage. Lessons: large arrays cost more than their size under G1 (log tag <code>gc+humongous</code>), and a heap barely larger than the live data is the most common self-inflicted GC problem.</p>
 <p>3 — Default: ¼ of 1 GB ≈ 256 MB; with <code>MaxRAMPercentage=75</code> ≈ 768 MB.</p>`)}
 
 <h3>🗂 Key terms</h3>
@@ -1711,7 +1711,7 @@ ${OUT27_GIAI}
 
 <h3>Stretch (optional)</h3>
 <ul>
-  <li>Run the finished lab with <code>-Xmx64m -XX:StartFlightRecording=filename=r.jfr</code> and <code>jfr view gc-pauses r.jfr</code>. Our solution passed with 11 GC pauses, median 1,35 ms, maximum 7,98 ms — and it still passes with <code>-Xmx32m</code>. Find the smallest heap at which yours passes, and explain what uses the memory.</li>
+  <li>Run the finished lab with <code>-Xmx64m -XX:StartFlightRecording=filename=r.jfr</code> and <code>jfr view gc-pauses r.jfr</code>. Our solution passed with 11 GC pauses, median 1.35 ms, maximum 7.98 ms — and it still passes with <code>-Xmx32m</code>. Find the smallest heap at which yours passes, and explain what uses the memory.</li>
   <li>Replace the 8-thread ingest with a parallel stream and <code>Collectors.groupingByConcurrent</code>. Is it faster? Measure three times.</li>
 </ul>
 

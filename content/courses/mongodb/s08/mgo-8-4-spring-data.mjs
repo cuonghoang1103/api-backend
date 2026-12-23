@@ -90,7 +90,7 @@ ${nguon('📘', 'Object Mapping — Spring Data MongoDB', '@Field(targetType=…
 
 <h3>3. Bulk writes: one command instead of twenty thousand</h3>
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">repo.saveAll(20.000 existing)</span><span class="lz-t">20,000 commands</span><span class="lz-d">each: conditional replace on _id + version → wait for journal (w: majority) → reply</span></div>
+  <div class="lz-step"><span class="lz-k">repo.saveAll(20,000 existing)</span><span class="lz-t">20,000 commands</span><span class="lz-d">each: conditional replace on _id + version → wait for journal (w: majority) → reply</span></div>
   <div class="lz-step"><span class="lz-k">bulkOps … execute()</span><span class="lz-t">1 command</span><span class="lz-d">20,000 updateOne in one bulk write → one write-concern wait for the whole batch</span></div>
   <div class="lz-step"><span class="lz-k">updateMulti(query, update)</span><span class="lz-t">1 command, 1 operation</span><span class="lz-d">when the same update fits every document (e.g. +1 to all prices)</span></div>
 </div>

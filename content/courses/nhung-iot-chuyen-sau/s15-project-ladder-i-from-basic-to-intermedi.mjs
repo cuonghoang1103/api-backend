@@ -5742,7 +5742,7 @@ void loop() {
   <div class="lz-step"><span class="lz-k">Step 1</span><span class="lz-t">Preload OFF level</span><span class="lz-d">Write <code>GPIO_OUT_W1TS</code> bit 26 &amp; 27 (for active-LOW) while pins are still high-Z inputs.</span></div>
   <div class="lz-step"><span class="lz-k">Step 2</span><span class="lz-t">Enable output</span><span class="lz-d">Set <code>GPIO_ENABLE_W1TS</code> bit 26 &amp; 27. Zero glitch: the pin wakes up already OFF.</span></div>
   <div class="lz-step"><span class="lz-k">Step 3</span><span class="lz-t">Check idempotency</span><span class="lz-d">If <code>cmd_id</code> is already in the 8-slot ring buffer, return cached ACK without switching.</span></div>
-  <div class="lz-step"><span class="lz-k">Step 4</span><span class="lz-t">Check min_dwell_ms</span><span class="lz-d">Reject rapid switches (&lt; 3.000 ms for Fan, &lt; 500 ms for Light) unless source is <code>SH_SRC_SAFETY</code>.</span></div>
+  <div class="lz-step"><span class="lz-k">Step 4</span><span class="lz-t">Check min_dwell_ms</span><span class="lz-d">Reject rapid switches (&lt; 3,000 ms for Fan, &lt; 500 ms for Light) unless source is <code>SH_SRC_SAFETY</code>.</span></div>
   <div class="lz-step"><span class="lz-k">Step 5</span><span class="lz-t">Commit &amp; publish</span><span class="lz-d">Update hardware pin, increment wear counter <code>switch_count</code>, and publish retained <code>state</code>.</span></div>
 </div>
 

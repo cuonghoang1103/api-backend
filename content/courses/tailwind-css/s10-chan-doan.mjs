@@ -686,7 +686,7 @@ for m in re.finditer(r'\\.rich-content[^{}]*\\{', globals_css):
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Lesson 10.5</span>
 <h2>Dynamic classes and the AI trap</h2>
-<p class="lead">Chapter 4 measured that 76,3% of dynamic className strings in this repository bypass <code>twMerge</code>. That number is not accidental — it is the intersection of three habits that AI code generators inherited from public code samples. This lesson walks each habit, shows what breaks, and shows the two-line fix.</p>
+<p class="lead">Chapter 4 measured that 76.3% of dynamic className strings in this repository bypass <code>twMerge</code>. That number is not accidental — it is the intersection of three habits that AI code generators inherited from public code samples. This lesson walks each habit, shows what breaks, and shows the two-line fix.</p>
 
 <h3>Habit 1 — template concat, whole class names split across lines</h3>
 <pre><code class="language-tsx">// pattern AI thuong ra

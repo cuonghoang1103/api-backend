@@ -27,7 +27,7 @@ ${G04_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 4 · Lesson 4.1</span>
 <h2>Naive presence: io.emit and why it is O(N²)</h2>
-<p class="lead">Every chat app wants to show &quot;X is online&quot;. The naive implementation seems obvious and works fine at 10 users. It falls apart at 10.000, and this repo has the comment to prove it: &quot;an O(N²) storm during deploy reconnects&quot;.</p>
+<p class="lead">Every chat app wants to show &quot;X is online&quot;. The naive implementation seems obvious and works fine at 10 users. It falls apart at 10,000, and this repo has the comment to prove it: &quot;an O(N²) storm during deploy reconnects&quot;.</p>
 
 <h3>The naive version</h3>
 <pre><code class="language-ts">io.on('connection', (socket) =&gt; {

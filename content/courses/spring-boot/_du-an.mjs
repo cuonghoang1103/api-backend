@@ -171,7 +171,7 @@ const DE_TAI = [
     banDoChuong: [
       { moc: 1, dung: 'Project shop, packages catalog/cart/order|||Dự án shop, package catalog/cart/order' },
       { moc: 2, dung: 'Records Product, Variant; money as long in đồng (never double); sealed OrderState|||Record Product, Variant; tiền là long theo đồng (không bao giờ double); sealed OrderState' },
-      { moc: 3, dung: 'Best sellers with Streams; 1.000 concurrent “buy last item” attempts|||Hàng bán chạy bằng Stream; 1.000 lượt “mua món cuối” đồng thời' },
+      { moc: 3, dung: 'Best sellers with Streams; 1,000 concurrent “buy last item” attempts|||Hàng bán chạy bằng Stream; 1.000 lượt “mua món cuối” đồng thời' },
       { moc: 4, dung: 'Shipping fee and max cart size in configuration; PaymentGateway interface with a fake bean|||Phí ship và số món tối đa trong cấu hình; interface PaymentGateway với bean giả' },
       { moc: 5, dung: 'GET /products with filters, POST /cart/items, POST /orders|||GET /products có lọc, POST /cart/items, POST /orders' },
       { moc: 6, dung: 'Quantity ≥ 1, valid variant, 422 when out of stock|||Số lượng ≥ 1, biến thể hợp lệ, 422 khi hết hàng' },
@@ -230,7 +230,7 @@ const DE_TAI = [
       { moc: 14, dung: 'Cache the empty-rooms list; evict on contract change|||Cache danh sách phòng trống; xoá khi hợp đồng đổi' },
       { moc: 15, dung: 'Monthly billing job (idempotent); contract-ending reminder|||Job lập hoá đơn hằng tháng (idempotent); nhắc hợp đồng hết hạn' },
       { moc: 16, dung: 'Metric bills.unpaid; health; logs of the billing job|||Số đo bills.unpaid; health; log của job lập hoá đơn' },
-      { moc: 17, dung: 'Generate bills for 2.000 rooms; measure and batch it|||Lập hoá đơn cho 2.000 phòng; đo và chạy theo lô' },
+      { moc: 17, dung: 'Generate bills for 2,000 rooms; measure and batch it|||Lập hoá đơn cho 2.000 phòng; đo và chạy theo lô' },
       { moc: 18, dung: 'Image + compose + CI|||Image + compose + CI' },
       { moc: 19, dung: 'v1.0.0, README, demo landlord and tenant|||v1.0.0, README, tài khoản demo chủ trọ và người thuê' },
       { moc: 20, dung: 'Thymeleaf landlord pages: enter readings for all rooms in one form|||Trang chủ trọ bằng Thymeleaf: nhập chỉ số mọi phòng trong một form' },

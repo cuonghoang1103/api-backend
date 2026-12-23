@@ -35,8 +35,8 @@ export default {
 <div class="out">unit  (repo giả)          0.5ms / 100 = 0.005ms mỗi test
 integration (app + DB)    548.5ms / 100 = 5.5ms mỗi test  (1216× unit)
 e2e (server thật + HTTP)  331.0ms / 100 = 3.3ms mỗi test  (734× unit)</div>
-<p>Pushed to a hundred thousand iterations, the pure business-logic call settles at <strong>0,0006ms — 1.613.019 calls per second</strong>. The same logic exercised through HTTP and a real PostgreSQL table costs <strong>5,5ms</strong>. That is roughly <strong>9.000×</strong>.</p>
-<p>Read that as a budget, not as a verdict. A ten-second test suite can hold either 16 million unit assertions or 1.800 integration ones. Both suites take ten seconds; they do not catch the same bugs.</p>
+<p>Pushed to a hundred thousand iterations, the pure business-logic call settles at <strong>0.0006ms — 1,613,019 calls per second</strong>. The same logic exercised through HTTP and a real PostgreSQL table costs <strong>5.5ms</strong>. That is roughly <strong>9,000×</strong>.</p>
+<p>Read that as a budget, not as a verdict. A ten-second test suite can hold either 16 million unit assertions or 1,800 integration ones. Both suites take ten seconds; they do not catch the same bugs.</p>
 
 <div class="lz-map">
   <div class="lz-node"><span class="lz-t">Unit</span><span class="lz-d">0.0006ms · tests one function with every dependency faked. Catches logic errors, boundary errors, arithmetic errors</span></div>
@@ -45,7 +45,7 @@ e2e (server thật + HTTP)  331.0ms / 100 = 3.3ms mỗi test  (734× unit)</div>
 </div>
 
 <div class="callout">
-<p><strong>The surprise in that table.</strong> The e2e number (3,3ms) is <em>lower</em> than the integration number (5,5ms), which contradicts every pyramid diagram ever drawn. The reason is a tool detail, not a law of nature: <code>supertest</code> boots an ephemeral HTTP server for <em>every single request</em> and tears it down afterwards, while the e2e loop called <code>server.listen()</code> once and reused it. Lesson 14.3 comes back to this. The lesson for now: measure your own suite instead of trusting the diagram.</p>
+<p><strong>The surprise in that table.</strong> The e2e number (3.3ms) is <em>lower</em> than the integration number (5.5ms), which contradicts every pyramid diagram ever drawn. The reason is a tool detail, not a law of nature: <code>supertest</code> boots an ephemeral HTTP server for <em>every single request</em> and tears it down afterwards, while the e2e loop called <code>server.listen()</code> once and reused it. Lesson 14.3 comes back to this. The lesson for now: measure your own suite instead of trusting the diagram.</p>
 </div>
 
 <h3>Choosing a runner — with numbers instead of opinions</h3>
@@ -58,7 +58,7 @@ jest 30.4.2           0,86s*     2,08s        322          43MB
 * jest đo trên 12 test (bộ tương đương), không có mốc 6 test riêng</div>
 <p>Two things fall out of that table, and neither matches the marketing.</p>
 <p><strong>One.</strong> "vitest is much faster than jest" is not true for plain unit tests — at 1000 tests jest was <em>slightly ahead</em>. Vitest's speed advantage is real in a Vite front-end project, where it reuses the same transform pipeline your app already uses. On a plain Node backend there is no such pipeline to reuse.</p>
-<p><strong>Two.</strong> The built-in runner beat both at every size, and it beat them by the widest margin on the small suite — 0,10s versus 0,76s — which is exactly the case you run hundreds of times a day while writing code.</p>
+<p><strong>Two.</strong> The built-in runner beat both at every size, and it beat them by the widest margin on the small suite — 0.10s versus 0.76s — which is exactly the case you run hundreds of times a day while writing code.</p>
 <div class="callout"><p><strong>Re-measured for the video (08/11/2026 — Node 22.23.3, vitest 5.1.0, jest 30.5.2).</strong> Same rule, median of five rounds of 100: unit 0.001 ms, integration 2.398 ms, end-to-end 2.110 ms per test — end-to-end still cheaper than integration; the pure slugify call 0.0004 ms (2,355,643 calls per second). Runners, best of three, 6 / 1000 tests: node:test 0.09 s / 0.58 s, vitest 0.49 s / 1.36 s, jest 0.44 s / 0.96 s — this time jest was ahead of vitest at <em>both</em> sizes. A fresh install added 35 packages / 38 MB (vitest) and 278 packages / 50 MB (jest). Different machine, different versions, the same conclusions — which is exactly why you measure your own.</p></div>
 
 <h3>What the built-in runner looks like</h3>
@@ -341,7 +341,7 @@ export async function create(actor, input) {
   const existing = await db.query('SELECT …');
   …
 }</code></pre>
-<p>Nothing about that is wrong at runtime, and everything about it is wrong for testing: to call <code>create()</code> at all you need a running PostgreSQL. Every test becomes an integration test, at 5,5ms instead of 0,0006ms, and you cannot easily simulate "the database threw".</p>
+<p>Nothing about that is wrong at runtime, and everything about it is wrong for testing: to call <code>create()</code> at all you need a running PostgreSQL. Every test becomes an integration test, at 5.5ms instead of 0.0006ms, and you cannot easily simulate "the database threw".</p>
 <p>The fix is one line of structure — pass the dependency in instead of importing it:</p>
 <pre><code class="language-javascript">export function createNotesService(repo) {
   return {
@@ -417,7 +417,7 @@ it('rejects a duplicate slug with 409', async () =&gt; {
 $ npx vitest run tests/time-real.test.mjs   (1 test, chờ THẬT 1,5 giây)
       Tests  1 passed (1)
    Duration  1.75s (tests 1.61s)</div>
-<p>Twenty simulated minutes across two tests: <strong>4ms</strong>. A single real 1,5-second wait: <strong>1610ms</strong>, four hundred times more, for one third of the coverage. And the fake-timer test can assert the <em>boundary</em> — millisecond 899.999 versus 900.000 — which no real-time test can do reliably.</p>
+<p>Twenty simulated minutes across two tests: <strong>4ms</strong>. A single real 1.5-second wait: <strong>1610ms</strong>, four hundred times more, for one third of the coverage. And the fake-timer test can assert the <em>boundary</em> — millisecond 899,999 versus 900,000 — which no real-time test can do reliably.</p>
 <p>The enabling detail is in the application code, not the test: <code>isExpired(session, now = Date.now())</code> takes the clock as a defaulted parameter. Even without fake timers, that signature alone makes the boundary testable.</p>
 
 <h3>Four tests that pass while checking nothing</h3>
@@ -808,12 +808,12 @@ it('409 on a duplicate slug', async () =&gt; {
 </div>
 
 <h3>The cost detail from lesson 14.1, explained</h3>
-<p>The pyramid measurement showed supertest at 5,5ms per request and a long-lived server at 3,3ms. Supertest is not slow — it is doing more work:</p>
+<p>The pyramid measurement showed supertest at 5.5ms per request and a long-lived server at 3.3ms. Supertest is not slow — it is doing more work:</p>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-t">supertest</span><span class="lz-d">every time <code>request(app)</code>: create the server → <code>listen(0)</code> → send → close the server. Perfectly safe with no leaked ports, at the price of a full server lifecycle per request</span></div>
   <div class="lz-step"><span class="lz-t">a long-lived server</span><span class="lz-d">once <code>listen()</code> trong <code>beforeAll</code>, closed in <code>afterAll</code>; every request reuses it. Faster, but closing it is your responsibility</span></div>
 </div>
-<p>At six tests per file the difference is two milliseconds and not worth a line of code. At six hundred it is 1,3 seconds per file. Measure before optimising; the shape of your suite decides which side of that line you are on.</p>
+<p>At six tests per file the difference is two milliseconds and not worth a line of code. At six hundred it is 1.3 seconds per file. Measure before optimising; the shape of your suite decides which side of that line you are on.</p>
 <div class="callout"><p><strong>Re-measured for the video (08/11/2026).</strong> Six HTTP tests against PostgreSQL 17: 147 ms inside the file, 525 ms for the whole command. supertest 2.398 ms versus a long-lived server 2.110 ms per request — a gap of 0.29 ms, so six hundred requests cost about 0.17 s per file on that machine, not 1.3 s. The gap is a property of the machine; measure yours before you optimise.</p></div>
 
 <div class="callout ok">
@@ -1066,7 +1066,7 @@ afterAll(async () =&gt; { await pool.query(\`DROP SCHEMA \${SCHEMA} CASCADE\`); 
 song song, dùng chung bảng          0/10       0,89s            260ms
 tuần tự (--no-file-parallelism)    10/10       1,37s            731ms
 song song, mỗi file một schema     10/10       0,89s            258ms</div>
-<p>Turning off parallelism fixes correctness and costs <strong>2,8×</strong> the test time. Isolating by schema fixes correctness and costs <strong>nothing</strong> — 258ms against 260ms. On a four-file demo that is a second; on a real suite it is the difference between a CI step you wait for and one you do not.</p>
+<p>Turning off parallelism fixes correctness and costs <strong>2.8×</strong> the test time. Isolating by schema fixes correctness and costs <strong>nothing</strong> — 258ms against 260ms. On a four-file demo that is a second; on a real suite it is the difference between a CI step you wait for and one you do not.</p>
 
 <div class="callout">
 <p><strong>Why the sequential number is worse than it looks.</strong> Four files ran in 731ms sequentially versus 260ms in parallel on a 10-core machine. The gap widens with every file you add, because the parallel run is bounded by the slowest single file while the sequential run is bounded by their sum. Reaching for <code>--no-file-parallelism</code> is the standard reflex when a suite goes flaky; it works, and it quietly converts your test time from O(max) to O(sum) forever.</p>
@@ -1079,12 +1079,12 @@ pg_isready báo OK lần đầu    954 ms
 psql kết nối THẬT được      1149 ms
 lỗi trong khoảng giữa: psql: error: connection to server on socket
   "/var/run/postgresql/.s.PGSQL.5432" failed: No such file or directory</div>
-<p><strong>1149ms</strong> is the honest price of a guaranteed-clean database per run — cheap against a five-minute CI job, expensive against the 0,10s inner loop you run while typing.</p>
+<p><strong>1149ms</strong> is the honest price of a guaranteed-clean database per run — cheap against a five-minute CI job, expensive against the 0.10s inner loop you run while typing.</p>
 <div class="callout"><p><strong>Re-measured for the video (08/11/2026, postgres:17).</strong> <code>docker run</code> returned after 443 ms, <code>pg_isready</code> first said OK at 2,015 ms, a real <code>SELECT 1</code> from Node worked at 2,345 ms (psql inside the container at 2,402 ms). Seen <em>after</em> pg_isready said OK: "Connection terminated unexpectedly", "database \"notes\" does not exist", "the database system is shutting down", "No such file or directory", "the database system is starting up".</p></div>
 <div class="pitfall">
 <p><strong>Pitfall — <code>pg_isready</code> lies during initialisation.</strong> It reported ready at 954ms; a real connection only succeeded at 1149ms, and in between the socket did not exist. The Postgres entrypoint starts a temporary server to run the init scripts, then shuts it down and starts the real one, and <code>pg_isready</code> happily answers during that window. Wait for a <strong>real query</strong> to succeed — <code>SELECT 1</code> in a retry loop — not for a health probe. This 195ms window is the source of an entire genre of "works locally, fails in CI" reports.</p>
 </div>
-<p>Which to use: a long-lived local Postgres (the <code>:5433</code> container this course has used since chapter 7) for the loop you run while writing code, and a throwaway container in CI where a clean start matters more than 1,1 seconds. Same connection string, different value of <code>DATABASE_URL</code>.</p>
+<p>Which to use: a long-lived local Postgres (the <code>:5433</code> container this course has used since chapter 7) for the loop you run while writing code, and a throwaway container in CI where a clean start matters more than 1.1 seconds. Same connection string, different value of <code>DATABASE_URL</code>.</p>
 
 <h3>The trap this lesson walked into</h3>
 <p>Halfway through writing it, the integration suite from lesson 14.3 went red — with no change to either the tests or the application:</p>
@@ -1376,7 +1376,7 @@ $ (lần 2)
  ✓ slugify &gt; caps the length at 60</div>
 <p>A test that only passes in one order is a test that depends on another test's leftovers. Shuffle makes that visible in one run instead of on a random Tuesday.</p>
 <div class="pitfall">
-<p><strong>Pitfall — <code>retry: 3</code> in the config is not a fix.</strong> It converts a test that fails 30% of the time into one that fails 2,7% of the time, and it hides the underlying shared state until that state causes a production incident instead. Retries have exactly one legitimate use: a test that genuinely depends on an external system you do not control. Everything else gets isolated, not retried.</p>
+<p><strong>Pitfall — <code>retry: 3</code> in the config is not a fix.</strong> It converts a test that fails 30% of the time into one that fails 2.7% of the time, and it hides the underlying shared state until that state causes a production incident instead. Retries have exactly one legitimate use: a test that genuinely depends on an external system you do not control. Everything else gets isolated, not retried.</p>
 </div>
 
 <h3>Running it somewhere that is not your laptop</h3>
@@ -1417,7 +1417,7 @@ gh run view 41688419844 --json jobs   (the newest run)
 CT Work DB tests (Postgres): success · 615 s   (test step 451 s)
 Frontend Type Check: failure · 340 s   (TypeScript type-check 208 s)
 Backend Type Check: failure · 169 s    (TypeScript type-check 109 s · unit tests skipped)</div>
-<p>When this lesson was first written the whole run took 1m30s–2m08s with a 1,3-second test step. Today the workflow has three jobs and every one of the last eight runs took 8m24s–11m51s — and failed, at the TypeScript type-check of the frontend and backend, not at a test. The longest pole is the database job (451 s). A clean <code>node:22-alpine</code> container shows the same shape at small scale: <code>npm ci</code> 21.142 ms, the 20 tests of this chapter 842 ms. Nearly all of it is <code>npm ci</code> and TypeScript. That ratio is normal, and it is the reason "our tests are too slow for CI" is almost never true at this size — install and type-check dominate long before the tests do.</p>
+<p>When this lesson was first written the whole run took 1m30s–2m08s with a 1.3-second test step. Today the workflow has three jobs and every one of the last eight runs took 8m24s–11m51s — and failed, at the TypeScript type-check of the frontend and backend, not at a test. The longest pole is the database job (451 s). A clean <code>node:22-alpine</code> container shows the same shape at small scale: <code>npm ci</code> 21,142 ms, the 20 tests of this chapter 842 ms. Nearly all of it is <code>npm ci</code> and TypeScript. That ratio is normal, and it is the reason "our tests are too slow for CI" is almost never true at this size — install and type-check dominate long before the tests do.</p>
 
 <h3>Four design decisions visible in that file</h3>
 <div class="kv-grid">

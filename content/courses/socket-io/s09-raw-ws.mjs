@@ -26,7 +26,7 @@ export default {
 ${G09_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.1</span>
-<h2>Why device.gateway.ts is 1.035 lines <em>(measured 14/11/2026: 1,113)</em></h2>
+<h2>Why device.gateway.ts is 1,035 lines <em>(measured 14/11/2026: 1,113)</em></h2>
 <p class="lead">Chapter 8 showed why socket.io is wrong for CRDT (Yjs binary). This chapter shows why it&#39;s wrong for embedded devices — and what fallback pattern this repo uses.</p>
 
 <h3>Size comparison</h3>
@@ -411,7 +411,7 @@ ${G09_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.2</span>
 <h2>Manual reconnect logic</h2>
-<p class="lead">Socket.io-client handles reconnect automatically (Chapter 1.3). Raw ws + Arduino needs you to write it yourself — and with 1.000 devices power-cycling together, the pattern MUST be jittered to avoid a reconnect storm.</p>
+<p class="lead">Socket.io-client handles reconnect automatically (Chapter 1.3). Raw ws + Arduino needs you to write it yourself — and with 1,000 devices power-cycling together, the pattern MUST be jittered to avoid a reconnect storm.</p>
 
 <h3>Simple exponential backoff (Arduino C++)</h3>
 <pre><code class="language-cpp">// ESP32 firmware
@@ -1739,7 +1739,7 @@ ${G09_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.5</span>
 <h2>When socket.io is enough after all</h2>
-<p class="lead">The 1.035-line device gateway is only necessary because ESP32 doesn&#39;t have socket.io-client. <em>(Measured 14/11/2026: 1,113 lines, ~8% of it protocol plumbing — and the ESP32 library this repo uses does ship a socket.io client; see below.)</em> If your &quot;device&quot; is anything else, socket.io still probably wins.</p>
+<p class="lead">The 1,035-line device gateway is only necessary because ESP32 doesn&#39;t have socket.io-client. <em>(Measured 14/11/2026: 1,113 lines, ~8% of it protocol plumbing — and the ESP32 library this repo uses does ship a socket.io client; see below.)</em> If your &quot;device&quot; is anything else, socket.io still probably wins.</p>
 
 <h3>The client-support table</h3>
 <div class="out">Platform                socket.io-client available?

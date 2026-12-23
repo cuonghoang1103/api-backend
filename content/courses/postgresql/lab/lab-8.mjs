@@ -1522,6 +1522,7 @@ bash lab8-docker.sh down
 const lay = (k, re, i = 1) => { const m = O[k].match(re); if (!m) throw new Error(`lab-8: không thấy ${re} trong O.${k}`); return m[i]; };
 const tatCa = (k, re) => [...O[k].matchAll(new RegExp(re, 'g'))];
 const vn = (x, le = 0) => { const [a, b] = Number(x).toFixed(le).split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (b ? ',' + b : ''); };
+const soEn = (s) => String(s).replace(/[.,]/g, (c) => (c === '.' ? ',' : '.')); // số đã viết kiểu Việt bằng vn() ⇒ kiểu Anh, dùng ở vế EN
 const byte = (s) => { const [, n, u] = s.match(/([\d.]+) (bytes|kB|MB|GB)/); return Number(n) * { bytes: 1, kB: 1024, MB: 1048576, GB: 1073741824 }[u]; };
 const giay = (t) => { const [h, m, s] = t.split(':'); return Number(h) * 3600 + Number(m) * 60 + Number(s); };
 const N = {
@@ -1578,7 +1579,7 @@ REPLICA_URL="postgresql://ctshop_app:…@db-replica:5432/ctshop?schema=shop"
 postgresql://ketoan:…@db-replica:5432/ctshop?options=-c%20statement_timeout%3D60s`;
 
 const FILES = (vi) => [
-  [`${F}/lab8-start.sql`, '🧩', 'lab8-start.sql', vi ? 'CT Shop sạch, cỡ chuẩn (lược đồ + dữ liệu chuẩn, 2.000 đơn) + danh sách việc R1, B1–B3, N1–N2 — nạp vào máy chính' : 'A clean CT Shop at its standard size (standard schema + data, 2.000 orders) + the R1, B1–B3, N1–N2 to-do list — load it into the primary'],
+  [`${F}/lab8-start.sql`, '🧩', 'lab8-start.sql', vi ? 'CT Shop sạch, cỡ chuẩn (lược đồ + dữ liệu chuẩn, 2.000 đơn) + danh sách việc R1, B1–B3, N1–N2 — nạp vào máy chính' : 'A clean CT Shop at its standard size (standard schema + data, 2,000 orders) + the R1, B1–B3, N1–N2 to-do list — load it into the primary'],
   [`${F}/lab8-docker.sh`, '🐳', 'lab8-docker.sh', vi ? 'Dựng hai máy chủ PostgreSQL 17 trên laptop: up · replica (dựng lại máy thứ hai thành bản sao streaming) · status · down. macOS / Linux / Windows WSL' : 'Two PostgreSQL 17 servers on your laptop: up · replica (rebuild the second one as a streaming replica) · status · down. macOS / Linux / Windows WSL'],
   [`${F}/lab8-check.sql`, '🧾', 'lab8-check.sql', vi ? 'Dấu vân tay của CSDL: số dòng + md5 mọi dòng từng bảng, sequence, quyền, role — chạy ở hai máy rồi diff' : 'A database fingerprint: row count + md5 of every row per table, sequences, privileges, roles — run it on two servers, then diff'],
   [`${F}/lab8-backup.sh`, '✅', 'lab8-backup.sh', vi ? 'Script sao lưu không biết nói dối: pipefail, gzip -t, dòng "dump complete", tên tạm, xoay vòng chỉ sau khi thành công' : 'A backup script that cannot lie: pipefail, gzip -t, the "dump complete" line, a temporary name, rotation only after success'],
@@ -1629,10 +1630,10 @@ const EN = `
 <li><strong>B1</strong> — <code>pg_dump -Fc</code> + <code>pg_dumpall --globals-only</code>; restore on the second server; prove it with <code>lab8-check.sql</code> + <code>diff</code>.</li>
 <li><strong>B2</strong> — the incident: bring back exactly the deleted rows from the dump, without losing the new ones.</li>
 <li><strong>B3</strong> — the nightly script: watch the naive one lie; use one that cannot.</li>
-<li><strong>N1</strong> — a streaming replica; write here, read there; accounting on the replica; lag under load and during a 500.000-row import.</li>
+<li><strong>N1</strong> — a streaming replica; write here, read there; accounting on the replica; lag under load and during a 500,000-row import.</li>
 <li><strong>N2</strong> — read-your-writes, a dead replica’s slot, a manual failover.</li>
 </ol>
-<div class="callout ok"><p><strong>You pass when:</strong> the privilege matrix shows <code>ketoan</code> with SELECT on <strong>8/8</strong> tables and INSERT/UPDATE/DELETE/TRUNCATE on <strong>0/8</strong> · a write by <code>ketoan</code> is refused even after <code>SET default_transaction_read_only = off</code> · <code>diff</code> of the two fingerprints prints <strong>nothing</strong> after the restore (${N.facts} facts) · the review count goes ${N.reviewsNow} → <strong>${N.reviewsBack}</strong> with the 2 new reviews kept · <code>lab8-backup.sh</code> exits <strong>1</strong> with the server stopped and the 3 good backups are still there · <code>pg_stat_replication</code> shows <code>streaming</code> and the replica’s fingerprint equals the primary’s except the sequence line · you can state the lag under load in bytes and milliseconds, and say why “seconds since the last replayed commit” said ${N.idleS} s while the replica was fully caught up.</p></div>
+<div class="callout ok"><p><strong>You pass when:</strong> the privilege matrix shows <code>ketoan</code> with SELECT on <strong>8/8</strong> tables and INSERT/UPDATE/DELETE/TRUNCATE on <strong>0/8</strong> · a write by <code>ketoan</code> is refused even after <code>SET default_transaction_read_only = off</code> · <code>diff</code> of the two fingerprints prints <strong>nothing</strong> after the restore (${N.facts} facts) · the review count goes ${N.reviewsNow} → <strong>${N.reviewsBack}</strong> with the 2 new reviews kept · <code>lab8-backup.sh</code> exits <strong>1</strong> with the server stopped and the 3 good backups are still there · <code>pg_stat_replication</code> shows <code>streaming</code> and the replica’s fingerprint equals the primary’s except the sequence line · you can state the lag under load in bytes and milliseconds, and say why “seconds since the last replayed commit” said ${soEn(N.idleS)} s while the replica was fully caught up.</p></div>
 <p><strong>Times, LSNs and byte counts on your machine will differ</strong>. Judge by what does not change: row counts, the errors, the empty diff, exit codes, which server answers.</p>
 <h4>Rubric (10 points)</h4>
 ${RUBRIC(false)}
@@ -1658,7 +1659,7 @@ ${qo('R1E', 'R1F', 'R1G')}
 ${bay('Trap — default_transaction_read_only is not a wall.', 'The first refusal came from the read-only <em>default</em>. Any user may switch it off in their own session. What stops the write then is the missing GRANT — and since PostgreSQL 15 nobody may CREATE in schema <code>public</code> unless granted:', ['R1H'])}
 <p>So: privileges are the wall, the read-only default is a seat belt against accidents. The same is true of the timeout:</p>
 ${qo('R1I', 'R1J')}
-<p>The runaway report was cancelled after ${N.timeout} s — but <code>statement_timeout</code> is also only a default: <code>ketoan</code> can set it to 0. On the primary a heavy report still competes with checkout for CPU and disk. The real protection is to run reports somewhere else — the replica of N1.</p>
+<p>The runaway report was cancelled after ${soEn(N.timeout)} s — but <code>statement_timeout</code> is also only a default: <code>ketoan</code> can set it to 0. On the primary a heavy report still competes with checkout for CPU and disk. The real protection is to run reports somewhere else — the replica of N1.</p>
 ${bay('Trap — GRANT … ON ALL TABLES is a one-off.', 'It granted the 8 tables that existed at that moment. Next week a developer adds <code>coupon</code>:', ['R1K', 'R1L'])}
 <p><strong>New: <code>ALTER DEFAULT PRIVILEGES</code></strong> adds privileges to tables created <em>from now on</em> (<code>\\ddp</code> lists them). The table that already exists still needs its own GRANT:</p>
 ${qo('R1M', 'R1N')}
@@ -1718,7 +1719,7 @@ ${qo('B3C', 'B3D', 'B3E', 'B3F')}
 <h4>N1 — a streaming replica for the reports</h4>
 <p class="meo">💡 <code>lab8-docker.sh replica</code> does what lesson 15.3 did by hand: a role with REPLICATION, a <code>pg_hba.conf</code> line for it (<code>samenet</code> = the Docker network), then <code>pg_basebackup</code> into the replica’s empty volume. <code>-R</code> writes <code>standby.signal</code> + the connection to the primary, <code>-X stream</code> copies the WAL written during the copy, <code>-C -S replica1</code> creates the slot. <strong>New: <code>--checkpoint=fast</code></strong>: without it pg_basebackup waits for the next scheduled checkpoint — up to <code>checkpoint_timeout</code> (5 minutes) on a quiet server.</p>
 ${qo('N1A', 'N1B')}
-<p>${N.baseKb} kB copied in a few seconds. Is it really following? Ask the primary:</p>
+<p>${soEn(N.baseKb)} kB copied in a few seconds. Is it really following? Ask the primary:</p>
 ${qo('N1C')}
 <p><code>state = streaming</code>, the four LSNs equal, the slot active. Write on one, read on the other:</p>
 ${qo('N1D', 'N1E')}
@@ -1730,16 +1731,16 @@ ${qo('N1G')}
 <h4>N1 — how far behind is it?</h4>
 <p>Two numbers on the primary’s <code>pg_stat_replication</code>: <strong>bytes</strong> not yet replayed, <code>pg_wal_lsn_diff(pg_current_wal_lsn(), replay_lsn)</code>, and <strong>time</strong>, <code>replay_lag</code> (how long ago the replica confirmed a commit it has now replayed). Eight customers ordering non-stop with <code>lab8-orders.pgbench</code>, sampled every 2 seconds:</p>
 ${qo('N1H')}
-<p>${N.txN1H} orders in 20 s (${N.tps} per second): the replica never fell more than ${N.maxBehindH} behind, and at most ${N.maxLagH} ms. Now a burst — importing 500.000 old orders from the previous system in one statement:</p>
+<p>${soEn(N.txN1H)} orders in 20 s (${soEn(N.tps)} per second): the replica never fell more than ${N.maxBehindH} behind, and at most ${soEn(N.maxLagH)} ms. Now a burst — importing 500,000 old orders from the previous system in one statement:</p>
 ${qo('N1I')}
-<p>The import took ${N.importS} s; the replica was at most ${N.maxBehindI} and ${N.maxLagI} ms behind, then back to 0. On one laptop the network is free and the replica idle: lag is milliseconds. On real servers it grows with the network, the replica’s disk, and long queries on the replica (they can pause replay — lesson 15.3). That is why you <em>measure</em> it, and alert on it.</p>
+<p>The import took ${soEn(N.importS)} s; the replica was at most ${N.maxBehindI} and ${soEn(N.maxLagI)} ms behind, then back to 0. On one laptop the network is free and the replica idle: lag is milliseconds. On real servers it grows with the network, the replica’s disk, and long queries on the replica (they can pause replay — lesson 15.3). That is why you <em>measure</em> it, and alert on it.</p>
 ${bay('Trap — the “lag” that is not a lag.', 'A popular check is <code>now() - pg_last_xact_replay_timestamp()</code> on the replica: “seconds since the last replayed commit”. Nobody writes for 20 seconds:', ['N1J'])}
-<p>${N.idleS} seconds of “lag” on a replica that is fully caught up — the primary simply had nothing to send. An alert on that value wakes someone at 3 a.m. for nothing. Alert on bytes (primary side), or check <code>pg_last_wal_receive_lsn() = pg_last_wal_replay_lsn()</code> first; <code>replay_lag</code> becomes NULL when there is nothing to replay.</p>
+<p>${soEn(N.idleS)} seconds of “lag” on a replica that is fully caught up — the primary simply had nothing to send. An alert on that value wakes someone at 3 a.m. for nothing. Alert on bytes (primary side), or check <code>pg_last_wal_receive_lsn() = pg_last_wal_replay_lsn()</code> first; <code>replay_lag</code> becomes NULL when there is nothing to replay.</p>
 
 <h4>N2 — what a replica does not give you</h4>
 <p class="meo">💡 A checkout writes the order on the primary, then the “thank you” page reads it — from the replica, because the developers routed all reads there. <code>lab8-ryw.mjs</code> (Node + <code>pg</code>) measures it ${N.rywN} times, idle, then with pgbench in the background.</p>
 ${qo('N2A')}
-${bay('Trap — read-your-writes.', `${N.rywIdle} of ${N.rywN} orders were not on the replica a moment after their COMMIT returned, idle; ${N.rywLoad} under load. Asynchronous replication means exactly that: the primary does not wait. The two fixes in the script: <strong>wait</strong> until the replica has replayed past the LSN taken after the commit (<code>pg_last_wal_replay_lsn() &gt;= $1</code>) — ${N.rywWait} ms on average under load, up to ${N.rywMax} ms — or, simpler and what most apps do, send the reads that follow a write to the <strong>primary</strong>.`, [])}
+${bay('Trap — read-your-writes.', `${N.rywIdle} of ${N.rywN} orders were not on the replica a moment after their COMMIT returned, idle; ${N.rywLoad} under load. Asynchronous replication means exactly that: the primary does not wait. The two fixes in the script: <strong>wait</strong> until the replica has replayed past the LSN taken after the commit (<code>pg_last_wal_replay_lsn() &gt;= $1</code>) — ${soEn(N.rywWait)} ms on average under load, up to ${soEn(N.rywMax)} ms — or, simpler and what most apps do, send the reads that follow a write to the <strong>primary</strong>.`, [])}
 <p>In a Prisma app the official extension routes model reads to replicas and everything else to the primary:</p>
 ${code(PRISMA_CODE, 'ts')}
 ${out(O.N2B)}
@@ -1759,7 +1760,7 @@ ${qo('N2K')}
 <ol>
 <li>After <code>SET default_transaction_read_only = off</code>, why can <code>ketoan</code> still not insert an order — and why is that the right design?</li>
 <li>The restore of B1 printed ${N.restoreErr} errors, yet every table had the right number of rows and the same md5. What was missing, and which command order fixes it?</li>
-<li>A dashboard shows replica lag = ${N.idleS} s at 03:00 while <code>pg_stat_replication</code> shows 0 bytes behind. Is the replica late?</li>
+<li>A dashboard shows replica lag = ${soEn(N.idleS)} s at 03:00 while <code>pg_stat_replication</code> shows 0 bytes behind. Is the replica late?</li>
 </ol>
 ${details('Answers', `<ol><li>The read-only setting is a per-session default any user may change; the wall is the missing INSERT privilege (only SELECT was granted to report_ro). Security must not depend on a setting the user controls.</li><li>The roles (report_ro, ketoan, ctshop_app) and therefore every GRANT: roles live in the globals, not in a pg_dump. Run globals.sql first, then pg_restore — and compare with lab8-check.sql + diff, not by eye.</li><li>No. now() − pg_last_xact_replay_timestamp() is the time since the last replayed COMMIT; when the primary is idle it grows while the replica is fully caught up. Use bytes behind / replay_lag, or check receive LSN = replay LSN first.</li></ol>`)}
 

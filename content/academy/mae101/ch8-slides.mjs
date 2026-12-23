@@ -108,7 +108,7 @@ export default {
 <li><strong>The zero vector</strong> — 0 = (0, 0, 0) has length 0 and <em>no direction</em>, which is why it can never be normalised.</li>
 </ul>
 <p class="meo">💡 Normalise whenever a question asks about direction only ("find a unit vector", "which way does it point"). Splitting a vector into ‖v‖ · v̂ separates "how long" from "which way" and most problems only need one of the two.</p>
-<p class="pitfall">⚠️ Writing ‖u + v‖ = ‖u‖ + ‖v‖. That is false unless u and v point the same way: here ‖u + v‖ = ‖(4, 2, −1)‖ = √21 ≈ 4,58, while ‖u‖ + ‖v‖ = 3 + √10 ≈ 6,16. The true statement is the triangle inequality ‖u + v‖ ≤ ‖u‖ + ‖v‖.</p>`,
+<p class="pitfall">⚠️ Writing ‖u + v‖ = ‖u‖ + ‖v‖. That is false unless u and v point the same way: here ‖u + v‖ = ‖(4, 2, −1)‖ = √21 ≈ 4.58, while ‖u‖ + ‖v‖ = 3 + √10 ≈ 6.16. The true statement is the triangle inequality ‖u + v‖ ≤ ‖u‖ + ‖v‖.</p>`,
         `<p class="y-chinh">🎯 Cộng, trừ và nhân vô hướng <strong>theo từng toạ độ</strong>; độ dài lấy từ định lý Pythagore mở rộng ra ba chiều.</p>
 <ul>
 <li><strong>Cộng và trừ</strong> — u ± v = (u₁±v₁, u₂±v₂, u₃±v₃). Với u = (1, 2, −2) và v = (3, 0, 1): u + v = (4, 2, −1) và u − v = (−2, 2, −3).</li>
@@ -154,9 +154,9 @@ export default {
 <ul>
 <li><strong>The recipe</strong> — compute u · v, compute both lengths, divide, then take the inverse cosine. Three small calculations, in that order.</li>
 <li><strong>The slide example, step 1</strong> — u = (1, 2, −2), v = (3, 0, 1). Dot product: u · v = 3 + 0 − 2 = <strong>1</strong>, which is not 0, so the two vectors are <em>not</em> perpendicular.</li>
-<li><strong>Step 2 — lengths</strong> — ‖u‖ = √(1 + 4 + 4) = 3 and ‖v‖ = √(9 + 0 + 1) = √10 ≈ 3,1623.</li>
-<li><strong>Step 3 — the cosine</strong> — cos θ = 1 / (3√10) = 1 / 9,4868 ≈ <strong>0,1054</strong>.</li>
-<li><strong>Step 4 — the angle</strong> — θ = arccos(0,1054) ≈ <strong>83,95°</strong>. Close to a right angle but not quite, exactly as the small positive dot product predicted.</li>
+<li><strong>Step 2 — lengths</strong> — ‖u‖ = √(1 + 4 + 4) = 3 and ‖v‖ = √(9 + 0 + 1) = √10 ≈ 3.1623.</li>
+<li><strong>Step 3 — the cosine</strong> — cos θ = 1 / (3√10) = 1 / 9.4868 ≈ <strong>0.1054</strong>.</li>
+<li><strong>Step 4 — the angle</strong> — θ = arccos(0.1054) ≈ <strong>83.95°</strong>. Close to a right angle but not quite, exactly as the small positive dot product predicted.</li>
 <li><strong>The orthogonality test</strong> — u ⊥ v if and only if u · v = 0. This is the most used single fact of the chapter: no lengths, no arccos, just check whether one sum is zero.</li>
 <li><strong>Sanity range</strong> — cos θ always lands between −1 and 1 (this is the Cauchy-Schwarz inequality |u · v| ≤ ‖u‖ ‖v‖). A value outside that range means an arithmetic slip, not a strange angle.</li>
 <li><strong>The zero vector again</strong> — 0 · v = 0 for every v, so the zero vector is formally orthogonal to everything, yet the angle between 0 and v is undefined.</li>
@@ -190,7 +190,7 @@ export default {
 <li><strong>When v is already a unit vector</strong> — ‖v‖² = 1 and the formula collapses to proj_v(u) = (u · v)v, which is why normalising v first often saves work.</li>
 </ul>
 <p class="meo">💡 Sketch it once: u is the hypotenuse, proj_v(u) is the leg along v, and u − proj_v(u) is the vertical leg. Those three arrows form a right triangle, so ‖u‖² = ‖proj‖² + ‖leftover‖² — here 25 = 9 + 16 ✓.</p>
-<p class="pitfall">⚠️ Two mistakes with the same cause — forgetting which vector is the <em>direction</em>. proj_v(u) ≠ proj_u(v): projecting (3, 4, 0) onto (1, 0, 0) gives (3, 0, 0), but projecting (1, 0, 0) onto (3, 4, 0) gives (3/25)(3, 4, 0) = (0,36 · 1; 0,48; 0), a completely different vector. Also, squaring the wrong length: the denominator is ‖v‖², never ‖u‖².</p>`,
+<p class="pitfall">⚠️ Two mistakes with the same cause — forgetting which vector is the <em>direction</em>. proj_v(u) ≠ proj_u(v): projecting (3, 4, 0) onto (1, 0, 0) gives (3, 0, 0), but projecting (1, 0, 0) onto (3, 4, 0) gives (3/25)(3, 4, 0) = (0.36 · 1; 0.48; 0), a completely different vector. Also, squaring the wrong length: the denominator is ‖v‖², never ‖u‖².</p>`,
         `<p class="y-chinh">🎯 Phép chiếu của u lên v là cái bóng mà u đổ xuống đường thẳng theo phương v: proj_v(u) = ((u · v) / ‖v‖²) · v.</p>
 <ul>
 <li><strong>Công thức đang làm gì</strong> — (u · v)/‖v‖² là một con số thuần, tức hệ số co giãn; nhân nó với v thì được một vector <em>song song với v</em>. Kết quả luôn là bội của v, không bao giờ là bội của u.</li>
@@ -242,7 +242,7 @@ export default {
 <li><strong>Step 2 — the cross product</strong> — P₀Q × d = (3·0 − 4·0, 4·1 − 0·0, 0·0 − 3·1) = <strong>(0, 4, −3)</strong>.</li>
 <li><strong>Step 3 — the two norms</strong> — ‖(0, 4, −3)‖ = √(0 + 16 + 9) = √25 = 5, and ‖d‖ = 1.</li>
 <li><strong>Step 4 — the answer</strong> — D = 5 / 1 = <strong>5</strong>. Independent check: the distance from (0, 3, 4) to the x-axis is √(3² + 4²) = 5 ✓.</li>
-<li><strong>A second example with a fraction</strong> — line through P₀ = (1, 0, 0) with d = (1, 1, 0), and Q = the origin. Then P₀Q = (−1, 0, 0), P₀Q × d = (0, 0, −1), so D = 1/√2 ≈ 0,707.</li>
+<li><strong>A second example with a fraction</strong> — line through P₀ = (1, 0, 0) with d = (1, 1, 0), and Q = the origin. Then P₀Q = (−1, 0, 0), P₀Q × d = (0, 0, −1), so D = 1/√2 ≈ 0.707.</li>
 <li><strong>The projection route</strong> — the same answer follows from slide 7: subtract proj_d(P₀Q) from P₀Q and take the length of what is left. Use whichever you remember; the cross-product version is shorter.</li>
 </ul>
 <p class="meo">💡 Scale-invariance is a free check: replacing d by 2d doubles both the numerator and the denominator, so D must not change. If your answer moves when you rescale d, you divided by the wrong thing.</p>
@@ -320,11 +320,11 @@ export default {
 <ul>
 <li><strong>Example 1, step 1 — the cross product</strong> — u = (1, 0, 0), v = (0, 1, 0). First entry: 0·0 − 0·1 = 0. Second: 0·0 − 1·0 = 0. Third: 1·1 − 0·0 = 1. So u × v = <strong>(0, 0, 1)</strong> = k, which is the right-hand rule in its purest form.</li>
 <li><strong>Example 1, step 2 — parallelogram area</strong> — ‖u × v‖ = √(0 + 0 + 1) = <strong>1</strong>. And it should be: u and v span the unit square in the xy-plane.</li>
-<li><strong>Example 1, step 3 — triangle area</strong> — a triangle is half a parallelogram, so S = ½‖u × v‖ = <strong>0,5</strong>.</li>
+<li><strong>Example 1, step 3 — triangle area</strong> — a triangle is half a parallelogram, so S = ½‖u × v‖ = <strong>0.5</strong>.</li>
 <li><strong>Example 2, setup</strong> — u = (2, 1, −1) and v = (−3, 4, 1), the pair from slide 10, where u × v = (5, 1, 11).</li>
 <li><strong>Example 2 — parallelogram area</strong> — ‖(5, 1, 11)‖ = √(25 + 1 + 121) = √147 = 7√3 ≈ <strong>12,124</strong>.</li>
 <li><strong>Example 2 — triangle area</strong> — S = ½ · 7√3 = 7√3/2 ≈ <strong>6,062</strong>.</li>
-<li><strong>Cross-check with the sine formula</strong> — ‖u‖ = √6, ‖v‖ = √26, so ‖u‖‖v‖ = √156 ≈ 12,49; and u · v = −6 + 4 − 1 = −3 gives cos θ = −3/√156 ≈ −0,240, hence θ ≈ 103,9° and sin θ ≈ 0,9707. Then ‖u‖‖v‖ sin θ ≈ 12,49 · 0,9707 ≈ 12,124 ✓ — the same area by a completely different route.</li>
+<li><strong>Cross-check with the sine formula</strong> — ‖u‖ = √6, ‖v‖ = √26, so ‖u‖‖v‖ = √156 ≈ 12.49; and u · v = −6 + 4 − 1 = −3 gives cos θ = −3/√156 ≈ −0.240, hence θ ≈ 103.9° and sin θ ≈ 0.9707. Then ‖u‖‖v‖ sin θ ≈ 12.49 · 0.9707 ≈ 12,124 ✓ — the same area by a completely different route.</li>
 <li><strong>Area from three points</strong> — for a triangle ABC, form AB and AC first, then S = ½‖AB × AC‖. Never cross the position vectors of A, B and C themselves.</li>
 </ul>
 <p class="meo">💡 The factor ½ is worth a mnemonic: the cross product measures the <em>parallelogram</em>, and a triangle is exactly half of one. Whenever the word "triangle" appears in the question, the ½ must appear in the answer.</p>

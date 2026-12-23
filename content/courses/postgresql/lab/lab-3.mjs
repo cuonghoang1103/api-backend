@@ -608,10 +608,10 @@ const EN = `
 <li><strong>R2</strong> — revenue and units by sub-category with its root category (self-join), then by root — and the roots must add up to R0.</li>
 <li><strong>R3</strong> — the win-back list: customers who never ordered (two ways), customers with no paid order in 2026, and the 20 lapsed customers to call.</li>
 <li><strong>R4</strong> — add “units sold” to R1 <em>without</em> inflating revenue.</li>
-<li><strong>R5</strong> — VIP: spent at least 4.000.000 đ <strong>and</strong> at least 5 paid orders in the period.</li>
+<li><strong>R5</strong> — VIP: spent at least 4,000,000 đ <strong>and</strong> at least 5 paid orders in the period.</li>
 <li><strong>R6</strong> — order health: one row per month, one column per status, and the cancel rate in %.</li>
 </ol>
-<div class="callout ok"><p><strong>You pass when</strong> your numbers are: 713 payments · 411.147.000 đ · the 4 roots add up to 411.147.000 · 3.528 units · 10 never ordered · 30 with no purchase in 2026 · 7 VIP · 855 orders placed · August cancel rate 12,2 %.</p></div>
+<div class="callout ok"><p><strong>You pass when</strong> your numbers are: 713 payments · 411,147,000 đ · the 4 roots add up to 411,147,000 · 3,528 units · 10 never ordered · 30 with no purchase in 2026 · 7 VIP · 855 orders placed · August cancel rate 12.2 %.</p></div>
 
 <h3>3 · Downloads and setup</h3>
 <div class="callout"><p><code>pgdemo</code> is the name of <em>your</em> PostgreSQL 17 container. If you built it in lesson 0.3 it is called <code>pg17</code>: either write <code>pg17</code> instead of <code>pgdemo</code> in every command below, or give it the alias once with <code>docker rename pg17 pgdemo</code>.</p></div>
@@ -624,9 +624,9 @@ ${out(SETUP)}
 
 ${buoc('en', 'R0', 'the size of the period', 'One table is enough. This number is the anchor: every later report must agree with it.', ['R0'])}
 
-${buoc('en', 'R1', 'revenue by month', '<code>date_trunc(\'month\', p.paid_at)</code> rounds every payment down to the first of its month (lesson 2.3); <code>to_char(…, \'YYYY-MM\')</code> makes it readable. Buyers live in <code>orders</code>, so join payment → orders on <code>o.id = p.order_id</code>. <code>GROUP BY 1</code> = “group by the first column”.', ['R1'], 'One payment per order (UNIQUE in Lab 1), so <code>count(*)</code> here really counts orders. 75 + 64 + … + 80 = 713 and the revenue column adds up to 411.147.000 — R0 again. March is the best month, February and August the weakest.')}
+${buoc('en', 'R1', 'revenue by month', '<code>date_trunc(\'month\', p.paid_at)</code> rounds every payment down to the first of its month (lesson 2.3); <code>to_char(…, \'YYYY-MM\')</code> makes it readable. Buyers live in <code>orders</code>, so join payment → orders on <code>o.id = p.order_id</code>. <code>GROUP BY 1</code> = “group by the first column”.', ['R1'], 'One payment per order (UNIQUE in Lab 1), so <code>count(*)</code> here really counts orders. 75 + 64 + … + 80 = 713 and the revenue column adds up to 411,147,000 — R0 again. March is the best month, February and August the weakest.')}
 
-${buoc('en', 'R2', 'which categories make the money', 'Path: payment → order_item → product → category. A product points at a <em>sub</em>-category; its root is the row that <code>c.parent_id</code> points to — so join <code>category</code> a second time under another alias (a self-join, lesson 5.3). Revenue per line = <code>qty * unit_price</code> (the price at the time of purchase, not today’s price).', ['R2', 'R2B'], 'Calculators are 6 of the 48 products and 55 % of the money. The roll-up is the check: 240.969.000 + 68.949.000 + 54.875.000 + 46.354.000 = 411.147.000, the same as R0, computed from a different table. Two reports that agree are the cheapest test you will ever write. (The self-join only works because the tree has exactly two levels — Lab 4 replaces it with a recursive query that works at any depth.)')}
+${buoc('en', 'R2', 'which categories make the money', 'Path: payment → order_item → product → category. A product points at a <em>sub</em>-category; its root is the row that <code>c.parent_id</code> points to — so join <code>category</code> a second time under another alias (a self-join, lesson 5.3). Revenue per line = <code>qty * unit_price</code> (the price at the time of purchase, not today’s price).', ['R2', 'R2B'], 'Calculators are 6 of the 48 products and 55 % of the money. The roll-up is the check: 240,969,000 + 68,949,000 + 54,875,000 + 46,354,000 = 411,147,000, the same as R0, computed from a different table. Two reports that agree are the cheapest test you will ever write. (The self-join only works because the tree has exactly two levels — Lab 4 replaces it with a recursive query that works at any depth.)')}
 
 <h4>R3 — who should we call back?</h4>
 <p class="meo">💡 “Customers <em>without</em> orders” is an anti-join. LEFT JOIN keeps every customer; where no order matched, the order columns are NULL — so <code>WHERE o.id IS NULL</code> keeps exactly the customers with nothing on the right.</p>
@@ -641,24 +641,24 @@ ${details('Answer — R3c, the call list (20 lapsed customers)', code(Q.R3C) + o
 <h4>R4 — “add units sold to R1” — the fan-out trap</h4>
 <p>It looks like a one-line change: join <code>order_item</code> too and add <code>sum(oi.qty)</code>. Run it before you read on.</p>
 ${details('What it returns', code(Q.R4X) + out(O.R4X))}
-<p>March jumps from 63.914.000 to 204.918.000. Nothing errors, every number looks plausible — and the units column is even correct. Look at the raw rows of a single order:</p>
+<p>March jumps from 63,914,000 to 204,918,000. Nothing errors, every number looks plausible — and the units column is even correct. Look at the raw rows of a single order:</p>
 ${code(Q.R4RAW)}
 ${out(O.R4RAW)}
-<p>Order 87 has 4 lines, so its one payment of 832.000 đ now appears 4 times; <code>sum(p.amount)</code> counts it 4 times, <code>count(*)</code> counts 4 “orders”. That is <strong>fan-out</strong> (lesson 6.4): joining the “one” side to a “many” side copies the one-side row, and any aggregate of a one-side column is multiplied. The tell is cheap — put <code>count(*)</code> next to <code>count(DISTINCT key)</code>:</p>
+<p>Order 87 has 4 lines, so its one payment of 832,000 đ now appears 4 times; <code>sum(p.amount)</code> counts it 4 times, <code>count(*)</code> counts 4 “orders”. That is <strong>fan-out</strong> (lesson 6.4): joining the “one” side to a “many” side copies the one-side row, and any aggregate of a one-side column is multiplied. The tell is cheap — put <code>count(*)</code> next to <code>count(DISTINCT key)</code>:</p>
 ${code(Q.R4TELL)}
 ${out(O.R4TELL)}
-<p>1.779 rows but only 713 payments: the grain is wrong, and the period total reads 1.240.593.000 đ — three times the truth.</p>
-${details('Answer — R4 (aggregate first, then join)', code(Q.R4FIX) + out(O.R4FIX) + '<p>The subquery in FROM turns order_item into <strong>one row per order</strong> before the join, so the join cannot copy anything: revenue is back to R1 and the units add up to 3.528.</p>')}
+<p>1,779 rows but only 713 payments: the grain is wrong, and the period total reads 1.240.593.000 đ — three times the truth.</p>
+${details('Answer — R4 (aggregate first, then join)', code(Q.R4FIX) + out(O.R4FIX) + '<p>The subquery in FROM turns order_item into <strong>one row per order</strong> before the join, so the join cannot copy anything: revenue is back to R1 and the units add up to 3,528.</p>')}
 
-${buoc('en', 'R5', 'the VIP list', 'Two filters, two places: the period is a condition on <em>rows</em> (WHERE, before grouping); “spent ≥ 4.000.000 and ≥ 5 orders” is a condition on <em>groups</em> (HAVING, after). <code>GROUP BY c.id</code> is enough to select <code>c.full_name</code>: id is the primary key, so PostgreSQL knows the name cannot vary inside the group.', ['R5'], 'Seven customers. Customer 60 spent 6.831.000 đ but in only 3 orders, and customer 240 has 6 orders but 3.687.000 đ — the AND keeps neither.')}
+${buoc('en', 'R5', 'the VIP list', 'Two filters, two places: the period is a condition on <em>rows</em> (WHERE, before grouping); “spent ≥ 4,000,000 and ≥ 5 orders” is a condition on <em>groups</em> (HAVING, after). <code>GROUP BY c.id</code> is enough to select <code>c.full_name</code>: id is the primary key, so PostgreSQL knows the name cannot vary inside the group.', ['R5'], 'Seven customers. Customer 60 spent 6,831,000 đ but in only 3 orders, and customer 240 has 6 orders but 3,687,000 đ — the AND keeps neither.')}
 <div class="pitfall"><p><strong>Trap — an aggregate in WHERE.</strong> WHERE decides about one row at a time, before any group exists, so it cannot ask about <code>count(*)</code>:</p></div>
 ${out(O.R5X)}
 
-${buoc('en', 'R6', 'order health by month', '<code>count(*) FILTER (WHERE status = \'cancelled\')</code> counts only the rows that pass its own little WHERE — one column per status in a single pass, no subqueries. Cancel rate = cancelled ÷ placed × 100.', ['R6'], 'August stands out: 12 cancellations of 98 orders, 12,2 %. That is the line the owner will ask about.')}
+${buoc('en', 'R6', 'order health by month', '<code>count(*) FILTER (WHERE status = \'cancelled\')</code> counts only the rows that pass its own little WHERE — one column per status in a single pass, no subqueries. Cancel rate = cancelled ÷ placed × 100.', ['R6'], 'August stands out: 12 cancellations of 98 orders, 12.2 %. That is the line the owner will ask about.')}
 <div class="pitfall"><p><strong>Trap — integer division.</strong> <code>count(*)</code> returns bigint, and integer ÷ integer is integer in PostgreSQL: the decimals are dropped (not rounded). Write <code>100.0 *</code> so the division happens in numeric.</p></div>
 ${code(Q.R6X)}
 ${out(O.R6X)}
-${details('Bonus — R6b, payment methods in one row', code(Q.R6B) + out(O.R6B) + '<p>cod + card + momo + bank = 411.147.000 — R0 once more. COD is used almost as often as MoMo (183 vs 184 payments) but brings in the least money: people pay cash for small orders.</p>')}
+${details('Bonus — R6b, payment methods in one row', code(Q.R6B) + out(O.R6B) + '<p>cod + card + momo + bank = 411,147,000 — R0 once more. COD is used almost as often as MoMo (183 vs 184 payments) but brings in the least money: people pay cash for small orders.</p>')}
 
 <h4>T1 — the report that changes when the server moves</h4>
 <p><code>date_trunc('month', paid_at)</code> on a <code>timestamptz</code> uses the <em>session</em> TimeZone. The Docker image (and most cloud servers) run in UTC. Order 854 was paid at 00:48 on 1 February in Hà Nội — in a UTC session that instant prints as 31 January, 17:48:</p>

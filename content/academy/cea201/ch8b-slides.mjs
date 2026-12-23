@@ -273,13 +273,13 @@ export default {
 <p class="nhan">📐 <strong>Why a page fault is so much worse than a cache miss — computed, not asserted.</strong> Take a memory access at 100 ns and a page-fault service (disk seek + transfer + OS work) at 8 ms = 8 000 000 ns. With fault probability <em>p</em>, effective access time = (1 − p) × 100 + p × 8 000 000:</p>
 <table>
 <tr><th>Fault rate p</th><th>One fault every…</th><th>Effective access time</th><th>Slowdown</th></tr>
-<tr><td>0</td><td>never</td><td>100 ns</td><td>1,0×</td></tr>
-<tr><td>10<sup>−3</sup></td><td>1 000 accesses</td><td>8 099,9 ns</td><td><strong>81×</strong></td></tr>
-<tr><td>10<sup>−4</sup></td><td>10 000 accesses</td><td>899,99 ns</td><td>9,0×</td></tr>
-<tr><td>10<sup>−5</sup></td><td>100 000 accesses</td><td>180,0 ns</td><td>1,8×</td></tr>
-<tr><td>10<sup>−6</sup></td><td>1 000 000 accesses</td><td>108,0 ns</td><td>1,08×</td></tr>
+<tr><td>0</td><td>never</td><td>100 ns</td><td>1.0×</td></tr>
+<tr><td>10<sup>−3</sup></td><td>1 000 accesses</td><td>8 099.9 ns</td><td><strong>81×</strong></td></tr>
+<tr><td>10<sup>−4</sup></td><td>10 000 accesses</td><td>899.99 ns</td><td>9.0×</td></tr>
+<tr><td>10<sup>−5</sup></td><td>100 000 accesses</td><td>180.0 ns</td><td>1.8×</td></tr>
+<tr><td>10<sup>−6</sup></td><td>1 000 000 accesses</td><td>108.0 ns</td><td>1.08×</td></tr>
 </table>
-<p class="dap-an">✅ To keep the slowdown under 10 % you need p ≤ 10 ÷ (8 000 000 − 100) = <strong>1,25 × 10<sup>−6</sup></strong> — about <strong>one page fault per 800 000 memory accesses</strong>. That is the arithmetic behind thrashing: a fault rate of one in a thousand, which sounds rare, already makes the machine 81 times slower. Compare with a cache, where a 10 % miss rate costs about 11 % (slide 35's table) — the penalty ratio here is 80 000 : 1, not 100 : 1.</p>
+<p class="dap-an">✅ To keep the slowdown under 10 % you need p ≤ 10 ÷ (8 000 000 − 100) = <strong>1.25 × 10<sup>−6</sup></strong> — about <strong>one page fault per 800 000 memory accesses</strong>. That is the arithmetic behind thrashing: a fault rate of one in a thousand, which sounds rare, already makes the machine 81 times slower. Compare with a cache, where a 10 % miss rate costs about 11 % (slide 35's table) — the penalty ratio here is 80 000 : 1, not 100 : 1.</p>
 <p class="pitfall">⚠️ Careful reading of the slide's layout: "Demand Paging" and "Virtual Memory" are <em>two separate title boxes</em> on this one slide, not a single compound term. Demand paging is the <em>mechanism</em> (fetch a page only on the fault); virtual memory is the <em>result</em> (an address space bigger than physical memory). Naming one when the question asks for the other loses the mark.</p>
 <p class="meo">💡 Remember thrashing by the symptom, not the definition: <strong>the disk light is on solid and nothing happens</strong>. Cure = give it more RAM, or reduce the degree of multiprogramming (swap a whole process out — back to Figure 9.12).</p>`,
         `<p class="y-chinh">🎯 Bước nhảy khái niệm lớn nhất của chương, gói trong hai hộp tiêu đề trên cùng một slide: <strong>"Mỗi trang của tiến trình chỉ được nạp vào KHI NÀO CẦN TỚI."</strong> Chấp nhận câu đó rồi thì tiến trình không còn phải vừa bộ nhớ nữa — <em>không gian địa chỉ</em> của nó có quyền lớn hơn RAM của máy. Đó là <strong>BỘ NHỚ ẢO</strong>.</p>
@@ -367,7 +367,7 @@ export default {
 <tr><td>Physical address</td><td>51 × 8192 + 7242</td><td><strong>425 034 = 0x00067C4A</strong></td></tr>
 </table>
 <p class="dap-an">✅ Answer <strong>0x00067C4A</strong>. Reverse check: 425 034 ÷ 8192 = 51 ✔, 425 034 mod 8192 = 7 242 ✔. Now count the memory traffic through the flowchart: if this translation <em>hits</em> in the TLB, the machine performs <strong>1</strong> memory access (the data). If it <em>misses</em> but the page is resident, <strong>2</strong> accesses (page table, then data). If the page is not resident, 2 accesses <em>plus</em> a disk transfer of 8 KiB.</p>
-<p class="pitfall">⚠️ Notice the trap the 8 KiB page size sets: the offset is 13 bits, which is <em>not</em> a whole number of hex digits (13 ÷ 4 = 3,25). The "last three hex digits" shortcut from slide 31 <strong>does not work here</strong> — you must go through binary, or use 51 × 8192 + 7242 as done above. Exam setters choose 8 KiB or 2 KiB pages precisely to break the hex shortcut.</p>`,
+<p class="pitfall">⚠️ Notice the trap the 8 KiB page size sets: the offset is 13 bits, which is <em>not</em> a whole number of hex digits (13 ÷ 4 = 3.25). The "last three hex digits" shortcut from slide 31 <strong>does not work here</strong> — you must go through binary, or use 51 × 8192 + 7242 as done above. Exam setters choose 8 KiB or 2 KiB pages precisely to break the hex shortcut.</p>`,
         `<p class="y-chinh">🎯 Một lưu đồ mô tả điều THỰC SỰ xảy ra ở <em>MỖI MỘT lần tham chiếu bộ nhớ</em> của máy hiện đại. Nó mở đầu bằng "<strong>CPU checks the TLB</strong>" — trước bảng trang, trước cache, trước mọi thứ — và cái khung nét đứt bên trái mang nhãn "<strong>Page fault handling routine</strong>" là đường chậm mà bạn cầu mong đừng bao giờ bước vào.</p>
 <ul>
 <li><strong>Đi đường nhanh trước (cột bên phải).</strong> Start → "CPU checks the TLB" → hình thoi "<em>Page table entry in TLB?</em>" → <strong>Yes</strong> → mũi tên chạy thẳng xuống mép phải tới "CPU generates physical address". Hai cái hộp là xong, và <strong>KHÔNG</strong> tốn lần truy cập bộ nhớ nào cho việc dịch.</li>
@@ -403,12 +403,12 @@ export default {
 <p class="nhan">📐 <strong>Effective access time with a TLB — the exact same formula you used for cache in Chapter 4.</strong> Let T = TLB search time = 1 ns, M = memory access = 100 ns, h = TLB hit ratio. On a hit you pay T + M; on a miss you pay T + M (read the page table) + M (read the data) = T + 2M. So <strong>EAT = h(T + M) + (1 − h)(T + 2M) = T + M + (1 − h)M</strong>:</p>
 <table>
 <tr><th>TLB hit ratio h</th><th>EAT</th><th>vs the ideal 101 ns</th><th>vs a machine with no paging (100 ns)</th></tr>
-<tr><td>0 % (no TLB at all)</td><td><strong>201 ns</strong></td><td>+99 %</td><td><strong>2,01× — exactly twice as slow</strong></td></tr>
-<tr><td>50 %</td><td>151 ns</td><td>+49,5 %</td><td>1,51×</td></tr>
-<tr><td>90 %</td><td><strong>111 ns</strong></td><td>+9,9 %</td><td>1,11×</td></tr>
-<tr><td>99 %</td><td><strong>102 ns</strong></td><td>+0,99 %</td><td>1,02×</td></tr>
-<tr><td>99,9 %</td><td><strong>101,1 ns</strong></td><td>+0,1 %</td><td>1,011×</td></tr>
-<tr><td>100 %</td><td>101 ns</td><td>—</td><td>1,01×</td></tr>
+<tr><td>0 % (no TLB at all)</td><td><strong>201 ns</strong></td><td>+99 %</td><td><strong>2.01× — exactly twice as slow</strong></td></tr>
+<tr><td>50 %</td><td>151 ns</td><td>+49.5 %</td><td>1.51×</td></tr>
+<tr><td>90 %</td><td><strong>111 ns</strong></td><td>+9.9 %</td><td>1.11×</td></tr>
+<tr><td>99 %</td><td><strong>102 ns</strong></td><td>+0.99 %</td><td>1.02×</td></tr>
+<tr><td>99.9 %</td><td><strong>101.1 ns</strong></td><td>+0.1 %</td><td>1,011×</td></tr>
+<tr><td>100 %</td><td>101 ns</td><td>—</td><td>1.01×</td></tr>
 </table>
 <p class="dap-an">✅ Read the first row as the answer to "why do we need a TLB at all": with no TLB, <em>every</em> memory reference needs two memory accesses — one for the page table, one for the data — so paging would cost you <strong>a factor of two, permanently</strong>. Read the 99 % row as the answer to "does a small TLB really suffice": yes — a few dozen entries, exploiting locality, reduce that 100 % penalty to about <strong>1 %</strong>. And notice the shape of the curve: the gain from 90 % to 99 % (111 → 102) is bigger than the gain from 0 % to 50 % (201 → 151) measured as a fraction of what is left — the last few percent of hit ratio are where the value is, exactly as in Chapter 4.</p>
 <p class="meo">💡 Learn the formula once and reuse it three times in this course: <strong>time = (fast path) + (miss rate) × (extra cost of the slow path)</strong>. Chapter 4 wrote it as T<sub>s</sub> = T<sub>1</sub> + (1 − H)T<sub>2</sub>; here it is T + M + (1 − h)M; for page faults on slide 32 it is M + p × (fault service). Same equation, three sets of units.</p>
@@ -717,7 +717,7 @@ export default {
 <tr><td><strong>One flat table</strong></td><td>2<sup>20</sup> entries × 4 B — all of them, whether used or not</td><td><strong>4 194 304 B = 4 MiB, per process</strong></td></tr>
 <tr><td><strong>Two-level</strong></td><td>1 page directory (1 024 × 4 B = 4 KiB) + one page table per 4 MiB actually used. 16 MiB ÷ 4 MiB = <strong>4</strong> page tables × 4 KiB</td><td>4 096 + 4 × 4 096 = <strong>20 480 B = 20 KiB</strong></td></tr>
 </table>
-<p class="dap-an">✅ <strong>4 MiB versus 20 KiB — a saving of 4 194 304 ÷ 20 480 = 204,8×.</strong> And the saving grows with how sparse the process is: the flat table is a fixed 4 MiB no matter what, while the two-level table charges only for the 4 MiB regions you touch. Run 100 processes and the difference is 400 MiB of page tables against roughly 2 MiB. That is the entire justification for the extra level of indirection.</p>
+<p class="dap-an">✅ <strong>4 MiB versus 20 KiB — a saving of 4 194 304 ÷ 20 480 = 204.8×.</strong> And the saving grows with how sparse the process is: the flat table is a fixed 4 MiB no matter what, while the two-level table charges only for the 4 MiB regions you touch. Run 100 processes and the difference is 400 MiB of page tables against roughly 2 MiB. That is the entire justification for the extra level of indirection.</p>
 <p class="pitfall">⚠️ The cost side, which exams like to ask about: two-level lookup means a TLB miss now needs <strong>two</strong> memory accesses to translate (directory, then table), then a third for the data — so a TLB miss costs T + 3M here, not T + 2M as in slide 35's simple model. Deeper trees are worse still: x86-64 uses <strong>four</strong> levels, so a full walk is four memory accesses. That is precisely why the TLB matters more, not less, as tables get deeper.</p>`,
         `<p class="y-chinh">🎯 Câu trả lời của x86 cho "bảng trang phẳng thì quá to": chẻ nó làm hai. Slide phát biểu trọn sơ đồ trong bảy dòng — "<strong>Tra bảng trang HAI MỨC</strong>", một <strong>page directory</strong> "tối đa 1024 mục" mà "chia bộ nhớ tuyến tính 4 Gbyte thành 1024 nhóm trang, mỗi nhóm 4 Mbyte", và bên dưới là các bảng trang "1024 mục tương ứng với các trang 4 Kbyte".</p>
 <ul>
@@ -994,7 +994,7 @@ export default {
 <tr><td>Wasted space in partitions</td><td>Dynamic partitioning (29)</td><td>Internal fragmentation</td><td><strong>External</strong> fragmentation, need for compaction</td></tr>
 <tr><td>Scattered holes</td><td>Paging (30–31)</td><td>External fragmentation entirely</td><td>A per-process table, a lookup per access</td></tr>
 <tr><td>Process bigger than RAM</td><td>Virtual memory (32)</td><td>The size ceiling for good</td><td>Page faults, replacement, <strong>thrashing</strong></td></tr>
-<tr><td>Page table too big</td><td>Inverted (33) / two-level (43)</td><td>Table size — 204,8× in the slide-43 case</td><td>Hashing and chains / deeper walks</td></tr>
+<tr><td>Page table too big</td><td>Inverted (33) / two-level (43)</td><td>Table size — 204.8× in the slide-43 case</td><td>Hashing and chains / deeper walks</td></tr>
 <tr><td>Two memory accesses per reference</td><td>TLB (34–35)</td><td>The 2× penalty → about 1 % at h = 99 %</td><td>Flushes on context switch (nG, ASIDs)</td></tr>
 <tr><td>Protection and program structure</td><td>Segmentation (36–39)</td><td>Logical sharing and protection</td><td>External fragmentation again → so combine with paging</td></tr>
 </table>

@@ -889,10 +889,10 @@ fi
 <h2>What Chapter 8 measured</h2>
 <p class="lead">Eight questions, twelve minutes. Every number here came from building this repo&#39;s real config against its real source with Tailwind CLI 3.4.14 — not from documentation, and not from a demo project.</p>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname">8.1 — the four numbers</span><span class="lz-lnote">371.550 B raw · 45.242 B gzip · 3.664 rules · ~5,3 s. The rule count independently confirms Section 0&#39;s 3.683 distinct utilities to within 0,5%</span></div>
-<div class="lz-layer"><span class="lz-lname">8.2 — the inversion</span><span class="lz-lnote">Tailwind compresses 8,52:1, hand-written CSS 3,68:1. <code>globals.css</code> is less than half the raw size and costs MORE on the wire — 45.229 B against 43.623 B</span></div>
-<div class="lz-layer"><span class="lz-lname">8.3 — where bytes sit</span><span class="lz-lnote">utilities are 96% of the payload. Gradient + shadow are 11,8% of rules but 28,4% of bytes — 2,4× heavier per rule than average</span></div>
-<div class="lz-layer"><span class="lz-lname">8.4 — the fingerprint</span><span class="lz-lnote">a broken glob builds 36× faster: 147 ms, 10.379 B, ZERO rules. The failure improves the metric people watch</span></div>
+<div class="lz-layer"><span class="lz-lname">8.1 — the four numbers</span><span class="lz-lnote">371,550 B raw · 45,242 B gzip · 3,664 rules · ~5.3 s. The rule count independently confirms Section 0&#39;s 3,683 distinct utilities to within 0.5%</span></div>
+<div class="lz-layer"><span class="lz-lname">8.2 — the inversion</span><span class="lz-lnote">Tailwind compresses 8.52:1, hand-written CSS 3.68:1. <code>globals.css</code> is less than half the raw size and costs MORE on the wire — 45,229 B against 43,623 B</span></div>
+<div class="lz-layer"><span class="lz-lname">8.3 — where bytes sit</span><span class="lz-lnote">utilities are 96% of the payload. Gradient + shadow are 11.8% of rules but 28.4% of bytes — 2.4× heavier per rule than average</span></div>
+<div class="lz-layer"><span class="lz-lname">8.4 — the fingerprint</span><span class="lz-lnote">a broken glob builds 36× faster: 147 ms, 10,379 B, ZERO rules. The failure improves the metric people watch</span></div>
 <div class="lz-layer"><span class="lz-lname">8.5 — where to stop</span><span class="lz-lnote">compression + cache headers are two config lines worth 99% of the available win. Gate builds on a rule-count FLOOR, never a byte ceiling</span></div>
 </div>
 </div>

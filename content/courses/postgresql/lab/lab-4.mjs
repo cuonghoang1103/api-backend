@@ -836,8 +836,8 @@ const EN = `
 <p class="lead">The owner liked Lab 3’s report so much that he wants it on a screen every Monday — with <em>movement</em> in it: growth against last month and against the same month last year, a running total, the top 3 of every shelf, each category’s share, and a category tree that does not break when the shop adds a third level. One row per group was Chapter 6. This lab keeps every row and lets each row look at its neighbours: window functions, CTEs and recursion, on real CT Shop money.</p>
 
 <h3>1 · The brief</h3>
-<p>Start clean: <code>lab4-start.sql</code> rebuilds the standard shop (same data as Lab 3, so every number you already know still holds: 713 payments and 411.147.000 đ in the first nine months of 2026). Money counts on <code>payment.paid_at</code>; periods are half-open. Tools: everything up to Chapter 8 — CTEs, <code>WITH RECURSIVE</code>, <code>LAG</code>, <code>ROW_NUMBER</code> / <code>RANK</code> / <code>DENSE_RANK</code>, <code>sum() OVER</code>, frames, <code>generate_series</code>. One small function is new and explained here: <code>NULLIF</code>.</p>
-<p>Chapter 8 already computed month-over-month growth and the year-to-date total for 2026 and the top 3 of two categories. This lab answers the questions that come <em>after</em> those, and its numbers must agree with Chapter 8 wherever they overlap (−36,2 % in February, 105,9 % in March, 411.147.000 at the end of September).</p>
+<p>Start clean: <code>lab4-start.sql</code> rebuilds the standard shop (same data as Lab 3, so every number you already know still holds: 713 payments and 411,147,000 đ in the first nine months of 2026). Money counts on <code>payment.paid_at</code>; periods are half-open. Tools: everything up to Chapter 8 — CTEs, <code>WITH RECURSIVE</code>, <code>LAG</code>, <code>ROW_NUMBER</code> / <code>RANK</code> / <code>DENSE_RANK</code>, <code>sum() OVER</code>, frames, <code>generate_series</code>. One small function is new and explained here: <code>NULLIF</code>.</p>
+<p>Chapter 8 already computed month-over-month growth and the year-to-date total for 2026 and the top 3 of two categories. This lab answers the questions that come <em>after</em> those, and its numbers must agree with Chapter 8 wherever they overlap (−36.2 % in February, 105.9 % in March, 411,147,000 at the end of September).</p>
 
 <h3>2 · Requirements and pass criteria</h3>
 <ol>
@@ -848,7 +848,7 @@ const EN = `
 <li><strong>W5</strong> — each sub-category’s share of the shop and of its root category.</li>
 <li><strong>W6</strong> — the category tree with <code>WITH RECURSIVE</code>, and revenue per root that stays right when a third level appears.</li>
 </ol>
-<div class="callout ok"><p><strong>You pass when</strong> your numbers are: 21 months totalling 945.525.000 · March 2026 +34,7 % vs March 2025 · Moleskine 13 weeks, 5 of them zero · September month-to-date 42.485.000 on the 30th · top 3 = 24 / 24 / 25 rows · calculators 54,9 % of the shop · with “Bút gel” added, still 4 roots and Bút &amp; mực 54.875.000.</p></div>
+<div class="callout ok"><p><strong>You pass when</strong> your numbers are: 21 months totalling 945,525,000 · March 2026 +34.7 % vs March 2025 · Moleskine 13 weeks, 5 of them zero · September month-to-date 42,485,000 on the 30th · top 3 = 24 / 24 / 25 rows · calculators 54.9 % of the shop · with “Bút gel” added, still 4 roots and Bút &amp; mực 54,875,000.</p></div>
 
 <h3>3 · Downloads and setup</h3>
 <div class="callout"><p><code>pgdemo</code> is the name of <em>your</em> PostgreSQL 17 container. If you built it in lesson 0.3 it is called <code>pg17</code>: either write <code>pg17</code> instead of <code>pgdemo</code> in every command below, or give it the alias once with <code>docker rename pg17 pgdemo</code>.</p></div>
@@ -858,12 +858,12 @@ ${out(SETUP)}
 <h3>4 · Build the dashboard, step by step</h3>
 <p>Every query has the same shape: a CTE that brings the data to the right grain (one row per month, per week, per day, per product), then a SELECT that adds window columns. Get the grain right first; the window is the easy part.</p>
 
-${buoc('en', 'W1', 'growth vs last month and vs last year', 'Bring payments to one row per month in a CTE. <code>lag(revenue)</code> reads the previous row; <code>lag(revenue, 12)</code> reads the row 12 positions back — the same month last year, as long as no month is missing. <code>WINDOW w AS (ORDER BY month)</code> names the window once instead of repeating it five times.', ['W1'], 'The first 12 rows have no “last year”: the data starts in January 2025. The 2026 month-over-month column is exactly Chapter 8’s (−36,2 % in February, 105,9 % in March). Year over year tells a calmer story: March is +34,7 %, February −25,5 %.')}
+${buoc('en', 'W1', 'growth vs last month and vs last year', 'Bring payments to one row per month in a CTE. <code>lag(revenue)</code> reads the previous row; <code>lag(revenue, 12)</code> reads the row 12 positions back — the same month last year, as long as no month is missing. <code>WINDOW w AS (ORDER BY month)</code> names the window once instead of repeating it five times.', ['W1'], 'The first 12 rows have no “last year”: the data starts in January 2025. The 2026 month-over-month column is exactly Chapter 8’s (−36.2 % in February, 105.9 % in March). Year over year tells a calmer story: March is +34.7 %, February −25.5 %.')}
 ${bay('Trap — filtering in the same query.', 'The owner wants only 2026 on the screen, so the obvious move is <code>WHERE month &gt;= \'2026-01-01\'</code>. But WHERE runs <em>before</em> the window functions: the 2025 rows are gone before LAG can look at them.', ['W1X'])}
 ${details('Answer — W1b (window first, filter afterwards)', code(Q.W1B) + out(O.W1B) + '<p>The window is computed in the CTE <code>g</code> over all 21 months; only then does the outer query keep 2026.</p>')}
 
 <h4>W2 — a product that does not sell every week</h4>
-<p>The Moleskine notebook (CT0906, 590.000 đ) sells a few units at a time. The product manager wants week-over-week growth for July–September. Group by <code>date_trunc('week', paid_at)</code> (weeks start on Monday) and apply LAG:</p>
+<p>The Moleskine notebook (CT0906, 590,000 đ) sells a few units at a time. The product manager wants week-over-week growth for July–September. Group by <code>date_trunc('week', paid_at)</code> (weeks start on Monday) and apply LAG:</p>
 ${code(Q.W2X)}
 ${out(O.W2X)}
 <p>Thirteen weeks, but only eight rows: weeks without sales simply do not exist in the result. LAG reads “the previous <em>row</em>”, so the week of 20 July is compared with 6 July and 10 August with 20 July — three weeks earlier. The fix is a calendar: <code>generate_series</code> produces all 13 Mondays, a LEFT JOIN attaches the sales, <code>coalesce</code> turns the gaps into 0. Now LAG is honest — and the percentage divides by zero:</p>
@@ -873,12 +873,12 @@ ${out(O.W2E)}
 ${details('Answer — W2', code(Q.W2) + out(O.W2) + '<p>13 rows, 5 zero weeks (13/07, 27/07, 03/08, 31/08, 07/09). The weeks after a zero week show NULL, not an error and not a made-up number.</p>')}
 
 <h4>W3 — September’s running total: ROWS or RANGE?</h4>
-<p>The chart wants a line that climbs from 0 to September’s 42.485.000. The first attempt orders by the <em>date</em> of each payment:</p>
+<p>The chart wants a line that climbs from 0 to September’s 42,485,000. The first attempt orders by the <em>date</em> of each payment:</p>
 ${code(Q.W3X)}
 ${out(O.W3X)}
-<p>Two different wrong answers. With <code>ORDER BY</code> and no frame, the default frame is <code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>: all rows with the same date are <em>peers</em> and each one gets the total up to the end of that day (all four payments of 2 September show 3.869.000). With <code>ROWS</code> the sum grows row by row — but in which order? Inside one day the ORDER BY says nothing, so PostgreSQL adds them in whatever order it reads them, and the numbers do not even rise down the screen (1.446.000 then 1.062.000). Two fixes, depending on the question:</p>
+<p>Two different wrong answers. With <code>ORDER BY</code> and no frame, the default frame is <code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>: all rows with the same date are <em>peers</em> and each one gets the total up to the end of that day (all four payments of 2 September show 3,869,000). With <code>ROWS</code> the sum grows row by row — but in which order? Inside one day the ORDER BY says nothing, so PostgreSQL adds them in whatever order it reads them, and the numbers do not even rise down the screen (1,446,000 then 1,062,000). Two fixes, depending on the question:</p>
 ${details('Answer — W3 (per payment: a unique ORDER BY)', code(Q.W3A) + out(O.W3A))}
-${details('Answer — W3 (per day: aggregate first, then the running sum)', code(Q.W3B) + out(O.W3B) + '<p>29 days (no payment on 11 September), and the last row reaches exactly September’s revenue from Lab 3: 42.485.000. With one row per day, ROWS and RANGE give the same result — the cleanest fix is often the right grain.</p>')}
+${details('Answer — W3 (per day: aggregate first, then the running sum)', code(Q.W3B) + out(O.W3B) + '<p>29 days (no payment on 11 September), and the last row reaches exactly September’s revenue from Lab 3: 42,485,000. With one row per day, ROWS and RANGE give the same result — the cleanest fix is often the right grain.</p>')}
 
 <h4>W4 — top 3 of every shelf, and the tie</h4>
 <p class="meo">💡 One CTE with units sold per product in the nine months, then a window <code>PARTITION BY category_id ORDER BY units DESC</code>: the numbering restarts in every category. Look at category 8 (Vở ô ly) first.</p>
@@ -888,9 +888,9 @@ ${out(O.W4A)}
 ${code(Q.W4C)}
 ${out(O.W4C)}
 <p>24 with ROW_NUMBER and RANK, 25 with DENSE_RANK (CT0801, 63 units, sneaks in as “3rd” in Vở ô ly). Which one is right is a <em>business</em> decision: a shelf with exactly three slots needs ROW_NUMBER plus a tie-breaker that someone chose on purpose; a “medal table” that must not hide a tie needs RANK.</p>
-${details('Answer — W4 (ROW_NUMBER with a chosen tie-breaker)', code(Q.W4) + out(O.W4) + '<p>The tie in Vở ô ly is now decided by revenue (the 10-pack brings 6.720.000, the 200-page notebook 1.856.000), then by sku — the same answer on every run.</p>')}
+${details('Answer — W4 (ROW_NUMBER with a chosen tie-breaker)', code(Q.W4) + out(O.W4) + '<p>The tie in Vở ô ly is now decided by revenue (the 10-pack brings 6,720,000, the 200-page notebook 1,856,000), then by sku — the same answer on every run.</p>')}
 
-${buoc('en', 'W5', 'each category’s share', 'An aggregate inside a window: <code>sum(sum(x)) OVER ()</code> is “the sum of all the group sums” — the inner sum is GROUP BY’s, the outer one is the window’s. <code>OVER ()</code> spans all rows; <code>OVER (PARTITION BY r.name)</code> spans the rows of one root. Lab 3 could not do this without a subquery.', ['W5'], 'Calculators are 54,9 % of the whole shop and 93,7 % of their root. The pct_in_root column adds up to 100 inside every root (41,5 + 30,1 + 28,4 for Bút &amp; mực).')}
+${buoc('en', 'W5', 'each category’s share', 'An aggregate inside a window: <code>sum(sum(x)) OVER ()</code> is “the sum of all the group sums” — the inner sum is GROUP BY’s, the outer one is the window’s. <code>OVER ()</code> spans all rows; <code>OVER (PARTITION BY r.name)</code> spans the rows of one root. Lab 3 could not do this without a subquery.', ['W5'], 'Calculators are 54.9 % of the whole shop and 93.7 % of their root. The pct_in_root column adds up to 100 inside every root (41.5 + 30.1 + 28.4 for Bút &amp; mực).')}
 
 <h4>W6 — the category tree, and the third level</h4>
 <p class="meo">💡 <code>WITH RECURSIVE</code> = an anchor (the roots: <code>parent_id IS NULL</code>) <code>UNION ALL</code> a step (the children of the rows found so far). Carry <code>depth</code>, a <code>path</code> and the <code>root_id</code> down from parent to child.</p>
@@ -898,8 +898,8 @@ ${details('Answer — W6a (the tree)', code(Q.W6A) + out(O.W6A))}
 <p>Today the tree has two levels, so Lab 3’s self-join gave the same answer. Now the owner opens a new shelf, “Bút gel”, <em>under</em> “Bút bi”, and moves the two gel pens there. Do it inside a transaction so you can undo it:</p>
 ${code([Q.W6INS, Q.W6UPD].join('\n'))}
 ${out([O.W6INS, O.W6UPD].join('\n'))}
-${bay('Trap — the self-join assumes two levels.', 'Lab 3’s roll-up joins each category to its parent and calls the parent “root”. For the gel pens the parent is “Bút bi”, so “Bút bi” appears as a fifth root and 3.684.000 đ leave Bút &amp; mực:', ['W6X'])}
-${details('Answer — W6 (the recursive tree carries the real root down)', code(Q.W6) + out(O.W6) + code(Q.W6D) + out(O.W6D) + '<p>Four roots again, Bút &amp; mực back to 54.875.000 = Lab 3, and the path shows depth 3. Then <code>ROLLBACK</code> puts the shop back as it was.</p>')}
+${bay('Trap — the self-join assumes two levels.', 'Lab 3’s roll-up joins each category to its parent and calls the parent “root”. For the gel pens the parent is “Bút bi”, so “Bút bi” appears as a fifth root and 3,684,000 đ leave Bút &amp; mực:', ['W6X'])}
+${details('Answer — W6 (the recursive tree carries the real root down)', code(Q.W6) + out(O.W6) + code(Q.W6D) + out(O.W6D) + '<p>Four roots again, Bút &amp; mực back to 54,875,000 = Lab 3, and the path shows depth 3. Then <code>ROLLBACK</code> puts the shop back as it was.</p>')}
 
 <h4>In a real Node app</h4>
 <p>Prisma’s query API (<code>findMany</code>, <code>groupBy</code>) has no window functions and no recursive queries, so a dashboard like W1 is raw SQL with <code>$queryRaw</code> — parameters stay safe. When the same query feeds several screens, wrap it in a VIEW (Chapter 12) and read the view. LabFlow and cuongthai.com follow the same rule: the ORM for everyday reads and writes, SQL for reports.</p>

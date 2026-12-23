@@ -1956,7 +1956,7 @@ Count  Wasted Space  File Path
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-17-1-anh-docker" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 17.1 — The image: 440MB down to 58,8MB</span><span class="lc-sub">The same slimming ladder on a real API, from 440 MB to 58.8 MB.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 17.1 — The image: 440MB down to 58.8MB</span><span class="lc-sub">The same slimming ladder on a real API, from 440 MB to 58.8 MB.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/deploy-vps/learn?lessonSlug=deploy-8-4-day-dia" target="_blank" rel="noopener">

@@ -288,7 +288,7 @@ $ printf 'zP2vmatkhau123'   | shasum -a 256 → b256d1a2c310dd10eee2f51f6d767ed3
 <li><strong>Kerckhoffs's principle, 1883 — the rule that decides everything that follows</strong> — a cryptosystem must stay secure even if <em>everything about the system except the key</em> is public knowledge. That is why real algorithms (AES, RSA) are published, standardised and attacked by the whole world for decades: a secret algorithm is one leak away from worthless, a secret key can be changed in a second.</li>
 <li><strong>The two families ahead</strong> — symmetric-key (slide 11): one shared key, fast, but how do you share it? Asymmetric-key (slides 12–14): two mathematically linked keys, one public and one private, slow, but no sharing problem.</li>
 <li><strong>How they are used together in reality</strong> — every HTTPS connection you have ever made does both: asymmetric cryptography to agree on a fresh random key, then symmetric cryptography (AES) to encrypt the actual traffic. Asymmetric for the handshake, symmetric for the bulk. Say that sentence in an exam and you have shown you understand both.</li>
-<li><strong>What "breaking" a cipher means</strong> — recovering the plaintext (or the key) faster than trying all keys. A cipher with a 128-bit key has 2<sup>128</sup> ≈ 3,4 × 10<sup>38</sup> possibilities; brute force is not the threat. Bad key management is.</li>
+<li><strong>What "breaking" a cipher means</strong> — recovering the plaintext (or the key) faster than trying all keys. A cipher with a 128-bit key has 2<sup>128</sup> ≈ 3.4 × 10<sup>38</sup> possibilities; brute force is not the threat. Bad key management is.</li>
 </ul>
 <p class="meo">💡 Keep the two words straight by their prefix: <strong>sym</strong>metric = same (one key both ways); <strong>a</strong>symmetric = not the same (encrypt with one, decrypt with the other).</p>`,
         `<p class="y-chinh">🎯 Slide phân mục cho phần duy nhất có toán của chương. Bốn slide, một câu hỏi: <strong>làm sao khiến một thông điệp không đọc được với tất cả mọi người trừ đúng người bạn muốn gửi?</strong></p>
@@ -322,7 +322,7 @@ $ printf 'zP2vmatkhau123'   | shasum -a 256 → b256d1a2c310dd10eee2f51f6d767ed3
 <p class="dap-an">✅ Ciphertext = <code>VHFXULWB</code>. Decrypting is the same machine run backwards, (value − 3) mod 26: V(21)→18=S, H(7)→4=E, F(5)→2=C, X(23)→20=U, U(20)→17=R, L(11)→8=I, W(22)→19=T, B(1)→(1−3) mod 26 = 24 = Y ⇒ <code>SECURITY</code>. Verified with python3.</p>
 <ul>
 <li><strong>Watch the wrap-around</strong> — Y is the only letter here that goes past Z. 24 + 3 = 27, and 27 mod 26 = 1 = B. In decryption the same row goes the other way: 1 − 3 = −2, and −2 mod 26 = 24 = Y. Losing marks on negative modulo is the single commonest error in this question type.</li>
-<li><strong>How weak is it?</strong> — the key is one number from 1 to 25. Twenty-five tries and you are in. A monoalphabetic substitution cipher (any permutation of the alphabet) does better: 26! = 403.291.461.126.605.635.584.000.000 ≈ 4,03 × 10<sup>26</sup> keys — but it still falls to frequency analysis in minutes, because E stays the commonest letter whatever you call it.</li>
+<li><strong>How weak is it?</strong> — the key is one number from 1 to 25. Twenty-five tries and you are in. A monoalphabetic substitution cipher (any permutation of the alphabet) does better: 26! = 403,291,461,126,605,635,584,000,000 ≈ 4.03 × 10<sup>26</sup> keys — but it still falls to frequency analysis in minutes, because E stays the commonest letter whatever you call it.</li>
 <li><strong>Real symmetric ciphers</strong> — DES (1977, 56-bit key, broken by brute force in 1998 in 56 hours) and AES (2001, 128/192/256-bit keys, still unbroken). Run for real with <code>openssl</code>:</li>
 </ul>
 <pre><code class="language-bash">$ printf 'Diem thi CSI106: 9.0' &gt; diem.txt
@@ -334,7 +334,7 @@ Diem thi CSI106: 9.0
 $ openssl enc -d -aes-256-cbc -pbkdf2 -in diem.enc -pass pass:khoasai
 bad decrypt</code></pre>
 <p class="dap-an">✅ Same key both ways → the text comes back exactly. One character wrong in the key → <code>bad decrypt</code> and nothing readable. That is "symmetric" demonstrated, not asserted.</p>
-<p class="pitfall">⚠️ The fatal arithmetic of symmetric keys: <em>n</em> people who all need to talk privately in pairs need n(n−1)/2 different keys. For 10 people that is 45; for 1.000 people it is <strong>499.500</strong> keys, every one of which must be delivered over a secure channel and then kept secret. That number is the reason asymmetric cryptography had to be invented.</p>`,
+<p class="pitfall">⚠️ The fatal arithmetic of symmetric keys: <em>n</em> people who all need to talk privately in pairs need n(n−1)/2 different keys. For 10 people that is 45; for 1,000 people it is <strong>499,500</strong> keys, every one of which must be delivered over a secure channel and then kept secret. That number is the reason asymmetric cryptography had to be invented.</p>`,
         `<p class="y-chinh">🎯 Hình 12.2: Alice mã hoá, Bob giải mã, và giữa hai người có một đường nét đứt ghi <strong>"Secure key-exchange channel"</strong> (kênh trao khoá an toàn). Mọi cái hay và mọi cái dở của mật mã đối xứng đều nằm trong cái đường nét đứt ấy.</p>
 <ul>
 <li><strong>Định nghĩa, theo slide</strong> — "dùng CÙNG một khoá cho cả mã hoá lẫn giải mã, và khoá ấy dùng được cho liên lạc hai chiều, đó là lý do nó được gọi là đối xứng."</li>
@@ -375,13 +375,13 @@ bad decrypt</code></pre>
 <li><strong>Read the two red banners on the slide</strong> — the second one is just as important: <em>"In symmetric-key cryptography, symbols are permuted or substituted; in asymmetric-key cryptography, numbers are manipulated."</em> That is the real technical difference. Caesar moves letters around; RSA does arithmetic modulo a large number.</li>
 <li><strong>"The secret is personal (unshared)"</strong> — this one phrase dissolves the key-distribution problem. Nobody has to carry a key to anybody. Each person generates a pair, publishes one half to the world, and keeps the other half forever.</li>
 <li><strong>Why publishing a key is safe</strong> — the pair is built so that the public half only <em>locks</em> and the private half only <em>unlocks</em>. Knowing the public key does not let you compute the private key in any practical time, because that would mean factoring a 2048-bit number (slide 14).</li>
-<li><strong>Do the arithmetic of the improvement</strong> — for 1.000 people: symmetric needs n(n−1)/2 = 499.500 shared keys; asymmetric needs 2n = <strong>2.000</strong> keys (one pair each), and only half of them are secret. Two hundred and fifty times fewer keys, and nothing to transport.</li>
+<li><strong>Do the arithmetic of the improvement</strong> — for 1,000 people: symmetric needs n(n−1)/2 = 499,500 shared keys; asymmetric needs 2n = <strong>2,000</strong> keys (one pair each), and only half of them are secret. Two hundred and fifty times fewer keys, and nothing to transport.</li>
 <li><strong>"Will exist in parallel and continue to serve the community"</strong> — the slide's first line, and it is correct, not a hedge. Asymmetric is slow — on the same machine RSA is on the order of a thousand times slower per byte than AES — so nobody encrypts a video call with RSA.</li>
 </ul>
 <table>
 <tr><td><strong></strong></td><td><strong>Symmetric-key</strong></td><td><strong>Asymmetric-key</strong></td></tr>
 <tr><td>Number of keys</td><td>1 shared key per pair of people</td><td>1 pair per person (public + private)</td></tr>
-<tr><td>Keys for n = 1.000</td><td>n(n−1)/2 = 499.500</td><td>2n = 2.000</td></tr>
+<tr><td>Keys for n = 1,000</td><td>n(n−1)/2 = 499,500</td><td>2n = 2,000</td></tr>
 <tr><td>Where the secret lives</td><td>Shared between two people</td><td>Personal, never leaves its owner</td></tr>
 <tr><td>Operation</td><td>Symbols permuted / substituted</td><td>Numbers manipulated (modular arithmetic)</td></tr>
 <tr><td>Speed</td><td>Fast (AES: gigabytes per second)</td><td>Slow (RSA: thousands of times slower)</td></tr>

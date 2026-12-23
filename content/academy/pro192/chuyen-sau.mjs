@@ -12072,7 +12072,7 @@ split 100.000 ₫ among 3: [33.334 ₫, 33.333 ₫, 33.333 ₫]<br>
 overflow -&gt; ArithmeticException: long overflow<br>
 negative amount: -300000<br>
 HashSet size 1, TreeSet size 1 &nbsp;(equals and compareTo agree)</div>
-<p><a href="/courses/object-oriented-programming/learn?lessonSlug=pro192-banking">N2.2</a> replaced the school project's <code>double</code> balance with <code>long</code> VND. This slide gathers the whole deck around that <code>long</code>. A private constructor and the factory <code>ofVnd</code> reject negative amounts (slide 17). <code>cong</code> and <code>nhan</code> use <code>Math.addExact</code>/<code>multiplyExact</code>, which throw "long overflow" instead of silently wrapping to a negative number. Percentages go through <code>BigDecimal</code> with <code>HALF_UP</code> to 0 decimals in one method: 8% VAT of 12.345 ₫ is 987.6 ₫, which plain <code>long</code> arithmetic truncates to 987 and the rule rounds to 988. <code>chiaDeu</code> splits 100.000 ₫ into 33.334 + 33.333 + 33.333 — the remainder đồng is given to someone instead of vanishing.</p>
+<p><a href="/courses/object-oriented-programming/learn?lessonSlug=pro192-banking">N2.2</a> replaced the school project's <code>double</code> balance with <code>long</code> VND. This slide gathers the whole deck around that <code>long</code>. A private constructor and the factory <code>ofVnd</code> reject negative amounts (slide 17). <code>cong</code> and <code>nhan</code> use <code>Math.addExact</code>/<code>multiplyExact</code>, which throw "long overflow" instead of silently wrapping to a negative number. Percentages go through <code>BigDecimal</code> with <code>HALF_UP</code> to 0 decimals in one method: 8% VAT of 12,345 ₫ is 987.6 ₫, which plain <code>long</code> arithmetic truncates to 987 and the rule rounds to 988. <code>chiaDeu</code> splits 100,000 ₫ into 33,334 + 33,333 + 33,333 — the remainder đồng is given to someone instead of vanishing.</p>
 <p>The class is final, immutable, has equals/hashCode on <code>dong</code> and a <code>compareTo</code> consistent with them, so — unlike <code>BigDecimal</code> on slide 10 — a <code>HashSet</code> and a <code>TreeSet</code> agree (1 and 1). The <code>toString</code> formats with a Vietnamese <code>NumberFormat</code> (dots as thousands separators).</p>
 <table>
 <thead><tr><th>Quantity</th><th>Type</th></tr></thead>
@@ -12500,7 +12500,7 @@ DTO: LabDto[id=2, ten=AI Lab]</div>
 <li>After <code>List&lt;String&gt; v = Collections.unmodifiableList(src); src.add("x");</code> — what is <code>v.size()</code> compared with before? And with <code>List.copyOf(src)</code>?</li>
 <li>Give three reasons to write <code>static MaSv of(String raw)</code> instead of a public constructor.</li>
 <li>Why does <code>new BigDecimal("10").divide(new BigDecimal("3"))</code> throw, and how do you write "2 decimals, school rounding"?</li>
-<li>8% VAT on 12.345 ₫: what do <code>12345L * 8 / 100</code> and <code>HALF_UP</code> give, and where should that rounding live?</li>
+<li>8% VAT on 12,345 ₫: what do <code>12345L * 8 / 100</code> and <code>HALF_UP</code> give, and where should that rounding live?</li>
 <li>Why do equals/hashCode generated from a database-generated id break a <code>HashSet</code> of new entities, and what is the usual pattern?</li>
 </ul>`,
     `<h3>✅ Tự kiểm tra</h3>

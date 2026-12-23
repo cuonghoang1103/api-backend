@@ -380,17 +380,17 @@ f = fraction of the ORIGINAL execution time that is parallelizable (0 ≤ f ≤ 
 k = number of processors (or the speedup factor applied to that fraction)</pre>
 <ul>
 <li><strong>Read the denominator as two pieces of a bill.</strong> <code>(1 − f)</code> is the serial part — you still pay it in full, forever. <code>f / k</code> is the parallel part after being divided among k workers. You can shrink the second term towards zero; you can never touch the first.</li>
-<li><strong>Worked example 1 — the ceiling.</strong> Suppose <strong>f = 0,95</strong> (95% of the time is parallelizable) and k → ∞. Then f/k → 0, so Speedup → 1 / (1 − 0,95) = 1 / 0,05 = <strong>20</strong>. Even with infinitely many processors a program that is 95% parallel can never run more than 20 times faster.</li>
+<li><strong>Worked example 1 — the ceiling.</strong> Suppose <strong>f = 0.95</strong> (95% of the time is parallelizable) and k → ∞. Then f/k → 0, so Speedup → 1 / (1 − 0.95) = 1 / 0.05 = <strong>20</strong>. Even with infinitely many processors a program that is 95% parallel can never run more than 20 times faster.</li>
 </ul>
-<p class="dap-an">✅ Answer 1: with f = 0,95 the ceiling is <strong>exactly 20×</strong> — and the general rule is <code>ceiling = 1 / (1 − f)</code>.</p>
+<p class="dap-an">✅ Answer 1: with f = 0.95 the ceiling is <strong>exactly 20×</strong> — and the general rule is <code>ceiling = 1 / (1 − f)</code>.</p>
 <ul>
-<li><strong>Worked example 2 — a realistic k.</strong> f = 0,5 and k = 8. Denominator = (1 − 0,5) + 0,5/8 = 0,5 + 0,0625 = 0,5625. Speedup = 1 / 0,5625 = 1,7778.</li>
+<li><strong>Worked example 2 — a realistic k.</strong> f = 0.5 and k = 8. Denominator = (1 − 0.5) + 0.5/8 = 0.5 + 0.0625 = 0.5625. Speedup = 1 / 0.5625 = 1.7778.</li>
 </ul>
-<p class="dap-an">✅ Answer 2: <strong>≈ 1,78×</strong>. Eight processors, and you got less than double. The ceiling here is 1/(1 − 0,5) = 2, so you are already at 89% of everything eight processors could ever give you; the remaining 7 processors would buy you at most a further 12%.</p>
+<p class="dap-an">✅ Answer 2: <strong>≈ 1.78×</strong>. Eight processors, and you got less than double. The ceiling here is 1/(1 − 0.5) = 2, so you are already at 89% of everything eight processors could ever give you; the remaining 7 processors would buy you at most a further 12%.</p>
 <ul>
-<li><strong>Worked example 3 — the reverse question.</strong> "I want a 10× speedup. What must f be?" With k → ∞: 10 = 1/(1 − f) ⟹ 1 − f = 0,1 ⟹ <strong>f = 0,90</strong>. With a finite k = 16: 10 = 1/((1 − f) + f/16) ⟹ (1 − f) + f/16 = 0,1 ⟹ 1 − f(1 − 1/16) = 0,1 ⟹ f = 0,9 ÷ (15/16) = <strong>0,96</strong>.</li>
+<li><strong>Worked example 3 — the reverse question.</strong> "I want a 10× speedup. What must f be?" With k → ∞: 10 = 1/(1 − f) ⟹ 1 − f = 0.1 ⟹ <strong>f = 0.90</strong>. With a finite k = 16: 10 = 1/((1 − f) + f/16) ⟹ (1 − f) + f/16 = 0.1 ⟹ 1 − f(1 − 1/16) = 0.1 ⟹ f = 0.9 ÷ (15/16) = <strong>0.96</strong>.</li>
 </ul>
-<p class="dap-an">✅ Answer 3: <strong>f = 0,90 with unlimited processors; f = 0,96 with 16 processors.</strong> Check: 1/((1−0,96)+0,96/16) = 1/(0,04+0,06) = 1/0,1 = 10,0 ✓. Note how brutal the reverse form is — to get 10× on 16 cores you must parallelize 96% of the work, not 90%.</p>
+<p class="dap-an">✅ Answer 3: <strong>f = 0.90 with unlimited processors; f = 0.96 with 16 processors.</strong> Check: 1/((1−0.96)+0.96/16) = 1/(0.04+0.06) = 1/0,1 = 10.0 ✓. Note how brutal the reverse form is — to get 10× on 16 cores you must parallelize 96% of the work, not 90%.</p>
 <ul>
 <li><strong>"Can be generalized" is the sentence that makes this a design law, not a multiprocessor law.</strong> Replace "k processors" with "this component is now k times faster" and f with "the fraction of time spent in that component", and you have the rule that governs every optimisation decision: cache, faster disk, a better algorithm, a GPU.</li>
 </ul>
@@ -439,9 +439,9 @@ k = số bộ xử lý (hoặc hệ số tăng tốc áp cho phần đó)</pre>
 <li><strong>Follow the dashed diagonal.</strong> It connects the end of <code>fT</code> on the top bar to the end of <code>fT/N</code> on the bottom bar. That single line <em>is</em> the speedup: it shows the parallel portion being compressed while the serial portion stays exactly where it was.</li>
 <li><strong>The algebra the picture hides, in three lines.</strong> New time = (1 − f)T + fT/N = T[(1 − f) + f/N] = T[1 − f + f/N] = T[1 − f(1 − 1/N)]. That last form is the label under the bottom bar — so the figure and the formula are literally the same statement.</li>
 <li><strong>Speedup falls straight out of it.</strong> Speedup = T ÷ (new time) = 1 / [(1 − f) + f/N], exactly the formula on slide 11. The book writes N here for the processor count where slide 11's wording says "multiple processors"; N and k are the same thing, so do not be thrown by the letter.</li>
-<li><strong>Worked reading of the figure.</strong> Take f = 0,8 and N = 5. Bottom bar = (1 − 0,8)T + 0,8T/5 = 0,2T + 0,16T = 0,36T. Speedup = T / 0,36T = 2,7778.</li>
+<li><strong>Worked reading of the figure.</strong> Take f = 0.8 and N = 5. Bottom bar = (1 − 0.8)T + 0.8T/5 = 0.2T + 0.16T = 0.36T. Speedup = T / 0.36T = 2.7778.</li>
 </ul>
-<p class="dap-an">✅ Answer: <strong>≈ 2,78×</strong> from 5 processors — and notice the serial 0,2T now dominates: it is 0,2/0,36 = <strong>56% of the new runtime</strong> although it was only 20% of the old one. Speeding up the parallel part makes the serial part <em>relatively</em> bigger, every single time. That is the visual lesson of the figure.</p>
+<p class="dap-an">✅ Answer: <strong>≈ 2.78×</strong> from 5 processors — and notice the serial 0.2T now dominates: it is 0.2/0,36 = <strong>56% of the new runtime</strong> although it was only 20% of the old one. Speeding up the parallel part makes the serial part <em>relatively</em> bigger, every single time. That is the visual lesson of the figure.</p>
 <ul>
 <li><strong>Two assumptions the picture quietly makes.</strong> (1) The parallel portion divides <em>perfectly</em> among N processors — no communication, no synchronisation, no load imbalance. (2) The serial portion is unchanged. Both are optimistic, so a real speedup is always <em>below</em> the Amdahl number. Amdahl gives you an <strong>upper bound</strong>, not a prediction.</li>
 </ul>
@@ -468,25 +468,25 @@ k = số bộ xử lý (hoặc hệ số tăng tốc áp cho phần đó)</pre>
 <p class="meo">💡 Hãy vẽ lại hai thanh từ trí nhớ: một thanh dài chia (1−f)T | fT, và bên dưới là đúng đoạn trái ấy cộng một đoạn phải co lại còn fT/N. Vẽ được là bạn tự suy lại công thức ngay trong phòng thi, dù có quên.</p>`],
 
       [13, 'Figure 2.4 — Amdahl’s Law for Multiprocessors',
-        `<p class="y-chinh">🎯 Four curves of speedup against number of processors (1 to 1000, log axis), one for each value of <strong>f = 0,5 · 0,75 · 0,90 · 0,95</strong>. Every curve flattens, and the height at which it flattens is <code>1/(1 − f)</code>. This single picture is the argument against "just add cores".</p>
+        `<p class="y-chinh">🎯 Four curves of speedup against number of processors (1 to 1000, log axis), one for each value of <strong>f = 0.5 · 0.75 · 0.90 · 0.95</strong>. Every curve flattens, and the height at which it flattens is <code>1/(1 − f)</code>. This single picture is the argument against "just add cores".</p>
 <table>
 <tr><th>f</th><th>Ceiling 1/(1−f)</th><th>k = 2</th><th>k = 4</th><th>k = 8</th><th>k = 16</th><th>k = 1000</th></tr>
-<tr><td>0,50</td><td><strong>2</strong></td><td>1,33</td><td>1,60</td><td>1,78</td><td>1,88</td><td>2,00</td></tr>
-<tr><td>0,75</td><td><strong>4</strong></td><td>1,60</td><td>2,29</td><td>2,91</td><td>3,37</td><td>3,99</td></tr>
-<tr><td>0,90</td><td><strong>10</strong></td><td>1,82</td><td>3,08</td><td>4,71</td><td>6,40</td><td>9,91</td></tr>
-<tr><td>0,95</td><td><strong>20</strong></td><td>1,90</td><td>3,48</td><td>5,93</td><td>9,14</td><td>19,63</td></tr>
+<tr><td>0.50</td><td><strong>2</strong></td><td>1.33</td><td>1.60</td><td>1.78</td><td>1.88</td><td>2.00</td></tr>
+<tr><td>0.75</td><td><strong>4</strong></td><td>1.60</td><td>2.29</td><td>2.91</td><td>3.37</td><td>3.99</td></tr>
+<tr><td>0.90</td><td><strong>10</strong></td><td>1.82</td><td>3.08</td><td>4.71</td><td>6.40</td><td>9.91</td></tr>
+<tr><td>0.95</td><td><strong>20</strong></td><td>1.90</td><td>3.48</td><td>5.93</td><td>9.14</td><td>19.63</td></tr>
 </table>
 <ul>
-<li><strong>Every number above was computed from <code>1/((1−f)+f/k)</code> and matches the drawn curves.</strong> Read the right edge of the chart: the f = 0,95 curve tops out just under 20, f = 0,90 just under 10, f = 0,75 just under 4, f = 0,5 just under 2. The asymptotes are exactly the ceilings.</li>
-<li><strong>The scandal of the table is the k = 1000 column.</strong> At f = 0,90, a thousand processors deliver 9,91× — that is <strong>0,99% efficiency</strong>: 99% of the hardware produces nothing. The chart is drawn on a log x-axis precisely so you can see how much hardware is being wasted at the flat part.</li>
-<li><strong>Diminishing returns, quantified.</strong> For f = 0,95: going 1 → 2 processors buys +0,90; 8 → 16 buys +3,21; 16 → 1000 buys +10,49 for 984 extra processors. The first doubling is always the best deal you will ever get.</li>
-<li><strong>Worked exam problem (the standard form).</strong> "A program spends 30% of its time in code that cannot be parallelized. What is the speedup on 4 processors, and what is the maximum possible speedup?" Here f = 1 − 0,30 = 0,70. Speedup(4) = 1/((1−0,7) + 0,7/4) = 1/(0,3 + 0,175) = 1/0,475 = 2,1053. Maximum = 1/(1 − 0,7) = 3,3333.</li>
+<li><strong>Every number above was computed from <code>1/((1−f)+f/k)</code> and matches the drawn curves.</strong> Read the right edge of the chart: the f = 0.95 curve tops out just under 20, f = 0.90 just under 10, f = 0.75 just under 4, f = 0.5 just under 2. The asymptotes are exactly the ceilings.</li>
+<li><strong>The scandal of the table is the k = 1000 column.</strong> At f = 0.90, a thousand processors deliver 9.91× — that is <strong>0.99% efficiency</strong>: 99% of the hardware produces nothing. The chart is drawn on a log x-axis precisely so you can see how much hardware is being wasted at the flat part.</li>
+<li><strong>Diminishing returns, quantified.</strong> For f = 0.95: going 1 → 2 processors buys +0.90; 8 → 16 buys +3.21; 16 → 1000 buys +10.49 for 984 extra processors. The first doubling is always the best deal you will ever get.</li>
+<li><strong>Worked exam problem (the standard form).</strong> "A program spends 30% of its time in code that cannot be parallelized. What is the speedup on 4 processors, and what is the maximum possible speedup?" Here f = 1 − 0.30 = 0.70. Speedup(4) = 1/((1−0.7) + 0.7/4) = 1/(0.3 + 0.175) = 1/0,475 = 2.1053. Maximum = 1/(1 − 0.7) = 3.3333.</li>
 </ul>
-<p class="dap-an">✅ Answer: <strong>≈ 2,11× on 4 processors; ceiling ≈ 3,33×.</strong> Note the question gave you the SERIAL fraction (30%) — you must convert it to f = 0,70 before substituting. Half the lost marks on this topic come from putting 0,30 into the formula.</p>
+<p class="dap-an">✅ Answer: <strong>≈ 2.11× on 4 processors; ceiling ≈ 3.33×.</strong> Note the question gave you the SERIAL fraction (30%) — you must convert it to f = 0.70 before substituting. Half the lost marks on this topic come from putting 0.30 into the formula.</p>
 <ul>
-<li><strong>Second worked problem — measured speedup, find f.</strong> "On 8 processors a program runs 3,2× faster. What fraction is parallel?" Rearrange: S = 1/((1−f)+f/k) ⟹ 1/S = 1 − f(1 − 1/k) ⟹ f = (1 − 1/S) / (1 − 1/k) = (1 − 1/3,2) / (1 − 1/8) = 0,6875 / 0,875 = 0,7857.</li>
+<li><strong>Second worked problem — measured speedup, find f.</strong> "On 8 processors a program runs 3.2× faster. What fraction is parallel?" Rearrange: S = 1/((1−f)+f/k) ⟹ 1/S = 1 − f(1 − 1/k) ⟹ f = (1 − 1/S) / (1 − 1/k) = (1 − 1/3,2) / (1 − 1/8) = 0.6875 / 0.875 = 0.7857.</li>
 </ul>
-<p class="dap-an">✅ Answer: <strong>f ≈ 0,786, i.e. about 79% of the runtime is parallel.</strong> Check: 1/((1−0,7857)+0,7857/8) = 1/(0,2143+0,0982) = 1/0,3125 = 3,20 ✓. This rearranged form <code>f = (1 − 1/S)/(1 − 1/k)</code> is worth memorising — it is the only Amdahl variant that needs real algebra under exam pressure.</p>
+<p class="dap-an">✅ Answer: <strong>f ≈ 0.786, i.e. about 79% of the runtime is parallel.</strong> Check: 1/((1−0.7857)+0.7857/8) = 1/(0.2143+0.0982) = 1/0,3125 = 3.20 ✓. This rearranged form <code>f = (1 − 1/S)/(1 − 1/k)</code> is worth memorising — it is the only Amdahl variant that needs real algebra under exam pressure.</p>
 <p class="pitfall">⚠️ Do not read a point off the curve and call it exact — the chart is log-scaled and drawn, not tabulated. If a question gives f and k, <strong>compute</strong>; the figure is for the shape of the argument, not for extracting values.</p>`,
         `<p class="y-chinh">🎯 Bốn đường cong tăng tốc theo số bộ xử lý (1 tới 1000, trục log), mỗi đường ứng một giá trị <strong>f = 0,5 · 0,75 · 0,90 · 0,95</strong>. Đường nào cũng nằm ngang lại, và độ cao chỗ nằm ngang chính là <code>1/(1 − f)</code>. Chỉ một bức hình này là đủ bác bỏ câu "cứ thêm lõi vào".</p>
 <table>
@@ -522,11 +522,11 @@ L = average number of items in the system (queue + in service)
 W = average time an item spends in the system</pre>
 <ul>
 <li><strong>The two conditions are the whole fine print.</strong> <em>Steady state</em> = the average arrival rate equals the average departure rate, so the queue is neither growing nor draining over the long run. <em>No leakage</em> = every item that enters eventually leaves; nothing is dropped, lost or abandoned. Given those two, the law holds <strong>regardless of the arrival distribution, the service distribution or the queue discipline</strong> — which is exactly why it is so useful.</li>
-<li><strong>Worked example 1 — a disk queue.</strong> A disk controller receives on average <strong>λ = 250 requests per second</strong>, and measurement shows each request spends on average <strong>W = 14 ms</strong> in the controller (waiting plus being served). How many requests are inside the controller on average? L = λ × W = 250 × 0,014 s = 3,5.</li>
+<li><strong>Worked example 1 — a disk queue.</strong> A disk controller receives on average <strong>λ = 250 requests per second</strong>, and measurement shows each request spends on average <strong>W = 14 ms</strong> in the controller (waiting plus being served). How many requests are inside the controller on average? L = λ × W = 250 × 0.014 s = 3.5.</li>
 </ul>
-<p class="dap-an">✅ Answer 1: <strong>L = 3,5 requests</strong> on average — a non-integer average is normal and correct; it does not mean half a request exists, it means that over time the count averages 3,5. Units are the trap: λ was per second, so W had to be converted from 14 ms to 0,014 s.</p>
+<p class="dap-an">✅ Answer 1: <strong>L = 3.5 requests</strong> on average — a non-integer average is normal and correct; it does not mean half a request exists, it means that over time the count averages 3.5. Units are the trap: λ was per second, so W had to be converted from 14 ms to 0.014 s.</p>
 <ul>
-<li><strong>Worked example 2 — solving for the unknown you actually want.</strong> A web service holds on average <strong>L = 15</strong> requests in flight and each request takes <strong>W = 50 ms</strong> end to end. What throughput is it sustaining? λ = L / W = 15 / 0,05 = 300 requests per second. And if you want to serve 500 requests/s at the same 15-deep concurrency, you need W = L/λ = 15/500 = 0,03 s = <strong>30 ms</strong> per request.</li>
+<li><strong>Worked example 2 — solving for the unknown you actually want.</strong> A web service holds on average <strong>L = 15</strong> requests in flight and each request takes <strong>W = 50 ms</strong> end to end. What throughput is it sustaining? λ = L / W = 15 / 0.05 = 300 requests per second. And if you want to serve 500 requests/s at the same 15-deep concurrency, you need W = L/λ = 15/500 = 0.03 s = <strong>30 ms</strong> per request.</li>
 </ul>
 <p class="dap-an">✅ Answer 2: <strong>λ = 300 req/s; to reach 500 req/s at the same concurrency the latency must fall to 30 ms.</strong> This is the everyday engineering use of Little's law: it converts between the three numbers a service is described by — concurrency, throughput and latency — so knowing any two gives you the third for free.</p>
 <ul>
@@ -563,15 +563,15 @@ W = thời gian trung bình một phần tử ở trong hệ</pre>
         `<p class="y-chinh">🎯 Where the numbers begin. A <strong>quartz crystal</strong> produces a steady sine wave; an <strong>A-to-D converter</strong> squares it into the digital pulse train that paces every operation in the machine. Everything measured in this chapter is counted in those pulses.</p>
 <table>
 <tr><th>Quantity</th><th>Symbol</th><th>Relation</th><th>Example</th></tr>
-<tr><td>Clock rate / clock frequency</td><td><code>f</code></td><td>pulses per second, in Hz</td><td>2,5 GHz = 2,5 × 10<sup>9</sup> Hz</td></tr>
-<tr><td>Clock cycle time / clock period</td><td><code>τ</code> (tau)</td><td><code>τ = 1 / f</code></td><td>1 / (2,5 × 10<sup>9</sup>) = 0,4 ns = 400 ps</td></tr>
+<tr><td>Clock rate / clock frequency</td><td><code>f</code></td><td>pulses per second, in Hz</td><td>2.5 GHz = 2.5 × 10<sup>9</sup> Hz</td></tr>
+<tr><td>Clock cycle time / clock period</td><td><code>τ</code> (tau)</td><td><code>τ = 1 / f</code></td><td>1 / (2.5 × 10<sup>9</sup>) = 0.4 ns = 400 ps</td></tr>
 </table>
 <ul>
 <li><strong>Why a crystal and not an oscillator circuit.</strong> A quartz crystal vibrates at an extremely stable frequency determined by its physical cut, and stability is what matters: every register transfer in the machine is timed off these edges, so drift would corrupt the whole machine, not merely slow it.</li>
 <li><strong>Why the wave must be squared.</strong> Digital logic reacts to <em>edges</em> — a sharp transition from low to high. A sine wave has no sharp edge; it passes slowly through the middle voltages where a gate's output is undefined. The A-to-D converter turns the smooth wave into a square wave with fast, unambiguous edges.</li>
-<li><strong>Worked conversions you must be able to do in both directions.</strong> (a) A processor has a cycle time of 0,4 ns — what is its clock rate? f = 1/0,4 ns = 1/(0,4 × 10<sup>−9</sup>) = 2,5 × 10<sup>9</sup> Hz = <strong>2,5 GHz</strong>. (b) A processor runs at 3,2 GHz — what is its cycle time? τ = 1/(3,2 × 10<sup>9</sup>) = 3,125 × 10<sup>−10</sup> s = <strong>312,5 ps = 0,3125 ns</strong>.</li>
+<li><strong>Worked conversions you must be able to do in both directions.</strong> (a) A processor has a cycle time of 0.4 ns — what is its clock rate? f = 1/0,4 ns = 1/(0.4 × 10<sup>−9</sup>) = 2.5 × 10<sup>9</sup> Hz = <strong>2.5 GHz</strong>. (b) A processor runs at 3.2 GHz — what is its cycle time? τ = 1/(3.2 × 10<sup>9</sup>) = 3,125 × 10<sup>−10</sup> s = <strong>312.5 ps = 0.3125 ns</strong>.</li>
 </ul>
-<p class="dap-an">✅ Answers: <strong>(a) 2,5 GHz · (b) 312,5 ps.</strong> Keep the ladder in your head: 1 s → ms (10<sup>−3</sup>) → µs (10<sup>−6</sup>) → ns (10<sup>−9</sup>) → ps (10<sup>−12</sup>), and Hz → kHz → MHz → GHz the other way. Almost every arithmetic slip in this chapter is a factor of 1000.</p>
+<p class="dap-an">✅ Answers: <strong>(a) 2.5 GHz · (b) 312.5 ps.</strong> Keep the ladder in your head: 1 s → ms (10<sup>−3</sup>) → µs (10<sup>−6</sup>) → ns (10<sup>−9</sup>) → ps (10<sup>−12</sup>), and Hz → kHz → MHz → GHz the other way. Almost every arithmetic slip in this chapter is a factor of 1000.</p>
 <ul>
 <li><strong>The clock is the unit of account for the whole chapter.</strong> Slide 16 will write CPU time as <code>Ic × CPI × τ</code>. Two of those three terms are pure counting (instructions, cycles per instruction); only τ carries seconds — and it comes from right here.</li>
 <li><strong>What the clock does NOT tell you.</strong> A higher clock rate does not mean a faster machine, because a different processor may need more cycles for the same work. Comparing two chips by GHz alone is the same mistake as comparing them by MIPS (slide 16). Clock rate is one of three factors, never the answer by itself.</li>
@@ -623,23 +623,23 @@ CPI = average cycles per instruction = p + (m × k)</pre>
 </ul>
 <table>
 <tr><th>Instruction type</th><th>Fraction</th><th>CPI</th><th>Contribution</th></tr>
-<tr><td>Arithmetic and logic</td><td>0,60</td><td>1</td><td>0,60 × 1 = 0,60</td></tr>
-<tr><td>Load/store with cache hit</td><td>0,18</td><td>2</td><td>0,18 × 2 = 0,36</td></tr>
-<tr><td>Branch</td><td>0,12</td><td>4</td><td>0,12 × 4 = 0,48</td></tr>
-<tr><td>Memory reference with cache miss</td><td>0,10</td><td>8</td><td>0,10 × 8 = 0,80</td></tr>
-<tr><td colspan="3"><strong>Average CPI</strong></td><td><strong>2,24</strong></td></tr>
+<tr><td>Arithmetic and logic</td><td>0.60</td><td>1</td><td>0.60 × 1 = 0.60</td></tr>
+<tr><td>Load/store with cache hit</td><td>0.18</td><td>2</td><td>0.18 × 2 = 0.36</td></tr>
+<tr><td>Branch</td><td>0.12</td><td>4</td><td>0.12 × 4 = 0.48</td></tr>
+<tr><td>Memory reference with cache miss</td><td>0.10</td><td>8</td><td>0.10 × 8 = 0.80</td></tr>
+<tr><td colspan="3"><strong>Average CPI</strong></td><td><strong>2.24</strong></td></tr>
 </table>
 <pre>Step 1  CPI  = 0,60 + 0,36 + 0,48 + 0,80 = 2,24
 Step 2  τ    = 1 / 400 MHz = 1 / (400 × 10⁶) = 2,5 ns
 Step 3  T    = Ic × CPI × τ = 2 × 10⁶ × 2,24 × 2,5 × 10⁻⁹ s = 0,0112 s
 Step 4  MIPS = Ic / (T × 10⁶) = 2 × 10⁶ / (0,0112 × 10⁶) = 178,57
         cross-check: MIPS = clock rate / (CPI × 10⁶) = 400 × 10⁶ / (2,24 × 10⁶) = 178,57 ✓</pre>
-<p class="dap-an">✅ Answer: <strong>CPI = 2,24 · T = 11,2 ms · MIPS ≈ 178,6.</strong> Both routes to MIPS agree, which is the check you should always run. Notice the cache-miss row: 10% of the instructions produce 0,80 of the 2,24 — <strong>36% of all cycles</strong>. That one row is the entire justification for Chapters 4 and 5.</p>
+<p class="dap-an">✅ Answer: <strong>CPI = 2.24 · T = 11.2 ms · MIPS ≈ 178.6.</strong> Both routes to MIPS agree, which is the check you should always run. Notice the cache-miss row: 10% of the instructions produce 0.80 of the 2.24 — <strong>36% of all cycles</strong>. That one row is the entire justification for Chapters 4 and 5.</p>
 <ul>
 <li><strong>The other two rate measures.</strong> <code>MIPS = Ic / (T × 10⁶) = f / (CPI × 10⁶)</code> counts instructions; <code>MFLOPS = (number of executed floating-point operations) / (T × 10⁶)</code> counts floating-point results. MFLOPS is the honest one for numerical work because a floating-point add is the same amount of <em>useful work</em> on any machine.</li>
-<li><strong>⚠️ Why MIPS is a bad measure across different architectures — the reason in one sentence:</strong> MIPS counts <em>instructions</em>, but instructions from different instruction sets do different amounts of work, so a machine can win on MIPS and still lose on time. Concretely: machine X executes 5 × 10<sup>9</sup> instructions in 2,5 s → MIPS = 5 × 10<sup>9</sup>/(2,5 × 10<sup>6</sup>) = <strong>2000</strong>. Machine Y runs the same program with a richer instruction set in 2 × 10<sup>9</sup> instructions and 2,0 s → MIPS = <strong>1000</strong>.</li>
+<li><strong>⚠️ Why MIPS is a bad measure across different architectures — the reason in one sentence:</strong> MIPS counts <em>instructions</em>, but instructions from different instruction sets do different amounts of work, so a machine can win on MIPS and still lose on time. Concretely: machine X executes 5 × 10<sup>9</sup> instructions in 2.5 s → MIPS = 5 × 10<sup>9</sup>/(2.5 × 10<sup>6</sup>) = <strong>2000</strong>. Machine Y runs the same program with a richer instruction set in 2 × 10<sup>9</sup> instructions and 2.0 s → MIPS = <strong>1000</strong>.</li>
 </ul>
-<p class="dap-an">✅ Answer: <strong>Y has HALF the MIPS of X and yet finishes the job faster (2,0 s against 2,5 s).</strong> MIPS ranked them backwards. The rule: MIPS is meaningful only when comparing two machines of the <em>same</em> instruction set running the <em>same</em> binary; across architectures, or across compilers, only <strong>execution time</strong> (or a benchmark ratio built from it) is valid. This is why SPEC reports time ratios, never MIPS.</p>
+<p class="dap-an">✅ Answer: <strong>Y has HALF the MIPS of X and yet finishes the job faster (2.0 s against 2.5 s).</strong> MIPS ranked them backwards. The rule: MIPS is meaningful only when comparing two machines of the <em>same</em> instruction set running the <em>same</em> binary; across architectures, or across compilers, only <strong>execution time</strong> (or a benchmark ratio built from it) is valid. This is why SPEC reports time ratios, never MIPS.</p>
 <p class="pitfall">⚠️ Table 2.1 is a favourite short-answer question: "which system attributes affect the instruction count?" — answer <strong>instruction set architecture and compiler technology only</strong>. And note the trap in the last row: cache affects <code>k</code> and <code>τ</code> but <strong>not</strong> <code>m</code>; the compiler decides how many memory references a program makes, the cache only decides how expensive each one is.</p>`,
         `<p class="y-chinh">🎯 Phương trình hiệu năng của cả môn, cộng một bảng nói rõ <strong>quyết định thiết kế nào lay chuyển được số hạng nào</strong>. Năm ký hiệu: <code>Ic · p · m · k · τ</code>. Thuộc chúng thì phần còn lại của chương chỉ là số học.</p>
 <pre>T = Ic × [ p + (m × k) ] × τ          (dạng chi tiết của sách)
@@ -699,7 +699,7 @@ Bước 4  MIPS = Ic / (T × 10⁶) = 2 × 10⁶ / (0,0112 × 10⁶) = 178,57
 <li><strong>The ordering is a theorem, not a coincidence: HM ≤ GM ≤ AM</strong> for any set of positive numbers, with equality only when every value is identical. Slide 18 is a picture of exactly this inequality on seven different data sets.</li>
 <li><strong>The one rule that decides which to use.</strong> Ask: <em>what quantity is meaningful when added up?</em> If adding the numbers gives something real (total seconds), use AM. If the numbers are rates and it is the <em>total work over total time</em> that is real, use HM. If the numbers are dimensionless ratios against a reference, use GM.</li>
 <li><strong>Why HM is the right mean for rates, in one line of algebra.</strong> Two programs of equal size, run at rates r<sub>1</sub> and r<sub>2</sub>. Time = W/r<sub>1</sub> + W/r<sub>2</sub>; total work = 2W; so the true overall rate = 2W / (W/r<sub>1</sub> + W/r<sub>2</sub>) = 2 / (1/r<sub>1</sub> + 1/r<sub>2</sub>) — which <em>is</em> the harmonic mean. Averaging rates arithmetically simply computes a number that no run ever achieved.</li>
-<li><strong>Numeric proof of that claim.</strong> A program of 10<sup>9</sup> FP operations runs half its operations at 100 MFLOPS and half at 400 MFLOPS. Times: 5 × 10<sup>8</sup>/10<sup>8</sup> = 5,0 s and 5 × 10<sup>8</sup>/(4 × 10<sup>8</sup>) = 1,25 s, total 6,25 s. True overall rate = 10<sup>9</sup>/6,25/10<sup>6</sup> = 160 MFLOPS. AM would have said (100+400)/2 = 250 MFLOPS. HM says 2/(1/100 + 1/400) = 2/0,0125 = 160.</li>
+<li><strong>Numeric proof of that claim.</strong> A program of 10<sup>9</sup> FP operations runs half its operations at 100 MFLOPS and half at 400 MFLOPS. Times: 5 × 10<sup>8</sup>/10<sup>8</sup> = 5.0 s and 5 × 10<sup>8</sup>/(4 × 10<sup>8</sup>) = 1.25 s, total 6.25 s. True overall rate = 10<sup>9</sup>/6,25/10<sup>6</sup> = 160 MFLOPS. AM would have said (100+400)/2 = 250 MFLOPS. HM says 2/(1/100 + 1/400) = 2/0,0125 = 160.</li>
 </ul>
 <p class="dap-an">✅ Answer: <strong>the true rate is 160 MFLOPS — the harmonic mean, exactly. The arithmetic mean's 250 MFLOPS is 56% too high and corresponds to no real execution.</strong> This is the cleanest demonstration in the chapter that the choice of mean is not a matter of taste.</p>
 <p class="meo">💡 Three-word memory hook: <strong>times → add (AM) · rates → invert (HM) · ratios → multiply (GM)</strong>. The verb tells you the formula: AM sums, HM sums the reciprocals, GM multiplies and takes the root.</p>`,
@@ -723,18 +723,18 @@ Bước 4  MIPS = Ic / (T × 10⁶) = 2 × 10⁶ / (0,0112 × 10⁶) = 178,57
         `<p class="y-chinh">🎯 Seven data sets, each with a maximum value of 11, and for each one the four bars <strong>MD (median) · AM · GM · HM</strong>. Every group shows the same ordering, and the size of the gap tells you how skewed the data are.</p>
 <table>
 <tr><th>Data set on the slide</th><th>MD</th><th>AM</th><th>GM</th><th>HM</th></tr>
-<tr><td><strong>(a)</strong> Constant (11, 11, …, 11)</td><td>11,00</td><td>11,00</td><td>11,00</td><td>11,00</td></tr>
-<tr><td><strong>(b)</strong> Clustered around a central value (3, 5, 6, 6, 7, 7, 7, 8, 8, 9, 11)</td><td>7,00</td><td>7,00</td><td>6,68</td><td>6,30</td></tr>
-<tr><td><strong>(c)</strong> Uniform distribution (1 … 11)</td><td>6,00</td><td>6,00</td><td>4,91</td><td>3,64</td></tr>
-<tr><td><strong>(d)</strong> Large-number bias (1, 4, 4, 7, 7, 9, 9, 10, 10, 11, 11)</td><td>9,00</td><td>7,55</td><td>6,42</td><td>4,60</td></tr>
-<tr><td><strong>(e)</strong> Small-number bias (1, 1, 2, 2, 3, 3, 5, 5, 8, 8, 11)</td><td>3,00</td><td>4,45</td><td>3,37</td><td>2,50</td></tr>
-<tr><td><strong>(f)</strong> Upper outlier (11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)</td><td>1,00</td><td>1,91</td><td>1,24</td><td>1,09</td></tr>
-<tr><td><strong>(g)</strong> Lower outlier (1, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11)</td><td>11,00</td><td>10,09</td><td>8,85</td><td>5,76</td></tr>
+<tr><td><strong>(a)</strong> Constant (11, 11, …, 11)</td><td>11.00</td><td>11.00</td><td>11.00</td><td>11.00</td></tr>
+<tr><td><strong>(b)</strong> Clustered around a central value (3, 5, 6, 6, 7, 7, 7, 8, 8, 9, 11)</td><td>7.00</td><td>7.00</td><td>6.68</td><td>6.30</td></tr>
+<tr><td><strong>(c)</strong> Uniform distribution (1 … 11)</td><td>6.00</td><td>6.00</td><td>4.91</td><td>3.64</td></tr>
+<tr><td><strong>(d)</strong> Large-number bias (1, 4, 4, 7, 7, 9, 9, 10, 10, 11, 11)</td><td>9.00</td><td>7.55</td><td>6.42</td><td>4.60</td></tr>
+<tr><td><strong>(e)</strong> Small-number bias (1, 1, 2, 2, 3, 3, 5, 5, 8, 8, 11)</td><td>3.00</td><td>4.45</td><td>3.37</td><td>2.50</td></tr>
+<tr><td><strong>(f)</strong> Upper outlier (11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)</td><td>1.00</td><td>1.91</td><td>1.24</td><td>1.09</td></tr>
+<tr><td><strong>(g)</strong> Lower outlier (1, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11)</td><td>11.00</td><td>10.09</td><td>8.85</td><td>5.76</td></tr>
 </table>
 <ul>
 <li><strong>Every number in that table was recomputed from the data sets printed on the slide and matches the drawn bars.</strong> Use it as a worked example rather than squinting at bar lengths.</li>
-<li><strong>Row (a) proves the equality case.</strong> When all values are identical, MD = AM = GM = HM. Any spread at all breaks the tie, and it breaks it in a fixed direction: <strong>HM ≤ GM ≤ AM</strong>, in every one of the seven rows. Check (c): 3,64 ≤ 4,91 ≤ 6,00 ✓.</li>
-<li><strong>Rows (f) and (g) are the important pair.</strong> Look at (g): one single low value (a 1 among ten 11s) drags HM down from 11 to <strong>5,76</strong> — it halves. The same shape in (f): one high value lifts AM from 1 to 1,91 — it nearly doubles. So <strong>the harmonic mean is dominated by the smallest values and the arithmetic mean by the largest</strong>. GM sits between and is moved least in both directions.</li>
+<li><strong>Row (a) proves the equality case.</strong> When all values are identical, MD = AM = GM = HM. Any spread at all breaks the tie, and it breaks it in a fixed direction: <strong>HM ≤ GM ≤ AM</strong>, in every one of the seven rows. Check (c): 3.64 ≤ 4.91 ≤ 6.00 ✓.</li>
+<li><strong>Rows (f) and (g) are the important pair.</strong> Look at (g): one single low value (a 1 among ten 11s) drags HM down from 11 to <strong>5.76</strong> — it halves. The same shape in (f): one high value lifts AM from 1 to 1.91 — it nearly doubles. So <strong>the harmonic mean is dominated by the smallest values and the arithmetic mean by the largest</strong>. GM sits between and is moved least in both directions.</li>
 <li><strong>Why that matters for benchmarking.</strong> If a machine is catastrophically bad at one benchmark out of twenty, the harmonic mean will report a catastrophic machine and the arithmetic mean will barely notice. Neither is lying; they are answering different questions. GM's relative insensitivity to a single outlier is one reason SPEC chose it (slide 31).</li>
 <li><strong>The median is on the chart for contrast, not for use.</strong> MD ignores magnitudes entirely — see (f), where MD = 1 even though one run was 11× worse. It is robust, but it throws away exactly the information a performance summary needs.</li>
 </ul>
@@ -765,11 +765,11 @@ Bước 4  MIPS = Ic / (T × 10⁶) = 2 × 10⁶ / (0,0112 × 10⁶) = 178,57
 <li><strong>What the slide claims</strong> — an AM is an appropriate measure if the sum of all the measurements is meaningful and interesting; the AM is a good candidate for comparing the <em>execution time</em> performance of several systems; and the AM used for a time-based variable such as program execution time has the important property that it is <strong>directly proportional to the total time</strong> — if the total time doubles, the mean value doubles.</li>
 <li><strong>"Directly proportional to the total time" is the whole justification.</strong> AM = total ÷ n, and n is fixed across the systems you are comparing, so ranking systems by AM of times gives exactly the same ranking as ranking them by total time. The mean adds no information — it just rescales — and that is precisely why it is safe.</li>
 <li><strong>The slide's own scenario, restated.</strong> You want a machine for large-scale simulation. On each candidate you run the simulation many times with different inputs and average the execution times. Using multiple runs with different inputs ensures the result is not heavily biased by some unusual feature of one input set, and the AM of all runs is a good measure of the system's performance on simulations and a good number for system comparison.</li>
-<li><strong>Worked example.</strong> Three benchmarks take 2,0 s, 0,75 s and 4,0 s on a machine. AM = (2,0 + 0,75 + 4,0)/3 = 6,75/3 = 2,25 s. Total = 6,75 s.</li>
+<li><strong>Worked example.</strong> Three benchmarks take 2.0 s, 0.75 s and 4.0 s on a machine. AM = (2.0 + 0.75 + 4.0)/3 = 6.75/3 = 2.25 s. Total = 6.75 s.</li>
 </ul>
-<p class="dap-an">✅ Answer: <strong>AM = 2,25 s, total = 6,75 s.</strong> Ranking any set of machines by the first number and by the second gives the same order every time — that is the property the slide calls "directly proportional".</p>
+<p class="dap-an">✅ Answer: <strong>AM = 2.25 s, total = 6.75 s.</strong> Ranking any set of machines by the first number and by the second gives the same order every time — that is the property the slide calls "directly proportional".</p>
 <ul>
-<li><strong>The hidden weighting nobody mentions.</strong> AM of times weights each benchmark by how long it happens to take. A 4-second benchmark dominates a 0,75-second one by more than 5 to 1. If the suite is meant to represent a workload where all programs are equally important, an unweighted AM of raw times quietly disagrees with you. SPEC dodges this by normalizing first (slide 21) and then using GM.</li>
+<li><strong>The hidden weighting nobody mentions.</strong> AM of times weights each benchmark by how long it happens to take. A 4-second benchmark dominates a 0.75-second one by more than 5 to 1. If the suite is meant to represent a workload where all programs are equally important, an unweighted AM of raw times quietly disagrees with you. SPEC dodges this by normalizing first (slide 21) and then using GM.</li>
 <li><strong>Where AM is flatly wrong.</strong> Two places, both coming up next: on <strong>rates</strong> (slide 20 — use HM) and on <strong>normalized ratios</strong> (slides 21–22 — use GM). In both cases the sum of the measurements is not a meaningful quantity, which is exactly the condition the slide set at the top.</li>
 </ul>
 <p class="meo">💡 Turn the slide's rule into a one-question test you can apply in the exam: <em>"If I add these numbers up, do I get something real?"</em> Seconds + seconds = total seconds → real → AM is fine. MFLOPS + MFLOPS = nothing → not real → AM is wrong.</p>`,
@@ -791,22 +791,22 @@ Bước 4  MIPS = Ic / (T × 10⁶) = 2 × 10⁶ / (0,0112 × 10⁶) = 178,57
         `<p class="y-chinh">🎯 The proof that you must not average rates arithmetically. Two programs of <strong>10<sup>8</sup> floating-point operations</strong> each, three computers, and the arithmetic mean of MFLOPS rates ranks the machines <em>differently</em> from total execution time.</p>
 <table>
 <tr><th></th><th>A time (s)</th><th>B time (s)</th><th>C time (s)</th><th>A rate (MFLOPS)</th><th>B rate (MFLOPS)</th><th>C rate (MFLOPS)</th></tr>
-<tr><td>Program 1 (10<sup>8</sup> FP ops)</td><td>2,0</td><td>1,0</td><td>0,75</td><td>50</td><td>100</td><td>133,33</td></tr>
-<tr><td>Program 2 (10<sup>8</sup> FP ops)</td><td>0,75</td><td>2,0</td><td>4,0</td><td>133,33</td><td>50</td><td>25</td></tr>
-<tr><td><strong>Total execution time</strong></td><td><strong>2,75</strong></td><td><strong>3,0</strong></td><td><strong>4,75</strong></td><td>–</td><td>–</td><td>–</td></tr>
-<tr><td>Arithmetic mean of times</td><td>1,38</td><td>1,5</td><td>2,38</td><td>–</td><td>–</td><td>–</td></tr>
-<tr><td>Inverse of total execution time (1/s)</td><td>0,36</td><td>0,33</td><td>0,21</td><td>–</td><td>–</td><td>–</td></tr>
-<tr><td><strong>Arithmetic mean of rates</strong></td><td>–</td><td>–</td><td>–</td><td><strong>91,67</strong></td><td><strong>75,00</strong></td><td><strong>79,17</strong></td></tr>
-<tr><td><strong>Harmonic mean of rates</strong></td><td>–</td><td>–</td><td>–</td><td><strong>72,72</strong></td><td><strong>66,67</strong></td><td><strong>42,11</strong></td></tr>
+<tr><td>Program 1 (10<sup>8</sup> FP ops)</td><td>2.0</td><td>1.0</td><td>0.75</td><td>50</td><td>100</td><td>133.33</td></tr>
+<tr><td>Program 2 (10<sup>8</sup> FP ops)</td><td>0.75</td><td>2.0</td><td>4.0</td><td>133.33</td><td>50</td><td>25</td></tr>
+<tr><td><strong>Total execution time</strong></td><td><strong>2.75</strong></td><td><strong>3.0</strong></td><td><strong>4.75</strong></td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Arithmetic mean of times</td><td>1.38</td><td>1.5</td><td>2.38</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Inverse of total execution time (1/s)</td><td>0.36</td><td>0.33</td><td>0.21</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td><strong>Arithmetic mean of rates</strong></td><td>–</td><td>–</td><td>–</td><td><strong>91.67</strong></td><td><strong>75.00</strong></td><td><strong>79.17</strong></td></tr>
+<tr><td><strong>Harmonic mean of rates</strong></td><td>–</td><td>–</td><td>–</td><td><strong>72.72</strong></td><td><strong>66.67</strong></td><td><strong>42.11</strong></td></tr>
 </table>
 <ul>
-<li><strong>How every cell was produced — verify it yourself.</strong> Rate = 10<sup>8</sup> ops ÷ time ÷ 10<sup>6</sup>. A/Program 1: 10<sup>8</sup>/2,0 = 5 × 10<sup>7</sup> = <strong>50 MFLOPS</strong>. A/Program 2: 10<sup>8</sup>/0,75 = 1,3333 × 10<sup>8</sup> = <strong>133,33 MFLOPS</strong>. AM of A's rates = (50 + 133,33)/2 = 91,67. HM of A's rates = 2/(1/50 + 1/133,33) = 2/0,0275 = <strong>72,73</strong> (the slide prints 72,72; a rounding difference in the last digit, not an error of method).</li>
-<li><strong>The contradiction, stated plainly.</strong> By <strong>total time</strong> the ranking is A (2,75 s) &lt; B (3,0 s) &lt; C (4,75 s) — A is fastest, C is slowest. By <strong>arithmetic mean of rates</strong> the ranking is A (91,67) &gt; C (79,17) &gt; B (75,00) — which puts <strong>C ahead of B</strong>, although C takes 58% more time than B. The arithmetic mean of rates is simply wrong.</li>
-<li><strong>Why HM is right, checked against the table.</strong> Look at the "inverse of total execution time" row: A 0,36, B 0,33, C 0,21. Now look at the HM row: 72,72, 66,67, 42,11. Divide the HM values by 200 and you get 0,3636, 0,3333, 0,2105 — the same numbers, and the same ranking. <strong>The harmonic mean of rates is proportional to the inverse of total time</strong>, which is exactly the property AM has for times (slide 19). That is the structural reason HM is the correct mean for rates.</li>
-<li><strong>Look at C to see the mechanism.</strong> C has the best single rate in the table (133,33 on Program 1) and the worst (25 on Program 2). AM lets the good number lift the average; HM lets the bad number sink it — and the bad number is the one that dominates the running time, because the slow program is where the seconds go.</li>
+<li><strong>How every cell was produced — verify it yourself.</strong> Rate = 10<sup>8</sup> ops ÷ time ÷ 10<sup>6</sup>. A/Program 1: 10<sup>8</sup>/2,0 = 5 × 10<sup>7</sup> = <strong>50 MFLOPS</strong>. A/Program 2: 10<sup>8</sup>/0,75 = 1.3333 × 10<sup>8</sup> = <strong>133.33 MFLOPS</strong>. AM of A's rates = (50 + 133.33)/2 = 91.67. HM of A's rates = 2/(1/50 + 1/133,33) = 2/0,0275 = <strong>72.73</strong> (the slide prints 72.72; a rounding difference in the last digit, not an error of method).</li>
+<li><strong>The contradiction, stated plainly.</strong> By <strong>total time</strong> the ranking is A (2.75 s) &lt; B (3.0 s) &lt; C (4.75 s) — A is fastest, C is slowest. By <strong>arithmetic mean of rates</strong> the ranking is A (91.67) &gt; C (79.17) &gt; B (75.00) — which puts <strong>C ahead of B</strong>, although C takes 58% more time than B. The arithmetic mean of rates is simply wrong.</li>
+<li><strong>Why HM is right, checked against the table.</strong> Look at the "inverse of total execution time" row: A 0.36, B 0.33, C 0.21. Now look at the HM row: 72.72, 66.67, 42.11. Divide the HM values by 200 and you get 0.3636, 0.3333, 0.2105 — the same numbers, and the same ranking. <strong>The harmonic mean of rates is proportional to the inverse of total time</strong>, which is exactly the property AM has for times (slide 19). That is the structural reason HM is the correct mean for rates.</li>
+<li><strong>Look at C to see the mechanism.</strong> C has the best single rate in the table (133.33 on Program 1) and the worst (25 on Program 2). AM lets the good number lift the average; HM lets the bad number sink it — and the bad number is the one that dominates the running time, because the slow program is where the seconds go.</li>
 </ul>
 <p class="dap-an">✅ Conclusion to write in an exam: <strong>the arithmetic mean of rates ranked C above B while C is demonstrably slower; the harmonic mean ranked the three machines exactly as total execution time does (A &gt; B &gt; C). For rate-based measures such as MFLOPS or MIPS, use the harmonic mean.</strong></p>
-<p class="pitfall">⚠️ <strong>The slide has a labelling error:</strong> both data rows are printed as "Program 1". The second row must be read as <strong>Program 2</strong> — every number in the table only makes sense that way (a machine cannot take both 2,0 s and 0,75 s on the same program). Do not copy the label; copy the numbers.</p>`,
+<p class="pitfall">⚠️ <strong>The slide has a labelling error:</strong> both data rows are printed as "Program 1". The second row must be read as <strong>Program 2</strong> — every number in the table only makes sense that way (a machine cannot take both 2.0 s and 0.75 s on the same program). Do not copy the label; copy the numbers.</p>`,
         `<p class="y-chinh">🎯 Bằng chứng rằng KHÔNG được lấy trung bình số học của tốc độ. Hai chương trình, mỗi chương trình <strong>10<sup>8</sup> phép dấu phẩy động</strong>, ba máy tính, và trung bình số học của tốc độ MFLOPS xếp hạng các máy <em>KHÁC</em> với tổng thời gian thi hành.</p>
 <table>
 <tr><th></th><th>A thời gian (s)</th><th>B thời gian (s)</th><th>C thời gian (s)</th><th>A tốc độ (MFLOPS)</th><th>B tốc độ (MFLOPS)</th><th>C tốc độ (MFLOPS)</th></tr>
@@ -831,28 +831,28 @@ Bước 4  MIPS = Ic / (T × 10⁶) = 2 × 10⁶ / (0,0112 × 10⁶) = 178,57
         `<p class="y-chinh">🎯 The classic trap of the chapter. The <em>same three machines</em>, the <em>same times</em>, normalized twice — once against A, once against B — and the <strong>arithmetic mean changes its mind about which machine is best</strong>, while the geometric mean does not.</p>
 <table>
 <tr><th>(a) Normalized to Computer A</th><th>A</th><th>B</th><th>C</th></tr>
-<tr><td>Program 1</td><td>2,0 (1,0)</td><td>1,0 (0,5)</td><td>0,75 (0,38)</td></tr>
-<tr><td>Program 2</td><td>0,75 (1,0)</td><td>2,0 (2,67)</td><td>4,0 (5,33)</td></tr>
-<tr><td>Total execution time</td><td>2,75</td><td>3,0</td><td>4,75</td></tr>
-<tr><td><strong>AM of normalized times</strong></td><td><strong>1,00</strong></td><td><strong>1,58</strong></td><td><strong>2,85</strong></td></tr>
-<tr><td><strong>GM of normalized times</strong></td><td><strong>1,00</strong></td><td><strong>1,15</strong></td><td><strong>1,41</strong></td></tr>
+<tr><td>Program 1</td><td>2.0 (1.0)</td><td>1.0 (0.5)</td><td>0.75 (0.38)</td></tr>
+<tr><td>Program 2</td><td>0.75 (1.0)</td><td>2.0 (2.67)</td><td>4.0 (5.33)</td></tr>
+<tr><td>Total execution time</td><td>2.75</td><td>3.0</td><td>4.75</td></tr>
+<tr><td><strong>AM of normalized times</strong></td><td><strong>1.00</strong></td><td><strong>1.58</strong></td><td><strong>2.85</strong></td></tr>
+<tr><td><strong>GM of normalized times</strong></td><td><strong>1.00</strong></td><td><strong>1.15</strong></td><td><strong>1.41</strong></td></tr>
 </table>
 <table>
 <tr><th>(b) Normalized to Computer B</th><th>A</th><th>B</th><th>C</th></tr>
-<tr><td>Program 1</td><td>2,0 (2,0)</td><td>1,0 (1,0)</td><td>0,75 (0,75)</td></tr>
-<tr><td>Program 2</td><td>0,75 (0,38)</td><td>2,0 (1,0)</td><td>4,0 (2,0)</td></tr>
-<tr><td>Total execution time</td><td>2,75</td><td>3,0</td><td>4,75</td></tr>
-<tr><td><strong>AM of normalized times</strong></td><td><strong>1,19</strong></td><td><strong>1,00</strong></td><td><strong>1,38</strong></td></tr>
-<tr><td><strong>GM of normalized times</strong></td><td><strong>0,87</strong></td><td><strong>1,00</strong></td><td><strong>1,22</strong></td></tr>
+<tr><td>Program 1</td><td>2.0 (2.0)</td><td>1.0 (1.0)</td><td>0.75 (0.75)</td></tr>
+<tr><td>Program 2</td><td>0.75 (0.38)</td><td>2.0 (1.0)</td><td>4.0 (2.0)</td></tr>
+<tr><td>Total execution time</td><td>2.75</td><td>3.0</td><td>4.75</td></tr>
+<tr><td><strong>AM of normalized times</strong></td><td><strong>1.19</strong></td><td><strong>1.00</strong></td><td><strong>1.38</strong></td></tr>
+<tr><td><strong>GM of normalized times</strong></td><td><strong>0.87</strong></td><td><strong>1.00</strong></td><td><strong>1.22</strong></td></tr>
 </table>
 <ul>
-<li><strong>Every value recomputed and confirmed.</strong> Normalizing to A: B's Program 2 = 2,0/0,75 = 2,6667 → 2,67; C's = 4,0/0,75 = 5,3333 → 5,33. AM for C = (0,375 + 5,3333)/2 = 2,854 → <strong>2,85</strong>. GM for C = √(0,375 × 5,3333) = √2,0 = 1,4142 → <strong>1,41</strong>. Normalizing to B: A's Program 2 = 0,75/2,0 = 0,375 → 0,38; AM for A = (2,0 + 0,375)/2 = 1,1875 → <strong>1,19</strong>; GM for A = √(2,0 × 0,375) = √0,75 = 0,8660 → <strong>0,87</strong>.</li>
-<li><strong>Here is the scandal.</strong> In table (a), AM says A is the best (1,00) and B is 1,58× worse. In table (b), AM says A is 1,19 and B is 1,00 — <strong>A is now worse than B</strong>. Nothing about the machines changed; only the arbitrary choice of reference machine changed. <strong>An AM of normalized times depends on which machine you happened to pick as the baseline, so it cannot be a property of the machines.</strong></li>
-<li><strong>Now check the GM.</strong> Table (a): A 1,00, B 1,15, C 1,41 — order A, B, C. Table (b): A 0,87, B 1,00, C 1,22 — order A, B, C. Identical ranking, and more than that: the <em>ratios</em> survive too. 1,15/1,00 = 1,15 and 1,00/0,87 = 1,15. The geometric mean is <strong>consistent under change of reference</strong>, which is a mathematical property of products, not a coincidence of these numbers.</li>
+<li><strong>Every value recomputed and confirmed.</strong> Normalizing to A: B's Program 2 = 2.0/0,75 = 2.6667 → 2.67; C's = 4.0/0,75 = 5.3333 → 5.33. AM for C = (0.375 + 5.3333)/2 = 2,854 → <strong>2.85</strong>. GM for C = √(0.375 × 5.3333) = √2.0 = 1.4142 → <strong>1.41</strong>. Normalizing to B: A's Program 2 = 0.75/2,0 = 0.375 → 0.38; AM for A = (2.0 + 0.375)/2 = 1.1875 → <strong>1.19</strong>; GM for A = √(2.0 × 0.375) = √0.75 = 0.8660 → <strong>0.87</strong>.</li>
+<li><strong>Here is the scandal.</strong> In table (a), AM says A is the best (1.00) and B is 1.58× worse. In table (b), AM says A is 1.19 and B is 1.00 — <strong>A is now worse than B</strong>. Nothing about the machines changed; only the arbitrary choice of reference machine changed. <strong>An AM of normalized times depends on which machine you happened to pick as the baseline, so it cannot be a property of the machines.</strong></li>
+<li><strong>Now check the GM.</strong> Table (a): A 1.00, B 1.15, C 1.41 — order A, B, C. Table (b): A 0.87, B 1.00, C 1.22 — order A, B, C. Identical ranking, and more than that: the <em>ratios</em> survive too. 1.15/1,00 = 1.15 and 1.00/0,87 = 1.15. The geometric mean is <strong>consistent under change of reference</strong>, which is a mathematical property of products, not a coincidence of these numbers.</li>
 <li><strong>Why GM has that property, in one line.</strong> GM(x<sub>i</sub>/r<sub>i</sub>) = GM(x<sub>i</sub>) / GM(r<sub>i</sub>). Changing the reference machine divides every machine's GM by the same constant, so all ratios between machines are untouched. No such identity exists for the arithmetic mean of quotients — which is exactly why it wobbles.</li>
 </ul>
 <p class="dap-an">✅ The exam answer: <strong>use the geometric mean for normalized performance ratios.</strong> The arithmetic mean of normalized values gives a result that depends on the machine chosen as reference, so two honest people using the same data and different baselines can reach opposite conclusions. Table 2.3 is the demonstration, table 2.4 makes it worse.</p>
-<p class="pitfall">⚠️ <strong>Labelling error on the slide:</strong> both sub-tables are captioned <strong>"(a)"</strong> — "(a) Results normalized to Computer A" and then "(a) Results normalized to Computer B". The second is <strong>(b)</strong>. Also note the printed normalized values are rounded to 2 decimals (0,38 for 0,375; 2,67 for 2,6667), so recomputing gives tiny differences in the third digit; that is rounding, not error.</p>`,
+<p class="pitfall">⚠️ <strong>Labelling error on the slide:</strong> both sub-tables are captioned <strong>"(a)"</strong> — "(a) Results normalized to Computer A" and then "(a) Results normalized to Computer B". The second is <strong>(b)</strong>. Also note the printed normalized values are rounded to 2 decimals (0.38 for 0.375; 2.67 for 2.6667), so recomputing gives tiny differences in the third digit; that is rounding, not error.</p>`,
         `<p class="y-chinh">🎯 Cái bẫy kinh điển của cả chương. <em>Vẫn ba máy đó</em>, <em>vẫn những thời gian đó</em>, chuẩn hoá hai lần — một lần theo A, một lần theo B — và <strong>trung bình SỐ HỌC đổi ý về việc máy nào tốt nhất</strong>, còn trung bình hình học thì không.</p>
 <table>
 <tr><th>(a) Chuẩn hoá theo máy A</th><th>A</th><th>B</th><th>C</th></tr>
@@ -880,31 +880,31 @@ Bước 4  MIPS = Ic / (T × 10⁶) = 2 × 10⁶ / (0,0112 × 10⁶) = 178,57
 <p class="pitfall">⚠️ <strong>SLIDE GHI SAI NHÃN:</strong> cả hai bảng con đều đánh <strong>"(a)"</strong> — "(a) Results normalized to Computer A" rồi lại "(a) Results normalized to Computer B". Cái sau phải là <strong>(b)</strong>. Cũng lưu ý các giá trị chuẩn hoá in trên slide đã làm tròn 2 chữ số (0,38 thay cho 0,375; 2,67 thay cho 2,6667), nên tính lại sẽ lệch chút ở chữ số thứ ba; đó là làm tròn, không phải sai.</p>`],
 
       [22, 'Table 2.4 — Another Comparison of Arithmetic and Geometric Means for Normalized Results',
-        `<p class="y-chinh">🎯 The same experiment with one number changed (C's Program 1 is now 0,20 s), and this time the result is worse than "AM is inconsistent": <strong>the geometric mean declares a tie between a machine that takes 2,4 s and one that takes 4,2 s.</strong> Both means fail here, and you must be able to say why.</p>
+        `<p class="y-chinh">🎯 The same experiment with one number changed (C's Program 1 is now 0.20 s), and this time the result is worse than "AM is inconsistent": <strong>the geometric mean declares a tie between a machine that takes 2.4 s and one that takes 4.2 s.</strong> Both means fail here, and you must be able to say why.</p>
 <table>
 <tr><th>(a) Normalized to Computer A</th><th>A</th><th>B</th><th>C</th></tr>
-<tr><td>Program 1</td><td>2,0 (1,0)</td><td>1,0 (0,5)</td><td>0,20 (0,1)</td></tr>
-<tr><td>Program 2</td><td>0,4 (1,0)</td><td>2,0 (5,0)</td><td>4,0 (10,0)</td></tr>
-<tr><td><strong>Total execution time</strong></td><td><strong>2,4</strong></td><td><strong>3,00</strong></td><td><strong>4,2</strong></td></tr>
-<tr><td>AM of normalized times</td><td>1,00</td><td>2,75</td><td>5,05</td></tr>
-<tr><td><strong>GM of normalized times</strong></td><td><strong>1,00</strong></td><td>1,58</td><td><strong>1,00</strong></td></tr>
+<tr><td>Program 1</td><td>2.0 (1.0)</td><td>1.0 (0.5)</td><td>0.20 (0.1)</td></tr>
+<tr><td>Program 2</td><td>0.4 (1.0)</td><td>2.0 (5.0)</td><td>4.0 (10.0)</td></tr>
+<tr><td><strong>Total execution time</strong></td><td><strong>2.4</strong></td><td><strong>3.00</strong></td><td><strong>4.2</strong></td></tr>
+<tr><td>AM of normalized times</td><td>1.00</td><td>2.75</td><td>5.05</td></tr>
+<tr><td><strong>GM of normalized times</strong></td><td><strong>1.00</strong></td><td>1.58</td><td><strong>1.00</strong></td></tr>
 </table>
 <table>
 <tr><th>(b) Normalized to Computer B</th><th>A</th><th>B</th><th>C</th></tr>
-<tr><td>Program 1</td><td>2,0 (2,0)</td><td>1,0 (1,0)</td><td>0,20 (0,2)</td></tr>
-<tr><td>Program 2</td><td>0,4 (0,2)</td><td>2,0 (1,0)</td><td>4,0 (2,0)</td></tr>
-<tr><td><strong>Total execution time</strong></td><td><strong>2,4</strong></td><td><strong>3,0</strong></td><td><strong>4,2</strong></td></tr>
-<tr><td>AM of normalized times</td><td>1,10</td><td>1,00</td><td>1,10</td></tr>
-<tr><td><strong>GM of normalized times</strong></td><td><strong>0,63</strong></td><td>1,00</td><td><strong>0,63</strong></td></tr>
+<tr><td>Program 1</td><td>2.0 (2.0)</td><td>1.0 (1.0)</td><td>0.20 (0.2)</td></tr>
+<tr><td>Program 2</td><td>0.4 (0.2)</td><td>2.0 (1.0)</td><td>4.0 (2.0)</td></tr>
+<tr><td><strong>Total execution time</strong></td><td><strong>2.4</strong></td><td><strong>3.0</strong></td><td><strong>4.2</strong></td></tr>
+<tr><td>AM of normalized times</td><td>1.10</td><td>1.00</td><td>1.10</td></tr>
+<tr><td><strong>GM of normalized times</strong></td><td><strong>0.63</strong></td><td>1.00</td><td><strong>0.63</strong></td></tr>
 </table>
 <ul>
-<li><strong>Verify the two headline cells.</strong> In (a), GM for C = √(0,1 × 10,0) = √1,0 = <strong>1,00</strong>, identical to A's 1,00. In (b), GM for A = √(2,0 × 0,2) = √0,4 = 0,6325 → <strong>0,63</strong> and GM for C = √(0,2 × 2,0) = √0,4 = <strong>0,63</strong> — identical again. The GM calls A and C equal in both tables.</li>
-<li><strong>But they are not equal.</strong> A finishes both programs in <strong>2,4 s</strong>; C needs <strong>4,2 s</strong> — 75% longer. If you have to run both programs, A is decisively the better machine and the geometric mean has said nothing of the kind.</li>
-<li><strong>The AM's new failure is different and still fatal.</strong> In (a) it ranks A (1,00) &lt; B (2,75) &lt; C (5,05); in (b) it ranks B (1,00) &lt; A (1,10) = C (1,10). So in (b) the AM declares <strong>A and C equal</strong> and puts B ahead of both, while total time says A (2,4) &lt; B (3,0) &lt; C (4,2). Wrong in a third distinct way.</li>
+<li><strong>Verify the two headline cells.</strong> In (a), GM for C = √(0.1 × 10.0) = √1.0 = <strong>1.00</strong>, identical to A's 1.00. In (b), GM for A = √(2.0 × 0.2) = √0.4 = 0.6325 → <strong>0.63</strong> and GM for C = √(0.2 × 2.0) = √0.4 = <strong>0.63</strong> — identical again. The GM calls A and C equal in both tables.</li>
+<li><strong>But they are not equal.</strong> A finishes both programs in <strong>2.4 s</strong>; C needs <strong>4.2 s</strong> — 75% longer. If you have to run both programs, A is decisively the better machine and the geometric mean has said nothing of the kind.</li>
+<li><strong>The AM's new failure is different and still fatal.</strong> In (a) it ranks A (1.00) &lt; B (2.75) &lt; C (5.05); in (b) it ranks B (1.00) &lt; A (1.10) = C (1.10). So in (b) the AM declares <strong>A and C equal</strong> and puts B ahead of both, while total time says A (2.4) &lt; B (3.0) &lt; C (4.2). Wrong in a third distinct way.</li>
 <li><strong>The honest summary of slides 20–22.</strong> Three claims, all defensible: (1) AM of <em>times</em> is always safe, because it is proportional to total time. (2) AM of <em>normalized values</em> is unusable, because the answer depends on the reference machine. (3) GM of normalized values is <em>consistent</em> — it gives the same ranking whatever the reference — but consistency is not correctness: it can rank two machines equal when their total times differ by 75%.</li>
 <li><strong>Why GM is still what SPEC uses.</strong> Because for a benchmark suite there is no "total time" that means anything: the suite is a sample of workloads, not a job you run. What you want is a summary that does not change when the committee changes reference machines, and among the three means only GM has that property. Slide 31's flowchart ends in "compute geometric mean of all ratios" for exactly this reason.</li>
 </ul>
-<p class="dap-an">✅ Model exam answer: <strong>the geometric mean is the correct mean for normalized performance ratios because it is independent of the reference machine, and the arithmetic mean is not — Table 2.3 shows the arithmetic mean reversing the ranking of A and B when the baseline changes from A to B. However, Table 2.4 shows that the geometric mean's consistency does not imply it tracks execution time: it scores A and C as equal (1,00 and 1,00) although A finishes in 2,4 s and C in 4,2 s. If total execution time on a known workload is what matters, compare total times directly.</strong></p>
+<p class="dap-an">✅ Model exam answer: <strong>the geometric mean is the correct mean for normalized performance ratios because it is independent of the reference machine, and the arithmetic mean is not — Table 2.3 shows the arithmetic mean reversing the ranking of A and B when the baseline changes from A to B. However, Table 2.4 shows that the geometric mean's consistency does not imply it tracks execution time: it scores A and C as equal (1.00 and 1.00) although A finishes in 2.4 s and C in 4.2 s. If total execution time on a known workload is what matters, compare total times directly.</strong></p>
 <p class="pitfall">⚠️ Same labelling error as slide 21 — both sub-tables are captioned "(a)". And do not memorise "GM is always correct": the whole point of Table 2.4 is that the book itself provides the counter-example, on the very next slide after the one that praises GM.</p>`,
         `<p class="y-chinh">🎯 Vẫn thí nghiệm ấy nhưng đổi một con số (Chương trình 1 của máy C nay còn 0,20 s), và lần này kết quả còn tệ hơn chuyện "AM không nhất quán": <strong>trung bình HÌNH HỌC tuyên bố HOÀ giữa một máy tốn 2,4 s và một máy tốn 4,2 s.</strong> Ở đây CẢ HAI phép trung bình đều hỏng, và bạn phải nói được vì sao.</p>
 <table>
@@ -1049,7 +1049,7 @@ Bước 4  MIPS = Ic / (T × 10⁶) = 2 × 10⁶ / (0,0112 × 10⁶) = 178,57
 <tr><td>557.xz_r</td><td>657.xz_s</td><td>C</td><td>33</td><td>General data compression</td></tr>
 </table>
 <ul>
-<li><strong>The footnote defines the unit:</strong> "Kloc = line count (including comments/whitespace) for source files used in a build ÷ 1000". So 1304 Kloc for GCC means about 1,3 million lines — and 1 Kloc for exchange2 means roughly a thousand.</li>
+<li><strong>The footnote defines the unit:</strong> "Kloc = line count (including comments/whitespace) for source files used in a build ÷ 1000". So 1304 Kloc for GCC means about 1.3 million lines — and 1 Kloc for exchange2 means roughly a thousand.</li>
 <li><strong>The size spread is the first thing to notice.</strong> From <strong>3 Kloc (mcf)</strong> to <strong>1304 Kloc (gcc)</strong> — a factor of 435. A tiny program with a huge working set (mcf does route planning over large graphs) stresses <em>memory</em>; a huge program like gcc stresses the <em>instruction</em> cache and branch prediction. Code size and memory behaviour are independent, and the suite deliberately samples both.</li>
 <li><strong>Three of the ten are AI search.</strong> deepsjeng (alpha-beta, chess), leela (Monte Carlo tree search, Go), exchange2 (recursive Sudoku solving). All three are branch-heavy, pointer-heavy, deeply recursive code with almost no arithmetic regularity — precisely the workload that defeats prefetching and rewards good branch prediction (slide 3).</li>
 <li><strong>Why these programs and not others.</strong> Each one satisfies slide 23's four criteria: portable high-level source, representative of a real domain, easy to time, and widely distributed (every one of these is a well-known open-source program).</li>
@@ -1150,7 +1150,7 @@ Bước 4  MIPS = Ic / (T × 10⁶) = 2 × 10⁶ / (0,0112 × 10⁶) = 178,57
 <tr><td>557.xz_r</td><td>870</td><td>953</td><td>863</td><td>961</td></tr>
 </table>
 <ul>
-<li><strong>Worked check of one row.</strong> The SPEC reference time for 500.perlbench_r is 1592 s. Base rate = (1592 ÷ 1141) × 768 = 1,3953 × 768 = 1071,6.</li>
+<li><strong>Worked check of one row.</strong> The SPEC reference time for 500.perlbench_r is 1592 s. Base rate = (1592 ÷ 1141) × 768 = 1.3953 × 768 = 1071.6.</li>
 </ul>
 <p class="dap-an">✅ Answer: <strong>≈ 1072, and the table prints 1070</strong> — agreement to three significant figures, the difference being SPEC's rounding of published rate scores. That is how you can verify any row for yourself if you know the reference time.</p>
 <ul>
@@ -1159,7 +1159,7 @@ Bước 4  MIPS = Ic / (T × 10⁶) = 2 × 10⁶ / (0,0112 × 10⁶) = 178,57
 <li><strong>The overall score is a geometric mean, not a sum.</strong> Taking the GM of the ten base rates gives <strong>≈ 1177</strong>, and of the ten peak rates <strong>≈ 1224</strong>. Slide 31's flowchart is exactly this procedure. Note you must <em>not</em> use the arithmetic mean here — these are normalized ratios, which is the lesson of slides 21 and 22.</li>
 <li><strong>Why 768 copies.</strong> The machine under test is a large multiprocessor server; the rate metric exists to let it use every core. The copy count is chosen by the tester and must be disclosed, which is why it appears in the table caption — a rate score without its copy count is meaningless.</li>
 </ul>
-<p class="pitfall">⚠️ Never compare a rate score with a speed score. Slide 29 reports the same machine with speed ratios between 2,86 and 8,93, while this table shows rates in the hundreds and thousands. They are different metrics on different scales answering different questions; putting them in one sentence is a guaranteed lost mark.</p>`,
+<p class="pitfall">⚠️ Never compare a rate score with a speed score. Slide 29 reports the same machine with speed ratios between 2.86 and 8.93, while this table shows rates in the hundreds and thousands. They are different metrics on different scales answering different questions; putting them in one sentence is a guaranteed lost mark.</p>`,
         `<p class="y-chinh">🎯 Một kết quả công bố THẬT, và phần đầu bảng nói gần như tất cả: <strong>rate</strong> nghĩa là thông lượng, và <strong>768 bản sao</strong> của mỗi benchmark được chạy đồng thời. Cột "Rate" không phải thời gian — nó là ĐIỂM, và bạn nên biết điểm ấy dựng ra sao.</p>
 <pre>Điểm rate = ( thời gian máy tham chiếu / thời gian chạy đo được ) × số bản sao</pre>
 <table>
@@ -1192,26 +1192,26 @@ Bước 4  MIPS = Ic / (T × 10⁶) = 2 × 10⁶ / (0,0112 × 10⁶) = 178,57
 <pre>Speed ratio = reference machine time / measured time</pre>
 <table>
 <tr><th>Benchmark</th><th>Base seconds</th><th>Base ratio</th><th>Peak seconds</th><th>Peak ratio</th><th>Reference time (slide 32)</th><th>Check: ref ÷ base sec</th></tr>
-<tr><td>600.perlbench_s</td><td>358</td><td>4,96</td><td>295</td><td>6,01</td><td>1774</td><td>4,96 ✓</td></tr>
-<tr><td>602.gcc_s</td><td>546</td><td>7,29</td><td>535</td><td>7,45</td><td>3981</td><td>7,29 ✓</td></tr>
-<tr><td>605.mcf_s</td><td>866</td><td>5,45</td><td>700</td><td>6,75</td><td>4721</td><td>5,45 ✓</td></tr>
-<tr><td>620.omnetpp_s</td><td>276</td><td>5,90</td><td>247</td><td>6,61</td><td>1630</td><td>5,91 ✓</td></tr>
-<tr><td>623.xalancbmk_s</td><td>188</td><td>7,52</td><td>179</td><td>7,91</td><td>1417</td><td>7,54 ✓</td></tr>
-<tr><td>625.x264_s</td><td>283</td><td>6,23</td><td>271</td><td>6,51</td><td>1764</td><td>6,23 ✓</td></tr>
-<tr><td>631.deepsjeng_s</td><td>407</td><td>3,52</td><td>343</td><td>4,18</td><td>1432</td><td>3,52 ✓</td></tr>
-<tr><td>641.leela_s</td><td>469</td><td>3,63</td><td>439</td><td>3,88</td><td>1706</td><td>3,64 ✓</td></tr>
-<tr><td>648.exchange2_s</td><td>329</td><td>8,93</td><td>299</td><td>9,82</td><td>2939</td><td>8,93 ✓</td></tr>
-<tr><td>657.xz_s</td><td>2164</td><td>2,86</td><td>2119</td><td>2,92</td><td>6182</td><td>2,86 ✓</td></tr>
+<tr><td>600.perlbench_s</td><td>358</td><td>4.96</td><td>295</td><td>6.01</td><td>1774</td><td>4.96 ✓</td></tr>
+<tr><td>602.gcc_s</td><td>546</td><td>7.29</td><td>535</td><td>7.45</td><td>3981</td><td>7.29 ✓</td></tr>
+<tr><td>605.mcf_s</td><td>866</td><td>5.45</td><td>700</td><td>6.75</td><td>4721</td><td>5.45 ✓</td></tr>
+<tr><td>620.omnetpp_s</td><td>276</td><td>5.90</td><td>247</td><td>6.61</td><td>1630</td><td>5.91 ✓</td></tr>
+<tr><td>623.xalancbmk_s</td><td>188</td><td>7.52</td><td>179</td><td>7.91</td><td>1417</td><td>7.54 ✓</td></tr>
+<tr><td>625.x264_s</td><td>283</td><td>6.23</td><td>271</td><td>6.51</td><td>1764</td><td>6.23 ✓</td></tr>
+<tr><td>631.deepsjeng_s</td><td>407</td><td>3.52</td><td>343</td><td>4.18</td><td>1432</td><td>3.52 ✓</td></tr>
+<tr><td>641.leela_s</td><td>469</td><td>3.63</td><td>439</td><td>3.88</td><td>1706</td><td>3.64 ✓</td></tr>
+<tr><td>648.exchange2_s</td><td>329</td><td>8.93</td><td>299</td><td>9.82</td><td>2939</td><td>8.93 ✓</td></tr>
+<tr><td>657.xz_s</td><td>2164</td><td>2.86</td><td>2119</td><td>2.92</td><td>6182</td><td>2.86 ✓</td></tr>
 </table>
 <ul>
-<li><strong>The last two columns are a genuine cross-check, not decoration.</strong> Table 2.7 on slide 32 lists the <em>reference machine</em> times for exactly these ten benchmarks. Dividing each by the base seconds here reproduces all ten published ratios, with the largest disagreement being 7,54 against 7,52 — pure rounding. Two slides, drawn from two different tables in the book, agree numerically. That is what a verified reading looks like.</li>
-<li><strong>Worked example.</strong> 605.mcf_s: reference 4721 s, measured 866 s. Ratio = 4721 ÷ 866 = 5,4515.</li>
+<li><strong>The last two columns are a genuine cross-check, not decoration.</strong> Table 2.7 on slide 32 lists the <em>reference machine</em> times for exactly these ten benchmarks. Dividing each by the base seconds here reproduces all ten published ratios, with the largest disagreement being 7.54 against 7.52 — pure rounding. Two slides, drawn from two different tables in the book, agree numerically. That is what a verified reading looks like.</li>
+<li><strong>Worked example.</strong> 605.mcf_s: reference 4721 s, measured 866 s. Ratio = 4721 ÷ 866 = 5.4515.</li>
 </ul>
-<p class="dap-an">✅ Answer: <strong>5,45 — exactly the published figure.</strong> Peak: 4721 ÷ 700 = 6,744 → 6,75 ✓ as printed. Two rows verified by hand; the other eight were checked the same way.</p>
+<p class="dap-an">✅ Answer: <strong>5.45 — exactly the published figure.</strong> Peak: 4721 ÷ 700 = 6,744 → 6.75 ✓ as printed. Two rows verified by hand; the other eight were checked the same way.</p>
 <ul>
-<li><strong>Now compare the two metrics on the same machine.</strong> Rate scores (slide 28) run 606 to 2420; speed ratios here run 2,86 to 8,93. The machine that looks enormously powerful on throughput is <strong>under 9× the reference machine</strong> on single-task latency — because a speed run cannot use 768 independent copies to fill 384 threads; it has to find parallelism <em>inside one program</em>, which Amdahl's law (slide 11) limits severely. Slides 28 and 29 are Amdahl's law measured on a real server.</li>
-<li><strong>The overall score, computed.</strong> GM of the ten base ratios = <strong>≈ 5,31</strong>; GM of the ten peak ratios = <strong>≈ 5,86</strong>. These are the SPECspeed 2017_int_base and _peak figures for this machine. Note the arithmetic mean of the base ratios would be 5,63 — higher, and not the number SPEC reports.</li>
-<li><strong>657.xz_s is the outlier worth discussing.</strong> 2164 s and a ratio of only 2,86 — it is far the slowest and scales worst. Its low ratio drags the geometric mean down noticeably, which is exactly the outlier sensitivity shown in Figure 2.6 row (g). Publishing per-benchmark numbers alongside the summary lets a reader see this; publishing only the summary would hide it.</li>
+<li><strong>Now compare the two metrics on the same machine.</strong> Rate scores (slide 28) run 606 to 2420; speed ratios here run 2.86 to 8.93. The machine that looks enormously powerful on throughput is <strong>under 9× the reference machine</strong> on single-task latency — because a speed run cannot use 768 independent copies to fill 384 threads; it has to find parallelism <em>inside one program</em>, which Amdahl's law (slide 11) limits severely. Slides 28 and 29 are Amdahl's law measured on a real server.</li>
+<li><strong>The overall score, computed.</strong> GM of the ten base ratios = <strong>≈ 5.31</strong>; GM of the ten peak ratios = <strong>≈ 5.86</strong>. These are the SPECspeed 2017_int_base and _peak figures for this machine. Note the arithmetic mean of the base ratios would be 5.63 — higher, and not the number SPEC reports.</li>
+<li><strong>657.xz_s is the outlier worth discussing.</strong> 2164 s and a ratio of only 2.86 — it is far the slowest and scales worst. Its low ratio drags the geometric mean down noticeably, which is exactly the outlier sensitivity shown in Figure 2.6 row (g). Publishing per-benchmark numbers alongside the summary lets a reader see this; publishing only the summary would hide it.</li>
 </ul>
 <p class="pitfall">⚠️ Read the direction of the ratio correctly: it is <strong>reference ÷ measured</strong>, so a <em>bigger</em> ratio means <em>faster</em>. It is the mirror image of the seconds column. Getting this backwards inverts every conclusion you draw from the table.</p>`,
         `<p class="y-chinh">🎯 Vẫn cỗ máy đó, nhưng là thước đo <strong>speed</strong>, 384 luồng chạy MỘT bản mỗi chương trình. Ở đây điểm số là một <strong>TỈ SỐ</strong> thuần tuý so với máy tham chiếu — và bảng này ĐỐI CHIẾU CHÉO được với slide 32, nơi cho biết chính những thời gian tham chiếu ấy.</p>
@@ -1297,9 +1297,9 @@ Bước 4  MIPS = Ic / (T × 10⁶) = 2 × 10⁶ / (0,0112 × 10⁶) = 178,57
 <li><strong>Step 4 is the direction to memorise:</strong> <code>T<sub>ref</sub> ÷ T<sub>SUT</sub></code>. Reference on top. So a fast system under test gives a small T<sub>SUT</sub> and therefore a <em>large</em> ratio. This is the same convention as slide 29's ratio column, and checking the direction takes two seconds and saves whole questions.</li>
 <li><strong>Step 6 is where slides 17–22 pay off.</strong> The last box says "geometric mean", and you now know exactly why: the values being averaged are <strong>normalized ratios</strong>, and only the GM gives a summary whose ranking does not depend on which machine SPEC chose as the reference (slide 21). The arithmetic mean would make SPEC's answer an artefact of its own baseline.</li>
 <li><strong>What the flowchart omits.</strong> It does not show compilation — yet base versus peak (slide 30) is decided there, before the first box. It also does not show the <em>rate</em> variant, where step 2 runs many copies simultaneously and step 4 multiplies by the copy count (slide 28).</li>
-<li><strong>Worked micro-example of the whole flow.</strong> A suite of three benchmarks. Reference times 100, 200, 400 s; the system under test takes 50, 50, 200 s. Ratios: 100/50 = 2, 200/50 = 4, 400/200 = 2. Geometric mean = cube root of (2 × 4 × 2) = cube root of 16 = 2,52.</li>
+<li><strong>Worked micro-example of the whole flow.</strong> A suite of three benchmarks. Reference times 100, 200, 400 s; the system under test takes 50, 50, 200 s. Ratios: 100/50 = 2, 200/50 = 4, 400/200 = 2. Geometric mean = cube root of (2 × 4 × 2) = cube root of 16 = 2.52.</li>
 </ul>
-<p class="dap-an">✅ Answer: <strong>the suite score is 2,52</strong> — the machine is about 2,5× the reference. The arithmetic mean of the same ratios would be (2 + 4 + 2)/3 = 2,67, a different and reference-dependent number; SPEC reports 2,52.</p>
+<p class="dap-an">✅ Answer: <strong>the suite score is 2.52</strong> — the machine is about 2.5× the reference. The arithmetic mean of the same ratios would be (2 + 4 + 2)/3 = 2.67, a different and reference-dependent number; SPEC reports 2.52.</p>
 <p class="pitfall">⚠️ Do not write the ratio upside down. <code>T<sub>SUT</sub>/T<sub>ref</sub></code> would make a <em>lower</em> number mean a faster machine, which is the opposite of every published SPEC score. The flowchart puts T<sub>ref</sub> in the numerator — copy it exactly.</p>`,
         `<p class="y-chinh">🎯 Toàn bộ quy trình SPEC gói trong sáu ô. Để ý nó làm gì và KHÔNG làm gì: chạy mỗi chương trình <strong>ba lần và lấy TRUNG VỊ</strong>, đổi mỗi kết quả thành <strong>TỈ SỐ so với máy tham chiếu</strong>, rồi kết thúc bằng <strong>TRUNG BÌNH HÌNH HỌC</strong> — không bao giờ dùng trung bình số học.</p>
 <table>
@@ -1337,15 +1337,15 @@ Bước 4  MIPS = Ic / (T × 10⁶) = 2 × 10⁶ / (0,0112 × 10⁶) = 178,57
 <tr><td>657.xz_s</td><td>6182</td><td>6730</td><td>1090</td><td>1140</td><td>6738 ✓</td></tr>
 </table>
 <ul>
-<li><strong>The last column is a verification, done by hand.</strong> Energy = power × time, so kJ should equal seconds × average watts ÷ 1000. Every row agrees to within 1% (the largest gap is exchange2: computed 3174 against a published 3200, 0,8%), which is what rounding of both the power and the energy figures produces. The table is internally consistent.</li>
+<li><strong>The last column is a verification, done by hand.</strong> Energy = power × time, so kJ should equal seconds × average watts ÷ 1000. Every row agrees to within 1% (the largest gap is exchange2: computed 3174 against a published 3200, 0.8%), which is what rounding of both the power and the energy figures produces. The table is internally consistent.</li>
 <li><strong>Worked example.</strong> 657.xz_s: 6182 s at 1090 W. Energy = 6182 × 1090 = 6 738 380 J = 6738 kJ.</li>
 </ul>
-<p class="dap-an">✅ Answer: <strong>≈ 6738 kJ, and the table prints 6730 kJ</strong> — agreement to three significant figures. Note the size of the number: 6,7 megajoules is about 1,9 kWh for one benchmark run.</p>
+<p class="dap-an">✅ Answer: <strong>≈ 6738 kJ, and the table prints 6730 kJ</strong> — agreement to three significant figures. Note the size of the number: 6.7 megajoules is about 1.9 kWh for one benchmark run.</p>
 <ul>
 <li><strong>The most informative column is Average Power, because it barely moves.</strong> Every benchmark draws 1080–1090 W on average, with maxima of 1090–1140 W. On this machine the workload hardly changes the power draw at all — the static power of a large server (memory, interconnect, fans, idle cores) dominates the dynamic power of whatever the CPU is computing. That is why <em>finishing sooner</em>, not <em>drawing less</em>, is the practical route to saving energy: "race to idle".</li>
-<li><strong>Which is why energy tracks time so closely.</strong> Because power is nearly constant, the energy column is essentially the seconds column times a constant. xz_s takes 3,5× longer than xalancbmk_s and uses 4,4× the energy; the ordering is identical.</li>
+<li><strong>Which is why energy tracks time so closely.</strong> Because power is nearly constant, the energy column is essentially the seconds column times a constant. xz_s takes 3.5× longer than xalancbmk_s and uses 4.4× the energy; the ordering is identical.</li>
 <li><strong>Why SPEC measures energy at all.</strong> Slide 7 made power the wall that ended the clock race; for data centres electricity is a dominant running cost, and cooling is a design constraint. Performance per watt is now as quoted a figure as performance. SPEC therefore publishes an energy metric alongside the speed metric.</li>
-<li><strong>The cross-slide payoff.</strong> This table's Seconds column is the reference time in <code>Ratio = T<sub>ref</sub> / T<sub>SUT</sub></code>, so slide 29's 600.perlbench_s ratio of 4,96 is precisely 1774 ÷ 358. Two tables, one arithmetic relation — and checking it is how you know you have understood both slides rather than merely read them.</li>
+<li><strong>The cross-slide payoff.</strong> This table's Seconds column is the reference time in <code>Ratio = T<sub>ref</sub> / T<sub>SUT</sub></code>, so slide 29's 600.perlbench_s ratio of 4.96 is precisely 1774 ÷ 358. Two tables, one arithmetic relation — and checking it is how you know you have understood both slides rather than merely read them.</li>
 </ul>
 <p class="pitfall">⚠️ Note the caption: this is the <strong>reference machine, 1 thread</strong>. Do not compare these seconds with slide 29's seconds as if they were rival machines — slide 29 <em>is</em> the comparison, expressed as ratios. And do not confuse average with maximum power: energy is computed from the <strong>average</strong>.</p>`,
         `<p class="y-chinh">🎯 Chính MÁY THAM CHIẾU, được đem đo — và đo cả <strong>NĂNG LƯỢNG</strong>, không chỉ thời gian. Mười con số ở cột Seconds đây đúng là các giá trị <code>T<sub>ref</sub></code> dùng để tạo ra mọi tỉ số ở slide 29.</p>
@@ -1401,45 +1401,45 @@ Bước 4  MIPS = Ic / (T × 10⁶) = 2 × 10⁶ / (0,0112 × 10⁶) = 178,57
 8  L = λ × W                                    Little</pre>
 <p class="nhan">📝 EIGHT PRACTICE PROBLEMS — worked solutions follow each one.</p>
 <ul>
-<li><strong>Problem 1 (CPI and execution time).</strong> A 2,0 GHz processor runs a program of 1,5 × 10<sup>9</sup> instructions with the mix: 45% at CPI 1, 25% at CPI 2, 20% at CPI 3, 10% at CPI 10. Find CPI, execution time and MIPS.<br>
-<em>Solution.</em> CPI = 0,45×1 + 0,25×2 + 0,20×3 + 0,10×10 = 0,45 + 0,50 + 0,60 + 1,00 = <strong>2,55</strong>. τ = 1/(2,0 × 10<sup>9</sup>) = 0,5 ns. T = 1,5 × 10<sup>9</sup> × 2,55 × 0,5 × 10<sup>−9</sup> = <strong>1,9125 s</strong>. MIPS = f/(CPI × 10<sup>6</sup>) = 2,0 × 10<sup>9</sup>/(2,55 × 10<sup>6</sup>) = <strong>784,3</strong>.</li>
+<li><strong>Problem 1 (CPI and execution time).</strong> A 2.0 GHz processor runs a program of 1.5 × 10<sup>9</sup> instructions with the mix: 45% at CPI 1, 25% at CPI 2, 20% at CPI 3, 10% at CPI 10. Find CPI, execution time and MIPS.<br>
+<em>Solution.</em> CPI = 0.45×1 + 0.25×2 + 0.20×3 + 0.10×10 = 0.45 + 0.50 + 0.60 + 1.00 = <strong>2.55</strong>. τ = 1/(2.0 × 10<sup>9</sup>) = 0.5 ns. T = 1.5 × 10<sup>9</sup> × 2.55 × 0.5 × 10<sup>−9</sup> = <strong>1.9125 s</strong>. MIPS = f/(CPI × 10<sup>6</sup>) = 2.0 × 10<sup>9</sup>/(2.55 × 10<sup>6</sup>) = <strong>784.3</strong>.</li>
 </ul>
-<p class="dap-an">✅ CPI = 2,55 · T ≈ 1,91 s · MIPS ≈ 784. Notice the 10% of instructions at CPI 10 contribute 1,00 of 2,55 — 39% of all cycles.</p>
+<p class="dap-an">✅ CPI = 2.55 · T ≈ 1.91 s · MIPS ≈ 784. Notice the 10% of instructions at CPI 10 contribute 1.00 of 2.55 — 39% of all cycles.</p>
 <ul>
-<li><strong>Problem 2 (why MIPS misleads).</strong> Machine X executes a program in 5 × 10<sup>9</sup> instructions and 2,5 s. Machine Y, a different architecture, executes the same program in 2 × 10<sup>9</sup> instructions and 2,0 s. Which has the higher MIPS, and which is the better machine?<br>
-<em>Solution.</em> MIPS(X) = 5 × 10<sup>9</sup>/(2,5 × 10<sup>6</sup>) = 2000. MIPS(Y) = 2 × 10<sup>9</sup>/(2,0 × 10<sup>6</sup>) = 1000.</li>
+<li><strong>Problem 2 (why MIPS misleads).</strong> Machine X executes a program in 5 × 10<sup>9</sup> instructions and 2.5 s. Machine Y, a different architecture, executes the same program in 2 × 10<sup>9</sup> instructions and 2.0 s. Which has the higher MIPS, and which is the better machine?<br>
+<em>Solution.</em> MIPS(X) = 5 × 10<sup>9</sup>/(2.5 × 10<sup>6</sup>) = 2000. MIPS(Y) = 2 × 10<sup>9</sup>/(2.0 × 10<sup>6</sup>) = 1000.</li>
 </ul>
-<p class="dap-an">✅ X has twice the MIPS, Y is the better machine (2,0 s against 2,5 s). MIPS counts instructions, not work; across different instruction sets only execution time is valid.</p>
+<p class="dap-an">✅ X has twice the MIPS, Y is the better machine (2.0 s against 2.5 s). MIPS counts instructions, not work; across different instruction sets only execution time is valid.</p>
 <ul>
 <li><strong>Problem 3 (Amdahl, forward).</strong> 40% of a program's runtime is strictly sequential. What is the speedup on 4 processors, and what is the maximum possible speedup?<br>
-<em>Solution.</em> f = 1 − 0,40 = 0,60. Speedup(4) = 1/((1 − 0,6) + 0,6/4) = 1/(0,4 + 0,15) = 1/0,55 = 1,8182. Ceiling = 1/(1 − 0,6) = 2,5.</li>
+<em>Solution.</em> f = 1 − 0.40 = 0.60. Speedup(4) = 1/((1 − 0.6) + 0.6/4) = 1/(0.4 + 0.15) = 1/0,55 = 1.8182. Ceiling = 1/(1 − 0.6) = 2.5.</li>
 </ul>
-<p class="dap-an">✅ ≈ 1,82× on four processors; ceiling 2,5×. Even infinite hardware cannot reach 2,5, and four processors already deliver 73% of that.</p>
+<p class="dap-an">✅ ≈ 1.82× on four processors; ceiling 2.5×. Even infinite hardware cannot reach 2.5, and four processors already deliver 73% of that.</p>
 <ul>
 <li><strong>Problem 4 (Amdahl, reverse).</strong> You have 32 processors and need an 8× speedup. What fraction of the program must be parallelized?<br>
-<em>Solution.</em> f = (1 − 1/S)/(1 − 1/k) = (1 − 1/8)/(1 − 1/32) = 0,875/0,96875 = 0,9032. Check: 1/((1 − 0,9032) + 0,9032/32) = 1/(0,0968 + 0,0282) = 1/0,1250 = 8,00 ✓</li>
+<em>Solution.</em> f = (1 − 1/S)/(1 − 1/k) = (1 − 1/8)/(1 − 1/32) = 0.875/0,96875 = 0.9032. Check: 1/((1 − 0.9032) + 0.9032/32) = 1/(0.0968 + 0.0282) = 1/0,1250 = 8.00 ✓</li>
 </ul>
-<p class="dap-an">✅ f ≈ 0,903 — just over 90% of the runtime must be parallel to get 8× out of 32 processors.</p>
+<p class="dap-an">✅ f ≈ 0.903 — just over 90% of the runtime must be parallel to get 8× out of 32 processors.</p>
 <ul>
 <li><strong>Problem 5 (generalized Amdahl on a component).</strong> A program spends 40% of its time waiting for main memory. A new cache makes memory access 4× faster. What is the overall speedup?<br>
-<em>Solution.</em> Treat f = 0,40 as the improved fraction and k = 4 as its speedup. Speedup = 1/((1 − 0,4) + 0,4/4) = 1/(0,6 + 0,1) = 1/0,7 = 1,4286.</li>
+<em>Solution.</em> Treat f = 0.40 as the improved fraction and k = 4 as its speedup. Speedup = 1/((1 − 0.4) + 0.4/4) = 1/(0.6 + 0.1) = 1/0,7 = 1.4286.</li>
 </ul>
-<p class="dap-an">✅ ≈ 1,43×, i.e. a 30% cut in runtime. A 4× faster memory bought only 1,43× overall — the generalized form of Amdahl's law, and the reason performance work always starts with a profile.</p>
+<p class="dap-an">✅ ≈ 1.43×, i.e. a 30% cut in runtime. A 4× faster memory bought only 1.43× overall — the generalized form of Amdahl's law, and the reason performance work always starts with a profile.</p>
 <ul>
 <li><strong>Problem 6 (harmonic mean of rates).</strong> A program runs three equal-sized phases at 30, 60 and 120 MFLOPS. What is the overall rate? What would the arithmetic mean have claimed?<br>
-<em>Solution.</em> HM = 3/(1/30 + 1/60 + 1/120) = 3/(0,03333 + 0,01667 + 0,00833) = 3/0,058333 = 51,4286. AM = (30 + 60 + 120)/3 = 70.</li>
+<em>Solution.</em> HM = 3/(1/30 + 1/60 + 1/120) = 3/(0.03333 + 0.01667 + 0.00833) = 3/0,058333 = 51.4286. AM = (30 + 60 + 120)/3 = 70.</li>
 </ul>
-<p class="dap-an">✅ The true rate is 51,43 MFLOPS (harmonic mean). The arithmetic mean's 70 MFLOPS is 36% too high — the slow phase dominates the running time, and only HM accounts for that.</p>
+<p class="dap-an">✅ The true rate is 51.43 MFLOPS (harmonic mean). The arithmetic mean's 70 MFLOPS is 36% too high — the slow phase dominates the running time, and only HM accounts for that.</p>
 <ul>
 <li><strong>Problem 7 (the AM-of-ratios trap).</strong> Two machines run two benchmarks. P takes 100 s and 10 s; Q takes 50 s and 40 s. Normalize to P, then to Q, and compute the AM and GM of the normalized times each way. Which machine is better?<br>
-<em>Solution.</em> Normalized to P: P = (1,0 · 1,0) → AM 1,00, GM 1,00; Q = (50/100 · 40/10) = (0,5 · 4,0) → AM (0,5+4,0)/2 = 2,25, GM √2,0 = 1,414. Normalized to Q: P = (100/50 · 10/40) = (2,0 · 0,25) → AM 1,125, GM √0,5 = 0,707; Q → AM 1,00, GM 1,00.</li>
+<em>Solution.</em> Normalized to P: P = (1.0 · 1.0) → AM 1.00, GM 1.00; Q = (50/100 · 40/10) = (0.5 · 4.0) → AM (0.5+4.0)/2 = 2.25, GM √2.0 = 1,414. Normalized to Q: P = (100/50 · 10/40) = (2.0 · 0.25) → AM 1,125, GM √0.5 = 0.707; Q → AM 1.00, GM 1.00.</li>
 </ul>
-<p class="dap-an">✅ The AM says <strong>P is better when normalized to P (1,00 vs 2,25) but Q is better when normalized to Q (1,00 vs 1,125)</strong> — the ranking flips with the baseline, exactly as in Table 2.3. The GM ranks P better both times (1,00 &lt; 1,414 and 0,707 &lt; 1,00) — consistent. But total time says Q (90 s) beats P (110 s). Complete answer: <strong>the AM of normalized values is unusable because it depends on the baseline; the GM is consistent but does not track total time; if you will actually run both benchmarks, compare total times and choose Q.</strong></p>
+<p class="dap-an">✅ The AM says <strong>P is better when normalized to P (1.00 vs 2.25) but Q is better when normalized to Q (1.00 vs 1,125)</strong> — the ranking flips with the baseline, exactly as in Table 2.3. The GM ranks P better both times (1.00 &lt; 1,414 and 0.707 &lt; 1.00) — consistent. But total time says Q (90 s) beats P (110 s). Complete answer: <strong>the AM of normalized values is unusable because it depends on the baseline; the GM is consistent but does not track total time; if you will actually run both benchmarks, compare total times and choose Q.</strong></p>
 <ul>
 <li><strong>Problem 8 (Little's law).</strong> A storage server sustains 250 I/O operations per second and each operation spends an average of 12 ms in the server. How many operations are in the server on average? If the concurrency limit is 8 operations, what is the maximum throughput at that same 12 ms latency?<br>
-<em>Solution.</em> L = λW = 250 × 0,012 = 3,0. With L capped at 8: λ = L/W = 8/0,012 = 666,67 per second.</li>
+<em>Solution.</em> L = λW = 250 × 0.012 = 3.0. With L capped at 8: λ = L/W = 8/0,012 = 666.67 per second.</li>
 </ul>
-<p class="dap-an">✅ L = 3,0 operations on average; the 8-deep limit allows up to ≈ 667 operations per second at 12 ms. Always convert milliseconds to seconds before multiplying — that single step is where most marks are lost.</p>
+<p class="dap-an">✅ L = 3.0 operations on average; the 8-deep limit allows up to ≈ 667 operations per second at 12 ms. Always convert milliseconds to seconds before multiplying — that single step is where most marks are lost.</p>
 <p class="meo">💡 Final revision plan: write the eight formulas from memory, then redo problems 3, 4, 6 and 7 without looking. Those four cover Amdahl forward, Amdahl reverse, the wrong-mean trap for rates, and the baseline trap for ratios — the four places this chapter is actually examined.</p>`,
         `<p class="y-chinh">🎯 Mục lục của chính chương, rồi tám công thức cộng tám bài luyện dạng đề thi biến nó thành điểm số. Mọi thứ bên dưới đều đã được tính lại và kiểm chứng.</p>
 <table>

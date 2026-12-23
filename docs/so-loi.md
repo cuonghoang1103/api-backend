@@ -4561,3 +4561,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** đảo lại 8.999 chuỗi, so từng chuỗi với bản cũ. `scripts/quiz-song-ngu.test.mjs` (trong `npm test`) chặn đảo vế, số kiểu Việt ở vế tiếng Anh và mã HTML trong quiz. Đổi luôn số ở 101 câu của 16 đề tự soạn.
 - **Ảnh hưởng:** đảo tên làm 12 môn (DMD301, EAI201…) có chương cũ trùng tên chương tự soạn, `scripts/lib/academy-muc0-flm.mjs` lọc trùng theo tên nên bỏ mất cả chương; nay lọc theo tên và bài chung. Danh sách chương sau ghép giống hệt trước.
 - **Bài học:** đổi một chuỗi hiển thị thì tìm xem có mã nào dùng nó làm khoá không; so cấu trúc sau bước ghép, không chỉ so chuỗi.
+
+## 23/12/2026 — Thân bài tiếng Anh viết số kiểu Việt: "97,8%", "7.677 pages" (SOENTHAN2312)
+- **Triệu chứng:** bản tiếng Anh của 19 khoá ghi 0,95 và 3.550, người đọc tiếng Anh hiểu sai cỡ số; cùng bài lại có số viết đúng kiểu Anh.
+- **Nguyên nhân:** vế EN dịch chữ nhưng chép số nguyên từ vế VI; ba bài lab PostgreSQL còn dựng số bằng `vn()` rồi dùng chung cho cả hai vế.
+- **Cách sửa:** đổi 2.559 chỗ trong chữ thường của khối `ml-en`; lab PostgreSQL có thêm `soEn()`. Không đụng mã, output, IP, phiên bản, toạ độ. `scripts/quiz-song-ngu.test.mjs` nay soi cả thân bài.
+- **Ảnh hưởng:** vế VI giữ nguyên từng ký tự (so lại 2.154 mô-đun với bản gốc). Lên web phải seed lại 19 khoá.
+- **Bài học:** "0,95" đổi được bằng máy, còn "1.349 ms" thì phải xem output của bài mới biết là 1,349 hay 1349.

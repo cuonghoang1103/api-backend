@@ -1007,6 +1007,7 @@ Time: 1.684 ms`,
 /* Số lấy từ output thật (đổi mỗi lần chạy) — KHÔNG gõ tay thời gian. */
 const lay = (k, re) => { const m = O[k].match(re); if (!m) throw new Error(`lab-7: không thấy ${re} trong O.${k}`); return m[1]; };
 const vn = (x, le = 0) => { const [a, b] = Number(x).toFixed(le).split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (b ? ',' + b : ''); };
+const soEn = (s) => String(s).replace(/[.,]/g, (c) => (c === '.' ? ',' : '.')); // số đã viết kiểu Việt bằng vn() ⇒ kiểu Anh, dùng ở vế EN
 const ms = (k, le = 1) => vn(lay(k, /Execution Time: ([\d.]+) ms/), le);
 const tg = (k, le = 1) => vn(Number(lay(k, /Time: ([\d.]+) ms/)) / 1000, le);   // \timing ⇒ giây
 const trang = (k) => { const l = O[k].split('\n').find((x) => /^\s+Buffers:/.test(x)); return vn(Number((l.match(/hit=(\d+)/) || [0, 0])[1]) + Number((l.match(/read=(\d+)/) || [0, 0])[1])); };
@@ -1547,32 +1548,32 @@ const EN = `
 <div class="ml-en">
 <span class="eyebrow">Lab 7 · CT Shop · after Chapter 13</span>
 <h2>A catalogue that filters, a search box that forgives</h2>
-<p class="lead">Lab 6 made checkout correct when many people buy at once. This lab works on the other half of a shop: <em>finding</em> things. The supplier has sent the technical specs of every product as JSON, the marketplace is about to open with 60.000 seller listings, and customers type “but bi thien long” without accents, in capitals, with typos. You will import and clean the specs into <code>product.attrs</code>, build filter panels that stay fast, give accounting a flat table, and write the one function the app calls when someone presses Enter in the search box.</p>
+<p class="lead">Lab 6 made checkout correct when many people buy at once. This lab works on the other half of a shop: <em>finding</em> things. The supplier has sent the technical specs of every product as JSON, the marketplace is about to open with 60,000 seller listings, and customers type “but bi thien long” without accents, in capitals, with typos. You will import and clean the specs into <code>product.attrs</code>, build filter panels that stay fast, give accounting a flat table, and write the one function the app calls when someone presses Enter in the search box.</p>
 
 <h3>1 · The brief</h3>
 <p>The ticket from the CT Shop team:</p>
 <ul>
 <li>The supplier’s <strong>spec sheet</strong> arrived as 48 JSON documents (table <code>spec_feed</code>). Import it into <code>product.attrs</code> — and make sure a bad document can never get in again.</li>
 <li>Each category page needs a <strong>filter panel</strong>: ink and tip size for pens, pages for notebooks, “allowed in the exam room” for calculators…</li>
-<li>Next week the <strong>marketplace</strong> opens: 60.000 listings from ten sellers. The filters must stay fast.</li>
+<li>Next week the <strong>marketplace</strong> opens: 60,000 listings from ten sellers. The filters must stay fast.</li>
 <li><strong>Accounting</strong> wants the attributes as a plain table (a CSV they can open), one row per tag.</li>
 <li>The <strong>search box</strong>: “but bi thien long” must find “Bút bi Thiên Long”, “giao trinh” must find every textbook, and “casoi fx 580” (a typo) must still find the Casio FX-580VN X. One function, ranked results.</li>
 </ul>
 <p>Tools: Chapter 13 — <code>jsonb</code> and its operators, <code>jsonb_set</code>, <code>JSON_TABLE</code> (13.1), GIN and <code>jsonb_path_ops</code>, expression B-trees (13.2), <code>tsvector</code>/<code>tsquery</code>, weights, ranking, <code>unaccent</code> (13.3), <code>pg_trgm</code> and GiST KNN (13.4) — plus the functions, triggers and views of Chapter 12. Small new pieces are explained where they appear: <code>IS JSON OBJECT</code>, <code>jsonb_strip_nulls</code>, <code>jsonb_set_lax</code>, <code>NESTED PATH</code>, <code>ERROR ON ERROR</code>, <code>ts_debug</code>, <code>CREATE FUNCTION … SET</code>, <code>\\copy … TO</code> and the word-distance operator <code>&lt;&lt;-&gt;</code>.</p>
-<p>Chapter 13 ran its examples on a copy of the 48 products. Here everything happens on CT Shop’s own table — with its constraints, its category tree, 60.000 marketplace rows and an app (Prisma) on top — and the data is dirty, as real data is.</p>
+<p>Chapter 13 ran its examples on a copy of the 48 products. Here everything happens on CT Shop’s own table — with its constraints, its category tree, 60,000 marketplace rows and an app (Prisma) on top — and the data is dirty, as real data is.</p>
 
 <h3>2 · Requirements and pass criteria</h3>
 <ol>
 <li><strong>J1</strong> — survey the feed before importing: keys, JSON types, unknown sku, product without specs, the facets of each category.</li>
 <li><strong>J2</strong> — merge the specs into <code>attrs</code>; guard the column with CHECK constraints (they fail first — find out why, repair, then add them); the NULL trap of <code>jsonb_set</code>.</li>
-<li><strong>J3</strong> — the marketplace: 60.000 listings; the filter “gel · 0.5 mm · purple” with a GIN index, before/after; the text-comparison traps of <code>-&gt;&gt;</code>; a page-count range.</li>
+<li><strong>J3</strong> — the marketplace: 60,000 listings; the filter “gel · 0.5 mm · purple” with a GIN index, before/after; the text-comparison traps of <code>-&gt;&gt;</code>; a page-count range.</li>
 <li><strong>J4</strong> — an attribute table for accounting with <code>JSON_TABLE</code>, tags as rows; what bad data does to it.</li>
 <li><strong>S1</strong> — a search configuration <code>vn_unaccent</code> and an IMMUTABLE <code>f_unaccent</code>.</li>
 <li><strong>S2</strong> — the search document: name (A) + category (B) + brand and description (C), kept by a trigger; GIN; <code>websearch_to_tsquery</code>, <code>ts_rank</code>, <code>ts_headline</code>.</li>
 <li><strong>S3</strong> — typos and autocomplete with <code>pg_trgm</code>: thresholds, GIN for “contains”, GiST for “nearest”.</li>
 <li><strong>S4</strong> — <code>search_products(q)</code>: full-text first, trigram when full-text finds nothing; call it from Prisma.</li>
 </ol>
-<div class="callout ok"><p><strong>You pass when:</strong> the survey finds <strong>4</strong> badly typed values + <strong>1</strong> JSON null, the unknown sku <strong>CT1207</strong> and the product without specs <strong>CT0906</strong> · <code>product_attrs_object</code> and <code>product_attrs_types</code> exist and reject <code>"300 trang"</code> and <code>[]</code> · the filter “gel · 0.5 · tím” is a <strong>Bitmap Index Scan on product_attrs_gin</strong> reading <strong>500</strong> heap pages instead of 2.546 · the export view gives <strong>55</strong> rows for 48 products · “but bi thien long” finds <strong>2.252</strong> active listings by full-text, “giao trinh” ranks the 2 named textbooks above the 4 others of the category · <code>search_products</code> answers “casoi fx 580” (<strong>1.001</strong> results, <code>fuzzy</code>) and “thien lomg” · the same call works from Prisma.</p></div>
+<div class="callout ok"><p><strong>You pass when:</strong> the survey finds <strong>4</strong> badly typed values + <strong>1</strong> JSON null, the unknown sku <strong>CT1207</strong> and the product without specs <strong>CT0906</strong> · <code>product_attrs_object</code> and <code>product_attrs_types</code> exist and reject <code>"300 trang"</code> and <code>[]</code> · the filter “gel · 0.5 · tím” is a <strong>Bitmap Index Scan on product_attrs_gin</strong> reading <strong>500</strong> heap pages instead of 2,546 · the export view gives <strong>55</strong> rows for 48 products · “but bi thien long” finds <strong>2,252</strong> active listings by full-text, “giao trinh” ranks the 2 named textbooks above the 4 others of the category · <code>search_products</code> answers “casoi fx 580” (<strong>1,001</strong> results, <code>fuzzy</code>) and “thien lomg” · the same call works from Prisma.</p></div>
 <p><strong>Times on your machine will differ</strong>. Judge by what does not change: the counts, the plan nodes, the pages in <code>Buffers</code>, the index sizes and the ratio before/after.</p>
 <h4>Rubric (10 points)</h4>
 ${RUBRIC(false)}
@@ -1622,19 +1623,19 @@ ${bay('Trap — jsonb_set is STRICT.', 'An app “removes the discount” by sen
 <p><strong>New: <code>jsonb_set_lax</code></strong> decides what a NULL means: by default it stores a JSON null; with <code>\'delete_key\'</code> it removes the key:</p>
 ${qo('J2V', 'J2W')}
 
-<h4>J3 — the marketplace opens: filters on 60.000 listings</h4>
+<h4>J3 — the marketplace opens: filters on 60,000 listings</h4>
 <p>Ten sellers list the same 48 products, each title written their own way — without accents, with “chính hãng”, in capitals — and each listing inherits the cleaned attributes plus its seller and a colour. 10 % are switched off (<code>is_active = false</code>):</p>
 ${qo('J3A', 'J3B', 'J3C', 'J3D')}
 <p>Now the page “Bút bi” with three ticked boxes: gel ink, 0.5 mm, purple. One containment test carries the whole panel:</p>
 ${qo('J3E')}
 <p class="meo">💡 <code>@&gt;</code> is the operator a GIN index answers (lesson 13.2). <code>jsonb_path_ops</code> stores one hash per path-and-value, so it is smaller than the default <code>jsonb_ops</code> — but it only supports <code>@&gt;</code>, <code>@?</code> and <code>@@</code>.</p>
-${ans('en', 'J3 (index)', ['J3G', 'J3H', 'J3I', 'J3J'], `<strong>Bitmap Index Scan on product_attrs_gin</strong>: the index hands over exactly the 500 matching rows, the heap visit reads 500 pages instead of 2.546, ${ms('J3E')} ms → ${ms('J3H', 2)} ms. The index is about 1 MB next to a 20 MB table. The last query shows what it does: three lists of rows (2.502, 7.506, 12.005), intersected — 500 rows. Note <code>Recheck Cond</code>: GIN is lossy for <code>@&gt;</code> on path hashes, so PostgreSQL re-tests each row.`)}
+${ans('en', 'J3 (index)', ['J3G', 'J3H', 'J3I', 'J3J'], `<strong>Bitmap Index Scan on product_attrs_gin</strong>: the index hands over exactly the 500 matching rows, the heap visit reads 500 pages instead of 2,546, ${soEn(ms('J3E'))} ms → ${soEn(ms('J3H', 2))} ms. The index is about 1 MB next to a 20 MB table. The last query shows what it does: three lists of rows (2,502, 7,506, 12,005), intersected — 500 rows. Note <code>Recheck Cond</code>: GIN is lossy for <code>@&gt;</code> on path hashes, so PostgreSQL re-tests each row.`)}
 <p>Untick the colour and the result is ten times larger:</p>
 ${qo('J3K')}
-<p>Still the index, but now 2.502 candidates on 1.292 pages — half the table. With a few more matches the planner would rightly switch back to a Seq Scan: an index pays off when it lets PostgreSQL <em>skip</em> most pages.</p>
+<p>Still the index, but now 2,502 candidates on 1,292 pages — half the table. With a few more matches the planner would rightly switch back to a Seq Scan: an index pays off when it lets PostgreSQL <em>skip</em> most pages.</p>
 ${bay('Trap — “has the key” is not “is true”, and jsonb_path_ops has no ?.', 'The filter “refillable” written as <code>attrs ? \'refill\'</code> also counts the pens with <code>"refill": false</code>, and the path_ops index cannot help:', ['J3L', 'J3M', 'J3N'])}
 ${bay('Trap — ->> returns text.', 'The supplier wrote 0.50 for the Pentel A255. As JSON numbers, 0.50 = 0.5; as text, \'0.50\' ≠ \'0.5\':', ['J3O', 'J3P'])}
-<p>1.251 rows lost by a text comparison. Text order hurts ranges too:</p>
+<p>1,251 rows lost by a text comparison. Text order hurts ranges too:</p>
 ${qo('J3Q')}
 <p>A 48-page notebook “has more than 100 pages” because <code>\'4\' &gt; \'1\'</code>. Cast to a number — the CHECK of J2 guarantees the cast never fails. A range is not containment, so GIN cannot serve it; a <strong>B-tree on the expression</strong> can (lesson 13.2):</p>
 ${qo('J3R', 'J3S')}
@@ -1662,17 +1663,17 @@ ${qo('S1I', 'S1J')}
 <p>Customers type category words: “giáo trình” is in the names of 2 books but in the category of 6. The search document should hold the name (weight A), the category path (B), and the brand and the supplier’s description (C). First attempt — a generated column like lesson 13.3:</p>
 ${qo('S2A')}
 ${bay('Trap — a generated column only sees its own row.', 'No subquery, no other table. The category name lives in <code>category</code>. The Chapter 12 answer: a plain column filled by a BEFORE trigger. Two details matter: <code>UPDATE OF name, category_id, attrs</code> — a checkout that only changes <code>stock</code> must not rebuild the document — and a second trigger on <code>category</code>, because renaming a category changes the documents of its products.', [])}
-${ans('en', 'S2 (trigger + GIN)', ['S2B', 'S2C', 'S2D', 'S2F', 'S2G'], `The back-fill <code>UPDATE product SET name = name</code> fires the trigger once per row: 60.048 documents in ${tg('S2F')} s on this run. The GIN index takes ${tg('S2G')} s.`)}
+${ans('en', 'S2 (trigger + GIN)', ['S2B', 'S2C', 'S2D', 'S2F', 'S2G'], `The back-fill <code>UPDATE product SET name = name</code> fires the trigger once per row: 60,048 documents in ${soEn(tg('S2F'))} s on this run. The GIN index takes ${soEn(tg('S2G'))} s.`)}
 ${qo('S2J')}
 <p>Read the document: <code>sach</code> appears at 1A (the name), 7B (the category “Sách &amp; tài liệu”) and 17C (the description “Viết mã sạch”: <em>sạch</em> and <em>sách</em> fold to the same word — the limit of S1 again).</p>
 ${qo('S2K', 'S2L')}
-<p>2.502 matches, 2.252 of them active. <code>ts_headline</code> marks the matched words in the <em>original</em> text, accents included. Now the category weight:</p>
+<p>2,502 matches, 2,252 of them active. <code>ts_headline</code> marks the matched words in the <em>original</em> text, accents included. Now the category weight:</p>
 ${qo('S2M')}
-<p>The two books with “Giáo trình” in their name rank 1,0 (weight A); the four others of the category are found through weight B (0,40). Without the category in the document, “giao trinh” would miss four of the six. The description answers questions no name does:</p>
+<p>The two books with “Giáo trình” in their name rank 1.0 (weight A); the four others of the category are found through weight B (0.40). Without the category in the document, “giao trinh” would miss four of the six. The description answers questions no name does:</p>
 ${qo('S2N')}
 <p>The Deli is found too — its description says it is <em>not</em> allowed in the exam room. Full-text search matches words, not meaning; a filter on <code>attrs @&gt; '{"exam_ok": true}'</code> is the precise answer. What customers type, and what PostgreSQL searches:</p>
 ${qo('S2O', 'S2P')}
-<p>Finding is fast (the Bitmap Index Scan returns 2.502 rows in ${idxMs('S2P')} ms); <strong>ranking</strong> every match and sorting is most of the ${ms('S2P')} ms. That is the cost model of full-text in PostgreSQL: it ranks <em>all</em> matches, it cannot stop early. Keep the category part fresh when a category is renamed:</p>
+<p>Finding is fast (the Bitmap Index Scan returns 2,502 rows in ${soEn(idxMs('S2P'))} ms); <strong>ranking</strong> every match and sorting is most of the ${soEn(ms('S2P'))} ms. That is the cost model of full-text in PostgreSQL: it ranks <em>all</em> matches, it cannot stop early. Keep the category part fresh when a category is renamed:</p>
 ${qo('S2Q', 'S2R', 'S2S', 'S2T')}
 <p>And the proof that a stock change does not touch the document — <code>EXPLAIN ANALYZE</code> lists the triggers that ran:</p>
 ${qo('S2U', 'S2V')}
@@ -1681,15 +1682,15 @@ ${qo('S2U', 'S2V')}
 ${qo('S3A')}
 <p>Full-text compares whole words: “casoi” is not a word of any document. Trigrams compare pieces of three letters (lesson 13.4). They need a folded name — a generated column, now that <code>f_unaccent</code> is IMMUTABLE:</p>
 ${qo('S3B', 'S3C', 'S3D', 'S3E', 'S3F')}
-<p class="meo">💡 <code>similarity</code> compares the query with the <em>whole</em> name, so a long name scores low; <code>word_similarity</code> asks “how well does the query match the best part of the name?” — the right question for a search box. Both thresholds are settings: <code>%</code> uses <code>pg_trgm.similarity_threshold</code> (0,3), <code>&lt;%</code> uses <code>pg_trgm.word_similarity_threshold</code> (0,6). At 0,6 the typo finds nothing.</p>
+<p class="meo">💡 <code>similarity</code> compares the query with the <em>whole</em> name, so a long name scores low; <code>word_similarity</code> asks “how well does the query match the best part of the name?” — the right question for a search box. Both thresholds are settings: <code>%</code> uses <code>pg_trgm.similarity_threshold</code> (0.3), <code>&lt;%</code> uses <code>pg_trgm.word_similarity_threshold</code> (0.6). At 0.6 the typo finds nothing.</p>
 ${qo('S3G', 'S3H')}
 <p>“Contains” for the search box — <code>LIKE '%…%'</code> on the folded column, with a trigram GIN:</p>
-${ans('en', 'S3 (GIN)', ['S3I', 'S3J', 'S3K', 'S3L'], `The Seq Scan reads all ${trang('S3I')} pages (${ms('S3I')} ms); the trigram GIN finds the 1.251 rows in ${idxMs('S3K')} ms. The fuzzy query uses the same index through <code>%&gt;</code> (the commutator of <code>&lt;%</code>).`)}
+${ans('en', 'S3 (GIN)', ['S3I', 'S3J', 'S3K', 'S3L'], `The Seq Scan reads all ${soEn(trang('S3I'))} pages (${soEn(ms('S3I'))} ms); the trigram GIN finds the 1,251 rows in ${soEn(idxMs('S3K'))} ms. The fuzzy query uses the same index through <code>%&gt;</code> (the commutator of <code>&lt;%</code>).`)}
 <p>Autocomplete is a different question: not “every match” but “the 8 nearest names”. GIN cannot order by distance; <strong>GiST</strong> can, walking the nearest entries first and stopping at the LIMIT. <strong>New: <code>&lt;&lt;-&gt;</code></strong> is the word distance, 1 − word_similarity:</p>
-${ans('en', 'S3 (GiST KNN)', ['S3M', 'S3N', 'S3O'], `<strong>Index Scan using product_name_gist</strong> with <code>Order By</code>: 8 rows, ${trang('S3N')} pages, ${ms('S3N', 2)} ms.`)}
-${bay('Trap — the operands the other way round.', `<code>name_fold &lt;&lt;-&gt; 'thien long tl'</code> measures how well the <em>name</em> fits inside the query — a different function, which the index does not support: a Seq Scan computing 54.048 distances, then a sort (${ms('S3P', 0)} ms):`, ['S3P'])}
+${ans('en', 'S3 (GiST KNN)', ['S3M', 'S3N', 'S3O'], `<strong>Index Scan using product_name_gist</strong> with <code>Order By</code>: 8 rows, ${soEn(trang('S3N'))} pages, ${soEn(ms('S3N', 2))} ms.`)}
+${bay('Trap — the operands the other way round.', `<code>name_fold &lt;&lt;-&gt; 'thien long tl'</code> measures how well the <em>name</em> fits inside the query — a different function, which the index does not support: a Seq Scan computing 54,048 distances, then a sort (${soEn(ms('S3P', 0))} ms):`, ['S3P'])}
 ${qo('S3Q', 'S3R')}
-<p>The price list of search: the GiST is the biggest index (11 MB, more than half the table), the trigram GIN 4 MB, the full-text GIN 2,6 MB, the attribute GIN 1 MB. Build what a screen needs — not all of them by default.</p>
+<p>The price list of search: the GiST is the biggest index (11 MB, more than half the table), the trigram GIN 4 MB, the full-text GIN 2.6 MB, the attribute GIN 1 MB. Build what a screen needs — not all of them by default.</p>
 
 <h4>S4 — one function for the search box</h4>
 <p class="meo">💡 Full-text first (precise, ranked by weight); when it finds nothing, trigram (forgiving). In PL/pgSQL, <code>RETURN QUERY</code> appends rows and sets <code>FOUND</code>. <strong>New: <code>CREATE FUNCTION … SET</code></strong> gives the function its own settings while it runs — the threshold here, and (see Prisma below) the search path.</p>
@@ -1713,17 +1714,17 @@ ${out(PRISMA_OK)}
 <h4>When is PostgreSQL search not enough?</h4>
 <ul>
 <li><strong>Stay in PostgreSQL</strong> while the catalogue fits (tens of thousands to a few million rows), the result sets are small after filters, and one transaction keeps product and search in sync — no second system to feed, monitor and repair.</li>
-<li><strong>Move to Meilisearch / Elasticsearch / OpenSearch</strong> when you need relevance PostgreSQL does not have (BM25 scoring, typo tolerance on every word, synonyms, Vietnamese word segmentation via plugins), facet counts on huge result sets, “search as you type” at high traffic, or when ranking every match (S2: 2.252 rows for one query) becomes the bottleneck. The price: a second copy of the data, kept in sync by a queue or by logical decoding, and eventual consistency.</li>
+<li><strong>Move to Meilisearch / Elasticsearch / OpenSearch</strong> when you need relevance PostgreSQL does not have (BM25 scoring, typo tolerance on every word, synonyms, Vietnamese word segmentation via plugins), facet counts on huge result sets, “search as you type” at high traffic, or when ranking every match (S2: 2,252 rows for one query) becomes the bottleneck. The price: a second copy of the data, kept in sync by a queue or by logical decoding, and eventual consistency.</li>
 </ul>
 
 <h3>5 · Self-check — your end state must match</h3>
 ${qo('SC1', 'SC2', 'SC3')}
 <ol>
 <li>Why did <code>p.attrs || f.doc-&gt;'specs'</code> delete brand, color and tags — and why did the UPDATE not fail?</li>
-<li>The filter <code>attrs-&gt;&gt;'tip_mm' = '0.5'</code> returns 6.255 rows, <code>attrs @&gt; '{"tip_mm": 0.5}'</code> returns 7.506. Which is right, and why?</li>
+<li>The filter <code>attrs-&gt;&gt;'tip_mm' = '0.5'</code> returns 6,255 rows, <code>attrs @&gt; '{"tip_mm": 0.5}'</code> returns 7,506. Which is right, and why?</li>
 <li>Why is the search document a trigger-maintained column and not a generated column, and why the second trigger on <code>category</code>?</li>
 </ol>
-${details('Answers', '<ol><li><code>||</code> and <code>-&gt;</code> have the same precedence and group left to right: the expression is <code>(p.attrs || f.doc) -&gt; \'specs\'</code>, the specs object alone. It is still a valid JSON object, so no constraint or type check complains — a silent data loss. Parentheses.</li><li>The containment test: JSON compares numbers as numbers (0.50 = 0.5). <code>-&gt;&gt;</code> returns text, and the text \'0.50\' of CT0602 (and its 1.250 listings) is not \'0.5\'.</li><li>A generated column can only read its own row; the category name is in another table (“cannot use subquery in column generation expression”). A BEFORE trigger can look it up. When a category is renamed, the products’ documents still hold the old name, so the AFTER UPDATE trigger on category touches them (<code>SET category_id = category_id</code>) and the product trigger rebuilds them.</li></ol>')}
+${details('Answers', '<ol><li><code>||</code> and <code>-&gt;</code> have the same precedence and group left to right: the expression is <code>(p.attrs || f.doc) -&gt; \'specs\'</code>, the specs object alone. It is still a valid JSON object, so no constraint or type check complains — a silent data loss. Parentheses.</li><li>The containment test: JSON compares numbers as numbers (0.50 = 0.5). <code>-&gt;&gt;</code> returns text, and the text \'0.50\' of CT0602 (and its 1,250 listings) is not \'0.5\'.</li><li>A generated column can only read its own row; the category name is in another table (“cannot use subquery in column generation expression”). A BEFORE trigger can look it up. When a category is renamed, the products’ documents still hold the old name, so the AFTER UPDATE trigger on category touches them (<code>SET category_id = category_id</code>) and the product trigger rebuilds them.</li></ol>')}
 ${qo('SC4')}
 
 <h3>6 · Full solution</h3>
@@ -1746,10 +1747,10 @@ ${details('Show the whole lab7-solution.sql', code(SOL))}
 <h3>8 · Extra challenge — and next</h3>
 <ul>
 <li><strong>Challenge 1</strong> — make <code>search_products</code> rank the shop’s own products and in-stock listings first on equal scores, without losing the index (hint: the ORDER BY of the first query).</li>
-<li><strong>Challenge 2</strong> — facet counts: next to the results, show “Thiên Long (2.252) · Deli (…)” for the brands of the matches, in one query (<code>GROUP BY attrs-&gt;&gt;'brand'</code> over the full-text matches). Measure it on “but” — and see why big result sets push shops towards a search engine.</li>
-<li><strong>Challenge 3</strong> — the expression index <code>product_pages</code> indexes 60.048 rows although most have no pages. Rewrite it as a partial index and find out what the query must say for the planner to use it.</li>
+<li><strong>Challenge 2</strong> — facet counts: next to the results, show “Thiên Long (2,252) · Deli (…)” for the brands of the matches, in one query (<code>GROUP BY attrs-&gt;&gt;'brand'</code> over the full-text matches). Measure it on “but” — and see why big result sets push shops towards a search engine.</li>
+<li><strong>Challenge 3</strong> — the expression index <code>product_pages</code> indexes 60,048 rows although most have no pages. Rewrite it as a partial index and find out what the query must say for the planner to use it.</li>
 </ul>
-<p>Chapter 14 leaves the data model and looks at the server: connections and pooling (why the app’s 10 connections matter), VACUUM and bloat — the 60.048 rows you just updated twice left dead tuples behind — and monitoring. Lab 8, after Chapter 15, backs CT Shop up and replicates it. <code>lab8-start.sql</code> rebuilds the shop at its standard size; the marketplace of this lab can go.</p>
+<p>Chapter 14 leaves the data model and looks at the server: connections and pooling (why the app’s 10 connections matter), VACUUM and bloat — the 60,048 rows you just updated twice left dead tuples behind — and monitoring. Lab 8, after Chapter 15, backs CT Shop up and replicates it. <code>lab8-start.sql</code> rebuilds the shop at its standard size; the marketplace of this lab can go.</p>
 </div>
 `;
 

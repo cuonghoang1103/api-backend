@@ -34,7 +34,7 @@ export default {
 
 <div class="ml-en">
 <span class="eyebrow">Chapter 17 · Lesson 17.1</span>
-<h2>The image: 440MB down to 58,8MB</h2>
+<h2>The image: 440MB down to 58.8MB</h2>
 <p class="lead">A Docker image is not a packaging detail. It is downloaded on every deploy, stored on every host, scanned by every security tool, and its size is the difference between a rollback that takes ten seconds and one that takes four minutes while the site is down. This lesson builds the same application four ways and measures what each choice costs.</p>
 
 <h3>Four Dockerfiles, one app</h3>
@@ -51,7 +51,7 @@ export default {
   alpine  (node:22-alpine, npm ci --omit=dev)       58,8 MB
   multi   (multi-stage trên node:22-slim)           77,5 MB</div>
 
-<p><strong>440MB against 58,8MB — 7,5×</strong> for an application whose own code is four kilobytes. Almost the entire difference is the base image and what you chose to leave inside it.</p>
+<p><strong>440MB against 58.8MB — 7.5×</strong> for an application whose own code is four kilobytes. Almost the entire difference is the base image and what you chose to leave inside it.</p>
 
 <div class="kv-grid">
   <div class="kv"><span>node:22</span><b>A full Debian plus a build toolchain plus git plus curl. 381MB before you write a single line</b></div>
@@ -103,7 +103,7 @@ USER node
 EXPOSE 3000
 CMD ["node", "dist/index.js"]</code></pre>
 
-<p>Only the final stage becomes the image. Stages 1 and 2 exist during the build and are discarded — <strong>the compiler never ships</strong>. The measured result, 77,5MB, is smaller than the single-stage slim build (79,6MB) because it copies <code>dist/</code> instead of <code>src/</code>.</p>
+<p>Only the final stage becomes the image. Stages 1 and 2 exist during the build and are discarded — <strong>the compiler never ships</strong>. The measured result, 77.5MB, is smaller than the single-stage slim build (79.6MB) because it copies <code>dist/</code> instead of <code>src/</code>.</p>
 
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-t">builder</span><span class="lz-d">the toolchain, devDependencies, the source. It can weigh 500MB — that is FINE, it gets thrown away</span></div>
@@ -313,8 +313,8 @@ CMD ["node", "dist/index.js"]</code></pre>
 
 <div class="ml-en">
 <span class="eyebrow">Chapter 17 · Lesson 17.2</span>
-<h2>Layer cache: the line order that makes builds 5,6× slower</h2>
-<p class="lead">Docker caches each instruction as a layer and reuses it when nothing that instruction depends on has changed. That mechanism is simple, and the consequence is not: <strong>the order of lines in a Dockerfile determines how long every future build takes.</strong> One swap, measured below, is the difference between a 0,54-second rebuild and a 3-second one — and on a real project with a real <code>npm ci</code>, between seconds and minutes.</p>
+<h2>Layer cache: the line order that makes builds 5.6× slower</h2>
+<p class="lead">Docker caches each instruction as a layer and reuses it when nothing that instruction depends on has changed. That mechanism is simple, and the consequence is not: <strong>the order of lines in a Dockerfile determines how long every future build takes.</strong> One swap, measured below, is the difference between a 0.54-second rebuild and a 3-second one — and on a real project with a real <code>npm ci</code>, between seconds and minutes.</p>
 
 <h3>The rule, in one sentence</h3>
 <p>When an instruction's inputs change, that layer and <em>every layer after it</em> is rebuilt. So put the things that rarely change at the top and the things that change on every commit at the bottom.</p>
@@ -336,7 +336,7 @@ COPY src ./src</code></pre>
 COPY package.json TRƯỚC    rebuild  0,54s      (nhanh gấp 5,6 lần)
 multi-stage                rebuild  1,13s      (3 giai đoạn, vẫn bỏ qua npm ci)</div>
 
-<p>The 5,6× here is on a three-package project where <code>npm ci</code> takes about two seconds. On the real backend behind this course — with native modules, a libvips compile fallback and a sharp binary download — that same reinstall is minutes, on every deploy, forever, purely because of line order.</p>
+<p>The 5.6× here is on a three-package project where <code>npm ci</code> takes about two seconds. On the real backend behind this course — with native modules, a libvips compile fallback and a sharp binary download — that same reinstall is minutes, on every deploy, forever, purely because of line order.</p>
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-n">1</span><span class="lz-t">FROM plus system packages</span><span class="lz-d">apt-get. Changes every few months</span></div>
@@ -356,7 +356,7 @@ multi-stage                rebuild  1,13s      (3 giai đoạn, vẫn bỏ qua n
 <div class="out">KHÔNG có .dockerignore:  transferring context: 64.27MB 0.9s   build 6,33s   ảnh 97,2 MB
 CÓ .dockerignore:        transferring context:   235B 0.0s   build 3,06s   ảnh 79,6 MB</div>
 
-<p><strong>64,27MB down to 235 bytes.</strong> The build got 2,1× faster and the image lost 17,6MB — and that 17,6MB was the host's <code>node_modules</code>, compiled for the wrong architecture, sitting inside the image ready to shadow the correct one installed by <code>npm ci</code>.</p>
+<p><strong>64.27MB down to 235 bytes.</strong> The build got 2.1× faster and the image lost 17.6MB — and that 17.6MB was the host's <code>node_modules</code>, compiled for the wrong architecture, sitting inside the image ready to shadow the correct one installed by <code>npm ci</code>.</p>
 
 <pre><code># .dockerignore — bốn dòng, không có lý do gì để không có
 node_modules
@@ -372,7 +372,7 @@ dist</code></pre>
 </div>
 
 <div class="callout">
-<p><strong>Why the context shrank so much.</strong> BuildKit only sends what the Dockerfile actually references — with <code>COPY package*.json</code> plus <code>COPY src</code>, the context was tiny even without <code>.dockerignore</code>. The 64,27MB appeared only with <code>COPY . .</code>. That is a useful thing to know and a bad thing to rely on: selective <code>COPY</code> and <code>.dockerignore</code> protect against different mistakes, and the second one keeps working after somebody adds a <code>COPY . .</code> in six months.</p>
+<p><strong>Why the context shrank so much.</strong> BuildKit only sends what the Dockerfile actually references — with <code>COPY package*.json</code> plus <code>COPY src</code>, the context was tiny even without <code>.dockerignore</code>. The 64.27MB appeared only with <code>COPY . .</code>. That is a useful thing to know and a bad thing to rely on: selective <code>COPY</code> and <code>.dockerignore</code> protect against different mistakes, and the second one keeps working after somebody adds a <code>COPY . .</code> in six months.</p>
 </div>
 
 <h3>Cache invalidation you did not intend</h3>
@@ -620,8 +620,8 @@ docker stop -t 5                thoát sau 2,21s  exit   0   client nhận 200
 docker stop -t 10               thoát sau 2,22s  exit   0   client nhận 200</div>
 
 <div class="danger">
-<p><strong>The default was not enough.</strong> On this Docker version the bare <code>docker stop</code> killed the container after about 1,26 seconds — reproducibly, three times out of three — while the request needed three. The application did everything right: it caught the signal, called <code>server.close()</code>, and was working through the request when it was killed. <strong>Exit code 137 is 128 + 9: SIGKILL.</strong> If you see 137 in your deploy logs, this is one of the two things it means (the other is an out-of-memory kill, chapter 16).</p>
-<p><em>Re-measured 2026-11-08 on Docker Desktop 29.8.0:</em> a bare <code>docker stop</code> on a PID 1 that ignores SIGTERM (<code>sleep</code>) killed it after 3,14 s, three times out of three; a 3-second request survived that default and a 5-second one did not (exit 137, 0 of 3), while <code>-t 10</code> let it finish (exit 0 after 4,2 s). Docker Engine's documentation says 10 seconds. Three different numbers for "the default" is the strongest argument for setting it yourself.</p>
+<p><strong>The default was not enough.</strong> On this Docker version the bare <code>docker stop</code> killed the container after about 1.26 seconds — reproducibly, three times out of three — while the request needed three. The application did everything right: it caught the signal, called <code>server.close()</code>, and was working through the request when it was killed. <strong>Exit code 137 is 128 + 9: SIGKILL.</strong> If you see 137 in your deploy logs, this is one of the two things it means (the other is an out-of-memory kill, chapter 16).</p>
+<p><em>Re-measured 2026-11-08 on Docker Desktop 29.8.0:</em> a bare <code>docker stop</code> on a PID 1 that ignores SIGTERM (<code>sleep</code>) killed it after 3.14 s, three times out of three; a 3-second request survived that default and a 5-second one did not (exit 137, 0 of 3), while <code>-t 10</code> let it finish (exit 0 after 4.2 s). Docker Engine's documentation says 10 seconds. Three different numbers for "the default" is the strongest argument for setting it yourself.</p>
 </div>
 
 <p>The commonly quoted default is ten seconds. This measurement says otherwise on Docker 29.5.3, which is exactly the reason to <strong>set it explicitly rather than inherit it</strong>:</p>
@@ -1113,7 +1113,7 @@ if (missing.length) {
 
 <div class="ml-en">
 <span class="eyebrow">Chapter 17 · Lesson 17.5</span>
-<h2>Zero downtime: 1,5% lost, or 0%</h2>
+<h2>Zero downtime: 1.5% lost, or 0%</h2>
 <p class="lead">"Zero-downtime deploy" is a phrase people use about setups they have never measured. This lesson measures three of them the only way that means anything: fire requests continuously during the deploy and count how many fail. The result includes one arrangement that is widely described as zero-downtime and is not.</p>
 
 <h3>Method 1: stop, then start</h3>
@@ -1177,7 +1177,7 @@ docker ps | grep green &amp;&amp; echo "sẵn sàng!"</code></pre>
 </div>
 
 <div class="pitfall">
-<p><strong>A real trap:</strong> WebSocket connections do not roll. An HTTP request lasts milliseconds and finishes during the grace period; a Socket.IO connection lasts hours and is simply cut. Chapter 11 measured what the client sees: reconnect after 1.053ms with a <em>new</em> socket id, rooms not rejoined, and the five messages emitted while it was away received as zero — gone. Every deploy is a disconnect storm for realtime users, and the fix is on the client (rejoin rooms and refetch missed state on reconnect), not the deploy.</p>
+<p><strong>A real trap:</strong> WebSocket connections do not roll. An HTTP request lasts milliseconds and finishes during the grace period; a Socket.IO connection lasts hours and is simply cut. Chapter 11 measured what the client sees: reconnect after 1,053ms with a <em>new</em> socket id, rooms not rejoined, and the five messages emitted while it was away received as zero — gone. Every deploy is a disconnect storm for realtime users, and the fix is on the client (rejoin rooms and refetch missed state on reconnect), not the deploy.</p>
 </div>
 
 <div class="note-ct">
@@ -1628,7 +1628,7 @@ git revert &lt;sha_xau&gt;
 <div class="ml-en">
 <span class="eyebrow">Chapter 17 · Quiz</span>
 <h2>Check what stuck</h2>
-<p class="lead">Every question below is settled by a measurement in lessons 17.1 to 17.6 — the 440MB image that should have been 58,8MB, the two lines whose order made rebuilds 5,6× slower, the CMD form under which a carefully written shutdown handler never once ran, the token that <code>docker history</code> printed after <code>rm -f</code> deleted it, and the "blue-green" deploy that lost exactly as many requests as the naive one. Deployment is where a plausible-sounding setup is most often silently broken, so trust the measured column.</p>
+<p class="lead">Every question below is settled by a measurement in lessons 17.1 to 17.6 — the 440MB image that should have been 58.8MB, the two lines whose order made rebuilds 5.6× slower, the CMD form under which a carefully written shutdown handler never once ran, the token that <code>docker history</code> printed after <code>rm -f</code> deleted it, and the "blue-green" deploy that lost exactly as many requests as the naive one. Deployment is where a plausible-sounding setup is most often silently broken, so trust the measured column.</p>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 17 · Kiểm tra</span>

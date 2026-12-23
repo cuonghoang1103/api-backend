@@ -28,7 +28,7 @@ export default {
 <div class="ml-en">
 <span class="eyebrow">Chapter 18 · Lesson 18.1</span>
 <h2>Layers, and the 28 files that skip one</h2>
-<p class="lead">Seventeen chapters built pieces. This one is about how the pieces are arranged, which is the difference between a codebase you can still change in year three and one everybody is afraid of. Architecture is not diagrams — it is a small number of rules about who is allowed to know what, plus the discipline to notice when a rule has quietly stopped being followed. This lesson measures exactly that on a real 80.454-line backend.</p>
+<p class="lead">Seventeen chapters built pieces. This one is about how the pieces are arranged, which is the difference between a codebase you can still change in year three and one everybody is afraid of. Architecture is not diagrams — it is a small number of rules about who is allowed to know what, plus the discipline to notice when a rule has quietly stopped being followed. This lesson measures exactly that on a real 80,454-line backend.</p>
 
 <h3>The three layers, and what each is allowed to know</h3>
 <div class="lz-stack">
@@ -84,7 +84,7 @@ src/storage       4 file    1.070 dòng
 src/utils         5 file      336 dòng
                 244 file   80.454 dòng</div>
 
-<p>The ratio is the interesting part: <strong>49.389 lines of service against 26.279 of route, roughly 1,9 to 1.</strong> That is a healthy shape — the business rules outweigh the HTTP plumbing, which is what you want, because the plumbing is the part that is nearly identical in every application and the rules are the part that is yours. A repository where routes outweigh services is usually one where the logic is sitting inside the route handlers.</p>
+<p>The ratio is the interesting part: <strong>49,389 lines of service against 26,279 of route, roughly 1.9 to 1.</strong> That is a healthy shape — the business rules outweigh the HTTP plumbing, which is what you want, because the plumbing is the part that is nearly identical in every application and the rules are the part that is yours. A repository where routes outweigh services is usually one where the logic is sitting inside the route handlers.</p>
 
 <h3>The layer nobody names</h3>
 <p>There is a fourth thing in that list — <code>src/middleware</code>, 727 lines across 5 files — and it is architecturally distinct from all three layers. Middleware is where <em>cross-cutting</em> concerns live: the things that must happen for every request regardless of what it does. Authentication (chapter 8), the rate limiter (chapter 9), the request id (chapter 15), the error handler (chapter 5).</p>
@@ -258,7 +258,7 @@ src/utils         5 file      336 dòng
 
 <div class="ml-en">
 <span class="eyebrow">Chapter 18 · Lesson 18.2</span>
-<h2>Organising by feature, and the 3.607-line file</h2>
+<h2>Organising by feature, and the 3,607-line file</h2>
 <p class="lead">Where a file lives determines what a developer reads before changing it. Two organising principles compete, both are defensible, and the one you pick early is nearly impossible to change later — so this lesson lays out the trade with numbers from a codebase that has lived with the choice for a year.</p>
 
 <h3>By type, or by feature</h3>
@@ -295,16 +295,16 @@ file to nhất:
   1.764 dòng  src/routes/payment.routes.ts
   1.570 dòng  src/services/messages.service.ts</div>
 
-<p>The shape is healthy at the bottom and honest at the top. <strong>Forty-seven of sixty-two route files are under 500 lines</strong> — those are fine, and they are fine because each corresponds to one feature that stayed one feature. The seven above a thousand are where by-type organisation stopped paying: <code>course.routes.ts</code> at 2.554 lines is not "the courses route", it is enrolment, lessons, progress, quizzes and admin all sharing a file because they all happened to be routes.</p>
+<p>The shape is healthy at the bottom and honest at the top. <strong>Forty-seven of sixty-two route files are under 500 lines</strong> — those are fine, and they are fine because each corresponds to one feature that stayed one feature. The seven above a thousand are where by-type organisation stopped paying: <code>course.routes.ts</code> at 2,554 lines is not "the courses route", it is enrolment, lessons, progress, quizzes and admin all sharing a file because they all happened to be routes.</p>
 
 <div class="callout">
 <p><strong>The threshold that is worth having.</strong> There is no magic number, but there is a useful test: <strong>can you find the function you came for without searching?</strong> Under ~300 lines, scrolling works. Past ~500, you search. Past ~1000, you search and then read carefully because you are no longer sure the thing you found is the only one like it. When a file crosses that last line, it has usually also crossed from "one thing" into "several things that share a prefix" — and that, not the line count, is the real reason to split it.</p>
 </div>
 
-<h3>The 3.607-line file, and why it is fine</h3>
-<p>The largest file in the repository is <code>roadmap.seed.ts</code> — seed data for 33 learning roadmaps, 1.286 nodes. It is enormous and it is not a problem, which is worth saying out loud because line-count rules applied without judgement generate a lot of pointless refactoring.</p>
+<h3>The 3,607-line file, and why it is fine</h3>
+<p>The largest file in the repository is <code>roadmap.seed.ts</code> — seed data for 33 learning roadmaps, 1,286 nodes. It is enormous and it is not a problem, which is worth saying out loud because line-count rules applied without judgement generate a lot of pointless refactoring.</p>
 
-<p><strong>Data files and logic files have different rules.</strong> Splitting 3.607 lines of seed data across twelve files makes it harder to read, not easier: nobody navigates it, they search it, and the search works the same either way. Its complexity is <em>flat</em> — 1.286 similar entries, no branching, no interaction between them. Compare with a 2.262-line service file, where complexity is <em>tangled</em>: every function can call every other, and understanding one may require understanding six.</p>
+<p><strong>Data files and logic files have different rules.</strong> Splitting 3,607 lines of seed data across twelve files makes it harder to read, not easier: nobody navigates it, they search it, and the search works the same either way. Its complexity is <em>flat</em> — 1,286 similar entries, no branching, no interaction between them. Compare with a 2,262-line service file, where complexity is <em>tangled</em>: every function can call every other, and understanding one may require understanding six.</p>
 
 <div class="kv-grid">
   <div class="kv"><span>Flat data (seeds, constants, translations)</span><b>As large as you like. No branching, no interaction. You read it by SEARCHING</b></div>
@@ -544,7 +544,7 @@ async function share(note, to, notify) { await notify(to, 'Ghi chú mới', note
 </div>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> One schema, 248 models, 95 migrations, 76 route groups — a monolith by any measure, and coherent because the coupling is mostly one-directional: features depend on shared concepts (<code>pro</code>, <code>notification</code>, <code>quota</code>) and shared concepts do not depend on features. The place this shows strain is exactly where you would predict: <code>social.service.ts</code> at 2.262 lines is imported by five other modules, so it is both a hub and a large file, which is the combination that makes changes slow. Nothing is broken — but that pairing is the single most useful thing an import-graph count tells you about where to look first.</p>
+<p><strong>How cuongthai.com does it.</strong> One schema, 248 models, 95 migrations, 76 route groups — a monolith by any measure, and coherent because the coupling is mostly one-directional: features depend on shared concepts (<code>pro</code>, <code>notification</code>, <code>quota</code>) and shared concepts do not depend on features. The place this shows strain is exactly where you would predict: <code>social.service.ts</code> at 2,262 lines is imported by five other modules, so it is both a hub and a large file, which is the combination that makes changes slow. Nothing is broken — but that pairing is the single most useful thing an import-graph count tells you about where to look first.</p>
 <div class="callout"><p><strong>Re-measured for the video (08/11/2026 — api-backend @ 9076fb918, code files only, tests excluded).</strong> Most-imported services: work/permissions 143 files, work/common 111, interview/llm/index 76, work/audit 76; pro.service has 39 importers and now imports no other service — the hub no longer depends upward. Biggest fan-out: a tool registry with 54, cron.service with 40. 28 pairs of services import each other (19 inside work/, 6 inside agent/). The schema: 608 models, 17,569 lines, 243 migrations; 126 app.use('/api/v1…') lines. social.service.ts: 2,503 lines, 4 importers. The hidden coupling, counted: prisma.user is queried from 57 separate places.</p></div>
 </div>
 
@@ -716,7 +716,7 @@ async function share(note, to, notify) { await notify(to, 'Ghi chú mới', note
   <div class="kv"><span>You lose: transactions disappear</span><b>Chapter 7 proved rollback experimentally. Across two services there is no rollback</b></div>
 </div>
 
-<p>The measured numbers from earlier chapters settle several of these without argument. Tracing across service boundaries costs <strong>39,6% of throughput</strong> (chapter 16) and is not optional once a request spans processes — without it, "where did the time go" has no answer at all. A local function call is nanoseconds; the same call over HTTP was measured at <strong>0,14ms with keep-alive and 1,29ms without</strong> (chapter 16), and that is on loopback, not across a network.</p>
+<p>The measured numbers from earlier chapters settle several of these without argument. Tracing across service boundaries costs <strong>39.6% of throughput</strong> (chapter 16) and is not optional once a request spans processes — without it, "where did the time go" has no answer at all. A local function call is nanoseconds; the same call over HTTP was measured at <strong>0.14ms with keep-alive and 1.29ms without</strong> (chapter 16), and that is on loopback, not across a network.</p>
 
 <div class="danger">
 <p><strong>The cost that is never in the diagram: partial failure.</strong> In a monolith, <code>createOrder()</code> either happens or does not — chapter 7 demonstrated a real transaction rolling back cleanly. Split payment and inventory into two services and there is a state where payment succeeded and inventory failed. That state has to be designed for: idempotency keys, compensating actions, reconciliation jobs, and an operations process for the cases automation misses. Chapter 13 measured a single instance of this class of bug — a non-idempotent job with <code>attempts: 3</code> charged a customer <strong>300,000 dong instead of 100,000</strong>. Distributed systems make that shape of bug the normal case rather than the exception.</p>
@@ -762,7 +762,7 @@ async function share(note, to, notify) { await notify(to, 'Ghi chú mới', note
 <p>That is the honest framing: <strong>you are already running a distributed system.</strong> The question is not whether to have network boundaries but whether to add more of them <em>inside</em> code you control, where they buy the least and cost the most.</p>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> One backend process, one frontend process, one database, one Redis, on one VPS. By the signals above that is correct on all three counts: the workload is I/O-bound (chapter 16 measured 97,8% of request time inside a database call, and forking gains 5,7% on that shape), everything ships on the same cadence, and there is one person. What the system does have is the <em>useful</em> boundaries — R2 for files, Redis for shared state, external APIs for payments and AI — each of which was adopted because something specific required it. The two places that would split first if the constraints changed are already visible: <code>embedQueue.service.ts</code> (an in-process array queue that its own comments admit loses in-flight jobs on crash) and <code>cron.service.ts</code> (eleven schedules guarded by a single-process flag). Both are correct today and both are the exact pieces a second process would break — which is a much more useful thing to know than an opinion about microservices.</p>
+<p><strong>How cuongthai.com does it.</strong> One backend process, one frontend process, one database, one Redis, on one VPS. By the signals above that is correct on all three counts: the workload is I/O-bound (chapter 16 measured 97.8% of request time inside a database call, and forking gains 5.7% on that shape), everything ships on the same cadence, and there is one person. What the system does have is the <em>useful</em> boundaries — R2 for files, Redis for shared state, external APIs for payments and AI — each of which was adopted because something specific required it. The two places that would split first if the constraints changed are already visible: <code>embedQueue.service.ts</code> (an in-process array queue that its own comments admit loses in-flight jobs on crash) and <code>cron.service.ts</code> (eleven schedules guarded by a single-process flag). Both are correct today and both are the exact pieces a second process would break — which is a much more useful thing to know than an opinion about microservices.</p>
 <div class="callout"><p><strong>Re-measured for the video (08/11/2026 — api-backend @ 9076fb918, code files only, tests excluded).</strong> A function call took 2.0 ns; the same work over HTTP on 127.0.0.1 took 0.072 ms with keep-alive and 0.177 ms with a new connection (Node 22.23.3, median of 5 — about 35,500× and 88,000×). cron.service.ts now holds 40 cron.schedule calls, still guarded by the per-process _started flag, and embedQueue.service.ts is still an in-process array (const _jobs). On the video's machine OpenTelemetry cost −17.6% throughput (chapter 15) and extra processes gained +6.7% on I/O-bound work (chapter 16).</p></div>
 </div>
 
@@ -951,7 +951,7 @@ async function share(note, to, notify) { await notify(to, 'Ghi chú mới', note
   <div class="kv"><span>NOT debt</span><b>Ugly code nobody touches that blocks nothing. Leave it alone</b></div>
 </div>
 
-<p>The useful question is never "is this good code" but <strong>"what does this make expensive?"</strong>. The 28 route files bypassing the service layer (lesson 18.1) are debt precisely because they make one specific future change — applying a rule everywhere — cost twenty-eight edits instead of one. A 3.607-line seed file is not debt, because it makes nothing expensive.</p>
+<p>The useful question is never "is this good code" but <strong>"what does this make expensive?"</strong>. The 28 route files bypassing the service layer (lesson 18.1) are debt precisely because they make one specific future change — applying a rule everywhere — cost twenty-eight edits instead of one. A 3,607-line seed file is not debt, because it makes nothing expensive.</p>
 
 <h3>Three that were paid in this project, with receipts</h3>
 <div class="lz-flow">
@@ -1152,7 +1152,7 @@ async function share(note, to, notify) { await notify(to, 'Ghi chú mới', note
 
 khởi động toàn bộ: 3,63 giây</div>
 
-<p>Every line is a chapter. Sentry is chapter 15. Redis and the Socket.IO adapter are 12 and 11. The database connection with its measured 10ms is chapter 7. The index check is 7 again. The queue recovery scan is chapter 13 — the mitigation for the in-process queue whose trade-off was written down in the code. The cron registration is 13 as well. Nine lines, 3,63 seconds, and everything that must be true before a single request is served.</p>
+<p>Every line is a chapter. Sentry is chapter 15. Redis and the Socket.IO adapter are 12 and 11. The database connection with its measured 10ms is chapter 7. The index check is 7 again. The queue recovery scan is chapter 13 — the mitigation for the in-process queue whose trade-off was written down in the code. The cron registration is 13 as well. Nine lines, 3.63 seconds, and everything that must be true before a single request is served.</p>
 
 <h3>Before your first production deploy</h3>
 <div class="lz-flow">
@@ -1175,7 +1175,7 @@ khởi động toàn bộ: 3,63 giây</div>
 <p>Build something and put it in front of people. Every measurement here exists because a real system was serving real users and something needed explaining. That is the only reliable source of the questions worth answering.</p>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> This course is not written about a demo. It is written about the system serving the page you are reading — 244 TypeScript files, 80.454 lines, 248 database models, 95 migrations, 76 route groups, one VPS. Every "how this site does it" box in eighteen chapters was checked against the running code, including the parts where the honest answer was "it does not do this yet": no <code>/metrics</code>, no OpenTelemetry, no <code>AsyncLocalStorage</code>, 28 of 62 route files skipping the service layer, no <code>stop_grace_period</code>. A system you can describe accurately, including its gaps, is one you can improve. That is the last idea in the course, and the one the other seventeen chapters were quietly building toward.</p>
+<p><strong>How cuongthai.com does it.</strong> This course is not written about a demo. It is written about the system serving the page you are reading — 244 TypeScript files, 80,454 lines, 248 database models, 95 migrations, 76 route groups, one VPS. Every "how this site does it" box in eighteen chapters was checked against the running code, including the parts where the honest answer was "it does not do this yet": no <code>/metrics</code>, no OpenTelemetry, no <code>AsyncLocalStorage</code>, 28 of 62 route files skipping the service layer, no <code>stop_grace_period</code>. A system you can describe accurately, including its gaps, is one you can improve. That is the last idea in the course, and the one the other seventeen chapters were quietly building toward.</p>
 <div class="callout"><p><strong>Re-measured for the video (08/11/2026 — api-backend @ 9076fb918, code files only, tests excluded).</strong> 900 code files, 302,781 lines, 608 models, 243 migrations, 126 app.use('/api/v1…') lines; 50 of 150 route files skip the service layer. Still no /metrics and no OpenTelemetry, and still no stop_grace_period for the backend. One thing changed: AsyncLocalStorage is now used in four CT Work files. Docker's default stop grace re-measured 3.14 s on Docker Desktop 29.8.0 (lesson 17.3) — the documentation says 10 s, which is the point of idea 3.</p></div>
 </div>
 

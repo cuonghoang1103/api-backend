@@ -55,6 +55,13 @@
    "$ python3 bug3.py\n  File \"/home/an/hoc-python/bug3.py\", line 3\n    print(\"heavy\")\n    ^^^^^\nIndentationError: expected an indented block after 'if' statement on line 2"
   ]
  },
+ "0-2-loi-ten": {
+  "bam": "5e8c4b836b6e8d",
+  "ra": [
+   "$ python3 bug4.py\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/bug4.py\", line 2, in <module>\n    print(wieght * 4000)\n          ^^^^^^\nNameError: name 'wieght' is not defined. Did you mean: 'weight'?",
+   "$ python3 bug4.py\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/bug4.py\", line 2, in <module>\n    print(wieght * 4000)\n          ^^^^^^\nNameError: name 'wieght' is not defined. Did you mean: 'weight'?"
+  ]
+ },
  "0-2-argv": {
   "bam": "0e9622988dae60",
   "ra": [
@@ -63,10 +70,10 @@
   ]
  },
  "0-2-lab": {
-  "bam": "1c81dadee26f89",
+  "bam": "8b8cb535d9f527",
   "ra": [
-   "$ python3 receipt.py Lan 3 45000\nLan: 3 x 45,000 = 135,000 VND\n$ python3 receipt.py Lan; echo \"exit code $?\"\nusage: python3 receipt.py NAME ITEMS PRICE\nexit code 1\n$ python3 receipt.py Lan three 45000 2>&1 | tail -1\nValueError: invalid literal for int() with base 10: 'three'",
-   "$ python3 receipt.py Lan 3 45000\nLan: 3 x 45,000 = 135,000 VND\n$ python3 receipt.py Lan; echo \"exit code $?\"\nusage: python3 receipt.py NAME ITEMS PRICE\nexit code 1\n$ python3 receipt.py Lan three 45000 2>&1 | tail -1\nValueError: invalid literal for int() with base 10: 'three'"
+   "$ python3 receipt.py Lan 3 45000\nLan: 3 x 45,000 = 135,000 VND\n$ python3 receipt.py Lan; echo \"exit code $?\"\nusage: python3 receipt.py NAME ITEMS PRICE\nexit code 1\n$ python3 receipt.py Lan three 45000\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/receipt.py\", line 5, in <module>\n    name, items, price = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])\n                                      ~~~^^^^^^^^^^^^^\nValueError: invalid literal for int() with base 10: 'three'",
+   "$ python3 receipt.py Lan 3 45000\nLan: 3 x 45,000 = 135,000 VND\n$ python3 receipt.py Lan; echo \"exit code $?\"\nusage: python3 receipt.py NAME ITEMS PRICE\nexit code 1\n$ python3 receipt.py Lan three 45000\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/receipt.py\", line 5, in <module>\n    name, items, price = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])\n                                      ~~~^^^^^^^^^^^^^\nValueError: invalid literal for int() with base 10: 'three'"
   ]
  },
  "0-3-js": {
@@ -91,10 +98,10 @@
   ]
  },
  "0-3-vet": {
-  "bam": "029ed50fb08b56",
+  "bam": "26ffad2a77f7d8",
   "ra": [
-   "{\"buoc\": [{\"ma\": \"today = [\\\"HN-01\\\", \\\"HN-02\\\"]\", \"bien\": {\"today\": \"#1 ['HN-01', 'HN-02']\"}, \"out\": \"\"}, {\"ma\": \"backup = today\", \"bien\": {\"today\": \"#1 ['HN-01', 'HN-02']\", \"backup\": \"#1 ['HN-01', 'HN-02']\"}, \"out\": \"\"}, {\"ma\": \"copy = today[:]\", \"bien\": {\"today\": \"#1 ['HN-01', 'HN-02']\", \"backup\": \"#1 ['HN-01', 'HN-02']\", \"copy\": \"#2 ['HN-01', 'HN-02']\"}, \"out\": \"\"}, {\"ma\": \"today.append(\\\"HN-03\\\")\", \"bien\": {\"today\": \"#1 ['HN-01', 'HN-02', 'HN-03']\", \"backup\": \"#1 ['HN-01', 'HN-02', 'HN-03']\", \"copy\": \"#2 ['HN-01', 'HN-02']\"}, \"out\": \"\"}, {\"ma\": \"today = [\\\"DN-01\\\"]\", \"bien\": {\"today\": \"#3 ['DN-01']\", \"backup\": \"#1 ['HN-01', 'HN-02', 'HN-03']\", \"copy\": \"#2 ['HN-01', 'HN-02']\"}, \"out\": \"\"}]}",
-   "{\"buoc\": [{\"ma\": \"today = [\\\"HN-01\\\", \\\"HN-02\\\"]\", \"bien\": {\"today\": \"#1 ['HN-01', 'HN-02']\"}, \"out\": \"\"}, {\"ma\": \"backup = today\", \"bien\": {\"today\": \"#1 ['HN-01', 'HN-02']\", \"backup\": \"#1 ['HN-01', 'HN-02']\"}, \"out\": \"\"}, {\"ma\": \"copy = today[:]\", \"bien\": {\"today\": \"#1 ['HN-01', 'HN-02']\", \"backup\": \"#1 ['HN-01', 'HN-02']\", \"copy\": \"#2 ['HN-01', 'HN-02']\"}, \"out\": \"\"}, {\"ma\": \"today.append(\\\"HN-03\\\")\", \"bien\": {\"today\": \"#1 ['HN-01', 'HN-02', 'HN-03']\", \"backup\": \"#1 ['HN-01', 'HN-02', 'HN-03']\", \"copy\": \"#2 ['HN-01', 'HN-02']\"}, \"out\": \"\"}, {\"ma\": \"today = [\\\"DN-01\\\"]\", \"bien\": {\"today\": \"#3 ['DN-01']\", \"backup\": \"#1 ['HN-01', 'HN-02', 'HN-03']\", \"copy\": \"#2 ['HN-01', 'HN-02']\"}, \"out\": \"\"}]}"
+   "{\"buoc\": [{\"ma\": \"today = [\\\"HN-01\\\", \\\"HN-02\\\"]\", \"bien\": {\"today\": \"#1 ['HN-01', 'HN-02']\"}, \"out\": \"\"}, {\"ma\": \"backup = today\", \"bien\": {\"today\": \"#1 ['HN-01', 'HN-02']\", \"backup\": \"#1 ['HN-01', 'HN-02']\"}, \"out\": \"\"}, {\"ma\": \"spare = today[:]\", \"bien\": {\"today\": \"#1 ['HN-01', 'HN-02']\", \"backup\": \"#1 ['HN-01', 'HN-02']\", \"spare\": \"#2 ['HN-01', 'HN-02']\"}, \"out\": \"\"}, {\"ma\": \"today.append(\\\"HN-03\\\")\", \"bien\": {\"today\": \"#1 ['HN-01', 'HN-02', 'HN-03']\", \"backup\": \"#1 ['HN-01', 'HN-02', 'HN-03']\", \"spare\": \"#2 ['HN-01', 'HN-02']\"}, \"out\": \"\"}, {\"ma\": \"today = [\\\"DN-01\\\"]\", \"bien\": {\"today\": \"#3 ['DN-01']\", \"backup\": \"#1 ['HN-01', 'HN-02', 'HN-03']\", \"spare\": \"#2 ['HN-01', 'HN-02']\"}, \"out\": \"\"}]}",
+   "{\"buoc\": [{\"ma\": \"today = [\\\"HN-01\\\", \\\"HN-02\\\"]\", \"bien\": {\"today\": \"#1 ['HN-01', 'HN-02']\"}, \"out\": \"\"}, {\"ma\": \"backup = today\", \"bien\": {\"today\": \"#1 ['HN-01', 'HN-02']\", \"backup\": \"#1 ['HN-01', 'HN-02']\"}, \"out\": \"\"}, {\"ma\": \"spare = today[:]\", \"bien\": {\"today\": \"#1 ['HN-01', 'HN-02']\", \"backup\": \"#1 ['HN-01', 'HN-02']\", \"spare\": \"#2 ['HN-01', 'HN-02']\"}, \"out\": \"\"}, {\"ma\": \"today.append(\\\"HN-03\\\")\", \"bien\": {\"today\": \"#1 ['HN-01', 'HN-02', 'HN-03']\", \"backup\": \"#1 ['HN-01', 'HN-02', 'HN-03']\", \"spare\": \"#2 ['HN-01', 'HN-02']\"}, \"out\": \"\"}, {\"ma\": \"today = [\\\"DN-01\\\"]\", \"bien\": {\"today\": \"#3 ['DN-01']\", \"backup\": \"#1 ['HN-01', 'HN-02', 'HN-03']\", \"spare\": \"#2 ['HN-01', 'HN-02']\"}, \"out\": \"\"}]}"
   ]
  },
  "0-3-lab": {
@@ -175,7 +182,7 @@
   ]
  },
  "1-2-nfc": {
-  "bam": "6f6022d03b9064",
+  "bam": "60379caa2dd204",
   "ra": [
    "$ python3 same.py\nHuế Huế False 3 5\nTrue 3\nTrue",
    "$ python3 same.py\nHuế Huế False 3 5\nTrue 3\nTrue"
@@ -189,10 +196,10 @@
   ]
  },
  "1-2-lab": {
-  "bam": "b852a3af733962",
+  "bam": "942b9b7cd6c012",
   "ra": [
-   "$ python3 contact.py\n['0912345678', '0912345678', '0912345678', None, None]\nle-thi-hoa do-duc",
-   "$ python3 contact.py\n['0912345678', '0912345678', '0912345678', None, None]\nle-thi-hoa do-duc"
+   "$ python3 contact.py\n['0912345678', '0912345678', '0912345678', '0849123456', None, None]\nle-thi-hoa do-duc",
+   "$ python3 contact.py\n['0912345678', '0912345678', '0912345678', '0849123456', None, None]\nle-thi-hoa do-duc"
   ]
  },
  "1-3-if": {
@@ -238,10 +245,10 @@
   ]
  },
  "1-3-lab": {
-  "bam": "66f1983fd316d1",
+  "bam": "8ee4fa2400b149",
   "ra": [
-   "$ python3 status.py\n(60, 60) on time\n(75, 60) late\n(76, 60) very late\n(0, 0) on time\n(5, 0) late\n(30,) no limit\n(-1, 60) wrong input",
-   "$ python3 status.py\n(60, 60) on time\n(75, 60) late\n(76, 60) very late\n(0, 0) on time\n(5, 0) late\n(30,) no limit\n(-1, 60) wrong input"
+   "$ python3 status.py\n60 60 on time\n75 60 late\n76 60 very late\n0 0 on time\n5 0 late\n30 None no limit\n-1 60 wrong input",
+   "$ python3 status.py\n60 60 on time\n75 60 late\n76 60 very late\n0 0 on time\n5 0 late\n30 None no limit\n-1 60 wrong input"
   ]
  },
  "1-4-for": {
@@ -258,11 +265,32 @@
    "{\"buoc\": [{\"ma\": \"best = None\", \"bien\": {\"best\": \"None\"}, \"out\": \"\"}, {\"ma\": \"for minutes in [25, 12, 18]:\", \"bien\": {\"best\": \"None\", \"minutes\": \"25\"}, \"out\": \"\"}, {\"ma\": \"    if best is None or minutes < best:\", \"bien\": {\"best\": \"None\", \"minutes\": \"25\"}, \"out\": \"\"}, {\"ma\": \"        best = minutes\", \"bien\": {\"best\": \"25\", \"minutes\": \"25\"}, \"out\": \"\"}, {\"ma\": \"for minutes in [25, 12, 18]:\", \"bien\": {\"best\": \"25\", \"minutes\": \"12\"}, \"out\": \"\"}, {\"ma\": \"    if best is None or minutes < best:\", \"bien\": {\"best\": \"25\", \"minutes\": \"12\"}, \"out\": \"\"}, {\"ma\": \"        best = minutes\", \"bien\": {\"best\": \"12\", \"minutes\": \"12\"}, \"out\": \"\"}, {\"ma\": \"for minutes in [25, 12, 18]:\", \"bien\": {\"best\": \"12\", \"minutes\": \"18\"}, \"out\": \"\"}, {\"ma\": \"    if best is None or minutes < best:\", \"bien\": {\"best\": \"12\", \"minutes\": \"18\"}, \"out\": \"\"}, {\"ma\": \"for minutes in [25, 12, 18]:\", \"bien\": {\"best\": \"12\", \"minutes\": \"18\"}, \"out\": \"\"}]}"
   ]
  },
+ "1-4-kho": {
+  "bam": "890fdac948b316",
+  "ra": [
+   "$ python3 stock.py\nday 1 left 15\nday 2 left 7\nday 3 left 0\norder again after 3 days",
+   "$ python3 stock.py\nday 1 left 15\nday 2 left 7\nday 3 left 0\norder again after 3 days"
+  ]
+ },
+ "1-4-hoi": {
+  "bam": "de923280f750f8",
+  "ra": [
+   "$ python3 ask.py\nCode (empty = stop): SM-1\nnoted: SM-1\nCode (empty = stop): SM-2\nnoted: SM-2\nCode (empty = stop): \n",
+   "$ python3 ask.py\nCode (empty = stop): SM-1\nnoted: SM-1\nCode (empty = stop): SM-2\nnoted: SM-2\nCode (empty = stop): \n"
+  ]
+ },
  "1-4-while": {
-  "bam": "1c780940cf9724",
+  "bam": "5fb19621355335",
   "ra": [
    "$ python3 retry.py\nattempt 1 failed\nattempt 2 failed\nanswer at attempt 3\n49",
    "$ python3 retry.py\nattempt 1 failed\nattempt 2 failed\nanswer at attempt 3\n49"
+  ]
+ },
+ "1-4-tien": {
+  "bam": "ffbd5dfe7744b1",
+  "ra": [
+   "$ python3 amount.py\n'45000' 45000\n'12.500đ' 12500\n'1.250.000 VND' 1250000\n'1,250,000' 1250000\n'0' 0\nrefused:\n'12.5 đ' None\n'12,5' None\n'1250.000' None\n'1.250,00' None\n'' None\n'abc' None\n'-5000' None\n'100²' None",
+   "$ python3 amount.py\n'45000' 45000\n'12.500đ' 12500\n'1.250.000 VND' 1250000\n'1,250,000' 1250000\n'0' 0\nrefused:\n'12.5 đ' None\n'12,5' None\n'1250.000' None\n'1.250,00' None\n'' None\n'abc' None\n'-5000' None\n'100²' None"
   ]
  },
  "1-4-xoa": {
@@ -287,7 +315,7 @@
   ]
  },
  "1-5-lab": {
-  "bam": "e1b44d924a4d51",
+  "bam": "f5543bf43d9358",
   "ra": [
    "$ python3 day_sheet.py\nline  4 rejected (city): SM-004;;90.000;ok\nline  5 rejected (amount): SM-005; HCM ; abc ; ok\nline  9 rejected (duplicate): SM-007;HN;1.250.000 VND;late\nline 10 rejected (fields): SM-008; HCM; 80.000\n\nCity   Orders  Late         Sum\nDN          2     1     220,000\nHCM         1     0     310,000\nHN          3     1   1,430,000",
    "$ python3 day_sheet.py\nline  4 rejected (city): SM-004;;90.000;ok\nline  5 rejected (amount): SM-005; HCM ; abc ; ok\nline  9 rejected (duplicate): SM-007;HN;1.250.000 VND;late\nline 10 rejected (fields): SM-008; HCM; 80.000\n\nCity   Orders  Late         Sum\nDN          2     1     220,000\nHCM         1     0     310,000\nHN          3     1   1,430,000"
@@ -322,7 +350,7 @@
   ]
  },
  "2-1-lab": {
-  "bam": "ee64ab0792fb9e",
+  "bam": "b865484d5bd3db",
   "ra": [
    "$ python3 summary.py\n3 orders, 135,000 VND, average 45,000\n2 orders, 30 USD, average 15\nno orders\n2 orders, 4,000 VND, average 2,000",
    "$ python3 summary.py\n3 orders, 135,000 VND, average 45,000\n2 orders, 30 USD, average 15\nno orders\n2 orders, 4,000 VND, average 2,000"
@@ -364,7 +392,7 @@
   ]
  },
  "2-2-lab": {
-  "bam": "1fcf510e6ab1f7",
+  "bam": "aa814eb7df5d33",
   "ra": [
    "$ python3 register.py\n['An', 'Binh']\n['Binh']\n[True, True, False]",
    "$ python3 register.py\n['An', 'Binh']\n['Binh']\n[True, True, False]"
@@ -378,10 +406,10 @@
   ]
  },
  "2-3-khong-thay": {
-  "bam": "60a49998bda365",
+  "bam": "a8a99485ea1bdd",
   "ra": [
-   "$ python3 app.py 2>&1 | tail -1\nModuleNotFoundError: No module named 'request'",
-   "$ python3 app.py 2>&1 | tail -1\nModuleNotFoundError: No module named 'request'"
+   "$ python3 app.py\n…\nModuleNotFoundError: No module named 'request'",
+   "$ python3 app.py\n…\nModuleNotFoundError: No module named 'request'"
   ]
  },
  "2-3-che": {
@@ -392,45 +420,73 @@
   ]
  },
  "2-3-vong": {
-  "bam": "6f5900fe76c005",
+  "bam": "5cabbf46f78577",
   "ra": [
-   "$ python3 app.py 2>&1 | tail -3\n  File \"/home/an/hoc-python/customers.py\", line 1, in <module>\n    from orders import label\nImportError: cannot import name 'label' from 'orders' (consider renaming '/home/an/hoc-python/orders.py' if it has the same name as a library you intended to import)",
-   "$ python3 app.py 2>&1 | tail -3\n  File \"/home/an/hoc-python/customers.py\", line 1, in <module>\n    from orders import label\nImportError: cannot import name 'label' from 'orders' (consider renaming '/home/an/hoc-python/orders.py' if it has the same name as a library you intended to import)"
+   "$ python3 app.py\n…\n  File \"/home/an/hoc-python/customers.py\", line 1, in <module>\n    from orders import label\nImportError: cannot import name 'label' from 'orders' (consider renaming '/home/an/hoc-python/orders.py' if it has the same name as a library you intended to import)",
+   "$ python3 app.py\n…\n  File \"/home/an/hoc-python/customers.py\", line 1, in <module>\n    from orders import label\nImportError: cannot import name 'label' from 'orders' (consider renaming '/home/an/hoc-python/orders.py' if it has the same name as a library you intended to import)"
+  ]
+ },
+ "2-3-assert": {
+  "bam": "c5b47a9e8afeec",
+  "ra": [
+   "$ python3 fees.py\nfees: all checks passed\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/fees.py\", line 9, in <module>\n    assert fee(2) == 24_000\n           ^^^^^^^^^^^^^^^^\nAssertionError",
+   "$ python3 fees.py\nfees: all checks passed\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/fees.py\", line 9, in <module>\n    assert fee(2) == 24_000\n           ^^^^^^^^^^^^^^^^\nAssertionError"
   ]
  },
  "2-3-lab": {
-  "bam": "3f3407a97dbd46",
+  "bam": "e695816a9c5372",
   "ra": [
-   "$ python3 parsing.py\nparsing: all checks passed\n$ python3 report.py\n180000",
-   "$ python3 parsing.py\nparsing: all checks passed\n$ python3 report.py\n180000"
+   "$ python3 parsing.py\nparsing: all checks passed\n$ python3 report.py\nline  4 rejected (city): SM-004;;90.000;ok\nline  5 rejected (amount): SM-005; HCM ; abc ; ok\nline  9 rejected (duplicate): SM-007;HN;1.250.000 VND;late\nline 10 rejected (fields): SM-008; HCM; 80.000\n\nCity   Orders  Late         Sum\nDN          2     1     220,000\nHCM         1     0     310,000\nHN          3     1   1,430,000",
+   "$ python3 parsing.py\nparsing: all checks passed\n$ python3 report.py\nline  4 rejected (city): SM-004;;90.000;ok\nline  5 rejected (amount): SM-005; HCM ; abc ; ok\nline  9 rejected (duplicate): SM-007;HN;1.250.000 VND;late\nline 10 rejected (fields): SM-008; HCM; 80.000\n\nCity   Orders  Late         Sum\nDN          2     1     220,000\nHCM         1     0     310,000\nHN          3     1   1,430,000"
+  ]
+ },
+ "2-3-lab-csv": {
+  "bam": "1082cb74d8277b",
+  "ra": [
+   "$ python3 -c \"import csv; csv.reader\"\n…\nAttributeError: module 'csv' has no attribute 'reader' (consider renaming '/home/an/hoc-python/csv.py' since it has the same name as the standard library module named 'csv' and prevents importing that standard library module)",
+   "$ python3 -c \"import csv; csv.reader\"\n…\nAttributeError: module 'csv' has no attribute 'reader' (consider renaming '/home/an/hoc-python/csv.py' since it has the same name as the standard library module named 'csv' and prevents importing that standard library module)"
   ]
  },
  "2-4-pkg": {
-  "bam": "1a1150fe1bde6b",
+  "bam": "376b4c9fc20c30",
   "ra": [
-   "$ cd src && python3 -m saomai 135.000 45.000đ abc\n2 of 3 lines, 180,000 VND",
-   "$ cd src && python3 -m saomai 135.000 45.000đ abc\n2 of 3 lines, 180,000 VND"
+   "$ cd src\n$ python3 -m saomai 135.000 45.000đ abc\n2 of 3 lines, 180,000 VND",
+   "$ cd src\n$ python3 -m saomai 135.000 45.000đ abc\n2 of 3 lines, 180,000 VND"
   ]
  },
  "2-4-tuong-doi": {
-  "bam": "6ae21e65e54c61",
+  "bam": "16a27f428595e2",
   "ra": [
-   "$ python3 saomai/report.py 2>&1 | tail -1\nImportError: attempted relative import with no known parent package\n$ python3 -m saomai.report\n7",
-   "$ python3 saomai/report.py 2>&1 | tail -1\nImportError: attempted relative import with no known parent package\n$ python3 -m saomai.report\n7"
+   "$ python3 saomai/report.py\n…\nImportError: attempted relative import with no known parent package\n$ python3 -m saomai.report\n7",
+   "$ python3 saomai/report.py\n…\nImportError: attempted relative import with no known parent package\n$ python3 -m saomai.report\n7"
+  ]
+ },
+ "2-4-uv": {
+  "bam": "6ae20bb0aa3765",
+  "ra": [
+   "$ uv sync\nUsing CPython 3.15.3\nCreating virtual environment at: .venv\nResolved 1 package in … ms\n   Building saomai @ file:///home/an/hoc-python\n      Built saomai @ file:///home/an/hoc-python\nPrepared 1 package in … ms\nInstalled 1 package in … ms\n + saomai==0.1.0 (from file:///home/an/hoc-python)\n$ uv run saomai 135.000 45.000đ abc\n2 of 3 lines, 180,000 VND\n$ uv run python -m saomai 12.5 1.250.000\n1 of 2 lines, 1,250,000 VND",
+   "$ uv sync\nUsing CPython 3.15.3\nCreating virtual environment at: .venv\nResolved 1 package in … ms\n   Building saomai @ file:///home/an/hoc-python\n      Built saomai @ file:///home/an/hoc-python\nPrepared 1 package in … ms\nInstalled 1 package in … ms\n + saomai==0.1.0 (from file:///home/an/hoc-python)\n$ uv run saomai 135.000 45.000đ abc\n2 of 3 lines, 180,000 VND\n$ uv run python -m saomai 12.5 1.250.000\n1 of 2 lines, 1,250,000 VND"
+  ]
+ },
+ "2-4-lab": {
+  "bam": "3ae8bd726b52c1",
+  "ra": [
+   "$ uv sync -q\n$ uv run saomai day.txt\nline  4 rejected (city): SM-004;;90.000;ok\nline  5 rejected (amount): SM-005; HCM ; abc ; ok\nline  9 rejected (duplicate): SM-007;HN;1.250.000 VND;late\nline 10 rejected (fields): SM-008; HCM; 80.000\n\nCity   Orders  Late         Sum\nDN          2     1     220,000\nHCM         1     0     310,000\nHN          3     1   1,430,000\n$ uv run saomai; echo \"exit code $?\"\nusage: saomai FILE\nexit code 1",
+   "$ uv sync -q\n$ uv run saomai day.txt\nline  4 rejected (city): SM-004;;90.000;ok\nline  5 rejected (amount): SM-005; HCM ; abc ; ok\nline  9 rejected (duplicate): SM-007;HN;1.250.000 VND;late\nline 10 rejected (fields): SM-008; HCM; 80.000\n\nCity   Orders  Late         Sum\nDN          2     1     220,000\nHCM         1     0     310,000\nHN          3     1   1,430,000\n$ uv run saomai; echo \"exit code $?\"\nusage: saomai FILE\nexit code 1"
   ]
  },
  "2-5-lab": {
-  "bam": "d9732e604b4071",
+  "bam": "e72bfdc5f1e419",
   "ra": [
-   "$ python3 rules.py\n  27,000 [('base', 27000)]\n  32,000 [('base', 27000), ('distance', 5000)]\n  29,000 [('base', 19000), ('express', 9500), ('round_up', 500)]\n 235,000 [('base', 255000), ('regular_customer', -20000)]\nFriday: 32000",
-   "$ python3 rules.py\n  27,000 [('base', 27000)]\n  32,000 [('base', 27000), ('distance', 5000)]\n  29,000 [('base', 19000), ('express', 9500), ('round_up', 500)]\n 235,000 [('base', 255000), ('regular_customer', -20000)]\nFriday: 32000"
+   "$ python3 rules.py\n  27,000 [('base', 27000)]\n  32,000 [('base', 27000), ('distance', 5000)]\n  29,000 [('base', 19000), ('express', 9500), ('round_up', 500)]\n 235,000 [('base', 255000), ('regular_customer', -20000)]\n  44,000 [('base', 27000), ('distance', 5000), ('express', 16000), ('regular_customer', -4800), ('round_up', 800)]\nFriday: 32000",
+   "$ python3 rules.py\n  27,000 [('base', 27000)]\n  32,000 [('base', 27000), ('distance', 5000)]\n  29,000 [('base', 19000), ('express', 9500), ('round_up', 500)]\n 235,000 [('base', 255000), ('regular_customer', -20000)]\n  44,000 [('base', 27000), ('distance', 5000), ('express', 16000), ('regular_customer', -4800), ('round_up', 800)]\nFriday: 32000"
   ]
  },
  "3-1-list": {
-  "bam": "576d86ce200569",
+  "bam": "3cba0a041fe26c",
   "ra": [
-   "$ python3 queue.py\n['HP', 'HN', 'HCM', 'CT'] HUE 2 1\n[5, 12, 40] [40, 5, 12]\nNone [5, 12, 40]\n[5, 12, 40, 99] [5, 12, 40, 5, 12, 40] True",
-   "$ python3 queue.py\n['HP', 'HN', 'HCM', 'CT'] HUE 2 1\n[5, 12, 40] [40, 5, 12]\nNone [5, 12, 40]\n[5, 12, 40, 99] [5, 12, 40, 5, 12, 40] True"
+   "$ python3 stops.py\n['HP', 'HN', 'HCM', 'CT'] HUE 2 1\n[5, 12, 40] [40, 5, 12]\nNone [5, 12, 40]\n[5, 12, 40, 99] [5, 12, 40, 5, 12, 40] True",
+   "$ python3 stops.py\n['HP', 'HN', 'HCM', 'CT'] HUE 2 1\n[5, 12, 40] [40, 5, 12]\nNone [5, 12, 40]\n[5, 12, 40, 99] [5, 12, 40, 5, 12, 40] True"
   ]
  },
  "3-1-sap": {
@@ -448,10 +504,10 @@
   ]
  },
  "3-1-chep": {
-  "bam": "8067d35325c62c",
+  "bam": "ad26be69148de2",
   "ra": [
-   "{\"buoc\": [{\"ma\": \"week = [[\\\"HN\\\", 3], [\\\"DN\\\", 5]]\", \"bien\": {\"week\": \"#1 [['HN', 3], ['DN', 5]]\"}, \"out\": \"\"}, {\"ma\": \"copy = week[:]\", \"bien\": {\"week\": \"#1 [['HN', 3], ['DN', 5]]\", \"copy\": \"#2 [['HN', 3], ['DN', 5]]\"}, \"out\": \"\"}, {\"ma\": \"copy.append([\\\"HP\\\", 1])\", \"bien\": {\"week\": \"#1 [['HN', 3], ['DN', 5]]\", \"copy\": \"#2 [['HN', 3], ['DN', 5], ['HP', 1]]\"}, \"out\": \"\"}, {\"ma\": \"copy[0][1] = 99\", \"bien\": {\"week\": \"#1 [['HN', 99], ['DN', 5]]\", \"copy\": \"#2 [['HN', 99], ['DN', 5], ['HP', 1]]\"}, \"out\": \"\"}]}",
-   "{\"buoc\": [{\"ma\": \"week = [[\\\"HN\\\", 3], [\\\"DN\\\", 5]]\", \"bien\": {\"week\": \"#1 [['HN', 3], ['DN', 5]]\"}, \"out\": \"\"}, {\"ma\": \"copy = week[:]\", \"bien\": {\"week\": \"#1 [['HN', 3], ['DN', 5]]\", \"copy\": \"#2 [['HN', 3], ['DN', 5]]\"}, \"out\": \"\"}, {\"ma\": \"copy.append([\\\"HP\\\", 1])\", \"bien\": {\"week\": \"#1 [['HN', 3], ['DN', 5]]\", \"copy\": \"#2 [['HN', 3], ['DN', 5], ['HP', 1]]\"}, \"out\": \"\"}, {\"ma\": \"copy[0][1] = 99\", \"bien\": {\"week\": \"#1 [['HN', 99], ['DN', 5]]\", \"copy\": \"#2 [['HN', 99], ['DN', 5], ['HP', 1]]\"}, \"out\": \"\"}]}"
+   "{\"buoc\": [{\"ma\": \"week = [[\\\"HN\\\", 3], [\\\"DN\\\", 5]]\", \"bien\": {\"week\": \"#1 [['HN', 3], ['DN', 5]]\"}, \"out\": \"\"}, {\"ma\": \"backup = week[:]\", \"bien\": {\"week\": \"#1 [['HN', 3], ['DN', 5]]\", \"backup\": \"#2 [['HN', 3], ['DN', 5]]\"}, \"out\": \"\"}, {\"ma\": \"backup.append([\\\"HP\\\", 1])\", \"bien\": {\"week\": \"#1 [['HN', 3], ['DN', 5]]\", \"backup\": \"#2 [['HN', 3], ['DN', 5], ['HP', 1]]\"}, \"out\": \"\"}, {\"ma\": \"backup[0][1] = 99\", \"bien\": {\"week\": \"#1 [['HN', 99], ['DN', 5]]\", \"backup\": \"#2 [['HN', 99], ['DN', 5], ['HP', 1]]\"}, \"out\": \"\"}]}",
+   "{\"buoc\": [{\"ma\": \"week = [[\\\"HN\\\", 3], [\\\"DN\\\", 5]]\", \"bien\": {\"week\": \"#1 [['HN', 3], ['DN', 5]]\"}, \"out\": \"\"}, {\"ma\": \"backup = week[:]\", \"bien\": {\"week\": \"#1 [['HN', 3], ['DN', 5]]\", \"backup\": \"#2 [['HN', 3], ['DN', 5]]\"}, \"out\": \"\"}, {\"ma\": \"backup.append([\\\"HP\\\", 1])\", \"bien\": {\"week\": \"#1 [['HN', 3], ['DN', 5]]\", \"backup\": \"#2 [['HN', 3], ['DN', 5], ['HP', 1]]\"}, \"out\": \"\"}, {\"ma\": \"backup[0][1] = 99\", \"bien\": {\"week\": \"#1 [['HN', 99], ['DN', 5]]\", \"backup\": \"#2 [['HN', 99], ['DN', 5], ['HP', 1]]\"}, \"out\": \"\"}]}"
   ]
  },
  "3-1-luoi": {
@@ -483,10 +539,10 @@
   ]
  },
  "3-2-dem": {
-  "bam": "1a12995a2d81d3",
+  "bam": "cab0249bdc169a",
   "ra": [
-   "$ python3 group.py\n{'HN': 3, 'DN': 1, 'HCM': 1}\n[('HN', 3)] 0\n{'HN': [35, 95, 20], 'DN': [80], 'HCM': [40]}\n{'HN': 50, 'DN': 80, 'HCM': 40}",
-   "$ python3 group.py\n{'HN': 3, 'DN': 1, 'HCM': 1}\n[('HN', 3)] 0\n{'HN': [35, 95, 20], 'DN': [80], 'HCM': [40]}\n{'HN': 50, 'DN': 80, 'HCM': 40}"
+   "$ python3 group.py\n{'HN': 3, 'DN': 1, 'HCM': 1}\n[('HN', 3)] 0\n{'HN': [35, 95, 20], 'DN': [80], 'HCM': [40]}\nHN average 50\nDN average 80\nHCM average 40",
+   "$ python3 group.py\n{'HN': 3, 'DN': 1, 'HCM': 1}\n[('HN', 3)] 0\n{'HN': [35, 95, 20], 'DN': [80], 'HCM': [40]}\nHN average 50\nDN average 80\nHCM average 40"
   ]
  },
  "3-2-khoa": {
@@ -539,10 +595,10 @@
   ]
  },
  "3-3-lab": {
-  "bam": "e6b0d70ab210d1",
+  "bam": "fee1265cb51e14",
   "ra": [
-   "$ python3 staff.py\n['LAN', 'MINH', 'HOA']\n{'Lan': 12, 'Minh': 7}\n['DN', 'HN']\n['Lan: 12', 'Minh: 7', 'Hoa: 0']\nMinh",
-   "$ python3 staff.py\n['LAN', 'MINH', 'HOA']\n{'Lan': 12, 'Minh': 7}\n['DN', 'HN']\n['Lan: 12', 'Minh: 7', 'Hoa: 0']\nMinh"
+   "$ python3 staff.py\n['LAN', 'MINH', 'HOA']\n{'Lan': 12, 'Minh': 7}\n['DN', 'HN']\n['Lan: 12', 'Minh: 7', 'Hoa: 0']\nMinh\n['LAN', 'MINH', 'HOA']",
+   "$ python3 staff.py\n['LAN', 'MINH', 'HOA']\n{'Lan': 12, 'Minh': 7}\n['DN', 'HN']\n['Lan: 12', 'Minh: 7', 'Hoa: 0']\nMinh\n['LAN', 'MINH', 'HOA']"
   ]
  },
  "3-4-next": {
@@ -553,10 +609,10 @@
   ]
  },
  "3-4-yield": {
-  "bam": "8c5aa27b3b9a51",
+  "bam": "130428dbc59d4a",
   "ra": [
-   "$ python3 numbers.py\nnothing has run yet\n  [started]\nSM-7\n  [continued]\nSM-8",
-   "$ python3 numbers.py\nnothing has run yet\n  [started]\nSM-7\n  [continued]\nSM-8"
+   "$ python3 codes.py\nnothing has run yet\n  [started]\nSM-7\n  [continued]\nSM-8",
+   "$ python3 codes.py\nnothing has run yet\n  [started]\nSM-7\n  [continued]\nSM-8"
   ]
  },
  "3-4-bo-nho": {
@@ -608,11 +664,11 @@
    "$ python3 shipment.py\nSM-1 delivered | SM-2 new\nrefused: SM-1 is already delivered\nrefused: SM-3: weight must be positive, got 0"
   ]
  },
- "4-1-vet": {
-  "bam": "5ca3e73bf09e4b",
+ "4-1-hop": {
+  "bam": "a8c9a6018a896d",
   "ra": [
-   "{\"buoc\": [{\"ma\": \"class Box:\", \"bien\": {}, \"out\": \"\"}, {\"ma\": \"class Box:\", \"bien\": {}, \"out\": \"\"}, {\"ma\": \"    items = []              # belongs to the class: ONE list for all\", \"bien\": {}, \"out\": \"\"}, {\"ma\": \"    def __init__(self, name):\", \"bien\": {}, \"out\": \"\"}, {\"ma\": \"class Box:\", \"bien\": {}, \"out\": \"\"}, {\"ma\": \"a = Box(\\\"a\\\")\", \"bien\": {\"self\": \"#1 <__vet__.Box object at 0x1085346e0>\", \"name\": \"'a'\"}, \"out\": \"\"}, {\"ma\": \"        self.name = name\", \"bien\": {\"self\": \"#1 <__vet__.Box object at 0x1085346e0>\", \"name\": \"'a'\"}, \"out\": \"\"}, {\"ma\": \"a = Box(\\\"a\\\")\", \"bien\": {}, \"out\": \"\"}, {\"ma\": \"b = Box(\\\"b\\\")\", \"bien\": {\"self\": \"#2 <__vet__.Box object at 0x1082bac10>\", \"name\": \"'b'\"}, \"out\": \"\"}, {\"ma\": \"        self.name = name\", \"bien\": {\"self\": \"#2 <__vet__.Box object at 0x1082bac10>\", \"name\": \"'b'\"}, \"out\": \"\"}, {\"ma\": \"b = Box(\\\"b\\\")\", \"bien\": {}, \"out\": \"\"}, {\"ma\": \"a.items.append(\\\"tea\\\")\", \"bien\": {}, \"out\": \"\"}, {\"ma\": \"in_b = b.items\", \"bien\": {\"in_b\": \"#3 ['tea']\"}, \"out\": \"\"}]}",
-   "{\"buoc\": [{\"ma\": \"class Box:\", \"bien\": {}, \"out\": \"\"}, {\"ma\": \"class Box:\", \"bien\": {}, \"out\": \"\"}, {\"ma\": \"    items = []              # belongs to the class: ONE list for all\", \"bien\": {}, \"out\": \"\"}, {\"ma\": \"    def __init__(self, name):\", \"bien\": {}, \"out\": \"\"}, {\"ma\": \"class Box:\", \"bien\": {}, \"out\": \"\"}, {\"ma\": \"a = Box(\\\"a\\\")\", \"bien\": {\"self\": \"#1 <__vet__.Box object at 0x1085346e0>\", \"name\": \"'a'\"}, \"out\": \"\"}, {\"ma\": \"        self.name = name\", \"bien\": {\"self\": \"#1 <__vet__.Box object at 0x1085346e0>\", \"name\": \"'a'\"}, \"out\": \"\"}, {\"ma\": \"a = Box(\\\"a\\\")\", \"bien\": {}, \"out\": \"\"}, {\"ma\": \"b = Box(\\\"b\\\")\", \"bien\": {\"self\": \"#2 <__vet__.Box object at 0x1082bac10>\", \"name\": \"'b'\"}, \"out\": \"\"}, {\"ma\": \"        self.name = name\", \"bien\": {\"self\": \"#2 <__vet__.Box object at 0x1082bac10>\", \"name\": \"'b'\"}, \"out\": \"\"}, {\"ma\": \"b = Box(\\\"b\\\")\", \"bien\": {}, \"out\": \"\"}, {\"ma\": \"a.items.append(\\\"tea\\\")\", \"bien\": {}, \"out\": \"\"}, {\"ma\": \"in_b = b.items\", \"bien\": {\"in_b\": \"#3 ['tea']\"}, \"out\": \"\"}]}"
+   "$ python3 box.py\na ['tea']\nb ['tea']\nthe same list: True",
+   "$ python3 box.py\na ['tea']\nb ['tea']\nthe same list: True"
   ]
  },
  "4-1-property": {
@@ -651,14 +707,14 @@
   ]
  },
  "4-2-abc": {
-  "bam": "00055d8e384fe8",
+  "bam": "df35cb468ef86e",
   "ra": [
-   "$ python3 store.py 2>&1 | tail -1\nTypeError: Can't instantiate abstract class Forgotten without an implementation for abstract method 'save'",
-   "$ python3 store.py 2>&1 | tail -1\nTypeError: Can't instantiate abstract class Forgotten without an implementation for abstract method 'save'"
+   "$ python3 store.py\n…\nTypeError: Can't instantiate abstract class Forgotten without an implementation for abstract method 'save'",
+   "$ python3 store.py\n…\nTypeError: Can't instantiate abstract class Forgotten without an implementation for abstract method 'save'"
   ]
  },
  "4-2-lab": {
-  "bam": "e6722d3458667c",
+  "bam": "785cacf5703af8",
   "ra": [
    "$ python3 combine.py\n[('0914', 'SM-9 has arrived')]",
    "$ python3 combine.py\n[('0914', 'SM-9 has arrived')]"
@@ -686,7 +742,7 @@
   ]
  },
  "4-3-lab": {
-  "bam": "73dac8c643a9ce",
+  "bam": "7343e019981d52",
   "ra": [
    "$ python3 invoice.py\nMoney(amount=180000, currency='VND') {'number': 'HD-1', 'lines': ({'amount': 135000, 'currency': 'VND'}, {'amount': 45000, 'currency': 'VND'})}\nrefused: an invoice needs at least one line\nrefused: VND and USD cannot be added",
    "$ python3 invoice.py\nMoney(amount=180000, currency='VND') {'number': 'HD-1', 'lines': ({'amount': 135000, 'currency': 'VND'}, {'amount': 45000, 'currency': 'VND'})}\nrefused: an invoice needs at least one line\nrefused: VND and USD cannot be added"
@@ -700,10 +756,10 @@
   ]
  },
  "4-4-tap": {
-  "bam": "2a298ef9ca0497",
+  "bam": "82a88fc48dab7c",
   "ra": [
-   "$ python3 route.py\nRoute(['HN', 'HP', 'DN']) 3 HN DN\nTrue ['DN', 'HN', 'HP'] ['HN', 'DN'] False\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/route.py\", line 37, in <module>\n    r + [\"CT\"]\n    ~~^~~~~~~~\nTypeError: unsupported operand type(s) for +: 'Route' and 'list'",
-   "$ python3 route.py\nRoute(['HN', 'HP', 'DN']) 3 HN DN\nTrue ['DN', 'HN', 'HP'] ['HN', 'DN'] False\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/route.py\", line 37, in <module>\n    r + [\"CT\"]\n    ~~^~~~~~~~\nTypeError: unsupported operand type(s) for +: 'Route' and 'list'"
+   "$ python3 route.py\nRoute(['HN', 'HP', 'DN']) 3 HN DN Route(['HN'])\nTrue ['DN', 'HN', 'HP'] ['HN', 'DN'] False\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/route.py\", line 37, in <module>\n    r + [\"CT\"]\n    ~~^~~~~~~~\nTypeError: unsupported operand type(s) for +: 'Route' and 'list'",
+   "$ python3 route.py\nRoute(['HN', 'HP', 'DN']) 3 HN DN Route(['HN'])\nTrue ['DN', 'HN', 'HP'] ['HN', 'DN'] False\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/route.py\", line 37, in <module>\n    r + [\"CT\"]\n    ~~^~~~~~~~\nTypeError: unsupported operand type(s) for +: 'Route' and 'list'"
   ]
  },
  "4-4-eq": {
@@ -714,10 +770,10 @@
   ]
  },
  "4-4-protocol": {
-  "bam": "c092a37277d807",
+  "bam": "bbfe3fbe216609",
   "ra": [
-   "$ pyright notify.py | grep -v \"^/\"\n  /home/an/hoc-python/notify.py:23:8 - error: Argument of type \"Fax\" cannot be assigned to parameter \"sender\" of type \"Sender\" in function \"notify\"\n    \"Fax\" is incompatible with protocol \"Sender\"\n      \"send\" is not present (reportArgumentType)\n1 error, 0 warnings, 0 informations\n$ python3 notify.py 2>&1 | tail -1\nAttributeError: 'Fax' object has no attribute 'send'",
-   "$ pyright notify.py | grep -v \"^/\"\n  /home/an/hoc-python/notify.py:23:8 - error: Argument of type \"Fax\" cannot be assigned to parameter \"sender\" of type \"Sender\" in function \"notify\"\n    \"Fax\" is incompatible with protocol \"Sender\"\n      \"send\" is not present (reportArgumentType)\n1 error, 0 warnings, 0 informations\n$ python3 notify.py 2>&1 | tail -1\nAttributeError: 'Fax' object has no attribute 'send'"
+   "$ pyright notify.py\n/home/an/hoc-python/notify.py\n  /home/an/hoc-python/notify.py:23:8 - error: Argument of type \"Fax\" cannot be assigned to parameter \"sender\" of type \"Sender\" in function \"notify\"\n    \"Fax\" is incompatible with protocol \"Sender\"\n      \"send\" is not present (reportArgumentType)\n1 error, 0 warnings, 0 informations\n$ python3 notify.py\n…\nAttributeError: 'Fax' object has no attribute 'send'",
+   "$ pyright notify.py\n/home/an/hoc-python/notify.py\n  /home/an/hoc-python/notify.py:23:8 - error: Argument of type \"Fax\" cannot be assigned to parameter \"sender\" of type \"Sender\" in function \"notify\"\n    \"Fax\" is incompatible with protocol \"Sender\"\n      \"send\" is not present (reportArgumentType)\n1 error, 0 warnings, 0 informations\n$ python3 notify.py\n…\nAttributeError: 'Fax' object has no attribute 'send'"
   ]
  },
  "4-4-lab": {
@@ -735,14 +791,14 @@
   ]
  },
  "4-5-validator": {
-  "bam": "869591879e696c",
+  "bam": "0cbab41201ff09",
   "ra": [
-   "$ python3 local.py\ncustomer='Lê Thị Hoa' amount=1250000 day=datetime.date(2026, 12, 23)\n2 validation errors for Row\namount\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='abc', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/int_parsing\nis_admin\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden",
-   "$ python3 local.py\ncustomer='Lê Thị Hoa' amount=1250000 day=datetime.date(2026, 12, 23)\n2 validation errors for Row\namount\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='abc', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/int_parsing\nis_admin\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+   "$ python3 local.py\ncustomer='Lê Thị Hoa' amount=1250000 day=datetime.date(2026, 12, 23)\n'12.500đ' 12500\n'12.5 đ' refused, 1 validation error for Row\n'12,5' refused, 1 validation error for Row\n'' refused, 1 validation error for Row\n'abc' refused, 1 validation error for Row\n2 validation errors for Row\namount\n  Value error, expected an amount like 1.250.000 [type=value_error, input_value='abc', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error\nis_admin\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden",
+   "$ python3 local.py\ncustomer='Lê Thị Hoa' amount=1250000 day=datetime.date(2026, 12, 23)\n'12.500đ' 12500\n'12.5 đ' refused, 1 validation error for Row\n'12,5' refused, 1 validation error for Row\n'' refused, 1 validation error for Row\n'abc' refused, 1 validation error for Row\n2 validation errors for Row\namount\n  Value error, expected an amount like 1.250.000 [type=value_error, input_value='abc', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error\nis_admin\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
   ]
  },
  "4-5-json": {
-  "bam": "cd2479b03a506b",
+  "bam": "826653243141ce",
   "ra": [
    "$ python3 nested.py\n30001 60000\n{\"code\":\"SM-7\",\"total\":60000}\n{'name': 'tea', 'price': 15000, 'count': 2}\nitems.0.price",
    "$ python3 nested.py\n30001 60000\n{\"code\":\"SM-7\",\"total\":60000}\n{'name': 'tea', 'price': 15000, 'count': 2}\nitems.0.price"
@@ -756,14 +812,14 @@
   ]
  },
  "4-5-lab": {
-  "bam": "8702fc6818ada1",
+  "bam": "984edb901634dd",
   "ra": [
    "$ python3 contacts.py\nname='Lan' phone='0912345678' age=31\nname='Minh' phone='0912345679' age=None\nname='An' phone='0912345671' age=None\n[(2, ['name', 'phone']), (4, ['age'])]",
    "$ python3 contacts.py\nname='Lan' phone='0912345678' age=31\nname='Minh' phone='0912345679' age=None\nname='An' phone='0912345671' age=None\n[(2, ['name', 'phone']), (4, ['age'])]"
   ]
  },
  "4-6-lab": {
-  "bam": "6e4af064dc91f0",
+  "bam": "2b46a50f12d752",
   "ra": [
    "$ python3 shipments.py\nShipment('SM-1', 'delivered', 3 steps)\nShipment('SM-2', 'new', 0 steps)\nShipment('SM-4', 'returned', 8 steps)\nrejected (4, 'step', 'SM-1: delivered -> cancelled')\nrejected (5, 'step', 'SM-2: new -> delivered')\nrejected (6, 'to', 'literal_error')\nrejected (7, 'is_admin', 'extra_forbidden')\nrejected (8, 'line', 'json_invalid')\nrejected (16, 'step', 'SM-4: returned -> on_the_way')\n['SM-1: delivered', 'SM-4: returned']",
    "$ python3 shipments.py\nShipment('SM-1', 'delivered', 3 steps)\nShipment('SM-2', 'new', 0 steps)\nShipment('SM-4', 'returned', 8 steps)\nrejected (4, 'step', 'SM-1: delivered -> cancelled')\nrejected (5, 'step', 'SM-2: new -> delivered')\nrejected (6, 'to', 'literal_error')\nrejected (7, 'is_admin', 'extra_forbidden')\nrejected (8, 'line', 'json_invalid')\nrejected (16, 'step', 'SM-4: returned -> on_the_way')\n['SM-1: delivered', 'SM-4: returned']"

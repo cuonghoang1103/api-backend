@@ -1,5 +1,6 @@
 /** Chương 4 — Lập trình hướng đối tượng trong Python: class, kế thừa và composition, dataclass, dunder và Protocol, Pydantic, lab, kiểm tra. */
-import { bai, quiz, h, p, ul, ol, bang, js, bay, kexau, o, dong, tang, hinh, ma, chay, repl, vet, giai } from './_chung.mjs';
+import { bai, quiz, h, p, ul, ol, bang, js, bay, kexau, o, dong, tang, hinh, ma, chay, repl, vet, giai, phaiRa } from './_chung.mjs';
+import { DOC_TIEN } from './_mau.mjs';
 
 const B1 = bai({
   so: '4.1', slug: 'py-4-1-class-co-ban', ten: ['Classes, __init__ and methods', 'Class, __init__ và method'],
@@ -40,21 +41,23 @@ for action in (a.cancel, lambda: Shipment("SM-3", 0)):
     except ValueError as e:
         print("refused:", e)
 ` }, lenh: 'python3 shipment.py' }),
-    ul(['`Shipment("SM-1", 2.5)` creates the object and calls `__init__`. There is no `new`.', '`Shipment("SM-1", 2.5)` tạo đối tượng rồi gọi `__init__`. Không có `new`.'], ['`self` is the object itself, written out as the first parameter. `a.deliver()` is the same as `Shipment.deliver(a)`.', '`self` là chính đối tượng, viết rõ ra ở tham số đầu. `a.deliver()` chính là `Shipment.deliver(a)`.'], ['After `__init__` the object is complete and valid. A shipment with a weight of 0 cannot exist, so nobody has to check for it later.', 'Xong `__init__` là đối tượng đã đầy đủ và hợp lệ. Không thể tồn tại chuyến hàng nặng 0 kg, nên về sau không ai phải kiểm nữa.']),
+    ul(['`Shipment("SM-1", 2.5)` creates the object and calls `__init__`. There is no `new`.', '`Shipment("SM-1", 2.5)` tạo đối tượng rồi gọi `__init__`. Không có `new`.'], ['`self` is the object itself, written out as the first parameter. `a.deliver()` is the same as `Shipment.deliver(a)`.', '`self` là chính đối tượng, viết rõ ra ở tham số đầu. `a.deliver()` chính là `Shipment.deliver(a)`.'], ['After `__init__` the object is complete and valid. A shipment with a weight of 0 cannot be created. This check runs only at creation; to guard later assignments use a property or a `frozen` dataclass (4.3).', 'Xong `__init__` là đối tượng đã đầy đủ và hợp lệ. Không tạo ra được chuyến hàng nặng 0 kg. Phép kiểm này chỉ chạy lúc tạo; muốn chặn cả lúc gán về sau thì dùng property hoặc dataclass `frozen` (4.3).']),
     js(['`constructor(code) { … }`', '`def __init__(self, code):`', ''], ['`this.code`', '`self.code`', ['Never optional: without `self.` it is a local variable.', 'Không bao giờ bỏ được: thiếu `self.` thì nó là biến cục bộ.']], ['`new Shipment(…)`', '`Shipment(…)`', ''], ['`const f = a.deliver; f()`', '`f = a.deliver; f()`', ['Works in Python: the method remembers its object. No `bind`.', 'Python chạy được: phương thức nhớ đối tượng của nó. Không cần `bind`.']], ['`#secret`', '`_secret`', ['A convention, not a lock.', 'Quy ước, không phải ổ khoá.']], ['`static create()`', '`@classmethod def create(cls)`', '']),
     h('2. What belongs to the object, what to the class', '2. Cái gì của đối tượng, cái gì của lớp'),
-    vet('4-1-vet', `
+    chay({ id: '4-1-hop', tep: { 'box.py': `
 class Box:
-    items = []              # belongs to the class: ONE list for all
+    items = []                 # ⟦belongs to the class: ONE list for all|||thuộc về lớp: MỘT list cho tất cả⟧
 
     def __init__(self, name):
-        self.name = name
+        self.name = name       # ⟦belongs to the object: each has its own|||thuộc về đối tượng: ai có của người đó⟧
 
-a = Box("a")
-b = Box("b")
+
+a, b = Box("a"), Box("b")
 a.items.append("tea")
-in_b = b.items
-`, { bien: ['in_b', 'self', 'name'] }),
+print(a.name, a.items)
+print(b.name, b.items)
+print("the same list:", a.items is b.items)
+` }, lenh: 'python3 box.py' }),
     p('Box b was never filled, and still it contains tea. A name in the class body exists once and is shared. That is right for constants (`MAX_KG = 30`) and wrong for lists. Everything that every object owns is created in `__init__`: `self.items = []`.', 'Hộp b chưa ai bỏ gì vào mà vẫn có trà. Cái tên viết trong thân lớp chỉ có một và dùng chung. Với hằng số (`MAX_KG = 30`) thì đúng, với list thì sai. Cái gì mỗi đối tượng có riêng thì tạo trong `__init__`: `self.items = []`.'),
     h('3. property: a calculation that looks like a field', '3. property: phép tính trông như một trường'),
     chay({ id: '4-1-property', tep: { 'account.py': `
@@ -87,7 +90,8 @@ try:
 except AttributeError as e:
     print(e)
 ` }, lenh: 'python3 account.py' }),
-    p('`s.fee` is always right, because it is calculated when you ask. So you never write `getFee()` in Python: begin with a normal attribute, and turn it into a property when it needs a rule. The callers do not notice. `from_line` receives the class as `cls`; such “second constructors” are the main use of `@classmethod`.', '`s.fee` lúc nào cũng đúng vì nó được tính khi bạn hỏi. Vì vậy trong Python không ai viết `getFee()`: cứ bắt đầu bằng thuộc tính thường, khi nào cần luật thì đổi thành property. Nơi gọi không hề hay biết. `from_line` nhận chính lớp qua `cls`; những “constructor thứ hai” như vậy là công dụng chính của `@classmethod`.'),
+    p('A line that begins with `@` is a **decorator**: it hands the function or class below it to another function and keeps the result. `@property` above `fee` is the same as writing `fee = property(fee)` after the definition. You will meet many of them; read each as a label with an effect.', 'Dòng bắt đầu bằng `@` là **decorator**: nó đưa hàm hay class ngay bên dưới cho một hàm khác xử lý rồi giữ kết quả. `@property` trên `fee` tương đương viết `fee = property(fee)` sau khi định nghĩa. Bạn sẽ gặp rất nhiều; cứ đọc nó như một cái nhãn có tác dụng.'),
+    p('`s.fee` is always right, because it is calculated when you ask. So you never write `getFee()` in Python: begin with a normal attribute, and turn it into a property when it needs a rule. The callers do not notice. `from_line` receives the class as `cls`; such “second constructors” are the main use of `@classmethod`. `@staticmethod` is a plain function kept inside the class; it receives no `self`.', '`s.fee` lúc nào cũng đúng vì nó được tính khi bạn hỏi. Vì vậy trong Python không ai viết `getFee()`: cứ bắt đầu bằng thuộc tính thường, khi nào cần luật thì đổi thành property. Nơi gọi không hề hay biết. `from_line` nhận chính lớp qua `cls`; những “constructor thứ hai” như vậy là công dụng chính của `@classmethod`. Còn `@staticmethod` là hàm để trong class cho gọn, không nhận `self`.'),
     h('4. When no class', '4. Khi nào không cần class'),
     bang([['Situation', 'Tình huống'], ['Take', 'Dùng']], [['one calculation without memory', 'một phép tính, không cần nhớ gì'], ['a function', 'hàm']], [['some values that travel together', 'vài giá trị đi cùng nhau'], ['a dataclass (4.3)', 'dataclass (4.3)']], [['data from outside that must be checked', 'dữ liệu bên ngoài cần kiểm'], ['a Pydantic model (4.5)', 'model Pydantic (4.5)']], [['state and rules about it, several methods', 'trạng thái kèm luật, nhiều phương thức'], ['a class', 'class']], [['only static methods', 'chỉ toàn phương thức tĩnh'], ['a module with functions', 'một module chứa các hàm']]),
     bay(['forgetting `self`', 'quên `self`'], '`def deliver():` inside a class gives `TypeError: deliver() takes 0 positional arguments but 1 was given`. The “1” is the object, which Python passes by itself. And `state = "delivered"` without `self.` changes nothing.', '`def deliver():` trong class sẽ báo `TypeError: deliver() takes 0 positional arguments but 1 was given`. Số “1” chính là đối tượng mà Python tự truyền vào. Còn `state = "delivered"` thiếu `self.` thì không thay đổi gì cả.'),
@@ -97,7 +101,7 @@ except AttributeError as e:
     ['Write a class `Wallet` with `deposit(amount)`, `pay(amount)` and a property `balance`. Amounts must be positive whole numbers; paying more than the balance is refused with a `ValueError`.', 'Viết class `Wallet` có `deposit(amount)`, `pay(amount)` và property `balance`. Số tiền phải là số nguyên dương; trả nhiều hơn số dư thì từ chối bằng `ValueError`.'],
     ['Keep a list of all successful movements, `+100` or `-30`, each wallet its own.', 'Giữ danh sách mọi giao dịch thành công, `+100` hoặc `-30`, ví nào có danh sách của ví đó.'],
     ['Calculate `balance` from the movements. Why is this safer than a second variable?', 'Tính `balance` từ danh sách giao dịch. Vì sao cách này an toàn hơn thêm một biến thứ hai?'],
-  ], dat: ['a refused payment leaves balance and list unchanged.', 'lần trả bị từ chối không làm đổi số dư lẫn danh sách.'],
+  ], dat: ['you get the output below: a refused payment leaves balance and list unchanged.', 'ra đúng kết quả bên dưới: lần trả bị từ chối không làm đổi số dư lẫn danh sách.'],
   giai: [chay({ id: '4-1-lab', tep: { 'wallet.py': `
 class Wallet:
     def __init__(self):
@@ -123,6 +127,7 @@ class Wallet:
             raise ValueError(f"not a valid amount: {amount!r}")
 
 
+#---
 lan, minh = Wallet(), Wallet()
 lan.deposit(100)
 lan.pay(30)
@@ -133,7 +138,7 @@ for bad in (71, -5, 2.5):
         print("refused:", e)
 print(lan.balance, lan.movements, minh.balance)
 ` }, lenh: 'python3 wallet.py' }), p('There is only one source of truth. Two variables that must always fit together will one day not fit together.', 'Chỉ có một nguồn sự thật. Hai biến lúc nào cũng phải khớp nhau thì sẽ có ngày không khớp.')] },
-  tu: [['instance', 'One object made from a class.', 'Một đối tượng tạo ra từ class.', 'thể hiện'], ['attribute', 'A value that belongs to an object: a.kg.', 'Giá trị thuộc về một đối tượng: a.kg.', 'thuộc tính'], ['class attribute', 'Exists once for all objects.', 'Chỉ có một, mọi đối tượng dùng chung.', 'thuộc tính của lớp'], ['property', 'A method that is read like an attribute.', 'Phương thức được đọc như một thuộc tính.'], ['invariant', 'A rule that is always true for a valid object.', 'Luật luôn đúng với một đối tượng hợp lệ.', 'bất biến của đối tượng']],
+  tu: [['instance', 'One object made from a class.', 'Một đối tượng tạo ra từ class.', 'thể hiện'], ['attribute', 'A value that belongs to an object: a.kg.', 'Giá trị thuộc về một đối tượng: a.kg.', 'thuộc tính'], ['class attribute', 'Exists once for all objects.', 'Chỉ có một, mọi đối tượng dùng chung.', 'thuộc tính của lớp'], ['property', 'A method that is read like an attribute.', 'Phương thức được đọc như một thuộc tính.'], ['decorator', 'A line with @ that hands the function or class below it to another function.', 'Dòng có @, đưa hàm hay class bên dưới cho một hàm khác xử lý.'], ['invariant', 'A rule that is always true for a valid object.', 'Luật luôn đúng với một đối tượng hợp lệ.', 'bất biến của đối tượng']],
   chot: [['`self` is written out, `new` does not exist.', '`self` viết rõ ra, không có `new`.'], ['Lists belong into `__init__`, not into the class body.', 'List phải tạo trong `__init__`, không đặt ở thân lớp.'], ['Start with plain attributes; use `@property` when a rule appears.', 'Bắt đầu bằng thuộc tính thường; có luật thì dùng `@property`.'], ['Check in `__init__`, so that invalid objects cannot exist.', 'Kiểm ngay trong `__init__` để đối tượng sai không thể tồn tại.']],
   nguon: [['Classes', ['Tutorial chapter 9.', 'Chương 9 của tài liệu nhập môn.'], 'https://docs.python.org/3/tutorial/classes.html'], ['property', ['Getter, setter and deleter.', 'Getter, setter và deleter.'], 'https://docs.python.org/3/library/functions.html#property']],
 });
@@ -141,7 +146,7 @@ print(lan.balance, lan.movements, minh.balance)
 const B2 = bai({
   so: '4.2', slug: 'py-4-2-ke-thua', ten: ['Inheritance and composition', 'Kế thừa và composition'],
   h2: ['“Is a” or “has a”: the question that saves you later', '“Là một” hay “có một”: câu hỏi cứu bạn về sau'],
-  moTa: 'super() và ghi đè phương thức, kế thừa ngoại lệ, vì sao cây kế thừa phình ra, composition với đối tượng truyền vào, duck typing, isinstance và lớp trừu tượng ABC, thứ tự tìm phương thức.',
+  moTa: 'super() và ghi đè phương thức, kế thừa ngoại lệ, vì sao cây kế thừa phình ra, composition với đối tượng truyền vào, duck typing, isinstance và lớp trừu tượng ABC.',
   lead: ['Inheritance is easy to learn and easy to overuse. This lesson shows the two cases in which it is right, then the case in which it hurts, and what experienced people do instead.', 'Kế thừa thì dễ học mà cũng dễ lạm dụng. Bài này cho xem hai trường hợp dùng nó là đúng, rồi trường hợp nó gây đau đầu, và người có kinh nghiệm làm gì thay thế.'],
   khoi: [
     h('1. Inheriting', '1. Kế thừa'),
@@ -269,15 +274,15 @@ class Forgotten(Store):
 
 ListStore().save("SM-1")
 Forgotten()
-` }, lenh: 'python3 store.py 2>&1 | tail -1' }),
-    p('An abstract base class refuses to create an object that does not keep the promise. Use it when others write the parts. For your own small programs duck typing plus a `Protocol` (Lesson 4.4) is lighter.', 'Lớp cơ sở trừu tượng từ chối tạo đối tượng không giữ lời hứa. Dùng khi người khác viết các mảnh ghép. Với chương trình nhỏ của mình thì duck typing cộng `Protocol` (Bài 4.4) nhẹ hơn.'),
+` }, lenh: 'python3 store.py ⟨1⟩' }),
+    p('The three dots `...` stand for “nothing here yet”. An abstract base class refuses to create an object that does not keep the promise. Use it when others write the parts. For your own small programs duck typing plus a `Protocol` (Lesson 4.4) is lighter.', 'Ba dấu chấm `...` nghĩa là “chưa có gì ở đây”. Lớp cơ sở trừu tượng từ chối tạo đối tượng không giữ lời hứa. Dùng khi người khác viết các mảnh ghép. Với chương trình nhỏ của mình thì duck typing cộng `Protocol` (Bài 4.4) nhẹ hơn.'),
     bay(['inheriting from `dict` or `list`', 'kế thừa từ `dict` hay `list`'], '`class Orders(list)` gives everybody 40 methods, among them `clear` and `sort`, and your rules in `append` are ignored by `extend`. Let the class **have** a list and offer only what is allowed.', '`class Orders(list)` cho mọi người 40 phương thức, trong đó có `clear` và `sort`, còn luật bạn viết trong `append` thì `extend` lờ đi. Hãy để class **có** một list và chỉ đưa ra những thao tác được phép.'),
   ],
   lab: { phut: 25, viec: [
     ['Write `Logged(sender)`, which writes every message into a list `history` and passes it on.', 'Viết `Logged(sender)`: ghi mọi tin nhắn vào list `history` rồi chuyển tiếp.'],
     ['Write `Silent()`, which sends nothing. Where is it useful?', 'Viết `Silent()`, không gửi gì cả. Nó có ích ở đâu?'],
-    ['Combine `Logged(Retry(Silent(), 2))` with `DeliveryService` without changing one of the classes.', 'Ghép `Logged(Retry(Silent(), 2))` với `DeliveryService` mà không sửa class nào.'],
-  ], dat: ['`history` contains the message and nothing was printed by the sender.', '`history` có tin nhắn và bộ gửi không in gì.'],
+    ['Copy `Retry` and `DeliveryService` from the lesson and combine `Logged(Retry(Silent(), 2))` with `DeliveryService` without changing one of the classes.', 'Chép `Retry` và `DeliveryService` từ bài học rồi ghép `Logged(Retry(Silent(), 2))` với `DeliveryService` mà không sửa class nào.'],
+  ], dat: ['you get the line below: `history` contains the message, and the sender printed nothing.', 'ra đúng dòng bên dưới: `history` có tin nhắn, còn bộ gửi không in gì.'],
   giai: [chay({ id: '4-2-lab', tep: { 'combine.py': `
 class Silent:
     def send(self, to, text):
@@ -293,6 +298,19 @@ class Logged:
         self.sender.send(to, text)
 
 
+class Retry:
+    def __init__(self, sender, times):
+        self.sender, self.times = sender, times
+
+    def send(self, to, text):
+        for attempt in range(1, self.times + 1):
+            try:
+                return self.sender.send(to, text)
+            except ConnectionError as e:
+                print(f"  attempt {attempt}: {e}")
+        raise ConnectionError("gave up")
+
+
 class DeliveryService:
     def __init__(self, notifier):
         self.notifier = notifier
@@ -301,13 +319,14 @@ class DeliveryService:
         self.notifier.send(phone, f"{code} has arrived")
 
 
-log = Logged(Silent())
+#---
+log = Logged(Retry(Silent(), 2))
 DeliveryService(log).delivered("SM-9", "0914")
 print(log.history)
 ` }, lenh: 'python3 combine.py' }), p('`Silent` is for tests and for a dry run: the program does everything except bothering real customers.', '`Silent` dùng khi kiểm thử và khi chạy thử: chương trình làm mọi việc, trừ việc làm phiền khách thật.')] },
   tu: [['inheritance', 'A class takes over everything from another one: “is a”.', 'Một lớp nhận hết mọi thứ của lớp khác: “là một”.', 'kế thừa'], ['composition', 'An object uses other objects: “has a”.', 'Đối tượng dùng các đối tượng khác: “có một”.'], ['override', 'To replace a method of the parent class.', 'Thay phương thức của lớp cha.', 'ghi đè'], ['duck typing', 'What counts is the method, not the class.', 'Quan trọng là có phương thức đó, không phải thuộc lớp nào.'], ['abstract base class', 'A class with promises that subclasses must keep.', 'Lớp chứa các lời hứa mà lớp con phải giữ.', 'lớp cơ sở trừu tượng']],
   chot: [['Inherit only for a real “is a”; exceptions are the best example.', 'Chỉ kế thừa khi đúng là “là một”; ngoại lệ là ví dụ đẹp nhất.'], ['Pass parts in from outside: exchangeable and testable.', 'Truyền các mảnh từ ngoài vào: thay được và kiểm thử được.'], ['Duck typing needs no common parent.', 'Duck typing không cần lớp cha chung.'], ['Do not inherit from list or dict.', 'Đừng kế thừa từ list hay dict.']],
-  nguon: [['Inheritance', ['Including the search order of methods.', 'Kể cả thứ tự tìm phương thức.'], 'https://docs.python.org/3/tutorial/classes.html#inheritance'], ['abc', ['Abstract base classes.', 'Lớp cơ sở trừu tượng.'], 'https://docs.python.org/3/library/abc.html']],
+  nguon: [['Inheritance', ['With more examples.', 'Có thêm ví dụ.'], 'https://docs.python.org/3/tutorial/classes.html#inheritance'], ['abc', ['Abstract base classes.', 'Lớp cơ sở trừu tượng.'], 'https://docs.python.org/3/library/abc.html']],
 });
 
 const B3 = bai({
@@ -375,7 +394,7 @@ for action in (lambda: setattr(a, "kg", 9), lambda: Order(code="SM-2", kg=0)):
         print(type(e).__name__, "|", e)
 ` }, lenh: 'python3 order.py' }),
     bang([['Option', 'Tuỳ chọn'], ['Effect', 'Tác dụng'], ['Use it', 'Dùng khi']], ['`frozen=True`', ['no attribute can be changed', 'không sửa được thuộc tính nào'], ['nearly always for data that is passed around', 'gần như luôn luôn, với dữ liệu truyền qua lại']], ['`slots=True`', ['less memory, and new attributes by mistake are refused', 'tốn ít bộ nhớ hơn, và không cho thêm nhầm thuộc tính mới'], ['many objects', 'có nhiều đối tượng']], ['`kw_only=True`', ['every field must be named', 'phải ghi tên từng trường'], ['more than three fields', 'có hơn ba trường']], ['`order=True`', ['`<` and sorting, field by field', '`<` và sắp xếp, so từng trường'], ['the order of the fields makes sense', 'thứ tự các trường có ý nghĩa']]),
-    p('`tags: list[str] = []` would be refused with an error: dataclasses know the trap of Lesson 2.2. `default_factory=list` calls `list()` for every new object.', 'Viết `tags: list[str] = []` sẽ bị từ chối ngay: dataclass biết cái bẫy của Bài 2.2. `default_factory=list` gọi `list()` cho từng đối tượng mới.'),
+    p('`setattr(a, "kg", 9)` is `a.kg = 9` written as a call, because an assignment cannot stand in a `lambda`. `tags: list[str] = []` would be refused with an error: dataclasses know the trap of Lesson 2.2. `default_factory=list` calls `list()` for every new object.', '`setattr(a, "kg", 9)` chính là `a.kg = 9` viết thành lời gọi, vì trong `lambda` không đặt được phép gán. Viết `tags: list[str] = []` sẽ bị từ chối ngay: dataclass biết cái bẫy của Bài 2.2. `default_factory=list` gọi `list()` cho từng đối tượng mới.'),
     h('3. What a dataclass does not do', '3. Điều dataclass không làm'),
     chay({ id: '4-3-khong-kiem', tep: { 'trust.py': `
 from dataclasses import dataclass
@@ -392,6 +411,7 @@ print(o)
 ` }, lenh: 'python3 trust.py' }),
     p('Types are notes for tools and people. At run time nobody checks them, just like TypeScript types vanish after compiling. Inside your program this is enough: `pyright` finds the mistake before the start (Chapter 6). For data from outside you need a check at run time: Pydantic, Lesson 4.5.', 'Kiểu chỉ là ghi chú cho công cụ và cho người đọc. Lúc chạy không ai kiểm chúng, y như kiểu của TypeScript biến mất sau khi biên dịch. Bên trong chương trình thì vậy là đủ: `pyright` tìm ra lỗi trước khi chạy (Chương 6). Với dữ liệu bên ngoài thì phải kiểm lúc chạy: Pydantic, Bài 4.5.'),
     bang([['', ''], 'dict', 'NamedTuple', 'dataclass', 'Pydantic'], [['fields fixed', 'trường cố định'], ['no', 'không'], ['yes', 'có'], ['yes', 'có'], ['yes', 'có']], [['can be changed', 'sửa được'], ['yes', 'có'], ['no', 'không'], ['your choice', 'tuỳ chọn'], ['your choice', 'tuỳ chọn']], [['checks at run time', 'kiểm lúc chạy'], ['no', 'không'], ['no', 'không'], ['only what you write', 'chỉ thứ bạn tự viết'], ['yes, and converts', 'có, và đổi kiểu']], [['needs installation', 'phải cài thêm'], ['no', 'không'], ['no', 'không'], ['no', 'không'], ['yes', 'có']], [['typical place', 'chỗ thường dùng'], ['JSON on its way', 'JSON đang chuyền tay'], ['small pair or triple', 'cặp hay bộ ba nhỏ'], ['inside the program', 'bên trong chương trình'], ['at the entrance', 'ở cửa vào']]),
+    p('`NamedTuple` is a tuple whose parts have names, `class Stop(NamedTuple): city: str; km: int`. You will meet it in other people’s code; for your own records take a dataclass.', '`NamedTuple` là tuple mà các phần có tên, `class Stop(NamedTuple): city: str; km: int`. Bạn sẽ gặp nó trong code của người khác; còn bản ghi của mình thì dùng dataclass.'),
     bay(['frozen is not deep', 'frozen không khoá sâu'], '`a.tags = []` is refused, but `a.tags.append("x")` works, because the list itself can still change. Use a tuple for the field if it has to be truly fixed.', '`a.tags = []` bị từ chối, nhưng `a.tags.append("x")` vẫn chạy, vì bản thân list vẫn sửa được. Muốn cố định thật thì để trường đó là tuple.'),
     js(['`{ code: "SM-1", kg: 2 }`', '`Order(code="SM-1", kg=2)`', ''], ['`{ ...a, kg: 5 }`', '`replace(a, kg=5)`', ''], ['`Object.freeze(a)`', '`frozen=True`', ['Both are shallow.', 'Cả hai đều chỉ khoá một tầng.']], ['`interface Order { … }`', '`@dataclass class Order:`', ['The dataclass also exists at run time.', 'Dataclass còn tồn tại cả lúc chạy.']]),
   ],
@@ -399,10 +419,9 @@ print(o)
     ['Write a frozen dataclass `Money(amount: int, currency: str)` with an addition `plus(other)` that refuses different currencies.', 'Viết dataclass frozen `Money(amount: int, currency: str)` có phép cộng `plus(other)`, từ chối khi khác loại tiền.'],
     ['Write `Invoice(number, lines)` with `lines` as a tuple of `Money` and a property `total`. An invoice without lines is not allowed.', 'Viết `Invoice(number, lines)` với `lines` là tuple các `Money` và property `total`. Không cho phép hoá đơn không có dòng nào.'],
     ['Turn an invoice into a dict with `asdict` and look at the nested parts.', 'Đổi hoá đơn thành dict bằng `asdict` rồi xem các phần lồng bên trong.'],
-  ], dat: ['the output equals the solution.', 'output giống lời giải.'],
+  ], dat: ['you get the output below.', 'ra đúng kết quả bên dưới.'],
   giai: [chay({ id: '4-3-lab', tep: { 'invoice.py': `
 from dataclasses import asdict, dataclass
-from functools import reduce
 
 
 @dataclass(frozen=True)
@@ -429,9 +448,13 @@ class Invoice:
 
     @property
     def total(self):
-        return reduce(Money.plus, self.lines)
+        result = self.lines[0]
+        for line in self.lines[1:]:
+            result = result.plus(line)
+        return result
 
 
+#---
 inv = Invoice("HD-1", (Money(135_000), Money(45_000)))
 print(inv.total, asdict(inv))
 for bad in (
@@ -485,7 +508,7 @@ class Route:
             self.add(s)
 
     def add(self, stop):
-        if stop not in self._stops:
+        if stop not in self:
             self._stops.append(stop)
 
     def __len__(self):
@@ -510,7 +533,7 @@ class Route:
 
 
 r = Route(["HN", "HP", "HN"]) + Route(["DN"])
-print(r, len(r), r[0], r[-1])
+print(r, len(r), r[0], r[-1], Route(["HN", "hn"]))
 print("hp" in r, sorted(r), [s for s in r if s != "HP"], bool(Route()))
 r + ["CT"]
 ` }, lenh: 'python3 route.py' }),
@@ -563,15 +586,15 @@ def notify(sender: Sender, to: str) -> None:
 
 notify(Sms(), "0912")
 notify(Fax(), "0243")
-` }, lenh: ['pyright notify.py | grep -v "^/"', 'python3 notify.py 2>&1 | tail -1'] }),
-    p('`Sms` does not mention `Sender` anywhere; it fits because it has the right method. That is an `interface` as in TypeScript. `pyright` finds the fax before the program runs. Without the tool, the same error comes at run time, perhaps on the one day when somebody really sends a fax.', '`Sms` không hề nhắc tới `Sender`; nó khớp vì có đúng phương thức. Đó chính là `interface` như trong TypeScript. `pyright` tìm ra chiếc máy fax trước khi chương trình chạy. Không có công cụ thì lỗi đó hiện ra lúc chạy, có khi đúng vào cái ngày có người thật sự gửi fax.'),
+` }, lenh: ['pyright notify.py', 'python3 notify.py ⟨1⟩'] }),
+    p('Read `to: str` as “`to` should be a text” and `-> None` as “returns nothing”; Chapter 6 is about such type hints, and `pyright` is installed there, too. `Sms` does not mention `Sender` anywhere; it fits because it has the right method. That is an `interface` as in TypeScript. `pyright` finds the fax before the program runs. Without the tool, the same error comes at run time, perhaps on the one day when somebody really sends a fax.', 'Đọc `to: str` là “`to` nên là chuỗi”, `-> None` là “không trả về gì”; Chương 6 nói kỹ về type hint, và `pyright` cũng được cài ở đó. `Sms` không hề nhắc tới `Sender`; nó khớp vì có đúng phương thức. Đó chính là `interface` như trong TypeScript. `pyright` tìm ra chiếc máy fax trước khi chương trình chạy. Không có công cụ thì lỗi đó hiện ra lúc chạy, có khi đúng vào cái ngày có người thật sự gửi fax.'),
     bay(['clever operators', 'toán tử quá tài'], '`order + customer` or `truck << parcel` may look elegant and tell nobody anything. Define operators only where their meaning is obvious: adding money, joining routes. Otherwise a method with a name.', '`order + customer` hay `truck << parcel` trông có vẻ hay mà chẳng ai hiểu. Chỉ định nghĩa toán tử ở chỗ ý nghĩa hiển nhiên: cộng tiền, nối tuyến. Còn lại thì dùng phương thức có tên.'),
-    kexau('`__repr__` ends up in logs, error reports and chat channels. An object `User` that prints its password or token there gives away more than any break-in. Dataclasses print every field.\nDefence: `password: str = field(repr=False)` hides the field, and tokens belong in a type that shows only its end, such as `SecretStr` of Pydantic. Search your logs for `Bearer ` once a month.', '`__repr__` rốt cuộc nằm trong log, báo cáo lỗi và kênh chat. Một đối tượng `User` in ra mật khẩu hay token ở đó thì còn lộ nhiều hơn cả một vụ đột nhập. Dataclass in ra mọi trường.\nCách phòng: `password: str = field(repr=False)` giấu trường đó đi, còn token thì để trong kiểu không tự in ra, như `SecretStr` của Pydantic. Mỗi tháng một lần, hãy tìm chữ `Bearer ` trong log của mình.'),
+    kexau('`__repr__` ends up in logs, error reports and chat channels. An object `User` that prints its password or token there gives away more than any break-in. Dataclasses print every field.\nDefence: `password: str = field(repr=False)` hides the field, and tokens belong in a type that does not print itself, such as `SecretStr` of Pydantic. Search your logs for `Bearer ` once a month.', '`__repr__` rốt cuộc nằm trong log, báo cáo lỗi và kênh chat. Một đối tượng `User` in ra mật khẩu hay token ở đó thì còn lộ nhiều hơn cả một vụ đột nhập. Dataclass in ra mọi trường.\nCách phòng: `password: str = field(repr=False)` giấu trường đó đi, còn token thì để trong kiểu không tự in ra, như `SecretStr` của Pydantic. Mỗi tháng một lần, hãy tìm chữ `Bearer ` trong log của mình.'),
   ],
   lab: { phut: 25, viec: [
     ['Write a class `Basket` with `add(name, price, count=1)`. Adding the same name again increases the count.', 'Viết class `Basket` có `add(name, price, count=1)`. Thêm lại cùng tên thì tăng số lượng.'],
     ['Make these work: `len(basket)` (number of pieces), `"tea" in basket`, `for name, count, sum in basket`, `print([basket])`.', 'Làm cho những thứ này chạy: `len(basket)` (tổng số món), `"tea" in basket`, `for name, count, sum in basket`, `print([basket])`.'],
-  ], dat: ['the output equals the solution.', 'output giống lời giải.'],
+  ], dat: ['you get the output below.', 'ra đúng kết quả bên dưới.'],
   giai: [chay({ id: '4-4-lab', tep: { 'basket.py': `
 class Basket:
     def __init__(self):
@@ -595,6 +618,7 @@ class Basket:
         return f"Basket({len(self)} pieces, {sum(s for _, _, s in self):,} VND)"
 
 
+#---
 basket = Basket()
 basket.add("tea", 15_000)
 basket.add("cake", 30_000, 2)
@@ -646,11 +670,14 @@ except ValidationError as e:
     for err in e.errors():
         print(f"  {err['loc'][0]:<5} {err['msg']}   (got {err['input']!r})")
 ` }, lenh: 'python3 order.py' }),
-    ul(['Good text is **converted**: `"2.5"` becomes 2.5, `"2026-12-23"` a real date.', 'Chuỗi hợp lệ được **đổi kiểu**: `"2.5"` thành 2.5, `"2026-12-23"` thành ngày thật.'], ['Bad data is refused, and **all** problems come at once. That is worth gold for the person who has to correct an Excel file.', 'Dữ liệu sai bị từ chối, và **mọi** vấn đề được báo cùng lúc. Với người phải sửa tệp Excel thì điều này quý như vàng.'], ['After this line the rest of the program may trust every field.', 'Qua dòng này rồi thì phần còn lại của chương trình được phép tin mọi trường.']),
+    ul(['Good text is **converted**: `"2.5"` becomes 2.5, `"2026-12-23"` a real date.', 'Chuỗi hợp lệ được **đổi kiểu**: `"2.5"` thành 2.5, `"2026-12-23"` thành ngày thật.'], ['Bad data is refused, and **all** problems come at once. That is worth gold for the person who has to correct an Excel file.', 'Dữ liệu sai bị từ chối, và **mọi** vấn đề được báo cùng lúc. Với người phải sửa tệp Excel thì điều này quý như vàng.'], ['`Literal["HN", "DN"]` allows exactly these values. `pattern` is a regular expression as in JavaScript: `^SM-`, then one or more digits, then the end (`$`). Lesson 5.6 covers them.', '`Literal["HN", "DN"]` chỉ cho đúng những giá trị này. `pattern` là biểu thức chính quy như trong JavaScript: `^SM-`, rồi một hay nhiều chữ số, rồi hết (`$`). Bài 5.6 nói kỹ.'], ['After this line the rest of the program may trust every field.', 'Qua dòng này rồi thì phần còn lại của chương trình được phép tin mọi trường.']),
     h('2. Teach it your local habits', '2. Dạy nó thói quen địa phương'),
-    chay({ id: '4-5-validator', tep: { 'local.py': `
+    chay({ id: '4-5-validator', tep: { 'amounts.py': `
+${DOC_TIEN}
+`, 'local.py': `
 from datetime import date, datetime
 
+from amounts import amount_of
 from pydantic import BaseModel, ConfigDict, field_validator
 
 
@@ -665,9 +692,12 @@ class Row(BaseModel):
     @classmethod
     def vietnamese_amount(cls, value):
         """'1.250.000 đ' -> 1250000"""
-        if isinstance(value, str):
-            value = value.replace(".", "").replace("đ", "").strip()
-        return value
+        if not isinstance(value, str):
+            return value
+        amount = amount_of(value)
+        if amount is None:
+            raise ValueError("expected an amount like 1.250.000")
+        return amount
 
     @field_validator("day", mode="before")
     @classmethod
@@ -679,12 +709,18 @@ class Row(BaseModel):
 
 
 print(Row(customer="  Lê Thị Hoa ", amount="1.250.000 đ", day="23/12/2026"))
+for amount in ("12.500đ", "12.5 đ", "12,5", "", "abc"):
+    try:
+        row = Row(customer="An", amount=amount, day="2026-12-23")
+        print(repr(amount), row.amount)
+    except ValueError as e:   # ⟦ValidationError is a ValueError|||ValidationError là một loại ValueError⟧
+        print(repr(amount), "refused,", str(e).splitlines()[0])
 try:
     Row(customer="An", amount="abc", day="2026-12-23", is_admin=True)
-except ValueError as e:  # ⟦ValidationError is a ValueError|||ValidationError là một loại ValueError⟧
+except ValueError as e:
     print(e)
-` }, lenh: 'python3 local.py' }),
-    p('`mode="before"` runs before the conversion, so you can repair the notation. `extra="forbid"` refuses fields that nobody has asked for; without it they are silently dropped.', '`mode="before"` chạy trước bước đổi kiểu, nên bạn sửa được cách viết. `extra="forbid"` từ chối những trường không ai xin; thiếu nó thì chúng bị bỏ đi trong im lặng.'),
+` }, an: ['amounts.py'], lenh: 'python3 local.py' }),
+    p('`amounts.py` holds the strict function `amount_of` from Lesson 1.4. A validator refuses a value by raising a `ValueError`; Pydantic catches it and adds the address. `mode="before"` runs before the conversion, so you can repair the notation. `extra="forbid"` refuses fields that nobody has asked for; without it they are silently dropped.', '`amounts.py` chứa hàm khắt khe `amount_of` của Bài 1.4. Validator từ chối bằng cách ném `ValueError`; Pydantic bắt lấy và thêm địa chỉ. `mode="before"` chạy trước bước đổi kiểu, nên bạn sửa được cách viết. `extra="forbid"` từ chối những trường không ai xin; thiếu nó thì chúng bị bỏ đi trong im lặng.'),
     h('3. Nested data, JSON in and out', '3. Dữ liệu lồng nhau, JSON vào và ra'),
     chay({ id: '4-5-json', tep: { 'nested.py': `
 from pydantic import BaseModel, computed_field
@@ -706,7 +742,11 @@ class Order(BaseModel):
         return sum(i.price * i.count for i in self.items)
 
 
-text = '{"code": "SM-7", "items": [{"name": "tea", "price": 15000, "count": 2}, {"name": "cake", "price": "30000"}]}'
+text = """
+{"code": "SM-7", "items": [
+  {"name": "tea", "price": 15000, "count": 2},
+  {"name": "cake", "price": "30000"}
+]}"""
 order = Order.model_validate_json(text)
 print(order.items[1].price + 1, order.total)
 print(order.model_dump_json(exclude={"items"}))
@@ -742,9 +782,9 @@ except ValueError as e:
     kexau('Remember the attack of Lesson 2.1: additional fields such as `is_admin`. With `extra="forbid"` the request is refused, and the message in the log shows that somebody is trying. The second attack is size: a list with ten million items passes `list[Item]` without a complaint.\nDefence: limits everywhere, `items: list[Item] = Field(max_length=100)` and `name: str = Field(max_length=200)`. And do not send the full error text to strangers: it repeats the input, including a mistyped password.', 'Nhớ lại đòn ở Bài 2.1: gửi thêm trường như `is_admin`. Có `extra="forbid"` thì request bị từ chối, và dòng log cho thấy có người đang thử. Đòn thứ hai là kích thước: một list mười triệu món vẫn lọt qua `list[Item]` mà không ai kêu.\nCách phòng: chỗ nào cũng có giới hạn, `items: list[Item] = Field(max_length=100)` và `name: str = Field(max_length=200)`. Và đừng gửi nguyên văn thông báo lỗi cho người lạ: nó lặp lại dữ liệu nhập, kể cả một mật khẩu gõ nhầm chỗ.'),
   ],
   lab: { phut: 30, viec: [
-    ['Write a model `Contact` with `name` (1 to 60 characters), `phone` (10 digits beginning with 0; spaces, dots and `+84` are allowed in the input) and `age` (0 to 120, may be missing).', 'Viết model `Contact` có `name` (1 tới 60 ký tự), `phone` (10 chữ số bắt đầu bằng 0; đầu vào được có dấu cách, dấu chấm và `+84`) và `age` (0 tới 120, có thể thiếu).'],
-    ['Write `load(rows)`, which returns two lists: the good contacts, and for each bad row its number with the fields that are wrong.', 'Viết `load(rows)` trả về hai danh sách: các liên hệ hợp lệ, và với mỗi dòng sai là số dòng kèm các trường bị sai.'],
-  ], dat: ['three good rows, and two bad ones with the right field names.', 'ba dòng tốt, và hai dòng sai kèm đúng tên trường.'],
+    ['Write a model `Contact` with `name` (1 to 60 characters), `phone` (10 digits beginning with 0; spaces, dots and `+84` are allowed in the input) and `age` (0 to 120, may be missing: write the type as `int | None`, “a whole number or nothing”, with `default=None`).', 'Viết model `Contact` có `name` (1 tới 60 ký tự), `phone` (10 chữ số bắt đầu bằng 0; đầu vào được có dấu cách, dấu chấm và `+84`) và `age` (0 tới 120, có thể thiếu: viết kiểu là `int | None`, tức “số nguyên hoặc không có gì”, kèm `default=None`).'],
+    ['Write `load(rows)`, which returns two lists: the good contacts, and for each bad row its number with the fields that are wrong. Hint: `e.errors()` is a list of dicts, and `err["loc"][0]` is the name of the field.', 'Viết `load(rows)` trả về hai danh sách: các liên hệ hợp lệ, và với mỗi dòng sai là số dòng kèm các trường bị sai. Gợi ý: `e.errors()` là list các dict, và `err["loc"][0]` là tên trường.'],
+  ], dat: ['you get the output below: three good rows, and two bad ones with the right field names.', 'ra đúng kết quả bên dưới: ba dòng tốt, và hai dòng sai kèm đúng tên trường.'],
   giai: [chay({ id: '4-5-lab', tep: { 'contacts.py': `
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
@@ -757,7 +797,7 @@ class Contact(BaseModel):
     @field_validator("phone", mode="before")
     @classmethod
     def digits_only(cls, value):
-        digits = "".join(ch for ch in str(value) if ch.isdigit())
+        digits = "".join(ch for ch in str(value) if ch.isdecimal())
         return "0" + digits[2:] if digits.startswith("84") else digits
 
 
@@ -771,6 +811,7 @@ def load(rows):
     return good, bad
 
 
+#---
 rows = [
     {"name": "Lan", "phone": "+84 912.345.678", "age": "31"},
     {"name": "", "phone": "12"},
@@ -787,39 +828,26 @@ print(bad)
   nguon: [['Pydantic documentation', ['Models, fields, validators.', 'Model, field, validator.'], 'https://docs.pydantic.dev/latest/concepts/models/'], ['Conversion table', ['What becomes what, in both modes.', 'Kiểu nào đổi thành kiểu nào, ở cả hai chế độ.'], 'https://docs.pydantic.dev/latest/concepts/conversion_table/']],
 });
 
-const B6 = bai({
-  so: '4.6', slug: 'py-4-6-lab', ten: ['Lab: the life of a shipment', 'Lab: vòng đời của một đơn hàng'],
-  h2: ['Model the rules once, and wrong histories become impossible', 'Mô hình hoá luật một lần, và lịch sử sai không thể xảy ra'],
-  moTa: 'Lab chương 4: đọc sự kiện từ JSON bằng Pydantic, dựng lớp Shipment với các bước chuyển trạng thái hợp lệ, nhật ký bất biến, bộ gửi tin thay được, báo cáo sự kiện bị từ chối.',
-  lead: ['This lab joins the whole chapter: Pydantic at the entrance, a class with rules in the middle, small exchangeable parts at the edge. Systems for tickets, orders and approvals all look like this. Time: 75 minutes.', 'Lab này nối cả chương lại: Pydantic ở cửa vào, một class có luật ở giữa, các mảnh nhỏ thay được ở rìa. Hệ thống phiếu hỗ trợ, đơn hàng hay phê duyệt đều có dáng như vậy. Thời gian: 75 phút.'],
-  khoi: [
-    h('The rules', 'Các luật'),
-    hinh(`
-  new --------> picked --------> on_the_way --------> delivered
-   |              |                |     ^
-   |              |                v     |
-   +--------------+               failed-+
-          |                          |
-          v                          v
-      cancelled                   returned   (after the 3rd "failed")
-`, `
-  new --------> picked --------> on_the_way --------> delivered
-   |              |                |     ^
-   |              |                v     |
-   +--------------+               failed-+
-          |                          |
-          v                          v
-      cancelled                   returned   (sau lần "failed" thứ 3)
-`),
-    ul(['`new` → `picked` or `cancelled`; `picked` → `on_the_way` or `cancelled`.', '`new` → `picked` hoặc `cancelled`; `picked` → `on_the_way` hoặc `cancelled`.'], ['`on_the_way` → `delivered` or `failed`; `failed` → `on_the_way` again, but after the third failure the state becomes `returned` by itself.', '`on_the_way` → `delivered` hoặc `failed`; `failed` → lại `on_the_way`, nhưng sau lần hỏng thứ ba thì tự chuyển thành `returned`.'], ['`delivered`, `cancelled` and `returned` are final.', '`delivered`, `cancelled` và `returned` là trạng thái cuối.']),
-    h('The task', 'Đề bài'),
-    ol(['A model `Event` (Pydantic) reads lines such as `{"order": "SM-1", "to": "picked", "at": "2026-12-23T08:00:00"}`. Unknown states and additional fields are refused.', 'Model `Event` (Pydantic) đọc các dòng kiểu `{"order": "SM-1", "to": "picked", "at": "2026-12-23T08:00:00"}`. Trạng thái lạ và trường thừa bị từ chối.'],
-      ['A class `Shipment` knows the allowed steps, keeps its history as a tuple of `(time, state)`, and refuses everything else with an exception of your own, `NotAllowed`.', 'Class `Shipment` biết các bước được phép, giữ lịch sử dạng tuple các `(thời điểm, trạng thái)`, và từ chối mọi thứ khác bằng ngoại lệ riêng `NotAllowed`.'],
-      ['`process(lines, notifier)` handles all lines, never stops at a bad one, tells the customer about `delivered` and `returned` through the notifier, and returns shipments and rejected lines with a reason.', '`process(lines, notifier)` xử lý mọi dòng, không bao giờ dừng ở dòng hỏng, báo khách khi `delivered` và `returned` qua notifier, và trả về các đơn cùng những dòng bị từ chối kèm lý do.'],
-      ['The steps stand in **one** dict, not in a chain of `if`.', 'Các bước nằm trong **một** dict, không phải chuỗi `if`.']),
-    h('Rubric', 'Thang điểm'),
-    bang([['Question', 'Câu hỏi'], ['Points', 'Điểm']], [['All rejected lines have the right reason', 'Mọi dòng bị từ chối đều đúng lý do'], '3'], [['The third failure leads to returned', 'Lần hỏng thứ ba dẫn tới returned'], '2'], [['A new state needs one entry in the dict', 'Thêm trạng thái chỉ cần một mục trong dict'], '2'], [['The notifier can be exchanged; the solution uses a list', 'Notifier thay được; lời giải dùng một list'], '2'], [['After a refused event the shipment is unchanged', 'Sự kiện bị từ chối không làm đổi đơn hàng'], '1']),
-    giai(chay({ id: '4-6-lab', tep: { 'shipments.py': `
+/** Dữ liệu của lab 4.6: hiện trong đề và chạy trong lời giải. */
+const LINES = `def line(order, to, minute, extra=""):
+    at = f"2026-12-23T08:{minute:02}:00"
+    return f'{{"order": "{order}", "to": "{to}", "at": "{at}"{extra}}}'
+
+
+LINES = [
+    line("SM-1", "picked", 0),
+    line("SM-1", "on_the_way", 5),
+    line("SM-1", "delivered", 30),
+    line("SM-1", "cancelled", 31),
+    line("SM-2", "delivered", 32),
+    line("SM-2", "lost", 33),
+    line("SM-3", "picked", 40, ', "is_admin": true'),
+    "not json at all",
+    line("SM-4", "picked", 0),
+    *[line("SM-4", s, 1 + i) for i, s in enumerate(["on_the_way", "failed"] * 3)],
+    line("SM-4", "on_the_way", 50),
+]`;
+const VONG = chay({ id: '4-6-lab', tep: { 'shipments.py': `
 from datetime import datetime
 from typing import Literal
 
@@ -883,9 +911,8 @@ def process(lines, notifier):
             shipment.move(event.to, event.at)
         except ValidationError as e:
             first = e.errors()[0]
-            rejected.append(
-                (number, ".".join(map(str, first["loc"])) or "line", first["type"])
-            )
+            where = ".".join(str(x) for x in first["loc"]) or "line"
+            rejected.append((number, where, first["type"]))
         except NotAllowed as e:
             rejected.append((number, "step", str(e)))
         else:
@@ -894,30 +921,51 @@ def process(lines, notifier):
     return shipments, rejected
 
 
-def line(order, to, minute, extra=""):
-    return f'{{"order": "{order}", "to": "{to}", "at": "2026-12-23T08:{minute:02}:00"{extra}}}'
-
-
-LINES = [
-    line("SM-1", "picked", 0),
-    line("SM-1", "on_the_way", 5),
-    line("SM-1", "delivered", 30),
-    line("SM-1", "cancelled", 31),
-    line("SM-2", "delivered", 32),
-    line("SM-2", "lost", 33),
-    line("SM-3", "picked", 40, ', "is_admin": true'),
-    "not json at all",
-    line("SM-4", "picked", 0),
-    *[line("SM-4", s, 1 + i) for i, s in enumerate(["on_the_way", "failed"] * 3)],
-    line("SM-4", "on_the_way", 50),
-]
+${LINES}
 outbox = Outbox()
 shipments, rejected = process(LINES, outbox)
 print(*shipments.values(), sep="\\n")
 for r in rejected:
     print("rejected", r)
 print(outbox.messages)
-` }, lenh: 'python3 shipments.py' }),
+` }, lenh: 'python3 shipments.py' });
+const B6 = bai({
+  so: '4.6', slug: 'py-4-6-lab', ten: ['Lab: the life of a shipment', 'Lab: vòng đời của một đơn hàng'],
+  h2: ['Model the rules once, and wrong histories become impossible', 'Mô hình hoá luật một lần, và lịch sử sai không thể xảy ra'],
+  moTa: 'Lab chương 4: đọc sự kiện từ JSON bằng Pydantic, dựng lớp Shipment với các bước chuyển trạng thái hợp lệ, nhật ký bất biến, bộ gửi tin thay được, báo cáo sự kiện bị từ chối.',
+  lead: ['This lab joins the whole chapter: Pydantic at the entrance, a class with rules in the middle, small exchangeable parts at the edge. Systems for tickets, orders and approvals all look like this. Time: 75 minutes.', 'Lab này nối cả chương lại: Pydantic ở cửa vào, một class có luật ở giữa, các mảnh nhỏ thay được ở rìa. Hệ thống phiếu hỗ trợ, đơn hàng hay phê duyệt đều có dáng như vậy. Thời gian: 75 phút.'],
+  khoi: [
+    h('The rules', 'Các luật'),
+    hinh(`
+  new --------> picked --------> on_the_way --------> delivered
+   |              |                |     ^
+   |              |                v     |
+   +--------------+               failed-+
+          |                          |
+          v                          v
+      cancelled                   returned   (after the 3rd "failed")
+`, `
+  new --------> picked --------> on_the_way --------> delivered
+   |              |                |     ^
+   |              |                v     |
+   +--------------+               failed-+
+          |                          |
+          v                          v
+      cancelled                   returned   (sau lần "failed" thứ 3)
+`),
+    ul(['`new` → `picked` or `cancelled`; `picked` → `on_the_way` or `cancelled`.', '`new` → `picked` hoặc `cancelled`; `picked` → `on_the_way` hoặc `cancelled`.'], ['`on_the_way` → `delivered` or `failed`; `failed` → `on_the_way` again, but after the third failure the state becomes `returned` by itself.', '`on_the_way` → `delivered` hoặc `failed`; `failed` → lại `on_the_way`, nhưng sau lần hỏng thứ ba thì tự chuyển thành `returned`.'], ['`delivered`, `cancelled` and `returned` are final.', '`delivered`, `cancelled` và `returned` là trạng thái cuối.']),
+    h('The task', 'Đề bài'),
+    ol(['A model `Event` (Pydantic) reads lines such as `{"order": "SM-1", "to": "picked", "at": "2026-12-23T08:00:00"}`. Unknown states and additional fields are refused.', 'Model `Event` (Pydantic) đọc các dòng kiểu `{"order": "SM-1", "to": "picked", "at": "2026-12-23T08:00:00"}`. Trạng thái lạ và trường thừa bị từ chối.'],
+      ['A class `Shipment` knows the allowed steps, keeps its history as a tuple of `(time, state)`, and refuses everything else with an exception of your own, `NotAllowed`.', 'Class `Shipment` biết các bước được phép, giữ lịch sử dạng tuple các `(thời điểm, trạng thái)`, và từ chối mọi thứ khác bằng ngoại lệ riêng `NotAllowed`.'],
+      ['`process(lines, notifier)` handles all lines, never stops at a bad one, tells the customer about `delivered` and `returned` through the notifier, and returns shipments and rejected lines with a reason.', '`process(lines, notifier)` xử lý mọi dòng, không bao giờ dừng ở dòng hỏng, báo khách khi `delivered` và `returned` qua notifier, và trả về các đơn cùng những dòng bị từ chối kèm lý do.'],
+      ['The steps stand in **one** dict, not in a chain of `if`.', 'Các bước nằm trong **một** dict, không phải chuỗi `if`.']),
+    h('The data', 'Dữ liệu thử'),
+    ma('python', LINES),
+    p('Six of these lines must be refused; the reason is in the output below. SM-2 stays `new`, SM-4 ends as `returned`.', 'Sáu dòng trong số này phải bị từ chối; lý do nằm trong kết quả bên dưới. SM-2 vẫn là `new`, SM-4 kết thúc là `returned`.'),
+    phaiRa(VONG),
+    h('Rubric', 'Thang điểm'),
+    bang([['Question', 'Câu hỏi'], ['Points', 'Điểm']], [['All rejected lines have the right reason', 'Mọi dòng bị từ chối đều đúng lý do'], '3'], [['The third failure leads to returned', 'Lần hỏng thứ ba dẫn tới returned'], '2'], [['A new state needs one entry in the dict and one value in the `Literal`', 'Thêm trạng thái chỉ cần một mục trong dict và một giá trị trong `Literal`'], '2'], [['The notifier can be exchanged; the solution uses a list', 'Notifier thay được; lời giải dùng một list'], '2'], [['After a refused event the shipment is unchanged', 'Sự kiện bị từ chối không làm đổi đơn hàng'], '1']),
+    giai(VONG,
     p('SM-2 stays `new` with 0 steps: a refused event leaves no trace in the shipment, but it does in the list of rejected lines. And there is no `if state == …` chain: the dict `STEPS` *is* the drawing.'.replaceAll('*', ''), 'SM-2 vẫn là `new` với 0 bước: sự kiện bị từ chối không để lại dấu vết trong đơn hàng, nhưng có trong danh sách bị từ chối. Và không có chuỗi `if state == …` nào: dict `STEPS` chính là bức hình.')),
     h('If you have time left', 'Nếu còn thời gian'),
     ul(['Events can arrive in the wrong order. What should happen to one that is older than the last step?', 'Sự kiện có thể tới sai thứ tự. Nên làm gì với cái cũ hơn bước cuối?'], ['The sales department wants to cancel a shipment that is already on its way. Which entry of the dict changes, and whom do you ask before you change it?', 'Phòng kinh doanh muốn huỷ cả đơn đang trên đường. Mục nào trong dict phải đổi, và bạn hỏi ai trước khi đổi?'], ['The same event is delivered twice. Is a rejection the right answer, or should it be ignored?', 'Cùng một sự kiện được giao hai lần. Từ chối có phải câu trả lời đúng, hay nên bỏ qua?']),

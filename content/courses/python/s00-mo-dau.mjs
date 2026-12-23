@@ -17,7 +17,8 @@ const B1 = bai({
       ['Windows 10/11', ['Installer from [python.org](https://www.python.org/downloads/) (the Python install manager), or `winget install 9NQ7512CXL7T`', 'Bộ cài ở [python.org](https://www.python.org/downloads/) (Python install manager), hoặc `winget install 9NQ7512CXL7T`'], '`py` · `python`'],
       ['macOS', ['Installer from python.org, or `brew install python`', 'Bộ cài ở python.org, hoặc `brew install python`'], '`python3`'],
       ['Ubuntu / Debian', ['`sudo apt install python3 python3-venv` (the version of the distribution, often older)', '`sudo apt install python3 python3-venv` (bản của hệ điều hành, thường cũ hơn)'], '`python3`'],
-      [['All three', 'Cả ba'], ['`uv python install 3.15` (Chapter 6 explains uv)', '`uv python install 3.15` (Chương 6 giải thích uv)'], '`uv run python`']),
+      [['All three', 'Cả ba'], ['Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first (`winget install astral-sh.uv`, `brew install uv`), then `uv python install 3.15`. Chapter 6 explains uv', 'Cài [uv](https://docs.astral.sh/uv/getting-started/installation/) trước (`winget install astral-sh.uv`, `brew install uv`), rồi `uv python install 3.15`. Chương 6 giải thích uv'], '`uv run python`']),
+    o('Ubuntu 24.04 installs Python 3.12. If your version is older than 3.13, use the uv line of the table.\nOn Windows type `python` wherever the course says `python3`. The other differences stand below each command.', 'Ubuntu 24.04 cài ra Python 3.12. Ra bản cũ hơn 3.13 thì dùng dòng uv trong bảng.\nTrên Windows, chỗ nào khoá viết `python3` thì gõ `python`. Những khác biệt còn lại ghi ngay dưới từng lệnh.'),
     p('Then ask two questions: which version, and which file? Do this on every new machine, and in every “it works on my machine” discussion.', 'Rồi hỏi hai câu: phiên bản nào, và là tệp nào? Làm vậy trên mọi máy mới, và mỗi lần nghe câu “máy em chạy được mà”.'),
     chay({ id: '0-1-phien-ban', tep: { 'who.py': `
 import sys
@@ -34,8 +35,8 @@ print("3.13 or newer:", sys.version_info >= (3, 13))
     chay({ id: '0-1-venv', tep: { 'where.py': `
 import sys
 print("in a virtual environment:", sys.prefix != sys.base_prefix)
-` }, lenh: ['python3 -m venv .venv', '.venv/bin/python where.py', 'ls .venv'] }),
-    p('Activate it with `source .venv/bin/activate` (macOS, Linux) or `.venv\\Scripts\\activate` (Windows). The prompt then begins with `(.venv)`. Do not commit the folder; it can always be made again.', 'Bật bằng `source .venv/bin/activate` (macOS, Linux) hoặc `.venv\\Scripts\\activate` (Windows). Khi đó dấu nhắc bắt đầu bằng `(.venv)`. Đừng commit thư mục này; lúc nào cũng tạo lại được.'),
+` }, lenh: ['python3 -m venv .venv', '.venv/bin/python where.py', 'ls .venv'], win: ['python -m venv .venv', '.venv\\Scripts\\python where.py', 'dir .venv'] }),
+    p('Activate it with `source .venv/bin/activate` (macOS, Linux) or `.venv\\Scripts\\activate` (Windows). The prompt then begins with `(.venv)`. Do not commit the folder; it can always be made again.\nPowerShell refuses to run scripts? Run this once: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`, then activate again.', 'Bật bằng `source .venv/bin/activate` (macOS, Linux) hoặc `.venv\\Scripts\\activate` (Windows). Khi đó dấu nhắc bắt đầu bằng `(.venv)`. Đừng commit thư mục này; lúc nào cũng tạo lại được.\nPowerShell báo không được chạy script? Chạy một lần `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`, rồi bật lại.'),
     bay(['`sudo pip install`', '`sudo pip install`'], 'It “works” because sudo removes the protection: now a package from the internet writes into the system with administrator rights. If a guide tells you to use it, take a virtual environment instead.', 'Nó “chạy được” vì sudo gỡ lớp bảo vệ: một gói trên mạng giờ ghi vào hệ thống bằng quyền quản trị. Hướng dẫn nào bảo làm vậy thì hãy tạo môi trường ảo thay thế.'),
 
     h('3. The editor and the REPL', '3. Trình soạn thảo và REPL'),
@@ -60,7 +61,7 @@ const B2 = bai({
   so: '0.2', slug: 'py-0-2-script-dau-tien', ten: ['Your first script: input, print, and running files', 'Script đầu tiên: input, print, và chạy file'],
   h2: ['A file that asks, calculates and answers', 'Một tệp biết hỏi, biết tính và biết trả lời'],
   moTa: 'Chạy tệp .py từ terminal; print với sep, end; input luôn trả về chuỗi; f-string; đối số dòng lệnh sys.argv; thụt lề là cú pháp; đọc IndentationError, TypeError và ValueError đầu tiên; mã thoát của script.',
-  lead: ['A script is the smallest useful thing in Python: one file, no project, no build step. In this lesson you write one that calculates a delivery fee, break it in the three ways beginners break it, and learn to read what Python says about it.', 'Script là thứ nhỏ nhất mà đã dùng được của Python: một tệp, không cần dự án, không cần bước dựng. Trong bài này bạn viết một script tính phí giao hàng, làm nó hỏng theo ba kiểu người mới hay gặp, và tập đọc lời Python nói về từng lỗi.'],
+  lead: ['A script is the smallest useful thing in Python: one file, no project, no build step. In this lesson you write one that calculates a delivery fee, break it in the five ways beginners break it, and learn to read what Python says about it.', 'Script là thứ nhỏ nhất mà đã dùng được của Python: một tệp, không cần dự án, không cần bước dựng. Trong bài này bạn viết một script tính phí giao hàng, làm nó hỏng theo năm kiểu người mới hay gặp, và tập đọc lời Python nói về từng lỗi.'],
   khoi: [
     h('1. Print, and nothing around it', '1. In ra, không cần gì bao quanh'),
     chay({ id: '0-2-in', tep: { 'hello.py': `
@@ -79,14 +80,14 @@ fee = 15000 + weight * 4000
 print(f"{name}: {weight} kg, fee {fee:,.0f} VND")
 ` }, lenh: 'python3 fee.py', go: 'Lan\n2.5\n' }),
     ul(['`name = …` creates a name. There is no `let` or `const`; the first assignment is the declaration.', '`name = …` tạo ra một cái tên. Không có `let` hay `const`; lần gán đầu tiên chính là khai báo.'], ['`input()` waits for one line and **always returns text**. `float(...)` turns it into a number.', '`input()` chờ một dòng và **luôn trả về chuỗi**. `float(...)` đổi nó thành số.'], ['`f"..."` is the template string of Python. Braces hold an expression; after the colon comes the format: `,.0f` means thousands separators and no decimals.', '`f"..."` là template string của Python. Trong ngoặc nhọn là một biểu thức; sau dấu hai chấm là định dạng: `,.0f` nghĩa là có dấu phân cách hàng nghìn và không có phần lẻ.']),
-    js(['`console.log(a, b)`', '`print(a, b)`', ['Writes to standard output.', 'Ghi ra đầu ra chuẩn.']], [['`` `Hi ${name}` ``', '`Hi ${name}`'], '`f"Hi {name}"`', ['Forget the `f` and the braces are printed as they are.', 'Quên chữ `f` thì ngoặc nhọn bị in nguyên.']], ['`prompt()` / readline', '`input()`', ['Always a string.', 'Luôn là chuỗi.']], ['`process.argv[2]`', '`sys.argv[1]`', ['Position 0 is the script itself.', 'Vị trí 0 là chính tên script.']]),
-    h('3. The three first errors', '3. Ba lỗi đầu đời'),
+    js(['`console.log(a, b)`', '`print(a, b)`', ['Writes to standard output.', 'Ghi ra đầu ra chuẩn.']], [['template string: `Hi ${name}` between backticks', 'template string: `Hi ${name}` đặt giữa hai dấu huyền'], '`f"Hi {name}"`', ['Forget the `f` and the braces are printed as they are.', 'Quên chữ `f` thì ngoặc nhọn bị in nguyên.']], ['`prompt()` / readline', '`input()`', ['Always a string.', 'Luôn là chuỗi.']], ['`process.argv[2]`', '`sys.argv[1]`', ['Position 0 is the script itself.', 'Vị trí 0 là chính tên script.']]),
+    h('3. The first five errors', '3. Năm lỗi đầu đời'),
     p('Read a traceback from the bottom: the last line names the error, the line above it shows the place.', 'Đọc traceback từ dưới lên: dòng cuối gọi tên lỗi, dòng ngay trên chỉ chỗ.'),
     chay({ id: '0-2-loi-kieu', tep: { 'bug1.py': `
 weight = input("Weight in kg: ")
 print(15000 + weight * 4000)
 ` }, lenh: 'python3 bug1.py', go: '2\n' }),
-    p('The text `"2"` was repeated 4000 times, and then Python refused to add a number and a text. JavaScript would have printed something without a word. Python prefers to stop.', 'Chuỗi `"2"` bị lặp 4000 lần, rồi Python từ chối cộng số với chuỗi. JavaScript thì lặng lẽ in ra một thứ gì đó. Python thà dừng lại còn hơn.'),
+    p('The text `"2"` was repeated 4000 times, and then Python refused to add a number and a text. JavaScript turns the text into a number here and answers 23000. That looks friendly until somebody changes `*` to `+`: then `"2" + 4000` is the text `"24000"`. Python stops instead of guessing.', 'Chuỗi `"2"` bị lặp 4000 lần, rồi Python từ chối cộng số với chuỗi. JavaScript ở đây tự đổi chuỗi thành số và ra 23000. Nghe thì tiện, cho tới khi có người đổi `*` thành `+`: `"2" + 4000` thành chuỗi `"24000"`. Python dừng lại chứ không đoán.'),
     chay({ id: '0-2-loi-gia-tri', tep: { 'bug2.py': `
 weight = float(input("Weight in kg: "))
 print(weight)
@@ -97,7 +98,12 @@ weight = 2
 if weight > 1:
 print("heavy")
 ` }, lenh: 'python3 bug3.py' }),
-    p('In JavaScript the braces form the block and the indentation is decoration. In Python **the indentation is the block**. Four spaces per level, and never a mixture of tabs and spaces. Notice that this error comes before the program starts: not even the first line has run.', 'Trong JavaScript, ngoặc nhọn tạo thành khối còn thụt lề chỉ để đẹp. Trong Python, **thụt lề chính là khối**. Mỗi tầng bốn dấu cách, không trộn tab với dấu cách. Để ý: lỗi này báo trước khi chương trình chạy, dòng đầu tiên cũng chưa được chạy.'),
+    p('In JavaScript the braces form the block and the indentation is decoration. In Python **the indentation is the block**. Four spaces per level, and never a mixture of tabs and spaces. Notice that this error comes before the program starts: not even the first line has run. If a file mixes tabs and spaces, the same happens with the name `TabError`: let the editor convert tabs to spaces.', 'Trong JavaScript, ngoặc nhọn tạo thành khối còn thụt lề chỉ để đẹp. Trong Python, **thụt lề chính là khối**. Mỗi tầng bốn dấu cách, không trộn tab với dấu cách. Để ý: lỗi này báo trước khi chương trình chạy, dòng đầu tiên cũng chưa được chạy. Tệp trộn tab với dấu cách cũng vậy, tên lỗi là `TabError`: hãy bảo trình soạn thảo đổi tab thành dấu cách.'),
+    chay({ id: '0-2-loi-ten', tep: { 'bug4.py': `
+weight = 2
+print(wieght * 4000)
+` }, lenh: 'python3 bug4.py' }),
+    p('A name that was never assigned is a `NameError`. Nearly always it is a typing mistake, and Python often suggests the right word.', 'Dùng một cái tên chưa từng được gán là `NameError`. Gần như lúc nào cũng do gõ sai, và Python thường gợi ý luôn chữ đúng.'),
     h('4. Arguments instead of questions', '4. Đối số thay cho câu hỏi'),
     p('A program that asks cannot run at night by itself. For automation, give the values on the command line.', 'Chương trình cứ phải hỏi thì không tự chạy ban đêm được. Muốn tự động hoá thì đưa giá trị ngay trên dòng lệnh.'),
     chay({ id: '0-2-argv', tep: { 'fee_cli.py': `
@@ -107,7 +113,7 @@ if len(sys.argv) != 3:
     sys.exit("usage: python3 fee_cli.py NAME WEIGHT_KG")
 name, weight = sys.argv[1], float(sys.argv[2])
 print(f"{name}: {15000 + weight * 4000:,.0f} VND")
-` }, lenh: ['python3 fee_cli.py "Chị Hoa" 3', 'python3 fee_cli.py; echo "exit code $?"'] }),
+` }, lenh: ['python3 fee_cli.py "Chị Hoa" 3', 'python3 fee_cli.py; echo "exit code $?"'], win: ['python fee_cli.py; echo $LASTEXITCODE'] }),
     p('`sys.exit("text")` writes the text to standard error and ends with exit code 1. Other programs look at that number: 0 means success, everything else means trouble. A nightly job without honest exit codes is a job that fails in silence.', '`sys.exit("chuỗi")` ghi chuỗi ra đầu ra lỗi và kết thúc với mã thoát 1. Chương trình khác nhìn vào con số này: 0 là thành công, còn lại là có chuyện. Việc chạy đêm mà mã thoát không trung thực thì hỏng trong im lặng.'),
     bay(['naming your file after a module', 'đặt tên tệp trùng với module'], 'Do not call your file `random.py`, `json.py` or `email.py`. Python looks in the folder of the script first, finds your file instead of the library, and the error message sounds absurd. Lesson 2.3 shows it.', 'Đừng đặt tên tệp là `random.py`, `json.py` hay `email.py`. Python tìm trong thư mục của script trước, thấy tệp của bạn thay vì thư viện, và thông báo lỗi nghe rất vô lý. Bài 2.3 sẽ cho xem tận mắt.'),
   ],
@@ -115,7 +121,7 @@ print(f"{name}: {15000 + weight * 4000:,.0f} VND")
     ['Write `receipt.py`: it takes a name, a number of items and a price per item from the command line and prints one line such as `Lan: 3 x 45,000 = 135,000 VND`.', 'Viết `receipt.py`: nhận tên, số món và giá mỗi món từ dòng lệnh, in một dòng kiểu `Lan: 3 x 45,000 = 135,000 VND`.'],
     ['Without the right number of arguments it prints a usage line and ends with exit code 1.', 'Thiếu hoặc thừa đối số thì in dòng cách dùng và kết thúc với mã thoát 1.'],
     ['Give it `three` instead of 3. Which error, which line?', 'Đưa `three` thay cho 3. Lỗi gì, ở dòng nào?'],
-  ], dat: ['the two commands below give the same output as the solution.', 'hai lệnh dưới đây cho đúng output như lời giải.'],
+  ], dat: ['the three commands below give this output.', 'ba lệnh dưới đây cho đúng output này.'],
   giai: [chay({ id: '0-2-lab', tep: { 'receipt.py': `
 import sys
 
@@ -123,7 +129,7 @@ if len(sys.argv) != 4:
     sys.exit("usage: python3 receipt.py NAME ITEMS PRICE")
 name, items, price = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 print(f"{name}: {items} x {price:,} = {items * price:,} VND")
-` }, lenh: ['python3 receipt.py Lan 3 45000', 'python3 receipt.py Lan; echo "exit code $?"', 'python3 receipt.py Lan three 45000 2>&1 | tail -1'] })] },
+` }, lenh: ['python3 receipt.py Lan 3 45000', 'python3 receipt.py Lan; echo "exit code $?"', 'python3 receipt.py Lan three 45000'], win: ['python receipt.py Lan; echo $LASTEXITCODE'] })] },
   tu: [['script', 'A file that is run from top to bottom.', 'Một tệp được chạy từ trên xuống dưới.'], ['f-string', 'Text with expressions in braces: f"…{x}…".', 'Chuỗi chứa biểu thức trong ngoặc nhọn: f"…{x}…".'], ['indentation', 'The spaces at the beginning of a line; in Python they form blocks.', 'Dấu cách ở đầu dòng; trong Python chúng tạo thành khối.', 'thụt lề'], ['traceback', 'The report of an error; read it from the bottom.', 'Bản tường trình một lỗi; đọc từ dưới lên.'], ['exit code', 'A number for the caller: 0 is success.', 'Con số trả cho nơi gọi: 0 là thành công.', 'mã thoát']],
   chot: [['`input()` and `sys.argv` give text; convert it yourself.', '`input()` và `sys.argv` đều cho chuỗi; phải tự đổi kiểu.'], ['The indentation is the block.', 'Thụt lề chính là khối.'], ['`TypeError`: wrong kind of value. `ValueError`: right kind, impossible value.', '`TypeError`: sai loại giá trị. `ValueError`: đúng loại nhưng giá trị không dùng được.'], ['Scripts for automation take arguments and return honest exit codes.', 'Script để tự động hoá thì nhận đối số và trả mã thoát trung thực.']],
   nguon: [['An Informal Introduction to Python', ['The official tutorial, chapter 3.', 'Tài liệu nhập môn chính thức, chương 3.'], 'https://docs.python.org/3/tutorial/introduction.html'], ['Format specification', ['What may stand after the colon of an f-string.', 'Những gì được viết sau dấu hai chấm của f-string.'], 'https://docs.python.org/3/library/string.html#format-specification-mini-language']],
@@ -174,11 +180,17 @@ print(late(orders))
     p('Read them line by line next to each other. Braces became indentation, `filter` + `map` became one comprehension, `&&` became the word `and`, and `o.city` became `o["city"]`, because a dict is not an object with properties.', 'Đọc từng dòng cạnh nhau. Ngoặc nhọn thành thụt lề, `filter` + `map` gộp thành một comprehension, `&&` thành chữ `and`, còn `o.city` thành `o["city"]`, vì dict không phải là đối tượng có thuộc tính.'),
     h('2. The dictionary', '2. Từ điển hai chiều'),
     js(['`let x = 1; const y = 2`', '`x = 1`', ['No keyword. Constants are written in CAPITALS by agreement only.', 'Không có từ khoá. Hằng số viết HOA, chỉ là quy ước.']],
-      ['`null`, `undefined`', '`None`', ['Only one “nothing”. Reading an unknown name is an error, not undefined.', 'Chỉ có một kiểu “không có gì”. Đọc một tên chưa có là lỗi, không phải undefined.']],
+      ['`null`, `undefined`', '`None`', ['Only one “nothing”. A missing key or argument is an error, not undefined.', 'Chỉ có một kiểu “không có gì”. Thiếu khoá hay thiếu đối số là lỗi, không phải undefined.']],
       ['`true`, `false`', '`True`, `False`', ['Capital letters.', 'Viết hoa chữ đầu.']],
       ['`===`', '`==`', ['`==` never converts text to numbers. `is` asks “the same object?”; use it for `None` only.', '`==` không bao giờ đổi chuỗi thành số. `is` hỏi “có phải cùng một đối tượng?”; chỉ dùng với `None`.']],
       ['`&&`, `||`, `!`', '`and`, `or`, `not`', ['They return one of the values, as in JS.', 'Trả về một trong các giá trị, giống JS.']],
       ['`a ? b : c`', '`b if a else c`', ['The condition stands in the middle.', 'Điều kiện nằm ở giữa.']],
+      ['`// note`, `/* … */`', '`# note`', ['A text in triple quotes, `"""…"""`, may run over several lines. As the first line of a function it is its description.', 'Chuỗi đặt trong ba nháy, `"""…"""`, được phép dài nhiều dòng. Đặt ở dòng đầu của hàm thì nó là lời mô tả hàm.']],
+      ['`function f(a, b = 1) { return a + b }`', '`def f(a, b=1):` + `return a + b`', ['The indented lines are the body. Lesson 2.1.', 'Các dòng thụt vào là thân hàm. Bài 2.1.']],
+      ['`for (const x of xs) { }`', '`for x in xs:`', ['Lesson 1.4.', 'Bài 1.4.']],
+      ['`for (let i = 0; i < 3; i++)`', '`for i in range(3):`', ['i is 0, 1, 2. If the number itself is not needed, write `_`.', 'i là 0, 1, 2. Không cần tới con số thì viết `_`.']],
+      ['`xs.filter(p).map(f)`', '`[f(x) for x in xs if p(x)]`', ['A list built by a loop in one line. Lesson 1.4.', 'List tạo bằng vòng lặp trong một dòng. Bài 1.4.']],
+      ['`const [a, b] = pair`', '`a, b = pair`', ['The number of names must fit.', 'Số tên phải khớp số phần tử.']],
       ['`arr.length`', '`len(arr)`', ['A function, not a property. Also for text and dicts.', 'Là hàm, không phải thuộc tính. Dùng cho cả chuỗi và dict.']],
       ['`arr.push(x)`', '`arr.append(x)`', ['`push` gives AttributeError with a hint.', 'Gõ `push` sẽ gặp AttributeError kèm gợi ý.']],
       ['`arr.includes(x)`', '`x in arr`', ['Works for text, sets and dict keys, too.', 'Dùng được cho cả chuỗi, set và khoá của dict.']],
@@ -187,7 +199,8 @@ print(late(orders))
       ['`try { } catch (e) { }`', '`try: … except ValueError as e:`', ['Name the error that you expect.', 'Gọi tên đúng lỗi mình chờ.']],
       ['`throw new Error("x")`', '`raise ValueError("x")`', ['Only exceptions can be raised, never a plain text.', 'Chỉ ném được ngoại lệ, không ném được chuỗi trần.']],
       ['`this`', '`self`', ['Written out as the first parameter of each method.', 'Viết rõ ra, là tham số đầu của mỗi phương thức.']],
-      ['`import x from "./x.js"`', '`import x`', ['No path, no extension. Lesson 2.3.', 'Không đường dẫn, không đuôi tệp. Bài 2.3.']]),
+      ['`import x from "./x.js"`', '`import x`', ['No path, no extension. Lesson 2.3.', 'Không đường dẫn, không đuôi tệp. Bài 2.3.']],
+      ['`import { a } from "./x.js"`', '`from x import a`', ['Takes one name out of the module.', 'Lấy đúng một cái tên trong module.']]),
     h('3. Same look, other behaviour', '3. Nhìn giống nhau, chạy khác nhau'),
     chay({ id: '0-3-khac', tep: { 'diff.js': `
 console.log([] ? "empty array is true" : "empty array is false");
@@ -214,19 +227,19 @@ for source in ('"5" + 2', "1 / 0", '{}["missing"]'):
     vet('0-3-vet', `
 today = ["HN-01", "HN-02"]
 backup = today
-copy = today[:]
+spare = today[:]
 today.append("HN-03")
 today = ["DN-01"]
 `),
-    p('After line 4 `backup` has three entries as well: it was the same list #1 all the time. `copy` is a list of its own, #2. The last line does not change #1; it only makes the name `today` point at a new list.', 'Sau dòng 4, `backup` cũng có ba phần tử: từ đầu tới giờ nó vẫn là list #1. `copy` là một list riêng, #2. Dòng cuối không sửa #1; nó chỉ cho cái tên `today` trỏ sang một list mới.'),
+    p('After line 4 `backup` has three entries as well: it was the same list #1 all the time. `spare` is a list of its own, #2. The last line does not change #1; it only makes the name `today` point at a new list.', 'Sau dòng 4, `backup` cũng có ba phần tử: từ đầu tới giờ nó vẫn là list #1. `spare` là một list riêng, #2. Dòng cuối không sửa #1; nó chỉ cho cái tên `today` trỏ sang một list mới.'),
     h('5. Seven habits to leave at the door', '5. Bảy thói quen để lại ngoài cửa'),
     ol(['Writing `;` and `{ }`.', 'Viết `;` và `{ }`.'], ['camelCase for everything. Python writes functions and variables in `snake_case`, classes in `CamelCase` ([PEP 8](https://peps.python.org/pep-0008/)).', 'camelCase cho mọi thứ. Python viết hàm và biến bằng `snake_case`, lớp bằng `CamelCase` ([PEP 8](https://peps.python.org/pep-0008/)).'], ['`for (let i = 0; …)`. You nearly always want the things themselves: `for order in orders`.', '`for (let i = 0; …)`. Hầu như lúc nào bạn cũng cần chính các phần tử: `for order in orders`.'], ['`x == null`. Write `x is None`.', '`x == null`. Hãy viết `x is None`.'], ['Expecting a missing key to be undefined. Use `d.get("a")` or let it fail.', 'Chờ khoá thiếu trả về undefined. Dùng `d.get("a")` hoặc cứ để nó báo lỗi.'], ['Making everything `async`. Ordinary Python waits for a file or a request by itself; Chapter 9 says when async pays.', 'Cái gì cũng `async`. Python thường tự chờ tệp hay request; Chương 9 nói khi nào async mới đáng.'], ['`npm install` before thinking. The standard library already has CSV, JSON, SQLite, HTTP, dates and command-line arguments.', '`npm install` trước rồi mới nghĩ. Thư viện chuẩn đã có sẵn CSV, JSON, SQLite, HTTP, ngày giờ và đối số dòng lệnh.']),
   ],
   lab: { phut: 25, viec: [
-    ['Translate this function to Python: `const total = (xs) => xs.filter((x) => x.paid).reduce((s, x) => s + x.amount, 0)`.', 'Dịch hàm này sang Python: `const total = (xs) => xs.filter((x) => x.paid).reduce((s, x) => s + x.amount, 0)`.'],
+    ['Translate this function to Python: `const total = (xs) => xs.filter((x) => x.paid).reduce((s, x) => s + x.amount, 0)`. Hint: `sum(…)` adds up everything that a loop inside the brackets delivers.', 'Dịch hàm này sang Python: `const total = (xs) => xs.filter((x) => x.paid).reduce((s, x) => s + x.amount, 0)`. Gợi ý: `sum(…)` cộng mọi thứ mà vòng lặp trong ngoặc đưa ra.'],
     ['Add a function `city_of(order)` that returns the city, or `"unknown"` when the key is missing.', 'Thêm hàm `city_of(order)` trả về thành phố, hoặc `"unknown"` khi thiếu khoá.'],
     ['Try both with an empty list and with an order without a city.', 'Thử cả hai với danh sách rỗng và với một đơn không có thành phố.'],
-  ], dat: ['your output equals the one of the solution, and there is no `reduce`, no index variable and no `== None` in your code.', 'output của bạn giống lời giải, và trong code không có `reduce`, không có biến chỉ số, không có `== None`.'],
+  ], dat: ['you get the output below, and there is no `reduce`, no index variable and no `== None` in your code.', 'ra đúng kết quả bên dưới, và trong code không có `reduce`, không có biến chỉ số, không có `== None`.'],
   giai: [chay({ id: '0-3-lab', tep: { 'total.py': `
 def total(orders):
     return sum(o["amount"] for o in orders if o["paid"])
@@ -236,6 +249,7 @@ def city_of(order):
     return order.get("city", "unknown")
 
 
+#---
 orders = [
     {"amount": 50, "paid": True, "city": "HN"},
     {"amount": 70, "paid": False},

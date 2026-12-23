@@ -1,5 +1,5 @@
 /** Chương 3 — Cấu trúc dữ liệu và comprehension: list, tuple, dict, set, comprehension, iterator, generator, lab, kiểm tra. */
-import { bai, quiz, h, p, ul, ol, bang, js, bay, kexau, o, dong, tang, hinh, ma, chay, repl, vet, giai } from './_chung.mjs';
+import { bai, quiz, h, p, ul, ol, bang, js, bay, kexau, o, dong, tang, hinh, ma, chay, repl, vet, giai, phaiRa } from './_chung.mjs';
 
 const B1 = bai({
   so: '3.1', slug: 'py-3-1-list-tuple', ten: ['Lists and tuples', 'List và tuple'],
@@ -8,7 +8,7 @@ const B1 = bai({
   lead: ['You know arrays. This lesson is about the three places where lists surprise people: methods that return `None`, copies that are not copies, and the question when a tuple is the better choice.', 'Mảng thì bạn biết rồi. Bài này nói về ba chỗ list làm người ta bất ngờ: phương thức trả về `None`, bản chép mà không phải bản chép, và câu hỏi khi nào tuple hợp hơn.'],
   khoi: [
     h('1. The daily methods', '1. Phương thức dùng hằng ngày'),
-    chay({ id: '3-1-list', tep: { 'queue.py': `
+    chay({ id: '3-1-list', tep: { 'stops.py': `
 stops = ["HN", "DN"]
 stops.append("HCM")
 stops.extend(["CT", "HUE"])            # ⟦several at once|||thêm nhiều phần tử một lúc⟧
@@ -21,7 +21,7 @@ numbers = [40, 5, 12]
 print(sorted(numbers), numbers)        # ⟦new list|||list mới⟧
 print(numbers.sort(), numbers)         # ⟦changes the list and returns None|||sửa chính list và trả về None⟧
 print(numbers + [99], numbers * 2, 12 in numbers)
-` }, lenh: 'python3 queue.py' }),
+` }, lenh: 'python3 stops.py' }),
     bay(['`xs = xs.sort()`', '`xs = xs.sort()`'], 'Methods that change a list (`sort`, `append`, `reverse`, `extend`) return `None`, on purpose. After this line `xs` is `None` and the next line fails. Either `xs.sort()` or `xs = sorted(xs)`.', 'Phương thức sửa list (`sort`, `append`, `reverse`, `extend`) cố ý trả về `None`. Sau dòng này `xs` là `None` và dòng kế tiếp hỏng. Hoặc `xs.sort()`, hoặc `xs = sorted(xs)`.'),
     js(['`xs.push(x)`', '`xs.append(x)`', ''], ['`xs.shift()`', '`xs.pop(0)`', ['Slow for long lists; for queues use `collections.deque`.', 'Chậm với list dài; làm hàng đợi thì dùng `collections.deque`.']], ['`xs.slice(1, 3)`', '`xs[1:3]`', ''], ['`xs.splice(1, 2)`', '`del xs[1:3]`', ''], ['`[...xs]`', '`xs[:]`, `xs.copy()`, `[*xs]`', ['Shallow, as in JS.', 'Chép nông, giống JS.']], ['`xs.sort((a, b) => a.m - b.m)`', '`xs.sort(key=lambda o: o["m"])`', ['A key instead of a comparison.', 'Đưa khoá thay vì hàm so sánh.']], ['`xs.at(-1)`', '`xs[-1]`', '']),
     h('2. Sorting by more than one thing', '2. Sắp theo nhiều thứ'),
@@ -40,15 +40,16 @@ for code, city, minutes in by_city_then_late:
     p('The key is a tuple: first the city, then the minutes, with a minus for “largest first”. Equal keys keep their old order (`SM-1` before `SM-4`). This stability is guaranteed, so you may also sort twice: first by the less important thing.', 'Khoá là một tuple: thành phố trước, rồi tới số phút, thêm dấu trừ để “lớn đứng trước”. Khoá bằng nhau thì giữ nguyên thứ tự cũ (`SM-1` trước `SM-4`). Tính ổn định này được bảo đảm, nên cũng có thể sắp hai lần: sắp theo thứ kém quan trọng trước.'),
     h('3. Taking apart', '3. Tháo gói'),
     repl('3-1-thao', 'first, *rest = [7, 8, 9]', 'first, rest', 'a, b = 1, 2', 'a, b = b, a', 'a, b', '(code, city), km = ("SM-1", "HN"), 12', 'city, km', 'x, y = [1, 2, 3]'),
+    p('On your computer the prompt shows a few more lines for an error, with the code and a row of `^^^^`. Here only the parts that matter are printed.', 'Trên máy bạn, dấu nhắc hiện lỗi dài hơn vài dòng, kèm mã và một hàng `^^^^`. Ở đây chỉ in phần cần xem.'),
     p('The wrong number of names is an error. That is a protection: a line with five columns instead of four does not slip through.', 'Số tên không khớp là lỗi. Đó là một lớp bảo vệ: dòng có năm cột thay vì bốn không lọt qua được.'),
     h('4. Copies that are not copies', '4. Bản chép mà không phải bản chép'),
     vet('3-1-chep', `
 week = [["HN", 3], ["DN", 5]]
-copy = week[:]
-copy.append(["HP", 1])
-copy[0][1] = 99
+backup = week[:]
+backup.append(["HP", 1])
+backup[0][1] = 99
 `),
-    p('The new entry appears only in the copy. But the change to 99 is visible in both: `week[:]` copies the outer list only, the inner lists are shared. If you need independent data, take `copy.deepcopy(week)`, or build new inner lists with a comprehension.', 'Phần tử thêm vào chỉ có ở bản chép. Nhưng việc sửa thành 99 thì thấy ở cả hai: `week[:]` chỉ chép list ngoài, các list bên trong vẫn dùng chung. Cần dữ liệu độc lập thì dùng `copy.deepcopy(week)`, hoặc tạo list trong mới bằng comprehension.'),
+    p('The new entry appears only in the copy. But the change to 99 is visible in both: `week[:]` copies the outer list only, the inner lists are shared. If you need independent data, put `import copy` at the top of the file and use `copy.deepcopy(week)`, or build new inner lists with a comprehension.', 'Phần tử thêm vào chỉ có ở bản chép. Nhưng việc sửa thành 99 thì thấy ở cả hai: `week[:]` chỉ chép list ngoài, các list bên trong vẫn dùng chung. Cần dữ liệu độc lập thì thêm `import copy` ở đầu tệp rồi dùng `copy.deepcopy(week)`, hoặc tạo list trong mới bằng comprehension.'),
     chay({ id: '3-1-luoi', tep: { 'grid.py': `
 bad = [[0] * 3] * 2
 bad[0][0] = 1
@@ -67,8 +68,8 @@ print(good)
   lab: { phut: 20, viec: [
     ['`orders` is a list of `(code, city, minutes)`. Write `worst(orders, n)`: the n slowest, slowest first, equal times by code.', '`orders` là list các `(code, city, minutes)`. Viết `worst(orders, n)`: n đơn chậm nhất, chậm nhất đứng đầu, thời gian bằng nhau thì xếp theo mã.'],
     ['Write `without(orders, code)`: a new list without this code; the old list stays as it is.', 'Viết `without(orders, code)`: list mới không có mã này; list cũ giữ nguyên.'],
-    ['Write `chunks(xs, size)`: groups of `size`, the last one may be shorter.', 'Viết `chunks(xs, size)`: chia thành nhóm `size` phần tử, nhóm cuối có thể ngắn hơn.'],
-  ], dat: ['the output equals the solution, and `len(orders)` is still 4 at the end.', 'output giống lời giải, và cuối cùng `len(orders)` vẫn là 4.'],
+    ['Write `chunks(xs, size)`: groups of `size`, the last one may be shorter. Hint: `range(0, len(xs), size)` gives the starting positions.', 'Viết `chunks(xs, size)`: chia thành nhóm `size` phần tử, nhóm cuối có thể ngắn hơn. Gợi ý: `range(0, len(xs), size)` cho các vị trí bắt đầu.'],
+  ], dat: ['you get the output below, and `len(orders)` is still 4 at the end.', 'ra đúng kết quả bên dưới, và cuối cùng `len(orders)` vẫn là 4.'],
   giai: [chay({ id: '3-1-lab', tep: { 'orders.py': `
 def worst(orders, n):
     return sorted(orders, key=lambda o: (-o[2], o[0]))[:n]
@@ -82,6 +83,7 @@ def chunks(xs, size):
     return [xs[i : i + size] for i in range(0, len(xs), size)]
 
 
+#---
 orders = [
     ("SM-3", "HN", 80),
     ("SM-1", "DN", 95),
@@ -137,13 +139,14 @@ groups = defaultdict(list)              # ⟦a missing key starts as an empty li
 for city, minutes in orders:
     groups[city].append(minutes)
 print(dict(groups))
-print({city: round(sum(ms) / len(ms)) for city, ms in groups.items()})
+for city, ms in groups.items():
+    print(city, "average", round(sum(ms) / len(ms)))
 ` }, lenh: 'python3 group.py' }),
     p('These four lines replace a large part of the “small analyses” that people do in Excel. `Counter` returns 0 for unknown keys without storing them; `defaultdict` **stores** a key as soon as you read it, so turn it into a normal dict before you hand it on.', 'Mấy dòng này thay được phần lớn những “phân tích nhỏ” người ta hay làm bằng Excel. `Counter` trả 0 cho khoá lạ mà không lưu; còn `defaultdict` thì **lưu** luôn khoá ngay khi bạn đọc nó, nên hãy đổi thành dict thường trước khi đưa đi nơi khác.'),
     h('3. What may be a key', '3. Cái gì làm khoá được'),
     p('A dict finds a key by its *hash*, a number calculated from the value, so the key must never change. Texts, numbers, `None`, tuples of these are allowed; lists and dicts are not.'.replaceAll('*', ''), 'Dict tìm khoá nhờ mã băm (hash), một con số tính từ giá trị, nên khoá không bao giờ được thay đổi. Chuỗi, số, `None`, tuple gồm những thứ đó thì được; list và dict thì không.'),
     repl('3-2-khoa', 'km = {("HN", "HP"): 120}', 'km["HN", "HP"]', '{["HN", "HP"]: 120}', '{1: "a", 1.0: "b", True: "c"}'),
-    p('The last line looks like a riddle: 1, 1.0 and True are equal in Python, so they are the same key. In data from outside, customer number `"7"` and `7` on the other hand are two keys. Decide for one type at the entrance.', 'Dòng cuối trông như câu đố: với Python thì 1, 1.0 và True bằng nhau, nên là cùng một khoá. Ngược lại, trong dữ liệu bên ngoài, mã khách `"7"` và `7` là hai khoá khác nhau. Hãy thống nhất một kiểu ngay ở cửa vào.'),
+    p('The last line looks like a riddle: 1, 1.0 and True are equal in Python, so they are the same key. In data from outside, customer number `"7"` and `7` on the other hand are two keys. Decide for one type at the entrance. (From 3.15 on there is also `frozendict`, a dict that cannot change and therefore may be a key.)', 'Dòng cuối trông như câu đố: với Python thì 1, 1.0 và True bằng nhau, nên là cùng một khoá. Ngược lại, trong dữ liệu bên ngoài, mã khách `"7"` và `7` là hai khoá khác nhau. Hãy thống nhất một kiểu ngay ở cửa vào. (Từ 3.15 còn có `frozendict`, một dict không sửa được nên làm khoá được.)'),
     h('4. Sets: compare two lists', '4. Set: so hai danh sách'),
     chay({ id: '3-2-set', tep: { 'compare.py': `
 system = {"SM-1", "SM-2", "SM-3"}
@@ -182,8 +185,8 @@ print("the set is more than 100 times faster:", slow / fast > 100)
   ],
   lab: { phut: 25, viec: [
     ['Two exports: `ours = {"SM-1": 135000, "SM-2": 45000, "SM-3": 90000}` and `theirs = {"SM-2": 45000, "SM-3": 95000, "SM-4": 10000}`. Print the codes that are missing on each side, and the codes with different amounts.', 'Hai bản xuất: `ours = {"SM-1": 135000, "SM-2": 45000, "SM-3": 90000}` và `theirs = {"SM-2": 45000, "SM-3": 95000, "SM-4": 10000}`. In các mã thiếu ở mỗi bên, và các mã có số tiền khác nhau.'],
-    ['Group the words of a sentence by their first letter, without regard to upper and lower case.', 'Gom các từ của một câu theo chữ cái đầu, không phân biệt hoa thường.'],
-  ], dat: ['the output equals the solution.', 'output giống lời giải.'],
+    ['Group the words of `"Tea and toast at ten Again"` by their first letter, without regard to upper and lower case. Hint: `sentence.split()` gives the words.', 'Gom các từ của `"Tea and toast at ten Again"` theo chữ cái đầu, không phân biệt hoa thường. Gợi ý: `câu.split()` cho các từ.'],
+  ], dat: ['you get the output below.', 'ra đúng kết quả bên dưới.'],
   giai: [chay({ id: '3-2-lab', tep: { 'reconcile.py': `
 from collections import defaultdict
 
@@ -240,7 +243,7 @@ print(
 )
 ` }, lenh: 'python3 forms.py' }),
     ul(['`if` **behind** the `for` filters: fewer elements come out.', '`if` đứng **sau** `for` là để lọc: ra ít phần tử hơn.'], ['`a if test else b` **before** the `for` chooses a value: the number stays the same, and `else` is compulsory.', '`a if điều_kiện else b` đứng **trước** `for` là để chọn giá trị: số lượng giữ nguyên, và bắt buộc có `else`.'], ['Braces with a colon make a dict, without a colon a set.', 'Ngoặc nhọn có dấu hai chấm tạo dict, không có thì tạo set.'], ['Inside `sum`, `any`, `all`, `max`, `join` no brackets are needed. That is a generator (next lesson).', 'Bên trong `sum`, `any`, `all`, `max`, `join` không cần ngoặc vuông. Đó là generator (bài sau).']),
-    js(['`xs.map(f)`', '`[f(x) for x in xs]`', ''], ['`xs.filter(p).map(f)`', '`[f(x) for x in xs if p(x)]`', ['One pass instead of two.', 'Đi một lượt thay vì hai.']], ['`xs.reduce((s, x) => s + x.a, 0)`', '`sum(x["a"] for x in xs)`', ''], ['`Object.fromEntries(xs.map(…))`', '`{k: v for … in xs}`', ''], ['`xs.flat()`', '`[x for row in rows for x in row]`', ['The outer loop comes first.', 'Vòng ngoài viết trước.']], ['`xs.find(p)`', '`next((x for x in xs if p(x)), None)`', ['The None is the answer for “nothing found”.', 'None là câu trả lời khi không tìm thấy.']]),
+    js(['`xs.map(f)`', '`[f(x) for x in xs]`', ''], ['`xs.filter(p).map(f)`', '`[f(x) for x in xs if p(x)]`', ['One pass instead of two.', 'Đi một lượt thay vì hai.']], ['`xs.reduce((s, x) => s + x.a, 0)`', '`sum(x["a"] for x in xs)`', ''], ['`Object.fromEntries(xs.map(…))`', '`{k: v for … in xs}`', ''], ['`xs.flat()`', '`[x for row in rows for x in row]`', ['The outer loop comes first.', 'Vòng ngoài viết trước.']], ['`xs.find(p)`', '`next((x for x in xs if p(x)), None)`', ['`next` takes the first one that comes (more in 3.4); the None is the answer for “nothing found”.', '`next` lấy cái đầu tiên tới (nói thêm ở 3.4); None là câu trả lời khi không tìm thấy.']]),
     h('2. Useful small programs', '2. Những mẩu nhỏ hay dùng'),
     chay({ id: '3-3-mau', tep: { 'snippets.py': `
 prices = {"tea": 15000, "cake": 30000, "coffee": 25000}
@@ -269,7 +272,11 @@ result = [
 ]
 
 # ⟦easier: every step has a name|||dễ hơn: bước nào cũng có tên⟧
-lines = [l for l in text.splitlines() if l.strip() and not l.startswith("#")]
+lines = [
+    line
+    for line in text.splitlines()
+    if line.strip() and not line.startswith("#")
+]
 cells = [cell for line in lines for cell in line.split(";")]
 result = [clean(c) if c else "?" for c in cells]
 `),
@@ -283,8 +290,8 @@ print(by_city, "lost:", len(orders) - len(by_city))
   ],
   lab: { phut: 20, viec: [
     ['From `staff = [("Lan", "HN", 12), ("Minh", "DN", 7), ("Hoa", "HN", 0)]` (name, city, deliveries) build with one comprehension each: the names in capital letters; a dict name → deliveries without the zeros; the set of cities; a list of `"Lan: 12"`; the name of the first person in DN or `None`.', 'Từ `staff = [("Lan", "HN", 12), ("Minh", "DN", 7), ("Hoa", "HN", 0)]` (tên, thành phố, số đơn), mỗi thứ dùng một comprehension: tên viết hoa; dict tên → số đơn, bỏ số 0; tập các thành phố; list kiểu `"Lan: 12"`; tên người đầu tiên ở DN hoặc `None`.'],
-    ['Rewrite one of them as a loop and compare which one you would rather find in a colleague’s code.', 'Viết lại một cái bằng vòng lặp, rồi so xem bạn thích gặp cách nào trong code của đồng nghiệp hơn.'],
-  ], dat: ['five lines, five right results.', 'năm dòng, năm kết quả đúng.'],
+    ['Write the first one again as a loop, `names`, and compare which one you would rather find in a colleague’s code.', 'Viết lại cái đầu tiên bằng vòng lặp, đặt tên `names`, rồi so xem bạn thích gặp cách nào trong code của đồng nghiệp hơn.'],
+  ], dat: ['you get the six lines below.', 'ra đúng sáu dòng bên dưới.'],
   giai: [chay({ id: '3-3-lab', tep: { 'staff.py': `
 staff = [("Lan", "HN", 12), ("Minh", "DN", 7), ("Hoa", "HN", 0)]
 print([name.upper() for name, _, _ in staff])
@@ -292,6 +299,11 @@ print({name: n for name, _, n in staff if n})
 print(sorted({city for _, city, _ in staff}))
 print([f"{name}: {n}" for name, _, n in staff])
 print(next((name for name, city, _ in staff if city == "DN"), None))
+
+names = []
+for name, _, _ in staff:
+    names.append(name.upper())
+print(names)
 ` }, lenh: 'python3 staff.py' })] },
   tu: [['comprehension', 'An expression that builds a list, dict or set from a loop.', 'Biểu thức tạo list, dict hay set từ một vòng lặp.'], ['filter', 'Keep only elements that satisfy a condition.', 'Chỉ giữ phần tử thoả điều kiện.', 'lọc'], ['flatten', 'Turn nested lists into one.', 'Biến list lồng nhau thành một list phẳng.', 'làm phẳng'], ['side effect', 'An action besides the result, such as printing.', 'Tác động ngoài kết quả, ví dụ in ra.', 'tác dụng phụ']],
   chot: [['Read: for each, if, take.', 'Đọc là: với từng cái, nếu, lấy.'], ['`if` behind filters, `if … else` in front chooses.', '`if` đứng sau để lọc, `if … else` đứng trước để chọn.'], ['Repeated keys overwrite each other: group instead.', 'Khoá lặp lại sẽ đè nhau: hãy gom nhóm.'], ['As soon as it needs a comment, write a loop.', 'Hễ phải chú thích mới hiểu thì viết vòng lặp.']],
@@ -308,7 +320,7 @@ const B4 = bai({
     repl('3-4-next', 'it = iter(["HN", "DN"])', 'next(it)', 'next(it)', 'next(it, "nothing left")', 'next(it)'),
     p('`iter()` asks a container for an **iterator**, a bookmark that knows only “next”. A `for` loop calls `next()` until `StopIteration` comes. The bookmark cannot go back.', '`iter()` xin vật chứa một **iterator**, tức một chiếc thẻ đánh dấu trang chỉ biết “tiếp theo”. Vòng `for` gọi `next()` tới khi gặp `StopIteration`. Thẻ này không đi lùi được.'),
     h('2. yield: a function that pauses', '2. yield: hàm biết tạm dừng'),
-    chay({ id: '3-4-yield', tep: { 'numbers.py': `
+    chay({ id: '3-4-yield', tep: { 'codes.py': `
 def codes(start):
     print("  [started]")
     n = start
@@ -322,7 +334,7 @@ gen = codes(7)
 print("nothing has run yet")
 print(next(gen))
 print(next(gen))
-` }, lenh: 'python3 numbers.py' }),
+` }, lenh: 'python3 codes.py' }),
     p('Calling the function only creates the generator. Each `next()` runs it as far as the next `yield`, hands out the value, and freezes everything: the position and all variables. Therefore `while True` is harmless here; somebody has to ask for each number.', 'Gọi hàm chỉ tạo ra generator. Mỗi lần `next()` là chạy tới `yield` kế tiếp, đưa giá trị ra, rồi đóng băng mọi thứ: vị trí và mọi biến. Vì vậy `while True` ở đây vô hại; phải có người hỏi thì mới có từng số.'),
     h('3. The difference in memory', '3. Khác nhau về bộ nhớ'),
     chay({ id: '3-4-bo-nho', tep: { 'memory.py': `
@@ -373,6 +385,7 @@ print(list(islice(late(parsed(lines("big.log"))), 3)))
 print(sum(1 for _ in late(parsed(lines("big.log")))))
 ` }, lenh: 'python3 pipeline.py' }),
     dong(['`lines`', ['one line', 'một dòng'], ['from the file', 'từ tệp']], ['`parsed`', ['one dict', 'một dict'], ['made from this line', 'tạo từ dòng đó']], ['`late`', ['through or not', 'cho qua hay không'], ['the filter', 'bộ lọc']], ['`islice(…, 3)`', ['stop after three', 'đủ ba thì dừng'], ['the rest of the file is never read', 'phần còn lại của tệp không bao giờ được đọc']]),
+    p('`with open(...) as f:` opens the file and closes it by itself at the end of the block; Chapter 5 explains it. The first block only makes a test file: `"w"` means write.', '`with open(...) as f:` mở tệp rồi tự đóng khi hết khối; Chương 5 giải thích kỹ. Khối đầu tiên chỉ để tạo tệp thử: `"w"` là ghi.'),
     p('The request comes from the end: `islice` wants one code, `late` asks `parsed`, `parsed` asks `lines`, and one line is read. After the third hit everything stops; the first command read about 2,000 of 100,000 lines.', 'Yêu cầu đi từ cuối lên: `islice` muốn một mã, `late` hỏi `parsed`, `parsed` hỏi `lines`, và một dòng được đọc. Trúng lần thứ ba thì mọi thứ dừng; lệnh đầu chỉ đọc khoảng 2.000 trên 100.000 dòng.'),
     h('5. The bookmark is used up', '5. Thẻ đánh dấu đã dùng hết'),
     chay({ id: '3-4-can', tep: { 'twice.py': `
@@ -395,13 +408,13 @@ rows = sorted([("HN", 1), ("DN", 2), ("HN", 3)])  # ⟦groupby needs sorted data
 print({city: [n for _, n in g] for city, g in groupby(rows, key=lambda r: r[0])})
 ` }, lenh: 'python3 tools.py' }),
     js(['`function* f() { yield 1 }`', '`def f(): yield 1`', ['No star; the `yield` makes it a generator.', 'Không có dấu sao; chính `yield` biến nó thành generator.']], ['`it.next().value`', '`next(it)`', ['The end is an exception, not `done: true`.', 'Hết thì là ngoại lệ, không phải `done: true`.']], ['`for (const x of gen)`', '`for x in gen:`', ''], ['`yield* other()`', '`yield from other()`', '']),
-    kexau('An attacker likes programs that read everything first. A compressed file of 42 KB can unpack to 5.5 GB (a [“zip bomb”](https://www.bamsoftware.com/hacks/zipbomb/)), an upload without end fills the memory, and the server is down without a single hole being used.\nDefence: read in pieces and count. `for chunk in iter(lambda: f.read(65536), b"")` with a limit on the total stops after, say, 20 MB. The generator style gives you this limit nearly for free.', 'Kẻ tấn công rất thích chương trình đọc hết mọi thứ rồi mới làm. Một tệp nén 42 KB bung ra được 5,5 GB ([“bom zip”](https://www.bamsoftware.com/hacks/zipbomb/)), một lượt tải lên không có hồi kết làm đầy bộ nhớ, và máy chủ sập mà chẳng cần khai thác lỗ hổng nào.\nCách phòng: đọc từng khúc và đếm. `for chunk in iter(lambda: f.read(65536), b"")` kèm giới hạn tổng thì dừng ngay khi quá, chẳng hạn, 20 MB. Viết theo kiểu generator thì có giới hạn này gần như miễn phí.'),
+    kexau('An attacker likes programs that read everything first. A compressed file of 42 KB can unpack to 5.5 GB (a [“zip bomb”](https://www.bamsoftware.com/hacks/zipbomb/)), an upload without end fills the memory, and the server is down without a single hole being used.\nDefence: read in pieces, `f.read(65536)` gives the next 64 KB, add up their lengths, and stop as soon as the total exceeds, say, 20 MB. The generator style gives you this limit nearly for free.', 'Kẻ tấn công rất thích chương trình đọc hết mọi thứ rồi mới làm. Một tệp nén 42 KB bung ra được 5,5 GB ([“bom zip”](https://www.bamsoftware.com/hacks/zipbomb/)), một lượt tải lên không có hồi kết làm đầy bộ nhớ, và máy chủ sập mà chẳng cần khai thác lỗ hổng nào.\nCách phòng: đọc từng khúc, `f.read(65536)` cho 64 KB kế tiếp, cộng dồn độ dài, và dừng ngay khi tổng quá, chẳng hạn, 20 MB. Viết theo kiểu generator thì có giới hạn này gần như miễn phí.'),
   ],
   lab: { phut: 25, viec: [
     ['Write the generator `running_total(amounts)`: for 10, 20, 5 it delivers 10, 30, 35.', 'Viết generator `running_total(amounts)`: với 10, 20, 5 nó giao ra 10, 30, 35.'],
     ['Write `until_budget(amounts, budget)`: it delivers amounts as long as their sum stays within the budget, and then stops reading.', 'Viết `until_budget(amounts, budget)`: giao ra các số tiền chừng nào tổng còn nằm trong ngân sách, rồi ngừng đọc.'],
     ['Prove that the second one does not read further: give it a generator that prints each value.', 'Chứng minh cái thứ hai không đọc thêm: đưa cho nó một generator in ra từng giá trị.'],
-  ], dat: ['the last line of the solution shows that 40 was looked at and 50 was not.', 'dòng cuối của lời giải cho thấy 40 đã được xem tới còn 50 thì không.'],
+  ], dat: ['you get the lines below; the last one shows that 40 was looked at and 50 was not.', 'ra đúng các dòng bên dưới; dòng cuối cho thấy 40 đã được xem tới, còn 50 thì không.'],
   giai: [chay({ id: '3-4-lab', tep: { 'budget.py': `
 def running_total(amounts):
     total = 0
@@ -418,6 +431,7 @@ def until_budget(amounts, budget):
         yield a
 
 
+#---
 def noisy(values):
     for v in values:
         print("read", v, end="; ")
@@ -432,43 +446,7 @@ print(list(until_budget(noisy([10, 20, 40, 50]), 35)))
   nguon: [['Functional Programming HOWTO', ['Iterators, generators, itertools.', 'Iterator, generator, itertools.'], 'https://docs.python.org/3/howto/functional.html'], ['itertools', ['With recipes.', 'Kèm nhiều công thức mẫu.'], 'https://docs.python.org/3/library/itertools.html']],
 });
 
-const B5 = bai({
-  so: '3.5', slug: 'py-3-5-lab', ten: ['Lab: reconcile two exports that disagree', 'Lab: đối chiếu hai bản xuất không khớp nhau'],
-  h2: ['Accounting has 9 orders, the warehouse 9 others; who is right?', 'Kế toán có 9 đơn, kho có 9 đơn khác; ai đúng?'],
-  moTa: 'Lab chương 3: đối chiếu hai bản xuất đơn hàng, chuẩn hoá mã, tìm trùng, thiếu và lệch tiền, gom theo khách, in báo cáo mà người không biết lập trình đọc được.',
-  lead: ['Reconciliation is bread and butter work in every company, and most of it is still done by eye in Excel. You will need dicts, sets, comprehensions and one group. Time: 60 minutes.', 'Đối chiếu là việc cơm bữa ở mọi công ty, và phần lớn vẫn đang được dò bằng mắt trong Excel. Bạn sẽ cần dict, set, comprehension và một phép gom nhóm. Thời gian: 60 phút.'],
-  khoi: [
-    h('The data', 'Dữ liệu'),
-    ma('python', `
-ACCOUNTING = [
-    ("SM-101", "Lan", 135_000),
-    ("SM-102", "Minh", 45_000),
-    ("SM-103", "Lan", 90_000),
-    ("SM-104", "Hoa", 1_250_000),
-    ("SM-105", "Minh", 60_000),
-    ("SM-105", "Minh", 60_000),
-    ("SM-106", "Hoa", 75_000),
-    ("SM-108", "An", 20_000),
-    ("SM-109", "An", 310_000),
-]
-WAREHOUSE = [
-    ("sm-101", 135_000),
-    ("SM-102 ", 45_000),
-    ("SM103", 95_000),
-    ("SM-104", 125_000),
-    ("SM-105", 60_000),
-    ("SM-106", 75_000),
-    ("SM-107", 40_000),
-    ("sm-109", 310_000),
-    ("SM-110", 15_000),
-]
-`),
-    h('The task', 'Đề bài'),
-    ol(['Bring the codes into one form: `SM-101`. The warehouse writes `sm-101`, `SM-102 ` and `SM103`.', 'Đưa các mã về một dạng: `SM-101`. Bên kho viết `sm-101`, `SM-102 ` và `SM103`.'], ['Report codes that occur twice in one list. Count them once from then on.', 'Báo các mã xuất hiện hai lần trong cùng một danh sách. Từ đó trở đi chỉ tính một lần.'], ['Report the codes that only one side has.', 'Báo các mã chỉ có ở một bên.'], ['Report the codes with different amounts, with both numbers. Add the hint `x10?` when one amount is exactly ten times the other: a typical typing error.', 'Báo các mã lệch tiền, kèm cả hai số. Thêm gợi ý `x10?` khi số này đúng gấp mười số kia: lỗi gõ rất hay gặp.'], ['For each customer with a problem print the name and the codes, so that somebody can call.', 'Với mỗi khách có vấn đề, in tên và các mã để người ta còn gọi điện.']),
-    o('Think about the end first: who reads the report and what will this person do next? A list of problems per customer is worth more than a table with all 18 lines.', 'Hãy nghĩ tới đích trước: ai đọc báo cáo này và họ sẽ làm gì tiếp? Danh sách vấn đề theo từng khách có giá hơn một bảng đủ cả 18 dòng.'),
-    h('Rubric', 'Thang điểm'),
-    bang([['Question', 'Câu hỏi'], ['Points', 'Điểm']], [['Codes are normalised in one function, used for both lists', 'Mã được chuẩn hoá trong một hàm, dùng cho cả hai danh sách'], '2'], [['Duplicate, missing and different are all found, nothing is invented', 'Tìm đủ trùng, thiếu, lệch, và không báo bừa'], '4'], [['No nested loop over both lists', 'Không có vòng lặp lồng qua cả hai danh sách'], '2'], [['The report can be read by somebody who does not program', 'Người không lập trình đọc được báo cáo'], '1'], [['The hint x10 appears only at SM-104', 'Gợi ý x10 chỉ hiện ở SM-104'], '1']),
-    giai(chay({ id: '3-5-lab', tep: { 'reconcile.py': `
+const DOI = chay({ id: '3-5-lab', tep: { 'reconcile.py': `
 from collections import Counter, defaultdict
 
 ACCOUNTING = [
@@ -531,7 +509,45 @@ for name, notes in sorted(problems.items()):
         print("  -", note)
 agree = [c for c in books.keys() & store.keys() if books[c] == store[c]]
 print(f"\\n{len(agree)} orders agree")
-` }, lenh: 'python3 reconcile.py' }),
+` }, lenh: 'python3 reconcile.py' });
+const B5 = bai({
+  so: '3.5', slug: 'py-3-5-lab', ten: ['Lab: reconcile two exports that disagree', 'Lab: đối chiếu hai bản xuất không khớp nhau'],
+  h2: ['Accounting has 9 orders, the warehouse 9 others; who is right?', 'Kế toán có 9 đơn, kho có 9 đơn khác; ai đúng?'],
+  moTa: 'Lab chương 3: đối chiếu hai bản xuất đơn hàng, chuẩn hoá mã, tìm trùng, thiếu và lệch tiền, gom theo khách, in báo cáo mà người không biết lập trình đọc được.',
+  lead: ['Reconciliation is bread and butter work in every company, and most of it is still done by eye in Excel. You will need dicts, sets, comprehensions and one group. Time: 60 minutes.', 'Đối chiếu là việc cơm bữa ở mọi công ty, và phần lớn vẫn đang được dò bằng mắt trong Excel. Bạn sẽ cần dict, set, comprehension và một phép gom nhóm. Thời gian: 60 phút.'],
+  khoi: [
+    h('The data', 'Dữ liệu'),
+    ma('python', `
+ACCOUNTING = [
+    ("SM-101", "Lan", 135_000),
+    ("SM-102", "Minh", 45_000),
+    ("SM-103", "Lan", 90_000),
+    ("SM-104", "Hoa", 1_250_000),
+    ("SM-105", "Minh", 60_000),
+    ("SM-105", "Minh", 60_000),
+    ("SM-106", "Hoa", 75_000),
+    ("SM-108", "An", 20_000),
+    ("SM-109", "An", 310_000),
+]
+WAREHOUSE = [
+    ("sm-101", 135_000),
+    ("SM-102 ", 45_000),
+    ("SM103", 95_000),
+    ("SM-104", 125_000),
+    ("SM-105", 60_000),
+    ("SM-106", 75_000),
+    ("SM-107", 40_000),
+    ("sm-109", 310_000),
+    ("SM-110", 15_000),
+]
+`),
+    h('The task', 'Đề bài'),
+    ol(['Bring the codes into one form: `SM-101`. The warehouse writes `sm-101`, `SM-102 ` and `SM103`.', 'Đưa các mã về một dạng: `SM-101`. Bên kho viết `sm-101`, `SM-102 ` và `SM103`.'], ['Report codes that occur twice in one list. Count them once from then on.', 'Báo các mã xuất hiện hai lần trong cùng một danh sách. Từ đó trở đi chỉ tính một lần.'], ['Report the codes that only one side has.', 'Báo các mã chỉ có ở một bên.'], ['Report the codes with different amounts, with both numbers. Add the hint `x10?` when one amount is exactly ten times the other: a typical typing error.', 'Báo các mã lệch tiền, kèm cả hai số. Thêm gợi ý `x10?` khi số này đúng gấp mười số kia: lỗi gõ rất hay gặp.'], ['For each customer with a problem print the name and the codes, so that somebody can call.', 'Với mỗi khách có vấn đề, in tên và các mã để người ta còn gọi điện.']),
+    o('Think about the end first: who reads the report and what will this person do next? A list of problems per customer is worth more than a table with all 18 lines.', 'Hãy nghĩ tới đích trước: ai đọc báo cáo này và họ sẽ làm gì tiếp? Danh sách vấn đề theo từng khách có giá hơn một bảng đủ cả 18 dòng.'),
+    phaiRa(DOI),
+    h('Rubric', 'Thang điểm'),
+    bang([['Question', 'Câu hỏi'], ['Points', 'Điểm']], [['Codes are normalised in one function, used for both lists', 'Mã được chuẩn hoá trong một hàm, dùng cho cả hai danh sách'], '2'], [['Duplicate, missing and different are all found, nothing is invented', 'Tìm đủ trùng, thiếu, lệch, và không báo bừa'], '4'], [['No nested loop over both lists', 'Không có vòng lặp lồng qua cả hai danh sách'], '2'], [['The report can be read by somebody who does not program', 'Người không lập trình đọc được báo cáo'], '1'], [['The hint x10 appears only at SM-104', 'Gợi ý x10 chỉ hiện ở SM-104'], '1']),
+    giai(DOI,
     p('Look at the two `removeprefix`: the code works for `SM-103`, `SM103` and `sm-103 `. Every further spelling of the warehouse is repaired in one function and nowhere else.', 'Để ý hai lần `removeprefix`: đoạn này chạy đúng với `SM-103`, `SM103` và `sm-103 `. Kho có thêm kiểu viết nào nữa thì cũng chỉ sửa đúng một hàm.')),
     h('Discuss', 'Suy nghĩ thêm'),
     ul(['A dict keeps the last value of a repeated key. Was it safe here to ignore the second `SM-105`? When would it be wrong?', 'Dict giữ giá trị cuối của khoá bị lặp. Ở đây bỏ qua `SM-105` thứ hai có an toàn không? Khi nào thì sai?'], ['Which of these differences may a program repair by itself, and which ones must a human decide?', 'Chương trình được tự sửa những chỗ lệch nào, và chỗ nào phải để con người quyết định?']),
@@ -547,7 +563,7 @@ const B6 = quiz({
   vt: [3, 1, 2, 0, 2, 1, 3, 0, 1, 3],
   cau: [
     [['names = names.sort() and then for n in names fails. Why?', 'names = names.sort() rồi for n in names bị lỗi. Vì sao?'], [['sort changes the list and returns None', 'sort sửa chính list và trả về None'], ['sort works for numbers only, not for texts', 'sort chỉ chạy với số, không chạy được với chuỗi'], ['The list is empty after sorting', 'Sắp xong thì list rỗng'], ['names has become a tuple', 'names đã thành tuple']], ['Either names.sort() alone, or names = sorted(names). The None return value reminds you that nothing new was created.', 'Hoặc chỉ names.sort(), hoặc names = sorted(names). Việc trả về None nhắc bạn rằng không có gì mới được tạo.']],
-    [['week = [["HN", 3]]; copy = week[:]; copy[0][1] = 9. What is week?', 'week = [["HN", 3]]; copy = week[:]; copy[0][1] = 9. week là gì?'], ['[["HN", 9]]', '[["HN", 3]]', '[["HN", 3], ["HN", 9]]', '[]'], ['The slice copies the outer list; the inner list is shared. copy.deepcopy(week) copies everything.', 'Lát cắt chỉ chép list ngoài; list trong dùng chung. copy.deepcopy(week) mới chép hết.']],
+    [['week = [["HN", 3]]; backup = week[:]; backup[0][1] = 9. What is week?', 'week = [["HN", 3]]; backup = week[:]; backup[0][1] = 9. week là gì?'], ['[["HN", 9]]', '[["HN", 3]]', '[["HN", 3], ["HN", 9]]', '[]'], ['The slice copies the outer list; the inner list is shared. copy.deepcopy(week) copies everything.', 'Lát cắt chỉ chép list ngoài; list trong dùng chung. copy.deepcopy(week) mới chép hết.']],
     [['grid = [[0] * 2] * 3; grid[0][0] = 1. How many ones are in grid?', 'grid = [[0] * 2] * 3; grid[0][0] = 1. Trong grid có mấy số 1?'], ['3', '1', '6', '0'], ['The outer * 3 puts the same inner list there three times. [[0] * 2 for _ in range(3)] creates three lists.', '* 3 bên ngoài đặt cùng một list trong vào ba lần. [[0] * 2 for _ in range(3)] mới tạo ba list.']],
     [['Which of these can be the key of a dict?', 'Cái nào làm khoá của dict được?'], ['("HN", 7)', '["HN", 7]', '{"HN": 7}', '{"HN", 7}'], ['Keys must be hashable, that is unchangeable. A tuple of texts and numbers is; list, dict and set are not.', 'Khoá phải băm được, tức là không sửa được. Tuple gồm chuỗi và số thì được; list, dict, set thì không.']],
     [['A field must be present, otherwise the record is worthless. How do you read it?', 'Một trường bắt buộc phải có, thiếu thì bản ghi vô giá trị. Đọc thế nào?'], ['record["amount"]', 'record.get("amount")', 'record.get("amount", 0)', 'record.setdefault("amount", 0)'], ['The KeyError stops at the right place. With get and 0, an order without an amount becomes an order for free.', 'KeyError dừng đúng chỗ. Dùng get với 0 thì đơn thiếu số tiền biến thành đơn miễn phí.']],

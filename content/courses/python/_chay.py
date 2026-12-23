@@ -4,14 +4,15 @@ import code, contextlib, io, json, os, pty, re, select, shutil, subprocess, sys,
 GOC = "/private/tmp/hoc-python" if sys.platform == "darwin" else "/tmp/hoc-python"
 NHA = "/home/an/hoc-python"
 BIN = os.path.dirname(os.path.abspath(sys.executable))
-ENV = {**{k: v for k, v in os.environ.items() if k in ("HOME", "LANG", "TMPDIR", "USER")},
+ENV = {**{k: v for k, v in os.environ.items() if k in ("HOME", "LANG", "TMPDIR", "USER") or k.startswith("UV_")},
        "PATH": BIN + ":" + os.environ["PATH"], "PYTHONUNBUFFERED": "1", "PYTHONUTF8": "1", "NO_COLOR": "1", "LC_ALL": "en_US.UTF-8",
-       "PYTHONDONTWRITEBYTECODE": "1", "COLUMNS": "100", "VIRTUAL_ENV": os.path.dirname(BIN)}
+       "PYTHONDONTWRITEBYTECODE": "1", "COLUMNS": "100"}
 
 
 def sach(s):
     s = s.replace("\r\n", "\n").replace("\r", "\n")
     s = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", s)
+    s = re.sub(r"\bin \d+(\.\d+)?m?s\b", "in … ms", s)   # uv: thời gian mỗi lần một khác
     s = s.replace(GOC, NHA).replace("/tmp/hoc-python", NHA)
     s = re.sub(r"/[^\s\"']*?/lib/python3\.\d+/site-packages/", ".venv/lib/python3.15/site-packages/", s)
     s = re.sub(r"/[^\s\"']*?/lib/python3\.\d+/", "/usr/lib/python3.15/", s)
@@ -25,9 +26,14 @@ def chay(v):
         os.makedirs(os.path.dirname(os.path.join(GOC, ten)) or GOC, exist_ok=True)
         with open(os.path.join(GOC, ten), "w", encoding="utf-8", newline="") as f:
             f.write(nd)
-    ra = []
+    ra, cho_dung = [], GOC
     for lenh in v["lenh"]:
+        m = re.fullmatch(r"(.*?) ⟨(\d+)⟩", lenh)
+        lenh, giu = (m[1], int(m[2])) if m else (lenh, 0)
         ra.append("$ " + lenh)
+        if lenh.startswith("cd "):
+            cho_dung = os.path.join(cho_dung, lenh[3:])
+            continue
         that = lenh
         if v.get("go") is not None:
             cha, con = pty.openpty()
@@ -55,8 +61,10 @@ def chay(v):
             os.close(cha)
             ra.append(buf.decode("utf-8", "replace").rstrip("\n"))
         else:
-            q = subprocess.run(["bash", "-c", that], cwd=GOC, env=ENV, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
+            q = subprocess.run(["bash", "-c", that], cwd=cho_dung, env=ENV, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             t = q.stdout.decode("utf-8", "replace").rstrip("\n")
+            if giu and t.count("\n") >= giu:
+                t = "…\n" + "\n".join(t.split("\n")[-giu:])
             if t:
                 ra.append(t)
     return sach("\n".join(ra))

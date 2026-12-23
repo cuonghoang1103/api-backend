@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá Python đợt 1 — tệp ví dụ làm hỏng thư viện, đề không cho dữ liệu để tự chấm (PYTHONDOT12312)
+- **Triệu chứng:** `numbers.py` ở bài 3.4 làm `decimal` và `pydantic` không nạp được trong cùng thư mục; lệnh `saomai` ở 2.4 báo `cannot import name 'main'`; validator ở 4.5 biến `12.5 đ` thành 125; ba lab và vài bài thực hành phải mở lời giải mới biết đúng sai; bài tên "while" không có ví dụ `while`; 2.4 đòi đọc tệp khi chưa dạy.
+- **Nguyên nhân:** mỗi khối mã được chạy thật nhưng chạy riêng trong thư mục trống, nên không thấy các tệp giẫm nhau; `pyproject.toml` chỉ được in ra chứ chưa từng cài; không có phép kiểm nào về thứ tự dạy hay về phần đề.
+- **Cách sửa:** đổi tên tệp, thêm `main`, `[build-system]` và cài thật bằng `uv sync` từ thư mục trống; một hàm đọc tiền khắt khe dùng chung (`python/_mau.mjs`); dữ liệu và kết quả đưa vào đề; `_kiem.py` bắt tên tệp trùng thư viện chuẩn, cú pháp dùng trước khi dạy, dòng quá 84 ký tự, lệnh thiếu bản Windows, đề thiếu dữ liệu.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** "output chạy thật" chưa đủ; phải làm lại bài đúng như người học: cùng một thư mục, chỉ dùng thứ đã học, không mở lời giải.
+
 ### 23/12/2026 — App iPad — bộ kiểm báo đạt khi chạy 0 bài thử; bản sửa dở lọt vào iPad (IPADCAI2312)
 - **Triệu chứng:** 05:33 iPad nhận bản 0.1.0 (1) dựng từ mã chưa commit; 06:12 chặng "mở lại sau cài đè" báo đạt mà không có bài nào chạy.
 - **Nguyên nhân:** script cài dựng thẳng từ thư mục đang sửa và không xem cây sạch; `xcodebuild` in `TEST EXECUTE SUCCEEDED` cả khi lọc ra 0 bài. Bài thử "xuất" chỉ tìm chữ "Đã xuất xong" nên bỏ qua lỗi lưu vào Tệp.

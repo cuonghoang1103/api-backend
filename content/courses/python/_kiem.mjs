@@ -1,14 +1,18 @@
 /**
  * python/_kiem.mjs — kiểm riêng cho khoá Python (bộ kiểm chung không đọc hiểu được cách viết khối của khoá này).
- *     node content/courses/python/_kiem.mjs [--link]
+ *     node content/courses/python/_kiem.mjs --py <python3.13+> [--link]
  * 1. gạch chéo ngược đơn trong template literal (JS nuốt mất) — đọc bằng cây cú pháp, không đoán theo dòng
  * 2. cặp [EN, VI]: bản EN còn chữ Việt, bản VI giống hệt bản EN, số khối mã hai bản lệch nhau
  * 3. gạch ngang dài trong câu chữ · dấu ⟦ hay ||| còn sót · ký tự * dùng để in nghiêng
  * 4. quiz: đáp án đúng là câu dài nhất, vị trí đáp án, lời giải gọi tên phương án bằng chữ cái
- * 5. --link: mọi liên kết ngoài trả 200; liên kết trong trang trỏ tới khoá có thật
+ * 5. khối mã (_kiem.py): cú pháp dùng trước khi dạy, tên tệp che thư viện chuẩn, dòng quá 84 ký tự, lệnh thiếu bản Windows
+ * 6. phần thực hành: có dữ liệu + kết quả để tự chấm ngay trong đề, không bắt mở lời giải
+ * 7. --link: mọi liên kết ngoài trả 200; liên kết trong trang trỏ tới khoá có thật
  */
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 const ts = createRequire(import.meta.url)('typescript');
 const thu = new URL('./', import.meta.url);
 const loi = []; const bao = (...x) => loi.push(x.join(' · '));
@@ -51,7 +55,19 @@ for (const s of khoa.sections) for (const l of s.lessons) {
     if (/\b(answer|option|đáp án|phương án)\s+[A-D]\b/i.test(q.explanation)) bao(l.slug, 'lời giải gọi chữ cái', q.question.slice(0, 60));
   }
 }
-console.log(`${soan} bài đã soạn · ${cau} câu quiz · đúng là câu dài nhất ${dai} (${Math.round((100 * dai) / cau)}%) · vị trí ${vt} · ${links.size} liên kết`);
+// ─── khối mã + phần thực hành ───
+const { KHOI, KHOI_MA, BAI } = await import('./_chung.mjs');
+const PY = process.argv.includes('--py') ? process.argv[process.argv.indexOf('--py') + 1] : 'python3';
+const r = spawnSync(PY, ['-I', fileURLToPath(new URL('_kiem.py', thu))], { input: JSON.stringify({ khoi: KHOI, ma: KHOI_MA }), encoding: 'utf8' });
+if (r.status !== 0) bao('không chạy được _kiem.py', String(r.stderr).slice(-300)); else JSON.parse(r.stdout).loi.forEach((x) => bao(x));
+/** Thực hành không có kết quả in ra để so (tự chấm bằng mắt ngay trên máy). */
+const TU_XEM = new Set(['py-0-1-cai-dat']);
+for (const b of BAI) {
+  if (b.lab && !b.lab.giai?.some((x) => x.thu) && !TU_XEM.has(b.slug)) bao(b.slug, 'thực hành chưa có dữ liệu và kết quả để tự chấm');
+  if (/^Lab/.test(b.ten[0])) { const h = khoa.sections.flatMap((s) => s.lessons).find((l) => l.slug === b.slug)?.content ?? ''; if (!/The output you must get|Check yourself/.test(h)) bao(b.slug, 'lab chưa có kết quả phải ra trong đề'); if (!/<th>Points<\/th>/.test(h)) bao(b.slug, 'lab thiếu thang điểm'); }
+  if (b.lab && /lời giải/.test(b.lab.dat[1])) bao(b.slug, 'câu "đạt khi" bắt mở lời giải');
+}
+console.log(`${KHOI.length} khối chạy · ${soan} bài đã soạn · ${cau} câu quiz · đúng là câu dài nhất ${dai} (${Math.round((100 * dai) / cau)}%) · vị trí ${vt} · ${links.size} liên kết`);
 if (process.argv.includes('--link')) for (const [u, bai] of links) {
   if (/^https?:/.test(u)) { const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0' }, redirect: 'follow' }).catch((e) => ({ status: e.message })); if (r.status !== 200) bao(bai, 'link', r.status, u); else if (u.includes('#')) { const t = await r.text(); if (!t.includes(`id="${decodeURIComponent(u.split('#')[1])}"`)) bao(bai, 'không thấy neo', u); } } else { const k = u.match(/^\/courses\/([^/?#]+)/)?.[1]; if (!k || !fs.existsSync(new URL(`../${k}.mjs`, thu))) bao(bai, 'link trong', u); }
 }

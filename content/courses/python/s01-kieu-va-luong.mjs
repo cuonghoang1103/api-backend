@@ -1,5 +1,6 @@
 /** Chương 1 — Kiểu dữ liệu và điều khiển luồng: số, chuỗi, điều kiện, vòng lặp, lab, kiểm tra. */
-import { bai, quiz, h, p, ul, ol, bang, js, bay, kexau, o, dong, tang, hinh, ma, chay, repl, vet, giai } from './_chung.mjs';
+import { bai, quiz, h, p, ul, ol, bang, js, bay, kexau, o, dong, tang, hinh, ma, chay, repl, vet, giai, phaiRa } from './_chung.mjs';
+import { DOC_TIEN, LY_DO, TO_GHI } from './_mau.mjs';
 
 const B1 = bai({
   so: '1.1', slug: 'py-1-1-kieu-du-lieu', ten: ['Numbers, strings and booleans', 'Số, chuỗi và boolean'],
@@ -43,7 +44,7 @@ print(f"{2.5:.0f} {3.5:.0f}")
     p('`round` sends a tie to the **even** neighbour: 0.5 → 0, 2.5 → 2. Over many values this is fairer than always rounding up, but it is not what an accountant expects. And 2.675 becomes 2.67 for another reason: the stored float is slightly smaller than 2.675. When a rule is written on paper (“half goes up”), write it down in the code with `Decimal.quantize`.', '`round` đưa số nằm chính giữa về phía số **chẵn**: 0.5 → 0, 2.5 → 2. Với nhiều giá trị thì cách này công bằng hơn luôn làm tròn lên, nhưng không phải điều kế toán mong đợi. Còn 2.675 thành 2.67 là vì lý do khác: số float lưu trong máy nhỏ hơn 2.675 một chút. Quy định đã ghi trên giấy (“một nửa thì lên”) thì hãy ghi rõ trong code bằng `Decimal.quantize`.'),
     h('4. bool, None, and conversion', '4. bool, None và đổi kiểu'),
     repl('1-1-bool', 'True + True + False', 'sum([True, False, True])', 'isinstance(True, int)', 'int(" 42 "), int("1_000"), float("1e3")', 'int(3.99), int("-7")', 'str(3.50), bool("False"), bool("")', 'x = None', 'print(x, x is None)'),
-    ul(['`True` counts as 1, so `sum(...)` counts how many conditions hold.', '`True` được tính là 1, nên `sum(...)` đếm được bao nhiêu điều kiện đúng.'], ['`int()` forgives spaces around the number and **cuts** decimals, it does not round.', '`int()` bỏ qua dấu cách quanh số và **cắt** phần lẻ chứ không làm tròn.'], ['`bool("False")` is `True`: every text that is not empty is true. Settings from files must be compared: `value.lower() == "true"`.', '`bool("False")` là `True`: chuỗi nào không rỗng cũng là true. Giá trị cấu hình đọc từ tệp thì phải so: `value.lower() == "true"`.']),
+    ul(['`True` counts as 1, so `sum(...)` counts how many conditions hold. `isinstance(x, int)` asks whether x is of this type.', '`True` được tính là 1, nên `sum(...)` đếm được bao nhiêu điều kiện đúng. `isinstance(x, int)` hỏi x có thuộc kiểu này không.'], ['`int()` forgives spaces around the number and **cuts** decimals, it does not round.', '`int()` bỏ qua dấu cách quanh số và **cắt** phần lẻ chứ không làm tròn.'], ['`bool("False")` is `True`: every text that is not empty is true. Settings from files must be compared: `value.lower() == "true"`.', '`bool("False")` là `True`: chuỗi nào không rỗng cũng là true. Giá trị cấu hình đọc từ tệp thì phải so: `value.lower() == "true"`.']),
     chay({ id: '1-1-ban', tep: { 'money_text.py': `
 def to_vnd(text):
     """'1.250.000 đ' -> 1250000"""
@@ -61,13 +62,13 @@ for raw in ("1.250.000 đ", " 45,000 VND ", "0"):
     print(repr(raw), "->", to_vnd(raw))
 print(to_vnd("12.5 đ"))  # ⟦careful: 125 or 12.5?|||coi chừng: 125 hay 12,5?⟧
 ` }, lenh: 'python3 money_text.py' }),
-    p('The last line is the danger of cleaning by feeling: 12.5 became 125 and nobody complained. The dot is a thousands separator in Vietnam and a decimal point in the USA. Ask where the data come from before you write such a function, and reject what does not fit the agreed form.', 'Dòng cuối cho thấy cái nguy của việc làm sạch theo cảm tính: 12.5 thành 125 mà không ai kêu. Ở Việt Nam dấu chấm ngăn hàng nghìn, ở Mỹ nó là dấu thập phân. Trước khi viết hàm kiểu này, hãy hỏi dữ liệu từ đâu ra, và từ chối thứ không khớp dạng đã thống nhất.'),
+    p('The last line is the danger of cleaning by feeling: 12.5 became 125 and nobody complained. The dot is a thousands separator in Vietnam and a decimal point in the USA. Ask where the data come from before you write such a function, and reject what does not fit the agreed form. Lesson 1.4 writes the strict version.', 'Dòng cuối cho thấy cái nguy của việc làm sạch theo cảm tính: 12.5 thành 125 mà không ai kêu. Ở Việt Nam dấu chấm ngăn hàng nghìn, ở Mỹ nó là dấu thập phân. Trước khi viết hàm kiểu này, hãy hỏi dữ liệu từ đâu ra, và từ chối thứ không khớp dạng đã thống nhất. Bài 1.4 sẽ viết bản khắt khe.'),
     bay(['floats as keys or in `==`', 'dùng float làm khoá hoặc trong `==`'], '`if price == 19.99` can be false for a price that was calculated. Compare with a tolerance, or use integers.', '`if price == 19.99` có thể sai với một giá được tính ra. Hãy so có dung sai, hoặc dùng số nguyên.'),
     kexau('Rounding is a classic place for theft: a program that always rounds the customer’s cents down and sends the difference to one account gains fractions a million times a day (“salami slicing”). It works because nobody checks small differences.\nDefence: one written rounding rule, used everywhere, and a daily check that the sum of the parts equals the total. A difference of 0.01 is a question, not noise.', 'Làm tròn là chỗ ăn cắp kinh điển: chương trình luôn làm tròn xuống phần lẻ của khách rồi dồn chênh lệch về một tài khoản, mỗi ngày gom những mẩu nhỏ cả triệu lần (“cắt lát salami”). Trò này sống được vì không ai kiểm chênh lệch nhỏ.\nCách phòng: một quy tắc làm tròn ghi rõ, dùng ở mọi nơi, và mỗi ngày kiểm tổng các phần có bằng tổng chung không. Lệch 0,01 là một câu hỏi, không phải nhiễu.'),
   ],
   lab: { phut: 20, viec: [
     ['Write `split_bill(total, people)` for VND: everybody pays a whole number of dong, the parts add up exactly to the total, and nobody pays more than 1 dong more than the others.', 'Viết `split_bill(total, people)` cho tiền VND: ai cũng trả số đồng nguyên, các phần cộng lại đúng bằng tổng, và không ai trả nhiều hơn người khác quá 1 đồng.'],
-    ['Test it with 100000 and 3, with 7 and 7, and with 5 and 8.', 'Thử với 100000 và 3, với 7 và 7, với 5 và 8.'],
+    ['Test it with 100000 and 3, with 7 and 7, and with 5 and 8. Hint: `[33] * 4` is a list with 33 four times, and `+` joins two lists.', 'Thử với 100000 và 3, với 7 và 7, với 5 và 8. Gợi ý: `[33] * 4` là list có bốn số 33, và `+` nối hai list.'],
     ['Why is `round(total / people)` for everybody wrong?', 'Vì sao cho ai cũng trả `round(total / people)` là sai?'],
   ], dat: ['`sum(parts) == total` is true in all three cases.', '`sum(parts) == total` đúng trong cả ba trường hợp.'],
   giai: [chay({ id: '1-1-lab', tep: { 'split_bill.py': `
@@ -76,6 +77,7 @@ def split_bill(total, people):
     return [share + 1] * rest + [share] * (people - rest)
 
 
+#---
 for total, people in ((100_000, 3), (7, 7), (5, 8)):
     parts = split_bill(total, people)
     print(parts, sum(parts) == total)
@@ -90,7 +92,7 @@ const B2 = bai({
   so: '1.2', slug: 'py-1-2-chuoi', ten: ['Working with strings', 'Làm việc với chuỗi'],
   h2: ['Text is what the office sends you, so handle it well', 'Văn phòng gửi cho bạn toàn chữ, nên phải xử lý chữ cho giỏi'],
   moTa: 'Chỉ số âm và lát cắt, chuỗi bất biến, strip, split, join, replace, removeprefix, f-string với độ rộng và căn lề, chuỗi thô, và hai cách viết của một chữ tiếng Việt (NFC, NFD) khiến hai tên giống hệt nhau lại không bằng nhau.',
-  lead: ['Names, addresses, codes, amounts: real data arrives as text, with spaces in wrong places and letters that look the same and are not. This lesson gives you the tools that clean 90% of it.', 'Tên, địa chỉ, mã đơn, số tiền: dữ liệu thật tới tay bạn dưới dạng chữ, dấu cách nằm lung tung và có những chữ trông giống nhau mà không phải một. Bài này đưa bộ đồ nghề làm sạch được phần lớn chỗ đó.'],
+  lead: ['Names, addresses, codes, amounts: real data arrives as text, with spaces in wrong places and letters that look the same and are not. This lesson gives you the tools that clean most of it.', 'Tên, địa chỉ, mã đơn, số tiền: dữ liệu thật tới tay bạn dưới dạng chữ, dấu cách nằm lung tung và có những chữ trông giống nhau mà không phải một. Bài này đưa bộ đồ nghề làm sạch được phần lớn chỗ đó.'],
   khoi: [
     h('1. Positions and slices', '1. Vị trí và lát cắt'),
     hinh(` S   M   -   2   0   2   6   -   0   4   2
@@ -129,6 +131,7 @@ print("a,b,,c".split(","), "k=v=w".split("=", 1), "k=v".partition("="))
 print("hoa.jpg".endswith((".jpg", ".png")), "42".isdigit(), "đơn 42".find("42"))
 print("STRASSE".lower() == "straße", "straße".casefold() == "STRASSE".casefold())
 ` }, lenh: 'python3 clean.py' }),
+    p('Four names on the left take the four parts in their order. If the line had five parts, this would be an error, and that is what you want.', 'Bốn cái tên bên trái nhận bốn phần theo đúng thứ tự. Dòng có năm phần thì chỗ này báo lỗi, và đó chính là điều bạn muốn.'),
     bay(['`strip("SM-0")` removes letters, not a word', '`strip("SM-0")` xoá từng chữ, không xoá cả cụm'], '`lstrip("SM-0")` removes every leading character that is an S, an M, a hyphen or a 0, so `SM-042` became `42`. For a fixed beginning or ending there are `removeprefix` and `removesuffix`.', '`lstrip("SM-0")` xoá mọi ký tự đầu chuỗi là S, M, gạch nối hoặc 0, nên `SM-042` thành `42`. Muốn bỏ đúng một cụm ở đầu hay cuối thì dùng `removeprefix` và `removesuffix`.'),
     js(['`s.length`', '`len(s)`', ''], ['`s.trim()`', '`s.strip()`', ['Also `lstrip`, `rstrip`.', 'Có cả `lstrip`, `rstrip`.']], ['`arr.join(", ")`', '`", ".join(items)`', ['The separator comes first, and all items must be text.', 'Dấu nối đứng trước, và mọi phần tử phải là chuỗi.']], ['`s.replaceAll(a, b)`', '`s.replace(a, b)`', ['Replaces all of them.', 'Thay tất cả.']], ['`s.padStart(5, "0")`', '`s.zfill(5)`, `f"{n:05}"`', ''], ['`"giao".charCodeAt(0)`', '`ord("g")`, `chr(103)`', ''], ['`"👍".length` → `2`', '`len("👍")` → `1`', ['Python counts code points.', 'Python đếm điểm mã.']]),
     h('4. Formatting a table with f-strings', '4. Kẻ bảng bằng f-string'),
@@ -153,7 +156,7 @@ print(a == b, len(b))
 
 
 def key(text):
-    """⟦one form for comparing: composed letters, no extra spaces, no case|||một dạng để so sánh: chữ liền dấu, không thừa dấu cách, không phân biệt hoa thường⟧"""
+    """⟦one form for comparing|||một dạng cố định để so sánh⟧"""
     return " ".join(unicodedata.normalize("NFC", text).split()).casefold()
 
 
@@ -164,16 +167,16 @@ print(key("  HUẾ ") == key("Hue\\u0302\\u0301"))
     repl('1-2-gia', '"pаypal" == "paypal"', 'ascii("pаypal"), "pаypal".isascii()'),
   ],
   lab: { phut: 25, viec: [
-    ['Write `clean_phone(text)`: `"+84 912-345-678"`, `"0912.345.678"` and `" 912345678 "` all become `"0912345678"`; anything without exactly 10 digits at the end becomes `None`.', 'Viết `clean_phone(text)`: `"+84 912-345-678"`, `"0912.345.678"` và `" 912345678 "` đều thành `"0912345678"`; thứ gì cuối cùng không ra đúng 10 chữ số thì thành `None`.'],
-    ['Write `slug(name)`: `"Lê Thị Hoa"` → `"le-thi-hoa"`. Hint: normalise to `NFD`, keep only ASCII, and take care of `đ`.', 'Viết `slug(name)`: `"Lê Thị Hoa"` → `"le-thi-hoa"`. Gợi ý: chuẩn hoá về `NFD`, chỉ giữ ASCII, và nhớ xử lý chữ đ.'],
-  ], dat: ['the output equals the solution, also for `"Đỗ  Đức"`.', 'output giống lời giải, kể cả với `"Đỗ  Đức"`.'],
+    ['Write `clean_phone(text)`: `"+84 912-345-678"`, `"0912.345.678"` and `" 912345678 "` all become `"0912345678"`; anything without exactly 10 digits at the end becomes `None`. Careful: 84 is the country code only when more than 9 digits are there; `849123456` is a number of the network 084 that lost its 0 in Excel. Hint: `ch.isdecimal()` asks about one character.', 'Viết `clean_phone(text)`: `"+84 912-345-678"`, `"0912.345.678"` và `" 912345678 "` đều thành `"0912345678"`; thứ gì cuối cùng không ra đúng 10 chữ số thì thành `None`. Cẩn thận: 84 chỉ là mã nước khi có hơn 9 chữ số; `849123456` là số của đầu số 084 bị Excel làm mất số 0. Gợi ý: `ch.isdecimal()` hỏi về từng ký tự.'],
+    ['Write `slug(name)`: `"Lê Thị Hoa"` → `"le-thi-hoa"`. Hint: normalise to `NFD`; then `.encode("ascii", "ignore").decode()` throws away everything that is not ASCII; and `đ` must become `d` before that, because it is a letter of its own.', 'Viết `slug(name)`: `"Lê Thị Hoa"` → `"le-thi-hoa"`. Gợi ý: chuẩn hoá về `NFD`; rồi `.encode("ascii", "ignore").decode()` bỏ mọi thứ không phải ASCII; còn chữ `đ` phải đổi thành `d` từ trước, vì nó là một chữ cái riêng.'],
+  ], dat: ['you get the output below, also for `"Đỗ  Đức"`.', 'ra đúng kết quả bên dưới, kể cả với `"Đỗ  Đức"`.'],
   giai: [chay({ id: '1-2-lab', tep: { 'contact.py': `
 import unicodedata
 
 
 def clean_phone(text):
-    digits = "".join(ch for ch in text if ch.isdigit())
-    if digits.startswith("84"):
+    digits = "".join(ch for ch in text if ch.isdecimal())
+    if digits.startswith("84") and len(digits) > 9:
         digits = digits[2:]
     digits = "0" + digits.removeprefix("0")
     return digits if len(digits) == 10 else None
@@ -185,7 +188,8 @@ def slug(name):
     return "-".join(flat.split())
 
 
-numbers = ["+84 912-345-678", "0912.345.678", " 912345678 ", "12345", ""]
+#---
+numbers = ["+84 912-345-678", "0912.345.678", " 912345678 ", "849123456", "123", ""]
 print([clean_phone(t) for t in numbers])
 print(slug("Lê Thị Hoa"), slug("Đỗ  Đức"))
 ` }, lenh: 'python3 contact.py' })] },
@@ -269,7 +273,7 @@ for event in (
 ):
     print(describe(event))
 ` }, lenh: 'python3 events.py' }),
-    p('A case for a dict fits when these keys are there; more keys do not disturb. `order` without quotes **catches** the value. There is no fall-through and no `break`. The last case `_` catches everything else, and it should always say so loudly.', 'Một case cho dict khớp khi có đủ các khoá đó; thừa khoá cũng không sao. `order` không có nháy sẽ **hứng** giá trị. Không có chuyện chạy tuột sang case sau và không cần `break`. Case cuối `_` hứng mọi thứ còn lại, và nên luôn nói to điều đó.'),
+    p('A case for a dict fits when these keys are there; more keys do not disturb. `order` without quotes **catches** the value. `*_` stands for “any number of further elements”, and `|` for “or”. There is no fall-through and no `break`. The last case `_` catches everything else, and it should always say so loudly.', 'Một case cho dict khớp khi có đủ các khoá đó; thừa khoá cũng không sao. `order` không có nháy sẽ **hứng** giá trị. `*_` là “bao nhiêu phần tử nữa cũng được”, còn `|` là “hoặc”. Không có chuyện chạy tuột sang case sau và không cần `break`. Case cuối `_` hứng mọi thứ còn lại, và nên luôn nói to điều đó.'),
     bay(['`case RED:` does not compare', '`case RED:` không so sánh'], 'A bare name in a case is a new variable that fits everything. To compare with a constant, write a dotted name (`case Color.RED:`) or a literal (`case "red":`).', 'Một cái tên trần trong case là biến mới, khớp với mọi thứ. Muốn so với hằng số thì viết tên có dấu chấm (`case Color.RED:`) hoặc viết thẳng giá trị (`case "red":`).'),
     kexau('Conditions guard doors, and a door that opens by mistake is a break-in. A real pattern: `if user == "admin" or "manager":` is always true, because the text `"manager"` alone is true. Every visitor became a manager.\nDefence: write `if role in ("admin", "manager"):`, refuse by default (the last `else` says no), and test the forbidden case, not only the allowed one.', 'Điều kiện là người gác cửa, mà cửa mở nhầm là bị đột nhập. Một kiểu lỗi có thật: `if user == "admin" or "manager":` luôn đúng, vì riêng chuỗi `"manager"` đã là true. Ai vào cũng thành quản lý.\nCách phòng: viết `if role in ("admin", "manager"):`, mặc định là từ chối (`else` cuối cùng nói không), và thử cả trường hợp bị cấm chứ không chỉ trường hợp được phép.'),
     chay({ id: '1-3-cua', tep: { 'door.py': `
@@ -280,7 +284,7 @@ print(bool(role == "admin" or "manager"), role in ("admin", "manager"))
   lab: { phut: 20, viec: [
     ['Write `status(minutes, limit=None)`: without a limit the answer is `"no limit"`, a limit of 0 counts as a real limit, up to the limit `"on time"`, up to 15 minutes more `"late"`, otherwise `"very late"`. Negative minutes: `"wrong input"`.', 'Viết `status(minutes, limit=None)`: không có hạn thì trả `"no limit"`, hạn bằng 0 vẫn là hạn thật, chưa quá hạn thì `"on time"`, quá tối đa 15 phút thì `"late"`, còn lại `"very late"`. Số phút âm: `"wrong input"`.'],
     ['Test the borders: exactly the limit, limit + 15, limit + 16, and limit 0.', 'Thử các mép: đúng bằng hạn, hạn + 15, hạn + 16, và hạn 0.'],
-  ], dat: ['all seven lines equal the solution.', 'cả bảy dòng giống lời giải.'],
+  ], dat: ['you get the seven lines below.', 'ra đúng bảy dòng bên dưới.'],
   giai: [chay({ id: '1-3-lab', tep: { 'status.py': `
 def status(minutes, limit=None):
     if minutes < 0:
@@ -292,8 +296,10 @@ def status(minutes, limit=None):
     return "late" if minutes <= limit + 15 else "very late"
 
 
-for args in ((60, 60), (75, 60), (76, 60), (0, 0), (5, 0), (30,), (-1, 60)):
-    print(args, status(*args))
+#---
+tests = [(60, 60), (75, 60), (76, 60), (0, 0), (5, 0), (30, None), (-1, 60)]
+for minutes, limit in tests:
+    print(minutes, limit, status(minutes, limit))
 ` }, lenh: 'python3 status.py' })] },
   tu: [['truthy / falsy', 'Counts as true or false in a condition.', 'Được coi là đúng hay sai trong điều kiện.'], ['short circuit', '`and` and `or` stop as soon as the result is known.', '`and` và `or` dừng ngay khi đã biết kết quả.', 'ngắt sớm'], ['identity', 'Being the very same object: `is`.', 'Là chính đối tượng đó: `is`.', 'danh tính'], ['structural pattern matching', '`match`: choose by the shape of the data.', '`match`: chọn theo hình dạng dữ liệu.', 'so khớp cấu trúc']],
   chot: [['Empty and zero are false; `"0"` and `"False"` are true.', 'Rỗng và 0 là false; `"0"` và `"False"` là true.'], ['`is None` for “not given”, `if items:` for “empty”.', '`is None` cho “không được đưa”, `if items:` cho “rỗng”.'], ['`x or default` also replaces 0 and "".', '`x or mặc_định` thay luôn cả 0 và "".'], ['`x == "a" or "b"` is always true; write `x in ("a", "b")`.', '`x == "a" or "b"` luôn đúng; hãy viết `x in ("a", "b")`.']],
@@ -331,6 +337,7 @@ print()
       [['backwards, sorted', 'ngược, có thứ tự'], '`reversed(xs)`, `sorted(xs)`', ['index arithmetic', 'tính toán chỉ số']],
       [['repeat n times', 'lặp n lần'], '`for _ in range(n)`', '']),
     p('`strict=True` raises an error when the two lists have different lengths. Without it `zip` stops silently at the shorter one, and the last customers vanish from the report.', '`strict=True` báo lỗi khi hai list dài khác nhau. Không có nó, `zip` lặng lẽ dừng ở list ngắn hơn, và mấy khách cuối biến mất khỏi báo cáo.'),
+    p('`range(5)` gives 0, 1, 2, 3, 4: five numbers, 5 is not among them. `range(1, 6)` gives 1 to 5, and a third number is the step. The rule is that of slices: the end is not included.', '`range(5)` cho 0, 1, 2, 3, 4: năm số, không có số 5. `range(1, 6)` cho 1 tới 5, số thứ ba là bước nhảy. Luật giống lát cắt: không lấy cuối.'),
     h('2. Watch a loop work', '2. Xem vòng lặp chạy'),
     vet('1-4-vet', `
 best = None
@@ -339,7 +346,25 @@ for minutes in [25, 12, 18]:
         best = minutes
 `),
     p('`best` starts as `None`, not as 0 and not as 999: with 0 no value would ever be smaller, and 999 is a guess about the data. In real code you write `min(list)`; the loop shows what happens inside.', '`best` bắt đầu bằng `None`, không phải 0 cũng không phải 999: với 0 thì không giá trị nào nhỏ hơn được, còn 999 là đoán mò về dữ liệu. Code thật thì viết `min(list)`; vòng lặp này cho thấy bên trong nó làm gì.'),
-    h('3. while, break, continue, else', '3. while, break, continue, else'),
+    h('3. while: as long as something is true', '3. while: chừng nào còn đúng thì còn lặp'),
+    chay({ id: '1-4-kho', tep: { 'stock.py': `
+stock, day = 23, 0
+while stock > 0:
+    day += 1
+    stock -= 8
+    print("day", day, "left", max(stock, 0))
+print("order again after", day, "days")
+` }, lenh: 'python3 stock.py' }),
+    p('Take `for` when you walk through something that exists, and `while` when only a condition tells you when to stop. The second everyday form asks until the user has nothing more to say:', 'Đi qua một thứ có sẵn thì dùng `for`; chỉ có điều kiện mới cho biết lúc dừng thì dùng `while`. Dạng hay gặp thứ hai là hỏi tới khi người dùng không còn gì để gõ:'),
+    chay({ id: '1-4-hoi', tep: { 'ask.py': `
+while True:
+    code = input("Code (empty = stop): ").strip()
+    if not code:
+        break
+    print("noted:", code)
+` }, lenh: 'python3 ask.py', go: 'SM-1\nSM-2\n\n' }),
+    p('`while True` runs forever, and `break` is the way out. Every `while True` needs such a line that is really reached.', '`while True` chạy mãi, và `break` là lối ra. `while True` nào cũng cần một dòng như vậy, và dòng đó phải thật sự được chạy tới.'),
+    h('4. break, continue, else', '4. break, continue, else'),
     chay({ id: '1-4-while', tep: { 'retry.py': `
 import random
 
@@ -361,13 +386,26 @@ else:
 text = "12,7,,x,30"
 total = 0
 for part in text.split(","):
-    if not part.isdigit():
+    if not part.isdecimal():
         continue
     total += int(part)
 print(total)
 ` }, lenh: 'python3 retry.py' }),
-    p('The `else` of a loop runs when the loop ended **without** `break`. Read it as “no break”. It is made for exactly this pattern: search or try, and say something if nothing was found. Use `while` when you do not know how many rounds there will be; and give every `while True` a way out.', '`else` của vòng lặp chạy khi vòng lặp kết thúc mà **không** gặp `break`. Hãy đọc nó là “không break”. Nó sinh ra cho đúng khuôn này: tìm hoặc thử, và báo nếu không được gì. Dùng `while` khi chưa biết sẽ có bao nhiêu vòng; và `while True` nào cũng phải có lối ra.'),
-    h('4. Changing a list while you walk through it', '4. Sửa list trong lúc đang đi qua nó'),
+    p('The `else` of a loop runs when the loop ended **without** `break`. Read it as “no break”. It is made for exactly this pattern: search or try, and say something if nothing was found. `continue` goes straight to the next round.', '`else` của vòng lặp chạy khi vòng lặp kết thúc mà **không** gặp `break`. Hãy đọc nó là “không break”. Nó sinh ra cho đúng khuôn này: tìm hoặc thử, và báo nếu không được gì. `continue` thì nhảy thẳng sang vòng kế tiếp.'),
+    h('5. An amount, read strictly', '5. Đọc số tiền cho khắt khe'),
+    p('Lesson 1.1 turned `12.5 đ` into 125. Now you can do better. A group behind a separator must have exactly three digits, otherwise the separator was a decimal point or a typing error, and the honest answer is `None`: “a human has to look at this”.', 'Bài 1.1 đã biến `12.5 đ` thành 125. Giờ bạn làm tốt hơn được. Nhóm đứng sau dấu ngăn phải có đúng ba chữ số, nếu không thì dấu đó là dấu thập phân hoặc gõ nhầm, và câu trả lời trung thực là `None`: “chỗ này phải có người xem”.'),
+    chay({ id: '1-4-tien', tep: { 'amount.py': `
+${DOC_TIEN}
+
+
+for text in ("45000", "12.500đ", "1.250.000 VND", "1,250,000", "0"):
+    print(repr(text), amount_of(text))
+print("refused:")
+for text in ("12.5 đ", "12,5", "1250.000", "1.250,00", "", "abc", "-5000", "100²"):
+    print(repr(text), amount_of(text))
+` }, lenh: 'python3 amount.py' }),
+    p('`return` inside a loop leaves the whole function at once: the first bad group decides. Why `isdecimal` and not `isdigit`? `"100²".isdigit()` is `True`, and then `int("100²")` stops the program. `isdecimal` accepts only what `int` can read.', '`return` trong vòng lặp là rời cả hàm ngay: nhóm hỏng đầu tiên quyết định. Vì sao dùng `isdecimal` chứ không phải `isdigit`? `"100²".isdigit()` là `True`, rồi `int("100²")` làm chương trình dừng. `isdecimal` chỉ nhận thứ mà `int` đọc được.'),
+    h('6. Changing a list while you walk through it', '6. Sửa list trong lúc đang đi qua nó'),
     vet('1-4-xoa', `
 orders = ["ok", "cancelled", "cancelled", "ok"]
 for o in orders:
@@ -376,7 +414,7 @@ for o in orders:
 print(orders)
 `),
     p('One “cancelled” survived. After the removal everything moves one place to the left, and the loop steps over an element. Do not repair it with index tricks; build a new list.', 'Còn sót một “cancelled”. Xoá xong thì mọi thứ dồn sang trái một chỗ, và vòng lặp bước hụt một phần tử. Đừng chữa bằng mẹo chỉ số; hãy tạo list mới.'),
-    h('5. A list from a loop, in one line', '5. Tạo list từ vòng lặp, trong một dòng'),
+    h('7. A list from a loop, in one line', '7. Tạo list từ vòng lặp, trong một dòng'),
     chay({ id: '1-4-compr', tep: { 'keep.py': `
 orders = ["ok", "cancelled", "cancelled", "ok"]
 kept = []
@@ -394,9 +432,9 @@ print([m * 60 for m in (12, 25)])
   ],
   lab: { phut: 25, viec: [
     ['Given `sales = [120, 0, 95, 300, 80]` for Monday to Friday, print a bar chart: the name of the day, the number, and one `#` for every full 20.', 'Cho `sales = [120, 0, 95, 300, 80]` từ thứ Hai tới thứ Sáu, in biểu đồ thanh: tên ngày, con số, và một dấu `#` cho mỗi 20 tròn.'],
-    ['Mark the best day with `<- best`. If two days are equal, mark the first.', 'Đánh dấu ngày cao nhất bằng `<- best`. Hai ngày bằng nhau thì đánh dấu ngày đầu.'],
+    ['Mark the best day with `<- best`. If two days are equal, mark the first. Hint: `max(sales)` is the largest number, `sales.index(x)` the position of its first occurrence.', 'Đánh dấu ngày cao nhất bằng `<- best`. Hai ngày bằng nhau thì đánh dấu ngày đầu. Gợi ý: `max(sales)` là số lớn nhất, `sales.index(x)` là vị trí gặp nó lần đầu.'],
     ['Print the days without sales in one line.', 'In các ngày không bán được gì trên một dòng.'],
-  ], dat: ['the output equals the solution and the code contains no `sales[i]`.', 'output giống lời giải và trong code không có `sales[i]`.'],
+  ], dat: ['you get the output below, and the code contains no `sales[i]`.', 'ra đúng kết quả bên dưới, và trong code không có `sales[i]`.'],
   giai: [chay({ id: '1-4-lab', tep: { 'chart.py': `
 days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
 sales = [120, 0, 95, 300, 80]
@@ -412,85 +450,18 @@ print("no sales:", ", ".join(d for d, a in zip(days, sales) if a == 0) or "none"
   nguon: [['More Control Flow Tools', ['for, range, break, else and match.', 'for, range, break, else và match.'], 'https://docs.python.org/3/tutorial/controlflow.html'], ['zip', ['Including strict.', 'Kể cả strict.'], 'https://docs.python.org/3/library/functions.html#zip']],
 });
 
-const B5 = bai({
-  so: '1.5', slug: 'py-1-5-lab', ten: ['Lab: the driver’s messy day sheet', 'Lab: tờ ghi việc lộn xộn của tài xế'],
-  h2: ['Eleven lines from a phone, one clean report', 'Mười một dòng gõ từ điện thoại, một bản báo cáo sạch'],
-  moTa: 'Lab chương 1: đọc tờ ghi việc tài xế gõ tay (dấu phân cách lẫn lộn, số có dấu chấm, dòng thiếu), làm sạch từng dòng, đếm và cộng, liệt kê dòng hỏng kèm lý do, in bảng tổng kết theo thành phố.',
-  lead: ['Everything in this lab was in the four lessons before. It takes 45 to 60 minutes. The text below really looks like what a small company collects: typed on a phone, by several people, in a hurry.', 'Mọi thứ trong lab này đều đã có ở bốn bài trước. Làm mất 45 tới 60 phút. Đoạn chữ dưới đây đúng kiểu dữ liệu một công ty nhỏ thu được: gõ bằng điện thoại, nhiều người gõ, gõ vội.'],
-  khoi: [
-    h('The input', 'Dữ liệu vào'),
-    ma('plaintext', `
-SM-001; HN ; 135.000 ; ok
-SM-002;hn;45,000đ;OK
-sm-003 ; DN; 220000; late
-SM-004;;90.000;ok
-SM-005; HCM ; abc ; ok
-
-SM-006 ; DN ; 0 ; cancelled
-SM-007;HN;1.250.000 VND;late
-SM-007;HN;1.250.000 VND;late
-SM-008; HCM; 80.000
-sm-009;HCM; 310.000;Ok`, 'day.txt'),
-    h('The task', 'Đề bài'),
-    ol(['Read the text (put it into a triple-quoted string `"""…"""`) line by line. Ignore empty lines.', 'Đọc đoạn chữ (đặt trong chuỗi ba nháy `"""…"""`) theo từng dòng. Bỏ qua dòng trống.'],
-      ['A line is good when it has four fields, a code that begins with `SM-`, a city, an amount that is a number, and one of the states `ok`, `late`, `cancelled`. Upper and lower case and spaces do not matter.', 'Một dòng là tốt khi có bốn trường, mã bắt đầu bằng `SM-`, có thành phố, số tiền là số, và trạng thái là `ok`, `late` hoặc `cancelled`. Không phân biệt hoa thường và dấu cách.'],
-      ['A code that was already seen is a duplicate and is not counted again.', 'Mã đã gặp rồi là dòng trùng, không tính thêm.'],
-      ['Print every rejected line with its line number and the **first** reason that applies: `fields`, `code`, `city`, `amount`, `state`, `duplicate`.', 'In mỗi dòng bị loại kèm số dòng và lý do **đầu tiên** gặp phải: `fields`, `code`, `city`, `amount`, `state`, `duplicate`.'],
-      ['Print a table by city: number of orders, late orders, sum. Cancelled orders count as orders but add nothing to the sum.', 'In bảng theo thành phố: số đơn, số đơn trễ, tổng tiền. Đơn huỷ vẫn tính là đơn nhưng không cộng vào tổng.']),
-    o('Work in small steps: first print the fields of every line, then the reasons, then the table. After each step run the program. Whoever writes all of it and starts it once at the end searches for five errors at the same time.', 'Làm từng bước nhỏ: trước hết in các trường của mỗi dòng, rồi tới lý do, rồi tới bảng. Xong bước nào chạy bước đó. Ai viết hết rồi mới chạy một lần ở cuối thì phải đi tìm năm lỗi cùng lúc.'),
-    h('What good looks like', 'Thế nào là tốt'),
-    bang([['Question', 'Câu hỏi'], ['Points', 'Điểm']],
-      [['All rejected lines are listed with the right reason', 'Mọi dòng bị loại đều được nêu với đúng lý do'], '3'],
-      [['The numbers of the table are right, the duplicate is not counted', 'Số trong bảng đúng, dòng trùng không bị tính'], '3'],
-      [['No line can stop the program', 'Không dòng nào làm chương trình dừng'], '2'],
-      [['Names that say what they mean, no index variables', 'Tên biến nói đúng ý, không có biến chỉ số'], '1'],
-      [['You can explain why line 5 is rejected and line 7 is not', 'Bạn giải thích được vì sao dòng 5 bị loại còn dòng 7 thì không'], '1']),
-    giai(chay({ id: '1-5-lab', tep: { 'day_sheet.py': `
-TEXT = """SM-001; HN ; 135.000 ; ok
-SM-002;hn;45,000đ;OK
-sm-003 ; DN; 220000; late
-SM-004;;90.000;ok
-SM-005; HCM ; abc ; ok
-
-SM-006 ; DN ; 0 ; cancelled
-SM-007;HN;1.250.000 VND;late
-SM-007;HN;1.250.000 VND;late
-SM-008; HCM; 80.000
-sm-009;HCM; 310.000;Ok"""
+const TO = chay({ id: '1-5-lab', tep: { 'day_sheet.py': `
+TEXT = """${TO_GHI}"""
 
 
-def amount_of(text):
-    digits = (
-        text.lower()
-        .replace("vnd", "")
-        .replace("đ", "")
-        .replace(".", "")
-        .replace(",", "")
-        .strip()
-    )
-    return int(digits) if digits.isdigit() else None
+${DOC_TIEN}
 
 
-def problem(fields, seen):
-    """⟦the first reason to reject a line, or None|||lý do đầu tiên để loại một dòng, hoặc None⟧"""
-    if len(fields) != 4:
-        return "fields"
-    code, city, amount, state = fields
-    if not code.upper().startswith("SM-"):
-        return "code"
-    if not city:
-        return "city"
-    if amount_of(amount) is None:
-        return "amount"
-    if state.lower() not in ("ok", "late", "cancelled"):
-        return "state"
-    if code.upper() in seen:
-        return "duplicate"
-    return None
+${LY_DO}
 
 
 seen = []
-cities = {}  # ⟦city -> [orders, late, sum]|||thành phố -> [số đơn, trễ, tổng]⟧
+table = {}  # ⟦city -> [orders, late, sum]|||thành phố -> [số đơn, trễ, tổng]⟧
 for number, line in enumerate(TEXT.splitlines(), start=1):
     if not line.strip():
         continue
@@ -501,16 +472,45 @@ for number, line in enumerate(TEXT.splitlines(), start=1):
         continue
     code, city, amount, state = fields
     seen.append(code.upper())
-    row = cities.setdefault(city.upper(), [0, 0, 0])
+    city, state = city.upper(), state.lower()
+    if city not in table:
+        table[city] = [0, 0, 0]
+    row = table[city]
     row[0] += 1
-    row[1] += state.lower() == "late"
-    row[2] += 0 if state.lower() == "cancelled" else amount_of(amount)
+    row[1] += state == "late"
+    if state != "cancelled":
+        row[2] += amount_of(amount)
 
 print(f"\\n{'City':<6}{'Orders':>7}{'Late':>6}{'Sum':>12}")
-for city, (orders, late, total) in sorted(cities.items()):
+for city, (orders, late, total) in sorted(table.items()):
     print(f"{city:<6}{orders:>7}{late:>6}{total:>12,}")
-` }, lenh: 'python3 day_sheet.py' }),
-    p('`setdefault` returns the row of the city and creates it if it is missing; Lesson 3.2 explains it. Notice `row[1] += state == "late"`: True counts as 1.', '`setdefault` trả về dòng của thành phố và tạo mới nếu chưa có; Bài 3.2 giải thích kỹ. Để ý `row[1] += state == "late"`: True được tính là 1.')),
+` }, lenh: 'python3 day_sheet.py' });
+const B5 = bai({
+  so: '1.5', slug: 'py-1-5-lab', ten: ['Lab: the driver’s messy day sheet', 'Lab: tờ ghi việc lộn xộn của tài xế'],
+  h2: ['Eleven lines from a phone, one clean report', 'Mười một dòng gõ từ điện thoại, một bản báo cáo sạch'],
+  moTa: 'Lab chương 1: đọc tờ ghi việc tài xế gõ tay (dấu phân cách lẫn lộn, số có dấu chấm, dòng thiếu), làm sạch từng dòng, đếm và cộng, liệt kê dòng hỏng kèm lý do, in bảng tổng kết theo thành phố.',
+  lead: ['Nearly everything in this lab was in the four lessons before; two small things are new and stand in the hints. It takes 45 to 60 minutes. The text below really looks like what a small company collects: typed on a phone, by several people, in a hurry.', 'Gần như mọi thứ trong lab này đã có ở bốn bài trước; hai thứ nhỏ còn mới thì nằm trong phần gợi ý. Làm mất 45 tới 60 phút. Đoạn chữ dưới đây đúng kiểu dữ liệu một công ty nhỏ thu được: gõ bằng điện thoại, nhiều người gõ, gõ vội.'],
+  khoi: [
+    h('The input', 'Dữ liệu vào'),
+    ma('plaintext', `
+${TO_GHI}`, 'day.txt'),
+    h('The task', 'Đề bài'),
+    ol(['Read the text (put it into a triple-quoted string `"""…"""`) line by line. Ignore empty lines.', 'Đọc đoạn chữ (đặt trong chuỗi ba nháy `"""…"""`) theo từng dòng. Bỏ qua dòng trống.'],
+      ['A line is good when it has four fields, a code that begins with `SM-`, a city, an amount that `amount_of` from Lesson 1.4 understands, and one of the states `ok`, `late`, `cancelled`. Upper and lower case and spaces do not matter.', 'Một dòng là tốt khi có bốn trường, mã bắt đầu bằng `SM-`, có thành phố, số tiền mà `amount_of` ở Bài 1.4 đọc được, và trạng thái là `ok`, `late` hoặc `cancelled`. Không phân biệt hoa thường và dấu cách.'],
+      ['A code that was already seen is a duplicate and is not counted again.', 'Mã đã gặp rồi là dòng trùng, không tính thêm.'],
+      ['Print every rejected line with its line number and the **first** reason that applies: `fields`, `code`, `city`, `amount`, `state`, `duplicate`.', 'In mỗi dòng bị loại kèm số dòng và lý do **đầu tiên** gặp phải: `fields`, `code`, `city`, `amount`, `state`, `duplicate`.'],
+      ['Print a table by city: number of orders, late orders, sum. Cancelled orders count as orders but add nothing to the sum.', 'In bảng theo thành phố: số đơn, số đơn trễ, tổng tiền. Đơn huỷ vẫn tính là đơn nhưng không cộng vào tổng.']),
+    ul(['`TEXT.splitlines()` gives the list of lines.', '`TEXT.splitlines()` cho list các dòng.'], ['A dict can hold one small list per city: `if city not in table: table[city] = [0, 0, 0]`, and then `table[city][0] += 1`.', 'Một dict giữ được mỗi thành phố một list nhỏ: `if city not in table: table[city] = [0, 0, 0]`, rồi `table[city][0] += 1`.']),
+    o('Work in small steps: first print the fields of every line, then the reasons, then the table. After each step run the program. Whoever writes all of it and starts it once at the end searches for five errors at the same time.', 'Làm từng bước nhỏ: trước hết in các trường của mỗi dòng, rồi tới lý do, rồi tới bảng. Xong bước nào chạy bước đó. Ai viết hết rồi mới chạy một lần ở cuối thì phải đi tìm năm lỗi cùng lúc.'),
+    phaiRa(TO),
+    h('What good looks like', 'Thế nào là tốt'),
+    bang([['Question', 'Câu hỏi'], ['Points', 'Điểm']],
+      [['All rejected lines are listed with the right reason', 'Mọi dòng bị loại đều được nêu với đúng lý do'], '3'],
+      [['The numbers of the table are right, the duplicate is not counted', 'Số trong bảng đúng, dòng trùng không bị tính'], '3'],
+      [['No line can stop the program', 'Không dòng nào làm chương trình dừng'], '2'],
+      [['Names that say what they mean, no index variables', 'Tên biến nói đúng ý, không có biến chỉ số'], '1'],
+      [['You can explain why line 5 is rejected and line 7 is not', 'Bạn giải thích được vì sao dòng 5 bị loại còn dòng 7 thì không'], '1']),
+    giai(TO, p('`row[1] += state == "late"` uses that True counts as 1. The amount `100²` in your own tests must not stop the program: that is why `amount_of` asks `isdecimal`.', '`row[1] += state == "late"` dùng chuyện True được tính là 1. Số tiền `100²` trong bài thử của bạn không được làm chương trình dừng: vì vậy `amount_of` hỏi `isdecimal`.')),
     h('If you have time left', 'Nếu còn thời gian'),
     ul(['Accept a comma as separator as well, but only when the line has no semicolon. What happens to `45,000đ` then?', 'Nhận cả dấu phẩy làm dấu phân cách, nhưng chỉ khi dòng không có dấu chấm phẩy. Khi đó chuyện gì xảy ra với `45,000đ`?'], ['Read the text from a file name given on the command line.', 'Đọc đoạn chữ từ một tệp có tên đưa trên dòng lệnh.']),
   ],

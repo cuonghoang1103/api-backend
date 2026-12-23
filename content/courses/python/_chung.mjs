@@ -34,7 +34,7 @@ const gon = (s) => String(s).replace(/^\n/, '').replace(/\s+$/, '') + '\n';
 // ─── khối chữ ───────────────────────────────────────────────────────────────
 const k = (f) => ({ ve: f });
 export const h = (en, vi) => k((n) => `<h3>${md(n ? vi : en)}</h3>`);
-export const p = (en, vi) => k((n) => `<p>${md(n ? vi : en)}</p>`);
+export const p = (en, vi) => k((n) => (n ? vi : en).split('\n').map((x) => `<p>${md(x)}</p>`).join('\n'));
 export const ul = (...ds) => k((n) => `<ul>\n${ds.map((d) => `<li>${md(L(d, n))}</li>`).join('\n')}\n</ul>`);
 export const ol = (...ds) => k((n) => `<ol>\n${ds.map((d) => `<li>${md(L(d, n))}</li>`).join('\n')}\n</ol>`);
 export const bang = (dau, ...hang) => k((n) => `<table>\n<thead><tr>${dau.map((c) => `<th>${md(L(c, n))}</th>`).join('')}</tr></thead>\n<tbody>\n${hang.map((r) => `<tr>${r.map((c) => `<td>${md(L(c, n))}</td>`).join('')}</tr>`).join('\n')}\n</tbody>\n</table>`);
@@ -46,8 +46,9 @@ export const o = (en, vi, loai = '') => k((n) => `<div class="callout${loai ? ` 
 /** sơ đồ bước: [[nhãn, tiêu đề, mô tả]…], mỗi phần tử là chuỗi hoặc cặp */
 export const dong = (...b) => k((n) => `<div class="lz-flow">\n${b.map(([a, t, d]) => `  <div class="lz-step"><div class="lz-k">${md(L(a, n))}</div><div class="lz-t">${md(L(t, n))}</div><div class="lz-d">${md(L(d, n))}</div></div>`).join('\n')}\n</div>`);
 export const tang = (...b) => k((n) => `<div class="lz-stack">\n${b.map(([t, d]) => `  <div class="lz-layer"><span class="lz-lname">${md(L(t, n))}</span><span class="lz-lnote">${md(L(d, n))}</span></div>`).join('\n')}\n</div>`);
+export const KHOI_MA = [];
 export const hinh = (en, vi) => k((n) => `<div class="diagram">${esc(gon(n ? (vi ?? en) : en).trimEnd())}</div>`);
-export const ma = (lang, src, ten) => k((n) => `${ten ? `<p><code>${esc(ten)}</code></p>\n` : ''}<pre><code class="language-${lang}">${esc(gon(chon(src, n)).trimEnd())}</code></pre>`);
+export const ma = (lang, src, ten) => (KHOI_MA.push([lang, src]), k((n) => `${ten ? `<p><code>${esc(ten)}</code></p>\n` : ''}<pre><code class="language-${lang}">${esc(gon(chon(src, n)).trimEnd())}</code></pre>`));
 
 // ─── khối chạy thật ─────────────────────────────────────────────────────────
 const bam = (x) => crypto.createHash('sha1').update(JSON.stringify(x)).digest('hex').slice(0, 14);
@@ -63,16 +64,27 @@ const LANG = { py: 'python', js: 'javascript', mjs: 'javascript', json: 'json', 
 const tepHtml = (ten, src, n) => `<p><code>${esc(ten)}</code></p>\n<pre><code class="language-${LANG[ten.split('.').pop()] ?? 'plaintext'}">${esc(gon(chon(src, n)).trimEnd())}</code></pre>`;
 /**
  * Chạy tệp thật. { id, tep: { 'a.py': '…' }, lenh: 'python3 a.py' | […], go: 'dòng gõ vào\n', an: ['tệp không hiện mã'], cat: số dòng output tối đa }
- * `go` ⇒ chạy trong pty, chữ gõ hiện trong output như ngoài đời.
+ * `go` ⇒ chạy trong pty, chữ gõ hiện trong output như ngoài đời. Lệnh kết thúc bằng ` ⟨2⟩` ⇒ chỉ hiện 2 dòng cuối, trước đó là "…".
+ * `win` = lệnh tương ứng trên Windows, bắt buộc khi lệnh không chỉ là `python3 …` (0.2 dặn: Windows gõ `python`).
+ * Lời giải của phần thực hành: dòng `#---` tách định nghĩa với phần thử; phần thử + kết quả hiện ngay trong đề (xem bai()).
  */
-export function chay({ id, tep = {}, lenh, go, an = [], chiMa = false }) {
-  const spec = { tep: Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, gon(b)])), lenh: [lenh].flat(), ...(go !== undefined ? { go } : {}) };
+export const KHOI = [];
+export function chay({ id, tep = {}, lenh, go, an = [], chiMa = false, win }) {
+  const tach = (b) => gon(b).split('#---\n');
+  const spec = { tep: Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, tach(b).join('')])), lenh: [lenh].flat(), ...(go !== undefined ? { go } : {}) };
   const ra = ketQua('chay', id, spec);
-  return k((n) => {
-    const t = Object.entries(tep).filter(([a]) => !an.includes(a)).map(([a, b]) => tepHtml(a, b, n)).join('\n');
-    return `${t}${t ? '\n' : ''}${chiMa ? '' : `<div class="out">${esc(ra[n]).trimEnd()}</div>`}`;
-  });
+  KHOI.push({ id, tep: spec.tep, lenh: spec.lenh, win });
+  const kq = (n) => `<div class="out">${esc(ra[n]).trimEnd()}</div>${win ? `\n<p>Windows: ${[win].flat().map((x) => `<code>${esc(x)}</code>`).join(n ? ' rồi ' : ' then ')}</p>` : ''}`;
+  return {
+    ve: (n) => {
+      const t = Object.entries(tep).filter(([a]) => !an.includes(a)).map(([a, b]) => tepHtml(a, tach(b).join(''), n)).join('\n');
+      return `${t}${t ? '\n' : ''}${chiMa ? '' : kq(n)}`;
+    },
+    thu: (n) => `${Object.entries(tep).filter(([, b]) => /^#---$/m.test(b)).map(([, b]) => `<pre><code class="language-python">${esc(chon(tach(b)[1], n).trim())}</code></pre>\n`).join('')}${kq(n)}`,
+  };
 }
+/** Đề lab: kết quả phải ra, đóng sẵn để người học tự chạy trước. */
+export const phaiRa = (x) => k((n) => `<details><summary>${n ? 'Kết quả phải ra (mở sau khi chương trình của bạn đã chạy)' : 'The output you must get (open it when your program runs)'}</summary>\n${x.thu(n)}\n</details>`);
 /** Phiên REPL: các dòng gõ sau >>>. */
 export function repl(id, ...dongGo) {
   const ra = ketQua('repl', id, { dong: dongGo });
@@ -100,7 +112,9 @@ const the = (ico, t, s, url, n) => (/^https?:/.test(url)
  * bai({ so, slug, ten:[EN,VI], h2:[EN,VI], moTa (VI), lead:[EN,VI], khoi:[…], lab:{ phut, viec:[[en,vi]…], dat:[en,vi], giai:[…khối] },
  *       tu:[[thuật ngữ, en, vi, nghĩa Việt?]…], chot:[[en,vi]…], nguon:[[tên, mô tả(cặp), url]…] })
  */
+export const BAI = [];
 export function bai(b) {
+  BAI.push(b);
   const [ch] = String(b.so).split('.');
   const mot = (n) => [
     `<span class="eyebrow">${ch === '0' ? (n ? 'Mục 0' : 'Section 0') : (n ? `Chương ${ch}` : `Chapter ${ch}`)} · ${n ? 'Bài' : 'Lesson'} ${b.so}</span>`,
@@ -109,6 +123,7 @@ export function bai(b) {
     ...b.khoi.map((x) => x.ve(n)),
     ...(b.lab ? [`<h3>🧪 ${n ? `Thực hành (${b.lab.phut} phút)` : `Practice (${b.lab.phut} min)`}</h3>`,
       `<div class="callout ok">\n<ol>\n${b.lab.viec.map((v) => `<li>${md(v[n])}</li>`).join('\n')}\n</ol>\n<p><strong>${n ? 'Đạt khi:' : 'Done when:'}</strong> ${md(b.lab.dat[n])}</p>\n</div>`,
+      ...(b.lab.giai?.some((x) => x.thu) ? [`<h4>${n ? 'Tự chấm bằng dữ liệu này' : 'Check yourself with this'}</h4>`, ...b.lab.giai.filter((x) => x.thu).map((x) => x.thu(n))] : []),
       ...(b.lab.giai ? [giai(...b.lab.giai).ve(n)] : [])] : []),
     ...(b.tu ? [`<h3>🗂 ${n ? 'Thuật ngữ trong bài' : 'Key terms'}</h3>`, kv(b.tu, n)] : []),
     ...(b.chot ? [`<h3>📌 ${n ? 'Tóm tắt' : 'Summary'}</h3>`, `<ul>\n${b.chot.map((x) => `<li>${md(x[n])}</li>`).join('\n')}\n</ul>`] : []),

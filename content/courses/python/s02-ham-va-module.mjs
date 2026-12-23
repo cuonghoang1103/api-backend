@@ -1,5 +1,6 @@
 /** Chương 2 — Hàm, module và package: tham số, phạm vi, import, cấu trúc dự án, lab, kiểm tra. */
-import { bai, quiz, h, p, ul, ol, bang, js, bay, kexau, o, dong, tang, hinh, ma, chay, repl, vet, giai } from './_chung.mjs';
+import { bai, quiz, h, p, ul, ol, bang, js, bay, kexau, o, dong, tang, hinh, ma, chay, repl, vet, giai, phaiRa } from './_chung.mjs';
+import { DOC_TIEN, LY_DO, TO_GHI } from './_mau.mjs';
 
 const B1 = bai({
   so: '2.1', slug: 'py-2-1-ham', ten: ['Defining functions and arguments', 'Định nghĩa hàm và tham số'],
@@ -90,16 +91,18 @@ print(reports["count"](orders), reports["city"](orders))
     ['Write `summary(*amounts, currency="VND")`, which returns a text such as `3 orders, 135,000 VND, average 45,000`. `currency` can only be given by name.', 'Viết `summary(*amounts, currency="VND")` trả về chuỗi kiểu `3 orders, 135,000 VND, average 45,000`. `currency` chỉ được truyền bằng tên.'],
     ['Without amounts it returns `no orders`, no division by zero.', 'Không có số tiền nào thì trả về `no orders`, không được chia cho 0.'],
     ['Call it with a list that already exists.', 'Gọi nó với một list có sẵn.'],
-  ], dat: ['the four lines equal the solution.', 'bốn dòng giống lời giải.'],
+  ], dat: ['you get the four lines below.', 'ra đúng bốn dòng bên dưới.'],
   giai: [chay({ id: '2-1-lab', tep: { 'summary.py': `
 def summary(*amounts, currency="VND"):
     """⟦One line of text about some amounts.|||Một dòng chữ về vài số tiền.⟧"""
     if not amounts:
         return "no orders"
     total = sum(amounts)
-    return f"{len(amounts)} orders, {total:,} {currency}, average {total / len(amounts):,.0f}"
+    average = total / len(amounts)
+    return f"{len(amounts)} orders, {total:,} {currency}, average {average:,.0f}"
 
 
+#---
 print(summary(30_000, 60_000, 45_000))
 print(summary(10, 20, currency="USD"))
 print(summary())
@@ -209,22 +212,27 @@ for b in fixed:
 print()
 ` }, lenh: 'python3 closure.py' }),
     p('A closure keeps the **variable**, not its value at that time. All three lambdas look at the same `i`, and when they are called it is already 2. `i=i` uses the rule from section 3 for a good purpose: the default value is taken now. `let` in a JavaScript loop makes a new variable per round, so you never met this one.', 'Closure giữ **cái biến**, không giữ giá trị lúc đó. Cả ba lambda cùng nhìn vào một `i`, và lúc được gọi thì nó đã là 2. `i=i` dùng chính luật ở mục 3 vào việc tốt: giá trị mặc định được lấy ngay bây giờ. `let` trong vòng lặp JavaScript tạo biến mới cho mỗi vòng, nên bạn chưa từng gặp lỗi này.'),
-    bay(['using a built-in name', 'đặt tên trùng tên có sẵn'], '`list = [1, 2]` works, and 50 lines later `list("abc")` says `TypeError: \'list\' object is not callable`. Avoid `list`, `dict`, `str`, `id`, `input`, `sum`, `max`, `type`, `file` as your own names; the editor shows them in another colour.', '`list = [1, 2]` vẫn chạy, rồi 50 dòng sau `list("abc")` báo `TypeError: \'list\' object is not callable`. Tránh đặt tên `list`, `dict`, `str`, `id`, `input`, `sum`, `max`, `type`, `file`; trình soạn thảo tô chúng một màu khác để nhắc bạn.'),
+    bay(['using a built-in name', 'đặt tên trùng tên có sẵn'], '`list = [1, 2]` works, and 50 lines later `list("abc")` says `TypeError: \'list\' object is not callable`. Avoid `list`, `dict`, `str`, `id`, `input`, `sum`, `max`, `type`, `open` as your own names; the editor shows them in another colour.', '`list = [1, 2]` vẫn chạy, rồi 50 dòng sau `list("abc")` báo `TypeError: \'list\' object is not callable`. Tránh đặt tên `list`, `dict`, `str`, `id`, `input`, `sum`, `max`, `type`, `open`; trình soạn thảo tô chúng một màu khác để nhắc bạn.'),
     kexau('The remembering default is also a data leak. On a web server one process answers many people. A list or dict that survives from request to request shows customer A the data of customer B, and nobody had to break in. Such incidents are reported as “customers saw the orders of others”.\nDefence: no changeable defaults, no global lists for data of a request. The linter `ruff` finds the first kind by itself (rule B006); Chapter 6 switches it on.', 'Mặc định biết nhớ còn làm lộ dữ liệu. Trên máy chủ web, một tiến trình phục vụ nhiều người. Một list hay dict sống sót từ request này sang request khác sẽ cho khách A xem dữ liệu của khách B, mà chẳng ai cần đột nhập. Những sự cố kiểu “khách nhìn thấy đơn hàng của người khác” là vậy.\nCách phòng: không dùng mặc định sửa được, không dùng list toàn cục để giữ dữ liệu của một request. Công cụ `ruff` tự tìm ra loại đầu (luật B006); Chương 6 sẽ bật nó lên.'),
   ],
   lab: { phut: 20, viec: [
-    ['Predict the output of the program in the solution on paper before you run it.', 'Đoán output của chương trình trong lời giải trên giấy rồi mới chạy.'],
-    ['Repair `register` so that each call without a list starts with an empty one.', 'Sửa `register` để mỗi lần gọi không kèm list thì bắt đầu bằng list rỗng.'],
+    ['The test program below contains `register_wrong`. Predict on paper what its first line prints, then read on.', 'Chương trình thử bên dưới có `register_wrong`. Đoán ra giấy xem dòng đầu nó in gì, rồi mới đọc tiếp.'],
+    ['Write `register`, the repaired version, so that each call without a list starts with an empty one.', 'Viết `register`, bản đã sửa, để mỗi lần gọi không kèm list thì bắt đầu bằng list rỗng.'],
     ['Write `make_limit(limit)`, which returns a function that says whether a number is within the limit.', 'Viết `make_limit(limit)` trả về một hàm cho biết một số có nằm trong giới hạn không.'],
   ], dat: ['you explained in one sentence each why line 1 shows two names and why the repaired version does not.', 'bạn giải thích được, mỗi ý một câu, vì sao dòng 1 hiện hai tên và vì sao bản sửa thì không.'],
   giai: [chay({ id: '2-2-lab', tep: { 'register.py': `
-def register_wrong(name, people=[]):
+def register(name, people=None):
+    people = [] if people is None else people
     people.append(name)
     return people
 
 
-def register(name, people=None):
-    people = [] if people is None else people
+def make_limit(limit):
+    return lambda value: value <= limit
+
+
+#---
+def register_wrong(name, people=[]):
     people.append(name)
     return people
 
@@ -233,12 +241,6 @@ register_wrong("An")
 print(register_wrong("Binh"))
 register("An")
 print(register("Binh"))
-
-
-def make_limit(limit):
-    return lambda value: value <= limit
-
-
 ok = make_limit(60)
 print([ok(m) for m in (30, 60, 61)])
 ` }, lenh: 'python3 register.py' })] },
@@ -274,13 +276,13 @@ import datetime as dt
 
 print(fees.PER_KG, fee(2), dt.date(2026, 12, 23).isoformat())
 ` }, lenh: ['python3 app.py', 'python3 fees.py'] }),
-    ul(['An import **runs the file from top to bottom, once**. After that the finished module is taken from memory (`sys.modules`).', 'Import là **chạy tệp từ trên xuống, đúng một lần**. Sau đó module đã xong được lấy từ bộ nhớ (`sys.modules`).'], ['Everything at the top level is public; there is no `export`. A leading underscore, `_helper`, says “please do not use this from outside”.', 'Mọi thứ ở cấp ngoài cùng đều công khai; không có `export`. Gạch dưới ở đầu, `_helper`, nghĩa là “xin đừng dùng từ bên ngoài”.'], ['`__name__` is `"__main__"` in the file that was started and the module name in all others. The `if` at the end therefore separates “I am the program” from “I am a library”. Write it in every script.', '`__name__` là `"__main__"` ở tệp được khởi động và là tên module ở mọi tệp khác. Vì vậy câu `if` cuối tệp tách được “tôi là chương trình” với “tôi là thư viện”. Script nào cũng nên có.']),
+    ul(['An import **runs the file from top to bottom, once**. After that the finished module is taken from memory (`sys.modules`).', 'Import là **chạy tệp từ trên xuống, đúng một lần**. Sau đó module đã xong được lấy từ bộ nhớ (`sys.modules`).'], ['Everything at the top level is public; there is no `export`. A leading underscore, `_helper`, says “please do not use this from outside”.', 'Mọi thứ ở cấp ngoài cùng đều công khai; không có `export`. Gạch dưới ở đầu, `_helper`, nghĩa là “xin đừng dùng từ bên ngoài”.'], ['`__name__` is `"__main__"` in the file that was started and the module name in all others. The `if` at the end therefore separates “I am the program” from “I am a library”. Write it in every script.', '`__name__` là `"__main__"` ở tệp được khởi động và là tên module ở mọi tệp khác. Vì vậy câu `if` cuối tệp tách được “tôi là chương trình” với “tôi là thư viện”. Script nào cũng nên có.'], ['`import datetime as dt` gives the module a shorter name in this file.', '`import datetime as dt` đặt cho module một cái tên ngắn hơn trong tệp này.']),
     js(['`import { fee } from "./fees.js"`', '`from fees import fee`', ['No path, no extension.', 'Không đường dẫn, không đuôi.']], ['`import * as fees from "./fees.js"`', '`import fees`', ['The usual form: `fees.fee(2)` shows where it comes from.', 'Dạng nên dùng: `fees.fee(2)` cho thấy hàm từ đâu ra.']], ['`export default`', ['does not exist', 'không có'], ''], ['`require.main === module`', '`__name__ == "__main__"`', ''], ['`node_modules/`', '`.venv/…/site-packages/`', ['One flat folder, one version per package.', 'Một thư mục phẳng, mỗi gói một phiên bản.']]),
     h('2. Where Python searches', '2. Python tìm ở đâu'),
     dong(['1', ['The folder of the started script', 'Thư mục của script được khởi động'], ['not the folder in which you stand', 'không phải thư mục bạn đang đứng']], ['2', ['The standard library', 'Thư viện chuẩn'], '`json`, `csv`, `sqlite3`, …'], ['3', '`site-packages`', ['installed packages, best those of `.venv`', 'gói đã cài, tốt nhất là của `.venv`']]),
     chay({ id: '2-3-khong-thay', tep: { 'app.py': `
 import request
-` }, lenh: 'python3 app.py 2>&1 | tail -1' }),
+` }, lenh: 'python3 app.py ⟨1⟩' }),
     p('`ModuleNotFoundError` has four usual causes, in this order: a typing error (`request` instead of `requests`), the package is not installed, it is installed in another Python (Lesson 0.1), or the script was started from a place where your own module is not found (Lesson 2.4).', '`ModuleNotFoundError` thường có bốn nguyên nhân, hỏi theo thứ tự này: gõ sai (`request` thay vì `requests`), chưa cài gói, đã cài nhưng vào bản Python khác (Bài 0.1), hoặc khởi động script từ chỗ không thấy module của bạn (Bài 2.4).'),
     h('3. Your file hides the library', '3. Tệp của bạn che mất thư viện'),
     chay({ id: '2-3-che', tep: { 'random.py': `
@@ -289,7 +291,7 @@ print("this is MY random.py")
 import random
 print(random.choice(["An", "Binh"]))
 ` }, lenh: 'python3 draw.py' }),
-    p('The folder of the script comes first, so your `random.py` wins. New versions of Python say it openly in the last line of the error. Rename the file, and delete the folder `__pycache__` next to it.', 'Thư mục của script đứng đầu nên `random.py` của bạn thắng. Python đời mới nói thẳng điều đó ở dòng cuối của lỗi. Đổi tên tệp, và xoá thư mục `__pycache__` nằm cạnh.'),
+    p('The folder of the script comes first, so your `random.py` wins. New versions of Python say it openly in the last line of the error. Rename the file, and the library is back.', 'Thư mục của script đứng đầu nên `random.py` của bạn thắng. Python đời mới nói thẳng điều đó ở dòng cuối của lỗi. Đổi tên tệp là thư viện trở lại.'),
     h('4. Two files that need each other', '4. Hai tệp cần nhau'),
     chay({ id: '2-3-vong', tep: { 'orders.py': `
 from customers import name_of
@@ -306,42 +308,80 @@ def name_of(number):
 `, 'app.py': `
 import orders
 print(orders.label("SM-1"))
-` }, lenh: 'python3 app.py 2>&1 | tail -3' }),
+` }, lenh: 'python3 app.py ⟨3⟩' }),
+    p('The advice to rename the file is the wrong medicine here; it is meant for the case of section 3. Inside a package the same mistake says it clearly: `partially initialized module … (most likely due to a circular import)`.', 'Lời gợi ý đổi tên tệp ở đây không đúng bệnh; nó dành cho ca ở mục 3. Bên trong một package, cùng lỗi này nói rõ hơn: `partially initialized module … (most likely due to a circular import)`.'),
     p('`orders` starts, stops at its first line to load `customers`, and `customers` wants something from `orders` that does not exist yet. The import inside a function hides the problem; the repair is a third file for what both need, or one direction only: `orders` may know `customers`, never the other way round.', '`orders` bắt đầu chạy, dừng ngay dòng đầu để nạp `customers`, mà `customers` lại đòi một thứ trong `orders` chưa kịp có. Đặt import vào trong hàm chỉ che được vấn đề; cách chữa thật là một tệp thứ ba cho phần cả hai cùng cần, hoặc chỉ cho đi một chiều: `orders` được biết `customers`, không bao giờ ngược lại.'),
     h('5. Modules you already have', '5. Những module bạn có sẵn'),
     bang([['Job', 'Việc'], 'Module', ['In this course', 'Trong khoá này']], [['paths, folders', 'đường dẫn, thư mục'], '`pathlib`', '5.3'], ['CSV, JSON', '`csv`, `json`', '5.3'], [['dates and time zones', 'ngày giờ và múi giờ'], '`datetime`, `zoneinfo`', '5.6'], [['regular expressions', 'biểu thức chính quy'], '`re`', '5.6'], [['command line', 'dòng lệnh'], '`argparse`', '6.5'], [['a database in one file', 'cơ sở dữ liệu trong một tệp'], '`sqlite3`', '10'], [['counting, grouping', 'đếm, gom nhóm'], '`collections`, `itertools`', '3.2, 3.4'], [['exact decimals, statistics', 'số thập phân chính xác, thống kê'], '`decimal`, `statistics`', '1.1']),
+    h('6. assert: checks for your own code', '6. assert: tự kiểm code của mình'),
+    chay({ id: '2-3-assert', tep: { 'fees.py': `
+def fee(kg):
+    return 15_000 + kg * 4_000
+
+
+if __name__ == "__main__":
+    assert fee(1) == 19_000
+    assert fee(0) == 15_000
+    print("fees: all checks passed")
+    assert fee(2) == 24_000
+` }, lenh: 'python3 fees.py' }),
+    p('`assert condition` does nothing when the condition is true and stops with an `AssertionError` when it is false. Use it to check your own code, not data from users. (The last check above is wrong on purpose.) A few of them under `if __name__ == "__main__":` turn every module into something that can test itself; Chapter 7 does it properly with pytest.', '`assert điều_kiện` không làm gì khi điều kiện đúng, và dừng chương trình bằng `AssertionError` khi sai. Dùng để tự kiểm code của mình, không dùng để kiểm dữ liệu người dùng. (Phép kiểm cuối ở trên cố ý viết sai.) Đặt vài dòng như vậy dưới `if __name__ == "__main__":` thì module nào cũng tự kiểm được mình; Chương 7 làm việc này bài bản bằng pytest.'),
     bay(['`from tool import *`', '`from tool import *`'], 'It pours all names of the module into your file. Nobody can see any more where `load` comes from, and a new version of the module may overwrite one of your names.', 'Nó đổ mọi cái tên của module vào tệp của bạn. Không ai còn biết `load` từ đâu ra, và bản mới của module có thể đè lên một cái tên của bạn.'),
     kexau('An import **runs** code. Whoever can place a file `json.py` next to your script, for example in a shared download folder, has his code executed with your rights. The same holds for a package with a name that differs by one letter.\nDefence: do not run scripts inside folders in which others can write, read what you install, and use `python3 -I script.py` (isolated mode) when a script handles files from strangers: the folder of the script is then not searched.', 'Import là **chạy** code. Ai đặt được một tệp `json.py` cạnh script của bạn, ví dụ trong thư mục tải về dùng chung, thì code của họ chạy bằng quyền của bạn. Gói có tên sai một chữ cái cũng vậy.\nCách phòng: đừng chạy script trong thư mục mà người khác ghi được, đọc kỹ thứ mình cài, và dùng `python3 -I script.py` (chế độ cô lập) khi script xử lý tệp của người lạ: khi đó thư mục của script không bị tìm tới.'),
   ],
-  lab: { phut: 25, viec: [
-    ['Split your day-sheet program of Lab 1.5 into `parsing.py` (amount_of, problem) and `report.py` (reading, table).', 'Tách chương trình ở Lab 1.5 thành `parsing.py` (amount_of, problem) và `report.py` (đọc, in bảng).'],
-    ['`python3 parsing.py` runs three small checks of its own; `import parsing` prints nothing.', '`python3 parsing.py` tự chạy ba phép kiểm nhỏ; còn `import parsing` thì không in gì.'],
-    ['Create an empty `csv.py` next to it, run `python3 -c "import csv; csv.reader"`, and read the error. Delete the file.', 'Tạo một tệp `csv.py` rỗng bên cạnh, chạy `python3 -c "import csv; csv.reader"` và đọc lỗi. Rồi xoá tệp đó.'],
-  ], dat: ['the report is unchanged, and the import prints nothing.', 'báo cáo không đổi, và import không in gì.'],
+  lab: { phut: 30, viec: [
+    ['Split your day-sheet program of Lab 1.5 into `parsing.py` (`amount_of`, `problem`) and `report.py` (reading the text, counting, printing).', 'Tách chương trình ở Lab 1.5 thành `parsing.py` (`amount_of`, `problem`) và `report.py` (đọc đoạn chữ, đếm, in ra).'],
+    ['`python3 parsing.py` runs at least five `assert` checks of its own, among them `12.5 đ`, an empty field and a word; `import parsing` prints nothing.', '`python3 parsing.py` tự chạy ít nhất năm phép kiểm `assert`, trong đó có `12.5 đ`, ô trống và một chữ; còn `import parsing` thì không in gì.'],
+    ['Create an empty file `csv.py` next to it and run `python3 -c "import csv; csv.reader"` (`-c` runs the text that follows as a program). Read the error, then delete the file.', 'Tạo một tệp `csv.py` rỗng bên cạnh rồi chạy `python3 -c "import csv; csv.reader"` (`-c` là chạy luôn đoạn chữ theo sau như một chương trình). Đọc lỗi, rồi xoá tệp đó.'],
+  ], dat: ['`report.py` prints exactly the table of Lab 1.5, and your third command shows the error below.', '`report.py` in ra đúng bảng của Lab 1.5, và lệnh thứ ba của bạn hiện lỗi như bên dưới.'],
   giai: [chay({ id: '2-3-lab', tep: { 'parsing.py': `
-def amount_of(text):
-    digits = (
-        text.lower()
-        .replace("vnd", "")
-        .replace("đ", "")
-        .replace(".", "")
-        .replace(",", "")
-        .strip()
-    )
-    return int(digits) if digits.isdigit() else None
+${DOC_TIEN}
+
+
+${LY_DO}
 
 
 if __name__ == "__main__":
     assert amount_of("1.250.000 VND") == 1_250_000
-    assert amount_of("45,000đ") == 45_000
+    assert amount_of("12.500đ") == 12_500
+    assert amount_of("1,250,000") == 1_250_000
+    assert amount_of("12.5 đ") is None
+    assert amount_of("12,5") is None
+    assert amount_of("") is None
     assert amount_of("abc") is None
+    assert problem(["SM-1", "HN", "5"], []) == "fields"
+    assert problem(["SM-1", "HN", "5", "ok"], ["SM-1"]) == "duplicate"
     print("parsing: all checks passed")
 `, 'report.py': `
-import parsing
+from parsing import amount_of, problem
 
-print(sum(parsing.amount_of(t) or 0 for t in ("135.000", "abc", "45,000đ")))
-` }, lenh: ['python3 parsing.py', 'python3 report.py'] })] },
-  tu: [['module', 'A file with Python code that can be imported.', 'Tệp mã Python có thể import.'], ['sys.path', 'The list of folders in which imports are searched.', 'Danh sách thư mục dùng để tìm import.'], ['__name__', '`"__main__"` in the started file, otherwise the module name.', '`"__main__"` ở tệp được khởi động, còn lại là tên module.'], ['circular import', 'Two modules that import each other.', 'Hai module import lẫn nhau.', 'import vòng'], ['shadowing', 'A name of yours hides another one.', 'Tên của bạn che mất một tên khác.', 'che khuất']],
+TEXT = """${TO_GHI}"""
+
+seen, table = [], {}
+for number, line in enumerate(TEXT.splitlines(), start=1):
+    if not line.strip():
+        continue
+    fields = [f.strip() for f in line.split(";")]
+    reason = problem(fields, seen)
+    if reason:
+        print(f"line {number:>2} rejected ({reason}): {line}")
+        continue
+    code, city, amount, state = fields
+    seen.append(code.upper())
+    city, state = city.upper(), state.lower()
+    if city not in table:
+        table[city] = [0, 0, 0]
+    row = table[city]
+    row[0] += 1
+    row[1] += state == "late"
+    if state != "cancelled":
+        row[2] += amount_of(amount)
+
+print(f"\\n{'City':<6}{'Orders':>7}{'Late':>6}{'Sum':>12}")
+for city, (orders, late, total) in sorted(table.items()):
+    print(f"{city:<6}{orders:>7}{late:>6}{total:>12,}")
+` }, lenh: ['python3 parsing.py', 'python3 report.py'] }), chay({ id: '2-3-lab-csv', tep: { 'csv.py': '# ⟦empty|||để trống⟧' }, an: ['csv.py'], lenh: 'python3 -c "import csv; csv.reader" ⟨1⟩' })] },
+  tu: [['module', 'A file with Python code that can be imported.', 'Tệp mã Python có thể import.'], ['sys.path', 'The list of folders in which imports are searched.', 'Danh sách thư mục dùng để tìm import.'], ['__name__', '`"__main__"` in the started file, otherwise the module name.', '`"__main__"` ở tệp được khởi động, còn lại là tên module.'], ['circular import', 'Two modules that import each other.', 'Hai module import lẫn nhau.', 'import vòng'], ['shadowing', 'A name of yours hides another one.', 'Tên của bạn che mất một tên khác.', 'che khuất'], ['assert', 'Stops the program when a condition is false; for checking your own code.', 'Dừng chương trình khi điều kiện sai; dùng để tự kiểm code của mình.']],
   chot: [['An import runs the file once.', 'Import chạy tệp đúng một lần.'], ['Search order: folder of the script, standard library, site-packages.', 'Thứ tự tìm: thư mục của script, thư viện chuẩn, site-packages.'], ['`if __name__ == "__main__":` in every script.', 'Script nào cũng có `if __name__ == "__main__":`.'], ['Never name a file after a library.', 'Đừng bao giờ đặt tên tệp trùng tên thư viện.']],
   nguon: [['Modules', ['Tutorial chapter about import, search path and packages.', 'Chương hướng dẫn về import, đường tìm và package.'], 'https://docs.python.org/3/tutorial/modules.html'], ['The Python Standard Library', ['Look here before installing something.', 'Xem ở đây trước khi cài thêm thứ gì.'], 'https://docs.python.org/3/library/index.html']],
 });
@@ -381,33 +421,27 @@ saomai/
     chay({ id: '2-4-pkg', tep: { 'src/saomai/__init__.py': `
 """Reports for Sao Mai Express."""
 `, 'src/saomai/parsing.py': `
-def amount_of(text):
-    digits = text.replace(".", "").replace("đ", "").strip()
-    return int(digits) if digits.isdigit() else None
+${DOC_TIEN}
 `, 'src/saomai/report.py': `
 from saomai.parsing import amount_of
 
 
 def total_line(texts):
-    good = [a for a in map(amount_of, texts) if a is not None]
+    good = [amount_of(t) for t in texts if amount_of(t) is not None]
     return f"{len(good)} of {len(texts)} lines, {sum(good):,} VND"
 `, 'src/saomai/__main__.py': `
 import sys
 
 from saomai.report import total_line
 
-if __name__ == "__main__":
-    print(total_line(sys.argv[1:]))
-`, 'pyproject.toml': `
-[project]
-name = "saomai"
-version = "0.1.0"
-requires-python = ">=3.13"
-dependencies = []
 
-[project.scripts]
-saomai = "saomai.__main__:main"
-` }, an: ['pyproject.toml'], lenh: ['cd src && python3 -m saomai 135.000 45.000đ abc'] }),
+def main():
+    print(total_line(sys.argv[1:]))
+
+
+if __name__ == "__main__":
+    main()
+` }, lenh: ['cd src', 'python3 -m saomai 135.000 45.000đ abc'] , win: ['python -m saomai 135.000 45.000đ abc']}),
     p('`python3 -m saomai` means: find the package **by name** and run its `__main__`. The folder in which you stand is searched, and all imports inside work, because Python knows that the files belong to a package.', '`python3 -m saomai` nghĩa là: tìm package **theo tên** rồi chạy `__main__` của nó. Thư mục bạn đang đứng được đưa vào đường tìm, và mọi import bên trong đều chạy, vì Python biết các tệp này thuộc về một package.'),
     h('2. The error everybody meets', '2. Lỗi ai cũng gặp'),
     chay({ id: '2-4-tuong-doi', tep: { 'saomai/__init__.py': '', 'saomai/parsing.py': `
@@ -417,32 +451,132 @@ def amount_of(text):
 from .parsing import amount_of
 
 print(amount_of("7"))
-` }, an: ['saomai/__init__.py'], lenh: ['python3 saomai/report.py 2>&1 | tail -1', 'python3 -m saomai.report'] }),
-    p('Started as a **file**, `report.py` is a lonely script without a package, and the dot in `from .parsing` has nothing to refer to. Started as a **module** with `-m`, the same file works. Rule: inside a project always start with `python -m package.module`, from the root of the project.', 'Khởi động như một **tệp**, `report.py` là một script lẻ loi, không thuộc package nào, nên dấu chấm trong `from .parsing` không biết trỏ vào đâu. Khởi động như một **module** bằng `-m` thì đúng tệp đó chạy được. Quy tắc: trong một dự án, luôn chạy bằng `python -m package.module`, từ thư mục gốc của dự án.'),
+` }, an: ['saomai/__init__.py'], lenh: ['python3 saomai/report.py ⟨1⟩', 'python3 -m saomai.report'] }),
+    p('Started as a **file**, `report.py` is a lonely script without a package, and the dot in `from .parsing` has nothing to refer to. Started as a **module** with `-m`, the same file works. Rule: inside a project always start with `python -m package.module`, from the folder that contains the package. With the `src` layout that is `src/`, or anywhere once the project is installed (section 3).', 'Khởi động như một **tệp**, `report.py` là một script lẻ loi, không thuộc package nào, nên dấu chấm trong `from .parsing` không biết trỏ vào đâu. Khởi động như một **module** bằng `-m` thì đúng tệp đó chạy được. Quy tắc: trong một dự án, luôn chạy bằng `python -m package.module`, đứng ở thư mục chứa package. Với kiểu `src` thì đó là `src/`, hoặc đứng bất cứ đâu sau khi đã cài dự án (mục 3).'),
     bang([['Form', 'Dạng'], ['Example', 'Ví dụ'], ['Use', 'Dùng khi']], [['absolute', 'tuyệt đối'], '`from saomai.parsing import amount_of`', ['the normal case, clear for everybody', 'trường hợp thường, ai đọc cũng rõ']], [['relative', 'tương đối'], '`from .parsing import amount_of`', ['between neighbours inside one package', 'giữa các tệp cạnh nhau trong một package']]),
     h('3. Why the additional folder src?', '3. Vì sao thêm thư mục src?'),
-    p('Without it the package lies next to `tests/` and `pyproject.toml`, and Python imports it from the project folder even if it was never installed. On your computer everything works, and at the customer a file is missing. With `src` you have to install the project first (`uv sync` or `pip install -e .`, Chapter 6), so you test the same thing that others get.', 'Không có nó thì package nằm cạnh `tests/` và `pyproject.toml`, và Python import thẳng từ thư mục dự án dù chưa hề được cài. Trên máy bạn thì chạy hết, tới máy khách lại thiếu một tệp. Có `src` thì phải cài dự án trước (`uv sync` hoặc `pip install -e .`, Chương 6), nên thứ bạn thử chính là thứ người khác nhận được.'),
-    ma('toml', `
+    p('Without it the package lies next to `tests/` and `pyproject.toml`, and Python imports it from the project folder even if it was never installed. On your computer everything works, and at the customer a file is missing. With `src` you have to install the project first, so you test the same thing that others get. Installing needs one more file, `pyproject.toml`.', 'Không có nó thì package nằm cạnh `tests/` và `pyproject.toml`, và Python import thẳng từ thư mục dự án dù chưa hề được cài. Trên máy bạn thì chạy hết, tới máy khách lại thiếu một tệp. Có `src` thì phải cài dự án trước, nên thứ bạn thử chính là thứ người khác nhận được. Muốn cài thì cần thêm một tệp, `pyproject.toml`.'),
+    chay({ id: '2-4-uv', tep: { 'pyproject.toml': `
 [project]
 name = "saomai"
 version = "0.1.0"
 requires-python = ">=3.13"
-dependencies = ["httpx>=0.28"]     # ⟦what package.json calls dependencies|||tương ứng dependencies trong package.json⟧
+dependencies = []                    # ⟦like dependencies in package.json|||như dependencies trong package.json⟧
 
 [project.scripts]
-saomai = "saomai.__main__:main"     # ⟦afterwards the command “saomai” exists|||sau đó có luôn lệnh “saomai”⟧`, 'pyproject.toml'),
+saomai = "saomai.__main__:main"      # ⟦command = module:function|||tên lệnh = module:hàm⟧
+
+# ⟦without this table uv does not install the project itself|||thiếu bảng này thì uv không cài chính dự án⟧
+[build-system]
+requires = ["uv_build>=0.14,<0.15"]
+build-backend = "uv_build"
+`, 'src/saomai/__init__.py': `
+"""Reports for Sao Mai Express."""
+`, 'src/saomai/parsing.py': `
+${DOC_TIEN}
+`, 'src/saomai/report.py': `
+from saomai.parsing import amount_of
+
+
+def total_line(texts):
+    good = [amount_of(t) for t in texts if amount_of(t) is not None]
+    return f"{len(good)} of {len(texts)} lines, {sum(good):,} VND"
+`, 'src/saomai/__main__.py': `
+import sys
+
+from saomai.report import total_line
+
+
+def main():
+    print(total_line(sys.argv[1:]))
+
+
+if __name__ == "__main__":
+    main()
+` }, an: ['src/saomai/__init__.py', 'src/saomai/parsing.py', 'src/saomai/report.py', 'src/saomai/__main__.py'], lenh: ['uv sync', 'uv run saomai 135.000 45.000đ abc', 'uv run python -m saomai 12.5 1.250.000'] }),
+    p('If `uv` is not on your computer yet, install it as shown in the table of Lesson 0.1; Chapter 6 is about it. `uv sync` makes `.venv` and installs your project into it, and `uv run` runs a command inside this environment. From now on `saomai` is a command like any other, no matter in which subfolder you stand. Your own files are not copied: change them and the next run uses the new version. (`uv init --package saomai` creates such a skeleton for you.)', 'Máy chưa có `uv` thì cài theo bảng ở Bài 0.1; Chương 6 nói kỹ về nó. `uv sync` tạo `.venv` rồi cài dự án của bạn vào đó, còn `uv run` chạy một lệnh bên trong môi trường này. Từ giờ `saomai` là một lệnh như mọi lệnh khác, đứng ở thư mục con nào cũng gọi được. Tệp của bạn không bị chép đi chỗ khác: sửa xong là lần chạy sau dùng bản mới. (`uv init --package saomai` tạo sẵn cho bạn bộ khung như vậy.)'),
     js(['`package.json`', '`pyproject.toml`', ['The same role: name, version, dependencies, tools.', 'Cùng vai trò: tên, phiên bản, thư viện cần, cấu hình công cụ.']], ['`index.js`', '`__init__.py`', ['Runs when the package is imported. Keep it nearly empty.', 'Chạy khi package được import. Để gần như trống.']], ['`npm start`', '`python -m saomai`', ''], ['`src/`', '`src/saomai/`', ['One level more: the name of the package.', 'Thêm một tầng: tên của package.']]),
     h('4. Core inside, contact with the world outside', '4. Lõi ở trong, tiếp xúc với bên ngoài để ở rìa'),
-    p('The most useful rule for the size of a project is not about folders. Put decisions into functions that only take data and return data. Put files, network, clock and printing into a thin layer around them. The inner part can be tested in milliseconds, without a database and without internet; Chapter 7 lives from this.', 'Quy tắc có ích nhất khi dự án lớn dần không phải là về thư mục. Hãy đặt các quyết định vào những hàm chỉ nhận dữ liệu và trả dữ liệu. Đặt tệp, mạng, đồng hồ và việc in vào một lớp mỏng bọc ngoài. Phần trong kiểm thử được trong vài mili giây, không cần cơ sở dữ liệu, không cần mạng; Chương 7 sống nhờ điều này.'),
+    p('The most useful rule for a growing project is not about folders. Put decisions into functions that only take data and return data. Put files, network, clock and printing into a thin layer around them. The inner part can be tested in milliseconds, without a database and without internet; Chapter 7 lives from this.', 'Quy tắc có ích nhất khi dự án lớn dần không phải là về thư mục. Hãy đặt các quyết định vào những hàm chỉ nhận dữ liệu và trả dữ liệu. Đặt tệp, mạng, đồng hồ và việc in vào một lớp mỏng bọc ngoài. Phần trong kiểm thử được trong vài mili giây, không cần cơ sở dữ liệu, không cần mạng; Chương 7 sống nhờ điều này.'),
     dong([['edge', 'rìa'], ['read the file', 'đọc tệp'], ['text in', 'chữ vào']], [['core', 'lõi'], ['parse, check, calculate', 'tách, kiểm, tính'], ['data in, data out', 'dữ liệu vào, dữ liệu ra']], [['edge', 'rìa'], ['write the report', 'ghi báo cáo'], ['text out', 'chữ ra']]),
     bay(['a folder without `__init__.py`', 'thư mục không có `__init__.py`'], 'It often works, because Python accepts such “namespace packages”. Then a test runner or a packaging tool overlooks the folder. Put the empty file there; it costs nothing.', 'Thường vẫn chạy, vì Python chấp nhận kiểu “namespace package” đó. Rồi tới lúc công cụ chạy test hoặc đóng gói bỏ sót thư mục. Cứ đặt tệp rỗng vào, không tốn gì.'),
   ],
-  lab: { phut: 30, viec: [
-    ['Turn the result of Lab 2.3 into a package `saomai` with `src` layout and a `__main__.py`.', 'Biến kết quả của Lab 2.3 thành package `saomai` theo kiểu `src`, có `__main__.py`.'],
-    ['From `src`, `python3 -m saomai day.txt` reads the file named on the command line and prints the report.', 'Đứng trong `src`, `python3 -m saomai day.txt` đọc tệp nêu trên dòng lệnh rồi in báo cáo.'],
-    ['Check that `parsing.py` contains neither `open` nor `print`.', 'Kiểm lại: `parsing.py` không có `open` cũng không có `print`.'],
-    ['Write a README of five lines: what it does, what it needs, how to start it.', 'Viết README năm dòng: nó làm gì, cần gì, chạy thế nào.'],
-  ], dat: ['a classmate starts it with the README alone, without asking you.', 'một bạn cùng lớp chỉ đọc README là chạy được, không phải hỏi bạn.'] },
+  lab: { phut: 40, viec: [
+    ['Turn the result of Lab 2.3 into a package `saomai` with `src` layout and the `pyproject.toml` from above. Save the eleven lines of Lab 1.5 as `day.txt` in the root of the project.', 'Biến kết quả của Lab 2.3 thành package `saomai` theo kiểu `src`, dùng `pyproject.toml` ở trên. Lưu mười một dòng của Lab 1.5 thành `day.txt` ở gốc dự án.'],
+    ['`report.py` gets a function `report(text)` that **returns** the whole report as one text. `parsing.py` and `report.py` contain neither `open` nor `print`.', '`report.py` có hàm `report(text)` **trả về** cả báo cáo thành một chuỗi. `parsing.py` và `report.py` không có `open` cũng không có `print`.'],
+    ['`__main__.py` reads the file named on the command line and prints the report. Read the whole file as one text: `with open(sys.argv[1], encoding="utf-8") as f:` and, indented, `text = f.read()`. `with` closes the file by itself; Chapter 5 explains it. Without a file name it prints a usage line and ends with exit code 1.', '`__main__.py` đọc tệp nêu trên dòng lệnh rồi in báo cáo. Đọc cả tệp thành một chuỗi: `with open(sys.argv[1], encoding="utf-8") as f:` và, thụt vào, `text = f.read()`. `with` tự đóng tệp khi xong; Chương 5 giải thích kỹ. Không có tên tệp thì in dòng cách dùng và kết thúc với mã thoát 1.'],
+    ['Write a README of five lines: what it does, what it needs, how to start it. Then `uv sync` and start it with the command `saomai`.', 'Viết README năm dòng: nó làm gì, cần gì, chạy thế nào. Rồi `uv sync` và chạy bằng lệnh `saomai`.'],
+  ], dat: ['`uv run saomai day.txt` prints the report below, and a classmate starts it with the README alone.', '`uv run saomai day.txt` in ra báo cáo bên dưới, và một bạn cùng lớp chỉ đọc README là chạy được.'],
+  giai: [chay({ id: '2-4-lab', tep: { 'README.md': `
+# saomai
+Reads the day sheet of a driver and prints a report per city.
+Needs: uv (https://docs.astral.sh/uv/).
+Start: uv sync, then: uv run saomai day.txt
+Rejected lines are listed with their line number and the reason.
+`, 'pyproject.toml': `
+[project]
+name = "saomai"
+version = "0.1.0"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+saomai = "saomai.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.14,<0.15"]
+build-backend = "uv_build"
+`, 'day.txt': TO_GHI, 'src/saomai/__init__.py': '# ⟦may stay empty|||để trống cũng được⟧', 'src/saomai/parsing.py': `
+${DOC_TIEN}
+
+
+${LY_DO}
+`, 'src/saomai/report.py': `
+from saomai.parsing import amount_of, problem
+
+
+def report(text):
+    seen, table, lines = [], {}, []
+    for number, line in enumerate(text.splitlines(), start=1):
+        if not line.strip():
+            continue
+        fields = [f.strip() for f in line.split(";")]
+        reason = problem(fields, seen)
+        if reason:
+            lines.append(f"line {number:>2} rejected ({reason}): {line}")
+            continue
+        code, city, amount, state = fields
+        seen.append(code.upper())
+        city, state = city.upper(), state.lower()
+        if city not in table:
+            table[city] = [0, 0, 0]
+        row = table[city]
+        row[0] += 1
+        row[1] += state == "late"
+        if state != "cancelled":
+            row[2] += amount_of(amount)
+    lines.append(f"\\n{'City':<6}{'Orders':>7}{'Late':>6}{'Sum':>12}")
+    for city, (orders, late, total) in sorted(table.items()):
+        lines.append(f"{city:<6}{orders:>7}{late:>6}{total:>12,}")
+    return "\\n".join(lines)
+`, 'src/saomai/__main__.py': `
+import sys
+
+from saomai.report import report
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit("usage: saomai FILE")
+    with open(sys.argv[1], encoding="utf-8") as f:
+        text = f.read()
+    print(report(text))
+
+
+if __name__ == "__main__":
+    main()
+` }, an: ['day.txt', 'src/saomai/__init__.py'], lenh: ['uv sync -q', 'uv run saomai day.txt', 'uv run saomai; echo "exit code $?"'], win: ['uv run saomai; echo $LASTEXITCODE'] })] },
   tu: [['package', 'A folder of modules with a common name.', 'Thư mục chứa các module dưới một tên chung.'], ['relative import', 'An import that begins with a dot: from the same package.', 'Import bắt đầu bằng dấu chấm: từ cùng package.', 'import tương đối'], ['src layout', 'The package lies in src/, not in the root.', 'Package nằm trong src/, không nằm ở gốc.'], ['entry point', 'The function that a command starts.', 'Hàm mà một lệnh sẽ gọi.', 'điểm vào'], ['pyproject.toml', 'Description of the project and its tools.', 'Tệp mô tả dự án và các công cụ của nó.']],
   chot: [['Start modules with `python -m package.module`.', 'Chạy module bằng `python -m package.module`.'], ['Relative imports only work inside a package.', 'Import tương đối chỉ chạy bên trong package.'], ['`src/` makes sure that you test what others install.', '`src/` bảo đảm bạn thử đúng thứ người khác cài.'], ['Decisions in the core, files and printing at the edge.', 'Quyết định nằm ở lõi, tệp và việc in nằm ở rìa.']],
   nguon: [['Python Packaging User Guide: src layout', ['Reasons for and against.', 'Lý do nên và không nên.'], 'https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/'], ['Writing your pyproject.toml', ['All fields explained.', 'Giải thích mọi trường.'], 'https://packaging.python.org/en/latest/guides/writing-pyproject-toml/']],
@@ -463,8 +597,10 @@ const B5 = bai({
       ['The rules live in `rules.py`, `quote` in `pricing.py`, and `pricing.py` does not import `rules.py`.', 'Các luật nằm trong `rules.py`, `quote` nằm trong `pricing.py`, và `pricing.py` không import `rules.py`.'],
       ['The Friday test: add “rainy day: plus 5,000” without touching `pricing.py`.', 'Phép thử thứ Sáu: thêm luật “ngày mưa: cộng 5.000” mà không đụng vào `pricing.py`.']),
     o('Hint: a function knows its own name, `f.__name__`. And `math.ceil(2.3)` is 3. Money stays an `int`: for the factor 1.5 use `price * 3 // 2`.', 'Gợi ý: hàm biết tên của chính nó, `f.__name__`. Và `math.ceil(2.3)` là 3. Tiền giữ nguyên kiểu `int`: hệ số 1,5 thì viết `price * 3 // 2`.'),
+    p('Check yourself with these five orders. Your `rules.py` should do it with `assert` (Lesson 2.3).', 'Tự chấm bằng năm đơn này. `rules.py` của bạn nên tự kiểm chúng bằng `assert` (Bài 2.3).'),
+    bang([['Order', 'Đơn hàng'], ['Price', 'Giá'], ['Why', 'Vì sao']], ['`{"kg": 2.3}`', '27,000', ['3 started kg', '3 kg tính tròn lên']], ['`{"kg": 2.3, "km": 25}`', '32,000', ['5 km beyond 20', 'quá 20 km là 5 km']], ['`{"kg": 1, "express": True}`', '29,000', ['19,000 × 1.5 = 28,500, rounded up', '19.000 × 1,5 = 28.500, làm tròn lên']], ['`{"kg": 60, "km": 20, "orders_before": 10}`', '235,000', ['10% would be 25,500, the limit is 20,000', '10% là 25.500, nhưng tối đa 20.000']], ['`{"kg": 2.3, "km": 25, "express": True, "orders_before": 12}`', '44,000', ['48,000 − 4,800 = 43,200, rounded up', '48.000 − 4.800 = 43.200, làm tròn lên']], [['the first order on a rainy day', 'đơn đầu tiên vào ngày mưa'], '32,000', ['before rounding: 27,000 + 5,000', 'trước khi làm tròn: 27.000 + 5.000']]),
     h('Rubric', 'Thang điểm'),
-    bang([['Question', 'Câu hỏi'], ['Points', 'Điểm']], [['The prices of all four test orders are right', 'Giá của cả bốn đơn thử đều đúng'], '4'], [['The steps explain the price: 15,000 + all changes = result', 'Các bước giải thích được giá: cộng mọi thay đổi bằng kết quả'], '2'], [['A new rule needs one function and one entry in the list', 'Thêm luật mới chỉ cần một hàm và một mục trong danh sách'], '2'], [['No function changes the order', 'Không hàm nào sửa đơn hàng'], '1'], [['`python3 rules.py` runs the checks, an import prints nothing', '`python3 rules.py` chạy các phép kiểm, còn import thì không in gì'], '1']),
+    bang([['Question', 'Câu hỏi'], ['Points', 'Điểm']], [['The prices of all five test orders are right', 'Giá của cả năm đơn thử đều đúng'], '4'], [['The steps explain the price: all changes added up give the result', 'Các bước giải thích được giá: cộng mọi thay đổi bằng kết quả'], '2'], [['A new rule needs one function and one entry in the list', 'Thêm luật mới chỉ cần một hàm và một mục trong danh sách'], '2'], [['No function changes the order', 'Không hàm nào sửa đơn hàng'], '1'], [['`python3 rules.py` runs the checks, an import prints nothing', '`python3 rules.py` chạy các phép kiểm, còn import thì không in gì'], '1']),
     giai(chay({ id: '2-5-lab', tep: { 'pricing.py': `
 def quote(order, rules):
     """⟦Run all rules in order. Returns (price, [(rule name, change), ...]).|||Chạy lần lượt mọi luật. Trả về (giá, [(tên luật, thay đổi), ...]).⟧"""
@@ -512,6 +648,7 @@ if __name__ == "__main__":
         ({"kg": 2.3, "km": 25}, 32_000),
         ({"kg": 1, "express": True}, 29_000),
         ({"kg": 60, "km": 20, "orders_before": 10}, 235_000),
+        ({"kg": 2.3, "km": 25, "express": True, "orders_before": 12}, 44_000),
     ]
     for order, expected in tests:
         price, steps = quote(order, RULES)

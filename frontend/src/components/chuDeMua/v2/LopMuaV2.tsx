@@ -51,6 +51,9 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
   const muaVe: Mua = le === 'namMoi' ? 'dong' : mua;
 
   const duong = usePathname() || '/', duongRef = useRef(duong), may = useRef<AmMua | null>(null);
+  // Trang chọn môn: cột lọc ở góc trái, robot ở góc phải, thẻ môn kín giữa. Gấu đứng ở hàng tiêu đề khi trang còn ở đầu, cuộn thì lánh đi.
+  const thi = duong === '/exam'; const [dinh, setDinh] = useState(true);
+  useEffect(() => { if (!thi) return; const f = () => setDinh(window.scrollY < 40); f(); window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f); }, [thi]);
   useEffect(() => { duongRef.current = duong; }, [duong]);
   useEffect(() => {
     if (!cv.current) return;
@@ -93,7 +96,7 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
       {le === 'noel' && [0, 1, 2, 3].map((k) => <div key={k} className={s.den} data-sang={k || undefined} aria-hidden="true">{Array.from({ length: 40 }, (_, i) => <i key={i} />)}</div>)}
       {xe > 0 && <div key={xe} className={s.xe} aria-hidden="true"><XeTuanLoc className={s.xeHinh} /></div>}
       {dong && (
-        <div className={s.gau} data-phai={duong.startsWith('/chat') || undefined} data-cao={duong === '/feed' || undefined} data-xuong={(xuong && !moNut) || undefined}>
+        <div className={s.gau} data-phai={duong.startsWith('/chat') || undefined} data-cao={duong === '/feed' || undefined} data-thi={thi || undefined} data-dinh={dinh || undefined} data-xuong={(xuong && !thi && !moNut) || undefined}>
           <div className={s.nut} data-mo={moNut || undefined}>
             <button type="button" onClick={doiAm} aria-pressed={am} aria-label={am ? t.tat : t.bat} title={am ? t.tat : t.bat}>{am ? <Volume2 size={15} aria-hidden /> : <VolumeX size={15} aria-hidden />}</button>
             <button type="button" onClick={() => datHieuUngDong(false)} aria-label={t.an} title={`${t.an}. ${t.daAn}`}><X size={15} aria-hidden /></button>

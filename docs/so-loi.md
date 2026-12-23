@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Mùa đông — gấu tuyết ở /exam đè lên bộ lọc "Nhóm môn" (GAUEXAM2312)
+- **Triệu chứng:** ở trang chọn môn, gấu góc trái dưới che vài dòng "Nhóm môn" trong cột lọc, bấm trúng gấu thay vì bộ lọc.
+- **Nguyên nhân:** `components/chuDeMua/v2/muaV2.module.css` ghim gấu ở góc trái dưới cho mọi trang trừ /chat; /exam vừa được bật tuyết mà có cột lọc đúng chỗ đó.
+- **Cách sửa:** `/exam` có luật riêng (`data-thi`): từ 1400px gấu đứng ở lề phải ngay trên robot; hẹp hơn thì ở khoảng trống của hàng tiêu đề và lánh đi khi cuộn quá 40px.
+- **Ảnh hưởng:** chỉ /exam khi bật chủ đề mùa đông. Kiểm 1440, 1100, 390.
+- **Bài học:** bật một lớp nổi cho trang mới thì soát góc nào của trang đó đang trống, đừng dùng lại chỗ mặc định.
+
+### 23/12/2026 — Phòng thi — nút Aa không đổi cỡ chữ của đề nằm trong đoạn văn (AADE2312)
+- **Triệu chứng:** bấm Aa, phương án to lên còn đề bài vẫn 16px.
+- **Nguyên nhân:** `globals.css › .rich-content p` đặt cỡ chữ riêng cho từng đoạn, thắng cỡ thừa hưởng từ khung đề.
+- **Cách sửa:** `phongThi/phong.module.css` cho p, li, div trong đề, phương án và lời giải kế thừa cỡ, dòng và độ đậm.
+- **Ảnh hưởng:** mọi câu chữ có thẻ <p> trong phòng thi; không đụng trang khác.
+- **Bài học:** đo `getComputedStyle` của chính thẻ chữ, đừng đo khung bọc ngoài.
+
 ### 23/12/2026 — Đề thi — câu "dựng lại" từ ảnh bị cắt: phương án tự đặt, con số tự đoán, có câu đáp án sai theo (DUNGLAI2312)
 - **Triệu chứng:** 335 câu bị nghi; lời giải tự ghi "reconstructed", "cut off in the screenshot". Ví dụ PRO192 D29#2: lớp Person trong ảnh không có hàm dựng, người soạn tự thêm vào nên đáp án thành `super(name)`.
 - **Nguyên nhân:** lúc chép đề từ ảnh, chỗ bị thanh cuộn che được điền cho đủ thay vì ghi là thiếu, và không tra đề khác cùng môn.

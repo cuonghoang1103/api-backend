@@ -56,5 +56,6 @@ export default {
     'k8s-11-3-gitops': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-03-gitops-0d3d93f3.mp4' }, defaultVideoTrack: 'VI' },
     'k8s-10-1-managed': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/10-kubernetes-duoc-quan-ly-va-phong-van/10-01-managed-5c73d660.mp4' }, defaultVideoTrack: 'VI' },
     'k8s-10-2-chi-phi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/10-kubernetes-duoc-quan-ly-va-phong-van/10-02-chi-phi-df115f72.mp4' }, defaultVideoTrack: 'VI' },
+    'k8s-10-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/10-kubernetes-duoc-quan-ly-va-phong-van/10-05-lab-ho-so-managed-c9889ef5.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

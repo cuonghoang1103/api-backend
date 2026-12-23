@@ -354,7 +354,7 @@ for row in cur.fetchall():
     print(row)
 conn.commit(); conn.close()
 </code></pre>
-<div class="pitfall"><b>ĐỪNG ghép chuỗi vào câu SQL</b> (vd "... WHERE name='" + user + "'") — đó là lỗ hổng <b>SQL injection</b>. Luôn dùng tham số hoá với dấu <code>?</code> như trên.</div>`,
+<div class="pitfall"><b>NEVER build SQL by joining strings</b> (e.g. "... WHERE name='" + user + "'") — that is a <b>SQL injection</b> hole. Always use parameters with <code>?</code> as above.</div>`,
     `<span class="eyebrow">PRP201c · Chương 6 · Bài 6.1</span>
 <h2>SQL &amp; cơ sở dữ liệu</h2>
 <p class="lead">Cơ sở dữ liệu quan hệ lưu dữ liệu trong <strong>bảng</strong> (hàng &amp; cột có kiểu). <strong>Khoá chính</strong> định danh duy nhất một hàng; <strong>khoá ngoại</strong> liên kết tới bảng khác. <strong>SQL</strong> là ngôn ngữ truy vấn.</p>

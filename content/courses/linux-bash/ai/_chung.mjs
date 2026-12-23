@@ -38,7 +38,7 @@ export const thucHanh = (t, phut, html) => `<h3>🧪 ${t(`Practice (${phut} min)
 export const thuatNgu = (t, ds) => `<h3>🗂 ${t('Key terms', 'Thuật ngữ trong bài')}</h3>\n${kv(ds)}`;
 export const tomTat = (t, ds) => `<h3>📌 ${t('Summary', 'Tóm tắt')}</h3>\n<ul>\n${ds.map((x) => `<li>${x}</li>`).join('\n')}\n</ul>`;
 
-export function bai({ so, slug, type = 'LESSON', ten, moTa, L, ...them }) {
-  const khoi = (en) => { const t = (a, v) => (en ? a : v); return `<div class="ml-${en ? 'en' : 'vi'}">\n<span class="eyebrow">${t(`Chapter 18 · Lesson ${so}`, `Chương 18 · Bài ${so}`)}</span>\n${L(t, en).trim()}\n</div>`; };
+export function bai({ so, slug, type = 'LESSON', ten, moTa, mat, L, ...them }) {
+  const khoi = (en) => { const t = (a, v) => (en ? a : v); return `<div class="ml-${en ? 'en' : 'vi'}">\n<span class="eyebrow">${mat ? t(...mat) : t(`Chapter 18 · Lesson ${so}`, `Chương 18 · Bài ${so}`)}</span>\n${L(t, en).trim()}\n</div>`; };
   return { title: `${so} — ${ten[0]}|||${so} — ${ten[1]}`, slug, type, isFreePreview: true, description: moTa, content: `\n${khoi(true)}\n\n${khoi(false)}\n`, ...them };
 }

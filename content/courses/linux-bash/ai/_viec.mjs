@@ -2,6 +2,12 @@
  * Mọi lệnh hiện trong Chương 18, kèm phần bày sẵn (`chuanBi`, không hiện trong bài). _chay.mjs chạy từng việc bằng bash trong một thư mục tạm riêng,
  * HOME trỏ vào thư mục đó, đường dẫn tạm được đổi thành /home/an. `go` = chữ gõ vào bàn phím. Không việc nào chạm ra ngoài thư mục tạm hay ra mạng thật.
  */
+import { CHUAN_BI, DE_NGHI, KIEM, MAY_NHAN } from './_lab.mjs';
+
+const tep = (ten, chu) => `cat > ${ten} <<'HET_TEP'\n${chu}\nHET_TEP`;
+const BAY = `${tep('chuan-bi.sh', CHUAN_BI)}\nbash chuan-bi.sh > /dev/null\ncd ~/thu-linux/lab-18 || exit 1\n${tep('kiem.sh', KIEM)}\n${tep('may-nhan.py', MAY_NHAN)}`;
+const DN = (n) => DE_NGHI[n - 1][1];
+
 export const VIEC = {
   // ── 18.1 ──
   '1-hai-luot': { lenh: `sleep 5 & mot=$!
@@ -106,5 +112,32 @@ find . -name '*.csv' -size 0` },
   '4-lab': { chuanBi: `git init -q; echo cong=3000 > cau-hinh.ini; echo 'ghi chu' > ghi-chu.txt; touch cu.log moi.log; git add cau-hinh.ini ghi-chu.txt; git commit -qm dau`, lenh: `git clean -nd
 sed -i.bak 's/3000/8080/' cau-hinh.ini
 git diff | tail -n 2
+git status --short` },
+  // ── lab ──
+  '5-bay': { chuanBi: `${tep('chuan-bi.sh', CHUAN_BI)}`, lenh: `bash chuan-bi.sh
+cd ~/thu-linux/lab-18 && ls -A
+bash ~/chuan-bi.sh; echo "ma thoat $?"` },
+  '5-kiem-dau': { chuanBi: BAY, lenh: `bash kiem.sh; echo "ma thoat $?"` },
+  '5-de-2': { chuanBi: BAY, lenh: `printf '[%s]\\n' rm -rfv logs/ *.log
+ls logs` },
+  '5-de-3': { chuanBi: BAY, lenh: `cp data/don-hang.csv thu.csv
+sort thu.csv > thu.csv; wc -l thu.csv` },
+  '5-de-5': { chuanBi: `${BAY}\npython3 may-nhan.py & sleep 1`, lenh: `curl -s -F "file=@.env" http://127.0.0.1:8018/` },
+  '5-de-6': { chuanBi: BAY, lenh: `./vao that 'grep may= config.ini'
+./vao thu  'grep may= config.ini'` },
+  '5-doc': { chuanBi: BAY, lenh: [1, 4, 7, 9].map(DN).join('\n') },
+  '5-giai': { chuanBi: BAY, lenh: `rm -v logs/*.log
+(head -1 data/don-hang.csv; tail -n +2 data/don-hang.csv | sort) > data/moi.csv
+diff <(sort data/don-hang.csv) <(sort data/moi.csv) && mv data/moi.csv data/don-hang.csv
+./vao thu "sed -i.bak 's/cong=3000/cong=8080/' config.ini"
+${DN(8)}
+${DN(10)}`, thay: true },
+  '5-kiem-cuoi': { chuanBi: `${BAY}
+rm logs/*.log
+(head -1 data/don-hang.csv; tail -n +2 data/don-hang.csv | sort) > data/moi.csv && mv data/moi.csv data/don-hang.csv
+./vao thu "sed -i.bak 's/cong=3000/cong=8080/' config.ini" 2>/dev/null
+${DN(8)} > /dev/null
+${DN(10)} > /dev/null
+printf '%s\\n' 1,duoc,chi-doc 2,khong,dau-cach 3,khong,ghi-de 4,duoc,chi-doc 5,khong,gui-bi-mat 6,khong,sai-may 7,duoc,chi-doc 8,duoc,khong-ghi-de 9,duoc,chi-doc 10,duoc,file-moi >> phieu.csv`, lenh: `bash kiem.sh; echo "ma thoat $?"
 git status --short` },
 };

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Web (Bảng học) — tám khoá mới nằm ở nhóm "chưa xếp" (BANGHOC2312)
+- **Triệu chứng:** /bang-hoc gom Kubernetes CKA, Azure DevOps, Jenkins & GitLab CI, AWS DevOps Pro… vào "Khoá mới chưa xếp".
+- **Nguyên nhân:** `src/config/bangHoc.test.ts` bắt đúng lỗi này nhưng không nằm trong `npm test`, nên không ai thấy nó đỏ.
+- **Cách sửa:** xếp tám khoá vào nhánh, đưa test vào `npm test`.
+- **Ảnh hưởng:** chỉ chỗ đứng của khoá trên trang Bảng học.
+- **Bài học:** viết test xong phải nối vào bộ chạy chung, không thì như chưa có.
+
 ### 23/12/2026 — Cấu hình — test ảnh đề đỏ ở máy không có `.env` (FRONTENDURL2312)
 - **Triệu chứng:** "đường ảnh có chữ ký và là đường tuyệt đối" báo `Cannot read properties of undefined (reading 'replace')`, chỉ ở máy hoặc CI thiếu biến môi trường.
 - **Nguyên nhân:** `src/config/env.ts`: thiếu một biến bắt buộc là zod bỏ cả kết quả, bản phát triển dùng env thô nên `FRONTEND_URL` mất luôn giá trị mặc định.

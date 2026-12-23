@@ -439,10 +439,6 @@ function veThuSau(s: S) {
 }
 
 function veDongSau(s: S) {
-  const { w, k, kieu, dinh } = s;
-  // Đèn dây chăng ngang mép trên, nhấp nháy.
-  const y0 = dinh + (kieu === 'xemThu' ? 6 : 4);
-  const vong = (kieu === 'xemThu' ? 10 : 22) * k;
   veTuyetDong(s);
 }
 

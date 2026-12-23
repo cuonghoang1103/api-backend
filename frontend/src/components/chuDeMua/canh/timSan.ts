@@ -36,7 +36,7 @@ export function timSan(ds: readonly CoCanh[]): San | null {
     for (const b of the) if (b.bottom > m.y - cao && b.bottom < m.y - 1 && b.right > m.x && b.left < m.x + m.w) for (let i = Math.max(0, Math.floor((b.left - 4 - m.x) / DX)); i <= Math.min(t.length - 1, Math.ceil((b.right + 4 - m.x) / DX)); i++) t[i] = Math.min(t[i], Math.max(0, m.y - b.bottom - 4));
     for (let i = 0; i < t.length; i++) t[i] = Math.min(t[i], m.y - mat - 6);
     const c = chonCo(t, ds); if (!c) continue; const rong = ds[c.bo].rong * c.ti, diem = -c.bo * 2 + c.ti - Math.abs(m.y - h * 0.62) / (h * 4);
-    if (tot && diem <= tot.diem) continue; const x = m.x + c.dau + Math.max(0, Math.min(c.dai - rong, (c.dai - rong) * 0.5));
+    if (tot && diem <= tot.diem) continue; const x = m.x + c.dau + Math.max(0, Math.min(c.dai - rong, (c.dai - rong) * (ds[c.bo].can ?? 0.5)));
     tot = { diem, san: { trong: m.trong, x: m.trong ? x - m.x : x + window.scrollX, y: m.trong ? 0 : m.y + window.scrollY, ti: c.ti, bo: c.bo } };
   }
   return tot?.san ?? null;

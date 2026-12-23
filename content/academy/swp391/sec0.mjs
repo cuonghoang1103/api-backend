@@ -13,10 +13,12 @@
  *   0.6 swp391-tai-lieu-cong-cu          materials, tools, templates, UI themes
  *   0.7 swp391-0-5-ngan-hang-de-tai      topic bank + "is it big enough?" sizing
  *   0.8 swp391-0-6-chong-truot-diem-cao  why teams lose marks (teacher's Policies sheet)
+ *   0.9 swp391-0-9-de-cuong-moi          reading page: the FLM syllabus of 04/09/2026 (./deCuongMoi.mjs)
  * Every grade number in the worked example was computed by a script and is quoted as printed.
  * PRIVACY: no student names, IDs, e-mails or usernames (the template and G5 files contain real ones).
  */
 import { walk, walkHead, bi, books } from './_slides.mjs';
+import { bangSoSanh, nhac, L09 } from './deCuongMoi.mjs';
 
 const S = 'g-subject';
 const T = 'g-student';
@@ -31,13 +33,14 @@ const L01 = {
   content: [
     bi(`<span class="eyebrow">Section 0 · Lesson 0.1 · Subject Guides slides 1–3</span>
 <h2>About SWP391 — one web system, built in three iterations</h2>
+<p><strong>Ask your class teacher first which plan your class follows</strong>: the lecturer's slides, taught in this lesson, or the FLM syllabus of 04/09/2026, compared below.</p>
 <p class="lead">SWP391 is a <strong>project course</strong>, not a lecture course. A team of 4–5 builds <strong>one web system</strong> (the teacher recommends a <em>management system</em>) and delivers it in <strong>three iterations</strong>. In every iteration each member takes his or her own 3–4 screens from requirement to working full-stack code.</p>
 <div class="callout"><strong>After this lesson you can:</strong>
 <ul>
 <li>Say what the course expects: team size, product type, process scope, tools and stack (slide 2).</li>
 <li>Explain where requirements come from and how big the product must be (slide 3).</li>
 <li>Describe one iteration from the point of view of a single member.</li>
-<li>Spot the wrong "phase" model that many students (and the old version of this course) assume.</li>
+<li>Tell the slides' plan (three equal iterations) from the new syllabus (requirements and design first).</li>
 </ul></div>
 <h3>The course in one screen</h3>
 <table>
@@ -49,16 +52,21 @@ const L01 = {
 <tr><td>Final Presentation</td><td>2 slots × 135' (3 × 90')</td><td>40%</td><td>the team defends the product before 2 other teachers</td></tr>
 </tbody>
 </table>
-<div class="pitfall co-tieu-de"><strong>Correction — there are no "requirement / code / deploy" phases.</strong> The earlier version of this course said "Milestone 1 = requirements, Milestone 2 = implementation, Milestone 3 = deployment" and gave week numbers. The teacher's guides say otherwise: all three iterations have the <em>same</em> shape, and each one is graded on <strong>working screens</strong> (Converted-LOC). A team that spends iteration 1 only writing documents scores almost 0 LOC for 15% of the subject.</div>`,
+<h3>Two plans are in use</h3>
+<p><strong>By the lecturer's slides (2024–2025)</strong>, there are no "requirement / code / deploy" phases. All three iterations have the <em>same</em> shape, and each one is graded on <strong>working screens</strong> (Converted-LOC). A team that spends iteration 1 only writing documents scores almost 0 LOC for 15% of the subject.</p>
+<p><strong>By the FLM syllabus of 04/09/2026</strong>, milestone 1 in week 3 <em>is</em> requirements and design, milestone 2 in week 8 is workflows 1 and 2, and milestone 3 in week 10 is the full system with testing.</p>
+${bangSoSanh.en}
+<p>If your class follows the syllabus, go on to <a href="/courses/software-development-project/learn?lessonSlug=swp391-0-9-de-cuong-moi">lesson 0.9, Starting SWP391 under the new syllabus</a>.</p>`,
     `<span class="eyebrow">Mục 0 · Bài 0.1 · Subject Guides slide 1–3</span>
 <h2>Giới thiệu SWP391 — một hệ thống web, làm trong ba iteration</h2>
+<p><strong>Việc đầu tiên: hỏi giảng viên lớp bạn theo bản nào</strong>, slide của giảng viên (dạy trong bài này) hay đề cương FLM ngày 04/09/2026 (so sánh bên dưới).</p>
 <p class="lead">SWP391 là <strong>môn đồ án</strong>, không phải môn lý thuyết. Nhóm 4–5 người xây <strong>một hệ thống web</strong> (thầy/cô khuyên chọn <em>hệ thống quản lý</em>) và bàn giao trong <strong>ba iteration</strong>. Ở mỗi iteration, từng thành viên tự đưa 3–4 màn hình của mình đi từ yêu cầu tới code full-stack chạy được.</p>
 <div class="callout"><strong>Học xong bài này bạn có thể:</strong>
 <ul>
 <li>Nói được môn học đòi hỏi gì: cỡ nhóm, loại sản phẩm, phạm vi quy trình, công cụ và stack (slide 2).</li>
 <li>Giải thích yêu cầu đến từ đâu và sản phẩm phải lớn cỡ nào (slide 3).</li>
 <li>Mô tả một iteration dưới góc nhìn của một thành viên.</li>
-<li>Nhận ra mô hình "chia pha" sai mà nhiều bạn (và bản cũ của khoá học này) vẫn tưởng.</li>
+<li>Phân biệt cách tổ chức theo slide (ba iteration giống nhau) với đề cương mới (yêu cầu và thiết kế làm trước).</li>
 </ul></div>
 <h3>Cả môn học trong một màn hình</h3>
 <table>
@@ -70,7 +78,11 @@ const L01 = {
 <tr><td>Final Presentation</td><td>2 slot × 135' (3 × 90')</td><td>40%</td><td>cả nhóm bảo vệ sản phẩm trước 2 giảng viên khác</td></tr>
 </tbody>
 </table>
-<div class="pitfall co-tieu-de"><strong>Đính chính — không có các pha "yêu cầu / code / deploy".</strong> Bản cũ của khoá này ghi "Milestone 1 = yêu cầu, Milestone 2 = hiện thực, Milestone 3 = triển khai" và tự đặt số tuần. Tài liệu của thầy/cô nói khác: cả ba iteration có <em>cùng một hình dạng</em>, và mỗi iteration được chấm bằng <strong>màn hình chạy được</strong> (Converted-LOC). Nhóm nào dành iteration 1 chỉ để viết tài liệu thì gần như 0 LOC cho 15% của môn.</div>`),
+<h3>Đang có hai cách tổ chức môn</h3>
+<p><strong>Theo slide giảng viên (2024–2025)</strong>, không có các pha "yêu cầu / code / deploy". Cả ba iteration có <em>cùng một hình dạng</em>, và mỗi iteration được chấm bằng <strong>màn hình chạy được</strong> (Converted-LOC). Nhóm nào dành iteration 1 chỉ để viết tài liệu thì gần như 0 LOC cho 15% của môn.</p>
+<p><strong>Theo đề cương FLM ngày 04/09/2026</strong>, mốc 1 ở tuần 3 <em>đúng là</em> yêu cầu và thiết kế, mốc 2 ở tuần 8 là workflow 1 và 2, mốc 3 ở tuần 10 là cả hệ thống kèm kiểm thử.</p>
+${bangSoSanh.vi}
+<p>Lớp bạn theo đề cương thì học tiếp <a href="/courses/software-development-project/learn?lessonSlug=swp391-0-9-de-cuong-moi">bài 0.9, Bắt đầu SWP391 theo đề cương mới</a>.</p>`),
     walkHead(S, 1, 3, 'Pages 4–7 continue in lesson 0.2, pages 8–15 in lesson 0.3.', 'Trang 4–7 học tiếp ở bài 0.2, trang 8–15 ở bài 0.3.'),
     walk(S, [
       [1, 'Software Development Project (SWP391) — Subject Introduction & Guides',
@@ -228,6 +240,7 @@ const L02 = {
 <li>Compute Converted-LOC = C × Q and the LOC grade of one member, under both versions of the guide (slide 7).</li>
 <li>Compute the OG grade and check whether a student passes.</li>
 </ul></div>
+${nhac.en('The syllabus of 04/09/2026 grades each milestone with a rubric instead of LOC and sets 4/10 as the minimum for the final presentation.')}
 <p class="nhan">The two formulas to remember</p>
 <ul>
 <li><strong>OG</strong> = (iter1 × 15% + iter2 × 20% + iter3 × 25%) / 60% — must be ≥ 5.</li>
@@ -243,6 +256,7 @@ const L02 = {
 <li>Tính Converted-LOC = C × Q và điểm LOC của một thành viên, theo cả hai phiên bản hướng dẫn (slide 7).</li>
 <li>Tính điểm OG và kiểm tra một sinh viên có qua môn không.</li>
 </ul></div>
+${nhac.vi('Đề cương ngày 04/09/2026 chấm từng mốc theo rubric chứ không theo LOC, và đặt điểm sàn của buổi thuyết trình cuối là 4/10.')}
 <p class="nhan">Hai công thức phải nhớ</p>
 <ul>
 <li><strong>OG</strong> = (iter1 × 15% + iter2 × 20% + iter3 × 25%) / 60% — phải ≥ 5.</li>
@@ -1862,5 +1876,5 @@ const L08 = {
 export default {
   title: 'Section 0 — Introduction & Study Guide|||Mục 0 — Giới thiệu môn học & Hướng dẫn học',
   description: 'Đọc trước tiên: môn học chạy theo 3 iteration ra sao, điều kiện qua môn, cách chấm Converted-LOC, theo dõi dự án trên GitLab, bộ nộp mỗi iteration, tài liệu – công cụ và cách chọn đề tài đủ lớn.',
-  lessons: [L01, L02, L03, L04, L05, L06, L07, L08],
+  lessons: [L01, L02, L03, L04, L05, L06, L07, L08, L09],
 };

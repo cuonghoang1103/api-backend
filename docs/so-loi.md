@@ -4568,3 +4568,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `content/academy/fer202/quizFe1.mjs`, `quizFe2.mjs`, `FER202.mjs`: đổi 5 câu sang Create React App, ghi nhãn "Nâng cao, ngoài đề FER202" cho 34 câu, thêm dòng "Đề thi hỏi theo slide" ở bốn bài.
 - **Ảnh hưởng:** cần seed lại FER202. Quiz chương 12, A1, A2, A3 vẫn cần câu nâng cao mới đủ 80% cho chứng nhận.
 - **Bài học:** quiz của môn đại học thì đối chiếu slide và đề cũ trước, bản mới của công nghệ ghi thành chú thích.
+
+## 23/12/2026 — SWP391: bài "Đính chính" nói ngược đề cương FLM mới, bốn lời giải quiz sai số (SWPDECUONG2312)
+- **Triệu chứng:** bài 0.1 và checklist Iteration 1 khẳng định môn không có mốc yêu cầu riêng, trong khi đề cương 04/09/2026 chấm mốc 1 (tuần 3) đúng phần đó. Quiz ghi nhầm slide 6, 16 trang, "13 mô tả về cửa hàng", và "SWP391 không đòi hướng dẫn cài đặt". Trang 1 của bài 7.2 mất tên sản phẩm vì `<<Project…>>` chưa thoát ký tự.
+- **Nguyên nhân:** khoá soạn theo slide giảng viên 2024–2025 rồi coi đó là bản duy nhất, dù `_syllabus-flm/SWP391.json` đã có trong kho.
+- **Cách sửa:** `content/academy/swp391/deCuongMoi.mjs` giữ bảng so sánh hai bản, checklist mốc 1 theo đề cương và bài 0.9; thêm câu nhắc ở bài 0.2, 4.1, 6.1, 7.2; 19 câu quiz ghi rõ nguồn hoặc sửa lời giải.
+- **Ảnh hưởng:** cần seed lại SWP391 (thêm một bài đọc). Video bài 0.1 và checklist vẫn nói theo slide.
+- **Bài học:** môn có hai nguồn khác nhau thì ghi rõ từng nguồn, đừng gọi bản kia là sai.

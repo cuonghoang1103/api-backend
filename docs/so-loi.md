@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá FDE, trang luyện nói — "Không có câu 0-2.1" sau khi gộp nhánh slide (FDENOI2312)
+- **Triệu chứng:** `fde-so-lieu.test.mjs` xanh trên nhánh nội dung và xanh trên nhánh slide, đỏ khi gộp ở lượt 17.
+- **Nguyên nhân:** `_khach/lam_cau.mjs` tách bài ở `<div class="ml-vi">` và lấy phần thứ hai. Bài có slide thì khối `ml-vi` đầu tiên là của slide, phần thứ hai gồm slide tiếng Việt rồi tới bài tiếng Anh, nên đọc nhầm bảng câu nói tiếng Anh.
+- **Cách sửa:** lấy khối `ml-vi` CUỐI, luôn là bài chữ, có hay không có slide.
+- **Ảnh hưởng:** chỉ phép kiểm và lúc sinh lại trang; tệp trang đang có vẫn đúng.
+- **Bài học:** khối slide đứng trước bài chữ, nên mọi bộ đọc lấy "khối thứ N" đều có thể đọc nhầm; dùng `tachPhan` hoặc lấy khối cuối, và chạy test trên bản đã gộp.
+
 ### 23/12/2026 — Khoá FDE Chương 10 — bài về đo lường kể một xu hướng không có trong bảng của chính nó (FDEXUHUONG2312)
 - **Triệu chứng:** bài 10.2 viết "con số chất lượng đẹp hơn bao giờ hết" trong khi bảng ghi 78, 84, 78, 81, 83; bài 10.4 đọc 48% thành "một nửa số dòng không biết gì về đơn hàng"; Lab 10 giao thiếu `cotrang.db`, `bac.json` nên người bạn không bật được trang.
 - **Nguyên nhân:** viết câu chuyện theo ý định của bộ sinh dữ liệu (`nam_tuan.py`), không đọc lại kết quả; danh sách tệp viết theo trí nhớ, chưa ai đi thử một lượt.

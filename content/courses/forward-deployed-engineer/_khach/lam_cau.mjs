@@ -17,7 +17,8 @@ const ch = (s) => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/
 export async function layCau() {
   const khoa = (await import(new URL('../../forward-deployed-engineer.mjs', import.meta.url).href)).default; const kho = new Map();
   for (const s of khoa.sections) for (const l of s.lessons) {
-    const vi = l.content.split('\n<div class="ml-vi">')[1] ?? ''; const i = vi.indexOf('🗣'); const so = l.slug.match(/^fde-(\d+-\d+)/)?.[1]; if (i < 0 || !so) continue;
+    const vi = l.content.split('\n<div class="ml-vi">').at(-1);      // khối cuối là bài chữ: bài có slide thì khối ml-vi của slide đứng trước
+    const i = vi.indexOf('🗣'); const so = l.slug.match(/^fde-(\d+-\d+)/)?.[1]; if (i < 0 || !so) continue;
     [...vi.slice(i, vi.indexOf('</table>', i)).matchAll(/<tr><td>([\s\S]*?)<\/td><td>([\s\S]*?) <br><span class="ghi-chu">([\s\S]*?)<\/span>/g)].forEach((m, k) => kho.set(`${so}.${k + 1}`, { bai: so.replace('-', '.'), en: ch(m[1]), vi: ch(m[2]), khi: ch(m[3]) }));
   }
   return NHOM.map(([vi, en, ds]) => ({ vi, en, cau: ds.split(' ').map((k) => { if (!kho.has(k)) throw new Error(`Không có câu ${k}`); return kho.get(k); }) }));

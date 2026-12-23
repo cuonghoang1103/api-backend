@@ -115,7 +115,7 @@ export default {
 <li><strong>Sensors and actuators are worth a second look.</strong> They are the entire embedded world: a sensor is input-only (temperature, position), an actuator output-only (motor, valve). This is the category CEA201 shares with robotics and IoT courses, and the reason an I/O module must sometimes convert analogue to digital.</li>
 </ul>
 <p class="pitfall">⚠️ The extracted text splits "<strong>Three</strong>" and "<strong>categories:</strong>" onto two lines — that is a line-break artefact of the .pptx, not two separate bullets. There are exactly three categories, no more.</p>
-<p class="meo">💡 Mnemonic: <strong>người · máy · xa</strong> — human (a person reads it), machine (equipment reads it), communication (something far away reads it).</p>`,
+<p class="meo">💡 Mnemonic: <strong>human · machine · far away</strong> — human (a person reads it), machine (equipment reads it), communication (something far away reads it).</p>`,
         `<p class="y-chinh">🎯 Thiết bị ngoài <strong>cung cấp phương tiện trao đổi dữ liệu giữa môi trường bên ngoài và máy tính</strong>. Chúng <strong>gắn vào máy tính bằng một đường nối tới module I/O</strong>, và đường nối đó chở ba loại lưu lượng: <strong>điều khiển, trạng thái và dữ liệu</strong>. Thiết bị nối theo kiểu này gọi là <strong>thiết bị ngoại vi (peripheral device)</strong>.</p>
 <table>
 <tr><th>Nhóm</th><th>Định nghĩa của slide</th><th>Ví dụ slide nêu</th></tr>
@@ -192,7 +192,7 @@ export default {
 <li><strong>Error detection covers two different kinds of error.</strong> Mechanical/electrical faults reported by the device itself (paper jam, no media), and transmission errors on the data bits — typically caught by a parity bit, which is what that spare eighth bit from slide 5 is for.</li>
 <li><strong>Read the list as "why a module is not just a wire".</strong> A wire could carry data. It could not decode a command, recognise an address, smooth a speed mismatch or detect a parity error. Five functions, five reasons the box on Figure 8.1 has to exist.</li>
 </ul>
-<p class="meo">💡 Five-item lists are what multiple-choice questions are made of. Chain them: <strong>điều khiển → nói với CPU → nói với thiết bị → đệm → bắt lỗi</strong>. Note that two of the five are pure "communication" duties, one on each face of the module — which is Figure 8.1's two-faces idea restated as a list.</p>`,
+<p class="meo">💡 Five-item lists are what multiple-choice questions are made of. Chain them: <strong>control → talk to the CPU → talk to the device → buffer → catch errors</strong>. Note that two of the five are pure "communication" duties, one on each face of the module — which is Figure 8.1's two-faces idea restated as a list.</p>`,
         `<p class="y-chinh">🎯 Một slide, năm ô, và đây là thứ nén gọn nhất của cả chương: <strong>"Các chức năng chính của một module I/O rơi vào những nhóm sau"</strong> — điều khiển và định thời, giao tiếp với bộ xử lý, giao tiếp với thiết bị, đệm dữ liệu, phát hiện lỗi.</p>
 <table>
 <tr><th>Chức năng</th><th>Slide nói nó làm gì</th><th>Gặp lại ở đâu</th></tr>
@@ -309,7 +309,7 @@ export default {
 <li><strong>Typical control commands are device-specific and that is the point.</strong> "Rewind" and "record backward" for a tape, "seek track n" for a disk, "set 9600 baud" for a serial line. The module knows what its device can do; the CPU merely selects from that menu.</li>
 <li><strong>Typical status conditions are short and standard.</strong> BUSY, READY, and a set of error conditions. A single status register bit usually carries "ready" — which is precisely the bit that Figure 8.5 labels "1 = ready, 0 = busy" in the keyboard's status register.</li>
 </ul>
-<p class="meo">💡 Mnemonic: <strong>bảo · hỏi · lấy · đưa</strong> (tell it · ask it · take from it · give to it). Or in driver terms: the four commands map one-to-one to what a device driver's <code>open/ioctl</code>, <code>poll</code>, <code>read</code> and <code>write</code> entry points ultimately do.</p>
+<p class="meo">💡 Mnemonic: <strong>tell · ask · take · give</strong> (tell it · ask it · take from it · give to it). Or in driver terms: the four commands map one-to-one to what a device driver's <code>open/ioctl</code>, <code>poll</code>, <code>read</code> and <code>write</code> entry points ultimately do.</p>
 <p class="pitfall">⚠️ Read and Write are named from the <strong>processor's point of view</strong>, always. "Read" = data comes <em>into</em> the processor from the device; "Write" = data goes <em>out</em> to the device. When a question describes a printer receiving a character, that is a <em>Write</em> command, even though the printer is "reading" it.</p>`,
         `<p class="y-chinh">🎯 <strong>Có BỐN loại lệnh I/O mà một module I/O có thể nhận khi bị bộ xử lý gọi địa chỉ.</strong> Bốn, và chỉ bốn — đây là một trong những danh sách dễ trích dẫn nhất của chương.</p>
 <table>
@@ -512,7 +512,7 @@ export default {
 <li><strong>Step 5 is where slide 19 plugs in.</strong> "Loads new PC value <em>based on interrupt</em>" — but based on it how? A single fixed address for all devices (then you must poll to find out who), or a per-device vector (then you jump straight to the right handler). That is the whole "device identification" problem, and it lives inside this one box.</li>
 <li><strong>Step 3, acknowledgment, is not decoration.</strong> The acknowledge signal tells the device "I have seen you, drop your request line" — and on a daisy chain it is the very signal that is passed from module to module. Slide 19's third technique is built on this step.</li>
 </ul>
-<p class="meo">💡 Remember the split as: <strong>phần cứng cất CÁI TỐI THIỂU (PSW + PC), phần mềm cất PHẦN CÒN LẠI</strong>. If an exam asks "who saves the general-purpose registers?", the answer is the <em>interrupt service routine</em>, not the hardware.</p>`,
+<p class="meo">💡 Remember the split as: <strong>hardware saves the BARE MINIMUM (PSW + PC), software saves THE REST</strong>. If an exam asks "who saves the general-purpose registers?", the answer is the <em>interrupt service routine</em>, not the hardware.</p>`,
         `<p class="y-chinh">🎯 Trình tự xử lý ngắt tách thành hai cột, mỗi cột một dấu ngoặc ôm ở trên: <strong>Hardware</strong> bên trái, <strong>Software</strong> bên phải. Năm bước phần cứng chảy xuống bên trái, một đường dẫn quyền điều khiển vắt sang phải, bốn bước phần mềm chảy xuống, và bước cuối quay trở về. Biết <em>bước nào nằm ở CỘT NÀO</em> mới là ý của hình này.</p>
 <table>
 <tr><th>#</th><th>Cột phần cứng (tự động)</th></tr>
@@ -588,7 +588,7 @@ export default {
 <li><strong>The general shape of every solution.</strong> Each technique trades <strong>hardware cost</strong> against <strong>identification speed</strong>, and each has a built-in notion of priority (by line number, by poll order, by physical position in the chain, or by bus arbitration). Read slide 19 with that trade-off in mind and the four collapse into one axis.</li>
 <li><strong>Where this connects.</strong> Ch.3 introduced multiple interrupts and the two ways of handling them (sequential — disable interrupts during a handler; nested — allow a higher-priority interrupt to interrupt a handler). Question 2 here is that discussion, seen from the I/O side.</li>
 </ul>
-<p class="meo">💡 Two questions, two words to remember them by: <strong>AI đã ngắt?</strong> (identification) và <strong>AI TRƯỚC?</strong> (priority). Any exam question about interrupt design issues is one of those two in disguise.</p>`,
+<p class="meo">💡 Two questions, two words to remember them by: <strong>WHO interrupted?</strong> (identification) and <strong>WHO goes first?</strong> (priority). Any exam question about interrupt design issues is one of those two in disguise.</p>`,
         `<p class="y-chinh">🎯 Một slide, hai gạch đầu dòng, và chúng dựng sân cho mọi thứ từ đây tới slide 23. <strong>"Có HAI vấn đề thiết kế nảy sinh khi cài đặt I/O bằng ngắt:"</strong></p>
 <table>
 <tr><th>#</th><th>Câu hỏi, trích nguyên</th><th>Chương trả lời ở đâu</th></tr>

@@ -1,0 +1,8 @@
+{
+"7910274a295cb4eb": "<strong>PRN232 — Building Cross-Platform Back-End Application With .NET</strong> (Software Engineering major, Term 8). The back-end course of the .NET track: building <strong>RESTful</strong> services with ASP.NET Core Web API: models &amp; DTOs, EF Core, content negotiation, binding/validation/routing, <strong>JWT security</strong>, JavaScript/AJAX clients, and gRPC/microservices. It follows the FLM syllabus (8 chapters, 5 CLOs), is bilingual, has runnable code, and every chapter has exercises with solutions.",
+"79e42f9c2184fc33": "REST and ASP.NET Core Web API; Models/DTOs and EF Core; media formatters and content negotiation; binding, validation, attribute routing; JWT security ([Authorize]/role/policy); JavaScript clients and AJAX (fetch, CORS); gRPC (Protobuf/HTTP2) and an introduction to microservices.",
+"ab2f7892a9728312": "You have taken PRN212 and PRN222. You need the .NET 8 SDK + Visual Studio 2022; basic SQL (DBI202) is recommended.",
+"afa61f2dbf411569": "Goals, 5 CLOs, how you are assessed, the roadmap.",
+"c97d6004799cdef7": "The textbook and slides on FLM, books, official documentation, YouTube, tools, a roadmap.",
+"da6c83436aef159d": "gRPC/Protobuf, legacy WCF, microservices."
+}

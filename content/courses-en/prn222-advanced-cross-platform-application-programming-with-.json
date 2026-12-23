@@ -1,0 +1,8 @@
+{
+"3a722f3d96052791": "Networking (HttpClient, TCP); async/await and parallel programming (Task, PLINQ, cancellation); Dependency Injection (Transient/Scoped/Singleton lifetimes); ASP.NET Core MVC (routing, model binding, validation, CRUD with EF); Razor Pages; Blazor (Server and WASM, components); SignalR real-time; Worker Service (BackgroundService).",
+"3d8b4a6cc24c3530": "Goals, 5 CLOs, how you are assessed, an 8-chapter roadmap.",
+"abce7c9558e66293": "<strong>PRN222 — Advanced Cross-Platform Application Programming With .NET</strong> (Software Engineering major, Term 7). A sequel to PRN212 that takes you to the web and service layer of .NET 8: networking, in-depth async/parallel programming, dependency injection, and three ways to build web apps (ASP.NET Core MVC, Razor Pages, Blazor), plus real-time (SignalR) and Worker Service. The content follows the FLM syllabus (8 chapters, 5 CLOs), is bilingual, has runnable code, and <strong>every chapter has exercises with solutions</strong>.",
+"c97d6004799cdef7": "The textbook and slides on FLM, books, official documentation, YouTube, tools, a roadmap.",
+"c9eefd4486fcf3b6": "IServiceCollection, lifetimes, constructor injection.",
+"e19f8ae8a0548d85": "You have taken PRN212 (C#/.NET desktop). You need the .NET 8 SDK + Visual Studio 2022 (or VS Code + C# Dev Kit)."
+}

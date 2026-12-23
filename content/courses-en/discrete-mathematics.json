@@ -1,0 +1,20 @@
+{
+"05f4df6bbc05865a": "Evaluating how fast an algorithm grows using Big-O notation.",
+"0d066df2f0146cbb": "A foundation math course for algorithmic thinking, based on the Rosen textbook. You learn propositional and predicate logic, sets and functions, complexity (Big-O), arithmetic and congruences, induction and recursion, combinatorics and counting, graphs and trees. It is the base for CSD201, DBI202 and every algorithms course.",
+"1a69954e54355cea": "Counting principles, permutations, combinations and recurrence relations.",
+"27cebbfda70f579a": "Transform logical expressions and reason with them; work with sets, functions and sequences; evaluate algorithm complexity (Big-O); modular arithmetic and congruences; prove by induction; recursive definitions and recurrence relations; solve counting and combinatorics problems; analyze graphs and find shortest paths; tree structures and minimum spanning trees.",
+"2a0f858709132d7c": "Propositions, logical connectives, truth tables, equivalences and quantifiers.",
+"4e6c2cdc0019ab0e": "Graph models, terminology, paths and shortest paths (Dijkstra).",
+"59941ca7df48e89e": "Divisibility, modular arithmetic, the greatest common divisor and cryptography applications.",
+"61cb02870e3ca1d5": "Exam review in the exact format of the papers: how to approach the 15-question, 30-minute Progress test and the 50-question, 60-minute Final exam, common traps, and practice papers with solutions.",
+"70a47519578e5598": "Proof by mathematical induction and recursive definitions.",
+"8ebde23f08a5e6d8": "The final exam: 1 part, 60 minutes, 40%, minimum score of 4. The syllabus does NOT state the question format. The outline follows the 8 CLOs, with sample questions.",
+"90d1767a7b42ea8a": "Trees, their properties, spanning trees and the minimum spanning tree (MST).",
+"9ff0ff16aea529e9": "Read this first: what the subject is, how to study it, passing requirements, the roadmap and the tools.",
+"aae28eb2926f3a39": "Review of graphs and shortest paths, trees and minimum spanning trees. The syllabus places PT3 in session 60, testing LO7 and LO8; counting was already tested in PT1 and PT2.",
+"af12633d27b08d8f": "Beyond the syllabus, a wrap-up lesson: how each chapter powers a part of computer science.",
+"c32a9c77315099a7": "Sets and their operations, functions and their properties, sequences and sums.",
+"c97f696369b44610": "No prerequisite. You need high school math and good logical thinking. There is a Programming Assignment, so basic programming skill is an advantage.",
+"da77b9c2a789f912": "Review of propositional/predicate logic, sets, functions and sequences, AND basic counting principles. The syllabus teaches counting (Rosen 6.1) in sessions 15–16, before PT1 in session 18, and states that PT1 tests LO1, LO2 and LO6; the counting material is in Chapter 6 of this course, so read it ahead of time.",
+"e28f515f36d26d11": "Review of Big-O, modular arithmetic, induction and recursion, and LO6 once more (recurrence relations, Rosen 8.1 and 8.3, sessions 35–36). The syllabus places PT2 in session 38, testing LO3, LO4, LO5 and LO6."
+}

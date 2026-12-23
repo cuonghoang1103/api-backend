@@ -1,0 +1,7 @@
+{
+"035106d2681ceb85": "You already know C# (PRO192/PRN212). You need Unity Hub + the Unity Editor (LTS) and an IDE (Visual Studio / Rider / VS Code).",
+"295d324d7700ec0b": "How Unity works, 6 CLOs, the roadmap.",
+"5e8ad650b6f8ca41": "The Unity Editor (Scene/Hierarchy/Inspector/Project); GameObject/Component/Transform/Prefab; MonoBehaviour scripts (Start/Update, GetComponent, SerializeField, Time.deltaTime); Instantiate/Destroy; physics (Rigidbody, Collider, OnCollision/OnTrigger, tags); input (GetAxis/GetKeyDown/mouse); UI (Canvas, Text, Button onClick) and SceneManager; the Animator and animation; GameManager; building and debugging (NullReference, Console).",
+"b2c3ebbe8af828aa": "<strong>PRU213 — Game Programming with C#</strong> (Software Engineering major, Term 7). Uses <strong>Unity</strong> + <strong>C#</strong>: from the editor (Scene/GameObject/Component) → writing <strong>MonoBehaviour</strong> scripts (Start/Update, input, Time.deltaTime) → <strong>prefabs &amp; physics</strong> (Rigidbody, Collider, collision vs trigger) → <strong>input &amp; UI</strong> (Canvas, button, SceneManager) → <strong>animation, GameManager, build &amp; debug</strong>. It follows the FLM syllabus (6 CLOs), is bilingual, and includes runnable Unity C# code and exercises with solutions.",
+"c97d6004799cdef7": "The textbook and slides on FLM, books, official documentation, YouTube, tools, a roadmap."
+}

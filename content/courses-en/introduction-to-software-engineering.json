@@ -1,0 +1,19 @@
+{
+"013c8435ea5653ae": "A comparison table of 9 models, the big picture of testing, and an English–Vietnamese vocabulary list with a sample FE paper.",
+"2b67c64647990bb7": "The software development life cycle (SDLC) and its phases; traditional models (Waterfall, V-model, incremental); agile foundations (the Manifesto, values and principles); Scrum (roles, sprints, meetings) and XP (engineering practices); lean software development (eliminating waste); building secure, high-quality software; and choosing the right methodology for a project.",
+"2d7290770b4ae35c": "The Agile Manifesto, its 4 values and 12 principles, and iterative-incremental thinking in place of a rigid plan.",
+"372f144ed79bb3ad": "Visual boards, WIP limits and continuous flow: an agile method without sprints.",
+"40dce90cf413d5a3": "The two most popular agile frameworks: Scrum (roles, sprints, meetings) and XP (technical practices).",
+"47816fed3c5d0c38": "Why a process is needed, and the phases of the software development life cycle (SDLC).",
+"78c28eab7e2607cd": "An introduction to software engineering: how a team builds high-quality, secure software using software development life cycle (SDLC) methodologies: traditional (Waterfall), agile and lean. You learn to compare the methodologies, take part effectively in an agile process (Scrum, XP), apply lean techniques, and follow secure and quality software-building practices. The course is based on a Coursera MOOC series; the grade consists of completing the MOOCs plus a theory exam and a practical exam. Prerequisite: PRO192.",
+"90644062ccea2423": "Its origins in Toyota manufacturing; the seven kinds of waste; and lean principles applied to software.",
+"922bea7ac304cad1": "DevOps and CI/CD, the \"Quality in Testing and Deployment\" part of session 12, and how to choose the right method for a project (CLO1).",
+"952004b6aaff69c7": "Quality is not an accident: testing, code review, and building security into the whole life cycle.",
+"a438995f5a05adb8": "Functional vs non-functional requirements, SMART criteria, writing User Stories by INVEST, and Story Mapping.",
+"b30b6188ff9907f7": "Read this first: what the subject is, how grading works (MOOC + exam), and how to study through Coursera.",
+"bcded9d039ffbd54": "Answer templates for the 6 PE question types (a signal table → model, a template for each question) and a vocabulary list plus key theory for the FE.",
+"bdec92a12dc0e519": "The 7 principles, Verification vs Validation, the 4 test levels and who is responsible, three axes of classification, and the retest/regression/smoke/sanity quartet.",
+"c3255a1bfd258a12": "Prerequisite: pass PRO192 (you have already written software, so you can see why a process is needed). You need an Internet connection and a Coursera account to complete the required MOOCs.",
+"ce0cb7802bf38dae": "The FE final exam (multiple choice, auto-graded). This section has the outline and sample questions; real papers will be added once the exam room page is ready.",
+"dcdb9f630cbdd689": "Waterfall, V-model and incremental: strengths, weaknesses and when to use each."
+}

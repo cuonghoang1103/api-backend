@@ -1687,7 +1687,7 @@ router.get('/:courseId/lessons/:lessonId', optionalAuthConHan, async (req, res: 
       data: {
         ...lesson,
         section: undefined, // chỉ lấy để tra bản EN
-        ...moTaBaiEn(lesson.section.course.slug, lesson.description),
+        ...moTaBaiEn(lesson.section.course.slug, lesson.description, lesson.title),
         isFreePreview: quyen.laHocThu,
         videoPlatform: lesson.details?.videoPlatform ?? 'EMBED',
         sourceCodeUrl: lesson.details?.sourceCodeUrl,

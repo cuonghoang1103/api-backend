@@ -1,0 +1,18 @@
+{
+"01ecc0c5c054f756": "A foundation course in computer science: how data is organized in memory and the algorithms that work on it. You study arrays, linked lists, stacks, queues, binary search trees, graphs and hash tables; complexity analysis (Big-O); sorting, searching and traversal algorithms; and how to choose the right structure or algorithm for a real problem. Implementation is in Java. Prerequisite: PRO192.",
+"037b57b6592850e7": "Read this first: what the course is, the passing requirements, the learning outcomes (CLOs), tools and how to study.",
+"06b67bf33d633c8b": "Data compression and string algorithms: Huffman, LZW, run-length encoding.",
+"0f8b1398f7238ad7": "The foundational linear structures: arrays, singly, circular and doubly linked lists, and when to use which.",
+"1c96d38c482a4965": "Hierarchical structures: general trees, binary trees, tree traversal, and BSTs for O(log n) search.",
+"1ff7d5fd47b3c4d6": "The two heaviest components, 30% each: the PE (practical exam, 85 minutes, score above 0 required) and the FE (final exam, 60 minutes, a score of at least 4/10 required). The syllabus does not state the question format of the FE; the two lessons below clearly separate the official figures from what is inferred.",
+"24d54a2239758a93": "Preparing for the 85-minute practical exam and the final multiple-choice exam: code templates, strategies, and a question bank.",
+"490256b4fc36823f": "Networks of vertices and edges: representations (adjacency matrix/list) and BFS/DFS traversal.",
+"6446dcfa433fcc5b": "Red-Black trees, B-trees, skip lists, Union-Find and amortized analysis: the next step toward mastering algorithms.",
+"6ca753aa284158ee": "Structures with disciplined access: LIFO, FIFO, deques and heap-based priority queues.",
+"7520c79ed4d951ef": "From basic O(n²) sorts to O(n log n) quick/merge/heap sort: how they work, their costs, and when to use them.",
+"985dc4f915f638e6": "Prerequisite: pass PRO192 (solid on classes/objects, generics and recursion in Java). You need JDK 8+ and an IDE (Eclipse per the syllabus, or IntelliJ/NetBeans).",
+"a138d68aa7de6c12": "Functions that call themselves: recursive definitions, base cases, and the call stack.",
+"bf951687b4db4c3c": "An ADDED section beyond the school's syllabus (marked ⭐, custom-built slides): the interview algorithm types you meet most often that the course does not teach. Each deck has Java code that really runs, LeetCode-style exercises with solutions, and a quiz.",
+"c7edf90eea3d799e": "Big-O complexity analysis; arrays and linked lists (singly/circular/doubly); stacks, queues, deques, priority queues; recursion; trees, binary trees, binary search trees (BST); graphs and traversal algorithms (BFS/DFS); basic and advanced sorting algorithms (quick/merge/heap sort); hash tables and collision handling; text processing (Huffman, LZW, RLE); and how to choose the best structure or algorithm.",
+"e4520c056fbd1ed3": "Hash tables: hash functions, collision handling, and how to reach O(1) average lookup."
+}

@@ -24,5 +24,6 @@ import S10 from './s10-du-lieu.mjs';
 import S10B from './s10b-sql.mjs';
 import S10C from './s10c-lab-quiz.mjs';
 import S11 from './s11-du-an.mjs';
+import S12 from './s12-van-phong.mjs';
 
-export default [S00, S01, S02, S03, S04, [...S05, ...S05B, ...S05C, ...S05D], [...S06, ...S06B, ...S06C, ...S06D], [...S07, ...S07B], [...S08, ...S08B, ...S08C], [...S09, ...S09B, ...S09C], [...S10, ...S10B, ...S10C], [...S11]];
+export default [S00, S01, S02, S03, S04, [...S05, ...S05B, ...S05C, ...S05D], [...S06, ...S06B, ...S06C, ...S06D], [...S07, ...S07B], [...S08, ...S08B, ...S08C], [...S09, ...S09B, ...S09C], [...S10, ...S10B, ...S10C], [...S11], [...S12]];

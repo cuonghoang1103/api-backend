@@ -48,12 +48,56 @@
 - **Bài học:** mã do người dùng gõ thì so không phân biệt hoa thường, còn mã hiển thị lấy từ CSDL.
 
 
+
+
+### 23/12/2026 — Chủ đề mùa — admin bật mà web không đổi gì suốt hai tuần (MUAUIV22312)
+- **Triệu chứng:** trang quản trị báo đã lưu "tự động, áp cho mọi người", `<html>` có `data-mua="dong"` nhưng không có tuyết ở trang nào.
+- **Nguyên nhân:** khi làm giao diện mới (06/12), `ChuDeMuaHost.tsx` thêm `|| uiV2` nên trả null ở mọi trang mới, và `ui-v2.css` giấu canvas cũ. Không có test nào nối "admin bật" với "có hiệu ứng trên trang".
+- **Cách sửa:** luật dựng lớp nằm ở một hàm có test (`lopMuaCanDung`); viết lớp riêng cho giao diện mới (`components/chuDeMua/v2`): tuyết, tuyết đọng, Noel, Năm mới, âm thanh.
+- **Ảnh hưởng:** công tắc trong admin vô tác dụng từ 06/12 tới 23/12.
+- **Bài học:** tắt một tính năng ở giao diện mới thì tắt luôn công tắc của nó, hoặc ghi rõ ở màn quản trị là đang không chạy.
+
+### 23/12/2026 — Khoá FDE Chương 4 — phần mềm đích tắt nửa phút là cả hàng đợi thành "hỏng" (FDEHONGHET2312)
+- **Triệu chứng:** tắt phần mềm kế toán giả rồi chạy `hang_doi.py`: 151 việc đều sang `hong` sau 25 giây; khoá sai cũng vậy. Đơn giao lại ngày khác bị `INSERT OR IGNORE` bỏ mất. Đề Code Lab dạy gửi lại ngay khi gặp 500, 502, 504, và nói một câu `UPDATE` là đủ an toàn cho nhiều thợ PostgreSQL.
+- **Nguyên nhân:** không phân biệt lỗi của một việc với lỗi của cả hệ thống; `UNIQUE (ma)` không khớp với cái dấu `mã + ngày` đã thống nhất ở bài trước; phần nhiều thợ viết theo suy luận, chưa thử.
+- **Cách sửa:** thêm `SaiKhoa` và `lam_het` (ba việc liền không ai trả lời thì dừng lượt); `UNIQUE (ma, ngay)`; lý do ghi rõ "chưa biết đã ghi chưa"; chỉ 429 và 503 được gửi lại mà không cần nhìn; thử hai kết nối trên PostgreSQL 18.4, kết quả ở `_khach/that/hai-tho.txt`.
+- **Ảnh hưởng:** chưa lên web, người soát bắt được.
+- **Bài học:** gặp lỗi nào cũng hỏi "chuyện của một việc hay của cả hệ thống"; và mã chống trùng ở hàng đợi phải cùng khoá với mã chống trùng ở phía nhận.
+
+### 23/12/2026 — Khoá FDE Lab 4 — hàng đợi báo "xong 127" trong khi sổ kế toán trống (FDEHANGDOI2312)
+- **Triệu chứng:** chạy lại bộ sinh kết quả thì `dong_bo.py` in `{'xong': 127}` ngay từ đầu, phần đối chiếu lại ra 127 đơn thiếu; `hoi_su_kien.py` in "làm 0".
+- **Nguyên nhân:** lượt trước hỏng giữa chừng nên không dọn `dong-bo.db`, `da-xu-ly.json`; phần mềm kế toán giả thì khởi động lại với sổ trống. Hàng đợi chỉ nhớ việc nó đã làm, không biết bên kia đã mất dữ liệu.
+- **Cách sửa:** `_khach/sinh_ma.py` dọn tệp sinh ra ở cả đầu lẫn cuối; đưa đúng tình huống này vào Lab 4, việc 4.
+- **Ảnh hưởng:** chỉ kết quả in thử trên máy, chưa vào bài.
+- **Bài học:** "xong" trong sổ của mình không phải bằng chứng; phải đọc lại từ phía bên kia. Và bộ sinh kết quả phải dọn trạng thái cũ trước khi chạy, không chỉ sau khi chạy.
+
+### 23/12/2026 — Khoá FDE Chương 3 — câu trả lời của PostgreSQL chép theo trí nhớ, tài khoản xin ở bài đầu không chạy nổi bài sau (FDEC32312)
+- **Triệu chứng:** bài 3.1 ghi `DELETE` trả về `permission denied`, chạy thật ra `cannot execute DELETE in a read-only transaction`; `lam_sach.py` ở 3.4 đọc bảng `customers` mà email ở 3.1 không xin; `19000.50` và `-5000` bị đoán thành số khác mà bốn phép kiểm vẫn báo đạt; `NOLOGIN` không dừng câu đang chạy; `che.py` quên đặt khoá thì dùng khoá in sẵn trong code.
+- **Nguyên nhân:** chỉ mã Python được chạy tự động; phần PostgreSQL chỉ thử là chạy được chứ không so câu trả lời. Không ai lấy quyền đã xin rồi chạy lại chương trình của các bài sau.
+- **Cách sửa:** chạy script cấp quyền trên PostgreSQL 18.3 (PGlite) rồi chép đúng câu trả lời; cấp quyền theo cột (không có người nhận); `tien()`, năm trong sổ và khoá che đều báo lỗi khi lạ; `kiem_sang.py` dựng bản mới bên cạnh, đạt hết mới thay, và nêu tên đơn sai.
+- **Ảnh hưởng:** chưa lên web, người soát bắt được trên nhánh.
+- **Bài học:** lời của phần mềm ngoài thì phải chạy rồi mới chép; quyền và dữ liệu xin ở chương trước phải đủ cho chương sau, không thừa cột nào.
+
+### 23/12/2026 — Khoá FDE — câu chuyện và con số trong bài lệch với bộ dữ liệu phát cho người học (FDESO2312)
+- **Triệu chứng:** người soát chạy lại dữ liệu thì thấy shop "40 đơn một ngày" không tồn tại, 16 trong 40 phiếu được trả lời trước khi khách gửi, mã CT111306 thuộc shop khác, và phép tính tiền ra số khác số ghi trong bài.
+- **Nguyên nhân:** kết quả lệnh lấy từ chương trình nhưng câu văn quanh nó gõ tay; bộ sinh dữ liệu làm bảng bấm giờ và bảng phiếu bằng hai lượt ngẫu nhiên không biết tới nhau. Bài còn nhân 338 giây trung bình của cả phiếu phải gọi, tức nhóm công cụ không giúp được.
+- **Cách sửa:** sửa `_khach/tao_du_lieu.py` cho nhân vật và ca mẫu có thật; `_khach/so_lieu.py` tính mọi con số ra `_so.mjs`, bài viết `{{tên}}`; `scripts/fde-so-lieu.test.mjs` sinh lại dữ liệu, so từng chữ, và báo đỏ khi có con số gõ tay.
+- **Ảnh hưởng:** chưa lên web. Lập luận Chương 1, 2 viết lại: 32 trong 37 phút khách chờ là chưa ai mở phiếu, AI không rút ngắn được phần đó.
+- **Bài học:** đo được rồi vẫn phải hỏi "số này đo nhóm nào"; con số nào đứng trong câu văn thì cũng phải do chương trình viết ra.
+
 ### 23/12/2026 — Lộ trình — bài đọc tiếng Anh không bao giờ hiện, nút "Bước tiếp" bị cắt, số liệu bị nối (BAIDOCEN2312)
 - **Triệu chứng:** xem bản EN, khung bước vẫn hiện bài đọc tiếng Việt dù máy chủ đã trả `bodyEn`; cửa sổ 1360 px và điện thoại 390 px mất một phần nút "Bước tiếp"; mô tả EN khoá hệ điều hành ghi "p99,322 ms" thay vì "p99 322 ms".
 - **Nguyên nhân:** `BangBuocV2.tsx`, `StepPanel.tsx` chỉ đọc `body` (trước đó chưa có bài đọc EN nào nên không ai thấy); chân khung không cho xuống dòng; `SO_CACH` trong `khoa-hoc-dich-en.py` coi "99 322" là một số viết cách.
 - **Cách sửa:** hàm chung `baiDocTheoNgu` có test; chân khung cho xuống dòng; phép dò số không bắt đầu giữa một từ.
 - **Ảnh hưởng:** chỉ bản tiếng Anh và hai cỡ màn hình đó.
 - **Bài học:** thêm trường ở API thì mở trang thật có dữ liệu thật ở trường đó; trường chưa có dữ liệu thì chưa được coi là đã nối.
+
+### 23/12/2026 — Khoá Python Chương 5 — đơn thiếu mã bị coi là dòng tổng, số Excel đổi sẵn được nhận là đúng (PYTHONCH52312)
+- **Triệu chứng:** `read_sheet` ở 5.8 đếm dòng có ngày, có tiền mà quên mã đơn vào "bỏ qua"; ô 135 (người ta gõ `135.000` trên máy vùng kiểu Mỹ) qua mọi phép kiểm; lab 5.9 dừng cả lượt vì một CSV lưu kiểu cp1258 và lặng lẽ bỏ tệp `.XLSX`.
+- **Nguyên nhân:** `s05b-bang-tinh.mjs`, `s05d-lab-quiz.mjs`: điều kiện "dòng tổng" chỉ nhìn mã đơn; dữ liệu mẫu do chính chương trình tạo nên không có ô bị Excel đổi; so đuôi tệp phân biệt hoa thường; chỉ bắt `BadZipFile`.
+- **Cách sửa:** dòng tổng phải thiếu cả mã lẫn ngày; mục mới về giá trị bị Excel đổi, ngưỡng 1.000 đồng, số lẻ không còn đọc thành hàng nghìn; lab thêm hai tệp cp1258 và `.XLSX` cùng ba dòng bẫy.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** phép đếm `tốt + hỏng + bỏ qua` khớp vẫn có thể mất đơn nếu chồng "bỏ qua" nhận nhầm; dữ liệu mẫu phải có thứ hỏng do công cụ khác gây ra, không chỉ do người gõ.
 
 ### 23/12/2026 — Khoá Python đợt 1 — tệp ví dụ làm hỏng thư viện, đề không cho dữ liệu để tự chấm (PYTHONDOT12312)
 - **Triệu chứng:** `numbers.py` ở bài 3.4 làm `decimal` và `pydantic` không nạp được trong cùng thư mục; lệnh `saomai` ở 2.4 báo `cannot import name 'main'`; validator ở 4.5 biến `12.5 đ` thành 125; ba lab và vài bài thực hành phải mở lời giải mới biết đúng sai; bài tên "while" không có ví dụ `while`; 2.4 đòi đọc tệp khi chưa dạy.
@@ -68,6 +112,7 @@
 - **Cách sửa:** sửa `_khach/tao_du_lieu.py` cho nhân vật và ca mẫu có thật; `_khach/so_lieu.py` tính mọi con số ra `_so.mjs`, bài viết `{{tên}}`; `scripts/fde-so-lieu.test.mjs` sinh lại dữ liệu, so từng chữ, và báo đỏ khi có con số gõ tay.
 - **Ảnh hưởng:** chưa lên web. Lập luận Chương 1, 2 viết lại: 32 trong 37 phút khách chờ là chưa ai mở phiếu, AI không rút ngắn được phần đó.
 - **Bài học:** đo được rồi vẫn phải hỏi "số này đo nhóm nào"; con số nào đứng trong câu văn thì cũng phải do chương trình viết ra.
+
 
 ### 23/12/2026 — App iPad — bộ kiểm báo đạt khi chạy 0 bài thử; bản sửa dở lọt vào iPad (IPADCAI2312)
 - **Triệu chứng:** 05:33 iPad nhận bản 0.1.0 (1) dựng từ mã chưa commit; 06:12 chặng "mở lại sau cài đè" báo đạt mà không có bài nào chạy.

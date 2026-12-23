@@ -87,7 +87,7 @@ const TEN_NOI_BO: Array<[RegExp, string, string]> = [
 ];
 
 const TEN_TUYEN: Record<string, string> = {
-  '/os-lab': 'OS Lab — phòng lab hệ điều hành trực quan', '/cpu-lab': 'CPU Lab', '/net-lab': 'Net Lab', '/algorithms': 'Algorithm Visualizer',
+  '/os-lab': 'OS Lab — phòng lab hệ điều hành trực quan', '/cpu-lab': 'CPU Lab', '/net-lab': 'Net Lab', '/dev-lab': 'Dev Lab', '/algorithms': 'Algorithm Visualizer',
   '/feed': 'Feed CuongThai', '/exam': 'Phòng thi', '/exp-hub': 'Exp Hub', '/code-lab': 'Code Lab',
   '/tu-dien-lenh': 'Từ điển lệnh',
 };
@@ -190,7 +190,7 @@ function loaiMuc(m: { ten: string; moTa?: string; url?: string; noiBo: boolean }
   const t = `${m.ten} ${m.moTa ?? ''}`;
   const u = m.url ?? '';
   if (/youtube\.com|youtu\.be|3blue1brown|\bvideo\b|bài nói|\btalk\b/i.test(t + u)) return 'video';
-  if (m.noiBo && /code-lab|\/exam|lab\b|os-lab|cpu-lab|net-lab|algorithms/.test(u)) return 'thuc-hanh';
+  if (m.noiBo && /code-lab|\/exam|lab\b|os-lab|cpu-lab|net-lab|dev-lab|algorithms/.test(u)) return 'thuc-hanh';
   if (/\bRFC\s?\d|\bISO\/IEC|\bISO \d|\bIEEE\b|\bNIST\b|\bFIPS\b|\bEIP|Nghị định|^Luật |Regulation/i.test(m.ten)
     || /đặc tả|\bspec\b|whitepaper|yellow paper|Quy định \(EU\)/i.test(t)) return 'chuan';
   if (/leetcode|neetcode|exercises|pgexercises|crackmes|picoctf|ethernaut|damn vulnerable|playground|\/play\b|sandbox|bài tập|track\b/i.test(t + u)) return 'thuc-hanh';

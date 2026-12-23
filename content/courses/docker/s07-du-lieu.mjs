@@ -12,6 +12,7 @@
  * tmpfs mất cả khi restart, SELinux trên Docker CE, output bịa (hash giả, head -4 của nginx, log script).
  */
 import { gallery, slide } from './_slides.mjs';
+import { labEmbed } from '../../_labs.mjs';
 
 const REF = '?ref=%2Fcourses%2Fdocker%2Flearn&reflabel=Docker';
 
@@ -581,6 +582,9 @@ drwx-----x 3 root root 4096 Aug 22 09:14 ..
 /var/lib/docker/volumes/blog-uploads/_data</div>
 <div class="callout warn"><strong>Do not write into that path from the host.</strong> It works, and it is the wrong habit for three reasons: on Docker Desktop the path does not exist on your machine at all (it is inside a Linux VM), the ownership and SELinux labels you create by hand are frequently wrong, and any tooling that assumes Docker owns the directory can undo your edit. Read it for diagnostics; write through a container (Lesson 7.5).</div>
 
+<p>What survives docker rm? The scenario writes one file into the container and one into the volume, restarts, then removes the container and creates a new one.</p>
+${labEmbed('dev-lab', 'container', 'volume', 'en', 'writable layer or volume')}
+
 <h3>Reading docker volume inspect, field by field</h3>
 <table>
 <tr><th>Field</th><th>What it tells you</th></tr>
@@ -849,6 +853,9 @@ drwxr-xr-x 2 root root 4096 Aug 22 09:14 .
 drwx-----x 3 root root 4096 Aug 22 09:14 ..
 /var/lib/docker/volumes/blog-uploads/_data</div>
 <div class="callout warn"><strong>Đừng ghi vào đường dẫn đó từ máy chủ.</strong> Nó chạy được, và đó là thói quen sai vì ba lý do: trên Docker Desktop đường dẫn ấy không hề tồn tại trên máy bạn (nó nằm trong một máy ảo Linux), quyền sở hữu và nhãn SELinux bạn tự tạo bằng tay thường sai, và bất cứ công cụ nào mặc định Docker sở hữu thư mục đó đều có thể xoá sạch chỗ bạn vừa sửa. Hãy ĐỌC nó để chẩn đoán; còn GHI thì ghi qua một container (Bài 7.5).</div>
+
+<p>Sau docker rm thì còn lại gì? Kịch bản ghi một tệp vào container và một tệp vào volume, khởi động lại, rồi xoá container và tạo cái mới.</p>
+${labEmbed('dev-lab', 'container', 'volume', 'vi', 'lớp ghi hay volume')}
 
 <h3>Đọc docker volume inspect, từng trường một</h3>
 <table>

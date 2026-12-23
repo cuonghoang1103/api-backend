@@ -141,6 +141,7 @@ const CHU_CAY: ReadonlyArray<readonly [string, ComponentType]> = [
   ['/cpu-lab', PhongLabWebPage],
   ['/os-lab', PhongLabWebPage],
   ['/net-lab', PhongLabWebPage],
+  ['/dev-lab', PhongLabWebPage],
   ['/exam/mo-phong', MoPhongWebPage],
   ['/exam/phong', MoPhongWebPage],
   /* Học viện + Courses — cả cây là trang web (08/11/2026): `/academy/so-do-mon-hoc`, `/courses/:slug/learn`… */

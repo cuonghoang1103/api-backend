@@ -1,0 +1,435 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-4-1-class-co-ban",
+  "lesson": {
+    "course": "python",
+    "slug": "py-4-1-class-co-ban"
+  },
+  "exercises": [
+    {
+      "title": "Whose value is it: the class or the object?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "class attribute",
+        "property",
+        "AttributeError"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>A name in the class body exists once. A name set with <code>self.</code> belongs to one object.</p>\n<pre><code class=\"language-python\">class Box:\n    size = 10\n    items = []\n\n    def __init__(self, name):\n        self.name = name\n\n    @property\n    def label(self):\n        return self.name.upper()\n\n\na, b = Box(\"tea\"), Box(\"ink\")\na.items.append(\"x\")\na.size = 99</code></pre>\n<p>Type exactly what the Python prompt shows for each line. If the line fails, type only the name of the error, for example <code>ValueError</code>. The lines run one after the other in the same session.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Fill all 7 cells in the panel on the right, first in your head, then press Submit.</li>\n  <li>Texts carry their quotes, as in the real prompt: <code>'ab'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cái tên trong thân lớp chỉ có một. Cái tên gán bằng <code>self.</code> thuộc về từng đối tượng.</p>\n<pre><code class=\"language-python\">class Box:\n    size = 10\n    items = []\n\n    def __init__(self, name):\n        self.name = name\n\n    @property\n    def label(self):\n        return self.name.upper()\n\n\na, b = Box(\"tea\"), Box(\"ink\")\na.items.append(\"x\")\na.size = 99</code></pre>\n<p>Gõ đúng thứ mà dấu nhắc Python hiện ra cho từng dòng. Dòng nào lỗi thì chỉ gõ tên lỗi, ví dụ <code>ValueError</code>. Các dòng chạy lần lượt trong cùng một phiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Điền đủ 7 ô ở khung bên phải, nghĩ trong đầu trước rồi mới bấm Nộp.</li>\n  <li>Chuỗi có kèm dấu nháy như dấu nhắc thật: <code>'ab'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1",
+          "output": "2",
+          "explanation": "The prompt shows the value of the expression.|||Dấu nhắc hiện giá trị của biểu thức."
+        }
+      ],
+      "hintsJson": [
+        "Was the name set in the class body or with <code>self.</code>?|||Cái tên được gán trong thân lớp hay bằng <code>self.</code>?",
+        "A missing attribute has its own kind of error.|||Thiếu thuộc tính có loại lỗi riêng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Whose value is it: the class or the object?\n\nAnswer in the panel on the right.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Whose value is it: the class or the object?: answers\n\n1. b.items  ->  ['x']\n2. b.size, Box.size  ->  (10, 10)\n3. a.label  ->  'TEA'\n4. a.label()  ->  TypeError\n5. a.colour  ->  AttributeError\n6. Box()  ->  TypeError\n7. isinstance(a, Box), a is b  ->  (True, False)\n\n(Python ran every line; the explanations are below.)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<ol><li><code>b.items</code> → <code>['x']</code>: The list belongs to the class, so both see it.</li><li><code>b.size, Box.size</code> → <code>(10, 10)</code>: <code>a.size = 99</code> made a name of its own in <code>a</code> only.</li><li><code>a.label</code> → <code>'TEA'</code>: A property is read without parentheses.</li><li><code>a.label()</code> → <code>TypeError</code>: It is a text already, and a text cannot be called.</li><li><code>a.colour</code> → <code>AttributeError</code>: An attribute that nobody set.</li><li><code>Box()</code> → <code>TypeError</code>: <code>name</code> is missing; <code>self</code> comes by itself.</li><li><code>isinstance(a, Box), a is b</code> → <code>(True, False)</code>: Same class, two objects.</li></ol>",
+      "solutionExplanationHtmlVi": "<ol><li><code>b.items</code> → <code>['x']</code>: List thuộc về lớp nên cả hai cùng thấy.</li><li><code>b.size, Box.size</code> → <code>(10, 10)</code>: <code>a.size = 99</code> tạo một cái tên riêng, chỉ có ở <code>a</code>.</li><li><code>a.label</code> → <code>'TEA'</code>: Đọc property thì không có ngoặc.</li><li><code>a.label()</code> → <code>TypeError</code>: Nó đã là chuỗi rồi, mà chuỗi thì không gọi được.</li><li><code>a.colour</code> → <code>AttributeError</code>: Thuộc tính chưa ai gán.</li><li><code>Box()</code> → <code>TypeError</code>: Thiếu <code>name</code>; còn <code>self</code> thì tự có.</li><li><code>isinstance(a, Box), a is b</code> → <code>(True, False)</code>: Cùng một lớp, hai đối tượng.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<pre><code class=\"language-python\">class Box:\n    size = 10\n    items = []\n\n    def __init__(self, name):\n        self.name = name\n\n    @property\n    def label(self):\n        return self.name.upper()\n\n\na, b = Box(\"tea\"), Box(\"ink\")\na.items.append(\"x\")\na.size = 99</code></pre>",
+            "cot": [
+              {
+                "ma": "g",
+                "ten": ">>>"
+              },
+              {
+                "ma": "r",
+                "ten": "Python",
+                "phanBietHoa": true
+              }
+            ],
+            "hang": [
+              {
+                "ma": "d1",
+                "o": {
+                  "g": "b.items"
+                }
+              },
+              {
+                "ma": "d2",
+                "o": {
+                  "g": "b.size, Box.size"
+                }
+              },
+              {
+                "ma": "d3",
+                "o": {
+                  "g": "a.label"
+                }
+              },
+              {
+                "ma": "d4",
+                "o": {
+                  "g": "a.label()"
+                }
+              },
+              {
+                "ma": "d5",
+                "o": {
+                  "g": "a.colour"
+                }
+              },
+              {
+                "ma": "d6",
+                "o": {
+                  "g": "Box()"
+                }
+              },
+              {
+                "ma": "d7",
+                "o": {
+                  "g": "isinstance(a, Box), a is b"
+                }
+              }
+            ],
+            "dapAn": {
+              "d1.r": [
+                "['x']",
+                "[\"x\"]"
+              ],
+              "d2.r": [
+                "(10, 10)",
+                "(10,10)"
+              ],
+              "d3.r": [
+                "'TEA'",
+                "\"TEA\""
+              ],
+              "d4.r": [
+                "TypeError"
+              ],
+              "d5.r": [
+                "AttributeError"
+              ],
+              "d6.r": [
+                "TypeError"
+              ],
+              "d7.r": [
+                "(True, False)",
+                "(True,False)"
+              ]
+            },
+            "giaiThich": "<div><ol><li><code>b.items</code> → <code>['x']</code>: The list belongs to the class, so both see it.</li><li><code>b.size, Box.size</code> → <code>(10, 10)</code>: <code>a.size = 99</code> made a name of its own in <code>a</code> only.</li><li><code>a.label</code> → <code>'TEA'</code>: A property is read without parentheses.</li><li><code>a.label()</code> → <code>TypeError</code>: It is a text already, and a text cannot be called.</li><li><code>a.colour</code> → <code>AttributeError</code>: An attribute that nobody set.</li><li><code>Box()</code> → <code>TypeError</code>: <code>name</code> is missing; <code>self</code> comes by itself.</li><li><code>isinstance(a, Box), a is b</code> → <code>(True, False)</code>: Same class, two objects.</li></ol><p><i>VI</i></p><ol><li><code>b.items</code> → <code>['x']</code>: List thuộc về lớp nên cả hai cùng thấy.</li><li><code>b.size, Box.size</code> → <code>(10, 10)</code>: <code>a.size = 99</code> tạo một cái tên riêng, chỉ có ở <code>a</code>.</li><li><code>a.label</code> → <code>'TEA'</code>: Đọc property thì không có ngoặc.</li><li><code>a.label()</code> → <code>TypeError</code>: Nó đã là chuỗi rồi, mà chuỗi thì không gọi được.</li><li><code>a.colour</code> → <code>AttributeError</code>: Thuộc tính chưa ai gán.</li><li><code>Box()</code> → <code>TypeError</code>: Thiếu <code>name</code>; còn <code>self</code> thì tự có.</li><li><code>isinstance(a, Box), a is b</code> → <code>(True, False)</code>: Cùng một lớp, hai đối tượng.</li></ol></div>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Expecting a separate list in every object.|||Tưởng mỗi đối tượng có list riêng."
+        },
+        {
+          "loi": "Writing <code>NameError</code> for a missing attribute.|||Viết <code>NameError</code> cho thuộc tính bị thiếu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A shelf that cannot lie",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "class",
+        "property",
+        "invariant"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The stock of a shop must never become negative, whatever the rest of the program does. Put the rule into the class.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>Shelf(name, capacity)</code> starts empty. <code>count</code> tells how many pieces are there.</li>\n  <li><code>put(n)</code> and <code>take(n)</code> change the count. <code>n</code> must be greater than 0, there is never more than <code>capacity</code>, never less than 0; otherwise a <code>ValueError</code>, and nothing changes.</li>\n  <li><code>free</code> is a property: the number of places left. It cannot be assigned.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tồn kho của cửa hàng không bao giờ được âm, bất kể phần khác của chương trình làm gì. Hãy đặt luật vào trong class.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>Shelf(name, capacity)</code> bắt đầu bằng kệ trống. <code>count</code> cho biết có bao nhiêu món.</li>\n  <li><code>put(n)</code> và <code>take(n)</code> thay đổi số món. <code>n</code> phải lớn hơn 0, không bao giờ quá <code>capacity</code>, không bao giờ dưới 0; nếu vi phạm thì <code>ValueError</code> và không có gì thay đổi.</li>\n  <li><code>free</code> là property: số chỗ còn trống. Không gán được.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "s = Shelf(\"tea\", 10)\ns.put(6)\ns.take(2)\n(s.count, s.free)",
+          "output": "(4, 6)"
+        },
+        {
+          "input": "s = Shelf(\"tea\", 10)\ns.put(4)\ns.take(5)",
+          "output": "ValueError"
+        },
+        {
+          "input": "s = Shelf(\"tea\", 10)\ns.put(4)\nfor action, n in ((s.take, 5), (s.put, 7), (s.put, 0), (s.take, -1), (s.put, -3)):\n    try:\n        action(n)\n    except ValueError:\n        pass\n    else:\n        s.count = -100\ns.count",
+          "output": "4"
+        }
+      ],
+      "hintsJson": [
+        "Check first, change afterwards: then a refused call leaves no trace.|||Kiểm trước, sửa sau: khi đó lời gọi bị từ chối không để lại dấu vết.",
+        "<code>free</code> needs no variable: it is capacity minus count.|||<code>free</code> không cần biến riêng: nó là sức chứa trừ số món."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "class Shelf:\n    def __init__(self, name, capacity):\n        self.name = name\n\n    def put(self, n):\n        pass\n\n    def take(self, n):\n        pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "class Shelf:\n    def __init__(self, name, capacity):\n        self.name = name\n        self.capacity = capacity\n        self.count = 0\n\n    @property\n    def free(self):\n        return self.capacity - self.count      # calculated, so it is always right\n\n    def put(self, n):\n        if n <= 0:\n            raise ValueError(f\"n must be positive, got {n}\")\n        if n > self.free:\n            raise ValueError(f\"{self.name}: only {self.free} places left\")\n        self.count += n\n\n    def take(self, n):\n        if n <= 0:\n            raise ValueError(f\"n must be positive, got {n}\")\n        if n > self.count:\n            raise ValueError(f\"{self.name}: only {self.count} pieces\")\n        self.count -= n\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Every method leaves the object in a valid state or does nothing. The rest of the program can rely on that and needs no checks of its own.</p>",
+      "solutionExplanationHtmlVi": "<p>Phương thức nào cũng để đối tượng ở trạng thái hợp lệ, hoặc không làm gì. Phần còn lại của chương trình dựa được vào đó mà không cần tự kiểm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "(s.count, s.free)",
+            "goi": "(s.count, s.free)",
+            "truoc": "s = Shelf(\"tea\", 10)\ns.put(6)\ns.take(2)",
+            "mongDoi": "(4, 6)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "more than there is",
+              "vi": "lấy nhiều hơn số có"
+            },
+            "goi": "s.take(5)",
+            "truoc": "s = Shelf(\"tea\", 10)\ns.put(4)",
+            "nem": "ValueError"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a refused call changes nothing",
+              "vi": "lời gọi bị từ chối không thay đổi gì"
+            },
+            "goi": "s.count",
+            "truoc": "s = Shelf(\"tea\", 10)\ns.put(4)\nfor action, n in ((s.take, 5), (s.put, 7), (s.put, 0), (s.take, -1), (s.put, -3)):\n    try:\n        action(n)\n    except ValueError:\n        pass\n    else:\n        s.count = -100",
+            "mongDoi": "4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "exactly full and exactly empty",
+              "vi": "vừa đủ đầy và vừa đủ hết"
+            },
+            "goi": "(s.free, s.count)",
+            "truoc": "s = Shelf(\"x\", 3)\ns.put(3)\ns.take(3)",
+            "an": true,
+            "mongDoi": "(3, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two shelves",
+              "vi": "hai kệ"
+            },
+            "goi": "(a.count, b.count)",
+            "truoc": "a, b = Shelf(\"a\", 5), Shelf(\"b\", 5)\na.put(2)",
+            "an": true,
+            "mongDoi": "(2, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "free cannot be assigned",
+              "vi": "không gán được free"
+            },
+            "goi": "setattr(s, \"free\", 9)",
+            "truoc": "s = Shelf(\"x\", 3)",
+            "nem": "AttributeError",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Changing the count and testing afterwards.|||Sửa số món rồi mới kiểm."
+        },
+        {
+          "loi": "Storing <code>free</code> as a second number that somebody forgets to update.|||Lưu <code>free</code> thành con số thứ hai rồi có người quên cập nhật."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Working time: three ways to create one object",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "classmethod",
+        "property",
+        "validation"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Time sheets write durations as <code>1h30</code>, <code>45m</code> or as a number of minutes. Inside the program there should be one kind of object.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>Duration(minutes)</code> stores the minutes; negative values are refused with a <code>ValueError</code>.</li>\n  <li>The class method <code>Duration.from_text(text)</code> understands <code>1h30</code>, <code>2h</code>, <code>45m</code> and <code>90</code>, with spaces at the ends and in upper or lower case. Everything else is a <code>ValueError</code>.</li>\n  <li>The property <code>text</code> writes it in one form: <code>1h30</code>, <code>2h00</code>, <code>0h45</code>.</li>\n  <li><code>plus(other)</code> returns a new <code>Duration</code>; both old ones stay as they are.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bảng chấm công ghi thời lượng kiểu <code>1h30</code>, <code>45m</code> hoặc chỉ là số phút. Bên trong chương trình chỉ nên có một loại đối tượng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>Duration(minutes)</code> lưu số phút; giá trị âm bị từ chối bằng <code>ValueError</code>.</li>\n  <li>Phương thức lớp <code>Duration.from_text(text)</code> hiểu <code>1h30</code>, <code>2h</code>, <code>45m</code> và <code>90</code>, có thể có dấu cách ở hai đầu, viết hoa hay thường. Còn lại là <code>ValueError</code>.</li>\n  <li>Property <code>text</code> viết ra theo một dạng: <code>1h30</code>, <code>2h00</code>, <code>0h45</code>.</li>\n  <li><code>plus(other)</code> trả về một <code>Duration</code> mới; hai cái cũ giữ nguyên.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "[Duration.from_text(t).minutes for t in (\"1h30\", \"2h\", \"45m\", \"90\")]",
+          "output": "[90, 120, 45, 90]"
+        },
+        {
+          "input": "[Duration(m).text for m in (90, 120, 45, 5)]",
+          "output": "['1h30', '2h00', '0h45', '0h05']"
+        },
+        {
+          "input": "a, b = Duration(50), Duration.from_text(\"0h20\")\nc = a.plus(b)\n(c.minutes, a.minutes, b.minutes)",
+          "output": "(70, 50, 20)"
+        }
+      ],
+      "hintsJson": [
+        "A class method gets the class as <code>cls</code>; <code>cls(90)</code> creates the object.|||Phương thức lớp nhận chính lớp qua <code>cls</code>; <code>cls(90)</code> tạo ra đối tượng.",
+        "Split at the <code>h</code> first, then check both parts with <code>isdecimal</code>.|||Tách ở chữ <code>h</code> trước, rồi kiểm cả hai phần bằng <code>isdecimal</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "class Duration:\n    def __init__(self, minutes):\n        self.minutes = minutes\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "class Duration:\n    def __init__(self, minutes):\n        if minutes < 0:\n            raise ValueError(f\"negative duration: {minutes}\")\n        self.minutes = minutes\n\n    @classmethod\n    def from_text(cls, text):\n        plain = text.strip().lower()\n        if \"h\" in plain:\n            hours, rest = plain.split(\"h\", 1)\n        else:\n            hours, rest = \"0\", plain.removesuffix(\"m\")\n        rest = rest or \"0\" if \"h\" in plain else rest      # \"2h\" has no minutes\n        if not (hours.isdecimal() and rest.isdecimal()):\n            raise ValueError(f\"not a duration: {text!r}\")\n        return cls(int(hours) * 60 + int(rest))\n\n    @property\n    def text(self):\n        return f\"{self.minutes // 60}h{self.minutes % 60:02}\"\n\n    def plus(self, other):\n        return Duration(self.minutes + other.minutes)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><code>__init__</code> takes the one clean form, <code>from_text</code> translates. When a fourth notation arrives, you add a class method and the rest of the program does not notice.</p>",
+      "solutionExplanationHtmlVi": "<p><code>__init__</code> chỉ nhận một dạng sạch, còn <code>from_text</code> lo phiên dịch. Có kiểu ghi thứ tư thì thêm một phương thức lớp, phần còn lại không hề hay biết.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "[Duration.from_text(t).minutes for t in (\"1h30\", \"2h\", \"45m\", \"90\")]",
+            "goi": "[Duration.from_text(t).minutes for t in (\"1h30\", \"2h\", \"45m\", \"90\")]",
+            "mongDoi": "[90, 120, 45, 90]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": "[Duration(m).text for m in (90, 120, 45, 5)]",
+            "goi": "[Duration(m).text for m in (90, 120, 45, 5)]",
+            "mongDoi": "['1h30', '2h00', '0h45', '0h05']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "plus makes a new one",
+              "vi": "plus tạo cái mới"
+            },
+            "goi": "(c.minutes, a.minutes, b.minutes)",
+            "truoc": "a, b = Duration(50), Duration.from_text(\"0h20\")\nc = a.plus(b)",
+            "mongDoi": "(70, 50, 20)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nonsense",
+              "vi": "chữ vô nghĩa"
+            },
+            "goi": "Duration.from_text(\"abc\")",
+            "nem": "ValueError"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "spaces and capital letters",
+              "vi": "dấu cách và chữ hoa"
+            },
+            "goi": "[Duration.from_text(t).minutes for t in (\" 1H05 \", \"45M\", \"0\", \"10h00\")]",
+            "an": true,
+            "mongDoi": "[65, 45, 0, 600]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "texts that must be refused",
+              "vi": "những chuỗi phải từ chối"
+            },
+            "goi": "bad",
+            "truoc": "bad = []\nfor t in (\"\", \"h\", \"m\", \"1h30m\", \"-5\", \"1:30\", \"1h-5\", \"h30\"):\n    try:\n        bad.append(Duration.from_text(t).minutes)\n    except ValueError:\n        bad.append(\"refused\")",
+            "an": true,
+            "mongDoi": "['refused', 'refused', 'refused', 'refused', 'refused', 'refused', 'refused', 'refused']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a negative number",
+              "vi": "số âm"
+            },
+            "goi": "Duration(-1)",
+            "nem": "ValueError",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Calling <code>int</code> without a check: <code>int(\"-5\")</code> and <code>int(\" 5\")</code> work and let wrong texts through.|||Gọi <code>int</code> mà không kiểm: <code>int(\"-5\")</code> và <code>int(\" 5\")</code> đều chạy, để lọt chuỗi sai."
+        },
+        {
+          "loi": "Changing <code>self.minutes</code> in <code>plus</code>.|||Sửa <code>self.minutes</code> trong <code>plus</code>."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

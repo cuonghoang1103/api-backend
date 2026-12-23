@@ -269,14 +269,15 @@ with open(os.path.join(RA, 'cotrang-postgres.sql'), 'w', encoding='utf-8') as f:
         f.write('\\.\n')
 
 # ── sổ COD của kế toán (Excel) ─────────────────────────────────────────────────
-tuan = [c for c, t in that.items() if t['kq'] == 'giao' and t['xong'] and t['cod'] and datetime(2026, 11, 16) <= t['xong'] < datetime(2026, 11, 22)]
-tuan = R.sample(tuan, 180); hang = []
+tuan = [c for c, t in that.items() if t['kho'] == 'Nam' and t['kq'] == 'giao' and t['xong'] and t['cod'] and datetime(2026, 11, 16) <= t['xong'] < datetime(2026, 11, 22)]
+R = random.Random(47); la = [c for c, t in that.items() if t['kho'] == 'Nam' and not t['xong'] and t['cod'] and t['kq'] != 'huy' and t['tao'] > datetime(2026, 11, 14)]
+tuan = R.sample(tuan, len(tuan) - 5) + R.sample(la, 2); hang = []        # chị quên 5 đơn, và ghi thừa 2 đơn hệ thống chưa báo đã giao
 for c in tuan:
     t = that[c]; tien = t['cod']; so = R.random(); ma_ghi = c
     if so < .05: tien -= R.choice([5000, 10000, 20000])            # trừ phí, không ghi chú
-    elif so < .08: tien = int(str(tien)[::-1].lstrip('0')[::-1] or 0)     # gõ thiếu số 0
+    elif so < .07: tien //= 10                                      # gõ thiếu một số 0
     if R.random() < .06: ma_ghi = R.choice([c + ' ', c.lower(), c.replace('CT', 'CT ')])
-    hang.append([t['xong'].strftime(R.choice(['%d/%m', '%d/%m/%Y'])), ma_ghi, t['kh'][1], tien, R.choice([''] * 9 + ['ck', 'nợ', 'chị Tâm duyệt'])])
+    hang.append([(t['xong'] or datetime(2026, 11, 20)).strftime(R.choice(['%d/%m', '%d/%m/%Y'])), ma_ghi, t['kh'][1], tien, R.choice([''] * 9 + ['ck', 'nợ', 'chị Tâm duyệt'])])
 hang += [list(x) for x in R.sample(hang, 4)]; R.shuffle(hang)       # 4 dòng nhập hai lần
 
 
@@ -286,7 +287,7 @@ def o(r, i, v):
     return f'<c r="{ref}" t="inlineStr"><is><t xml:space="preserve">{escape(str(v))}</t></is></c>' if v != '' else ''
 
 
-dong = [['CHUYỂN PHÁT CÒ TRẮNG'], ['SỔ THU HỘ TUẦN 16–21/11 (kế toán Tâm)'], [], ['Ngày', 'Mã đơn', 'Cửa hàng', 'Tiền thu', 'Ghi chú']]
+dong = [['CHUYỂN PHÁT CÒ TRẮNG'], ['SỔ THU HỘ KHO NAM, TUẦN 16–21/11 (kế toán Tâm)'], [], ['Ngày', 'Mã đơn', 'Cửa hàng', 'Tiền thu', 'Ghi chú']]
 for i in range(0, len(hang), 46): dong += hang[i:i + 46] + [['', '', 'Cộng trang', sum(h[3] for h in hang[i:i + 46]), '']]
 dong.append(['', '', 'TỔNG', sum(h[3] for h in hang), ''])
 xml = ''.join(f'<row r="{r}">{"".join(o(r, i, v) for i, v in enumerate(d))}</row>' for r, d in enumerate(dong, 1))

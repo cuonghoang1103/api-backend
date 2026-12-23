@@ -59,6 +59,7 @@
   --ol-hl: rgba(255, 213, 79, 0.16);
 }
 .root * { box-sizing: border-box; }
+.root:focus { outline: none; } /* khung chỉ nhận tiêu điểm bằng mã, để phím ← → Space dùng được */
 
 .head { display: flex; align-items: center; gap: 10px 12px; margin-bottom: 10px; }
 .headIcon { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;

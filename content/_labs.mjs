@@ -10,7 +10,7 @@
  * Trang học (LearnPageClient — Academy dùng chung trang này) thấy khối thì gắn component React tương ứng
  * (frontend/src/components/labs/). Trình xem không chạy JS (app cũ, RSS…) vẫn có chú thích + link mở trang phòng lab.
  *
- * ⚠️ Danh sách dưới đây PHẢI khớp frontend/src/components/{os-lab,cpu-lab,net-lab}/registry.ts — kiểm bằng
+ * ⚠️ Danh sách dưới đây PHẢI khớp frontend/src/components/{os-lab,cpu-lab,net-lab,dev-lab}/registry.ts — kiểm bằng
  *    npx tsx --test frontend/src/components/labs/registry.test.ts
  * Danh sách os-lab lấy THẲNG từ _lab.mjs của khoá OS (một nguồn, không chép).
  *
@@ -62,7 +62,7 @@ export const NET_SIMS = {
   wifi: ['register', 'private', 'clone'],
   block: ['web', 'hotspot', 'game'],
   tunnel: ['port', 'forward', 'socks'],
-  vpn: ['route', 'kill', 'school'],
+  vpn: ['route', 'school', 'kill'],
 };
 export const NET_TOURS = {
   encap: ['encap-layers', 'encap-hop', 'encap-mtu', 'encap-start'],
@@ -82,13 +82,23 @@ export const NET_TOURS = {
   wifi: ['wifi-register', 'wifi-private', 'wifi-clone', 'wifi-start'],
   block: ['block-web', 'block-hotspot', 'block-game', 'block-start'],
   tunnel: ['tunnel-port', 'tunnel-forward', 'tunnel-socks', 'tunnel-start'],
-  vpn: ['vpn-route', 'vpn-kill', 'vpn-school', 'vpn-start'],
+  vpn: ['vpn-route', 'vpn-school', 'vpn-kill', 'vpn-start'],
 };
+
+/** Phòng lab lập trình — JavaScript, SQL, Docker… (23/12/2026). PHẢI khớp frontend/src/components/dev-lab/registry.ts. */
+export const DEV_SIMS = {
+  js: ['callstack', 'loop', 'chain', 'async'],
+  join: ['inner', 'left', 'fanout', 'group'],
+  scan: ['seq', 'limit', 'index', 'wide'],
+  container: ['lifecycle', 'exit', 'stop', 'volume'],
+};
+export const DEV_TOURS = Object.fromEntries(Object.keys(DEV_SIMS).map((k) => [k, [`${k}-start`]]));
 
 export const LAB_NS = {
   'os-lab': { sims: OS_SIMS, tours: OS_TOURS, gallery: '/os-lab', vi: 'Phòng lab hệ điều hành', en: 'OS lab' },
   'cpu-lab': { sims: CPU_SIMS, tours: CPU_TOURS, gallery: '/cpu-lab', vi: 'Phòng lab máy tính', en: 'Computer lab' },
   'net-lab': { sims: NET_SIMS, tours: NET_TOURS, gallery: '/net-lab', vi: 'Phòng lab mạng', en: 'Network lab' },
+  'dev-lab': { sims: DEV_SIMS, tours: DEV_TOURS, gallery: '/dev-lab', vi: 'Mô phỏng', en: 'Simulation', dau: '' },
 };
 
 /** @param {{ tour?: string }} [opts] */
@@ -103,7 +113,7 @@ export function labEmbed(ns, sim, preset, lang, caption, opts = {}) {
   if (tour !== undefined && !(N.tours[sim] ?? []).includes(tour)) throw new Error(`${ns}: ${sim} không có tour "${tour}"`);
   const vi = lang === 'vi';
   const href = `${N.gallery}?sim=${sim}&amp;preset=${preset}&amp;lang=${lang}${tour ? `&amp;tour=${tour}` : ''}`;
-  return `<div class="${ns} ${ns}-sim-${sim} ${ns}-p-${preset}${tour ? ` ${ns}-t-${tour}` : ''}"><p class="${ns}-cap">🧪 <strong>${vi ? N.vi : N.en}:</strong> ${caption} ` +
+  return `<div class="${ns} ${ns}-sim-${sim} ${ns}-p-${preset}${tour ? ` ${ns}-t-${tour}` : ''}"><p class="${ns}-cap">${N.dau ?? '🧪 '}<strong>${vi ? N.vi : N.en}:</strong> ${caption} ` +
     `<a href="${href}" target="_blank" rel="noopener">${vi ? 'Mở toàn màn hình →' : 'Open full screen →'}</a></p></div>`;
 }
 

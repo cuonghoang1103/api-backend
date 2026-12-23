@@ -1,26 +1,32 @@
 {
   "tool-0-1": {
     "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/00-bo-cong-cu/00-01-cong-cu-hay-terminal-2dc3ecac.mp4",
-    "giay": 651
+    "giay": 651,
+    "day": []
   },
   "tool-1-1": {
     "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/00-bo-cong-cu/01-01-co-so-du-lieu-quan-he-1bccd4fe.mp4",
-    "giay": 833
+    "giay": 833,
+    "day": ["postgresql", "dbeaver"]
   },
   "tool-2-1": {
     "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/00-bo-cong-cu/02-01-mongodb-compass-42f18652.mp4",
-    "giay": 657
+    "giay": 657,
+    "day": ["mongodb", "compass"]
   },
   "tool-5-1": {
     "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/00-bo-cong-cu/05-01-vs-code-node-0ecce1ab.mp4",
-    "giay": 689
+    "giay": 689,
+    "day": ["vscode", "nodejs"]
   },
   "tool-6-1": {
     "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/00-bo-cong-cu/06-01-intellij-jdk-84ff08d0.mp4",
-    "giay": 650
+    "giay": 650,
+    "day": ["jdk", "intellij"]
   },
   "tool-7-1": {
     "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/00-bo-cong-cu/07-01-docker-desktop-eafb49ea.mp4",
-    "giay": 670
+    "giay": 670,
+    "day": ["docker-desktop"]
   }
 }

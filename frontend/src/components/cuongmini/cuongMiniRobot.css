@@ -185,19 +185,21 @@ html[data-mua='dong'] :is(.cmr-noel, .cmr [data-lop='cmr-noel']), .cmr[data-mu] 
   .cmr-lap-lanh, .cmr-khoi, .cmr-bong, .cmr-hu, .cmr-not, .cmr-bb, .cmr-chop-may { display: none; }
 }
 
+.ai-robot-fab .cmr-fab { --cmr-nut: 1.22; }
+
 /* ══ Vệt mở lại ở mép phải, sau khi người dùng ẩn robot ══ */
 .cm-vet { position: fixed; z-index: 90; right: 0; bottom: 96px; width: 44px; height: 64px; padding: 0; border: 0; background: none; cursor: pointer; }
 .cm-vet::after { content: ''; position: absolute; right: 0; top: 10px; width: 6px; height: 44px; border-radius: 6px 0 0 6px; background: #7c8cf6; opacity: .7; transition: transform .18s ease, opacity .18s ease; transform-origin: 100% 50%; }
 .cm-vet:hover::after, .cm-vet:focus-visible::after { opacity: 1; transform: scaleX(2); } .cm-vet:focus-visible { outline: 2px solid #7c8cf6; outline-offset: -2px; }
 
 /* ══ Chỗ đứng ở trang chủ (ChoTrangChu), trong cột chữ của phần đầu ══ */
-.cm-cho { position: absolute; z-index: 1; right: 0; bottom: -10px; width: 92px; height: 92px; }
-.cm-cho-nut { --cmr-nut: 1.28; position: relative; display: flex; align-items: center; justify-content: center; width: 92px; height: 92px; cursor: pointer; border-radius: 26px; }
+.cm-cho { position: absolute; z-index: 3; right: 0; bottom: -10px; width: 92px; height: 92px; }
+.cm-cho-nut { --cmr-nut: 1.6; position: relative; display: flex; align-items: center; justify-content: center; width: 92px; height: 92px; cursor: pointer; border-radius: 26px; }
 .cm-cho-nut:focus-visible { outline: 2px solid #8b5cf6; outline-offset: 2px; }
 .cm-cho-chao { position: absolute; z-index: 2; right: 4px; top: calc(100% + 8px); padding: 8px 13px; border-radius: 12px; background: var(--bg-card, #fff); border: 1px solid var(--border-color); color: var(--text-primary); font-size: 13.5px; line-height: 1.4; white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 0, 0, .16); opacity: 0; transform: translateY(-4px); transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
 .cm-cho-chao:not([data-hien]) { visibility: hidden; } .cm-cho-chao[data-hien] { opacity: 1; transform: none; }
 .cm-cho-chao::before { content: ''; position: absolute; right: 36px; top: -6px; width: 10px; height: 10px; transform: rotate(45deg); background: inherit; border: inherit; border-width: 1px 0 0 1px; border-style: solid; border-color: var(--border-color); }
 @media (max-width: 639px) {
-  .cm-cho { right: -4px; bottom: -44px; width: 76px; height: 72px; } .cm-cho-nut { --cmr-nut: 1; width: 76px; height: 72px; } .cm-cho .cmr { zoom: .8; }
+  .cm-cho { right: -4px; bottom: -44px; width: 76px; height: 72px; } .cm-cho-nut { --cmr-nut: 1.28; width: 76px; height: 72px; } .cm-cho .cmr { zoom: .8; }
   .cm-cho-chao { right: 76px; top: auto; bottom: 4px; font-size: 13px; padding: 7px 11px; } .cm-cho-chao::before { right: -6px; top: 11px; border-width: 1px 1px 0 0; }
 }

@@ -14,6 +14,7 @@ import { usePreferencesStore } from '@/store/preferencesStore';
 import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
 import type { Le, Mua } from '@/lib/chuDeMua/logic';
 import { CAU_CHUC } from '@/lib/chuDeMua/leHoi';
+import { nhayDeu } from '@/lib/chuDeMua/nhayDeu';
 import { useMucHieuUng } from '@/lib/chuDeMua/useChuDeMua';
 import { KHOA_BAC, bacBanDau, type Bac } from '@/lib/chuDeMua/mucHieuUng';
 import { batAmMua, type AmMua } from './amMua';
@@ -60,8 +61,10 @@ function DayTreo({ loai, toi, yen }: { loai: Day; toi: boolean; yen: boolean }) 
       const O = a.rong / 12, x0 = (b.width - a.rong) / 2, n = Math.floor((e.clientX - b.left - x0) / O), i = ((n % 12) + 12) % 12, k = a.sang.findIndex((_, q) => (loai === 'den' ? i % 3 === q : (i % 6) === q * 2)); if (k < 0) { c.removeAttribute('data-bat'); return; } c.style.cssText = `left:${x0 + n * O}px;width:${O}px;height:${a.cao}px;background-image:url(${a.sang[k]});background-size:${a.rong}px ${a.cao}px;background-position:${-i * O}px 0`; c.setAttribute('data-bat', ''); };
     window.addEventListener('pointermove', f, { passive: true }); return () => window.removeEventListener('pointermove', f);
   }, [a, loai, thanh, yen]);
-  if (!thanh?.isConnected) return null;
-  return createPortal(<span className={s.dayDen} data-yen={yen || undefined} aria-hidden="true">{[a.nen, ...a.sang].map((u, k) => <i key={k} className={s.den} data-sang={k || undefined} style={{ height: a.cao, backgroundImage: `url(${u})`, backgroundSize: `${a.rong}px ${a.cao}px` }} />)}<i ref={cham} className={s.cham} /></span>, thanh);
+  const goc = useRef<HTMLSpanElement>(null), coThanh = !!thanh?.isConnected;
+  useEffect(() => (coThanh && !yen && a.sang.length && goc.current ? nhayDeu([...goc.current.querySelectorAll<HTMLElement>('[data-sang]')]) : undefined), [coThanh, thanh, yen, a]);
+  if (!thanh || !coThanh) return null;
+  return createPortal(<span ref={goc} className={s.dayDen} data-yen={yen || undefined} aria-hidden="true">{[a.nen, ...a.sang].map((u, k) => <i key={k} className={s.den} data-sang={k || undefined} style={{ height: a.cao, backgroundImage: `url(${u})`, backgroundSize: `${a.rong}px ${a.cao}px` }} />)}<i ref={cham} className={s.cham} /></span>, thanh);
 }
 function CanvasMua(o: { mua: Mua; toi: boolean; phaoHoa: boolean; it: boolean }) {
   const cv = useRef<HTMLCanvasElement>(null), { mua, toi, phaoHoa, it } = o;

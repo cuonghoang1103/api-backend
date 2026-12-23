@@ -1,27 +1,54 @@
 {
   "khoa": "rag-vector-search",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "rag-0-9-bat-dau-khi-khong-co",
-  "caiDat": "rag-3-1-cai-dat-pgvector",
+  "caiDat": "rag-0-3-phong-thi-nghiem",
   "congCu": [
     {
-      "id": "nodejs",
+      "id": "uv",
       "muc": "ngay",
-      "soBai": 1,
+      "soBai": 40,
+      "ghiChu": {
+        "vi": "Cả khoá chạy bằng uv run. uv tự tải đúng bản Python và thư viện cho phòng thí nghiệm ở bài 0.3.",
+        "en": "The whole course runs with uv run. uv downloads the right Python and the libraries for the lab in lesson 0.3."
+      }
+    },
+    {
+      "id": "python",
+      "muc": "ngay",
+      "soBai": 40,
+      "sanCo": true,
+      "ghiChu": {
+        "vi": "uv tải giúp, không phải cài riêng.",
+        "en": "uv downloads it for you, nothing to install separately."
+      }
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 0,
+      "tuyChon": true,
       "phu": true
     },
     {
       "id": "docker-desktop",
-      "muc": "ngay",
-      "soBai": 43
+      "muc": "toi",
+      "bai": "rag-3-1-cai-dat-pgvector",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Tới Chương 3 mới cần: chạy PostgreSQL có sẵn pgvector bằng một lệnh.",
+        "en": "Needed from Chapter 3: runs PostgreSQL with pgvector in one command."
+      }
     },
     {
       "id": "postgresql",
-      "muc": "ngay",
-      "soBai": 4
+      "muc": "toi",
+      "bai": "rag-3-1-cai-dat-pgvector",
+      "soBai": 10
     }
   ],
   "nhomVideo": [
+    "tool-14-1",
     "tool-7-1",
     "tool-1-1"
   ],

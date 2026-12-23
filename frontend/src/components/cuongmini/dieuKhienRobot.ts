@@ -27,7 +27,9 @@ export const trangEm = (duong: string) => duong.startsWith('/exam') || khopTienT
 
 /** Trò diễn bằng cảnh riêng trên nút trợ lý (chuDeMua/v2/TroTrenNut): nạp muộn, có thì xen vào lịch chung nên không bao giờ hai trò cùng lúc. */
 export interface TroNgoai { ds: readonly string[]; /** bắt đầu diễn, trả về độ dài (ms) */ choi: (t: string) => number; thoi: () => void }
-let troNgoai: TroNgoai | null = null; let troTruoc = '';
+let troNgoai: TroNgoai | null = null; let luot = 0;
+/** Xen kẽ: một trò có cảnh, một việc nhỏ; các trò có cảnh đi lần lượt để trong một phút đầu ai cũng thấy đủ loại. */
+export const troKeTiep = (lan: number, ds: readonly string[]): string | null => (ds.length && lan % 2 === 0 ? ds[(lan / 2) % ds.length] : null);
 export const datTroNgoai = (x: TroNgoai | null) => { troNgoai = x; };
 /** Mắt lệch theo con trỏ, phần trăm bề ngang/cao của robot. Xa quá 520px thì nhìn thẳng. */
 export function huongNhin(dx: number, dy: number): [number, number] {
@@ -81,7 +83,8 @@ export function useRobot({ bat, choi, chopMat, ranh }: { bat: boolean; choi: boo
     const lap = () => { a = window.setTimeout(() => {
       if (dangDien || dangCuon()) { a = window.setTimeout(lap, 1500); return; }
       const em = trangEm(window.location.pathname); const ngoai = !em && !nhac && ref.current?.closest('.cmr-fab') ? troNgoai : null;
-      if (ngoai && Math.random() < 0.5) { const ds = ngoai.ds.filter((x) => x !== troTruoc); troTruoc = ds[Math.floor(Math.random() * ds.length)]; dau.current = false; dangDien = toi; b = window.setTimeout(() => { dangDien = null; lap(); }, ngoai.choi(troTruoc)); return; }
+      const tro = ngoai ? troKeTiep(luot, ngoai.ds) : null; luot += 1;
+      if (ngoai && tro) { dau.current = false; dangDien = toi; b = window.setTimeout(() => { dangDien = null; lap(); }, ngoai.choi(tro)); return; }
       const v = chonViec(truoc.current, { dong: document.documentElement.dataset.mua === 'dong', khuya: laKhuya(), nhac, em }); truoc.current = v; dau.current = false; dangDien = toi; datViec(v);
       b = window.setTimeout(() => { datViec(null); dangDien = null; lap(); }, DAI[v]);
     }, nghiGiua(dau.current, Math.random(), trangEm(window.location.pathname))); }; lap();

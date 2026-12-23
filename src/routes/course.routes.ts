@@ -30,7 +30,7 @@ import { damBaoMfaAdmin } from '../services/mfa/adminMfa.js';
 import { kyHopLe, nhomSapRaMat, xepChuongTrinh } from '../config/chuongTrinhKhoaHoc.js';
 import { SAP_RA_MAT, chanSapRaMat, laSapRaMat } from '../services/khoaSapRaMat.js';
 import {
-  RIENG_ADMIN, assertCanAccessCourseContent, chanBaiKhongQuyen, chanTaiLieu, coQuyenHocKhoa, laAdminNguoiDung, laRiengAdmin, loiBaiKhoa, quyenXemBai,
+  GHI_DANH_CON_HIEU_LUC, ghiDanhConHieuLuc, RIENG_ADMIN, assertCanAccessCourseContent, chanBaiKhongQuyen, chanTaiLieu, coQuyenHocKhoa, laAdminNguoiDung, laRiengAdmin, loiBaiKhoa, quyenXemBai,
 } from '../services/course/quyenNoiDung.js';
 import { baiHocThuCuaKhoa } from '../services/course/hocThu.js';
 import { toMauBai } from '../services/course/toMau/index.js';
@@ -38,7 +38,7 @@ import { dongBoTheoBai } from '../services/course/xemTruoc/index.js';
 import { cauHinhQuyen, hieuLuc, hieuLucKhoa, quyenHocCongKhai, truongQuyen, type CauHinhQuyen } from '../services/course/cheDoQuyen.js';
 import { isProEffective } from '../services/pro.service.js';
 import { demBaiDaSoan, laDangSoan, tinhBaoGom } from '../services/khoaDaSoan.js';
-import { BAI_TINH_TIEN_DO, laBaiKhongTinh } from '../services/course/baiKhongTinh.js';
+import { baiTinhCuaKhoa, BAI_TINH_TIEN_DO, laBaiKhongTinh } from '../services/course/baiKhongTinh.js';
 import { chiThamKhao, chotThoiLuong, coVideo, giayTiengAnh, giayTin, tongThoiLuong, tongThoiLuongTheoKhoa, type BaiVideo, type TongThoiLuong } from '../services/course/thoiLuongVideo.js';
 import { tinHieuKhachDong } from '../utils/khachDong.js';
 import { laAppIos } from '../utils/appIos.js';
@@ -773,7 +773,7 @@ async function khoaVaoHocDuoc(userId: number | undefined, ds: HangTheKhoa[], chi
     const h = hieuLuc(c, cfg);
     const g = theoKhoa.get(c.id);
     const hetHan = Boolean(g?.expiresAt && g.expiresAt.getTime() < Date.now());
-    const conQuyen = g?.status === 'ACTIVE' && (g.source === 'CODE' || daTra.has(c.id) || Boolean(h.giuTu && g.enrolledAt < h.giuTu));
+    const conQuyen = g !== undefined && GHI_DANH_CON_HIEU_LUC.includes(g.status) && (g.source === 'CODE' || daTra.has(c.id) || Boolean(h.giuTu && g.enrolledAt < h.giuTu));
     if (h.kieu === 'FREE' || pro || c.instructorId === userId || hetHan || conQuyen) ra.add(c.id);
   }
   return ra;
@@ -1038,7 +1038,7 @@ router.get('/featured', async (req, res: Response<ApiResponse>, next) => {
 router.get('/my', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
     const enrollments = await prisma.enrollment.findMany({
-      where: { userId: req.userId, status: 'ACTIVE' },
+      where: { userId: req.userId, status: { in: GHI_DANH_CON_HIEU_LUC } }, // khoá học xong vẫn nằm trong "Khoá của tôi"
       // CHỈ lấy cột cần dùng (21/12/2026): trước đây `include` kéo NGUYÊN hàng mọi bài học (cả nội dung bài) của
       // mọi khoá đã ghi danh ⇒ tài khoản ghi danh nhiều khoá chờ ~26 s, nút chính ở trang chủ kẹt ô giữ chỗ.
       select: {
@@ -2297,6 +2297,9 @@ router.post('/:id/progress', authenticate, async (req, res: Response<ApiResponse
   try {
     const courseId = parseInt(req.params.id);
     const { lessonId, isCompleted, watchTimeSeconds, lastPositionSeconds } = req.body;
+    if (!Number.isInteger(courseId) || !Number.isInteger(lessonId)) throw new AppError('courseId và lessonId phải là số nguyên', 400);
+    // Bài phải thuộc đúng khoá này. Kiểm TRƯỚC khi tạo dòng ghi danh hay dòng tiến độ.
+    if (!await prisma.lesson.findFirst({ where: { id: lessonId, section: { courseId } }, select: { id: true } })) throw new AppError('Bài này không thuộc khoá học', 404);
 
     /*
      * ============================================================
@@ -2329,8 +2332,9 @@ router.post('/:id/progress', authenticate, async (req, res: Response<ApiResponse
     let enrollment = await prisma.enrollment.findUnique({
       where: { userId_courseId: { userId: req.userId!, courseId } },
     });
+    // Không có ghi danh, hoặc có mà bị ngưng / hết hạn ⇒ hỏi chốt đọc. Khoá miễn phí, Pro, admin thì vẫn qua và lưu được.
+    if (!enrollment || !ghiDanhConHieuLuc(enrollment)) await assertCanAccessCourseContent(req.userId, courseId);   // ném 402/403 nếu thật sự không được vào
     if (!enrollment) {
-      await assertCanAccessCourseContent(req.userId, courseId);   // ném 402/403 nếu thật sự không được vào
       enrollment = await prisma.enrollment.upsert({
         /* `upsert` chứ không `create`: hai bài học xong gần như cùng lúc (bấm
            tích rồi bấm ngay bài sau) là hai lời gọi song song, và `create` thứ
@@ -2360,13 +2364,14 @@ router.post('/:id/progress', authenticate, async (req, res: Response<ApiResponse
     });
 
     const courseLessons = await prisma.lesson.count({
-      where: { section: { courseId }, ...BAI_TINH_TIEN_DO },
+      where: baiTinhCuaKhoa(courseId),
     });
+    // Cùng một tập bài ở tử số và mẫu số: bài nháp không chặn ai ở 99 %, tích bài của khoá khác không cộng vào khoá này.
     const completedCount = await prisma.lessonProgress.count({
       where: {
         enrollmentId: enrollment.id,
         isCompleted: true,
-        lesson: BAI_TINH_TIEN_DO,
+        lesson: baiTinhCuaKhoa(courseId),
       },
     });
 
@@ -2378,8 +2383,12 @@ router.post('/:id/progress', authenticate, async (req, res: Response<ApiResponse
         progressPercent: courseLessons > 0 ? (completedCount / courseLessons) * 100 : 0,
         lastLessonId: lessonId,
         lastAccessedAt: new Date(),
-        status: isCourseComplete ? 'COMPLETED' : 'ACTIVE',
       },
+    });
+    // Trạng thái chỉ đổi qua lại ACTIVE ⇄ COMPLETED. Điều kiện nằm trong câu UPDATE nên admin ngưng đúng lúc này cũng không bị ghi đè.
+    await prisma.enrollment.updateMany({
+      where: { id: enrollment.id, status: { in: GHI_DANH_CON_HIEU_LUC }, OR: [{ expiresAt: null }, { expiresAt: { gte: new Date() } }] },
+      data: { status: isCourseComplete ? 'COMPLETED' : 'ACTIVE' },
     });
 
     // Chứng nhận: máy chủ tự tính lại đủ điều kiện (đủ bài VÀ quiz từng chương từ 80%), không tin "đã xong" ở lời gọi này.

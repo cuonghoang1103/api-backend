@@ -13,6 +13,7 @@ import { prisma } from '../../config/database.js';
 import { NotFoundError } from '../../middleware/errorHandler.js';
 import { toMauBai } from '../course/toMau/index.js';
 import { khungPhien } from './khungPhien.js';
+import { videoChinh, videoNhomChoKhoa, type VideoCongCu } from './videoKhoa.js';
 
 export interface HaiNgu { vi: string; en: string }
 export type HeDieuHanh = 'windows' | 'macos' | 'linux';
@@ -33,7 +34,7 @@ export interface KhoaCongCu {
   nhomVideo: string[]; oTruong?: Array<{ truong: HaiNgu; oDay: HaiNgu }>; khongCai?: Array<HaiNgu & { link?: string }>;
 }
 export interface NhomVideo { id: string; ma: string; ten: HaiNgu; ngan: HaiNgu; congCu: string[]; viec: HaiNgu; ungDung: string; buoc: HaiNgu[]; phien: string; ngon?: string; khac: HaiNgu; diLam: HaiNgu }
-export interface VideoTep { url: string; giay?: number; poster?: string }
+export type VideoTep = VideoCongCu
 interface Kho {
   ngayKiem: string; nhom: Array<HaiNgu & { id: string }>; congCu: Map<string, CongCu>;
   chung: { id: string; ten: HaiNgu }; nhomVideo: NhomVideo[]; video: Record<string, VideoTep>;
@@ -59,7 +60,7 @@ export function khoBoCongCu(goc = THU_MUC_BCC): Kho {
 }
 
 const videoCua = (k: Kho, id: string) => k.video[id] ?? null;
-const dungNhom = async (k: Kho, { phien, ngon, ...n }: NhomVideo) => ({ ...n, phienHtml: (await toMauBai(khungPhien({ phien, ngon }))) ?? '', video: videoCua(k, n.id) });
+const dungNhom = async (k: Kho, { phien, ngon, ...n }: NhomVideo, cfg?: KhoaCongCu) => ({ ...n, phienHtml: (await toMauBai(khungPhien({ phien, ngon }))) ?? '', video: cfg ? videoNhomChoKhoa(cfg, n.id, k.video) : videoCua(k, n.id) });
 interface BaiTomTat { id: number; slug: string; ten: string; chuong: string }
 async function layBai(khoa: string, slugs: string[]): Promise<Map<string, BaiTomTat>> {
   if (!slugs.length) return new Map();
@@ -102,8 +103,9 @@ export async function boCongCuCuaKhoa(slug: string) {
       return { ...giu, muc: x.muc, phienBanKhoa: x.phienBan ?? null, ghiChu: x.ghiChu ?? null, sanCo: Boolean(x.sanCo), tuyChon: Boolean(x.tuyChon), ...(x.canO ? { canO: x.canO } : {}), ...(x.chiO ? { chiO: x.chiO } : {}), ...(x.chep ? { chep: x.chep } : {}), dungO: (x.bai && bai.get(x.bai)) || null, hocKy: hoc.get(c.id) ?? null };
     }),
     oTruong: o.oTruong ?? [], khongCai: o.khongCai ?? [],
+    videoKhoa: videoChinh(o, k.video, k.chung.id),
     videoChung: { ...k.chung, video: videoCua(k, k.chung.id) },
-    nhom: await Promise.all(o.nhomVideo.map((id) => k.nhomVideo.find((n) => n.id === id)).filter((n): n is NhomVideo => Boolean(n)).map((n) => dungNhom(k, n))),
+    nhom: await Promise.all(o.nhomVideo.map((id) => k.nhomVideo.find((n) => n.id === id)).filter((n): n is NhomVideo => Boolean(n)).map((n) => dungNhom(k, n, o))),
   };
 }
 

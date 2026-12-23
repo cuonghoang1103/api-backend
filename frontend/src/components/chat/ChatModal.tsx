@@ -108,8 +108,10 @@ export default function ChatModal({ onClose }: ChatModalProps) {
   useEffect(() => {
     if (!benPhai) return;
     const root = document.documentElement;
-    giuCho(() => { root.style.setProperty('--cm-ben', rong ? '520px' : '380px'); root.classList.add('cm-ben-mo'); });
-    return () => giuCho(() => { root.style.removeProperty('--cm-ben'); root.classList.remove('cm-ben-mo'); });
+    /* Trang hẹp lại hoặc rộng ra: báo như đổi cỡ cửa sổ để thứ đặt theo toạ độ (tuyết đọng trên thẻ) đo lại chỗ. */
+    const baoCo = () => window.dispatchEvent(new Event('resize'));
+    giuCho(() => { root.style.setProperty('--cm-ben', rong ? '520px' : '380px'); root.classList.add('cm-ben-mo'); }); baoCo();
+    return () => { giuCho(() => { root.style.removeProperty('--cm-ben'); root.classList.remove('cm-ben-mo'); }); baoCo(); };
   }, [benPhai, rong]);
   /* Esc đóng khung cả khi con trỏ đang ở ngoài trang (bấm trong khung đã có onKeyDown của vỏ). Nhường Esc cho hộp thoại khác và video toàn màn hình. */
   useEffect(() => {

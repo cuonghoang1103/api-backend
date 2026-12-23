@@ -1,10 +1,11 @@
 /**
  * Điều kiện nhận tờ "Hoàn thành" — chỉ tính ở MÁY CHỦ, từ dữ liệu máy chủ tự ghi (CC-02):
- *   học đủ mọi bài đã xuất bản của khoá VÀ quiz mỗi chương từ 80%. Chương không có quiz thì bỏ qua.
+ *   học đủ mọi bài đã xuất bản của khoá (trừ bài phụ trợ 🧰 Bộ công cụ, xem baiKhongTinh.ts) VÀ quiz mỗi chương từ 80%. Chương không có quiz thì bỏ qua.
  * Điểm quiz một chương = tổng câu đúng ở lần làm tốt nhất của từng bài quiz / tổng câu hiện có. Quiz chưa nộp tính 0.
  * Câu có nhãn "Nâng cao, ngoài đề" không tính vào cả hai vế; chương chỉ toàn câu nâng cao thì bỏ qua như chương không có quiz.
  */
 import { prisma } from '../../config/database.js';
+import { baiTinhCuaKhoa } from '../course/baiKhongTinh.js';
 import { diemXet, type LuotLam } from '../course/cauNangCao.js';
 
 export const NGUONG_QUIZ = 80;
@@ -29,7 +30,7 @@ export function gopChuong(quiz: BaiQuiz[], tot: Map<number, number>): { chuong: 
 /** `chiKhiDuBai`: chưa học đủ bài thì khỏi đọc đề quiz (gọi sau mỗi lần nộp quiz, mỗi lần đánh dấu bài). */
 export async function tinhTinhTrang(userId: number, courseId: number, chiKhiDuBai = false): Promise<TinhTrang> {
   const bai = await prisma.lesson.findMany({
-    where: { isPublished: true, section: { courseId } }, orderBy: [{ section: { sortOrder: 'asc' } }, { sectionId: 'asc' }, { sortOrder: 'asc' }],
+    where: baiTinhCuaKhoa(courseId), orderBy: [{ section: { sortOrder: 'asc' } }, { sectionId: 'asc' }, { sortOrder: 'asc' }],
     select: { id: true, lessonType: true, sectionId: true, section: { select: { title: true } } },
   });
   const maBai = bai.map((b) => b.id); const maQuiz = bai.filter((b) => b.lessonType === 'QUIZ').map((b) => b.id);

@@ -5,6 +5,69 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — CuongMini — con ở góc màn hình trông như đứng hình, chỉ mở khung chat mới sống (ROBOTNGOAI2412)
+- **Triệu chứng:** chủ web để trang yên vẫn thấy robot "mắt to mãi, rất xấu", không ngủ, không làm gì.
+- **Nguyên nhân:** việc lúc rảnh cách nhau 18 tới 40 giây, trò tuyết 50 tới 90 giây, mỗi thứ một lịch riêng; bản vẽ lại hôm trước bỏ mất giấc ngủ; máy bật giảm chuyển động thì đứng hẳn. Kiểm trên web thật: 85 giây chỉ có 4 việc ngắn trên hình cao 46 px.
+- **Cách sửa:** một lịch chung trong `dieuKhienRobot.ts` (trò đầu sau 9 tới 13 giây, sau đó 10 tới 18 giây một trò), `giacQuan.ts` lo ngủ sau 75 giây và tỉnh khi rê chuột lại gần, mắt nhỏ lại, giảm chuyển động vẫn đổi nét mặt.
+- **Ảnh hưởng:** mọi trang có nút trợ lý.
+- **Bài học:** nghiệm thu linh vật phải ngồi nhìn trang thật một phút không đụng chuột, không chỉ xem bảng biểu cảm.
+
+### 24/12/2026 — CuongMini — bấm nhầm nút X cạnh robot là mất luôn trợ lý (ROBOTX2412)
+- **Triệu chứng:** đang dùng, lỡ bấm X, CuongMini biến mất khỏi mọi trang và không biết bật lại ở đâu.
+- **Nguyên nhân:** nút ẩn 24 px hiện ngay sát nút mở, lưu theo tài khoản, chỉ báo một dòng rồi thôi.
+- **Cách sửa:** bỏ X. Ẩn ở menu "⋯" của khung hoặc Cài đặt → Giao diện, có nút Hoàn tác và một vệt nhỏ ở mép phải để mở lại. Ai đang ẩn từ trước thì hiện lại một lần (`anHien.tsx`).
+- **Ảnh hưởng:** người dùng từng bấm nhầm.
+- **Bài học:** thao tác làm mất hẳn một thứ thì không đặt cạnh thao tác hay dùng nhất, và phải có đường quay lại ngay tại chỗ.
+
+### 24/12/2026 — Mùa đông — dây đèn tách khỏi thanh menu khi cuộn (DENMENU2412)
+- **Triệu chứng:** cuộn trang thì thanh menu trượt đi còn dây đèn ở lại; ở /chat đèn đè tên cuộc trò chuyện.
+- **Nguyên nhân:** đèn nằm ở lớp phủ riêng, đặt theo số đo mép dưới thanh menu lúc quét, nên luôn chậm một nhịp.
+- **Cách sửa:** `LopMuaV2.tsx › DayDen` vẽ thẳng vào trong thanh menu, sau chữ, bóng nằm ở 22 px cuối của thanh.
+- **Ảnh hưởng:** mọi trang ở chủ đề Noel.
+- **Bài học:** thứ phải đi cùng nhau thì đặt làm con của nhau, đừng đo toạ độ rồi đuổi theo.
+
+### 24/12/2026 — Khoá học — lưu tiến độ có thể đổi trạng thái ghi danh ngoài ý muốn (TIENDOQUYEN2412)
+- **Triệu chứng:** thấy khi đọc lại mã, chưa có ai báo: trạng thái ghi danh do admin hoặc hệ thống đặt có thể bị việc lưu tiến độ ghi đè.
+- **Nguyên nhân:** `POST /:id/progress` (`course.routes.ts`) chỉ hỏi chốt quyền khi chưa có ghi danh, và ghi trạng thái mà không xét trạng thái đang có; cũng không kiểm bài có thuộc khoá.
+- **Cách sửa:** ghi danh hết hiệu lực thì hỏi chốt quyền trước khi lưu; trạng thái chỉ đổi giữa ACTIVE và COMPLETED, điều kiện nằm ngay trong câu UPDATE; bài phải thuộc khoá. 17 ca ở `course.tienDoQuyen.db.test.ts`.
+- **Ảnh hưởng:** người học bình thường không thấy khác. Khoá miễn phí và tài khoản Pro vẫn lưu tiến độ như cũ.
+- **Bài học:** đường ghi dữ liệu phụ (tiến độ, vị trí xem) không được quyết định quyền; chỗ nào ghi trạng thái thì nêu rõ được đổi từ trạng thái nào sang trạng thái nào.
+
+### 24/12/2026 — Khoá học — tích xong bài cuối thì mất quyền xem lại khoá (XONGMATQUYEN2412)
+- **Triệu chứng:** khoá mở bằng mã, đã mua hoặc giữ quyền từ trước: học tới 100% thì các bài bị khoá lại, khoá cũng biến mất khỏi "Khoá của tôi".
+- **Nguyên nhân:** `POST /:id/progress` đổi ghi danh `ACTIVE` ⇒ `COMPLETED` khi đủ bài, còn `quyenNoiDung.ts`, danh sách khoá và `GET /courses/my` chỉ nhận `ACTIVE`.
+- **Cách sửa:** hằng chung `GHI_DANH_CON_HIEU_LUC` = ACTIVE + COMPLETED cho cả ba chỗ (và phần xem trước ảnh hưởng ở `cheDoQuyen.ts`); trạng thái khác vẫn bị khoá. Có test đi hết một khoá cần mã.
+- **Ảnh hưởng:** khoá miễn phí vẫn mở được bài nhưng cũng biến mất khỏi "Khoá của tôi". Không mất dữ liệu, sửa xong là hiện lại.
+- **Bài học:** thêm một trạng thái thì soát mọi chỗ so sánh trạng thái đó; test quyền phải có ca "đã học xong".
+
+### 24/12/2026 — Chứng nhận — học xong 100% vẫn không được cấp tờ nếu chưa tích bài Bộ công cụ (CHUNGNHANBCC2412)
+- **Triệu chứng:** khoá đã 100% và "Hoàn thành" nhưng không có chứng nhận; trang Của tôi báo còn thiếu bài. Test `course.boCongCu.db.test.ts` đỏ ở phép kiểm mã chứng nhận.
+- **Nguyên nhân:** hai việc làm song song gặp nhau ở `b608319c7` (lượt chín, 23/12): bài 🧰 Bộ công cụ không tính vào tiến độ, nhưng `chungNhan/dieuKien.ts` và `tongQuan.ts` đếm mọi bài đã xuất bản, kể cả bài đó. Kèm theo: `POST /:id/progress` tính cả bài nháp ở mẫu số và bài của khoá khác ở tử số.
+- **Cách sửa:** một định nghĩa chung `baiTinhCuaKhoa` (`services/course/baiKhongTinh.ts`) cho phần trăm, "xong khoá" và chứng nhận; test tách "xong khoá" khỏi "được cấp tờ" (khoá có quiz vẫn cần quiz từ 80%).
+- **Ảnh hưởng:** người học xong một trong 143 khoá có bài Bộ công cụ từ 23/12. Không mất dữ liệu: vào trang Chứng nhận bấm nhận là được cấp.
+- **Bài học:** test CSDL không chạy trong `npm test` thường (thiếu CSDL thì tự bỏ qua) nên đỏ mười lượt không ai thấy; gộp hai nhánh cùng đụng một luật thì chạy test CSDL của cả hai.
+
+### 24/12/2026 — Khoá học — khoá nào cũng chiếu cùng một video cài công cụ (VIDEOCONGCU2412)
+- **Triệu chứng:** vào khoá mạng hay DDoS, bài "Bộ công cụ" mở đầu bằng video lấy PostgreSQL làm ví dụ. Mọi khoá đều như vậy, người học tưởng phải cài PostgreSQL.
+- **Nguyên nhân:** `scripts/lib/bo-cong-cu.mjs › dungBai()` gắn video chung `tool-0-1` làm video chính cho mọi khoá, không hỏi khoá cần cài gì. Phần "Một việc, hai cách" hiện video nhóm chỉ vì khoá có dính một công cụ trong nhóm, kể cả công cụ để tới sau.
+- **Cách sửa:** mỗi video khai `day` (những công cụ được cài thật trong video). Video chính là bản riêng của khoá, hoặc video nhóm dạy đúng và đủ thứ khoá bắt buộc cài ngay; không có thì bài chỉ có phần chữ và nói rõ video đang làm. Video chung dời về trang `/bo-cong-cu#vi-sao`. Bộ seed gỡ video cũ (`ganVideoBoCongCu`), vì trước giờ seed không bao giờ xoá video.
+- **Ảnh hưởng:** 144 khoá có bài này từ 23/12. Soát lệnh thật trong bài còn thấy khoá RAG khai nhầm Node.js, trong khi 40 bài chạy bằng uv; đã sửa.
+- **Bài học:** nội dung dùng chung phải khai nó dành cho ai, và có test chặn khi đặt sang chỗ khác. Danh sách công cụ của khoá phải so với lệnh trong bài, không viết theo trí nhớ.
+
+### 24/12/2026 — Video — thư mục hạ tầng bị dọn, giọng trên Colab hỏng 11 giờ mà không ai hay (COLABBO2412)
+- **Triệu chứng:** hàng giọng có 11 tập được giao cho máy Colab từ tối 23/12 mà không tập nào xong; nhật ký chỉ có dòng "cài HỎNG", máy vẫn thuê và vẫn dựng hình.
+- **Nguyên nhân:** `/mnt/kioxia/colab-bo` (gói mã + model giọng gửi lên mỗi máy mới) bị xoá lúc 15:02 trong đợt dọn ổ. `dieu-colab.sh` cài hỏng vẫn giao việc, nên khoá tập nằm ở đó và làn máy nhà cũng không nhận được.
+- **Cách sửa:** dựng lại gói, cài bù lên máy đang chạy (`cai-bu.sh`), thêm bước tự dựng lại khi thiếu gói, và đặt tệp `KHONG-XOA.txt` trong các thư mục hạ tầng trên ổ kioxia.
+- **Ảnh hưởng:** bốn khoá sắp đủ video trễ một buổi. Không mất dữ liệu.
+- **Bài học:** bước chuẩn bị hỏng thì không được nhận việc. Thư mục nào máy cần thì phải tự nói ra là đừng xoá, và phải tự dựng lại được.
+
+### 24/12/2026 — Video — làn dựng trên Colab thiếu ảnh mượn của tập khác (ANHMUON2412)
+- **Triệu chứng:** bốn tập FER202 dựng trên Colab dừng với "ẢNH KHÔNG NẠP ĐƯỢC", trong khi máy nhà dựng được.
+- **Nguyên nhân:** `render-colab.sh` chỉ gửi `public/bai/<id>` của chính tập đó; tập mượn ảnh của tập khác qua mã dùng chung (`import '../fer-10-1/chung10'`) thì ảnh 404.
+- **Cách sửa:** `anh-muon.py` đi theo các import để tìm thư mục được mượn, rồi gửi kèm. Chốt chặn `chotAnh.ts` là thứ đã làm lỗi này lộ ra, thay vì ra một video có ô trắng.
+- **Ảnh hưởng:** chậm chừng 30 phút, không video hỏng nào lọt ra.
+- **Bài học:** phụ thuộc giữa các tập phải tính từ mã, đừng trông vào tên thư mục.
+
 ### 24/12/2026 — Khoá học — mọi bài giáo trình khai địa chỉ chính là /courses (CANONICALGT2412)
 - **Triệu chứng:** thẻ canonical của `/courses/<khoá>/giao-trinh/<bài>` trỏ về `https://cuongthai.com/courses`, tức tự nhận là bản sao của trang danh sách.
 - **Nguyên nhân:** `app/courses/layout.tsx` khai canonical cho riêng trang danh sách nhưng layout truyền xuống mọi trang con; trang bài không khai lại. Trang cũng `noindex` cả khi backend lỗi tạm.
@@ -109,6 +172,7 @@
 - **Cách sửa:** `phongThi/phong.module.css` cho p, li, div trong đề, phương án và lời giải kế thừa cỡ, dòng và độ đậm.
 - **Ảnh hưởng:** mọi câu chữ có thẻ <p> trong phòng thi; không đụng trang khác.
 - **Bài học:** đo `getComputedStyle` của chính thẻ chữ, đừng đo khung bọc ngoài.
+
 ### 23/12/2026 — Khoá Redis — ngưỡng dọn khoá hết hạn ghi 25%, từ Redis 6 là 10% (TTL10P2312)
 - **Triệu chứng:** bài 2.2 và lời giải đề PT1 ghi "hơn 25% mẫu đã hết hạn thì làm lại ngay".
 - **Nguyên nhân:** 25% là mức của Redis 5 trở về trước. Trong `src/expire.c` bản 7.4: `ACTIVE_EXPIRE_CYCLE_ACCEPTABLE_STALE 10`.
@@ -1787,6 +1851,7 @@
 - **Cách sửa:** tuyến web bỏ `loiSan` + `chuDeSan` (chủ đề dựng sẵn mới thêm — prompt do máy chủ dựng) trước khi gọi `chayLuot`; tuyến app bỏ cả `chuDeSan`; test `goiTheoBaiThuan.test.ts` kiểm app không đặt được `chuDeSan` (nhánh ctl-goi-theo-bai).
 - **Ảnh hưởng:** chưa thấy lạm dụng; hành vi web không đổi (web không bao giờ gửi hai trường này).
 - **Bài học:** trường "chỉ máy chủ được đặt" trong kiểu vào chung (`VaoLuot`) phải bị xoá ở MỌI tuyến nhận thân yêu cầu — thêm trường như vậy ⇒ grep mọi chỗ gọi hàm đó.
+
 ### 08/12/2026 — App CT Language (iOS) — lần ĐẦU vào một trò trên iPhone: app đứng hình (vòng lặp AttributeGraph)
 - **Triệu chứng:** UI test `VideoHuongDanGameUITests` (tab Luyện → thẻ trò, lần đầu) treo 6/6 lượt trên iPhone: không đẩy được sảnh, màn không vẽ khung mới, XCTest "App event loop idle notification not received". iPad không dính. Bản HEAD cũ (sheet luật chữ lần đầu) cũng treo y vậy ⇒ lỗi có từ trước, không do video.
 - **Nguyên nhân:** `ios-app/CuongThaiApp/CTLanguageApp/GiaoDien/NenDongCTL.swift` `vungTrangThai(_:)` hỏi `UIWindow.safeAreaInsets` NGAY TRONG closure GeometryReader (đang cập nhật đồ thị). Sảnh ghi UserDefaults lần đầu ⇒ `UserDefaultObserver` cập nhật nền động đúng lúc đang đẩy màn ⇒ UIKit hỏi ngược tuỳ chọn thanh trạng thái của UIHostingController ⇒ chui lại đồ thị ⇒ `AG::Graph::print_cycle` lặp mãi (bắt bằng `sample <pid>`).
@@ -2189,6 +2254,7 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** cờ `sanSang` — `activate`/`second-instance` chỉ mở cửa sổ sau khi khởi động xong (`src/main/index.ts`).
 - **Ảnh hưởng:** chỉ lúc phát triển (chế độ thử khởi động chậm hơn nên lộ ra).
 - **Bài học:** handler sự kiện app đăng ký ở cấp module chạy được TRƯỚC `whenReady` xong — mọi thứ chúng chạm tới phải chịu được trạng thái "chưa khởi tạo".
+
 ### 18/11/2026 — Trạm CT Lồng Tiếng (bản mẫu `lt.mts`) — giọng Việt "vỡ" (không ra tiếng người) ở ~0:20 video chạy thử
 - **Triệu chứng:** video 13 phút tiếng Trung chạy thử: tới khoảng 0:20 giọng cuong8 méo, rè, không còn là tiếng người; các câu khác nghe ổn. Ngoài ra 77/103 câu bị đọc nhanh (tới 1,3×), 4 câu vẫn trễ — chủ kênh không thích đọc nhanh.
 - **Nguyên nhân:** Whisper trả MỘT đoạn 23,5 s; bản mẫu (`/Users/admin/Documents/long-tieng/lt.mts`, bước gộp câu) chỉ gộp đoạn ngắn chứ không tách đoạn dài ⇒ câu dịch 314 ký tự (trung vị các câu khác 109) ⇒ F5 đọc câu quá dài thì vỡ. Không có khâu nghe lại nào nên lỗi đi thẳng ra video. Độ dài dịch nhắm 15 ký tự/giây khe ⇒ câu Việt dài hơn khe trung vị 1,07×, p90 1,30×, max 1,72×.
@@ -2216,6 +2282,7 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** dùng `CANH` của `kichban.ts` (tên cảnh + câu mở cảnh) căn mốc theo SRT khi thiếu thoigian.json; `chiaChuong` gộp cảnh thành chương 1–4 phút, không có cảnh thì chia theo câu chuyển ý; nạp kịch bản theo LÔ 120 tệp trong tiến trình con `scripts/phu-de-doc-kichban.mjs` (lô chết thì thử từng tệp) — commit `feat(phụ đề video riêng): mục lục chương cho MỌI video…`. Kết quả 2.357/2.357 video có mục lục.
 - **Ảnh hưởng:** ~1.900 video của 30+ khoá thiếu mục lục từ khi có phụ đề riêng (18/10); chỉ ảnh hưởng tính năng, không mất dữ liệu.
 - **Bài học:** "nguồn chính" ở máy khác thì tìm nguồn phụ cùng nội dung (kịch bản) trước khi bỏ cuộc; cờ heap của Node không áp cho luồng hook của loader — nạp hàng nghìn module TS thì chia lô ra tiến trình con.
+
 ### 17/11/2026 — Phòng thi — đề FE trắc nghiệm ASI101 hiện thành "Tự luận", bắt viết câu trả lời bằng tiếng Anh
 - **Triệu chứng:** đề ASI101 SP26 · FE (60 câu "Choose 1 answer") hiện mỗi trang là câu Tự luận + ô "Viết câu trả lời bằng tiếng Anh", AI chấm theo tiêu chí; không có nút chọn A/B/C/D.
 - **Nguyên nhân:** `scripts/fx-de-thi-build.mjs` (lô "đề gốc" 09/11, 669 đề/198 môn) cố ý sinh MỌI trang ảnh thành `kind: 'WRITE'` vì nguồn không có đáp án dạng dữ liệu; bước chép thành trắc nghiệm (`build-fe-exam.mjs`) ghi là "nâng cấp sau" và chưa làm cho môn nào trong lô.
@@ -4419,6 +4486,7 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `ngayMucGoc(mucId)` trong `src/shared/viral.ts` lấy tiền tố "YYYY-MM-DD " của mục gốc; `nhanBanMuc` nhận tham số ngày (tính một lần, mặc định hôm nay — EX hằng ngày không đổi); test `viral.test.ts`. Commit polish sau 0.4.1.
 - **Ảnh hưởng:** chỉ thứ tự/nhóm trong thư viện; không mất dữ liệu. Mục con đã tạo giữ tên cũ (dùng lại qua `dungLai`).
 - **Bài học:** tên/khoá suy ra từ "bây giờ" phải tính MỘT lần cho cả lô và bám theo nguồn khi sản phẩm là con của nguồn; smoke chạy qua nửa đêm là dịp lộ loại lỗi này.
+
 ### 16/12/2026 — CT Lồng Tiếng (Soát): bấm "Sửa" lỗi khung đen ngắn (~0,5–0,6 s) không cắt gì
 - **Triệu chứng:** Soát báo "Khung đen 0,6 s" (lỗi, có sửa tự động), bấm Sửa hết vẫn báo đã sửa nhưng bản dựng không đổi; khung đen dài hơn thì cắt xong vẫn còn ~0,5 s đen.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/shared/soatBanXuat.ts › lenhSuaSoat` gom khung đen chung lệnh `catKhoangLang` với đệm cắt lặng `DEM_CAT_LANG` 0,25 s mỗi đầu ⇒ `src/shared/lenh.ts` (case catKhoangLang) lọc bỏ đoạn ≤ 2·0,25 + 0,1 s; đoạn dài thì chừa đúng 0,25 s đen hai đầu. Thêm: mẩu < 0,05 s vắt qua chỗ nối clip bị `xoaKhoang` bỏ qua.
@@ -4460,12 +4528,14 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm inode vào khoá (`src/shared/khoaTep.ts › chuoiKhoaTep`): tệp chép/tạo mới luôn có inode mới, tệp không đổi giữ inode ⇒ không làm lại thừa. Test `khoaTep.test.ts`; thử thật app thử tạo đủ dai/song với khoá mới. Commit polish sau 0.4.1.
 - **Ảnh hưởng:** lần đầu mở sau cập nhật, tư liệu cũ được tạo lại một lần (nền, ưu tiên thấp); bản xuất luôn đọc tệp gốc nên chưa từng sai.
 - **Bài học:** khoá bộ đệm theo tệp phải đổi khi TỆP đổi chứ không chỉ khi siêu dữ liệu đổi — mtime chép giữ được nên không phải dấu vân tay; inode (hoặc băm một phần nội dung) mới phân biệt được tệp thay thế.
+
 ### 16/12/2026 — CT Lồng Tiếng (PBTAY): đầu danh sách Phiên bản tràn ngang khi thêm nút "Lưu", nút Đóng bị đẩy ra ngoài khung
 - **Triệu chứng:** ảnh thật 1180 px (khung Trợ lý ~280 px): "Phiên bản" / "0/30 bản" gãy hai dòng, rồi khi có bản thì "Xoá tất cả" + "Lưu phiên bản" đẩy nút Đóng ra ngoài, danh sách hiện thanh cuộn ngang; bản sửa tay không nhãn hiện "Sửa tay Sửa tay". tsc + vitest vẫn xanh.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/PhienBanTroLy.tsx` (hàng `.pb-dau`) — tổng bề rộng tự nhiên 293 px > 279 px của khung (6 khoảng cách 8 px + phần tử `.gian` cũng ăn một khoảng); chip loại đặt cạnh tiêu đề trùng chữ với tiêu đề mặc định `tieuDePhienBan`.
 - **Cách sửa:** nút "Lưu" / "Xoá hết", ô đếm "4/30" (title giải thích trần) co được với dấu …, `.gian` ẩn + `margin-left: auto`, khoảng cách 6 px (`ui04-troly.css`); chip loại chuyển xuống dòng meta, tiêu đề mặc định "Lưu tay, không nhãn" / "Sau 1 phút nghỉ sửa" (test `shared/phienBan.test.ts`). Đo lại bằng CDP: 275 ≤ 279 px, scrollWidth = clientWidth. Commit kế sau 5618b4775 trên nhánh polish-pbtay.
 - **Ảnh hưởng:** chỉ giao diện ui-04 của danh sách Phiên bản (chưa phát hành).
 - **Bài học:** khung Trợ lý chỉ ~280 px — mỗi nút thêm vào hàng tiêu đề phải ĐO tổng bề rộng (CDP getBoundingClientRect từng phần tử) trên ảnh thật, không tin test xanh.
+
 ### 16/12/2026 — CT Lồng Tiếng `phong_cach hoc` từ NHIỀU ảnh: chỉ ảnh đầu được đo, ghi chú bị lọc mất
 - **Triệu chứng:** L2THU thử thật (app thử cổng 9498): `hoc {anh:[3 ảnh]}` cho preset y hệt khi chỉ đưa ảnh đầu (L* 62 = ảnh biển, 2 ảnh nền tối bị bỏ im lặng); sửa xong thì dòng "Học từ 3 ảnh…" / "Bỏ 1 ảnh…" vẫn không hiện.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/main/phongCach.ts › hocPhongCach` dùng `y.anh.find(...)` (một ảnh); `src/shared/phongCach.ts › chuanHoaPhongCach` lọc `ghiChu` theo danh sách tiền tố `GHI_CHU_HOP_LE` nên câu mới không khớp tiền tố bị bỏ.
@@ -4500,54 +4570,63 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `tenKhongTrung()` trong `src/shared/phongCach.ts` ⇒ "Tên (2)", "Tên (3)"… (không phân biệt hoa thường; lưu lại chính preset đó không tự đổi tên), áp ở cả lưu lẫn đổi tên; test `phongCach.test.ts`. Commit polish sau 0.4.1.
 - **Ảnh hưởng:** chỉ danh sách preset phong cách; preset trùng tên cũ giữ nguyên tới lần đổi tên kế.
 - **Bài học:** thứ được tra theo TÊN (AI gọi bằng tên) thì tên phải là khoá duy nhất ngay lúc ghi.
+
 ### 16/12/2026 — CT Lồng Tiếng (KHUNGDU): khung nháp tự kiểm / "So sánh" thiếu trộn chuyển cảnh, PiP / video phủ khung nhỏ, motion blur
 - **Triệu chứng:** `tu_kiem {action:"khung"}` (và nút So sánh L4b) ở giữa chuyển cảnh chỉ ra MỘT clip, mất PiP bo góc / cam tròn / phông xanh / mặt nạ, không nhoè; đo 6 mốc so khung ffmpeg rút từ bản xuất thật: RMSE 27–92 (PSNR 8,8–19,4). Mốc tự kiểm còn né hẳn chỗ nối nên lỗi giữa lúc trộn (khung đen, chữ che) không bao giờ được soi.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/congCu/tuKiem.ts › khungNen` chỉ ghép `khungMau` (một clip) + B-roll phủ kín; `src/shared/tuKiem.ts › chonMocKiem` bỏ mốc trong cửa sổ chuyển cảnh.
 - **Cách sửa:** `shared/khungNhap.ts` (thuần: khung hai bên + tiến độ xfade theo `boTriClip`, video phủ đang hiện, mẫu nhoè) + `main/khungNhap.ts` dựng ffmpeg bằng CHÍNH bộ lọc bản xuất (`giaiChuyen`+xfade với `settb=AVTB` để tiến độ không bị lượng tử 1/25, GL vẽ ở renderer bằng `VeGL`, `locVideoPhu` tách từ `dungLenhXuat`, `locThemChuyen`, tmix, `locMau`, `locLook`; lưới khung bù lệch khung nguồn đầu tiên sau `-ss`); IPC `ctlt:khung-nhap`; mốc tự kiểm thêm một điểm giữa mỗi chuyển cảnh. Sau: RMSE 5,1–8,1 (PSNR 30–34), GL Cube 8,9; một vòng `tu_kiem` 6,6–6,8 s (trước 6,2–7,1), nhoè cả bài 11,8 s. Test `shared/khungNhap.test.ts`. Commit trên nhánh polish-khungdu.
 - **Ảnh hưởng:** chỉ khung nháp của tự kiểm / So sánh (bản xuất không đổi chuỗi lệnh). Còn thiếu: rò sáng / lớp phủ động (khung tĩnh), lớp sau người / xoá phông, Ken Burns — kết quả tự kiểm nêu rõ.
 - **Bài học:** khung "nháp" để AI tự soát phải dựng bằng đúng hàm bộ lọc của bản xuất (tách hàm, không chép công thức) và ĐO bằng RMSE so khung rút từ bản xuất thật — nhìn bằng mắt từng tưởng lệch thời gian, hoá ra là thiếu PiP.
+
 ### 16/12/2026 — CT Lồng Tiếng (KHUNGDU): bản xuất có motion blur theo khoảng làm hình CHẬM 2 khung so với tiếng và mất 1 khung
 - **Triệu chứng:** xuất dự án có `hieuUngNhip.nhoe` (chỉ nhoè đoạn chuyển cảnh): ngoài khoảng nhoè khung k của bản xuất = khung k−2 của bản không nhoè (RMSE 1,5 so k−2, 10,6 so k), tệp 3581 khung thay vì 3582 — hình trễ ~67 ms so với tiếng suốt bài.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/shared/hieuUng.ts › locNhoe` dùng `tmix=…:enable='between(t,…)'` — ffmpeg vẫn giữ hàng khung của tmix lúc tắt timeline nên khung ra bị dời (thử testsrc2: khung 15 ngoài khoảng = khung 14 nguồn).
 - **Cách sửa:** `locNhoeDoThi` — tmix ở nhánh phụ (`split`), chồng lên đúng các khoảng bằng `overlay …:enable` ⇒ ngoài khoảng khung y hệt bản không nhoè (RMSE 0), trong khoảng trùng khung nháp; `lenhXuat.ts` dùng hàm mới (nhãn `[vhx]`/`[vh_*]`). Test `creator.test.ts`, `khungNhap.test.ts`; xuất lại thật: 3582 khung, khung 60 = bản không nhoè. Commit trên nhánh polish-khungdu.
 - **Ảnh hưởng:** mọi bản xuất bật motion blur theo khoảng (velocity / punch / chuyển cảnh, không phải `nhoeTatCa`) từ khi có K2 — lệch môi 2 khung, cuối mất 1 khung.
 - **Bài học:** `enable` (timeline) KHÔNG an toàn cho bộ lọc có hàng khung (tmix, tblend…): nó chỉ bỏ xử lý chứ không bỏ trễ. Bộ lọc thời gian bật theo khoảng ⇒ chạy ở nhánh phụ rồi chồng theo khoảng; và so số khung + một khung ngoài khoảng với bản không bật hiệu ứng.
+
 ### 16/12/2026 — CT Lồng Tiếng (PBMCP): Claude Code ngoài app sửa bản dựng qua MCP mà không có phiên bản nào để So sánh / Quay về
 - **Triệu chứng:** Trợ lý trong app lưu một phiên bản cho mỗi lượt có sửa; Claude Code chạy ở terminal nối vào MCP của app ("Kết nối Claude Code") sửa bao nhiêu lệnh cũng không có bản `pb-*.json` nào — danh sách Phiên bản trống, không So sánh / Quay về được.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/TroLyAi.tsx › ketThucLuotNay` là chỗ DUY NHẤT gọi `luuPhienBanLuot`; lời gọi MCP ngoài đi `onTroLyGoi` ⇒ `luotNgoai.ts › taoGopLuotNgoai` (chỉ gộp ⌘Z bằng khoá `luot:mcp-…`) và không có ranh giới lượt nào để lưu; `phienBanTay.ts › loaiKhoa` lại xếp khoá đó là "ai" nên sửa tay cũng không đếm.
 - **Cách sửa:** `renderer/dung/phienBanNgoai.ts › GomPhienBanNgoai` nghe đầu/cuối từng lời gọi (`KhoaLuot.batDauGoi` mới của `taoGopLuotNgoai`): chuỗi = đúng chuỗi ⌘Z (nghỉ ≤ 90 s); chỉ lời gọi làm tăng bộ đếm lệnh mới tính; `truoc` = dự án trước lời gọi ghi đầu; lặng 3 s ⇒ lưu nguồn mới `mcp-ngoai` (chip "Claude Code"), lời gọi ghi sau trong cùng chuỗi lưu lại và THAY bản đó (`idThayNoiTiep`, main chỉ gỡ khi bản đó vẫn mới nhất + cùng nguồn); chuỗi mới / đóng trình dựng ⇒ lưu nốt. Test `phienBanNgoai.test.ts`, `luotNgoai.test.ts`, `shared/phienBan.test.ts`, `main/phienBan.test.ts`. Commit trên nhánh polish-pbmcp.
 - **Ảnh hưởng:** mọi lần dùng "Kết nối Claude Code" từ H3 tới nay — sửa của Claude Code ngoài chỉ hoàn tác được bằng ⌘Z ngay lúc đó, đóng app là mất đường về.
 - **Bài học:** tính năng "theo lượt" phải hỏi "lượt" của MỌI đường vào (trong app, CuongMini, công thức, MCP ngoài); đường không có ranh giới lượt thì tự dựng ranh giới bằng chính khoá gộp ⌘Z để một bước ⌘Z = một phiên bản.
+
 ### 16/12/2026 — CT Lồng Tiếng (PBMCP): L2 học phong cách từ link dài tải TRỌN video chỉ để đo 20 phút đầu
 - **Triệu chứng:** `phong_cach` với link video 2 giờ tải cả tệp (vài GB, có thể chạm hạn 10 phút) dù bộ đo chỉ đọc `TRAN_GIAY` = 1200 s đầu.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/main/phongCach.ts` gọi `taiBangYtDlp` (ytdlp.ts) — tham số yt-dlp cố định, không có cách giới hạn đoạn.
 - **Cách sửa:** tách `thamSoYtDlp(link, thuMuc, ffmpeg, { toiDaGiay })` thuần; có ffmpeg + giới hạn ⇒ `--download-sections "*0-<giây>"`; `phongCach.ts` truyền `toiDaGiay: TRAN_GIAY`; "Lồng tiếng link này" (`hangViec.ts`) không truyền ⇒ vẫn tải trọn. Không có ffmpeg ⇒ tải trọn như cũ. Test `phongCachNguon.test.ts`; thử thật yt-dlp với link .mp4 công khai 10 s, giới hạn 4 s ⇒ tệp 4,08 s, dòng `after_move:filepath` vẫn in đúng. Commit trên nhánh polish-pbmcp.
 - **Ảnh hưởng:** chỉ đường học phong cách từ link (L2).
 - **Bài học:** tải để ĐO thì giới hạn tải bằng đúng trần của bộ đo (dùng chung hằng số), đừng tải trọn rồi `-t` lúc đọc.
+
 ### 16/12/2026 — CT Lồng Tiếng (LECHKHUNG / K3): khung màu thật (tự kiểm / So sánh) vẫn lệch bản xuất một khung sau MAU vòng 3 — nguồn VFR, 25 fps, clip bắt đầu giữa tệp
 - **Triệu chứng:** `khungMau` ở giây t ra khung kế bên khung bản xuất: 30 fps đều clip từ 3,27 s ⇒ 30/30 mốc lệch; 25 fps 11/30 và 14/30; Pocket-giả 4K HEVC (29,97, khung đầu 0,033 s) 30/30; VFR 4K 13/30; clip dọc iPhone thật 20/20.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/shared/khungXuat.ts › cuaSoKhungXuat` (MAU) mô hình bản xuất thiếu hai điều đo được bằng ffmpeg 8.1: (1) `fps` đặt lưới theo khung nguồn ĐẦU TIÊN sau `-ss` rồi `setpts=PTS-STARTPTS` dời ô đó về 0 ⇒ ô n = ô lưới n + round((q0 − g)·30); (2) `-t` (đầu vào và đầu ra) đo từ khung đầu đọc được chứ không từ `-ss` (`-ss 0.49 -t 0.02` trên 25 fps vẫn ra khung 0,52 s) ⇒ cửa sổ `src/main/trinhDung.ts › khungMauThat` lọt khung sau mép; thêm mốc tua của bản xuất là `s3(a)` (mili giây).
 - **Cách sửa:** `cuaSoKhungXuat(a, tn, { n0, moc })` + `locCuaSo` (bộ lọc `trim=end=` — giờ bộ lọc tính từ `-ss`) cho khungMauThat (màu + người) và khung nháp (`main/khungNhap.ts`, clip chính + video phủ); `lechKhungDau` chuyển sang `main/khungDau.ts` (tua đúng `s3`). `khungXuatTai` mô phỏng đúng bản xuất — test khoá 10 ô đầu của 5 nguồn đọc từ bản xuất THẬT, thêm 29,97 / VFR rung + rơi khung. Đo lại cùng 10 ca trong app: 0/30 mọi ca; clip dọc iPhone thật 0/20. (Pocket 3 thật: cảnh gần như tĩnh — hai khung kề nhau chênh MSE 0,4 — không phân biệt được, không tính.)
 - **Ảnh hưởng:** tự kiểm / So sánh / chữ sau người / xoá phông ở khung xem có thể so nhầm khung kế bên với bản xuất (cảnh động ⇒ báo lệch giả hoặc che mất lệch thật).
 - **Bài học:** mô hình "bản xuất chọn khung nào" phải được kiểm bằng bản xuất THẬT đọc ra số khung (nguồn sọc nhị phân), không chỉ bằng chính mô hình — test cũ của MAU tự so mô hình với mô hình nên xanh mà vẫn sai.
+
 ### 16/12/2026 — CT Lồng Tiếng (LECHKHUNG): khung xem khi dừng sớm hơn bản xuất một khung (proxy đặt lại mốc lên lưới 1/30 + `<video>` lấy khung pts ≤ t)
 - **Triệu chứng:** dừng ở giây t, nền khung xem là khung nguồn TRƯỚC khung bản xuất hiện ở đó. Đo bằng nguồn sọc mã hoá số khung (30 mốc/clip): 30 fps đều, clip từ 2,02 s ⇒ 13/30 mốc lệch; từ 3,27 s ⇒ 28/30; 25 fps 24/30; 60 fps 14/30; nguồn giả kiểu Pocket 3 (4K HEVC 29,97) qua proxy ⇒ 30/30 (proxy cũ đặt khung đầu 0,033 s về 0 ⇒ cả clip sớm một khung); VFR 4K HEVC qua proxy 27/30; clip dọc iPhone thật 20/20.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/shared/tuLieu.ts › lenhProxy` không có `-fps_mode` ⇒ mp4 ép CFR, chép lại pts lên lưới k/fps từ 0; và `src/renderer/dung/TrinhDung.tsx › denClip` tua `<video>` thẳng tới giây nguồn của t — trình duyệt hiện khung pts ≤ t, còn bản xuất (`shared/lenhXuat.ts`, `-ss s3(a)` + `fps=30` làm tròn gần nhất trên lưới tính từ khung đầu sau mốc tua) chọn khung khác ở phần lớn mốc.
 - **Cách sửa:** proxy `-fps_mode passthrough -enc_time_base:v -1` (giữ y pts nguồn — `-1` chứ không `demux` vì ffmpeg-static 6.0 trong app chưa hiểu `demux`, đo: "Invalid time base"; khoá tệp proxy mới `sha1(k|proxy-pts)` ⇒ proxy cũ tự dựng lại rồi xoá); kênh mới `giayXemKhung` (`main/khungXem.ts`) trả giây nguồn ngay trước mép ô bản xuất (`shared/khungXuat.ts › giayXemKhungXuat`, cần ô khung đầu `n0` đo bằng `main/khungDau.ts`), `renderer/dung/khopKhungXem.ts` tua `<video>` tới đó khi dừng và `sangDung` đổi ngược về đúng t (phím ⌥←/→ không trôi). Test `khungXuat.test.ts`, `tuLieu.test.ts`, `khopKhungXem.test.ts`. Ô khung tính với dung sai 1e-3 khung (`oTai`): `currentTime` chỉ giữ tới µs, đọc ngược ra 15,99999 ⇒ ⌥→ từng đứng im một lần bấm. Đo lại: 30 fps (a 2,02 / 3,27), 25 fps (2,02 / 3,27), 60 fps (0 / 3,27), Pocket-giả 4K HEVC (0 / 3,27) + VFR 4K qua proxy mới (0 / 2,02) ⇒ 0/30 mọi ca; clip dọc iPhone thật 0/20; ⌥→/⌥← đi đúng một khung mỗi lần.
 - **Ảnh hưởng:** mọi bản trước: khung xem khi dừng (và mọi thứ vẽ từ `<video>`: LookXem, chữ đặt theo khung) có thể sớm hơn bản xuất một khung; nguồn 4K/HEVC qua proxy lệch cả clip. Còn lại: lúc ĐANG PHÁT vẫn là `<video>` chạy tự do; clip đổi tốc độ / ngược / đóng băng / có chuyển cảnh vào giữ cách cũ; clip thứ 2 trở đi của chuỗi nối thẳng còn lệch theo phần làm tròn số khung của từng clip trước (bản xuất làm tròn mỗi clip về số khung nguyên: 4 clip 1,01 s ⇒ 120 khung, clip 2 bắt đầu ở ô 30 chứ không 30,3) — chưa sửa.
 - **Bài học:** "giây t" phải đi kèm quy tắc chọn khung, và proxy chỉ được thay ĐỘ PHÂN GIẢI, không được thay thời gian — kiểm `ffprobe packet=pts_time` của proxy so nguồn, đừng tin mặc định của muxer.
+
 ### 16/12/2026 — CT Lồng Tiếng (LOI043): bước "Đọc lời nói" (doc_loi) báo "Chưa có mốc từng từ" trên mục lồng tiếng dù chuan_bi_nguon vừa trả đủ lời
 - **Triệu chứng:** smoke 0.4.2 (gói đóng, `--mock`): lượt Claude Code trên "Docker that" (131 s, `[VI].mp4` + `.vi.srt` bản dịch) — chuan_bi_nguon trả 26 câu, ngay sau đó doc_loi đỏ "Chưa có mốc từng từ — gọi tao_phu_de…". Tái hiện ở app dev: `docMocTu` = null, doc_loi lỗi.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/congCu/g1.ts › chuanBiNguon` coi "có .srt" là đủ (`coLoi`) nên không chạy Whisper ⇒ mục lồng tiếng chỉ có phụ đề DỊCH theo câu, không bao giờ có `.tu.json`; còn `congCu/loi.ts › docTuNguon` (doc_loi/xoa_theo_loi/bo_cau_quay_lai), `troLyCongCu.ts › phuDeDong`, `motionDung.ts › tuCuaDuAn` chỉ đọc `.tu.json` ⇒ lời có sẵn mà báo lỗi. (Bản mock không có model Whisper nên lam_viral cũng không lấy được mốc.)
 - **Cách sửa:** chuan_bi_nguon báo `mocTu: whisper|uoc-luong|khong` và CỐ Ý KHÔNG tự chạy Whisper khi nguồn đã có .srt (taoPhuDe ghi `<tên>.<mã dò được>.srt` ⇒ đè .vi.srt người dùng sửa tay, hoặc sinh mốc tiếng Anh lệch lời Việt) — chỉ nguồn CHƯA có lời mới chép như cũ; nguồn có .srt mà thiếu `.tu.json` ⇒ `renderer/dung/mocTuNguon.ts` dùng mốc ƯỚC LƯỢNG chia theo âm tiết (`shared/mocTuUoc.ts`, cờ `uocLuong`, câu báo — không phải lỗi) cho doc_loi/xoa_theo_loi/bo_cau_quay_lai/phu_de_dong/kieu_caption/chu_dong_tu_loi + bảng Sửa theo lời; cắt trên mốc ước lượng dò lặng thật rộng ±0,5 s (`suaTheoLoi.ts › lechMoc`); cat_tu_dem cố ý KHÔNG cắt theo mốc ước lượng, nói rõ lý do; soát/tu_kiem/lam_viral vẫn chỉ dùng mốc thật. Câu báo chỉ cách lấy mốc thật ("Tạo phụ đề") kèm lưu ý sẽ thay phụ đề đang có. Commit polish-loi043 33bc104b5, 4795d21de + commit chỉnh chuan_bi_nguon.
 - **Ảnh hưởng:** mọi mục lồng tiếng / mục nhập .srt sẵn: các công cụ theo lời báo lỗi giả, người dùng thấy bước đỏ dù lượt vẫn xong. Đo sau: doc_loi xanh, 346 từ (ước lượng); ước lượng so Whisper thật trên 2 mục thử: lệch đầu từ trung vị 0,08–0,32 s, p90 0,23–0,45 s, tối đa 0,6 s.
 - **Bài học:** "có lời" (câu) và "có mốc từng từ" là hai điều kiện khác nhau — kiểm đúng điều kiện công cụ phía sau cần; và khi đã có dữ liệu dùng được thì lùi êm kèm độ chính xác, không báo lỗi giả.
+
 ### 16/12/2026 — CT Lồng Tiếng (MAU043): nguồn thiếu thẻ màu (SD < 720 dòng) xuất ra lệch màu so với khung xem — vàng/đỏ/tím đổi sắc
 - **Triệu chứng:** nguồn H.264/HEVC không gắn thẻ màu (ffmpeg `testsrc2` / `smptebars`, máy quay cũ, bản quay màn hình SD): bản xuất lệch khung xem ΔE00 TB 3,5–4,4, p95 9,2 (đỏ 191,0,1 ⇒ 208,18,0; smoke 0.4.2: PSNR ~26 dB, "canvas ff1800 vs xuất fa0000" — lệch THẬT, không phải quản lý màu lúc chụp: đo cùng một đường <video> ⇒ canvas srgb cho cả hai tệp). Proxy của nguồn SD HEVC cũng lệch nguồn 3,46; khung màu thật (`khungMau`) khớp bản xuất nhưng lệch khung xem 3,58.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/shared/mau709.ts` (MAU 15/12) coi MỌI nguồn là YUV 709 (`setparams` chỉ gắn thẻ), còn Chromium (đo 16/12 trong app, ΔE 0 với ffmpeg theo ma trận nó dùng) đọc nguồn thiếu BẤT KỲ thẻ nào (ma trận/primaries/hàm truyền) theo chiều cao: < 720 ⇒ 601, ≥ 720 ⇒ 709; đủ 3 thẻ ⇒ theo thẻ ma trận (vd "Làm bánh" smpte170m/bt709/srgb ⇒ 601). `shared/tuLieu.ts › lenhProxy` phóng SD lên 720 dòng không thẻ ⇒ Chromium đổi sang đoán 709.
 - **Cách sửa:** `mau709.ts › theMauTuLog + maTranXem` (đúng quy tắc đo được), `TU_601` (zscale đổi ma trận 601 ⇒ 709 tv, ΔE 0,02–0,04), `locVaoNguon` (HDR ⇒ tuHdr, 601 ⇒ TU_601) đặt ngay sau đầu vào ở bản xuất (clip + video phủ), khung màu thật, khung nháp, tệp J7, siêu nét; proxy nguồn 601 đổi + gắn thẻ 709 (khoá proxy riêng). `docDacTinh`/`doTep` ghi `maTran` (bộ đệm cũ tự đo lại). Nguồn 709 giữ lệnh y như cũ. Test `mau709.test.ts` (15 dòng ffmpeg thật + kết quả Chromium), `lenhXuat.test.ts`, `tuLieu.test.ts`, `mauXuat.test.ts` (ffmpeg thật). Đo lại trong app: xem-vs-xuất SD 3,49 ⇒ 0,09; khungMau-vs-xem 3,58 ⇒ 0,15; proxy 3,46 ⇒ 0,02; HD không thẻ và nguồn bt709 thật vẫn 0. Commit trên nhánh polish-mau043.
 - **Ảnh hưởng:** mọi bản xuất từ nguồn SD thiếu thẻ (và nguồn gắn đủ thẻ 601) từ MAU 15/12; proxy nguồn SD codec nặng; tệp J7 (ngược/đóng băng) của các nguồn đó. Tệp siêu nét đã dựng trước bản sửa vẫn mang màu cũ (xem trước + xuất cùng đọc nên vẫn khớp nhau).
 - **Bài học:** "giả định cho nguồn thiếu thẻ" phải ĐO trên chính trình giải mã khung xem ở nhiều cỡ (SD/HD, dọc/ngang, thẻ thiếu một phần), không suy từ một nguồn HD; và một nguồn đi qua nhiều đường (xuất, proxy, J7, khung mẫu) ⇒ một hàm `locVaoNguon` dùng chung, đừng vá từng chỗ.
+
 ### 16/12/2026 — CT Lồng Tiếng (KHUNG043): chuỗi clip nối thẳng — hình bản xuất trôi khỏi tiếng, khung xem / khung màu thật lệch bản xuất từ clip thứ 2; clip 0,5× / 2× lệch khung
 - **Triệu chứng:** bản xuất làm tròn số khung TỪNG clip: 4 clip 1,01 s ⇒ hình 4,00 s, tiếng 4,04 s; 30 clip 0,51 s (kiểu cắt khoảng lặng) ⇒ hình 15,00 s, tiếng 15,30 s, clip cuối hình sớm hơn tiếng 290 ms (≈ 9 khung — lệch khẩu hình). Khung xem khi dừng (app dev ẩn, nguồn sọc mã hoá số khung, đếm mốc lệch / mốc đo theo clip 1→n): 30 fps 4 × 1,01 s ⇒ 1/13 · 4/13 · 7/13 · 12/12; 30 fps 0,77 s xen 1,01 s ⇒ 0 · 1 · 3 · 2 · 6; 25 fps ⇒ 1 · 3 · 4 · 4; VFR kiểu iPhone ⇒ 1 · 3 · 6 · 6; khung màu thật lệch y như vậy. Clip 0,5× / 2× (30 fps): khung xem 0 · 10 · 1 · 1 · 6, khung màu thật 23/23 · 13/13 · 1 · 18/18 · 5 (25 fps tương tự).
 - **Nguyên nhân:** `apps/ct-long-tieng/src/shared/lenhXuat.ts` (luồng hình mỗi clip `fps=30,…,trim=duration=<dài clip>`) — `fps` tự làm tròn số khung theo độ dài riêng của clip (round(dài·30)) trong khi tiếng giữ đúng độ dài ⇒ mép clip thứ k lệch Σ phần lẻ khung, trôi dần. Các đường xem (`src/main/khungXem.ts`, `src/main/trinhDung.ts › khungMauThat`, `src/shared/khungNhap.ts › keHoachKhung`) tính ô khung = giây dựng − đầu clip TRÊN TIMELINE và chọn clip theo giây dựng; clip đổi tốc độ đọc `-ss tn` (bản xuất `trim,setpts=(PTS-STARTPTS)/v` đặt lưới khung từ khung đầu q0, mỗi ô v/30 giây nguồn).
@@ -4687,18 +4766,21 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm `syncOrder: true` vào 5 spec; dời khối bài emb-0-8/emb-0-9 lên đầu `nhung-iot-chuyen-sau/s00-from-sand-to-a-blinking-led.mjs`. Seed lượt deploy kế tiếp sắp lại thứ tự CSDL theo file.
 - **Ảnh hưởng:** người học 4 khoá vào thẳng nội dung kỹ thuật mà không có phần "khoá này là gì, học để làm gì".
 - **Bài học:** khoá mới phải bật `syncOrder` ngay từ khung (`tao-khung-khoa-moi.mjs`); kiểm thứ tự bằng API thật sau deploy (bài đầu chương 0 phải là bài mở đầu), không tin thứ tự trong file.
+
 ### 21/12/2026 — Web (Tin nhắn) — messenger ép nền tối ở theme sáng, chữ tiếng Anh, "Ngoại tuyến" + nhãn "HỖ TRỢ" vàng khắp danh sách (MSGR2112)
 - **Triệu chứng:** /messages luôn tối dù người dùng chọn theme sáng; ô soạn ghi "Type a message..."; tiêu đề hội thoại ghi "Ngoại tuyến" (lộ trạng thái); góc trên luôn có viên "Đang hoạt động" (của chính mình, dễ đọc nhầm là của người kia); hàng hội thoại hỗ trợ mang nhãn "HỖ TRỢ" vàng/xanh — tài khoản admin có hàng chục hàng như vậy; tin trả lời lặp nguyên khối trích dẫn to trên nền gradient đặc; khung chat nổi không có phản hồi cảm xúc/trả lời/đã xem.
 - **Nguyên nhân:** `app/messages/page.tsx` trải `MAU_TOI` (lib/tinNhan/mauToi.ts) + nền `#14151d`/`#1a1b26` cứng; `PopoverNeo.tsx`, `ChuyenTiepModal.tsx` cũng trải `MAU_TOI`; menu/modal dùng hex tối cứng (`#0a0a14`, `#0e1218`, `#1c1d26`) + `white/[0.0x]`; `MessageInput.tsx` placeholder tiếng Anh; `ThreadHeader`/`ChatInfoPanel` rơi về chuỗi "Ngoại tuyến"; `ThreadList.tsx`/`ChatsPanel.tsx` vẽ huy hiệu cho mọi `type === 'ADMIN'`; `MiniChatDock.tsx` có bộ bong bóng/ô soạn riêng (MiniBubble/MiniComposer) thiếu tính năng.
 - **Cách sửa:** lớp biến `.ms-root` + `--ms-*` theo `html.theme-dark` (`styles/tin-nhan.css`), chủ đề màu từng đoạn chat (`lib/tinNhan/chuDe.ts`, localStorage); viết lại ThreadList/MessageList/MessageBubble/MessageInput/ChatInfoPanel/trang kiểu Messenger (Phosphor icon, mốc giờ 15 phút, ảnh "Đã xem", trích dẫn mờ phía trên bong bóng, 6 cảm xúc); khung nổi dùng lại MessageList/MessageInput (`gon`); chỉ hiện trạng thái khi online; hỗ trợ = icon tai nghe xám; băng kết nối chỉ hiện khi mất kết nối. Nhánh `ui/messenger-2112`.
 - **Ảnh hưởng:** mọi người dùng theme sáng thấy messenger lệch tông cả web; app desktop nhúng cùng trang (đã thêm luật `.ct-web-nhung .ms-trang/.ms-khung`).
 - **Bài học:** đừng ép bảng màu riêng cho một tính năng — đi qua biến theme; trạng thái người khác chỉ nói điều đang ĐÚNG (online), không suy ra "ngoại tuyến"; hai bề mặt cùng một việc (trang + khung nổi) phải dùng chung component, không thì tính năng lệch nhau mãi.
+
 ### 21/12/2026 — Web (/feed) — khảo sát trong bài gần như vô hình ở theme sáng (POLLMO2112)
 - **Triệu chứng:** bài có khảo sát trên /feed (vd bài "'👍'.length") hiện các lựa chọn nhạt tới mức gần như không đọc được ở theme sáng; theme tối nhìn bình thường.
 - **Nguyên nhân:** `frontend/src/components/social/PostPoll.tsx` cố định màu cho nền tối — chữ lựa chọn `#e2e8f0`, nền/viền `rgba(255,255,255,0.02–0.08)` — trên nền thẻ trắng thì chữ xám rất nhạt + viền vô hình.
 - **Cách sửa:** đổi sang biến theme (`--text-primary`, `--bg-card`, `--bg-surface`, `--border-color`), thanh phần trăm `--bg-surface-hover` / tím thương hiệu 18%, chữ 13,5px; nhánh `ui/feed-khampha-2112` (lượt nâng cấp feed kiểu Facebook).
 - **Ảnh hưởng:** mọi khảo sát trên feed/hồ sơ ở theme sáng (mặc định của khách chưa đăng nhập) từ khi có tính năng khảo sát; không mất dữ liệu.
 - **Bài học:** màu trong component dùng chung phải đi qua biến theme — mã hex "hợp nền tối" là lỗi câm ở theme còn lại; chụp CẢ hai theme khi soát giao diện.
+
 ### 21/12/2026 — Web (giao diện) — toast luôn nền tối giữa trang sáng; màu nhóm menu chỉ ~2:1 trên nền sáng (UIV3NEN2112)
 - **Triệu chứng:** ở theme sáng, mọi toast (sonner) hiện khối đen `#12121a` + chữ `#e2e8f0` giữa trang trắng, richColors tô kín xanh/đỏ; ô icon menu/⌘K/ngăn điện thoại tô màu nhóm neon 500 (`#f59e0b`, `#06b6d4`, `#f43f5e`…) chỉ ~2:1 trên nền trắng — dưới ngưỡng 3:1 của WCAG 1.4.11 cho đồ hoạ.
 - **Nguyên nhân:** `components/providers/ToasterProvider.tsx` cứng `theme="dark"` + style nội tuyến nền tối (nằm NGOÀI ThemeProvider nên không đọc được theme); `components/layout/nav/navLabels.ts › MENU_HUE` chọn màu cho nền tối rồi dùng cho cả hai theme.
@@ -4747,6 +4829,7 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa (commit sau 913beb4e7):** thêm `min-h-0` cho cột + thẻ, nút đánh giá `shrink-0`, tiêu đề thẻ lặp lại trên mặt sau, phím Space/Enter lật · 1–4 đánh giá · Esc thoát, nhãn trợ năng.
 - **Ảnh hưởng:** ôn thẻ Sổ tay mọi ngôn ngữ; thẻ ngắn không đổi.
 - **Bài học:** vùng cuộn trong flex cột luôn cần `min-h-0` ở MỌI tầng cha flex — thiếu một tầng là cuộn chết câm.
+
 ### 21/12/2026 — Web (Code Lab) — "Nạp code" lượt nộp ghi đè nháp không hỏi, sai tab ngôn ngữ; lượt nộp không có cột ngôn ngữ (CLNAP2112)
 - **Triệu chứng:** đề đa ngôn ngữ (Lab check-in): đang ở Python, bấm "Nạp code" một lượt JS ⇒ tab vẫn Python, editor về code khởi đầu Python, nháp Python mất không cảnh báo; nạp lại bản Python cũ cũng xoá nháp đang gõ không hỏi; bảng lượt nộp không ghi ngôn ngữ, "Nhanh nhất" gộp JS (trình duyệt) với Java (máy chấm máy chủ).
 - **Nguyên nhân:** `frontend/src/app/code-lab/[trackSlug]/[exerciseSlug]/page.tsx` (nút "Nạp code") gọi `setFiles(s.code)` — thay TOÀN BỘ tệp mọi ngôn ngữ, không đổi `ngon`, không hỏi; `LuotNopTomTat.tsx` lấy min `ms` trên mọi lượt.
@@ -4774,6 +4857,7 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** mẹo/ví dụ theo dạng bài (order: kéo/↑↓; table chữ: gõ, không phân biệt hoa thường; table chọn; choice giữ nguyên); Ex26 ghi chú phiên bản + `npm install -D json-server@0.17.4`, gợi ý chung PE `npx json-server@0.17.4 …`; câu "dev.cmd" nhận thêm dạng có `@0.17.4`. JSON xuất lại bằng `codelab-xuat-de.mjs`. Commit `[CHỜ NẠP]`.
 - **Ảnh hưởng:** người học cài json-server mới nhất thì code đúng theo bài vẫn có thể chạy khác trên máy (id chuỗi, `_expand` không gắn quan hệ).
 - **Bài học:** mọi lệnh cài công cụ trong bài phải ghim phiên bản mà bài/máy chấm giả định; văn mẫu sinh tự động phải theo dạng bài.
+
 ### 21/12/2026 — Web (Bảng tin) — /saved "4 bài viết" mà tab Tất cả trống; ba chấm → "Lưu bài viết" không làm gì; hộp "Gửi qua Messenger" lệch khỏi màn hình (FEEDSAVED2112)
 - **Triệu chứng:** /saved ghi "4 bài viết · 1 bộ sưu tập" nhưng tab "Tất cả 4" luôn "Chưa có bài viết nào", chọn "IT 4" có bài rồi quay lại vẫn trống; menu ba chấm → "Lưu bài viết" chỉ đóng menu; ở 1024×660 mở Chia sẻ → Gửi qua Messenger giữa một bài dài thì đầu hộp + nút Đóng chui dưới thanh trên, đáy hộp nằm dưới màn hình.
 - **Nguyên nhân:** `frontend/src/app/saved/page.tsx` — query bài có `enabled: activeTab !== null`, mà tab Tất cả CHÍNH LÀ `null` ⇒ không bao giờ gọi API (và backend cũng không có tuyến "tất cả"); `total` ở `social.service.ts › listCollections` cộng lượt lưu từng bộ sưu tập (bài ở 2 bộ đếm 2 lần). `PostCard.tsx` — nút menu "Lưu bài viết" có `onClick={() => setShowMoreMenu(false)}` và không gì khác. `SendToMessengerModal` render `fixed inset-0` TRONG thẻ bài, mà thẻ bài nằm trong motion.div có transform ⇒ `fixed` neo theo thẻ bài, không theo viewport.
@@ -4794,12 +4878,14 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** đo bề rộng từng ký tự theo bảng advance-width DejaVu (Book/Bold/Mono, có dấu tiếng Việt lấy theo chữ gốc), biên an toàn 4%, từ quá dài cắt kèm "…"; tiêu đề thẻ code/quiz có code cho tối đa 3 dòng. Test `mauAnh.test.ts`.
 - **Ảnh hưởng:** chỉ ảnh bài đăng SAU bản sửa; 5 ảnh đã đăng 03/12 giữ nguyên (không vẽ lại ảnh trên R2).
 - **Bài học:** librsvg không đo chữ trước ⇒ ước lượng phải dựa trên số đo phông THẬT ở môi trường vẽ (Debian/DejaVu), không theo ảnh xem thử trên Mac (Helvetica hẹp hơn).
+
 ### 21/12/2026 — Web (Xưởng mô phỏng `/simulation`) — đợt 2: nhãn chặng sai chiều, header không theo tuỳ chọn, câu tuyệt đối (SIMDOT2-2112)
 - **Triệu chứng:** NAT vẽ địa chỉ công khai trên chặng máy→router (và ngược lại lúc trả về); Xác thực chọn cookie mà bước hết hạn hiện `Authorization: Bearer`; REST 204 vẫn "tuần tự hoá JSON" + `Content-Length: 0`, GET có Authorization trả `Cache-Control: public`; Middleware mã mẫu lộ `&#39;`; Stream bước cuối giữ số dòng cũ; hướng luồng chỉ thấy qua màu.
 - **Nguyên nhân:** lời/nhãn/headers viết tay trong `frontend/src/components/simulation/scenarios/*.ts` không rẽ theo tuỳ chọn (`store`, `status`) hoặc gắn sai `edge`; `ops` thiếu bước cập nhật; `canvasRenderer.ts` không có dấu hiệu chiều ngoài màu.
 - **Cách sửa (nhánh `sim/ra-soat-2112`):** tách chặng NAT 6→8 bước, headers/lời rẽ theo tuỳ chọn, thêm bước `refresh-res`, preflight CORS khi "Khác origin", 204 không thân/không Content-Length (RFC 9110 §8.6); mũi tên + nhãn TỪ/TỚI trên canvas, dòng "Từ → Tới" + mục "Nguồn & đọc thêm" (`Scenario.references`) ở Bảng soi; ~30 kịch bản đính chính theo RFC/Node/Express/PostgreSQL docs có phiên bản.
 - **Ảnh hưởng:** chỉ nội dung giảng dạy của Xưởng mô phỏng (người học có thể hiểu sai NAT, cookie, cache); không ảnh hưởng dữ liệu.
 - **Bài học:** mọi chuỗi/headers phụ thuộc tuỳ chọn phải rẽ theo đúng tuỳ chọn đó; chạy `build()` cho MỌI tổ hợp + `panelStateAt` từng bước để soát hình–lời, đừng chỉ xem nhánh mặc định.
+
 ### 21/12/2026 — Web (/algorithms) — ô Custom input bỏ âm thầm mẩu sai; ô nhập lệch mã khi đổi thuật toán (ALGOINPUT2112)
 - **Triệu chứng:** Bubble Sort nhập `3,foo,2` rồi Apply ⇒ chạy `[3,2]`, không cảnh báo; chuyển sang Two Sum ô vẫn giữ `3,foo,2` trong khi mã mẫu dùng mảng khác; không đổi được target của Binary Search/Two Sum.
 - **Nguyên nhân:** `frontend/src/components/algorithms/AlgorithmVisualizer.tsx` — `customInput.split(...).map(Number).filter(Number.isFinite)` vứt mọi mẩu không phải số; đổi thuật toán không đồng bộ `customInput`; không có ô target.
@@ -4834,36 +4920,42 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `GraphTracer(…, true)`, thêm `clearEdge`/`unvisit` vào engine; Dijkstra giữ `prev`, log chọn đỉnh/relax/đường đi cuối, nêu tiền đề trọng số ≥ 0; Subset Sum mỗi ô một bước + ô nguồn + truy vết tập con; Tree hoạt hoạ đủ 4 kiểu; Binary Search/Two Sum log lo/hi/mid + lý do; Array1DView thêm chỉ số + ký hiệu ▲/✓ + chú giải (không chỉ màu).
 - **Ảnh hưởng:** hình minh hoạ dạy sai về cây đường đi ngắn nhất; không mất dữ liệu.
 - **Bài học:** hình mô phỏng là nội dung — mỗi lần cải thiện phải gỡ trạng thái cũ, và kiểm bằng chạy mã ngoài trình duyệt (tracer giả) cho cả ca biên.
+
 ### 21/12/2026 — App CT Lồng Tiếng (dựng) — đổi tốc độ 1× → 1,8× → 1× làm mất 5/17 lớp phủ, chỉ ⌘Z mới lấy lại (LOPTOC2112)
 - **Triệu chứng:** clip 16,3 s, 17 lớp phủ; kéo thanh tốc độ lên 1,80× (clip còn 9,1 s) rồi về 1,00× ⇒ còn 12 lớp, lớp chồng mép bị xén; chỉ hoàn tác các bước tốc độ mới phục hồi. Video phủ (B-roll/góc 2) thì không bao giờ dời khi cắt/chèn/đổi tốc độ.
 - **Nguyên nhân:** `src/shared/lenh.ts` nhánh `suaClip {toc}` dời lớp bằng `dieuChinhDai` (`src/shared/chuoi.ts:187`) — clip ngắn lại ⇒ gọi `doiKhiXoa` = XOÁ khoảng [cuối mới, cuối cũ] kiểu ripple-delete ⇒ lớp nằm trọn ở đuôi clip bị bỏ; quay về 1× chỉ chèn khoảng trống. Speed ramp (`apTocDo`) thì đúng vì dùng `thayTocClip` (ánh xạ theo nội dung). `doiKhiXoa`/`doiKhiChen`/`doiThoiGian` bỏ sót `videoPhu`.
 - **Cách sửa:** `suaClip {toc|duongCong}` dùng `thayTocClip` (lớp trong clip co/giãn theo khúc nguồn, phía sau dồn theo, không bỏ gì); video phủ dời/xén cùng lớp phủ; `apDung` bọc kiểm "lệnh không phải xoá mà làm mất lớp/video phủ" ⇒ `canhBao` nêu tên lớp + ⌘Z (toast); thêm cờ dự án `lienKet: false` + lệnh `datLienKet` (tự do: lớp đứng yên, lớp vượt cuối được giữ và tự hiện lại). Test `src/shared/baoToanLop.test.ts` (7/14 đỏ trên mã cũ). Nhánh `ctlt/p0p1-2112`.
 - **Ảnh hưởng:** mọi dự án đổi tốc độ clip bằng thanh trượt/bảng thuộc tính/AI `suaClip toc` từ khi có tính năng; dữ liệu mất thật nếu lưu sau khi đổi (tự lưu 0,7 s) mà không hoàn tác.
 - **Bài học:** hai đường code cho cùng một ý (đổi tốc độ qua `suaClip` vs `tocDo`) thì một đường sẽ sai — gom về một hàm; thao tác không mang tên "xoá" thì không được xoá dữ liệu người dùng mà không báo.
+
 ### 21/12/2026 — App CT Lồng Tiếng (dựng) — "Tự cắt theo nhịp" luôn báo "Chưa có đoạn con" dù đã lưu đoạn + gắn sao ở "Xem bản gốc"; đoạn con có lúc mất (DOANCON2112)
 - **Triệu chứng:** ở "Xem bản gốc" lưu đoạn 0:00–0:05, gắn 3/5 sao (mở lại nguồn vẫn thấy); về Dựng, lọc 1/3 sao ⇒ "Chưa có đoạn con", timeline giữ nguyên — cả clip đơn lẫn Multicam, cả sau khi mở lại dự án; người dùng phải "tạo lại đoạn" sau khi mở lại.
 - **Nguyên nhân:** hai bản dữ liệu cho cùng một mục: `src/renderer/TrinhPhat.tsx` (`chay`, ~dòng 147) đọc dự án TỪ ĐĨA, thêm `doanCon` rồi ghi đĩa; `TrinhDung` vẫn mở cùng mục với lịch sử trong bộ nhớ không hề biết ⇒ `catTheoNhip` (`src/shared/lenh.ts`) chạy trên bản không có đoạn con; lần tự lưu kế tiếp của trình dựng (0,7 s sau bất kỳ sửa nào) GHI ĐÈ tệp ⇒ đoạn con mất. Lọc sao (`sao >= saoToiThieu`) và ID nguồn/multicam KHÔNG phải nguyên nhân (đoạn con không mang mã nguồn; 5 sao ≥ 3).
 - **Cách sửa:** `src/renderer/duAnDangMo.ts` — trình dựng đăng ký bản đang mở; màn xem nguồn của cùng mục nạp và chạy lệnh QUA trình dựng (chung lịch sử ⌘Z, chung tự lưu; chuỗi lệnh gộp một bước, kiểm cả chuỗi trước khi áp); không có trình dựng mở ⇒ đọc/ghi đĩa như cũ. Test `src/renderer/duAnDangMo.test.ts` (mô hình cũ tái hiện lỗi + clip đơn/Multicam, undo/redo, lưu/mở lại).
 - **Ảnh hưởng:** mọi đoạn con / sao / mốc nguồn tạo ở "Xem bản gốc" trong lúc trình dựng đang mở cùng mục — không tới được trình dựng và dễ bị ghi đè mất.
 - **Bài học:** một dữ liệu chỉ được có MỘT chủ đang sửa; màn phụ phải đi qua chủ đó chứ không tự đọc/ghi tệp song song.
+
 ### 21/12/2026 — App CT Lồng Tiếng (phiên bản) — "Quay về phiên bản này" không về được trạng thái TRƯỚC chuỗi lệnh; bản Tự lưu chỉ đưa về ≈ hiện tại (PBTRUOC2112)
 - **Triệu chứng:** dự án "How Hackers…" từ 1 clip/12:05,2/13 lớp/1080p thành 3 clip/0:59,3/9 lớp/720p sau thử cắt/chèn; bản Tự lưu 05:31:42 giữ đúng trạng thái cũ ở `truoc` nhưng nút "Quay về phiên bản này" + câu "Thay bản dựng hiện tại bằng phiên bản HH:MM?" đưa về `sau` (= bản thử) ⇒ không có đường nào trong app về bản 12:05 (user phải thoát app, khôi phục bằng Finder).
 - **Nguyên nhân:** `src/renderer/dung/phienBanDung.ts:87` `lenhQuayVe` luôn dùng `pb.sau`; `KhungSoSanhPb` (`PhienBanTroLy.tsx`) chỉ một nút, câu xác nhận không nói đích dài bao nhiêu / mấy clip / mấy lớp; `phienBanTay.quayVe` chỉ lưu bản hiện tại khi còn lệnh tay chưa lưu.
 - **Cách sửa:** `lenhQuayVe(pb, ben)` (mặc định `sau` — tương thích); hai nút "Về bản TRƯỚC (12:05,2 · 1 clip · 13 lớp · 1080p)" / "Về bản SAU (…)", xác nhận ghi đúng đích; trước khi áp LUÔN lưu phiên bản "Trước khi quay về …" của trạng thái hiện tại (cho phép trùng); vẫn MỘT lệnh `quayVePhienBan` (⌘Z), không xoá phiên bản nào. Test `src/renderer/dung/phienBanTruoc.test.ts`; thử thêm trên BẢN SAO JSON của dự án thật: kết quả trùng băm với tệp TRƯỚC (bỏ `capNhat`).
 - **Ảnh hưởng:** mọi bản Tự lưu / Sửa tay (sau ≈ hiện tại) — người dùng tưởng đã có điểm khôi phục nhưng không về được; bản 0.4.8 đang cài vẫn thiếu nút này cho tới khi phát hành bản mới.
 - **Bài học:** nút khôi phục phải nói rõ ĐÍCH (độ dài, số clip, số lớp, chất lượng) và tạo điểm lùi trước khi ghi đè; một bản ghi có hai trạng thái thì phải cho chọn cả hai.
+
 ### 21/12/2026 — App CT Lồng Tiếng (dựng) — cảnh báo cắt mất lớp nhắc nút "Liên kết lớp" không tồn tại; nút "Về bản TRƯỚC" tràn khung phiên bản (LIENKETUI2112)
 - **Triệu chứng:** app thử (chế độ mock, CDP 9461): toast "…hoặc tắt "Liên kết lớp"…" nhưng giao diện không có công tắc nào; nút "Về bản TRƯỚC (12:05,2 · 1 clip · 13 lớp · 1080p)" rộng 284 px trong khung 270 px.
 - **Nguyên nhân:** commit `ffbbbeaac` thêm lệnh `datLienKet` + câu cảnh báo (`src/shared/lenh.ts`) mà chưa có nút; `PhienBanTroLy.tsx` hàng nút không xuống dòng (`white-space: nowrap` của `.nut`).
 - **Cách sửa:** nút "Liên kết lớp bật/tắt" (aria-pressed) trên thanh công cụ trình dựng (`TrinhDung.tsx`, cạnh "Xem bản gốc") gọi `datLienKet`, ⌘Z được; hàng nút So sánh `flex-wrap` + nút `white-space: normal`. Kiểm trong app thử: bấm ⇒ `lienKet:false`, đổi tốc độ 2× lớp đứng yên, ⌘Z về mặc định; nút TRƯỚC còn 268/270 px.
 - **Ảnh hưởng:** chỉ nhánh `ctlt/p0p1-2112` (chưa phát hành).
 - **Bài học:** câu hướng dẫn trong thông báo phải trỏ tới thứ có thật trên giao diện — kiểm bằng app thử, không chỉ test logic.
+
 ### 21/12/2026 — App CT Lồng Tiếng — mặt nạ bám vật đặt ở 8,6 s nhưng bản xuất có ô mờ ở 0:00 (MNKHOANG2112)
 - **Triệu chứng:** kiểm thử "MẶT NẠ BÁM VẬT": Bám theo vật tạo 23 khoá 8,6→10,9 s, bản xuất làm mờ đúng con mèo, NHƯNG còn một ô mờ ở cảnh khác lúc 0:00 (bản xuất trước khi thêm mặt nạ không có).
 - **Nguyên nhân:** `apps/ct-long-tieng/src/shared/matNaClip.ts › hinhTai` kẹp về khoá đầu với mọi giây trước nó, và vùng mặt nạ không có phạm vi thời gian ⇒ vùng áp CẢ clip, giữ vị trí khoá đầu (cả khung xem lẫn `luongMatNaXuat`).
 - **Cách sửa (nhánh `ctlt/mat-na-2112`, CHƯA chạy test — chờ duyệt):** thêm `vao?/ra?` (giây nguồn) cho vùng + `vungHieuLucTai` lọc ở `vungCuaLuong` (khung xem + bản xuất); Bám theo vật đặt khoảng = dải khoá; vùng cũ / vẽ tay KHÔNG tự đổi — chỉ cảnh báo "áp cả clip" / "qua cắt cảnh" + nút đặt khoảng. Test `src/shared/matNaKhoang.test.ts`.
 - **Ảnh hưởng:** mọi mặt nạ có khoá bắt đầu sau đầu clip, trong mọi bản xuất từ khi có J3; dự án cũ mở lại giữ nguyên hiệu ứng (theo yêu cầu tương thích).
 - **Bài học:** dữ liệu có khoá thời gian phải mang luôn phạm vi hiệu lực; "kẹp về khoá gần nhất" ngoài dải khoá là quyết định ngữ nghĩa, không phải mặc định vô hại.
+
 ### 21/12/2026 — App CT Lồng Tiếng — Xoá & tái tạo nền: máy lia ⇒ nửa vùng xoá sọc ngang + bậc gãy (XOAVATTROI2112)
 - **Triệu chứng:** script thử `apps/ct-long-tieng/scripts/thu-tai-tao-nen.ts` ca "lia" (máy lia 2 px/khung, logo cố định): engine báo 100% điểm mượn từ khung khác nhưng nửa trái vùng logo nhoè sọc, có bậc gãy chéo; PSNR vùng xoá chỉ 23,8 dB.
 - **Nguyên nhân:** `src/shared/taiTaoNen.ts › uocLuongDich` lấy phần lẻ bằng parabol trên sai khác TUYỆT ĐỐI ⇒ bị hút về số nguyên, cộng dồn qua 44 khung trôi 2,5 px (ảnh nhỏ) ≈ 3,6 px gốc; `lapKhung` tin tuyệt đối vào độ dời cộng dồn khi mượn từ khung xa.
@@ -4877,24 +4969,28 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa (nhánh `ctlt/mat-na-2112`):** bộ bám TS mới `src/shared/bamVat.ts` (`BoBamVat`) + `src/main/bamVatChay.ts` (giải mã ffmpeg rgb24 15 khung/s, cạnh dài 512, tính xoay metadata) thay Vision cho "Bám theo vật": tách điểm VẬT bằng histogram màu trong hộp so vành nền (bỏ điểm lẻ loi), so mẫu RGB có cắt sai khác (điểm bị che chỉ góp hằng số), dự đoán bằng hồi quy vận tốc trên phép đo rõ; vật bị che một phía ⇒ khoảng sai khác phẳng, chọn ĐẦU khoảng đi theo vật (gần dự đoán, giữ phía cả đợt). Test `src/shared/bamVat.test.ts` (tái hiện cảnh `bam.mp4`: ≤ 3 px suốt đường, kể cả lúc bị che); đo thêm trên `bam.mp4` THẬT giải mã bằng ffmpeg (đáp án lấy từ khung): TB 0,73–0,75 px, max 2,4 px.
 - **Ảnh hưởng:** mọi mặt nạ dùng "Bám theo vật" (khoá sai ⇒ che/mờ/xoá lệch khỏi vật). Bám LỚP/sticker (`hinhAi.ts`, `trinhDung.ts`) vẫn dùng Vision — chưa đổi.
 - **Bài học:** độ tin do thư viện tự báo không phải bằng chứng bám đúng — phải đo trên cảnh có đáp án; khi đi tìm điểm tốt nhất trên bề mặt PHẲNG (vật bị che một phía) thì "điểm thấp nhất" là ngẫu nhiên, phải dùng cấu trúc của khoảng phẳng; lấy mẫu lưới đều gây răng cưa chẵn/lẻ, làm tròn quanh tâm bán nguyên gây lệch 0,5 px đều.
+
 ### 21/12/2026 — App CT Lồng Tiếng (Dựng › Phụ đề) — câu sửa chưa lưu vẫn bị xuất câu cũ, không cảnh báo (PHUDECHUALUU2112)
 - **Triệu chứng:** sửa chữ một câu phụ đề nhưng chưa bấm "Lưu N câu đã sửa" (nút nằm dưới đáy danh sách dài) ⇒ preview và bản xuất vẫn dùng câu cũ, hộp Xuất không nhắc gì (người dùng thử trên dự án YouTube 3 clip/59,2 s).
 - **Nguyên nhân:** `src/renderer/dung/PhuDeNangCao.tsx › SuaCau` giữ bản nháp trong state cục bộ của danh sách; `HopXuat.tsx` không biết có nháp nên xuất thẳng tệp `.srt` đã lưu.
 - **Cách sửa (nhánh `ctlt/ai-thu-2112`, CHƯA build/chạy trong app — chờ duyệt):** kho nháp chung `dung/phuDeChuaLuu.ts` (+4 test đơn vị); thanh Lưu dính đầu danh sách + dòng "● N câu CHƯA LƯU"; hộp Xuất hỏi "Lưu rồi xuất / Xuất bản đã lưu / Huỷ", lưu xong chờ phụ đề mới nạp lại rồi mới xuất (quá 5 s ⇒ báo lỗi, không xuất câu cũ). Không tự lưu âm thầm.
 - **Ảnh hưởng:** mọi người sửa phụ đề rồi xuất; không mất dữ liệu (tệp `.srt` chỉ đổi khi bấm Lưu). Xuất tự động của Trợ lý KHÔNG bị chặn bởi hộp hỏi (giới hạn còn lại).
 - **Bài học:** trạng thái "đã sửa nhưng chưa lưu" phải nhìn thấy được ở MỌI chỗ tiêu thụ dữ liệu đó (preview, xuất), không chỉ ở ô đang sửa.
+
 ### 21/12/2026 — App CT Lồng Tiếng (Làm sạch tiếng) — "Dò + học ồn" khử ồn gần như không tác dụng khi ồn to hơn −50 dBFS (AFFTDNNF2112)
 - **Triệu chứng:** A/B trên nguồn tự dựng ồn hồng SNR 10 dB: nền trong khoảng lặng chỉ giảm ~2 dB (−30,2 → −32,3 dBFS, đo độc lập); SNR 20 dB giảm nhiều hơn chỉ nhờ cổng phổ khử vang chứ không nhờ khử ồn.
 - **Nguyên nhân:** `src/shared/lamSachThu.ts › chuoiLamSach` dựng `afftdn=nt=c:bn=<15 dải>:nr=..:rf=-80` mà không đặt `nf`; `bn` của afftdn là HÌNH phổ tương đối quanh sàn `nf` (mặc định −50 dBFS) ⇒ ồn −30 dBFS bị coi là "lời". Đo bằng ffmpeg: cùng chuỗi + `nf=<sàn đo>` ⇒ −30,2 → −39,5 dBFS (SNR10), −40,2 → −49,5 (SNR20); nr 18 hay 28 gần như không khác.
 - **Cách sửa (nhánh `ctlt/ai-thu-2112`, CHƯA build/chạy trong app — chờ duyệt):** thêm `:nf=<nenDb kẹp −80…−20>` khi có hồ sơ + sàn đo; test đơn vị mới trong `lamSachThu.test.ts` (chưa chạy).
 - **Ảnh hưởng:** mọi dự án bật khử ồn có hồ sơ học từ đoạn lặng; dự án cũ đã lưu cấu hình sẽ khử mạnh hơn sau bản sửa (cần cân nhắc khi phát hành). Nguồn sạch không bị ảnh hưởng (không có hồ sơ ⇒ nhánh `nf=…:tn=1` cũ).
 - **Bài học:** tham số bộ lọc ffmpeg phải kiểm bằng tín hiệu có SNR biết trước và đo ở khoảng lặng, không tin con số "đã áp dụng" hay bộ đo nội bộ của chính app.
+
 ### 21/12/2026 — App CT Lồng Tiếng (Tách giọng / nhạc) — tắt app giữa lúc tách để lại demucs mồ côi + thư mục tạm (DEMUCSMOCOI2112)
 - **Triệu chứng:** bản 0e0aa5fb6, userData thử: bấm tách giọng/nhạc rồi thoát app (SIGTERM tiến trình Electron) ⇒ `python -m demucs.separate` vẫn sống với PPID 1, RSS ~1,35 GB, và `tu-lieu/<khoá>.tach-tam/` (vao.wav + 955717e8/) nằm lại. Rời dự án giữa chừng cũng KHÔNG dừng tách (khác Phụ đề tự động, dừng trong < 7 s).
 - **Nguyên nhân:** `src/main/congCuAi.ts` sinh demucs/pip bằng `spawn` trần, không gắn `theoMuc` và không có ai giết tiến trình con khi `before-quit`; Electron không tự giết con. Thư mục tạm chỉ được dọn trong `finally` của job — app đã thoát thì không chạy.
 - **Cách sửa (nhánh `ctlt/ai-thu-2112`, CHƯA build/chạy — chờ duyệt):** `giuCon()` ghi sổ tiến trình Python nặng (pip, demucs, whisper), `dungConKhiThoat()` gửi SIGTERM trong `before-quit`. Lần tách sau vốn đã `rm` `.tach-tam` trước khi chạy (đo: mở lại app, tách lại xong trong 74 s, không còn thư mục tạm). Việc có nên dừng tách khi rời dự án hay không để chủ app quyết (kết quả tách gắn theo tệp, không theo dự án).
 - **Ảnh hưởng:** máy người dùng tốn CPU + ~1,3 GB RAM tới khi demucs tự chạy xong sau khi đã tắt app; nếu mở lại và tách ngay thì hai tiến trình cùng ghi một thư mục tạm.
 - **Bài học:** mọi tiến trình con nặng phải có chủ sở hữu rõ và được dọn khi thoát; kiểm bằng `ps -o ppid` sau khi tắt app, không chỉ xem giao diện.
+
 ### 21/12/2026 — App CT Lồng Tiếng (Làm sạch tiếng › Nghe thử A/B) — số "nền" A→B báo tăng trong khi khoảng lặng thật yên hơn (AB10PV2112)
 - **Triệu chứng:** người dùng thấy nền −51,4 → −49,5 dBFS (+1,9 dB) sau làm sạch. Tái hiện trên nguồn sạch tự dựng (bản 0e0aa5fb6): app báo −74,2 → −58,3 (+15,9 dB) trong khi RMS khoảng lặng đo độc lập −94,1 → −103,6.
 - **Nguyên nhân:** `src/main/lamSachThu.ts › doNhanh` lấy phân vị 10 % mọi khung 50 ms (bỏ khung < −110 dB) RIÊNG cho từng bản. Ở nguồn sạch p5 −92 / p10 −74 / p25 −32 — chỉ cần cổng âm làm thêm vài khung im tuyệt đối là chỉ số trượt sang đuôi lời. Tính lại độc lập ra đúng −74,2 / −58,3.
@@ -4908,18 +5004,21 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa (nhánh `ctlt/ai-thu-2112`):** `phuDeChuaLuu.ts › daNapCauMoi` — chỉ xuất khi `cauVi` đã có ĐỦ các câu vừa lưu (cùng mốc ±0,05 s, cùng chữ); hết 5 s chưa có ⇒ báo lỗi, không xuất. `SuaCau` đọc lại từ đĩa khi kho nháp của mục bị xoá lúc danh sách đang mở. Test `phuDeChuaLuu.test.ts` (+2). Kiểm lại trên app thử: bản xuất có cả phụ đề mềm lẫn cứng "KIEM THU BETA 2112", danh sách hết báo chưa lưu.
 - **Ảnh hưởng:** chỉ đường "Lưu rồi xuất" (mới thêm cùng nhánh, chưa phát hành); xuất thường không bị.
 - **Bài học:** "dữ liệu đã đổi" ≠ "dữ liệu đã sẵn sàng" — chờ đúng nội dung mong đợi, đừng chờ lần đổi đầu tiên; và kiểm bản xuất bằng khung hình thật, không chỉ luồng phụ đề mềm.
+
 ### 21/12/2026 — Web (Bảng tin "Học mỗi ngày") — bot có thể đăng lại bài cũ: hết thư viện thì lặp bài >120 ngày, và lịch sử chỉ đọc 200 bài (HOCLAP2112)
 - **Triệu chứng:** (chưa xảy ra trên prod vì FEED_HOC_AUTOPOST đang tắt) mô phỏng: đăng hết 72 bài thì sau 120 ngày bot đăng lại bài cũ; khi tổng bài kênh `hoc` vượt 200, bài cũ hơn bị "quên" và có thể đăng lại sớm.
 - **Nguyên nhân:** `src/services/techTrends/hocFeed/lichHoc.ts` (`chonBaiKeTiep`) cho lặp sau `KHONG_LAP_NGAY`; `dangBaiHoc.ts › docLichSu(gioiHan = 200)`.
 - **Cách sửa:** mặc định KHÔNG BAO GIỜ lặp (hết bài ⇒ trả null + log WARN), `FEED_HOC_CHO_LAP=true` mới cho lặp; lịch sử đọc 5000 bài; test mô phỏng mỗi bài đúng một lần. Bật tự đăng 2 bài/ngày (10:00 + 18:00).
 - **Ảnh hưởng:** chỉ bot CuongMini kênh `hoc`; không đụng dữ liệu người dùng.
 - **Bài học:** luật "không trùng" phải đúng ở MỌI quy mô — giới hạn truy vấn lịch sử là một phần của luật chống lặp, không phải chi tiết hiệu năng.
+
 ### 21/12/2026 — Web (Bảng tin) — 4 bài video (62/65/66/67) báo "Không tải được video — chạm để thử lại" mãi, vì tệp trên R2 đã mất (VIDEOMAT2112)
 - **Triệu chứng:** bài 62/65/66/67 (đăng thử 20–22/06/2026, 3 tài khoản) hiện ô lỗi kèm nút thử lại; bấm bao nhiêu lần cũng lỗi. `curl -I media.cuongthai.com/video/<key>.mp4` ⇒ 404 cả 4 tệp.
 - **Nguyên nhân:** tệp gốc không còn trên R2 (không có bản sao để khôi phục); `frontend/src/components/social/PostCard.tsx` coi mọi lỗi phát là lỗi mạng tạm thời.
 - **Cách sửa:** lỗi `MediaError` mã 4 (nguồn không phát được — 404) ⇒ hiện "Video này không còn trên máy chủ", bỏ nút thử lại; lỗi khác giữ nguyên. KHÔNG xoá/sửa bài của người dùng trong CSDL.
 - **Ảnh hưởng:** chỉ 4 bài cũ; người xem không còn bị mời thử lại vô ích.
 - **Bài học:** lỗi vĩnh viễn và lỗi tạm thời cần thông báo khác nhau; dữ liệu người khác đăng thì không tự xoá, chỉ hiển thị trung thực.
+
 ### 21/12/2026 — Deploy — máy nhà hết RAM giữa `next build` (Docker EOF), rồi `--build-github` chết OOM heap 6GB (DEPLOYOOM2112)
 - **Triệu chứng:** deploy e50d26618: frontend build ở máy nhà chạy 65 phút rồi `failed to receive status: rpc error … EOF` (kernel OOM-kill, load ~129, RAM 31/31G); chạy lại bằng `--build-github` ⇒ `FATAL ERROR: Reached heap limit … JSON.parse`, exit 134. Production không đổi (lỗi trước bước tráo).
 - **Nguyên nhân:** máy nhà: 4 đơn vị giọng/render bị FREEZE vẫn giữ nguyên RAM + `next build` heap 12GB + build backend song song. GitHub: `.github/workflows/build-anh-deploy.yml` dựng hai ảnh song song, frontend dùng heap mặc định 6GB của `frontend/Dockerfile:59` — không còn đủ cho bundle hiện tại (diff frontend của lượt này chỉ 28 dòng PostCard, không phải thủ phạm).

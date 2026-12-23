@@ -51,7 +51,7 @@ import path from 'node:path';
 import { PrismaClient } from '@prisma/client';
 import { withSimulation } from './lib/simulation-block.mjs';
 import { inKetQuaKiem, kiemDuAn, layDuAn, moiBai, vanTayDuAn } from './lib/du-an.mjs';
-import { chenBoCongCu, LOAI_BO_CONG_CU, xepBoCongCu } from './lib/bo-cong-cu.mjs';
+import { chenBoCongCu, ganVideoBoCongCu, LOAI_BO_CONG_CU, xepBoCongCu } from './lib/bo-cong-cu.mjs';
 import { loiTenKhoa } from './lib/ten-khoa.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -383,6 +383,7 @@ if (course) {
   } else if (SYNC && !APPLY) console.log('  ↕ syncOrder: sẽ đánh số lại section/bài theo thứ tự file');
 
   if (!SYNC && APPLY && await xepBoCongCu(prisma, course.id, cslug)) console.log('  🧰 bài Bộ công cụ đưa về đúng chỗ');
+  if (APPLY && await ganVideoBoCongCu(prisma, course.id, cslug)) console.log('  🧰 video bài Bộ công cụ: đặt lại theo đúng khoá');
 
   /* 4. Roll up counters shown on the course card (lessons / duration). ------
      totalLessons is displayed on every CourseCard; leaving it at 0 makes a

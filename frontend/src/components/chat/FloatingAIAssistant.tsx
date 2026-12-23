@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import { X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import { CuongMiniRobot, type CamXucCuongMini } from '@/components/cuongmini/CuongMiniRobot';
 import { useChatStore } from '@/store/chatStore';
 import { useMusicStore } from '@/store/musicStore';
@@ -142,6 +143,10 @@ export default function FloatingAIAssistant() {
     datRobotSan(sanSang);
     return () => datRobotSan(false);
   }, [sanSang, datRobotSan]);
+
+  /** Lớp mùa chỉ cho robot trên nút diễn trò khi nút đang rảnh. */
+  const datBan = useNutNoiStore((s) => s.datBan);
+  useEffect(() => { datBan(isOpen || isStreaming || vuaBam); return () => datBan(false); }, [isOpen, isStreaming, vuaBam, datBan]);
 
   const scheduleTooltip = useCallback(() => {
     if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
@@ -299,7 +304,8 @@ export default function FloatingAIAssistant() {
             title={laTrangHoc ? chu.hoiHoc : chu.troLy}
           >
             <span className="cmr-fab-nen" aria-hidden />
-            <CuongMiniRobot mood={mood} size={isLanding ? 58 : 66} hover={hover && !reduceAnim} chopMat={!reduceAnim} />
+            {/* Khung chat đang mở: đầu khung đã có CuongMini, con trên nút đứng yên. */}
+            <CuongMiniRobot mood={isOpen ? 'thuong' : mood} tinh={isOpen && !vuaBam} size={isLanding ? 58 : 66} hover={hover && !reduceAnim && !isOpen} chopMat={!reduceAnim} />
           </button>
 
         </div>

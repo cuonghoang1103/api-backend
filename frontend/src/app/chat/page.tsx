@@ -36,6 +36,7 @@ import {
 } from '@/components/chat/claude/CtcViews';
 import { CuongMiniPanda, CuongMiniWordmark } from '@/components/chat/claude/CuongMiniPanda';
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
+import { useChuDeMua, useDomChuDe } from '@/lib/chuDeMua/useChuDeMua';
 import { HetLuot } from '@/components/cuongmini/NoiRieng';
 import { docLoiModel, modelGui, useKhoLuotModel, type LoiModel } from '@/lib/cuongmini/luotModel';
 import { thanTuyChinh, useCtcPrefs } from '@/components/chat/claude/ctcPrefs';
@@ -352,6 +353,8 @@ export default function ChatPage() {
     catch { setSessions(cu); toast.error(L('Không ghim được', 'Could not pin')); }
   }, [setSessions]);
 
+  /** Mùa đông: CuongMini đang chơi tuyết trên mép ô chat (chuDeMua/v2/CuongMiniDong) ⇒ lời chào không vẽ thêm con thứ hai. */
+  const { mua, yen: muaYen } = useDomChuDe(); const { hieuUngDong } = useChuDeMua(); const coConChoi = mua === 'dong' && !muaYen && hieuUngDong;
   /** Câu bị chặn vì model đã chọn hết lượt hoặc cần tài khoản (docs/cuongmini-luot-model.md). */
   const [biChan, datBiChan] = useState<{ loi: LoiModel; phien: string; text: string; attach?: CtcAttach } | null>(null);
   /**
@@ -975,7 +978,7 @@ export default function ChatPage() {
         ) : empty ? (
           <div className="ctc-home">
             <div className="ctc-home-hello">
-              <CuongMiniRobot size={72} className="ctc-home-panda" title="CuongMini" />
+              {!coConChoi && <CuongMiniRobot size={72} className="ctc-home-panda" title="CuongMini" />}
               <h1>{loiChao(L, tenGoi)}</h1>
             </div>
             <div className="ctc-dock-inner">{composer}</div>

@@ -2014,5 +2014,61 @@
    "$ python3 answer.py\nI want my money back\nNone",
    "$ python3 answer.py\nI want my money back\nNone"
   ]
+ },
+ "10-5-dau": {
+  "bam": "cb796353381eb5",
+  "ra": [
+   "$ python3 first.py\nSM-1 {'code': 'SM-1', 'city': 'HN', 'amount': 135000}\nSM-2 {'code': 'SM-2', 'city': 'DN', 'amount': 45000}\n2 180000 None",
+   "$ python3 first.py\nSM-1 {'code': 'SM-1', 'city': 'HN', 'amount': 135000}\nSM-2 {'code': 'SM-2', 'city': 'DN', 'amount': 45000}\n2 180000 None"
+  ]
+ },
+ "10-5-chen": {
+  "bam": "444f66769d5834",
+  "ra": [
+   "$ python3 inject.py\ncareless: [('hoa',), ('an',), (\"O'Brien\",)]\nright   : [] [(\"O'Brien\",)]\nan honest customer: near \"Brien\": syntax error\n(3,)",
+   "$ python3 inject.py\ncareless: [('hoa',), ('an',), (\"O'Brien\",)]\nright   : [] [(\"O'Brien\",)]\nan honest customer: near \"Brien\": syntax error\n(3,)"
+  ]
+ },
+ "10-5-giao-dich": {
+  "bam": "73e243296efdc8",
+  "ra": [
+   "$ python3 transfer.py\nCHECK constraint failed: money >= 0\n{'Hoa': 70, 'An': 30}",
+   "$ python3 transfer.py\nCHECK constraint failed: money >= 0\n{'Hoa': 70, 'An': 30}"
+  ]
+ },
+ "10-5-upsert": {
+  "bam": "552717e4b7d77c",
+  "ra": [
+   "$ python3 load.py\nchanged: 2 0\nchanged: 1\n[('SM-1', 'HN', 150), ('SM-2', 'DN', 200)]",
+   "$ python3 load.py\nchanged: 2 0\nchanged: 1\n[('SM-1', 'HN', 150), ('SM-2', 'DN', 200)]"
+  ]
+ },
+ "10-5-mot-cau": {
+  "bam": "31b2b1e9831edd",
+  "ra": [
+   "$ python3 ask.py\n{'SM-1': 100, 'SM-3': 400}\n[{'city': 'DN', 'total': 200}, {'city': 'HN', 'total': 500}]",
+   "$ python3 ask.py\n{'SM-1': 100, 'SM-3': 400}\n[{'city': 'DN', 'total': 200}, {'city': 'HN', 'total': 500}]"
+  ]
+ },
+ "10-5-pg": {
+  "bam": "66cb5e75ce6fa6",
+  "ra": [
+   "$ python3 pg.py\n[{'code': 'SM-1', 'day': datetime.date(2026, 12, 1), 'amount': 135000}]\n{'n': 2}\nduplicate key value violates unique constraint \"orders_pkey\"\n{'n': 2}",
+   "$ python3 pg.py\n[{'code': 'SM-1', 'day': datetime.date(2026, 12, 1), 'amount': 135000}]\n{'n': 2}\nduplicate key value violates unique constraint \"orders_pkey\"\n{'n': 2}"
+  ]
+ },
+ "10-5-lab": {
+  "bam": "f71f846974c089",
+  "ra": [
+   "$ python3 seen.py\nTrue False False\nTrue\nFalse True True",
+   "$ python3 seen.py\nTrue False False\nTrue\nFalse True True"
+  ]
+ },
+ "10-6-lab": {
+  "bam": "e3e6aff0a8b890",
+  "ra": [
+   "$ python3 make_raw.py\n['app.csv', 'phone.csv', 'web.csv']\n$ python3 report.py\nrows after one and two loads: 10 10\nrevenue 600,000 | customers 4 | late 33.3%\n\nfrom the sum of all rows to the revenue:\n  cancelled     1 rows     80,000\n  counts        6 rows    600,000\n  duplicate     1 rows    250,000\n  no amount     1 rows          0\n  other month   1 rows    500,000\n  all                   1,430,000",
+   "$ python3 make_raw.py\n['app.csv', 'phone.csv', 'web.csv']\n$ python3 report.py\nrows after one and two loads: 10 10\nrevenue 600,000 | customers 4 | late 33.3%\n\nfrom the sum of all rows to the revenue:\n  cancelled     1 rows     80,000\n  counts        6 rows    600,000\n  duplicate     1 rows    250,000\n  no amount     1 rows          0\n  other month   1 rows    500,000\n  all                   1,430,000"
+  ]
  }
 }

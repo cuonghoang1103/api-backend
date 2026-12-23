@@ -22,7 +22,30 @@ def sach(s):
     return s
 
 
+@contextlib.contextmanager
+def pg_tam():
+    """một cụm PostgreSQL mới trong thư mục tạm, tắt và xoá khi xong"""
+    d = tempfile.mkdtemp(prefix="pg", dir="/tmp")
+    im = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL, "check": True}
+    subprocess.run(["initdb", "-D", d + "/d", "-U", "an", "-A", "trust", "-E", "UTF8", "--locale=C"], **im)
+    subprocess.run(["pg_ctl", "-D", d + "/d", "-w", "-l", d + "/log", "-o", f"-k {d} -c listen_addresses=''", "start"], **im)
+    try:
+        subprocess.run(["createdb", "-h", d, "-U", "an", "saomai"], **im)
+        yield {"PGHOST": d, "PGUSER": "an", "PGDATABASE": "saomai"}
+    finally:
+        subprocess.run(["pg_ctl", "-D", d + "/d", "-w", "-m", "immediate", "stop"], **im)
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def chay(v):
+    if v.get("pg"):
+        with pg_tam() as them:
+            ENV.update(them)
+            return chay_tep(v)
+    return chay_tep(v)
+
+
+def chay_tep(v):
     shutil.rmtree(GOC, ignore_errors=True)
     os.makedirs(GOC)
     for ten, nd in v["tep"].items():

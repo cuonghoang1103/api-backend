@@ -17,7 +17,7 @@ li[data-mon='true'] .tu b { color: var(--hoc); }
 .thuoc[aria-checked='true'] i { background: var(--on); border-color: var(--on); color: var(--on-c); }
 .doc { flex: none; width: 32px; min-height: 44px; display: inline-grid; place-items: center; color: var(--n2); vertical-align: middle; }
 .doc:hover { color: var(--on); }
-li[data-thuoc='true'] :is(b, span), li[data-thuoc='true'][data-mon] .tu b { color: var(--n2); font-weight: var(--thuong); }
+.khoi li[data-thuoc='true'] :is(b, span), .bang li[data-thuoc='true'] :is(b, span), li[data-thuoc='true'][data-mon] .tu b { color: var(--n2); font-weight: var(--thuong); }
 
 .dau { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 6px; }
 .dau p { flex: 1 1 260px; color: var(--n2); }

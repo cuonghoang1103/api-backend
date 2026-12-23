@@ -66,5 +66,6 @@ export default {
     'azd-4-3-app-service': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/04-compute-va-chay-ung-dung/04-03-app-service-5bf91d3e.mp4' }, defaultVideoTrack: 'VI' },
     'azd-12-2-pipeline': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/12-du-an-cuoi-khoa/12-02-pipeline-7aa4f419.mp4' }, defaultVideoTrack: 'VI' },
     'azd-6-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/06-du-lieu-va-bi-mat/06-05-lab-kiem-ke-hoach-du-lieu-bi-mat-073daba1.mp4' }, defaultVideoTrack: 'VI' },
+    'azd-4-4-functions': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/04-compute-va-chay-ung-dung/04-04-functions-a884e8cb.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

@@ -193,7 +193,7 @@ Spoofing        -&gt; place large orders with no intent to execute, cancel once 
 Cornering       -&gt; accumulate a dominant position to control price/supply
 </code></pre>
 <h3>Vietnamese legal treatment</h3>
-<p>The Securities Law 2019 (Điều 12) explicitly bans both insider trading and market manipulation, with SSC administrative fines and, for serious cases, criminal referral under the Penal Code. The <strong>FLC / Trịnh Văn Quyết case (2022)</strong> is the textbook domestic example: selling a large block of shares before disclosing it, and — in the related Penal Code prosecution — years of price manipulation across FLC-linked stocks, causing large investor losses once the truth surfaced.</p>
+<p>The Securities Law 2019 (Article 12) explicitly bans both insider trading and market manipulation, with SSC administrative fines and, for serious cases, criminal referral under the Penal Code. The <strong>FLC / Trịnh Văn Quyết case (2022)</strong> is the textbook domestic example: selling a large block of shares before disclosing it, and — in the related Penal Code prosecution — years of price manipulation across FLC-linked stocks, causing large investor losses once the truth surfaced.</p>
 <div class="callout"><span class="badge">The disclosure test</span> A simple check: if the trade only makes sense once you assume the counterparty doesn't know what you know, or once you assume other investors are being fooled by fabricated activity — it's very likely inside trading or manipulation.</div>`,
     `<span class="eyebrow">FLE201 · Chương 4 · Bài 4.1</span>
 <h2>Giao dịch nội gián &amp; thao túng thị trường</h2>
@@ -425,7 +425,7 @@ const taiLieu = doc('fle201-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>⚖️ Vietnamese law sources</h3>
 <ul>
-<li><a href="https://vbpl.vn" target="_blank" rel="noopener">Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn)</a> — official text of the Securities Law 2019 (Luật Chứng khoán, No. 54/2019/QH14) and the Law on Credit Institutions 2024 (Luật Các TCTD, No. 32/2024/QH15)</li>
+<li><a href="https://vbpl.vn" target="_blank" rel="noopener">National database of legal documents (vbpl.vn)</a> — official text of the Securities Law 2019 (Luật Chứng khoán, No. 54/2019/QH14) and the Law on Credit Institutions 2024 (Luật Các TCTD, No. 32/2024/QH15)</li>
 <li><a href="https://thuvienphapluat.vn" target="_blank" rel="noopener">Thư Viện Pháp Luật (thuvienphapluat.vn)</a> — searchable Vietnamese legal database, cross-referenced with related decrees/circulars</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>

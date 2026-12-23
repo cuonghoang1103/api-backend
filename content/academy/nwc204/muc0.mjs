@@ -263,7 +263,7 @@ const l01 = doc('nwc204-0-1-ho-so-mon',
 + '<div class="callout ok"><strong>Read this first: NWC204 is the first CCNA course.</strong> The Description field says it verbatim — <em>"This course is based on the first course in the CCNA curriculum."</em> That course is <strong>Introduction to Networks (ITN)</strong>, and you can see it in the materials: 17 e-learning modules, 24 labs, 31 Packet Tracer activities, 36 videos. So the syllabus you are reading is a university wrapper around a Cisco curriculum, and every session in the plan maps to a Cisco ITN module. That single fact tells you what to study when a session is unclear: look up the Cisco module number in the Student Materials column.</div>\n'
 + '<div class="kv-grid">\n'
 + '  <div class="kv"><span class="k">Subject code</span><span class="v">NWC204</span></div>\n'
-+ '  <div class="kv"><span class="k">Syllabus name</span><span class="v">Computer Networking_Mạng máy tính</span></div>\n'
++ '  <div class="kv"><span class="k">Syllabus name</span><span class="v">Computer Networking (Mạng máy tính)</span></div>\n'
 + '  <div class="kv"><span class="k">English name</span><span class="v">Computer Networking</span></div>\n'
 + '  <div class="kv"><span class="k">Credits</span><span class="v">3</span></div>\n'
 + '  <div class="kv"><span class="k">Degree level</span><span class="v">Bachelor</span></div>\n'

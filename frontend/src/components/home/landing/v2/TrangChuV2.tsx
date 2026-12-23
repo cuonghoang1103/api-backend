@@ -214,7 +214,7 @@ const LIEN_KET_CHU =
 
 const CHU_GHI_CHEP = {
   vi: {
-    tieuDe: 'Ghi chép kỹ thuật mình viết',
+    tieuDe: 'Ghi chép kỹ thuật',
     moTa: 'Mỗi bài đi hết một chủ đề, viết lại từ những gì mình đã làm thật — đọc xong là có thứ chạy được trong tay.',
     docBai: 'Đọc bài',
     moNoiDung: 'Mở nội dung',

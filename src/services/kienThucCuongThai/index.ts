@@ -105,7 +105,7 @@ function dungCotLoi(boGia: boolean): string {
     '',
     '## cuongthai.com',
     // [about] [nav]
-    `Trang của một developer, chia sẻ và cùng luyện: khoá học tự soạn (lập trình, DevOps, AI) từ số 0 tới chuyên sâu, có video, lab, dự án (${L.khoaHoc}); Academy theo các môn ngành Kỹ thuật phần mềm Đại học FPT (${L.academy}); Code Lab chấm bài tự động (${L.codeLab}); phòng thi đề FE/PE các kỳ trước (${L.phongThi}); lộ trình (${L.lotrinh}); ngoại ngữ, luyện phỏng vấn, CV; trợ lý AI CuongMini (${L.chatAi}, VS Code/Cursor, CLI). Một tài khoản dùng chung cho web, app máy tính, CT Work, CT Language.`,
+    `Trang của một developer, chia sẻ và cùng luyện: khoá học soạn cùng AI (lập trình, DevOps, AI) từ số 0 tới chuyên sâu, có video, lab, dự án (${L.khoaHoc}); Academy theo các môn ngành Kỹ thuật phần mềm Đại học FPT (${L.academy}); Code Lab chấm bài tự động (${L.codeLab}); phòng thi đề FE/PE các kỳ trước (${L.phongThi}); lộ trình (${L.lotrinh}); ngoại ngữ, luyện phỏng vấn, CV; trợ lý AI CuongMini (${L.chatAi}, VS Code/Cursor, CLI). Một tài khoản dùng chung cho web, app máy tính, CT Work, CT Language.`,
     // [pro]
     boGia
       ? 'Một số tính năng (AI trong phòng thi/Code Lab, AI cho CV/phỏng vấn, CuongMini Pro/Max không giới hạn câu, mọi khoá Academy) dành cho tài khoản Pro; Pro dùng chung web và app.'

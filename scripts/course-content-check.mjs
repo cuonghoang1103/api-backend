@@ -23,6 +23,7 @@
  */
 import path from 'node:path';
 import fs from 'node:fs';
+import { loiTenKhoa } from './lib/ten-khoa.mjs';
 const file = path.resolve(process.cwd(), process.argv[2] ?? './content/courses/nodejs.mjs');
 const mod = (await import(file)).default;
 const sections = mod.sections ?? [mod];
@@ -53,11 +54,9 @@ if (mod.course) {
       console.log(`❌ course.${truong}: ${v.length} ký tự > ${max} (VarChar(${max})) — seed sẽ CHẾT, rút ngắn trước khi deploy`);
     }
   }
-  // 26/11: course-seed.mjs TỪ CHỐI cả khoá nếu course.title có ||| (tên tiếng Anh ngắn) — deploy vẫn xanh, khoá không lên web
-  if (typeof mod.course.title === 'string' && mod.course.title.includes('|||')) {
-    bad++;
-    console.log('❌ course.title có "|||" — course-seed bỏ CẢ KHOÁ; dùng tên tiếng Anh ngắn, không song ngữ');
-  }
+  // Sai luật này thì course-seed.mjs thoát mã 1: deploy vẫn xanh, khoá giữ nội dung cũ.
+  const loiTen = loiTenKhoa(mod.course.title);
+  if (loiTen) { bad++; console.log(`❌ ${loiTen}`); }
 }
 const cnt = (s, re) => (s.match(re) ?? []).length;
 for (const sec of sections) {

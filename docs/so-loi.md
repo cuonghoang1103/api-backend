@@ -4617,3 +4617,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** dịch tay từng đoạn (`ap-tu-dien-en.mjs --tu`); `chu-thich-slide.mjs` nhận cặp EN/VI cho cả dạng Academy; `_chung/hai-thu-tieng.mjs` tách `EN|||VI` lúc dựng khoá; `docSlide.ts`, `nutHoiSlide.ts`, `altAnhSlide.ts`, `doanSlide()` đọc được chú thích hai thứ tiếng.
 - **Ảnh hưởng:** vế tiếng Việt giữ nguyên từng ký tự. Cần seed lại các khoá có đổi, deploy cả frontend lẫn backend. Còn 19 chú thích chương 6 github-actions.
 - **Bài học:** dòng nửa Anh nửa Việt lọt bộ đếm vì đường dẫn dài kéo tỉ lệ chữ Việt xuống; phải đọc cả nhóm thẻ cùng kiểu, không chỉ những dòng máy chỉ ra.
+
+## 23/12/2026 — CCT401 bài 3.1 dạy ngược thuật ngữ 直译 (CCT401DICH2312)
+- **Triệu chứng:** bài ghi 直译 là "dịch theo ý nghĩa, không theo từng chữ" và lấy 电脑 → "máy tính" làm ví dụ; cùng khoá, bài tự soạn 3.2 lại ghi đúng (直译 = dịch sát, 意译 = dịch thoát).
+- **Nguyên nhân:** bản soạn đầu chỉ kể hai kỹ thuật 直译 và 音译, gán nghĩa của 意译 cho 直译; `content/academy/CCT401.mjs`, không ai đối chiếu với `_tu-soan/CCT401.mjs`.
+- **Cách sửa:** viết lại phần kỹ thuật đủ 直译, 意译, 音译 ở cả hai vế, sửa quiz 3 (câu 1, câu 3) và mô tả khoá; tách "âm Hán Việt không còn dùng" khỏi "bạn giả"; sửa pinyin 成立于 thành chénglì yú ở bài 5.1.
+- **Ảnh hưởng:** không câu quiz nào đổi đáp án. Cần seed lại CCT401. Đã quét cả kho: các chỗ khác dùng hai thuật ngữ này đều đúng.
+- **Bài học:** một khoá có hai nguồn bài thì thuật ngữ gốc phải đối chiếu giữa hai nguồn.
+
+## 23/12/2026 — course-content-check báo đỏ tên khoá "EN|||VI" mà course-seed đã nhận (TENKHOA2312)
+- **Triệu chứng:** kiểm web-foundations, content-creator ra "course-seed bỏ CẢ KHOÁ" dù khoá đã lên web bình thường.
+- **Nguyên nhân:** luật tên khoá chép tay ở hai tệp; hôm nay `course-seed.mjs` đổi luật, `course-content-check.mjs` thì chưa.
+- **Cách sửa:** luật dời vào `scripts/lib/ten-khoa.mjs`, cả hai cùng gọi; `scripts/ten-khoa.test.mjs` vào `npm test`.
+- **Ảnh hưởng:** chỉ là cảnh báo sai, dữ liệu không hỏng.
+- **Bài học:** bộ kiểm báo trước cho một bước khác thì phải dùng chung mã với bước đó.

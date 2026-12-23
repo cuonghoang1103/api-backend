@@ -129,48 +129,52 @@ const c2q = quiz('cct401-quiz-2', 'Quiz 2 — Khác biệt ngôn ngữ|||Quiz 2 
 
 /* ══════════════════ CHƯƠNG 3 — Kỹ thuật dịch từ & cụm từ ══════════════════ */
 const c3 = doc('cct401-3-1-ky-thuat-dich-tu', '3.1 — Word & phrase translation techniques|||3.1 — Kỹ thuật dịch từ & cụm từ',
-  '直译 (dịch nghĩa) vs 音译 (dịch âm); từ Hán Việt (汉越词) và bẫy "giả bằng hữu"; nguyên tắc dịch danh từ riêng.',
+  '直译 (dịch thẳng), 意译 (dịch ý) và 音译 (phiên âm); từ Hán Việt (汉越词) và bẫy "bạn giả"; nguyên tắc dịch danh từ riêng.',
   [[
     `<span class="eyebrow">CCT401 · Chapter 3 · Lesson 3.1</span>
 <h2>Word &amp; phrase translation techniques</h2>
-<h3>直译 (zhíyì) vs 音译 (yīnyì)</h3>
+<h3>直译 (zhíyì), 意译 (yìyì) and 音译 (yīnyì)</h3>
 <ul>
-<li><strong>直译 (zhíyì) — dịch nghĩa/dịch thẳng</strong>: translate the MEANING, not the literal characters. 电脑 (diànnǎo) literally means "electric brain", but it is translated by meaning as <strong>máy tính</strong> (computer), never "não điện".</li>
-<li><strong>音译 (yīnyì) — dịch âm/phiên âm</strong>: used for proper nouns and loanwords with no cultural equivalent, by copying the SOUND. 咖啡 (kāfēi) → <strong>cà phê</strong> (from "coffee" via French/Chinese phonetics); 沙发 (shāfā) → <strong>sofa/ghế sô-pha</strong>.</li>
+<li><strong>直译 (zhíyì) — literal translation (dịch thẳng, dịch sát)</strong>: stay close to the wording, structure and image of the source, as long as the result is still correct and readable. 丝绸之路 (sīchóu zhī lù) → <strong>con đường tơ lụa</strong> (the Silk Road): every part and the image are kept.</li>
+<li><strong>意译 (yìyì) — free translation (dịch ý, dịch thoát)</strong>: keep the MEANING and let go of the wording when a literal version would mislead or sound wrong. 电脑 (diànnǎo) is literally "electric brain", but in Vietnamese it is <strong>máy tính</strong> (computer), never "não điện".</li>
+<li><strong>音译 (yīnyì) — transliteration (phiên âm)</strong>: copy the SOUND of a foreign word, mostly for proper nouns and loanwords. Chinese made 咖啡 (kāfēi) from the sound of "coffee" and 沙发 (shāfā) from "sofa". When you translate them into Vietnamese, recognise the foreign word behind the sound and use the word Vietnamese already has: <strong>cà phê</strong> (from French "café"), <strong>ghế sô-pha</strong>.</li>
 </ul>
+<div class="callout"><span class="badge">Do not mix them up</span> 直译 is not 死译 (sǐyì). 直译 follows the source closely and still reads well; 死译 copies word by word until the sentence stops making sense (Chapter 8). Try 直译 first, and switch to 意译 when it does not work.</div>
 <h3>汉越词 (hànyuècí) — Sino-Vietnamese vocabulary</h3>
-<p>A huge share of modern Chinese vocabulary has a direct Sino-Vietnamese reading with the same meaning — the fastest translation tool a Vietnamese translator has:</p>
+<p>A great many Chinese compounds have a Sino-Vietnamese counterpart with the same meaning — the fastest translation tool a Vietnamese translator has:</p>
 <pre><code>经济  jīngjì   → kinh tế
 文化  wénhuà   → văn hoá
 政治  zhèngzhì → chính trị
 历史  lìshǐ    → lịch sử
 </code></pre>
-<div class="callout"><span class="badge">⚠️ False friends</span> Not every Han character reads the same way in practice. 汽车 (qìchē, "car") is NOT commonly rendered as "khí xa" in modern Vietnamese — it is simply <strong>xe hơi/ô tô</strong>. Always check that a Sino-Vietnamese reading is still IN USE before relying on it.</div>
+<div class="callout"><span class="badge">⚠️ Two traps</span> <strong>1. The reading exists but nobody uses it.</strong> 汽车 (qìchē, "car") reads "khí xa" character by character, but modern Vietnamese says <strong>xe hơi/ô tô</strong>. <strong>2. False friends (假朋友, bạn giả).</strong> The word is used in both languages with different meanings: 博士 (bóshì) reads "bác sĩ" but means a PhD, <strong>tiến sĩ</strong>, while Vietnamese "bác sĩ" is a physician; 表情 (biǎoqíng) reads "biểu tình" but means a facial expression, while Vietnamese "biểu tình" is a street protest. Check both things before you rely on a Sino-Vietnamese reading: is the word still in use, and does it still mean the same?</div>
 <h3>Translating proper nouns</h3>
-<p>Chinese names/places traditionally take their long-established Sino-Vietnamese reading: 习近平 → <strong>Tập Cận Bình</strong>, 北京 (Běijīng) → <strong>Bắc Kinh</strong>. But a Western name that was FIRST transliterated into Chinese must be translated back to its ORIGINAL spelling, not re-transliterated through the Chinese sound: 华盛顿 (Huáshèngdùn) is <strong>Washington</strong>, not a made-up Sino-Vietnamese reading of the Chinese syllables.</p>`,
+<p>Chinese names/places traditionally take their long-established Sino-Vietnamese reading: 习近平 → <strong>Tập Cận Bình</strong>, 北京 (Běijīng) → <strong>Bắc Kinh</strong>. But a Western name that was FIRST transliterated into Chinese must be translated back to its ORIGINAL spelling, not re-transliterated through the Chinese sound: 华盛顿 (Huáshèngdùn) is <strong>Washington</strong>. Its Sino-Vietnamese reading "Hoa Thịnh Đốn" survives only in older Vietnamese books and newspapers.</p>`,
     `<span class="eyebrow">CCT401 · Chương 3 · Bài 3.1</span>
 <h2>Kỹ thuật dịch từ &amp; cụm từ</h2>
-<h3>直译 (zhíyì) và 音译 (yīnyì)</h3>
+<h3>直译 (zhíyì), 意译 (yìyì) và 音译 (yīnyì)</h3>
 <ul>
-<li><strong>直译 (zhíyì) — dịch nghĩa/dịch thẳng</strong>: dịch theo Ý NGHĨA, không dịch theo từng chữ Hán. 电脑 (diànnǎo) nghĩa đen là "não điện", nhưng được dịch theo nghĩa thành <strong>máy tính</strong>, không bao giờ dịch là "não điện".</li>
-<li><strong>音译 (yīnyì) — dịch âm/phiên âm</strong>: dùng cho danh từ riêng và từ vay mượn không có tương đương văn hoá, bằng cách sao chép ÂM THANH. 咖啡 (kāfēi) → <strong>cà phê</strong> (bắt nguồn từ "coffee" qua ngữ âm Pháp/Trung); 沙发 (shāfā) → <strong>sofa/ghế sô-pha</strong>.</li>
+<li><strong>直译 (zhíyì) — dịch thẳng, dịch sát</strong>: bám sát từ ngữ, cấu trúc và hình ảnh của nguyên văn, miễn là bản dịch vẫn đúng nghĩa và đọc được. 丝绸之路 (sīchóu zhī lù) → <strong>con đường tơ lụa</strong>: giữ đủ từng thành phần và cả hình ảnh.</li>
+<li><strong>意译 (yìyì) — dịch ý, dịch thoát</strong>: giữ Ý NGHĨA, chấp nhận bỏ câu chữ khi dịch thẳng gây hiểu sai hoặc nghe không ổn. 电脑 (diànnǎo) nghĩa từng chữ là "não điện", nhưng tiếng Việt gọi là <strong>máy tính</strong>, không bao giờ dịch là "não điện".</li>
+<li><strong>音译 (yīnyì) — phiên âm (dịch âm)</strong>: sao chép ÂM THANH của từ nước ngoài, thường dùng cho danh từ riêng và từ vay mượn. Tiếng Trung tạo ra 咖啡 (kāfēi) theo âm của "coffee" và 沙发 (shāfā) theo âm của "sofa". Khi dịch sang tiếng Việt, hãy nhận ra từ gốc đằng sau âm đó rồi dùng từ tiếng Việt đã có sẵn: <strong>cà phê</strong> (vay từ tiếng Pháp "café"), <strong>ghế sô-pha</strong>.</li>
 </ul>
+<div class="callout"><span class="badge">Đừng lẫn</span> 直译 không phải 死译 (sǐyì). 直译 bám sát nguyên văn mà câu vẫn đọc được; 死译 chép từng chữ tới mức câu tối nghĩa (Chương 8). Hãy thử 直译 trước, không ổn thì chuyển sang 意译.</div>
 <h3>汉越词 (hànyuècí) — từ Hán Việt</h3>
-<p>Phần lớn từ vựng Trung hiện đại có âm đọc Hán Việt trực tiếp giữ nguyên nghĩa — công cụ dịch nhanh nhất mà người dịch Việt có sẵn:</p>
+<p>Rất nhiều từ ghép tiếng Trung có từ Hán Việt tương ứng cùng nghĩa — công cụ dịch nhanh nhất mà người dịch Việt có sẵn:</p>
 <pre><code>经济  jīngjì   → kinh tế
 文化  wénhuà   → văn hoá
 政治  zhèngzhì → chính trị
 历史  lìshǐ    → lịch sử
 </code></pre>
-<div class="callout"><span class="badge">⚠️ "Giả bằng hữu"</span> Không phải chữ Hán nào cũng còn dùng âm Hán Việt trong thực tế. 汽车 (qìchē, "xe hơi") KHÔNG được dịch là "khí xa" trong tiếng Việt hiện đại — chỉ đơn giản là <strong>xe hơi/ô tô</strong>. Luôn kiểm tra âm Hán Việt đó CÒN ĐƯỢC DÙNG trước khi dựa vào nó.</div>
+<div class="callout"><span class="badge">⚠️ Hai cái bẫy</span> <strong>1. Có âm Hán Việt nhưng không ai dùng.</strong> 汽车 (qìchē, "xe hơi") đọc từng chữ là "khí xa", nhưng tiếng Việt hiện đại nói <strong>xe hơi/ô tô</strong>. <strong>2. Bạn giả (假朋友, false friends).</strong> Từ đó có ở cả hai tiếng nhưng nghĩa khác nhau: 博士 (bóshì) đọc là "bác sĩ" nhưng nghĩa là <strong>tiến sĩ</strong>, còn "bác sĩ" tiếng Việt là người chữa bệnh; 表情 (biǎoqíng) đọc là "biểu tình" nhưng nghĩa là <strong>vẻ mặt</strong>, còn "biểu tình" tiếng Việt là xuống đường phản đối. Trước khi dựa vào âm Hán Việt, hãy kiểm hai điều: từ đó còn được dùng không, và nghĩa có còn giống không.</div>
 <h3>Nguyên tắc dịch danh từ riêng</h3>
-<p>Tên người/địa danh Trung Quốc theo truyền thống dùng âm Hán Việt đã ổn định từ lâu: 习近平 → <strong>Tập Cận Bình</strong>, 北京 (Běijīng) → <strong>Bắc Kinh</strong>. Nhưng một tên phương Tây vốn đã được phiên âm SANG tiếng Trung trước thì phải dịch NGƯỢC LẠI về đúng chính tả gốc, không phiên âm Hán Việt lại từ âm tiết Trung: 华盛顿 (Huáshèngdùn) chính là <strong>Washington</strong>, không phải một âm Hán Việt tự chế từ các âm tiết Trung.</p>`,
+<p>Tên người/địa danh Trung Quốc theo truyền thống dùng âm Hán Việt đã ổn định từ lâu: 习近平 → <strong>Tập Cận Bình</strong>, 北京 (Běijīng) → <strong>Bắc Kinh</strong>. Nhưng một tên phương Tây vốn đã được phiên âm SANG tiếng Trung trước thì phải dịch NGƯỢC LẠI về đúng chính tả gốc, không phiên âm Hán Việt lại từ âm tiết Trung: 华盛顿 (Huáshèngdùn) chính là <strong>Washington</strong>. Cách đọc Hán Việt "Hoa Thịnh Đốn" nay chỉ còn gặp trong sách báo cũ.</p>`,
   ]]);
 
 const c3q = quiz('cct401-quiz-3', 'Quiz 3 — Dịch từ & cụm từ|||Quiz 3 — Dịch từ & cụm từ', [
-  { id: 'q1', question: '咖啡 (kāfēi) dịch thành "cà phê" là ví dụ của kỹ thuật nào?', options: ['直译 — dịch nghĩa', '音译 — dịch âm/phiên âm', 'Dịch thoát ý hoàn toàn', 'Bỏ không dịch'], correctIndex: 1, explanation: 'Cà phê được tạo ra bằng cách sao chép ÂM THANH của từ, đây là 音译 (yīnyì — phiên âm).' },
+  { id: 'q1', question: 'Tiếng Trung tạo ra từ 咖啡 (kāfēi) bằng cách phỏng theo âm của "coffee". Đây là kỹ thuật nào?', options: ['直译 — dịch thẳng, dịch sát', '音译 — phiên âm, dịch âm', '意译 — dịch ý, dịch thoát', '死译 — dịch chết từng chữ'], correctIndex: 1, explanation: '咖啡 sao chép ÂM THANH của "coffee" nên là 音译 (yīnyì). 直译 (zhíyì) bám sát câu chữ của nguyên văn; 意译 (yìyì) giữ ý và bỏ câu chữ, ví dụ 电脑 dịch thành "máy tính".' },
   { id: 'q2', question: '经济 (jīngjì) dịch thành "kinh tế" là ví dụ của?', options: ['Phiên âm (音译)', 'Từ Hán Việt (âm đọc Hán Việt giữ nguyên nghĩa)', 'Dịch thoát nghĩa hoàn toàn mới', 'Giữ nguyên chữ Hán không dịch'], correctIndex: 1, explanation: '经济 → kinh tế là ví dụ điển hình của 汉越词 — từ Hán Việt.' },
-  { id: 'q3', question: 'Khi dùng từ Hán Việt để dịch nhanh, người dịch cần cẩn thận điều gì?', options: ['Không cần cẩn thận gì cả', '"Giả bằng hữu" — âm Hán Việt tồn tại nhưng không còn dùng với nghĩa/cách đó (vd 汽车 không phải "khí xa")', 'Từ Hán Việt lúc nào cũng sai', 'Chỉ áp dụng được cho tên riêng'], correctIndex: 1, explanation: 'Phải kiểm tra âm Hán Việt còn được dùng trong thực tế, tránh bẫy "giả bằng hữu" như 汽车 ≠ "khí xa".' },
+  { id: 'q3', question: 'Khi dùng từ Hán Việt để dịch nhanh, người dịch cần kiểm tra điều gì?', options: ['Không cần kiểm tra gì cả', 'Từ Hán Việt đó còn được dùng không và nghĩa có còn giống không (vd 汽车 không gọi là "khí xa", 博士 không phải "bác sĩ")', 'Từ Hán Việt lúc nào cũng sai', 'Chỉ áp dụng được cho tên riêng'], correctIndex: 1, explanation: '汽车 đọc là "khí xa" nhưng tiếng Việt nay nói "ô tô". 博士 đọc là "bác sĩ" nhưng nghĩa là "tiến sĩ": đây là bạn giả (假朋友).' },
 ]);
 
 /* ══════════════════ CHƯƠNG 4 — Dịch câu & điều chỉnh trật tự cú pháp ══════════════════ */
@@ -262,7 +266,7 @@ Ngày 10 tháng 3 năm 2026
 </code></pre>
 <h3>介绍 (jièshào) — company/product introductions</h3>
 <p>These use formal register, long sentences, and fixed professional phrases that map to fixed Vietnamese phrases — memorise the pairs, don't reinvent them each time:</p>
-<pre><code>成立于        chéngyì yú        → được thành lập vào (năm...)
+<pre><code>成立于        chénglì yú        → được thành lập vào (năm...)
 总部位于      zǒngbù wèiyú       → có trụ sở chính tại
 主营业务      zhǔyíng yèwù       → lĩnh vực kinh doanh chính
 </code></pre>
@@ -290,7 +294,7 @@ Ngày 10 tháng 3 năm 2026
 </code></pre>
 <h3>介绍 (jièshào) — giới thiệu công ty/sản phẩm</h3>
 <p>Loại văn bản này dùng văn phong trang trọng, câu dài, và các cụm từ chuyên ngành cố định tương ứng với cụm từ tiếng Việt cố định — cần thuộc lòng từng cặp, không tự sáng tạo mỗi lần:</p>
-<pre><code>成立于        chéngyì yú        → được thành lập vào (năm...)
+<pre><code>成立于        chénglì yú        → được thành lập vào (năm...)
 总部位于      zǒngbù wèiyú       → có trụ sở chính tại
 主营业务      zhǔyíng yèwù       → lĩnh vực kinh doanh chính
 </code></pre>
@@ -524,14 +528,14 @@ export default {
     pruneSections: true,
     thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3/CCT401.webp',
     shortDescription: 'Intro to Chinese-Vietnamese translation & interpreting: Yan Fu\'s 信达雅 criteria, Sino-Vietnamese vocabulary, syntax reordering, idioms & culture, basic consecutive interpreting. 8 chapters, bilingual with worked examples & quizzes.|||Nhập môn biên - phiên dịch Trung-Việt: tiêu chí 信达雅 (tín-đạt-nhã), từ Hán Việt, điều chỉnh trật tự câu, thành ngữ & văn hoá, phiên dịch đuổi cơ bản. 8 chương, song ngữ có ví dụ & quiz.',
-    description: 'Môn <strong>CCT401 — Chinese Translation and Interpretation 1</strong> (Biên - Phiên dịch tiếng Trung 1, kỳ 4, ngành Ngôn ngữ Trung) là môn nhập môn dịch thuật Trung-Việt. Từ <strong>tiêu chí dịch 信达雅</strong> (tín-đạt-nhã của Nghiêm Phục) → <strong>khác biệt ngôn ngữ &amp; tư duy Trung-Việt</strong> (định ngữ, lượng từ) → <strong>kỹ thuật dịch từ/cụm từ</strong> (dịch nghĩa, dịch âm, từ Hán Việt) → <strong>điều chỉnh trật tự câu</strong> (把/被, bổ ngữ) → <strong>dịch văn bản thông dụng</strong> (thông báo, giới thiệu) → <strong>thành ngữ &amp; văn hoá</strong> → <strong>nhập môn phiên dịch đuổi</strong> → <strong>ôn tập, sửa lỗi</strong>. Bám 汉越翻译教程 và 翻译理论与实践 (张培基), song ngữ, có ví dụ dịch Trung-Việt cụ thể và quiz mỗi chương.',
-    whatYouLearn: 'Phân biệt 笔译/口译; tiêu chí 信达雅 (tín-đạt-nhã) và thứ tự ưu tiên; khác biệt định ngữ & lượng từ (量词) Trung-Việt; kỹ thuật 直译 (dịch nghĩa) và 音译 (dịch âm); dùng từ Hán Việt (汉越词) đúng chỗ, tránh "giả bằng hữu"; nguyên tắc dịch danh từ riêng; điều chỉnh câu 把/被 và bổ ngữ kết quả/xu hướng; dịch văn bản thông báo & giới thiệu (应用文); chiến lược dịch thành ngữ/quán ngữ (成语/惯用语); nhập môn 交替传译 (dịch đuổi) — nghe ý chính, ghi chú 笔记法; nhận diện & sửa 4 lỗi dịch thường gặp qua bài thực hành đoạn văn.',
+    description: 'Môn <strong>CCT401 — Chinese Translation and Interpretation 1</strong> (Biên - Phiên dịch tiếng Trung 1, kỳ 4, ngành Ngôn ngữ Trung) là môn nhập môn dịch thuật Trung-Việt. Từ <strong>tiêu chí dịch 信达雅</strong> (tín-đạt-nhã của Nghiêm Phục) → <strong>khác biệt ngôn ngữ &amp; tư duy Trung-Việt</strong> (định ngữ, lượng từ) → <strong>kỹ thuật dịch từ/cụm từ</strong> (dịch thẳng, dịch ý, phiên âm, từ Hán Việt) → <strong>điều chỉnh trật tự câu</strong> (把/被, bổ ngữ) → <strong>dịch văn bản thông dụng</strong> (thông báo, giới thiệu) → <strong>thành ngữ &amp; văn hoá</strong> → <strong>nhập môn phiên dịch đuổi</strong> → <strong>ôn tập, sửa lỗi</strong>. Bám 汉越翻译教程 và 翻译理论与实践 (张培基), song ngữ, có ví dụ dịch Trung-Việt cụ thể và quiz mỗi chương.',
+    whatYouLearn: 'Phân biệt 笔译/口译; tiêu chí 信达雅 (tín-đạt-nhã) và thứ tự ưu tiên; khác biệt định ngữ & lượng từ (量词) Trung-Việt; kỹ thuật 直译 (dịch thẳng), 意译 (dịch ý) và 音译 (phiên âm); dùng từ Hán Việt (汉越词) đúng chỗ, tránh "bạn giả"; nguyên tắc dịch danh từ riêng; điều chỉnh câu 把/被 và bổ ngữ kết quả/xu hướng; dịch văn bản thông báo & giới thiệu (应用文); chiến lược dịch thành ngữ/quán ngữ (成语/惯用语); nhập môn 交替传译 (dịch đuổi) — nghe ý chính, ghi chú 笔记法; nhận diện & sửa 4 lỗi dịch thường gặp qua bài thực hành đoạn văn.',
     requirements: 'Đã học tiếng Trung cơ bản (từ vựng & ngữ pháp sơ-trung cấp, tương đương HSK 3 trở lên) và tiếng Việt bản ngữ hoặc tương đương. Không yêu cầu kinh nghiệm dịch thuật trước đó.',
   },
   sections: [
     { title: 'Chapter 1 — Overview & 信达雅 criteria|||Chương 1 — Tổng quan & tiêu chí 信达雅', description: 'Tín-đạt-nhã (信达雅) của Nghiêm Phục; ví dụ dịch từng chữ vs dịch tự nhiên.', lessons: [c1, c1q] },
     { title: 'Chapter 2 — Language & mindset gaps|||Chương 2 — Khác biệt ngôn ngữ & tư duy', description: 'Trật tự định ngữ, lượng từ (量词), câu chủ đề-thuyết minh.', lessons: [c2, c2q] },
-    { title: 'Chapter 3 — Word & phrase techniques|||Chương 3 — Kỹ thuật dịch từ & cụm từ', description: 'Dịch nghĩa (直译), dịch âm (音译), từ Hán Việt, dịch danh từ riêng.', lessons: [c3, c3q] },
+    { title: 'Chapter 3 — Word & phrase techniques|||Chương 3 — Kỹ thuật dịch từ & cụm từ', description: 'Dịch thẳng (直译), dịch ý (意译), phiên âm (音译), từ Hán Việt, dịch danh từ riêng.', lessons: [c3, c3q] },
     { title: 'Chapter 4 — Sentence & syntax reordering|||Chương 4 — Dịch câu & trật tự cú pháp', description: 'Câu 把/被, bổ ngữ kết quả/xu hướng, đảo trạng ngữ dài.', lessons: [c4, c4q] },
     { title: 'Chapter 5 — Common text translation|||Chương 5 — Dịch văn bản thông dụng', description: 'Thông báo (通知), văn bản giới thiệu (介绍), thuật ngữ cố định.', lessons: [c5, c5q] },
     { title: 'Chapter 6 — Idioms & culture|||Chương 6 — Thành ngữ, quán ngữ & văn hoá', description: '成语, 惯用语/俗语; ba chiến lược xử lý khi dịch.', lessons: [c6, c6q] },

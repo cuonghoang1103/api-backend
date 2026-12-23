@@ -52,6 +52,7 @@ import { PrismaClient } from '@prisma/client';
 import { withSimulation } from './lib/simulation-block.mjs';
 import { inKetQuaKiem, kiemDuAn, layDuAn, moiBai, vanTayDuAn } from './lib/du-an.mjs';
 import { chenBoCongCu, LOAI_BO_CONG_CU, xepBoCongCu } from './lib/bo-cong-cu.mjs';
+import { loiTenKhoa } from './lib/ten-khoa.mjs';
 import { readFileSync } from 'node:fs';
 
 /* Bản đồ ảnh bìa content/courses/covers.json (slug → URL) — 21/12/2026, sổ lỗi ANHWEB2012.
@@ -107,8 +108,9 @@ if (sd && sd.length > 500) {
 // Tên khoá: "EN" hoặc "EN|||VI" ĐỦ hai vế (23/12/2026 — trang khoá, SEO, sơ đồ đã đọc bằng pickLang). Trước đó chốt này từ chối
 // mọi "|||" ⇒ 4 khoá vừa đổi sang tên hai thứ tiếng (content-creator, deploy-vps, observability-monitoring, web-foundations)
 // thoát mã 1 và giữ nội dung cũ sau mỗi deploy.
-if (spec.course.title?.includes('|||') && (spec.course.title.split('|||').length !== 2 || spec.course.title.split('|||').some((x) => !x.trim()))) {
-  console.error('  ✗ course.title có "|||" thì phải đủ đúng hai vế "EN|||VI".');
+const loiTen = loiTenKhoa(spec.course.title);
+if (loiTen) {
+  console.error(`  ✗ ${loiTen}`);
   process.exit(1);
 }
 

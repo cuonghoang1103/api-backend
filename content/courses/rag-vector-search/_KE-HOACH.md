@@ -19,6 +19,7 @@ Kế hoạch đầy đủ, bảng ranh giới với khoá khác và lý do chọ
 - 14 trên 59 câu khoá có nguồn cần một đoạn mà phần tập cũng cần (câu khác, cùng quy định). Chấp nhận, và bài 0.4 nói ra.
 - Phần khoá chỉ đo ba lần (sau Chương 2, sau Chương 6, cuối khoá) và chỉ in con số. Khi soạn cũng không chỉnh gì theo nó.
 - 23/12/2026, trước khi có luật này, người soạn đã chạy thử một lần trên cả hai phần khi chọn dữ liệu và thấy các câu hỏng của phần khoá. Từ đó phần khoá chỉ đổi để sửa lỗi người soát chỉ ra (ngày, đáp án, cặp trùng) và thêm câu theo ngày; không chỉnh cách tìm theo nó.
+- Lần đo thứ nhất trên phần khoá (Lab 2.6, 23/12/2026), cắt của bài hướng dẫn so với của ta, trong 1.500 mảnh chữ: thường 22 : 24 trên 28, gõ ẩu 3 : 4 trên 16, theo ngày 10 : 10 trên 13, quyền 2 : 2. Không ai xem câu nào hỏng.
 - Báo cáo theo từng loại câu, kèm số câu và khoảng Wilson; so hai cách bằng thắng thua trên cùng câu và phép thử dấu. Dưới 5% mới nói "tốt hơn".
 
 ## Tiến độ
@@ -26,8 +27,8 @@ Kế hoạch đầy đủ, bảng ranh giới với khoá khác và lý do chọ
 | Phần | Trạng thái |
 |---|---|
 | Dữ liệu, bộ câu hỏi, Mục 0 | xong 23/12/2026, đã sửa theo lượt soát thứ nhất |
-| Chương 1 | xong 23/12/2026, chờ soát |
-| Chương 2 | đang soạn |
+| Chương 1 | xong 23/12/2026, đã soát |
+| Chương 2 | xong 23/12/2026, chờ soát |
 | Chương 3 tới 12, Code Lab, đề cuối khoá | chưa |
 
 ## Chưa kiểm

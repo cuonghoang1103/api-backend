@@ -201,5 +201,131 @@
    "$ uv run decide.py\ne5-small: calculated 297\nminilm: calculated 297\nparaphrase: calculated 297\n--- normal\ne5-small                   first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\nminilm                     first  0/28   in the top 5:  1/28 = 4%  (95%: 1% to 18%)\nparaphrase                 first  7/28   in the top 5: 20/28 = 71%  (95%: 53% to 85%)\nbm25                       first 15/28   in the top 5: 25/28 = 89%  (95%: 73% to 96%)\n--- typed badly\ne5-small                   first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nminilm                     first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nparaphrase                 first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\nbm25                       first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\n--- e5-small against\nminilm      wins 23, loses 0, by chance in 0.0%: better\nparaphrase  wins 6, loses 2, by chance in 28.9%: not proven\nbm25        wins 0, loses 1, by chance in 100.0%: not proven\ne5-small or bm25: 25 of 28\n$ uv run decide.py\ne5-small: calculated 0\nminilm: calculated 0\nparaphrase: calculated 0\n--- normal\ne5-small                   first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\nminilm                     first  0/28   in the top 5:  1/28 = 4%  (95%: 1% to 18%)\nparaphrase                 first  7/28   in the top 5: 20/28 = 71%  (95%: 53% to 85%)\nbm25                       first 15/28   in the top 5: 25/28 = 89%  (95%: 73% to 96%)\n--- typed badly\ne5-small                   first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nminilm                     first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nparaphrase                 first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\nbm25                       first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\n--- e5-small against\nminilm      wins 23, loses 0, by chance in 0.0%: better\nparaphrase  wins 6, loses 2, by chance in 28.9%: not proven\nbm25        wins 0, loses 1, by chance in 100.0%: not proven\ne5-small or bm25: 25 of 28",
    "$ uv run decide.py\ne5-small: calculated 297\nminilm: calculated 297\nparaphrase: calculated 297\n--- normal\ne5-small                   first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\nminilm                     first  0/28   in the top 5:  1/28 = 4%  (95%: 1% to 18%)\nparaphrase                 first  7/28   in the top 5: 20/28 = 71%  (95%: 53% to 85%)\nbm25                       first 15/28   in the top 5: 25/28 = 89%  (95%: 73% to 96%)\n--- typed badly\ne5-small                   first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nminilm                     first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nparaphrase                 first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\nbm25                       first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\n--- e5-small against\nminilm      wins 23, loses 0, by chance in 0.0%: better\nparaphrase  wins 6, loses 2, by chance in 28.9%: not proven\nbm25        wins 0, loses 1, by chance in 100.0%: not proven\ne5-small or bm25: 25 of 28\n$ uv run decide.py\ne5-small: calculated 0\nminilm: calculated 0\nparaphrase: calculated 0\n--- normal\ne5-small                   first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\nminilm                     first  0/28   in the top 5:  1/28 = 4%  (95%: 1% to 18%)\nparaphrase                 first  7/28   in the top 5: 20/28 = 71%  (95%: 53% to 85%)\nbm25                       first 15/28   in the top 5: 25/28 = 89%  (95%: 73% to 96%)\n--- typed badly\ne5-small                   first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nminilm                     first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nparaphrase                 first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\nbm25                       first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\n--- e5-small against\nminilm      wins 23, loses 0, by chance in 0.0%: better\nparaphrase  wins 6, loses 2, by chance in 28.9%: not proven\nbm25        wins 0, loses 1, by chance in 100.0%: not proven\ne5-small or bm25: 25 of 28"
   ]
+ },
+ "2-1-nguyen": {
+  "bam": "553cb65a0c3802",
+  "ra": [
+   "$ uv run one_dot.py\n 47110 word pieces, read:   1%  Điều 1. Phạm vi điều chỉnh\n  1923 word pieces, read:  27%  Điều 1, khoản 1. Sửa đổi, bổ sung khoản 2 Điều 52 như sau\n   900 word pieces, read:  57%  Điều 59. Đào tạo nghề nghiệp và phát triển kỹ năng nghề\n   452 word pieces, read: 100%  1. Giờ làm việc\nall 220 articles and their first two pages: 1.0000\nwhole handbook   452 word pieces  0.844\nrule no. 9        36 word pieces  0.868",
+   "$ uv run one_dot.py\n 47110 word pieces, read:   1%  Điều 1. Phạm vi điều chỉnh\n  1923 word pieces, read:  27%  Điều 1, khoản 1. Sửa đổi, bổ sung khoản 2 Điều 52 như sau\n   900 word pieces, read:  57%  Điều 59. Đào tạo nghề nghiệp và phát triển kỹ năng nghề\n   452 word pieces, read: 100%  1. Giờ làm việc\nall 220 articles and their first two pages: 1.0000\nwhole handbook   452 word pieces  0.844\nrule no. 9        36 word pieces  0.868"
+  ]
+ },
+ "2-1-nho": {
+  "bam": "0055135c55ca65",
+  "ra": [
+   "$ uv run sentences.py\nsingle sentences         2199 chunks of   24   whole 27/28   in prompt 24/28\nThiếu 50 nghìn tiền thu hộ thì xử lý sao?\n   Từ tuần sau đi muộn một lần trừ 50 nghìn góp quỹ liên hoan cho vui.\n   Thiếu dưới 100.000 đồng thì bù trong 3 ngày làm việc.\nQuên thẻ thì tốn bao nhiêu?\n   làm lại thẻ lần đầu miễn phí, từ lần thứ hai đóng 50.000 đồng.\n   Làm mất thẻ ra vào thì báo ngay cho bảo vệ chi nhánh;",
+   "$ uv run sentences.py\nsingle sentences         2199 chunks of   24   whole 27/28   in prompt 24/28\nThiếu 50 nghìn tiền thu hộ thì xử lý sao?\n   Từ tuần sau đi muộn một lần trừ 50 nghìn góp quỹ liên hoan cho vui.\n   Thiếu dưới 100.000 đồng thì bù trong 3 ngày làm việc.\nQuên thẻ thì tốn bao nhiêu?\n   làm lại thẻ lần đầu miễn phí, từ lần thứ hai đóng 50.000 đồng.\n   Làm mất thẻ ra vào thì báo ngay cho bảo vệ chi nhánh;"
+  ]
+ },
+ "2-1-ba-co": {
+  "bam": "36cfa477d38f63",
+  "ra": [
+   "$ uv run three_sizes.py\nwhole documents            20 chunks of 2652   whole 28/28   in prompt 17/28\none rule each             297 chunks of  180   whole 28/28   in prompt 25/28\none rule against whole documents: wins 9, loses 1, by chance in 2.1%: better",
+   "$ uv run three_sizes.py\nwhole documents            20 chunks of 2652   whole 28/28   in prompt 17/28\none rule each             297 chunks of  180   whole 28/28   in prompt 25/28\none rule against whole documents: wins 9, loses 1, by chance in 2.1%: better"
+  ]
+ },
+ "2-1-lab": {
+  "bam": "3e0da9d9a5d7e0",
+  "ra": [
+   "$ python3 ceiling.py\n[('law', 46597), ('a', 100), ('b', 100)]\nTrue\nFalse\nTrue\n1",
+   "$ python3 ceiling.py\n[('law', 46597), ('a', 100), ('b', 100)]\nTrue\nFalse\nTrue\n1"
+  ]
+ },
+ "2-2-co": {
+  "bam": "c52b63f99b876b",
+  "ra": [
+   "$ uv run sizes.py\n64, overlap 0             838 chunks of   65   whole 27/28   in prompt 20/28\n128, overlap 0            422 chunks of  128   whole 26/28   in prompt 21/28\n128, overlap 32           554 chunks of  128   whole 28/28   in prompt 21/28\n256, overlap 0            216 chunks of  247   whole 27/28   in prompt 19/28\n256, overlap 64           281 chunks of  250   whole 28/28   in prompt 19/28\n480, overlap 120          157 chunks of  444   whole 28/28   in prompt 19/28\n128 against 480: wins 5, loses 3, by chance in 72.7%: not proven",
+   "$ uv run sizes.py\n64, overlap 0             838 chunks of   65   whole 27/28   in prompt 20/28\n128, overlap 0            422 chunks of  128   whole 26/28   in prompt 21/28\n128, overlap 32           554 chunks of  128   whole 28/28   in prompt 21/28\n256, overlap 0            216 chunks of  247   whole 27/28   in prompt 19/28\n256, overlap 64           281 chunks of  250   whole 28/28   in prompt 19/28\n480, overlap 120          157 chunks of  444   whole 28/28   in prompt 19/28\n128 against 480: wins 5, loses 3, by chance in 72.7%: not proven"
+  ]
+ },
+ "2-2-nhat-cat": {
+  "bam": "bcbd37464535e2",
+  "ra": [
+   "$ uv run broken.py\noverlap 0: 2 answers are cut through\n   Bị cho thôi việc trái luật thì được bồi thường gì?\n      … được làm việc và phải trả | thêm cho người lao động một …\n   Nghỉ ốm hai ngày thì cần nộp giấy gì?\n      … nghỉ việc hưởng bảo hiểm xã | hội trong 5 ngày làm việc …\noverlap 32: 0 answers are cut through",
+   "$ uv run broken.py\noverlap 0: 2 answers are cut through\n   Bị cho thôi việc trái luật thì được bồi thường gì?\n      … được làm việc và phải trả | thêm cho người lao động một …\n   Nghỉ ốm hai ngày thì cần nộp giấy gì?\n      … nghỉ việc hưởng bảo hiểm xã | hội trong 5 ngày làm việc …\noverlap 32: 0 answers are cut through"
+  ]
+ },
+ "2-2-lab": {
+  "bam": "f1d97efcfd9003",
+  "ra": [
+   "$ python3 windows.py\n[(0, 6), (4, 10)] [(0, 6)] [(0, 3), (3, 6), (6, 7)] []\nthe overlap must be smaller than the window\nthe overlap must be smaller than the window\nTrue False\noverlap 0: longest phrase that is always whole: 1\noverlap 3: longest phrase that is always whole: 4\noverlap 5: longest phrase that is always whole: 6",
+   "$ python3 windows.py\n[(0, 6), (4, 10)] [(0, 6)] [(0, 3), (3, 6), (6, 7)] []\nthe overlap must be smaller than the window\nthe overlap must be smaller than the window\nTrue False\noverlap 0: longest phrase that is always whole: 1\noverlap 3: longest phrase that is always whole: 4\noverlap 5: longest phrase that is always whole: 6"
+  ]
+ },
+ "2-3-so": {
+  "bam": "f76e3c17f0f939",
+  "ra": [
+   "$ uv run structure_wins.py\nknife, 128                554 chunks of  128   whole 28/28   in prompt 21/28\nknife, 256                281 chunks of  250   whole 28/28   in prompt 19/28\nknife, 480                157 chunks of  444   whole 28/28   in prompt 19/28\nstructure, up to 128      575 chunks of  102   whole 28/28   in prompt 26/28\nstructure, up to 300      359 chunks of  152   whole 28/28   in prompt 26/28\nstructure, up to 480      308 chunks of  175   whole 28/28   in prompt 25/28\n300, without titles       359 chunks of  139   whole 28/28   in prompt 25/28\nstructure 300 against knife 128: wins 5, loses 0, by chance in 6.2%: not proven\nstructure 300 against knife 256: wins 7, loses 0, by chance in 1.6%: better\nstructure 300 against knife 480: wins 7, loses 0, by chance in 1.6%: better",
+   "$ uv run structure_wins.py\nknife, 128                554 chunks of  128   whole 28/28   in prompt 21/28\nknife, 256                281 chunks of  250   whole 28/28   in prompt 19/28\nknife, 480                157 chunks of  444   whole 28/28   in prompt 19/28\nstructure, up to 128      575 chunks of  102   whole 28/28   in prompt 26/28\nstructure, up to 300      359 chunks of  152   whole 28/28   in prompt 26/28\nstructure, up to 480      308 chunks of  175   whole 28/28   in prompt 25/28\n300, without titles       359 chunks of  139   whole 28/28   in prompt 25/28\nstructure 300 against knife 128: wins 5, loses 0, by chance in 6.2%: not proven\nstructure 300 against knife 256: wins 7, loses 0, by chance in 1.6%: better\nstructure 300 against knife 480: wins 7, loses 0, by chance in 1.6%: better"
+  ]
+ },
+ "2-3-bang": {
+  "bam": "a3b659f5a0bb43",
+  "ra": [
+   "$ uv run tables.py\n1. Phụ cấp hằng tháng. Tài xế xe tải: Xăng xe 0 (công ty đổ xăng); Điện thoại 150.000; Ăn ca 780.000; Ca đêm mỗi đêm 90.000\nwhole table: place 3, its own row: place 2  Tài xế xe tải chạy đêm được phụ cấp bao nhiêu một đêm?\nwhole table: place 1, its own row: place 2  Tổng đài được phụ cấp điện thoại bao nhiêu?\nwhole table: place 1, its own row: place 1  Nhân viên đi công tác Đà Nẵng được bao nhiêu tiền ăn một ngày?\nwhole table: place 1, its own row: place 1  Trưởng bộ phận đi Hà Nội được ở khách sạn bao nhiêu tiền?",
+   "$ uv run tables.py\n1. Phụ cấp hằng tháng. Tài xế xe tải: Xăng xe 0 (công ty đổ xăng); Điện thoại 150.000; Ăn ca 780.000; Ca đêm mỗi đêm 90.000\nwhole table: place 3, its own row: place 2  Tài xế xe tải chạy đêm được phụ cấp bao nhiêu một đêm?\nwhole table: place 1, its own row: place 2  Tổng đài được phụ cấp điện thoại bao nhiêu?\nwhole table: place 1, its own row: place 1  Nhân viên đi công tác Đà Nẵng được bao nhiêu tiền ăn một ngày?\nwhole table: place 1, its own row: place 1  Trưởng bộ phận đi Hà Nội được ở khách sạn bao nhiêu tiền?"
+  ]
+ },
+ "2-3-lab": {
+  "bam": "705be23f65e06c",
+  "ra": [
+   "$ python3 sections.py\n'': 'Valid from 2026.'\n'Leave > Wedding': '5 days.'\n'Leave > Funeral': '3 days.'\n'Leave > Funeral > Grandparents': '1 day, unpaid.'\n'Computers': '```\\n# this is a comment\\nbackup --all\\n```'\n'Computers > Passwords': 'Twelve signs.'",
+   "$ python3 sections.py\n'': 'Valid from 2026.'\n'Leave > Wedding': '5 days.'\n'Leave > Funeral': '3 days.'\n'Leave > Funeral > Grandparents': '1 day, unpaid.'\n'Computers': '```\\n# this is a comment\\nbackup --all\\n```'\n'Computers > Passwords': 'Twelve signs.'"
+  ]
+ },
+ "2-4-loc": {
+  "bam": "e80efe04b9e32d",
+  "ra": [
+   "$ uv run with_labels.py\n                 right rule first   not in force   secret\nnormal     of 28    13 -> 17        14 -> 0          3 -> 0 \ndate       of 9      4 -> 8          7 -> 0          2 -> 0 \naccess     of 4      2 -> 2          2 -> 0          2 -> 0 \nnot there  of 7      0 -> 0          3 -> 0          1 -> 0 \nfirst place, all kinds: wins 8, loses 0, by chance in 0.8%: better",
+   "$ uv run with_labels.py\n                 right rule first   not in force   secret\nnormal     of 28    13 -> 17        14 -> 0          3 -> 0 \ndate       of 9      4 -> 8          7 -> 0          2 -> 0 \naccess     of 4      2 -> 2          2 -> 0          2 -> 0 \nnot there  of 7      0 -> 0          3 -> 0          1 -> 0 \nfirst place, all kinds: wins 8, loses 0, by chance in 0.8%: better"
+  ]
+ },
+ "2-4-lab": {
+  "bam": "737b06d9283f3e",
+  "ra": [
+   "$ python3 versions.py\n[] [None, 0, 1]\n['gap from 2025-12-01 to 2025-12-31']\n['overlap from 2026-01-01 to open']\n['backwards: 2027-01-01 to 2026-01-01', 'overlap from 2026-01-01 to 2026-03-31']\n['overlap from 2024-03-01 to 2024-04-30']\n2 versions are valid on 2026-06-01",
+   "$ python3 versions.py\n[] [None, 0, 1]\n['gap from 2025-12-01 to 2025-12-31']\n['overlap from 2026-01-01 to open']\n['backwards: 2027-01-01 to 2026-01-01', 'overlap from 2026-01-01 to 2026-03-31']\n['overlap from 2024-03-01 to 2024-04-30']\n2 versions are valid on 2026-06-01"
+  ]
+ },
+ "2-5-scan": {
+  "bam": "a5158e0e4d7460",
+  "ra": [
+   "$ uv run has_text.py\nbo-luat-lao-dong-2019-trang-51-scan.pdf: 1 pages, letters per page 0 to 0, empty: 1\nbo-luat-lao-dong-cong-bao-131.pdf: 88 pages, letters per page 1290 to 2889, empty: 0",
+   "$ uv run has_text.py\nbo-luat-lao-dong-2019-trang-51-scan.pdf: 1 pages, letters per page 0 to 0, empty: 1\nbo-luat-lao-dong-cong-bao-131.pdf: 88 pages, letters per page 1290 to 2889, empty: 0"
+  ]
+ },
+ "2-5-ban": {
+  "bam": "b7d29439d474b5",
+  "ra": [
+   "$ uv run look.py\nThời hạn cam kết phải làm việc sau khi được đào tạo; \nd) Chi phí đào tạo và trách nhiệm hoàn trả chi phí đào tạo; \nđ) Trách nhiệm của người sử dụng lao động; \n \n33 Khoản này được sửa đổi, bổ sung theo quy định tại điểm b khoản 1 Điều 43 của Luật \nGiáo dục nghề nghiệp số 124/2025/QH15, có hiệu lực kể từ ngày 01 tháng 01 năm 2026.\n\n=== next page ===\n CÔNG BÁO/Số 131/Ngày 28-02-2026 48 \n \n \ne) Trách nhiệm của người lao động. \n3. Chi phí đào tạo bao gồm các khoản chi có chứng từ hợp lệ về chi phí trả \ncho người dạy, tài liệu học tập, trường, lớp, máy, thiết bị, vật liệu thực hành, các \nchi phí khác hỗ trợ cho người học và tiền lương, tiền đóng bả",
+   "$ uv run look.py\nThời hạn cam kết phải làm việc sau khi được đào tạo; \nd) Chi phí đào tạo và trách nhiệm hoàn trả chi phí đào tạo; \nđ) Trách nhiệm của người sử dụng lao động; \n \n33 Khoản này được sửa đổi, bổ sung theo quy định tại điểm b khoản 1 Điều 43 của Luật \nGiáo dục nghề nghiệp số 124/2025/QH15, có hiệu lực kể từ ngày 01 tháng 01 năm 2026.\n\n=== next page ===\n CÔNG BÁO/Số 131/Ngày 28-02-2026 48 \n \n \ne) Trách nhiệm của người lao động. \n3. Chi phí đào tạo bao gồm các khoản chi có chứng từ hợp lệ về chi phí trả \ncho người dạy, tài liệu học tập, trường, lớp, máy, thiết bị, vật liệu thực hành, các \nchi phí khác hỗ trợ cho người học và tiền lương, tiền đóng bả"
+  ]
+ },
+ "2-5-buoc": {
+  "bam": "70ab2aafe0ce85",
+  "ra": [
+   "$ uv run steps.py\nas it comes         220 articles, 135 equal, wrong: [1, 3, 4, 6, 8, 12, 16, 18] …\nwithout headers     220 articles, 213 equal, wrong: [1, 60, 62, 139, 156, 218, 220]\nwithout footnotes   220 articles, 219 equal, wrong: [220]\nwithout signatures  220 articles, 220 equal, wrong: []",
+   "$ uv run steps.py\nas it comes         220 articles, 135 equal, wrong: [1, 3, 4, 6, 8, 12, 16, 18] …\nwithout headers     220 articles, 213 equal, wrong: [1, 60, 62, 139, 156, 218, 220]\nwithout footnotes   220 articles, 219 equal, wrong: [220]\nwithout signatures  220 articles, 220 equal, wrong: []"
+  ]
+ },
+ "2-5-lab": {
+  "bam": "8b502a25f9fb52",
+  "ra": [
+   "$ uv run edges.py\n['Sao Mai, page #', 'internal']\n['Leave\\n5 days\\nfor a wedding.', 'A\\nB\\nSao Mai, page 9\\nC\\nD', 'Funeral\\n3 days.\\n']\n[2, 4] []\nthe whole document is a scan\n{'CÔNG BÁO/Số #/Ngày #-#-# #'}",
+   "$ uv run edges.py\n['Sao Mai, page #', 'internal']\n['Leave\\n5 days\\nfor a wedding.', 'A\\nB\\nSao Mai, page 9\\nC\\nD', 'Funeral\\n3 days.\\n']\n[2, 4] []\nthe whole document is a scan\n{'CÔNG BÁO/Số #/Ngày #-#-# #'}"
+  ]
+ },
+ "2-6-kiem": {
+  "bam": "3f8f42c0f4a6b8",
+  "ra": [
+   "$ uv run check.py\nmissing: set()\ntoo many: set()\n297 compared, different text: [], different labels: []",
+   "$ uv run check.py\nmissing: set()\ntoo many: set()\n297 compared, different text: [], different labels: []"
+  ]
+ },
+ "2-6-do": {
+  "bam": "bba22f85a64ae2",
+  "ra": [
+   "$ uv run evaluate.py data/questions.csv\nchunks: tutorial 281, ours 359\n            tutorial -> ours     (95%)         wins : losses\nnormal            19 -> 26 of 28   77% to 98%      7 : 0, by chance 2%\ntyped badly        2 ->  2 of 16    3% to 36%      1 : 1, by chance 100%\ndate               7 ->  9 of 9    70% to 100%     2 : 0, by chance 50%\naccess             2 ->  2 of 2    34% to 100%     0 : 0, by chance 100%\n$ uv run evaluate.py data/locked.csv\nchunks: tutorial 281, ours 359\n            tutorial -> ours     (95%)         wins : losses\nnormal            22 -> 24 of 28   69% to 94%      3 : 1, by chance 62%\ntyped badly        3 ->  4 of 16   10% to 49%      2 : 1, by chance 100%\ndate              10 -> 10 of 13   50% to 92%      1 : 1, by chance 100%\naccess             2 ->  2 of 2    34% to 100%     0 : 0, by chance 100%",
+   "$ uv run evaluate.py data/questions.csv\nchunks: tutorial 281, ours 359\n            tutorial -> ours     (95%)         wins : losses\nnormal            19 -> 26 of 28   77% to 98%      7 : 0, by chance 2%\ntyped badly        2 ->  2 of 16    3% to 36%      1 : 1, by chance 100%\ndate               7 ->  9 of 9    70% to 100%     2 : 0, by chance 50%\naccess             2 ->  2 of 2    34% to 100%     0 : 0, by chance 100%\n$ uv run evaluate.py data/locked.csv\nchunks: tutorial 281, ours 359\n            tutorial -> ours     (95%)         wins : losses\nnormal            22 -> 24 of 28   69% to 94%      3 : 1, by chance 62%\ntyped badly        3 ->  4 of 16   10% to 49%      2 : 1, by chance 100%\ndate              10 -> 10 of 13   50% to 92%      1 : 1, by chance 100%\naccess             2 ->  2 of 2    34% to 100%     0 : 0, by chance 100%"
+  ]
  }
 }

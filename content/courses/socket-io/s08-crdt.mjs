@@ -2128,7 +2128,7 @@ node do85.mjs thu | xoa   <span class="tok-comment">  # hạ quyền / gỡ chia
             points: 1,
           },
           {
-            question: 'Yjs sync protocol has 4 binary message types. What&#39;s the initial one?|||Yjs sync protocol có 4 binary message type. Cái đầu tiên là gì?',
+            question: 'Yjs sync protocol has 4 binary message types. What\'s the initial one?|||Yjs sync protocol có 4 binary message type. Cái đầu tiên là gì?',
             options: [
               'SyncStep1 — client sends ~50 byte state vector (its clock per known client), server replies SyncStep2 with missing updates|||SyncStep1 — client gửi ~50 byte state vector (clock của nó per client biết), server reply SyncStep2 với missing updates',
               'FullDocument dump|||FullDocument dump',
@@ -2152,7 +2152,7 @@ node do85.mjs thu | xoa   <span class="tok-comment">  # hạ quyền / gỡ chia
           {
             question: 'Y.Doc state = binary Uint8Array. How to save in SQL?|||Y.Doc state = binary Uint8Array. Save vào SQL sao?',
             options: [
-              '<code>Buffer.from(Y.encodeStateAsUpdate(doc))</code> → BYTEA/BLOB column. NEVER JSON.stringify — it corrupts the binary structure. Save HTML snapshot separately for search|||<code>Buffer.from(Y.encodeStateAsUpdate(doc))</code> → column BYTEA/BLOB. KHÔNG JSON.stringify — nó hỏng cấu trúc binary. Save HTML snapshot riêng cho search',
+              '`Buffer.from(Y.encodeStateAsUpdate(doc))` → BYTEA/BLOB column. NEVER JSON.stringify — it corrupts the binary structure. Save HTML snapshot separately for search|||`Buffer.from(Y.encodeStateAsUpdate(doc))` → column BYTEA/BLOB. KHÔNG JSON.stringify — nó hỏng cấu trúc binary. Save HTML snapshot riêng cho search',
               'JSON.stringify(doc) into TEXT column|||JSON.stringify(doc) vào column TEXT',
               'Store as HTML directly|||Store dạng HTML trực tiếp',
               'Use Redis instead of Postgres|||Dùng Redis thay Postgres',
@@ -2163,7 +2163,7 @@ node do85.mjs thu | xoa   <span class="tok-comment">  # hạ quyền / gỡ chia
           {
             question: 'Owner revokes share access. How to prevent ex-user from continuing to edit?|||Owner revoke share access. Ngăn ex-user tiếp tục edit sao?',
             options: [
-              'Invalidate permission cache (Redis DEL) + explicit <code>closeConnections</code> for the document — otherwise TTL cache lets them edit up to 5s more|||Invalidate permission cache (Redis DEL) + explicit <code>closeConnections</code> cho document — không thì TTL cache cho họ edit thêm tới 5s',
+              'Invalidate permission cache (Redis DEL) + explicit `closeConnections` for the document — otherwise TTL cache lets them edit up to 5s more|||Invalidate permission cache (Redis DEL) + explicit `closeConnections` cho document — không thì TTL cache cho họ edit thêm tới 5s',
               'Just delete the noteShare row|||Chỉ xoá noteShare row',
               'Restart the server|||Restart server',
               'Rely on JWT expiry|||Dựa vào JWT expiry',

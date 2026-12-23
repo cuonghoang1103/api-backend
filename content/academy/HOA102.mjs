@@ -133,9 +133,9 @@ const c1 = doc('hoa102-1-1-ancient', '1.1 — Ancient art|||1.1 — Mỹ thuật
   ]]);
 
 const c1q = quiz('hoa102-quiz-1', 'Quiz 1 — Ancient art|||Quiz 1 — Mỹ thuật cổ đại', [
-  { id: 'q1', question: 'Tranh hang tiền sử nổi tiếng ở Pháp là?|||A famous prehistoric cave painting site in France is?', options: ['Lascaux', 'Parthenon', 'Colosseum', 'Ziggurat'], correctIndex: 0, explanation: 'Lascaux (và Chauvet) là các hang tranh tiền sử ở Pháp.' },
-  { id: 'q2', question: 'Quy ước "chính diện" (head in profile, eye/torso frontal) đặc trưng cho mỹ thuật?|||The frontal convention is characteristic of which art?', options: ['Ai Cập cổ đại|||Ancient Egypt', 'La Mã|||Rome', 'Hy Lạp|||Greece', 'Lưỡng Hà|||Mesopotamia'], correctIndex: 0, explanation: 'Tranh mộ Ai Cập vẽ đầu nghiêng nhưng mắt và thân nhìn thẳng.' },
-  { id: 'q3', question: 'Công trình La Mã dùng vòm, mái vòm và bê tông là?|||A Roman building using arch, vault and concrete is?', options: ['Pantheon', 'Bust of Nefertiti', 'Venus de Milo', 'Standard of Ur'], correctIndex: 0, explanation: 'Pantheon và Colosseum thể hiện kỹ thuật vòm - bê tông của La Mã.' },
+  { id: 'q1', question: 'A famous prehistoric cave painting site in France is?|||Tranh hang tiền sử nổi tiếng ở Pháp là?', options: ['Lascaux', 'Parthenon', 'Colosseum', 'Ziggurat'], correctIndex: 0, explanation: 'Lascaux (và Chauvet) là các hang tranh tiền sử ở Pháp.' },
+  { id: 'q2', question: 'The frontal convention is characteristic of which art?|||Quy ước "chính diện" (head in profile, eye/torso frontal) đặc trưng cho mỹ thuật?', options: ['Ancient Egypt|||Ai Cập cổ đại', 'Rome|||La Mã', 'Greece|||Hy Lạp', 'Mesopotamia|||Lưỡng Hà'], correctIndex: 0, explanation: 'Tranh mộ Ai Cập vẽ đầu nghiêng nhưng mắt và thân nhìn thẳng.' },
+  { id: 'q3', question: 'A Roman building using arch, vault and concrete is?|||Công trình La Mã dùng vòm, mái vòm và bê tông là?', options: ['Pantheon', 'Bust of Nefertiti', 'Venus de Milo', 'Standard of Ur'], correctIndex: 0, explanation: 'Pantheon và Colosseum thể hiện kỹ thuật vòm - bê tông của La Mã.' },
 ]);
 
 const c2 = doc('hoa102-2-1-medieval', '2.1 — Medieval art|||2.1 — Mỹ thuật Trung cổ',
@@ -170,9 +170,9 @@ const c2 = doc('hoa102-2-1-medieval', '2.1 — Medieval art|||2.1 — Mỹ thu�
   ]]);
 
 const c2q = quiz('hoa102-quiz-2', 'Quiz 2 — Medieval art|||Quiz 2 — Mỹ thuật Trung cổ', [
-  { id: 'q1', question: 'Nền vàng, hình dẹt chính diện và tranh khảm là đặc trưng của?|||Gold grounds, flat frontal figures and mosaics are typical of?', options: ['Byzantine', 'Baroque', 'Impressionism|||Ấn tượng', 'Cubism|||Lập thể'], correctIndex: 0, explanation: 'Đó là đặc trưng mỹ thuật Byzantine.' },
-  { id: 'q2', question: 'Vòm nhọn, vòm gân và trụ bay thuộc phong cách kiến trúc?|||Pointed arch, ribbed vault and flying buttress belong to which style?', options: ['Gothic', 'Romanesque', 'La Mã cổ đại|||Ancient Rome', 'Rococo'], correctIndex: 0, explanation: 'Đó là ba đặc trưng kỹ thuật của nhà thờ Gothic.' },
-  { id: 'q3', question: 'Hoạ sĩ cuối Trung cổ cho nhân vật có trọng lượng và cảm xúc, mở đường cho Phục Hưng?|||The late-medieval painter who gave figures weight and emotion, paving the way for the Renaissance?', options: ['Giotto', 'Caravaggio', 'Monet', 'Picasso'], correctIndex: 0, explanation: 'Giotto là cầu nối tới Phục Hưng.' },
+  { id: 'q1', question: 'Gold grounds, flat frontal figures and mosaics are typical of?|||Nền vàng, hình dẹt chính diện và tranh khảm là đặc trưng của?', options: ['Byzantine', 'Baroque', 'Impressionism|||Ấn tượng', 'Cubism|||Lập thể'], correctIndex: 0, explanation: 'Đó là đặc trưng mỹ thuật Byzantine.' },
+  { id: 'q2', question: 'Pointed arch, ribbed vault and flying buttress belong to which style?|||Vòm nhọn, vòm gân và trụ bay thuộc phong cách kiến trúc?', options: ['Gothic', 'Romanesque', 'Ancient Rome|||La Mã cổ đại', 'Rococo'], correctIndex: 0, explanation: 'Đó là ba đặc trưng kỹ thuật của nhà thờ Gothic.' },
+  { id: 'q3', question: 'The late-medieval painter who gave figures weight and emotion, paving the way for the Renaissance?|||Hoạ sĩ cuối Trung cổ cho nhân vật có trọng lượng và cảm xúc, mở đường cho Phục Hưng?', options: ['Giotto', 'Caravaggio', 'Monet', 'Picasso'], correctIndex: 0, explanation: 'Giotto là cầu nối tới Phục Hưng.' },
 ]);
 
 const c3 = doc('hoa102-3-1-renaissance', '3.1 — The Renaissance|||3.1 — Phục Hưng',
@@ -207,9 +207,9 @@ const c3 = doc('hoa102-3-1-renaissance', '3.1 — The Renaissance|||3.1 — Ph�
   ]]);
 
 const c3q = quiz('hoa102-quiz-3', 'Quiz 3 — The Renaissance|||Quiz 3 — Phục Hưng', [
-  { id: 'q1', question: 'Kỹ thuật dựng chiều sâu bằng điểm tụ trên mặt phẳng gọi là?|||The technique of building depth with a vanishing point is called?', options: ['Phối cảnh tuyến tính|||Linear perspective', 'Tranh khảm|||Mosaic', 'Sơn mài|||Lacquer', 'Điểm hoạ|||Pointillism'], correctIndex: 0, explanation: 'Phối cảnh tuyến tính (linear perspective) do Brunelleschi/Alberti đúc kết.' },
-  { id: 'q2', question: 'Ai vẽ Mona Lisa và dùng kỹ thuật sfumato?|||Who painted the Mona Lisa and used sfumato?', options: ['Leonardo da Vinci', 'Raphael', 'Caravaggio', 'Monet'], correctIndex: 0, explanation: 'Leonardo da Vinci, với sfumato (chuyển sắc mờ như khói).' },
-  { id: 'q3', question: 'Bức "Trường Athens" (School of Athens) là của?|||"The School of Athens" is by?', options: ['Raphael', 'Michelangelo', 'Botticelli', 'Van Eyck'], correctIndex: 0, explanation: 'Raphael vẽ Trường Athens ở Vatican.' },
+  { id: 'q1', question: 'The technique of building depth with a vanishing point is called?|||Kỹ thuật dựng chiều sâu bằng điểm tụ trên mặt phẳng gọi là?', options: ['Linear perspective|||Phối cảnh tuyến tính', 'Mosaic|||Tranh khảm', 'Lacquer|||Sơn mài', 'Pointillism|||Điểm hoạ'], correctIndex: 0, explanation: 'Phối cảnh tuyến tính (linear perspective) do Brunelleschi/Alberti đúc kết.' },
+  { id: 'q2', question: 'Who painted the Mona Lisa and used sfumato?|||Ai vẽ Mona Lisa và dùng kỹ thuật sfumato?', options: ['Leonardo da Vinci', 'Raphael', 'Caravaggio', 'Monet'], correctIndex: 0, explanation: 'Leonardo da Vinci, với sfumato (chuyển sắc mờ như khói).' },
+  { id: 'q3', question: '"The School of Athens" is by?|||Bức "Trường Athens" (School of Athens) là của?', options: ['Raphael', 'Michelangelo', 'Botticelli', 'Van Eyck'], correctIndex: 0, explanation: 'Raphael vẽ Trường Athens ở Vatican.' },
 ]);
 
 const c4 = doc('hoa102-4-1-baroque-rococo', '4.1 — Baroque & Rococo|||4.1 — Baroque & Rococo',
@@ -246,9 +246,9 @@ const c4 = doc('hoa102-4-1-baroque-rococo', '4.1 — Baroque & Rococo|||4.1 — 
   ]]);
 
 const c4q = quiz('hoa102-quiz-4', 'Quiz 4 — Baroque & Rococo|||Quiz 4 — Baroque & Rococo', [
-  { id: 'q1', question: 'Tương phản sáng-tối mạnh trong Baroque gọi là?|||The strong light-dark contrast in Baroque is called?', options: ['Chiaroscuro', 'Sfumato', 'Sơn mài|||Lacquer', 'Phối cảnh|||Perspective'], correctIndex: 0, explanation: 'Chiaroscuro; dạng cực đoan là tenebrism.' },
-  { id: 'q2', question: 'Hoạ sĩ Baroque nổi tiếng với kịch tính kiểu đèn rọi (The Calling of St Matthew)?|||The Baroque painter famous for spotlight drama?', options: ['Caravaggio', 'Fragonard', 'Botticelli', 'Warhol'], correctIndex: 0, explanation: 'Caravaggio, bậc thầy tenebrism.' },
-  { id: 'q3', question: 'Rococo được đặc trưng bởi?|||Rococo is characterized by?', options: ['Màu pastel, đường cong, nhẹ nhàng cầu kỳ|||Pastel colors, curves, light ornate charm', 'Nền vàng dẹt|||Flat gold grounds', 'Trừu tượng hình học|||Geometric abstraction', 'Điểm hoạ|||Pointillism'], correctIndex: 0, explanation: 'Rococo Pháp thế kỷ 18: pastel, đường cong, vui tươi (Watteau, Fragonard).' },
+  { id: 'q1', question: 'The strong light-dark contrast in Baroque is called?|||Tương phản sáng-tối mạnh trong Baroque gọi là?', options: ['Chiaroscuro', 'Sfumato', 'Lacquer|||Sơn mài', 'Perspective|||Phối cảnh'], correctIndex: 0, explanation: 'Chiaroscuro; dạng cực đoan là tenebrism.' },
+  { id: 'q2', question: 'The Baroque painter famous for spotlight drama?|||Hoạ sĩ Baroque nổi tiếng với kịch tính kiểu đèn rọi (The Calling of St Matthew)?', options: ['Caravaggio', 'Fragonard', 'Botticelli', 'Warhol'], correctIndex: 0, explanation: 'Caravaggio, bậc thầy tenebrism.' },
+  { id: 'q3', question: 'Rococo is characterized by?|||Rococo được đặc trưng bởi?', options: ['Pastel colors, curves, light ornate charm|||Màu pastel, đường cong, nhẹ nhàng cầu kỳ', 'Flat gold grounds|||Nền vàng dẹt', 'Geometric abstraction|||Trừu tượng hình học', 'Pointillism|||Điểm hoạ'], correctIndex: 0, explanation: 'Rococo Pháp thế kỷ 18: pastel, đường cong, vui tươi (Watteau, Fragonard).' },
 ]);
 
 const c5 = doc('hoa102-5-1-nineteenth-century', '5.1 — The 19th century|||5.1 — Thế kỷ 19',
@@ -283,9 +283,9 @@ const c5 = doc('hoa102-5-1-nineteenth-century', '5.1 — The 19th century|||5.1 
   ]]);
 
 const c5q = quiz('hoa102-quiz-5', 'Quiz 5 — The 19th century|||Quiz 5 — Thế kỷ 19', [
-  { id: 'q1', question: 'Trào lưu vẽ ngoài trời, bắt ánh sáng thoáng qua bằng nét cọ tách màu?|||The movement of painting outdoors to catch fleeting light with broken color?', options: ['Ấn tượng|||Impressionism', 'Tân cổ điển|||Neoclassicism', 'Baroque', 'Lập thể|||Cubism'], correctIndex: 0, explanation: 'Ấn tượng (Monet, Renoir, Degas), vẽ en plein air.' },
-  { id: 'q2', question: '"Nữ thần Tự do dẫn dắt nhân dân" (Liberty Leading the People) thuộc trào lưu?|||"Liberty Leading the People" belongs to which movement?', options: ['Lãng mạn|||Romanticism', 'Hiện thực|||Realism', 'Ấn tượng|||Impressionism', 'Rococo'], correctIndex: 0, explanation: 'Delacroix, một kiệt tác Lãng mạn.' },
-  { id: 'q3', question: 'Bức "Ấn tượng, mặt trời mọc" đặt tên cho trào lưu Ấn tượng là của?|||"Impression, Sunrise", which named Impressionism, is by?', options: ['Monet', 'David', 'Courbet', 'Goya'], correctIndex: 0, explanation: 'Claude Monet; tên tranh sinh ra tên trào lưu.' },
+  { id: 'q1', question: 'The movement of painting outdoors to catch fleeting light with broken color?|||Trào lưu vẽ ngoài trời, bắt ánh sáng thoáng qua bằng nét cọ tách màu?', options: ['Impressionism|||Ấn tượng', 'Neoclassicism|||Tân cổ điển', 'Baroque', 'Cubism|||Lập thể'], correctIndex: 0, explanation: 'Ấn tượng (Monet, Renoir, Degas), vẽ en plein air.' },
+  { id: 'q2', question: '"Liberty Leading the People" belongs to which movement?|||"Nữ thần Tự do dẫn dắt nhân dân" (Liberty Leading the People) thuộc trào lưu?', options: ['Romanticism|||Lãng mạn', 'Realism|||Hiện thực', 'Impressionism|||Ấn tượng', 'Rococo'], correctIndex: 0, explanation: 'Delacroix, một kiệt tác Lãng mạn.' },
+  { id: 'q3', question: '"Impression, Sunrise", which named Impressionism, is by?|||Bức "Ấn tượng, mặt trời mọc" đặt tên cho trào lưu Ấn tượng là của?', options: ['Monet', 'David', 'Courbet', 'Goya'], correctIndex: 0, explanation: 'Claude Monet; tên tranh sinh ra tên trào lưu.' },
 ]);
 
 const c6 = doc('hoa102-6-1-early-modern', '6.1 — Early 20th-century modern art|||6.1 — Nghệ thuật hiện đại đầu thế kỷ 20',
@@ -320,9 +320,9 @@ const c6 = doc('hoa102-6-1-early-modern', '6.1 — Early 20th-century modern art
   ]]);
 
 const c6q = quiz('hoa102-quiz-6', 'Quiz 6 — Early modern art|||Quiz 6 — Hiện đại đầu thế kỷ 20', [
-  { id: 'q1', question: 'Trào lưu vỡ vật thể thành các mặt nhìn từ nhiều góc cùng lúc?|||The movement that shatters objects into facets seen from many angles?', options: ['Lập thể|||Cubism', 'Ấn tượng|||Impressionism', 'Baroque', 'Tân cổ điển|||Neoclassicism'], correctIndex: 0, explanation: 'Lập thể (Cubism), do Picasso và Braque khởi xướng.' },
-  { id: 'q2', question: 'Bức "Đêm đầy sao" (The Starry Night) là của?|||"The Starry Night" is by?', options: ['Van Gogh', 'Dalí|||Dalí', 'Matisse', 'Monet'], correctIndex: 0, explanation: 'Vincent van Gogh, một hoạ sĩ Hậu ấn tượng.' },
-  { id: 'q3', question: 'Trào lưu lấy giấc mơ và vô thức làm đề tài (Dalí, Magritte)?|||The movement of dreams and the unconscious (Dalí, Magritte)?', options: ['Siêu thực|||Surrealism', 'Hiện thực|||Realism', 'Dã thú|||Fauvism', 'Pop Art'], correctIndex: 0, explanation: 'Siêu thực (Surrealism).' },
+  { id: 'q1', question: 'The movement that shatters objects into facets seen from many angles?|||Trào lưu vỡ vật thể thành các mặt nhìn từ nhiều góc cùng lúc?', options: ['Cubism|||Lập thể', 'Impressionism|||Ấn tượng', 'Baroque', 'Neoclassicism|||Tân cổ điển'], correctIndex: 0, explanation: 'Lập thể (Cubism), do Picasso và Braque khởi xướng.' },
+  { id: 'q2', question: '"The Starry Night" is by?|||Bức "Đêm đầy sao" (The Starry Night) là của?', options: ['Van Gogh', 'Dalí|||Dalí', 'Matisse', 'Monet'], correctIndex: 0, explanation: 'Vincent van Gogh, một hoạ sĩ Hậu ấn tượng.' },
+  { id: 'q3', question: 'The movement of dreams and the unconscious (Dalí, Magritte)?|||Trào lưu lấy giấc mơ và vô thức làm đề tài (Dalí, Magritte)?', options: ['Surrealism|||Siêu thực', 'Realism|||Hiện thực', 'Fauvism|||Dã thú', 'Pop Art'], correctIndex: 0, explanation: 'Siêu thực (Surrealism).' },
 ]);
 
 const c7 = doc('hoa102-7-1-modern-contemporary', '7.1 — Modern & contemporary art|||7.1 — Nghệ thuật hiện đại & đương đại',
@@ -357,9 +357,9 @@ const c7 = doc('hoa102-7-1-modern-contemporary', '7.1 — Modern & contemporary 
   ]]);
 
 const c7q = quiz('hoa102-quiz-7', 'Quiz 7 — Modern & contemporary|||Quiz 7 — Hiện đại & đương đại', [
-  { id: 'q1', question: 'Hoạ sĩ nổi tiếng với kỹ thuật "vẩy màu" (drip painting)?|||The artist famous for drip painting?', options: ['Jackson Pollock', 'Mondrian', 'Warhol', 'Duchamp'], correctIndex: 0, explanation: 'Jackson Pollock, tiêu biểu Biểu hiện trừu tượng.' },
-  { id: 'q2', question: 'Ai vẽ "Lon súp Campbell" và chân dung Marilyn theo phong cách Pop Art?|||Who made the Campbell s Soup Cans and Marilyn in Pop Art style?', options: ['Andy Warhol', 'Rothko', 'Kandinsky', 'Cézanne|||Cézanne'], correctIndex: 0, explanation: 'Andy Warhol, gương mặt tiêu biểu của Pop Art.' },
-  { id: 'q3', question: 'Ai biến chính ý niệm thành tác phẩm với "Fountain"?|||Who made the idea itself the art with "Fountain"?', options: ['Marcel Duchamp', 'Banksy', 'Matisse', 'Monet'], correctIndex: 0, explanation: 'Marcel Duchamp, khởi nguồn nghệ thuật ý niệm.' },
+  { id: 'q1', question: 'The artist famous for drip painting?|||Hoạ sĩ nổi tiếng với kỹ thuật "vẩy màu" (drip painting)?', options: ['Jackson Pollock', 'Mondrian', 'Warhol', 'Duchamp'], correctIndex: 0, explanation: 'Jackson Pollock, tiêu biểu Biểu hiện trừu tượng.' },
+  { id: 'q2', question: 'Who made the Campbell s Soup Cans and Marilyn in Pop Art style?|||Ai vẽ "Lon súp Campbell" và chân dung Marilyn theo phong cách Pop Art?', options: ['Andy Warhol', 'Rothko', 'Kandinsky', 'Cézanne|||Cézanne'], correctIndex: 0, explanation: 'Andy Warhol, gương mặt tiêu biểu của Pop Art.' },
+  { id: 'q3', question: 'Who made the idea itself the art with "Fountain"?|||Ai biến chính ý niệm thành tác phẩm với "Fountain"?', options: ['Marcel Duchamp', 'Banksy', 'Matisse', 'Monet'], correctIndex: 0, explanation: 'Marcel Duchamp, khởi nguồn nghệ thuật ý niệm.' },
 ]);
 
 const c8 = doc('hoa102-8-1-asian-vietnamese', '8.1 — Art of Asia & Vietnam|||8.1 — Mỹ thuật châu Á & Việt Nam',
@@ -394,9 +394,9 @@ const c8 = doc('hoa102-8-1-asian-vietnamese', '8.1 — Art of Asia & Vietnam|||8
   ]]);
 
 const c8q = quiz('hoa102-quiz-8', 'Quiz 8 — Art of Asia & Vietnam|||Quiz 8 — Mỹ thuật châu Á & Việt Nam', [
-  { id: 'q1', question: 'Tranh "Sóng lừng ngoài khơi Kanagawa" theo lối khắc gỗ ukiyo-e là của?|||"The Great Wave off Kanagawa" (ukiyo-e woodblock) is by?', options: ['Hokusai', 'Tô Ngọc Vân|||Tô Ngọc Vân', 'Warhol', 'Monet'], correctIndex: 0, explanation: 'Katsushika Hokusai, tranh khắc gỗ ukiyo-e Nhật Bản.' },
-  { id: 'q2', question: 'Dòng tranh dân gian Việt Nam nổi tiếng ở Bắc Ninh là?|||A famous Vietnamese folk woodblock print tradition is?', options: ['Đông Hồ|||Đông Hồ', 'Ukiyo-e', 'Pop Art', 'Rococo'], correctIndex: 0, explanation: 'Tranh dân gian Đông Hồ (cùng Hàng Trống).' },
-  { id: 'q3', question: 'Trường đặt nền cho mỹ thuật hiện đại Việt Nam (Hà Nội, 1925) là?|||The school that founded modern Vietnamese art (Hanoi, 1925)?', options: ['Trường Mỹ thuật Đông Dương|||École des Beaux-Arts de l Indochine', 'Bauhaus', 'De Stijl', 'École de Paris|||École de Paris'], correctIndex: 0, explanation: 'Trường Mỹ thuật Đông Dương đào tạo Tô Ngọc Vân, Nguyễn Phan Chánh, Bùi Xuân Phái...' },
+  { id: 'q1', question: '"The Great Wave off Kanagawa" (ukiyo-e woodblock) is by?|||Tranh "Sóng lừng ngoài khơi Kanagawa" theo lối khắc gỗ ukiyo-e là của?', options: ['Hokusai', 'Tô Ngọc Vân|||Tô Ngọc Vân', 'Warhol', 'Monet'], correctIndex: 0, explanation: 'Katsushika Hokusai, tranh khắc gỗ ukiyo-e Nhật Bản.' },
+  { id: 'q2', question: 'A famous Vietnamese folk woodblock print tradition is?|||Dòng tranh dân gian Việt Nam nổi tiếng ở Bắc Ninh là?', options: ['Đông Hồ|||Đông Hồ', 'Ukiyo-e', 'Pop Art', 'Rococo'], correctIndex: 0, explanation: 'Tranh dân gian Đông Hồ (cùng Hàng Trống).' },
+  { id: 'q3', question: 'The school that founded modern Vietnamese art (Hanoi, 1925)?|||Trường đặt nền cho mỹ thuật hiện đại Việt Nam (Hà Nội, 1925) là?', options: ['École des Beaux-Arts de l Indochine|||Trường Mỹ thuật Đông Dương', 'Bauhaus', 'De Stijl', 'École de Paris|||École de Paris'], correctIndex: 0, explanation: 'Trường Mỹ thuật Đông Dương đào tạo Tô Ngọc Vân, Nguyễn Phan Chánh, Bùi Xuân Phái...' },
 ]);
 
 export default {
@@ -417,15 +417,15 @@ export default {
     requirements: 'Không cần kiến thức nền. Nên xem tác phẩm độ phân giải cao trên Google Arts & Culture khi học từng chương.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Sách chuẩn (Gardner, Gombrich, Janson), Khan Academy, Google Arts & Culture, YouTube, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Lịch sử mỹ thuật là gì, cách đọc tác phẩm, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Mỹ thuật cổ đại|||Chapter 1 — Ancient art', description: 'Tiền sử, Ai Cập, Lưỡng Hà, Hy Lạp, La Mã.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Mỹ thuật Trung cổ|||Chapter 2 — Medieval art', description: 'Byzantine, Gothic, nghệ thuật Kitô giáo.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Phục Hưng|||Chapter 3 — The Renaissance', description: 'Phối cảnh, nhân văn, Leonardo/Michelangelo/Raphael.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Baroque & Rococo|||Chapter 4 — Baroque & Rococo', description: 'Caravaggio, Rembrandt, ánh sáng, kịch tính; Rococo.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Thế kỷ 19|||Chapter 5 — The 19th century', description: 'Tân cổ điển, Lãng mạn, Hiện thực, Ấn tượng.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Hiện đại đầu thế kỷ 20|||Chapter 6 — Early modern art', description: 'Hậu ấn tượng, Lập thể, Biểu hiện, Siêu thực, Picasso.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Hiện đại & đương đại|||Chapter 7 — Modern & contemporary', description: 'Trừu tượng, Pop Art, Warhol, đương đại.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Mỹ thuật châu Á & Việt Nam|||Chapter 8 — Art of Asia & Vietnam', description: 'Đông Á; mỹ thuật truyền thống & hiện đại Việt Nam.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Sách chuẩn (Gardner, Gombrich, Janson), Khan Academy, Google Arts & Culture, YouTube, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Lịch sử mỹ thuật là gì, cách đọc tác phẩm, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Ancient art|||Chương 1 — Mỹ thuật cổ đại', description: 'Tiền sử, Ai Cập, Lưỡng Hà, Hy Lạp, La Mã.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Medieval art|||Chương 2 — Mỹ thuật Trung cổ', description: 'Byzantine, Gothic, nghệ thuật Kitô giáo.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — The Renaissance|||Chương 3 — Phục Hưng', description: 'Phối cảnh, nhân văn, Leonardo/Michelangelo/Raphael.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Baroque & Rococo|||Chương 4 — Baroque & Rococo', description: 'Caravaggio, Rembrandt, ánh sáng, kịch tính; Rococo.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — The 19th century|||Chương 5 — Thế kỷ 19', description: 'Tân cổ điển, Lãng mạn, Hiện thực, Ấn tượng.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Early modern art|||Chương 6 — Hiện đại đầu thế kỷ 20', description: 'Hậu ấn tượng, Lập thể, Biểu hiện, Siêu thực, Picasso.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Modern & contemporary|||Chương 7 — Hiện đại & đương đại', description: 'Trừu tượng, Pop Art, Warhol, đương đại.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Art of Asia & Vietnam|||Chương 8 — Mỹ thuật châu Á & Việt Nam', description: 'Đông Á; mỹ thuật truyền thống & hiện đại Việt Nam.', lessons: [c8, c8q] },
   ],
 };

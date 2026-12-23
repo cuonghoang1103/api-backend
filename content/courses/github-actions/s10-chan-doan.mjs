@@ -2355,7 +2355,7 @@ ${slide('ga-10', 31, 'Bảng tra nhanh Chương 10')}
             ],
             correctIndex: 1,
             points: 1,
-            explanation: 'EN: The 401 on /profile proves the request reached the app and that auth works; the 404 body is the app&#39;s own not-found handler, so the backend answered and has no such route — the image was built without it. Broken auth (the tempting answer) would give 401 or 403, never "Route … not found"; a missing key would fail inside a mounted handler, not at routing.|||VI: Cú 401 ở /profile chứng minh yêu cầu đã tới app và xác thực chạy được; thân 404 là bộ xử lý not-found của chính app, nên backend đã trả lời và không có route đó — image được dựng thiếu nó. Xác thực hỏng (phương án hấp dẫn) sẽ cho 401 hoặc 403, không bao giờ "Route … not found"; thiếu khoá thì hỏng BÊN TRONG một handler đã mount, không phải ở bước định tuyến.',
+            explanation: 'EN: The 401 on /profile proves the request reached the app and that auth works; the 404 body is the app\'s own not-found handler, so the backend answered and has no such route — the image was built without it. Broken auth (the tempting answer) would give 401 or 403, never "Route … not found"; a missing key would fail inside a mounted handler, not at routing.|||VI: Cú 401 ở /profile chứng minh yêu cầu đã tới app và xác thực chạy được; thân 404 là bộ xử lý not-found của chính app, nên backend đã trả lời và không có route đó — image được dựng thiếu nó. Xác thực hỏng (phương án hấp dẫn) sẽ cho 401 hoặc 403, không bao giờ "Route … not found"; thiếu khoá thì hỏng BÊN TRONG một handler đã mount, không phải ở bước định tuyến.',
           },
           {
             question: 'A smoke test says: if the status code is 404, fail; otherwise print "mounted". Which situation does it let through that it should not?|||Một smoke-test viết: mã trạng thái là 404 thì hỏng; còn lại in "mounted". Tình huống nào nó cho qua mà lẽ ra không được?',
@@ -2403,7 +2403,7 @@ ${slide('ga-10', 31, 'Bảng tra nhanh Chương 10')}
             ],
             correctIndex: 2,
             points: 1,
-            explanation: 'EN: The exit code is the only signal every caller understands. Grepping for ✗ is what api-backend&#39;s deploy did, and it could only warn — the deploy went on with 2 of 3 rows. || true makes it worse, and moving the seed out just stops anyone from seeing the failure.|||VI: Mã thoát là tín hiệu duy nhất mọi nơi gọi đều hiểu. Dò ✗ là điều deploy của api-backend đã làm, và nó chỉ cảnh báo được — deploy đi tiếp với 2 trên 3 dòng. || true còn tệ hơn, còn đưa seed ra ngoài chỉ khiến không ai thấy cú hỏng nữa.',
+            explanation: 'EN: The exit code is the only signal every caller understands. Grepping for ✗ is what api-backend\'s deploy did, and it could only warn — the deploy went on with 2 of 3 rows. || true makes it worse, and moving the seed out just stops anyone from seeing the failure.|||VI: Mã thoát là tín hiệu duy nhất mọi nơi gọi đều hiểu. Dò ✗ là điều deploy của api-backend đã làm, và nó chỉ cảnh báo được — deploy đi tiếp với 2 trên 3 dòng. || true còn tệ hơn, còn đưa seed ra ngoài chỉ khiến không ai thấy cú hỏng nữa.',
           },
           {
             question: 'The old frontend check ran under set -euo pipefail, took 25 seconds, printed nothing and exited 0 — although wget did not exist in the image. Why did set -e not stop it?|||Chốt kiểm frontend cũ chạy dưới set -euo pipefail, mất 25 giây, không in gì và thoát 0 — dù image không có wget. Vì sao set -e không dừng nó?',

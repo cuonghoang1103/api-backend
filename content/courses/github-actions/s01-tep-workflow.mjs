@@ -2849,7 +2849,7 @@ ${slide('ga-01', 31, 'Bảng tra nhanh Chương 1')}
           {
             question: 'A workflow on pull_request_target checks out ref: github.event.pull_request.head.sha and then runs npm install to build a preview. Why is this dangerous?|||Một workflow pull_request_target checkout ref: github.event.pull_request.head.sha rồi chạy npm install để dựng bản xem thử. Vì sao việc này nguy hiểm?',
             options: [
-              'Because the PR author&#39;s code (e.g. a postinstall script) now runs with the base repository&#39;s secrets and write token — any fork can steal them|||Vì mã của tác giả PR (vd một script postinstall) giờ chạy CÙNG bí mật và token có quyền ghi của kho gốc — bất kỳ fork nào cũng lấy được chúng',
+              'Because the PR author\'s code (e.g. a postinstall script) now runs with the base repository\'s secrets and write token — any fork can steal them|||Vì mã của tác giả PR (vd một script postinstall) giờ chạy CÙNG bí mật và token có quyền ghi của kho gốc — bất kỳ fork nào cũng lấy được chúng',
               'Because pull_request_target runs on the merge commit, which may contain conflicts|||Vì pull_request_target chạy trên merge commit, có thể chứa xung đột',
               'Because head.sha is not reachable from any branch, so checkout fails intermittently|||Vì head.sha không với tới được từ nhánh nào, nên checkout hỏng lúc được lúc không',
               'Because npm install is not allowed on pull_request_target runners|||Vì npm install không được phép trên runner của pull_request_target',

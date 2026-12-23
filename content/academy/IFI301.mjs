@@ -167,7 +167,7 @@ Ví dụ (số liệu giả định):
 <div class="callout"><span class="badge">Hai nguồn lợi nhuận</span> Mọi khoản đầu tư xuyên biên giới trộn <strong>lợi nhuận tài sản</strong> với <strong>lợi nhuận tỷ giá</strong>. Chương 5 đi sâu vào cách tách và quản lý phần tỷ giá; con số trên (11,24%) chỉ minh hoạ, không phải dự báo.</div>`,
   ]]);
 
-const c1q = quiz('ifi301-quiz-1', 'Quiz 1 — Tổng quan & thị trường toàn cầu|||Quiz 1 — Overview & global markets', [
+const c1q = quiz('ifi301-quiz-1', 'Quiz 1 — Overview & global markets|||Quiz 1 — Tổng quan & thị trường toàn cầu', [
   { id: 'q1', question: 'Đầu tư mua cổ phần không kiểm soát ở nước ngoài, chỉ vì lợi nhuận tài chính, gọi là?', options: ['Đầu tư trực tiếp (FDI)', 'Đầu tư gián tiếp quốc tế (portfolio)', 'Sáp nhập xuyên biên giới', 'Vay nợ song phương'], correctIndex: 1, explanation: 'FDI là kiểm soát/vận hành; portfolio investment là mua tài sản tài chính không kiểm soát.' },
   { id: 'q2', question: 'Ai là bên thường đặt ra cách phân loại "phát triển / mới nổi / cận biên" cho các thị trường?', options: ['Ngân hàng trung ương mỗi nước', 'Nhà cung cấp chỉ số (vd MSCI)', 'Sàn giao dịch nội địa', 'Công ty kiểm toán'], correctIndex: 1, explanation: 'Các nhà cung cấp chỉ số như MSCI đặt và định kỳ cập nhật phân loại thị trường.' },
   { id: 'q3', question: 'Lợi nhuận tính theo đồng tiền nhà từ một tài sản nước ngoài phụ thuộc vào?', options: ['Chỉ lợi nhuận tài sản bằng đồng tiền nước ngoài', 'Chỉ mức thay đổi tỷ giá', 'Cả lợi nhuận tài sản VÀ mức thay đổi tỷ giá', 'Chỉ lãi suất trong nước'], correctIndex: 2, explanation: 'R_nha = (1+R_ngoai)(1+e) - 1: kết hợp cả lợi nhuận tài sản và biến động tỷ giá e.' },
@@ -220,7 +220,7 @@ const c2 = doc('ifi301-2-1-asset-classes', '2.1 — International asset classes 
 <div class="callout"><span class="badge">Cùng công ty, gói khác nhau</span> "Gói" (cổ phần trực tiếp, ADR, hay chứng chỉ quỹ) thay đổi sự thuận tiện và đồng tiền báo cáo — nó KHÔNG loại bỏ rủi ro kinh doanh hay rủi ro quốc gia của công ty gốc.</div>`,
   ]]);
 
-const c2q = quiz('ifi301-quiz-2', 'Quiz 2 — Tài sản & thị trường quốc tế|||Quiz 2 — Asset classes & markets', [
+const c2q = quiz('ifi301-quiz-2', 'Quiz 2 — Asset classes & markets|||Quiz 2 — Tài sản & thị trường quốc tế', [
   { id: 'q1', question: 'Chứng chỉ giao dịch trên sàn nội địa nhưng đại diện cổ phần lưu ký ở nước ngoài gọi là?', options: ['Eurobond', 'ADR/GDR', 'Trái phiếu nội tệ', 'Quỹ ETF'], correctIndex: 1, explanation: 'ADR/GDR (depositary receipt) là chứng chỉ đại diện cổ phần nước ngoài, giao dịch nội địa.' },
   { id: 'q2', question: 'Eurobond được định nghĩa bởi đặc điểm nào?', options: ['Chỉ phát hành ở châu Âu', 'Phát hành bên ngoài quốc gia có đồng tiền định danh của nó', 'Luôn bằng đồng euro', 'Do chính phủ duy nhất bảo lãnh'], correctIndex: 1, explanation: 'Eurobond là trái phiếu phát hành ngoài quốc gia sở hữu đồng tiền định danh — không nhất thiết ở châu Âu hay bằng euro.' },
   { id: 'q3', question: 'Vì sao quỹ/ETF quốc tế thường dễ tiếp cận hơn niêm yết trực tiếp cho nhà đầu tư cá nhân?', options: ['Vì luôn có lợi nhuận cao hơn', 'Vì không có rủi ro', 'Vì nhà quản lý quỹ xử lý việc tiếp cận thị trường & thanh toán, giao dịch bằng đồng tiền nhà', 'Vì pháp luật cấm niêm yết trực tiếp'], correctIndex: 2, explanation: 'Quỹ/ETF gói sẵn việc tiếp cận thị trường nước ngoài; nhà đầu tư chỉ cần môi giới nội địa thông thường. Điều này KHÔNG có nghĩa quỹ không rủi ro.' },
@@ -293,7 +293,7 @@ Ví dụ (giả định): Rp = 8%, Rf = 3%, SD_p = 15%
 <div class="callout"><span class="badge">SD là thước đo gần đúng, không phải toàn bộ</span> Độ lệch chuẩn coi biến động tăng và giảm là đối xứng; nó không nắm được các sự kiện đuôi (tail event) như cú sốc kiểm soát vốn. Dùng nó như một công cụ trong nhiều công cụ, không phải lời cuối về rủi ro.</div>`,
   ]]);
 
-const c3q = quiz('ifi301-quiz-3', 'Quiz 3 — Rủi ro & lợi nhuận|||Quiz 3 — Risk & return', [
+const c3q = quiz('ifi301-quiz-3', 'Quiz 3 — Risk & return|||Quiz 3 — Rủi ro & lợi nhuận', [
   { id: 'q1', question: 'Lợi nhuận kỳ vọng E(R) được tính bằng?', options: ['Trung bình cộng đơn giản các kịch bản', 'Trung bình có trọng số theo xác suất mỗi kịch bản', 'Lợi nhuận của kịch bản xấu nhất', 'Độ lệch chuẩn của các kịch bản'], correctIndex: 1, explanation: 'E(R) = tổng [p_i x R_i] — trọng số là xác suất từng kịch bản.' },
   { id: 'q2', question: 'Hệ số Sharpe SR = (Rp - Rf)/SD_p đo điều gì?', options: ['Rủi ro tuyệt đối', 'Lợi nhuận vượt trội trên mỗi đơn vị rủi ro (SD)', 'Tỷ giá kỳ vọng', 'Phần bù rủi ro quốc gia'], correctIndex: 1, explanation: 'Sharpe ratio là lợi nhuận vượt lãi suất không rủi ro, chia cho độ lệch chuẩn — đo hiệu quả trên mỗi đơn vị rủi ro.' },
   { id: 'q3', question: 'Loại rủi ro nào đặc trưng riêng cho đầu tư QUỐC TẾ (so với đầu tư trong nước)?', options: ['Rủi ro lãi suất', 'Rủi ro tỷ giá và rủi ro quốc gia/chính trị', 'Rủi ro lạm phát trong nước', 'Rủi ro của riêng một cổ phiếu (unsystematic risk nội địa)'], correctIndex: 1, explanation: 'Rủi ro tỷ giá và rủi ro quốc gia/chính trị xuất hiện khi tài sản nằm ở một quốc gia/đồng tiền khác với nhà đầu tư.' },
@@ -344,7 +344,7 @@ Ví dụ (giả định): cổ phiếu trong nước + cổ phiếu nước ngo�
 <div class="callout"><span class="badge">Đa dạng hoá không phải triệt tiêu rủi ro</span> Tương quan thấp giúp giảm rủi ro, nhưng tương quan thấp hôm nay có thể tăng mạnh trong khủng hoảng toàn cầu ("tương quan tiến về 1 khi thị trường sụp"). Đa dạng hoá quản lý rủi ro trong điều kiện bình thường, không loại bỏ nó.</div>`,
   ]]);
 
-const c4q = quiz('ifi301-quiz-4', 'Quiz 4 — Đa dạng hoá quốc tế|||Quiz 4 — International diversification', [
+const c4q = quiz('ifi301-quiz-4', 'Quiz 4 — International diversification|||Quiz 4 — Đa dạng hoá quốc tế', [
   { id: 'q1', question: 'Lợi ích đa dạng hoá của việc kết hợp hai tài sản phụ thuộc chủ yếu vào yếu tố nào giữa chúng?', options: ['Trọng số w1, w2 mà thôi', 'Hệ số tương quan (corr12)', 'Chỉ độ lệch chuẩn của tài sản 1', 'Đồng tiền niêm yết'], correctIndex: 1, explanation: 'Tương quan thấp/âm giữa hai tài sản làm giảm phương sai danh mục nhiều hơn — đó là cốt lõi của lợi ích đa dạng hoá.' },
   { id: 'q2', question: 'Nếu corr12 giảm từ 0,3 về gần -1 (giữ w và SD như cũ), SD của danh mục sẽ?', options: ['Tăng lên', 'Giảm xuống (lợi ích đa dạng hoá lớn hơn)', 'Không đổi', 'Bằng đúng lãi suất không rủi ro'], correctIndex: 1, explanation: 'Số hạng 2·w1·w2·corr12·SD1·SD2 nhỏ hơn (hoặc âm) khi corr12 giảm, kéo Var(Rp) và SD_p xuống.' },
   { id: 'q3', question: 'Vì sao đa dạng hoá quốc tế KHÔNG loại bỏ hoàn toàn rủi ro trong khủng hoảng toàn cầu?', options: ['Vì lãi suất không rủi ro tăng', 'Vì tương quan giữa các thị trường có thể tăng mạnh (tiến về 1) trong khủng hoảng', 'Vì tỷ giá luôn cố định', 'Vì phương sai luôn bằng 0'], correctIndex: 1, explanation: 'Trong khủng hoảng, các thị trường thường bán tháo đồng loạt — tương quan tăng vọt, làm giảm lợi ích đa dạng hoá đúng lúc cần nó nhất.' },
@@ -397,7 +397,7 @@ Ví dụ (giả định):
 <div class="callout"><span class="badge">Phòng ngừa có chi phí và cũng mất phần lợi</span> Hợp đồng kỳ hạn thường có chi phí nhỏ (ẩn trong chính tỷ giá kỳ hạn), và một khoản phòng ngừa bảo vệ khi đồng ngoại tệ yếu đi cũng đồng thời từ bỏ phần lợi nếu đồng đó lại mạnh lên.</div>`,
   ]]);
 
-const c5q = quiz('ifi301-quiz-5', 'Quiz 5 — Rủi ro tỷ giá & phòng ngừa|||Quiz 5 — Currency risk & hedging', [
+const c5q = quiz('ifi301-quiz-5', 'Quiz 5 — Currency risk & hedging|||Quiz 5 — Rủi ro tỷ giá & phòng ngừa', [
   { id: 'q1', question: 'Rủi ro tỷ giá xuất hiện vì?', options: ['Lãi suất trong nước thay đổi', 'Đồng tiền nước ngoài biến động giá trị so với đồng tiền nhà, độc lập với kết quả kinh doanh tài sản', 'Công ty nước ngoài phá sản', 'Thanh khoản thị trường thấp'], correctIndex: 1, explanation: 'Rủi ro tỷ giá là biến động của số hạng e trong R_nha = (1+R_ngoai)(1+e)-1, tách biệt với hiệu quả kinh doanh của tài sản.' },
   { id: 'q2', question: 'Hợp đồng kỳ hạn (forward) giúp nhà đầu tư điều gì?', options: ['Tăng lợi nhuận chắc chắn', 'Chốt trước tỷ giá cho một ngày tương lai, loại bỏ sự không chắc chắn về tỷ giá đó', 'Xoá bỏ rủi ro kinh doanh của tài sản', 'Miễn thuế đầu tư nước ngoài'], correctIndex: 1, explanation: 'Forward chỉ chốt tỷ giá tương lai — không liên quan đến rủi ro kinh doanh hay thuế.' },
   { id: 'q3', question: 'Tỷ lệ phòng ngừa (hedge ratio) = 0,5 nghĩa là gì?', options: ['Toàn bộ rủi ro tỷ giá được phòng ngừa', 'Không phòng ngừa gì cả', 'Một nửa giá trị rủi ro tỷ giá được chốt bằng hợp đồng kỳ hạn, một nửa thả nổi', 'Lợi nhuận tài sản giảm 50%'], correctIndex: 2, explanation: 'Hedge ratio = giá trị đã phòng ngừa / tổng rủi ro tỷ giá; 0,5 là phòng ngừa một nửa.' },
@@ -452,7 +452,7 @@ Ví dụ (giả định, chỉ để minh hoạ):
 <div class="callout"><span class="badge">Lợi nhuận tiềm năng cao hơn, rủi ro nêu rõ cao hơn</span> Phần bù rủi ro quốc gia lớn hơn là để đền bù cho những rủi ro thật, đã được chỉ rõ — không phải một sự bảo đảm. Môn học này không khuyến nghị phân bổ vào, hay tránh, bất kỳ thị trường cụ thể nào.</div>`,
   ]]);
 
-const c6q = quiz('ifi301-quiz-6', 'Quiz 6 — Thị trường mới nổi|||Quiz 6 — Emerging markets', [
+const c6q = quiz('ifi301-quiz-6', 'Quiz 6 — Emerging markets|||Quiz 6 — Thị trường mới nổi', [
   { id: 'q1', question: 'So với thị trường phát triển, thị trường mới nổi thường có đặc điểm gì?', options: ['Biến động thấp hơn, thanh khoản cao hơn', 'Tiềm năng tăng trưởng nhanh hơn nhưng biến động và rủi ro cao hơn', 'Không có rủi ro chính trị', 'Luôn cấm nhà đầu tư nước ngoài'], correctIndex: 1, explanation: 'Thị trường mới nổi thường tăng trưởng nhanh hơn nhưng đi kèm biến động, thanh khoản và rủi ro chính trị/pháp lý cao hơn.' },
   { id: 'q2', question: 'Phần bù rủi ro quốc gia được cộng vào đâu để ra lợi nhuận yêu cầu?', options: ['Chỉ vào lãi suất không rủi ro', 'Vào Rf cộng phần bù rủi ro cổ phiếu', 'Trừ khỏi lợi nhuận kỳ vọng', 'Không liên quan đến lợi nhuận yêu cầu'], correctIndex: 1, explanation: 'Lợi nhuận yêu cầu = Rf + phần bù rủi ro cổ phiếu + phần bù rủi ro quốc gia.' },
   { id: 'q3', question: 'Kiểm soát vốn (capital controls) ở một số thị trường mới nổi tạo ra rủi ro gì?', options: ['Rủi ro lãi suất tăng', 'Có thể làm kẹt hoặc trì hoãn việc chuyển ngoại tệ vào/ra', 'Rủi ro lạm phát trong nước nhà đầu tư', 'Không có rủi ro nào'], correctIndex: 1, explanation: 'Kiểm soát vốn hạn chế dòng ngoại tệ ra/vào, có thể khiến nhà đầu tư không rút được vốn đúng lúc mong muốn.' },
@@ -507,7 +507,7 @@ Ví dụ (giả định): phí 2% so với phí 0,2% cộng gộp qua 20 năm ra
 <div class="callout"><span class="badge">Đọc bản cáo bạch, không chỉ đọc tên quỹ</span> Tên quỹ có thể ghi "toàn cầu" hay "thị trường mới nổi" nhưng danh mục thực tế, mức rủi ro tỷ giá và cấu trúc phí có thể rất khác — hãy xem bảng phân bổ tài sản và tỷ lệ phí trong factsheet, không chỉ dựa vào cái tên.</div>`,
   ]]);
 
-const c7q = quiz('ifi301-quiz-7', 'Quiz 7 — Quỹ & ETF quốc tế|||Quiz 7 — International funds & ETFs', [
+const c7q = quiz('ifi301-quiz-7', 'Quiz 7 — International funds & ETFs|||Quiz 7 — Quỹ & ETF quốc tế', [
   { id: 'q1', question: 'NAV (giá trị tài sản thuần) của một quỹ tương hỗ được tính bằng?', options: ['Tổng tài sản nhân số đơn vị quỹ', '(Tổng tài sản − nợ) / số đơn vị quỹ', 'Giá cổ phiếu cao nhất trong danh mục', 'Phí quản lý hàng năm'], correctIndex: 1, explanation: 'NAV = (tổng tài sản - nợ) / số đơn vị quỹ đang lưu hành, định giá thường một lần mỗi ngày.' },
   { id: 'q2', question: 'Tỷ lệ phí quản lý (expense ratio) cao hơn ảnh hưởng thế nào đến lợi nhuận dài hạn?', options: ['Không ảnh hưởng gì vì phí trừ một lần', 'Làm giảm lợi nhuận ròng mỗi năm, và mức giảm đó CỘNG GỘP theo thời gian', 'Luôn được bù lại bằng lợi nhuận gộp cao hơn', 'Chỉ ảnh hưởng đến ETF, không ảnh hưởng quỹ tương hỗ'], correctIndex: 1, explanation: 'Phí trừ hàng năm làm giảm lợi nhuận ròng, và khoản chênh lệch đó tăng theo cấp số nhân qua nhiều năm (compounding).' },
   { id: 'q3', question: 'Tracking error nhỏ ở một quỹ/ETF theo chỉ số cho biết điều gì?', options: ['Quỹ luôn vượt trội chỉ số', 'Quỹ bám khá sát diễn biến của chỉ số tham chiếu', 'Quỹ không có phí quản lý', 'Quỹ không có rủi ro tỷ giá'], correctIndex: 1, explanation: 'Tracking error đo độ lệch chuẩn giữa lợi nhuận quỹ và lợi nhuận chỉ số — nhỏ nghĩa là bám sát chỉ số.' },
@@ -560,7 +560,7 @@ const c8 = doc('ifi301-8-1-global-allocation', '8.1 — Global asset allocation 
 <div class="callout"><span class="badge">⚠️ Ghi chú kết môn</span> Mọi thứ trong môn này — công thức, tỷ trọng phân bổ, phần bù rủi ro — đều dùng <strong>số liệu giả định</strong> để dạy phương pháp. Quyết định thật cần dữ liệu hiện hành, tư vấn viên có chứng chỉ khi pháp luật yêu cầu, và chú ý quy định pháp lý/thuế đang có hiệu lực tại thời điểm đó. Môn học này không khuyến nghị bất kỳ tỷ trọng phân bổ hay sản phẩm cụ thể nào.</div>`,
   ]]);
 
-const c8q = quiz('ifi301-quiz-8', 'Quiz 8 — Phân bổ tài sản toàn cầu|||Quiz 8 — Global asset allocation', [
+const c8q = quiz('ifi301-quiz-8', 'Quiz 8 — Global asset allocation|||Quiz 8 — Phân bổ tài sản toàn cầu', [
   { id: 'q1', question: 'Phân bổ tài sản chiến lược là gì?', options: ['Mua bán liên tục theo tin tức ngắn hạn', 'Tỷ trọng mục tiêu dài hạn giữa các loại tài sản/quốc gia, đặt theo mục tiêu và khả năng chịu rủi ro', 'Chỉ đầu tư vào một cổ phiếu duy nhất', 'Một loại thuế đầu tư'], correctIndex: 1, explanation: 'Đây là các trọng số dài hạn (w1, w2,... = 100%) được chọn có chủ đích dựa trên mục tiêu và khả năng chịu rủi ro.' },
   { id: 'q2', question: '"Home bias" (thiên lệch nội địa) mô tả hiện tượng gì?', options: ['Nhà đầu tư luôn tối ưu hoá rủi ro/lợi nhuận hoàn hảo', 'Nhà đầu tư giữ tài sản trong nước nhiều hơn mức tối ưu rủi ro/lợi nhuận thuần túy gợi ý', 'Chỉ xảy ra ở Việt Nam', 'Là một quy định pháp luật bắt buộc'], correctIndex: 1, explanation: 'Home bias là hiện tượng quan sát được rộng rãi trên toàn cầu, không phải luật hay quy tắc bắt buộc.' },
   { id: 'q3', question: 'Ràng buộc thực tế nào nhà đầu tư ở Việt Nam cần kiểm tra TRƯỚC khi đầu tư ra nước ngoài?', options: ['Không cần kiểm tra gì, tự do hoàn toàn', 'Quy định quản lý ngoại hối hiện hành của Ngân hàng Nhà nước (SBV)', 'Chỉ cần biết giá cổ phiếu', 'Chỉ cần mở tài khoản ở bất kỳ đâu'], correctIndex: 1, explanation: 'Đầu tư ra nước ngoài của cá nhân chịu quản lý ngoại hối; cần kiểm tra quy định SBV hiện hành trước khi giao dịch thật.' },
@@ -584,15 +584,15 @@ export default {
     requirements: 'Kiến thức tài chính/kinh tế cơ bản (giá trị thời gian của tiền, lãi suất). Không yêu cầu tài khoản đầu tư thật — mọi ví dụ trong môn đều dùng số liệu giả định.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách tham khảo, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Đầu tư tài chính quốc tế là gì, vì sao quan tâm, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan & thị trường toàn cầu|||Chapter 1 — Overview & global markets', description: 'FDI vs portfolio, cấu trúc thị trường, lợi nhuận trong tệ nhà.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Tài sản & thị trường quốc tế|||Chapter 2 — International asset classes', description: 'Cổ phiếu (ADR/GDR), trái phiếu (Eurobond), quỹ.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Rủi ro & lợi nhuận|||Chapter 3 — Risk & return', description: 'E(R), phương sai, độ lệch chuẩn, Sharpe ratio, rủi ro riêng có.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Đa dạng hoá danh mục quốc tế|||Chapter 4 — International diversification', description: 'Phương sai danh mục hai tài sản, tương quan.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Rủi ro tỷ giá & phòng ngừa|||Chapter 5 — Currency risk & hedging', description: 'Forward contract, lợi nhuận hedged vs unhedged, hedge ratio.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Thị trường mới nổi|||Chapter 6 — Emerging markets', description: 'Đặc điểm, phần bù rủi ro quốc gia, cân nhắc thực tế.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Quỹ đầu tư quốc tế & ETF|||Chapter 7 — International funds & ETFs', description: 'Mutual fund vs ETF, NAV, expense ratio, tracking error.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Phân bổ tài sản toàn cầu|||Chapter 8 — Global asset allocation', description: 'Strategic allocation, home bias, thực tiễn nhà đầu tư Việt Nam.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách tham khảo, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Đầu tư tài chính quốc tế là gì, vì sao quan tâm, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Overview & global markets|||Chương 1 — Tổng quan & thị trường toàn cầu', description: 'FDI vs portfolio, cấu trúc thị trường, lợi nhuận trong tệ nhà.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — International asset classes|||Chương 2 — Tài sản & thị trường quốc tế', description: 'Cổ phiếu (ADR/GDR), trái phiếu (Eurobond), quỹ.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Risk & return|||Chương 3 — Rủi ro & lợi nhuận', description: 'E(R), phương sai, độ lệch chuẩn, Sharpe ratio, rủi ro riêng có.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — International diversification|||Chương 4 — Đa dạng hoá danh mục quốc tế', description: 'Phương sai danh mục hai tài sản, tương quan.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Currency risk & hedging|||Chương 5 — Rủi ro tỷ giá & phòng ngừa', description: 'Forward contract, lợi nhuận hedged vs unhedged, hedge ratio.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Emerging markets|||Chương 6 — Thị trường mới nổi', description: 'Đặc điểm, phần bù rủi ro quốc gia, cân nhắc thực tế.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — International funds & ETFs|||Chương 7 — Quỹ đầu tư quốc tế & ETF', description: 'Mutual fund vs ETF, NAV, expense ratio, tracking error.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Global asset allocation|||Chương 8 — Phân bổ tài sản toàn cầu', description: 'Strategic allocation, home bias, thực tiễn nhà đầu tư Việt Nam.', lessons: [c8, c8q] },
   ],
 };

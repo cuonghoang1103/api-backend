@@ -341,7 +341,7 @@ const c4 = doc('ctm201c-4-1-soan-thao-dam-phan', '4.1 — Drafting & negotiating
   ]]);
 
 const c4q = quiz('ctm201c-quiz-4', 'Quiz 4 — Drafting & negotiation|||Quiz 4 — Soạn thảo & đàm phán', [
-  { id: 'q1', question: 'Trong cấu trúc hợp đồng, điều khoản "Giải quyết tranh chấp & luật áp dụng" thường nằm ở đâu?', options: ['Đầu tiên, trước phần mở đầu', 'Ngay sau phần định nghĩa', 'Gần cuối, trước phần chữ ký', 'Không cần có trong hợp đồng'], correctIndex: 2, explanation: 'Điều khoản giải quyết tranh chấp &amp; luật áp dụng thường nằm gần cuối, ngay trước phần chữ ký.' },
+  { id: 'q1', question: 'Trong cấu trúc hợp đồng, điều khoản "Giải quyết tranh chấp & luật áp dụng" thường nằm ở đâu?', options: ['Đầu tiên, trước phần mở đầu', 'Ngay sau phần định nghĩa', 'Gần cuối, trước phần chữ ký', 'Không cần có trong hợp đồng'], correctIndex: 2, explanation: 'Điều khoản giải quyết tranh chấp & luật áp dụng thường nằm gần cuối, ngay trước phần chữ ký.' },
   { id: 'q2', question: 'BATNA trong đàm phán hợp đồng nghĩa là gì?', options: ['Điều khoản bắt buộc phải có trong hợp đồng', 'Phương án thay thế tốt nhất nếu không đạt được thoả thuận', 'Một loại chữ ký điện tử', 'Mức giá tối thiểu của hàng hoá'], correctIndex: 1, explanation: 'BATNA = Best Alternative To a Negotiated Agreement, đặt điểm dừng khi đàm phán.' },
   { id: 'q3', question: 'Đâu là một ví dụ điều khoản "đáng cảnh giác" (red-flag) khi đàm phán?', options: ['Trần trách nhiệm bằng tổng phí 12 tháng gần nhất', 'Điều khoản định nghĩa thuật ngữ rõ ràng', 'Trách nhiệm không giới hạn cho một bên', 'Ngày giao hàng cụ thể, đo lường được'], correctIndex: 2, explanation: 'Trách nhiệm không giới hạn là một trong ba điều khoản bị phản đối nhiều nhất khi đàm phán.' },
 ]);
@@ -561,7 +561,7 @@ const c8 = doc('ctm201c-8-1-so-hoa-clm', '8.1 — Contract digitalization: CLM, 
 const c8q = quiz('ctm201c-quiz-8', 'Quiz 8 — Digitalization|||Quiz 8 — Số hoá quản lý hợp đồng', [
   { id: 'q1', question: 'Một hệ thống CLM (Contract Lifecycle Management) chủ yếu làm gì?', options: ['Chỉ lưu file PDF hợp đồng, không làm gì khác', 'Tập trung hoá tạo hợp đồng, quy trình phê duyệt, chữ ký điện tử, theo dõi nghĩa vụ và kho lưu trữ tra cứu được', 'Thay thế hoàn toàn vai trò của luật sư', 'Chỉ dùng để gửi email nhắc thanh toán'], correctIndex: 1, explanation: 'CLM tập trung hoá toàn bộ vòng đời hợp đồng: soạn, phê duyệt, ký, theo dõi, lưu trữ.' },
   { id: 'q2', question: 'So với chữ ký điện tử đơn giản, chữ ký số (digital signature) khác biệt ở điểm nào?', options: ['Chữ ký số chỉ là ảnh quét chữ ký tay', 'Chữ ký số gắn với chứng thư số do tổ chức được cấp phép cung cấp, giá trị pháp lý mạnh hơn', 'Hai loại có giá trị pháp lý hoàn toàn giống nhau trong mọi trường hợp', 'Chữ ký số chỉ dùng được cho hợp đồng lao động'], correctIndex: 1, explanation: 'Chữ ký số dùng chứng thư số cấp phép, là hình thức mạnh nhất, còn chữ ký điện tử đơn giản có giá trị chứng cứ yếu hơn.' },
-  { id: 'q3', question: 'Loại giao dịch nào vẫn buộc phải theo hình thức văn bản giấy/công chứng dù đã số hoá?', options: ['Mọi hợp đồng dịch vụ nhỏ', 'Một số giao dịch như chuyển nhượng bất động sản, giao dịch buộc công chứng theo luật', 'Hợp đồng mua bán hàng hoá giá trị thấp', 'Không có giao dịch nào bị hạn chế'], correctIndex: 1, explanation: 'Một số giao dịch như chuyển nhượng bất động sản vẫn buộc theo hình thức giấy &amp; công chứng theo luật.' },
+  { id: 'q3', question: 'Loại giao dịch nào vẫn buộc phải theo hình thức văn bản giấy/công chứng dù đã số hoá?', options: ['Mọi hợp đồng dịch vụ nhỏ', 'Một số giao dịch như chuyển nhượng bất động sản, giao dịch buộc công chứng theo luật', 'Hợp đồng mua bán hàng hoá giá trị thấp', 'Không có giao dịch nào bị hạn chế'], correctIndex: 1, explanation: 'Một số giao dịch như chuyển nhượng bất động sản vẫn buộc theo hình thức giấy & công chứng theo luật.' },
 ]);
 
 export default {
@@ -582,15 +582,15 @@ export default {
     requirements: 'Không yêu cầu kiến thức pháp lý trước đó. Nên đọc trước khung chương trình khối Quản trị Kinh doanh trên FLM để nắm vị trí môn trong lộ trình.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Khung kiến thức IACCM/WorldCC, NCMA CMBOK, pháp luật VN, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Hợp đồng là gì, vòng đời hợp đồng, vì sao quản lý hợp đồng quan trọng.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan hợp đồng & quản lý hợp đồng|||Chapter 1 — Overview of contracts & CM', description: 'Định nghĩa, yếu tố cấu thành, ba giai đoạn quản lý hợp đồng.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Pháp luật hợp đồng cơ bản|||Chapter 2 — Contract law basics', description: 'Giao kết, hiệu lực, Bộ luật Dân sự 2015, Luật Thương mại 2005.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Các loại hợp đồng thương mại thông dụng|||Chapter 3 — Common contract types', description: 'Mua bán hàng hoá, dịch vụ, thuê, xây dựng, đại lý, NDA.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Soạn thảo & đàm phán điều khoản|||Chapter 4 — Drafting & negotiation', description: 'Cấu trúc hợp đồng, nguyên tắc soạn thảo, BATNA, điều khoản mẫu.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Quản lý thực hiện & tuân thủ|||Chapter 5 — Performance & compliance', description: 'Theo dõi nghĩa vụ, SLA/KPI, nghiệm thu, kiểm tra tuân thủ.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Rủi ro, thay đổi & tranh chấp|||Chapter 6 — Risk, change & disputes', description: 'Loại rủi ro, kiểm soát thay đổi, các cấp giải quyết tranh chấp.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Kết thúc, thanh lý & đánh giá|||Chapter 7 — Closeout & evaluation', description: 'Cách kết thúc hợp đồng, checklist thanh lý, đánh giá sau hợp đồng.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Số hoá quản lý hợp đồng|||Chapter 8 — Contract digitalization', description: 'CLM, hợp đồng điện tử, chữ ký số, giới hạn thực tiễn.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Khung kiến thức IACCM/WorldCC, NCMA CMBOK, pháp luật VN, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Hợp đồng là gì, vòng đời hợp đồng, vì sao quản lý hợp đồng quan trọng.', lessons: [intro] },
+    { title: 'Chapter 1 — Overview of contracts & CM|||Chương 1 — Tổng quan hợp đồng & quản lý hợp đồng', description: 'Định nghĩa, yếu tố cấu thành, ba giai đoạn quản lý hợp đồng.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Contract law basics|||Chương 2 — Pháp luật hợp đồng cơ bản', description: 'Giao kết, hiệu lực, Bộ luật Dân sự 2015, Luật Thương mại 2005.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Common contract types|||Chương 3 — Các loại hợp đồng thương mại thông dụng', description: 'Mua bán hàng hoá, dịch vụ, thuê, xây dựng, đại lý, NDA.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Drafting & negotiation|||Chương 4 — Soạn thảo & đàm phán điều khoản', description: 'Cấu trúc hợp đồng, nguyên tắc soạn thảo, BATNA, điều khoản mẫu.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Performance & compliance|||Chương 5 — Quản lý thực hiện & tuân thủ', description: 'Theo dõi nghĩa vụ, SLA/KPI, nghiệm thu, kiểm tra tuân thủ.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Risk, change & disputes|||Chương 6 — Rủi ro, thay đổi & tranh chấp', description: 'Loại rủi ro, kiểm soát thay đổi, các cấp giải quyết tranh chấp.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Closeout & evaluation|||Chương 7 — Kết thúc, thanh lý & đánh giá', description: 'Cách kết thúc hợp đồng, checklist thanh lý, đánh giá sau hợp đồng.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Contract digitalization|||Chương 8 — Số hoá quản lý hợp đồng', description: 'CLM, hợp đồng điện tử, chữ ký số, giới hạn thực tiễn.', lessons: [c8, c8q] },
   ],
 };

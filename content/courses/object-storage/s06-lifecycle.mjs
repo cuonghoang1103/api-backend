@@ -1278,9 +1278,9 @@ if (that &amp;&amp; B.length) { db.prepare(&#96;DELETE FROM attachment WHERE r2_
         timeLimitSeconds: 400,
         questions: [
           {
-            question: 'Storage bill on R2 shows 84 GB. <code>ListObjectsV2</code> sums to 61 GB. Where is the missing 23 GB?|||Hoá đơn storage R2 là 84 GB. <code>ListObjectsV2</code> tổng 61 GB. 23 GB thiếu ở đâu?',
+            question: 'Storage bill on R2 shows 84 GB. `ListObjectsV2` sums to 61 GB. Where is the missing 23 GB?|||Hoá đơn storage R2 là 84 GB. `ListObjectsV2` tổng 61 GB. 23 GB thiếu ở đâu?',
             options: [
-              'Incomplete multipart uploads — parts stored in a separate namespace, not returned by <code>ListObjectsV2</code>. Use <code>ListMultipartUploads</code> to see them, and a lifecycle rule with <code>AbortIncompleteMultipartUpload.DaysAfterInitiation: 7</code> to clean them.|||Multipart upload không hoàn tất — part lưu ở namespace riêng, <code>ListObjectsV2</code> không trả về. Dùng <code>ListMultipartUploads</code> để thấy, và lifecycle rule với <code>AbortIncompleteMultipartUpload.DaysAfterInitiation: 7</code> để dọn.',
+              'Incomplete multipart uploads — parts stored in a separate namespace, not returned by `ListObjectsV2`. Use `ListMultipartUploads` to see them, and a lifecycle rule with `AbortIncompleteMultipartUpload.DaysAfterInitiation: 7` to clean them.|||Multipart upload không hoàn tất — part lưu ở namespace riêng, `ListObjectsV2` không trả về. Dùng `ListMultipartUploads` để thấy, và lifecycle rule với `AbortIncompleteMultipartUpload.DaysAfterInitiation: 7` để dọn.',
               'R2 always overcharges by 30%|||R2 luôn tính dư 30%',
               'Deleted objects still count for 30 days|||Object đã xoá vẫn tính 30 ngày',
               'The dashboard is a bug|||Dashboard bị bug',
@@ -1288,27 +1288,27 @@ if (that &amp;&amp; B.length) { db.prepare(&#96;DELETE FROM attachment WHERE r2_
             correctIndex: 0, points: 1,
           },
           {
-            question: 'Lifecycle rule with <code>Filter.Prefix: "report"</code> (no trailing slash). What does it match?|||Lifecycle rule với <code>Filter.Prefix: "report"</code> (không slash cuối). Match gì?',
+            question: 'Lifecycle rule with `Filter.Prefix: "report"` (no trailing slash). What does it match?|||Lifecycle rule với `Filter.Prefix: "report"` (không slash cuối). Match gì?',
             options: [
-              '<code>report.pdf</code>, <code>reports/annual.csv</code>, and <code>reporting-config.json</code>. Always end prefixes with <code>/</code> unless you deliberately want literal-prefix scan.|||<code>report.pdf</code>, <code>reports/annual.csv</code>, và <code>reporting-config.json</code>. Luôn kết thúc prefix bằng <code>/</code> trừ khi cố ý muốn quét literal-prefix.',
-              'Only <code>reports/*</code>|||Chỉ <code>reports/*</code>',
-              'Only files named exactly <code>reports</code>|||Chỉ file tên đúng <code>reports</code>',
+              '`report.pdf`, `reports/annual.csv`, and `reporting-config.json`. Always end prefixes with `/` unless you deliberately want literal-prefix scan.|||`report.pdf`, `reports/annual.csv`, và `reporting-config.json`. Luôn kết thúc prefix bằng `/` trừ khi cố ý muốn quét literal-prefix.',
+              'Only `reports/*`|||Chỉ `reports/*`',
+              'Only files named exactly `reports`|||Chỉ file tên đúng `reports`',
               'Nothing — prefix requires wildcard|||Không gì — prefix cần wildcard',
             ],
             correctIndex: 0, points: 1,
           },
           {
-            question: 'Reconciliation finds 142k objects in R2 with no matching row in <code>Attachment</code>. Delete all immediately?|||Reconciliation tìm 142k object trong R2 không có row <code>Attachment</code> khớp. Xoá hết ngay?',
+            question: 'Reconciliation finds 142k objects in R2 with no matching row in `Attachment`. Delete all immediately?|||Reconciliation tìm 142k object trong R2 không có row `Attachment` khớp. Xoá hết ngay?',
             options: [
               'No — log candidates on run 1, compare against a second run the next day, delete only keys present in both runs. Also ignore anything younger than 24-48h (may be mid-upload). First-pass delete races with in-flight uploads.|||Không — log candidate lượt 1, so với lượt hai ngày sau, chỉ xoá key có ở cả hai lượt. Cũng bỏ qua bất kỳ cái nào trẻ hơn 24-48h (có thể đang upload). Xoá lượt đầu race với upload đang bay.',
               'Yes, delete immediately|||Có, xoá ngay',
-              'Move to a &quot;deleted&quot; prefix instead|||Chuyển sang prefix &quot;deleted&quot;',
+              'Move to a "deleted" prefix instead|||Chuyển sang prefix "deleted"',
               'Only if the count is under 100|||Chỉ nếu dưới 100',
             ],
             correctIndex: 0, points: 1,
           },
           {
-            question: '<code>Expiration.Days: 30</code> set on Monday. When does the first delete happen?|||<code>Expiration.Days: 30</code> set thứ Hai. Xoá đầu tiên khi nào?',
+            question: '`Expiration.Days: 30` set on Monday. When does the first delete happen?|||`Expiration.Days: 30` set thứ Hai. Xoá đầu tiên khi nào?',
             options: [
               'R2 sweeps lifecycle asynchronously (usually daily). The first pass covering the new rule typically completes within 24-48 hours; deletions of 30-day-old matching objects appear then, not the moment the config saved. Measure a week later, not five minutes later.|||R2 sweep lifecycle async (thường hàng ngày). Lượt đầu bao rule mới thường xong 24-48 giờ; xoá object 30 ngày tuổi khớp hiện lúc đó, không phải khoảnh khắc save config. Đo một tuần sau, không phải năm phút sau.',
               'Immediately|||Ngay',

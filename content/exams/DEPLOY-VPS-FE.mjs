@@ -670,7 +670,7 @@ export default {
             code('════ A) DUNG roi KHOI DONG LAI ════\n' +
                  '  200: 257   loi ket noi: 103   ma khac: 0\n' +
                  '  phan bo ban: {A: 89, B: 168}\n\n' +
-                 '════ B) XANH-LAM (cung ung dung, cung 1,5s khoi dong) ════\n' +
+                 '════ B) XANH-LAM (cung ung dung, cung 1.5s khoi dong) ════\n' +
                  '  ban B san sang sau 1556ms\n' +
                  '  da chuyen upstream sang 3422\n' +
                  '  200: 106   loi ket noi: 0   ma khac: 0\n' +
@@ -2142,8 +2142,8 @@ export default {
         mcq({
           prompt: B(
             'The same 900,000-row database dumped and restored two ways. Measured on PostgreSQL 16.14:' +
-            code('  pg_dump -Fp   291 ms   49.538.565 byte\n' +
-                 '  pg_dump -Fc   954 ms   13.055.943 byte\n\n' +
+            code('  pg_dump -Fp   291 ms   49,538,565 byte\n' +
+                 '  pg_dump -Fc   954 ms   13,055,943 byte\n\n' +
                  '  psql -f sl.sql (plain)      : 766 ms\n' +
                  '  pg_restore (custom, 1 luong): 828 ms\n' +
                  '  pg_restore -j4              : 584 ms') +

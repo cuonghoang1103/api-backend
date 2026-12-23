@@ -1497,7 +1497,7 @@ grep -c '^\\.' out.css                      <span class="tok-comment">  # 0</spa
         timeLimitSeconds: 540,
         questions: [
           {
-            question: 'Why does <code>className={`text-${color}-500`}</code> render the right class attribute but produce no styling?|||Vì sao <code>className={`text-${color}-500`}</code> sinh ra đúng thuộc tính lớp mà KHÔNG tạo kiểu gì?',
+            question: 'Why does `` className={`text-${color}-500`} `` render the right class attribute but produce no styling?|||Vì sao `` className={`text-${color}-500`} `` sinh ra đúng thuộc tính lớp mà KHÔNG tạo kiểu gì?',
             options: [
               'The scanner reads source as text at BUILD time and never sees the complete string, so the rule is never generated — the attribute is correct but refers to a rule that does not exist|||Bộ quét đọc mã nguồn như văn bản lúc DỰNG và không bao giờ thấy chuỗi hoàn chỉnh, nên quy tắc không bao giờ được sinh — thuộc tính đúng nhưng trỏ tới một quy tắc KHÔNG tồn tại',
               'React escapes template literals in className for security|||React thoát chuỗi mẫu trong className vì lý do bảo mật',
@@ -1521,7 +1521,7 @@ grep -c '^\\.' out.css                      <span class="tok-comment">  # 0</spa
           {
             question: 'What is the strongest MEASURED answer to "utility classes are just inline styles"?|||Câu trả lời ĐO ĐƯỢC mạnh nhất cho "lớp tiện ích khác gì inline style" là gì?',
             options: [
-              'The <code>style</code> attribute has no syntax for pseudo-classes or media queries at all; this app has 7,758 utilities (5,847 state + 1,911 breakpoint) that depend on exactly that|||Thuộc tính <code>style</code> KHÔNG có cú pháp nào cho lớp giả hay media query; ứng dụng này có 7.758 tiện ích (5.847 trạng thái + 1.911 điểm ngắt) phụ thuộc đúng vào đó',
+              'The `style` attribute has no syntax for pseudo-classes or media queries at all; this app has 7,758 utilities (5,847 state + 1,911 breakpoint) that depend on exactly that|||Thuộc tính `style` KHÔNG có cú pháp nào cho lớp giả hay media query; ứng dụng này có 7.758 tiện ích (5.847 trạng thái + 1.911 điểm ngắt) phụ thuộc đúng vào đó',
               'Utility classes are shorter to type than inline style objects|||Lớp tiện ích gõ ngắn hơn object inline style',
               'Inline styles have higher specificity and cause maintenance problems|||Inline style có độ đặc hiệu cao hơn và gây khó bảo trì',
               'Utility classes scale better in large teams|||Lớp tiện ích mở rộng tốt hơn trong đội lớn',
@@ -1530,7 +1530,7 @@ grep -c '^\\.' out.css                      <span class="tok-comment">  # 0</spa
             points: 1,
           },
           {
-            question: 'This app still uses <code>style={{}}</code> 3,128 times. When is that CORRECT rather than a mistake?|||Ứng dụng này vẫn dùng <code>style={{}}</code> 3.128 lần. Khi nào đó là ĐÚNG chứ không phải sai sót?',
+            question: 'This app still uses `style={{}}` 3,128 times. When is that CORRECT rather than a mistake?|||Ứng dụng này vẫn dùng `style={{}}` 3.128 lần. Khi nào đó là ĐÚNG chứ không phải sai sót?',
             options: [
               'When the value is computed at runtime and unbounded (a percentage width, a colour from the database) — a class cannot exist for a value the generator never saw|||Khi giá trị được TÍNH lúc chạy và không chặn trên (chiều rộng phần trăm, màu từ cơ sở dữ liệu) — không thể có lớp cho một giá trị trình sinh chưa bao giờ thấy',
               'When you need the style to override a utility class|||Khi bạn cần kiểu dáng đè lên một lớp tiện ích',
@@ -1543,9 +1543,9 @@ grep -c '^\\.' out.css                      <span class="tok-comment">  # 0</spa
           {
             question: 'EVERY class in one specific file stops working, while other files are fine. Which of the four parts is at fault?|||MỌI lớp trong MỘT file cụ thể ngừng chạy, trong khi các file khác vẫn ổn. Bộ phận nào trong bốn cái là thủ phạm?',
             options: [
-              '<code>content</code> — that file is outside the configured globs, so the scanner never read it. A new top-level directory added after setup is the usual cause|||<code>content</code> — file đó nằm NGOÀI các glob đã cấu hình, nên bộ quét chưa bao giờ đọc nó. Một thư mục cấp cao thêm sau lúc cài đặt là nguyên nhân thường gặp',
+              '`content` — that file is outside the configured globs, so the scanner never read it. A new top-level directory added after setup is the usual cause|||`content` — file đó nằm NGOÀI các glob đã cấu hình, nên bộ quét chưa bao giờ đọc nó. Một thư mục cấp cao thêm sau lúc cài đặt là nguyên nhân thường gặp',
               'PostCSS — the plugin failed on that one file|||PostCSS — plugin hỏng trên đúng file đó',
-              'The <code>@tailwind</code> directives are in the wrong order|||Các chỉ thị <code>@tailwind</code> đặt sai thứ tự',
+              'The `@tailwind` directives are in the wrong order|||Các chỉ thị `@tailwind` đặt sai thứ tự',
               'The theme scale is missing values that file needs|||Thang theme thiếu các giá trị file đó cần',
             ],
             correctIndex: 0,
@@ -1554,9 +1554,9 @@ grep -c '^\\.' out.css                      <span class="tok-comment">  # 0</spa
           {
             question: 'A class visibly exists in the built CSS file, but the element ignores it. What does that rule OUT?|||Một lớp rõ ràng CÓ trong file CSS đã dựng, nhưng thẻ vẫn lờ đi. Điều đó LOẠI TRỪ cái gì?',
             options: [
-              'All four setup parts — generation clearly worked, so this is a cascade fight (specificity or source order), and reaching for <code>!important</code> before identifying the winner is the wrong first move|||Cả bốn bộ phận cấu hình — rõ ràng cú phát sinh đã chạy, nên đây là một cuộc đấu cascade (độ đặc hiệu hoặc thứ tự nguồn), và với tay tới <code>!important</code> trước khi xác định kẻ thắng là nước đi đầu tiên SAI',
+              'All four setup parts — generation clearly worked, so this is a cascade fight (specificity or source order), and reaching for `!important` before identifying the winner is the wrong first move|||Cả bốn bộ phận cấu hình — rõ ràng cú phát sinh đã chạy, nên đây là một cuộc đấu cascade (độ đặc hiệu hoặc thứ tự nguồn), và với tay tới `!important` trước khi xác định kẻ thắng là nước đi đầu tiên SAI',
               'Nothing; it could still be any of the four parts|||Không gì cả; vẫn có thể là bất kỳ bộ phận nào trong bốn',
-              'Only the <code>content</code> globs|||Chỉ các glob <code>content</code>',
+              'Only the `content` globs|||Chỉ các glob `content`',
               'It rules out a cascade problem, since the class was generated|||Nó loại trừ vấn đề cascade, vì lớp đã được sinh',
             ],
             correctIndex: 0,

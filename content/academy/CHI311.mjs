@@ -161,9 +161,9 @@ B: 我记住了很多生词。 Wǒ jìzhù le hěn duō shēngcí. (Tôi đã nh
   ]]);
 
 const b1q = quiz('chi311-quiz-1', 'Quiz 1 — Study & exams|||Quiz 1 — Học tập & thi cử', [
-  { id: 'q1', question: 'Phân biệt 复习 và 预习? / Tell 复习 from 预习?', options: ['复习 là ôn lại, 预习 là chuẩn bị bài trước|||复习 review, 预习 preview', '复习 là thi, 预习 là học|||复习 exam, 预习 study', 'Hai từ nghĩa giống nhau|||both the same', '复习 là quên, 预习 là nhớ|||复习 forget, 预习 recall'], correctIndex: 0, explanation: '复习 = ôn lại điều đã học; 预习 = xem trước bài trước khi lên lớp.' },
-  { id: 'q2', question: '"听懂" (tīng dǒng) nghĩa là? / What does 听懂 mean?', options: ['nghe nhạc|||listen to music', 'nghe hiểu|||to understand by listening', 'nói to|||speak loudly', 'nghe không rõ|||cannot hear'], correctIndex: 1, explanation: '懂 là bổ ngữ kết quả: 听 (nghe) + 懂 (hiểu) = nghe hiểu. Phủ định: 没听懂.' },
-  { id: 'q3', question: 'Trong 他考得很好, chữ 得 làm gì? / In 他考得很好, what is 得 for?', options: ['chỉ khả năng|||shows ability', 'nối động từ với bổ ngữ trình độ|||links verb to a degree complement', 'nghĩa là phải|||means must', 'là danh từ|||is a noun'], correctIndex: 1, explanation: '得 (đọc de) nối động từ với bổ ngữ trình độ: 考得很好 = thi rất tốt.' },
+  { id: 'q1', question: 'Phân biệt 复习 và 预习? / Tell 复习 from 预习?', options: ['复习 review, 预习 preview|||复习 là ôn lại, 预习 là chuẩn bị bài trước', '复习 exam, 预习 study|||复习 là thi, 预习 là học', 'both the same|||Hai từ nghĩa giống nhau', '复习 forget, 预习 recall|||复习 là quên, 预习 là nhớ'], correctIndex: 0, explanation: '复习 = ôn lại điều đã học; 预习 = xem trước bài trước khi lên lớp.' },
+  { id: 'q2', question: '"听懂" (tīng dǒng) nghĩa là? / What does 听懂 mean?', options: ['listen to music|||nghe nhạc', 'to understand by listening|||nghe hiểu', 'speak loudly|||nói to', 'cannot hear|||nghe không rõ'], correctIndex: 1, explanation: '懂 là bổ ngữ kết quả: 听 (nghe) + 懂 (hiểu) = nghe hiểu. Phủ định: 没听懂.' },
+  { id: 'q3', question: 'Trong 他考得很好, chữ 得 làm gì? / In 他考得很好, what is 得 for?', options: ['shows ability|||chỉ khả năng', 'links verb to a degree complement|||nối động từ với bổ ngữ trình độ', 'means must|||nghĩa là phải', 'is a noun|||là danh từ'], correctIndex: 1, explanation: '得 (đọc de) nối động từ với bổ ngữ trình độ: 考得很好 = thi rất tốt.' },
 ]);
 
 const b2 = doc('chi311-2-1-renting', 'Lesson 2 — Renting a home|||Bài 2 — Thuê nhà & chỗ ở',
@@ -230,8 +230,8 @@ B: 一个月两千，押金一个月。 Yí ge yuè liǎng qiān, yājīn yí ge
   ]]);
 
 const b2q = quiz('chi311-quiz-2', 'Quiz 2 — Renting a home|||Quiz 2 — Thuê nhà', [
-  { id: 'q1', question: '"公寓" (gōngyù) nghĩa là? / What does 公寓 mean?', options: ['công viên|||park', 'căn hộ|||apartment', 'công ty|||company', 'nhà bếp|||kitchen'], correctIndex: 1, explanation: '公寓 = căn hộ; lượng từ dùng là 套 (yí tào gōngyù).' },
-  { id: 'q2', question: 'Câu 这套又安静又干净 nghĩa là? / What does 这套又安静又干净 mean?', options: ['Căn này ồn và bẩn|||noisy and dirty', 'Căn này vừa yên tĩnh vừa sạch|||both quiet and clean', 'Căn này rất đắt|||very expensive', 'Căn này rất nhỏ|||very small'], correctIndex: 1, explanation: '又…又… nối hai tính chất: 又安静又干净 = vừa yên tĩnh vừa sạch.' },
+  { id: 'q1', question: '"公寓" (gōngyù) nghĩa là? / What does 公寓 mean?', options: ['park|||công viên', 'apartment|||căn hộ', 'company|||công ty', 'kitchen|||nhà bếp'], correctIndex: 1, explanation: '公寓 = căn hộ; lượng từ dùng là 套 (yí tào gōngyù).' },
+  { id: 'q2', question: 'Câu 这套又安静又干净 nghĩa là? / What does 这套又安静又干净 mean?', options: ['noisy and dirty|||Căn này ồn và bẩn', 'both quiet and clean|||Căn này vừa yên tĩnh vừa sạch', 'very expensive|||Căn này rất đắt', 'very small|||Căn này rất nhỏ'], correctIndex: 1, explanation: '又…又… nối hai tính chất: 又安静又干净 = vừa yên tĩnh vừa sạch.' },
   { id: 'q3', question: 'Khoản tiền được trả lại khi dọn đi là? / Which money is returned when you move out?', options: ['房租 fángzū', '押金 yājīn', '成绩 chéngjì', '家具 jiājù'], correctIndex: 1, explanation: '押金 = tiền cọc, được trả lại; 房租 = tiền thuê hằng tháng, không lấy lại.' },
 ]);
 
@@ -297,9 +297,9 @@ B: 我自己打扫，已经习惯了。 Wǒ zìjǐ dǎsǎo, yǐjīng xíguàn le
   ]]);
 
 const b3q = quiz('chi311-quiz-3', 'Quiz 3 — Chores & habits|||Quiz 3 — Việc nhà', [
-  { id: 'q1', question: 'Mẫu "一…就…" diễn đạt điều gì? / What does 一…就… express?', options: ['so sánh|||comparison', 'hễ A là B ngay|||as soon as A, then B', 'phủ định|||negation', 'khả năng|||possibility'], correctIndex: 1, explanation: '一…就… nối hai sự việc: 我一回家就做饭 = hễ về nhà là tôi nấu cơm.' },
-  { id: 'q2', question: '"我自己打扫" nghĩa là? / What does 我自己打扫 mean?', options: ['Có người dọn giúp tôi|||someone cleans for me', 'Tôi tự dọn dẹp|||I clean it myself', 'Tôi không dọn|||I do not clean', 'Tôi dọn cho bạn|||I clean for you'], correctIndex: 1, explanation: '自己 = tự mình: 我自己打扫 = tôi tự dọn dẹp.' },
-  { id: 'q3', question: '"做饭" (zuò fàn) nghĩa là? / What does 做饭 mean?', options: ['ăn cơm|||to eat', 'nấu cơm|||to cook', 'mua cơm|||to buy food', 'rửa bát|||to wash dishes'], correctIndex: 1, explanation: '做 (làm) + 饭 (cơm) = nấu cơm, nấu ăn.' },
+  { id: 'q1', question: 'Mẫu "一…就…" diễn đạt điều gì? / What does 一…就… express?', options: ['comparison|||so sánh', 'as soon as A, then B|||hễ A là B ngay', 'negation|||phủ định', 'possibility|||khả năng'], correctIndex: 1, explanation: '一…就… nối hai sự việc: 我一回家就做饭 = hễ về nhà là tôi nấu cơm.' },
+  { id: 'q2', question: '"我自己打扫" nghĩa là? / What does 我自己打扫 mean?', options: ['someone cleans for me|||Có người dọn giúp tôi', 'I clean it myself|||Tôi tự dọn dẹp', 'I do not clean|||Tôi không dọn', 'I clean for you|||Tôi dọn cho bạn'], correctIndex: 1, explanation: '自己 = tự mình: 我自己打扫 = tôi tự dọn dẹp.' },
+  { id: 'q3', question: '"做饭" (zuò fàn) nghĩa là? / What does 做饭 mean?', options: ['to eat|||ăn cơm', 'to cook|||nấu cơm', 'to buy food|||mua cơm', 'to wash dishes|||rửa bát'], correctIndex: 1, explanation: '做 (làm) + 饭 (cơm) = nấu cơm, nấu ăn.' },
 ]);
 
 const b4 = doc('chi311-4-1-health', 'Lesson 4 — Health & seeing a doctor|||Bài 4 — Sức khỏe & khám bệnh',
@@ -368,8 +368,8 @@ B: 好，我去医院吃点儿药，休息休息。 Hǎo, wǒ qù yīyuàn chī 
   ]]);
 
 const b4q = quiz('chi311-quiz-4', 'Quiz 4 — Health & seeing a doctor|||Quiz 4 — Sức khỏe', [
-  { id: 'q1', question: 'Mẫu "越来越 + tính từ" nghĩa là? / What does 越来越 + adjective mean?', options: ['ít hơn|||less and less', 'càng ngày càng|||more and more', 'bằng nhau|||the same', 'đôi khi|||sometimes'], correctIndex: 1, explanation: '越来越 = càng ngày càng: 越来越热 = càng ngày càng nóng. Không thêm 很.' },
-  { id: 'q2', question: '"发烧" (fā shāo) nghĩa là? / What does 发烧 mean?', options: ['ho|||to cough', 'sốt|||to have a fever', 'đau bụng|||stomachache', 'buồn ngủ|||sleepy'], correctIndex: 1, explanation: '发烧 = bị sốt; thường đi cùng 感冒 (cảm cúm).' },
+  { id: 'q1', question: 'Mẫu "越来越 + tính từ" nghĩa là? / What does 越来越 + adjective mean?', options: ['less and less|||ít hơn', 'more and more|||càng ngày càng', 'the same|||bằng nhau', 'sometimes|||đôi khi'], correctIndex: 1, explanation: '越来越 = càng ngày càng: 越来越热 = càng ngày càng nóng. Không thêm 很.' },
+  { id: 'q2', question: '"发烧" (fā shāo) nghĩa là? / What does 发烧 mean?', options: ['to cough|||ho', 'to have a fever|||sốt', 'stomachache|||đau bụng', 'sleepy|||buồn ngủ'], correctIndex: 1, explanation: '发烧 = bị sốt; thường đi cùng 感冒 (cảm cúm).' },
   { id: 'q3', question: 'Khuyên ai đó đi khám dùng từ nào? / Which word gives advice to see a doctor?', options: ['应该 yīnggāi', '押金 yājīn', '习惯 xíguàn', '简单 jiǎndān'], correctIndex: 0, explanation: '应该 = nên: 你应该去看病 = bạn nên đi khám bệnh.' },
 ]);
 
@@ -437,8 +437,8 @@ B: 别忘了带护照和签证。 Bié wàng le dài hùzhào hé qiānzhèng. (
   ]]);
 
 const b5q = quiz('chi311-quiz-5', 'Quiz 5 — Travel|||Quiz 5 — Du lịch', [
-  { id: 'q1', question: '"订机票" (dìng jīpiào) nghĩa là? / What does 订机票 mean?', options: ['huỷ vé máy bay|||cancel a ticket', 'đặt vé máy bay|||to book a plane ticket', 'mất vé máy bay|||lose a ticket', 'in vé máy bay|||print a ticket'], correctIndex: 1, explanation: '订 = đặt/đặt trước; 机票 = vé máy bay; 订机票 = đặt vé máy bay.' },
-  { id: 'q2', question: 'Ra nước ngoài cần giấy tờ gì? / What documents do you need to go abroad?', options: ['成绩和押金|||grades and deposit', '护照和签证|||passport and visa', '行李和火车|||luggage and train', '家具和房租|||furniture and rent'], correctIndex: 1, explanation: '出国需要护照 (hộ chiếu) 和签证 (visa).' },
+  { id: 'q1', question: '"订机票" (dìng jīpiào) nghĩa là? / What does 订机票 mean?', options: ['cancel a ticket|||huỷ vé máy bay', 'to book a plane ticket|||đặt vé máy bay', 'lose a ticket|||mất vé máy bay', 'print a ticket|||in vé máy bay'], correctIndex: 1, explanation: '订 = đặt/đặt trước; 机票 = vé máy bay; 订机票 = đặt vé máy bay.' },
+  { id: 'q2', question: 'Ra nước ngoài cần giấy tờ gì? / What documents do you need to go abroad?', options: ['grades and deposit|||成绩和押金', 'passport and visa|||护照和签证', 'luggage and train|||行李和火车', 'furniture and rent|||家具和房租'], correctIndex: 1, explanation: '出国需要护照 (hộ chiếu) 和签证 (visa).' },
   { id: 'q3', question: 'Câu hỏi lựa chọn "tàu hay máy bay" dùng từ nào? / Which word makes an either-or question?', options: ['或者 huòzhě', '还是 háishi', '因为 yīnwèi', '所以 suǒyǐ'], correctIndex: 1, explanation: '还是 dùng trong câu hỏi lựa chọn: 坐火车还是坐飞机? 或者 dùng trong câu trần thuật.' },
 ]);
 
@@ -508,9 +508,9 @@ B: 预报说可能比今天更冷。 Yùbào shuō kěnéng bǐ jīntiān gèng 
   ]]);
 
 const b6q = quiz('chi311-quiz-6', 'Quiz 6 — Seasons & climate|||Quiz 6 — Khí hậu', [
-  { id: 'q1', question: '"秋天" (qiūtiān) là mùa nào? / Which season is 秋天?', options: ['mùa xuân|||spring', 'mùa hè|||summer', 'mùa thu|||autumn', 'mùa đông|||winter'], correctIndex: 2, explanation: '春天 xuân, 夏天 hè, 秋天 thu, 冬天 đông.' },
-  { id: 'q2', question: 'Câu 今天比昨天更热 nghĩa là? / What does 今天比昨天更热 mean?', options: ['Hôm nay mát hơn|||cooler today', 'Hôm nay còn nóng hơn hôm qua|||even hotter than yesterday', 'Hôm qua nóng hơn|||yesterday was hotter', 'Hai ngày bằng nhau|||the same'], correctIndex: 1, explanation: '比…更… = còn hơn cả: 今天比昨天更热 = hôm nay còn nóng hơn hôm qua.' },
-  { id: 'q3', question: '"可能" (kěnéng) nghĩa là? / What does 可能 mean?', options: ['chắc chắn|||certainly', 'có thể / có lẽ|||maybe / possible', 'không bao giờ|||never', 'đã xong|||already done'], correctIndex: 1, explanation: '可能 = có thể, có lẽ: 明天可能下雨 = mai có thể mưa.' },
+  { id: 'q1', question: '"秋天" (qiūtiān) là mùa nào? / Which season is 秋天?', options: ['spring|||mùa xuân', 'summer|||mùa hè', 'autumn|||mùa thu', 'winter|||mùa đông'], correctIndex: 2, explanation: '春天 xuân, 夏天 hè, 秋天 thu, 冬天 đông.' },
+  { id: 'q2', question: 'Câu 今天比昨天更热 nghĩa là? / What does 今天比昨天更热 mean?', options: ['cooler today|||Hôm nay mát hơn', 'even hotter than yesterday|||Hôm nay còn nóng hơn hôm qua', 'yesterday was hotter|||Hôm qua nóng hơn', 'the same|||Hai ngày bằng nhau'], correctIndex: 1, explanation: '比…更… = còn hơn cả: 今天比昨天更热 = hôm nay còn nóng hơn hôm qua.' },
+  { id: 'q3', question: '"可能" (kěnéng) nghĩa là? / What does 可能 mean?', options: ['certainly|||chắc chắn', 'maybe / possible|||có thể / có lẽ', 'never|||không bao giờ', 'already done|||đã xong'], correctIndex: 1, explanation: '可能 = có thể, có lẽ: 明天可能下雨 = mai có thể mưa.' },
 ]);
 
 const b7 = doc('chi311-7-1-shopping-advanced', 'Lesson 7 — Advanced shopping|||Bài 7 — Mua sắm nâng cao',
@@ -575,9 +575,9 @@ B: 打八折，七天内可以退换。 Dǎ bā zhé, qī tiān nèi kěyǐ tuì
   ]]);
 
 const b7q = quiz('chi311-quiz-7', 'Quiz 7 — Advanced shopping|||Quiz 7 — Mua sắm nâng cao', [
-  { id: 'q1', question: 'Mẫu "不但…而且…" nghĩa là? / What does 不但…而且… mean?', options: ['hoặc … hoặc …|||either … or …', 'không những … mà còn …|||not only … but also …', 'nếu … thì …|||if … then …', 'tuy … nhưng …|||although … but …'], correctIndex: 1, explanation: '不但…而且… = không những … mà còn …: 不但质量好而且不贵.' },
-  { id: 'q2', question: '"打八折" (dǎ bā zhé) nghĩa là gì? / What does 打八折 mean?', options: ['giảm 80 phần trăm|||80 percent off', 'trả 80 phần trăm giá, tức giảm 20 phần trăm|||pay 80 percent, so 20 percent off', 'tăng giá 80 phần trăm|||80 percent more', 'không giảm giá|||no discount'], correctIndex: 1, explanation: '打八折 = trả 80 phần trăm giá = giảm 20 phần trăm. Số càng nhỏ, giảm càng nhiều.' },
-  { id: 'q3', question: '"退换" (tuìhuàn) nghĩa là? / What does 退换 mean?', options: ['mua thêm|||buy more', 'đổi trả|||return or exchange', 'thanh toán|||pay', 'gói lại|||wrap up'], correctIndex: 1, explanation: '退 (trả lại) + 换 (đổi) = đổi trả hàng: 七天内可以退换.' },
+  { id: 'q1', question: 'Mẫu "不但…而且…" nghĩa là? / What does 不但…而且… mean?', options: ['either … or …|||hoặc … hoặc …', 'not only … but also …|||không những … mà còn …', 'if … then …|||nếu … thì …', 'although … but …|||tuy … nhưng …'], correctIndex: 1, explanation: '不但…而且… = không những … mà còn …: 不但质量好而且不贵.' },
+  { id: 'q2', question: '"打八折" (dǎ bā zhé) nghĩa là gì? / What does 打八折 mean?', options: ['80 percent off|||giảm 80 phần trăm', 'pay 80 percent, so 20 percent off|||trả 80 phần trăm giá, tức giảm 20 phần trăm', '80 percent more|||tăng giá 80 phần trăm', 'no discount|||không giảm giá'], correctIndex: 1, explanation: '打八折 = trả 80 phần trăm giá = giảm 20 phần trăm. Số càng nhỏ, giảm càng nhiều.' },
+  { id: 'q3', question: '"退换" (tuìhuàn) nghĩa là? / What does 退换 mean?', options: ['buy more|||mua thêm', 'return or exchange|||đổi trả', 'pay|||thanh toán', 'wrap up|||gói lại'], correctIndex: 1, explanation: '退 (trả lại) + 换 (đổi) = đổi trả hàng: 七天内可以退换.' },
 ]);
 
 const b8 = doc('chi311-8-1-hobbies', 'Lesson 8 — Hobbies & entertainment|||Bài 8 — Sở thích & giải trí',
@@ -642,9 +642,9 @@ B: 参加！我越练越好。 Cānjiā! Wǒ yuè liàn yuè hǎo. (Tham gia! T�
   ]]);
 
 const b8q = quiz('chi311-quiz-8', 'Quiz 8 — Hobbies & entertainment|||Quiz 8 — Sở thích', [
-  { id: 'q1', question: '"参加比赛" (cānjiā bǐsài) nghĩa là? / What does 参加比赛 mean?', options: ['xem trận đấu|||watch a match', 'tham gia cuộc thi|||to take part in a competition', 'thắng cuộc thi|||win a match', 'huỷ cuộc thi|||cancel a match'], correctIndex: 1, explanation: '参加 = tham gia; 比赛 = cuộc thi; 参加比赛 = tham gia cuộc thi.' },
-  { id: 'q2', question: 'Câu 他唱得很好 nghĩa là? / What does 他唱得很好 mean?', options: ['Bạn ấy muốn hát|||he wants to sing', 'Bạn ấy hát rất hay|||he sings very well', 'Bạn ấy phải hát|||he must sing', 'Bạn ấy không hát|||he does not sing'], correctIndex: 1, explanation: 'Động từ + 得 + tính từ là bổ ngữ trình độ: 唱得很好 = hát rất hay. 得 đọc de.' },
-  { id: 'q3', question: 'Mẫu "越…越…" nghĩa là? / What does 越…越… mean?', options: ['không những … mà còn …|||not only … but also …', 'càng … càng …|||the more … the more …', 'hễ … là …|||as soon as …', 'vừa … vừa …|||both … and …'], correctIndex: 1, explanation: '越…越… = càng … càng: 我越练越好 = tôi càng luyện càng giỏi.' },
+  { id: 'q1', question: '"参加比赛" (cānjiā bǐsài) nghĩa là? / What does 参加比赛 mean?', options: ['watch a match|||xem trận đấu', 'to take part in a competition|||tham gia cuộc thi', 'win a match|||thắng cuộc thi', 'cancel a match|||huỷ cuộc thi'], correctIndex: 1, explanation: '参加 = tham gia; 比赛 = cuộc thi; 参加比赛 = tham gia cuộc thi.' },
+  { id: 'q2', question: 'Câu 他唱得很好 nghĩa là? / What does 他唱得很好 mean?', options: ['he wants to sing|||Bạn ấy muốn hát', 'he sings very well|||Bạn ấy hát rất hay', 'he must sing|||Bạn ấy phải hát', 'he does not sing|||Bạn ấy không hát'], correctIndex: 1, explanation: 'Động từ + 得 + tính từ là bổ ngữ trình độ: 唱得很好 = hát rất hay. 得 đọc de.' },
+  { id: 'q3', question: 'Mẫu "越…越…" nghĩa là? / What does 越…越… mean?', options: ['not only … but also …|||không những … mà còn …', 'the more … the more …|||càng … càng …', 'as soon as …|||hễ … là …', 'both … and …|||vừa … vừa …'], correctIndex: 1, explanation: '越…越… = càng … càng: 我越练越好 = tôi càng luyện càng giỏi.' },
 ]);
 
 export default {
@@ -665,15 +665,15 @@ export default {
     requirements: 'Cần hoàn thành CHI121 hoặc nắm vững pinyin, 4 thanh điệu, cách hỏi giá, 坐 + phương tiện, so sánh với 比, các mẫu 会…的 / 要…了 và từ vựng sinh hoạt cơ bản. Nên cài Pleco hoặc dùng từ điển hanzii.net để tra chữ &amp; nghe phát âm; luyện viết chữ Hán theo thứ tự nét.',
   },
   sections: [
-    { title: '📚 Tài liệu & lộ trình|||📚 Course materials', description: 'Giáo trình Integrated Chinese (cuối L1P2 → L2P1), workbook, app, từ điển, YouTube, lộ trình 4 bước.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Nối tiếp CHI121, track Integrated Chinese, mục tiêu HSK2 lên HSK3, cách học.', lessons: [intro] },
-    { title: 'Bài 1 — Học tập & thi cử|||Lesson 1 — Study & exams', description: '考试, 复习/预习, 成绩, 听懂/看懂/记住, 复杂/简单.', lessons: [b1, b1q] },
-    { title: 'Bài 2 — Thuê nhà|||Lesson 2 — Renting a home', description: '租房, 公寓, 家具, 安静/干净, 合适, 押金, 房租.', lessons: [b2, b2q] },
-    { title: 'Bài 3 — Việc nhà & thói quen|||Lesson 3 — Chores & habits', description: '做饭, 打扫, 习惯, 自己, 一…就…', lessons: [b3, b3q] },
-    { title: 'Bài 4 — Sức khỏe & khám bệnh|||Lesson 4 — Health', description: '生病, 感冒, 发烧, 看病, 药, 越来越, 应该.', lessons: [b4, b4q] },
-    { title: 'Bài 5 — Du lịch|||Lesson 5 — Travel', description: '旅行, 火车/飞机, 订机票, 护照/签证, 还是.', lessons: [b5, b5q] },
-    { title: 'Bài 6 — Khí hậu|||Lesson 6 — Seasons & climate', description: '季节, 春夏秋冬, 凉快/暖和, 预报, 可能, 比…更…', lessons: [b6, b6q] },
-    { title: 'Bài 7 — Mua sắm nâng cao|||Lesson 7 — Advanced shopping', description: '讨价还价, 质量, 牌子, 打折, 退换, 不但…而且…', lessons: [b7, b7q] },
-    { title: 'Bài 8 — Sở thích|||Lesson 8 — Hobbies', description: '爱好, 参加比赛, 表演, bổ ngữ 得, 越…越…', lessons: [b8, b8q] },
+    { title: '📚 Course materials|||📚 Tài liệu & lộ trình', description: 'Giáo trình Integrated Chinese (cuối L1P2 → L2P1), workbook, app, từ điển, YouTube, lộ trình 4 bước.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Nối tiếp CHI121, track Integrated Chinese, mục tiêu HSK2 lên HSK3, cách học.', lessons: [intro] },
+    { title: 'Lesson 1 — Study & exams|||Bài 1 — Học tập & thi cử', description: '考试, 复习/预习, 成绩, 听懂/看懂/记住, 复杂/简单.', lessons: [b1, b1q] },
+    { title: 'Lesson 2 — Renting a home|||Bài 2 — Thuê nhà', description: '租房, 公寓, 家具, 安静/干净, 合适, 押金, 房租.', lessons: [b2, b2q] },
+    { title: 'Lesson 3 — Chores & habits|||Bài 3 — Việc nhà & thói quen', description: '做饭, 打扫, 习惯, 自己, 一…就…', lessons: [b3, b3q] },
+    { title: 'Lesson 4 — Health|||Bài 4 — Sức khỏe & khám bệnh', description: '生病, 感冒, 发烧, 看病, 药, 越来越, 应该.', lessons: [b4, b4q] },
+    { title: 'Lesson 5 — Travel|||Bài 5 — Du lịch', description: '旅行, 火车/飞机, 订机票, 护照/签证, 还是.', lessons: [b5, b5q] },
+    { title: 'Lesson 6 — Seasons & climate|||Bài 6 — Khí hậu', description: '季节, 春夏秋冬, 凉快/暖和, 预报, 可能, 比…更…', lessons: [b6, b6q] },
+    { title: 'Lesson 7 — Advanced shopping|||Bài 7 — Mua sắm nâng cao', description: '讨价还价, 质量, 牌子, 打折, 退换, 不但…而且…', lessons: [b7, b7q] },
+    { title: 'Lesson 8 — Hobbies|||Bài 8 — Sở thích', description: '爱好, 参加比赛, 表演, bổ ngữ 得, 越…越…', lessons: [b8, b8q] },
   ],
 };

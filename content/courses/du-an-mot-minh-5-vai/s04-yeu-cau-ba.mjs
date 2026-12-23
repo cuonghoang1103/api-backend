@@ -14,26 +14,26 @@ import B8 from './s04/b8-lab.mjs';
 
 const QUIZ4 = [
   Q('dm5-4-q1',
-    'You need your lecturer/client to confirm the lab cancellation rule before writing SRS v1.0. Which Q&amp;A entry follows enterprise BA best practice?|||Bạn cần giảng viên/khách hàng chốt luật huỷ phòng lab trước khi viết SRS v1.0. Dòng Q&amp;A nào đúng chuẩn BA doanh nghiệp?',
+    'You need your lecturer/client to confirm the lab cancellation rule before writing SRS v1.0. Which Q&A entry follows enterprise BA best practice?|||Bạn cần giảng viên/khách hàng chốt luật huỷ phòng lab trước khi viết SRS v1.0. Dòng Q&A nào đúng chuẩn BA doanh nghiệp?',
     [
       '"How should cancellation work? Please explain in detail."|||"Tính năng huỷ lịch hoạt động thế nào ạ? Nhờ thầy giải thích chi tiết."',
       '"We propose allowing free cancellation up to 2 hours before start time (stored in Admin Settings S19); within 2 hours, cancel is blocked with SM-13. Please confirm 2 hours or specify your preferred cutoff."|||"Nhóm đề xuất cho huỷ miễn phí trước giờ bắt đầu 2 giờ (cấu hình ở S19); trong vòng 2 giờ thì chặn và báo SM-13. Nhờ thầy xác nhận 2 giờ hoặc cho mốc mong muốn."',
       'Do not ask — silently hard-code 24 hours in Java and wait for Final Defense|||Không cần hỏi — cứ tự viết cứng 24 giờ trong Java rồi đợi tới buổi Bảo vệ',
-      'Send 5 separate informal chat messages from 5 accounts without logging a Q&amp;A ID|||Nhắn 5 tin rời rạc từ 5 tài khoản mà không ghi mã Q&amp;A vào sổ'
+      'Send 5 separate informal chat messages from 5 accounts without logging a Q&A ID|||Nhắn 5 tin rời rạc từ 5 tài khoản mà không ghi mã Q&A vào sổ'
     ],
     1,
     'A closed question with a concrete proposed default gets fast written sign-off, proves domain understanding, and traces straight into BR-07. Lesson 4.1.|||Câu hỏi đóng kèm đề xuất cụ thể giúp nhận xác nhận bằng văn bản nhanh, chứng tỏ nắm nghiệp vụ và truy vết thẳng sang BR-07. Bài 4.1.'),
 
   Q('dm5-4-q2',
-    'When is a row in your Q&amp;A List truly considered "Closed"?|||Khi nào một dòng trong bảng Q&amp;A List mới thật sự được coi là "Đã đóng (Closed)"?',
+    'When is a row in your Q&A List truly considered "Closed"?|||Khi nào một dòng trong bảng Q&A List mới thật sự được coi là "Đã đóng (Closed)"?',
     [
       'The moment you send the question email|||Ngay lúc bạn bấm gửi email hỏi',
       'The moment the lecturer nods verbally in class without writing anything down|||Ngay lúc giảng viên gật đầu miệng trên lớp mà chưa ghi chép gì',
-      'Only after the confirmed answer is recorded in writing, copied into the official BR-xx / UC-xx / Scope document, AND the resulting trace ID is linked back in the Q&amp;A row|||Chỉ sau khi câu trả lời đã chốt được ghi bằng văn bản, cập nhật vào đúng BR-xx / UC-xx / Phạm vi chính thức VÀ gắn ngược mã truy vết đó vào dòng Q&amp;A',
+      'Only after the confirmed answer is recorded in writing, copied into the official BR-xx / UC-xx / Scope document, AND the resulting trace ID is linked back in the Q&A row|||Chỉ sau khi câu trả lời đã chốt được ghi bằng văn bản, cập nhật vào đúng BR-xx / UC-xx / Phạm vi chính thức VÀ gắn ngược mã truy vết đó vào dòng Q&A',
       'At Week 20 right before zipping Report 7|||Ở Tuần 20 ngay trước lúc nén Report 7'
     ],
     2,
-    'Verbal nods vanish in 3 weeks; closing a Q&amp;A requires updating the actual BR/UC artifact and recording the trace ID. Lesson 4.1.|||Cái gật đầu miệng sẽ bị quên sau 3 tuần; đóng Q&amp;A phải cập nhật vào đúng BR/UC và gắn mã truy vết. Bài 4.1.'),
+    'Verbal nods vanish in 3 weeks; closing a Q&A requires updating the actual BR/UC artifact and recording the trace ID. Lesson 4.1.|||Cái gật đầu miệng sẽ bị quên sau 3 tuần; đóng Q&A phải cập nhật vào đúng BR/UC và gắn mã truy vết. Bài 4.1.'),
 
   Q('dm5-4-q3',
     'Spot the classic Report 3 SRS error in this Use Case line: "Postcondition: System displays SM-10 and users cannot cancel within 2 hours (BR-07)."|||Tìm các lỗi Report 3 SRS kinh điển trong dòng Use Case sau: "Postcondition: System displays SM-10 and users cannot cancel within 2 hours (BR-07)."',
@@ -49,16 +49,16 @@ const QUIZ4 = [
   Q('dm5-4-q4',
     'In a Use Case Diagram for LabFlow AI, how must "Email Service" and "Join Waitlist" (optional when slot is full) be drawn relative to "Create Reservation"?|||Trong sơ đồ Use Case của LabFlow AI, "Email Service" và "Join Waitlist" (tuỳ chọn khi ca kín) phải vẽ thế nào so với "Create Reservation"?',
     [
-      'Leave Email Service outside with no line; draw Create Reservation --«include»--&gt; Join Waitlist|||Đặt Email Service bên ngoài không cần đường nối; vẽ Create Reservation --«include»--&gt; Join Waitlist',
-      'Place Email Service on the right as a Secondary Actor WITH a connecting line to Create Reservation; draw dashed arrow Join Waitlist --«extend»--&gt; Create Reservation (pointing from Extension to Base)|||Đặt Email Service bên phải làm Secondary Actor CÓ đường nối tới Create Reservation; vẽ mũi tên nét đứt Join Waitlist --«extend»--&gt; Create Reservation (từ UC mở rộng trỏ về UC gốc)',
+      'Leave Email Service outside with no line; draw Create Reservation --«include»--> Join Waitlist|||Đặt Email Service bên ngoài không cần đường nối; vẽ Create Reservation --«include»--> Join Waitlist',
+      'Place Email Service on the right as a Secondary Actor WITH a connecting line to Create Reservation; draw dashed arrow Join Waitlist --«extend»--> Create Reservation (pointing from Extension to Base)|||Đặt Email Service bên phải làm Secondary Actor CÓ đường nối tới Create Reservation; vẽ mũi tên nét đứt Join Waitlist --«extend»--> Create Reservation (từ UC mở rộng trỏ về UC gốc)',
       'Merge Email Service and Student into one Primary Actor|||Gộp Email Service và Student làm một Primary Actor',
-      'Draw Create Reservation --«extend»--&gt; Join Waitlist (Base pointing to Extension)|||Vẽ Create Reservation --«extend»--&gt; Join Waitlist (UC gốc trỏ sang UC mở rộng)'
+      'Draw Create Reservation --«extend»--> Join Waitlist (Base pointing to Extension)|||Vẽ Create Reservation --«extend»--> Join Waitlist (UC gốc trỏ sang UC mở rộng)'
     ],
     1,
     'Secondary actors MUST connect to every UC that invokes them, and «extend» always points FROM the conditional extension UC TO the base UC. Lesson 4.2.|||Secondary actor PHẢI nối tới từng UC gọi nó, còn «extend» luôn có mũi tên đi TỪ UC mở rộng có điều kiện TỚI UC gốc. Bài 4.2.'),
 
   Q('dm5-4-q5',
-    'What is the core BA &amp; Business-Rule lesson from the 2024 Moffatt v. Air Canada tribunal ruling (2024 BCCRT 149) for LabFlow AI?|||Bài học cốt lõi về BA &amp; Business Rule từ phán quyết Moffatt kiện Air Canada năm 2024 (2024 BCCRT 149) dành cho LabFlow AI là gì?',
+    'What is the core BA & Business-Rule lesson from the 2024 Moffatt v. Air Canada tribunal ruling (2024 BCCRT 149) for LabFlow AI?|||Bài học cốt lõi về BA & Business Rule từ phán quyết Moffatt kiện Air Canada năm 2024 (2024 BCCRT 149) dành cho LabFlow AI là gì?',
     [
       'Never display error messages on a website|||Không bao giờ được hiện thông báo lỗi trên website',
       'Business Rules must be enforced deterministically in Backend/DB code (and AI features must have explicit no-answer/citation rules like BR-33) — never rely on prose or an LLM to enforce policies|||Business Rule phải được thực thi tất định ở Backend/DB (và tính năng AI phải có luật không-bịa/trích dẫn rõ như BR-33) — không bao giờ phó mặc luật nghiệp vụ cho văn xuôi hay LLM',
@@ -72,7 +72,7 @@ const QUIZ4 = [
     'Which Non-Functional Requirement (NFR) is written properly in measurable Planguage format for Report 3 §4?|||Yêu cầu phi chức năng (NFR) nào dưới đây được viết đúng chuẩn Planguage đo được cho Report 3 §4?',
     [
       '"LabFlow must be super fast, secure, and very user-friendly for all students."|||"LabFlow phải siêu nhanh, bảo mật và rất thân thiện với mọi sinh viên."',
-      'Ambition: prevent double-bookings under load · Scale: CONFIRMED count from 50 parallel requests on one slot (Testcontainers Postgres) · Goal: exactly 1 CONFIRMED &amp; 49 HTTP 409 · Minimum (Fail): ≥ 2 CONFIRMED|||Ambition: chặn đặt trùng dưới tải · Scale: số lượt CONFIRMED từ 50 request song song cùng một ca (Testcontainers Postgres) · Goal: đúng 1 CONFIRMED &amp; 49 HTTP 409 · Minimum (Fail): ≥ 2 CONFIRMED',
+      'Ambition: prevent double-bookings under load · Scale: CONFIRMED count from 50 parallel requests on one slot (Testcontainers Postgres) · Goal: exactly 1 CONFIRMED & 49 HTTP 409 · Minimum (Fail): ≥ 2 CONFIRMED|||Ambition: chặn đặt trùng dưới tải · Scale: số lượt CONFIRMED từ 50 request song song cùng một ca (Testcontainers Postgres) · Goal: đúng 1 CONFIRMED & 49 HTTP 409 · Minimum (Fail): ≥ 2 CONFIRMED',
       '"Use Redis cache and React memo everywhere."|||"Dùng Redis cache và React memo ở mọi nơi."',
       '"Response time should usually feel instant."|||"Thời gian phản hồi nhìn chung phải có cảm giác tức thì."'
     ],
@@ -113,21 +113,21 @@ const QUIZ4 = [
     'The "1 + 3 + 1" Given/When/Then list is a recommended AC design checklist (not a SWP391 rule or automatic L2 guarantee) that helps build happy, unhappy, and Evil security scenarios into every ticket from Day 1; always confirm L2 criteria with your lecturer. Lesson 4.5.|||Bộ "1 + 3 + 1" Given/When/Then là checklist đề xuất để thiết kế AC (không phải quy định SWP391 hay bảo đảm tự động đạt L2), giúp đưa đủ kịch bản đẹp, ca lỗi và bảo mật vào từng thẻ từ Ngày 1; luôn xác nhận tiêu chí chấm L2 với giảng viên. Bài 4.5.'),
 
   Q('dm5-4-q10',
-    'In Report 3 SRS §1.5 Conceptual ERD, your teammate suggests creating two separate tables — <code>students</code> and <code>lab_staff</code> — with duplicate email/password columns because they have different permissions. What does the SEP490 Report 3 rule say?|||Trong ERD khái niệm Report 3 SRS §1.5, đồng đội gợi ý tách thành hai bảng riêng — <code>students</code> và <code>lab_staff</code> — lặp lại các cột email/mật khẩu chỉ vì họ khác quyền. Quy tắc Report 3 SEP490 nói gì?',
+    'In Report 3 SRS §1.5 Conceptual ERD, your teammate suggests creating two separate tables — `students` and `lab_staff` — with duplicate email/password columns because they have different permissions. What does the SEP490 Report 3 rule say?|||Trong ERD khái niệm Report 3 SRS §1.5, đồng đội gợi ý tách thành hai bảng riêng — `students` và `lab_staff` — lặp lại các cột email/mật khẩu chỉ vì họ khác quyền. Quy tắc Report 3 SEP490 nói gì?',
     [
       'Great idea — create 6 separate tables for all 6 actors|||Ý hay — tạo luôn 6 bảng riêng cho cả 6 actor',
-      'Wrong — do NOT split User and Staff into separate tables solely because of different roles; keep ONE unified <code>users</code> table linked to <code>roles</code> / <code>user_roles</code>|||Sai — KHÔNG tách bảng User và Staff thành các bảng riêng chỉ vì khác vai trò; giữ MỘT bảng <code>users</code> thống nhất nối với <code>roles</code> / <code>user_roles</code>',
+      'Wrong — do NOT split User and Staff into separate tables solely because of different roles; keep ONE unified `users` table linked to `roles` / `user_roles`|||Sai — KHÔNG tách bảng User và Staff thành các bảng riêng chỉ vì khác vai trò; giữ MỘT bảng `users` thống nhất nối với `roles` / `user_roles`',
       'Do not include User in the ERD at all|||Không cần vẽ bảng User trong ERD',
       'Store all roles as a comma-separated string inside the Labs table|||Lưu hết vai trò thành chuỗi cách nhau dấu phẩy trong bảng Labs'
     ],
     1,
-    'A top Report 3/4 lecturer trap: derive entities from Normal Flow nouns and never split User/Staff tables just for roles. Lessons 4.3 &amp; 4.6.|||Một trong những lỗi thầy hay bắt nhất ở Report 3/4: rút thực thể từ danh từ Normal Flow và không tách bảng User/Staff chỉ vì khác vai trò. Bài 4.3 &amp; 4.6.'),
+    'A top Report 3/4 lecturer trap: derive entities from Normal Flow nouns and never split User/Staff tables just for roles. Lessons 4.3 & 4.6.|||Một trong những lỗi thầy hay bắt nhất ở Report 3/4: rút thực thể từ danh từ Normal Flow và không tách bảng User/Staff chỉ vì khác vai trò. Bài 4.3 & 4.6.'),
 
   Q('dm5-4-q11',
-    'Where should you place your Requirement Traceability Matrix (RTM), when should you create it, and what does a blank <code>SDS §</code> cell mean on a row whose Status is <code>Coded</code>?|||Bạn nên đặt Ma trận truy vết yêu cầu (RTM) ở đâu, khởi tạo khi nào, và một ô <code>SDS §</code> để trống trên dòng có Status là <code>Coded</code> có ý nghĩa gì?',
+    'Where should you place your Requirement Traceability Matrix (RTM), when should you create it, and what does a blank `SDS §` cell mean on a row whose Status is `Coded`?|||Bạn nên đặt Ma trận truy vết yêu cầu (RTM) ở đâu, khởi tạo khi nào, và một ô `SDS §` để trống trên dòng có Status là `Coded` có ý nghĩa gì?',
     [
       'Insert RTM between Sheet 2 and Sheet 3 of Project Tracking in Week 20; blank SDS § is fine|||Chèn RTM vào giữa Sheet 2 và Sheet 3 của Project Tracking ở Tuần 20; ô SDS § trống không sao',
-      'Add sheet <code>RTM</code> at the VERY END of <code>Project Tracking.xlsx</code> right after SRS v0.9 (leaving the 6 template sheets untouched); a blank <code>SDS §</code> on a <code>Coded</code> row is a RED defect (missing design diagram before Package submission)|||Thêm sheet <code>RTM</code> ở CUỐI file <code>Project Tracking.xlsx</code> ngay sau SRS v0.9 (giữ nguyên 6 sheet mẫu); ô <code>SDS §</code> trống trên dòng đã <code>Coded</code> là lỗi ĐỎ (thiếu sơ đồ thiết kế trước khi nộp Package)',
+      'Add sheet `RTM` at the VERY END of `Project Tracking.xlsx` right after SRS v0.9 (leaving the 6 template sheets untouched); a blank `SDS §` on a `Coded` row is a RED defect (missing design diagram before Package submission)|||Thêm sheet `RTM` ở CUỐI file `Project Tracking.xlsx` ngay sau SRS v0.9 (giữ nguyên 6 sheet mẫu); ô `SDS §` trống trên dòng đã `Coded` là lỗi ĐỎ (thiếu sơ đồ thiết kế trước khi nộp Package)',
       'Delete Sheet 5 (Defects) and rename it RTM|||Xoá Sheet 5 (Defects) đi và đổi tên thành RTM',
       'Only track NFRs and skip Use Cases and Business Rules|||Chỉ theo dõi NFR, bỏ qua Use Case và Business Rule'
     ],
@@ -139,11 +139,11 @@ const QUIZ4 = [
     [
       'Immediately mark it Approved at 21:02 under C2 while it is still fresh in your mind|||Duyệt ngay lúc 21:02 dưới mũ C2 cho nóng hổi kẻo quên',
       'Ask AI to silently rewrite the entire SRS document from scratch and submit without reading|||Bảo AI viết lại toàn bộ file SRS từ đầu rồi đem nộp luôn không cần đọc',
-      'Take a cooling-off break (≥ 2h or overnight), switch to C3/C4 (Dev Feasibility + STRIDE-lite) and C5 (QA Testability/Weasel Words/Boundaries) in CT Work <code>reviews</code> — optionally using AI ONLY as a defect-listing adversary — fix every found defect under C2, then pass C1 DoR|||Nghỉ ngắt mạch (≥ 2 giờ hoặc qua đêm), đổi sang C3/C4 (Dev Khả thi + STRIDE-lite) và C5 (QA Kiểm được/Từ mơ hồ/Biên) trên trang <code>reviews</code> CT Work — tuỳ chọn cho AI CHỈ đóng vai liệt kê lỗ hổng — sửa hết dưới mũ C2 rồi qua cổng DoR của C1',
+      'Take a cooling-off break (≥ 2h or overnight), switch to C3/C4 (Dev Feasibility + STRIDE-lite) and C5 (QA Testability/Weasel Words/Boundaries) in CT Work `reviews` — optionally using AI ONLY as a defect-listing adversary — fix every found defect under C2, then pass C1 DoR|||Nghỉ ngắt mạch (≥ 2 giờ hoặc qua đêm), đổi sang C3/C4 (Dev Khả thi + STRIDE-lite) và C5 (QA Kiểm được/Từ mơ hồ/Biên) trên trang `reviews` CT Work — tuỳ chọn cho AI CHỈ đóng vai liệt kê lỗ hổng — sửa hết dưới mũ C2 rồi qua cổng DoR của C1',
       'Skip requirement review completely and catch requirement bugs during Final Presentation|||Bỏ hẳn bước review yêu cầu và để tới buổi Bảo vệ cuối rồi sửa sau'
     ],
     2,
-    'Cooling-off breaks author blindness; rotating C3/C4 + C5 + C1 with checklists (and AI strictly as a defect hunter) catches defects at 1/100th the post-release cost (Boehm &amp; Basili, 2001). Lesson 4.7.|||Nghỉ ngắt mạch phá chứng mù tác giả; xoay mũ C3/C4 + C5 + C1 có checklist (và AI chỉ liệt kê lỗi) bắt lỗi với chi phí rẻ hơn tới 100 lần so với sau phát hành (Boehm &amp; Basili, 2001). Bài 4.7.')
+    'Cooling-off breaks author blindness; rotating C3/C4 + C5 + C1 with checklists (and AI strictly as a defect hunter) catches defects at 1/100th the post-release cost (Boehm & Basili, 2001). Lesson 4.7.|||Nghỉ ngắt mạch phá chứng mù tác giả; xoay mũ C3/C4 + C5 + C1 có checklist (và AI chỉ liệt kê lỗi) bắt lỗi với chi phí rẻ hơn tới 100 lần so với sau phát hành (Boehm & Basili, 2001). Bài 4.7.')
 ];
 
 export default {

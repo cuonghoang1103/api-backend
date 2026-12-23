@@ -165,9 +165,9 @@ B: いいえ、今から 食べるところです。
   ]]);
 
 const b1q = quiz('jpd326-quiz-1', 'Quiz 1 — Recent & imminent|||Quiz 1 — Vừa mới & sắp làm', [
-  { id: 'q1', question: 'Mẫu nào diễn đạt "sắp làm" (chưa bắt đầu)?|||Which pattern means "about to do" (not yet started)?', options: ['[thể từ điển] + ところ|||[dictionary form] + ところ', '[thể た] + ところ|||[た-form] + ところ', '[〜ている] + ところ|||[〜ている] + ところ', '[thể た] + ばかり|||[た-form] + ばかり'], correctIndex: 0, explanation: '[thể từ điển] + ところ = sắp làm: 出かけるところです.' },
-  { id: 'q2', question: '〜たばかり khác 〜たところ ở chỗ nào?|||How does 〜たばかり differ from 〜たところ?', options: ['〜たばかり là cảm nhận chủ quan về "mới", có thể theo việc đã lâu; 〜たところ là "ngay vừa xong" khách quan|||〜たばかり is a subjective feeling of recent and can follow a distant event; 〜たところ is objectively just now', 'không khác gì|||no difference', '〜たばかり chỉ dùng cho danh từ|||〜たばかり is only for nouns', '〜たところ nghĩa là sắp làm|||〜たところ means about to do'], correctIndex: 0, explanation: '〜たばかり: cảm nhận "mới" (chủ quan); 〜たところ: khách quan, ngay vừa hoàn thành.' },
-  { id: 'q3', question: '"Tôi đang viết báo cáo" dùng mẫu nào?|||"I am in the middle of writing a report" uses which pattern?', options: ['書くところです', '書いたところです', '書いているところです', '書いたばかりです'], correctIndex: 2, explanation: '[〜ている] + ところ = đang giữa chừng: 書いているところです.' },
+  { id: 'q1', question: 'Which pattern means "about to do" (not yet started)?|||Mẫu nào diễn đạt "sắp làm" (chưa bắt đầu)?', options: ['[dictionary form] + ところ|||[thể từ điển] + ところ', '[た-form] + ところ|||[thể た] + ところ', '[〜ている] + ところ|||[〜ている] + ところ', '[た-form] + ばかり|||[thể た] + ばかり'], correctIndex: 0, explanation: '[thể từ điển] + ところ = sắp làm: 出かけるところです.' },
+  { id: 'q2', question: 'How does 〜たばかり differ from 〜たところ?|||〜たばかり khác 〜たところ ở chỗ nào?', options: ['〜たばかり is a subjective feeling of recent and can follow a distant event; 〜たところ is objectively just now|||〜たばかり là cảm nhận chủ quan về "mới", có thể theo việc đã lâu; 〜たところ là "ngay vừa xong" khách quan', 'no difference|||không khác gì', '〜たばかり is only for nouns|||〜たばかり chỉ dùng cho danh từ', '〜たところ means about to do|||〜たところ nghĩa là sắp làm'], correctIndex: 0, explanation: '〜たばかり: cảm nhận "mới" (chủ quan); 〜たところ: khách quan, ngay vừa hoàn thành.' },
+  { id: 'q3', question: '"I am in the middle of writing a report" uses which pattern?|||"Tôi đang viết báo cáo" dùng mẫu nào?', options: ['書くところです', '書いたところです', '書いているところです', '書いたばかりです'], correctIndex: 2, explanation: '[〜ている] + ところ = đang giữa chừng: 書いているところです.' },
 ]);
 
 const b2 = doc('jpd326-2-1-certainty-explanation', 'Lesson 2 — Certainty & explanation|||Bài 2 — Chắc chắn & giải thích',
@@ -236,9 +236,9 @@ B: 約束したから、来るはずですよ。
   ]]);
 
 const b2q = quiz('jpd326-quiz-2', 'Quiz 2 — Certainty & explanation|||Quiz 2 — Chắc chắn & giải thích', [
-  { id: 'q1', question: '"Anh ấy chắc sẽ đến (vì đã hứa)" dùng mẫu nào?|||"He should come (because he promised)" uses which pattern?', options: ['来るはずです', '来るわけです', '来るはずがありません', '来るわけにはいきません'], correctIndex: 0, explanation: '〜はずです = kỳ vọng có căn cứ: 来るはずです.' },
-  { id: 'q2', question: 'Danh từ / tính từ な đứng trước はず thì gắn thế nào? (ví dụ 上手)|||How does a な-adjective attach to はず? (e.g. 上手)', options: ['上手だはず', '上手なはず', '上手のはず', '上手はず'], correctIndex: 1, explanation: 'Tính từ な + な + はず: 上手なはず. (Danh từ thì dùng の: 病気のはず.)' },
-  { id: 'q3', question: '"Mai thi rồi nên KHÔNG THỂ đi chơi" (vì lý do tình thế) dùng mẫu nào?|||"I cannot go out to play (given the exam)" uses which pattern?', options: ['行くはずがありません', '行くわけにはいきません', '行くわけではありません', '行くところです'], correctIndex: 1, explanation: '〜わけにはいかない = không thể vì lý do xã hội / tình thế, khác 〜はずがない (không thể theo suy luận).' },
+  { id: 'q1', question: '"He should come (because he promised)" uses which pattern?|||"Anh ấy chắc sẽ đến (vì đã hứa)" dùng mẫu nào?', options: ['来るはずです', '来るわけです', '来るはずがありません', '来るわけにはいきません'], correctIndex: 0, explanation: '〜はずです = kỳ vọng có căn cứ: 来るはずです.' },
+  { id: 'q2', question: 'How does a な-adjective attach to はず? (e.g. 上手)|||Danh từ / tính từ な đứng trước はず thì gắn thế nào? (ví dụ 上手)', options: ['上手だはず', '上手なはず', '上手のはず', '上手はず'], correctIndex: 1, explanation: 'Tính từ な + な + はず: 上手なはず. (Danh từ thì dùng の: 病気のはず.)' },
+  { id: 'q3', question: '"I cannot go out to play (given the exam)" uses which pattern?|||"Mai thi rồi nên KHÔNG THỂ đi chơi" (vì lý do tình thế) dùng mẫu nào?', options: ['行くはずがありません', '行くわけにはいきません', '行くわけではありません', '行くところです'], correctIndex: 1, explanation: '〜わけにはいかない = không thể vì lý do xã hội / tình thế, khác 〜はずがない (không thể theo suy luận).' },
 ]);
 
 const b3 = doc('jpd326-3-1-relation-particles', 'Lesson 3 — Depending on, at, as|||Bài 3 — Tùy theo, tại, với tư cách',
@@ -317,9 +317,9 @@ B: 私が 会社の 代表として 出ます。
   ]]);
 
 const b3q = quiz('jpd326-quiz-3', 'Quiz 3 — Depending on, at, as|||Quiz 3 — Tùy theo, tại, với tư cách', [
-  { id: 'q1', question: '"Tùy theo mỗi nước mà tập quán khác nhau" dùng mẫu nào?|||"Customs differ depending on the country" uses which pattern?', options: ['国に よって', '国に おいて', '国として', '国のはず'], correctIndex: 0, explanation: '〜によって mang nghĩa "thay đổi tùy theo": 国によって 習慣が 違います.' },
-  { id: 'q2', question: '〜において gần nghĩa với trợ từ nào (trang trọng)?|||〜において is a formal equivalent of which particle?', options: ['で', 'に', 'を', 'と'], correctIndex: 0, explanation: '〜において = で trang trọng, chỉ nơi chốn / thời gian / lĩnh vực.' },
-  { id: 'q3', question: '"Tôi dự họp với tư cách đại diện" dùng mẫu nào?|||"I attend as a representative" uses which pattern?', options: ['代表によって', '代表において', '代表として', '代表のわけ'], correctIndex: 2, explanation: '〜として = với tư cách / trong vai trò: 代表として.' },
+  { id: 'q1', question: '"Customs differ depending on the country" uses which pattern?|||"Tùy theo mỗi nước mà tập quán khác nhau" dùng mẫu nào?', options: ['国に よって', '国に おいて', '国として', '国のはず'], correctIndex: 0, explanation: '〜によって mang nghĩa "thay đổi tùy theo": 国によって 習慣が 違います.' },
+  { id: 'q2', question: '〜において is a formal equivalent of which particle?|||〜において gần nghĩa với trợ từ nào (trang trọng)?', options: ['で', 'に', 'を', 'と'], correctIndex: 0, explanation: '〜において = で trang trọng, chỉ nơi chốn / thời gian / lĩnh vực.' },
+  { id: 'q3', question: '"I attend as a representative" uses which pattern?|||"Tôi dự họp với tư cách đại diện" dùng mẫu nào?', options: ['代表によって', '代表において', '代表として', '代表のわけ'], correctIndex: 2, explanation: '〜として = với tư cách / trong vai trò: 代表として.' },
 ]);
 
 const b4 = doc('jpd326-4-1-conditionals', 'Lesson 4 — The four conditionals|||Bài 4 — Bốn thể điều kiện',
@@ -394,9 +394,9 @@ B: 京都へ 行くなら、お寺を 見た ほうが いいですよ。
   ]]);
 
 const b4q = quiz('jpd326-quiz-4', 'Quiz 4 — The four conditionals|||Quiz 4 — Bốn thể điều kiện', [
-  { id: 'q1', question: 'Thể điều kiện nào diễn đạt kết quả TẤT YẾU, tự nhiên (vế sau không được là ý chí/mệnh lệnh)?|||Which conditional expresses an inevitable, natural result (no will or command after it)?', options: ['〜と', '〜たら', '〜なら', '〜ば (với ý chí)|||〜ば (with a will)'], correctIndex: 0, explanation: '〜と = kết quả tất yếu, tự nhiên; vế sau không dùng ý chí, mệnh lệnh hay lời nhờ.' },
-  { id: 'q2', question: 'Thể điều kiện của 書く (ば) là gì?|||What is the ば-conditional of 書く?', options: ['書くば', '書けば', '書いたら', '書くなら'], correctIndex: 1, explanation: 'Nhóm I: hàng u → hàng e + ば, 書く → 書けば.' },
-  { id: 'q3', question: 'Khi NHẬN LẠI điều người kia vừa nói rồi đưa lời khuyên, dùng thể nào?|||To pick up what the other person just said and give advice, which conditional?', options: ['〜と', '〜ば', '〜たら', '〜なら'], correctIndex: 3, explanation: '〜なら nhận lại đề tài từ lời người kia và thường dẫn tới lời khuyên/ý kiến: 京都へ 行くなら….' },
+  { id: 'q1', question: 'Which conditional expresses an inevitable, natural result (no will or command after it)?|||Thể điều kiện nào diễn đạt kết quả TẤT YẾU, tự nhiên (vế sau không được là ý chí/mệnh lệnh)?', options: ['〜と', '〜たら', '〜なら', '〜ば (with a will)|||〜ば (với ý chí)'], correctIndex: 0, explanation: '〜と = kết quả tất yếu, tự nhiên; vế sau không dùng ý chí, mệnh lệnh hay lời nhờ.' },
+  { id: 'q2', question: 'What is the ば-conditional of 書く?|||Thể điều kiện của 書く (ば) là gì?', options: ['書くば', '書けば', '書いたら', '書くなら'], correctIndex: 1, explanation: 'Nhóm I: hàng u → hàng e + ば, 書く → 書けば.' },
+  { id: 'q3', question: 'To pick up what the other person just said and give advice, which conditional?|||Khi NHẬN LẠI điều người kia vừa nói rồi đưa lời khuyên, dùng thể nào?', options: ['〜と', '〜ば', '〜たら', '〜なら'], correctIndex: 3, explanation: '〜なら nhận lại đề tài từ lời người kia và thường dẫn tới lời khuyên/ý kiến: 京都へ 行くなら….' },
 ]);
 
 const b5 = doc('jpd326-5-1-purpose', 'Lesson 5 — Purpose: ように & ため|||Bài 5 — Mục đích: ように & ため',
@@ -465,9 +465,9 @@ B: やせるように、運動しているんです。
   ]]);
 
 const b5q = quiz('jpd326-quiz-5', 'Quiz 5 — Purpose|||Quiz 5 — Mục đích', [
-  { id: 'q1', question: '"Uống thuốc ĐỂ bệnh khỏi" (治る là động từ vô ý chí) dùng mẫu nào?|||"Take medicine so the illness gets better" (治る is non-volitional) uses which pattern?', options: ['治るように', '治るために', '治るところ', '治るはず'], correctIndex: 0, explanation: 'Động từ vô ý chí / khả năng / phủ định → ように: 治るように.' },
-  { id: 'q2', question: '"Học mỗi ngày ĐỂ đỗ kỳ thi" (cùng chủ thể, động từ ý chí) dùng mẫu nào?|||"Study every day in order to pass" (same subject, volitional) uses which pattern?', options: ['合格するように', '合格するために', '合格するなら', '合格するわけ'], correctIndex: 1, explanation: 'Động từ ý chí, cùng chủ thể → ために: 合格するために.' },
-  { id: 'q3', question: '"Ghi chú để KHỎI quên" dùng mẫu nào?|||"Take notes so as NOT to forget" uses which pattern?', options: ['忘れるために', '忘れないために', '忘れないように', '忘れるところ'], correctIndex: 2, explanation: 'Với động từ phủ định dùng ように: 忘れないように.' },
+  { id: 'q1', question: '"Take medicine so the illness gets better" (治る is non-volitional) uses which pattern?|||"Uống thuốc ĐỂ bệnh khỏi" (治る là động từ vô ý chí) dùng mẫu nào?', options: ['治るように', '治るために', '治るところ', '治るはず'], correctIndex: 0, explanation: 'Động từ vô ý chí / khả năng / phủ định → ように: 治るように.' },
+  { id: 'q2', question: '"Study every day in order to pass" (same subject, volitional) uses which pattern?|||"Học mỗi ngày ĐỂ đỗ kỳ thi" (cùng chủ thể, động từ ý chí) dùng mẫu nào?', options: ['合格するように', '合格するために', '合格するなら', '合格するわけ'], correctIndex: 1, explanation: 'Động từ ý chí, cùng chủ thể → ために: 合格するために.' },
+  { id: 'q3', question: '"Take notes so as NOT to forget" uses which pattern?|||"Ghi chú để KHỎI quên" dùng mẫu nào?', options: ['忘れるために', '忘れないために', '忘れないように', '忘れるところ'], correctIndex: 2, explanation: 'Với động từ phủ định dùng ように: 忘れないように.' },
 ]);
 
 const b6 = doc('jpd326-6-1-keigo-system', 'Lesson 6 — The keigo system|||Bài 6 — Hệ thống kính ngữ',
@@ -550,9 +550,9 @@ B: 申し訳 ありません。ただいま 席を 外して おります。
   ]]);
 
 const b6q = quiz('jpd326-quiz-6', 'Quiz 6 — The keigo system|||Quiz 6 — Hệ thống kính ngữ', [
-  { id: 'q1', question: 'Công thức chung của TÔN KÍNH (尊敬語) là gì?|||What is the general RESPECTFUL (尊敬語) pattern?', options: ['お + [đuôi ます] + します|||お + [ます-stem] + します', 'お + [đuôi ます] + になります|||お + [ます-stem] + になります', 'お + [đuôi ます] + ください|||お + [ます-stem] + ください', '[đuôi ます] + ましょう|||[ます-stem] + ましょう'], correctIndex: 1, explanation: 'Tôn kính: お + [đuôi ます] + になります (お帰りになります). Khiêm nhường mới là お〜します.' },
-  { id: 'q2', question: 'Nói về hành động của CHÍNH MÌNH thì dùng loại kính ngữ nào?|||To speak of YOUR OWN action, which type of keigo?', options: ['尊敬語 (tôn kính)|||尊敬語 (respectful)', '謙譲語 (khiêm nhường)|||謙譲語 (humble)', '丁寧語 (lịch sự) một mình đủ|||丁寧語 (polite) alone', 'không dùng kính ngữ|||no keigo'], correctIndex: 1, explanation: 'Hành động của mình dùng 謙譲語 (お〜します, 伺う, いたす, 申す) để hạ mình tỏ kính.' },
-  { id: 'q3', question: '伺います là dạng khiêm nhường của động từ nào?|||伺います is the humble form of which verb?', options: ['行きます / 来ます / 聞きます|||行きます / 来ます / 聞きます', '食べます / 飲みます', '見ます', 'します'], correctIndex: 0, explanation: '伺います = dạng khiêm nhường của 行きます / 来ます / 聞きます (đến / hỏi ai đó).' },
+  { id: 'q1', question: 'What is the general RESPECTFUL (尊敬語) pattern?|||Công thức chung của TÔN KÍNH (尊敬語) là gì?', options: ['お + [ます-stem] + します|||お + [đuôi ます] + します', 'お + [ます-stem] + になります|||お + [đuôi ます] + になります', 'お + [ます-stem] + ください|||お + [đuôi ます] + ください', '[ます-stem] + ましょう|||[đuôi ます] + ましょう'], correctIndex: 1, explanation: 'Tôn kính: お + [đuôi ます] + になります (お帰りになります). Khiêm nhường mới là お〜します.' },
+  { id: 'q2', question: 'To speak of YOUR OWN action, which type of keigo?|||Nói về hành động của CHÍNH MÌNH thì dùng loại kính ngữ nào?', options: ['尊敬語 (respectful)|||尊敬語 (tôn kính)', '謙譲語 (humble)|||謙譲語 (khiêm nhường)', '丁寧語 (polite) alone|||丁寧語 (lịch sự) một mình đủ', 'no keigo|||không dùng kính ngữ'], correctIndex: 1, explanation: 'Hành động của mình dùng 謙譲語 (お〜します, 伺う, いたす, 申す) để hạ mình tỏ kính.' },
+  { id: 'q3', question: '伺います is the humble form of which verb?|||伺います là dạng khiêm nhường của động từ nào?', options: ['行きます / 来ます / 聞きます|||行きます / 来ます / 聞きます', '食べます / 飲みます', '見ます', 'します'], correctIndex: 0, explanation: '伺います = dạng khiêm nhường của 行きます / 来ます / 聞きます (đến / hỏi ai đó).' },
 ]);
 
 const b7 = doc('jpd326-7-1-te-forms', 'Lesson 7 — Completion, preparation, result|||Bài 7 — Hoàn thành, chuẩn bị, trạng thái',
@@ -633,9 +633,9 @@ B: 資料は もう 印刷してあります。
   ]]);
 
 const b7q = quiz('jpd326-quiz-7', 'Quiz 7 — Completion & preparation|||Quiz 7 — Hoàn thành & chuẩn bị', [
-  { id: 'q1', question: '"Tôi LỠ làm mất tài liệu quan trọng" (tiếc nuối) dùng mẫu nào?|||"I accidentally lost an important document" (regret) uses which pattern?', options: ['なくしておきました', 'なくしてしまいました', 'なくしてあります', 'なくしているところです'], correctIndex: 1, explanation: '〜てしまう mang sắc thái lỡ tay, tiếc nuối: なくしてしまいました.' },
-  { id: 'q2', question: '"Đặt khách sạn TRƯỚC (để chuẩn bị)" dùng mẫu nào?|||"Book the hotel in advance" uses which pattern?', options: ['予約しておきます', '予約してしまいます', '予約してあります', '予約するところです'], correctIndex: 0, explanation: '〜ておく = làm sẵn từ trước để chuẩn bị: 予約しておきます.' },
-  { id: 'q3', question: '"Trên bàn có hoa được cắm sẵn (ai đó cố ý cắm)" dùng mẫu nào?|||"Flowers are displayed on the desk (someone arranged them)" uses which pattern?', options: ['飾っています', '飾ってしまいました', '飾ってあります', '飾っておきます'], correctIndex: 2, explanation: '〜てある = trạng thái còn lại từ tha động từ cố ý; tân ngữ đi với が: 花が 飾ってあります.' },
+  { id: 'q1', question: '"I accidentally lost an important document" (regret) uses which pattern?|||"Tôi LỠ làm mất tài liệu quan trọng" (tiếc nuối) dùng mẫu nào?', options: ['なくしておきました', 'なくしてしまいました', 'なくしてあります', 'なくしているところです'], correctIndex: 1, explanation: '〜てしまう mang sắc thái lỡ tay, tiếc nuối: なくしてしまいました.' },
+  { id: 'q2', question: '"Book the hotel in advance" uses which pattern?|||"Đặt khách sạn TRƯỚC (để chuẩn bị)" dùng mẫu nào?', options: ['予約しておきます', '予約してしまいます', '予約してあります', '予約するところです'], correctIndex: 0, explanation: '〜ておく = làm sẵn từ trước để chuẩn bị: 予約しておきます.' },
+  { id: 'q3', question: '"Flowers are displayed on the desk (someone arranged them)" uses which pattern?|||"Trên bàn có hoa được cắm sẵn (ai đó cố ý cắm)" dùng mẫu nào?', options: ['飾っています', '飾ってしまいました', '飾ってあります', '飾っておきます'], correctIndex: 2, explanation: '〜てある = trạng thái còn lại từ tha động từ cố ý; tân ngữ đi với が: 花が 飾ってあります.' },
 ]);
 
 const b8 = doc('jpd326-8-1-reporting-conjecture', 'Lesson 8 — Reporting & conjecture|||Bài 8 — Truyền đạt & suy đoán',
@@ -714,9 +714,9 @@ B: かぜを ひいたようですよ。
   ]]);
 
 const b8q = quiz('jpd326-quiz-8', 'Quiz 8 — Reporting & conjecture|||Quiz 8 — Truyền đạt & suy đoán', [
-  { id: 'q1', question: '"Theo dự báo, bão sắp đến" (NGHE NÓI) dùng mẫu nào?|||"According to the forecast, a typhoon is coming" (hearsay) uses which pattern?', options: ['台風が 来るそうです', '台風が 来そうです', '台風が 来るようです', '台風が 来るらしくないです'], correctIndex: 0, explanation: 'Nghe nói: [thể thường] + そうです → 来るそうです. (来そうです là "trông sắp đến", gốc + そう.)' },
-  { id: 'q2', question: '〜みたい là dạng gì của mẫu nào?|||〜みたい is which form of which pattern?', options: ['dạng trang trọng của そうだ|||the formal form of そうだ', 'dạng khẩu ngữ của ようだ|||the casual form of ようだ', 'dạng phủ định của らしい|||the negative of らしい', 'dạng quá khứ của です|||the past of です'], correctIndex: 1, explanation: '〜みたい là dạng khẩu ngữ của ようだ, gắn thẳng vào danh từ.' },
-  { id: 'q3', question: 'Suy đoán dựa trên THÔNG TIN NGHE ĐƯỢC (không phải quan sát trực tiếp) dùng mẫu nào?|||A guess based on information you RECEIVED uses which pattern?', options: ['〜そうだ (gốc + そう)|||〜そうだ (stem + そう)', '〜ようだ', '〜らしい', '〜ところだ'], correctIndex: 2, explanation: '〜らしい = suy đoán từ thông tin nghe được; ようだ mới là từ quan sát của chính mình.' },
+  { id: 'q1', question: '"According to the forecast, a typhoon is coming" (hearsay) uses which pattern?|||"Theo dự báo, bão sắp đến" (NGHE NÓI) dùng mẫu nào?', options: ['台風が 来るそうです', '台風が 来そうです', '台風が 来るようです', '台風が 来るらしくないです'], correctIndex: 0, explanation: 'Nghe nói: [thể thường] + そうです → 来るそうです. (来そうです là "trông sắp đến", gốc + そう.)' },
+  { id: 'q2', question: '〜みたい is which form of which pattern?|||〜みたい là dạng gì của mẫu nào?', options: ['the formal form of そうだ|||dạng trang trọng của そうだ', 'the casual form of ようだ|||dạng khẩu ngữ của ようだ', 'the negative of らしい|||dạng phủ định của らしい', 'the past of です|||dạng quá khứ của です'], correctIndex: 1, explanation: '〜みたい là dạng khẩu ngữ của ようだ, gắn thẳng vào danh từ.' },
+  { id: 'q3', question: 'A guess based on information you RECEIVED uses which pattern?|||Suy đoán dựa trên THÔNG TIN NGHE ĐƯỢC (không phải quan sát trực tiếp) dùng mẫu nào?', options: ['〜そうだ (stem + そう)|||〜そうだ (gốc + そう)', '〜ようだ', '〜らしい', '〜ところだ'], correctIndex: 2, explanation: '〜らしい = suy đoán từ thông tin nghe được; ようだ mới là từ quan sát của chính mình.' },
 ]);
 
 export default {
@@ -737,15 +737,15 @@ export default {
     requirements: 'Cần đã học <strong>JPD226 (Pre-Intermediate Japanese 2)</strong> hoặc tương đương (JLPT N4): chia thành thạo thể bị động, thể sai khiến, thể sai khiến-bị động và các động từ kính ngữ đặc biệt. Nên dùng app thẻ ghi nhớ (Anki) để luyện từ vựng N3 &amp; các cặp mẫu dễ nhầm mỗi ngày.',
   },
   sections: [
-    { title: '📚 Tài liệu & lộ trình|||📚 Materials & path', description: 'Giáo trình, app, từ điển, lộ trình 4 bước cho N3.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Nối tiếp JPD226, mục tiêu N3 vững, trọng tâm chọn giữa các mẫu gần nghĩa.', lessons: [intro] },
-    { title: 'Bài 1 — Vừa mới & sắp làm|||Lesson 1 — Recent & imminent', description: '〜ばかり, 〜ところ.', lessons: [b1, b1q] },
-    { title: 'Bài 2 — Chắc chắn & giải thích|||Lesson 2 — Certainty & explanation', description: '〜はず, 〜わけ, 〜わけにはいかない.', lessons: [b2, b2q] },
-    { title: 'Bài 3 — Tùy theo, tại, với tư cách|||Lesson 3 — Depending on, at, as', description: '〜による, 〜において, 〜として.', lessons: [b3, b3q] },
-    { title: 'Bài 4 — Bốn thể điều kiện|||Lesson 4 — The four conditionals', description: 'と・ば・たら・なら.', lessons: [b4, b4q] },
-    { title: 'Bài 5 — Mục đích|||Lesson 5 — Purpose', description: '〜ように, 〜ために.', lessons: [b5, b5q] },
-    { title: 'Bài 6 — Hệ thống kính ngữ|||Lesson 6 — The keigo system', description: '尊敬語 / 謙譲語 / 丁寧語.', lessons: [b6, b6q] },
-    { title: 'Bài 7 — Hoàn thành, chuẩn bị, trạng thái|||Lesson 7 — Completion & preparation', description: '〜てしまう, 〜ておく, 〜てある.', lessons: [b7, b7q] },
-    { title: 'Bài 8 — Truyền đạt & suy đoán|||Lesson 8 — Reporting & conjecture', description: '〜そうだ, 〜ようだ, 〜らしい, 〜みたい.', lessons: [b8, b8q] },
+    { title: '📚 Materials & path|||📚 Tài liệu & lộ trình', description: 'Giáo trình, app, từ điển, lộ trình 4 bước cho N3.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Nối tiếp JPD226, mục tiêu N3 vững, trọng tâm chọn giữa các mẫu gần nghĩa.', lessons: [intro] },
+    { title: 'Lesson 1 — Recent & imminent|||Bài 1 — Vừa mới & sắp làm', description: '〜ばかり, 〜ところ.', lessons: [b1, b1q] },
+    { title: 'Lesson 2 — Certainty & explanation|||Bài 2 — Chắc chắn & giải thích', description: '〜はず, 〜わけ, 〜わけにはいかない.', lessons: [b2, b2q] },
+    { title: 'Lesson 3 — Depending on, at, as|||Bài 3 — Tùy theo, tại, với tư cách', description: '〜による, 〜において, 〜として.', lessons: [b3, b3q] },
+    { title: 'Lesson 4 — The four conditionals|||Bài 4 — Bốn thể điều kiện', description: 'と・ば・たら・なら.', lessons: [b4, b4q] },
+    { title: 'Lesson 5 — Purpose|||Bài 5 — Mục đích', description: '〜ように, 〜ために.', lessons: [b5, b5q] },
+    { title: 'Lesson 6 — The keigo system|||Bài 6 — Hệ thống kính ngữ', description: '尊敬語 / 謙譲語 / 丁寧語.', lessons: [b6, b6q] },
+    { title: 'Lesson 7 — Completion & preparation|||Bài 7 — Hoàn thành, chuẩn bị, trạng thái', description: '〜てしまう, 〜ておく, 〜てある.', lessons: [b7, b7q] },
+    { title: 'Lesson 8 — Reporting & conjecture|||Bài 8 — Truyền đạt & suy đoán', description: '〜そうだ, 〜ようだ, 〜らしい, 〜みたい.', lessons: [b8, b8q] },
   ],
 };

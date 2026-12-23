@@ -335,11 +335,11 @@ export default {
     requirements: 'Biết C cơ bản (con trỏ, kiểu). Nên có board STM32 Nucleo-F401RE/F411RE (hoặc dùng mô phỏng) + STM32CubeIDE.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'MCU, ARM Cortex-M, HAL/CubeIDE.', lessons: [intro] },
-    { title: 'Chương 1 — GPIO & ADC|||Chapter 1 — GPIO & ADC', description: 'Super-loop, vào/ra số, analog, debounce.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Ngắt, timer & PWM|||Chapter 2 — Interrupts, timers & PWM', description: 'Phản ứng tức thì, duty cycle.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — UART/SPI/I2C|||Chapter 3 — Serial comms', description: 'Ba giao thức & khi nào dùng.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — RTOS|||Chapter 4 — RTOS', description: 'Task, mutex, semaphore.', lessons: [c4, c4q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'MCU, ARM Cortex-M, HAL/CubeIDE.', lessons: [intro] },
+    { title: 'Chapter 1 — GPIO & ADC|||Chương 1 — GPIO & ADC', description: 'Super-loop, vào/ra số, analog, debounce.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Interrupts, timers & PWM|||Chương 2 — Ngắt, timer & PWM', description: 'Phản ứng tức thì, duty cycle.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Serial comms|||Chương 3 — UART/SPI/I2C', description: 'Ba giao thức & khi nào dùng.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — RTOS|||Chương 4 — RTOS', description: 'Task, mutex, semaphore.', lessons: [c4, c4q] },
   ],
 };

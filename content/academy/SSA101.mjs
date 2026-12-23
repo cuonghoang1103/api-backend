@@ -1151,57 +1151,57 @@ export default {
   },
   sections: [
     {
-      title: 'Mục 0 — Khung chương trình theo FLM|||Section 0 — FLM program framework',
+      title: 'Section 0 — FLM program framework|||Mục 0 — Khung chương trình theo FLM',
       description: 'Hồ sơ môn, cách tính điểm (7 đầu điểm), 11 CLO, giáo trình & công cụ, kế hoạch đủ 60 buổi, nhiệm vụ sinh viên — đối chiếu trực tiếp FLM Syllabus 13785.',
       lessons: [m01, m02, m03, m04, m05, m06],
     },
     {
-      title: 'Chương 1 — Kỹ năng học hiệu quả (buổi 1-12)|||Chapter 1 — Effective Learning Skills (sessions 1-12)',
+      title: 'Chapter 1 — Effective Learning Skills (sessions 1-12)|||Chương 1 — Kỹ năng học hiệu quả (buổi 1-12)',
       description: 'Buổi 1-12 · LO1-6, LO11 · Exploring College, Studying/Memory/Test-taking, Time Management — ĐẦY ĐỦ, dạy được ngay, kết chương bằng quiz.',
       lessons: [c1, c2note, c3memory, c4time, c1quiz],
     },
     {
-      title: 'Chương 2 — Đồ án Phần 1 (khung)|||Chapter 2 — Project Part 1 (skeleton)',
+      title: 'Chapter 2 — Project Part 1 (skeleton)|||Chương 2 — Đồ án Phần 1 (khung)',
       description: 'Buổi 13-15 · LO6, LO11 · Khung.',
       lessons: [k21, k22],
     },
     {
-      title: 'Chương 3 — Kỹ năng giao tiếp (khung)|||Chapter 3 — Communication Skills (skeleton)',
+      title: 'Chapter 3 — Communication Skills (skeleton)|||Chương 3 — Kỹ năng giao tiếp (khung)',
       description: 'Buổi 16-18 · LO6, LO11 · Khung.',
       lessons: [k31, k32],
     },
     {
-      title: 'Chương 4 — Học trực tuyến hiệu quả (khung)|||Chapter 4 — Learning to Learn Online (skeleton)',
+      title: 'Chapter 4 — Learning to Learn Online (skeleton)|||Chương 4 — Học trực tuyến hiệu quả (khung)',
       description: 'Buổi 19-21 · LO6, LO7, LO11 · Khung — bắt buộc hoàn thành trước buổi 21 (điều kiện Quiz 5%).',
       lessons: [k41],
     },
     {
-      title: 'Chương 5 — Năng lực thông tin, Ôn tập & Quiz 1 (khung)|||Chapter 5 — Information Literacy, Review & Quiz 1 (skeleton)',
+      title: 'Chapter 5 — Information Literacy, Review & Quiz 1 (skeleton)|||Chương 5 — Năng lực thông tin, Ôn tập & Quiz 1 (khung)',
       description: 'Buổi 22-24 · LO1-7, LO8, LO11 · Khung.',
       lessons: [k51, k52],
     },
     {
-      title: 'Chương 6 — AI & Đạo đức học thuật (khung)|||Chapter 6 — AI & Academic Ethics (skeleton)',
+      title: 'Chapter 6 — AI & Academic Ethics (skeleton)|||Chương 6 — AI & Đạo đức học thuật (khung)',
       description: 'Buổi 25-33 · LO8, LO9, LO11 · Khung.',
       lessons: [k61, k62, k63],
     },
     {
-      title: 'Chương 7 — Đồ án Phần 2 (khung)|||Chapter 7 — Project Part 2 (skeleton)',
+      title: 'Chapter 7 — Project Part 2 (skeleton)|||Chương 7 — Đồ án Phần 2 (khung)',
       description: 'Buổi 34-36 · LO6, LO11 · Khung.',
       lessons: [k71],
     },
     {
-      title: 'Chương 8 — Tư duy cho thời đại số (khung)|||Chapter 8 — Thinking Skills for the Digital Age (skeleton)',
+      title: 'Chapter 8 — Thinking Skills for the Digital Age (skeleton)|||Chương 8 — Tư duy cho thời đại số (khung)',
       description: 'Buổi 37-51 · LO10, LO11 · Phân tích, sáng tạo, phản biện, giải quyết vấn đề, siêu nhận thức — Khung.',
       lessons: [k81, k82, k83, k84, k85],
     },
     {
-      title: 'Chương 9 — Kiểm tra tiến độ cá nhân (khung)|||Chapter 9 — Individual Progress Test (skeleton)',
+      title: 'Chapter 9 — Individual Progress Test (skeleton)|||Chương 9 — Kiểm tra tiến độ cá nhân (khung)',
       description: 'Buổi 52-54 · LO1-10, LO1-11 · Khung.',
       lessons: [k91],
     },
     {
-      title: 'Chương 10 — Đồ án Phần 3 & Ôn thi (khung)|||Chapter 10 — Project Part 3 & Final Exam Prep (skeleton)',
+      title: 'Chapter 10 — Project Part 3 & Final Exam Prep (skeleton)|||Chương 10 — Đồ án Phần 3 & Ôn thi (khung)',
       description: 'Buổi 55-60 · LO1-11, LO1-10 · Khung.',
       lessons: [k101, k102],
     },

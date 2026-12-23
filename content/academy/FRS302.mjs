@@ -491,7 +491,7 @@ const c8 = doc('frs302-8-1-reporting-legal', '8.1 — Reporting, legal aspects &
 const c8q = quiz('frs302-quiz-8', 'Quiz 8 — Reporting & legal|||Quiz 8 — Báo cáo & pháp lý', [
   { id: 'q1', question: 'Điều kiện nào KHÔNG thể thiếu để chứng cứ được chấp nhận (admissible)?', options: ['Báo cáo dài nhiều trang', 'Xác thực, toàn vẹn chứng minh được, xử lý được ghi chép, thu thập hợp pháp', 'Dùng công cụ đắt tiền', 'Có nhiều biểu đồ màu'], correctIndex: 1, explanation: 'Chứng cứ từ một lần bắt trái phép có thể bị loại bỏ hoàn toàn dù nội dung có giá trị.' },
   { id: 'q2', question: 'Trong báo cáo điều tra, nên trình bày sự thật và diễn giải như thế nào?', options: ['Trộn lẫn cho gọn', 'Tách bạch: sự thật (dữ liệu đo được) riêng, diễn giải/nhận định riêng', 'Chỉ ghi nhận định', 'Chỉ ghi sự thật, không kết luận gì'], correctIndex: 1, explanation: 'Nhận định chuyên môn phải dựa trên các sự thật đã nêu, và tách khỏi chúng cho minh bạch.' },
-  { id: 'q3', question: 'Yêu cầu về pháp lý/riêng tư khi bắt lưu lượng để điều tra là gì?', options: ['Bắt càng nhiều càng tốt, không cần xin phép', 'Chỉ giám sát khi có thẩm quyền hợp lệ, thu vừa đủ nhu cầu, tuân luật &amp; chính sách', 'Được phép chặn mọi liên lạc riêng tư bất cứ lúc nào', 'Không cần quan tâm luật vì là phòng thủ'], correctIndex: 1, explanation: 'Giám sát cần thẩm quyền (chính sách/banner/lệnh), thu tối thiểu, theo luật và chính sách tổ chức.' },
+  { id: 'q3', question: 'Yêu cầu về pháp lý/riêng tư khi bắt lưu lượng để điều tra là gì?', options: ['Bắt càng nhiều càng tốt, không cần xin phép', 'Chỉ giám sát khi có thẩm quyền hợp lệ, thu vừa đủ nhu cầu, tuân luật & chính sách', 'Được phép chặn mọi liên lạc riêng tư bất cứ lúc nào', 'Không cần quan tâm luật vì là phòng thủ'], correctIndex: 1, explanation: 'Giám sát cần thẩm quyền (chính sách/banner/lệnh), thu tối thiểu, theo luật và chính sách tổ chức.' },
 ]);
 
 export default {
@@ -512,15 +512,15 @@ export default {
     requirements: 'Kiến thức mạng cơ bản (mô hình TCP/IP, giao thức HTTP/DNS) và dòng lệnh Linux. Nên cài Wireshark và Zeek để thực hành trên pcap lab của chính mình.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình chuẩn, NIST SP 800-86, SANS FOR572, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Điều tra mạng là gì, đối tượng chứng cứ, nguyên tắc vàng.', lessons: [intro] },
-    { title: 'Chương 1 — Nguyên lý & chuỗi hành trình|||Chapter 1 — Principles & chain of custody', description: 'Quy trình NIST, hàm băm, chain of custody, Locard.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Thu thập & bảo toàn|||Chapter 2 — Acquisition & preservation', description: 'TAP vs SPAN, tcpdump, BPF, write-once.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Phân tích gói tin|||Chapter 3 — Packet analysis', description: 'Wireshark/tshark, display filter, TCP handshake, Follow Stream.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Phân tích luồng|||Chapter 4 — Flow analysis', description: 'NetFlow/IPFIX, Zeek logs, beaconing.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — HTTP/DNS/email|||Chapter 5 — HTTP/DNS/email', description: 'Header HTTP, DGA/DNS tunnelling, dấu vết email.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Điều tra tấn công|||Chapter 6 — Attack investigation', description: 'Vòng đời tấn công, C2, exfiltration, IOC.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Không dây & log thiết bị|||Chapter 7 — Wireless & device logs', description: 'Wi-Fi/rogue AP, firewall, IDS/IPS, NTP.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Báo cáo & pháp lý|||Chapter 8 — Reporting & legal', description: 'Cấu trúc báo cáo, tính chấp nhận được, sự thật vs nhận định.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình chuẩn, NIST SP 800-86, SANS FOR572, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Điều tra mạng là gì, đối tượng chứng cứ, nguyên tắc vàng.', lessons: [intro] },
+    { title: 'Chapter 1 — Principles & chain of custody|||Chương 1 — Nguyên lý & chuỗi hành trình', description: 'Quy trình NIST, hàm băm, chain of custody, Locard.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Acquisition & preservation|||Chương 2 — Thu thập & bảo toàn', description: 'TAP vs SPAN, tcpdump, BPF, write-once.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Packet analysis|||Chương 3 — Phân tích gói tin', description: 'Wireshark/tshark, display filter, TCP handshake, Follow Stream.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Flow analysis|||Chương 4 — Phân tích luồng', description: 'NetFlow/IPFIX, Zeek logs, beaconing.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — HTTP/DNS/email|||Chương 5 — HTTP/DNS/email', description: 'Header HTTP, DGA/DNS tunnelling, dấu vết email.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Attack investigation|||Chương 6 — Điều tra tấn công', description: 'Vòng đời tấn công, C2, exfiltration, IOC.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Wireless & device logs|||Chương 7 — Không dây & log thiết bị', description: 'Wi-Fi/rogue AP, firewall, IDS/IPS, NTP.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Reporting & legal|||Chương 8 — Báo cáo & pháp lý', description: 'Cấu trúc báo cáo, tính chấp nhận được, sự thật vs nhận định.', lessons: [c8, c8q] },
   ],
 };

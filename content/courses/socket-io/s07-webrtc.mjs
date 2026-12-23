@@ -2196,7 +2196,7 @@ node nhom.mjs 2 3 4 5                       <span class="tok-comment">  # N tran
             points: 1,
           },
           {
-            question: 'What does the server do with the SDP packet received via <code>call:offer</code>?|||Server làm gì với packet SDP nhận qua <code>call:offer</code>?',
+            question: 'What does the server do with the SDP packet received via `call:offer`?|||Server làm gì với packet SDP nhận qua `call:offer`?',
             options: [
               'Just relay it to the target user (io.to("user:B").emit("call:incoming", { sdp })). Do NOT parse, do NOT modify — SDP munging usually breaks modern WebRTC|||Chỉ relay đến user đích (io.to("user:B").emit("call:incoming", { sdp })). KHÔNG parse, KHÔNG modify — SDP munging thường vỡ WebRTC modern',
               'Parse and validate codecs before forwarding|||Parse và validate codec trước khi forward',
@@ -2218,7 +2218,7 @@ node nhom.mjs 2 3 4 5                       <span class="tok-comment">  # N tran
             points: 1,
           },
           {
-            question: 'This repo does <code>socket.rooms.has(&quot;thread:X&quot;)</code> before delivering <code>call:incoming</code>. Why?|||Kho này kiểm <code>socket.rooms.has(&quot;thread:X&quot;)</code> trước khi deliver <code>call:incoming</code>. Vì sao?',
+            question: 'This repo does `socket.rooms.has("thread:X")` before delivering `call:incoming`. Why?|||Kho này kiểm `socket.rooms.has("thread:X")` trước khi deliver `call:incoming`. Vì sao?',
             options: [
               'To only pop the call dialog on the tab currently viewing that chat thread, not on every tab the user has open — prevents UX noise|||Để chỉ pop call dialog trên tab đang xem thread chat đó, không phải mọi tab user mở — tránh UX noise',
               'To check permissions|||Kiểm quyền',
@@ -2245,7 +2245,7 @@ node nhom.mjs 2 3 4 5                       <span class="tok-comment">  # N tran
               'No — SFU requires deep understanding of RTP, RTCP, DTLS-SRTP, codec-specific packet handling; tens of thousands of lines of C++. Use mediasoup, Janus, or LiveKit — mature and battle-tested|||Không — SFU cần hiểu sâu RTP, RTCP, DTLS-SRTP, xử lý packet theo codec; hàng chục nghìn dòng C++. Dùng mediasoup, Janus, hoặc LiveKit — chín và battle-tested',
               'Yes, it\'s a good learning exercise|||Có, exercise học tập tốt',
               'Only if using TypeScript|||Chỉ nếu dùng TypeScript',
-              'Only if you need &lt;100 users|||Chỉ nếu cần &lt;100 users',
+              'Only if you need <100 users|||Chỉ nếu cần <100 users',
             ],
             correctIndex: 0,
             points: 1,

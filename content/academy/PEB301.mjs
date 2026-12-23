@@ -351,7 +351,7 @@ void loop() { digitalWrite(LED_BUILTIN, toggled); }
 <div class="callout"><span class="badge">Mở rộng</span> Vì sao giữ hàm ngắt (ISR) thật ngắn và khai báo biến dùng chung là <code>volatile</code>? Chuyển việc cập nhật LED ra ngoài ISR và chỉ đặt một cờ trong đó.</div>`,
   ]]);
 
-const c2q = quiz('peb301-quiz-2', 'Quiz Lab 2 — Nút & ngắt|||Quiz Lab 2 — Buttons & interrupts', [
+const c2q = quiz('peb301-quiz-2', 'Quiz Lab 2 — Buttons & interrupts|||Quiz Lab 2 — Nút & ngắt', [
   { id: 'q1', question: 'Ngắt ngoài (EXTI) hơn polling ở điểm nào?', options: ['CPU không phải liên tục hỏi trạng thái, phản ứng đúng lúc sự kiện', 'Chạy nhanh hơn khi không có sự kiện gì', 'Không cần cấu hình chân', 'Không cần chống dội'], correctIndex: 0, explanation: 'Ngắt để CPU làm việc khác và chỉ chạy khi có sự kiện, thay vì hỏi liên tục.' },
   { id: 'q2', question: 'Hiện tượng một lần nhấn nút bị đọc thành nhiều lần gọi là?', options: ['Ngắt tràn', 'Dội tiếp điểm (bounce), cần debounce', 'Pull-up sai', 'Quá dòng'], correctIndex: 1, explanation: 'Tiếp điểm cơ khí nảy vài ms; debounce lọc các sườn giả này.' },
   { id: 'q3', question: 'Vì sao biến dùng chung giữa ISR và main phải là volatile?', options: ['Để chạy nhanh hơn', 'Để trình biên dịch không tối ưu bỏ đọc lại, luôn lấy giá trị mới', 'Để tiết kiệm RAM', 'Để tự chống dội'], correctIndex: 1, explanation: 'volatile báo trình biên dịch giá trị có thể đổi ngoài luồng chính (trong ISR), phải đọc lại mỗi lần.' },
@@ -1011,15 +1011,15 @@ export default {
     requirements: 'Biết lập trình C cơ bản; nền điện tử cơ bản (áp/dòng/trở, LED, điện trở). Cần một board STM32/ESP32/Arduino, breadboard, dây cắm và các module trong từng lab; cài STM32CubeIDE hoặc Arduino IDE (hoặc mô phỏng bằng Wokwi/Tinkercad).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Lab materials', description: 'Giáo trình & slide FLM, STM32 HAL/Arduino/ESP-IDF/FreeRTOS docs, sách, công cụ, cách chấm.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Môn thực hành, thiết bị cần, quy ước nối dây, an toàn, cách chấm.', lessons: [intro] },
+    { title: '📚 Lab materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide FLM, STM32 HAL/Arduino/ESP-IDF/FreeRTOS docs, sách, công cụ, cách chấm.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Môn thực hành, thiết bị cần, quy ước nối dây, an toàn, cách chấm.', lessons: [intro] },
     { title: 'Lab 1 — Toolchain & GPIO|||Lab 1 — Toolchain & GPIO', description: 'Cài toolchain, GPIO output, nhấp nháy LED.', lessons: [c1, c1q] },
-    { title: 'Lab 2 — Nút & ngắt ngoài|||Lab 2 — Buttons & interrupts', description: 'Đọc nút, EXTI, chống dội, pull-up.', lessons: [c2, c2q] },
+    { title: 'Lab 2 — Buttons & interrupts|||Lab 2 — Nút & ngắt ngoài', description: 'Đọc nút, EXTI, chống dội, pull-up.', lessons: [c2, c2q] },
     { title: 'Lab 3 — UART|||Lab 3 — UART', description: 'Giao tiếp máy tính, printf, nhận lệnh.', lessons: [c3, c3q] },
     { title: 'Lab 4 — Timer & PWM|||Lab 4 — Timer & PWM', description: 'Định thời, PWM, chỉnh sáng LED / lái động cơ.', lessons: [c4, c4q] },
     { title: 'Lab 5 — ADC|||Lab 5 — ADC', description: 'Đọc cảm biến analog, quy đổi ra volt/đơn vị.', lessons: [c5, c5q] },
     { title: 'Lab 6 — I2C/SPI|||Lab 6 — I2C/SPI', description: 'Bus I2C/SPI, giao tiếp module, quét địa chỉ.', lessons: [c6, c6q] },
     { title: 'Lab 7 — FreeRTOS|||Lab 7 — FreeRTOS', description: 'Đa nhiệm, task, vTaskDelay, queue.', lessons: [c7, c7q] },
-    { title: 'Lab 8 — Tổng hợp CAN|||Lab 8 — Capstone CAN', description: 'Hệ nhúng ô tô: cảm biến → xử lý → điều khiển + CAN.', lessons: [c8, c8q] },
+    { title: 'Lab 8 — Capstone CAN|||Lab 8 — Tổng hợp CAN', description: 'Hệ nhúng ô tô: cảm biến → xử lý → điều khiển + CAN.', lessons: [c8, c8q] },
   ],
 };

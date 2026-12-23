@@ -167,9 +167,9 @@ const c1 = doc('osg203-1-1-overview-kernel', '1.1 — OS overview & the kernel||
   ]]);
 
 const c1q = quiz('osg203-quiz-1', 'Quiz 1 — Overview & kernel|||Quiz 1 — Tổng quan & kernel', [
-  { id: 'q1', question: 'System call dùng để làm gì?|||What is a system call for?', options: ['Tăng tốc CPU', 'Cách chương trình xin dịch vụ từ kernel', 'Một loại virus', 'Lập lịch tiến trình'], correctIndex: 1, explanation: 'System call là cửa từ user mode vào kernel để xin dịch vụ (mở file, tạo tiến trình...).' },
-  { id: 'q2', question: 'Chế độ kernel khác chế độ user ở điểm nào?|||How does kernel mode differ from user mode?', options: ['Chạy chậm hơn', 'Có toàn quyền truy cập phần cứng và lệnh đặc quyền', 'Không dùng bộ nhớ', 'Chỉ dành cho game'], correctIndex: 1, explanation: 'Kernel mode có toàn quyền; user mode bị cấm các lệnh đặc quyền để bảo vệ máy.' },
-  { id: 'q3', question: 'Kernel kiểu nào chạy driver như tiến trình user để an toàn hơn?|||Which kernel runs drivers as user processes for safety?', options: ['Monolithic', 'Microkernel', 'Kernel rỗng', 'Kernel ảo'], correctIndex: 1, explanation: 'Microkernel giữ kernel tối thiểu, đẩy driver/dịch vụ ra user space; an toàn hơn nhưng chậm hơn.' },
+  { id: 'q1', question: 'What is a system call for?|||System call dùng để làm gì?', options: ['Tăng tốc CPU', 'Cách chương trình xin dịch vụ từ kernel', 'Một loại virus', 'Lập lịch tiến trình'], correctIndex: 1, explanation: 'System call là cửa từ user mode vào kernel để xin dịch vụ (mở file, tạo tiến trình...).' },
+  { id: 'q2', question: 'How does kernel mode differ from user mode?|||Chế độ kernel khác chế độ user ở điểm nào?', options: ['Chạy chậm hơn', 'Có toàn quyền truy cập phần cứng và lệnh đặc quyền', 'Không dùng bộ nhớ', 'Chỉ dành cho game'], correctIndex: 1, explanation: 'Kernel mode có toàn quyền; user mode bị cấm các lệnh đặc quyền để bảo vệ máy.' },
+  { id: 'q3', question: 'Which kernel runs drivers as user processes for safety?|||Kernel kiểu nào chạy driver như tiến trình user để an toàn hơn?', options: ['Monolithic', 'Microkernel', 'Kernel rỗng', 'Kernel ảo'], correctIndex: 1, explanation: 'Microkernel giữ kernel tối thiểu, đẩy driver/dịch vụ ra user space; an toàn hơn nhưng chậm hơn.' },
 ]);
 
 const c2 = doc('osg203-2-1-processes', '2.1 — Processes|||2.1 — Tiến trình',
@@ -220,9 +220,9 @@ const c2 = doc('osg203-2-1-processes', '2.1 — Processes|||2.1 — Tiến trìn
   ]]);
 
 const c2q = quiz('osg203-quiz-2', 'Quiz 2 — Processes|||Quiz 2 — Tiến trình', [
-  { id: 'q1', question: 'Cấu trúc HĐH dùng để lưu thông tin một tiến trình là?|||Which structure stores a process info?', options: ['PCB (Process Control Block)', 'Bảng trang', 'Semaphore', 'Bộ nhớ đệm'], correctIndex: 0, explanation: 'PCB lưu PID, trạng thái, con trỏ lệnh, thanh ghi, file đang mở của tiến trình.' },
-  { id: 'q2', question: 'Một tiến trình đang chờ đọc đĩa xong ở trạng thái nào?|||A process waiting for disk I/O is in which state?', options: ['running', 'ready', 'waiting/blocked', 'terminated'], correctIndex: 2, explanation: 'Chờ một sự kiện I/O thì tiến trình ở trạng thái waiting/blocked, không dùng CPU.' },
-  { id: 'q3', question: 'Vì sao các tiến trình cần IPC để trao đổi dữ liệu?|||Why do processes need IPC?', options: ['Vì chúng dùng chung bộ nhớ mặc định', 'Vì mỗi tiến trình có bộ nhớ riêng, tách biệt', 'Vì CPU chỉ có một', 'Vì đĩa quá chậm'], correctIndex: 1, explanation: 'Tiến trình có không gian nhớ riêng nên cần IPC (bộ nhớ chung hoặc thông điệp/pipe) để trao đổi.' },
+  { id: 'q1', question: 'Which structure stores a process info?|||Cấu trúc HĐH dùng để lưu thông tin một tiến trình là?', options: ['PCB (Process Control Block)', 'Bảng trang', 'Semaphore', 'Bộ nhớ đệm'], correctIndex: 0, explanation: 'PCB lưu PID, trạng thái, con trỏ lệnh, thanh ghi, file đang mở của tiến trình.' },
+  { id: 'q2', question: 'A process waiting for disk I/O is in which state?|||Một tiến trình đang chờ đọc đĩa xong ở trạng thái nào?', options: ['running', 'ready', 'waiting/blocked', 'terminated'], correctIndex: 2, explanation: 'Chờ một sự kiện I/O thì tiến trình ở trạng thái waiting/blocked, không dùng CPU.' },
+  { id: 'q3', question: 'Why do processes need IPC?|||Vì sao các tiến trình cần IPC để trao đổi dữ liệu?', options: ['Vì chúng dùng chung bộ nhớ mặc định', 'Vì mỗi tiến trình có bộ nhớ riêng, tách biệt', 'Vì CPU chỉ có một', 'Vì đĩa quá chậm'], correctIndex: 1, explanation: 'Tiến trình có không gian nhớ riêng nên cần IPC (bộ nhớ chung hoặc thông điệp/pipe) để trao đổi.' },
 ]);
 
 const c3 = doc('osg203-3-1-threads-scheduling', '3.1 — Threads & CPU scheduling|||3.1 — Luồng & lập lịch CPU',
@@ -267,9 +267,9 @@ Mục tiêu: CPU &amp; throughput cao, waiting/turnaround thấp</code></pre>
   ]]);
 
 const c3q = quiz('osg203-quiz-3', 'Quiz 3 — Threads & scheduling|||Quiz 3 — Luồng & lập lịch', [
-  { id: 'q1', question: 'Các luồng trong cùng một tiến trình dùng chung thứ gì?|||What do threads of one process share?', options: ['Stack riêng', 'Code, dữ liệu và file đang mở', 'Thanh ghi', 'Không dùng chung gì'], correctIndex: 1, explanation: 'Luồng chung code/dữ liệu/file của tiến trình; riêng stack và thanh ghi.' },
-  { id: 'q2', question: 'Thuật toán lập lịch cho thời gian chờ trung bình tối ưu là?|||Which scheduler gives optimal average waiting time?', options: ['FCFS', 'SJF (việc ngắn nhất trước)', 'Round Robin', 'Ngẫu nhiên'], correctIndex: 1, explanation: 'SJF tối ưu thời gian chờ trung bình, nhưng phải dự đoán được độ dài burst.' },
-  { id: 'q3', question: 'Round Robin dùng cơ chế gì để công bằng?|||What makes Round Robin fair?', options: ['Ưu tiên cố định', 'Lát thời gian (quantum) luân phiên', 'Chạy tới hết mới đổi', 'Chọn việc dài trước'], correctIndex: 1, explanation: 'RR cho mỗi việc một quantum rồi luân phiên, phù hợp hệ chia sẻ thời gian.' },
+  { id: 'q1', question: 'What do threads of one process share?|||Các luồng trong cùng một tiến trình dùng chung thứ gì?', options: ['Stack riêng', 'Code, dữ liệu và file đang mở', 'Thanh ghi', 'Không dùng chung gì'], correctIndex: 1, explanation: 'Luồng chung code/dữ liệu/file của tiến trình; riêng stack và thanh ghi.' },
+  { id: 'q2', question: 'Which scheduler gives optimal average waiting time?|||Thuật toán lập lịch cho thời gian chờ trung bình tối ưu là?', options: ['FCFS', 'SJF (việc ngắn nhất trước)', 'Round Robin', 'Ngẫu nhiên'], correctIndex: 1, explanation: 'SJF tối ưu thời gian chờ trung bình, nhưng phải dự đoán được độ dài burst.' },
+  { id: 'q3', question: 'What makes Round Robin fair?|||Round Robin dùng cơ chế gì để công bằng?', options: ['Ưu tiên cố định', 'Lát thời gian (quantum) luân phiên', 'Chạy tới hết mới đổi', 'Chọn việc dài trước'], correctIndex: 1, explanation: 'RR cho mỗi việc một quantum rồi luân phiên, phù hợp hệ chia sẻ thời gian.' },
 ]);
 
 const c4 = doc('osg203-4-1-synchronization', '4.1 — Synchronization|||4.1 — Đồng bộ hoá',
@@ -310,9 +310,9 @@ signal(mutex);    // ra</code></pre>
   ]]);
 
 const c4q = quiz('osg203-quiz-4', 'Quiz 4 — Synchronization|||Quiz 4 — Đồng bộ hoá', [
-  { id: 'q1', question: 'Race condition là gì?|||What is a race condition?', options: ['CPU chạy quá nhanh', 'Kết quả sai vì nhiều luồng cùng sửa dữ liệu chung theo thời điểm', 'Một loại deadlock', 'Lỗi phần cứng'], correctIndex: 1, explanation: 'Race condition: kết quả phụ thuộc thứ tự/thời điểm truy cập dữ liệu chung của nhiều luồng.' },
-  { id: 'q2', question: 'Yêu cầu "mỗi lúc chỉ một luồng trong vùng găng" gọi là?|||Only one thread in the critical section at a time is called?', options: ['Bounded waiting', 'Loại trừ tương hỗ (mutual exclusion)', 'Progress', 'Throughput'], correctIndex: 1, explanation: 'Đó là loại trừ tương hỗ (mutual exclusion), điều kiện cốt lõi của vùng găng.' },
-  { id: 'q3', question: 'Semaphore đếm (counting) dùng để?|||A counting semaphore is used to?', options: ['Chỉ khoá một tài nguyên', 'Quản lý N tài nguyên giống nhau', 'Tăng tốc CPU', 'Xoá tiến trình'], correctIndex: 1, explanation: 'Semaphore đếm canh N tài nguyên; semaphore nhị phân mới giống một khoá đơn.' },
+  { id: 'q1', question: 'What is a race condition?|||Race condition là gì?', options: ['CPU chạy quá nhanh', 'Kết quả sai vì nhiều luồng cùng sửa dữ liệu chung theo thời điểm', 'Một loại deadlock', 'Lỗi phần cứng'], correctIndex: 1, explanation: 'Race condition: kết quả phụ thuộc thứ tự/thời điểm truy cập dữ liệu chung của nhiều luồng.' },
+  { id: 'q2', question: 'Only one thread in the critical section at a time is called?|||Yêu cầu "mỗi lúc chỉ một luồng trong vùng găng" gọi là?', options: ['Bounded waiting', 'Loại trừ tương hỗ (mutual exclusion)', 'Progress', 'Throughput'], correctIndex: 1, explanation: 'Đó là loại trừ tương hỗ (mutual exclusion), điều kiện cốt lõi của vùng găng.' },
+  { id: 'q3', question: 'A counting semaphore is used to?|||Semaphore đếm (counting) dùng để?', options: ['Chỉ khoá một tài nguyên', 'Quản lý N tài nguyên giống nhau', 'Tăng tốc CPU', 'Xoá tiến trình'], correctIndex: 1, explanation: 'Semaphore đếm canh N tài nguyên; semaphore nhị phân mới giống một khoá đơn.' },
 ]);
 
 const c5 = doc('osg203-5-1-deadlock', '5.1 — Deadlock|||5.1 — Deadlock (bế tắc)',
@@ -365,9 +365,9 @@ tài nguyên còn lại). Không thì bắt chờ.</code></pre>
   ]]);
 
 const c5q = quiz('osg203-quiz-5', 'Quiz 5 — Deadlock|||Quiz 5 — Deadlock', [
-  { id: 'q1', question: 'Cần bao nhiêu điều kiện Coffman cùng lúc để có deadlock?|||How many Coffman conditions must hold for deadlock?', options: ['1', '2', 'Cả 4', '10'], correctIndex: 2, explanation: 'Cả bốn điều kiện phải đồng thời đúng; phá một điều kiện là đủ để loại bỏ deadlock.' },
-  { id: 'q2', question: 'Thuật toán Banker thuộc chiến lược nào?|||The Banker algorithm belongs to which strategy?', options: ['Phòng ngừa', 'Tránh deadlock (avoidance)', 'Phát hiện', 'Bỏ qua'], correctIndex: 1, explanation: 'Banker là tránh deadlock: chỉ cấp yêu cầu nếu hệ vẫn ở trạng thái an toàn.' },
-  { id: 'q3', question: 'Điều kiện "một vòng các tiến trình mỗi cái chờ cái kế" là?|||A cycle where each process waits on the next is?', options: ['Hold and wait', 'Circular wait (chờ vòng tròn)', 'Mutual exclusion', 'No preemption'], correctIndex: 1, explanation: 'Đó là circular wait; áp thứ tự tài nguyên toàn cục sẽ phá được nó.' },
+  { id: 'q1', question: 'How many Coffman conditions must hold for deadlock?|||Cần bao nhiêu điều kiện Coffman cùng lúc để có deadlock?', options: ['1', '2', 'Cả 4', '10'], correctIndex: 2, explanation: 'Cả bốn điều kiện phải đồng thời đúng; phá một điều kiện là đủ để loại bỏ deadlock.' },
+  { id: 'q2', question: 'The Banker algorithm belongs to which strategy?|||Thuật toán Banker thuộc chiến lược nào?', options: ['Phòng ngừa', 'Tránh deadlock (avoidance)', 'Phát hiện', 'Bỏ qua'], correctIndex: 1, explanation: 'Banker là tránh deadlock: chỉ cấp yêu cầu nếu hệ vẫn ở trạng thái an toàn.' },
+  { id: 'q3', question: 'A cycle where each process waits on the next is?|||Điều kiện "một vòng các tiến trình mỗi cái chờ cái kế" là?', options: ['Hold and wait', 'Circular wait (chờ vòng tròn)', 'Mutual exclusion', 'No preemption'], correctIndex: 1, explanation: 'Đó là circular wait; áp thứ tự tài nguyên toàn cục sẽ phá được nó.' },
 ]);
 
 const c6 = doc('osg203-6-1-memory', '6.1 — Memory management|||6.1 — Quản lý bộ nhớ',
@@ -404,9 +404,9 @@ bảng trang[số trang] -&gt; số khung
   ]]);
 
 const c6q = quiz('osg203-quiz-6', 'Quiz 6 — Memory management|||Quiz 6 — Quản lý bộ nhớ', [
-  { id: 'q1', question: 'Phân trang (paging) loại bỏ được loại phân mảnh nào?|||Paging eliminates which fragmentation?', options: ['Phân mảnh trong', 'Phân mảnh ngoài (external)', 'Cả hai', 'Không loại nào'], correctIndex: 1, explanation: 'Trang/khung cỡ cố định nên loại bỏ phân mảnh ngoài (vẫn còn phân mảnh trong nhỏ).' },
-  { id: 'q2', question: 'Cấu trúc ánh xạ số trang sang số khung là?|||What maps a page number to a frame number?', options: ['TLB', 'Bảng trang (page table)', 'PCB', 'Semaphore'], correctIndex: 1, explanation: 'Bảng trang giữ ánh xạ trang -> khung; TLB chỉ là bộ đệm tăng tốc cho nó.' },
-  { id: 'q3', question: 'TLB dùng để làm gì?|||What is the TLB for?', options: ['Lưu file', 'Đệm các ánh xạ trang-khung gần đây để dịch địa chỉ nhanh', 'Lập lịch CPU', 'Chống deadlock'], correctIndex: 1, explanation: 'TLB đệm bản dịch gần đây nên phần lớn truy cập không phải đọc lại bảng trang.' },
+  { id: 'q1', question: 'Paging eliminates which fragmentation?|||Phân trang (paging) loại bỏ được loại phân mảnh nào?', options: ['Phân mảnh trong', 'Phân mảnh ngoài (external)', 'Cả hai', 'Không loại nào'], correctIndex: 1, explanation: 'Trang/khung cỡ cố định nên loại bỏ phân mảnh ngoài (vẫn còn phân mảnh trong nhỏ).' },
+  { id: 'q2', question: 'What maps a page number to a frame number?|||Cấu trúc ánh xạ số trang sang số khung là?', options: ['TLB', 'Bảng trang (page table)', 'PCB', 'Semaphore'], correctIndex: 1, explanation: 'Bảng trang giữ ánh xạ trang -> khung; TLB chỉ là bộ đệm tăng tốc cho nó.' },
+  { id: 'q3', question: 'What is the TLB for?|||TLB dùng để làm gì?', options: ['Lưu file', 'Đệm các ánh xạ trang-khung gần đây để dịch địa chỉ nhanh', 'Lập lịch CPU', 'Chống deadlock'], correctIndex: 1, explanation: 'TLB đệm bản dịch gần đây nên phần lớn truy cập không phải đọc lại bảng trang.' },
 ]);
 
 const c7 = doc('osg203-7-1-virtual-memory', '7.1 — Virtual memory|||7.1 — Bộ nhớ ảo',
@@ -451,9 +451,9 @@ fault ở 1 2 3 4 1 2 5 = tổng 7 fault</code></pre>
   ]]);
 
 const c7q = quiz('osg203-quiz-7', 'Quiz 7 — Virtual memory|||Quiz 7 — Bộ nhớ ảo', [
-  { id: 'q1', question: 'Page fault xảy ra khi nào?|||When does a page fault occur?', options: ['Khi CPU quá tải', 'Khi truy cập một trang chưa có trong bộ nhớ', 'Khi đĩa đầy', 'Khi có deadlock'], correctIndex: 1, explanation: 'Page fault: trang cần dùng chưa ở RAM; HĐH nạp nó từ đĩa rồi chạy lại lệnh.' },
-  { id: 'q2', question: 'Thuật toán thay trang nào là chuẩn tốt nhất (cần biết tương lai)?|||Which replacement algorithm is the best-possible benchmark?', options: ['FIFO', 'LRU', 'Optimal (OPT)', 'Ngẫu nhiên'], correctIndex: 2, explanation: 'OPT đuổi trang dùng xa nhất trong tương lai — tối ưu nhưng không cài đặt thật được.' },
-  { id: 'q3', question: 'Thrashing là hiện tượng gì?|||What is thrashing?', options: ['CPU chạy quá nhanh', 'Hệ dành hầu hết thời gian tráo trang thay vì tính toán', 'Đĩa hỏng', 'Nhiều luồng cùng ghi'], correctIndex: 1, explanation: 'Quá ít khung cho quá nhiều tiến trình -> page fault liên tục, hệ bận tráo trang, gần như không tính toán.' },
+  { id: 'q1', question: 'When does a page fault occur?|||Page fault xảy ra khi nào?', options: ['Khi CPU quá tải', 'Khi truy cập một trang chưa có trong bộ nhớ', 'Khi đĩa đầy', 'Khi có deadlock'], correctIndex: 1, explanation: 'Page fault: trang cần dùng chưa ở RAM; HĐH nạp nó từ đĩa rồi chạy lại lệnh.' },
+  { id: 'q2', question: 'Which replacement algorithm is the best-possible benchmark?|||Thuật toán thay trang nào là chuẩn tốt nhất (cần biết tương lai)?', options: ['FIFO', 'LRU', 'Optimal (OPT)', 'Ngẫu nhiên'], correctIndex: 2, explanation: 'OPT đuổi trang dùng xa nhất trong tương lai — tối ưu nhưng không cài đặt thật được.' },
+  { id: 'q3', question: 'What is thrashing?|||Thrashing là hiện tượng gì?', options: ['CPU chạy quá nhanh', 'Hệ dành hầu hết thời gian tráo trang thay vì tính toán', 'Đĩa hỏng', 'Nhiều luồng cùng ghi'], correctIndex: 1, explanation: 'Quá ít khung cho quá nhiều tiến trình -> page fault liên tục, hệ bận tráo trang, gần như không tính toán.' },
 ]);
 
 const c8 = doc('osg203-8-1-filesystem-io', '8.1 — File systems & I/O|||8.1 — Hệ thống file & I/O',
@@ -506,9 +506,9 @@ SSTF chọn cái gần nhất mỗi bước (đi ít hơn)</code></pre>
   ]]);
 
 const c8q = quiz('osg203-quiz-8', 'Quiz 8 — File systems & I/O|||Quiz 8 — Hệ thống file & I/O', [
-  { id: 'q1', question: 'Trong UNIX, siêu dữ liệu và danh sách khối của một file nằm ở?|||In UNIX, a file metadata and block list live in?', options: ['Bảng trang', 'Inode', 'PCB', 'TLB'], correctIndex: 1, explanation: 'Inode giữ thuộc tính và chỉ mục các khối dữ liệu của file (cấp phát chỉ mục).' },
-  { id: 'q2', question: 'Cách cấp phát nào cho truy cập ngẫu nhiên tốt mà vẫn dễ lớn thêm?|||Which allocation gives good random access and easy growth?', options: ['Liên tục (contiguous)', 'Liên kết (linked)', 'Chỉ mục (indexed)', 'Không cách nào'], correctIndex: 2, explanation: 'Cấp phát chỉ mục (inode) cho truy cập ngẫu nhiên nhanh và file lớn thêm dễ dàng.' },
-  { id: 'q3', question: 'Thuật toán lập lịch đĩa nào quét một chiều rồi đảo chiều?|||Which disk scheduler sweeps one way then reverses?', options: ['FCFS', 'SSTF', 'SCAN (thang máy)', 'Round Robin'], correctIndex: 2, explanation: 'SCAN (elevator) quét theo một chiều phục vụ yêu cầu rồi đảo chiều, mượt và công bằng.' },
+  { id: 'q1', question: 'In UNIX, a file metadata and block list live in?|||Trong UNIX, siêu dữ liệu và danh sách khối của một file nằm ở?', options: ['Bảng trang', 'Inode', 'PCB', 'TLB'], correctIndex: 1, explanation: 'Inode giữ thuộc tính và chỉ mục các khối dữ liệu của file (cấp phát chỉ mục).' },
+  { id: 'q2', question: 'Which allocation gives good random access and easy growth?|||Cách cấp phát nào cho truy cập ngẫu nhiên tốt mà vẫn dễ lớn thêm?', options: ['Liên tục (contiguous)', 'Liên kết (linked)', 'Chỉ mục (indexed)', 'Không cách nào'], correctIndex: 2, explanation: 'Cấp phát chỉ mục (inode) cho truy cập ngẫu nhiên nhanh và file lớn thêm dễ dàng.' },
+  { id: 'q3', question: 'Which disk scheduler sweeps one way then reverses?|||Thuật toán lập lịch đĩa nào quét một chiều rồi đảo chiều?', options: ['FCFS', 'SSTF', 'SCAN (thang máy)', 'Round Robin'], correctIndex: 2, explanation: 'SCAN (elevator) quét theo một chiều phục vụ yêu cầu rồi đảo chiều, mượt và công bằng.' },
 ]);
 
 export default {
@@ -529,15 +529,15 @@ export default {
     requirements: 'Kiến thức lập trình cơ bản (C/Java) và cấu trúc máy tính là lợi thế. Không yêu cầu phần cứng chuyên sâu; xem điều kiện tiên quyết trên FLM.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách chuẩn, tài liệu miễn phí, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'HĐH là gì, vai trò, lộ trình học.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan HĐH & kernel|||Chapter 1 — OS overview & kernel', description: 'Kernel, system call, user/kernel mode, cấu trúc HĐH.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Tiến trình|||Chapter 2 — Processes', description: 'PCB, trạng thái, context switch, IPC.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Luồng & lập lịch CPU|||Chapter 3 — Threads & scheduling', description: 'Thread, FCFS/SJF/RR/priority, tiêu chí.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Đồng bộ hoá|||Chapter 4 — Synchronization', description: 'Race condition, vùng găng, mutex/semaphore, monitor.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Deadlock|||Chapter 5 — Deadlock', description: '4 điều kiện, phòng ngừa, tránh (banker), phát hiện.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Quản lý bộ nhớ|||Chapter 6 — Memory management', description: 'Paging, segmentation, dịch địa chỉ, TLB.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Bộ nhớ ảo|||Chapter 7 — Virtual memory', description: 'Demand paging, thay trang FIFO/LRU/optimal, thrashing.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Hệ thống file & I/O|||Chapter 8 — File systems & I/O', description: 'File, thư mục, cấp phát khối, lập lịch đĩa.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách chuẩn, tài liệu miễn phí, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'HĐH là gì, vai trò, lộ trình học.', lessons: [intro] },
+    { title: 'Chapter 1 — OS overview & kernel|||Chương 1 — Tổng quan HĐH & kernel', description: 'Kernel, system call, user/kernel mode, cấu trúc HĐH.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Processes|||Chương 2 — Tiến trình', description: 'PCB, trạng thái, context switch, IPC.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Threads & scheduling|||Chương 3 — Luồng & lập lịch CPU', description: 'Thread, FCFS/SJF/RR/priority, tiêu chí.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Synchronization|||Chương 4 — Đồng bộ hoá', description: 'Race condition, vùng găng, mutex/semaphore, monitor.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Deadlock|||Chương 5 — Deadlock', description: '4 điều kiện, phòng ngừa, tránh (banker), phát hiện.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Memory management|||Chương 6 — Quản lý bộ nhớ', description: 'Paging, segmentation, dịch địa chỉ, TLB.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Virtual memory|||Chương 7 — Bộ nhớ ảo', description: 'Demand paging, thay trang FIFO/LRU/optimal, thrashing.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — File systems & I/O|||Chương 8 — Hệ thống file & I/O', description: 'File, thư mục, cấp phát khối, lập lịch đĩa.', lessons: [c8, c8q] },
   ],
 };

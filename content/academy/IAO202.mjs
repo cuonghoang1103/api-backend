@@ -346,11 +346,11 @@ export default {
     requirements: 'Nên biết mạng cơ bản và dùng máy tính thành thạo. Cần VirtualBox/VMware để dựng lab máy ảo an toàn.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'CIA triad, vai SOC analyst, 8 CLO, lộ trình.', lessons: [intro] },
-    { title: 'Chương 1 — Nền tảng an ninh|||Chapter 1 — Security fundamentals', description: 'Threat/vuln/risk, malware, phishing, defense in depth.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Windows & Linux|||Chapter 2 — Windows & Linux', description: 'Process, quyền, log cho phân tích.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Giao thức & tấn công mạng|||Chapter 3 — Network protocols & attacks', description: 'TCP/IP, DoS/MITM/spoofing, đọc log.', lessons: [c3, c3e, c3q] },
-    { title: 'Chương 4 — Giám sát & phòng thủ|||Chapter 4 — Monitoring & defense', description: 'Firewall, IDS/IPS, SIEM, AAA, ứng phó.', lessons: [c4, c4q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'CIA triad, vai SOC analyst, 8 CLO, lộ trình.', lessons: [intro] },
+    { title: 'Chapter 1 — Security fundamentals|||Chương 1 — Nền tảng an ninh', description: 'Threat/vuln/risk, malware, phishing, defense in depth.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Windows & Linux|||Chương 2 — Windows & Linux', description: 'Process, quyền, log cho phân tích.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Network protocols & attacks|||Chương 3 — Giao thức & tấn công mạng', description: 'TCP/IP, DoS/MITM/spoofing, đọc log.', lessons: [c3, c3e, c3q] },
+    { title: 'Chapter 4 — Monitoring & defense|||Chương 4 — Giám sát & phòng thủ', description: 'Firewall, IDS/IPS, SIEM, AAA, ứng phó.', lessons: [c4, c4q] },
   ],
 };

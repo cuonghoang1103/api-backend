@@ -146,8 +146,8 @@ const c1 = doc('nwc303-1-1-layers', '1.1 — Networks & layered models|||1.1 —
 
 const c1q = quiz('nwc303-quiz-1', 'Quiz 1 — Layered models|||Quiz 1 — Mô hình phân tầng', [
   { id: 'q1', question: 'Mô hình OSI có mấy tầng?', options: ['4', '5', '7', '10'], correctIndex: 2, explanation: 'OSI có 7 tầng: Vật lý, Liên kết, Mạng, Giao vận, Phiên, Trình diễn, Ứng dụng.' },
-  { id: 'q2', question: 'Ở tầng giao vận, đơn vị dữ liệu (PDU) gọi là gì?|||At the transport layer, the data unit (PDU) is called?', options: ['Frame', 'Segment', 'Datagram (gói IP)|||Datagram (IP packet)', 'Bit'], correctIndex: 1, explanation: 'Giao vận = Segment; Mạng = Datagram/packet; Liên kết = Frame.' },
-  { id: 'q3', question: 'Đóng gói (encapsulation) là gì?|||What is encapsulation?', options: ['Mã hoá dữ liệu|||Encrypting the data', 'Mỗi tầng thêm header khi dữ liệu đi xuống ngăn xếp|||Each layer adds a header as data goes down the stack', 'Nén gói tin|||Compressing the packet', 'Chia mạng thành subnet|||Splitting the network into subnets'], correctIndex: 1, explanation: 'Đi xuống thì mỗi tầng bọc thêm header; đi lên thì bóc ra.' },
+  { id: 'q2', question: 'At the transport layer, the data unit (PDU) is called?|||Ở tầng giao vận, đơn vị dữ liệu (PDU) gọi là gì?', options: ['Frame', 'Segment', 'Datagram (IP packet)|||Datagram (gói IP)', 'Bit'], correctIndex: 1, explanation: 'Giao vận = Segment; Mạng = Datagram/packet; Liên kết = Frame.' },
+  { id: 'q3', question: 'What is encapsulation?|||Đóng gói (encapsulation) là gì?', options: ['Encrypting the data|||Mã hoá dữ liệu', 'Each layer adds a header as data goes down the stack|||Mỗi tầng thêm header khi dữ liệu đi xuống ngăn xếp', 'Compressing the packet|||Nén gói tin', 'Splitting the network into subnets|||Chia mạng thành subnet'], correctIndex: 1, explanation: 'Đi xuống thì mỗi tầng bọc thêm header; đi lên thì bóc ra.' },
 ]);
 
 const c2 = doc('nwc303-2-1-application', '2.1 — The application layer|||2.1 — Tầng ứng dụng',
@@ -204,9 +204,9 @@ Content-Type: text/html
   ]]);
 
 const c2q = quiz('nwc303-quiz-2', 'Quiz 2 — Application layer|||Quiz 2 — Tầng ứng dụng', [
-  { id: 'q1', question: 'Giao thức nào dịch tên miền thành địa chỉ IP?|||Which protocol translates a domain name into an IP address?', options: ['HTTP', 'DNS', 'SMTP', 'FTP'], correctIndex: 1, explanation: 'DNS ánh xạ tên (example.com) sang IP; thường dùng UDP cổng 53.' },
-  { id: 'q2', question: 'HTTP dùng cổng TCP nào cho HTTPS?|||Which TCP port does HTTP use for HTTPS?', options: ['21', '25', '53', '443'], correctIndex: 3, explanation: 'HTTP dùng 80; HTTPS dùng 443. FTP 21, SMTP 25, DNS 53.' },
-  { id: 'q3', question: '"Không trạng thái" (stateless) của HTTP nghĩa là?|||HTTP being "stateless" means?', options: ['Không cần mạng|||No network needed', 'Mỗi yêu cầu độc lập, server không tự nhớ yêu cầu trước|||Each request stands alone; the server keeps no memory of prior ones', 'Không dùng TCP|||It does not use TCP', 'Luôn mã hoá|||It is always encrypted'], correctIndex: 1, explanation: 'Mỗi request HTTP độc lập; trạng thái phải nhờ cookie/session.' },
+  { id: 'q1', question: 'Which protocol translates a domain name into an IP address?|||Giao thức nào dịch tên miền thành địa chỉ IP?', options: ['HTTP', 'DNS', 'SMTP', 'FTP'], correctIndex: 1, explanation: 'DNS ánh xạ tên (example.com) sang IP; thường dùng UDP cổng 53.' },
+  { id: 'q2', question: 'Which TCP port does HTTP use for HTTPS?|||HTTP dùng cổng TCP nào cho HTTPS?', options: ['21', '25', '53', '443'], correctIndex: 3, explanation: 'HTTP dùng 80; HTTPS dùng 443. FTP 21, SMTP 25, DNS 53.' },
+  { id: 'q3', question: 'HTTP being "stateless" means?|||"Không trạng thái" (stateless) của HTTP nghĩa là?', options: ['No network needed|||Không cần mạng', 'Each request stands alone; the server keeps no memory of prior ones|||Mỗi yêu cầu độc lập, server không tự nhớ yêu cầu trước', 'It does not use TCP|||Không dùng TCP', 'It is always encrypted|||Luôn mã hoá'], correctIndex: 1, explanation: 'Mỗi request HTTP độc lập; trạng thái phải nhờ cookie/session.' },
 ]);
 
 const c3 = doc('nwc303-3-1-transport', '3.1 — The transport layer|||3.1 — Tầng giao vận',
@@ -259,9 +259,9 @@ const c3 = doc('nwc303-3-1-transport', '3.1 — The transport layer|||3.1 — T�
   ]]);
 
 const c3q = quiz('nwc303-quiz-3', 'Quiz 3 — Transport layer|||Quiz 3 — Tầng giao vận', [
-  { id: 'q1', question: 'Giao thức nào tin cậy, hướng kết nối, dùng bắt tay 3 bước?|||Which protocol is reliable, connection-oriented and uses a 3-way handshake?', options: ['UDP', 'TCP', 'IP', 'ARP'], correctIndex: 1, explanation: 'TCP tin cậy, có ACK/truyền lại và bắt tay SYN, SYN-ACK, ACK.' },
-  { id: 'q2', question: 'Bắt tay 3 bước của TCP theo thứ tự nào?|||What is the order of the TCP 3-way handshake?', options: ['ACK, SYN, SYN-ACK', 'SYN, SYN-ACK, ACK', 'SYN, ACK, FIN', 'FIN, ACK, SYN'], correctIndex: 1, explanation: 'Client gửi SYN, server trả SYN-ACK, client gửi ACK.' },
-  { id: 'q3', question: 'Kiểm soát tắc nghẽn (congestion control) nhằm bảo vệ ai?|||What does congestion control protect?', options: ['Bên nhận|||The receiver', 'Mạng (không làm ngập đường truyền)|||The network (avoid flooding the links)', 'Ổ cứng|||The disk', 'Địa chỉ IP|||The IP address'], correctIndex: 1, explanation: 'Kiểm soát luồng bảo vệ bên nhận; kiểm soát tắc nghẽn bảo vệ mạng.' },
+  { id: 'q1', question: 'Which protocol is reliable, connection-oriented and uses a 3-way handshake?|||Giao thức nào tin cậy, hướng kết nối, dùng bắt tay 3 bước?', options: ['UDP', 'TCP', 'IP', 'ARP'], correctIndex: 1, explanation: 'TCP tin cậy, có ACK/truyền lại và bắt tay SYN, SYN-ACK, ACK.' },
+  { id: 'q2', question: 'What is the order of the TCP 3-way handshake?|||Bắt tay 3 bước của TCP theo thứ tự nào?', options: ['ACK, SYN, SYN-ACK', 'SYN, SYN-ACK, ACK', 'SYN, ACK, FIN', 'FIN, ACK, SYN'], correctIndex: 1, explanation: 'Client gửi SYN, server trả SYN-ACK, client gửi ACK.' },
+  { id: 'q3', question: 'What does congestion control protect?|||Kiểm soát tắc nghẽn (congestion control) nhằm bảo vệ ai?', options: ['The receiver|||Bên nhận', 'The network (avoid flooding the links)|||Mạng (không làm ngập đường truyền)', 'The disk|||Ổ cứng', 'The IP address|||Địa chỉ IP'], correctIndex: 1, explanation: 'Kiểm soát luồng bảo vệ bên nhận; kiểm soát tắc nghẽn bảo vệ mạng.' },
 ]);
 
 const c4 = doc('nwc303-4-1-network-ip', '4.1 — The network layer & IP|||4.1 — Tầng mạng & IP',
@@ -306,9 +306,9 @@ Bcast: 192.168.1.255     (quảng bá)
   ]]);
 
 const c4q = quiz('nwc303-quiz-4', 'Quiz 4 — Network layer & IP|||Quiz 4 — Tầng mạng & IP', [
-  { id: 'q1', question: 'Địa chỉ IPv4 dài bao nhiêu bit?|||How many bits is an IPv4 address?', options: ['16', '32', '64', '128'], correctIndex: 1, explanation: 'IPv4 dài 32 bit; IPv6 dài 128 bit.' },
-  { id: 'q2', question: 'Ký hiệu CIDR /24 tương đương subnet mask nào?|||CIDR /24 equals which subnet mask?', options: ['255.0.0.0', '255.255.0.0', '255.255.255.0', '255.255.255.255'], correctIndex: 2, explanation: '/24 = 24 bit mạng = 255.255.255.0, còn 254 host dùng được.' },
-  { id: 'q3', question: 'NAT dùng để làm gì?|||What is NAT used for?', options: ['Mã hoá gói tin|||Encrypt packets', 'Dịch địa chỉ riêng sang một IP công cộng|||Translate private addresses to one public IP', 'Định tuyến giữa các AS|||Route between autonomous systems', 'Dịch tên miền|||Resolve domain names'], correctIndex: 1, explanation: 'NAT viết lại IP riêng thành IP công cộng, tiết kiệm địa chỉ IPv4.' },
+  { id: 'q1', question: 'How many bits is an IPv4 address?|||Địa chỉ IPv4 dài bao nhiêu bit?', options: ['16', '32', '64', '128'], correctIndex: 1, explanation: 'IPv4 dài 32 bit; IPv6 dài 128 bit.' },
+  { id: 'q2', question: 'CIDR /24 equals which subnet mask?|||Ký hiệu CIDR /24 tương đương subnet mask nào?', options: ['255.0.0.0', '255.255.0.0', '255.255.255.0', '255.255.255.255'], correctIndex: 2, explanation: '/24 = 24 bit mạng = 255.255.255.0, còn 254 host dùng được.' },
+  { id: 'q3', question: 'What is NAT used for?|||NAT dùng để làm gì?', options: ['Encrypt packets|||Mã hoá gói tin', 'Translate private addresses to one public IP|||Dịch địa chỉ riêng sang một IP công cộng', 'Route between autonomous systems|||Định tuyến giữa các AS', 'Resolve domain names|||Dịch tên miền'], correctIndex: 1, explanation: 'NAT viết lại IP riêng thành IP công cộng, tiết kiệm địa chỉ IPv4.' },
 ]);
 
 const c5 = doc('nwc303-5-1-routing', '5.1 — Routing|||5.1 — Định tuyến',
@@ -347,9 +347,9 @@ BGP         -> GIỮA các tổ chức / ISP (liên miền)
   ]]);
 
 const c5q = quiz('nwc303-quiz-5', 'Quiz 5 — Routing|||Quiz 5 — Định tuyến', [
-  { id: 'q1', question: 'Giao thức nào định tuyến GIỮA các hệ tự trị (xương sống Internet)?|||Which protocol routes BETWEEN autonomous systems (the Internet backbone)?', options: ['RIP', 'OSPF', 'BGP', 'ARP'], correctIndex: 2, explanation: 'BGP là giao thức liên miền; RIP/OSPF là nội miền.' },
-  { id: 'q2', question: 'OSPF thuộc họ thuật toán nào?|||OSPF belongs to which algorithm family?', options: ['Distance-vector', 'Link-state', 'Bắt tay 3 bước|||3-way handshake', 'Chuyển mạch gói|||Packet switching'], correctIndex: 1, explanation: 'OSPF là link-state (Dijkstra); RIP là distance-vector.' },
-  { id: 'q3', question: 'Bảng chuyển tiếp (forwarding table) của router ánh xạ gì?|||A router forwarding table maps what?', options: ['Tên miền → IP|||Domain name → IP', 'Mạng đích → chặng kế tiếp|||Destination network → next hop', 'IP → MAC', 'Cổng → tiến trình|||Port → process'], correctIndex: 1, explanation: 'Bảng chuyển tiếp: mạng đích ánh xạ tới chặng kế tiếp (next hop).' },
+  { id: 'q1', question: 'Which protocol routes BETWEEN autonomous systems (the Internet backbone)?|||Giao thức nào định tuyến GIỮA các hệ tự trị (xương sống Internet)?', options: ['RIP', 'OSPF', 'BGP', 'ARP'], correctIndex: 2, explanation: 'BGP là giao thức liên miền; RIP/OSPF là nội miền.' },
+  { id: 'q2', question: 'OSPF belongs to which algorithm family?|||OSPF thuộc họ thuật toán nào?', options: ['Distance-vector', 'Link-state', '3-way handshake|||Bắt tay 3 bước', 'Packet switching|||Chuyển mạch gói'], correctIndex: 1, explanation: 'OSPF là link-state (Dijkstra); RIP là distance-vector.' },
+  { id: 'q3', question: 'A router forwarding table maps what?|||Bảng chuyển tiếp (forwarding table) của router ánh xạ gì?', options: ['Domain name → IP|||Tên miền → IP', 'Destination network → next hop|||Mạng đích → chặng kế tiếp', 'IP → MAC', 'Port → process|||Cổng → tiến trình'], correctIndex: 1, explanation: 'Bảng chuyển tiếp: mạng đích ánh xạ tới chặng kế tiếp (next hop).' },
 ]);
 
 const c6 = doc('nwc303-6-1-link-lan', '6.1 — Link layer & LAN|||6.1 — Tầng liên kết & LAN',
@@ -396,9 +396,9 @@ const c6 = doc('nwc303-6-1-link-lan', '6.1 — Link layer & LAN|||6.1 — Tầng
   ]]);
 
 const c6q = quiz('nwc303-quiz-6', 'Quiz 6 — Link layer & LAN|||Quiz 6 — Tầng liên kết & LAN', [
-  { id: 'q1', question: 'Giao thức ARP làm gì?|||What does ARP do?', options: ['Dịch tên miền sang IP|||Resolve a domain name to an IP', 'Ánh xạ địa chỉ IP sang địa chỉ MAC|||Map an IP address to a MAC address', 'Định tuyến giữa các mạng|||Route between networks', 'Mã hoá frame|||Encrypt frames'], correctIndex: 1, explanation: 'ARP tìm MAC từ IP trong cùng một LAN.' },
-  { id: 'q2', question: 'Địa chỉ MAC dài bao nhiêu bit?|||How many bits is a MAC address?', options: ['32', '48', '64', '128'], correctIndex: 1, explanation: 'MAC là địa chỉ phần cứng 48 bit, gắn cứng trên card mạng.' },
-  { id: 'q3', question: 'Khác biệt chính giữa switch và hub?|||Main difference between a switch and a hub?', options: ['Switch chỉ chuyển frame tới đúng cổng nhờ học bảng MAC|||A switch forwards a frame only to the right port using a learned MAC table', 'Switch chậm hơn hub|||A switch is slower than a hub', 'Hub định tuyến theo IP|||A hub routes by IP', 'Không có khác biệt|||There is no difference'], correctIndex: 0, explanation: 'Switch học MAC và chuyển đúng cổng; hub lặp mọi bit ra mọi cổng.' },
+  { id: 'q1', question: 'What does ARP do?|||Giao thức ARP làm gì?', options: ['Resolve a domain name to an IP|||Dịch tên miền sang IP', 'Map an IP address to a MAC address|||Ánh xạ địa chỉ IP sang địa chỉ MAC', 'Route between networks|||Định tuyến giữa các mạng', 'Encrypt frames|||Mã hoá frame'], correctIndex: 1, explanation: 'ARP tìm MAC từ IP trong cùng một LAN.' },
+  { id: 'q2', question: 'How many bits is a MAC address?|||Địa chỉ MAC dài bao nhiêu bit?', options: ['32', '48', '64', '128'], correctIndex: 1, explanation: 'MAC là địa chỉ phần cứng 48 bit, gắn cứng trên card mạng.' },
+  { id: 'q3', question: 'Main difference between a switch and a hub?|||Khác biệt chính giữa switch và hub?', options: ['A switch forwards a frame only to the right port using a learned MAC table|||Switch chỉ chuyển frame tới đúng cổng nhờ học bảng MAC', 'A switch is slower than a hub|||Switch chậm hơn hub', 'A hub routes by IP|||Hub định tuyến theo IP', 'There is no difference|||Không có khác biệt'], correctIndex: 0, explanation: 'Switch học MAC và chuyển đúng cổng; hub lặp mọi bit ra mọi cổng.' },
 ]);
 
 const c7 = doc('nwc303-7-1-devices-infra', '7.1 — Devices & network infrastructure|||7.1 — Thiết bị & hạ tầng mạng',
@@ -451,9 +451,9 @@ Router (L3) - chuyển gói theo IP, nối các mạng
   ]]);
 
 const c7q = quiz('nwc303-quiz-7', 'Quiz 7 — Devices & infrastructure|||Quiz 7 — Thiết bị & hạ tầng', [
-  { id: 'q1', question: 'Thiết bị nào hoạt động ở tầng 3 (mạng) và nối các mạng khác nhau?|||Which device works at layer 3 (network) and joins different networks?', options: ['Hub', 'Switch', 'Router', 'Cáp quang|||Fibre cable'], correctIndex: 2, explanation: 'Router (L3) chuyển gói theo IP giữa các mạng; switch (L2) trong LAN.' },
-  { id: 'q2', question: 'Môi trường truyền nào có băng thông lớn và đi xa nhất?|||Which medium offers the highest bandwidth over long distances?', options: ['Cáp xoắn đôi|||Twisted pair', 'Cáp quang|||Fibre optic', 'WiFi', 'Cáp đồng trục|||Coaxial'], correctIndex: 1, explanation: 'Cáp quang truyền ánh sáng, băng thông lớn và cự ly dài nhất.' },
-  { id: 'q3', question: 'Topology phổ biến nhất trong LAN hiện đại là?|||The most common topology in modern LANs is?', options: ['Bus', 'Vòng (ring)|||Ring', 'Sao (star) quanh switch|||Star around a switch', 'Lưới đầy đủ|||Full mesh'], correctIndex: 2, explanation: 'LAN hiện đại dùng topology sao: mọi host nối về switch trung tâm.' },
+  { id: 'q1', question: 'Which device works at layer 3 (network) and joins different networks?|||Thiết bị nào hoạt động ở tầng 3 (mạng) và nối các mạng khác nhau?', options: ['Hub', 'Switch', 'Router', 'Fibre cable|||Cáp quang'], correctIndex: 2, explanation: 'Router (L3) chuyển gói theo IP giữa các mạng; switch (L2) trong LAN.' },
+  { id: 'q2', question: 'Which medium offers the highest bandwidth over long distances?|||Môi trường truyền nào có băng thông lớn và đi xa nhất?', options: ['Twisted pair|||Cáp xoắn đôi', 'Fibre optic|||Cáp quang', 'WiFi', 'Coaxial|||Cáp đồng trục'], correctIndex: 1, explanation: 'Cáp quang truyền ánh sáng, băng thông lớn và cự ly dài nhất.' },
+  { id: 'q3', question: 'The most common topology in modern LANs is?|||Topology phổ biến nhất trong LAN hiện đại là?', options: ['Bus', 'Ring|||Vòng (ring)', 'Star around a switch|||Sao (star) quanh switch', 'Full mesh|||Lưới đầy đủ'], correctIndex: 2, explanation: 'LAN hiện đại dùng topology sao: mọi host nối về switch trung tâm.' },
 ]);
 
 const c8 = doc('nwc303-8-1-security', '8.1 — Basic network security|||8.1 — An ninh mạng cơ bản',
@@ -510,9 +510,9 @@ Trao khoá    -> khoá phiên dùng chung
   ]]);
 
 const c8q = quiz('nwc303-quiz-8', 'Quiz 8 — Network security|||Quiz 8 — An ninh mạng', [
-  { id: 'q1', question: 'Bộ ba CIA trong an ninh gồm?|||The CIA triad in security is?', options: ['Cache, Index, Access', 'Bí mật, Toàn vẹn, Sẵn sàng|||Confidentiality, Integrity, Availability', 'Client, IP, Address', 'Control, Input, Audit'], correctIndex: 1, explanation: 'CIA = Confidentiality, Integrity, Availability (Bí mật, Toàn vẹn, Sẵn sàng).' },
-  { id: 'q2', question: 'VPN cung cấp điều gì?|||What does a VPN provide?', options: ['Một đường hầm mã hoá qua Internet công cộng|||An encrypted tunnel across the public Internet', 'Định tuyến nhanh hơn|||Faster routing', 'Nhiều địa chỉ IP hơn|||More IP addresses', 'Dịch tên miền|||Domain name resolution'], correctIndex: 0, explanation: 'VPN tạo đường hầm mã hoá để truy cập mạng nội bộ an toàn từ xa.' },
-  { id: 'q3', question: 'TLS biến HTTP thành gì và cung cấp gì?|||TLS turns HTTP into what, and provides what?', options: ['FTP; nén dữ liệu|||FTP; data compression', 'HTTPS; mã hoá, toàn vẹn và xác thực|||HTTPS; encryption, integrity and authentication', 'DNS; phân giải tên|||DNS; name resolution', 'UDP; tốc độ|||UDP; speed'], correctIndex: 1, explanation: 'TLS cho bí mật, toàn vẹn, xác thực (chứng chỉ) — HTTP trở thành HTTPS.' },
+  { id: 'q1', question: 'The CIA triad in security is?|||Bộ ba CIA trong an ninh gồm?', options: ['Cache, Index, Access', 'Confidentiality, Integrity, Availability|||Bí mật, Toàn vẹn, Sẵn sàng', 'Client, IP, Address', 'Control, Input, Audit'], correctIndex: 1, explanation: 'CIA = Confidentiality, Integrity, Availability (Bí mật, Toàn vẹn, Sẵn sàng).' },
+  { id: 'q2', question: 'What does a VPN provide?|||VPN cung cấp điều gì?', options: ['An encrypted tunnel across the public Internet|||Một đường hầm mã hoá qua Internet công cộng', 'Faster routing|||Định tuyến nhanh hơn', 'More IP addresses|||Nhiều địa chỉ IP hơn', 'Domain name resolution|||Dịch tên miền'], correctIndex: 0, explanation: 'VPN tạo đường hầm mã hoá để truy cập mạng nội bộ an toàn từ xa.' },
+  { id: 'q3', question: 'TLS turns HTTP into what, and provides what?|||TLS biến HTTP thành gì và cung cấp gì?', options: ['FTP; data compression|||FTP; nén dữ liệu', 'HTTPS; encryption, integrity and authentication|||HTTPS; mã hoá, toàn vẹn và xác thực', 'DNS; name resolution|||DNS; phân giải tên', 'UDP; speed|||UDP; tốc độ'], correctIndex: 1, explanation: 'TLS cho bí mật, toàn vẹn, xác thực (chứng chỉ) — HTTP trở thành HTTPS.' },
 ]);
 
 export default {
@@ -533,15 +533,15 @@ export default {
     requirements: 'Kiến thức tin học cơ bản; biết dùng máy tính và Internet. Nên cài Wireshark và Cisco Packet Tracer để thực hành. Xem điều kiện tiên quyết trong khung ngành An toàn thông tin trên FLM.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách chuẩn, CCNA, RFC, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Mạng máy tính, vì sao phân tầng, lộ trình.', lessons: [intro] },
-    { title: 'Chương 1 — Mô hình phân tầng|||Chapter 1 — Layered models', description: 'Internet, OSI vs TCP/IP, đóng gói.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Tầng ứng dụng|||Chapter 2 — Application layer', description: 'HTTP, DNS, SMTP, client-server/P2P.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Tầng giao vận|||Chapter 3 — Transport layer', description: 'TCP/UDP, cổng, bắt tay 3 bước, kiểm soát luồng/tắc nghẽn.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Tầng mạng & IP|||Chapter 4 — Network layer & IP', description: 'IPv4/IPv6, subnet/CIDR, NAT.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Định tuyến|||Chapter 5 — Routing', description: 'Distance-vector/link-state, RIP/OSPF/BGP.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Tầng liên kết & LAN|||Chapter 6 — Link layer & LAN', description: 'Ethernet, MAC, switch, ARP, VLAN.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Thiết bị & hạ tầng|||Chapter 7 — Devices & infrastructure', description: 'Hub/switch/router, topology, cáp/WiFi, thiết kế.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — An ninh mạng cơ bản|||Chapter 8 — Basic network security', description: 'CIA, firewall, VPN, tấn công, TLS/HTTPS.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách chuẩn, CCNA, RFC, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Mạng máy tính, vì sao phân tầng, lộ trình.', lessons: [intro] },
+    { title: 'Chapter 1 — Layered models|||Chương 1 — Mô hình phân tầng', description: 'Internet, OSI vs TCP/IP, đóng gói.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Application layer|||Chương 2 — Tầng ứng dụng', description: 'HTTP, DNS, SMTP, client-server/P2P.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Transport layer|||Chương 3 — Tầng giao vận', description: 'TCP/UDP, cổng, bắt tay 3 bước, kiểm soát luồng/tắc nghẽn.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Network layer & IP|||Chương 4 — Tầng mạng & IP', description: 'IPv4/IPv6, subnet/CIDR, NAT.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Routing|||Chương 5 — Định tuyến', description: 'Distance-vector/link-state, RIP/OSPF/BGP.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Link layer & LAN|||Chương 6 — Tầng liên kết & LAN', description: 'Ethernet, MAC, switch, ARP, VLAN.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Devices & infrastructure|||Chương 7 — Thiết bị & hạ tầng', description: 'Hub/switch/router, topology, cáp/WiFi, thiết kế.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Basic network security|||Chương 8 — An ninh mạng cơ bản', description: 'CIA, firewall, VPN, tấn công, TLS/HTTPS.', lessons: [c8, c8q] },
   ],
 };

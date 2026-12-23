@@ -14,7 +14,7 @@ import B7 from './s07/b7-lab.mjs';
 
 const QUIZ7 = [
   Q('dm5-7-q1',
-    'Why is deferring Authentication &amp; RBAC (WF0) until Iteration 3 while building 10 CRUD screens in Iteration 1 a severe security &amp; planning trap?|||Vì sao việc đẩy Xác thực &amp; Phân quyền RBAC (WF0) sang Iteration 3 trong khi code trước 10 màn CRUD ở Iteration 1 là một cái bẫy bảo mật và lập kế hoạch nghiêm trọng?',
+    'Why is deferring Authentication & RBAC (WF0) until Iteration 3 while building 10 CRUD screens in Iteration 1 a severe security & planning trap?|||Vì sao việc đẩy Xác thực & Phân quyền RBAC (WF0) sang Iteration 3 trong khi code trước 10 màn CRUD ở Iteration 1 là một cái bẫy bảo mật và lập kế hoạch nghiêm trọng?',
     [
       'Spring Boot refuses to start JPA repositories or Flyway migrations until a JWT authentication filter bean is configured|||Spring Boot không khởi chạy được JPA repository hay Flyway migration nếu chưa cấu hình bộ lọc xác thực JWT',
       'React Router cannot render any public or CRUD pages until a shared role-based route guard and token refresh interceptor exist|||React Router không hiển thị được bất kỳ trang CRUD nào nếu chưa có route guard theo vai trò và bộ làm mới token',
@@ -25,7 +25,7 @@ const QUIZ7 = [
     'Putting WF0 Auth + RBAC + shared Route Guard in Iteration 1 ensures every subsequent screen inherits authorization checks by default. Lesson 7.1.|||Đưa WF0 Auth + RBAC + Route Guard chung ngay vào Iteration 1 bảo đảm mọi màn hình xây sau đều thừa hưởng lớp bảo vệ mặc định. Bài 7.1.'),
 
   Q('dm5-7-q2',
-    'What is the core engineering lesson of the Therac-25 accidents (Leveson &amp; Turner, IEEE Computer 1993) for moving a Req card across CT Work columns?|||Bài học kỹ thuật cốt lõi từ thảm hoạ Therac-25 (Leveson &amp; Turner, IEEE Computer 1993) cho việc chuyển trạng thái thẻ Req qua các cột CT Work là gì?',
+    'What is the core engineering lesson of the Therac-25 accidents (Leveson & Turner, IEEE Computer 1993) for moving a Req card across CT Work columns?|||Bài học kỹ thuật cốt lõi từ thảm hoạ Therac-25 (Leveson & Turner, IEEE Computer 1993) cho việc chuyển trạng thái thẻ Req qua các cột CT Work là gì?',
     [
       'The builder hat must NOT unilaterally mark work Done — separate coding (C3/C4) from independent QA verification after a cooling-off gap (C5) and PM DoD merge (C1)|||Mũ vừa code KHÔNG tự đóng dấu Done — phải tách bước code (C3/C4) khỏi kiểm chứng QA độc lập sau khoảng nghỉ (C5) và bước PM soát DoD rồi merge (C1)',
       'Every feature branch should skip unit and integration tests and rely solely on one end-to-end manual walkthrough on Demo Day|||Mọi nhánh tính năng nên bỏ qua unit/integration test và chỉ cần chạy thử toàn hệ thống một lần vào ngày Demo',
@@ -33,7 +33,7 @@ const QUIZ7 = [
       'Dev FE should automatically approve Dev BE pull requests as soon as the build compiles locally, without running unhappy cases|||Dev FE nên tự duyệt pull request của Dev BE ngay khi biên dịch được dưới máy mà không cần chạy các ca lỗi',
     ],
     0,
-    'Leveson &amp; Turner noted the Therac-25 software was written by a single programmer, had no independent code review, and was tested mainly at the overall system level. Separating Build (C3/C4) from QA Sign-off (C5) and Merge/Done (C1) catches blind spots early. Lesson 7.2.|||Leveson &amp; Turner chỉ ra phần mềm Therac-25 do một lập trình viên viết, không có review code độc lập, và test chủ yếu ở mức cả hệ thống. Tách Xây dựng (C3/C4) khỏi Ký duyệt QA (C5) và Merge/Done (C1) giúp bắt sớm điểm mù. Bài 7.2.'),
+    'Leveson & Turner noted the Therac-25 software was written by a single programmer, had no independent code review, and was tested mainly at the overall system level. Separating Build (C3/C4) from QA Sign-off (C5) and Merge/Done (C1) catches blind spots early. Lesson 7.2.|||Leveson & Turner chỉ ra phần mềm Therac-25 do một lập trình viên viết, không có review code độc lập, và test chủ yếu ở mức cả hệ thống. Tách Xây dựng (C3/C4) khỏi Ký duyệt QA (C5) và Merge/Done (C1) giúp bắt sớm điểm mù. Bài 7.2.'),
 
   Q('dm5-7-q3',
     'While testing LabFlow\'s S03 Login under hat C5 (QA) after an overnight gap, you notice the API returns "Email not found" (or 401) for unknown emails, while returning "Wrong password" (or 423 Locked after 5 tries) ONLY for real emails. What flaw did C5 catch?|||Khi test màn S03 Login dưới mũ C5 (QA) sau khoảng nghỉ qua đêm, bạn thấy API trả "Email không tồn tại" (hoặc 401) cho email lạ, còn với email thật thì trả "Sai mật khẩu" (hoặc 423 Locked sau 5 lần sai). C5 vừa bắt được lỗ hổng nào?',
@@ -62,7 +62,7 @@ const QUIZ7 = [
     [
       'Splitting a sprint report into two separate color-coded Excel tabs so QA defects stay isolated from development velocity metrics|||Tách báo cáo sprint thành hai tab Excel tô màu riêng để tách biệt danh sách lỗi QA khỏi chỉ số tốc độ phát triển',
       'Cutting unhappy-case tests and temporarily disabling backend @PreAuthorize checks so every planned screen can reach Quality L1 on time|||Cắt bỏ test unhappy case và tạm tắt kiểm tra @PreAuthorize phía backend để mọi màn hình kế hoạch đều kịp đạt Quality L1',
-      'Marking status Green on paper while real progress is Red — instead, report Amber/Red honestly early, cap WIP, cut P2 stretch scope, and protect Quality L2 &amp; sleep|||Tô trạng thái Xanh trên báo cáo dù bên trong đang Đỏ — đúng ra phải báo Vàng/Đỏ trung thực sớm, giới hạn WIP, cắt P2 dự phòng và giữ Quality L2 cùng giấc ngủ',
+      'Marking status Green on paper while real progress is Red — instead, report Amber/Red honestly early, cap WIP, cut P2 stretch scope, and protect Quality L2 & sleep|||Tô trạng thái Xanh trên báo cáo dù bên trong đang Đỏ — đúng ra phải báo Vàng/Đỏ trung thực sớm, giới hạn WIP, cắt P2 dự phòng và giữ Quality L2 cùng giấc ngủ',
       'Waiting until Demo Day to reveal schedule slippage so you have extra nights to try recovering all originally planned screens privately|||Chờ tới sát ngày Demo mới báo trượt tiến độ để có thêm vài đêm âm thầm kéo lại toàn bộ các màn hình đã lập kế hoạch',
     ],
     2,
@@ -106,14 +106,14 @@ const QUIZ7 = [
     [
       'Clear the erroneous Status Data Validation on Scope column G (Actual Effort) so it holds NUMERIC person-days (=SUMIF(TimeLogs)/8), and log real daily focus hours matching exact Scope Work Package names|||Xoá Data Validation Status bị đặt nhầm trên cột G (Actual Effort) của sheet Scope để chứa SỐ ngày công (=SUMIF(TimeLogs)/8), và ghi giờ tập trung thật từng ngày khớp đúng tên Work Package trong Scope',
       'Keep the Status dropdown on Scope column G so it displays "Completed", and fill a consistent 8.0 hours per day in TimeLogs every Sunday evening|||Giữ nguyên dropdown Status ở cột G của sheet Scope để hiện chữ "Completed", và tối Chủ nhật điền đều 8,0 giờ mỗi ngày trong sheet TimeLogs',
-      'Remove the Q&amp;A and Defects sheets if they have fewer than five rows so the workbook stays concise for the lecturer to grade|||Xoá bớt sheet Q&amp;A và Defects nếu có ít hơn năm dòng để file Excel gọn nhẹ hơn cho giảng viên chấm điểm',
+      'Remove the Q&A and Defects sheets if they have fewer than five rows so the workbook stays concise for the lecturer to grade|||Xoá bớt sheet Q&A và Defects nếu có ít hơn năm dòng để file Excel gọn nhẹ hơn cho giảng viên chấm điểm',
       'Shorten WBS screen names into casual Vietnamese abbreviations while keeping full English names only inside the SRS document|||Rút gọn tên màn hình trên WBS thành viết tắt tiếng Việt thân thiện, chỉ giữ tên tiếng Anh đầy đủ bên trong tài liệu SRS',
     ],
     0,
-    'The FPT Tracking template accidentally applies the Status dropdown to column G (Actual Effort); clearing validation and using SUMIF(TimeLogs)/8 keeps Scope numeric and honest. Lesson 7.6 &amp; Lab Hint 2.|||File mẫu Project Tracking FPT vô tình đặt dropdown Status đè lên cột G (Actual Effort); xoá validation và dùng SUMIF(TimeLogs)/8 giữ số liệu Scope chuẩn và trung thực. Bài 7.6 &amp; Gợi ý Lab 2.'),
+    'The FPT Tracking template accidentally applies the Status dropdown to column G (Actual Effort); clearing validation and using SUMIF(TimeLogs)/8 keeps Scope numeric and honest. Lesson 7.6 & Lab Hint 2.|||File mẫu Project Tracking FPT vô tình đặt dropdown Status đè lên cột G (Actual Effort); xoá validation và dùng SUMIF(TimeLogs)/8 giữ số liệu Scope chuẩn và trung thực. Bài 7.6 & Gợi ý Lab 2.'),
 
   Q('dm5-7-q10',
-    'While auditing your 14-column RTM at Iteration 1 Close, you see two rows with blank cells: (A) UC-12 "Create Reservation" (Status = Planned, Iter 2) has blank SDS § &amp; Unit Test; (B) UC-05 "Manage Labs" (Status = Coded, Iter 1) has blank SDS § &amp; Unit Test. Which one is a RED-FLAG defect blocking submission?|||Khi soát bảng RTM 14 cột cuối Iteration 1, bạn thấy hai dòng có ô trống: (A) UC-12 "Create Reservation" (Status = Planned, Iter 2) trống cột SDS § &amp; Unit Test; (B) UC-05 "Manage Labs" (Status = Coded, Iter 1) trống cột SDS § &amp; Unit Test. Dòng nào là CỜ ĐỎ lỗi nặng chặn việc nộp bài?',
+    'While auditing your 14-column RTM at Iteration 1 Close, you see two rows with blank cells: (A) UC-12 "Create Reservation" (Status = Planned, Iter 2) has blank SDS § & Unit Test; (B) UC-05 "Manage Labs" (Status = Coded, Iter 1) has blank SDS § & Unit Test. Which one is a RED-FLAG defect blocking submission?|||Khi soát bảng RTM 14 cột cuối Iteration 1, bạn thấy hai dòng có ô trống: (A) UC-12 "Create Reservation" (Status = Planned, Iter 2) trống cột SDS § & Unit Test; (B) UC-05 "Manage Labs" (Status = Coded, Iter 1) trống cột SDS § & Unit Test. Dòng nào là CỜ ĐỎ lỗi nặng chặn việc nộp bài?',
     [
       'Both (A) and (B) must be removed from the RTM sheet until all System Tests finish in Iteration 3|||Phải xoá cả hai dòng (A) và (B) khỏi sheet RTM cho tới khi hoàn thành toàn bộ System Test ở Iteration 3',
       'Only (A) is a red-flag defect because even future Planned use cases must already have finalized Unit Tests and Class.method links|||Chỉ (A) là cờ đỏ lỗi nặng vì ngay cả use case Planned của vòng tương lai cũng phải có sẵn Unit Test và Class.method',

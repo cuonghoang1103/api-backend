@@ -166,7 +166,7 @@ B: 三十块。           Sānshí kuài.               (30 đồng.)
 
 const b1q = quiz('chi121-quiz-1', 'Quiz 1 — Shopping|||Quiz 1 — Mua sắm', [
   { id: 'q1', question: 'Hỏi giá món đồ dùng cụm nào? / Which phrase asks a price?', options: ['多少钱 duōshao qián', '怎么样 zěnmeyàng', '在哪儿 zài nǎr', '几点 jǐ diǎn'], correctIndex: 0, explanation: '多少钱 = bao nhiêu tiền; 怎么样 = thế nào; 在哪儿 = ở đâu; 几点 = mấy giờ.' },
-  { id: 'q2', question: 'Đơn vị tiền khẩu ngữ lớn nhất trong 块/毛/分 là? / Which is the largest spoken money unit?', options: ['分 fēn', '毛 máo', '块 kuài', 'bằng nhau|||all equal'], correctIndex: 2, explanation: '1 块 (kuài) = 10 毛 (máo) = 100 分 (fēn). 块 tương đương 元 trong văn viết.' },
+  { id: 'q2', question: 'Đơn vị tiền khẩu ngữ lớn nhất trong 块/毛/分 là? / Which is the largest spoken money unit?', options: ['分 fēn', '毛 máo', '块 kuài', 'all equal|||bằng nhau'], correctIndex: 2, explanation: '1 块 (kuài) = 10 毛 (máo) = 100 分 (fēn). 块 tương đương 元 trong văn viết.' },
   { id: 'q3', question: 'Lượng từ cho một đôi giày là? / Which measure word counts a pair of shoes?', options: ['件 jiàn', '双 shuāng', '口 kǒu', '本 běn'], correctIndex: 1, explanation: '双 shuāng = đôi (giày, đũa); 件 jiàn dùng cho áo quần/đồ vật.' },
 ]);
 
@@ -240,7 +240,7 @@ B: 花二十分钟。       Huā èrshí fēnzhōng.   (Tốn 20 phút.)
 const b2q = quiz('chi121-quiz-2', 'Quiz 2 — Transportation|||Quiz 2 — Giao thông', [
   { id: 'q1', question: 'Hỏi "đi thế nào / đường nào" dùng cụm nào? / Which phrase asks the way?', options: ['多少钱 duōshao qián', '怎么走 zěnme zǒu', '几口人 jǐ kǒu rén', '好不好 hǎo bù hǎo'], correctIndex: 1, explanation: '怎么走 = đi thế nào; hỏi lộ trình tới một nơi.' },
   { id: 'q2', question: 'Đi xe buýt nói đúng là? / Which is correct for taking the bus?', options: ['开公共汽车 kāi gōnggòng qìchē', '坐公共汽车 zuò gōnggòng qìchē', '走公共汽车 zǒu gōnggòng qìchē', '花公共汽车 huā gōnggòng qìchē'], correctIndex: 1, explanation: '坐 dùng cho phương tiện mình ngồi vào: 坐公共汽车. 开车 là khi tự lái.' },
-  { id: 'q3', question: 'Câu 学校离我家很近 nghĩa là? / What does 学校离我家很近 mean?', options: ['Trường xa nhà tôi|||School is far from home', 'Trường gần nhà tôi|||School is close to my home', 'Nhà tôi có trường|||My home has a school', 'Tôi đi học bằng tàu|||I go to school by train'], correctIndex: 1, explanation: '离 chỉ khoảng cách: A 离 B 近 = A gần B. 近 = gần, 远 = xa.' },
+  { id: 'q3', question: 'Câu 学校离我家很近 nghĩa là? / What does 学校离我家很近 mean?', options: ['School is far from home|||Trường xa nhà tôi', 'School is close to my home|||Trường gần nhà tôi', 'My home has a school|||Nhà tôi có trường', 'I go to school by train|||Tôi đi học bằng tàu'], correctIndex: 1, explanation: '离 chỉ khoảng cách: A 离 B 近 = A gần B. 近 = gần, 远 = xa.' },
 ]);
 
 const b3 = doc('chi121-3-1-weather', 'Lesson 3 — Weather|||Bài 3 — Thời tiết',
@@ -309,8 +309,8 @@ B: 预报说明天会下雨的。要下雨了。 Yùbào shuō míngtiān huì x
   ]]);
 
 const b3q = quiz('chi121-quiz-3', 'Quiz 3 — Weather|||Quiz 3 — Thời tiết', [
-  { id: 'q1', question: 'Câu 今天比昨天冷 nghĩa là? / What does 今天比昨天冷 mean?', options: ['Hôm nay ấm hơn hôm qua|||Today is warmer', 'Hôm nay lạnh hơn hôm qua|||Today is colder than yesterday', 'Hôm qua lạnh hơn hôm nay|||Yesterday was colder', 'Hôm nay và hôm qua bằng nhau|||Same as yesterday'], correctIndex: 1, explanation: 'A 比 B + tính từ = A hơn B về tính chất đó. 今天比昨天冷 = hôm nay lạnh hơn hôm qua.' },
-  { id: 'q2', question: 'Mẫu "要…了" diễn đạt điều gì? / What does 要…了 express?', options: ['đã xong|||already done', 'sắp xảy ra|||about to happen', 'thường xuyên|||often', 'không bao giờ|||never'], correctIndex: 1, explanation: '要…了 = sắp … rồi: 要下雨了 = sắp mưa rồi.' },
+  { id: 'q1', question: 'Câu 今天比昨天冷 nghĩa là? / What does 今天比昨天冷 mean?', options: ['Today is warmer|||Hôm nay ấm hơn hôm qua', 'Today is colder than yesterday|||Hôm nay lạnh hơn hôm qua', 'Yesterday was colder|||Hôm qua lạnh hơn hôm nay', 'Same as yesterday|||Hôm nay và hôm qua bằng nhau'], correctIndex: 1, explanation: 'A 比 B + tính từ = A hơn B về tính chất đó. 今天比昨天冷 = hôm nay lạnh hơn hôm qua.' },
+  { id: 'q2', question: 'Mẫu "要…了" diễn đạt điều gì? / What does 要…了 express?', options: ['already done|||đã xong', 'about to happen|||sắp xảy ra', 'often|||thường xuyên', 'never|||không bao giờ'], correctIndex: 1, explanation: '要…了 = sắp … rồi: 要下雨了 = sắp mưa rồi.' },
   { id: 'q3', question: 'Động từ chỉ "mưa" là? / Which means "to rain"?', options: ['下雪 xià xuě', '下雨 xià yǔ', '暖和 nuǎnhuo', '预报 yùbào'], correctIndex: 1, explanation: '下雨 = mưa; 下雪 = tuyết rơi; cả hai dùng động từ 下 (rơi).' },
 ]);
 
@@ -382,9 +382,9 @@ B: 好。这个菜好吃极了！ Hǎo. Zhège cài hǎochī jí le! (Vâng. Mó
   ]]);
 
 const b4q = quiz('chi121-quiz-4', 'Quiz 4 — Dining|||Quiz 4 — Ăn uống', [
-  { id: 'q1', question: '"点菜" (diǎn cài) nghĩa là? / What does 点菜 mean?', options: ['nấu ăn|||to cook', 'gọi món|||to order dishes', 'rửa bát|||to wash dishes', 'trả tiền|||to pay'], correctIndex: 1, explanation: '点 (chọn/gọi) + 菜 (món) = gọi món trong quán.' },
-  { id: 'q2', question: 'Khi gọi món, "来一碗米饭" nghĩa là? / When ordering, 来一碗米饭 means?', options: ['Đi lấy một bát cơm|||Go get rice yourself', 'Cho một bát cơm|||A bowl of rice, please', 'Cơm này ngon|||This rice is good', 'Không có cơm|||No rice'], correctIndex: 1, explanation: '来 khi gọi món = cho/lấy; 碗 là lượng từ cho bát: 来一碗米饭 = cho một bát cơm.' },
-  { id: 'q3', question: '"好吃极了" nghĩa là? / What does 好吃极了 mean?', options: ['hơi ngon|||a little tasty', 'ngon cực kỳ|||extremely delicious', 'không ngon|||not tasty', 'đủ ăn|||enough to eat'], correctIndex: 1, explanation: '…极了 là bổ ngữ mức độ đứng sau tính từ: 好吃极了 = ngon cực kỳ.' },
+  { id: 'q1', question: '"点菜" (diǎn cài) nghĩa là? / What does 点菜 mean?', options: ['to cook|||nấu ăn', 'to order dishes|||gọi món', 'to wash dishes|||rửa bát', 'to pay|||trả tiền'], correctIndex: 1, explanation: '点 (chọn/gọi) + 菜 (món) = gọi món trong quán.' },
+  { id: 'q2', question: 'Khi gọi món, "来一碗米饭" nghĩa là? / When ordering, 来一碗米饭 means?', options: ['Go get rice yourself|||Đi lấy một bát cơm', 'A bowl of rice, please|||Cho một bát cơm', 'This rice is good|||Cơm này ngon', 'No rice|||Không có cơm'], correctIndex: 1, explanation: '来 khi gọi món = cho/lấy; 碗 là lượng từ cho bát: 来一碗米饭 = cho một bát cơm.' },
+  { id: 'q3', question: '"好吃极了" nghĩa là? / What does 好吃极了 mean?', options: ['a little tasty|||hơi ngon', 'extremely delicious|||ngon cực kỳ', 'not tasty|||không ngon', 'enough to eat|||đủ ăn'], correctIndex: 1, explanation: '…极了 là bổ ngữ mức độ đứng sau tính từ: 好吃极了 = ngon cực kỳ.' },
 ]);
 
 const b5 = doc('chi121-5-1-visiting', 'Lesson 5 — Visiting a friend|||Bài 5 — Thăm bạn',
@@ -451,9 +451,9 @@ B: 好，我很高兴。     Hǎo, wǒ hěn gāoxìng.   (Được, tôi rất v
   ]]);
 
 const b5q = quiz('chi121-quiz-5', 'Quiz 5 — Visiting a friend|||Quiz 5 — Thăm bạn', [
-  { id: 'q1', question: 'Mẫu "一边…一边…" diễn đạt điều gì? / What does 一边…一边… express?', options: ['nguyên nhân–kết quả|||cause and effect', 'hai hành động cùng lúc|||two actions at once', 'so sánh|||comparison', 'sắp xảy ra|||about to happen'], correctIndex: 1, explanation: '一边…一边… nối hai động từ làm đồng thời: 一边喝茶一边聊天.' },
-  { id: 'q2', question: '"送礼物" (sòng lǐwù) nghĩa là? / What does 送礼物 mean?', options: ['nhận quà|||to receive a gift', 'tặng quà|||to give a gift', 'mua quà|||to buy a gift', 'gói quà|||to wrap a gift'], correctIndex: 1, explanation: '送 = tặng/đưa; 礼物 = quà; 送礼物 = tặng quà.' },
-  { id: 'q3', question: 'Câu 这个礼物又好又便宜 nghĩa là? / What does 这个礼物又好又便宜 mean?', options: ['Món quà vừa đẹp vừa rẻ|||both nice and cheap', 'Món quà đắt|||the gift is expensive', 'Món quà xấu|||the gift is ugly', 'Không có quà|||there is no gift'], correctIndex: 0, explanation: '又…又… nối hai tính chất: 又好又便宜 = vừa tốt/đẹp vừa rẻ.' },
+  { id: 'q1', question: 'Mẫu "一边…一边…" diễn đạt điều gì? / What does 一边…一边… express?', options: ['cause and effect|||nguyên nhân–kết quả', 'two actions at once|||hai hành động cùng lúc', 'comparison|||so sánh', 'about to happen|||sắp xảy ra'], correctIndex: 1, explanation: '一边…一边… nối hai động từ làm đồng thời: 一边喝茶一边聊天.' },
+  { id: 'q2', question: '"送礼物" (sòng lǐwù) nghĩa là? / What does 送礼物 mean?', options: ['to receive a gift|||nhận quà', 'to give a gift|||tặng quà', 'to buy a gift|||mua quà', 'to wrap a gift|||gói quà'], correctIndex: 1, explanation: '送 = tặng/đưa; 礼物 = quà; 送礼物 = tặng quà.' },
+  { id: 'q3', question: 'Câu 这个礼物又好又便宜 nghĩa là? / What does 这个礼物又好又便宜 mean?', options: ['both nice and cheap|||Món quà vừa đẹp vừa rẻ', 'the gift is expensive|||Món quà đắt', 'the gift is ugly|||Món quà xấu', 'there is no gift|||Không có quà'], correctIndex: 0, explanation: '又…又… nối hai tính chất: 又好又便宜 = vừa tốt/đẹp vừa rẻ.' },
 ]);
 
 const b6 = doc('chi121-6-1-appointments', 'Lesson 6 — Doctor appointments & being busy|||Bài 6 — Hẹn khám bệnh & bận rộn',
@@ -524,9 +524,9 @@ B: 别担心，先吃药。   Bié dānxīn, xiān chī yào. (Đừng lo, uốn
   ]]);
 
 const b6q = quiz('chi121-quiz-6', 'Quiz 6 — Appointments|||Quiz 6 — Hẹn khám bệnh', [
-  { id: 'q1', question: 'Mẫu "正在 + động từ" diễn đạt điều gì? / What does 正在 + verb express?', options: ['sắp làm|||about to do', 'đang làm|||in the middle of doing', 'đã làm xong|||already done', 'không làm|||not doing'], correctIndex: 1, explanation: '正在 = đang (tiến hành): 医生正在看病 = bác sĩ đang khám bệnh.' },
-  { id: 'q2', question: 'Trong 我得去看医生, chữ 得 đọc và nghĩa là? / In 我得去看医生, 得 is read and means?', options: ['de — trợ từ|||particle', 'děi — phải|||must / have to', 'dé — đạt được|||to obtain', 'dài — dài|||long'], correctIndex: 1, explanation: 'Ở đây 得 đọc děi = phải/cần: 我得去看医生 = tôi phải đi khám bác sĩ.' },
-  { id: 'q3', question: '"不舒服" (bù shūfu) nghĩa là? / What does 不舒服 mean?', options: ['rất khoẻ|||very well', 'không khoẻ / khó chịu|||unwell / uncomfortable', 'rất bận|||very busy', 'rất vui|||very happy'], correctIndex: 1, explanation: '舒服 = dễ chịu/khoẻ; 不舒服 = không khoẻ, khó chịu (ốm).' },
+  { id: 'q1', question: 'Mẫu "正在 + động từ" diễn đạt điều gì? / What does 正在 + verb express?', options: ['about to do|||sắp làm', 'in the middle of doing|||đang làm', 'already done|||đã làm xong', 'not doing|||không làm'], correctIndex: 1, explanation: '正在 = đang (tiến hành): 医生正在看病 = bác sĩ đang khám bệnh.' },
+  { id: 'q2', question: 'Trong 我得去看医生, chữ 得 đọc và nghĩa là? / In 我得去看医生, 得 is read and means?', options: ['particle|||de — trợ từ', 'must / have to|||děi — phải', 'to obtain|||dé — đạt được', 'long|||dài — dài'], correctIndex: 1, explanation: 'Ở đây 得 đọc děi = phải/cần: 我得去看医生 = tôi phải đi khám bác sĩ.' },
+  { id: 'q3', question: '"不舒服" (bù shūfu) nghĩa là? / What does 不舒服 mean?', options: ['very well|||rất khoẻ', 'unwell / uncomfortable|||không khoẻ / khó chịu', 'very busy|||rất bận', 'very happy|||rất vui'], correctIndex: 1, explanation: '舒服 = dễ chịu/khoẻ; 不舒服 = không khoẻ, khó chịu (ốm).' },
 ]);
 
 const b7 = doc('chi121-7-1-directions', 'Lesson 7 — Getting around & directions|||Bài 7 — Đi lại & chỉ đường',
@@ -593,9 +593,9 @@ B: 过红绿灯，往右拐。就在中间。 Guò hónglǜdēng, wǎng yòu gu�
   ]]);
 
 const b7q = quiz('chi121-quiz-7', 'Quiz 7 — Directions|||Quiz 7 — Chỉ đường', [
-  { id: 'q1', question: '"往左拐" (wǎng zuǒ guǎi) nghĩa là? / What does 往左拐 mean?', options: ['rẽ phải|||turn right', 'rẽ trái|||turn left', 'đi thẳng|||go straight', 'quay lại|||turn back'], correctIndex: 1, explanation: '往 (về phía) + 左 (trái) + 拐 (rẽ) = rẽ trái. 往右拐 = rẽ phải.' },
-  { id: 'q2', question: '"一直走" (yìzhí zǒu) nghĩa là? / What does 一直走 mean?', options: ['dừng lại|||stop', 'cứ đi thẳng|||keep going straight', 'đi chậm|||walk slowly', 'rẽ ngay|||turn now'], correctIndex: 1, explanation: '一直 = thẳng/liên tục; 一直走 = cứ đi thẳng.' },
-  { id: 'q3', question: 'Câu 银行离这儿不远 nghĩa là? / What does 银行离这儿不远 mean?', options: ['Ngân hàng rất xa đây|||far from here', 'Ngân hàng không xa đây|||not far from here', 'Đây không có ngân hàng|||no bank here', 'Ngân hàng đóng cửa|||the bank is closed'], correctIndex: 1, explanation: '离 chỉ khoảng cách: A 离 B 不远 = A không xa B.' },
+  { id: 'q1', question: '"往左拐" (wǎng zuǒ guǎi) nghĩa là? / What does 往左拐 mean?', options: ['turn right|||rẽ phải', 'turn left|||rẽ trái', 'go straight|||đi thẳng', 'turn back|||quay lại'], correctIndex: 1, explanation: '往 (về phía) + 左 (trái) + 拐 (rẽ) = rẽ trái. 往右拐 = rẽ phải.' },
+  { id: 'q2', question: '"一直走" (yìzhí zǒu) nghĩa là? / What does 一直走 mean?', options: ['stop|||dừng lại', 'keep going straight|||cứ đi thẳng', 'walk slowly|||đi chậm', 'turn now|||rẽ ngay'], correctIndex: 1, explanation: '一直 = thẳng/liên tục; 一直走 = cứ đi thẳng.' },
+  { id: 'q3', question: 'Câu 银行离这儿不远 nghĩa là? / What does 银行离这儿不远 mean?', options: ['far from here|||Ngân hàng rất xa đây', 'not far from here|||Ngân hàng không xa đây', 'no bank here|||Đây không có ngân hàng', 'the bank is closed|||Ngân hàng đóng cửa'], correctIndex: 1, explanation: '离 chỉ khoảng cách: A 离 B 不远 = A không xa B.' },
 ]);
 
 const b8 = doc('chi121-8-1-birthday-party', 'Lesson 8 — Birthday party|||Bài 8 — Tiệc sinh nhật',
@@ -666,7 +666,7 @@ B: 二十岁。我属龙。   Èrshí suì. Wǒ shǔ lóng. (Hai mươi tuổi. 
 const b8q = quiz('chi121-quiz-8', 'Quiz 8 — Birthday party|||Quiz 8 — Tiệc sinh nhật', [
   { id: 'q1', question: 'Chúc mừng sinh nhật nói thế nào? / How do you say "happy birthday"?', options: ['新年快乐 xīnnián kuàilè', '生日快乐 shēngrì kuàilè', '恭喜发财 gōngxǐ fācái', '一路平安 yílù píng ān'], correctIndex: 1, explanation: '生日快乐 = chúc mừng sinh nhật; 新年快乐 = chúc mừng năm mới.' },
   { id: 'q2', question: 'Hỏi tuổi người lớn dùng cụm nào? / Which asks an adult age?', options: ['几岁 jǐ suì', '多大 duō dà', '多少钱 duōshao qián', '怎么样 zěnmeyàng'], correctIndex: 1, explanation: '你今年多大? dùng cho người lớn; 几岁 hỏi trẻ nhỏ.' },
-  { id: 'q3', question: '"我属龙" (wǒ shǔ lóng) nghĩa là? / What does 我属龙 mean?', options: ['Tôi thích rồng|||I like dragons', 'Tôi tuổi Rồng|||I was born in the year of the dragon', 'Tôi tên Long|||My name is Long', 'Tôi vẽ rồng|||I draw dragons'], correctIndex: 1, explanation: '属 shǔ chỉ con giáp: 我属龙 = tôi cầm tinh con Rồng (tuổi Rồng).' },
+  { id: 'q3', question: '"我属龙" (wǒ shǔ lóng) nghĩa là? / What does 我属龙 mean?', options: ['I like dragons|||Tôi thích rồng', 'I was born in the year of the dragon|||Tôi tuổi Rồng', 'My name is Long|||Tôi tên Long', 'I draw dragons|||Tôi vẽ rồng'], correctIndex: 1, explanation: '属 shǔ chỉ con giáp: 我属龙 = tôi cầm tinh con Rồng (tuổi Rồng).' },
 ]);
 
 export default {
@@ -687,15 +687,15 @@ export default {
     requirements: 'Cần hoàn thành CHI111 hoặc nắm vững pinyin, 4 thanh điệu, số đếm, ngày giờ và các mẫu câu cơ bản (是, 有/没有, 都, 喜欢). Nên cài Pleco hoặc dùng từ điển hanzii.net để tra chữ &amp; nghe phát âm; luyện viết chữ Hán theo thứ tự nét.',
   },
   sections: [
-    { title: '📚 Tài liệu & lộ trình|||📚 Course materials', description: 'Giáo trình Integrated Chinese (L1P1 nửa sau → L1P2), workbook, app, từ điển, YouTube, lộ trình 4 bước.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Nối tiếp CHI111, track Integrated Chinese, mục tiêu HSK2, cách học.', lessons: [intro] },
-    { title: 'Bài 1 — Mua sắm|||Lesson 1 — Shopping', description: '买东西, 多少钱, 块/毛/分, 便宜/贵, 换, 双/件.', lessons: [b1, b1q] },
-    { title: 'Bài 2 — Giao thông|||Lesson 2 — Transportation', description: '怎么走, 坐, 开车, 地铁, 离, 从…到…, 花时间.', lessons: [b2, b2q] },
-    { title: 'Bài 3 — Thời tiết|||Lesson 3 — Weather', description: '天气, 暖和/冷/热, 下雨/下雪, 比, 会…的, 要…了.', lessons: [b3, b3q] },
-    { title: 'Bài 4 — Ăn uống|||Lesson 4 — Dining', description: '饭馆, 点菜, 服务员, 够, 极了, 来, 素.', lessons: [b4, b4q] },
-    { title: 'Bài 5 — Thăm bạn|||Lesson 5 — Visiting', description: '拜访, 进来, 送礼物, 一边…一边…, 又…又…', lessons: [b5, b5q] },
-    { title: 'Bài 6 — Hẹn khám bệnh|||Lesson 6 — Appointments', description: '帮, 为, 别, 正在, 得 děi, 看病, 医生.', lessons: [b6, b6q] },
-    { title: 'Bài 7 — Chỉ đường|||Lesson 7 — Directions', description: '往, 一直, 拐, 过, 中间, 离…远/近, 红绿灯.', lessons: [b7, b7q] },
-    { title: 'Bài 8 — Tiệc sinh nhật|||Lesson 8 — Birthday party', description: '送礼物, 祝, 年龄, 属, 岁, 长大, 蛋糕.', lessons: [b8, b8q] },
+    { title: '📚 Course materials|||📚 Tài liệu & lộ trình', description: 'Giáo trình Integrated Chinese (L1P1 nửa sau → L1P2), workbook, app, từ điển, YouTube, lộ trình 4 bước.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Nối tiếp CHI111, track Integrated Chinese, mục tiêu HSK2, cách học.', lessons: [intro] },
+    { title: 'Lesson 1 — Shopping|||Bài 1 — Mua sắm', description: '买东西, 多少钱, 块/毛/分, 便宜/贵, 换, 双/件.', lessons: [b1, b1q] },
+    { title: 'Lesson 2 — Transportation|||Bài 2 — Giao thông', description: '怎么走, 坐, 开车, 地铁, 离, 从…到…, 花时间.', lessons: [b2, b2q] },
+    { title: 'Lesson 3 — Weather|||Bài 3 — Thời tiết', description: '天气, 暖和/冷/热, 下雨/下雪, 比, 会…的, 要…了.', lessons: [b3, b3q] },
+    { title: 'Lesson 4 — Dining|||Bài 4 — Ăn uống', description: '饭馆, 点菜, 服务员, 够, 极了, 来, 素.', lessons: [b4, b4q] },
+    { title: 'Lesson 5 — Visiting|||Bài 5 — Thăm bạn', description: '拜访, 进来, 送礼物, 一边…一边…, 又…又…', lessons: [b5, b5q] },
+    { title: 'Lesson 6 — Appointments|||Bài 6 — Hẹn khám bệnh', description: '帮, 为, 别, 正在, 得 děi, 看病, 医生.', lessons: [b6, b6q] },
+    { title: 'Lesson 7 — Directions|||Bài 7 — Chỉ đường', description: '往, 一直, 拐, 过, 中间, 离…远/近, 红绿灯.', lessons: [b7, b7q] },
+    { title: 'Lesson 8 — Birthday party|||Bài 8 — Tiệc sinh nhật', description: '送礼物, 祝, 年龄, 属, 岁, 长大, 蛋糕.', lessons: [b8, b8q] },
   ],
 };

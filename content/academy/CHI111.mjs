@@ -218,7 +218,7 @@ A: 我叫李友。         Wǒ jiào Lǐ Yǒu.           (Tôi tên Lý Hữu.)
 const b2q = quiz('chi111-quiz-2', 'Quiz 2 — Greetings & names|||Quiz 2 — Chào hỏi & tên', [
   { id: 'q1', question: '"Xin chào" trong tiếng Trung là? / How do you say "hello"?', options: ['你好 nǐ hǎo', '谢谢 xièxie', '再见 zàijiàn', '请问 qǐng wèn'], correctIndex: 0, explanation: '你好 nǐ hǎo = xin chào; 谢谢 = cảm ơn; 再见 = tạm biệt.' },
   { id: 'q2', question: 'Hỏi họ một cách lịch sự dùng cụm nào? / Which phrase politely asks someone surname?', options: ['你几岁？', '您贵姓？', '你好吗？', '你叫什么？'], correctIndex: 1, explanation: '您贵姓? là cách hỏi họ trân trọng; đáp lại 我姓…' },
-  { id: 'q3', question: 'Chữ 姓 (xìng) nghĩa là gì? / What does 姓 mean?', options: ['tên gọi|||given name', 'họ|||surname', 'quốc gia|||country', 'tuổi|||age'], correctIndex: 1, explanation: '姓 xìng = họ; 叫 jiào dùng cho tên gọi.' },
+  { id: 'q3', question: 'Chữ 姓 (xìng) nghĩa là gì? / What does 姓 mean?', options: ['given name|||tên gọi', 'surname|||họ', 'country|||quốc gia', 'age|||tuổi'], correctIndex: 1, explanation: '姓 xìng = họ; 叫 jiào dùng cho tên gọi.' },
 ]);
 
 const b3 = doc('chi111-3-1-family', 'Lesson 3 — Family|||Bài 3 — Gia đình',
@@ -288,7 +288,7 @@ A: 他们都是老师吗？ Tāmen dōu shì lǎoshī ma? (Họ đều là giáo
 
 const b3q = quiz('chi111-quiz-3', 'Quiz 3 — Family|||Quiz 3 — Gia đình', [
   { id: 'q1', question: 'Lượng từ dùng để đếm người trong gia đình là? / Which measure word counts people in a household?', options: ['个 gè', '口 kǒu', '岁 suì', '本 běn'], correctIndex: 1, explanation: '口 kǒu chuyên đếm số người trong nhà: 四口人 = bốn người.' },
-  { id: 'q2', question: '"都" (dōu) nghĩa là gì? / What does 都 mean?', options: ['và|||and', 'đều / tất cả|||all / both', 'không|||not', 'có|||to have'], correctIndex: 1, explanation: '都 dōu = đều/tất cả, đứng trước động từ: 我们都是学生.' },
+  { id: 'q2', question: '"都" (dōu) nghĩa là gì? / What does 都 mean?', options: ['and|||và', 'all / both|||đều / tất cả', 'not|||không', 'to have|||có'], correctIndex: 1, explanation: '都 dōu = đều/tất cả, đứng trước động từ: 我们都是学生.' },
   { id: 'q3', question: 'Phủ định của 有 (yǒu, có) là? / What is the negative of 有?', options: ['不有 bù yǒu', '没有 méiyǒu', '无有 wú yǒu', '别有 bié yǒu'], correctIndex: 1, explanation: '有 luôn phủ định bằng 没有, không dùng 不有.' },
 ]);
 
@@ -357,8 +357,8 @@ A: 好，我请客！       Hǎo, wǒ qǐng kè!         (Được, tôi mời!)
 
 const b4q = quiz('chi111-quiz-4', 'Quiz 4 — Dates & time|||Quiz 4 — Ngày giờ & sinh nhật', [
   { id: 'q1', question: 'Chữ nào chỉ "giờ" khi xem đồng hồ? / Which word means the hour (o clock)?', options: ['分 fēn', '点 diǎn', '号 hào', '岁 suì'], correctIndex: 1, explanation: '点 diǎn = giờ; 分 fēn = phút. 两点半 = 2 giờ rưỡi.' },
-  { id: 'q2', question: '"生日" (shēngrì) nghĩa là? / What does 生日 mean?', options: ['ngày mai|||tomorrow', 'sinh nhật|||birthday', 'tuần|||week', 'buổi tối|||evening'], correctIndex: 1, explanation: '生 (sinh) + 日 (nhật/ngày) = sinh nhật.' },
-  { id: 'q3', question: '"请客" (qǐng kè) nghĩa là? / What does 请客 mean?', options: ['mời/đãi khách|||to treat someone', 'đi học|||go to school', 'gọi điện|||make a call', 'xem phim|||watch a movie'], correctIndex: 0, explanation: '请客 = mời khách, đãi (ai đó) một bữa; 今天我请客 = hôm nay tôi mời.' },
+  { id: 'q2', question: '"生日" (shēngrì) nghĩa là? / What does 生日 mean?', options: ['tomorrow|||ngày mai', 'birthday|||sinh nhật', 'week|||tuần', 'evening|||buổi tối'], correctIndex: 1, explanation: '生 (sinh) + 日 (nhật/ngày) = sinh nhật.' },
+  { id: 'q3', question: '"请客" (qǐng kè) nghĩa là? / What does 请客 mean?', options: ['to treat someone|||mời/đãi khách', 'go to school|||đi học', 'make a call|||gọi điện', 'watch a movie|||xem phim'], correctIndex: 0, explanation: '请客 = mời khách, đãi (ai đó) một bữa; 今天我请客 = hôm nay tôi mời.' },
 ]);
 
 const b5 = doc('chi111-5-1-hobbies', 'Lesson 5 — Hobbies|||Bài 5 — Sở thích',
@@ -425,9 +425,9 @@ B: 很有意思！       Hěn yǒu yìsi!         (Rất thú vị!)
   ]]);
 
 const b5q = quiz('chi111-quiz-5', 'Quiz 5 — Hobbies|||Quiz 5 — Sở thích', [
-  { id: 'q1', question: '"喜欢" (xǐhuan) nghĩa là? / What does 喜欢 mean?', options: ['ghét|||to hate', 'thích|||to like', 'muốn|||to want', 'biết|||to know'], correctIndex: 1, explanation: '喜欢 xǐhuan = thích; theo sau là danh từ hoặc động từ.' },
+  { id: 'q1', question: '"喜欢" (xǐhuan) nghĩa là? / What does 喜欢 mean?', options: ['to hate|||ghét', 'to like|||thích', 'to want|||muốn', 'to know|||biết'], correctIndex: 1, explanation: '喜欢 xǐhuan = thích; theo sau là danh từ hoặc động từ.' },
   { id: 'q2', question: 'Cặp liên từ diễn đạt nhân–quả là? / Which pair expresses cause and effect?', options: ['因为…所以… yīnwèi…suǒyǐ', '太…了 tài…le', '一边…一边…', '又…又…'], correctIndex: 0, explanation: '因为 (bởi vì) … 所以 (cho nên) …: nêu nguyên nhân rồi kết quả.' },
-  { id: 'q3', question: '"看电影" (kàn diànyǐng) nghĩa là? / What does 看电影 mean?', options: ['nghe nhạc|||listen to music', 'xem phim|||watch a movie', 'hát|||to sing', 'nhảy múa|||to dance'], correctIndex: 1, explanation: '看 (xem) + 电影 (phim) = xem phim.' },
+  { id: 'q3', question: '"看电影" (kàn diànyǐng) nghĩa là? / What does 看电影 mean?', options: ['listen to music|||nghe nhạc', 'watch a movie|||xem phim', 'to sing|||hát', 'to dance|||nhảy múa'], correctIndex: 1, explanation: '看 (xem) + 电影 (phim) = xem phim.' },
 ]);
 
 const b6 = doc('chi111-6-1-appointments', 'Lesson 6 — Phone calls & visiting|||Bài 6 — Thăm hỏi & sắp xếp',
@@ -496,9 +496,9 @@ B: 可以。别客气！   Kěyǐ. Bié kèqi!      (Được. Đừng khách s�
   ]]);
 
 const b6q = quiz('chi111-quiz-6', 'Quiz 6 — Phone calls & visiting|||Quiz 6 — Thăm hỏi & sắp xếp', [
-  { id: 'q1', question: '"打电话" (dǎ diànhuà) nghĩa là? / What does 打电话 mean?', options: ['gọi điện thoại|||make a phone call', 'giúp đỡ|||to help', 'gặp mặt|||to meet', 'vào nhà|||to enter'], correctIndex: 0, explanation: '打 (đánh/thực hiện) + 电话 (điện thoại) = gọi điện thoại.' },
+  { id: 'q1', question: '"打电话" (dǎ diànhuà) nghĩa là? / What does 打电话 mean?', options: ['make a phone call|||gọi điện thoại', 'to help|||giúp đỡ', 'to meet|||gặp mặt', 'to enter|||vào nhà'], correctIndex: 0, explanation: '打 (đánh/thực hiện) + 电话 (điện thoại) = gọi điện thoại.' },
   { id: 'q2', question: 'Đáp lại lời cảm ơn một cách thân mật dùng câu nào? / Which phrase means "you are welcome"?', options: ['对不起 duìbuqǐ', '别客气 bié kèqi', '再见 zàijiàn', '请进 qǐng jìn'], correctIndex: 1, explanation: '别客气 = đừng khách sáo / không có gì; 别 + động từ = đừng làm.' },
-  { id: 'q3', question: '"别 + động từ" diễn đạt điều gì? / What does 别 + verb express?', options: ['đã làm xong|||already done', 'đừng làm|||do not do', 'muốn làm|||want to do', 'thích làm|||like to do'], correctIndex: 1, explanation: '别 bié + động từ = mệnh lệnh phủ định (đừng): 别去 = đừng đi.' },
+  { id: 'q3', question: '"别 + động từ" diễn đạt điều gì? / What does 别 + verb express?', options: ['already done|||đã làm xong', 'do not do|||đừng làm', 'want to do|||muốn làm', 'like to do|||thích làm'], correctIndex: 1, explanation: '别 bié + động từ = mệnh lệnh phủ định (đừng): 别去 = đừng đi.' },
 ]);
 
 const b7 = doc('chi111-7-1-studying-chinese', 'Lesson 7 — Studying Chinese|||Bài 7 — Học tiếng Trung',
@@ -565,9 +565,9 @@ B: 复习，也预习。   Fùxí, yě yùxí.       (Có, và cũng xem trướ
   ]]);
 
 const b7q = quiz('chi111-quiz-7', 'Quiz 7 — Studying Chinese|||Quiz 7 — Học tiếng Trung', [
-  { id: 'q1', question: 'Mẫu "太…了" diễn đạt điều gì? / What does 太…了 express?', options: ['quá / rất (mức cao)|||too / very', 'một chút|||a little', 'không|||not', 'đang làm|||-ing'], correctIndex: 0, explanation: '太 … 了 nhấn mạnh mức độ cao, thường kèm cảm xúc: 太难了 = quá khó.' },
-  { id: 'q2', question: '"复习" và "预习" khác nhau thế nào? / How do 复习 and 预习 differ?', options: ['ôn lại vs xem trước|||review vs preview', 'viết vs đọc|||write vs read', 'nói vs nghe|||speak vs listen', 'học vs chơi|||study vs play'], correctIndex: 0, explanation: '复习 fùxí = ôn lại bài đã học; 预习 yùxí = xem trước bài mới.' },
-  { id: 'q3', question: '"写字" (xiě zì) nghĩa là? / What does 写字 mean?', options: ['đọc sách|||read a book', 'viết chữ|||write characters', 'nói chuyện|||to chat', 'nghe nhạc|||listen to music'], correctIndex: 1, explanation: '写 (viết) + 字 (chữ) = viết chữ Hán.' },
+  { id: 'q1', question: 'Mẫu "太…了" diễn đạt điều gì? / What does 太…了 express?', options: ['too / very|||quá / rất (mức cao)', 'a little|||một chút', 'not|||không', '-ing|||đang làm'], correctIndex: 0, explanation: '太 … 了 nhấn mạnh mức độ cao, thường kèm cảm xúc: 太难了 = quá khó.' },
+  { id: 'q2', question: '"复习" và "预习" khác nhau thế nào? / How do 复习 and 预习 differ?', options: ['review vs preview|||ôn lại vs xem trước', 'write vs read|||viết vs đọc', 'speak vs listen|||nói vs nghe', 'study vs play|||học vs chơi'], correctIndex: 0, explanation: '复习 fùxí = ôn lại bài đã học; 预习 yùxí = xem trước bài mới.' },
+  { id: 'q3', question: '"写字" (xiě zì) nghĩa là? / What does 写字 mean?', options: ['read a book|||đọc sách', 'write characters|||viết chữ', 'to chat|||nói chuyện', 'listen to music|||nghe nhạc'], correctIndex: 1, explanation: '写 (viết) + 字 (chữ) = viết chữ Hán.' },
 ]);
 
 const b8 = doc('chi111-8-1-school-life', 'Lesson 8 — School life|||Bài 8 — Trường lớp',
@@ -636,9 +636,9 @@ B: 我去图书馆学习。 Wǒ qù túshūguǎn xuéxí.     (Tôi đi thư vi�
   ]]);
 
 const b8q = quiz('chi111-quiz-8', 'Quiz 8 — School life|||Quiz 8 — Trường lớp', [
-  { id: 'q1', question: '"图书馆" (túshūguǎn) là nơi nào? / What place is 图书馆?', options: ['lớp học|||classroom', 'thư viện|||library', 'ký túc xá|||dormitory', 'bệnh viện|||hospital'], correctIndex: 1, explanation: '图书馆 = thư viện; 教室 = lớp học; 宿舍 = ký túc xá.' },
-  { id: 'q2', question: 'Cụm "…的时候" (de shíhou) nghĩa là? / What does …的时候 mean?', options: ['sau khi|||after', 'khi / lúc|||when / at the time of', 'trước khi|||before', 'bởi vì|||because'], correctIndex: 1, explanation: '…的时候 = khi/lúc (làm gì): 上课的时候 = khi đang học.' },
-  { id: 'q3', question: '"上课" (shàng kè) nghĩa là? / What does 上课 mean?', options: ['tan học|||finish class', 'vào học / lên lớp|||attend class', 'nghỉ học|||skip class', 'ôn bài|||review'], correctIndex: 1, explanation: '上课 = vào học/lên lớp; 下课 = tan học.' },
+  { id: 'q1', question: '"图书馆" (túshūguǎn) là nơi nào? / What place is 图书馆?', options: ['classroom|||lớp học', 'library|||thư viện', 'dormitory|||ký túc xá', 'hospital|||bệnh viện'], correctIndex: 1, explanation: '图书馆 = thư viện; 教室 = lớp học; 宿舍 = ký túc xá.' },
+  { id: 'q2', question: 'Cụm "…的时候" (de shíhou) nghĩa là? / What does …的时候 mean?', options: ['after|||sau khi', 'when / at the time of|||khi / lúc', 'before|||trước khi', 'because|||bởi vì'], correctIndex: 1, explanation: '…的时候 = khi/lúc (làm gì): 上课的时候 = khi đang học.' },
+  { id: 'q3', question: '"上课" (shàng kè) nghĩa là? / What does 上课 mean?', options: ['finish class|||tan học', 'attend class|||vào học / lên lớp', 'skip class|||nghỉ học', 'review|||ôn bài'], correctIndex: 1, explanation: '上课 = vào học/lên lớp; 下课 = tan học.' },
 ]);
 
 export default {
@@ -659,15 +659,15 @@ export default {
     requirements: 'Không cần kiến thức tiếng Trung trước đó. Nên cài Pleco hoặc dùng từ điển hanzii.net để tra chữ &amp; nghe phát âm; luyện viết chữ Hán theo thứ tự nét.',
   },
   sections: [
-    { title: '📚 Tài liệu & lộ trình|||📚 Course materials', description: 'Giáo trình Integrated Chinese, workbook, app, từ điển, YouTube, lộ trình 4 bước.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Track Integrated Chinese, pinyin, thanh điệu, cách học.', lessons: [intro] },
-    { title: 'Bài 1 — Ngữ âm & thanh điệu|||Lesson 1 — Pinyin & tones', description: 'Pinyin, 4 thanh + thanh nhẹ, biến điệu.', lessons: [b1, b1q] },
-    { title: 'Bài 2 — Chào hỏi & tên|||Lesson 2 — Greetings & names', description: '你好, 请问, 贵姓, 叫什么名字; 姓 vs 叫, 呢.', lessons: [b2, b2q] },
-    { title: 'Bài 3 — Gia đình|||Lesson 3 — Family', description: '家, 有, 几口人, 都, 老师/学生.', lessons: [b3, b3q] },
-    { title: 'Bài 4 — Ngày giờ & sinh nhật|||Lesson 4 — Dates & time', description: '年月日星期, 点, 生日, 请客.', lessons: [b4, b4q] },
-    { title: 'Bài 5 — Sở thích|||Lesson 5 — Hobbies', description: '喜欢, 看电影, 唱歌跳舞, 觉得, 因为…所以…', lessons: [b5, b5q] },
-    { title: 'Bài 6 — Thăm hỏi & sắp xếp|||Lesson 6 — Appointments', description: '打电话, 在, 帮忙, 别客气.', lessons: [b6, b6q] },
-    { title: 'Bài 7 — Học tiếng Trung|||Lesson 7 — Studying Chinese', description: '学, 写字, 说, 太…了, 复习/预习, 比.', lessons: [b7, b7q] },
-    { title: 'Bài 8 — Trường lớp|||Lesson 8 — School life', description: '上课, 教室, 图书馆, 以前/以后, 的时候.', lessons: [b8, b8q] },
+    { title: '📚 Course materials|||📚 Tài liệu & lộ trình', description: 'Giáo trình Integrated Chinese, workbook, app, từ điển, YouTube, lộ trình 4 bước.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Track Integrated Chinese, pinyin, thanh điệu, cách học.', lessons: [intro] },
+    { title: 'Lesson 1 — Pinyin & tones|||Bài 1 — Ngữ âm & thanh điệu', description: 'Pinyin, 4 thanh + thanh nhẹ, biến điệu.', lessons: [b1, b1q] },
+    { title: 'Lesson 2 — Greetings & names|||Bài 2 — Chào hỏi & tên', description: '你好, 请问, 贵姓, 叫什么名字; 姓 vs 叫, 呢.', lessons: [b2, b2q] },
+    { title: 'Lesson 3 — Family|||Bài 3 — Gia đình', description: '家, 有, 几口人, 都, 老师/学生.', lessons: [b3, b3q] },
+    { title: 'Lesson 4 — Dates & time|||Bài 4 — Ngày giờ & sinh nhật', description: '年月日星期, 点, 生日, 请客.', lessons: [b4, b4q] },
+    { title: 'Lesson 5 — Hobbies|||Bài 5 — Sở thích', description: '喜欢, 看电影, 唱歌跳舞, 觉得, 因为…所以…', lessons: [b5, b5q] },
+    { title: 'Lesson 6 — Appointments|||Bài 6 — Thăm hỏi & sắp xếp', description: '打电话, 在, 帮忙, 别客气.', lessons: [b6, b6q] },
+    { title: 'Lesson 7 — Studying Chinese|||Bài 7 — Học tiếng Trung', description: '学, 写字, 说, 太…了, 复习/预习, 比.', lessons: [b7, b7q] },
+    { title: 'Lesson 8 — School life|||Bài 8 — Trường lớp', description: '上课, 教室, 图书馆, 以前/以后, 的时候.', lessons: [b8, b8q] },
   ],
 };

@@ -191,7 +191,7 @@ Giá dưới mức cân bằng -> Qd &gt; Qs -> 短缺 (duǎnquē) thiếu hụt
 
 const c2q = quiz('cme501-quiz-2', 'Quiz 2 — Supply & demand|||Quiz 2 — Cung & cầu', [
   { id: 'q1', question: 'Quy luật cầu (需求定律, xūqiú dìnglǜ) phát biểu điều gì?', options: ['Giá tăng thì lượng cầu tăng', 'Giá tăng thì lượng cầu giảm (các yếu tố khác không đổi)', 'Giá không ảnh hưởng tới lượng cầu', 'Lượng cầu chỉ phụ thuộc thu nhập'], correctIndex: 1, explanation: 'Quy luật cầu: giá và lượng cầu quan hệ nghịch biến.' },
-  { id: 'q2', question: 'Tại giá cao hơn giá cân bằng (均衡价格), điều gì xảy ra?', options: ['Xuất hiện thiếu hụt (短缺)', 'Xuất hiện dư thừa (过剩), Qs &gt; Qd', 'Thị trường vẫn cân bằng', 'Đường cầu dịch chuyển'], correctIndex: 1, explanation: 'Giá cao hơn cân bằng → cung vượt cầu → dư thừa (过剩), tạo áp lực giảm giá.' },
+  { id: 'q2', question: 'Tại giá cao hơn giá cân bằng (均衡价格), điều gì xảy ra?', options: ['Xuất hiện thiếu hụt (短缺)', 'Xuất hiện dư thừa (过剩), Qs > Qd', 'Thị trường vẫn cân bằng', 'Đường cầu dịch chuyển'], correctIndex: 1, explanation: 'Giá cao hơn cân bằng → cung vượt cầu → dư thừa (过剩), tạo áp lực giảm giá.' },
   { id: 'q3', question: 'Thu nhập người tiêu dùng tăng (hàng hoá thông thường) sẽ làm gì?', options: ['Di chuyển dọc đường cầu hiện tại', 'Dịch chuyển toàn bộ đường cầu sang phải', 'Dịch chuyển đường cung sang trái', 'Không ảnh hưởng gì tới thị trường'], correctIndex: 1, explanation: 'Thay đổi thu nhập là yếu tố ngoài giá → dịch chuyển cả đường cầu (需求), không phải di chuyển dọc đường.' },
 ]);
 
@@ -235,7 +235,7 @@ const c3 = doc('cme501-3-1-elasticity', '3.1 — Elasticity|||3.1 — Độ co g
   ]]);
 
 const c3q = quiz('cme501-quiz-3', 'Quiz 3 — Elasticity|||Quiz 3 — Độ co giãn', [
-  { id: 'q1', question: 'Nếu |Ed| &gt; 1 (富有弹性, fùyǒu tánxìng), cầu được gọi là?', options: ['Co giãn ít (inelastic)', 'Co giãn nhiều (elastic)', 'Co giãn đơn vị', 'Không co giãn'], correctIndex: 1, explanation: '|Ed| &gt; 1 nghĩa là lượng cầu phản ứng mạnh hơn phần trăm thay đổi giá → co giãn nhiều.' },
+  { id: 'q1', question: 'Nếu |Ed| > 1 (富有弹性, fùyǒu tánxìng), cầu được gọi là?', options: ['Co giãn ít (inelastic)', 'Co giãn nhiều (elastic)', 'Co giãn đơn vị', 'Không co giãn'], correctIndex: 1, explanation: '|Ed| > 1 nghĩa là lượng cầu phản ứng mạnh hơn phần trăm thay đổi giá → co giãn nhiều.' },
   { id: 'q2', question: 'Doanh nghiệp có cầu co giãn NHIỀU (富有弹性) nên làm gì để tăng doanh thu?', options: ['Tăng giá', 'Giảm giá', 'Giữ nguyên giá và sản lượng', 'Không liên quan tới giá'], correctIndex: 1, explanation: 'Cầu co giãn nhiều: giảm giá làm lượng bán tăng mạnh hơn tỉ lệ giảm giá → doanh thu tăng.' },
   { id: 'q3', question: '交叉价格弹性 (jiāochā jiàgé tánxìng) dương cho biết hai hàng hoá là?', options: ['Hàng bổ sung (complements)', 'Hàng thay thế (substitutes)', 'Hàng thứ cấp (inferior)', 'Hàng xa xỉ (luxury)'], correctIndex: 1, explanation: 'Co giãn chéo dương: giá hàng A tăng làm cầu hàng B tăng → hai hàng là thay thế cho nhau.' },
 ]);
@@ -413,7 +413,7 @@ Quy tắc thuê lao động: doanh nghiệp thuê thêm lao động khi
 const c7q = quiz('cme501-quiz-7', 'Quiz 7 — Factor markets|||Quiz 7 — Thị trường yếu tố sản xuất', [
   { id: 'q1', question: '劳动力市场 (láodònglì shìchǎng) là thị trường của yếu tố sản xuất nào?', options: ['Đất đai', 'Vốn', 'Lao động', 'Doanh nghiệp'], correctIndex: 2, explanation: '劳动力市场 nghĩa là thị trường lao động, nơi giao dịch sức lao động lấy tiền lương.' },
   { id: 'q2', question: '地租 (dìzū) là khoản thu nhập trả cho yếu tố sản xuất nào?', options: ['Lao động', 'Đất đai / tài nguyên', 'Vốn tài chính', 'Năng lực kinh doanh'], correctIndex: 1, explanation: '地租 (địa tô) là khoản trả cho việc sử dụng đất đai và tài nguyên thiên nhiên.' },
-  { id: 'q3', question: 'Doanh nghiệp nên thuê thêm lao động khi nào theo quy tắc năng suất biên?', options: ['Khi VMPL &gt; tiền lương (工资)', 'Khi VMPL &lt; tiền lương', 'Khi lợi nhuận (利润) bằng 0', 'Khi lãi suất (利息) tăng'], correctIndex: 0, explanation: 'Thuê thêm lao động còn có lợi khi giá trị sản phẩm biên còn lớn hơn tiền lương phải trả.' },
+  { id: 'q3', question: 'Doanh nghiệp nên thuê thêm lao động khi nào theo quy tắc năng suất biên?', options: ['Khi VMPL > tiền lương (工资)', 'Khi VMPL < tiền lương', 'Khi lợi nhuận (利润) bằng 0', 'Khi lãi suất (利息) tăng'], correctIndex: 0, explanation: 'Thuê thêm lao động còn có lợi khi giá trị sản phẩm biên còn lớn hơn tiền lương phải trả.' },
 ]);
 
 const c8 = doc('cme501-8-1-market-failure-glossary', '8.1 — Market failure, externalities & glossary review|||8.1 — Thất bại thị trường, ngoại ứng & ôn tập thuật ngữ',
@@ -497,15 +497,15 @@ export default {
     requirements: 'Trình độ tiếng Trung cơ bản-trung cấp theo khung chương trình Ngôn ngữ Trung FPTU. Không cần nền tảng kinh tế trước đó — mọi khái niệm được xây từ đầu.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình 高鸿业 & Pindyck (trích dẫn), tài liệu chính thức, YouTube, công cụ tra từ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Kinh tế vi mô là gì, khác vĩ mô ra sao, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Nhập môn & thị trường|||Chapter 1 — Introduction & markets', description: 'Khan hiếm, chi phí cơ hội, PPF, thị trường.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Cung, cầu & giá cân bằng|||Chapter 2 — Supply, demand & equilibrium', description: 'Quy luật cung-cầu, giá cân bằng, thiếu hụt & dư thừa.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Độ co giãn|||Chapter 3 — Elasticity', description: 'Co giãn giá, thu nhập, chéo.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Lý thuyết người tiêu dùng|||Chapter 4 — Consumer behavior theory', description: 'Hữu dụng, đường bàng quan, cân bằng người tiêu dùng.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Sản xuất & chi phí|||Chapter 5 — Production & cost theory', description: 'Hàm sản xuất, sản phẩm biên, các loại chi phí.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Cạnh tranh hoàn hảo & độc quyền|||Chapter 6 — Perfect competition & monopoly', description: 'Cấu trúc thị trường, quy tắc MR=MC.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Thị trường yếu tố sản xuất|||Chapter 7 — Factor markets & income distribution', description: 'Lao động, tiền lương, địa tô, lãi suất, lợi nhuận.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Thất bại thị trường & ngoại ứng|||Chapter 8 — Market failure, externalities & review', description: 'Ngoại ứng, hàng hoá công cộng, ôn tập thuật ngữ.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình 高鸿业 & Pindyck (trích dẫn), tài liệu chính thức, YouTube, công cụ tra từ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Kinh tế vi mô là gì, khác vĩ mô ra sao, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Introduction & markets|||Chương 1 — Nhập môn & thị trường', description: 'Khan hiếm, chi phí cơ hội, PPF, thị trường.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Supply, demand & equilibrium|||Chương 2 — Cung, cầu & giá cân bằng', description: 'Quy luật cung-cầu, giá cân bằng, thiếu hụt & dư thừa.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Elasticity|||Chương 3 — Độ co giãn', description: 'Co giãn giá, thu nhập, chéo.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Consumer behavior theory|||Chương 4 — Lý thuyết người tiêu dùng', description: 'Hữu dụng, đường bàng quan, cân bằng người tiêu dùng.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Production & cost theory|||Chương 5 — Sản xuất & chi phí', description: 'Hàm sản xuất, sản phẩm biên, các loại chi phí.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Perfect competition & monopoly|||Chương 6 — Cạnh tranh hoàn hảo & độc quyền', description: 'Cấu trúc thị trường, quy tắc MR=MC.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Factor markets & income distribution|||Chương 7 — Thị trường yếu tố sản xuất', description: 'Lao động, tiền lương, địa tô, lãi suất, lợi nhuận.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Market failure, externalities & review|||Chương 8 — Thất bại thị trường & ngoại ứng', description: 'Ngoại ứng, hàng hoá công cộng, ôn tập thuật ngữ.', lessons: [c8, c8q] },
   ],
 };

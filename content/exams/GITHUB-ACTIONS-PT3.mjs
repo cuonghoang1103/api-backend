@@ -300,8 +300,8 @@ export default {
             'A test is known to fail about 20% of the time. From the course:' + code(
               'p (ty le hong that)   P(hong roi xanh)   P(xanh 2 lan lien)\n' +
               '------------------------------------------------------------\n' +
-              '        20%                 16,0%                64,0%\n' +
-              '         5%                  4,8%                90,2%\n' +
+              '        20%                 16.0%                64.0%\n' +
+              '         5%                  4.8%                90.2%\n' +
               '\n' +
               'neu ty le hong that la 20%: can 14 lan xanh lien tiep de tin 95%\n' +
               'neu ty le hong that la  5%: can 59 lan xanh lien tiep de tin 95%',
@@ -377,7 +377,7 @@ export default {
           prompt: B(
             'The course measured V8\'s default heap ceiling on the machine the lessons were written on:' + code(
               "$ node -e 'console.log(require(\"v8\").getHeapStatistics().heap_size_limit)'\n" +
-              'heap_size_limit = 8.240 MB\n' +
+              'heap_size_limit = 8,240 MB\n' +
               '\n' +
               'may do: 4 nhan · RAM 15Gi · node v22.22.2',
             ) + 'How should that number be used?',

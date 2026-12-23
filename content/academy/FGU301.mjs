@@ -302,10 +302,10 @@ export default {
     requirements: 'C# cơ bản. Cần cài Unity Hub + Unity Editor.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Unity, GameObject–Component.', lessons: [intro] },
-    { title: 'Chương 1 — Trình soạn & script|||Chapter 1 — Editor & scripting', description: 'Cửa sổ Unity, Transform, MonoBehaviour.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Vật lý|||Chapter 2 — Physics', description: 'Rigidbody, Collider, trigger.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Hoạt ảnh & UI|||Chapter 3 — Animation & UI', description: 'Animator, Canvas, Button.', lessons: [c3, c3q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Unity, GameObject–Component.', lessons: [intro] },
+    { title: 'Chapter 1 — Editor & scripting|||Chương 1 — Trình soạn & script', description: 'Cửa sổ Unity, Transform, MonoBehaviour.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Physics|||Chương 2 — Vật lý', description: 'Rigidbody, Collider, trigger.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Animation & UI|||Chương 3 — Hoạt ảnh & UI', description: 'Animator, Canvas, Button.', lessons: [c3, c3q] },
   ],
 };

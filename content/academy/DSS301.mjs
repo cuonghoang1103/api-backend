@@ -146,9 +146,9 @@ const c1 = doc('dss301-1-1-what-is-dss', '1.1 — What a DSS is|||1.1 — DSS l�
   ]]);
 
 const c1q = quiz('dss301-quiz-1', 'Quiz 1 — What a DSS is|||Quiz 1 — DSS là gì', [
-  { id: 'q1', question: 'Loại quyết định nào là "vùng đắc địa" của DSS?', options: ['Có cấu trúc|||Structured', 'Bán cấu trúc|||Semi-structured', 'Phi cấu trúc|||Unstructured', 'Không loại nào|||None'], correctIndex: 1, explanation: 'DSS mạnh nhất ở quyết định bán cấu trúc — vừa luật vừa phán đoán.' },
-  { id: 'q2', question: 'DSS chủ yếu nâng điều gì?', options: ['Chỉ tốc độ xử lý|||Speed only', 'Hiệu quả quyết định (quyết định tốt hơn)|||Decision effectiveness', 'Thay thế hẳn người quyết định|||Replacing the decider', 'Dung lượng đĩa|||Disk space'], correctIndex: 1, explanation: 'DSS hỗ trợ, con người vẫn quyết; mục tiêu là quyết định tốt hơn.' },
-  { id: 'q3', question: 'DSS dùng mô hình tối ưu/mô phỏng thuộc nhóm nào của Power?', options: ['Hướng dữ liệu|||Data-driven', 'Hướng mô hình|||Model-driven', 'Hướng tài liệu|||Document-driven', 'Hướng giao tiếp|||Communication-driven'], correctIndex: 1, explanation: 'Model-driven DSS xoay quanh mô hình (vd Solver).' },
+  { id: 'q1', question: 'Loại quyết định nào là "vùng đắc địa" của DSS?', options: ['Structured|||Có cấu trúc', 'Semi-structured|||Bán cấu trúc', 'Unstructured|||Phi cấu trúc', 'None|||Không loại nào'], correctIndex: 1, explanation: 'DSS mạnh nhất ở quyết định bán cấu trúc — vừa luật vừa phán đoán.' },
+  { id: 'q2', question: 'DSS chủ yếu nâng điều gì?', options: ['Speed only|||Chỉ tốc độ xử lý', 'Decision effectiveness|||Hiệu quả quyết định (quyết định tốt hơn)', 'Replacing the decider|||Thay thế hẳn người quyết định', 'Disk space|||Dung lượng đĩa'], correctIndex: 1, explanation: 'DSS hỗ trợ, con người vẫn quyết; mục tiêu là quyết định tốt hơn.' },
+  { id: 'q3', question: 'DSS dùng mô hình tối ưu/mô phỏng thuộc nhóm nào của Power?', options: ['Data-driven|||Hướng dữ liệu', 'Model-driven|||Hướng mô hình', 'Document-driven|||Hướng tài liệu', 'Communication-driven|||Hướng giao tiếp'], correctIndex: 1, explanation: 'Model-driven DSS xoay quanh mô hình (vd Solver).' },
 ]);
 
 const c2 = doc('dss301-2-1-decision-process', '2.1 — The decision-making process & models|||2.1 — Quy trình ra quyết định & mô hình',
@@ -202,8 +202,8 @@ const c2 = doc('dss301-2-1-decision-process', '2.1 — The decision-making proce
 
 const c2q = quiz('dss301-quiz-2', 'Quiz 2 — Decision process|||Quiz 2 — Quy trình quyết định', [
   { id: 'q1', question: 'Thứ tự đúng ba pha lõi của Simon?', options: ['Choice → Design → Intelligence', 'Intelligence → Design → Choice', 'Design → Choice → Intelligence', 'Intelligence → Choice → Design'], correctIndex: 1, explanation: 'Trí tuệ (tìm vấn đề) → Thiết kế (dựng phương án) → Lựa chọn (chọn).' },
-  { id: 'q2', question: 'Trong mô hình quyết định, "biến quyết định" là gì?', options: ['Thứ ta không kiểm soát được|||Uncontrollable', 'Thứ ta điều khiển được (vd giá, sản lượng)|||What we control', 'Hàm mục tiêu|||The objective', 'Ràng buộc ngân sách|||A constraint'], correctIndex: 1, explanation: 'Biến quyết định là các lựa chọn ta điều khiển được.' },
-  { id: 'q3', question: '"Satisficing" (Simon) nghĩa là?', options: ['Luôn tìm lời giải tối ưu tuyệt đối|||Always optimal', 'Chấp nhận phương án "đủ tốt" dưới giới hạn|||Accept good-enough', 'Bỏ qua mọi ràng buộc|||Ignore constraints', 'Chỉ dùng trực giác|||Pure intuition'], correctIndex: 1, explanation: 'Hợp lý có giới hạn: chọn phương án đủ tốt, không nhất thiết tối ưu.' },
+  { id: 'q2', question: 'Trong mô hình quyết định, "biến quyết định" là gì?', options: ['Uncontrollable|||Thứ ta không kiểm soát được', 'What we control|||Thứ ta điều khiển được (vd giá, sản lượng)', 'The objective|||Hàm mục tiêu', 'A constraint|||Ràng buộc ngân sách'], correctIndex: 1, explanation: 'Biến quyết định là các lựa chọn ta điều khiển được.' },
+  { id: 'q3', question: '"Satisficing" (Simon) nghĩa là?', options: ['Always optimal|||Luôn tìm lời giải tối ưu tuyệt đối', 'Accept good-enough|||Chấp nhận phương án "đủ tốt" dưới giới hạn', 'Ignore constraints|||Bỏ qua mọi ràng buộc', 'Pure intuition|||Chỉ dùng trực giác'], correctIndex: 1, explanation: 'Hợp lý có giới hạn: chọn phương án đủ tốt, không nhất thiết tối ưu.' },
 ]);
 
 const c3 = doc('dss301-3-1-architecture', '3.1 — DSS architecture|||3.1 — Kiến trúc DSS',
@@ -250,9 +250,9 @@ const c3 = doc('dss301-3-1-architecture', '3.1 — DSS architecture|||3.1 — Ki
   ]]);
 
 const c3q = quiz('dss301-quiz-3', 'Quiz 3 — DSS architecture|||Quiz 3 — Kiến trúc DSS', [
-  { id: 'q1', question: 'Phân hệ nào chứa "kho mô hình (model base)"?', options: ['Quản lý dữ liệu|||Data management', 'Quản lý mô hình|||Model management', 'Giao diện người dùng|||User interface', 'Phân hệ tri thức|||Knowledge subsystem'], correctIndex: 1, explanation: 'Model management chứa model base và phần mềm chạy mô hình.' },
-  { id: 'q2', question: 'Phân hệ nào của DSS là TUỲ CHỌN và làm nó "thông minh"?', options: ['Quản lý dữ liệu|||Data', 'Giao diện người dùng|||UI', 'Phân hệ tri thức (knowledge-based)|||Knowledge-based', 'Kho dữ liệu|||Warehouse'], correctIndex: 2, explanation: 'Phân hệ tri thức cung cấp luật/chuyên môn — không bắt buộc.' },
-  { id: 'q3', question: 'Phân hệ nào quyết định phần lớn việc người dùng có chịu dùng DSS không?', options: ['Giao diện (dialog) người dùng|||User interface', 'Quản lý mô hình|||Model management', 'DBMS', 'Phân hệ tri thức|||Knowledge'], correctIndex: 0, explanation: 'Giao diện/đối thoại thường là phần make-or-break của DSS.' },
+  { id: 'q1', question: 'Phân hệ nào chứa "kho mô hình (model base)"?', options: ['Data management|||Quản lý dữ liệu', 'Model management|||Quản lý mô hình', 'User interface|||Giao diện người dùng', 'Knowledge subsystem|||Phân hệ tri thức'], correctIndex: 1, explanation: 'Model management chứa model base và phần mềm chạy mô hình.' },
+  { id: 'q2', question: 'Phân hệ nào của DSS là TUỲ CHỌN và làm nó "thông minh"?', options: ['Data|||Quản lý dữ liệu', 'UI|||Giao diện người dùng', 'Knowledge-based|||Phân hệ tri thức (knowledge-based)', 'Warehouse|||Kho dữ liệu'], correctIndex: 2, explanation: 'Phân hệ tri thức cung cấp luật/chuyên môn — không bắt buộc.' },
+  { id: 'q3', question: 'Phân hệ nào quyết định phần lớn việc người dùng có chịu dùng DSS không?', options: ['User interface|||Giao diện (dialog) người dùng', 'Model management|||Quản lý mô hình', 'DBMS', 'Knowledge|||Phân hệ tri thức'], correctIndex: 0, explanation: 'Giao diện/đối thoại thường là phần make-or-break của DSS.' },
 ]);
 
 const c4 = doc('dss301-4-1-data-and-model', '4.1 — Data & model management|||4.1 — Quản lý dữ liệu & mô hình',
@@ -299,9 +299,9 @@ const c4 = doc('dss301-4-1-data-and-model', '4.1 — Data & model management|||4
   ]]);
 
 const c4q = quiz('dss301-quiz-4', 'Quiz 4 — Data & OLAP|||Quiz 4 — Dữ liệu & OLAP', [
-  { id: 'q1', question: 'Kho dữ liệu (data warehouse) được dựng bằng quá trình nào?', options: ['ETL (rút–biến đổi–nạp)|||ETL', 'OLTP', 'KVL', 'RAID'], correctIndex: 0, explanation: 'ETL rút từ nguồn, biến đổi, nạp vào kho lịch sử tích hợp.' },
+  { id: 'q1', question: 'Kho dữ liệu (data warehouse) được dựng bằng quá trình nào?', options: ['ETL|||ETL (rút–biến đổi–nạp)', 'OLTP', 'KVL', 'RAID'], correctIndex: 0, explanation: 'ETL rút từ nguồn, biến đổi, nạp vào kho lịch sử tích hợp.' },
   { id: 'q2', question: 'Thao tác OLAP đi từ tổng hợp xuống chi tiết (năm → tháng) gọi là?', options: ['Roll-up', 'Drill-down', 'Slice', 'Pivot'], correctIndex: 1, explanation: 'Drill-down: đi xuống mức chi tiết hơn; roll-up thì ngược lại.' },
-  { id: 'q3', question: 'So với OLTP, kho dữ liệu (OLAP) chủ yếu phục vụ?', options: ['Nhiều giao dịch ghi nhỏ|||Small writes', 'Đọc phân tích trên dữ liệu lịch sử, tổng hợp|||Analytical reads', 'Sao lưu đĩa|||Disk backup', 'Xác thực đăng nhập|||Login auth'], correctIndex: 1, explanation: 'OLTP vận hành; kho dữ liệu để phân tích dữ liệu lịch sử.' },
+  { id: 'q3', question: 'So với OLTP, kho dữ liệu (OLAP) chủ yếu phục vụ?', options: ['Small writes|||Nhiều giao dịch ghi nhỏ', 'Analytical reads|||Đọc phân tích trên dữ liệu lịch sử, tổng hợp', 'Disk backup|||Sao lưu đĩa', 'Login auth|||Xác thực đăng nhập'], correctIndex: 1, explanation: 'OLTP vận hành; kho dữ liệu để phân tích dữ liệu lịch sử.' },
 ]);
 
 const c5 = doc('dss301-5-1-whatif-optimization', '5.1 — What-if analysis & optimization|||5.1 — Phân tích what-if & tối ưu',
@@ -346,9 +346,9 @@ Ràng buộc  2*A + 1*B &lt;= 100   (lao động)
   ]]);
 
 const c5q = quiz('dss301-quiz-5', 'Quiz 5 — What-if & optimization|||Quiz 5 — What-if & tối ưu', [
-  { id: 'q1', question: '"Goal seek" khác "what-if" ở chỗ?', options: ['Cố định đầu ra, tìm đầu vào cần thiết|||Fix output, find input', 'Đặt đầu vào rồi xem đầu ra|||Set input, read output', 'Chạy mô hình ngẫu nhiên|||Random runs', 'Không dùng mô hình|||No model'], correctIndex: 0, explanation: 'Goal seek đi ngược: biết mục tiêu đầu ra, tìm đầu vào.' },
-  { id: 'q2', question: 'Bài toán "tối đa lợi nhuận dưới ràng buộc tài nguyên" thường giải bằng?', options: ['Phân tích độ nhạy|||Sensitivity', 'Quy hoạch tuyến tính / Solver (tối ưu)|||Linear programming', 'Drill-down', 'ETL'], correctIndex: 1, explanation: 'Đây là tối ưu — quy hoạch tuyến tính, giải bằng Solver.' },
-  { id: 'q3', question: 'Mô phỏng Monte Carlo phù hợp nhất khi?', options: ['Mọi đầu vào đã biết chắc|||Inputs certain', 'Đầu vào bất định, cần dải kết quả & xác suất|||Uncertain inputs', 'Chỉ có một phương án|||One option', 'Không có mô hình|||No model'], correctIndex: 1, explanation: 'Monte Carlo lặp nhiều lần với đầu vào ngẫu nhiên → phân phối kết quả.' },
+  { id: 'q1', question: '"Goal seek" khác "what-if" ở chỗ?', options: ['Fix output, find input|||Cố định đầu ra, tìm đầu vào cần thiết', 'Set input, read output|||Đặt đầu vào rồi xem đầu ra', 'Random runs|||Chạy mô hình ngẫu nhiên', 'No model|||Không dùng mô hình'], correctIndex: 0, explanation: 'Goal seek đi ngược: biết mục tiêu đầu ra, tìm đầu vào.' },
+  { id: 'q2', question: 'Bài toán "tối đa lợi nhuận dưới ràng buộc tài nguyên" thường giải bằng?', options: ['Sensitivity|||Phân tích độ nhạy', 'Linear programming|||Quy hoạch tuyến tính / Solver (tối ưu)', 'Drill-down', 'ETL'], correctIndex: 1, explanation: 'Đây là tối ưu — quy hoạch tuyến tính, giải bằng Solver.' },
+  { id: 'q3', question: 'Mô phỏng Monte Carlo phù hợp nhất khi?', options: ['Inputs certain|||Mọi đầu vào đã biết chắc', 'Uncertain inputs|||Đầu vào bất định, cần dải kết quả & xác suất', 'One option|||Chỉ có một phương án', 'No model|||Không có mô hình'], correctIndex: 1, explanation: 'Monte Carlo lặp nhiều lần với đầu vào ngẫu nhiên → phân phối kết quả.' },
 ]);
 
 const c6 = doc('dss301-6-1-group-and-spatial', '6.1 — Group & spatial DSS|||6.1 — DSS nhóm & không gian',
@@ -383,9 +383,9 @@ const c6 = doc('dss301-6-1-group-and-spatial', '6.1 — Group & spatial DSS|||6.
   ]]);
 
 const c6q = quiz('dss301-quiz-6', 'Quiz 6 — Group & spatial DSS|||Quiz 6 — DSS nhóm & không gian', [
-  { id: 'q1', question: 'GDSS dùng "nhập & bỏ phiếu ẩn danh" chủ yếu để?', options: ['Tăng tốc mạng|||Faster network', 'Giảm tổn thất quy trình (áp đảo, ngại nói)|||Reduce process loss', 'Lưu ít dữ liệu hơn|||Save storage', 'Mã hoá dữ liệu|||Encryption'], correctIndex: 1, explanation: 'Ẩn danh giúp ý tưởng xét theo giá trị, giảm áp đảo/tư duy bầy đàn.' },
-  { id: 'q2', question: 'DSS không gian (Spatial DSS) thường tích hợp công nghệ nào?', options: ['GIS (hệ thông tin địa lý)|||GIS', 'OLTP', 'RAID', 'ETL'], correctIndex: 0, explanation: 'Spatial DSS gắn GIS để phân tích quyết định theo vị trí.' },
-  { id: 'q3', question: 'Bài toán nào hợp nhất với DSS không gian?', options: ['Chọn vị trí mở cửa hàng / vạch tuyến giao hàng|||Store siting / routing', 'Tính lương nhân viên|||Payroll', 'Sắp xếp email|||Email sorting', 'Nén ảnh|||Image compression'], correctIndex: 0, explanation: 'Quyết định có chiều vị trí (siting, routing) là sở trường của spatial DSS.' },
+  { id: 'q1', question: 'GDSS dùng "nhập & bỏ phiếu ẩn danh" chủ yếu để?', options: ['Faster network|||Tăng tốc mạng', 'Reduce process loss|||Giảm tổn thất quy trình (áp đảo, ngại nói)', 'Save storage|||Lưu ít dữ liệu hơn', 'Encryption|||Mã hoá dữ liệu'], correctIndex: 1, explanation: 'Ẩn danh giúp ý tưởng xét theo giá trị, giảm áp đảo/tư duy bầy đàn.' },
+  { id: 'q2', question: 'DSS không gian (Spatial DSS) thường tích hợp công nghệ nào?', options: ['GIS|||GIS (hệ thông tin địa lý)', 'OLTP', 'RAID', 'ETL'], correctIndex: 0, explanation: 'Spatial DSS gắn GIS để phân tích quyết định theo vị trí.' },
+  { id: 'q3', question: 'Bài toán nào hợp nhất với DSS không gian?', options: ['Store siting / routing|||Chọn vị trí mở cửa hàng / vạch tuyến giao hàng', 'Payroll|||Tính lương nhân viên', 'Email sorting|||Sắp xếp email', 'Image compression|||Nén ảnh'], correctIndex: 0, explanation: 'Quyết định có chiều vị trí (siting, routing) là sở trường của spatial DSS.' },
 ]);
 
 const c7 = doc('dss301-7-1-expert-intelligent', '7.1 — Expert systems & intelligent DSS|||7.1 — Hệ chuyên gia & DSS thông minh',
@@ -424,9 +424,9 @@ THEN chẩn đoán = sởi  (độ tin 0.8)
   ]]);
 
 const c7q = quiz('dss301-quiz-7', 'Quiz 7 — Expert & intelligent DSS|||Quiz 7 — Hệ chuyên gia & DSS thông minh', [
-  { id: 'q1', question: 'Hai phần lõi của một hệ chuyên gia là?', options: ['Cơ sở tri thức + máy suy diễn|||Knowledge base + inference engine', 'CPU + RAM', 'OLTP + OLAP', 'ETL + kho dữ liệu|||ETL + warehouse'], correctIndex: 0, explanation: 'ES = knowledge base (luật) + inference engine (suy diễn).' },
-  { id: 'q2', question: 'Tri thức trong hệ chuyên gia cổ điển được biểu diễn chủ yếu bằng?', options: ['Luật IF-THEN|||IF-THEN rules', 'Bảng quan hệ|||Relational tables', 'Sóng sin|||Sine waves', 'Bản đồ GIS|||GIS maps'], correctIndex: 0, explanation: 'ES suy luận trên các luật IF-THEN elicit từ chuyên gia.' },
-  { id: 'q3', question: 'Nhược điểm điển hình của hệ chuyên gia là?', options: ['Chạy quá nhanh|||Too fast', 'Dễ vỡ ngoài phạm vi hẹp, thiếu lẽ thường|||Brittle, no common sense', 'Không nhất quán|||Inconsistent', 'Không giải thích được|||No explanation'], correctIndex: 1, explanation: 'ES giòn ngoài domain hẹp, khó bảo trì luật, thiếu common sense.' },
+  { id: 'q1', question: 'Hai phần lõi của một hệ chuyên gia là?', options: ['Knowledge base + inference engine|||Cơ sở tri thức + máy suy diễn', 'CPU + RAM', 'OLTP + OLAP', 'ETL + warehouse|||ETL + kho dữ liệu'], correctIndex: 0, explanation: 'ES = knowledge base (luật) + inference engine (suy diễn).' },
+  { id: 'q2', question: 'Tri thức trong hệ chuyên gia cổ điển được biểu diễn chủ yếu bằng?', options: ['IF-THEN rules|||Luật IF-THEN', 'Relational tables|||Bảng quan hệ', 'Sine waves|||Sóng sin', 'GIS maps|||Bản đồ GIS'], correctIndex: 0, explanation: 'ES suy luận trên các luật IF-THEN elicit từ chuyên gia.' },
+  { id: 'q3', question: 'Nhược điểm điển hình của hệ chuyên gia là?', options: ['Too fast|||Chạy quá nhanh', 'Brittle, no common sense|||Dễ vỡ ngoài phạm vi hẹp, thiếu lẽ thường', 'Inconsistent|||Không nhất quán', 'No explanation|||Không giải thích được'], correctIndex: 1, explanation: 'ES giòn ngoài domain hẹp, khó bảo trì luật, thiếu common sense.' },
 ]);
 
 const c8 = doc('dss301-8-1-bi-dashboard-trends', '8.1 — BI, dashboards & trends|||8.1 — BI, dashboard & xu hướng',
@@ -466,8 +466,8 @@ const c8 = doc('dss301-8-1-bi-dashboard-trends', '8.1 — BI, dashboards & trend
 
 const c8q = quiz('dss301-quiz-8', 'Quiz 8 — BI & trends|||Quiz 8 — BI & xu hướng', [
   { id: 'q1', question: 'Ba mức phân tích theo thứ tự "trưởng thành" là?', options: ['Prescriptive → predictive → descriptive', 'Descriptive → predictive → prescriptive', 'Predictive → descriptive → prescriptive', 'Descriptive → prescriptive → predictive'], correctIndex: 1, explanation: 'Mô tả (đã xảy ra) → dự đoán (sắp xảy ra) → đề xuất (nên làm gì).' },
-  { id: 'q2', question: 'Phân tích "prescriptive" trả lời câu hỏi nào?', options: ['Đã xảy ra gì?|||What happened?', 'Nên làm gì? (tối ưu/gợi ý)|||What should we do?', 'Dữ liệu lưu ở đâu?|||Where stored?', 'Ai đăng nhập?|||Who logged in?'], correctIndex: 1, explanation: 'Prescriptive khuyến nghị hành động — tối ưu, gợi ý.' },
-  { id: 'q3', question: 'Một dashboard tốt nên?', options: ['Nhồi càng nhiều biểu đồ trang trí càng tốt|||Max chart junk', 'Hiện KPI then chốt, trực quan, nhìn phát hiểu, drill được|||Key KPIs, glanceable, drillable', 'Chỉ hiện bảng số thô|||Raw tables only', 'Ẩn mọi con số|||Hide numbers'], correctIndex: 1, explanation: 'Dashboard tốt: KPI then chốt, trực quan, drill được, ít trang trí thừa.' },
+  { id: 'q2', question: 'Phân tích "prescriptive" trả lời câu hỏi nào?', options: ['What happened?|||Đã xảy ra gì?', 'What should we do?|||Nên làm gì? (tối ưu/gợi ý)', 'Where stored?|||Dữ liệu lưu ở đâu?', 'Who logged in?|||Ai đăng nhập?'], correctIndex: 1, explanation: 'Prescriptive khuyến nghị hành động — tối ưu, gợi ý.' },
+  { id: 'q3', question: 'Một dashboard tốt nên?', options: ['Max chart junk|||Nhồi càng nhiều biểu đồ trang trí càng tốt', 'Key KPIs, glanceable, drillable|||Hiện KPI then chốt, trực quan, nhìn phát hiểu, drill được', 'Raw tables only|||Chỉ hiện bảng số thô', 'Hide numbers|||Ẩn mọi con số'], correctIndex: 1, explanation: 'Dashboard tốt: KPI then chốt, trực quan, drill được, ít trang trí thừa.' },
 ]);
 
 export default {
@@ -488,15 +488,15 @@ export default {
     requirements: 'Nên biết cơ sở dữ liệu cơ bản và dùng bảng tính (Excel). Xem điều kiện tiên quyết của môn trong khung chương trình ngành Hệ thống thông tin trên FLM.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách chuẩn (Turban/Power/Sharda), tài liệu, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'DSS là gì, giải bài toán nào, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — DSS là gì|||Chapter 1 — What a DSS is', description: 'Ra quyết định, loại quyết định Simon, vai trò & phân loại DSS.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Quy trình & mô hình|||Chapter 2 — Process & models', description: 'Simon: intelligence/design/choice; mô hình hoá bài toán.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Kiến trúc DSS|||Chapter 3 — DSS architecture', description: 'Bốn phân hệ: data / model / knowledge / UI.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Dữ liệu & mô hình|||Chapter 4 — Data & models', description: 'Kho dữ liệu, ETL, OLAP; kho mô hình cho DSS.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — What-if & tối ưu|||Chapter 5 — What-if & optimization', description: 'Độ nhạy, goal seek, tối ưu (Solver), mô phỏng.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — DSS nhóm & không gian|||Chapter 6 — Group & spatial DSS', description: 'GDSS, spatial DSS/GIS, cộng tác.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Hệ chuyên gia & DSS thông minh|||Chapter 7 — Expert & intelligent DSS', description: 'Expert system, luật IF-THEN, AI/ML trong DSS.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — BI, dashboard & xu hướng|||Chapter 8 — BI, dashboards & trends', description: 'BI, dashboard/KPI, big data, prescriptive analytics.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách chuẩn (Turban/Power/Sharda), tài liệu, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'DSS là gì, giải bài toán nào, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — What a DSS is|||Chương 1 — DSS là gì', description: 'Ra quyết định, loại quyết định Simon, vai trò & phân loại DSS.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Process & models|||Chương 2 — Quy trình & mô hình', description: 'Simon: intelligence/design/choice; mô hình hoá bài toán.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — DSS architecture|||Chương 3 — Kiến trúc DSS', description: 'Bốn phân hệ: data / model / knowledge / UI.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Data & models|||Chương 4 — Dữ liệu & mô hình', description: 'Kho dữ liệu, ETL, OLAP; kho mô hình cho DSS.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — What-if & optimization|||Chương 5 — What-if & tối ưu', description: 'Độ nhạy, goal seek, tối ưu (Solver), mô phỏng.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Group & spatial DSS|||Chương 6 — DSS nhóm & không gian', description: 'GDSS, spatial DSS/GIS, cộng tác.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Expert & intelligent DSS|||Chương 7 — Hệ chuyên gia & DSS thông minh', description: 'Expert system, luật IF-THEN, AI/ML trong DSS.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — BI, dashboards & trends|||Chương 8 — BI, dashboard & xu hướng', description: 'BI, dashboard/KPI, big data, prescriptive analytics.', lessons: [c8, c8q] },
   ],
 };

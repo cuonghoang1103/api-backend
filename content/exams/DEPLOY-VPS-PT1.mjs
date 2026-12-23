@@ -620,10 +620,10 @@ export default {
           prompt: B(
             'The same rollback, done two ways, on two project sizes (numbers from the course):' +
             code('=== du an nho: 42 tep, 176 KB ===\n' +
-                 '  doi symlink : 6,3 ms\n' +
-                 '  giai nen lai: 13,4 ms\n\n' +
-                 '=== du an that: 12.000 tep, 48 MB ===\n' +
-                 '  doi symlink : 4,8 ms\n' +
+                 '  doi symlink : 6.3 ms\n' +
+                 '  giai nen lai: 13.4 ms\n\n' +
+                 '=== du an that: 12,000 tep, 48 MB ===\n' +
+                 '  doi symlink : 4.8 ms\n' +
                  '  giai nen lai: 590 ms') +
             'The speed is not the main argument. What is?',
             'Cùng một cú lùi bản, làm theo hai cách, trên hai cỡ dự án (số lấy từ giáo trình):' +
@@ -1374,10 +1374,10 @@ export default {
           prompt: B(
             'A first attempt at benchmarking two transports, and the corrected version:' +
             code('════ LAN DAU ════\n' +
-                 '  rsync    310 ms  1.497.754 byte\n' +
+                 '  rsync    310 ms  1,497,754 byte\n' +
                  '  git push 293 ms        586 byte\n\n' +
                  '════ CONG BANG: ca hai deu la lan thu HAI, chi doi mot dong ════\n' +
-                 '  rsync (dich DA co) 295 ms  15.499 byte\n' +
+                 '  rsync (dich DA co) 295 ms  15,499 byte\n' +
                  '  git push           305 ms     565 byte') +
             'The corrected table is still not apples to apples. Which statement is the honest reading of it?',
             'Một lần đo thử đầu tiên giữa hai đường vận chuyển, và bản đã sửa lại:' +

@@ -1141,10 +1141,10 @@ module.exports = {
         timeLimitSeconds: 720,
         questions: [
           {
-            question: 'You write <code>theme: { spacing: { brand: "7px" } }</code> without <code>extend</code>. What happens?|||Bạn viết <code>theme: { spacing: { brand: "7px" } }</code> mà KHÔNG có <code>extend</code>. Chuyện gì xảy ra?',
+            question: 'You write `theme: { spacing: { brand: "7px" } }` without `extend`. What happens?|||Bạn viết `theme: { spacing: { brand: "7px" } }` mà KHÔNG có `extend`. Chuyện gì xảy ra?',
             options: [
-              'The spacing scale becomes exactly that one key — <code>p-4</code>, <code>gap-2</code> and every other spacing utility stop existing, with no error or warning|||Thang spacing trở thành ĐÚNG một khoá đó — <code>p-4</code>, <code>gap-2</code> và mọi tiện ích khoảng cách khác THÔI TỒN TẠI, không lỗi không cảnh báo',
-              '<code>brand</code> is merged into the default scale, same as extend|||<code>brand</code> được trộn vào thang mặc định, y như extend',
+              'The spacing scale becomes exactly that one key — `p-4`, `gap-2` and every other spacing utility stop existing, with no error or warning|||Thang spacing trở thành ĐÚNG một khoá đó — `p-4`, `gap-2` và mọi tiện ích khoảng cách khác THÔI TỒN TẠI, không lỗi không cảnh báo',
+              '`brand` is merged into the default scale, same as extend|||`brand` được trộn vào thang mặc định, y như extend',
               'The build fails with a config validation error|||Bản dựng hỏng với một lỗi xác thực config',
               'Only utilities used in your source are affected|||Chỉ các tiện ích dùng trong mã nguồn của bạn bị ảnh hưởng',
             ],
@@ -1152,7 +1152,7 @@ module.exports = {
             points: 1,
           },
           {
-            question: 'Inside <code>extend</code>, you add <code>colors: { gray: { 500: "#888" } }</code>. What happens to Tailwind\'s other gray shades?|||Bên trong <code>extend</code>, bạn thêm <code>colors: { gray: { 500: "#888" } }</code>. Các sắc xám khác của Tailwind ra sao?',
+            question: 'Inside `extend`, you add `colors: { gray: { 500: "#888" } }`. What happens to Tailwind\'s other gray shades?|||Bên trong `extend`, bạn thêm `colors: { gray: { 500: "#888" } }`. Các sắc xám khác của Tailwind ra sao?',
             options: [
               'They are GONE — the merge is only one level deep, so a family you supply replaces the entire default family of that name, even inside extend|||Chúng BIẾN MẤT — phép trộn chỉ SÂU MỘT TẦNG, nên một họ bạn cung cấp THAY THẾ trọn họ mặc định cùng tên, KỂ CẢ bên trong extend',
               'They are preserved; only gray-500 is overridden|||Chúng được giữ nguyên; chỉ gray-500 bị đè',
@@ -1176,7 +1176,7 @@ module.exports = {
           {
             question: 'Why does the paired-palette design (darkbg + lightbg) fail specifically in THIS repository?|||Vì sao thiết kế bảng-màu-cặp (darkbg + lightbg) thất bại CỤ THỂ trong kho này?',
             options: [
-              'Choosing between a pair requires a <code>dark:</code> variant at every call site, and CLAUDE.md reserves <code>dark:</code> for the Notes wrapper — so there is no sanctioned mechanism to switch|||Chọn giữa một cặp đòi một biến thể <code>dark:</code> ở MỌI chỗ gọi, và CLAUDE.md DÀNH RIÊNG <code>dark:</code> cho vỏ bọc Notes — nên KHÔNG có cơ chế nào được phép để chuyển',
+              'Choosing between a pair requires a `dark:` variant at every call site, and CLAUDE.md reserves `dark:` for the Notes wrapper — so there is no sanctioned mechanism to switch|||Chọn giữa một cặp đòi một biến thể `dark:` ở MỌI chỗ gọi, và CLAUDE.md DÀNH RIÊNG `dark:` cho vỏ bọc Notes — nên KHÔNG có cơ chế nào được phép để chuyển',
               'Tailwind does not support two colours with similar names|||Tailwind không hỗ trợ hai màu có tên giống nhau',
               'The light colours were defined after the dark ones|||Các màu sáng được định nghĩa sau các màu tối',
               'Flat colour values cannot be themed at all|||Giá trị màu phẳng hoàn toàn không đổi theme được',
@@ -1187,7 +1187,7 @@ module.exports = {
           {
             question: 'What single question tests whether a colour name belongs to the semantic layer?|||MỘT câu hỏi nào kiểm được một tên màu có thuộc tầng ngữ nghĩa không?',
             options: [
-              '"If the design changed, would this name become a lie?" — <code>bg-blue-600</code> breaks on rebrand and <code>bg-darkcard</code> breaks on adding a theme; <code>bg-card</code> survives both|||"Nếu thiết kế thay đổi, cái tên này có thành LỜI NÓI DỐI không?" — <code>bg-blue-600</code> vỡ khi đổi thương hiệu và <code>bg-darkcard</code> vỡ khi thêm theme; <code>bg-card</code> sống sót cả hai',
+              '"If the design changed, would this name become a lie?" — `bg-blue-600` breaks on rebrand and `bg-darkcard` breaks on adding a theme; `bg-card` survives both|||"Nếu thiết kế thay đổi, cái tên này có thành LỜI NÓI DỐI không?" — `bg-blue-600` vỡ khi đổi thương hiệu và `bg-darkcard` vỡ khi thêm theme; `bg-card` sống sót cả hai',
               '"Is the name shorter than twelve characters?"|||"Cái tên có ngắn hơn mười hai ký tự không?"',
               '"Does it appear in the default Tailwind palette?"|||"Nó có xuất hiện trong bảng màu mặc định của Tailwind không?"',
               '"Is it used more than 100 times?"|||"Nó có được dùng hơn 100 lần không?"',
@@ -1196,7 +1196,7 @@ module.exports = {
             points: 1,
           },
           {
-            question: 'When renaming <code>darkbg</code> to <code>bg-surface</code> across 641 call sites, which step do people skip — and why does it matter?|||Khi đổi tên <code>darkbg</code> thành <code>bg-surface</code> qua 641 chỗ gọi, người ta bỏ qua bước nào — và vì sao nó quan trọng?',
+            question: 'When renaming `darkbg` to `bg-surface` across 641 call sites, which step do people skip — and why does it matter?|||Khi đổi tên `darkbg` thành `bg-surface` qua 641 chỗ gọi, người ta bỏ qua bước nào — và vì sao nó quan trọng?',
             options: [
               'Pointing the new variable at the OLD value first, so the two names are synonyms — without it, every visual difference during migration is ambiguous between a rename bug and an intended colour change|||TRỎ biến mới vào giá trị CŨ trước, để hai cái tên thành ĐỒNG NGHĨA — không có bước ấy, mọi khác biệt thị giác lúc di trú đều MƠ HỒ giữa một con bọ đổi tên và một cú đổi màu có chủ ý',
               'Deleting the old name immediately to prevent drift|||Xoá cái tên cũ NGAY để chặn trôi dạt',
@@ -1209,7 +1209,7 @@ module.exports = {
           {
             question: 'An audit reported six animations with no reduced-motion guard. The claim was false. What was the methodological error?|||Một cuộc soát báo sáu hoạt ảnh không có chốt giảm-chuyển-động. Lời khẳng định ấy SAI. Sai lầm về PHƯƠNG PHÁP là gì?',
             options: [
-              'It checked only ONE of two possible mechanisms — the <code>motion-reduce:</code> variant — and missed the CSS media query guarding the same classes by name. Enumerate the mechanisms before reporting an absence|||Nó chỉ kiểm MỘT trong HAI cơ chế khả dĩ — biến thể <code>motion-reduce:</code> — và bỏ sót media query CSS chốt chính các lớp ấy theo tên. Hãy LIỆT KÊ các cơ chế trước khi báo cáo một sự VẮNG MẶT',
+              'It checked only ONE of two possible mechanisms — the `motion-reduce:` variant — and missed the CSS media query guarding the same classes by name. Enumerate the mechanisms before reporting an absence|||Nó chỉ kiểm MỘT trong HAI cơ chế khả dĩ — biến thể `motion-reduce:` — và bỏ sót media query CSS chốt chính các lớp ấy theo tên. Hãy LIỆT KÊ các cơ chế trước khi báo cáo một sự VẮNG MẶT',
               'It searched .tsx files but the animations are in .jsx|||Nó tìm trong file .tsx nhưng hoạt ảnh nằm trong .jsx',
               'The animations were unused, so the question did not apply|||Các hoạt ảnh không được dùng, nên câu hỏi không áp dụng',
               'It used grep instead of an AST parser|||Nó dùng grep thay vì một bộ phân tích AST',

@@ -1891,7 +1891,7 @@ node stk.mjs                                     <span class="tok-comment">  # 2
         timeLimitSeconds: 600,
         questions: [
           {
-            question: 'A client complains &quot;chat not receiving new messages&quot;. Where do you start?|||Client than phiền &quot;chat không nhận tin mới&quot;. Bạn bắt đầu ở đâu?',
+            question: 'A client complains "chat not receiving new messages". Where do you start?|||Client than phiền "chat không nhận tin mới". Bạn bắt đầu ở đâu?',
             options: [
               'Q1: Is the client connected? Check DevTools Network → WS tab for 101 status. Without confirming connect, Q2-Q4 don\'t apply|||Q1: Client có connected không? Kiểm DevTools Network → WS tab status 101. Không confirm connect, Q2-Q4 không apply',
               'Add console.log everywhere and deploy|||Thêm console.log khắp nơi và deploy',
@@ -1902,7 +1902,7 @@ node stk.mjs                                     <span class="tok-comment">  # 2
             points: 1,
           },
           {
-            question: 'You see event <code>42[&quot;msg&quot;,...]</code> in DevTools Messages tab but no handler fires. Which Q are we at?|||Bạn thấy event <code>42[&quot;msg&quot;,...]</code> trong DevTools Messages tab nhưng handler không fire. Q nào?',
+            question: 'You see event `42["msg",...]` in DevTools Messages tab but no handler fires. Which Q are we at?|||Bạn thấy event `42["msg",...]` trong DevTools Messages tab nhưng handler không fire. Q nào?',
             options: [
               'Q3: handler running? Q2 passed (event on wire). Common causes: event name typo, wrong socket instance, wrong namespace, handler registered too late|||Q3: handler running? Q2 pass (event trên wire). Common causes: event name typo, sai socket instance, sai namespace, handler đăng ký muộn',
               'Q1: connection|||Q1: connection',
@@ -1913,9 +1913,9 @@ node stk.mjs                                     <span class="tok-comment">  # 2
             points: 1,
           },
           {
-            question: 'Cluster with 4 workers. Users report ~25% of chat messages arrive. What&#39;s the bug?|||Cluster 4 worker. User báo ~25% chat message đến. Bug là gì?',
+            question: 'Cluster with 4 workers. Users report ~25% of chat messages arrive. What\'s the bug?|||Cluster 4 worker. User báo ~25% chat message đến. Bug là gì?',
             options: [
-              'Redis adapter not attached — emit only reaches sockets on the emitting worker, others miss. Fix: verify REDIS_URL and check log for &quot;adapter attached&quot;|||Redis adapter chưa attach — emit chỉ đến socket trên emitting worker, others miss. Fix: verify REDIS_URL và check log &quot;adapter attached&quot;',
+              'Redis adapter not attached — emit only reaches sockets on the emitting worker, others miss. Fix: verify REDIS_URL and check log for "adapter attached"|||Redis adapter chưa attach — emit chỉ đến socket trên emitting worker, others miss. Fix: verify REDIS_URL và check log "adapter attached"',
               'Nginx cache is stale|||Nginx cache stale',
               'Prisma connection pool exhausted|||Prisma connection pool cạn',
               'JWT expired|||JWT expired',
@@ -1924,9 +1924,9 @@ node stk.mjs                                     <span class="tok-comment">  # 2
             points: 1,
           },
           {
-            question: 'Polling requests return HTTP 400 &quot;Session ID unknown&quot; intermittently. Cause?|||Polling request trả HTTP 400 &quot;Session ID unknown&quot; ngắt quãng. Nguyên nhân?',
+            question: 'Polling requests return HTTP 400 "Session ID unknown" intermittently. Cause?|||Polling request trả HTTP 400 "Session ID unknown" ngắt quãng. Nguyên nhân?',
             options: [
-              'No sticky sessions — client\'s first POST hits worker A (gets sid), follow-up GET hits worker B (doesn\'t know sid). Fix: nginx <code>ip_hash</code> (or sticky by sid, or WebSocket-only) — <code>hash $cookie_io</code> does not work: the handshake has no cookie yet (measured 7/20)|||Không có sticky sessions — POST đầu client hit worker A (nhận sid), GET tiếp theo hit worker B (không biết sid). Fix: nginx <code>ip_hash</code> (hoặc sticky theo sid, hoặc chỉ WebSocket) — <code>hash $cookie_io</code> KHÔNG chạy: lúc bắt tay chưa có cookie (đo 7/20)',
+              'No sticky sessions — client\'s first POST hits worker A (gets sid), follow-up GET hits worker B (doesn\'t know sid). Fix: nginx `ip_hash` (or sticky by sid, or WebSocket-only) — `hash $cookie_io` does not work: the handshake has no cookie yet (measured 7/20)|||Không có sticky sessions — POST đầu client hit worker A (nhận sid), GET tiếp theo hit worker B (không biết sid). Fix: nginx `ip_hash` (hoặc sticky theo sid, hoặc chỉ WebSocket) — `hash $cookie_io` KHÔNG chạy: lúc bắt tay chưa có cookie (đo 7/20)',
               'Client is missing cookies|||Client thiếu cookies',
               'CORS misconfigured|||CORS sai',
               'JWT expiration too short|||JWT expiration quá ngắn',
@@ -1935,7 +1935,7 @@ node stk.mjs                                     <span class="tok-comment">  # 2
             points: 1,
           },
           {
-            question: 'Handler runs and logs &quot;done&quot; but UI doesn\'t update. Where to look?|||Handler chạy và log &quot;done&quot; nhưng UI không update. Nhìn ở đâu?',
+            question: 'Handler runs and logs "done" but UI doesn\'t update. Where to look?|||Handler chạy và log "done" nhưng UI không update. Nhìn ở đâu?',
             options: [
               'Q4: check the actual side effect — DB row created? Room membership correct? emit fired to right room? FE state actually changed (React DevTools)?|||Q4: check side effect thực — DB row tạo chưa? Room membership đúng? emit fire đúng room? FE state đổi thực (React DevTools)?',
               'Increase log verbosity|||Tăng log verbosity',
@@ -1948,7 +1948,7 @@ node stk.mjs                                     <span class="tok-comment">  # 2
           {
             question: 'Best way to debug cluster pub/sub without deploying?|||Cách tốt nhất debug cluster pub/sub không cần deploy?',
             options: [
-              '<code>redis-cli PSUBSCRIBE &#39;socket.io#*&#39;</code> in one terminal, trigger emits in another. Frames appear on Redis = adapter publishing. Missing = adapter not attached|||<code>redis-cli PSUBSCRIBE &#39;socket.io#*&#39;</code> ở terminal, trigger emit ở terminal khác. Frame xuất hiện = adapter publishing. Missing = adapter chưa attach',
+              '`redis-cli PSUBSCRIBE \'socket.io#*\'` in one terminal, trigger emits in another. Frames appear on Redis = adapter publishing. Missing = adapter not attached|||`redis-cli PSUBSCRIBE \'socket.io#*\'` ở terminal, trigger emit ở terminal khác. Frame xuất hiện = adapter publishing. Missing = adapter chưa attach',
               'Grep server logs|||Grep server log',
               'Rely on error reports from users|||Dựa vào báo cáo lỗi từ user',
               'Restart Redis|||Restart Redis',

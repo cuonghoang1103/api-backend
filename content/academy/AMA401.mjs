@@ -170,9 +170,9 @@ X_train, X_test, y_train, y_test = train_test_split(
   ]]);
 
 const c1q = quiz('ama401-quiz-1', 'Quiz 1 — Bias-variance & model selection|||Quiz 1 — Bias-variance & chọn mô hình', [
-  { id: 'q1', question: 'Khi tăng độ linh hoạt (phức tạp) của mô hình, điều gì thường xảy ra?|||As model flexibility increases, what typically happens?', options: ['Bias tăng, variance giảm', 'Bias giảm, variance tăng', 'Cả bias và variance đều giảm', 'Cả hai đều không đổi'], correctIndex: 1, explanation: 'Mô hình linh hoạt hơn khớp dữ liệu sát hơn (bias giảm) nhưng nhạy hơn với tập huấn luyện (variance tăng).' },
-  { id: 'q2', question: 'Thành phần sigma^2 trong phân rã bias-variance là gì?|||What is the sigma^2 term in the bias-variance decomposition?', options: ['Nhiễu không thể loại bỏ', 'Sai số do mô hình quá đơn giản', 'Số tham số của mô hình', 'Kích thước tập kiểm tra'], correctIndex: 0, explanation: 'sigma^2 là nhiễu vốn có của dữ liệu, không mô hình nào loại bỏ được.' },
-  { id: 'q3', question: 'Vì sao phải đo điểm trên tập test tách riêng thay vì tập train?|||Why report the score on a held-out test set instead of the training set?', options: ['Vì tập train luôn nhỏ hơn', 'Để đo khả năng tổng quát hoá, tránh báo cáo do học thuộc', 'Vì AIC yêu cầu vậy', 'Để tăng tốc huấn luyện'], correctIndex: 1, explanation: 'Điểm trên dữ liệu chưa thấy mới phản ánh tổng quát hoá; điểm train có thể cao do overfit.' },
+  { id: 'q1', question: 'As model flexibility increases, what typically happens?|||Khi tăng độ linh hoạt (phức tạp) của mô hình, điều gì thường xảy ra?', options: ['Bias tăng, variance giảm', 'Bias giảm, variance tăng', 'Cả bias và variance đều giảm', 'Cả hai đều không đổi'], correctIndex: 1, explanation: 'Mô hình linh hoạt hơn khớp dữ liệu sát hơn (bias giảm) nhưng nhạy hơn với tập huấn luyện (variance tăng).' },
+  { id: 'q2', question: 'What is the sigma^2 term in the bias-variance decomposition?|||Thành phần sigma^2 trong phân rã bias-variance là gì?', options: ['Nhiễu không thể loại bỏ', 'Sai số do mô hình quá đơn giản', 'Số tham số của mô hình', 'Kích thước tập kiểm tra'], correctIndex: 0, explanation: 'sigma^2 là nhiễu vốn có của dữ liệu, không mô hình nào loại bỏ được.' },
+  { id: 'q3', question: 'Why report the score on a held-out test set instead of the training set?|||Vì sao phải đo điểm trên tập test tách riêng thay vì tập train?', options: ['Vì tập train luôn nhỏ hơn', 'Để đo khả năng tổng quát hoá, tránh báo cáo do học thuộc', 'Vì AIC yêu cầu vậy', 'Để tăng tốc huấn luyện'], correctIndex: 1, explanation: 'Điểm trên dữ liệu chưa thấy mới phản ánh tổng quát hoá; điểm train có thể cao do overfit.' },
 ]);
 
 const c2 = doc('ama401-2-1-advanced-regression', '2.1 — Advanced regression: regularization & GLM|||2.1 — Hồi quy nâng cao: chính quy hoá & GLM',
@@ -225,9 +225,9 @@ print((lasso.coef_ != 0).sum(), "dac trung Lasso giu lai")
   ]]);
 
 const c2q = quiz('ama401-quiz-2', 'Quiz 2 — Regularization & GLM|||Quiz 2 — Chính quy hoá & GLM', [
-  { id: 'q1', question: 'Điểm khác biệt then chốt của Lasso (L1) so với Ridge (L2) là gì?|||What is the key difference of Lasso (L1) versus Ridge (L2)?', options: ['Lasso có thể đưa hệ số về đúng 0, chọn biến', 'Lasso luôn cho sai số nhỏ hơn', 'Lasso không cần chuẩn hoá đặc trưng', 'Lasso chỉ dùng cho phân loại'], correctIndex: 0, explanation: 'Phạt L1 tạo nghiệm thưa: một số hệ số bằng đúng 0, tức chọn biến; L2 chỉ co mượt.' },
-  { id: 'q2', question: 'Khi alpha (hệ số chính quy hoá) tiến về 0, mô hình Ridge/Lasso trở về?|||As alpha approaches 0, Ridge/Lasso reduces to what?', options: ['Hằng số dự đoán trung bình', 'Bình phương tối thiểu thông thường', 'Một mô hình rỗng không hệ số', 'Hồi quy Poisson'], correctIndex: 1, explanation: 'alpha = 0 tắt phạt, mô hình trở lại OLS thông thường.' },
-  { id: 'q3', question: 'GLM mở rộng hồi quy tuyến tính bằng cách nào cho đầu ra không liên tục?|||How does a GLM extend linear regression for non-continuous outputs?', options: ['Bỏ hoàn toàn phần tuyến tính', 'Truyền bộ dự báo tuyến tính qua một hàm liên kết', 'Tăng số vòng huấn luyện', 'Dùng cây quyết định'], correctIndex: 1, explanation: 'GLM giữ dự báo tuyến tính rồi qua hàm liên kết (logit, log...) khớp với họ mũ.' },
+  { id: 'q1', question: 'What is the key difference of Lasso (L1) versus Ridge (L2)?|||Điểm khác biệt then chốt của Lasso (L1) so với Ridge (L2) là gì?', options: ['Lasso có thể đưa hệ số về đúng 0, chọn biến', 'Lasso luôn cho sai số nhỏ hơn', 'Lasso không cần chuẩn hoá đặc trưng', 'Lasso chỉ dùng cho phân loại'], correctIndex: 0, explanation: 'Phạt L1 tạo nghiệm thưa: một số hệ số bằng đúng 0, tức chọn biến; L2 chỉ co mượt.' },
+  { id: 'q2', question: 'As alpha approaches 0, Ridge/Lasso reduces to what?|||Khi alpha (hệ số chính quy hoá) tiến về 0, mô hình Ridge/Lasso trở về?', options: ['Hằng số dự đoán trung bình', 'Bình phương tối thiểu thông thường', 'Một mô hình rỗng không hệ số', 'Hồi quy Poisson'], correctIndex: 1, explanation: 'alpha = 0 tắt phạt, mô hình trở lại OLS thông thường.' },
+  { id: 'q3', question: 'How does a GLM extend linear regression for non-continuous outputs?|||GLM mở rộng hồi quy tuyến tính bằng cách nào cho đầu ra không liên tục?', options: ['Bỏ hoàn toàn phần tuyến tính', 'Truyền bộ dự báo tuyến tính qua một hàm liên kết', 'Tăng số vòng huấn luyện', 'Dùng cây quyết định'], correctIndex: 1, explanation: 'GLM giữ dự báo tuyến tính rồi qua hàm liên kết (logit, log...) khớp với họ mũ.' },
 ]);
 
 const c3 = doc('ama401-3-1-advanced-classification', '3.1 — Advanced classification & evaluation|||3.1 — Phân loại nâng cao & đánh giá',
@@ -286,9 +286,9 @@ print(roc_auc_score(y_test, proba))
   ]]);
 
 const c3q = quiz('ama401-quiz-3', 'Quiz 3 — Classification & evaluation|||Quiz 3 — Phân loại & đánh giá', [
-  { id: 'q1', question: 'Hồi quy logistic dùng hàm nào để biến điểm tuyến tính thành xác suất?|||Which function turns the linear score into a probability in logistic regression?', options: ['Hàm sigmoid (logistic)', 'Hàm bậc hai', 'Hàm ReLU', 'Hàm bậc thang cứng'], correctIndex: 0, explanation: 'Sigmoid 1/(1+exp(-z)) ép điểm về khoảng (0, 1) làm xác suất.' },
-  { id: 'q2', question: 'Khác biệt giữa LDA và QDA là gì?|||What distinguishes LDA from QDA?', options: ['LDA dùng cây, QDA dùng tuyến tính', 'LDA giả định hiệp phương sai dùng chung (biên tuyến tính); QDA cho mỗi lớp hiệp phương sai riêng (biên cong)', 'QDA chỉ cho hai lớp', 'LDA không cần dữ liệu huấn luyện'], correctIndex: 1, explanation: 'LDA chung covariance nên biên thẳng; QDA riêng covariance nên biên cong, linh hoạt hơn.' },
-  { id: 'q3', question: 'Với dữ liệu mất cân bằng, vì sao accuracy dễ gây hiểu lầm?|||On imbalanced data, why can accuracy be misleading?', options: ['Vì accuracy luôn bằng 0', 'Vì đoán toàn lớp đa số vẫn cho accuracy cao dù bỏ sót lớp hiếm', 'Vì accuracy không tính được', 'Vì ROC-AUC luôn thấp hơn'], correctIndex: 1, explanation: 'Lớp hiếm ít điểm, đoán toàn lớp đa số vẫn accuracy cao; cần recall/ROC-AUC.' },
+  { id: 'q1', question: 'Which function turns the linear score into a probability in logistic regression?|||Hồi quy logistic dùng hàm nào để biến điểm tuyến tính thành xác suất?', options: ['Hàm sigmoid (logistic)', 'Hàm bậc hai', 'Hàm ReLU', 'Hàm bậc thang cứng'], correctIndex: 0, explanation: 'Sigmoid 1/(1+exp(-z)) ép điểm về khoảng (0, 1) làm xác suất.' },
+  { id: 'q2', question: 'What distinguishes LDA from QDA?|||Khác biệt giữa LDA và QDA là gì?', options: ['LDA dùng cây, QDA dùng tuyến tính', 'LDA giả định hiệp phương sai dùng chung (biên tuyến tính); QDA cho mỗi lớp hiệp phương sai riêng (biên cong)', 'QDA chỉ cho hai lớp', 'LDA không cần dữ liệu huấn luyện'], correctIndex: 1, explanation: 'LDA chung covariance nên biên thẳng; QDA riêng covariance nên biên cong, linh hoạt hơn.' },
+  { id: 'q3', question: 'On imbalanced data, why can accuracy be misleading?|||Với dữ liệu mất cân bằng, vì sao accuracy dễ gây hiểu lầm?', options: ['Vì accuracy luôn bằng 0', 'Vì đoán toàn lớp đa số vẫn cho accuracy cao dù bỏ sót lớp hiếm', 'Vì accuracy không tính được', 'Vì ROC-AUC luôn thấp hơn'], correctIndex: 1, explanation: 'Lớp hiếm ít điểm, đoán toàn lớp đa số vẫn accuracy cao; cần recall/ROC-AUC.' },
 ]);
 
 const c4 = doc('ama401-4-1-resampling', '4.1 — Resampling: cross-validation & the bootstrap|||4.1 — Resampling: cross-validation & bootstrap',
@@ -337,9 +337,9 @@ print(scores.mean(), "+/-", scores.std())
   ]]);
 
 const c4q = quiz('ama401-quiz-4', 'Quiz 4 — Resampling|||Quiz 4 — Resampling', [
-  { id: 'q1', question: 'Trong k-fold cross-validation, mỗi dòng dữ liệu được dùng như thế nào?|||In k-fold cross-validation, how is each data row used?', options: ['Chỉ để huấn luyện', 'Chỉ để kiểm tra', 'Vừa để huấn luyện (ở k-1 fold) vừa để kiểm tra (ở 1 fold)', 'Bị loại ngẫu nhiên'], correctIndex: 2, explanation: 'Mỗi fold lần lượt làm tập test một lần và làm tập train ở các vòng còn lại.' },
-  { id: 'q2', question: 'Bootstrap lấy mẫu lại theo cách nào?|||How does the bootstrap resample the data?', options: ['Không hoàn lại', 'Có hoàn lại (with replacement)', 'Chỉ lấy đúng một nửa', 'Sắp xếp lại theo thứ tự'], correctIndex: 1, explanation: 'Bootstrap lấy mẫu CÓ hoàn lại nên một dòng có thể xuất hiện nhiều lần trong một mẫu.' },
-  { id: 'q3', question: 'Lợi ích chính của resampling so với một lần chia train/test là gì?|||What is the main benefit of resampling over a single train/test split?', options: ['Huấn luyện nhanh hơn', 'Ước lượng sai số ổn định hơn, kèm độ bất định', 'Không cần dữ liệu kiểm tra', 'Luôn tăng accuracy'], correctIndex: 1, explanation: 'Lặp lại nhiều lần cho ước lượng ổn định và một thanh sai số, thay vì một con số nhiễu.' },
+  { id: 'q1', question: 'In k-fold cross-validation, how is each data row used?|||Trong k-fold cross-validation, mỗi dòng dữ liệu được dùng như thế nào?', options: ['Chỉ để huấn luyện', 'Chỉ để kiểm tra', 'Vừa để huấn luyện (ở k-1 fold) vừa để kiểm tra (ở 1 fold)', 'Bị loại ngẫu nhiên'], correctIndex: 2, explanation: 'Mỗi fold lần lượt làm tập test một lần và làm tập train ở các vòng còn lại.' },
+  { id: 'q2', question: 'How does the bootstrap resample the data?|||Bootstrap lấy mẫu lại theo cách nào?', options: ['Không hoàn lại', 'Có hoàn lại (with replacement)', 'Chỉ lấy đúng một nửa', 'Sắp xếp lại theo thứ tự'], correctIndex: 1, explanation: 'Bootstrap lấy mẫu CÓ hoàn lại nên một dòng có thể xuất hiện nhiều lần trong một mẫu.' },
+  { id: 'q3', question: 'What is the main benefit of resampling over a single train/test split?|||Lợi ích chính của resampling so với một lần chia train/test là gì?', options: ['Huấn luyện nhanh hơn', 'Ước lượng sai số ổn định hơn, kèm độ bất định', 'Không cần dữ liệu kiểm tra', 'Luôn tăng accuracy'], correctIndex: 1, explanation: 'Lặp lại nhiều lần cho ước lượng ổn định và một thanh sai số, thay vì một con số nhiễu.' },
 ]);
 
 const c5 = doc('ama401-5-1-unsupervised', '5.1 — Unsupervised learning: PCA, clustering & embeddings|||5.1 — Học không giám sát: PCA, clustering & giảm chiều',
@@ -398,9 +398,9 @@ labels = KMeans(n_clusters=3, n_init=10).fit_predict(Z)
   ]]);
 
 const c5q = quiz('ama401-quiz-5', 'Quiz 5 — Unsupervised learning|||Quiz 5 — Học không giám sát', [
-  { id: 'q1', question: 'PCA sắp xếp các thành phần chính theo tiêu chí nào?|||PCA orders its principal components by what?', options: ['Theo lượng phương sai chúng giữ được', 'Theo thứ tự bảng chữ cái của đặc trưng', 'Theo số nhãn của lớp', 'Ngẫu nhiên'], correctIndex: 0, explanation: 'PC1 giữ phương sai lớn nhất, PC2 kế tiếp và trực giao, giảm dần.' },
-  { id: 'q2', question: 'k-means chọn số cụm k thường dựa vào?|||k-means typically picks the number of clusters k using what?', options: ['Luôn cố định k = 2', 'Phương pháp elbow hoặc silhouette score', 'Số đặc trưng của dữ liệu', 'Giá trị của ROC-AUC'], correctIndex: 1, explanation: 'Elbow (sai số trong cụm) và silhouette giúp chọn k hợp lý.' },
-  { id: 'q3', question: 't-SNE và UMAP chủ yếu dùng để làm gì?|||What are t-SNE and UMAP mainly used for?', options: ['Dự đoán nhãn lớp', 'Trực quan hoá dữ liệu nhiều chiều xuống 2D giữ lân cận cục bộ', 'Chính quy hoá hồi quy', 'Tính ROC-AUC'], correctIndex: 1, explanation: 'Chúng là kỹ thuật giảm chiều phi tuyến để nhìn cấu trúc, không phải bộ dự đoán.' },
+  { id: 'q1', question: 'PCA orders its principal components by what?|||PCA sắp xếp các thành phần chính theo tiêu chí nào?', options: ['Theo lượng phương sai chúng giữ được', 'Theo thứ tự bảng chữ cái của đặc trưng', 'Theo số nhãn của lớp', 'Ngẫu nhiên'], correctIndex: 0, explanation: 'PC1 giữ phương sai lớn nhất, PC2 kế tiếp và trực giao, giảm dần.' },
+  { id: 'q2', question: 'k-means typically picks the number of clusters k using what?|||k-means chọn số cụm k thường dựa vào?', options: ['Luôn cố định k = 2', 'Phương pháp elbow hoặc silhouette score', 'Số đặc trưng của dữ liệu', 'Giá trị của ROC-AUC'], correctIndex: 1, explanation: 'Elbow (sai số trong cụm) và silhouette giúp chọn k hợp lý.' },
+  { id: 'q3', question: 'What are t-SNE and UMAP mainly used for?|||t-SNE và UMAP chủ yếu dùng để làm gì?', options: ['Dự đoán nhãn lớp', 'Trực quan hoá dữ liệu nhiều chiều xuống 2D giữ lân cận cục bộ', 'Chính quy hoá hồi quy', 'Tính ROC-AUC'], correctIndex: 1, explanation: 'Chúng là kỹ thuật giảm chiều phi tuyến để nhìn cấu trúc, không phải bộ dự đoán.' },
 ]);
 
 const c6 = doc('ama401-6-1-time-series', '6.1 — Time series: decomposition, ARIMA & forecasting|||6.1 — Chuỗi thời gian: phân rã, ARIMA & dự báo',
@@ -455,9 +455,9 @@ forecast = model.forecast(steps=12)
   ]]);
 
 const c6q = quiz('ama401-quiz-6', 'Quiz 6 — Time series & ARIMA|||Quiz 6 — Chuỗi thời gian & ARIMA', [
-  { id: 'q1', question: 'Chữ "I" trong ARIMA(p, d, q) ứng với thao tác nào?|||What does the "I" in ARIMA(p, d, q) stand for?', options: ['Nội suy (interpolation)', 'Sai phân d lần để đạt tính dừng (integrated/differencing)', 'Chỉ số mùa vụ', 'Khởi tạo trọng số'], correctIndex: 1, explanation: 'I = integrated: sai phân d lần để chuỗi trở nên dừng.' },
-  { id: 'q2', question: 'Vì sao KHÔNG dùng chia ngẫu nhiên (shuffle) cho chuỗi thời gian?|||Why should you not use a random shuffle split for a time series?', options: ['Vì làm chậm huấn luyện', 'Vì các quan sát phụ thuộc quá khứ; chia ngẫu nhiên để mô hình nhìn trộm tương lai', 'Vì ARIMA cấm', 'Vì mất tính mùa vụ'], correctIndex: 1, explanation: 'Dòng không độc lập theo thời gian; phải huấn luyện trên quá khứ, kiểm tra tương lai.' },
-  { id: 'q3', question: 'Phân rã cộng tính tách một chuỗi thành ba thành phần nào?|||An additive decomposition splits a series into which three parts?', options: ['Xu hướng, mùa vụ, phần dư', 'Bias, variance, nhiễu', 'Precision, recall, F1', 'AR, I, MA của cùng một biến'], correctIndex: 0, explanation: 'y_t = Trend + Seasonality + Residual.' },
+  { id: 'q1', question: 'What does the "I" in ARIMA(p, d, q) stand for?|||Chữ "I" trong ARIMA(p, d, q) ứng với thao tác nào?', options: ['Nội suy (interpolation)', 'Sai phân d lần để đạt tính dừng (integrated/differencing)', 'Chỉ số mùa vụ', 'Khởi tạo trọng số'], correctIndex: 1, explanation: 'I = integrated: sai phân d lần để chuỗi trở nên dừng.' },
+  { id: 'q2', question: 'Why should you not use a random shuffle split for a time series?|||Vì sao KHÔNG dùng chia ngẫu nhiên (shuffle) cho chuỗi thời gian?', options: ['Vì làm chậm huấn luyện', 'Vì các quan sát phụ thuộc quá khứ; chia ngẫu nhiên để mô hình nhìn trộm tương lai', 'Vì ARIMA cấm', 'Vì mất tính mùa vụ'], correctIndex: 1, explanation: 'Dòng không độc lập theo thời gian; phải huấn luyện trên quá khứ, kiểm tra tương lai.' },
+  { id: 'q3', question: 'An additive decomposition splits a series into which three parts?|||Phân rã cộng tính tách một chuỗi thành ba thành phần nào?', options: ['Xu hướng, mùa vụ, phần dư', 'Bias, variance, nhiễu', 'Precision, recall, F1', 'AR, I, MA của cùng một biến'], correctIndex: 0, explanation: 'y_t = Trend + Seasonality + Residual.' },
 ]);
 
 const c7 = doc('ama401-7-1-bayesian', '7.1 — Bayesian statistics: prior, posterior & MCMC|||7.1 — Thống kê Bayes: prior, posterior & MCMC',
@@ -510,9 +510,9 @@ with pm.Model():
   ]]);
 
 const c7q = quiz('ama401-quiz-7', 'Quiz 7 — Bayesian statistics|||Quiz 7 — Thống kê Bayes', [
-  { id: 'q1', question: 'Theo định lý Bayes, posterior tỉ lệ với tích của gì?|||By Bayes theorem, the posterior is proportional to the product of what?', options: ['Likelihood và prior', 'Bias và variance', 'Precision và recall', 'Train và test'], correctIndex: 0, explanation: 'posterior tỉ lệ với likelihood * prior; mẫu số p(data) chỉ để chuẩn hoá.' },
-  { id: 'q2', question: 'MCMC dùng để làm gì trong suy diễn Bayes?|||What is MCMC used for in Bayesian inference?', options: ['Chuẩn hoá đặc trưng', 'Lấy mẫu xấp xỉ hậu nghiệm khi nó không có dạng đóng', 'Chia dữ liệu train/test', 'Giảm chiều dữ liệu'], correctIndex: 1, explanation: 'Khi hậu nghiệm không giải được, MCMC rút mẫu từ nó để xấp xỉ thay cho tích phân.' },
-  { id: 'q3', question: 'Trong góc nhìn Bayes, một tham số được xem là?|||In the Bayesian view, a parameter is treated as what?', options: ['Một hằng số đã biết', 'Một đại lượng ngẫu nhiên có phân phối, cập nhật theo dữ liệu', 'Một nhãn lớp', 'Một fold trong cross-validation'], correctIndex: 1, explanation: 'Bayes coi tham số là ngẫu nhiên, có prior rồi thành posterior sau dữ liệu.' },
+  { id: 'q1', question: 'By Bayes theorem, the posterior is proportional to the product of what?|||Theo định lý Bayes, posterior tỉ lệ với tích của gì?', options: ['Likelihood và prior', 'Bias và variance', 'Precision và recall', 'Train và test'], correctIndex: 0, explanation: 'posterior tỉ lệ với likelihood * prior; mẫu số p(data) chỉ để chuẩn hoá.' },
+  { id: 'q2', question: 'What is MCMC used for in Bayesian inference?|||MCMC dùng để làm gì trong suy diễn Bayes?', options: ['Chuẩn hoá đặc trưng', 'Lấy mẫu xấp xỉ hậu nghiệm khi nó không có dạng đóng', 'Chia dữ liệu train/test', 'Giảm chiều dữ liệu'], correctIndex: 1, explanation: 'Khi hậu nghiệm không giải được, MCMC rút mẫu từ nó để xấp xỉ thay cho tích phân.' },
+  { id: 'q3', question: 'In the Bayesian view, a parameter is treated as what?|||Trong góc nhìn Bayes, một tham số được xem là?', options: ['Một hằng số đã biết', 'Một đại lượng ngẫu nhiên có phân phối, cập nhật theo dữ liệu', 'Một nhãn lớp', 'Một fold trong cross-validation'], correctIndex: 1, explanation: 'Bayes coi tham số là ngẫu nhiên, có prior rồi thành posterior sau dữ liệu.' },
 ]);
 
 const c8 = doc('ama401-8-1-trees-ensembles', '8.1 — Tree models & advanced ensembles|||8.1 — Mô hình cây & ensemble nâng cao',
@@ -561,9 +561,9 @@ Boosting : cây tuần tự, sửa phần dư -> giảm bias
   ]]);
 
 const c8q = quiz('ama401-quiz-8', 'Quiz 8 — Trees & ensembles|||Quiz 8 — Cây & ensemble', [
-  { id: 'q1', question: 'Điểm yếu chính của một cây quyết định đơn là gì?|||What is the main weakness of a single decision tree?', options: ['Bias rất cao, luôn underfit', 'Variance cao: thay đổi nhỏ trong dữ liệu cho cây rất khác', 'Không thể diễn giải', 'Chỉ chạy trên dữ liệu số'], correctIndex: 1, explanation: 'Cây đơn nhạy với dữ liệu (variance cao); ensemble giúp giảm điều này.' },
-  { id: 'q2', question: 'Random Forest giảm variance chủ yếu bằng cách nào?|||How does a Random Forest mainly reduce variance?', options: ['Dựng một cây thật sâu', 'Trung bình nhiều cây đã khử tương quan (bootstrap + đặc trưng ngẫu nhiên)', 'Tăng learning rate', 'Bỏ bớt dữ liệu huấn luyện'], correctIndex: 1, explanation: 'Bagging trung bình các cây khử tương quan nên variance giảm mà bias không tăng nhiều.' },
-  { id: 'q3', question: 'Khác biệt cốt lõi giữa boosting và bagging là gì?|||What is the core difference between boosting and bagging?', options: ['Boosting dựng cây tuần tự sửa phần dư; bagging dựng cây song song rồi trung bình', 'Bagging dùng một cây, boosting dùng nhiều cây', 'Boosting không dùng cây', 'Không có khác biệt'], correctIndex: 0, explanation: 'Bagging song song giảm variance; boosting tuần tự sửa lỗi để giảm bias.' },
+  { id: 'q1', question: 'What is the main weakness of a single decision tree?|||Điểm yếu chính của một cây quyết định đơn là gì?', options: ['Bias rất cao, luôn underfit', 'Variance cao: thay đổi nhỏ trong dữ liệu cho cây rất khác', 'Không thể diễn giải', 'Chỉ chạy trên dữ liệu số'], correctIndex: 1, explanation: 'Cây đơn nhạy với dữ liệu (variance cao); ensemble giúp giảm điều này.' },
+  { id: 'q2', question: 'How does a Random Forest mainly reduce variance?|||Random Forest giảm variance chủ yếu bằng cách nào?', options: ['Dựng một cây thật sâu', 'Trung bình nhiều cây đã khử tương quan (bootstrap + đặc trưng ngẫu nhiên)', 'Tăng learning rate', 'Bỏ bớt dữ liệu huấn luyện'], correctIndex: 1, explanation: 'Bagging trung bình các cây khử tương quan nên variance giảm mà bias không tăng nhiều.' },
+  { id: 'q3', question: 'What is the core difference between boosting and bagging?|||Khác biệt cốt lõi giữa boosting và bagging là gì?', options: ['Boosting dựng cây tuần tự sửa phần dư; bagging dựng cây song song rồi trung bình', 'Bagging dùng một cây, boosting dùng nhiều cây', 'Boosting không dùng cây', 'Không có khác biệt'], correctIndex: 0, explanation: 'Bagging song song giảm variance; boosting tuần tự sửa lỗi để giảm bias.' },
 ]);
 
 export default {
@@ -584,15 +584,15 @@ export default {
     requirements: 'Đã học thống kê/xác suất và nhập môn khoa học dữ liệu (hồi quy tuyến tính cơ bản). Biết Python và numpy/pandas; nên dùng scikit-learn, statsmodels (chạy trên Google Colab là đủ).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình FLM, sách chuẩn (ESL, ISLR, BDA), scikit-learn/statsmodels, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Phạm vi môn, ba trục lớn, bias-variance, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Nền tảng & bias-variance|||Chapter 1 — Foundations & bias-variance', description: 'Bias-variance, overfit/underfit, chọn mô hình.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Hồi quy nâng cao|||Chapter 2 — Advanced regression', description: 'Ridge/Lasso, chính quy hoá, GLM.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Phân loại nâng cao|||Chapter 3 — Advanced classification', description: 'Logistic, LDA/QDA, ROC-AUC.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Resampling|||Chapter 4 — Resampling', description: 'Cross-validation, bootstrap, đánh giá tin cậy.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Học không giám sát|||Chapter 5 — Unsupervised learning', description: 'PCA, clustering, t-SNE/UMAP.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Chuỗi thời gian|||Chapter 6 — Time series', description: 'Phân rã, ARIMA, dự báo.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Thống kê Bayes|||Chapter 7 — Bayesian statistics', description: 'Prior/posterior, định lý Bayes, MCMC.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Cây & ensemble|||Chapter 8 — Trees & ensembles', description: 'Random Forest, Gradient Boosting/XGBoost, feature importance.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình FLM, sách chuẩn (ESL, ISLR, BDA), scikit-learn/statsmodels, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Phạm vi môn, ba trục lớn, bias-variance, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Foundations & bias-variance|||Chương 1 — Nền tảng & bias-variance', description: 'Bias-variance, overfit/underfit, chọn mô hình.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Advanced regression|||Chương 2 — Hồi quy nâng cao', description: 'Ridge/Lasso, chính quy hoá, GLM.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Advanced classification|||Chương 3 — Phân loại nâng cao', description: 'Logistic, LDA/QDA, ROC-AUC.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Resampling|||Chương 4 — Resampling', description: 'Cross-validation, bootstrap, đánh giá tin cậy.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Unsupervised learning|||Chương 5 — Học không giám sát', description: 'PCA, clustering, t-SNE/UMAP.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Time series|||Chương 6 — Chuỗi thời gian', description: 'Phân rã, ARIMA, dự báo.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Bayesian statistics|||Chương 7 — Thống kê Bayes', description: 'Prior/posterior, định lý Bayes, MCMC.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Trees & ensembles|||Chương 8 — Cây & ensemble', description: 'Random Forest, Gradient Boosting/XGBoost, feature importance.', lessons: [c8, c8q] },
   ],
 };

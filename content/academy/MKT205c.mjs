@@ -213,7 +213,7 @@ const c2 = doc('mkt205c-2-1-environment', '2.1 — International marketing envir
 </ul>`,
   ]]);
 
-const c2q = quiz('mkt205c-quiz-2', 'Quiz 2 — Môi trường quốc tế|||Quiz 2 — International environment', [
+const c2q = quiz('mkt205c-quiz-2', 'Quiz 2 — International environment|||Quiz 2 — Môi trường quốc tế', [
   { id: 'q1', question: 'Self-Reference Criterion (SRC) là gì?', options: ['Một loại thuế nhập khẩu', 'Xu hướng đánh giá thị trường nước ngoài bằng chuẩn văn hoá của chính mình', 'Một chỉ số phát triển kinh tế', 'Một hiệp định thương mại tự do'], correctIndex: 1, explanation: 'SRC là thiên kiến vô thức dùng chuẩn văn hoá bản thân để đánh giá tình huống nước ngoài — nguồn sai lầm phổ biến nhất.' },
   { id: 'q2', question: 'Hạn ngạch nhập khẩu và yêu cầu nội địa hoá thuộc loại rào cản thương mại nào?', options: ['Thuế quan', 'Phi thuế quan', 'Hiệp định tự do', 'Chỉ số Hofstede'], correctIndex: 1, explanation: 'Thuế quan là thuế; hạn ngạch/cấp phép/nội địa hoá là rào cản phi thuế quan.' },
   { id: 'q3', question: 'Chiều văn hoá Hofstede đo mức độ xã hội đề cao lợi ích cá nhân hơn nhóm là?', options: ['Uncertainty avoidance', 'Power distance', 'Individualism vs collectivism', 'Long-term orientation'], correctIndex: 2, explanation: 'Individualism vs collectivism đo cá nhân hay nhóm được đề cao hơn.' },
@@ -260,7 +260,7 @@ const c3 = doc('mkt205c-3-1-research-selection', '3.1 — Market research & sele
 <div class="callout"><span class="badge">Chỉ số dùng để sàng lọc</span> Quy mô &amp; tăng trưởng thị trường · thu nhập đầu người · độ dễ kinh doanh · điểm rủi ro chính trị/kinh tế · đối thủ hiện có · thành viên hiệp định thương mại.</div>`,
   ]]);
 
-const c3q = quiz('mkt205c-quiz-3', 'Quiz 3 — Nghiên cứu & lựa chọn thị trường|||Quiz 3 — Research & selection', [
+const c3q = quiz('mkt205c-quiz-3', 'Quiz 3 — Research & selection|||Quiz 3 — Nghiên cứu & lựa chọn thị trường', [
   { id: 'q1', question: 'Dữ liệu thứ cấp trong nghiên cứu thị trường quốc tế có nhược điểm chính là gì?', options: ['Luôn đắt hơn dữ liệu sơ cấp', 'Khả năng so sánh giữa các nước có thể yếu', 'Không bao giờ tồn tại', 'Chỉ dùng được cho thị trường nội địa'], correctIndex: 1, explanation: 'Dữ liệu thứ cấp rẻ và có sẵn nhưng độ tin cậy/khả năng so sánh giữa các nước thường không đồng đều.' },
   { id: 'q2', question: 'Ma trận danh mục thị trường quốc tế thường đối chiếu độ hấp dẫn thị trường với yếu tố nào?', options: ['Tỷ giá hối đoái', 'Sức mạnh cạnh tranh của doanh nghiệp tại thị trường đó', 'Số lượng ngôn ngữ được nói', 'Diện tích quốc gia'], correctIndex: 1, explanation: 'Ma trận cân đối độ hấp dẫn thị trường với sức mạnh cạnh tranh hiện có của doanh nghiệp, để ưu tiên đầu tư.' },
   { id: 'q3', question: 'Bước ĐẦU TIÊN trong phễu sàng lọc thị trường quốc tế là gì?', options: ['Nghiên cứu thực địa chi tiết', 'Quyết định phương thức thâm nhập', 'Sàng lọc theo chỉ số vĩ mô (GDP, dân số, rủi ro)', 'Ký hợp đồng phân phối'], correctIndex: 2, explanation: 'Phễu bắt đầu từ sàng lọc vĩ mô trên toàn bộ quốc gia rồi mới thu hẹp dần.' },
@@ -305,7 +305,7 @@ Xuất khẩu -&gt; Cấp phép -&gt; Nhượng quyền -&gt; Liên doanh -&gt; 
 <div class="callout"><span class="badge">Yếu tố quyết định lựa chọn</span> Quy mô &amp; tiềm năng tăng trưởng thị trường · vốn có sẵn · tốc độ thâm nhập mong muốn · hạn chế chính trị/pháp lý về sở hữu nước ngoài · nhu cầu bảo vệ công nghệ độc quyền.</div>`,
   ]]);
 
-const c4q = quiz('mkt205c-quiz-4', 'Quiz 4 — Phương thức thâm nhập|||Quiz 4 — Entry modes', [
+const c4q = quiz('mkt205c-quiz-4', 'Quiz 4 — Entry modes|||Quiz 4 — Phương thức thâm nhập', [
   { id: 'q1', question: 'Phương thức thâm nhập nào có mức kiểm soát CAO NHẤT nhưng cũng rủi ro/đầu tư cao nhất?', options: ['Xuất khẩu gián tiếp', 'Cấp phép (licensing)', 'Liên doanh', 'Công ty con sở hữu toàn bộ'], correctIndex: 3, explanation: 'Công ty con sở hữu toàn bộ (greenfield hoặc mua lại) cho kiểm soát toàn phần nhưng đòi vốn và rủi ro cao nhất.' },
   { id: 'q2', question: 'Nhượng quyền (franchising) khác cấp phép (licensing) chủ yếu ở điểm nào?', options: ['Nhượng quyền không cần thương hiệu', 'Nhượng quyền cấp cả mô hình vận hành kinh doanh hoàn chỉnh, không chỉ nhãn hiệu/công nghệ', 'Cấp phép luôn rủi ro cao hơn', 'Nhượng quyền chỉ dùng trong sản xuất'], correctIndex: 1, explanation: 'Franchising đi kèm cả hệ thống vận hành, không chỉ quyền dùng tài sản trí tuệ như licensing.' },
   { id: 'q3', question: 'Yếu tố nào KHÔNG phải là điều thường ảnh hưởng đến lựa chọn phương thức thâm nhập?', options: ['Vốn có sẵn của doanh nghiệp', 'Hạn chế pháp lý về sở hữu nước ngoài', 'Tốc độ thâm nhập mong muốn', 'Màu sắc logo của đối thủ'], correctIndex: 3, explanation: 'Màu logo đối thủ không liên quan; ba yếu tố còn lại đều là tiêu chí thật khi chọn phương thức thâm nhập.' },
@@ -350,7 +350,7 @@ const c5 = doc('mkt205c-5-1-product-brand', '5.1 — Global product & brand stra
 <div class="callout"><span class="badge">Quy tắc quyết định</span> Chuẩn hoá những gì khách hàng không thấy và tốn kém khi thay đổi (công thức lõi, nền tảng); thích nghi những gì khách hàng trực tiếp trải nghiệm (vị, kích cỡ, ngôn ngữ, quy định).</div>`,
   ]]);
 
-const c5q = quiz('mkt205c-quiz-5', 'Quiz 5 — Sản phẩm & thương hiệu toàn cầu|||Quiz 5 — Global product & brand', [
+const c5q = quiz('mkt205c-quiz-5', 'Quiz 5 — Global product & brand|||Quiz 5 — Sản phẩm & thương hiệu toàn cầu', [
   { id: 'q1', question: 'Thích nghi sản phẩm do yêu cầu pháp lý/kỹ thuật bắt buộc (điện áp, an toàn) gọi là gì?', options: ['Thích nghi tuỳ chọn', 'Thích nghi bắt buộc', 'Chuẩn hoá toàn phần', 'Định vị lại thương hiệu'], correctIndex: 1, explanation: 'Khi luật/kỹ thuật không cho lựa chọn khác, đó là thích nghi bắt buộc.' },
   { id: 'q2', question: 'Chiến lược thương hiệu dùng một "thương hiệu mẹ" toàn cầu kèm thương hiệu con thích nghi theo từng thị trường gọi là?', options: ['Thương hiệu toàn cầu thuần tuý', 'Thương hiệu địa phương thuần tuý', 'Thương hiệu kết hợp ("glocal")', 'Thương hiệu vô danh'], correctIndex: 2, explanation: 'Đây là chiến lược kết hợp/glocal — masterbrand toàn cầu với sub-brand địa phương.' },
   { id: 'q3', question: 'Hiệu ứng xuất xứ (country of origin) ảnh hưởng đến điều gì?', options: ['Chỉ ảnh hưởng giá vận chuyển', 'Niềm tin và sự sẵn lòng chi trả của người mua trước khi họ thử sản phẩm', 'Chỉ áp dụng cho hàng nông sản', 'Không có tác động thực tế nào'], correctIndex: 1, explanation: 'Nơi được cho là xuất xứ định hình cảm nhận và giá trị sản phẩm trong mắt người mua.' },
@@ -393,7 +393,7 @@ const c6 = doc('mkt205c-6-1-pricing-distribution', '6.1 — International pricin
 <div class="callout"><span class="badge">Kênh trực tiếp vs gián tiếp</span> Kênh trực tiếp (lực lượng bán hàng riêng, e-commerce) cho nhiều kiểm soát và lợi nhuận hơn nhưng cần đầu tư và am hiểu địa phương nhiều hơn; kênh gián tiếp (đại lý, nhà phân phối) dựng nhanh hơn nhưng giảm kiểm soát và phần chia.</div>`,
   ]]);
 
-const c6q = quiz('mkt205c-quiz-6', 'Quiz 6 — Định giá & phân phối quốc tế|||Quiz 6 — International pricing & distribution', [
+const c6q = quiz('mkt205c-quiz-6', 'Quiz 6 — International pricing & distribution|||Quiz 6 — Định giá & phân phối quốc tế', [
   { id: 'q1', question: 'Hiện tượng giá bán lẻ ở nước ngoài cao hơn nhiều giá nội địa do thuế, phí vận chuyển, hoa hồng cộng dồn gọi là gì?', options: ['Bán phá giá', 'Leo thang giá (price escalation)', 'Chợ xám', 'Chuyển giá nội bộ'], correctIndex: 1, explanation: 'Price escalation: chi phí cộng dồn theo chuỗi xuất khẩu làm giá cuối cao hơn nhiều.' },
   { id: 'q2', question: 'Bán hàng chính hãng mua rẻ ở một nước rồi bán lại ở nước khác mà không được hãng cho phép gọi là?', options: ['Bán phá giá', 'Chuyển giá nội bộ', 'Chợ xám (gray market)', 'Định giá thâm nhập'], correctIndex: 2, explanation: 'Đây chính là định nghĩa chợ xám / nhập khẩu song hành.' },
   { id: 'q3', question: 'Vì sao kênh phân phối quốc tế thường DÀI HƠN kênh nội địa?', options: ['Vì sản phẩm quốc tế luôn đắt hơn', 'Vì đối tác địa phương mang hiểu biết thị trường, quan hệ và tuân thủ quy định', 'Vì luật pháp cấm bán hàng trực tiếp', 'Vì Incoterms yêu cầu vậy'], correctIndex: 1, explanation: 'Đối tác trung gian địa phương bù đắp thiếu hiểu biết và quan hệ của doanh nghiệp nước ngoài.' },
@@ -436,7 +436,7 @@ const c7 = doc('mkt205c-7-1-communication', '7.1 — International communication
 <div class="callout"><span class="badge">PR quốc tế</span> Quan hệ công chúng phải thích nghi với hệ thống truyền thông địa phương, quan hệ với nhà báo, và điều gì được coi là "có giá trị tin tức" — một thông điệp thành công ở nước nhà có thể bị bỏ qua, hoặc phản tác dụng, ở nước ngoài.</div>`,
   ]]);
 
-const c7q = quiz('mkt205c-quiz-7', 'Quiz 7 — Truyền thông xuyên văn hoá|||Quiz 7 — Cross-cultural communication', [
+const c7q = quiz('mkt205c-quiz-7', 'Quiz 7 — Cross-cultural communication|||Quiz 7 — Truyền thông xuyên văn hoá', [
   { id: 'q1', question: 'Chiến lược "glocal" trong truyền thông quốc tế là gì?', options: ['Chỉ dùng quảng cáo địa phương, bỏ ý tưởng toàn cầu', 'Ý tưởng lõi toàn cầu, thực thi thích nghi theo địa phương', 'Cấm dùng ngôn ngữ địa phương', 'Chỉ áp dụng cho PR, không áp dụng cho quảng cáo'], correctIndex: 1, explanation: 'Glocal kết hợp ý tưởng chung toàn cầu với thực thi phù hợp từng thị trường.' },
   { id: 'q2', question: 'Chiến lược "kéo" (pull) trong truyền thông marketing quốc tế nghĩa là gì?', options: ['Tạo động lực cho trung gian đẩy hàng ra thị trường', 'Truyền thông trực tiếp tới người tiêu dùng cuối để họ yêu cầu sản phẩm từ nhà bán lẻ', 'Chỉ bán qua chợ xám', 'Không cần quảng cáo'], correctIndex: 1, explanation: 'Pull nhắm vào người tiêu dùng cuối để tạo nhu cầu kéo sản phẩm qua kênh.' },
   { id: 'q3', question: 'Cách nào giúp phát hiện lỗi dịch thuật trong quảng cáo quốc tế?', options: ['Dịch máy một lượt rồi dùng ngay', 'Kiểm tra dịch ngược (back-translation)', 'Bỏ hẳn phần chữ trong quảng cáo', 'Chỉ dùng tiếng Anh ở mọi thị trường'], correctIndex: 1, explanation: 'Back-translation dịch ngược lại ngôn ngữ gốc để phát hiện sai lệch nghĩa.' },
@@ -485,7 +485,7 @@ const c8 = doc('mkt205c-8-1-digital-vietnam', '8.1 — Global digital marketing 
 <div class="callout"><span class="badge">Ghép lại</span> Một SME Việt Nam vào một thị trường ASEAN hôm nay thường kết hợp: thâm nhập ưu tiên digital (e-commerce/mạng xã hội) + phương thức thâm nhập rủi ro trung bình (xuất khẩu hoặc hợp tác nhà phân phối) + thích nghi sản phẩm/thương hiệu theo hướng "glocal" — thử nghiệm trước khi rót vốn lớn hơn.</div>`,
   ]]);
 
-const c8q = quiz('mkt205c-quiz-8', 'Quiz 8 — Marketing số & DN Việt ra thế giới|||Quiz 8 — Digital & Vietnamese firms going global', [
+const c8q = quiz('mkt205c-quiz-8', 'Quiz 8 — Digital & Vietnamese firms going global|||Quiz 8 — Marketing số & DN Việt ra thế giới', [
   { id: 'q1', question: 'Vì sao "một chiến lược mạng xã hội toàn cầu" hiếm khi phù hợp mọi thị trường?', options: ['Vì mạng xã hội chỉ có ở châu Á', 'Vì độ phổ biến nền tảng khác nhau rõ rệt theo quốc gia', 'Vì mạng xã hội bị cấm ở mọi nơi', 'Vì SEO không liên quan mạng xã hội'], correctIndex: 1, explanation: 'Nền tảng thống trị khác nhau theo vùng, nên chiến lược cần điều chỉnh theo thị trường.' },
   { id: 'q2', question: 'Xu hướng nào mô tả đúng sự chuyển dịch của xuất khẩu cà phê/nông sản Việt Nam gần đây?', options: ['Chỉ xuất khẩu hàng thô, không thay đổi', 'Chuyển từ hàng thô sang sản phẩm có thương hiệu, giá trị gia tăng', 'Ngừng xuất khẩu hoàn toàn', 'Chỉ bán nội địa'], correctIndex: 1, explanation: 'Xu hướng là tăng giá trị gia tăng (rang, đóng gói, thương hiệu) thay vì chỉ bán nguyên liệu thô.' },
   { id: 'q3', question: 'Hiệp định thương mại tự do như EVFTA/CPTPP hỗ trợ doanh nghiệp Việt ra nước ngoài chủ yếu qua cách nào?', options: ['Cấm nhập khẩu từ nước khác', 'Cho tiếp cận thuế ưu đãi vào thị trường thành viên', 'Bắt buộc liên doanh với mọi đối tác', 'Tăng thuế xuất khẩu để bảo hộ'], correctIndex: 1, explanation: 'FTA giảm/miễn thuế quan cho hàng xuất khẩu vào các nước thành viên, giúp DN Việt cạnh tranh hơn.' },
@@ -509,15 +509,15 @@ export default {
     requirements: 'Kiến thức marketing căn bản (4P) là một lợi thế nhưng không bắt buộc. Nên đọc trước giáo trình chính thức trên FLM (flm.fpt.edu.vn).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình Keegan/Cateora/Kotler, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Marketing quốc tế là gì, vì sao DN ra nước ngoài.', lessons: [intro] },
-    { title: 'Chương 1 — Toàn cầu hoá & EPRG|||Chapter 1 — Globalization & EPRG', description: 'Động lực toàn cầu hoá, các nấc phát triển, khung EPRG.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Môi trường quốc tế|||Chapter 2 — International environment', description: 'Kinh tế, văn hoá (Hofstede, SRC), chính trị-pháp lý.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Nghiên cứu & lựa chọn thị trường|||Chapter 3 — Research & market selection', description: 'Quy trình nghiên cứu, sàng lọc, ma trận hấp dẫn.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Phương thức thâm nhập|||Chapter 4 — Entry modes', description: 'Xuất khẩu, cấp phép, liên doanh, sở hữu toàn bộ.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Sản phẩm & thương hiệu toàn cầu|||Chapter 5 — Global product & brand', description: 'Chuẩn hoá vs thích nghi, chiến lược thương hiệu, xuất xứ.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Định giá & phân phối quốc tế|||Chapter 6 — Pricing & distribution', description: 'Leo thang giá, bán phá giá, chợ xám, kênh phân phối.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Truyền thông xuyên văn hoá|||Chapter 7 — Cross-cultural communication', description: 'Chuẩn hoá vs bản địa hoá, bẫy văn hoá, push vs pull.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Marketing số & DN Việt ra thế giới|||Chapter 8 — Digital & Vietnamese firms going global', description: 'E-commerce, SEO quốc tế, ví dụ DN Việt.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình Keegan/Cateora/Kotler, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Marketing quốc tế là gì, vì sao DN ra nước ngoài.', lessons: [intro] },
+    { title: 'Chapter 1 — Globalization & EPRG|||Chương 1 — Toàn cầu hoá & EPRG', description: 'Động lực toàn cầu hoá, các nấc phát triển, khung EPRG.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — International environment|||Chương 2 — Môi trường quốc tế', description: 'Kinh tế, văn hoá (Hofstede, SRC), chính trị-pháp lý.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Research & market selection|||Chương 3 — Nghiên cứu & lựa chọn thị trường', description: 'Quy trình nghiên cứu, sàng lọc, ma trận hấp dẫn.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Entry modes|||Chương 4 — Phương thức thâm nhập', description: 'Xuất khẩu, cấp phép, liên doanh, sở hữu toàn bộ.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Global product & brand|||Chương 5 — Sản phẩm & thương hiệu toàn cầu', description: 'Chuẩn hoá vs thích nghi, chiến lược thương hiệu, xuất xứ.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Pricing & distribution|||Chương 6 — Định giá & phân phối quốc tế', description: 'Leo thang giá, bán phá giá, chợ xám, kênh phân phối.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Cross-cultural communication|||Chương 7 — Truyền thông xuyên văn hoá', description: 'Chuẩn hoá vs bản địa hoá, bẫy văn hoá, push vs pull.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Digital & Vietnamese firms going global|||Chương 8 — Marketing số & DN Việt ra thế giới', description: 'E-commerce, SEO quốc tế, ví dụ DN Việt.', lessons: [c8, c8q] },
   ],
 };

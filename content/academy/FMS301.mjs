@@ -190,7 +190,7 @@ const c3 = doc('fms301-3-1-monte-carlo-npv', '3.1 — Basic Monte Carlo simulati
 
 const c3q = quiz('fms301-quiz-3', 'Quiz 3 — Monte Carlo NPV|||Quiz 3 — Monte Carlo NPV', [
   { id: 'q1', question: 'Trong mô phỏng NPV, mỗi "lượt thử" (trial) là gì?', options: ['Một lần đọc báo cáo tài chính', 'Rút một giá trị ngẫu nhiên cho mỗi biến bất định rồi tính ra MỘT NPV', 'Chạy lại toàn bộ 10.000 lượt', 'Một năm trong dự án'], correctIndex: 1, explanation: 'Một trial = một bộ giá trị ngẫu nhiên → một NPV; lặp N lần cho ra phân phối NPV.' },
-  { id: 'q2', question: 'P(NPV &lt; 0) trong kết quả mô phỏng có nghĩa là gì?', options: ['NPV trung bình luôn âm', 'Xác suất dự án lỗ (NPV âm) ước tính từ các lượt thử', 'Số lượt thử bị lỗi', 'Tỉ lệ chiết khấu'], correctIndex: 1, explanation: 'Đây là tỉ lệ lượt thử cho NPV âm — thước đo rủi ro mà NPV một-điểm không có.' },
+  { id: 'q2', question: 'P(NPV < 0) trong kết quả mô phỏng có nghĩa là gì?', options: ['NPV trung bình luôn âm', 'Xác suất dự án lỗ (NPV âm) ước tính từ các lượt thử', 'Số lượt thử bị lỗi', 'Tỉ lệ chiết khấu'], correctIndex: 1, explanation: 'Đây là tỉ lệ lượt thử cho NPV âm — thước đo rủi ro mà NPV một-điểm không có.' },
   { id: 'q3', question: 'Vì sao mô hình NPV mô phỏng khác mô hình NPV tất định ở FIM302c?', options: ['Không khác, chỉ đổi tên', 'Mô phỏng gán phân phối cho dòng tiền và ra một phân phối NPV, thay vì một số cố định', 'Mô phỏng không cần tỉ lệ chiết khấu', 'Mô phỏng chỉ dùng cho cổ phiếu'], correctIndex: 1, explanation: 'Tất định: một giá trị mỗi biến → một NPV. Mô phỏng: phân phối mỗi biến → phân phối NPV.' },
 ]);
 
@@ -516,15 +516,15 @@ export default {
     requirements: 'Đã học FIM302c (mô hình tài chính cơ bản) hoặc tương đương; xác suất thống kê nền tảng; Excel; khuyến khích biết Python cơ bản (numpy).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách (Benninga, Glasserman), tài liệu @RISK/Crystal Ball, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Vì sao cần mô phỏng; khác FIM302c/FMR301/FRM301; lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan mô phỏng & biến ngẫu nhiên|||Chapter 1 — Simulation overview & random variables', description: 'Tất định vs mô phỏng, biến ngẫu nhiên, 5 bước nghiên cứu mô phỏng.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Phân phối xác suất & sinh số ngẫu nhiên|||Chapter 2 — Probability distributions & RNG', description: 'Uniform/Normal/Triangular/Lognormal, inverse transform, số lượt thử.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Monte Carlo cơ bản cho NPV|||Chapter 3 — Basic Monte Carlo simulation (NPV)', description: 'NPV với dòng tiền bất định, xác suất lỗ, phân vị.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Mô phỏng giá tài sản|||Chapter 4 — Asset price simulation', description: 'Random walk, Geometric Brownian Motion, đường đi giá.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Rủi ro danh mục & VaR mô phỏng|||Chapter 5 — Portfolio risk & simulated VaR', description: 'VaR tham số vs mô phỏng, tương quan, phân vị lỗ.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Định giá quyền chọn bằng Monte Carlo|||Chapter 6 — Option pricing via Monte Carlo', description: 'Payoff, drift rủi ro-trung tính, quyền chọn phụ thuộc đường đi.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Kịch bản, độ nhạy & tối ưu mô phỏng|||Chapter 7 — Scenario, sensitivity & simulation optimization', description: 'Tornado chart, RISKOptimizer/OptQuest.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Công cụ & ứng dụng ra quyết định|||Chapter 8 — Tools & decision-making applications', description: '@RISK, Crystal Ball, Python; bảng phân biệt 4 môn.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách (Benninga, Glasserman), tài liệu @RISK/Crystal Ball, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Vì sao cần mô phỏng; khác FIM302c/FMR301/FRM301; lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Simulation overview & random variables|||Chương 1 — Tổng quan mô phỏng & biến ngẫu nhiên', description: 'Tất định vs mô phỏng, biến ngẫu nhiên, 5 bước nghiên cứu mô phỏng.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Probability distributions & RNG|||Chương 2 — Phân phối xác suất & sinh số ngẫu nhiên', description: 'Uniform/Normal/Triangular/Lognormal, inverse transform, số lượt thử.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Basic Monte Carlo simulation (NPV)|||Chương 3 — Monte Carlo cơ bản cho NPV', description: 'NPV với dòng tiền bất định, xác suất lỗ, phân vị.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Asset price simulation|||Chương 4 — Mô phỏng giá tài sản', description: 'Random walk, Geometric Brownian Motion, đường đi giá.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Portfolio risk & simulated VaR|||Chương 5 — Rủi ro danh mục & VaR mô phỏng', description: 'VaR tham số vs mô phỏng, tương quan, phân vị lỗ.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Option pricing via Monte Carlo|||Chương 6 — Định giá quyền chọn bằng Monte Carlo', description: 'Payoff, drift rủi ro-trung tính, quyền chọn phụ thuộc đường đi.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Scenario, sensitivity & simulation optimization|||Chương 7 — Kịch bản, độ nhạy & tối ưu mô phỏng', description: 'Tornado chart, RISKOptimizer/OptQuest.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Tools & decision-making applications|||Chương 8 — Công cụ & ứng dụng ra quyết định', description: '@RISK, Crystal Ball, Python; bảng phân biệt 4 môn.', lessons: [c8, c8q] },
   ],
 };

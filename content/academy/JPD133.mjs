@@ -206,9 +206,9 @@ export default {
     requirements: 'Đã học học phần tiếng Nhật nhập môn trước (hoặc biết kana cơ bản). Không cần nền CNTT.',
   },
   sections: [
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Ba hệ chữ, mục tiêu A1/A2.', lessons: [intro] },
-    { title: 'Chương 1 — Kana & phát âm|||Chapter 1 — Kana & pronunciation', description: 'Hiragana/katakana, dakuten, trường âm.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Mẫu câu & trợ từ|||Chapter 2 — Sentence & particles', description: 'A wa B desu, は/の/か, phủ định.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Bản thân, gia đình & văn hoá|||Chapter 3 — Self, family & culture', description: 'Tự giới thiệu, gia đình, số đếm, văn hoá.', lessons: [c3, c3q] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Ba hệ chữ, mục tiêu A1/A2.', lessons: [intro] },
+    { title: 'Chapter 1 — Kana & pronunciation|||Chương 1 — Kana & phát âm', description: 'Hiragana/katakana, dakuten, trường âm.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Sentence & particles|||Chương 2 — Mẫu câu & trợ từ', description: 'A wa B desu, は/の/か, phủ định.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Self, family & culture|||Chương 3 — Bản thân, gia đình & văn hoá', description: 'Tự giới thiệu, gia đình, số đếm, văn hoá.', lessons: [c3, c3q] },
   ],
 };

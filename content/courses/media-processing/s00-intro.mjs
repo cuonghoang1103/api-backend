@@ -851,7 +851,7 @@ nhiều cỡ thumb   -&gt; on-demand    (tạo mỗi cỡ ở lần gọi đầu
             correctIndex: 0, points: 1,
           },
           {
-            question: 'Repo <code>src/services/makerlab/audio.ts</code> chose PCM over MP3 for the ESP32 robot. Why?|||Kho <code>src/services/makerlab/audio.ts</code> chọn PCM thay MP3 cho robot ESP32. Vì sao?',
+            question: 'Repo `src/services/makerlab/audio.ts` chose PCM over MP3 for the ESP32 robot. Why?|||Kho `src/services/makerlab/audio.ts` chọn PCM thay MP3 cho robot ESP32. Vì sao?',
             options: [
               'Firmware writes PCM bytes straight to I2S with no decoder — the 120 KB (vs MP3\'s 6 KB) is negligible over WiFi (~0.1s) but a decoder bug is a whole evening of debugging on a microcontroller. Trade extra bytes for simpler firmware. Documented in the file\'s header comment.|||Firmware ghi byte PCM thẳng vào I2S không cần decoder — 120 KB (vs MP3 6 KB) không đáng kể qua WiFi (~0.1s) nhưng bug decoder là cả buổi tối debug trên microcontroller. Đổi byte extra lấy firmware đơn giản. Document trong comment header của file.',
               'PCM is smaller|||PCM nhỏ hơn',

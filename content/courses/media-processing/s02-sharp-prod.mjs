@@ -1217,10 +1217,10 @@ export function formatSavings(originalSize, optimizedSize) {
         timeLimitSeconds: 400,
         questions: [
           {
-            question: 'Your app renders user images only via <code>&lt;img src&gt;</code>, where SVG scripts do not run. Is accepting SVG uploads safe?|||App của bạn chỉ render ảnh người dùng qua <code>&lt;img src&gt;</code>, nơi script SVG không chạy. Nhận upload SVG có an toàn không?',
+            question: 'Your app renders user images only via `<img src>`, where SVG scripts do not run. Is accepting SVG uploads safe?|||App của bạn chỉ render ảnh người dùng qua `<img src>`, nơi script SVG không chạy. Nhận upload SVG có an toàn không?',
             options: [
               'No — the attacker does not need your page. They send the victim the direct CDN URL; navigating to an .svg executes its script with your media origin. Reject SVG at two independent gates (MIME set AND filename extension, rejecting if either matches, since the client controls both), or sanitize with DOMPurify and serve from a cookie-less origin.|||Không — kẻ tấn công không cần trang của bạn. Họ gửi nạn nhân URL CDN trực tiếp; điều hướng tới một .svg chạy script của nó với origin media của bạn. Từ chối SVG ở hai cổng độc lập (tập MIME VÀ đuôi tên file, từ chối nếu một trong hai khớp, vì client điều khiển cả hai), hoặc làm sạch bằng DOMPurify và phục vụ từ origin không cookie.',
-              'Yes — <code>&lt;img&gt;</code> is a sandboxed context, that is sufficient|||Có — <code>&lt;img&gt;</code> là ngữ cảnh sandbox, thế là đủ',
+              'Yes — `<img>` is a sandboxed context, that is sufficient|||Có — `<img>` là ngữ cảnh sandbox, thế là đủ',
               'Yes, as long as you check the MIME type is image/svg+xml|||Có, miễn là bạn kiểm MIME type là image/svg+xml',
               'Yes — Sharp strips scripts when it reads the file|||Có — Sharp bóc script khi nó đọc file',
             ],
@@ -1229,7 +1229,7 @@ export function formatSavings(originalSize, optimizedSize) {
           {
             question: 'Users report uploaded GIFs "become still images". No errors in the logs. What happened?|||Người dùng báo GIF upload lên "thành ảnh tĩnh". Không lỗi nào trong log. Chuyện gì đã xảy ra?',
             options: [
-              'Sharp reads only frame 1 unless you pass <code>{ animated: true }</code> to the CONSTRUCTOR — it fails silently, no exception. Check <code>metadata().pages</code> before encoding, and remember the pixel budget then becomes <code>width × height × pages</code> since libvips loads frames as one tall strip (which is also why you must resize by width only).|||Sharp chỉ đọc frame 1 trừ khi bạn truyền <code>{ animated: true }</code> vào CONSTRUCTOR — nó thất bại trong im lặng, không exception. Kiểm <code>metadata().pages</code> trước khi encode, và nhớ ngân sách pixel khi đó thành <code>width × height × pages</code> vì libvips nạp frame thành một dải cao (cũng là vì sao bạn phải resize chỉ theo width).',
+              'Sharp reads only frame 1 unless you pass `{ animated: true }` to the CONSTRUCTOR — it fails silently, no exception. Check `metadata().pages` before encoding, and remember the pixel budget then becomes `width × height × pages` since libvips loads frames as one tall strip (which is also why you must resize by width only).|||Sharp chỉ đọc frame 1 trừ khi bạn truyền `{ animated: true }` vào CONSTRUCTOR — nó thất bại trong im lặng, không exception. Kiểm `metadata().pages` trước khi encode, và nhớ ngân sách pixel khi đó thành `width × height × pages` vì libvips nạp frame thành một dải cao (cũng là vì sao bạn phải resize chỉ theo width).',
               'GIF is unsupported by Sharp — use FFmpeg instead|||Sharp không hỗ trợ GIF — dùng FFmpeg thay thế',
               'The GIFs exceeded the pixel budget and were silently truncated|||GIF vượt ngân sách pixel và bị cắt cụt âm thầm',
               'WebP cannot store animation — keep the GIF|||WebP không lưu được animation — giữ GIF',
@@ -1237,7 +1237,7 @@ export function formatSavings(originalSize, optimizedSize) {
             correctIndex: 0, points: 1,
           },
           {
-            question: 'You switch a pipeline from <code>webp({ quality: 80 })</code> to <code>avif({ quality: 80 })</code>. Files get bigger. Why?|||Bạn chuyển pipeline từ <code>webp({ quality: 80 })</code> sang <code>avif({ quality: 80 })</code>. File to ra. Vì sao?',
+            question: 'You switch a pipeline from `webp({ quality: 80 })` to `avif({ quality: 80 })`. Files get bigger. Why?|||Bạn chuyển pipeline từ `webp({ quality: 80 })` sang `avif({ quality: 80 })`. File to ra. Vì sao?',
             options: [
               'AVIF and WebP quality scales are not comparable. AVIF q=50 ≈ WebP q=80 perceptually; AVIF q=80 measured 681 KB against WebP q=80 at 412 KB — 65% larger for no visible gain. Re-tune quality when switching formats instead of carrying the number across; at q=50 AVIF is 220 KB, 47% smaller than the WebP.|||Thang quality của AVIF và WebP không so được. AVIF q=50 ≈ WebP q=80 về cảm nhận; AVIF q=80 đo được 681 KB so với WebP q=80 ở 412 KB — lớn hơn 65% mà không có lợi ích nhìn thấy. Tinh chỉnh lại quality khi đổi format thay vì mang con số qua; ở q=50 AVIF là 220 KB, nhỏ hơn WebP 47%.',
               'AVIF is simply a worse format than WebP|||AVIF đơn giản là format tệ hơn WebP',

@@ -141,9 +141,9 @@ ECU  Đặc tả             -> đôi mắt, một chi tiết; căng thẳng
   ]]);
 
 const c1q = quiz('avp201-quiz-1', 'Quiz 1 — Visual language|||Quiz 1 — Ngôn ngữ hình', [
-  { id: 'q1', question: 'Cỡ cảnh nào thường dùng để lột tả cảm xúc trên gương mặt?|||Which shot size best conveys emotion on the face?', options: ['Viễn cảnh (ELS)|||Extreme Long Shot', 'Cận cảnh (CU)|||Close-Up', 'Toàn cảnh (LS)|||Long Shot', 'Trung cảnh (MS)|||Medium Shot'], correctIndex: 1, explanation: 'Close-Up lấy gương mặt đầy khung → mạnh về cảm xúc.' },
-  { id: 'q2', question: 'Quy tắc 180 độ giúp giữ điều gì?|||The 180-degree rule keeps what consistent?', options: ['Độ phơi sáng|||Exposure', 'Hướng nhìn trên màn hình|||Screen direction', 'Nhiệt độ màu|||Color temperature', 'Mức âm thanh|||Audio level'], correctIndex: 1, explanation: 'Ở cùng một phía đường 180° → hướng nhìn/chỗ đứng nhất quán.' },
-  { id: 'q3', question: 'Chuyển động "tilt" là gì?|||What is a "tilt" move?', options: ['Xoay máy trái/phải|||Rotate left/right', 'Nghiêng máy lên/xuống|||Rotate up/down', 'Đẩy cả máy tiến/lùi|||Move the camera in/out', 'Phóng to bằng ống kính|||Optical zoom'], correctIndex: 1, explanation: 'Tilt = xoay ống kính theo trục dọc (lên/xuống); pan là trái/phải.' },
+  { id: 'q1', question: 'Which shot size best conveys emotion on the face?|||Cỡ cảnh nào thường dùng để lột tả cảm xúc trên gương mặt?', options: ['Extreme Long Shot|||Viễn cảnh (ELS)', 'Close-Up|||Cận cảnh (CU)', 'Long Shot|||Toàn cảnh (LS)', 'Medium Shot|||Trung cảnh (MS)'], correctIndex: 1, explanation: 'Close-Up lấy gương mặt đầy khung → mạnh về cảm xúc.' },
+  { id: 'q2', question: 'The 180-degree rule keeps what consistent?|||Quy tắc 180 độ giúp giữ điều gì?', options: ['Exposure|||Độ phơi sáng', 'Screen direction|||Hướng nhìn trên màn hình', 'Color temperature|||Nhiệt độ màu', 'Audio level|||Mức âm thanh'], correctIndex: 1, explanation: 'Ở cùng một phía đường 180° → hướng nhìn/chỗ đứng nhất quán.' },
+  { id: 'q3', question: 'What is a "tilt" move?|||Chuyển động "tilt" là gì?', options: ['Rotate left/right|||Xoay máy trái/phải', 'Rotate up/down|||Nghiêng máy lên/xuống', 'Move the camera in/out|||Đẩy cả máy tiến/lùi', 'Optical zoom|||Phóng to bằng ống kính'], correctIndex: 1, explanation: 'Tilt = xoay ống kính theo trục dọc (lên/xuống); pan là trái/phải.' },
 ]);
 
 const c2 = doc('avp201-2-1-preproduction', '2.1 — Pre-production: plan before you shoot|||2.1 — Tiền kỳ: lên kế hoạch trước khi quay',
@@ -184,9 +184,9 @@ const c2 = doc('avp201-2-1-preproduction', '2.1 — Pre-production: plan before 
   ]]);
 
 const c2q = quiz('avp201-quiz-2', 'Quiz 2 — Pre-production|||Quiz 2 — Tiền kỳ', [
-  { id: 'q1', question: 'Tài liệu nào phác nhanh các khung hình chính bằng hình vẽ?|||Which document sketches key frames as pictures?', options: ['Call sheet', 'Storyboard', 'Shot list', 'Script'], correctIndex: 1, explanation: 'Storyboard = phác hình các khung chính để thấy cách căn khung.' },
-  { id: 'q2', question: 'Nên sắp lịch quay theo tiêu chí nào để tiết kiệm thời gian?|||To save time, group the shooting schedule by what?', options: ['Thứ tự kịch bản|||Script order', 'Địa điểm|||Location', 'Bảng chữ cái tên diễn viên|||Actor name', 'Độ dài cảnh|||Shot length'], correctIndex: 1, explanation: 'Gom theo địa điểm → set đèn/bối cảnh một lần cho mỗi nơi.' },
-  { id: 'q3', question: 'Câu châm ngôn "fix it in pre, not in post" khuyên điều gì?|||What does "fix it in pre, not in post" advise?', options: ['Sửa mọi thứ khi dựng|||Fix everything while editing', 'Giải quyết vấn đề từ khâu lên kế hoạch|||Solve problems during planning', 'Quay càng nhiều càng tốt|||Shoot as much as possible', 'Bỏ qua kịch bản|||Skip the script'], correctIndex: 1, explanation: 'Lên kế hoạch kỹ ở tiền kỳ rẻ và nhanh hơn chữa cháy ở hậu kỳ.' },
+  { id: 'q1', question: 'Which document sketches key frames as pictures?|||Tài liệu nào phác nhanh các khung hình chính bằng hình vẽ?', options: ['Call sheet', 'Storyboard', 'Shot list', 'Script'], correctIndex: 1, explanation: 'Storyboard = phác hình các khung chính để thấy cách căn khung.' },
+  { id: 'q2', question: 'To save time, group the shooting schedule by what?|||Nên sắp lịch quay theo tiêu chí nào để tiết kiệm thời gian?', options: ['Script order|||Thứ tự kịch bản', 'Location|||Địa điểm', 'Actor name|||Bảng chữ cái tên diễn viên', 'Shot length|||Độ dài cảnh'], correctIndex: 1, explanation: 'Gom theo địa điểm → set đèn/bối cảnh một lần cho mỗi nơi.' },
+  { id: 'q3', question: 'What does "fix it in pre, not in post" advise?|||Câu châm ngôn "fix it in pre, not in post" khuyên điều gì?', options: ['Fix everything while editing|||Sửa mọi thứ khi dựng', 'Solve problems during planning|||Giải quyết vấn đề từ khâu lên kế hoạch', 'Shoot as much as possible|||Quay càng nhiều càng tốt', 'Skip the script|||Bỏ qua kịch bản'], correctIndex: 1, explanation: 'Lên kế hoạch kỹ ở tiền kỳ rẻ và nhanh hơn chữa cháy ở hậu kỳ.' },
 ]);
 
 const c3 = doc('avp201-3-1-camera-image', '3.1 — Camera & image: the exposure triangle|||3.1 — Máy quay & hình ảnh: tam giác phơi sáng',
@@ -227,9 +227,9 @@ const c3 = doc('avp201-3-1-camera-image', '3.1 — Camera & image: the exposure 
   ]]);
 
 const c3q = quiz('avp201-quiz-3', 'Quiz 3 — Camera & image|||Quiz 3 — Máy quay & hình ảnh', [
-  { id: 'q1', question: 'Nút nào tạo hiệu ứng "nền mờ" (độ sâu trường ảnh mỏng)?|||Which control creates a blurry background (shallow depth of field)?', options: ['ISO cao|||High ISO', 'Khẩu độ mở lớn (f nhỏ)|||Wide aperture (low f)', 'Màn trập nhanh|||Fast shutter', 'Cân bằng trắng|||White balance'], correctIndex: 1, explanation: 'Khẩu lớn (f nhỏ, vd f/1.8) làm độ sâu trường ảnh mỏng → nền mờ.' },
-  { id: 'q2', question: 'Quay 25 fps, tốc độ màn trập "chuẩn điện ảnh" xấp xỉ?|||At 25 fps, the natural "cinematic" shutter is about?', options: ['1/25 s', '1/50 s', '1/500 s', '2 s'], correctIndex: 1, explanation: 'Quy tắc 180° màn trập: ~ gấp đôi tần số khung → 25fps ≈ 1/50s.' },
-  { id: 'q3', question: 'Đẩy ISO quá cao gây ra hiện tượng gì?|||Pushing ISO too high causes what?', options: ['Ảnh nét hơn|||Sharper image', 'Nhiễu hạt (noise)|||Grain / noise', 'Màu ấm hơn|||Warmer color', 'Nền mờ hơn|||More blur'], correctIndex: 1, explanation: 'ISO cao tăng độ nhạy nhưng thêm nhiễu hạt vào hình.' },
+  { id: 'q1', question: 'Which control creates a blurry background (shallow depth of field)?|||Nút nào tạo hiệu ứng "nền mờ" (độ sâu trường ảnh mỏng)?', options: ['High ISO|||ISO cao', 'Wide aperture (low f)|||Khẩu độ mở lớn (f nhỏ)', 'Fast shutter|||Màn trập nhanh', 'White balance|||Cân bằng trắng'], correctIndex: 1, explanation: 'Khẩu lớn (f nhỏ, vd f/1.8) làm độ sâu trường ảnh mỏng → nền mờ.' },
+  { id: 'q2', question: 'At 25 fps, the natural "cinematic" shutter is about?|||Quay 25 fps, tốc độ màn trập "chuẩn điện ảnh" xấp xỉ?', options: ['1/25 s', '1/50 s', '1/500 s', '2 s'], correctIndex: 1, explanation: 'Quy tắc 180° màn trập: ~ gấp đôi tần số khung → 25fps ≈ 1/50s.' },
+  { id: 'q3', question: 'Pushing ISO too high causes what?|||Đẩy ISO quá cao gây ra hiện tượng gì?', options: ['Sharper image|||Ảnh nét hơn', 'Grain / noise|||Nhiễu hạt (noise)', 'Warmer color|||Màu ấm hơn', 'More blur|||Nền mờ hơn'], correctIndex: 1, explanation: 'ISO cao tăng độ nhạy nhưng thêm nhiễu hạt vào hình.' },
 ]);
 
 const c4 = doc('avp201-4-1-lighting-composition', '4.1 — Lighting & composition|||4.1 — Ánh sáng & bố cục',
@@ -270,9 +270,9 @@ const c4 = doc('avp201-4-1-lighting-composition', '4.1 — Lighting & compositio
   ]]);
 
 const c4q = quiz('avp201-quiz-4', 'Quiz 4 — Lighting & composition|||Quiz 4 — Ánh sáng & bố cục', [
-  { id: 'q1', question: 'Trong ba điểm sáng, đèn nào tách chủ thể khỏi nền?|||In three-point lighting, which light separates subject from background?', options: ['Đèn chính (key)|||Key light', 'Đèn phụ (fill)|||Fill light', 'Đèn viền (back)|||Back light', 'Đèn nền (background)|||Background light'], correctIndex: 2, explanation: 'Back light viền sáng tóc/vai → tách chủ thể khỏi nền.' },
-  { id: 'q2', question: 'Quy tắc 1/3 khuyên đặt chủ thể ở đâu?|||The rule of thirds advises placing the subject where?', options: ['Chính giữa khung|||Dead center', 'Trên các đường 1/3|||On the third-lines', 'Sát mép dưới|||At the bottom edge', 'Sát mép trên|||At the top edge'], correctIndex: 1, explanation: 'Đặt chủ thể/mắt trên đường 1/3 → bố cục cân và hút mắt hơn giữa khung.' },
-  { id: 'q3', question: 'Muốn ánh sáng dịu, tôn dáng cho phỏng vấn thì dùng?|||For a gentle, flattering interview look you use?', options: ['Sáng cứng, nguồn trần|||Hard, bare light', 'Sáng mềm, tán xạ|||Soft, diffused light', 'ISO thật cao|||Very high ISO', 'Đèn viền duy nhất|||Only a back light'], correctIndex: 1, explanation: 'Sáng mềm (tán xạ/nguồn lớn) cho bóng đổ dịu, hợp phỏng vấn.' },
+  { id: 'q1', question: 'In three-point lighting, which light separates subject from background?|||Trong ba điểm sáng, đèn nào tách chủ thể khỏi nền?', options: ['Key light|||Đèn chính (key)', 'Fill light|||Đèn phụ (fill)', 'Back light|||Đèn viền (back)', 'Background light|||Đèn nền (background)'], correctIndex: 2, explanation: 'Back light viền sáng tóc/vai → tách chủ thể khỏi nền.' },
+  { id: 'q2', question: 'The rule of thirds advises placing the subject where?|||Quy tắc 1/3 khuyên đặt chủ thể ở đâu?', options: ['Dead center|||Chính giữa khung', 'On the third-lines|||Trên các đường 1/3', 'At the bottom edge|||Sát mép dưới', 'At the top edge|||Sát mép trên'], correctIndex: 1, explanation: 'Đặt chủ thể/mắt trên đường 1/3 → bố cục cân và hút mắt hơn giữa khung.' },
+  { id: 'q3', question: 'For a gentle, flattering interview look you use?|||Muốn ánh sáng dịu, tôn dáng cho phỏng vấn thì dùng?', options: ['Hard, bare light|||Sáng cứng, nguồn trần', 'Soft, diffused light|||Sáng mềm, tán xạ', 'Very high ISO|||ISO thật cao', 'Only a back light|||Đèn viền duy nhất'], correctIndex: 1, explanation: 'Sáng mềm (tán xạ/nguồn lớn) cho bóng đổ dịu, hợp phỏng vấn.' },
 ]);
 
 const c5 = doc('avp201-5-1-sound', '5.1 — Sound: record, mix, balance|||5.1 — Âm thanh: thu, hòa, cân bằng',
@@ -321,9 +321,9 @@ const c5 = doc('avp201-5-1-sound', '5.1 — Sound: record, mix, balance|||5.1 �
   ]]);
 
 const c5q = quiz('avp201-quiz-5', 'Quiz 5 — Sound|||Quiz 5 — Âm thanh', [
-  { id: 'q1', question: 'Mic nào kẹp nhỏ, cho mức ổn định khi chủ thể di chuyển?|||Which mic is a small clip-on giving consistent level as the subject moves?', options: ['Shotgun', 'Lavalier (lav)', 'Dynamic cầm tay|||Handheld dynamic', 'Mic tích hợp máy|||Built-in camera mic'], correctIndex: 1, explanation: 'Lav kẹp gần miệng → mức ổn định dù người di chuyển, hợp phỏng vấn.' },
-  { id: 'q2', question: 'Mức đỉnh thoại nên nằm quanh khoảng nào (digital)?|||Dialogue should peak around what digital level?', options: ['0 dBFS', '-12 tới -6 dBFS|||-12 to -6 dBFS', '+6 dBFS', '-60 dBFS'], correctIndex: 1, explanation: 'Chừa headroom: đỉnh ~ -12..-6 dBFS; chạm 0 dBFS là clipping/méo.' },
-  { id: 'q3', question: '"Room tone" là gì và thu để làm gì?|||What is "room tone" and why record it?', options: ['Nhạc nền để tạo cảm xúc|||Background music for mood', 'Vài chục giây "im lặng" của phòng để vá chỗ cắt|||Seconds of the room "silence" to patch edits', 'Tiếng foley bước chân|||Footstep foley', 'Giọng đọc lồng tiếng|||Voice-over narration'], correctIndex: 1, explanation: 'Room tone là nền âm tự nhiên của phòng, dùng lấp khoảng trống giữa các cắt cho liền mạch.' },
+  { id: 'q1', question: 'Which mic is a small clip-on giving consistent level as the subject moves?|||Mic nào kẹp nhỏ, cho mức ổn định khi chủ thể di chuyển?', options: ['Shotgun', 'Lavalier (lav)', 'Handheld dynamic|||Dynamic cầm tay', 'Built-in camera mic|||Mic tích hợp máy'], correctIndex: 1, explanation: 'Lav kẹp gần miệng → mức ổn định dù người di chuyển, hợp phỏng vấn.' },
+  { id: 'q2', question: 'Dialogue should peak around what digital level?|||Mức đỉnh thoại nên nằm quanh khoảng nào (digital)?', options: ['0 dBFS', '-12 to -6 dBFS|||-12 tới -6 dBFS', '+6 dBFS', '-60 dBFS'], correctIndex: 1, explanation: 'Chừa headroom: đỉnh ~ -12..-6 dBFS; chạm 0 dBFS là clipping/méo.' },
+  { id: 'q3', question: 'What is "room tone" and why record it?|||"Room tone" là gì và thu để làm gì?', options: ['Background music for mood|||Nhạc nền để tạo cảm xúc', 'Seconds of the room "silence" to patch edits|||Vài chục giây "im lặng" của phòng để vá chỗ cắt', 'Footstep foley|||Tiếng foley bước chân', 'Voice-over narration|||Giọng đọc lồng tiếng'], correctIndex: 1, explanation: 'Room tone là nền âm tự nhiên của phòng, dùng lấp khoảng trống giữa các cắt cho liền mạch.' },
 ]);
 
 const c6 = doc('avp201-6-1-editing', '6.1 — Editing: cut, continuity & rhythm|||6.1 — Dựng phim: cắt, liền mạch & nhịp',
@@ -372,9 +372,9 @@ const c6 = doc('avp201-6-1-editing', '6.1 — Editing: cut, continuity & rhythm|
   ]]);
 
 const c6q = quiz('avp201-quiz-6', 'Quiz 6 — Editing|||Quiz 6 — Dựng phim', [
-  { id: 'q1', question: 'Theo "rule of six" của Murch, tiêu chí quan trọng NHẤT khi cắt là?|||In Murch\'s rule of six, the MOST important criterion is?', options: ['Nhịp|||Rhythm', 'Cảm xúc|||Emotion', 'Không gian 3D|||3D space', 'Hướng mắt|||Eye-trace'], correctIndex: 1, explanation: 'Murch xếp Cảm xúc (51%) cao nhất — trên cả liền mạch không gian.' },
-  { id: 'q2', question: 'J-cut nghĩa là gì?|||What is a J-cut?', options: ['Tiếng cảnh sau vào trước hình|||Next shot\'s audio starts before its picture', 'Cắt giữa hai hình giống hệt|||Cut between identical frames', 'Cắt bỏ toàn bộ tiếng|||Remove all audio', 'Chuyển cảnh bằng mờ dần|||A fade transition'], correctIndex: 0, explanation: 'J-cut: audio của cảnh kế vào sớm hơn hình → nghe trước, thấy sau.' },
-  { id: 'q3', question: '"Continuity" trong dựng phim đảm bảo điều gì?|||What does "continuity" ensure in editing?', options: ['Màu ấm hơn|||Warmer color', 'Hành động & hướng nhìn khớp qua cú cắt|||Action & eyeline match across the cut', 'Âm lượng lớn hơn|||Louder audio', 'Nhiều hiệu ứng hơn|||More effects'], correctIndex: 1, explanation: 'Liền mạch = khớp hành động, hướng mắt, hướng nhìn để cú cắt vô hình.' },
+  { id: 'q1', question: 'In Murch\'s rule of six, the MOST important criterion is?|||Theo "rule of six" của Murch, tiêu chí quan trọng NHẤT khi cắt là?', options: ['Rhythm|||Nhịp', 'Emotion|||Cảm xúc', '3D space|||Không gian 3D', 'Eye-trace|||Hướng mắt'], correctIndex: 1, explanation: 'Murch xếp Cảm xúc (51%) cao nhất — trên cả liền mạch không gian.' },
+  { id: 'q2', question: 'What is a J-cut?|||J-cut nghĩa là gì?', options: ['Next shot\'s audio starts before its picture|||Tiếng cảnh sau vào trước hình', 'Cut between identical frames|||Cắt giữa hai hình giống hệt', 'Remove all audio|||Cắt bỏ toàn bộ tiếng', 'A fade transition|||Chuyển cảnh bằng mờ dần'], correctIndex: 0, explanation: 'J-cut: audio của cảnh kế vào sớm hơn hình → nghe trước, thấy sau.' },
+  { id: 'q3', question: 'What does "continuity" ensure in editing?|||"Continuity" trong dựng phim đảm bảo điều gì?', options: ['Warmer color|||Màu ấm hơn', 'Action & eyeline match across the cut|||Hành động & hướng nhìn khớp qua cú cắt', 'Louder audio|||Âm lượng lớn hơn', 'More effects|||Nhiều hiệu ứng hơn'], correctIndex: 1, explanation: 'Liền mạch = khớp hành động, hướng mắt, hướng nhìn để cú cắt vô hình.' },
 ]);
 
 const c7 = doc('avp201-7-1-color-graphics-export', '7.1 — Color grading, graphics & export|||7.1 — Chỉnh màu, đồ họa & xuất file',
@@ -423,9 +423,9 @@ const c7 = doc('avp201-7-1-color-graphics-export', '7.1 — Color grading, graph
   ]]);
 
 const c7q = quiz('avp201-quiz-7', 'Quiz 7 — Color & export|||Quiz 7 — Màu & xuất file', [
-  { id: 'q1', question: 'Đâu là bước SỬA footage cho trung tính, đúng phơi sáng?|||Which step fixes footage to neutral, correct exposure?', options: ['Color grading', 'Color correction', 'Thêm LUT sáng tạo|||Adding a creative LUT', 'Motion graphics'], correctIndex: 1, explanation: 'Correction = sửa cho đúng/đồng nhất; grading là tạo look sáng tạo sau đó.' },
-  { id: 'q2', question: 'Codec phổ biến để xuất video web/social là?|||A common codec for exporting web/social video is?', options: ['H.264', 'WAV', 'PNG', 'ZIP'], correctIndex: 0, explanation: 'H.264 (hoặc H.265) trong container .mp4 là chuẩn phát hành phổ biến.' },
-  { id: 'q3', question: 'Chỉnh màu chỉ riêng vùng da mà không đụng cả khung là?|||Adjusting only the skin without touching the whole frame is?', options: ['Primary correction', 'Secondary correction', 'Xuất file|||Export', 'Lower-third'], correctIndex: 1, explanation: 'Secondary tách một dải/vùng (da, trời) để chỉnh riêng; primary đổi cả khung.' },
+  { id: 'q1', question: 'Which step fixes footage to neutral, correct exposure?|||Đâu là bước SỬA footage cho trung tính, đúng phơi sáng?', options: ['Color grading', 'Color correction', 'Adding a creative LUT|||Thêm LUT sáng tạo', 'Motion graphics'], correctIndex: 1, explanation: 'Correction = sửa cho đúng/đồng nhất; grading là tạo look sáng tạo sau đó.' },
+  { id: 'q2', question: 'A common codec for exporting web/social video is?|||Codec phổ biến để xuất video web/social là?', options: ['H.264', 'WAV', 'PNG', 'ZIP'], correctIndex: 0, explanation: 'H.264 (hoặc H.265) trong container .mp4 là chuẩn phát hành phổ biến.' },
+  { id: 'q3', question: 'Adjusting only the skin without touching the whole frame is?|||Chỉnh màu chỉ riêng vùng da mà không đụng cả khung là?', options: ['Primary correction', 'Secondary correction', 'Export|||Xuất file', 'Lower-third'], correctIndex: 1, explanation: 'Secondary tách một dải/vùng (da, trời) để chỉnh riêng; primary đổi cả khung.' },
 ]);
 
 const c8 = doc('avp201-8-1-deliverables-platforms', '8.1 — Deliverables & platforms|||8.1 — Sản phẩm & nền tảng',
@@ -476,9 +476,9 @@ const c8 = doc('avp201-8-1-deliverables-platforms', '8.1 — Deliverables & plat
   ]]);
 
 const c8q = quiz('avp201-quiz-8', 'Quiz 8 — Deliverables & platforms|||Quiz 8 — Sản phẩm & nền tảng', [
-  { id: 'q1', question: 'Tỉ lệ khung nào hợp cho Reels/TikTok/Shorts?|||Which aspect ratio suits Reels/TikTok/Shorts?', options: ['16:9 (ngang)|||16:9 (landscape)', '9:16 (dọc)|||9:16 (vertical)', '4:3', '2.39:1'], correctIndex: 1, explanation: 'Short-form xem trên điện thoại theo chiều dọc → 9:16.' },
-  { id: 'q2', question: 'Vì sao "hook trong 3 giây đầu" quan trọng với video social?|||Why does a "3-second hook" matter for social video?', options: ['Vì file nhẹ hơn|||It shrinks the file', 'Vài khung đầu quyết định người xem ở lại hay lướt|||The first frames decide if viewers stay or scroll', 'Vì tăng độ phân giải|||It raises resolution', 'Vì đổi codec|||It changes the codec'], correctIndex: 1, explanation: 'Trên feed người xem lướt rất nhanh; mở đầu yếu là mất người xem ngay.' },
-  { id: 'q3', question: 'Vì sao nên dán phụ đề (burn-in captions) cho video feed?|||Why burn in captions for feed video?', options: ['Vì luật cấm âm thanh|||Audio is banned by law', 'Vì phần lớn video feed phát khi tắt tiếng|||Most feed video autoplays muted', 'Vì làm màu đẹp hơn|||It improves color', 'Vì giảm bitrate|||It lowers bitrate'], correctIndex: 1, explanation: 'Đa số người lướt feed để tắt tiếng → chữ trên hình gánh thông điệp.' },
+  { id: 'q1', question: 'Which aspect ratio suits Reels/TikTok/Shorts?|||Tỉ lệ khung nào hợp cho Reels/TikTok/Shorts?', options: ['16:9 (landscape)|||16:9 (ngang)', '9:16 (vertical)|||9:16 (dọc)', '4:3', '2.39:1'], correctIndex: 1, explanation: 'Short-form xem trên điện thoại theo chiều dọc → 9:16.' },
+  { id: 'q2', question: 'Why does a "3-second hook" matter for social video?|||Vì sao "hook trong 3 giây đầu" quan trọng với video social?', options: ['It shrinks the file|||Vì file nhẹ hơn', 'The first frames decide if viewers stay or scroll|||Vài khung đầu quyết định người xem ở lại hay lướt', 'It raises resolution|||Vì tăng độ phân giải', 'It changes the codec|||Vì đổi codec'], correctIndex: 1, explanation: 'Trên feed người xem lướt rất nhanh; mở đầu yếu là mất người xem ngay.' },
+  { id: 'q3', question: 'Why burn in captions for feed video?|||Vì sao nên dán phụ đề (burn-in captions) cho video feed?', options: ['Audio is banned by law|||Vì luật cấm âm thanh', 'Most feed video autoplays muted|||Vì phần lớn video feed phát khi tắt tiếng', 'It improves color|||Vì làm màu đẹp hơn', 'It lowers bitrate|||Vì giảm bitrate'], correctIndex: 1, explanation: 'Đa số người lướt feed để tắt tiếng → chữ trên hình gánh thông điệp.' },
 ]);
 
 export default {
@@ -499,15 +499,15 @@ export default {
     requirements: 'Không cần kinh nghiệm trước. Có một chiếc điện thoại quay được video là đủ để thực hành; nên cài một phần mềm dựng miễn phí (DaVinci Resolve hoặc CapCut).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Sách sản xuất kinh điển, tài liệu Premiere/DaVinci, công cụ, lộ trình 4 bước.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Ba giai đoạn sản xuất, lộ trình môn.', lessons: [intro] },
-    { title: 'Chương 1 — Ngôn ngữ hình|||Chapter 1 — Visual language', description: 'Cỡ cảnh, góc máy, chuyển động, quy tắc 180°.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Tiền kỳ|||Chapter 2 — Pre-production', description: 'Concept, script, storyboard, shot list, lịch quay.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Máy quay & hình ảnh|||Chapter 3 — Camera & image', description: 'Tam giác phơi sáng, ống kính, độ sâu trường ảnh.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Ánh sáng & bố cục|||Chapter 4 — Lighting & composition', description: 'Three-point, quy tắc 1/3, đường dẫn, màu.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Âm thanh|||Chapter 5 — Sound', description: 'Mic, thu thoại, room tone, nhạc, foley, cân mức.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Dựng phim|||Chapter 6 — Editing', description: 'Cut, continuity, nhịp, J/L cut, rule of six.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Hậu kỳ màu & đồ họa|||Chapter 7 — Color & graphics', description: 'Correction vs grading, LUT, title, xuất file.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Sản phẩm & nền tảng|||Chapter 8 — Deliverables & platforms', description: 'TVC, social, short-form, tỉ lệ khung, tối ưu nền tảng.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Sách sản xuất kinh điển, tài liệu Premiere/DaVinci, công cụ, lộ trình 4 bước.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Ba giai đoạn sản xuất, lộ trình môn.', lessons: [intro] },
+    { title: 'Chapter 1 — Visual language|||Chương 1 — Ngôn ngữ hình', description: 'Cỡ cảnh, góc máy, chuyển động, quy tắc 180°.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Pre-production|||Chương 2 — Tiền kỳ', description: 'Concept, script, storyboard, shot list, lịch quay.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Camera & image|||Chương 3 — Máy quay & hình ảnh', description: 'Tam giác phơi sáng, ống kính, độ sâu trường ảnh.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Lighting & composition|||Chương 4 — Ánh sáng & bố cục', description: 'Three-point, quy tắc 1/3, đường dẫn, màu.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Sound|||Chương 5 — Âm thanh', description: 'Mic, thu thoại, room tone, nhạc, foley, cân mức.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Editing|||Chương 6 — Dựng phim', description: 'Cut, continuity, nhịp, J/L cut, rule of six.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Color & graphics|||Chương 7 — Hậu kỳ màu & đồ họa', description: 'Correction vs grading, LUT, title, xuất file.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Deliverables & platforms|||Chương 8 — Sản phẩm & nền tảng', description: 'TVC, social, short-form, tỉ lệ khung, tối ưu nền tảng.', lessons: [c8, c8q] },
   ],
 };

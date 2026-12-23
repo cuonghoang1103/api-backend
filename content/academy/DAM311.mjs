@@ -147,9 +147,9 @@ const c1 = doc('dam311-1-1-what-is', '1.1 — Data mining & the KDD process|||1.
   ]]);
 
 const c1q = quiz('dam311-quiz-1', 'Quiz 1 — Data mining & KDD|||Quiz 1 — Khai phá dữ liệu & KDD', [
-  { id: 'q1', question: 'Trong quy trình KDD, "data mining" là?|||In the KDD process, "data mining" is?', options: ['Toàn bộ quy trình|||The whole process', 'Một bước tìm mẫu, nằm sau tiền xử lý|||One pattern-finding step, after preprocessing', 'Chỉ việc làm sạch dữ liệu|||Only data cleaning', 'Việc lưu trữ dữ liệu|||Storing the data'], correctIndex: 1, explanation: 'KDD là đường ống lớn; khai phá là một bước ở giữa, sau khi dữ liệu đã được chuẩn bị.' },
-  { id: 'q2', question: 'Nhiệm vụ gom bản ghi giống nhau khi KHÔNG có nhãn là?|||The task of grouping similar records with NO labels is?', options: ['Phân lớp|||Classification', 'Hồi quy|||Regression', 'Phân cụm|||Clustering', 'Luật kết hợp|||Association'], correctIndex: 2, explanation: 'Phân cụm (clustering) là học không giám sát: không có nhãn cho trước.' },
-  { id: 'q3', question: '"Khách mua X cũng mua Y" là kết quả của nhiệm vụ nào?|||"Buyers of X also buy Y" comes from which task?', options: ['Phát hiện bất thường|||Anomaly detection', 'Luật kết hợp|||Association rules', 'Hồi quy|||Regression', 'Phân lớp|||Classification'], correctIndex: 1, explanation: 'Đây là phân tích giỏ hàng — bài toán kinh điển của luật kết hợp.' },
+  { id: 'q1', question: 'In the KDD process, "data mining" is?|||Trong quy trình KDD, "data mining" là?', options: ['The whole process|||Toàn bộ quy trình', 'One pattern-finding step, after preprocessing|||Một bước tìm mẫu, nằm sau tiền xử lý', 'Only data cleaning|||Chỉ việc làm sạch dữ liệu', 'Storing the data|||Việc lưu trữ dữ liệu'], correctIndex: 1, explanation: 'KDD là đường ống lớn; khai phá là một bước ở giữa, sau khi dữ liệu đã được chuẩn bị.' },
+  { id: 'q2', question: 'The task of grouping similar records with NO labels is?|||Nhiệm vụ gom bản ghi giống nhau khi KHÔNG có nhãn là?', options: ['Classification|||Phân lớp', 'Regression|||Hồi quy', 'Clustering|||Phân cụm', 'Association|||Luật kết hợp'], correctIndex: 2, explanation: 'Phân cụm (clustering) là học không giám sát: không có nhãn cho trước.' },
+  { id: 'q3', question: '"Buyers of X also buy Y" comes from which task?|||"Khách mua X cũng mua Y" là kết quả của nhiệm vụ nào?', options: ['Anomaly detection|||Phát hiện bất thường', 'Association rules|||Luật kết hợp', 'Regression|||Hồi quy', 'Classification|||Phân lớp'], correctIndex: 1, explanation: 'Đây là phân tích giỏ hàng — bài toán kinh điển của luật kết hợp.' },
 ]);
 
 const c2 = doc('dam311-2-1-preprocessing', '2.1 — Data preprocessing|||2.1 — Tiền xử lý dữ liệu',
@@ -212,9 +212,9 @@ print(X[:3])</code></pre>
   ]]);
 
 const c2q = quiz('dam311-quiz-2', 'Quiz 2 — Preprocessing|||Quiz 2 — Tiền xử lý', [
-  { id: 'q1', question: 'Chuẩn hoá Z-score biến mỗi đặc trưng thành?|||Z-score standardization makes each feature have?', options: ['Đoạn 0 tới 1|||Range 0 to 1', 'Trung bình 0, phương sai 1|||Mean 0, variance 1', 'Toàn số nguyên|||All integers', 'Tổng bằng 100|||Sum equal to 100'], correctIndex: 1, explanation: 'Z-score = (x − mean) / std → trung bình 0, phương sai 1.' },
-  { id: 'q2', question: 'PCA thuộc bước tiền xử lý nào?|||PCA belongs to which preprocessing job?', options: ['Làm sạch|||Cleaning', 'Tích hợp|||Integration', 'Thu giảm (reduction)|||Reduction', 'Lấy mẫu dòng|||Row sampling'], correctIndex: 2, explanation: 'PCA giảm số chiều (cột) mà giữ phần lớn phương sai — thu giảm dữ liệu.' },
-  { id: 'q3', question: 'Vì sao chỉ nên fit scaler trên tập train?|||Why fit the scaler on the train set only?', options: ['Cho nhanh hơn|||To run faster', 'Tránh rò rỉ thông tin test|||To avoid leaking test information', 'Vì test không có số|||Because test has no numbers', 'Không có lý do|||No reason'], correctIndex: 1, explanation: 'Fit trên cả test làm rò rỉ dữ liệu và thổi phồng đánh giá.' },
+  { id: 'q1', question: 'Z-score standardization makes each feature have?|||Chuẩn hoá Z-score biến mỗi đặc trưng thành?', options: ['Range 0 to 1|||Đoạn 0 tới 1', 'Mean 0, variance 1|||Trung bình 0, phương sai 1', 'All integers|||Toàn số nguyên', 'Sum equal to 100|||Tổng bằng 100'], correctIndex: 1, explanation: 'Z-score = (x − mean) / std → trung bình 0, phương sai 1.' },
+  { id: 'q2', question: 'PCA belongs to which preprocessing job?|||PCA thuộc bước tiền xử lý nào?', options: ['Cleaning|||Làm sạch', 'Integration|||Tích hợp', 'Reduction|||Thu giảm (reduction)', 'Row sampling|||Lấy mẫu dòng'], correctIndex: 2, explanation: 'PCA giảm số chiều (cột) mà giữ phần lớn phương sai — thu giảm dữ liệu.' },
+  { id: 'q3', question: 'Why fit the scaler on the train set only?|||Vì sao chỉ nên fit scaler trên tập train?', options: ['To run faster|||Cho nhanh hơn', 'To avoid leaking test information|||Tránh rò rỉ thông tin test', 'Because test has no numbers|||Vì test không có số', 'No reason|||Không có lý do'], correctIndex: 1, explanation: 'Fit trên cả test làm rò rỉ dữ liệu và thổi phồng đánh giá.' },
 ]);
 
 const c3 = doc('dam311-3-1-eda-distance', '3.1 — Exploration, visualization & distance|||3.1 — Khám phá, trực quan & khoảng cách',
@@ -277,9 +277,9 @@ print("cosine:", distance.cosine(a, b))</code></pre>
   ]]);
 
 const c3q = quiz('dam311-quiz-3', 'Quiz 3 — EDA & distance|||Quiz 3 — EDA & khoảng cách', [
-  { id: 'q1', question: 'Độ đo bỏ qua độ lớn, chỉ xét góc giữa hai vector là?|||The measure that ignores magnitude and uses the angle is?', options: ['Euclidean', 'Manhattan', 'Cosine', 'Z-score'], correctIndex: 2, explanation: 'Cosine đo góc giữa vector, phù hợp dữ liệu văn bản (TF-IDF).' },
-  { id: 'q2', question: 'Biểu đồ nào thể hiện trung vị, độ trải và ngoại lai gọn nhất?|||Which plot best shows median, spread and outliers?', options: ['Histogram', 'Box plot', 'Scatter plot', 'Bảng số|||A table'], correctIndex: 1, explanation: 'Box plot hiển thị tứ phân vị và điểm ngoại lai trong một hình.' },
-  { id: 'q3', question: 'Vì sao chuẩn hoá TRƯỚC khi tính khoảng cách?|||Why standardize BEFORE computing distances?', options: ['Cho đẹp|||For looks', 'Để cột giá trị lớn không lấn át|||So a large-range column does not dominate', 'Để có số âm|||To get negatives', 'Không cần thiết|||It is unnecessary'], correctIndex: 1, explanation: 'Không chuẩn hoá thì đặc trưng khoảng giá trị lớn chi phối toàn bộ khoảng cách.' },
+  { id: 'q1', question: 'The measure that ignores magnitude and uses the angle is?|||Độ đo bỏ qua độ lớn, chỉ xét góc giữa hai vector là?', options: ['Euclidean', 'Manhattan', 'Cosine', 'Z-score'], correctIndex: 2, explanation: 'Cosine đo góc giữa vector, phù hợp dữ liệu văn bản (TF-IDF).' },
+  { id: 'q2', question: 'Which plot best shows median, spread and outliers?|||Biểu đồ nào thể hiện trung vị, độ trải và ngoại lai gọn nhất?', options: ['Histogram', 'Box plot', 'Scatter plot', 'A table|||Bảng số'], correctIndex: 1, explanation: 'Box plot hiển thị tứ phân vị và điểm ngoại lai trong một hình.' },
+  { id: 'q3', question: 'Why standardize BEFORE computing distances?|||Vì sao chuẩn hoá TRƯỚC khi tính khoảng cách?', options: ['For looks|||Cho đẹp', 'So a large-range column does not dominate|||Để cột giá trị lớn không lấn át', 'To get negatives|||Để có số âm', 'It is unnecessary|||Không cần thiết'], correctIndex: 1, explanation: 'Không chuẩn hoá thì đặc trưng khoảng giá trị lớn chi phối toàn bộ khoảng cách.' },
 ]);
 
 const c4 = doc('dam311-4-1-association', '4.1 — Association rules|||4.1 — Luật kết hợp',
@@ -328,9 +328,9 @@ print(rules[["antecedents", "consequents", "support", "confidence", "lift"]])</c
   ]]);
 
 const c4q = quiz('dam311-quiz-4', 'Quiz 4 — Association rules|||Quiz 4 — Luật kết hợp', [
-  { id: 'q1', question: 'Tính chất giúp Apriori tỉa nhánh là?|||The property that lets Apriori prune is?', options: ['Nếu tập cha hiếm thì tập con hiếm|||Superset infrequent implies subset infrequent', 'Nếu tập mục hiếm thì mọi tập cha cũng hiếm|||If an itemset is infrequent, every superset is too', 'Mọi tập đều thường xuyên|||All itemsets are frequent', 'Không có tính chất nào|||No property'], correctIndex: 1, explanation: 'Tính phản đơn điệu: tập con hiếm ⇒ tập cha hiếm, nên cắt sớm được.' },
-  { id: 'q2', question: 'Lift = 1 nghĩa là?|||Lift = 1 means?', options: ['X và Y liên quan mạnh|||X and Y strongly associated', 'X và Y độc lập|||X and Y independent', 'Luật sai|||The rule is wrong', 'Support bằng 0|||Support is zero'], correctIndex: 1, explanation: 'Lift = 1 nghĩa X và Y xuất hiện cùng nhau đúng bằng mức ngẫu nhiên — độc lập.' },
-  { id: 'q3', question: 'FP-Growth khác Apriori ở chỗ?|||FP-Growth differs from Apriori by?', options: ['Không sinh ứng viên, dùng cây FP|||No candidate generation, uses an FP-tree', 'Chậm hơn nhiều|||Being much slower', 'Không cần dữ liệu|||Needing no data', 'Chỉ chạy trên văn bản|||Only running on text'], correctIndex: 0, explanation: 'FP-Growth nén thành cây FP và khai phá đệ quy, bỏ khâu sinh ứng viên.' },
+  { id: 'q1', question: 'The property that lets Apriori prune is?|||Tính chất giúp Apriori tỉa nhánh là?', options: ['Superset infrequent implies subset infrequent|||Nếu tập cha hiếm thì tập con hiếm', 'If an itemset is infrequent, every superset is too|||Nếu tập mục hiếm thì mọi tập cha cũng hiếm', 'All itemsets are frequent|||Mọi tập đều thường xuyên', 'No property|||Không có tính chất nào'], correctIndex: 1, explanation: 'Tính phản đơn điệu: tập con hiếm ⇒ tập cha hiếm, nên cắt sớm được.' },
+  { id: 'q2', question: 'Lift = 1 means?|||Lift = 1 nghĩa là?', options: ['X and Y strongly associated|||X và Y liên quan mạnh', 'X and Y independent|||X và Y độc lập', 'The rule is wrong|||Luật sai', 'Support is zero|||Support bằng 0'], correctIndex: 1, explanation: 'Lift = 1 nghĩa X và Y xuất hiện cùng nhau đúng bằng mức ngẫu nhiên — độc lập.' },
+  { id: 'q3', question: 'FP-Growth differs from Apriori by?|||FP-Growth khác Apriori ở chỗ?', options: ['No candidate generation, uses an FP-tree|||Không sinh ứng viên, dùng cây FP', 'Being much slower|||Chậm hơn nhiều', 'Needing no data|||Không cần dữ liệu', 'Only running on text|||Chỉ chạy trên văn bản'], correctIndex: 0, explanation: 'FP-Growth nén thành cây FP và khai phá đệ quy, bỏ khâu sinh ứng viên.' },
 ]);
 
 const c5 = doc('dam311-5-1-classification', '5.1 — Classification: tree, Naive Bayes, kNN|||5.1 — Phân lớp: cây, Naive Bayes, kNN',
@@ -389,9 +389,9 @@ for name, m in models.items():
   ]]);
 
 const c5q = quiz('dam311-quiz-5', 'Quiz 5 — Classification|||Quiz 5 — Phân lớp', [
-  { id: 'q1', question: 'Cây quyết định chọn điểm tách dựa trên?|||A decision tree splits based on?', options: ['Khoảng cách cosine|||Cosine distance', 'Độ lợi thông tin / Gini|||Information gain / Gini', 'Support và lift|||Support and lift', 'Số cụm|||Number of clusters'], correctIndex: 1, explanation: 'Cây chọn đặc trưng tách lớp tốt nhất theo entropy/độ lợi thông tin hoặc Gini.' },
-  { id: 'q2', question: 'Giả định cốt lõi của Naive Bayes là?|||The core assumption of Naive Bayes is?', options: ['Các đặc trưng độc lập|||Features are independent', 'Dữ liệu đã chuẩn hoá|||Data is standardized', 'Có đúng 2 lớp|||Exactly two classes', 'Không có giá trị thiếu|||No missing values'], correctIndex: 0, explanation: 'Naive Bayes giả định các đặc trưng độc lập có điều kiện với nhãn — đơn giản mà hiệu quả.' },
-  { id: 'q3', question: 'kNN nhạy cảm với điều gì nếu quên tiền xử lý?|||kNN is sensitive to what if you skip preprocessing?', options: ['Thứ tự cột|||Column order', 'Thang đo đặc trưng|||Feature scale', 'Tên tệp|||File name', 'Màu biểu đồ|||Chart color'], correctIndex: 1, explanation: 'kNN dựa trên khoảng cách nên phải chuẩn hoá thang đo, không thì một cột lấn át.' },
+  { id: 'q1', question: 'A decision tree splits based on?|||Cây quyết định chọn điểm tách dựa trên?', options: ['Cosine distance|||Khoảng cách cosine', 'Information gain / Gini|||Độ lợi thông tin / Gini', 'Support and lift|||Support và lift', 'Number of clusters|||Số cụm'], correctIndex: 1, explanation: 'Cây chọn đặc trưng tách lớp tốt nhất theo entropy/độ lợi thông tin hoặc Gini.' },
+  { id: 'q2', question: 'The core assumption of Naive Bayes is?|||Giả định cốt lõi của Naive Bayes là?', options: ['Features are independent|||Các đặc trưng độc lập', 'Data is standardized|||Dữ liệu đã chuẩn hoá', 'Exactly two classes|||Có đúng 2 lớp', 'No missing values|||Không có giá trị thiếu'], correctIndex: 0, explanation: 'Naive Bayes giả định các đặc trưng độc lập có điều kiện với nhãn — đơn giản mà hiệu quả.' },
+  { id: 'q3', question: 'kNN is sensitive to what if you skip preprocessing?|||kNN nhạy cảm với điều gì nếu quên tiền xử lý?', options: ['Column order|||Thứ tự cột', 'Feature scale|||Thang đo đặc trưng', 'File name|||Tên tệp', 'Chart color|||Màu biểu đồ'], correctIndex: 1, explanation: 'kNN dựa trên khoảng cách nên phải chuẩn hoá thang đo, không thì một cột lấn át.' },
 ]);
 
 const c6 = doc('dam311-6-1-evaluation', '6.1 — Evaluating classifiers|||6.1 — Đánh giá phân lớp',
@@ -450,9 +450,9 @@ print("AUC:", roc_auc_score(y_te, model.predict_proba(X_te)[:, 1]))</code></pre>
   ]]);
 
 const c6q = quiz('dam311-quiz-6', 'Quiz 6 — Evaluation|||Quiz 6 — Đánh giá', [
-  { id: 'q1', question: 'Recall đo điều gì?|||Recall measures?', options: ['Trong cái báo dương, bao nhiêu đúng|||Of flagged positives, how many correct', 'Trong dương thật, bắt được bao nhiêu|||Of real positives, how many caught', 'Tổng số dự đoán đúng|||Total correct predictions', 'Diện tích dưới ROC|||Area under ROC'], correctIndex: 1, explanation: 'Recall = TP/(TP+FN): tỉ lệ dương thật được mô hình phát hiện.' },
-  { id: 'q2', question: 'Vì sao dùng k-fold cross-validation?|||Why use k-fold cross-validation?', options: ['Để train nhanh hơn|||To train faster', 'Ước lượng ổn định, không phụ thuộc một lần chia|||A stable estimate, not one lucky split', 'Để bỏ tập test|||To skip the test set', 'Để tăng số đặc trưng|||To add features'], correctIndex: 1, explanation: 'Xoay tập test k lần cho ước lượng ít may rủi hơn một lần chia đơn.' },
-  { id: 'q3', question: 'Dấu hiệu overfitting là?|||A sign of overfitting is?', options: ['Train thấp, test thấp|||Low train, low test', 'Train cao, test thấp|||High train, low test', 'Train thấp, test cao|||Low train, high test', 'AUC bằng 1 trên test|||AUC = 1 on test'], correctIndex: 1, explanation: 'Quá khớp: học thuộc nhiễu → train cao nhưng test tụt.' },
+  { id: 'q1', question: 'Recall measures?|||Recall đo điều gì?', options: ['Of flagged positives, how many correct|||Trong cái báo dương, bao nhiêu đúng', 'Of real positives, how many caught|||Trong dương thật, bắt được bao nhiêu', 'Total correct predictions|||Tổng số dự đoán đúng', 'Area under ROC|||Diện tích dưới ROC'], correctIndex: 1, explanation: 'Recall = TP/(TP+FN): tỉ lệ dương thật được mô hình phát hiện.' },
+  { id: 'q2', question: 'Why use k-fold cross-validation?|||Vì sao dùng k-fold cross-validation?', options: ['To train faster|||Để train nhanh hơn', 'A stable estimate, not one lucky split|||Ước lượng ổn định, không phụ thuộc một lần chia', 'To skip the test set|||Để bỏ tập test', 'To add features|||Để tăng số đặc trưng'], correctIndex: 1, explanation: 'Xoay tập test k lần cho ước lượng ít may rủi hơn một lần chia đơn.' },
+  { id: 'q3', question: 'A sign of overfitting is?|||Dấu hiệu overfitting là?', options: ['Low train, low test|||Train thấp, test thấp', 'High train, low test|||Train cao, test thấp', 'Low train, high test|||Train thấp, test cao', 'AUC = 1 on test|||AUC bằng 1 trên test'], correctIndex: 1, explanation: 'Quá khớp: học thuộc nhiễu → train cao nhưng test tụt.' },
 ]);
 
 const c7 = doc('dam311-7-1-clustering', '7.1 — Clustering: k-means, hierarchical, DBSCAN|||7.1 — Phân cụm: k-means, phân cấp, DBSCAN',
@@ -501,9 +501,9 @@ print("DBSCAN clusters:", len(set(db.labels_)) - (1 if -1 in db.labels_ else 0))
   ]]);
 
 const c7q = quiz('dam311-quiz-7', 'Quiz 7 — Clustering|||Quiz 7 — Phân cụm', [
-  { id: 'q1', question: 'Thuật toán phân cụm KHÔNG cần chọn k trước và tìm được ngoại lai là?|||The clustering method needing no preset k and finding outliers is?', options: ['k-means', 'DBSCAN', 'Naive Bayes', 'Apriori'], correctIndex: 1, explanation: 'DBSCAN nở cụm theo mật độ, đánh dấu điểm thưa là nhiễu, không cần k.' },
-  { id: 'q2', question: 'Phương pháp khuỷu tay (elbow) dùng để?|||The elbow method is used to?', options: ['Chọn số cụm k|||Choose the number of clusters k', 'Chuẩn hoá dữ liệu|||Standardize data', 'Tính lift|||Compute lift', 'Chọn độ đo khoảng cách|||Pick a distance measure'], correctIndex: 0, explanation: 'Elbow vẽ sai số trong cụm theo k và tìm chỗ gãy để chọn k.' },
-  { id: 'q3', question: 'Giả định của k-means về hình dạng cụm là?|||k-means assumes clusters are?', options: ['Bất kỳ hình dạng nào|||Any shape', 'Tròn và cỡ tương đương|||Round and similar-sized', 'Luôn có nhiễu|||Always noisy', 'Chỉ một cụm|||A single cluster'], correctIndex: 1, explanation: 'k-means dựa trên khoảng cách tới tâm nên hợp với cụm tròn, cỡ đều.' },
+  { id: 'q1', question: 'The clustering method needing no preset k and finding outliers is?|||Thuật toán phân cụm KHÔNG cần chọn k trước và tìm được ngoại lai là?', options: ['k-means', 'DBSCAN', 'Naive Bayes', 'Apriori'], correctIndex: 1, explanation: 'DBSCAN nở cụm theo mật độ, đánh dấu điểm thưa là nhiễu, không cần k.' },
+  { id: 'q2', question: 'The elbow method is used to?|||Phương pháp khuỷu tay (elbow) dùng để?', options: ['Choose the number of clusters k|||Chọn số cụm k', 'Standardize data|||Chuẩn hoá dữ liệu', 'Compute lift|||Tính lift', 'Pick a distance measure|||Chọn độ đo khoảng cách'], correctIndex: 0, explanation: 'Elbow vẽ sai số trong cụm theo k và tìm chỗ gãy để chọn k.' },
+  { id: 'q3', question: 'k-means assumes clusters are?|||Giả định của k-means về hình dạng cụm là?', options: ['Any shape|||Bất kỳ hình dạng nào', 'Round and similar-sized|||Tròn và cỡ tương đương', 'Always noisy|||Luôn có nhiễu', 'A single cluster|||Chỉ một cụm'], correctIndex: 1, explanation: 'k-means dựa trên khoảng cách tới tâm nên hợp với cụm tròn, cỡ đều.' },
 ]);
 
 const c8 = doc('dam311-8-1-advanced', '8.1 — Advanced topics & ethics|||8.1 — Nâng cao & đạo đức',
@@ -562,9 +562,9 @@ print("anomalies flagged:", outliers)</code></pre>
   ]]);
 
 const c8q = quiz('dam311-quiz-8', 'Quiz 8 — Advanced & ethics|||Quiz 8 — Nâng cao & đạo đức', [
-  { id: 'q1', question: 'Random Forest cải thiện cây đơn nhờ?|||Random Forest improves a single tree by?', options: ['Dùng một cây rất sâu|||Using one very deep tree', 'Nhiều cây trên mẫu bootstrap rồi biểu quyết|||Many trees on bootstrap samples, then voting', 'Bỏ tiền xử lý|||Skipping preprocessing', 'Tăng số lớp|||Adding classes'], correctIndex: 1, explanation: 'Bagging: nhiều cây trên mẫu bootstrap, biểu quyết → giảm variance, bền hơn.' },
-  { id: 'q2', question: 'Isolation Forest chủ yếu dùng cho?|||Isolation Forest is mainly for?', options: ['Phân cụm|||Clustering', 'Phát hiện bất thường|||Anomaly detection', 'Luật kết hợp|||Association rules', 'Chuẩn hoá|||Standardization'], correctIndex: 1, explanation: 'Isolation Forest cô lập điểm hiếm nhanh, phù hợp phát hiện bất thường/gian lận.' },
-  { id: 'q3', question: 'Rủi ro đạo đức khi mô hình học từ dữ liệu lịch sử thiên lệch là?|||The ethical risk of training on biased history is?', options: ['Chạy chậm hơn|||It runs slower', 'Mô hình lặp lại và khuếch đại thiên lệch|||The model repeats and amplifies the bias', 'Mất giá trị thiếu|||It loses missing values', 'Tăng support|||It raises support'], correctIndex: 1, explanation: 'Mô hình học từ lịch sử thiên lệch sẽ tái tạo bất công đó — phải soi công bằng theo nhóm.' },
+  { id: 'q1', question: 'Random Forest improves a single tree by?|||Random Forest cải thiện cây đơn nhờ?', options: ['Using one very deep tree|||Dùng một cây rất sâu', 'Many trees on bootstrap samples, then voting|||Nhiều cây trên mẫu bootstrap rồi biểu quyết', 'Skipping preprocessing|||Bỏ tiền xử lý', 'Adding classes|||Tăng số lớp'], correctIndex: 1, explanation: 'Bagging: nhiều cây trên mẫu bootstrap, biểu quyết → giảm variance, bền hơn.' },
+  { id: 'q2', question: 'Isolation Forest is mainly for?|||Isolation Forest chủ yếu dùng cho?', options: ['Clustering|||Phân cụm', 'Anomaly detection|||Phát hiện bất thường', 'Association rules|||Luật kết hợp', 'Standardization|||Chuẩn hoá'], correctIndex: 1, explanation: 'Isolation Forest cô lập điểm hiếm nhanh, phù hợp phát hiện bất thường/gian lận.' },
+  { id: 'q3', question: 'The ethical risk of training on biased history is?|||Rủi ro đạo đức khi mô hình học từ dữ liệu lịch sử thiên lệch là?', options: ['It runs slower|||Chạy chậm hơn', 'The model repeats and amplifies the bias|||Mô hình lặp lại và khuếch đại thiên lệch', 'It loses missing values|||Mất giá trị thiếu', 'It raises support|||Tăng support'], correctIndex: 1, explanation: 'Mô hình học từ lịch sử thiên lệch sẽ tái tạo bất công đó — phải soi công bằng theo nhóm.' },
 ]);
 
 export default {
@@ -585,15 +585,15 @@ export default {
     requirements: 'Biết lập trình Python cơ bản và toán/thống kê phổ thông (trung bình, xác suất). Nên cài Python với pandas, scikit-learn và matplotlib (hoặc dùng Google Colab).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình Han & Tan, scikit-learn, Kaggle Learn, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Khai phá dữ liệu, dữ liệu tới tri thức, quy trình KDD.', lessons: [intro] },
-    { title: 'Chương 1 — Data mining & KDD|||Chapter 1 — Data mining & KDD', description: 'Data mining là gì, quy trình KDD, loại nhiệm vụ, ứng dụng.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Tiền xử lý|||Chapter 2 — Preprocessing', description: 'Làm sạch, tích hợp, biến đổi, thu giảm.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Khám phá & khoảng cách|||Chapter 3 — Exploration & distance', description: 'EDA, thống kê mô tả, đo tương tự/khoảng cách.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Luật kết hợp|||Chapter 4 — Association rules', description: 'Support/confidence/lift, Apriori, FP-Growth.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Phân lớp|||Chapter 5 — Classification', description: 'Cây quyết định, Naive Bayes, kNN (có code).', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Đánh giá phân lớp|||Chapter 6 — Evaluation', description: 'Confusion matrix, precision/recall/F1, ROC, cross-validation.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Phân cụm|||Chapter 7 — Clustering', description: 'k-means, phân cấp, DBSCAN (có code).', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Nâng cao & đạo đức|||Chapter 8 — Advanced & ethics', description: 'Ensemble, phát hiện bất thường, đạo đức, ứng dụng.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình Han & Tan, scikit-learn, Kaggle Learn, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Khai phá dữ liệu, dữ liệu tới tri thức, quy trình KDD.', lessons: [intro] },
+    { title: 'Chapter 1 — Data mining & KDD|||Chương 1 — Data mining & KDD', description: 'Data mining là gì, quy trình KDD, loại nhiệm vụ, ứng dụng.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Preprocessing|||Chương 2 — Tiền xử lý', description: 'Làm sạch, tích hợp, biến đổi, thu giảm.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Exploration & distance|||Chương 3 — Khám phá & khoảng cách', description: 'EDA, thống kê mô tả, đo tương tự/khoảng cách.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Association rules|||Chương 4 — Luật kết hợp', description: 'Support/confidence/lift, Apriori, FP-Growth.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Classification|||Chương 5 — Phân lớp', description: 'Cây quyết định, Naive Bayes, kNN (có code).', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Evaluation|||Chương 6 — Đánh giá phân lớp', description: 'Confusion matrix, precision/recall/F1, ROC, cross-validation.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Clustering|||Chương 7 — Phân cụm', description: 'k-means, phân cấp, DBSCAN (có code).', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Advanced & ethics|||Chương 8 — Nâng cao & đạo đức', description: 'Ensemble, phát hiện bất thường, đạo đức, ứng dụng.', lessons: [c8, c8q] },
   ],
 };

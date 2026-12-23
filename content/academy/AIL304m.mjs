@@ -472,11 +472,11 @@ export default {
     requirements: 'Nên biết Python cơ bản và toán phổ thông (đạo hàm, vector). Cần môi trường Python + NumPy + TensorFlow (hoặc Google Colab).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Mục tiêu, 5 CLO, ML là gì, lộ trình 4 module.', lessons: [intro] },
-    { title: 'Module 1 — Toán cho ML|||Module 1 — Math for ML', description: 'Đại số tuyến tính, gradient descent, perceptron.', lessons: [m1a, m1b, m1e, m1q] },
-    { title: 'Module 2 — Mạng nơ-ron|||Module 2 — Neural networks', description: 'Forward prop, activation, loss, backprop.', lessons: [m2, m2q] },
-    { title: 'Module 3 — Tối ưu DNN & TensorFlow|||Module 3 — Optimizing DNNs & TensorFlow', description: 'Bias/variance, regularization, Adam, Keras.', lessons: [m3a, m3b, m3e, m3q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Mục tiêu, 5 CLO, ML là gì, lộ trình 4 module.', lessons: [intro] },
+    { title: 'Module 1 — Math for ML|||Module 1 — Toán cho ML', description: 'Đại số tuyến tính, gradient descent, perceptron.', lessons: [m1a, m1b, m1e, m1q] },
+    { title: 'Module 2 — Neural networks|||Module 2 — Mạng nơ-ron', description: 'Forward prop, activation, loss, backprop.', lessons: [m2, m2q] },
+    { title: 'Module 3 — Optimizing DNNs & TensorFlow|||Module 3 — Tối ưu DNN & TensorFlow', description: 'Bias/variance, regularization, Adam, Keras.', lessons: [m3a, m3b, m3e, m3q] },
     { title: 'Module 4 — ML strategy|||Module 4 — ML strategy', description: 'Error analysis, transfer & multi-task learning.', lessons: [m4, m4q] },
   ],
 };

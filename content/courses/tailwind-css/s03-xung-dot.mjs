@@ -1872,31 +1872,31 @@ select.w-input !h-8 !w-auto     -&gt; height 32px, width 128px</div>
         timeLimitSeconds: 720,
         questions: [
           {
-            question: 'You build <code>class="p-2 p-8"</code> and <code>class="p-8 p-2"</code> and diff the generated CSS. What do you get?|||Bạn dựng <code>class="p-2 p-8"</code> và <code>class="p-8 p-2"</code> rồi diff CSS được phát sinh. Bạn được gì?',
+            question: 'You build `class="p-2 p-8"` and `class="p-8 p-2"` and diff the generated CSS. What do you get?|||Bạn dựng `class="p-2 p-8"` và `class="p-8 p-2"` rồi diff CSS được phát sinh. Bạn được gì?',
             options: [
-              'No difference at all — the files are byte-identical, because <code>class</code> is an unordered SET of references and the cascade resolves by position in the STYLESHEET|||Không khác gì cả — hai file giống hệt từng byte, vì <code>class</code> là một TẬP tham chiếu không thứ tự và cascade phân giải bằng vị trí TRONG BẢNG KIỂU',
+              'No difference at all — the files are byte-identical, because `class` is an unordered SET of references and the cascade resolves by position in the STYLESHEET|||Không khác gì cả — hai file giống hệt từng byte, vì `class` là một TẬP tham chiếu không thứ tự và cascade phân giải bằng vị trí TRONG BẢNG KIỂU',
               'The rule order flips to match the written order|||Thứ tự quy tắc đảo lại để khớp thứ tự viết',
-              'The second file omits <code>.p-2</code> as unreachable|||File thứ hai bỏ <code>.p-2</code> vì không với tới được',
+              'The second file omits `.p-2` as unreachable|||File thứ hai bỏ `.p-2` vì không với tới được',
               'The files differ in size but produce the same rendering|||Hai file khác kích thước nhưng dựng ra như nhau',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'Eleven classes <code>mt-1</code> through <code>mt-32</code> on one element. Which wins, and why?|||Mười một lớp từ <code>mt-1</code> tới <code>mt-32</code> trên một thẻ. Cái nào thắng, và vì sao?',
+            question: 'Eleven classes `mt-1` through `mt-32` on one element. Which wins, and why?|||Mười một lớp từ `mt-1` tới `mt-32` trên một thẻ. Cái nào thắng, và vì sao?',
             options: [
-              '<code>mt-8</code> — within one property group Tailwind emits in LEXICOGRAPHIC string order (1, 10, 12, 16, 2, 20, 24, 3, 32, 4, 8), and the last emitted wins|||<code>mt-8</code> — trong một nhóm thuộc tính Tailwind phát sinh theo thứ tự CHUỖI từ điển (1, 10, 12, 16, 2, 20, 24, 3, 32, 4, 8), và cái phát sinh cuối thắng',
-              '<code>mt-32</code>, because it is written last|||<code>mt-32</code>, vì nó được viết cuối',
-              '<code>mt-32</code>, because it is the largest value|||<code>mt-32</code>, vì nó là giá trị lớn nhất',
-              '<code>mt-1</code>, because it is written first|||<code>mt-1</code>, vì nó được viết đầu',
+              '`mt-8` — within one property group Tailwind emits in LEXICOGRAPHIC string order (1, 10, 12, 16, 2, 20, 24, 3, 32, 4, 8), and the last emitted wins|||`mt-8` — trong một nhóm thuộc tính Tailwind phát sinh theo thứ tự CHUỖI từ điển (1, 10, 12, 16, 2, 20, 24, 3, 32, 4, 8), và cái phát sinh cuối thắng',
+              '`mt-32`, because it is written last|||`mt-32`, vì nó được viết cuối',
+              '`mt-32`, because it is the largest value|||`mt-32`, vì nó là giá trị lớn nhất',
+              '`mt-1`, because it is written first|||`mt-1`, vì nó được viết đầu',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'Is <code>class="p-4 px-8"</code> a bug in the same way <code>class="mt-2 mt-10"</code> is?|||<code>class="p-4 px-8"</code> có phải một con bọ theo cùng kiểu <code>class="mt-2 mt-10"</code> không?',
+            question: 'Is `class="p-4 px-8"` a bug in the same way `class="mt-2 mt-10"` is?|||`class="p-4 px-8"` có phải một con bọ theo cùng kiểu `class="mt-2 mt-10"` không?',
             options: [
-              'No — different SCOPES. Tailwind deliberately emits whole → axis → side, so <code>px-8</code> lands later and wins horizontally. That is designed, stable behaviour; the <code>mt</code> pair is same property at same scope and is a genuine mistake|||KHÔNG — khác PHẠM VI. Tailwind CỐ Ý phát sinh toàn phần → trục → cạnh, nên <code>px-8</code> rơi sau và thắng ở chiều ngang. Đó là hành vi được thiết kế, ổn định; còn cặp <code>mt</code> là cùng thuộc tính ở cùng phạm vi và là một sai sót thật',
+              'No — different SCOPES. Tailwind deliberately emits whole → axis → side, so `px-8` lands later and wins horizontally. That is designed, stable behaviour; the `mt` pair is same property at same scope and is a genuine mistake|||KHÔNG — khác PHẠM VI. Tailwind CỐ Ý phát sinh toàn phần → trục → cạnh, nên `px-8` rơi sau và thắng ở chiều ngang. Đó là hành vi được thiết kế, ổn định; còn cặp `mt` là cùng thuộc tính ở cùng phạm vi và là một sai sót thật',
               'Yes, both are undefined behaviour and should be avoided|||CÓ, cả hai đều là hành vi không định nghĩa và nên tránh',
               'No, because padding and margin are different properties|||KHÔNG, vì padding và margin là hai thuộc tính khác nhau',
               'Yes, but only in production builds|||CÓ, nhưng chỉ trong bản dựng production',
@@ -1905,7 +1905,7 @@ select.w-input !h-8 !w-auto     -&gt; height 32px, width 128px</div>
             points: 1,
           },
           {
-            question: 'Why can a linter catch <code>class="mt-2 mt-10"</code> but not the conflict in <code>className={`mt-2 ${props.className}`}</code>?|||Vì sao một bộ lint bắt được <code>class="mt-2 mt-10"</code> mà không bắt được xung đột trong <code>className={`mt-2 ${props.className}`}</code>?',
+            question: 'Why can a linter catch `class="mt-2 mt-10"` but not the conflict in `` className={`mt-2 ${props.className}`} ``?|||Vì sao một bộ lint bắt được `class="mt-2 mt-10"` mà không bắt được xung đột trong `` className={`mt-2 ${props.className}`} ``?',
             options: [
               'The second conflict only EXISTS after interpolation at runtime — the linter sees a template literal with a hole, not two competing classes. It is structurally invisible to static analysis|||Xung đột thứ hai CHỈ TỒN TẠI sau khi nội suy lúc CHẠY — bộ lint thấy một chuỗi mẫu có lỗ hổng, không thấy hai lớp cạnh tranh. Nó VÔ HÌNH với phân tích tĩnh về mặt cấu trúc',
               'Linters cannot parse template literals at all|||Bộ lint hoàn toàn không phân tích được chuỗi mẫu',
@@ -1916,18 +1916,18 @@ select.w-input !h-8 !w-auto     -&gt; height 32px, width 128px</div>
             points: 1,
           },
           {
-            question: 'Why must <code>tailwind-merge</code> keep BOTH classes in <code>text-sm text-red-500</code>?|||Vì sao <code>tailwind-merge</code> phải GIỮ CẢ HAI lớp trong <code>text-sm text-red-500</code>?',
+            question: 'Why must `tailwind-merge` keep BOTH classes in `text-sm text-red-500`?|||Vì sao `tailwind-merge` phải GIỮ CẢ HAI lớp trong `text-sm text-red-500`?',
             options: [
-              'They share a prefix but set DIFFERENT CSS properties — <code>font-size</code> and <code>color</code>. A prefix-based implementation would wrongly delete one; twMerge models the real property taxonomy|||Chúng chung tiền tố nhưng đặt HAI thuộc tính CSS KHÁC NHAU — <code>font-size</code> và <code>color</code>. Một cách cài dựa trên tiền tố sẽ xoá nhầm một cái; twMerge mô hình hoá taxonomy thuộc tính THẬT',
+              'They share a prefix but set DIFFERENT CSS properties — `font-size` and `color`. A prefix-based implementation would wrongly delete one; twMerge models the real property taxonomy|||Chúng chung tiền tố nhưng đặt HAI thuộc tính CSS KHÁC NHAU — `font-size` và `color`. Một cách cài dựa trên tiền tố sẽ xoá nhầm một cái; twMerge mô hình hoá taxonomy thuộc tính THẬT',
               'Because color utilities are never merged|||Vì tiện ích màu không bao giờ được hợp nhất',
               'Because they appear in different generated layers|||Vì chúng xuất hiện ở các layer phát sinh khác nhau',
-              'It does not — it keeps only <code>text-red-500</code>|||Nó KHÔNG giữ — nó chỉ giữ <code>text-red-500</code>',
+              'It does not — it keeps only `text-red-500`|||Nó KHÔNG giữ — nó chỉ giữ `text-red-500`',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'A colleague rejects <code>cn()</code> on performance grounds. What is the measured answer?|||Một đồng nghiệp bác bỏ <code>cn()</code> vì lý do hiệu năng. Câu trả lời ĐO ĐƯỢC là gì?',
+            question: 'A colleague rejects `cn()` on performance grounds. What is the measured answer?|||Một đồng nghiệp bác bỏ `cn()` vì lý do hiệu năng. Câu trả lời ĐO ĐƯỢC là gì?',
             options: [
               '1.26 µs per merge, and results are cached by input — merging all 828 dynamic compositions in one render would cost ~1.04 ms against a 16,667 µs frame budget|||1,26 µs mỗi lần hợp nhất, và kết quả được cache theo đầu vào — hợp nhất cả 828 cách soạn động trong một lần dựng tốn ~1,04 ms so với ngân sách khung hình 16.667 µs',
               'It is genuinely slow, so restrict it to components with a className prop|||Nó CHẬM thật, nên giới hạn cho các component có prop className',
@@ -1938,23 +1938,23 @@ select.w-input !h-8 !w-auto     -&gt; height 32px, width 128px</div>
             points: 1,
           },
           {
-            question: 'A component uses <code>cn(className, "px-4")</code>. What is wrong?|||Một component dùng <code>cn(className, "px-4")</code>. Sai ở đâu?',
+            question: 'A component uses `cn(className, "px-4")`. What is wrong?|||Một component dùng `cn(className, "px-4")`. Sai ở đâu?',
             options: [
-              'The caller\'s class is not last, so the component\'s own <code>px-4</code> beats it every time — it merges correctly and does the exact opposite of what the prop promises|||Lớp của người gọi KHÔNG ở cuối, nên <code>px-4</code> của chính component thắng nó mọi lần — nó hợp nhất ĐÚNG và làm ĐÚNG NGƯỢC LẠI cái mà prop hứa hẹn',
-              'Nothing; <code>cn()</code> sorts its arguments internally|||Không sai gì; <code>cn()</code> tự sắp xếp đối số bên trong',
-              '<code>cn()</code> requires at least three arguments|||<code>cn()</code> đòi ít nhất ba đối số',
+              'The caller\'s class is not last, so the component\'s own `px-4` beats it every time — it merges correctly and does the exact opposite of what the prop promises|||Lớp của người gọi KHÔNG ở cuối, nên `px-4` của chính component thắng nó mọi lần — nó hợp nhất ĐÚNG và làm ĐÚNG NGƯỢC LẠI cái mà prop hứa hẹn',
+              'Nothing; `cn()` sorts its arguments internally|||Không sai gì; `cn()` tự sắp xếp đối số bên trong',
+              '`cn()` requires at least three arguments|||`cn()` đòi ít nhất ba đối số',
               'The string literal must come first for clsx to parse it|||Chuỗi nguyên văn phải đứng đầu để clsx phân tích được',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'A hand-written rule beats your utility. Before reaching for <code>!</code>, what should you check?|||Một quy tắc viết tay thắng tiện ích của bạn. TRƯỚC khi với tay tới <code>!</code>, bạn nên kiểm gì?',
+            question: 'A hand-written rule beats your utility. Before reaching for `!`, what should you check?|||Một quy tắc viết tay thắng tiện ích của bạn. TRƯỚC khi với tay tới `!`, bạn nên kiểm gì?',
             options: [
-              'Its SPECIFICITY first, then whether it sits outside any <code>@layer</code> — a more specific rule wins from anywhere, so only a tie is fixed by layering|||ĐỘ ĐẶC HIỆU của nó TRƯỚC, rồi mới xem nó có nằm NGOÀI mọi <code>@layer</code> không — một quy tắc đặc hiệu hơn thắng từ bất cứ đâu, nên chỉ một cú HOÀ mới vá được bằng layer',
+              'Its SPECIFICITY first, then whether it sits outside any `@layer` — a more specific rule wins from anywhere, so only a tie is fixed by layering|||ĐỘ ĐẶC HIỆU của nó TRƯỚC, rồi mới xem nó có nằm NGOÀI mọi `@layer` không — một quy tắc đặc hiệu hơn thắng từ bất cứ đâu, nên chỉ một cú HOÀ mới vá được bằng layer',
               'Whether the utility is spelled correctly|||Xem tiện ích có gõ đúng chính tả không',
               'Whether the browser supports the property|||Xem trình duyệt có hỗ trợ thuộc tính đó không',
-              'Nothing — <code>!</code> is the standard fix for cascade conflicts|||Không gì cả — <code>!</code> là cú vá tiêu chuẩn cho xung đột cascade',
+              'Nothing — `!` is the standard fix for cascade conflicts|||Không gì cả — `!` là cú vá tiêu chuẩn cho xung đột cascade',
             ],
             correctIndex: 0,
             points: 1,

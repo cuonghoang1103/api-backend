@@ -931,52 +931,52 @@ export default {
   },
   sections: [
     {
-      title: 'Mục 0 — Khung chương trình theo FLM|||Section 0 — FLM program framework',
+      title: 'Section 0 — FLM program framework|||Mục 0 — Khung chương trình theo FLM',
       description: 'Hồ sơ môn, cách tính điểm (4 đầu điểm, KHÔNG thi cuối kỳ), 6 CLO, giáo trình &amp; công cụ, kế hoạch đủ 60 buổi, nhiệm vụ sinh viên — đối chiếu trực tiếp FLM Syllabus 13371.',
       lessons: [m01, m02, m03, m04, m05, m06],
     },
     {
-      title: 'Chương 1 — Nhập môn & Illustrator cơ bản (buổi 1-10)|||Chapter 1 — Getting started & Illustrator basics (sessions 1-10)',
+      title: 'Chapter 1 — Getting started & Illustrator basics (sessions 1-10)|||Chương 1 — Nhập môn & Illustrator cơ bản (buổi 1-10)',
       description: 'Buổi 1-10 · CLO1, CLO2 · Nhập môn Adobe/AI, giao diện Illustrator, chọn đối tượng & hình cơ bản, Pathfinder & Pen tool, màu CMYK/RGB, chữ, layer — ĐẦY ĐỦ, dạy được ngay, kết chương bằng quiz.',
       lessons: [l11, l12, l13, l14, c1quiz],
     },
     {
-      title: 'Chương 2 — Illustrator nâng cao (khung)|||Chapter 2 — Illustrator advanced (skeleton)',
+      title: 'Chapter 2 — Illustrator advanced (skeleton)|||Chương 2 — Illustrator nâng cao (khung)',
       description: 'Buổi 11-18 · CLO1, CLO2 · Brush, gradient/blend, symbol, mask, ảnh bitmap & pattern, effect, 3D, Gen AI — Khung.',
       lessons: [k21, k22, k23, k24, k25],
     },
     {
-      title: 'Chương 3 — Assignment 1 & Progress Test 1 (khung)|||Chapter 3 — Assignment 1 & Progress Test 1 (skeleton)',
+      title: 'Chapter 3 — Assignment 1 & Progress Test 1 (skeleton)|||Chương 3 — Assignment 1 & Progress Test 1 (khung)',
       description: 'Buổi 19-24 · CLO1, CLO2, CLO6 · Khung — buổi 19&21 và 22-23 giống hệt nhau trong bảng gốc FLM.',
       lessons: [k31, k32, k33, k34],
     },
     {
-      title: 'Chương 4 — Photoshop cơ bản (khung)|||Chapter 4 — Photoshop basics (skeleton)',
+      title: 'Chapter 4 — Photoshop basics (skeleton)|||Chương 4 — Photoshop cơ bản (khung)',
       description: 'Buổi 25-30 · CLO1, CLO3 · Giao diện, layer cơ bản, vẽ & chỉnh sửa, chữ, điều chỉnh ảnh — Khung.',
       lessons: [k41, k42, k43, k44],
     },
     {
-      title: 'Chương 5 — Photoshop nâng cao (khung)|||Chapter 5 — Photoshop advanced (skeleton)',
+      title: 'Chapter 5 — Photoshop advanced (skeleton)|||Chương 5 — Photoshop nâng cao (khung)',
       description: 'Buổi 31-35, 38 · CLO1, CLO3 · Layer nâng cao, blend mode, mask, retouch, Gen AI — Khung.',
       lessons: [k51, k52, k53, k54],
     },
     {
-      title: 'Chương 6 — Assignment 2 & Progress Test 2 (khung)|||Chapter 6 — Assignment 2 & Progress Test 2 (skeleton)',
+      title: 'Chapter 6 — Assignment 2 & Progress Test 2 (skeleton)|||Chương 6 — Assignment 2 & Progress Test 2 (khung)',
       description: 'Buổi 36-37, 39-42 · CLO1, CLO3, CLO5, CLO6 · Khung — buổi 40-41-42 lặp lại y nguyên trong bảng gốc FLM.',
       lessons: [k61, k62, k63],
     },
     {
-      title: 'Chương 7 — InDesign cơ bản (khung)|||Chapter 7 — InDesign basics (skeleton)',
+      title: 'Chapter 7 — InDesign basics (skeleton)|||Chương 7 — InDesign cơ bản (khung)',
       description: 'Buổi 43-48 · CLO1, CLO4 · Giao diện, shape & frame, ảnh, chữ, đoạn văn — Khung.',
       lessons: [k71, k72, k73],
     },
     {
-      title: 'Chương 8 — InDesign nâng cao (khung)|||Chapter 8 — InDesign advanced (skeleton)',
+      title: 'Chapter 8 — InDesign advanced (skeleton)|||Chương 8 — InDesign nâng cao (khung)',
       description: 'Buổi 49-58 · CLO1, CLO4 · Page panel, lưới/guideline, table, style, tài liệu tương tác, xuất bản nâng cao, Gen AI — Khung.',
       lessons: [k81, k82, k83, k84, k85],
     },
     {
-      title: 'Chương 9 — Assignment 3 & Tổng kết (khung)|||Chapter 9 — Assignment 3 & Wrap-up (skeleton)',
+      title: 'Chapter 9 — Assignment 3 & Wrap-up (skeleton)|||Chương 9 — Assignment 3 & Tổng kết (khung)',
       description: 'Buổi 59-60 · CLO1, CLO4, CLO5, CLO6 · Khung.',
       lessons: [k91],
     },

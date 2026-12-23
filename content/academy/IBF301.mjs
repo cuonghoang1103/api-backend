@@ -159,7 +159,7 @@ const c1 = doc('ibf301-1-1-monetary-environment', '1.1 — International finance
 <div class="callout"><span class="badge">Mục tiêu môn học</span> Hiểu thị trường ngoại hối, các thuyết gắn kết giá cả/tỷ giá/lạm phát, cách phòng ngừa phơi nhiễm, và cách doanh nghiệp đa quốc gia tài trợ thương mại, đầu tư và quản trị vốn qua nhiều tiền tệ.</div>`,
   ]]);
 
-const c1q = quiz('ibf301-quiz-1', 'Quiz 1 — Môi trường tiền tệ quốc tế|||Quiz 1 — International monetary environment', [
+const c1q = quiz('ibf301-quiz-1', 'Quiz 1 — International monetary environment|||Quiz 1 — Môi trường tiền tệ quốc tế', [
   { id: 'q1', question: 'Hệ thống Bretton Woods (1944–1973) hoạt động theo cơ chế nào?', options: ['Thả nổi hoàn toàn theo thị trường', 'Các tiền tệ neo vào USD, USD neo vào vàng', 'Mỗi nước tự in tiền không neo gì', 'Chuẩn bạc'], correctIndex: 1, explanation: 'Bretton Woods: tiền tệ neo USD, USD neo vàng; IMF & World Bank ra đời từ đây.' },
   { id: 'q2', question: 'Rủi ro nào KHÔNG xuất hiện trong tài chính nội địa nhưng là đặc trưng của tài chính quốc tế?', options: ['Rủi ro lãi suất', 'Rủi ro tỷ giá', 'Rủi ro tín dụng', 'Rủi ro thanh khoản'], correctIndex: 1, explanation: 'Rủi ro tỷ giá — giá trị nội tệ của dòng tiền ngoại tệ thay đổi theo tỷ giá — là biến mới của tài chính quốc tế.' },
   { id: 'q3', question: 'Nếu tài khoản vãng lai của một nước thâm hụt, điều gì phải xảy ra để cán cân thanh toán (BOP) cân bằng?', options: ['Tài khoản vốn phải thặng dư tương ứng', 'Không cần gì, BOP có thể mất cân bằng vĩnh viễn', 'Ngân hàng trung ương phải in thêm tiền', 'Xuất khẩu phải giảm thêm'], correctIndex: 0, explanation: 'BOP luôn cân bằng theo cấu trúc: thâm hụt vãng lai được bù bằng thặng dư vốn/tài chính (hoặc thay đổi dự trữ).' },
@@ -208,7 +208,7 @@ const c2 = doc('ibf301-2-1-fx-market', '2.1 — Foreign exchange markets & excha
 <div class="callout"><span class="badge">Ghi chú</span> Chênh lệch mua-bán rộng thường báo hiệu một cặp tiền kém thanh khoản hoặc rủi ro cho nhà giao dịch cao hơn.</div>`,
   ]]);
 
-const c2q = quiz('ibf301-quiz-2', 'Quiz 2 — Thị trường ngoại hối & tỷ giá|||Quiz 2 — FX markets & exchange rates', [
+const c2q = quiz('ibf301-quiz-2', 'Quiz 2 — FX markets & exchange rates|||Quiz 2 — Thị trường ngoại hối & tỷ giá', [
   { id: 'q1', question: 'Thị trường ngoại hối (FX) giao dịch chủ yếu theo cơ chế nào?', options: ['Qua một sở giao dịch trung tâm duy nhất', 'Phi tập trung (OTC), không qua sở trung tâm', 'Chỉ qua ngân hàng trung ương', 'Chỉ giao dịch một lần mỗi ngày'], correctIndex: 1, explanation: 'FX là thị trường OTC lớn nhất thế giới, không có sở giao dịch trung tâm.' },
   { id: 'q2', question: 'Chênh lệch giữa giá bid và giá ask của ngân hàng thể hiện điều gì?', options: ['Thuế xuất nhập khẩu', 'Phần bù cho nhà giao dịch/ngân hàng', 'Lãi suất chính sách', 'Tỷ lệ lạm phát'], correctIndex: 1, explanation: 'Bid-ask spread là khoản bù cho ngân hàng/nhà giao dịch khi làm trung gian mua bán ngoại tệ.' },
   { id: 'q3', question: 'Nếu USD/VND = 25.000 và USD/JPY = 150, tỷ giá chéo JPY/VND xấp xỉ bao nhiêu?', options: ['~3.750.000', '~166,7', '~0,006', '~25.150'], correctIndex: 1, explanation: 'JPY/VND = USD/VND ÷ USD/JPY = 25.000 ÷ 150 ≈ 166,7.' },
@@ -310,7 +310,7 @@ const c4 = doc('ibf301-4-1-fx-risk-hedging', '4.1 — FX risk & hedging: forward
 <div class="callout"><span class="badge">Đánh đổi</span> Forward loại bỏ cả rủi ro VÀ phần lợi; option loại bỏ rủi ro giảm giá với một khoản phí và giữ phần lợi; swap phòng ngừa phơi nhiễm dài hạn, lặp lại.</div>`,
   ]]);
 
-const c4q = quiz('ibf301-quiz-4', 'Quiz 4 — Phòng ngừa rủi ro tỷ giá|||Quiz 4 — FX risk & hedging', [
+const c4q = quiz('ibf301-quiz-4', 'Quiz 4 — FX risk & hedging|||Quiz 4 — Phòng ngừa rủi ro tỷ giá', [
   { id: 'q1', question: 'Phơi nhiễm nào phát sinh từ việc hợp nhất báo cáo tài chính công ty con nước ngoài?', options: ['Phơi nhiễm giao dịch', 'Phơi nhiễm chuyển đổi', 'Phơi nhiễm kinh tế', 'Phơi nhiễm lãi suất'], correctIndex: 1, explanation: 'Phơi nhiễm chuyển đổi (translation exposure) phát sinh khi hợp nhất báo cáo tài chính sang tiền tệ báo cáo của công ty mẹ.' },
   { id: 'q2', question: 'Công cụ phòng ngừa nào chốt tỷ giá tương lai nhưng KHÔNG cho giữ phần lợi nếu tỷ giá biến động thuận lợi?', options: ['Quyền chọn (option)', 'Hợp đồng kỳ hạn (forward)', 'Hoán đổi lãi suất', 'Không công cụ nào'], correctIndex: 1, explanation: 'Forward chốt tỷ giá cố định — loại bỏ cả rủi ro và phần lợi tiềm năng.' },
   { id: 'q3', question: 'Mua một quyền chọn bán (put option) ngoại tệ mang lại điều gì?', options: ['Nghĩa vụ phải bán ngoại tệ ở giá cố định', 'Quyền (không phải nghĩa vụ) bán ngoại tệ ở giá cố định, trả phí trước', 'Chốt tỷ giá không mất phí', 'Không liên quan đến phòng ngừa rủi ro'], correctIndex: 1, explanation: 'Put option: quyền, không phải nghĩa vụ, bán ở giá cố định — đổi lại một khoản phí quyền chọn.' },
@@ -357,7 +357,7 @@ const c5 = doc('ibf301-5-1-trade-finance', '5.1 — International trade finance|
 <div class="callout"><span class="badge">Đánh đổi</span> Bảo đảm ngân hàng cao (L/C) nghĩa là an toàn hơn nhưng chi phí cao hơn; bảo đảm thấp (ghi sổ mở, nhờ thu) nghĩa là chi phí thấp hơn nhưng rủi ro cao hơn cho nhà xuất khẩu.</div>`,
   ]]);
 
-const c5q = quiz('ibf301-quiz-5', 'Quiz 5 — Tài trợ thương mại quốc tế|||Quiz 5 — International trade finance', [
+const c5q = quiz('ibf301-quiz-5', 'Quiz 5 — International trade finance|||Quiz 5 — Tài trợ thương mại quốc tế', [
   { id: 'q1', question: 'Thư tín dụng (L/C) đóng vai trò gì trong thương mại quốc tế?', options: ['Ngân hàng nhà nhập khẩu bảo đảm thanh toán khi chứng từ đúng điều khoản', 'Xoá bỏ hoàn toàn rủi ro tỷ giá', 'Thay thế hợp đồng mua bán', 'Chỉ dùng cho giao dịch nội địa'], correctIndex: 0, explanation: 'L/C: ngân hàng của nhà nhập khẩu cam kết trả tiền khi nhà xuất khẩu xuất trình đúng chứng từ.' },
   { id: 'q2', question: 'Bao thanh toán xuất khẩu (export factoring) chuyển giao điều gì cho bên bao thanh toán?', options: ['Rủi ro thu hồi khoản phải thu', 'Rủi ro tỷ giá của toàn công ty', 'Quyền sở hữu hàng hoá đã giao', 'Nghĩa vụ thuế nhập khẩu'], correctIndex: 0, explanation: 'Factoring: nhà xuất khẩu bán khoản phải thu, chuyển rủi ro thu hồi cho bên mua (factor).' },
   { id: 'q3', question: 'So với thư tín dụng (L/C), nhờ thu chứng từ (documentary collection) có đặc điểm gì?', options: ['Chi phí thấp hơn nhưng ít bảo đảm hơn cho nhà xuất khẩu', 'Chi phí cao hơn và bảo đảm cao hơn', 'Không liên quan đến ngân hàng', 'Chỉ áp dụng cho hàng hoá số lượng nhỏ'], correctIndex: 0, explanation: 'Nhờ thu chứng từ rẻ hơn L/C nhưng không có bảo đảm thanh toán từ ngân hàng như L/C.' },
@@ -402,7 +402,7 @@ const c6 = doc('ibf301-6-1-investment-cost-of-capital', '6.1 — International i
 <div class="callout"><span class="badge">Nguyên tắc cốt lõi</span> Định giá dự án theo góc nhìn công ty mẹ, bằng tiền tệ của công ty mẹ, dùng suất chiết khấu phản ánh đúng rủi ro thực của dòng tiền ngoại tệ cụ thể đó.</div>`,
   ]]);
 
-const c6q = quiz('ibf301-quiz-6', 'Quiz 6 — Đầu tư quốc tế & chi phí vốn|||Quiz 6 — International investment & cost of capital', [
+const c6q = quiz('ibf301-quiz-6', 'Quiz 6 — International investment & cost of capital|||Quiz 6 — Đầu tư quốc tế & chi phí vốn', [
   { id: 'q1', question: 'Khi thẩm định dự án đầu tư nước ngoài, dòng tiền nên được đánh giá theo góc nhìn nào?', options: ['Chỉ góc nhìn của dự án tại địa phương', 'Góc nhìn công ty mẹ, sau khi quy đổi về nội tệ', 'Góc nhìn của chính phủ nước ngoài', 'Không cần quy đổi tiền tệ'], correctIndex: 1, explanation: 'Chỉ dòng tiền công ty mẹ thực sự tiếp cận được mới có ý nghĩa với cổ đông công ty mẹ, nên đánh giá theo góc nhìn công ty mẹ.' },
   { id: 'q2', question: '"Dòng vốn bị chặn" (blocked funds) ảnh hưởng thế nào đến giá trị dự án với công ty mẹ?', options: ['Không ảnh hưởng gì', 'Làm giảm giá trị dự án đối với công ty mẹ dù dự án có lãi ở địa phương', 'Luôn làm tăng NPV', 'Chỉ ảnh hưởng đến thuế'], correctIndex: 1, explanation: 'Tiền bị chặn không chuyển về được công ty mẹ nên có giá trị thấp hơn với công ty mẹ, dù lãi ở địa phương.' },
   { id: 'q3', question: 'Vì sao WACC của một dự án ở quốc gia rủi ro cao thường được điều chỉnh tăng?', options: ['Để cộng thêm phần bù rủi ro quốc gia', 'Vì thuế thu nhập luôn cao hơn', 'Vì lãi suất nội địa luôn thấp hơn', 'Không có lý do tài chính, chỉ là quy ước'], correctIndex: 0, explanation: 'Suất chiết khấu dự án thường = WACC cơ sở + phần bù rủi ro quốc gia, phản ánh rủi ro chính trị/kinh tế cao hơn.' },
@@ -447,7 +447,7 @@ const c7 = doc('ibf301-7-1-working-capital', '7.1 — Multinational working capi
 <div class="callout"><span class="badge">Bức tranh lớn hơn</span> Một bộ phận ngân quỹ đa quốc gia vận hành tốt có thể giảm đáng kể chi phí giao dịch và tiền mặt nhàn rỗi chỉ bằng cách tập trung hoá và netting các dòng tiền vốn dĩ sẽ di chuyển độc lập.</div>`,
   ]]);
 
-const c7q = quiz('ibf301-quiz-7', 'Quiz 7 — Vốn lưu động đa quốc gia|||Quiz 7 — Multinational working capital', [
+const c7q = quiz('ibf301-quiz-7', 'Quiz 7 — Multinational working capital|||Quiz 7 — Vốn lưu động đa quốc gia', [
   { id: 'q1', question: 'Netting đa phương giúp một công ty đa quốc gia đạt được điều gì?', options: ['Tăng số lượng chuyển tiền qua biên giới', 'Giảm số lượng và giá trị chuyển tiền bằng cách chỉ thanh toán phần chênh lệch thuần', 'Xoá bỏ hoàn toàn nghĩa vụ nợ giữa các công ty con', 'Tăng thuế phải nộp'], correctIndex: 1, explanation: 'Netting đa phương chỉ thanh toán phần chênh lệch thuần qua một điểm trung tâm, giảm số lần và chi phí chuyển tiền.' },
   { id: 'q2', question: '"Leading & lagging" trong quản trị vốn lưu động đa quốc gia nghĩa là gì?', options: ['Luôn thanh toán đúng hạn, không thay đổi', 'Chủ động đẩy nhanh hoặc trì hoãn thanh toán nội bộ giữa các công ty con', 'Chỉ áp dụng cho thuế xuất nhập khẩu', 'Một loại hợp đồng kỳ hạn tiền tệ'], correctIndex: 1, explanation: 'Leading (đẩy nhanh) & lagging (trì hoãn) là kỹ thuật dịch chuyển thời điểm thanh toán nội bộ để tối ưu tiền mặt hoặc tỷ giá.' },
   { id: 'q3', question: 'Giá chuyển nhượng nội bộ (transfer pricing) có thể được dùng để làm gì (trong giới hạn pháp lý)?', options: ['Dịch chuyển lợi nhuận/tiền mặt ghi nhận tới công ty con cần nhất', 'Xoá bỏ hoàn toàn thuế thu nhập doanh nghiệp toàn cầu', 'Thay thế netting đa phương', 'Chỉ dùng khi công ty có một công ty con duy nhất'], correctIndex: 0, explanation: 'Transfer pricing ảnh hưởng đến nơi lợi nhuận/tiền mặt được ghi nhận giữa các công ty con, trong giới hạn quy định thuế.' },
@@ -486,7 +486,7 @@ const c8 = doc('ibf301-8-1-crises-institutions', '8.1 — International financia
 <div class="callout"><span class="badge">Bài học</span> Tỷ giá cố định được tài trợ bằng nợ ngoại tệ ngắn hạn là mong manh; IMF và World Bank tồn tại chính vì dòng vốn quốc tế có thể đảo chiều nhanh đến mức vượt quá dự trữ của bất kỳ một quốc gia đơn lẻ.</div>`,
   ]]);
 
-const c8q = quiz('ibf301-quiz-8', 'Quiz 8 — Khủng hoảng & định chế|||Quiz 8 — Crises & institutions', [
+const c8q = quiz('ibf301-quiz-8', 'Quiz 8 — Crises & institutions|||Quiz 8 — Khủng hoảng & định chế', [
   { id: 'q1', question: 'Khủng hoảng tài chính châu Á 1997 có đặc điểm chung nào?', options: ['Tỷ giá thả nổi tự do, không có nợ nước ngoài', 'Tiền tệ neo cố định, nợ ngoại tệ ngắn hạn lớn, rồi vốn rút đi nhanh', 'Chỉ ảnh hưởng đến thị trường chứng khoán, không ảnh hưởng tiền tệ', 'Không liên quan đến dòng vốn quốc tế'], correctIndex: 1, explanation: 'Mẫu hình điển hình: neo cố định + nợ ngắn hạn ngoại tệ lớn + đảo chiều niềm tin -> vốn rút đi -> sụp đổ tiền tệ.' },
   { id: 'q2', question: '"Điều kiện" (conditionality) mà IMF thường gắn với khoản vay cứu trợ là gì?', options: ['Yêu cầu quốc gia vay đổi sang tiền tệ khác', 'Các cải cách chính sách bắt buộc (thắt chặt tài khoá, cải cách cấu trúc)', 'Một loại thuế đánh vào nhà đầu tư nước ngoài', 'Không có điều kiện nào, IMF cho vay không kèm điều kiện'], correctIndex: 1, explanation: 'IMF thường yêu cầu cải cách chính sách (điều kiện) đi kèm khoản vay để khôi phục ổn định và khả năng trả nợ.' },
   { id: 'q3', question: 'World Bank khác IMF chủ yếu ở điểm nào?', options: ['World Bank tập trung tài trợ phát triển dài hạn, không phải cho vay khủng hoảng ngắn hạn', 'World Bank chỉ cho vay bằng vàng', 'World Bank thay thế hoàn toàn vai trò của IMF', 'World Bank chỉ hoạt động ở châu Á'], correctIndex: 0, explanation: 'World Bank tập trung tài trợ phát triển dài hạn (hạ tầng, giảm nghèo); IMF xử lý khủng hoảng cán cân thanh toán ngắn hạn.' },
@@ -510,15 +510,15 @@ export default {
     requirements: 'Đã học qua tài chính doanh nghiệp/kinh tế học cơ bản (cung-cầu, lãi suất, cán cân thương mại). Không cần kiến thức chuyên sâu về ngoại hối trước khi học.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình tham khảo (Eun/Resnick, Madura, Shapiro), tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Tài chính quốc tế khác gì tài chính nội địa; lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Môi trường tiền tệ quốc tế|||Chapter 1 — International monetary environment', description: 'Hệ thống tiền tệ quốc tế, cán cân thanh toán.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Thị trường ngoại hối & tỷ giá|||Chapter 2 — FX markets & exchange rates', description: 'Cấu trúc thị trường FX, yết tỷ giá, tỷ giá chéo.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Các thuyết tỷ giá|||Chapter 3 — Exchange rate theories', description: 'PPP, IRP, hiệu ứng Fisher.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Rủi ro tỷ giá & phòng ngừa|||Chapter 4 — FX risk & hedging', description: 'Phơi nhiễm tỷ giá; forward, option, swap.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Tài trợ thương mại quốc tế|||Chapter 5 — International trade finance', description: 'L/C, nhờ thu, factoring, forfaiting.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Đầu tư quốc tế & chi phí vốn|||Chapter 6 — International investment & cost of capital', description: 'Thẩm định dự án nước ngoài, WACC đa quốc gia.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Vốn lưu động đa quốc gia|||Chapter 7 — Multinational working capital', description: 'Netting, leading & lagging, transfer pricing.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Khủng hoảng & định chế|||Chapter 8 — Crises & institutions', description: 'Khủng hoảng châu Á 1997; IMF, World Bank.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình tham khảo (Eun/Resnick, Madura, Shapiro), tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Tài chính quốc tế khác gì tài chính nội địa; lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — International monetary environment|||Chương 1 — Môi trường tiền tệ quốc tế', description: 'Hệ thống tiền tệ quốc tế, cán cân thanh toán.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — FX markets & exchange rates|||Chương 2 — Thị trường ngoại hối & tỷ giá', description: 'Cấu trúc thị trường FX, yết tỷ giá, tỷ giá chéo.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Exchange rate theories|||Chương 3 — Các thuyết tỷ giá', description: 'PPP, IRP, hiệu ứng Fisher.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — FX risk & hedging|||Chương 4 — Rủi ro tỷ giá & phòng ngừa', description: 'Phơi nhiễm tỷ giá; forward, option, swap.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — International trade finance|||Chương 5 — Tài trợ thương mại quốc tế', description: 'L/C, nhờ thu, factoring, forfaiting.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — International investment & cost of capital|||Chương 6 — Đầu tư quốc tế & chi phí vốn', description: 'Thẩm định dự án nước ngoài, WACC đa quốc gia.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Multinational working capital|||Chương 7 — Vốn lưu động đa quốc gia', description: 'Netting, leading & lagging, transfer pricing.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Crises & institutions|||Chương 8 — Khủng hoảng & định chế', description: 'Khủng hoảng châu Á 1997; IMF, World Bank.', lessons: [c8, c8q] },
   ],
 };

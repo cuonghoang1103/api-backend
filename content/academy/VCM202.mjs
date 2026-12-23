@@ -697,10 +697,10 @@ const c1_5 = doc('vcm202-6-1-type-layout', '1.5 — Code and style (buổi 6, CL
 
 const c1quiz = quiz('vcm202-quiz-1', 'Quiz — Chapter 1 (buổi 1-6)|||Quiz — Chương 1 (buổi 1-6)', [
   { id: 'q1', question: 'Chuỗi nào đúng theo syllabus FLM tạo nên "nhìn thấy" (seeing)?', options: ['Chọn lọc + Tri giác + Cảm nhận (thứ tự bất kỳ)', 'Cảm nhận + Chọn lọc + Tri giác', 'Chỉ cần Cảm nhận (mở mắt)', 'Tri giác trước, Cảm nhận sau'], correctIndex: 1, explanation: 'Buổi 1 FLM: "Sensing + selecting + perceiving = seeing" — đúng thứ tự cảm nhận, chọn lọc, rồi tri giác.' },
-  { id: 'q2', question: 'Vì sao hai người nhìn cùng một cảnh có thể "thấy" khác nhau?', options: ['Vì mắt họ nhận ánh sáng khác nhau', 'Vì khâu chọn lọc &amp; tri giác phụ thuộc văn hoá, kỳ vọng, tâm trạng', 'Vì não người này to hơn người kia', 'Điều này không thể xảy ra'], correctIndex: 1, explanation: 'Cảm nhận (ánh sáng vào mắt) gần như giống nhau; khác biệt nằm ở chọn lọc &amp; tri giác — phụ thuộc kiến thức nền, văn hoá, kỳ vọng.' },
+  { id: 'q2', question: 'Vì sao hai người nhìn cùng một cảnh có thể "thấy" khác nhau?', options: ['Vì mắt họ nhận ánh sáng khác nhau', 'Vì khâu chọn lọc & tri giác phụ thuộc văn hoá, kỳ vọng, tâm trạng', 'Vì não người này to hơn người kia', 'Điều này không thể xảy ra'], correctIndex: 1, explanation: 'Cảm nhận (ánh sáng vào mắt) gần như giống nhau; khác biệt nằm ở chọn lọc & tri giác — phụ thuộc kiến thức nền, văn hoá, kỳ vọng.' },
   { id: 'q3', question: 'Bốn yếu tố cơ bản theo đúng syllabus VCM202 (buổi 3-4) là gì?', options: ['Điểm, Đường, Màu, Chữ', 'Điểm, Đường, Hình, Nền', 'Hình, Khối, Chất liệu, Không gian', 'Cân bằng, Tương phản, Nhịp điệu, Nhấn mạnh'], correctIndex: 1, explanation: 'FLM buổi 3-4 định nghĩa đúng 4 yếu tố: Point, Line, Shape, Background (Điểm, Đường, Hình, Nền).' },
   { id: 'q4', question: 'Vì sao biển báo nguy hiểm trên đường hầu như luôn là hình TAM GIÁC?', options: ['Vì tam giác dễ in nhất', 'Vì hình tam giác đã mang sẵn nghĩa năng động/cảnh báo theo quy ước học được', 'Vì tam giác rẻ hơn hình tròn', 'Không có lý do, ngẫu nhiên'], correctIndex: 1, explanation: 'Shape (hình) mang nghĩa học được: tam giác gợi năng động/cảnh báo — đây là lý do biển cảnh báo dùng tam giác trên toàn cầu.' },
-  { id: 'q5', question: 'Trong một bố cục, "điểm vào" (nơi mắt nhìn đầu tiên) thường là chỗ nào?', options: ['Góc dưới bên trái, luôn luôn', 'Hình lớn nhất, tương phản cao nhất với nền', 'Chỗ có nhiều chữ nhất', 'Không có quy luật nào'], correctIndex: 1, explanation: 'Mắt gần như luôn đáp xuống hình có kích thước lớn nhất &amp; tương phản cao nhất so với nền trước tiên.' },
+  { id: 'q5', question: 'Trong một bố cục, "điểm vào" (nơi mắt nhìn đầu tiên) thường là chỗ nào?', options: ['Góc dưới bên trái, luôn luôn', 'Hình lớn nhất, tương phản cao nhất với nền', 'Chỗ có nhiều chữ nhất', 'Không có quy luật nào'], correctIndex: 1, explanation: 'Mắt gần như luôn đáp xuống hình có kích thước lớn nhất & tương phản cao nhất so với nền trước tiên.' },
   { id: 'q6', question: 'Nền trống (negative space) lớn quanh một sản phẩm trong quảng cáo thường gợi cảm giác gì?', options: ['Thiết kế chưa xong, cẩu thả', 'Cao cấp, sang trọng, tĩnh lặng', 'Rẻ tiền', 'Không có ý nghĩa gì'], correctIndex: 1, explanation: 'Nền trống rộng rãi (không gian âm) là một lựa chọn có chủ đích, thường gợi sự sang trọng/tĩnh lặng — không phải "chưa xong."' },
   { id: 'q7', question: 'Vì sao màu ĐỎ có thể mang nghĩa "may mắn" ở Việt Nam nhưng "nguy hiểm, dừng lại" ở hệ thống giao thông phương Tây?', options: ['Vì màu đỏ ở hai nơi thực ra khác nhau', 'Vì nghĩa của một mã thị giác phụ thuộc quy ước văn hoá của người xem, không cố định', 'Vì đó là lỗi thiết kế', 'Màu đỏ luôn nghĩa giống nhau ở mọi nơi'], correctIndex: 1, explanation: 'Đây chính là khái niệm "code" (mã): cùng một lựa chọn thị giác mang nghĩa khác nhau tuỳ quy ước văn hoá của khán giả.' },
   { id: 'q8', question: 'Lỗi hay gặp nào khi sinh viên áp dụng một "phong cách" (style) thấy trên mạng vào bài của mình?', options: ['Phong cách nào cũng dùng được ở mọi nơi', 'Không kiểm tra mã văn hoá của phong cách đó có phù hợp với khán giả mục tiêu hay không', 'Phong cách không quan trọng bằng nội dung', 'Style không liên quan tới CLO2'], correctIndex: 1, explanation: 'Bê nguyên một phong cách (thường mang mã phương Tây) mà không kiểm tra có hợp với khán giả mục tiêu hay không dễ khiến thông điệp bị hiểu sai hoặc thiếu chân thực.' },
@@ -1181,57 +1181,57 @@ export default {
   },
   sections: [
     {
-      title: 'Mục 0 — Khung chương trình theo FLM|||Section 0 — FLM program framework',
+      title: 'Section 0 — FLM program framework|||Mục 0 — Khung chương trình theo FLM',
       description: 'Hồ sơ môn, cách tính điểm (6 đầu điểm, KHÔNG thi cuối kỳ), 6 CLO, giáo trình & công cụ (4 sách giấy + vật tư thật), kế hoạch đủ 60 buổi, nhiệm vụ sinh viên — đối chiếu trực tiếp FLM Syllabus 13360.',
       lessons: [m01, m02, m03, m04, m05, m06],
     },
     {
-      title: 'Chương 1 — Nhập môn thị giác & yếu tố cơ bản (buổi 1-6)|||Chapter 1 — Introduction to visual perception & basic elements (sessions 1-6)',
+      title: 'Chapter 1 — Introduction to visual perception & basic elements (sessions 1-6)|||Chương 1 — Nhập môn thị giác & yếu tố cơ bản (buổi 1-6)',
       description: 'Buổi 1-6 · CLO1-2 · Cảm nhận-Chọn lọc-Tri giác, yếu tố cơ bản (Điểm/Đường/Hình/Nền), bố cục, mã & phong cách — ĐẦY ĐỦ, dạy được ngay, kết chương bằng quiz.',
       lessons: [c1_1, c1_2, c1_3, c1_4, c1_5, c1quiz],
     },
     {
-      title: 'Chương 2 — Assignment 1: Vẽ để truyền đạt (khung)|||Chapter 2 — Assignment 1: Drawing as communication (skeleton)',
+      title: 'Chapter 2 — Assignment 1: Drawing as communication (skeleton)|||Chương 2 — Assignment 1: Vẽ để truyền đạt (khung)',
       description: 'Buổi 7-12 · CLO1, CLO2 · Assignment 1 (10%) · Khung.',
       lessons: [k21, k22],
     },
     {
-      title: 'Chương 3 — Gây chú ý (khung)|||Chapter 3 — Getting attention (skeleton)',
+      title: 'Chapter 3 — Getting attention (skeleton)|||Chương 3 — Gây chú ý (khung)',
       description: 'Buổi 13-15 · CLO3 · Tương phản, hình-nền, tỉ lệ, hoa văn, nhịp điệu, chuyển động — Khung.',
       lessons: [k31, k32],
     },
     {
-      title: 'Chương 4 — Assignment 2: Bố cục (khung)|||Chapter 4 — Assignment 2: Composition (skeleton)',
+      title: 'Chapter 4 — Assignment 2: Composition (skeleton)|||Chương 4 — Assignment 2: Bố cục (khung)',
       description: 'Buổi 16-21 · CLO2, CLO3 · Assignment 2 (15%) · Khung.',
       lessons: [k41, k42],
     },
     {
-      title: 'Chương 5 — Định hướng & diễn giải (khung)|||Chapter 5 — Orienting for use & interpretation (skeleton)',
+      title: 'Chapter 5 — Orienting for use & interpretation (skeleton)|||Chương 5 — Định hướng & diễn giải (khung)',
       description: 'Buổi 22-23 · CLO3, CLO4 · Khung.',
       lessons: [k51],
     },
     {
-      title: 'Chương 6 — Assignment 3: Collage (khung)|||Chapter 6 — Assignment 3: Collage (skeleton)',
+      title: 'Chapter 6 — Assignment 3: Collage (skeleton)|||Chương 6 — Assignment 3: Collage (khung)',
       description: 'Buổi 24-30 · CLO2-4 · Assignment 3 (15%) · Khung — cần vật tư thật.',
       lessons: [k61, k62, k63],
     },
     {
-      title: 'Chương 7 — Tương tác, diễn giải, trải nghiệm (khung)|||Chapter 7 — Interacting, interpreting, experiencing (skeleton)',
+      title: 'Chapter 7 — Interacting, interpreting, experiencing (skeleton)|||Chương 7 — Tương tác, diễn giải, trải nghiệm (khung)',
       description: 'Buổi 31-32 · CLO3, CLO4 · Ký hiệu học (semiotics) — Khung.',
       lessons: [k71],
     },
     {
-      title: 'Chương 8 — Assignment 4: Truyện nhiều khung hình (khung)|||Chapter 8 — Assignment 4: Multiple frame story (skeleton)',
+      title: 'Chapter 8 — Assignment 4: Multiple frame story (skeleton)|||Chương 8 — Assignment 4: Truyện nhiều khung hình (khung)',
       description: 'Buổi 33-45 · CLO2-4 · Assignment 4 (20%) · Bài tập NHÓM · Khung.',
       lessons: [k81, k82, k83],
     },
     {
-      title: 'Chương 9 — Ghi nhớ & mở rộng nghĩa (khung)|||Chapter 9 — Retaining & extending meaning (skeleton)',
+      title: 'Chapter 9 — Retaining & extending meaning (skeleton)|||Chương 9 — Ghi nhớ & mở rộng nghĩa (khung)',
       description: 'Buổi 46-47 · CLO5 · Khung.',
       lessons: [k91],
     },
     {
-      title: 'Chương 10 — Assignment 5: Kể chuyện bằng hình (khung)|||Chapter 10 — Assignment 5: Visual storytelling (skeleton)',
+      title: 'Chapter 10 — Assignment 5: Visual storytelling (skeleton)|||Chương 10 — Assignment 5: Kể chuyện bằng hình (khung)',
       description: 'Buổi 48-60 · CLO2, CLO4, CLO5 · Assignment 5 (30% — đầu điểm lớn nhất môn) · Bài tập NHÓM · Khung.',
       lessons: [k101, k102, k103],
     },

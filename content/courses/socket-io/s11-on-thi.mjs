@@ -293,21 +293,21 @@ grep -oE 'ping(Interval|Timeout): [0-9]+' src/socket/*.ts ; wc -l src/socket/*.t
         timeLimitSeconds: 1080,
         questions: [
           {
-            question: 'You see raw wire frame <code>42[&quot;chat:msg&quot;,{}]</code>. Which layer emits each digit?|||Bạn thấy raw wire frame <code>42[&quot;chat:msg&quot;,{}]</code>. Tầng nào phát mỗi chữ số?',
+            question: 'You see raw wire frame `42["chat:msg",{}]`. Which layer emits each digit?|||Bạn thấy raw wire frame `42["chat:msg",{}]`. Tầng nào phát mỗi chữ số?',
             options: [
-              'The first &quot;4&quot; is engine.io MESSAGE (layer 2), second &quot;2&quot; is socket.io EVENT (layer 3), JSON is layer-4 event name + args|||Số &quot;4&quot; đầu là engine.io MESSAGE (tầng 2), &quot;2&quot; sau là socket.io EVENT (tầng 3), JSON là tên event + args ở tầng 4',
-              '&quot;42&quot; là engine.io type &quot;event&quot;|||&quot;42&quot; là engine.io type &quot;event&quot;',
-              '&quot;4&quot; là HTTP status|||&quot;4&quot; là HTTP status',
-              '&quot;42&quot; là message ID counter|||&quot;42&quot; là message ID counter',
+              'The first "4" is engine.io MESSAGE (layer 2), second "2" is socket.io EVENT (layer 3), JSON is layer-4 event name + args|||Số "4" đầu là engine.io MESSAGE (tầng 2), "2" sau là socket.io EVENT (tầng 3), JSON là tên event + args ở tầng 4',
+              '"42" là engine.io type "event"|||"42" là engine.io type "event"',
+              '"4" là HTTP status|||"4" là HTTP status',
+              '"42" là message ID counter|||"42" là message ID counter',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'Config: <code>transports: [&quot;websocket&quot;, &quot;polling&quot;]</code>. Which transport does client try first?|||Config: <code>transports: [&quot;websocket&quot;, &quot;polling&quot;]</code>. Client thử transport nào trước?',
+            question: 'Config: `transports: ["websocket", "polling"]`. Which transport does client try first?|||Config: `transports: ["websocket", "polling"]`. Client thử transport nào trước?',
             options: [
               'Polling always — client starts polling, upgrades to WebSocket if allowed. Array declares what\'s PERMITTED, not order|||Polling luôn — client bắt đầu polling, upgrade WebSocket nếu cho phép. Array khai báo cái ĐƯỢC PHÉP, không thứ tự',
-              'WebSocket — listed first. With engine.io-client 6.6 the client opens the first transport and, without <code>tryAllTransports: true</code>, never falls back to polling (measured, lessons 10.2 and 11.1)|||WebSocket — đứng đầu danh sách. Với engine.io-client 6.6, client mở transport đầu tiên và, không có <code>tryAllTransports: true</code>, không bao giờ lùi về polling (đo ở bài 10.2 và 11.1)',
+              'WebSocket — listed first. With engine.io-client 6.6 the client opens the first transport and, without `tryAllTransports: true`, never falls back to polling (measured, lessons 10.2 and 11.1)|||WebSocket — đứng đầu danh sách. Với engine.io-client 6.6, client mở transport đầu tiên và, không có `tryAllTransports: true`, không bao giờ lùi về polling (đo ở bài 10.2 và 11.1)',
               'Both concurrently|||Cả hai đồng thời',
               'Depends on network|||Phụ thuộc network',
             ],
@@ -315,9 +315,9 @@ grep -oE 'ping(Interval|Timeout): [0-9]+' src/socket/*.ts ; wc -l src/socket/*.t
             points: 1,
           },
           {
-            question: '<code>socket.id</code> and <code>socket.conn.id</code> differ. Why?|||<code>socket.id</code> và <code>socket.conn.id</code> khác. Vì sao?',
+            question: '`socket.id` and `socket.conn.id` differ. Why?|||`socket.id` và `socket.conn.id` khác. Vì sao?',
             options: [
-              '<code>socket.id</code> is the socket.io namespace sid (layer 3); <code>socket.conn.id</code> is the engine.io connection sid (layer 2). One connection can host multiple namespaces|||<code>socket.id</code> là sid namespace socket.io (tầng 3); <code>socket.conn.id</code> là sid connection engine.io (tầng 2). Một connection nuôi nhiều namespace',
+              '`socket.id` is the socket.io namespace sid (layer 3); `socket.conn.id` is the engine.io connection sid (layer 2). One connection can host multiple namespaces|||`socket.id` là sid namespace socket.io (tầng 3); `socket.conn.id` là sid connection engine.io (tầng 2). Một connection nuôi nhiều namespace',
               'Bug — should be equal|||Bug — phải bằng',
               'Both engine.io sids at different times|||Cả hai engine.io sid thời điểm khác',
               'Random UUIDs|||UUID ngẫu nhiên',
@@ -326,7 +326,7 @@ grep -oE 'ping(Interval|Timeout): [0-9]+' src/socket/*.ts ; wc -l src/socket/*.t
             points: 1,
           },
           {
-            question: 'Server <code>emit</code> to client. Client disconnects 100ms later. What happens?|||Server <code>emit</code> tới client. Client disconnect 100ms sau. Chuyện gì?',
+            question: 'Server `emit` to client. Client disconnects 100ms later. What happens?|||Server `emit` tới client. Client disconnect 100ms sau. Chuyện gì?',
             options: [
               'Message is LOST silently. Socket.io is at-most-once by default. No exception, no reconnect replay|||Message MẤT âm thầm. Socket.io mặc định at-most-once. Không exception, reconnect không replay',
               'Message queues and delivers on reconnect|||Message xếp hàng và deliver khi reconnect',
@@ -337,9 +337,9 @@ grep -oE 'ping(Interval|Timeout): [0-9]+' src/socket/*.ts ; wc -l src/socket/*.t
             points: 1,
           },
           {
-            question: '<code>io.to(&quot;A&quot;).to(&quot;B&quot;).emit(&quot;x&quot;)</code> semantics?|||<code>io.to(&quot;A&quot;).to(&quot;B&quot;).emit(&quot;x&quot;)</code> semantics?',
+            question: '`io.to("A").to("B").emit("x")` semantics?|||`io.to("A").to("B").emit("x")` semantics?',
             options: [
-              'UNION — sockets in A OR B receive it once, the same as <code>io.to([A, B])</code>|||UNION — socket ở A HOẶC B nhận đúng một lần, giống <code>io.to([A, B])</code>',
+              'UNION — sockets in A OR B receive it once, the same as `io.to([A, B])`|||UNION — socket ở A HOẶC B nhận đúng một lần, giống `io.to([A, B])`',
               'INTERSECTION — only sockets in BOTH A AND B|||INTERSECTION — chỉ socket ở CẢ A VÀ B',
               'Only A|||Chỉ A',
               'Only B|||Chỉ B',
@@ -348,9 +348,9 @@ grep -oE 'ping(Interval|Timeout): [0-9]+' src/socket/*.ts ; wc -l src/socket/*.t
             points: 1,
           },
           {
-            question: 'After reconnect, <code>socket.id</code> changes. Where should you track state?|||Sau reconnect, <code>socket.id</code> đổi. State track ở đâu?',
+            question: 'After reconnect, `socket.id` changes. Where should you track state?|||Sau reconnect, `socket.id` đổi. State track ở đâu?',
             options: [
-              'Track state by <code>userId</code>, not <code>socket.id</code> — sid changes at every reconnect; userId survives|||Track state theo <code>userId</code>, không <code>socket.id</code> — sid đổi mỗi reconnect; userId sống sót',
+              'Track state by `userId`, not `socket.id` — sid changes at every reconnect; userId survives|||Track state theo `userId`, không `socket.id` — sid đổi mỗi reconnect; userId sống sót',
               'By socket.id|||Theo socket.id',
               'Not needed|||Không cần',
               'Automatically|||Tự động',
@@ -361,7 +361,7 @@ grep -oE 'ping(Interval|Timeout): [0-9]+' src/socket/*.ts ; wc -l src/socket/*.t
           {
             question: '4-worker cluster, no sticky sessions. What happens to polling clients?|||Cluster 4 worker, không sticky. Polling client bị gì?',
             options: [
-              '75% of follow-up requests hit workers that don\'t know the sid → HTTP 400 &quot;Session ID unknown&quot;. Fix: <code>ip_hash</code> (or sticky by sid, or WebSocket-only) — <code>hash $cookie_io</code> does not work, the handshake has no cookie yet (lesson 10.5)|||75% request tiếp theo hit worker không biết sid → HTTP 400 &quot;Session ID unknown&quot;. Sửa: <code>ip_hash</code> (hoặc sticky theo sid, hoặc chỉ WebSocket) — <code>hash $cookie_io</code> không chạy vì lúc bắt tay chưa có cookie (bài 10.5)',
+              '75% of follow-up requests hit workers that don\'t know the sid → HTTP 400 "Session ID unknown". Fix: `ip_hash` (or sticky by sid, or WebSocket-only) — `hash $cookie_io` does not work, the handshake has no cookie yet (lesson 10.5)|||75% request tiếp theo hit worker không biết sid → HTTP 400 "Session ID unknown". Sửa: `ip_hash` (hoặc sticky theo sid, hoặc chỉ WebSocket) — `hash $cookie_io` không chạy vì lúc bắt tay chưa có cookie (bài 10.5)',
               'Nothing — Redis adapter handles it|||Không gì — Redis adapter xử lý',
               'Nginx retries|||Nginx retry',
               'Clients auto-pick correct worker|||Client tự chọn đúng worker',
@@ -370,9 +370,9 @@ grep -oE 'ping(Interval|Timeout): [0-9]+' src/socket/*.ts ; wc -l src/socket/*.t
             points: 1,
           },
           {
-            question: 'Naive <code>io.emit(&quot;presence:update&quot;)</code> during deploy reconnect storm at N=10.000. Cost?|||<code>io.emit(&quot;presence:update&quot;)</code> ngây thơ khi deploy reconnect storm ở N=10.000. Cost?',
+            question: 'Naive `io.emit("presence:update")` during deploy reconnect storm at N=10,000. Cost?|||`io.emit("presence:update")` ngây thơ khi deploy reconnect storm ở N=10.000. Cost?',
             options: [
-              'Quadratic: every reconnect broadcasts to everyone already back — N(N+1)/2 ≈ 50M packets at N=10,000 (lesson 4.1 measured 2,001,000 at N=2,000). Fix: <code>emitPresenceTo(audience)</code> to friends+peers only — cost falls to N × audience|||Bậc hai: mỗi lần nối lại phát cho mọi người đã nối — N(N+1)/2 ≈ 50 triệu gói ở N=10.000 (bài 4.1 đo 2.001.000 ở N=2.000). Sửa: <code>emitPresenceTo(audience)</code> chỉ tới bạn bè + người cùng hội thoại — chi phí còn N × audience',
+              'Quadratic: every reconnect broadcasts to everyone already back — N(N+1)/2 ≈ 50M packets at N=10,000 (lesson 4.1 measured 2,001,000 at N=2,000). Fix: `emitPresenceTo(audience)` to friends+peers only — cost falls to N × audience|||Bậc hai: mỗi lần nối lại phát cho mọi người đã nối — N(N+1)/2 ≈ 50 triệu gói ở N=10.000 (bài 4.1 đo 2.001.000 ở N=2.000). Sửa: `emitPresenceTo(audience)` chỉ tới bạn bè + người cùng hội thoại — chi phí còn N × audience',
               'O(N) = 10K packets — fine|||O(N) = 10K packets — OK',
               'O(1) — socket.io batches|||O(1) — socket.io batch',
               'Depends on Redis|||Phụ thuộc Redis',
@@ -381,7 +381,7 @@ grep -oE 'ping(Interval|Timeout): [0-9]+' src/socket/*.ts ; wc -l src/socket/*.t
             points: 1,
           },
           {
-            question: 'Payment via socket.io emit. What&#39;s the risk?|||Payment qua socket.io emit. Nguy cơ?',
+            question: 'Payment via socket.io emit. What\'s the risk?|||Payment qua socket.io emit. Nguy cơ?',
             options: [
               'Emit fail or ack timeout → retry may double-charge. Payments should use HTTP POST with Idempotency-Key — mature tooling, retry-safe|||Emit fail hoặc ack timeout → retry có thể charge hai lần. Payment nên dùng HTTP POST với Idempotency-Key — tooling chín, retry-safe',
               'No risk — socket.io more reliable|||Không nguy cơ — socket.io tin cậy hơn',
@@ -414,7 +414,7 @@ grep -oE 'ping(Interval|Timeout): [0-9]+' src/socket/*.ts ; wc -l src/socket/*.t
             points: 1,
           },
           {
-            question: '&quot;Client not receiving events&quot;. First diagnostic step?|||&quot;Client không nhận events&quot;. Bước diagnostic đầu?',
+            question: '"Client not receiving events". First diagnostic step?|||"Client không nhận events". Bước diagnostic đầu?',
             options: [
               'Q1: Is client connected? DevTools Network → WS tab for 101 status. If Q1 fails, Q2-Q4 don\'t apply|||Q1: Client có connected? DevTools Network → WS tab status 101. Nếu Q1 fail, Q2-Q4 không apply',
               'console.log everywhere|||console.log khắp nơi',

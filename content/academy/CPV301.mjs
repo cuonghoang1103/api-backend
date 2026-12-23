@@ -192,9 +192,9 @@ cv2.imshow("gray", gray); cv2.waitKey(0)
   ]]);
 
 const c1q = quiz('cpv301-quiz-1', 'Quiz 1 — Introduction|||Quiz 1 — Giới thiệu', [
-  { id: 'q1', question: 'Điểm khác giữa Thị giác máy tính và Xử lý ảnh?|||Difference between Computer Vision and Image Processing?', options: ['CV: vào ảnh ra ý nghĩa; XLA: vào ảnh ra ảnh|||CV: image in, meaning out; IP: image in, image out', 'Hai cái hoàn toàn giống nhau|||They are identical', 'CV chỉ làm việc với ảnh xám|||CV works only on grayscale', 'XLA cần deep learning, CV thì không|||IP needs deep learning, CV does not'], correctIndex: 0, explanation: 'XLA biến ảnh thành ảnh; CV rút ra mô tả/ý nghĩa từ ảnh.' },
-  { id: 'q2', question: 'Vì sao khôi phục cảnh 3D từ ảnh 2D là bài toán "không chỉnh"?|||Why is recovering a 3D scene from a 2D image "ill-posed"?', options: ['Nhiều cảnh khác nhau cho cùng bộ điểm ảnh|||Many scenes give the same pixels', 'Máy tính quá chậm|||Computers are too slow', 'Ảnh luôn bị nén|||Images are always compressed', 'Không có thư viện phù hợp|||No suitable library exists'], correctIndex: 0, explanation: 'Mất một chiều nên lời giải không duy nhất — ill-posed.' },
-  { id: 'q3', question: 'Trong OpenCV một ảnh màu được biểu diễn là?|||In OpenCV a colour image is represented as?', options: ['Mảng NumPy (cao, rộng, kênh)|||A NumPy array (H, W, channels)', 'Một chuỗi ký tự|||A string', 'Một danh sách file|||A list of files', 'Một số nguyên|||A single integer'], correctIndex: 0, explanation: 'Ảnh là mảng NumPy uint8, kênh BGR trong OpenCV.' },
+  { id: 'q1', question: 'Difference between Computer Vision and Image Processing?|||Điểm khác giữa Thị giác máy tính và Xử lý ảnh?', options: ['CV: image in, meaning out; IP: image in, image out|||CV: vào ảnh ra ý nghĩa; XLA: vào ảnh ra ảnh', 'They are identical|||Hai cái hoàn toàn giống nhau', 'CV works only on grayscale|||CV chỉ làm việc với ảnh xám', 'IP needs deep learning, CV does not|||XLA cần deep learning, CV thì không'], correctIndex: 0, explanation: 'XLA biến ảnh thành ảnh; CV rút ra mô tả/ý nghĩa từ ảnh.' },
+  { id: 'q2', question: 'Why is recovering a 3D scene from a 2D image "ill-posed"?|||Vì sao khôi phục cảnh 3D từ ảnh 2D là bài toán "không chỉnh"?', options: ['Many scenes give the same pixels|||Nhiều cảnh khác nhau cho cùng bộ điểm ảnh', 'Computers are too slow|||Máy tính quá chậm', 'Images are always compressed|||Ảnh luôn bị nén', 'No suitable library exists|||Không có thư viện phù hợp'], correctIndex: 0, explanation: 'Mất một chiều nên lời giải không duy nhất — ill-posed.' },
+  { id: 'q3', question: 'In OpenCV a colour image is represented as?|||Trong OpenCV một ảnh màu được biểu diễn là?', options: ['A NumPy array (H, W, channels)|||Mảng NumPy (cao, rộng, kênh)', 'A string|||Một chuỗi ký tự', 'A list of files|||Một danh sách file', 'A single integer|||Một số nguyên'], correctIndex: 0, explanation: 'Ảnh là mảng NumPy uint8, kênh BGR trong OpenCV.' },
 ]);
 
 const c2 = doc('cpv301-2-1-image-formation', '2.1 — Image formation & camera model|||2.1 — Tạo ảnh & mô hình camera',
@@ -237,9 +237,9 @@ undistorted = cv2.undistort(img, K, dist)
   ]]);
 
 const c2q = quiz('cpv301-quiz-2', 'Quiz 2 — Image formation|||Quiz 2 — Tạo ảnh', [
-  { id: 'q1', question: 'Ma trận nội (intrinsic) K của camera chứa gì?|||What does the camera intrinsic matrix K contain?', options: ['Tiêu cự và tâm ảnh (fx, fy, cx, cy)|||Focal length & principal point (fx, fy, cx, cy)', 'Vị trí và hướng của camera|||Camera position & orientation', 'Màu của điểm ảnh|||Pixel colours', 'Số khung hình mỗi giây|||Frames per second'], correctIndex: 0, explanation: 'K là thông số bên trong camera; [R|t] mới là ngoại (tư thế).' },
-  { id: 'q2', question: 'Phép biến đổi nào ánh xạ mặt phẳng sang mặt phẳng và giữ đường thẳng thẳng?|||Which transform maps a plane to a plane and keeps straight lines straight?', options: ['Homography (xạ ảnh)|||Homography (projective)', 'Chỉ tịnh tiến|||Translation only', 'Khử nhiễu Gaussian|||Gaussian denoising', 'Cân bằng histogram|||Histogram equalization'], correctIndex: 0, explanation: 'Homography là biến đổi xạ ảnh giữa hai mặt phẳng.' },
-  { id: 'q3', question: 'Hàm OpenCV nào dùng để hiệu chỉnh camera từ ảnh bàn cờ?|||Which OpenCV function calibrates a camera from chessboard images?', options: ['cv2.calibrateCamera|||cv2.calibrateCamera', 'cv2.Canny|||cv2.Canny', 'cv2.imshow|||cv2.imshow', 'cv2.threshold|||cv2.threshold'], correctIndex: 0, explanation: 'cv2.calibrateCamera trả về K, hệ số méo, rvecs, tvecs.' },
+  { id: 'q1', question: 'What does the camera intrinsic matrix K contain?|||Ma trận nội (intrinsic) K của camera chứa gì?', options: ['Focal length & principal point (fx, fy, cx, cy)|||Tiêu cự và tâm ảnh (fx, fy, cx, cy)', 'Camera position & orientation|||Vị trí và hướng của camera', 'Pixel colours|||Màu của điểm ảnh', 'Frames per second|||Số khung hình mỗi giây'], correctIndex: 0, explanation: 'K là thông số bên trong camera; [R|t] mới là ngoại (tư thế).' },
+  { id: 'q2', question: 'Which transform maps a plane to a plane and keeps straight lines straight?|||Phép biến đổi nào ánh xạ mặt phẳng sang mặt phẳng và giữ đường thẳng thẳng?', options: ['Homography (projective)|||Homography (xạ ảnh)', 'Translation only|||Chỉ tịnh tiến', 'Gaussian denoising|||Khử nhiễu Gaussian', 'Histogram equalization|||Cân bằng histogram'], correctIndex: 0, explanation: 'Homography là biến đổi xạ ảnh giữa hai mặt phẳng.' },
+  { id: 'q3', question: 'Which OpenCV function calibrates a camera from chessboard images?|||Hàm OpenCV nào dùng để hiệu chỉnh camera từ ảnh bàn cờ?', options: ['cv2.calibrateCamera|||cv2.calibrateCamera', 'cv2.Canny|||cv2.Canny', 'cv2.imshow|||cv2.imshow', 'cv2.threshold|||cv2.threshold'], correctIndex: 0, explanation: 'cv2.calibrateCamera trả về K, hệ số méo, rvecs, tvecs.' },
 ]);
 
 const c3 = doc('cpv301-3-1-image-processing', '3.1 — Image processing|||3.1 — Xử lý ảnh',
@@ -286,9 +286,9 @@ small = cv2.resize(img, (w // 2, h // 2))
   ]]);
 
 const c3q = quiz('cpv301-quiz-3', 'Quiz 3 — Image processing|||Quiz 3 — Xử lý ảnh', [
-  { id: 'q1', question: 'Cân bằng histogram (histogram equalization) dùng để?|||Histogram equalization is used to?', options: ['Tăng độ tương phản|||Improve contrast', 'Xoay ảnh|||Rotate the image', 'Ghép hai ảnh|||Stitch two images', 'Nén ảnh|||Compress the image'], correctIndex: 0, explanation: 'Trải đều phân bố mức sáng → ảnh rõ tương phản hơn.' },
-  { id: 'q2', question: 'Lọc nào tốt nhất để khử nhiễu muối tiêu mà vẫn giữ biên?|||Which filter best removes salt-and-pepper noise while keeping edges?', options: ['Lọc median|||Median filter', 'Lọc box trung bình|||Box average filter', 'Ngưỡng hoá|||Thresholding', 'Cân bằng histogram|||Histogram equalization'], correctIndex: 0, explanation: 'Median là phi tuyến, loại điểm bất thường mà không nhoè biên.' },
-  { id: 'q3', question: 'Biến đổi Fourier biểu diễn ảnh trong miền nào?|||The Fourier transform represents an image in which domain?', options: ['Miền tần số|||The frequency domain', 'Miền màu RGB|||The RGB colour domain', 'Miền thời gian video|||The video time domain', 'Miền toạ độ cực|||The polar coordinate domain'], correctIndex: 0, explanation: 'Ảnh thành tổng sóng sin; tần thấp = vùng phẳng, tần cao = biên.' },
+  { id: 'q1', question: 'Histogram equalization is used to?|||Cân bằng histogram (histogram equalization) dùng để?', options: ['Improve contrast|||Tăng độ tương phản', 'Rotate the image|||Xoay ảnh', 'Stitch two images|||Ghép hai ảnh', 'Compress the image|||Nén ảnh'], correctIndex: 0, explanation: 'Trải đều phân bố mức sáng → ảnh rõ tương phản hơn.' },
+  { id: 'q2', question: 'Which filter best removes salt-and-pepper noise while keeping edges?|||Lọc nào tốt nhất để khử nhiễu muối tiêu mà vẫn giữ biên?', options: ['Median filter|||Lọc median', 'Box average filter|||Lọc box trung bình', 'Thresholding|||Ngưỡng hoá', 'Histogram equalization|||Cân bằng histogram'], correctIndex: 0, explanation: 'Median là phi tuyến, loại điểm bất thường mà không nhoè biên.' },
+  { id: 'q3', question: 'The Fourier transform represents an image in which domain?|||Biến đổi Fourier biểu diễn ảnh trong miền nào?', options: ['The frequency domain|||Miền tần số', 'The RGB colour domain|||Miền màu RGB', 'The video time domain|||Miền thời gian video', 'The polar coordinate domain|||Miền toạ độ cực'], correctIndex: 0, explanation: 'Ảnh thành tổng sóng sin; tần thấp = vùng phẳng, tần cao = biên.' },
 ]);
 
 const c4 = doc('cpv301-4-1-features', '4.1 — Feature detection & matching|||4.1 — Phát hiện & khớp đặc trưng',
@@ -337,9 +337,9 @@ matches = bf.knnMatch(des1, des2, k=2)   # rồi áp ratio test
   ]]);
 
 const c4q = quiz('cpv301-quiz-4', 'Quiz 4 — Features|||Quiz 4 — Đặc trưng', [
-  { id: 'q1', question: 'Đặc điểm chính của SIFT so với Harris là?|||The key property of SIFT versus Harris is?', options: ['Bất biến với tỉ lệ và xoay + có descriptor|||Scale/rotation invariance + a descriptor', 'Chỉ chạy trên ảnh màu|||Works only on colour images', 'Nhanh hơn nhưng kém chính xác|||Faster but less accurate', 'Chỉ dò đường thẳng|||Detects only lines'], correctIndex: 0, explanation: 'SIFT bất biến tỉ lệ/xoay và có descriptor 128 chiều để khớp.' },
-  { id: 'q2', question: 'cv2.Canny nhận hai ngưỡng để làm gì?|||cv2.Canny takes two thresholds for what?', options: ['Ngưỡng trễ (hysteresis) thấp và cao|||Low and high hysteresis thresholds', 'Chiều rộng và cao ảnh|||Image width and height', 'Số góc cần tìm|||Number of corners', 'Màu nền và màu biên|||Background and edge colours'], correctIndex: 0, explanation: 'Canny dùng ngưỡng thấp/cao để nối biên theo hysteresis.' },
-  { id: 'q3', question: 'Biến đổi Hough dùng để phát hiện?|||The Hough transform detects?', options: ['Đường thẳng (và đường tròn)|||Lines (and circles)', 'Khuôn mặt|||Faces', 'Chuyển động video|||Video motion', 'Màu chủ đạo|||Dominant colour'], correctIndex: 0, explanation: 'Hough bỏ phiếu trong (rho, theta) để tìm đường thẳng.' },
+  { id: 'q1', question: 'The key property of SIFT versus Harris is?|||Đặc điểm chính của SIFT so với Harris là?', options: ['Scale/rotation invariance + a descriptor|||Bất biến với tỉ lệ và xoay + có descriptor', 'Works only on colour images|||Chỉ chạy trên ảnh màu', 'Faster but less accurate|||Nhanh hơn nhưng kém chính xác', 'Detects only lines|||Chỉ dò đường thẳng'], correctIndex: 0, explanation: 'SIFT bất biến tỉ lệ/xoay và có descriptor 128 chiều để khớp.' },
+  { id: 'q2', question: 'cv2.Canny takes two thresholds for what?|||cv2.Canny nhận hai ngưỡng để làm gì?', options: ['Low and high hysteresis thresholds|||Ngưỡng trễ (hysteresis) thấp và cao', 'Image width and height|||Chiều rộng và cao ảnh', 'Number of corners|||Số góc cần tìm', 'Background and edge colours|||Màu nền và màu biên'], correctIndex: 0, explanation: 'Canny dùng ngưỡng thấp/cao để nối biên theo hysteresis.' },
+  { id: 'q3', question: 'The Hough transform detects?|||Biến đổi Hough dùng để phát hiện?', options: ['Lines (and circles)|||Đường thẳng (và đường tròn)', 'Faces|||Khuôn mặt', 'Video motion|||Chuyển động video', 'Dominant colour|||Màu chủ đạo'], correctIndex: 0, explanation: 'Hough bỏ phiếu trong (rho, theta) để tìm đường thẳng.' },
 ]);
 
 const c5 = doc('cpv301-5-1-segmentation', '5.1 — Segmentation|||5.1 — Phân đoạn ảnh',
@@ -380,9 +380,9 @@ markers = cv2.watershed(img, markers)
   ]]);
 
 const c5q = quiz('cpv301-quiz-5', 'Quiz 5 — Segmentation|||Quiz 5 — Phân đoạn', [
-  { id: 'q1', question: 'Mục tiêu của phân đoạn ảnh là?|||The goal of image segmentation is?', options: ['Chia ảnh thành các vùng đồng nhất|||Partition the image into coherent regions', 'Tăng tương phản|||Increase contrast', 'Nén ảnh|||Compress the image', 'Xoay ảnh cho thẳng|||Rotate the image straight'], correctIndex: 0, explanation: 'Phân đoạn nhóm điểm ảnh thành vùng/đối tượng.' },
-  { id: 'q2', question: 'Active contour (snake) tiến hoá bằng cách?|||An active contour (snake) evolves by?', options: ['Cực tiểu năng lượng (nội + ảnh)|||Minimizing an energy (internal + image)', 'Bỏ phiếu Hough|||Hough voting', 'Nhân trong miền Fourier|||Multiplying in Fourier domain', 'Khớp descriptor SIFT|||Matching SIFT descriptors'], correctIndex: 0, explanation: 'Snake cực tiểu năng lượng để bám biên vật thể.' },
-  { id: 'q3', question: 'Ưu điểm của mean shift so với k-means là?|||An advantage of mean shift over k-means is?', options: ['Không cần đặt trước số cụm|||No need to preset the number of clusters', 'Luôn nhanh hơn|||Always faster', 'Chỉ dùng cho ảnh xám|||Only for grayscale', 'Cần nhãn huấn luyện|||Needs training labels'], correctIndex: 0, explanation: 'Mean shift tìm mode mật độ, số cụm tự phát sinh.' },
+  { id: 'q1', question: 'The goal of image segmentation is?|||Mục tiêu của phân đoạn ảnh là?', options: ['Partition the image into coherent regions|||Chia ảnh thành các vùng đồng nhất', 'Increase contrast|||Tăng tương phản', 'Compress the image|||Nén ảnh', 'Rotate the image straight|||Xoay ảnh cho thẳng'], correctIndex: 0, explanation: 'Phân đoạn nhóm điểm ảnh thành vùng/đối tượng.' },
+  { id: 'q2', question: 'An active contour (snake) evolves by?|||Active contour (snake) tiến hoá bằng cách?', options: ['Minimizing an energy (internal + image)|||Cực tiểu năng lượng (nội + ảnh)', 'Hough voting|||Bỏ phiếu Hough', 'Multiplying in Fourier domain|||Nhân trong miền Fourier', 'Matching SIFT descriptors|||Khớp descriptor SIFT'], correctIndex: 0, explanation: 'Snake cực tiểu năng lượng để bám biên vật thể.' },
+  { id: 'q3', question: 'An advantage of mean shift over k-means is?|||Ưu điểm của mean shift so với k-means là?', options: ['No need to preset the number of clusters|||Không cần đặt trước số cụm', 'Always faster|||Luôn nhanh hơn', 'Only for grayscale|||Chỉ dùng cho ảnh xám', 'Needs training labels|||Cần nhãn huấn luyện'], correctIndex: 0, explanation: 'Mean shift tìm mode mật độ, số cụm tự phát sinh.' },
 ]);
 
 const c6 = doc('cpv301-6-1-alignment', '6.1 — Feature-based alignment|||6.1 — Căn chỉnh theo đặc trưng',
@@ -417,9 +417,9 @@ aligned = cv2.warpPerspective(img1, H, (w, h))
   ]]);
 
 const c6q = quiz('cpv301-quiz-6', 'Quiz 6 — Alignment|||Quiz 6 — Căn chỉnh', [
-  { id: 'q1', question: 'RANSAC dùng để làm gì?|||What is RANSAC used for?', options: ['Ước lượng mô hình bền vững, loại outlier|||Robustly estimate a model, rejecting outliers', 'Làm mờ ảnh|||Blur the image', 'Tăng độ phân giải|||Increase resolution', 'Nén dữ liệu|||Compress data'], correctIndex: 0, explanation: 'RANSAC chọn mô hình nhiều inlier nhất, bỏ qua khớp sai.' },
-  { id: 'q2', question: 'Cần tối thiểu bao nhiêu cặp điểm khớp để ước lượng một homography?|||Minimum matched point pairs to estimate a homography?', options: ['4 cặp|||4 pairs', '1 cặp|||1 pair', '10 cặp|||10 pairs', '100 cặp|||100 pairs'], correctIndex: 0, explanation: 'Homography có 8 bậc tự do → cần 4 cặp điểm.' },
-  { id: 'q3', question: 'Hàm OpenCV nào ước lượng homography có kèm RANSAC?|||Which OpenCV function estimates a homography with RANSAC?', options: ['cv2.findHomography|||cv2.findHomography', 'cv2.GaussianBlur|||cv2.GaussianBlur', 'cv2.equalizeHist|||cv2.equalizeHist', 'cv2.imread|||cv2.imread'], correctIndex: 0, explanation: 'cv2.findHomography(src, dst, cv2.RANSAC, thr).' },
+  { id: 'q1', question: 'What is RANSAC used for?|||RANSAC dùng để làm gì?', options: ['Robustly estimate a model, rejecting outliers|||Ước lượng mô hình bền vững, loại outlier', 'Blur the image|||Làm mờ ảnh', 'Increase resolution|||Tăng độ phân giải', 'Compress data|||Nén dữ liệu'], correctIndex: 0, explanation: 'RANSAC chọn mô hình nhiều inlier nhất, bỏ qua khớp sai.' },
+  { id: 'q2', question: 'Minimum matched point pairs to estimate a homography?|||Cần tối thiểu bao nhiêu cặp điểm khớp để ước lượng một homography?', options: ['4 pairs|||4 cặp', '1 pair|||1 cặp', '10 pairs|||10 cặp', '100 pairs|||100 cặp'], correctIndex: 0, explanation: 'Homography có 8 bậc tự do → cần 4 cặp điểm.' },
+  { id: 'q3', question: 'Which OpenCV function estimates a homography with RANSAC?|||Hàm OpenCV nào ước lượng homography có kèm RANSAC?', options: ['cv2.findHomography|||cv2.findHomography', 'cv2.GaussianBlur|||cv2.GaussianBlur', 'cv2.equalizeHist|||cv2.equalizeHist', 'cv2.imread|||cv2.imread'], correctIndex: 0, explanation: 'cv2.findHomography(src, dst, cv2.RANSAC, thr).' },
 ]);
 
 const c7 = doc('cpv301-7-1-stitching', '7.1 — Image stitching (panorama)|||7.1 — Ghép ảnh (panorama)',
@@ -460,9 +460,9 @@ if status == cv2.Stitcher_OK:
   ]]);
 
 const c7q = quiz('cpv301-quiz-7', 'Quiz 7 — Stitching|||Quiz 7 — Ghép ảnh', [
-  { id: 'q1', question: 'Ghép ảnh panorama chủ yếu dùng phép biến đổi nào giữa các ảnh?|||Panorama stitching mainly uses which transform between images?', options: ['Homography|||Homography', 'Cân bằng histogram|||Histogram equalization', 'Biến đổi Fourier|||Fourier transform', 'Ngưỡng Otsu|||Otsu threshold'], correctIndex: 0, explanation: 'Camera xoay → các ảnh liên hệ qua homography.' },
-  { id: 'q2', question: 'Bundle adjustment giải quyết vấn đề gì khi ghép nhiều ảnh?|||What problem does bundle adjustment solve when stitching many images?', options: ['Trôi/tích luỹ sai số căn chỉnh|||Accumulated alignment drift', 'Nhiễu muối tiêu|||Salt-and-pepper noise', 'Thiếu ánh sáng|||Low lighting', 'Ảnh quá nhỏ|||Images too small'], correctIndex: 0, explanation: 'Tối ưu toàn cục để mọi vùng chồng khớp, giảm drift.' },
-  { id: 'q3', question: 'Blending (pha trộn) trong ghép ảnh để?|||Blending in stitching is used to?', options: ['Giấu đường nối và chênh phơi sáng|||Hide seams and exposure differences', 'Tìm góc Harris|||Find Harris corners', 'Dò đường thẳng Hough|||Detect Hough lines', 'Hiệu chỉnh camera|||Calibrate the camera'], correctIndex: 0, explanation: 'Feathering / multi-band làm mượt vùng chồng.' },
+  { id: 'q1', question: 'Panorama stitching mainly uses which transform between images?|||Ghép ảnh panorama chủ yếu dùng phép biến đổi nào giữa các ảnh?', options: ['Homography|||Homography', 'Histogram equalization|||Cân bằng histogram', 'Fourier transform|||Biến đổi Fourier', 'Otsu threshold|||Ngưỡng Otsu'], correctIndex: 0, explanation: 'Camera xoay → các ảnh liên hệ qua homography.' },
+  { id: 'q2', question: 'What problem does bundle adjustment solve when stitching many images?|||Bundle adjustment giải quyết vấn đề gì khi ghép nhiều ảnh?', options: ['Accumulated alignment drift|||Trôi/tích luỹ sai số căn chỉnh', 'Salt-and-pepper noise|||Nhiễu muối tiêu', 'Low lighting|||Thiếu ánh sáng', 'Images too small|||Ảnh quá nhỏ'], correctIndex: 0, explanation: 'Tối ưu toàn cục để mọi vùng chồng khớp, giảm drift.' },
+  { id: 'q3', question: 'Blending in stitching is used to?|||Blending (pha trộn) trong ghép ảnh để?', options: ['Hide seams and exposure differences|||Giấu đường nối và chênh phơi sáng', 'Find Harris corners|||Tìm góc Harris', 'Detect Hough lines|||Dò đường thẳng Hough', 'Calibrate the camera|||Hiệu chỉnh camera'], correctIndex: 0, explanation: 'Feathering / multi-band làm mượt vùng chồng.' },
 ]);
 
 const c8 = doc('cpv301-8-1-detection', '8.1 — Object detection|||8.1 — Phát hiện đối tượng',
@@ -501,9 +501,9 @@ boxes, weights = hog.detectMultiScale(img, winStride=(8, 8))
   ]]);
 
 const c8q = quiz('cpv301-quiz-8', 'Quiz 8 — Detection|||Quiz 8 — Phát hiện', [
-  { id: 'q1', question: 'Đầu ra của bài toán phát hiện đối tượng gồm?|||The output of object detection is?', options: ['Nhãn lớp + hộp bao vị trí|||Class label + bounding box', 'Chỉ một nhãn cho cả ảnh|||A single label for the whole image', 'Ảnh đã làm mờ|||A blurred image', 'Danh sách góc Harris|||A list of Harris corners'], correctIndex: 0, explanation: 'Phát hiện = phân loại + định vị (bounding box).' },
-  { id: 'q2', question: 'NMS (non-maximum suppression) dùng để?|||NMS (non-maximum suppression) is used to?', options: ['Gộp các hộp chồng nhau của cùng vật thể|||Merge overlapping boxes of the same object', 'Tăng độ phân giải|||Increase resolution', 'Hiệu chỉnh camera|||Calibrate the camera', 'Khử nhiễu Gaussian|||Gaussian denoising'], correctIndex: 0, explanation: 'NMS giữ hộp điểm cao nhất, bỏ hộp trùng lặp.' },
-  { id: 'q3', question: 'Đặc điểm của YOLO so với sliding window cổ điển?|||YOLO compared to classic sliding window?', options: ['Một mạng dự đoán mọi hộp trong một lượt, thời gian thực|||One network predicts all boxes in one pass, real-time', 'Không cần dữ liệu huấn luyện|||Needs no training data', 'Chỉ chạy trên ảnh xám|||Only on grayscale', 'Không dùng CNN|||Does not use CNNs'], correctIndex: 0, explanation: 'YOLO là one-stage: một lượt suy luận, nhanh.' },
+  { id: 'q1', question: 'The output of object detection is?|||Đầu ra của bài toán phát hiện đối tượng gồm?', options: ['Class label + bounding box|||Nhãn lớp + hộp bao vị trí', 'A single label for the whole image|||Chỉ một nhãn cho cả ảnh', 'A blurred image|||Ảnh đã làm mờ', 'A list of Harris corners|||Danh sách góc Harris'], correctIndex: 0, explanation: 'Phát hiện = phân loại + định vị (bounding box).' },
+  { id: 'q2', question: 'NMS (non-maximum suppression) is used to?|||NMS (non-maximum suppression) dùng để?', options: ['Merge overlapping boxes of the same object|||Gộp các hộp chồng nhau của cùng vật thể', 'Increase resolution|||Tăng độ phân giải', 'Calibrate the camera|||Hiệu chỉnh camera', 'Gaussian denoising|||Khử nhiễu Gaussian'], correctIndex: 0, explanation: 'NMS giữ hộp điểm cao nhất, bỏ hộp trùng lặp.' },
+  { id: 'q3', question: 'YOLO compared to classic sliding window?|||Đặc điểm của YOLO so với sliding window cổ điển?', options: ['One network predicts all boxes in one pass, real-time|||Một mạng dự đoán mọi hộp trong một lượt, thời gian thực', 'Needs no training data|||Không cần dữ liệu huấn luyện', 'Only on grayscale|||Chỉ chạy trên ảnh xám', 'Does not use CNNs|||Không dùng CNN'], correctIndex: 0, explanation: 'YOLO là one-stage: một lượt suy luận, nhanh.' },
 ]);
 
 const c9 = doc('cpv301-9-1-recognition', '9.1 — Recognition & tracking|||9.1 — Nhận dạng & bám vết',
@@ -548,9 +548,9 @@ faces = cascade.detectMultiScale(gray, 1.1, 4)   # trả về hộp x, y, w, h
   ]]);
 
 const c9q = quiz('cpv301-quiz-9', 'Quiz 9 — Recognition|||Quiz 9 — Nhận dạng', [
-  { id: 'q1', question: 'Nhận dạng khuôn mặt hiện đại so khớp bằng?|||Modern face recognition matches faces using?', options: ['Vector embedding + khoảng cách|||Embedding vectors + distance', 'So từng điểm ảnh thô|||Raw pixel-by-pixel comparison', 'Biến đổi Fourier|||Fourier transform', 'Ngưỡng Otsu|||Otsu threshold'], correctIndex: 0, explanation: 'Ánh xạ mặt sang embedding, khoảng cách nhỏ = cùng người.' },
-  { id: 'q2', question: 'Optical flow (Lucas-Kanade) ước lượng?|||Optical flow (Lucas-Kanade) estimates?', options: ['Chuyển động điểm giữa hai khung|||Point motion between two frames', 'Màu chủ đạo|||The dominant colour', 'Ma trận nội camera|||The camera intrinsics', 'Số cụm phân đoạn|||The number of segments'], correctIndex: 0, explanation: 'Optical flow đo chuyển động; LK bám điểm đặc trưng thưa.' },
-  { id: 'q3', question: 'Vì sao dùng lọc Kalman khi bám vết?|||Why use a Kalman filter for tracking?', options: ['Dự đoán vị trí + làm mượt, trụ khi bị che ngắn|||Predict position + smooth, survive brief occlusion', 'Tăng độ phân giải ảnh|||Increase image resolution', 'Ghép ảnh panorama|||Stitch panoramas', 'Hiệu chỉnh méo ống kính|||Correct lens distortion'], correctIndex: 0, explanation: 'Kalman dự đoán rồi hiệu chỉnh — mượt nhiễu, chịu che khuất ngắn.' },
+  { id: 'q1', question: 'Modern face recognition matches faces using?|||Nhận dạng khuôn mặt hiện đại so khớp bằng?', options: ['Embedding vectors + distance|||Vector embedding + khoảng cách', 'Raw pixel-by-pixel comparison|||So từng điểm ảnh thô', 'Fourier transform|||Biến đổi Fourier', 'Otsu threshold|||Ngưỡng Otsu'], correctIndex: 0, explanation: 'Ánh xạ mặt sang embedding, khoảng cách nhỏ = cùng người.' },
+  { id: 'q2', question: 'Optical flow (Lucas-Kanade) estimates?|||Optical flow (Lucas-Kanade) ước lượng?', options: ['Point motion between two frames|||Chuyển động điểm giữa hai khung', 'The dominant colour|||Màu chủ đạo', 'The camera intrinsics|||Ma trận nội camera', 'The number of segments|||Số cụm phân đoạn'], correctIndex: 0, explanation: 'Optical flow đo chuyển động; LK bám điểm đặc trưng thưa.' },
+  { id: 'q3', question: 'Why use a Kalman filter for tracking?|||Vì sao dùng lọc Kalman khi bám vết?', options: ['Predict position + smooth, survive brief occlusion|||Dự đoán vị trí + làm mượt, trụ khi bị che ngắn', 'Increase image resolution|||Tăng độ phân giải ảnh', 'Stitch panoramas|||Ghép ảnh panorama', 'Correct lens distortion|||Hiệu chỉnh méo ống kính'], correctIndex: 0, explanation: 'Kalman dự đoán rồi hiệu chỉnh — mượt nhiễu, chịu che khuất ngắn.' },
 ]);
 
 export default {
@@ -571,16 +571,16 @@ export default {
     requirements: 'Tiên quyết PFP191 (lập trình Python) và CSD203 (cấu trúc dữ liệu &amp; giải thuật). Cài Python + OpenCV (pip install opencv-python), NumPy, Matplotlib; IDE khuyến nghị PyCharm.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Szeliski (miễn phí), Forsyth & Ponce, OpenCV docs, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'CV là gì, ứng dụng, 9 CLO, cơ cấu điểm, tiên quyết.', lessons: [intro] },
-    { title: 'Chương 1 — Giới thiệu|||Chapter 1 — Introduction', description: 'CV là gì, lĩnh vực liên quan, pipeline.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Tạo ảnh & camera|||Chapter 2 — Image formation', description: 'Hình học, quang học, mô hình & hiệu chỉnh camera.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Xử lý ảnh|||Chapter 3 — Image processing', description: 'Point operator, lọc, Fourier, biến đổi hình học.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Đặc trưng|||Chapter 4 — Features', description: 'Harris, SIFT, Canny, Hough.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Phân đoạn|||Chapter 5 — Segmentation', description: 'Snakes, split & merge, mean shift, watershed.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Căn chỉnh|||Chapter 6 — Alignment', description: '2D/3D alignment, RANSAC, homography.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Ghép ảnh|||Chapter 7 — Stitching', description: 'Motion models, global alignment, panorama.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Phát hiện đối tượng|||Chapter 8 — Detection', description: 'Sliding window, HOG+SVM, CNN/YOLO.', lessons: [c8, c8q] },
-    { title: 'Chương 9 — Nhận dạng & bám vết|||Chapter 9 — Recognition', description: 'Face recognition, optical flow, Kalman.', lessons: [c9, c9q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Szeliski (miễn phí), Forsyth & Ponce, OpenCV docs, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'CV là gì, ứng dụng, 9 CLO, cơ cấu điểm, tiên quyết.', lessons: [intro] },
+    { title: 'Chapter 1 — Introduction|||Chương 1 — Giới thiệu', description: 'CV là gì, lĩnh vực liên quan, pipeline.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Image formation|||Chương 2 — Tạo ảnh & camera', description: 'Hình học, quang học, mô hình & hiệu chỉnh camera.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Image processing|||Chương 3 — Xử lý ảnh', description: 'Point operator, lọc, Fourier, biến đổi hình học.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Features|||Chương 4 — Đặc trưng', description: 'Harris, SIFT, Canny, Hough.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Segmentation|||Chương 5 — Phân đoạn', description: 'Snakes, split & merge, mean shift, watershed.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Alignment|||Chương 6 — Căn chỉnh', description: '2D/3D alignment, RANSAC, homography.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Stitching|||Chương 7 — Ghép ảnh', description: 'Motion models, global alignment, panorama.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Detection|||Chương 8 — Phát hiện đối tượng', description: 'Sliding window, HOG+SVM, CNN/YOLO.', lessons: [c8, c8q] },
+    { title: 'Chapter 9 — Recognition|||Chương 9 — Nhận dạng & bám vết', description: 'Face recognition, optical flow, Kalman.', lessons: [c9, c9q] },
   ],
 };

@@ -126,9 +126,9 @@ const c1 = doc('hod402-1-1-ethics-legal', '1.1 — Ethical hacking & the law|||1
   ]]);
 
 const c1q = quiz('hod402-quiz-1', 'Quiz 1 — Ethics & law|||Quiz 1 — Đạo đức & pháp lý', [
-  { id: 'q1', question: 'Ranh giới duy nhất tách pentest khỏi tội phạm là gì?|||What is the single line separating a pentest from a crime?', options: ['Công cụ dùng|||The tools used', 'Uỷ quyền (authorization)|||Authorization', 'Độ khó mục tiêu|||Target difficulty', 'Thời gian kiểm thử|||Testing time'], correctIndex: 1, explanation: 'Cùng kỹ thuật, nhưng phải có phép — uỷ quyền là điều kiện tiên quyết.' },
-  { id: 'q2', question: 'Văn bản xác định scope, giờ kiểm thử và thứ cấm chạm gọi là?|||The document defining scope, hours and off-limits targets is?', options: ['Rules of engagement (RoE)', 'CVE', 'Payload', 'Firewall'], correctIndex: 0, explanation: 'RoE quy định phạm vi và giới hạn của cuộc kiểm thử.' },
-  { id: 'q3', question: 'Hacker mũ trắng khác mũ đen ở điểm cốt lõi nào?|||What core point distinguishes a white hat from a black hat?', options: ['Kỹ năng cao hơn|||Higher skill', 'Có phép & báo cáo để vá|||Permission & reports to fix', 'Dùng nhiều công cụ hơn|||Uses more tools', 'Làm việc ban đêm|||Works at night'], correctIndex: 1, explanation: 'Mũ trắng kiểm thử hợp pháp, có phép và báo cáo để khắc phục.' },
+  { id: 'q1', question: 'What is the single line separating a pentest from a crime?|||Ranh giới duy nhất tách pentest khỏi tội phạm là gì?', options: ['The tools used|||Công cụ dùng', 'Authorization|||Uỷ quyền (authorization)', 'Target difficulty|||Độ khó mục tiêu', 'Testing time|||Thời gian kiểm thử'], correctIndex: 1, explanation: 'Cùng kỹ thuật, nhưng phải có phép — uỷ quyền là điều kiện tiên quyết.' },
+  { id: 'q2', question: 'The document defining scope, hours and off-limits targets is?|||Văn bản xác định scope, giờ kiểm thử và thứ cấm chạm gọi là?', options: ['Rules of engagement (RoE)', 'CVE', 'Payload', 'Firewall'], correctIndex: 0, explanation: 'RoE quy định phạm vi và giới hạn của cuộc kiểm thử.' },
+  { id: 'q3', question: 'What core point distinguishes a white hat from a black hat?|||Hacker mũ trắng khác mũ đen ở điểm cốt lõi nào?', options: ['Higher skill|||Kỹ năng cao hơn', 'Permission & reports to fix|||Có phép & báo cáo để vá', 'Uses more tools|||Dùng nhiều công cụ hơn', 'Works at night|||Làm việc ban đêm'], correctIndex: 1, explanation: 'Mũ trắng kiểm thử hợp pháp, có phép và báo cáo để khắc phục.' },
 ]);
 
 const c2 = doc('hod402-2-1-methodology', '2.1 — The pentest methodology|||2.1 — Phương pháp luận pentest',
@@ -165,9 +165,9 @@ const c2 = doc('hod402-2-1-methodology', '2.1 — The pentest methodology|||2.1 
   ]]);
 
 const c2q = quiz('hod402-quiz-2', 'Quiz 2 — Methodology|||Quiz 2 — Phương pháp luận', [
-  { id: 'q1', question: 'Thứ tự đúng các pha pentest là?|||The correct order of pentest phases is?', options: ['Báo cáo → quét → thu thập|||Reporting → scanning → recon', 'Thu thập → quét → giành quyền → hậu khai thác → báo cáo|||Recon → scanning → access → post → reporting', 'Khai thác → thu thập → quét|||Exploit → recon → scanning', 'Quét → báo cáo → thu thập|||Scanning → reporting → recon'], correctIndex: 1, explanation: 'PTES/CEH: thu thập → quét → giành quyền → hậu khai thác → báo cáo.' },
-  { id: 'q2', question: 'Bước LUÔN đến trước pha thu thập thông tin là?|||What ALWAYS comes before reconnaissance?', options: ['Pre-engagement: scope & uỷ quyền|||Pre-engagement: scope & authorization', 'Khai thác|||Exploitation', 'Viết báo cáo|||Writing the report', 'Cài Metasploit|||Installing Metasploit'], correctIndex: 0, explanation: 'Không có scope và uỷ quyền thì không bắt đầu bất kỳ pha kỹ thuật nào.' },
-  { id: 'q3', question: 'Vì sao quy trình lặp lại được quan trọng?|||Why does a repeatable process matter?', options: ['Chạy nhanh hơn|||Runs faster', 'Tái lập, soi lại & phòng thủ được|||Reproducible, reviewable & defensible', 'Ít công cụ hơn|||Fewer tools', 'Không cần báo cáo|||No report needed'], correctIndex: 1, explanation: 'Phương pháp luận tái lập được là sản phẩm thật của pentest.' },
+  { id: 'q1', question: 'The correct order of pentest phases is?|||Thứ tự đúng các pha pentest là?', options: ['Reporting → scanning → recon|||Báo cáo → quét → thu thập', 'Recon → scanning → access → post → reporting|||Thu thập → quét → giành quyền → hậu khai thác → báo cáo', 'Exploit → recon → scanning|||Khai thác → thu thập → quét', 'Scanning → reporting → recon|||Quét → báo cáo → thu thập'], correctIndex: 1, explanation: 'PTES/CEH: thu thập → quét → giành quyền → hậu khai thác → báo cáo.' },
+  { id: 'q2', question: 'What ALWAYS comes before reconnaissance?|||Bước LUÔN đến trước pha thu thập thông tin là?', options: ['Pre-engagement: scope & authorization|||Pre-engagement: scope & uỷ quyền', 'Exploitation|||Khai thác', 'Writing the report|||Viết báo cáo', 'Installing Metasploit|||Cài Metasploit'], correctIndex: 0, explanation: 'Không có scope và uỷ quyền thì không bắt đầu bất kỳ pha kỹ thuật nào.' },
+  { id: 'q3', question: 'Why does a repeatable process matter?|||Vì sao quy trình lặp lại được quan trọng?', options: ['Runs faster|||Chạy nhanh hơn', 'Reproducible, reviewable & defensible|||Tái lập, soi lại & phòng thủ được', 'Fewer tools|||Ít công cụ hơn', 'No report needed|||Không cần báo cáo'], correctIndex: 1, explanation: 'Phương pháp luận tái lập được là sản phẩm thật của pentest.' },
 ]);
 
 const c3 = doc('hod402-3-1-recon', '3.1 — Information gathering (reconnaissance)|||3.1 — Thu thập thông tin (reconnaissance)',
@@ -208,9 +208,9 @@ const c3 = doc('hod402-3-1-recon', '3.1 — Information gathering (reconnaissanc
   ]]);
 
 const c3q = quiz('hod402-quiz-3', 'Quiz 3 — Reconnaissance|||Quiz 3 — Thu thập thông tin', [
-  { id: 'q1', question: 'Thu thập thông tin công khai KHÔNG chạm mục tiêu gọi là?|||Gathering public info WITHOUT touching the target is?', options: ['Active recon', 'Passive recon (OSINT)', 'Khai thác|||Exploitation', 'Báo cáo|||Reporting'], correctIndex: 1, explanation: 'Passive/OSINT dùng nguồn công khai, không tương tác trực tiếp.' },
-  { id: 'q2', question: 'Vì sao active recon dễ bị phát hiện hơn passive?|||Why is active recon more detectable than passive?', options: ['Nó tương tác trực tiếp, bị ghi log|||It interacts directly and gets logged', 'Nó chậm hơn|||It is slower', 'Nó không dùng công cụ|||It uses no tools', 'Nó hợp pháp hơn|||It is more legal'], correctIndex: 0, explanation: 'Tương tác trực tiếp (ping, banner) để lại dấu vết trong log.' },
-  { id: 'q3', question: 'Biện pháp phòng thủ chống thu thập thông tin là?|||A defense against information gathering is?', options: ['Mở hết mọi cổng|||Open every port', 'Giảm lộ thông tin công khai & chống phishing|||Minimize public exposure & counter phishing', 'Tắt log|||Disable logging', 'Công khai email nội bộ|||Publish internal emails'], correctIndex: 1, explanation: 'Giảm bề mặt lộ thông tin và huấn luyện chống social engineering.' },
+  { id: 'q1', question: 'Gathering public info WITHOUT touching the target is?|||Thu thập thông tin công khai KHÔNG chạm mục tiêu gọi là?', options: ['Active recon', 'Passive recon (OSINT)', 'Exploitation|||Khai thác', 'Reporting|||Báo cáo'], correctIndex: 1, explanation: 'Passive/OSINT dùng nguồn công khai, không tương tác trực tiếp.' },
+  { id: 'q2', question: 'Why is active recon more detectable than passive?|||Vì sao active recon dễ bị phát hiện hơn passive?', options: ['It interacts directly and gets logged|||Nó tương tác trực tiếp, bị ghi log', 'It is slower|||Nó chậm hơn', 'It uses no tools|||Nó không dùng công cụ', 'It is more legal|||Nó hợp pháp hơn'], correctIndex: 0, explanation: 'Tương tác trực tiếp (ping, banner) để lại dấu vết trong log.' },
+  { id: 'q3', question: 'A defense against information gathering is?|||Biện pháp phòng thủ chống thu thập thông tin là?', options: ['Open every port|||Mở hết mọi cổng', 'Minimize public exposure & counter phishing|||Giảm lộ thông tin công khai & chống phishing', 'Disable logging|||Tắt log', 'Publish internal emails|||Công khai email nội bộ'], correctIndex: 1, explanation: 'Giảm bề mặt lộ thông tin và huấn luyện chống social engineering.' },
 ]);
 
 const c4 = doc('hod402-4-1-scanning-enum', '4.1 — Scanning & enumeration|||4.1 — Quét & liệt kê',
@@ -245,9 +245,9 @@ const c4 = doc('hod402-4-1-scanning-enum', '4.1 — Scanning & enumeration|||4.1
   ]]);
 
 const c4q = quiz('hod402-quiz-4', 'Quiz 4 — Scanning & enumeration|||Quiz 4 — Quét & liệt kê', [
-  { id: 'q1', question: 'Công cụ tiêu chuẩn để khám phá host/cổng/dịch vụ là?|||The standard tool for host/port/service discovery is?', options: ['Nmap', 'Excel', 'WHOIS', 'Wireshark'], correctIndex: 0, explanation: 'Nmap là công cụ quét mạng tiêu chuẩn.' },
-  { id: 'q2', question: 'Liệt kê (enumeration) khác quét ở chỗ?|||Enumeration differs from scanning in that it?', options: ['Rút chi tiết như tên người dùng, share|||Extracts details like usernames, shares', 'Chỉ ping host|||Only pings hosts', 'Xoá log|||Deletes logs', 'Viết báo cáo|||Writes reports'], correctIndex: 0, explanation: 'Enumeration đi sâu hơn để rút chi tiết từ dịch vụ mở.' },
-  { id: 'q3', question: 'Biện pháp phòng thủ chống quét là?|||A defense against scanning is?', options: ['Mở mọi cổng|||Open all ports', 'Đóng cổng thừa, firewall & IDS/IPS|||Close unused ports, firewall & IDS/IPS', 'Bỏ vá lỗi|||Stop patching', 'Công khai banner phiên bản|||Publish version banners'], correctIndex: 1, explanation: 'Giảm cổng mở, lọc firewall và phát hiện mẫu quét bằng IDS/IPS.' },
+  { id: 'q1', question: 'The standard tool for host/port/service discovery is?|||Công cụ tiêu chuẩn để khám phá host/cổng/dịch vụ là?', options: ['Nmap', 'Excel', 'WHOIS', 'Wireshark'], correctIndex: 0, explanation: 'Nmap là công cụ quét mạng tiêu chuẩn.' },
+  { id: 'q2', question: 'Enumeration differs from scanning in that it?|||Liệt kê (enumeration) khác quét ở chỗ?', options: ['Extracts details like usernames, shares|||Rút chi tiết như tên người dùng, share', 'Only pings hosts|||Chỉ ping host', 'Deletes logs|||Xoá log', 'Writes reports|||Viết báo cáo'], correctIndex: 0, explanation: 'Enumeration đi sâu hơn để rút chi tiết từ dịch vụ mở.' },
+  { id: 'q3', question: 'A defense against scanning is?|||Biện pháp phòng thủ chống quét là?', options: ['Open all ports|||Mở mọi cổng', 'Close unused ports, firewall & IDS/IPS|||Đóng cổng thừa, firewall & IDS/IPS', 'Stop patching|||Bỏ vá lỗi', 'Publish version banners|||Công khai banner phiên bản'], correctIndex: 1, explanation: 'Giảm cổng mở, lọc firewall và phát hiện mẫu quét bằng IDS/IPS.' },
 ]);
 
 const c5 = doc('hod402-5-1-vuln-analysis', '5.1 — Vulnerability analysis|||5.1 — Phân tích lỗ hổng',
@@ -282,9 +282,9 @@ const c5 = doc('hod402-5-1-vuln-analysis', '5.1 — Vulnerability analysis|||5.1
   ]]);
 
 const c5q = quiz('hod402-quiz-5', 'Quiz 5 — Vulnerability analysis|||Quiz 5 — Phân tích lỗ hổng', [
-  { id: 'q1', question: 'CVSS dùng để làm gì?|||What is CVSS used for?', options: ['Đặt tên lỗ hổng|||Name a vulnerability', 'Chấm điểm mức nghiêm trọng 0-10|||Score severity 0-10', 'Quét cổng|||Scan ports', 'Viết payload|||Write payloads'], correctIndex: 1, explanation: 'CVSS cho điểm 0-10 để ưu tiên vá.' },
-  { id: 'q2', question: 'CVE là gì?|||What is a CVE?', options: ['Mã định danh công khai của một lỗ hổng đã biết|||A public ID of a known vulnerability', 'Một loại firewall|||A type of firewall', 'Một công cụ quét|||A scanning tool', 'Một chứng chỉ nghề|||A professional certificate'], correctIndex: 0, explanation: 'CVE là mã định danh chuẩn cho lỗ hổng đã biết cụ thể.' },
-  { id: 'q3', question: 'Vì sao phải xác thực kết quả của công cụ quét?|||Why validate scanner output?', options: ['Vì chúng luôn đúng|||Because they are always right', 'Vì có dương tính giả|||Because of false positives', 'Vì chúng bất hợp pháp|||Because they are illegal', 'Vì chúng quá chậm|||Because they are too slow'], correctIndex: 1, explanation: 'Công cụ quét sinh dương tính giả; cần xác thực trước khi báo cáo.' },
+  { id: 'q1', question: 'What is CVSS used for?|||CVSS dùng để làm gì?', options: ['Name a vulnerability|||Đặt tên lỗ hổng', 'Score severity 0-10|||Chấm điểm mức nghiêm trọng 0-10', 'Scan ports|||Quét cổng', 'Write payloads|||Viết payload'], correctIndex: 1, explanation: 'CVSS cho điểm 0-10 để ưu tiên vá.' },
+  { id: 'q2', question: 'What is a CVE?|||CVE là gì?', options: ['A public ID of a known vulnerability|||Mã định danh công khai của một lỗ hổng đã biết', 'A type of firewall|||Một loại firewall', 'A scanning tool|||Một công cụ quét', 'A professional certificate|||Một chứng chỉ nghề'], correctIndex: 0, explanation: 'CVE là mã định danh chuẩn cho lỗ hổng đã biết cụ thể.' },
+  { id: 'q3', question: 'Why validate scanner output?|||Vì sao phải xác thực kết quả của công cụ quét?', options: ['Because they are always right|||Vì chúng luôn đúng', 'Because of false positives|||Vì có dương tính giả', 'Because they are illegal|||Vì chúng bất hợp pháp', 'Because they are too slow|||Vì chúng quá chậm'], correctIndex: 1, explanation: 'Công cụ quét sinh dương tính giả; cần xác thực trước khi báo cáo.' },
 ]);
 
 const c6 = doc('hod402-6-1-exploitation-post', '6.1 — Exploitation & post-exploitation (defensive view)|||6.1 — Khai thác & hậu khai thác (góc phòng thủ)',
@@ -319,9 +319,9 @@ const c6 = doc('hod402-6-1-exploitation-post', '6.1 — Exploitation & post-expl
   ]]);
 
 const c6q = quiz('hod402-quiz-6', 'Quiz 6 — Exploitation & post|||Quiz 6 — Khai thác & hậu khai thác', [
-  { id: 'q1', question: 'Đi từ quyền thấp lên admin/root gọi là?|||Moving from low privilege to admin/root is called?', options: ['Reconnaissance', 'Leo thang đặc quyền (privilege escalation)|||Privilege escalation', 'Báo cáo|||Reporting', 'Quét cổng|||Port scanning'], correctIndex: 1, explanation: 'Privilege escalation lợi dụng cấu hình sai/lỗi chưa vá để nâng quyền.' },
-  { id: 'q2', question: 'Biện pháp phòng thủ chống leo thang & lateral movement là?|||A defense against escalation & lateral movement is?', options: ['Đặc quyền tối thiểu, phân vùng mạng, EDR/log|||Least privilege, segmentation, EDR/logging', 'Cho mọi user quyền admin|||Give every user admin', 'Tắt bản vá|||Disable patches', 'Gộp toàn mạng một vùng|||Flatten the whole network'], correctIndex: 0, explanation: 'Least privilege, phân vùng và EDR/log giới hạn và phát hiện lan rộng.' },
-  { id: 'q3', question: 'Trong lab, người kiểm thử có đạo đức nhắm tới điều gì?|||In the lab, what does an ethical tester aim for?', options: ['Gây thiệt hại tối đa|||Maximum damage', 'Đo tác động, không phá hoại|||Measure impact, not destroy', 'Xoá dữ liệu|||Delete data', 'Giữ quyền vĩnh viễn|||Keep access forever'], correctIndex: 1, explanation: 'Mục tiêu là chứng minh tác động an toàn, không gây hại.' },
+  { id: 'q1', question: 'Moving from low privilege to admin/root is called?|||Đi từ quyền thấp lên admin/root gọi là?', options: ['Reconnaissance', 'Privilege escalation|||Leo thang đặc quyền (privilege escalation)', 'Reporting|||Báo cáo', 'Port scanning|||Quét cổng'], correctIndex: 1, explanation: 'Privilege escalation lợi dụng cấu hình sai/lỗi chưa vá để nâng quyền.' },
+  { id: 'q2', question: 'A defense against escalation & lateral movement is?|||Biện pháp phòng thủ chống leo thang & lateral movement là?', options: ['Least privilege, segmentation, EDR/logging|||Đặc quyền tối thiểu, phân vùng mạng, EDR/log', 'Give every user admin|||Cho mọi user quyền admin', 'Disable patches|||Tắt bản vá', 'Flatten the whole network|||Gộp toàn mạng một vùng'], correctIndex: 0, explanation: 'Least privilege, phân vùng và EDR/log giới hạn và phát hiện lan rộng.' },
+  { id: 'q3', question: 'In the lab, what does an ethical tester aim for?|||Trong lab, người kiểm thử có đạo đức nhắm tới điều gì?', options: ['Maximum damage|||Gây thiệt hại tối đa', 'Measure impact, not destroy|||Đo tác động, không phá hoại', 'Delete data|||Xoá dữ liệu', 'Keep access forever|||Giữ quyền vĩnh viễn'], correctIndex: 1, explanation: 'Mục tiêu là chứng minh tác động an toàn, không gây hại.' },
 ]);
 
 const c7 = doc('hod402-7-1-web-network', '7.1 — Web & network attacks (OWASP mapping)|||7.1 — Tấn công web & mạng (ánh xạ OWASP)',
@@ -356,9 +356,9 @@ const c7 = doc('hod402-7-1-web-network', '7.1 — Web & network attacks (OWASP m
   ]]);
 
 const c7q = quiz('hod402-quiz-7', 'Quiz 7 — Web & network|||Quiz 7 — Web & mạng', [
-  { id: 'q1', question: 'Đầu vào không tin cậy bị xử lý như mã thuộc lớp lỗ hổng nào?|||Untrusted input treated as code is which class?', options: ['Injection', 'TLS', 'Firewall', 'CVSS'], correctIndex: 0, explanation: 'Injection (vd SQLi); chặn bằng truy vấn tham số hoá.' },
-  { id: 'q2', question: 'Biện pháp chống broken access control là?|||The fix for broken access control is?', options: ['Ép phân quyền phía máy chủ mọi request|||Enforce authorization server-side every request', 'Tin đầu vào client|||Trust client input', 'Bỏ TLS|||Drop TLS', 'Công khai mọi API|||Expose every API'], correctIndex: 0, explanation: 'Phân quyền phải được ép ở máy chủ trên từng request.' },
-  { id: 'q3', question: 'Vì sao học "lớp lỗ hổng" hơn là học payload cụ thể?|||Why learn the vulnerability class over a specific payload?', options: ['Payload luôn hợp pháp|||Payloads are always legal', 'Exploit đổi, nguyên tắc phòng thủ không đổi|||Exploits change, the defense does not', 'Lớp lỗ hổng dễ chạy hơn|||Classes are easier to run', 'Không cần OWASP|||OWASP is unneeded'], correctIndex: 1, explanation: 'Nguyên tắc phòng thủ theo lớp bền hơn từng exploit riêng lẻ.' },
+  { id: 'q1', question: 'Untrusted input treated as code is which class?|||Đầu vào không tin cậy bị xử lý như mã thuộc lớp lỗ hổng nào?', options: ['Injection', 'TLS', 'Firewall', 'CVSS'], correctIndex: 0, explanation: 'Injection (vd SQLi); chặn bằng truy vấn tham số hoá.' },
+  { id: 'q2', question: 'The fix for broken access control is?|||Biện pháp chống broken access control là?', options: ['Enforce authorization server-side every request|||Ép phân quyền phía máy chủ mọi request', 'Trust client input|||Tin đầu vào client', 'Drop TLS|||Bỏ TLS', 'Expose every API|||Công khai mọi API'], correctIndex: 0, explanation: 'Phân quyền phải được ép ở máy chủ trên từng request.' },
+  { id: 'q3', question: 'Why learn the vulnerability class over a specific payload?|||Vì sao học "lớp lỗ hổng" hơn là học payload cụ thể?', options: ['Payloads are always legal|||Payload luôn hợp pháp', 'Exploits change, the defense does not|||Exploit đổi, nguyên tắc phòng thủ không đổi', 'Classes are easier to run|||Lớp lỗ hổng dễ chạy hơn', 'OWASP is unneeded|||Không cần OWASP'], correctIndex: 1, explanation: 'Nguyên tắc phòng thủ theo lớp bền hơn từng exploit riêng lẻ.' },
 ]);
 
 const c8 = doc('hod402-8-1-reporting-defense', '8.1 — Reporting, remediation & defense|||8.1 — Báo cáo, khắc phục & phòng thủ',
@@ -395,9 +395,9 @@ const c8 = doc('hod402-8-1-reporting-defense', '8.1 — Reporting, remediation &
   ]]);
 
 const c8q = quiz('hod402-quiz-8', 'Quiz 8 — Reporting & defense|||Quiz 8 — Báo cáo & phòng thủ', [
-  { id: 'q1', question: 'Sản phẩm thật của một cuộc pentest là gì?|||What is the true deliverable of a pentest?', options: ['Quyền truy cập giữ lại|||Retained access', 'Báo cáo rõ ràng kèm khắc phục|||A clear report with remediation', 'Số cổng đã quét|||The number of ports scanned', 'Payload đã chạy|||The payloads run'], correctIndex: 1, explanation: 'Giá trị nằm ở báo cáo và biện pháp khắc phục cụ thể.' },
-  { id: 'q2', question: 'Purple team là gì?|||What is a purple team?', options: ['Chỉ đội tấn công|||The attacking team only', 'Red & blue phối hợp|||Red & blue working together', 'Một công cụ quét|||A scanning tool', 'Một chứng chỉ|||A certificate'], correctIndex: 1, explanation: 'Purple team = red (tấn công) + blue (phòng thủ) phối hợp.' },
-  { id: 'q3', question: 'Một phát hiện được coi là "đóng" khi nào?|||When is a finding considered closed?', options: ['Ngay khi ghi vào báo cáo|||As soon as it is written down', 'Khi vá xong & kiểm lại xác nhận|||When fixed & retest confirms it', 'Khi khách hàng quên nó|||When the client forgets it', 'Không bao giờ|||Never'], correctIndex: 1, explanation: 'Phát hiện chỉ đóng sau khi vá và kiểm lại xác nhận.' },
+  { id: 'q1', question: 'What is the true deliverable of a pentest?|||Sản phẩm thật của một cuộc pentest là gì?', options: ['Retained access|||Quyền truy cập giữ lại', 'A clear report with remediation|||Báo cáo rõ ràng kèm khắc phục', 'The number of ports scanned|||Số cổng đã quét', 'The payloads run|||Payload đã chạy'], correctIndex: 1, explanation: 'Giá trị nằm ở báo cáo và biện pháp khắc phục cụ thể.' },
+  { id: 'q2', question: 'What is a purple team?|||Purple team là gì?', options: ['The attacking team only|||Chỉ đội tấn công', 'Red & blue working together|||Red & blue phối hợp', 'A scanning tool|||Một công cụ quét', 'A certificate|||Một chứng chỉ'], correctIndex: 1, explanation: 'Purple team = red (tấn công) + blue (phòng thủ) phối hợp.' },
+  { id: 'q3', question: 'When is a finding considered closed?|||Một phát hiện được coi là "đóng" khi nào?', options: ['As soon as it is written down|||Ngay khi ghi vào báo cáo', 'When fixed & retest confirms it|||Khi vá xong & kiểm lại xác nhận', 'When the client forgets it|||Khi khách hàng quên nó', 'Never|||Không bao giờ'], correctIndex: 1, explanation: 'Phát hiện chỉ đóng sau khi vá và kiểm lại xác nhận.' },
 ]);
 
 export default {
@@ -418,15 +418,15 @@ export default {
     requirements: 'Kiến thức mạng máy tính (TCP/IP), Linux cơ bản &amp; an toàn thông tin nhập môn. QUAN TRỌNG: chỉ thực hành trên lab riêng hoặc hệ thống có văn bản cho phép — tấn công hệ thống không được uỷ quyền là VI PHẠM PHÁP LUẬT.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Chuẩn CEH/PTES/NIST/OWASP, sách Georgia Weidman, lab hợp pháp, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Pentest có uỷ quyền, đạo đức, pháp lý, tư duy phòng thủ.', lessons: [intro] },
-    { title: 'Chương 1 — Đạo đức & pháp lý|||Chapter 1 — Ethics & law', description: 'Mũ trắng/đen/xám, uỷ quyền, scope, RoE, luật.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Phương pháp luận|||Chapter 2 — Methodology', description: 'Các pha PTES/CEH: thu thập → quét → khai thác → báo cáo.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Thu thập thông tin|||Chapter 3 — Reconnaissance', description: 'OSINT, passive vs active, footprinting, phòng thủ.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Quét & liệt kê|||Chapter 4 — Scanning & enumeration', description: 'Nmap, enumeration, firewall/IDS, đóng cổng thừa.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Phân tích lỗ hổng|||Chapter 5 — Vulnerability analysis', description: 'CVE/CVSS, Nessus/OpenVAS, ưu tiên vá theo rủi ro.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Khai thác & hậu khai thác|||Chapter 6 — Exploitation & post', description: 'Khái niệm khai thác, leo thang đặc quyền, góc phòng thủ.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Web & mạng|||Chapter 7 — Web & network', description: 'OWASP Top 10, các lớp tấn công, biện pháp phòng chống.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Báo cáo & phòng thủ|||Chapter 8 — Reporting & defense', description: 'Báo cáo pentest, khắc phục, purple team, đạo đức, chứng chỉ.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Chuẩn CEH/PTES/NIST/OWASP, sách Georgia Weidman, lab hợp pháp, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Pentest có uỷ quyền, đạo đức, pháp lý, tư duy phòng thủ.', lessons: [intro] },
+    { title: 'Chapter 1 — Ethics & law|||Chương 1 — Đạo đức & pháp lý', description: 'Mũ trắng/đen/xám, uỷ quyền, scope, RoE, luật.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Methodology|||Chương 2 — Phương pháp luận', description: 'Các pha PTES/CEH: thu thập → quét → khai thác → báo cáo.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Reconnaissance|||Chương 3 — Thu thập thông tin', description: 'OSINT, passive vs active, footprinting, phòng thủ.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Scanning & enumeration|||Chương 4 — Quét & liệt kê', description: 'Nmap, enumeration, firewall/IDS, đóng cổng thừa.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Vulnerability analysis|||Chương 5 — Phân tích lỗ hổng', description: 'CVE/CVSS, Nessus/OpenVAS, ưu tiên vá theo rủi ro.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Exploitation & post|||Chương 6 — Khai thác & hậu khai thác', description: 'Khái niệm khai thác, leo thang đặc quyền, góc phòng thủ.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Web & network|||Chương 7 — Web & mạng', description: 'OWASP Top 10, các lớp tấn công, biện pháp phòng chống.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Reporting & defense|||Chương 8 — Báo cáo & phòng thủ', description: 'Báo cáo pentest, khắc phục, purple team, đạo đức, chứng chỉ.', lessons: [c8, c8q] },
   ],
 };

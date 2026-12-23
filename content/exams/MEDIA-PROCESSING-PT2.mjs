@@ -111,12 +111,12 @@ export default {
         mcq({
           prompt: B(
             'Five 5-second PCM files written by ffmpeg and measured on disk:' + code(
-              ' 8 kHz mono     →  80.078 B\n' +
-              '16 kHz mono     → 160.078 B\n' +
-              '24 kHz mono     → 240.078 B\n' +
-              '44,1 kHz stereo → 882.078 B\n' +
-              '48 kHz stereo   → 960.078 B',
-            ) + 'A voice-note feature currently records at 44,1 kHz stereo. A reviewer proposes 16 kHz mono. What is the argument, and what is the honest limit of it?',
+              ' 8 kHz mono     →  80,078 B\n' +
+              '16 kHz mono     → 160,078 B\n' +
+              '24 kHz mono     → 240,078 B\n' +
+              '44.1 kHz stereo → 882,078 B\n' +
+              '48 kHz stereo   → 960,078 B',
+            ) + 'A voice-note feature currently records at 44.1 kHz stereo. A reviewer proposes 16 kHz mono. What is the argument, and what is the honest limit of it?',
             'Năm file PCM 5 giây do ffmpeg ghi ra và đo trên đĩa:' + code(
               ' 8 kHz mono     →  80.078 B\n' +
               '16 kHz mono     → 160.078 B\n' +
@@ -135,7 +135,7 @@ export default {
               'Giảm một nửa tần số lấy mẫu thì giảm một nửa số byte và giảm một nửa băng thông, và người review đang đề xuất hai lần giảm nửa cùng lúc — giới hạn là tai người nhận ra lần giảm thứ hai, nên chuyển sang mono mới là nửa rủi ro của thay đổi này',
             ),
             B(
-              'A sample rate of N can represent frequencies up to N/2, and human speech has almost no energy above 8 kHz — so 16 kHz captures essentially all of a voice while 44,1 kHz stereo stores 5,5× the bytes for content that is not in the signal. The limit: this is a claim about VOICE, and the same change applied to music throws away half the audible band',
+              'A sample rate of N can represent frequencies up to N/2, and human speech has almost no energy above 8 kHz — so 16 kHz captures essentially all of a voice while 44.1 kHz stereo stores 5.5× the bytes for content that is not in the signal. The limit: this is a claim about VOICE, and the same change applied to music throws away half the audible band',
               'Một tần số lấy mẫu N biểu diễn được tần số tới N/2, và tiếng nói con người gần như không có năng lượng trên 8 kHz — nên 16 kHz thu được gần trọn một giọng nói trong khi 44,1 kHz stereo lưu gấp 5,5 lần số byte cho phần nội dung không hề có trong tín hiệu. Giới hạn: đây là khẳng định về GIỌNG NÓI, và cũng thay đổi ấy áp lên nhạc là vứt đi nửa dải nghe được',
             ),
             B(
@@ -145,7 +145,7 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Nyquist is the whole argument and the numbers line up with it exactly: every row is <code>rate × 2 × channels × 5</code> plus a fixed 78-byte header, so the ratio is a property of the three knobs and nothing else. The repo pins 16 kHz for its robot voice for a second reason worth knowing — the speech model on the way in and the speaker on the way out both want that rate, so nothing has to be resampled — and the corresponding trap is the reverse direction: upsampling a 16 kHz recording to 44,1 kHz invents nothing while multiplying the bytes by 2,75, exactly like upscaling an image.',
+            'Nyquist is the whole argument and the numbers line up with it exactly: every row is <code>rate × 2 × channels × 5</code> plus a fixed 78-byte header, so the ratio is a property of the three knobs and nothing else. The repo pins 16 kHz for its robot voice for a second reason worth knowing — the speech model on the way in and the speaker on the way out both want that rate, so nothing has to be resampled — and the corresponding trap is the reverse direction: upsampling a 16 kHz recording to 44.1 kHz invents nothing while multiplying the bytes by 2.75, exactly like upscaling an image.',
             'Nyquist là toàn bộ lập luận và các con số khớp với nó chính xác: dòng nào cũng bằng <code>tần số × 2 × số kênh × 5</code> cộng một header cố định 78 byte, nên tỉ lệ là thuộc tính của ba cái núm vặn chứ không của gì khác. Kho này ghim 16 kHz cho giọng robot vì một lý do thứ hai đáng biết — mô hình tiếng nói ở đầu vào và cái loa ở đầu ra đều muốn đúng tần số ấy, nên chẳng có gì phải lấy mẫu lại — và cái bẫy tương ứng nằm ở chiều ngược lại: nâng một bản thu 16 kHz lên 44,1 kHz chẳng tạo ra thông tin nào mà lại nhân số byte lên 2,75 lần, y hệt việc phóng to một tấm ảnh.',
           ),
         }),
@@ -160,7 +160,7 @@ export default {
               '\n' +
               'node:22-alpine        ~140 MB\n' +
               '  + ffmpeg (full)     ~220 MB   (+80 MB)\n' +
-              '  + mpg123 only     ~141,5 MB   (+1,5 MB)',
+              '  + mpg123 only     ~141.5 MB   (+1.5 MB)',
             ) + 'What is the ordering buying, and what does it cost?',
             'Kho này thử hai bộ giải mã MP3 theo một thứ tự cố định, và comment giải thích thứ tự ấy:' + code(
               'const DECODERS = [\n' +
@@ -179,7 +179,7 @@ export default {
               'Nó mua về tốc độ, vì mpg123 giải mã MP3 nhanh hơn ffmpeg vài lần — và cái giá là sai lệch với những bitrate lạ, đó là lý do ffmpeg vẫn nằm trong danh sách để dự phòng cho những file mpg123 từ chối',
             ),
             B(
-              'It buys 78,5 MB off every image pull and every deploy, because production installs only mpg123 while a developer machine almost always has ffmpeg and rarely has mpg123 — and it costs the fact that production and development then run DIFFERENT decoders, an assumption about byte-comparable output that is worth testing rather than assuming',
+              'It buys 78.5 MB off every image pull and every deploy, because production installs only mpg123 while a developer machine almost always has ffmpeg and rarely has mpg123 — and it costs the fact that production and development then run DIFFERENT decoders, an assumption about byte-comparable output that is worth testing rather than assuming',
               'Nó mua về 78,5 MB tiết kiệm ở mỗi lượt kéo ảnh và mỗi lần deploy, vì production chỉ cài mpg123 còn máy lập trình viên thì gần như luôn có ffmpeg và hiếm khi có mpg123 — và cái giá là production với development chạy HAI bộ giải mã KHÁC NHAU, một giả định về việc đầu ra so được từng byte mà đáng kiểm chứ không nên mặc nhiên tin',
             ),
             B(
@@ -193,7 +193,7 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'A container-size decision written down where the next person will find it. Option D describes something the file genuinely does — a module-level <code>chosen</code> means only the first call pays for the missing binary — but that is the mechanism, not the reason for the order. Option C names a real security benefit that the comment does not claim, and its second half is wrong: 78,5 MB is 78,5 MB on every pull. The cost the comment DOES name is the one worth carrying: two environments, two decoders, and "both emit signed 16-bit PCM at the requested rate so the output is byte-comparable" is an assumption you should have a test for.',
+            'A container-size decision written down where the next person will find it. Option D describes something the file genuinely does — a module-level <code>chosen</code> means only the first call pays for the missing binary — but that is the mechanism, not the reason for the order. Option C names a real security benefit that the comment does not claim, and its second half is wrong: 78.5 MB is 78.5 MB on every pull. The cost the comment DOES name is the one worth carrying: two environments, two decoders, and "both emit signed 16-bit PCM at the requested rate so the output is byte-comparable" is an assumption you should have a test for.',
             'Một quyết định về kích thước container được ghi lại đúng chỗ người sau sẽ tìm thấy. Lựa chọn D mô tả một thứ mà file này thật sự làm — một biến <code>chosen</code> ở cấp module khiến chỉ lượt gọi đầu tiên phải trả giá cho tệp nhị phân vắng mặt — nhưng đó là CƠ CHẾ, không phải LÝ DO của thứ tự. Lựa chọn C gọi tên một lợi ích bảo mật có thật mà comment không hề khẳng định, và nửa sau của nó thì sai: 78,5 MB vẫn là 78,5 MB ở mỗi lượt kéo ảnh. Cái giá mà comment CÓ nêu mới là thứ đáng mang theo: hai môi trường, hai bộ giải mã, và câu "cả hai đều phát ra PCM 16 bit có dấu ở đúng tần số yêu cầu nên đầu ra so được từng byte" là một giả định mà bạn nên có một bài test cho nó.',
           ),
         }),
@@ -297,12 +297,12 @@ export default {
         mcq({
           prompt: B(
             'Lesson 4.1 says an MP4 with its index at the end, read from <code>pipe:0</code>, fails with <code>Invalid data found when processing input</code>. Run on ffmpeg 8.1.2:' + code(
-              'cat front.mp4 | ffmpeg -i pipe:0 -frames:v 1 …  → OK, 62.372 B JPEG\n' +
+              'cat front.mp4 | ffmpeg -i pipe:0 -frames:v 1 …  → OK, 62,372 B JPEG\n' +
               'cat end.mp4   | ffmpeg -i pipe:0 -frames:v 1 …  →\n' +
               '  [in#0/mov,mp4,…] stream 0, offset 0x30: partial file\n' +
               '  Last message repeated 1 times\n' +
               '\n' +
-              'both files: complete on disk, 3.645.357 B each',
+              'both files: complete on disk, 3,645,357 B each',
             ) + 'Choose <b>TWO</b> statements this measurement supports.',
             'Bài 4.1 nói một file MP4 có chỉ mục ở cuối, đọc từ <code>pipe:0</code>, sẽ hỏng với <code>Invalid data found when processing input</code>. Chạy thật trên ffmpeg 8.1.2:' + code(
               'cat front.mp4 | ffmpeg -i pipe:0 -frames:v 1 …  → OK, JPEG 62.372 B\n' +
@@ -346,7 +346,7 @@ export default {
               '  [mp4 @ 0x…] muxer does not support non seekable output\n' +
               '\n' +
               'ffmpeg -i clip.mp4 -c copy -f mp4 -movflags frag_keyframe+empty_moov pipe:1 > out.mp4\n' +
-              '  exit 0 · 3.641.059 bytes written',
+              '  exit 0 · 3,641,059 bytes written',
             ) + 'What did the second flag change?',
             'Việc GHI — chứ không phải đọc — một file MP4 qua pipe:' + code(
               'ffmpeg -i clip.mp4 -c copy -f mp4 pipe:1 > out.mp4\n' +
@@ -377,7 +377,7 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'A plain MP4 muxer writes the payload, then computes the <code>moov</code> index, then seeks back to place it — which a pipe forbids, hence exit 234 and zero bytes. Fragmented MP4 removes the need to seek by making every fragment carry its own small index. The cost is a little size and a format some older players handle poorly; the gain is that the output becomes a stream, which is also what makes MP4 usable for live delivery. Note that a genuine muxer swap would change the byte count far more than 4.298 B.',
+            'A plain MP4 muxer writes the payload, then computes the <code>moov</code> index, then seeks back to place it — which a pipe forbids, hence exit 234 and zero bytes. Fragmented MP4 removes the need to seek by making every fragment carry its own small index. The cost is a little size and a format some older players handle poorly; the gain is that the output becomes a stream, which is also what makes MP4 usable for live delivery. Note that a genuine muxer swap would change the byte count far more than 4,298 B.',
             'Một muxer MP4 thường ghi phần tải trọng, rồi tính chỉ mục <code>moov</code>, rồi TUA NGƯỢC về để đặt nó vào — điều mà một pipe cấm, nên mới có exit 234 và 0 byte. MP4 phân mảnh bỏ được nhu cầu tua bằng cách cho mỗi mảnh mang chỉ mục nhỏ của riêng nó. Cái giá là dôi ra một chút kích thước và một số player cũ xử lý kém; cái được là bản ra trở thành một luồng chảy, và đó cũng chính là thứ khiến MP4 dùng được cho phát trực tiếp. Để ý thêm rằng một lần đổi muxer thật sự sẽ làm số byte lệch nhiều hơn 4.298 B rất nhiều.',
           ),
         }),
@@ -397,7 +397,7 @@ export default {
               '-14 LUFS là mức to nhất mà âm thanh 16 bit còn sạch nhiễu lượng tử hoá, còn -1,5 dBTP là khoảng dự trữ tương tự tiêu chuẩn mà bàn phát sóng chừa lại cho chuỗi máy phát',
             ),
             B(
-              '-14 LUFS is a per-track average that the filter enforces sample by sample, and -1,5 dBTP is what stops the gain from ever exceeding 1,5 dB in either direction on any single sample',
+              '-14 LUFS is a per-track average that the filter enforces sample by sample, and -1,5 dBTP is what stops the gain from ever exceeding 1.5 dB in either direction on any single sample',
               '-14 LUFS là trung bình theo từng bài mà bộ lọc thi hành trên từng mẫu, còn -1,5 dBTP là thứ ngăn mức gain vượt quá 1,5 dB theo bất kỳ chiều nào trên bất kỳ mẫu đơn lẻ nào',
             ),
             B(
@@ -760,7 +760,7 @@ export default {
         // ── Chương 6 — Chi phí ──────────────────────────────────────────
         mcq({
           prompt: B(
-            'The same workload — 100.000 images and 2.000 short videos a month — priced two ways:' + code(
+            'The same workload — 100,000 images and 2,000 short videos a month — priced two ways:' + code(
               'A) fixed VPS, 6 vCPU / 6 GB     ~$48/month flat\n' +
               'B) serverless, per GB-second    ~$2/month at this volume,\n' +
               '   but execution is capped (commonly 15 minutes) and RAM is capped (2–10 GB)',
@@ -885,14 +885,14 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'Four fields, several derived metrics: <code>sum(ms)</code> per day is CPU-seconds consumed; divided by 86.400 it is the fraction of a core; <code>sum(bytesOut)</code> is the storage growth rate; <code>avg(bytesOut ÷ bytesIn)</code> answers "is the optimizer still working?" — the regression signal from Chapter 5; and <code>p99(ms)</code> by <code>op</code> tells you which operation owns the tail. Option B is the exact mistake the whole course argues against: bytes on the wire do not predict pixels in RAM, and a 776.180-byte PNG is the counter-example.',
+            'Four fields, several derived metrics: <code>sum(ms)</code> per day is CPU-seconds consumed; divided by 86,400 it is the fraction of a core; <code>sum(bytesOut)</code> is the storage growth rate; <code>avg(bytesOut ÷ bytesIn)</code> answers "is the optimizer still working?" — the regression signal from Chapter 5; and <code>p99(ms)</code> by <code>op</code> tells you which operation owns the tail. Option B is the exact mistake the whole course argues against: bytes on the wire do not predict pixels in RAM, and a 776,180-byte PNG is the counter-example.',
             'Bốn trường, nhiều chỉ số suy ra được: <code>sum(ms)</code> mỗi ngày là số CPU-giây đã tiêu; chia cho 86.400 thì ra phần của một nhân; <code>sum(bytesOut)</code> là tốc độ phình dung lượng; <code>avg(bytesOut ÷ bytesIn)</code> trả lời "bộ tối ưu còn chạy không?" — đúng tín hiệu hồi quy của chương 5; và <code>p99(ms)</code> theo <code>op</code> cho biết thao tác nào đang chiếm cái đuôi. Lựa chọn B chính là sai lầm mà cả khoá này phản đối: số byte trên dây không dự báo được số pixel trong RAM, và cái file PNG 776.180 byte là phản ví dụ.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'The course\'s Chapter 6 table records "phone portrait, WebP q80, 1200 px wide → 412 KB". The same settings on the synthetic photo used to build these exams measured <b>49.246 B</b>. Same encoder, same version, same quality, same output width. What is the correct conclusion?',
+            'The course\'s Chapter 6 table records "phone portrait, WebP q80, 1200 px wide → 412 KB". The same settings on the synthetic photo used to build these exams measured <b>49,246 B</b>. Same encoder, same version, same quality, same output width. What is the correct conclusion?',
             'Bảng ở chương 6 của giáo trình ghi "ảnh chân dung điện thoại, WebP q80, rộng 1200 px → 412 KB". Cũng những cài đặt ấy trên tấm ảnh tổng hợp dùng để dựng bộ đề này đo được <b>49.246 B</b>. Cùng encoder, cùng phiên bản, cùng quality, cùng chiều rộng đầu ra. Kết luận đúng là gì?',
           ),
           options: [
@@ -915,7 +915,7 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'The course itself measured a 4,4× spread across a photo, a product shot on white, and a code screenshot at identical settings — flat regions compress to almost nothing, detailed ones do not. Option C has a grain of truth and overstates it: a synthetic source is fine for measuring a MECHANISM (does the flag apply, does the frame count survive), which is what this deck uses it for, and unsuitable for predicting YOUR storage bill — which is exactly why Chapter 6 hands you a harness instead of a table. Option D is a category error: mozjpeg is a JPEG encoder and has nothing to do with a WebP row.',
+            'The course itself measured a 4.4× spread across a photo, a product shot on white, and a code screenshot at identical settings — flat regions compress to almost nothing, detailed ones do not. Option C has a grain of truth and overstates it: a synthetic source is fine for measuring a MECHANISM (does the flag apply, does the frame count survive), which is what this deck uses it for, and unsuitable for predicting YOUR storage bill — which is exactly why Chapter 6 hands you a harness instead of a table. Option D is a category error: mozjpeg is a JPEG encoder and has nothing to do with a WebP row.',
             'Chính giáo trình đã đo được khoảng chênh 4,4 lần giữa một tấm ảnh chụp, một tấm chụp sản phẩm trên nền trắng và một ảnh chụp màn hình mã nguồn ở cùng cài đặt — vùng phẳng nén còn gần như không gì, vùng chi tiết thì không. Lựa chọn C đúng một phần và nói quá lên: một nguồn tổng hợp hoàn toàn ổn để đo một CƠ CHẾ (cái cờ có tác dụng không, số frame có sống sót không), và đó chính là việc bộ đề này dùng nó, còn nó thì không hợp để dự báo hoá đơn dung lượng CỦA BẠN — mà đó đúng là lý do chương 6 đưa cho bạn một bộ đo thay vì một cái bảng. Lựa chọn D nhầm phạm trù: mozjpeg là một encoder JPEG và chẳng liên quan gì tới một dòng WebP.',
           ),
         }),
@@ -965,7 +965,7 @@ export default {
               'Sai, vì p99 của một đường ống ảnh bị chi phối bởi thời gian mạng tới kho object chứ không phải bởi việc encode, nên chẳng con số nào hành động được',
             ),
             B(
-              'Wrong for the reason that matters: the tail IS the capacity limit — the 0,1% of uploads that are 200-frame GIFs are what fills a worker and stalls the queue, and 20 ms off an already-fast path is invisible',
+              'Wrong for the reason that matters: the tail IS the capacity limit — the 0.1% of uploads that are 200-frame GIFs are what fills a worker and stalls the queue, and 20 ms off an already-fast path is invisible',
               'Sai vì đúng cái lý do quan trọng: CÁI ĐUÔI CHÍNH LÀ giới hạn năng lực — 0,1% số lượt upload là những file GIF 200 frame mới là thứ lấp đầy một worker và làm nghẽn hàng đợi, còn 20 ms cắt khỏi một đường vốn đã nhanh thì vô hình',
             ),
             B(
@@ -1118,7 +1118,7 @@ export default {
           ),
           options: [
             B(
-              'It is the average <code>EXTINF</code> rounded to the nearest integer, which is why 22 ÷ 4 = 5,5 came out as 6',
+              'It is the average <code>EXTINF</code> rounded to the nearest integer, which is why 22 ÷ 4 = 5.5 came out as 6',
               'Đó là trung bình của các <code>EXTINF</code> làm tròn tới số nguyên gần nhất, và đó là lý do 22 ÷ 4 = 5,5 ra thành 6',
             ),
             B(
@@ -1136,7 +1136,7 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'The measured playlist rules out the average (which would be 5,5 → 6 by luck here, but 5 if the last segment were 2 s) and rules out "copied verbatim" only if you know that a late keyframe can push a segment past the request — which is exactly why the field is defined as a maximum. The practical consequence is the buffer arithmetic: three segments of 6 s is roughly 18 s of startup buffer, and 2-second targets start much faster at the price of tripling your object count and your Class A cost. Six is the usual VOD compromise.',
+            'The measured playlist rules out the average (which would be 5.5 → 6 by luck here, but 5 if the last segment were 2 s) and rules out "copied verbatim" only if you know that a late keyframe can push a segment past the request — which is exactly why the field is defined as a maximum. The practical consequence is the buffer arithmetic: three segments of 6 s is roughly 18 s of startup buffer, and 2-second targets start much faster at the price of tripling your object count and your Class A cost. Six is the usual VOD compromise.',
             'Playlist đã đo loại được phương án trung bình (ở đây may mà 5,5 → 6, nhưng sẽ là 5 nếu segment cuối dài 2 s) và chỉ loại được phương án "chép nguyên xi" nếu bạn biết rằng một frame khoá rơi muộn có thể đẩy một segment vượt quá giá trị đã xin — mà đó đúng là lý do trường này được định nghĩa là một giá trị TỐI ĐA. Hệ quả thực dụng là phép tính bộ đệm: ba segment 6 giây là chừng 18 giây đệm khởi động, còn mục tiêu 2 giây thì khởi động nhanh hơn nhiều với cái giá là gấp ba số object và gấp ba chi phí Class A. Sáu là thoả hiệp thường thấy cho VOD.',
           ),
         }),
@@ -1175,7 +1175,7 @@ export default {
           prompt: B(
             'Object counts for the same segment length, at two content lengths:' + code(
               '2-minute clip,  3 renditions, 6 s segments   ~ 20 × 3 + 4  =  64 objects\n' +
-              '90-minute film, 3 renditions, 6 s segments   ~900 × 3 + 4  = 2.704 objects',
+              '90-minute film, 3 renditions, 6 s segments   ~900 × 3 + 4  = 2,704 objects',
             ) + 'The course calls the first number a cost and the second one fine. Why is the same arithmetic a problem in one case and not the other?',
             'Số object với cùng độ dài segment, ở hai độ dài nội dung:' + code(
               'clip 2 phút,  3 bản, segment 6 s   ~ 20 × 3 + 4  =  64 object\n' +
@@ -1184,7 +1184,7 @@ export default {
           ),
           options: [
             B(
-              'Because a 2-minute clip will never perform a mid-playback rendition switch, so the 64 objects buy a feature that is never exercised — whereas 2.704 objects buy adaptation for a viewer on a train for an hour and a half, which is exactly the case HLS was designed for',
+              'Because a 2-minute clip will never perform a mid-playback rendition switch, so the 64 objects buy a feature that is never exercised — whereas 2,704 objects buy adaptation for a viewer on a train for an hour and a half, which is exactly the case HLS was designed for',
               'Vì một clip 2 phút sẽ không bao giờ đổi bản giữa chừng, nên 64 object mua về một tính năng chẳng bao giờ được dùng tới — trong khi 2.704 object mua về khả năng thích ứng cho một người xem ngồi trên tàu suốt một tiếng rưỡi, và đó đúng là trường hợp mà HLS được thiết kế cho',
             ),
             B(

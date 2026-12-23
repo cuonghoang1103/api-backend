@@ -466,11 +466,11 @@ export default {
     requirements: 'Đã biết Python cơ bản (PRF/PRP) và HTML cơ bản. Chút SQL là lợi thế. Cần Python 3 + pip.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Web hoạt động ra sao, vì sao Flask.', lessons: [intro] },
-    { title: 'Chương 1 — Flask & routing|||Chapter 1 — Flask & routing', description: 'App, route tĩnh/động, method.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Template & form|||Chapter 2 — Templates & forms', description: 'Jinja2, xử lý form, flash.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — CSDL & xác thực|||Chapter 3 — Database & auth', description: 'SQLAlchemy ORM, hash mật khẩu, session.', lessons: [c3, c3e, c3q] },
-    { title: 'Chương 4 — REST API & triển khai|||Chapter 4 — REST API & deploy', description: 'jsonify, status code, pytest, gunicorn.', lessons: [c4, c4q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Web hoạt động ra sao, vì sao Flask.', lessons: [intro] },
+    { title: 'Chapter 1 — Flask & routing|||Chương 1 — Flask & routing', description: 'App, route tĩnh/động, method.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Templates & forms|||Chương 2 — Template & form', description: 'Jinja2, xử lý form, flash.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Database & auth|||Chương 3 — CSDL & xác thực', description: 'SQLAlchemy ORM, hash mật khẩu, session.', lessons: [c3, c3e, c3q] },
+    { title: 'Chapter 4 — REST API & deploy|||Chương 4 — REST API & triển khai', description: 'jsonify, status code, pytest, gunicorn.', lessons: [c4, c4q] },
   ],
 };

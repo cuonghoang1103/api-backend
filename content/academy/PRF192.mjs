@@ -50,7 +50,7 @@ export default {
   sections: themLab([
     /* ══════════════════ 📚 TÀI LIỆU THAM KHẢO ══════════════════ */
     {
-      title: '📚 Tài liệu tham khảo|||📚 Course materials & references',
+      title: '📚 Course materials & references|||📚 Tài liệu tham khảo',
       description: 'Trung tâm tài liệu: giáo trình chính (Evan Weaver, K&R), MOOC, cppreference, YouTube, công cụ DevC++/VS Code + GCC và lộ trình tự học.',
       lessons: [
         {

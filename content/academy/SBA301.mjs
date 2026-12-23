@@ -435,11 +435,11 @@ export default {
     requirements: 'Nên đã học React (FER202) và Spring (HSF302), hoặc quen JavaScript + Java. Cần Node.js (React), JDK + Spring Boot, và MySQL/MongoDB.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Kiến trúc full-stack, 8 CLO, lộ trình.', lessons: [intro] },
-    { title: 'Chương 1 — React cơ bản|||Chapter 1 — React essentials', description: 'Component, props/state, hook, fetch.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Spring Boot REST + CORS|||Chapter 2 — Spring Boot REST + CORS', description: 'REST API, CORS cho SPA, JPA.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Nối React ↔ Spring|||Chapter 3 — Connecting React ↔ Spring', description: 'fetch/axios CRUD, cập nhật state.', lessons: [c3, c3e, c3q] },
-    { title: 'Chương 4 — JPA, MongoDB & JWT|||Chapter 4 — JPA, MongoDB & JWT', description: 'SQL vs NoSQL, bảo mật end-to-end.', lessons: [c4, c4q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Kiến trúc full-stack, 8 CLO, lộ trình.', lessons: [intro] },
+    { title: 'Chapter 1 — React essentials|||Chương 1 — React cơ bản', description: 'Component, props/state, hook, fetch.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Spring Boot REST + CORS|||Chương 2 — Spring Boot REST + CORS', description: 'REST API, CORS cho SPA, JPA.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Connecting React ↔ Spring|||Chương 3 — Nối React ↔ Spring', description: 'fetch/axios CRUD, cập nhật state.', lessons: [c3, c3e, c3q] },
+    { title: 'Chapter 4 — JPA, MongoDB & JWT|||Chương 4 — JPA, MongoDB & JWT', description: 'SQL vs NoSQL, bảo mật end-to-end.', lessons: [c4, c4q] },
   ],
 };

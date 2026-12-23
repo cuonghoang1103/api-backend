@@ -198,7 +198,7 @@ const c1 = doc('frm301-1-1-problem-data', '1.1 — Problem definition & data col
 const c1q = quiz('frm301-quiz-1', 'Quiz 1 — Problem & data|||Quiz 1 — Bài toán & dữ liệu', [
   { id: 'q1', question: 'Bước ĐẦU TIÊN khi bắt đầu một dự án mô hình tài chính là gì?', options: ['Mở Excel và nhập số liệu ngay', 'Xác định rõ câu hỏi/quyết định mà mô hình phải trả lời', 'Tải toàn bộ báo cáo ngành có thể tìm được', 'Chọn công thức DCF sẽ dùng'], correctIndex: 1, explanation: 'Phải xác định câu hỏi & quyết định phụ thuộc trước, vì nó quyết định phạm vi, dữ liệu cần và cấu trúc mô hình.' },
   { id: 'q2', question: 'Nguồn dữ liệu ĐÁNG TIN CẬY NHẤT cho 3 báo cáo tài chính lịch sử là gì?', options: ['Bài báo phân tích trên mạng', 'BCTC năm đã kiểm toán', 'Dự báo của một nhà phân tích khác', 'Bài đăng mạng xã hội của công ty'], correctIndex: 1, explanation: 'BCTC đã kiểm toán là nguồn số liệu lịch sử gốc, đáng tin cậy nhất; các nguồn khác chỉ nên bổ sung.' },
-  { id: 'q3', question: 'Viết "phạm vi & giới hạn" của mô hình (ví dụ: không tính M&amp;A, dự báo 5 năm) nhằm mục đích gì?', options: ['Làm báo cáo dài hơn cho ấn tượng', 'Ngăn mô hình phình to vô kiểm soát và làm rõ mô hình KHÔNG trả lời câu hỏi gì', 'Thay thế cho việc thu thập dữ liệu', 'Không có tác dụng thực tế'], correctIndex: 1, explanation: 'Một câu phạm vi rõ ràng giới hạn công việc và tránh hiểu nhầm về những gì mô hình có thể trả lời.' },
+  { id: 'q3', question: 'Viết "phạm vi & giới hạn" của mô hình (ví dụ: không tính M&A, dự báo 5 năm) nhằm mục đích gì?', options: ['Làm báo cáo dài hơn cho ấn tượng', 'Ngăn mô hình phình to vô kiểm soát và làm rõ mô hình KHÔNG trả lời câu hỏi gì', 'Thay thế cho việc thu thập dữ liệu', 'Không có tác dụng thực tế'], correctIndex: 1, explanation: 'Một câu phạm vi rõ ràng giới hạn công việc và tránh hiểu nhầm về những gì mô hình có thể trả lời.' },
 ]);
 
 const c2 = doc('frm301-2-1-historical-statements', '2.1 — Historical financial statement modeling|||2.1 — Xây mô hình báo cáo tài chính lịch sử',
@@ -319,7 +319,7 @@ phải trả — thay vì đoán trực tiếp một con số trên bảng cân 
 const c3q = quiz('frm301-quiz-3', 'Quiz 3 — Forecast drivers|||Quiz 3 — Driver dự báo', [
   { id: 'q1', question: 'Vì sao mô hình nên dự báo doanh thu theo driver (ví dụ số lượng x giá) thay vì một "tỉ lệ tăng trưởng" đoán chung?', options: ['Vì driver luôn cho kết quả cao hơn', 'Vì driver có thể truy nguồn (dữ liệu ngành, định hướng quản trị) nên bảo vệ được trước người đọc, còn một con số đoán chung thì không', 'Vì driver tính toán ít công thức hơn', 'Không có khác biệt thực chất'], correctIndex: 1, explanation: 'Driver phải truy được về căn cứ cụ thể; một tỉ lệ tăng trưởng đoán chung không giải thích được lý do và sẽ thất bại khi bị hỏi ngược lại.' },
   { id: 'q2', question: 'DSO (days sales outstanding) đo lường điều gì và dùng để dự báo dòng nào?', options: ['Số ngày tồn kho trung bình, dự báo hàng tồn kho', 'Số ngày phải thu khách hàng trung bình, dự báo khoản phải thu', 'Số ngày phải trả người bán, dự báo khoản phải trả', 'Không liên quan tới vốn lưu động'], correctIndex: 1, explanation: 'DSO = Phải thu / Doanh thu × 365; dùng để dự báo khoản phải thu tương lai theo driver này, thay vì đoán trực tiếp.' },
-  { id: 'q3', question: 'Lịch trình capex &amp; khấu hao trong Chương 3 chảy vào những đâu trong mô hình?', options: ['Chỉ vào bảng cân đối, không ảnh hưởng gì khác', 'Vào lưu chuyển tiền (capex là dòng ra đầu tư) và vào KQKD (chi phí khấu hao)', 'Chỉ vào KQKD', 'Không liên kết với báo cáo nào khác'], correctIndex: 1, explanation: 'Capex là dòng tiền ra đầu tư trên lưu chuyển tiền; khấu hao là chi phí trên KQKD — đây là ví dụ về nguyên tắc liên kết ba báo cáo từ Chương 2.' },
+  { id: 'q3', question: 'Lịch trình capex & khấu hao trong Chương 3 chảy vào những đâu trong mô hình?', options: ['Chỉ vào bảng cân đối, không ảnh hưởng gì khác', 'Vào lưu chuyển tiền (capex là dòng ra đầu tư) và vào KQKD (chi phí khấu hao)', 'Chỉ vào KQKD', 'Không liên kết với báo cáo nào khác'], correctIndex: 1, explanation: 'Capex là dòng tiền ra đầu tư trên lưu chuyển tiền; khấu hao là chi phí trên KQKD — đây là ví dụ về nguyên tắc liên kết ba báo cáo từ Chương 2.' },
 ]);
 
 const c4 = doc('frm301-4-1-valuation', '4.1 — Valuation modeling: DCF & multiples|||4.1 — Mô hình định giá: DCF & bội số',
@@ -647,15 +647,15 @@ export default {
     requirements: 'Đã học qua nền tảng mô hình hoá tài chính (tương đương FIM302c) và kiến thức tài chính doanh nghiệp cơ bản. Cần Excel hoặc Google Sheets và chọn sẵn một công ty niêm yết có báo cáo tài chính công khai 3-5 năm để làm case xuyên suốt môn.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách (Pignataro, Benninga, Damodaran), tài liệu chính thức, YouTube, công cụ.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Môn theo dự án; 8 bước dựng mô hình; phân biệt FMR301/FMS301/FIM302c.', lessons: [intro] },
-    { title: 'Chương 1 — Bài toán & dữ liệu|||Chapter 1 — Problem & data', description: 'Xác định câu hỏi mô hình, nguồn dữ liệu, checklist thu thập.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Báo cáo tài chính lịch sử|||Chapter 2 — Historical statements', description: '3 báo cáo liên kết, quy ước định dạng, tỉ số lịch sử.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Dự báo & driver|||Chapter 3 — Forecast & drivers', description: 'Driver doanh thu/chi phí/vốn lưu động, lịch trình capex.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Định giá DCF & bội số|||Chapter 4 — DCF & multiples valuation', description: 'FCFF, WACC, giá trị cuối kỳ, bội số so sánh.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Phân tích rủi ro|||Chapter 5 — Risk analysis', description: 'Độ nhạy 1-2 biến, kịch bản base/bull/bear, driver rủi ro.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Audit mô hình|||Chapter 6 — Model audit', description: 'Kiểm tra lỗi, stress test, checklist audit.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Dashboard kết quả|||Chapter 7 — Results dashboard', description: 'KPI, biểu đồ xu hướng, football field, heatmap.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Báo cáo & khuyến nghị|||Chapter 8 — Report & recommendation', description: 'Cấu trúc IC memo, truyền đạt rủi ro, trình bày.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách (Pignataro, Benninga, Damodaran), tài liệu chính thức, YouTube, công cụ.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Môn theo dự án; 8 bước dựng mô hình; phân biệt FMR301/FMS301/FIM302c.', lessons: [intro] },
+    { title: 'Chapter 1 — Problem & data|||Chương 1 — Bài toán & dữ liệu', description: 'Xác định câu hỏi mô hình, nguồn dữ liệu, checklist thu thập.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Historical statements|||Chương 2 — Báo cáo tài chính lịch sử', description: '3 báo cáo liên kết, quy ước định dạng, tỉ số lịch sử.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Forecast & drivers|||Chương 3 — Dự báo & driver', description: 'Driver doanh thu/chi phí/vốn lưu động, lịch trình capex.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — DCF & multiples valuation|||Chương 4 — Định giá DCF & bội số', description: 'FCFF, WACC, giá trị cuối kỳ, bội số so sánh.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Risk analysis|||Chương 5 — Phân tích rủi ro', description: 'Độ nhạy 1-2 biến, kịch bản base/bull/bear, driver rủi ro.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Model audit|||Chương 6 — Audit mô hình', description: 'Kiểm tra lỗi, stress test, checklist audit.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Results dashboard|||Chương 7 — Dashboard kết quả', description: 'KPI, biểu đồ xu hướng, football field, heatmap.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Report & recommendation|||Chương 8 — Báo cáo & khuyến nghị', description: 'Cấu trúc IC memo, truyền đạt rủi ro, trình bày.', lessons: [c8, c8q] },
   ],
 };

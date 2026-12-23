@@ -173,9 +173,9 @@ B: いいですよ。これは「東京」と 読みます。
   ]]);
 
 const b1q = quiz('jpd216-quiz-1', 'Quiz 1 — Explanation & reason|||Quiz 1 — Giải thích & lý do', [
-  { id: 'q1', question: 'Danh từ 誕生日 đứng trước んです thì thêm gì?|||What comes between the noun 誕生日 and んです?', options: ['だ', 'な', 'の', 'không thêm gì|||nothing'], correctIndex: 1, explanation: 'Danh từ / tính từ な + な + んです: 誕生日なんです.' },
-  { id: 'q2', question: 'Mẫu nào là cách nhờ vả LỊCH SỰ nhất?|||Which is the most polite request pattern?', options: ['〜てください', '〜ていただけませんか', '〜てもいいですか', '〜てみます'], correctIndex: 1, explanation: 'て + いただけませんか là cách nhờ rất lịch sự.' },
-  { id: 'q3', question: '"Tại sao bạn nghỉ học?" — chọn câu đúng.|||"Why did you miss school?" — pick the correct sentence.', options: ['どうして 学校を 休んだんですか', 'どうして 学校を 休みますか', 'どうして 学校を 休みたいですか', 'どうして 学校を 休んでください'], correctIndex: 0, explanation: 'Thể thường 休んだ + んですか để hỏi lý do.' },
+  { id: 'q1', question: 'What comes between the noun 誕生日 and んです?|||Danh từ 誕生日 đứng trước んです thì thêm gì?', options: ['だ', 'な', 'の', 'nothing|||không thêm gì'], correctIndex: 1, explanation: 'Danh từ / tính từ な + な + んです: 誕生日なんです.' },
+  { id: 'q2', question: 'Which is the most polite request pattern?|||Mẫu nào là cách nhờ vả LỊCH SỰ nhất?', options: ['〜てください', '〜ていただけませんか', '〜てもいいですか', '〜てみます'], correctIndex: 1, explanation: 'て + いただけませんか là cách nhờ rất lịch sự.' },
+  { id: 'q3', question: '"Why did you miss school?" — pick the correct sentence.|||"Tại sao bạn nghỉ học?" — chọn câu đúng.', options: ['どうして 学校を 休んだんですか', 'どうして 学校を 休みますか', 'どうして 学校を 休みたいですか', 'どうして 学校を 休んでください'], correctIndex: 0, explanation: 'Thể thường 休んだ + んですか để hỏi lý do.' },
 ]);
 
 const b2 = doc('jpd216-2-1-trying-planning', 'Lesson 2 — Trying & planning|||Bài 2 — Thử & định',
@@ -256,9 +256,9 @@ B: 京都へ 行って、お寺を 見て みる つもりです。
   ]]);
 
 const b2q = quiz('jpd216-quiz-2', 'Quiz 2 — Trying & planning|||Quiz 2 — Thử & định', [
-  { id: 'q1', question: 'Mẫu nào nghĩa là "thử làm để xem sao"?|||Which pattern means "try doing to see how it goes"?', options: ['〜てみます', '〜てあります', '〜ています', '〜てください'], correctIndex: 0, explanation: 'thể て + みます = thử làm.' },
-  { id: 'q2', question: 'Từ nào diễn tả LỊCH TRÌNH đã ấn định (khách quan)?|||Which word expresses a fixed, objective schedule?', options: ['つもり', '予定', 'たい', 'ほしい'], correctIndex: 1, explanation: '予定 là lịch trình đã định; つもり là ý định cá nhân.' },
-  { id: 'q3', question: 'Trước 予定です, động từ 帰ります phải ở thể nào?|||Before 予定です, the verb 帰ります must be in which form?', options: ['thể ます|||the ます-form', 'thể từ điển|||the dictionary form', 'thể て|||the て-form', 'thể た|||the た-form'], correctIndex: 1, explanation: '[thể từ điển] 予定です: 帰る 予定です.' },
+  { id: 'q1', question: 'Which pattern means "try doing to see how it goes"?|||Mẫu nào nghĩa là "thử làm để xem sao"?', options: ['〜てみます', '〜てあります', '〜ています', '〜てください'], correctIndex: 0, explanation: 'thể て + みます = thử làm.' },
+  { id: 'q2', question: 'Which word expresses a fixed, objective schedule?|||Từ nào diễn tả LỊCH TRÌNH đã ấn định (khách quan)?', options: ['つもり', '予定', 'たい', 'ほしい'], correctIndex: 1, explanation: '予定 là lịch trình đã định; つもり là ý định cá nhân.' },
+  { id: 'q3', question: 'Before 予定です, the verb 帰ります must be in which form?|||Trước 予定です, động từ 帰ります phải ở thể nào?', options: ['the ます-form|||thể ます', 'the dictionary form|||thể từ điển', 'the て-form|||thể て', 'the た-form|||thể た'], correctIndex: 1, explanation: '[thể từ điển] 予定です: 帰る 予定です.' },
 ]);
 
 const b3 = doc('jpd216-3-1-conditionals', 'Lesson 3 — Conditionals|||Bài 3 — Điều kiện',
@@ -329,9 +329,9 @@ B: この 道を まっすぐ 行くと、右に あります。
   ]]);
 
 const b3q = quiz('jpd216-quiz-3', 'Quiz 3 — Conditionals|||Quiz 3 — Điều kiện', [
-  { id: 'q1', question: 'Thể たら được tạo từ thể nào?|||The 〜たら form is built from which form?', options: ['thể て|||the て-form', 'thể た + ら|||the た-form + ら', 'thể từ điển + ら|||the dictionary form + ら', 'thể ない + ら|||the ない-form + ら'], correctIndex: 1, explanation: 'thể た + ら: 降った → 降ったら.' },
-  { id: 'q2', question: '"Cứ đến mùa xuân là hoa anh đào nở" dùng mẫu nào?|||"When spring comes, the cherry blossoms bloom" uses which pattern?', options: ['春に なると、さくらが 咲きます', '春に なったら、さくらを 咲いてください', '春に なって、さくらが 咲きたいです', '春に なるのに、さくらが 咲きます'], correctIndex: 0, explanation: '〜と cho kết quả tự nhiên, tất yếu.' },
-  { id: 'q3', question: 'Vế sau 〜と KHÔNG được là loại câu nào?|||The clause after 〜と must NOT be which kind?', options: ['sự việc tự nhiên|||a natural fact', 'lời nhờ vả / mệnh lệnh|||a request or command', 'kết quả của máy móc|||a machine result', 'chỉ đường|||directions'], correctIndex: 1, explanation: 'Vế chính của 〜と không được là nhờ/rủ/ý chí/cho phép — hãy dùng 〜たら.' },
+  { id: 'q1', question: 'The 〜たら form is built from which form?|||Thể たら được tạo từ thể nào?', options: ['the て-form|||thể て', 'the た-form + ら|||thể た + ら', 'the dictionary form + ら|||thể từ điển + ら', 'the ない-form + ら|||thể ない + ら'], correctIndex: 1, explanation: 'thể た + ら: 降った → 降ったら.' },
+  { id: 'q2', question: '"When spring comes, the cherry blossoms bloom" uses which pattern?|||"Cứ đến mùa xuân là hoa anh đào nở" dùng mẫu nào?', options: ['春に なると、さくらが 咲きます', '春に なったら、さくらを 咲いてください', '春に なって、さくらが 咲きたいです', '春に なるのに、さくらが 咲きます'], correctIndex: 0, explanation: '〜と cho kết quả tự nhiên, tất yếu.' },
+  { id: 'q3', question: 'The clause after 〜と must NOT be which kind?|||Vế sau 〜と KHÔNG được là loại câu nào?', options: ['a natural fact|||sự việc tự nhiên', 'a request or command|||lời nhờ vả / mệnh lệnh', 'a machine result|||kết quả của máy móc', 'directions|||chỉ đường'], correctIndex: 1, explanation: 'Vế chính của 〜と không được là nhờ/rủ/ý chí/cho phép — hãy dùng 〜たら.' },
 ]);
 
 const b4 = doc('jpd216-4-1-concession', 'Lesson 4 — Concession & contrast|||Bài 4 — Nhượng bộ & ngược lại',
@@ -402,9 +402,9 @@ B: せんせいに 聞いたのに、まだ わかりません。
   ]]);
 
 const b4q = quiz('jpd216-quiz-4', 'Quiz 4 — Concession|||Quiz 4 — Nhượng bộ', [
-  { id: 'q1', question: 'Tính từ い 高い ghép với 〜ても thành gì?|||How does the い-adjective 高い combine with 〜ても?', options: ['高いても', 'takakute mo → 高くても|||高くても', '高くても', '高いでも'], correctIndex: 2, explanation: 'Tính từ い: 高い → 高くても.' },
-  { id: 'q2', question: '"Mặc dù đã uống thuốc, vẫn còn đau" dùng mẫu nào?|||"Although I took medicine, it still hurts" uses which pattern?', options: ['薬を 飲んでも、まだ 痛いです', '薬を 飲んだのに、まだ 痛いです', '薬を 飲んだら、まだ 痛いです', '薬を 飲むと、まだ 痛いです'], correctIndex: 1, explanation: '〜のに nêu sự thật ngược với mong đợi, kèm sắc thái than phiền.' },
-  { id: 'q3', question: 'Điểm khác nhau chính giữa 〜ても và 〜のに là gì?|||What is the main difference between 〜ても and 〜のに?', options: ['〜ても giả định, 〜のに nêu sự thật|||〜ても is hypothetical, 〜のに is factual', 'Không khác gì|||No difference', '〜のに chỉ dùng cho danh từ|||〜のに is only for nouns', '〜ても mang ý bất ngờ|||〜ても carries surprise'], correctIndex: 0, explanation: '〜ても "dù cho" (giả định); 〜のに "mặc dù" (sự thật, kèm bất ngờ/than phiền).' },
+  { id: 'q1', question: 'How does the い-adjective 高い combine with 〜ても?|||Tính từ い 高い ghép với 〜ても thành gì?', options: ['高いても', '高くても|||takakute mo → 高くても', '高くても', '高いでも'], correctIndex: 2, explanation: 'Tính từ い: 高い → 高くても.' },
+  { id: 'q2', question: '"Although I took medicine, it still hurts" uses which pattern?|||"Mặc dù đã uống thuốc, vẫn còn đau" dùng mẫu nào?', options: ['薬を 飲んでも、まだ 痛いです', '薬を 飲んだのに、まだ 痛いです', '薬を 飲んだら、まだ 痛いです', '薬を 飲むと、まだ 痛いです'], correctIndex: 1, explanation: '〜のに nêu sự thật ngược với mong đợi, kèm sắc thái than phiền.' },
+  { id: 'q3', question: 'What is the main difference between 〜ても and 〜のに?|||Điểm khác nhau chính giữa 〜ても và 〜のに là gì?', options: ['〜ても is hypothetical, 〜のに is factual|||〜ても giả định, 〜のに nêu sự thật', 'No difference|||Không khác gì', '〜のに is only for nouns|||〜のに chỉ dùng cho danh từ', '〜ても carries surprise|||〜ても mang ý bất ngờ'], correctIndex: 0, explanation: '〜ても "dù cho" (giả định); 〜のに "mặc dù" (sự thật, kèm bất ngờ/than phiền).' },
 ]);
 
 const b5 = doc('jpd216-5-1-potential-listing', 'Lesson 5 — Potential form & listing|||Bài 5 — Thể khả năng & liệt kê',
@@ -465,9 +465,9 @@ const b5 = doc('jpd216-5-1-potential-listing', 'Lesson 5 — Potential form & li
   ]]);
 
 const b5q = quiz('jpd216-quiz-5', 'Quiz 5 — Potential form|||Quiz 5 — Thể khả năng', [
-  { id: 'q1', question: 'Thể khả năng của のむ (nhóm I) là gì?|||What is the potential form of のむ (Group I)?', options: ['のめる', 'のまれる', 'のみられる', 'のむことができる'], correctIndex: 0, explanation: 'Nhóm I: hàng u → hàng e + る, のむ → のめる.' },
-  { id: 'q2', question: 'Với động từ khả năng, tân ngữ thường dùng trợ từ nào?|||With a potential verb, the object usually takes which particle?', options: ['を', 'が', 'に', 'へ'], correctIndex: 1, explanation: 'Tân ngữ của thể khả năng thường chuyển sang が: 日本語が 話せます.' },
-  { id: 'q3', question: '"Từ đây nhìn thấy núi Phú Sĩ" (tự nhiên) dùng từ nào?|||"Mt. Fuji is visible from here" (spontaneous) uses which verb?', options: ['見られます', '見えます', '見ます', '見せます'], correctIndex: 1, explanation: '見えます = nhìn thấy một cách tự nhiên; 見られる = xem được do chủ động.' },
+  { id: 'q1', question: 'What is the potential form of のむ (Group I)?|||Thể khả năng của のむ (nhóm I) là gì?', options: ['のめる', 'のまれる', 'のみられる', 'のむことができる'], correctIndex: 0, explanation: 'Nhóm I: hàng u → hàng e + る, のむ → のめる.' },
+  { id: 'q2', question: 'With a potential verb, the object usually takes which particle?|||Với động từ khả năng, tân ngữ thường dùng trợ từ nào?', options: ['を', 'が', 'に', 'へ'], correctIndex: 1, explanation: 'Tân ngữ của thể khả năng thường chuyển sang が: 日本語が 話せます.' },
+  { id: 'q3', question: '"Mt. Fuji is visible from here" (spontaneous) uses which verb?|||"Từ đây nhìn thấy núi Phú Sĩ" (tự nhiên) dùng từ nào?', options: ['見られます', '見えます', '見ます', '見せます'], correctIndex: 1, explanation: '見えます = nhìn thấy một cách tự nhiên; 見られる = xem được do chủ động.' },
 ]);
 
 const b6 = doc('jpd216-6-1-volition-intention', 'Lesson 6 — Volition & intention|||Bài 6 — Ý chí & dự định',
@@ -518,9 +518,9 @@ const b6 = doc('jpd216-6-1-volition-intention', 'Lesson 6 — Volition & intenti
   ]]);
 
 const b6q = quiz('jpd216-quiz-6', 'Quiz 6 — Volition|||Quiz 6 — Ý chí', [
-  { id: 'q1', question: 'Thể ý chí của のむ (nhóm I) là gì?|||What is the volitional form of のむ (Group I)?', options: ['のもう', 'のみよう', 'のめる', 'のまう'], correctIndex: 0, explanation: 'Nhóm I: hàng u → hàng o + う, のむ → のもう.' },
-  { id: 'q2', question: '"Cuối tuần này tôi định nghỉ ở nhà" dùng mẫu nào?|||"I\'m thinking of resting at home this weekend" uses which pattern?', options: ['休もうと 思います', '休むつもりでした', '休んでください', '休みたいです'], correctIndex: 0, explanation: '[thể ý chí] と 思います = định/tính làm gì.' },
-  { id: 'q3', question: 'Thể ý chí đứng MỘT MÌNH mang nghĩa gì?|||What does the volitional form mean when used alone?', options: ['mệnh lệnh|||a command', 'lời rủ suồng sã "cùng ... nào"|||a casual "let\'s"', 'câu hỏi lịch sự|||a polite question', 'điều kiện|||a condition'], correctIndex: 1, explanation: 'Thể ý chí trơn = "let\'s / cùng ... nào" (suồng sã): 帰ろう.' },
+  { id: 'q1', question: 'What is the volitional form of のむ (Group I)?|||Thể ý chí của のむ (nhóm I) là gì?', options: ['のもう', 'のみよう', 'のめる', 'のまう'], correctIndex: 0, explanation: 'Nhóm I: hàng u → hàng o + う, のむ → のもう.' },
+  { id: 'q2', question: '"I\'m thinking of resting at home this weekend" uses which pattern?|||"Cuối tuần này tôi định nghỉ ở nhà" dùng mẫu nào?', options: ['休もうと 思います', '休むつもりでした', '休んでください', '休みたいです'], correctIndex: 0, explanation: '[thể ý chí] と 思います = định/tính làm gì.' },
+  { id: 'q3', question: 'What does the volitional form mean when used alone?|||Thể ý chí đứng MỘT MÌNH mang nghĩa gì?', options: ['a command|||mệnh lệnh', 'a casual "let\'s"|||lời rủ suồng sã "cùng ... nào"', 'a polite question|||câu hỏi lịch sự', 'a condition|||điều kiện'], correctIndex: 1, explanation: 'Thể ý chí trơn = "let\'s / cùng ... nào" (suồng sã): 帰ろう.' },
 ]);
 
 const b7 = doc('jpd216-7-1-giving-receiving', 'Lesson 7 — Giving & receiving favours|||Bài 7 — Cho & nhận ơn huệ',
@@ -591,9 +591,9 @@ B: ありがとうございます。じゃ、これを 持って くれません
   ]]);
 
 const b7q = quiz('jpd216-quiz-7', 'Quiz 7 — Giving & receiving|||Quiz 7 — Cho & nhận', [
-  { id: 'q1', question: 'Động từ nào dùng khi NGƯỜI KHÁC cho/tặng TÔI?|||Which verb is used when someone else gives to ME?', options: ['あげます', 'もらいます', 'くれます', 'かします'], correctIndex: 2, explanation: 'くれます: người khác cho tôi / nhóm của tôi.' },
-  { id: 'q2', question: '"Tôi được bạn cho mượn sách" dùng mẫu nào?|||"I had my friend lend me a book" uses which pattern?', options: ['貸して あげました', '貸して もらいました', '貸して くれました', '貸しました'], correctIndex: 1, explanation: '〜てもらう: tôi được người khác làm cho việc gì.' },
-  { id: 'q3', question: 'Vì sao 〜てあげる cần thận trọng với người trên?|||Why should 〜てあげる be used carefully toward a superior?', options: ['vì nó sai ngữ pháp|||it is grammatically wrong', 'vì nó hàm ý làm ơn, nghe kẻ cả|||it implies doing a favour and can sound condescending', 'vì nó quá trang trọng|||it is too formal', 'vì chỉ dùng cho đồ vật|||it is only for objects'], correctIndex: 1, explanation: '〜てあげる hàm ý ban ơn, dễ nghe kẻ cả với người trên; nên dùng kính ngữ khiêm nhường.' },
+  { id: 'q1', question: 'Which verb is used when someone else gives to ME?|||Động từ nào dùng khi NGƯỜI KHÁC cho/tặng TÔI?', options: ['あげます', 'もらいます', 'くれます', 'かします'], correctIndex: 2, explanation: 'くれます: người khác cho tôi / nhóm của tôi.' },
+  { id: 'q2', question: '"I had my friend lend me a book" uses which pattern?|||"Tôi được bạn cho mượn sách" dùng mẫu nào?', options: ['貸して あげました', '貸して もらいました', '貸して くれました', '貸しました'], correctIndex: 1, explanation: '〜てもらう: tôi được người khác làm cho việc gì.' },
+  { id: 'q3', question: 'Why should 〜てあげる be used carefully toward a superior?|||Vì sao 〜てあげる cần thận trọng với người trên?', options: ['it is grammatically wrong|||vì nó sai ngữ pháp', 'it implies doing a favour and can sound condescending|||vì nó hàm ý làm ơn, nghe kẻ cả', 'it is too formal|||vì nó quá trang trọng', 'it is only for objects|||vì chỉ dùng cho đồ vật'], correctIndex: 1, explanation: '〜てあげる hàm ý ban ơn, dễ nghe kẻ cả với người trên; nên dùng kính ngữ khiêm nhường.' },
 ]);
 
 const b8 = doc('jpd216-8-1-basic-keigo', 'Lesson 8 — Basic keigo|||Bài 8 — Kính ngữ cơ bản',
@@ -682,9 +682,9 @@ B: 10時に いらっしゃいます。少々 お待ちください。
   ]]);
 
 const b8q = quiz('jpd216-quiz-8', 'Quiz 8 — Basic keigo|||Quiz 8 — Kính ngữ cơ bản', [
-  { id: 'q1', question: 'Thể tôn kính (尊敬語) 〜れます/られます trùng dạng với thể nào?|||The respectful form 〜れます/られます is identical to which form?', options: ['thể sai khiến|||the causative form', 'thể bị động|||the passive form', 'thể khả năng|||the potential form', 'thể ý chí|||the volitional form'], correctIndex: 1, explanation: 'Thể tôn kính trùng dạng với thể bị động: 帰ります → 帰られます.' },
-  { id: 'q2', question: '"Để tôi xách hành lý cho ạ" (nói về việc của MÌNH) dùng mẫu nào?|||"I\'ll carry your luggage" (about MY OWN action) uses which pattern?', options: ['お持ちになります', 'お持ちします', '持たれます', '持ってあげます'], correctIndex: 1, explanation: 'Khiêm nhường: お + đuôi ます + します → お持ちします (hành động của chính mình).' },
-  { id: 'q3', question: 'あります được nâng lên mức lịch sự thành gì?|||What is the polite (raised) form of あります?', options: ['ございます', 'いらっしゃいます', 'おります', 'なさいます'], correctIndex: 0, explanation: 'あります → ございます (mức lịch sự); いらっしゃいます là tôn kính cho います/いきます/きます.' },
+  { id: 'q1', question: 'The respectful form 〜れます/られます is identical to which form?|||Thể tôn kính (尊敬語) 〜れます/られます trùng dạng với thể nào?', options: ['the causative form|||thể sai khiến', 'the passive form|||thể bị động', 'the potential form|||thể khả năng', 'the volitional form|||thể ý chí'], correctIndex: 1, explanation: 'Thể tôn kính trùng dạng với thể bị động: 帰ります → 帰られます.' },
+  { id: 'q2', question: '"I\'ll carry your luggage" (about MY OWN action) uses which pattern?|||"Để tôi xách hành lý cho ạ" (nói về việc của MÌNH) dùng mẫu nào?', options: ['お持ちになります', 'お持ちします', '持たれます', '持ってあげます'], correctIndex: 1, explanation: 'Khiêm nhường: お + đuôi ます + します → お持ちします (hành động của chính mình).' },
+  { id: 'q3', question: 'What is the polite (raised) form of あります?|||あります được nâng lên mức lịch sự thành gì?', options: ['ございます', 'いらっしゃいます', 'おります', 'なさいます'], correctIndex: 0, explanation: 'あります → ございます (mức lịch sự); いらっしゃいます là tôn kính cho います/いきます/きます.' },
 ]);
 
 export default {
@@ -705,15 +705,15 @@ export default {
     requirements: 'Cần đã học <strong>JPD126 (Elementary Japanese 2)</strong> hoặc tương đương: chia thành thạo các thể động từ て, た, ない và thể từ điển, tính từ い/な và các trợ từ lõi. Nên dùng app thẻ ghi nhớ (Anki) để luyện thể khả năng, thể ý chí &amp; từ vựng mỗi ngày.',
   },
   sections: [
-    { title: '📚 Tài liệu & lộ trình|||📚 Materials & path', description: 'Giáo trình, app, từ điển, lộ trình 4 bước.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Nối tiếp JPD126, mục tiêu JLPT N4, trọng tâm thể khả năng, thể ý chí, điều kiện, ơn huệ & kính ngữ.', lessons: [intro] },
-    { title: 'Bài 1 — Giải thích & lý do|||Lesson 1 — Explanation & reason', description: '〜んです, 〜ていただけませんか, 〜てくださいませんか.', lessons: [b1, b1q] },
-    { title: 'Bài 2 — Thử & định|||Lesson 2 — Trying & planning', description: '〜てみます, 〜つもりです, 〜予定です.', lessons: [b2, b2q] },
-    { title: 'Bài 3 — Điều kiện|||Lesson 3 — Conditionals', description: '〜たら, 〜と (điều kiện tự nhiên).', lessons: [b3, b3q] },
-    { title: 'Bài 4 — Nhượng bộ & ngược lại|||Lesson 4 — Concession & contrast', description: '〜ても, 〜のに.', lessons: [b4, b4q] },
-    { title: 'Bài 5 — Thể khả năng & liệt kê|||Lesson 5 — Potential form & listing', description: '可能動詞, 〜し, 見えます/聞こえます.', lessons: [b5, b5q] },
-    { title: 'Bài 6 — Ý chí & dự định|||Lesson 6 — Volition & intention', description: '意向形, 〜ようと思います, 〜つもりです.', lessons: [b6, b6q] },
-    { title: 'Bài 7 — Cho & nhận ơn huệ|||Lesson 7 — Giving & receiving favours', description: 'あげます/もらいます/くれます, 〜てあげる/てもらう/てくれる.', lessons: [b7, b7q] },
-    { title: 'Bài 8 — Kính ngữ cơ bản|||Lesson 8 — Basic keigo', description: '〜れます/られます, お〜します, ございます.', lessons: [b8, b8q] },
+    { title: '📚 Materials & path|||📚 Tài liệu & lộ trình', description: 'Giáo trình, app, từ điển, lộ trình 4 bước.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Nối tiếp JPD126, mục tiêu JLPT N4, trọng tâm thể khả năng, thể ý chí, điều kiện, ơn huệ & kính ngữ.', lessons: [intro] },
+    { title: 'Lesson 1 — Explanation & reason|||Bài 1 — Giải thích & lý do', description: '〜んです, 〜ていただけませんか, 〜てくださいませんか.', lessons: [b1, b1q] },
+    { title: 'Lesson 2 — Trying & planning|||Bài 2 — Thử & định', description: '〜てみます, 〜つもりです, 〜予定です.', lessons: [b2, b2q] },
+    { title: 'Lesson 3 — Conditionals|||Bài 3 — Điều kiện', description: '〜たら, 〜と (điều kiện tự nhiên).', lessons: [b3, b3q] },
+    { title: 'Lesson 4 — Concession & contrast|||Bài 4 — Nhượng bộ & ngược lại', description: '〜ても, 〜のに.', lessons: [b4, b4q] },
+    { title: 'Lesson 5 — Potential form & listing|||Bài 5 — Thể khả năng & liệt kê', description: '可能動詞, 〜し, 見えます/聞こえます.', lessons: [b5, b5q] },
+    { title: 'Lesson 6 — Volition & intention|||Bài 6 — Ý chí & dự định', description: '意向形, 〜ようと思います, 〜つもりです.', lessons: [b6, b6q] },
+    { title: 'Lesson 7 — Giving & receiving favours|||Bài 7 — Cho & nhận ơn huệ', description: 'あげます/もらいます/くれます, 〜てあげる/てもらう/てくれる.', lessons: [b7, b7q] },
+    { title: 'Lesson 8 — Basic keigo|||Bài 8 — Kính ngữ cơ bản', description: '〜れます/られます, お〜します, ございます.', lessons: [b8, b8q] },
   ],
 };

@@ -7,7 +7,7 @@ export default {
     {
       "kind": "FE",
       "code": "SU22Q23",
-      "title": "MLN131 — Quiz Chương 2, Đề SU2022#3|||MLN131 — Quiz Chapter 2, Summer 2022 #3",
+      "title": "MLN131 — Quiz Chapter 2, Summer 2022 #3|||MLN131 — Quiz Chương 2, Đề SU2022#3",
       "description": "Quiz ôn tập chương 2 (18 câu — 2 câu ảnh gốc trống, đã bỏ).|||Quiz ôn tập chương 2 (18 câu).",
       "durationMinutes": 18,
       "totalPoints": 10,

@@ -169,7 +169,7 @@ const c1 = doc('aap301-1-1-process-ips', '1.1 — The investment process & the I
 <div class="callout"><span class="badge">IPS trước, danh mục sau</span> Người quản lý danh mục không bao giờ chọn chứng khoán trước khi có IPS — mọi quyết định phân bổ về sau phải truy ngược được về mục tiêu và ràng buộc trong đó.</div>`,
   ]]);
 
-const c1q = quiz('aap301-quiz-1', 'Quiz 1 — Quy trinh dau tu va IPS|||Quiz 1 — Investment process & IPS', [
+const c1q = quiz('aap301-quiz-1', 'Quiz 1 — Investment process & IPS|||Quiz 1 — Quy trình đầu tư và IPS', [
   { id: 'q1', question: 'Ba buoc cua quy trinh quan ly danh muc la?', options: ['Lap ke hoach, Thuc thi, Phan hoi', 'Mua, Ban, Giu', 'Phan tich, Du bao, Bao cao', 'Thu thap, Xu ly, Luu tru'], correctIndex: 0, explanation: 'Quy trinh gom Lap ke hoach (IPS, ky vong thi truong, phan bo chien luoc), Thuc thi (chon tai san), Phan hoi (giam sat, tai can bang, danh gia).' },
   { id: 'q2', question: 'IPS (Tuyen bo chinh sach dau tu) gom hai phan chinh nao?', options: ['Muc tieu va Rang buoc', 'Loi nhuan va Thue', 'Co phieu va Trai phieu', 'Ngan han va Dai han'], correctIndex: 0, explanation: 'IPS gom Muc tieu (loi nhuan, muc chap nhan rui ro) va Rang buoc (thanh khoan, thoi gian, thue, phap ly, dac thu).' },
   { id: 'q3', question: 'Vi sao phai viet IPS truoc khi chon chung khoan cu the?', options: ['De co van ban dep nop cho khach hang', 'De moi quyet dinh phan bo truy nguoc duoc ve muc tieu va rang buoc cua nha dau tu', 'Vi luat bat buoc moi nuoc', 'De tinh thue thap hon'], correctIndex: 1, explanation: 'IPS la kim chi nam: danh muc phai khop voi nha dau tu, khong phai nguoc lai.' },
@@ -222,7 +222,7 @@ const c2 = doc('aap301-2-1-risk-return', '2.1 — Risk, return & measurement|||2
 <div class="callout"><span class="badge">Chú ý đơn vị</span> Phương sai có đơn vị "phần trăm bình phương", khó diễn giải trực tiếp — luôn quy về độ lệch chuẩn (phần trăm) khi trình bày rủi ro.</div>`,
   ]]);
 
-const c2q = quiz('aap301-quiz-2', 'Quiz 2 — Rui ro va loi nhuan|||Quiz 2 — Risk & return', [
+const c2q = quiz('aap301-quiz-2', 'Quiz 2 — Risk & return|||Quiz 2 — Rủi ro và lợi nhuận', [
   { id: 'q1', question: 'Loi nhuan ky vong E(R) duoc tinh bang cach nao?', options: ['Trung binh cong don gian cua cac loi nhuan', 'Trung binh co trong so xac suat cua cac loi nhuan theo kich ban', 'Loi nhuan cao nhat trong cac kich ban', 'Do lech chuan cua loi nhuan'], correctIndex: 1, explanation: 'E(R) = tong cua [xac suat(i) x loi nhuan(i)] qua tat ca kich ban.' },
   { id: 'q2', question: 'Do lech chuan (SD) lien he the nao voi phuong sai?', options: ['SD la binh phuong cua phuong sai', 'SD la can bac hai cua phuong sai', 'SD va phuong sai khong lien quan', 'SD luon lon hon phuong sai'], correctIndex: 1, explanation: 'SD = sqrt(Phuong sai); SD co cung don vi voi loi nhuan (phan tram) nen de dien giai hon.' },
   { id: 'q3', question: 'He so tuong quan (correlation) giua hai tai san nam trong khoang nao?', options: ['0 den 100', '-1 den +1', 'Khong co gioi han', '0 den 1 mà thoi'], correctIndex: 1, explanation: 'Correlation = Covariance/(SD_A x SD_B), luon nam trong [-1, +1].' },
@@ -277,7 +277,7 @@ Vi du (so lieu gia dinh):
 <div class="callout"><span class="badge">Đa dạng hoá không phải phép màu miễn phí</span> Nó có tác dụng vì tương quan nhỏ hơn +1, không phải vì rủi ro tự nhiên biến mất. Kết hợp hai tài sản có tương quan đúng bằng +1 thì KHÔNG có lợi ích đa dạng hoá nào cả — Var(p) rút gọn về đúng trung bình có trọng số.</div>`,
   ]]);
 
-const c3q = quiz('aap301-quiz-3', 'Quiz 3 — Ly thuyet danh muc hien dai|||Quiz 3 — Modern portfolio theory', [
+const c3q = quiz('aap301-quiz-3', 'Quiz 3 — Modern portfolio theory|||Quiz 3 — Lý thuyết danh mục hiện đại', [
   { id: 'q1', question: 'Yeu to nao trong cong thuc phuong sai danh muc hai tai san the hien loi ich da dang hoa?', options: ['w(A)^2 x Var(A)', 'w(B)^2 x Var(B)', 'So hang hiep phuong sai 2 x w(A) x w(B) x Covariance(A,B)', 'Tong ti trong w(A) + w(B)'], correctIndex: 2, explanation: 'So hang hiep phuong sai am hoac nho hon tuong quan +1 lam giam Var(p) so voi trung binh co trong so gian don.' },
   { id: 'q2', question: 'Neu tuong quan giua hai tai san dung bang +1 thi dieu gi xay ra?', options: ['Rui ro danh muc bang 0', 'Khong co loi ich da dang hoa, Var(p) bang trung binh co trong so gian don', 'Loi nhuan ky vong tang gap doi', 'Danh muc tu dong toi uu'], correctIndex: 1, explanation: 'Tuong quan +1 nghia la hai tai san di chuyen hoan toan cung chieu, khong co gi de trung hoa lan nhau.' },
   { id: 'q3', question: 'Danh muc phuong sai toi thieu la gi?', options: ['Danh muc chi gom mot tai san rui ro nhat', 'Diem tren duong bien hieu qua co rui ro thap nhat co the', 'Danh muc co loi nhuan ky vong cao nhat', 'Danh muc khong co tai san rui ro'], correctIndex: 1, explanation: 'Do la diem duy nhat tren duong bien hieu qua ung voi muc rui ro (Var/SD) thap nhat co the dat duoc.' },
@@ -326,7 +326,7 @@ Vi du (so lieu gia dinh):
 <div class="callout"><span class="badge">Hệ thống vs phi hệ thống</span> Đa dạng hoá (Chương 3) loại gần như hết rủi ro phi hệ thống (đặc thù công ty) trong một danh mục lớn. Phần còn lại — và cũng là phần CAPM/APT định giá — là rủi ro hệ thống mà không đa dạng hoá nào loại bỏ được.</div>`,
   ]]);
 
-const c4q = quiz('aap301-quiz-4', 'Quiz 4 — CAPM va APT|||Quiz 4 — CAPM & APT', [
+const c4q = quiz('aap301-quiz-4', 'Quiz 4 — CAPM & APT|||Quiz 4 — CAPM và APT', [
   { id: 'q1', question: 'Beta trong CAPM do luong dieu gi?', options: ['Tong rui ro cua tai san', 'Rui ro he thong (nhay voi thi truong)', 'Rui ro phi he thong (dac thu cong ty)', 'Ty le co tuc'], correctIndex: 1, explanation: 'Beta = Covariance(Ri,Rm)/Variance(Rm), do do nhay cua tai san voi bien dong thi truong.' },
   { id: 'q2', question: 'Voi Rf=3%, E(Rm)=9%, beta=1.4, loi nhuan yeu cau theo CAPM la bao nhieu?', options: ['9.0%', '11.4%', '12.6%', '6.0%'], correctIndex: 1, explanation: 'E(Ri) = 3% + 1.4 x (9%-3%) = 3% + 8.4% = 11.4%.' },
   { id: 'q3', question: 'Khac biet chinh giua APT va CAPM la gi?', options: ['APT dung nhieu nhan tot rui ro thay vi chi mot nhan to thi truong', 'APT khong can lai suat phi rui ro', 'CAPM dung cho trai phieu, APT dung cho co phieu', 'APT va CAPM giong het nhau'], correctIndex: 0, explanation: 'APT tong quat hoa CAPM bang mo hinh da nhan to (F1, F2, ...) thay vi chi mot nhan to thi truong.' },
@@ -371,7 +371,7 @@ const c5 = doc('aap301-5-1-saa-taa', '5.1 — Strategic vs tactical asset alloca
 <div class="callout"><span class="badge">Biên độ làm hai việc</span> Nó vừa cho người quản lý chiến thuật không gian để hành động theo quan điểm, VỪA tự động buộc giao dịch tái cân bằng nếu thị trường trôi dạt quá xa — kỷ luật chống lại cả hai thái cực.</div>`,
   ]]);
 
-const c5q = quiz('aap301-quiz-5', 'Quiz 5 — SAA vs TAA|||Quiz 5 — Strategic vs tactical allocation', [
+const c5q = quiz('aap301-quiz-5', 'Quiz 5 — Strategic vs tactical allocation|||Quiz 5 — SAA vs TAA', [
   { id: 'q1', question: 'Phan bo tai san chien luoc (SAA) duoc xay dung dua tren gi?', options: ['Tin tuc thi truong tuan nay', 'IPS cua nha dau tu va ky vong thi truong von dai han', 'Gia co phieu hom qua', 'Loi khuyen tu mang xa hoi'], correctIndex: 1, explanation: 'SAA la ti trong muc tieu dai han khop voi IPS (loi nhuan, rui ro, thoi gian) va ky vong dai han.' },
   { id: 'q2', question: 'Bien do tai can bang (+/-5% quanh muc tieu) dung de lam gi?', options: ['Chi de trang tri bao cao', 'Cho phep vi the chien thuat nhung buoc tai can bang khi troi dat qua xa', 'Bat buoc ban het danh muc moi thang', 'Tang phi quan ly quy'], correctIndex: 1, explanation: 'Bien do vua cho khong gian hanh dong theo quan diem, vua tu dong kich hoat tai can bang khi vuot nguong.' },
   { id: 'q3', question: 'Cau truc core-satellite hoat dong the nao?', options: ['Toan bo danh muc deu chu dong', 'Phan loi lon bam chien luoc (thuong thu dong), phan ve tinh nho chu dong theo quan diem', 'Toan bo danh muc deu thu dong', 'Chi dau tu vao mot co phieu duy nhat'], correctIndex: 1, explanation: 'Core bam SAA (thu dong), satellite the hien TAA (chu dong) nhung gioi han quy mo anh huong.' },
@@ -418,7 +418,7 @@ Vi du (so lieu gia dinh, chenh lech loi nhuan Rp - Rb theo quy):
 <div class="callout"><span class="badge">Tracking error thap khong tu dong la tot</span> Tracking error THAP la muc tieu cho quy bi dong/dap khuon chi so, nhung lai la dau hieu "gia danh chu dong" (thu phi chu dong ma hanh xu nhu bi dong) neu quy tu nhan la quan ly chu dong.</div>`,
   ]]);
 
-const c6q = quiz('aap301-quiz-6', 'Quiz 6 — Quan ly danh muc co phieu|||Quiz 6 — Equity portfolio management', [
+const c6q = quiz('aap301-quiz-6', 'Quiz 6 — Equity portfolio management|||Quiz 6 — Quản lý danh mục cổ phiếu', [
   { id: 'q1', question: 'Muc tieu cua quan ly co phieu bi dong la gi?', options: ['Danh bai chi so tham chieu cang nhieu cang tot', 'Mo phong lai chi so tham chieu voi chi phi thap', 'Chi mua co phieu vua IPO', 'Khong giu co phieu nao ca'], correctIndex: 1, explanation: 'Bi dong dap khuon hoac lay mau de bam sat chi so, khong co gang danh bai no.' },
   { id: 'q2', question: 'Phong cach "value" trong quan ly chu dong nghia la gi?', options: ['Mua cong ty tang truong loi nhuan cao', 'Mua co phieu dinh gia re so voi nen tang co ban', 'Chi dau tu trai phieu', 'Sao chep dung ti trong chi so'], correctIndex: 1, explanation: 'Value tim co phieu bi dinh gia thap hon gia tri thuc theo cac chi so co ban.' },
   { id: 'q3', question: 'Tracking error do luong dieu gi?', options: ['Loi nhuan tuyet doi cua danh muc', 'Do lech chuan cua chenh lech loi nhuan danh muc so voi chi so tham chieu', 'So luong co phieu trong danh muc', 'Ty le co tuc'], correctIndex: 1, explanation: 'Tracking error = SD(Rp - Rb); quy bi dong muon no gan 0, quy chu dong chap nhan no cao hon.' },
@@ -475,7 +475,7 @@ Vi du (so lieu gia dinh):
 <div class="callout"><span class="badge">Duration khong phai ky han</span> Duration thường ngắn hơn kỳ hạn danh nghĩa của trái phiếu vì nó tính cả các khoản coupon nhận dọc đường — chỉ trái phiếu zero-coupon mới có duration đúng bằng kỳ hạn.</div>`,
   ]]);
 
-const c7q = quiz('aap301-quiz-7', 'Quiz 7 — Quan ly danh muc trai phieu|||Quiz 7 — Fixed-income portfolio management', [
+const c7q = quiz('aap301-quiz-7', 'Quiz 7 — Fixed-income portfolio management|||Quiz 7 — Quản lý danh mục trái phiếu', [
   { id: 'q1', question: 'Voi duration hieu chinh 7.0 nam va loi suat tang 0.50%, gia trai phieu thay doi khoang bao nhieu?', options: ['+3.5%', '-3.5%', '-7.0%', '+0.5%'], correctIndex: 1, explanation: '% Thay doi gia = -7.0 x 0.50% = -3.5% (gia giam khi loi suat tang).' },
   { id: 'q2', question: 'Mien dich hoa (immunization) danh muc trai phieu nham muc dich gi?', options: ['Toi da hoa loi nhuan bang moi gia', 'Khop duration danh muc voi ngay dao han cua mot khoan no de khoa loi nhuan muc tieu', 'Chi mua trai phieu ky han ngan nhat', 'Tranh hoan toan trai phieu chinh phu'], correctIndex: 1, explanation: 'Khop duration lam gia trai phieu va thu nhap tai dau tu bu tru lan nhau khi lai suat doi.' },
   { id: 'q3', question: 'Chien luoc "barbell" (ta doi) la gi?', options: ['Trai phieu tap trung mot ky han duy nhat', 'Trai phieu trai deu qua nhieu ky han', 'Trai phieu tap trung o hai dau ngan han va dai han, khong co o giua', 'Chi giu tien mat'], correctIndex: 2, explanation: 'Barbell dat trai phieu o hai cuc ngan/dai de vua linh hoat vua co duration dai, khac voi ladder (trai deu) va bullet (tap trung mot diem).' },
@@ -532,7 +532,7 @@ Vi du (so lieu gia dinh, mot nam):
 <div class="callout"><span class="badge">Tái cân bằng là kỷ luật kiểm soát rủi ro</span> Để yên, tài sản thắng lớn sẽ ngày càng chiếm ưu thế trong danh mục, âm thầm đẩy rủi ro vượt mức IPS cho phép. Tái cân bằng bán bớt tài sản thắng và mua thêm tài sản kém hơn — cơ chế hoá nguyên tắc "mua thấp, bán cao" và giữ rủi ro khớp với IPS.</div>`,
   ]]);
 
-const c8q = quiz('aap301-quiz-8', 'Quiz 8 — Danh gia hieu qua va tai can bang|||Quiz 8 — Performance evaluation & rebalancing', [
+const c8q = quiz('aap301-quiz-8', 'Quiz 8 — Performance evaluation & rebalancing|||Quiz 8 — Đánh giá hiệu quả và tái cân bằng', [
   { id: 'q1', question: 'Ty so Sharpe dung loai rui ro nao lam mau so?', options: ['Chi rui ro he thong (beta)', 'Tong rui ro (do lech chuan)', 'Chi rui ro lai suat', 'Khong dung rui ro nao'], correctIndex: 1, explanation: 'Sharpe = (Rp-Rf)/SD(p), dung TONG rui ro nen phu hop khi quy la toan bo danh muc nha dau tu.' },
   { id: 'q2', question: 'Alpha Jensen duong (+) co y nghia gi?', options: ['Quy co rui ro thap hon thi truong', 'Quy dat loi nhuan cao hon muc CAPM yeu cau ung voi beta cua no', 'Quy khong co beta', 'Quy chi dau tu trai phieu'], correctIndex: 1, explanation: 'Alpha = Rp - [Rf + beta x (Rm-Rf)]; duong nghia la vuot troi so voi loi nhuan CAPM yeu cau.' },
   { id: 'q3', question: 'Tai can bang theo bien do (percentage-of-portfolio) kich hoat khi nao?', options: ['Dung dinh ky moi thang bat ke ti trong the nao', 'Khi mot ti trong troi ra ngoai bien do cho phep quanh muc tieu', 'Chi khi nha dau tu yeu cau bang mieng', 'Khong bao gio can tai can bang'], correctIndex: 1, explanation: 'Khac voi tai can bang theo lich, kieu theo bien do chi giao dich khi ti trong vuot nguong da dat truoc.' },
@@ -556,15 +556,15 @@ export default {
     requirements: 'Kiến thức tài chính doanh nghiệp & thống kê cơ bản (giá trị thời gian của tiền, phương sai, độ lệch chuẩn). Nên dùng bảng tính (Excel/Google Sheets) để tự thực hành các ví dụ số.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách kinh điển, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Vì sao danh mục, không phải tài sản đơn lẻ; lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Quy trình đầu tư & IPS|||Chapter 1 — Investment process & IPS', description: 'Lập kế hoạch, thực thi, phản hồi; mục tiêu & ràng buộc trong IPS.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Rủi ro & lợi nhuận|||Chapter 2 — Risk & return', description: 'HPR, lợi nhuận kỳ vọng, phương sai, hiệp phương sai, tương quan.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Lý thuyết danh mục hiện đại|||Chapter 3 — Modern portfolio theory', description: 'Markowitz, phương sai danh mục hai tài sản, đường biên hiệu quả.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — CAPM & APT|||Chapter 4 — CAPM & APT', description: 'Beta, đường thị trường chứng khoán, mô hình đa nhân tố.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Phân bổ chiến lược vs chiến thuật|||Chapter 5 — Strategic vs tactical allocation', description: 'SAA, TAA, biên độ tái cân bằng, core-satellite.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Quản lý danh mục cổ phiếu|||Chapter 6 — Equity portfolio management', description: 'Chủ động vs bị động, tracking error.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Quản lý danh mục trái phiếu|||Chapter 7 — Fixed-income portfolio management', description: 'Duration, convexity, miễn dịch hoá, bullet/barbell/ladder.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Đánh giá hiệu quả & tái cân bằng|||Chapter 8 — Performance evaluation & rebalancing', description: 'Sharpe, Treynor, alpha Jensen, tái cân bằng.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách kinh điển, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Vì sao danh mục, không phải tài sản đơn lẻ; lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Investment process & IPS|||Chương 1 — Quy trình đầu tư & IPS', description: 'Lập kế hoạch, thực thi, phản hồi; mục tiêu & ràng buộc trong IPS.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Risk & return|||Chương 2 — Rủi ro & lợi nhuận', description: 'HPR, lợi nhuận kỳ vọng, phương sai, hiệp phương sai, tương quan.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Modern portfolio theory|||Chương 3 — Lý thuyết danh mục hiện đại', description: 'Markowitz, phương sai danh mục hai tài sản, đường biên hiệu quả.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — CAPM & APT|||Chương 4 — CAPM & APT', description: 'Beta, đường thị trường chứng khoán, mô hình đa nhân tố.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Strategic vs tactical allocation|||Chương 5 — Phân bổ chiến lược vs chiến thuật', description: 'SAA, TAA, biên độ tái cân bằng, core-satellite.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Equity portfolio management|||Chương 6 — Quản lý danh mục cổ phiếu', description: 'Chủ động vs bị động, tracking error.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Fixed-income portfolio management|||Chương 7 — Quản lý danh mục trái phiếu', description: 'Duration, convexity, miễn dịch hoá, bullet/barbell/ladder.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Performance evaluation & rebalancing|||Chương 8 — Đánh giá hiệu quả & tái cân bằng', description: 'Sharpe, Treynor, alpha Jensen, tái cân bằng.', lessons: [c8, c8q] },
   ],
 };

@@ -2096,9 +2096,9 @@ const q1 = quiz('prf193-quiz-1',
   [
     { id: 'q1',
       question: 'Which header must be included to use printf?|||Phải include header nào để dùng printf?',
-      options: ['&lt;iostream&gt;|||&lt;iostream&gt;', '&lt;stdio.h&gt;|||&lt;stdio.h&gt;', '&lt;climits&gt;|||&lt;climits&gt;', 'None — printf is built in|||Không cần — printf có sẵn'],
+      options: ['<iostream>|||<iostream>', '<stdio.h>|||<stdio.h>', '<climits>|||<climits>', 'None — printf is built in|||Không cần — printf có sẵn'],
       correctIndex: 1, points: 1,
-      explanation: 'printf/scanf are declared in &lt;stdio.h&gt;; cout/cin live in &lt;iostream&gt;.|||printf/scanf được khai trong &lt;stdio.h&gt;; cout/cin nằm trong &lt;iostream&gt;.' },
+      explanation: 'printf/scanf are declared in <stdio.h>; cout/cin live in <iostream>.|||printf/scanf được khai trong <stdio.h>; cout/cin nằm trong <iostream>.' },
 
     { id: 'q2',
       question: 'What does this program print?|||Chương trình này in ra gì?',
@@ -2153,9 +2153,9 @@ int main() {
 
     { id: 'q6',
       question: 'Why should you avoid comparing two double values with ==?|||Vì sao không nên so sánh hai giá trị double bằng ==?',
-      options: ['== does not compile for double|||== không biên dịch được với double', 'Because double values are stored with tiny rounding errors, so 0.1 + 0.2 is not exactly 0.3|||Vì double lưu có sai số làm tròn rất nhỏ, nên 0.1 + 0.2 không đúng bằng 0.3', 'Because == is slower than &lt;|||Vì == chậm hơn &lt;', 'Because double cannot hold negative numbers|||Vì double không chứa được số âm'],
+      options: ['== does not compile for double|||== không biên dịch được với double', 'Because double values are stored with tiny rounding errors, so 0.1 + 0.2 is not exactly 0.3|||Vì double lưu có sai số làm tròn rất nhỏ, nên 0.1 + 0.2 không đúng bằng 0.3', 'Because == is slower than <|||Vì == chậm hơn <', 'Because double cannot hold negative numbers|||Vì double không chứa được số âm'],
       correctIndex: 1, points: 1,
-      explanation: 'Printed to 20 digits, 0.1 + 0.2 is 0.30000000000000004441. Compare with a tolerance, for example fabs(x - y) &lt; 1e-9.|||In ra 20 chữ số, 0.1 + 0.2 là 0.30000000000000004441. Hãy so sánh có sai số, ví dụ fabs(x - y) &lt; 1e-9.' },
+      explanation: 'Printed to 20 digits, 0.1 + 0.2 is 0.30000000000000004441. Compare with a tolerance, for example fabs(x - y) < 1e-9.|||In ra 20 chữ số, 0.1 + 0.2 là 0.30000000000000004441. Hãy so sánh có sai số, ví dụ fabs(x - y) < 1e-9.' },
 
     { id: 'q7',
       question: 'What does this program print?|||Chương trình này in ra gì?',
@@ -3351,7 +3351,7 @@ int main() {
       question: 'In the expression f() || g(), when is g() NOT called?|||Trong biểu thức f() || g(), khi nào g() KHÔNG được gọi?',
       options: ['When f() returns false|||Khi f() trả về false', 'When f() returns true|||Khi f() trả về true', 'g() is always called|||g() luôn được gọi', 'Only if g() has no parameters|||Chỉ khi g() không có tham số'],
       correctIndex: 1, points: 1,
-      explanation: 'Short-circuit: for ||, a true left operand already settles the answer, so the right operand is skipped. For &amp;&amp; it is a false left operand that skips the right.|||Ngắt mạch: với ||, vế trái đúng là đã ngã ngũ nên vế phải bị bỏ qua. Với &amp;&amp; thì vế trái sai mới bỏ qua vế phải.' },
+      explanation: 'Short-circuit: for ||, a true left operand already settles the answer, so the right operand is skipped. For && it is a false left operand that skips the right.|||Ngắt mạch: với ||, vế trái đúng là đã ngã ngũ nên vế phải bị bỏ qua. Với && thì vế trái sai mới bỏ qua vế phải.' },
 
     { id: 'q4',
       question: 'What does this program print?|||Chương trình này in ra gì?',
@@ -3394,15 +3394,15 @@ int main() {
 
     { id: 'q7',
       question: 'With int a = 1 and int b = 2, which pair of results is correct?|||Với int a = 1 và int b = 2, cặp kết quả nào đúng?',
-      options: ['a &amp;&amp; b is 0, a &amp; b is 1|||a &amp;&amp; b là 0, a &amp; b là 1', 'a &amp;&amp; b is 1, a &amp; b is 0|||a &amp;&amp; b là 1, a &amp; b là 0', 'both are 1|||cả hai đều là 1', 'both are 0|||cả hai đều là 0'],
+      options: ['a && b is 0, a & b is 1|||a && b là 0, a & b là 1', 'a && b is 1, a & b is 0|||a && b là 1, a & b là 0', 'both are 1|||cả hai đều là 1', 'both are 0|||cả hai đều là 0'],
       correctIndex: 1, points: 1,
-      explanation: '&amp;&amp; is logical: both values are non-zero so it is true = 1. &amp; is bitwise: 01 &amp; 10 have no bit in common, so it is 0.|||&amp;&amp; là logic: cả hai giá trị đều khác 0 nên đúng = 1. &amp; là toán tử bit: 01 &amp; 10 không chung bit nào nên ra 0.' },
+      explanation: '&& is logical: both values are non-zero so it is true = 1. & is bitwise: 01 & 10 have no bit in common, so it is 0.|||&& là logic: cả hai giá trị đều khác 0 nên đúng = 1. & là toán tử bit: 01 & 10 không chung bit nào nên ra 0.' },
 
     { id: 'q8',
       question: 'Which expression correctly tests that diem lies between 5 and 10 inclusive?|||Biểu thức nào kiểm tra đúng rằng diem nằm trong khoảng 5 tới 10, kể cả hai đầu?',
-      options: ['5 &lt;= diem &lt;= 10|||5 &lt;= diem &lt;= 10', 'diem &gt;= 5 &amp; diem &lt;= 10|||diem &gt;= 5 &amp; diem &lt;= 10', 'diem &gt;= 5 &amp;&amp; diem &lt;= 10|||diem &gt;= 5 &amp;&amp; diem &lt;= 10', 'diem &gt;= 5 || diem &lt;= 10|||diem &gt;= 5 || diem &lt;= 10'],
+      options: ['5 <= diem <= 10|||5 <= diem <= 10', 'diem >= 5 & diem <= 10|||diem >= 5 & diem <= 10', 'diem >= 5 && diem <= 10|||diem >= 5 && diem <= 10', 'diem >= 5 || diem <= 10|||diem >= 5 || diem <= 10'],
       correctIndex: 2, points: 1,
-      explanation: 'A chained comparison is evaluated as (5 &lt;= diem) &lt;= 10, which is almost always true; || would accept any number at all; a single &amp; is the bitwise operator. Two comparisons joined by &amp;&amp; is the correct form.|||So sánh dây chuyền bị tính thành (5 &lt;= diem) &lt;= 10, gần như luôn đúng; || thì nhận mọi con số; một dấu &amp; là toán tử bit. Hai phép so sánh nối bằng &amp;&amp; mới là dạng đúng.' },
+      explanation: 'A chained comparison is evaluated as (5 <= diem) <= 10, which is almost always true; || would accept any number at all; a single & is the bitwise operator. Two comparisons joined by && is the correct form.|||So sánh dây chuyền bị tính thành (5 <= diem) <= 10, gần như luôn đúng; || thì nhận mọi con số; một dấu & là toán tử bit. Hai phép so sánh nối bằng && mới là dạng đúng.' },
   ], 540);
 
 const SEC_partA = [

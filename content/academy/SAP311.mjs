@@ -487,7 +487,7 @@ Routing                 -> trình tự các công đoạn + thời gian
 <div class="callout"><span class="badge">Tích hợp</span> PP tiêu thụ vật tư từ MM và tạo ra tồn kho để SD bán; mỗi biến động đều định giá tồn kho ở FI. Đây là nơi kế hoạch gặp kho hàng thực tế.</div>`,
   ]]);
 
-const c7q = quiz('sap311-quiz-7', 'Quiz 7 — PP & kho|||Quiz 7 — PP & inventory', [
+const c7q = quiz('sap311-quiz-7', 'Quiz 7 — PP & inventory|||Quiz 7 — PP & kho', [
   { id: 'q1', question: 'Trong PP, "công thức" liệt kê các linh kiện để làm ra một sản phẩm gọi là?', options: ['Routing', 'Work center', 'Bill of Materials (BOM)', 'Production order'], correctIndex: 2, explanation: 'BOM (danh mục vật tư) là công thức liệt kê linh kiện; routing là trình tự công đoạn, work center là nơi gia công.' },
   { id: 'q2', question: 'Chức năng nào tính toán cần mua gì / làm gì và khi nào để vật tư về đúng lúc?', options: ['MRP (Material Requirements Planning)', 'Availability check', 'Billing', 'Goods issue'], correctIndex: 0, explanation: 'MRP cân nhu cầu với tồn hiện có và sinh ra kế hoạch mua/sản xuất theo thời điểm.' },
   { id: 'q3', question: 'Khi hoàn tất một production order và nhập kho thành phẩm thì?', options: ['Tồn kho giảm', 'Tồn kho thành phẩm tăng và được định giá ở FI', 'Không đổi tồn', 'Chỉ ảnh hưởng SD'], correctIndex: 1, explanation: 'Nhập kho thành phẩm làm tăng tồn và sinh chứng từ định giá ở FI; xuất linh kiện trước đó thì làm giảm tồn nguyên liệu.' },
@@ -572,15 +572,15 @@ export default {
     requirements: 'Không cần biết lập trình. Nên hiểu cơ bản về hoạt động doanh nghiệp (mua, bán, kế toán, kho). Có tài khoản SAP demo/thực hành là một lợi thế nhưng không bắt buộc.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách SAP PRESS, tài liệu chính thức, YouTube, hệ demo, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'ERP là gì, SAP là ai, lộ trình môn.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan ERP & SAP|||Chapter 1 — ERP & SAP overview', description: 'ERP, lịch sử R/3 → S/4HANA.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Kiến trúc & giao diện|||Chapter 2 — Architecture & UI', description: '3 tầng, SAP GUI, Fiori, T-code.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Tổ chức & dữ liệu chủ|||Chapter 3 — Org & master data', description: 'Company code, plant, master data.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Tài chính FI & Kế toán quản trị CO|||Chapter 4 — FI & CO', description: 'G/L, AR/AP, cost/profit center.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Mua hàng & Vật tư MM|||Chapter 5 — Materials Management', description: 'PR→PO→GR→IR, tồn kho.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Bán hàng & Phân phối SD|||Chapter 6 — Sales & Distribution', description: 'Chu trình đơn hàng, giao, hoá đơn.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Sản xuất PP & Kho|||Chapter 7 — Production Planning', description: 'BOM, MRP, production order.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Tích hợp & báo cáo|||Chapter 8 — Integration & reporting', description: 'P2P, O2C, báo cáo & analytics.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách SAP PRESS, tài liệu chính thức, YouTube, hệ demo, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'ERP là gì, SAP là ai, lộ trình môn.', lessons: [intro] },
+    { title: 'Chapter 1 — ERP & SAP overview|||Chương 1 — Tổng quan ERP & SAP', description: 'ERP, lịch sử R/3 → S/4HANA.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Architecture & UI|||Chương 2 — Kiến trúc & giao diện', description: '3 tầng, SAP GUI, Fiori, T-code.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Org & master data|||Chương 3 — Tổ chức & dữ liệu chủ', description: 'Company code, plant, master data.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — FI & CO|||Chương 4 — Tài chính FI & Kế toán quản trị CO', description: 'G/L, AR/AP, cost/profit center.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Materials Management|||Chương 5 — Mua hàng & Vật tư MM', description: 'PR→PO→GR→IR, tồn kho.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Sales & Distribution|||Chương 6 — Bán hàng & Phân phối SD', description: 'Chu trình đơn hàng, giao, hoá đơn.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Production Planning|||Chương 7 — Sản xuất PP & Kho', description: 'BOM, MRP, production order.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Integration & reporting|||Chương 8 — Tích hợp & báo cáo', description: 'P2P, O2C, báo cáo & analytics.', lessons: [c8, c8q] },
   ],
 };

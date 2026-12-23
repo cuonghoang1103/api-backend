@@ -156,9 +156,9 @@ const b1 = doc('jpd116-1-1-kana', 'Lesson 1 — The kana scripts|||Bài 1 — H�
   ]]);
 
 const b1q = quiz('jpd116-quiz-1', 'Quiz 1 — Kana|||Quiz 1 — Chữ kana', [
-  { id: 'q1', question: 'Chữ し đọc là gì?|||How is し read?', options: ['si', 'shi', 'chi', 'tsu'], correctIndex: 1, explanation: 'し = "shi" (không phải "si").' },
-  { id: 'q2', question: 'Dấu dakuten ( ゛) biến か (ka) thành?|||Dakuten turns か (ka) into?', options: ['が (ga)', 'ぱ (pa)', 'きゃ (kya)', 'か (ka)'], correctIndex: 0, explanation: 'Dakuten làm âm đục: か→が.' },
-  { id: 'q3', question: 'Bộ chữ nào dùng cho từ mượn nước ngoài (vd テレビ)?|||Which script is used for loanwords (e.g. テレビ)?', options: ['ひらがな', 'カタカナ', '漢字', 'romaji'], correctIndex: 1, explanation: 'Katakana dùng cho từ mượn/ngoại lai.' },
+  { id: 'q1', question: 'How is し read?|||Chữ し đọc là gì?', options: ['si', 'shi', 'chi', 'tsu'], correctIndex: 1, explanation: 'し = "shi" (không phải "si").' },
+  { id: 'q2', question: 'Dakuten turns か (ka) into?|||Dấu dakuten ( ゛) biến か (ka) thành?', options: ['が (ga)', 'ぱ (pa)', 'きゃ (kya)', 'か (ka)'], correctIndex: 0, explanation: 'Dakuten làm âm đục: か→が.' },
+  { id: 'q3', question: 'Which script is used for loanwords (e.g. テレビ)?|||Bộ chữ nào dùng cho từ mượn nước ngoài (vd テレビ)?', options: ['ひらがな', 'カタカナ', '漢字', 'romaji'], correctIndex: 1, explanation: 'Katakana dùng cho từ mượn/ngoại lai.' },
 ]);
 
 const b2 = doc('jpd116-2-1-greetings', 'Lesson 2 — Greetings & self-introduction|||Bài 2 — Chào hỏi & giới thiệu',
@@ -219,9 +219,9 @@ B: はじめまして。田中です。よろしく おねがいします。
   ]]);
 
 const b2q = quiz('jpd116-quiz-2', 'Quiz 2 — Greetings|||Quiz 2 — Chào hỏi', [
-  { id: 'q1', question: 'Câu chào buổi sáng lịch sự là?|||The polite morning greeting is?', options: ['こんばんは', 'おはようございます', 'さようなら', 'すみません'], correctIndex: 1, explanation: 'おはようございます = chào buổi sáng.' },
-  { id: 'q2', question: 'Trong わたしは タンです, trợ từ は được đọc là?|||In わたしは タンです, the particle は is read as?', options: ['ha', 'wa', 'ga', 'ba'], correctIndex: 1, explanation: 'は làm trợ từ chủ đề đọc là "wa".' },
-  { id: 'q3', question: 'Đuôi 〜さん được dùng khi nào?|||When do you use the 〜さん suffix?', options: ['Sau tên mình|||After your own name', 'Sau tên người khác để lịch sự|||After another person\'s name, politely', 'Trước động từ|||Before a verb', 'Cuối câu hỏi|||At the end of a question'], correctIndex: 1, explanation: 'さん thêm sau tên người khác, không thêm vào tên mình.' },
+  { id: 'q1', question: 'The polite morning greeting is?|||Câu chào buổi sáng lịch sự là?', options: ['こんばんは', 'おはようございます', 'さようなら', 'すみません'], correctIndex: 1, explanation: 'おはようございます = chào buổi sáng.' },
+  { id: 'q2', question: 'In わたしは タンです, the particle は is read as?|||Trong わたしは タンです, trợ từ は được đọc là?', options: ['ha', 'wa', 'ga', 'ba'], correctIndex: 1, explanation: 'は làm trợ từ chủ đề đọc là "wa".' },
+  { id: 'q3', question: 'When do you use the 〜さん suffix?|||Đuôi 〜さん được dùng khi nào?', options: ['After your own name|||Sau tên mình', 'After another person\'s name, politely|||Sau tên người khác để lịch sự', 'Before a verb|||Trước động từ', 'At the end of a question|||Cuối câu hỏi'], correctIndex: 1, explanation: 'さん thêm sau tên người khác, không thêm vào tên mình.' },
 ]);
 
 const b3 = doc('jpd116-3-1-kore-sore-are', 'Lesson 3 — What is this?|||Bài 3 — Đây là gì',
@@ -292,9 +292,9 @@ B: わたしの かばんです。 Watashi no kaban desu.
   ]]);
 
 const b3q = quiz('jpd116-quiz-3', 'Quiz 3 — This/that|||Quiz 3 — Chỉ định', [
-  { id: 'q1', question: 'Từ nào nghĩa là "cái này" (gần người nói)?|||Which word means "this" (near the speaker)?', options: ['これ', 'それ', 'あれ', 'どれ'], correctIndex: 0, explanation: 'これ = cái này, gần người nói.' },
-  { id: 'q2', question: 'Để biến これは ほんです thành câu hỏi, ta thêm gì ở cuối?|||To make これは ほんです a question, add what at the end?', options: ['ね', 'か', 'よ', 'の'], correctIndex: 1, explanation: 'Thêm か vào cuối câu để hỏi.' },
-  { id: 'q3', question: '"Sách của tôi" viết đúng là?|||"My book" is correctly written as?', options: ['わたし ほん', 'わたしは ほん', 'わたしの ほん', 'ほんの わたし'], correctIndex: 2, explanation: 'の nối sở hữu: わたしの ほん.' },
+  { id: 'q1', question: 'Which word means "this" (near the speaker)?|||Từ nào nghĩa là "cái này" (gần người nói)?', options: ['これ', 'それ', 'あれ', 'どれ'], correctIndex: 0, explanation: 'これ = cái này, gần người nói.' },
+  { id: 'q2', question: 'To make これは ほんです a question, add what at the end?|||Để biến これは ほんです thành câu hỏi, ta thêm gì ở cuối?', options: ['ね', 'か', 'よ', 'の'], correctIndex: 1, explanation: 'Thêm か vào cuối câu để hỏi.' },
+  { id: 'q3', question: '"My book" is correctly written as?|||"Sách của tôi" viết đúng là?', options: ['わたし ほん', 'わたしは ほん', 'わたしの ほん', 'ほんの わたし'], correctIndex: 2, explanation: 'の nối sở hữu: わたしの ほん.' },
 ]);
 
 const b4 = doc('jpd116-4-1-numbers-time', 'Lesson 4 — Numbers & time|||Bài 4 — Số & thời gian',
@@ -353,9 +353,9 @@ Lớp học từ 9 giờ đến 3 giờ.
   ]]);
 
 const b4q = quiz('jpd116-quiz-4', 'Quiz 4 — Numbers & time|||Quiz 4 — Số & giờ', [
-  { id: 'q1', question: 'Số 7 đọc phổ biến là gì?|||How is the number 7 commonly read?', options: ['ろく (roku)', 'なな / しち (nana/shichi)', 'きゅう (kyū)', 'はち (hachi)'], correctIndex: 1, explanation: '7 = なな hoặc しち.' },
-  { id: 'q2', question: 'Muốn hỏi "Bây giờ mấy giờ?" ta nói?|||To ask "What time is it now?" you say?', options: ['いま なんじですか', 'いま どこですか', 'これは なんですか', 'なんの ほんですか'], correctIndex: 0, explanation: 'いま なんじですか = bây giờ mấy giờ.' },
-  { id: 'q3', question: 'Cặp trợ từ nào nghĩa là "từ ... đến ..."?|||Which particle pair means "from ... to ..."?', options: ['は / を', 'から / まで', 'の / に', 'と / も'], correctIndex: 1, explanation: 'から = từ, まで = đến.' },
+  { id: 'q1', question: 'How is the number 7 commonly read?|||Số 7 đọc phổ biến là gì?', options: ['ろく (roku)', 'なな / しち (nana/shichi)', 'きゅう (kyū)', 'はち (hachi)'], correctIndex: 1, explanation: '7 = なな hoặc しち.' },
+  { id: 'q2', question: 'To ask "What time is it now?" you say?|||Muốn hỏi "Bây giờ mấy giờ?" ta nói?', options: ['いま なんじですか', 'いま どこですか', 'これは なんですか', 'なんの ほんですか'], correctIndex: 0, explanation: 'いま なんじですか = bây giờ mấy giờ.' },
+  { id: 'q3', question: 'Which particle pair means "from ... to ..."?|||Cặp trợ từ nào nghĩa là "từ ... đến ..."?', options: ['は / を', 'から / まで', 'の / に', 'と / も'], correctIndex: 1, explanation: 'から = từ, まで = đến.' },
 ]);
 
 const b5 = doc('jpd116-5-1-place-existence', 'Lesson 5 — Places & existence|||Bài 5 — Địa điểm & tồn tại',
@@ -418,9 +418,9 @@ B: あそこです。            Asoko desu.
   ]]);
 
 const b5q = quiz('jpd116-quiz-5', 'Quiz 5 — Existence|||Quiz 5 — Tồn tại', [
-  { id: 'q1', question: 'Động từ nào dùng cho vật vô tri (sách, bàn)?|||Which verb is used for inanimate things (books, desks)?', options: ['います', 'あります', 'します', 'いきます'], correctIndex: 1, explanation: 'あります dùng cho vật vô tri.' },
-  { id: 'q2', question: '"Trong phòng có con mèo" — chọn câu đúng.|||"There is a cat in the room" — pick the correct sentence.', options: ['へやに ねこが います', 'へやに ねこが あります', 'ねこは へやです', 'へやの ねこです'], correctIndex: 0, explanation: 'Mèo là vật sống → います; nơi chốn dùng に.' },
-  { id: 'q3', question: 'Trợ từ nào đánh dấu nơi chốn tồn tại?|||Which particle marks the place of existence?', options: ['を', 'に', 'の', 'は'], correctIndex: 1, explanation: 'に đánh dấu nơi chốn với あります/います.' },
+  { id: 'q1', question: 'Which verb is used for inanimate things (books, desks)?|||Động từ nào dùng cho vật vô tri (sách, bàn)?', options: ['います', 'あります', 'します', 'いきます'], correctIndex: 1, explanation: 'あります dùng cho vật vô tri.' },
+  { id: 'q2', question: '"There is a cat in the room" — pick the correct sentence.|||"Trong phòng có con mèo" — chọn câu đúng.', options: ['へやに ねこが います', 'へやに ねこが あります', 'ねこは へやです', 'へやの ねこです'], correctIndex: 0, explanation: 'Mèo là vật sống → います; nơi chốn dùng に.' },
+  { id: 'q3', question: 'Which particle marks the place of existence?|||Trợ từ nào đánh dấu nơi chốn tồn tại?', options: ['を', 'に', 'の', 'は'], correctIndex: 1, explanation: 'に đánh dấu nơi chốn với あります/います.' },
 ]);
 
 const b6 = doc('jpd116-6-1-verbs', 'Lesson 6 — Verbs & daily activities|||Bài 6 — Động từ & hoạt động',
@@ -483,9 +483,9 @@ Hôm qua tôi đọc sách ở thư viện.
   ]]);
 
 const b6q = quiz('jpd116-quiz-6', 'Quiz 6 — Verbs|||Quiz 6 — Động từ', [
-  { id: 'q1', question: 'Dạng quá khứ khẳng định của たべます là?|||The past affirmative of たべます is?', options: ['たべません', 'たべました', 'たべませんでした', 'たべます'], correctIndex: 1, explanation: '〜ます → 〜ました (quá khứ khẳng định).' },
-  { id: 'q2', question: 'Trợ từ nào đánh dấu tân ngữ trực tiếp?|||Which particle marks the direct object?', options: ['で', 'を', 'に', 'へ'], correctIndex: 1, explanation: 'を đánh dấu tân ngữ (đọc "o").' },
-  { id: 'q3', question: '"Ăn ở nhà hàng" — trợ từ nào đứng sau レストラン?|||"Eat at a restaurant" — which particle follows レストラン?', options: ['を', 'の', 'で', 'は'], correctIndex: 2, explanation: 'で đánh dấu nơi diễn ra hành động.' },
+  { id: 'q1', question: 'The past affirmative of たべます is?|||Dạng quá khứ khẳng định của たべます là?', options: ['たべません', 'たべました', 'たべませんでした', 'たべます'], correctIndex: 1, explanation: '〜ます → 〜ました (quá khứ khẳng định).' },
+  { id: 'q2', question: 'Which particle marks the direct object?|||Trợ từ nào đánh dấu tân ngữ trực tiếp?', options: ['で', 'を', 'に', 'へ'], correctIndex: 1, explanation: 'を đánh dấu tân ngữ (đọc "o").' },
+  { id: 'q3', question: '"Eat at a restaurant" — which particle follows レストラン?|||"Ăn ở nhà hàng" — trợ từ nào đứng sau レストラン?', options: ['を', 'の', 'で', 'は'], correctIndex: 2, explanation: 'で đánh dấu nơi diễn ra hành động.' },
 ]);
 
 const b7 = doc('jpd116-7-1-adjectives', 'Lesson 7 — Adjectives|||Bài 7 — Tính từ',
@@ -538,9 +538,9 @@ const b7 = doc('jpd116-7-1-adjectives', 'Lesson 7 — Adjectives|||Bài 7 — T�
   ]]);
 
 const b7q = quiz('jpd116-quiz-7', 'Quiz 7 — Adjectives|||Quiz 7 — Tính từ', [
-  { id: 'q1', question: 'Tính từ nào là tính từ loại な?|||Which is a な-adjective?', options: ['たかい', 'おいしい', 'きれい', 'ちいさい'], correctIndex: 2, explanation: 'きれい là tính từ な (thêm な trước danh từ).' },
-  { id: 'q2', question: 'Phủ định của たかいです (đắt) là?|||The negative of たかいです (expensive) is?', options: ['たかくないです', 'たかいじゃありません', 'たかでした', 'たかません'], correctIndex: 0, explanation: 'Tính từ い bỏ い thêm くない: たかくないです.' },
-  { id: 'q3', question: 'Mẫu câu nói "Tôi thích ~" dùng trợ từ nào trước 好きです?|||Which particle comes before 好きです to say "I like ~"?', options: ['を', 'が', 'に', 'で'], correctIndex: 1, explanation: '〜が すきです: đối tượng ưa thích đứng trước が.' },
+  { id: 'q1', question: 'Which is a な-adjective?|||Tính từ nào là tính từ loại な?', options: ['たかい', 'おいしい', 'きれい', 'ちいさい'], correctIndex: 2, explanation: 'きれい là tính từ な (thêm な trước danh từ).' },
+  { id: 'q2', question: 'The negative of たかいです (expensive) is?|||Phủ định của たかいです (đắt) là?', options: ['たかくないです', 'たかいじゃありません', 'たかでした', 'たかません'], correctIndex: 0, explanation: 'Tính từ い bỏ い thêm くない: たかくないです.' },
+  { id: 'q3', question: 'Which particle comes before 好きです to say "I like ~"?|||Mẫu câu nói "Tôi thích ~" dùng trợ từ nào trước 好きです?', options: ['を', 'が', 'に', 'で'], correctIndex: 1, explanation: '〜が すきです: đối tượng ưa thích đứng trước が.' },
 ]);
 
 const b8 = doc('jpd116-8-1-going-inviting', 'Lesson 8 — Going & inviting|||Bài 8 — Đi lại & mời rủ',
@@ -605,9 +605,9 @@ B: いいですね。行きましょう。
   ]]);
 
 const b8q = quiz('jpd116-quiz-8', 'Quiz 8 — Going & inviting|||Quiz 8 — Đi lại & mời rủ', [
-  { id: 'q1', question: 'Trợ từ nào đánh dấu đích đến (đọc "e")?|||Which particle marks the destination (read "e")?', options: ['で', 'を', 'へ', 'が'], correctIndex: 2, explanation: 'へ đánh dấu hướng/đích đến, đọc là "e".' },
-  { id: 'q2', question: '"Đi bằng tàu điện" — trợ từ nào sau でんしゃ?|||"Go by train" — which particle follows でんしゃ?', options: ['で', 'へ', 'に', 'を'], correctIndex: 0, explanation: 'で đánh dấu phương tiện: でんしゃで.' },
-  { id: 'q3', question: 'Đuôi nào nghĩa là "cùng ~ nào" (rủ làm chung)?|||Which ending means "let\'s ~"?', options: ['〜ませんでした', '〜ましょう', '〜ました', 'です'], correctIndex: 1, explanation: '〜ましょう = "cùng ~ nào".' },
+  { id: 'q1', question: 'Which particle marks the destination (read "e")?|||Trợ từ nào đánh dấu đích đến (đọc "e")?', options: ['で', 'を', 'へ', 'が'], correctIndex: 2, explanation: 'へ đánh dấu hướng/đích đến, đọc là "e".' },
+  { id: 'q2', question: '"Go by train" — which particle follows でんしゃ?|||"Đi bằng tàu điện" — trợ từ nào sau でんしゃ?', options: ['で', 'へ', 'に', 'を'], correctIndex: 0, explanation: 'で đánh dấu phương tiện: でんしゃで.' },
+  { id: 'q3', question: 'Which ending means "let\'s ~"?|||Đuôi nào nghĩa là "cùng ~ nào" (rủ làm chung)?', options: ['〜ませんでした', '〜ましょう', '〜ました', 'です'], correctIndex: 1, explanation: '〜ましょう = "cùng ~ nào".' },
 ]);
 
 export default {
@@ -628,15 +628,15 @@ export default {
     requirements: 'Không cần kiến thức tiếng Nhật trước. Nên cài app thẻ ghi nhớ (Anki) để luyện kana &amp; từ vựng mỗi ngày.',
   },
   sections: [
-    { title: '📚 Tài liệu & lộ trình|||📚 Materials & path', description: 'Giáo trình, app, từ điển, lộ trình 4 bước.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Mục tiêu N5, ba hệ chữ, cách học.', lessons: [intro] },
-    { title: 'Bài 1 — Hệ chữ kana|||Lesson 1 — Kana', description: 'Hiragana, katakana, âm đục, trường âm, âm ngắt.', lessons: [b1, b1q] },
-    { title: 'Bài 2 — Chào hỏi & giới thiệu|||Lesson 2 — Greetings', description: 'Chào hỏi, わたしは〜です, さん.', lessons: [b2, b2q] },
-    { title: 'Bài 3 — Đây là gì|||Lesson 3 — What is this?', description: 'これ/それ/あれ, ですか, trợ từ の.', lessons: [b3, b3q] },
-    { title: 'Bài 4 — Số & thời gian|||Lesson 4 — Numbers & time', description: 'Số đếm, 〜時〜分, から/まで.', lessons: [b4, b4q] },
-    { title: 'Bài 5 — Địa điểm & tồn tại|||Lesson 5 — Places & existence', description: 'ここ/そこ/あそこ, あります/います, に.', lessons: [b5, b5q] },
-    { title: 'Bài 6 — Động từ & hoạt động|||Lesson 6 — Verbs', description: 'Thể ます, を, で, thời/thể.', lessons: [b6, b6q] },
-    { title: 'Bài 7 — Tính từ|||Lesson 7 — Adjectives', description: 'Tính từ い/な, phủ định, 〜が好きです.', lessons: [b7, b7q] },
-    { title: 'Bài 8 — Đi lại & mời rủ|||Lesson 8 — Going & inviting', description: '行きます/来ます/帰ります, へ, で, ませんか/ましょう.', lessons: [b8, b8q] },
+    { title: '📚 Materials & path|||📚 Tài liệu & lộ trình', description: 'Giáo trình, app, từ điển, lộ trình 4 bước.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Mục tiêu N5, ba hệ chữ, cách học.', lessons: [intro] },
+    { title: 'Lesson 1 — Kana|||Bài 1 — Hệ chữ kana', description: 'Hiragana, katakana, âm đục, trường âm, âm ngắt.', lessons: [b1, b1q] },
+    { title: 'Lesson 2 — Greetings|||Bài 2 — Chào hỏi & giới thiệu', description: 'Chào hỏi, わたしは〜です, さん.', lessons: [b2, b2q] },
+    { title: 'Lesson 3 — What is this?|||Bài 3 — Đây là gì', description: 'これ/それ/あれ, ですか, trợ từ の.', lessons: [b3, b3q] },
+    { title: 'Lesson 4 — Numbers & time|||Bài 4 — Số & thời gian', description: 'Số đếm, 〜時〜分, から/まで.', lessons: [b4, b4q] },
+    { title: 'Lesson 5 — Places & existence|||Bài 5 — Địa điểm & tồn tại', description: 'ここ/そこ/あそこ, あります/います, に.', lessons: [b5, b5q] },
+    { title: 'Lesson 6 — Verbs|||Bài 6 — Động từ & hoạt động', description: 'Thể ます, を, で, thời/thể.', lessons: [b6, b6q] },
+    { title: 'Lesson 7 — Adjectives|||Bài 7 — Tính từ', description: 'Tính từ い/な, phủ định, 〜が好きです.', lessons: [b7, b7q] },
+    { title: 'Lesson 8 — Going & inviting|||Bài 8 — Đi lại & mời rủ', description: '行きます/来ます/帰ります, へ, で, ませんか/ましょう.', lessons: [b8, b8q] },
   ],
 };

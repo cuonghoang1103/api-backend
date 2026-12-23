@@ -205,8 +205,8 @@ export default {
           {
             question: 'You add a Tailwind class to a component but it does not apply. What is the first thing to check?|||Bạn thêm một lớp Tailwind vào một component nhưng nó không áp. Kiểm gì TRƯỚC?',
             options: [
-              'Whether the rule was generated at all — <code>grep -c &quot;that-class&quot; out.css</code>. If zero, nothing downstream matters, and the fix depends on WHY it was not generated (dynamic name, off-scale value, unsupported modifier, broken glob)|||Xem quy tắc có được phát sinh không — <code>grep -c &quot;that-class&quot; out.css</code>. Nếu 0, mọi thứ xuôi dòng vô nghĩa, và bản vá phụ thuộc TẠI SAO nó không được sinh (tên động, giá trị ngoài thang, bổ từ không hỗ trợ, glob hỏng)',
-              'Add <code>!important</code> to force it|||Thêm <code>!important</code> để ép',
+              'Whether the rule was generated at all — `grep -c "that-class" out.css`. If zero, nothing downstream matters, and the fix depends on WHY it was not generated (dynamic name, off-scale value, unsupported modifier, broken glob)|||Xem quy tắc có được phát sinh không — `grep -c "that-class" out.css`. Nếu 0, mọi thứ xuôi dòng vô nghĩa, và bản vá phụ thuộc TẠI SAO nó không được sinh (tên động, giá trị ngoài thang, bổ từ không hỗ trợ, glob hỏng)',
+              'Add `!important` to force it|||Thêm `!important` để ép',
               'Restart the dev server — Tailwind caching|||Khởi động lại dev server — Tailwind cache',
               'Check whether Tailwind is installed|||Xem Tailwind đã cài chưa',
             ],
@@ -214,31 +214,31 @@ export default {
             points: 1,
           },
           {
-            question: 'You write <code>&lt;div class=&quot;mt-8 mt-32&quot;&gt;</code>. Which utility applies, and why?|||Bạn viết <code>&lt;div class=&quot;mt-8 mt-32&quot;&gt;</code>. Utility nào áp, và tại sao?',
+            question: 'You write `<div class="mt-8 mt-32">`. Which utility applies, and why?|||Bạn viết `<div class="mt-8 mt-32">`. Utility nào áp, và tại sao?',
             options: [
-              '<code>mt-8</code> — Tailwind sorts utilities as strings, and &quot;8&quot; sorts after &quot;32&quot;. The later-emitted utility wins the tie. Written order in the class attribute plays no role|||<code>mt-8</code> — Tailwind sắp utility theo chuỗi, và &quot;8&quot; đứng sau &quot;32&quot;. Utility phát sinh sau thắng khi hoà. Thứ tự viết trong thuộc tính class không có vai trò',
-              '<code>mt-32</code> — the larger value always wins|||<code>mt-32</code> — giá trị lớn hơn luôn thắng',
-              '<code>mt-32</code> — written last, so applied last|||<code>mt-32</code> — viết cuối nên áp cuối',
-              '<code>mt-8</code> — the smaller value beats the larger|||<code>mt-8</code> — giá trị nhỏ hơn thắng',
+              '`mt-8` — Tailwind sorts utilities as strings, and "8" sorts after "32". The later-emitted utility wins the tie. Written order in the class attribute plays no role|||`mt-8` — Tailwind sắp utility theo chuỗi, và "8" đứng sau "32". Utility phát sinh sau thắng khi hoà. Thứ tự viết trong thuộc tính class không có vai trò',
+              '`mt-32` — the larger value always wins|||`mt-32` — giá trị lớn hơn luôn thắng',
+              '`mt-32` — written last, so applied last|||`mt-32` — viết cuối nên áp cuối',
+              '`mt-8` — the smaller value beats the larger|||`mt-8` — giá trị nhỏ hơn thắng',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'Where does <code>@layer components</code> live in the built Tailwind 3 CSS?|||<code>@layer components</code> nằm ở đâu trong CSS Tailwind 3 đã dựng?',
+            question: 'Where does `@layer components` live in the built Tailwind 3 CSS?|||`@layer components` nằm ở đâu trong CSS Tailwind 3 đã dựng?',
             options: [
-              'Nowhere — Tailwind 3 STRIPS <code>@layer</code> from output entirely. It is a build-time relocation instruction, not a real CSS cascade layer. <code>grep -c &quot;@layer&quot; out.css</code> returns 0|||Không đâu — Tailwind 3 XOÁ <code>@layer</code> khỏi đầu ra hoàn toàn. Nó là chỉ thị DI DỜI lúc dựng, không phải cascade layer CSS thật. <code>grep -c &quot;@layer&quot; out.css</code> trả 0',
-              'Between <code>@layer base</code> and <code>@layer utilities</code>|||Giữa <code>@layer base</code> và <code>@layer utilities</code>',
-              'Wrapped in a real <code>@layer components</code> rule|||Bọc trong một quy tắc <code>@layer components</code> thật',
+              'Nowhere — Tailwind 3 STRIPS `@layer` from output entirely. It is a build-time relocation instruction, not a real CSS cascade layer. `grep -c "@layer" out.css` returns 0|||Không đâu — Tailwind 3 XOÁ `@layer` khỏi đầu ra hoàn toàn. Nó là chỉ thị DI DỜI lúc dựng, không phải cascade layer CSS thật. `grep -c "@layer" out.css` trả 0',
+              'Between `@layer base` and `@layer utilities`|||Giữa `@layer base` và `@layer utilities`',
+              'Wrapped in a real `@layer components` rule|||Bọc trong một quy tắc `@layer components` thật',
               'At the top of the file as a comment|||Ở đầu file như một chú thích',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'Your config has <code>text: { muted: &quot;var(--text-muted)&quot; }</code>. What happens when someone writes <code>text-text-muted/70</code>?|||Config của bạn có <code>text: { muted: &quot;var(--text-muted)&quot; }</code>. Chuyện gì xảy ra khi ai đó viết <code>text-text-muted/70</code>?',
+            question: 'Your config has `text: { muted: "var(--text-muted)" }`. What happens when someone writes `text-text-muted/70`?|||Config của bạn có `text: { muted: "var(--text-muted)" }`. Chuyện gì xảy ra khi ai đó viết `text-text-muted/70`?',
             options: [
-              'Nothing — the class is not generated at all. Opacity modifiers only work when the token uses the <code>&lt;alpha-value&gt;</code> placeholder or bare RGB channels. Text renders at 100% opacity, silently|||Không gì — lớp không được sinh ra. Bổ từ độ mờ chỉ chạy khi token dùng placeholder <code>&lt;alpha-value&gt;</code> hoặc kênh RGB trần. Chữ vẽ ở 100% độ mờ, âm thầm',
+              'Nothing — the class is not generated at all. Opacity modifiers only work when the token uses the `<alpha-value>` placeholder or bare RGB channels. Text renders at 100% opacity, silently|||Không gì — lớp không được sinh ra. Bổ từ độ mờ chỉ chạy khi token dùng placeholder `<alpha-value>` hoặc kênh RGB trần. Chữ vẽ ở 100% độ mờ, âm thầm',
               'It renders at 70% opacity as expected|||Nó vẽ ở 70% độ mờ đúng như kỳ vọng',
               'Tailwind throws a build error|||Tailwind báo lỗi build',
               'It renders at 30% opacity (inverted)|||Nó vẽ ở 30% (đảo ngược)',
@@ -247,10 +247,10 @@ export default {
             points: 1,
           },
           {
-            question: 'A rule at specificity 0,2,1 is wrapped in <code>@layer components</code>. A utility at 0,1,0 sits in <code>@layer utilities</code>. Which wins?|||Một quy tắc ở độ đặc hiệu 0,2,1 bọc trong <code>@layer components</code>. Một utility ở 0,1,0 nằm trong <code>@layer utilities</code>. Cái nào thắng?',
+            question: 'A rule at specificity 0,2,1 is wrapped in `@layer components`. A utility at 0,1,0 sits in `@layer utilities`. Which wins?|||Một quy tắc ở độ đặc hiệu 0,2,1 bọc trong `@layer components`. Một utility ở 0,1,0 nằm trong `@layer utilities`. Cái nào thắng?',
             options: [
               'The 0,2,1 rule — layering only decides TIES on specificity. Higher specificity always wins, regardless of layer|||Quy tắc 0,2,1 — layer chỉ quyết định khi độ đặc hiệu HOÀ. Cao hơn luôn thắng, bất kể layer',
-              'The utility — <code>@layer utilities</code> is emitted last|||Utility — <code>@layer utilities</code> phát sinh cuối',
+              'The utility — `@layer utilities` is emitted last|||Utility — `@layer utilities` phát sinh cuối',
               'Neither — they conflict and browser picks randomly|||Không cái nào — xung đột và trình duyệt chọn ngẫu nhiên',
               'The utility — utilities always beat layered rules|||Utility — utility luôn thắng quy tắc trong layer',
             ],
@@ -258,10 +258,10 @@ export default {
             points: 1,
           },
           {
-            question: 'Setting <code>--text-primary</code> on a container reaches every descendant. Why is that the mechanism CSS variables win against utilities?|||Đặt <code>--text-primary</code> trên một vùng chứa với tới mọi con cháu. Vì sao đó là cơ chế biến CSS thắng utility?',
+            question: 'Setting `--text-primary` on a container reaches every descendant. Why is that the mechanism CSS variables win against utilities?|||Đặt `--text-primary` trên một vùng chứa với tới mọi con cháu. Vì sao đó là cơ chế biến CSS thắng utility?',
             options: [
               'Because custom properties INHERIT — one declaration on the container reaches every descendant at any depth without a single descendant selector. Utilities cannot do this without touching each child|||Vì thuộc tính tuỳ biến KẾ THỪA — một khai báo trên vùng chứa với tới mọi con cháu ở bất kỳ độ sâu mà không cần selector con cháu nào. Utility không làm được vậy nếu không đụng từng con',
-              'Because <code>!important</code> is applied automatically to CSS variables|||Vì <code>!important</code> tự áp cho biến CSS',
+              'Because `!important` is applied automatically to CSS variables|||Vì `!important` tự áp cho biến CSS',
               'Because CSS variables have higher specificity than utilities|||Vì biến CSS có độ đặc hiệu cao hơn utility',
               'Because Tailwind resolves variables at build time|||Vì Tailwind giải variable lúc dựng',
             ],
@@ -269,10 +269,10 @@ export default {
             points: 1,
           },
           {
-            question: 'You build the CSS: 371 KB raw, 45 KB gzipped, 3.664 rules. What is the practical next step for size?|||Bạn dựng CSS: 371 KB thô, 45 KB gzip, 3.664 quy tắc. Bước thực dụng tiếp theo cho kích thước là gì?',
+            question: 'You build the CSS: 371 KB raw, 45 KB gzipped, 3,664 rules. What is the practical next step for size?|||Bạn dựng CSS: 371 KB thô, 45 KB gzip, 3.664 quy tắc. Bước thực dụng tiếp theo cho kích thước là gì?',
             options: [
               'Enable compression and cache-immutable headers (two config lines), then STOP. At 45 KB the remaining leverage is in fonts and images, not CSS. Compression is 99% of the available win|||Bật nén và header cache-immutable (hai dòng cấu hình), rồi DỪNG. Ở 45 KB thì đòn bẩy còn lại nằm ở font và ảnh, không phải CSS. Nén là 99% cái lợi có sẵn',
-              'Disable Preflight to recover 6,5%|||Tắt Preflight để lấy lại 6,5%',
+              'Disable Preflight to recover 6.5%|||Tắt Preflight để lấy lại 6,5%',
               'Split CSS per route to reduce initial payload|||Chẻ CSS theo route để giảm payload đầu',
               'Add a safelist so classes are not accidentally purged|||Thêm safelist để lớp không bị purge nhầm',
             ],
@@ -282,7 +282,7 @@ export default {
           {
             question: 'Your CI reports the CSS build got 36× faster overnight. Which measurement do you check FIRST?|||CI báo bản dựng CSS đột nhiên nhanh gấp 36 lần qua đêm. Bạn kiểm phép đo NÀO trước?',
             options: [
-              'The rule count and byte total — a broken <code>content</code> glob emits ~10 KB and ZERO rules, matching Preflight alone. Fast is the symptom; scanning nothing is the cause|||Số quy tắc và tổng byte — một glob <code>content</code> hỏng phát ra ~10 KB và KHÔNG quy tắc, chỉ bằng Preflight. Nhanh là triệu chứng; không quét gì mới là nguyên nhân',
+              'The rule count and byte total — a broken `content` glob emits ~10 KB and ZERO rules, matching Preflight alone. Fast is the symptom; scanning nothing is the cause|||Số quy tắc và tổng byte — một glob `content` hỏng phát ra ~10 KB và KHÔNG quy tắc, chỉ bằng Preflight. Nhanh là triệu chứng; không quét gì mới là nguyên nhân',
               'Nothing — a faster build is unambiguously good news|||Không gì — build nhanh hơn là tin tốt không cần bàn',
               'Whether the CI machine got a hardware upgrade|||Xem máy CI có nâng cấp phần cứng không',
               'The npm cache — a warm cache runs faster|||Cache npm — cache ấm chạy nhanh hơn',
@@ -296,17 +296,17 @@ export default {
               'All three are the ONE text token that keeps the same hex in both themes — so it cannot have been tuned for either background, and it fails on the harder background of each|||Cả ba đều là token chữ DUY NHẤT giữ nguyên hex ở cả hai theme — nên nó không thể đã được tinh chỉnh cho nền nào, và trượt trên nền khó hơn của mỗi bên',
               'All three are in the dark theme|||Cả ba đều ở theme tối',
               'All three use arbitrary hex values, not tokens|||Cả ba đều dùng hex tuỳ ý, không phải token',
-              'All three use <code>text-xs</code> — small text always fails|||Cả ba đều dùng <code>text-xs</code> — chữ nhỏ luôn trượt',
+              'All three use `text-xs` — small text always fails|||Cả ba đều dùng `text-xs` — chữ nhỏ luôn trượt',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: '76% of dynamic className strings bypass <code>twMerge</code>. What does that mean when a consumer passes <code>className</code> to a component?|||76% chuỗi className động bỏ qua <code>twMerge</code>. Nghĩa gì khi consumer truyền <code>className</code> vào một component?',
+            question: '76% of dynamic className strings bypass `twMerge`. What does that mean when a consumer passes `className` to a component?|||76% chuỗi className động bỏ qua `twMerge`. Nghĩa gì khi consumer truyền `className` vào một component?',
             options: [
-              'The consumer&#39;s override often loses — both classes are emitted, and Tailwind&#39;s emission order (not source order) decides which wins. The component looks like it accepts overrides but does not, reliably|||Override của consumer thường THUA — cả hai lớp đều được phát ra, và thứ tự phát sinh của Tailwind (không phải thứ tự viết) quyết định. Component nhìn như nhận override nhưng không, một cách ổn định',
-              'The consumer&#39;s override always wins — <code>className</code> is applied last|||Override của consumer luôn thắng — <code>className</code> áp cuối cùng',
-              'Nothing — <code>twMerge</code> is a nice-to-have, not required|||Không gì — <code>twMerge</code> là nên-có, không bắt buộc',
+              'The consumer\'s override often loses — both classes are emitted, and Tailwind\'s emission order (not source order) decides which wins. The component looks like it accepts overrides but does not, reliably|||Override của consumer thường THUA — cả hai lớp đều được phát ra, và thứ tự phát sinh của Tailwind (không phải thứ tự viết) quyết định. Component nhìn như nhận override nhưng không, một cách ổn định',
+              'The consumer\'s override always wins — `className` is applied last|||Override của consumer luôn thắng — `className` áp cuối cùng',
+              'Nothing — `twMerge` is a nice-to-have, not required|||Không gì — `twMerge` là nên-có, không bắt buộc',
               'The component throws a runtime error|||Component ném lỗi runtime',
             ],
             correctIndex: 0,
@@ -315,19 +315,19 @@ export default {
           {
             question: 'Reduced-motion respect requires... where should you look FIRST to audit it in a codebase?|||Tôn trọng chuyển động giảm đòi hỏi... bạn nhìn ở đâu TRƯỚC để soát nó trong một kho?',
             options: [
-              'The CSS <code>@media (prefers-reduced-motion: reduce)</code> blocks — many codebases guard motion centrally there, not via <code>motion-reduce:</code> utilities scattered on JSX. Auditing utilities alone gives false negatives|||Các khối CSS <code>@media (prefers-reduced-motion: reduce)</code> — nhiều kho chặn chuyển động tập trung ở đó, không qua utility <code>motion-reduce:</code> rải trên JSX. Soát chỉ utility cho ra âm tính giả',
-              'The <code>tailwind.config.ts</code> — animations declared without a guard|||<code>tailwind.config.ts</code> — animation khai mà không có lưới chắn',
-              'The <code>package.json</code> — for the <code>framer-motion</code> version|||<code>package.json</code> — xem version <code>framer-motion</code>',
-              'The <code>meta</code> tag in <code>&lt;head&gt;</code>|||Thẻ <code>meta</code> trong <code>&lt;head&gt;</code>',
+              'The CSS `@media (prefers-reduced-motion: reduce)` blocks — many codebases guard motion centrally there, not via `motion-reduce:` utilities scattered on JSX. Auditing utilities alone gives false negatives|||Các khối CSS `@media (prefers-reduced-motion: reduce)` — nhiều kho chặn chuyển động tập trung ở đó, không qua utility `motion-reduce:` rải trên JSX. Soát chỉ utility cho ra âm tính giả',
+              'The `tailwind.config.ts` — animations declared without a guard|||`tailwind.config.ts` — animation khai mà không có lưới chắn',
+              'The `package.json` — for the `framer-motion` version|||`package.json` — xem version `framer-motion`',
+              'The `meta` tag in `<head>`|||Thẻ `meta` trong `<head>`',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'Sixty of the 526 <code>outline-none</code> uses do NOT replace the focus ring. Which element type dominates that count?|||Sáu mươi trong 526 lượt <code>outline-none</code> KHÔNG vẽ lại vòng focus. Loại phần tử nào chiếm ưu thế trong con số ấy?',
+            question: 'Sixty of the 526 `outline-none` uses do NOT replace the focus ring. Which element type dominates that count?|||Sáu mươi trong 526 lượt `outline-none` KHÔNG vẽ lại vòng focus. Loại phần tử nào chiếm ưu thế trong con số ấy?',
             options: [
-              'Inputs (<code>input</code>/<code>textarea</code>/<code>select</code>) — 58 of the 72, which is exactly where keyboard users must see focus to know where they are typing|||Ô nhập (<code>input</code>/<code>textarea</code>/<code>select</code>) — 58 trong 72, đúng chỗ người dùng bàn phím phải thấy focus để biết đang gõ ở đâu',
-              'Icons and decorative <code>div</code>s|||Icon và <code>div</code> trang trí',
+              'Inputs (`input`/`textarea`/`select`) — 58 of the 72, which is exactly where keyboard users must see focus to know where they are typing|||Ô nhập (`input`/`textarea`/`select`) — 58 trong 72, đúng chỗ người dùng bàn phím phải thấy focus để biết đang gõ ở đâu',
+              'Icons and decorative `div`s|||Icon và `div` trang trí',
               'Buttons — designers dislike browser default rings|||Nút — thiết kế không thích vòng mặc định trình duyệt',
               'Modal wrappers — modals steal focus programmatically|||Wrapper modal — modal đoạt focus bằng mã',
             ],

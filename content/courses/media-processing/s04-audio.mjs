@@ -1411,7 +1411,7 @@ một lớp — cả hai phía đều đã hỗ trợ sẵn qua trường &#96;a
             correctIndex: 0, points: 1,
           },
           {
-            question: 'Why does <code>makerlab/audio.ts</code> try mpg123 before ffmpeg, when ffmpeg can do the same job?|||Vì sao <code>makerlab/audio.ts</code> thử mpg123 trước ffmpeg, khi ffmpeg làm được cùng việc đó?',
+            question: 'Why does `makerlab/audio.ts` try mpg123 before ffmpeg, when ffmpeg can do the same job?|||Vì sao `makerlab/audio.ts` thử mpg123 trước ffmpeg, khi ffmpeg làm được cùng việc đó?',
             options: [
               'Container size: the production image installs only mpg123 (~1.5 MB for one job) instead of ffmpeg (~80 MB) — a 78.5 MB saving on every pull and deploy. ffmpeg is second so developer machines, which usually have ffmpeg and rarely have mpg123, still work locally with nothing installed. The probe result is memoized so the ENOENT is paid once, not per request.|||Kích thước container: image production chỉ cài mpg123 (~1,5 MB cho một việc) thay vì ffmpeg (~80 MB) — tiết kiệm 78,5 MB mỗi lần pull và deploy. ffmpeg đứng thứ hai để máy lập trình viên, vốn thường có ffmpeg và hiếm khi có mpg123, vẫn chạy được ở local mà không cài gì. Kết quả dò được nhớ lại nên ENOENT chỉ trả một lần, không phải mỗi request.',
               'mpg123 produces higher quality PCM than ffmpeg|||mpg123 sinh PCM chất lượng cao hơn ffmpeg',

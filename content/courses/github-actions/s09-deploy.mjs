@@ -1915,7 +1915,7 @@ ${slide('ga-09', 28, 'Bảng tra nhanh Chương 9')}
               "failure() is only true for the job's last step, so the extra condition is required for syntax|||failure() chỉ đúng với bước cuối của job, nên điều kiện thêm là bắt buộc về cú pháp",
               "outcome makes the rollback run even when the job is cancelled|||outcome khiến rollback chạy cả khi job bị huỷ",
               "failure() would also be true if an EARLIER step failed (e.g. the artifact download) — rolling back a swap that never happened is its own incident|||failure() cũng đúng khi một bước TRƯỚC hỏng (vd tải artifact) — rollback một cú tráo chưa từng xảy ra là một sự cố riêng",
-              "steps.&lt;id&gt;.outcome is faster to evaluate than failure()|||steps.&lt;id&gt;.outcome được tính nhanh hơn failure()",
+              "steps.<id>.outcome is faster to evaluate than failure()|||steps.<id>.outcome được tính nhanh hơn failure()",
             ],
             correctIndex: 2,
             points: 1,

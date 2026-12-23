@@ -346,11 +346,11 @@ export default {
     requirements: 'Đã học Java (PRO192) và SQL/CSDL (DBI202). Cần JDK, Apache Tomcat, một IDE (IntelliJ/Eclipse/NetBeans) và một database (MySQL).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Java web chạy thế nào, 9 CLO, lộ trình.', lessons: [intro] },
-    { title: 'Chương 1 — Servlet|||Chapter 1 — Servlets', description: 'Request/response, doGet/doPost, deploy.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — JSP, EL & JSTL|||Chapter 2 — JSP, EL & JSTL', description: 'View động, EL, JSTL, forward.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — JDBC & session|||Chapter 3 — JDBC & session', description: 'PreparedStatement, session/cookie.', lessons: [c3, c3e, c3q] },
-    { title: 'Chương 4 — MVC, JPA & AI|||Chapter 4 — MVC, JPA & AI', description: 'Kiến trúc MVC, JPA, dùng AI.', lessons: [c4, c4q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Java web chạy thế nào, 9 CLO, lộ trình.', lessons: [intro] },
+    { title: 'Chapter 1 — Servlets|||Chương 1 — Servlet', description: 'Request/response, doGet/doPost, deploy.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — JSP, EL & JSTL|||Chương 2 — JSP, EL & JSTL', description: 'View động, EL, JSTL, forward.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — JDBC & session|||Chương 3 — JDBC & session', description: 'PreparedStatement, session/cookie.', lessons: [c3, c3e, c3q] },
+    { title: 'Chapter 4 — MVC, JPA & AI|||Chương 4 — MVC, JPA & AI', description: 'Kiến trúc MVC, JPA, dùng AI.', lessons: [c4, c4q] },
   ],
 };

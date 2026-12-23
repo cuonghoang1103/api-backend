@@ -292,10 +292,10 @@ export default {
     requirements: 'Đã học PRU221m/FGU301 hoặc thành thạo C# + Unity cơ bản. Cần Unity + gói Netcode for GameObjects.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Từ chạy được tới chuyên nghiệp.', lessons: [intro] },
-    { title: 'Chương 1 — SOLID|||Chapter 1 — SOLID principles', description: '5 nguyên tắc cho mã sạch.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Design pattern nâng cao|||Chapter 2 — Advanced patterns', description: 'Command/Strategy/Factory/State/Decorator.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Multiplayer & hiệu năng|||Chapter 3 — Networking & performance', description: 'Netcode/Relay, Profiler, tối ưu.', lessons: [c3, c3q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Từ chạy được tới chuyên nghiệp.', lessons: [intro] },
+    { title: 'Chapter 1 — SOLID principles|||Chương 1 — SOLID', description: '5 nguyên tắc cho mã sạch.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Advanced patterns|||Chương 2 — Design pattern nâng cao', description: 'Command/Strategy/Factory/State/Decorator.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Networking & performance|||Chương 3 — Multiplayer & hiệu năng', description: 'Netcode/Relay, Profiler, tối ưu.', lessons: [c3, c3q] },
   ],
 };

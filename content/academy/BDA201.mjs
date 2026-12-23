@@ -125,7 +125,7 @@ const c2 = doc('bda201-2-1-data-collection-cleaning', '2.1 — Collecting, clean
   ]]);
 
 const c2q = quiz('bda201-quiz-2', 'Quiz 2 — Data collection & cleaning|||Quiz 2 — Thu thập & làm sạch dữ liệu', [
-  { id: 'q1', question: 'Dữ liệu từ lượt click, lượt xem trang thuộc nguồn nào?', options: ['Giao dịch (transactional)', 'Web &amp; app analytics', 'Khảo sát', 'Bên thứ ba'], correctIndex: 1, explanation: 'Click, page view, thời gian phiên là dữ liệu web/app analytics.' },
+  { id: 'q1', question: 'Dữ liệu từ lượt click, lượt xem trang thuộc nguồn nào?', options: ['Giao dịch (transactional)', 'Web & app analytics', 'Khảo sát', 'Bên thứ ba'], correctIndex: 1, explanation: 'Click, page view, thời gian phiên là dữ liệu web/app analytics.' },
   { id: 'q2', question: 'Một đơn hàng "gõ nhầm" giá trị cực lớn làm lệch trung bình gọi là?', options: ['Giá trị thiếu', 'Trùng lặp', 'Ngoại lệ (outlier)', 'Định dạng không nhất quán'], correctIndex: 2, explanation: 'Outlier là giá trị bất thường, cần kiểm tra trước khi loại bỏ.' },
   { id: 'q3', question: 'Vì sao KHÔNG nên xoá ngoại lệ ngay lập tức?', options: ['Ngoại lệ luôn là lỗi nhập liệu', 'Ngoại lệ có thể là dữ liệu thật, cần kiểm tra trước', 'Xoá ngoại lệ vi phạm pháp luật', 'Excel không cho phép xoá dòng'], correctIndex: 1, explanation: 'Một số ngoại lệ phản ánh sự kiện thật (đơn hàng lớn có thật) chứ không phải lỗi.' },
 ]);
@@ -525,15 +525,15 @@ export default {
     requirements: 'Kiến thức tin học văn phòng cơ bản (Excel). Không cần biết lập trình trước; SQL được dạy từ đầu.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Business analytics là gì, ba loại phân tích, lộ trình môn học.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan phân tích|||Chapter 1 — Analytics overview', description: 'Mô tả/dự báo/kê đơn, quy trình phân tích.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Thu thập & làm sạch dữ liệu|||Chapter 2 — Data collection & cleaning', description: 'Nguồn dữ liệu, lỗi chất lượng, kỹ thuật làm sạch.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Thống kê mô tả & trực quan hoá|||Chapter 3 — Descriptive stats & viz', description: 'Mean/median/mode, độ lệch chuẩn, chọn biểu đồ.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Excel nâng cao & PivotTable|||Chapter 4 — Advanced Excel & PivotTables', description: 'Hàm VLOOKUP/SUMIFS, PivotTable, slicer.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Truy vấn SQL|||Chapter 5 — SQL queries', description: 'SELECT/WHERE/GROUP BY/JOIN, hàm tổng hợp.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Dashboard & BI|||Chapter 6 — Dashboards & BI', description: 'Power BI/Tableau, star schema, thiết kế dashboard.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Hồi quy & phân khúc khách hàng|||Chapter 7 — Regression & segmentation', description: 'Hồi quy tuyến tính, R², RFM.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Kể chuyện bằng dữ liệu|||Chapter 8 — Data storytelling', description: 'Cấu trúc câu chuyện dữ liệu, tránh biểu đồ gây hiểu lầm, trình bày quyết định.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Business analytics là gì, ba loại phân tích, lộ trình môn học.', lessons: [intro] },
+    { title: 'Chapter 1 — Analytics overview|||Chương 1 — Tổng quan phân tích', description: 'Mô tả/dự báo/kê đơn, quy trình phân tích.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Data collection & cleaning|||Chương 2 — Thu thập & làm sạch dữ liệu', description: 'Nguồn dữ liệu, lỗi chất lượng, kỹ thuật làm sạch.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Descriptive stats & viz|||Chương 3 — Thống kê mô tả & trực quan hoá', description: 'Mean/median/mode, độ lệch chuẩn, chọn biểu đồ.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Advanced Excel & PivotTables|||Chương 4 — Excel nâng cao & PivotTable', description: 'Hàm VLOOKUP/SUMIFS, PivotTable, slicer.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — SQL queries|||Chương 5 — Truy vấn SQL', description: 'SELECT/WHERE/GROUP BY/JOIN, hàm tổng hợp.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Dashboards & BI|||Chương 6 — Dashboard & BI', description: 'Power BI/Tableau, star schema, thiết kế dashboard.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Regression & segmentation|||Chương 7 — Hồi quy & phân khúc khách hàng', description: 'Hồi quy tuyến tính, R², RFM.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Data storytelling|||Chương 8 — Kể chuyện bằng dữ liệu', description: 'Cấu trúc câu chuyện dữ liệu, tránh biểu đồ gây hiểu lầm, trình bày quyết định.', lessons: [c8, c8q] },
   ],
 };

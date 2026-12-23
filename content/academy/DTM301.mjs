@@ -401,8 +401,8 @@ const c6 = doc('dtm301-6-1-association-rules', '6.1 — Association rules & mark
   ]]);
 
 const c6q = quiz('dtm301-quiz-6', 'Quiz 6 — Association rules|||Quiz 6 — Luật kết hợp', [
-  { id: 'q1', question: 'Confidence(A -&gt; B) đo điều gì?', options: ['Tỉ lệ giao dịch chứa A và B trên tổng số giao dịch', 'Trong các giao dịch có mua A, bao nhiêu phần trăm cũng mua B', 'Số lượng mặt hàng B bán được trong ngày', 'Giá trung bình của mặt hàng A'], correctIndex: 1, explanation: 'Confidence = P(B|A) — điều kiện: đã biết A xuất hiện, xác suất B cũng xuất hiện.' },
-  { id: 'q2', question: 'Một luật A -&gt; B có confidence cao nhưng lift ≈ 1 nghĩa là gì?', options: ['Luật này chắc chắn đúng và có giá trị kinh doanh cao', 'B có thể chỉ là món phổ biến, được mua nhiều dù có A hay không — luật không phản ánh liên kết thật', 'Support(A) bằng 0', 'Cần tăng số giao dịch lên gấp đôi'], correctIndex: 1, explanation: 'Lift so sánh confidence với mức phổ biến nền của B; lift ≈ 1 nghĩa là A không thực sự làm tăng khả năng mua B.' },
+  { id: 'q1', question: 'Confidence(A -> B) đo điều gì?', options: ['Tỉ lệ giao dịch chứa A và B trên tổng số giao dịch', 'Trong các giao dịch có mua A, bao nhiêu phần trăm cũng mua B', 'Số lượng mặt hàng B bán được trong ngày', 'Giá trung bình của mặt hàng A'], correctIndex: 1, explanation: 'Confidence = P(B|A) — điều kiện: đã biết A xuất hiện, xác suất B cũng xuất hiện.' },
+  { id: 'q2', question: 'Một luật A -> B có confidence cao nhưng lift ≈ 1 nghĩa là gì?', options: ['Luật này chắc chắn đúng và có giá trị kinh doanh cao', 'B có thể chỉ là món phổ biến, được mua nhiều dù có A hay không — luật không phản ánh liên kết thật', 'Support(A) bằng 0', 'Cần tăng số giao dịch lên gấp đôi'], correctIndex: 1, explanation: 'Lift so sánh confidence với mức phổ biến nền của B; lift ≈ 1 nghĩa là A không thực sự làm tăng khả năng mua B.' },
   { id: 'q3', question: 'Apriori dùng tính chất nào để tránh phải kiểm tra mọi tổ hợp mặt hàng?', options: ['Mọi tập con của một itemset thường xuyên cũng phải thường xuyên', 'Mọi mặt hàng đều có support bằng nhau', 'Chỉ cần xét đúng 2 mặt hàng mỗi lần', 'Dữ liệu giao dịch luôn được sắp xếp theo giá'], correctIndex: 0, explanation: 'Tính chất này cho phép cắt nhánh: nếu một tập con không thường xuyên, tập cha chứa nó cũng không thể thường xuyên.' },
 ]);
 
@@ -516,15 +516,15 @@ export default {
     requirements: 'Thống kê cơ bản (trung bình, phương sai, xác suất) và một môn nền quản trị kinh doanh/hệ thống thông tin. Không cần biết lập trình trước, nhưng nên làm quen WEKA hoặc Python/pandas để thực hành.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách tham khảo, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Data mining là gì, vì sao doanh nghiệp cần, lộ trình môn.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan & CRISP-DM|||Chapter 1 — Overview & CRISP-DM', description: 'KDD, 6 giai đoạn CRISP-DM, vòng lặp.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Tiền xử lý dữ liệu|||Chapter 2 — Data preprocessing', description: 'Missing values, outliers, chuẩn hoá, feature engineering.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Phân lớp|||Chapter 3 — Classification', description: 'Decision tree, kNN, Naive Bayes.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Hồi quy & dự báo|||Chapter 4 — Regression & forecasting', description: 'Hồi quy tuyến tính, R², dự báo chuỗi thời gian.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Phân cụm|||Chapter 5 — Clustering', description: 'k-means, phân cụm phân tầng, phân khúc khách hàng.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Luật kết hợp|||Chapter 6 — Association rules', description: 'Support/confidence/lift, Apriori, market basket.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Đánh giá mô hình|||Chapter 7 — Model evaluation', description: 'Train/test, cross-validation, ma trận nhầm lẫn, overfitting.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Ứng dụng kinh doanh & đạo đức|||Chapter 8 — Business applications & ethics', description: 'Churn, phân khúc khách hàng, dự báo bán hàng, đạo đức dữ liệu.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách tham khảo, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Data mining là gì, vì sao doanh nghiệp cần, lộ trình môn.', lessons: [intro] },
+    { title: 'Chapter 1 — Overview & CRISP-DM|||Chương 1 — Tổng quan & CRISP-DM', description: 'KDD, 6 giai đoạn CRISP-DM, vòng lặp.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Data preprocessing|||Chương 2 — Tiền xử lý dữ liệu', description: 'Missing values, outliers, chuẩn hoá, feature engineering.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Classification|||Chương 3 — Phân lớp', description: 'Decision tree, kNN, Naive Bayes.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Regression & forecasting|||Chương 4 — Hồi quy & dự báo', description: 'Hồi quy tuyến tính, R², dự báo chuỗi thời gian.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Clustering|||Chương 5 — Phân cụm', description: 'k-means, phân cụm phân tầng, phân khúc khách hàng.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Association rules|||Chương 6 — Luật kết hợp', description: 'Support/confidence/lift, Apriori, market basket.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Model evaluation|||Chương 7 — Đánh giá mô hình', description: 'Train/test, cross-validation, ma trận nhầm lẫn, overfitting.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Business applications & ethics|||Chương 8 — Ứng dụng kinh doanh & đạo đức', description: 'Churn, phân khúc khách hàng, dự báo bán hàng, đạo đức dữ liệu.', lessons: [c8, c8q] },
   ],
 };

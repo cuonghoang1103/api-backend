@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/py-07-3.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('py-07-3', 'Parametrized tests', 'Test tham số hoá', [
+  [1, 'Parametrized tests', 'Test tham số hoá',
+    '<p>Every rule has borders: 2 kg, 60 minutes, the 31st. Three copied test functions differ by one number, and nobody sees it any more.</p>',
+    '<p>Luật nào cũng có ranh giới: 2 kg, 60 phút, ngày 31. Ba hàm test chép ra thì chỉ khác nhau một con số, chẳng ai còn nhìn thấy.</p>'],
+  [2, 'Three cases at every border', 'Mỗi ranh giới ba ca',
+    '<p>⏸ One of these five expectations is wrong. Which one? Calculate the last two lines: 15,000 or 25,000 as a base, plus 5,000 for every kg above two.</p>',
+    '<p>⏸ Một trong năm kết quả mong đợi bị sai. Dòng nào? Tính hai dòng cuối: gốc 15.000 hoặc 25.000, cộng 5.000 cho mỗi kg quá hai.</p>'],
+  [3, 'Every row is its own test', 'Mỗi dòng là một test riêng',
+    '<p>One red case does not hide the others, and <code>pytest -k outer</code> runs just the cases with this word.</p>',
+    '<p>Một ca đỏ không che các ca khác, và <code>pytest -k outer</code> chỉ chạy đúng những ca có chữ đó.</p>'],
+  [4, 'We know it is broken', 'Biết là hỏng rồi',
+    '<p>With <code>strict = true</code>, a repaired case becomes an error, so that somebody removes the label.</p>',
+    '<p>Có <code>strict = true</code> thì ca đã sửa xong biến thành lỗi, để có người nhớ gỡ nhãn.</p>'],
+  [5, 'Cases that the office writes', 'Ca do văn phòng tự điền',
+    '<p>The people who know the rules can read and extend this table without knowing Python.</p>',
+    '<p>Những người nắm luật đọc được và điền thêm được bảng này mà không cần biết Python.</p>'],
+  [6, 'Let the machine invent cases', 'Để máy tự nghĩ ra ca',
+    '<p>Hypothesis tries a hundred ugly values and shrinks the failure to the smallest example. Useful laws: there and back gives the same; the parts add up to the total.</p>',
+    '<p>Hypothesis thử một trăm giá trị xấu xí rồi thu gọn chỗ hỏng về ví dụ nhỏ nhất. Tính chất hay dùng: đi rồi về thì như cũ; các phần cộng lại bằng tổng.</p>'],
+  [7, 'Trap: the test calculates the answer', 'Bẫy: test tự tính lấy đáp án',
+    '<p>Every comparison with nan is false, so the check “weight above 0” lets it through.</p>',
+    '<p>So sánh nào với nan cũng ra sai, nên phép kiểm “cân nặng phải trên 0” cho nó lọt qua.</p>'],
+  [8, 'Practice: the refund', 'Thực hành: khoản hoàn tiền',
+    '<p>Thirty minutes. Done when seven tests are green.</p>',
+    '<p>Ba mươi phút. Đạt khi bảy test xanh.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next: replace the clock and the partner, inside one test only.</p>',
+    '<p>Bài sau: thay đồng hồ và đối tác, chỉ trong một test.</p>'],
+]);

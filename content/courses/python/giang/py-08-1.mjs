@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/py-08-1.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('py-08-1', 'Your first API call with httpx', 'Gọi API đầu tiên với httpx', [
+  [1, 'Your first API call with httpx', 'Gọi API đầu tiên với httpx',
+    '<p>For practice there is a small partner on your own computer: <code>partner.py</code> from the lesson. It needs no key, has no limit, and misbehaves on command.</p>',
+    '<p>Để tập thì có một đối tác nhỏ ngay trên máy bạn: tệp <code>partner.py</code> trong bài. Không cần khoá, không giới hạn, và biết giở chứng theo lệnh.</p>'],
+  [2, 'The first call', 'Lời gọi đầu tiên',
+    '<p>One client for the whole program: it keeps the connection open and carries the address, the time limit and the headers.</p>',
+    '<p>Cả chương trình dùng một client: nó giữ kết nối mở, mang theo địa chỉ, giới hạn thời gian và header.</p>'],
+  [3, 'How long do you wait?', 'Bạn chịu chờ bao lâu?',
+    '<p>For a limit on the whole call, wait for <code>asyncio.timeout</code> in Chapter 9.</p>',
+    '<p>Muốn giới hạn cả lời gọi thì đợi <code>asyncio.timeout</code> ở Chương 9.</p>'],
+  [4, '200 is not yet good data', '200 chưa phải là dữ liệu tốt',
+    '<p>⏸ Without this check, where would you notice the HTML page? Three functions later, as <code>KeyError: amount</code>.</p>',
+    '<p>⏸ Không kiểm thì bao giờ bạn mới nhận ra trang HTML đó? Ba hàm sau, dưới dạng <code>KeyError: amount</code>.</p>'],
+  [5, 'Large files flow', 'Tệp lớn thì cho chảy',
+    '<p>As in lesson 5.2, write to a <code>.part</code> file first and rename it at the end.</p>',
+    '<p>Như ở Bài 5.2, hãy ghi vào tệp <code>.part</code> trước rồi đổi tên ở cuối.</p>'],
+  [6, 'And requests?', 'Còn requests?',
+    '<p>In a program with <code>requests</code>, add <code>timeout=</code> to every call. That is the best five-minute repair there is.</p>',
+    '<p>Gặp chương trình dùng <code>requests</code> thì thêm <code>timeout=</code> vào mọi lời gọi. Năm phút đó đáng giá nhất.</p>'],
+  [7, 'Trap: httpx.get in a loop', 'Bẫy: httpx.get trong vòng lặp',
+    '<p>In the cloud, one special address even hands out the keys of the machine. It is one of the most expensive holes of recent years.</p>',
+    '<p>Trên đám mây còn có một địa chỉ đặc biệt đưa luôn khoá của máy. Đây là một trong những lỗ hổng đắt giá nhất mấy năm nay.</p>'],
+  [8, 'Practice: a city report', 'Thực hành: báo cáo theo thành phố',
+    '<p>Thirty minutes. Hue has no orders: that is a result, not an error.</p>',
+    '<p>Ba mươi phút. Huế không có đơn nào: đó là một kết quả, không phải lỗi.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next: the network will fail. Decide now what happens then.</p>',
+    '<p>Bài sau: mạng chắc chắn sẽ hỏng. Hãy quyết từ bây giờ lúc đó làm gì.</p>'],
+]);

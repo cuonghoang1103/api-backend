@@ -4575,3 +4575,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `content/academy/swp391/deCuongMoi.mjs` giữ bảng so sánh hai bản, checklist mốc 1 theo đề cương và bài 0.9; thêm câu nhắc ở bài 0.2, 4.1, 6.1, 7.2; 19 câu quiz ghi rõ nguồn hoặc sửa lời giải.
 - **Ảnh hưởng:** cần seed lại SWP391 (thêm một bài đọc). Video bài 0.1 và checklist vẫn nói theo slide.
 - **Bài học:** môn có hai nguồn khác nhau thì ghi rõ từng nguồn, đừng gọi bản kia là sai.
+
+## 23/12/2026 — Chứng nhận chấm cả câu nâng cao ngoài đề (CNNANGCAO2312)
+- **Triệu chứng:** học FER202 đúng hết câu trong môn vẫn chỉ được 73% ở chương 12 và A1, 47% ở A3, 0% ở A2, nên không bao giờ đủ mốc 80% của chứng nhận.
+- **Nguyên nhân:** `src/services/chungNhan/dieuKien.ts` lấy mọi câu của quiz làm mẫu số, không biết câu nào có nhãn "Nâng cao, ngoài đề".
+- **Cách sửa:** `src/services/course/cauNangCao.ts` nhận nhãn ở một chỗ và chấm lại riêng câu trong môn từ câu trả lời đã lưu; chương toàn câu nâng cao thì bỏ qua. Trang chứng nhận ghi "Câu nâng cao không tính".
+- **Ảnh hưởng:** không migration. Tờ đã cấp giữ nguyên. Lượt làm trước khi đề đổi vẫn theo tỉ lệ đã ghi, muốn tính lại thì làm lại quiz. Quiz không có nhãn cho kết quả y như cũ.
+- **Bài học:** thêm loại câu mới vào quiz thì xem ngay chỗ nào đang lấy điểm quiz để xét điều kiện.

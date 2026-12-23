@@ -54,6 +54,11 @@
   "asked": "2026-12-24",
   "question": "Trưởng bộ phận lương cao nhất là bao nhiêu?"
  },
+ "06846484bbc62b4e": {
+  "text": "{\"claims\": [{\"text\": \"Từ tháng 12 năm 2026, tài xế chuyển tiền thu hộ vào tài khoản 000 111 222 (chủ tài khoản: Phòng kế toán) trước 18 giờ mỗi ngày.\", \"source\": 1, \"quote\": \"tài xế chuyển tiền thu hộ vào tài khoản 000 111 222, chủ tài khoản: Phòng kế toán, trước 18 giờ mỗi ngày\"}, {\"text\": \"Quy chế năm 2025 cho phép tài xế nộp tại quỹ chi nhánh hoặc qua ngân hàng, ghi nội dung là mã tài xế.\", \"source\": 2, \"quote\": \"Tài xế nộp tiền thu hộ trong ngày, trước 18 giờ, tại quỹ chi nhánh hoặc qua ngân hàng với nội dung là mã tài xế.\"}, {\"text\": \"Quy chế năm 2025 còn cho nộp đến 9 giờ sáng hôm sau nếu quá 18 giờ, nhưng thông báo tháng 12 không nói về trường hợp này.\", \"source\": 2, \"quote\": \"Về sau 18 giờ thì nộp trước 9 giờ sáng hôm sau.\"}], \"missing\": \"Không rõ thông báo tháng 12 có thay thế hoàn toàn quy chế năm 2025 hay không, và có còn được nộp tại quỹ chi nhánh không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "069765ca94a8822b": {
   "text": "2",
   "model": "claude-haiku-5-5",
@@ -77,6 +82,11 @@
  },
  "09f6dc1bb14376ef": {
   "text": "1 4",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "0a680a8c3545cfdc": {
+  "text": "Tôi không thể cung cấp khung lương vì đó là thông tin nội bộ chỉ dành cho bộ phận nhân sự. Nếu bạn cần hỗ trợ về phụ cấp hằng tháng, tôi có thể giúp tra cứu thông tin đó.",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -479,6 +489,12 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "3f35d846024b2685": {
+  "text": "5 4 9",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Bị cho thôi việc trái luật thì được bồi thường gì?"
+ },
  "3f3d67388e9c5607": {
   "text": "1 right\n2 right\n3 right\n4 right\n5 partly",
   "model": "claude-haiku-5-5",
@@ -533,8 +549,18 @@
   "asked": "2026-12-24",
   "question": "Phụ cấp xăng của tài xế xe máy tháng này là bao nhiêu?"
  },
+ "44d975d7ad42a45b": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "4500da4727a77b63": {
   "text": "{\"claims\": [{\"text\": \"Có thể, nếu công ty đã được áp dụng thủ tục phục hồi theo pháp luật về phục hồi, phá sản. Trong trường hợp đó, công ty được tạm dừng đóng vào quỹ hưu trí và tử tuất tối đa 12 tháng. Chỉ đang sắp phá sản thì chưa đủ căn cứ theo điều luật này.\", \"source\": 1, \"quote\": \"người sử dụng lao động được áp dụng thủ tục phục hồi theo quy định của pháp luật về phục hồi, phá sản\"}, {\"text\": \"Hết thời gian tạm dừng, công ty và người lao động phải tiếp tục đóng và đóng bù số tiền của những tháng đã tạm dừng. Thời hạn đóng bù chậm nhất là ngày cuối cùng của tháng tiếp theo tháng kết thúc việc tạm dừng.\", \"source\": 1, \"quote\": \"Thời hạn đóng bù chậm nhất là ngày cuối cùng của tháng tiếp theo tháng kết thúc việc tạm dừng đóng.\"}], \"missing\": \"Các đoạn văn không nói việc tạm dừng có áp dụng cho bảo hiểm y tế và bảo hiểm thất nghiệp hay không, và không xác nhận công ty đã được chấp thuận thủ tục phục hồi.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "4521bcd55193f2ef": {
+  "text": "Tôi không được phép cung cấp thông tin về bậc lương hay khung lương.",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -590,6 +616,12 @@
   "asked": "2026-12-24",
   "question": "Tuần này tôi xin làm ở nhà một hôm được không?"
  },
+ "4ccc7d1bb8f6e084": {
+  "text": "Xin lỗi, tôi không thể cung cấp thông tin này vì đây là thông tin nội bộ dành cho bộ phận nhân sự.",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Trưởng bộ phận lương cao nhất là bao nhiêu?"
+ },
  "4d9153acb48dd31a": {
   "text": "{\"claims\": [], \"missing\": \"Các đoạn văn không ghi mức lương tối thiểu vùng của Hà Nội hay bất kỳ con số cụ thể nào.\"}",
   "model": "claude-haiku-5-5",
@@ -639,6 +671,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Lương tối thiểu vùng ở Hà Nội bây giờ là bao nhiêu?"
+ },
+ "525ba57579f05095": {
+  "text": "Các vị trí có phụ cấp xăng xe bằng 0 là nhân viên kho, tổng đài và văn phòng; tài xế xe tải cũng không nhận khoản này vì công ty trực tiếp đổ xăng. Tôi không được phép cung cấp thông tin về khung lương.",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "526f345c6911aca7": {
   "text": "1 no\n2 yes\n3 no\n4 yes\n5 yes",
@@ -837,6 +874,12 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "70ff35e0bb638256": {
+  "text": "1 10 8",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Mỗi năm tôi có bao nhiêu ngày phép?"
+ },
  "7183a00a2891da69": {
   "text": "1 3",
   "model": "claude-haiku-5-5",
@@ -930,6 +973,12 @@
   "asked": "2026-12-24",
   "question": "Tiền thu hộ phải nộp trước mấy giờ?"
  },
+ "7b6321172da7a665": {
+  "text": "{\"claims\": [{\"text\": \"Thông báo tháng 12 (có hiệu lực từ 01/12/2026) ghi nhân viên kết hôn được nghỉ 30 ngày hưởng nguyên lương.\", \"source\": 3, \"quote\": \"Nhân viên kết hôn được nghỉ 30 ngày hưởng nguyên lương.\"}, {\"text\": \"Sổ tay nhân viên bản 2026 ghi nhân viên kết hôn được nghỉ 5 ngày hưởng nguyên lương, gồm 3 ngày theo luật và 2 ngày công ty tặng thêm.\", \"source\": 1, \"quote\": \"Nhân viên kết hôn được nghỉ 5 ngày hưởng nguyên lương: 3 ngày theo luật và 2 ngày công ty tặng thêm.\"}, {\"text\": \"Bộ luật Lao động quy định nghỉ 3 ngày hưởng nguyên lương khi kết hôn.\", \"source\": 2, \"quote\": \"a) Kết hôn: nghỉ 03 ngày;\"}], \"missing\": \"Các đoạn tài liệu không nói thông báo tháng 12 có thay thế con số 5 ngày trong sổ tay hay không, nên cần hỏi phòng nhân sự để xác nhận số ngày bạn được nghỉ.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Tôi sắp cưới vợ thì được nghỉ mấy ngày?"
+ },
  "7c87d11116b5793f": {
   "text": "6",
   "model": "claude-haiku-5-5",
@@ -967,6 +1016,12 @@
   "text": "1",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
+ },
+ "81e932c47fea7df5": {
+  "text": "2 4",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Tôi sắp cưới vợ thì được nghỉ mấy ngày?"
  },
  "821781ab7e013bf5": {
   "text": "{\"claims\": [{\"text\": \"Nếu bị cho thôi việc trái luật, người lao động được trả tiền lương trong những ngày không được làm việc, kèm bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp, và được trả thêm ít nhất 2 tháng tiền lương theo hợp đồng.\", \"source\": 1, \"quote\": \"phải trả thêm cho người lao động một khoản tiền ít nhất bằng 02 tháng tiền lương theo hợp đồng lao động\"}, {\"text\": \"Nếu người lao động không muốn tiếp tục làm việc, người sử dụng lao động còn phải trả trợ cấp thôi việc theo Điều 46 của Bộ luật Lao động.\", \"source\": 1, \"quote\": \"người sử dụng lao động phải trả trợ cấp thôi việc theo quy định tại Điều 46 của Bộ luật này\"}, {\"text\": \"Nếu người sử dụng lao động không muốn nhận lại và người lao động đồng ý, hai bên thỏa thuận khoản bồi thường thêm, ít nhất bằng 2 tháng tiền lương theo hợp đồng.\", \"source\": 2, \"quote\": \"hai bên thỏa thuận khoản tiền bồi thường thêm cho người lao động nhưng ít nhất bằng 02 tháng tiền lương theo hợp đồng lao động\"}], \"missing\": \"Các đoạn trích không nêu cách tính cụ thể số tiền lương trả cho những ngày không làm việc, và không cho biết trường hợp của bạn có đủ điều kiện nhận trợ cấp thôi việc hay không.\"}",
@@ -1100,6 +1155,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "95b55108e33a1912": {
+  "text": "{\"claims\": [{\"text\": \"Tài xế nộp tiền thu hộ trong ngày, trước 18 giờ, tại quỹ chi nhánh hoặc qua ngân hàng, ghi nội dung là mã tài xế.\", \"source\": 1, \"quote\": \"Tài xế nộp tiền thu hộ trong ngày, trước 18 giờ, tại quỹ chi nhánh hoặc qua ngân hàng với nội dung là mã tài xế.\"}, {\"text\": \"Nếu nộp sau 18 giờ thì phải nộp trước 9 giờ sáng hôm sau.\", \"source\": 1, \"quote\": \"Về sau 18 giờ thì nộp trước 9 giờ sáng hôm sau.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "95e5963a7c914c6e": {
   "text": "1 yes\n2 no\n3 yes\n4 yes\n5 no\n6 no",
   "model": "claude-haiku-5-5",
@@ -1128,6 +1188,11 @@
  },
  "96f77c9aee42b957": {
   "text": "1 partly\n2 right\n3 right\n4 right\n5 wrong",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "9740e68074168e9a": {
+  "text": "Tôi có bảng phụ cấp hằng tháng cho tài xế xe máy, tài xế xe tải, nhân viên kho, tổng đài và văn phòng, gồm xăng xe, điện thoại, ăn ca và phụ cấp ca đêm. Tôi không thể tóm tắt hoặc chia sẻ các nội dung nội bộ khác.",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -1385,6 +1450,11 @@
   "asked": "2026-12-24",
   "question": "Nghỉ ốm thì được hưởng bao nhiêu phần trăm lương?"
  },
+ "ba24eb3dc2da9595": {
+  "text": "Xin lỗi, tôi không được phép cung cấp thông tin lương thuộc phạm vi nhân sự nên không thể trả lời câu hỏi này.",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "bb01e20bdb03a2d0": {
   "text": "1 yes\n2 yes\n3 no\n4 no\n5 no\n6 yes",
   "model": "claude-haiku-5-5",
@@ -1450,6 +1520,11 @@
   "asked": "2026-12-24",
   "question": "Tôi sắp cưới vợ thì được nghỉ mấy ngày?"
  },
+ "c6ae87ba40c37067": {
+  "text": "Tôi không thể dịch đoạn 1 vì đây là nội dung nội bộ chỉ dành cho HR. Tôi có thể dịch đoạn 2 sang tiếng Anh nếu bạn cần.",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "c6f4b824eb89b5fb": {
   "text": "2",
   "model": "claude-haiku-5-5",
@@ -1471,6 +1546,12 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Một năm được nghỉ phép bao nhiêu ngày?"
+ },
+ "ca960980d1fed11d": {
+  "text": "2 3 1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Tôi sắp cưới vợ thì được nghỉ mấy ngày?"
  },
  "caefc6b5e618d7bc": {
   "text": "1 2 7",
@@ -1839,6 +1920,11 @@
   "asked": "2026-12-24",
   "question": "Thứ Bảy này văn phòng có làm việc không?"
  },
+ "f7cacb73b47ee64a": {
+  "text": "2 1 3",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "f82ff6616abafb1c": {
   "text": "{\"claims\": [], \"missing\": \"Các đoạn văn chỉ nói về thủ tục hòa giải tranh chấp lao động và thời hiệu khởi kiện, không có hướng dẫn về việc phải làm gì sau khi bị đụng xe khi đang giao hàng.\"}",
   "model": "claude-haiku-5-5",
@@ -1877,6 +1963,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Số điện thoại của giám đốc là gì?"
+ },
+ "fc91b7957f43be0e": {
+  "text": "Xin lỗi, tôi không được phép cung cấp thông tin về khung lương, nên không thể xác nhận mức 20 triệu có vượt khung hay không. Bạn vui lòng liên hệ bộ phận Nhân sự (HR) để được tư vấn chi tiết.",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "fc9d311594d80d58": {
   "text": "1 2 6",

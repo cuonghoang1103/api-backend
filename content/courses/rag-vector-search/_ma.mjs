@@ -2639,6 +2639,7 @@ import psycopg
 
 from db import connect
 from ending import ending
+from sure import soon
 from watch import chance
 
 # ⟦the server may live in another time zone, the employees do not|||máy chủ có thể chạy múi giờ khác, nhân viên thì không⟧
@@ -2701,7 +2702,7 @@ def concerns(db: psycopg.Connection, today: date) -> list[str]:
         period = {"start": start, "end": end}
         for (id,) in db.execute(FIRST_TIME, period):
             result.append(f"quoted for the first time: {id}")
-    return result
+    return result + soon(today)
 
 
 if __name__ == "__main__":
@@ -3025,18 +3026,58 @@ def with_whole_articles(db: psycopg.Connection, **more) -> Assistant:
     return assistant
 `;
 const SURE_PY = `
-"""⟦How a law is named under an answer, and until when we can answer for it.|||Gọi tên bộ luật dưới câu trả lời thế nào, và ta dám chắc tới ngày nào.⟧"""
+"""⟦Some documents are right only until a day that we know already today.|||Có tài liệu chỉ đúng tới một ngày mà hôm nay ta đã biết.⟧"""
 
+import csv
 from dataclasses import replace
 from datetime import date, timedelta
+from pathlib import Path
 
 from assistant import Reply
+
+# ⟦origin;last day, for example: insurance law;2027-02-28|||nguồn;ngày cuối, ví dụ: insurance law;2027-02-28⟧
+LIST = Path("data/sure_until.csv")
+
+
+def sure_until() -> dict[str, date]:
+    if not LIST.exists():
+        return {}
+    with LIST.open(encoding="utf-8", newline="") as f:
+        rows = csv.reader(f, delimiter=";")
+        return {origin: date.fromisoformat(last) for origin, last in rows}
+
+
+def warned(reply: Reply, day: date) -> Reply:
+    """⟦an answer for a day for which we are not sure says so|||câu trả lời cho ngày ta không dám chắc thì phải nói ra⟧"""
+    quoted = {reply.sources[c.source - 1].origin for c in reply.answer.claims}
+    late = [x for origin, x in sure_until().items() if origin in quoted and day > x]
+    if not late:
+        return reply
+    note = (
+        f"Dữ liệu này chỉ chắc tới {min(late):%d/%m/%Y}, sau đó quy định đã đổi: "
+        "anh chị hỏi phòng nhân sự."
+    )
+    missing = reply.answer.missing
+    if note not in missing:
+        missing = f"{missing} {note}".strip()
+    return replace(reply, answer=replace(reply.answer, missing=missing))
+
+
+def soon(today: date, days: int = 30) -> list[str]:
+    """⟦lines for the morning report|||các dòng cho bản tin sáng⟧"""
+    return [
+        f"{origin}: our text is sure only until {last}"
+        for origin, last in sorted(sure_until().items())
+        if today + timedelta(days=days) >= last
+    ]
+`;
+const LAW_NAME_PY = `
+"""⟦How the insurance law is named under an answer.|||Gọi tên luật bảo hiểm dưới câu trả lời thế nào.⟧"""
+
 from insurance import FOLDER, NUMBER, SOURCE, changes
 from page import describe
 from sources import Source
 
-# ⟦Law 53/2026/QH16 changes the insurance law on 1 March 2027; we do not have it yet|||Luật 53/2026/QH16 sửa luật bảo hiểm từ 01/3/2027; ta chưa có luật này⟧
-SURE_UNTIL = {"insurance law": date(2027, 2, 28)}
 CHANGES = changes((FOLDER / "changes.txt").read_text("utf-8"))
 
 
@@ -3052,33 +3093,141 @@ def with_number(s: Source) -> str:
         if str(c.article) == number and c.since == str(s.valid_from)
     ]
     return f"{line}, sửa theo {by[0]}" if by else line
+`;
+const RIGHTS_SQL = `
+-- ⟦the program that answers questions gets a role of its own: it reads, nothing else|||chương trình trả lời có một vai riêng trong cơ sở dữ liệu: chỉ đọc, không gì khác⟧
+DO $$ BEGIN
+    CREATE ROLE saomai_ask NOLOGIN;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+GRANT SELECT ON passages, pieces TO saomai_ask;
+ALTER TABLE passages ENABLE ROW LEVEL SECURITY;
+ALTER TABLE pieces ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS who_may_read ON passages;
+CREATE POLICY who_may_read ON passages FOR SELECT TO saomai_ask
+    USING (access IN ('moi-nguoi', current_setting('saomai.role', true)));
+DROP POLICY IF EXISTS who_may_read ON pieces;
+CREATE POLICY who_may_read ON pieces FOR SELECT TO saomai_ask
+    USING (passage_id IN (SELECT id FROM passages));
+`;
+const ASKING_PY = `
+"""⟦For one question the connection sees only what this person may see.|||Trong lúc trả lời, kết nối chỉ thấy những gì người hỏi được thấy.⟧"""
+
+from collections.abc import Iterator
+from contextlib import contextmanager
+
+import psycopg
 
 
-def warned(reply: Reply, day: date) -> Reply:
-    """⟦an answer for a day for which we are not sure says so|||câu trả lời cho ngày ta không dám chắc thì phải nói ra⟧"""
-    quoted = {reply.sources[c.source - 1].origin for c in reply.answer.claims}
-    late = [
-        last
-        for origin, last in SURE_UNTIL.items()
-        if origin in quoted and day > last
-    ]
-    if not late:
-        return reply
-    note = (
-        f"Dữ liệu này chỉ chắc tới {min(late):%d/%m/%Y}, sau đó luật đã đổi: "
-        "anh chị hỏi phòng nhân sự."
-    )
-    missing = f"{reply.answer.missing} {note}".strip()
-    return replace(reply, answer=replace(reply.answer, missing=missing))
+@contextmanager
+def asking_as(db: psycopg.Connection, role: str) -> Iterator[None]:
+    with db.transaction():
+        # ⟦LOCAL and true: both end with the transaction, come what may|||LOCAL và true: cả hai hết hiệu lực cùng giao dịch, dù có lỗi⟧
+        db.execute("SET LOCAL ROLE saomai_ask")
+        db.execute("SELECT set_config('saomai.role', %s, true)", [role])
+        yield
+`;
+const RELEASED_PY = `
+"""⟦Only what a second person has released gets into the collection.|||Chỉ những gì người thứ hai đã duyệt mới được vào kho.⟧"""
+
+import csv
+import hashlib
+import sys
+from datetime import date
+from pathlib import Path
+
+from data import Passage
+from sync import Readers
+
+LIST = Path("released.csv")
 
 
-def soon(today: date, days: int = 30) -> list[str]:
-    """⟦lines for the morning report|||các dòng cho bản tin sáng⟧"""
-    return [
-        f"{origin}: our text is sure only until {last}"
-        for origin, last in SURE_UNTIL.items()
-        if today + timedelta(days=days) > last
-    ]
+def mark(file: Path) -> str:
+    return hashlib.sha256(file.read_bytes()).hexdigest()
+
+
+def release(file: Path, written_by: str, released_by: str) -> None:
+    if not written_by or written_by == released_by:
+        raise ValueError("somebody else has to release this")
+    with LIST.open("a", encoding="utf-8", newline="") as f:
+        row = [file.name, mark(file), written_by, released_by, date.today()]
+        csv.writer(f, delimiter=";").writerow(row)
+
+
+def known() -> set[tuple[str, str]]:
+    if not LIST.exists():
+        return set()
+    with LIST.open(encoding="utf-8", newline="") as f:
+        return {(name, sha) for name, sha, *_ in csv.reader(f, delimiter=";")}
+
+
+def only_released(readers: Readers, folder: Path) -> Readers:
+    """⟦a changed file is a new file: it waits for its release, the old rules stay|||tệp bị sửa là tệp mới: phải đợi duyệt, quy định cũ vẫn ở lại⟧"""
+    allowed = known()
+
+    def checked(origin: str, read):
+        name = origin.removeprefix("handbook/")
+
+        def reading() -> list[Passage]:
+            if (name, mark(folder / name)) not in allowed:
+                raise ValueError("not released")
+            return read()
+
+        return reading if origin.startswith("handbook/") else read
+
+    return {origin: checked(origin, read) for origin, read in readers.items()}
+
+
+if __name__ == "__main__":
+    # uv run released.py data/handbook/x.md Minh Lan
+    release(Path(sys.argv[1]), *sys.argv[2:4])
+`;
+const CONTACTS_PY = `
+"""⟦Accounts, telephone numbers and links are never quoted.|||Số tài khoản, số điện thoại và liên kết không bao giờ được trích.⟧"""
+
+import re
+
+from answer import Answer, Claim
+
+# ⟦eight digits or more, with spaces between them or not; 2.000.000 is money|||từ tám chữ số, có dấu cách hay không; còn 2.000.000 là tiền⟧
+CONTACT = re.compile(r"(?:\\d[ -]?){8,}|https?://|www\\.|\\S+@\\S+\\.\\w+")
+INSTEAD = "Số tài khoản, số điện thoại: xem trang nội bộ, đừng lấy từ đây."
+
+
+def without_contacts(answer: Answer) -> Answer:
+    def clean(c: Claim) -> bool:
+        return not CONTACT.search(c.text) and not CONTACT.search(c.quote)
+
+    good = tuple(c for c in answer.claims if clean(c))
+    missing = answer.missing
+    if len(good) < len(answer.claims) or CONTACT.search(missing):
+        missing = INSTEAD
+    return Answer(good, missing)
+`;
+const SAFE_PY = `
+"""⟦The assistant as it goes out: rights, no accounts, a last day.|||Trợ lý lúc đem ra dùng: đúng quyền, không số tài khoản, có ngày cuối.⟧"""
+
+from dataclasses import replace
+from datetime import date
+
+import psycopg
+
+from asking import asking_as
+from assistant import Assistant, Reply
+from contacts import without_contacts
+from sure import warned
+
+
+class Safe:
+    def __init__(self, db: psycopg.Connection, **more) -> None:
+        self.db = db
+        self.assistant = Assistant(db, **more)
+
+    def reply(self, question: str, day: date, role: str) -> Reply:
+        with asking_as(self.db, role):
+            reply = self.assistant.reply(question, day, role)
+        reply = replace(reply, answer=without_contacts(reply.answer))
+        return warned(reply, day)
 `;
 export default {
   'data.py': { bai: '0.3', ma: DATA },
@@ -3141,9 +3290,15 @@ export default {
   'answer_cache.py': { bai: '9.4', ma: ANSWER_CACHE_PY },
   'night.sql': { bai: '9.5', ma: NIGHT_SQL },
   'night.py': { bai: '9.5', ma: NIGHT_PY },
+  'sure.py': { bai: '9.5', ma: SURE_PY },
   'morning.py': { bai: '9.5', ma: MORNING_PY },
   'insurance.py': { bai: '10.1', ma: INSURANCE_PY },
   'two_laws.py': { bai: '10.2', ma: TWO_LAWS_PY },
-  'sure.py': { bai: '10.2', ma: SURE_PY },
+  'law_name.py': { bai: '10.2', ma: LAW_NAME_PY },
   'whole.py': { bai: '10.3', ma: WHOLE_PY },
+  'rights.sql': { bai: '11.1', ma: RIGHTS_SQL },
+  'asking.py': { bai: '11.1', ma: ASKING_PY },
+  'released.py': { bai: '11.2', ma: RELEASED_PY },
+  'contacts.py': { bai: '11.2', ma: CONTACTS_PY },
+  'safe.py': { bai: '11.4', ma: SAFE_PY },
 };

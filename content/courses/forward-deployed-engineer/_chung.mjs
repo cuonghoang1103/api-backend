@@ -6,6 +6,7 @@
 export { esc, bash, Q, bang, cs, ac, ng, cl, phongVan, thuatNgu, tomTat } from '../agile-teamwork/_chung.mjs';
 export { sql } from '../spring-boot/_chung.mjs';
 import { esc, cs } from '../agile-teamwork/_chung.mjs';
+import { GIANG } from './giang/index.mjs';
 
 /** Liên kết bài trong khoá này. */
 export const fd = (slug, chu) => cs('forward-deployed-engineer', slug, chu);
@@ -35,7 +36,7 @@ ${de}
 </div>
 ${dapAn ? da(en ? 'One good answer' : 'Một đáp án tốt', dapAn) : ''}`;
 
-/** Dựng một bài: so = '1.2' hoặc null (bài mở đầu). */
+/** Dựng một bài: so = '1.2' hoặc null (bài mở đầu). Bài đã có slide thì phần học theo slide (giang/, sinh từ scripts/slides-src/fde-*.mjs) đứng trước bài đọc. */
 export const bai = ({ slug, chuong, so, en, vi, moTa, type = 'LESSON', L }) => {
   const mot = (e) => `
 <div class="${e ? 'ml-en' : 'ml-vi'}">
@@ -44,7 +45,7 @@ export const bai = ({ slug, chuong, so, en, vi, moTa, type = 'LESSON', L }) => {
 ${L((a, b) => (e ? a : b), e)}
 </div>
 `;
-  return { title: `${so ? `${so} — ` : ''}${en}|||${so ? `${so} — ` : ''}${vi}`, slug, type, isFreePreview: true, description: moTa, content: mot(true) + mot(false) };
+  return { title: `${so ? `${so} — ` : ''}${en}|||${so ? `${so} — ` : ''}${vi}`, slug, type, isFreePreview: true, description: moTa, content: (GIANG[slug] ?? '') + mot(true) + mot(false) };
 };
 export const quiz = ({ slug, chuong, ten: [en, vi], moTa, giay = 900, cau }) => ({
   content: ['en', 'vi'].map((n) => `

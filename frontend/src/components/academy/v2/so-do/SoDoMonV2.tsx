@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, BookOpen, Info, X } from 'lucide-react';
 import type { Course } from '@/types';
 import type { CatCombo, CatFaculty, CatMajor } from '@/data/academyCatalog';
@@ -40,6 +40,8 @@ export interface SoDoMonV2Props {
   selSemester: number;
   selHint: string;
   backToAcademy: () => void;
+  /** Đặt dưới cùng, trong cùng cột nội dung. */
+  cuoiTrang?: ReactNode;
 }
 
 interface ChiTietMonCache {
@@ -80,6 +82,7 @@ export default function SoDoMonV2({
   selSemester,
   selHint,
   backToAcademy,
+  cuoiTrang,
 }: SoDoMonV2Props) {
   const { locale: ctxLocale } = useTranslation();
   const nn: NgonNguSoDo = (ctxLocale || locale) === 'en' ? 'en' : 'vi';
@@ -521,6 +524,7 @@ export default function SoDoMonV2({
             </>
           )}
         </section>
+        {cuoiTrang}
       </div>
 
       {/* 5. Subject details dialog (bottom sheet on phones, right sheet on sm+) */}

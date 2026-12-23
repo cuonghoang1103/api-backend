@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import { getServerApiBaseUrl } from '@/lib/server-api';
+import { pickLang } from '@/lib/utils';
+import { layDe } from '../../_mayChu';
 
 /**
  * Thẻ SEO cho MỘT bài tập Code Lab.
  *
  * ─── VÌ SAO FILE NÀY TỒN TẠI (23/08/2026) ────────────────────────────────────
- * `page.tsx` cạnh đây là client component ('use client'), nên nó KHÔNG export
- * `metadata` được. Trước file này, cả ~12.500 trang bài tập cùng thừa metadata
+ * Trước file này, cả ~12.500 trang bài tập cùng thừa metadata
  * của layout gốc — nghĩa là mọi bài đều mang đúng một tiêu đề:
  *
  *     "CuongThai — Portfolio, Academy & E-commerce with AI"
@@ -19,21 +19,11 @@ import { getServerApiBaseUrl } from '@/lib/server-api';
  * Cùng khuôn với `../layout.tsx` (metadata cho track), kể cả phần og:url —
  * thiếu nó thì mọi link chia sẻ qua Messenger đều mở về trang chủ.
  *
- * ⚠️ Gọi `/meta`, KHÔNG gọi `/exercises/:slug`. Endpoint by-slug tăng
- * viewCount, mà trang này đã tự gọi nó ở client rồi — dùng chung là mỗi lượt
- * xem đếm thành hai, và Googlebot bò hết 12.500 bài sẽ thổi cột Views thành
- * số vô nghĩa.
+ * Từ 24/12/2026 `page.tsx` là server component; thẻ meta và trang dùng CHUNG một lời gọi (`layDe`, `?dem=0` ⇒ không
+ * tính lượt xem). Chờ đủ cả đề ở đây còn có tác dụng: Next chỉ gửi byte đầu sau khi metadata xong ⇒ lúc đó đề đã có sẵn
+ * và nằm thẳng trong HTML, không phải khối ẩn chờ JavaScript ghép vào.
  */
 const SITE_URL = 'https://cuongthai.com';
-
-type ExerciseMeta = {
-  title?: string;
-  difficulty?: string;
-  language?: string;
-  problemHtml?: string | null;
-  track?: { name?: string } | null;
-  module?: { name?: string } | null;
-};
 
 /** HTML → một câu mô tả phẳng. Cắt ở ranh giới TỪ để không đứt giữa chữ. */
 function toDescription(html: string | null | undefined, max = 155): string {
@@ -58,7 +48,7 @@ export async function generateMetadata(
   { params }: { params: Promise<{ trackSlug: string; exerciseSlug: string }> },
 ): Promise<Metadata> {
   const { trackSlug, exerciseSlug } = await params;
-  const url = `${SITE_URL}/code-lab/${trackSlug}/${exerciseSlug}`;
+  let url = `${SITE_URL}/code-lab/${trackSlug}/${exerciseSlug}`;
 
   // Bản lùi: tra cứu hỏng thì tiêu đề vẫn phải KHÁC NHAU giữa các bài, nên lấy
   // slug ra dùng. Một tiêu đề chung cho cả 12.500 trang chính là thứ file này
@@ -67,30 +57,23 @@ export async function generateMetadata(
   let description =
     'Bài tập lập trình có đề bài, ví dụ vào/ra, gợi ý theo bước và lời giải trên CuongThai Code Lab.';
 
-  try {
-    const res = await fetch(
-      `${getServerApiBaseUrl()}/api/v1/code-lab/exercises/${encodeURIComponent(exerciseSlug)}/meta`,
-      { headers: { accept: 'application/json' }, next: { revalidate: 300 } },
-    );
-    if (res.ok) {
-      const json = await res.json();
-      const ex = (json?.data ?? json) as ExerciseMeta;
-      if (ex?.title) {
-        const trackName = ex.track?.name;
-        title = trackName ? `${ex.title} — ${trackName}` : `${ex.title} — Code Lab`;
-        description =
-          toDescription(ex.problemHtml) ||
-          // Không có đề bài dạng HTML thì dựng một câu từ metadata — vẫn riêng
-          // cho từng bài, vẫn hơn câu chung ở trên.
-          [ex.module?.name, trackName, ex.language, ex.difficulty]
-            .filter(Boolean)
-            .join(' · ') ||
-          description;
-      }
-    }
-  } catch {
-    // Backend chưa lên (lúc `npm run build`) hoặc mạng chớp — giữ bản lùi.
-    // og:url/canonical vẫn đúng, đó mới là phần không được sai.
+  const { de, trangThai } = await layDe(exerciseSlug);
+  // Xem ../layout.tsx: chỉ noindex khi backend nói ĐÚNG "không có"; lỗi tạm thì giữ bản lùi.
+  if (trangThai === 'khong-co') return { title: 'Exercise not found — Code Lab', robots: { index: false, follow: false } };
+  if (de) {
+    // Bài mở dưới slug môn khác vẫn chỉ có MỘT địa chỉ chính.
+    if (de.track?.slug) url = `${SITE_URL}/code-lab/${de.track.slug}/${de.slug}`;
+    const trackName = de.track?.name;
+    const ten = pickLang(de.title, 'en');
+    title = trackName ? `${ten} — ${trackName}` : `${ten} — Code Lab`;
+    description =
+      toDescription(pickLang(de.problemHtml, 'en')) ||
+      // Không có đề bài dạng HTML thì dựng một câu từ metadata — vẫn riêng
+      // cho từng bài, vẫn hơn câu chung ở trên.
+      [de.module?.name, trackName, de.language, de.difficulty]
+        .filter(Boolean)
+        .join(' · ') ||
+      description;
   }
 
   return {

@@ -5,6 +5,7 @@
  * đậm, mục con xếp dọc thoáng, không icon/ô màu; dưới cùng là chữ thương hiệu đơn sắc ở giữa + một hàng liên kết pháp
  * lý cách nhau bằng " | " + dòng bản quyền nhỏ.
  *
+ * - Máy chủ dựng sẵn (24/12/2026) ⇒ HTML gốc có liên kết thật tới các khu chính.
  * - Gắn MỘT lần trong app/layout.tsx (bên trong <main>, sau trang) ⇒ trang nào cũng không phải tự dựng chân trang.
  * - Chỉ hiện ở trang nội dung/giới thiệu (danh sách `hienChanTrang`) — trang dạng ứng dụng (/feed, /messages, /work,
  *   /notes, trình học bài, phòng thi…) có khung riêng, chèn chân trang vào là vỡ bố cục.
@@ -13,7 +14,7 @@
  * - Màu qua token `--c-*` (sáng/tối theo `html.theme-dark`); KHÔNG dùng `dark:` của Tailwind (dành riêng cho Notes).
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslation } from '@/context/LocaleContext';
@@ -147,7 +148,11 @@ export default function ChanTrangWeb() {
   const duong = usePathname();
   const { locale, setLocale } = useTranslation();
   const hangPhapLy = useRef<HTMLParagraphElement>(null);
-  const hien = hienChanTrang(duong);
+  // Trang 404 do middleware viết lại đường: máy chủ thấy đường khác trình duyệt nên không vẽ chân trang. Lần vẽ đầu phải theo
+  // đúng cái máy chủ đã vẽ (không lệch hydrate), xong mới theo đường thật.
+  const [theoDuong, setTheoDuong] = useState(() => typeof window === 'undefined' || !!document.querySelector('[data-chan-trang]'));
+  useEffect(() => setTheoDuong(true), []);
+  const hien = theoDuong && hienChanTrang(duong);
 
   // Hàng " | " tự xuống dòng: mục đứng ĐẦU một dòng thì ẩn vạch của nó (visibility, giữ bề rộng ⇒ không nhảy dòng qua lại).
   useEffect(() => {
@@ -241,7 +246,7 @@ export default function ChanTrangWeb() {
   const nam = new Date().getFullYear();
 
   return (
-    <footer className={s.goc}>
+    <footer className={s.goc} data-chan-trang>
       <div className={s.khung}>
         <nav aria-label={c.nhanNav} className={s.luoi}>
           {nhom.map((n) => (

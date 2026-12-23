@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
-import { getServerApiBaseUrl } from '@/lib/server-api';
+import { layMon } from '../_mayChu';
 
-// Per-track metadata. The page itself is a client component (no `metadata`
-// export possible), so this server layout supplies route-specific SEO +
-// Open Graph tags. The critical field is `og:url`/`canonical`: Facebook
+// Per-track metadata: route-specific SEO + Open Graph tags (same data, same
+// request as the server-rendered page — see ../_mayChu.ts). The critical field is `og:url`/`canonical`: Facebook
 // Messenger uses og:url as the link's click destination, and without a
 // per-page value it inherited the root layout's homepage URL — so every
 // shared /code-lab/<track> link previewed and opened as "/". Pointing og:url
@@ -22,22 +21,14 @@ export async function generateMetadata(
   let description =
     'Học lập trình qua lộ trình bài tập chấm điểm, ví dụ mẫu và lời giải trên CuongThai Code Lab.';
 
-  try {
-    const res = await fetch(
-      `${getServerApiBaseUrl()}/api/v1/code-lab/tracks/${encodeURIComponent(trackSlug)}`,
-      { next: { revalidate: 300 } },
-    );
-    if (res.ok) {
-      const json = await res.json();
-      const track = json?.data ?? json;
-      if (track?.name) {
-        title = `${track.name} — Code Lab`;
-        // Strip the internal verified marker (⟦ctv⟧) from public SEO copy.
-        if (track.description) description = String(track.description).replace(/^\s*⟦ctv⟧\s*/, '').trim() || description;
-      }
-    }
-  } catch {
-    // Network/build-time failure — keep the generic copy; og:url is still right.
+  const { mon, trangThai } = await layMon(trackSlug);
+  // Môn không có: khách nhận 404 thật từ middleware; dòng này lo lượt còn lại (đã đăng nhập, điều hướng trong app).
+  // Lỗi tạm ('khong-ro') thì KHÔNG noindex — một nhịp backend khởi động lại không được gỡ trang thật khỏi Google.
+  if (trangThai === 'khong-co') return { title: 'Track not found — Code Lab', robots: { index: false, follow: false } };
+  if (mon) {
+    title = `${mon.name} — Code Lab`;
+    // Strip the internal verified marker (⟦ctv⟧) from public SEO copy.
+    if (mon.description) description = String(mon.description).replace(/^\s*⟦ctv⟧\s*/, '').trim() || description;
   }
 
   return {

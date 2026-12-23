@@ -12,6 +12,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Download, FileDown, Loader2, Maximize2, Minimize2, MonitorPlay, Printer, RotateCw, X, Clock, Trophy } from 'lucide-react';
 import { sanitizeHtml } from '@/lib/sanitizeHtml';
+import { pickLang } from '@/lib/utils';
 import { codeLabApi } from '@/lib/code-lab-api';
 import type { CodeExercise } from '@/types/code-lab';
 import { taoZip, taiVe } from './zipNho';
@@ -49,7 +50,11 @@ html,body{margin:0;background:#fff;color:#111827;font:12pt/1.5 "Times New Roman"
 .bi-giay .bi-chu-y{border-left:3pt solid #111827;padding:2pt 8pt;margin:6pt 0;background:#f9fafb}
 `;
 
-export function BanIn({ ex, lang, onPickLang }: { ex: CodeExercise; lang: 'en' | 'vi'; onPickLang?: (l: 'en' | 'vi') => void }) {
+/**
+ * `tenTep`: trang đang hiện bản máy chủ (mới có TÊN tệp khởi đầu, chưa có nội dung) ⇒ các nút tải tệp đứng sẵn chỗ nhưng khoá
+ * tới khi trình duyệt tải xong, khỏi nhảy bố cục.
+ */
+export function BanIn({ ex, lang, onPickLang, tenTep }: { ex: CodeExercise; lang: 'en' | 'vi'; onPickLang?: (l: 'en' | 'vi') => void; tenTep?: string[] }) {
   const [demo, setDemo] = useState<'dong' | 'tai' | 'mo' | 'loi'>('dong');
   const [demoHtml, setDemoHtml] = useState<string | null>(null);
   const [demoLan, setDemoLan] = useState(0); // đổi key để nạp lại app mẫu từ đầu
@@ -93,7 +98,8 @@ export function BanIn({ ex, lang, onPickLang }: { ex: CodeExercise; lang: 'en' |
   };
 
   // Dữ liệu mẫu của đề (database.json, db.json…) tải riêng để khỏi phải chép tay từ tờ đề.
-  const tepDuLieu = (ex.starterCodeJson ?? []).find((b) => /(^|\/)(database|db|data)\.json$/i.test(b.name));
+  const tepKhoiDau = tenTep ? tenTep.map((name) => ({ name, code: '' })) : (ex.starterCodeJson ?? []);
+  const tepDuLieu = tepKhoiDau.find((b) => /(^|\/)(database|db|data)\.json$/i.test(b.name));
   const taiDuLieu = () => {
     if (!tepDuLieu) return;
     taiVe(new Blob([tepDuLieu.code], { type: 'application/json' }), tepDuLieu.name.split('/').pop() ?? 'database.json');
@@ -123,12 +129,12 @@ export function BanIn({ ex, lang, onPickLang }: { ex: CodeExercise; lang: 'en' |
             <Printer size={14} /> Tải đề PDF
           </button>
           {tepDuLieu && (
-            <button type="button" className="cl-banin-btn" onClick={taiDuLieu} title="Tải tệp dữ liệu mẫu rồi đặt vào thư mục gốc của dự án">
+            <button type="button" className="cl-banin-btn" onClick={taiDuLieu} disabled={!!tenTep} title="Tải tệp dữ liệu mẫu rồi đặt vào thư mục gốc của dự án">
               <FileDown size={14} /> {tepDuLieu.name.split('/').pop()}
             </button>
           )}
-          {(ex.starterCodeJson ?? []).length > 0 && (
-            <button type="button" className="cl-banin-btn" onClick={taiStarter} title="Dự án khởi đầu đúng cây thư mục — làm trên máy rồi dán/nhập lại">
+          {tepKhoiDau.length > 0 && (
+            <button type="button" className="cl-banin-btn" onClick={taiStarter} disabled={!!tenTep} title="Dự án khởi đầu đúng cây thư mục — làm trên máy rồi dán/nhập lại">
               <FileDown size={14} /> Starter (.zip)
             </button>
           )}
@@ -138,6 +144,8 @@ export function BanIn({ ex, lang, onPickLang }: { ex: CodeExercise; lang: 'en' |
         </span>
       </div>
       {demo === 'loi' && <p className="cl-banin-loi">Không tải được demo — thử lại sau.</p>}
+      {/* Tờ đề không tự mang tiêu đề (218 đề lab/PE) ⇒ trang vẫn phải có một h1 cho trình đọc màn hình và máy tìm kiếm. */}
+      {!/<h1[\s>]/i.test(body) && <h1 className="sr-only">{pickLang(ex.title, lang)}</h1>}
       <div ref={giayRef} className="cl-banin-giay bi-giay" dangerouslySetInnerHTML={{ __html: sanitizeHtml(body) }} />
 
       {demo === 'mo' && demoHtml && (

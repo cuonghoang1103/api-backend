@@ -13,6 +13,7 @@ import {
   type CatMajor,
 } from '@/data/academyCatalog';
 import { useAcademyProfile, type AcademyProfile } from '@/hooks/useAcademyProfile';
+import { useTuHtmlMayChu } from '@/hooks/useDangHydrate';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
 import type { BoChuAcademyV2, NgonNgu } from './chuAcademyV2';
@@ -206,7 +207,9 @@ export default function KhoiNganhV2({
   // Tránh nháy giao diện trước khi đọc localStorage / sessionStorage xong (trừ khi có preset từ URL).
   const sanSang = (ready && daDocSession) || Boolean(preset);
 
-  const hienTrangThai1 = sanSang && !buocChon && needsOnboarding && !daAnPhien;
+  // Trang máy chủ vẽ sẵn: phần lớn khách chưa trả lời lần nào ⇒ vẽ luôn câu hỏi để nội dung bên dưới không bị đẩy xuống sau đó.
+  const tuHtml = useTuHtmlMayChu();
+  const hienTrangThai1 = !buocChon && (sanSang ? needsOnboarding && !daAnPhien : tuHtml && !loading);
   const hienTrangThai2 = Boolean(buocChon);
   const hienTrangThai3 = sanSang && !buocChon && isStudent && Boolean(major);
   const hienTrangThai4 =

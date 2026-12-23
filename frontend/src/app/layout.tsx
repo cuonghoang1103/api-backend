@@ -437,9 +437,9 @@ export default function RootLayout({
               {children}
               {/* Trong <main> (không phải sau nó): phần đệm đáy của .app-main (thanh tab điện thoại, nút robot)
                   nằm DƯỚI chân trang ⇒ chân trang không bị thanh tab che. */}
-              <ClientOnly>
-                <ChanTrangWeb />
-              </ClientOnly>
+              {/* Dựng sẵn ở máy chủ (24/12/2026, trước bọc ClientOnly): menu trên chỉ có ở trình duyệt, nên đây là chỗ duy nhất
+                  HTML gốc có link thật, nhìn thấy được, tới /courses, /academy… */}
+              <ChanTrangWeb />
             </main>
 
             <ClientOnly>

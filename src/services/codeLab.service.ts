@@ -723,7 +723,7 @@ export async function listSitemapEntries(): Promise<SitemapEntries> {
  *   bản app desktop đã phát hành không mất lời giải; lấy riêng qua
  *   `GET /exercises/:id/solution`.
  */
-export async function getExerciseBySlug(slug: string, opts: { admin?: boolean; signedIn?: boolean; userId?: number | null } = {}) {
+export async function getExerciseBySlug(slug: string, opts: { admin?: boolean; signedIn?: boolean; userId?: number | null; khongDem?: boolean } = {}) {
   const exercise = await prisma.codeExercise.findUnique({
     where: { slug },
     include: EXERCISE_DETAIL_INCLUDE,
@@ -733,7 +733,7 @@ export async function getExerciseBySlug(slug: string, opts: { admin?: boolean; s
     throw new NotFoundError('Exercise not found.');
   }
   // Best-effort view counter (don't block on it).
-  prisma.codeExercise.update({ where: { id: exercise.id }, data: { viewCount: { increment: 1 } } }).catch(() => {});
+  if (!opts.khongDem) prisma.codeExercise.update({ where: { id: exercise.id }, data: { viewCount: { increment: 1 } } }).catch(() => {});
   const ex = choNguoiHoc(exercise);
   const payload = opts.admin || opts.signedIn ? withSolutionFlags(ex) : withoutSolution(ex);
   // Đề "mở sau khi đạt" (testsJson.loiGiaiSauKhiDat / khoiDauSauKhiDat — xem codeLab.practice.ts)

@@ -5,6 +5,27 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Code Lab — HTML gốc trống, bài không tồn tại vẫn trả 200, Google bỏ qua hàng nghìn trang (CODELABSEO2412)
+- **Triệu chứng:** Search Console báo 214 trang `/code-lab` là "404 mềm" và phần lớn trang "đã quét nhưng chưa lập chỉ mục" cũng là Code Lab. Tắt JavaScript thì trang chỉ có vòng quay; địa chỉ bịa trả 200 kèm `index, follow`.
+- **Nguyên nhân:** `code-lab/[trackSlug]/page.tsx` và `[exerciseSlug]/page.tsx` là client component, đề chỉ tải sau khi trang chạy. Không nơi nào kiểm bài có tồn tại; gọi `notFound()` trong trang cũng muộn vì `app/loading.tsx` bọc Suspense nên mã 200 đã gửi. Menu cũng chỉ dựng ở trình duyệt nên HTML không có link tới `/courses`.
+- **Cách sửa:** page.tsx thành server component, đưa phần đọc của đề xuống `TrangBaiClient` / `TrangMonClient` qua danh sách trắng `lib/codelabCongKhai.ts`; middleware + `lib/codelabTonTai.ts` trả 404 thật, chỉ khi backend trả đúng 404; mục "Tất cả đề của môn" (`TatCaLienKet.tsx`) và chân trang dựng ở máy chủ cho link thật. `/academy` và sơ đồ môn làm cùng cách. Kiểm web thật: `node scripts/kiem-codelab-seo.mjs`.
+- **Ảnh hưởng:** khoảng 12.600 trang bài và 75 trang môn. Người đã đăng nhập và app desktop vẫn tải như trước. Lời giải, gợi ý, bộ kiểm, mã khởi đầu không nằm trong HTML (test vẽ thật hơn 5.000 đề).
+- **Bài học:** trang muốn được tìm thấy thì phải thử bằng `curl` lúc làm xong, không chỉ nhìn trong trình duyệt; đưa dữ liệu ra HTML thì chọn từng trường được phép, đừng gửi cả gói rồi bỏ bớt; link cho máy tìm kiếm phải là thứ người dùng cũng mở được, không để `hidden`.
+
+### 24/12/2026 — Code Lab — bài giảng của môn nháp đọc được khi đoán số (BAIGIANGNHAP2412)
+- **Triệu chứng:** `GET /code-lab/modules/<số>/lesson` trả bài giảng cả khi môn chưa xuất bản.
+- **Nguyên nhân:** `codeLab.lesson.service.ts › getModuleLesson` chỉ tìm theo số, không xét trạng thái môn như tuyến môn, đề và lời giải.
+- **Cách sửa:** môn nháp trả 404 cho người không phải admin/editor, cả ở tuyến hỏi AI về bài giảng; test trong `codeLab.db.test.ts`.
+- **Ảnh hưởng:** chỉ nội dung nháp, không có lời giải hay dữ liệu người dùng.
+- **Bài học:** luật "nháp thì khách không thấy" phải đặt ở mọi tuyến đọc của module, thêm tuyến mới thì thêm vào test.
+
+### 24/12/2026 — Dựng trang ở máy chủ — React Query giữ dữ liệu 30 phút sau mỗi lượt (GCMAYCHU2412)
+- **Triệu chứng:** bài kiểm dựng `/academy` chạy xong mà tiến trình không thoát.
+- **Nguyên nhân:** `gcTime: 30 phút` trong `lib/queryClient.ts` và `useAcademyQueries.ts` tạo setTimeout cả trên máy chủ, mỗi lượt dựng để lại một đồng hồ giữ dữ liệu của lượt đó.
+- **Cách sửa:** trên máy chủ dùng `Infinity` (không hẹn giờ), trình duyệt giữ 30 phút như cũ.
+- **Ảnh hưởng:** phát hiện trước khi lên web; nếu lên thì bộ nhớ container tăng theo số lượt xem.
+- **Bài học:** tiến trình kiểm không chịu thoát là dấu hiệu rò, đừng ép thoát cho qua.
+
 ### 24/12/2026 — Bài kiểm — gia sư CuongMini lúc đỏ lúc xanh khi máy bận (CONGGIA2412)
 - **Triệu chứng:** `courseTutor.cong.test.ts` đỏ 1–3 bài khi chạy cả bộ, chạy riêng thì xanh; bước kiểm trước khi đẩy mã có thể bỏ qua việc đẩy vì nó.
 - **Nguyên nhân:** cổng AI giả đọc biến `kieu` sau một hẹn giờ 1 ms; máy bận thì bài kiểm đã đổi `kieu` cho câu sau, câu thứ ba đang phải "treo" lại trả lời xong và nhả làn.

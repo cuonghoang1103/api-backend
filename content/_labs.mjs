@@ -88,6 +88,7 @@ export const NET_TOURS = {
 /** Phòng lab lập trình — JavaScript, SQL, Docker… (23/12/2026). PHẢI khớp frontend/src/components/dev-lab/registry.ts. */
 export const DEV_SIMS = {
   js: ['callstack', 'loop', 'chain', 'async'],
+  react: ['snapshot', 'updater', 'mixed', 'timer'],
   join: ['inner', 'left', 'fanout', 'group'],
   scan: ['seq', 'limit', 'index', 'wide'],
   container: ['lifecycle', 'exit', 'stop', 'volume'],

@@ -57,6 +57,23 @@
 .w .theDung { border-color: var(--ol-ok); background: var(--ol-ok-bg); color: var(--ol-ok); }
 .w .theSai { border-color: var(--ol-bad); background: var(--ol-bad-bg); color: var(--ol-bad); }
 
+/* ── React ── */
+.w .vong4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.w .anhChup { display: flex; flex-wrap: wrap; gap: 6px; }
+.w .anhChup > div { border: 1px solid var(--ol-accent); border-radius: 6px; padding: 5px 10px; background: var(--ol-accent-bg); font: 12.5px/1.5 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; color: var(--ol-text); }
+.w .anhChup > div > small { display: block; font: 600 12px/1.4 Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: var(--ol-muted); }
+.w .anhChup > .anhCu { border-color: var(--ol-border); border-style: dashed; background: none; color: var(--ol-muted); }
+.w .hangDoi { display: grid; gap: 4px; min-height: 112px; align-content: start; }
+.w .hangDoi > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; border: 1px solid var(--ol-border); border-radius: 6px; padding: 4px 9px; background: var(--ol-panel); font: 12.5px/1.5 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; color: var(--ol-text); }
+.w .hangDoi > div > b { font-weight: 700; color: var(--ol-muted); }
+.w .hangDoi > .hdDang { border-color: var(--ol-warn); background: var(--ol-warn-bg); } .w .hangDoi > .hdDang > b { color: var(--ol-text); }
+.w .baChang { display: grid; grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr) 20px minmax(0, 1fr); align-items: stretch; }
+.w .baChang > i { align-self: center; justify-self: center; font-style: normal; color: var(--ol-muted); }
+.w .baChang .khoi { display: grid; align-content: space-between; gap: 6px; min-height: 84px; }
+.w .baChang code { background: none; border: 0; padding: 0; color: var(--ol-text); font: 12.5px/1.5 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.w .nutWeb { justify-self: start; min-width: 64px; text-align: center; border: 1px solid var(--ol-text); border-radius: 6px; padding: 5px 16px; background: var(--ol-bg); color: var(--ol-text); font: 700 16px/1.4 Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+.w .nutNhan { box-shadow: 0 0 0 3px var(--ol-warn); }
+
 /* ── bảng dữ liệu ── */
 .w .bang { width: 100%; border-collapse: collapse; margin: 0; font: 12.5px/1.45 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; }
 .w .bang th, .w .bang td { border: 1px solid var(--ol-border); padding: 5px 8px; text-align: left; background: transparent; color: var(--ol-text); font-size: 12.5px; }
@@ -140,6 +157,10 @@
   .w .trang { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .w .nhom { grid-template-columns: minmax(0, 1fr); }
   .w .nhom > .khoi { display: grid; grid-template-columns: 48px minmax(0, 1fr) 128px; align-items: center; gap: 6px; padding: 6px 10px; } .w .nhom dl { margin: 0; }
+  .w .vong4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .w .vong4 > div:nth-child(2) { border-right: 0; } .w .vong4 > div:nth-child(-n+2) { border-bottom: 1px solid var(--ol-border); }
+  .w .hangDoi { min-height: 0; }
+  .w .baChang { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .w .baChang > i { display: none; } .w .baChang .khoi { min-height: 0; }
+  .w .baChang .khoi:last-child { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; } .w .baChang .khoi:last-child .tieuDe { margin: 0; }
   .w .vong > div { padding: 6px 8px; } .w .vong > div > span { display: none; }
   /* Thanh điều khiển và lời giải thích dính đáy màn hình: bấm Bước mà vẫn thấy phần đang đổi. */
   .w .dinh [role='group'], .w .dinh input[type='range'] { display: none; }

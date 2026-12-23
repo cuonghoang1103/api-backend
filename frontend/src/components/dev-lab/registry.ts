@@ -13,6 +13,13 @@ export const DEV_LABS: Record<string, LabDef> = {
     presets: ['callstack', 'loop', 'chain', 'async'],
     load: () => import('./JsSim'),
   },
+  react: {
+    en: 'React: one click, one render', vi: 'React: một lần bấm, một lần render', chapterEn: 'React', chapterVi: 'React',
+    descEn: 'Follow one click through the handler, the update queue, the next render, the commit and the paint. See why three setCount(count + 1) add only one.',
+    descVi: 'Theo một lần bấm đi qua handler, hàng đợi cập nhật, lần render kế tiếp, commit rồi paint. Thấy vì sao ba lần setCount(count + 1) chỉ tăng một.',
+    presets: ['snapshot', 'updater', 'mixed', 'timer'],
+    load: () => import('./ReactSim'),
+  },
   join: {
     en: 'JOIN and GROUP BY, row by row', vi: 'JOIN và GROUP BY, từng dòng một', chapterEn: 'SQL', chapterVi: 'SQL',
     descEn: 'Compare one pair of rows at a time: matches, rows without a match, NULL keys, rows multiplied by duplicate keys, then the groups filling up.',

@@ -1,4 +1,4 @@
-# Vế tiếng Anh còn chữ tiếng Việt trong thân bài (đếm 23/12/2026, sau đợt dịch câu lặp)
+# Vế tiếng Anh còn chữ tiếng Việt trong thân bài (đếm 23/12/2026, sau đợt dịch câu lặp và chú thích slide)
 
 Đếm bằng `node scripts/quiz-viet-lai/dem-en-con-viet.mjs` (thêm `--ds tep.json` để lấy danh sách từng đoạn kèm khoá và bài). Một "đoạn" là phần chữ nằm giữa hai thẻ HTML trong khối `ml-en`, có ít nhất 30% số từ mang dấu tiếng Việt.
 
@@ -8,7 +8,7 @@
 
 - **Cố ý để tiếng Việt:** danh sách `MIEN` trong `dem-en-con-viet.mjs`, mỗi nhóm có lý do ở bảng dưới, không tính vào cột Tổng. Thêm nhóm mới thì ghi lý do ngay tại đó.
 - **Đề cương bài chưa soạn:** dịch bằng cách thêm vào `content/courses/_chung/khung-en/<khoá>.json`, không sửa bài. Bài soạn xong thì đề cương mất, nên khoá sắp soạn có thể bỏ qua.
-- **Chú thích slide:** mỗi ảnh gọi `slide()` hai lần, một lần cho mỗi vế. Chỉ sửa lần gọi nằm trong khối `ml-en`.
+- **Chú thích slide:** mỗi ảnh gọi `slide()` hai lần, một lần cho mỗi vế; lần gọi ở vế tiếng Anh đã dịch hết ở docker, linux-bash, deploy-vps, git, content-creator, react, github-actions. Chưa đếm ở đây: bài "Slide chương" của bảy khoá này đặt `gallery()` NGOÀI hai khối `ml-en`/`ml-vi`, nên người đọc tiếng Anh vẫn thấy 2.756 chú thích tiếng Việt. Chữ trong ảnh slide cũng là tiếng Việt.
 - **Câu lặp:** thêm vào `scripts/quiz-viet-lai/tu-dien-en.mjs` rồi chạy `ap-tu-dien-en.mjs --ghi`. Nó chỉ sửa vế tiếng Anh; đoạn dùng chung cho hai vế thì in ra để tách tay (`EN|||VI` với `ve()`, hoặc `t(en, vi)`).
 - `content-creator`: bảng "Terms in this lesson" giải nghĩa bằng tiếng Việt, tiêu đề không ghi là bảng Anh – Việt, nên vẫn tính là còn phải dịch.
 
@@ -25,13 +25,8 @@
 
 | Khoá | Tổng | Câu chữ của bài | Chú thích slide | Thẻ liên kết, nguồn | Đề cương bài chưa soạn | Đoạn khác nhau | Số bài | Cố ý để tiếng Việt |
 |---|---|---|---|---|---|---|---|---|
-| courses/docker | 415 | 0 | 415 | 0 | 0 | 414 | 82 | 3 |
-| courses/deploy-vps | 395 | 4 | 391 | 0 | 0 | 394 | 85 | 0 |
-| courses/linux-bash | 389 | 1 | 388 | 0 | 0 | 389 | 82 | 0 |
-| courses/content-creator | 350 | 81 | 269 | 0 | 0 | 348 | 111 | 34 |
 | courses/applied-cryptography | 246 | 0 | 0 | 0 | 246 | 245 | 72 | 0 |
 | courses/incident-response | 241 | 0 | 0 | 0 | 241 | 241 | 68 | 0 |
-| courses/git | 237 | 1 | 236 | 0 | 0 | 236 | 84 | 0 |
 | courses/network-security | 230 | 0 | 0 | 0 | 230 | 230 | 70 | 0 |
 | courses/van-hanh-he-thong-lon | 215 | 4 | 0 | 0 | 211 | 215 | 52 | 0 |
 | courses/threat-modeling | 212 | 0 | 0 | 0 | 212 | 211 | 60 | 0 |
@@ -69,19 +64,18 @@
 | courses/distributed-systems | 108 | 0 | 0 | 0 | 108 | 108 | 45 | 0 |
 | courses/react-native | 108 | 0 | 0 | 0 | 108 | 107 | 43 | 0 |
 | courses/python | 99 | 0 | 0 | 0 | 99 | 99 | 47 | 0 |
-| courses/react | 97 | 1 | 96 | 0 | 0 | 97 | 19 | 0 |
 | courses/fastapi | 90 | 0 | 0 | 0 | 90 | 90 | 47 | 0 |
 | courses/software-architecture | 88 | 9 | 0 | 0 | 79 | 88 | 33 | 0 |
-| courses/github-actions | 76 | 5 | 71 | 0 | 0 | 76 | 14 | 0 |
+| courses/content-creator | 81 | 81 | 0 | 0 | 0 | 81 | 23 | 34 |
 | courses/debug-co-phuong-phap | 61 | 61 | 0 | 0 | 0 | 60 | 9 | 1 |
 | academy/SSG104 | 59 | 59 | 0 | 0 | 0 | 56 | 19 | 1 |
 | courses/kafka | 58 | 0 | 0 | 0 | 58 | 58 | 32 | 0 |
 | courses/cloud-aws | 56 | 0 | 0 | 0 | 56 | 50 | 23 | 0 |
 | courses/socket-io | 54 | 13 | 0 | 41 | 0 | 54 | 29 | 0 |
 | academy/SSL101c | 54 | 54 | 0 | 0 | 0 | 54 | 5 | 0 |
-| courses/media-processing | 48 | 14 | 0 | 34 | 0 | 48 | 22 | 0 |
 | courses/api-gateway | 46 | 0 | 0 | 0 | 46 | 46 | 26 | 0 |
 | courses/inside-cuongthai | 46 | 0 | 0 | 0 | 46 | 46 | 26 | 0 |
+| courses/media-processing | 45 | 12 | 0 | 33 | 0 | 45 | 21 | 0 |
 | courses/tailwind-css | 38 | 19 | 0 | 19 | 0 | 36 | 8 | 0 |
 | academy/VCM202 | 38 | 38 | 0 | 0 | 0 | 38 | 17 | 45 |
 | courses/nodejs | 36 | 2 | 0 | 34 | 0 | 36 | 20 | 0 |
@@ -124,6 +118,7 @@
 | academy/MLN122 | 6 | 6 | 0 | 0 | 0 | 6 | 4 | 0 |
 | academy/VNC104 | 6 | 6 | 0 | 0 | 0 | 6 | 2 | 1 |
 | courses/doc-code-cu-va-refactor | 5 | 5 | 0 | 0 | 0 | 5 | 1 | 0 |
+| courses/github-actions | 5 | 5 | 0 | 0 | 0 | 5 | 3 | 0 |
 | academy/CCT401 | 5 | 5 | 0 | 0 | 0 | 5 | 2 | 0 |
 | academy/DPL303m | 5 | 5 | 0 | 0 | 0 | 5 | 2 | 0 |
 | academy/DRS102 | 5 | 5 | 0 | 0 | 0 | 5 | 5 | 61 |
@@ -133,6 +128,7 @@
 | academy/PRF193 | 5 | 5 | 0 | 0 | 0 | 5 | 4 | 0 |
 | academy/PRJ301 | 5 | 5 | 0 | 0 | 0 | 5 | 5 | 276 |
 | courses/background-jobs | 4 | 0 | 0 | 4 | 0 | 4 | 1 | 0 |
+| courses/deploy-vps | 4 | 4 | 0 | 0 | 0 | 4 | 3 | 0 |
 | academy/AIL304m | 4 | 4 | 0 | 0 | 0 | 4 | 2 | 0 |
 | academy/CCS401 | 4 | 4 | 0 | 0 | 0 | 4 | 1 | 0 |
 | academy/CSI106 | 4 | 4 | 0 | 0 | 0 | 4 | 3 | 0 |
@@ -180,7 +176,10 @@
 | courses/api-design | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
 | courses/devsecops | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
 | courses/dsa-interview | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| courses/git | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| courses/linux-bash | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
 | courses/llm-apps | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| courses/react | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
 | courses/testing | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
 | courses/web-foundations | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 742 |
 | academy/ADP301 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
@@ -210,6 +209,6 @@
 | academy/SDI101m | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 4 |
 | academy/SDN302 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
 | academy/STM301 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 1 |
-| **Cộng (194 khoá)** | **9843** | 927 | 1866 | 209 | 6841 | 9805 | 3197 | 5014 |
+| **Cộng (194 khoá)** | **7974** | 925 | 0 | 208 | 6841 | 7941 | 2751 | 5014 |
 
-Khoá chỉ còn đoạn cố ý (số đoạn): jenkins-gitlab-ci (6), CEM501 (6), CSD201 (351), DTG102 (43), MLN111 (1), MMA301 (2), OSG202 (411), SWE201c (29), SWP391 (4).
+Khoá chỉ còn đoạn cố ý (số đoạn): docker (3), jenkins-gitlab-ci (6), CEM501 (6), CSD201 (351), DTG102 (43), MLN111 (1), MMA301 (2), OSG202 (411), SWE201c (29), SWP391 (4).

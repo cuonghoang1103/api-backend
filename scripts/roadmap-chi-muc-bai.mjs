@@ -34,7 +34,7 @@ function phanTich(html) {
   const viIdx = h.indexOf('class="ml-vi"');
   const vi = viIdx >= 0 ? h.slice(viIdx) : h;
   const deMuc = [...vi.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/gi)].map((m) => tron(m[1])).filter(Boolean).slice(0, 25);
-  const noi = [...new Set([...h.matchAll(/href="(\/(?:simulation|algorithms|cpu-lab|net-lab|os-lab|code-lab|toc-do-mang)[^"#]*)"/g)].map((m) => m[1]))].slice(0, 10);
+  const noi = [...new Set([...h.matchAll(/href="(\/(?:simulation|algorithms|cpu-lab|net-lab|os-lab|dev-lab|code-lab|toc-do-mang)[^"#]*)"/g)].map((m) => m[1]))].slice(0, 10);
   const coMoPhong = /<iframe|data-mo-phong|class="[^"]*(?:mo-phong|sim-)/i.test(h) || noi.some((u) => !u.startsWith('/code-lab'));
   return { deMuc, noi, coMoPhong, doDai: tron(vi).length, mo: tron(vi).slice(0, 280) };
 }

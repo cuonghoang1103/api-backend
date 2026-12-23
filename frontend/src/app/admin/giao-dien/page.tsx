@@ -15,7 +15,7 @@ import { CalendarDays, Check, Flower2, Languages, Leaf, Loader2, Palette, Snowfl
 import { PageHeader, Section } from '@/components/admin/ui';
 import { datNenAdminTam, type GiaoDienWeb, type NenAdmin } from '@/components/admin/shell/useNenAdmin';
 import { KHOA_DA_CO_BAN_MOI, MAC_DINH_KHOA, TEN_KHOA_VO, type Vo } from '@/lib/voGiaoDien';
-import { CAC_CHU_DE, TEN_CHU_DE, TEN_MUA, giaiMua, type ChuDe } from '@/lib/chuDeMua/logic';
+import { CAC_CHU_DE, CAC_DAT_LE, TEN_CHU_DE, TEN_LE, TEN_MUA, giaiMua, parseDatLe, type ChuDe } from '@/lib/chuDeMua/logic';
 
 const CanvasXemTruoc = dynamic(() => import('@/components/chuDeMua/CanvasXemTruoc'), { ssr: false });
 
@@ -106,6 +106,21 @@ export default function GiaoDienAdminPage() {
               <span className="block text-[13px] text-[var(--a-text-3)]">Dùng dịp Tết, Noel… Tắt đi thì ai đã chọn riêng lại thấy lựa chọn của họ.</span>
             </span>
           </label>
+          <fieldset className={`mt-4 rounded-xl border border-[var(--a-border)] p-3.5 ${g.chuDeMacDinh === 'macDinh' ? 'opacity-50' : ''}`} disabled={g.chuDeMacDinh === 'macDinh' || dangLuu}>
+            <legend className="px-1 text-[15px] font-bold text-[var(--a-text)]">Hiệu ứng lễ</legend>
+            <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+              {CAC_DAT_LE.map((l) => {
+                const chon = parseDatLe(g.leHoi) === l;
+                return (
+                  <button key={l} type="button" aria-pressed={chon} onClick={() => void luu({ leHoi: l })}
+                    className={`rounded-xl border px-3.5 py-3 text-left transition-colors ${chon ? 'border-[var(--a-accent)] ring-2 ring-[var(--a-accent)]' : 'border-[var(--a-border)] hover:border-[var(--a-border-strong)]'}`}>
+                    <span className="block text-[14px] font-bold text-[var(--a-text)]">{TEN_LE[l].ten}</span>
+                    <span className="block text-[12.5px] text-[var(--a-text-3)]">{TEN_LE[l].moTa}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
         </Section>
 
         <Section title="Giao diện khoá ngôn ngữ" icon={Languages}>

@@ -10,7 +10,7 @@ export default bai({
     'Customers rarely tell you their problem. They tell you the solution they have in mind. This lesson turns one email into a page of questions, so that the first meeting is spent learning, not guessing.',
     'Khách hiếm khi nói vấn đề của họ. Họ nói giải pháp mà họ đang nghĩ tới. Bài này biến một email thành một trang câu hỏi, để buổi gặp đầu tiên dùng cho việc tìm hiểu chứ không phải đoán mò.')}</p>
 
-<p class="ghi-chu">${t('You will meet some SQL and Python in this chapter. You do not have to understand every line yet. Read the question and the result; Chapter 3 starts again from the beginning.', 'Trong chương này bạn sẽ gặp một ít SQL và Python. Chưa cần hiểu hết từng dòng. Đọc được câu hỏi và kết quả là đủ; Chương 3 dạy lại từ đầu.')}</p>
+<p class="ghi-chu">${t('You will meet some SQL and Python in this chapter. You do not have to understand every line yet. Read the question and the result. To understand every line, take PostgreSQL Chapters 5 and 6 alongside.', 'Trong chương này bạn sẽ gặp một ít SQL và Python. Chưa cần hiểu hết từng dòng. Đọc được câu hỏi và kết quả là đủ. Muốn hiểu từng dòng, học kèm khoá PostgreSQL Chương 5 và 6.')}</p>
 
 <h3>${t('At the pharmacy', 'Ở tiệm thuốc')}</h3>
 <p>${t(

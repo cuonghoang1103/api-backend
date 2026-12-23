@@ -1,0 +1,201 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-5-9-lab",
+  "lesson": {
+    "course": "python",
+    "slug": "py-5-9-lab"
+  },
+  "exercises": [
+    {
+      "title": "Lab: the folder of the branches",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 45,
+      "points": 30,
+      "concepts": [
+        "csv",
+        "pathlib",
+        "exceptions",
+        "data cleaning"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The small sister of the lab in Lesson 5.9, with CSV files only, checked by the machine. Write the whole program.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>python3 main.py inbox</code> reads all files of the folder <code>inbox</code> that end in <code>.csv</code> (also <code>.CSV</code>), sorted by name; no subfolders. If the folder does not exist, the program ends with <code>no folder inbox</code> on standard error and exit code 1.</li>\n  <li>The delimiter is <code>,</code> or <code>;</code>. The header is the first row with a column <code>code</code> or <code>mã đơn</code> <strong>and</strong> a column <code>amount</code> or <code>số tiền</code> (any capital letters); there may be rows of title above it.</li>\n  <li><code>orders.csv</code> gets <code>file,code,amount</code> (codes in capital letters), <code>rejected.csv</code> gets <code>file,row,reason</code>, with the row number in the file. Reasons, in this order: <code>code</code> (not <code>SM-</code> plus digits), <code>amount</code> (not only digits, or below 1000), <code>duplicate</code> (the code was accepted before, also in another file).</li>\n  <li>A row in which code and amount are both empty is only counted. A file without a header is rejected as a whole, with an empty row number and the reason <code>no header</code>; the others go on. (All files are UTF-8, some with the invisible mark in front.)</li>\n  <li>Last line on the screen: <code>good 2, rejected 1, skipped 1, total 180000</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bản nhỏ của lab ở Bài 5.9, chỉ gồm tệp CSV, có máy chấm. Hãy viết cả chương trình.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>python3 main.py inbox</code> đọc mọi tệp trong thư mục <code>inbox</code> có đuôi <code>.csv</code> (kể cả <code>.CSV</code>), sắp theo tên; không xét thư mục con. Không có thư mục đó thì chương trình kết thúc với <code>no folder inbox</code> ở đầu ra lỗi và mã thoát 1.</li>\n  <li>Dấu phân cách là <code>,</code> hoặc <code>;</code>. Dòng tiêu đề là dòng đầu tiên có cột <code>code</code> hoặc <code>mã đơn</code> <strong>và</strong> cột <code>amount</code> hoặc <code>số tiền</code> (hoa thường đều được); phía trên có thể có vài dòng trang trí.</li>\n  <li><code>orders.csv</code> có <code>file,code,amount</code> (mã viết hoa), <code>rejected.csv</code> có <code>file,row,reason</code>, với số dòng trong tệp. Lý do theo thứ tự: <code>code</code> (không phải <code>SM-</code> cộng chữ số), <code>amount</code> (không phải toàn chữ số, hoặc dưới 1000), <code>duplicate</code> (mã đã được nhận trước đó, kể cả ở tệp khác).</li>\n  <li>Dòng trống cả mã lẫn số tiền thì chỉ đếm. Tệp không có tiêu đề thì bị loại cả tệp, số dòng để trống, lý do <code>no header</code>; các tệp khác vẫn chạy. (Mọi tệp đều là UTF-8, có tệp mang dấu vô hình ở đầu.)</li>\n  <li>Dòng in ra màn hình: <code>good 2, rejected 1, skipped 1, total 180000</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "python3 main.py inbox",
+          "output": "good 2, rejected 1, skipped 1, total 180000"
+        },
+        {
+          "input": "python3 main.py inbox",
+          "output": "good 2, rejected 2, skipped 0, total 21000"
+        },
+        {
+          "input": "python3 main.py nowhere",
+          "output": ""
+        }
+      ],
+      "hintsJson": [
+        "Split the work: read rows, find the header, judge one row, loop with three piles, write. Test each part with <code>print</code> before you go on.|||Chia việc: đọc các dòng, tìm tiêu đề, xét một dòng, vòng lặp với ba chồng, ghi ra. Thử từng phần bằng <code>print</code> rồi mới đi tiếp.",
+        "One class <code>FileError</code> for “the whole file is useless”; the loop catches it, writes one line and goes on with <code>continue</code>.|||Một lớp <code>FileError</code> cho chuyện “cả tệp không dùng được”; vòng lặp bắt nó, ghi một dòng rồi <code>continue</code>.",
+        "Short rows: <code>row + [\"\"] * 10</code> before you take a cell.|||Dòng ngắn: <code>row + [\"\"] * 10</code> trước khi lấy ô."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import csv\nimport sys\nfrom pathlib import Path\n\n\ndef main():\n    folder = Path(sys.argv[1])\n    for path in folder.glob(\"*.csv\"):\n        with path.open(encoding=\"utf-8\") as f:\n            for row in csv.DictReader(f):\n                print(path.name, row)\n\n\nmain()\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import csv\nimport os\nimport sys\nfrom pathlib import Path\n\nNAMES = {\"code\": {\"code\", \"mã đơn\"}, \"amount\": {\"amount\", \"số tiền\"}}\n\n\nclass FileError(Exception):\n    pass\n\n\ndef read_rows(path):\n    lines = path.read_text(encoding=\"utf-8-sig\").splitlines()\n    mark = max(\",;\", key=lines[0].count) if lines else \",\"\n    return list(csv.reader(lines, delimiter=mark))\n\n\ndef find_header(rows):\n    for index, row in enumerate(rows):\n        cells = [cell.strip().lower() for cell in row]\n        columns = {}\n        for name, variants in NAMES.items():\n            for position, cell in enumerate(cells):\n                if cell in variants:\n                    columns[name] = position\n        if len(columns) == len(NAMES):\n            return index, columns\n    raise FileError(\"no header\")\n\n\ndef reason_of(code, amount, seen):\n    if not (code.startswith(\"SM-\") and code[3:].isdecimal()):\n        return \"code\"\n    if not amount.isdecimal() or int(amount) < 1000:\n        return \"amount\"\n    if code in seen:\n        return \"duplicate\"\n    return None\n\n\ndef merge(folder):\n    good, bad, skipped, seen = [], [], 0, set()\n    for path in sorted(p for p in folder.iterdir() if p.suffix.lower() == \".csv\"):\n        try:\n            rows = read_rows(path)\n            start, columns = find_header(rows)\n        except FileError as e:\n            bad.append([path.name, \"\", str(e)])\n            continue\n        for number, row in enumerate(rows[start + 1:], start=start + 2):\n            row = [cell.strip() for cell in row] + [\"\"] * 10\n            code, amount = row[columns[\"code\"]].upper(), row[columns[\"amount\"]]\n            if not code and not amount:\n                skipped += 1\n                continue\n            reason = reason_of(code, amount, seen)\n            if reason:\n                bad.append([path.name, number, reason])\n            else:\n                seen.add(code)\n                good.append([path.name, code, amount])\n    return good, bad, skipped\n\n\ndef write(path, header, rows):\n    with open(path + \".part\", \"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.writer(f, lineterminator=\"\\n\")\n        writer.writerow(header)\n        writer.writerows(rows)\n    os.replace(path + \".part\", path)\n\n\ndef main():\n    folder = Path(sys.argv[1])\n    if not folder.is_dir():\n        sys.exit(f\"no folder {folder}\")\n    good, bad, skipped = merge(folder)\n    write(\"orders.csv\", [\"file\", \"code\", \"amount\"], good)\n    write(\"rejected.csv\", [\"file\", \"row\", \"reason\"], bad)\n    total = sum(int(row[2]) for row in good)\n    counts = f\"good {len(good)}, rejected {len(bad)}, skipped {skipped}\"\n    print(f\"{counts}, total {total}\")\n\n\nmain()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Every row and every file ends in exactly one place, and the last line on the screen lets the office compare the numbers. If a new kind of dirt appears next month, you change <code>NAMES</code> or <code>reason_of</code> and nothing else.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi dòng và mỗi tệp đều nằm lại ở đúng một chỗ, và dòng cuối trên màn hình cho văn phòng đối chiếu con số. Tháng sau có kiểu bừa bộn mới thì bạn chỉ sửa <code>NAMES</code> hoặc <code>reason_of</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "one file",
+              "vi": "một tệp"
+            },
+            "doiSo": [
+              "inbox"
+            ],
+            "tepThem": {
+              "inbox/hn.csv": "code,amount\nSM-1,135000\n,\nsm-2,45000\nSM-3,see mail\n"
+            },
+            "ghi": {
+              "orders.csv": "file,code,amount\nhn.csv,SM-1,135000\nhn.csv,SM-2,45000\n",
+              "rejected.csv": "file,row,reason\nhn.csv,5,amount\n"
+            },
+            "mongDoi": "good 2, rejected 1, skipped 1, total 180000"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "title rows, other columns, a duplicate",
+              "vi": "dòng trang trí, cột khác, mã trùng"
+            },
+            "doiSo": [
+              "inbox"
+            ],
+            "tepThem": {
+              "inbox/dn.CSV": "﻿Tháng 12;;\n;;\nSố tiền;Ghi chú;Mã đơn\n20000;x;SM-9\n135;;SM-8\n",
+              "inbox/hn.csv": "code,amount\nSM-9,5000\nSM-10,1000\n",
+              "inbox/note.txt": "hi"
+            },
+            "ghi": {
+              "orders.csv": "file,code,amount\ndn.CSV,SM-9,20000\nhn.csv,SM-10,1000\n",
+              "rejected.csv": "file,row,reason\ndn.CSV,5,amount\nhn.csv,2,duplicate\n"
+            },
+            "mongDoi": "good 2, rejected 2, skipped 0, total 21000"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "a folder that does not exist",
+              "vi": "thư mục không tồn tại"
+            },
+            "doiSo": [
+              "nowhere"
+            ],
+            "maThoat": 1,
+            "loiChua": "no folder nowhere",
+            "mongDoi": ""
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "two useless files do not stop the third",
+              "vi": "hai tệp vô dụng không chặn tệp thứ ba"
+            },
+            "doiSo": [
+              "inbox"
+            ],
+            "tepThem": {
+              "inbox/a.csv": "name,phone\nLan,1\n",
+              "inbox/b.csv": "",
+              "inbox/c.csv": "code,amount\nSM-1,1000\n"
+            },
+            "ghi": {
+              "orders.csv": "file,code,amount\nc.csv,SM-1,1000\n",
+              "rejected.csv": "file,row,reason\na.csv,,no header\nb.csv,,no header\n"
+            },
+            "an": true,
+            "mongDoi": "good 1, rejected 2, skipped 0, total 1000"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "missing code, short row, order of the reasons, no subfolders",
+              "vi": "thiếu mã, dòng ngắn, thứ tự lý do, không xét thư mục con"
+            },
+            "doiSo": [
+              "inbox"
+            ],
+            "tepThem": {
+              "inbox/a.csv": "code,amount\n,90000\nSM-x,5000\nSM-1\nSM-1,999\nSM-1,1000\nSM-1,x\n",
+              "inbox/sub/z.csv": "code,amount\nSM-7,7000\n"
+            },
+            "ghi": {
+              "orders.csv": "file,code,amount\na.csv,SM-1,1000\n",
+              "rejected.csv": "file,row,reason\na.csv,2,code\na.csv,3,code\na.csv,4,amount\na.csv,5,amount\na.csv,7,amount\n"
+            },
+            "an": true,
+            "mongDoi": "good 1, rejected 5, skipped 0, total 1000"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "no tables at all",
+              "vi": "không có bảng nào"
+            },
+            "doiSo": [
+              "inbox"
+            ],
+            "tepThem": {
+              "inbox/x.txt": "nothing"
+            },
+            "ghi": {
+              "orders.csv": "file,code,amount\n",
+              "rejected.csv": "file,row,reason\n"
+            },
+            "an": true,
+            "mongDoi": "good 0, rejected 0, skipped 0, total 0"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "lab",
+      "mistakesJson": [
+        {
+          "loi": "Treating a row without a code as empty although it has an amount: an order is lost.|||Coi dòng thiếu mã là dòng trống dù có số tiền: mất một đơn."
+        },
+        {
+          "loi": "Adding rejected codes to <code>seen</code>: the correct row that follows is then a “duplicate”.|||Thêm cả mã bị loại vào <code>seen</code>: dòng đúng đi sau lại thành “trùng”."
+        },
+        {
+          "loi": "One <code>try</code> around the whole loop: the first file without a header ends everything.|||Một <code>try</code> bao cả vòng lặp: gặp tệp đầu tiên không có tiêu đề là hết cả lượt."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

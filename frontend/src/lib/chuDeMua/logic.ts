@@ -64,6 +64,41 @@ export function giaiMua(chuDe: ChuDe, ngay: Date = new Date()): Mua | null {
   return chuDe;
 }
 
+// ── Lễ (23/12/2026): Noel và Năm mới dương lịch, chồng lên lớp mùa ─────────────────────────────────
+
+export type Le = 'noel' | 'namMoi';
+/** Admin đặt: theo ngày · tắt · bật sẵn một lễ (để xem trước hoặc kéo dài). */
+export type DatLe = 'tuDong' | 'tat' | Le;
+export const CAC_DAT_LE: readonly DatLe[] = ['tuDong', 'tat', 'noel', 'namMoi'];
+export const KHOA_LE_WEB = 'chuDeMua.le';
+export const TEN_LE: Record<DatLe, { ten: string; moTa: string }> = {
+  tuDong: { ten: 'Tự bật theo ngày', moTa: 'Noel 20–26/12, Năm mới 31/12–2/1' },
+  tat: { ten: 'Tắt', moTa: 'Chỉ có hiệu ứng của mùa' },
+  noel: { ten: 'Bật Noel ngay', moTa: 'Dây đèn, gấu đội mũ Noel, xe tuần lộc' },
+  namMoi: { ten: 'Bật Năm mới ngay', moTa: 'Pháo hoa nhỏ ở góc trên' },
+};
+export function parseDatLe(raw: unknown): DatLe {
+  return typeof raw === 'string' && (CAC_DAT_LE as readonly string[]).includes(raw) ? (raw as DatLe) : 'tuDong';
+}
+export function giaiLe(dat: DatLe, ngay: Date = new Date()): Le | null {
+  if (dat === 'tat') return null;
+  if (dat !== 'tuDong') return dat;
+  const th = ngay.getMonth() + 1, n = ngay.getDate();
+  if (th === 12 && n >= 20 && n <= 26) return 'noel';
+  if ((th === 12 && n === 31) || (th === 1 && n <= 2)) return 'namMoi';
+  return null;
+}
+
+/**
+ * Lớp hạt rơi nào phải dựng. MỘT chỗ quyết, có test: ngày 06/12 lớp mùa bị tắt hẳn ở ui-v2 (`|| uiV2` trong ChuDeMuaHost)
+ * trong khi admin vẫn thấy "đã lưu", nên bật chủ đề mà web không đổi suốt hai tuần không ai biết.
+ */
+export function lopMuaCanDung(o: { mua: string | null; yen: boolean; uiV2: boolean; hieuUng: boolean }): 'v1' | 'v2' | null {
+  if (!o.mua || o.yen) return null;
+  if (!o.uiV2) return 'v1';
+  return o.hieuUng ? 'v2' : null;
+}
+
 // ── Màn tập trung / màn tắt — MỘT danh sách duy nhất ─────────────────────────────────────────────
 // Mỗi mục là một tiền tố đường dẫn theo ĐOẠN (segment); `*` khớp đúng một đoạn bất kỳ.
 // '/books/*' khớp /books/abc và /books/abc/x, KHÔNG khớp /books (trang thư viện vẫn có hạt).
@@ -79,6 +114,7 @@ export const MAN_YEN: readonly string[] = [
   '/exam',                         // phòng thi, làm bài
   '/books/*',                      // trình đọc sách
   '/courses/*/learn',              // bài học khoá
+  '/courses/*/giao-trinh',         // giáo trình đọc
   '/academy/courses/*/learn',      // bài học Academy
   '/language/*/ielts',             // sách IELTS
   '/language/*/dekiru',            // sách Dekiru

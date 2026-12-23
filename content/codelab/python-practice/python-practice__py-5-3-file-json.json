@@ -1,0 +1,303 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-5-3-file-json",
+  "lesson": {
+    "course": "python",
+    "slug": "py-5-3-file-json"
+  },
+  "exercises": [
+    {
+      "title": "What is in this folder?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "pathlib",
+        "rglob",
+        "stat"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Before you automate anything you look at what is really there. Write the small tool that answers this for a folder you have never seen.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>inventory(folder)</code> goes through the folder and all subfolders and returns a dict ending → <code>(number of files, bytes together)</code>, sorted by the ending.</li>\n  <li>Endings are written in lower case with the point: <code>.csv</code>. Files without an ending count as <code>(none)</code>.</li>\n  <li>Files and folders whose name begins with a point are ignored, with everything inside.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trước khi tự động hoá thứ gì, hãy xem thật ra ở đó có gì. Hãy viết công cụ nhỏ trả lời câu đó cho một thư mục bạn chưa từng thấy.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>inventory(folder)</code> đi qua thư mục và mọi thư mục con, trả về dict đuôi tệp → <code>(số tệp, tổng số byte)</code>, sắp theo đuôi.</li>\n  <li>Đuôi tệp viết thường, có dấu chấm: <code>.csv</code>. Tệp không có đuôi thì tính là <code>(none)</code>.</li>\n  <li>Bỏ qua tệp và thư mục có tên bắt đầu bằng dấu chấm, cùng mọi thứ bên trong.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from pathlib import Path\nroot = Path(\"in\")\nfor name, text in {\"a.csv\": \"12345\", \"b.csv\": \"1\", \"sub/c.txt\": \"123\"}.items():\n    (root / name).parent.mkdir(parents=True, exist_ok=True)\n    (root / name).write_text(text, encoding=\"utf-8\")\ninventory(\"in\")",
+          "output": "{'.csv': (2, 6), '.txt': (1, 3)}"
+        },
+        {
+          "input": "from pathlib import Path\nroot = Path(\"in\")\nfor name, text in {\"A.CSV\": \"1\", \"b.csv\": \"1\", \"README\": \"12\"}.items():\n    (root / name).parent.mkdir(parents=True, exist_ok=True)\n    (root / name).write_text(text, encoding=\"utf-8\")\ninventory(\"in\")",
+          "output": "{'(none)': (1, 2), '.csv': (2, 2)}"
+        }
+      ],
+      "hintsJson": [
+        "<code>Path(folder).rglob(\"*\")</code> delivers files <strong>and</strong> folders.|||<code>Path(folder).rglob(\"*\")</code> đưa ra cả tệp <strong>lẫn</strong> thư mục.",
+        "<code>path.relative_to(folder).parts</code> gives all names below the starting folder.|||<code>path.relative_to(folder).parts</code> cho mọi cái tên nằm dưới thư mục bắt đầu.",
+        "<code>path.stat().st_size</code> is the size in bytes.|||<code>path.stat().st_size</code> là kích thước tính bằng byte."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from pathlib import Path\n\n\ndef inventory(folder):\n    return {path.suffix: 1 for path in Path(folder).iterdir()}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from pathlib import Path\n\n\ndef inventory(folder):\n    found = {}\n    for path in Path(folder).rglob(\"*\"):\n        parts = path.relative_to(folder).parts\n        hidden = any(part.startswith(\".\") for part in parts)\n        if not path.is_file() or hidden:\n            continue\n        kind = path.suffix.lower() or \"(none)\"\n        count, size = found.get(kind, (0, 0))\n        found[kind] = (count + 1, size + path.stat().st_size)\n    return dict(sorted(found.items()))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Ten lines, and you know whether the customer has 12 or 12,000 files, and that a third of them are photos. It is the best first question to a foreign folder.</p>",
+      "solutionExplanationHtmlVi": "<p>Mười dòng mã là biết khách có 12 hay 12.000 tệp, và một phần ba trong số đó là ảnh. Đó là câu hỏi đầu tiên tốt nhất cho một thư mục lạ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "inventory(\"in\")",
+            "goi": "inventory(\"in\")",
+            "truoc": "from pathlib import Path\nroot = Path(\"in\")\nfor name, text in {\"a.csv\": \"12345\", \"b.csv\": \"1\", \"sub/c.txt\": \"123\"}.items():\n    (root / name).parent.mkdir(parents=True, exist_ok=True)\n    (root / name).write_text(text, encoding=\"utf-8\")",
+            "mongDoi": "{'.csv': (2, 6), '.txt': (1, 3)}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "capital letters and no ending",
+              "vi": "chữ hoa và không có đuôi"
+            },
+            "goi": "inventory(\"in\")",
+            "truoc": "from pathlib import Path\nroot = Path(\"in\")\nfor name, text in {\"A.CSV\": \"1\", \"b.csv\": \"1\", \"README\": \"12\"}.items():\n    (root / name).parent.mkdir(parents=True, exist_ok=True)\n    (root / name).write_text(text, encoding=\"utf-8\")",
+            "mongDoi": "{'(none)': (1, 2), '.csv': (2, 2)}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "hidden files and folders",
+              "vi": "tệp và thư mục ẩn"
+            },
+            "goi": "inventory(\"in\")",
+            "truoc": "from pathlib import Path\nroot = Path(\"in\")\nfor name, text in {\".env\": \"secret\", \".git/config\": \"x\", \"a.txt\": \"1\", \"sub/.cache/b.txt\": \"22\"}.items():\n    (root / name).parent.mkdir(parents=True, exist_ok=True)\n    (root / name).write_text(text, encoding=\"utf-8\")",
+            "an": true,
+            "mongDoi": "{'.txt': (1, 1)}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bytes, not letters",
+              "vi": "byte chứ không phải chữ"
+            },
+            "goi": "inventory(\"in\")",
+            "truoc": "from pathlib import Path\nroot = Path(\"in\")\nfor name, text in {\"n.txt\": \"Huế\"}.items():\n    (root / name).parent.mkdir(parents=True, exist_ok=True)\n    (root / name).write_text(text, encoding=\"utf-8\")",
+            "an": true,
+            "mongDoi": "{'.txt': (1, 5)}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a folder with a point in its name, and the order",
+              "vi": "thư mục có dấu chấm trong tên, và thứ tự"
+            },
+            "goi": "(inventory(\"in\"), list(inventory(\"in\")))",
+            "truoc": "from pathlib import Path\nroot = Path(\"in\")\nfor name, text in {\"v1.2/z.txt\": \"1\", \"a.csv\": \"1\", \"x.md\": \"1\"}.items():\n    (root / name).parent.mkdir(parents=True, exist_ok=True)\n    (root / name).write_text(text, encoding=\"utf-8\")",
+            "an": true,
+            "mongDoi": "({'.csv': (1, 1), '.md': (1, 1), '.txt': (1, 1)}, ['.csv', '.md', '.txt'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an empty folder, started from a hidden place",
+              "vi": "thư mục rỗng"
+            },
+            "goi": "inventory(\"in\")",
+            "truoc": "from pathlib import Path\nPath(\"in\").mkdir()",
+            "an": true,
+            "mongDoi": "{}"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting folders such as <code>v1.2</code> as files with the ending <code>.2</code>.|||Đếm cả thư mục như <code>v1.2</code> thành tệp có đuôi <code>.2</code>."
+        },
+        {
+          "loi": "Checking only the name of the file: <code>.git/config</code> is then counted.|||Chỉ xét tên tệp: khi đó <code>.git/config</code> vẫn bị đếm."
+        },
+        {
+          "loi": "<code>len(text)</code> counts letters; <code>Huế</code> has 3 letters and 5 bytes.|||<code>len(text)</code> đếm chữ; <code>Huế</code> có 3 chữ và 5 byte."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A journal that survives a crash",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "JSON Lines",
+        "append",
+        "crash safety"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Your program writes down each finished step, so that the next start knows where to go on. The computer may lose power at any moment, also in the middle of a line.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>Journal(path).add(event)</code> appends one JSON line (UTF-8, Vietnamese letters readable).</li>\n  <li><code>Journal(path).events()</code> returns all events in order; without a file an empty list.</li>\n  <li>A broken <strong>last</strong> line without a line end is the trace of a crash and is ignored.</li>\n  <li>A broken line anywhere else means that somebody changed the file: <code>ValueError</code> such as <code>run.jsonl line 2: …</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chương trình của bạn ghi lại từng bước đã xong, để lần khởi động sau biết làm tiếp từ đâu. Máy có thể mất điện bất cứ lúc nào, kể cả khi đang ghi dở một dòng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>Journal(path).add(event)</code> ghi nối một dòng JSON (UTF-8, chữ Việt đọc được).</li>\n  <li><code>Journal(path).events()</code> trả về mọi sự kiện theo thứ tự; chưa có tệp thì là list rỗng.</li>\n  <li>Dòng <strong>cuối</strong> bị hỏng và không có ký tự xuống dòng là dấu vết của lần sập, bỏ qua.</li>\n  <li>Dòng hỏng ở chỗ khác nghĩa là có người sửa tệp: <code>ValueError</code> kiểu <code>run.jsonl line 2: …</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "j = Journal(\"run.jsonl\")\nj.add({\"file\": \"hn.csv\", \"rows\": 3})\nj.add({\"file\": \"dn.csv\", \"rows\": 5})\nj.events()",
+          "output": "[{'file': 'hn.csv', 'rows': 3}, {'file': 'dn.csv', 'rows': 5}]"
+        },
+        {
+          "input": "Journal(\"none.jsonl\").events()",
+          "output": "[]"
+        },
+        {
+          "input": "Journal(\"run.jsonl\").events()",
+          "output": "[{'n': 1}, {'n': 2}]"
+        }
+      ],
+      "hintsJson": [
+        "Mode <code>\"a\"</code> appends and creates the file if necessary.|||Chế độ <code>\"a\"</code> ghi nối, và tự tạo tệp khi chưa có.",
+        "<code>text.split(\"\\n\")</code>: if the file ends with a line end, the last piece is empty. If the last piece is broken JSON, there was no line end.|||<code>text.split(\"\\n\")</code>: tệp kết thúc bằng xuống dòng thì mảnh cuối rỗng. Mảnh cuối là JSON hỏng tức là không có xuống dòng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import json\n\n\nclass Journal:\n    def __init__(self, path):\n        self.path = path\n\n    def add(self, event):\n        with open(self.path, \"w\") as f:\n            json.dump(event, f)\n\n    def events(self):\n        with open(self.path) as f:\n            return [json.loads(line) for line in f]\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import json\nfrom pathlib import Path\n\n\nclass Journal:\n    def __init__(self, path):\n        self.path = Path(path)\n\n    def add(self, event):\n        line = json.dumps(event, ensure_ascii=False)\n        with self.path.open(\"a\", encoding=\"utf-8\") as f:\n            f.write(line + \"\\n\")\n\n    def events(self):\n        if not self.path.exists():\n            return []\n        lines = self.path.read_text(encoding=\"utf-8\").split(\"\\n\")\n        found = []\n        for number, line in enumerate(lines, start=1):\n            if not line.strip():\n                continue\n            try:\n                found.append(json.loads(line))\n            except json.JSONDecodeError as e:\n                if number == len(lines):      # no line end: the program died here\n                    break\n                raise ValueError(f\"{self.path.name} line {number}: {e.msg}\") from e\n        return found\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The place of the damage tells its story: at the end it was the power, in the middle it was a person or a bug. One is normal, the other must be loud. Databases write their journals after the same idea.</p>",
+      "solutionExplanationHtmlVi": "<p>Vị trí hư hại kể lại câu chuyện: ở cuối là do mất điện, ở giữa là do người hoặc do lỗi. Một cái là bình thường, cái kia thì phải báo to. Cơ sở dữ liệu cũng ghi nhật ký theo ý này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "j.events()",
+            "goi": "j.events()",
+            "truoc": "j = Journal(\"run.jsonl\")\nj.add({\"file\": \"hn.csv\", \"rows\": 3})\nj.add({\"file\": \"dn.csv\", \"rows\": 5})",
+            "mongDoi": "[{'file': 'hn.csv', 'rows': 3}, {'file': 'dn.csv', 'rows': 5}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no file yet",
+              "vi": "chưa có tệp"
+            },
+            "goi": "Journal(\"none.jsonl\").events()",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the last line was cut off",
+              "vi": "dòng cuối bị cụt"
+            },
+            "goi": "Journal(\"run.jsonl\").events()",
+            "tepThem": {
+              "run.jsonl": "{\"n\": 1}\n{\"n\": 2}\n{\"n\": "
+            },
+            "mongDoi": "[{'n': 1}, {'n': 2}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a broken line in the middle",
+              "vi": "dòng hỏng nằm giữa"
+            },
+            "goi": "Journal(\"run.jsonl\").events()",
+            "tepThem": {
+              "run.jsonl": "{\"n\": 1}\n{\"n\": \n{\"n\": 3}\n"
+            },
+            "nem": "ValueError",
+            "chua": "^run.jsonl line 2: "
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the last line is broken, but complete with its line end",
+              "vi": "dòng cuối hỏng nhưng có xuống dòng đàng hoàng"
+            },
+            "goi": "Journal(\"run.jsonl\").events()",
+            "tepThem": {
+              "run.jsonl": "{\"n\": 1}\noops\n"
+            },
+            "nem": "ValueError",
+            "chua": "line 2",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "readable letters",
+              "vi": "chữ đọc được"
+            },
+            "goi": "(open(\"run.jsonl\", encoding=\"utf-8\").read(), j.events())",
+            "truoc": "j = Journal(\"run.jsonl\")\nj.add({\"city\": \"Huế\"})",
+            "an": true,
+            "mongDoi": "('{\"city\": \"Huế\"}\\n', [{'city': 'Huế'}])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a complete last line without a line end still counts",
+              "vi": "dòng cuối đầy đủ mà thiếu xuống dòng vẫn được tính"
+            },
+            "goi": "[e[\"n\"] for e in Journal(\"run.jsonl\").events()]",
+            "tepThem": {
+              "run.jsonl": "{\"n\": 1}\n\n{\"n\": 2}"
+            },
+            "an": true,
+            "mongDoi": "[1, 2]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Ignoring every broken line: then damage in the middle is never noticed.|||Bỏ qua mọi dòng hỏng: hư hại ở giữa sẽ không ai biết."
+        },
+        {
+          "loi": "Mode <code>\"w\"</code>: each <code>add</code> deletes the past.|||Chế độ <code>\"w\"</code>: mỗi lần <code>add</code> là xoá sạch quá khứ."
+        },
+        {
+          "loi": "Without <code>ensure_ascii=False</code> the file is full of <code>\\u1ebf</code>.|||Thiếu <code>ensure_ascii=False</code> thì tệp đầy những <code>\\u1ebf</code>."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

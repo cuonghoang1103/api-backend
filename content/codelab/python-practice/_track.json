@@ -110,6 +110,96 @@
       "name": "3.5 Lab: bank statement against invoices",
       "level": "BEGINNER",
       "description": "Luyện: Bank statement against invoices"
+    },
+    {
+      "slug": "py-4-1-class-co-ban",
+      "name": "4.1 Classes, properties, class methods",
+      "level": "BEGINNER",
+      "description": "Luyện: Whose value is it: the class or the object? · A shelf that cannot lie · Working time: three ways to create one object"
+    },
+    {
+      "slug": "py-4-2-ke-thua",
+      "name": "4.2 Inheritance and composition",
+      "level": "BEGINNER",
+      "description": "Luyện: Errors with a family name · Price sources that plug together"
+    },
+    {
+      "slug": "py-4-3-dataclass",
+      "name": "4.3 Dataclasses",
+      "level": "BEGINNER",
+      "description": "Luyện: What a dataclass gives you, and what not · A period from day to day"
+    },
+    {
+      "slug": "py-4-4-dunder",
+      "name": "4.4 Dunder methods",
+      "level": "BEGINNER",
+      "description": "Luyện: Is 1.10 newer than 1.9? · A wallet for several currencies"
+    },
+    {
+      "slug": "py-4-5-pydantic",
+      "name": "4.5 Pydantic at the entrance",
+      "level": "BEGINNER",
+      "description": "Luyện: A price list from a stranger · Check what the AI answered, and ask again"
+    },
+    {
+      "slug": "py-4-6-lab",
+      "name": "4.6 Lab: refunds need two pairs of eyes",
+      "level": "BEGINNER",
+      "description": "Luyện: Refunds need two pairs of eyes"
+    },
+    {
+      "slug": "py-5-1-exception",
+      "name": "5.1 Errors: catch, raise, chain",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Which blocks run? · Try again, but only when it makes sense"
+    },
+    {
+      "slug": "py-5-2-context-manager",
+      "name": "5.2 Context managers",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Change a setting for a moment · The whole report or the old one"
+    },
+    {
+      "slug": "py-5-3-file-json",
+      "name": "5.3 Files, folders and JSON",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: What is in this folder? · A journal that survives a crash"
+    },
+    {
+      "slug": "py-5-4-env-config",
+      "name": "5.4 Settings and .env",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Read a .env file and check the settings"
+    },
+    {
+      "slug": "py-5-5-logging",
+      "name": "5.5 Logging",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: The night shift writes its diary"
+    },
+    {
+      "slug": "py-5-6-datetime-regex",
+      "name": "5.6 Moments, days and patterns",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: search, match, fullmatch, findall · Which day does this order belong to? · Read the text of a bank transfer"
+    },
+    {
+      "slug": "py-5-7-csv-excel",
+      "name": "5.7 CSV in, CSV out",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: One reader for every CSV of the branches · An export that is harmless in Excel"
+    },
+    {
+      "slug": "py-5-8-du-lieu-ban",
+      "name": "5.8 Dirty data",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Equal on the screen, different for the computer · Did Excel change this table?"
+    },
+    {
+      "slug": "py-5-9-lab",
+      "name": "5.9 Lab: many files, one table",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Lab: the folder of the branches"
     }
   ]
 }

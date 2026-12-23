@@ -1,0 +1,445 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-5-6-datetime-regex",
+  "lesson": {
+    "course": "python",
+    "slug": "py-5-6-datetime-regex"
+  },
+  "exercises": [
+    {
+      "title": "search, match, fullmatch, findall",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "re"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Four functions, four different questions. Say what each one answers.</p>\n<pre><code class=\"language-python\">import re\n\ntext = \"SM-12 and SM-7\"</code></pre>\n<p>Type exactly what the Python prompt shows for each line. If the line fails, type only the name of the error, for example <code>ValueError</code>. The lines run one after the other in the same session.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Fill all 6 cells in the panel on the right, first in your head, then press Submit.</li>\n  <li>Texts carry their quotes, as in the real prompt: <code>'ab'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bốn hàm, bốn câu hỏi khác nhau. Hãy nói mỗi hàm trả lời gì.</p>\n<pre><code class=\"language-python\">import re\n\ntext = \"SM-12 and SM-7\"</code></pre>\n<p>Gõ đúng thứ mà dấu nhắc Python hiện ra cho từng dòng. Dòng nào lỗi thì chỉ gõ tên lỗi, ví dụ <code>ValueError</code>. Các dòng chạy lần lượt trong cùng một phiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Điền đủ 6 ô ở khung bên phải, nghĩ trong đầu trước rồi mới bấm Nộp.</li>\n  <li>Chuỗi có kèm dấu nháy như dấu nhắc thật: <code>'ab'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1",
+          "output": "2",
+          "explanation": "The prompt shows the value of the expression.|||Dấu nhắc hiện giá trị của biểu thức."
+        }
+      ],
+      "hintsJson": [
+        "<code>\\d</code> is one digit, <code>\\d+</code> as many as possible.|||<code>\\d</code> là một chữ số, <code>\\d+</code> là nhiều nhất có thể.",
+        "Parentheses change what <code>findall</code> returns.|||Dấu ngoặc làm đổi thứ mà <code>findall</code> trả về."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# search, match, fullmatch, findall\n\nAnswer in the panel on the right.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# search, match, fullmatch, findall: answers\n\n1. re.search(r\"\\d+\", text)[0]  ->  '12'\n2. re.findall(r\"SM-(\\d+)\", text)  ->  ['12', '7']\n3. bool(re.match(r\"SM\", text)), bool(re.fullmatch(r\"SM\", text))  ->  (True, False)\n4. re.search(r\"XY\", text) is None  ->  True\n5. re.sub(r\"\\d\", \"#\", text)  ->  'SM-## and SM-#'\n6. re.search(r\"XY\", text)[0]  ->  TypeError\n\n(Python ran every line; the explanations are below.)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<ol><li><code>re.search(r\"\\d+\", text)[0]</code> → <code>'12'</code>: The first place, wherever it stands.</li><li><code>re.findall(r\"SM-(\\d+)\", text)</code> → <code>['12', '7']</code>: With one group <code>findall</code> returns the groups, not the whole matches.</li><li><code>bool(re.match(r\"SM\", text)), bool(re.fullmatch(r\"SM\", text))</code> → <code>(True, False)</code>: <code>match</code> looks at the beginning, <code>fullmatch</code> at the whole text.</li><li><code>re.search(r\"XY\", text) is None</code> → <code>True</code>: No hit gives <code>None</code>, not an error.</li><li><code>re.sub(r\"\\d\", \"#\", text)</code> → <code>'SM-## and SM-#'</code>: Every single digit is replaced.</li><li><code>re.search(r\"XY\", text)[0]</code> → <code>TypeError</code>: <code>None[0]</code> is a TypeError.</li></ol>",
+      "solutionExplanationHtmlVi": "<ol><li><code>re.search(r\"\\d+\", text)[0]</code> → <code>'12'</code>: Chỗ đầu tiên, đứng ở đâu cũng được.</li><li><code>re.findall(r\"SM-(\\d+)\", text)</code> → <code>['12', '7']</code>: Có một nhóm thì <code>findall</code> trả về nhóm đó, không phải cả đoạn khớp.</li><li><code>bool(re.match(r\"SM\", text)), bool(re.fullmatch(r\"SM\", text))</code> → <code>(True, False)</code>: <code>match</code> xét phần đầu, <code>fullmatch</code> xét cả chuỗi.</li><li><code>re.search(r\"XY\", text) is None</code> → <code>True</code>: Không tìm thấy thì cho <code>None</code>, không báo lỗi.</li><li><code>re.sub(r\"\\d\", \"#\", text)</code> → <code>'SM-## and SM-#'</code>: Từng chữ số một bị thay.</li><li><code>re.search(r\"XY\", text)[0]</code> → <code>TypeError</code>: <code>None[0]</code> là TypeError.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<pre><code class=\"language-python\">import re\n\ntext = \"SM-12 and SM-7\"</code></pre>",
+            "cot": [
+              {
+                "ma": "g",
+                "ten": ">>>"
+              },
+              {
+                "ma": "r",
+                "ten": "Python",
+                "phanBietHoa": true
+              }
+            ],
+            "hang": [
+              {
+                "ma": "d1",
+                "o": {
+                  "g": "re.search(r\"\\d+\", text)[0]"
+                }
+              },
+              {
+                "ma": "d2",
+                "o": {
+                  "g": "re.findall(r\"SM-(\\d+)\", text)"
+                }
+              },
+              {
+                "ma": "d3",
+                "o": {
+                  "g": "bool(re.match(r\"SM\", text)), bool(re.fullmatch(r\"SM\", text))"
+                }
+              },
+              {
+                "ma": "d4",
+                "o": {
+                  "g": "re.search(r\"XY\", text) is None"
+                }
+              },
+              {
+                "ma": "d5",
+                "o": {
+                  "g": "re.sub(r\"\\d\", \"#\", text)"
+                }
+              },
+              {
+                "ma": "d6",
+                "o": {
+                  "g": "re.search(r\"XY\", text)[0]"
+                }
+              }
+            ],
+            "dapAn": {
+              "d1.r": [
+                "'12'",
+                "\"12\""
+              ],
+              "d2.r": [
+                "['12', '7']",
+                "[\"12\", \"7\"]",
+                "['12','7']",
+                "[\"12\",\"7\"]"
+              ],
+              "d3.r": [
+                "(True, False)",
+                "(True,False)"
+              ],
+              "d4.r": [
+                "True"
+              ],
+              "d5.r": [
+                "'SM-## and SM-#'",
+                "\"SM-## and SM-#\""
+              ],
+              "d6.r": [
+                "TypeError"
+              ]
+            },
+            "giaiThich": "<div><ol><li><code>re.search(r\"\\d+\", text)[0]</code> → <code>'12'</code>: The first place, wherever it stands.</li><li><code>re.findall(r\"SM-(\\d+)\", text)</code> → <code>['12', '7']</code>: With one group <code>findall</code> returns the groups, not the whole matches.</li><li><code>bool(re.match(r\"SM\", text)), bool(re.fullmatch(r\"SM\", text))</code> → <code>(True, False)</code>: <code>match</code> looks at the beginning, <code>fullmatch</code> at the whole text.</li><li><code>re.search(r\"XY\", text) is None</code> → <code>True</code>: No hit gives <code>None</code>, not an error.</li><li><code>re.sub(r\"\\d\", \"#\", text)</code> → <code>'SM-## and SM-#'</code>: Every single digit is replaced.</li><li><code>re.search(r\"XY\", text)[0]</code> → <code>TypeError</code>: <code>None[0]</code> is a TypeError.</li></ol><p><i>VI</i></p><ol><li><code>re.search(r\"\\d+\", text)[0]</code> → <code>'12'</code>: Chỗ đầu tiên, đứng ở đâu cũng được.</li><li><code>re.findall(r\"SM-(\\d+)\", text)</code> → <code>['12', '7']</code>: Có một nhóm thì <code>findall</code> trả về nhóm đó, không phải cả đoạn khớp.</li><li><code>bool(re.match(r\"SM\", text)), bool(re.fullmatch(r\"SM\", text))</code> → <code>(True, False)</code>: <code>match</code> xét phần đầu, <code>fullmatch</code> xét cả chuỗi.</li><li><code>re.search(r\"XY\", text) is None</code> → <code>True</code>: Không tìm thấy thì cho <code>None</code>, không báo lỗi.</li><li><code>re.sub(r\"\\d\", \"#\", text)</code> → <code>'SM-## and SM-#'</code>: Từng chữ số một bị thay.</li><li><code>re.search(r\"XY\", text)[0]</code> → <code>TypeError</code>: <code>None[0]</code> là TypeError.</li></ol></div>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using <code>match</code> to check input: <code>SM-12; DROP</code> passes.|||Dùng <code>match</code> để kiểm đầu vào: <code>SM-12; DROP</code> vẫn lọt."
+        },
+        {
+          "loi": "Taking <code>[0]</code> without asking whether there is a match.|||Lấy <code>[0]</code> mà không hỏi có khớp hay không."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Which day does this order belong to?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "datetime",
+        "zoneinfo",
+        "fullmatch"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The server writes moments in UTC, the branches type the time of their clock. The report counts Vietnamese days.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>moment_of(text)</code> returns a <code>datetime</code> <strong>with</strong> a zone. It accepts <code>23/12/2026 7:05</code> and <code>23/12/2026</code> (midnight), both Vietnamese time, and the machine form <code>2026-12-23T17:30:00Z</code> with its zone.</li>\n  <li>Everything else gives <code>None</code>: impossible days, and machine texts <strong>without</strong> a zone, because nobody knows whose clock they mean.</li>\n  <li><code>report_day(moment)</code> returns the Vietnamese day as <code>2026-12-24</code>.</li>\n  <li><code>month_borders(year, month)</code> returns the first moment of the month and the first moment of the next month, in Vietnamese time.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy chủ ghi thời điểm theo UTC, chi nhánh gõ giờ trên đồng hồ của họ. Báo cáo đếm theo ngày Việt Nam.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>moment_of(text)</code> trả về <code>datetime</code> <strong>có</strong> múi giờ. Hàm nhận <code>23/12/2026 7:05</code> và <code>23/12/2026</code> (0 giờ), cả hai theo giờ Việt Nam, và dạng của máy <code>2026-12-23T17:30:00Z</code> có kèm múi giờ.</li>\n  <li>Mọi thứ khác cho <code>None</code>: ngày không có thật, và chuỗi của máy mà <strong>không</strong> có múi giờ, vì không ai biết đó là đồng hồ của ai.</li>\n  <li><code>report_day(moment)</code> trả về ngày theo giờ Việt Nam, dạng <code>2026-12-24</code>.</li>\n  <li><code>month_borders(year, month)</code> trả về thời điểm đầu tiên của tháng và thời điểm đầu tiên của tháng sau, theo giờ Việt Nam.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "report_day(moment_of(\"2026-12-23T17:30:00Z\"))",
+          "output": "'2026-12-24'"
+        },
+        {
+          "input": "moment_of(\"23/12/2026 7:05\").isoformat()",
+          "output": "'2026-12-23T07:05:00+07:00'"
+        },
+        {
+          "input": "moment_of(\"5/1/2027\").isoformat()",
+          "output": "'2027-01-05T00:00:00+07:00'"
+        }
+      ],
+      "hintsJson": [
+        "<code>datetime(…, tzinfo=OFFICE)</code> says “this clock hangs in Vietnam”; <code>astimezone(OFFICE)</code> calculates.|||<code>datetime(…, tzinfo=OFFICE)</code> nghĩa là “đồng hồ này treo ở Việt Nam”; <code>astimezone(OFFICE)</code> là đổi giờ.",
+        "<code>datetime(2026, 2, 31)</code> raises a ValueError by itself.|||<code>datetime(2026, 2, 31)</code> tự ném ValueError.",
+        "The first day plus 32 days lies in the next month; then <code>replace(day=1)</code>.|||Ngày đầu cộng 32 ngày thì rơi vào tháng sau; rồi <code>replace(day=1)</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from datetime import datetime\n\n\ndef moment_of(text):\n    return datetime.fromisoformat(text)\n\n\ndef report_day(moment):\n    return moment.date().isoformat()\n\n\ndef month_borders(year, month):\n    return datetime(year, month, 1), datetime(year, month + 1, 1)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import re\nfrom datetime import datetime, timedelta\nfrom zoneinfo import ZoneInfo\n\nOFFICE = ZoneInfo(\"Asia/Ho_Chi_Minh\")\nDAY = re.compile(r\"(\\d{1,2})/(\\d{1,2})/(\\d{4})(?: (\\d{1,2}):(\\d\\d))?\")\n\n\ndef moment_of(text):\n    text = text.strip()\n    m = DAY.fullmatch(text)\n    try:\n        if m:                                    # typed by people: their clock\n            day, month, year, *clock = [int(part or 0) for part in m.groups()]\n            return datetime(year, month, day, *clock, tzinfo=OFFICE)\n        moment = datetime.fromisoformat(text)    # from a machine\n    except ValueError:\n        return None\n    return moment if moment.tzinfo else None\n\n\ndef report_day(moment):\n    return moment.astimezone(OFFICE).date().isoformat()\n\n\ndef month_borders(year, month):\n    first = datetime(year, month, 1, tzinfo=OFFICE)\n    after = (first + timedelta(days=32)).replace(day=1)\n    return first, after\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The zone is attached at the entrance, where one still knows who wrote the text. Behind that every comparison is safe, and the conversion to a Vietnamese day happens in exactly one function.</p>",
+      "solutionExplanationHtmlVi": "<p>Múi giờ được gắn ngay ở cửa vào, lúc còn biết ai viết chuỗi đó. Từ đó trở đi so sánh nào cũng an toàn, và việc đổi sang ngày Việt Nam chỉ nằm ở đúng một hàm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "goi": [
+          "tzdata"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "half past midnight in Vietnam",
+              "vi": "nửa đêm rưỡi ở Việt Nam"
+            },
+            "goi": "report_day(moment_of(\"2026-12-23T17:30:00Z\"))",
+            "mongDoi": "'2026-12-24'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": "moment_of(\"23/12/2026 7:05\").isoformat()",
+            "goi": "moment_of(\"23/12/2026 7:05\").isoformat()",
+            "mongDoi": "'2026-12-23T07:05:00+07:00'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "only a day",
+              "vi": "chỉ có ngày"
+            },
+            "goi": "moment_of(\"5/1/2027\").isoformat()",
+            "mongDoi": "'2027-01-05T00:00:00+07:00'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "not clear enough",
+              "vi": "không đủ rõ"
+            },
+            "goi": "[moment_of(t) for t in (\"31/02/2026\", \"2026-12-23T17:30:00\", \"tomorrow\", \"\", \"23/12/2026 25:00\", \"23/12/2026x\")]",
+            "mongDoi": "[None, None, None, None, None, None]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "over the end of the year",
+              "vi": "qua năm mới"
+            },
+            "goi": "[m.isoformat() for m in month_borders(2026, 12)]",
+            "mongDoi": "['2026-12-01T00:00:00+07:00', '2027-01-01T00:00:00+07:00']",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "another zone, the same moment",
+              "vi": "múi giờ khác, cùng một thời điểm"
+            },
+            "goi": "(moment_of(\"2026-12-23T19:30:00+02:00\") == moment_of(\"24/12/2026 0:30\"), report_day(moment_of(\"2026-12-23T19:30:00+02:00\")))",
+            "an": true,
+            "mongDoi": "(True, '2026-12-24')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the first moment of the new year",
+              "vi": "thời điểm đầu tiên của năm mới"
+            },
+            "goi": "[start <= moment_of(\"2026-12-31T17:00:00Z\") < end for start, end in (month_borders(2026, 12), month_borders(2027, 1))]",
+            "an": true,
+            "mongDoi": "[False, True]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "spaces around it",
+              "vi": "có dấu cách ở hai đầu"
+            },
+            "goi": "moment_of(\" 23/12/2026 \") is not None",
+            "an": true,
+            "mongDoi": "True"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>moment.replace(tzinfo=OFFICE)</code> for a UTC moment: seven hours wrong.|||<code>moment.replace(tzinfo=OFFICE)</code> cho thời điểm UTC: sai bảy tiếng."
+        },
+        {
+          "loi": "<code>month + 1</code> in December is month 13.|||<code>month + 1</code> ở tháng 12 là tháng 13."
+        },
+        {
+          "loi": "Guessing the zone of <code>2026-12-23T17:30:00</code>: the report is right by day and wrong by night.|||Đoán múi giờ của <code>2026-12-23T17:30:00</code>: ban ngày báo cáo đúng, ban đêm thì sai."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Read the text of a bank transfer",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "re",
+        "word boundary",
+        "lookbehind"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Customers write what they like into a transfer: “tt HD-12 va hd 7, 135.000d, sdt 0912345678”. The office types it over by hand every day.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>read_note(text)</code> returns <code>{\"invoices\": […], \"amount\": …}</code>. Invoices look like <code>HD12</code>, <code>hd-12</code> or <code>HD 12</code> (1 to 6 digits) as a word of its own, and come as numbers in the order of the text.</li>\n  <li>The amount is a number with groups of three (<code>135.000</code>, <code>1,250,000</code>) or at least four digits, followed by <code>đ</code>, <code>d</code>, <code>vnd</code> or <code>vnđ</code>, with or without a space. If there is no such number or more than one, the amount is <code>None</code>: a person decides.</li>\n  <li><code>hide_phones(text)</code> turns <code>0912345678</code> into <code>091*****78</code>. Only numbers of exactly ten digits that begin with 0 are changed.</li>\n</ul>",
+      "problemHtmlVi": "<p>Khách chuyển khoản muốn ghi gì thì ghi: “tt HD-12 va hd 7, 135.000d, sdt 0912345678”. Ngày nào văn phòng cũng phải gõ lại bằng tay.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>read_note(text)</code> trả về <code>{\"invoices\": […], \"amount\": …}</code>. Hoá đơn có dạng <code>HD12</code>, <code>hd-12</code> hoặc <code>HD 12</code> (1 tới 6 chữ số), đứng riêng thành một từ, và trả về dạng số theo thứ tự trong chuỗi.</li>\n  <li>Số tiền là số có nhóm ba chữ số (<code>135.000</code>, <code>1,250,000</code>) hoặc ít nhất bốn chữ số, theo sau là <code>đ</code>, <code>d</code>, <code>vnd</code> hoặc <code>vnđ</code>, có hoặc không có dấu cách. Không có số nào như vậy, hoặc có nhiều hơn một, thì số tiền là <code>None</code>: để người quyết định.</li>\n  <li><code>hide_phones(text)</code> biến <code>0912345678</code> thành <code>091*****78</code>. Chỉ đổi số có đúng mười chữ số và bắt đầu bằng 0.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "read_note(\"tt HD-12 va hd 7, 135.000d, sdt 0912345678\")",
+          "output": "{'invoices': [12, 7], 'amount': 135000}"
+        },
+        {
+          "input": "hide_phones(\"goi 0912345678 hoac 0987654321\")",
+          "output": "'goi 091*****78 hoac 098*****21'"
+        },
+        {
+          "input": "[read_note(t)[\"amount\"] for t in (\"HD1 45000 đ\", \"HD1 1,250,000 VND\", \"HD1 135.000VNĐ\")]",
+          "output": "[45000, 1250000, 135000]"
+        }
+      ],
+      "hintsJson": [
+        "<code>\\b</code> is the border of a word: <code>\\bHD</code> does not find <code>AHD</code>.|||<code>\\b</code> là ranh giới của từ: <code>\\bHD</code> không tìm thấy <code>AHD</code>.",
+        "<code>(?&lt;!\\d)</code> means “no digit before”, <code>(?!\\d)</code> “no digit behind”.|||<code>(?&lt;!\\d)</code> nghĩa là “phía trước không có chữ số”, <code>(?!\\d)</code> là “phía sau không có chữ số”.",
+        "<code>(?:…)</code> groups without appearing in <code>findall</code>.|||<code>(?:…)</code> gom nhóm mà không hiện ra trong <code>findall</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import re\n\n\ndef read_note(text):\n    return {\"invoices\": re.findall(r\"HD\\d+\", text), \"amount\": None}\n\n\ndef hide_phones(text):\n    return text\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import re\n\nINVOICE = re.compile(r\"\\bHD[ -]?(\\d{1,6})\\b\", re.IGNORECASE)\nAMOUNT = re.compile(\n    r\"(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3})+|\\d{4,})\"       # 135.000 or 135000\n    r\"\\s*(?:vnđ|vnd|đ|d)\\b\", re.IGNORECASE)\nPHONE = re.compile(r\"(?<!\\d)0\\d{9}(?!\\d)\")\n\n\ndef read_note(text):\n    invoices = [int(number) for number in INVOICE.findall(text)]\n    amounts = [int(re.sub(r\"[.,]\", \"\", number)) for number in AMOUNT.findall(text)]\n    amount = amounts[0] if len(amounts) == 1 else None\n    return {\"invoices\": invoices, \"amount\": amount}\n\n\ndef hide_phones(text):\n    return PHONE.sub(lambda m: m[0][:3] + \"*****\" + m[0][-2:], text)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each pattern describes one thing and its borders. “More than one hit” is an answer too, and it is <code>None</code>: the program does the 95 clear cases, the office the 5 unclear ones. (<code>đồng</code> is not in the list, so <code>135.000 đồng</code> stays unclear: <code>đ</code> is followed by more letters.)</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi mẫu tả một thứ và ranh giới của nó. “Tìm thấy hơn một” cũng là một câu trả lời, và đó là <code>None</code>: chương trình làm 95 trường hợp rõ, văn phòng làm 5 trường hợp chưa rõ. (<code>đồng</code> không có trong danh sách nên <code>135.000 đồng</code> vẫn là chưa rõ: sau <code>đ</code> còn chữ nữa.)</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "read_note(\"tt HD-12 va hd 7, 135.000d, sdt 0912345678\")",
+            "goi": "read_note(\"tt HD-12 va hd 7, 135.000d, sdt 0912345678\")",
+            "mongDoi": "{'invoices': [12, 7], 'amount': 135000}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": "hide_phones(\"goi 0912345678 hoac 0987654321\")",
+            "goi": "hide_phones(\"goi 0912345678 hoac 0987654321\")",
+            "mongDoi": "'goi 091*****78 hoac 098*****21'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "three ways of writing",
+              "vi": "ba cách viết"
+            },
+            "goi": "[read_note(t)[\"amount\"] for t in (\"HD1 45000 đ\", \"HD1 1,250,000 VND\", \"HD1 135.000VNĐ\")]",
+            "mongDoi": "[45000, 1250000, 135000]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "none, two, unclear, no unit",
+              "vi": "không có, có hai, không rõ, thiếu đơn vị"
+            },
+            "goi": "[read_note(t)[\"amount\"] for t in (\"HD1\", \"HD1 50.000d va 20.000d\", \"HD1 12.5d\", \"HD1 135.000\")]",
+            "mongDoi": "[None, None, None, None]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "not every HD is an invoice",
+              "vi": "không phải HD nào cũng là hoá đơn"
+            },
+            "goi": "read_note(\"AHD12 HD1234567 HDX5 chd 9 hd3\")",
+            "an": true,
+            "mongDoi": "{'invoices': [3], 'amount': None}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "eleven, nine, and another beginning",
+              "vi": "mười một số, chín số, và số đầu khác"
+            },
+            "goi": "hide_phones(\"tk 00912345678 va 091234567, 1912345678\")",
+            "an": true,
+            "mongDoi": "'tk 00912345678 va 091234567, 1912345678'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "twice the same, and the word “đồng”",
+              "vi": "hai lần cùng một số, và chữ “đồng”"
+            },
+            "goi": "read_note(\"HD5 HD5 135.000 đồng\")",
+            "an": true,
+            "mongDoi": "{'invoices': [5, 5], 'amount': None}"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Without a border in front, <code>11.135.000d</code> or <code>12.5d</code> gives a wrong part of a number.|||Thiếu ranh giới phía trước thì <code>12.5d</code> cho ra một mẩu số sai."
+        },
+        {
+          "loi": "Taking the first of two amounts: the money is booked wrongly without a trace.|||Lấy số đầu trong hai số tiền: tiền bị ghi sai mà không để lại dấu vết."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

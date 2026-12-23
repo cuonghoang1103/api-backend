@@ -1,5 +1,5 @@
 /**
- * Phòng lab mô phỏng — DÙNG LẠI nguyên cây web `/cpu-lab` (+ `/cpu-lab/3d`), `/os-lab`, `/net-lab`.
+ * Phòng lab mô phỏng — DÙNG LẠI nguyên cây web `/cpu-lab` (+ `/cpu-lab/3d`), `/os-lab`, `/net-lab`, `/dev-lab`.
  * Tuyến đã khai trong `TUYEN_WEB` (dinhTuyenWeb.ts) từ 28/10, nhưng gốc chưa nằm trong `GOC_WEB`/`CHU_CAY`
  * ⇒ app rơi vào "Không tìm thấy" (App.test bắt được 01/11/2026). `TrangWebTheoTuyen` tự chọn trang theo route.
  */

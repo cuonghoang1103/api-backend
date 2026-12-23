@@ -1,0 +1,157 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-5-5-logging",
+  "lesson": {
+    "course": "python",
+    "slug": "py-5-5-logging"
+  },
+  "exercises": [
+    {
+      "title": "The night shift writes its diary",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "logging",
+        "levels",
+        "exception"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Ten tasks run at night, one after the other. In the morning somebody reads the log and must see within ten seconds whether to worry. A failing task must not stop the others.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>run_all(tasks)</code>: <code>tasks</code> is a list of <code>(name, function)</code>; each function returns a number of rows.</li>\n  <li>Log with <code>logging.getLogger(__name__)</code>, no <code>print</code>, no configuration in this module.</li>\n  <li>Per task: INFO <code>task hn: 12 rows</code>; WARNING <code>task hue found nothing</code> for 0 rows; ERROR <code>task dn failed</code> <strong>with the traceback</strong> when it raises.</li>\n  <li>At the end INFO <code>all 3 tasks done</code> and return value 0, or ERROR <code>1 of 3 tasks failed</code> and return value 1.</li>\n  <li>Hand names and numbers over as arguments, not inside an f-string.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ban đêm có mười việc chạy lần lượt. Sáng ra có người đọc log và phải thấy trong mười giây là có cần lo không. Một việc hỏng không được làm dừng các việc khác.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>run_all(tasks)</code>: <code>tasks</code> là list các <code>(tên, hàm)</code>; mỗi hàm trả về một số dòng.</li>\n  <li>Ghi log bằng <code>logging.getLogger(__name__)</code>, không <code>print</code>, không cấu hình trong module này.</li>\n  <li>Mỗi việc: INFO <code>task hn: 12 rows</code>; WARNING <code>task hue found nothing</code> khi 0 dòng; ERROR <code>task dn failed</code> <strong>kèm traceback</strong> khi nó ném lỗi.</li>\n  <li>Cuối cùng là INFO <code>all 3 tasks done</code> và trả về 0, hoặc ERROR <code>1 of 3 tasks failed</code> và trả về 1.</li>\n  <li>Tên và con số đưa vào dạng đối số, không nằm trong f-string.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "import logging\n\n\nclass Keep(logging.Handler):\n    def __init__(self):\n        super().__init__()\n        self.records = []\n\n    def emit(self, record):\n        self.records.append(record)\n\n\nkeep = Keep()\nlogging.getLogger().addHandler(keep)\nlogging.getLogger().setLevel(logging.DEBUG)\n\n\ndef boom():\n    raise KeyError(\"HUE\")\n\n\ndef lines():\n    return [(r.levelname, r.getMessage()) for r in keep.records]\n\n(run_all([(\"hn\", lambda: 12), (\"dn\", lambda: 5)]), lines())",
+          "output": "(0, [('INFO', 'task hn: 12 rows'), ('INFO', 'task dn: 5 rows'), ('INFO', 'all 2 tasks done')])"
+        },
+        {
+          "input": "import logging\n\n\nclass Keep(logging.Handler):\n    def __init__(self):\n        super().__init__()\n        self.records = []\n\n    def emit(self, record):\n        self.records.append(record)\n\n\nkeep = Keep()\nlogging.getLogger().addHandler(keep)\nlogging.getLogger().setLevel(logging.DEBUG)\n\n\ndef boom():\n    raise KeyError(\"HUE\")\n\n\ndef lines():\n    return [(r.levelname, r.getMessage()) for r in keep.records]\n\n(run_all([(\"hue\", boom), (\"hn\", lambda: 3)]), lines())",
+          "output": "(1, [('ERROR', 'task hue failed'), ('INFO', 'task hn: 3 rows'), ('ERROR', '1 of 2 tasks failed')])"
+        },
+        {
+          "input": "import logging\n\n\nclass Keep(logging.Handler):\n    def __init__(self):\n        super().__init__()\n        self.records = []\n\n    def emit(self, record):\n        self.records.append(record)\n\n\nkeep = Keep()\nlogging.getLogger().addHandler(keep)\nlogging.getLogger().setLevel(logging.DEBUG)\n\n\ndef boom():\n    raise KeyError(\"HUE\")\n\n\ndef lines():\n    return [(r.levelname, r.getMessage()) for r in keep.records]\n\n(run_all([(\"hue\", lambda: 0)]), lines())",
+          "output": "(0, [('WARNING', 'task hue found nothing'), ('INFO', 'all 1 tasks done')])"
+        }
+      ],
+      "hintsJson": [
+        "<code>log.exception(...)</code> inside <code>except</code> writes ERROR and adds the traceback.|||<code>log.exception(...)</code> trong <code>except</code> ghi mức ERROR và tự thêm traceback.",
+        "<code>log.info(\"task %s: %d rows\", name, rows)</code>: the values follow behind the text.|||<code>log.info(\"task %s: %d rows\", name, rows)</code>: giá trị đứng sau chuỗi.",
+        "<code>continue</code> after a failed task, so that the rows are not used.|||<code>continue</code> sau việc hỏng, để không dùng tới số dòng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import logging\n\n\ndef run_all(tasks):\n    logging.basicConfig(level=logging.INFO)\n    for name, task in tasks:\n        rows = task()\n        print(f\"task {name}: {rows} rows\")\n    return 0\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import logging\n\nlog = logging.getLogger(__name__)\n\n\ndef run_all(tasks):\n    failed = 0\n    for name, task in tasks:\n        try:\n            rows = task()\n        except Exception:\n            failed += 1\n            log.exception(\"task %s failed\", name)\n            continue\n        if rows == 0:\n            log.warning(\"task %s found nothing\", name)\n        else:\n            log.info(\"task %s: %d rows\", name, rows)\n    if failed:\n        log.error(\"%d of %d tasks failed\", failed, len(tasks))\n        return 1\n    log.info(\"all %d tasks done\", len(tasks))\n    return 0\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three levels, three readers: INFO for the curious, WARNING for the one who has time, ERROR for the one who must act. <code>except Exception</code> is right at this place: it is the edge between independent tasks, and nothing is hidden, because the complete traceback is written down.</p>",
+      "solutionExplanationHtmlVi": "<p>Ba mức cho ba người đọc: INFO cho người tò mò, WARNING cho người rảnh, ERROR cho người phải ra tay. <code>except Exception</code> đặt ở đây là đúng: đây là ranh giới giữa các việc độc lập, và không giấu gì vì traceback được ghi đủ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "(run_all([(\"hn\", lambda: 12), (\"dn\", lambda: 5)]), lines())",
+            "goi": "(run_all([(\"hn\", lambda: 12), (\"dn\", lambda: 5)]), lines())",
+            "truoc": "import logging\n\n\nclass Keep(logging.Handler):\n    def __init__(self):\n        super().__init__()\n        self.records = []\n\n    def emit(self, record):\n        self.records.append(record)\n\n\nkeep = Keep()\nlogging.getLogger().addHandler(keep)\nlogging.getLogger().setLevel(logging.DEBUG)\n\n\ndef boom():\n    raise KeyError(\"HUE\")\n\n\ndef lines():\n    return [(r.levelname, r.getMessage()) for r in keep.records]\n",
+            "mongDoi": "(0, [('INFO', 'task hn: 12 rows'), ('INFO', 'task dn: 5 rows'), ('INFO', 'all 2 tasks done')])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one task fails",
+              "vi": "một việc hỏng"
+            },
+            "goi": "(run_all([(\"hue\", boom), (\"hn\", lambda: 3)]), lines())",
+            "truoc": "import logging\n\n\nclass Keep(logging.Handler):\n    def __init__(self):\n        super().__init__()\n        self.records = []\n\n    def emit(self, record):\n        self.records.append(record)\n\n\nkeep = Keep()\nlogging.getLogger().addHandler(keep)\nlogging.getLogger().setLevel(logging.DEBUG)\n\n\ndef boom():\n    raise KeyError(\"HUE\")\n\n\ndef lines():\n    return [(r.levelname, r.getMessage()) for r in keep.records]\n",
+            "mongDoi": "(1, [('ERROR', 'task hue failed'), ('INFO', 'task hn: 3 rows'), ('ERROR', '1 of 2 tasks failed')])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing found is strange, not wrong",
+              "vi": "không tìm thấy gì là lạ, chưa phải sai"
+            },
+            "goi": "(run_all([(\"hue\", lambda: 0)]), lines())",
+            "truoc": "import logging\n\n\nclass Keep(logging.Handler):\n    def __init__(self):\n        super().__init__()\n        self.records = []\n\n    def emit(self, record):\n        self.records.append(record)\n\n\nkeep = Keep()\nlogging.getLogger().addHandler(keep)\nlogging.getLogger().setLevel(logging.DEBUG)\n\n\ndef boom():\n    raise KeyError(\"HUE\")\n\n\ndef lines():\n    return [(r.levelname, r.getMessage()) for r in keep.records]\n",
+            "mongDoi": "(0, [('WARNING', 'task hue found nothing'), ('INFO', 'all 1 tasks done')])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the traceback is there, once",
+              "vi": "có traceback, đúng một lần"
+            },
+            "goi": "[bool(r.exc_info) for r in keep.records]",
+            "truoc": "import logging\n\n\nclass Keep(logging.Handler):\n    def __init__(self):\n        super().__init__()\n        self.records = []\n\n    def emit(self, record):\n        self.records.append(record)\n\n\nkeep = Keep()\nlogging.getLogger().addHandler(keep)\nlogging.getLogger().setLevel(logging.DEBUG)\n\n\ndef boom():\n    raise KeyError(\"HUE\")\n\n\ndef lines():\n    return [(r.levelname, r.getMessage()) for r in keep.records]\nrun_all([(\"hue\", boom)])",
+            "an": true,
+            "mongDoi": "[True, False]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "own logger, values as arguments",
+              "vi": "logger riêng, giá trị là đối số"
+            },
+            "goi": "[(r.name, isinstance(r.args, tuple) and len(r.args)) for r in keep.records]",
+            "truoc": "import logging\n\n\nclass Keep(logging.Handler):\n    def __init__(self):\n        super().__init__()\n        self.records = []\n\n    def emit(self, record):\n        self.records.append(record)\n\n\nkeep = Keep()\nlogging.getLogger().addHandler(keep)\nlogging.getLogger().setLevel(logging.DEBUG)\n\n\ndef boom():\n    raise KeyError(\"HUE\")\n\n\ndef lines():\n    return [(r.levelname, r.getMessage()) for r in keep.records]\nrun_all([(\"hn\", lambda: 1)])",
+            "an": true,
+            "mongDoi": "[('solution', 2), ('solution', 1)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the module configures nothing",
+              "vi": "module không tự cấu hình gì"
+            },
+            "goi": "(len(logging.getLogger().handlers), run_all([(\"a\", boom), (\"b\", boom)]), len(logging.getLogger().handlers), lines()[-1])",
+            "truoc": "import logging\n\n\nclass Keep(logging.Handler):\n    def __init__(self):\n        super().__init__()\n        self.records = []\n\n    def emit(self, record):\n        self.records.append(record)\n\n\nkeep = Keep()\nlogging.getLogger().addHandler(keep)\nlogging.getLogger().setLevel(logging.DEBUG)\n\n\ndef boom():\n    raise KeyError(\"HUE\")\n\n\ndef lines():\n    return [(r.levelname, r.getMessage()) for r in keep.records]\n",
+            "an": true,
+            "mongDoi": "(6, 1, 6, ('ERROR', '2 of 2 tasks failed'))"
+          },
+          {
+            "moTa": {
+              "en": "Source: no print, no basicConfig",
+              "vi": "Mã nguồn: không dùng print, không dùng basicConfig"
+            },
+            "kiem": "ma",
+            "cam": [
+              "call:print",
+              "call:basicConfig"
+            ]
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>log.error(\"... %s\", e)</code>: the text of the error alone (<code>'HUE'</code>) says nothing about the place.|||<code>log.error(\"... %s\", e)</code>: riêng lời báo lỗi (<code>'HUE'</code>) không nói được gì về chỗ hỏng."
+        },
+        {
+          "loi": "<code>basicConfig</code> in a module: whoever imports it loses control over the output.|||<code>basicConfig</code> trong module: ai import nó cũng mất quyền quyết định log ghi đi đâu."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -368,7 +368,8 @@ describe('khopTuyenWeb', () => {
     // 23/12/2026: +1 Luyện phỏng vấn (/code-lab/phong-van).
     // 23/12/2026: +1 🧰 Bộ công cụ (/bo-cong-cu).
     // 23/12/2026: +2 Phòng thi gộp (/exam/phong/:attemptId, /exam/:ma).
-    expect(thay.size).toBe(260);
+    // 23/12/2026: +1 phòng lab lập trình (/dev-lab).
+    expect(thay.size).toBe(261);
   });
 });
 

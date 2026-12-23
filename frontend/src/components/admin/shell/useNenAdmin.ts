@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react';
 import { giaiMua, parseChuDe, type ChuDe, type Mua } from '@/lib/chuDeMua/logic';
 
 export type NenAdmin = 'nau' | 'xanh' | 'mua';
-export interface GiaoDienWeb { chuDeMacDinh: ChuDe; epTatCa: boolean; nenAdmin: NenAdmin; voKhoa?: Partial<Record<KhoaVo, Vo>>; capNhat: string | null }
+export interface GiaoDienWeb { chuDeMacDinh: ChuDe; leHoi?: string; epTatCa: boolean; nenAdmin: NenAdmin; voKhoa?: Partial<Record<KhoaVo, Vo>>; capNhat: string | null }
 
 const KHOA = 'admin.giaoDien';
 const nghe = new Set<(g: GiaoDienWeb) => void>();

@@ -12,6 +12,7 @@ import G091 from './giang/pg-09-1.mjs';
 import G092 from './giang/pg-09-2.mjs';
 import G093 from './giang/pg-09-3.mjs';
 import G094 from './giang/pg-09-4.mjs';
+import { labEmbed } from '../../_labs.mjs';
 
 const REF = '?ref=%2Fcourses%2Fpostgresql%2Flearn&reflabel=PostgreSQL';
 
@@ -68,6 +69,9 @@ export default {
  Planning Time: 0.121 ms
  Execution Time: 0.041 ms</div>
 <p>The plan changed completely. <strong>Index Scan</strong> replaced Seq Scan; <code>Index Cond</code> replaced <code>Filter</code> (the condition is now satisfied <em>by the index</em>, not by inspecting rows); <code>Rows Removed by Filter</code> is gone. Execution time fell from <strong>43.6 ms to 0.041 ms — about 1,000× faster</strong> (on PostgreSQL 17.11; your times will differ, the ratio is the point). The estimated <code>cost</code> dropped from 14187 to 8.44, which is why the planner chose it.</p>
+
+<p>Count the pages yourself on a tiny table. Without an index the scan goes on to the last page even after the row is found; LIMIT 1 lets it stop early; the index needs four pages. Below the animation is real EXPLAIN ANALYZE output from a table of one million rows.</p>
+${labEmbed('dev-lab', 'scan', 'seq', 'en', 'Seq Scan or Index Scan, page by page')}
 
 <h3>Why it's a B-tree</h3>
 <p>Postgres's default index is a <strong>B-tree</strong> — a balanced tree of sorted keys. To find a value it walks from the root down through a few levels to a leaf, then follows a pointer to the table row. For 500,000 rows that's ~3 hops instead of 500,000 comparisons. The tree stays balanced as you insert, so lookups stay fast (logarithmic) no matter the size.</p>
@@ -131,6 +135,9 @@ export default {
  Planning Time: 0.121 ms
  Execution Time: 0.041 ms</div>
 <p>Plan đổi hoàn toàn. <strong>Index Scan</strong> thay cho Seq Scan; <code>Index Cond</code> thay cho <code>Filter</code> (điều kiện giờ được thoả mãn <em>bởi chỉ mục</em>, không phải bằng xét từng dòng); <code>Rows Removed by Filter</code> biến mất. Thời gian chạy rơi từ <strong>43,6 ms xuống 0,041 ms — nhanh khoảng 1.000×</strong> (trên PostgreSQL 17.11; thời gian trên máy bạn sẽ khác, hãy nhìn tỉ lệ). <code>cost</code> ước lượng rớt từ 14187 xuống 8,44, đó là lý do bộ lập kế hoạch chọn nó.</p>
+
+<p>Tự đếm số trang trên một bảng tí hon. Không có chỉ mục thì lượt quét vẫn đi tới trang cuối dù đã thấy dòng cần tìm; LIMIT 1 cho phép dừng sớm; dùng chỉ mục chỉ cần bốn trang. Bên dưới là EXPLAIN ANALYZE thật trên bảng một triệu dòng.</p>
+${labEmbed('dev-lab', 'scan', 'seq', 'vi', 'Seq Scan hay Index Scan, từng trang một')}
 
 <h3>Vì sao là B-tree</h3>
 <p>Chỉ mục mặc định của Postgres là một <strong>B-tree</strong> — một cây cân bằng của các khoá đã sắp. Để tìm một giá trị nó đi từ gốc xuống qua vài tầng tới một lá, rồi theo con trỏ tới dòng bảng. Với 500.000 dòng đó là ~3 bước nhảy thay vì 500.000 phép so sánh. Cây giữ cân bằng khi bạn chèn, nên tra cứu luôn nhanh (logarit) bất kể kích thước.</p>

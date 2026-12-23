@@ -100,6 +100,7 @@ export const PRACTICE_CATALOG: readonly MucDanhMuc[] = Object.freeze([
   { loai: 'course', ten: 'PostgreSQL', courseSlug: 'postgresql', trackSlug: 'postgresql-practice' },
   { loai: 'course', ten: 'Python', courseSlug: 'python', trackSlug: 'python-practice' },
   { loai: 'course', ten: 'Node.js', courseSlug: 'nodejs', trackSlug: 'nodejs-practice' },
+  { loai: 'course', ten: 'Forward Deployed Engineer', courseSlug: 'forward-deployed-engineer', trackSlug: 'forward-deployed-engineer-practice' },
   { loai: 'course', ten: 'Coding Interview Prep (DSA)', courseSlug: 'dsa-interview', trackSlug: 'dsa-interview-practice' },
 ] as MucDanhMuc[]);
 

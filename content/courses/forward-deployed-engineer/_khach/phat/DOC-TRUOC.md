@@ -9,7 +9,8 @@ Công ty và mọi người trong bộ này đều **không có thật**. / The 
 | `quan-sat-linh.csv` | Bấm giờ 40 phiếu khi ngồi cạnh Linh, 24–27/11 / 40 tickets timed while sitting next to Linh |
 | `cotrang.db` | Bản sao hệ thống đơn hàng, 2–28/11/2026 (SQLite) / Copy of the order system |
 | `cotrang-postgres.sql` | Cùng dữ liệu, cho PostgreSQL / Same data for PostgreSQL |
-| `so-cod-tuan-47.xlsx` | Sổ tiền thu hộ của kế toán / The accountant's cash-on-delivery sheet |
+| `so-cod-tuan-47.xlsx` | Sổ tiền thu hộ kho Nam, một tuần / The accountant's cash-on-delivery sheet, South depot, one week |
+| `ke-toan/` | Phần mềm kế toán, Odoo và Jira giả, chạy trên máy bạn; dùng ở Chương 4 / Fake accounting, Odoo and Jira for Chapter 4 |
 | `hoi.py` | Hỏi CSDL ở chế độ chỉ đọc / Query the database read-only |
 | `dap-an-nhan-50-phieu.csv` | Đáp án Lab 1, mở sau khi tự làm / Lab 1 answers, open after you try |
 

@@ -40,5 +40,9 @@ export default {
     'jgc-10-4-su-co': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-04-su-co-2d93ba4e.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-11-2-cau-hoi-gitlab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/11-phong-van/11-02-cau-hoi-gitlab-871d32b7.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-11-3-cau-chuyen': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/11-phong-van/11-03-cau-chuyen-15b0af64.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-11-1-cau-hoi-jenkins': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/11-phong-van/11-01-cau-hoi-jenkins-35a59061.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-11-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/11-phong-van/11-04-lab-sua-ho-so-phong-van-7d6ed4c7.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-10-2-co-gian': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-02-co-gian-5575471b.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-12-3-nghiem-thu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/12-du-an-cuoi-khoa/12-03-nghiem-thu-6ad72cc6.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

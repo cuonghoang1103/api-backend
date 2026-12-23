@@ -711,7 +711,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.14,
-          "prompt": "<div class=\"ml-en\"><p>Ho Chi Minh required: &quot;[we] must fully bring out (....), must fully capture the national spirit, in order to inspire (....) and educate our children.&quot;</p></div><div class=\"ml-vi\"><p>Hồ Chí Minh yêu cầu: &quot;phải phát huy hết (....), phải lột cho hết tinh thần dân tộc, để cổ vũ cho (....) giáo dục cho con cháu ta&quot;.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Ho Chi Minh required: &quot;we must fully bring out …, must draw out to the fullest the national spirit, in order to inspire our compatriots and educate our descendants.&quot;</p></div><div class=\"ml-vi\"><p>Hồ Chí Minh yêu cầu: &quot;phải phát huy hết …, phải lột cho hết tinh thần dân tộc, để cổ vũ cho đồng bào ta, để giáo dục cho con cháu ta&quot;.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/HCM202/FE3/q30.png",
           "options": [
             {
@@ -730,7 +730,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is a statement by Ho Chi Minh on preserving and promoting the nation&#39;s folk-cultural heritage to educate future generations; the source screenshot&#39;s text is cut off in the middle, so the answer is inferred from the parallel phrasing &#39;bring out the national character / capture the national spirit&#39; commonly found in Ho Chi Minh&#39;s writings and speeches on national culture — note the lower reliability due to the truncated source text.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Đây là một phát biểu của Hồ Chí Minh về việc gìn giữ và phát huy vốn văn hóa, văn nghệ dân gian của dân tộc để giáo dục thế hệ sau; văn bản gốc bị cắt ở phần giữa trong ảnh chụp màn hình nguồn nên câu trả lời được suy luận dựa trên cách dùng song song &quot;phát huy cốt cách dân tộc / lột tả tinh thần dân tộc&quot; quen thuộc trong các bài viết, bài nói của Hồ Chí Minh về văn hóa dân tộc — cần lưu ý mức độ tin cậy thấp hơn do văn bản nguồn bị cắt xén.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In his remarks on restoring and promoting the old cultural heritage, Ho Chi Minh stressed fully bringing out the national character/essence, to inspire compatriots and educate descendants. This ties to the spirit of preserving national identity while building the new culture.</p><p>The picture of this question is cut off. The missing text comes from paper FE7, question 6, which is the same question.</p></div><div class=\"ml-vi\"><p>Trong các ý kiến về khôi phục và phát huy vốn văn hoá cũ, Hồ Chí Minh nhấn mạnh phải phát huy hết cốt cách dân tộc để cổ vũ đồng bào và giáo dục con cháu. Câu này gắn với tinh thần giữ gìn bản sắc dân tộc trong xây dựng nền văn hoá mới.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề FE7, câu 6, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

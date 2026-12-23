@@ -9,7 +9,7 @@
 - **Triệu chứng:** 335 câu bị nghi; lời giải tự ghi "reconstructed", "cut off in the screenshot". Ví dụ PRO192 D29#2: lớp Person trong ảnh không có hàm dựng, người soạn tự thêm vào nên đáp án thành `super(name)`.
 - **Nguyên nhân:** lúc chép đề từ ảnh, chỗ bị thanh cuộn che được điền cho đủ thay vì ghi là thiếu, và không tra đề khác cùng môn.
 - **Cách sửa:** 140 câu là báo nhầm. Còn lại: chép nguyên văn từ đề khác có ảnh đủ chữ, ghi `[…]` ở chỗ thiếu mà không đổi đáp án, hoặc `an: true` khi phần thiếu quyết định đáp án. Câu phải đổi đáp án để người khác soát mù trước.
-- **Ảnh hưởng:** 174 câu ở 23 môn; bản đang chạy vẫn còn cho tới khi nạp lại đề.
+- **Ảnh hưởng:** 174 câu ở 23 môn; bản đang chạy vẫn còn cho tới khi nạp lại đề. Đợt hai thêm 128 câu nghi (55 câu phải sửa, 61 câu báo nhầm), và bảng soát mù 4 sửa đáp án 11 câu, ẩn 15 câu. Tổng kết và phần còn nghi: `docs/kho-de-thi-ra-soat-2312.md`.
 - **Bài học:** ảnh thiếu chữ thì tìm câu đó ở đề khác trước (nhiều câu có 2 tới 5 bản). Không tìm được thì ghi là thiếu, không điền cho tròn.
 
 ### 23/12/2026 — Slide khoá Python, FDE, Linux — tên lỗi, kiểu và lệnh bị viết HOA trong tiêu đề hộp (HOPHOA2312)

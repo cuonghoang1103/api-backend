@@ -1045,7 +1045,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>These basic needs are common to every human being (making them a &quot;cái chung&quot;/universal), while at the same time being indispensable, unavoidable conditions for human existence (making them a &quot;cái tất yếu&quot;/necessity) — hence they are both at once. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Những nhu cầu cơ bản này chung cho mọi con người (nên là &quot;cái chung&quot;), đồng thời là điều kiện tất yếu, không thể thiếu cho sự tồn tại của con người (nên là &quot;cái tất yếu&quot;) — do đó vừa là cái chung vừa là cái tất yếu. Câu hỏi 3 phương án này (ảnh gốc không thấy phương án D) không tìm thấy trong các đề song sinh nên độ tin cậy thấp hơn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>These basic needs are common to every human being (making them a &quot;cái chung&quot;/universal), while at the same time being indispensable, unavoidable conditions for human existence (making them a &quot;cái tất yếu&quot;/necessity) — hence they are both at once. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Những nhu cầu cơ bản này chung cho mọi con người (nên là &quot;cái chung&quot;), đồng thời là điều kiện tất yếu, không thể thiếu cho sự tồn tại của con người (nên là &quot;cái tất yếu&quot;) — do đó vừa là cái chung vừa là cái tất yếu.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

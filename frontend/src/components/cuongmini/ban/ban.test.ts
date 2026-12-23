@@ -1,0 +1,25 @@
+/** npx tsx --test frontend/src/components/cuongmini/ban/ban.test.ts */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { it } from 'node:test';
+import { TAM_VOI, daiKichBan, vai, type Khung } from '../dang';
+import { NGHE, RIENG, CAC_EMOTE, emoteCua } from './kichBanBan';
+import { CAC_TRO_NHOM, canhNhom } from './troNhom';
+
+const doc = (t: string) => fs.readFileSync(new URL(t, import.meta.url), 'utf8'); const da = doc('./daBan.tsx'); const hinh = doc('../hinhRobot.tsx');
+const BAN = ['coder', 'tutor', 'researcher', 'reviewer', 'translator', 'builder', 'buddy'] as const;
+const tay = (ten: string, ds: readonly Khung[]) => ds.forEach(({ d }, i) => { for (const b of ['T', 'P'] as const) { const [x, y] = vai(d, b); const h = b === 'T' ? d.tT : d.tP; const xa = Math.hypot(h[0] - x, h[1] - y); assert.ok(xa <= TAM_VOI + 7 && xa >= 4, `${ten} ${i} tay ${b}: ${xa.toFixed(0)}`); } });
+it('bảy bạn đều có bản vẽ và đủ sáu emote, tay với tới, đồ vật có hình, không trò nào dài quá 9 giây', () => {
+  for (const b of BAN) { assert.match(da, new RegExp(`\\n  ${b}: \\{`)); for (const e of CAC_EMOTE) { const ds = emoteCua(b, e); assert.ok(ds.length >= 3, `${b} ${e}`); assert.ok(daiKichBan(ds) <= 9000, `${b} ${e} ${daiKichBan(ds)}`); tay(`${b} ${e}`, ds); } }
+  for (const [b, ds] of [...Object.entries(NGHE), ...Object.entries(RIENG)]) { const rieng = da.slice(da.search(new RegExp(`\\n  ${b}: \\{`)));
+    for (const { d } of ds) for (const v of d.vat ?? []) assert.ok(new RegExp(`\\b${v.ten}(?:: |, | \\})`).test(rieng.slice(0, rieng.indexOf('\n  },'))) || new RegExp(`\\b${v.ten}: `).test(hinh), `${b} ${v.ten}`); }
+});
+it('đập tay: hai bàn tay gặp nhau đúng một chỗ, ngôi sao nổ ở đó', () => {
+  const c = canhNhom('dapTay', 2); const cham = c.cho[0].ds.filter((k) => k.d.tP[0] > 160); assert.equal(cham.length, 2); const a = cham[0].d.tP[0]; const b = c.cho[1].x + 168 - cham[0].d.tP[0]; assert.ok(Math.abs(a - b) <= 2, `${a} ${b}`); assert.ok(c.do.every((d) => Math.abs(d.x - a) <= 4));
+});
+it('cảnh nhóm: ai cũng diễn vừa đủ, đồ vật không bay quá lúc hết cảnh, không ai ra ngoài khung', () => {
+  for (const t of CAC_TRO_NHOM) for (const n of [2, 3, 4]) { const c = canhNhom(t, n); assert.ok(c.dai <= 12_000, `${t} ${c.dai}`); for (const p of c.cho) { assert.ok(p.x >= 0 && p.x + 168 <= c.rong + 1, `${t} ${n} x ${p.x} ${c.rong}`); assert.ok(Math.abs(daiKichBan(p.ds) - c.dai) <= 400, `${t} ${daiKichBan(p.ds)} ${c.dai}`); tay(t, p.ds); } for (const d of c.do) assert.ok(d.tu + d.dai <= c.dai + 10); }
+});
+it('bản vẽ các bạn không nằm trong gói chung: robot chính không nạp tệp nào ở đây; hoạt hình có hạn', () => {
+  for (const f of ['../CuongMiniRobot.tsx', '../RobotKhop.tsx', '../dieuKhienRobot.ts', '../giacQuan.ts']) assert.doesNotMatch(doc(f), /from '\.\/ban\//, f); assert.doesNotMatch(doc('./canhNhom.css').replace(/\/\*[\s\S]*?\*\//g, ''), /infinite/);
+});

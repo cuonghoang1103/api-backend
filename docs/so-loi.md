@@ -12,6 +12,13 @@
 - **Ảnh hưởng:** chỉ lời chào ở trang; chưa người dùng nào gặp.
 - **Bài học:** âm lịch Việt Nam không phải lịch Trung Quốc. Đừng chép bảng, cũng đừng dùng `Intl` với lịch `chinese` (giờ Bắc Kinh, lại sai ở vài năm).
 
+### 24/12/2026 — CuongMini — đắp người tuyết "lệch cả tay", người đứng thẳng, sau lưng có mảng tím cắt cạnh (KHOP2412)
+- **Triệu chứng:** một tay vắt ngang bụng như gãy khớp, bàn tay không chạm quả tuyết, thân không cúi, mắt nhìn đi chỗ khác; đổi dáng thì nhảy hình.
+- **Nguyên nhân:** `hinhRobot.tsx` vẽ mỗi cánh tay bằng một đường viết tay riêng cho từng khung, không có vai, khuỷu hay điểm chạm chung; đồ vật đặt theo số khác (`doVat.tsx`, CSS). Mảng tím là `.cmr-fab-nen`, nền chuyển màu bị ô 80 px cắt.
+- **Cách sửa:** bộ xương ở `dang.ts`: khai chỗ bàn tay, bàn chân, độ nghiêng; tay tự cong từ vai tới đúng chỗ, đồ vật gắn vào bàn tay, `RobotKhop.tsx` chuyển mềm giữa hai dáng. Vẽ lại mọi trò, bỏ mảng tím. Test giữ tầm với và không cho tay vắt ngang bụng.
+- **Ảnh hưởng:** mọi trang có CuongMini.
+- **Bài học:** nhân vật có tay cầm đồ thì phải có khớp và một bảng toạ độ tay dùng chung; vẽ tay từng khung thì lệch ngay khi sửa đồ vật. Máy chuyển dáng chạy bằng hẹn giờ 25 lần/giây, đừng dùng rAF: rAF bắt trình duyệt dựng khung 60 lần/giây, tốn gần gấp đôi.
+
 ### 24/12/2026 — CuongMini — mặt lúc nghỉ "đáng sợ": mắt tròn sáng, miệng cười suốt (MATNGHI2412)
 - **Triệu chứng:** chủ web xem trên web thật, chê con robot đứng yên nhìn chằm chằm và cười trông đáng sợ; bản trước dễ thương hơn.
 - **Nguyên nhân:** `hinhRobot.tsx › Mat` đổi sang mắt chấm tròn có đốm sáng, miệng cười vẽ rõ, màu xanh sáng trên nền tối; mặt đó hiện suốt mà gần như không cử động.
@@ -453,9 +460,6 @@
 - **Ảnh hưởng:** mọi môn có đuôi chữ thường, từ 23/11.
 - **Bài học:** mã do người dùng gõ thì so không phân biệt hoa thường, còn mã hiển thị lấy từ CSDL.
 
-
-
-
 ### 24/12/2026 — Cả web — cuộn giật và hiệu ứng tuyết làm máy nặng (CUONGIAT2412)
 - **Triệu chứng:** chủ web dùng thật thấy lag; tuyết đọng biến mất khi cuộn; treo tab thì tuyết che kín màn. Đo DPR 2: trang chủ đứng yên 19,2% luồng chính (CPU chậm 4 lần: 97,8%), cuộn trung bình 11–19 ms mỗi khung.
 - **Nguyên nhân:** ba thứ chồng nhau. (1) Hoạt ảnh CSS đặt trên thẻ `<svg>` (gấu, xe tuần lộc): Chrome không đưa lên luồng hợp thành, và chỉ một cái như vậy kéo mọi hoạt ảnh khác dựng khung liên tục. (2) Sáu luật `html:has([data-vo-noi]) ::-webkit-scrollbar…` ở `ui-v2.css`: mỗi lần trang thêm bớt nút là tính lại kiểu cả trang, kể cả khi tắt tuyết. (3) Một canvas phủ kín màn ở DPR 2 vẽ lại mỗi khung; gấu chat vẽ theo 120 Hz.
@@ -693,7 +697,6 @@
 - **Cách sửa:** sửa `_khach/tao_du_lieu.py` cho nhân vật và ca mẫu có thật; `_khach/so_lieu.py` tính mọi con số ra `_so.mjs`, bài viết `{{tên}}`; `scripts/fde-so-lieu.test.mjs` sinh lại dữ liệu, so từng chữ, và báo đỏ khi có con số gõ tay.
 - **Ảnh hưởng:** chưa lên web. Lập luận Chương 1, 2 viết lại: 32 trong 37 phút khách chờ là chưa ai mở phiếu, AI không rút ngắn được phần đó.
 - **Bài học:** đo được rồi vẫn phải hỏi "số này đo nhóm nào"; con số nào đứng trong câu văn thì cũng phải do chương trình viết ra.
-
 
 ### 23/12/2026 — App iPad — bộ kiểm báo đạt khi chạy 0 bài thử; bản sửa dở lọt vào iPad (IPADCAI2312)
 - **Triệu chứng:** 05:33 iPad nhận bản 0.1.0 (1) dựng từ mã chưa commit; 06:12 chặng "mở lại sau cài đè" báo đạt mà không có bài nào chạy.
@@ -1059,8 +1062,6 @@
 - **Ảnh hưởng:** mọi trang con ở máy hẹp, không riêng khoá ngoại ngữ. Không mất dữ liệu.
 - **Bài học:** soát máy hẹp ở cả hai trạng thái khách và đã đăng nhập.
 
-
-
 ### 22/12/2026 — Dịch vụ ngoài — kho nhạc mở trả 0 bài mà không báo lỗi (NHACMO2212)
 - **Triệu chứng:** mục "Mưa và sấm" ra 14 bài, lát sau ra 0 bài, HTTP vẫn 200.
 - **Nguyên nhân:** máy tìm của Wikimedia Commons quá tải thì trả 200 kèm `{"error":{"code":"cirrussearch-too-busy-error"}}`. Openverse không khoá chỉ cho 10 lượt TÌM một ngày (tiêu đề `x-ratelimit-limit-anon_search`), hết là 429 tới hôm sau.
@@ -1193,7 +1194,6 @@
 - **Cách sửa:** `services/nhac/nguonMo.ts` coi `error` trong thân là hỏng, thử lại một lần; 429 thì nghỉ đúng `retry-after`; nhớ kết quả trong Redis 60 ngày và dùng bản cũ khi nguồn bận; không ra bài mà có nguồn hỏng thì báo 502.
 - **Ảnh hưởng:** phát hiện lúc làm, chưa lên web.
 - **Bài học:** "0 kết quả" và "không hỏi được" phải là hai câu trả lời khác nhau; đọc tiêu đề giới hạn của API trước khi thiết kế số lần gọi.
-
 
 ### 22/12/2026 — Web (trang nhạc) — chưa đăng nhập vẫn lấy được cả kho nhạc (MUS-14, NHACKIN2212)
 - **Triệu chứng:** không cookie: `/api/v1/music/access` trả `hasAccess:false`, còn `/music/tracks` trả 83 bài kèm link mp3, `/music/stream/154` trả 206, link `media.cuongthai.com/audio/...` mở thẳng được. Tài khoản thường mở /music thấy thoáng thanh phát có tên bài.
@@ -2300,7 +2300,6 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm `PUT /exams/attempts/:id/progress` (`luuTienDo` ở `src/services/exam/moPhong.service.ts`, lọc id câu + chỉ số hợp lệ, chặn sau giờ), ExamRoomClient tự lưu ~0,8 s sau mỗi thay đổi; `startAttempt` resume trả `saved` ⇒ nạp lại đáp án + cờ; test `src/routes/exam.moPhong.db.test.ts`. (Chưa commit — đợt Phòng thi mô phỏng 22/11.)
 - **Ảnh hưởng:** mọi lượt thi FE bị gián đoạn trước đó mất bài (đề PE upload file không dính).
 - **Bài học:** phòng thi có đồng hồ máy chủ thì bài làm cũng phải nằm ở máy chủ — "resume" mà chỉ resume đồng hồ là nửa tính năng.
-
 
 ---
 

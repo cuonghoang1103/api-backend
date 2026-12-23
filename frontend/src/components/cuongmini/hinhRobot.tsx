@@ -77,6 +77,7 @@ const sao = (r: number, t = 0.42) => `M${Array.from({ length: 10 }, (_, i) => { 
 const zz = (x: number, y: number, k: number, o: number) => <path key={x} d={`M${x} ${y} h${11 * k} l${-11 * k} ${12 * k} h${11 * k}`} {...L} stroke="var(--cmr-z)" strokeWidth={4.2 * k} opacity={o} />;
 const ngu = (n: number) => <>{n >= 1 && zz(30, 22, 1.15, n === 3 ? 0.35 : 1)}{n >= 2 && zz(12, -2, 1.55, 1)}{n >= 3 && zz(-12, -34, 2.05, 1)}</>;
 const tua = (m: string) => <g fill={m} stroke={m} strokeWidth="3" strokeLinejoin="round"><path d="M0 -19 L5 -10 L15 -13 L11 -3 L20 2 L10.4 6 L12 16 L3 11 L-4 19 L-6.4 9 L-17 10 L-11 1.6 L-18 -6 L-8 -8 L-8 -18 z" /><circle r="5.4" fill="#fff" stroke="none" opacity=".5" /></g>;
+const bong = (ds: ReadonlyArray<readonly [number, number, number]>) => <>{ds.map(([x, y, r]) => <g key={y}><circle cx={x} cy={y} r={r} fill="#cfeaff" fillOpacity=".3" stroke="#8cc6f5" strokeWidth="1.8" /><path d={`M${x - r * 0.5} ${y - r * 0.15} a${r * 0.55} ${r * 0.55} 0 0 1 ${r * 0.42} ${-r * 0.42}`} {...L} stroke="#fff" strokeWidth="1.8" /></g>)}</>;
 const TRANG_SACH = <><path d="M0 -6 Q-15 -14 -33 -10 V15 Q-15 11 0 19 Q15 11 33 15 V-10 Q15 -14 0 -6 z" fill="#ff9f5a" /><path d="M0 -3 Q-14 -10.6 -30 -7.4 V11.8 Q-14 8.4 0 15.6 z M0 -3 Q14 -10.6 30 -7.4 V11.8 Q14 8.4 0 15.6 z" fill="#fff7ea" /><path d="M-25 -2 l17 3.4 M-25 3.4 l17 3.4 M8 1.4 l17 -3.4 M8 6.8 l17 -3.4" {...L} stroke="#c7b7d8" strokeWidth="2" /></>;
 export const VAT: Record<string, ReactNode> = {
   coc: <><path d="M-17 -11 h34 v16 a10 10 0 0 1 -10 10 h-14 a10 10 0 0 1 -10 -10 z" fill="#ef6070" /><path d="M-17 -11 h8.6 v26 a10 10 0 0 1 -8.6 -10 z" fill="#ff8590" /><ellipse cy="-11" rx="17" ry="4.2" fill="#7a4632" /><circle cx="-5" cy="-12" r="3.1" fill="#fff4e6" /><circle cx="4.4" cy="-11" r="2.6" fill="#fff4e6" /></>,
@@ -89,7 +90,7 @@ export const VAT: Record<string, ReactNode> = {
   chop: <><path d={sao(38, 0.34)} fill="#fffbe0" opacity=".95" /><circle r="12" fill="#fff" /></>,
   lo: <><rect x="-8" y="-12" width="16" height="20" rx="4.4" fill="#ff7d93" /><rect x="-6" y="-17" width="12" height="6" rx="2" fill="#ffc548" /><path d="M-4 -3 h8" {...L} stroke="#fff" strokeWidth="2.4" /></>,
   que: <><path d="M0 0 L-14 -8" {...L} stroke="#ff7d93" strokeWidth="4" /><circle cx="-20" cy="-11.4" r="6.4" fill="#dff4ff" fillOpacity=".5" stroke="#ff7d93" strokeWidth="3.2" /></>,
-  bong: <>{([[60, 78, 7], [40, 58, 10], [62, 34, 8], [30, 18, 6]] as const).map(([x, y, r]) => <g key={y}><circle cx={x} cy={y} r={r} fill="#cfeaff" fillOpacity=".3" stroke="#8cc6f5" strokeWidth="1.8" /><path d={`M${x - r * 0.5} ${y - r * 0.15} a${r * 0.55} ${r * 0.55} 0 0 1 ${r * 0.42} ${-r * 0.42}`} {...L} stroke="#fff" strokeWidth="1.8" /></g>)}</>,
+  bong1: bong([[74, 82, 6], [62, 70, 4]]), bong2: bong([[70, 72, 7], [54, 56, 9], [40, 44, 5]]), bong3: bong([[62, 40, 8], [42, 20, 10], [22, 4, 6], [70, 14, 5]]),
   ngonV: <path d="M-3.6 -6 L-7.6 -21 M3.6 -6.6 L6.6 -22" {...L} stroke="var(--cmr-body-light)" strokeWidth="6.2" />,
   banTay: <><ellipse cy="-3" rx="15.4" ry="13" fill="var(--cmr-body-light)" /><path d="M-5 -13.4 v8 M4.6 -13.4 v8" {...L} stroke="var(--cmr-tay)" strokeWidth="2.2" /></>,
   tuaT: tua('#ff7d93'), tuaP: tua('#ffc548'),

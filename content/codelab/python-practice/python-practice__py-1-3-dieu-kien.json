@@ -1,0 +1,406 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-1-3-dieu-kien",
+  "lesson": {
+    "course": "python",
+    "slug": "py-1-3-dieu-kien"
+  },
+  "exercises": [
+    {
+      "title": "True, false, and what and/or really return",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 7,
+      "points": 10,
+      "concepts": [
+        "truthiness",
+        "and/or",
+        "is None"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p><code>and</code> and <code>or</code> return one of the two values, not necessarily <code>True</code> or <code>False</code>.</p>\n<pre><code class=\"language-python\">discount = 0\nname = \"\"</code></pre>\n<p>Type exactly what the Python prompt shows for each line. If the line fails, type only the name of the error, for example <code>ValueError</code>. The lines run one after the other in the same session.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Fill all 7 cells in the panel on the right, first in your head, then press Submit.</li>\n  <li>Texts carry their quotes, as in the real prompt: <code>'ab'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>and</code> và <code>or</code> trả về một trong hai giá trị, không nhất thiết là <code>True</code> hay <code>False</code>.</p>\n<pre><code class=\"language-python\">discount = 0\nname = \"\"</code></pre>\n<p>Gõ đúng thứ mà dấu nhắc Python hiện ra cho từng dòng. Dòng nào lỗi thì chỉ gõ tên lỗi, ví dụ <code>ValueError</code>. Các dòng chạy lần lượt trong cùng một phiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Điền đủ 7 ô ở khung bên phải, nghĩ trong đầu trước rồi mới bấm Nộp.</li>\n  <li>Chuỗi có kèm dấu nháy như dấu nhắc thật: <code>'ab'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1",
+          "output": "2",
+          "explanation": "The prompt shows the value of the expression.|||Dấu nhắc hiện giá trị của biểu thức."
+        }
+      ],
+      "hintsJson": [
+        "<code>x or y</code>: x if x is true, otherwise y.|||<code>x or y</code>: x nếu x là đúng, không thì y.",
+        "False are: <code>None</code>, <code>False</code>, 0, empty text, empty list, empty dict.|||Tính là sai: <code>None</code>, <code>False</code>, 0, chuỗi rỗng, list rỗng, dict rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# True, false, and what and/or really return\n\nAnswer in the panel on the right.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# True, false, and what and/or really return: answers\n\n1. name or \"guest\"  ->  'guest'\n2. discount or 10  ->  10\n3. 10 if discount is None else discount  ->  0\n4. 0 < 5 < 3  ->  False\n5. \"HN\" == \"HN\" or \"DN\"  ->  True\n6. \"HP\" == \"HN\" or \"DN\"  ->  'DN'\n7. not name  ->  True\n\n(Python ran every line; the explanations are below.)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<ol><li><code>name or \"guest\"</code> → <code>'guest'</code>: An empty text is false, so the right side is taken.</li><li><code>discount or 10</code> → <code>10</code>: 0 is false, too: the wanted 0 is lost.</li><li><code>10 if discount is None else discount</code> → <code>0</code>: Only a missing value is replaced.</li><li><code>0 &lt; 5 &lt; 3</code> → <code>False</code>: This means <code>0 &lt; 5 and 5 &lt; 3</code>.</li><li><code>\"HN\" == \"HN\" or \"DN\"</code> → <code>True</code>: The comparison is already true.</li><li><code>\"HP\" == \"HN\" or \"DN\"</code> → <code>'DN'</code>: The right side is the text <code>\"DN\"</code>, which counts as true. Write <code>in (\"HN\", \"DN\")</code>.</li><li><code>not name</code> → <code>True</code>: <code>not</code> always gives a bool.</li></ol>",
+      "solutionExplanationHtmlVi": "<ol><li><code>name or \"guest\"</code> → <code>'guest'</code>: Chuỗi rỗng là sai nên lấy vế phải.</li><li><code>discount or 10</code> → <code>10</code>: Số 0 cũng là sai: con số 0 có chủ ý bị mất.</li><li><code>10 if discount is None else discount</code> → <code>0</code>: Chỉ thay khi thật sự thiếu giá trị.</li><li><code>0 &lt; 5 &lt; 3</code> → <code>False</code>: Nghĩa là <code>0 &lt; 5 and 5 &lt; 3</code>.</li><li><code>\"HN\" == \"HN\" or \"DN\"</code> → <code>True</code>: Phép so đã đúng rồi.</li><li><code>\"HP\" == \"HN\" or \"DN\"</code> → <code>'DN'</code>: Vế phải là chuỗi <code>\"DN\"</code>, tính là đúng. Phải viết <code>in (\"HN\", \"DN\")</code>.</li><li><code>not name</code> → <code>True</code>: <code>not</code> luôn cho bool.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<pre><code class=\"language-python\">discount = 0\nname = \"\"</code></pre>",
+            "cot": [
+              {
+                "ma": "g",
+                "ten": ">>>"
+              },
+              {
+                "ma": "r",
+                "ten": "Python",
+                "phanBietHoa": true
+              }
+            ],
+            "hang": [
+              {
+                "ma": "d1",
+                "o": {
+                  "g": "name or \"guest\""
+                }
+              },
+              {
+                "ma": "d2",
+                "o": {
+                  "g": "discount or 10"
+                }
+              },
+              {
+                "ma": "d3",
+                "o": {
+                  "g": "10 if discount is None else discount"
+                }
+              },
+              {
+                "ma": "d4",
+                "o": {
+                  "g": "0 < 5 < 3"
+                }
+              },
+              {
+                "ma": "d5",
+                "o": {
+                  "g": "\"HN\" == \"HN\" or \"DN\""
+                }
+              },
+              {
+                "ma": "d6",
+                "o": {
+                  "g": "\"HP\" == \"HN\" or \"DN\""
+                }
+              },
+              {
+                "ma": "d7",
+                "o": {
+                  "g": "not name"
+                }
+              }
+            ],
+            "dapAn": {
+              "d1.r": [
+                "'guest'",
+                "\"guest\""
+              ],
+              "d2.r": [
+                "10"
+              ],
+              "d3.r": [
+                "0"
+              ],
+              "d4.r": [
+                "False"
+              ],
+              "d5.r": [
+                "True"
+              ],
+              "d6.r": [
+                "'DN'",
+                "\"DN\""
+              ],
+              "d7.r": [
+                "True"
+              ]
+            },
+            "giaiThich": "<div><ol><li><code>name or \"guest\"</code> → <code>'guest'</code>: An empty text is false, so the right side is taken.</li><li><code>discount or 10</code> → <code>10</code>: 0 is false, too: the wanted 0 is lost.</li><li><code>10 if discount is None else discount</code> → <code>0</code>: Only a missing value is replaced.</li><li><code>0 &lt; 5 &lt; 3</code> → <code>False</code>: This means <code>0 &lt; 5 and 5 &lt; 3</code>.</li><li><code>\"HN\" == \"HN\" or \"DN\"</code> → <code>True</code>: The comparison is already true.</li><li><code>\"HP\" == \"HN\" or \"DN\"</code> → <code>'DN'</code>: The right side is the text <code>\"DN\"</code>, which counts as true. Write <code>in (\"HN\", \"DN\")</code>.</li><li><code>not name</code> → <code>True</code>: <code>not</code> always gives a bool.</li></ol><p><i>VI</i></p><ol><li><code>name or \"guest\"</code> → <code>'guest'</code>: Chuỗi rỗng là sai nên lấy vế phải.</li><li><code>discount or 10</code> → <code>10</code>: Số 0 cũng là sai: con số 0 có chủ ý bị mất.</li><li><code>10 if discount is None else discount</code> → <code>0</code>: Chỉ thay khi thật sự thiếu giá trị.</li><li><code>0 &lt; 5 &lt; 3</code> → <code>False</code>: Nghĩa là <code>0 &lt; 5 and 5 &lt; 3</code>.</li><li><code>\"HN\" == \"HN\" or \"DN\"</code> → <code>True</code>: Phép so đã đúng rồi.</li><li><code>\"HP\" == \"HN\" or \"DN\"</code> → <code>'DN'</code>: Vế phải là chuỗi <code>\"DN\"</code>, tính là đúng. Phải viết <code>in (\"HN\", \"DN\")</code>.</li><li><code>not name</code> → <code>True</code>: <code>not</code> luôn cho bool.</li></ol></div>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Answering <code>True</code> where the value itself comes out.|||Trả lời <code>True</code> ở chỗ thật ra hiện chính giá trị đó."
+        },
+        {
+          "loi": "Reading <code>== \"HN\" or \"DN\"</code> as in spoken language.|||Đọc <code>== \"HN\" or \"DN\"</code> như lời nói thường."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Shipping status for a customer",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "if/elif",
+        "is None"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The status text on the web page depends on several conditions. Write them in the right order.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>status(minutes, delivered=False)</code> returns a text. <code>minutes</code> is the time since pickup or <code>None</code> if the parcel has not been picked up.</li>\n  <li>Delivered: <code>delivered</code>, whatever the time says.</li>\n  <li>Not picked up: <code>waiting</code>. 0 minutes means: just picked up.</li>\n  <li>Up to 60 minutes: <code>on the way</code>; up to 120: <code>late</code>; longer: <code>call the customer</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dòng trạng thái trên trang web phụ thuộc vài điều kiện. Hãy viết chúng theo đúng thứ tự.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>status(minutes, delivered=False)</code> trả về một chuỗi. <code>minutes</code> là thời gian từ lúc lấy hàng, hoặc <code>None</code> nếu chưa lấy.</li>\n  <li>Đã giao: <code>delivered</code>, bất kể thời gian bao nhiêu.</li>\n  <li>Chưa lấy: <code>waiting</code>. Còn 0 phút nghĩa là vừa mới lấy.</li>\n  <li>Tới 60 phút: <code>on the way</code>; tới 120: <code>late</code>; lâu hơn: <code>call the customer</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "[status(30), status(90), status(500)]",
+          "output": "['on the way', 'late', 'call the customer']"
+        },
+        {
+          "input": "[status(None), status(0)]",
+          "output": "['waiting', 'on the way']"
+        },
+        {
+          "input": "[status(500, delivered=True), status(None, delivered=True)]",
+          "output": "['delivered', 'delivered']"
+        }
+      ],
+      "hintsJson": [
+        "Begin with the condition that beats all others.|||Bắt đầu từ điều kiện thắng mọi điều kiện khác.",
+        "After a <code>return</code> no <code>else</code> is needed: the next line only runs if the condition was false.|||Sau <code>return</code> không cần <code>else</code>: dòng kế chỉ chạy khi điều kiện trên sai."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def status(minutes, delivered=False):\n    if not minutes:\n        return \"waiting\"\n    return \"on the way\"\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def status(minutes, delivered=False):\n    if delivered:\n        return \"delivered\"\n    if minutes is None:              # not \"if not minutes\": 0 is a real time\n        return \"waiting\"\n    if minutes <= 60:\n        return \"on the way\"\n    if minutes <= 120:\n        return \"late\"\n    return \"call the customer\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The order from “most important” to “the rest” keeps each line short, because everything above is already excluded.</p>",
+      "solutionExplanationHtmlVi": "<p>Xếp từ “quan trọng nhất” tới “phần còn lại” thì dòng nào cũng ngắn, vì mọi thứ phía trên đã bị loại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "[status(30), status(90), status(500)]",
+            "goi": "[status(30), status(90), status(500)]",
+            "mongDoi": "['on the way', 'late', 'call the customer']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing and zero are different",
+              "vi": "không có và số 0 là hai chuyện"
+            },
+            "goi": "[status(None), status(0)]",
+            "mongDoi": "['waiting', 'on the way']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "delivered wins",
+              "vi": "đã giao thì ưu tiên"
+            },
+            "goi": "[status(500, delivered=True), status(None, delivered=True)]",
+            "mongDoi": "['delivered', 'delivered']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the border at 60",
+              "vi": "ranh giới 60"
+            },
+            "goi": "[status(60), status(61)]",
+            "an": true,
+            "mongDoi": "['on the way', 'late']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the border at 120",
+              "vi": "ranh giới 120"
+            },
+            "goi": "[status(120), status(121)]",
+            "an": true,
+            "mongDoi": "['late', 'call the customer']"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>if not minutes</code> treats 0 as “not picked up”.|||<code>if not minutes</code> coi 0 là “chưa lấy hàng”."
+        },
+        {
+          "loi": "<code>&lt; 60</code> instead of <code>&lt;= 60</code>.|||Viết <code>&lt; 60</code> thay vì <code>&lt;= 60</code>."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Read events with match",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "match",
+        "pattern"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Three services send messages of different shapes. Turn each into one line for the log, and do not fall over anything unknown.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>describe(event)</code> returns a text.</li>\n  <li><code>{\"type\": \"delivered\", \"order\": 7, \"by\": \"An\"}</code> gives <code>7 delivered by An</code>; without <code>by</code>: <code>7 delivered</code>.</li>\n  <li><code>{\"type\": \"failed\", \"order\": 8, \"reason\": \"absent\"}</code> gives <code>8 try again tomorrow</code>; any other reason: <code>8 failed: damaged</code>.</li>\n  <li>A list or tuple <code>[\"ping\", 3]</code> gives <code>ping 3</code>.</li>\n  <li>Everything else: <code>unknown</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ba dịch vụ gửi tin nhắn có hình dạng khác nhau. Hãy biến mỗi tin thành một dòng cho log, và gặp thứ lạ thì không được ngã.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>describe(event)</code> trả về một chuỗi.</li>\n  <li><code>{\"type\": \"delivered\", \"order\": 7, \"by\": \"An\"}</code> cho <code>7 delivered by An</code>; thiếu <code>by</code> thì <code>7 delivered</code>.</li>\n  <li><code>{\"type\": \"failed\", \"order\": 8, \"reason\": \"absent\"}</code> cho <code>8 try again tomorrow</code>; lý do khác: <code>8 failed: damaged</code>.</li>\n  <li>Một list hoặc tuple <code>[\"ping\", 3]</code> cho <code>ping 3</code>.</li>\n  <li>Mọi thứ khác: <code>unknown</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "describe({\"type\": \"delivered\", \"order\": 7, \"by\": \"An\"})",
+          "output": "'7 delivered by An'"
+        },
+        {
+          "input": "describe({\"type\": \"delivered\", \"order\": 7})",
+          "output": "'7 delivered'"
+        },
+        {
+          "input": "[describe({\"type\": \"failed\", \"order\": 8, \"reason\": r}) for r in (\"absent\", \"damaged\")]",
+          "output": "['8 try again tomorrow', '8 failed: damaged']"
+        }
+      ],
+      "hintsJson": [
+        "<code>case {\"type\": \"failed\", \"order\": order}</code> checks and unpacks in one step. Additional keys do not matter.|||<code>case {\"type\": \"failed\", \"order\": order}</code> vừa kiểm vừa tháo gói. Khoá thừa thì không sao.",
+        "The more exact pattern must stand above the general one.|||Mẫu chặt hơn phải đứng trên mẫu chung hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def describe(event):\n    if event[\"type\"] == \"delivered\":\n        return f\"{event['order']} delivered by {event['by']}\"\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def describe(event):\n    match event:\n        case {\"type\": \"delivered\", \"order\": order, \"by\": who}:\n            return f\"{order} delivered by {who}\"\n        # less precise, therefore below\n        case {\"type\": \"delivered\", \"order\": order}:\n            return f\"{order} delivered\"\n        case {\"type\": \"failed\", \"order\": order, \"reason\": \"absent\"}:\n            return f\"{order} try again tomorrow\"\n        case {\"type\": \"failed\", \"order\": order, \"reason\": reason}:\n            return f\"{order} failed: {reason}\"\n        case [\"ping\", n]:\n            return f\"ping {n}\"\n        case _:\n            return \"unknown\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>With <code>if</code> you need <code>isinstance</code>, <code>in</code> and <code>len</code> for each shape. <code>match</code> writes the shape itself. The last <code>case _</code> makes sure that the function always returns a text.</p>",
+      "solutionExplanationHtmlVi": "<p>Dùng <code>if</code> thì mỗi hình dạng phải kèm <code>isinstance</code>, <code>in</code> và <code>len</code>. <code>match</code> thì viết thẳng hình dạng. <code>case _</code> cuối cùng bảo đảm hàm luôn trả về chuỗi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "describe({\"type\": \"delivered\", \"order\": 7, \"by\": \"An\"})",
+            "goi": "describe({\"type\": \"delivered\", \"order\": 7, \"by\": \"An\"})",
+            "mongDoi": "'7 delivered by An'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "without by",
+              "vi": "thiếu by"
+            },
+            "goi": "describe({\"type\": \"delivered\", \"order\": 7})",
+            "mongDoi": "'7 delivered'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two reasons",
+              "vi": "hai lý do"
+            },
+            "goi": "[describe({\"type\": \"failed\", \"order\": 8, \"reason\": r}) for r in (\"absent\", \"damaged\")]",
+            "mongDoi": "['8 try again tomorrow', '8 failed: damaged']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "list and tuple",
+              "vi": "list và tuple"
+            },
+            "goi": "[describe([\"ping\", 3]), describe((\"ping\", 4))]",
+            "mongDoi": "['ping 3', 'ping 4']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "quite different things",
+              "vi": "những thứ hoàn toàn khác"
+            },
+            "goi": "[describe(x) for x in (42, None, \"ping\", {}, [])]",
+            "mongDoi": "['unknown', 'unknown', 'unknown', 'unknown', 'unknown']",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "almost right",
+              "vi": "gần đúng"
+            },
+            "goi": "[describe({\"type\": \"failed\", \"order\": 8}), describe({\"type\": \"delivered\"}), describe([\"ping\"]), describe([\"ping\", 1, 2]), describe([\"pong\", 1])]",
+            "an": true,
+            "mongDoi": "['unknown', 'unknown', 'unknown', 'unknown', 'unknown']"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>event[\"type\"]</code> on a list or number is a TypeError.|||<code>event[\"type\"]</code> trên list hay số là TypeError."
+        },
+        {
+          "loi": "The general case above the exact one: the second is never reached.|||Để ca chung ở trên ca chặt: ca dưới không bao giờ tới lượt."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

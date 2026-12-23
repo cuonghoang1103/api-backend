@@ -141,6 +141,7 @@ function xuat(de, m) {
     ...(demoHtml ? { demoHtml } : {}),
     // SQL: câu SAI mẫu (lỗi hay gặp) — bộ xuất chạy thử, phải trượt ≥ 1 kiểm; KHÔNG ghi vào JSON
     ...(de.saiMau ? { __saiMau: de.saiMau } : {}),
+    ...(de.py ? { __py: de.py } : {}),
   };
 }
 
@@ -240,6 +241,17 @@ for (const f of tepNguon) {
       return { loi: `${en} — caught by: ${ds}|||${vi ?? en} — máy chấm bắt ở: ${ds}` };
     });
     if (ex.mistakesJson.length < 2) ex.mistakesJson.push({ loi: 'Silencing tsc with any, @ts-ignore or @ts-expect-error instead of fixing the type — the "no forbidden shortcut" check fails.|||Bịt miệng tsc bằng any, @ts-ignore hay @ts-expect-error thay vì sửa kiểu — kiểm "không dùng lối tắt bị cấm" trượt.' });
+  }
+  // PY (23/12/2026): bài Python thuần — `mongDoi` lấy từ LỜI GIẢI chạy bằng CPython thật (scripts/codelab-py-node.mjs, cùng harness
+  // với trình duyệt); khởi đầu + mỗi bài SAI mẫu phải trượt ≥ 1 kiểm, mỗi bài ĐÚNG viết kiểu khác phải đạt hết.
+  for (const ex of payload.exercises) {
+    const mau = ex.__py;
+    delete ex.__py;
+    if (ex.testsJson?.loai !== 'py') continue;
+    const { kiemPyNode } = await import('./codelab-py-node.mjs');
+    const kq = kiemPyNode(ex, mau ?? {});
+    loiSql.set(ex, [...(loiSql.get(ex) ?? []), ...kq.loi]);
+    tomTatMut.set(ex, kq.tomTat);
   }
   for (const ex of payload.exercises) {
     soDe++;

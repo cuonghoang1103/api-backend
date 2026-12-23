@@ -1,0 +1,407 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-3-3-comprehension",
+  "lesson": {
+    "course": "python",
+    "slug": "py-3-3-comprehension"
+  },
+  "exercises": [
+    {
+      "title": "Read a comprehension from the middle",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 7,
+      "points": 10,
+      "concepts": [
+        "list comprehension",
+        "set comprehension",
+        "dict comprehension"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>For each, if, take. An <code>if … else</code> in front of <code>for</code> chooses, an <code>if</code> behind it filters.</p>\n<pre><code class=\"language-python\">ns = [3, 0, 8]\nrows = [[1, 2], [], [3]]</code></pre>\n<p>Type exactly what the Python prompt shows for each line. If the line fails, type only the name of the error, for example <code>ValueError</code>. The lines run one after the other in the same session.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Fill all 7 cells in the panel on the right, first in your head, then press Submit.</li>\n  <li>Texts carry their quotes, as in the real prompt: <code>'ab'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Với từng cái, nếu, lấy. <code>if … else</code> đứng trước <code>for</code> là để chọn, <code>if</code> đứng sau là để lọc.</p>\n<pre><code class=\"language-python\">ns = [3, 0, 8]\nrows = [[1, 2], [], [3]]</code></pre>\n<p>Gõ đúng thứ mà dấu nhắc Python hiện ra cho từng dòng. Dòng nào lỗi thì chỉ gõ tên lỗi, ví dụ <code>ValueError</code>. Các dòng chạy lần lượt trong cùng một phiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Điền đủ 7 ô ở khung bên phải, nghĩ trong đầu trước rồi mới bấm Nộp.</li>\n  <li>Chuỗi có kèm dấu nháy như dấu nhắc thật: <code>'ab'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1",
+          "output": "2",
+          "explanation": "The prompt shows the value of the expression.|||Dấu nhắc hiện giá trị của biểu thức."
+        }
+      ],
+      "hintsJson": [
+        "Braces with a colon: dict. Without: set.|||Ngoặc nhọn có dấu hai chấm: dict. Không có: set.",
+        "Write the comprehension as a loop on paper.|||Viết comprehension đó thành vòng lặp ra giấy."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Read a comprehension from the middle\n\nAnswer in the panel on the right.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Read a comprehension from the middle: answers\n\n1. [n * 2 for n in ns if n]  ->  [6, 16]\n2. [\"-\" if n == 0 else n for n in ns]  ->  [3, '-', 8]\n3. [x for row in rows for x in row]  ->  [1, 2, 3]\n4. {n % 2 for n in ns}  ->  {0, 1}\n5. {n: n > 2 for n in ns}[0]  ->  False\n6. sum(n > 2 for n in ns)  ->  2\n7. {len(r): r for r in rows}[1]  ->  [3]\n\n(Python ran every line; the explanations are below.)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<ol><li><code>[n * 2 for n in ns if n]</code> → <code>[6, 16]</code>: 0 is false and falls out.</li><li><code>[\"-\" if n == 0 else n for n in ns]</code> → <code>[3, '-', 8]</code>: A choice for each element: the number of elements stays.</li><li><code>[x for row in rows for x in row]</code> → <code>[1, 2, 3]</code>: The outer loop is written first.</li><li><code>{n % 2 for n in ns}</code> → <code>{0, 1}</code>: A set: each value once. 3 gives 1, the others 0.</li><li><code>{n: n &gt; 2 for n in ns}[0]</code> → <code>False</code>: A dict from number to answer.</li><li><code>sum(n &gt; 2 for n in ns)</code> → <code>2</code>: True counts as 1.</li><li><code>{len(r): r for r in rows}[1]</code> → <code>[3]</code>: Two rows would fight for a key only if their lengths were equal; here <code>[3]</code> is alone.</li></ol>",
+      "solutionExplanationHtmlVi": "<ol><li><code>[n * 2 for n in ns if n]</code> → <code>[6, 16]</code>: 0 là sai nên bị loại.</li><li><code>[\"-\" if n == 0 else n for n in ns]</code> → <code>[3, '-', 8]</code>: Chọn cho từng phần tử: số lượng giữ nguyên.</li><li><code>[x for row in rows for x in row]</code> → <code>[1, 2, 3]</code>: Vòng ngoài viết trước.</li><li><code>{n % 2 for n in ns}</code> → <code>{0, 1}</code>: Một set: mỗi giá trị một lần. 3 cho 1, còn lại cho 0.</li><li><code>{n: n &gt; 2 for n in ns}[0]</code> → <code>False</code>: Một dict từ số tới câu trả lời.</li><li><code>sum(n &gt; 2 for n in ns)</code> → <code>2</code>: True được tính là 1.</li><li><code>{len(r): r for r in rows}[1]</code> → <code>[3]</code>: Hai dòng chỉ tranh một khoá khi dài bằng nhau; ở đây <code>[3]</code> đứng một mình.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<pre><code class=\"language-python\">ns = [3, 0, 8]\nrows = [[1, 2], [], [3]]</code></pre>",
+            "cot": [
+              {
+                "ma": "g",
+                "ten": ">>>"
+              },
+              {
+                "ma": "r",
+                "ten": "Python",
+                "phanBietHoa": true
+              }
+            ],
+            "hang": [
+              {
+                "ma": "d1",
+                "o": {
+                  "g": "[n * 2 for n in ns if n]"
+                }
+              },
+              {
+                "ma": "d2",
+                "o": {
+                  "g": "[\"-\" if n == 0 else n for n in ns]"
+                }
+              },
+              {
+                "ma": "d3",
+                "o": {
+                  "g": "[x for row in rows for x in row]"
+                }
+              },
+              {
+                "ma": "d4",
+                "o": {
+                  "g": "{n % 2 for n in ns}"
+                }
+              },
+              {
+                "ma": "d5",
+                "o": {
+                  "g": "{n: n > 2 for n in ns}[0]"
+                }
+              },
+              {
+                "ma": "d6",
+                "o": {
+                  "g": "sum(n > 2 for n in ns)"
+                }
+              },
+              {
+                "ma": "d7",
+                "o": {
+                  "g": "{len(r): r for r in rows}[1]"
+                }
+              }
+            ],
+            "dapAn": {
+              "d1.r": [
+                "[6, 16]",
+                "[6,16]"
+              ],
+              "d2.r": [
+                "[3, '-', 8]",
+                "[3, \"-\", 8]",
+                "[3,'-',8]",
+                "[3,\"-\",8]"
+              ],
+              "d3.r": [
+                "[1, 2, 3]",
+                "[1,2,3]"
+              ],
+              "d4.r": [
+                "{0, 1}",
+                "{0,1}"
+              ],
+              "d5.r": [
+                "False"
+              ],
+              "d6.r": [
+                "2"
+              ],
+              "d7.r": [
+                "[3]"
+              ]
+            },
+            "giaiThich": "<div><ol><li><code>[n * 2 for n in ns if n]</code> → <code>[6, 16]</code>: 0 is false and falls out.</li><li><code>[\"-\" if n == 0 else n for n in ns]</code> → <code>[3, '-', 8]</code>: A choice for each element: the number of elements stays.</li><li><code>[x for row in rows for x in row]</code> → <code>[1, 2, 3]</code>: The outer loop is written first.</li><li><code>{n % 2 for n in ns}</code> → <code>{0, 1}</code>: A set: each value once. 3 gives 1, the others 0.</li><li><code>{n: n &gt; 2 for n in ns}[0]</code> → <code>False</code>: A dict from number to answer.</li><li><code>sum(n &gt; 2 for n in ns)</code> → <code>2</code>: True counts as 1.</li><li><code>{len(r): r for r in rows}[1]</code> → <code>[3]</code>: Two rows would fight for a key only if their lengths were equal; here <code>[3]</code> is alone.</li></ol><p><i>VI</i></p><ol><li><code>[n * 2 for n in ns if n]</code> → <code>[6, 16]</code>: 0 là sai nên bị loại.</li><li><code>[\"-\" if n == 0 else n for n in ns]</code> → <code>[3, '-', 8]</code>: Chọn cho từng phần tử: số lượng giữ nguyên.</li><li><code>[x for row in rows for x in row]</code> → <code>[1, 2, 3]</code>: Vòng ngoài viết trước.</li><li><code>{n % 2 for n in ns}</code> → <code>{0, 1}</code>: Một set: mỗi giá trị một lần. 3 cho 1, còn lại cho 0.</li><li><code>{n: n &gt; 2 for n in ns}[0]</code> → <code>False</code>: Một dict từ số tới câu trả lời.</li><li><code>sum(n &gt; 2 for n in ns)</code> → <code>2</code>: True được tính là 1.</li><li><code>{len(r): r for r in rows}[1]</code> → <code>[3]</code>: Hai dòng chỉ tranh một khoá khi dài bằng nhau; ở đây <code>[3]</code> đứng một mình.</li></ol></div>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Mixing up filter and choice.|||Lẫn giữa lọc và chọn."
+        },
+        {
+          "loi": "Reading the two <code>for</code> from right to left.|||Đọc hai <code>for</code> từ phải sang trái."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A table with a header becomes records",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "zip strict",
+        "dict",
+        "any"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Copied from a web page, a table is just a list of lines. Turn it into a list of dicts, the shape that JSON and most libraries like.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>records(rows)</code>: the first row holds the column names, every other row becomes a dict.</li>\n  <li>Column names are stripped and in lower case, with <code>_</code> instead of spaces: <code>\" Unit Price\"</code> → <code>unit_price</code>.</li>\n  <li>Rows in which every cell is empty are dropped.</li>\n  <li>A row with a different number of cells is an error (<code>ValueError</code>), nothing is cut off silently.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chép từ trang web, một bảng chỉ là list các dòng. Hãy biến nó thành list các dict, dạng mà JSON và phần lớn thư viện đều thích.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>records(rows)</code>: dòng đầu là tên cột, mỗi dòng còn lại thành một dict.</li>\n  <li>Tên cột được cắt dấu cách, viết thường, dấu cách bên trong thay bằng <code>_</code>: <code>\" Unit Price\"</code> → <code>unit_price</code>.</li>\n  <li>Bỏ những dòng mà ô nào cũng rỗng.</li>\n  <li>Dòng có số ô khác là lỗi (<code>ValueError</code>), không được lặng lẽ cắt bớt.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "records([[\"Code\", \" Unit Price\"], [\"SM-1\", \"15\"], [\"SM-2\", \"20\"]])",
+          "output": "[{'code': 'SM-1', 'unit_price': '15'}, {'code': 'SM-2', 'unit_price': '20'}]"
+        },
+        {
+          "input": "records([[\"a\", \"b\"], [\"\", \"\"], [\"1\", \"\"], [\"\", \"\"]])",
+          "output": "[{'a': '1', 'b': ''}]"
+        },
+        {
+          "input": "records([[\"a\", \"b\"], [\"1\"]])",
+          "output": "ValueError"
+        }
+      ],
+      "hintsJson": [
+        "<code>any(row)</code> is true as soon as one cell is not empty.|||<code>any(row)</code> đúng khi có ít nhất một ô không rỗng.",
+        "<code>zip(names, row, strict=True)</code> raises the ValueError for you.|||<code>zip(names, row, strict=True)</code> tự ném ValueError giúp bạn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def records(rows):\n    header, *body = rows\n    return [dict(zip(header, row)) for row in body]\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def records(rows):\n    header, *body = rows\n    names = [cell.strip().lower().replace(\" \", \"_\") for cell in header]\n    # strict=True: a short or long row is an error instead of a lost column\n    return [dict(zip(names, row, strict=True)) for row in body if any(row)]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three small decisions in one line are still readable, because each has a name or a known function. A fourth would be a reason for a loop.</p>",
+      "solutionExplanationHtmlVi": "<p>Ba quyết định nhỏ trong một dòng vẫn đọc được, vì cái nào cũng có tên hoặc là hàm quen thuộc. Thêm cái thứ tư là lúc nên viết vòng lặp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "records([[\"Code\", \" Unit Price\"], [\"SM-1\", \"15\"], [\"SM-2\", \"20\"]])",
+            "goi": "records([[\"Code\", \" Unit Price\"], [\"SM-1\", \"15\"], [\"SM-2\", \"20\"]])",
+            "mongDoi": "[{'code': 'SM-1', 'unit_price': '15'}, {'code': 'SM-2', 'unit_price': '20'}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "empty rows",
+              "vi": "dòng rỗng"
+            },
+            "goi": "records([[\"a\", \"b\"], [\"\", \"\"], [\"1\", \"\"], [\"\", \"\"]])",
+            "mongDoi": "[{'a': '1', 'b': ''}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a short row",
+              "vi": "dòng thiếu ô"
+            },
+            "goi": "records([[\"a\", \"b\"], [\"1\"]])",
+            "nem": "ValueError"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a long row",
+              "vi": "dòng thừa ô"
+            },
+            "goi": "records([[\"a\"], [\"1\", \"2\"]])",
+            "nem": "ValueError",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "only a header",
+              "vi": "chỉ có tiêu đề"
+            },
+            "goi": "records([[\"a\", \"b\"]])",
+            "an": true,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>all(row)</code> instead of <code>any(row)</code>: then every row with one empty cell disappears.|||<code>all(row)</code> thay vì <code>any(row)</code>: khi đó dòng nào có một ô trống cũng biến mất."
+        },
+        {
+          "loi": "<code>zip</code> without <code>strict</code> drops the last column of short rows.|||<code>zip</code> không có <code>strict</code> làm rơi cột cuối của dòng thiếu ô."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Who can drive when?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "nested comprehension",
+        "dict comprehension",
+        "sum"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The planner needs all possible pairs of driver and day, without the days off. Write it as one comprehension and stop before it becomes unreadable.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>shifts(drivers, days, off)</code> returns a list of <code>(day, driver)</code>, day by day, drivers in the given order.</li>\n  <li><code>off</code> is a set of <code>(driver, day)</code> pairs.</li>\n  <li><code>work_days(drivers, days, off)</code> returns a dict driver → number of days on which this person works.</li>\n  <li>Use at least one comprehension.</li>\n</ul>",
+      "problemHtmlVi": "<p>Người lập lịch cần mọi cặp tài xế và ngày có thể, trừ ngày nghỉ. Hãy viết bằng một comprehension, và dừng lại trước khi nó khó đọc.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>shifts(drivers, days, off)</code> trả về list các <code>(ngày, tài xế)</code>, lần lượt từng ngày, tài xế theo thứ tự đã cho.</li>\n  <li><code>off</code> là một set các cặp <code>(tài xế, ngày)</code>.</li>\n  <li><code>work_days(drivers, days, off)</code> trả về dict tài xế → số ngày người đó đi làm.</li>\n  <li>Dùng ít nhất một comprehension.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "shifts([\"Lan\", \"Minh\"], [\"Mon\", \"Tue\"], {(\"Lan\", \"Tue\")})",
+          "output": "[('Mon', 'Lan'), ('Mon', 'Minh'), ('Tue', 'Minh')]"
+        },
+        {
+          "input": "work_days([\"Lan\", \"Minh\"], [\"Mon\", \"Tue\"], {(\"Lan\", \"Tue\")})",
+          "output": "{'Lan': 1, 'Minh': 2}"
+        }
+      ],
+      "hintsJson": [
+        "The outer loop decides the order: days first.|||Vòng ngoài quyết định thứ tự: ngày trước.",
+        "<code>sum(condition for day in days)</code> counts how often the condition holds.|||<code>sum(điều_kiện for day in days)</code> đếm số lần điều kiện đúng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def shifts(drivers, days, off):\n    result = []\n    for driver in drivers:\n        for day in days:\n            result.append((driver, day))\n    return result\n\n\ndef work_days(drivers, days, off):\n    return {}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def shifts(drivers, days, off):\n    return [\n        (day, driver)\n        for day in days\n        for driver in drivers\n        if (driver, day) not in off\n    ]\n\n\ndef work_days(drivers, days, off):\n    return {\n        driver: sum((driver, day) not in off for day in days)\n        for driver in drivers\n    }\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two <code>for</code> and one <code>if</code> is about the limit for one line. <code>len(days) - …</code> would be wrong as soon as <code>off</code> holds days outside the plan; counting the days themselves is always right.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai <code>for</code> cộng một <code>if</code> là khoảng giới hạn cho một dòng. <code>len(days) - …</code> sẽ sai ngay khi <code>off</code> có ngày nằm ngoài kế hoạch; đếm chính các ngày thì luôn đúng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "shifts([\"Lan\", \"Minh\"], [\"Mon\", \"Tue\"], {(\"Lan\", \"Tue\")})",
+            "goi": "shifts([\"Lan\", \"Minh\"], [\"Mon\", \"Tue\"], {(\"Lan\", \"Tue\")})",
+            "mongDoi": "[('Mon', 'Lan'), ('Mon', 'Minh'), ('Tue', 'Minh')]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": "work_days([\"Lan\", \"Minh\"], [\"Mon\", \"Tue\"], {(\"Lan\", \"Tue\")})",
+            "goi": "work_days([\"Lan\", \"Minh\"], [\"Mon\", \"Tue\"], {(\"Lan\", \"Tue\")})",
+            "mongDoi": "{'Lan': 1, 'Minh': 2}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the given order counts",
+              "vi": "giữ đúng thứ tự đã cho"
+            },
+            "goi": "shifts([\"B\", \"A\"], [\"Tue\", \"Mon\"], set())",
+            "an": true,
+            "mongDoi": "[('Tue', 'B'), ('Tue', 'A'), ('Mon', 'B'), ('Mon', 'A')]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no day at all, and a day off outside the plan",
+              "vi": "không có ngày nào, và ngày nghỉ nằm ngoài kế hoạch"
+            },
+            "goi": "work_days([\"Lan\"], [\"Mon\"], {(\"Lan\", \"Mon\"), (\"Lan\", \"Sun\")})",
+            "an": true,
+            "mongDoi": "{'Lan': 0}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nobody",
+              "vi": "không có ai"
+            },
+            "goi": "[shifts([], [\"Mon\"], set()), work_days([], [\"Mon\"], set())]",
+            "an": true,
+            "mongDoi": "[[], {}]"
+          },
+          {
+            "moTa": {
+              "en": "Source: uses ListComp / DictComp / SetComp / GeneratorExp",
+              "vi": "Mã nguồn: có dùng ListComp / DictComp / SetComp / GeneratorExp"
+            },
+            "kiem": "ma",
+            "phai": [
+              "node:ListComp|node:DictComp|node:SetComp|node:GeneratorExp"
+            ]
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Loops in the wrong order: then all days of Lan come first.|||Đặt vòng lặp sai thứ tự: khi đó mọi ngày của Lan đứng trước."
+        },
+        {
+          "loi": "Looking for <code>(day, driver)</code> in <code>off</code>: the pairs there are the other way round.|||Tìm <code>(day, driver)</code> trong <code>off</code>: các cặp ở đó xếp ngược lại."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -24,7 +24,8 @@ const PHIEN_BAN = JSON.parse(fs.readFileSync(new URL('../package.json', import.m
 const muon = process.argv.slice(2).length ? process.argv.slice(2) : ['numpy', 'pandas', 'matplotlib'];
 
 /** Đóng bao phụ thuộc — thiếu một gói con là `loadPackage` chết giữa chừng. */
-function dongBao(ten, thay = new Set()) {
+function dongBao(tenGoc, thay = new Set()) {
+  const ten = goi[tenGoc] ? tenGoc : tenGoc.replace(/_/g, '-'); // pydantic khai phụ thuộc là "pydantic_core", khoá là "pydantic-core"
   if (thay.has(ten) || !goi[ten]) return thay;
   thay.add(ten);
   for (const x of goi[ten].depends ?? []) dongBao(x, thay);

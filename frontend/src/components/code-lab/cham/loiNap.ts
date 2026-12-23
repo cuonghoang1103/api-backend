@@ -10,7 +10,7 @@ import type { KetQuaKiem } from './kieu';
 
 const MAU_NAP = /^(Lỗi cú pháp ở |lỗi khi nạp|SyntaxError|IndentationError|TabError)|\bSyntaxError\b/;
 /** Lỗi của MÁY CHẤM (mạng, quá giờ nạp, Pyodide không tải được) không phải lỗi code người học. */
-const MAU_MAY = /nạp Python|quá 30 giây|lỗi máy chấm|khung chấm không phản hồi/;
+const MAU_MAY = /nạp (được )?Python|quá 30 giây|lỗi máy chấm|khung chấm không phản hồi/;
 
 export function tachLoiNap(ketQua: KetQuaKiem[] | null | undefined): string | null {
   if (!ketQua?.length) return null;

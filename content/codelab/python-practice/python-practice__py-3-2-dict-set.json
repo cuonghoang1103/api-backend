@@ -1,0 +1,410 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-3-2-dict-set",
+  "lesson": {
+    "course": "python",
+    "slug": "py-3-2-dict-set"
+  },
+  "exercises": [
+    {
+      "title": "Keys, defaults and set arithmetic",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "dict.get",
+        "setdefault",
+        "set"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The lines run in this order, and some of them change the data.</p>\n<pre><code class=\"language-python\">d = {\"HN\": 3, \"DN\": 1}\na, b = {1, 2, 3}, {3, 4}</code></pre>\n<p>Type exactly what the Python prompt shows for each line. If the line fails, type only the name of the error, for example <code>ValueError</code>. The lines run one after the other in the same session.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Fill all 8 cells in the panel on the right, first in your head, then press Submit.</li>\n  <li>Texts carry their quotes, as in the real prompt: <code>'ab'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Các dòng chạy theo thứ tự này, và vài dòng có sửa dữ liệu.</p>\n<pre><code class=\"language-python\">d = {\"HN\": 3, \"DN\": 1}\na, b = {1, 2, 3}, {3, 4}</code></pre>\n<p>Gõ đúng thứ mà dấu nhắc Python hiện ra cho từng dòng. Dòng nào lỗi thì chỉ gõ tên lỗi, ví dụ <code>ValueError</code>. Các dòng chạy lần lượt trong cùng một phiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Điền đủ 8 ô ở khung bên phải, nghĩ trong đầu trước rồi mới bấm Nộp.</li>\n  <li>Chuỗi có kèm dấu nháy như dấu nhắc thật: <code>'ab'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1",
+          "output": "2",
+          "explanation": "The prompt shows the value of the expression.|||Dấu nhắc hiện giá trị của biểu thức."
+        }
+      ],
+      "hintsJson": [
+        "Which of <code>get</code> and <code>setdefault</code> changes the dict?|||Trong <code>get</code> và <code>setdefault</code>, cái nào sửa dict?",
+        "The prompt shows a type as <code>&lt;class 'int'&gt;</code>.|||Dấu nhắc hiện một kiểu dưới dạng <code>&lt;class 'int'&gt;</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Keys, defaults and set arithmetic\n\nAnswer in the panel on the right.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Keys, defaults and set arithmetic: answers\n\n1. d.get(\"HP\", 0)  ->  0\n2. \"HP\" in d  ->  False\n3. d.setdefault(\"HP\", 7)  ->  7\n4. d | {\"HN\": 0}  ->  {'HN': 0, 'DN': 1, 'HP': 7}\n5. list(d)  ->  ['HN', 'DN', 'HP']\n6. a - b, b - a  ->  ({1, 2}, {4})\n7. {[1, 2]: \"x\"}  ->  TypeError\n8. type({})  ->  <class 'dict'>\n\n(Python ran every line; the explanations are below.)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<ol><li><code>d.get(\"HP\", 0)</code> → <code>0</code>: <code>get</code> answers with the default and stores nothing.</li><li><code>\"HP\" in d</code> → <code>False</code>: Still not there.</li><li><code>d.setdefault(\"HP\", 7)</code> → <code>7</code>: <code>setdefault</code> stores the value and returns it.</li><li><code>d | {\"HN\": 0}</code> → <code>{'HN': 0, 'DN': 1, 'HP': 7}</code>: Merging gives a new dict, the right side wins; the place of HN stays.</li><li><code>list(d)</code> → <code>['HN', 'DN', 'HP']</code>: Walking through a dict gives the keys, in the order of adding.</li><li><code>a - b, b - a</code> → <code>({1, 2}, {4})</code>: Two different questions: only in a, only in b.</li><li><code>{[1, 2]: \"x\"}</code> → <code>TypeError</code>: A list can change, so it cannot be a key.</li><li><code>type({})</code> → <code>&lt;class 'dict'&gt;</code>: The empty braces are a dict; an empty set is <code>set()</code>.</li></ol>",
+      "solutionExplanationHtmlVi": "<ol><li><code>d.get(\"HP\", 0)</code> → <code>0</code>: <code>get</code> trả về mặc định và không lưu gì.</li><li><code>\"HP\" in d</code> → <code>False</code>: Vẫn chưa có.</li><li><code>d.setdefault(\"HP\", 7)</code> → <code>7</code>: <code>setdefault</code> lưu giá trị rồi trả về nó.</li><li><code>d | {\"HN\": 0}</code> → <code>{'HN': 0, 'DN': 1, 'HP': 7}</code>: Hợp nhất cho dict mới, vế phải thắng; HN vẫn giữ chỗ cũ.</li><li><code>list(d)</code> → <code>['HN', 'DN', 'HP']</code>: Đi qua dict là đi qua các khoá, theo thứ tự thêm vào.</li><li><code>a - b, b - a</code> → <code>({1, 2}, {4})</code>: Hai câu hỏi khác nhau: chỉ có ở a, chỉ có ở b.</li><li><code>{[1, 2]: \"x\"}</code> → <code>TypeError</code>: List sửa được nên không làm khoá được.</li><li><code>type({})</code> → <code>&lt;class 'dict'&gt;</code>: Ngoặc nhọn rỗng là dict; set rỗng là <code>set()</code>.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<pre><code class=\"language-python\">d = {\"HN\": 3, \"DN\": 1}\na, b = {1, 2, 3}, {3, 4}</code></pre>",
+            "cot": [
+              {
+                "ma": "g",
+                "ten": ">>>"
+              },
+              {
+                "ma": "r",
+                "ten": "Python",
+                "phanBietHoa": true
+              }
+            ],
+            "hang": [
+              {
+                "ma": "d1",
+                "o": {
+                  "g": "d.get(\"HP\", 0)"
+                }
+              },
+              {
+                "ma": "d2",
+                "o": {
+                  "g": "\"HP\" in d"
+                }
+              },
+              {
+                "ma": "d3",
+                "o": {
+                  "g": "d.setdefault(\"HP\", 7)"
+                }
+              },
+              {
+                "ma": "d4",
+                "o": {
+                  "g": "d | {\"HN\": 0}"
+                }
+              },
+              {
+                "ma": "d5",
+                "o": {
+                  "g": "list(d)"
+                }
+              },
+              {
+                "ma": "d6",
+                "o": {
+                  "g": "a - b, b - a"
+                }
+              },
+              {
+                "ma": "d7",
+                "o": {
+                  "g": "{[1, 2]: \"x\"}"
+                }
+              },
+              {
+                "ma": "d8",
+                "o": {
+                  "g": "type({})"
+                }
+              }
+            ],
+            "dapAn": {
+              "d1.r": [
+                "0"
+              ],
+              "d2.r": [
+                "False"
+              ],
+              "d3.r": [
+                "7"
+              ],
+              "d4.r": [
+                "{'HN': 0, 'DN': 1, 'HP': 7}",
+                "{\"HN\": 0, \"DN\": 1, \"HP\": 7}",
+                "{'HN': 0,'DN': 1,'HP': 7}",
+                "{\"HN\": 0,\"DN\": 1,\"HP\": 7}"
+              ],
+              "d5.r": [
+                "['HN', 'DN', 'HP']",
+                "[\"HN\", \"DN\", \"HP\"]",
+                "['HN','DN','HP']",
+                "[\"HN\",\"DN\",\"HP\"]"
+              ],
+              "d6.r": [
+                "({1, 2}, {4})",
+                "({1,2},{4})"
+              ],
+              "d7.r": [
+                "TypeError"
+              ],
+              "d8.r": [
+                "<class 'dict'>",
+                "<class \"dict\">"
+              ]
+            },
+            "giaiThich": "<div><ol><li><code>d.get(\"HP\", 0)</code> → <code>0</code>: <code>get</code> answers with the default and stores nothing.</li><li><code>\"HP\" in d</code> → <code>False</code>: Still not there.</li><li><code>d.setdefault(\"HP\", 7)</code> → <code>7</code>: <code>setdefault</code> stores the value and returns it.</li><li><code>d | {\"HN\": 0}</code> → <code>{'HN': 0, 'DN': 1, 'HP': 7}</code>: Merging gives a new dict, the right side wins; the place of HN stays.</li><li><code>list(d)</code> → <code>['HN', 'DN', 'HP']</code>: Walking through a dict gives the keys, in the order of adding.</li><li><code>a - b, b - a</code> → <code>({1, 2}, {4})</code>: Two different questions: only in a, only in b.</li><li><code>{[1, 2]: \"x\"}</code> → <code>TypeError</code>: A list can change, so it cannot be a key.</li><li><code>type({})</code> → <code>&lt;class 'dict'&gt;</code>: The empty braces are a dict; an empty set is <code>set()</code>.</li></ol><p><i>VI</i></p><ol><li><code>d.get(\"HP\", 0)</code> → <code>0</code>: <code>get</code> trả về mặc định và không lưu gì.</li><li><code>\"HP\" in d</code> → <code>False</code>: Vẫn chưa có.</li><li><code>d.setdefault(\"HP\", 7)</code> → <code>7</code>: <code>setdefault</code> lưu giá trị rồi trả về nó.</li><li><code>d | {\"HN\": 0}</code> → <code>{'HN': 0, 'DN': 1, 'HP': 7}</code>: Hợp nhất cho dict mới, vế phải thắng; HN vẫn giữ chỗ cũ.</li><li><code>list(d)</code> → <code>['HN', 'DN', 'HP']</code>: Đi qua dict là đi qua các khoá, theo thứ tự thêm vào.</li><li><code>a - b, b - a</code> → <code>({1, 2}, {4})</code>: Hai câu hỏi khác nhau: chỉ có ở a, chỉ có ở b.</li><li><code>{[1, 2]: \"x\"}</code> → <code>TypeError</code>: List sửa được nên không làm khoá được.</li><li><code>type({})</code> → <code>&lt;class 'dict'&gt;</code>: Ngoặc nhọn rỗng là dict; set rỗng là <code>set()</code>.</li></ol></div>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Believing that <code>get</code> adds the key.|||Tưởng <code>get</code> thêm khoá."
+        },
+        {
+          "loi": "Reading <code>a - b</code> as “all differences”.|||Đọc <code>a - b</code> là “mọi chỗ khác nhau”."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "What changed in the price list?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "dict",
+        "set difference"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The supplier sends a new price list every week. The office wants to see the differences only.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>compare(old, new)</code> receives two dicts name → price and returns a dict with three entries.</li>\n  <li><code>\"added\"</code> and <code>\"removed\"</code>: sorted lists of names. <code>\"changed\"</code>: a dict name → <code>(old price, new price)</code>.</li>\n  <li>Names with an unchanged price appear nowhere. A price of 0 is a price.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà cung cấp gửi bảng giá mới mỗi tuần. Văn phòng chỉ muốn xem chỗ khác.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>compare(old, new)</code> nhận hai dict tên → giá và trả về một dict có ba mục.</li>\n  <li><code>\"added\"</code> và <code>\"removed\"</code>: list tên đã sắp. <code>\"changed\"</code>: dict tên → <code>(giá cũ, giá mới)</code>.</li>\n  <li>Tên có giá không đổi thì không xuất hiện. Giá 0 vẫn là một giá.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "compare({\"tea\": 15, \"ink\": 9, \"pen\": 5}, {\"tea\": 16, \"pen\": 5, \"cup\": 30})",
+          "output": "{'added': ['cup'], 'removed': ['ink'], 'changed': {'tea': (15, 16)}}"
+        },
+        {
+          "input": "compare({\"tea\": 15}, {\"tea\": 15})",
+          "output": "{'added': [], 'removed': [], 'changed': {}}"
+        },
+        {
+          "input": "compare({}, {\"b\": 1, \"a\": 2})",
+          "output": "{'added': ['a', 'b'], 'removed': [], 'changed': {}}"
+        }
+      ],
+      "hintsJson": [
+        "<code>new.keys() - old.keys()</code> gives the new names at once.|||<code>new.keys() - old.keys()</code> cho ngay các tên mới.",
+        "For <code>changed</code> walk through the names that both have.|||Với <code>changed</code> thì đi qua các tên cả hai bên đều có."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def compare(old, new):\n    return {\"added\": [], \"removed\": [], \"changed\": {}}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def compare(old, new):\n    changed = {}\n    for name in old:\n        if name in new and old[name] != new[name]:\n            changed[name] = (old[name], new[name])\n    return {\n        \"added\": sorted(new.keys() - old.keys()),\n        \"removed\": sorted(old.keys() - new.keys()),\n        \"changed\": changed,\n    }\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three questions, three operations. The same function compares two versions of a configuration, two stocks or two lists of members.</p>",
+      "solutionExplanationHtmlVi": "<p>Ba câu hỏi, ba phép toán. Vẫn hàm này dùng để so hai bản cấu hình, hai kho hàng hay hai danh sách thành viên.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "compare({\"tea\": 15, \"ink\": 9, \"pen\": 5}, {\"tea\": 16, \"pen\": 5, \"cup\": 30})",
+            "goi": "compare({\"tea\": 15, \"ink\": 9, \"pen\": 5}, {\"tea\": 16, \"pen\": 5, \"cup\": 30})",
+            "mongDoi": "{'added': ['cup'], 'removed': ['ink'], 'changed': {'tea': (15, 16)}}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing changed",
+              "vi": "không đổi gì"
+            },
+            "goi": "compare({\"tea\": 15}, {\"tea\": 15})",
+            "mongDoi": "{'added': [], 'removed': [], 'changed': {}}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "all new, sorted",
+              "vi": "toàn hàng mới, đã sắp"
+            },
+            "goi": "compare({}, {\"b\": 1, \"a\": 2})",
+            "mongDoi": "{'added': ['a', 'b'], 'removed': [], 'changed': {}}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a price of 0",
+              "vi": "giá bằng 0"
+            },
+            "goi": "compare({\"tea\": 15, \"ink\": 0}, {\"tea\": 0, \"ink\": 4})",
+            "an": true,
+            "mongDoi": "{'added': [], 'removed': [], 'changed': {'tea': (15, 0), 'ink': (0, 4)}}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "all gone",
+              "vi": "bỏ hết"
+            },
+            "goi": "compare({\"b\": 1, \"a\": 2, \"c\": 0}, {})",
+            "an": true,
+            "mongDoi": "{'added': [], 'removed': ['a', 'b', 'c'], 'changed': {}}"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>if new.get(name)</code>: a price of 0 then counts as missing.|||<code>if new.get(name)</code>: giá 0 bị coi là không có."
+        },
+        {
+          "loi": "Returning a set: the order of the report is then accidental.|||Trả về set: khi đó thứ tự trong báo cáo là ngẫu nhiên."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Turn an index round",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "defaultdict",
+        "set",
+        "normalise"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The shop stores which tags belong to each product. The search needs the opposite: which products carry a tag?</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>invert(products)</code> turns <code>{\"tea\": [\"hot\", \"new\"], \"ice\": [\"new\"]}</code> into <code>{\"hot\": [\"tea\"], \"new\": [\"ice\", \"tea\"]}</code>.</li>\n  <li>The product names of a tag are sorted and appear once, even if a tag was typed twice.</li>\n  <li>Tags are the same regardless of upper and lower case and of spaces at the ends; the result shows them in lower case. Empty tags are ignored.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cửa hàng lưu mỗi sản phẩm có những nhãn nào. Ô tìm kiếm cần chiều ngược lại: nhãn này có những sản phẩm nào?</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>invert(products)</code> biến <code>{\"tea\": [\"hot\", \"new\"], \"ice\": [\"new\"]}</code> thành <code>{\"hot\": [\"tea\"], \"new\": [\"ice\", \"tea\"]}</code>.</li>\n  <li>Tên sản phẩm trong một nhãn được sắp và chỉ xuất hiện một lần, kể cả khi nhãn bị gõ hai lần.</li>\n  <li>Nhãn không phân biệt hoa thường và dấu cách ở hai đầu; kết quả hiện chữ thường. Nhãn rỗng thì bỏ qua.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "invert({\"tea\": [\"hot\", \"new\"], \"ice\": [\"new\"]})",
+          "output": "{'hot': ['tea'], 'new': ['ice', 'tea']}"
+        },
+        {
+          "input": "invert({\"tea\": [\"New \"], \"ice\": [\"new\", \" NEW\"]})",
+          "output": "{'new': ['ice', 'tea']}"
+        }
+      ],
+      "hintsJson": [
+        "One tag has many names: the value must be a container.|||Một nhãn có nhiều tên: giá trị phải là một vật chứa.",
+        "Collect in a set, sort at the end.|||Gom vào set, cuối cùng mới sắp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def invert(products):\n    index = {}\n    for name, tags in products.items():\n        for tag in tags:\n            index[tag] = name\n    return index\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from collections import defaultdict\n\n\ndef invert(products):\n    index = defaultdict(set)                  # a set forgets repetitions by itself\n    for name, tags in products.items():\n        for tag in tags:\n            tag = tag.strip().lower()\n            if tag:\n                index[tag].add(name)\n    result = {}\n    for tag, names in index.items():\n        result[tag] = sorted(names)\n    return result\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>This is the inverted index, the heart of every search engine. The normal dict at the end behaves as other people expect: a missing key is an error.</p>",
+      "solutionExplanationHtmlVi": "<p>Đây chính là chỉ mục ngược, trái tim của mọi máy tìm kiếm. Dict thường ở cuối cư xử đúng như người khác mong đợi: thiếu khoá là lỗi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "invert({\"tea\": [\"hot\", \"new\"], \"ice\": [\"new\"]})",
+            "goi": "invert({\"tea\": [\"hot\", \"new\"], \"ice\": [\"new\"]})",
+            "mongDoi": "{'hot': ['tea'], 'new': ['ice', 'tea']}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "different spelling",
+              "vi": "viết khác nhau"
+            },
+            "goi": "invert({\"tea\": [\"New \"], \"ice\": [\"new\", \" NEW\"]})",
+            "mongDoi": "{'new': ['ice', 'tea']}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sorted, and a product without tags",
+              "vi": "đã sắp, và sản phẩm không có nhãn"
+            },
+            "goi": "invert({\"b\": [\"x\"], \"a\": [\"x\"], \"c\": []})",
+            "an": true,
+            "mongDoi": "{'x': ['a', 'b']}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "empty and repeated tags",
+              "vi": "nhãn rỗng và nhãn lặp"
+            },
+            "goi": "invert({\"tea\": [\"\", \"  \", \"hot\", \"hot\"]})",
+            "an": true,
+            "mongDoi": "{'hot': ['tea']}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no products; a normal dict comes back",
+              "vi": "không có sản phẩm; trả về dict thường"
+            },
+            "goi": "[invert({}), type(invert({\"a\": [\"x\"]})).__name__]",
+            "an": true,
+            "mongDoi": "[{}, 'dict']"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>index[tag] = name</code> keeps only the last product.|||<code>index[tag] = name</code> chỉ giữ sản phẩm cuối cùng."
+        },
+        {
+          "loi": "Returning the <code>defaultdict</code> itself: whoever reads a missing tag then creates it.|||Trả thẳng <code>defaultdict</code> ra ngoài: ai đọc một nhãn không có là vô tình tạo ra nó."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

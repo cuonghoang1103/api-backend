@@ -58,7 +58,7 @@ export interface DiemNhom { ma: string; ten: string; diem: number; dat: number; 
 export interface Diem { score: number; maxScore: number; nhom: DiemNhom[] }
 
 /** Loại chấm chạy được trong trình duyệt hôm nay. */
-export const LOAI_TRINH_DUYET = new Set(['dom', 'js', 'console', 'module', 'react', 'choice', 'order', 'table', 'sql', 'sql-pg', 'mutation', 'ts']);
+export const LOAI_TRINH_DUYET = new Set(['dom', 'js', 'console', 'module', 'react', 'choice', 'order', 'table', 'sql', 'sql-pg', 'mutation', 'ts', 'py']);
 export const LOAI_TINH = new Set(['choice', 'order', 'table']);
 /**
  * Loại ĐỀ chờ máy chấm máy chủ (máy Linux nhà) — giao diện ghi "sắp có". Khác với đề `js` ĐA NGÔN NGỮ (07/12/2026,
@@ -77,6 +77,7 @@ export const TEN_LOAI: Record<string, string> = {
   table: 'Điền bảng',
   sql: 'SQL · PostgreSQL WASM (chế độ SQL Server)',
   python: 'Python',
+  py: 'Python · chạy trong trình duyệt',
   java: 'Java',
   tsql: 'T-SQL',
   'sql-pg': 'SQL · PostgreSQL 18 (WASM)',

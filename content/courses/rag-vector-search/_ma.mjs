@@ -2356,6 +2356,12 @@ def main(path: str, memory: Path) -> int:
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1], Path(sys.argv[2])))
 `;
+const AI_MARKS_PY = `
+"""⟦Two markings of 52 answers, both by AI models. Not listed: right.|||Hai lượt chấm 52 câu trả lời, đều do AI làm. Không ghi: đúng.⟧"""
+
+FIRST = {"Q005": "partly", "Q026": "wrong", "Q045": "wrong", "Q048": "wrong"}
+SECOND = FIRST | {"Q030": "partly", "Q042": "partly"}
+`;
 export default {
   'data.py': { bai: '0.3', ma: DATA },
   'get_model.py': { bai: '0.3', ma: GET_MODEL },
@@ -2404,6 +2410,7 @@ export default {
   'assistant.py': { bai: '7.5', ma: ASSISTANT },
   'mark.py': { bai: '8.1', ma: MARK_PY },
   'referee.py': { bai: '8.3', ma: REFEREE_PY },
+  'ai_marks.py': { bai: '8.3', ma: AI_MARKS_PY },
   'spoiled.py': { bai: '8.3', ma: SPOILED_PY },
   'evaluate.py': { bai: '8.5', ma: EVALUATE_PY },
 };

@@ -867,18 +867,32 @@
    "$ python3 alarms.py\n 40% bad:  462 alarms in 1,000 sentences,  82% of them real\n 10% bad:  218 alarms in 1,000 sentences,  44% of them real\n  3% bad:  161 alarms in 1,000 sentences,  18% of them real\n  1% bad:  145 alarms in 1,000 sentences,   7% of them real"
   ]
  },
- "8-3-cham": {
-  "bam": "7c13017181334c",
+ "8-3-bai": {
+  "bam": "6f6a33e2c70e87",
   "ra": [
-   "$ uv run three_markers.py 2>/dev/null\nme vo mat dc nghi may hom                     hand partly  words right  model right\nhet han hop dong ma van di lam thi sao        hand right   words right  model partly\nNhận người vào tập nghề thì công ty có phải   hand right   words wrong  model right\n{'words = hand': '50 of 52', 'model = hand': '50 of 52'}",
-   "$ uv run three_markers.py 2>/dev/null\nme vo mat dc nghi may hom                     hand partly  words right  model right\nhet han hop dong ma van di lam thi sao        hand right   words right  model partly\nNhận người vào tập nghề thì công ty có phải   hand right   words wrong  model right\n{'words = hand': '50 of 52', 'model = hand': '50 of 52'}"
+   "$ uv run mark_yourself.py 2>/dev/null\n20 answers are waiting in my_marks.txt",
+   "$ uv run mark_yourself.py 2>/dev/null\n20 answers are waiting in my_marks.txt"
+  ]
+ },
+ "8-3-cham": {
+  "bam": "a00c7097496628",
+  "ra": [
+   "$ uv run three_markers.py 2>/dev/null\nme vo mat dc nghi may hom                     first partly  words right  model right\nhet han hop dong ma van di lam thi sao        first right   words right  model partly\nNhận người vào tập nghề thì công ty có phải   first right   words wrong  model right\n{'words = first': '50 of 52', 'model = first': '50 of 52'}",
+   "$ uv run three_markers.py 2>/dev/null\nme vo mat dc nghi may hom                     first partly  words right  model right\nhet han hop dong ma van di lam thi sao        first right   words right  model partly\nNhận người vào tập nghề thì công ty có phải   first right   words wrong  model right\n{'words = first': '50 of 52', 'model = first': '50 of 52'}"
   ]
  },
  "8-3-lab": {
-  "bam": "7998800f77e8a6",
+  "bam": "5b2f0569a8e2f8",
   "ra": [
    "$ python3 kappa.py\n1.0 0.5 1.0\n0.6 0.5 0.2\n1.0 1.0 1.0\n0.96 0.86 0.73\n0.96 0.82 0.79\n0.92 0.92 0.0",
    "$ python3 kappa.py\n1.0 0.5 1.0\n0.6 0.5 0.2\n1.0 1.0 1.0\n0.96 0.86 0.73\n0.96 0.82 0.79\n0.92 0.92 0.0"
+  ]
+ },
+ "8-3-so": {
+  "bam": "5626c210e552d3",
+  "ra": [
+   "$ uv run lazy.py\n$ uv run compare.py\nyou and first AI:        80%, kappa 0.00\nyou and second AI:       70%, kappa 0.00\nfirst AI and second AI:  90%, kappa 0.76\nyou against both:\n   Q045 you right | first wrong | second wrong\n   Q005 you right | first partly | second partly\n   Q048 you right | first wrong | second wrong\n   Q026 you right | first wrong | second wrong",
+   "$ uv run lazy.py\n$ uv run compare.py\nyou and first AI:        80%, kappa 0.00\nyou and second AI:       70%, kappa 0.00\nfirst AI and second AI:  90%, kappa 0.76\nyou against both:\n   Q045 you right | first wrong | second wrong\n   Q005 you right | first partly | second partly\n   Q048 you right | first wrong | second wrong\n   Q026 you right | first wrong | second wrong"
   ]
  },
  "8-4-dau": {
@@ -917,10 +931,10 @@
   ]
  },
  "8-5-test": {
-  "bam": "23c0e865b9697b",
+  "bam": "bbe8335821f4b2",
   "ra": [
-   "$ uv run pytest -q test_evaluate.py\n..................                                                       [100%]\n18 passed in …s",
-   "$ uv run pytest -q test_evaluate.py\n..................                                                       [100%]\n18 passed in …s"
+   "$ uv run pytest -q test_evaluate.py\n...................                                                      [100%]\n19 passed in …s",
+   "$ uv run pytest -q test_evaluate.py\n...................                                                      [100%]\n19 passed in …s"
   ]
  }
 }

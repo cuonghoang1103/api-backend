@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Khoá RAG — bài viết để người đọc hiểu là có người thật kiểm, trong khi đều do AI làm (RAGAICHAM2412)
+- **Triệu chứng:** Bài 8.3 ghi "điểm do chúng tôi tự chấm", "vì đã tự đọc"; các bài 0.4, 2.5, 3.6, 4.3, 5.5, 6.5, 7.5, 8.1 kể "người thứ hai", "người soát"; bản đọc trước trong gói tải về ghi "so bằng mắt". Cả hai lượt chấm và mọi lượt soát đều do mô hình AI làm, chưa có người nào đọc 52 câu trả lời.
+- **Nguyên nhân:** `content/courses/rag-vector-search/s00…s08`, `_du-lieu/DOC-TRUOC.md`: mô hình soạn bài viết ngôi "chúng tôi" như một nhóm người.
+- **Cách sửa:** Bài 0.4 có khung nói rõ ai soạn, ai soát, và chưa có người kiểm từng câu; mọi chỗ "người soát" ghi rõ là mô hình AI thứ hai; 8.3 nói cả hai lượt chấm do AI, kappa 0,79 chỉ là nhất quán, và thêm bài tập tự chấm 20 câu rồi so (`mark_yourself.py`, `compare.py`); gói tải về dựng lại.
+- **Ảnh hưởng:** Mục 0 tới Chương 7 có thể đã lên theo các lượt gộp trước với cách viết cũ.
+- **Bài học:** con số "hai bên khớp nhau" phải kèm hai bên là ai; hai mô hình cùng họ khớp nhau không thay được một người đọc.
+
 ### 24/12/2026 — Khoá RAG Chương 8 — lệnh đánh giá nhận bất cứ thứ gì ở lần chạy đầu, và đề thi của trọng tài có một câu ra sai (RAGCH82412)
 - **Triệu chứng:** Lab 8.5: chưa có tệp mốc thì trợ lý chết hẳn hoặc lộ bảng lương vẫn ra mã thoát 0 và thành mốc, từ đó không bao giờ bị báo; "từ im lặng sang nói sai" không bị coi là kém đi. Bài 8.4 viết "không lỗi nào do mô hình" trong khi câu mẹ vợ là mô hình đọc sai. Bài 8.3: một trong 60 câu "đã phá" vẫn đúng, trọng tài bị tính oan một lần sót.
 - **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (EVALUATE): `reasons` chỉ được gọi khi có mốc, `changes` chỉ chia tốt hoặc không tốt; bảng chẩn đoán dùng đúng cái thước đã bỏ sót câu mẹ vợ; `spoiled.py` bốc câu khác mà không so câu đó có vốn thuộc đoạn trích không.

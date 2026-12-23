@@ -14,8 +14,9 @@ export default function AgentSim({ lang = 'en', preset = 'answer' }: { lang?: La
   const doi = (m: string) => { setMa(m); setQuyet(null); setDoan(null); p.reset(); };
   const thu = (n: number) => { setDoan(n); setQuyet(null); p.reset(); p.setPlaying(true); };
   const chonQuyet = (q: 'yes' | 'no') => setQuyet(q);
-  // Quyết xong thì dãy bước mới dài ra ⇒ sang bước kế rồi chạy tiếp.
-  const truoc = useRef<Quyet>(null); useEffect(() => { if (quyet && !truoc.current) { p.setI(p.i + 1); p.setPlaying(true); } truoc.current = quyet; }, [quyet]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Quyết xong thì dãy bước mới dài ra ⇒ sang bước kế rồi chạy tiếp. Hai nút vừa bấm biến mất: đưa tiêu điểm về ô duyệt để phím tắt còn dùng được.
+  const oDuyet = useRef<HTMLDivElement>(null);
+  const truoc = useRef<Quyet>(null); useEffect(() => { if (quyet && !truoc.current) { oDuyet.current?.focus({ preventScroll: true }); p.setI(p.i + 1); p.setPlaying(true); } truoc.current = quyet; }, [quyet]); // eslint-disable-line react-hooks/exhaustive-deps
   useLabBridge('agent', { ma, i: p.i, atEnd: xong, waiting: !!a.cho, calls: a.goi, messages: a.tin.length, decision: quyet ?? '', guess: doan ?? '' }, { preset: (v) => doi(String(v)), guess: (v) => thu(Number(v)), decide: (v) => chonQuyet(v === 'no' ? 'no' : 'yes') });
   const ds = useRef<HTMLOListElement>(null); useEffect(() => { if (ds.current) ds.current.scrollTop = ds.current.scrollHeight; }, [a.tin.length]);
   const nutQuyet = <><button type="button" className={d.the} onClick={() => chonQuyet('yes')}>{t('Approve', 'Cho phép')}</button><button type="button" className={d.the} onClick={() => chonQuyet('no')}>{t('Refuse', 'Từ chối')}</button></>;
@@ -43,7 +44,7 @@ export default function AgentSim({ lang = 'en', preset = 'answer' }: { lang?: La
               <div className={d.tieuDe}><span>messages</span><i>{t('sent again every turn', 'gửi lại ở mỗi lượt')}</i></div>
               <ol ref={ds}>{a.tin.map((x, i) => <li key={i} className={cx(d.moi, x.vai === 'tool' && d.agTool, x.vai === 'model' && d.agModel, x.xau && d.agXau)}><small>{VAI[x.vai]}{x.tool && ` · ${t('asks for a tool', 'xin công cụ')}`}</small><span className={x.vai === 'user' || (x.vai === 'model' && !x.tool) ? undefined : s.mono}>{chon(lang, x.chu)}</span></li>)}</ol>
             </div>
-            <div className={cx(d.khoi, d.agDuyet, a.cho && d.agCho)} data-tour="ag-approve" aria-live="polite">
+            <div ref={oDuyet} tabIndex={-1} className={cx(d.khoi, d.agDuyet, a.cho && d.agCho)} data-tour="ag-approve" aria-live="polite">
               <div className={d.tieuDe}><span>{t('Approval', 'Duyệt')}</span>{quyet && !a.cho && <i>{quyet === 'yes' ? t('you approved', 'bạn đã cho phép') : t('you refused', 'bạn đã từ chối')}</i>}</div>
               {a.cho ? <><p>{t('The customer asked:', 'Khách hỏi:')} “{chon(lang, bai.hoi)}”<br />{t('The model wants to run:', 'Model muốn chạy:')} <code>{a.cho.args}</code></p>
                 <div className={d.oDoan}>{nutQuyet}</div></>

@@ -18,11 +18,11 @@ export default bai({
 <h3>${t('A long order slip', 'Một tờ gọi món dài')}</h3>
 <p>${t('“Two noodle soups, no onion, then fry what is left with an egg, and put it in a box.” The waiter does not try to understand this in one breath. He first cuts it into dishes. For every dish he asks: who cooks it? How should it be? On which plate? Do the same.', '“Hai bát phở không hành, còn dư thì chiên với trứng, rồi cho vào hộp.” Người phục vụ không cố hiểu hết trong một hơi. Trước tiên anh ta cắt thành từng món. Với mỗi món, anh ta hỏi: ai nấu? Nấu thế nào? Để vào đâu? Bạn làm y như vậy.')}</p>
 ${dong(
-    [t('Cut into orders', 'Cắt thành từng món'), t('At <code>;</code> <code>&&</code> <code>||</code> <code>|</code> and at line ends. But never inside quotes.', 'Ở <code>;</code> <code>&&</code> <code>||</code> <code>|</code> và chỗ xuống dòng. Nhưng không cắt bên trong dấu nháy.')],
+    [t('Cut into orders', 'Cắt thành từng món'), t('At <code>;</code> <code>&&</code> <code>||</code> <code>|</code>, at a single <code>&</code> and at line ends. But never inside quotes.', 'Ở <code>;</code> <code>&&</code> <code>||</code> <code>|</code>, ở dấu <code>&</code> đứng một mình và chỗ xuống dòng. Nhưng không cắt bên trong dấu nháy.')],
     [t('Find the cook', 'Tìm đầu bếp'), t('The first word of every piece is the program. Skip <code>sudo</code>, <code>time</code> and <code>NAME=value</code> in front of it, but remember that they were there.', 'Chữ đầu của mỗi mảnh là chương trình. Bỏ qua <code>sudo</code>, <code>time</code> và <code>TEN=giatri</code> đứng trước nó, nhưng nhớ là có chúng.')],
     [t('Flags and arguments', 'Cờ và đối số'), t('Words with <code>-</code> say how. The others say on what.', 'Chữ có dấu <code>-</code> nói làm thế nào. Chữ còn lại nói làm trên cái gì.')],
     [t('Where does it go?', 'Đổ đi đâu?'), t('Every <code>&gt;</code> writes a file. Look at the name behind it.', 'Dấu <code>&gt;</code> nào cũng ghi ra một file. Nhìn cái tên đứng sau nó.')],
-    [t('Open the quotes', 'Mở dấu nháy'), t('Text in quotes can be a small program of its own, for awk, Python or another computer. Then start again with cut 1.', 'Chữ trong nháy có thể là cả một chương trình nhỏ, cho awk, Python hay cho máy khác. Gặp vậy thì quay lại nhát cắt 1.')])}
+    [t('Open the quotes', 'Mở dấu nháy'), t('Single quotes: the shell leaves everything alone. The text can still be a small program for awk, Python or another computer. Double quotes: the shell <strong>still runs</strong> <code>$( )</code> and backticks inside. Found a command? Start again with cut 1.', 'Nháy đơn thì shell không đụng vào. Nhưng chữ trong đó có thể là cả một chương trình nhỏ, cho awk, Python hay cho máy khác. Nháy kép thì shell <strong>vẫn chạy</strong> <code>$( )</code> và dấu huyền ở bên trong. Gặp lệnh thì quay lại nhát cắt 1.')])}
 
 <h3>${t('Watch it once, slowly', 'Xem một lần, thật chậm')}</h3>
 ${ma(MAU)}
@@ -44,15 +44,21 @@ ${bang([t('Sign', 'Ký hiệu'), t('Read it as', 'Đọc là'), t('Watch out', '
     ['<code>a | b</code>', t('what a prints goes into b', 'chữ a in ra chảy vào b'), t(`the exit code comes from b: ${b('lnx-3-2-ong-dan', 'lesson 3.2')}`, `mã thoát lấy của b: ${b('lnx-3-2-ong-dan', 'bài 3.2')}`)],
     ['<code>a &</code>', t('a works in the background', 'a chạy ngầm'), t('the next line does not wait', 'dòng sau không chờ nó')],
     ['<code>$( a )</code>', t('run a first, put its text here', 'chạy a trước, lấy chữ nó in ra đặt vào đây'), t('a whole command hides inside another', 'cả một lệnh nằm trong lệnh khác')],
+    ['<code>`a`</code>', t('the same as <code>$( a )</code>, old spelling', 'giống <code>$( a )</code>, kiểu viết cũ'), t('two backticks, easy to mistake for quotes', 'hai dấu huyền, dễ nhìn nhầm thành dấu nháy')],
     ['<code>&gt; f</code>', t('write to f, from the beginning', 'ghi vào f, ghi lại từ đầu'), t('<strong>the old content is gone</strong>', '<strong>nội dung cũ mất</strong>')],
     ['<code>&gt;&gt; f</code>', t('add at the end of f', 'thêm vào cuối f'), t('twice run = twice added', 'chạy hai lần là thêm hai lần')],
     ['<code>&lt; f</code>', t('read from f instead of the keyboard', 'đọc từ f thay vì bàn phím'), ''],
     ['<code>2&gt;&1</code> · <code>2&gt;/dev/null</code>', t('errors go the same way · errors go into the bin', 'lỗi đi cùng đường · lỗi đổ vào thùng rác'), t(`${b('lnx-3-1-dong-chuan-chuyen-huong', 'lesson 3.1')}`, `${b('lnx-3-1-dong-chuan-chuyen-huong', 'bài 3.1')}`)],
     [t('<code>\\</code> at the end of a line', '<code>\\</code> ở cuối dòng'), t('the command goes on in the next line', 'lệnh còn tiếp ở dòng dưới'), t('read both lines as one', 'đọc cả hai dòng như một')],
+    ['<code># …</code>', t('a note for people, not a command', 'ghi chú cho người đọc, không phải lệnh'), t('<strong>only in scripts and in bash.</strong> Typed or pasted into zsh, the shell of the Mac, the words after <code>#</code> become arguments. Behind <code>rm</code> they become targets. Leave the note out', '<strong>chỉ trong script và trong bash.</strong> Gõ hay dán vào zsh, shell của máy Mac, thì các chữ sau <code>#</code> thành đối số. Đứng sau <code>rm</code> thì thành mục tiêu bị xoá. Bỏ phần ghi chú đi rồi hãy dán')],
   ])}
 <p>${t('And a space separates words. This is the smallest sign and the most dangerous one. The same line, once with quotes and once without:', 'Còn dấu cách thì ngăn các từ. Đó là ký hiệu nhỏ nhất mà nguy hiểm nhất. Cùng một dòng, một lần có nháy, một lần không:')}</p>
 ${chay('3-ngoac')}
 <p>${t(`Every bracket is one argument, as the program receives it. Without quotes <code>rm</code> would look for two files. Put <code>printf '[%s]\\n'</code> in front of any command when you are not sure where the words end. More in ${b('lnx-6-2-dau-nhay', 'lesson 6.2')}.`, `Mỗi ngoặc vuông là một đối số, đúng như chương trình nhận được. Không có nháy thì <code>rm</code> đi tìm hai file. Không chắc chữ nào dính với chữ nào thì đặt <code>printf '[%s]\\n'</code> trước lệnh mà xem. Thêm ở ${b('lnx-6-2-dau-nhay', 'bài 6.2')}.`)}</p>
+
+<p>${t('Quotes hide one more thing. Look at the two lines below, only the quotes are different:', 'Dấu nháy còn giấu một chuyện nữa. Nhìn hai dòng dưới đây, chỉ khác dấu nháy:')}</p>
+${chay('3-nhay-kep')}
+<p>${t('In double quotes your shell ran <code>date</code> first and put its answer into the text. Here it was harmless. In a commit message such as <code>git commit -m "fix $(…)"</code> any command can stand there, and it runs on your computer before Git even starts. So in every pair of double quotes, look for <code>$(</code> and for backticks.', 'Trong nháy kép, shell của bạn chạy <code>date</code> trước rồi đặt kết quả vào câu chữ. Ở đây thì vô hại. Nhưng trong lời ghi commit kiểu <code>git commit -m "sua $(…)"</code>, chỗ đó có thể là bất cứ lệnh nào, và nó chạy trên máy bạn trước cả khi Git khởi động. Vì vậy gặp nháy kép là tìm <code>$(</code> và dấu huyền.')}</p>
 
 <h3>${t('Twelve commands an AI likes to write', 'Mười hai lệnh AI hay viết')}</h3>
 <p>${t('Cover the table under each command with your hand and try the five cuts first. Ten of them were really run for this lesson. The two for a server and for Docker were not; they are explained from the documentation.', 'Lấy tay che bảng bên dưới mỗi lệnh và thử năm nhát cắt trước. Mười lệnh đã chạy thật cho bài này. Hai lệnh cho máy chủ và Docker thì không chạy, chỉ giải thích theo tài liệu.')}</p>
@@ -64,11 +70,13 @@ ${lenh('1. find … -exec', '3-find', t('Find files, then run a command for each
     ['<code>-exec du -h {} \\;</code>', t('run <code>du -h</code>; <code>{}</code> is the file that was found, <code>\\;</code> ends the inner command', 'chạy <code>du -h</code>; <code>{}</code> là file vừa tìm thấy, <code>\\;</code> là hết lệnh bên trong')],
   ])}
 ${cl('warn', t('Look at the word after <code>-exec</code>. With <code>du</code> the line only reads. With <code>rm</code> in the same place it deletes. <code>-delete</code> does so without any further word.', 'Hãy nhìn chữ đứng sau <code>-exec</code>. Là <code>du</code> thì cả dòng chỉ đọc. Là <code>rm</code> ở đúng chỗ đó thì nó xoá. Còn <code>-delete</code> thì xoá luôn, không cần thêm chữ nào.'))}
+${bay(t('Trap: <code>find</code> works from left to right.', 'Bẫy: <code>find</code> làm từ trái sang phải.'), t('<code>find . -name \'*.log\' -delete</code> deletes the logs. <code>find . -delete -name \'*.log\'</code> deletes <strong>everything</strong>: the name is tested after the file is gone. Conditions first, action last.', '<code>find . -name \'*.log\' -delete</code> xoá các file log. <code>find . -delete -name \'*.log\'</code> thì xoá <strong>tất cả</strong>: tên chỉ được xét sau khi file đã mất. Điều kiện đứng trước, hành động đứng cuối.'))}
 
 ${lenh('2. find … | xargs', '3-xargs', t('The names go through the pipe and become arguments of <code>rm</code>.', 'Tên file chảy qua ống rồi thành đối số của <code>rm</code>.'), [
     ['<code>-print0</code>, <code>-0</code>', t('the names are separated by a zero byte, so a name with a space stays whole. Both must be there', 'các tên được ngăn bằng byte 0, nên tên có dấu cách vẫn nguyên vẹn. Phải có đủ cả hai')],
     ['<code>rm -v</code>', t('delete, and say what', 'xoá, và nói đã xoá gì')],
   ], true)}
+<p>${t(`And if <code>find</code> finds nothing? Mac and Linux behave differently then: ${b('lnx-15-1-macos-zsh-bsd', 'lesson 15.1')}.`, `Nếu <code>find</code> không tìm thấy gì thì sao? Lúc đó Mac và Linux làm khác nhau: ${b('lnx-15-1-macos-zsh-bsd', 'bài 15.1')}.`)}</p>
 
 ${lenh('3. sed -i.bak', '3-sed', t('Replace text inside a file.', 'Thay chữ ngay trong file.'), [
     ['<code>-i.bak</code>', t('change the file itself, keep the old one as <code>config.js.bak</code>', 'sửa thẳng vào file, giữ bản cũ ở <code>config.js.bak</code>')],
@@ -107,7 +115,7 @@ ${lenh('8. python3 -c', '3-python', t('A small Python program in one line. It co
     ['<code>-c \'…\'</code>', t('the program is in the quotes. The <code>;</code> in there belongs to Python', 'chương trình nằm trong nháy. Dấu <code>;</code> ở trong là của Python')],
     ['<code>&lt; users.json</code>', t('the file comes in through the keyboard channel (stdin)', 'file đi vào bằng đường của bàn phím (stdin)')],
   ])}
-<p>${t('Long code in quotes is hard to check. Look for these words: <code>open(…, "w")</code>, <code>remove</code>, <code>rmtree</code>, <code>subprocess</code>, <code>requests</code>. If you find one, ask the AI to put the code into a file so that you can read it properly.', 'Mã dài nằm trong nháy thì khó kiểm. Tìm mấy chữ này: <code>open(…, "w")</code>, <code>remove</code>, <code>rmtree</code>, <code>subprocess</code>, <code>requests</code>. Gặp chữ nào trong đó thì bảo AI để mã ra một file riêng cho bạn đọc tử tế.')}</p>
+<p>${t('Long code in quotes is hard to check. Look for these words: <code>open(…, "w")</code>, <code>remove</code>, <code>unlink</code>, <code>rmtree</code>, <code>write_text</code>, <code>os.system</code>, <code>subprocess</code>, <code>urllib</code>, <code>requests</code>. None of them there? That is still no proof. If you find one, or the line is long, ask the AI to put the code into a file so that you can read it properly.', 'Mã dài nằm trong nháy thì khó kiểm. Tìm mấy chữ này: <code>open(…, "w")</code>, <code>remove</code>, <code>unlink</code>, <code>rmtree</code>, <code>write_text</code>, <code>os.system</code>, <code>subprocess</code>, <code>urllib</code>, <code>requests</code>. Không thấy chữ nào cũng chưa chắc là an toàn. Gặp một chữ trong đó, hoặc dòng quá dài, thì bảo AI để mã ra một file riêng cho bạn đọc tử tế.')}</p>
 
 ${lenh('9. git add -A && git commit', '3-git', t('Put everything into the next save point, and save.', 'Đưa mọi thứ vào điểm lưu kế tiếp, rồi lưu.'), [
     ['<code>git add -A</code>', t('all changes, also new files', 'mọi thay đổi, kể cả file mới')],
@@ -172,7 +180,7 @@ ${thuatNgu(t, [
 
 ${tomTat(t, [
     t('Five cuts, always in this order: orders, cook, flags, where to, quotes.', 'Năm nhát cắt, luôn theo thứ tự: món, đầu bếp, cờ, đổ đi đâu, dấu nháy.'),
-    t('Never cut inside quotes. The text in there belongs to somebody else.', 'Không cắt bên trong nháy. Chữ trong đó là của người khác.'),
+    t('Do not cut inside quotes, but look inside: in double quotes <code>$( )</code> and backticks run in your own shell.', 'Không cắt bên trong nháy, nhưng phải nhìn vào: trong nháy kép, <code>$( )</code> và dấu huyền chạy ngay ở shell của bạn.'),
     t('Look first at every <code>&gt;</code> and at the word after <code>-exec</code> and <code>xargs</code>.', 'Nhìn trước hết mọi dấu <code>&gt;</code>, và chữ đứng sau <code>-exec</code> và <code>xargs</code>.'),
     t('You have understood a command when you can say it in one sentence.', 'Nói lại được bằng một câu là bạn đã hiểu lệnh.'),
     t('Too long? Ask the AI for smaller steps. That is a normal wish.', 'Dài quá? Bảo AI chia thành từng bước nhỏ. Đòi vậy là bình thường.'),

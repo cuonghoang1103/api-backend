@@ -48,6 +48,13 @@ export const DEV_LABS: Record<string, LabDef> = {
     presets: ['answer', 'approve', 'inject', 'limit'],
     load: () => import('./AgentSim'),
   },
+  rag: {
+    en: 'Search first, then answer (RAG)', vi: 'Tìm trước, trả lời sau (RAG)', chapterEn: 'AI', chapterVi: 'AI',
+    descEn: 'Documents are cut into pieces, scored, and only the best two reach the model. Change the cut, leave the old document in, and watch the answer change.',
+    descVi: 'Tài liệu được cắt thành mảnh, chấm điểm, và chỉ hai mảnh tốt nhất tới được model. Đổi cách cắt, để lẫn tài liệu cũ, và xem câu trả lời đổi theo.',
+    presets: ['hit', 'cut', 'none', 'old'],
+    load: () => import('./RagSim'),
+  },
   enter: {
     en: 'You press Enter: what happens?', vi: 'Bấm Enter thì chuyện gì xảy ra?', chapterEn: 'Terminal', chapterVi: 'Terminal',
     descEn: 'Follow one command from the terminal to the shell, the kernel, the program and back. Try a star, a typo, a file you may not read, two kinds of quotes and a pipe.',

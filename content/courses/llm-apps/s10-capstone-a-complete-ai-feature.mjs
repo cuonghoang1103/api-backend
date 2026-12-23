@@ -3,6 +3,8 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-llm-apps/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-07T03:02. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import { labEmbed } from '../../_labs.mjs';
+
 export default {
   title: "Chapter 10 — Capstone: a complete AI feature|||Chương 10 — Dự án cuối khoá: một tính năng AI hoàn chỉnh",
   description: "Ráp streaming, tool calling, structured output và trần chi phí vào một tính năng thật.",
@@ -3606,6 +3608,9 @@ SUMMARY | audited=3 | ship_ready=1 | blocked=2</div>
 
 <p>Now imagine the lab department hands you <strong>200 PDF and Markdown documents</strong>: equipment manuals for every oscilloscope, chemical safety SOPs updated every month, room rules for Alpha and Beta Halls, and restricted admin-only maintenance sheets. If you stuff all 200 documents onto the desk on every single student message, the desk overflows, latency spikes, and your monthly token bill explodes. Instead, you hire a <strong>librarian</strong> who runs into the archive, checks the student's ID badge (access control), pulls out only the <strong>top 2–3 relevant paragraphs with exact document IDs</strong>, and lays just those sheets on the desk for the LLM to read and cite. That librarian-plus-LLM architecture is <strong>RAG (Retrieval-Augmented Generation)</strong> — the entire subject of the next course, <a href="/courses/rag-vector-search">RAG, Embeddings &amp; Vector Search</a> (currently in progress; you will go deep into embeddings, chunking, <code>pgvector</code>, hybrid search, and reranking there).</p>
 
+<p>Follow the librarian once, on a tiny shop with three documents. Then change one thing at a time: cut by sentence, leave the old document in, ask for something that is not there. Each change breaks the answer in its own way.</p>
+${labEmbed('dev-lab', 'rag', 'hit', 'en', 'cut, score, keep two, answer with the source')}
+
 <p>Before adding a vector database to any project, walk your requirement through this 5-step decision flow:</p>
 
 <div class="lz-flow">
@@ -4032,6 +4037,9 @@ SUMMARY | audited=3 | ship_ready=1 | blocked=2</div>
 <p>Hãy nhớ lại hình ảnh <strong>mặt bàn làm việc</strong> — đó là <strong>context window (cửa sổ ngữ cảnh)</strong> có diện tích hữu hạn của model. Nếu LabFlow chỉ có một tờ nội quy phòng lab dài 1 trang ít khi đổi, đặt nguyên tờ giấy đó lên mặt bàn mỗi lần hỏi (<strong>context stuffing — nhồi ngữ cảnh trực tiếp vào prompt</strong>) là cách đơn giản và hiệu quả nhất. Nếu sinh viên hỏi "Phòng B204 chiều nay 14:00–16:00 có trống không?", câu trả lời nằm sẵn trong bảng quan hệ — một <strong>SQL tool</strong> (<a href="/courses/llm-apps/learn?lessonSlug=llm-5-4-vi-du-tool">Bài 5.4</a>) truy vấn thẳng PostgreSQL chính xác 100% và không tốn một token tài liệu nào.</p>
 
 <p>Nhưng giả sử khoa trao cho bạn <strong>200 tệp PDF và Markdown</strong>: sách hướng dẫn từng loại máy hiện sóng, quy trình an toàn hoá chất (SOP) cập nhật hằng tháng, nội quy riêng từng toà Alpha/Beta, kèm vài biên bản bảo trì chỉ dành cho quản trị viên. Nếu mỗi lần sinh viên hỏi bạn lại bê cả 200 tập hồ sơ đặt lên mặt bàn, bàn sẽ tràn (vượt giới hạn ngữ cảnh), độ trễ tăng vọt và hoá đơn token hằng tháng phình gấp hàng chục lần. Thay vào đó, bạn cần một <strong>người thủ thư</strong> chạy vào kho lưu trữ, kiểm tra thẻ sinh viên (lọc quyền truy cập), rút ra đúng <strong>2–3 đoạn văn liên quan nhất kèm mã tài liệu trích dẫn</strong> rồi đặt đúng mấy mảnh giấy đó lên bàn cho LLM đọc và trả lời. Kiến trúc "thủ thư + LLM" ấy chính là <strong>RAG (Retrieval-Augmented Generation — sinh văn bản có tăng cường truy xuất)</strong> — trọng tâm của khoá học tiếp theo <a href="/courses/rag-vector-search">RAG, Embeddings &amp; Vector Search</a> (khoá tiếp theo, bạn sẽ học kỹ về embedding, chia đoạn chunk, <code>pgvector</code>, tìm kiếm lai và xếp hạng lại rerank ở đó).</p>
+
+<p>Hãy đi theo người thủ thư một lần, ở một cửa hàng nhỏ có ba tài liệu. Rồi mỗi lần đổi một thứ: cắt theo câu, để lẫn tài liệu cũ, hỏi thứ không có trong kho. Mỗi thay đổi làm câu trả lời hỏng theo một kiểu riêng.</p>
+${labEmbed('dev-lab', 'rag', 'hit', 'vi', 'cắt, chấm điểm, giữ hai mảnh, trả lời kèm nguồn')}
 
 <p>Trước khi dựng thêm một cơ sở dữ liệu vector vào bất kỳ dự án nào, hãy đi bài toán của bạn qua cây quyết định 5 bước sau:</p>
 

@@ -93,6 +93,7 @@ export const DEV_SIMS = {
   redux: ['loop', 'selector', 'thunk'],
   pyref: ['alias', 'rebind', 'function', 'copy'],
   agent: ['answer', 'approve', 'inject', 'limit'],
+  rag: ['hit', 'cut', 'none', 'old'],
   enter: ['glob', 'typo', 'denied', 'quotes', 'pipe'],
   join: ['inner', 'left', 'fanout', 'group'],
   scan: ['seq', 'limit', 'index', 'wide'],

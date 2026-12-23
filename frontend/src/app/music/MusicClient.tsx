@@ -98,7 +98,7 @@ function KhungXuong() {
 export default function CyberMusicPage() {
   const setTracks = useMusicStore((s) => s.setTracks);
   const storeTracks = useMusicStore((s) => s.tracks);
-  const recentlyPlayed = useMusicStore((s) => s.recentlyPlayed);
+  const recentlyPlayed = useMusicStore((s) => s.recentlyPlayed).filter((t) => t.category !== 'KHONG_GIAN');
   const laAdmin = useLaAdminNhac();
 
   const [isMounted, setIsMounted] = useState(false);

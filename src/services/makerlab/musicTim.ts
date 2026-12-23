@@ -145,7 +145,8 @@ export function dungHangDoi(kho: BaiTrongKho[], yc: YeuCauNhac, rnd: () => numbe
   hang: BaiTrongKho[];
   theo: 'bat-ky' | 'ten' | 'ca-si';
 } {
-  const dungMuc = (b: BaiTrongKho) => (yc.remix ? b.category === 'REMIX' : b.category !== 'REMIX');
+  // Nhạc nền của Không gian chỉ ra khi gọi đúng tên, không lẫn vào lượt bật ngẫu nhiên.
+  const dungMuc = (b: BaiTrongKho) => (yc.remix ? b.category === 'REMIX' : b.category !== 'REMIX' && b.category !== 'KHONG_GIAN');
   const dungTieng = (b: BaiTrongKho) => !yc.ngonNgu || b.language === yc.ngonNgu;
 
   if (yc.kieu === 'bat-ky') {

@@ -261,7 +261,7 @@ function gap(s: string): string {
  */
 export async function goiYChoNguoiDung(userId: number): Promise<{ ngheSiGu: string[]; ds: Array<{ loai: 'top' | 'yt'; id: string; ten: string; ngheSi: string; anh: string; videoId: string | null; lyDo: string }> }> {
   const [lichSu, thich, bang] = await Promise.all([
-    prisma.musicHistory.findMany({ where: { userId }, orderBy: { playedAt: 'desc' }, take: 60, select: { track: { select: { artist: true } } } }),
+    prisma.musicHistory.findMany({ where: { userId, track: { maNguon: null } }, orderBy: { playedAt: 'desc' }, take: 60, select: { track: { select: { artist: true } } } }),
     prisma.musicLike.findMany({ where: { userId }, take: 100, select: { track: { select: { artist: true } } } }),
     layBangXepHang(),
   ]);

@@ -20,11 +20,11 @@ export const CHON_QUYEN = {
 
 /** Thêm phần trả ra giao diện: độ to, ghi công, tâm trạng. */
 export const CHON_NGHE = {
-  ...CHON_QUYEN, lufs: true, dinhDb: true, giayPhep: true, linkGiayPhep: true, linkNguon: true, tamTrang: true, nguonQuyen: true,
+  ...CHON_QUYEN, lufs: true, dinhDb: true, giayPhep: true, linkGiayPhep: true, linkNguon: true, tamTrang: true, nguonQuyen: true, maNguon: true,
 } as const;
 export interface DongNghe extends DongQuyen {
   lufs: number | null; dinhDb: number | null; giayPhep: string | null; linkGiayPhep: string | null; linkNguon: string | null;
-  tamTrang: string | null; nguonQuyen: string | null;
+  tamTrang: string | null; nguonQuyen: string | null; maNguon: string | null;
 }
 
 /** Bài ai cũng nghe được khi học (kể cả khách, ở mọi mức cài đặt) — chỉ khi chủ máy vừa bật cờ vừa xác nhận có quyền phát. */

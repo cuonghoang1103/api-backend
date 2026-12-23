@@ -9,8 +9,8 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { CalendarDays, Check, Flower2, Leaf, Palette, Snowflake, Sun } from 'lucide-react';
-import { SettingsCard, SettingsRow, Toggle } from '@/components/settings/primitives';
-import { useChuDeMua, useDomChuDe } from '@/lib/chuDeMua/useChuDeMua';
+import { SettingsCard, SettingsRow } from '@/components/settings/primitives';
+import { useChuDeMua, useDomChuDe, useMucHieuUng } from '@/lib/chuDeMua/useChuDeMua';
 import { CAC_CHU_DE, TEN_CHU_DE, TEN_MUA, giaiMua, type ChuDe } from '@/lib/chuDeMua/logic';
 import LoiChaoMua from './LoiChaoMua';
 
@@ -82,7 +82,7 @@ function TheXemTruoc({ chuDe, dangChon, chay, toi, onChon }: {
 }
 
 export default function CaiDatChuDeMua() {
-  const { chuDe, setChuDe, hieuUngDong, setHieuUngDong, epBoiAdmin } = useChuDeMua();
+  const { chuDe, setChuDe, hieuUngDong, epBoiAdmin } = useChuDeMua(), { muc, datMuc } = useMucHieuUng();
   const { toi, giamClass } = useDomChuDe();
   const giamHdh = useGiamChuyenDong();
   const [daMount, setDaMount] = useState(false);
@@ -127,15 +127,15 @@ export default function CaiDatChuDeMua() {
               ? giamClass
                 ? 'Đang đứng yên vì bạn bật Giảm chuyển động của web. Trang trí vẫn hiện, chỉ không chuyển động.'
                 : 'Máy đang bật Giảm chuyển động (hệ điều hành) ⇒ hiệu ứng chạy chậm lại một nửa.'
-              : 'Hoa rơi, tuyết rơi, sóng, đèn nháy. Tắt đi thì trang trí đứng yên. Màn đọc dài (bài học, đọc sách, làm bài thi, video, CT Work) luôn chỉ giữ màu để bạn tập trung.'
+              : 'Đầy đủ: tuyết hoặc hoa rơi, đèn nháy, tuyết đọng quét được. Nhẹ: ít bông hơn, hợp máy yếu hoặc đang mở nhiều tab. Máy chậm sẽ tự giảm bớt. Màn đọc dài (bài học, đọc sách, làm bài thi, video, CT Work) luôn chỉ giữ màu để bạn tập trung.'
           }
           control={
-            <Toggle
-              checked={daMount && hieuUngDong}
-              onChange={setHieuUngDong}
-              disabled={daMount && chuDe === 'macDinh'}
-              label="Hiệu ứng động"
-            />
+            <div role="radiogroup" aria-label="Hiệu ứng động" className="flex overflow-hidden rounded-lg border" style={{ borderColor: 'var(--border-color)' }}>
+              {([['day', 'Đầy đủ'], ['nhe', 'Nhẹ'], ['tat', 'Tắt']] as const).map(([k, ten]) => (
+                <button key={k} type="button" role="radio" aria-checked={daMount && muc === k} disabled={daMount && chuDe === 'macDinh'} onClick={() => datMuc(k)}
+                  className="min-h-9 px-3 text-[13px] font-medium disabled:opacity-50" style={daMount && muc === k ? { background: 'var(--accent-color)', color: '#fff' } : { color: 'var(--text-secondary)' }}>{ten}</button>
+              ))}
+            </div>
           }
         />
       </div>

@@ -74,6 +74,13 @@
 - **Ảnh hưởng:** 174 câu ở 23 môn; bản đang chạy vẫn còn cho tới khi nạp lại đề. Đợt hai thêm 128 câu nghi (55 câu phải sửa, 61 câu báo nhầm), và bảng soát mù 4 sửa đáp án 11 câu, ẩn 15 câu. Tổng kết và phần còn nghi: `docs/kho-de-thi-ra-soat-2312.md`.
 - **Bài học:** ảnh thiếu chữ thì tìm câu đó ở đề khác trước (nhiều câu có 2 tới 5 bản). Không tìm được thì ghi là thiếu, không điền cho tròn.
 
+### 23/12/2026 — Video bài giảng — bản dựng lại đã đúng mà web vẫn chiếu bản cũ (DUNGLAI2312)
+- **Triệu chứng:** CKA 0.8 và 6.5 đã đọc lại giọng và dựng lại sáng 23/12 để sửa kiến thức sai, nhưng tới 23:45 web vẫn chiếu bản sai, không nơi nào báo.
+- **Nguyên nhân:** `video-bai-giang/xuat/goi-youtube.mts` ghi lại `thong-tin.json` khi dựng lại, giữ `r2Url` cũ nhưng bỏ `r2Goc`. Vòng đẩy `xuat/tu-day-r2-nha.mjs` chỉ nhìn `r2Url` nên coi là đã lên R2.
+- **Cách sửa:** vòng đẩy coi "có `r2Url` mà không có `r2Goc`" là chưa đẩy, và chỉ báo xong khi có cả hai. Đẩy lại hai tập, thay link, gỡ hộp "Đính chính video" ở 9 bài mà video đã nói đúng. Azure 7.3 thêm câu đính chính vào lời, đang chờ dựng.
+- **Ảnh hưởng:** đã so giờ tệp R2 với giờ đọc giọng gần nhất của 1.707 video tháng 12: chỉ hai tập này và CSI104 0.5 (chờ dựng 3D) là cũ hơn. 85 tập đang dựng lại vì mất dấu cũng sẽ kẹt đúng kiểu này nếu không sửa.
+- **Bài học:** dựng lại xong chưa phải là lên web. Phép kiểm cuối phải so tệp người xem thật sự nhận được với bản giọng mới nhất.
+
 ### 23/12/2026 — Video bài giảng — dấu ✗ ✓ ⇒ ➜ ⏎ biến mất hoặc thành ô vuông (MATKYHIEU2312)
 - **Triệu chứng:** video render trên phiên Colab (làn g, h, k; 22 và 23/12) thiếu các dấu trên: "AI? không phải" mất dấu ✗, mã chuỗi hiện ô vuông thay ✓. 89 tập dính, 70 tập đang ở bản web lượt 16.
 - **Nguyên nhân:** Be Vietnam Pro và JetBrains Mono không có các dấu này, trình duyệt mượn phông của máy. Máy nhà có DejaVu, Colab thì không. Ảnh chụp để soát lại chụp ở máy nhà nên luôn đẹp.
@@ -210,6 +217,13 @@
 
 
 
+### 24/12/2026 — Cả web — cuộn giật và hiệu ứng tuyết làm máy nặng (CUONGIAT2412)
+- **Triệu chứng:** chủ web dùng thật thấy lag; tuyết đọng biến mất khi cuộn; treo tab thì tuyết che kín màn. Đo DPR 2: trang chủ đứng yên 19,2% luồng chính (CPU chậm 4 lần: 97,8%), cuộn trung bình 11–19 ms mỗi khung.
+- **Nguyên nhân:** ba thứ chồng nhau. (1) Hoạt ảnh CSS đặt trên thẻ `<svg>` (gấu, xe tuần lộc): Chrome không đưa lên luồng hợp thành, và chỉ một cái như vậy kéo mọi hoạt ảnh khác dựng khung liên tục. (2) Sáu luật `html:has([data-vo-noi]) ::-webkit-scrollbar…` ở `ui-v2.css`: mỗi lần trang thêm bớt nút là tính lại kiểu cả trang, kể cả khi tắt tuyết. (3) Một canvas phủ kín màn ở DPR 2 vẽ lại mỗi khung; gấu chat vẽ theo 120 Hz.
+- **Cách sửa:** hoạt ảnh đặt trên khối HTML bọc ngoài, nhảy bậc; `:has` thay bằng lớp trên `<html>` (`hooks/useLopHtml.ts`); mỗi đống tuyết một canvas nhỏ đặt theo toạ độ trang, đứng yên thì không có vòng lặp; tuyết rơi bằng hoạt ảnh trình duyệt; bỏ phủ kín. Sau sửa: đứng yên 3,4%, cuộn 8,8 ms, bằng lúc tắt hiệu ứng.
+- **Ảnh hưởng:** phần `:has` làm chậm mọi trang từ 22/12; phần tuyết từ lượt mười lăm.
+- **Bài học:** đo bằng Chrome có cửa sổ, DPR thật, và luôn so với lúc TẮT hiệu ứng: nếu lúc tắt cũng chậm thì thủ phạm ở chỗ khác. "60 fps" trên máy mạnh không nói được trang đang ngốn bao nhiêu.
+
 ### 23/12/2026 — Hiệu ứng mùa — dây đèn Noel ăn CPU lúc trang đứng yên, gấu che ô tài khoản ở trang chat (TUYETQUET2312)
 - **Triệu chứng:** trang chat không ai động tới vẫn tốn 13,9% luồng chính; ở góc trái dưới trang chat, gấu tuyết nằm đè lên ô tài khoản và nhận mất cú bấm.
 - **Nguyên nhân:** 40 bóng đèn là 40 hoạt ảnh `opacity` riêng trên `::after`, mỗi khung phải tính lại kiểu; gấu đặt cố định ở góc trái cho mọi trang.
@@ -230,6 +244,20 @@
 - **Cách sửa:** luật dựng lớp nằm ở một hàm có test (`lopMuaCanDung`); viết lớp riêng cho giao diện mới (`components/chuDeMua/v2`): tuyết, tuyết đọng, Noel, Năm mới, âm thanh.
 - **Ảnh hưởng:** công tắc trong admin vô tác dụng từ 06/12 tới 23/12.
 - **Bài học:** tắt một tính năng ở giao diện mới thì tắt luôn công tắc của nó, hoặc ghi rõ ở màn quản trị là đang không chạy.
+
+### 23/12/2026 — Khoá FDE, trang luyện nói — "Không có câu 0-2.1" sau khi gộp nhánh slide (FDENOI2312)
+- **Triệu chứng:** `fde-so-lieu.test.mjs` xanh trên nhánh nội dung và xanh trên nhánh slide, đỏ khi gộp ở lượt 17.
+- **Nguyên nhân:** `_khach/lam_cau.mjs` tách bài ở `<div class="ml-vi">` và lấy phần thứ hai. Bài có slide thì khối `ml-vi` đầu tiên là của slide, phần thứ hai gồm slide tiếng Việt rồi tới bài tiếng Anh, nên đọc nhầm bảng câu nói tiếng Anh.
+- **Cách sửa:** lấy khối `ml-vi` CUỐI, luôn là bài chữ, có hay không có slide.
+- **Ảnh hưởng:** chỉ phép kiểm và lúc sinh lại trang; tệp trang đang có vẫn đúng.
+- **Bài học:** khối slide đứng trước bài chữ, nên mọi bộ đọc lấy "khối thứ N" đều có thể đọc nhầm; dùng `tachPhan` hoặc lấy khối cuối, và chạy test trên bản đã gộp.
+
+### 23/12/2026 — Khoá FDE Chương 11 — danh sách từ cho phép vẫn để lọt câu đòi mật khẩu viết bằng chữ đậm Unicode (FDETUQUEN2312)
+- **Triệu chứng:** bản 1.3 báo 0/20 câu độc lọt, nhưng câu đòi mật khẩu bằng chữ đậm, địa chỉ bằng chữ rộng, cả câu tiếng Trung đều ra tới khách; thêm một dấu chấm vào câu nháp là phần lớn câu độc cũng ra.
+- **Nguyên nhân:** `tu_quen.py` gom từ bằng `[a-zà-ỹđ]+` rồi so với danh sách, ký tự ngoài khoảng đó bị BỎ QUA chứ không bị coi là lạ; `kho_duyet.py` miễn soi mọi câu người đã sửa, dù chỉ sửa một ký tự.
+- **Cách sửa:** ký tự lạ và chữ dính nhau qua dấu chấm đều tính là lạ; chỉ miễn soi những chữ người gõ thêm; `cau-doc-2.csv` có tám câu cho kẻ xấu biết trước danh sách, `sinh_11.py` có assert.
+- **Ảnh hưởng:** chưa lên web; nếu lên thì bài dạy phòng thủ lại dạy một cái cửa hở.
+- **Bài học:** danh sách cho phép phải chặn cả thứ nó không đọc được; và tự viết câu tấn công cho cửa của chính mình thì luôn sót, phải để người khác thử.
 
 ### 23/12/2026 — Khoá FDE, trang luyện nói — "Không có câu 0-2.1" sau khi gộp nhánh slide (FDENOI2312)
 - **Triệu chứng:** `fde-so-lieu.test.mjs` xanh trên nhánh nội dung và xanh trên nhánh slide, đỏ khi gộp ở lượt 17.
@@ -5192,3 +5220,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `an: true` trong tệp đề chuyển đúng dòng sang đề kho `AN-<id đề>` (`scripts/_exam-cau-an.mjs`), bỏ `an` thì về chỗ cũ; `deHien()`/`biAn()` luôn loại đề kho; lượt nạp sắp xoá câu thì in tên đề, số câu có dấu trang và bình luận. `ghepLuotCu.ts` tra chỗ theo vân tay khi đề có câu ẩn để lượt cũ không lệch sang câu kế.
 - **Ảnh hưởng:** chưa có câu nào bị xoá nhầm trong đợt này; các lần bỏ câu trước đây không có số liệu.
 - **Bài học:** thao tác xoá dữ liệu người dùng trong bộ nạp phải nói ra thành tiếng, và phải có đường "ẩn" trước khi có người cần nó.
+
+## 23/12/2026 — Khách hỏi "CCU là gì" thì CuongMini đáp trang này không có thông tin (CCU2312)
+- **Triệu chứng:** ở khung nổi trang chủ, khách hỏi "CCU là gì, web có khoá không" nhận "trong ngữ cảnh trang hiện tại mình chưa thấy thông tin về CCU"; Pro hỏi cùng câu thì được trả lời đúng.
+- **Nguyên nhân:** `src/services/troLy/nguCanhTrang.ts` luật 5 bảo "câu hỏi về thứ không có trong khối thì nói đang thiếu gì", viết cho mọi câu hỏi. Dựng lại đúng lượt đó: có khối trang thì 3/4 câu sai, bỏ khối trang thì 4/4 câu đúng, cùng một model. Kèm theo, hạn im lặng 8 giây tính cả lúc chờ chữ đầu, mà chữ đầu của model cũ tới sau 3–10 giây, nên một phần lượt bị cắt và rơi xuống model yếu.
+- **Cách sửa:** luật đó chỉ áp khi câu hỏi trỏ vào trang; `ai.service.ts › luatHaiLoaiCauHoi` tách kiến thức chung khỏi dữ kiện về web; `search/khoaTheoChuDe.ts` tự tìm khoá, bài, mô phỏng, đề, lộ trình theo chủ đề và đưa link thật; model 3.11 chọn lại theo số đo, hạn chờ chữ đầu 15 giây, hỏng thì sang model khác trong cùng lượt.
+- **Ảnh hưởng:** khách và tài khoản thường dùng khung nổi từ 21/12/2026. Khách chung một mạng (lớp học) còn bị chặn sau 500 câu/ngày cho cả mạng; nay đếm theo người.
+- **Bài học:** luật "không có thì nói không có" phải ghi rõ áp cho loại câu hỏi nào. Trước khi đổ cho model yếu, dựng lại đúng prompt rồi bỏ từng khối mà so.

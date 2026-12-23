@@ -1,0 +1,124 @@
+/**
+ * CHẠY MỘT LƯỢT CHẢY CHỮ TRÊN MỘT ĐIỂM (cổng + model) — dùng chung cho mọi bậc CuongMini (23/12/2026).
+ *
+ * Web có hai cổng trung gian: `gwai` (Claude, tuyến /v1/messages, mã cũ gọi là "rambo") và `modelapi` (tuyến /v1/chat/completions).
+ * Ở đây có: hạn chờ chữ ĐẦU và hạn im lặng giữa chừng tách nhau, cầu dao theo từng điểm, số token thật cổng trả, tiền theo giá của đúng cổng đó.
+ * Chọn điểm nào, theo thứ tự nào là việc của nơi gọi (`chatFree.ts`).
+ */
+import { toOpenAiContent, type ClaudeContentBlock } from '../claudeChat.js';
+import { baoRamboHong, baoRamboOk, congAgent, gatewayKeyFor, gatewayRoot, ramboDangNghi, type MucSuyLuan } from '../llm/gateway.js';
+import { tienCuaLuot } from './giaCong.js';
+
+export type Cong = 'gwai' | 'modelapi';
+export interface Diem { cong: Cong; model: string }
+export interface TinChat { role: 'user' | 'assistant'; content: string | ClaudeContentBlock[] }
+export interface DungThat { cong: Cong; model: string; vao: number; ra: number; usd: number }
+export interface YeuCauChay {
+  system: string; messages: TinChat[]; maxTokens: number; muc?: MucSuyLuan | null; nhietDo?: number;
+  signal?: AbortSignal; choChuDauMs: number;
+  /** Gọi đúng một lần khi model ĐÃ nhả chữ (kể cả gãy giữa chừng): số token và tiền của lượt. */
+  khiXong?: (d: DungThat) => void;
+}
+export class LoiCong extends Error { constructor(m: string, readonly http?: number) { super(m); } }
+
+const IM_LANG_MS = 20_000;
+const NGHI_MS = 60_000;
+const nghi = new Map<string, { toi: number; lienTiep: number }>();
+const khoa = (d: Diem) => `${d.cong}:${d.model}`;
+
+export function diemDungDuoc(d: Diem, nay = Date.now()): boolean {
+  if ((nghi.get(khoa(d))?.toi ?? 0) > nay) return false;
+  return d.cong === 'gwai' ? !!congAgent() && !ramboDangNghi() : !!gatewayKeyFor(d.model);
+}
+/** Chỉ cho test. */
+export const xoaNghi = (): void => { nghi.clear(); };
+
+const chuCua = (c: TinChat['content']): number => (typeof c === 'string' ? c.length : c.reduce((n, b) => n + (b.type === 'text' ? b.text.length : 4500), 0));
+
+function yeuCau(d: Diem, o: YeuCauChay): { url: string; headers: Record<string, string>; body: string } {
+  if (d.cong === 'gwai') {
+    const g = congAgent()!; const k = String(g.key);
+    return {
+      url: `${g.root}/v1/messages`, headers: { 'x-api-key': k, authorization: `Bearer ${k}`, 'anthropic-version': '2023-06-01', 'content-type': 'application/json', accept: 'text/event-stream' },
+      body: JSON.stringify({ model: d.model, max_tokens: o.maxTokens, system: o.system, messages: o.messages, stream: true }),
+    };
+  }
+  return {
+    url: `${gatewayRoot()}/v1/chat/completions`, headers: { authorization: `Bearer ${gatewayKeyFor(d.model)}`, 'content-type': 'application/json', accept: 'text/event-stream' },
+    body: JSON.stringify({
+      model: d.model, max_tokens: o.maxTokens, stream: true, stream_options: { include_usage: true },
+      messages: [{ role: 'system', content: o.system }, ...o.messages.map((m) => ({ role: m.role, content: toOpenAiContent(m.content) }))],
+      ...(o.nhietDo === undefined ? {} : { temperature: o.nhietDo }), ...(o.muc && /^gpt-/.test(d.model) ? { reasoning_effort: o.muc } : {}),
+    }),
+  };
+}
+
+/** Chảy chữ từ một điểm. Ném khi lỗi, quá hạn chờ chữ đầu, im lặng giữa chừng, hoặc trả lời trống. */
+export async function* chayDiem(d: Diem, o: YeuCauChay): AsyncGenerator<string, void, unknown> {
+  const huy = new AbortController(); const theoKhach = () => huy.abort();
+  o.signal?.addEventListener('abort', theoKhach, { once: true }); if (o.signal?.aborted) huy.abort();
+  let hen: NodeJS.Timeout | undefined; let quaHan = false; let kyTu = 0; let vao = 0; let ra = 0;
+  const dat = (ms: number) => { clearTimeout(hen); hen = setTimeout(() => { quaHan = true; huy.abort(); }, ms); };
+  try {
+    dat(o.choChuDauMs);
+    const y = yeuCau(d, o);
+    const res = await fetch(y.url, { method: 'POST', headers: y.headers, body: y.body, signal: huy.signal });
+    if (!res.ok || !res.body) { await res.body?.cancel().catch(() => {}); throw new LoiCong(`HTTP ${res.status}`, res.status); }
+    const doc = new TextDecoder(); let dem = '';
+    for await (const mau of res.body as unknown as AsyncIterable<Uint8Array>) {
+      dem += doc.decode(mau, { stream: true });
+      const dong = dem.split('\n'); dem = dong.pop() ?? '';
+      for (const l of dong) {
+        const tho = l.trim(); if (!tho.startsWith('data:')) continue;
+        const raw = tho.slice(5).trim(); if (!raw || raw === '[DONE]') continue;
+        let e: any; try { e = JSON.parse(raw); } catch { continue; }
+        if (e.type === 'error' || e.error) throw new LoiCong(String(e.error?.message ?? 'cổng báo lỗi').slice(0, 200));
+        const dung = e.usage ?? e.message?.usage;
+        if (dung) {
+          vao = Math.max(vao, Number(dung.prompt_tokens ?? 0), Number(dung.input_tokens ?? 0) + Number(dung.cache_read_input_tokens ?? 0) + Number(dung.cache_creation_input_tokens ?? 0));
+          ra = Math.max(ra, Number(dung.completion_tokens ?? dung.output_tokens ?? 0));
+        }
+        const t: string = e.choices?.[0]?.delta?.content || (e.type === 'content_block_delta' && e.delta?.type === 'text_delta' ? e.delta.text : '') || '';
+        if (t) { kyTu += t.length; clearTimeout(hen); yield t; dat(IM_LANG_MS); }
+        // Chưa có chữ thì giữ nguyên hạn chờ chữ đầu: khung rỗng tới đều không có nghĩa là model đang trả lời.
+      }
+    }
+    if (quaHan || huy.signal.aborted) throw new LoiCong('ngắt');
+    if (!kyTu) throw new LoiCong('trả lời trống');
+    nghi.delete(khoa(d)); if (d.cong === 'gwai') baoRamboOk();
+  } catch (err) {
+    if (!o.signal?.aborted && !kyTu) {
+      const n = (nghi.get(khoa(d))?.lienTiep ?? 0) + 1;
+      // Một lượt chậm chưa nói lên gì; lỗi thật từ cổng, hoặc hai lượt chậm liền nhau ⇒ nghỉ.
+      nghi.set(khoa(d), { lienTiep: n, toi: !quaHan || n >= 2 ? Date.now() + NGHI_MS : 0 });
+      if (d.cong === 'gwai' && !quaHan) baoRamboHong();
+    }
+    throw quaHan ? new LoiCong(kyTu ? 'im lặng giữa chừng' : 'quá hạn chờ chữ đầu') : err;
+  } finally {
+    clearTimeout(hen); o.signal?.removeEventListener('abort', theoKhach); huy.abort();
+    if (kyTu) {
+      const v = vao || Math.round((o.system.length + o.messages.reduce((n, m) => n + chuCua(m.content), 0)) / 3); const r = ra || Math.round(kyTu / 3);
+      o.khiXong?.({ ...d, vao: v, ra: r, usd: tienCuaLuot(d.cong, d.model, v, r) });
+    }
+  }
+}
+
+/**
+ * Thử lần lượt các điểm tới khi có chữ. Đã chảy chữ rồi mới gãy ⇒ KẾT THÚC êm với phần đã có (không lặp lại câu trả lời qua model khác).
+ * Trả `true` khi có câu trả lời. `khiLui` cho nơi gọi ghi log. Cổng báo 429 thì bỏ mọi điểm còn lại của cổng đó: trần của nó tính theo máy gọi.
+ */
+export async function* chayChuoi(ds: readonly Diem[], o: YeuCauChay, khiLui?: (d: Diem, loi: unknown, daChay: number) => void): AsyncGenerator<string, boolean, unknown> {
+  const bo = new Set<Cong>();
+  for (const d of ds) {
+    if (o.signal?.aborted) return false;
+    if (bo.has(d.cong) || !diemDungDuoc(d)) continue;
+    let n = 0;
+    try { for await (const t of chayDiem(d, o)) { n += t.length; yield t; } return true; } catch (e) {
+      if (o.signal?.aborted) return n > 0;
+      khiLui?.(d, e, n);
+      if (n) return true;
+      if (e instanceof LoiCong && e.http === 429) bo.add(d.cong);
+    }
+  }
+  return false;
+}

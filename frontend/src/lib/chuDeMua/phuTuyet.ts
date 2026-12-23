@@ -1,9 +1,10 @@
 /**
- * Tuyết phủ kín màn khi treo tab (23/12/2026): luật thuần, có test. Mặc định KHÔNG phủ: chỉ những màn liệt kê ở `MAN_PHU` mới được,
- * vì che chữ của người đang đọc bài là phá việc học. Trang mới thêm sau này tự động nằm ngoài danh sách.
+ * Để yên trang lâu thì tuyết mọc thành gò trên ô chat và ở đáy màn (tối đa 10% chiều cao). 24/12/2026: BỎ phủ kín màn, chủ web thấy
+ * ảnh hưởng người dùng. Luật thuần, có test. Chỉ những màn ở `MAN_PHU`; trang mới thêm sau này tự động nằm ngoài danh sách. Gò còn
+ * phải chừa chỗ có chữ, ảnh, nút (dieuKhien.ts › doTrong).
  */
-export const PHU_TU = 60; // giây không động tới trang thì bắt đầu
-export const PHU_KIN = 180; // giây thì kín
+export const PHU_TU = 45; // giây không động tới trang thì bắt đầu
+export const PHU_KIN = 240; // giây thì gò cao nhất
 export const PHU_TU_HOI_THOAI = 300; // đang mở một cuộc trò chuyện: câu trả lời dài cần thời gian đọc
 /** Đường dẫn được phủ, khớp CẢ đường (`*` = một đoạn). Danh sách và trang vào, không có trang đọc, trang làm bài, trang tiền. */
 export const MAN_PHU: readonly string[] = ['/', '/chat', '/courses', '/academy', '/roadmap', '/feed', '/kham-pha', '/friends', '/music', '/music/remix', '/profile', '/profile/*', '/profile/*/v2', '/language', '/games', '/hub', '/dashboard', '/my-courses', '/saved', '/exam'];

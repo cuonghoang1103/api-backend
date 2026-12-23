@@ -30,6 +30,7 @@ import { docDoKy, docTenKho, layKhoMa } from '../services/chatKhoMa.js';
 import { chayTacVu, kiemDauVao, tinhLanToi, TOI_DA_MOI_NGUOI } from '../services/chatTacVu.js';
 import { optionalAuth, authenticate, requireAdmin, extractToken } from '../middleware/auth.js';
 import { quotaMiddleware } from '../services/quota.service.js';
+import { chongSpamKhach } from '../services/chatKhach.js';
 import { batDauLuot, laAdminMien, TOKEN_TAM } from '../services/llm/giuCho.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { logger } from '../utils/logger.js';
@@ -320,7 +321,7 @@ const MAX_KY_TU_SSE = 160_000;
 // POST /api/v1/ai/chat
 // SSE streaming — real-time token-by-token Gemini response
 // ════════════════════════════════════════════════════════════════
-router.post('/chat', optionalAuth, quotaMiddleware(), async (req: any, res: Response) => {
+router.post('/chat', optionalAuth, ...chongSpamKhach(), quotaMiddleware(), async (req: any, res: Response) => {
   // ─── 1. Validate input FIRST ──────────────────────────────
   // Validation MUST happen before flushHeaders() to avoid double-response
   const { message, sessionId: sessionIdGui, documentType, topK } = req.body as ChatMessageDto;
@@ -819,7 +820,7 @@ router.get('/chat/kho-ma', authenticate, async (req: any, res: Response<ApiRespo
 // POST /api/v1/ai/chat/sync
 // Non-streaming fallback
 // ════════════════════════════════════════════════════════════════
-router.post('/chat/sync', optionalAuth, quotaMiddleware(), async (req: any, res: Response<ApiResponse>, next) => {
+router.post('/chat/sync', optionalAuth, ...chongSpamKhach(), quotaMiddleware(), async (req: any, res: Response<ApiResponse>, next) => {
   try {
     const { message, sessionId, documentType, topK } = req.body as ChatMessageDto;
 

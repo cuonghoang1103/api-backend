@@ -1,0 +1,214 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-11-3-luat-du-lieu",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-11-3-luat-du-lieu"
+  },
+  "exercises": [
+    {
+      "title": "Until when must we answer?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [
+        "simulation",
+        "modulo"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A request arrives today, day 0. <code>weekday</code> says which day of the week that is: 0 is Monday, 6 is Sunday. You must answer within <code>workingDays</code> <strong>working</strong> days, counted from tomorrow. Saturdays, Sundays and the days in <code>holidays</code> (days from today, 1 is tomorrow) do not count. Return on which day (counted from today) the last working day falls.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>workingDays</code> is at least 1.</li>\n  <li>A holiday may fall on a weekend, and may be listed twice.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một yêu cầu tới hôm nay, ngày 0. <code>weekday</code> cho biết hôm nay là thứ mấy: 0 là thứ Hai, 6 là Chủ nhật. Bạn phải trả lời trong <code>workingDays</code> ngày <strong>làm việc</strong>, tính từ ngày mai. Thứ Bảy, Chủ nhật và những ngày trong <code>holidays</code> (đếm từ hôm nay, 1 là ngày mai) không tính. Trả về ngày làm việc cuối cùng rơi vào ngày thứ mấy kể từ hôm nay.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>workingDays</code> ít nhất là 1.</li>\n  <li>Ngày nghỉ có thể rơi vào cuối tuần, và có thể bị ghi hai lần.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "answerBy(0, 2, [])",
+          "output": "2",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Walk day by day and count only the days that are worked.|||Đi từng ngày một, chỉ đếm ngày có làm việc.",
+        "The weekday of day <em>d</em> is <code>(weekday + d) % 7</code>.|||Ngày thứ <em>d</em> rơi vào thứ <code>(weekday + d) % 7</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns the day (from today) on which the last working day falls */\nfunction answerBy(weekday, workingDays, holidays) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function answerBy(weekday, workingDays, holidays) {\n  const off = new Set(holidays);\n  let day = 0;\n  let left = workingDays;\n  while (left > 0) {\n    day++;\n    const weekend = (weekday + day) % 7 >= 5;\n    if (!weekend && !off.has(day)) left--;\n  }\n  return day;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>In a text of law look first at the unit: hours, days or working days. With Tet in between, two working days can last twelve days, and 72 hours are still three.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Đọc luật thì nhìn đơn vị trước: giờ, ngày, hay ngày làm việc. Có Tết ở giữa thì hai ngày làm việc có khi kéo thành mười hai ngày, còn 72 giờ vẫn là ba ngày.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: answerBy(0, 2, [])",
+              "vi": "Ca 1"
+            },
+            "goi": "answerBy(0, 2, [])",
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                0,
+                2,
+                []
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: answerBy(3, 2, [])",
+              "vi": "Ca 2"
+            },
+            "goi": "answerBy(3, 2, [])",
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                3,
+                2,
+                []
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: answerBy(2, 2, [1,2,3,4,5,6,7,8])",
+              "vi": "Ca 3"
+            },
+            "goi": "answerBy(2, 2, [1,2,3,4,5,6,7,8])",
+            "mongDoi": 12,
+            "du": {
+              "args": [
+                2,
+                2,
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "mong": 12
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "answerBy(4, 1, [1,2,3,3])",
+            "mongDoi": 4,
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                1,
+                [
+                  1,
+                  2,
+                  3,
+                  3
+                ]
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "answerBy(6, 5, [])",
+            "mongDoi": 5,
+            "an": true,
+            "du": {
+              "args": [
+                6,
+                5,
+                []
+              ],
+              "mong": 5
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "answerBy(5, 1, [2])",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                1,
+                [
+                  2
+                ]
+              ],
+              "mong": 3
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "answerBy",
+          "kieu": "(int weekday, int workingDays, int[] holidays) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int answerBy(int weekday, int workingDays, int[] holidays) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def answerBy(self, weekday: int, workingDays: int, holidays: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding the holidays to the end. If one of them is a Sunday, it is counted twice.|||Cộng số ngày nghỉ vào cuối. Có ngày nghỉ rơi vào Chủ nhật thì bị tính hai lần."
+        },
+        {
+          "loi": "Using this function for \"72 hours\". Hours run through the weekend and through Tet.|||Dùng hàm này cho \"72 giờ\". Giờ thì chạy qua cả cuối tuần lẫn ngày Tết."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "working day",
+          "vi": "ngày làm việc"
+        }
+      ]
+    }
+  ]
+}

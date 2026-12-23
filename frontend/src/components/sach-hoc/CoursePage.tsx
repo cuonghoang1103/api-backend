@@ -40,6 +40,7 @@ import NutTiengNen from '@/components/tieng-nen/NutTiengNen';
 function ChoSach() {
   const cx = useChu(); return <div className={s.soonBox} aria-busy="true">{cx.dungSach}</div>; }
 const BanSach = dynamic(() => import('./BanSach'), { ssr: false, loading: () => <ChoSach /> });
+import { useLopHtml } from '@/hooks/useLopHtml';
 import s from './course.module.css';
 import { useChu } from './chu/useChu';
 import { khoaTheoNgonNgu, type KhoaEn } from './chu/khoa';
@@ -514,6 +515,7 @@ export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tra
   ) : null;
   /* Đổi phong cách giữa bài: giữ đúng phần đang học. `?trang=` là số trang của vỏ mới; ở Cổ điển (một trang dài) nó đi theo chỗ đang cuộn. */
   const coHaiVo = !!nutVo;
+  useLopHtml('vo-noi', coHaiVo);
   const moc = useMemo(() => (coHaiVo && full?.blocks ? mocTrang(chiaTrang(full.blocks)) : []), [coHaiVo, full]);
   const mocKhoi = useMemo(() => { const h = new Set((full?.blocks ?? []).flatMap((b, i) => (b.t === 'h' ? [`vt-${i}`] : []))); return new Set(moc.filter((m): m is string => !!m && !h.has(m))); }, [moc, full]);
   const voTruoc = useRef(dungVoBai);

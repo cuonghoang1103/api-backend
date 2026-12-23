@@ -21,6 +21,8 @@
  * Lượt mười sáu: GỠ linux-bash (thêm Chương 18, bốn bài chưa có video), có video thì gắn lại.
  * Lượt mười hai: GỠ software-development-project (bài 3.11 sơ đồ trạng thái mới soạn, chưa video), có video thì gắn lại.
  * GỠ prn212 (bài 8.1 EF Core chưa video). Chưa gắn: discrete-mathematics (còn 29 bài), multiplatform-mobile-app-development (3), web-development-project (2).
+ * NGOẠI LỆ statistics-and-probability (23/12/2026): bốn bài LUYỆN ĐỀ mas291-pt1-luyen-de, mas291-pt2-luyen-de, mas291-pt3-luyen-de và mas291-de-fe-mau
+ * là video chữa đề, chủ trang tự quay ⇒ KHÔNG tính là thiếu video. Còn thiếu đúng một bài giảng: mas291-hai-ty-le (đang render lại).
  */
 export type MauDone = 'xanh' | 'do';
 

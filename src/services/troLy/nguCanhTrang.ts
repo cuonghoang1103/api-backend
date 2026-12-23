@@ -220,8 +220,10 @@ export function khoiNguCanhTrang(nc: NguCanhTrang | null | undefined): string {
   // hiểu" ⇒ model giải thích Cloudflare theo lịch sử, bỏ qua khối. Khối là trang HIỆN TẠI — phải thắng chủ đề cũ.
   dong.push('3b. Lịch sử chat phía trên có thể nói về chủ đề hoặc trang KHÁC (người dùng đã chuyển trang rồi hỏi tiếp trong cùng cuộc trò chuyện). Từ chỉ trỏ ("phần này", "bước này"…) LUÔN chỉ thứ trong khối ngu_canh_trang HIỆN TẠI, KHÔNG phải chủ đề của các tin nhắn trước. Chỉ khi người dùng nói rõ là hỏi tiếp chuyện cũ mới dựa vào lịch sử.');
   dong.push('4. Cách trả lời (nhất là trang học): bám đúng bài/bước đang xem; mở bằng 1 câu nói thẳng ý chính; giải thích từng ý ngắn, dễ hiểu cho người mới; có MỘT ví dụ đời thường gần gũi; với code thì chỉ đúng dòng/biến liên quan; với lỗi/kết quả chạy thì nói nguyên nhân rồi cách sửa. Cuối câu có thể gợi ý 1–2 câu hỏi tiếp theo.');
-  dong.push('5. Nếu khối không đủ để trả lời chắc (chỉ có tiêu đề, nội dung bị cắt, câu hỏi về thứ không có trong khối): nói rõ đang THIẾU gì và mời người dùng dán đoạn đó hoặc chụp màn hình. Không bịa nội dung trang.');
-  dong.push('6. Câu hỏi không liên quan tới trang thì trả lời bình thường, không cần nhắc tới trang. Không nhắc tới tên khối hay "ngữ cảnh do trình duyệt gửi" trong câu trả lời.');
+  /* 23/12/2026 (CCU2312): luật 5 cũ viết chung chung "câu hỏi về thứ không có trong khối thì nói đang THIẾU gì" ⇒ khách hỏi "CCU là gì" ở
+     trang chủ nhận "trong ngữ cảnh trang này mình chưa thấy thông tin về CCU" (dựng lại: 3/4 lượt; bỏ khối trang thì 4/4 lượt đúng). */
+  dong.push('5. CHỈ KHI câu hỏi trỏ vào trang (từ chỉ trỏ ở luật 2, "trang này nói gì"…) mà khối không đủ: nói rõ đang THIẾU gì và mời người dùng dán đoạn đó hoặc chụp màn hình. Không bịa nội dung trang.');
+  dong.push('6. Khối chỉ là GỢI Ý THÊM, không phải giới hạn kiến thức. Câu hỏi về thuật ngữ, viết tắt, lập trình, bài tập, đời sống: trả lời ngay bằng hiểu biết của bạn dù khối không nhắc tới, KHÔNG nói "trang này chưa có thông tin về…". Không nhắc tới tên khối hay "ngữ cảnh do trình duyệt gửi" trong câu trả lời.');
 
   dong.push('<ngu_canh_trang>');
   dong.push(`loai: ${TEN_LOAI[nc.loai]}`);

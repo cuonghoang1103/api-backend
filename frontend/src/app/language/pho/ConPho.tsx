@@ -26,11 +26,13 @@ import { DanhSach } from '../DanhSach';
 import { doTrenQuay } from '../doNghe';
 import { useNgoaiNgu, useTuCuaNgay, type Tiem } from '../useNgoaiNgu';
 import { ANH_DO } from './anh';
+import { useLopHtml } from '@/hooks/useLopHtml';
 import s from './pho.module.css';
 
 const HAT: Partial<Record<MaCanh, LoaiHat>> = { xuan: 'hoa', thu: 'la', dong: 'tuyet', 'mua-dem': 'mua', ha: 'bui', rung: 'bui' };
 
 export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
+  useLopHtml('vo-noi');
   const nn = useTranslation().locale === 'vi' ? 'vi' : 'en';
   const c: ChuNN = CHU[nn];
   const { tiem, tiep, sanSang, sapMo, dangNhap, loi, vangNgay, streak } = useNgoaiNgu();

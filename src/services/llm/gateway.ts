@@ -110,6 +110,7 @@ const MODEL_LUI: Record<string, string> = {
   'gpt-5.5': 'claude-sonnet-5',          // 1,144 → 0,801 (rẻ đi, nhưng vẫn là lùi)
   'gpt-5.6-sol': 'claude-opus-4-8',      // 1,222 → 2,003 (đắt gấp 1,6)
   'gpt-6-sol': 'claude-opus-4-8',
+  'gpt-6.1-terra': 'claude-haiku-5-5',   // chat miễn phí: lùi về đúng model chính của nó
   'gpt-6-luna': 'claude-sonnet-4-6',     // 10/11/2026: bulk/nền chạy luna ⇒ cần lùi khi thiếu khoá GPT (không thì 503)
 };
 
@@ -313,6 +314,8 @@ export type LlmPurpose =
   | 'chat_pro'            // CuongMini Pro — hội thoại
   | 'chat_max'            // CuongMini Max — hội thoại khó nhất
   | 'chat_vision'         // bất kỳ lượt nào có ẢNH, bất kể bậc nào
+  | 'chat_free'           // CuongMini 3.11 (miễn phí, khách dùng được) — model chính, xem services/chatFree.ts
+  | 'chat_free_lui'       // CuongMini 3.11 khi model chính hỏng / quá hạn chờ chữ đầu
   | 'chat_free_fallback'  // bản miễn phí khi Groq chết
   | 'interview_grade'     // chấm từng câu trả lời
   | 'interview_report'    // báo cáo tổng kết cuối buổi
@@ -417,6 +420,10 @@ const PURPOSE_MODEL: Record<LlmPurpose, string> = {
   // 10/11/2026: vision ở lại modelapi `gpt-6-sol` (model GPT duy nhất nhìn ảnh thật),
   // thêm vào `VIEC_CHI_OPENAI` ⇒ không đẩy ảnh lên tuyến Anthropic gwai (khung khác).
   chat_vision: 'gpt-6-sol',
+  /* CuongMini 3.11, đo 23/12/2026 trên 50 câu (docs/eval-chat-3-11-2026-12-23.md): Haiku 5.5 trên modelapi đúng ngang model GPT tầm giữa, chữ đầu
+     đều ~2,8 s, rẻ hơn khoảng 8 lần. Trước đó `gpt-6-luna`: chữ đầu 3–10 s. */
+  chat_free: 'claude-haiku-5-5',
+  chat_free_lui: 'gpt-6.1-terra',
   chat_free_fallback: 'claude-sonnet-4-6',
 
   interview_grade: 'claude-sonnet-5',
@@ -1331,6 +1338,11 @@ function modelCong(purpose: LlmPurpose): string {
   const env = process.env[`LLM_MODEL_${purpose.toUpperCase()}`];
   return env?.trim() || modelBanDo(purpose);
 }
+/**
+ * Model của việc TỰ GỌI cổng modelapi mà không qua `llmComplete` (chat miễn phí). Khác `modelCong`: tên `claude-*` trong bảng được giữ
+ * nguyên, không đổi sang model lùi khi rambo tắt, vì `chat_free` chọn model theo giá ĐO THẬT của chính cổng này.
+ */
+export const modelTuGoi = (purpose: LlmPurpose): string => modelGoiDuoc(process.env[`LLM_MODEL_${purpose.toUpperCase()}`]?.trim() || PURPOSE_MODEL[purpose]);
 
 /**
  * Model theo BẢN ĐỒ `PURPOSE_MODEL`, có tính công tắc rambo (chủ app chốt 18/10/2026: "về 6-sol hết").
@@ -1534,6 +1546,8 @@ const SUY_LUAN_THEO_VIEC: Partial<Record<LlmPurpose, MucSuyLuan>> = {
   du_an_duyet: 'low', du_an_bao_ve: 'low',
   // Bot Messenger fanpage: câu trả lời ngắn từ kiến thức soạn sẵn — chữ đầu sớm quan trọng hơn nghĩ sâu.
   fb_page_bot: 'low',
+  // Khách ngồi chờ chữ đầu.
+  chat_free: 'low', chat_free_lui: 'low',
   /* 19/10/2026: gia sư/trò chuyện ngoại ngữ là lượt NÓI ngắn — đo gpt-6-sol không gửi effort (cổng mặc định
      medium): 2,4–3,7 s/lượt, 30–86 token suy luận cho câu trả lời 25–190 ký tự. `low` cho chữ đầu sớm hơn. */
   language_tutor: 'low',

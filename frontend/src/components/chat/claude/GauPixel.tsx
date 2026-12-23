@@ -334,9 +334,11 @@ export function GauPixel({
     render(performance.now());
     // chạy liên tục khi: emotion, desk, thinking/done, idle cỡ lớn. 'still' ⇒ tĩnh (sprite cảnh landing tự lo chuyển động).
     const animate = !reduce && (emotion ? true : state !== 'still' && (mode === 'desk' || state === 'thinking' || state === 'done' || size >= 48));
-    let raf = 0;
-    if (animate) { const loop = (t: number) => { render(t); raf = requestAnimationFrame(loop); }; raf = requestAnimationFrame(loop); }
-    return () => { if (raf) cancelAnimationFrame(raf); };
+    // 16 khung/giây là đủ cho hình pixel (24/12/2026): trước đó vẽ theo tần số màn hình, trên máy 120 Hz một mình nó giữ trang
+    // chat bận 7–8% luồng chính dù không ai làm gì.
+    let raf = 0, hen: ReturnType<typeof setTimeout> | undefined;
+    if (animate) { const loop = (t: number) => { render(t); hen = setTimeout(() => { raf = requestAnimationFrame(loop); }, 55); }; raf = requestAnimationFrame(loop); }
+    return () => { cancelAnimationFrame(raf); clearTimeout(hen); };
   }, [mode, state, size, emotion, talking]);
 
   const sq = !!emotion;

@@ -97,13 +97,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D17/q4.png",
           "options": [
             {
-              "text": "A tree T is a set of one or more nodes such that\nT is partitioned into disjoint subsets:\n• A single node r, the root\n• Sets that are trees, called subtrees of  r|||A tree T is a set of one or more nodes such that\nT is partitioned into disjoint subsets:\n• A single node r, the root\n• Sets that are trees, called subtrees of  r"
+              "text": "A tree T is a set of one or more nodes such that\nT is partitioned into disjoint subsets:\n• A single node r, the root\n• Sets that are trees, called subtrees of  r|||Cây T là một tập gồm một hoặc nhiều nút sao cho\nT được chia thành các tập con rời nhau:\n• Một nút duy nhất r, là gốc\n• Các tập cũng là cây, gọi là cây con của r"
             },
             {
-              "text": "A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Trees, called subtrees of  r.|||A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Trees, called subtrees of  r."
+              "text": "A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Trees, called subtrees of  r.|||Cây T là một tập các nút sao cho hoặc\n• T rỗng, hoặc\n• T được chia thành các tập con rời nhau:\n- Một nút duy nhất r, là gốc, và\n- Các cây, gọi là cây con của r."
             },
             {
-              "text": "A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Non-empty trees, called subtrees of  r.|||A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Non-empty trees, called subtrees of  r."
+              "text": "A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Non-empty trees, called subtrees of  r.|||Cây T là một tập các nút sao cho hoặc\n• T rỗng, hoặc\n• T được chia thành các tập con rời nhau:\n- Một nút duy nhất r, là gốc, và\n- Các cây không rỗng, gọi là cây con của r."
             }
           ],
           "correctIndexes": [
@@ -136,7 +136,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>fun(9): m=4,k=1, call fun(4) before printing.<br/>fun(4): m=2,k=0, call fun(2) before printing.<br/>fun(2): m=1,k=0, call fun(1) before printing.<br/>fun(1): m=0,k=1, m&gt;0 is false so no further call, prints &#39;1&#39;.<br/>Unwinding: fun(2) prints &#39;0&#39;, fun(4) prints &#39;0&#39;, fun(9) prints &#39;1&#39;.<br/>Output order: 1 0 0 1 — this is just n=9 in binary (1001)! Matches option A, which is what the scanned answer key marks — confirmed correct.</p></div><div class=\"ml-vi\"><p>fun(9): m=4,k=1, gọi fun(4) trước khi in.<br/>fun(4): m=2,k=0, gọi fun(2) trước khi in.<br/>fun(2): m=1,k=0, gọi fun(1) trước khi in.<br/>fun(1): m=0,k=1, m&gt;0 sai nên không gọi tiếp, in &#39;1&#39;.<br/>Quay lui: fun(2) in &#39;0&#39;, fun(4) in &#39;0&#39;, fun(9) in &#39;1&#39;.<br/>Thứ tự in ra: 1 0 0 1 — đây chính là 9 ở dạng nhị phân (1001)! Khớp phương án A, đúng như đáp án được tô trong ảnh gốc — xác nhận đúng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>fun(9): m=4,k=1, call fun(4) before printing.<br/>fun(4): m=2,k=0, call fun(2) before printing.<br/>fun(2): m=1,k=0, call fun(1) before printing.<br/>fun(1): m=0,k=1, m&gt;0 is false so no further call, prints &#39;1&#39;.<br/>Unwinding: fun(2) prints &#39;0&#39;, fun(4) prints &#39;0&#39;, fun(9) prints &#39;1&#39;.<br/>Output order: 1 0 0 1 — this is just n=9 in binary (1001)! Matches option A, which is what the scanned answer key marks — confirmed correct.</p></div><div class=\"ml-vi\"><p>fun(9): m=4,k=1, gọi fun(4) trước khi in.<br/>fun(4): m=2,k=0, gọi fun(2) trước khi in.<br/>fun(2): m=1,k=0, gọi fun(1) trước khi in.<br/>fun(1): m=0,k=1, m&gt;0 sai nên không gọi tiếp, in &#39;1&#39;.<br/>Quay lui: fun(2) in &#39;0&#39;, fun(4) in &#39;0&#39;, fun(9) in &#39;1&#39;.<br/>Thứ tự in ra: 1 0 0 1 — đây chính là 9 ở dạng nhị phân (1001)! </p></div>"
         },
         {
           "kind": "MCQ",
@@ -187,7 +187,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Trace the stack, pushing every non-&#39;*&#39; char and, on &#39;*&#39;, popping and immediately writing to screen:<br/>G,o,o,d push -&gt; stack[G,o,o,d]. &#39;*&#39; pop &#39;d&#39; -&gt; out=&quot;d&quot;. &#39;*&#39; pop &#39;o&#39; -&gt; out=&quot;do&quot;. M,o,r push -&gt; stack[G,o,M,o,r]. &#39;*&#39; pop &#39;r&#39; -&gt; out=&quot;dor&quot;. n,i push -&gt; stack[G,o,M,o,n,i]. &#39;*&#39; pop &#39;i&#39; -&gt; out=&quot;dori&quot;. &#39;*&#39; pop &#39;n&#39; -&gt; out=&quot;dorin&quot;. &#39;*&#39; pop &#39;o&#39; -&gt; out=&quot;dorino&quot;. n,g push -&gt; stack[G,o,M,n,g]. &#39;*&#39; pop &#39;g&#39; -&gt; out=&quot;dorinog&quot;. S,i,r push (never popped, end of input).<br/>Final screen output: &quot;dorinog&quot;. Matches the scanned answer key (C) — confirmed correct.</p></div><div class=\"ml-vi\"><p>Mô phỏng stack, đẩy mọi ký tự không phải &#39;*&#39; vào stack, và khi gặp &#39;*&#39; thì lấy ra (pop) và in NGAY lên màn hình:<br/>G,o,o,d đẩy vào -&gt; stack[G,o,o,d]. &#39;*&#39; lấy &#39;d&#39; -&gt; out=&quot;d&quot;. &#39;*&#39; lấy &#39;o&#39; -&gt; out=&quot;do&quot;. M,o,r đẩy vào -&gt; stack[G,o,M,o,r]. &#39;*&#39; lấy &#39;r&#39; -&gt; out=&quot;dor&quot;. n,i đẩy vào -&gt; stack[G,o,M,o,n,i]. &#39;*&#39; lấy &#39;i&#39; -&gt; out=&quot;dori&quot;. &#39;*&#39; lấy &#39;n&#39; -&gt; out=&quot;dorin&quot;. &#39;*&#39; lấy &#39;o&#39; -&gt; out=&quot;dorino&quot;. n,g đẩy vào -&gt; stack[G,o,M,n,g]. &#39;*&#39; lấy &#39;g&#39; -&gt; out=&quot;dorinog&quot;. S,i,r đẩy vào (không bao giờ bị lấy ra, hết đầu vào).<br/>Kết quả in ra màn hình: &quot;dorinog&quot;. Khớp đáp án tô trong ảnh gốc (C) — xác nhận đúng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Trace the stack, pushing every non-&#39;*&#39; char and, on &#39;*&#39;, popping and immediately writing to screen:<br/>G,o,o,d push -&gt; stack[G,o,o,d]. &#39;*&#39; pop &#39;d&#39; -&gt; out=&quot;d&quot;. &#39;*&#39; pop &#39;o&#39; -&gt; out=&quot;do&quot;. M,o,r push -&gt; stack[G,o,M,o,r]. &#39;*&#39; pop &#39;r&#39; -&gt; out=&quot;dor&quot;. n,i push -&gt; stack[G,o,M,o,n,i]. &#39;*&#39; pop &#39;i&#39; -&gt; out=&quot;dori&quot;. &#39;*&#39; pop &#39;n&#39; -&gt; out=&quot;dorin&quot;. &#39;*&#39; pop &#39;o&#39; -&gt; out=&quot;dorino&quot;. n,g push -&gt; stack[G,o,M,n,g]. &#39;*&#39; pop &#39;g&#39; -&gt; out=&quot;dorinog&quot;. S,i,r push (never popped, end of input).<br/>Final screen output: &quot;dorinog&quot;. Matches the scanned answer key (C) — confirmed correct.</p></div><div class=\"ml-vi\"><p>Mô phỏng stack, đẩy mọi ký tự không phải &#39;*&#39; vào stack, và khi gặp &#39;*&#39; thì lấy ra (pop) và in NGAY lên màn hình:<br/>G,o,o,d đẩy vào -&gt; stack[G,o,o,d]. &#39;*&#39; lấy &#39;d&#39; -&gt; out=&quot;d&quot;. &#39;*&#39; lấy &#39;o&#39; -&gt; out=&quot;do&quot;. M,o,r đẩy vào -&gt; stack[G,o,M,o,r]. &#39;*&#39; lấy &#39;r&#39; -&gt; out=&quot;dor&quot;. n,i đẩy vào -&gt; stack[G,o,M,o,n,i]. &#39;*&#39; lấy &#39;i&#39; -&gt; out=&quot;dori&quot;. &#39;*&#39; lấy &#39;n&#39; -&gt; out=&quot;dorin&quot;. &#39;*&#39; lấy &#39;o&#39; -&gt; out=&quot;dorino&quot;. n,g đẩy vào -&gt; stack[G,o,M,n,g]. &#39;*&#39; lấy &#39;g&#39; -&gt; out=&quot;dorinog&quot;. S,i,r đẩy vào (không bao giờ bị lấy ra, hết đầu vào).<br/>Kết quả in ra màn hình: &quot;dorinog&quot;. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -196,16 +196,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D17/q8.png",
           "options": [
             {
-              "text": "Store a waiting list of printing jobs.|||Store a waiting list of printing jobs."
+              "text": "Store a waiting list of printing jobs.|||Lưu danh sách chờ của các tác vụ in ấn."
             },
             {
-              "text": "Store all variables in a program.|||Store all variables in a program."
+              "text": "Store all variables in a program.|||Lưu tất cả các biến trong một chương trình."
             },
             {
-              "text": "Keeping track of local variables at run time.|||Keeping track of local variables at run time."
+              "text": "Keeping track of local variables at run time.|||Theo dõi các biến cục bộ lúc chạy chương trình."
             },
             {
-              "text": "Undo sequence in a text editor.|||Undo sequence in a text editor."
+              "text": "Undo sequence in a text editor.|||Chuỗi thao tác Undo trong trình soạn thảo văn bản."
             }
           ],
           "correctIndexes": [
@@ -238,7 +238,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Push every non-&#39;*&#39; char; on &#39;*&#39; just pop-and-discard (no write yet). After the whole input is read, pop everything left in the stack and write it (LIFO order).<br/>F,i,l,e,C,o,m,p push -&gt; stack[F,i,l,e,C,o,m,p]. &#39;*&#39; discard p. &#39;*&#39; discard m -&gt; stack[F,i,l,e,C,o]. r,e,s,s push -&gt; stack[F,i,l,e,C,o,r,e,s,s]. &#39;*&#39; discard s -&gt; stack[F,i,l,e,C,o,r,e,s]. i,o,n push -&gt; stack[F,i,l,e,C,o,r,e,s,i,o,n]. &#39;*&#39; discard n. &#39;*&#39; discard o. &#39;*&#39; discard i -&gt; stack[F,i,l,e,C,o,r,e,s].<br/>End of input. Final pop-all writes top-to-bottom: s,e,r,o,C,e,l,i,F -&gt; &quot;seroCeliF&quot;. Matches the scanned answer key (B) — confirmed correct.</p></div><div class=\"ml-vi\"><p>Đẩy mọi ký tự không phải &#39;*&#39; vào stack; gặp &#39;*&#39; thì chỉ lấy ra và BỎ (chưa in). Sau khi đọc hết đầu vào, lấy hết những gì còn lại trong stack và in ra (theo thứ tự LIFO).<br/>F,i,l,e,C,o,m,p đẩy vào -&gt; stack[F,i,l,e,C,o,m,p]. &#39;*&#39; bỏ p. &#39;*&#39; bỏ m -&gt; stack[F,i,l,e,C,o]. r,e,s,s đẩy vào -&gt; stack[F,i,l,e,C,o,r,e,s,s]. &#39;*&#39; bỏ s -&gt; stack[F,i,l,e,C,o,r,e,s]. i,o,n đẩy vào -&gt; stack[F,i,l,e,C,o,r,e,s,i,o,n]. &#39;*&#39; bỏ n. &#39;*&#39; bỏ o. &#39;*&#39; bỏ i -&gt; stack[F,i,l,e,C,o,r,e,s].<br/>Hết đầu vào. Lấy hết ra và in theo thứ tự từ đỉnh xuống: s,e,r,o,C,e,l,i,F -&gt; &quot;seroCeliF&quot;. Khớp đáp án tô trong ảnh gốc (B) — xác nhận đúng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Push every non-&#39;*&#39; char; on &#39;*&#39; just pop-and-discard (no write yet). After the whole input is read, pop everything left in the stack and write it (LIFO order).<br/>F,i,l,e,C,o,m,p push -&gt; stack[F,i,l,e,C,o,m,p]. &#39;*&#39; discard p. &#39;*&#39; discard m -&gt; stack[F,i,l,e,C,o]. r,e,s,s push -&gt; stack[F,i,l,e,C,o,r,e,s,s]. &#39;*&#39; discard s -&gt; stack[F,i,l,e,C,o,r,e,s]. i,o,n push -&gt; stack[F,i,l,e,C,o,r,e,s,i,o,n]. &#39;*&#39; discard n. &#39;*&#39; discard o. &#39;*&#39; discard i -&gt; stack[F,i,l,e,C,o,r,e,s].<br/>End of input. Final pop-all writes top-to-bottom: s,e,r,o,C,e,l,i,F -&gt; &quot;seroCeliF&quot;. Matches the scanned answer key (B) — confirmed correct.</p></div><div class=\"ml-vi\"><p>Đẩy mọi ký tự không phải &#39;*&#39; vào stack; gặp &#39;*&#39; thì chỉ lấy ra và BỎ (chưa in). Sau khi đọc hết đầu vào, lấy hết những gì còn lại trong stack và in ra (theo thứ tự LIFO).<br/>F,i,l,e,C,o,m,p đẩy vào -&gt; stack[F,i,l,e,C,o,m,p]. &#39;*&#39; bỏ p. &#39;*&#39; bỏ m -&gt; stack[F,i,l,e,C,o]. r,e,s,s đẩy vào -&gt; stack[F,i,l,e,C,o,r,e,s,s]. &#39;*&#39; bỏ s -&gt; stack[F,i,l,e,C,o,r,e,s]. i,o,n đẩy vào -&gt; stack[F,i,l,e,C,o,r,e,s,i,o,n]. &#39;*&#39; bỏ n. &#39;*&#39; bỏ o. &#39;*&#39; bỏ i -&gt; stack[F,i,l,e,C,o,r,e,s].<br/>Hết đầu vào. Lấy hết ra và in theo thứ tự từ đỉnh xuống: s,e,r,o,C,e,l,i,F -&gt; &quot;seroCeliF&quot;. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -301,13 +301,13 @@ export default {
               "text": "The operating system detects the infinite recursion because of the &quot;repeated state&quot;|||The operating system detects the infinite recursion because of the &quot;repeated state&quot;"
             },
             {
-              "text": "The run-time stack overflows, halting the program|||The run-time stack overflows, halting the program"
+              "text": "The run-time stack overflows, halting the program|||Ngăn xếp thời gian chạy (run-time stack) bị tràn, khiến chương trình dừng lại"
             },
             {
-              "text": "The program keeps running until you press Ctrl-C|||The program keeps running until you press Ctrl-C"
+              "text": "The program keeps running until you press Ctrl-C|||Chương trình cứ chạy mãi cho tới khi bạn nhấn Ctrl-C"
             },
             {
-              "text": "The results are nondeterministic|||The results are nondeterministic"
+              "text": "The results are nondeterministic|||Kết quả không xác định (nondeterministic)"
             }
           ],
           "correctIndexes": [
@@ -568,16 +568,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D17/q23.png",
           "options": [
             {
-              "text": "Both best  and worst cases  are  O(n^2)|||Both best  and worst cases  are  O(n^2)"
+              "text": "Both best  and worst cases  are  O(n^2)|||Cả trường hợp tốt nhất và xấu nhất đều là O(n^2)"
             },
             {
-              "text": "The best case is  O(n), and the worst case is  O(n^2)|||The best case is  O(n), and the worst case is  O(n^2)"
+              "text": "The best case is  O(n), and the worst case is  O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(n^2)"
             },
             {
-              "text": "The best case is  O(n), and the worst case is  O(nlogn)|||The best case is  O(n), and the worst case is  O(nlogn)"
+              "text": "The best case is  O(n), and the worst case is  O(nlogn)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(nlogn)"
             },
             {
-              "text": "The best case is  O(nlogn), and the worst case is  O(n^2)|||The best case is  O(nlogn), and the worst case is  O(n^2)"
+              "text": "The best case is  O(nlogn), and the worst case is  O(n^2)|||Trường hợp tốt nhất là O(nlogn), trường hợp xấu nhất là O(n^2)"
             }
           ],
           "correctIndexes": [
@@ -697,7 +697,7 @@ export default {
               "text": "sorted linear array|||sorted linear array"
             },
             {
-              "text": "sorted singly linked list|||sorted singly linked list"
+              "text": "sorted singly linked list|||danh sách liên kết đơn đã sắp xếp (sorted singly linked list)"
             },
             {
               "text": "Binary search tree|||Binary search tree"
@@ -754,7 +754,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Array a[0..7]=[6,4,9,10,8,3,7,5]. x=a[low]=6, i=0, j=7.<br/>Scan for i: a[i]&gt;6, checking from current i onward (i=0 fails since a[0]=x itself); a[1]=4 no; a[2]=9&gt;6 stop, i=2.<br/>Scan for j: a[j]&lt;=6, checking from CURRENT j first (j=7): a[7]=5&lt;=6, stop immediately, j=7 (no decrement needed).<br/>i&lt;j (2&lt;7): swap a[2],a[7]: [6,4,5,10,8,3,7,9].<br/>Repeat: scan i from i=2: a[2]=5 no, a[3]=10&gt;6 stop, i=3. Scan j from j=7: a[7]=9 no, a[6]=7 no, a[5]=3&lt;=6 stop, j=5. i&lt;j(3&lt;5): swap a[3],a[5]: [6,4,5,3,8,10,7,9].<br/>Repeat: scan i from i=3: a[3]=3 no, a[4]=8&gt;6 stop, i=4. Scan j from j=5: a[5]=10 no, a[4]=8 no, a[3]=3&lt;=6 stop, j=3. Now i(4)&lt;j(3) is false, loop ends.<br/>Final: swap a[low]=a[0] with a[j]=a[3]: swap a[0](6) and a[3](3): [3,4,5,6,8,10,7,9]. Answer: D. (Cross-checked: this exact scenario with the same array appears in sibling deck CSD201-D15 q41, confirming D.)</p></div><div class=\"ml-vi\"><p>Mảng a[0..7]=[6,4,9,10,8,3,7,5]. x=a[low]=6, i=0, j=7.<br/>Quét i: a[i]&gt;6, kiểm tra từ vị trí i hiện tại (i=0 không thoả vì a[0]=x); a[1]=4 không; a[2]=9&gt;6 dừng, i=2.<br/>Quét j: a[j]&lt;=6, kiểm tra vị trí j HIỆN TẠI trước (j=7): a[7]=5&lt;=6, dừng ngay, j=7 (không cần giảm).<br/>i&lt;j (2&lt;7): hoán đổi a[2],a[7]: [6,4,5,10,8,3,7,9].<br/>Lặp lại: quét i từ i=2: a[2]=5 không, a[3]=10&gt;6 dừng, i=3. Quét j từ j=7: a[7]=9 không, a[6]=7 không, a[5]=3&lt;=6 dừng, j=5. i&lt;j(3&lt;5): hoán đổi a[3],a[5]: [6,4,5,3,8,10,7,9].<br/>Lặp lại: quét i từ i=3: a[3]=3 không, a[4]=8&gt;6 dừng, i=4. Quét j từ j=5: a[5]=10 không, a[4]=8 không, a[3]=3&lt;=6 dừng, j=3. Giờ i(4)&lt;j(3) sai, vòng lặp kết thúc.<br/>Cuối cùng: hoán đổi a[low]=a[0] với a[j]=a[3]: hoán đổi a[0](6) và a[3](3): [3,4,5,6,8,10,7,9]. Đáp án: D. (Đối chiếu: đúng tình huống này với cùng mảng xuất hiện ở đề chị em CSD201-D15 câu 41, xác nhận D.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Array a[0..7]=[6,4,9,10,8,3,7,5]. x=a[low]=6, i=0, j=7.<br/>Scan for i: a[i]&gt;6, checking from current i onward (i=0 fails since a[0]=x itself); a[1]=4 no; a[2]=9&gt;6 stop, i=2.<br/>Scan for j: a[j]&lt;=6, checking from CURRENT j first (j=7): a[7]=5&lt;=6, stop immediately, j=7 (no decrement needed).<br/>i&lt;j (2&lt;7): swap a[2],a[7]: [6,4,5,10,8,3,7,9].<br/>Repeat: scan i from i=2: a[2]=5 no, a[3]=10&gt;6 stop, i=3. Scan j from j=7: a[7]=9 no, a[6]=7 no, a[5]=3&lt;=6 stop, j=5. i&lt;j(3&lt;5): swap a[3],a[5]: [6,4,5,3,8,10,7,9].<br/>Repeat: scan i from i=3: a[3]=3 no, a[4]=8&gt;6 stop, i=4. Scan j from j=5: a[5]=10 no, a[4]=8 no, a[3]=3&lt;=6 stop, j=3. Now i(4)&lt;j(3) is false, loop ends.<br/>Final: swap a[low]=a[0] with a[j]=a[3]: swap a[0](6) and a[3](3): [3,4,5,6,8,10,7,9]. Answer: D. </p></div><div class=\"ml-vi\"><p>Mảng a[0..7]=[6,4,9,10,8,3,7,5]. x=a[low]=6, i=0, j=7.<br/>Quét i: a[i]&gt;6, kiểm tra từ vị trí i hiện tại (i=0 không thoả vì a[0]=x); a[1]=4 không; a[2]=9&gt;6 dừng, i=2.<br/>Quét j: a[j]&lt;=6, kiểm tra vị trí j HIỆN TẠI trước (j=7): a[7]=5&lt;=6, dừng ngay, j=7 (không cần giảm).<br/>i&lt;j (2&lt;7): hoán đổi a[2],a[7]: [6,4,5,10,8,3,7,9].<br/>Lặp lại: quét i từ i=2: a[2]=5 không, a[3]=10&gt;6 dừng, i=3. Quét j từ j=7: a[7]=9 không, a[6]=7 không, a[5]=3&lt;=6 dừng, j=5. i&lt;j(3&lt;5): hoán đổi a[3],a[5]: [6,4,5,3,8,10,7,9].<br/>Lặp lại: quét i từ i=3: a[3]=3 không, a[4]=8&gt;6 dừng, i=4. Quét j từ j=5: a[5]=10 không, a[4]=8 không, a[3]=3&lt;=6 dừng, j=3. Giờ i(4)&lt;j(3) sai, vòng lặp kết thúc.<br/>Cuối cùng: hoán đổi a[low]=a[0] với a[j]=a[3]: hoán đổi a[0](6) và a[3](3): [3,4,5,6,8,10,7,9]. Đáp án: D. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -928,7 +928,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Boundary folding splits the key into groups matching the table&#39;s digit width (2 digits) and REVERSES every other group before adding, as if folding a strip of paper back and forth at each boundary. Groups: 45, 35, 79, 8. Keep group1 and group3 as-is (45, 79); reverse group2 and group4 (35 -&gt; 53, 8 -&gt; 8, a single digit reversed is itself). Sum = 45+53+79+8 = 185. 185 mod 100 = 85. Answer: C. (Cross-checked against the same-method question in sibling deck CSD201-D* — the reverse-alternate-groups convention matches.)</p></div><div class=\"ml-vi\"><p>Gấp biên (boundary folding) chia khoá thành các nhóm khớp với số chữ số của bảng (2 chữ số) và ĐẢO NGƯỢC mỗi nhóm cách quãng trước khi cộng, giống như gấp một dải giấy qua lại tại mỗi đường biên. Các nhóm: 45, 35, 79, 8. Giữ nguyên nhóm1 và nhóm3 (45, 79); đảo ngược nhóm2 và nhóm4 (35 -&gt; 53, 8 -&gt; 8, một chữ số đảo ngược vẫn là chính nó). Tổng = 45+53+79+8 = 185. 185 mod 100 = 85. Đáp án: C. (Đối chiếu với câu hỏi cùng phương pháp ở đề chị em CSD201-D* — quy ước đảo nhóm cách quãng khớp nhau.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Boundary folding splits the key into groups matching the table&#39;s digit width (2 digits) and REVERSES every other group before adding, as if folding a strip of paper back and forth at each boundary. Groups: 45, 35, 79, 8. Keep group1 and group3 as-is (45, 79); reverse group2 and group4 (35 -&gt; 53, 8 -&gt; 8, a single digit reversed is itself). Sum = 45+53+79+8 = 185. 185 mod 100 = 85. Answer: C. </p></div><div class=\"ml-vi\"><p>Gấp biên (boundary folding) chia khoá thành các nhóm khớp với số chữ số của bảng (2 chữ số) và ĐẢO NGƯỢC mỗi nhóm cách quãng trước khi cộng, giống như gấp một dải giấy qua lại tại mỗi đường biên. Các nhóm: 45, 35, 79, 8. Giữ nguyên nhóm1 và nhóm3 (45, 79); đảo ngược nhóm2 và nhóm4 (35 -&gt; 53, 8 -&gt; 8, một chữ số đảo ngược vẫn là chính nó). Tổng = 45+53+79+8 = 185. 185 mod 100 = 85. Đáp án: C. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -937,16 +937,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D17/q38.png",
           "options": [
             {
-              "text": "It removes  the last element  of the list|||It removes  the last element  of the list"
+              "text": "It removes  the last element  of the list|||Nó xoá phần tử cuối cùng của danh sách"
             },
             {
-              "text": "It removes  the first element of the list|||It removes  the first element of the list"
+              "text": "It removes  the first element of the list|||Nó xoá phần tử đầu tiên của danh sách"
             },
             {
-              "text": "It removes  the second element of the list|||It removes  the second element of the list"
+              "text": "It removes  the second element of the list|||Nó xoá phần tử thứ hai của danh sách"
             },
             {
-              "text": "It  returns the first element of the list|||It  returns the first element of the list"
+              "text": "It  returns the first element of the list|||Nó chỉ trả về phần tử đầu tiên của danh sách (không xoá)"
             }
           ],
           "correctIndexes": [
@@ -985,16 +985,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D17/q40.png",
           "options": [
             {
-              "text": "The program keeps running until you press Ctrl-C|||The program keeps running until you press Ctrl-C"
+              "text": "The program keeps running until you press Ctrl-C|||Chương trình cứ chạy mãi cho tới khi bạn nhấn Ctrl-C"
             },
             {
-              "text": "The run-time stack overflows, halting the program|||The run-time stack overflows, halting the program"
+              "text": "The run-time stack overflows, halting the program|||Ngăn xếp thời gian chạy (run-time stack) bị tràn, khiến chương trình dừng lại"
             },
             {
               "text": "The operating system detects the infinite recursion because of the &quot;repeated state&quot;|||The operating system detects the infinite recursion because of the &quot;repeated state&quot;"
             },
             {
-              "text": "The results are nondeterministic|||The results are nondeterministic"
+              "text": "The results are nondeterministic|||Kết quả không xác định (nondeterministic)"
             }
           ],
           "correctIndexes": [
@@ -1009,13 +1009,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D17/q41.png",
           "options": [
             {
-              "text": "Store all variables in a program.|||Store all variables in a program."
+              "text": "Store all variables in a program.|||Lưu tất cả các biến trong một chương trình."
             },
             {
-              "text": "Undo sequence in a text editor.|||Undo sequence in a text editor."
+              "text": "Undo sequence in a text editor.|||Chuỗi thao tác Undo trong trình soạn thảo văn bản."
             },
             {
-              "text": "Store a waiting list of printing jobs.|||Store a waiting list of printing jobs."
+              "text": "Store a waiting list of printing jobs.|||Lưu danh sách chờ của các tác vụ in ấn."
             },
             {
               "text": "Multi-programming.|||Multi-programming."
@@ -1072,7 +1072,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Shift folding splits the key into groups matching the table&#39;s digit width (2 digits, since TSize=100) and simply ADDS them together (no reversing), then takes the result mod TSize. Groups: 43, 35, 59. Sum = 43+35+59 = 137. 137 mod 100 = 37. Answer: B. (Cross-checked against the same-method question in sibling decks — plain sum, no reversal, matches.)</p></div><div class=\"ml-vi\"><p>Gấp dịch (shift folding) chia khoá thành các nhóm khớp với số chữ số của bảng (2 chữ số, vì TSize=100) và CỘNG đơn giản chúng lại (không đảo ngược), rồi lấy kết quả mod TSize. Các nhóm: 43, 35, 59. Tổng = 43+35+59 = 137. 137 mod 100 = 37. Đáp án: B. (Đối chiếu với câu hỏi cùng phương pháp ở đề chị em — cộng thẳng, không đảo ngược, khớp nhau.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Shift folding splits the key into groups matching the table&#39;s digit width (2 digits, since TSize=100) and simply ADDS them together (no reversing), then takes the result mod TSize. Groups: 43, 35, 59. Sum = 43+35+59 = 137. 137 mod 100 = 37. Answer: B. </p></div><div class=\"ml-vi\"><p>Gấp dịch (shift folding) chia khoá thành các nhóm khớp với số chữ số của bảng (2 chữ số, vì TSize=100) và CỘNG đơn giản chúng lại (không đảo ngược), rồi lấy kết quả mod TSize. Các nhóm: 43, 35, 59. Tổng = 43+35+59 = 137. 137 mod 100 = 37. Đáp án: B. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1105,16 +1105,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D17/q45.png",
           "options": [
             {
-              "text": "Both best  and worst cases  are  O(nlogn)|||Both best  and worst cases  are  O(nlogn)"
+              "text": "Both best  and worst cases  are  O(nlogn)|||Cả trường hợp tốt nhất và xấu nhất đều là O(nlogn)"
             },
             {
-              "text": "The best case is  O(n), and the worst case is  O(nlogn)|||The best case is  O(n), and the worst case is  O(nlogn)"
+              "text": "The best case is  O(n), and the worst case is  O(nlogn)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(nlogn)"
             },
             {
-              "text": "Best  case  is  O(nlogn) ,  the worst case is  O(n^2)|||Best  case  is  O(nlogn) ,  the worst case is  O(n^2)"
+              "text": "Best  case  is  O(nlogn) ,  the worst case is  O(n^2)|||Trường hợp tốt nhất là O(nlogn), trường hợp xấu nhất là O(n^2)"
             },
             {
-              "text": "The best case is  O(n), and the worst case is  O(n^2)|||The best case is  O(n), and the worst case is  O(n^2)"
+              "text": "The best case is  O(n), and the worst case is  O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(n^2)"
             }
           ],
           "correctIndexes": [
@@ -1153,16 +1153,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D17/q47.png",
           "options": [
             {
-              "text": "The tree is neither complete nor full.|||The tree is neither complete nor full."
+              "text": "The tree is neither complete nor full.|||Cây không đầy đủ (complete) cũng không hoàn chỉnh (full)."
             },
             {
-              "text": "The tree is full but not complete.|||The tree is full but not complete."
+              "text": "The tree is full but not complete.|||Cây hoàn chỉnh (full) nhưng không đầy đủ (complete)."
             },
             {
-              "text": "The tree is both full and complete.|||The tree is both full and complete."
+              "text": "The tree is both full and complete.|||Cây vừa hoàn chỉnh (full) vừa đầy đủ (complete)."
             },
             {
-              "text": "The tree is complete but not full.|||The tree is complete but not full."
+              "text": "The tree is complete but not full.|||Cây đầy đủ (complete) nhưng không hoàn chỉnh (full)."
             }
           ],
           "correctIndexes": [

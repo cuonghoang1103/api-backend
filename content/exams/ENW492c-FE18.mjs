@@ -123,7 +123,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "<div class=\"ml-en\"><p>In paragraph [7], the author (Note: this source's transcription is missing paragraphs 6-7 of the original essay; this question's answer follows the community answer key, and the explanation reasons from the visible text and the structure of the other options.)</p></div><div class=\"ml-vi\"><p>Ở đoạn [7], tác giả (Lưu ý: bản chép lại của nguồn này thiếu đoạn 6-7 của bài luận gốc; đáp án của câu này theo đáp án cộng đồng, phần giải thích suy luận từ văn bản còn lại và cấu trúc các phương án khác.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In paragraph [7], the author (Paragraphs 6 and 7 are missing in the original picture.)</p></div><div class=\"ml-vi\"><p>Ở đoạn [7], tác giả (Ảnh đề gốc thiếu đoạn 6 và 7.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/ENW492c/FE18/q1.png",
           "options": [
             {
@@ -171,7 +171,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "<div class=\"ml-en\"><p>Which of the following options is the topic sentence of paragraph [6]? (Note: this source's transcription is missing paragraphs 6-7 of the original essay; this question's answer follows the community answer key, and the explanation reasons from the visible text and the structure of the other options.)</p></div><div class=\"ml-vi\"><p>Câu nào sau đây là câu chủ đề của đoạn [6]? (Lưu ý: bản chép lại của nguồn này thiếu đoạn 6-7 của bài luận gốc; đáp án của câu này theo đáp án cộng đồng, phần giải thích suy luận từ văn bản còn lại và cấu trúc các phương án khác.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of the following options is the topic sentence of paragraph [6]? (Paragraphs 6 and 7 are missing in the original picture.)</p></div><div class=\"ml-vi\"><p>Câu nào sau đây là câu chủ đề của đoạn [6]? (Ảnh đề gốc thiếu đoạn 6 và 7.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/ENW492c/FE18/q1.png",
           "options": [
             {

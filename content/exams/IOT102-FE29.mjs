@@ -226,7 +226,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer; &#39;Management system&#39; consistent with the guess made in IOT102-FE26/28. Needs review.</p></div><div class=\"ml-vi\"><p>Không có đáp án đánh dấu trong ảnh nguồn để đối chiếu; &#39;Hệ thống quản lý&#39; nhất quán với phỏng đoán ở IOT102-FE26/28. Cần xem lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&#39;Management system&#39; consistent with the guess made in IOT102-FE26/28.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>&#39;Hệ thống quản lý&#39; nhất quán với phỏng đoán ở IOT102-FE26/28.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

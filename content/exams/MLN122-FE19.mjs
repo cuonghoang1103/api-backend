@@ -1378,7 +1378,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is the definition of conventional (fiat) money — money whose nominal value/purchasing power as a means of payment far exceeds its intrinsic value/production cost, unlike gold money. Note: sibling exam decks are not fully consistent between &quot;conventional money&quot; and &quot;token money&quot; for this exact question, so confidence is only low-to-medium.</p></div><div class=\"ml-vi\"><p>Đây là định nghĩa của tiền quy ước — loại tiền có giá trị/sức mua danh nghĩa với tư cách phương tiện thanh toán vượt xa giá trị nội tại/chi phí sản xuất, khác với tiền vàng. Lưu ý: các đề chị em không thống nhất hoàn toàn giữa &quot;tiền quy ước&quot; và &quot;tiền tượng trưng&quot; cho đúng câu hỏi này, nên độ tin cậy chỉ ở mức thấp/trung bình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This is the definition of conventional (fiat) money — money whose nominal value/purchasing power as a means of payment far exceeds its intrinsic value/production cost, unlike gold money. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Đây là định nghĩa của tiền quy ước — loại tiền có giá trị/sức mua danh nghĩa với tư cách phương tiện thanh toán vượt xa giá trị nội tại/chi phí sản xuất, khác với tiền vàng. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

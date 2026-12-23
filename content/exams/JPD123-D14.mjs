@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>山に登りました (climbed the mountain) is the natural verb for &#39;went up to a nearby mountain with a friend&#39; — つくりました (made), あいました (met) and はいりました (entered) don&#39;t fit this context. Note: the source screenshot also shows a second reading-comprehension question (about the view from the mountain) and a second blank ② (about eating the obento), sharing this single image; they are not separately scored as their own line in this bank because they share one source image with no distinct image mapping.</p></div><div class=\"ml-vi\"><p>「山に登りました」(leo lên núi) là động từ hợp lý cho việc &#39;cùng bạn lên núi gần đó&#39;; つくりました (làm), あいました (gặp), はいりました (vào) không phù hợp ngữ cảnh. Ghi chú: ảnh nguồn còn hiển thị thêm một câu hỏi đọc hiểu khác (về phong cảnh nhìn từ núi) và chỗ trống ② (về việc ăn cơm hộp) trong cùng một ảnh; hai câu này không được tách thành dòng riêng trong ngân hàng câu hỏi vì chung một ảnh nguồn, không có ảnh riêng để ánh xạ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>山に登りました (climbed the mountain) is the natural verb for &#39;went up to a nearby mountain with a friend&#39; — つくりました (made), あいました (met) and はいりました (entered) don&#39;t fit this context. </p></div><div class=\"ml-vi\"><p>「山に登りました」(leo lên núi) là động từ hợp lý cho việc &#39;cùng bạn lên núi gần đó&#39;; つくりました (làm), あいました (gặp), はいりました (vào) không phù hợp ngữ cảnh. </p></div>"
         },
         {
           "kind": "MCQ",

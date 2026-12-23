@@ -760,7 +760,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The functions of measure of value, accumulation/store of value, and world money require money to have full intrinsic value (gold), whereas the functions of medium of circulation and means of payment can be performed by token money (paper/credit money). Confirmed against the identical question in sibling deck FE1 and consistent with FE20.</p></div><div class=\"ml-vi\"><p>Chức năng thước đo giá trị, chức năng tích lũy/cất trữ và chức năng tiền tệ thế giới đòi hỏi tiền phải có đầy đủ giá trị thực (tiền vàng); còn chức năng phương tiện lưu thông và phương tiện thanh toán có thể do tiền dấu hiệu (tiền giấy, tiền tín dụng) đảm nhận. Đã đối chiếu khớp với câu hỏi giống hệt ở đề chị em FE1 và nhất quán với FE20.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The functions of measure of value, accumulation/store of value, and world money require money to have full intrinsic value (gold), whereas the functions of medium of circulation and means of payment can be performed by token money (paper/credit money). Confirmed against the identical question in sibling deck FE1 and consistent with FE20.</p></div><div class=\"ml-vi\"><p>Chức năng thước đo giá trị, chức năng tích lũy/cất trữ và chức năng tiền tệ thế giới đòi hỏi tiền phải có đầy đủ giá trị thực (tiền vàng); còn chức năng phương tiện lưu thông và phương tiện thanh toán có thể do tiền dấu hiệu (tiền giấy, tiền tín dụng) đảm nhận. </p></div>"
         },
         {
           "kind": "MCQ",

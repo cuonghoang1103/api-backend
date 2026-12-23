@@ -256,7 +256,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 5 in the source deck. position: fixed pins an element to the viewport so it stays visible while scrolling.</p></div><div class=\"ml-vi\"><p>Câu này trùng với câu 5 trong bộ đề gốc. position: fixed neo phần tử theo viewport nên nó luôn hiển thị khi cuộn trang.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>position: fixed pins an element to the viewport so it stays visible while scrolling.</p></div><div class=\"ml-vi\"><p>Câu này trùng với câu 5 trong bộ đề gốc. position: fixed neo phần tử theo viewport nên nó luôn hiển thị khi cuộn trang.</p></div>"
         },
         {
           "kind": "MCQ",

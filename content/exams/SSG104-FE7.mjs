@@ -303,9 +303,9 @@ export default {
           ],
           "correctIndexes": [
             0,
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Using logic centers on reasoning: evaluating whether an argument&#39;s premises support its conclusion (strength of arguments) and examining the underlying reasons/premises behind a claim. Collecting data is research, not logic itself, and distinguishing true/false information is closer to fact-checking.</p></div><div class=\"ml-vi\"><p>Sử dụng logic tập trung vào lập luận: đánh giá xem lập luận có vững chắc hay không (tiền đề có hỗ trợ kết luận không) và xem xét các lý do/nguyên nhân nền tảng đằng sau một khẳng định. Thu thập dữ liệu thuộc về nghiên cứu chứ không phải bản chất của logic, còn phân biệt đúng/sai thiên về kiểm chứng sự kiện hơn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The slides say: using logic, a person evaluates arguments and strives to distinguish between truth and falsehood. Those are the two answers. (Course slides.)</p></div><div class=\"ml-vi\"><p>Slide viết: dùng logic, ta đánh giá lập luận và cố phân biệt đúng với sai. Đó là hai đáp án. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -327,9 +327,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Defining a problem thoroughly requires more than describing it: it also means gathering supporting details, identifying the goals you want to achieve, and collecting relevant information/facts — the most complete combination among the options.</p></div><div class=\"ml-vi\"><p>Xác định vấn đề một cách đầy đủ không chỉ dừng ở việc mô tả vấn đề, mà còn cần thu thập chi tiết hỗ trợ, xác định mục tiêu muốn đạt được, và thu thập thông tin/sự kiện liên quan — đây là tổ hợp đầy đủ nhất trong các lựa chọn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The slide &quot;Define the problem&quot; has four lines: identify the problem, provide as many supporting details as possible, provide examples, organize the information logically. Goals and facts belong to later steps. (Course slides.)</p></div><div class=\"ml-vi\"><p>Slide &quot;Define the problem&quot; có đúng bốn dòng: nêu vấn đề, đưa càng nhiều chi tiết càng tốt, cho ví dụ, sắp xếp thông tin hợp lý. Mục tiêu và dữ kiện thuộc các bước sau. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

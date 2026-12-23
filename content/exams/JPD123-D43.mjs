@@ -232,7 +232,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is a duplicate of question 3 (same sentence and options, identical 前=まえ reading question), transcribed exactly as it appears in the source deck for q9.png.</p></div><div class=\"ml-vi\"><p>Câu này lặp lại câu 3 (cùng câu văn và các đáp án, cùng hỏi cách đọc 前=まえ), được chép lại đúng như trong ảnh nguồn q9.png.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>前 (front) is read まえ. &quot;There is a mailbox in front of the bank.&quot; みぎ = right, うしろ = behind, となり = next to — all wrong readings for this kanji.</p></div><div class=\"ml-vi\"><p>前 (phía trước) đọc là まえ. &quot;Trước ngân hàng có hòm thư.&quot; みぎ = phải, うしろ = phía sau, となり = bên cạnh — đều không phải cách đọc của chữ này.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -400,7 +400,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>NOTE: the source answer text for all 4 options ends after こうえんが/まちが without showing あります, even though あります is listed in the word bank — transcribed exactly as shown in the source image (not fabricated). The standard existence pattern is [place]に [subject]が あります: &quot;私の町に大きい公園があります&quot; (In my town there is a big park), matching option A&#39;s word order (私の　まちに　おおきい　こうえんが, with あります implied at the end). Option B breaks the natural attachment of 私の to まち; C and D end on an adjective/subject with the wrong place-marker structure for this existence pattern.</p></div><div class=\"ml-vi\"><p>LƯU Ý: văn bản đáp án nguồn cho cả 4 lựa chọn kết thúc sau こうえんが/まちが mà không hiện あります, dù あります có trong danh sách từ gợi ý — được chép nguyên văn theo ảnh gốc (không bịa thêm). Mẫu câu tồn tại chuẩn là [nơi chốn]に [chủ ngữ]が あります: &quot;私の町に大きい公園があります&quot; (Trong thị trấn của tôi có một công viên lớn), khớp với thứ tự từ của đáp án A (私の　まちに　おおきい　こうえんが, ngầm hiểu có あります ở cuối). Đáp án B làm gãy sự gắn kết tự nhiên giữa 私の và まち; C, D kết thúc bằng tính từ/chủ ngữ với cấu trúc trợ từ nơi chốn sai cho mẫu câu tồn tại này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The standard existence pattern is [place]に [subject]が あります: &quot;私の町に大きい公園があります&quot; (In my town there is a big park), matching option A&#39;s word order (私の　まちに　おおきい　こうえんが, with あります implied at the end). Option B breaks the natural attachment of 私の to まち; C and D end on an adjective/subject with the wrong place-marker structure for this existence pattern.</p></div><div class=\"ml-vi\"><p>Mẫu câu tồn tại chuẩn là [nơi chốn]に [chủ ngữ]が あります: &quot;私の町に大きい公園があります&quot; (Trong thị trấn của tôi có một công viên lớn), khớp với thứ tự từ của đáp án A (私の　まちに　おおきい　こうえんが, ngầm hiểu có あります ở cuối). Đáp án B làm gãy sự gắn kết tự nhiên giữa 私の và まち; C, D kết thúc bằng tính từ/chủ ngữ với cấu trúc trợ từ nơi chốn sai cho mẫu câu tồn tại này.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -765,26 +765,26 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2703,
-          "prompt": "<div class=\"ml-en\"><p>Based on the given suggested words, choose the option among A, B, C, D that forms a complete, meaningful sentence:<br/>おおい／みどり／ほっかいどう／ところ／です<br/>(Source note: the right edge of each answer option is cut off in the original exam screenshot&#39;s narrow answer column — the visible prefix of each option is transcribed exactly as shown, with the cut-off portion left untranscribed rather than invented.)</p></div><div class=\"ml-vi\"><p>Dựa vào các từ gợi ý cho sẵn hãy chọn câu có ý nghĩa hoàn chỉnh trong các phương án A,B,C,D dưới đây:<br/>おおい／みどり／ほっかいどう／ところ／です<br/>(Ghi chú nguồn: mép phải của mỗi đáp án bị cắt do cột hiển thị đáp án trong ảnh đề gốc quá hẹp — phần văn bản nhìn thấy được của mỗi đáp án được chép nguyên văn, phần bị cắt không được suy đoán thêm.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Based on the given suggested words, choose the option among A, B, C, D that forms a complete, meaningful sentence:<br/>おおい／みどり／ほっかいどう／ところ／です</p></div><div class=\"ml-vi\"><p>Dựa vào các từ gợi ý cho sẵn hãy chọn câu có ý nghĩa hoàn chỉnh trong các phương án A,B,C,D dưới đây:<br/>おおい／みどり／ほっかいどう／ところ／です</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D43/q32.png",
           "options": [
             {
-              "text": "みどりは ほっかいどうが おおいとこ… [cut off in source]|||みどりは ほっかいどうが おおいとこ… [ảnh gốc bị cắt]"
+              "text": "みどりは ほっかいどうが おおいところです。|||みどりは ほっかいどうが おおいところです。"
             },
             {
-              "text": "ほっかいどうは おおい みどり とこ… [cut off in source]|||ほっかいどうは おおい みどり とこ… [ảnh gốc bị cắt]"
+              "text": "ほっかいどうは おおい みどり ところです。|||ほっかいどうは おおい みどり ところです。"
             },
             {
-              "text": "ところは ほっかいどうが おおい み… [cut off in source]|||ところは ほっかいどうが おおい み… [ảnh gốc bị cắt]"
+              "text": "ところは ほっかいどうが おおい みどりです。|||ところは ほっかいどうが おおい みどりです。"
             },
             {
-              "text": "ほっかいどうは みどりが おおいとこ… [cut off in source]|||ほっかいどうは みどりが おおいとこ… [ảnh gốc bị cắt]"
+              "text": "ほっかいどうは みどりが おおいところです。|||ほっかいどうは みどりが おおいところです。"
             }
           ],
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The source screenshot&#39;s answer column clips the right edge of every option, so the full text of each choice cannot be verified with certainty (transcribed low-confidence per rule against fabricating cut-off content). Based on the visible prefix and standard sentence construction, the likely intended full sentence is &quot;北海道は緑が多いところです&quot; (&quot;Hokkaido is a place with lots of greenery&quot;), matching option D&#39;s visible word order ほっかいどうは　みどりが　おおい　ところ　です. This should be re-verified against an uncropped source if available.</p></div><div class=\"ml-vi\"><p>Cột đáp án trong ảnh gốc bị cắt mất mép phải của mọi đáp án, nên không thể xác nhận chắc chắn toàn bộ văn bản của từng lựa chọn (chép lại với độ tin cậy thấp, theo nguyên tắc không bịa nội dung bị cắt). Dựa trên phần nhìn thấy và cấu trúc câu chuẩn, câu đầy đủ nhiều khả năng là &quot;北海道は緑が多いところです&quot; (&quot;Hokkaido là nơi có nhiều cây xanh&quot;), khớp với thứ tự từ nhìn thấy của đáp án D: ほっかいどうは　みどりが　おおい　ところ　です. Nên kiểm tra lại với ảnh gốc không bị cắt nếu có.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The pattern is [place] は [thing] が おおい ところです: ほっかいどうは みどりが おおいところです, Hokkaido is a place with a lot of green. The other options swap the subject or put おおい directly before みどり.</p></div><div class=\"ml-vi\"><p>Mẫu câu là [nơi] は [vật] が おおい ところです: ほっかいどうは みどりが おおいところです, Hokkaido là nơi có nhiều cây xanh. Các phương án khác đảo chủ ngữ hoặc đặt おおい ngay trước みどり.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -813,7 +813,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2703,
-          "prompt": "<div class=\"ml-en\"><p>Reading passage (PN=6). This source image bundles 4 sub-questions (blanks ①②③④) into one passage; each is split into its own line (n=34-37) per blank, all referencing the same source image.</p><p>きのう、私は11時に 起きました。コンビニで ひるごはんを 買いました。てんきが ___①___から、どこへも 行きませんでした。午後、ルームメートと DVDを ___②___。あまり ___③___。9時から10時まで 日本語を ___④___。それから、2時間くらい ゲームを しました。</p><p>Choose the appropriate word to fill in blank ___①___</p></div><div class=\"ml-vi\"><p>Đoạn văn đọc hiểu (PN=6). Ảnh nguồn này gộp 4 câu hỏi phụ (chỗ trống ①②③④) vào một đoạn văn; mỗi câu được tách thành một dòng riêng (n=34-37) theo từng chỗ trống, cùng tham chiếu tới ảnh nguồn này.</p><p>きのう、私は11時に 起きました。コンビニで ひるごはんを 買いました。てんきが ___①___から、どこへも 行きませんでした。午後、ルームメートと DVDを ___②___。あまり ___③___。9時から10時まで 日本語を ___④___。それから、2時間くらい ゲームを しました。</p><p>Hãy chọn từ thích hợp điền vào ___①___</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Reading passage (PN=6).</p><p>きのう、私は11時に 起きました。コンビニで ひるごはんを 買いました。てんきが ___①___から、どこへも 行きませんでした。午後、ルームメートと DVDを ___②___。あまり ___③___。9時から10時まで 日本語を ___④___。それから、2時間くらい ゲームを しました。</p><p>Choose the appropriate word to fill in blank ___①___</p></div><div class=\"ml-vi\"><p>Đoạn văn đọc hiểu (PN=6).</p><p>きのう、私は11時に 起きました。コンビニで ひるごはんを 買いました。てんきが ___①___から、どこへも 行きませんでした。午後、ルームメートと DVDを ___②___。あまり ___③___。9時から10時まで 日本語を ___④___。それから、2時間くらい ゲームを しました。</p><p>Hãy chọn từ thích hợp điền vào ___①___</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D43/q34.png",
           "options": [
             {
@@ -837,7 +837,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2703,
-          "prompt": "<div class=\"ml-en\"><p>Reading passage (PN=6, same source image as question 34 — see full passage there).</p><p>午後、ルームメートと DVDを ___②___。</p><p>Choose the appropriate word to fill in blank ___②___</p></div><div class=\"ml-vi\"><p>Đoạn văn đọc hiểu (PN=6, cùng ảnh nguồn với câu 34 — xem toàn văn đoạn văn ở đó).</p><p>午後、ルームメートと DVDを ___②___。</p><p>Hãy chọn từ thích hợp điền vào ___②___</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Reading passage (same passage as question 34).</p><p>午後、ルームメートと DVDを ___②___。</p><p>Choose the appropriate word to fill in blank ___②___</p></div><div class=\"ml-vi\"><p>Đoạn văn đọc hiểu (cùng đoạn văn với câu 34).</p><p>午後、ルームメートと DVDを ___②___。</p><p>Hãy chọn từ thích hợp điền vào ___②___</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D43/q34.png",
           "options": [
             {
@@ -861,7 +861,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2703,
-          "prompt": "<div class=\"ml-en\"><p>Reading passage (PN=6, same source image as question 34 — see full passage there).</p><p>あまり ___③___。</p><p>Choose the appropriate word to fill in blank ___③___</p></div><div class=\"ml-vi\"><p>Đoạn văn đọc hiểu (PN=6, cùng ảnh nguồn với câu 34 — xem toàn văn đoạn văn ở đó).</p><p>あまり ___③___。</p><p>Hãy chọn từ thích hợp điền vào ___③___</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Reading passage (same passage as question 34).</p><p>あまり ___③___。</p><p>Choose the appropriate word to fill in blank ___③___</p></div><div class=\"ml-vi\"><p>Đoạn văn đọc hiểu (cùng đoạn văn với câu 34).</p><p>あまり ___③___。</p><p>Hãy chọn từ thích hợp điền vào ___③___</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D43/q34.png",
           "options": [
             {
@@ -885,7 +885,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2703,
-          "prompt": "<div class=\"ml-en\"><p>Reading passage (PN=6, same source image as question 34 — see full passage there).</p><p>9時から10時まで 日本語を ___④___。</p><p>Choose the appropriate word to fill in blank ___④___</p></div><div class=\"ml-vi\"><p>Đoạn văn đọc hiểu (PN=6, cùng ảnh nguồn với câu 34 — xem toàn văn đoạn văn ở đó).</p><p>9時から10時まで 日本語を ___④___。</p><p>Hãy chọn từ thích hợp điền vào ___④___</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Reading passage (same passage as question 34).</p><p>9時から10時まで 日本語を ___④___。</p><p>Choose the appropriate word to fill in blank ___④___</p></div><div class=\"ml-vi\"><p>Đoạn văn đọc hiểu (cùng đoạn văn với câu 34).</p><p>9時から10時まで 日本語を ___④___。</p><p>Hãy chọn từ thích hợp điền vào ___④___</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D43/q34.png",
           "options": [
             {

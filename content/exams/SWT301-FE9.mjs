@@ -1207,7 +1207,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>[Question about a performance testing tool] Which of the following is NOT a function/use of a performance testing tool? (Note: stem text on the scan is partially garbled/mis-rendered as &#39;The vendor contractor to write the initial scripts&#39;)</p></div><div class=\"ml-vi\"><p>[Câu hỏi về công cụ kiểm thử hiệu năng] Điều nào sau đây KHÔNG phải là chức năng/công dụng của công cụ kiểm thử hiệu năng? (Lưu ý: phần đề bài trên ảnh scan bị lỗi/hiển thị nhầm thành &#39;The vendor contractor to write the initial scripts&#39;)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of the following is NOT a task of a performance testing tool? (The question sentence is broken in the original picture.)</p></div><div class=\"ml-vi\"><p>Việc nào sau đây KHÔNG phải của công cụ kiểm thử hiệu năng? (Ảnh đề gốc bị lỗi ở câu hỏi.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE9/q51.png",
           "options": [
             {
@@ -1229,7 +1229,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Performance testing tools measure response time and transaction rates, simulate many users and generate many transactions. Recovery testing is not a function of a performance tool. (Stem partially unreadable on scan.)</p></div><div class=\"ml-vi\"><p>Công cụ kiểm thử hiệu năng đo thời gian phản hồi, tốc độ giao dịch, mô phỏng nhiều người dùng và sinh nhiều giao dịch. Kiểm thử phục hồi không phải chức năng của công cụ hiệu năng. (Đề bài trên ảnh scan không đọc rõ.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Performance testing tools measure response time and transaction rates, simulate many users and generate many transactions. Recovery testing is not a function of a performance tool. (Stem partially unreadable on scan.)</p></div><div class=\"ml-vi\"><p>Công cụ kiểm thử hiệu năng đo thời gian phản hồi, tốc độ giao dịch, mô phỏng nhiều người dùng và sinh nhiều giao dịch. Kiểm thử phục hồi không phải chức năng của công cụ hiệu năng. </p></div>"
         },
         {
           "kind": "MCQ",

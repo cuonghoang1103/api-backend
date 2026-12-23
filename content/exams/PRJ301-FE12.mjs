@@ -43,7 +43,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Since the form uses method=&quot;POST&quot; and HttpServlet&#39;s default service() dispatches POST requests to doPost(HttpServletRequest, HttpServletResponse), matching the checked source answer.</p></div><div class=\"ml-vi\"><p>Vì form dùng method=&quot;POST&quot; và service() mặc định của HttpServlet điều phối request POST tới doPost(HttpServletRequest, HttpServletResponse), khớp với đáp án đánh dấu trong ảnh nguồn. Ghi chú: ảnh nguồn q1+q2 của đề này là MỘT câu bị chụp thành 2 file (đối chiếu thư mục nguồn: 51 file ảnh nhưng chỉ 50 câu thật), đã gộp lại thành một mục duy nhất ở đây.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Since the form uses method=&quot;POST&quot; and HttpServlet&#39;s default service() dispatches POST requests to doPost(HttpServletRequest, HttpServletResponse), matching the checked source answer.</p></div><div class=\"ml-vi\"><p>Vì form dùng method=&quot;POST&quot; và service() mặc định của HttpServlet điều phối request POST tới doPost(HttpServletRequest, HttpServletResponse), khớp với đáp án đánh dấu trong ảnh nguồn. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -349,7 +349,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is the exact textbook definition of a Cookie (name, single value, comment/path/domain/maxAge/version attributes — matching the Cookie class fields). The source image shows a checkmark on &#39;Session&#39; but that is incorrect — a session has no path/domain qualifiers.</p></div><div class=\"ml-vi\"><p>Đây chính là định nghĩa sách giáo khoa của Cookie (tên, một giá trị, thuộc tính comment/path/domain/maxAge/version — khớp các field của lớp Cookie). Ảnh nguồn đánh dấu &#39;Session&#39; nhưng SAI — session không có path/domain qualifier.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This is the exact textbook definition of a Cookie (name, single value, comment/path/domain/maxAge/version attributes — matching the Cookie class fields). </p></div><div class=\"ml-vi\"><p>Đây chính là định nghĩa sách giáo khoa của Cookie (tên, một giá trị, thuộc tính comment/path/domain/maxAge/version — khớp các field của lớp Cookie). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -373,7 +373,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Session timeout can genuinely be controlled all three ways simultaneously (container global default, web app&#39;s web.xml session-timeout, and per-session setMaxInactiveInterval()) — so &#39;All of the others&#39; is correct. The source image shows a checkmark on &#39;Web Application Default&#39; only, but that is incomplete — all three mechanisms are valid.</p></div><div class=\"ml-vi\"><p>Session timeout thực sự có thể kiểm soát bằng cả ba cách đồng thời (mặc định toàn cục container, session-timeout trong web.xml của web app, và setMaxInactiveInterval() riêng từng session) — nên &#39;Tất cả các cái trên&#39; mới đúng. Ảnh nguồn chỉ đánh dấu &#39;Web Application Default&#39; nhưng chưa đầy đủ — cả ba cơ chế đều hợp lệ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Session timeout can genuinely be controlled all three ways simultaneously (container global default, web app&#39;s web.xml session-timeout, and per-session setMaxInactiveInterval()) — so &#39;All of the others&#39; is correct. </p></div><div class=\"ml-vi\"><p>Session timeout thực sự có thể kiểm soát bằng cả ba cách đồng thời (mặc định toàn cục container, session-timeout trong web.xml của web app, và setMaxInactiveInterval() riêng từng session) — nên &#39;Tất cả các cái trên&#39; mới đúng. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -397,7 +397,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not independently verified — the source image&#39;s actual answer options were not visible in the captured crop (cut off). EVAL_PAGE is not a valid doStartTag() return constant (it belongs to doEndTag()), and doEndTag() returning SKIP_PAGE would stop the page from being sent further, so &#39;only START displayed&#39; was reconstructed as the most plausible outcome. Needs review against the original source.</p></div><div class=\"ml-vi\"><p>Chưa xác minh độc lập — các lựa chọn đáp án thật trong ảnh nguồn không hiện đủ trong ảnh chụp (bị cắt). EVAL_PAGE không phải hằng số hợp lệ cho doStartTag() (nó thuộc về doEndTag()), và doEndTag() trả SKIP_PAGE sẽ dừng gửi tiếp trang, nên &#39;chỉ hiển thị START&#39; được dựng lại như kết quả khả dĩ nhất. Cần xem lại đối chiếu ảnh nguồn gốc.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Not independently verified — the source image&#39;s actual answer options were not visible in the captured crop (cut off). EVAL_PAGE is not a valid doStartTag() return constant (it belongs to doEndTag()), and doEndTag() returning SKIP_PAGE would stop the page from being sent further, so &#39;only START displayed&#39; was reconstructed as the most plausible outcome. against the original source.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Chưa xác minh độc lập — các lựa chọn đáp án thật trong ảnh nguồn không hiện đủ trong ảnh chụp (bị cắt). EVAL_PAGE không phải hằng số hợp lệ cho doStartTag() (nó thuộc về doEndTag()), và doEndTag() trả SKIP_PAGE sẽ dừng gửi tiếp trang, nên &#39;chỉ hiển thị START&#39; được dựng lại như kết quả khả dĩ nhất. đối chiếu ảnh nguồn gốc.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -418,7 +418,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not independently verified — analysis suggests all three statements are technically accurate (A: application scope doesn&#39;t cross app boundaries; B: page is typed java.lang.Object per JSP spec; C: findAttribute() does search page scope first, shadowing a same-named session attribute), making it unclear which is truly &#39;incorrect&#39;. Kept the source&#39;s marked answer (C) since domain analysis could not clearly refute it. Needs review.</p></div><div class=\"ml-vi\"><p>Chưa xác minh độc lập — phân tích cho thấy cả ba phát biểu đều có vẻ đúng về mặt kỹ thuật (A: application scope không vượt ranh giới ứng dụng; B: page có kiểu java.lang.Object theo đặc tả JSP; C: findAttribute() thực sự tìm page scope trước, che khuất session attribute cùng tên), nên không rõ phát biểu nào thực sự &#39;sai&#39;. Giữ đáp án đánh dấu trong ảnh nguồn (C) vì phân tích chuyên môn không bác bỏ được rõ ràng. Cần xem lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Not independently verified — analysis suggests all three statements are technically accurate (A: application scope doesn&#39;t cross app boundaries; B: page is typed java.lang.Object per JSP spec; C: findAttribute() does search page scope first, shadowing a same-named session attribute), making it unclear which is truly &#39;incorrect&#39;. Kept the source&#39;s marked answer (C) since domain analysis could not clearly refute it.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Chưa xác minh độc lập — phân tích cho thấy cả ba phát biểu đều có vẻ đúng về mặt kỹ thuật (A: application scope không vượt ranh giới ứng dụng; B: page có kiểu java.lang.Object theo đặc tả JSP; C: findAttribute() thực sự tìm page scope trước, che khuất session attribute cùng tên), nên không rõ phát biểu nào thực sự &#39;sai&#39;. Giữ đáp án đánh dấu trong ảnh nguồn (C) vì phân tích chuyên môn không bác bỏ được rõ ràng.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -454,7 +454,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRJ301/FE12/q20.png",
           "options": [
             {
-              "text": "ServletContext and HttpSession respectively.|||ServletContext and HttpSession respectively."
+              "text": "ServletContext and HttpSession respectively.|||Lần lượt là ServletContext và HttpSession."
             },
             {
               "text": "HttpSession for both.|||HttpSession for both."
@@ -463,7 +463,7 @@ export default {
               "text": "ServletContext for both.|||ServletContext for both."
             },
             {
-              "text": "HttpSession and ServletsContextDB respectively|||HttpSession and ServletsContextDB respectively"
+              "text": "HttpSession and ServletsContextDB respectively|||Lần lượt là HttpSession và ServletsContextDB"
             },
             {
               "text": "ServletsContextDB|||ServletsContextDB"
@@ -472,7 +472,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>application scope → ServletContext, session scope → HttpSession. The source image shows a checkmark on option D, but &#39;ServletsContextDB&#39; is not a real class name and the pairing is also swapped/incorrect.</p></div><div class=\"ml-vi\"><p>application scope → ServletContext, session scope → HttpSession. Ảnh nguồn đánh dấu phương án D, nhưng &#39;ServletsContextDB&#39; không phải class thật và cách ghép cũng bị đảo/sai.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>application scope → ServletContext, session scope → HttpSession. </p></div><div class=\"ml-vi\"><p>application scope → ServletContext, session scope → HttpSession. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -553,7 +553,7 @@ export default {
               "text": "tag libraries|||tag libraries"
             },
             {
-              "text": "name of a jsp file|||name of a jsp file"
+              "text": "name of a jsp file|||tên của một tệp jsp"
             }
           ],
           "correctIndexes": [
@@ -577,7 +577,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>False — cookies do expire, either via the maxAge attribute (persistent cookies) or when the browser closes (session cookies). The source image shows a checkmark on &#39;True&#39; but that is incorrect.</p></div><div class=\"ml-vi\"><p>Sai — cookie có hết hạn, qua thuộc tính maxAge (cookie bền vững) hoặc khi trình duyệt đóng (cookie phiên). Ảnh nguồn đánh dấu &#39;True&#39; nhưng SAI.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>False — cookies do expire, either via the maxAge attribute (persistent cookies) or when the browser closes (session cookies). </p></div><div class=\"ml-vi\"><p>Sai — cookie có hết hạn, qua thuộc tính maxAge (cookie bền vững) hoặc khi trình duyệt đóng (cookie phiên). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -586,16 +586,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRJ301/FE12/q26.png",
           "options": [
             {
-              "text": "HttpServletResponse and ServletResponse respectively.|||HttpServletResponse and ServletResponse respectively."
+              "text": "HttpServletResponse and ServletResponse respectively.|||Lần lượt là HttpServletResponse và ServletResponse."
             },
             {
-              "text": "ServletResponse and HttpServletResponse respectively.|||ServletResponse and HttpServletResponse respectively."
+              "text": "ServletResponse and HttpServletResponse respectively.|||Lần lượt là ServletResponse và HttpServletResponse."
             },
             {
-              "text": "Both are defined in HttpServletResponse.|||Both are defined in HttpServletResponse."
+              "text": "Both are defined in HttpServletResponse.|||Cả hai đều được khai báo trong HttpServletResponse."
             },
             {
-              "text": "Both are defined in ServletResponse|||Both are defined in ServletResponse"
+              "text": "Both are defined in ServletResponse|||Cả hai đều được khai báo trong ServletResponse"
             }
           ],
           "correctIndexes": [
@@ -688,7 +688,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Option B correctly describes the &#39;page&#39; implicit object (typed java.lang.Object, represents &#39;this&#39;); option D describes &#39;response&#39;, not &#39;page&#39;. The source image shows a checkmark on D but that is incorrect.</p></div><div class=\"ml-vi\"><p>Phương án B mô tả đúng implicit object &#39;page&#39; (kiểu java.lang.Object, đại diện &#39;this&#39;); phương án D mô tả &#39;response&#39;, không phải &#39;page&#39;. Ảnh nguồn đánh dấu D nhưng SAI.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Option B correctly describes the &#39;page&#39; implicit object (typed java.lang.Object, represents &#39;this&#39;); option D describes &#39;response&#39;, not &#39;page&#39;. </p></div><div class=\"ml-vi\"><p>Phương án B mô tả đúng implicit object &#39;page&#39; (kiểu java.lang.Object, đại diện &#39;this&#39;); phương án D mô tả &#39;response&#39;, không phải &#39;page&#39;. </p></div>"
         },
         {
           "kind": "MCQ",

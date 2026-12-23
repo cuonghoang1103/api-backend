@@ -1050,7 +1050,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>LOW-CONFIDENCE NOTE: the textbook&#39;s full answer includes workers, peasants, intellectuals AND entrepreneurs — no option lists all four. C is chosen because the entrepreneur class is the notable new addition to Vietnam&#39;s social-class structure after Doi Moi (contrast with Q44, about before Doi Moi), but the single-class option design makes a confident answer difficult.</p></div><div class=\"ml-vi\"><p>GHI CHÚ ĐỘ TIN CẬY THẤP: đáp án đầy đủ theo giáo trình gồm cả công nhân, nông dân, trí thức VÀ doanh nhân — không có lựa chọn nào liệt kê đủ cả 4. Chọn C vì đội ngũ doanh nhân là điểm mới đặc trưng của cơ cấu xã hội - giai cấp Việt Nam SAU đổi mới (so với câu 44 hỏi về trước đổi mới), nhưng thiết kế 4 phương án đơn lẻ khiến câu này khó xác định đáp án chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>LOW-CONFIDENCE NOTE: the textbook&#39;s full answer includes workers, peasants, intellectuals AND entrepreneurs — no option lists all four. C is chosen because the entrepreneur class is the notable new addition to Vietnam&#39;s social-class structure after Doi Moi (contrast with Q44, about before Doi Moi), but the single-class option design makes a confident answer difficult.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Chọn C vì đội ngũ doanh nhân là điểm mới đặc trưng của cơ cấu xã hội - giai cấp Việt Nam SAU đổi mới (so với câu 44 hỏi về trước đổi mới), nhưng thiết kế 4 phương án đơn lẻ khiến câu này khó xác định đáp án chắc chắn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1074,7 +1074,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>LOW-CONFIDENCE NOTE: before Doi Moi, the social-class structure comprised workers, peasants and intellectuals (no entrepreneur class existed since private enterprise was restricted). The single-class option design does not allow a confident unique answer; C is chosen as the option distinguishing this from Q43 (missing the entrepreneur class).</p></div><div class=\"ml-vi\"><p>GHI CHÚ ĐỘ TIN CẬY THẤP: trước đổi mới cơ cấu XH-GC gồm công nhân, nông dân và trí thức (chưa có doanh nhân vì kinh tế tư nhân bị hạn chế). Bốn phương án đơn lẻ không cho phép xác định chắc chắn một đáp án duy nhất; chọn C do đây là lựa chọn khác biệt duy nhất so với câu 43 (thiếu doanh nhân).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>LOW-CONFIDENCE NOTE: before Doi Moi, the social-class structure comprised workers, peasants and intellectuals (no entrepreneur class existed since private enterprise was restricted). The single-class option design does not allow a confident unique answer; C is chosen as the option distinguishing this from Q43 (missing the entrepreneur class).</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Bốn phương án đơn lẻ không cho phép xác định chắc chắn một đáp án duy nhất; chọn C do đây là lựa chọn khác biệt duy nhất so với câu 43 (thiếu doanh nhân).</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

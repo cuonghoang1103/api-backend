@@ -532,7 +532,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The stem is partly cut off; the described property (representing any relation, supporting a query language) matches the relational database model. Marked low confidence due to the truncated stem.</p></div><div class=\"ml-vi\"><p>Câu hỏi bị cắt một phần; đặc điểm mô tả (biểu diễn mọi quan hệ, hỗ trợ ngôn ngữ truy vấn) khớp với mô hình cơ sở dữ liệu quan hệ. Để độ tin cậy thấp vì câu bị cắt.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The stem is partly cut off; the described property (representing any relation, supporting a query language) matches the relational database model. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Câu hỏi bị cắt một phần; đặc điểm mô tả (biểu diễn mọi quan hệ, hỗ trợ ngôn ngữ truy vấn) khớp với mô hình cơ sở dữ liệu quan hệ. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1300,7 +1300,7 @@ export default {
           "correctIndexes": [
             4
           ],
-          "explanation": "<div class=\"ml-en\"><p>CAD, Flash, TrueType and PostScript are all vector-graphic standards/formats, so none of them is &#39;not a standard&#39; - the answer is None of others. Marked low confidence.</p></div><div class=\"ml-vi\"><p>CAD, Flash, TrueType và PostScript đều là các chuẩn/định dạng đồ họa vector, nên không cái nào là &#39;không phải chuẩn&#39; - đáp án là Không đáp án nào khác. Để độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>CAD, Flash, TrueType and PostScript are all vector-graphic standards/formats, so none of them is &#39;not a standard&#39; - the answer is None of others. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>CAD, Flash, TrueType và PostScript đều là các chuẩn/định dạng đồ họa vector, nên không cái nào là &#39;không phải chuẩn&#39; - đáp án là Không đáp án nào khác. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1324,7 +1324,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Sending a virus is classified as a penetration (malware/intrusion) attack. Marked low confidence as some viruses also produce denial-of-service effects.</p></div><div class=\"ml-vi\"><p>Gửi vi-rút được xếp là tấn công xâm nhập (mã độc/thâm nhập). Để độ tin cậy thấp vì một số vi-rút cũng gây hiệu ứng từ chối dịch vụ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Sending a virus is classified as a penetration (malware/intrusion) attack. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Gửi vi-rút được xếp là tấn công xâm nhập (mã độc/thâm nhập). </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1442,9 +1442,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The form b0, b1, ..., bK-1 lists the digits (the numbers/symbols) making up the integer. The truncated stem makes this less certain.</p></div><div class=\"ml-vi\"><p>Dạng b0, b1, ..., bK-1 liệt kê các chữ số (các con số/ký hiệu) tạo nên số nguyên. Câu bị cắt nên độ chắc chắn thấp hơn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>b⁰, b¹, b², …, bᴷ⁻¹ are the values of the positions: in decimal they are 1, 10, 100. They are called place values. Digits are the symbols you put in those positions.</p></div><div class=\"ml-vi\"><p>b⁰, b¹, b², …, bᴷ⁻¹ là giá trị của từng vị trí: hệ thập phân là 1, 10, 100. Chúng gọi là place values (giá trị vị trí). Chữ số là ký hiệu đặt vào các vị trí đó.</p></div>"
         },
         {
           "kind": "MCQ",

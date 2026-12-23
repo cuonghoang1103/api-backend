@@ -892,16 +892,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE10-v3/q37.png",
           "options": [
             {
-              "text": "Create a dynamic web application using JSON data.|||Create a dynamic web application using JSON data."
+              "text": "Create a dynamic web application using JSON data.|||Tạo một ứng dụng web động dùng dữ liệu JSON."
             },
             {
-              "text": "Create a dynamic server to serve JSON data.|||Create a dynamic server to serve JSON data."
+              "text": "Create a dynamic server to serve JSON data.|||Tạo một server động để phục vụ dữ liệu JSON."
             },
             {
-              "text": "Configure the development environment for the project using JSON.|||Configure the development environment for the project using JSON."
+              "text": "Configure the development environment for the project using JSON.|||Cấu hình môi trường phát triển của dự án bằng JSON."
             },
             {
-              "text": "Create a JSON file based on data from the server.|||Create a JSON file based on data from the server."
+              "text": "Create a JSON file based on data from the server.|||Tạo một file JSON dựa trên dữ liệu từ server."
             }
           ],
           "correctIndexes": [
@@ -1039,19 +1039,19 @@ export default {
               "text": "The three steps of React&#39;s rendering process: Trigger a render, Render the component, Commit to the DOM|||The three steps of React&#39;s rendering process: Trigger a render, Render the component, Commit to the DOM"
             },
             {
-              "text": "The Virtual DOM diffing algorithm used internally by React|||The Virtual DOM diffing algorithm used internally by React"
+              "text": "The Virtual DOM diffing algorithm used internally by React|||Thuật toán so sánh Virtual DOM mà React dùng bên trong"
             },
             {
               "text": "The Context API&#39;s mechanism for sharing state across components|||The Context API&#39;s mechanism for sharing state across components"
             },
             {
-              "text": "How React error boundaries catch rendering errors|||How React error boundaries catch rendering errors"
+              "text": "How React error boundaries catch rendering errors|||Cách error boundary của React bắt lỗi khi render"
             }
           ],
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>⚠️ In the source screenshot this question&#39;s answer options were cut off below the visible area (the image only rendered up to ~892px and scrolled before showing the full option list). The question text and options here are reconstructed from the visible code and its restaurant-themed comments, which map directly onto React&#39;s official &quot;trigger render → render → commit&quot; three-step rendering model (a well-known analogy from the React documentation). Flagged low-confidence because the exact original wording of the question and its answer choices could not be fully verified from the source image.</p></div><div class=\"ml-vi\"><p>⚠️ Trong ảnh chụp gốc, các lựa chọn đáp án của câu này bị cắt mất bên dưới vùng hiển thị (ảnh chỉ render tới khoảng 892px và bị cuộn trước khi hiện hết danh sách đáp án). Nội dung câu hỏi và đáp án ở đây được dựng lại dựa trên đoạn mã hiển thị và các chú thích theo phong cách nhà hàng, vốn ánh xạ trực tiếp tới mô hình ba bước render chính thức của React (&quot;kích hoạt render → render → commit&quot;, một phép ẩn dụ nổi tiếng trong tài liệu React). Đánh dấu độ tin cậy thấp vì không thể xác minh đầy đủ nội dung gốc chính xác của câu hỏi và các đáp án từ ảnh nguồn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>⚠️ In the source screenshot this question&#39;s answer options were cut off below the visible area (the image only rendered up to ~892px and scrolled before showing the full option list). The question text and options here are reconstructed from the visible code and its restaurant-themed comments, which map directly onto React&#39;s official &quot;trigger render → render → commit&quot; three-step rendering model (a well-known analogy from the React documentation). </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>⚠️ Trong ảnh chụp gốc, các lựa chọn đáp án của câu này bị cắt mất bên dưới vùng hiển thị (ảnh chỉ render tới khoảng 892px và bị cuộn trước khi hiện hết danh sách đáp án). Nội dung câu hỏi và đáp án ở đây được dựng lại dựa trên đoạn mã hiển thị và các chú thích theo phong cách nhà hàng, vốn ánh xạ trực tiếp tới mô hình ba bước render chính thức của React (&quot;kích hoạt render → render → commit&quot;, một phép ẩn dụ nổi tiếng trong tài liệu React). Đánh dấu độ tin cậy thấp vì không thể xác minh đầy đủ nội dung gốc chính xác của câu hỏi và các đáp án từ ảnh nguồn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

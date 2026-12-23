@@ -763,7 +763,7 @@ export default {
               "text": "A - Offer upgrade to Silver, B - Offer upgrade to Silver.|||A - Nâng cấp lên Silver, B - Nâng cấp lên Silver."
             },
             {
-              "text": "A - Don&#39;t offer any upgrade, B - (option cut off)|||A - Không nâng cấp gì, B - (phương án bị cắt)"
+              "text": "A - Don&#39;t offer any upgrade, B -…|||A - Không nâng cấp gì, B -…"
             }
           ],
           "correctIndexes": [

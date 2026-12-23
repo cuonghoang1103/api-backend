@@ -142,16 +142,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D22/q6.png",
           "options": [
             {
-              "text": "the image will scale down if it has to, but never scale up to be larger than its original size|||the image will scale down if it has to, but never scale up to be larger than its original size"
+              "text": "the image will scale down if it has to, but never scale up to be larger than its original size|||ảnh sẽ thu nhỏ nếu cần, nhưng không bao giờ phóng to lớn hơn kích thước gốc"
             },
             {
-              "text": "the image can be scaled up to be larger than its original size|||the image can be scaled up to be larger than its original size"
+              "text": "the image can be scaled up to be larger than its original size|||ảnh có thể được phóng to lớn hơn kích thước gốc"
             },
             {
-              "text": "The image can scale up or down base on the viewport wide|||The image can scale up or down base on the viewport wide"
+              "text": "The image can scale up or down base on the viewport wide|||Hình ảnh có thể phóng to hoặc thu nhỏ dựa trên chiều rộng viewport"
             },
             {
-              "text": "the image is displayed in the same its original size|||the image is displayed in the same its original size"
+              "text": "the image is displayed in the same its original size|||hình ảnh được hiển thị đúng bằng kích thước gốc của nó"
             }
           ],
           "correctIndexes": [
@@ -337,16 +337,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D22/q14.png",
           "options": [
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không đáp án nào đúng"
             },
             {
-              "text": "the size of a background image was the actual size of the image|||the size of a background image was the actual size of the image"
+              "text": "the size of a background image was the actual size of the image|||Kích thước ảnh nền chính là kích thước thật của ảnh"
             },
             {
-              "text": "Stretch the background image to completely cover the content area|||Stretch the background image to completely cover the content area"
+              "text": "Stretch the background image to completely cover the content area|||Kéo giãn ảnh nền để lấp đầy hoàn toàn khu vực nội dung"
             },
             {
-              "text": "Stretch the background image so that exactly fit horizontally|||Stretch the background image so that exactly fit horizontally"
+              "text": "Stretch the background image so that exactly fit horizontally|||Kéo giãn ảnh nền chỉ để vừa khít theo chiều ngang"
             }
           ],
           "correctIndexes": [
@@ -498,7 +498,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>What is the best/proper way to declare a section that has an h2 heading and uses a detail tag?<br/>(Note: source image is cropped — option D is cut off after &quot;&lt;details open&gt;&quot;; the rest of option D is not visible and is not reproduced here.)</p></div><div class=\"ml-vi\"><p>Cách tốt nhất/đúng nhất để khai báo một section có tiêu đề h2 và dùng thẻ detail là gì?<br/>(Lưu ý: ảnh nguồn bị cắt — phương án D bị cắt ngay sau &quot;&lt;details open&gt;&quot;; phần còn lại của phương án D không nhìn thấy được và không được tái tạo ở đây.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>What is the best/proper way to declare a section that has an h2 heading and uses a detail tag?<br/>(The original picture is cut off, so some options are incomplete.)</p></div><div class=\"ml-vi\"><p>Cách tốt nhất/đúng nhất để khai báo một section có tiêu đề h2 và dùng thẻ detail là gì?<br/>(Ảnh đề gốc bị cắt nên thiếu một phần phương án.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D22/q21.png",
           "options": [
             {
@@ -511,13 +511,13 @@ export default {
               "text": "<pre><code class=\"language-html\"><span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">section</span>&gt;</span>\n  <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">h2</span>&gt;</span>More about me<span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">h2</span>&gt;</span>\n  <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">details</span>&gt;</span>\n  <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">summary</span>&gt;</span>\n    My Childhood\n  <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">p</span>&gt;</span>stuff happened, I grew up<span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">p</span>&gt;</span>\n    <span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">summary</span>&gt;</span>\n  <span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">details</span>&gt;</span>\n<span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">section</span>&gt;</span></code></pre>|||<pre><code class=\"language-html\"><span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">section</span>&gt;</span>\n  <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">h2</span>&gt;</span>More about me<span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">h2</span>&gt;</span>\n  <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">details</span>&gt;</span>\n  <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">summary</span>&gt;</span>\n    My Childhood\n  <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">p</span>&gt;</span>stuff happened, I grew up<span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">p</span>&gt;</span>\n    <span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">summary</span>&gt;</span>\n  <span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">details</span>&gt;</span>\n<span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">section</span>&gt;</span></code></pre>"
             },
             {
-              "text": "<pre><code class=\"language-html\"><span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">section</span>&gt;</span>\n  <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">h2</span>&gt;</span>More about me<span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">h2</span>&gt;</span>\n  <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">details</span> <span class=\"hljs-attr\">open</span>&gt;</span>\n  [rest of this option is cut off in the source image and not visible]</code></pre>|||<pre><code class=\"language-html\"><span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">section</span>&gt;</span>\n  <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">h2</span>&gt;</span>More about me<span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">h2</span>&gt;</span>\n  <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">details</span> <span class=\"hljs-attr\">open</span>&gt;</span>\n  [rest of this option is cut off in the source image and not visible]</code></pre>"
+              "text": "<pre><code class=\"language-html\"><span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">section</span>&gt;</span>\n  <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">h2</span>&gt;</span>More about me<span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">h2</span>&gt;</span>\n  <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">details</span> <span class=\"hljs-attr\">open</span>&gt;</span>\n …</code></pre>|||<pre><code class=\"language-html\"><span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">section</span>&gt;</span>\n  <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">h2</span>&gt;</span>More about me<span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">h2</span>&gt;</span>\n  <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">details</span> <span class=\"hljs-attr\">open</span>&gt;</span>\n …</code></pre>"
             }
           ],
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The correct pattern is &lt;details&gt;&lt;summary&gt;label&lt;/summary&gt;content&lt;/details&gt;: a short clickable &lt;summary&gt; label, with the disclosed content outside the summary. Option A skips &lt;summary&gt; entirely (uses a second &lt;h2&gt; instead). Option B closes with the wrong tag (&lt;/div&gt; instead of &lt;/details&gt; — invalid). Option C wrongly nests the &lt;p&gt; content INSIDE &lt;summary&gt;. Option D is the only one left uncontradicted by a visible error, and it starts identically to the others (same &lt;h2&gt;, &quot;&lt;details open&gt;&quot;), so by elimination it is most likely the complete/correct markup — but since the image is cropped right after &quot;&lt;details open&gt;&quot;, its exact remaining content could not be verified and is not reproduced. Treat this answer as a best-effort elimination call, not a verified transcription.</p></div><div class=\"ml-vi\"><p>Cấu trúc đúng là &lt;details&gt;&lt;summary&gt;nhãn&lt;/summary&gt;nội dung&lt;/details&gt;: một nhãn &lt;summary&gt; ngắn có thể bấm, còn nội dung được tiết lộ nằm NGOÀI summary. Phương án A bỏ hẳn &lt;summary&gt; (dùng thêm một &lt;h2&gt; thay thế). Phương án B đóng sai thẻ (&lt;/div&gt; thay vì &lt;/details&gt; — không hợp lệ). Phương án C lồng sai &lt;p&gt; vào BÊN TRONG &lt;summary&gt;. Phương án D là phương án duy nhất không có lỗi nhìn thấy được, và mở đầu giống hệt các phương án khác (cùng &lt;h2&gt;, &quot;&lt;details open&gt;&quot;), nên loại trừ thì nó nhiều khả năng là mã đầy đủ/đúng nhất — nhưng vì ảnh bị cắt ngay sau &quot;&lt;details open&gt;&quot;, phần còn lại chính xác không thể xác minh và không được tái tạo ở đây. Coi đây là suy luận loại trừ tốt nhất có thể, không phải bản chép lại đã xác minh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The correct pattern is &lt;details&gt;&lt;summary&gt;label&lt;/summary&gt;content&lt;/details&gt;: a short clickable &lt;summary&gt; label, with the disclosed content outside the summary. Option A skips &lt;summary&gt; entirely (uses a second &lt;h2&gt; instead). Option B closes with the wrong tag (&lt;/div&gt; instead of &lt;/details&gt; — invalid). Option C wrongly nests the &lt;p&gt; content INSIDE &lt;summary&gt;. Option D is the only one left uncontradicted by a visible error, and it starts identically to the others (same &lt;h2&gt;, &quot;&lt;details open&gt;&quot;), so by elimination it is most likely the complete/correct markup — but since the image is cropped right after &quot;&lt;details open&gt;&quot;, its exact remaining content could not be verified and is not reproduced. Treat this answer as a best-effort elimination call, not a verified transcription.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Cấu trúc đúng là &lt;details&gt;&lt;summary&gt;nhãn&lt;/summary&gt;nội dung&lt;/details&gt;: một nhãn &lt;summary&gt; ngắn có thể bấm, còn nội dung được tiết lộ nằm NGOÀI summary. Phương án A bỏ hẳn &lt;summary&gt; (dùng thêm một &lt;h2&gt; thay thế). Phương án B đóng sai thẻ (&lt;/div&gt; thay vì &lt;/details&gt; — không hợp lệ). Phương án C lồng sai &lt;p&gt; vào BÊN TRONG &lt;summary&gt;. Phương án D là phương án duy nhất không có lỗi nhìn thấy được, và mở đầu giống hệt các phương án khác (cùng &lt;h2&gt;, &quot;&lt;details open&gt;&quot;), nên loại trừ thì nó nhiều khả năng là mã đầy đủ/đúng nhất — nhưng vì ảnh bị cắt ngay sau &quot;&lt;details open&gt;&quot;, phần còn lại chính xác không thể xác minh và không được tái tạo ở đây. Coi đây là suy luận loại trừ tốt nhất có thể, không phải bản chép lại đã xác minh.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -526,13 +526,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D22/q22.png",
           "options": [
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không đáp án nào đúng"
             },
             {
-              "text": "Remove all options by their index|||Remove all options by their index"
+              "text": "Remove all options by their index|||Xóa tất cả các tùy chọn theo chỉ số của chúng"
             },
             {
-              "text": "Remove an option by zero-based  index|||Remove an option by zero-based  index"
+              "text": "Remove an option by zero-based  index|||Xóa một tùy chọn theo chỉ số bắt đầu từ 0"
             },
             {
               "text": "Remove an option|||Remove an option"
@@ -553,7 +553,7 @@ export default {
               "text": "The HTML content of &lt;p&gt; tag is &quot;Saab,Volvo,BMW&quot;|||The HTML content of &lt;p&gt; tag is &quot;Saab,Volvo,BMW&quot;"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không đáp án nào đúng"
             },
             {
               "text": "The HTML content of &lt;p&gt; tag is &quot;Saab&quot;|||The HTML content of &lt;p&gt; tag is &quot;Saab&quot;"
@@ -595,13 +595,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D22/q25.png",
           "options": [
             {
-              "text": "It is difficult to keep multiple versions of your site consistent. Any updates must be made in multiple places.|||It is difficult to keep multiple versions of your site consistent. Any updates must be made in multiple places."
+              "text": "It is difficult to keep multiple versions of your site consistent. Any updates must be made in multiple places.|||Việc giữ nhất quán nhiều phiên bản của trang web rất khó khăn. Mọi cập nhật đều phải thực hiện ở nhiều nơi."
             },
             {
-              "text": "Some search engines require a .m version of your site.|||Some search engines require a .m version of your site."
+              "text": "Some search engines require a .m version of your site.|||Một số công cụ tìm kiếm yêu cầu phải có phiên bản .m của trang web."
             },
             {
-              "text": "Users have control over which version of the page they can see, regardless of the device they are using.|||Users have control over which version of the page they can see, regardless of the device they are using."
+              "text": "Users have control over which version of the page they can see, regardless of the device they are using.|||Người dùng có toàn quyền chọn phiên bản trang muốn xem, bất kể đang dùng thiết bị nào."
             }
           ],
           "correctIndexes": [
@@ -658,16 +658,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D22/q28.png",
           "options": [
             {
-              "text": "In a fluid layout, the different container element sizes are set base on the size of the large device.|||In a fluid layout, the different container element sizes are set base on the size of the large device."
+              "text": "In a fluid layout, the different container element sizes are set base on the size of the large device.|||Trong bố cục linh hoạt, kích thước các phần tử container được đặt dựa trên kích thước của thiết bị lớn."
             },
             {
-              "text": "A fluid layout is an essential part of modern responsive design|||A fluid layout is an essential part of modern responsive design"
+              "text": "A fluid layout is an essential part of modern responsive design|||Bố cục linh hoạt (fluid layout) là một phần thiết yếu của thiết kế responsive hiện đại"
             },
             {
-              "text": "All of the others|||All of the others"
+              "text": "All of the others|||Tất cả các đáp án trên"
             },
             {
-              "text": "In a fluid layout, we should set a static value for every HTML element, like 600 pixels.|||In a fluid layout, we should set a static value for every HTML element, like 600 pixels."
+              "text": "In a fluid layout, we should set a static value for every HTML element, like 600 pixels.|||Trong bố cục linh hoạt, ta nên đặt giá trị cố định cho mọi phần tử HTML, ví dụ 600 pixel."
             }
           ],
           "correctIndexes": [
@@ -799,7 +799,7 @@ export default {
               "text": "Data type definition|||Data type definition"
             },
             {
-              "text": "Define type of data|||Define type of data"
+              "text": "Define type of data|||Xác định kiểu dữ liệu"
             },
             {
               "text": "Document type definition|||Document type definition"
@@ -841,13 +841,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D22/q36.png",
           "options": [
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không đáp án nào đúng"
             },
             {
               "text": "Return all img tags in the tag with id=&quot;demo&quot;|||Return all img tags in the tag with id=&quot;demo&quot;"
             },
             {
-              "text": "Return all img tags in a document|||Return all img tags in a document"
+              "text": "Return all img tags in a document|||Trả về tất cả thẻ img trong toàn bộ document"
             },
             {
               "text": "Return array|||Return array"
@@ -889,13 +889,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D22/q38.png",
           "options": [
             {
-              "text": "Using a vertically scroll on both desktop and mobile devices - but not horizontally|||Using a vertically scroll on both desktop and mobile devices - but not horizontally"
+              "text": "Using a vertically scroll on both desktop and mobile devices - but not horizontally|||Dùng cuộn dọc trên cả máy tính lẫn thiết bị di động - nhưng không cuộn ngang"
             },
             {
-              "text": "Using a horizontally scroll on both desktop and mobile devices - but not vertically|||Using a horizontally scroll on both desktop and mobile devices - but not vertically"
+              "text": "Using a horizontally scroll on both desktop and mobile devices - but not vertically|||Dùng cuộn ngang trên cả máy tính lẫn thiết bị di động - nhưng không cuộn dọc"
             },
             {
-              "text": "Using a horizontally scroll and vertically scroll on both desktop and mobile devices.|||Using a horizontally scroll and vertically scroll on both desktop and mobile devices."
+              "text": "Using a horizontally scroll and vertically scroll on both desktop and mobile devices.|||Dùng cả cuộn ngang và cuộn dọc trên cả máy tính lẫn thiết bị di động."
             },
             {
               "text": "nothing|||nothing"
@@ -1183,16 +1183,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D22/q51.png",
           "options": [
             {
-              "text": "Statement 1 is false, statement 2 is false|||Statement 1 is false, statement 2 is false"
+              "text": "Statement 1 is false, statement 2 is false|||Phát biểu 1 sai, phát biểu 2 sai"
             },
             {
-              "text": "Statement 1 is true, statement 2 is true|||Statement 1 is true, statement 2 is true"
+              "text": "Statement 1 is true, statement 2 is true|||Phát biểu 1 đúng, phát biểu 2 đúng"
             },
             {
-              "text": "Statement 1 is false, statement 2 is true|||Statement 1 is false, statement 2 is true"
+              "text": "Statement 1 is false, statement 2 is true|||Phát biểu 1 sai, phát biểu 2 đúng"
             },
             {
-              "text": "Statement 1 is true, statement 2 is false|||Statement 1 is true, statement 2 is false"
+              "text": "Statement 1 is true, statement 2 is false|||Phát biểu 1 đúng, phát biểu 2 sai"
             }
           ],
           "correctIndexes": [
@@ -1207,16 +1207,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D22/q52.png",
           "options": [
             {
-              "text": "In the head element - with a link to the css and js files|||In the head element - with a link to the css and js files"
+              "text": "In the head element - with a link to the css and js files|||Trong phần tử head - với liên kết tới các tệp css và js"
             },
             {
-              "text": "In the head element - with a link to the css - and again at the bottom of the body with a link to jQuery and JavaScript|||In the head element - with a link to the css - and again at the bottom of the body with a link to jQuery and JavaScript"
+              "text": "In the head element - with a link to the css - and again at the bottom of the body with a link to jQuery and JavaScript|||Trong phần tử head - với liên kết tới css - và lại ở cuối body với liên kết tới jQuery và JavaScript"
             },
             {
-              "text": "In the body section - with a link to the css and js files|||In the body section - with a link to the css and js files"
+              "text": "In the body section - with a link to the css and js files|||Trong phần body - với liên kết tới các tệp css và js"
             },
             {
-              "text": "In the body with a link to jQuery and JavaScript|||In the body with a link to jQuery and JavaScript"
+              "text": "In the body with a link to jQuery and JavaScript|||Trong phần body với liên kết tới jQuery và JavaScript"
             }
           ],
           "correctIndexes": [
@@ -1231,16 +1231,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D22/q53.png",
           "options": [
             {
-              "text": "Hide vertical scrollbar and add a horizontal scrollbar|||Hide vertical scrollbar and add a horizontal scrollbar"
+              "text": "Hide vertical scrollbar and add a horizontal scrollbar|||Ẩn thanh cuộn dọc và thêm thanh cuộn ngang"
             },
             {
               "text": "Syntax error|||Syntax error"
             },
             {
-              "text": "Hide horizontal scrollbar and add a vertical scrollbar|||Hide horizontal scrollbar and add a vertical scrollbar"
+              "text": "Hide horizontal scrollbar and add a vertical scrollbar|||Ẩn thanh cuộn ngang và thêm thanh cuộn dọc"
             },
             {
-              "text": "Add vertical scrollbar and add a horizontal scrollbar|||Add vertical scrollbar and add a horizontal scrollbar"
+              "text": "Add vertical scrollbar and add a horizontal scrollbar|||Thêm thanh cuộn dọc và thêm thanh cuộn ngang"
             }
           ],
           "correctIndexes": [
@@ -1288,7 +1288,7 @@ export default {
               "text": "Frameset|||Frameset"
             },
             {
-              "text": "All of the others|||All of the others"
+              "text": "All of the others|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -1303,7 +1303,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D22/q56.png",
           "options": [
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không đáp án nào đúng"
             },
             {
               "text": "document.getElementById(&quot;demo&quot;).style=newvalue|||document.getElementById(&quot;demo&quot;).style=newvalue"
@@ -1327,13 +1327,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D22/q57.png",
           "options": [
             {
-              "text": "Designing multiple pages, one for each type of major device (phone, tablet, laptop, and desktop)|||Designing multiple pages, one for each type of major device (phone, tablet, laptop, and desktop)"
+              "text": "Designing multiple pages, one for each type of major device (phone, tablet, laptop, and desktop)|||Thiết kế nhiều trang riêng biệt, mỗi trang cho một loại thiết bị chính (điện thoại, máy tính bảng, laptop, desktop)"
             },
             {
-              "text": "Designing pages for the mobile view.|||Designing pages for the mobile view."
+              "text": "Designing pages for the mobile view.|||Thiết kế trang chỉ cho giao diện di động (mobile view)."
             },
             {
-              "text": "Designing pages for multiple platforms by incorporating fluid measurements and varying CSS rules.|||Designing pages for multiple platforms by incorporating fluid measurements and varying CSS rules."
+              "text": "Designing pages for multiple platforms by incorporating fluid measurements and varying CSS rules.|||Thiết kế trang cho nhiều nền tảng bằng cách dùng đơn vị đo lường linh hoạt (fluid) và các luật CSS thay đổi."
             }
           ],
           "correctIndexes": [

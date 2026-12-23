@@ -97,7 +97,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Each industrial revolution is defined by a qualitative leap in the development level of instruments of labor (tools/machinery), which is the decisive factor forming an industrial revolution. Confirmed against sibling decks (FE4, FE11) using the identical question.</p></div><div class=\"ml-vi\"><p>Mỗi cuộc cách mạng công nghiệp gắn liền với bước nhảy vọt về trình độ phát triển của tư liệu lao động (công cụ, máy móc) — đây là yếu tố quyết định sự hình thành cách mạng công nghiệp. Đã đối chiếu với các đề chị em (FE4, FE11) có câu hỏi giống hệt.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Each industrial revolution is defined by a qualitative leap in the development level of instruments of labor (tools/machinery), which is the decisive factor forming an industrial revolution. Confirmed against sibling decks (FE4, FE11) using the identical question.</p></div><div class=\"ml-vi\"><p>Mỗi cuộc cách mạng công nghiệp gắn liền với bước nhảy vọt về trình độ phát triển của tư liệu lao động (công cụ, máy móc) — đây là yếu tố quyết định sự hình thành cách mạng công nghiệp. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -241,7 +241,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>This viewpoint, emphasizing technology mastery and market diversification for economic resilience, comes from the 2021-2030 Socio-Economic Development Strategy. Confirmed against identical questions in sibling decks FE6, FE12, FE16.</p></div><div class=\"ml-vi\"><p>Quan điểm này, nhấn mạnh làm chủ công nghệ và đa dạng hóa thị trường để nâng cao sức chống chịu của nền kinh tế, được nêu trong Chiến lược phát triển kinh tế-xã hội 2021-2030. Đã đối chiếu với các đề chị em FE6, FE12, FE16 có câu hỏi giống hệt.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This viewpoint, emphasizing technology mastery and market diversification for economic resilience, comes from the 2021-2030 Socio-Economic Development Strategy. Confirmed against identical questions in sibling decks FE6, FE12, FE16.</p></div><div class=\"ml-vi\"><p>Quan điểm này, nhấn mạnh làm chủ công nghệ và đa dạng hóa thị trường để nâng cao sức chống chịu của nền kinh tế, được nêu trong Chiến lược phát triển kinh tế-xã hội 2021-2030. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -457,7 +457,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Unlike mercantilism, which focused on the sphere of circulation/trade, Physiocracy shifted the focus of economic analysis to the sphere of production, specifically agricultural production as the sole source of net product. Confirmed against identical question in sibling deck FE12.</p></div><div class=\"ml-vi\"><p>Khác với chủ nghĩa trọng thương tập trung vào lĩnh vực lưu thông, chủ nghĩa trọng nông chuyển trọng tâm nghiên cứu sang lĩnh vực sản xuất, cụ thể là sản xuất nông nghiệp — coi đây là nguồn gốc duy nhất tạo ra sản phẩm thuần túy. Đã đối chiếu với câu hỏi giống hệt ở đề chị em FE12.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Unlike mercantilism, which focused on the sphere of circulation/trade, Physiocracy shifted the focus of economic analysis to the sphere of production, specifically agricultural production as the sole source of net product. Confirmed against identical question in sibling deck FE12.</p></div><div class=\"ml-vi\"><p>Khác với chủ nghĩa trọng thương tập trung vào lĩnh vực lưu thông, chủ nghĩa trọng nông chuyển trọng tâm nghiên cứu sang lĩnh vực sản xuất, cụ thể là sản xuất nông nghiệp — coi đây là nguồn gốc duy nhất tạo ra sản phẩm thuần túy. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -526,7 +526,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A product only becomes a commodity when it is produced for exchange/sale on the market; a product made for the producer&#39;s own consumption is not a commodity. So &quot;all products are commodities&quot; is the incorrect statement. Confirmed against sibling deck FE1 with the identical question (different option order there).</p></div><div class=\"ml-vi\"><p>Một sản phẩm chỉ trở thành hàng hóa khi nó được sản xuất ra để trao đổi, mua bán trên thị trường; sản phẩm làm ra để người sản xuất tự tiêu dùng thì không phải hàng hóa. Vì vậy &quot;mọi sản phẩm đều là hàng hóa&quot; là ý sai. Đã đối chiếu với đề chị em FE1 có câu hỏi giống hệt (thứ tự đáp án khác).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A product only becomes a commodity when it is produced for exchange/sale on the market; a product made for the producer&#39;s own consumption is not a commodity. So &quot;all products are commodities&quot; is the incorrect statement. Confirmed against sibling deck FE1 with the identical question (different option order there).</p></div><div class=\"ml-vi\"><p>Một sản phẩm chỉ trở thành hàng hóa khi nó được sản xuất ra để trao đổi, mua bán trên thị trường; sản phẩm làm ra để người sản xuất tự tiêu dùng thì không phải hàng hóa. Vì vậy &quot;mọi sản phẩm đều là hàng hóa&quot; là ý sai. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -598,7 +598,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Conglomerates are multi-industry monopoly combines that profit mainly through securities trading and mergers/acquisitions, rather than through expanding production. Confirmed against identical question in sibling deck FE2.</p></div><div class=\"ml-vi\"><p>Congmơlômerát là hình thức độc quyền đa ngành, thu lợi nhuận chủ yếu bằng kinh doanh chứng khoán và sáp nhập, mua lại công ty, chứ không phải bằng cách mở rộng sản xuất. Đã đối chiếu với câu hỏi giống hệt ở đề chị em FE2.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Conglomerates are multi-industry monopoly combines that profit mainly through securities trading and mergers/acquisitions, rather than through expanding production. Confirmed against identical question in sibling deck FE2.</p></div><div class=\"ml-vi\"><p>Congmơlômerát là hình thức độc quyền đa ngành, thu lợi nhuận chủ yếu bằng kinh doanh chứng khoán và sáp nhập, mua lại công ty, chứ không phải bằng cách mở rộng sản xuất. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -619,7 +619,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Uncertain: the standard textbook (as reflected in sibling decks FE3/FE7 with a 4-option A/B/C/D list of Ba/Bốn/Năm/Sáu) states the answer is &quot;Năm nguyên nhân&quot; (five causes), but this particular cropped question offers only three choices (Ba/Bốn/Hai) with no &quot;Năm&quot; option at all, so the intended correct choice among what&#39;s actually offered cannot be confirmed with certainty. Chose &quot;Bốn nguyên nhân&quot; as the closest plausible option, but flagging this as genuinely uncertain given the option mismatch with the otherwise-standard 5-cause answer.</p></div><div class=\"ml-vi\"><p>Không chắc chắn: giáo trình chuẩn (theo các đề chị em FE3/FE7 với 4 lựa chọn Ba/Bốn/Năm/Sáu) cho đáp án là &quot;Năm nguyên nhân&quot;, nhưng câu hỏi này chỉ có 3 lựa chọn (Ba/Bốn/Hai), không hề có phương án &quot;Năm&quot;. Chọn &quot;Bốn nguyên nhân&quot; là phương án gần đúng nhất trong số các lựa chọn hiện có, nhưng đây là điểm thực sự không chắc chắn do các phương án không khớp với đáp án 5 nguyên nhân đã biết.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Uncertain: the standard textbook states the answer is &quot;Năm nguyên nhân&quot; (five causes), but this particular cropped question offers only three choices (Ba/Bốn/Hai) with no &quot;Năm&quot; option at all, so the intended correct choice among what&#39;s actually offered cannot be confirmed with certainty. Chose &quot;Bốn nguyên nhân&quot; as the closest plausible option, but flagging this as genuinely uncertain given the option mismatch with the otherwise-standard 5-cause answer.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Không chắc chắn: giáo trình chuẩn cho đáp án là &quot;Năm nguyên nhân&quot;, nhưng câu hỏi này chỉ có 3 lựa chọn (Ba/Bốn/Hai), không hề có phương án &quot;Năm&quot;. Chọn &quot;Bốn nguyên nhân&quot; là phương án gần đúng nhất trong số các lựa chọn hiện có, nhưng đây là điểm thực sự không chắc chắn do các phương án không khớp với đáp án 5 nguyên nhân đã biết.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1201,7 +1201,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>In Marxist theory, the level of development of productive forces determines relations of production, which include ownership relations over the means of production; ownership is therefore directly determined by the level of productive forces. Confirmed against identical question in sibling decks FE4, FE12.</p></div><div class=\"ml-vi\"><p>Theo học thuyết Mác, trình độ phát triển của lực lượng sản xuất quyết định quan hệ sản xuất, trong đó có quan hệ sở hữu về tư liệu sản xuất; do đó sở hữu chịu sự quy định trực tiếp của trình độ lực lượng sản xuất. Đã đối chiếu với câu hỏi giống hệt ở các đề chị em FE4, FE12.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In Marxist theory, the level of development of productive forces determines relations of production, which include ownership relations over the means of production; ownership is therefore directly determined by the level of productive forces. Confirmed against identical question in sibling decks FE4, FE12.</p></div><div class=\"ml-vi\"><p>Theo học thuyết Mác, trình độ phát triển của lực lượng sản xuất quyết định quan hệ sản xuất, trong đó có quan hệ sở hữu về tư liệu sản xuất; do đó sở hữu chịu sự quy định trực tiếp của trình độ lực lượng sản xuất. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1225,7 +1225,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In this curriculum&#39;s framework, commodity/market economic relations are traced back to the slave-owning society, even though the market economy only fully matured and became dominant under capitalism. Confirmed against identical question in sibling decks FE6, FE16.</p></div><div class=\"ml-vi\"><p>Theo khung lý luận của giáo trình, quan hệ kinh tế hàng hoá - thị trường được truy nguyên từ chế độ chiếm hữu nô lệ, dù kinh tế thị trường chỉ thực sự phát triển hoàn thiện và giữ vai trò thống trị dưới CNTB. Đã đối chiếu với câu hỏi giống hệt ở các đề chị em FE6, FE16.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In this curriculum&#39;s framework, commodity/market economic relations are traced back to the slave-owning society, even though the market economy only fully matured and became dominant under capitalism. Confirmed against identical question in sibling decks FE6, FE16.</p></div><div class=\"ml-vi\"><p>Theo khung lý luận của giáo trình, quan hệ kinh tế hàng hoá - thị trường được truy nguyên từ chế độ chiếm hữu nô lệ, dù kinh tế thị trường chỉ thực sự phát triển hoàn thiện và giữ vai trò thống trị dưới CNTB. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1249,7 +1249,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>All three listed viewpoints (ensuring institutional synchronization, being proactive on theory/practice while strengthening Party/State capacity, and selectively inheriting global/domestic experience while respecting objective market laws) are genuine stated viewpoints on perfecting the socialist-oriented market economy&#39;s institutions. Confirmed against identical question in sibling decks FE2, FE9, FE13, FE15.</p></div><div class=\"ml-vi\"><p>Cả ba quan điểm nêu ra (đảm bảo tính đồng bộ thể chế, chủ động tích cực về lý luận-thực tiễn đồng thời nâng cao năng lực lãnh đạo của Đảng/quản lý của Nhà nước, và kế thừa có chọn lọc kinh nghiệm trong và ngoài nước đồng thời tôn trọng quy luật khách quan) đều là các quan điểm chính thức về hoàn thiện thể chế KTTT định hướng XHCN. Đã đối chiếu với câu hỏi giống hệt ở các đề chị em FE2, FE9, FE13, FE15.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>All three listed viewpoints (ensuring institutional synchronization, being proactive on theory/practice while strengthening Party/State capacity, and selectively inheriting global/domestic experience while respecting objective market laws) are genuine stated viewpoints on perfecting the socialist-oriented market economy&#39;s institutions. Confirmed against identical question in sibling decks FE2, FE9, FE13, FE15.</p></div><div class=\"ml-vi\"><p>Cả ba quan điểm nêu ra (đảm bảo tính đồng bộ thể chế, chủ động tích cực về lý luận-thực tiễn đồng thời nâng cao năng lực lãnh đạo của Đảng/quản lý của Nhà nước, và kế thừa có chọn lọc kinh nghiệm trong và ngoài nước đồng thời tôn trọng quy luật khách quan) đều là các quan điểm chính thức về hoàn thiện thể chế KTTT định hướng XHCN. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1273,7 +1273,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The state&#39;s macro-management tools comprehensively include planning combined with the market, the legal system, financial-monetary tools, and tools regulating foreign economic relations. Confirmed against identical question in sibling decks FE2, FE6, FE9.</p></div><div class=\"ml-vi\"><p>Công cụ quản lý vĩ mô của nhà nước bao gồm đầy đủ: kế hoạch kết hợp với thị trường, hệ thống pháp luật, các công cụ tài chính-tiền tệ, và công cụ điều tiết kinh tế đối ngoại. Đã đối chiếu với câu hỏi giống hệt ở các đề chị em FE2, FE6, FE9.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The state&#39;s macro-management tools comprehensively include planning combined with the market, the legal system, financial-monetary tools, and tools regulating foreign economic relations. Confirmed against identical question in sibling decks FE2, FE6, FE9.</p></div><div class=\"ml-vi\"><p>Công cụ quản lý vĩ mô của nhà nước bao gồm đầy đủ: kế hoạch kết hợp với thị trường, hệ thống pháp luật, các công cụ tài chính-tiền tệ, và công cụ điều tiết kinh tế đối ngoại. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1369,7 +1369,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>With 100 workers, v = 100×1000 = 100,000 USD, and new value (v+m) = 500,000, so m = 400,000 and m&#39; = 400%. Increasing the rate of exploitation by 100 percentage points gives m&#39; = 500%. New value per worker becomes 1000×(1+5) = 6000 USD. To reach 1,200,000 USD: 1,200,000/6,000 = 200 workers. Confirmed identical to sibling decks FE2, FE4, FE12, FE15.</p></div><div class=\"ml-vi\"><p>Với 100 công nhân, v = 100×1000 = 100.000 USD, giá trị mới (v+m) = 500.000, nên m = 400.000 và m&#39; = 400%. Tăng thêm 100 điểm phần trăm cho trình độ bóc lột: m&#39; mới = 500%. Giá trị mới mỗi công nhân tạo ra = 1000×(1+5) = 6.000 USD. Để đạt 1.200.000 USD cần: 1.200.000/6.000 = 200 công nhân. Đã đối chiếu khớp với các đề chị em FE2, FE4, FE12, FE15.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>With 100 workers, v = 100×1000 = 100,000 USD, and new value (v+m) = 500,000, so m = 400,000 and m&#39; = 400%. Increasing the rate of exploitation by 100 percentage points gives m&#39; = 500%. New value per worker becomes 1000×(1+5) = 6000 USD. To reach 1,200,000 USD: 1,200,000/6,000 = 200 workers. Confirmed identical to sibling decks FE2, FE4, FE12, FE15.</p></div><div class=\"ml-vi\"><p>Với 100 công nhân, v = 100×1000 = 100.000 USD, giá trị mới (v+m) = 500.000, nên m = 400.000 và m&#39; = 400%. Tăng thêm 100 điểm phần trăm cho trình độ bóc lột: m&#39; mới = 500%. Giá trị mới mỗi công nhân tạo ra = 1000×(1+5) = 6.000 USD. Để đạt 1.200.000 USD cần: 1.200.000/6.000 = 200 công nhân. </p></div>"
         },
         {
           "kind": "MCQ",

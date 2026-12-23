@@ -88,7 +88,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of an earlier question in this deck. A primary key can never contain NULL (entity integrity), while a UNIQUE constraint does allow NULL(s). Foreign keys and super-keys are not restricted from being null by these rules.</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Khóa chính không bao giờ được chứa NULL (toàn vẹn thực thể), trong khi ràng buộc UNIQUE vẫn cho phép NULL. Khóa ngoại và siêu khóa không bị các quy tắc này cấm chứa null.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A primary key can never contain NULL (entity integrity), while a UNIQUE constraint does allow NULL(s). Foreign keys and super-keys are not restricted from being null by these rules.</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Khóa chính không bao giờ được chứa NULL (toàn vẹn thực thể), trong khi ràng buộc UNIQUE vẫn cho phép NULL. Khóa ngoại và siêu khóa không bị các quy tắc này cấm chứa null.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -455,7 +455,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of an earlier question in this deck. GROUP BY DepartmentNo is required to count per department.</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Cần GROUP BY DepartmentNo để đếm theo từng phòng ban.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>GROUP BY DepartmentNo is required to count per department.</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Cần GROUP BY DepartmentNo để đếm theo từng phòng ban.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -479,7 +479,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of an earlier question in this deck. GROUP BY DepartmentNo is required to count per department.</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Cần GROUP BY DepartmentNo để đếm theo từng phòng ban.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>GROUP BY DepartmentNo is required to count per department.</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Cần GROUP BY DepartmentNo để đếm theo từng phòng ban.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -817,9 +817,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Statement B is the literal, formal definition of BCNF, so it is unambiguously true. Statement A overstates BCNF&#39;s guarantee: BCNF only removes redundancy caused by functional dependencies — redundancy caused by multi-valued dependencies can still exist (that&#39;s what 4NF addresses), so &#39;guarantees the non existence of the anomalies&#39; is false as an absolute claim. Note that statement C is also actually a true fact (a relation with only 2 attributes can only have FDs of the form X-&gt;Y or Y-&gt;X, and in either case the determining side is automatically a key, so it&#39;s trivially in BCNF) — but B is the safest, most directly correct answer to this single-choice question since it is definitionally true without any caveat, and A being false rules out &#39;All of the others&#39; (D).</p></div><div class=\"ml-vi\"><p>Phát biểu B chính là định nghĩa chính xác của BCNF, nên hiển nhiên đúng. Phát biểu A phóng đại tác dụng của BCNF: BCNF chỉ loại bỏ dư thừa gây ra bởi phụ thuộc hàm — dư thừa gây ra bởi phụ thuộc đa trị (multi-valued dependency) vẫn có thể tồn tại (đó là điều 4NF giải quyết), nên &#39;đảm bảo không tồn tại dị thường&#39; là phát biểu sai nếu hiểu tuyệt đối. Lưu ý phát biểu C thực ra cũng đúng (một quan hệ chỉ có 2 thuộc tính thì phụ thuộc hàm chỉ có thể có dạng X-&gt;Y hoặc Y-&gt;X, và trong cả hai trường hợp vế quyết định luôn tự động là khóa, nên nó luôn ở BCNF một cách hiển nhiên) — nhưng B là đáp án an toàn và chắc chắn đúng nhất cho câu hỏi chọn-một-đáp-án này vì nó đúng theo định nghĩa không cần điều kiện gì thêm, còn A sai nên loại &#39;Tất cả các đáp án trên&#39; (D).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>All three hold. By definition, the left side of every nontrivial FD in BCNF is a superkey. That removes the redundancy anomalies caused by FDs. A relation with two attributes A and B is always in BCNF, because any nontrivial FD there already has a key on its left side. (Course slides.)</p></div><div class=\"ml-vi\"><p>Cả ba đều đúng. Theo định nghĩa, vế trái của mọi FD không tầm thường trong BCNF là siêu khoá. Nhờ đó hết các dị thường do FD gây ra. Quan hệ hai thuộc tính A, B luôn ở BCNF, vì FD không tầm thường nào cũng đã có khoá ở vế trái. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1128,7 +1128,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of an earlier question in this deck. 3NF decomposition can always preserve dependencies (a true), but BCNF decomposition cannot always do so (d true).</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Phân rã về 3NF luôn có thể bảo toàn phụ thuộc hàm ((a) đúng), nhưng phân rã về BCNF thì không phải lúc nào cũng làm được điều đó ((d) đúng).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>3NF decomposition can always preserve dependencies (a true), but BCNF decomposition cannot always do so (d true).</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Phân rã về 3NF luôn có thể bảo toàn phụ thuộc hàm ((a) đúng), nhưng phân rã về BCNF thì không phải lúc nào cũng làm được điều đó ((d) đúng).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1152,7 +1152,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of an earlier question in this deck. 3NF decomposition can always preserve dependencies (a true), but BCNF decomposition cannot always do so (d true).</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Phân rã về 3NF luôn có thể bảo toàn phụ thuộc hàm ((a) đúng), nhưng phân rã về BCNF thì không phải lúc nào cũng làm được điều đó ((d) đúng).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>3NF decomposition can always preserve dependencies (a true), but BCNF decomposition cannot always do so (d true).</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Phân rã về 3NF luôn có thể bảo toàn phụ thuộc hàm ((a) đúng), nhưng phân rã về BCNF thì không phải lúc nào cũng làm được điều đó ((d) đúng).</p></div>"
         },
         {
           "kind": "MCQ",

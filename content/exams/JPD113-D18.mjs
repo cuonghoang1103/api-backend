@@ -157,7 +157,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Only 「ドイツご」(German language) is a valid language name; 「オーストラリアご」and「アメリカご」are not standard language names. Note: the source image labels this A/B/C/D in the instructions but only provides 3 answer choices (A, B, C) — transcribed as-is.</p></div><div class=\"ml-vi\"><p>Chỉ có 「ドイツご」(tiếng Đức) là tên ngôn ngữ hợp lệ; 「オーストラリアご」và「アメリカご」không phải tên ngôn ngữ chuẩn. Lưu ý: ảnh nguồn ghi hướng dẫn &quot;A, B, C, D&quot; nhưng chỉ có 3 lựa chọn (A, B, C) — transcribe đúng như ảnh gốc.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Only 「ドイツご」(German language) is a valid language name; 「オーストラリアご」and「アメリカご」are not standard language names. </p></div><div class=\"ml-vi\"><p>Chỉ có 「ドイツご」(tiếng Đức) là tên ngôn ngữ hợp lệ; 「オーストラリアご」và「アメリカご」không phải tên ngôn ngữ chuẩn. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1093,7 +1093,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The passage states 「金曜日と土曜日に　カラオケの店で　アルバイトをします」(works part-time at the karaoke shop on Friday and Saturday). Note: the source image for this question also shows a second sub-question sharing the same passage (&quot;グプタさんの　おくには　どちらですか。&quot; — answer アメリカ, since the passage says 「私は　グプタです。アメリカ人です」), but there is no separate cropped image (no q46) to enter it as its own bank entry in this 45-question set, so only sub-question 1) is transcribed here.</p></div><div class=\"ml-vi\"><p>Đoạn văn viết rõ「金曜日と土曜日に　カラオケの店で　アルバイトをします」(làm thêm ở quán karaoke vào thứ Sáu và thứ Bảy). Lưu ý: ảnh nguồn của câu này còn chứa một câu hỏi phụ thứ 2 dùng chung đoạn văn (&quot;グプタさんの　おくには　どちらですか。&quot; — đáp án アメリカ, vì đoạn văn nói 「私は　グプタです。アメリカ人です」), nhưng không có ảnh riêng (không có q46) để tách thành một mục riêng trong bộ 45 câu này, nên chỉ transcribe câu hỏi 1) vào ngân hàng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The passage states 「金曜日と土曜日に　カラオケの店で　アルバイトをします」(works part-time at the karaoke shop on Friday and Saturday). </p></div><div class=\"ml-vi\"><p>Đoạn văn viết rõ「金曜日と土曜日に　カラオケの店で　アルバイトをします」(làm thêm ở quán karaoke vào thứ Sáu và thứ Bảy). </p></div>"
         }
       ]
     }

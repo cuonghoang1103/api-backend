@@ -794,9 +794,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Physiocracy (Chủ nghĩa trọng nông) is considered the first school to shift analysis from the sphere of circulation to the sphere of production, studying agricultural production as the source of wealth.</p></div><div class=\"ml-vi\"><p>Chủ nghĩa trọng nông được xem là trường phái đầu tiên chuyển trọng tâm phân tích từ lĩnh vực lưu thông sang lĩnh vực sản xuất, nghiên cứu sản xuất nông nghiệp là nguồn gốc của của cải.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The textbook names mercantilism (chủ nghĩa trọng thương) as the first system of theory in political economy to study capitalist production. Physiocracy and English classical political economy came later. Mercantilism still looked mainly at trade, so remember this as the wording of the textbook.</p></div><div class=\"ml-vi\"><p>Giáo trình gọi chủ nghĩa trọng thương là hệ thống lý luận kinh tế chính trị đầu tiên nghiên cứu về nền sản xuất tư bản chủ nghĩa. Trọng nông và kinh tế chính trị cổ điển Anh ra đời sau. Trọng thương vẫn chủ yếu bàn về lưu thông, nên hãy nhớ đây là cách nói của giáo trình.</p></div>"
         },
         {
           "kind": "MCQ",

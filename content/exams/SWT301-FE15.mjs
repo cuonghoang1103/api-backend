@@ -916,7 +916,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Most defects are introduced early, in the analysis and design phase. (Some banks cite the requirements phase — ambiguous.)</p><p><strong>Note:</strong> Sources differ here. The slides of SWR302 say 56% of faults come from requirements. Some books on software testing point to analysis and design. Papers mark either one.</p></div><div class=\"ml-vi\"><p>Phần lớn khiếm khuyết được đưa vào từ sớm, ở giai đoạn phân tích và thiết kế. (Một số ngân hàng đề nêu giai đoạn yêu cầu — mơ hồ.)</p><p><strong>Lưu ý:</strong> Các nguồn nói khác nhau. Slide môn SWR302 ghi 56% lỗi đến từ yêu cầu. Một số sách kiểm thử lại chỉ ra giai đoạn phân tích và thiết kế. Có đề chấm ý này, có đề chấm ý kia.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Most defects are introduced early, in the analysis and design phase. (Some banks cite the requirements phase — ambiguous.)</p><p><strong>Note:</strong> Sources differ here. The slides of SWR302 say 56% of faults come from requirements. Some books on software testing point to analysis and design. Papers mark either one.</p></div><div class=\"ml-vi\"><p>Phần lớn khiếm khuyết được đưa vào từ sớm, ở giai đoạn phân tích và thiết kế. </p><p><strong>Lưu ý:</strong> Các nguồn nói khác nhau. Slide môn SWR302 ghi 56% lỗi đến từ yêu cầu. Một số sách kiểm thử lại chỉ ra giai đoạn phân tích và thiết kế. Có đề chấm ý này, có đề chấm ý kia.</p></div>"
         },
         {
           "kind": "MCQ",

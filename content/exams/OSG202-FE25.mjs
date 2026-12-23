@@ -573,7 +573,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Which of the following information bits in the entry of page table is used to indicate locked page(s)? [question text truncated in source image]</p></div><div class=\"ml-vi\"><p>Bit thông tin nào sau đây trong mục (entry) của bảng trang được dùng để chỉ trang bị khóa (locked page)? [nội dung câu hỏi bị cắt trong ảnh nguồn]</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of the following information bits in the entry of page table is used to indicate locked page(s)?</p></div><div class=\"ml-vi\"><p>Bit thông tin nào sau đây trong mục (entry) của bảng trang được dùng để chỉ trang bị khóa (locked page)?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/OSG202/D25/q24.png",
           "options": [
             {
@@ -592,12 +592,12 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The question stem is cut off at the panel edge in the source image, so the exact wording (&quot;...locked pa[ge]&quot;) is uncertain. Best guess based on Tanenbaum&#39;s page-table-entry field descriptions: the &quot;Caching disabled&quot; bit is used for pages mapped to device registers (memory-mapped I/O), which must always be accessed directly rather than through a cached copy -- the closest match among the given bits to a page needing special/locked handling.</p></div><div class=\"ml-vi\"><p>Phần đầu câu hỏi bị cắt ở mép khung trong ảnh gốc (&quot;...indicate locked pa[ge]&quot;), nên không chắc chắn 100% nội dung đầy đủ. Suy đoán tốt nhất dựa theo mô tả các trường trong page table entry của Tanenbaum: bit &quot;Caching disabled&quot; dùng cho các trang ánh xạ tới thanh ghi thiết bị (I/O ánh xạ bộ nhớ), luôn phải truy cập trực tiếp chứ không qua bản sao cache -- gần khớp nhất trong các lựa chọn với khái niệm trang cần xử lý đặc biệt/khóa.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The question stem is cut off at the panel edge in the source image, so the exact wording (&quot;...locked pa[ge]&quot;) is uncertain. Best guess based on Tanenbaum&#39;s page-table-entry field descriptions: the &quot;Caching disabled&quot; bit is used for pages mapped to device registers (memory-mapped I/O), which must always be accessed directly rather than through a cached copy -- the closest match among the given bits to a page needing special/locked handling.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Phần đầu câu hỏi bị cắt ở mép khung trong ảnh gốc (&quot;...indicate locked pa[ge]&quot;), nên không chắc chắn 100% nội dung đầy đủ. Suy đoán tốt nhất dựa theo mô tả các trường trong page table entry của Tanenbaum: bit &quot;Caching disabled&quot; dùng cho các trang ánh xạ tới thanh ghi thiết bị (I/O ánh xạ bộ nhớ), luôn phải truy cập trực tiếp chứ không qua bản sao cache -- gần khớp nhất trong các lựa chọn với khái niệm trang cần xử lý đặc biệt/khóa.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Consider a computer system that has cache memory, main memory (RAM) and disk, and CPU accesses memory. It takes 2 nsec to access a word from the cache, 20 nsec to access a word from RAM, and [X] msec to access a word from the disk. If the cache hit rate is 95% and main memory hit rate is [Y]%, what is the average time to access a word? [numeric values for disk time and main-memory hit rate are cut off in the source image]</p></div><div class=\"ml-vi\"><p>Xét một hệ thống máy tính có bộ nhớ cache, bộ nhớ chính (RAM) và đĩa, CPU truy cập bộ nhớ. Mất 2 nsec để truy cập một từ (word) từ cache, 20 nsec để truy cập từ RAM, và [X] msec để truy cập từ đĩa. Nếu tỉ lệ trúng cache (cache hit rate) là 95% và tỉ lệ trúng bộ nhớ chính là [Y]%, thời gian truy cập trung bình là bao nhiêu? [giá trị số cho thời gian truy cập đĩa và tỉ lệ trúng bộ nhớ chính bị cắt trong ảnh nguồn]</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Consider a computer system that has cache memory, main memory (RAM) and disk, and CPU accesses memory. It takes 2 nsec to access a word from the cache, 20 nsec to access a word from RAM, and [X] msec to access a word from the disk. If the cache hit rate is 95% and main memory hit rate is [Y]%, what is the average time to access a word?</p></div><div class=\"ml-vi\"><p>Xét một hệ thống máy tính có bộ nhớ cache, bộ nhớ chính (RAM) và đĩa, CPU truy cập bộ nhớ. Mất 2 nsec để truy cập một từ (word) từ cache, 20 nsec để truy cập từ RAM, và [X] msec để truy cập từ đĩa. Nếu tỉ lệ trúng cache (cache hit rate) là 95% và tỉ lệ trúng bộ nhớ chính là [Y]%, thời gian truy cập trung bình là bao nhiêu?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/OSG202/D25/q25.png",
           "options": [
             {
@@ -912,7 +912,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Assume jobs A-D arrive in quick succession in the READY queue. Using round robin scheduling [with a time quantum, value cut off in source image], the average turnaround time for each job is ____.<br/>Arrival time: 0 1 2 3<br/>Job: A B C D<br/>CPU cycle: 8 4 9 5</p></div><div class=\"ml-vi\"><p>Giả sử các tác vụ A-D lần lượt đến rất nhanh trong hàng đợi READY. Dùng lập lịch round robin [với lượng tử thời gian, giá trị bị cắt trong ảnh nguồn], thời gian hoàn thành trung bình (turnaround time) của mỗi tác vụ là ____.<br/>Thời điểm đến: 0 1 2 3<br/>Tác vụ: A B C D<br/>Chu kỳ CPU: 8 4 9 5</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Assume jobs A-D arrive in quick succession in the READY queue. Using round robin scheduling […], the average turnaround time for each job is ____.<br/>Arrival time: 0 1 2 3<br/>Job: A B C D<br/>CPU cycle: 8 4 9 5</p></div><div class=\"ml-vi\"><p>Giả sử các tác vụ A-D lần lượt đến rất nhanh trong hàng đợi READY. Dùng lập lịch round robin […], thời gian hoàn thành trung bình (turnaround time) của mỗi tác vụ là ____.<br/>Thời điểm đến: 0 1 2 3<br/>Tác vụ: A B C D<br/>Chu kỳ CPU: 8 4 9 5</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/OSG202/D25/q38.png",
           "options": [
             {
@@ -1152,7 +1152,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Consider an i-node, which contains 10 direct addresses of 4 bytes each and all disk blocks are [size cut off in source image, inferred 1 KB]; consider that the i-node contains an additional &quot;double indirect address&quot; that is used for continuous block addresses. What is the largest possible file?</p></div><div class=\"ml-vi\"><p>Xét một i-node chứa 10 địa chỉ trực tiếp (direct), mỗi địa chỉ 4 byte, và mọi khối đĩa có kích thước [bị cắt trong ảnh nguồn, suy ra là 1 KB]; i-node còn có thêm một địa chỉ &quot;gián tiếp đôi&quot; (double indirect) dùng để định địa chỉ liên tục các khối. Tập tin lớn nhất có thể có kích thước bao nhiêu?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Consider an i-node, which contains 10 direct addresses of 4 bytes each and all disk blocks are 1 KB; consider that the i-node contains an additional &quot;double indirect address&quot; that is used for continuous block addresses. What is the largest possible file?</p></div><div class=\"ml-vi\"><p>Xét một i-node chứa 10 địa chỉ trực tiếp (direct), mỗi địa chỉ 4 byte, và mọi khối đĩa có kích thước 1 KB; i-node còn có thêm một địa chỉ &quot;gián tiếp đôi&quot; (double indirect) dùng để định địa chỉ liên tục các khối. Tập tin lớn nhất có thể có kích thước bao nhiêu?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/OSG202/D25/q48.png",
           "options": [
             {
@@ -1200,7 +1200,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Which mechanism is implemented by writing to the log file with the purpose of file system [word cut off in source image, likely &quot;crash-recovery/metadata consistency&quot;] optimization?</p></div><div class=\"ml-vi\"><p>Cơ chế nào được cài đặt bằng cách ghi vào tập tin nhật ký (log file) với mục đích tối ưu [từ bị cắt trong ảnh nguồn, có thể là &quot;khả năng phục hồi sau sự cố/tính nhất quán metadata&quot;] của hệ tập tin?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which mechanism is implemented by writing to the log file with the purpose of file system […] optimization?</p></div><div class=\"ml-vi\"><p>Cơ chế nào được cài đặt bằng cách ghi vào tập tin nhật ký (log file) với mục đích tối ưu […] của hệ tập tin?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/OSG202/D25/q50.png",
           "options": [
             {

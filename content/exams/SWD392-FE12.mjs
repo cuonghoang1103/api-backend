@@ -703,7 +703,7 @@ export default {
               "text": "Interaction diagram|||Interaction diagram"
             },
             {
-              "text": "Composite class interaction diagram|||Composite class interaction diagram"
+              "text": "Composite class interaction diagram|||Sơ đồ tương tác của lớp phức hợp (composite class)"
             },
             {
               "text": "Package diagram|||Package diagram"

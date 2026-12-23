@@ -1386,7 +1386,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>W = c + v + m, where c = 100,000 (materials) + 5,000 (wear/tear) = 105,000, v = 5,000, and m = v x m&#39; = 5,000 x 200% = 10,000. So W = 105,000 + 5,000 + 10,000 = 120,000 USD. Note: the source question states the batch size inconsistently (&#39;1000&#39; vs &#39;10000&#39; pairs across sentences); the answer matches the batch of 1,000 pairs whose input costs are given, consistent with option A, and is confirmed by identical sibling exam questions in this deck series.</p></div><div class=\"ml-vi\"><p>W = c + v + m, trong đó c = 100.000 (nguyên liệu) + 5.000 (hao mòn) = 105.000, v = 5.000, và m = v x 200% = 10.000. Vậy W = 105.000 + 5.000 + 10.000 = 120.000 USD. Lưu ý: câu hỏi gốc nêu số lượng đôi dép không nhất quán giữa các câu (&#39;1000&#39; và &#39;10000&#39;), đáp án khớp với lô 1.000 đôi có chi phí đầu vào như đã cho, phù hợp với phương án A, và được xác nhận khớp với các đề chị em trong bộ đề này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>W = c + v + m, where c = 100,000 (materials) + 5,000 (wear/tear) = 105,000, v = 5,000, and m = v x m&#39; = 5,000 x 200% = 10,000. So W = 105,000 + 5,000 + 10,000 = 120,000 USD. </p></div><div class=\"ml-vi\"><p>W = c + v + m, trong đó c = 100.000 (nguyên liệu) + 5.000 (hao mòn) = 105.000, v = 5.000, và m = v x 200% = 10.000. Vậy W = 105.000 + 5.000 + 10.000 = 120.000 USD. </p></div>"
         },
         {
           "kind": "MCQ",

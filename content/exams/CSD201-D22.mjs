@@ -187,16 +187,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D22/q8.png",
           "options": [
             {
-              "text": "Both best and worst cases are $O(n^2)$|||Both best and worst cases are $O(n^2)$"
+              "text": "Both best and worst cases are $O(n^2)$|||Cả trường hợp tốt nhất và xấu nhất đều là $O(n^2)$"
             },
             {
-              "text": "The best case is $O(n)$, and the worst case is $O(n\\log n)$|||The best case is $O(n)$, and the worst case is $O(n\\log n)$"
+              "text": "The best case is $O(n)$, and the worst case is $O(n\\log n)$|||Trường hợp tốt nhất là $O(n)$, trường hợp xấu nhất là $O(n\\log n)$"
             },
             {
-              "text": "The best case is $O(n\\log n)$, and the worst case is $O(n^2)$|||The best case is $O(n\\log n)$, and the worst case is $O(n^2)$"
+              "text": "The best case is $O(n\\log n)$, and the worst case is $O(n^2)$|||Trường hợp tốt nhất là $O(n\\log n)$, trường hợp xấu nhất là $O(n^2)$"
             },
             {
-              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||The best case is $O(n)$, and the worst case is $O(n^2)$"
+              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||Trường hợp tốt nhất là $O(n)$, trường hợp xấu nhất là $O(n^2)$"
             }
           ],
           "correctIndexes": [
@@ -262,16 +262,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D22/q11.png",
           "options": [
             {
-              "text": "Every recursive function must have exactly one base case.|||Every recursive function must have exactly one base case."
+              "text": "Every recursive function must have exactly one base case.|||Mọi hàm đệ quy phải có đúng một trường hợp cơ sở (base case)."
             },
             {
-              "text": "Every recursive function must have at least one base case.|||Every recursive function must have at least one base case."
+              "text": "Every recursive function must have at least one base case.|||Mọi hàm đệ quy phải có ít nhất một trường hợp cơ sở (base case)."
             },
             {
-              "text": "In recursive function the base cases may be absent.|||In recursive function the base cases may be absent."
+              "text": "In recursive function the base cases may be absent.|||Trong hàm đệ quy, trường hợp cơ sở có thể vắng mặt."
             },
             {
-              "text": "In recursive function only the general (recursive) case must be appeared.|||In recursive function only the general (recursive) case must be appeared."
+              "text": "In recursive function only the general (recursive) case must be appeared.|||Trong hàm đệ quy chỉ cần có trường hợp tổng quát (đệ quy)."
             }
           ],
           "correctIndexes": [
@@ -286,16 +286,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D22/q12.png",
           "options": [
             {
-              "text": "No matter how many data items there are, insertion and searching (and sometimes deletion) always take constant time: $O(1)$.|||No matter how many data items there are, insertion and searching (and sometimes deletion) always take constant time: $O(1)$."
+              "text": "No matter how many data items there are, insertion and searching (and sometimes deletion) always take constant time: $O(1)$.|||Dù có bao nhiêu phần tử dữ liệu, thao tác chèn và tìm kiếm (đôi khi cả xoá) luôn tốn thời gian hằng số: $O(1)$."
             },
             {
-              "text": "If the chaining method is used for collision resolution, insertion and searching (and sometimes deletion) can take constant time: $O(1)$.|||If the chaining method is used for collision resolution, insertion and searching (and sometimes deletion) can take constant time: $O(1)$."
+              "text": "If the chaining method is used for collision resolution, insertion and searching (and sometimes deletion) can take constant time: $O(1)$.|||Nếu dùng phương pháp nối chuỗi (chaining) để giải quyết va chạm thì chèn và tìm kiếm (đôi khi cả xoá) có thể tốn thời gian hằng số: $O(1)$."
             },
             {
-              "text": "The expected complexity of hashing algorithm is $O(1)$. However by the collision resolution, sometimes it may take $O(n)$.|||The expected complexity of hashing algorithm is $O(1)$. However by the collision resolution, sometimes it may take $O(n)$."
+              "text": "The expected complexity of hashing algorithm is $O(1)$. However by the collision resolution, sometimes it may take $O(n)$.|||Độ phức tạp kỳ vọng của thuật toán băm là $O(1)$. Tuy nhiên do phải giải quyết va chạm, đôi khi nó có thể tốn $O(n)$."
             },
             {
-              "text": "If the coalesced method is used for collision resolution, insertion and searching (and sometimes deletion) always take constant time: $O(1)$.|||If the coalesced method is used for collision resolution, insertion and searching (and sometimes deletion) always take constant time: $O(1)$."
+              "text": "If the coalesced method is used for collision resolution, insertion and searching (and sometimes deletion) always take constant time: $O(1)$.|||Nếu dùng phương pháp coalesced để giải quyết va chạm thì chèn và tìm kiếm (đôi khi cả xoá) luôn tốn thời gian hằng số: $O(1)$."
             }
           ],
           "correctIndexes": [
@@ -361,13 +361,13 @@ export default {
               "text": "In a singly-linked list there is no efficient way to insert a node before a given node in the middle of the list (the action is considered efficient if it&#39;s complexity is $O(1)$).|||In a singly-linked list there is no efficient way to insert a node before a given node in the middle of the list (the action is considered efficient if it&#39;s complexity is $O(1)$)."
             },
             {
-              "text": "In a singly-linked list we can insert a node after a given node with time complexity $O(1)$|||In a singly-linked list we can insert a node after a given node with time complexity $O(1)$"
+              "text": "In a singly-linked list we can insert a node after a given node with time complexity $O(1)$|||Trong danh sách liên kết đơn, ta có thể chèn một node SAU một node cho trước với độ phức tạp $O(1)$"
             },
             {
-              "text": "In a singly-linked list we can insert a node after a given node with time complexity $O(n)$|||In a singly-linked list we can insert a node after a given node with time complexity $O(n)$"
+              "text": "In a singly-linked list we can insert a node after a given node with time complexity $O(n)$|||Trong danh sách liên kết đơn, ta có thể chèn một node SAU một node cho trước với độ phức tạp $O(n)$"
             },
             {
-              "text": "In a singly-linked list we can insert a node before a given node in the middle of the list with time complexity $O(1)$|||In a singly-linked list we can insert a node before a given node in the middle of the list with time complexity $O(1)$"
+              "text": "In a singly-linked list we can insert a node before a given node in the middle of the list with time complexity $O(1)$|||Trong danh sách liên kết đơn, ta có thể chèn một node TRƯỚC một node cho trước ở giữa danh sách với độ phức tạp $O(1)$"
             }
           ],
           "correctIndexes": [
@@ -396,9 +396,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>BST-insert sequentially: 6(root). 7&gt;6→right of 6. 3&lt;6→left of 6. 1&lt;6,&lt;3→left of 3. 2&lt;6,&lt;3,&gt;1→right of 1. 5&lt;6,&gt;3→right of 3. 8&gt;6,&gt;7→right of 7. Tree: 6(left=3(left=1(right=2), right=5), right=7(right=8)). BFS: 6, 3, 7, 1, 5, 8, 2.</p></div><div class=\"ml-vi\"><p>Chèn tuần tự theo BST: 6(gốc). 7&gt;6→con phải của 6. 3&lt;6→con trái của 6. 1&lt;6,&lt;3→con trái của 3. 2&lt;6,&lt;3,&gt;1→con phải của 1. 5&lt;6,&gt;3→con phải của 3. 8&gt;6,&gt;7→con phải của 7. Cây: 6(trái=3(trái=1(phải=2), phải=5), phải=7(phải=8)). BFS: 6, 3, 7, 1, 5, 8, 2.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Build the tree: 6 is the root; 7 goes right; 3 goes left; 1 goes left of 3; 2 goes right of 1; 5 goes right of 3; 8 goes right of 7. Read level by level: 6, then 3 and 7, then 1, 5 and 8, then 2.</p></div><div class=\"ml-vi\"><p>Dựng cây: 6 là gốc; 7 bên phải; 3 bên trái; 1 bên trái của 3; 2 bên phải của 1; 5 bên phải của 3; 8 bên phải của 7. Đọc từng tầng: 6, rồi 3 và 7, rồi 1, 5 và 8, cuối cùng là 2.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -431,22 +431,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D22/q18.png",
           "options": [
             {
-              "text": "In chaining, some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong nối chuỗi, một số vị trí của bảng gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In this method, the table can never overflow if free memory is available, because the linked list is extendible.|||In this method, the table can never overflow if free memory is available, because the linked list is extendible."
+              "text": "In this method, the table can never overflow if free memory is available, because the linked list is extendible.|||Với phương pháp này, bảng không bao giờ tràn nếu còn bộ nhớ trống, vì danh sách liên kết có thể mở rộng."
             },
             {
-              "text": "In chaining, the linked-list is used instead of array for a hash table|||In chaining, the linked-list is used instead of array for a hash table"
+              "text": "In chaining, the linked-list is used instead of array for a hash table|||Trong chaining, danh sách liên kết được dùng thay cho mảng đối với bảng băm"
             },
             {
               "text": "None of others|||None of others"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is the standard textbook definition of chaining: each table position (bucket) holds a chain (linked list) of entries whose info fields store keys (or references to keys) that hash to that position. B overstates it — the table can still &#39;overflow&#39; conceptually if free memory truly runs out, so &#39;never&#39; is too strong. C is an oversimplification — the table itself is still normally array-based; it&#39;s an array of chains, not &#39;linked list instead of array&#39;.</p></div><div class=\"ml-vi\"><p>Đây là định nghĩa chuẩn trong giáo trình về chaining: mỗi vị trí (bucket) của bảng chứa một chuỗi (linked list) các mục mà trường info lưu khoá (hoặc tham chiếu tới khoá) băm vào vị trí đó. B nói quá — bảng vẫn có thể &#39;tràn&#39; về mặt khái niệm nếu bộ nhớ trống thực sự hết, nên &#39;never&#39; là quá tuyệt đối. C là đơn giản hoá sai — bản thân bảng vẫn thường dựa trên mảng; đó là một mảng các chuỗi, không phải &#39;linked list thay cho mảng&#39;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Each position of the table owns a linked list, and a list can grow as long as memory is free, so the table never overflows. The first statement is wrong in one word: it says &quot;some positions&quot;, but every position has its own list. (Course slides.)</p></div><div class=\"ml-vi\"><p>Mỗi vị trí của bảng có một danh sách liên kết, danh sách dài thêm được khi còn bộ nhớ, nên bảng không bao giờ tràn. Câu đầu sai ở một chữ: nó ghi &quot;some positions&quot; (một số vị trí), trong khi mọi vị trí đều có danh sách. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -530,16 +530,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D22/q22.png",
           "options": [
             {
-              "text": "Both best and worst cases are $O(n^2)$|||Both best and worst cases are $O(n^2)$"
+              "text": "Both best and worst cases are $O(n^2)$|||Cả trường hợp tốt nhất và xấu nhất đều là $O(n^2)$"
             },
             {
-              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||The best case is $O(n)$, and the worst case is $O(n^2)$"
+              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||Trường hợp tốt nhất là $O(n)$, trường hợp xấu nhất là $O(n^2)$"
             },
             {
-              "text": "The best case is $O(n)$, and the average case is $O(n\\log n)$|||The best case is $O(n)$, and the average case is $O(n\\log n)$"
+              "text": "The best case is $O(n)$, and the average case is $O(n\\log n)$|||Tốt nhất là $O(n)$, và trung bình là $O(n\\log n)$"
             },
             {
-              "text": "The best case is $O(n)$, and the average case is $O(n^2)$|||The best case is $O(n)$, and the average case is $O(n^2)$"
+              "text": "The best case is $O(n)$, and the average case is $O(n^2)$|||Trường hợp tốt nhất là $O(n)$, trường hợp trung bình là $O(n^2)$"
             }
           ],
           "correctIndexes": [
@@ -620,7 +620,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>dist(B)=0. Select B, relax: C=4, D=22, F=12. Select min unvisited C(4), relax: D=min(22,4+3)=7, F=min(12,4+8)=12(no change). Select min unvisited D(7), relax: F=min(12,7+6)=12(no change), E=min(∞,7+12)=19. Select min unvisited F(12) — F is the target, stop. Order: B, C, D, F. This exact graph (same weights) matches a sibling deck&#39;s identical Dijkstra question with confirmed answer &#39;B, C, D, F&#39;.</p></div><div class=\"ml-vi\"><p>dist(B)=0. Chọn B, relax: C=4, D=22, F=12. Chọn đỉnh chưa thăm nhỏ nhất C(4), relax: D=min(22,4+3)=7, F=min(12,4+8)=12(không đổi). Chọn đỉnh chưa thăm nhỏ nhất D(7), relax: F=min(12,7+6)=12(không đổi), E=min(∞,7+12)=19. Chọn đỉnh chưa thăm nhỏ nhất F(12) — F là đích, dừng. Thứ tự: B, C, D, F. Đồ thị này (cùng trọng số) khớp với một câu hỏi Dijkstra giống hệt ở đề khác trong cùng bộ, đáp án đã xác nhận là &#39;B, C, D, F&#39;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>dist(B)=0. Select B, relax: C=4, D=22, F=12. Select min unvisited C(4), relax: D=min(22,4+3)=7, F=min(12,4+8)=12(no change). Select min unvisited D(7), relax: F=min(12,7+6)=12(no change), E=min(∞,7+12)=19. Select min unvisited F(12) — F is the target, stop. Order: B, C, D, F. </p></div><div class=\"ml-vi\"><p>dist(B)=0. Chọn B, relax: C=4, D=22, F=12. Chọn đỉnh chưa thăm nhỏ nhất C(4), relax: D=min(22,4+3)=7, F=min(12,4+8)=12(không đổi). Chọn đỉnh chưa thăm nhỏ nhất D(7), relax: F=min(12,7+6)=12(không đổi), E=min(∞,7+12)=19. Chọn đỉnh chưa thăm nhỏ nhất F(12) — F là đích, dừng. Thứ tự: B, C, D, F. Đồ thị này (cùng trọng số) khớp với một câu hỏi Dijkstra giống hệt ở đề khác trong cùng bộ, đáp án đã xác nhận là &#39;B, C, D, F&#39;.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -869,16 +869,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D22/q36.png",
           "options": [
             {
-              "text": "The program keeps running until you press Ctrl-C|||The program keeps running until you press Ctrl-C"
+              "text": "The program keeps running until you press Ctrl-C|||Chương trình cứ chạy mãi cho tới khi bạn nhấn Ctrl-C"
             },
             {
-              "text": "The run-time stack overflows, halting the program|||The run-time stack overflows, halting the program"
+              "text": "The run-time stack overflows, halting the program|||Ngăn xếp thời gian chạy (run-time stack) bị tràn, khiến chương trình dừng lại"
             },
             {
               "text": "The operating system detects the infinite recursion because of the &quot;repeated state&quot;|||The operating system detects the infinite recursion because of the &quot;repeated state&quot;"
             },
             {
-              "text": "The results are nondeterministic|||The results are nondeterministic"
+              "text": "The results are nondeterministic|||Kết quả không xác định (nondeterministic)"
             }
           ],
           "correctIndexes": [
@@ -1052,7 +1052,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Kruskal, sorted edges: A-B(3), B-C(4), A-C(6), E-F(8), B-E(11), C-E(12), D-F(16), C-D(17). Add A-B(3): {A,B}. Add B-C(4): {A,B,C}. A-C(6): cycle, skip. Add E-F(8): {E,F}. Add B-E(11): joins {A,B,C} with {E,F} → {A,B,C,E,F}. C-E(12): cycle, skip. Add D-F(16): joins D → all 6 vertices connected, 5 edges total. Total weight = 3+4+8+11+16 = 42. (Cross-checked: this exact graph and weight set appears in a sibling deck&#39;s MST question with confirmed answer 42.)</p></div><div class=\"ml-vi\"><p>Kruskal, các cạnh đã sắp: A-B(3), B-C(4), A-C(6), E-F(8), B-E(11), C-E(12), D-F(16), C-D(17). Thêm A-B(3): {A,B}. Thêm B-C(4): {A,B,C}. A-C(6): tạo chu trình, bỏ qua. Thêm E-F(8): {E,F}. Thêm B-E(11): nối {A,B,C} với {E,F} → {A,B,C,E,F}. C-E(12): tạo chu trình, bỏ qua. Thêm D-F(16): nối D vào → đủ 6 đỉnh, 5 cạnh. Tổng trọng số = 3+4+8+11+16 = 42. (Đối chiếu: đúng đồ thị và bộ trọng số này xuất hiện ở một đề khác cùng bộ với đáp án đã xác nhận là 42.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Kruskal, sorted edges: A-B(3), B-C(4), A-C(6), E-F(8), B-E(11), C-E(12), D-F(16), C-D(17). Add A-B(3): {A,B}. Add B-C(4): {A,B,C}. A-C(6): cycle, skip. Add E-F(8): {E,F}. Add B-E(11): joins {A,B,C} with {E,F} → {A,B,C,E,F}. C-E(12): cycle, skip. Add D-F(16): joins D → all 6 vertices connected, 5 edges total. Total weight = 3+4+8+11+16 = 42. </p></div><div class=\"ml-vi\"><p>Kruskal, các cạnh đã sắp: A-B(3), B-C(4), A-C(6), E-F(8), B-E(11), C-E(12), D-F(16), C-D(17). Thêm A-B(3): {A,B}. Thêm B-C(4): {A,B,C}. A-C(6): tạo chu trình, bỏ qua. Thêm E-F(8): {E,F}. Thêm B-E(11): nối {A,B,C} với {E,F} → {A,B,C,E,F}. C-E(12): tạo chu trình, bỏ qua. Thêm D-F(16): nối D vào → đủ 6 đỉnh, 5 cạnh. Tổng trọng số = 3+4+8+11+16 = 42. (Đối chiếu: đúng đồ thị và bộ trọng số này xuất hiện ở một đề khác cùng bộ với đáp án đã xác nhận là 42.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1124,7 +1124,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Edges: C-B, C-D, C-F, B-D, B-A, B-E, A-E, A-G, E-G, D-F. H has no edges at all, so it is unreachable from C and must be excluded — only option A excludes H. BFS from C: level1 (C&#39;s neighbours, alphabetical) = B, D, F; level2 (new neighbours of B, alphabetical) = A, E; level3 (new neighbour of A/E) = G. Order: C, B, D, F, A, E, G. (This exact graph and question wording is confirmed in a sibling deck with the same answer.)</p></div><div class=\"ml-vi\"><p>Các cạnh: C-B, C-D, C-F, B-D, B-A, B-E, A-E, A-G, E-G, D-F. H không có cạnh nào cả, nên không thể tới được từ C và phải bị loại — chỉ có phương án A loại H. BFS từ C: mức 1 (các đỉnh kề của C, theo thứ tự chữ cái) = B, D, F; mức 2 (đỉnh kề mới của B, theo thứ tự chữ cái) = A, E; mức 3 (đỉnh kề mới của A/E) = G. Thứ tự: C, B, D, F, A, E, G. (Đúng đồ thị và câu hỏi này đã được xác nhận ở một đề khác cùng bộ với cùng đáp án.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Edges: C-B, C-D, C-F, B-D, B-A, B-E, A-E, A-G, E-G, D-F. H has no edges at all, so it is unreachable from C and must be excluded — only option A excludes H. BFS from C: level1 (C&#39;s neighbours, alphabetical) = B, D, F; level2 (new neighbours of B, alphabetical) = A, E; level3 (new neighbour of A/E) = G. Order: C, B, D, F, A, E, G. </p></div><div class=\"ml-vi\"><p>Các cạnh: C-B, C-D, C-F, B-D, B-A, B-E, A-E, A-G, E-G, D-F. H không có cạnh nào cả, nên không thể tới được từ C và phải bị loại — chỉ có phương án A loại H. BFS từ C: mức 1 (các đỉnh kề của C, theo thứ tự chữ cái) = B, D, F; mức 2 (đỉnh kề mới của B, theo thứ tự chữ cái) = A, E; mức 3 (đỉnh kề mới của A/E) = G. Thứ tự: C, B, D, F, A, E, G. (Đúng đồ thị và câu hỏi này đã được xác nhận ở một đề khác cùng bộ với cùng đáp án.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1142,13 +1142,13 @@ export default {
               "text": "Increasing system performance|||Increasing system performance"
             },
             {
-              "text": "Just compress data for individual hobby|||Just compress data for individual hobby"
+              "text": "Just compress data for individual hobby|||Chỉ nén dữ liệu cho sở thích cá nhân"
             }
           ],
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Data compression&#39;s most fundamental and classic motivation is to reduce the amount of space needed to store data (fewer bits per file). Saving network bandwidth is a related, derived benefit that matters specifically when transmitting data, and &quot;increasing system performance&quot; is indirect at best; option D is clearly a distractor. (Confirmed against a sibling deck with the exact same question and answer key.)</p></div><div class=\"ml-vi\"><p>Lý do cơ bản và kinh điển nhất của nén dữ liệu là giảm dung lượng cần thiết để lưu trữ dữ liệu (ít bit hơn cho mỗi tệp). Tiết kiệm băng thông mạng là một lợi ích liên quan, phát sinh cụ thể khi truyền dữ liệu; còn &quot;tăng hiệu năng hệ thống&quot; chỉ là lợi ích gián tiếp; phương án D rõ ràng là phương án gây nhiễu. (Đã đối chiếu với một đề khác cùng bộ có cùng câu hỏi và cùng đáp án.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Data compression&#39;s most fundamental and classic motivation is to reduce the amount of space needed to store data (fewer bits per file). Saving network bandwidth is a related, derived benefit that matters specifically when transmitting data, and &quot;increasing system performance&quot; is indirect at best; option D is clearly a distractor. </p></div><div class=\"ml-vi\"><p>Lý do cơ bản và kinh điển nhất của nén dữ liệu là giảm dung lượng cần thiết để lưu trữ dữ liệu (ít bit hơn cho mỗi tệp). Tiết kiệm băng thông mạng là một lợi ích liên quan, phát sinh cụ thể khi truyền dữ liệu; còn &quot;tăng hiệu năng hệ thống&quot; chỉ là lợi ích gián tiếp; phương án D rõ ràng là phương án gây nhiễu. (Đã đối chiếu với một đề khác cùng bộ có cùng câu hỏi và cùng đáp án.)</p></div>"
         },
         {
           "kind": "MCQ",

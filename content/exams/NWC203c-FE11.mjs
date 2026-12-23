@@ -21,7 +21,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>What is the remainder obtained by dividing x^7 + x^5 + 1 by the generator polynomial x^3 + 1?<br/>(Note: in the source image the generator is cut off at the right edge — only &quot;x^3 + &quot; is visible.)</p></div><div class=\"ml-vi\"><p>Phần dư khi chia x^7 + x^5 + 1 cho đa thức sinh x^3 + 1 là gì?<br/>(Lưu ý: trong ảnh nguồn, đa thức sinh bị cắt ở mép phải — chỉ thấy &quot;x^3 + &quot;.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>What is the remainder obtained by dividing x^7 + x^5 + 1 by the generator polynomial x^3 + 1?</p></div><div class=\"ml-vi\"><p>Phần dư khi chia x^7 + x^5 + 1 cho đa thức sinh x^3 + 1 là gì?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE11/q1.png",
           "options": [
             {
@@ -804,7 +804,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>LAN (Local Area Network) covers one building or site. MAN spans a metropolitan area (and is duplicated as options B and D in the source paper), while DSL is an access technology, not a network scope.</p></div><div class=\"ml-vi\"><p>LAN (Local Area Network) bao phủ một toà nhà hoặc một địa điểm. MAN trải trên phạm vi đô thị (và bị lặp lại ở cả phương án B lẫn D trong đề gốc), còn DSL là công nghệ truy nhập chứ không phải phạm vi mạng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>LAN (Local Area Network) covers one building or site. MAN spans a metropolitan area (and is duplicated as options B and D in the source paper), while DSL is an access technology, not a network scope.</p></div><div class=\"ml-vi\"><p>LAN (Local Area Network) bao phủ một toà nhà hoặc một địa điểm. MAN trải trên phạm vi đô thị, còn DSL là công nghệ truy nhập chứ không phải phạm vi mạng.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -857,7 +857,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Given 3 bits for sequence numbers, what is the maximum sliding window size at the receiver in Go Back N ARQ?<br/>(Note: the source paper prints &quot;Go Back 3 ARQ&quot;; this is the standard Go-Back-N item.)</p></div><div class=\"ml-vi\"><p>Với 3 bit dành cho số thứ tự, kích thước cửa sổ trượt lớn nhất tại phía NHẬN trong Go-Back-N ARQ là bao nhiêu?<br/>(Lưu ý: đề gốc in là &quot;Go Back 3 ARQ&quot;; đây là câu hỏi Go-Back-N chuẩn.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Given 3 bits for sequence numbers, what is the maximum sliding window size at the receiver in Go Back N ARQ?</p></div><div class=\"ml-vi\"><p>Với 3 bit dành cho số thứ tự, kích thước cửa sổ trượt lớn nhất tại phía NHẬN trong Go-Back-N ARQ là bao nhiêu?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE11/q35.png",
           "options": [
             {

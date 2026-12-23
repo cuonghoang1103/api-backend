@@ -775,7 +775,7 @@ export default {
               "text": "Direction|||Direction"
             },
             {
-              "text": "Distance and connection media|||Distance and connection media"
+              "text": "Distance and connection media|||Khoảng cách và phương tiện kết nối"
             },
             {
               "text": "Multiplicity|||Multiplicity"
@@ -1176,7 +1176,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.17,
-          "prompt": "<div class=\"ml-en\"><p>Which of these is NOT an advantage of event-based architecture? (Options as captured: A. The event source cannot determine... [text cut off in source]; B. Reliability may be an issue; C. Difficult to maintain system; D. Difficult to test and debug the system)</p></div><div class=\"ml-vi\"><p>Điều nào dưới đây KHÔNG phải là ưu điểm của kiến trúc hướng sự kiện (event-based architecture)? (Các phương án ghi lại được: A. Bên phát sự kiện không thể xác định... [văn bản bị cắt trong ảnh gốc]; B. Reliability có thể là vấn đề; C. Khó bảo trì hệ thống; D. Khó kiểm thử và gỡ lỗi hệ thống)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of these is NOT an advantage of event-based architecture? (The original picture is cut off, so some options are incomplete.)</p></div><div class=\"ml-vi\"><p>Điều nào dưới đây KHÔNG phải là ưu điểm của kiến trúc hướng sự kiện (event-based architecture)? (Ảnh đề gốc bị cắt nên thiếu một phần phương án.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE7/q49.png",
           "options": [
             {
@@ -1333,7 +1333,7 @@ export default {
               "text": "Self-descriptive|||Self-descriptive"
             },
             {
-              "text": "Distance and connection media|||Distance and connection media"
+              "text": "Distance and connection media|||Khoảng cách và phương tiện kết nối"
             }
           ],
           "correctIndexes": [
@@ -1396,16 +1396,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE7/q58.png",
           "options": [
             {
-              "text": "low cohesion, loose coupling|||low cohesion, loose coupling"
+              "text": "low cohesion, loose coupling|||kết dính thấp (low cohesion), ghép nối lỏng (loose coupling)"
             },
             {
-              "text": "high cohesion, loose coupling|||high cohesion, loose coupling"
+              "text": "high cohesion, loose coupling|||kết dính cao (high cohesion), ghép nối lỏng (loose coupling)"
             },
             {
-              "text": "high cohesion, tight coupling|||high cohesion, tight coupling"
+              "text": "high cohesion, tight coupling|||kết dính cao (high cohesion), ghép nối chặt (tight coupling)"
             },
             {
-              "text": "low cohesion, tight coupling|||low cohesion, tight coupling"
+              "text": "low cohesion, tight coupling|||kết dính thấp (low cohesion), ghép nối chặt (tight coupling)"
             }
           ],
           "correctIndexes": [

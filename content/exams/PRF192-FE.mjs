@@ -2824,10 +2824,10 @@ export default {
           "prompt": "What will the following program output?<pre><code>#include &lt;stdio.h&gt;\n\nint main()\n{\n    int a = -5;\n\n    switch ((a &gt; 0) - (a &lt; 0)) {\n        case 1:\n            printf(&quot;a is an positive number.&quot;);\n            break;\n        case -1:\n            printf(&quot;a is an negative number.&quot;);\n            break;\n        default:\n            printf(&quot;a is zero.&quot;);\n    }\n\n    return 0;\n}</code></pre>|||Chương trình sau in ra gì?<pre><code>#include &lt;stdio.h&gt;\n\nint main()\n{\n    int a = -5;\n\n    switch ((a &gt; 0) - (a &lt; 0)) {\n        case 1:\n            printf(&quot;a is an positive number.&quot;);\n            break;\n        case -1:\n            printf(&quot;a is an negative number.&quot;);\n            break;\n        default:\n            printf(&quot;a is zero.&quot;);\n    }\n\n    return 0;\n}</code></pre>",
           "options": [
             {
-              "text": "a is an positive number.|||a is an positive number."
+              "text": "a is an positive number.|||a là số dương."
             },
             {
-              "text": "a is an negative number.|||a is an negative number."
+              "text": "a is an negative number.|||a là số âm."
             },
             {
               "text": "a is zero.|||a is zero."
@@ -5387,16 +5387,16 @@ export default {
           "prompt": "Consider the following program and answer the following questions.<pre><code>#include&lt;stdio.h&gt;\nvoid hours_and_minutes(int total, int&amp; phrs, int&amp; pmin)\n{\n   pmin = total % 60;\n   phrs = total / 60;\n}\n\nmain()\n{\n   int tmin, hr = 0, min = 0;\n   printf(&quot;Enter total minutes for videotape: &quot;);\n   scanf(&quot;%d&quot;, &amp;tmin);\n   hours_and_minutes(tmin, hr, min);\n   printf(&quot;That is %d hours and %d minutes\\n&quot;, hr, min);\n}</code></pre>What is the result displayed to the screen if the user inputs 85 ?|||Xét chương trình sau và trả lời câu hỏi.<pre><code>#include&lt;stdio.h&gt;\nvoid hours_and_minutes(int total, int&amp; phrs, int&amp; pmin)\n{\n   pmin = total % 60;\n   phrs = total / 60;\n}\n\nmain()\n{\n   int tmin, hr = 0, min = 0;\n   printf(&quot;Enter total minutes for videotape: &quot;);\n   scanf(&quot;%d&quot;, &amp;tmin);\n   hours_and_minutes(tmin, hr, min);\n   printf(&quot;That is %d hours and %d minutes\\n&quot;, hr, min);\n}</code></pre>Kết quả hiển thị trên màn hình nếu người dùng nhập 85 là gì?",
           "options": [
             {
-              "text": "That is 8 hours and 5 minutes|||That is 8 hours and 5 minutes"
+              "text": "That is 8 hours and 5 minutes|||Đó là 8 giờ và 5 phút"
             },
             {
-              "text": "That is 0 hours and 0 minutes|||That is 0 hours and 0 minutes"
+              "text": "That is 0 hours and 0 minutes|||Đó là 0 giờ và 0 phút"
             },
             {
-              "text": "That is 1 hours and 25 minutes|||That is 1 hours and 25 minutes"
+              "text": "That is 1 hours and 25 minutes|||Đó là 1 giờ và 25 phút"
             },
             {
-              "text": "That is 0 hours and 85 minutes|||That is 0 hours and 85 minutes"
+              "text": "That is 0 hours and 85 minutes|||Tức là 0 giờ 85 phút"
             }
           ],
           "correctIndexes": [
@@ -7316,9 +7316,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\">strcmp compares strings LEXICOGRAPHICALLY by character code, not by \"value\" in the everyday sense — so even when S1 would seem \"greater\" by some other measure, strcmp can still report S1 as the smaller string and return a negative integer (the exact negative value is implementation-defined, not guaranteed to be exactly -1).</div><div class=\"ml-vi\">strcmp so sánh chuỗi theo THỨ TỰ TỪ ĐIỂN dựa trên mã ký tự, không theo \"giá trị\" thông thường — nên dù S1 có vẻ \"lớn hơn\" theo cách hiểu khác, strcmp vẫn có thể coi S1 nhỏ hơn và trả về số nguyên âm (giá trị âm cụ thể tuỳ cài đặt, không chắc chắn là đúng -1).</div>"
+          "explanation": "<div class=\"ml-en\"><p>strcmp returns a positive number when S1 is greater than S2, a negative number when S1 is smaller, and 0 when they are equal. The comparison goes character by character.</p></div><div class=\"ml-vi\"><p>strcmp trả số dương khi S1 lớn hơn S2, số âm khi S1 nhỏ hơn, và 0 khi bằng nhau. Phép so sánh đi từng ký tự.</p></div>"
         },
         {
           "kind": "MCQ",

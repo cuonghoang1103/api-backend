@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Social consciousness has relative independence from social existence and does not change instantly and mechanically whenever social existence changes — it can lag behind, run ahead in part, or carry inherited elements. Cross-checked identical wording/answer against three sibling decks (FE4 n15, FE5 n32, FE12 n48).</p></div><div class=\"ml-vi\"><p>Ý thức xã hội có tính độc lập tương đối so với tồn tại xã hội, không thay đổi ngay lập tức, máy móc mỗi khi tồn tại xã hội thay đổi — nó có thể lạc hậu hơn, vượt trước, hoặc mang tính kế thừa. Đã đối chiếu khớp cách diễn đạt/đáp án với ba đề song sinh (FE4 câu 15, FE5 câu 32, FE12 câu 48).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Social consciousness has relative independence from social existence and does not change instantly and mechanically whenever social existence changes — it can lag behind, run ahead in part, or carry inherited elements. </p></div><div class=\"ml-vi\"><p>Ý thức xã hội có tính độc lập tương đối so với tồn tại xã hội, không thay đổi ngay lập tức, máy móc mỗi khi tồn tại xã hội thay đổi — nó có thể lạc hậu hơn, vượt trước, hoặc mang tính kế thừa. Đã đối chiếu khớp cách diễn đạt/đáp án với ba đề song sinh (FE4 câu 15, FE5 câu 32, FE12 câu 48).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -64,7 +64,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The Vietnamese Marxist-Leninist curriculum warns against dogmatism: philosophy must never be treated as a ready-made &quot;universal master-key&quot; that automatically solves every practical problem; it must be applied creatively. Options A, B, D describe its genuine, officially affirmed roles. Matches the pattern of sibling deck FE12 n7.</p></div><div class=\"ml-vi\"><p>Giáo trình Mác-Lênin luôn cảnh báo chống bệnh giáo điều: triết học không bao giờ là &quot;chìa khóa vạn năng&quot; tự động giải quyết mọi vấn đề thực tiễn, mà cần vận dụng sáng tạo. Các phương án A, B, D mô tả đúng vai trò được khẳng định chính thức. Khớp với mẫu câu hỏi ở đề song sinh FE12 câu 7.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The Vietnamese Marxist-Leninist curriculum warns against dogmatism: philosophy must never be treated as a ready-made &quot;universal master-key&quot; that automatically solves every practical problem; it must be applied creatively. Options A, B, D describe its genuine, officially affirmed roles. </p></div><div class=\"ml-vi\"><p>Giáo trình Mác-Lênin luôn cảnh báo chống bệnh giáo điều: triết học không bao giờ là &quot;chìa khóa vạn năng&quot; tự động giải quyết mọi vấn đề thực tiễn, mà cần vận dụng sáng tạo. Các phương án A, B, D mô tả đúng vai trò được khẳng định chính thức. Khớp với mẫu câu hỏi ở đề song sinh FE12 câu 7.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -160,7 +160,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Marx and Engels critically inherited the &quot;rational kernel&quot; — Hegel&#39;s dialectics (which was idealist) and Feuerbach&#39;s materialism — overcoming the limitations of both to build dialectical materialism. Matches sibling decks FE1 n15, FE2 n8, FE13 n3 exactly.</p></div><div class=\"ml-vi\"><p>Mác và Ăngghen kế thừa có phê phán: lấy &quot;cái hạt nhân hợp lý&quot; là phép biện chứng của Hêghen (vốn duy tâm) và chủ nghĩa duy vật của Phoiơbắc, khắc phục hạn chế của cả hai để xây dựng chủ nghĩa duy vật biện chứng. Khớp với các đề song sinh FE1 câu 15, FE2 câu 8, FE13 câu 3.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Marx and Engels critically inherited the &quot;rational kernel&quot; — Hegel&#39;s dialectics (which was idealist) and Feuerbach&#39;s materialism — overcoming the limitations of both to build dialectical materialism. </p></div><div class=\"ml-vi\"><p>Mác và Ăngghen kế thừa có phê phán: lấy &quot;cái hạt nhân hợp lý&quot; là phép biện chứng của Hêghen (vốn duy tâm) và chủ nghĩa duy vật của Phoiơbắc, khắc phục hạn chế của cả hai để xây dựng chủ nghĩa duy vật biện chứng. Khớp với các đề song sinh FE1 câu 15, FE2 câu 8, FE13 câu 3.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -184,7 +184,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In Marxist epistemology, practice (thực tiễn) is the basis, driving force, purpose of cognition, and the criterion of truth; concepts as a form of abstract thought are formed on the basis of generalizing practical activity. Matches sibling deck&#39;s identical question exactly.</p></div><div class=\"ml-vi\"><p>Trong nhận thức luận Mác-xít, thực tiễn là cơ sở, động lực, mục đích của nhận thức và là tiêu chuẩn của chân lý; khái niệm được hình thành trên cơ sở khái quát hoá hoạt động thực tiễn. Khớp với câu hỏi giống hệt trong đề song sinh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In Marxist epistemology, practice (thực tiễn) is the basis, driving force, purpose of cognition, and the criterion of truth; concepts as a form of abstract thought are formed on the basis of generalizing practical activity. </p></div><div class=\"ml-vi\"><p>Trong nhận thức luận Mác-xít, thực tiễn là cơ sở, động lực, mục đích của nhận thức và là tiêu chuẩn của chân lý; khái niệm được hình thành trên cơ sở khái quát hoá hoạt động thực tiễn. Khớp với câu hỏi giống hệt trong đề song sinh.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -208,7 +208,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The standard doctrine is that practice must rely mainly on necessity while also taking chance into account. Among these particular options (which do not include the ideal &quot;rely on necessity, guard against chance&quot; phrasing), only C avoids distorting the doctrine by inverting the relative roles of necessity and chance. Matches sibling deck&#39;s identical question and options exactly (conf med there too).</p></div><div class=\"ml-vi\"><p>Học thuyết chuẩn cho rằng hoạt động thực tiễn phải chủ yếu dựa vào cái tất nhiên, đồng thời tính đến cái ngẫu nhiên. Trong các phương án cho sẵn ở câu này (không có phương án lý tưởng &quot;dựa vào tất nhiên, đề phòng ngẫu nhiên&quot;), chỉ có C là không bóp méo học thuyết bằng cách đảo ngược vai trò của tất nhiên/ngẫu nhiên. Khớp với câu hỏi và các phương án giống hệt ở đề song sinh (cũng ở mức tin cậy trung bình).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The standard doctrine is that practice must rely mainly on necessity while also taking chance into account. Among these particular options (which do not include the ideal &quot;rely on necessity, guard against chance&quot; phrasing), only C avoids distorting the doctrine by inverting the relative roles of necessity and chance. </p></div><div class=\"ml-vi\"><p>Học thuyết chuẩn cho rằng hoạt động thực tiễn phải chủ yếu dựa vào cái tất nhiên, đồng thời tính đến cái ngẫu nhiên. Trong các phương án cho sẵn ở câu này (không có phương án lý tưởng &quot;dựa vào tất nhiên, đề phòng ngẫu nhiên&quot;), chỉ có C là không bóp méo học thuyết bằng cách đảo ngược vai trò của tất nhiên/ngẫu nhiên. Khớp với câu hỏi và các phương án giống hệt ở đề song sinh (cũng ở mức tin cậy trung bình).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -280,7 +280,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The category pair necessity-chance: cognition and practice must basically rely on necessity (which determines the developmental trend) but must not ignore chance (which is the form of manifestation of necessity). Matches sibling deck identically.</p></div><div class=\"ml-vi\"><p>Cặp phạm trù tất nhiên - ngẫu nhiên: hoạt động nhận thức và thực tiễn phải chủ yếu dựa vào cái tất nhiên nhưng không được bỏ qua cái ngẫu nhiên. Khớp với đề song sinh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The category pair necessity-chance: cognition and practice must basically rely on necessity (which determines the developmental trend) but must not ignore chance (which is the form of manifestation of necessity). </p></div><div class=\"ml-vi\"><p>Cặp phạm trù tất nhiên - ngẫu nhiên: hoạt động nhận thức và thực tiễn phải chủ yếu dựa vào cái tất nhiên nhưng không được bỏ qua cái ngẫu nhiên. Khớp với đề song sinh.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -376,7 +376,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The deep/root origin is the development of productive forces creating a &quot;surplus&quot;; the direct, decisive origin is the emergence of private ownership of the means of production, leading to class differentiation. Matches sibling deck exactly.</p></div><div class=\"ml-vi\"><p>Nguồn gốc sâu xa là lực lượng sản xuất phát triển sinh ra &quot;của dư&quot;; nguồn gốc trực tiếp, quyết định là sự xuất hiện chế độ tư hữu về tư liệu sản xuất, dẫn tới phân hóa giai cấp. Khớp với đề song sinh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The deep/root origin is the development of productive forces creating a &quot;surplus&quot;; the direct, decisive origin is the emergence of private ownership of the means of production, leading to class differentiation. </p></div><div class=\"ml-vi\"><p>Nguồn gốc sâu xa là lực lượng sản xuất phát triển sinh ra &quot;của dư&quot;; nguồn gốc trực tiếp, quyết định là sự xuất hiện chế độ tư hữu về tư liệu sản xuất, dẫn tới phân hóa giai cấp. Khớp với đề song sinh.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -496,7 +496,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The state appears only when society divides into classes and class contradictions become irreconcilable; both class and the state are historical phenomena that arise, exist, and — per Marxist-Leninist theory of a future classless communist society — will wither away along with class itself. Matches sibling deck exactly.</p></div><div class=\"ml-vi\"><p>Nhà nước chỉ xuất hiện khi xã hội phân chia giai cấp và mâu thuẫn giai cấp trở nên không thể điều hoà được; giai cấp và nhà nước có tính lịch sử — ra đời, tồn tại và sẽ tiêu vong cùng với sự tồn tại của giai cấp. Khớp với đề song sinh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The state appears only when society divides into classes and class contradictions become irreconcilable; both class and the state are historical phenomena that arise, exist, and — per Marxist-Leninist theory of a future classless communist society — will wither away along with class itself. </p></div><div class=\"ml-vi\"><p>Nhà nước chỉ xuất hiện khi xã hội phân chia giai cấp và mâu thuẫn giai cấp trở nên không thể điều hoà được; giai cấp và nhà nước có tính lịch sử — ra đời, tồn tại và sẽ tiêu vong cùng với sự tồn tại của giai cấp. Khớp với đề song sinh.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -784,7 +784,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Lenin emphasized that materialist dialectics (Marxism) opened the way to a comprehensive study of the emergence, development and decline of things and phenomena in nature, society, and thought — the universal scope of dialectics. Matches sibling deck&#39;s identical question and options exactly.</p></div><div class=\"ml-vi\"><p>Lênin nhấn mạnh phép biện chứng duy vật (chủ nghĩa Mác) mở đường nghiên cứu toàn diện quá trình phát sinh, phát triển, suy tàn của mọi sự vật, hiện tượng trong tự nhiên, xã hội và tư duy - phạm vi phổ quát của phép biện chứng. Khớp với câu hỏi và phương án giống hệt ở đề song sinh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Lenin emphasized that materialist dialectics (Marxism) opened the way to a comprehensive study of the emergence, development and decline of things and phenomena in nature, society, and thought — the universal scope of dialectics. </p></div><div class=\"ml-vi\"><p>Lênin nhấn mạnh phép biện chứng duy vật (chủ nghĩa Mác) mở đường nghiên cứu toàn diện quá trình phát sinh, phát triển, suy tàn của mọi sự vật, hiện tượng trong tự nhiên, xã hội và tư duy - phạm vi phổ quát của phép biện chứng. Khớp với câu hỏi và phương án giống hệt ở đề song sinh.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -880,7 +880,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The economic base and the superstructure exist in a dialectical relationship: the base determines the superstructure, but the superstructure has relative independence and acts back upon the base — this relationship is a unity and struggle of opposites, like any other dialectical pair, rather than always in perfect harmony or absolute opposition. Matches two sibling decks exactly.</p></div><div class=\"ml-vi\"><p>Cơ sở hạ tầng và kiến trúc thượng tầng có quan hệ biện chứng: cơ sở hạ tầng quyết định kiến trúc thượng tầng, nhưng kiến trúc thượng tầng có tính độc lập tương đối và tác động trở lại — quan hệ này là thống nhất và đấu tranh giữa hai mặt đối lập như mọi cặp mặt đối lập biện chứng khác. Khớp với hai đề song sinh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The economic base and the superstructure exist in a dialectical relationship: the base determines the superstructure, but the superstructure has relative independence and acts back upon the base — this relationship is a unity and struggle of opposites, like any other dialectical pair, rather than always in perfect harmony or absolute opposition. </p></div><div class=\"ml-vi\"><p>Cơ sở hạ tầng và kiến trúc thượng tầng có quan hệ biện chứng: cơ sở hạ tầng quyết định kiến trúc thượng tầng, nhưng kiến trúc thượng tầng có tính độc lập tương đối và tác động trở lại — quan hệ này là thống nhất và đấu tranh giữa hai mặt đối lập như mọi cặp mặt đối lập biện chứng khác. Khớp với hai đề song sinh.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -904,7 +904,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>A socio-economic formation = productive forces + relations of production (together forming the mode of production/economic structure) + the superstructure built upon it. Matches sibling deck exactly.</p></div><div class=\"ml-vi\"><p>Hình thái kinh tế - xã hội = lực lượng sản xuất + quan hệ sản xuất (hai mặt hợp thành phương thức sản xuất/cơ cấu kinh tế) + kiến trúc thượng tầng được xây dựng trên cơ sở đó. Khớp với đề song sinh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A socio-economic formation = productive forces + relations of production (together forming the mode of production/economic structure) + the superstructure built upon it. </p></div><div class=\"ml-vi\"><p>Hình thái kinh tế - xã hội = lực lượng sản xuất + quan hệ sản xuất (hai mặt hợp thành phương thức sản xuất/cơ cấu kinh tế) + kiến trúc thượng tầng được xây dựng trên cơ sở đó. Khớp với đề song sinh.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -952,7 +952,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>This paraphrases Engels&#39;s discussion in Anti-Dühring that &quot;matter as such is a pure creation of thought and an abstraction&quot; — a philosophical category distinct from the concrete, natural-scientific forms in which matter manifests. Lenin later developed a similar distinction, but Lenin is not among the given options, so Engels is the best-supported choice; not independently cross-checked against a sibling deck, hence lower confidence.</p></div><div class=\"ml-vi\"><p>Câu này diễn giải luận điểm của Ăngghen trong &quot;Chống Đuyrinh&quot;: &quot;vật chất, với tính cách là vật chất, là một sáng tạo thuần túy của tư duy và một sự trừu tượng hóa&quot; — một phạm trù triết học khác với các dạng cụ thể của vật chất trong khoa học tự nhiên. Lênin sau này phát triển một sự phân biệt tương tự, nhưng Lênin không có trong các phương án cho sẵn, nên Ăngghen là lựa chọn có cơ sở nhất; chưa đối chiếu độc lập được với đề song sinh nên độ tin cậy thấp hơn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This paraphrases Engels&#39;s discussion in Anti-Dühring that &quot;matter as such is a pure creation of thought and an abstraction&quot; — a philosophical category distinct from the concrete, natural-scientific forms in which matter manifests. Lenin later developed a similar distinction, but Lenin is not among the given options, so Engels is the best-supported choice; not independently cross-checked against a sibling deck, hence lower confidence.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Câu này diễn giải luận điểm của Ăngghen trong &quot;Chống Đuyrinh&quot;: &quot;vật chất, với tính cách là vật chất, là một sáng tạo thuần túy của tư duy và một sự trừu tượng hóa&quot; — một phạm trù triết học khác với các dạng cụ thể của vật chất trong khoa học tự nhiên. Lênin sau này phát triển một sự phân biệt tương tự, nhưng Lênin không có trong các phương án cho sẵn, nên Ăngghen là lựa chọn có cơ sở nhất; chưa đối chiếu độc lập được với đề song sinh nên độ tin cậy thấp hơn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -976,7 +976,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is precisely the definition of the category of necessity: that which is determined by the basic, internal causes of a material structure and, under given conditions, must occur exactly as it does and cannot be otherwise. Matches sibling deck&#39;s identical definitional question exactly.</p></div><div class=\"ml-vi\"><p>Đây chính là định nghĩa phạm trù tất nhiên: cái do những nguyên nhân cơ bản, bên trong của kết cấu vật chất quyết định và trong điều kiện nhất định phải xảy ra đúng như thế chứ không thể khác. Khớp với câu hỏi định nghĩa giống hệt ở đề song sinh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This is precisely the definition of the category of necessity: that which is determined by the basic, internal causes of a material structure and, under given conditions, must occur exactly as it does and cannot be otherwise. </p></div><div class=\"ml-vi\"><p>Đây chính là định nghĩa phạm trù tất nhiên: cái do những nguyên nhân cơ bản, bên trong của kết cấu vật chất quyết định và trong điều kiện nhất định phải xảy ra đúng như thế chứ không thể khác. Khớp với câu hỏi định nghĩa giống hệt ở đề song sinh.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1045,7 +1045,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>These basic needs are common to every human being (making them a &quot;cái chung&quot;/universal), while at the same time being indispensable, unavoidable conditions for human existence (making them a &quot;cái tất yếu&quot;/necessity) — hence they are both at once. This exact three-option item (no fourth option visible in the source image) was not found in sibling decks, so confidence is lower.</p></div><div class=\"ml-vi\"><p>Những nhu cầu cơ bản này chung cho mọi con người (nên là &quot;cái chung&quot;), đồng thời là điều kiện tất yếu, không thể thiếu cho sự tồn tại của con người (nên là &quot;cái tất yếu&quot;) — do đó vừa là cái chung vừa là cái tất yếu. Câu hỏi 3 phương án này (ảnh gốc không thấy phương án D) không tìm thấy trong các đề song sinh nên độ tin cậy thấp hơn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>These basic needs are common to every human being (making them a &quot;cái chung&quot;/universal), while at the same time being indispensable, unavoidable conditions for human existence (making them a &quot;cái tất yếu&quot;/necessity) — hence they are both at once. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Những nhu cầu cơ bản này chung cho mọi con người (nên là &quot;cái chung&quot;), đồng thời là điều kiện tất yếu, không thể thiếu cho sự tồn tại của con người (nên là &quot;cái tất yếu&quot;) — do đó vừa là cái chung vừa là cái tất yếu. Câu hỏi 3 phương án này (ảnh gốc không thấy phương án D) không tìm thấy trong các đề song sinh nên độ tin cậy thấp hơn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

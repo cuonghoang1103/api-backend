@@ -569,9 +569,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The technique of splitting programs into fixed-size pieces called pages is the basis of paging, developed in the 1960s.</p></div><div class=\"ml-vi\"><p>Kỹ thuật chia chương trình thành các mảnh có kích thước cố định gọi là trang (pages) chính là nền tảng của phân trang, được phát triển vào những năm 1960.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Overlays came first: in the 1960s the programmer cut the program into pieces called overlays and swapped them by hand. Virtual memory with pages later did this automatically. (Course slides.)</p></div><div class=\"ml-vi\"><p>Overlay có trước: những năm 1960, lập trình viên tự cắt chương trình thành các mảnh gọi là overlay rồi tự nạp ra vào. Bộ nhớ ảo dùng trang ra đời sau, làm việc này tự động. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

@@ -73,16 +73,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q3.png",
           "options": [
             {
-              "text": "Using the built-in morgan module|||Using the built-in morgan module"
+              "text": "Using the built-in morgan module|||Dùng module morgan có sẵn"
             },
             {
-              "text": "Using the built-in http module|||Using the built-in http module"
+              "text": "Using the built-in http module|||Dùng module http có sẵn"
             },
             {
-              "text": "Using the built-in body-parser module|||Using the built-in body-parser module"
+              "text": "Using the built-in body-parser module|||Dùng module body-parser có sẵn"
             },
             {
-              "text": "Using the built-in cookies-parser module|||Using the built-in cookies-parser module"
+              "text": "Using the built-in cookies-parser module|||Dùng module cookies-parser có sẵn"
             }
           ],
           "correctIndexes": [
@@ -121,13 +121,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q5.png",
           "options": [
             {
-              "text": "A tool that manages and routes API requests.|||A tool that manages and routes API requests."
+              "text": "A tool that manages and routes API requests.|||Một công cụ quản lý và định tuyến các API request."
             },
             {
               "text": "A database management system.|||A database management system."
             },
             {
-              "text": "A web server that hosts static files.|||A web server that hosts static files."
+              "text": "A web server that hosts static files.|||Một web server dùng để lưu trữ file tĩnh."
             },
             {
               "text": "A software development framework.|||A software development framework."
@@ -145,22 +145,23 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q6.png",
           "options": [
             {
-              "text": "Serialization converts an object into a stream of bytes.|||Serialization converts an object into a stream of bytes."
+              "text": "Serialization converts an object into a stream of bytes.|||Serialization chuyển một object thành một chuỗi byte (stream of bytes)."
             },
             {
-              "text": "Serialization is used to convert data into JSON format.|||Serialization is used to convert data into JSON format."
+              "text": "Serialization is used to convert data into JSON format.|||Serialization dùng để chuyển dữ liệu sang định dạng JSON."
             },
             {
-              "text": "Serialization saves the state of the object in an easily transmittable form.|||Serialization saves the state of the object in an easily transmittable form."
+              "text": "Serialization saves the state of the object in an easily transmittable form.|||Serialization lưu lại trạng thái của object dưới một dạng dễ dàng truyền tải."
             },
             {
-              "text": "Serialization compresses data to save storage space.|||Serialization compresses data to save storage space."
+              "text": "Serialization compresses data to save storage space.|||Serialization nén dữ liệu để tiết kiệm dung lượng lưu trữ."
             }
           ],
           "correctIndexes": [
-            0
+            0,
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Serialization is the process of converting an object&#39;s state into a stream of bytes so it can be stored or transmitted (e.g. over a network or to a file) and later reconstructed. It is not specifically about JSON (JSON is just one possible serialization format), and it is not a compression technique.</p></div><div class=\"ml-vi\"><p>Serialization là quá trình chuyển trạng thái của một object thành một luồng byte để có thể lưu trữ hoặc truyền đi (ví dụ qua mạng hoặc ghi vào file) và tái tạo lại sau đó. Nó không chỉ giới hạn ở JSON (JSON chỉ là một định dạng serialization cụ thể), và cũng không phải là kỹ thuật nén dữ liệu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The slides define serialization with both ideas: it turns an object into a series of bytes, and those bytes save the state of the object in an easily transmittable form. JSON is only one format, and compression is another job. (Course slides.)</p></div><div class=\"ml-vi\"><p>Slide định nghĩa serialization bằng cả hai ý: đổi đối tượng thành chuỗi byte, và chuỗi byte đó lưu trạng thái đối tượng ở dạng dễ truyền đi. JSON chỉ là một định dạng, còn nén dữ liệu là việc khác. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -169,22 +170,23 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q7.png",
           "options": [
             {
-              "text": "A new database is created automatically when you insert data into a collection in that database.|||A new database is created automatically when you insert data into a collection in that database."
+              "text": "A new database is created automatically when you insert data into a collection in that database.|||Một database mới được tạo tự động khi bạn insert dữ liệu vào một collection trong database đó."
             },
             {
-              "text": "You must manually create a database before creating a collection.|||You must manually create a database before creating a collection."
+              "text": "You must manually create a database before creating a collection.|||Bạn phải tạo database thủ công trước khi tạo collection."
             },
             {
-              "text": "A new collection is created using the createCollection() method.|||A new collection is created using the createCollection() method."
+              "text": "A new collection is created using the createCollection() method.|||Một collection mới được tạo bằng phương thức createCollection()."
             },
             {
-              "text": "A new collection is created using the addCollection() method.|||A new collection is created using the addCollection() method."
+              "text": "A new collection is created using the addCollection() method.|||Một collection mới được tạo bằng phương thức addCollection()."
             }
           ],
           "correctIndexes": [
-            0
+            0,
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>MongoDB is schemaless at the database/collection level: switching to a database with `use dbName` and inserting a document into a collection automatically creates both the database and the collection if they do not already exist. There is no requirement to manually create the database first, and there is no addCollection() method.</p></div><div class=\"ml-vi\"><p>MongoDB không yêu cầu khai báo trước ở mức database/collection: chỉ cần chuyển sang database bằng `use dbName` rồi insert dữ liệu vào một collection, cả database lẫn collection sẽ tự động được tạo nếu chưa tồn tại. Không bắt buộc phải tạo database thủ công trước, và cũng không có phương thức addCollection().</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>MongoDB creates the database the first time you store data in it. A collection is created the same way, or explicitly with createCollection(). There is no addCollection(). (MongoDB documentation.)</p></div><div class=\"ml-vi\"><p>MongoDB tự tạo cơ sở dữ liệu khi bạn lưu dữ liệu lần đầu. Collection cũng vậy, hoặc tạo rõ ràng bằng createCollection(). Không có addCollection(). (Tài liệu MongoDB.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -193,16 +195,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q8.png",
           "options": [
             {
-              "text": "Use insertOne to create new tasks.|||Use insertOne to create new tasks."
+              "text": "Use insertOne to create new tasks.|||Dùng insertOne để tạo công việc mới."
             },
             {
-              "text": "Use find to retrieve tasks.|||Use find to retrieve tasks."
+              "text": "Use find to retrieve tasks.|||Dùng find để lấy danh sách công việc."
             },
             {
-              "text": "Use updateMany to delete tasks.|||Use updateMany to delete tasks."
+              "text": "Use updateMany to delete tasks.|||Dùng updateMany để xoá công việc."
             },
             {
-              "text": "Use deleteOne to delete tasks.|||Use deleteOne to delete tasks."
+              "text": "Use deleteOne to delete tasks.|||Dùng deleteOne để xoá công việc."
             }
           ],
           "correctIndexes": [
@@ -217,7 +219,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q9.png",
           "options": [
             {
-              "text": "client.connect() is responsible for connecting to the MongoDB server.|||client.connect() is responsible for connecting to the MongoDB server."
+              "text": "client.connect() is responsible for connecting to the MongoDB server.|||client.connect() chịu trách nhiệm kết nối tới MongoDB server."
             },
             {
               "text": "col.insertOne({ name: &quot;Nguyen Van A&quot;, age: 20 }) is responsible for inserting a document.|||col.insertOne({ name: &quot;Nguyen Van A&quot;, age: 20 }) is responsible for inserting a document."
@@ -226,7 +228,7 @@ export default {
               "text": "col.find({}).toArray() is responsible for querying documents.|||col.find({}).toArray() is responsible for querying documents."
             },
             {
-              "text": "client.close() is responsible for deleting a document.|||client.close() is responsible for deleting a document."
+              "text": "client.close() is responsible for deleting a document.|||client.close() chịu trách nhiệm xóa một document."
             }
           ],
           "correctIndexes": [
@@ -267,16 +269,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q11.png",
           "options": [
             {
-              "text": "NoSQL databases are horizontally scalable.|||NoSQL databases are horizontally scalable."
+              "text": "NoSQL databases are horizontally scalable.|||Cơ sở dữ liệu NoSQL mở rộng được theo chiều ngang."
             },
             {
-              "text": "NoSQL databases are primarily used for structured data.|||NoSQL databases are primarily used for structured data."
+              "text": "NoSQL databases are primarily used for structured data.|||Cơ sở dữ liệu NoSQL chủ yếu dùng cho dữ liệu có cấu trúc."
             },
             {
-              "text": "NoSQL databases do not use relational data modeling techniques.|||NoSQL databases do not use relational data modeling techniques."
+              "text": "NoSQL databases do not use relational data modeling techniques.|||Cơ sở dữ liệu NoSQL không dùng kỹ thuật mô hình hoá dữ liệu quan hệ."
             },
             {
-              "text": "NoSQL databases cannot handle large volumes of data.|||NoSQL databases cannot handle large volumes of data."
+              "text": "NoSQL databases cannot handle large volumes of data.|||Cơ sở dữ liệu NoSQL không xử lý được lượng dữ liệu lớn."
             }
           ],
           "correctIndexes": [
@@ -368,16 +370,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q15.png",
           "options": [
             {
-              "text": "To encrypt the data on the server.|||To encrypt the data on the server."
+              "text": "To encrypt the data on the server.|||Để mã hoá dữ liệu trên server."
             },
             {
-              "text": "To request a digital certificate from a Certificate Authority (CA).|||To request a digital certificate from a Certificate Authority (CA)."
+              "text": "To request a digital certificate from a Certificate Authority (CA).|||Để yêu cầu chứng chỉ số từ một nhà cấp chứng chỉ (CA)."
             },
             {
-              "text": "To create a private key.|||To create a private key."
+              "text": "To create a private key.|||Để tạo khoá riêng."
             },
             {
-              "text": "To verify the domain ownership.|||To verify the domain ownership."
+              "text": "To verify the domain ownership.|||Để xác minh quyền sở hữu tên miền."
             }
           ],
           "correctIndexes": [
@@ -440,16 +442,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q18.png",
           "options": [
             {
-              "text": "Indexes can take up a significant amount of disk space, especially for large collections or indexes with many fields.|||Indexes can take up a significant amount of disk space, especially for large collections or indexes with many fields."
+              "text": "Indexes can take up a significant amount of disk space, especially for large collections or indexes with many fields.|||Chỉ mục có thể tốn nhiều dung lượng đĩa, nhất là với collection lớn hoặc chỉ mục nhiều trường."
             },
             {
-              "text": "Indexes can slow down write operations, as MongoDB needs to update the index whenever a document is inserted, updated, or deleted.|||Indexes can slow down write operations, as MongoDB needs to update the index whenever a document is inserted, updated, or deleted."
+              "text": "Indexes can slow down write operations, as MongoDB needs to update the index whenever a document is inserted, updated, or deleted.|||Chỉ mục có thể làm chậm thao tác ghi, vì MongoDB phải cập nhật chỉ mục mỗi khi chèn, sửa hoặc xoá một document."
             },
             {
-              "text": "Indexes can become fragmented over time, which can reduce their effectiveness. MongoDB provides tools to analyze and optimize indexes to address this issue.|||Indexes can become fragmented over time, which can reduce their effectiveness. MongoDB provides tools to analyze and optimize indexes to address this issue."
+              "text": "Indexes can become fragmented over time, which can reduce their effectiveness. MongoDB provides tools to analyze and optimize indexes to address this issue.|||Chỉ mục có thể bị phân mảnh theo thời gian, làm giảm hiệu quả. MongoDB có công cụ để phân tích và tối ưu chỉ mục nhằm xử lý vấn đề này."
             },
             {
-              "text": "Indexes can query on large collections by reducing the number of documents that need to be examined|||Indexes can query on large collections by reducing the number of documents that need to be examined"
+              "text": "Indexes can query on large collections by reducing the number of documents that need to be examined|||Chỉ mục giúp truy vấn trên collection lớn bằng cách giảm số document phải xem xét"
             }
           ],
           "correctIndexes": [
@@ -512,16 +514,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q21.png",
           "options": [
             {
-              "text": "To manage secure communication over HTTPS|||To manage secure communication over HTTPS"
+              "text": "To manage secure communication over HTTPS|||Để quản lý giao tiếp bảo mật qua HTTPS"
             },
             {
-              "text": "To enable requests from one origin to another|||To enable requests from one origin to another"
+              "text": "To enable requests from one origin to another|||Để cho phép yêu cầu từ một origin này tới một origin khác"
             },
             {
-              "text": "To improve database performance|||To improve database performance"
+              "text": "To improve database performance|||Để tăng hiệu năng cơ sở dữ liệu"
             },
             {
-              "text": "To encrypt data between clients and servers|||To encrypt data between clients and servers"
+              "text": "To encrypt data between clients and servers|||Để mã hoá dữ liệu giữa client và server"
             }
           ],
           "correctIndexes": [
@@ -561,16 +563,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q23.png",
           "options": [
             {
-              "text": "Including API keys in URL parameters|||Including API keys in URL parameters"
+              "text": "Including API keys in URL parameters|||Đưa API key vào tham số của URL"
             },
             {
-              "text": "Using HTTPS for all communications|||Using HTTPS for all communications"
+              "text": "Using HTTPS for all communications|||Sử dụng HTTPS cho toàn bộ giao tiếp"
             },
             {
               "text": "Disabling CORS|||Disabling CORS"
             },
             {
-              "text": "Using JWT (JSON Web Tokens) for authentication|||Using JWT (JSON Web Tokens) for authentication"
+              "text": "Using JWT (JSON Web Tokens) for authentication|||Sử dụng JWT (JSON Web Token) để xác thực"
             }
           ],
           "correctIndexes": [
@@ -586,16 +588,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q24.png",
           "options": [
             {
-              "text": "To make HTTP requests faster|||To make HTTP requests faster"
+              "text": "To make HTTP requests faster|||Để yêu cầu HTTP nhanh hơn"
             },
             {
-              "text": "To reduce memory usage|||To reduce memory usage"
+              "text": "To reduce memory usage|||Để giảm lượng bộ nhớ sử dụng"
             },
             {
-              "text": "To manage and share resources efficiently between modules|||To manage and share resources efficiently between modules"
+              "text": "To manage and share resources efficiently between modules|||Để quản lý và chia sẻ tài nguyên hiệu quả giữa các module"
             },
             {
-              "text": "To handle errors in controllers|||To handle errors in controllers"
+              "text": "To handle errors in controllers|||Để xử lý lỗi trong controller"
             }
           ],
           "correctIndexes": [
@@ -634,16 +636,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q26.png",
           "options": [
             {
-              "text": "To add flavor to the hashed password.|||To add flavor to the hashed password."
+              "text": "To add flavor to the hashed password.|||Để thêm hương vị cho mật khẩu đã băm."
             },
             {
-              "text": "To store the password in plain text in the database.|||To store the password in plain text in the database."
+              "text": "To store the password in plain text in the database.|||Để lưu mật khẩu dưới dạng văn bản thuần trong cơ sở dữ liệu."
             },
             {
-              "text": "To add random data to the password before hashing, making it more difficult for attackers to use precomputed lookup tables to crack the hashed password.|||To add random data to the password before hashing, making it more difficult for attackers to use precomputed lookup tables to crack the hashed password."
+              "text": "To add random data to the password before hashing, making it more difficult for attackers to use precomputed lookup tables to crack the hashed password.|||Để thêm dữ liệu ngẫu nhiên vào mật khẩu trước khi băm, khiến kẻ tấn công khó dùng bảng tra cứu tính sẵn (precomputed lookup table) để bẻ mật khẩu đã băm."
             },
             {
-              "text": "To add a secret key to the password before hashing, making it more difficult for attackers to crack the hashed password.|||To add a secret key to the password before hashing, making it more difficult for attackers to crack the hashed password."
+              "text": "To add a secret key to the password before hashing, making it more difficult for attackers to crack the hashed password.|||Để thêm một khóa bí mật vào mật khẩu trước khi băm, khiến kẻ tấn công khó bẻ mật khẩu đã băm hơn."
             }
           ],
           "correctIndexes": [
@@ -661,13 +663,13 @@ export default {
               "text": "Deletes a document|||Deletes a document"
             },
             {
-              "text": "Validates and inserts a document into the database|||Validates and inserts a document into the database"
+              "text": "Validates and inserts a document into the database|||Kiểm tra hợp lệ rồi chèn một document vào cơ sở dữ liệu"
             },
             {
-              "text": "Updates a document in the database|||Updates a document in the database"
+              "text": "Updates a document in the database|||Cập nhật một document trong cơ sở dữ liệu"
             },
             {
-              "text": "Finds a document in the database|||Finds a document in the database"
+              "text": "Finds a document in the database|||Tìm một document trong cơ sở dữ liệu"
             }
           ],
           "correctIndexes": [
@@ -757,7 +759,7 @@ export default {
               "text": "Encrypt user data|||Encrypt user data"
             },
             {
-              "text": "Authenticate and authorize users|||Authenticate and authorize users"
+              "text": "Authenticate and authorize users|||Xác thực và phân quyền người dùng"
             },
             {
               "text": "Perform database operations|||Perform database operations"
@@ -908,7 +910,7 @@ export default {
               "text": "User [{name:&#39;Abbert&#39;, email: &#39;abbert@gmail.com.vn&#39;, age: &#39;24&#39;, createAt:&#39;20/4/2020&#39;},{ name:&#39;Mary&#39;, email: &#39;abbert@gmail.com.vn&#39;, age: 24, createAt:&#39;20/4/2020&#39;}]|||User [{name:&#39;Abbert&#39;, email: &#39;abbert@gmail.com.vn&#39;, age: &#39;24&#39;, createAt:&#39;20/4/2020&#39;},{ name:&#39;Mary&#39;, email: &#39;abbert@gmail.com.vn&#39;, age: 24, createAt:&#39;20/4/2020&#39;}]"
             },
             {
-              "text": "User [{name:&#39;Abbert&#39;, email:&#39;abbert@gmail.com.vn&#39;, age: &#39;24&#39;, ... (option cut off in source screenshot)|||User [{name:&#39;Abbert&#39;, email:&#39;abbert@gmail.com.vn&#39;, age: &#39;24&#39;, ... (option cut off in source screenshot)"
+              "text": "User [{name:&#39;Abbert&#39;, email:&#39;abbert@gmail.com.vn&#39;, age: &#39;24&#39;,…|||User [{name:&#39;Abbert&#39;, email:&#39;abbert@gmail.com.vn&#39;, age: &#39;24&#39;,…"
             }
           ],
           "correctIndexes": [
@@ -948,16 +950,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q39.png",
           "options": [
             {
-              "text": "Population makes the code cleaner and more intuitive when dealing with related data.|||Population makes the code cleaner and more intuitive when dealing with related data."
+              "text": "Population makes the code cleaner and more intuitive when dealing with related data.|||Population giúp code sạch hơn và trực quan hơn khi xử lý dữ liệu liên quan."
             },
             {
-              "text": "Population makes it harder to read and understand the code.|||Population makes it harder to read and understand the code."
+              "text": "Population makes it harder to read and understand the code.|||Population khiến code khó đọc và khó hiểu hơn."
             },
             {
-              "text": "Population reduces the need for multiple round trips to the database.|||Population reduces the need for multiple round trips to the database."
+              "text": "Population reduces the need for multiple round trips to the database.|||Population giảm số lần round-trip tới cơ sở dữ liệu."
             },
             {
-              "text": "Population can only be used with single-level documents.|||Population can only be used with single-level documents."
+              "text": "Population can only be used with single-level documents.|||Population chỉ có thể dùng với document một cấp."
             }
           ],
           "correctIndexes": [
@@ -1021,13 +1023,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q42.png",
           "options": [
             {
-              "text": "It simplifies data retrieval by allowing related data to be retrieved in a single query.|||It simplifies data retrieval by allowing related data to be retrieved in a single query."
+              "text": "It simplifies data retrieval by allowing related data to be retrieved in a single query.|||Nó đơn giản hóa việc truy xuất dữ liệu bằng cách cho phép lấy dữ liệu liên quan trong một truy vấn duy nhất."
             },
             {
-              "text": "It increases the complexity of the code.|||It increases the complexity of the code."
+              "text": "It increases the complexity of the code.|||Nó làm tăng độ phức tạp của code."
             },
             {
-              "text": "It removes the need for schemas.|||It removes the need for schemas."
+              "text": "It removes the need for schemas.|||Nó loại bỏ nhu cầu sử dụng schema."
             },
             {
               "text": "It disables validation.|||It disables validation."
@@ -1054,7 +1056,7 @@ export default {
               "text": "Synchronous and Blocking|||Synchronous and Blocking"
             },
             {
-              "text": "Single-Threaded but Highly Scalable|||Single-Threaded but Highly Scalable"
+              "text": "Single-Threaded but Highly Scalable|||Đơn luồng nhưng có khả năng mở rộng cao (Single-Threaded but Highly Scalable)"
             }
           ],
           "correctIndexes": [
@@ -1070,16 +1072,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q44.png",
           "options": [
             {
-              "text": "It makes the code easier to read and understand.|||It makes the code easier to read and understand."
+              "text": "It makes the code easier to read and understand.|||Nó giúp mã dễ đọc và dễ hiểu hơn."
             },
             {
-              "text": "It ensures the code runs synchronously.|||It ensures the code runs synchronously."
+              "text": "It ensures the code runs synchronously.|||Nó bảo đảm mã chạy đồng bộ."
             },
             {
-              "text": "It simplifies error handling with try/catch blocks.|||It simplifies error handling with try/catch blocks."
+              "text": "It simplifies error handling with try/catch blocks.|||Nó giúp xử lý lỗi đơn giản hơn với khối try/catch."
             },
             {
-              "text": "It eliminates the need for callbacks entirely.|||It eliminates the need for callbacks entirely."
+              "text": "It eliminates the need for callbacks entirely.|||Nó loại bỏ hoàn toàn nhu cầu dùng callback."
             }
           ],
           "correctIndexes": [
@@ -1095,7 +1097,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q45.png",
           "options": [
             {
-              "text": "Avoiding blocking the event loop|||Avoiding blocking the event loop"
+              "text": "Avoiding blocking the event loop|||Tránh chặn event loop"
             },
             {
               "text": "Using setTimeout() instead of setImmediate()|||Using setTimeout() instead of setImmediate()"
@@ -1121,7 +1123,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q46.png",
           "options": [
             {
-              "text": "Ignoring errors as Node.js handles them automatically|||Ignoring errors as Node.js handles them automatically"
+              "text": "Ignoring errors as Node.js handles them automatically|||Bỏ qua lỗi vì Node.js tự động xử lý chúng"
             },
             {
               "text": "Using try-catch block|||Using try-catch block"
@@ -1130,7 +1132,7 @@ export default {
               "text": "Using process.on(&#39;exit&#39;) event|||Using process.on(&#39;exit&#39;) event"
             },
             {
-              "text": "Attaching an error event listener to EventEmitter instances|||Attaching an error event listener to EventEmitter instances"
+              "text": "Attaching an error event listener to EventEmitter instances|||Gắn một error event listener vào các instance của EventEmitter"
             }
           ],
           "correctIndexes": [
@@ -1170,16 +1172,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q48.png",
           "options": [
             {
-              "text": "To allow users to access multiple applications with a single login|||To allow users to access multiple applications with a single login"
+              "text": "To allow users to access multiple applications with a single login|||Để người dùng truy cập nhiều ứng dụng chỉ với một lần đăng nhập"
             },
             {
-              "text": "To improve password security by requiring complex passwords|||To improve password security by requiring complex passwords"
+              "text": "To improve password security by requiring complex passwords|||Để tăng độ an toàn của mật khẩu bằng cách bắt đặt mật khẩu phức tạp"
             },
             {
-              "text": "To provide multi-factor authentication|||To provide multi-factor authentication"
+              "text": "To provide multi-factor authentication|||Để cung cấp xác thực đa yếu tố"
             },
             {
-              "text": "To encrypt user data during transmission|||To encrypt user data during transmission"
+              "text": "To encrypt user data during transmission|||Để mã hoá dữ liệu người dùng khi truyền đi"
             }
           ],
           "correctIndexes": [
@@ -1194,16 +1196,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE6/q49.png",
           "options": [
             {
-              "text": "It sets up a project skeleton with the necessary files and folders.|||It sets up a project skeleton with the necessary files and folders."
+              "text": "It sets up a project skeleton with the necessary files and folders.|||Nó dựng khung dự án với các tệp và thư mục cần thiết."
             },
             {
-              "text": "It compiles JavaScript code into machine code.|||It compiles JavaScript code into machine code."
+              "text": "It compiles JavaScript code into machine code.|||Nó biên dịch mã JavaScript thành mã máy."
             },
             {
               "text": "It allows you to focus on building your application&#39;s features instead of setting up the initial boilerplate code.|||It allows you to focus on building your application&#39;s features instead of setting up the initial boilerplate code."
             },
             {
-              "text": "It is used to manage user authentication and sessions.|||It is used to manage user authentication and sessions."
+              "text": "It is used to manage user authentication and sessions.|||Nó dùng để quản lý xác thực và phiên của người dùng."
             }
           ],
           "correctIndexes": [

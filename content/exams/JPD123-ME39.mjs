@@ -621,7 +621,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.25,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage and choose the most appropriate answer to the question. Passage: きのうあめでしたから、どこへもいきませんでした。午前ルームメイトとへやのそうじをしました。それから、ルームメイトはせんたくしました。私はカレーとケーキをつくりました。カレーはすこしからかったですが、おいしかったです。ケーキはあまかったです。[text cut off at right edge] Q:きのう、どんなりょうりをつくりましたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án phù hợp nhất cho câu hỏi. Đoạn văn: きのうあめでしたから、どこへもいきませんでした。午前ルームメイトとへやのそうじをしました。それから、ルームメイトはせんたくしました。私はカレーとケーキをつくりました。カレーはすこしからかったですが、おいしかったです。ケーキはあまかったです。[chữ bị cắt ở mép phải] Q:きのう、どんなりょうりをつくりましたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage and choose the most appropriate answer to the question. Passage: きのうあめでしたから、どこへもいきませんでした。午前ルームメイトとへやのそうじをしました。それから、ルームメイトはせんたくしました。私はカレーとケーキをつくりました。カレーはすこしからかったですが、おいしかったです。ケーキはあまかったです。[…] Q:きのう、どんなりょうりをつくりましたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án phù hợp nhất cho câu hỏi. Đoạn văn: きのうあめでしたから、どこへもいきませんでした。午前ルームメイトとへやのそうじをしました。それから、ルームメイトはせんたくしました。私はカレーとケーキをつくりました。カレーはすこしからかったですが、おいしかったです。ケーキはあまかったです。[…] Q:きのう、どんなりょうりをつくりましたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME39/q26.png",
           "options": [
             {

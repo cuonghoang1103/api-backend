@@ -214,16 +214,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D28/q9.png",
           "options": [
             {
-              "text": "In all cases the selection sort is O(n^2).|||In all cases the selection sort is O(n^2)."
+              "text": "In all cases the selection sort is O(n^2).|||Trong mọi trường hợp, selection sort là O(n^2)."
             },
             {
-              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(n).|||In the worst case the selection sort is O(n^2), in the best case it is O(n)."
+              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(n).|||Trong trường hợp xấu nhất, selection sort là O(n^2); trong trường hợp tốt nhất là O(n)."
             },
             {
-              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(nlog n).|||In the worst case the selection sort is O(n^2), in the best case it is O(nlog n)."
+              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(nlog n).|||Trong trường hợp xấu nhất, selection sort là O(n^2); trong trường hợp tốt nhất là O(nlog n)."
             },
             {
-              "text": "In the average case the selection sort is O(n^2), in the best case it is O(nlog n).|||In the average case the selection sort is O(n^2), in the best case it is O(nlog n)."
+              "text": "In the average case the selection sort is O(n^2), in the best case it is O(nlog n).|||Trong trường hợp trung bình, selection sort là O(n^2); trong trường hợp tốt nhất là O(nlog n)."
             }
           ],
           "correctIndexes": [
@@ -241,7 +241,7 @@ export default {
               "text": "sorted linear array|||sorted linear array"
             },
             {
-              "text": "sorted singly linked list|||sorted singly linked list"
+              "text": "sorted singly linked list|||danh sách liên kết đơn đã sắp xếp (sorted singly linked list)"
             },
             {
               "text": "Binary search tree|||Binary search tree"
@@ -817,16 +817,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D28/q34.png",
           "options": [
             {
-              "text": "Store a waiting list of printing jobs.|||Store a waiting list of printing jobs."
+              "text": "Store a waiting list of printing jobs.|||Lưu danh sách chờ của các tác vụ in ấn."
             },
             {
               "text": "Multi-programming.|||Multi-programming."
             },
             {
-              "text": "Auxiliary data structure for algorithms.|||Auxiliary data structure for algorithms."
+              "text": "Auxiliary data structure for algorithms.|||Cấu trúc dữ liệu phụ trợ cho các thuật toán."
             },
             {
-              "text": "Undo sequence in a text editor.|||Undo sequence in a text editor."
+              "text": "Undo sequence in a text editor.|||Chuỗi thao tác Undo trong trình soạn thảo văn bản."
             }
           ],
           "correctIndexes": [
@@ -1012,16 +1012,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D28/q42.png",
           "options": [
             {
-              "text": "Circular linked list is a normal doubly-linked list|||Circular linked list is a normal doubly-linked list"
+              "text": "Circular linked list is a normal doubly-linked list|||Danh sách liên kết vòng là một danh sách liên kết đôi bình thường"
             },
             {
-              "text": "In circular linked-list, it is required to define both head and tail nodes|||In circular linked-list, it is required to define both head and tail nodes"
+              "text": "In circular linked-list, it is required to define both head and tail nodes|||Trong danh sách liên kết vòng, bắt buộc phải khai báo cả nút đầu (head) lẫn nút cuối (tail)"
             },
             {
-              "text": "Circular linked list is a normal singly linked list|||Circular linked list is a normal singly linked list"
+              "text": "Circular linked list is a normal singly linked list|||Danh sách liên kết vòng là một danh sách liên kết đơn bình thường"
             },
             {
-              "text": "Circular linked list is a linked list in which the last node of the list points to the first node in the list.|||Circular linked list is a linked list in which the last node of the list points to the first node in the list."
+              "text": "Circular linked list is a linked list in which the last node of the list points to the first node in the list.|||Danh sách liên kết vòng là danh sách liên kết trong đó nút cuối trỏ về nút đầu của danh sách."
             }
           ],
           "correctIndexes": [
@@ -1084,16 +1084,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D28/q45.png",
           "options": [
             {
-              "text": "Both best and worst cases are O(n^2)|||Both best and worst cases are O(n^2)"
+              "text": "Both best and worst cases are O(n^2)|||Cả trường hợp tốt nhất và xấu nhất đều là O(n^2)"
             },
             {
-              "text": "The best case is O(n), and the worst case is O(nlogn)|||The best case is O(n), and the worst case is O(nlogn)"
+              "text": "The best case is O(n), and the worst case is O(nlogn)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(nlogn)"
             },
             {
-              "text": "The best case is O(nlogn), and the worst case is O(n^2)|||The best case is O(nlogn), and the worst case is O(n^2)"
+              "text": "The best case is O(nlogn), and the worst case is O(n^2)|||Trường hợp tốt nhất là O(nlogn), trường hợp xấu nhất là O(n^2)"
             },
             {
-              "text": "The best case is O(n), and the worst case is O(n^2)|||The best case is O(n), and the worst case is O(n^2)"
+              "text": "The best case is O(n), and the worst case is O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(n^2)"
             }
           ],
           "correctIndexes": [

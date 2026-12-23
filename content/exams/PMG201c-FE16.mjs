@@ -229,7 +229,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>In common practice (and as this exam bank&#39;s other decks consistently answer), the project manager typically drafts the project charter, while the sponsor — someone with authority external to the project — reviews and formally authorizes/approves it. A project manager cannot approve their own charter.</p></div><div class=\"ml-vi\"><p>Trong thực hành thông thường (và như các đề khác trong ngân hàng đề này luôn trả lời), project manager thường soạn thảo điều lệ dự án, trong khi sponsor — người có thẩm quyền bên ngoài dự án — xem xét và chính thức phê duyệt nó. PM không thể tự phê duyệt điều lệ do chính mình soạn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In common practice (and as this exam bank&#39;s other decks consistently answer), the project manager typically drafts the project charter, while the sponsor — someone with authority external to the project — reviews and formally authorizes/approves it. A project manager cannot approve their own charter.</p></div><div class=\"ml-vi\"><p>Trong thực hành thông thường, project manager thường soạn thảo điều lệ dự án, trong khi sponsor — người có thẩm quyền bên ngoài dự án — xem xét và chính thức phê duyệt nó. PM không thể tự phê duyệt điều lệ do chính mình soạn.</p></div>"
         },
         {
           "kind": "MCQ",

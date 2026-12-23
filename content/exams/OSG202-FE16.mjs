@@ -1099,9 +1099,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>In a resource allocation graph, an arc from a process to a resource is a &quot;request edge&quot; meaning the process is currently waiting for (requesting) that resource.</p></div><div class=\"ml-vi\"><p>Trong đồ thị cấp phát tài nguyên, cung từ tiến trình đến tài nguyên là &quot;cạnh yêu cầu&quot;, nghĩa là tiến trình đang chờ (yêu cầu) tài nguyên đó.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An arc from a process to a resource means the process asked for the resource and is blocked until it gets it. An arc from a resource to a process means the process is holding it.</p></div><div class=\"ml-vi\"><p>Cung từ tiến trình tới tài nguyên nghĩa là tiến trình đã xin tài nguyên và đang bị chặn cho tới khi được cấp. Cung từ tài nguyên tới tiến trình nghĩa là tiến trình đang giữ nó.</p></div>"
         },
         {
           "kind": "MCQ",

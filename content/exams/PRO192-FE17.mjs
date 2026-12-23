@@ -261,7 +261,7 @@ export default {
             2,
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>All four describe the reference-vs-primitive memory model correctly: a reference holds an address, null means no object, objects are normally created with new, and a primitive variable&#39;s memory holds the value itself. D is a sentence fragment, hence the reduced confidence.</p></div><div class=\"ml-vi\"><p>Cả bốn đều mô tả đúng mô hình bộ nhớ tham chiếu/nguyên thuỷ: tham chiếu giữ địa chỉ, null là chưa trỏ tới đối tượng, đối tượng thường tạo bằng new, và biến nguyên thuỷ lưu thẳng giá trị. Câu D viết cụt nên độ tin cậy thấp hơn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>All four describe the reference-vs-primitive memory model correctly: a reference holds an address, null means no object, objects are normally created with new, and a primitive variable&#39;s memory holds the value itself. D is a sentence fragment, hence the reduced confidence.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Cả bốn đều mô tả đúng mô hình bộ nhớ tham chiếu/nguyên thuỷ: tham chiếu giữ địa chỉ, null là chưa trỏ tới đối tượng, đối tượng thường tạo bằng new, và biến nguyên thuỷ lưu thẳng giá trị. Câu D viết cụt nên độ tin cậy thấp hơn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

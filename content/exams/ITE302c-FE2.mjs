@@ -678,13 +678,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE2-v3/q28.png",
           "options": [
             {
-              "text": "Relatable, Agreeable, Commendable, Irascible|||Relatable, Agreeable, Commendable, Irascible"
+              "text": "Relatable, Agreeable, Commendable, Irascible|||Dễ đồng cảm (Relatable), Dễ chịu (Agreeable), Đáng khen (Commendable), Dễ cáu (Irascible)"
             },
             {
-              "text": "Responsible, Accessible, Consulted, Improvised|||Responsible, Accessible, Consulted, Improvised"
+              "text": "Responsible, Accessible, Consulted, Improvised|||Chịu trách nhiệm (Responsible), Tiếp cận được (Accessible), Được tham vấn (Consulted), Ứng biến (Improvised)"
             },
             {
-              "text": "Redesignable, Accessible, Collected, Informative|||Redesignable, Accessible, Collected, Informative"
+              "text": "Redesignable, Accessible, Collected, Informative|||Thiết kế lại được (Redesignable), Tiếp cận được (Accessible), Được thu thập (Collected), Nhiều thông tin (Informative)"
             },
             {
               "text": "Responsible, Accountable, Consulted, Informed|||Responsible, Accountable, Consulted, Informed (Thực hiện, Chịu trách nhiệm, Tham vấn, Thông báo)"
@@ -1429,16 +1429,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE2-v3/q59.png",
           "options": [
             {
-              "text": "Selective information extrapolation methods|||Selective information extrapolation methods"
+              "text": "Selective information extrapolation methods|||Phương pháp ngoại suy thông tin có chọn lọc"
             },
             {
-              "text": "Social, interpersonal, empathic, mental|||Social, interpersonal, empathic, mental"
+              "text": "Social, interpersonal, empathic, mental|||Xã hội, liên cá nhân, đồng cảm, tinh thần"
             },
             {
               "text": "Security information and event management|||Security information and event management (Quản lý sự kiện và thông tin bảo mật)"
             },
             {
-              "text": "Serial input to externalized modulation|||Serial input to externalized modulation"
+              "text": "Serial input to externalized modulation|||Đầu vào nối tiếp thành điều biến ra ngoài"
             }
           ],
           "correctIndexes": [

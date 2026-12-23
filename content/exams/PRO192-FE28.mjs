@@ -977,9 +977,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is OVERLOAD resolution, decided at COMPILE time from the STATIC type of the argument. The literal `&quot;ABC&quot;` has static type `String`, which matches `f(String t)` exactly — an exact match always wins, and `String` is not convertible to `StringBuffer` anyway (they are unrelated classes), so there is no ambiguity and no error. `f(&quot;ABC&quot;)` therefore prints &lt;b&gt;String&lt;/b&gt;, then `System.out.println()` adds an empty line.</p></div><div class=\"ml-vi\"><p>Đây là bài toán chọn PHIÊN BẢN NẠP CHỒNG, quyết định lúc BIÊN DỊCH dựa trên kiểu TĨNH của đối số. Literal `&quot;ABC&quot;` có kiểu tĩnh là `String`, khớp chính xác với `f(String t)` — khớp chính xác luôn thắng, và `String` cũng không chuyển được sang `StringBuffer` (hai lớp không họ hàng), nên không nhập nhằng và không lỗi. Vậy `f(&quot;ABC&quot;)` in ra &lt;b&gt;String&lt;/b&gt;, rồi `System.out.println()` in thêm một dòng trống.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>main is static, but f is not static, so main cannot call f(&quot;ABC&quot;) without an object. The compiler stops with &quot;non-static method cannot be referenced from a static context&quot;.</p></div><div class=\"ml-vi\"><p>main là static còn f thì không, nên main không gọi được f(&quot;ABC&quot;) khi chưa có đối tượng. Trình biên dịch dừng với lỗi &quot;non-static method cannot be referenced from a static context&quot;.</p></div>"
         },
         {
           "kind": "MCQ",

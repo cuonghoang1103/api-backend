@@ -887,7 +887,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The natural workflow is: create the project (5), design the layout (3), write code (2), build/run (1), test/debug (4), then publish (6) — matching option D. (Note: options A and C are identical in the source material.)</p></div><div class=\"ml-vi\"><p>Quy trình tự nhiên là: tạo project (5), thiết kế layout (3), viết code (2), build/chạy (1), kiểm thử/gỡ lỗi (4), rồi phát hành (6) — khớp với đáp án D. (Lưu ý: đáp án A và C giống hệt nhau trong đề gốc.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The natural workflow is: create the project (5), design the layout (3), write code (2), build/run (1), test/debug (4), then publish (6) — matching option D. (Note: options A and C are identical in the source material.)</p></div><div class=\"ml-vi\"><p>Quy trình tự nhiên là: tạo project (5), thiết kế layout (3), viết code (2), build/chạy (1), kiểm thử/gỡ lỗi (4), rồi phát hành (6) — khớp với đáp án D. </p></div>"
         },
         {
           "kind": "MCQ",

@@ -1177,9 +1177,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A single bus is a shared medium: only one unit may transmit at any instant, otherwise a collision occurs.</p></div><div class=\"ml-vi\"><p>Bus đơn là môi trường dùng chung: tại mỗi thời điểm chỉ một đơn vị được phát, nếu không sẽ xảy ra va chạm.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A single bus carries one transfer at a time, and a transfer has two ends: one unit sends and one unit receives. So two units communicate.</p></div><div class=\"ml-vi\"><p>Bus đơn mỗi lúc chỉ có một lượt truyền, mà một lượt truyền có hai đầu: một bên gửi, một bên nhận. Vậy là hai khối trao đổi với nhau.</p></div>"
         },
         {
           "kind": "MCQ",

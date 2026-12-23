@@ -34,7 +34,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Big Data IS a core part of IoT — data collection and analytics are fundamental to IoT systems, established across prior decks. The source image shows a checkmark on &#39;True&#39; but that is incorrect.</p></div><div class=\"ml-vi\"><p>Big Data LÀ một phần cốt lõi của IoT — thu thập và phân tích dữ liệu là nền tảng của các hệ thống IoT, đã xác lập qua các đề trước. Ảnh nguồn đánh dấu &#39;True&#39; nhưng SAI.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Big Data IS a core part of IoT — data collection and analytics are fundamental to IoT systems, established across prior decks. </p></div><div class=\"ml-vi\"><p>Big Data LÀ một phần cốt lõi của IoT — thu thập và phân tích dữ liệu là nền tảng của các hệ thống IoT, đã xác lập qua các đề trước. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -106,7 +106,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Connected cars for personal transportation fall under Personal IoT, established in prior decks (Đề 26/27). The source image shows a checkmark on &#39;Industrial IoT&#39; but that is incorrect.</p></div><div class=\"ml-vi\"><p>Xe hơi kết nối phục vụ mục đích cá nhân thuộc về Personal IoT, đã xác lập ở các đề trước (Đề 26/27). Ảnh nguồn đánh dấu &#39;Industrial IoT&#39; nhưng SAI.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Connected cars for personal transportation fall under Personal IoT, established in prior decks (Đề 26/27). </p></div><div class=\"ml-vi\"><p>Xe hơi kết nối phục vụ mục đích cá nhân thuộc về Personal IoT, đã xác lập ở các đề trước (Đề 26/27). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -130,7 +130,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The two basic signal types are analog and digital, established in prior decks. The source image shows a checkmark on &#39;digilog&#39; but that is incorrect — digilog is not a real term.</p></div><div class=\"ml-vi\"><p>Hai loại tín hiệu cơ bản là analog và digital, đã xác lập ở các đề trước. Ảnh nguồn đánh dấu &#39;digilog&#39; nhưng SAI — digilog không phải thuật ngữ thật.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The two basic signal types are analog and digital, established in prior decks. </p></div><div class=\"ml-vi\"><p>Hai loại tín hiệu cơ bản là analog và digital, đã xác lập ở các đề trước. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -334,7 +334,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer; BAN (Body Area Network) primarily provides network connectivity for on-body/wearable sensors, consistent with the guess made in IOT102-FE27 q45. Needs review.</p></div><div class=\"ml-vi\"><p>Không có đáp án đánh dấu trong ảnh nguồn để đối chiếu; BAN (Body Area Network) chủ yếu cung cấp kết nối mạng cho cảm biến đeo trên người, nhất quán với phỏng đoán ở IOT102-FE27 q45. Cần xem lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>BAN (Body Area Network) primarily provides network connectivity for on-body/wearable sensors, consistent with the guess made in IOT102-FE27 q45.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>BAN (Body Area Network) chủ yếu cung cấp kết nối mạng cho cảm biến đeo trên người, nhất quán với phỏng đoán ở IOT102-FE27 q45.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -376,7 +376,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The rain detector (Rain Sensor in the diagram) connects to an input on the CPU board and detects a state — a sensor, by the same pattern as the door alarm and outdoor camera in this diagram. The source image shows a checkmark on &#39;Control&#39; but that is inconsistent with the established pattern.</p></div><div class=\"ml-vi\"><p>Thiết bị dò mưa (Rain Sensor trong sơ đồ) nối vào chân input trên board CPU và phát hiện trạng thái — là cảm biến, theo đúng mẫu hình với chuông báo cửa và camera ngoài trời trong sơ đồ này. Ảnh nguồn đánh dấu &#39;Control&#39; nhưng không nhất quán với mẫu hình đã xác lập.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The rain detector (Rain Sensor in the diagram) connects to an input on the CPU board and detects a state — a sensor, by the same pattern as the door alarm and outdoor camera in this diagram. </p></div><div class=\"ml-vi\"><p>Thiết bị dò mưa (Rain Sensor trong sơ đồ) nối vào chân input trên board CPU và phát hiện trạng thái — là cảm biến, theo đúng mẫu hình với chuông báo cửa và camera ngoài trời trong sơ đồ này. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1054,7 +1054,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer; &#39;Prominent&#39; chosen as data sharing/privacy is a widely-discussed, high-profile topic today, consistent with the guess made in IOT102-FE27 q36. Needs review.</p></div><div class=\"ml-vi\"><p>Không có đáp án đánh dấu trong ảnh nguồn để đối chiếu; chọn &#39;Nổi bật&#39; vì chia sẻ dữ liệu/quyền riêng tư là chủ đề được bàn luận rộng rãi ngày nay, nhất quán với phỏng đoán ở IOT102-FE27 q36. Cần xem lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&#39;Prominent&#39; chosen as data sharing/privacy is a widely-discussed, high-profile topic today, consistent with the guess made in IOT102-FE27 q36.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Chọn &#39;Nổi bật&#39; vì chia sẻ dữ liệu/quyền riêng tư là chủ đề được bàn luận rộng rãi ngày nay, nhất quán với phỏng đoán ở IOT102-FE27 q36.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -64,7 +64,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>&#39;すこしすっぱい&#39; (a little sour) is closest in meaning to &#39;あまりあまくない&#39; (not very sweet), since sourness implies a lack of sweetness. (Option B &#39;すこりにがい&#39; is transcribed exactly as printed in the source, likely a typo for すこしにがい.)</p></div><div class=\"ml-vi\"><p>&#39;すこしすっぱい&#39; (hơi chua) gần nghĩa nhất với &#39;あまりあまくない&#39; (không ngọt lắm), vì vị chua thường ngụ ý không ngọt. (Phương án B &#39;すこりにがい&#39; được chép nguyên như nguồn, có thể là lỗi gõ của すこしにがい.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&#39;すこしすっぱい&#39; (a little sour) is closest in meaning to &#39;あまりあまくない&#39; (not very sweet), since sourness implies a lack of sweetness. </p></div><div class=\"ml-vi\"><p>&#39;すこしすっぱい&#39; (hơi chua) gần nghĩa nhất với &#39;あまりあまくない&#39; (không ngọt lắm), vì vị chua thường ngụ ý không ngọt. (Phương án B &#39;すこりにがい&#39; được chép nguyên như nguồn, có thể là lỗi gõ của すこしにがい.)</p></div>"
         },
         {
           "kind": "MCQ",

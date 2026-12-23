@@ -145,7 +145,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>A class diagram shows the static structure of a system: classes, their attributes/operations, and the relationships between them. Note: options B and C are duplicate text in the original exam.</p></div><div class=\"ml-vi\"><p>Sơ đồ lớp thể hiện cấu trúc tĩnh của hệ thống: các lớp, thuộc tính/phương thức và mối quan hệ giữa chúng. Lưu ý: hai phương án B và C trùng nội dung trong đề gốc.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A class diagram shows the static structure of a system: classes, their attributes/operations, and the relationships between them. Note: options B and C are duplicate text in the original exam.</p></div><div class=\"ml-vi\"><p>Sơ đồ lớp thể hiện cấu trúc tĩnh của hệ thống: các lớp, thuộc tính/phương thức và mối quan hệ giữa chúng. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1141,7 +1141,7 @@ export default {
               "text": "Service Discovery Pattern|||Service Discovery Pattern"
             },
             {
-              "text": "Two-Phase Commit Protocol Pattern|||Two-Phase Commit Protocol Pattern"
+              "text": "Two-Phase Commit Protocol Pattern|||Mẫu giao thức xác nhận hai pha (Two-Phase Commit Protocol)"
             }
           ],
           "correctIndexes": [

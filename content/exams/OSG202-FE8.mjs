@@ -319,7 +319,7 @@ export default {
               "text": "First-Come, First-Served|||First-Come, First-Served"
             },
             {
-              "text": "Shortest remaining time next|||Shortest remaining time next"
+              "text": "Shortest remaining time next|||Shortest Remaining Time Next (thời gian còn lại ngắn nhất kế tiếp)"
             },
             {
               "text": "Shortest used time|||Shortest used time"
@@ -1028,9 +1028,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>A nonpreemptable resource is one that cannot be forcibly taken from its current holder without risking failure of the operation using it (e.g. a CD/Blu-ray burner mid-write).</p></div><div class=\"ml-vi\"><p>Tài nguyên nonpreemptable là tài nguyên không thể bị lấy đi cưỡng bức khỏi tiến trình đang giữ nó mà không gây rủi ro làm hỏng thao tác đang dùng nó (ví dụ ổ ghi CD/Blu-ray đang ghi dở).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Nonpreemptable means you cannot take the resource away without risking a failure, for example a disc burner in the middle of a burn. Watch the word &quot;without&quot;: the option with &quot;with&quot; says the opposite.</p></div><div class=\"ml-vi\"><p>Nonpreemptable nghĩa là không thể lấy tài nguyên đi mà không có nguy cơ gây hỏng, ví dụ ổ ghi đĩa đang ghi dở. Để ý chữ &quot;without&quot;: phương án có chữ &quot;with&quot; nói ngược lại.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1054,7 +1054,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Taking the recorder away mid-burn ruins the operation, which is the definition of a nonpreemptable resource. (Note: options A and D are essentially synonymous wording of the same concept - a likely duplication in the source exam.)</p></div><div class=\"ml-vi\"><p>Lấy ổ ghi đi giữa chừng làm hỏng thao tác đang thực hiện, đúng theo định nghĩa của tài nguyên nonpreemptable. (Lưu ý: đáp án A và D gần như đồng nghĩa - có thể là lỗi trùng lặp trong đề gốc.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Taking the recorder away mid-burn ruins the operation, which is the definition of a nonpreemptable resource. (Note: options A and D are essentially synonymous wording of the same concept - a likely duplication in the source exam.)</p></div><div class=\"ml-vi\"><p>Lấy ổ ghi đi giữa chừng làm hỏng thao tác đang thực hiện, đúng theo định nghĩa của tài nguyên nonpreemptable. </p></div>"
         },
         {
           "kind": "MCQ",

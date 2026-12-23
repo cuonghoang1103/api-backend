@@ -21,7 +21,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>A computer with a 32-bit address uses a two-level page table. Virtual addresses are split into [text cut off in source image] page table field, an 12-bit second-level page table field, and an offset. How large are the pages of this system?</p></div><div class=\"ml-vi\"><p>Một máy tính dùng địa chỉ 32-bit với bảng trang hai cấp. Địa chỉ ảo được chia thành [đoạn văn bản bị cắt trong ảnh gốc] trường bảng trang cấp một, một trường bảng trang cấp hai 12-bit, và một offset. Kích thước trang của hệ thống này là bao nhiêu?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>A computer with a 32-bit address uses a two-level page table. Virtual addresses are split into […] page table field, an 12-bit second-level page table field, and an offset. How large are the pages of this system?</p></div><div class=\"ml-vi\"><p>Một máy tính dùng địa chỉ 32-bit với bảng trang hai cấp. Địa chỉ ảo được chia thành […] trường bảng trang cấp một, một trường bảng trang cấp hai 12-bit, và một offset. Kích thước trang của hệ thống này là bao nhiêu?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/OSG202/D27/q1.png",
           "options": [
             {
@@ -1101,7 +1101,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>In order that CPU communicates with the control registers in the devices, the control register [text cut off in source image, likely: must be assigned a unique] ____</p></div><div class=\"ml-vi\"><p>Để CPU giao tiếp được với các thanh ghi điều khiển (control register) trong thiết bị, thanh ghi điều khiển [văn bản bị cắt trong ảnh gốc, có thể là: phải được gán một] ____ duy nhất</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In order that CPU communicates with the control registers in the devices, the control register […] ____</p></div><div class=\"ml-vi\"><p>Để CPU giao tiếp được với các thanh ghi điều khiển (control register) trong thiết bị, thanh ghi điều khiển […] ____ duy nhất</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/OSG202/D27/q46.png",
           "options": [
             {

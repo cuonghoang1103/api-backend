@@ -304,7 +304,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Union (like all relational-algebra set operations) is applied on sets of tuples, so duplicate tuples are removed. Employee = {(Truc,HCM,Male), (Son,HCM,Male)}. Customer = {(Truc,HCM,Male), (Nhi,HN,Female)}. The tuple (Truc,HCM,Male) appears in both, so in the union it only appears ONCE. Union = {(Truc,HCM,Male), (Son,HCM,Male), (Nhi,HN,Female)} — 3 distinct rows, exactly option D. Option A is just Employee, option B is just Customer, and option C wrongly keeps the duplicate (Truc,HCM,Male) twice — that would be a plain concatenation/UNION ALL, not a proper set-union. (The image of this question was cut off in the source screenshot for this deck; option text is reconstructed from the identical question that appears verbatim in sibling deck DBI202-D2.)</p></div><div class=\"ml-vi\"><p>Phép Hợp (Union), giống mọi phép toán tập hợp trong đại số quan hệ, làm việc trên TẬP các bộ nên các bộ trùng nhau bị loại bỏ. Employee = {(Truc,HCM,Male), (Son,HCM,Male)}. Customer = {(Truc,HCM,Male), (Nhi,HN,Female)}. Bộ (Truc,HCM,Male) xuất hiện ở cả hai quan hệ nên trong kết quả hợp chỉ xuất hiện MỘT LẦN. Kết quả hợp = {(Truc,HCM,Male), (Son,HCM,Male), (Nhi,HN,Female)} — 3 dòng phân biệt, đúng là đáp án D. Đáp án A chỉ là Employee, đáp án B chỉ là Customer, còn đáp án C giữ lại bộ (Truc,HCM,Male) trùng hai lần — đó là phép nối/UNION ALL đơn thuần, không phải phép hợp tập hợp đúng nghĩa. (Ảnh câu hỏi này trong đề D7 bị cắt cụt; nội dung phương án được phục dựng từ câu hỏi giống hệt xuất hiện trong đề chị em DBI202-D2.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Union (like all relational-algebra set operations) is applied on sets of tuples, so duplicate tuples are removed. Employee = {(Truc,HCM,Male), (Son,HCM,Male)}. Customer = {(Truc,HCM,Male), (Nhi,HN,Female)}. The tuple (Truc,HCM,Male) appears in both, so in the union it only appears ONCE. Union = {(Truc,HCM,Male), (Son,HCM,Male), (Nhi,HN,Female)} — 3 distinct rows, exactly option D. Option A is just Employee, option B is just Customer, and option C wrongly keeps the duplicate (Truc,HCM,Male) twice — that would be a plain concatenation/UNION ALL, not a proper set-union. </p></div><div class=\"ml-vi\"><p>Phép Hợp (Union), giống mọi phép toán tập hợp trong đại số quan hệ, làm việc trên TẬP các bộ nên các bộ trùng nhau bị loại bỏ. Employee = {(Truc,HCM,Male), (Son,HCM,Male)}. Customer = {(Truc,HCM,Male), (Nhi,HN,Female)}. Bộ (Truc,HCM,Male) xuất hiện ở cả hai quan hệ nên trong kết quả hợp chỉ xuất hiện MỘT LẦN. Kết quả hợp = {(Truc,HCM,Male), (Son,HCM,Male), (Nhi,HN,Female)} — 3 dòng phân biệt, đúng là đáp án D. Đáp án A chỉ là Employee, đáp án B chỉ là Customer, còn đáp án C giữ lại bộ (Truc,HCM,Male) trùng hai lần — đó là phép nối/UNION ALL đơn thuần, không phải phép hợp tập hợp đúng nghĩa. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -942,16 +942,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D7/q39.png",
           "options": [
             {
-              "text": "Atomicity, Consistency, Isolation, Durability|||Atomicity, Consistency, Isolation, Durability"
+              "text": "Atomicity, Consistency, Isolation, Durability|||Atomicity (tính nguyên tử). Consistency (tính nhất quán). Isolation (tính cô lập). Durability (tính bền vững)"
             },
             {
-              "text": "Association, Concurrency, Integrity, Database|||Association, Concurrency, Integrity, Database"
+              "text": "Association, Concurrency, Integrity, Database|||Liên kết (Association), Đồng thời (Concurrency), Toàn vẹn (Integrity), Cơ sở dữ liệu (Database)"
             },
             {
-              "text": "Aggregate, Criteria, Index, Delete|||Aggregate, Criteria, Index, Delete"
+              "text": "Aggregate, Criteria, Index, Delete|||Tổng hợp (Aggregate), Tiêu chí (Criteria), Chỉ mục (Index), Xoá (Delete)"
             },
             {
-              "text": "All Columns, Insertion, Deletion|||All Columns, Insertion, Deletion"
+              "text": "All Columns, Insertion, Deletion|||Tất cả các cột, Chèn, Xoá"
             }
           ],
           "correctIndexes": [
@@ -966,16 +966,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D7/q40.png",
           "options": [
             {
-              "text": "Atomicity, Consistency, Isolation, Durability|||Atomicity, Consistency, Isolation, Durability"
+              "text": "Atomicity, Consistency, Isolation, Durability|||Atomicity (tính nguyên tử). Consistency (tính nhất quán). Isolation (tính cô lập). Durability (tính bền vững)"
             },
             {
-              "text": "Atomicity, Consistency, Interpolate, Database|||Atomicity, Consistency, Interpolate, Database"
+              "text": "Atomicity, Consistency, Interpolate, Database|||Tính nguyên tử (Atomicity), Tính nhất quán (Consistency), Nội suy (Interpolate), Cơ sở dữ liệu (Database)"
             },
             {
-              "text": "Atomicity, Consistency, Inconsistent, Durability|||Atomicity, Consistency, Inconsistent, Durability"
+              "text": "Atomicity, Consistency, Inconsistent, Durability|||Tính nguyên tử (Atomicity), Tính nhất quán (Consistency), Không nhất quán (Inconsistent), Tính bền vững (Durability)"
             },
             {
-              "text": "Automatic, Concurrent, Inconsistent, Deadlock-freedom|||Automatic, Concurrent, Inconsistent, Deadlock-freedom"
+              "text": "Automatic, Concurrent, Inconsistent, Deadlock-freedom|||Tự động (Automatic), Đồng thời (Concurrent), Không nhất quán (Inconsistent), Không deadlock (Deadlock-freedom)"
             }
           ],
           "correctIndexes": [

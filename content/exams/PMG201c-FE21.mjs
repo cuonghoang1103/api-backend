@@ -699,9 +699,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>This closely mirrors PMBOK&#39;s definition of Project Quality Management (determining quality policies, objectives and responsibilities so the project satisfies the needs it was undertaken for), applied here to the project manager&#39;s role in leading that effort, so the statement is treated as True.</p></div><div class=\"ml-vi\"><p>Câu này gần khớp với định nghĩa của PMBOK về Quản lý chất lượng dự án (xác định chính sách, mục tiêu và trách nhiệm chất lượng để dự án đáp ứng nhu cầu mà nó được thực hiện), áp vào vai trò dẫn dắt công việc đó của PM, nên phát biểu được xem là Đúng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Quality policies, objectives and responsibilities are set by the performing organization, not by the project manager alone. The words &quot;himself/herself&quot; make the sentence false.</p></div><div class=\"ml-vi\"><p>Chính sách, mục tiêu và trách nhiệm về chất lượng do tổ chức thực hiện đặt ra, không phải một mình quản lý dự án. Chữ &quot;himself/herself&quot; làm câu này sai.</p></div>"
         },
         {
           "kind": "MCQ",

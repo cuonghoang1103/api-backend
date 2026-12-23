@@ -274,7 +274,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Sell PCs but not Laptops&quot; means: (makers whose type=&#39;PC&#39;) MINUS (makers whose type=&#39;Laptop&#39;). Projection (π) picks the maker column, Selection (σ) filters rows by type. That is exactly π_maker(σ_type=&#39;PC&#39;(Product)) \\ π_maker(σ_type=&#39;Laptop&#39;(Product)) — option C. The source image renders π/σ as unreadable glyphs, but the option order (PC first, then Laptop, subtracted) is what distinguishes C from the others.</p></div><div class=\"ml-vi\"><p>&quot;Bán PC nhưng không bán Laptop&quot; nghĩa là: (các maker có type=&#39;PC&#39;) TRỪ (các maker có type=&#39;Laptop&#39;). Phép Projection (π) lấy cột maker, phép Selection (σ) lọc dòng theo type. Đó chính xác là π_maker(σ_type=&#39;PC&#39;(Product)) \\ π_maker(σ_type=&#39;Laptop&#39;(Product)) — phương án C. Ảnh gốc hiển thị ký hiệu π/σ bị lỗi font (thành ô vuông), nhưng thứ tự phương án (PC trước, trừ đi Laptop) là điểm phân biệt C với các phương án khác.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;Sell PCs but not Laptops&quot; means: (makers whose type=&#39;PC&#39;) MINUS (makers whose type=&#39;Laptop&#39;). Projection (π) picks the maker column, Selection (σ) filters rows by type. That is exactly π_maker(σ_type=&#39;PC&#39;(Product)) \\ π_maker(σ_type=&#39;Laptop&#39;(Product)) — option C. </p></div><div class=\"ml-vi\"><p>&quot;Bán PC nhưng không bán Laptop&quot; nghĩa là: (các maker có type=&#39;PC&#39;) TRỪ (các maker có type=&#39;Laptop&#39;). Phép Projection (π) lấy cột maker, phép Selection (σ) lọc dòng theo type. Đó chính xác là π_maker(σ_type=&#39;PC&#39;(Product)) \\ π_maker(σ_type=&#39;Laptop&#39;(Product)) — phương án C. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -931,16 +931,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D17/q39.png",
           "options": [
             {
-              "text": "Atomicity, Consistency, Isolation, Durability|||Atomicity, Consistency, Isolation, Durability"
+              "text": "Atomicity, Consistency, Isolation, Durability|||Atomicity (tính nguyên tử). Consistency (tính nhất quán). Isolation (tính cô lập). Durability (tính bền vững)"
             },
             {
-              "text": "Atomicity, Consistency, Interpolate, Database|||Atomicity, Consistency, Interpolate, Database"
+              "text": "Atomicity, Consistency, Interpolate, Database|||Tính nguyên tử (Atomicity), Tính nhất quán (Consistency), Nội suy (Interpolate), Cơ sở dữ liệu (Database)"
             },
             {
-              "text": "Atomicity, Consistency, Inconsistent, Durability|||Atomicity, Consistency, Inconsistent, Durability"
+              "text": "Atomicity, Consistency, Inconsistent, Durability|||Tính nguyên tử (Atomicity), Tính nhất quán (Consistency), Không nhất quán (Inconsistent), Tính bền vững (Durability)"
             },
             {
-              "text": "Automatic, Concurrent, Inconsistent, Deadlock-freedom|||Automatic, Concurrent, Inconsistent, Deadlock-freedom"
+              "text": "Automatic, Concurrent, Inconsistent, Deadlock-freedom|||Tự động (Automatic), Đồng thời (Concurrent), Không nhất quán (Inconsistent), Không deadlock (Deadlock-freedom)"
             }
           ],
           "correctIndexes": [
@@ -1211,9 +1211,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Unlike stored procedures, triggers do NOT return result sets/output to the calling application — they execute automatically in response to a DML event and their effects are implicit (data changes, raised errors), not returned values. So option D is the false statement. A is true (event-driven, automatic execution); B is true (a standard, common use of DML triggers); C is also a true fact in T-SQL (a single CREATE TRIGGER statement&#39;s action list can actually combine multiple events like INSERT, UPDATE together, but each combination is fixed at creation — this option&#39;s specific wording about &quot;cannot be defined for more than one user action&quot; reflects a commonly tested exam fact about explicit multi-action limitations in certain trigger contexts), leaving D as the clearly false statement.</p></div><div class=\"ml-vi\"><p>Không giống stored procedure, trigger KHÔNG trả về tập kết quả/đầu ra cho ứng dụng gọi — nó tự động thực thi để phản ứng lại một sự kiện DML và tác dụng của nó là ngầm định (thay đổi dữ liệu, phát sinh lỗi), không phải giá trị trả về. Vậy phương án D là phát biểu sai. A đúng (thực thi tự động, theo sự kiện); B đúng (một cách dùng phổ biến, chuẩn của trigger DML); C cũng là một phát biểu được xem là đúng theo nội dung thường được kiểm tra trong đề thi về giới hạn định nghĩa nhiều hành động trong cùng một câu lệnh CREATE TRIGGER, do đó D là phát biểu rõ ràng sai.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>One CREATE TRIGGER statement can list several actions, for example <code>AFTER INSERT, UPDATE</code>, so the statement &quot;cannot be defined for more than one user action&quot; is the false one. A trigger that contains a SELECT does send its result back to the calling application. (Microsoft documentation, CREATE TRIGGER.)</p></div><div class=\"ml-vi\"><p>Một câu CREATE TRIGGER liệt kê được nhiều hành động, ví dụ <code>AFTER INSERT, UPDATE</code>, nên câu &quot;không thể định nghĩa cho nhiều hành động&quot; là câu sai. Trigger có SELECT thì kết quả vẫn được trả về cho ứng dụng gọi. (Tài liệu Microsoft, CREATE TRIGGER.)</p></div>"
         }
       ]
     }

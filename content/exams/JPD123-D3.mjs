@@ -736,7 +736,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The passage states やまからのけしきが　とてもきれいでした (the view from the mountain was very beautiful), directly matching option A. Note: this question&#39;s Vietnamese instructional wrapper (&quot;Đọc đoạn văn sau và trả lời câu hỏi&quot;) was reconstructed for consistency with questions 28-29, since the source image for this sub-question showed only the READING header and the Japanese question stem directly, with no separate Vietnamese instruction line visible; the Japanese passage and question text themselves are transcribed verbatim from the image.</p></div><div class=\"ml-vi\"><p>Đoạn văn nêu rõ やまからのけしきが　とてもきれいでした (cảnh nhìn từ trên núi rất đẹp), khớp trực tiếp với phương án A. Lưu ý: dòng hướng dẫn tiếng Việt của câu này (&quot;Đọc đoạn văn sau và trả lời câu hỏi&quot;) được dựng lại cho nhất quán với câu 28-29, vì ảnh nguồn của câu hỏi phụ này chỉ hiện tiêu đề READING và câu hỏi tiếng Nhật trực tiếp, không có dòng hướng dẫn tiếng Việt riêng; phần đoạn văn và câu hỏi tiếng Nhật được chép nguyên văn từ ảnh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The passage states やまからのけしきが　とてもきれいでした (the view from the mountain was very beautiful), directly matching option A. </p></div><div class=\"ml-vi\"><p>Đoạn văn nêu rõ やまからのけしきが　とてもきれいでした (cảnh nhìn từ trên núi rất đẹp), khớp trực tiếp với phương án A. </p></div>"
         }
       ]
     }

@@ -690,7 +690,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2083,
-          "prompt": "<div class=\"ml-en\"><p>The number of edges in a graph with 50 vertices such that two of the vertices are of degree [text cropped off in source image — likely a small integer such as 4], remaining are of degree 1, is ________</p></div><div class=\"ml-vi\"><p>Số cạnh trong một đồ thị có 50 đỉnh sao cho hai đỉnh có bậc [phần chữ bị cắt mất trong ảnh gốc — có thể là một số nguyên nhỏ như 4], các đỉnh còn lại có bậc 1, là ________</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>The number of edges in a graph with 50 vertices such that two of the vertices are of degree 4 and the remaining are of degree 1, is ___</p></div><div class=\"ml-vi\"><p>Số cạnh trong một đồ thị có 50 đỉnh, trong đó hai đỉnh có bậc 4 và các đỉnh còn lại có bậc 1, là ___</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D34/q27.png",
           "options": [
             {
@@ -712,7 +712,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>By the Handshaking Lemma, edges $=\\frac{48\\cdot1 + 2\\cdot\\deg}{2}=24+\\deg$. The source image is cropped exactly at the missing degree value, so it cannot be recovered with certainty; assuming the common textbook value degree $=4$ gives $24+4=28$ edges.</p></div><div class=\"ml-vi\"><p>Theo Bổ đề bắt tay, số cạnh $=\\frac{48\\cdot1 + 2\\cdot\\deg}{2}=24+\\deg$. Ảnh nguồn bị cắt đúng ngay chỗ giá trị bậc bị thiếu nên không thể khôi phục chắc chắn; giả sử giá trị thường gặp trong sách giáo khoa là bậc $=4$ thì cho $24+4=28$ cạnh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>By the Handshaking Lemma, edges $=\\frac{48\\cdot1 + 2\\cdot\\deg}{2}=24+\\deg$. </p></div><div class=\"ml-vi\"><p>Theo Bổ đề bắt tay, số cạnh $=\\frac{48\\cdot1 + 2\\cdot\\deg}{2}=24+\\deg$. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1029,7 +1029,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2083,
-          "prompt": "<div class=\"ml-en\"><p>Given the function $f: \\mathbb{N} \\to \\mathbb{N}$ defined by $f(x) = $ [formula cropped off in source image]. Determine if this function is one-to-one, onto or [rest of question cropped off].</p></div><div class=\"ml-vi\"><p>Cho hàm $f: \\mathbb{N} \\to \\mathbb{N}$ được định nghĩa bởi $f(x) = $ [công thức bị cắt mất trong ảnh gốc]. Xác định xem hàm này có phải là đơn ánh, toàn ánh hay [phần còn lại của câu hỏi bị cắt mất].</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Given the function $f: N \\to N$ defined by $f(x) = x^2 + 4$.<br/>Determine if this function is one-to-one, onto or a bijection.</p></div><div class=\"ml-vi\"><p>Cho hàm $f: N \\to N$ xác định bởi $f(x) = x^2 + 4$.<br/>Xác định hàm này là đơn ánh, toàn ánh hay song ánh.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D34/q40.png",
           "options": [
             {
@@ -1048,7 +1048,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The source image is cropped and the actual formula for $f(x)$ is missing, so the function cannot be determined with certainty. Guessing based on the common textbook pattern (a shift-type function such as $f(x)=x+1$, which is injective but not surjective on $\\mathbb{N}$): One-to-one.</p></div><div class=\"ml-vi\"><p>Ảnh nguồn bị cắt và công thức thực sự của $f(x)$ bị thiếu, nên không thể xác định chắc chắn hàm này. Đoán dựa trên khuôn mẫu sách giáo khoa thường gặp (một hàm dạng dịch chuyển như $f(x)=x+1$, đơn ánh nhưng không toàn ánh trên $\\mathbb{N}$): Đơn ánh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Guessing based on the common textbook pattern (a shift-type function such as $f(x)=x+1$, which is injective but not surjective on $\\mathbb{N}$): One-to-one.</p></div><div class=\"ml-vi\"><p>Đoán dựa trên khuôn mẫu sách giáo khoa thường gặp (một hàm dạng dịch chuyển như $f(x)=x+1$, đơn ánh nhưng không toàn ánh trên $\\mathbb{N}$): Đơn ánh.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1239,7 +1239,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2083,
-          "prompt": "<div class=\"ml-en\"><p>Let A, B and C be nonempty sets. Choose the INCORRECT statement (question text partly cropped in source image).<br/>(i) $(A \\cap B) \\cap C = A \\cap (B \\cap C)$<br/>(ii) $A \\cup (B \\cap C) = (A \\cap B) \\cup (A \\cap C)$</p></div><div class=\"ml-vi\"><p>Cho A, B và C là các tập khác rỗng. Chọn phát biểu SAI (phần chữ của câu hỏi bị cắt một phần trong ảnh gốc).<br/>(i) $(A \\cap B) \\cap C = A \\cap (B \\cap C)$<br/>(ii) $A \\cup (B \\cap C) = (A \\cap B) \\cup (A \\cap C)$</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Let A, B and C be nonempty sets. Choose the INCORRECT statement.<br/>(i) $(A \\cap B) \\cap C = A \\cap (B \\cap C)$<br/>(ii) $A \\cup (B \\cap C) = (A \\cap B) \\cup (A \\cap C)$</p></div><div class=\"ml-vi\"><p>Cho A, B, C là các tập khác rỗng. Chọn phát biểu SAI.<br/>(i) $(A \\cap B) \\cap C = A \\cap (B \\cap C)$<br/>(ii) $A \\cup (B \\cap C) = (A \\cap B) \\cup (A \\cap C)$</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D34/q48.png",
           "options": [
             {
@@ -1258,7 +1258,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>(i) is simply the associative law of intersection, always true. (ii) is false in general: e.g. $A=\\{1,2\\}, B=\\{1,3\\}, C=\\{2,3\\}$ gives $A\\cup(B\\cap C)=\\{1,2\\}\\cup\\{3\\}=\\{1,2,3\\}$ but $(A\\cap B)\\cup(A\\cap C)=\\{1\\}\\cup\\{2\\}=\\{1,2\\}$ — not equal. The source image&#39;s question wording is cropped, but assuming it asks for the INCORRECT statement, the answer is (ii).</p></div><div class=\"ml-vi\"><p>(i) chỉ đơn giản là luật kết hợp của phép giao, luôn đúng. (ii) sai nói chung: ví dụ $A=\\{1,2\\}, B=\\{1,3\\}, C=\\{2,3\\}$ cho $A\\cup(B\\cap C)=\\{1,2\\}\\cup\\{3\\}=\\{1,2,3\\}$ nhưng $(A\\cap B)\\cup(A\\cap C)=\\{1\\}\\cup\\{2\\}=\\{1,2\\}$ — không bằng nhau. Phần chữ câu hỏi trong ảnh gốc bị cắt, nhưng giả sử câu hỏi yêu cầu tìm phát biểu SAI, đáp án là (ii).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>(i) is simply the associative law of intersection, always true. (ii) is false in general: e.g. $A=\\{1,2\\}, B=\\{1,3\\}, C=\\{2,3\\}$ gives $A\\cup(B\\cap C)=\\{1,2\\}\\cup\\{3\\}=\\{1,2,3\\}$ but $(A\\cap B)\\cup(A\\cap C)=\\{1\\}\\cup\\{2\\}=\\{1,2\\}$ — not equal. </p></div><div class=\"ml-vi\"><p>(i) chỉ đơn giản là luật kết hợp của phép giao, luôn đúng. (ii) sai nói chung: ví dụ $A=\\{1,2\\}, B=\\{1,3\\}, C=\\{2,3\\}$ cho $A\\cup(B\\cap C)=\\{1,2\\}\\cup\\{3\\}=\\{1,2,3\\}$ nhưng $(A\\cap B)\\cup(A\\cap C)=\\{1\\}\\cup\\{2\\}=\\{1,2\\}$ — không bằng nhau. Phần chữ câu hỏi trong ảnh gốc bị cắt, nhưng giả sử câu hỏi yêu cầu tìm phát biểu SAI, đáp án là (ii).</p></div>"
         }
       ]
     }

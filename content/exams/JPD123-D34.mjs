@@ -1101,7 +1101,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2128,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage and answer the questions below (continued from question 45 — same passage, same source image):<br/>先週の土曜日、ともだちの いえへ 行きました。ともだちの たんじょうび パーティーでした。とても にぎやかでした。パーティーで いろいろな 国の りょうりを たべました。料理は とても おいしかったです。日曜日、デパートへ かいものに 行きました。くつと Tシャツを かいました。とても やすかったです。</p><p>2) Choose the statement with the CORRECT content:</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và trả lời câu hỏi dưới đây (tiếp câu 45 — cùng đoạn văn, cùng ảnh nguồn):<br/>先週の土曜日、ともだちの いえへ 行きました。ともだちの たんじょうび パーティーでした。とても にぎやかでした。パーティーで いろいろな 国の りょうりを たべました。料理は とても おいしかったです。日曜日、デパートへ かいものに 行きました。くつと Tシャツを かいました。とても やすかったです。</p><p>2) Chọn câu có nội dung ĐÚNG:</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage and answer the questions below:<br/>先週の土曜日、ともだちの いえへ 行きました。ともだちの たんじょうび パーティーでした。とても にぎやかでした。パーティーで いろいろな 国の りょうりを たべました。料理は とても おいしかったです。日曜日、デパートへ かいものに 行きました。くつと Tシャツを かいました。とても やすかったです。</p><p>2) Choose the statement with the CORRECT content:</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và trả lời câu hỏi dưới đây:<br/>先週の土曜日、ともだちの いえへ 行きました。ともだちの たんじょうび パーティーでした。とても にぎやかでした。パーティーで いろいろな 国の りょうりを たべました。料理は とても おいしかったです。日曜日、デパートへ かいものに 行きました。くつと Tシャツを かいました。とても やすかったです。</p><p>2) Chọn câu có nội dung ĐÚNG:</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D34/q45.png",
           "options": [
             {
@@ -1125,7 +1125,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2128,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage and answer the questions below (continued from question 45 — same passage, same source image):<br/>先週の土曜日、ともだちの いえへ 行きました。ともだちの たんじょうび パーティーでした。とても にぎやかでした。パーティーで いろいろな 国の りょうりを たべました。料理は とても おいしかったです。日曜日、デパートへ ___②___に 行きました。くつと Tシャツを かいました。とても やすかったです。</p><p>3) Choose the correct word to fill in ___②___</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và trả lời câu hỏi dưới đây (tiếp câu 45 — cùng đoạn văn, cùng ảnh nguồn):<br/>先週の土曜日、ともだちの いえへ 行きました。ともだちの たんじょうび パーティーでした。とても にぎやかでした。パーティーで いろいろな 国の りょうりを たべました。料理は とても おいしかったです。日曜日、デパートへ ___②___に 行きました。くつと Tシャツを かいました。とても やすかったです。</p><p>3) Chọn từ thích hợp điền vào ___②___</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage and answer the questions below:<br/>先週の土曜日、ともだちの いえへ 行きました。ともだちの たんじょうび パーティーでした。とても にぎやかでした。パーティーで いろいろな 国の りょうりを たべました。料理は とても おいしかったです。日曜日、デパートへ ___②___に 行きました。くつと Tシャツを かいました。とても やすかったです。</p><p>3) Choose the correct word to fill in ___②___</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và trả lời câu hỏi dưới đây:<br/>先週の土曜日、ともだちの いえへ 行きました。ともだちの たんじょうび パーティーでした。とても にぎやかでした。パーティーで いろいろな 国の りょうりを たべました。料理は とても おいしかったです。日曜日、デパートへ ___②___に 行きました。くつと Tシャツを かいました。とても やすかったです。</p><p>3) Chọn từ thích hợp điền vào ___②___</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D34/q45.png",
           "options": [
             {

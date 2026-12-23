@@ -124,7 +124,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Pressable accepts anything that React can render - i.e. ReactNode: a string, a number, null/undefined (renders nothing), a React element, or an array of those. It also accepts a FUNCTION child ({ pressed }) =&gt; ... so you can restyle while the touch is held. So every listed value is acceptable, which is why the last option (&#39;All the answers above&#39;) is the answer. NOTE: in the original paper the fourth choice is rendered as two lines - &#39;A react element (the result of JSX)&#39; and &#39;All the answers above&#39; - inside one option, and the answer sheet offers only four boxes (A-D); the option text is reproduced here exactly as it appears.</p></div><div class=\"ml-vi\"><p>Pressable nhận mọi thứ mà React dựng được - tức ReactNode: chuỗi, số, null/undefined (không dựng gì), một react element, hoặc mảng các thứ đó. Nó còn nhận cả con là HÀM ({ pressed }) =&gt; ... để đổi style trong lúc đang giữ chạm. Vậy mọi giá trị được liệt kê đều hợp lệ, nên phương án cuối (&#39;Tất cả các đáp án trên&#39;) là đáp án. LƯU Ý: trong đề gốc, phương án thứ tư hiện thành hai dòng - &#39;A react element (the result of JSX)&#39; và &#39;All the answers above&#39; - nằm trong cùng một lựa chọn, và bảng trả lời chỉ có bốn ô (A-D); phần chữ ở đây giữ nguyên như đề.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Pressable accepts anything that React can render - i.e. ReactNode: a string, a number, null/undefined (renders nothing), a React element, or an array of those. It also accepts a FUNCTION child ({ pressed }) =&gt; ... so you can restyle while the touch is held. So every listed value is acceptable, which is why the last option (&#39;All the answers above&#39;) is the answer. NOTE: in the original paper the fourth choice is rendered as two lines - &#39;A react element (the result of JSX)&#39; and &#39;All the answers above&#39; - inside one option, and the answer sheet offers only four boxes (A-D); the option text is reproduced here exactly as it appears.</p></div><div class=\"ml-vi\"><p>Pressable nhận mọi thứ mà React dựng được - tức ReactNode: chuỗi, số, null/undefined (không dựng gì), một react element, hoặc mảng các thứ đó. Nó còn nhận cả con là HÀM ({ pressed }) =&gt; ... để đổi style trong lúc đang giữ chạm. Vậy mọi giá trị được liệt kê đều hợp lệ, nên phương án cuối (&#39;Tất cả các đáp án trên&#39;) là đáp án. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -532,7 +532,7 @@ export default {
               "text": "react-native-gesture-handler|||react-native-gesture-handler"
             },
             {
-              "text": "All the answers above|||All the answers above"
+              "text": "All the answers above|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -556,7 +556,7 @@ export default {
               "text": "null|||null"
             },
             {
-              "text": "All the answers above|||All the answers above"
+              "text": "All the answers above|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -580,7 +580,7 @@ export default {
               "text": "Bottom Tabs Navigator|||Bottom Tabs Navigator"
             },
             {
-              "text": "All the answers above|||All the answers above"
+              "text": "All the answers above|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -718,7 +718,7 @@ export default {
               "text": "png|||png"
             },
             {
-              "text": "All the answers above|||All the answers above"
+              "text": "All the answers above|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -903,7 +903,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Which of these code snippets represents the final code that configures the login Pressable component?</p><p>(Note: in the original screenshot the panel is scrolled, so option D is cut off after its first two lines - only &#39;const [loggedIn, onLogin] = useState(false);&#39; is visible. Options A, B and C are complete.)</p></div><div class=\"ml-vi\"><p>Đoạn mã nào biểu diễn đúng đoạn mã cuối cùng cấu hình component Pressable đăng nhập?</p><p>(Lưu ý: trong ảnh đề gốc khung bị cuộn nên phương án D bị cắt sau hai dòng đầu - chỉ thấy &#39;const [loggedIn, onLogin] = useState(false);&#39;. Các phương án A, B, C thì đầy đủ.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of these code snippets represents the final code that configures the login Pressable component?</p><p>(The original picture is cut off, so some options are incomplete.)</p></div><div class=\"ml-vi\"><p>Đoạn mã nào biểu diễn đúng đoạn mã cuối cùng cấu hình component Pressable đăng nhập?</p><p>(Ảnh đề gốc bị cắt nên thiếu một phần phương án.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE8/q40.png",
           "options": [
             {

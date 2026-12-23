@@ -133,7 +133,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The question paraphrases Ho Chi Minh&#39;s warning that merely declaring oneself a communist does not automatically earn the people&#39;s trust -- trust must be earned through action. The exact original quote could not be verified with certainty, hence low confidence.</p></div><div class=\"ml-vi\"><p>Câu hỏi trích dẫn ý cảnh báo của Hồ Chí Minh rằng chỉ tự nhận là cộng sản không đồng nghĩa với việc đương nhiên được dân tin tưởng, mà phải qua hành động thực tế. Không thể xác minh chắc chắn nguyên văn trích dẫn cụ thể, nên độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The question paraphrases Ho Chi Minh&#39;s warning that merely declaring oneself a communist does not automatically earn the people&#39;s trust -- trust must be earned through action. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Câu hỏi trích dẫn ý cảnh báo của Hồ Chí Minh rằng chỉ tự nhận là cộng sản không đồng nghĩa với việc đương nhiên được dân tin tưởng, mà phải qua hành động thực tế. Không thể xác minh chắc chắn nguyên văn trích dẫn cụ thể, nên độ tin cậy thấp.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

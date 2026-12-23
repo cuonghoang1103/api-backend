@@ -208,7 +208,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>やすい is an い-adjective, while the others are な-adjectives, so やすい is the odd one out. Note: the numbered list shows ① as しずか, but lettered option A shows たいへん instead — a wording mismatch between the two representations in the source image; both しずか and たいへん are な-adjectives, so it does not change which lettered option is correct (D).</p></div><div class=\"ml-vi\"><p>やすい là tính từ đuôi い, còn các từ khác là tính từ đuôi な, nên やすい là từ khác loại. Lưu ý: danh sách đánh số ① ghi しずか, nhưng đáp án chữ cái A lại ghi たいへん — có sự lệch giữa hai cách liệt kê trong ảnh nguồn; cả しずか lẫん たいへん đều là tính từ đuôi な nên không ảnh hưởng đến đáp án đúng là D.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>やすい is an い-adjective, while the others are な-adjectives, so やすい is the odd one out. </p></div><div class=\"ml-vi\"><p>やすい là tính từ đuôi い, còn các từ khác là tính từ đuôi な, nên やすい là từ khác loại. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1024,7 +1024,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Disliking meat logically leads to &quot;[so] I don&#39;t eat [it]&quot; — 食べません; the other options are unrelated to disliking meat. Note: this reuses the same option set as Q31, but with a different stem and a different correct answer (A here vs. B there) — both are transcribed as their own distinct question per the source.</p></div><div class=\"ml-vi\"><p>Ghét thịt dẫn tới kết quả hợp lý &quot;[nên] không ăn [thịt]&quot; — 食べません; các đáp án khác không liên quan đến việc ghét thịt. Lưu ý: câu này dùng lại đúng bộ đáp án của câu 31, nhưng với đề bài khác và đáp án đúng khác (A ở đây, B ở câu 31) — cả hai được ghi lại như hai câu hỏi riêng biệt theo đúng nguồn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Disliking meat logically leads to &quot;[so] I don&#39;t eat [it]&quot; — 食べません; the other options are unrelated to disliking meat. </p></div><div class=\"ml-vi\"><p>Ghét thịt dẫn tới kết quả hợp lý &quot;[nên] không ăn [thịt]&quot; — 食べません; các đáp án khác không liên quan đến việc ghét thịt. Lưu ý: câu này dùng lại đúng bộ đáp án của câu 31, nhưng với đề bài khác và đáp án đúng khác (A ở đây, B ở câu 31) — cả hai được ghi lại như hai câu hỏi riêng biệt theo đúng nguồn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1053,7 +1053,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2174,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage and answer the question below (reading-comprehension passage bundling 3 sub-questions; this is sub-question 1 of 3 — see Q45, Q46 for the other two, all keyed to the same source image):<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…text cropped off at the right edge of the source image…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…cropped…]。それから、おんせんに はいりました。おんせんは すこし あつかったで[…cropped, likely 「す。き」…]もちが よかったです。</p><p>Question 1: やまの けしきは どうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và trả lời câu hỏi dưới đây (đoạn đọc hiểu gộp 3 câu hỏi nhỏ; đây là câu 1/3 — xem thêm câu 45, 46 dùng chung ảnh nguồn):<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…chữ bị cắt ở mép phải ảnh nguồn…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…bị cắt…]。それから、おんせんに はいりました。おんせんは すこし あつかったで[…bị cắt, có thể là 「す。き」…]もちが よかったです。</p><p>Câu hỏi 1: やまの けしきは どうでしたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage and answer the question below:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…]。それから、おんせんに はいりました。おんせんは すこし あつかったです。きもちが よかったです。</p><p>Question 1: やまの けしきは どうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và trả lời câu hỏi dưới đây:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…]。それから、おんせんに はいりました。おんせんは すこし あつかったです。きもちが よかったです。</p><p>Câu hỏi 1: やまの けしきは どうでしたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D44/q44.png",
           "options": [
             {
@@ -1077,7 +1077,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2174,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage and answer the question below (reading-comprehension passage bundling 3 sub-questions; this is sub-question 2 of 3 — see Q44 for the full passage text and Q46 for the third sub-question, all keyed to the same source image):<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…text cropped off at the right edge of the source image…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…cropped…]。それから、おんせんに はいりました。おんせんは すこし あつかったで[…cropped, likely 「す。き」…]もちが よかったです。</p><p>Question 2: Choose the appropriate word for blank ②.</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và trả lời câu hỏi dưới đây (đoạn đọc hiểu gộp 3 câu hỏi nhỏ; đây là câu 2/3 — xem câu 44 để có toàn văn đoạn đọc, và câu 46 cho câu hỏi nhỏ còn lại, cùng dùng chung ảnh nguồn):<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…chữ bị cắt ở mép phải ảnh nguồn…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…bị cắt…]。それから、おんせんに はいりました。おんせんは すこし あつかったで[…bị cắt, có thể là 「す。き」…]もちが よかったです。</p><p>Câu hỏi 2: Chọn từ thích hợp điền vào chỗ trống ②.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage and answer the question below:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…]。それから、おんせんに はいりました。おんせんは すこし あつかったです。きもちが よかったです。</p><p>Question 2: Choose the appropriate word for blank ②.</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và trả lời câu hỏi dưới đây:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…]。それから、おんせんに はいりました。おんせんは すこし あつかったです。きもちが よかったです。</p><p>Câu hỏi 2: Chọn từ thích hợp điền vào chỗ trống ②.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D44/q44.png",
           "options": [
             {
@@ -1101,7 +1101,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2174,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage and answer the question below (reading-comprehension passage bundling 3 sub-questions; this is sub-question 3 of 3 — see Q44 for the full passage text and Q45 for the other sub-question, all keyed to the same source image):<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…text cropped off at the right edge of the source image…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…cropped…]。それから、おんせんに はいりました。おんせんは すこし あつかったで[…cropped, likely 「す。き」…]もちが よかったです。</p><p>Question 3: Choose the appropriate word for blank ①.</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và trả lời câu hỏi dưới đây (đoạn đọc hiểu gộp 3 câu hỏi nhỏ; đây là câu 3/3 — xem câu 44 để có toàn văn đoạn đọc, và câu 45 cho câu hỏi nhỏ còn lại, cùng dùng chung ảnh nguồn):<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…chữ bị cắt ở mép phải ảnh nguồn…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…bị cắt…]。それから、おんせんに はいりました。おんせんは すこし あつかったで[…bị cắt, có thể là 「す。き」…]もちが よかったです。</p><p>Câu hỏi 3: Chọn từ thích hợp điền vào chỗ trống ①.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage and answer the question below:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…]。それから、おんせんに はいりました。おんせんは すこし あつかったです。きもちが よかったです。</p><p>Question 3: Choose the appropriate word for blank ①.</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và trả lời câu hỏi dưới đây:<br/>先週、ともだちと ながのへ 行きました。ながのに きれいな やまが[…]から、やまに ___①___。やまの しゃしんも ___②___。やまの けしきは とても きれいでした。ひる、ともだちと おべんとうを 食べ[…]。それから、おんせんに はいりました。おんせんは すこし あつかったです。きもちが よかったです。</p><p>Câu hỏi 3: Chọn từ thích hợp điền vào chỗ trống ①.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D44/q44.png",
           "options": [
             {

@@ -286,7 +286,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Managing stakeholder expectations is one of the project manager&#39;s core responsibilities (part of Manage Stakeholder Engagement). Confirmed against FE2, FE3, FE11, FE12, FE13 (identical question, identical answer). Note: a similar-looking statement attributing this responsibility to the &#39;Project Sponsor&#39; instead is correctly marked False elsewhere in the bank — don&#39;t confuse the two.</p></div><div class=\"ml-vi\"><p>Quản lý kỳ vọng của các bên liên quan là một trong những trách nhiệm cốt lõi của trưởng dự án (thuộc quy trình Quản lý sự tham gia của các bên liên quan). Đã đối chiếu với FE2, FE3, FE11, FE12, FE13 (câu hỏi giống hệt, đáp án giống hệt). Lưu ý: một câu tương tự nhưng gán trách nhiệm này cho &#39;Nhà tài trợ dự án&#39; thì được đánh dấu Sai ở nơi khác trong ngân hàng đề — đừng nhầm lẫn hai câu này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Managing stakeholder expectations is one of the project manager&#39;s core responsibilities (part of Manage Stakeholder Engagement). Confirmed against FE2, FE3, FE11, FE12, FE13 (identical question, identical answer). Note: a similar-looking statement attributing this responsibility to the &#39;Project Sponsor&#39; instead is correctly marked False elsewhere in the bank — don&#39;t confuse the two.</p></div><div class=\"ml-vi\"><p>Quản lý kỳ vọng của các bên liên quan là một trong những trách nhiệm cốt lõi của trưởng dự án (thuộc quy trình Quản lý sự tham gia của các bên liên quan). Đã đối chiếu với FE2, FE3, FE11, FE12, FE13 (câu hỏi giống hệt, đáp án giống hệt). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -628,7 +628,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The verbatim PMBOK definition is narrower: &#39;Project Human Resource Management includes the processes that organize, manage, and lead the project team.&#39; Defining tasks belongs to Schedule Management (Define Activities), not HR Management, so this broader/blended statement is technically inaccurate. This exact question appears in the existing bank with a genuine split: FE10 and FE13 mark it True, while FE2 and FE9 mark it False (2-2 split) — flagging as medium confidence due to this known inconsistency, siding with the stricter reading (False).</p></div><div class=\"ml-vi\"><p>Định nghĩa nguyên văn của PMBOK hẹp hơn: &#39;Quản lý nhân sự dự án bao gồm các quy trình tổ chức, quản lý và dẫn dắt nhóm dự án.&#39; Việc định nghĩa nhiệm vụ thuộc về Quản lý lịch trình (Định nghĩa hoạt động), không phải Quản lý nhân sự, nên câu phát biểu rộng hơn/pha trộn này về mặt kỹ thuật là không chính xác. Câu hỏi này xuất hiện y hệt trong ngân hàng đề đã có nhưng có sự chia rẽ thật sự: FE10 và FE13 đánh dấu Đúng, còn FE2 và FE9 đánh dấu Sai (chia đều 2-2) — gắn cờ độ tin cậy trung bình do mâu thuẫn đã biết này, nghiêng về cách đọc chặt chẽ hơn (Sai).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The verbatim PMBOK definition is narrower: &#39;Project Human Resource Management includes the processes that organize, manage, and lead the project team.&#39; Defining tasks belongs to Schedule Management (Define Activities), not HR Management, so this broader/blended statement is technically inaccurate. </p></div><div class=\"ml-vi\"><p>Định nghĩa nguyên văn của PMBOK hẹp hơn: &#39;Quản lý nhân sự dự án bao gồm các quy trình tổ chức, quản lý và dẫn dắt nhóm dự án.&#39; Việc định nghĩa nhiệm vụ thuộc về Quản lý lịch trình (Định nghĩa hoạt động), không phải Quản lý nhân sự, nên câu phát biểu rộng hơn/pha trộn này về mặt kỹ thuật là không chính xác. Câu hỏi này xuất hiện y hệt trong ngân hàng đề đã có nhưng có sự chia rẽ thật sự: FE10 và FE13 đánh dấu Đúng, còn FE2 và FE9 đánh dấu Sai (chia đều 2-2) — gắn cờ độ tin cậy trung bình do mâu thuẫn đã biết này, nghiêng về cách đọc chặt chẽ hơn (Sai).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -754,7 +754,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>SPI = EV/PV. An SPI less than 1 means less work has been earned than planned, i.e., the project is behind schedule. (The bank&#39;s SPI-greater-than-1 variant, confirmed in FE1/FE9, correctly answers &#39;ahead of schedule&#39;, consistent with this reasoning.)</p></div><div class=\"ml-vi\"><p>SPI = EV/PV. SPI nhỏ hơn 1 nghĩa là giá trị công việc đã hoàn thành ít hơn kế hoạch, tức dự án đang chậm tiến độ. (Biến thể SPI lớn hơn 1 trong ngân hàng đề, đã xác nhận ở FE1/FE9, trả lời đúng là &#39;vượt tiến độ&#39;, phù hợp với lập luận này.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>SPI = EV/PV. An SPI less than 1 means less work has been earned than planned, i.e., the project is behind schedule. (The bank&#39;s SPI-greater-than-1 variant, confirmed in FE1/FE9, correctly answers &#39;ahead of schedule&#39;, consistent with this reasoning.)</p></div><div class=\"ml-vi\"><p>SPI = EV/PV. SPI nhỏ hơn 1 nghĩa là giá trị công việc đã hoàn thành ít hơn kế hoạch, tức dự án đang chậm tiến độ. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -892,7 +892,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>SWOT stands for Strengths, Weaknesses, Opportunities, and Threats. Confirmed against FE1/FE4 (same four option texts, correct content &#39;Strengths, opportunities, weaknesses, and threats&#39; matches the answer there, just presented in a different order in this deck).</p></div><div class=\"ml-vi\"><p>SWOT là viết tắt của Điểm mạnh (Strengths), Điểm yếu (Weaknesses), Cơ hội (Opportunities) và Thách thức (Threats). Đã đối chiếu với FE1/FE4 (bốn nội dung đáp án giống nhau, nội dung đúng &#39;Strengths, opportunities, weaknesses, and threats&#39; khớp với đáp án ở đó, chỉ được sắp xếp theo thứ tự khác trong đề này).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>SWOT stands for Strengths, Weaknesses, Opportunities, and Threats. Confirmed against FE1/FE4.</p></div><div class=\"ml-vi\"><p>SWOT là viết tắt của Điểm mạnh (Strengths), Điểm yếu (Weaknesses), Cơ hội (Opportunities) và Thách thức (Threats). Đã đối chiếu với FE1/FE4 (bốn nội dung đáp án giống nhau, nội dung đúng &#39;Strengths, opportunities, weaknesses, and threats&#39; khớp với đáp án ở đó, chỉ được sắp xếp theo thứ tự khác trong đề này).</p></div>"
         },
         {
           "kind": "MCQ",

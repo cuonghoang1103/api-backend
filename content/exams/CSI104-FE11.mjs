@@ -329,9 +329,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>In monoprogramming (whole program must fit in memory, no virtual memory), a program larger than memory causes an overflow.</p></div><div class=\"ml-vi\"><p>Trong đơn chương trình (cả chương trình phải nằm trong bộ nhớ, không có bộ nhớ ảo), chương trình lớn hơn bộ nhớ gây tràn (overflow).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In monoprogramming the whole program must be in memory to run. If it does not fit, it cannot be run. Virtual memory belongs to multiprogramming systems. (Course slides.)</p></div><div class=\"ml-vi\"><p>Đơn chương trình thì cả chương trình phải nằm trong bộ nhớ mới chạy được. Không vừa thì không chạy. Bộ nhớ ảo thuộc về hệ đa chương trình. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

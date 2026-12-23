@@ -125,16 +125,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE1/q5.png",
           "options": [
             {
-              "text": "Open, Assigned, Fixed, Closed|||Open, Assigned, Fixed, Closed"
+              "text": "Open, Assigned, Fixed, Closed|||Mở (Open), Đã giao (Assigned), Đã sửa (Fixed), Đóng (Closed)"
             },
             {
-              "text": "Open, Fixed, Assigned, Closed|||Open, Fixed, Assigned, Closed"
+              "text": "Open, Fixed, Assigned, Closed|||Mở (Open), Đã sửa (Fixed), Đã giao (Assigned), Đóng (Closed)"
             },
             {
-              "text": "Assigned, Open, Closed, Fixed|||Assigned, Open, Closed, Fixed"
+              "text": "Assigned, Open, Closed, Fixed|||Đã giao (Assigned), Mở (Open), Đóng (Closed), Đã sửa (Fixed)"
             },
             {
-              "text": "Assigned, Open, Fixed, Closed|||Assigned, Open, Fixed, Closed"
+              "text": "Assigned, Open, Fixed, Closed|||Đã giao (Assigned), Mở (Open), Đã sửa (Fixed), Đóng (Closed)"
             }
           ],
           "correctIndexes": [
@@ -509,16 +509,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE1/q21.png",
           "options": [
             {
-              "text": "Planning, Review meeting, Rework, Kick off|||Planning, Review meeting, Rework, Kick off"
+              "text": "Planning, Review meeting, Rework, Kick off|||Lập kế hoạch, Họp rà soát, Chỉnh sửa, Khởi động"
             },
             {
-              "text": "Planning, Individual preparation, Kick off, Rework|||Planning, Individual preparation, Kick off, Rework"
+              "text": "Planning, Individual preparation, Kick off, Rework|||Lập kế hoạch, Chuẩn bị cá nhân, Khởi động, Chỉnh sửa"
             },
             {
-              "text": "Planning, Review meeting, Rework, Follow up|||Planning, Review meeting, Rework, Follow up"
+              "text": "Planning, Review meeting, Rework, Follow up|||Lập kế hoạch, Họp rà soát, Chỉnh sửa, Theo dõi"
             },
             {
-              "text": "Planning, Individual preparation, Follow up, Kick off|||Planning, Individual preparation, Follow up, Kick off"
+              "text": "Planning, Individual preparation, Follow up, Kick off|||Lập kế hoạch, Chuẩn bị cá nhân, Theo dõi, Khởi động"
             }
           ],
           "correctIndexes": [
@@ -1292,7 +1292,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Note: the source paper's question text does not match its options — these five options belong to the ISTQB item 'performance testing tools are used for all of the following EXCEPT'. Measuring response time, transaction rates, simulating many users and generating many transactions are all performance-tool uses; Recovery testing is not. Answer C (8 other SWT301 papers key C).</p></div><div class=\"ml-vi\"><p>Lưu ý: lời câu hỏi trong đề gốc bị chép lệch với các phương án — 5 phương án này thuộc câu ISTQB 'công cụ kiểm thử hiệu năng dùng cho mọi việc sau TRỪ'. Đo thời gian phản hồi, tốc độ giao dịch, mô phỏng nhiều người dùng, sinh nhiều giao dịch đều là việc của công cụ hiệu năng; Recovery testing thì không. Đáp án C (8 đề SWT301 khác chấm C).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Note: the source paper's question text does not match its options — these five options belong to the ISTQB item 'performance testing tools are used for all of the following EXCEPT'. Measuring response time, transaction rates, simulating many users and generating many transactions are all performance-tool uses; Recovery testing is not. Answer C (8 other SWT301 papers key C).</p></div><div class=\"ml-vi\"><p>Đo thời gian phản hồi, tốc độ giao dịch, mô phỏng nhiều người dùng, sinh nhiều giao dịch đều là việc của công cụ hiệu năng; Recovery testing thì không. Đáp án C (8 đề SWT301 khác chấm C).</p></div>"
         },
         {
           "kind": "MCQ",

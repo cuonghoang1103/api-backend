@@ -69,20 +69,20 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.5556,
-          "prompt": "<div class=\"ml-en\"><p>When sending attachments with an email, you should<br/>A. not include an enclosure note because the attachments appear inline in the email body text... (cut off)<br/>B. not include an enclosure note as the recipient can see that there are attachments in the email... (cut off)<br/>C. include the enclosure note because attachments are not always obvious when reading emails on some kind of devices.<br/>D. include a statement that the attachments are in a separate email and send attachments and the... email. (cut off)</p></div><div class=\"ml-vi\"><p>Khi gửi tệp đính kèm trong email, bạn nên<br/>A. không cần ghi chú về tệp đính kèm vì tệp đính kèm hiển thị ngay trong nội dung email... (bị cắt)<br/>B. không cần ghi chú về tệp đính kèm vì người nhận có thể tự thấy tệp đính kèm trong email... (bị cắt)<br/>C. nên ghi chú về tệp đính kèm vì tệp đính kèm không phải lúc nào cũng dễ thấy khi đọc email trên một số loại thiết bị.<br/>D. nên ghi rõ rằng tệp đính kèm nằm trong một email riêng và gửi tệp đính kèm cùng... email. (bị cắt)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>When sending attachments with an email, you should<br/>A. not include an enclosure note because the attachments appear inline in the email body text...<br/>B. not include an enclosure note as the recipient can see that there are attachments in the email...<br/>C. include the enclosure note because attachments are not always obvious when reading emails on some kind of devices.<br/>D. include a statement that the attachments are in a separate email and send attachments and the... email.</p></div><div class=\"ml-vi\"><p>Khi gửi tệp đính kèm trong email, bạn nên<br/>A. không cần ghi chú về tệp đính kèm vì tệp đính kèm hiển thị ngay trong nội dung email...<br/>B. không cần ghi chú về tệp đính kèm vì người nhận có thể tự thấy tệp đính kèm trong email...<br/>C. nên ghi chú về tệp đính kèm vì tệp đính kèm không phải lúc nào cũng dễ thấy khi đọc email trên một số loại thiết bị.<br/>D. nên ghi rõ rằng tệp đính kèm nằm trong một email riêng và gửi tệp đính kèm cùng... email.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SSG104/FE24/q4.png",
           "options": [
             {
-              "text": "not include an enclosure note because the attachments appear inline in the email body text... (cut off)|||không cần ghi chú về tệp đính kèm vì tệp đính kèm hiển thị ngay trong nội dung email... (bị cắt)"
+              "text": "not include an enclosure note because the attachments appear inline in the email body text…|||không cần ghi chú về tệp đính kèm vì tệp đính kèm hiển thị ngay trong nội dung email…"
             },
             {
-              "text": "not include an enclosure note as the recipient can see that there are attachments in the email... (cut off)|||không cần ghi chú về tệp đính kèm vì người nhận có thể tự thấy tệp đính kèm trong email... (bị cắt)"
+              "text": "not include an enclosure note as the recipient can see that there are attachments in the email…|||không cần ghi chú về tệp đính kèm vì người nhận có thể tự thấy tệp đính kèm trong email…"
             },
             {
               "text": "include the enclosure note because attachments are not always obvious when reading emails on some kind of devices.|||nên ghi chú về tệp đính kèm vì tệp đính kèm không phải lúc nào cũng dễ thấy khi đọc email trên một số loại thiết bị."
             },
             {
-              "text": "include a statement that the attachments are in a separate email and send attachments and the... email. (cut off)|||nên ghi rõ rằng tệp đính kèm nằm trong một email riêng và gửi tệp đính kèm cùng... email. (bị cắt)"
+              "text": "include a statement that the attachments are in a separate email and send attachments and the... email.|||nên ghi rõ rằng tệp đính kèm nằm trong một email riêng và gửi tệp đính kèm cùng... email."
             }
           ],
           "correctIndexes": [
@@ -357,7 +357,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.5556,
-          "prompt": "<div class=\"ml-en\"><p>What is thought?<br/>A. Is the mental process you use to form associations and models of the world.<br/>B. Is the mark of an educated mind to be able to entertain a thought without accepting it.<br/>C. Is the act of thinking that produces thoughts, which arise as ideas, images, sounds, or even... (cut off)<br/>D. Is the manipulation of information to form concepts, to engage in problem-solving, to reason and make decisions. (partly cut off)</p></div><div class=\"ml-vi\"><p>Tư duy (thought) là gì?<br/>A. Là quá trình tinh thần bạn dùng để hình thành các liên tưởng và mô hình về thế giới.<br/>B. Là dấu hiệu của một trí óc có học thức, có thể cân nhắc một ý nghĩ mà không cần chấp nhận nó.<br/>C. Là hành động suy nghĩ tạo ra các ý nghĩ, xuất hiện dưới dạng ý tưởng, hình ảnh, âm thanh, hoặc... (bị cắt)<br/>D. Là sự xử lý thông tin để hình thành khái niệm, tham gia giải quyết vấn đề, lý luận và ra quyết định. (bị cắt một phần)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>What is thought?<br/>A. Is the mental process you use to form associations and models of the world.<br/>B. Is the mark of an educated mind to be able to entertain a thought without accepting it.<br/>C. Is the act of thinking that produces thoughts, which arise as ideas, images, sounds, or even...<br/>D. Is the manipulation of information to form concepts, to engage in problem-solving, to reason and make decisions.</p></div><div class=\"ml-vi\"><p>Tư duy (thought) là gì?<br/>A. Là quá trình tinh thần bạn dùng để hình thành các liên tưởng và mô hình về thế giới.<br/>B. Là dấu hiệu của một trí óc có học thức, có thể cân nhắc một ý nghĩ mà không cần chấp nhận nó.<br/>C. Là hành động suy nghĩ tạo ra các ý nghĩ, xuất hiện dưới dạng ý tưởng, hình ảnh, âm thanh, hoặc...<br/>D. Là sự xử lý thông tin để hình thành khái niệm, tham gia giải quyết vấn đề, lý luận và ra quyết định.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SSG104/FE24/q22.png",
           "options": [
             {
@@ -367,10 +367,10 @@ export default {
               "text": "Is the mark of an educated mind to be able to entertain a thought without accepting it.|||Là dấu hiệu của một trí óc có học thức, có thể cân nhắc một ý nghĩ mà không cần chấp nhận nó."
             },
             {
-              "text": "Is the act of thinking that produces thoughts, which arise as ideas, images, sounds, or even... (cut off)|||Là hành động suy nghĩ tạo ra các ý nghĩ, xuất hiện dưới dạng ý tưởng, hình ảnh, âm thanh, hoặc... (bị cắt)"
+              "text": "Is the act of thinking that produces thoughts, which arise as ideas, images, sounds, or even…|||Là hành động suy nghĩ tạo ra các ý nghĩ, xuất hiện dưới dạng ý tưởng, hình ảnh, âm thanh, hoặc…"
             },
             {
-              "text": "Is the manipulation of information to form concepts, to engage in problem-solving, to reason and make decisions. (partly cut off)|||Là sự xử lý thông tin để hình thành khái niệm, tham gia giải quyết vấn đề, lý luận và ra quyết định. (bị cắt một phần)"
+              "text": "Is the manipulation of information to form concepts, to engage in problem-solving, to reason and make decisions.|||Là sự xử lý thông tin để hình thành khái niệm, tham gia giải quyết vấn đề, lý luận và ra quyết định."
             }
           ],
           "correctIndexes": [

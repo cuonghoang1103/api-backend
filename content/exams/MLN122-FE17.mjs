@@ -49,7 +49,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The curriculum generally dates the Third Industrial Revolution (computers, automation) from around the early 1960s to the end of the 20th century. Cross-checking sibling exam banks shows genuine disagreement in the source material itself (some pick the 1950s, some the 1960s), so confidence is marked low.</p></div><div class=\"ml-vi\"><p>Giáo trình thường xác định cách mạng công nghiệp lần thứ ba (máy tính, tự động hoá) diễn ra từ khoảng đầu thập niên 60 đến cuối thế kỷ XX. Đối chiếu với các ngân hàng đề chị em cho thấy có sự thiếu thống nhất thật sự trong nguồn tài liệu (một số đề chọn thập niên 50, một số chọn thập niên 60), nên đánh dấu tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The curriculum generally dates the Third Industrial Revolution (computers, automation) from around the early 1960s to the end of the 20th century. </p></div><div class=\"ml-vi\"><p>Giáo trình thường xác định cách mạng công nghiệp lần thứ ba (máy tính, tự động hoá) diễn ra từ khoảng đầu thập niên 60 đến cuối thế kỷ XX. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -307,7 +307,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The term implies a fundamental, comprehensive change in the life and production of the world economy — not merely a change confined to the productive forces or relations of production alone. Confirmed against three sibling exam banks agreeing on this option.</p></div><div class=\"ml-vi\"><p>Thuật ngữ hàm ý sự thay đổi căn bản, toàn diện trong đời sống và sản xuất của nền kinh tế thế giới, chứ không chỉ giới hạn ở lực lượng sản xuất hay quan hệ sản xuất riêng lẻ. Đã đối chiếu khớp với ba ngân hàng đề chị em cùng chọn đáp án này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The term implies a fundamental, comprehensive change in the life and production of the world economy — not merely a change confined to the productive forces or relations of production alone. Confirmed against three sibling exam banks agreeing on this option.</p></div><div class=\"ml-vi\"><p>Thuật ngữ hàm ý sự thay đổi căn bản, toàn diện trong đời sống và sản xuất của nền kinh tế thế giới, chứ không chỉ giới hạn ở lực lượng sản xuất hay quan hệ sản xuất riêng lẻ. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -451,7 +451,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The most notable, widely-cited contribution of English classical political economy (A. Smith, D. Ricardo) is laying the foundation of the labor theory of value — concluding that a commodity&#39;s value is created by expended labor — a foundation later inherited and developed by Marx. &#39;Uncovering the exploitative nature of capitalism&#39; (B) was Marx&#39;s own contribution in critiquing and going beyond the classical school. Confirmed against three sibling exam banks.</p></div><div class=\"ml-vi\"><p>Đóng góp lớn nhất, nổi bật nhất được ghi nhận của kinh tế chính trị cổ điển Anh (A.Smith, D.Ricardo) là đặt nền móng cho lý luận giá trị - lao động, rút ra kết luận rằng giá trị hàng hoá là do lao động hao phí tạo ra — nền tảng mà sau này C.Mác kế thừa và phát triển. Việc &quot;rút ra bản chất bóc lột của CNTB&quot; (B) là đóng góp của chính Mác khi phê phán/vượt qua trường phái cổ điển. Đã đối chiếu khớp với ba ngân hàng đề chị em.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The most notable, widely-cited contribution of English classical political economy (A. Smith, D. Ricardo) is laying the foundation of the labor theory of value — concluding that a commodity&#39;s value is created by expended labor — a foundation later inherited and developed by Marx. &#39;Uncovering the exploitative nature of capitalism&#39; (B) was Marx&#39;s own contribution in critiquing and going beyond the classical school. Confirmed against three sibling exam banks.</p></div><div class=\"ml-vi\"><p>Đóng góp lớn nhất, nổi bật nhất được ghi nhận của kinh tế chính trị cổ điển Anh (A.Smith, D.Ricardo) là đặt nền móng cho lý luận giá trị - lao động, rút ra kết luận rằng giá trị hàng hoá là do lao động hao phí tạo ra — nền tảng mà sau này C.Mác kế thừa và phát triển. Việc &quot;rút ra bản chất bóc lột của CNTB&quot; (B) là đóng góp của chính Mác khi phê phán/vượt qua trường phái cổ điển. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -473,9 +473,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>English classical political economy (W. Petty, A. Smith, D. Ricardo) was the first system to systematically study capitalist production itself (as opposed to mercantilism, which studied circulation/trade, or physiocracy, which focused only on agricultural production), thematically consistent with question 18 in this same deck on its contributions. Note: sibling exam banks disagree on this question (some picking mercantilism or physiocracy), reflecting genuine ambiguity in how different sources phrase this historical claim, so confidence is kept at medium.</p></div><div class=\"ml-vi\"><p>Kinh tế chính trị cổ điển Anh (W.Petty, A.Smith, D.Ricardo) là hệ thống lý luận đầu tiên nghiên cứu một cách hệ thống về bản thân nền sản xuất tư bản chủ nghĩa (khác với trọng thương chỉ nghiên cứu lưu thông/ngoại thương, hay trọng nông chỉ tập trung vào sản xuất nông nghiệp), nhất quán về chủ đề với câu 18 trong cùng đề (về đóng góp của trường phái này). Lưu ý: các ngân hàng đề chị em không thống nhất ở câu này (có đề chọn trọng thương hoặc trọng nông), phản ánh sự mơ hồ thật sự giữa các nguồn, nên giữ mức tin cậy trung bình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The textbook names mercantilism (chủ nghĩa trọng thương) as the first system of theory in political economy to study capitalist production. Physiocracy and English classical political economy came later. Mercantilism still looked mainly at trade, so remember this as the wording of the textbook.</p></div><div class=\"ml-vi\"><p>Giáo trình gọi chủ nghĩa trọng thương là hệ thống lý luận kinh tế chính trị đầu tiên nghiên cứu về nền sản xuất tư bản chủ nghĩa. Trọng nông và kinh tế chính trị cổ điển Anh ra đời sau. Trọng thương vẫn chủ yếu bàn về lưu thông, nên hãy nhớ đây là cách nói của giáo trình.</p></div>"
         },
         {
           "kind": "MCQ",

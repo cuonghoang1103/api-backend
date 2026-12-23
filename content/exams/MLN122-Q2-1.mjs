@@ -221,9 +221,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Monopoly capitalism is not a new mode of production or socio-economic formation, but a higher stage of development within the capitalist mode of production.</p></div><div class=\"ml-vi\"><p>CNTB độc quyền không phải là một phương thức sản xuất mới hay hình thái kinh tế xã hội mới, mà là một giai đoạn phát triển cao hơn của phương thức sản xuất tư bản chủ nghĩa.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Free competition and monopoly are two stages of the same capitalist mode of production. Monopoly changes the form of competition, but private ownership and wage labor stay the same. (Course slides.)</p></div><div class=\"ml-vi\"><p>Tự do cạnh tranh và độc quyền là hai giai đoạn của cùng một phương thức sản xuất tư bản chủ nghĩa. Độc quyền đổi hình thức cạnh tranh, còn sở hữu tư nhân và lao động làm thuê thì giữ nguyên. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

@@ -407,9 +407,10 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            0,
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>A single parity bit detects every error pattern with an ODD number of flipped bits, hence all 1-bit errors (and all 3-bit errors are also odd — but the standard textbook claim is single-bit detection). It cannot detect any even-numbered error such as 2 flipped bits.</p></div><div class=\"ml-vi\"><p>Một bit chẵn lẻ phát hiện được mọi mẫu lỗi có số bit sai LẺ, do đó phát hiện được mọi lỗi 1 bit. Nó không phát hiện được lỗi có số bit sai chẵn, chẳng hạn lỗi 2 bit.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>One parity bit detects every error with an odd number of flipped bits: 1, 3, 5, …. Two flipped bits cancel each other and go unnoticed. Another paper with this question says &quot;Choose 2 answers&quot;.</p></div><div class=\"ml-vi\"><p>Một bit chẵn lẻ phát hiện mọi lỗi có số bit lật là số lẻ: 1, 3, 5, …. Hai bit cùng lật thì bù cho nhau nên không phát hiện được. Đề khác có câu này ghi &quot;Choose 2 answers&quot;.</p></div>"
         },
         {
           "kind": "MCQ",

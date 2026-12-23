@@ -880,7 +880,7 @@ export default {
             3,
             4
           ],
-          "explanation": "<div class=\"ml-en\"><p>An extensive/lengthy report is the traditional, less engaging approach; the alternatives that better engage stakeholders are direct participation, video highlights, concise emails, and executive summaries.</p></div><div class=\"ml-vi\"><p>Báo cáo dài, chi tiết là cách truyền thống, ít thu hút; các cách thay thế giúp thu hút bên liên quan tốt hơn là cho họ tham gia trực tiếp, video các khoảnh khắc nổi bật, email ngắn gọn và bản tóm tắt điều hành.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An extensive/lengthy report is the traditional, less engaging approach; the alternatives that better engage stakeholders are direct participation, video highlights, concise emails, and executive summaries.</p><p><strong>Note:</strong> Papers mark this question differently. Two papers say &quot;Choose 2 answers&quot; and mark the videos and the stakeholders who join the sessions. The other two papers also count short emails and a brief summary.</p></div><div class=\"ml-vi\"><p>Báo cáo dài, chi tiết là cách truyền thống, ít thu hút; các cách thay thế giúp thu hút bên liên quan tốt hơn là cho họ tham gia trực tiếp, video các khoảnh khắc nổi bật, email ngắn gọn và bản tóm tắt điều hành.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Hai đề ghi &quot;Choose 2 answers&quot; và chấm video với việc mời bên liên quan cùng tham gia. Hai đề kia tính cả email ngắn và bản tóm tắt.</p></div>"
         },
         {
           "kind": "MCQ",

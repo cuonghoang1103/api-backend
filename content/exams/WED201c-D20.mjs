@@ -709,7 +709,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>HTML uses &quot;tags&quot; to mark up/annotate content and identify HTML elements. NOTE: the source screenshot is truncated mid-sentence — visible text reads &quot;...content to id&quot; then jumps to &quot;HTML elements.&quot; on the next line, so the exact wording between &quot;id&quot; and &quot;HTML elements&quot; (likely &quot;...identify different parts of the...&quot;) could not be recovered; the answer itself (&quot;Tags&quot;) is unambiguous regardless.</p></div><div class=\"ml-vi\"><p>HTML dùng &quot;tags&quot; (thẻ) để đánh dấu/chú thích nội dung và nhận diện các phần tử HTML. LƯU Ý: ảnh nguồn bị cắt giữa câu — phần thấy được là &quot;...content to id&quot; rồi nhảy sang &quot;HTML elements.&quot; ở dòng sau, nên không thể khôi phục chính xác đoạn chữ còn thiếu giữa &quot;id&quot; và &quot;HTML elements&quot; (có thể là &quot;...identify different parts of the...&quot;); tuy vậy đáp án (&quot;Tags&quot;) vẫn chắc chắn không đổi.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>HTML uses &quot;tags&quot; to mark up/annotate content and identify HTML elements. on the next line, so the exact wording between &quot;id&quot; and &quot;HTML elements&quot; (likely &quot;...identify different parts of the...&quot;) could not be recovered; the answer itself (&quot;Tags&quot;) is unambiguous regardless.</p></div><div class=\"ml-vi\"><p>HTML dùng &quot;tags&quot; (thẻ) để đánh dấu/chú thích nội dung và nhận diện các phần tử HTML. ở dòng sau, nên không thể khôi phục chính xác đoạn chữ còn thiếu giữa &quot;id&quot; và &quot;HTML elements&quot; (có thể là &quot;...identify different parts of the...&quot;); tuy vậy đáp án (&quot;Tags&quot;) vẫn chắc chắn không đổi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -829,7 +829,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>SOURCE IMAGE TRUNCATED: the crop ends right after option C&#39;s last &lt;li&gt;, so option D&#39;s actual text was never captured and cannot be verified. Reasoning: Bootstrap 3 requires a breakpoint infix (xs/sm/md/lg) in column classes. &quot;greater than 768px&quot; corresponds to the sm breakpoint and up; three equal columns need 12/3=4 grid units each, i.e. class=&quot;col-sm-4&quot;. None of A (&quot;col-3&quot;, no breakpoint), B (not a real class name), or C (&quot;col-xx-3&quot;, &quot;xx&quot; is not a valid breakpoint) match this, so option D is inferred to be the intended correct answer by elimination — but this is a low-confidence guess, not a verified reading.</p></div><div class=\"ml-vi\"><p>ẢNH NGUỒN BỊ CẮT: ảnh kết thúc ngay sau dòng &lt;li&gt; cuối của phương án C, nên nội dung thật của phương án D chưa từng được ghi lại và không thể xác minh. Lập luận: Bootstrap 3 yêu cầu hậu tố breakpoint (xs/sm/md/lg) trong lớp cột. &quot;Lớn hơn 768px&quot; tương ứng breakpoint sm trở lên; ba cột bằng nhau cần 12/3=4 đơn vị lưới mỗi cột, tức class=&quot;col-sm-4&quot;. Không phương án A (&quot;col-3&quot;, thiếu breakpoint), B (không phải tên lớp thật), hay C (&quot;col-xx-3&quot;, &quot;xx&quot; không phải breakpoint hợp lệ) nào khớp, nên phương án D được suy luận là đáp án đúng theo phương pháp loại trừ — nhưng đây là suy đoán độ tin cậy thấp, không phải đọc trực tiếp đã xác minh được.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>SOURCE IMAGE TRUNCATED: the crop ends right after option C&#39;s last &lt;li&gt;, so option D&#39;s actual text was never captured and cannot be verified. Reasoning: Bootstrap 3 requires a breakpoint infix (xs/sm/md/lg) in column classes. &quot;greater than 768px&quot; corresponds to the sm breakpoint and up; three equal columns need 12/3=4 grid units each, i.e. class=&quot;col-sm-4&quot;. None of A (&quot;col-3&quot;, no breakpoint), B (not a real class name), or C (&quot;col-xx-3&quot;, &quot;xx&quot; is not a valid breakpoint) match this, so option D is inferred to be the intended correct answer by elimination — but this is a low-confidence guess, not a verified reading.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>ẢNH NGUỒN BỊ CẮT: ảnh kết thúc ngay sau dòng &lt;li&gt; cuối của phương án C, nên nội dung thật của phương án D chưa từng được ghi lại và không thể xác minh. Lập luận: Bootstrap 3 yêu cầu hậu tố breakpoint (xs/sm/md/lg) trong lớp cột. &quot;Lớn hơn 768px&quot; tương ứng breakpoint sm trở lên; ba cột bằng nhau cần 12/3=4 đơn vị lưới mỗi cột, tức class=&quot;col-sm-4&quot;. Không phương án A (&quot;col-3&quot;, thiếu breakpoint), B (không phải tên lớp thật), hay C (&quot;col-xx-3&quot;, &quot;xx&quot; không phải breakpoint hợp lệ) nào khớp, nên phương án D được suy luận là đáp án đúng theo phương pháp loại trừ — nhưng đây là suy đoán độ tin cậy thấp, không phải đọc trực tiếp đã xác minh được.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -919,7 +919,7 @@ export default {
               "text": "width / height|||width / height"
             },
             {
-              "text": "width / height / border / padding|||width / height / border / padding"
+              "text": "width / height / border / padding|||chiều rộng (width) / chiều cao (height) / viền (border) / khoảng đệm (padding)"
             }
           ],
           "correctIndexes": [
@@ -946,7 +946,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>To return multiple values at once, a function returns an Array (a collection), similar to how document.getElementsByTagName returns a collection of elements. NOTE: the source screenshot is truncated — the connecting words between &quot;getElementsByTagName)&quot; and &quot;a/an ______&quot; are cut off and could not be recovered; the answer (&quot;Array&quot;) is inferred with high confidence from the well-known method name, but is marked low confidence due to the missing source text.</p></div><div class=\"ml-vi\"><p>Để trả về nhiều giá trị cùng lúc, hàm trả về một Array (mảng/tập hợp), tương tự cách document.getElementsByTagName trả về một tập hợp các phần tử. LƯU Ý: ảnh nguồn bị cắt — các từ nối giữa &quot;getElementsByTagName)&quot; và &quot;a/an ______&quot; bị mất và không thể khôi phục; đáp án (&quot;Array&quot;) được suy ra với độ tin cậy cao dựa trên tên phương thức quen thuộc, nhưng được đánh dấu độ tin cậy thấp do thiếu văn bản nguồn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>To return multiple values at once, a function returns an Array (a collection), similar to how document.getElementsByTagName returns a collection of elements. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Để trả về nhiều giá trị cùng lúc, hàm trả về một Array (mảng/tập hợp), tương tự cách document.getElementsByTagName trả về một tập hợp các phần tử. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1204,7 +1204,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same question as Q29 (repeated in this deck with only 3 options offered). HTML uses &quot;tags&quot; to mark up/annotate content. NOTE: the source screenshot is truncated in the same way as Q29 — text jumps from &quot;...content to id&quot; to &quot;HTML elements.&quot; — the exact missing wording could not be recovered, though the answer is unambiguous.</p></div><div class=\"ml-vi\"><p>Câu hỏi giống câu 29 (lặp lại trong đề này nhưng chỉ có 3 phương án). HTML dùng &quot;tags&quot; (thẻ) để đánh dấu/chú thích nội dung. LƯU Ý: ảnh nguồn bị cắt giống hệt câu 29 — chữ nhảy từ &quot;...content to id&quot; sang &quot;HTML elements.&quot; — không thể khôi phục chính xác đoạn chữ còn thiếu, dù đáp án là chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same question as Q29. HTML uses &quot;tags&quot; to mark up/annotate content. — the exact missing wording could not be recovered, though the answer is unambiguous.</p></div><div class=\"ml-vi\"><p>Câu hỏi giống câu 29 (lặp lại trong đề này nhưng chỉ có 3 phương án). HTML dùng &quot;tags&quot; (thẻ) để đánh dấu/chú thích nội dung. — không thể khôi phục chính xác đoạn chữ còn thiếu, dù đáp án là chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1228,7 +1228,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>text-align is the CSS property name used to center (or otherwise align) text (e.g. text-align: center;). NOTE: the parenthetical instruction in the source is cut off after &quot;do not give it&quot; — the missing words (likely &quot;...its value&quot;) do not affect the answer.</p></div><div class=\"ml-vi\"><p>text-align là tên thuộc tính CSS dùng để căn giữa (hoặc căn chỉnh khác) văn bản (ví dụ text-align: center;). LƯU Ý: phần chú thích trong ngoặc ở ảnh nguồn bị cắt sau &quot;do not give it&quot; — các từ còn thiếu (có thể là &quot;...giá trị của nó&quot;) không ảnh hưởng tới đáp án.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>text-align is the CSS property name used to center (or otherwise align) text (e.g. text-align: center;). NOTE: the parenthetical instruction in the source is cut off after &quot;do not give it&quot; — the missing words (likely &quot;...its value&quot;) do not affect the answer.</p></div><div class=\"ml-vi\"><p>text-align là tên thuộc tính CSS dùng để căn giữa (hoặc căn chỉnh khác) văn bản (ví dụ text-align: center;). </p></div>"
         },
         {
           "kind": "MCQ",

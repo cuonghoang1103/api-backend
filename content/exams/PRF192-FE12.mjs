@@ -193,16 +193,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRF192/D12/q8.png",
           "options": [
             {
-              "text": "Bubble sort, Linear sort|||Bubble sort, Linear sort"
+              "text": "Bubble sort, Linear sort|||Sắp xếp nổi bọt (Bubble sort), Linear sort"
             },
             {
-              "text": "Binary sort, Linear sort|||Binary sort, Linear sort"
+              "text": "Binary sort, Linear sort|||Binary sort, Linear sort (tên thuật toán)"
             },
             {
-              "text": "Selection sort, Bubble sort|||Selection sort, Bubble sort"
+              "text": "Selection sort, Bubble sort|||Sắp xếp chọn (Selection sort), Sắp xếp nổi bọt (Bubble sort)"
             },
             {
-              "text": "Binary sort, Selection sort|||Binary sort, Selection sort"
+              "text": "Binary sort, Selection sort|||Binary sort, Sắp xếp chọn (Selection sort)"
             }
           ],
           "correctIndexes": [
@@ -971,9 +971,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>swap&#39;s second parameter is a pointer (int *b), but the call swap(x, y) passes the plain int value of y (not &amp;y). This compiles with only a warning (implicit int-to-pointer conversion), but at runtime *b dereferences the integer value 10 as if it were a memory address, which is not a valid address — causing a crash/segmentation fault, i.e. a runtime error.</p></div><div class=\"ml-vi\"><p>Tham số thứ hai của swap là con trỏ (int *b), nhưng lời gọi swap(x, y) truyền vào giá trị int thường của y (không phải &amp;y). Đoạn mã vẫn biên dịch được (chỉ có cảnh báo chuyển ngầm định int sang con trỏ), nhưng lúc chạy *b sẽ giải tham chiếu giá trị nguyên 10 như thể đó là một địa chỉ bộ nhớ, mà đó không phải địa chỉ hợp lệ — gây crash/lỗi phân đoạn (segmentation fault), tức là lỗi thực thi (runtime error).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The second parameter needs an address (int *), but the call passes the value y. A current C compiler reports an error for this. An older compiler may only warn, and then the program usually crashes. The right call is swap(&amp;x, &amp;y) with two pointers.</p></div><div class=\"ml-vi\"><p>Tham số thứ hai cần địa chỉ (int *), nhưng lời gọi lại đưa giá trị y. Trình biên dịch C hiện nay báo lỗi chỗ này. Trình biên dịch cũ có thể chỉ cảnh báo, rồi chương trình thường bị sập lúc chạy. Cách gọi đúng là swap(&amp;x, &amp;y) với hai tham số con trỏ.</p></div>"
         },
         {
           "kind": "MCQ",

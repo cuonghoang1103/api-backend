@@ -160,7 +160,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>友達とお酒を飲みました means &#39;drank alcohol WITH a friend&#39; — と marks a companion for a joint action. を is already used for おさけ (the object being drunk) so it can&#39;t also mark 友達; に would mean &#39;to/at a friend&#39; (wrong role for a drinking companion); が would make 友達 the subject (&#39;the friend drank&#39;), which doesn&#39;t fit the intended meaning. NOTE: the source screenshot shows option D (が) pre-checked from a prior attempt, but が is grammatically wrong here — the correct particle is と (option C). Never trust a pre-existing checkmark as the answer.</p></div><div class=\"ml-vi\"><p>友達とお酒を飲みました nghĩa là &#39;đã uống rượu CÙNG một người bạn&#39; — と đánh dấu người cùng thực hiện hành động. を đã dùng cho おさけ (thứ được uống) nên không thể vừa đánh dấu 友達; に sẽ nghĩa là &#39;đến/cho một người bạn&#39; (sai vai trò cho bạn nhậu cùng); が sẽ biến 友達 thành chủ ngữ (&#39;người bạn đã uống&#39;), không đúng với ý nghĩa câu. LƯU Ý: ảnh nguồn cho thấy đáp án D (が) đã được tick sẵn từ lượt làm trước, nhưng が sai về ngữ pháp ở đây — trợ từ đúng là と (đáp án C). Không bao giờ tin vào dấu tick có sẵn khi coi đó là đáp án đúng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>友達とお酒を飲みました means &#39;drank alcohol WITH a friend&#39; — と marks a companion for a joint action. を is already used for おさけ (the object being drunk) so it can&#39;t also mark 友達; に would mean &#39;to/at a friend&#39; (wrong role for a drinking companion); が would make 友達 the subject (&#39;the friend drank&#39;), which doesn&#39;t fit the intended meaning. Never trust a pre-existing checkmark as the answer.</p></div><div class=\"ml-vi\"><p>友達とお酒を飲みました nghĩa là &#39;đã uống rượu CÙNG một người bạn&#39; — と đánh dấu người cùng thực hiện hành động. を đã dùng cho おさけ (thứ được uống) nên không thể vừa đánh dấu 友達; に sẽ nghĩa là &#39;đến/cho một người bạn&#39; (sai vai trò cho bạn nhậu cùng); が sẽ biến 友達 thành chủ ngữ (&#39;người bạn đã uống&#39;), không đúng với ý nghĩa câu. Không bao giờ tin vào dấu tick có sẵn khi coi đó là đáp án đúng.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -405,7 +405,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2273,
-          "prompt": "<div class=\"ml-en\"><p>Choose the most appropriate answer from A, B, C, D.</p><p>(1)人が／(2)パーティーは／(3)おおくなかった／(4)あまり／(5)です／(6)先週の...(text is cut off at the right edge of the source image after 先週(; the fragment appears to continue but is not fully legible)</p><p>問: What is the correct order of the parts above?</p></div><div class=\"ml-vi\"><p>Hãy lựa chọn đáp án phù hợp nhất cho câu hỏi sau đây, A・B・C・D chọn một.</p><p>(1)人が／(2)パーティーは／(3)おおくなかった／(4)あまり／(5)です／(6)先週の...(chữ bị cắt ở mép phải ảnh nguồn ngay sau 先週(; phần này có vẻ còn tiếp tục nhưng không đọc trọn được)</p><p>問: Thứ tự sắp xếp các phần trên là?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Choose the most appropriate answer from A, B, C, D.</p><p>(1)人が／(2)パーティーは／(3)おおくなかった／(4)あまり／(5)です／(6)先週の...</p><p>問: What is the correct order of the parts above?</p></div><div class=\"ml-vi\"><p>Hãy lựa chọn đáp án phù hợp nhất cho câu hỏi sau đây, A・B・C・D chọn một.</p><p>(1)人が／(2)パーティーは／(3)おおくなかった／(4)あまり／(5)です／(6)先週の...</p><p>問: Thứ tự sắp xếp các phần trên là?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME3/q21.png",
           "options": [
             {
@@ -424,7 +424,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Reconstructing the sentence: 先週の(6) パーティーは(2) あまり(4) 人が(1) おおくなかった(3) です(5) — &#39;Last week&#39;s party didn&#39;t have many people.&#39; This gives order 6-2-4-1-3-5, matching option C. NOTE: fragment (6) is cut off in the source image after &#39;先週(&#39; — the &#39;(&#39; appears to be the start of a bracketed particle/reading that continues past the visible pane edge; the exact trailing characters could not be confirmed, but the word order can still be derived from context and grammar.</p></div><div class=\"ml-vi\"><p>Ghép lại câu: 先週の(6) パーティーは(2) あまり(4) 人が(1) おおくなかった(3) です(5) — &#39;Bữa tiệc tuần trước không có nhiều người.&#39; Cho ra thứ tự 6-2-4-1-3-5, khớp với đáp án C. LƯU Ý: phần (6) bị cắt trong ảnh nguồn ngay sau &#39;先週(&#39; — dấu &#39;(&#39; có vẻ là phần đầu của một trợ từ/cách đọc trong ngoặc còn tiếp tục ra ngoài rìa khung nhìn; không xác định được chính xác các ký tự còn lại, nhưng vẫn suy ra được thứ tự từ nhờ ngữ cảnh và ngữ pháp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Reconstructing the sentence: 先週の(6) パーティーは(2) あまり(4) 人が(1) おおくなかった(3) です(5) — &#39;Last week&#39;s party didn&#39;t have many people.&#39; This gives order 6-2-4-1-3-5, matching option C. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Ghép lại câu: 先週の(6) パーティーは(2) あまり(4) 人が(1) おおくなかった(3) です(5) — &#39;Bữa tiệc tuần trước không có nhiều người.&#39; Cho ra thứ tự 6-2-4-1-3-5, khớp với đáp án C. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -525,7 +525,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2273,
-          "prompt": "<div class=\"ml-en\"><p>NOTE: this file is a stray duplicate of question n=21 above (same content, same &#39;Q:18&#39; label seen in the exam UI, appears to be the exact same screenshot saved twice under two filenames — see q2.png and q25.png in the source folder). Transcribed here as its own line per the deck&#39;s duplication-handling rule, but flagged as a source anomaly (a misplaced/duplicated capture) rather than an intentionally repeated test item.</p><p>Choose the most appropriate word to fill in the blank（　）from A, B, C, D.</p><p>きのうの　よる、ともだち（　）あいました。</p></div><div class=\"ml-vi\"><p>GHI CHÚ: tệp này là bản trùng lặp lạc chỗ của câu n=21 phía trên (cùng nội dung, cùng nhãn &#39;Q:18&#39; trong giao diện đề thi, có vẻ là cùng một ảnh chụp được lưu hai lần dưới hai tên file khác nhau — xem q2.png và q25.png trong thư mục nguồn). Vẫn chép thành dòng riêng theo quy tắc xử lý trùng lặp của bộ đề này, nhưng đánh dấu đây là bất thường của nguồn (một bản chụp bị lạc chỗ/nhân đôi) chứ không phải câu hỏi lặp lại có chủ đích.</p><p>Hãy lựa chọn đáp án phù hợp nhất điền vào trong ngoặc（　）trong câu sau đây.</p><p>きのうの　よる、ともだち（　）あいました。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Choose the most appropriate word to fill in the blank（　）from A, B, C, D.</p><p>きのうの　よる、ともだち（　）あいました。</p></div><div class=\"ml-vi\"><p>Hãy lựa chọn đáp án phù hợp nhất điền vào trong ngoặc（　）trong câu sau đây.</p><p>きのうの　よる、ともだち（　）あいました。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME3/q25.png",
           "options": [
             {
@@ -573,7 +573,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2273,
-          "prompt": "<div class=\"ml-en\"><p>NOTE: this question is a genuine in-deck duplicate of n=16 above — both q20.png (this deck&#39;s slot 13) and q27.png (this deck&#39;s slot 20) independently show the exact same sentence and answer options, confirmed by re-reading both source images directly. Transcribed as its own line since it is a distinct slot/image in the 40-question sequence, not a stray misplaced file like n=22.</p><p>Choose the most appropriate word to fill in the blank（　）from A, B, C, D.</p><p>富士山(ふじさん)は　（　　　　）やまです。</p></div><div class=\"ml-vi\"><p>GHI CHÚ: câu hỏi này là bản trùng lặp THẬT trong chính bộ đề với câu n=16 phía trên — cả q20.png (vị trí 13 trong bộ đề) và q27.png (vị trí 20) đều độc lập hiển thị cùng một câu và cùng đáp án, đã kiểm chứng bằng cách đọc lại trực tiếp cả hai ảnh nguồn. Vẫn chép thành dòng riêng vì đây là vị trí/ảnh riêng biệt trong chuỗi 40 câu, không phải file lạc chỗ như câu n=22.</p><p>Hãy lựa chọn đáp án phù hợp nhất điền vào trong ngoặc（　）.</p><p>富士山(ふじさん)は　（　　　　）やまです。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Choose the most appropriate word to fill in the blank（　）from A, B, C, D.</p><p>富士山(ふじさん)は　（　　　　）やまです。</p></div><div class=\"ml-vi\"><p>Hãy lựa chọn đáp án phù hợp nhất điền vào trong ngoặc（　）.</p><p>富士山(ふじさん)は　（　　　　）やまです。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME3/q27.png",
           "options": [
             {
@@ -717,7 +717,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2273,
-          "prompt": "<div class=\"ml-en\"><p>NOTE: this question is a genuine in-deck duplicate of n=23 above — both q26.png (this deck&#39;s slot 19) and q33.png (this deck&#39;s slot 26) independently show the exact same sentence and answer options, confirmed by re-reading both source images directly. Transcribed as its own line since it is a distinct slot/image in the 40-question sequence.</p><p>Choose the most appropriate word to fill in the position（　★　）from A, B, C, D.</p><p>私の　まち（　　）（　　）（　★　）（　　）　あります。</p></div><div class=\"ml-vi\"><p>GHI CHÚ: câu hỏi này là bản trùng lặp THẬT trong chính bộ đề với câu n=23 phía trên — cả q26.png (vị trí 19) và q33.png (vị trí 26) đều độc lập hiển thị cùng một câu và cùng đáp án, đã kiểm chứng bằng cách đọc lại trực tiếp cả hai ảnh nguồn. Vẫn chép thành dòng riêng vì đây là vị trí/ảnh riêng biệt trong chuỗi 40 câu.</p><p>Hãy lựa chọn đáp án phù hợp nhất điền vào vị trí（　★　）trong câu sau đây.</p><p>私の　まち（　　）（　　）（　★　）（　　）　あります。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Choose the most appropriate word to fill in the position（　★　）from A, B, C, D.</p><p>私の　まち（　　）（　　）（　★　）（　　）　あります。</p></div><div class=\"ml-vi\"><p>Hãy lựa chọn đáp án phù hợp nhất điền vào vị trí（　★　）trong câu sau đây.</p><p>私の　まち（　　）（　　）（　★　）（　　）　あります。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME3/q33.png",
           "options": [
             {

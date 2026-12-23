@@ -91,7 +91,7 @@ export default {
             0,
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>State ownership under state-monopoly capitalism is in essence the collective ownership of the bourgeois/monopoly-capitalist class, serving monopoly capital&#39;s interests — not those of the majority of the people. LOW CONFIDENCE: the badge number for this item (n=3) was not directly legible in the source image (top of screenshot was cropped off before the badge line) and was inferred purely by elimination against the other 19 files.</p></div><div class=\"ml-vi\"><p>Sở hữu nhà nước trong CNTB độc quyền nhà nước thực chất là hình thức sở hữu tập thể của giai cấp tư sản, của tư bản độc quyền, phục vụ lợi ích của tư bản độc quyền chứ không phải đại đa số nhân dân. LƯU Ý ĐỘ TIN CẬY THẤP: số báy danh (n=3) của câu này KHÔNG đọc trực tiếp được từ ảnh gốc (phần đầu ảnh chụp bị cắt mất trước cả dòng số câu hỏi) mà được suy ra bằng loại trừ so với 19 file còn lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>State ownership under state-monopoly capitalism is in essence the collective ownership of the bourgeois/monopoly-capitalist class, serving monopoly capital&#39;s interests — not those of the majority of the people. LOW CONFIDENCE: the badge number for this item (n=3) was not directly legible in the source image (top of screenshot was cropped off before the badge line) and was inferred purely by elimination against the other 19 files.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Sở hữu nhà nước trong CNTB độc quyền nhà nước thực chất là hình thức sở hữu tập thể của giai cấp tư sản, của tư bản độc quyền, phục vụ lợi ích của tư bản độc quyền chứ không phải đại đa số nhân dân. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -238,7 +238,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The historical order from lowest to highest per Lenin&#39;s theory is Cartel to Syndicate to Trust to Consortium (increasing degree of integration and concentration). NOTE: the badge number for this item (n=9) was mostly obscured in the source image by an overlapping sticky header; it was recovered from a faint visible fragment of the digit&#39;s shape plus elimination against the other 19 files.</p></div><div class=\"ml-vi\"><p>Thứ tự lịch sử từ thấp đến cao theo lý luận của Lênin là: Cartel → Syndicate → Trust → Consortium (mức độ liên kết, tập trung tăng dần). LƯU Ý: số báy danh (n=9) của câu này gần như bị dòng tiêu đề dính (sticky header) đè lên trong ảnh gốc; được suy ra từ một mẩu nét số còn thấy được cộng với loại trừ so với 19 file còn lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The historical order from lowest to highest per Lenin&#39;s theory is Cartel to Syndicate to Trust to Consortium (increasing degree of integration and concentration). </p></div><div class=\"ml-vi\"><p>Thứ tự lịch sử từ thấp đến cao theo lý luận của Lênin là: Cartel → Syndicate → Trust → Consortium (mức độ liên kết, tập trung tăng dần). </p></div>"
         },
         {
           "kind": "MCQ",

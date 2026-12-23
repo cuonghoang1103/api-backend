@@ -115,7 +115,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Directed edges (weight): A-&gt;B(7), A-&gt;C(9), A-&gt;E(14), B-&gt;C(10), B-&gt;D(15), C-&gt;E(2), C-&gt;D(6), E-&gt;F(11), D-&gt;F(6).<br/>Select A(0); relax: B=7, C=9, E=14.<br/>Select B(7, smallest); relax B-&gt;C: min(9,17)=9 (no change), B-&gt;D: min(inf,22)=22.<br/>Select C(9); relax C-&gt;E: min(14,11)=11, C-&gt;D: min(22,15)=15.<br/>Select E(11); relax E-&gt;F: min(inf,22)=22.<br/>Select D(15, smaller than F=22); relax D-&gt;F: min(22,21)=21.<br/>Select F(21) - done.<br/>Order into S: A, B, C, E, D, F.<br/>(Confirmed against a sibling deck with the identical graph and weights.) Answer: D.</p></div><div class=\"ml-vi\"><p>Các cạnh có hướng (trọng số): A-&gt;B(7), A-&gt;C(9), A-&gt;E(14), B-&gt;C(10), B-&gt;D(15), C-&gt;E(2), C-&gt;D(6), E-&gt;F(11), D-&gt;F(6).<br/>Chọn A(0); nới lỏng: B=7, C=9, E=14.<br/>Chọn B(7, nhỏ nhất); nới lỏng B-&gt;C: min(9,17)=9 (không đổi), B-&gt;D: min(vô cực,22)=22.<br/>Chọn C(9); nới lỏng C-&gt;E: min(14,11)=11, C-&gt;D: min(22,15)=15.<br/>Chọn E(11); nới lỏng E-&gt;F: min(vô cực,22)=22.<br/>Chọn D(15, nhỏ hơn F=22); nới lỏng D-&gt;F: min(22,21)=21.<br/>Chọn F(21) - xong.<br/>Thứ tự vào S: A, B, C, E, D, F.<br/>(Đã đối chiếu với một đề khác có cùng đồ thị và trọng số.) Đáp án: D.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Directed edges (weight): A-&gt;B(7), A-&gt;C(9), A-&gt;E(14), B-&gt;C(10), B-&gt;D(15), C-&gt;E(2), C-&gt;D(6), E-&gt;F(11), D-&gt;F(6).<br/>Select A(0); relax: B=7, C=9, E=14.<br/>Select B(7, smallest); relax B-&gt;C: min(9,17)=9 (no change), B-&gt;D: min(inf,22)=22.<br/>Select C(9); relax C-&gt;E: min(14,11)=11, C-&gt;D: min(22,15)=15.<br/>Select E(11); relax E-&gt;F: min(inf,22)=22.<br/>Select D(15, smaller than F=22); relax D-&gt;F: min(22,21)=21.<br/>Select F(21) - done.<br/>Order into S: A, B, C, E, D, F.<br/> Answer: D.</p></div><div class=\"ml-vi\"><p>Các cạnh có hướng (trọng số): A-&gt;B(7), A-&gt;C(9), A-&gt;E(14), B-&gt;C(10), B-&gt;D(15), C-&gt;E(2), C-&gt;D(6), E-&gt;F(11), D-&gt;F(6).<br/>Chọn A(0); nới lỏng: B=7, C=9, E=14.<br/>Chọn B(7, nhỏ nhất); nới lỏng B-&gt;C: min(9,17)=9 (không đổi), B-&gt;D: min(vô cực,22)=22.<br/>Chọn C(9); nới lỏng C-&gt;E: min(14,11)=11, C-&gt;D: min(22,15)=15.<br/>Chọn E(11); nới lỏng E-&gt;F: min(vô cực,22)=22.<br/>Chọn D(15, nhỏ hơn F=22); nới lỏng D-&gt;F: min(22,21)=21.<br/>Chọn F(21) - xong.<br/>Thứ tự vào S: A, B, C, E, D, F.<br/>(Đã đối chiếu với một đề khác có cùng đồ thị và trọng số.) Đáp án: D.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -319,22 +319,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q13.png",
           "options": [
             {
-              "text": "In a linked list, the tail node is introduced for performance purpose only.|||In a linked list, the tail node is introduced for performance purpose only."
+              "text": "In a linked list, the tail node is introduced for performance purpose only.|||Trong một danh sách liên kết, node tail được đưa vào chỉ vì mục đích hiệu năng."
             },
             {
-              "text": "In a linked list, there must be the tail node.|||In a linked list, there must be the tail node."
+              "text": "In a linked list, there must be the tail node.|||Trong một danh sách liên kết, bắt buộc phải có node tail."
             },
             {
-              "text": "The tail node is necessary for inserting a node after the last node|||The tail node is necessary for inserting a node after the last node"
+              "text": "The tail node is necessary for inserting a node after the last node|||Node tail là cần thiết để chèn một node sau node cuối cùng"
             },
             {
-              "text": "The tail node is necessary for inserting a node before the last node|||The tail node is necessary for inserting a node before the last node"
+              "text": "The tail node is necessary for inserting a node before the last node|||Node tail là cần thiết để chèn một node trước node cuối cùng"
             }
           ],
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A tail pointer is not structurally required — a singly linked list works fine with only head, traversing to the end when needed. Maintaining a tail pointer is purely an optimization so operations like append-at-end run in O(1) instead of O(n). (Confirmed identical wording/answer in a sibling deck.) Answer: A.</p></div><div class=\"ml-vi\"><p>Con trỏ tail không phải là yêu cầu bắt buộc về mặt cấu trúc — một danh sách liên kết đơn vẫn hoạt động tốt chỉ với head, duyệt tới cuối khi cần. Việc giữ con trỏ tail chỉ đơn thuần là một cách tối ưu để các thao tác như thêm vào cuối chạy O(1) thay vì O(n). (Đã đối chiếu với một đề khác có cùng câu hỏi và đáp án.) Đáp án: A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A tail pointer is not structurally required — a singly linked list works fine with only head, traversing to the end when needed. Maintaining a tail pointer is purely an optimization so operations like append-at-end run in O(1) instead of O(n).  Answer: A.</p></div><div class=\"ml-vi\"><p>Con trỏ tail không phải là yêu cầu bắt buộc về mặt cấu trúc — một danh sách liên kết đơn vẫn hoạt động tốt chỉ với head, duyệt tới cuối khi cần. Việc giữ con trỏ tail chỉ đơn thuần là một cách tối ưu để các thao tác như thêm vào cuối chạy O(1) thay vì O(n). (Đã đối chiếu với một đề khác có cùng câu hỏi và đáp án.) Đáp án: A.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -388,13 +388,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q16.png",
           "options": [
             {
-              "text": "In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong chaining, mỗi vị trí của bảng được gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong chaining, chỉ một số vị trí của bảng được gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In chaining, the linked-list is used instead of array for a hash table|||In chaining, the linked-list is used instead of array for a hash table"
+              "text": "In chaining, the linked-list is used instead of array for a hash table|||Trong chaining, danh sách liên kết được dùng thay cho mảng đối với bảng băm"
             },
             {
               "text": "None of others|||None of others"
@@ -403,7 +403,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Chaining associates EVERY position (slot) of the hash table with a linked list (possibly empty), whose nodes store the keys/references that hash to that slot. Option B wrongly restricts this to &quot;only some&quot; positions. Option C mischaracterizes chaining as replacing the array entirely. (Confirmed against sibling decks with the identical question.) Answer: A.</p></div><div class=\"ml-vi\"><p>Nối chuỗi (chaining) gắn MỌI vị trí (ô) của bảng băm với một danh sách liên kết (có thể rỗng), các node của danh sách này lưu các khoá/tham chiếu băm vào ô đó. Phương án B sai khi giới hạn &quot;chỉ một số&quot; vị trí. Phương án C mô tả sai khi cho rằng chaining thay thế hoàn toàn mảng. (Đã đối chiếu với các đề khác có cùng câu hỏi.) Đáp án: A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Chaining associates EVERY position (slot) of the hash table with a linked list (possibly empty), whose nodes store the keys/references that hash to that slot. Option B wrongly restricts this to &quot;only some&quot; positions. Option C mischaracterizes chaining as replacing the array entirely.  Answer: A.</p></div><div class=\"ml-vi\"><p>Nối chuỗi (chaining) gắn MỌI vị trí (ô) của bảng băm với một danh sách liên kết (có thể rỗng), các node của danh sách này lưu các khoá/tham chiếu băm vào ô đó. Phương án B sai khi giới hạn &quot;chỉ một số&quot; vị trí. Phương án C mô tả sai khi cho rằng chaining thay thế hoàn toàn mảng. (Đã đối chiếu với các đề khác có cùng câu hỏi.) Đáp án: A.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -412,19 +412,19 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q17.png",
           "options": [
             {
-              "text": "Values in a node is greater than every value in left sub tree and smaller than right sub tree|||Values in a node is greater than every value in left sub tree and smaller than right sub tree"
+              "text": "Values in a node is greater than every value in left sub tree and smaller than right sub tree|||Giá trị tại một nút lớn hơn mọi giá trị trong cây con trái và nhỏ hơn cây con phải"
             },
             {
-              "text": "Values in a node is greater than every value in children of it|||Values in a node is greater than every value in children of it"
+              "text": "Values in a node is greater than every value in children of it|||Giá trị tại một nút lớn hơn mọi giá trị của các con của nó"
             },
             {
-              "text": "Both of other conditions applies|||Both of other conditions applies"
+              "text": "Both of other conditions applies|||Cả hai điều kiện trên đều đúng"
             }
           ],
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The max-heap property only constrains a parent versus its DIRECT children (parent&#39;s value &gt;= each child&#39;s value) — it says nothing about ordering relative to an entire subtree, and it does NOT distinguish left vs right subtree values the way a binary search tree does. Option A actually describes BST-like ordering, which a heap does not have. (Confirmed against a sibling deck with the identical question.) Answer: B.</p></div><div class=\"ml-vi\"><p>Tính chất max-heap chỉ ràng buộc một nút cha so với các con TRỰC TIẾP của nó (giá trị cha &gt;= giá trị mỗi con) — nó không nói gì về thứ tự so với toàn bộ cây con, và KHÔNG phân biệt giá trị cây con trái/phải như cây tìm kiếm nhị phân. Phương án A thực chất mô tả thứ tự kiểu BST, mà heap không có. (Đã đối chiếu với một đề khác có cùng câu hỏi.) Đáp án: B.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The max-heap property only constrains a parent versus its DIRECT children (parent&#39;s value &gt;= each child&#39;s value) — it says nothing about ordering relative to an entire subtree, and it does NOT distinguish left vs right subtree values the way a binary search tree does. Option A actually describes BST-like ordering, which a heap does not have.  Answer: B.</p></div><div class=\"ml-vi\"><p>Tính chất max-heap chỉ ràng buộc một nút cha so với các con TRỰC TIẾP của nó (giá trị cha &gt;= giá trị mỗi con) — nó không nói gì về thứ tự so với toàn bộ cây con, và KHÔNG phân biệt giá trị cây con trái/phải như cây tìm kiếm nhị phân. Phương án A thực chất mô tả thứ tự kiểu BST, mà heap không có. (Đã đối chiếu với một đề khác có cùng câu hỏi.) Đáp án: B.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -484,16 +484,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q20.png",
           "options": [
             {
-              "text": "It does not make any change on the list.|||It does not make any change on the list."
+              "text": "It does not make any change on the list.|||Nó không làm thay đổi gì trên danh sách."
             },
             {
-              "text": "It deletes node before the last node.|||It deletes node before the last node."
+              "text": "It deletes node before the last node.|||Nó xoá node đứng trước node cuối cùng."
             },
             {
-              "text": "It deletes some middle node in the list.|||It deletes some middle node in the list."
+              "text": "It deletes some middle node in the list.|||Nó xoá một node ở giữa danh sách."
             },
             {
-              "text": "It deletes the last node.|||It deletes the last node."
+              "text": "It deletes the last node.|||Nó xoá node cuối cùng."
             }
           ],
           "correctIndexes": [
@@ -532,22 +532,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q22.png",
           "options": [
             {
-              "text": "trees are not connected.|||trees are not connected."
+              "text": "trees are not connected.|||cây không liên thông."
             },
             {
-              "text": "graphs may have loops.|||graphs may have loops."
+              "text": "graphs may have loops.|||đồ thị có thể có chu trình (loop)."
             },
             {
               "text": "trees have root.|||trees have root."
             },
             {
-              "text": "None is true as tree is a subset of graph.|||None is true as tree is a subset of graph."
+              "text": "None is true as tree is a subset of graph.|||Không có phát biểu nào đúng vì cây là một tập con của đồ thị."
             }
           ],
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A tree is an acyclic connected graph, so tree traversal never needs to worry about revisiting a node via a cycle. A general graph can contain cycles/loops, so graph traversal algorithms (BFS/DFS) must explicitly track visited nodes to avoid infinite loops. Trees ARE connected (A is false), having a root is not the reason traversal differs (C), and D is wrong since B is a genuine difference. (Confirmed against a sibling deck with the identical question.) Answer: B.</p></div><div class=\"ml-vi\"><p>Cây là một đồ thị liên thông không có chu trình, nên duyệt cây không bao giờ phải lo việc thăm lại một node qua một chu trình. Đồ thị thông thường có thể chứa chu trình (loop), nên các thuật toán duyệt đồ thị (BFS/DFS) phải theo dõi rõ ràng các node đã thăm để tránh lặp vô hạn. Cây VẪN liên thông (A sai), có gốc không phải lý do khiến việc duyệt khác nhau (C), và D sai vì B là một khác biệt có thật. (Đã đối chiếu với một đề khác có cùng câu hỏi.) Đáp án: B.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A tree is an acyclic connected graph, so tree traversal never needs to worry about revisiting a node via a cycle. A general graph can contain cycles/loops, so graph traversal algorithms (BFS/DFS) must explicitly track visited nodes to avoid infinite loops. Trees ARE connected (A is false), having a root is not the reason traversal differs (C), and D is wrong since B is a genuine difference.  Answer: B.</p></div><div class=\"ml-vi\"><p>Cây là một đồ thị liên thông không có chu trình, nên duyệt cây không bao giờ phải lo việc thăm lại một node qua một chu trình. Đồ thị thông thường có thể chứa chu trình (loop), nên các thuật toán duyệt đồ thị (BFS/DFS) phải theo dõi rõ ràng các node đã thăm để tránh lặp vô hạn. Cây VẪN liên thông (A sai), có gốc không phải lý do khiến việc duyệt khác nhau (C), và D sai vì B là một khác biệt có thật. (Đã đối chiếu với một đề khác có cùng câu hỏi.) Đáp án: B.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -601,16 +601,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q25.png",
           "options": [
             {
-              "text": "It deletes the node p.|||It deletes the node p."
+              "text": "It deletes the node p.|||Nó xoá nút p."
             },
             {
-              "text": "It deletes the node before p.|||It deletes the node before p."
+              "text": "It deletes the node before p.|||Nó xoá nút đứng trước p."
             },
             {
-              "text": "It deletes the node after p.|||It deletes the node after p."
+              "text": "It deletes the node after p.|||Nó xoá nút đứng sau p."
             },
             {
-              "text": "It does not make any change on the list.|||It does not make any change on the list."
+              "text": "It does not make any change on the list.|||Nó không làm thay đổi gì trên danh sách."
             }
           ],
           "correctIndexes": [
@@ -691,7 +691,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Original AVL tree: 6(L=2(L=1,R=5(L=4)), R=7(R=8)).<br/>Plain BST insert of 3: 3&lt;6-&gt;left(2); 3&gt;2-&gt;right(5); 3&lt;5-&gt;left(4); 3&lt;4-&gt;left of 4.<br/>Check balance bottom-up: node 4: left=3(height1),right=none(0) -&gt; balance 1, OK. Node 5: left=4-subtree(height2), right=none(0) -&gt; balance 2, VIOLATION (left-left case: 5-&gt;4-&gt;3, both left).<br/>Fix with a single right rotation at 5: 4 becomes the new subtree root, 3 stays 4&#39;s left child, 5 becomes 4&#39;s right child (with no children of its own).<br/>Resulting subtree at 2&#39;s right: 4(L=3,R=5). Full tree: 6(L=2(L=1,R=4(L=3,R=5)), R=7(R=8)).<br/>(Confirmed the single-rotation methodology against a sibling deck with an identical LL-case insertion.)<br/>BFS: 6; 2,7; 1,4,8; 3,5. So BFS = 6,2,7,1,4,8,3,5. Answer: D.</p></div><div class=\"ml-vi\"><p>Cây AVL gốc: 6(T=2(T=1,P=5(T=4)), P=7(P=8)).<br/>Chèn BST thường giá trị 3: 3&lt;6-&gt;trái(2); 3&gt;2-&gt;phải(5); 3&lt;5-&gt;trái(4); 3&lt;4-&gt;trái của 4.<br/>Kiểm cân bằng từ dưới lên: node 4: trái=3(cao1),phải=không(0) -&gt; hệ số cân bằng 1, OK. Node 5: trái=cây con4(cao2), phải=không(0) -&gt; hệ số cân bằng 2, VI PHẠM (trường hợp trái-trái: 5-&gt;4-&gt;3, đều bên trái).<br/>Sửa bằng một phép xoay phải đơn tại 5: 4 trở thành gốc cây con mới, 3 vẫn là con trái của 4, 5 trở thành con phải của 4 (không còn con nào).<br/>Cây con kết quả ở bên phải của 2: 4(T=3,P=5). Cây đầy đủ: 6(T=2(T=1,P=4(T=3,P=5)), P=7(P=8)).<br/>(Đã đối chiếu phương pháp xoay đơn này với một đề khác có trường hợp chèn LL tương tự.)<br/>BFS: 6; 2,7; 1,4,8; 3,5. Vậy BFS = 6,2,7,1,4,8,3,5. Đáp án: D.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Original AVL tree: 6(L=2(L=1,R=5(L=4)), R=7(R=8)).<br/>Plain BST insert of 3: 3&lt;6-&gt;left(2); 3&gt;2-&gt;right(5); 3&lt;5-&gt;left(4); 3&lt;4-&gt;left of 4.<br/>Check balance bottom-up: node 4: left=3(height1),right=none(0) -&gt; balance 1, OK. Node 5: left=4-subtree(height2), right=none(0) -&gt; balance 2, VIOLATION (left-left case: 5-&gt;4-&gt;3, both left).<br/>Fix with a single right rotation at 5: 4 becomes the new subtree root, 3 stays 4&#39;s left child, 5 becomes 4&#39;s right child (with no children of its own).<br/>Resulting subtree at 2&#39;s right: 4(L=3,R=5). Full tree: 6(L=2(L=1,R=4(L=3,R=5)), R=7(R=8)).<br/><br/>BFS: 6; 2,7; 1,4,8; 3,5. So BFS = 6,2,7,1,4,8,3,5. Answer: D.</p></div><div class=\"ml-vi\"><p>Cây AVL gốc: 6(T=2(T=1,P=5(T=4)), P=7(P=8)).<br/>Chèn BST thường giá trị 3: 3&lt;6-&gt;trái(2); 3&gt;2-&gt;phải(5); 3&lt;5-&gt;trái(4); 3&lt;4-&gt;trái của 4.<br/>Kiểm cân bằng từ dưới lên: node 4: trái=3(cao1),phải=không(0) -&gt; hệ số cân bằng 1, OK. Node 5: trái=cây con4(cao2), phải=không(0) -&gt; hệ số cân bằng 2, VI PHẠM (trường hợp trái-trái: 5-&gt;4-&gt;3, đều bên trái).<br/>Sửa bằng một phép xoay phải đơn tại 5: 4 trở thành gốc cây con mới, 3 vẫn là con trái của 4, 5 trở thành con phải của 4 (không còn con nào).<br/>Cây con kết quả ở bên phải của 2: 4(T=3,P=5). Cây đầy đủ: 6(T=2(T=1,P=4(T=3,P=5)), P=7(P=8)).<br/>(Đã đối chiếu phương pháp xoay đơn này với một đề khác có trường hợp chèn LL tương tự.)<br/>BFS: 6; 2,7; 1,4,8; 3,5. Vậy BFS = 6,2,7,1,4,8,3,5. Đáp án: D.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -772,16 +772,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q32.png",
           "options": [
             {
-              "text": "Both best and worst cases are O(n^2)|||Both best and worst cases are O(n^2)"
+              "text": "Both best and worst cases are O(n^2)|||Cả trường hợp tốt nhất và xấu nhất đều là O(n^2)"
             },
             {
-              "text": "The best case is O(n), and the worst case is O(nlogn)|||The best case is O(n), and the worst case is O(nlogn)"
+              "text": "The best case is O(n), and the worst case is O(nlogn)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(nlogn)"
             },
             {
-              "text": "The best case is O(nlogn), and the worst case is O(n^2)|||The best case is O(nlogn), and the worst case is O(n^2)"
+              "text": "The best case is O(nlogn), and the worst case is O(n^2)|||Trường hợp tốt nhất là O(nlogn), trường hợp xấu nhất là O(n^2)"
             },
             {
-              "text": "The best case is O(n), and the worst case is O(n^2)|||The best case is O(n), and the worst case is O(n^2)"
+              "text": "The best case is O(n), and the worst case is O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(n^2)"
             }
           ],
           "correctIndexes": [
@@ -862,7 +862,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The graph is two &quot;diamond&quot; shapes (a rectangle plus its diagonal, forming two triangles sharing an edge) joined by a single edge {c,e} — a classic bridge/barbell pattern.<br/>Left diamond {a,b,c,d}: edges a-d, a-b, b-d, b-c, c-d form two triangles (a-b-d and b-c-d) sharing edge b-d, so every edge in this piece lies on a cycle -&gt; none of them is a bridge.<br/>Right diamond {e,f,g,h}: edges e-f, e-g, f-g, g-h, e-h similarly form two triangles (e-f-g and e-g-h) sharing edge e-g -&gt; none of them is a bridge either.<br/>The single edge {c,e} connects these two otherwise-2-edge-connected pieces; removing it disconnects the graph into two components, so {c,e} is the (unique) cut-edge. (Confirmed against multiple sibling decks with the identical graph pattern.) Answer: A.</p></div><div class=\"ml-vi\"><p>Đồ thị gồm hai hình &quot;thoi&quot; (một hình chữ nhật cộng đường chéo của nó, tạo thành hai tam giác chung một cạnh) được nối với nhau bằng đúng một cạnh {c,e} — một mẫu cầu nối/hình quả tạ (bridge/barbell) kinh điển.<br/>Hình thoi trái {a,b,c,d}: các cạnh a-d, a-b, b-d, b-c, c-d tạo thành hai tam giác (a-b-d và b-c-d) chung cạnh b-d, nên mọi cạnh trong phần này đều nằm trên một chu trình -&gt; không cạnh nào là cầu.<br/>Hình thoi phải {e,f,g,h}: các cạnh e-f, e-g, f-g, g-h, e-h tương tự tạo thành hai tam giác (e-f-g và e-g-h) chung cạnh e-g -&gt; cũng không cạnh nào là cầu.<br/>Cạnh duy nhất {c,e} nối hai phần đã liên thông-2-cạnh này lại; bỏ cạnh đó đi sẽ tách đồ thị thành hai thành phần, nên {c,e} là cạnh cắt (duy nhất). (Đã đối chiếu với nhiều đề khác có cùng mẫu đồ thị.) Đáp án: A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The graph is two &quot;diamond&quot; shapes (a rectangle plus its diagonal, forming two triangles sharing an edge) joined by a single edge {c,e} — a classic bridge/barbell pattern.<br/>Left diamond {a,b,c,d}: edges a-d, a-b, b-d, b-c, c-d form two triangles (a-b-d and b-c-d) sharing edge b-d, so every edge in this piece lies on a cycle -&gt; none of them is a bridge.<br/>Right diamond {e,f,g,h}: edges e-f, e-g, f-g, g-h, e-h similarly form two triangles (e-f-g and e-g-h) sharing edge e-g -&gt; none of them is a bridge either.<br/>The single edge {c,e} connects these two otherwise-2-edge-connected pieces; removing it disconnects the graph into two components, so {c,e} is the (unique) cut-edge.  Answer: A.</p></div><div class=\"ml-vi\"><p>Đồ thị gồm hai hình &quot;thoi&quot; (một hình chữ nhật cộng đường chéo của nó, tạo thành hai tam giác chung một cạnh) được nối với nhau bằng đúng một cạnh {c,e} — một mẫu cầu nối/hình quả tạ (bridge/barbell) kinh điển.<br/>Hình thoi trái {a,b,c,d}: các cạnh a-d, a-b, b-d, b-c, c-d tạo thành hai tam giác (a-b-d và b-c-d) chung cạnh b-d, nên mọi cạnh trong phần này đều nằm trên một chu trình -&gt; không cạnh nào là cầu.<br/>Hình thoi phải {e,f,g,h}: các cạnh e-f, e-g, f-g, g-h, e-h tương tự tạo thành hai tam giác (e-f-g và e-g-h) chung cạnh e-g -&gt; cũng không cạnh nào là cầu.<br/>Cạnh duy nhất {c,e} nối hai phần đã liên thông-2-cạnh này lại; bỏ cạnh đó đi sẽ tách đồ thị thành hai thành phần, nên {c,e} là cạnh cắt (duy nhất). (Đã đối chiếu với nhiều đề khác có cùng mẫu đồ thị.) Đáp án: A.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -934,7 +934,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The statement mentions only ONE link — &quot;a link to the next element&quot;. A doubly linked list has TWO links (next and previous), so it doesn&#39;t match. A binary search tree&#39;s nodes link to children, not to &quot;the next element&quot; in a linear sense. This single-link, next-only description matches a singly linked list. (Confirmed against a sibling deck with the identical question.) Answer: C.</p></div><div class=\"ml-vi\"><p>Phát biểu chỉ nhắc tới MỘT liên kết — &quot;một liên kết tới phần tử tiếp theo&quot;. Danh sách liên kết đôi có HAI liên kết (next và previous), nên không khớp. Node của cây tìm kiếm nhị phân liên kết tới các con, không phải &quot;phần tử tiếp theo&quot; theo nghĩa tuyến tính. Mô tả chỉ có một liên kết, chỉ trỏ tới phần tử kế tiếp này khớp với danh sách liên kết đơn. (Đã đối chiếu với một đề khác có cùng câu hỏi.) Đáp án: C.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The statement mentions only ONE link — &quot;a link to the next element&quot;. A doubly linked list has TWO links (next and previous), so it doesn&#39;t match. A binary search tree&#39;s nodes link to children, not to &quot;the next element&quot; in a linear sense. This single-link, next-only description matches a singly linked list.  Answer: C.</p></div><div class=\"ml-vi\"><p>Phát biểu chỉ nhắc tới MỘT liên kết — &quot;một liên kết tới phần tử tiếp theo&quot;. Danh sách liên kết đôi có HAI liên kết (next và previous), nên không khớp. Node của cây tìm kiếm nhị phân liên kết tới các con, không phải &quot;phần tử tiếp theo&quot; theo nghĩa tuyến tính. Mô tả chỉ có một liên kết, chỉ trỏ tới phần tử kế tiếp này khớp với danh sách liên kết đơn. (Đã đối chiếu với một đề khác có cùng câu hỏi.) Đáp án: C.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -967,22 +967,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q40.png",
           "options": [
             {
-              "text": "In all cases the selection sort is O(n^2).|||In all cases the selection sort is O(n^2)."
+              "text": "In all cases the selection sort is O(n^2).|||Trong mọi trường hợp, selection sort là O(n^2)."
             },
             {
-              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(n).|||In the worst case the selection sort is O(n^2), in the best case it is O(n)."
+              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(n).|||Trong trường hợp xấu nhất, selection sort là O(n^2); trong trường hợp tốt nhất là O(n)."
             },
             {
-              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(nlog n).|||In the worst case the selection sort is O(n^2), in the best case it is O(nlog n)."
+              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(nlog n).|||Trong trường hợp xấu nhất, selection sort là O(n^2); trong trường hợp tốt nhất là O(nlog n)."
             },
             {
-              "text": "In the average case the selection sort is O(n^2), in the best case it is O(nlog n).|||In the average case the selection sort is O(n^2), in the best case it is O(nlog n)."
+              "text": "In the average case the selection sort is O(n^2), in the best case it is O(nlog n).|||Trong trường hợp trung bình, selection sort là O(n^2); trong trường hợp tốt nhất là O(nlog n)."
             }
           ],
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Selection sort always scans the entire remaining unsorted portion to find the minimum on every pass, regardless of whether the array is already sorted or not — there is no early-exit that makes a sorted input faster. So it is O(n^2) in the best, average, AND worst case alike. (Confirmed against a sibling deck with the identical question.) Answer: A.</p></div><div class=\"ml-vi\"><p>Selection sort luôn duyệt toàn bộ phần chưa sắp xếp còn lại để tìm phần tử nhỏ nhất ở mỗi lượt, bất kể mảng đã được sắp sẵn hay chưa — không có cơ chế thoát sớm nào giúp đầu vào đã sắp xếp chạy nhanh hơn. Vì vậy nó là O(n^2) ở cả trường hợp tốt nhất, trung bình, LẪN xấu nhất. (Đã đối chiếu với một đề khác có cùng câu hỏi.) Đáp án: A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Selection sort always scans the entire remaining unsorted portion to find the minimum on every pass, regardless of whether the array is already sorted or not — there is no early-exit that makes a sorted input faster. So it is O(n^2) in the best, average, AND worst case alike.  Answer: A.</p></div><div class=\"ml-vi\"><p>Selection sort luôn duyệt toàn bộ phần chưa sắp xếp còn lại để tìm phần tử nhỏ nhất ở mỗi lượt, bất kể mảng đã được sắp sẵn hay chưa — không có cơ chế thoát sớm nào giúp đầu vào đã sắp xếp chạy nhanh hơn. Vì vậy nó là O(n^2) ở cả trường hợp tốt nhất, trung bình, LẪN xấu nhất. (Đã đối chiếu với một đề khác có cùng câu hỏi.) Đáp án: A.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -991,22 +991,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q41.png",
           "options": [
             {
-              "text": "It creates new node with value x at the middle of the list.|||It creates new node with value x at the middle of the list."
+              "text": "It creates new node with value x at the middle of the list.|||Nó tạo một node mới với giá trị x ở giữa danh sách."
             },
             {
-              "text": "It inserts new node with value x after the last node.|||It inserts new node with value x after the last node."
+              "text": "It inserts new node with value x after the last node.|||Nó chèn một node mới với giá trị x  sau node cuối cùng."
             },
             {
-              "text": "It replaces the last node with new node with value x.|||It replaces the last node with new node with value x."
+              "text": "It replaces the last node with new node with value x.|||Nó thay thế node cuối cùng bằng một node mới có giá trị x."
             },
             {
-              "text": "It inserts new node with value x before the last node.|||It inserts new node with value x before the last node."
+              "text": "It inserts new node with value x before the last node.|||Nó chèn một node mới với giá trị x  trước node cuối cùng."
             }
           ],
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>f = tail.prev is the node just before the current last node. The new node q is linked in BETWEEN f and tail (f -&gt; q -&gt; tail), so q becomes the new second-to-last node while tail itself is untouched and remains the last node. This inserts x right before the last node. (Confirmed against a sibling deck with the identical code and question.) Answer: D.</p></div><div class=\"ml-vi\"><p>f = tail.prev là node ngay trước node cuối hiện tại. Node mới q được nối vào GIỮA f và tail (f -&gt; q -&gt; tail), nên q trở thành node áp chót mới, còn tail vẫn không đổi và vẫn là node cuối cùng. Điều này chèn x ngay trước node cuối cùng. (Đã đối chiếu với một đề khác có cùng đoạn mã và câu hỏi.) Đáp án: D.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>f = tail.prev is the node just before the current last node. The new node q is linked in BETWEEN f and tail (f -&gt; q -&gt; tail), so q becomes the new second-to-last node while tail itself is untouched and remains the last node. This inserts x right before the last node.  Answer: D.</p></div><div class=\"ml-vi\"><p>f = tail.prev là node ngay trước node cuối hiện tại. Node mới q được nối vào GIỮA f và tail (f -&gt; q -&gt; tail), nên q trở thành node áp chót mới, còn tail vẫn không đổi và vẫn là node cuối cùng. Điều này chèn x ngay trước node cuối cùng. (Đã đối chiếu với một đề khác có cùng đoạn mã và câu hỏi.) Đáp án: D.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1063,22 +1063,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q44.png",
           "options": [
             {
-              "text": "Bucket is a linked list which holds items in the hash table.|||Bucket is a linked list which holds items in the hash table."
+              "text": "Bucket is a linked list which holds items in the hash table.|||Bucket là một danh sách liên kết chứa các phần tử trong bảng băm."
             },
             {
-              "text": "A bucket is a block of space which is large enough to store all colliding items.|||A bucket is a block of space which is large enough to store all colliding items."
+              "text": "A bucket is a block of space which is large enough to store all colliding items.|||Một bucket là một khối không gian đủ lớn để chứa tất cả các phần tử đụng độ."
             },
             {
-              "text": "Colliding elements in the same position in the hash table are placed on a bucket associated with that position.|||Colliding elements in the same position in the hash table are placed on a bucket associated with that position."
+              "text": "Colliding elements in the same position in the hash table are placed on a bucket associated with that position.|||Các phần tử đụng độ tại cùng một vị trí trong bảng băm được đặt vào một bucket gắn với vị trí đó."
             },
             {
-              "text": "All of the statements are incorrect.|||All of the statements are incorrect."
+              "text": "All of the statements are incorrect.|||Tất cả các phát biểu trên đều sai."
             }
           ],
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Bucket addressing is the general technique: each slot (position) of the hash table is associated with a bucket that can hold multiple colliding items. Option A is too narrow — a bucket doesn&#39;t have to be implemented as a linked list specifically. Option B is misleading — a bucket usually has a fixed, limited capacity, not one guaranteed to be &quot;large enough&quot; for everything. Option C states the general mechanism correctly and neutrally. (Confirmed against a sibling deck with the identical question.) Answer: C.</p></div><div class=\"ml-vi\"><p>Địa chỉ hoá theo giỏ (bucket addressing) là kỹ thuật chung: mỗi vị trí (ô) của bảng băm gắn với một bucket có thể chứa nhiều phần tử đụng độ. Phương án A quá hẹp — bucket không nhất thiết phải cài đặt bằng danh sách liên kết. Phương án B gây hiểu nhầm — bucket thường có dung lượng cố định, giới hạn, chứ không đảm bảo &quot;đủ lớn&quot; cho mọi trường hợp. Phương án C mô tả đúng và tổng quát cơ chế này. (Đã đối chiếu với một đề khác có cùng câu hỏi.) Đáp án: C.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Bucket addressing is the general technique: each slot (position) of the hash table is associated with a bucket that can hold multiple colliding items. Option A is too narrow — a bucket doesn&#39;t have to be implemented as a linked list specifically. Option B is misleading — a bucket usually has a fixed, limited capacity, not one guaranteed to be &quot;large enough&quot; for everything. Option C states the general mechanism correctly and neutrally.  Answer: C.</p></div><div class=\"ml-vi\"><p>Địa chỉ hoá theo giỏ (bucket addressing) là kỹ thuật chung: mỗi vị trí (ô) của bảng băm gắn với một bucket có thể chứa nhiều phần tử đụng độ. Phương án A quá hẹp — bucket không nhất thiết phải cài đặt bằng danh sách liên kết. Phương án B gây hiểu nhầm — bucket thường có dung lượng cố định, giới hạn, chứ không đảm bảo &quot;đủ lớn&quot; cho mọi trường hợp. Phương án C mô tả đúng và tổng quát cơ chế này. (Đã đối chiếu với một đề khác có cùng câu hỏi.) Đáp án: C.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1117,13 +1117,13 @@ export default {
               "text": "In a singly-linked list there is no efficient way to insert a node before a given node in the middle of the list (the action is considered efficient if it&#39;s complexity is O(1)).|||In a singly-linked list there is no efficient way to insert a node before a given node in the middle of the list (the action is considered efficient if it&#39;s complexity is O(1))."
             },
             {
-              "text": "In a singly-linked list we can insert a node after a given node with time complexity O(1)|||In a singly-linked list we can insert a node after a given node with time complexity O(1)"
+              "text": "In a singly-linked list we can insert a node after a given node with time complexity O(1)|||Trong danh sách liên kết đơn, ta có thể chèn một node sau một node cho trước với độ phức tạp O(1)"
             },
             {
-              "text": "In a singly-linked list we can insert a node after a given node with time complexity O(n)|||In a singly-linked list we can insert a node after a given node with time complexity O(n)"
+              "text": "In a singly-linked list we can insert a node after a given node with time complexity O(n)|||Trong danh sách liên kết đơn, ta có thể chèn một node sau một node cho trước với độ phức tạp O(n)"
             },
             {
-              "text": "In a singly-linked list we can insert a node before a given node in the middle of the list with complexity O(1)|||In a singly-linked list we can insert a node before a given node in the middle of the list with complexity O(1)"
+              "text": "In a singly-linked list we can insert a node before a given node in the middle of the list with complexity O(1)|||Trong danh sách liên kết đơn, ta có thể chèn một nút vào trước một nút cho trước ở giữa danh sách với độ phức tạp O(1)"
             }
           ],
           "correctIndexes": [

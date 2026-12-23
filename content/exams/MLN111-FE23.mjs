@@ -88,7 +88,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Marxism was not founded by Marx alone but jointly created by both Marx and Engels. Saying it was founded &quot;by C. Marx&quot; omits Engels&#39;s role and is therefore the inaccurate statement. Cross-checked against identical questions in sibling decks (FE1 n2, FE2 n4), same answer.</p></div><div class=\"ml-vi\"><p>Chủ nghĩa Mác không phải do một mình C.Mác sáng lập mà là công trình sáng tạo chung của C.Mác và Ph.Ăngghen. Nói &quot;do C.Mác sáng lập&quot; là bỏ sót vai trò của Ăngghen nên đây là câu diễn đạt chưa chuẩn xác. Đã đối chiếu với câu hỏi giống hệt ở các đề song sinh (FE1 câu 2, FE2 câu 4), cùng đáp án.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Marxism was not founded by Marx alone but jointly created by both Marx and Engels. Saying it was founded &quot;by C. Marx&quot; omits Engels&#39;s role and is therefore the inaccurate statement. </p></div><div class=\"ml-vi\"><p>Chủ nghĩa Mác không phải do một mình C.Mác sáng lập mà là công trình sáng tạo chung của C.Mác và Ph.Ăngghen. Nói &quot;do C.Mác sáng lập&quot; là bỏ sót vai trò của Ăngghen nên đây là câu diễn đạt chưa chuẩn xác. Đã đối chiếu với câu hỏi giống hệt ở các đề song sinh (FE1 câu 2, FE2 câu 4), cùng đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -112,7 +112,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Marxism arose from three groups of premises: socio-economic (development of capitalism and the working class), natural-science (cell theory, conservation of energy, Darwin&#39;s theory of evolution), and theoretical (German classical philosophy, English classical political economy, French utopian socialism). Matches identical questions in sibling decks (FE9 n10/n11, FE1 n1).</p></div><div class=\"ml-vi\"><p>Chủ nghĩa Mác ra đời trên cơ sở ba nhóm tiền đề: kinh tế - xã hội, khoa học tự nhiên, và lý luận (triết học cổ điển Đức, kinh tế chính trị học cổ điển Anh, chủ nghĩa xã hội không tưởng Pháp). Khớp với câu hỏi giống hệt ở các đề song sinh (FE9 câu 10/11, FE1 câu 1).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Marxism arose from three groups of premises: socio-economic (development of capitalism and the working class), natural-science (cell theory, conservation of energy, Darwin&#39;s theory of evolution), and theoretical (German classical philosophy, English classical political economy, French utopian socialism). </p></div><div class=\"ml-vi\"><p>Chủ nghĩa Mác ra đời trên cơ sở ba nhóm tiền đề: kinh tế - xã hội, khoa học tự nhiên, và lý luận (triết học cổ điển Đức, kinh tế chính trị học cổ điển Anh, chủ nghĩa xã hội không tưởng Pháp). Khớp với câu hỏi giống hệt ở các đề song sinh (FE9 câu 10/11, FE1 câu 1).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1404,7 +1404,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The deep origin of social movement and development is the contradiction between the forces and relations of production; class struggle is one of the major, direct driving forces of that movement, not its ultimate &quot;origin&quot; or &quot;main cause&quot;. Confirmed identical to sibling deck (FE n9), same three-option layout (no option D in the original source).</p></div><div class=\"ml-vi\"><p>Nguồn gốc sâu xa của vận động, phát triển xã hội là mâu thuẫn giữa lực lượng sản xuất và quan hệ sản xuất; đấu tranh giai cấp là một trong những động lực chủ yếu, trực tiếp thúc đẩy vận động đó, chứ không phải là &quot;nguồn gốc&quot; hay &quot;nguyên nhân chủ yếu&quot; tuyệt đối. Đã xác nhận trùng với đề song sinh (FE câu 9), cùng chỉ có 3 phương án (không có phương án D trong ảnh gốc).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The deep origin of social movement and development is the contradiction between the forces and relations of production; class struggle is one of the major, direct driving forces of that movement, not its ultimate &quot;origin&quot; or &quot;main cause&quot;. Confirmed identical to sibling deck (FE n9), same three-option layout (no option D in the original source).</p></div><div class=\"ml-vi\"><p>Nguồn gốc sâu xa của vận động, phát triển xã hội là mâu thuẫn giữa lực lượng sản xuất và quan hệ sản xuất; đấu tranh giai cấp là một trong những động lực chủ yếu, trực tiếp thúc đẩy vận động đó, chứ không phải là &quot;nguồn gốc&quot; hay &quot;nguyên nhân chủ yếu&quot; tuyệt đối. Đã xác nhận trùng với đề song sinh (FE câu 9), cùng chỉ có 3 phương án.</p></div>"
         },
         {
           "kind": "MCQ",

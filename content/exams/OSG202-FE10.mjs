@@ -246,7 +246,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/OSG202/D10/q10.png",
           "options": [
             {
-              "text": "First Come First Served|||First Come First Served"
+              "text": "First Come First Served|||Đến trước phục vụ trước (First Come First Served)"
             },
             {
               "text": "Shortest Job First|||Shortest Job First"

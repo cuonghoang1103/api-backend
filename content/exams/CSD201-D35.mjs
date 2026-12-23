@@ -544,16 +544,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D35/q23.png",
           "options": [
             {
-              "text": "It removes the last element of the list|||It removes the last element of the list"
+              "text": "It removes the last element of the list|||Nó xoá phần tử cuối cùng của danh sách"
             },
             {
-              "text": "It removes the first element of the list|||It removes the first element of the list"
+              "text": "It removes the first element of the list|||Nó xoá phần tử đầu tiên của danh sách"
             },
             {
-              "text": "It removes the second element of the list|||It removes the second element of the list"
+              "text": "It removes the second element of the list|||Nó xoá phần tử thứ hai của danh sách"
             },
             {
-              "text": "It returns the first element of the list|||It returns the first element of the list"
+              "text": "It returns the first element of the list|||Nó chỉ trả về phần tử đầu tiên của danh sách (không xoá)"
             }
           ],
           "correctIndexes": [
@@ -872,9 +872,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Insert sequentially using BST rules: 6 root. 7&gt;6 -&gt; right of 6. 3&lt;6 -&gt; left of 6. 1&lt;6,&lt;3 -&gt; left of 3. 2&lt;6,&lt;3,&gt;1 -&gt; right of 1. 5&lt;6,&gt;3 -&gt; right of 3. 8&gt;6,&gt;7 -&gt; right of 7.<br/>Resulting tree: 6(left=3(left=1(right=2), right=5), right=7(right=8)).<br/>BFS level order: level0=6; level1=3,7; level2=1,5,8; level3=2 -&gt; 6, 3, 7, 1, 5, 8, 2. Answer: A.</p></div><div class=\"ml-vi\"><p>Chèn lần lượt theo quy tắc BST: 6 là gốc. 7&gt;6 -&gt; phải của 6. 3&lt;6 -&gt; trái của 6. 1&lt;6,&lt;3 -&gt; trái của 3. 2&lt;6,&lt;3,&gt;1 -&gt; phải của 1. 5&lt;6,&gt;3 -&gt; phải của 3. 8&gt;6,&gt;7 -&gt; phải của 7.<br/>Cây kết quả: 6(trái=3(trái=1(phải=2), phải=5), phải=7(phải=8)).<br/>Duyệt theo chiều rộng: mức0=6; mức1=3,7; mức2=1,5,8; mức3=2 -&gt; 6, 3, 7, 1, 5, 8, 2. Đáp án: A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Build the tree: 6 is the root; 7 goes right; 3 goes left; 1 goes left of 3; 2 goes right of 1; 5 goes right of 3; 8 goes right of 7. Read level by level: 6, then 3 and 7, then 1, 5 and 8, then 2.</p></div><div class=\"ml-vi\"><p>Dựng cây: 6 là gốc; 7 bên phải; 3 bên trái; 1 bên trái của 3; 2 bên phải của 1; 5 bên phải của 3; 8 bên phải của 7. Đọc từng tầng: 6, rồi 3 và 7, rồi 1, 5 và 8, cuối cùng là 2.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1204,7 +1204,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Array a = {2,4,6,8,10,12,14,16} (indices 0..7). Call 1: binarySearch(a,7,2,5): k=(2+5)/2=3, a[3]=8, 8!=7, 7&lt;8 so recurse to (2,2).<br/>Call 2: binarySearch(a,7,2,2): k=(2+2)/2=2, a[2]=6, 6!=7, 7&lt;6 is false so recurse to (3,2).<br/>Call 3: binarySearch(a,7,3,2): low(3)&gt;high(2), return -1.<br/>Total calls including the original call = 3. Answer: A. (Same question as Q1 in this deck.)</p></div><div class=\"ml-vi\"><p>Mảng a = {2,4,6,8,10,12,14,16} (chỉ số 0..7). Lượt gọi 1: binarySearch(a,7,2,5): k=(2+5)/2=3, a[3]=8, 8!=7, 7&lt;8 nên đệ quy tới (2,2).<br/>Lượt gọi 2: binarySearch(a,7,2,2): k=(2+2)/2=2, a[2]=6, 6!=7, 7&lt;6 sai nên đệ quy tới (3,2).<br/>Lượt gọi 3: binarySearch(a,7,3,2): low(3)&gt;high(2), trả về -1.<br/>Tổng số lượt gọi kể cả lượt gốc = 3. Đáp án: A. (Trùng với câu 1 trong đề này.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Array a = {2,4,6,8,10,12,14,16} (indices 0..7). Call 1: binarySearch(a,7,2,5): k=(2+5)/2=3, a[3]=8, 8!=7, 7&lt;8 so recurse to (2,2).<br/>Call 2: binarySearch(a,7,2,2): k=(2+2)/2=2, a[2]=6, 6!=7, 7&lt;6 is false so recurse to (3,2).<br/>Call 3: binarySearch(a,7,3,2): low(3)&gt;high(2), return -1.<br/>Total calls including the original call = 3. Answer: A. </p></div><div class=\"ml-vi\"><p>Mảng a = {2,4,6,8,10,12,14,16} (chỉ số 0..7). Lượt gọi 1: binarySearch(a,7,2,5): k=(2+5)/2=3, a[3]=8, 8!=7, 7&lt;8 nên đệ quy tới (2,2).<br/>Lượt gọi 2: binarySearch(a,7,2,2): k=(2+2)/2=2, a[2]=6, 6!=7, 7&lt;6 sai nên đệ quy tới (3,2).<br/>Lượt gọi 3: binarySearch(a,7,3,2): low(3)&gt;high(2), trả về -1.<br/>Tổng số lượt gọi kể cả lượt gốc = 3. Đáp án: A. (Trùng với câu 1 trong đề này.)</p></div>"
         }
       ]
     }

@@ -281,9 +281,10 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            0,
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The main driver for wireless is that it needs no cable plant: deployment is fast and cheap (option C is plainly false - wireless is MORE vulnerable to noise/interference). Note that B is also a genuine advantage, so the item is ambiguous as a single-answer question.</p></div><div class=\"ml-vi\"><p>Ưu điểm chính của không dây là không phải đi cáp: triển khai nhanh và rẻ (phương án C sai hẳn — không dây dễ bị nhiễu hơn). Lưu ý B cũng là một ưu điểm thật, nên câu này mơ hồ khi chỉ được chọn một đáp án.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Wireless is easy and cheap to install because there is no cable, and it lets personal and mobile devices connect. It is not more reliable: noise and interference affect it more than a cable. Another paper with this question says &quot;Choose 2 answers&quot;.</p></div><div class=\"ml-vi\"><p>Không dây thì lắp dễ và rẻ vì không phải kéo cáp, lại cho thiết bị cá nhân và di động kết nối. Nó không đáng tin cậy hơn: nhiễu ảnh hưởng tới nó nhiều hơn cáp. Đề khác có câu này ghi &quot;Choose 2 answers&quot;.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1104,9 +1105,10 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            0,
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>IPv6 explicitly allows one interface to hold many addresses (link-local, global, anycast...). B is false - the FIRST 64 bits are the network prefix and the LAST 64 bits are the interface ID; D is false - leading zeros may be omitted. (Cisco documentation also lists C as true, which makes this item ambiguous as single-answer.)</p></div><div class=\"ml-vi\"><p>IPv6 cho phép một giao diện mang nhiều địa chỉ (link-local, global, anycast...). B sai — 64 bit ĐẦU là tiền tố mạng, 64 bit CUỐI mới là interface ID; D sai — số 0 đứng đầu được phép lược bỏ. (Tài liệu Cisco cũng ghi C là đúng, nên câu này mơ hồ khi chỉ chọn một đáp án.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>One interface can hold several IPv6 addresses (link-local, global, multicast). The first 64 bits are the network prefix, not the interface ID, and leading zeros may be dropped. The loopback statement is the expected second answer; strictly, ::1 belongs to the whole machine, not to every interface. Another paper with this question says &quot;Choose 2 answers&quot;.</p></div><div class=\"ml-vi\"><p>Một giao diện giữ được nhiều địa chỉ IPv6 (link-local, global, multicast). 64 bit đầu là phần mạng, không phải interface ID, và số 0 ở đầu được bỏ. Ý về loopback là đáp án thứ hai mà đề muốn; nói chặt chẽ thì ::1 thuộc về cả máy, không phải mỗi giao diện có một cái. Đề khác có câu này ghi &quot;Choose 2 answers&quot;.</p></div>"
         },
         {
           "kind": "MCQ",

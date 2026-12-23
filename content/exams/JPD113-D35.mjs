@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>ここのか (kokonoka) means &quot;the 9th day&quot; and is written 九日. Source UI showed A, B, C all pre-checked simultaneously despite &quot;Choose 1 answer&quot; — clearly a broken/artifact key, not a real answer; derived independently as B (九日).</p></div><div class=\"ml-vi\"><p>ここのか nghĩa là &quot;ngày mùng 9&quot;, viết là 九日. Giao diện nguồn tô chọn đồng thời cả A, B, C dù đề ghi &quot;Choose 1 answer&quot; — rõ ràng là lỗi hiển thị, không phải đáp án thật; tự suy luận độc lập ra đáp án B (九日).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>ここのか (kokonoka) means &quot;the 9th day&quot; and is written 九日. Source UI showed A, B, C all pre-checked simultaneously despite &quot;Choose 1 answer&quot; — clearly a broken/artifact key, not a real answer; derived independently as B (九日).</p></div><div class=\"ml-vi\"><p>ここのか nghĩa là &quot;ngày mùng 9&quot;, viết là 九日. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -277,7 +277,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The intended word is 電子辞書 (でんしじしょ, &quot;electronic dictionary&quot;), commonly called &quot;kim từ điển&quot; in Vietnamese. The source image shows an extra し (でんししじしょ), likely a source typo; transcribed verbatim as shown. Answer A.</p></div><div class=\"ml-vi\"><p>Từ gốc dự định là 電子辞書 (でんしじしょ, &quot;từ điển điện tử&quot;), tiếng Việt thường gọi là &quot;kim từ điển&quot;. Ảnh nguồn có thêm một chữ し (でんししじしょ), khả năng là lỗi đánh máy của nguồn; chép nguyên văn như hiển thị. Đáp án A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The intended word is 電子辞書 (でんしじしょ, &quot;electronic dictionary&quot;), commonly called &quot;kim từ điển&quot; in Vietnamese. Answer A.</p></div><div class=\"ml-vi\"><p>Từ gốc dự định là 電子辞書 (でんしじしょ, &quot;từ điển điện tử&quot;), tiếng Việt thường gọi là &quot;kim từ điển&quot;. Đáp án A.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -589,7 +589,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;My name is Yamaguchi&quot; = 私の名前は やまぐちです — possessive の links 私 (I) to 名前 (name). The source UI had C (で) pre-checked, which is grammatically wrong (で cannot connect a pronoun to a possessed noun here); correct answer is D の.</p></div><div class=\"ml-vi\"><p>&quot;Tên tôi là Yamaguchi&quot; = 私の名前は　やまぐちです — trợ từ sở hữu の nối 私 (tôi) với 名前 (tên). Giao diện nguồn tô sẵn đáp án C (で), điều này sai ngữ pháp (で không thể nối đại từ với danh từ sở hữu ở đây); đáp án đúng là D の.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;My name is Yamaguchi&quot; = 私の名前は やまぐちです — possessive の links 私 (I) to 名前 (name). </p></div><div class=\"ml-vi\"><p>&quot;Tên tôi là Yamaguchi&quot; = 私の名前は　やまぐちです — trợ từ sở hữu の nối 私 (tôi) với 名前 (tên). Giao diện nguồn tô sẵn đáp án C (で), điều này sai ngữ pháp (で không thể nối đại từ với danh từ sở hữu ở đây); đáp án đúng là D の.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -613,7 +613,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>なんさい (&quot;how old&quot;) is written 何才. The source UI had D (可ナ, meaningless) pre-checked — clearly wrong; correct answer is A 何才.</p></div><div class=\"ml-vi\"><p>なんさい (&quot;bao nhiêu tuổi&quot;) viết là 何才. Giao diện nguồn tô sẵn đáp án D (可ナ, vô nghĩa) — rõ ràng sai; đáp án đúng là A 何才.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>なんさい (&quot;how old&quot;) is written 何才. </p></div><div class=\"ml-vi\"><p>なんさい (&quot;bao nhiêu tuổi&quot;) viết là 何才. Giao diện nguồn tô sẵn đáp án D (可ナ, vô nghĩa) — rõ ràng sai; đáp án đúng là A 何才.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -733,7 +733,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>八才 (&quot;8 years old&quot;) is read はっさい (with sokuon っ and unvoiced さ). The source UI had D (はっざい, wrongly voiced ざ) pre-checked; correct answer is C はっさい.</p></div><div class=\"ml-vi\"><p>八才 (&quot;8 tuổi&quot;) đọc là はっさい (có促音 っ và さ không đọc đục). Giao diện nguồn tô sẵn đáp án D (はっざい, sai vì đọc đục thành ざ); đáp án đúng là C はっさい.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>八才 (&quot;8 years old&quot;) is read はっさい (with sokuon っ and unvoiced さ). </p></div><div class=\"ml-vi\"><p>八才 (&quot;8 tuổi&quot;) đọc là はっさい (có促音 っ và さ không đọc đục). Giao diện nguồn tô sẵn đáp án D (はっざい, sai vì đọc đục thành ざ); đáp án đúng là C はっさい.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1074,7 +1074,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2222,
-          "prompt": "<div class=\"ml-en\"><p>Reading passage (PN=1) — read the passage below then answer the question. This image contains three sub-questions sharing one passage; sub-question 3 (about blank ①, highlighted as the active item in the source navigator) is transcribed as the primary question; sub-questions 1 and 2 are documented in the explanation.</p><p>私は たなかです。日本人です。私は かいしゃいんです。月曜日から金曜日まで、かいしゃへ いきます。あさ、ごぜん9時から ごご5時半まで かいしゃで＿＿＿①＿＿＿。土曜日のごぜん、しんぶんを＿＿＿②＿＿。ごご、うちでDVDを みます。日曜日、こうえんで テニスをします。</p><p>3) Chọn từ thích hợp điền vào chỗ trống ______①______</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn sau rồi trả lời các câu hỏi dưới đây (PN=1). Ảnh này gồm 3 câu hỏi con dùng chung một đoạn văn; câu hỏi con số 3 (về chỗ trống ①, được tô sáng là mục đang chọn trên thanh điều hướng nguồn) được chép làm câu chính; câu hỏi con 1 và 2 được ghi chú trong phần giải thích.</p><p>私は たなかです。日本人です。私は かいしゃいんです。月曜日から金曜日まで、かいしゃへ いきます。あさ、ごぜん9時から ごご5時半まで かいしゃで＿＿＿①＿＿＿。土曜日のごぜん、しんぶんを＿＿＿②＿＿。ごご、うちでDVDを みます。日曜日、こうえんで テニスをします。</p><p>3) Chọn từ thích hợp điền vào chỗ trống ______①______</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Reading passage (PN=1) — read the passage below then answer the question.</p><p>私は たなかです。日本人です。私は かいしゃいんです。月曜日から金曜日まで、かいしゃへ いきます。あさ、ごぜん9時から ごご5時半まで かいしゃで＿＿＿①＿＿＿。土曜日のごぜん、しんぶんを＿＿＿②＿＿。ごご、うちでDVDを みます。日曜日、こうえんで テニスをします。</p><p>3) Chọn từ thích hợp điền vào chỗ trống ______①______</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn sau rồi trả lời các câu hỏi dưới đây (PN=1).</p><p>私は たなかです。日本人です。私は かいしゃいんです。月曜日から金曜日まで、かいしゃへ いきます。あさ、ごぜん9時から ごご5時半まで かいしゃで＿＿＿①＿＿＿。土曜日のごぜん、しんぶんを＿＿＿②＿＿。ごご、うちでDVDを みます。日曜日、こうえんで テニスをします。</p><p>3) Chọn từ thích hợp điền vào chỗ trống ______①______</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D35/q45.png",
           "options": [
             {

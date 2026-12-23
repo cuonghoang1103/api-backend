@@ -624,13 +624,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D28/q27.png",
           "options": [
             {
-              "text": "Access. Constraint. Index. Data.|||Access. Constraint. Index. Data."
+              "text": "Access. Constraint. Index. Data.|||Truy cập (Access). Ràng buộc (Constraint). Chỉ mục (Index). Dữ liệu (Data)."
             },
             {
-              "text": "Access. Consistency. Isolation. Data|||Access. Consistency. Isolation. Data"
+              "text": "Access. Consistency. Isolation. Data|||Truy cập (Access). Nhất quán (Consistency). Cô lập (Isolation). Dữ liệu (Data)"
             },
             {
-              "text": "Atomicity. Consistency. Isolation. Durability|||Atomicity. Consistency. Isolation. Durability"
+              "text": "Atomicity. Consistency. Isolation. Durability|||Atomicity (tính nguyên tử). Consistency (tính nhất quán). Isolation (tính cô lập). Durability (tính bền vững)"
             },
             {
               "text": "None of the others|||Không phải các đáp án còn lại"
@@ -663,7 +663,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The commonly-taught informal guidelines for a good relational schema design include reducing redundant information in tuples (to avoid update anomalies), reducing NULL values in tuples (by separating frequently-NULL attributes into their own relation), and normalizing relations — typically to at least 3NF — to remove anomalies. This course&#39;s material presents all three together as design guidelines, so the intended answer is &quot;All of the others&quot;. (Note: strictly speaking, academic database theory treats &quot;always 3NF&quot; as a simplification/heuristic rather than an absolute rule — BCNF is sometimes preferred, and controlled de-normalization is sometimes justified for performance — but within the scope of this course&#39;s stated guidelines, all three are taught as correct. This matches how the same recurring question was resolved in the D21 deck of this same exam bank.)</p></div><div class=\"ml-vi\"><p>Các nguyên tắc phi hình thức thường được dạy để thiết kế tốt một lược đồ quan hệ gồm: giảm thông tin dư thừa trong các bộ (tránh dị thường cập nhật), giảm giá trị NULL trong các bộ (bằng cách tách các thuộc tính hay NULL ra một quan hệ riêng), và chuẩn hóa các quan hệ — thường tới ít nhất 3NF — để loại bỏ dị thường. Tài liệu môn học này trình bày cả ba cùng nhau như các nguyên tắc thiết kế, nên đáp án dự kiến là &quot;Tất cả các đáp án còn lại&quot;. (Ghi chú: về mặt lý thuyết học thuật, &quot;luôn đưa về 3NF&quot; chỉ là một sự đơn giản hóa/kinh nghiệm chứ không phải quy tắc tuyệt đối — đôi khi BCNF được ưu tiên hơn, và đôi khi phi chuẩn hóa có kiểm soát là hợp lý vì hiệu năng — nhưng trong phạm vi các nguyên tắc được nêu ở môn học này, cả ba đều được dạy là đúng. Điều này khớp với cách câu hỏi lặp lại y hệt này đã được giải trong đề D21 của cùng ngân hàng câu hỏi.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The commonly-taught informal guidelines for a good relational schema design include reducing redundant information in tuples (to avoid update anomalies), reducing NULL values in tuples (by separating frequently-NULL attributes into their own relation), and normalizing relations — typically to at least 3NF — to remove anomalies. This course&#39;s material presents all three together as design guidelines, so the intended answer is &quot;All of the others&quot;. (Note: strictly speaking, academic database theory treats &quot;always 3NF&quot; as a simplification/heuristic rather than an absolute rule — BCNF is sometimes preferred, and controlled de-normalization is sometimes justified for performance — but within the scope of this course&#39;s stated guidelines, all three are taught as correct. This matches how the same recurring question was resolved in the D21 deck of this same exam bank.)</p></div><div class=\"ml-vi\"><p>Các nguyên tắc phi hình thức thường được dạy để thiết kế tốt một lược đồ quan hệ gồm: giảm thông tin dư thừa trong các bộ (tránh dị thường cập nhật), giảm giá trị NULL trong các bộ (bằng cách tách các thuộc tính hay NULL ra một quan hệ riêng), và chuẩn hóa các quan hệ — thường tới ít nhất 3NF — để loại bỏ dị thường. Tài liệu môn học này trình bày cả ba cùng nhau như các nguyên tắc thiết kế, nên đáp án dự kiến là &quot;Tất cả các đáp án còn lại&quot;. </p></div>"
         },
         {
           "kind": "MCQ",

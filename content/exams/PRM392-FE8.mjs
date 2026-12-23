@@ -274,7 +274,7 @@ export default {
               "text": "read, update, delete|||read, update, delete"
             },
             {
-              "text": "create, read, update, delete|||create, read, update, delete"
+              "text": "create, read, update, delete|||tạo, đọc, cập nhật, xoá"
             },
             {
               "text": "read, delete|||read, delete"

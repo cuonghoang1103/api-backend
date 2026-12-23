@@ -243,7 +243,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>There are several methods for handling address collisions and each of them ____ of the hashing algorithm. (stem partly cut off)</p></div><div class=\"ml-vi\"><p>Có nhiều phương pháp xử lý va chạm địa chỉ và mỗi phương pháp đều ____ thuật toán băm. (đề bị cắt một phần)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>There are several methods for handling address collisions and each of them ____ of the hashing algorithm?</p></div><div class=\"ml-vi\"><p>Có nhiều phương pháp xử lý va chạm địa chỉ và mỗi phương pháp đó ____ với thuật toán băm?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSI104/FE13/q10.png",
           "options": [
             {

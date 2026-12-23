@@ -166,7 +166,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2083,
-          "prompt": "<div class=\"ml-en\"><p>The vendor contractor to write the initial scripts [ảnh mờ / đề gốc bị cắt — thân câu hỏi không đầy đủ; theo các phương án, đây là câu về công cụ kiểm thử hiệu năng]</p></div><div class=\"ml-vi\"><p>Nhà thầu/nhà cung cấp viết các kịch bản (script) ban đầu [đề gốc bị cắt — thân câu hỏi không đầy đủ; theo các phương án, đây là câu hỏi về công cụ kiểm thử hiệu năng]</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of the following is NOT a task of a performance testing tool? (The question sentence is broken in the original picture.)</p></div><div class=\"ml-vi\"><p>Việc nào sau đây KHÔNG phải của công cụ kiểm thử hiệu năng? (Ảnh đề gốc bị lỗi ở câu hỏi.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE23/q7.png",
           "options": [
             {
@@ -188,7 +188,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Stem is truncated/garbled. From the options, four (B-E) are capabilities of a performance-testing tool; Recovery testing is the odd one out, so it is the likely intended answer. Marked low confidence.</p></div><div class=\"ml-vi\"><p>Thân câu hỏi bị cắt/không rõ. Theo các phương án, bốn lựa chọn (B-E) là khả năng của công cụ kiểm thử hiệu năng; Kiểm thử phục hồi là lựa chọn khác biệt nên có thể là đáp án dự kiến. Đánh dấu độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Stem is truncated/garbled. From the options, four (B-E) are capabilities of a performance-testing tool; Recovery testing is the odd one out, so it is the likely intended answer. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Thân câu hỏi bị cắt/không rõ. Theo các phương án, bốn lựa chọn (B-E) là khả năng của công cụ kiểm thử hiệu năng; Kiểm thử phục hồi là lựa chọn khác biệt nên có thể là đáp án dự kiến. Đánh dấu độ tin cậy thấp.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

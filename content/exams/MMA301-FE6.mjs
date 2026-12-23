@@ -49,16 +49,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE6/q2.png",
           "options": [
             {
-              "text": "An API platform is a software system with integrated tools and processes that allow teams to effectively build, manage, publish, and consume APIs|||An API platform is a software system with integrated tools and processes that allow teams to effectively build, manage, publish, and consume APIs"
+              "text": "An API platform is a software system with integrated tools and processes that allow teams to effectively build, manage, publish, and consume APIs|||API platform là một hệ thống phần mềm với các công cụ và quy trình tích hợp, giúp các team xây dựng, quản lý, xuất bản và tiêu thụ API một cách hiệu quả"
             },
             {
-              "text": "An API platform helps API producers manage the entire API lifecycle - from design to production - while engaging directly with API consumers|||An API platform helps API producers manage the entire API lifecycle - from design to production - while engaging directly with API consumers"
+              "text": "An API platform helps API producers manage the entire API lifecycle - from design to production - while engaging directly with API consumers|||API platform giúp nhà cung cấp API quản lý toàn bộ vòng đời API - từ thiết kế đến production - đồng thời tương tác trực tiếp với người tiêu thụ API"
             },
             {
-              "text": "API platforms complement and enhance existing workflows through integrations with source code management tools, CI/CD pipelines, cloud infrastructure, and APM solutions|||API platforms complement and enhance existing workflows through integrations with source code management tools, CI/CD pipelines, cloud infrastructure, and APM solutions"
+              "text": "API platforms complement and enhance existing workflows through integrations with source code management tools, CI/CD pipelines, cloud infrastructure, and APM solutions|||API platform bổ trợ và nâng cao các quy trình làm việc hiện có thông qua tích hợp với công cụ quản lý mã nguồn, pipeline CI/CD, hạ tầng cloud, và các giải pháp APM"
             },
             {
-              "text": "API platforms are primarily used for managing user authentication and authorization tasks|||API platforms are primarily used for managing user authentication and authorization tasks"
+              "text": "API platforms are primarily used for managing user authentication and authorization tasks|||API platform chủ yếu được dùng để quản lý các tác vụ xác thực và phân quyền người dùng"
             }
           ],
           "correctIndexes": [
@@ -73,16 +73,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE6/q3.png",
           "options": [
             {
-              "text": "AsyncStorage uses a SQLite database to store key-value pairs on both iOS and Android|||AsyncStorage uses a SQLite database to store key-value pairs on both iOS and Android"
+              "text": "AsyncStorage uses a SQLite database to store key-value pairs on both iOS and Android|||AsyncStorage dùng cơ sở dữ liệu SQLite để lưu các cặp key-value trên cả iOS và Android"
             },
             {
-              "text": "AsyncStorage is an unencrypted, asynchronous, persistent, key-value storage system that is global to the app|||AsyncStorage is an unencrypted, asynchronous, persistent, key-value storage system that is global to the app"
+              "text": "AsyncStorage is an unencrypted, asynchronous, persistent, key-value storage system that is global to the app|||AsyncStorage là hệ thống lưu trữ key-value không mã hoá, bất đồng bộ, bền vững, và có phạm vi toàn app"
             },
             {
-              "text": "AsyncStorage stores data in a secure, encrypted format by default|||AsyncStorage stores data in a secure, encrypted format by default"
+              "text": "AsyncStorage stores data in a secure, encrypted format by default|||AsyncStorage lưu dữ liệu theo định dạng an toàn, mã hoá theo mặc định"
             },
             {
-              "text": "AsyncStorage automatically synchronizes stored data across devices using a cloud service|||AsyncStorage automatically synchronizes stored data across devices using a cloud service"
+              "text": "AsyncStorage automatically synchronizes stored data across devices using a cloud service|||AsyncStorage tự động đồng bộ dữ liệu lưu trữ giữa các thiết bị qua một dịch vụ cloud"
             }
           ],
           "correctIndexes": [
@@ -106,7 +106,7 @@ export default {
               "text": "Error saving data [error object]|||Error saving data [error object]"
             },
             {
-              "text": "No output, as AsyncStorage operations are non-blocking and asynchronous|||No output, as AsyncStorage operations are non-blocking and asynchronous"
+              "text": "No output, as AsyncStorage operations are non-blocking and asynchronous|||Không in ra gì, vì thao tác của AsyncStorage là bất đồng bộ và không chặn"
             }
           ],
           "correctIndexes": [
@@ -148,16 +148,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE6/q6.png",
           "options": [
             {
-              "text": "To define the layout of user interface components|||To define the layout of user interface components"
+              "text": "To define the layout of user interface components|||Để định nghĩa bố cục của các component giao diện"
             },
             {
-              "text": "To handle asynchronous JavaScript tasks|||To handle asynchronous JavaScript tasks"
+              "text": "To handle asynchronous JavaScript tasks|||Để xử lý các tác vụ JavaScript bất đồng bộ"
             },
             {
-              "text": "To interact with platform-specific APIs and functionalities|||To interact with platform-specific APIs and functionalities"
+              "text": "To interact with platform-specific APIs and functionalities|||Để tương tác với các API và chức năng đặc thù của nền tảng (platform-specific)"
             },
             {
-              "text": "To manage state and data flow within the application|||To manage state and data flow within the application"
+              "text": "To manage state and data flow within the application|||Để quản lý state và luồng dữ liệu trong ứng dụng"
             }
           ],
           "correctIndexes": [
@@ -172,16 +172,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE6/q7.png",
           "options": [
             {
-              "text": "Writing the native module in Objective-C or Swift|||Writing the native module in Objective-C or Swift"
+              "text": "Writing the native module in Objective-C or Swift|||Viết native module bằng Objective-C hoặc Swift"
             },
             {
-              "text": "Registering the module with RCTBridgeModule|||Registering the module with RCTBridgeModule"
+              "text": "Registering the module with RCTBridgeModule|||Đăng ký module với RCTBridgeModule"
             },
             {
-              "text": "Configuring the Xcode project to include the bridging header|||Configuring the Xcode project to include the bridging header"
+              "text": "Configuring the Xcode project to include the bridging header|||Cấu hình dự án Xcode để bao gồm bridging header"
             },
             {
-              "text": "Using RCT_EXPORT_METHOD to expose methods to JavaScript|||Using RCT_EXPORT_METHOD to expose methods to JavaScript"
+              "text": "Using RCT_EXPORT_METHOD to expose methods to JavaScript|||Dùng RCT_EXPORT_METHOD để expose các phương thức ra JavaScript"
             }
           ],
           "correctIndexes": [
@@ -196,16 +196,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE6/q8.png",
           "options": [
             {
-              "text": "React Native renders components using HTML markup|||React Native renders components using HTML markup"
+              "text": "React Native renders components using HTML markup|||React Native render component bằng thẻ HTML"
             },
             {
-              "text": "React Native renders components using platform-specific native components|||React Native renders components using platform-specific native components"
+              "text": "React Native renders components using platform-specific native components|||React Native render component bằng các component gốc của từng nền tảng"
             },
             {
-              "text": "React Native renders components using virtual DOM|||React Native renders components using virtual DOM"
+              "text": "React Native renders components using virtual DOM|||React Native render component bằng virtual DOM"
             },
             {
-              "text": "React Native renders components using Canvas API|||React Native renders components using Canvas API"
+              "text": "React Native renders components using Canvas API|||React Native render component bằng Canvas API"
             }
           ],
           "correctIndexes": [
@@ -229,7 +229,7 @@ export default {
               "text": "Hard to learn|||Hard to learn"
             },
             {
-              "text": "Limited access to device features|||Limited access to device features"
+              "text": "Limited access to device features|||Hạn chế truy cập tính năng thiết bị"
             }
           ],
           "correctIndexes": [
@@ -270,16 +270,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE6/q11.png",
           "options": [
             {
-              "text": "To display a list of items in a single column layout|||To display a list of items in a single column layout"
+              "text": "To display a list of items in a single column layout|||Để hiển thị danh sách item theo bố cục một cột duy nhất"
             },
             {
-              "text": "To display a list of items in a grid layout|||To display a list of items in a grid layout"
+              "text": "To display a list of items in a grid layout|||Để hiển thị danh sách item theo dạng lưới (grid)"
             },
             {
-              "text": "To create a carousel of images|||To create a carousel of images"
+              "text": "To create a carousel of images|||Để tạo carousel ảnh"
             },
             {
-              "text": "To display a list of items organized into sections|||To display a list of items organized into sections"
+              "text": "To display a list of items organized into sections|||Để hiển thị danh sách item được tổ chức theo từng section"
             }
           ],
           "correctIndexes": [
@@ -294,13 +294,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE6/q12.png",
           "options": [
             {
-              "text": "The purpose of SafeAreaView is to render content within the safe area boundaries of a device|||The purpose of SafeAreaView is to render content within the safe area boundaries of a device"
+              "text": "The purpose of SafeAreaView is to render content within the safe area boundaries of a device|||SafeAreaView dùng để hiển thị nội dung trong vùng an toàn của màn hình thiết bị"
             },
             {
-              "text": "SafeAreaView automatically adjusts the font size of text elements to ensure readability in different screen sizes|||SafeAreaView automatically adjusts the font size of text elements to ensure readability in different screen sizes"
+              "text": "SafeAreaView automatically adjusts the font size of text elements to ensure readability in different screen sizes|||SafeAreaView tự chỉnh cỡ chữ để dễ đọc trên các cỡ màn hình khác nhau"
             },
             {
-              "text": "SafeAreaView provides a secure environment for rendering sensitive user data|||SafeAreaView provides a secure environment for rendering sensitive user data"
+              "text": "SafeAreaView provides a secure environment for rendering sensitive user data|||SafeAreaView cung cấp môi trường bảo mật để hiển thị dữ liệu nhạy cảm của người dùng"
             },
             {
               "text": "All of the above|||All of the above"
@@ -366,16 +366,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE6/q15.png",
           "options": [
             {
-              "text": "It specifies the initial text value of the TextInput|||It specifies the initial text value of the TextInput"
+              "text": "It specifies the initial text value of the TextInput|||Nó chỉ định giá trị văn bản ban đầu của TextInput"
             },
             {
-              "text": "It triggers a callback function whenever the text in the TextInput changes|||It triggers a callback function whenever the text in the TextInput changes"
+              "text": "It triggers a callback function whenever the text in the TextInput changes|||Nó gọi một hàm callback mỗi khi văn bản trong TextInput thay đổi"
             },
             {
-              "text": "It sets the placeholder text for the TextInput|||It sets the placeholder text for the TextInput"
+              "text": "It sets the placeholder text for the TextInput|||Nó đặt văn bản gợi ý (placeholder) cho TextInput"
             },
             {
-              "text": "It controls the styling of the TextInput|||It controls the styling of the TextInput"
+              "text": "It controls the styling of the TextInput|||Nó điều khiển style của TextInput"
             }
           ],
           "correctIndexes": [
@@ -403,9 +403,10 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            2,
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>InputAccessoryView is an iOS-specific React Native component used to customize content that appears above the keyboard. DrawerLayoutAndroid and TouchableNativeFeedback (options A and B) are, as their names indicate, Android-only components - the opposite of what&#39;s asked. SafeAreaView (option D) is a cross-platform component usable on both iOS and Android, not an iOS-exclusive one.</p></div><div class=\"ml-vi\"><p>InputAccessoryView là component React Native đặc thù của iOS, dùng để tuỳ chỉnh nội dung hiển thị phía trên bàn phím. DrawerLayoutAndroid và TouchableNativeFeedback (phương án A và B) đúng như tên gọi là component chỉ dành cho Android - ngược với điều câu hỏi yêu cầu. SafeAreaView (phương án D) là component đa nền tảng, dùng được trên cả iOS và Android, không phải riêng iOS.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>InputAccessoryView and SafeAreaView are listed under &quot;iOS Components&quot;. DrawerLayoutAndroid and TouchableNativeFeedback work only on Android. Other papers with this question say &quot;Choose 2 answers&quot;. (React Native documentation.)</p></div><div class=\"ml-vi\"><p>InputAccessoryView và SafeAreaView nằm trong nhóm &quot;iOS Components&quot;. DrawerLayoutAndroid và TouchableNativeFeedback chỉ chạy trên Android. Đề khác có câu này ghi &quot;Choose 2 answers&quot;. (Tài liệu React Native.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -534,16 +535,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE6/q22.png",
           "options": [
             {
-              "text": "By using a ScrollView component with a map function to render each item|||By using a ScrollView component with a map function to render each item"
+              "text": "By using a ScrollView component with a map function to render each item|||Dùng component ScrollView cùng hàm map để render từng phần tử"
             },
             {
-              "text": "By defining a custom renderItem function and passing it to the FlatList component|||By defining a custom renderItem function and passing it to the FlatList component"
+              "text": "By defining a custom renderItem function and passing it to the FlatList component|||Định nghĩa hàm renderItem riêng rồi truyền vào component FlatList"
             },
             {
-              "text": "By manually iterating over the list of items and rendering each item individually|||By manually iterating over the list of items and rendering each item individually"
+              "text": "By manually iterating over the list of items and rendering each item individually|||Tự duyệt qua danh sách và render từng phần tử một"
             },
             {
-              "text": "By using a ListView component provided by third-party libraries|||By using a ListView component provided by third-party libraries"
+              "text": "By using a ListView component provided by third-party libraries|||Dùng component ListView của thư viện bên thứ ba"
             }
           ],
           "correctIndexes": [
@@ -582,16 +583,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE6/q24.png",
           "options": [
             {
-              "text": "The renderSectionHeader prop is a function which takes an item from the sections array and maps it to a React Element|||The renderSectionHeader prop is a function which takes an item from the sections array and maps it to a React Element"
+              "text": "The renderSectionHeader prop is a function which takes an item from the sections array and maps it to a React Element|||Prop renderSectionHeader là một hàm nhận vào một phần tử (item) từ mảng sections và ánh xạ nó thành một React Element"
             },
             {
-              "text": "The renderSectionHeader prop is used to render the footer for each section in a SectionList or FlatList component|||The renderSectionHeader prop is used to render the footer for each section in a SectionList or FlatList component"
+              "text": "The renderSectionHeader prop is used to render the footer for each section in a SectionList or FlatList component|||Prop renderSectionHeader dùng để render phần chân (footer) cho mỗi section trong component SectionList hoặc FlatList"
             },
             {
-              "text": "The renderSectionHeader prop is used to render the items within each section in a SectionList or FlatList component|||The renderSectionHeader prop is used to render the items within each section in a SectionList or FlatList component"
+              "text": "The renderSectionHeader prop is used to render the items within each section in a SectionList or FlatList component|||Prop renderSectionHeader dùng để render các item bên trong mỗi section trong component SectionList hoặc FlatList"
             },
             {
-              "text": "The renderSectionHeader prop is used to render the separator between sections in a SectionList or FlatList component|||The renderSectionHeader prop is used to render the separator between sections in a SectionList or FlatList component"
+              "text": "The renderSectionHeader prop is used to render the separator between sections in a SectionList or FlatList component|||Prop renderSectionHeader dùng để render phần phân cách (separator) giữa các section trong component SectionList hoặc FlatList"
             }
           ],
           "correctIndexes": [
@@ -702,16 +703,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE6/q29.png",
           "options": [
             {
-              "text": "To manage asynchronous tasks and side effects|||To manage asynchronous tasks and side effects"
+              "text": "To manage asynchronous tasks and side effects|||Để quản lý tác vụ bất đồng bộ và side effect"
             },
             {
-              "text": "To define the layout and styling of user interface components|||To define the layout and styling of user interface components"
+              "text": "To define the layout and styling of user interface components|||Để định nghĩa bố cục và style của các component giao diện"
             },
             {
-              "text": "To handle state management and data flow within the application|||To handle state management and data flow within the application"
+              "text": "To handle state management and data flow within the application|||Để xử lý quản lý state và luồng dữ liệu trong ứng dụng"
             },
             {
-              "text": "To interact with platform-specific APIs and functionalities|||To interact with platform-specific APIs and functionalities"
+              "text": "To interact with platform-specific APIs and functionalities|||Để tương tác với các API và chức năng đặc thù của nền tảng (platform-specific)"
             }
           ],
           "correctIndexes": [
@@ -726,16 +727,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE6/q30.png",
           "options": [
             {
-              "text": "By using the useReducer hook to create a custom reducer function and dispatch actions to update state|||By using the useReducer hook to create a custom reducer function and dispatch actions to update state"
+              "text": "By using the useReducer hook to create a custom reducer function and dispatch actions to update state|||Dùng hook useReducer để tạo một hàm reducer tuỳ chỉnh và dispatch các action để cập nhật state"
             },
             {
-              "text": "By using a combination of useState hooks to manage different slices of state separately|||By using a combination of useState hooks to manage different slices of state separately"
+              "text": "By using a combination of useState hooks to manage different slices of state separately|||Dùng kết hợp nhiều hook useState để quản lý riêng từng phần state khác nhau"
             },
             {
-              "text": "By implementing a custom state management solution using context and higher-order components|||By implementing a custom state management solution using context and higher-order components"
+              "text": "By implementing a custom state management solution using context and higher-order components|||Tự cài đặt giải pháp quản lý state tuỳ chỉnh bằng context và higher-order component"
             },
             {
-              "text": "By directly mutating the state object within functional components to update state|||By directly mutating the state object within functional components to update state"
+              "text": "By directly mutating the state object within functional components to update state|||Trực tiếp mutate object state bên trong functional component để cập nhật state"
             }
           ],
           "correctIndexes": [
@@ -750,16 +751,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE6/q31.png",
           "options": [
             {
-              "text": "useReducer always re-renders the component, while useState does not|||useReducer always re-renders the component, while useState does not"
+              "text": "useReducer always re-renders the component, while useState does not|||useReducer luôn render lại component, còn useState thì không"
             },
             {
-              "text": "useReducer is designed for more complex state logic and state transitions, while useState is suited for simple state management|||useReducer is designed for more complex state logic and state transitions, while useState is suited for simple state management"
+              "text": "useReducer is designed for more complex state logic and state transitions, while useState is suited for simple state management|||useReducer dành cho logic state và chuyển trạng thái phức tạp hơn, còn useState hợp với việc quản lý state đơn giản"
             },
             {
-              "text": "useReducer cannot be used with functional components, while useState can|||useReducer cannot be used with functional components, while useState can"
+              "text": "useReducer cannot be used with functional components, while useState can|||useReducer không dùng được với function component, còn useState thì được"
             },
             {
-              "text": "useReducer is used for global state management, while useState is only for local state|||useReducer is used for global state management, while useState is only for local state"
+              "text": "useReducer is used for global state management, while useState is only for local state|||useReducer dùng để quản lý state toàn cục, còn useState chỉ cho state cục bộ"
             }
           ],
           "correctIndexes": [
@@ -774,16 +775,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE6/q32.png",
           "options": [
             {
-              "text": "The index of the current route in the navigation stack|||The index of the current route in the navigation stack"
+              "text": "The index of the current route in the navigation stack|||Chỉ số (index) của route hiện tại trong navigation stack"
             },
             {
-              "text": "The parameters of the current route|||The parameters of the current route"
+              "text": "The parameters of the current route|||Các tham số (parameters) của route hiện tại"
             },
             {
-              "text": "The name of the current route|||The name of the current route"
+              "text": "The name of the current route|||Tên (name) của route hiện tại"
             },
             {
-              "text": "The state object of the current route|||The state object of the current route"
+              "text": "The state object of the current route|||Đối tượng state của route hiện tại"
             }
           ],
           "correctIndexes": [
@@ -852,10 +853,10 @@ export default {
               "text": "It renders the component&#39;s UI|||It renders the component&#39;s UI"
             },
             {
-              "text": "It handles user input events|||It handles user input events"
+              "text": "It handles user input events|||Nó xử lý các sự kiện nhập liệu của người dùng"
             },
             {
-              "text": "It performs data fetching operations|||It performs data fetching operations"
+              "text": "It performs data fetching operations|||Nó thực hiện việc lấy dữ liệu"
             }
           ],
           "correctIndexes": [
@@ -870,16 +871,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE6/q36.png",
           "options": [
             {
-              "text": "Which stands for properties and is being used for passing data from one component to another|||Which stands for properties and is being used for passing data from one component to another"
+              "text": "Which stands for properties and is being used for passing data from one component to another|||Thứ viết tắt của properties, dùng để truyền dữ liệu từ component này sang component khác"
             },
             {
-              "text": "Align children within the main axis of our container|||Align children within the main axis of our container"
+              "text": "Align children within the main axis of our container|||Căn chỉnh các phần tử con theo trục chính (main axis) của container"
             },
             {
-              "text": "A JavaScript object that contains data that influences how a component looks in a particular area at a time|||A JavaScript object that contains data that influences how a component looks in a particular area at a time"
+              "text": "A JavaScript object that contains data that influences how a component looks in a particular area at a time|||Một object JavaScript chứa dữ liệu ảnh hưởng đến cách một component hiển thị tại một thời điểm cụ thể"
             },
             {
-              "text": "A method used for handling asynchronous tasks within the application|||A method used for handling asynchronous tasks within the application"
+              "text": "A method used for handling asynchronous tasks within the application|||Một phương thức dùng để xử lý các tác vụ bất đồng bộ trong ứng dụng"
             }
           ],
           "correctIndexes": [
@@ -942,16 +943,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE6/q39.png",
           "options": [
             {
-              "text": "Updates the browser/app as soon as changes are made to the JS code|||Updates the browser/app as soon as changes are made to the JS code"
+              "text": "Updates the browser/app as soon as changes are made to the JS code|||Cập nhật trình duyệt/ứng dụng ngay khi mã JS thay đổi"
             },
             {
               "text": "Maintains application status|||Maintains application status"
             },
             {
-              "text": "Save time by updating only modified code|||Save time by updating only modified code"
+              "text": "Save time by updating only modified code|||Tiết kiệm thời gian vì chỉ cập nhật phần mã đã thay đổi"
             },
             {
-              "text": "Requires a full page reload after each change|||Requires a full page reload after each change"
+              "text": "Requires a full page reload after each change|||Yêu cầu tải lại toàn bộ trang sau mỗi lần thay đổi"
             }
           ],
           "correctIndexes": [
@@ -996,10 +997,10 @@ export default {
               "text": "Function Component|||Function Component"
             },
             {
-              "text": "Both of the above|||Both of the above"
+              "text": "Both of the above|||Cả hai loại trên"
             },
             {
-              "text": "None of the above|||None of the above"
+              "text": "None of the above|||Không loại nào ở trên"
             }
           ],
           "correctIndexes": [
@@ -1047,7 +1048,7 @@ export default {
               "text": "The text &quot;React Native!&quot; in light gray color on a blue background|||The text &quot;React Native!&quot; in light gray color on a blue background"
             },
             {
-              "text": "It will throw an error|||It will throw an error"
+              "text": "It will throw an error|||Sẽ ném ra lỗi (throw an error)"
             }
           ],
           "correctIndexes": [
@@ -1113,13 +1114,13 @@ export default {
               "text": "Use flex in a component&#39;s style to have the component expand and shrink dynamically based on available space|||Use flex in a component&#39;s style to have the component expand and shrink dynamically based on available space"
             },
             {
-              "text": "Use flex to specify a fixed width for the component|||Use flex to specify a fixed width for the component"
+              "text": "Use flex to specify a fixed width for the component|||Dùng flex để định nghĩa chiều rộng cố định cho component"
             },
             {
-              "text": "Use flex to align the component to the center of the screen|||Use flex to align the component to the center of the screen"
+              "text": "Use flex to align the component to the center of the screen|||Dùng flex để căn component vào giữa màn hình"
             },
             {
-              "text": "Use flex to apply a border to the component|||Use flex to apply a border to the component"
+              "text": "Use flex to apply a border to the component|||Dùng flex để áp border cho component"
             }
           ],
           "correctIndexes": [
@@ -1209,13 +1210,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE6/q50.png",
           "options": [
             {
-              "text": "Keeping styles inline within components|||Keeping styles inline within components"
+              "text": "Keeping styles inline within components|||Giữ style viết thẳng (inline) trong component"
             },
             {
-              "text": "Using a centralized styles file|||Using a centralized styles file"
+              "text": "Using a centralized styles file|||Dùng một file style tập trung duy nhất"
             },
             {
-              "text": "Creating separate style modules for different components|||Creating separate style modules for different components"
+              "text": "Creating separate style modules for different components|||Tạo các module style riêng cho từng component"
             },
             {
               "text": "Using CSS-in-JS libraries|||Using CSS-in-JS libraries"

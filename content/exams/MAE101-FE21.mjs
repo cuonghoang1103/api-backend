@@ -585,19 +585,24 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Which of the following are improper integrals?</p></div><div class=\"ml-vi\"><p>Tích phân nào sau đây là tích phân suy rộng?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of the following are improper integrals?<br/>(i) $\\int_{-\\infty}^{0} e^x\\,dx$<br/>(ii) $\\int_0^5 \\frac{1}{|x-2|}\\,dx$</p></div><div class=\"ml-vi\"><p>Tích phân nào sau đây là tích phân suy rộng?<br/>(i) $\\int_{-\\infty}^{0} e^x\\,dx$<br/>(ii) $\\int_0^5 \\frac{1}{|x-2|}\\,dx$</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D21/q24.png",
           "options": [
             {
-              "text": "$\\int_{-\\infty}^{0} e^x\\,dx$|||$\\int_{-\\infty}^{0} e^x\\,dx$"
+              "text": "Only (i)|||Chỉ (i)"
             },
             {
-              "text": "$\\int_0^5 \\frac{1}{|x-2|}\\,dx$|||$\\int_0^5 \\frac{1}{|x-2|}\\,dx$"
+              "text": "Only (ii)|||Chỉ (ii)"
+            },
+            {
+              "text": "Both (i) and (ii)|||Cả (i) và (ii)"
+            },
+            {
+              "text": "None of the other choices is correct|||Không có đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0,
-            1
+            2
           ],
           "explanation": "<div class=\"ml-en\"><p>(i) has an infinite limit of integration, so it is improper. (ii) has an integrand that is unbounded at $x=2\\in[0,5]$, so it is also improper. Both are improper integrals.</p></div><div class=\"ml-vi\"><p>(i) có cận tích phân là vô cực nên là tích phân suy rộng. (ii) có hàm dưới dấu tích phân không bị chặn tại $x=2\\in[0,5]$ nên cũng là tích phân suy rộng. Cả hai đều là tích phân suy rộng.</p></div>"
         },
@@ -733,7 +738,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Rewrite the system of equations $\\begin{cases}x+2y+3z=3\\\\-x+5y+7z=10\\\\2x+3y+6z=2\\end{cases}$ into a matrix-vector product $Av=b$, where $A$ is a $3\\times3$ matrix and $v,b$ are vectors in $\\mathbb{R}^3$.<br/>(Note: the third equation is printed as &quot;$2x+3y+6=2$&quot; in the source scan, missing the $z$; the intended coefficient is 6z, consistent with all four answer choices below.)</p><p>(i) $\\begin{pmatrix}1&2&3\\\\-1&5&7\\\\2&3&6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}10\\\\3\\\\2\\end{pmatrix}$<br/>(ii) $\\begin{pmatrix}1&-1&2\\\\2&5&3\\\\3&7&6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}3\\\\10\\\\2\\end{pmatrix}$<br/>(iii) $\\begin{pmatrix}-1&5&7\\\\1&2&3\\\\2&3&6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}3\\\\10\\\\2\\end{pmatrix}$<br/>(iv) $\\begin{pmatrix}1&2&3\\\\-1&5&7\\\\2&3&6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}3\\\\10\\\\2\\end{pmatrix}$</p></div><div class=\"ml-vi\"><p>Viết lại hệ phương trình $\\begin{cases}x+2y+3z=3\\\\-x+5y+7z=10\\\\2x+3y+6z=2\\end{cases}$ thành tích ma trận-vector $Av=b$, trong đó $A$ là ma trận $3\\times3$ và $v,b$ là các vector trong $\\mathbb{R}^3$.<br/>(Ghi chú: phương trình thứ ba trong ảnh gốc in là &quot;$2x+3y+6=2$&quot;, thiếu chữ $z$; hệ số dự kiến là 6z, phù hợp với cả bốn đáp án bên dưới.)</p><p>(i) $\\begin{pmatrix}1&2&3\\\\-1&5&7\\\\2&3&6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}10\\\\3\\\\2\\end{pmatrix}$<br/>(ii) $\\begin{pmatrix}1&-1&2\\\\2&5&3\\\\3&7&6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}3\\\\10\\\\2\\end{pmatrix}$<br/>(iii) $\\begin{pmatrix}-1&5&7\\\\1&2&3\\\\2&3&6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}3\\\\10\\\\2\\end{pmatrix}$<br/>(iv) $\\begin{pmatrix}1&2&3\\\\-1&5&7\\\\2&3&6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}3\\\\10\\\\2\\end{pmatrix}$</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Rewrite the system of equations $\\begin{cases}x+2y+3z=3\\\\-x+5y+7z=10\\\\2x+3y+6z=2\\end{cases}$ into a matrix-vector product $Av=b$, where $A$ is a $3\\times3$ matrix and $v,b$ are vectors in $\\mathbb{R}^3$.</p><p>(i) $\\begin{pmatrix}1&2&3\\\\-1&5&7\\\\2&3&6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}10\\\\3\\\\2\\end{pmatrix}$<br/>(ii) $\\begin{pmatrix}1&-1&2\\\\2&5&3\\\\3&7&6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}3\\\\10\\\\2\\end{pmatrix}$<br/>(iii) $\\begin{pmatrix}-1&5&7\\\\1&2&3\\\\2&3&6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}3\\\\10\\\\2\\end{pmatrix}$<br/>(iv) $\\begin{pmatrix}1&2&3\\\\-1&5&7\\\\2&3&6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}3\\\\10\\\\2\\end{pmatrix}$</p></div><div class=\"ml-vi\"><p>Viết lại hệ phương trình $\\begin{cases}x+2y+3z=3\\\\-x+5y+7z=10\\\\2x+3y+6z=2\\end{cases}$ thành tích ma trận-vector $Av=b$, trong đó $A$ là ma trận $3\\times3$ và $v,b$ là các vector trong $\\mathbb{R}^3$.<br/>(Ghi chú: phương trình thứ ba trong ảnh gốc in là &quot;$2x+3y+6=2$&quot;, thiếu chữ $z$; hệ số dự kiến là 6z, phù hợp với cả bốn đáp án bên dưới.)</p><p>(i) $\\begin{pmatrix}1&2&3\\\\-1&5&7\\\\2&3&6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}10\\\\3\\\\2\\end{pmatrix}$<br/>(ii) $\\begin{pmatrix}1&-1&2\\\\2&5&3\\\\3&7&6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}3\\\\10\\\\2\\end{pmatrix}$<br/>(iii) $\\begin{pmatrix}-1&5&7\\\\1&2&3\\\\2&3&6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}3\\\\10\\\\2\\end{pmatrix}$<br/>(iv) $\\begin{pmatrix}1&2&3\\\\-1&5&7\\\\2&3&6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}3\\\\10\\\\2\\end{pmatrix}$</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D21/q30.png",
           "options": [
             {

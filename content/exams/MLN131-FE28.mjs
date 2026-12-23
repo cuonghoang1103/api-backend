@@ -374,9 +374,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The term &quot;democracy&quot; originated around the 5th - 4th century BC, associated with the ancient Greek city-states.</p></div><div class=\"ml-vi\"><p>Thuật ngữ &quot;dân chủ&quot; ra đời vào khoảng thế kỷ V - IV trước Công nguyên, gắn với các nhà nước Hy Lạp cổ đại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The word &quot;democracy&quot; (demos: people, kratos: power) appeared in ancient Greece around the 7th to 6th century BC.</p></div><div class=\"ml-vi\"><p>Từ &quot;dân chủ&quot; (demos: nhân dân, kratos: quyền lực) xuất hiện ở Hy Lạp cổ đại vào khoảng thế kỷ VII tới VI trước Công nguyên.</p></div>"
         },
         {
           "kind": "MCQ",

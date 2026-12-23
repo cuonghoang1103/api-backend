@@ -493,16 +493,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D18/q20.png",
           "options": [
             {
-              "text": "In all cases the insertion sort is O(n^2).|||In all cases the insertion sort is O(n^2)."
+              "text": "In all cases the insertion sort is O(n^2).|||Trong mọi trường hợp, insertion sort là O(n^2)."
             },
             {
-              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(n).|||The complexity of insertion sort is O(n^2), in the best case it is O(n)."
+              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(n).|||Độ phức tạp của sắp xếp chèn là O(n^2), trường hợp tốt nhất là O(n)."
             },
             {
-              "text": "The complexity of insertion sort is O(nlog n), in the best case it is O(n).|||The complexity of insertion sort is O(nlog n), in the best case it is O(n)."
+              "text": "The complexity of insertion sort is O(nlog n), in the best case it is O(n).|||Độ phức tạp của sắp xếp chèn là O(nlog n), trường hợp tốt nhất là O(n)."
             },
             {
-              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(nlog n).|||The complexity of insertion sort is O(n^2), in the best case it is O(nlog n)."
+              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(nlog n).|||Độ phức tạp của sắp xếp chèn là O(n^2), trường hợp tốt nhất là O(nlog n)."
             }
           ],
           "correctIndexes": [
@@ -517,13 +517,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D18/q21.png",
           "options": [
             {
-              "text": "A tree T is a set of one or more nodes such that T is partitioned into disjoint subsets:\n• A single node r, the root\n• Sets that are trees, called subtrees of r|||A tree T is a set of one or more nodes such that T is partitioned into disjoint subsets:\n• A single node r, the root\n• Sets that are trees, called subtrees of r"
+              "text": "A tree T is a set of one or more nodes such that T is partitioned into disjoint subsets:\n• A single node r, the root\n• Sets that are trees, called subtrees of r|||Cây T là một tập gồm một hoặc nhiều nút sao cho\nT được chia thành các tập con rời nhau:\n• Một nút duy nhất r, là gốc\n• Các tập cũng là cây, gọi là cây con của r"
             },
             {
-              "text": "A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Trees, called subtrees of r.|||A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Trees, called subtrees of r."
+              "text": "A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Trees, called subtrees of r.|||Cây T là một tập các nút sao cho hoặc\n• T rỗng, hoặc\n• T được chia thành các tập con rời nhau:\n- Một nút duy nhất r, là gốc, và\n- Các cây, gọi là cây con của r."
             },
             {
-              "text": "A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Non-empty trees, called subtrees of r.|||A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Non-empty trees, called subtrees of r."
+              "text": "A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Non-empty trees, called subtrees of r.|||Cây T là một tập các nút sao cho hoặc\n• T rỗng, hoặc\n• T được chia thành các tập con rời nhau:\n- Một nút duy nhất r, là gốc, và\n- Các cây không rỗng, gọi là cây con của r."
             }
           ],
           "correctIndexes": [
@@ -823,13 +823,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D18/q34.png",
           "options": [
             {
-              "text": "Values in a node is greater than every value in left sub tree and smaller than right sub tree|||Values in a node is greater than every value in left sub tree and smaller than right sub tree"
+              "text": "Values in a node is greater than every value in left sub tree and smaller than right sub tree|||Giá trị tại một nút lớn hơn mọi giá trị trong cây con trái và nhỏ hơn cây con phải"
             },
             {
-              "text": "Values in a node is greater than every value in children of it|||Values in a node is greater than every value in children of it"
+              "text": "Values in a node is greater than every value in children of it|||Giá trị tại một nút lớn hơn mọi giá trị của các con của nó"
             },
             {
-              "text": "Both of other conditions applies|||Both of other conditions applies"
+              "text": "Both of other conditions applies|||Cả hai điều kiện trên đều đúng"
             }
           ],
           "correctIndexes": [
@@ -916,10 +916,10 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D18/q38.png",
           "options": [
             {
-              "text": "Tail recursion is a special case of recursion in which the first operation of the function, is a recursive call.|||Tail recursion is a special case of recursion in which the first operation of the function, is a recursive call."
+              "text": "Tail recursion is a special case of recursion in which the first operation of the function, is a recursive call.|||Đệ quy đuôi là trường hợp đặc biệt của đệ quy, trong đó thao tác đầu tiên của hàm là một lời gọi đệ quy."
             },
             {
-              "text": "Tail recursion is a special case of recursion in which the last operation of the function, the tail call, is a recursive call.|||Tail recursion is a special case of recursion in which the last operation of the function, the tail call, is a recursive call."
+              "text": "Tail recursion is a special case of recursion in which the last operation of the function, the tail call, is a recursive call.|||Đệ quy đuôi là trường hợp đặc biệt của đệ quy, trong đó thao tác cuối cùng của hàm (lời gọi đuôi) là một lời gọi đệ quy."
             }
           ],
           "correctIndexes": [
@@ -961,10 +961,10 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D18/q40.png",
           "options": [
             {
-              "text": "It inserts new node with value x after the head of the list.|||It inserts new node with value x after the head of the list."
+              "text": "It inserts new node with value x after the head of the list.|||Nó chèn một nút mới có giá trị x vào sau nút đầu danh sách."
             },
             {
-              "text": "It inserts new node with value x at the head of the list.|||It inserts new node with value x at the head of the list."
+              "text": "It inserts new node with value x at the head of the list.|||Nó chèn một nút mới có giá trị x vào đầu danh sách."
             }
           ],
           "correctIndexes": [
@@ -1117,16 +1117,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D18/q47.png",
           "options": [
             {
-              "text": "Both best and worst cases are O(n^2)|||Both best and worst cases are O(n^2)"
+              "text": "Both best and worst cases are O(n^2)|||Cả trường hợp tốt nhất và xấu nhất đều là O(n^2)"
             },
             {
-              "text": "The best case is O(n), and the worst case is O(n^2)|||The best case is O(n), and the worst case is O(n^2)"
+              "text": "The best case is O(n), and the worst case is O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(n^2)"
             },
             {
-              "text": "The best case is O(n), and the average case is O(nlogn)|||The best case is O(n), and the average case is O(nlogn)"
+              "text": "The best case is O(n), and the average case is O(nlogn)|||Trường hợp tốt nhất là O(n), trường hợp trung bình là O(nlogn)"
             },
             {
-              "text": "The best case is O(n), and the average case is O(n^2)|||The best case is O(n), and the average case is O(n^2)"
+              "text": "The best case is O(n), and the average case is O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp trung bình là O(n^2)"
             }
           ],
           "correctIndexes": [

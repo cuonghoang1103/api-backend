@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Cái riêng&quot; (the singular/individual) is the philosophical category denoting one definite thing, phenomenon, or process existing relatively independently from others. The pre-ticked answer in the source image (D. Phenomenon) is WRONG per the standard textbook.</p></div><div class=\"ml-vi\"><p>&quot;Cái riêng&quot; là phạm trù triết học dùng để chỉ một sự vật, một hiện tượng, một quá trình nhất định, tồn tại độc lập tương đối so với các sự vật, hiện tượng khác. Đáp án bị tô sẵn trong ảnh gốc (D. Hiện tượng) là SAI theo giáo trình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;Cái riêng&quot; (the singular/individual) is the philosophical category denoting one definite thing, phenomenon, or process existing relatively independently from others. </p></div><div class=\"ml-vi\"><p>&quot;Cái riêng&quot; là phạm trù triết học dùng để chỉ một sự vật, một hiện tượng, một quá trình nhất định, tồn tại độc lập tương đối so với các sự vật, hiện tượng khác. Đáp án bị tô sẵn trong ảnh gốc (D. Hiện tượng) là SAI theo giáo trình.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1052,7 +1052,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The standard textbook lists 5 successive socio-economic formations in human history: primitive communism, slave-owning, feudal, capitalist, and communist. The pre-ticked answer in the source image (B. Three) does not match the textbook&#39;s standard figure, so it is treated as incorrect; re-answered per standard course content as C (Five).</p></div><div class=\"ml-vi\"><p>Giáo trình chuẩn nêu 5 hình thái kinh tế - xã hội kế tiếp nhau trong lịch sử loài người: cộng sản nguyên thủy, chiếm hữu nô lệ, phong kiến, tư bản chủ nghĩa, cộng sản chủ nghĩa. Đáp án bị tô sẵn trong ảnh gốc (B. Ba) không khớp với con số chuẩn của giáo trình nên bị coi là sai; đã chọn lại theo kiến thức chuẩn là C (Năm).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The standard textbook lists 5 successive socio-economic formations in human history: primitive communism, slave-owning, feudal, capitalist, and communist. </p></div><div class=\"ml-vi\"><p>Giáo trình chuẩn nêu 5 hình thái kinh tế - xã hội kế tiếp nhau trong lịch sử loài người: cộng sản nguyên thủy, chiếm hữu nô lệ, phong kiến, tư bản chủ nghĩa, cộng sản chủ nghĩa. Đáp án bị tô sẵn trong ảnh gốc (B. Ba) không khớp với con số chuẩn của giáo trình nên bị coi là sai; đã chọn lại theo kiến thức chuẩn là C (Năm).</p></div>"
         },
         {
           "kind": "MCQ",

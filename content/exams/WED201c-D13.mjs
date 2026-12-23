@@ -784,7 +784,7 @@ export default {
               "text": "width / height|||width / height"
             },
             {
-              "text": "width / height / border / padding|||width / height / border / padding"
+              "text": "width / height / border / padding|||chiều rộng (width) / chiều cao (height) / viền (border) / khoảng đệm (padding)"
             }
           ],
           "correctIndexes": [
@@ -1241,9 +1241,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Array elements in JavaScript are accessed with bracket notation: arrayName[index]. Among the given choices, fruit[3] is the only syntactically valid array-access expression.</p></div><div class=\"ml-vi\"><p>Các phần tử mảng trong JavaScript được truy cập bằng ký hiệu ngoặc vuông: tenMang[chiSo]. Trong các phương án cho sẵn, fruit[3] là biểu thức truy cập mảng hợp lệ về mặt cú pháp duy nhất.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Array indexes start at 0, so the third element is <code>fruit[2]</code>. <code>fruit[3]</code> is the fourth element. No option shows fruit[2].</p></div><div class=\"ml-vi\"><p>Chỉ số mảng bắt đầu từ 0, nên phần tử thứ ba là <code>fruit[2]</code>. <code>fruit[3]</code> là phần tử thứ tư. Không phương án nào ghi fruit[2].</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1313,9 +1313,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>document.getname(Name) is not a real DOM method. Note the hint also flags document.getElementsById as suspicious since id is unique (the real method is getElementById, singular), but among the listed options only &quot;document.getname(Name)&quot; does not exist at all in the DOM API.</p></div><div class=\"ml-vi\"><p>document.getname(Name) không phải là phương thức DOM có thật. Gợi ý cũng ám chỉ document.getElementsById là đáng ngờ vì id là duy nhất (phương thức thật là getElementById, số ít), nhưng trong các phương án đã cho, chỉ có &quot;document.getname(Name)&quot; là hoàn toàn không tồn tại trong DOM API.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An id is unique on the page, so the method returns one element and has no &quot;s&quot;: getElementById. Class names and tag names can match many elements, so those methods do have &quot;Elements&quot;. The last option does not exist either, but the hint about one or many points to the id method. (MDN.)</p></div><div class=\"ml-vi\"><p>id là duy nhất trên trang nên phương thức trả một phần tử và không có chữ &quot;s&quot;: getElementById. Tên lớp và tên thẻ có thể khớp nhiều phần tử nên các phương thức đó mới có &quot;Elements&quot;. Phương án cuối cũng không tồn tại, nhưng gợi ý &quot;một hay nhiều&quot; chỉ vào phương thức theo id. (MDN.)</p></div>"
         },
         {
           "kind": "MCQ",

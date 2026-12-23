@@ -124,22 +124,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D31/q5.png",
           "options": [
             {
-              "text": "Every complete binary tree is also a full binary tree.|||Every complete binary tree is also a full binary tree."
+              "text": "Every complete binary tree is also a full binary tree.|||Mọi cây nhị phân hoàn chỉnh (complete) đều là cây nhị phân đầy đủ (full)."
             },
             {
-              "text": "Every binary tree is either complete or full.|||Every binary tree is either complete or full."
+              "text": "Every binary tree is either complete or full.|||Mọi cây nhị phân đều hoặc hoàn chỉnh (complete) hoặc đầy đủ (full)."
             },
             {
-              "text": "Every full binary tree is also a complete binary tree.|||Every full binary tree is also a complete binary tree."
+              "text": "Every full binary tree is also a complete binary tree.|||Mọi cây nhị phân đầy đủ (full) đều là cây nhị phân hoàn chỉnh (complete)."
             },
             {
-              "text": "No binary tree is both complete and full.|||No binary tree is both complete and full."
+              "text": "No binary tree is both complete and full.|||Không cây nhị phân nào vừa hoàn chỉnh vừa đầy đủ."
             }
           ],
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Caveat: under the strict textbook definitions (complete = every level full except possibly the last, filled left-to-right; full/proper/2-tree = every node has 0 or 2 children), none of the four is unconditionally true in every edge case — e.g. a 2-node tree (root + one left child) is complete but not full, so even A has a strict counterexample. However this is the classic course quiz on this exact wording, and across multiple sibling decks of this same course (D1, D10, D27) the keyed/intended answer is consistently A: treating &quot;complete&quot; the way many intro courses use it loosely (every level fully populated, i.e. what is rigorously a &quot;perfect&quot; tree), such a tree trivially has every internal node with exactly two children, so it is always also full. B and D are clearly false (most trees are neither; a perfect tree is both), and C has a clean counterexample (an unbalanced full tree that is not complete). Answer: A (matches the answer key used consistently across sibling decks of this course).</p></div><div class=\"ml-vi\"><p>Lưu ý: theo định nghĩa chặt trong giáo trình (complete = mọi tầng đầy trừ tầng cuối, tầng cuối lấp từ trái sang; full/proper/2-tree = mọi nút có 0 hoặc 2 con), không có phát biểu nào đúng tuyệt đối trong mọi trường hợp — ví dụ cây 2 nút (gốc + 1 con trái) là complete nhưng không full, nên ngay cả A cũng có phản ví dụ chặt chẽ. Tuy nhiên đây là câu hỏi kinh điển của môn này với đúng cách diễn đạt này, và trên nhiều đề chị em cùng môn (D1, D10, D27) đáp án được chốt luôn là A: theo cách nhiều môn nhập môn dùng &quot;complete&quot; một cách lỏng lẻo (mọi tầng đầy kín, tức là cây &quot;perfect&quot; theo nghĩa chặt), một cây như vậy hiển nhiên có mọi nút trong đều đúng 2 con, nên luôn luôn cũng là full. B và D rõ ràng sai (đa số cây không phải cả hai; cây perfect là cả hai). C có phản ví dụ rõ ràng (cây full không cân đối thì không complete). Đáp án: A (khớp với đáp án được dùng nhất quán trên các đề chị em của môn này).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Caveat: under the strict textbook definitions (complete = every level full except possibly the last, filled left-to-right; full/proper/2-tree = every node has 0 or 2 children), none of the four is unconditionally true in every edge case — e.g. a 2-node tree (root + one left child) is complete but not full, so even A has a strict counterexample. However this is the classic course quiz on this exact wording, and across multiple sibling decks of this same course (D1, D10, D27) the keyed/intended answer is consistently A: treating &quot;complete&quot; the way many intro courses use it loosely (every level fully populated, i.e. what is rigorously a &quot;perfect&quot; tree), such a tree trivially has every internal node with exactly two children, so it is always also full. B and D are clearly false (most trees are neither; a perfect tree is both), and C has a clean counterexample (an unbalanced full tree that is not complete). Answer: A.</p></div><div class=\"ml-vi\"><p>Lưu ý: theo định nghĩa chặt trong giáo trình (complete = mọi tầng đầy trừ tầng cuối, tầng cuối lấp từ trái sang; full/proper/2-tree = mọi nút có 0 hoặc 2 con), không có phát biểu nào đúng tuyệt đối trong mọi trường hợp — ví dụ cây 2 nút (gốc + 1 con trái) là complete nhưng không full, nên ngay cả A cũng có phản ví dụ chặt chẽ. Tuy nhiên đây là câu hỏi kinh điển của môn này với đúng cách diễn đạt này, và trên nhiều đề chị em cùng môn (D1, D10, D27) đáp án được chốt luôn là A: theo cách nhiều môn nhập môn dùng &quot;complete&quot; một cách lỏng lẻo (mọi tầng đầy kín, tức là cây &quot;perfect&quot; theo nghĩa chặt), một cây như vậy hiển nhiên có mọi nút trong đều đúng 2 con, nên luôn luôn cũng là full. B và D rõ ràng sai (đa số cây không phải cả hai; cây perfect là cả hai). C có phản ví dụ rõ ràng (cây full không cân đối thì không complete). Đáp án: A.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -247,16 +247,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D31/q10.png",
           "options": [
             {
-              "text": "In all cases the selection sort is $O(n^2)$.|||In all cases the selection sort is $O(n^2)$."
+              "text": "In all cases the selection sort is $O(n^2)$.|||Trong mọi trường hợp, selection sort là $O(n^2)$."
             },
             {
-              "text": "In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n)$.|||In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n)$."
+              "text": "In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n)$.|||Trường hợp xấu nhất selection sort là $O(n^2)$, trường hợp tốt nhất là $O(n)$."
             },
             {
-              "text": "In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$."
+              "text": "In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||Trường hợp xấu nhất selection sort là $O(n^2)$, trường hợp tốt nhất là $O(n\\log n)$."
             },
             {
-              "text": "In the average case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||In the average case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$."
+              "text": "In the average case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||Trường hợp trung bình selection sort là $O(n^2)$, trường hợp tốt nhất là $O(n\\log n)$."
             }
           ],
           "correctIndexes": [
@@ -484,22 +484,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D31/q20.png",
           "options": [
             {
-              "text": "In a linked list, the tail node is introduced for performance purpose only.|||In a linked list, the tail node is introduced for performance purpose only."
+              "text": "In a linked list, the tail node is introduced for performance purpose only.|||Trong một danh sách liên kết, node tail được đưa vào chỉ vì mục đích hiệu năng."
             },
             {
-              "text": "In a linked list, there must be the tail node.|||In a linked list, there must be the tail node."
+              "text": "In a linked list, there must be the tail node.|||Trong một danh sách liên kết, bắt buộc phải có node tail."
             },
             {
-              "text": "The tail node is necessary for inserting a node after the last node.|||The tail node is necessary for inserting a node after the last node."
+              "text": "The tail node is necessary for inserting a node after the last node.|||Node tail là cần thiết để chèn một node sau node cuối cùng"
             },
             {
-              "text": "The tail node is necessary for inserting a node before the last node.|||The tail node is necessary for inserting a node before the last node."
+              "text": "The tail node is necessary for inserting a node before the last node.|||Node tail là cần thiết để chèn một node trước node cuối cùng"
             }
           ],
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A linked list works correctly with only a head reference — every operation, including appending, can still be done by traversing from head to find the last node (just O(n) instead of O(1)). Keeping a tail reference does not change what is POSSIBLE, only how FAST it is: it turns append-at-end into O(1). So a tail pointer is a performance optimization, not a structural requirement (B is false — &quot;must&quot; is too strong), and it is not strictly &quot;necessary&quot; for inserting after the last node since traversal always works, just slower (C overstates it); it has nothing to do with inserting before the last node (D is false, that still needs the predecessor via traversal). This matches the majority answer key across sibling decks of this course. Answer: A.</p></div><div class=\"ml-vi\"><p>Một danh sách liên kết vẫn hoạt động đúng chỉ với tham chiếu head — mọi thao tác, kể cả nối thêm vào cuối, vẫn có thể thực hiện bằng cách duyệt từ head tới cuối (chỉ là O(n) thay vì O(1)). Giữ một tham chiếu tail không thay đổi điều GÌ CÓ THỂ làm được, chỉ thay đổi tốc độ: nó biến việc nối vào cuối thành O(1). Vậy con trỏ tail là một tối ưu hiệu năng, không phải yêu cầu bắt buộc về cấu trúc (B sai — &quot;phải có&quot; là quá mạnh), và nó không thực sự &quot;cần thiết&quot; (necessary) để chèn sau nút cuối vì duyệt vẫn luôn hoạt động, chỉ chậm hơn (C nói quá); nó cũng không liên quan gì tới chèn trước nút cuối (D sai, việc đó vẫn cần nút liền trước qua duyệt). Điều này khớp với đáp án được đa số các đề chị em của môn này chọn. Đáp án: A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A linked list works correctly with only a head reference — every operation, including appending, can still be done by traversing from head to find the last node (just O(n) instead of O(1)). Keeping a tail reference does not change what is POSSIBLE, only how FAST it is: it turns append-at-end into O(1). So a tail pointer is a performance optimization, not a structural requirement (B is false — &quot;must&quot; is too strong), and it is not strictly &quot;necessary&quot; for inserting after the last node since traversal always works, just slower (C overstates it); it has nothing to do with inserting before the last node (D is false, that still needs the predecessor via traversal). Answer: A.</p></div><div class=\"ml-vi\"><p>Một danh sách liên kết vẫn hoạt động đúng chỉ với tham chiếu head — mọi thao tác, kể cả nối thêm vào cuối, vẫn có thể thực hiện bằng cách duyệt từ head tới cuối (chỉ là O(n) thay vì O(1)). Giữ một tham chiếu tail không thay đổi điều GÌ CÓ THỂ làm được, chỉ thay đổi tốc độ: nó biến việc nối vào cuối thành O(1). Vậy con trỏ tail là một tối ưu hiệu năng, không phải yêu cầu bắt buộc về cấu trúc (B sai — &quot;phải có&quot; là quá mạnh), và nó không thực sự &quot;cần thiết&quot; (necessary) để chèn sau nút cuối vì duyệt vẫn luôn hoạt động, chỉ chậm hơn (C nói quá); nó cũng không liên quan gì tới chèn trước nút cuối (D sai, việc đó vẫn cần nút liền trước qua duyệt). Đáp án: A.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -625,16 +625,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D31/q26.png",
           "options": [
             {
-              "text": "It deletes some middle node in the list.|||It deletes some middle node in the list."
+              "text": "It deletes some middle node in the list.|||Nó xoá một node ở giữa danh sách."
             },
             {
-              "text": "It deletes node before the last node.|||It deletes node before the last node."
+              "text": "It deletes node before the last node.|||Nó xoá node đứng trước node cuối cùng."
             },
             {
-              "text": "It deletes the last node.|||It deletes the last node."
+              "text": "It deletes the last node.|||Nó xoá node cuối cùng."
             },
             {
-              "text": "It does not make any change on the list.|||It does not make any change on the list."
+              "text": "It does not make any change on the list.|||Nó không làm thay đổi gì trên danh sách."
             }
           ],
           "correctIndexes": [
@@ -685,13 +685,13 @@ export default {
               "text": "Increasing system performance|||Increasing system performance"
             },
             {
-              "text": "Just compress data for individual hobby|||Just compress data for individual hobby"
+              "text": "Just compress data for individual hobby|||Chỉ nén dữ liệu cho sở thích cá nhân"
             }
           ],
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The most fundamental, general-purpose motivation for data compression (RLE, Huffman, LZW as covered in this course) is to represent the same information using fewer bits, which directly reduces the storage space needed. Saving network bandwidth is a related, derived benefit that specifically applies to transmission scenarios, and is a special case of the more general storage-reduction goal; &quot;increasing system performance&quot; is indirect and not the canonical textbook reason. Cross-checked: this exact question is answered B (&quot;Saving data storage&quot;) consistently across multiple sibling decks of this course. Answer: B.</p></div><div class=\"ml-vi\"><p>Động lực nền tảng, tổng quát nhất của nén dữ liệu (RLE, Huffman, LZW như trong môn này) là biểu diễn cùng một lượng thông tin bằng ít bit hơn, điều này trực tiếp giảm không gian lưu trữ cần thiết. Tiết kiệm băng thông mạng là một lợi ích liên quan, phái sinh, chỉ áp dụng đặc thù cho tình huống truyền dữ liệu, và là một trường hợp riêng của mục tiêu giảm dung lượng tổng quát hơn; &quot;tăng hiệu năng hệ thống&quot; là gián tiếp và không phải lý do kinh điển trong giáo trình. Đối chiếu: câu hỏi giống hệt này được chốt đáp án B (&quot;Saving data storage&quot;) nhất quán trên nhiều đề chị em của môn này. Đáp án: B.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The most fundamental, general-purpose motivation for data compression (RLE, Huffman, LZW as covered in this course) is to represent the same information using fewer bits, which directly reduces the storage space needed. Saving network bandwidth is a related, derived benefit that specifically applies to transmission scenarios, and is a special case of the more general storage-reduction goal; &quot;increasing system performance&quot; is indirect and not the canonical textbook reason. Answer: B.</p></div><div class=\"ml-vi\"><p>Động lực nền tảng, tổng quát nhất của nén dữ liệu (RLE, Huffman, LZW như trong môn này) là biểu diễn cùng một lượng thông tin bằng ít bit hơn, điều này trực tiếp giảm không gian lưu trữ cần thiết. Tiết kiệm băng thông mạng là một lợi ích liên quan, phái sinh, chỉ áp dụng đặc thù cho tình huống truyền dữ liệu, và là một trường hợp riêng của mục tiêu giảm dung lượng tổng quát hơn; &quot;tăng hiệu năng hệ thống&quot; là gián tiếp và không phải lý do kinh điển trong giáo trình. Đáp án: B.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -841,7 +841,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The left cluster {a,b,c,d} is a 2-edge-connected block (edges a-b, a-d, b-d, d-c, b-c form two triangles sharing edge b-d), so no single edge inside it is a bridge. The right cluster {e,f,g,h} is likewise 2-edge-connected (edges e-f, f-g, e-g, g-h, e-h form two triangles sharing edge e-g), so no edge inside it is a bridge either. The two clusters are joined by exactly one edge, c-e. Removing c-e disconnects the graph into the two clusters, so {c, e} is the (unique) cut-edge. Cross-checked: this exact question/graph appears near-identically across many sibling decks of this course, all keyed to {c, e}. Answer: A.</p></div><div class=\"ml-vi\"><p>Cụm trái {a,b,c,d} là một khối liên thông-cạnh-đôi (2-edge-connected) (các cạnh a-b, a-d, b-d, d-c, b-c tạo thành hai tam giác chung cạnh b-d), nên không cạnh nào bên trong nó là cầu. Cụm phải {e,f,g,h} cũng vậy (các cạnh e-f, f-g, e-g, g-h, e-h tạo hai tam giác chung cạnh e-g), nên cũng không có cạnh cầu bên trong. Hai cụm được nối với nhau bằng đúng một cạnh duy nhất, c-e. Xoá c-e sẽ tách đồ thị thành hai cụm rời nhau, nên {c, e} là cạnh cầu (duy nhất). Đối chiếu: câu hỏi/đồ thị gần như giống hệt xuất hiện ở nhiều đề chị em của môn này, tất cả đều chốt đáp án {c, e}. Đáp án: A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The left cluster {a,b,c,d} is a 2-edge-connected block (edges a-b, a-d, b-d, d-c, b-c form two triangles sharing edge b-d), so no single edge inside it is a bridge. The right cluster {e,f,g,h} is likewise 2-edge-connected (edges e-f, f-g, e-g, g-h, e-h form two triangles sharing edge e-g), so no edge inside it is a bridge either. The two clusters are joined by exactly one edge, c-e. Removing c-e disconnects the graph into the two clusters, so {c, e} is the (unique) cut-edge. Answer: A.</p></div><div class=\"ml-vi\"><p>Cụm trái {a,b,c,d} là một khối liên thông-cạnh-đôi (2-edge-connected) (các cạnh a-b, a-d, b-d, d-c, b-c tạo thành hai tam giác chung cạnh b-d), nên không cạnh nào bên trong nó là cầu. Cụm phải {e,f,g,h} cũng vậy (các cạnh e-f, f-g, e-g, g-h, e-h tạo hai tam giác chung cạnh e-g), nên cũng không có cạnh cầu bên trong. Hai cụm được nối với nhau bằng đúng một cạnh duy nhất, c-e. Xoá c-e sẽ tách đồ thị thành hai cụm rời nhau, nên {c, e} là cạnh cầu (duy nhất). Đáp án: A.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -901,16 +901,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D31/q37.png",
           "options": [
             {
-              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||The best case is $O(n)$, and the worst case is $O(n^2)$"
+              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||Trường hợp tốt nhất là $O(n)$, trường hợp xấu nhất là $O(n^2)$"
             },
             {
-              "text": "The best case is $O(n)$, and the worst case is $O(n\\log n)$|||The best case is $O(n)$, and the worst case is $O(n\\log n)$"
+              "text": "The best case is $O(n)$, and the worst case is $O(n\\log n)$|||Trường hợp tốt nhất là $O(n)$, trường hợp xấu nhất là $O(n\\log n)$"
             },
             {
-              "text": "Best case is $O(n\\log n)$, the worst case is $O(n^2)$|||Best case is $O(n\\log n)$, the worst case is $O(n^2)$"
+              "text": "Best case is $O(n\\log n)$, the worst case is $O(n^2)$|||Trường hợp tốt nhất là $O(n\\log n)$, trường hợp xấu nhất là $O(n^2)$"
             },
             {
-              "text": "Both best and worst cases are $O(n\\log n)$|||Both best and worst cases are $O(n\\log n)$"
+              "text": "Both best and worst cases are $O(n\\log n)$|||Cả trường hợp tốt nhất và xấu nhất đều là $O(n\\log n)$"
             }
           ],
           "correctIndexes": [
@@ -973,16 +973,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D31/q40.png",
           "options": [
             {
-              "text": "In all cases the insertion sort is $O(n^2)$.|||In all cases the insertion sort is $O(n^2)$."
+              "text": "In all cases the insertion sort is $O(n^2)$.|||Trong mọi trường hợp, insertion sort là $O(n^2)$."
             },
             {
-              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n)$.|||The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n)$."
+              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n)$.|||Độ phức tạp của insertion sort là $O(n^2)$, ở trường hợp tốt nhất là $O(n)$."
             },
             {
-              "text": "The complexity of insertion sort is $O(n\\log n)$, in the best case it is $O(n)$.|||The complexity of insertion sort is $O(n\\log n)$, in the best case it is $O(n)$."
+              "text": "The complexity of insertion sort is $O(n\\log n)$, in the best case it is $O(n)$.|||Độ phức tạp của insertion sort là $O(n\\log n)$, ở trường hợp tốt nhất là $O(n)$."
             },
             {
-              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n\\log n)$."
+              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||Độ phức tạp của insertion sort là $O(n^2)$, ở trường hợp tốt nhất là $O(n\\log n)$."
             }
           ],
           "correctIndexes": [
@@ -1039,7 +1039,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Edges: B-A, B-C, B-E, A-C, A-D, A-G, C-G, E-G, D-F, E-F. Process vertices alphabetically A,B,C,D,E,F,G, each time assigning the smallest color not used by an already-colored neighbor:<br/>A: no colored neighbors -&gt; 1.<br/>B: neighbor A(1) -&gt; 2.<br/>C: neighbors A(1),B(2) -&gt; 3.<br/>D: neighbor A(1) -&gt; 2.<br/>E: neighbors B(2),C(3) (G,F not colored yet) -&gt; smallest free is 1.<br/>F: neighbors D(2),E(1) -&gt; smallest free is 3.<br/>G: neighbors A(1),C(3),E(1) -&gt; colors used {1,3} -&gt; smallest free is 2.<br/>So G is colored 2. Cross-checked: this exact graph and question appear identically in a sibling deck of this course, keyed to the same answer. Answer: C.</p></div><div class=\"ml-vi\"><p>Các cạnh: B-A, B-C, B-E, A-C, A-D, A-G, C-G, E-G, D-F, E-F. Xét các đỉnh theo thứ tự chữ cái A,B,C,D,E,F,G, mỗi lần gán màu nhỏ nhất chưa bị dùng bởi đỉnh kề đã tô màu:<br/>A: chưa có đỉnh kề nào tô màu -&gt; 1.<br/>B: đỉnh kề A(1) -&gt; 2.<br/>C: đỉnh kề A(1),B(2) -&gt; 3.<br/>D: đỉnh kề A(1) -&gt; 2.<br/>E: đỉnh kề B(2),C(3) (G,F chưa tô) -&gt; màu nhỏ nhất còn trống là 1.<br/>F: đỉnh kề D(2),E(1) -&gt; màu nhỏ nhất còn trống là 3.<br/>G: đỉnh kề A(1),C(3),E(1) -&gt; các màu đã dùng {1,3} -&gt; màu nhỏ nhất còn trống là 2.<br/>Vậy G được tô màu 2. Đối chiếu: đồ thị và câu hỏi giống hệt xuất hiện ở một đề chị em của môn này, cùng chốt đáp án này. Đáp án: C.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Edges: B-A, B-C, B-E, A-C, A-D, A-G, C-G, E-G, D-F, E-F. Process vertices alphabetically A,B,C,D,E,F,G, each time assigning the smallest color not used by an already-colored neighbor:<br/>A: no colored neighbors -&gt; 1.<br/>B: neighbor A(1) -&gt; 2.<br/>C: neighbors A(1),B(2) -&gt; 3.<br/>D: neighbor A(1) -&gt; 2.<br/>E: neighbors B(2),C(3) (G,F not colored yet) -&gt; smallest free is 1.<br/>F: neighbors D(2),E(1) -&gt; smallest free is 3.<br/>G: neighbors A(1),C(3),E(1) -&gt; colors used {1,3} -&gt; smallest free is 2.<br/>So G is colored 2. Answer: C.</p></div><div class=\"ml-vi\"><p>Các cạnh: B-A, B-C, B-E, A-C, A-D, A-G, C-G, E-G, D-F, E-F. Xét các đỉnh theo thứ tự chữ cái A,B,C,D,E,F,G, mỗi lần gán màu nhỏ nhất chưa bị dùng bởi đỉnh kề đã tô màu:<br/>A: chưa có đỉnh kề nào tô màu -&gt; 1.<br/>B: đỉnh kề A(1) -&gt; 2.<br/>C: đỉnh kề A(1),B(2) -&gt; 3.<br/>D: đỉnh kề A(1) -&gt; 2.<br/>E: đỉnh kề B(2),C(3) (G,F chưa tô) -&gt; màu nhỏ nhất còn trống là 1.<br/>F: đỉnh kề D(2),E(1) -&gt; màu nhỏ nhất còn trống là 3.<br/>G: đỉnh kề A(1),C(3),E(1) -&gt; các màu đã dùng {1,3} -&gt; màu nhỏ nhất còn trống là 2.<br/>Vậy G được tô màu 2. Đáp án: C.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1048,16 +1048,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D31/q43.png",
           "options": [
             {
-              "text": "The tree is complete but not full.|||The tree is complete but not full."
+              "text": "The tree is complete but not full.|||Cây đầy đủ (complete) nhưng không hoàn chỉnh (full)."
             },
             {
-              "text": "The tree is neither complete nor full.|||The tree is neither complete nor full."
+              "text": "The tree is neither complete nor full.|||Cây không đầy đủ (complete) cũng không hoàn chỉnh (full)."
             },
             {
-              "text": "The tree is both full and complete.|||The tree is both full and complete."
+              "text": "The tree is both full and complete.|||Cây vừa hoàn chỉnh (full) vừa đầy đủ (complete)."
             },
             {
-              "text": "The tree is full but not complete.|||The tree is full but not complete."
+              "text": "The tree is full but not complete.|||Cây hoàn chỉnh (full) nhưng không đầy đủ (complete)."
             }
           ],
           "correctIndexes": [
@@ -1141,16 +1141,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D31/q47.png",
           "options": [
             {
-              "text": "In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the first available position of the table.|||In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the first available position of the table."
+              "text": "In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the first available position of the table.|||Trong coalesced hashing, danh sách liên kết được tạo bên trong bảng băm, và khoá bị đụng độ được đặt vào vị trí trống đầu tiên tìm được trong bảng."
             },
             {
-              "text": "In coalesced hashing, the linked list is created outside the hash table and a colliding keys are put in the list connected to the colliding position of the table.|||In coalesced hashing, the linked list is created outside the hash table and a colliding keys are put in the list connected to the colliding position of the table."
+              "text": "In coalesced hashing, the linked list is created outside the hash table and a colliding keys are put in the list connected to the colliding position of the table.|||Trong coalesced hashing, danh sách liên kết được tạo bên ngoài bảng băm, và các khoá bị đụng độ được đặt trong danh sách nối với vị trí đụng độ của bảng."
             },
             {
-              "text": "Because in coalesced hashing, the linked list is created inside the hash table, thus the searching must be carried out sequentially.|||Because in coalesced hashing, the linked list is created inside the hash table, thus the searching must be carried out sequentially."
+              "text": "Because in coalesced hashing, the linked list is created inside the hash table, thus the searching must be carried out sequentially.|||Vì trong coalesced hashing danh sách liên kết được tạo bên trong bảng băm, nên việc tìm kiếm phải được thực hiện tuần tự."
             },
             {
-              "text": "In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the last available position of the table.|||In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the last available position of the table."
+              "text": "In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the last available position of the table.|||Trong coalesced hashing, danh sách liên kết được tạo bên trong bảng băm, và khoá bị đụng độ được đặt vào vị trí trống cuối cùng tìm được trong bảng."
             }
           ],
           "correctIndexes": [

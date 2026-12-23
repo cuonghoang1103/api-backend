@@ -322,13 +322,14 @@ html.theme-dark {
 /* Trang có nền tràn riêng (mặt bàn gỗ, tủ chữ ở khoá ngoại ngữ): khoảng chừa nằm TRONG nền đó, không để một dải trống dưới nền. */
 body:has([data-nen-tran]) .app-main { padding-bottom: 0 !important; }
 [data-nen-tran='trang'] { padding-bottom: calc(var(--app-bottom-nav-h, 0px) + env(safe-area-inset-bottom, 0px) + 72px) !important; }
-/* Thanh cuộn của ba khoá ngoại ngữ: màu gỗ, hợp cả hai phong cách (mặc định của web là dải tím). */
-html:has([data-vo-noi])::-webkit-scrollbar-track, html:has([data-vo-noi]) ::-webkit-scrollbar-track { background: #e9e1d3; }
-html:has([data-vo-noi])::-webkit-scrollbar-thumb, html:has([data-vo-noi]) ::-webkit-scrollbar-thumb { background: #927a62; }
-html:has([data-vo-noi])::-webkit-scrollbar-thumb:hover, html:has([data-vo-noi]) ::-webkit-scrollbar-thumb:hover { background: #6f5a45; }
-html.theme-dark:has([data-vo-noi])::-webkit-scrollbar-track, html.theme-dark:has([data-vo-noi]) ::-webkit-scrollbar-track { background: #211b16; }
-html.theme-dark:has([data-vo-noi])::-webkit-scrollbar-thumb, html.theme-dark:has([data-vo-noi]) ::-webkit-scrollbar-thumb { background: #75614d; }
-html.theme-dark:has([data-vo-noi])::-webkit-scrollbar-thumb:hover, html.theme-dark:has([data-vo-noi]) ::-webkit-scrollbar-thumb:hover { background: #967e65; }
+/* Thanh cuộn của ba khoá ngoại ngữ: màu gỗ, hợp cả hai phong cách (mặc định của web là dải tím). Lớp `vo-noi` do
+   useLopHtml gắn; ĐỪNG viết lại bằng html:has(...), xem hooks/useLopHtml.ts. */
+html.vo-noi::-webkit-scrollbar-track, html.vo-noi ::-webkit-scrollbar-track { background: #e9e1d3; }
+html.vo-noi::-webkit-scrollbar-thumb, html.vo-noi ::-webkit-scrollbar-thumb { background: #927a62; }
+html.vo-noi::-webkit-scrollbar-thumb:hover, html.vo-noi ::-webkit-scrollbar-thumb:hover { background: #6f5a45; }
+html.theme-dark.vo-noi::-webkit-scrollbar-track, html.theme-dark.vo-noi ::-webkit-scrollbar-track { background: #211b16; }
+html.theme-dark.vo-noi::-webkit-scrollbar-thumb, html.theme-dark.vo-noi ::-webkit-scrollbar-thumb { background: #75614d; }
+html.theme-dark.vo-noi::-webkit-scrollbar-thumb:hover, html.theme-dark.vo-noi ::-webkit-scrollbar-thumb:hover { background: #967e65; }
 
 :root.ui-v2 .nen-mua-canvas,
 :root.ui-v2 .nen-mua-quang {

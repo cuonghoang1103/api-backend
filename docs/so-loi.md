@@ -196,6 +196,13 @@
 
 
 
+### 24/12/2026 — Cả web — cuộn giật và hiệu ứng tuyết làm máy nặng (CUONGIAT2412)
+- **Triệu chứng:** chủ web dùng thật thấy lag; tuyết đọng biến mất khi cuộn; treo tab thì tuyết che kín màn. Đo DPR 2: trang chủ đứng yên 19,2% luồng chính (CPU chậm 4 lần: 97,8%), cuộn trung bình 11–19 ms mỗi khung.
+- **Nguyên nhân:** ba thứ chồng nhau. (1) Hoạt ảnh CSS đặt trên thẻ `<svg>` (gấu, xe tuần lộc): Chrome không đưa lên luồng hợp thành, và chỉ một cái như vậy kéo mọi hoạt ảnh khác dựng khung liên tục. (2) Sáu luật `html:has([data-vo-noi]) ::-webkit-scrollbar…` ở `ui-v2.css`: mỗi lần trang thêm bớt nút là tính lại kiểu cả trang, kể cả khi tắt tuyết. (3) Một canvas phủ kín màn ở DPR 2 vẽ lại mỗi khung; gấu chat vẽ theo 120 Hz.
+- **Cách sửa:** hoạt ảnh đặt trên khối HTML bọc ngoài, nhảy bậc; `:has` thay bằng lớp trên `<html>` (`hooks/useLopHtml.ts`); mỗi đống tuyết một canvas nhỏ đặt theo toạ độ trang, đứng yên thì không có vòng lặp; tuyết rơi bằng hoạt ảnh trình duyệt; bỏ phủ kín. Sau sửa: đứng yên 3,4%, cuộn 8,8 ms, bằng lúc tắt hiệu ứng.
+- **Ảnh hưởng:** phần `:has` làm chậm mọi trang từ 22/12; phần tuyết từ lượt mười lăm.
+- **Bài học:** đo bằng Chrome có cửa sổ, DPR thật, và luôn so với lúc TẮT hiệu ứng: nếu lúc tắt cũng chậm thì thủ phạm ở chỗ khác. "60 fps" trên máy mạnh không nói được trang đang ngốn bao nhiêu.
+
 ### 23/12/2026 — Hiệu ứng mùa — dây đèn Noel ăn CPU lúc trang đứng yên, gấu che ô tài khoản ở trang chat (TUYETQUET2312)
 - **Triệu chứng:** trang chat không ai động tới vẫn tốn 13,9% luồng chính; ở góc trái dưới trang chat, gấu tuyết nằm đè lên ô tài khoản và nhận mất cú bấm.
 - **Nguyên nhân:** 40 bóng đèn là 40 hoạt ảnh `opacity` riêng trên `::after`, mỗi khung phải tính lại kiểu; gấu đặt cố định ở góc trái cho mọi trang.

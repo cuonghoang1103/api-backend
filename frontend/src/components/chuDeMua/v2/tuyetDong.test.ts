@@ -1,7 +1,7 @@
 /** npx tsx --test frontend/src/components/chuDeMua/v2/tuyetDong.test.ts */
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { BoTuyet, DX, rToiDa, taoThanh } from './tuyetDong';
+import { BoTuyet, DX, datMuc, dungGo, rToiDa, taoThanh } from './tuyetDong';
 
 const moi = (day = 1, w = 700, tran = 16) => { const b = new BoTuyet(); b.day = 900; b.datThanh([taoThanh({ x: 100, y: 300, w, bo: 20, tran, hat: 5 }, day)]); return b; };
 const chay = (b: BoTuyet, giay: number) => { for (let i = 0; i < giay * 60; i++) b.buoc(1 / 60); };
@@ -33,4 +33,15 @@ describe('tuyết đọng', () => {
     assert.ok(Number.isFinite(b.tong())); for (const t of b.thanh) for (const v of t.h) assert.ok(v >= 0 && v < 90, String(v)); chay(b, 12); assert.equal(b.dangDong(), false);
   });
   it('thanh biến mất thì cầu trên đó cũng mất, không treo giữa màn', () => { const b = moi(); quet(b, 200, 400); b.datThanh([]); assert.equal(b.cau.filter((c) => c.th).length, 0); });
+  it('gò khi để yên lâu: cao, lệch, sườn thoải, chừa đúng chỗ có chữ', () => {
+    const b = moi(1), t = b.thanh[0], trong = new Float32Array(t.h.length).fill(88); for (let i = 60; i < 100; i++) trong[i] = 14; dungGo(t, 88, trong); datMuc(t, 1); b.them(9999);
+    const cao = Math.max(...t.h); assert.ok(cao > 45 && cao <= 88.01, String(cao)); for (let i = 60; i < 100; i++) assert.ok(t.h[i] <= Math.max(14.5, t.goc[i] + 0.01), `cột ${i} cao ${t.h[i]}`);
+    for (let i = 6; i < t.h.length - 6; i++) assert.ok(Math.abs(t.h[i] - t.h[i - 1]) < DX * 1.5, `dốc ở ${i}`); datMuc(t, 0); b.them(1); assert.ok(Math.abs(Math.max(...t.h) - cao) < 0.01, 'người dùng quay lại thì gò vẫn đó tới khi quét');
+  });
+  it('quét gò cao: thành bụi và cầu, không dựng thành tường', () => { const b = moi(1), t = b.thanh[0]; dungGo(t, 88, new Float32Array(t.h.length).fill(88)); datMuc(t, 1); b.them(9999); b.roi = 0; const dau = b.tong(); quet(b, 200, 700, 292, 900); let bui = 0; for (let i = 0; i < 240; i++) { bui = Math.max(bui, b.manh.length); b.buoc(1 / 60); } assert.ok(bui > 20); assert.ok(Math.max(...t.h) < 92); assert.equal(b.manh.length, 0); can(b, dau); });
+  it('cầu dừng dưới chữ thì tự lăn ra chỗ trống; không có chỗ thì tan bớt', () => {
+    const b = moi(), t = b.thanh[0], dau = b.tong(); t.trong = new Float32Array(t.h.length).fill(96); for (let i = 30; i < 110; i++) t.trong[i] = 14; b.quet(330, 292, 370, 292, 0.05); quet(b, 330, 400); chay(b, 12); assert.ok(b.cau.length > 0); assert.equal(b.dangDong(), false);
+    for (const c of b.cau) assert.ok(c.r < 7 || t.trong[Math.floor(c.u / DX)] > 60, `u ${c.u} r ${c.r}`); can(b, dau); const h = moi(); h.thanh[0].trong = new Float32Array(h.thanh[0].h.length).fill(20); quet(h, 200, 500); chay(h, 10); for (const c of h.cau) assert.ok(c.r * 1.9 + c.dau * 2.1 <= 21); assert.equal(h.dangDong(), false);
+  });
+  it('nhiều quả tranh nhau một chỗ trống hẹp vẫn dừng hẳn trong ít giây', () => { const b = moi(), t = b.thanh[0]; t.trong = new Float32Array(t.h.length).fill(14); for (let i = 150; i < 160; i++) t.trong[i] = 96; for (let k = 0; k < 4; k++) { quet(b, 120, 640); quet(b, 700, 200); } chay(b, 14); assert.equal(b.dangDong(), false, b.cau.map((c) => `${c.u.toFixed(0)}/${c.r.toFixed(1)}/${c.v.toFixed(0)}/${c.toi}`).join(' ')); });
 });

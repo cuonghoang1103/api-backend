@@ -2586,6 +2586,126 @@
    "cu": [3],
    "moi": [0],
    "nguon": "tự tính / tự chạy: cùng độ ưu tiên, quy tắc viết sau thắng: 80%"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MAD101-FE30.mjs",
+   "de": "D30",
+   "cau": 13,
+   "dong": "3-D30#13",
+   "cu": [1],
+   "moi": [2],
+   "nguon": "ảnh D19#44, thông điệp AILILI, năm phương án y hệt"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MAD101-FE30.mjs",
+   "de": "D30",
+   "cau": 35,
+   "dong": "3-D30#35",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "ảnh D18#29, T(n) = 2T(n/2) + √n, bốn ý y hệt; định lý Master"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MAD101-FE32.mjs",
+   "de": "D32",
+   "cau": 32,
+   "dong": "3-D32#32",
+   "cu": [2],
+   "moi": [3],
+   "nguon": "ảnh D18#29, T(n) = 2T(n/2) + √n, bốn ý y hệt; định lý Master"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MAD101-FE32.mjs",
+   "de": "D32",
+   "cau": 26,
+   "dong": "3-D32#26",
+   "cu": [2],
+   "moi": [1],
+   "nguon": "ảnh D24#16 và D30#20 cùng câu, đủ chữ"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "FER202-FE10.mjs",
+   "de": "FE10-SP2024-RE",
+   "cau": 43,
+   "dong": "3-FE10-SP2024-RE#43",
+   "cu": [0],
+   "moi": [0],
+   "nguon": "thay cả câu bằng FE8-SU25#11 (ảnh đủ câu, cùng đoạn mã); câu và phương án cũ là tự dựng"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "FER202-FE3.mjs",
+   "de": "FE3-SP2024",
+   "cau": 26,
+   "dong": "3-FE3-SP2024#26",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "thay cả câu bằng FE8-SU25#11 (ảnh đủ câu, cùng đoạn mã); câu và phương án cũ là tự dựng"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "FER202-FE5.mjs",
+   "de": "FE5-FA2024",
+   "cau": 39,
+   "dong": "3-FE5-FA2024#39",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "thay cả câu bằng FE8-SU25#11 (ảnh đủ câu, cùng đoạn mã); câu và phương án cũ là tự dựng"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "FER202-FE7.mjs",
+   "de": "FE7-SP2025",
+   "cau": 37,
+   "dong": "3-FE7-SP2025#37",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "thay cả câu bằng FE8-SU25#11 (ảnh đủ câu, cùng đoạn mã); câu và phương án cũ là tự dựng"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "FER202-FE9.mjs",
+   "de": "FE9-SU2024-B5",
+   "cau": 37,
+   "dong": "3-FE9-SU2024-B5#37",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "thay cả câu bằng FE8-SU25#11 (ảnh đủ câu, cùng đoạn mã); câu và phương án cũ là tự dựng"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRF192-FE11.mjs",
+   "de": "D11",
+   "cau": 30,
+   "dong": "3-D11#30",
+   "cu": [1],
+   "moi": [2],
+   "nguon": "chạy bằng trình dịch C; phương án đúng được dựng lại vì ảnh gốc bị cắt"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRF192-FE13.mjs",
+   "de": "D13",
+   "cau": 31,
+   "dong": "3-D13#31",
+   "cu": [1],
+   "moi": [2],
+   "nguon": "chạy bằng trình dịch C; phương án đúng được dựng lại vì ảnh gốc bị cắt"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRF192-FE17.mjs",
+   "de": "D17",
+   "cau": 49,
+   "dong": "3-D17#49",
+   "cu": [1],
+   "moi": [2],
+   "nguon": "chạy bằng trình dịch C; phương án đúng được dựng lại vì ảnh gốc bị cắt"
   }
  ]
 }

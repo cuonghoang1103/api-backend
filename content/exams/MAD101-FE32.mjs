@@ -666,7 +666,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>What will be the time complexity for the following algorithm?<br/>procedure MUL(n,k: integers)<br/>i:=1<br/>while ($i \\le n$) do $i:=i*k$<br/>return i<br/>(i) $O(n)$<br/>(ii) $O(k)$<br/>(iii) […]<br/>(iv) […]</p></div><div class=\"ml-vi\"><p>Độ phức tạp thời gian của thuật toán sau là gì?<br/>procedure MUL(n,k: integers)<br/>i:=1<br/>while ($i \\le n$) do $i:=i*k$<br/>return i<br/>(i) $O(n)$<br/>(ii) $O(k)$<br/>(iii) […]<br/>(iv) […]</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>What will be the time complexity for the following algorithm?<br/>procedure MUL(n,k: integers)<br/>i:=1<br/>while ($i \\le n$) do $i:=i*k$<br/>return i<br/>(i) $O(n)$<br/>(ii) $O(k)$<br/>(iii) $O(\\log_n k)$<br/>(iv) $O(\\log_k n)$</p></div><div class=\"ml-vi\"><p>Độ phức tạp thời gian của thuật toán sau là gì?<br/>procedure MUL(n,k: integers)<br/>i:=1<br/>while ($i \\le n$) do $i:=i*k$<br/>return i<br/>(i) $O(n)$<br/>(ii) $O(k)$<br/>(iii) $O(\\log_n k)$<br/>(iv) $O(\\log_k n)$</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D32/q26.png",
           "options": [
             {
@@ -683,9 +683,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The loop multiplies $i$ by $k$ each iteration starting from 1, so it runs about $\\log_k n$ times to reach $n$. This is a classic textbook example whose answer is $O(\\log_k n)$; best guess is that this text is option (iii), but its exact wording was cut off in the source image.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Vòng lặp nhân $i$ với $k$ mỗi lần lặp bắt đầu từ 1, nên chạy khoảng $\\log_k n$ lần để đạt tới $n$. Đây là ví dụ kinh điển với đáp án $O(\\log_k n)$; suy đoán tốt nhất là đây là phương án (iii), nhưng nội dung chính xác đã bị cắt trong ảnh nguồn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p><code>i</code> starts at 1 and is multiplied by <code>k</code> each time, so after $m$ rounds $i = k^m$. The loop stops when $k^m &gt; n$, that is after about $\\log_k n$ rounds. The answer is $O(\\log_k n)$, option (iv). The picture of this question is cut at (iii) and (iv); both come from paper D24, question 16, and paper D30, question 20.</p></div><div class=\"ml-vi\"><p><code>i</code> bắt đầu bằng 1 và mỗi vòng nhân với <code>k</code>, nên sau $m$ vòng $i = k^m$. Vòng lặp dừng khi $k^m &gt; n$, tức sau khoảng $\\log_k n$ vòng. Đáp án là $O(\\log_k n)$, ý (iv). Ảnh của câu này bị cắt ở (iii) và (iv); hai ý đó lấy từ đề D24, câu 16, và đề D30, câu 20.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -828,7 +828,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Let $T(n)$ be an increasing function such that $T(n) = 2T(\\ldots$ […]. Choose the best answer.<br/>(i) $T(n)=O(n)$<br/>(ii) $T(n)=O(\\sqrt n)$<br/>(iii) $T(n)=O(1)$<br/>(iv) $T(n)=O(2\\sqrt n+2)$</p></div><div class=\"ml-vi\"><p>Cho $T(n)$ là hàm tăng thoả $T(n) = 2T(\\ldots$ […]. Chọn đáp án tốt nhất.<br/>(i) $T(n)=O(n)$<br/>(ii) $T(n)=O(\\sqrt n)$<br/>(iii) $T(n)=O(1)$<br/>(iv) $T(n)=O(2\\sqrt n+2)$</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Let $T(n)$ be an increasing function such that $T(n) = 2T(n/2) + \\sqrt{n}$. Choose the best answer.<br/>(i) $T(n) = O(n)$<br/>(ii) $T(n) = O(\\sqrt{n})$<br/>(iii) $T(n) = O(1)$<br/>(iv) $T(n) = O(2\\sqrt{n} + 2)$</p></div><div class=\"ml-vi\"><p>Cho $T(n)$ là hàm tăng thoả $T(n) = 2T(n/2) + \\sqrt{n}$. Chọn đáp án đúng nhất.<br/>(i) $T(n) = O(n)$<br/>(ii) $T(n) = O(\\sqrt{n})$<br/>(iii) $T(n) = O(1)$<br/>(iv) $T(n) = O(2\\sqrt{n} + 2)$</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D32/q32.png",
           "options": [
             {
@@ -845,9 +845,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Assuming the recurrence is $T(n)=2T(\\sqrt n)+2\\sqrt n$ (a classic Master-theorem-with-substitution example): with $n=2^m$, $S(m)=T(2^m)$ satisfies $S(m)=2S(m/2)+2\\cdot2^{m/2}$, which by case 3 of the Master theorem gives $S(m)=\\Theta(2^{m/2})=\\Theta(\\sqrt n)$, i.e. $T(n)=O(\\sqrt n)$. Option (iv) is an unsimplified/loose distractor. </p></div><div class=\"ml-vi\"><p>Giả sử công thức truy hồi là $T(n)=2T(\\sqrt n)+2\\sqrt n$ (một ví dụ kinh điển dùng định lý Master với phép đổi biến): đặt $n=2^m$, $S(m)=T(2^m)$ thoả $S(m)=2S(m/2)+2\\cdot2^{m/2}$, theo trường hợp 3 của định lý Master ta có $S(m)=\\Theta(2^{m/2})=\\Theta(\\sqrt n)$, tức $T(n)=O(\\sqrt n)$. Phương án (iv) là một biểu thức chưa rút gọn/lỏng lẻo gây nhiễu. </p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Use the Master theorem with $a = 2$, $b = 2$, $f(n) = \\sqrt n$. Here $n^{\\log_2 2} = n$ grows faster than $\\sqrt n$, so the first case applies and $T(n) = O(n)$, option (i). The picture of this question is cut inside the formula; the full formula comes from paper D18, question 29, which has the same four statements.</p></div><div class=\"ml-vi\"><p>Dùng định lý Master với $a = 2$, $b = 2$, $f(n) = \\sqrt n$. Ở đây $n^{\\log_2 2} = n$ lớn nhanh hơn $\\sqrt n$ nên rơi vào trường hợp 1: $T(n) = O(n)$, ý (i). Ảnh của câu này bị cắt giữa công thức; công thức đầy đủ lấy từ đề D18, câu 29, có đúng bốn ý này.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1129,7 +1129,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The message text and letter frequencies were cut off at the very start of the source image (&quot;...encode the message &quot;A&quot; is where the crop ends), so the exact Huffman tree cannot be reconstructed. This is a low-confidence guess among the given options.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Nội dung thông điệp và bảng tần suất chữ cái bị cắt ngay từ đầu trong ảnh nguồn (&quot;...encode the message &quot;A&quot; là chỗ ảnh bị cắt), nên không thể dựng lại chính xác cây Huffman. Đây là suy đoán độ tin cậy thấp trong số các phương án cho sẵn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Count the letters of AILILI: I = 3, L = 2, A = 1. Huffman joins A and L first, then joins that pair with I, so I takes 1 bit and L and A take 2 bits each. Total: 3·1 + 2·2 + 1·2 = 9 bits. The picture of this question is cut after the letter A; the full message comes from paper D19, question 44, which has the same five options.</p></div><div class=\"ml-vi\"><p>Đếm chữ trong AILILI: I = 3, L = 2, A = 1. Huffman ghép A với L trước, rồi ghép cặp đó với I, nên I dài 1 bit, còn L và A dài 2 bit. Tổng: 3·1 + 2·2 + 1·2 = 9 bit. Ảnh của câu này bị cắt sau chữ A; thông điệp đầy đủ lấy từ đề D19, câu 44, có đúng năm phương án này.</p></div>"
         },
         {
           "kind": "MCQ",

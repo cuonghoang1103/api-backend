@@ -150,18 +150,18 @@ const B1 = bai({
     h('1. A database with pgvector', '1. Một cơ sở dữ liệu có pgvector'),
     p('pgvector is an extension: a package that is added to PostgreSQL. Take **one** of these ways. If you do not know Docker or PostgreSQL yet: [Docker](/courses/docker), [PostgreSQL](/courses/postgresql).', 'pgvector là một extension: gói cài thêm vào PostgreSQL. Chọn **một** trong các cách sau. Chưa biết Docker hay PostgreSQL thì xem: [Docker](/courses/docker), [PostgreSQL](/courses/postgresql).'),
     ma('bash', `
-# way 1: Docker, the same on Mac, Linux and Windows (PowerShell: write it in one line)
+# ⟦way 1: Docker, the same on Mac, Linux and Windows (PowerShell: write it in one line)|||cách 1: Docker, Mac, Linux và Windows như nhau (PowerShell: viết liền một dòng)⟧
 docker run --name saomai-db -d -p 127.0.0.1:5433:5432 \\
   -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=saomai \\
   pgvector/pgvector:1.0.0-pg18
 
-# way 2: Mac without Docker
+# ⟦way 2: Mac without Docker|||cách 2: Mac không dùng Docker⟧
 brew install postgresql@18 pgvector
 brew services start postgresql@18
 $(brew --prefix)/opt/postgresql@18/bin/createdb saomai
 export DATABASE_URL="postgresql://localhost:5432/saomai"
 
-# way 3: a server that you already have, with the package of your system or provider
+# ⟦way 3: a server that you already have, with the package of your system or provider|||cách 3: máy chủ bạn đã có, cài gói của hệ máy hoặc nhà cung cấp⟧
 export DATABASE_URL="postgresql://user:password@host:5432/saomai"
 `),
     p('In PowerShell the last line is `$env:DATABASE_URL = "…"`. The container of way 1 has **no password** (`trust`). That is acceptable for one reason only: `127.0.0.1` in front of the port means that nobody but your own computer can reach it. Never do this without these nine characters. And the data live **inside** the container: `docker stop` and `docker start` keep them, `docker rm` deletes them. For this course that is fine, `load.py` brings everything back; for real work add a volume. Way 3 needs PostgreSQL 15 or newer.', 'Trong PowerShell, dòng cuối viết là `$env:DATABASE_URL = "…"`. Container của cách 1 **không có mật khẩu** (`trust`). Chấp nhận được chỉ vì một lý do: `127.0.0.1` đứng trước số cổng nghĩa là chỉ máy của bạn vào được. Thiếu chín ký tự đó thì đừng bao giờ làm vậy. Còn dữ liệu thì nằm **bên trong** container: `docker stop` rồi `docker start` vẫn còn, `docker rm` là mất. Với khoá này thì không sao, `load.py` nạp lại được hết; làm thật thì gắn thêm volume. Cách 3 cần PostgreSQL 15 trở lên.'),

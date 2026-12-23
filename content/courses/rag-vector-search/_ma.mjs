@@ -789,24 +789,25 @@ def later_laws() -> list[Passage]:
     return result
 
 
+def one_file(file: Path) -> list[Passage]:
+    _, head, text = file.read_text("utf-8").split("---\\n", 2)
+    h = {k: v.strip() for k, v in (x.split(":", 1) for x in head.splitlines())}
+    return [
+        rule(
+            f"{h['ma']}-{part.split('.')[0]}",
+            h["ten"],
+            part,
+            valid_from=h["tu_ngay"],
+            valid_to=h["den_ngay"],
+            access=h["quyen"],
+            binding=h.get("trang_thai") != "khong-phai-quy-dinh",
+        )
+        for part in re.split(r"(?m)^## ", text)[1:]
+    ]
+
+
 def handbook(folder: Path = Path("data/handbook")) -> list[Passage]:
-    result = []
-    for file in sorted(folder.glob("*.md")):
-        _, head, text = file.read_text("utf-8").split("---\\n", 2)
-        h = {k: v.strip() for k, v in (x.split(":", 1) for x in head.splitlines())}
-        for part in re.split(r"(?m)^## ", text)[1:]:
-            result.append(
-                rule(
-                    f"{h['ma']}-{part.split('.')[0]}",
-                    h["ten"],
-                    part,
-                    valid_from=h["tu_ngay"],
-                    valid_to=h["den_ngay"],
-                    access=h["quyen"],
-                    binding=h.get("trang_thai") != "khong-phai-quy-dinh",
-                )
-            )
-    return result
+    return [p for file in sorted(folder.glob("*.md")) for p in one_file(file)]
 
 
 def collection() -> list[Passage]:
@@ -1098,6 +1099,265 @@ def search(
 ) -> list[NamedTuple]:
     return nearest(db, model().questions([question])[0], day, role, k)
 `;
+const EMBED_SERVER = `
+"""⟦Our own model behind an address, for practising.|||Mô hình của ta đứng sau một địa chỉ, để tập.⟧"""
+
+import json
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+from embed import Embedder
+
+MODEL = Embedder()
+
+
+class Handler(BaseHTTPRequestHandler):
+    def do_POST(self):
+        size = int(self.headers["Content-Length"])
+        texts = json.loads(self.rfile.read(size))["input"]
+        vectors = MODEL.encode(texts)
+        rows = enumerate(vectors)
+        data = [{"index": i, "embedding": v.tolist()} for i, v in rows]
+        # ⟦a provider may send them in any order: here backwards|||nhà cung cấp có thể gửi theo thứ tự bất kỳ: ở đây là ngược⟧
+        body = json.dumps({"data": data[::-1], "model": "e5-small"}).encode()
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+
+def server(port: int = 8101) -> HTTPServer:
+    return HTTPServer(("127.0.0.1", port), Handler)
+
+
+if __name__ == "__main__":
+    server().serve_forever()
+`;
+const TABLES = `
+CREATE TABLE IF NOT EXISTS passages (
+    id          text PRIMARY KEY,
+    origin      text NOT NULL,
+    source      text NOT NULL,
+    title       text NOT NULL,
+    valid_from  date NOT NULL,
+    valid_to    date CHECK (valid_to >= valid_from),
+    access      text NOT NULL,
+    binding     boolean NOT NULL,
+    fingerprint text NOT NULL
+);
+CREATE TABLE IF NOT EXISTS pieces (
+    passage_id text NOT NULL REFERENCES passages ON DELETE CASCADE,
+    part       int  NOT NULL,
+    text       text NOT NULL,
+    embedding  vector(384) NOT NULL,
+    PRIMARY KEY (passage_id, part)
+);
+`;
+const SYNC = `
+"""⟦Makes the database equal to the documents, and touches only what is different.|||Làm cho cơ sở dữ liệu khớp với tài liệu, chỉ đụng tới chỗ khác nhau.⟧"""
+
+import hashlib
+import json
+import sys
+from collections import Counter, defaultdict
+from collections.abc import Callable, Iterable
+from dataclasses import asdict
+from functools import partial
+from pathlib import Path
+
+import psycopg
+
+from cutting import RECIPE, model
+from data import Passage
+from db import connect
+from ingest import labour_code, later_laws, one_file
+from structure import pieces
+from vector_cache import Cache
+
+type Readers = dict[str, Callable[[], list[Passage]]]
+# ⟦id -> (origin, fingerprint), as it stands in the database now|||mã -> (nguồn, dấu vân tay), đúng như đang nằm trong cơ sở dữ liệu⟧
+type There = dict[str, tuple[str, str]]
+
+SAVE = """
+INSERT INTO passages (id, origin, source, title, valid_from, valid_to,
+                      access, binding, fingerprint)
+VALUES (%(id)s, %(origin)s, %(source)s, %(title)s, %(valid_from)s, %(valid_to)s,
+        %(access)s, %(binding)s, %(fingerprint)s)
+ON CONFLICT (id) DO UPDATE SET
+    origin = EXCLUDED.origin, source = EXCLUDED.source, title = EXCLUDED.title,
+    valid_from = EXCLUDED.valid_from, valid_to = EXCLUDED.valid_to,
+    access = EXCLUDED.access, binding = EXCLUDED.binding,
+    fingerprint = EXCLUDED.fingerprint
+"""
+
+
+def fingerprint(p: Passage) -> str:
+    """⟦everything on which the rows of this passage depend|||mọi thứ mà các dòng của quy định này phụ thuộc⟧"""
+    parts = [RECIPE, "pieces 300", asdict(p)]
+    return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()
+
+
+def save(db: psycopg.Connection, origin: str, p: Passage, store: Cache) -> None:
+    texts = pieces(p.title, p.text)
+    # ⟦the slow part first, before the transaction|||phần chậm làm trước, ngoài giao dịch⟧
+    vectors = store.get(texts)
+    with db.transaction():
+        values = asdict(p) | {"origin": origin, "fingerprint": fingerprint(p)}
+        db.execute(SAVE, values | {"valid_to": p.valid_to or None})
+        db.execute("DELETE FROM pieces WHERE passage_id = %s", [p.id])
+        db.cursor().executemany(
+            "INSERT INTO pieces VALUES (%s, %s, %s, %s)",
+            [
+                (p.id, n, t, v)
+                for n, (t, v) in enumerate(zip(texts, vectors), start=1)
+            ],
+        )
+
+
+def read_all(readers: Readers) -> tuple[dict[str, list[Passage]], dict[str, str]]:
+    """⟦what could be read, and for the rest the reason|||những gì đọc được, và lý do của phần còn lại⟧"""
+    good: dict[str, list[Passage]] = {}
+    problems: dict[str, str] = {}
+    for origin, read in readers.items():
+        try:
+            found = read()
+            if not found:
+                raise ValueError("no rules inside")
+            good[origin] = found
+        except Exception as e:
+            problems[origin] = f"{type(e).__name__}: {e}"
+    return good, problems
+
+
+def one_place_each(
+    good: dict[str, list[Passage]], problems: dict[str, str], there: There
+) -> None:
+    """⟦an id from two places: which one is right? Only a person knows that|||một mã tới từ hai nơi: bên nào đúng? Chỉ con người mới biết⟧"""
+    places: defaultdict[str, list[str]] = defaultdict(list)
+    # ⟦a file that cannot be read today still owns its rules|||tệp hôm nay không đọc được thì vẫn là chủ các quy định của nó⟧
+    for id, (origin, _) in there.items():
+        if origin in problems:
+            places[id].append(origin)
+    for origin, passages in good.items():
+        for p in passages:
+            places[p.id].append(origin)
+    twice = [
+        f"{id} from {' and '.join(x)}" for id, x in places.items() if len(x) > 1
+    ]
+    if twice:
+        raise ValueError("; ".join(sorted(twice)))
+
+
+def too_many(there: There, gone: Iterable[str], most_lost: float) -> list[str]:
+    """⟦counted for each source: a small folder must not vanish behind a large law|||đếm theo từng nguồn: thư mục nhỏ không được biến mất sau lưng bộ luật lớn⟧"""
+
+    def source(id: str) -> str:
+        return there[id][0].partition("/")[0]
+
+    before, lost = Counter(map(source, there)), Counter(map(source, gone))
+    return [
+        f"{n} of {before[name]} from {name} would vanish"
+        for name, n in lost.items()
+        if n > most_lost * before[name]
+    ]
+
+
+def sync(
+    db: psycopg.Connection, readers: Readers, store: Cache, most_lost: float = 0.1
+) -> tuple[Counter[str], dict[str, str]]:
+    """⟦gives back how many were touched, and what went wrong|||trả về đã đụng tới bao nhiêu, và chỗ nào hỏng⟧"""
+    lock = db.execute("SELECT pg_try_advisory_lock(20261223)").fetchone()
+    if lock != (True,):
+        raise RuntimeError("another sync is running")
+    try:
+        rows = db.execute("SELECT id, origin, fingerprint FROM passages").fetchall()
+        there = {id: (origin, mark) for id, origin, mark in rows}
+        good, problems = read_all(readers)
+        one_place_each(good, problems, there)
+        count: Counter[str] = Counter()
+        wanted = set()
+        for origin, passages in good.items():
+            for p in passages:
+                wanted.add(p.id)
+                if there.get(p.id) == (origin, fingerprint(p)):
+                    count["same"] += 1
+                else:
+                    save(db, origin, p, store)
+                    count["changed" if p.id in there else "new"] += 1
+        # ⟦a broken file is not a deleted file: its passages stay as they were|||tệp hỏng không phải tệp đã xoá: quy định của nó giữ nguyên⟧
+        gone = [
+            id
+            for id, (origin, _) in there.items()
+            if id not in wanted and origin not in problems
+        ]
+        if reasons := too_many(there, gone, most_lost):
+            problems["nothing deleted"] = ", ".join(reasons)
+        else:
+            db.execute("DELETE FROM passages WHERE id = ANY(%s)", [gone])
+            count["deleted"] = len(gone)
+        return count, problems
+    finally:
+        db.execute("SELECT pg_advisory_unlock(20261223)")
+
+
+def everything(folder: Path = Path("data/handbook")) -> Readers:
+    files = {
+        f"handbook/{f.name}": partial(one_file, f)
+        for f in sorted(folder.glob("*.md"))
+    }
+    if not files:
+        raise FileNotFoundError(f"no files in {folder}: is the drive there?")
+    return {"labour code": labour_code, "later laws": later_laws, **files}
+
+
+def prepare(db: psycopg.Connection) -> Cache:
+    db.execute(Path("tables.sql").read_text("utf-8").encode())
+    Path("index").mkdir(exist_ok=True)
+    return Cache("index/cache.db", RECIPE, model().passages)
+
+
+if __name__ == "__main__":
+    # ⟦uv run sync.py 0.5: a person has looked, and up to half of a source may go|||uv run sync.py 0.5: có người đã xem, và được xoá tới một nửa của một nguồn⟧
+    most_lost = float(sys.argv[1]) if len(sys.argv) > 1 else 0.1
+    with connect() as db:
+        count, problems = sync(db, everything(), prepare(db), most_lost)
+    print(dict(count))
+    for origin, reason in problems.items():
+        print(f"PROBLEM {origin}: {reason}")
+    raise SystemExit(1 if problems else 0)
+`;
+const NEAREST_PY = `
+"""⟦The best pieces for one question, on one day, for one person.|||Các mẩu tốt nhất cho một câu hỏi, vào một ngày, cho một người.⟧"""
+
+from datetime import date
+from typing import NamedTuple
+
+import numpy as np
+import psycopg
+from psycopg.rows import namedtuple_row
+
+SIEVE = """
+    p.valid_from <= %(day)s AND (p.valid_to IS NULL OR p.valid_to >= %(day)s)
+    AND p.access IN ('moi-nguoi', %(role)s) AND p.binding
+"""
+NEAREST = f"""
+SELECT p.id, c.part, p.source, p.title, c.text,
+       1 - (c.embedding <=> %(q)s) AS score
+FROM pieces c JOIN passages p ON p.id = c.passage_id
+WHERE {SIEVE}
+ORDER BY c.embedding <=> %(q)s
+LIMIT %(k)s
+"""
+
+
+def nearest(
+    db: psycopg.Connection, q: np.ndarray, day: date, role: str, k: int = 5
+) -> list[NamedTuple]:
+    values = {"q": q, "day": day, "role": role, "k": k}
+    return db.cursor(row_factory=namedtuple_row).execute(NEAREST, values).fetchall()
+`;
 export const PROJECT = `
 [project]
 name = "hoi-sao-mai"
@@ -1147,4 +1407,8 @@ export default {
   'room.py': { bai: '3.6', ma: ROOM },
   'recall.py': { bai: '3.2', ma: RECALL },
   'search.py': { bai: '3.3', ma: SEARCH },
+  'embed_server.py': { bai: '1.2', ma: EMBED_SERVER },
+  'tables.sql': { bai: '4.1', ma: TABLES },
+  'sync.py': { bai: '4.3', ma: SYNC },
+  'nearest.py': { bai: '4.4', ma: NEAREST_PY },
 };

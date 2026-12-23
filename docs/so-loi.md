@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Web (khoá học) — lời dẫn vẫn ghi "Mỗi kỳ năm khoá" sau khi xếp thêm khoá (KYNAMKHOA2312)
+- **Triệu chứng:** trang /courses ghi mỗi kỳ năm khoá, trong khi nhiều kỳ đã có sáu hoặc bảy khoá.
+- **Nguyên nhân:** số khoá viết cứng trong `chuong-trinh/chu.ts` và mô tả ở `courses/layout.tsx`; đợt xếp kỳ chỉ đổi dữ liệu.
+- **Cách sửa:** đổi thành "năm tới bảy khoá" ở cả hai thứ tiếng và mô tả trang.
+- **Ảnh hưởng:** chỉ câu chữ, từ lúc xếp kỳ 23/12 tới lượt mười lăm.
+- **Bài học:** đổi quy tắc xếp dữ liệu thì tìm luôn mọi câu chữ đang nói quy tắc cũ.
+
 ### 23/12/2026 — Dữ liệu đề thi — ảnh gắn nhầm câu cả dãy, đáp án sai khoá, phương án trống (DEDULIEU2312)
 - **Triệu chứng:** ảnh dưới câu hỏi là của câu khác (PRO192 FE30 lệch 47 câu, JPD113 D9, SWR302 FE18…); cùng một câu mà hai đề chấm hai đáp án; phương án `||` hoặc "Option A" không có chữ.
 - **Nguyên nhân:** tệp đề đánh số lại câu sau khi bỏ câu trùng nhưng ảnh vẫn gắn theo số cũ; đáp án do nhiều lượt soạn khác nhau; dấu `|||` tách hai thứ tiếng nuốt mất phương án `||`.

@@ -6,7 +6,7 @@
  */
 export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/FDE';
 /** { 'fde-00-8': 'v2' } áp cho cả hai thứ tiếng. */
-const VER = {};
+const VER = { 'fde-00-8': 'v2', 'fde-00-9': 'v2' };
 const pad = (n) => String(n).padStart(3, '0');
 const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');
 export const img = (deck, n, vi) => `${CDN_ROOT}/${VER[deck] || 'v1'}/${deck}${vi ? '-vi' : ''}/${pad(n)}.webp`;

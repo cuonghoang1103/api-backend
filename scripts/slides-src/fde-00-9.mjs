@@ -7,7 +7,7 @@ const B = lamFde({ so: ['Start here 2/2', 'Bắt đầu 2/2'], chuong: ['Section
   { cover: true, t: t('What you can do<br>after this course', 'Học xong khoá này<br>bạn làm được gì'), sub: t('One customer, from the first meeting to the handover', 'Một khách, từ buổi gặp đầu tới lúc bàn giao'),
     g: t('<p>You learn this job by doing it on one customer from beginning to end. The customer is invented, but its data is as messy as a real one. At the end you repeat everything with a small real customer of your own.</p>', '<p>Nghề này học bằng cách làm trọn vẹn cho một khách, từ đầu tới cuối. Khách là hư cấu, nhưng dữ liệu bừa bộn y như thật. Cuối khoá bạn làm lại toàn bộ với một khách thật, nhỏ, của chính bạn.</p>') },
   { t: t('Seven things you will be able to do', 'Bảy việc bạn sẽ làm được'), body: icards([
-      ['search', t('Find what is worth fixing', 'Tìm ra thứ đáng sửa'), t('In an unknown company, in two days', 'Trong một công ty lạ, hai ngày')],
+      ['search', t('Find what is worth fixing', 'Tìm ra thứ đáng sửa'), t('In an unknown company, in one week', 'Trong một công ty lạ, một tuần')],
       ['page', t('Write a scope to sign', 'Viết phạm vi để ký'), t('"We want AI" becomes two pages with numbers', '"Bên anh muốn có AI" thành hai trang có con số')],
       ['plug', t('Connect to old systems', 'Nối vào hệ thống cũ'), t('Old databases, Excel, outdated APIs, nothing broken', 'CSDL cũ, Excel, API cũ, không làm hỏng gì')],
       ['shield', t('Build a careful AI assistant', 'Dựng trợ lý AI cẩn thận'), t('It suggests, a person approves, with a stop button', 'Nó đề xuất, người duyệt, có nút dừng')],

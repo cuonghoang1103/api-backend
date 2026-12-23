@@ -67,5 +67,6 @@ export default {
     'k8s-9-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/09-quan-sat-va-go-loi/09-05-lab-ca-truc-8f3b423c.mp4' }, defaultVideoTrack: 'VI' },
     'k8s-10-4-chung-chi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/10-kubernetes-duoc-quan-ly-va-phong-van/10-04-chung-chi-108ff8c4.mp4' }, defaultVideoTrack: 'VI' },
     'k8s-11-4-tong-ket': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-04-tong-ket-9b3a88e4.mp4' }, defaultVideoTrack: 'VI' },
+    'k8s-11-2-helm-chart': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-02-helm-chart-05116ff4.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

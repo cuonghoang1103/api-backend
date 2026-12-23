@@ -48,5 +48,6 @@ export default {
     'jgc-5-3-plugin': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-03-plugin-phu-thuoc-canh-bao-80182b58.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-5-4-thong-bao-giao-dien': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-04-thong-bao-giao-dien-73c9f54f.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-12-2-gitlab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/12-du-an-cuoi-khoa/12-02-gitlab-43f66f43.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-12-1-jenkins': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/12-du-an-cuoi-khoa/12-01-jenkins-61293d83.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

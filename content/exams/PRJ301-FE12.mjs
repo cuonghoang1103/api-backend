@@ -417,10 +417,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not independently verified — analysis suggests all three statements are technically accurate (A: application scope doesn&#39;t cross app boundaries; B: page is typed java.lang.Object per JSP spec; C: findAttribute() does search page scope first, shadowing a same-named session attribute), making it unclear which is truly &#39;incorrect&#39;. Kept the source&#39;s marked answer (C) since domain analysis could not clearly refute it.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Chưa xác minh độc lập — phân tích cho thấy cả ba phát biểu đều có vẻ đúng về mặt kỹ thuật (A: application scope không vượt ranh giới ứng dụng; B: page có kiểu java.lang.Object theo đặc tả JSP; C: findAttribute() thực sự tìm page scope trước, che khuất session attribute cùng tên), nên không rõ phát biểu nào thực sự &#39;sai&#39;. Giữ đáp án đánh dấu trong ảnh nguồn (C) vì phân tích chuyên môn không bác bỏ được rõ ràng.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>",
-          "an": true
+          "explanation": "<div class=\"ml-en\"><p>A is the wrong statement. application is a ServletContext, and application.getContext(&quot;/other-app&quot;) can return the context of another web application in the same container (Java EE 7 API, ServletContext.getContext). B is true: page has the type java.lang.Object. C is true: findAttribute() looks in page, request, session, then application, so a page attribute with the same name hides the session one.</p></div><div class=\"ml-vi\"><p>A là câu sai. application là một ServletContext, và application.getContext(&quot;/ung-dung-khac&quot;) có thể trả về context của web application khác trong cùng container (Java EE 7 API, ServletContext.getContext). B đúng: page có kiểu java.lang.Object. C đúng: findAttribute() tìm lần lượt ở page, request, session, application, nên attribute cùng tên ở page che mất cái ở session.</p></div>"
         },
         {
           "kind": "MCQ",

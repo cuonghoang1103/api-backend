@@ -304,7 +304,8 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Best-guess inference: keeping the present/absent bit permanently set effectively pins a page in memory so it is never marked absent/evicted; none of the standard PTE fields (modified, referenced, caching-disabled) directly represents a lock bit.</p></div><div class=\"ml-vi\"><p>Suy đoán tốt nhất: nếu bit hiện diện/vắng mặt luôn được giữ ở trạng thái &#39;hiện diện&#39; thì trang đó coi như bị khóa trong bộ nhớ, không bao giờ bị đánh dấu vắng mặt/loại bỏ; các bit chuẩn khác (modified, referenced, caching-disabled) không trực tiếp biểu diễn việc khóa trang.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Best-guess inference: keeping the present/absent bit permanently set effectively pins a page in memory so it is never marked absent/evicted; none of the standard PTE fields (modified, referenced, caching-disabled) directly represents a lock bit.</p></div><div class=\"ml-vi\"><p>Suy đoán tốt nhất: nếu bit hiện diện/vắng mặt luôn được giữ ở trạng thái &#39;hiện diện&#39; thì trang đó coi như bị khóa trong bộ nhớ, không bao giờ bị đánh dấu vắng mặt/loại bỏ; các bit chuẩn khác (modified, referenced, caching-disabled) không trực tiếp biểu diễn việc khóa trang.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

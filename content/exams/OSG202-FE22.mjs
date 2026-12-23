@@ -952,7 +952,8 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>None of the standard PTE fields (Tanenbaum&#39;s typical list: Present/absent, Caching disabled, Referenced, Modified) is literally a &#39;lock&#39; bit; Present/absent is the closest since it governs whether a page stays resident in memory. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Không có trường PTE chuẩn nào (danh sách của Tanenbaum: Present/absent, Caching disabled, Referenced, Modified) thực sự là bit &#39;lock&#39;; Present/absent gần nghĩa nhất vì nó quyết định trang có còn nằm trong bộ nhớ hay không. Đây là phỏng đoán với độ tin cậy thấp.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>None of the standard PTE fields (Tanenbaum&#39;s typical list: Present/absent, Caching disabled, Referenced, Modified) is literally a &#39;lock&#39; bit; Present/absent is the closest since it governs whether a page stays resident in memory. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Không có trường PTE chuẩn nào (danh sách của Tanenbaum: Present/absent, Caching disabled, Referenced, Modified) thực sự là bit &#39;lock&#39;; Present/absent gần nghĩa nhất vì nó quyết định trang có còn nằm trong bộ nhớ hay không. Đây là phỏng đoán với độ tin cậy thấp.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

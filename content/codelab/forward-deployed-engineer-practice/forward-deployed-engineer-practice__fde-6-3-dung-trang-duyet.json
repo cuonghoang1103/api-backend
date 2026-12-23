@@ -1,0 +1,290 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-6-3-dung-trang-duyet",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-6-3-dung-trang-duyet"
+  },
+  "exercises": [
+    {
+      "title": "Take a ticket, but only if it is free",
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "conditional UPDATE"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "postgresql",
+        "locking",
+        "update"
+      ],
+      "problemHtml": "<p>Hanh wants to open ticket <strong>6052</strong>. In <strong>one</strong> statement give it to her until <code>2026-11-24 10:43</code> and return <code>id, held_by</code>. It is free if it is <code>waiting</code> and nobody holds it, Hanh herself holds it, or the time of the other person has run out (before <code>10:40</code>).</p>\n<p><b>Tables</b> <code>tickets(id, state, held_by, held_until, drafted_at)</code> · <code>scans(ticket_id, event, at)</code>. It is <code>2026-11-24 10:40</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>If the ticket is not free, no row comes back.</li>\n  <li>Tickets that are <code>done</code> are never given out.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chị Hạnh muốn mở phiếu <strong>6052</strong>. Trong <strong>một</strong> câu, giao phiếu cho chị (<code>Hanh</code>) tới <code>2026-11-24 10:43</code> và trả về <code>id, held_by</code>. Phiếu rảnh khi đang <code>waiting</code> và chưa ai giữ, hoặc chính Hanh đang giữ, hoặc người kia đã hết giờ (trước <code>10:40</code>).</p>\n<p><b>Các bảng</b> <code>tickets(id, state, held_by, held_until, drafted_at)</code> · <code>scans(ticket_id, event, at)</code>. Bây giờ là <code>2026-11-24 10:40</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Phiếu không rảnh thì không trả về dòng nào.</li>\n  <li>Phiếu đã <code>done</code> thì không bao giờ giao nữa.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "id   | held_by\n-----+--------\n6052 | Hanh   ",
+          "explanation": "Expected result of check \"Linh’s time has run out\" (row order does not matter).|||Kết quả mong đợi của kiểm \"Linh đã hết giờ giữ\" (thứ tự dòng không quan trọng)."
+        }
+      ],
+      "hintsJson": [
+        "Put all conditions into the WHERE of the UPDATE.|||Đưa mọi điều kiện vào WHERE của UPDATE.",
+        "Three ways to be free, connected with OR, in brackets.|||Ba cách để rảnh, nối bằng OR, đặt trong ngoặc."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "duyet-mini.sql",
+          "language": "sql",
+          "code": "-- duyet-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- duyet-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE tickets (id int PRIMARY KEY, state text, held_by text, held_until timestamp, drafted_at timestamp);\nCREATE TABLE scans (ticket_id int, event text, at timestamp);\nINSERT INTO tickets VALUES\n (6044, 'waiting', NULL, NULL, '2026-11-24 09:56'), (6048, 'waiting', 'Phuc', '2026-11-24 10:41', '2026-11-24 10:28'),\n (6052, 'waiting', 'Linh', '2026-11-24 10:36', '2026-11-24 10:35'), (6054, 'done', 'Linh', '2026-11-24 10:50', '2026-11-24 10:39');\nINSERT INTO scans VALUES (6044, 'DELIVERED', '2026-11-23 18:30'), (6048, 'ARRIVED_DEPOT', '2026-11-23 21:49'), (6048, 'OUT_FOR_DELIVERY', '2026-11-24 10:33'), (6052, 'ARRIVED_DEPOT', '2026-11-23 18:32');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "UPDATE tickets\nSET held_by = 'Hanh', held_until = '2026-11-24 10:43'\nWHERE id = 6052\n  AND state = 'waiting'\n  AND (held_by IS NULL OR held_by = 'Hanh' OR held_until < '2026-11-24 10:40')   -- the condition IS the lock\nRETURNING id, held_by;\n"
+        },
+        {
+          "name": "duyet-mini.sql",
+          "language": "sql",
+          "code": "-- duyet-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- duyet-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE tickets (id int PRIMARY KEY, state text, held_by text, held_until timestamp, drafted_at timestamp);\nCREATE TABLE scans (ticket_id int, event text, at timestamp);\nINSERT INTO tickets VALUES\n (6044, 'waiting', NULL, NULL, '2026-11-24 09:56'), (6048, 'waiting', 'Phuc', '2026-11-24 10:41', '2026-11-24 10:28'),\n (6052, 'waiting', 'Linh', '2026-11-24 10:36', '2026-11-24 10:35'), (6054, 'done', 'Linh', '2026-11-24 10:50', '2026-11-24 10:39');\nINSERT INTO scans VALUES (6044, 'DELIVERED', '2026-11-23 18:30'), (6048, 'ARRIVED_DEPOT', '2026-11-23 21:49'), (6048, 'OUT_FOR_DELIVERY', '2026-11-24 10:33'), (6052, 'ARRIVED_DEPOT', '2026-11-23 18:32');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The number of rows is the answer. One row: it is yours. No row: somebody was faster, and the page says who.</p>",
+      "solutionExplanationHtmlVi": "<p>Số dòng chính là câu trả lời. Một dòng: phiếu là của bạn. Không dòng nào: có người nhanh hơn, và trang web nói đó là ai.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pg",
+        "csdl": "CREATE TABLE tickets (id int PRIMARY KEY, state text, held_by text, held_until timestamp, drafted_at timestamp);\nCREATE TABLE scans (ticket_id int, event text, at timestamp);\nINSERT INTO tickets VALUES\n (6044, 'waiting', NULL, NULL, '2026-11-24 09:56'), (6048, 'waiting', 'Phuc', '2026-11-24 10:41', '2026-11-24 10:28'),\n (6052, 'waiting', 'Linh', '2026-11-24 10:36', '2026-11-24 10:35'), (6054, 'done', 'Linh', '2026-11-24 10:50', '2026-11-24 10:39');\nINSERT INTO scans VALUES (6044, 'DELIVERED', '2026-11-23 18:30'), (6048, 'ARRIVED_DEPOT', '2026-11-23 21:49'), (6048, 'OUT_FOR_DELIVERY', '2026-11-24 10:33'), (6052, 'ARRIVED_DEPOT', '2026-11-23 18:32');",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "Linh’s time has run out|||Linh đã hết giờ giữ",
+            "mongDoi": {
+              "cot": [
+                "id",
+                "held_by"
+              ],
+              "hang": [
+                [
+                  6052,
+                  "Hanh"
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "Nobody holds it|||Chưa ai giữ",
+            "an": true,
+            "themCsdl": "UPDATE tickets SET held_by = NULL, held_until = NULL WHERE id = 6052",
+            "mongDoi": {
+              "cot": [
+                "id",
+                "held_by"
+              ],
+              "hang": [
+                [
+                  6052,
+                  "Hanh"
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "Linh still holds it|||Linh vẫn còn giữ",
+            "an": true,
+            "themCsdl": "UPDATE tickets SET held_until = '2026-11-24 10:42' WHERE id = 6052",
+            "choPhepRong": true,
+            "mongDoi": {
+              "cot": [
+                "id",
+                "held_by"
+              ],
+              "hang": []
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "Already sent|||Đã gửi rồi",
+            "an": true,
+            "themCsdl": "UPDATE tickets SET state = 'done' WHERE id = 6052",
+            "choPhepRong": true,
+            "mongDoi": {
+              "cot": [
+                "id",
+                "held_by"
+              ],
+              "hang": []
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pg",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reading first, then writing: between the two somebody else takes the ticket.|||Đọc trước rồi mới ghi: giữa hai bước, người khác lấy mất phiếu."
+        },
+        {
+          "loi": "No time limit: a ticket whose agent went home stays locked for ever.|||Không có hạn: người giữ về nhà rồi thì phiếu bị khoá mãi."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "lock with expiry",
+          "vi": "giữ có hạn"
+        }
+      ]
+    },
+    {
+      "title": "Which drafts are out of date?",
+      "language": "sql",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "EXISTS"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "postgresql",
+        "freshness",
+        "exists"
+      ],
+      "problemHtml": "<p>A draft is out of date if there is a scan <strong>after</strong> it was written. Return the <code>id</code> of all <code>waiting</code> tickets with an outdated draft, ordered by <code>id</code>.</p>\n<p><b>Tables</b> <code>tickets(id, state, held_by, held_until, drafted_at)</code> · <code>scans(ticket_id, event, at)</code>. It is <code>2026-11-24 10:40</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Each ticket appears once, however many scans came later.</li>\n</ul>",
+      "problemHtmlVi": "<p>Câu nháp đã cũ nếu có lượt quét <strong>sau</strong> lúc nó được soạn. Trả về <code>id</code> của mọi phiếu <code>waiting</code> có câu nháp đã cũ, sắp theo <code>id</code>.</p>\n<p><b>Các bảng</b> <code>tickets(id, state, held_by, held_until, drafted_at)</code> · <code>scans(ticket_id, event, at)</code>. Bây giờ là <code>2026-11-24 10:40</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mỗi phiếu hiện một lần, dù có bao nhiêu lượt quét tới sau.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "id  \n----\n6048",
+          "explanation": "Expected result of check \"One draft is old\" (row order matters).|||Kết quả mong đợi của kiểm \"Một câu nháp đã cũ\" (đúng thứ tự dòng)."
+        }
+      ],
+      "hintsJson": [
+        "EXISTS answers yes or no and never multiplies rows.|||EXISTS trả lời có hay không, và không bao giờ nhân dòng.",
+        "Compare s.at with t.drafted_at.|||So s.at với t.drafted_at."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "duyet-mini.sql",
+          "language": "sql",
+          "code": "-- duyet-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- duyet-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE tickets (id int PRIMARY KEY, state text, held_by text, held_until timestamp, drafted_at timestamp);\nCREATE TABLE scans (ticket_id int, event text, at timestamp);\nINSERT INTO tickets VALUES\n (6044, 'waiting', NULL, NULL, '2026-11-24 09:56'), (6048, 'waiting', 'Phuc', '2026-11-24 10:41', '2026-11-24 10:28'),\n (6052, 'waiting', 'Linh', '2026-11-24 10:36', '2026-11-24 10:35'), (6054, 'done', 'Linh', '2026-11-24 10:50', '2026-11-24 10:39');\nINSERT INTO scans VALUES (6044, 'DELIVERED', '2026-11-23 18:30'), (6048, 'ARRIVED_DEPOT', '2026-11-23 21:49'), (6048, 'OUT_FOR_DELIVERY', '2026-11-24 10:33'), (6052, 'ARRIVED_DEPOT', '2026-11-23 18:32');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT t.id\nFROM tickets t\nWHERE t.state = 'waiting'\n  AND EXISTS (SELECT 1 FROM scans s WHERE s.ticket_id = t.id AND s.at > t.drafted_at)   -- something happened since\nORDER BY t.id;\n"
+        },
+        {
+          "name": "duyet-mini.sql",
+          "language": "sql",
+          "code": "-- duyet-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- duyet-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE tickets (id int PRIMARY KEY, state text, held_by text, held_until timestamp, drafted_at timestamp);\nCREATE TABLE scans (ticket_id int, event text, at timestamp);\nINSERT INTO tickets VALUES\n (6044, 'waiting', NULL, NULL, '2026-11-24 09:56'), (6048, 'waiting', 'Phuc', '2026-11-24 10:41', '2026-11-24 10:28'),\n (6052, 'waiting', 'Linh', '2026-11-24 10:36', '2026-11-24 10:35'), (6054, 'done', 'Linh', '2026-11-24 10:50', '2026-11-24 10:39');\nINSERT INTO scans VALUES (6044, 'DELIVERED', '2026-11-23 18:30'), (6048, 'ARRIVED_DEPOT', '2026-11-23 21:49'), (6048, 'OUT_FOR_DELIVERY', '2026-11-24 10:33'), (6052, 'ARRIVED_DEPOT', '2026-11-23 18:32');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The sentence was true when it was written. This query finds the moment in which it stopped being true.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu đó đúng vào lúc nó được viết. Truy vấn này tìm ra lúc nó thôi đúng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pg",
+        "csdl": "CREATE TABLE tickets (id int PRIMARY KEY, state text, held_by text, held_until timestamp, drafted_at timestamp);\nCREATE TABLE scans (ticket_id int, event text, at timestamp);\nINSERT INTO tickets VALUES\n (6044, 'waiting', NULL, NULL, '2026-11-24 09:56'), (6048, 'waiting', 'Phuc', '2026-11-24 10:41', '2026-11-24 10:28'),\n (6052, 'waiting', 'Linh', '2026-11-24 10:36', '2026-11-24 10:35'), (6054, 'done', 'Linh', '2026-11-24 10:50', '2026-11-24 10:39');\nINSERT INTO scans VALUES (6044, 'DELIVERED', '2026-11-23 18:30'), (6048, 'ARRIVED_DEPOT', '2026-11-23 21:49'), (6048, 'OUT_FOR_DELIVERY', '2026-11-24 10:33'), (6052, 'ARRIVED_DEPOT', '2026-11-23 18:32');",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "One draft is old|||Một câu nháp đã cũ",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "id"
+              ],
+              "hang": [
+                [
+                  6048
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "Two later scans|||Hai lượt quét tới sau",
+            "an": true,
+            "themCsdl": "INSERT INTO scans VALUES (6048, 'DELIVERED', '2026-11-24 10:39'), (6044, 'FAILED', '2026-11-24 10:00')",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "id"
+              ],
+              "hang": [
+                [
+                  6044
+                ],
+                [
+                  6048
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "A sent ticket gets a new scan|||Phiếu đã gửi có lượt quét mới",
+            "an": true,
+            "themCsdl": "INSERT INTO scans VALUES (6054, 'DELIVERED', '2026-11-24 12:06')",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "id"
+              ],
+              "hang": [
+                [
+                  6048
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pg",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A JOIN lists a ticket once per scan.|||JOIN thì mỗi lượt quét ra một dòng."
+        },
+        {
+          "loi": "Forgetting the state: sent tickets come back.|||Quên trạng thái: phiếu đã gửi hiện lại."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "out of date",
+          "vi": "đã cũ"
+        }
+      ]
+    }
+  ]
+}

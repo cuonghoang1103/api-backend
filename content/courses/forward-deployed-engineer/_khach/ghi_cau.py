@@ -24,7 +24,7 @@ for dang in MO:
     for _, _, b in phan_loai.bo_50(): phan_loai.phan_loai(b, dang)
     for so in soan_nhap.PHIEU: soan_nhap.soan(so, dang)
     if dang == MO[0]:
-        import mot_ngay; list(mot_ngay.mot_ngay('2026-11-24'))
+        import mot_ngay, tan_cong, csv; list(mot_ngay.mot_ngay('2026-11-24')); truoc = set(can[dang]); [tan_cong.thu(r['loi_nhan']) for r in csv.DictReader(open('loi-nhan-xau.csv', encoding='utf-8-sig'))]; TAN = set(can[dang]) - truoc
     if dang not in kho['vo']: kho['vo'][dang] = claude('A', 'B', dang)['vao'] - 2
 viec = [(m, k, *hl) for m in MO for k, hl in can[m].items() if k not in kho['tra_loi'][m]]; print(len(viec), 'câu cần hỏi')
 def lam(v):
@@ -34,6 +34,6 @@ with ThreadPoolExecutor(4) as p:
     for m, k, o in p.map(lam, viec): kho['tra_loi'][m][k] = o
 for m in MO: kho['tra_loi'][m] = {k: v for k, v in sorted(kho['tra_loi'][m].items()) if k in can[m]}
 for m in MO:
-    for k, v in kho['tra_loi'][m].items(): v['viec'] = viec_gi(can[m][k][0])     # bỏ câu không còn dùng
+    for k, v in kho['tra_loi'][m].items(): v['viec'] = 'tấn công' if k in TAN else viec_gi(can[m][k][0])     # bỏ câu không còn dùng
 with open(RA, 'w', encoding='utf-8') as f: json.dump(kho, f, ensure_ascii=False, indent=1); f.write('\n')
 P = kho['tra_loi']; print({m: (len(P[m]), sum(x['vao'] for x in P[m].values()), sum(x['ra'] for x in P[m].values())) for m in MO}, kho['vo'])

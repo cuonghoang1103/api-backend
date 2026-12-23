@@ -1,0 +1,20 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Duyệt câu trả lời</title>
+<style>
+ *{box-sizing:border-box} body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1d2433;background:#f4f5f8;display:grid;grid-template:auto 1fr/340px 1fr;height:100vh}
+ header{grid-column:1/3;display:flex;gap:16px;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid #d9dde6} header b{margin-right:auto}
+ #hang{overflow:auto;margin:0;padding:0;list-style:none;border-right:1px solid #d9dde6;background:#fff}
+ #hang li{padding:10px 14px;border-bottom:1px solid #eceef3;cursor:pointer} #hang li[aria-selected=true]{background:#e6edff;box-shadow:inset 4px 0 #2f5fe0}
+ #hang small,.mo{color:#5b6475} .keu{color:#b42318;font-weight:600} main{overflow:auto;padding:20px;max-width:820px}
+ .su-that{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;background:#fff;border:1px solid #d9dde6;border-radius:8px;padding:14px;margin:14px 0} .su-that dt{color:#5b6475} .su-that dd{margin:0;font-weight:600}
+ .cu{color:#b42318} textarea{width:100%;min-height:110px;font:inherit;padding:12px;border:1px solid #aeb6c6;border-radius:8px} .luu-y{color:#8a4b00;margin:8px 0} button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #aeb6c6;background:#fff;cursor:pointer}
+ #gui{background:#2f5fe0;color:#fff;border-color:#2f5fe0} #bao{min-height:24px;color:#b42318;margin-top:10px} kbd{border:1px solid #c5cbd8;border-radius:4px;padding:0 5px;font-size:13px;background:#fff;color:#1d2433}
+</style>
+<header><b>Duyệt câu trả lời <span id="gio" class="mo"></span></b><label>Tôi là <select id="ai"><option value="linh">Linh<option value="phuc">Phúc<option value="hanh">Hạnh</select></label><button id="chuong">Bật chuông</button><button id="tat">Tắt trợ lý</button></header>
+<ul id="hang" role="listbox" aria-label="Phiếu đang chờ"></ul>
+<main><div id="trong">Chọn một phiếu. <kbd>↓</kbd> <kbd>↑</kbd> để đi, <kbd>Enter</kbd> để mở.</div>
+<div id="phieu" hidden><p class="mo" id="ai-hoi"></p><h2 id="loi-nhan"></h2><dl class="su-that" id="su-that"></dl>
+<label for="cau">Câu trả lời <span id="nguon" class="mo"></span></label><textarea id="cau"></textarea><div class="luu-y" id="luu-y"></div>
+<p><label><input type="checkbox" id="da-goi"> Đã gọi tài xế xong</label> &nbsp; <label><input type="checkbox" id="chac"> Tôi đã xem, vẫn gửi</label></p>
+<p><button id="gui">Gửi <kbd>Ctrl</kbd> <kbd>Enter</kbd></button> <button id="viet">Bỏ nháp, tự viết <kbd>Alt</kbd> <kbd>1–4</kbd></button> <button id="tha">Để sau <kbd>Esc</kbd></button></p>
+<p class="mo">1 sai sự thật · 2 không đúng câu hỏi · 3 giọng không ổn · 4 phiếu này phải tự viết</p></div><div id="bao" role="alert"></div></main>
+<script src="/trang.js"></script></html>

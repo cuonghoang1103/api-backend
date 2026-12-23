@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá FDE Chương 9 — chương trình chuẩn bị demo nói "KHÔNG CÓ câu nháp" khi câu nháp chỉ đang bị ẩn (FDEAN2312)
+- **Triệu chứng:** người học đã sửa mã theo Chương 8 rồi chạy `chuan_bi_demo.py`: phiếu nào cũng "KHÔNG CÓ câu nháp", dù tệp nháp đủ 20 câu.
+- **Nguyên nhân:** từ bản 1.1, `kho_duyet.giu_phieu` ẩn câu nháp khi thiếu `bac.json`; chương trình gộp "chưa soạn" với "bị ẩn" làm một. Bộ thử chỉ chạy trên mã bản 1.0 nên không lộ.
+- **Cách sửa:** `mo_phieu()` so với cột `nhap` trong bảng, bị ẩn thì dừng và chỉ cách tạo `bac.json`; `sinh_10.py` thử thêm trên bản đã sửa tới 1.2.
+- **Ảnh hưởng:** chưa lên web; Lab 9 và bài 10.1 sẽ kẹt mà không rõ vì sao.
+- **Bài học:** lab chương sau phải thử trên thư mục của người học đã làm hết chương trước, không chỉ trên thư mục mới tinh.
+
 ### 23/12/2026 — Khoá FDE Chương 9 — trang luyện nói vẫn ghi âm sau khi đổi nhóm câu, nút dừng biến mất (FDEMIC2312)
 - **Triệu chứng:** bấm "Ghi âm" rồi bấm nhóm khác, "Che tiếng Anh" hoặc "Bốc 10 câu": micro vẫn sáng, trang không còn nút nào để dừng.
 - **Nguyên nhân:** `_khach/luyen-noi.khung.html › ve()` dựng lại danh sách mà không dừng `MediaRecorder`; lúc đang chờ xin phép micro mà đổi nhóm thì bản ghi gắn vào nút đã bị gỡ.

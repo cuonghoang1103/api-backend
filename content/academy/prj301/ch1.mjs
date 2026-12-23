@@ -248,7 +248,7 @@ Content-Length: 145
 	&lt;body&gt;
 		&lt;h1&gt;My First Heading&lt;/h1&gt;
 		&lt;p&gt;My first paragraph&lt;/p&gt;
-		&lt;a href=âhttp:\\\\cms.fpt.edu.vnâ&gt;Studying place&lt;/a&gt;
+		&lt;a href=“http:\\\\cms.fpt.edu.vn”&gt;Studying place&lt;/a&gt;
 	&lt;/body&gt;
 &lt;/html&gt;</code></pre>
 <div class="pitfall">The slide's link has two bugs copied from a word processor: <strong>curly quotes</strong> <code>“…”</code> instead of straight <code>"…"</code>, and <strong>backslashes</strong> <code>http:\\\\</code> instead of <code>https://</code>. The browser therefore treats the whole thing as a <em>relative</em> path inside the app — here is the request it really sends when you click, and Tomcat's answer:</div>
@@ -296,7 +296,7 @@ Content-Length: 145
 	&lt;body&gt;
 		&lt;h1&gt;My First Heading&lt;/h1&gt;
 		&lt;p&gt;My first paragraph&lt;/p&gt;
-		&lt;a href=âhttp:\\\\cms.fpt.edu.vnâ&gt;Studying place&lt;/a&gt;
+		&lt;a href=“http:\\\\cms.fpt.edu.vn”&gt;Studying place&lt;/a&gt;
 	&lt;/body&gt;
 &lt;/html&gt;</code></pre>
 <div class="pitfall">Liên kết trên slide có hai lỗi mang theo từ trình soạn thảo văn bản: <strong>ngoặc kép cong</strong> <code>“…”</code> thay cho ngoặc thẳng <code>"…"</code>, và <strong>gạch ngược</strong> <code>http:\\\\</code> thay cho <code>https://</code>. Vì vậy trình duyệt coi cả cụm là một đường dẫn <em>tương đối</em> trong ứng dụng — đây là request nó thật sự gửi khi bạn bấm, và câu trả lời của Tomcat:</div>

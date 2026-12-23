@@ -125,7 +125,7 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
   const cheDo = dungYen ? 'yen' : giam || bac >= 2 ? 'cham' : 'chay', roi = !dungYen && bac < 2;
   return <>{dong && coNut && !tinh && bac < 2 && mucMay === 'du' && <TroTrenNut duong={duong} />}{le === 'noel' && <DayDen toi={toi} yen={cheDo !== 'chay'} />}{dong && !coNut && !anRobot && <CuongMiniDong cho={cho} en={en} yen={tinh || bac >= 2} />}{createPortal(
     <div className={s.goc} data-lop-mua={muaVe} data-le={le ?? ''} data-che-do={cheDo} style={{ '--thanh': `${thanh}px` } as React.CSSProperties}>
-      {dong && roi && <TuyetRoi toi={toi} lop={bac >= 1 || giam ? 1 : 2} cham={giam ? 2 : 1} />}
+      {dong && roi && <TuyetRoi toi={toi} lop={1 /* hai lớp trôi cùng lúc tốn gấp ba một lớp (đo 24/12/2026: 0,83% so với 0,28% luồng chính), nên gộp bông to vào một lớp */} cham={giam ? 2 : 1} />}
       {roi && (!dong || (le === 'namMoi' && !giam)) && <CanvasMua mua={muaVe} toi={toi} phaoHoa={le === 'namMoi'} it={giam || bac >= 1} />}
             {xe > 0 && <div key={xe} className={s.xe} aria-hidden="true" onAnimationEnd={(e) => { if (e.target === e.currentTarget) setXe(0); }}><div className={s.xeHinh}><XeTuanLoc /></div></div>}
     </div>, document.body)}</>;

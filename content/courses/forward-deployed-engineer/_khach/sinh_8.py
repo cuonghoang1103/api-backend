@@ -3,7 +3,7 @@ import difflib, hashlib, os, re, shutil, socket, subprocess, sys, tempfile
 from ban_sua import sua
 GOC = os.path.dirname(os.path.abspath(__file__))
 
-def xau(thu_muc, doi_ten):
+def xau(thu_muc, doi_ten, bat_buoc=False):
     """Bản mới có đụng cấu trúc dữ liệu: thêm một cột (lành), hay đổi tên một cột (chặn đường lùi)."""
     CUOI = '''WHEN OLD.trang_thai = 'xong' BEGIN SELECT RAISE(ABORT, 'phiếu đã gửi rồi'); END;""" % GIU_LOG)\n'''; ra = []
     for f in ('kho_duyet.py', 'trang_duyet.py') if doi_ten else ('kho_duyet.py',):
@@ -11,6 +11,7 @@ def xau(thu_muc, doi_ten):
         moi = cu.replace('nguoi_giu', 'ai_giu') if doi_ten else cu
         if f == 'kho_duyet.py':
             assert moi.count(CUOI) == 1; dong = """    if 'nguoi_giu' in [c[1] for c in con.execute('PRAGMA table_info(phieu)')]:\n        con.execute('ALTER TABLE phieu RENAME COLUMN nguoi_giu TO ai_giu')\n""" if doi_ten else """    if 'ghi_chu' not in [c[1] for c in con.execute('PRAGMA table_info(phieu)')]:\n        con.execute('ALTER TABLE phieu ADD COLUMN ghi_chu TEXT')\n"""
+            if bat_buoc: dong += "    con.execute('CREATE TRIGGER IF NOT EXISTS phai_co_nguon BEFORE INSERT ON phieu WHEN NEW.ghi_chu IS NULL BEGIN SELECT RAISE(IGNORE); END')\n"      # cột mới bắt buộc: bản cũ không biết mà điền
             moi = moi.replace(CUOI, CUOI + dong); ra = dong.rstrip()
         with open(f'{thu_muc}/{f}', 'w', encoding='utf-8') as t: t.write(moi)
     return ra
@@ -63,6 +64,7 @@ def chay(K):
         ch(None, 'cai_dat.py dung 1.1'); ch('8_lui', 'cai_dat.py lui'); ch('8_lui_nua', 'cai_dat.py lui'); ch(None, 'cai_dat.py dung 1.1')
         # một bản đổi tên cột: cửa phải chặn; và nếu vẫn cố đưa lên rồi lùi thì trang chết
         X = f'{T}/xau'; shutil.copytree(L, X); xau(X, doi_ten=False); ch(None, 'dong_goi.py 1.2-thu', X); OUT['8_lui_them'] = ch(None, 'thu_lui.py tro-ly-1.1.zip tro-ly-1.2-thu.zip', X)
+        shutil.rmtree(X); shutil.copytree(L, X); xau(X, doi_ten=False, bat_buoc=True); k = f'{X}/kho_duyet.py'; s = open(k, encoding='utf-8').read(); s = s.replace("INTO phieu (so, luc, khach, loi_nhan, nhan, nhap, su_that, luu_y) VALUES (?,?,?,?,?,?,?,?)", "INTO phieu (so, luc, khach, loi_nhan, nhan, nhap, su_that, luu_y, ghi_chu) VALUES (?,?,?,?,?,?,?,?,0)"); open(k, 'w', encoding='utf-8').write(s); ch(None, 'dong_goi.py 1.2-thu', X); OUT['8_lui_im'] = ch(None, 'thu_lui.py tro-ly-1.1.zip tro-ly-1.2-thu.zip', X); assert 'không vào được' in OUT['8_lui_im'], OUT['8_lui_im']
         shutil.rmtree(X); shutil.copytree(L, X); OUT['8_diff_xau'] = xau(X, doi_ten=True); ch(None, 'dong_goi.py 1.2-thu', X); OUT['8_lui_xau'] = ch(None, 'thu_lui.py tro-ly-1.1.zip tro-ly-1.2-thu.zip', X)
         p = subprocess.run([sys.executable, 'phieu_doi.py', 'tro-ly-1.1.zip', 'tro-ly-1.2-thu.zip', 'Đổi tên một cột cho dễ hiểu.'], cwd=X, capture_output=True, text=True, env=env); assert p.returncode == 1 and 'cai_dat.py' not in p.stdout; OUT['8_phieu_xau'] = (p.stdout + p.stderr).strip()
         ch(None, 'van_hanh.py tat'); ch(None, 'van_hanh.py bat'); ch(None, 'van_hanh.py sao-luu'); ch(None, f'cai_dat.py cai ../xau/tro-ly-1.2-thu.zip {hashlib.sha256(open(f"{X}/tro-ly-1.2-thu.zip", "rb").read()).hexdigest()}')

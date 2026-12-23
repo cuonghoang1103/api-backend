@@ -110,7 +110,7 @@ ${bay(t('Trap — "see the documentation for details".', 'Bẫy — "chi tiết 
     'Có một câu biến mọi cuốn sổ thành đồ trang trí: "Kiểm tra xem dịch vụ có ổn không." Kiểm bằng cách nào? Ổn thì trông ra sao? Dòng nào có chữ "kiểm tra", "đảm bảo", "nếu cần" là dòng đó còn thiếu một quyết định. Hãy quyết ngay bây giờ, lúc bạn còn tỉnh.'))}
 ${cauAnh([
     ['Type this. You must see that.', 'Gõ cái này. Phải thấy cái kia.', 'The whole style of a runbook', 'Cả cách viết của một cuốn sổ tay'],
-    ['Please try it without me. I will only write.', 'Anh làm thử mà không có em nha. Em chỉ ngồi ghi.', 'Starting the test', 'Lúc bắt đầu buổi thử'],
+    ['Please try it without me. I will just take notes.', 'Anh làm thử mà không có em nha. Em chỉ ngồi ghi.', 'Starting the test', 'Lúc bắt đầu buổi thử'],
     ['Good, then the page is wrong, not you.', 'Hay quá, vậy là tờ giấy sai, không phải anh sai.', 'Somebody apologises because he is stuck', 'Khi người ta xin lỗi vì bị kẹt'],
   ], en)}
 ${tap(en, t('a page for your own home', 'một trang cho chính nhà bạn'), 25, `<p>${t('Write a runbook for something that only you can do at home: the internet router, the water pump, grandmother’s tablet. At most half a page: what to type or press, what must appear, and number 6. Give it to somebody and go into another room.', 'Viết sổ tay cho một việc mà ở nhà chỉ bạn làm được: cục phát wifi, cái máy bơm, máy tính bảng của bà. Nhiều nhất nửa trang: bấm gì, phải thấy gì, và mục số 6. Đưa cho một người, rồi đi sang phòng khác.')}</p>`,

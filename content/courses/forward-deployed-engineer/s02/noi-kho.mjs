@@ -61,7 +61,7 @@ Bạn:   Phần đầu hai tuần. Em xin đưa anh xem kế hoạch trên hai t
 <li>${t('<strong>It is his decision, not yours.</strong> You are there for facts, not to choose who stays.', '<strong>Đó là quyết định của anh, không phải của bạn.</strong> Bạn ở đó vì sự thật, không phải để chọn ai ở lại.')}</li>
 <li>${t('<strong>Give him the fact that matters:</strong> tickets fill about {{pct_ngay}}% of the team’s day. Cutting two of four people because of tickets would hit the other {{pct_ngay_con}}%, the second deliveries and the typed orders, which nobody has measured.', '<strong>Đưa cho anh sự thật đáng kể nhất:</strong> phiếu chỉ chiếm chừng {{pct_ngay}}% ngày làm việc của nhóm. Bớt hai trong bốn người vì chuyện phiếu là đụng vào {{pct_ngay_con}}% còn lại, tức việc hẹn giao lại và nhập đơn, thứ chưa ai đo.')}</li>
 <li>${t('<strong>Name the risk to the project:</strong> "If your team thinks the tool will replace them, they will not correct its mistakes, and it will not get better."', '<strong>Nói rõ rủi ro cho dự án:</strong> "Nếu mọi người nghĩ công cụ này để thay mình, họ sẽ không sửa lỗi giúp nó, và nó sẽ không khá lên được."')}</li>
-<li>${t('<strong>Do not lie.</strong> If Hanh asks whether jobs are at risk, do not say "no". Say: "That is a question for Dung. I have asked him to talk to you about it." Then do ask him.', '<strong>Đừng nói dối.</strong> Nếu chị Hạnh hỏi có ai mất việc không, đừng đáp "không". Hãy nói: "Chuyện đó phải hỏi anh Dũng ạ. Em đã đề nghị anh nói chuyện với chị." Rồi bạn hãy đề nghị anh thật.')}</li>
+<li>${t('<strong>Do not lie.</strong> If Hanh asks whether jobs are at risk, do not say "no". Say: "That is a question for your director. I have asked him to talk to you about it." Then do ask him.', '<strong>Đừng nói dối.</strong> Nếu chị Hạnh hỏi có ai mất việc không, đừng đáp "không". Hãy nói: "Chuyện đó phải hỏi anh Dũng ạ. Em đã đề nghị anh nói chuyện với chị." Rồi bạn hãy đề nghị anh thật.')}</li>
 </ul>
 
 <h3>${t('When to say no', 'Khi nào nên từ chối')}</h3>
@@ -79,7 +79,7 @@ ${cauAnh([
     ['I found something you may not expect.', 'Em tìm thấy một điều có thể anh không ngờ.', 'Opening bad or surprising news', 'Mở đầu tin xấu hoặc tin bất ngờ'],
     ['The goal stays the same. I suggest a different way to reach it.', 'Mục tiêu vẫn vậy. Em đề nghị một đường đi khác.', 'Rejecting a solution without rejecting the person', 'Bác giải pháp mà không bác người'],
     ['I cannot promise that. What I can do is…', 'Điều đó em không hứa được. Điều em làm được là…', 'Saying no', 'Khi từ chối'],
-    ['That is a question for Dung. I will ask him to talk to you.', 'Chuyện đó phải hỏi anh Dũng. Em sẽ nhờ anh nói chuyện với chị.', 'You know something you may not pass on', 'Khi biết điều không được phép nói lại'],
+    ['That is a question for your director. I will ask him to talk to you.', 'Chuyện đó phải hỏi giám đốc. Em sẽ nhờ anh ấy nói chuyện với chị.', 'You know something you may not pass on', 'Khi biết điều không được phép nói lại'],
   ], en)}
 ${phongVan([
     [t('Tell me about a time you disagreed with a customer.', 'Kể về một lần bạn không đồng ý với khách.'), t('Situation, what they wanted, the number that spoke against it, how you said it, what happened. End with what they gained.', 'Bối cảnh, họ muốn gì, con số nào nói ngược lại, bạn nói ra thế nào, kết quả ra sao. Kết bằng điều họ được lợi.')],

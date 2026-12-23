@@ -1,5 +1,6 @@
-"""Người không thích công cụ mà vẫn sửa câu nháp thì đang viết yêu cầu cho bạn. Đọc những chỗ sửa đó."""
-import csv, json, re
+"""Người không thích công cụ mà vẫn sửa câu nháp thì đang viết yêu cầu cho bạn. Đọc những chỗ sửa đó.
+Chỉ thấy điều bị ĐỔI, không thấy điều bị BỎ: vẫn phải tự đọc.   python3 sua_gi.py 6054 : in cặp câu của một phiếu"""
+import csv, json, re, sys, textwrap
 
 def cap(tep='ngan-sua.csv', nhap='nhap-2026-11-24.json'):
     with open(nhap, encoding='utf-8') as f:
@@ -17,6 +18,9 @@ KIEU = {
 
 if __name__ == '__main__':
     ds = cap()
+    if len(sys.argv) > 1:
+        o, moi = next(x for x in ds if x[0]['so'] == int(sys.argv[1]))
+        sys.exit(print(textwrap.fill('NHÁP  ' + o['nhap'], 84), textwrap.fill('GỬI   ' + moi, 84), sep='\n\n'))
     print(f'{len(ds)} câu nháp Ngân đã sửa rồi gửi')
     for ten, thu in KIEU.items():
         print(f"  {sum(thu(o['nhap'], moi) for o, moi in ds):2} lần  {ten}")

@@ -82,7 +82,7 @@ Ngày mai   Ngồi cạnh chị Ngân tới 11 giờ. 14:00 xem cửa nhỏ cùn
 <ul>
 <li>${t('Thirty minutes with the person who invited you: the five questions, answered or not. The sentence from before the journey: was it worth it?', 'Ba mươi phút với người đã mời: năm câu hỏi, câu nào trả lời được, câu nào chưa. Và câu trước chuyến đi: có đáng công không?')}</li>
 <li>${t('Badge, key, guest network: give back, sign out. One line in the book of access.', 'Thẻ, chìa khoá, mạng cho khách: trả lại, đăng xuất. Một dòng trong sổ ghi quyền.')}</li>
-<li>${t('Look at the whiteboard. Your drawing contains the names of their systems. Photograph it, wipe it.', 'Nhìn lại cái bảng trắng. Hình bạn vẽ có tên các hệ thống của họ. Chụp lại, rồi lau đi.')}</li>
+<li>${t('Look at the whiteboard. Your drawing contains the names of their systems. Ask whether you may photograph it, then wipe it.', 'Nhìn lại cái bảng trắng. Hình bạn vẽ có tên các hệ thống của họ. Xin phép chụp lại, rồi lau đi.')}</li>
 <li>${t('Say thank you to the guard.', 'Cảm ơn bác bảo vệ.')}</li>
 </ul>
 ${bay(t('Trap — three days full of meetings.', 'Bẫy — ba ngày kín lịch họp.'), t(

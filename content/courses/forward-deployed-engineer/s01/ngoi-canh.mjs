@@ -18,7 +18,7 @@ export default bai({
 
 <h3>${t('How to do it well', 'Làm thế nào cho tốt')}</h3>
 <ol>
-<li>${t('<strong>Ask the person, not only the boss.</strong> "I want to see what makes the work slow. I am not checking you. May I sit here?"', '<strong>Xin phép chính người đó, đừng chỉ xin sếp.</strong> "Mình muốn xem điều gì làm việc này chậm. Mình không chấm điểm bạn. Mình ngồi đây được không?"')}</li>
+<li>${t('<strong>Ask the person, not only the boss.</strong> "I want to see what makes the work slow. I am not here to judge you. May I sit here?"', '<strong>Xin phép chính người đó, đừng chỉ xin sếp.</strong> "Mình muốn xem điều gì làm việc này chậm. Mình không chấm điểm bạn. Mình ngồi đây được không?"')}</li>
 <li>${t('<strong>Choose a normal day and a bad day.</strong> At Co Trang the bad day is Monday.', '<strong>Chọn một ngày bình thường và một ngày tệ.</strong> Ở Cò Trắng, ngày tệ là thứ Hai.')}</li>
 <li>${t('<strong>Do not help and do not teach.</strong> If you show a shortcut, you are now watching your own process.', '<strong>Đừng giúp, đừng dạy.</strong> Bạn mà chỉ một phím tắt, từ lúc đó bạn đang xem quy trình của chính mình.')}</li>
 <li>${t('<strong>Write times, not judgements.</strong> "08:44, copies the code, opens the second window", not "clumsy".', '<strong>Ghi giờ, đừng ghi nhận xét.</strong> "08:44, chép mã, mở cửa sổ thứ hai", không ghi "lóng ngóng".')}</li>
@@ -69,7 +69,7 @@ ${bay(t('Trap — turning the stopwatch on people.', 'Bẫy — biến đồng h
     'If your sheet reaches the boss as "Linh: {{mmss}}, Mai: 3:55", nobody will ever let you watch again, and you will have earned it. Report the work, not the worker. Remove names before the file leaves your laptop.',
     'Nếu bảng của bạn tới tay sếp dưới dạng "Linh: {{mmss}}, Mai: 3:55" thì sẽ không ai cho bạn ngồi xem nữa, và như vậy là đáng. Hãy báo cáo về công việc, đừng báo cáo về người làm. Bỏ tên trước khi tệp rời khỏi máy bạn.'))}
 ${cauAnh([
-    ['I am not checking you. I want to see what slows you down.', 'Mình không chấm điểm bạn. Mình muốn xem điều gì làm bạn chậm.', 'Before you sit down', 'Trước khi ngồi xuống'],
+    ['I am not here to judge you. I want to see what slows you down.', 'Mình không chấm điểm bạn. Mình muốn xem điều gì làm bạn chậm.', 'Before you sit down', 'Trước khi ngồi xuống'],
     ['What did you just do there?', 'Vừa rồi bạn làm gì ở chỗ đó vậy?', 'In a pause, about one concrete action', 'Lúc nghỉ, hỏi về một thao tác cụ thể'],
     ['Is today a normal day?', 'Hôm nay có phải một ngày bình thường không?', 'To judge your sample', 'Để biết mẫu có đại diện không'],
   ], en)}

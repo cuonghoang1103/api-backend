@@ -78,7 +78,7 @@ ${cl('info', `<p>${t(`Moving web traffic step by step, with two versions side by
 ${cauAnh([
     ['Let it run silently first. Nobody will see anything.', 'Cho nó chạy ngầm trước. Không ai thấy gì hết.', 'People are nervous about the first day', 'Khi mọi người lo về ngày đầu'],
     ['We agreed on this number last week.', 'Con số này mình đã hẹn từ tuần trước.', 'Somebody wants to skip a step', 'Khi có người muốn bỏ qua một bậc'],
-    ['We are back at step one, as planned.', 'Mình về lại bậc một, đúng như kế hoạch.', 'Reporting a step back', 'Khi báo là đã lùi một bậc'],
+    ['We went back to stage one, as planned.', 'Mình về lại bậc một, đúng như kế hoạch.', 'Reporting a step back', 'Khi báo là đã lùi một bậc'],
   ], en)}
 ${tap(en, t('steps for the clinic', 'các bậc cho phòng khám'), 20, `<p>${t('The clinic’s program sends reminders to patients by itself. Design four steps. What is "silent" here? Who is the first group? Which number opens each door, and who may go back at 7 in the morning?', 'Chương trình của phòng khám tự gửi tin nhắc cho bệnh nhân. Hãy thiết kế bốn bậc. Ở đây, "chạy ngầm" là gì? Nhóm đầu tiên là ai? Con số nào mở mỗi cánh cửa, và 7 giờ sáng thì ai được lùi?')}</p>`,
     t('in none of your steps a real patient is the first to notice a mistake.', 'không có bậc nào mà bệnh nhân thật là người đầu tiên phát hiện lỗi.'),

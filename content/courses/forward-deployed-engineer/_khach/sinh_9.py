@@ -11,6 +11,6 @@ def chay(K):
         r = subprocess.run([sys.executable, *lenh.split()], cwd=L, capture_output=True, text=True, env=env); assert r.returncode == 0, (lenh, r.stderr); return r.stdout.rstrip()
     try:
         ch('soan_ngay.py')
-        for ten, lenh in {'9_dau': 'do_loi_noi.py kich-ban-dau.md', '9_demo': 'do_loi_noi.py kich-ban-demo.md', '9_en': 'do_loi_noi.py kich-ban-en.md', '9_chuan_bi': 'chuan_bi_demo.py', '9_ba': 'ba_nguoi_doc.py', '9_hai': 'hai_phong.py', '9_sua': 'sua_gi.py'}.items(): OUT[ten] = ch(lenh)
+        for ten, lenh in {'9_dau': 'do_loi_noi.py kich-ban-dau.md', '9_demo': 'do_loi_noi.py kich-ban-demo.md', '9_en': 'do_loi_noi.py kich-ban-en.md', '9_chuan_bi': 'chuan_bi_demo.py', '9_ba': 'ba_nguoi_doc.py', '9_hai': 'hai_phong.py', '9_sua': 'sua_gi.py', '9_6054': 'sua_gi.py 6054'}.items(): OUT[ten] = ch(lenh)
     finally: shutil.rmtree(T, ignore_errors=True)
     return OUT

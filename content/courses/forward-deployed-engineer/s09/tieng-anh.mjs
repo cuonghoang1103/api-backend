@@ -16,15 +16,17 @@ ${cl('info', `<p>${t(`One hundred patterns for daily work and how to check an em
 <p>${t('You can read three books about swimming and explain every movement. In the water your body does what it has done before, which is nothing. Speaking is the same. The sentence must have come out of your mouth ten times before the day on which you are nervous.', 'Bạn có thể đọc ba cuốn sách về bơi và giải thích từng động tác. Xuống nước thì cơ thể làm đúng những gì nó từng làm, tức là chẳng gì cả. Nói cũng vậy. Câu đó phải ra khỏi miệng bạn mười lần trước cái ngày mà bạn run.')}</p>
 
 <h3>${t('Sixty sentences with sound', 'Sáu mươi câu có tiếng')}</h3>
-<p>${t('We collected sixty sentences from the lessons you have done, ten for each of six situations. Nothing is new, that is the point: you know when they are used. Open the page, listen, say it, record yourself, listen to yourself.', 'Bọn mình gom sáu mươi câu từ những bài bạn đã học, sáu tình huống, mỗi tình huống mười câu. Không có câu nào mới, và đó là điều hay: bạn đã biết khi nào dùng chúng. Mở trang, nghe, nói theo, ghi âm, rồi nghe lại chính mình.')}</p>
+<p>${t('We collected sixty sentences from the lessons you have done, ten for each of six situations. Nothing is new, that is the point: you know when they are used. Open the page and begin with the ten short ones. Listen, stop, say it, record yourself, listen to yourself.', 'Bọn mình gom sáu mươi câu từ những bài bạn đã học, sáu tình huống, mỗi tình huống mười câu. Không có câu nào mới, và đó là điều hay: bạn đã biết khi nào dùng chúng. Mở trang, bắt đầu từ mười câu ngắn. Nghe, dừng, nói theo, ghi âm, rồi nghe lại chính mình.')}</p>
 <p><a href="/tai-lieu/fde-luyen-noi.html">${t('Open the practice page (in Vietnamese and English)', 'Mở trang luyện nói')}</a></p>
 ${bang([t('Day', 'Ngày'), t('10 minutes', '10 phút')], [
-    [t('1 to 6', '1 tới 6'), t('One group a day. Listen, then speak with the voice, not after it', 'Mỗi ngày một nhóm. Nghe, rồi nói cùng lúc với giọng đọc, không phải nói sau')],
+    [t('1 to 6', '1 tới 6'), t('One group a day. Listen, stop, repeat three times. Only when it flows: speak together with the voice', 'Mỗi ngày một nhóm. Nghe, dừng, nói theo ba lần. Trôi rồi mới nói cùng lúc với giọng đọc')],
     ['7', t('Press "Che tiếng Anh" (hide the English). Read the Vietnamese, say the English, then turn the card', 'Bấm "Che tiếng Anh". Nhìn tiếng Việt, nói tiếng Anh, rồi lật')],
     ['8', t('"Bốc 10 câu bất kỳ": ten at random. Record all ten and listen while you walk', '"Bốc 10 câu bất kỳ". Ghi âm cả mười, vừa đi bộ vừa nghe')],
     ['9, 10', t('The call below, with a friend or with CuongMini', 'Cuộc gọi bên dưới, với một người bạn hoặc với CuongMini')],
   ])}
-<p>${t('The voice comes from your own computer, so it sounds different on every machine, and some computers have no English voice yet. Your recording stays in the open page and is gone when you close it. We tested the page in Chromium, also in the width of a telephone, but have not listened to the voices on every system.', 'Giọng đọc là giọng có sẵn trong máy bạn, nên mỗi máy nghe một khác, và có máy chưa cài giọng tiếng Anh. Bản ghi âm chỉ nằm trong trang đang mở, đóng trang là mất. Bọn mình đã thử trang trên Chromium, cả ở khổ điện thoại, nhưng chưa nghe giọng trên mọi hệ máy.')}</p>
+<p>${t('The page uses only a voice that is installed on your computer, American if there is one, so it sounds different on every machine. If there is none, the page says so. Your recording stays in the open page and is gone when you close it. We tested the page in Chromium, also in the width of a telephone, but have not listened to the voices on every system.', 'Trang chỉ dùng giọng đã cài sẵn trong máy bạn, ưu tiên giọng Mỹ, nên mỗi máy nghe một khác. Máy chưa có giọng nào thì trang báo cho bạn. Bản ghi âm chỉ nằm trong trang đang mở, đóng trang là mất. Bọn mình đã thử trang trên Chromium, cả ở khổ điện thoại, nhưng chưa nghe giọng trên mọi hệ máy.')}</p>
+
+${cl('info', `<p>${t('<strong>Vietnamese names abroad.</strong> Dũng without its marks is the English word for what a cow leaves in the field, and Phúc has the same kind of problem. So on the phone say the title, "our director", "the IT manager", or the full name with a "Mr" or "Ms": "Mr Nguyen Van Dung". In writing many people use "Dzung". Do the same with your own name: decide today how you want to be called, and say it slowly at the beginning.', '<strong>Tên người Việt khi nói với khách nước ngoài.</strong> Dũng mà bỏ dấu thì trùng với một từ tiếng Anh chỉ phân bò, và Phúc cũng gặp chuyện tương tự. Vì vậy, khi nói điện thoại hãy dùng chức danh, "our director", "the IT manager", hoặc cả họ và tên kèm "Mr", "Ms": "Mr Nguyen Van Dung". Khi viết, nhiều người ghi "Dzung". Với tên bạn cũng vậy: hôm nay hãy chọn cách mình muốn được gọi, và nói thật chậm ở đầu cuộc gọi.')}</p>`)}
 
 <h3>${t('Asking again without shame', 'Hỏi lại mà không ngại')}</h3>
 <p>${t('"Sorry, I did not understand" throws everything back, and the other person says all of it again, only louder. Say what you <em>did</em> catch, and ask for the hole.', '"Sorry, I did not understand" là trả lại hết, và bên kia nói lại từ đầu, chỉ to hơn. Hãy nói phần bạn <em>đã</em> nghe được, rồi hỏi đúng chỗ thủng.')}</p>
@@ -33,7 +35,7 @@ ${bang([t('You heard', 'Bạn nghe thành'), t('Instead of "Sorry?"', 'Thay cho 
     ['"You need to ... it in the portal"', 'I need to do what in the portal?', t('Your question ends exactly at the hole', 'Câu hỏi của bạn dừng đúng ở chỗ thủng')],
     ['"Fifteen? Fifty?"', 'One-five or five-zero?', t('Numbers always digit by digit', 'Số thì luôn đọc từng chữ số')],
     [t('a word you do not know', 'một từ bạn không biết'), 'How do you spell that?', t('You get it in writing, and time to breathe', 'Có được mặt chữ, và có giờ để thở')],
-    [t('nothing at all', 'không nghe được gì'), 'The line is bad. Could you put it in the chat?', t('True often enough', 'Thường cũng đúng thật')],
+    [t('nothing at all', 'không nghe được gì'), 'I missed that. Could you send it to me by email?', t('Honest, and you get it in writing', 'Nói thật, và có được bằng chữ')],
   ])}
 <p>${t('Then close the circle: "Let me say it back to make sure I got it right." You know it from lesson 1.2, and it saves whole weeks.', 'Rồi khép vòng lại: "Let me say it back to make sure I got it right." Câu đó ở bài 1.2, và nó cứu được cả tuần làm việc.')}</p>
 
@@ -69,7 +71,7 @@ ${bang([t('Place', 'Chỗ'), t('What happened', 'Chuyện gì vừa xảy ra')],
   ])}
 <p>${t('Hang up, and within five minutes write her two lines: "Thank you for the call. As agreed: …". If you have misunderstood something, she will correct it now, not in December.', 'Gác máy, và trong năm phút viết cho chị hai dòng: "Thank you for the call. As agreed: …". Có hiểu sai chỗ nào thì chị sửa ngay bây giờ, không phải đợi tới tháng Mười Hai.')}</p>
 
-<h3>${t('And two minutes of your own', 'Và hai phút của chính bạn')}</h3>
+<h3>${t('And one or two minutes of your own', 'Và một, hai phút của chính bạn')}</h3>
 <p>${t('Somebody visits Co Trang and asks what this screen is. No time to prepare. So prepare it today. Short sentences, one fact in each:', 'Có khách ghé Cò Trắng và hỏi màn hình này là gì. Lúc đó không kịp chuẩn bị. Vậy chuẩn bị hôm nay. Câu ngắn, mỗi câu một điều:')}</p>
 ${chu(CODE['kich-ban-en.md'])}
 ${bash('python3 do_loi_noi.py kich-ban-en.md')}
@@ -87,7 +89,7 @@ ${tap(en, t('call CuongMini', 'gọi cho CuongMini'), 25, `<p>${t('Ask CuongMini
     t('you can write the three-line email afterwards without scrolling up.', 'gọi xong, bạn viết được email ba dòng mà không phải cuộn lên xem lại.'),
     `<p>${t('A good email: "Dear Ms Lim, thank you for the call. As agreed: our key (customer 4471) ends in December. Ms Tam will write to you today so that a second person gets the reminder. Could you please confirm the exact date? Best regards, Minh". Forty words, and everything that matters can be checked.', 'Một email tốt: "Dear Ms Lim, thank you for the call. As agreed: our key (customer 4471) ends in December. Ms Tam will write to you today so that a second person gets the reminder. Could you please confirm the exact date? Best regards, Minh". Chừng bốn mươi chữ, và mọi điều quan trọng đều kiểm lại được.')}</p>`)}
 ${thuatNgu([
-    [t('Shadowing', 'Shadowing (nói đè theo)'), t('Speaking together with the voice, not after it', 'Nói cùng lúc với giọng đọc, không phải nói sau')],
+    [t('Shadowing', 'Shadowing (nói theo)'), t('Repeating what you hear: first after a pause, later at the same time as the voice', 'Nhắc lại điều mình nghe: lúc đầu là dừng rồi nói, quen rồi thì nói cùng lúc')],
     [t('Echo question', 'Câu hỏi lặp'), t('Repeating what you heard, with a question word in the hole', 'Lặp lại phần nghe được, đặt từ để hỏi vào chỗ thủng')],
     [t('To roll over a key', 'Roll over a key'), t('To replace a key with a new one', 'Thay khoá bằng cái mới')],
   ], en)}

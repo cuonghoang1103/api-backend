@@ -18,7 +18,7 @@ button[aria-pressed=true]{border-color:var(--nhan);color:var(--nhan);font-weight
 </style>
 <main>
 <h1>Sáu mươi câu ở chỗ khách</h1>
-<p class="mo">Sixty sentences at the customer. Nghe, nói theo, ghi âm, rồi nghe lại chính mình. Giọng đọc là giọng có sẵn trong máy bạn. Bản ghi âm chỉ nằm trong trang này, đóng trang là mất, không gửi đi đâu.</p>
+<p class="mo">Sixty sentences at the customer. Nghe, dừng lại, nói theo ba lần. Trôi rồi mới nói cùng lúc với giọng đọc. Ngoài đời người ta nói tắt: I'm, don't, it's. Bạn nói tắt cũng được. Giọng đọc là giọng có sẵn trong máy bạn. Bản ghi âm chỉ nằm trong trang này, đóng trang là mất, không gửi đi đâu.</p>
 <p id="bao" role="status"></p>
 <div class="tab" id="tab"></div>
 <div class="tab"><button id="lat" aria-pressed="false">Che tiếng Anh</button><button id="bat">Bốc 10 câu bất kỳ</button><span class="mo" id="dem" style="align-self:center"></span></div>
@@ -27,24 +27,36 @@ button[aria-pressed=true]{border-color:var(--nhan);color:var(--nhan);font-weight
 <script>
 const NHOM = /*DU_LIEU*/[];
 const $ = (i) => document.getElementById(i), the = (t, c, chu) => { const e = document.createElement(t); if (c) e.className = c; if (chu != null) e.textContent = chu; return e; };
-let xong = new Set(), dangXem = NHOM[0].cau, che = false, mayGhi = null;
+let xong = new Set(), NGAN = NHOM.flatMap((n) => n.cau).sort((a, b) => a.en.split(' ').length - b.en.split(' ').length || a.en.length - b.en.length).slice(0, 10), dangXem = NGAN, che = false, mayGhi = null, dongMic = null, dangXin = false;
 try { xong = new Set(JSON.parse(localStorage.getItem('fde-luyen-noi') || '[]')); } catch { /* trình duyệt chặn lưu: vẫn dùng được */ }
 const luu = () => { try { localStorage.setItem('fde-luyen-noi', JSON.stringify([...xong])); } catch { /* bỏ qua */ } };
-const giong = () => speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith('en')).sort((a, b) => b.localService - a.localService)[0];
-function doc(chu, nhip) {
+// chỉ giọng cài sẵn trong máy: giọng trực tuyến gửi chữ ra mạng. Ưu tiên giọng Mỹ, tránh mấy giọng đùa của máy Mac
+const HAY = /samantha|ava|allison|alex|aria|jenny|zira|david|mark|guy/i, DUA = /albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|flo|eddy|grandma|grandpa|reed|rocko|sandy|shelley/i;
+const diem = (v) => (/^en[-_]us/i.test(v.lang) ? 4 : /^en[-_]gb/i.test(v.lang) ? 2 : 0) + (HAY.test(v.name) ? 2 : 0) - (DUA.test(v.name) ? 5 : 0);
+const giong = () => speechSynthesis.getVoices().filter((v) => v.localService && v.lang.toLowerCase().startsWith('en')).sort((a, b) => diem(b) - diem(a))[0];
+const choGiong = () => new Promise((xongRoi) => { if (speechSynthesis.getVoices().length) return xongRoi(); speechSynthesis.addEventListener('voiceschanged', () => xongRoi(), { once: true }); setTimeout(xongRoi, 1500); });
+const THIEU = 'Máy chưa cài sẵn giọng tiếng Anh. Cài thêm trong phần cài đặt giọng nói của hệ điều hành, rồi mở lại trang.';
+async function doc(chu, nhip) {
   if (!('speechSynthesis' in window)) { $('bao').textContent = 'Trình duyệt này không đọc được thành tiếng. Hãy mở bằng Chrome, Edge hoặc Safari.'; return; }
-  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(chu); u.lang = 'en-US'; u.rate = nhip; const g = giong(); if (g) u.voice = g;
-  u.onerror = (e) => { if (e.error !== 'canceled' && e.error !== 'interrupted') $('bao').textContent = 'Máy chưa có giọng tiếng Anh. Cài thêm trong phần cài đặt giọng nói của hệ điều hành.'; };
+  speechSynthesis.cancel(); await choGiong(); const g = giong(); if (!g) { $('bao').textContent = THIEU; return; }
+  const u = new SpeechSynthesisUtterance(chu); u.voice = g; u.lang = g.lang; u.rate = nhip;
+  u.onerror = (e) => { if (e.error !== 'canceled' && e.error !== 'interrupted') $('bao').textContent = THIEU; };
   u.onstart = () => { $('bao').textContent = ''; }; speechSynthesis.speak(u);
 }
+/** Mọi lối ra đều đi qua đây: đổi nhóm, che chữ, rời trang. Dừng ghi và nhả micro. */
+function dungGhi() { if (mayGhi && mayGhi.state !== 'inactive') mayGhi.stop(); dongMic?.getTracks().forEach((t) => t.stop()); dongMic = null; }
 async function ghi(nut, cho) {
-  if (mayGhi) { mayGhi.stop(); return; }
-  let dong; try { dong = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { $('bao').textContent = 'Chưa được dùng micro. Bấm vào biểu tượng ổ khoá cạnh địa chỉ trang để cho phép.'; return; }
-  const manh = []; mayGhi = new MediaRecorder(dong); mayGhi.ondataavailable = (e) => manh.push(e.data);
-  mayGhi.onstop = () => { dong.getTracks().forEach((t) => t.stop()); const kieu = mayGhi.mimeType; mayGhi = null; nut.textContent = 'Ghi lại'; nut.classList.remove('dang'); const cu = cho.querySelector('audio'); if (cu) { URL.revokeObjectURL(cu.src); cu.remove(); } const a = the('audio'); a.controls = true; a.src = URL.createObjectURL(new Blob(manh, { type: kieu })); cho.append(a); };
-  mayGhi.start(); nut.textContent = 'Dừng ghi'; nut.classList.add('dang');
+  if (mayGhi) { dungGhi(); return; }
+  if (dangXin) return; dangXin = true;
+  let dong; try { dong = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { $('bao').textContent = 'Chưa được dùng micro. Bấm vào biểu tượng ổ khoá cạnh địa chỉ trang để cho phép.'; return; } finally { dangXin = false; }
+  if (!nut.isConnected) { dong.getTracks().forEach((t) => t.stop()); return; }      // đang chờ xin phép thì người học đã sang nhóm khác
+  dongMic = dong;
+  const manh = [], may = mayGhi = new MediaRecorder(dong); may.ondataavailable = (e) => manh.push(e.data);
+  may.onstop = () => { dong.getTracks().forEach((t) => t.stop()); if (mayGhi === may) mayGhi = null; if (!nut.isConnected) return; nut.textContent = 'Ghi lại'; nut.classList.remove('dang'); const cu = cho.querySelector('audio'); if (cu) { URL.revokeObjectURL(cu.src); cu.remove(); } const a = the('audio'); a.controls = true; a.src = URL.createObjectURL(new Blob(manh, { type: may.mimeType })); cho.append(a); };
+  may.start(); nut.textContent = 'Dừng ghi'; nut.classList.add('dang');
 }
 function ve() {
+  dungGhi();
   $('ds').replaceChildren(...dangXem.map((c) => {
     const o = the('div', 'cau' + (xong.has(c.en) ? ' xong' : '') + (che ? ' an' : '')); const en = the('p', 'en', c.en); en.lang = 'en';
     const nut = the('div', 'nut'), nghe = the('button', '', 'Nghe'), cham = the('button', '', 'Nghe chậm'), gh = the('button', '', 'Ghi âm'), ok = the('button', '', xong.has(c.en) ? 'Đã nói trôi' : 'Mình nói trôi rồi');
@@ -57,9 +69,10 @@ function ve() {
 }
 const dem = () => { $('dem').textContent = `${NHOM.flatMap((n) => n.cau).filter((c) => xong.has(c.en)).length} trên ${NHOM.reduce((t, n) => t + n.cau.length, 0)} câu đã nói trôi`; };
 const chon = (k) => { [...$('tab').children].forEach((b, i) => b.setAttribute('aria-pressed', i === k)); };
-NHOM.forEach((n, i) => { const b = the('button', '', n.vi); b.title = n.en; b.onclick = () => { dangXem = n.cau; chon(i); ve(); }; $('tab').append(b); });
+[{ vi: 'Nói trước: 10 câu ngắn', en: 'Start here', cau: NGAN }, ...NHOM].forEach((n, i) => { const b = the('button', '', n.vi); b.title = n.en; b.onclick = () => { dangXem = n.cau; chon(i); ve(); }; $('tab').append(b); });
 $('lat').onclick = () => { che = !che; $('lat').setAttribute('aria-pressed', che); $('lat').textContent = che ? 'Hiện tiếng Anh' : 'Che tiếng Anh'; ve(); };
 $('bat').onclick = () => { const t = NHOM.flatMap((n) => n.cau); for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } dangXem = t.slice(0, 10); chon(-1); ve(); };
 chon(0); ve();
+addEventListener('pagehide', dungGhi);
 </script>
 </html>

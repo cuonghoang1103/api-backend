@@ -62,7 +62,7 @@ ${bay(t('Trap — the secret tunnel.', 'Bẫy — đường hầm bí mật.'), 
     'Có những công cụ miễn phí chỉ cần một lệnh là cả internet vào được một máy trong văn phòng. Mười giây là xong, chạy ngay. Bạn vừa đục một cánh cửa trên tường của anh Khoa mà không báo anh, và có khi bạn đi rồi nó vẫn mở. Ở nhiều công ty, chuyện này chấm dứt hợp đồng ngay trong ngày. Đừng bao giờ làm, kể cả "chỉ để demo thôi".'))}
 ${cauAnh([
     ['Would ten minutes late be a problem for you?', 'Trễ mười phút thì có ảnh hưởng gì không ạ?', 'When somebody asks for real time', 'Khi ai đó đòi theo thời gian thực'],
-    ['We only call out. Nobody can call in.', 'Bên em chỉ gọi ra. Không ai gọi vào được.', 'Explaining polling to IT', 'Khi giải thích với IT vì sao hỏi định kỳ'],
+    ['Our system only sends. Nobody can connect to it.', 'Hệ thống bên em chỉ gửi ra. Không ai nối vào được.', 'Explaining polling to IT', 'Khi giải thích với IT vì sao hỏi định kỳ'],
     ['Please put an end date on this rule.', 'Anh đặt luôn ngày hết hạn cho luật này giúp em.', 'Requesting a firewall rule', 'Khi xin mở tường lửa'],
   ], en)}
 ${tap(en, t('who should call whom?', 'ai nên gọi ai?'), 15, `<p>${t('Webhook or polling, and how often? (a) A bank confirms a transfer while the shop owner waits at the counter. (b) New price list from a supplier, changed twice a month. (c) A Zalo message for Linh.', 'Webhook hay hỏi định kỳ, và bao lâu một lần? (a) Ngân hàng xác nhận chuyển khoản, chủ shop đang đứng đợi ở quầy. (b) Bảng giá mới của nhà cung cấp, mỗi tháng đổi hai lần. (c) Tin Zalo gửi tới Linh.')}</p>`,

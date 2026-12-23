@@ -37,6 +37,7 @@ import { useAuthStore } from '@/store/authStore';
 import { usePro } from '@/hooks/usePro';
 import type { CauTomTat } from '@/store/hoiCauLuyenStore';
 import RobotAI from './RobotAI';
+import DangSoanCau from './giaSu/DangSoanCau';
 import { chipChoCau, useHoiCauLuyen, useLuotCua, type CheDoHoi } from './useHoiCauLuyen';
 
 const BIEU_TUONG: Record<Exclude<CheDoHoi, 'free_qa'>, typeof Lightbulb> = {
@@ -144,7 +145,7 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
 }) {
   const isAuthed = useAuthStore((s) => s.isAuthenticated);
   const { isPro } = usePro();
-  const { hoi, dangHoi, xoaCuoc } = useHoiCauLuyen();
+  const { hoi, dangHoi, xoaCuoc, huyHoi } = useHoiCauLuyen();
   const luot = useLuotCua(cau.id);
   const [nhap, datNhap] = useState('');
   const khungTroRef = useRef<HTMLDivElement>(null);
@@ -257,7 +258,7 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
                       {t.role === 'user'
                         ? <span className="whitespace-pre-wrap">{t.content}</span>
                         : (t.streaming && !t.content)
-                          ? <span className="inline-flex items-center gap-2 opacity-75"><Loader2 size={13} className="animate-spin" /> CuongMini đang soạn…</span>
+                          ? <DangSoanCau cho={t.cho} onHuy={huyHoi} mauNhan={m.nhan} />
                           : (
                             <>
                               {/* KaTeX chỉ dựng khi đã gõ xong — dựng lại ở mỗi

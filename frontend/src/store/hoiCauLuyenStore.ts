@@ -34,6 +34,8 @@ export interface LuotAI {
   content: string;
   /** Đang gõ dở → hoãn render KaTeX tới khi xong. */
   streaming?: boolean;
+  /** Đang xếp hàng sau câu trước, chưa tới lượt gọi AI. */
+  cho?: boolean;
   /** Câu trả lời lấy từ cache (bình luận CuongMini đã có) → nhãn "⚡ có sẵn". */
   cached?: boolean;
 }

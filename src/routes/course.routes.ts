@@ -3295,7 +3295,7 @@ router.post('/lessons/:id(\\d+)/ai/ask', authenticate, async (req, res: Response
 
 // POST /api/v1/courses/lessons/:id/ai/ask-stream — bản STREAM (SSE), "gõ từng chữ".
 // Khung: {type:'delta',text}… rồi {type:'done',answer} (bản chuẩn cuối) hoặc
-// {type:'error',error}. Frontend hiện dần theo delta, chốt bằng answer; hỏng thì
+// {type:'error',error,code?}. {type:'cho',dang} khi lượt này phải xếp hàng sau câu trước rồi tới lượt. Frontend hiện dần theo delta, chốt bằng answer; hỏng thì
 // tự lùi về route /ai/ask thường.
 router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) => {
   res.setHeader('Content-Type', 'text/event-stream');
@@ -3338,6 +3338,7 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) =
         doan: docDoanHoi(req.body?.doan),
         slide: docSlideHoi(req.body?.slide),
         signal: tinHieuKhachDong(res),
+        onCho: (dang) => send({ type: 'cho', dang }),
       },
       (delta) => send({ type: 'delta', text: delta }),
     );
@@ -3349,7 +3350,7 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) =
        là lịch sử AI ĐÃ TRẢ LỜI AI, không phải nhật ký gọi model. */
     await luuLuotHoi(Number(req.params.id), req.userId!, out);
   } catch (e) {
-    send({ type: 'error', error: (e as Error)?.message || 'AI chưa trả lời được. Thử lại nhé.' });
+    send({ type: 'error', error: (e as Error)?.message || 'AI chưa trả lời được. Thử lại nhé.', code: (e as { code?: string })?.code });
   } finally {
     clearInterval(keepalive);
     if (!res.writableEnded) res.end();

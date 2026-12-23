@@ -55,10 +55,11 @@ export class DaHuyLuot extends Error {}
  * Bắt đầu một lượt gọi AI: nhận chỗ tạm (nếu có), rồi chờ tới lượt. Trả về hàm trả chỗ — BẮT BUỘC gọi trong `finally`.
  * `nhom`: chat đi nhóm riêng, vì trong lúc trả lời nó gọi thêm lượt AI phụ; chung nhóm là tự chờ chính mình.
  * `mien`: hỏi "người này có được miễn xếp hàng không" (admin). Chỉ hỏi khi hết làn, nên lượt thường không tốn thêm truy vấn.
+ * `khiCho`: gọi với `true` lúc bắt đầu xếp hàng và `false` lúc được chạy, để giao diện nói cho người hỏi biết. Không phải chờ thì không gọi.
  */
 export async function batDauLuot(
   userId: number, token: number,
-  o: { nhom?: string; kho?: Kho; gioiHan?: boolean; choMs?: number; signal?: AbortSignal; mien?: () => Promise<boolean>; luc?: () => number } = {},
+  o: { nhom?: string; kho?: Kho; gioiHan?: boolean; choMs?: number; signal?: AbortSignal; mien?: () => Promise<boolean>; khiCho?: (dangCho: boolean) => void; luc?: () => number } = {},
 ): Promise<() => void> {
   if (o.signal?.aborted) throw new DaHuyLuot('Đã huỷ');
   const gio = o.luc ?? Date.now; const luc = gio(); const kh = `${o.kho ?? ''}:${userId}`; const ds = choCua(kh, luc);
@@ -92,9 +93,9 @@ export async function batDauLuot(
     const huy = () => roi(false);
     const t = setTimeout(() => roi(conLan()), o.choMs ?? CHO_TOI_DA_MS); // một lượt treo có thể vừa rơi khỏi làn trong lúc chờ
     o.signal?.addEventListener('abort', huy, { once: true });
-    d.hang.push(ra);
+    d.hang.push(ra); o.khiCho?.(true);
   });
-  if (duoc) return nha;
+  if (duoc) { o.khiCho?.(false); return nha; }
   thoi(); don();
   if (o.signal?.aborted) throw new DaHuyLuot('Đã huỷ');
   throw new QuaNhieuLuot(CAU_QUA_NHIEU);

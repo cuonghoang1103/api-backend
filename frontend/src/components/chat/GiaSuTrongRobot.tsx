@@ -283,6 +283,7 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
           onHoiTiep={(c) => void hoi(c, { nguCanh: null })}
           onTiengAnh={hoiTiengAnh}
           onHoiLaiMoi={hoiLaiMoi}
+          onHuy={g.huyHoi}
         />
         <div ref={cuoiRef} />
       </div>

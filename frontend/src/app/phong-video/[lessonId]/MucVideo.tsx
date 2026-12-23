@@ -22,6 +22,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Loader2, ListVideo, Sparkles } from 'lucide-react';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
+import DangSoanCau from '@/components/academy/giaSu/DangSoanCau';
 import type { GiaSu } from './HoiAiVideo';
 import { bocPhan, moc, themLienKet, giayTuURL, type Phan } from '@/lib/mocThoiGian';
 import type { PhanVideoRieng } from '@/lib/api';
@@ -97,8 +98,12 @@ export default function MucVideo({ giaSu, giay, onTua }: {
   if (dangCho) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center">
-        <Loader2 className="h-5 w-5 animate-spin" style={{ color: '#8b5cf6' }} />
-        <p className="text-sm text-text-secondary">Gia sư đang đọc phụ đề và chia phần…</p>
+        {luot?.cho ? <span className="text-sm text-text-secondary"><DangSoanCau cho onHuy={giaSu.huyHoi} /></span> : (
+          <>
+            <Loader2 className="h-5 w-5 animate-spin" style={{ color: '#8b5cf6' }} />
+            <p className="text-sm text-text-secondary">Gia sư đang đọc phụ đề và chia phần…</p>
+          </>
+        )}
         <p className="text-xs text-text-muted">Bài đã có người xem thì lần sau hiện ngay.</p>
       </div>
     );

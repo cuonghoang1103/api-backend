@@ -387,6 +387,8 @@ export interface TutorAskOpts {
   slide?: SlideHoi;
   /** Người hỏi đóng trang ⇒ dừng gọi AI, trả làn cho câu hỏi sau. */
   signal?: AbortSignal;
+  /** Phải xếp hàng sau câu trước (`true`), rồi tới lượt (`false`). */
+  onCho?: (dangCho: boolean) => void;
 }
 
 /** Câu do NÚT của giao diện gửi (slide, một phần của video): chữ là của web chứ không phải người học gõ. */
@@ -863,6 +865,7 @@ export async function streamCourseTutor(
     userId: opts.userId,
     onToken,
     signal: opts.signal,
+    onCho: opts.onCho,
   });
   /* Cắt giữa chừng thì PHẢI NÓI RA. Người dùng đọc tới chỗ cụt rồi tưởng AI
      lỗi, hoặc tệ hơn: tưởng đó là hết bài. Xem `LLMResult.biCat`. */

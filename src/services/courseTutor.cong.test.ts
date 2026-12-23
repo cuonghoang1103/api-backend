@@ -162,6 +162,23 @@ test('phòng thi: cổng đầu im lặng quá hạn thì bị ngắt hẳn trư
   } finally { delete process.env.EXAM_TUTOR_CHO_CHU_MS; }
 });
 
+test('phải xếp hàng: báo đang chờ rồi báo tới lượt; giờ chờ không tính vào hạn chờ chữ đầu; không phải chờ thì không báo', async () => {
+  const { askExamTutorStream } = await import('./examTutor.service.js');
+  const cau = { id: 9, examId: 3, sectionId: 4, prompt: 'Chọn A hay B?', options: [], correctIndexes: [0], explanation: 'vì A', sampleSolution: null, rubric: null, exam: { id: 3, title: 'Đề', isPublished: true, course: null } };
+  Object.defineProperty(prisma, 'examQuestion', { value: { findUnique: async () => cau, findFirst: async () => cau }, configurable: true });
+  Object.defineProperty(prisma, 'examQuestionComment', { value: { findFirst: async () => null, create: async () => ({ id: 1 }) }, configurable: true });
+  kieu = 'treo'; const c = new AbortController(); const cu = [1, 2, 3].map((i) => hoi({ userId: 8, question: `câu ${i}`, signal: c.signal })); await doi(() => goi.length === 3);
+  const bai: boolean[] = []; const thi: boolean[] = []; process.env.EXAM_TUTOR_CHO_CHU_MS = '100';
+  try {
+    const a = hoi({ userId: 8, question: 'chờ', onCho: (d: boolean) => bai.push(d) });
+    const b = askExamTutorStream({ userId: 8, questionId: 9, mode: 'free_qa', question: 'vì sao?', history: [{ role: 'user', content: 'x' }], onCho: (d) => thi.push(d) }, () => {});
+    await doi(() => bai.length === 1 && thi.length === 1); await new Promise((z) => setTimeout(z, 250)); // quá hạn chờ chữ đầu mà vẫn đang xếp hàng
+    assert.deepEqual([bai, thi, goi.length], [[true], [true], 3]);
+    kieu = 'du'; c.abort(); await Promise.allSettled(cu); assert.ok((await a).answer); assert.ok((await b).answer); assert.deepEqual([bai, thi], [[true, false], [true, false]]); assert.equal(goi.length, 5, 'không đổi cổng');
+    const k: boolean[] = []; await hoi({ userId: 8, question: 'một mình', onCho: (d: boolean) => k.push(d) }); assert.deepEqual(k, []);
+  } finally { delete process.env.EXAM_TUTOR_CHO_CHU_MS; }
+});
+
 test('admin và trần = 0: không xếp hàng', async () => {
   const cu = prisma.user; kieu = 'cham';
   Object.defineProperty(prisma, 'user', { value: { findUnique: async ({ where }: any) => ({ id: where.id, isPro: true, proExpiresAt: null, roles: [{ role: { name: 'ROLE_ADMIN' } }] }) }, configurable: true });

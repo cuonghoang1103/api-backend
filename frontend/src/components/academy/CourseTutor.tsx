@@ -186,6 +186,7 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
               onHoiTiep={inQuiz ? undefined : (c) => void ask(c, { nguCanh: null })}
               onTiengAnh={askEnglish}
               onHoiLaiMoi={askFresh}
+              onHuy={g.huyHoi}
             />
           </div>
         )}

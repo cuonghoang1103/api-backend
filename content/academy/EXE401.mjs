@@ -23,7 +23,7 @@ const taiLieu = doc('exe401-0-0-tai-lieu', '📚 Course materials & references||
 <ul>
 <li><a href="https://theleanstartup.com/" target="_blank" rel="noopener"><em>The Lean Startup</em> — Eric Ries</a> (build-measure-learn, MVP, validated learning)</li>
 <li><a href="https://www.strategyzer.com/library/the-business-model-canvas" target="_blank" rel="noopener"><em>Business Model Generation</em> — Osterwalder &amp; Pigneur</a> (Business Model Canvas)</li>
-<li><a href="https://en.wikipedia.org/wiki/Zero_to_One" target="_blank" rel="noopener"><em>Zero to One</em> — Peter Thiel</a> (từ 0 tới 1, lợi thế độc quyền)</li>
+<li><a href="https://en.wikipedia.org/wiki/Zero_to_One" target="_blank" rel="noopener"><em>Zero to One</em> — Peter Thiel</a> (from 0 to 1, the advantage of a monopoly)</li>
 </ul>
 <h3>🌐 Free courses &amp; docs</h3>
 <ul>

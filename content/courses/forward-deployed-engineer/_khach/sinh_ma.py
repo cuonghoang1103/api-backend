@@ -5,15 +5,17 @@ import json, os, shutil, socket, sqlite3, subprocess, sys
 GOC = os.path.dirname(os.path.abspath(__file__)); K = os.path.abspath(sys.argv[1]); CODE, OUT = {}, {}
 os.environ['CHE_BI_MAT'] = 'chi-dung-de-hoc'   # khoá để học, bài 3.6 in ra
 def don_rac():                                  # tệp do các chương trình ghi ra; còn sót từ lần trước là kết quả sai
-    for f in ('nhan-cua-toi.csv', 'sach.db', 'cho-chi-tam.csv', 'viec.db', 'da-xu-ly.json', 'dong-bo.db', 'mau.json'):
+    for f in ('nhan-cua-toi.csv', 'sach.db', 'cho-chi-tam.csv', 'viec.db', 'da-xu-ly.json', 'dong-bo.db', 'mau.json', 'han-muc.json', 'da-tieu.json', 'nhap-2026-11-24.json', 'tu_khoa.py'):
         if os.path.exists(f'{K}/{f}'): os.remove(f'{K}/{f}')
-don_rac()
+don_rac(); [os.environ.pop(x, None) for x in ('FDE_MO_HINH', 'LLM_MODEL')]
+shutil.copytree(f'{GOC}/phat/quy-dinh', f'{K}/quy-dinh', dirs_exist_ok=True); shutil.copy(f'{GOC}/phat/cau-ghi-san.json', K)
+shutil.copy(f'{GOC}/bai/o_tu_khoa_2.py', f'{K}/tu_khoa.py')              # bản 2 của tu_khoa.py, bài 2.2
 for f in sorted(os.listdir(f'{GOC}/bai')):
     if not f.endswith(('.sql', '.py', '.csv')): continue
     p = f'{GOC}/bai/{f}'; CODE[f] = open(p, encoding='utf-8').read().rstrip()
     if f.endswith(('.py', '.csv')): shutil.copy(p, K)
 CAN_MAY = {'do_api.py', 'gui_ngay_tho.py', 'gui_an_toan.py', 'hoi_su_kien.py', 'hang_doi.py', 'odoo_jira.py', 'dong_bo.py'}
-KHONG_CHAY = {'chi-doc.sql', 'ke_toan.py'}
+KHONG_CHAY = {'chi-doc.sql', 'ke_toan.py', 'mo_hinh.py'}
 MCP = [{'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {'protocolVersion': '2025-06-18', 'capabilities': {}, 'clientInfo': {'name': 'thu', 'version': '1'}}}, {'jsonrpc': '2.0', 'method': 'notifications/initialized'},
        {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list'}, {'jsonrpc': '2.0', 'id': 3, 'method': 'tools/call', 'params': {'name': 'tra_don', 'arguments': {'ma': 'CT120750', 'luc': '2026-11-24 13:41:08'}}}]
 def cong_trong():
@@ -35,6 +37,8 @@ for f in THU_TU + [x for x in CODE if x not in THU_TU and not x.endswith('.csv')
 # Lab 4: phần mềm kế toán khởi động lại từ bản sao trống, còn hàng đợi của mình vẫn ghi "xong"
 OUT['dong_bo_lech'] = chay_may(['python3', 'dong_bo.py'])
 os.remove(f'{K}/viec.db'); OUT['hang_doi_tat'] = chay_may(['python3', 'hang_doi.py'], can_may=False)      # phần mềm kế toán đang tắt
+# Lab 5: nhà cung cấp không trả lời, phiếu vẫn phải đủ
+os.environ.update(FDE_MO_HINH='that', LLM_URL='http://127.0.0.1:9', LLM_KHOA='x'); OUT['mot_ngay_tat'] = chay_may(['python3', 'mot_ngay.py'], can_may=False); os.environ.pop('FDE_MO_HINH')
 # phần mềm ngoài: chạy tay một lần, lưu câu trả lời thật ở that/, ở đây chỉ kiểm nó còn khớp với chương trình
 OUT['mcp_that'] = open(f'{GOC}/that/mcp-inspector-2.13.0.txt', encoding='utf-8').read().rstrip()
 assert json.loads(OUT['mcp_that'])['content'] == json.loads(OUT['mcp_tra_don.py'].split('\n')[-1])['result']['content'], 'chạy lại mcp inspector'

@@ -1263,6 +1263,28 @@
     "D": "ほしい → ほしいい"
    },
    "nguon": "ảnh đề, đã phóng to; cùng câu ở D16#32; hai người soát"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MAE101-FE21.mjs",
+   "de": "D21",
+   "cau": 24,
+   "dong": null,
+   "cu": [0,1],
+   "moi": [2],
+   "suaChu": "viết lại phương án theo ảnh đề (các mục (i), (ii)… chuyển lên đề bài); nội dung đáp án không đổi",
+   "nguon": "ảnh đề, tự tính"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MAE101-FE23.mjs",
+   "de": "D23",
+   "cau": 25,
+   "dong": null,
+   "cu": [1,2],
+   "moi": [3],
+   "suaChu": "viết lại phương án theo ảnh đề (các mục (i), (ii)… chuyển lên đề bài); nội dung đáp án không đổi",
+   "nguon": "ảnh đề, tự tính"
   }
  ]
 }

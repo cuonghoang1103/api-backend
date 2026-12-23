@@ -585,19 +585,24 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Which of the following are improper integrals?</p></div><div class=\"ml-vi\"><p>Tích phân nào sau đây là tích phân suy rộng?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of the following are improper integrals?<br/>(i) $\\int_{-\\infty}^{0} e^x\\,dx$<br/>(ii) $\\int_0^5 \\frac{1}{|x-2|}\\,dx$</p></div><div class=\"ml-vi\"><p>Tích phân nào sau đây là tích phân suy rộng?<br/>(i) $\\int_{-\\infty}^{0} e^x\\,dx$<br/>(ii) $\\int_0^5 \\frac{1}{|x-2|}\\,dx$</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D21/q24.png",
           "options": [
             {
-              "text": "$\\int_{-\\infty}^{0} e^x\\,dx$|||$\\int_{-\\infty}^{0} e^x\\,dx$"
+              "text": "Only (i)|||Chỉ (i)"
             },
             {
-              "text": "$\\int_0^5 \\frac{1}{|x-2|}\\,dx$|||$\\int_0^5 \\frac{1}{|x-2|}\\,dx$"
+              "text": "Only (ii)|||Chỉ (ii)"
+            },
+            {
+              "text": "Both (i) and (ii)|||Cả (i) và (ii)"
+            },
+            {
+              "text": "None of the other choices is correct|||Không có đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0,
-            1
+            2
           ],
           "explanation": "<div class=\"ml-en\"><p>(i) has an infinite limit of integration, so it is improper. (ii) has an integrand that is unbounded at $x=2\\in[0,5]$, so it is also improper. Both are improper integrals.</p></div><div class=\"ml-vi\"><p>(i) có cận tích phân là vô cực nên là tích phân suy rộng. (ii) có hàm dưới dấu tích phân không bị chặn tại $x=2\\in[0,5]$ nên cũng là tích phân suy rộng. Cả hai đều là tích phân suy rộng.</p></div>"
         },

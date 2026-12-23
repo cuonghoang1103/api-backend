@@ -169,11 +169,11 @@ export function loaiTheoDuongDan(path: string): LoaiTrang {
 /**
  * Phòng thi (đề tính giờ / thi thử FE-PE): ngữ cảnh mặc định KHÔNG trích chữ trên trang. Phòng ôn cùng CuongMini
  * (không tính giờ) tự đăng ký ngữ cảnh giàu trong `ExamRoomClient` khi `aiAssisted`.
- * `/exam/attempt/<id>` là trang XEM LẠI sau khi nộp — không chặn.
+ * `/exam/attempt/<id>` là trang XEM LẠI sau khi nộp, `/exam/<mã môn>` là trang môn — không chặn.
  */
 export function laTrangThi(path: string): boolean {
   const p = path.split('?')[0] || '/';
-  return /^\/exam\/(?!attempt(\/|$))[^/]+/.test(p) || /\/ielts\/thi-may$/.test(p);
+  return /^\/exam\/(\d+|phong|mo-phong)(\/|$)/.test(p) || /\/ielts\/thi-may$/.test(p);
 }
 
 /**

@@ -70,7 +70,7 @@ export function KetQua({ attemptId }: { attemptId: number }) {
         if (!song) return;
         const x = (r.data as { data: DuLieu }).data;
         // Chưa nộp thì chưa có kết quả (máy chủ cũng không trả đáp án) ⇒ về phòng đang thi.
-        if (x.attempt.status === 'IN_PROGRESS') { navigate(x.mock ? `/exam/mo-phong/${x.mock.loai.toLowerCase()}/${attemptId}` : `/exam/${x.exam.id}`); return; }
+        if (x.attempt.status === 'IN_PROGRESS') { navigate(x.mock ? `/exam/phong/${attemptId}` : `/exam/${x.exam.id}`); return; }
         datD(x);
         datLuuDe(!!x.examBookmarked);
         const init: Record<number, { on: boolean; note: string }> = {};

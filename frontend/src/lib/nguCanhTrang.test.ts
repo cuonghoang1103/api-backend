@@ -27,6 +27,8 @@ test('phòng thi: /exam/<id> và thi thử bị chặn; trang xem lại sau khi 
   assert.equal(laTrangThi('/exam/42'), true);
   assert.equal(laTrangThi('/exam/mo-phong/fe'), true);
   assert.equal(laTrangThi('/ielts/thi-may'), true);
+  assert.equal(laTrangThi('/exam/phong/340'), true);
+  assert.equal(laTrangThi('/exam/FER202'), false);
   assert.equal(laTrangThi('/exam'), false);
   assert.equal(laTrangThi('/exam/attempt/9'), false);
   assert.equal(loaiTheoDuongDan('/exam/42'), 'thi-that');

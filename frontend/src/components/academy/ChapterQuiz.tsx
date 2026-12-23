@@ -352,19 +352,19 @@ function PracticeBlock({ sectionId, L, tuMo = false, coVien = true }: {
   const noi = useNoi();
   const [items, setItems] = useState<PracticeQ[] | null>(null);
   const [loading, setLoading] = useState(false);
-  const [err, setErr] = useState<'trong' | 'hong' | null>(null);
-  const chuLoi = err === 'trong' ? noi('Chương này chưa có bài thực hành từ đề PE.', 'This chapter has no PE practice tasks yet.') : err ? noi('Không tải được bài thực hành. Thử lại nhé.', 'Could not load the practice tasks. Please try again.') : null;
+  const [err, setErr] = useState<'trong' | 'dang-thi' | 'hong' | null>(null);
+  const chuLoi = err === 'dang-thi' ? noi('Bạn đang thi tính giờ đề có các bài này. Nộp bài xong là xem được.', 'You have a timed exam with these tasks in progress. They open again after you submit.') : err === 'trong' ? noi('Chương này chưa có bài thực hành từ đề PE.', 'This chapter has no PE practice tasks yet.') : err ? noi('Không tải được bài thực hành. Thử lại nhé.', 'Could not load the practice tasks. Please try again.') : null;
 
   const load = useCallback(async () => {
     setLoading(true); setErr(null);
     try {
       // limit=50 = trần của route: khối đầu trang hứa đúng số bài ĐÃ khử trùng
       // (xem /summary), mặc định 20 của route sẽ cắt bớt mà không báo.
-      const r = await api.get<{ success: boolean; data: PracticeQ[] }>(
+      const r = await api.get<{ success: boolean; data: PracticeQ[]; dangThi?: { soCau: number } }>(
         `/exams/practice/by-section/${sectionId}/practical`, { params: { limit: 50 } },
       );
       const data = r.data?.data ?? [];
-      if (!data.length) { setErr('trong'); return; }
+      if (!data.length) { setErr(r.data?.dangThi ? 'dang-thi' : 'trong'); return; }
       setItems(data);
     } catch {
       setErr('hong');
@@ -387,7 +387,7 @@ function PracticeBlock({ sectionId, L, tuMo = false, coVien = true }: {
           {loading && <p className="inline-flex items-center gap-1.5 text-xs" style={{ color: 'var(--text-muted)' }}><Loader2 className="h-3.5 w-3.5 animate-spin" /> {noi('Đang tải bài thực hành…', 'Loading practice tasks…')}</p>}
           {err && (
             <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-              {chuLoi} {err !== 'trong' && <button type="button" onClick={() => void load()} className="underline">{noi('Thử lại', 'Try again')}</button>}
+              {chuLoi} {err === 'hong' && <button type="button" onClick={() => void load()} className="underline">{noi('Thử lại', 'Try again')}</button>}
             </p>
           )}
         </div>
@@ -480,6 +480,7 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
   useEffect(() => { if (window.location.protocol.startsWith('http')) setL(chonNgonNgu(null, document.cookie)); }, []);
   const [moAI, setMoAI] = useState(false);
   const [moPE, setMoPE] = useState(false);
+  const [giuLai, setGiuLai] = useState(0);
 
   const gocRef = useRef<HTMLDivElement>(null);
   const cauRef = useRef<HTMLDivElement>(null);
@@ -503,9 +504,11 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
     setLoading(true); setErr(null);
     try {
       const params = mode === 'random' ? { random: 1, limit: 10 } : {};
-      const r = await api.get<{ success: boolean; data: ExamQ[] }>(`/exams/practice/by-section/${sectionId}`, { params });
+      const r = await api.get<{ success: boolean; data: ExamQ[]; dangThi?: { soCau: number } }>(`/exams/practice/by-section/${sectionId}`, { params });
       const data = r.data?.data ?? [];
-      if (!data.length) { setErr(noi('Chương này chưa có câu luyện.', 'This chapter has no practice questions yet.')); return; }
+      // Đang thi tính giờ một đề có câu của chương này: máy chủ để các câu đó lại tới khi nộp bài.
+      const giu = r.data?.dangThi?.soCau ?? 0; setGiuLai(giu);
+      if (!data.length) { setErr(giu ? noi('Bạn đang thi tính giờ đề có các câu này. Nộp bài xong là luyện được.', 'You have a timed exam with these questions in progress. They open again after you submit.') : noi('Chương này chưa có câu luyện.', 'This chapter has no practice questions yet.')); return; }
       batDau(data);
     } catch (e: unknown) {
       const status = (e as { response?: { status?: number } })?.response?.status;
@@ -721,7 +724,7 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
                   <PenLine className="h-4 w-4" /> {moPE ? noi('Ẩn bài thực hành', 'Hide practice tasks') : noi('Mở bài thực hành', 'Open practice tasks')}
                 </button>
                 {courseCode && (
-                  <a href={`/exam?course=${encodeURIComponent(courseCode)}&section=${sectionId}`}
+                  <a href={`/exam/${encodeURIComponent(courseCode)}?the=chuong&chuong=${sectionId}`}
                     className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-opacity hover:opacity-80"
                     style={{ color: 'var(--accent-color, #8b5cf6)' }}>
                     {noi('Mở trên Phòng Thi', 'Open in the Exam Room')} <ExternalLink className="h-3.5 w-3.5" />
@@ -813,6 +816,7 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
       </div>
 
       <div ref={cauRef} className="scroll-mt-24 space-y-3 p-3 sm:p-4">
+        {giuLai > 0 && <p role="note" className="text-xs" style={{ color: 'var(--text-secondary)' }}>{noi(`${giuLai} câu nằm trong đề bạn đang thi tính giờ, sẽ hiện lại sau khi nộp bài.`, `${giuLai} ${giuLai === 1 ? 'question is' : 'questions are'} in a timed exam you have in progress and will come back after you submit.`)}</p>}
         {xemKetQua ? (
           <KetQua
             ds={dsCau}

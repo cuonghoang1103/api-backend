@@ -152,6 +152,7 @@ test('phòng thi: cổng đầu im lặng quá hạn thì bị ngắt hẳn trư
   const cau = { id: 9, examId: 3, sectionId: 4, prompt: 'Chọn A hay B?', options: [], correctIndexes: [0], explanation: 'vì A', sampleSolution: null, rubric: null, exam: { id: 3, title: 'Đề', isPublished: true, course: null } };
   Object.defineProperty(prisma, 'examQuestion', { value: { findUnique: async () => cau, findFirst: async () => cau }, configurable: true });
   Object.defineProperty(prisma, 'examQuestionComment', { value: { findFirst: async () => null, create: async () => ({ id: 1 }) }, configurable: true });
+  Object.defineProperty(prisma, 'examAttempt', { value: { findMany: async () => [] }, configurable: true }); Object.defineProperty(prisma, 'appSetting', { value: { findUnique: async () => null }, configurable: true });
   process.env.EXAM_TUTOR_CHO_CHU_MS = '60'; kieu = 'im';
   try {
     const ds = Array.from({ length: 3 }, (_, i) => askExamTutorStream({ userId: 5, questionId: 9, mode: 'free_qa', question: `vì sao ${i}?`, history: [{ role: 'user', content: 'x' }] }, () => {}));
@@ -167,6 +168,7 @@ test('phải xếp hàng: báo đang chờ rồi báo tới lượt; giờ chờ
   const cau = { id: 9, examId: 3, sectionId: 4, prompt: 'Chọn A hay B?', options: [], correctIndexes: [0], explanation: 'vì A', sampleSolution: null, rubric: null, exam: { id: 3, title: 'Đề', isPublished: true, course: null } };
   Object.defineProperty(prisma, 'examQuestion', { value: { findUnique: async () => cau, findFirst: async () => cau }, configurable: true });
   Object.defineProperty(prisma, 'examQuestionComment', { value: { findFirst: async () => null, create: async () => ({ id: 1 }) }, configurable: true });
+  Object.defineProperty(prisma, 'examAttempt', { value: { findMany: async () => [] }, configurable: true }); Object.defineProperty(prisma, 'appSetting', { value: { findUnique: async () => null }, configurable: true });
   kieu = 'treo'; const c = new AbortController(); const cu = [1, 2, 3].map((i) => hoi({ userId: 8, question: `câu ${i}`, signal: c.signal })); await doi(() => goi.length === 3);
   const bai: boolean[] = []; const thi: boolean[] = []; process.env.EXAM_TUTOR_CHO_CHU_MS = '100';
   try {

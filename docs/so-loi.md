@@ -5,6 +5,47 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Web (phòng thi) — chữ đậm trong câu trả lời của CuongMini mất hút ở nền sáng
+- **Triệu chứng:** ở khung CuongMini của phòng ôn, nền sáng, mọi chữ in đậm trắng trên nền trắng (tương phản 1,02), tiêu đề từng bước như bị thiếu chữ.
+- **Nguyên nhân:** `ChatMarkdown` tô màu cho nền tối; phải bọc trong `.chat-studio` mới theo sáng tối. `CuongMiniPanel.tsx` gọi thẳng, không bọc.
+- **Cách sửa:** bọc `.chat-studio` với nền trong suốt ở khung hỏi, lịch sử đã hỏi và bình luận (bình luận có bọc nhưng để lộ một ô nền khác màu).
+- **Ảnh hưởng:** web và app máy tính, nền sáng. Có từ khi khung CuongMini ra đời.
+- **Bài học:** thành phần chép giao diện chat phải đi kèm lớp bọc của nó; bộ soát tương phản phải chạy cả lúc khung phụ đang mở, không chỉ lúc trang vừa tải.
+
+### 23/12/2026 — Web (phòng thi) — xem đáp án của đề đang thi tính giờ qua lối khác
+- **Triệu chứng:** đang thi tính giờ một đề vẫn mở được luyện chương, luyện từng câu, phòng CuongMini hoặc sổ tay để xem đáp án của chính đề đó.
+- **Nguyên nhân:** mỗi lối tự kiểm trạng thái của lượt đang mở, không lối nào hỏi "người này có đang thi đề có câu này không". Lượt mười ba mới khoá riêng bình luận.
+- **Cách sửa:** `services/exam/khoaDeDangThi.ts`, một chỗ hỏi chung cho mọi lối trả đáp án, so cả mã câu lẫn nội dung vì một câu nằm ở nhiều đề. Tắt được bằng `EXAM_KHOA_DANG_THI=0`.
+- **Ảnh hưởng:** web và app dùng chung API. Test: `src/routes/exam.phongOn.db.test.ts`.
+- **Bài học:** quyền xem đáp án gắn với CÂU và NGƯỜI, không gắn với màn hình đang mở; thêm lối mới trả đáp án thì phải gọi chỗ chung.
+
+### 23/12/2026 — Web (phòng thi) — chữ trong câu hỏi, đáp án, lời giải vỡ hoặc còn dấu của công cụ (CHUDE2312)
+- **Triệu chứng:** đề hiện nguyên ```java, `&lt;`, <b>…</b>, dấu `; số tiền "$25,000 is…" thành một dòng chữ nghiêng dính liền; đáp án in "$$$" báo lỗi đỏ; mã Java mất thụt lề; phương án là mã nhiều dòng dồn thành một hàng.
+- **Nguyên nhân:** kho đề chép từ giấy qua nhiều công cụ; `ExamRichContent.tsx` đưa thẳng vào trang, và KaTeX coi mọi cặp `$…$` là công thức.
+- **Cách sửa:** dọn ở lớp hiện: `lib/phongThi/chuDe.ts` (trước bộ lọc XSS) và `dauDoLa.ts` (sau bộ lọc), có test bằng câu thật và chuỗi độc.
+- **Ảnh hưởng:** khoảng 1.600 câu, nhiều nhất PRO192, CSD201, FER202, JPD; không phải sửa dữ liệu hay seed lại.
+- **Bài học:** đo lỗi bằng đúng đường vẽ của trang (thoát, lọc, KaTeX), đọc dữ liệu thô thì không thấy.
+
+### 23/12/2026 — Web (phòng thi) — 531 đề cuối kỳ hiện thành đề thực hành, bấm vào đòi nộp file .zip (EX-01, EX-02)
+- **Triệu chứng:** ở /exam/mo-phong, 161 trên 199 môn chỉ hiện "PE"; đề trắc nghiệm FER202 SU26 đòi file .zip có package.json, không có chỗ chọn A, B, C, D.
+- **Nguyên nhân:** `scripts/fx-de-thi-build.mjs` nhập mọi đề dạng ảnh với `kind: 'PE', peType: 'WRITE'` để mượn đường chấm bài viết; `moPhong.service.ts` lọc theo `kind` nên tin là đề thực hành.
+- **Cách sửa:** loại đề suy từ mã (`services/exam/loaiDe.ts`), đề ảnh đổi thành trắc nghiệm ngay lúc đọc (`deAnh.ts`), đáp án của 10.600 trang lấy từ chữ in sẵn trên ảnh hoặc câu cùng môn (`scripts/exam-de-anh`). Bộ nhập và seed ghi đúng loại từ đầu.
+- **Ảnh hưởng:** web, app iOS và app máy tính (cùng API). Dữ liệu trong CSDL chưa sửa, có script `exam-sua-loai-diem-dat.mjs` chờ chủ web duyệt.
+- **Bài học:** đừng mượn một loại dữ liệu khác chỉ để dùng đường xử lý của nó; thiếu cách chấm thì thêm cờ, không đổi loại.
+
+### 23/12/2026 — Web (phòng thi) — ảnh trang đề in sẵn đáp án, vào thi là thấy (EX-ANH2312)
+- **Triệu chứng:** hơn 200 đề ảnh lộ đáp án ngay trên trang: dòng "Đáp án: C", chấm tròn tô xanh, phương án in đậm, hoặc cả dải tô xanh.
+- **Nguyên nhân:** ảnh tải về từ nguồn đã chèn đáp án tham khảo; bộ nhập không đọc nội dung ảnh nên không ai biết.
+- **Cách sửa:** đọc chữ, đo nét và màu của 25.113 trang trên máy (`scripts/exam-de-anh`), lưu chỗ phải xoá; khi đang thi máy chủ chỉ trả ảnh đã xoá đáp án (`services/exam/anhDe.ts`, `/exams/anh/<mã có chữ ký>`), nộp rồi mới trả đường ảnh gốc. Riêng 721 trang in đậm hoặc tô dải xanh: vẽ lại nét kiểu gì máy vẫn đoán trúng 37–93% (đoán bừa 25%), nên cắt vùng phương án và in bằng chữ (367 trang), trang không đọc chắc chữ thì không tính điểm.
+- **Ảnh hưởng:** các đề ảnh từ tháng 11. Tệp gốc vẫn ở kho công khai, ai từng giữ đường dẫn thì vẫn mở được.
+- **Bài học:** che bằng CSS không phải là giấu: tệp gốc vẫn tải được. Và một kiểu lộ thường có họ hàng: tìm ra "Đáp án:" rồi vẫn còn chữ đậm và màu, phải nhìn mẫu ngẫu nhiên sau khi xoá.
+
+### 23/12/2026 — Web (phòng thi) — môn có đuôi "c" mở phòng luyện báo không tìm thấy (EX-17)
+- **Triệu chứng:** AET102c, WED201c… bấm từ danh sách mo-phong ra lỗi 404.
+- **Nguyên nhân:** `moPhong.routes.ts` và `danhSachMon` viết hoa mã môn, còn CSDL lưu "AET102c" và truy vấn so đúng từng chữ.
+- **Cách sửa:** `timMon()` so không phân biệt hoa thường và luôn trả mã đúng như CSDL.
+- **Ảnh hưởng:** mọi môn có đuôi chữ thường, từ 23/11.
+- **Bài học:** mã do người dùng gõ thì so không phân biệt hoa thường, còn mã hiển thị lấy từ CSDL.
 
 
 

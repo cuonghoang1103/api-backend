@@ -723,6 +723,7 @@ import pytest
 
 import answer_cache
 import room
+import sure
 from answer import Answer, Claim
 from answer_cache import Cached
 from assistant import BROKEN, Reply
@@ -732,6 +733,7 @@ from jobs import want, work
 from morning import concerns
 from night import night
 from sources import Source
+from sure import soon, warned
 from watch import NOTE, Watched, chance
 
 TODAY = date(2026, 3, 4)
@@ -1065,6 +1067,42 @@ def test_the_log_knows_what_happened_but_not_what_was_asked(db):
     assert minutes.fetchall() == [(0,)]
 
 
+# ⟦sure.py|||sure.py⟧
+@pytest.fixture
+def law_until_february(tmp_path, monkeypatch):
+    monkeypatch.setattr(sure, "LIST", tmp_path / "sure_until.csv")
+    assert soon(date(2030, 1, 1)) == []
+    sure.LIST.write_text("law;2027-02-28\\n", "utf-8")
+
+
+LAW = replace(SOURCE, origin="law")
+
+
+@pytest.mark.parametrize("day, sources, says", [
+    ("2025-07-01", [LAW], False), ("2027-02-28", [LAW], False),
+    ("2027-03-01", [LAW], True), ("2028-01-01", [LAW], True),
+    ("2027-03-01", [SOURCE], False), ("2027-03-01", [SOURCE, LAW], True)])
+def test_no_certainty_after_the_last_day(law_until_february, day, sources, says):
+    claims = tuple(Claim("14", n, "14 days.") for n in range(1, len(sources) + 1))
+    plain = Reply(Answer(claims, "Còn thiếu."), sources)
+    told = warned(plain, date.fromisoformat(day))
+    assert told.answer.claims == claims
+    assert told.answer.missing.startswith("Còn thiếu.")
+    assert ("28/02/2027" in told.answer.missing) == says
+    assert warned(told, date.fromisoformat(day)) == told
+
+
+def test_nothing_quoted_nothing_added(law_until_february):
+    for answer in (BROKEN, Answer((), "Không có trong tài liệu.")):
+        assert warned(Reply(answer, [LAW]), date(2028, 1, 1)).answer == answer
+
+
+def test_the_report_knows_it_thirty_days_before(law_until_february, month):
+    assert soon(date(2027, 1, 28)) == [] and len(soon(date(2027, 1, 29))) == 1
+    line = "law: our text is sure only until 2027-02-28"
+    assert concerns(month, date(2027, 3, 5))[-1] == line
+
+
 # ⟦answer_cache.py|||answer_cache.py⟧
 def test_the_cache_gives_back_exactly_the_same(db):
     first = reply("14", SOURCE)
@@ -1166,7 +1204,11 @@ const B5 = bai({
       [['nobody asked anything', 'không ai hỏi gì'], ['zero questions yesterday, and yesterday was no Sunday. All other signals are quiet then! (On a public holiday it rings for nothing.)', 'hôm qua không có câu nào, mà hôm qua không phải Chủ nhật. Lúc đó mọi tín hiệu khác đều im! (Ngày lễ thì nó kêu nhầm.)']],
       [['a file is not read', 'một tệp không đọc được'], ['three tries or more', 'đã thử từ ba lần']],
       [['a rule ends without a successor', 'quy định hết hạn mà chưa có bản thay'], ['within 30 days (Lesson 9.2)', 'trong vòng 30 ngày (Bài 9.2)']],
-      [['a rule was quoted for the first time', 'một quy định được trích lần đầu'], ['yesterday, and never before (Lesson 9.3)', 'hôm qua, và chưa từng trước đó (Bài 9.3)']]),
+      [['a rule was quoted for the first time', 'một quy định được trích lần đầu'], ['yesterday, and never before (Lesson 9.3)', 'hôm qua, và chưa từng trước đó (Bài 9.3)']],
+      [['a document is sure only until a certain day', 'tài liệu chỉ chắc tới một ngày nào đó'], ['this day is 30 days away or nearer', 'còn 30 ngày hoặc ít hơn']]),
+    p('One more line comes from ourselves. Sometimes we know today that a document will be out of date: a law has been passed that changes it next March. That day belongs into a file, `data/sure_until.csv`, and not into somebody’s memory:', 'Còn một dòng nữa do chính ta ghi. Có khi hôm nay ta đã biết một tài liệu sắp cũ: một luật vừa được thông qua sẽ sửa nó vào tháng Ba tới. Ngày đó phải nằm trong một tệp, `data/sure_until.csv`, chứ không nằm trong trí nhớ của ai:'),
+    ma('python', MA['sure.py'].ma, 'sure.py'),
+    p('`morning.py` calls `soon`; `warned` is for the assistant, which must not sound sure when it is asked about a later day. Without the file both do nothing. (Lesson 10.2 brings the first entry, Lesson 11.4 builds `warned` in.)', '`morning.py` gọi `soon`; còn `warned` dành cho trợ lý, để nó không nói chắc nịch khi được hỏi về một ngày sau đó. Không có tệp thì cả hai không làm gì. (Bài 10.2 thêm dòng đầu tiên, Bài 11.4 gắn `warned` vào.)'),
     p('**And if `morning.py` itself does not run?** Then the page is empty as well, and everybody is happy. So it always prints a first line with date and time, also on a quiet day. No line from today means: no report, and that is an alarm.', '**Còn nếu chính `morning.py` không chạy?** Khi đó trang cũng trống, và ai cũng vui. Vì vậy dòng đầu luôn ghi ngày giờ, kể cả ngày yên ổn. Không thấy dòng của hôm nay nghĩa là chưa có bản tin, và đó là một báo động.'),
     h('3. A bad morning, ready to use', '3. Một buổi sáng xấu trời, dựng sẵn'),
     p('This program invents four quiet weeks and one bad day. It takes `concerns` and `VIET_NAM` (the time zone, seven hours before UTC) from **your** `morning.py`; with the fixed die you must get exactly the page further below.', 'Chương trình này bịa ra bốn tuần yên ổn và một ngày tồi tệ. Nó lấy `concerns` và `VIET_NAM` (múi giờ, sớm hơn UTC bảy tiếng) từ `morning.py` **của bạn**; xúc xắc đã cố định nên bạn phải ra đúng trang ở phía dưới.'),
@@ -1186,8 +1228,8 @@ const B5 = bai({
   ], dat: ['you have at least 8 of the 10 points in the table above.', 'bạn được ít nhất 8 trên 10 điểm trong bảng phía trên.'],
   giai: [
     ma('python', MA['morning.py'].ma, 'morning.py'),
-    chay({ id: '9-5-sang', pg: true, co: [...TRO, 'jobs.sql', 'jobs.py', 'ending.py', 'watch.sql', 'watch.py', 'night.sql', 'morning.py'], tep: { 'bad_morning.py': BAD_MORNING }, an: ['bad_morning.py'], lenh: 'uv run bad_morning.py' }),
-    chay({ id: '9-5-test', pg: true, co: [...TRO, 'jobs.sql', 'jobs.py', 'change_model.py', 'ending.py', 'watch.sql', 'watch.py', 'answer_cache.sql', 'answer_cache.py', 'night.sql', 'night.py', 'morning.py'], tep: { 'test_upkeep.py': TEST_TRONG }, lenh: 'uv run pytest -q test_upkeep.py' }),
+    chay({ id: '9-5-sang', pg: true, co: [...TRO, 'jobs.sql', 'jobs.py', 'ending.py', 'watch.sql', 'watch.py', 'night.sql', 'sure.py', 'morning.py'], tep: { 'bad_morning.py': BAD_MORNING }, an: ['bad_morning.py'], lenh: 'uv run bad_morning.py' }),
+    chay({ id: '9-5-test', pg: true, co: [...TRO, 'jobs.sql', 'jobs.py', 'change_model.py', 'ending.py', 'watch.sql', 'watch.py', 'answer_cache.sql', 'answer_cache.py', 'night.sql', 'night.py', 'sure.py', 'morning.py'], tep: { 'test_upkeep.py': TEST_TRONG }, lenh: 'uv run pytest -q test_upkeep.py' }),
     p('Five lines, five different jobs: the first two are for you, the third for whoever saved the file, the fourth for human resources, the last for the person who may say whether there is a rule `NB-7` at all. A page like this is read, because on the other days it is one line long.', 'Năm dòng, năm việc khác nhau: hai dòng đầu của bạn, dòng ba của người đã lưu tệp, dòng bốn của phòng nhân sự, dòng cuối của người trả lời được là có quy định nào tên `NB-7` hay không. Trang như vậy mới có người đọc, vì những ngày khác nó chỉ có một dòng.'),
     p('(The weeks are invented, with a die that gives 12% silence, and 40% on the last day. How your real days look, nobody can tell you in advance: let it run for four weeks before you trust the bell.)', '(Các tuần này là bịa, dùng xúc xắc cho 12% im lặng, và 40% ở ngày cuối. Ngày thật của bạn ra sao thì không ai nói trước được: cho nó chạy bốn tuần rồi hãy tin cái chuông.)')] },
   tu: [['runbook', 'For every alarm: who does what.', 'Mỗi báo động ghi sẵn: ai làm gì.', 'sổ tay xử lý'], ['dead man’s switch', 'An alarm that rings because nothing comes any more.', 'Chuông kêu vì không còn thấy gì tới nữa.', 'chuông báo khi im bặt']],

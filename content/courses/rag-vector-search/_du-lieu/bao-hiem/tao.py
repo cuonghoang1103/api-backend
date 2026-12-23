@@ -4,6 +4,7 @@ import csv, difflib, os, shutil, sys, unicodedata
 from pathlib import Path
 DAY = Path(__file__).resolve().parent; os.chdir(sys.argv[1]); sys.path.insert(0, '.'); RA = Path('data/insurance'); RA.mkdir(parents=True, exist_ok=True)
 for f in ('law.pdf', 'changes.txt', 'README.md'): shutil.copy(DAY / f, RA)
+shutil.copy(DAY / 'sure_until.csv', 'data')
 from insurance import insurance_law
 from ingest import collection
 kho = {p.id: ' '.join(p.text.split()) for p in [*collection(), *insurance_law()]}

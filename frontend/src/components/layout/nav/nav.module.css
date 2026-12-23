@@ -217,7 +217,9 @@
 }
 .searchPill:hover { border-color: color-mix(in srgb, var(--nv-accent) 45%, var(--nv-line)); color: var(--nv-ink-2); }
 .searchPill span { flex: 1; text-align: left; }
-@media (min-width: 1280px) {
+/* 1400, không phải 1280: đăng nhập gói Pro có thêm nhãn PRO, hai nút và ảnh đại diện. Đo 24/12/2026: ô tìm dài ở 1280 đẩy ảnh đại diện ra
+   ngoài màn 45 px (tiếng Việt), ở 1366 chỉ còn dư 2 px. Dưới 1400 dùng nút kính lúp. */
+@media (min-width: 1400px) {
   .searchPill { display: inline-flex; }
   .searchIcon { display: none !important; }
 }
@@ -1471,4 +1473,11 @@
   .proChip { display: none; }
   .brand { flex-shrink: 1; min-width: 0; padding-right: 0; margin-right: 0; }
   .brandWord { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+/* Màn 1024 tới 1099 (iPad ngang, cửa sổ nhỏ): cùng tài khoản Pro thì thừa 43 px, thu khoảng cách và nút tròn lại cho vừa. */
+@media (min-width: 1024px) and (max-width: 1099.98px) {
+  .barInner { padding-inline: 0.75rem !important; gap: 0.4rem !important; }
+  :global(html.ui-v2) .trigger, .trigger { padding: 0 0.4rem; }
+  :global(html.ui-v2) .iconBtn:not(.langBtn), .iconBtn:not(.langBtn) { width: 34px; }
 }

@@ -719,7 +719,7 @@ for name, rows, per_second in (
     megabytes = rows * (512 * 4 + 8) / 1e6
     print(f"{name:<9}{seconds * 1000:>9.1f} ms{megabytes:>9.0f} MB, "
           f"cores busy: {seconds * per_second:.4f}")
-` }, lenh: 'python3 three.py' }), ul(['**(a)** 80,000 rows need about 50 ms and 164 MB. 30 people ask perhaps once in ten seconds: one core is bored. pgvector without an index; the client in `WHERE`, better still with Row Level Security (Chapter 11). What decides is the strict separation, not the speed. I would think again at a hundred times more questions.', '**(a)** 80.000 dòng cần chừng 50 ms và 164 MB. 30 người thì có lẽ mười giây một câu: một nhân còn thừa. pgvector, không index; mã khách nằm trong `WHERE`, tốt hơn nữa là dùng Row Level Security (Chương 11). Điều quyết định là sự tách bạch, không phải tốc độ. Tôi sẽ nghĩ lại khi số câu hỏi gấp một trăm lần.'],
+` }, lenh: 'python3 three.py' }), ul(['**(a)** 80,000 rows need about 50 ms and 164 MB. 30 people ask perhaps once in ten seconds: one core is bored. pgvector without an index; the client in `WHERE`, better still with Row Level Security, a lock in the table itself that also holds when a query forgets the condition (Lesson 11.1). What decides is the strict separation, not the speed. I would think again at a hundred times more questions.', '**(a)** 80.000 dòng cần chừng 50 ms và 164 MB. 30 người thì có lẽ mười giây một câu: một nhân còn thừa. pgvector, không index; mã khách nằm trong `WHERE`, tốt hơn nữa là dùng Row Level Security, ổ khoá nằm ngay trong bảng, truy vấn quên điều kiện thì vẫn giữ được (Bài 11.1). Điều quyết định là sự tách bạch, không phải tốc độ. Tôi sẽ nghĩ lại khi số câu hỏi gấp một trăm lần.'],
       ['**(b)** An exact search would take 24 s and 82 GB: impossible. An index is needed, spread over several machines, and it has to work well together with the sieve. Here a trial is worth the money: a copy of 4 million rows in pgvector with `halfvec`, and in one of the dedicated servers, same recall, same sieve, 80 searches per second. The answer of the trial decides.', '**(b)** Tìm chính xác sẽ mất 24 giây và 82 GB: không thể. Cần index, trải trên nhiều máy, và phải chạy tốt cùng cái sàng. Ca này đáng bỏ tiền ra thử: một bản sao 4 triệu dòng trong pgvector dùng `halfvec`, và trong một máy chủ chuyên dụng, cùng recall, cùng bộ lọc, 80 lượt mỗi giây. Kết quả thử quyết định.'],
       ['**(c)** 500 vectors: numpy and a file, as in Chapter 0. Every server would be more work than the whole project. I would change my mind when a second person wants to write into it.', '**(c)** 500 vector: numpy và một tệp, như ở Mục 0. Máy chủ nào cũng tốn công hơn cả dự án. Tôi đổi ý khi có người thứ hai muốn ghi vào đó.'])] },
   tu: [['library, server, service', 'In your program; on your computer; on somebody else’s computer.', 'Trong chương trình của bạn; trên máy của bạn; trên máy người khác.', 'thư viện, máy chủ, dịch vụ'], ['outbox', 'A table with changes that still have to be sent, written in the same transaction.', 'Bảng ghi những thay đổi còn phải gửi, viết trong cùng giao dịch.', 'hộp thư đi'], ['p95', '95 of 100 questions are answered at least this fast.', '95 trên 100 câu được trả lời nhanh ít nhất chừng đó.']],
@@ -742,7 +742,31 @@ const B6 = bai({
     h('2. A database only for the tests', '2. Một cơ sở dữ liệu chỉ dành cho test'),
     p('`load.py` empties the table before it fills it. In a test this is harmless only if it is **not** the table with which people work. So the tests get a database of their own on the same server: next to `saomai` a `saomai_test`. And they do not **believe** that they are there. They ask the server, `SELECT current_database(), current_schema()`, before the first `DROP` or `TRUNCATE`, and stop if the answer is not the expected one.', '`load.py` dọn sạch bảng trước khi nạp. Trong test, việc đó vô hại chỉ khi đó **không phải** bảng mọi người đang dùng. Vì vậy test có một cơ sở dữ liệu riêng trên cùng máy chủ: cạnh `saomai` có thêm `saomai_test`. Và test không **tin** là mình đang ở đó. Nó hỏi máy chủ, `SELECT current_database(), current_schema()`, trước lệnh `DROP` hay `TRUNCATE` đầu tiên, và dừng nếu câu trả lời không như mong đợi.'),
     bay(['the switch that somebody else has already turned', 'cái công tắc người khác đã gạt trước'], 'The first version of this lab used one database and a schema `test_rag`, switched on through the environment variable `PGOPTIONS`. The second AI model, which reviewed this lesson, had `?options=…` in its `DATABASE_URL`. Then `PGOPTIONS` is ignored, without a message: the tests emptied the **real** table, filled it again, and were green, eight of eight. A row that it had added was gone. No test can notice that afterwards; only a question to the server **before** the first `DROP` can.', 'Bản đầu của lab này dùng chung một cơ sở dữ liệu với schema `test_rag`, bật bằng biến môi trường `PGOPTIONS`. Mô hình AI thứ hai, bên soát bài này, có sẵn `?options=…` trong `DATABASE_URL`. Khi đó `PGOPTIONS` bị bỏ qua, không báo gì: test dọn sạch bảng **thật**, nạp lại, và xanh cả tám trên tám. Dòng mà nó thêm vào thì mất. Chạy xong rồi thì không test nào nhận ra được nữa; chỉ có hỏi máy chủ **trước** lệnh `DROP` đầu tiên mới cứu được.'),
-    h('3. How to mark your work', '3. Tự chấm điểm'),
+    h('3. A first step: one fixture, two tests', '3. Bước đệm: một fixture, hai test'),
+    p('New in this lab is the **fixture**: a function that prepares something for the tests. A test that wants it writes its name as a parameter. pytest runs the fixture as far as `yield`, hands over what stands there, and runs the rest after the last test. With `scope="session"` this happens once for all tests. These two tests only read, so they may use the real table; the lab writes, and therefore needs the room of section 2.', 'Cái mới ở lab này là **fixture**: một hàm chuẩn bị sẵn thứ gì đó cho test. Test nào cần thì ghi tên nó làm tham số. pytest chạy fixture tới chỗ `yield`, trao thứ đứng ở đó, và chạy nốt phần còn lại sau test cuối cùng. Có `scope="session"` thì chỉ làm một lần cho mọi test. Hai test này chỉ đọc nên được dùng bảng thật; còn lab thì có ghi, vì vậy mới cần căn phòng ở mục 2.'),
+    chay({ id: '3-6-dem', pg: true, truoc: ['uv run load.py'], co: KHO, tep: { 'test_table.py': `
+import pytest
+
+from db import connect
+
+
+@pytest.fixture(scope="session")
+def db():
+    with connect() as db:
+        yield db  # ⟦the tests run here|||các test chạy ở đoạn này⟧
+
+
+def test_nothing_is_missing(db):
+    assert db.execute("SELECT count(*) FROM chunks").fetchone() == (359,)
+
+
+def test_every_vector_has_length_one(db):
+    wrong = "abs(vector_norm(embedding) - 1) > 0.001"
+    query = f"SELECT count(*) FROM chunks WHERE {wrong}"
+    assert db.execute(query).fetchone() == (0,)
+` }, lenh: 'uv run pytest -q test_table.py' }),
+    p('Works? Then write the lab in this order: `room.py` with its four tests, then one rule after the other. Each finished rule is worth something by itself.', 'Chạy được chưa? Rồi thì làm lab theo thứ tự: `room.py` cùng bốn test của nó, sau đó từng điều một. Xong điều nào là có ích điều đó.'),
+    h('4. How to mark your work', '4. Tự chấm điểm'),
     bang([['Points', 'Điểm'], ['For', 'Cho việc']],
       ['4', ['the five rules have a test each, and all are green', 'năm điều trên, mỗi điều một test, và tất cả đều xanh']],
       ['2', ['the tests never touch the real table, also with `?options=…` in the address, and refuse to work in a strange place', 'test không bao giờ đụng bảng thật, kể cả khi địa chỉ có `?options=…`, và từ chối làm việc ở chỗ lạ']],

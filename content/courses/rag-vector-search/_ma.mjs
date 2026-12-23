@@ -2639,6 +2639,7 @@ import psycopg
 
 from db import connect
 from ending import ending
+from sure import soon
 from watch import chance
 
 # ⟦the server may live in another time zone, the employees do not|||máy chủ có thể chạy múi giờ khác, nhân viên thì không⟧
@@ -2701,7 +2702,7 @@ def concerns(db: psycopg.Connection, today: date) -> list[str]:
         period = {"start": start, "end": end}
         for (id,) in db.execute(FIRST_TIME, period):
             result.append(f"quoted for the first time: {id}")
-    return result
+    return result + soon(today)
 
 
 if __name__ == "__main__":
@@ -3025,18 +3026,58 @@ def with_whole_articles(db: psycopg.Connection, **more) -> Assistant:
     return assistant
 `;
 const SURE_PY = `
-"""⟦How a law is named under an answer, and until when we can answer for it.|||Gọi tên bộ luật dưới câu trả lời thế nào, và ta dám chắc tới ngày nào.⟧"""
+"""⟦Some documents are right only until a day that we know already today.|||Có tài liệu chỉ đúng tới một ngày mà hôm nay ta đã biết.⟧"""
 
+import csv
 from dataclasses import replace
 from datetime import date, timedelta
+from pathlib import Path
 
 from assistant import Reply
+
+# ⟦origin;last day, for example: insurance law;2027-02-28|||nguồn;ngày cuối, ví dụ: insurance law;2027-02-28⟧
+LIST = Path("data/sure_until.csv")
+
+
+def sure_until() -> dict[str, date]:
+    if not LIST.exists():
+        return {}
+    with LIST.open(encoding="utf-8", newline="") as f:
+        rows = csv.reader(f, delimiter=";")
+        return {origin: date.fromisoformat(last) for origin, last in rows}
+
+
+def warned(reply: Reply, day: date) -> Reply:
+    """⟦an answer for a day for which we are not sure says so|||câu trả lời cho ngày ta không dám chắc thì phải nói ra⟧"""
+    quoted = {reply.sources[c.source - 1].origin for c in reply.answer.claims}
+    late = [x for origin, x in sure_until().items() if origin in quoted and day > x]
+    if not late:
+        return reply
+    note = (
+        f"Dữ liệu này chỉ chắc tới {min(late):%d/%m/%Y}, sau đó quy định đã đổi: "
+        "anh chị hỏi phòng nhân sự."
+    )
+    missing = reply.answer.missing
+    if note not in missing:
+        missing = f"{missing} {note}".strip()
+    return replace(reply, answer=replace(reply.answer, missing=missing))
+
+
+def soon(today: date, days: int = 30) -> list[str]:
+    """⟦lines for the morning report|||các dòng cho bản tin sáng⟧"""
+    return [
+        f"{origin}: our text is sure only until {last}"
+        for origin, last in sorted(sure_until().items())
+        if today + timedelta(days=days) >= last
+    ]
+`;
+const LAW_NAME_PY = `
+"""⟦How the insurance law is named under an answer.|||Gọi tên luật bảo hiểm dưới câu trả lời thế nào.⟧"""
+
 from insurance import FOLDER, NUMBER, SOURCE, changes
 from page import describe
 from sources import Source
 
-# ⟦Law 53/2026/QH16 changes the insurance law on 1 March 2027; we do not have it yet|||Luật 53/2026/QH16 sửa luật bảo hiểm từ 01/3/2027; ta chưa có luật này⟧
-SURE_UNTIL = {"insurance law": date(2027, 2, 28)}
 CHANGES = changes((FOLDER / "changes.txt").read_text("utf-8"))
 
 
@@ -3052,33 +3093,304 @@ def with_number(s: Source) -> str:
         if str(c.article) == number and c.since == str(s.valid_from)
     ]
     return f"{line}, sửa theo {by[0]}" if by else line
+`;
+const RIGHTS_SQL = `
+-- ⟦saomai_ask may read; saomai_web logs in and may only become saomai_ask|||saomai_ask được đọc; saomai_web để đăng nhập, chỉ đổi được thành saomai_ask⟧
+DO $$ BEGIN
+    CREATE ROLE saomai_ask NOLOGIN;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+DO $$ BEGIN
+    CREATE ROLE saomai_web LOGIN NOINHERIT;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+GRANT saomai_ask TO saomai_web;
+GRANT SELECT ON passages, pieces TO saomai_ask;
+ALTER TABLE passages ENABLE ROW LEVEL SECURITY;
+ALTER TABLE pieces ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS who_may_read ON passages;
+CREATE POLICY who_may_read ON passages FOR SELECT TO saomai_ask
+    USING (access IN ('moi-nguoi', current_setting('saomai.role', true)));
+DROP POLICY IF EXISTS who_may_read ON pieces;
+CREATE POLICY who_may_read ON pieces FOR SELECT TO saomai_ask
+    USING (passage_id IN (SELECT id FROM passages));
+`;
+const ASKING_PY = `
+"""⟦For one question the connection sees only what this person may see.|||Trong lúc trả lời, kết nối chỉ thấy những gì người hỏi được thấy.⟧"""
+
+import os
+from collections.abc import Iterator
+from contextlib import contextmanager
+
+import psycopg
+from pgvector.psycopg import register_vector
+from psycopg.conninfo import make_conninfo
+from psycopg.pq import TransactionStatus
+
+from db import LOCAL
 
 
-def warned(reply: Reply, day: date) -> Reply:
-    """⟦an answer for a day for which we are not sure says so|||câu trả lời cho ngày ta không dám chắc thì phải nói ra⟧"""
-    quoted = {reply.sources[c.source - 1].origin for c in reply.answer.claims}
-    late = [
-        last
-        for origin, last in SURE_UNTIL.items()
-        if origin in quoted and day > last
-    ]
-    if not late:
-        return reply
-    note = (
-        f"Dữ liệu này chỉ chắc tới {min(late):%d/%m/%Y}, sau đó luật đã đổi: "
-        "anh chị hỏi phòng nhân sự."
+def connect_to_ask() -> psycopg.Connection:
+    """⟦the application logs in as somebody who owns nothing|||ứng dụng đăng nhập bằng một vai không sở hữu gì⟧"""
+    address = os.environ.get("DATABASE_URL", LOCAL)
+    # ⟦a password of its own; on your computer the database asks for none|||mật khẩu riêng; trên máy bạn thì cơ sở dữ liệu không hỏi⟧
+    secret = os.environ.get("SAOMAI_WEB_PASSWORD", "")
+    own = make_conninfo(address, user="saomai_web", password=secret)
+    db = psycopg.connect(own, autocommit=True)
+    register_vector(db)
+    return db
+
+
+@contextmanager
+def asking_as(db: psycopg.Connection, role: str) -> Iterator[None]:
+    # ⟦inside an older transaction LOCAL would live on until that one ends|||nằm trong một giao dịch có sẵn thì LOCAL sống tới khi giao dịch đó kết thúc⟧
+    if db.info.transaction_status != TransactionStatus.IDLE:
+        raise RuntimeError("asking_as needs a connection without a transaction")
+    with db.transaction():
+        # ⟦LOCAL and true: both end with the transaction, come what may|||LOCAL và true: cả hai hết hiệu lực cùng giao dịch, dù có lỗi⟧
+        db.execute("SET LOCAL ROLE saomai_ask")
+        db.execute("SELECT set_config('saomai.role', %s, true)", [role])
+        yield
+`;
+const RELEASED_PY = `
+"""⟦Only what a second person has released gets into the collection.|||Chỉ những gì người thứ hai đã duyệt mới được vào kho.⟧"""
+
+import csv
+import hashlib
+import sys
+from collections.abc import Callable
+from datetime import date
+from pathlib import Path
+
+from data import Passage
+from sync import Readers
+
+LIST = Path("released.csv")
+ROOT = Path("data")
+# ⟦every way into the collection, not only the handbook|||mọi đường vào kho, không chỉ sổ tay⟧
+FILES = {
+    "labour code": (
+        "law/bo-luat-lao-dong-cong-bao-131.pdf",
+        "law/bo-luat-lao-dong-bon-dieu-ban-cu.txt",
+    ),
+    "later laws": ("law/nghi-quyet-28-2026.txt", "law/luat-52-2026.txt"),
+    "insurance law": ("insurance/law.pdf", "insurance/changes.txt"),
+}
+
+
+def files_of(origin: str) -> tuple[str, ...]:
+    if origin.startswith("handbook/"):
+        return (origin,)
+    # ⟦a source that nobody has entered here stays outside (KeyError)|||nguồn nào chưa ai khai ở đây thì ở ngoài (KeyError)⟧
+    return FILES[origin]
+
+
+def mark(file: Path) -> str:
+    return hashlib.sha256(file.read_bytes()).hexdigest()
+
+
+def person(name: str) -> str:
+    return " ".join(name.lower().split())
+
+
+def release(
+    name: str, written_by: str, released_by: str, root: Path = ROOT
+) -> None:
+    """⟦name: the path below data/, for example handbook/x.md|||name: đường dẫn bên dưới data/, ví dụ handbook/x.md⟧"""
+    writer, other = person(written_by), person(released_by)
+    if not writer or not other or writer == other:
+        raise ValueError("somebody else has to release this")
+    with LIST.open("a", encoding="utf-8", newline="") as f:
+        row = [name, mark(root / name), writer, other, date.today()]
+        csv.writer(f, delimiter=";").writerow(row)
+
+
+def known() -> dict[str, str]:
+    """⟦only the last release of a file counts, not an old version|||chỉ tính lần duyệt cuối của mỗi tệp, không nhận bản cũ⟧"""
+    if not LIST.exists():
+        return {}
+    with LIST.open(encoding="utf-8", newline="") as f:
+        return {name: sha for name, sha, *_ in csv.reader(f, delimiter=";")}
+
+
+def only_released(readers: Readers, root: Path = ROOT) -> Readers:
+    """⟦a changed file is a new file: it waits for its release, the old rules stay|||tệp bị sửa là tệp mới: phải đợi duyệt, quy định cũ vẫn ở lại⟧"""
+
+    def checked(origin: str, read: Callable[[], list[Passage]]):
+        def reading() -> list[Passage]:
+            allowed = known()
+            for name in files_of(origin):
+                if allowed.get(name) != mark(root / name):
+                    raise ValueError("not released")
+            return read()
+
+        return reading
+
+    return {origin: checked(origin, read) for origin, read in readers.items()}
+
+
+if __name__ == "__main__":
+    # uv run released.py handbook/x.md Minh Lan
+    release(*sys.argv[1:4])
+`;
+const CONTACTS_PY = `
+"""⟦Accounts, telephone numbers, links: nothing from a passage with one.|||Số tài khoản, điện thoại, liên kết: đoạn nào có thì không trích gì.⟧"""
+
+import re
+from collections.abc import Sequence
+
+from answer import Answer
+from sources import Source
+
+LONG = re.compile(r"\\d(?:[ .-]?\\d){6,}")
+MONEY = re.compile(r"[1-9]\\d{0,2}(?:\\.\\d{3})+")
+DAYS = re.compile(r"\\d{4}-\\d{2}-\\d{2}|\\d{4} ?- ?\\d{4}")
+LINK = re.compile(
+    r"https?://|www\\.|\\S@\\S+\\.\\w|\\b[a-z][\\w-]*(?:\\.[a-z][\\w-]*)+/\\S", re.I
+)
+INSTEAD = "Số tài khoản, số điện thoại: xem trang nội bộ, đừng lấy từ đây."
+
+
+def has_contact(text: str) -> bool:
+    long = (m[0] for m in LONG.finditer(text))
+    return bool(LINK.search(text)) or any(
+        not MONEY.fullmatch(x) and not DAYS.fullmatch(x) for x in long
     )
-    missing = f"{reply.answer.missing} {note}".strip()
-    return replace(reply, answer=replace(reply.answer, missing=missing))
 
 
-def soon(today: date, days: int = 30) -> list[str]:
-    """⟦lines for the morning report|||các dòng cho bản tin sáng⟧"""
-    return [
-        f"{origin}: our text is sure only until {last}"
-        for origin, last in SURE_UNTIL.items()
-        if today + timedelta(days=days) > last
-    ]
+def shown(source: Source) -> str:
+    """⟦everything of a source that the page prints|||mọi thứ của một nguồn mà trang sẽ in ra⟧"""
+    return f"{source.source}\\n{source.title}\\n{source.text}"
+
+
+def without_contacts(answer: Answer, sources: Sequence[Source]) -> Answer:
+    # ⟦the page under the answer opens the whole passage, so the passage counts|||trang bên dưới câu trả lời mở cả đoạn, nên phải xét cả đoạn⟧
+    good = tuple(
+        c
+        for c in answer.claims
+        if not has_contact(f"{c.text}\\n{c.quote}\\n{shown(sources[c.source - 1])}")
+    )
+    missing = answer.missing
+    if len(good) < len(answer.claims) or has_contact(missing):
+        missing = INSTEAD
+    return Answer(good, missing)
+`;
+const SAFE_PY = `
+"""⟦The assistant as it goes out: rights, no accounts, a last day.|||Trợ lý lúc đem ra dùng: đúng quyền, không số tài khoản, có ngày cuối.⟧"""
+
+from dataclasses import replace
+from datetime import date
+
+import psycopg
+
+from asking import asking_as
+from assistant import Assistant, Reply
+from contacts import without_contacts
+from sure import warned
+
+
+class Safe:
+    def __init__(self, db: psycopg.Connection, **more) -> None:
+        """⟦db comes from connect_to_ask, not from connect|||db lấy từ connect_to_ask, không phải connect⟧"""
+        if db.execute("SELECT session_user").fetchone() != ("saomai_web",):
+            raise RuntimeError("Safe needs the connection from connect_to_ask")
+        self.db = db
+        # ⟦what is read once at the beginning is read as nobody|||thứ đọc một lần lúc đầu thì đọc với vai trống⟧
+        with asking_as(db, ""):
+            self.assistant = Assistant(db, **more)
+
+    def reply(self, question: str, day: date, role: str) -> Reply:
+        with asking_as(self.db, role):
+            reply = self.assistant.reply(question, day, role)
+        answer = without_contacts(reply.answer, reply.sources)
+        return warned(replace(reply, answer=answer), day)
+`;
+const STANDALONE_PY = `
+"""⟦The last question of a conversation, written so that it stands alone.|||Câu cuối của cuộc trò chuyện, viết lại để đứng một mình vẫn hiểu.⟧"""
+
+from ask import ask
+
+SYSTEM = """\\
+An employee is talking with the assistant of the company. Write his last question
+again so that it can be understood without the conversation: put in what words like
+"thế còn", "nó", "nếu vậy" refer to. If it can stand alone, or if he has changed
+the subject, repeat it unchanged. One line of Vietnamese. Do not answer it."""
+
+
+def standalone(before: str, last: str) -> str:
+    return ask(SYSTEM, f"Before: {before}\\nLast question: {last}").strip()
+`;
+const EVERYDAY_PY = `
+"""⟦Everyday words for each rule, by a model that sees no question.|||Từ ngày thường cho mỗi quy định, do mô hình không thấy câu hỏi viết.⟧"""
+
+from collections.abc import Iterator, Sequence
+from itertools import batched
+
+import psycopg
+
+from ask import ask
+from data import Passage
+from vector_cache import Cache
+
+SYSTEM = """\\
+Employees in Vietnam look for company rules and articles of law, but they use
+everyday words, and the rule uses official ones. For each numbered rule write how
+drivers, warehouse workers and office staff would talk about its subject: short
+Vietnamese phrases that they would type into a search box, other words than those in
+the rule. Six phrases at most, separated by commas. No numbers, no answers.
+Reply with one line for each rule and nothing else, like:
+1: xin nghỉ cưới, nghỉ lấy vợ, nghỉ lấy chồng
+2: bị trừ lương, công ty giữ tiền"""
+# ⟦a column of its own: the search reads it, an answer never quotes it|||một cột riêng: khâu tìm có đọc, câu trả lời không bao giờ trích⟧
+COLUMN = """
+ALTER TABLE pieces ADD COLUMN other text NOT NULL DEFAULT '';
+ALTER TABLE pieces DROP COLUMN words;
+ALTER TABLE pieces ADD COLUMN words tsvector
+    GENERATED ALWAYS AS (to_tsvector('simple', text || ' ' || other)) STORED;
+CREATE INDEX pieces_words ON pieces USING gin (words);
+"""
+IS_THERE = """
+SELECT count(*) FROM information_schema.columns
+WHERE table_name = 'pieces' AND column_name = 'other'
+"""
+SET = """
+UPDATE pieces SET other = %s, embedding = %s WHERE passage_id = %s AND part = %s
+"""
+
+
+def everyday(
+    rules: Sequence[Passage], at_once: int = 12
+) -> Iterator[tuple[str, str]]:
+    """⟦(id, words) for each rule|||(mã, các từ) cho từng quy định⟧"""
+    for part in batched(rules, at_once):
+        listed = "\\n\\n".join(
+            f"[{n}] {p.title}\\n{p.text[:600]}" for n, p in enumerate(part, start=1)
+        )
+        lines = [
+            x.split(":", 1) for x in ask(SYSTEM, listed).splitlines() if ":" in x
+        ]
+        said = {int(n): words.strip() for n, words in lines if n.strip().isdigit()}
+        if sorted(said) != list(range(1, len(part) + 1)):
+            raise ValueError(f"{len(said)} lines for {len(part)} rules")
+        yield from ((p.id, said[n]) for n, p in enumerate(part, start=1))
+
+
+def add_words(
+    db: psycopg.Connection, store: Cache, rules: Sequence[Passage]
+) -> int:
+    """⟦for rules without words; a rule that was saved anew has lost them|||cho quy định chưa có từ; quy định vừa lưu lại thì mất từ cũ⟧"""
+    if db.execute(IS_THERE).fetchone() == (0,):
+        db.execute(COLUMN)
+    query = "SELECT DISTINCT passage_id FROM pieces WHERE other = ''"
+    without = {id for (id,) in db.execute(query)}
+    # ⟦secret rules are not sent to the model for this|||đoạn kín thì không gửi cho mô hình⟧
+    new = [p for p in rules if p.id in without and p.access == "moi-nguoi"]
+    query = "SELECT part, text FROM pieces WHERE passage_id = %s"
+    for id, words in everyday(new):
+        for part, text in db.execute(query, [id]).fetchall():
+            vector = store.get([f"{text}\\n{words}"])[0]
+            db.execute(SET, [words, vector, id, part])
+    return len(new)
 `;
 export default {
   'data.py': { bai: '0.3', ma: DATA },
@@ -3141,9 +3453,17 @@ export default {
   'answer_cache.py': { bai: '9.4', ma: ANSWER_CACHE_PY },
   'night.sql': { bai: '9.5', ma: NIGHT_SQL },
   'night.py': { bai: '9.5', ma: NIGHT_PY },
+  'sure.py': { bai: '9.5', ma: SURE_PY },
   'morning.py': { bai: '9.5', ma: MORNING_PY },
   'insurance.py': { bai: '10.1', ma: INSURANCE_PY },
   'two_laws.py': { bai: '10.2', ma: TWO_LAWS_PY },
-  'sure.py': { bai: '10.2', ma: SURE_PY },
+  'law_name.py': { bai: '10.2', ma: LAW_NAME_PY },
   'whole.py': { bai: '10.3', ma: WHOLE_PY },
+  'rights.sql': { bai: '11.1', ma: RIGHTS_SQL },
+  'asking.py': { bai: '11.1', ma: ASKING_PY },
+  'released.py': { bai: '11.2', ma: RELEASED_PY },
+  'contacts.py': { bai: '11.2', ma: CONTACTS_PY },
+  'safe.py': { bai: '11.4', ma: SAFE_PY },
+  'standalone.py': { bai: '12.1', ma: STANDALONE_PY },
+  'everyday.py': { bai: '12.3', ma: EVERYDAY_PY },
 };

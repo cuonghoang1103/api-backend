@@ -1883,7 +1883,7 @@
   ]
  },
  "9-7-lab": {
-  "bam": "3e13b5e2112f0a",
+  "bam": "b760dd91309540",
   "ra": [
    "$ python3 main.py\n195 prices, sum 195230\nfailed: {50: 'status 500', 77: 'too slow', 100: 'status 500', 150: 'status 500', 200: 'status 500'}\nmost at once: 10 | under 3 s instead of 10: True\nsecond run: 5 calls instead of 200\n$ pytest -q\n...                                                                      [100%]\n3 passed in …s",
    "$ python3 main.py\n195 prices, sum 195230\nfailed: {50: 'status 500', 77: 'too slow', 100: 'status 500', 150: 'status 500', 200: 'status 500'}\nmost at once: 10 | under 3 s instead of 10: True\nsecond run: 5 calls instead of 200\n$ pytest -q\n...                                                                      [100%]\n3 passed in …s"

@@ -74,6 +74,8 @@ async def fetch_many(
                 result.failed[number] = f"status {e.response.status_code}"
             except httpx.TransportError as e:
                 result.failed[number] = type(e).__name__
+            except json.JSONDecodeError:
+                result.failed[number] = "no JSON"
             else:
                 result.good[number] = price
                 f.write(json.dumps({"number": number, "price": price}) + "\\n")
@@ -86,11 +88,14 @@ async def fetch_many(
 
 
 def finished(log: Path) -> set[int]:
-    """⟦what an earlier run has already fetched|||những gì lượt trước đã lấy được⟧"""
+    """⟦what an earlier run has fetched; half a line from a crash is cut off|||những gì lượt trước đã lấy được; nửa dòng do sập thì cắt bỏ⟧"""
     if not log.exists():
         return set()
-    lines = log.read_text(encoding="utf-8").splitlines()
-    return {json.loads(line)["number"] for line in lines}
+    data = log.read_bytes()
+    whole = data[:data.rfind(b"\\n") + 1]
+    if whole != data:
+        log.write_bytes(whole)
+    return {json.loads(line)["number"] for line in whole.splitlines()}
 `, 'main.py': `
 #---
 import asyncio
@@ -126,7 +131,7 @@ import asyncio
 
 import httpx
 import pytest
-from prices import fetch_many
+from prices import fetch_many, finished
 
 
 async def server(request):
@@ -136,6 +141,8 @@ async def server(request):
         raise httpx.ConnectError("refused")
     if number == 6:
         raise KeyError("a mistake in our own code")
+    if number == 7:
+        return httpx.Response(200, text="<h1>We are moving house</h1>")
     return httpx.Response(404 if number == 5 else 200, json={"price": number})
 
 
@@ -148,9 +155,10 @@ def run(numbers, tmp_path):
 
 
 def test_failures_do_not_touch_the_others(tmp_path):
-    result = run([1, 2, 3, 4, 5], tmp_path)
+    result = run([1, 2, 3, 4, 5, 7], tmp_path)
     assert result.good == {1: 1, 2: 2}
-    assert result.failed == {3: "too slow", 4: "ConnectError", 5: "status 404"}
+    assert result.failed == {
+        3: "too slow", 4: "ConnectError", 5: "status 404", 7: "no JSON"}
 
 
 def test_own_mistakes_are_loud(tmp_path):
@@ -159,8 +167,13 @@ def test_own_mistakes_are_loud(tmp_path):
 
 
 def test_every_price_is_on_the_disk(tmp_path):
+    log = tmp_path / "log"
     run([1, 2], tmp_path)
-    assert len((tmp_path / "log").read_text().splitlines()) == 2
+    assert finished(log) == {1, 2}
+    log.write_bytes(log.read_bytes() + b'{"number": 8, "pri')      # ⟦the power fails|||mất điện⟧
+    assert finished(log) == {1, 2}
+    run([9], tmp_path)
+    assert finished(log) == {1, 2, 9}
 ` }, lenh: ['python3 main.py', 'pytest -q'] });
 
 const B7 = bai({
@@ -174,9 +187,9 @@ const B7 = bai({
     h('The task', 'Đề bài'),
     ol(['`async def fetch_many(client, numbers, log, at_once=10, seconds=0.5)` returns an object with `good` (number → price) and `failed` (number → reason).', '`async def fetch_many(client, numbers, log, at_once=10, seconds=0.5)` trả về đối tượng có `good` (số → giá) và `failed` (số → lý do).'],
       ['At most `at_once` calls at the same time; the service counts along. Each call has at most `seconds`; the waiting in front of the gate does not count.', 'Cùng lúc nhiều nhất `at_once` lời gọi; dịch vụ có đếm. Mỗi lời gọi được nhiều nhất `seconds` giây; thời gian đứng chờ trước cổng không tính.'],
-      ['Reasons: `too slow`, `status 500`, or the name of the transport error. A mistake in your own code (any other exception) must **not** end up in `failed`, it has to come out.', 'Lý do: `too slow`, `status 500`, hoặc tên của lỗi đường truyền. Lỗi trong mã của chính bạn (mọi ngoại lệ khác) thì **không** được rơi vào `failed`, nó phải bay ra ngoài.'],
-      ['Each price is written to `log` as a JSON line as soon as it is there. `finished(log)` returns the set of numbers that are already in it, so that a second run fetches only what is missing.', 'Có giá nào là ghi ngay giá đó vào `log` thành một dòng JSON. `finished(log)` trả về set các số đã có trong đó, để lượt thứ hai chỉ lấy phần còn thiếu.'],
-      ['Three tests with `httpx.MockTransport` (it also accepts an `async def`): single failures, own mistakes, the file.', 'Ba test dùng `httpx.MockTransport` (nó nhận cả `async def`): hỏng lẻ tẻ, lỗi của chính mình, và cái tệp.']),
+      ['Reasons: `too slow`, `status 500`, `no JSON` (status 200, but a maintenance page), or the name of the transport error. A mistake in your own code (any other exception) must **not** end up in `failed`, it has to come out.', 'Lý do: `too slow`, `status 500`, `no JSON` (mã 200 mà là trang bảo trì), hoặc tên của lỗi đường truyền. Lỗi trong mã của chính bạn (mọi ngoại lệ khác) thì **không** được rơi vào `failed`, nó phải bay ra ngoài.'],
+      ['Each price is written to `log` as a JSON line as soon as it is there. `finished(log)` returns the set of numbers that are already in it, so that a second run fetches only what is missing. If the last line was cut off by a crash, `finished` removes it (Lesson 5.3); otherwise the next price would stick to it.', 'Có giá nào là ghi ngay giá đó vào `log` thành một dòng JSON. `finished(log)` trả về set các số đã có trong đó, để lượt thứ hai chỉ lấy phần còn thiếu. Nếu dòng cuối bị cụt vì sập thì `finished` bỏ nó đi (Bài 5.3); không thì giá kế tiếp sẽ dính vào đó.'],
+      ['At least three tests with `httpx.MockTransport` (it also accepts an `async def`): single failures, own mistakes, the file.', 'Ít nhất ba test dùng `httpx.MockTransport` (nó nhận cả `async def`): hỏng lẻ tẻ, lỗi của chính mình, và cái tệp.']),
     ul(['`pytest.RaisesGroup(KeyError)` is `pytest.raises` for the `ExceptionGroup` of a `TaskGroup`.', '`pytest.RaisesGroup(KeyError)` là `pytest.raises` dành cho `ExceptionGroup` của `TaskGroup`.'], ['Write the slow version with a loop first and measure it. Then you have a baseline and a correct result to compare with.', 'Hãy viết bản chậm bằng vòng lặp trước và đo. Như vậy bạn có mốc ban đầu và một kết quả đúng để so.']),
     phaiRa(LAB),
     h('Rubric', 'Thang điểm'),

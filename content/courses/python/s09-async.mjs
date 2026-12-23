@@ -26,7 +26,7 @@ print(asyncio.run(recipe))                # ⟦now it runs|||giờ mới chạy�
 ` }, lenh: 'python3 recipe.py' }),
     p('In JavaScript `fetch("a")` would have printed “start a” at once. In Python the call only makes an object of type `coroutine`. Three things make it run: `asyncio.run(…)` from normal code, `await` inside another coroutine, and a **task**.', 'Trong JavaScript thì `fetch("a")` đã in ngay “start a”. Trong Python, lời gọi chỉ tạo ra một đối tượng kiểu `coroutine`. Có ba cách làm cho nó chạy: `asyncio.run(…)` từ mã thường, `await` bên trong một coroutine khác, và một **task**.'),
     h('2. One after the other, or overlapping', '2. Lần lượt, hay chồng lên nhau'),
-    chay({ id: '9-1-task', tep: { 'two_ways.py': `
+    chay({ id: '9-1-task', motLan: true, tep: { 'two_ways.py': `
 import asyncio
 import time
 
@@ -210,7 +210,7 @@ asyncio.run(main())
     p('At the end of the block all tasks are finished, one way or the other; none keeps running in the background. If one fails, the others are cancelled at their next `await`. Because several can fail at once, the error is an `ExceptionGroup`, and `except*` takes the members of one type out of it.', 'Hết khối thì mọi task đều đã kết thúc, cách này hay cách khác; không cái nào chạy sót ở phía sau. Một cái hỏng thì các cái khác bị huỷ ở `await` kế tiếp. Vì có thể nhiều cái hỏng cùng lúc nên lỗi là một `ExceptionGroup`, và `except*` lấy ra những lỗi thuộc một loại.'),
     bang([['', ''], '`TaskGroup`', '`gather(…, return_exceptions=True)`'], [['one fails', 'một cái hỏng'], ['the others are cancelled', 'các cái khác bị huỷ'], ['the others go on', 'các cái khác chạy tiếp']], [['take it when', 'dùng khi'], ['the parts are only useful together: a page made of three answers', 'các phần chỉ có ích khi đủ bộ: một trang ghép từ ba câu trả lời'], ['each part counts for itself: 200 orders', 'phần nào tính phần đó: 200 đơn']], [['danger', 'nguy hiểm'], ['finished work of the others is lost', 'phần các cái khác đã làm bị mất'], ['nobody looks at the errors in the list', 'không ai xem các lỗi nằm trong list']]),
     h('2. At most ten at a time', '2. Mỗi lúc nhiều nhất mười'),
-    chay({ id: '9-2-sem', tep: { 'limit.py': `
+    chay({ id: '9-2-sem', motLan: true, tep: { 'limit.py': `
 import asyncio
 import time
 
@@ -241,7 +241,46 @@ results = asyncio.run(main(count=40, at_once=10))
 print(len(results), "calls, most at once:", most)
 print(f"{time.perf_counter() - start:.1f} s instead of {40 * 0.05:.1f}")
 ` }, lenh: 'python3 limit.py' }),
-    p('A semaphore is a car park with ten places. The gate stands **around** the call, inside the coroutine, not around `gather`. A limit for “at once” is not a limit “per minute”: ten fast calls at a time can still be a thousand per minute. For that take the pace of Lesson 8.5, with `await asyncio.sleep` in place of `time.sleep`.', 'Semaphore là bãi xe có mười chỗ. Cái cổng đứng **quanh** lời gọi, bên trong coroutine, không phải quanh `gather`. Giới hạn “cùng lúc” không phải giới hạn “mỗi phút”: mười lời gọi nhanh mỗi lượt vẫn có thể thành một nghìn mỗi phút. Chuyện đó thì dùng bộ giữ nhịp ở Bài 8.5, thay `time.sleep` bằng `await asyncio.sleep`.'),
+    p('A semaphore is a car park with ten places. The gate stands **around** the call, inside the coroutine, not around `gather`. A limit for “at once” is not a limit “per minute”: ten fast calls at a time can still be a thousand per minute. That needs a pace as in Lesson 8.5, in a version for asyncio:', 'Semaphore là bãi xe có mười chỗ. Cái cổng đứng **quanh** lời gọi, bên trong coroutine, không phải quanh `gather`. Giới hạn “cùng lúc” không phải giới hạn “mỗi phút”: mười lời gọi nhanh mỗi lượt vẫn có thể thành một nghìn mỗi phút. Chuyện đó cần bộ giữ nhịp như ở Bài 8.5, bản dành cho asyncio:'),
+    chay({ id: '9-2-nhip', motLan: true, tep: { 'pace.py': `
+import asyncio
+import time
+
+
+class Naive:
+    def __init__(self, per_second):
+        self.gap, self.next = 1 / per_second, time.monotonic()
+
+    async def wait(self):
+        now = time.monotonic()
+        await asyncio.sleep(max(0, self.next - now))      # ⟦read, wait …|||đọc, chờ …⟧
+        self.next = max(now, self.next) + self.gap        # ⟦… and only then write|||… rồi mới ghi⟧
+
+
+class Pace(Naive):
+    async def wait(self):
+        now = time.monotonic()
+        start = max(now, self.next)
+        self.next = start + self.gap                      # ⟦book the place first …|||giữ chỗ trước …⟧
+        await asyncio.sleep(start - now)                  # ⟦… then wait|||… rồi mới chờ⟧
+
+
+async def main(kind):
+    pace, begin, starts = kind(per_second=20), time.monotonic(), []
+
+    async def job():
+        await pace.wait()
+        starts.append(time.monotonic() - begin)
+
+    await asyncio.gather(*(job() for _ in range(20)))
+    print(f"{kind.__name__:<5}: 20 jobs, allowed 20 per second,",
+          "the last one started after", f"{max(starts):.1f} s")
+
+
+asyncio.run(main(Naive))
+asyncio.run(main(Pace))
+` }, lenh: 'python3 pace.py' }),
+    p('Do not just replace `time.sleep` by `await asyncio.sleep`: then an `await` stands between reading and writing `self.next`, and all jobs get the same starting time. Book the place first, then wait. Lesson 9.4 gives this mistake its name.', 'Đừng chỉ thay `time.sleep` bằng `await asyncio.sleep`: khi đó giữa lúc đọc và lúc ghi `self.next` có một `await`, và mọi việc cùng nhận một giờ xuất phát. Giữ chỗ trước, rồi mới chờ. Bài 9.4 gọi tên lỗi này.'),
     h('3. A limit for the whole call', '3. Giới hạn cho cả lời gọi'),
     chay({ id: '9-2-het-gio', tep: { 'patience.py': `
 import asyncio
@@ -340,7 +379,7 @@ const B3 = bai({
   lead: ['“Make it async, then it gets faster” is half true and has ruined many programs. This lesson measures the other half and ends with a table that you can print out.', '“Chuyển sang async là nhanh hơn” đúng có một nửa, và đã làm hỏng nhiều chương trình. Bài này đo nửa còn lại, và kết thúc bằng một cái bảng bạn có thể in ra dán tường.'],
   khoi: [
     h('1. Four measurements', '1. Bốn phép đo'),
-    chay({ id: '9-3-do', tep: { 'measure.py': `
+    chay({ id: '9-3-do', motLan: true, tep: { 'measure.py': `
 import asyncio
 import time
 
@@ -365,18 +404,21 @@ async def four(job, together):
             await job()
 
 
-start = time.perf_counter()
-think()
-unit = {"waiting": 0.1, "thinking": time.perf_counter() - start}
-for job in (waiting, thinking):
-    for together in (False, True):
+def best(job, together):
+    """⟦the smallest of five: the rest is other programs in the way|||số nhỏ nhất trong năm lần: phần dôi ra là do chương trình khác⟧"""
+    times = []
+    for _ in range(5):
         start = time.perf_counter()
         asyncio.run(four(job, together))
-        times = (time.perf_counter() - start) / unit[job.__name__]
-        name = "together  " if together else "one by one"
-        print(f"4 x {job.__name__:<8} {name}: {times:.0f} units of time")
+        times.append(time.perf_counter() - start)
+    return min(times)
+
+
+for job in (waiting, thinking):
+    ratio = best(job, False) / best(job, True)
+    print(f"4 x {job.__name__}: together is {ratio:.0f} times as fast")
 ` }, lenh: 'python3 measure.py' }),
-    p('Waiting four times costs one unit when it overlaps. Calculating four times costs four units, with `gather` or without: there is one thread, and it is busy. For calculating you need several processes (Lesson 9.5).', 'Chờ bốn lần mà chồng lên nhau thì tốn một đơn vị. Tính bốn lần thì tốn bốn đơn vị, có `gather` hay không cũng vậy: chỉ có một luồng, và nó đang bận. Muốn tính song song thì cần nhiều tiến trình (Bài 9.5).'),
+    p('Waiting four times is four times as fast when it overlaps. Calculating four times takes the same time with `gather` as without: there is one thread, and it is busy. For calculating you need several processes (Lesson 9.5).', 'Chờ bốn lần mà chồng lên nhau thì nhanh gấp bốn. Tính bốn lần thì có `gather` hay không cũng mất chừng đó thời gian: chỉ có một luồng, và nó đang bận. Muốn tính song song thì cần nhiều tiến trình (Bài 9.5).'),
     h('2. One blocking line stops everybody', '2. Một dòng chặn là cả nhà đứng lại'),
     chay({ id: '9-3-chan', tep: { 'blocked.py': `
 import asyncio
@@ -423,7 +465,7 @@ asyncio.run(main())
     ['Below is a program that wants to be fast and takes 0.9 seconds. Find the reason and repair it with a change of **one** line, without touching `old_export`.', 'Dưới đây là một chương trình muốn nhanh mà mất 0,9 giây. Hãy tìm lý do và sửa bằng cách đổi **một** dòng, không đụng vào `old_export`.'],
     ['Write two sentences for a colleague: why did `gather` not help before?', 'Viết hai câu cho đồng nghiệp: vì sao trước đó `gather` không giúp được gì?'],
   ], dat: ['about 0.3 seconds instead of 0.9.', 'khoảng 0,3 giây thay vì 0,9.'],
-  giai: [chay({ id: '9-3-lab', tep: { 'before.py': `
+  giai: [chay({ id: '9-3-lab', motLan: true, tep: { 'before.py': `
 #---
 import asyncio
 import time
@@ -631,7 +673,7 @@ async def main():
 
 asyncio.run(main())
 ` }, lenh: 'python3 race.py' }),
-    p('One thread, and still two customers for one tea. Without `await` between looking and acting nobody can come in between; with it, everybody can. `asyncio.Lock` helps inside **one** program. With two servers only the database can decide (Lesson 8.4).', 'Chỉ một luồng, vậy mà hai khách cùng mua được một gói trà. Giữa lúc nhìn và lúc làm mà không có `await` thì không ai chen vào được; có `await` thì ai cũng chen được. `asyncio.Lock` giúp được trong **một** chương trình. Có hai máy chủ thì chỉ cơ sở dữ liệu mới quyết được (Bài 8.4).'),
+    p('One thread, and still two customers for one tea. Without `await` between looking and acting nobody can come in between; with it, everybody can. `asyncio.Lock` helps inside **one** program. With two servers only the database can decide (Lesson 8.4).\nYou have already met this mistake: the first pace of Lesson 9.2 looked at `self.next`, waited, and then wrote it. The remedy there needs no lock: **book first, then wait**. Whenever you can move the change in front of the `await`, do that.', 'Chỉ một luồng, vậy mà hai khách cùng mua được một gói trà. Giữa lúc nhìn và lúc làm mà không có `await` thì không ai chen vào được; có `await` thì ai cũng chen được. `asyncio.Lock` giúp được trong **một** chương trình. Có hai máy chủ thì chỉ cơ sở dữ liệu mới quyết được (Bài 8.4).\nBạn đã gặp lỗi này rồi: bộ giữ nhịp đầu tiên ở Bài 9.2 nhìn `self.next`, chờ, rồi mới ghi. Cách chữa ở đó không cần khoá: **giữ chỗ trước, rồi mới chờ**. Hễ đưa được phép đổi lên trước `await` thì hãy làm vậy.'),
     h('When a run hangs', 'Khi một lượt chạy bị treo'),
     ol(['`PYTHONASYNCIODEBUG=1` and warnings as errors: often this is already the answer.', '`PYTHONASYNCIODEBUG=1` và coi cảnh báo là lỗi: nhiều khi vậy là ra rồi.'], ['`python -m asyncio ps PID` and `pstree PID` (since 3.14) show for a running program which task waits for which, and where.', '`python -m asyncio ps PID` và `pstree PID` (từ 3.14) cho thấy, với một chương trình đang chạy, task nào đang chờ task nào và ở dòng nào.'], ['Every wait gets a limit: without `asyncio.timeout` “hangs” is a state that can last for ever.', 'Chỗ chờ nào cũng phải có giới hạn: không có `asyncio.timeout` thì “treo” là trạng thái có thể kéo dài mãi mãi.']),
     js(['`unhandledRejection`', ['a line in the log: “Task exception was never retrieved”', 'một dòng trong log: “Task exception was never retrieved”'], ['Node ends the program, Python only writes a line.', 'Node dừng cả chương trình, Python chỉ ghi một dòng.']], [['floating promise (ESLint)', 'promise thả nổi (ESLint)'], ['task without a group', 'task không thuộc nhóm nào'], ''], [['race between two awaits', 'tranh nhau giữa hai await'], ['the same', 'y hệt'], '']),

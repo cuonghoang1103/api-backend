@@ -25,7 +25,7 @@ const B5 = bai({
   lead: ['Why threads do not calculate faster in Python and what a process costs is measured in Operating Systems for Developers, see the card. Here you need two sentences of it: threads share one interpreter and are good for **waiting**; processes each have their own and are good for **calculating**. The module `concurrent.futures` gives both the same handle.', 'Vì sao luồng không giúp Python tính nhanh hơn, và một tiến trình tốn bao nhiêu thì khoá Hệ điều hành cho lập trình viên đã đo, xem thẻ cuối bài. Ở đây chỉ cần nhớ hai câu: các luồng dùng chung một trình thông dịch, hợp với việc **chờ**; mỗi tiến trình có trình thông dịch riêng, hợp với việc **tính**. Module `concurrent.futures` cho cả hai cùng một tay cầm.'],
   khoi: [
     h('1. Threads for waiting', '1. Luồng cho việc chờ'),
-    chay({ id: '9-5-luong', tep: { 'partner.py': DOI_TAC, 'calls.py': `
+    chay({ id: '9-5-luong', motLan: true, tep: { 'partner.py': DOI_TAC, 'calls.py': `
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -46,7 +46,7 @@ with partner() as url, httpx.Client(base_url=url) as client:
     p('(`partner.py` is the file from Lesson 8.1.) No `async`, no `await`, and normal libraries: for a script with a few hundred calls this is often the simplest way. `pool.map` works like a comprehension, results in the order of the input. The limit “at most ten” is built in: ten workers.', '(`partner.py` là tệp ở Bài 8.1.) Không `async`, không `await`, dùng thư viện bình thường: với một script vài trăm lời gọi thì đây thường là cách đơn giản nhất. `pool.map` dùng như một comprehension, kết quả theo thứ tự đầu vào. Giới hạn “nhiều nhất mười” có sẵn: mười worker.'),
     h('2. Processes for calculating', '2. Tiến trình cho việc tính'),
     ma('python', TAO, 'make_files.py'),
-    chay({ id: '9-5-excel', tep: { 'make_files.py': TAO, 'totals.py': `
+    chay({ id: '9-5-excel', motLan: true, tep: { 'make_files.py': TAO, 'totals.py': `
 import time
 from concurrent.futures import (Executor, ProcessPoolExecutor,
                                 ThreadPoolExecutor, as_completed)
@@ -62,6 +62,16 @@ def total(path: Path) -> int:
     return sum(amount for _, amount in sheet.iter_rows(min_row=2, values_only=True))
 
 
+def best(job) -> float:
+    """⟦the fastest of three runs|||lượt nhanh nhất trong ba lượt⟧"""
+    times = []
+    for _ in range(3):
+        start = time.perf_counter()
+        job()
+        times.append(time.perf_counter() - start)
+    return min(times)
+
+
 def run(pool: Executor, paths: list[Path]) -> tuple[int, dict[str, str]]:
     whole, bad = 0, {}
     jobs = {pool.submit(total, path): path.name for path in paths}
@@ -75,27 +85,29 @@ def run(pool: Executor, paths: list[Path]) -> tuple[int, dict[str, str]]:
 
 if __name__ == "__main__":
     paths = sorted(Path("branches").glob("*.xlsx"))
-    start = time.perf_counter()
-    for path in paths:
-        if path.name != "b07.xlsx":
-            total(path)
-    plain = time.perf_counter() - start
-    print("a normal loop: 1.0")
-    for kind in (ThreadPoolExecutor, ProcessPoolExecutor):
-        start = time.perf_counter()
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        print(*run(pool, paths))
+
+    def loop():
+        return [total(path) for path in paths if path.name != "b07.xlsx"]
+
+    def pooled(kind):
         with kind(max_workers=4) as pool:
-            whole, bad = run(pool, paths)
-        speed = plain / (time.perf_counter() - start)
-        print(f"{kind.__name__}: {speed:.1f} times as fast,", whole, bad)
+            return run(pool, paths)
+
+    plain = best(loop)
+    for kind in (ThreadPoolExecutor, ProcessPoolExecutor):
+        speed = plain / best(lambda: pooled(kind))
+        print(f"{kind.__name__}: {speed:.1f} times as fast")
 ` }, an: ['make_files.py'], lenh: ['python3 make_files.py', 'python3 totals.py'] }),
-    p('The numbers come from a computer with ten cores; yours will differ, the picture will not. Reading Excel is unpacking and calculating, so four threads are even a bit slower than a normal loop, while four processes are more than twice as fast. Not four times, because starting the processes costs something, too. And the broken file `b07` did not harm the other 39: its error came out at `job.result()`, and only there.', 'Các con số đo trên máy có mười nhân; máy bạn sẽ khác, nhưng bức tranh thì vậy. Đọc Excel là giải nén và tính toán, nên bốn luồng còn hơi chậm hơn vòng lặp thường, trong khi bốn tiến trình nhanh hơn gấp đôi. Không được gấp bốn, vì khởi động tiến trình cũng tốn thời gian. Và tệp hỏng `b07` không làm hại 39 tệp kia: lỗi của nó hiện ra ở `job.result()`, và chỉ ở đó.'),
+    p('The numbers come from a computer with ten cores; yours will differ, the picture will not. Reading Excel is unpacking and calculating, so four threads are no faster than a normal loop, while four processes are more than twice as fast. Not four times, because starting the processes costs something, too. And the broken file `b07` did not harm the other 39: its error came out at `job.result()`, and only there.', 'Các con số đo trên máy có mười nhân; máy bạn sẽ khác, nhưng bức tranh thì vậy. Đọc Excel là giải nén và tính toán, nên bốn luồng không nhanh hơn vòng lặp thường, trong khi bốn tiến trình nhanh hơn gấp đôi. Không được gấp bốn, vì khởi động tiến trình cũng tốn thời gian. Và tệp hỏng `b07` không làm hại 39 tệp kia: lỗi của nó hiện ra ở `job.result()`, và chỉ ở đó.'),
     h('3. The conditions for processes', '3. Điều kiện để dùng tiến trình'),
-    ul(['**`if __name__ == "__main__":` is a must.** Each new process imports your file; without the guard it starts new processes itself. Python stops this with a long `RuntimeError`.', '**Bắt buộc có `if __name__ == "__main__":`.** Mỗi tiến trình mới sẽ import tệp của bạn; thiếu dòng chặn này thì nó lại tự mở thêm tiến trình. Python dừng việc đó bằng một `RuntimeError` dài.'],
+    ul(['**`if __name__ == "__main__":` is a must.** Each new process imports your file; without the guard it starts new processes itself. Python stops this: the last line you see is `BrokenProcessPool`, and above it stands the `RuntimeError` of the worker with the reason. This holds for macOS and Windows (`spawn`) and since Python 3.14 for Linux as well (`forkserver`). Older versions on Linux used `fork`: there it works without the guard and breaks as soon as you take the program to Windows. (On Windows `max_workers` may be 61 at most.)', '**Bắt buộc có `if __name__ == "__main__":`.** Mỗi tiến trình mới sẽ import tệp của bạn; thiếu dòng chặn này thì nó lại tự mở thêm tiến trình. Python dừng việc đó: dòng cuối bạn thấy là `BrokenProcessPool`, còn phía trên là `RuntimeError` của worker kèm lý do. Trên macOS và Windows (`spawn`) là vậy, và từ Python 3.14 thì Linux cũng vậy (`forkserver`). Bản cũ trên Linux dùng `fork`: thiếu dòng chặn vẫn chạy, rồi hỏng ngay khi đem sang Windows. (Trên Windows, `max_workers` nhiều nhất là 61.)'],
       ['**The function stands at the top level of a module**, no lambda, no function inside a function: only its name travels.', '**Hàm phải nằm ở tầng ngoài cùng của module**, không dùng lambda, không dùng hàm lồng trong hàm: chỉ có tên của nó được gửi đi.'],
       ['**Arguments and results are packed (pickle) and copied.** Send the path and not the content, bring back the sum and not a million rows. An open file, a client, a database connection cannot travel.', '**Đối số và kết quả được đóng gói (pickle) rồi chép sang.** Hãy gửi đường dẫn chứ đừng gửi nội dung, mang về tổng chứ đừng mang về một triệu dòng. Tệp đang mở, client, kết nối cơ sở dữ liệu thì không gửi đi được.'],
       ['**Starting costs about a tenth of a second** per process, more with large libraries. For jobs of a millisecond give whole packets: `pool.map(f, items, chunksize=500)`.', '**Khởi động tốn khoảng một phần mười giây** mỗi tiến trình, thư viện lớn thì hơn. Việc chỉ mất một mili giây thì giao theo gói: `pool.map(f, items, chunksize=500)`.']),
     h('4. How many workers?', '4. Bao nhiêu worker?'),
-    chay({ id: '9-5-bao-nhieu', tep: { 'partner.py': DOI_TAC, 'how_many.py': `
+    chay({ id: '9-5-bao-nhieu', motLan: true, tep: { 'partner.py': DOI_TAC, 'how_many.py': `
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -110,7 +122,7 @@ with partner() as url, httpx.Client(base_url=url) as client:
         seconds = time.perf_counter() - start
         print(f"{workers:>2} workers {seconds:4.1f} s {'#' * round(seconds * 20)}")
 ` }, an: ['partner.py'], lenh: 'python3 how_many.py' }),
-    p('For processes the answer is simple: as many as there are cores (the default), one less if the computer is also used for something else. For threads measure with your own job: double the number until it no longer pays, and stop **earlier** if the partner says so. Beyond that you gain only 429s.', 'Với tiến trình thì câu trả lời đơn giản: bằng số nhân của máy (mặc định), bớt đi một nếu máy còn dùng vào việc khác. Với luồng thì đo bằng chính việc của bạn: tăng gấp đôi tới khi không còn lợi nữa, và dừng **sớm hơn** nếu đối tác yêu cầu. Vượt quá mức đó thì chỉ thu về toàn mã 429.'),
+    p('For processes the answer is simple: as many as there are cores (the default), one less if the computer is also used for something else. For threads measure with your own job: double the number until it no longer pays, and stop **earlier** if the partner says so. From some point on more threads only mean more administration, as in the last line here; where this point lies, only measuring tells.', 'Với tiến trình thì câu trả lời đơn giản: bằng số nhân của máy (mặc định), bớt đi một nếu máy còn dùng vào việc khác. Với luồng thì đo bằng chính việc của bạn: tăng gấp đôi tới khi không còn lợi nữa, và dừng **sớm hơn** nếu đối tác yêu cầu. Từ một mức nào đó, thêm luồng chỉ thêm việc quản lý, như dòng cuối ở đây; mức đó nằm ở đâu thì chỉ có đo mới biết.'),
     bang([['', ''], ['threads', 'luồng'], ['processes', 'tiến trình'], 'asyncio'], [['for', 'hợp với'], ['waiting, up to about 50 at once', 'việc chờ, tới khoảng 50 cái cùng lúc'], ['calculating', 'việc tính'], ['waiting, thousands at once', 'việc chờ, hàng nghìn cái cùng lúc']], [['your code', 'mã của bạn'], ['stays normal', 'vẫn là mã thường'], ['normal, with conditions', 'mã thường, kèm điều kiện'], ['`async` everywhere', '`async` khắp nơi']], [['cancelling', 'huỷ giữa chừng'], ['hardly possible', 'gần như không được'], ['by ending the process', 'bằng cách kết thúc tiến trình'], ['built in', 'có sẵn']], [['shared data', 'dữ liệu dùng chung'], ['yes, with a `Lock`', 'có, phải dùng `Lock`'], ['no, copies', 'không, là bản chép'], ['yes, race only at `await`', 'có, chỉ tranh nhau ở chỗ `await`']]),
     js(['`worker_threads`', '`ProcessPoolExecutor`', ''], ['`Promise`', '`Future`, `.result()`', ['`result()` waits and raises the error of the job.', '`result()` đợi và ném ra lỗi của công việc.']], ['`Promise.allSettled`', '`as_completed` + `try`', '']),
     bay(['`map` and the first error', '`map` và lỗi đầu tiên'], '`list(pool.map(total, paths))` raises at the seventh file, and the results of the other 39 are gone, although they were calculated. As soon as single failures are possible: `submit` + `as_completed`, or a function that returns the error instead of raising it.', '`list(pool.map(total, paths))` ném lỗi ở tệp thứ bảy, và kết quả của 39 tệp kia mất hết dù đã tính xong. Đã có khả năng hỏng lẻ tẻ thì dùng `submit` + `as_completed`, hoặc một hàm trả về lỗi thay vì ném.'),

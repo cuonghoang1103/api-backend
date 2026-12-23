@@ -9,7 +9,7 @@ const B4 = bai({
   lead: ['If your program waits for ten answers one after the other, it spends nearly all its time doing nothing. You know the remedy from `Promise.all`. This lesson gives you just enough of it for API calls; Chapter 9 then explains what is really going on.', 'Chương trình chờ mười câu trả lời lần lượt thì gần như cả buổi chẳng làm gì. Bạn đã biết cách chữa từ `Promise.all`. Bài này cho bạn vừa đủ để gọi API; Chương 9 sẽ giải thích chuyện gì thật sự xảy ra.'],
   khoi: [
     h('1. Measure first', '1. Đo trước đã'),
-    chay({ id: '8-4-do', tep: { 'partner.py': DOI_TAC, 'compare.py': `
+    chay({ id: '8-4-do', motLan: true, tep: { 'partner.py': DOI_TAC, 'compare.py': `
 import asyncio
 import time
 
@@ -203,7 +203,7 @@ if len(orders) != total:
     print(f"the partner says {total}, we have {len(orders)}: ask again tonight")
 ` }, lenh: 'python3 check.py' }),
     h('3. Keeping the pace', '3. Giữ nhịp'),
-    chay({ id: '8-5-nhip', tep: { 'partner.py': DOI_TAC, 'pace.py': `
+    chay({ id: '8-5-nhip', motLan: true, tep: { 'partner.py': DOI_TAC, 'pace.py': `
 import time
 from collections.abc import Callable
 

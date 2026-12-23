@@ -1,5 +1,5 @@
 /** Bản vẽ cảnh Tết: ông đồ có khớp tay, chồng phong bao, chậu mai. Khung ông đồ 150×140, chân bàn ở đáy. */
-import type { DangOng } from './lichTet';
+import { TAY_DUA, type DangOng } from './lichTet';
 import s from './canh.module.css';
 
 const J = { strokeLinejoin: 'round', strokeLinecap: 'round' } as const, AO = '#2f4f9e', AOV = '#1c2f66', DA = '#ffdfc0', DAV = '#a5673a';
@@ -9,8 +9,6 @@ const Tay = ({ vai, khuyu, tay }: { vai: readonly [number, number]; khuyu: reado
 /** Chỗ đầu bút chạm giấy khi viết nét thứ k. */
 const NET: ReadonlyArray<readonly [number, number]> = [[34, 107], [42, 109], [50, 107], [58, 109], [66, 107], [40, 114], [48, 116], [56, 114], [64, 116], [72, 114], [52, 111]];
 const chu = (n: number) => NET.slice(0, Math.min(n, NET.length)).map(([x, y], i) => <path key={i} d={i % 3 === 0 ? `M${x - 3} ${y} q3-3 6 0` : i % 3 === 1 ? `M${x} ${y - 2} l1.4 4` : `M${x - 3} ${y + 1} l6-1.6`} stroke="#ffd75e" strokeWidth="1.9" fill="none" {...J} />);
-/** Nơi bàn tay đưa phong bao, toạ độ trong khung ông đồ: phong bao và CuongMini lấy chỗ từ đây. */
-export const TAY_DUA = [142, 104] as const;
 export function OngDo({ dang, k }: { dang: DangOng; k: number }) {
   const but = NET[k % NET.length], viet = dang === 'viet', cham = dang === 'cham', dua = dang === 'dua' || dang === 'trao', nhat = dang === 'nhat', nhinXuong = viet || cham || nhat;
   // tay cầm bút: đang viết thì ngay trên đầu bút; chấm mực thì ở nghiên; lúc khác gác bút lên mép giấy
@@ -28,7 +26,7 @@ export function OngDo({ dang, k }: { dang: DangOng; k: number }) {
         <path d="M10 104 H128 L134 119 H4Z" fill="#b87a44" stroke="#532c12" strokeWidth="1.7" {...J} /><path d="M4 119 H134 V125 H4Z" fill="#8a4f2a" stroke="#532c12" strokeWidth="1.7" /><path d="M14 125 V138 M124 125 V138" stroke="#532c12" strokeWidth="6" {...J} />
         <path d="M22 105 H80 L78 118 H16Z" fill="#d42a38" stroke="#8c1220" strokeWidth="1.3" {...J} />{chu(k)}<ellipse cx="99" cy="110" rx="9" ry="4.4" fill="#34343f" stroke="#16161e" strokeWidth="1.2" /><ellipse cx="99" cy="109.4" rx="5.6" ry="2.4" fill="#0c0c12" />
         <path d={`M${dauBut[0]} ${dauBut[1]} L${(tayBut[0] + (tayBut[0] - dauBut[0]) * 1.3).toFixed(1)} ${(tayBut[1] - (dauBut[1] - tayBut[1]) * 1.3).toFixed(1)}`} stroke="#b9803c" strokeWidth="2.8" {...J} /><path d={`M${dauBut[0]} ${dauBut[1]} l${((tayBut[0] - dauBut[0]) * 0.42).toFixed(1)} ${((tayBut[1] - dauBut[1]) * 0.42).toFixed(1)}`} stroke="#2a1c18" strokeWidth="4" {...J} />
-        <Tay vai={[50, 88]} khuyu={cham ? [66, 104] : [34, 104]} tay={tayBut} /><Tay vai={[96, 88]} khuyu={dua ? [116, 104] : nhat ? [110, 90] : [106, 102]} tay={tayTrong} />
+        <Tay vai={[50, 88]} khuyu={cham ? [66, 104] : [34, 104]} tay={tayBut} /><Tay vai={[96, 88]} khuyu={dua ? [120, 98] : nhat ? [110, 90] : [106, 102]} tay={tayTrong} />
       </Khung>
     </span>
   );

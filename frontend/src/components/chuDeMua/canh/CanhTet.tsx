@@ -9,8 +9,8 @@ import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import { ngayTet } from '@/lib/chuDeMua/leHoi';
 import { useKich } from './kich';
-import { CHO_MO, DUA_BAO, VIET_CHU, loiHomNay, nhanNgay, soMaiNo, type BuocTet } from './lichTet';
-import { ChauMai, ChongBao, OngDo, PhongBao, TAY_DUA } from './doTet';
+import { CHO_MO, DUA_BAO, TAY_DUA, VIET_CHU, loiHomNay, nhanNgay, soMaiNo, type BuocTet } from './lichTet';
+import { ChauMai, ChongBao, OngDo, PhongBao } from './doTet';
 import { CAO_MINI, CO_MINI, raSan } from './tayMini';
 import { DANG_TET } from './dangTet';
 import s from './canh.module.css';
@@ -20,8 +20,8 @@ const docNgay = () => { try { return localStorage.getItem(KHOA); } catch { retur
 
 /** Tâm phong bao trên sân và độ nghiêng. */
 function choBao(b: BuocTet): { x: number; y: number; g: number } | null {
-  if (b.bao === 'ban') return null; if (b.bao === 'ong') return b.ong === 'nhat' ? { x: 119, y: 44, g: -14 } : { x: TAY_DUA[0] + 8, y: 140 - TAY_DUA[1] + 4, g: 6 };
-  const [x, y] = raSan(b.x, !!b.trai, DANG_TET(b.mini, b.mk).tay); return { x, y: y + 5, g: b.mini === 'om' ? 0 : b.trai ? 4 : -4 };
+  if (b.bao === 'ban') return null; if (b.bao === 'ong') return b.ong === 'nhat' ? { x: 119, y: 44, g: -14 } : { x: TAY_DUA[0] + 7, y: 140 - TAY_DUA[1] + 6, g: 6 };
+  const [x, y] = raSan(b.x, !!b.trai, DANG_TET(b.mini, b.mk).tay); return { x, y: y + 4, g: b.mini === 'om' ? 0 : b.trai ? 4 : -4 };
 }
 /** Một khung hình của cảnh, thuần theo bước kịch bản. */
 export function KhungTet({ b, bo, no, daMo }: { b: BuocTet; bo: number; /** số bông mai đã nở */ no: number; daMo: boolean }) {

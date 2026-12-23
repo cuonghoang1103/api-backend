@@ -1,19 +1,25 @@
 /** Kịch bản và số liệu của cảnh Tết. Thuần, có test. Toạ độ tính trong sân rộng 440, x = mép trái của nhân vật. */
 import type { BuocKich } from './kich';
 import type { HaiThu } from '@/lib/chuDeMua/leHoi';
+import { TAY } from '../../cuongmini/dang';
+import { CO_MINI, TI } from './tayMini';
 
 export type DangOng = 'viet' | 'cham' | 'nhat' | 'dua' | 'nhin' | 'gat' | 'trao';
 export type DangMini = 'xem' | 'di' | 'nhan' | 'om' | 'vay' | 'khen';
 /** Phong bao đang ở đâu: chồng trên bàn · tay ông đồ · hai tay CuongMini · đã mở. */
 export type ChoBao = 'ban' | 'ong' | 'mini';
 export interface BuocTet extends BuocKich { ong: DangOng; /** khung bàn tay, hoặc số chữ đã viết */ k: number; mini: DangMini; mk: number; /** mép trái CuongMini */ x: number; /** quay mặt về phía ông đồ (bên trái) */ trai?: boolean; bao: ChoBao }
-export const X = { xem: 176, nhan: 150, om: 232 } as const;
+/** Bàn tay ông đồ lúc đưa phong bao, trong khung 150×140 của ông (doTet.tsx). */
+export const TAY_DUA = [144, 111] as const;
+/** Chỗ CuongMini đứng nhận tính từ bàn tay hai bên, để hai tay nó nắm đúng mép kia của phong bao. */
+const nhanTay = (TAY.nhan[0].trai[0] + TAY.nhan[0].phai[0]) / 2;
+export const X = { xem: 172, nhan: Math.round(TAY_DUA[0] + 13 - (CO_MINI - nhanTay * TI)), om: 226 } as const;
 
 const viet = (n: number, tu = 0): BuocTet[] => Array.from({ length: n }, (_, i) => ({ ms: i % 4 === 3 ? 900 : 620, ong: i % 6 === 5 ? 'cham' : 'viet', k: tu + i, mini: 'xem', mk: 0, x: X.xem, trai: true, bao: 'ban' }) as BuocTet);
 /** Mỗi ngày một lần: viết, nhấc phong bao, đưa, CuongMini bước tới nhận bằng hai tay, lùi ra ôm và chờ người xem bấm. */
 export const DUA_BAO: readonly BuocTet[] = [
   ...viet(6), { ms: 700, ong: 'nhin', k: 5, mini: 'xem', mk: 0, x: X.xem, trai: true, bao: 'ban' }, { ms: 650, ong: 'nhat', k: 5, mini: 'xem', mk: 0, x: X.xem, trai: true, bao: 'ong' },
-  { ms: 280, ong: 'dua', k: 5, mini: 'di', mk: 0, x: 168, trai: true, bao: 'ong' }, { ms: 280, ong: 'dua', k: 5, mini: 'di', mk: 1, x: 160, trai: true, bao: 'ong' }, { ms: 280, ong: 'dua', k: 5, mini: 'di', mk: 2, x: X.nhan, trai: true, bao: 'ong' },
+  { ms: 280, ong: 'dua', k: 5, mini: 'di', mk: 0, x: Math.round(X.xem - (X.xem - X.nhan) / 3), trai: true, bao: 'ong' }, { ms: 280, ong: 'dua', k: 5, mini: 'di', mk: 1, x: Math.round(X.nhan + (X.xem - X.nhan) / 3), trai: true, bao: 'ong' }, { ms: 280, ong: 'dua', k: 5, mini: 'di', mk: 2, x: X.nhan, trai: true, bao: 'ong' },
   { ms: 620, ong: 'dua', k: 5, mini: 'nhan', mk: 0, x: X.nhan, trai: true, bao: 'ong' }, { ms: 1100, ong: 'trao', k: 5, mini: 'nhan', mk: 1, x: X.nhan, trai: true, bao: 'mini' },
   ...[0, 1, 2, 3, 0, 1].map((mk, i) => ({ ms: 260, ong: 'nhin', k: 5, mini: 'di', mk, x: X.nhan + Math.round(((X.om - X.nhan) * (i + 1)) / 6), bao: 'mini' }) as BuocTet),
   { ms: 24_000, ong: 'nhin', k: 5, mini: 'om', mk: 0, x: X.om, bao: 'mini' },

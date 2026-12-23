@@ -12,7 +12,7 @@ Kế hoạch đầy đủ, bảng ranh giới với khoá khác và lý do chọ
 - Kiểm: `node content/courses/rag-vector-search/_kiem.mjs --py <python> --link`, `node scripts/course-content-check.mjs content/courses/rag-vector-search.mjs`.
 - Mã dùng lại qua nhiều bài nằm ở `_ma.mjs`; khối ghi `co: ['embed.py']` thì bài tự nhắc tệp đó ở bài nào.
 - Dữ liệu: nguồn ở `_du-lieu/` (`luat/`, `noi-quy/`, `cau-hoi.txt`). `tao_kho.py` và `tao_cau_hoi.py` dựng ra; `dong-goi.sh` đóng thành `frontend/public/tai-lieu/rag-hoi-sao-mai-v1.zip`. Đổi dữ liệu là phải: dựng lại, `python index.py`, chạy lại mọi khối, đóng gói lại, và nếu đã lên web thì tăng số bản của tệp zip.
-- Câu trả lời của mô hình là câu THẬT, ghi bằng `_du-lieu/ghi_cau.py` qua `claude -p` (gói của máy, không khoá trả tiền), mặc định Haiku 5.5. Trần 640 lượt cho cả khoá, mỗi đợt tối đa 150. Đã dùng tới hết Chương 11: 434 (Chương 11 tốn 17; 368 câu còn trong `_du-lieu/answers.json`, phần còn lại là lượt thử không giữ). Chừa ít nhất 140 lượt cho lần mở phần khoá cuối.
+- Câu trả lời của mô hình là câu THẬT, ghi bằng `_du-lieu/ghi_cau.py` qua `claude -p` (gói của máy, không khoá trả tiền), mặc định Haiku 5.5. Trần 640 lượt cho cả khoá, mỗi đợt tối đa 150. Đã dùng tới hết Chương 12: 577 (Chương 11 tốn 17, Chương 12 tốn 66 cho các phép thử và 77 cho lần mở phần khoá cuối; 511 câu còn trong `_du-lieu/answers.json`). Còn 63 lượt, chỉ để sửa theo lượt soát.
 
 ## Bộ câu hỏi
 
@@ -29,6 +29,8 @@ Kế hoạch đầy đủ, bảng ranh giới với khoá khác và lý do chọ
 - Báo cáo theo từng loại câu, kèm số câu và khoảng Wilson; so hai cách bằng thắng thua trên cùng câu và phép thử dấu. Dưới 5% mới nói "tốt hơn".
 
 - Chương 10 có bộ câu hỏi riêng cho luật thứ hai (`_du-lieu/bao-hiem/`, 11 câu tập, 10 câu khoá, zip riêng `rag-chuong-10-v1.zip`). Phần khoá này mở đúng một lần ngày 24/12/2026: 5 trên 9 ở cả hai cách (đưa từng mẩu, đưa cả điều), dự đoán viết trước là 7 và 8. Sau đó mới đọc từng câu, và đã dùng hết: không dùng mười câu này để đo cải tiến nào nữa.
+- Lần mở cuối của phần khoá chính: dự đoán ghi TRƯỚC khi chạy (24/12/2026 05:07). Khâu tìm (đúng quy định trong mười ứng viên): không có từ thường ngày 51 trên 59, có từ 55 trên 59. Câu trả lời của trợ lý hiện tại (không có từ): đúng 47 trên 59. Câu không được hoặc không thể trả lời: im lặng 8 trên 9.
+- Kết quả lần mở cuối (cùng ngày, chỉ con số gộp, không ai đọc từng câu): khâu tìm 51 và 56 trên 59 (thắng 5, thua 0); câu trả lời đúng 40 trên 59 (55% tới 78%), im lặng 8 trên 9. Thấp hơn phần tập (48 trên 55); bốc thăm chung một túi thì chừng 1% lần mới lệch tới vậy. Từ thường ngày KHÔNG gắn vào trợ lý v1: đã chứng minh ở khâu tìm, chưa đo ở câu trả lời (cần thêm chừng 140 lượt). Bản sau muốn đo thì phải viết câu khoá mới.
 - Luật Bảo hiểm xã hội trong Chương 10 đúng tới hết 28/02/2027 (Luật 53/2026/QH16 sửa từ 01/3/2027). Tới lúc đó phải thêm phiên bản mới.
 
 ## Tiến độ
@@ -47,7 +49,8 @@ Kế hoạch đầy đủ, bảng ranh giới với khoá khác và lý do chọ
 | Chương 9 | xong 24/12/2026, đã soát (sửa hai lượt cùng ngày) |
 | Chương 10 | xong 24/12/2026, đã soát (sửa cùng ngày) |
 | Chương 11 | xong 24/12/2026, đã soát (sửa cùng ngày) |
-| Chương 12, Code Lab, đề cuối khoá | chưa |
+| Chương 12 (kèm đề cuối khoá 40 câu, thêm bài 12.6) | xong 24/12/2026, chờ soát |
+| Code Lab `rag-practice` | chưa |
 
 ## Chưa kiểm
 

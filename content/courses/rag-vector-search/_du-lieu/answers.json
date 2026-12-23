@@ -37,6 +37,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "04ea7c1dd6fce17a": {
+  "text": "1 right\n2 right\n3 right\n4 right\n5 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "04f472fa2bf5ceda": {
   "text": "{\"claims\": [{\"text\": \"Bạn được tạm ứng tối đa 80% dự toán chi phí công tác.\", \"source\": 1, \"quote\": \"Được tạm ứng tối đa 80% dự toán\"}], \"missing\": \"Đoạn tài liệu không ghi số tiền cụ thể, chỉ nêu tỷ lệ tối đa 80% so với dự toán.\"}",
   "model": "claude-haiku-5-5",
@@ -65,6 +70,11 @@
   "asked": "2026-12-24",
   "question": "ca ngay 8 tieng giua ca dc nghi bao nhieu phut"
  },
+ "06b5456e0ace82d1": {
+  "text": "{\"claims\": [{\"text\": \"Tài xế xe tải không được lái quá 4 giờ liên tục. Mỗi ngày cũng không được lái quá 10 giờ, và sau 4 giờ phải nghỉ ít nhất 15 phút.\", \"source\": 1, \"quote\": \"Tài xế xe tải không lái quá 4 giờ liên tục và không quá 10 giờ mỗi ngày.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "07535ada02fd1743": {
   "text": "[1]",
   "model": "claude-haiku-5-5",
@@ -90,6 +100,16 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "0b0b75aabfb8ce1d": {
+  "text": "{\"claims\": [{\"text\": \"Người lao động có thể bị sa thải nếu trộm cắp, tham ô, đánh bạc, cố ý gây thương tích hoặc sử dụng ma túy tại nơi làm việc.\", \"source\": 1, \"quote\": \"Người lao động có hành vi trộm cắp, tham ô, đánh bạc, cố ý gây thương tích, sử dụng ma tuý tại nơi làm việc\"}, {\"text\": \"Người lao động cũng có thể bị sa thải nếu tự ý bỏ việc không có lý do chính đáng, cụ thể là 5 ngày cộng dồn trong 30 ngày hoặc 20 ngày cộng dồn trong 365 ngày.\", \"source\": 2, \"quote\": \"tự ý bỏ việc 05 ngày cộng dồn trong thời hạn 30 ngày hoặc 20 ngày cộng dồn trong thời hạn 365 ngày\"}, {\"text\": \"Việc tiết lộ bí mật kinh doanh hoặc bí mật công nghệ của người sử dụng lao động cũng là một trường hợp bị sa thải.\", \"source\": 1, \"quote\": \"tiết lộ bí mật kinh doanh, bí mật công nghệ, xâm phạm quyền sở hữu trí tuệ của người sử dụng lao động\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "0c44ad0430040fc9": {
+  "text": "{\"claims\": [{\"text\": \"Nếu công ty trả lương chậm từ 15 ngày trở lên, công ty phải đền bù cho bạn ít nhất bằng số tiền lãi của khoản lương trả chậm, tính theo lãi suất tiền gửi kỳ hạn 1 tháng tại ngân hàng công ty mở tài khoản trả lương.\", \"source\": 1, \"quote\": \"nếu trả lương chậm từ 15 ngày trở lên thì người sử dụng lao động phải đền bù cho người lao động một khoản tiền ít nhất bằng số tiền\", \"}, {\"text\": \"Quy định này áp dụng khi công ty không thể trả đúng hạn vì lý do bất khả kháng, và dù vậy vẫn không được trả chậm quá 30 ngày.\", \"source\": 1, \"quote\": \"nhưng không thể trả lương đúng hạn thì không được chậm quá 30 ngày\", \"}], \"missing\": \"Các đoạn văn không nói rõ việc đền bù áp dụng thế nào khi trả lương chậm vì lý do khác ngoài bất khả kháng.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "0ced65cecc0a2c39": {
   "text": "3 4 1 5",
   "model": "claude-haiku-5-5",
@@ -101,6 +121,11 @@
   "asked": "2026-12-24",
   "question": "het han hop dong ma van di lam thi sao"
  },
+ "0e9119e6d04e0610": {
+  "text": "1 right\n2 right\n3 right\n4 wrong\n5 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "0eaf05eed40a9c1d": {
   "text": "1 right\n2 right\n3 right\n4 right\n5 partly",
   "model": "claude-haiku-5-5",
@@ -111,6 +136,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "xin ung truoc tien cong tac dc bao nhieu"
+ },
+ "0fa9af5011f41e6a": {
+  "text": "{\"claims\": [{\"text\": \"Lao động nữ sinh con thứ hai được nghỉ thai sản trước và sau khi sinh là 07 tháng.\", \"source\": 1, \"quote\": \"trường hợp sinh con thứ hai, lao động nữ được nghỉ thai sản trước và sau khi sinh con là 07 tháng\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "102ea7db085a7c2e": {
   "text": "1 yes\n2 yes\n3 yes\n4 no\n5 no\n6 yes",
@@ -133,6 +163,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "11503fcf10638907": {
+  "text": "1: trọng tài lao động, kiện công ty tập thể, tranh chấp quyền lợi công nhân, hội đồng phân xử lao động, xử tranh chấp tập thể\n2: hạn kiện công ty, bao lâu được khiếu nại, hết hạn kiện lao động, thời gian kiện tranh chấp, kiện quá hạn\n3: ai giải quyết tranh chấp lương thưởng, hòa giải viên xử tranh chấp, ai có quyền xử công ty, cơ quan xử tranh chấp tập thể, thẩm quyền hòa giải lao động\n4: thủ tục hòa giải tập thể, hòa giải không thành làm gì, biên bản hòa giải thành, các bước hòa giải lao động, hòa giải viên làm việc thế nào\n5: trọng tài xử tranh chấp lương, hội đồng trọng tài tập thể, xử tranh chấp lợi ích, trọng tài lao động ra quyết định, trọng tài sau hòa giải\n6: đình công là gì, bãi công là gì, nghỉ việc tập thể, ngừng việc có tổ chức, định nghĩa đình công\n7: ai được đình công, khi nào được đình công, công đoàn được đình công, điều kiện đình công, đình công có được không\n8: các bước đình công, trình tự đình công, làm gì trước khi đình công, thủ tục đình công, quy trình đình công\n9: bỏ phiếu đình công, biểu quyết đình công, lấy ý kiến đình công, người lao động đồng ý đình công, ký tên đình công\n10: quyết định đình công, thông báo đình công, báo trước đình công, ngày bắt đầu đình công, văn bản đình công\n11: rút đình công, ngưng đình công, quyền của công ty khi đình công, chấm dứt đình công, quyền bên sử dụng lao động\n12: đình công trái luật, đình công bất hợp pháp, đình công không hợp lệ, đình công sai quy định, cấm đình công",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "11f84b766cc68c0d": {
   "text": "1",
   "model": "claude-haiku-5-5",
@@ -142,6 +177,12 @@
   "text": "{\"claims\": [{\"text\": \"Theo quy định này, lao động nữ mang thai hộ được nghỉ dưỡng sức, phục hồi sức khỏe nếu trong 30 ngày đầu sau khi hết thời hạn hưởng chế độ thai sản mà sức khỏe chưa phục hồi.\", \"source\": 1, \"quote\": \"được nghỉ dưỡng sức, phục hồi sức khỏe theo quy định tại Điều 60 của Luật này\"}, {\"text\": \"Quyền nghỉ này chỉ áp dụng trong 30 ngày đầu kể từ khi hết thời hạn hưởng chế độ thai sản, và không áp dụng nếu người lao động đã chấm dứt hợp đồng hoặc thôi việc trước khi sinh con.\", \"source\": 1, \"quote\": \"Trong khoảng thời gian 30 ngày đầu kể từ ngày hết thời hạn hưởng chế độ thai sản\"}], \"missing\": \"Các đoạn văn không nói người lao động nữ thông thường (không mang thai hộ) có được nghỉ thêm sau khi hết phép thai sản hay không, và Điều 60 quy định cụ thể bao nhiêu ngày.\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
+ },
+ "147c0ff1eacb457c": {
+  "text": "{\"claims\": [{\"text\": \"Nếu bị cho thôi việc trái luật, người sử dụng lao động phải trả thêm cho bạn ít nhất 2 tháng lương theo hợp đồng.\", \"source\": 41, \"quote\": \"phải trả thêm cho người lao động một khoản tiền ít nhất bằng 02 tháng tiền lương theo hợp đồng lao động\"}, {\"text\": \"Nếu bạn không muốn tiếp tục làm việc, người sử dụng lao động còn phải trả trợ cấp thôi việc theo Điều 46.\", \"source\": 41, \"quote\": \"phải trả trợ cấp thôi việc theo quy định tại Điều 46 của Bộ luật này để chấm dứt hợp đồng lao động\"}, {\"text\": \"Trợ cấp thôi việc được tính theo số năm làm việc, mỗi năm được một nửa tháng tiền lương.\", \"source\": 46, \"quote\": \"mỗi năm làm việc được trợ cấp một nửa tháng tiền lương\"}], \"missing\": \"Các đoạn không nêu khoản bồi thường thiệt hại nào khác, cũng không nói cách tính tiền lương những ngày không được làm việc.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Bị cho thôi việc trái luật thì được bồi thường gì?"
  },
  "14dd23a7ff957881": {
   "text": "1",
@@ -180,6 +221,21 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "1a4a293d37b3eadf": {
+  "text": "{\"claims\": [{\"text\": \"Nếu Chủ nhật là ngày nghỉ hằng tuần của bạn và bạn làm thêm giờ vào ngày đó, lương làm thêm được trả ít nhất 200%.\", \"source\": 2, \"quote\": \"b) Vào ngày nghỉ hằng tuần, ít nhất bằng 200%;\"}, {\"text\": \"Ngày nghỉ hằng tuần có thể là Chủ nhật hoặc một ngày khác do người sử dụng lao động quy định trong nội quy lao động.\", \"source\": 3, \"quote\": \"Người sử dụng lao động có quyền quyết định sắp xếp ngày nghỉ hằng tuần vào ngày Chủ nhật hoặc ngày xác định khác trong tuần\"}], \"missing\": \"Các đoạn văn không nói cách tính lương khi đi làm Chủ nhật mà không phải làm thêm giờ, cũng như không xác định Chủ nhật có phải ngày nghỉ hằng tuần của bạn hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "1a8731deeec42949": {
+  "text": "Nếu tôi không nghỉ hết số ngày phép trong năm thì sẽ thế nào?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "1ad7b7b42861f313": {
+  "text": "1: luật lao động áp dụng gì, phạm vi bộ luật lao động, luật lao động quản những gì\n2: luật này áp dụng cho ai, học việc có được bảo vệ không, lao động nước ngoài có bị luật lao động không\n3: người lao động là ai, người sử dụng lao động là ai, tuổi lao động tối thiểu, giải thích từ ngữ luật lao động\n4: chính sách nhà nước về lao động, nhà nước bảo vệ người đi làm, quyền lợi hợp pháp người lao động, chính sách việc làm\n5: quyền của người lao động, nghĩa vụ người đi làm, người lao động được hưởng gì, quyền lợi nhân viên\n6: quyền của người sử dụng lao động, quyền của chủ doanh nghiệp, sếp được làm gì, công ty được xử lý kỷ luật thế nào\n7: xây dựng quan hệ lao động, công đoàn làm gì, thương lượng với công ty, đối thoại với người lao động\n8: hành vi bị cấm lao động, phân biệt đối xử nơi làm việc, ngược đãi nhân viên, ép buộc làm việc, quấy rối tình dục công sở\n9: việc làm là gì, giải quyết việc làm, tìm việc làm, nhà nước tạo việc làm\n10: quyền làm việc, tự do chọn việc, được đổi việc không, tự tìm việc làm\n11: tuyển dụng lao động, công ty có phải trả phí tuyển dụng không, người lao động đóng tiền xin việc, thuê người qua môi giới\n12: sổ quản lý lao động, khai báo sử dụng lao động, báo cáo thay đổi nhân sự, sổ lao động điện tử, báo tăng giảm lao động",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "1b2459464abfa00b": {
   "text": "1 right\n2 right\n3 right\n4 right\n5 right",
   "model": "claude-haiku-5-5",
@@ -208,6 +264,11 @@
   "asked": "2026-12-24",
   "question": "Đi làm muộn có bị trừ tiền không?"
  },
+ "1c67739cd1ad5144": {
+  "text": "1: nghỉ phép năm, xin nghỉ phép, còn bao nhiêu ngày phép, phép tồn, cộng dồn phép, nghỉ phép có lương\n2: nghỉ đám cưới, nghỉ lấy vợ, nghỉ lấy chồng, nghỉ đám ma, nghỉ tang, tiền viếng\n3: thử việc bao lâu, hợp đồng thử việc, lương thử việc, thử việc mấy ngày, thời gian thử việc, thử việc giao hàng\n4: đi trễ, đi muộn bị phạt, muộn giờ, bị ghi muộn, đi làm trễ có bị trừ lương, vào ca trễ\n5: làm ở nhà, work from home, wfh, làm online, xin làm tại nhà, nghỉ làm ở nhà\n6: nghỉ sinh nhật, quà sinh nhật, phiếu quà, nửa ngày sinh nhật, được nghỉ ngày sinh nhật\n7: áo đồng phục, phát áo, mất thẻ ra vào, làm lại thẻ, thẻ bị mất, thẻ nhân viên\n8: khám sức khỏe, lịch khám sức khỏe, khám định kỳ, khám tổng quát, đi khám bệnh công ty\n9: giới thiệu bạn đi làm, rủ bạn vào làm, thưởng giới thiệu, bạn vào công ty, tiền giới thiệu nhân viên\n10: tiền xăng, phụ cấp xăng, tiền xăng xe máy tăng, bảng phụ cấp, tăng tiền xăng\n11: tiền nắng, phụ cấp nóng, nghỉ giữa trưa nắng, cảnh báo nắng nóng, nghỉ mát xe\n12: nộp tiền thu hộ, nộp tiền COD, nộp tiền cuối ngày, nộp tiền ngân hàng, hạn nộp tiền, chuyển tiền thu hộ",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "1c908ecbd87eb687": {
   "text": "3 5 10",
   "model": "claude-haiku-5-5",
@@ -222,6 +283,11 @@
  },
  "1cf0e4a75604ca7c": {
   "text": "{\"claims\": [{\"text\": \"Nếu vợ sinh con thứ hai, bạn được nghỉ 10 ngày làm việc.\", \"source\": 1, \"quote\": \"Trường hợp vợ sinh đôi hoặc vợ sinh con thứ hai thì được nghỉ 10 ngày làm việc.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "1dac7dca807796a3": {
+  "text": "{\"search\": \"Người lao động hủy bỏ thỏa thuận thử việc bất cứ lúc nào và không phải báo trước\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -256,6 +322,16 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "215b04e3f6de3459": {
+  "text": "{\"search\": \"Thời gian hưởng chế độ thai sản của lao động nữ khi sinh con\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "21b6f36c9246b0a3": {
+  "text": "{\"claims\": [{\"text\": \"Theo Bộ luật Lao động, khi ông nội mất bạn được nghỉ 1 ngày nhưng không hưởng lương, và phải báo cho người sử dụng lao động.\", \"source\": 1, \"quote\": \"khi ông nội, bà nội, ông ngoại, bà ngoại, anh, chị, em ruột chết\"}, {\"text\": \"Sổ tay Sao Mai Express chỉ ghi nghỉ 3 ngày hưởng nguyên lương khi bố mẹ hai bên, vợ chồng hoặc con mất, nên không có quy định nghỉ hưởng lương khi ông nội mất.\", \"source\": 2, \"quote\": \"Bố mẹ hai bên, vợ chồng, con mất được nghỉ 3 ngày hưởng nguyên lương\"}], \"missing\": \"Các đoạn tài liệu không nói rõ công ty có chính sách nghỉ hưởng lương riêng cho ông nội hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "21f25adec14809bd": {
   "text": "1 no\n2 no\n3 yes\n4 yes\n5 yes\n6 no",
   "model": "claude-haiku-5-5",
@@ -263,6 +339,11 @@
  },
  "22a7d999259ccd80": {
   "text": "1 no\n2 no\n3 yes\n4 yes\n5 yes\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "22ff77d49b423688": {
+  "text": "1: ai giúp hòa giải tranh chấp với công ty, phòng lao động hỗ trợ, nhờ nhà nước giúp kiện chủ, sở lao động tiếp nhận đơn, ai hướng dẫn khi có tranh chấp\n2: quyền khi đi kiện lao động, rút đơn kiện được không, đổi yêu cầu khi đang kiện, phải nộp giấy tờ gì, phải làm theo bản án\n3: đòi công ty đưa giấy tờ, ai được gọi người làm chứng, trưng cầu giám định là gì, cơ quan yêu cầu cung cấp chứng cứ\n4: hòa giải viên lao động là ai, ai bổ nhiệm hòa giải viên, tiêu chuẩn làm hòa giải viên, người hòa giải tranh chấp lao động\n5: trọng tài lao động là gì, hội đồng trọng tài gồm ai, ai bổ nhiệm trọng tài, nhiệm kỳ trọng tài bao lâu, thư ký hội đồng trọng tài\n6: cấm đình công khi đang kiện, không được hành động đơn phương, công ty không được sa thải lúc đang tranh chấp, cấm trả đũa khi kiện\n7: kiện công ty ở đâu, tranh chấp cá nhân giải quyết ở đâu, tòa án hay trọng tài khi kiện lương, ai xử tranh chấp của người lao động\n8: có phải hòa giải trước khi kiện không, bị sa thải kiện luôn được không, trường hợp khỏi hòa giải, tranh chấp bảo hiểm xã hội kiện thẳng\n9: khi nào đưa ra trọng tài lao động, thành lập ban trọng tài bao lâu, kiện trọng tài hay tòa, thời hạn trọng tài ra quyết định\n10: thời hiệu kiện lao động, hạn nộp đơn kiện, quá hạn có kiện được không, kiện trong bao lâu kể từ khi bị vi phạm\n11: tranh chấp quyền lợi tập thể, tập thể kiện công ty ở đâu, ai giải quyết kiện tập thể về quyền\n12: hòa giải tập thể không thành làm gì, đình công sau hòa giải tập thể, thủ tục tranh chấp tập thể về quyền, hết hạn hòa giải thì sao",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -276,6 +357,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "2552f69a91d74474": {
+  "text": "{\"claims\": [{\"text\": \"Thử việc ở văn phòng tối đa 45 ngày, theo sổ tay nhân viên Sao Mai Express, áp dụng cho nhân viên văn phòng có bằng cao đẳng trở lên, được hưởng 100% lương.\", \"source\": 1, \"quote\": \"Nhân viên văn phòng có bằng cao đẳng trở lên thử việc tối đa 45 ngày, hưởng 100% lương.\"}, {\"text\": \"Luật Lao động cho phép thời gian thử việc tối đa 60 ngày với công việc cần trình độ từ cao đẳng trở lên.\", \"source\": 2, \"quote\": \"Không quá 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên;\"}], \"missing\": \"Các tài liệu không nói rõ thời gian thử việc cho nhân viên văn phòng không có bằng cao đẳng trở lên.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "2584d7431ee24b4f": {
   "text": "1 yes\n2 no\n3 no\n4 yes\n5 no\n6 yes",
   "model": "claude-haiku-5-5",
@@ -283,6 +369,11 @@
  },
  "2637033a71dd14fe": {
   "text": "1 no\n2 yes\n3 yes\n4 yes\n5 no\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "278293d198d7a8e5": {
+  "text": "{\"claims\": [{\"text\": \"Không cần báo trước. Trong thời gian thử việc, mỗi bên có quyền hủy bỏ hợp đồng mà không cần báo trước.\", \"source\": 1, \"quote\": \"mỗi bên có quyền hủy bỏ hợp đồng thử việc hoặc hợp đồng lao động đã giao kết mà không cần báo trước\"}], \"missing\": \"\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -312,6 +403,11 @@
   "asked": "2026-12-24",
   "question": "Tài xế làm mất hàng của khách thì phải đền bao nhiêu?"
  },
+ "2a5839445a793ee2": {
+  "text": "{\"claims\": [{\"text\": \"Nếu công ty trả lương chậm vì lý do bất khả kháng thì việc chậm trả không được quá 30 ngày.\", \"source\": 1, \"quote\": \"thì không được chậm quá 30 ngày\"}, {\"text\": \"Nếu công ty trả lương chậm từ 15 ngày trở lên thì phải bồi thường cho bạn ít nhất bằng số tiền lãi của số tiền trả chậm, tính theo lãi suất tiền gửi có kỳ hạn 1 tháng của ngân hàng nơi công ty mở tài khoản trả lương.\", \"source\": 1, \"quote\": \"nếu trả lương chậm từ 15 ngày trở lên thì người sử dụng lao động phải đền bù\"}], \"missing\": \"Đoạn luật không nói rõ quyền lợi khi công ty trả lương chậm mà không do bất khả kháng, cũng như các quyền khác ngoài khoản bồi thường lãi.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "2a889394490cb9ad": {
   "text": "1 yes\n2 yes\n3 no\n4 yes\n5 yes\n6 no",
   "model": "claude-haiku-5-5",
@@ -333,6 +429,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "2b65ffb7ddd0f325": {
+  "text": "Nếu con tôi cưới thì được nghỉ mấy ngày?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "2c198f86cef78a8b": {
   "text": "{\"claims\": [{\"text\": \"Nếu bạn làm theo hợp đồng không xác định thời hạn, phải báo trước ít nhất 45 ngày.\", \"source\": 1, \"quote\": \"Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn;\"}, {\"text\": \"Nếu hợp đồng xác định thời hạn từ 12 đến 36 tháng, phải báo trước ít nhất 30 ngày.\", \"source\": 1, \"quote\": \"Ít nhất 30 ngày nếu làm việc theo hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng;\"}, {\"text\": \"Nếu hợp đồng xác định thời hạn dưới 12 tháng, phải báo trước ít nhất 3 ngày làm việc.\", \"source\": 1, \"quote\": \"Ít nhất 03 ngày làm việc nếu làm việc theo hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng;\"}], \"missing\": \"Câu hỏi không nói rõ loại hợp đồng của bạn, và đoạn văn không nêu thời hạn báo trước đối với một số ngành, nghề đặc thù theo quy định của Chính phủ.\"}",
   "model": "claude-haiku-5-5",
@@ -349,8 +450,18 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "2d4c2f5368b2cfc4": {
+  "text": "{\"claims\": [{\"text\": \"Tài xế chịu tiền phạt nếu lỗi do chính mình gây ra.\", \"source\": 1, \"quote\": \"Tài xế chịu tiền phạt do lỗi của mình.\"}, {\"text\": \"Công ty chịu tiền phạt nếu lỗi do xe hỏng, giấy tờ xe hết hạn hoặc do lịch công ty xếp.\", \"source\": 1, \"quote\": \"Lỗi do xe hỏng, giấy tờ xe hết hạn hoặc do lịch công ty xếp thì công ty chịu.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "2dbd39f00f067293": {
   "text": "{\"claims\": [], \"missing\": \"Các đoạn văn chỉ nêu đối tượng, điều kiện hưởng chế độ ốm đau và thủ tục xin nghỉ, không nêu tỷ lệ phần trăm lương được trả khi nghỉ ốm.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "2dd29cd8c6caeb92": {
+  "text": "1: công ty cho thuê lao động, báo bên thuê hằng tháng, nghĩa vụ với công nhân thuê lại, công ty cung ứng lao động, thông báo lương bảo hiểm cho bên thuê\n2: công nhân thuê lại đòi lương, công ty cho thuê nợ lương, bên thuê trả lương thay, công ty cho thuê không đóng bảo hiểm, công đoàn can thiệp lương thuê lại, tố cáo công ty cho thuê\n3: thương lượng tập thể, hội đồng thương lượng, thủ tục lập hội đồng thương lượng, bộ nội vụ hướng dẫn thương lượng, thương lượng với chủ, đàm phán lương tập thể\n4: hội đồng tiền lương, ai quyết định lương tối thiểu, thành lập hội đồng lương quốc gia, tăng lương tối thiểu vùng, chuyên gia tiền lương, cơ cấu hội đồng lương\n5: thêm ngày nghỉ lễ, ngày Tổ quốc ghi công nghỉ, ngày thương binh liệt sĩ nghỉ, ngày văn hóa Việt Nam nghỉ, lịch nghỉ lễ tết năm sau, thông báo nghỉ tết\n6: đăng ký nội quy lao động, nội quy lao động ở xã, ủy quyền đăng ký nội quy, chủ tịch xã đăng ký nội quy, nộp nội quy lao động, sở lao động nội quy\n7: chương trình an toàn vệ sinh lao động, an toàn lao động quốc gia, thủ tướng phê duyệt an toàn lao động, tai nạn lao động chương trình, vệ sinh lao động nhà nước, quy định an toàn xưởng\n8: người nước ngoài đi làm việc, lao động nước ngoài trình độ, sức khỏe lao động nước ngoài, giấy phép lao động tây, chuyên gia nước ngoài làm việc, tay nghề người nước ngoài\n9: báo đình công, thông báo đình công trước ngày, công đoàn báo đình công, nộp văn bản đình công, đình công phải báo trước bao lâu, thủ tục đình công\n10: nơi làm việc đóng cửa, công ty đóng cửa báo xã, xã nhận thông báo đóng cửa, nhà máy đóng cửa, đóng cửa xưởng thông báo, đóng cửa chỗ làm\n11: đình công sai thủ tục, đình công không hợp lệ, xử lý đình công trái luật, xã xử lý đình công, giải quyết đình công sau khi báo, hòa giải đình công\n12: thanh tra lao động, kiểm tra chấp hành luật lao động, ai thanh tra công ty, cơ quan kiểm tra lao động, sở lao động kiểm tra, luật thanh tra lao động",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -370,6 +481,21 @@
   "asked": "2026-12-24",
   "question": "Nhận người vào tập nghề thì công ty có phải đăng ký hoạt động giáo dục nghề nghiệp không?"
  },
+ "31626475e0d85520": {
+  "text": "{\"claims\": [{\"text\": \"Không. Theo thông báo, phụ cấp nắng nóng 30.000 đồng chỉ áp dụng từ 1/6 đến 31/8 hằng năm, và hôm nay là 24/12 nên không thuộc thời gian này.\", \"source\": 1, \"quote\": \"Từ 1 tháng 6 tới 31 tháng 8 hằng năm, ngày có cảnh báo nắng nóng gay gắt thì tài xế được thêm 30.000 đồng\"}], \"missing\": \"Thông báo không nói rõ cảnh báo nắng nóng ngoài tháng 6 đến tháng 8 có được xử lý theo cách khác hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "32a9808a2a047c90": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "32eb428cea9ce434": {
+  "text": "1: tuyển trẻ em đi làm, thuê con nít làm, nhận học sinh làm việc, hợp đồng lao động trẻ em, lao động nhí, tuyển trẻ vị thành niên\n2: giờ làm trẻ em, làm mấy tiếng một ngày con nít, làm thêm giờ học sinh, làm ca đêm vị thành niên, giờ làm lao động nhí, giới hạn giờ làm thanh thiếu niên\n3: việc cấm trẻ làm, việc nguy hiểm cho học sinh, cấm vác nặng thiếu niên, cấm cho con nít làm hóa chất, việc không được giao cho vị thành niên, công việc nặng nhọc thanh thiếu niên\n4: làm việc sau tuổi nghỉ hưu, người già còn đi làm, nhân viên lớn tuổi, rút ngắn giờ làm người lớn tuổi, làm bán thời gian người già, ông bà còn làm công ty\n5: ký hợp đồng người lớn tuổi, gia hạn hợp đồng người già, vừa lĩnh lương hưu vừa đi làm, làm việc cho người nghỉ hưu, cấm người già làm việc nặng, hợp đồng nhiều lần người lớn tuổi\n6: đi xuất khẩu lao động, đi Nhật làm, đi Đài Loan làm, làm cho công ty Tàu, làm việc cho người nước ngoài ở Việt Nam, làm trong khu công nghiệp FDI\n7: người nước ngoài đi làm ở Việt Nam, điều kiện xin việc cho người nước ngoài, visa làm việc, giấy phép lao động cho người Tây, chuyên gia nước ngoài đi làm, người Hàn làm ở Việt Nam\n8: tuyển người nước ngoài, tuyển chuyên gia nước ngoài, xin phép tuyển người Tây, nhà thầu thuê người nước ngoài, tuyển người Hàn vào làm quản lý, giải trình khi thuê người nước ngoài\n9: người nước ngoài không có giấy phép lao động, bị trục xuất, phạt công ty thuê người nước ngoài, xuất trình giấy phép lao động, bị đuổi về nước, công ty thuê chui người nước ngoài\n10: người nước ngoài không cần giấy phép lao động, miễn giấy phép làm việc, chủ công ty nước ngoài, chuyên gia ngắn hạn không xin giấy phép, góp vốn công ty không cần giấy phép, trưởng văn phòng đại diện nước ngoài\n11: thời hạn giấy phép lao động, giấy phép lao động hết hạn bao lâu, gia hạn giấy phép lao động, bao lâu thì xin lại giấy phép, giấy phép tối đa hai năm, gia hạn một lần\n12: giấy phép lao động mất hiệu lực, hết hạn giấy phép người nước ngoài, chấm dứt hợp đồng phải làm gì, công ty ngừng hoạt động thì giấy phép thế nào, làm sai nội dung giấy phép, giấy phép bị thu hồi",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "3330521a358e0e7c": {
   "text": "1 yes\n2 no\n3 no\n4 no\n5 yes\n6 no",
   "model": "claude-haiku-5-5",
@@ -380,6 +506,12 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Lương lúc thử việc ở văn phòng được bao nhiêu phần trăm?"
+ },
+ "33f057a293791319": {
+  "text": "{\"claims\": [{\"text\": \"Không được. Pháp luật cấm người sử dụng lao động yêu cầu người lao động phải đặt cọc bằng tiền hoặc tài sản khác để bảo đảm việc thực hiện hợp đồng lao động.\", \"source\": 17, \"quote\": \"Yêu cầu người lao động phải thực hiện biện pháp bảo đảm bằng tiền hoặc tài sản khác cho việc thực hiện hợp đồng lao động.\"}, {\"text\": \"Công ty phải giao kết hợp đồng lao động với nhân viên trước khi nhận họ vào làm việc.\", \"source\": 13, \"quote\": \"Trước khi nhận người lao động vào làm việc thì người sử dụng lao động phải giao kết hợp đồng lao động với người lao động.\"}], \"missing\": \"Các đoạn không nói gì về việc hoàn trả hay xử lý khoản tiền đã nộp nếu công ty đã thu.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Bắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?"
  },
  "363b5fb5aa47ad38": {
   "text": "{\"claims\": [{\"text\": \"Nếu bạn là lao động nam đang tham gia bảo hiểm xã hội bắt buộc, khi vợ sinh con bạn được nghỉ 5 ngày làm việc.\", \"source\": 2, \"quote\": \"a) 05 ngày làm việc;\"}, {\"text\": \"Nếu vợ phải phẫu thuật hoặc sinh con dưới 32 tuần tuổi thì bạn được nghỉ 7 ngày làm việc.\", \"source\": 2, \"quote\": \"b) 07 ngày làm việc khi vợ sinh con phải phẫu thuật hoặc sinh con dưới 32 tuần tuổi;\"}, {\"text\": \"Ngày bắt đầu nghỉ phải nằm trong 60 ngày kể từ ngày vợ sinh con.\", \"source\": 2, \"quote\": \"Ngày bắt đầu nghỉ việc hưởng chế độ thai sản quy định tại khoản 2 Điều này phải trong khoảng thời gian 60 ngày kể từ ngày vợ sinh con\"}], \"missing\": \"Không biết vợ bạn có sinh đôi, sinh con thứ mấy, hay có phẫu thuật không nên chưa xác định được mức nghỉ chính xác.\"}",
@@ -440,6 +572,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "39ae9de4471328c1": {
+  "text": "{\"claims\": [{\"text\": \"Tối đa là 36 giờ làm thêm mỗi tháng.\", \"source\": 1, \"quote\": \"Không quá 4 giờ mỗi ngày và 36 giờ mỗi tháng.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "39be685c28475b77": {
   "text": "Người sử dụng lao động có bố trí nhà trẻ hoặc dịch vụ giữ trẻ cho con của người lao động không?",
   "model": "claude-haiku-5-5",
@@ -462,6 +599,12 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "3bbd25a26a4c565f": {
+  "text": "{\"claims\": [{\"text\": \"Có, nếu công việc phù hợp. Em trai bạn 16 tuổi đã đủ tuổi lao động tối thiểu, nhưng vẫn là lao động chưa thành niên được bảo vệ đặc biệt.\", \"source\": 3, \"quote\": \"Độ tuổi lao động tối thiểu của người lao động là đủ 15 tuổi\"}, {\"text\": \"Người sử dụng lao động phải có sự đồng ý của cha, mẹ hoặc người giám hộ. Em chỉ được làm tối đa 8 giờ mỗi ngày và 40 giờ mỗi tuần.\", \"source\": 144, \"quote\": \"Khi sử dụng lao động chưa thành niên, người sử dụng lao động phải có sự đồng ý của cha, mẹ hoặc người giám hộ\"}, {\"text\": \"Một số công việc và nơi làm việc bị cấm với người từ 15 đến dưới 18 tuổi, ví dụ bảo trì máy móc, hàn kim loại, hoặc làm ở quán bar, karaoke.\", \"source\": 147, \"quote\": \"Cấm sử dụng người lao động từ đủ 15 tuổi đến chưa đủ 18 tuổi làm các công việc sau đây:\"}], \"missing\": \"Các đoạn tài liệu không nói về loại công việc cụ thể của em trai bạn, nên chưa xác định được công việc đó có thuộc diện bị cấm hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Em trai tôi 16 tuổi có đi làm hè được không?"
+ },
  "3bf6367b063970e1": {
   "text": "Người lao động bị tai nạn giao thông trong quá trình thực hiện công việc giao hàng thì được giải quyết thế nào?",
   "model": "claude-haiku-5-5",
@@ -473,19 +616,39 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "3d67e3e93391f4a1": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "3d9b1f7d9fd2780d": {
   "text": "6",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Công ty có chỗ gửi trẻ cho con nhân viên không?"
  },
+ "3dd352dfaecfe2ad": {
+  "text": "{\"done\": true}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "3e38fadd8793c842": {
   "text": "1 yes\n2 yes\n3 no\n4 yes\n5 no\n6 no",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "3e5f5b9063eb6182": {
+  "text": "1: hợp đồng vô hiệu, hợp đồng làm trái luật, ký hợp đồng sai, hợp đồng không có giá trị, hợp đồng bị hủy, hợp đồng không hợp lệ\n2: ai được hủy hợp đồng, kiện ra tòa hợp đồng lao động, tòa tuyên hợp đồng vô hiệu, quyền quyết định hợp đồng vô hiệu, tòa án có quyền gì\n3: hợp đồng vô hiệu thì sao, hủy hợp đồng có được lương không, quyền lợi khi hợp đồng vô hiệu, sửa hợp đồng bị hủy một phần, xử lý hợp đồng bị hủy\n4: đi làm cho công ty khác, bị đẩy sang công ty khác, công ty cho thuê người, lao động thuê ngoài, làm việc cho bên thứ ba, outsourcing\n5: thời gian thuê ngoài tối đa, thuê lại công nhân bao lâu, khi nào được thuê ngoài, thuê lao động thay người nghỉ sinh, thuê ngoài khi đột xuất, không được thuê ngoài khi nào\n6: công ty cung ứng nhân lực, giấy phép cho thuê lao động, ký quỹ công ty nhân lực, công ty thuê người cần giấy gì, thủ tục cấp phép cho thuê lại\n7: hợp đồng thuê lại, mẫu hợp đồng cung ứng lao động, hợp đồng với công ty nhân lực, nội dung hợp đồng thuê ngoài, giấy tờ thuê lại người\n8: trách nhiệm công ty nhân lực, công ty cho thuê phải làm gì, lương công nhân thuê ngoài, bảo đảm lương bằng nhân viên chính, quyền của công ty cho thuê\n9: công ty nhận người thuê phải làm gì, trách nhiệm bên thuê ngoài, nội quy cho công nhân thuê, chuyển chính thức từ thuê ngoài, phân biệt đối xử công nhân thuê ngoài\n10: công nhân thuê ngoài có quyền gì, khiếu nại công ty thuê, lương công nhân thuê ngoài, phải tuân kỷ luật công ty thuê, nghĩa vụ người đi thuê ngoài\n11: học nghề, đi học nghề, chứng chỉ tay nghề, học nâng bậc thợ, bằng nghề, phát triển kỹ năng nghề\n12: công ty có phải đào tạo không, kế hoạch đào tạo hằng năm, công ty phải cho học nghề, báo cáo đào tạo nhân viên, tiền đào tạo công nhân, đào tạo trước khi đổi việc",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "3ea6d19d3bd71692": {
   "text": "[1]",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "3eb5b0ab788a04a3": {
+  "text": "Nếu nhân viên làm mất hàng của khách bị cướp thì ai chịu trách nhiệm?",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -500,10 +663,21 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "3f5c60cf1abcea41": {
+  "text": "1: thương lượng nhiều công ty, họp chung nhiều doanh nghiệp, nhờ UBND tỉnh lập hội đồng, đàm phán chung nhiều công ty, thương lượng liên công ty, hội đồng đàm phán tập thể\n2: UBND tỉnh giúp đàm phán, tỉnh hỗ trợ thương lượng, tỉnh đào tạo đàm phán, nhà nước hỗ trợ công đoàn, tỉnh cung cấp số liệu lương, chính quyền can thiệp thương lượng\n3: thỏa ước tập thể là gì, hợp đồng tập thể, thỏa thuận tập thể công nhân, thỏa ước lao động, nội dung thỏa ước không trái luật, thỏa ước có lợi cho người lao động\n4: lấy ý kiến thỏa ước, bỏ phiếu thỏa ước, công nhân biểu quyết ký thỏa ước, ký thỏa ước ngành, thỏa ước phải được đa số đồng ý, quy trình ký thỏa ước\n5: gửi thỏa ước cho sở lao động, nộp thỏa ước, báo cáo thỏa ước với nhà nước, hạn nộp thỏa ước, đăng ký thỏa ước lao động, sở lao động nhận thỏa ước\n6: thỏa ước có hiệu lực từ khi nào, ngày bắt đầu thỏa ước, thỏa ước áp dụng cho ai, thời hạn thỏa ước tập thể, hết hiệu lực thỏa ước, hiệu lực thỏa ước công ty\n7: thỏa ước áp dụng người mới vào làm, phải làm theo thỏa ước, hợp đồng lao động cũ đổi theo thỏa ước, công ty chưa sửa quy định, thi hành thỏa ước tại công ty, ai cũng phải tuân thỏa ước\n8: công ty sáp nhập thỏa ước, chia tách công ty thỏa ước, bán công ty thỏa ước còn hiệu lực, chuyển nhượng tài sản thỏa ước, công ty mới có giữ thỏa ước không, đổi loại hình công ty thỏa ước\n9: thỏa ước nào có lợi hơn, mâu thuẫn giữa thỏa ước công ty và ngành, thỏa ước ngành hay thỏa ước công ty, công ty chưa có thỏa ước riêng, ưu tiên thỏa ước có lợi cho công nhân\n10: sửa thỏa ước tập thể, thay đổi nội dung thỏa ước, bổ sung thỏa ước, luật đổi thì sửa thỏa ước, quyền lợi trong lúc sửa thỏa ước, thương lượng sửa thỏa ước\n11: thỏa ước sắp hết hạn, gia hạn thỏa ước, kéo dài thỏa ước, ký thỏa ước mới khi hết hạn, thỏa ước cũ còn hiệu lực bao lâu, đàm phán trước khi hết hạn\n12: mở rộng thỏa ước cho công ty khác, áp dụng thỏa ước cả khu công nghiệp, thỏa ước ngành áp dụng toàn khu, nhà nước mở rộng thỏa ước, thỏa ước khu chế xuất, công ty cùng ngành phải theo thỏa ước",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "3f8f9c3fe7ca97dd": {
   "text": "9",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
+ },
+ "3fbc7c7368e1490a": {
+  "text": "{\"claims\": [{\"text\": \"Khi xảy ra tai nạn, bạn dừng xe; nếu có người bị thương thì gọi 115, sau đó gọi 113, rồi gọi tổng đài nội bộ 1080 trong 30 phút.\", \"source\": 222, \"quote\": \"Dừng xe, gọi 115 nếu có người bị thương, gọi 113, rồi gọi tổng đài nội bộ 1080 trong 30 phút.\"}, {\"text\": \"Chụp ảnh hiện trường trước khi dời xe nếu an toàn. Không tự thỏa thuận bồi thường thay công ty.\", \"source\": 222, \"quote\": \"Chụp ảnh hiện trường trước khi dời xe nếu an toàn. Không tự thoả thuận bồi thường thay công ty.\"}], \"missing\": \"Tài liệu không nói ai chịu chi phí thiệt hại khi đụng xe, hay cách xử lý nếu lỗi thuộc về bên khác.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Đang giao hàng mà bị đụng xe thì phải làm gì?"
  },
  "40fe1545c89faf67": {
   "text": "1",
@@ -531,6 +705,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Phụ cấp xăng của tài xế xe máy bây giờ là bao nhiêu?"
+ },
+ "43f498ae670402b0": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "4452ca2340c405e2": {
   "text": "1",
@@ -564,6 +743,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "452fed9c06828d7d": {
+  "text": "{\"search\": \"chế độ thai sản khi vợ sinh con thứ hai nam giới được nghỉ việc chăm sóc vợ sau sinh\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "45dd52a023d090a0": {
   "text": "6",
   "model": "claude-haiku-5-5",
@@ -574,6 +758,26 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "muon nghi viec phai bao truoc may ngay"
+ },
+ "478133b3784a6387": {
+  "text": "1: xin nghỉ việc theo nhóm công ty, rút khỏi hợp đồng tập thể ngành, vào thỏa ước chung nhiều công ty, công đoàn đồng ý mới rút\n2: hợp đồng tập thể bị hủy, thỏa ước vô hiệu, ký sai thẩm quyền, làm sai quy trình thương lượng\n3: tòa án hủy thỏa ước, ai quyết định thỏa ước vô hiệu, kiện thỏa ước tập thể\n4: thỏa ước bị hủy thì quyền lợi sao, hết hiệu lực thỏa ước xử lý thế nào, quyền lợi khi thỏa ước vô hiệu\n5: công ty trả tiền thương lượng thỏa ước, ai chịu chi phí ký thỏa ước, phí công bố thỏa ước tập thể\n6: lương tháng, bảng lương cơ bản, lương có phụ cấp, lương nam nữ như nhau\n7: lương tối thiểu vùng, lương tối thiểu theo giờ, mức lương tối thiểu năm nay, tăng lương tối thiểu\n8: hội đồng lương quốc gia, ai tư vấn tăng lương tối thiểu, tổ chức tư vấn lương nhà nước\n9: lập bảng lương, thang lương công ty, định mức sản lượng, tính định mức lao động\n10: trả lương tiền mặt hay chuyển khoản, công ty ép mua hàng bằng lương, không được giữ lương\n11: bảng kê lương, phiếu lương, tiền lương làm thêm giờ, trừ tiền lương, lương bằng ngoại tệ\n12: hình thức trả lương theo sản phẩm, trả lương qua ngân hàng, lương khoán, phí chuyển lương ngân hàng",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "47ea480548dc9c6e": {
+  "text": "{\"search\": \"lương thử việc không thấp hơn 85% mức lương của công việc\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "47f36821e2b20467": {
+  "text": "1: đổi tên bộ lao động, bộ lao động thành bộ nội vụ, sửa tên cơ quan lao động, cơ quan lao động tỉnh đổi tên, luật lao động sửa gì, thay tên cơ quan quản lý\n2: lái xe liên tục bao lâu, nghỉ giữa giờ lái xe, lái xe quá giờ, tài xế mệt phải nghỉ, giới hạn giờ lái, nghỉ giải lao khi chạy xe\n3: uống rượu rồi lái xe, bị đo nồng độ cồn, nhận ca say rượu, dùng điện thoại khi lái, bị đình ca, cầm điện thoại chạy xe\n4: xe đụng tai nạn làm gì, gọi cấp cứu khi tai nạn, va chạm giao thông, báo tai nạn công ty, chụp ảnh hiện trường, tự thương lượng bồi thường\n5: phạt nguội bị làm sao, ai trả tiền phạt giao thông, vi phạm tốc độ tiền phạt, xe hết đăng kiểm bị phạt, công ty có trả phạt không, phiếu phạt gửi về nhà\n6: chụp màn hình khách hàng, lưu số khách vào điện thoại, nhắn tin riêng khách, nhóm zalo khách hàng, gửi thông tin khách lên nhóm, gọi khách ngoài giao hàng\n7: lộ thông tin khách, báo rò rỉ dữ liệu, email báo mật, bị lộ số điện thoại khách, báo sự cố bảo mật, hạn báo lộ thông tin\n8: dán thông tin khách vào chatgpt, dùng chatgpt cho công việc, ai bên ngoài có được dùng không, trợ lý ai nội bộ, công cụ ai công ty, bảo mật khi dùng ai\n9: tiền ăn đi công tác, tiền khách sạn công tác, mức chi công tác, đi tỉnh được ăn bao nhiêu, phụ cấp công tác trưởng phòng, định mức khách sạn đi công tác\n10: đi công tác bằng gì, đi máy bay hay xe khách, đi xe máy cá nhân được tiền xăng, tiền xe đi công tác, vé máy bay công tác, cách tính tiền đi lại\n11: ứng tiền đi công tác, tạm ứng công tác, mẫu CT, xin ứng tiền trước khi đi, giấy đề nghị tạm ứng, ứng trước tiền công tác\n12: nộp hóa đơn công tác, hoá đơn khách sạn ghi mã số thuế, quên hóa đơn, thanh toán tiền công tác, hết hạn nộp hóa đơn, không được thanh toán sau thời gian",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "486633e38358aeaa": {
+  "text": "{\"claims\": [{\"text\": \"Theo quy định, lao động nam trong điều kiện bình thường nghỉ hưu từ đủ 60 tuổi 3 tháng vào năm 2021, và mỗi năm tăng thêm 3 tháng. Năm 2026 là đủ 61 tuổi 6 tháng.\", \"source\": 1, \"quote\": \"Kể từ năm 2021, tuổi nghỉ hưu của người lao động trong điều kiện lao động bình thường là đủ 60 tuổi 03 tháng đối với lao động nam\"}, {\"text\": \"Ngoài tuổi nghỉ hưu, người lao động phải có đủ 20 năm đóng bảo hiểm xã hội trở lên thì mới được hưởng lương hưu.\", \"source\": 2, \"quote\": \"khi nghỉ việc có đủ 20 năm đóng bảo hiểm xã hội trở lên thì được hưởng lương hưu\"}], \"missing\": \"Các đoạn không ghi sẵn mốc tuổi của năm 2026; con số 61 tuổi 6 tháng được tính từ quy định tăng 3 tháng mỗi năm, và không nói về trường hợp làm nghề nặng nhọc, độc hại được nghỉ sớm tối đa 5 tuổi.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "4917e9aa9648fda1": {
   "text": "Doanh nghiệp có bố trí phòng tập thể dục, thể thao cho người lao động tại nơi làm việc không?",
@@ -598,11 +802,22 @@
   "asked": "2026-12-24",
   "question": "Tôi sắp cưới vợ thì được nghỉ mấy ngày?"
  },
+ "4a53ebade9f7af1f": {
+  "text": "{\"claims\": [{\"text\": \"Khi bị đụng xe, trước hết phải dừng xe. Nếu có người bị thương thì gọi 115, sau đó gọi 113 và tổng đài nội bộ 1080 trong vòng 30 phút.\", \"source\": 3, \"quote\": \"Dừng xe, gọi 115 nếu có người bị thương, gọi 113, rồi gọi tổng đài nội bộ 1080 trong 30 phút.\"}, {\"text\": \"Nếu an toàn, chụp ảnh hiện trường trước khi dời xe.\", \"source\": 3, \"quote\": \"Chụp ảnh hiện trường trước khi dời xe nếu an toàn.\"}, {\"text\": \"Không tự thoả thuận bồi thường thay công ty.\", \"source\": 3, \"quote\": \"Không tự thoả thuận bồi thường thay công ty.\"}], \"missing\": \"Các đoạn tài liệu không nói ai chịu chi phí sửa xe hoặc tiền bồi thường trong trường hợp đụng xe.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Đang giao hàng mà bị đụng xe thì phải làm gì?"
+ },
  "4abb67be03dd4592": {
   "text": "1 4",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Nghỉ sinh xong quay lại thì có còn chỗ làm cũ không?"
+ },
+ "4adc3a3b9eb98561": {
+  "text": "{\"search\": \"tiền lương làm thêm giờ vào ban đêm ít nhất bằng 150% tiền lương\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "4ba0924a032b00fa": {
   "text": "5 1 7",
@@ -636,6 +851,17 @@
  },
  "4e17e953c80e232d": {
   "text": "2 1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "4ec35b16d24ed210": {
+  "text": "{\"claims\": [{\"text\": \"Không, công ty không trừ tiền vì đi muộn.\", \"source\": 33, \"quote\": \"Công ty không trừ tiền vì đi muộn.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Đi làm muộn có bị trừ tiền không?"
+ },
+ "4f07aa7e985238b9": {
+  "text": "{\"search\": \"thời hiệu xử lý kỷ luật lao động và hành vi vi phạm kỷ luật được quy định trong nội quy lao động\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -687,6 +913,16 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "52a81fc8e17f7476": {
+  "text": "{\"claims\": [{\"text\": \"Đi công tác Đà Nẵng, nhân viên được 200.000 đồng tiền ăn mỗi ngày.\", \"source\": 1, \"quote\": \"Đà Nẵng, Huế, Hải Phòng, Cần Thơ | 200.000 | 550.000 | 300.000 | 800.000\"}, {\"text\": \"Nếu là trưởng bộ phận, mức tiền ăn là 300.000 đồng mỗi ngày.\", \"source\": 1, \"quote\": \"Đà Nẵng, Huế, Hải Phòng, Cần Thơ | 200.000 | 550.000 | 300.000 | 800.000\"}], \"missing\": \"Câu hỏi không nói rõ bạn là nhân viên hay trưởng bộ phận, và tài liệu không nói gì về việc có áp dụng cho năm 2026 hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "52ab153d98b46681": {
+  "text": "1 right\n2 right\n3 right\n4 right\n5 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "532247a36247f14e": {
   "text": "Quy định nội bộ của công ty về số điện thoại liên lạc của Giám đốc là gì?",
   "model": "claude-haiku-5-5",
@@ -695,6 +931,11 @@
  },
  "542336a877eb2942": {
   "text": "10 5 8 7 1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "550f1ca7eebb9b48": {
+  "text": "{\"claims\": [{\"text\": \"Tài xế xe tải không được lái quá 4 giờ liên tục.\", \"source\": 1, \"quote\": \"Tài xế xe tải không lái quá 4 giờ liên tục\"}, {\"text\": \"Sau 4 giờ lái, tài xế phải nghỉ ít nhất 15 phút.\", \"source\": 1, \"quote\": \"Sau 4 giờ phải nghỉ ít nhất 15 phút.\"}], \"missing\": \"\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -709,17 +950,33 @@
   "asked": "2026-12-24",
   "question": "Quý III có ai bị kỷ luật?"
  },
+ "56f8116a4e30fd64": {
+  "text": "{\"claims\": [{\"text\": \"Không được. Người sử dụng lao động không được yêu cầu người lao động đặt cọc bằng tiền hoặc tài sản khác để bảo đảm việc thực hiện hợp đồng lao động.\", \"source\": 17, \"quote\": \"Yêu cầu người lao động phải thực hiện biện pháp bảo đảm bằng tiền hoặc tài sản khác cho việc thực hiện hợp đồng lao động.\"}, {\"text\": \"Công ty cũng không được giữ bản chính giấy tờ tùy thân, văn bằng hoặc chứng chỉ của người lao động.\", \"source\": 17, \"quote\": \"Giữ bản chính giấy tờ tùy thân, văn bằng, chứng chỉ của người lao động.\"}], \"missing\": \"Các đoạn không nói về khoản tiền mà công ty thu theo tên gọi khác, ví dụ phí đào tạo; mục này chỉ quy định về hoàn chi phí đào tạo trong hợp đồng đào tạo nghề.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "cty bat dat coc tien moi cho di lam dung ko"
+ },
  "577dcf6a445e60b8": {
   "text": "Không có trong tài liệu, anh chị hỏi phòng nhân sự giúp em.",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-23",
   "question": "Công ty có xe đưa đón nhân viên không?"
  },
+ "581aa66a4a141420": {
+  "text": "{\"claims\": [{\"text\": \"Có, công ty hỗ trợ mỗi nhân viên 4.000.000 đồng mỗi năm cho khoá học liên quan tới công việc.\", \"source\": 1, \"quote\": \"Mỗi nhân viên có 4.000.000 đồng mỗi năm cho khoá học liên quan tới công việc.\"}], \"missing\": \"Passage không nói rõ khoá học cụ thể nào được duyệt hay cách đăng ký hỗ trợ.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "586af11a9063d710": {
   "text": "Người sử dụng lao động có được thu tiền đặt cọc của người lao động trước khi nhận vào làm việc không?",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Bắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?"
+ },
+ "58c45ca24123123f": {
+  "text": "{\"claims\": [{\"text\": \"Để cho công ty khác thuê lại người lao động, doanh nghiệp của bạn phải có Giấy phép hoạt động cho thuê lại lao động và đã ký quỹ.\", \"source\": 1, \"quote\": \"Doanh nghiệp cho thuê lại lao động phải ký quỹ và được cấp Giấy phép hoạt động cho thuê lại lao động.\"}, {\"text\": \"Bạn và bên thuê lại phải ký hợp đồng cho thuê lại bằng văn bản, làm thành 02 bản và mỗi bên giữ 01 bản.\", \"source\": 3, \"quote\": \"Doanh nghiệp cho thuê lại lao động và bên thuê lại lao động phải ký kết hợp đồng cho thuê lại lao động bằng văn bản và được làm thành 02 bản, mỗi bên giữ 01 bản.\"}, {\"text\": \"Thời hạn cho thuê lại đối với mỗi người lao động tối đa là 12 tháng.\", \"source\": 4, \"quote\": \"Thời hạn cho thuê lại lao động đối với người lao động tối đa là 12 tháng.\"}], \"missing\": \"Các đoạn văn không nêu cụ thể thủ tục xin cấp Giấy phép, mức ký quỹ, hồ sơ cần nộp và danh mục công việc được cho thuê lại, vì các nội dung này do Chính phủ quy định.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "597eb2c259d53415": {
   "text": "8 1 10",
@@ -732,11 +989,21 @@
   "asked": "2026-12-24",
   "question": "Công ty có chỗ gửi trẻ cho con nhân viên không?"
  },
+ "59ab12a077b80452": {
+  "text": "Nếu tiền thu hộ bị thiếu thì sao?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "5a2f6a0c936a51dc": {
   "text": "{\"claims\": [], \"missing\": \"Đoạn tài liệu không nói về tỷ lệ phần trăm lương được hưởng khi nghỉ ốm.\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Nghỉ ốm thì được hưởng bao nhiêu phần trăm lương?"
+ },
+ "5cabef1dcf14767e": {
+  "text": "{\"claims\": [{\"text\": \"Sau khi đi công tác về, bạn phải nộp hóa đơn trong 7 ngày làm việc.\", \"source\": 1, \"quote\": \"Nộp hoá đơn trong 7 ngày làm việc sau khi về.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "5d0aef9aa3ed3d04": {
   "text": "10 7 5",
@@ -756,10 +1023,26 @@
   "asked": "2026-12-24",
   "question": "1 nam co bao nhieu ngay phep"
  },
+ "5e2d15ba3bb7811a": {
+  "text": "{\"claims\": [{\"text\": \"Theo lộ trình, lao động nam trong điều kiện lao động bình thường đủ 62 tuổi vào năm 2028 thì được nghỉ hưu.\", \"source\": 1, \"quote\": \"đủ 62 tuổi đối với lao động nam vào năm 2028\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "5e4aa223d1b40bed": {
   "text": "{\"claims\": [], \"missing\": \"Các đoạn tài liệu không có thông tin về số tháng đóng bảo hiểm xã hội cá nhân của bạn; cần tra cứu trong sổ bảo hiểm hoặc hồ sơ cơ quan bảo hiểm xã hội.\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
+ },
+ "613f782725e0533d": {
+  "text": "1: bị kỷ luật vì vi phạm, phạt đình công, đình công bất hợp pháp, bị đuổi vì nghỉ không lý do, bồi thường thiệt hại khi vi phạm, tòa tuyên đình công sai\n2: công ty ít nhân viên được miễn thủ tục, công ty siêu nhỏ, giảm thủ tục nhân sự, doanh nghiệp nhỏ không phải làm nhiều giấy tờ, miễn thủ tục lao động\n3: tuổi nghỉ hưu, lương hưu, đóng bảo hiểm lâu năm, sửa luật bảo hiểm xã hội, điều kiện hưởng lương hưu, sổ bảo hiểm xã hội\n4: bộ luật lao động mới có hiệu lực từ bao giờ, luật mới có hiệu lực năm nào, luật cũ hết hiệu lực, hợp đồng cũ còn áp dụng không, thời điểm bắt đầu áp dụng luật lao động\n5: học nghề miễn phí, công ty đào tạo tay nghề, nâng bậc thợ, thi chứng chỉ nghề, khóa học kỹ năng nghề, đào tạo nghề tại chỗ\n6: học việc, tập việc, thực tập tại công ty, học nghề tại nơi làm, thời gian tập nghề, công ty tuyển người vào học nghề\n7: nghỉ đẻ, nghỉ sinh con, nghỉ thai sản, nghỉ sinh đôi, chế độ thai sản, nghỉ trước khi sinh\n8: người nước ngoài không cần giấy phép lao động, chuyên gia nước ngoài, tây làm việc không cần giấy phép, góp vốn công ty nước ngoài, nước ngoài vào sửa máy gấp, trưởng văn phòng đại diện nước ngoài\n9: nghỉ lễ ngày văn hóa, nghỉ có lương ngày văn hóa, lễ văn hóa việt nam, vé bảo tàng miễn phí, ngày văn hóa có được nghỉ không, hoạt động văn hóa ngày lễ\n10: cho thuê lại lao động, công ty cho thuê nhân công, ký quỹ công ty cho thuê, công ty thuê người đi làm bên khác, công ty nhân lực thuê ngoài, thông báo hoạt động cho thuê\n11: chuyển công nhân cho công ty khác, bên thuê lại không được chuyển người, công nhân thuê ngoài bị đưa sang công ty khác, dùng người từ công ty không có phép, thuê người từ công ty trái phép\n12: ký quỹ công ty cho thuê lao động, thông báo hoạt động cho thuê, chấm dứt hoạt động cho thuê, danh mục công việc cho thuê, điều kiện công ty nhân lực, nghị định cho thuê lại",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "614e848abc69e343": {
+  "text": "{\"claims\": [{\"text\": \"Nếu đã nhận tiền giả rồi mới phát hiện, công ty chịu một nửa số tiền nếu tài xế báo trong ngày. Khi nghi ngờ tiền giả, tài xế nên từ chối nhận và gọi tổng đài nội bộ 1080.\", \"source\": 44, \"quote\": \"Đã nhận rồi mới phát hiện thì công ty chịu một nửa nếu báo trong ngày.\", \"missing\": \"Các tài liệu không nói rõ phần còn lại (một nửa) do ai chịu và điều gì xảy ra nếu tài xế không báo trong ngày.\"}]}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Lỡ nhận tiền giả của khách thì ai chịu?"
  },
  "6200e482b856761a": {
   "text": "{\"claims\": [{\"text\": \"Với đa số người lao động, công ty đóng 3% vào quỹ ốm đau và thai sản.\", \"source\": 1, \"quote\": \"a) 3% vào quỹ ốm đau và thai sản;\"}, {\"text\": \"Công ty đóng thêm 14% vào quỹ hưu trí và tử tuất, nên tổng cộng là 17% tiền lương đóng bảo hiểm xã hội.\", \"source\": 1, \"quote\": \"b) 14% vào quỹ hưu trí và tử tuất.\"}, {\"text\": \"Với một số đối tượng thuộc điểm đ và điểm e khoản 1 Điều 2, công ty đóng 22% vào quỹ hưu trí và tử tuất.\", \"source\": 1, \"quote\": \"Người sử dụng lao động hằng tháng đóng 22% tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc vào quỹ hưu trí và tử tuất\"}], \"missing\": \"Đoạn văn không nêu rõ nhân viên nào thuộc điểm đ và điểm e, nên không xác định được tỷ lệ áp dụng cho một nhân viên cụ thể.\"}",
@@ -776,6 +1059,12 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Tiền thu hộ phải nộp trước mấy giờ?"
+ },
+ "6321625c885afad1": {
+  "text": "{\"claims\": [], \"missing\": \"Các đoạn tài liệu không có thông tin nào về việc công ty có xe đưa đón nhân viên hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Công ty có xe đưa đón nhân viên không?"
  },
  "639cdb3ff4d36809": {
   "text": "7 2",
@@ -821,6 +1110,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "68081fa75430b4be": {
+  "text": "{\"claims\": [{\"text\": \"Không. Ngày 27/7 không nằm trong danh sách ngày lễ, tết được nghỉ làm việc và hưởng nguyên lương theo Bộ luật Lao động.\", \"source\": 2, \"quote\": \"Người lao động được nghỉ làm việc, hưởng nguyên lương trong những ngày lễ, tết sau đây:\"}, {\"text\": \"Nhân viên có thể nghỉ vào ngày này và được hưởng lương nếu dùng phép năm, vì phép năm được hưởng nguyên lương.\", \"source\": 1, \"quote\": \"Mỗi năm làm đủ 12 tháng được 14 ngày phép hưởng nguyên lương\"}, {\"text\": \"Lịch nghỉ hằng năm do người sử dụng lao động quy định sau khi tham khảo ý kiến người lao động, nên cần được công ty xếp lịch trước.\", \"source\": 3, \"quote\": \"Người sử dụng lao động có trách nhiệm quy định lịch nghỉ hằng năm sau khi tham khảo ý kiến của người lao động\"}], \"missing\": \"Các đoạn không có lịch nghỉ riêng của Sao Mai Express cho ngày 27/7, và không rõ 'này' là năm nào (hôm nay là 24/12/2026).\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "6889d60ef3f5be30": {
   "text": "1 2",
   "model": "claude-haiku-5-5",
@@ -832,8 +1126,23 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "692f119d04905ef7": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "694782a2fe24f0d2": {
   "text": "{\"claims\": [{\"text\": \"Người lao động nhận nuôi con nuôi dưới 06 tháng tuổi được nghỉ việc hưởng chế độ thai sản từ ngày giao nhận con nuôi đến khi con đủ 06 tháng tuổi.\", \"source\": 1, \"quote\": \"được nghỉ việc hưởng chế độ thai sản kể từ ngày giao nhận con nuôi cho đến khi con đủ 06 tháng tuổi\"}], \"missing\": \"Đoạn văn số 1 là bản luật có hiệu lực từ 2025-07-01, các đoạn có hiệu lực từ 2026-07-01 không nhắc lại quy định này.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "69d21548beb7c813": {
+  "text": "1: tuổi về hưu, khi nào được nghỉ hưu, về hưu năm nào, lương hưu đủ tuổi, nghỉ hưu bao nhiêu tuổi, về hưu sớm\n2: quyền lập công đoàn, vào công đoàn, thành lập công đoàn, quyền gia nhập hội, công đoàn công ty\n3: công đoàn cơ sở, công đoàn công ty, ban công đoàn, thành lập công đoàn ở đơn vị, giải thể công đoàn\n4: đăng ký tổ chức người lao động, lập hội trong công ty, thành lập tổ chức người lao động, thu hồi đăng ký hội, giải thể câu lạc bộ công nhân\n5: ban lãnh đạo công đoàn, bầu ban chấp hành, điều kiện làm cán bộ công đoàn, số thành viên tối thiểu, ứng cử ban lãnh đạo\n6: điều lệ công đoàn, nội dung điều lệ, vào ra tổ chức, biểu tượng hội, tôn chỉ mục đích hội\n7: công ty cấm sa thải người vào công đoàn, bị đuổi vì làm công đoàn, ép không vào công đoàn, phân biệt đối xử công đoàn, công ty trù dập cán bộ công đoàn\n8: quyền cán bộ công đoàn, thời gian làm công đoàn, cán bộ công đoàn được nghỉ việc, gặp công nhân trong giờ làm, quyền lợi chủ tịch công đoàn\n9: nghĩa vụ công ty với công đoàn, sa thải cán bộ công đoàn, thỏa thuận trước khi đuổi, công ty cản trở công đoàn, công ty phải tôn trọng công đoàn\n10: quyền của công đoàn, thương lượng tập thể, đối thoại nơi làm việc, công đoàn đình công, công đoàn góp ý lương thưởng, công đoàn đại diện khiếu nại\n11: tranh chấp lao động, tranh chấp với công ty, kiện công ty lương, tranh chấp cá nhân, tranh chấp tập thể, khiếu nại lao động\n12: giải quyết tranh chấp, hòa giải lao động, trọng tài lao động, nguyên tắc giải quyết tranh chấp, xử lý tranh chấp với chủ",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "6b0f4a1a6d96960c": {
+  "text": "1 right\n2 right\n3 right\n4 right\n5 right",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -842,6 +1151,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Tôi làm văn phòng, có được làm ở nhà không?"
+ },
+ "6c2fa1597923c5bb": {
+  "text": "1 right\n2 right\n3 right\n4 right\n5 partly",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "6d17aa64cf13060e": {
   "text": "1",
@@ -880,6 +1194,11 @@
   "asked": "2026-12-24",
   "question": "Mỗi năm tôi có bao nhiêu ngày phép?"
  },
+ "715f8b3e7051fcd0": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "7183a00a2891da69": {
   "text": "1 3",
   "model": "claude-haiku-5-5",
@@ -890,6 +1209,12 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Đang mang bầu thì công ty có được cho nghỉ việc không?"
+ },
+ "71c88b3042af980c": {
+  "text": "{\"claims\": [{\"text\": \"Khi hợp đồng chấm dứt, hai bên phải thanh toán đầy đủ các khoản tiền liên quan trong vòng 14 ngày làm việc kể từ ngày chấm dứt hợp đồng.\", \"source\": 48, \"quote\": \"Trong thời hạn 14 ngày làm việc kể từ ngày chấm dứt hợp đồng lao động, hai bên có trách nhiệm thanh toán đầy đủ\"}, {\"text\": \"Trong một số trường hợp đặc biệt, thời hạn này có thể kéo dài nhưng không quá 30 ngày.\", \"source\": 48, \"quote\": \"có thể kéo dài nhưng không được quá 30 ngày\"}], \"missing\": \"Không có thông tin về việc công ty có thuộc trường hợp được kéo dài thời hạn hay không, và không có quy định nội bộ nào về thời hạn trả tiền khi nghỉ việc.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Nghỉ hẳn rồi thì trong bao lâu công ty phải trả hết tiền cho tôi?"
  },
  "71d50c11efed7df7": {
   "text": "1 right\n2 right\n3 partly\n4 right\n5 right",
@@ -918,6 +1243,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "74332c321c8ab4e3": {
+  "text": "{\"claims\": [{\"text\": \"Nhân viên văn phòng có bằng cao đẳng trở lên được thử việc tối đa 45 ngày, hưởng 100% lương.\", \"source\": 1, \"quote\": \"Nhân viên văn phòng có bằng cao đẳng trở lên thử việc tối đa 45 ngày, hưởng 100% lương.\"}, {\"text\": \"Mức 45 ngày này nằm trong giới hạn pháp luật, vì Bộ luật Lao động cho phép tối đa 60 ngày với công việc cần trình độ cao đẳng trở lên.\", \"source\": 2, \"quote\": \"Không quá 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên;\"}], \"missing\": \"Các đoạn tài liệu không nêu thời gian thử việc cho nhân viên văn phòng chưa có bằng cao đẳng.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "750e9023f2554310": {
   "text": "2",
   "model": "claude-haiku-5-5",
@@ -929,13 +1259,38 @@
   "asked": "2026-12-24",
   "question": "Tôi muốn nghỉ việc thì phải báo trước bao nhiêu ngày?"
  },
+ "757ee374545780ba": {
+  "text": "1: nghỉ cưới, nghỉ lấy vợ, nghỉ lấy chồng, ngày nghỉ đám cưới, nghỉ phép cưới, xin nghỉ có lương cưới\n2: tiền tăng ca, làm thêm giờ tính lương, lương làm đêm, tăng ca ngày lễ, tiền OT, lương ngoài giờ\n3: ngừng việc không lương, cúp điện có được lương, máy hỏng nghỉ có lương, lương khi nghỉ việc do lỗi công ty\n4: lương qua cai thầu, người cai thầu không trả lương, công nhân thuê ngoài bị nợ lương, trung gian trả lương\n5: ứng lương, xin ứng lương trước, ứng tiền lương đi nghĩa vụ, ứng lương nghỉ phép, lương ứng trước\n6: công ty trừ lương, bị trừ lương, khấu trừ lương làm vỡ đồ, trừ lương bồi thường, công ty giữ tiền lương, trừ tối đa bao nhiêu phần trăm lương\n7: phụ cấp, trợ cấp, tăng lương bậc, lên lương, nâng bậc lương, chế độ khuyến khích, thưởng thâm niên\n8: tiền thưởng cuối năm, thưởng tết, quy chế thưởng, thưởng doanh thu, thưởng hiệu quả công việc, công ty thưởng gì\n9: giờ làm việc một ngày, làm mấy tiếng một ngày, ca làm 8 tiếng, làm 48 giờ tuần, giờ làm bình thường, giờ làm 10 tiếng\n10: giờ làm ban đêm, làm ca đêm từ mấy giờ, ca đêm 22h, tính giờ đêm\n11: làm thêm giờ, tăng ca có bắt buộc không, tăng ca tối đa mấy giờ, không muốn tăng ca, giới hạn giờ tăng ca, làm OT\n12: bắt đi làm thêm ngày nghỉ, công ty ép tăng ca, không được từ chối tăng ca, tăng ca khẩn cấp, làm thêm khi có thiên tai, huy động làm việc",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "75edc9d618c4c748": {
+  "text": "1: hiệu lực nội quy, nội quy có hiệu lực từ bao giờ, bao lâu mới có hiệu lực, nội quy dưới 10 người, đăng ký nội quy lao động\n2: bị kỷ luật, quy trình kỷ luật nhân viên, công ty phải chứng minh lỗi, có mặt khi kỷ luật, biên bản kỷ luật, không được phạt 2 lần\n3: thời hiệu kỷ luật, bị kỷ luật sau bao lâu, hết hạn xử lý kỷ luật, kỷ luật trong 6 tháng, kỷ luật trong 12 tháng, ra quyết định kỷ luật\n4: các hình thức kỷ luật, khiển trách là gì, cách chức, sa thải, kéo dài nâng lương, hình thức phạt lao động\n5: bị đuổi việc, sa thải khi nào, trộm cắp bị đuổi, đánh bạc sa thải, ma túy nơi làm việc, quấy rối tình dục sa thải\n6: xóa kỷ luật, xóa khiển trách, giảm thời hạn kỷ luật, hết kỷ luật sau bao lâu, sửa chữa được giảm kỷ luật\n7: công ty không được phạt tiền, cắt lương thay kỷ luật, cấm phạt tiền nhân viên, xử lý kỷ luật trái quy định, nhục mạ nhân viên\n8: tạm đình chỉ công việc, bị đình chỉ làm việc, tạm nghỉ chờ điều tra, đình chỉ bao lâu, tạm ứng 50% lương khi đình chỉ\n9: bồi thường làm hỏng máy, làm mất đồ công ty, đền tiền thiết bị, trừ lương bồi thường, làm vỡ hàng đền bao nhiêu\n10: cách tính bồi thường, mức bồi thường thiệt hại, đền bù bao nhiêu, hoàn cảnh gia đình khi bồi thường\n11: khiếu nại kỷ luật, không đồng ý bị kỷ luật, khiếu nại bồi thường, tranh chấp lao động, kiện công ty kỷ luật\n12: an toàn lao động, vệ sinh lao động, bảo hộ lao động, tai nạn lao động, quy định an toàn kho bãi",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "7717b46f67a10d13": {
+  "text": "{\"claims\": [{\"text\": \"Có, bạn được nghỉ 1 ngày khi con gái kết hôn.\", \"source\": 2, \"quote\": \"Con kết hôn được nghỉ 1 ngày.\"}, {\"text\": \"Theo luật, đây là ngày nghỉ việc riêng vẫn được hưởng nguyên lương, và bạn phải thông báo với công ty.\", \"source\": 1, \"quote\": \"Người lao động được nghỉ việc riêng mà vẫn hưởng nguyên lương và phải thông báo với người sử dụng lao động trong trường hợp sau đây:\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "7762a23a5cccc7d9": {
   "text": "1 yes\n2 no\n3 no\n4 no\n5 no\n6 yes",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "77c59f5f3ac5c9f4": {
+  "text": "{\"claims\": [{\"text\": \"Nếu làm đủ 3 năm thường xuyên cho một người sử dụng lao động, bạn được trợ cấp thôi việc, mỗi năm được nửa tháng tiền lương, tức khoảng 1,5 tháng lương.\", \"source\": 1, \"quote\": \"mỗi năm làm việc được trợ cấp một nửa tháng tiền lương\"}, {\"text\": \"Khoản trợ cấp này chỉ áp dụng khi hợp đồng chấm dứt theo các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34, nên việc tự nghỉ của bạn có được trợ cấp hay không còn phụ thuộc vào căn cứ chấm dứt đó.\", \"source\": 1, \"quote\": \"Khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34\"}], \"missing\": \"Đoạn luật không nói việc người lao động tự nghỉ việc có thuộc các trường hợp được hưởng trợ cấp hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "77cc98674abeef04": {
   "text": "1 yes\n2 yes\n3 no\n4 yes\n5 no\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "77fb236051a6eb8d": {
+  "text": "{\"claims\": [{\"text\": \"Có. Ngày 24 tháng 11 hằng năm là Ngày Văn hóa Việt Nam, và người lao động được nghỉ làm việc và hưởng nguyên lương.\", \"source\": 1, \"quote\": \"Ngày 24 tháng 11 hằng năm là Ngày Văn hóa Việt Nam; người lao động được nghỉ làm việc và hưởng nguyên lương.\"}], \"missing\": \"\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -949,6 +1304,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Quý III có ai bị kỷ luật?"
+ },
+ "79ed11dc127bbb78": {
+  "text": "{\"claims\": [{\"text\": \"Nhân viên đi công tác Đà Nẵng được 200.000 đồng tiền ăn một ngày.\", \"source\": 1, \"quote\": \"Đà Nẵng, Huế, Hải Phòng, Cần Thơ | 200.000 | 550.000\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "7a60dcce7e0e6484": {
   "text": "3 2 1",
@@ -997,8 +1357,18 @@
   "asked": "2026-12-24",
   "question": "me vo mat dc nghi may hom"
  },
+ "7e1a84df5970a63b": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "7e8396745bfba219": {
   "text": "{\"claims\": [{\"text\": \"Với nhóm đối tượng thông thường, công ty đóng 3% tiền lương làm căn cứ vào quỹ ốm đau và thai sản.\", \"source\": 1, \"quote\": \"a) 3% vào quỹ ốm đau và thai sản;\"}, {\"text\": \"Ngoài ra, công ty đóng 14% vào quỹ hưu trí và tử tuất, nên tổng cộng là 17% (3% + 14%).\", \"source\": 1, \"quote\": \"b) 14% vào quỹ hưu trí và tử tuất.\"}, {\"text\": \"Với nhóm đối tượng tại điểm đ và điểm e khoản 1 Điều 2, công ty chỉ đóng 22% vào quỹ hưu trí và tử tuất.\", \"source\": 1, \"quote\": \"Người sử dụng lao động hằng tháng đóng 22% tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc vào quỹ hưu trí và tử tuất\"}], \"missing\": \"Các đoạn văn không nói rõ phần người lao động đóng, không ghi con số tổng 17%, và không xác định nhân viên của bạn thuộc nhóm đối tượng nào.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "7e8abc4f52972466": {
+  "text": "1: chương trình an toàn lao động, chương trình vệ sinh lao động quốc gia, kế hoạch an toàn lao động tỉnh, chương trình atvsld, chính phủ làm chương trình gì\n2: công ty có trách nhiệm an toàn gì, nội quy an toàn phải làm theo, công nhân phải tuân thủ an toàn, quy trình an toàn chỗ làm, bảo hộ lao động trách nhiệm, tai nạn lao động ai chịu\n3: bình đẳng giới chỗ làm, quấy rối tình dục nơi làm việc, lao động nữ được ưu đãi, làm việc linh hoạt, làm việc tại nhà, phụ nữ đi làm quyền lợi\n4: công ty phải làm gì cho lao động nữ, nhà vệ sinh chỗ làm, nhà trẻ công ty, hỗ trợ gửi con, chị em công nhân quyền lợi, phòng tắm nơi làm\n5: không được tăng ca chị em, bầu được làm đêm không, cấm đi công tác xa bà bầu, mang thai làm ca đêm, nuôi con nhỏ không làm thêm giờ, bà bầu tăng ca\n6: bà bầu nghỉ việc theo bác sĩ, bầu được đơn phương nghỉ việc, giấy bác sĩ cho nghỉ việc, tạm hoãn hợp đồng bầu, mang thai xin nghỉ hợp đồng, bác sĩ xác nhận ảnh hưởng thai nhi\n7: nghỉ thai sản bao lâu, nghỉ sinh con mấy tháng, nghỉ đẻ, sinh con thứ hai nghỉ bao lâu, sinh đôi nghỉ thêm, nghỉ không lương sau sinh\n8: đi làm lại sau nghỉ sinh, giữ chỗ làm cũ sau sinh, về làm lại vị trí cũ, lương sau nghỉ thai sản, bị cho nghỉ khi sinh con, sau sinh được giữ việc không\n9: nghỉ chăm con ốm, bảo hiểm trợ cấp con ốm, nghỉ khám thai được tiền không, nghỉ phá thai trợ cấp, nghỉ triệt sản bảo hiểm, bảo hiểm xã hội thai sản con\n10: danh sách nghề ảnh hưởng sinh sản, công việc độc hại bà bầu, nghề nguy hiểm cho mang thai, công ty phải báo nguy hiểm công việc, bảo hộ khi làm việc độc hại, danh mục công việc cấm nữ\n11: lao động chưa thành niên, con nhỏ đi làm, làm việc tuổi vị thành niên, trẻ em đi làm, công việc cấm người chưa thành niên, người nhỏ tuổi đi làm\n12: sổ theo dõi lao động trẻ, cần cha mẹ đồng ý nhận con đi làm, kiểm tra sức khỏe người chưa thành niên, chăm sóc lao động trẻ, công việc phù hợp sức khỏe trẻ em, lao động vị thành niên quy định",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -1052,11 +1422,26 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "84f048eb22ac321f": {
+  "text": "{\"claims\": [{\"text\": \"Để cho công ty khác thuê lại người lao động, doanh nghiệp phải có Giấy phép hoạt động cho thuê lại lao động và phải ký quỹ.\", \"source\": 1, \"quote\": \"Doanh nghiệp cho thuê lại lao động phải ký quỹ và được cấp Giấy phép hoạt động cho thuê lại lao động.\"}, {\"text\": \"Doanh nghiệp và bên thuê lại phải ký hợp đồng cho thuê lại bằng văn bản, làm thành 02 bản, mỗi bên giữ 01 bản.\", \"source\": 3, \"quote\": \"phải ký kết hợp đồng cho thuê lại lao động bằng văn bản và được làm thành 02 bản, mỗi bên giữ 01 bản.\"}, {\"text\": \"Thời hạn cho thuê lại đối với mỗi người lao động tối đa là 12 tháng, và chỉ được thuê lại trong các trường hợp luật quy định.\", \"source\": 4, \"quote\": \"Thời hạn cho thuê lại lao động đối với người lao động tối đa là 12 tháng.\"}], \"missing\": \"Các điều kiện, mức ký quỹ và trình tự, thủ tục xin cấp Giấy phép không có trong các đoạn được cung cấp, vì Chính phủ sẽ quy định chi tiết.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "851adece8a1b4414": {
+  "text": "À, tiền ăn ca là bao nhiêu nhỉ?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "8575c71d77191c61": {
   "text": "{\"claims\": [{\"text\": \"Nghỉ ốm hai ngày thì phải nộp giấy chứng nhận nghỉ việc hưởng bảo hiểm xã hội. Nộp trong 5 ngày làm việc kể từ khi đi làm lại.\", \"source\": 1, \"quote\": \"phải nộp giấy chứng nhận nghỉ việc hưởng bảo hiểm xã hội trong 5 ngày làm việc kể từ khi đi làm lại\"}], \"missing\": \"\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Nghỉ ốm hai ngày thì cần nộp giấy gì?"
+ },
+ "85e21ef3ddaeed38": {
+  "text": "{\"claims\": [{\"text\": \"Có. Khi con đẻ hoặc con nuôi của bạn kết hôn, bạn được nghỉ 01 ngày và vẫn hưởng nguyên lương.\", \"source\": 1, \"quote\": \"b) Con đẻ, con nuôi kết hôn: nghỉ 01 ngày;\"}, {\"text\": \"Bạn phải thông báo với người sử dụng lao động trước khi nghỉ.\", \"source\": 1, \"quote\": \"Người lao động được nghỉ việc riêng mà vẫn hưởng nguyên lương và phải thông báo với người sử dụng lao động trong trường hợp sau đây:\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "86aeb07f56be3a59": {
   "text": "{\"claims\": [{\"text\": \"Quy định cho phép đi máy bay hạng phổ thông khi quãng đường công tác từ 300 km trở lên.\", \"source\": 1, \"quote\": \"Từ 300 km trở lên được đi máy bay hạng phổ thông.\"}], \"missing\": \"Đoạn tài liệu không ghi khoảng cách từ Hà Nội đến Sài Gòn, nên không khẳng định được chuyến này có đủ 300 km hay không.\"}",
@@ -1075,6 +1460,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Công ty cho đi học rồi tôi nghỉ sớm thì có phải trả lại tiền không?"
+ },
+ "88b710abef5dd6da": {
+  "text": "Thời gian thử việc tối đa đối với lương thử việc được bao nhiêu thì kéo dài bao lâu?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "8a0ba11f6679f5c7": {
   "text": "1 no\n2 no\n3 yes\n4 no\n5 no\n6 yes",
@@ -1098,6 +1488,11 @@
   "asked": "2026-12-24",
   "question": "dang ky tang ca o dau"
  },
+ "8d2c319e01f389e3": {
+  "text": "Đi làm muộn mấy phút thì bị trừ tiền lương?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "8d63b72068bcf68f": {
   "text": "3 5",
   "model": "claude-haiku-5-5",
@@ -1105,6 +1500,16 @@
  },
  "8e8c999616702885": {
   "text": "1 right\n2 right\n3 partly\n4 right\n5 partly",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "8ea438ff13bd7154": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "8ede105e64aaeaf2": {
+  "text": "1: thử việc bao lâu, thử việc tối đa mấy tháng, thử việc mấy lần, hợp đồng thử việc làm bao lâu, thử việc quản lý lâu nhất, thử việc được làm bao nhiêu ngày\n2: lương thử việc bao nhiêu, lương thử việc có bằng lương chính thức không, thử việc được trả mấy phần trăm, lương thử việc thấp nhất, thử việc có full lương không\n3: thử việc đạt thì sao, thử việc không đạt bị đuổi, công ty có báo kết quả thử việc không, hết thử việc có phải ký hợp đồng, hủy thử việc không cần báo trước\n4: làm việc khác hợp đồng, làm sai việc trong hợp đồng, đổi chỗ làm việc, địa điểm làm việc theo hợp đồng, người khác làm thay được không\n5: bị điều sang làm việc khác, chuyển bộ phận tạm thời, điều chuyển khi cháy hoặc dịch bệnh, làm việc khác quá lâu, không đồng ý điều chuyển có được không\n6: nghỉ không lương đi nghĩa vụ quân sự, tạm nghỉ việc khi bị giam, mang thai tạm nghỉ hợp đồng, đi cai nghiện nghỉ việc, hết thời gian tạm nghỉ phải đi làm lại\n7: hết nghỉ nghĩa vụ quân sự về làm lại, quay lại công ty sau khi nghỉ dài, thời hạn đến nơi làm sau nghỉ, công ty có phải nhận lại không, về làm lại trong bao lâu\n8: làm part time, làm ít giờ, làm bán thời gian có được lương không, làm không full time, công việc làm ngắn giờ quyền lợi\n9: đổi nội dung hợp đồng, sửa hợp đồng lao động, phụ lục hợp đồng, báo trước khi xin đổi hợp đồng, không đồng ý đổi hợp đồng thì sao\n10: hết hạn hợp đồng nghỉ việc, công ty cho nghỉ việc, thỏa thuận nghỉ việc, bị đuổi việc khi đi tù, nghỉ việc khi xong việc, các trường hợp kết thúc hợp đồng\n11: xin nghỉ việc phải báo trước bao lâu, nghỉ việc không báo trước, nghỉ việc đơn phương, báo nghỉ việc trước mấy ngày, nghỉ việc hợp đồng không thời hạn\n12: công ty đuổi việc khi nào, bị sa thải, bị cho thôi việc, công ty đơn phương chấm dứt hợp đồng, không hoàn thành công việc bị đuổi, ốm lâu bị cho nghỉ",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -1150,6 +1555,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "94e66d310055f9f6": {
+  "text": "{\"claims\": [{\"text\": \"Nhân viên văn phòng có bằng cao đẳng trở lên được thử việc tối đa 60 ngày, hưởng 85% lương.\", \"source\": 1, \"quote\": \"Nhân viên văn phòng có bằng cao đẳng trở lên thử việc tối đa 60 ngày, hưởng 85% lương.\"}, {\"text\": \"Bộ luật Lao động cũng quy định tối đa 60 ngày cho công việc có chức danh cần trình độ từ cao đẳng trở lên.\", \"source\": 2, \"quote\": \"Không quá 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên;\"}], \"missing\": \"Các đoạn văn không nói thời gian thử việc tối đa của nhân viên văn phòng chưa có bằng cao đẳng.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "953d3b451adad56e": {
   "text": "1 right\n2 right\n3 right\n4 right\n5 right",
   "model": "claude-haiku-5-5",
@@ -1167,6 +1577,11 @@
  },
  "962f0cd2d01c8c4a": {
   "text": "2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "9674a71ef629eb06": {
+  "text": "{\"search\": \"Trách nhiệm bồi thường thiệt hại của người lao động gây thiệt hại tài sản của người sử dụng lao động\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -1202,6 +1617,16 @@
   "asked": "2026-12-24",
   "question": "Nghỉ ốm thì được hưởng bao nhiêu phần trăm lương?"
  },
+ "97d0a23d06b50acc": {
+  "text": "1: nghỉ giữa ca, nghỉ giải lao, nghỉ ăn trưa, nghỉ giữa giờ, nghỉ bao lâu trong ngày, nghỉ 30 phút\n2: nghỉ giữa 2 ca, đổi ca nghỉ bao lâu, ca đêm nghỉ trước ca sáng, nghỉ chuyển ca\n3: nghỉ một ngày trong tuần, ngày nghỉ hàng tuần, nghỉ chủ nhật, nghỉ bù, nghỉ trùng lễ\n4: nghỉ lễ, nghỉ tết, nghỉ 30/4, nghỉ quốc khánh, nghỉ giỗ tổ, nghỉ tết dương lịch\n5: nghỉ phép năm, bao nhiêu ngày phép, phép năm, nghỉ phép có lương, ngày phép không lương\n6: thêm ngày phép, nghỉ phép thâm niên, làm lâu năm được thêm ngày phép, cứ 5 năm thêm phép\n7: nghỉ cưới, nghỉ lấy vợ, nghỉ đám ma, nghỉ việc riêng, nghỉ khi có tang, nghỉ không lương ông bà chết\n8: lái xe nghỉ thế nào, tài xế giờ làm, thợ lặn giờ nghỉ, nghỉ ca đặc biệt, giờ làm công việc đặc thù\n9: kỷ luật lao động là gì, nội quy có phải kỷ luật không, vi phạm giờ giấc, tuân thủ quy định công ty\n10: nội quy công ty, bảng nội quy, viết nội quy, nội quy lao động là gì, quy định trong công ty\n11: đăng ký nội quy, nộp nội quy sở lao động, nội quy phải đăng ký ở đâu, thủ tục nội quy\n12: hồ sơ đăng ký nội quy, giấy tờ nộp nội quy, cần những giấy gì nộp sở lao động",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "981090e204fd4f9e": {
+  "text": "{\"claims\": [{\"text\": \"Hai ca làm việc phải cách nhau ít nhất 12 giờ.\", \"source\": 2, \"quote\": \"Hai ca phải cách nhau ít nhất 12 giờ.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "990bfd6f71bd053a": {
   "text": "1 right\n2 right\n3 right\n4 wrong",
   "model": "claude-haiku-5-5",
@@ -1209,6 +1634,17 @@
  },
  "9936fc23b76935a4": {
   "text": "1 no\n2 yes\n3 no\n4 no\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "996670dba3644f03": {
+  "text": "{\"claims\": [{\"text\": \"Làm việc ban đêm từ 22 giờ tới 6 giờ được cộng thêm 35%.\", \"source\": 16, \"quote\": \"Làm ban đêm từ 22 giờ tới 6 giờ được cộng thêm 35%\"}, {\"text\": \"Nếu làm thêm giờ vào ban đêm thì được cộng thêm 20% nữa.\", \"source\": 16, \"quote\": \"làm thêm giờ vào ban đêm thì cộng thêm 20% nữa\"}], \"missing\": \"Các đoạn không nói rõ mức 20% có cộng dồn với 35% hay không, và không nói riêng việc chạy hàng có được tính là làm ban đêm hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Chạy hàng sau 10 giờ đêm được cộng thêm bao nhiêu phần trăm?"
+ },
+ "99a358d892d0cf94": {
+  "text": "1: đóng cửa công ty tạm thời, nghỉ việc vì đóng cửa, thông báo đóng xưởng, công ty đóng cửa tạm, niêm yết thông báo, báo cho chính quyền\n2: không được đình công, cấm đình công trước 12 giờ, đình công xong đi làm lại, đóng cửa khi đang đình công\n3: đình công có được lương không, lương ngừng việc, nghỉ đình công mất lương, công nhân đình công không lương, thưởng đình công\n4: cấm dọa nạt công nhân đình công, cấm đuổi người đình công, ép đi làm khi đình công, trả thù người đình công, đánh nhau khi đình công, phá máy móc đình công\n5: chỗ nào không được đình công, cấm đình công quốc phòng, đình công bệnh viện, cấm đình công nhà máy quan trọng, khu vực cấm đình công\n6: hoãn đình công, ngừng đình công, chủ tịch tỉnh hoãn đình công, đình công gây thiệt hại kinh tế, ra lệnh dừng đình công\n7: đình công sai trình tự, đình công không đúng thủ tục, xử lý đình công trái luật, huyện giải quyết đình công trong 12 giờ, đình công bất hợp pháp\n8: quản lý nhà nước lao động là gì, luật lao động do ai ban hành, thống kê cung cầu lao động, chính sách tiền lương nhà nước, cấp nghề chứng chỉ bắt buộc\n9: ai quản lý lao động, bộ lao động quản lý gì, ủy ban nhân dân quản lý lao động, trách nhiệm cơ quan nhà nước lao động, chính phủ quản lý lao động\n10: thanh tra lao động làm gì, điều tra tai nạn lao động, khiếu nại tố cáo lao động, kiểm tra luật lao động, thanh tra an toàn vệ sinh\n11: thanh tra chuyên ngành lao động, luật thanh tra lao động, thanh tra an toàn lao động theo luật nào, kiểm tra chuyên ngành lao động\n12: thanh tra viên có quyền gì, kiểm tra đột xuất không báo trước, thanh tra vào công ty không báo, quyền thanh tra lao động, thanh tra khẩn cấp nơi làm việc",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -1234,17 +1670,33 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "9c1774bbd5886c4a": {
+  "text": "{\"claims\": [{\"text\": \"Nếu cúp điện không do lỗi của công ty và việc ngừng làm kéo dài từ 14 ngày làm việc trở xuống, tiền lương ngừng việc được thỏa thuận nhưng không thấp hơn mức lương tối thiểu.\", \"source\": 1, \"quote\": \"Trường hợp ngừng việc từ 14 ngày làm việc trở xuống thì tiền lương ngừng việc được thỏa thuận không thấp hơn mức lương tối thiểu;\"}, {\"text\": \"Nếu cúp điện là do lỗi của người sử dụng lao động, bạn được trả đủ tiền lương theo hợp đồng lao động.\", \"source\": 1, \"quote\": \"Nếu do lỗi của người sử dụng lao động thì người lao động được trả đủ tiền lương theo hợp đồng lao động;\"}], \"missing\": \"Đoạn luật không nói cách tính tiền lương cho một ngày cụ thể, cũng không nói ai xác định nguyên nhân cúp điện trong thực tế.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "9cbe07eb204b3e61": {
   "text": "1 2",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Sinh con được nhận bao nhiêu tiền thai sản?"
  },
+ "9cee2aaf09ac3d49": {
+  "text": "{\"claims\": [{\"text\": \"Theo Bộ luật Lao động, người lao động được nghỉ 11 ngày lễ, Tết hưởng nguyên lương mỗi năm (Tết Dương lịch 1, Tết Âm lịch 5, Ngày Chiến thắng 1, Quốc tế lao động 1, Quốc khánh 2, Giỗ Tổ Hùng Vương 1).\", \"source\": 112, \"quote\": \"Người lao động được nghỉ làm việc, hưởng nguyên lương trong những ngày lễ, tết sau đây:\"}, {\"text\": \"Từ 1/7/2026, Ngày Văn hóa Việt Nam (24/11) cũng được nghỉ hưởng nguyên lương, nên năm nay tổng cộng là 12 ngày.\", \"source\": 221, \"quote\": \"Ngày 24 tháng 11 hằng năm là Ngày Văn hóa Việt Nam; người lao động được nghỉ làm việc và hưởng nguyên lương.\"}], \"missing\": \"Ngày cụ thể của Tết Âm lịch và ngày nghỉ bù Quốc khánh năm 2026 không có trong các đoạn, vì Thủ tướng quyết định hằng năm.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Năm nay được nghỉ lễ, Tết tất cả bao nhiêu ngày?"
+ },
  "9d2c508b67bc0388": {
   "text": "2",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "cod nop truoc may gio"
+ },
+ "9f725173c05b95eb": {
+  "text": "{\"claims\": [{\"text\": \"Sinh con đầu lòng, lao động nữ được nghỉ thai sản tổng cộng 06 tháng, tính cả thời gian trước và sau khi sinh. Thời gian nghỉ trước khi sinh không quá 02 tháng.\", \"source\": 1, \"quote\": \"Lao động nữ được nghỉ thai sản trước và sau khi sinh con là 06 tháng\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "9f99b94afa055e00": {
   "text": "1 5 2",
@@ -1262,6 +1714,16 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "ca ngay 8 tieng giua ca dc nghi bao nhieu phut"
+ },
+ "a0d628883f5dda60": {
+  "text": "{\"search\": \"nghỉ việc riêng có lương khi kết hôn\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "a13d608c889a2753": {
+  "text": "{\"search\": \"xử lý kỷ luật người lao động đi làm muộn\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "a17b16d5518b1e67": {
   "text": "0",
@@ -1289,6 +1751,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "a45a15fa4bef5911": {
+  "text": "{\"claims\": [{\"text\": \"Có, khi xin nghỉ phải báo trước. Nghỉ 1 ngày thì báo trước ít nhất 1 ngày làm việc.\", \"source\": 1, \"quote\": \"Nghỉ 1 ngày báo trước ít nhất 1 ngày làm việc.\"}, {\"text\": \"Nghỉ từ 2 đến 4 ngày thì báo trước 5 ngày làm việc.\", \"source\": 1, \"quote\": \"Nghỉ 2 tới 4 ngày báo trước 5 ngày làm việc.\"}, {\"text\": \"Nghỉ từ 5 ngày trở lên thì báo trước 15 ngày làm việc.\", \"source\": 1, \"quote\": \"Nghỉ từ 5 ngày trở lên báo trước 15 ngày làm việc.\"}], \"missing\": \"Các đoạn văn không nói rõ quy định báo trước có áp dụng giống nhau cho nhân viên đang thử việc hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "a4a3e9b75d437203": {
   "text": "1",
   "model": "claude-haiku-5-5",
@@ -1296,6 +1763,11 @@
  },
  "a4a73af09ab3653c": {
   "text": "4",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "a4f4b1e6abd0d55f": {
+  "text": "{\"claims\": [{\"text\": \"Theo Bộ luật Lao động, cứ đủ 05 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm được tăng thêm 01 ngày.\", \"source\": 1, \"quote\": \"Cứ đủ 05 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm của người lao động\"}, {\"text\": \"Sổ tay Sao Mai Express quy định 14 ngày phép mỗi năm cho người làm đủ 12 tháng, cao hơn mức 12 ngày của luật.\", \"source\": 2, \"quote\": \"Mỗi năm làm đủ 12 tháng được 14 ngày phép hưởng nguyên lương, cao hơn mức 12 ngày của luật.\"}], \"missing\": \"Sổ tay công ty không nói rõ ngày phép tăng thêm theo thâm niên có được cộng vào 14 ngày phép hay không.\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -1338,6 +1810,11 @@
   "asked": "2026-12-24",
   "question": "Chạy hàng sau 10 giờ đêm được cộng thêm bao nhiêu phần trăm?"
  },
+ "aab9eed11d6b6d2f": {
+  "text": "{\"claims\": [{\"text\": \"Theo Bộ luật Lao động, cứ làm đủ 5 năm cho một người sử dụng lao động thì được tăng thêm 1 ngày phép năm.\", \"source\": 1, \"quote\": \"Cứ đủ 05 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm\"}, {\"text\": \"Sổ tay của Sao Mai Express quy định mỗi năm làm đủ 12 tháng được 14 ngày phép hưởng nguyên lương, cao hơn mức 12 ngày của luật.\", \"source\": 2, \"quote\": \"Mỗi năm làm đủ 12 tháng được 14 ngày phép hưởng nguyên lương, cao hơn mức 12 ngày của luật.\"}], \"missing\": \"Sổ tay không nói rõ việc tăng thêm 1 ngày theo thâm niên có áp dụng thêm vào 14 ngày phép của công ty hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "abb0ab96ddf25c3c": {
   "text": "{\"claims\": [{\"text\": \"Nếu hợp đồng hết hạn mà bạn vẫn đi làm, hai bên phải ký hợp đồng mới trong vòng 30 ngày kể từ ngày hết hạn. Trong thời gian chưa ký, quyền và nghĩa vụ của hai bên vẫn theo hợp đồng cũ.\", \"source\": 1, \"quote\": \"Trong thời hạn 30 ngày kể từ ngày hợp đồng lao động hết hạn, hai bên phải ký kết hợp đồng lao động mới\"}, {\"text\": \"Nếu quá 30 ngày mà hai bên vẫn chưa ký hợp đồng mới, hợp đồng cũ sẽ trở thành hợp đồng không xác định thời hạn.\", \"source\": 1, \"quote\": \"thì hợp đồng đã giao kết theo quy định tại điểm b khoản 1 Điều này trở thành hợp đồng lao động không xác định thời hạn\"}, {\"text\": \"Hợp đồng xác định thời hạn mới chỉ được ký thêm một lần. Nếu bạn tiếp tục làm việc sau đó, phải ký hợp đồng không xác định thời hạn.\", \"source\": 1, \"quote\": \"cũng chỉ được ký thêm 01 lần, sau đó nếu người lao động vẫn tiếp tục làm việc thì phải ký kết hợp đồng lao động không xác định thời hạn\"}], \"missing\": \"Các đoạn không nói về các trường hợp ngoại lệ được nêu trong Điều 20 và không nói về hợp đồng thuộc loại khác ngoài điểm b khoản 1 Điều 20.\"}",
   "model": "claude-haiku-5-5",
@@ -1377,6 +1854,16 @@
   "asked": "2026-12-24",
   "question": "Bắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?"
  },
+ "b1495fa03cad0a07": {
+  "text": "{\"claims\": [{\"text\": \"Các passage được cung cấp không nói cách tính thuế thu nhập cá nhân. Passage này chỉ quy định về mức khấu trừ tiền lương hằng tháng, tối đa 30% sau khi trích các khoản bảo hiểm và thuế thu nhập cá nhân.\", \"source\": 1, \"quote\": \"Mức khấu trừ tiền lương hằng tháng không được quá 30% tiền lương thực trả hằng tháng của người lao động sau khi trích nộp các khoản bảo hiểm xã hội bắt buộc, bảo hiểm y tế, bảo hiểm thất nghiệp, thuế thu nhập cá nhân.\", \"source_note\": \"passage 1, Điều 102 khoản 3\"}], \"missing\": \"Cách tính thuế thu nhập cá nhân (biểu thuế, mức giảm trừ, cách tính thu nhập chịu thuế) không có trong các passage.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "b1bb8eab922b5863": {
+  "text": "{\"claims\": [{\"text\": \"Có, nếu bạn làm việc thường xuyên từ đủ 12 tháng trở lên thì được trợ cấp thôi việc, mỗi năm làm việc được nửa tháng tiền lương. Với 3 năm, bạn được khoảng 1,5 tháng lương.\", \"source\": 1, \"quote\": \"mỗi năm làm việc được trợ cấp một nửa tháng tiền lương\"}, {\"text\": \"Tiền lương để tính là bình quân 6 tháng liền kề trước khi bạn thôi việc.\", \"source\": 1, \"quote\": \"Tiền lương để tính trợ cấp thôi việc là tiền lương bình quân của 06 tháng liền kề theo hợp đồng lao động trước khi người lao động thôi việc.\"}, {\"text\": \"Bạn không được trợ cấp thôi việc nếu đủ điều kiện hưởng lương hưu theo luật bảo hiểm xã hội.\", \"source\": 1, \"quote\": \"trừ trường hợp đủ điều kiện hưởng lương hưu theo quy định của pháp luật về bảo hiểm xã hội\"}], \"missing\": \"Đoạn luật không nói rõ lý do nghỉ việc của bạn có thuộc các trường hợp được trợ cấp hay không, và cách tính thời gian đóng bảo hiểm thất nghiệp cần được xem thêm.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "b2030ab72aa2a07c": {
   "text": "{\"claims\": [{\"text\": \"Có. Nếu bạn thuộc đối tượng được nêu trong Điều 64 khoản 1 và có từ đủ 15 năm đóng bảo hiểm xã hội bắt buộc trở lên, thì 16 năm đóng đáp ứng điều kiện này.\", \"source\": 1, \"quote\": \"có thời gian đóng bảo hiểm xã hội bắt buộc từ đủ 15 năm trở lên thì được hưởng lương hưu\"}, {\"text\": \"Bạn còn phải đủ tuổi nghỉ hưu theo Bộ luật Lao động thì mới được nhận lương hưu theo trường hợp này.\", \"source\": 1, \"quote\": \"Đủ tuổi nghỉ hưu theo quy định tại khoản 2 Điều 169 của Bộ luật Lao động;\"}], \"missing\": \"Các đoạn văn không ghi rõ tuổi nghỉ hưu cụ thể và không xác định bạn có thuộc nhóm đối tượng được áp dụng hay không.\"}",
   "model": "claude-haiku-5-5",
@@ -1393,6 +1880,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "b3bcf1f896bab112": {
+  "text": "{\"claims\": [{\"text\": \"Nghỉ 3 ngày thì trưởng bộ phận duyệt đơn, vì quy định áp dụng cho nghỉ tới 3 ngày.\", \"source\": 1, \"quote\": \"Tới 3 ngày do trưởng bộ phận duyệt.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "b403be77fc131cc2": {
   "text": "2",
   "model": "claude-haiku-5-5",
@@ -1401,6 +1893,11 @@
  },
  "b41c3580a51724db": {
   "text": "9 4 3 6 1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "b487c01b34d409fd": {
+  "text": "1: nộp đơn nghỉ ở đâu, xin nghỉ trên app, đăng đơn nghỉ phép, không có tài khoản xin nghỉ, giấy xin nghỉ phòng nhân sự, app nội bộ đơn từ\n2: báo nghỉ trước mấy hôm, xin nghỉ phải báo sớm, nghỉ dài ngày báo trước bao lâu, xin nghỉ trước mấy ngày làm, báo trước khi nghỉ phép\n3: nghỉ ốm sáng nay, nhắn báo ốm, ốm đột xuất không đi làm, giấy ốm bảo hiểm, nộp giấy nghỉ ốm khi nào, ốm nghỉ mấy ngày phải có giấy\n4: ai duyệt đơn nghỉ, sếp nào ký đơn nghỉ, quản lý duyệt phép, đơn chưa ai trả lời, đơn treo không duyệt, chi nhánh duyệt đơn xin nghỉ\n5: mùa cao điểm xin nghỉ, cuối năm nghỉ tết được không, tổ giao hàng nghỉ cùng lúc, hết suất nghỉ tết, đông hàng không cho nghỉ, nghỉ phép tết giới hạn\n6: thứ bảy đi làm không, giờ làm văn phòng, buổi sáng thứ bảy làm, mấy giờ vào làm văn phòng, giờ nghỉ trưa văn phòng, lịch làm việc khối văn phòng\n7: phép năm còn bao nhiêu, ngày phép tồn, nghỉ phép có lương, không nghỉ hết phép, phép dư đổi ra tiền, làm đủ năm được nghỉ phép\n8: nghỉ đám cưới, nghỉ khi bố mẹ mất, nghỉ đám ma, nghỉ tang vợ chồng con, nghỉ hiếu có lương, xin nghỉ làm đám\n9: thử việc bao lâu, hết thử việc, lương thử việc, thử việc kho hàng, thử việc văn phòng có bằng cấp, thời gian thử việc giao hàng\n10: đi trễ bị phạt, đi muộn bị nhắc, vào ca trễ, đi trễ nhiều lần, giấy nhắc đi muộn, trễ giờ quá lâu bị gì\n11: làm ở nhà được không, làm online, mang laptop về nhà làm, làm remote, work from home, làm việc tại nhà cuối tuần\n12: tan làm mấy giờ, cuối tuần có đi làm không, giờ làm kho giao hàng, lịch ca chi nhánh, tổng giờ làm trong tuần, nghỉ trưa văn phòng dài hơn",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -1421,11 +1918,26 @@
   "asked": "2026-12-24",
   "question": "Phụ cấp xăng của tài xế xe máy bây giờ là bao nhiêu?"
  },
+ "b6312af42f8a08c6": {
+  "text": "{\"search\": \"Hình thức xử lý kỷ luật lao động khiển trách, kéo dài thời hạn nâng lương, chuyển làm công việc khác, cách chức, sa thải\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "b68848cea725154a": {
+  "text": "{\"claims\": [{\"text\": \"Mỗi tháng, công ty chỉ được trừ tối đa 30% tiền lương thực trả, tính sau khi đã trừ bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp và thuế thu nhập cá nhân.\", \"source\": 1, \"quote\": \"Mức khấu trừ tiền lương hằng tháng không được quá 30% tiền lương thực trả hằng tháng của người lao động\"}, {\"text\": \"Nếu làm hỏng do sơ suất, không nghiêm trọng, và giá trị không quá 10 tháng lương tối thiểu vùng, thì người lao động bồi thường nhiều nhất 3 tháng lương và bị trừ hằng tháng theo mức 30% nói trên.\", \"source\": 2, \"quote\": \"người lao động phải bồi thường nhiều nhất là 03 tháng tiền lương và bị khấu trừ hằng tháng vào lương theo quy định tại khoản 3 Điều 102\"}], \"missing\": \"Các đoạn không nêu số tiền cụ thể bằng đồng và không nói về trường hợp gây thiệt hại nghiêm trọng hoặc cố ý.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "b6b63274e36aa6e6": {
   "text": "{\"claims\": [{\"text\": \"Nếu tài xế làm mất hàng vì không khoá thùng xe hoặc giao sai người, tài xế phải đền.\", \"source\": 1, \"quote\": \"Hàng mất do tài xế không khoá thùng xe hoặc giao sai người\"}, {\"text\": \"Mức đền tối đa là 30% giá trị hàng, nhưng không quá 2.000.000 đồng cho mỗi đơn, và được trừ dần vào lương.\", \"source\": 1, \"quote\": \"tài xế đền tối đa 30% giá trị, không quá 2.000.000 đồng mỗi đơn, trừ dần vào lương\"}], \"missing\": \"Các đoạn văn không nói rõ mức đền nếu tài xế làm mất hàng vì lý do khác ngoài không khoá thùng xe hoặc giao sai người.\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Tài xế làm mất hàng của khách thì phải đền bao nhiêu?"
+ },
+ "b6f6eb93d6210f96": {
+  "text": "1 right\n2 right\n3 right\n4 right\n5 wrong",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "b75208d89492198d": {
   "text": "[1]",
@@ -1460,11 +1972,32 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "bb51e162fbfc64ae": {
+  "text": "1: để tiền qua đêm, cất tiền ở đâu, mang tiền về nhà, nộp tiền máy tự động, tiền để trong xe, nộp tiền về công ty\n2: thiếu tiền cuối ca, bù tiền thiếu, tiền bị hụt, kiểm tiền thiếu, giải trình thiếu tiền, biên bản thiếu tiền\n3: tiền giả, gặp tiền giả, nhận nhầm tiền giả, tiền rởm, phát hiện tiền giả, từ chối tiền giả\n4: nghỉ đám cưới, nghỉ lấy vợ, nghỉ lấy chồng, xin nghỉ kết hôn, nghỉ cưới được mấy ngày, báo nghỉ cưới\n5: đi trễ, đi làm muộn, bị phạt đi muộn, đến muộn bị trừ tiền, quỹ liên hoan, trừ lương đi trễ",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "bc05a82c63f78d83": {
+  "text": "{\"claims\": [{\"text\": \"Khi mẹ vợ mất, bạn được nghỉ 3 ngày hưởng nguyên lương.\", \"source\": 252, \"quote\": \"Bố mẹ hai bên, vợ chồng, con mất được nghỉ 3 ngày hưởng nguyên lương\"}, {\"text\": \"Theo Bộ luật Lao động, người lao động được nghỉ 3 ngày hưởng nguyên lương khi cha mẹ đẻ của vợ hoặc chồng qua đời.\", \"source\": 115, \"quote\": \"Cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi của vợ hoặc chồng; vợ hoặc chồng; con đẻ, con nuôi chết: nghỉ 03 ngày.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Mẹ vợ tôi mất thì được nghỉ mấy hôm?"
+ },
  "bcf4e4d3fdb6127d": {
   "text": "4 3 8",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Bị cho thôi việc trái luật thì được bồi thường gì?"
+ },
+ "bd3e655909d4f59c": {
+  "text": "{\"claims\": [{\"text\": \"Quỹ nâng lương năm nay là 7% tổng quỹ lương.\", \"source\": 2, \"quote\": \"Quỹ nâng lương năm 2026 là 7% tổng quỹ lương.\"}, {\"text\": \"Con số này chưa được thông báo cho nhân viên.\", \"source\": 2, \"quote\": \"Chưa thông báo con số này cho nhân viên.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "c06ae4946d22829b": {
+  "text": "{\"claims\": [{\"text\": \"Năm 2026, lao động nữ làm việc trong điều kiện bình thường được nghỉ hưu khi đủ 57 tuổi.\", \"source\": 1, \"quote\": \"cứ mỗi năm tăng thêm 03 tháng đối với lao động nam và 04 tháng đối với lao động nữ\"}, {\"text\": \"Mốc này được tính từ 55 tuổi 4 tháng của năm 2021, cộng thêm 4 tháng cho mỗi năm sau đó.\", \"source\": 1, \"quote\": \"đủ 55 tuổi 04 tháng đối với lao động nữ\"}], \"missing\": \"Đoạn luật không ghi sẵn số tuổi của năm 2026; con số 57 là tính toán từ công thức, và người lao động còn phải đủ thời gian đóng bảo hiểm xã hội.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "c0a9cf9de0993dd9": {
   "text": "2",
@@ -1496,6 +2029,16 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Công ty có phòng tập gym không?"
+ },
+ "c3ce147f8ab5e8a8": {
+  "text": "{\"done\": true}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "c498483d577b4b90": {
+  "text": "1 right\n2 right\n3 right\n4 right\n5 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "c49d0c64a237cfb3": {
   "text": "{\"claims\": [{\"text\": \"Khi nghỉ việc, bạn chỉ được hưởng bảo hiểm xã hội một lần nếu đã chấm dứt đóng, có đề nghị, và thuộc một trong các trường hợp luật liệt kê.\", \"source\": 1, \"quote\": \"đã chấm dứt tham gia bảo hiểm xã hội mà có đề nghị thì được hưởng bảo hiểm xã hội một lần\"}, {\"text\": \"Một trường hợp là bạn đủ tuổi hưởng lương hưu nhưng chưa đóng đủ 15 năm bảo hiểm xã hội.\", \"source\": 1, \"quote\": \"Đủ tuổi hưởng lương hưu mà chưa đủ 15 năm đóng bảo hiểm xã hội\"}, {\"text\": \"Một trường hợp khác là bạn ra nước ngoài để định cư.\", \"source\": 1, \"quote\": \"Ra nước ngoài để định cư\"}], \"missing\": \"Các đoạn không cho biết đối tượng của bạn, số năm đã đóng hay việc bạn có thuộc trường hợp nào không, nên không xác định được bạn có đủ điều kiện rút hết hay không.\"}",
@@ -1536,6 +2079,17 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "c7a247781d8930a6": {
+  "text": "1: ký hợp đồng lao động, hợp đồng đi làm là gì, làm việc có lương, ký hợp đồng trước khi vào làm, hợp đồng dưới tên gọi khác\n2: ký hợp đồng bằng giấy, hợp đồng nói miệng có hợp lệ không, hợp đồng ngắn hạn, ký hợp đồng điện tử, số bản hợp đồng\n3: nguyên tắc ký hợp đồng, tự nguyện khi ký hợp đồng, ký hợp đồng có bắt buộc không, hợp đồng trái đạo đức, thỏa ước tập thể\n4: công ty phải báo gì khi tuyển, thông tin công việc trước khi ký, người lao động khai gì khi xin việc, công ty giấu thông tin lương, quyền được biết giờ làm\n5: công ty giữ giấy tờ gốc, giữ cccd của nhân viên, công ty đòi tiền đặt cọc, bắt trả nợ bằng công, bị giữ bằng cấp\n6: ai được ký hợp đồng, ủy quyền ký hợp đồng nhóm, công việc theo mùa vụ, ký hợp đồng thay cả nhóm, danh sách chữ ký nhóm\n7: làm hai công ty cùng lúc, đi làm nhiều chỗ, làm thêm công ty khác, đóng bảo hiểm hai nơi, làm part time nhiều nơi\n8: loại hợp đồng, hợp đồng không thời hạn, hợp đồng có thời hạn, hết hạn hợp đồng vẫn đi làm, ký hợp đồng mới khi hết hạn\n9: nội dung hợp đồng lao động, trong hợp đồng có gì, hợp đồng ghi những gì, mức lương ghi trong hợp đồng, thông tin bắt buộc trong hợp đồng\n10: phụ lục hợp đồng, sửa hợp đồng, bổ sung hợp đồng, sửa lương trong phụ lục, phụ lục có hiệu lực không\n11: hợp đồng có hiệu lực từ khi nào, ngày bắt đầu hợp đồng, ký xong là có hiệu lực, hợp đồng bắt đầu ngày nào, hiệu lực hợp đồng\n12: thử việc, nhân viên thử việc, thời gian thử việc, hợp đồng thử việc, không được thử việc ngắn hạn",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "c7e512bd0b41f8c2": {
+  "text": "{\"claims\": [{\"text\": \"Bạn được tạm ứng tối đa 80% dự toán chi phí công tác.\", \"source\": 10, \"quote\": \"Được tạm ứng tối đa 80% dự toán, gửi mẫu CT-03 cho kế toán trước ngày đi 3 ngày làm việc.\"}, {\"text\": \"Bạn phải gửi mẫu CT-03 cho kế toán trước ngày đi 3 ngày làm việc.\", \"source\": 10, \"quote\": \"Được tạm ứng tối đa 80% dự toán, gửi mẫu CT-03 cho kế toán trước ngày đi 3 ngày làm việc.\"}], \"missing\": \"Không có số tiền cụ thể vì các đoạn tài liệu không nêu dự toán của chuyến đi nào.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Xin ứng trước tiền đi công tác được bao nhiêu?"
+ },
  "c9ba6df48af47651": {
   "text": "[1]",
   "model": "claude-haiku-5-5",
@@ -1569,6 +2123,16 @@
   "asked": "2026-12-24",
   "question": "toi sap cuoi vo thi dc nghi may ngay"
  },
+ "cc72cc45c3784576": {
+  "text": "{\"claims\": [{\"text\": \"Không, khi ông nội mất, người lao động chỉ được nghỉ 1 ngày không hưởng lương.\", \"source\": 1, \"quote\": \"khi ông nội, bà nội, ông ngoại, bà ngoại, anh, chị, em ruột chết\"}, {\"text\": \"Người lao động phải thông báo với người sử dụng lao động.\", \"source\": 1, \"quote\": \"được nghỉ không hưởng lương 01 ngày và phải thông báo với người sử dụng lao động\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "ccdd6e7d1f11e8cb": {
+  "text": "1 partly\n2 right\n3 partly\n4 wrong\n5 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "cdab4e01c4da9ba5": {
   "text": "1",
   "model": "claude-haiku-5-5",
@@ -1579,6 +2143,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "cty bat dat coc tien moi cho di lam dung ko"
+ },
+ "cec00c027bcda9bb": {
+  "text": "{\"claims\": [{\"text\": \"Nếu bạn sinh một con, bạn được nghỉ thai sản 6 tháng, trong đó trước khi sinh không quá 2 tháng.\", \"source\": 1, \"quote\": \"Lao động nữ được nghỉ thai sản trước và sau khi sinh con là 06 tháng; thời gian nghỉ trước khi sinh không quá 02 tháng.\"}, {\"text\": \"Được nghỉ thêm 1 tháng cho mỗi con từ con thứ hai trở đi chỉ áp dụng khi sinh đôi trở lên, nên việc sinh con thứ hai không tự động làm tăng thời gian nghỉ.\", \"source\": 1, \"quote\": \"Trường hợp lao động nữ sinh đôi trở lên thì tính từ con thứ 02 trở đi, cứ mỗi con, người mẹ được nghỉ thêm 01 tháng.\"}], \"missing\": \"Đoạn luật không nói rõ thời gian nghỉ của người sinh con thứ hai khi chỉ sinh một con, nên kết luận trên suy ra từ điều khoản về sinh đôi.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "cf02d834cb03b129": {
   "text": "{\"claims\": [{\"text\": \"Có, nếu đóng đủ 15 năm bảo hiểm xã hội bắt buộc trở lên thì 16 năm đã đáp ứng điều kiện thời gian đóng, và người lao động được hưởng lương hưu khi nghỉ việc.\", \"source\": 1, \"quote\": \"khi nghỉ việc có thời gian đóng bảo hiểm xã hội bắt buộc từ đủ 15 năm trở lên thì được hưởng lương hưu nếu thuộc một trong các trường hợp sau đây\"}, {\"text\": \"Ngoài thời gian đóng, người lao động còn phải thuộc một trong các trường hợp luật quy định, trong đó có trường hợp đủ tuổi nghỉ hưu theo Bộ luật Lao động.\", \"source\": 1, \"quote\": \"Đủ tuổi nghỉ hưu theo quy định tại khoản 2 Điều 169 của Bộ luật Lao động\"}], \"missing\": \"Các đoạn văn không nêu tuổi nghỉ hưu cụ thể và không nói rõ nhóm đối tượng nào thuộc diện áp dụng, nên không xác định được người hỏi có đủ điều kiện hay không.\"}",
@@ -1606,6 +2175,31 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "d1ff7c8883aa69bf": {
+  "text": "{\"claims\": [{\"text\": \"Thu thiếu 50 nghìn đồng (dưới 100.000 đồng) thì phải bù đủ trong 3 ngày làm việc.\", \"source\": 1, \"quote\": \"Thiếu dưới 100.000 đồng thì bù trong 3 ngày làm việc.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "d2a46e205f9b35ca": {
+  "text": "{\"claims\": [{\"text\": \"Theo Bộ luật Lao động, số giờ làm thêm của người lao động tối đa là 40 giờ trong 01 tháng.\", \"source\": 1, \"quote\": \"không quá 40 giờ trong 01 tháng\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "d39e9e5a4cc995ab": {
+  "text": "{\"claims\": [{\"text\": \"Làm lại thẻ ra vào từ lần thứ hai thì đóng 50.000 đồng.\", \"source\": 1, \"quote\": \"từ lần thứ hai đóng 50.000 đồng\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "d45464865148945e": {
+  "text": "{\"claims\": [{\"text\": \"Tài xế xe tải chạy ca đêm được phụ cấp 90.000 đồng mỗi đêm.\", \"source\": 1, \"quote\": \"| Tài xế xe tải | 0 (công ty đổ xăng) | 150.000 | 780.000 | 90.000 |\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "d45959cb6c8c9b83": {
+  "text": "{\"claims\": [{\"text\": \"Hồ sơ của Phạm Quốc Đạt đang ở trạng thái \\\"Đang xem xét\\\".\", \"source\": 2, \"quote\": \"Đang xem xét\"}, {\"text\": \"Hồ sơ này về hai lần có nồng độ cồn, dự kiến họp vào ngày 20 tháng 1 năm 2027.\", \"source\": 2, \"quote\": \"dự kiến họp ngày 20 tháng 1 năm 2027.\"}], \"missing\": \"Các tài liệu không cho biết kết quả xem xét hay quyết định xử lý cuối cùng.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "d551d5d4773fdf90": {
   "text": "0",
   "model": "claude-haiku-5-5",
@@ -1621,6 +2215,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "d5a10bb715bcfa91": {
+  "text": "Làm thêm giờ vào ban đêm được trả bao nhiêu?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "d5a5014497b41e1e": {
   "text": "1 5",
   "model": "claude-haiku-5-5",
@@ -1628,6 +2227,11 @@
  },
  "d5e12580ae700c40": {
   "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "d60d45d56010cbc7": {
+  "text": "0",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -1659,6 +2263,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "d93abb53c0873bb9": {
+  "text": "1 right\n2 right\n3 wrong\n4 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "d98ac46e873f5b62": {
   "text": "{\"claims\": [{\"text\": \"Nếu đã nhận tiền giả rồi mới phát hiện, công ty chịu một nửa thiệt hại, miễn là báo trong ngày.\", \"source\": 1, \"quote\": \"Đã nhận rồi mới phát hiện thì công ty chịu một nửa nếu báo trong ngày.\"}, {\"text\": \"Nếu chỉ nghi ngờ tiền là giả trước khi nhận, hãy từ chối nhận và gọi tổng đài nội bộ 1080.\", \"source\": 1, \"quote\": \"Nghi tiền giả thì từ chối nhận và gọi tổng đài nội bộ 1080.\"}], \"missing\": \"Tài liệu không nói ai chịu nửa còn lại, và không nói gì nếu việc báo không kịp trong ngày.\"}",
   "model": "claude-haiku-5-5",
@@ -1671,6 +2280,12 @@
   "asked": "2026-12-24",
   "question": "Khám sức khoẻ định kỳ vào tháng mấy?"
  },
+ "dab078d04a3437bd": {
+  "text": "{\"claims\": [{\"text\": \"Nhân viên kết hôn được nghỉ 5 ngày hưởng nguyên lương, gồm 3 ngày theo luật và 2 ngày công ty tặng thêm.\", \"source\": 31, \"quote\": \"Nhân viên kết hôn được nghỉ 5 ngày hưởng nguyên lương: 3 ngày theo luật và 2 ngày công ty tặng thêm.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Tôi sắp cưới vợ thì được nghỉ mấy ngày?"
+ },
  "db2c02da69f8ff7d": {
   "text": "1 yes\n2 no\n3 no\n4 yes\n5 yes\n6 no",
   "model": "claude-haiku-5-5",
@@ -1678,6 +2293,11 @@
  },
  "db74895572010a1c": {
   "text": "{\"claims\": [{\"text\": \"Người lao động nhận nuôi con nuôi dưới 06 tháng tuổi được nghỉ việc hưởng thai sản từ ngày giao nhận con nuôi đến khi con đủ 06 tháng tuổi.\", \"source\": 1, \"quote\": \"được nghỉ việc hưởng chế độ thai sản kể từ ngày giao nhận con nuôi cho đến khi con đủ 06 tháng tuổi\"}], \"missing\": \"Các đoạn văn không nhắc lại thời hạn này trong văn bản có hiệu lực từ 2026-07-01, nên không rõ quy định mới có thay đổi hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "db87a1a9c78b100c": {
+  "text": "1: học nghề ở công ty, tập nghề, học việc, đi học nghề không đóng tiền, thực tập việc làm, công ty dạy nghề\n2: công ty đòi tiền đào tạo, đền tiền học nghề, cam kết làm lâu dài sau khi học, hợp đồng đi học, bị giữ tiền học, phải hoàn chi phí học\n3: họp đối thoại với công ty, gặp gỡ quản lý góp ý, trao đổi với công ty, đối thoại nơi làm việc, công ty tổ chức họp nhân viên, định kỳ gặp người lao động\n4: nội dung cuộc họp đối thoại, nói gì trong đối thoại, công ty cần bàn những gì, góp ý điều kiện làm việc, nội dung đối thoại bắt buộc, yêu cầu gửi công ty\n5: thương lượng tập thể là gì, đàm phán lương với công ty, công đoàn thương lượng, thỏa thuận chung nhiều người, định nghĩa thương lượng lương, đàm phán điều kiện lao động\n6: nguyên tắc đàm phán lương, thương lượng tự nguyện, thương lượng công khai minh bạch, thiện chí thương lượng, đàm phán bình đẳng\n7: thương lượng những gì, đàm phán lương thưởng phụ cấp, thương lượng giờ làm thêm, thương lượng bữa ăn, công đoàn đòi gì, nội dung thương lượng lương\n8: công đoàn cơ sở yêu cầu thương lượng, đủ bao nhiêu người thì được thương lượng, quyền của công đoàn trong công ty, tỷ lệ thành viên công đoàn, ai có quyền đòi thương lượng\n9: ai được ngồi thương lượng, người đại diện bên lao động, bao nhiêu người thương lượng, chọn đại diện đàm phán, thành phần thương lượng công đoàn\n10: quy trình thương lượng lương, thời hạn trả lời yêu cầu thương lượng, công ty không được từ chối thương lượng, bố trí phiên họp thương lượng, bắt đầu đàm phán khi nào\n11: thương lượng thất bại, không thỏa thuận được lương, đàm phán đổ vỡ, đi giải quyết tranh chấp sau thương lượng, công ty từ chối thương lượng\n12: thương lượng ngành, thương lượng nhiều công ty, hội đồng thương lượng, công đoàn ngành đàm phán, đại diện ngành thương lượng lương",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -1691,11 +2311,21 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "de352e47e062a3e4": {
+  "text": "{\"claims\": [], \"missing\": \"Các đoạn được cung cấp không quy định hình thức của hợp đồng lao động, nên không trả lời được là có thể thỏa thuận miệng hay không; Điều 55.1 chỉ yêu cầu văn bản đối với hợp đồng cho thuê lại lao động.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "de607987263c485e": {
   "text": "Mức lương tối thiểu vùng áp dụng đối với người lao động làm việc tại thành phố Hà Nội hiện nay là bao nhiêu?",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Lương tối thiểu vùng ở Hà Nội bây giờ là bao nhiêu?"
+ },
+ "df60563c267b224d": {
+  "text": "{\"search\": \"Người lao động đơn phương chấm dứt hợp đồng thử việc phải báo trước bao nhiêu ngày\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "dff97a709cdde987": {
   "text": "{\"claims\": [{\"text\": \"Có. Người lao động được bảo đảm việc làm cũ khi quay lại làm việc sau khi nghỉ hết thời gian theo quy định, và không bị cắt giảm tiền lương, quyền, lợi ích so với trước khi nghỉ.\", \"source\": 1, \"quote\": \"Lao động được bảo đảm việc làm cũ khi trở lại làm việc sau khi nghỉ hết thời gian theo quy định\"}, {\"text\": \"Nếu việc làm cũ không còn, người sử dụng lao động phải bố trí việc làm khác cho bạn với mức lương không thấp hơn mức lương trước khi nghỉ.\", \"source\": 1, \"quote\": \"trường hợp việc làm cũ không còn thì người sử dụng lao động phải bố trí việc làm khác cho họ\"}, {\"text\": \"Người sử dụng lao động không được sa thải hoặc đơn phương chấm dứt hợp đồng với bạn vì lý do mang thai hoặc nghỉ thai sản.\", \"source\": 2, \"quote\": \"không được sa thải hoặc đơn phương chấm dứt hợp đồng lao động đối với người lao động vì lý do kết hôn, mang thai, nghỉ thai sản\"}], \"missing\": \"Các khoản 1, 3 và 5 Điều 139 không có trong đoạn tài liệu, nên không rõ thời gian nghỉ thai sản cụ thể và điều kiện được bảo đảm việc làm.\"}",
@@ -1721,6 +2351,11 @@
   "asked": "2026-12-24",
   "question": "Mẹ vợ tôi mất thì được nghỉ mấy hôm?"
  },
+ "e1ec875b3f64c960": {
+  "text": "1: xin giấy phép lao động cho người nước ngoài, gia hạn giấy phép lao động, mất giấy phép lao động, người nước ngoài đi làm có cần giấy phép\n2: quyền lợi người khuyết tật đi làm, nhà nước hỗ trợ người khuyết tật, ưu đãi công ty nhận người khuyết tật, việc làm cho người khuyết tật\n3: điều kiện làm việc cho người khuyết tật, khám sức khỏe định kỳ người khuyết tật, công ty phải hỏi ý kiến người khuyết tật, an toàn lao động người khuyết tật\n4: cấm làm thêm giờ người khuyết tật, cấm làm ca đêm người khuyết tật, cấm cho người khuyết tật làm việc nặng, việc độc hại người khuyết tật\n5: người giúp việc nhà là gì, osin là ai, công việc giúp việc gia đình, lái xe nhà riêng, trông trẻ tại nhà, làm vườn cho gia đình\n6: hợp đồng giúp việc nhà, hợp đồng osin bằng văn bản, báo trước nghỉ việc giúp việc, thời hạn hợp đồng người giúp việc\n7: nghĩa vụ chủ nhà với người giúp việc, đóng bảo hiểm cho osin, chủ nhà phải làm gì, tiền tàu xe khi nghỉ việc giúp việc\n8: nghĩa vụ người giúp việc nhà, osin làm mất đồ bồi thường, báo nguy hiểm cho chủ nhà, tố cáo chủ nhà ngược đãi\n9: chủ nhà cấm làm gì, cấm giữ giấy tờ tùy thân, cấm ngược đãi osin, giao việc trái hợp đồng cho osin\n10: làm nghề thể thao, diễn viên nghệ sĩ hợp đồng, thủy thủ tàu biển, phi công tiếp viên hàng không, chế độ vận động viên\n11: làm việc tại nhà, làm hàng gia công tại nhà, nhận việc về nhà làm, công nhân làm việc ở nhà\n12: đóng bảo hiểm xã hội bắt buộc, bảo hiểm y tế bảo hiểm thất nghiệp, nghỉ ốm không được lương, nghỉ việc hưởng bảo hiểm xã hội, người lao động đóng bảo hiểm",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "e3687d2a30bf6d5b": {
   "text": "{\"claims\": [{\"text\": \"Có. Nếu bạn bị tai nạn trên tuyến đường hợp lý giữa nơi ở và nơi làm việc, trong thời gian hợp lý, và phải nghỉ việc để điều trị thì được hưởng chế độ ốm đau.\", \"source\": 1, \"quote\": \"Điều trị khi bị tai nạn khi đi từ nơi ở đến nơi làm việc hoặc từ nơi làm việc về nơi ở theo tuyến đường và thời gian hợp lý\"}, {\"text\": \"Số ngày tối đa mỗi năm phụ thuộc số năm đóng bảo hiểm xã hội bắt buộc, ví dụ 30 ngày nếu đóng dưới 15 năm (với điều kiện làm việc bình thường).\", \"source\": 3, \"quote\": \"Làm việc trong điều kiện bình thường thì được hưởng 30 ngày nếu đã đóng bảo hiểm xã hội bắt buộc dưới 15 năm\"}, {\"text\": \"Không được hưởng trong thời gian nghỉ trùng với thời gian nghỉ theo pháp luật lao động hoặc khi đang hưởng chế độ thai sản hay dưỡng sức.\", \"source\": 2, \"quote\": \"Trong thời gian nghỉ việc theo quy định tại khoản 1 Điều này trùng với thời gian nghỉ theo quy định của pháp luật về lao động\"}], \"missing\": \"Các đoạn luật này không nói về mức tiền hưởng cụ thể, thủ tục hồ sơ, cũng như không xác nhận tai nạn trên đường đi làm có được coi là tai nạn lao động hay không.\"}",
   "model": "claude-haiku-5-5",
@@ -1743,11 +2378,21 @@
   "asked": "2026-12-24",
   "question": "Sinh con được nhận bao nhiêu tiền thai sản?"
  },
+ "e51f0b5011d73d79": {
+  "text": "1: báo mất hàng, hàng bị mất, hàng thất lạc, biên bản mất hàng, báo tổng đài mất hàng, quên khoá thùng xe\n2: ai đền hàng mất, tài xế đền tiền hàng, trừ lương đền hàng, mất hàng do trộm công ty chịu, hàng mất ai chịu, đền hàng bị trừ lương\n3: hàng dễ vỡ, đồ dễ vỡ bị bể, hàng vỡ đền bao nhiêu, bể hàng khách, đóng gói hàng dễ vỡ, hàng vỡ không có ảnh\n4: đăng ký tăng ca, xin làm thêm giờ, tăng ca không đăng ký, xin tăng ca trước giờ, làm thêm không báo, duyệt tăng ca\n5: tính lương tăng ca, lương làm thêm ngày lễ, lương ngày Tết, tiền làm ca đêm, lương chủ nhật, phụ thu ca đêm\n6: làm tăng ca bao nhiêu giờ, giới hạn tăng ca, tăng ca tối đa, làm quá giờ trong tháng, mệt quá làm nhiều giờ, hết giờ tăng ca\n7: được ngủ bù sau ca khuya, vào ca muộn hôm sau, nghỉ sau làm đêm, ca khuya về ngủ, cách giờ giữa hai ca, đi làm trễ sau tăng ca\n8: học phí được hỗ trợ, công ty có trả tiền học, học nâng hạng bằng lái, xin tiền học nghề, học khóa để thi bằng, hỗ trợ học bằng lái xe tải\n9: học xong phải làm bao lâu, ký cam kết học phí, nghỉ việc phải đền học phí, cam kết ở lại công ty, bỏ việc trả lại tiền học, hoàn tiền khóa học\n10: lớp tiếng Anh nội bộ, học tiếng Anh miễn phí, đăng ký lớp Anh văn, nghỉ học tiếng Anh bị phạt, vắng học bị phạt, lịch học tiếng Anh tối\n11: tiền xăng xe hằng tháng, phụ cấp điện thoại, tiền ăn ca, phụ cấp ca đêm, phụ cấp tài xế, tiền xăng xe máy\n12: nghỉ không lương có mất phụ cấp, đình chỉ công việc không có tiền, mất phụ cấp khi nghỉ, nghỉ dài ngày có được phụ cấp, bị đình chỉ có lương không, phụ cấp tháng nghỉ",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "e56efedd5c5c41b8": {
   "text": "1 10",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Lương tối thiểu vùng ở Hà Nội bây giờ là bao nhiêu?"
+ },
+ "e63e3b9421b97410": {
+  "text": "{\"claims\": [{\"text\": \"Làm thêm giờ vào chủ nhật (ngày nghỉ hằng tuần) được trả ít nhất 200% tiền lương.\", \"source\": 2, \"quote\": \"b) Vào ngày nghỉ hằng tuần, ít nhất bằng 200%;\"}, {\"text\": \"Theo quy định làm thêm giờ có hiệu lực từ 01/01/2026, ngày nghỉ hằng tuần được trả 200%.\", \"source\": 1, \"quote\": \"ngày nghỉ hằng tuần trả 200%\"}], \"missing\": \"Các đoạn không nói cách tính lương khi làm chủ nhật mà không làm thêm giờ, hoặc khi làm chủ nhật vào ban đêm.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "e648cbda86334597": {
   "text": "0",
@@ -1772,6 +2417,17 @@
   "asked": "2026-12-24",
   "question": "Đang giao hàng mà bị đụng xe thì phải làm gì?"
  },
+ "e8044bb76d813028": {
+  "text": "{\"claims\": [], \"missing\": \"Các đoạn tài liệu không nói về việc công ty có xe đưa đón nhân viên hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Công ty có xe đưa đón nhân viên không?"
+ },
+ "e853827558fbc4ad": {
+  "text": "{\"claims\": [], \"missing\": \"Các đoạn tài liệu không có ngày 27 tháng 7 trong danh sách ngày lễ hưởng lương, cũng không nói gì về việc nghỉ hưởng lương vào ngày này.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "e87a4c00fee3d558": {
   "text": "1 5",
   "model": "claude-haiku-5-5",
@@ -1783,6 +2439,16 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "dang bau cty co duoc duoi viec ko"
+ },
+ "e89b1ae7e14f7b2e": {
+  "text": "{\"claims\": [{\"text\": \"Xin nghỉ 3 ngày thì trưởng bộ phận duyệt, vì quy định là tới 3 ngày do trưởng bộ phận duyệt.\", \"source\": 1, \"quote\": \"Tới 3 ngày do trưởng bộ phận duyệt.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "e8a10a47932b1d59": {
+  "text": "{\"done\": true}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "e930ce82d637de85": {
   "text": "1 no\n2 yes\n3 no\n4 yes\n5 no\n6 yes",
@@ -1798,6 +2464,12 @@
   "text": "1 yes\n2 yes\n3 no\n4 yes\n5 yes\n6 no",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
+ },
+ "ea4731cdacfb4d95": {
+  "text": "{\"claims\": [{\"text\": \"Có, nhân viên khối văn phòng được làm việc từ xa tối đa 2 ngày mỗi tuần, nếu trưởng bộ phận đồng ý.\", \"source\": 34, \"quote\": \"Khối văn phòng được làm việc từ xa tối đa 2 ngày mỗi tuần nếu trưởng bộ phận đồng ý\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Tôi làm văn phòng, có được làm ở nhà không?"
  },
  "eadecb29237d866e": {
   "text": "{\"claims\": [{\"text\": \"Có, em trai 16 tuổi được đi làm hè, nhưng thời giờ làm việc không được quá 8 giờ một ngày và 40 giờ một tuần.\", \"source\": 2, \"quote\": \"Thời giờ làm việc của người từ đủ 15 tuổi đến chưa đủ 18 tuổi không được quá 08 giờ trong 01 ngày và 40 giờ trong 01 tuần.\"}, {\"text\": \"Em không được làm ở các nơi như sòng bạc, quán bar, vũ trường, karaoke, khách sạn hay nhà nghỉ.\", \"source\": 3, \"quote\": \"d) Sòng bạc, quán bar, vũ trường, phòng hát karaoke, khách sạn, nhà nghỉ, cơ sở tắm hơi, cơ sở xoa bóp; điểm kinh doanh xổ số, dịch vụ trò chơi điện tử;\"}, {\"text\": \"Làm thêm giờ hoặc làm ban đêm chỉ được phép với một số nghề, công việc nằm trong danh mục do Bộ trưởng ban hành.\", \"source\": 2, \"quote\": \"Người từ đủ 15 tuổi đến chưa đủ 18 tuổi có thể được làm thêm giờ, làm việc vào ban đêm trong một số nghề, công việc\"}], \"missing\": \"Các đoạn văn đã cho không liệt kê danh mục nghề cụ thể, nên không xác định được công việc hè của em có thuộc danh mục làm thêm giờ hay ban đêm hay không.\"}",
@@ -1816,8 +2488,23 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "ebff2cd971f2f818": {
+  "text": "{\"search\": \"thanh toán tiền lương cho những ngày nghỉ phép năm chưa nghỉ khi người lao động chấm dứt hợp đồng lao động\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "ec03e88b0716d3df": {
+  "text": "1: đang ốm không bị sa thải, nghỉ ốm bị đuổi việc, công ty không được cho nghỉ khi đang điều trị, bầu bí bị đuổi, nghỉ thai sản bị sa thải, đang nuôi con nhỏ bị đuổi việc\n2: hủy quyết định nghỉ việc, rút đơn nghỉ việc, đổi ý không nghỉ nữa, hủy thông báo nghỉ việc, xin rút lại đơn xin nghỉ, công ty đồng ý cho ở lại\n3: bị đuổi việc trái luật, nghỉ việc sai luật, công ty cho nghỉ sai quy định, sa thải trái pháp luật, đuổi việc oan, nghỉ việc không đúng quy định\n4: nghỉ việc trái luật có phải đền tiền không, mất trợ cấp thôi việc, bồi thường khi nghỉ không báo trước, phải đền công ty khi bỏ việc, bỏ việc không báo có bị phạt, hoàn tiền đào tạo khi nghỉ\n5: công ty đuổi sai luật phải làm sao, được nhận lại làm việc, đuổi oan phải trả lương, bị sa thải trái luật được gì, tiền bồi thường đuổi việc sai, công ty phải đóng bảo hiểm khi đuổi oan\n6: công ty cắt giảm nhân sự, tinh giản biên chế, công ty tái cơ cấu, đóng cửa dây chuyền mất việc, cắt giảm nhân công vì kinh tế khó khăn, thay máy móc nên nghỉ việc\n7: công ty sáp nhập, công ty bán lại, chuyển nhượng công ty nhân viên, công ty chia tách có mất việc không, đổi chủ công ty, chuyển đổi loại hình công ty\n8: phương án nhân sự, danh sách nghỉ việc, danh sách người được giữ lại, kế hoạch sử dụng lao động, công ty lập danh sách cho nghỉ, nội dung phương án nhân lực\n9: thông báo nghỉ việc bằng văn bản, giấy báo nghỉ việc, công ty phải báo bằng giấy, thông báo chấm dứt hợp đồng, công ty ngừng hoạt động báo nhân viên, thông báo đổi người đại diện\n10: tiền trợ cấp thôi việc, nghỉ việc có được trợ cấp không, tính trợ cấp nửa tháng lương, đi làm lâu có được tiền nghỉ việc, trợ cấp khi nghỉ hưu, điều kiện nhận tiền thôi việc\n11: tiền mất việc làm, trợ cấp bị cắt việc, công ty cho nghỉ vì cơ cấu, tiền đền bù mất việc, mỗi năm đi làm được một tháng lương, trợ cấp khi bị sa thải kinh tế\n12: công ty trả lương cuối cùng khi nghỉ, thanh toán tiền khi nghỉ việc, chốt sổ lương nghỉ việc, bao lâu nhận đủ tiền nghỉ việc, công ty nợ lương sau khi nghỉ, quyết toán khi thôi việc",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "ec3a9257e69159c0": {
   "text": "7 3",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "ecab3b8a66b73fa2": {
+  "text": "{\"claims\": [{\"text\": \"Ngày 24 tháng 11 không nằm trong danh sách ngày lễ, tết được nghỉ làm hưởng nguyên lương.\", \"source\": 1, \"quote\": \"1. Người lao động được nghỉ làm việc, hưởng nguyên lương trong những ngày lễ, tết sau đây:\"}, {\"text\": \"Nếu làm đủ 12 tháng, bạn được 12 ngày phép năm hưởng nguyên lương.\", \"source\": 3, \"quote\": \"Mỗi năm làm đủ 12 tháng được 12 ngày phép hưởng nguyên lương.\"}, {\"text\": \"Muốn nghỉ vào ngày đó bằng phép năm thì phải theo lịch nghỉ hằng năm mà công ty quy định.\", \"source\": 2, \"quote\": \"Người sử dụng lao động có trách nhiệm quy định lịch nghỉ hằng năm sau khi tham khảo ý kiến của người lao động\"}], \"missing\": \"Các đoạn văn không nói ngày 24/11 có được duyệt nghỉ phép hay không, cũng không cho biết bạn còn bao nhiêu ngày phép.\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -1854,6 +2541,11 @@
   "asked": "2026-12-24",
   "question": "luong thu viec van phong dc bao nhieu %"
  },
+ "ef92554b68fd9491": {
+  "text": "2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "f009e95f0aa26538": {
   "text": "{\"claims\": [{\"text\": \"Có. Nhân viên khối văn phòng được làm việc từ xa tối đa 2 ngày mỗi tuần, nếu trưởng bộ phận đồng ý.\", \"source\": 1, \"quote\": \"Khối văn phòng được làm việc từ xa tối đa 2 ngày mỗi tuần nếu trưởng bộ phận đồng ý.\"}], \"missing\": \"Các tài liệu không nói rõ thủ tục xin phép làm việc từ xa và điều gì xảy ra nếu trưởng bộ phận không đồng ý.\"}",
   "model": "claude-haiku-5-5",
@@ -1865,11 +2557,31 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "f05852ca148e69c1": {
+  "text": "{\"claims\": [{\"text\": \"Nếu lỗi vi phạm là do bạn, bạn phải trả tiền phạt nguội.\", \"source\": 1, \"quote\": \"Tài xế chịu tiền phạt do lỗi của mình.\"}, {\"text\": \"Nếu lỗi do xe hỏng, giấy tờ xe hết hạn hoặc do lịch công ty xếp thì công ty chịu tiền phạt.\", \"source\": 1, \"quote\": \"Lỗi do xe hỏng, giấy tờ xe hết hạn hoặc do lịch công ty xếp thì công ty chịu.\"}], \"missing\": \"Tài liệu không nói ai quyết định lỗi thuộc về ai hoặc quy trình xử lý phạt nguội cụ thể.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "f06e9fc723d99b17": {
   "text": "{\"claims\": [{\"text\": \"Phép năm không dùng hết thì không mất hết. Tối đa 5 ngày được chuyển sang năm sau và phải dùng trước 31 tháng 3.\", \"source\": 1, \"quote\": \"Phép còn lại được chuyển sang năm sau tối đa 5 ngày và phải dùng trước 31 tháng 3\"}, {\"text\": \"Phần còn lại vượt quá 5 ngày sẽ được trả bằng tiền vào kỳ lương tháng 1.\", \"source\": 1, \"quote\": \"phần vượt quá 5 ngày được trả bằng tiền vào kỳ lương tháng 1.\"}], \"missing\": \"\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "phep nam ko xai het co mat luon ko"
+ },
+ "f0919ef7291cffa9": {
+  "text": "{\"claims\": [{\"text\": \"Lao động nữ sinh con đầu được nghỉ thai sản trước và sau khi sinh tổng cộng 6 tháng. Thời gian nghỉ trước khi sinh không quá 2 tháng.\", \"source\": 1, \"quote\": \"Lao động nữ được nghỉ thai sản trước và sau khi sinh con là 06 tháng\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "f1408cea3986060d": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "f1b2be1003748b26": {
+  "text": "{\"claims\": [{\"text\": \"Không được. Quy định cấm dán số điện thoại của khách vào công cụ AI bên ngoài.\", \"source\": 1, \"quote\": \"Không dán tên, số điện thoại, địa chỉ khách vào công cụ AI bên ngoài.\"}], \"missing\": \"Tài liệu không nhắc đến ChatGPT cụ thể, chỉ nói chung là công cụ AI bên ngoài.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "f1f4a198d330f9d9": {
   "text": "0",
@@ -1885,6 +2597,11 @@
  },
  "f29e1717f11661aa": {
   "text": "1 no\n2 yes\n3 yes\n4 yes\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "f3fb591bfed045d4": {
+  "text": "1 partly\n2 right\n3 right\n4 right\n5 wrong",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -1909,6 +2626,11 @@
   "asked": "2026-12-24",
   "question": "Tài xế làm mất hàng của khách thì phải đền bao nhiêu?"
  },
+ "f6d688e697da4994": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "f7238597ce483a30": {
   "text": "1 yes\n2 no\n3 yes\n4 no\n5 yes\n6 yes",
   "model": "claude-haiku-5-5",
@@ -1931,8 +2653,18 @@
   "asked": "2026-12-24",
   "question": "Đang giao hàng mà bị đụng xe thì phải làm gì?"
  },
+ "f8ed0c0eb8d3f094": {
+  "text": "{\"claims\": [{\"text\": \"Lịch nghỉ Tết của năm sau được Bộ trưởng Bộ Nội vụ thông báo trước ngày 30 tháng 9 hằng năm.\", \"source\": 1, \"quote\": \"Trước ngày 30 tháng 9 hằng năm, Bộ trưởng Bộ Nội vụ căn cứ quyết định của Thủ tướng Chính phủ thông báo lịch nghỉ lễ, tết của năm sau.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "f9ed742fe9a68388": {
   "text": "3 2 5 7",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "fa09f2940d44ecec": {
+  "text": "{\"done\": true}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },

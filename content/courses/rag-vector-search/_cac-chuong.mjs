@@ -10,5 +10,6 @@ import S08 from './s08-do-luong.mjs';
 import S09 from './s09-van-hanh.mjs';
 import S10 from './s10-du-an.mjs';
 import S11 from './s11-an-toan.mjs';
-/** Bài đã soạn của từng chương, theo thứ tự chương trong ../rag-vector-search.mjs. Chương chưa soạn: bỏ trống. */
-export default [S00, S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11];
+import S12 from './s12-nang-cao.mjs';
+/** Bài đã soạn của từng chương, theo thứ tự chương trong ../rag-vector-search.mjs. */
+export default [S00, S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11, S12];

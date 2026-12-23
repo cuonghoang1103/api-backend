@@ -1,0 +1,203 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-8-3-bi-mat",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-8-3-bi-mat"
+  },
+  "exercises": [
+    {
+      "title": "How many questions fail?",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "simulation"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A program asks a supplier <code>calls</code> times, numbered 1, 2, 3, … Before question number <code>created</code> the new key is created, before <code>replaced</code> the program begins to use it, before <code>cancelled</code> the old key is cancelled. How many questions fail because the key in use is not valid?</p>\n<h4>Requirements</h4>\n<ul>\n  <li>The old key is valid until it is cancelled, the new key from the moment it is created.</li>\n  <li>An event later than the last question never matters.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một chương trình hỏi nhà cung cấp <code>calls</code> lần, đánh số 1, 2, 3, … Ngay trước lần hỏi số <code>created</code>, khoá mới được tạo; ngay trước <code>replaced</code>, chương trình bắt đầu dùng nó; ngay trước <code>cancelled</code>, khoá cũ bị huỷ. Bao nhiêu lần hỏi hỏng vì khoá đang dùng không có hiệu lực?</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Khoá cũ có hiệu lực tới khi bị huỷ, khoá mới có hiệu lực từ lúc được tạo.</li>\n  <li>Sự kiện nào sau lần hỏi cuối thì không ảnh hưởng gì.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "failedCalls(40, 15, 24, 15)",
+          "output": "9",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Go through the questions one by one. Which key is used now? Is it valid now?|||Đi qua từng lần hỏi. Lúc này dùng khoá nào? Nó còn hiệu lực không?",
+        "From question number replaced on, only the birthday of the new key matters. Before it, only the end of the old one.|||Từ lần hỏi replaced trở đi chỉ cần xem khoá mới đã được tạo chưa. Trước đó chỉ cần xem khoá cũ đã bị huỷ chưa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Events happen just before the question with that number */\nfunction failedCalls(calls, created, replaced, cancelled) {\n  // Write your solution here\n  return calls;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function failedCalls(calls, created, replaced, cancelled) {\n  let failed = 0;\n  for (let n = 1; n <= calls; n++) {\n    const valid = n >= replaced ? n >= created : n < cancelled;   // new key : old key\n    if (!valid) failed++;\n  }\n  return failed;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>Create, replace, wait, cancel gives 0 for every number of calls. Every other order can cost something.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Tạo, thay, chờ, huỷ thì luôn ra 0, bao nhiêu lần hỏi cũng vậy. Mọi thứ tự khác đều có thể phải trả giá.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: failedCalls(40, 15, 24, 15)",
+              "vi": "Ca 1"
+            },
+            "goi": "failedCalls(40, 15, 24, 15)",
+            "mongDoi": 9,
+            "du": {
+              "args": [
+                40,
+                15,
+                24,
+                15
+              ],
+              "mong": 9
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: failedCalls(40, 10, 15, 30)",
+              "vi": "Ca 2"
+            },
+            "goi": "failedCalls(40, 10, 15, 30)",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                40,
+                10,
+                15,
+                30
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: failedCalls(10, 6, 3, 9)",
+              "vi": "Ca 3"
+            },
+            "goi": "failedCalls(10, 6, 3, 9)",
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                10,
+                6,
+                3,
+                9
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "failedCalls(5, 99, 99, 1)",
+            "mongDoi": 5,
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                99,
+                99,
+                1
+              ],
+              "mong": 5
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "failedCalls(0, 1, 1, 1)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "failedCalls(20, 8, 5, 3)",
+            "mongDoi": 5,
+            "an": true,
+            "du": {
+              "args": [
+                20,
+                8,
+                5,
+                3
+              ],
+              "mong": 5
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "failedCalls",
+          "kieu": "(int calls, int created, int replaced, int cancelled) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int failedCalls(int calls, int created, int replaced, int cancelled) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def failedCalls(self, calls: int, created: int, replaced: int, cancelled: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Thinking only of \"cancelled too early\". Using the new key before it exists fails, too.|||Chỉ nghĩ tới \"huỷ quá sớm\". Dùng khoá mới trước khi nó được tạo cũng hỏng."
+        },
+        {
+          "loi": "Calculating with one formula: when the events come in a strange order, the difference becomes negative.|||Tính bằng một công thức: các sự kiện tới theo thứ tự lạ thì hiệu số ra âm."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "rotation",
+          "vi": "thay khoá"
+        }
+      ]
+    }
+  ]
+}

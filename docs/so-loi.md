@@ -141,6 +141,20 @@
 - **Ảnh hưởng:** công tắc trong admin vô tác dụng từ 06/12 tới 23/12.
 - **Bài học:** tắt một tính năng ở giao diện mới thì tắt luôn công tắc của nó, hoặc ghi rõ ở màn quản trị là đang không chạy.
 
+### 23/12/2026 — Khoá FDE Chương 8 — máy báo "Đã khôi phục", "Đã bật" trong khi CSDL hỏng (FDEBAO2312)
+- **Triệu chứng:** mất điện giữa lúc ghi rồi khôi phục thì máy báo xong mà `database disk image is malformed`; đổi tên cột rồi lùi bản thì in "Đã bật" mà danh sách phiếu chết; `lui` hai lần quay lại bản hỏng; cài dở vì mất điện thì báo "đã có"; dùng thật mà đồng hồ đứng ở 24/11.
+- **Nguyên nhân:** `van_hanh.py › khoi_phuc` để lại `duyet.db-journal`, SQLite áp nó lên bản vừa chép; `bat` chỉ hỏi trang chủ; `phieu_doi.py` in cứng "dữ liệu không bị đụng tới"; `cai_dat.py` đổi tên thư mục trước khi chép xong và `lui` ghi đè `TRUOC_DO`; không chỗ nào đặt `GIO_DAU=bay-gio`.
+- **Cách sửa:** dời `-journal/-wal/-shm` rồi kiểm lại đúng tệp sắp dùng; `bat` đọc `/api/hang`; `thu_lui.py` chạy thật cũ → mới → cũ, hỏng thì không cho giao; đổi tên thư mục ở bước cuối; tệp `GIO_DAU` dùng chung cho mọi lệnh; thêm việc tự chạy `nap`, `don-dem`.
+- **Ảnh hưởng:** phần mềm mẫu của khoá, chưa lên web; người soát dựng lại được cả năm.
+- **Bài học:** câu báo thành công phải đứng sau phép kiểm "người dùng làm việc lại được chưa", không phải sau "lệnh chép không lỗi"; lùi chương trình không lùi được dữ liệu.
+
+### 23/12/2026 — Khoá FDE Chương 6 — nhật ký ghi câu nháp mà không ai thấy; trang chạy sai khi máy chủ để giờ UTC (FDEGIO2312)
+- **Triệu chứng:** trợ lý đang tắt mà nhật ký vẫn ghi `nhap`, báo cáo đếm thành "câu nháp bị sửa"; đặt `TZ=UTC` thì danh sách phiếu trống, buổi chiều 5 phiếu hiện "còn ở kho" dù đã giao, không dòng lỗi nào.
+- **Nguyên nhân:** `kho_duyet.py › gui()` lấy `nhap` từ bảng phiếu thay vì từ lần mở; CSDL ghi giờ Việt Nam không kèm múi giờ, còn mã dùng giờ của máy.
+- **Cách sửa:** bản 1.1 đọc `co_nhap` của lần mở gần nhất, bản 1.2 thêm `dong_ho.py` (đặt giờ Việt Nam, sai giờ thì không chạy). Cố ý giữ lỗi ở Chương 6 để bài 8.4 và 8.8 dạy cách tìm; bài nói rõ lỗi có từ Chương 6.
+- **Ảnh hưởng:** phần mềm mẫu của khoá, chưa lên web.
+- **Bài học:** hỏi "tuần sau nhật ký kể thế nào"; thử mọi chương trình với `TZ=UTC`; tín hiệu "0 phiếu chờ" cũng là màu xanh khi chẳng có gì chạy.
+
 ### 23/12/2026 — Khoá FDE Chương 7 — phần khoá rò vào bộ luật, và kết tội người chấm máy quá sớm (FDERO2312)
 - **Triệu chứng:** luật chấm không để lọt câu hỏng nào ở phần khoá; bài kết luận AI chấm "vô dụng" vì kappa 0,00.
 - **Nguyên nhân:** hai mẫu "chậm", "hẹn giao nhiều" trong `cham_luat.py` được viết sau khi đọc phiếu 6002 của phần khoá; bản hướng dẫn chấm không ghi tiêu chí mà người soạn dùng trong đầu.

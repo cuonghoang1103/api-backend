@@ -9,3 +9,6 @@ def chay(theo_viec, H, X):
     for ban, thang, tap in (*(('1', t, b) for b in ('sua', 'khoa') for t in '123'), ('3', '3', 'sua'), ('3', '3', 'khoa'), ('4', '3', 'sua')):
         theo_viec('chấm', lambda: [cham_ai.cham_ai(x[1], bo_nhap.soan(ban, *x[1:4]), x[2], x[4], thang, X) for x in bo_nhap.bo(tap)])
     for m in (H, X): theo_viec('chấm', lambda: [(thien_vi.diem(k, a, m), thien_vi.diem(k, b, m)) for k, a, b in thien_vi.cap()])
+    import soan_ngay                                      # Chương 8: chạy ngầm bốn ngày cuối tháng 11, và ngày 24/11 cho bản cài ở chỗ khách
+    for ngay in ('2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28'):
+        theo_viec('chạy ngầm', lambda: list(soan_ngay.soan_ngay(ngay)))

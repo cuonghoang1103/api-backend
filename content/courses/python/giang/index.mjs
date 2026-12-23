@@ -23,6 +23,15 @@ import py_04_3 from './py-04-3.mjs';
 import py_04_4 from './py-04-4.mjs';
 import py_04_5 from './py-04-5.mjs';
 import py_04_6 from './py-04-6.mjs';
+import py_05_1 from './py-05-1.mjs';
+import py_05_2 from './py-05-2.mjs';
+import py_05_3 from './py-05-3.mjs';
+import py_05_4 from './py-05-4.mjs';
+import py_05_5 from './py-05-5.mjs';
+import py_05_6 from './py-05-6.mjs';
+import py_05_7 from './py-05-7.mjs';
+import py_05_8 from './py-05-8.mjs';
+import py_05_9 from './py-05-9.mjs';
 
 export const GIANG = {
   'py-0-1-cai-dat': py_00_1,
@@ -49,4 +58,13 @@ export const GIANG = {
   'py-4-4-dunder': py_04_4,
   'py-4-5-pydantic': py_04_5,
   'py-4-6-lab': py_04_6,
+  'py-5-1-exception': py_05_1,
+  'py-5-2-context-manager': py_05_2,
+  'py-5-3-file-json': py_05_3,
+  'py-5-4-env-config': py_05_4,
+  'py-5-5-logging': py_05_5,
+  'py-5-6-datetime-regex': py_05_6,
+  'py-5-7-csv-excel': py_05_7,
+  'py-5-8-du-lieu-ban': py_05_8,
+  'py-5-9-lab': py_05_9,
 };

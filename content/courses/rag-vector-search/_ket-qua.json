@@ -826,7 +826,7 @@
   ]
  },
  "8-3-bai": {
-  "bam": "9877516e48ecdd",
+  "bam": "ba29634992c270",
   "ra": [
    "$ uv run mark_yourself.py 2>/dev/null\n20 answers are waiting in my_marks.txt",
    "$ uv run mark_yourself.py 2>/dev/null\n20 answers are waiting in my_marks.txt"
@@ -889,10 +889,10 @@
   ]
  },
  "8-3-so": {
-  "bam": "373392d6f74257",
+  "bam": "3afd55872f134b",
   "ra": [
-   "$ uv run lazy.py\n$ uv run compare.py\nyou and first AI:        80%, kappa 0.00\nyou and second AI:       70%, kappa 0.00\nfirst AI and second AI:  90%, kappa 0.76\nyou against both:\n   Q045 you right | first wrong | second wrong\n   Q005 you right | first partly | second partly\n   Q048 you right | first wrong | second wrong\n   Q026 you right | first wrong | second wrong",
-   "$ uv run lazy.py\n$ uv run compare.py\nyou and first AI:        80%, kappa 0.00\nyou and second AI:       70%, kappa 0.00\nfirst AI and second AI:  90%, kappa 0.76\nyou against both:\n   Q045 you right | first wrong | second wrong\n   Q005 you right | first partly | second partly\n   Q048 you right | first wrong | second wrong\n   Q026 you right | first wrong | second wrong"
+   "$ uv run lazy.py\n$ uv run compare.py\nyou and first AI:        85%, kappa 0.00\nyou and second AI:       75%, kappa 0.00\nfirst AI and second AI:  90%, kappa 0.71\nyou against both:\n   Q045 you right | first wrong | second wrong\n   Q005 you right | first partly | second partly\n   Q026 you right | first wrong | second wrong",
+   "$ uv run lazy.py\n$ uv run compare.py\nyou and first AI:        85%, kappa 0.00\nyou and second AI:       75%, kappa 0.00\nfirst AI and second AI:  90%, kappa 0.71\nyou against both:\n   Q045 you right | first wrong | second wrong\n   Q005 you right | first partly | second partly\n   Q026 you right | first wrong | second wrong"
   ]
  },
  "8-4-dau": {
@@ -952,10 +952,10 @@
   ]
  },
  "9-1-trao": {
-  "bam": "0ced9ba8e8f081",
+  "bam": "b6db579209fe80",
   "ra": [
-   "$ uv run new_model.py\nfilled: 359 | asks with small e5 1\nsaved: handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\nempty in next: 1\nexchanged, 1 filled late | asks with paraphrase 1\nsaved: handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\nway back, filled: 1 | place 1",
-   "$ uv run new_model.py\nfilled: 359 | asks with small e5 1\nsaved: handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\nempty in next: 1\nexchanged, 1 filled late | asks with paraphrase 1\nsaved: handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\nway back, filled: 1 | place 1"
+   "$ uv run new_model.py\nfilled: 359 | asks with e5-small@614241f|passage: |512 1\nsaved: handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\nempty in next: 1\nexchanged, 1 filled late | asks with paraphrase||128 1\nold worker: the column holds 'paraphrase||128', you write 'e5-small@614241f|passage: |512'\nsaved: handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\nway back, filled: 1 | place 1",
+   "$ uv run new_model.py\nfilled: 359 | asks with e5-small@614241f|passage: |512 1\nsaved: handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\nempty in next: 1\nexchanged, 1 filled late | asks with paraphrase||128 1\nold worker: the column holds 'paraphrase||128', you write 'e5-small@614241f|passage: |512'\nsaved: handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\nway back, filled: 1 | place 1"
   ]
  },
  "9-1-lab": {
@@ -1036,17 +1036,17 @@
   ]
  },
  "9-5-sang": {
-  "bam": "7e0f778f2ff447",
+  "bam": "6db956fafaff93",
   "ra": [
    "$ uv run bad_morning.py\nTuesday, half past six:\n   (nothing)\nWednesday, half past six:\n   no night run since midnight, the last one: 09/12 02:30\n   silent: 17 of 40, before 140 of 1120\n   file is not read: handbook/lam-them-gio.md (ValueError)\n   ends on 2025-12-31 without a successor: ST24-6\n   quoted for the first time: NB-7",
    "$ uv run bad_morning.py\nTuesday, half past six:\n   (nothing)\nWednesday, half past six:\n   no night run since midnight, the last one: 09/12 02:30\n   silent: 17 of 40, before 140 of 1120\n   file is not read: handbook/lam-them-gio.md (ValueError)\n   ends on 2025-12-31 without a successor: ST24-6\n   quoted for the first time: NB-7"
   ]
  },
  "9-5-test": {
-  "bam": "34fed2a3c8c58e",
+  "bam": "527170d11ce917",
   "ra": [
-   "$ uv run pytest -q test_upkeep.py\n.......................                                                  [100%]\n23 passed in …s",
-   "$ uv run pytest -q test_upkeep.py\n.......................                                                  [100%]\n23 passed in …s"
+   "$ uv run pytest -q test_upkeep.py\n.........................                                                [100%]\n25 passed in …s",
+   "$ uv run pytest -q test_upkeep.py\n.........................                                                [100%]\n25 passed in …s"
   ]
  }
 }

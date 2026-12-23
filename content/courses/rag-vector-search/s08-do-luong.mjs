@@ -14,7 +14,7 @@ from data import passages, questions
 from db import connect
 
 # ⟦easy and difficult ones, shuffled: with 20 easy ones you would learn nothing|||câu dễ câu khó xáo lẫn: chấm 20 câu dễ thì chẳng học được gì⟧
-CHOSEN = """Q003 Q029 Q045 Q031 Q042 Q010 Q014 Q030 Q005 Q048
+CHOSEN = """Q003 Q029 Q045 Q031 Q042 Q010 Q014 Q030 Q005 Q034
             Q028 Q026 Q015 Q052 Q002 Q016 Q035 Q007 Q017 Q038""".split()
 file = Path("my_marks.txt")
 if file.exists():
@@ -423,7 +423,7 @@ file = Path("my_marks.txt")
 text = file.read_text("utf-8")
 file.write_text(text.replace("mark: \\n", "mark: right\\n"), "utf-8")
 `, 'kappa.py': KAPPA, 'mark_yourself.py': MARK_YOURSELF }, an: ['kappa.py', 'mark_yourself.py'], lenh: ['uv run lazy.py', 'uv run compare.py'] }),
-    p('The 20 contain all six difficult answers, so agreement is lower than among the 52, for everybody. If you have a kappa above 0.6 with both, you read the rules much as the models do. If not, that is the more valuable result: go through the questions on which you differ, and if you find that both models are wrong, [tell us](/courses/rag-vector-search/gop-y). That would be the first human correction of this list.', 'Trong 20 câu có đủ sáu câu khó, nên ai chấm cũng khớp ít hơn so với cả 52 câu. Nếu kappa của bạn với cả hai lượt đều trên 0,6 thì bạn đọc quy định khá giống các mô hình. Nếu không, đó mới là kết quả quý hơn: xem lại từng câu bạn chấm khác, và nếu thấy cả hai mô hình đều sai, hãy [góp ý](/courses/rag-vector-search/gop-y). Đó sẽ là lần đầu có người sửa danh sách này.')] },
+    p('The 20 contain five difficult answers (the sixth has been discussed in Chapter 7), so agreement is lower than among the 52, for everybody. If you have a kappa above 0.6 with both, you read the rules much as the models do. If not, that is the more valuable result: go through the questions on which you differ, and if you find that both models are wrong, [tell us](/courses/rag-vector-search/gop-y). That would be the first human correction of this list.', 'Trong 20 câu có năm câu khó (câu thứ sáu đã được nhắc ở Chương 7), nên ai chấm cũng khớp ít hơn so với cả 52 câu. Nếu kappa của bạn với cả hai lượt đều trên 0,6 thì bạn đọc quy định khá giống các mô hình. Nếu không, đó mới là kết quả quý hơn: xem lại từng câu bạn chấm khác, và nếu thấy cả hai mô hình đều sai, hãy [góp ý](/courses/rag-vector-search/gop-y). Đó sẽ là lần đầu có người sửa danh sách này.')] },
   tu: [['LLM as a judge', 'A language model marks the output of another one.', 'Mô hình ngôn ngữ chấm kết quả của mô hình khác.', 'mô hình làm giám khảo'], ['base rate', 'How many cases are bad at all.', 'Thật ra có bao nhiêu ca hỏng.', 'tỉ lệ nền'], ['kappa', 'Agreement minus what chance alone would give.', 'Mức khớp sau khi trừ phần tình cờ.', 'hệ số kappa']],
   chot: [['Let the referee sit an exam with cases that you have spoiled.', 'Cho trọng tài đi thi bằng những ca do bạn cố ý phá.'], ['He must see exactly what the answering model saw.', 'Trọng tài phải thấy đúng những gì mô hình trả lời đã thấy.'], ['Two AI markings that agree are consistent, not proven right. Mark a part yourself.', 'Hai lượt chấm của AI khớp nhau là nhất quán, chưa phải là đúng. Hãy tự chấm một phần.'], ['When bad cases are rare, most alarms are false: sort, do not delete.', 'Khi ca hỏng hiếm, phần lớn báo động là nhầm: phân loại, đừng xoá.']],
 });

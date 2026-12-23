@@ -2637,7 +2637,10 @@ def counts(
     return dict(db.execute(COUNTS, [start, end]).fetchall())
 
 
-LAST_NIGHT = "SELECT max(at) FROM runs WHERE name = 'night'"
+LAST_NIGHT = """
+SELECT at, problems, deleted FROM runs
+WHERE name = 'night' ORDER BY at DESC LIMIT 1
+"""
 
 
 def concerns(db: psycopg.Connection, today: date) -> list[str]:
@@ -2645,10 +2648,13 @@ def concerns(db: psycopg.Connection, today: date) -> list[str]:
     result = []
     end = datetime.combine(today, time(), VIET_NAM)
     start, past = end - timedelta(days=1), end - timedelta(days=29)
-    (last,) = db.execute(LAST_NIGHT).fetchone()
+    last, problems, deleted = db.execute(LAST_NIGHT).fetchone() or (None, [], 0)
     if last is None or last < end:
         when = f"{last.astimezone(VIET_NAM):%d/%m %H:%M}" if last else "never"
         result.append(f"no night run since midnight, the last one: {when}")
+    result += [f"the night run could not use {origin}" for origin in problems]
+    if deleted:
+        result.append(f"the night run deleted {deleted} rules: was that wanted?")
     now, before = counts(db, start, end), counts(db, past, start)
     n, n_before = sum(now.values()), sum(before.values())
     # ⟦Sunday is quiet by itself|||Chủ nhật thì vốn đã vắng⟧
@@ -2710,9 +2716,16 @@ def begin(db: psycopg.Connection, old: str, new: str) -> None:
         db.execute(note.format(sql.Identifier(column), sql.Literal(model)))
 
 
-def asks_with(db: psycopg.Connection) -> str:
+def asks_with(db: psycopg.Connection) -> str | None:
     """⟦with which model must a question be asked now?|||bây giờ phải hỏi bằng mô hình nào?⟧"""
     return db.execute(WHICH).fetchone()[0]
+
+
+def check_model(db: psycopg.Connection, writes_with: str) -> None:
+    """⟦whoever writes calls this first; no comment yet: there was no exchange|||ai sắp ghi thì gọi hàm này trước; chưa có ghi chú: chưa từng tráo⟧"""
+    holds = asks_with(db)
+    if holds and holds != writes_with:
+        raise ValueError(f"the column holds {holds!r}, you write {writes_with!r}")
 
 
 def fill(db: psycopg.Connection, column: str, model: Embedder) -> int:
@@ -2743,19 +2756,27 @@ const NIGHT_SQL = `
 CREATE TABLE IF NOT EXISTS runs (
     name     text NOT NULL,
     at       timestamptz NOT NULL DEFAULT now(),
-    problems int NOT NULL
+    problems text[] NOT NULL,        -- ⟦which files it could not use|||những tệp không dùng được⟧
+    deleted  int NOT NULL            -- ⟦how many rules it has deleted|||đã xoá bao nhiêu quy định⟧
 );
 `;
 const NIGHT_PY = `
 """⟦Half past two: compare everything, tidy up, leave a trace that it has run.|||Hai rưỡi đêm: so lại tất cả, dọn dẹp, để lại dấu là đã chạy.⟧"""
 
+import sys
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 
 import psycopg
 
-from sync import Readers, sync
+from change_model import check_model
+from data import Passage
+from db import connect
+from sync import Readers, everything, prepare, sync
 from vector_cache import Cache
+
+HAD = "SELECT origin, array_agg(id) FROM passages GROUP BY origin"
+RAN = "INSERT INTO runs (name, problems, deleted) VALUES ('night', %s, %s)"
 
 
 def patiently[T](run: Callable[[], T], tries: int, pause: float) -> T:
@@ -2770,25 +2791,55 @@ def patiently[T](run: Callable[[], T], tries: int, pause: float) -> T:
             time.sleep(pause)
 
 
+def careful(
+    db: psycopg.Connection, readers: Readers, may_lose: Collection[str]
+) -> Readers:
+    """⟦a file that is there, but has fewer rules than yesterday, counts as broken|||tệp vẫn còn mà ít quy định hơn hôm qua thì coi là tệp hỏng⟧"""
+    had = dict(db.execute(HAD).fetchall())
+
+    def checked(origin: str, read: Callable[[], list[Passage]]):
+        def reading() -> list[Passage]:
+            found = read()
+            missing = set(had.get(origin, ())) - {p.id for p in found}
+            if missing and origin not in may_lose:
+                raise ValueError(f"{len(missing)} rules are missing")
+            return found
+
+        return reading
+
+    return {origin: checked(origin, read) for origin, read in readers.items()}
+
+
 def night(
     db: psycopg.Connection,
     readers: Readers,
     store: Cache,
+    may_lose: Collection[str] = (),
     tries: int = 20,
     pause: float = 30,
 ) -> dict[str, str]:
     """⟦gives back what a person has to look at|||trả về những gì cần người xem⟧"""
+    # ⟦vectors of another model must never get into the column|||vector của mô hình khác không bao giờ được lọt vào cột⟧
+    check_model(db, store.recipe)
     (start,) = db.execute("SELECT clock_timestamp()").fetchone()
-    _, problems = patiently(lambda: sync(db, readers, store), tries, pause)
+    readers = careful(db, readers, may_lose)
+    count, problems = patiently(lambda: sync(db, readers, store), tries, pause)
     # ⟦read well tonight: no job any more, unless somebody has saved it since|||đêm nay đọc tốt: hết việc, trừ khi từ đó có người lưu lại⟧
     good = [origin for origin in readers if origin not in problems]
     db.execute(
         "DELETE FROM jobs WHERE origin = ANY(%s) AND wanted < %s", [good, start]
     )
-    db.execute(
-        "INSERT INTO runs (name, problems) VALUES ('night', %s)", [len(problems)]
-    )
+    db.execute(RAN, [sorted(problems), count["deleted"]])
     return problems
+
+
+if __name__ == "__main__":
+    # ⟦uv run night.py handbook/x.md: a person has looked, this file may lose rules|||uv run night.py handbook/x.md: đã có người xem, tệp này được phép mất quy định⟧
+    with connect() as db:
+        problems = night(db, everything(), prepare(db), may_lose=sys.argv[1:])
+    for origin, reason in problems.items():
+        print(f"PROBLEM {origin}: {reason}")
+    sys.exit(1 if problems else 0)
 `;
 export default {
   'data.py': { bai: '0.3', ma: DATA },

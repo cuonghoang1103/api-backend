@@ -69,7 +69,7 @@ with enter() as db:
     print(*db.execute("SELECT count(*) FROM passages").fetchone(), "rules")
 ` }, lenh: 'uv run a_day.py' }),
     p('Three jobs from seven savings. The right file was brought in; the one without a date and the one of which only the beginning had arrived stay in the list, and their old rules stay in the collection.', 'Bảy lần lưu, ba việc. Tệp đúng đã vào; tệp thiếu ngày và tệp mới tới được phần đầu ở lại danh sách, còn quy định cũ của chúng vẫn nằm trong kho.'),
-    p('The night run does not become superfluous. It compares **everything**, finds what no message has announced, and it alone may delete rules, with the limit of Lesson 4.3. Quick by day, thorough at night.', 'Lượt chạy đêm không vì thế mà thừa. Nó so **tất cả**, tìm ra những gì không ai báo, và chỉ nó mới được xoá quy định, có chốt chặn của Bài 4.3. Ban ngày nhanh, ban đêm kỹ.'),
+    p('The night run does not become superfluous. It compares **everything**, finds what no message has announced, and it alone may delete: whole files, with the limit of Lesson 4.3, and single rules only when a person has said yes (Lesson 9.5). Quick by day, thorough at night.', 'Lượt chạy đêm không vì thế mà thừa. Nó so **tất cả**, tìm ra những gì không ai báo, và chỉ nó mới được xoá: cả tệp thì có chốt chặn của Bài 4.3, còn từng quy định lẻ thì chỉ khi có người đồng ý (Bài 9.5). Ban ngày nhanh, ban đêm kỹ.'),
     h('2. A new embedding model', '2. Mô hình embedding mới'),
     p('Every few months a better model appears. The vectors of two models have the same length and nothing else in common (Lesson 1.1). What happens if the change runs through the table row by row, while people are asking? We mix on purpose: 28 normal questions, only vectors, best five:', 'Cứ vài tháng lại có mô hình tốt hơn. Vector của hai mô hình dài bằng nhau, và ngoài ra không có gì chung (Bài 1.1). Nếu việc đổi chạy dần từng dòng trong bảng, trong lúc mọi người vẫn hỏi, thì sao? Ta cố ý trộn: 28 câu thường, chỉ dùng vector, năm hạng đầu:'),
     chay({ id: '9-1-tron', pg: true, co: [...KHO, 'nearest.py'], tep: { 'mixed.py': `
@@ -137,13 +137,14 @@ with enter() as db:
       ['**Write both, always.** `sync.py` and the workers know only `embedding`. So `fill` runs after every save as well, as long as there are two columns. Forget this, and exactly the rules that were just changed silently vanish from the search.', '**Luôn ghi cả hai.** `sync.py` và những người thợ chỉ biết `embedding`. Vì vậy trong suốt thời gian có hai cột, lần lưu nào xong cũng phải chạy `fill`. Quên điều này thì đúng những quy định vừa sửa sẽ lặng lẽ biến mất khỏi khâu tìm.'],
       ['**Measure** with your question list against `next`. Worse? Drop the column, done.', '**Đo** bằng bộ câu hỏi trên `next`. Kém hơn? Bỏ cột đó, xong.'],
       ['**Exchange** in one transaction. `SET NOT NULL` is the check: one empty place, and nothing happens. The name of the model hangs on the column as a comment and moves with it, so the program can ask `asks_with` which model to use.', '**Tráo** trong một giao dịch. `SET NOT NULL` chính là phép kiểm: còn một ô trống thì không có gì xảy ra. Tên mô hình gắn vào cột như một lời ghi chú và đi theo cột, nên chương trình hỏi `asks_with` là biết phải dùng mô hình nào.'],
+      ['**Change the writers at the same moment.** `RECIPE` and `model()` in `cutting.py` have to follow, and the workers have to be started anew. Whoever writes calls `check_model` first: an old program is refused, instead of quietly mixing old vectors into the new column. The first night then calculates everything anew; after it run `fill` for `previous`.', '**Đổi bên ghi cùng lúc đó.** `RECIPE` và `model()` trong `cutting.py` phải đổi theo, và phải khởi động lại những người thợ. Ai sắp ghi thì gọi `check_model` trước: chương trình cũ bị từ chối, thay vì lặng lẽ trộn vector cũ vào cột mới. Đêm đầu sẽ tính lại tất cả; sau đó chạy `fill` cho `previous`.'],
       ['**Keep** the old column for a week, and go on filling it. Otherwise the way back lacks every rule of that week.', '**Giữ** cột cũ một tuần, và vẫn điền tiếp cho nó. Không thì đường lùi thiếu mọi quy định của tuần đó.']),
     chay({ id: '9-1-trao', pg: true, co: [...KHO, 'nearest.py', 'jobs.sql', 'jobs.py', 'change_model.py'], tep: { 'new_model.py': `
 from datetime import date
 from pathlib import Path
 
-from change_model import asks_with, begin, exchange, fill
-from cutting import model
+from change_model import asks_with, begin, check_model, exchange, fill
+from cutting import RECIPE, model
 from embed import Embedder
 from ingest import one_file
 from jobs import want, work
@@ -155,7 +156,7 @@ from vector_cache import Cache
 HANDBOOK = "handbook/so-tay-nhan-vien-2026.md"
 EMPTY = "SELECT count(*) FROM pieces WHERE {} IS NULL"
 OLD, NEW = model(), Embedder("model/paraphrase", "", "", 128)
-MODELS = {"small e5": OLD, "paraphrase": NEW}
+MODELS = {RECIPE: OLD, "paraphrase||128": NEW}
 
 
 def save_the_handbook(db, store, words: str) -> None:
@@ -188,7 +189,11 @@ with enter() as db:
     print("empty in next:", *db.execute(EMPTY.format("next")).fetchone())
     late = exchange(db, NEW)
     print("exchanged,", late, "filled late | asks with", asks_with(db), place(db))
-    store = Cache("index/cache.db", "new", NEW.passages)
+    try:
+        check_model(db, store.recipe)
+    except ValueError as e:
+        print("old worker:", e)
+    store = Cache("index/cache.db", asks_with(db), NEW.passages)
     save_the_handbook(db, store, "nghỉ 7 ngày")
     print("way back, filled:", fill(db, "previous", OLD), "| place", place(db))
 ` }, lenh: 'uv run new_model.py' }),
@@ -739,6 +744,8 @@ NAMES = ("pieces", "passages", "jobs", "asked", "answer_cache", "runs")
 class Ones:
     """⟦instead of the model|||thế chỗ mô hình⟧"""
 
+    recipe = "ones"
+
     def get(self, texts):
         return np.ones((len(texts), 384), dtype=np.float32)
 
@@ -868,8 +875,27 @@ def test_the_night_waits_for_a_worker_and_leaves_a_trace(db):
         with pytest.MonkeyPatch.context() as patch:
             patch.setattr("night.time.sleep", leave)
             assert night(db, readers, Ones()) == {}
-    rows = db.execute("SELECT name, problems FROM runs").fetchall()
-    assert rows == [("night", 0)]
+    rows = db.execute("SELECT name, problems, deleted FROM runs").fetchall()
+    assert rows == [("night", [], 0)]
+
+
+def test_fewer_rules_than_yesterday_need_a_person(db):
+    rules = [rule(f"A-{n}") for n in range(1, 21)]
+    full, cut = {"a.md": lambda: rules}, {"a.md": lambda: rules[:19]}
+    last = "SELECT problems, deleted FROM runs ORDER BY at DESC LIMIT 1"
+    assert night(db, full, Ones()) == {}
+    assert night(db, cut, Ones()) == {"a.md": "ValueError: 1 rules are missing"}
+    assert len(there(db)) == 20 and db.execute(last).fetchone() == (["a.md"], 0)
+    assert night(db, cut, Ones(), may_lose=["a.md"]) == {}
+    assert len(there(db)) == 19 and db.execute(last).fetchone() == ([], 1)
+
+
+def test_the_night_never_writes_with_another_model(db):
+    db.execute("COMMENT ON COLUMN pieces.embedding IS 'new'")
+    with pytest.raises(ValueError, match="holds 'new', you write 'ones'"):
+        night(db, {"a.md": lambda: [rule("A-1")]}, Ones())
+    db.execute("COMMENT ON COLUMN pieces.embedding IS 'ones'")
+    assert night(db, {"a.md": lambda: [rule("A-1")]}, Ones()) == {}
 
 
 def test_what_the_night_has_read_needs_no_job(db):
@@ -905,9 +931,10 @@ def month(db):
     return db
 
 
-def ran(db, day):
+def ran(db, day, problems=(), deleted=0, name="night"):
     at = datetime.combine(day, time(2, 40), VIET_NAM)
-    db.execute("INSERT INTO runs VALUES ('night', %s, 0)", [at])
+    values = [name, at, list(problems), deleted]
+    db.execute("INSERT INTO runs VALUES (%s, %s, %s, %s)", values)
 
 
 YESTERDAY = TODAY - timedelta(days=1)
@@ -954,7 +981,12 @@ def test_a_night_without_a_run_is_seen(month):
     begin = "no night run since midnight, the last one: "
     assert concerns(month, TODAY) == [begin + "never"]
     ran(month, YESTERDAY)
+    ran(month, TODAY, name="evaluate")
     assert concerns(month, TODAY) == [begin + "03/03 02:40"]
+    ran(month, TODAY, ["b.md"], 7)
+    assert concerns(month, TODAY) == [
+        "the night run could not use b.md",
+        "the night run deleted 7 rules: was that wanted?"]
 
 
 def test_first_quoted_files_that_fail_and_rules_that_end(month):
@@ -1079,7 +1111,7 @@ with enter() as db:
         a_day(db, TODAY - timedelta(days=n), 0.12, usual)
 
     tuesday = datetime.combine(TODAY - timedelta(days=1), time(2, 30), VIET_NAM)
-    db.execute("INSERT INTO runs VALUES ('night', %s, 0)", [tuesday])
+    db.execute("INSERT INTO runs VALUES ('night', %s, '{}', 0)", [tuesday])
     show("Tuesday", concerns(db, TODAY - timedelta(days=1)))
     # ⟦the new scanner, the forgotten page, a file slipped in, and no night run|||máy quét mới, trang bị quên, một tệp ai lén bỏ vào, và đêm qua không chạy⟧
     a_day(db, TODAY - timedelta(days=1), 0.40, [*usual, "NB-7"])
@@ -1102,11 +1134,13 @@ const B5 = bai({
       ['06:30 `morning.py`: this lab.', '06:30 `morning.py`: chính là lab này.']),
     ma('sql', MA['night.sql'].ma, 'night.sql'),
     ma('python', MA['night.py'].ma, 'night.py'),
+    p('**A file that has fewer rules than yesterday stops the deletion.** The limit of Lesson 4.3 counts by folder: five rules of 56 are less than a tenth, and half a handbook would be gone in the morning. But rules that run out **stay** (Lesson 9.2). So a rule that has vanished from a file is a mistake, or a decision, and a decision has a person: she looks, and starts `uv run night.py handbook/so-tay-nhan-vien-2026.md`. Without this the old rules stay and the file stands in the report.', '**Tệp ít quy định hơn hôm qua thì không được xoá gì.** Chốt chặn của Bài 4.3 tính theo thư mục: năm trên 56 quy định chưa tới một phần mười, và sáng ra sổ tay mất một nửa. Mà quy định hết hạn thì vẫn **ở lại** (Bài 9.2). Vậy một quy định biến khỏi tệp hoặc là lỗi, hoặc là một quyết định, và quyết định thì phải có người: người đó xem rồi chạy `uv run night.py handbook/so-tay-nhan-vien-2026.md`. Chưa ai làm vậy thì quy định cũ còn nguyên và tệp nằm trong bản tin.'),
     p('How a computer starts something at half past two by itself stands in [Linux & Bash](/courses/linux-bash); on Windows it is the Task Scheduler.', 'Làm sao để máy tự chạy một việc lúc hai rưỡi sáng thì có trong khoá [Linux & Bash](/courses/linux-bash); trên Windows là Task Scheduler.'),
     h('2. What the page contains', '2. Trang đó gồm những gì'),
     bang([['Line', 'Dòng'], ['Only if', 'Chỉ khi']],
       [['`silent` or `broken`: how many of how many, and before', '`silent` hoặc `broken`: bao nhiêu trên bao nhiêu, và trước đó'], ['yesterday would happen by chance on fewer than one day in 1,000 (`chance`, 28 days before)', 'chuyện hôm qua tình cờ gặp chưa tới một trong 1.000 ngày (`chance`, so với 28 ngày trước)']],
       [['no night run', 'đêm qua không chạy'], ['the last line in `runs` is older than midnight', 'dòng cuối trong `runs` cũ hơn nửa đêm']],
+      [['the night run could not use a file, or has deleted something', 'ca đêm có tệp không dùng được, hoặc đã xoá thứ gì đó'], ['always; deleting is rare enough', 'lúc nào cũng báo; việc xoá đủ hiếm để báo mỗi lần']],
       [['nobody asked anything', 'không ai hỏi gì'], ['zero questions yesterday, and yesterday was no Sunday. All other signals are quiet then! (On a public holiday it rings for nothing.)', 'hôm qua không có câu nào, mà hôm qua không phải Chủ nhật. Lúc đó mọi tín hiệu khác đều im! (Ngày lễ thì nó kêu nhầm.)']],
       [['a file is not read', 'một tệp không đọc được'], ['three tries or more', 'đã thử từ ba lần']],
       [['a rule ends without a successor', 'quy định hết hạn mà chưa có bản thay'], ['within 30 days (Lesson 9.2)', 'trong vòng 30 ngày (Bài 9.2)']],
@@ -1131,7 +1165,7 @@ const B5 = bai({
   giai: [
     ma('python', MA['morning.py'].ma, 'morning.py'),
     chay({ id: '9-5-sang', pg: true, co: [...TRO, 'jobs.sql', 'jobs.py', 'ending.py', 'watch.sql', 'watch.py', 'night.sql', 'morning.py'], tep: { 'bad_morning.py': BAD_MORNING }, an: ['bad_morning.py'], lenh: 'uv run bad_morning.py' }),
-    chay({ id: '9-5-test', pg: true, co: [...TRO, 'jobs.sql', 'jobs.py', 'ending.py', 'watch.sql', 'watch.py', 'answer_cache.sql', 'answer_cache.py', 'night.sql', 'night.py', 'morning.py'], tep: { 'test_upkeep.py': TEST_TRONG }, lenh: 'uv run pytest -q test_upkeep.py' }),
+    chay({ id: '9-5-test', pg: true, co: [...TRO, 'jobs.sql', 'jobs.py', 'change_model.py', 'ending.py', 'watch.sql', 'watch.py', 'answer_cache.sql', 'answer_cache.py', 'night.sql', 'night.py', 'morning.py'], tep: { 'test_upkeep.py': TEST_TRONG }, lenh: 'uv run pytest -q test_upkeep.py' }),
     p('Five lines, five different jobs: the first two are for you, the third for whoever saved the file, the fourth for human resources, the last for the person who may say whether there is a rule `NB-7` at all. A page like this is read, because on the other days it is one line long.', 'Năm dòng, năm việc khác nhau: hai dòng đầu của bạn, dòng ba của người đã lưu tệp, dòng bốn của phòng nhân sự, dòng cuối của người trả lời được là có quy định nào tên `NB-7` hay không. Trang như vậy mới có người đọc, vì những ngày khác nó chỉ có một dòng.'),
     p('(The weeks are invented, with a die that gives 12% silence, and 40% on the last day. How your real days look, nobody can tell you in advance: let it run for four weeks before you trust the bell.)', '(Các tuần này là bịa, dùng xúc xắc cho 12% im lặng, và 40% ở ngày cuối. Ngày thật của bạn ra sao thì không ai nói trước được: cho nó chạy bốn tuần rồi hãy tin cái chuông.)')] },
   tu: [['runbook', 'For every alarm: who does what.', 'Mỗi báo động ghi sẵn: ai làm gì.', 'sổ tay xử lý'], ['dead man’s switch', 'An alarm that rings because nothing comes any more.', 'Chuông kêu vì không còn thấy gì tới nữa.', 'chuông báo khi im bặt']],

@@ -6649,7 +6649,7 @@
         {"t":997.32,"vi":"Làm xong Exercise 12 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện useState từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-8-ex13-useeffect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-08-ex13-useeffect-tron-d1d4d931.mp4","durationSec":1077.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c1a2afc9e8772685","etag":"30357fb85148f47db660a686b9a4f60b","kichThuoc":88092602,"giay":1078,"goc":1796137152639,"tron":true,"noiDung":"ad50bf7860d7efd8"},
+    "fer202-8-ex13-useeffect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-08-ex13-useeffect-tron-32b0c908.mp4","durationSec":1077.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c1a2afc9e8772685","etag":"92c8170190fc490e62aa10bd93285327","kichThuoc":75723701,"giay":1078,"goc":1798058215431,"tron":true,"noiDung":"55797072d9aafdde"},
       "parts": [
         {"t":5.1,"den":121.68,"ten":"Phần 1 · Chào bạn · ôn nhanh useEffect · Đọc đề Exercise 13"},
         {"t":121.68,"den":216.17,"ten":"Phần 1 · Bài 1 — UserPosts từng dòng · Chạy thật: lấy dữ liệu"},

@@ -29,6 +29,7 @@ const TU_KHAC: Record<string, string> = {
   'data-engineer': 'ky su du lieu',
   'data-scientist': 'khoa hoc du lieu',
   'ai-engineer': 'tri tue nhan tao ky su ai llm rag agent',
+  fde: 'fde ky su trien khai tai khach hang trien khai ai solution engineer implementation automation agent n8n',
   devops: 'trien khai van hanh ci cd ha tang',
   dsa: 'cau truc du lieu giai thuat thuat toan',
   leetcode: 'phong van code giai thuat thuat toan',

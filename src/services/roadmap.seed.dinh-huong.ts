@@ -4864,6 +4864,786 @@ export const DINH_HUONG: SeedRoadmap[] = [
     ]
    }
   ]
+ },
+ {
+  "slug": "fde",
+  "title": "Forward Deployed Engineer (FDE)",
+  "type": "role",
+  "icon": "Rocket",
+  "color": "#0f766e",
+  "description": "Kỹ sư ngồi cùng khách hàng: tìm đúng việc cần làm, dựng phần mềm có AI chạy trên dữ liệu thật, đưa vào vận hành rồi bàn giao. Bốn chặng cho sinh viên năm cuối, mỗi chặng có một sản phẩm nộp được, kèm đường ngắn nhất tới tin tuyển junior ở Việt Nam.",
+  "stages": [
+   {
+    "label": "1 · Nền: xây được sản phẩm",
+    "nodes": [
+     {
+      "title": "Đọc tin tuyển FDE thật và chọn đường đi",
+      "subtitle": "Read real FDE job ads and pick a route",
+      "kind": "primary",
+      "description": "Nói được FDE làm gì, tin tuyển đòi gì và mình còn thiếu gì.",
+      "resources": [
+       {
+        "type": "article",
+        "title": "Vietmap — FDE job ad (viewed 23 Dec 2026)",
+        "url": "https://freehire.me/jobs/forward-deployed-engineer-fde-vietmap-7risfqrh"
+       },
+       {
+        "type": "official",
+        "title": "OpenAI — Forward Deployed Engineer, SF",
+        "url": "https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/"
+       },
+       {
+        "type": "article",
+        "title": "185 FDE postings read one by one (the author sells this service)",
+        "url": "https://meethayat.com/blog/forward-deployed-engineer-role-responsibilities-2026-10-02"
+       },
+       {
+        "type": "article",
+        "title": "SVPG — Forward Deployed Engineers",
+        "url": "https://www.svpg.com/forward-deployed-engineers/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Python: tệp, dữ liệu, hàm và lỗi",
+      "subtitle": "Python: files, data, functions and errors",
+      "kind": "primary",
+      "description": "Viết được script Python đọc, kiểm và ghi dữ liệu, có test.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Python — The Python Tutorial",
+        "url": "https://docs.python.org/3/tutorial/"
+       },
+       {
+        "type": "article",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+       },
+       {
+        "type": "article",
+        "title": "Automate the Boring Stuff with Python",
+        "url": "https://automatetheboringstuff.com/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Python gọi API và làm sạch bảng tính",
+      "subtitle": "Python for APIs and messy spreadsheets",
+      "kind": "primary",
+      "description": "Ghép được dữ liệu từ bảng tính và API, biết rõ dòng nào không khớp.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "pandas — Getting started",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+       },
+       {
+        "type": "official",
+        "title": "HTTPX — Quickstart",
+        "url": "https://www.python-httpx.org/quickstart/"
+       },
+       {
+        "type": "official",
+        "title": "openpyxl — Tutorial",
+        "url": "https://openpyxl.readthedocs.io/en/stable/tutorial.html"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "JavaScript cho màn hình người dùng",
+      "subtitle": "JavaScript for user-facing screens",
+      "kind": "primary",
+      "description": "Dựng được màn hình đọc và ghi dữ liệu qua API, có đủ trạng thái lỗi.",
+      "resources": [
+       {
+        "type": "article",
+        "title": "The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "TypeScript ở chỗ dữ liệu vào và ra",
+      "subtitle": "TypeScript at the data boundary",
+      "kind": "primary",
+      "description": "Chặn được dữ liệu sai hình dạng ngay ở cửa vào.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "TypeScript — Narrowing",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "SQL: JOIN, gộp nhóm và câu hỏi nhiều bước",
+      "subtitle": "SQL: joins, grouping and multi-step questions",
+      "kind": "primary",
+      "description": "Trả lời được câu hỏi kinh doanh nhiều bước bằng SQL và tự kiểm được kết quả.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "PostgreSQL — Joins between tables",
+        "url": "https://www.postgresql.org/docs/current/tutorial-join.html"
+       },
+       {
+        "type": "article",
+        "title": "SQLBolt — Interactive SQL lessons",
+        "url": "https://sqlbolt.com/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "SQL kiểm số: NULL, trùng dòng, lệch tổng",
+      "subtitle": "SQL checks: NULLs, duplicates, wrong totals",
+      "kind": "primary",
+      "description": "Tìm và giải thích được chỗ lệch giữa hai con số.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "PostgreSQL — Joins between tables",
+        "url": "https://www.postgresql.org/docs/current/tutorial-join.html"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "API: gọi, dựng và đọc tài liệu người khác",
+      "subtitle": "APIs: call, build, read someone else's docs",
+      "kind": "primary",
+      "description": "Dựng được một API nhỏ có tài liệu và gọi được API lạ.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "FastAPI — Tutorial",
+        "url": "https://fastapi.tiangolo.com/tutorial/"
+       },
+       {
+        "type": "official",
+        "title": "Microsoft — Web API design best practices",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Git và pull request",
+      "subtitle": "Git and pull requests",
+      "kind": "primary",
+      "description": "Làm việc theo nhánh và pull request để người khác đọc tiếp được.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "GitHub — GitHub flow",
+        "url": "https://docs.github.com/en/get-started/using-github/github-flow"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Đưa một dịch vụ nhỏ lên mạng",
+      "subtitle": "Put a small service online",
+      "kind": "primary",
+      "description": "Đưa được một dịch vụ lên mạng và quay lui được.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Docker — Use Compose in production",
+        "url": "https://docs.docker.com/compose/how-tos/production/"
+       },
+       {
+        "type": "article",
+        "title": "The Twelve-Factor App — Config",
+        "url": "https://12factor.net/config"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Kiểm tra chặng: Nền xây sản phẩm",
+      "subtitle": "Stage check: building foundations",
+      "kind": "primary",
+      "description": "Biết phần nền nào đã chắc và phần nào phải học lại.",
+      "resources": [],
+      "side": "right"
+     },
+     {
+      "title": "Dự án chặng 1: công cụ nội bộ cho một người dùng thật",
+      "subtitle": "Stage 1 project: an internal tool for one real user",
+      "kind": "primary",
+      "description": "Có một công cụ nội bộ đang được một người dùng thật.",
+      "resources": [
+       {
+        "type": "article",
+        "title": "The Mom Test — asking about real behaviour",
+        "url": "https://www.momtestbook.com/"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "2 · AI chạy thật",
+    "nodes": [
+     {
+      "title": "Gọi API của LLM: tin nhắn, lỗi, token, chi phí",
+      "subtitle": "Call an LLM API: messages, errors, tokens, cost",
+      "kind": "primary",
+      "description": "Gọi được LLM từ code, chịu được lỗi và biết mình tốn bao nhiêu.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Claude — Tool use overview",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Đầu ra có cấu trúc",
+      "subtitle": "Structured output",
+      "kind": "primary",
+      "description": "Lấy được dữ liệu có cấu trúc từ văn bản và biết trường nào không tin được.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Claude — Structured outputs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+       },
+       {
+        "type": "official",
+        "title": "OpenAI — Structured outputs",
+        "url": "https://developers.openai.com/api/docs/guides/structured-outputs"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Tool calling: cho model dùng hàm của bạn",
+      "subtitle": "Tool calling: let the model use your functions",
+      "kind": "primary",
+      "description": "Thiết kế được bộ tool hẹp, có kiểm quyền, model dùng đúng.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Claude — Tool use overview",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+       },
+       {
+        "type": "official",
+        "title": "OpenAI — Function calling",
+        "url": "https://developers.openai.com/api/docs/guides/function-calling"
+       },
+       {
+        "type": "official",
+        "title": "Anthropic — Writing effective tools for AI agents",
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "RAG: trả lời có trích nguồn",
+      "subtitle": "RAG: answers with citations",
+      "kind": "primary",
+      "description": "Dựng được hỏi đáp trên tài liệu của khách, câu nào cũng chỉ được nguồn.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "pgvector — README",
+        "url": "https://github.com/pgvector/pgvector"
+       },
+       {
+        "type": "official",
+        "title": "Anthropic — Contextual retrieval",
+        "url": "https://www.anthropic.com/engineering/contextual-retrieval"
+       },
+       {
+        "type": "official",
+        "title": "Claude — Citations",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Evals: bộ mẫu có đáp án và đo mỗi lần sửa",
+      "subtitle": "Evals: a labelled set, measured on every change",
+      "kind": "primary",
+      "description": "Đo được chất lượng AI bằng một lệnh và nói được nó sai ở đâu.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Claude — Define success criteria and build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+       },
+       {
+        "type": "article",
+        "title": "Hamel Husain — Your AI product needs evals",
+        "url": "https://hamel.dev/blog/posts/evals/"
+       },
+       {
+        "type": "official",
+        "title": "OpenAI — Evaluation best practices",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Chấm bằng LLM và cái bẫy của nó",
+      "subtitle": "LLM as a judge, and its trap",
+      "kind": "alternative",
+      "description": "Dùng được LLM để chấm và biết tin nó tới đâu.",
+      "resources": [
+       {
+        "type": "article",
+        "title": "Hamel Husain — Using LLM-as-a-judge",
+        "url": "https://hamel.dev/blog/posts/llm-judge/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Agent: vòng lặp, giới hạn, và lúc không cần",
+      "subtitle": "Agents: the loop, the limits, when not to",
+      "kind": "primary",
+      "description": "Dựng được agent có giới hạn và biết khi nào không nên dùng agent.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Anthropic — Building effective agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+       },
+       {
+        "type": "official",
+        "title": "Anthropic — Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Màn hình duyệt: chấp nhận, sửa, từ chối",
+      "subtitle": "A review screen: accept, edit, reject",
+      "kind": "primary",
+      "description": "Dựng được màn hình duyệt có bằng chứng và nhật ký quyết định.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "n8n — Human-in-the-loop for tools",
+        "url": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Rào chắn: chỉ đọc, hạn mức, dừng khẩn cấp",
+      "subtitle": "Guardrails: read-only, limits, a kill switch",
+      "kind": "primary",
+      "description": "Chặn được AI làm hỏng dữ liệu ở tầng quyền, không chỉ ở câu chữ.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "PostgreSQL — Predefined roles",
+        "url": "https://www.postgresql.org/docs/current/predefined-roles.html"
+       },
+       {
+        "type": "official",
+        "title": "PostgreSQL — SET TRANSACTION (read only)",
+        "url": "https://www.postgresql.org/docs/current/sql-set-transaction.html"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Prompt injection và dữ liệu lạ",
+      "subtitle": "Prompt injection and untrusted data",
+      "kind": "primary",
+      "description": "Tự tấn công được agent của mình và giới hạn được thiệt hại.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "OWASP — LLM prompt injection prevention",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "MCP: nối AI với công cụ có sẵn",
+      "subtitle": "MCP: connect AI to existing tools",
+      "kind": "alternative",
+      "description": "Dựng được một máy chủ MCP nhỏ và biết rủi ro khi dùng của người khác.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Model Context Protocol — Introduction",
+        "url": "https://modelcontextprotocol.io/docs/getting-started/intro"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Kiểm tra chặng: AI chạy thật",
+      "subtitle": "Stage check: AI that runs",
+      "kind": "primary",
+      "description": "Biết hệ AI của mình đo được tới đâu và chặn được tới đâu.",
+      "resources": [],
+      "side": "right"
+     },
+     {
+      "title": "Dự án chặng 2: trợ lý xử lý phiếu có người duyệt",
+      "subtitle": "Stage 2 project: a ticket assistant with human review",
+      "kind": "primary",
+      "description": "Có một hệ AI chạy thật, có số đo, có người duyệt và có nút dừng.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Anthropic — Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "3 · Ở chỗ khách",
+    "nodes": [
+     {
+      "title": "Khảo sát: hỏi đúng và ngồi cạnh xem làm",
+      "subtitle": "Discovery: ask well, then watch the work",
+      "kind": "primary",
+      "description": "Khảo sát được một quy trình bằng cả hỏi và quan sát.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "NN/g — Contextual inquiry",
+        "url": "https://www.nngroup.com/articles/contextual-inquiry/"
+       },
+       {
+        "type": "article",
+        "title": "The Mom Test",
+        "url": "https://www.momtestbook.com/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Vẽ quy trình và đo mức hiện tại",
+      "subtitle": "Map the process, measure the baseline",
+      "kind": "primary",
+      "description": "Có sơ đồ quy trình và mức hiện tại đo được, khách đã xác nhận.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "NN/g — Field studies",
+        "url": "https://www.nngroup.com/articles/field-studies/"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Phân rã bài toán, chốt phạm vi, nói không",
+      "subtitle": "Break down the problem, set scope, say no",
+      "kind": "primary",
+      "description": "Biến đề mơ hồ thành phạm vi một trang có tiêu chí xong và phần không làm.",
+      "resources": [
+       {
+        "type": "article",
+        "title": "Shape Up — Set boundaries",
+        "url": "https://basecamp.com/shapeup/1.2-chapter-03"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Kiểm dữ liệu có thật trong hệ thống nguồn",
+      "subtitle": "Check the data really exists",
+      "kind": "primary",
+      "description": "Biết trong một ngày là dữ liệu có đủ cho bài toán hay không.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "PostgreSQL — Predefined roles",
+        "url": "https://www.postgresql.org/docs/current/predefined-roles.html"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Tích hợp hệ thống cũ: webhook, chống trùng, thử lại",
+      "subtitle": "Legacy integration: webhooks, dedupe, retries",
+      "kind": "primary",
+      "description": "Nối được hai hệ thống hay lỗi mà không mất, không trùng dữ liệu.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Stripe — Receive webhook events",
+        "url": "https://docs.stripe.com/webhooks"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "n8n: luồng tự động người nghiệp vụ đọc được",
+      "subtitle": "n8n: automation business users can read",
+      "kind": "alternative",
+      "description": "Dựng được luồng tự động có duyệt và có nhánh lỗi.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "n8n — Documentation",
+        "url": "https://docs.n8n.io/"
+       },
+       {
+        "type": "official",
+        "title": "n8n — Human fallback for AI workflows",
+        "url": "https://docs.n8n.io/advanced-ai/examples/human-fallback/"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "ERP: đọc và ghi Odoo qua API",
+      "subtitle": "ERP: read and write Odoo over its API",
+      "kind": "alternative",
+      "description": "Đọc và ghi được dữ liệu ERP qua đường chính thức.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Odoo 19 — External JSON-2 API",
+        "url": "https://www.odoo.com/documentation/19.0/developer/reference/external_api.html"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Triển khai trong môi trường của khách",
+      "subtitle": "Deploy inside the customer's environment",
+      "kind": "primary",
+      "description": "Triển khai được trong mạng hạn chế, có danh sách xin quyền và quay lui.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Docker — Use Compose in production",
+        "url": "https://docs.docker.com/compose/how-tos/production/"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Đo hằng tuần và cảnh báo đúng chỗ",
+      "subtitle": "Weekly measurement and useful alerts",
+      "kind": "primary",
+      "description": "Biết hệ thống có còn đúng và còn được dùng hay không, mỗi tuần.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Apache Superset — Documentation",
+        "url": "https://superset.apache.org/docs/intro"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Sự cố ở chỗ khách",
+      "subtitle": "Incidents at the customer's site",
+      "kind": "primary",
+      "description": "Xử lý và báo tin một sự cố theo cách khách còn tin mình.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Google SRE — Managing incidents",
+        "url": "https://sre.google/sre-book/managing-incidents/"
+       },
+       {
+        "type": "official",
+        "title": "Google SRE — Postmortem culture",
+        "url": "https://sre.google/sre-book/postmortem-culture/"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Dữ liệu cá nhân và hợp đồng ở Việt Nam",
+      "subtitle": "Personal data and contracts in Vietnam",
+      "kind": "primary",
+      "description": "Biết dữ liệu cá nhân đi đâu trong hệ thống và phải hỏi gì trước khi làm.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Vietnam — Personal Data Protection Law 91/2025/QH15",
+        "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=214590"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Demo, cập nhật tuần và báo tin xấu",
+      "subtitle": "Demos, weekly updates and bad news",
+      "kind": "primary",
+      "description": "Demo, báo tiến độ và báo tin xấu mà khách vẫn tin.",
+      "resources": [
+       {
+        "type": "article",
+        "title": "SVPG — Forward Deployed Engineers",
+        "url": "https://www.svpg.com/forward-deployed-engineers/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Bàn giao và playbook",
+      "subtitle": "Handover and the playbook",
+      "kind": "primary",
+      "description": "Bàn giao được để người khác dùng, tắt và khôi phục không cần bạn.",
+      "resources": [
+       {
+        "type": "article",
+        "title": "Diataxis — four kinds of documentation",
+        "url": "https://diataxis.fr/"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Kiểm tra chặng: Ở chỗ khách",
+      "subtitle": "Stage check: at the customer's site",
+      "kind": "primary",
+      "description": "Biết mình hỏi, chốt phạm vi và nói không tốt tới đâu.",
+      "resources": [],
+      "side": "right"
+     },
+     {
+      "title": "Dự án chặng 3: chạy thử trọn vòng ở khách giả lập",
+      "subtitle": "Stage 3 project: a full pilot at a mock customer",
+      "kind": "primary",
+      "description": "Đi trọn một dự án FDE, từ khảo sát tới bàn giao, có số đo.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "PagerDuty — Incident response guide",
+        "url": "https://docs.pagerduty.com/ops-guides/incident-response-guide"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "4 · Xin việc",
+    "nodes": [
+     {
+      "title": "Làm lại với một khách thật nhỏ",
+      "subtitle": "Repeat it with one small real customer",
+      "kind": "primary",
+      "description": "Có một dự án với người dùng thật và kết quả đo được.",
+      "resources": [
+       {
+        "type": "article",
+        "title": "The Mom Test",
+        "url": "https://www.momtestbook.com/"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Viết case study có số đo",
+      "subtitle": "Write a case study with numbers",
+      "kind": "primary",
+      "description": "Có một trang case study người lạ đọc là hiểu và kiểm được.",
+      "resources": [],
+      "side": "right"
+     },
+     {
+      "title": "CV và hồ sơ bám theo tin tuyển",
+      "subtitle": "A CV that matches the ad",
+      "kind": "primary",
+      "description": "Có CV một trang, yêu cầu nào của tin cũng có bằng chứng.",
+      "resources": [],
+      "side": "right"
+     },
+     {
+      "title": "Tiếng Anh cho FDE: viết, demo, họp",
+      "subtitle": "English for FDEs: writing, demos, meetings",
+      "kind": "primary",
+      "description": "Demo và họp được bằng tiếng Anh về chính dự án của mình.",
+      "resources": [],
+      "side": "left"
+     },
+     {
+      "title": "Case phân rã: trả lời một đề mơ hồ",
+      "subtitle": "Decomposition case: answer a vague prompt",
+      "kind": "primary",
+      "description": "Trả lời được đề mở bằng câu hỏi, phạm vi và cách đo.",
+      "resources": [],
+      "side": "right"
+     },
+     {
+      "title": "Bài làm ở nhà và code trực tiếp",
+      "subtitle": "Take-homes and live coding",
+      "kind": "primary",
+      "description": "Nộp được bài làm ở nhà gọn, chạy được và tự bảo vệ được.",
+      "resources": [],
+      "side": "right"
+     },
+     {
+      "title": "Kể chuyện STAR về khách và sự cố",
+      "subtitle": "STAR stories about customers and incidents",
+      "kind": "primary",
+      "description": "Có bốn câu chuyện thật, ngắn và có số.",
+      "resources": [
+       {
+        "type": "article",
+        "title": "Tech Interview Handbook — Behavioral interviews",
+        "url": "https://www.techinterviewhandbook.org/behavioral-interview/"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Nộp đơn: FDE và những việc lân cận",
+      "subtitle": "Apply: FDE and its neighbours",
+      "kind": "primary",
+      "description": "Nộp được 10 đơn có chọn lọc và biết mình còn thiếu gì.",
+      "resources": [
+       {
+        "type": "article",
+        "title": "Vietmap — FDE job ad (viewed 23 Dec 2026)",
+        "url": "https://freehire.me/jobs/forward-deployed-engineer-fde-vietmap-7risfqrh"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Kiểm tra chặng: phỏng vấn thử FDE",
+      "subtitle": "Stage check: a mock FDE interview",
+      "kind": "primary",
+      "description": "Biết mình yếu ở phần nào của một buổi phỏng vấn FDE.",
+      "resources": [],
+      "side": "right"
+     },
+     {
+      "title": "Dự án chặng 4: hồ sơ FDE nộp được",
+      "subtitle": "Stage 4 project: an FDE portfolio you can send",
+      "kind": "primary",
+      "description": "Có bộ hồ sơ FDE gửi được ngay, bằng chứng nào cũng mở được.",
+      "resources": [],
+      "side": "center"
+     }
+    ]
+   }
+  ]
  }
 ];
 

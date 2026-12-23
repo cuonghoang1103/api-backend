@@ -1216,7 +1216,7 @@ $ echo x &gt;&gt; a; bash chot.sh
 <div class="pitfall co-tieu-de"><strong>Real incident — three deploys, three branches, one morning.</strong> In a student project where several coding sessions worked on one repository in parallel, three deploys in a row went out from three different branches, each split off at a different point. Each deploy removed the other branches&#39; work from production — shop, points wallet, LLM gateway. Nothing complained: build green, push green, swap green, and the smoke test was clean because it only knew the routes of the branch being deployed. The gate that finally held was not in the script at all (every branch carried its own old copy of the script) but a <code>pre-receive</code> hook on the repository the deploys pushed to — something every deploy passes through.</div>
 
 <h3>The disk check that passes with 1.1 GB free</h3>
-${slide('dv-07', 14, 'df -BG làm tròn LÊN: 1,1G hiện thành 2G')}
+${slide('dv-07', 14, 'df -BG rounds UP: 1.1G is shown as 2G')}
 <p>A full disk during a build is how this project nearly lost its database (Chapter 8), so "enough disk" is a gate worth having. The obvious way to write it has a trap. Measured on the lab VPS with a 1,300 MB tmpfs standing in for the disk, after writing 180 MB to it, and a gate that demands at least 2 GB:</p>
 <div class="out">$ df -h /srv/dia
 Filesystem      Size  Used Avail Use% Mounted on

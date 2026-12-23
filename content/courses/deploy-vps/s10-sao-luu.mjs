@@ -261,7 +261,7 @@ echo "\$(date -Is) OK \$TEN.tar.age \$(stat -c%s "\$DICH/\$TEN.tar.age")" &gt;&g
 <p>Measured on the lab VPS: <code>real 0m2.743s</code> for the whole script, and a 10,396,328-byte <code>.tar.age</code> file both in <code>~/sao-luu</code> and on the storage machine.</p>
 
 <h3>The flag that silently corrupts a dump: <code>docker exec -t</code></h3>
-${slide('dv-10', 7, 'docker exec -t làm hỏng bản dump: to thêm 47.828 byte, pg_restore segfault 139')}
+${slide('dv-10', 7, 'docker exec -t corrupts the dump: 47,828 extra bytes, pg_restore segfaults (139)')}
 <p>When PostgreSQL runs in a container, the backup is usually <code>docker exec &lt;container&gt; pg_dump … &gt; file</code> on the host. People copy that line from an interactive session where they typed <code>docker exec -it</code>, and that one letter matters. Measured on the Docker host with the same database:</p>
 <pre><code class="language-bash">docker exec    dv10-pg pg_dump -U postgres -Fc thu &gt; khong-t.dump; echo "khong -t: exit=\$?"
 docker exec -t dv10-pg pg_dump -U postgres -Fc thu &gt; co-t.dump;    echo "co -t: exit=\$?"
@@ -671,7 +671,7 @@ ${slide('dv-10', 8, 'Phục hồi chậm hơn dump; -j4 gỡ lại — đo sang 
 </div>
 
 <h3>The whole pipeline, timed</h3>
-${slide('dv-10', 9, 'Bấm giờ trọn cú phục hồi sang một máy MỚI: 9,6 giây')}
+${slide('dv-10', 9, 'A full restore onto a NEW machine, timed: 9.6 seconds')}
 <p>What an actual recovery looks like — decompress, restore, and the step everybody forgets:</p>
 
 <div class="out">  giai nen : 868 ms

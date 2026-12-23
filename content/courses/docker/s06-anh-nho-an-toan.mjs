@@ -100,7 +100,7 @@ single	1.24GB</div>
 
 
 <h3>Run it step by step: split a real TypeScript + Prisma API</h3>
-${slide('dk-06', 4, 'Đo thật cùng một app: 1,88 GB → 467 MB chỉ bằng tách stage')}
+${slide('dk-06', 4, 'Measured on the same app: 1.88 GB → 467 MB just by splitting stages')}
 <p>The numbers above come from an app you cannot see. Here is one you can rebuild: a small Express API in TypeScript with Prisma 5.22 and PostgreSQL — the same stack as a typical student project, shrunk to four files. It was built three ways on the course's Linux machine (Docker Engine 29.6, amd64, the same architecture as a VPS).</p>
 <pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
 FROM node:22-slim AS build
@@ -1549,7 +1549,7 @@ size ok</div>
 <tr><td><code>gon</code> — plus drop Prisma CLI and npm</td><td>377MB</td><td>94.4MB</td><td>node_modules 93MB → 30.7MB</td></tr>
 <tr><td><code>distroless</code> — <code>nodejs22-debian12:nonroot</code></td><td>337MB</td><td>91.6MB</td><td>No shell, no apt (still carries the Prisma CLI)</td></tr>
 </table>
-${slide('dk-06', 17, 'Thang giảm cân của cùng một app: 1,88 GB → 337 MB')}
+${slide('dk-06', 17, 'The same app slimming down: 1.88 GB → 337 MB')}
 <p>Two steps did almost all the work: separating stages and changing the base. Everything after that is tens of megabytes. When you reach that point, stop optimising the image and look at something else.</p>
 
 <h3>Run it step by step: install in one RUN, delete in the next</h3>

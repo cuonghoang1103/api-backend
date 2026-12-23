@@ -1824,7 +1824,7 @@ xong: 2 ban, trong 858485 MB</div>
 <p>Given an impossible target it deleted the oldest releases it was allowed to, skipped the running one (the oldest, after the rollback), and stopped at the floor of two rather than deleting everything. That floor is the point: a pruner that can reach zero will one day delete your only way back.</p>
 
 <h3>A real disk-full: 7.6 GB of build cache</h3>
-${slide('dv-01', 27, 'Đĩa đầy thật: cache build 7,6 GB')}
+${slide('dv-01', 27, 'A disk that really filled up: 7.6 GB of build cache')}
 <p>Releases are not the only thing kept "just in case". On 18/08/2026 this project's old deploy path, <code>deploy.sh</code>, was still building images on the VPS itself. Docker's build cache — the intermediate layers of every build ever run there — had grown to <strong>7.6 GB</strong> on the same disk as the PostgreSQL data. A deploy started <code>next build</code>, free space fell to 1.8 GB, and the build died with <code>no space left on device</code> partway through — with the database one bad write away from the same error.</p>
 <div class="callout warn"><strong>Three lessons, all about artifacts.</strong> Anything kept to make the next deploy faster — build cache, old images, old releases — is an artifact too, and it needs a ceiling and something that enforces it. Prune <em>before</em> the deploy, when you still have room to work. And keep the build off the disk that holds the database: the fix here was to build on a machine at home and have the VPS only pull and swap (Chapter 13), so the VPS holds no build cache at all.</div>
 

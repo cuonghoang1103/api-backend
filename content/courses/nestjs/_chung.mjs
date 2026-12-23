@@ -5,6 +5,9 @@
 export const nguon = (ico, title, sub, url) => `<a class="link-card" href="${url}" target="_blank" rel="noopener">\n` +
   `  <span class="lc-ico">${ico}</span>\n  <span class="lc-body"><span class="lc-title">${title}</span><span class="lc-sub">${sub}</span></span>\n</a>`;
 
+/** Thẻ viết hai thứ tiếng 'EN|||VI': lấy một vế cho khối ml-en hoặc ml-vi. */
+export const ve = (html, ngon) => html.replace(/([^<>]*)\|\|\|([^<>]*)/g, (_, en, vi) => (ngon === 'en' ? en : vi));
+
 export function lienKet({ khoa, bai, title, sub, cta }) {
   return `<a class="link-card lien-ket-cheo" href="/courses/${khoa}/learn?lessonSlug=${bai}" target="_blank" rel="noopener">\n` +
     `  <span class="lc-ico">🔗</span>\n  <span class="lc-body"><span class="lc-title">${title}</span><span class="lc-sub">${sub}</span></span>\n` +

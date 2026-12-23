@@ -9,19 +9,19 @@
  * Tình huống đồ án Express 2.000 dòng: MINH HOẠ (ghi rõ trong bài).
  */
 import G09 from '../giang/nst-00-9.mjs';
-import { nguon, lienKet } from '../_chung.mjs';
+import { ve, nguon, lienKet } from '../_chung.mjs';
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-18-2-to-chuc-ma-nguon', title: 'Node.js 18.2 — Tổ chức theo tính năng, và cái file 3.607 dòng', sub: 'Cùng bài toán "mã lớn lên không có hình dáng" nhìn từ phía Express thuần.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-0-9-bat-dau-su-co', title: 'Authentication — Bắt đầu tại đây (2/2): sự cố', sub: 'Các vụ lộ tài khoản thật — phần xác thực ta chỉ dùng lại ở chương 7.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-0-9-bat-dau-khi-khong-co', title: 'API Design — Bắt đầu tại đây (2/2)', sub: 'Vì sao API thiếu thiết kế làm khổ cả bên gọi lẫn bên viết.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-18-2-to-chuc-ma-nguon', title: 'Node.js 18.2 — Organising by feature, and the 3,607-line file|||Node.js 18.2 — Tổ chức theo tính năng, và cái file 3.607 dòng', sub: 'The same problem, "code that grows without a shape", seen from plain Express.|||Cùng bài toán "mã lớn lên không có hình dáng" nhìn từ phía Express thuần.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-0-9-bat-dau-su-co', title: 'Authentication — Start here (2/2): real incidents|||Authentication — Bắt đầu tại đây (2/2): sự cố', sub: 'Real account breaches — we only reuse the authentication part, in chapter 7.|||Các vụ lộ tài khoản thật — phần xác thực ta chỉ dùng lại ở chương 7.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-0-9-bat-dau-khi-khong-co', title: 'API Design — Start here (2/2)|||API Design — Bắt đầu tại đây (2/2)', sub: 'Why an undesigned API hurts both its callers and its authors.|||Vì sao API thiếu thiết kế làm khổ cả bên gọi lẫn bên viết.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('🐙', 'GitHub Blog (04/03/2012) — Public Key Security Vulnerability and Mitigation', 'Lỗ hổng mass-assignment ở form khoá công khai: một người dùng thêm khoá của mình vào tổ chức rails; vá sau khoảng một giờ.', 'https://github.blog/news-insights/the-library/public-key-security-vulnerability-and-mitigation/'),
-  nguon('🛡️', 'GitHub Advisory GHSA-85cg-cmq5-qjm7 (CVE-2025-54782)', '@nestjs/devtools-integration ≤ 0.2.0: CSRF tới thoát sandbox, chạy mã tuỳ ý trên máy lập trình viên. Sửa ở 0.2.1.', 'https://github.com/advisories/GHSA-85cg-cmq5-qjm7'),
-  nguon('🔎', 'Socket — NestJS RCE vulnerability write-up', 'Bài phân tích của nhóm phát hiện lỗ hổng.', 'https://socket.dev/blog/nestjs-rce-vuln'),
-  nguon('📘', 'OWASP API Security Top 10 (2023) — API3: Broken Object Property Level Authorization', 'Mass assignment và lộ trường thừa được gộp vào mục này.', 'https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/'),
+  nguon('🐙', 'GitHub Blog (04/03/2012) — Public Key Security Vulnerability and Mitigation', 'A mass-assignment hole in the public key form: a user added his own key to the rails organisation; patched about an hour later.|||Lỗ hổng mass-assignment ở form khoá công khai: một người dùng thêm khoá của mình vào tổ chức rails; vá sau khoảng một giờ.', 'https://github.blog/news-insights/the-library/public-key-security-vulnerability-and-mitigation/'),
+  nguon('🛡️', 'GitHub Advisory GHSA-85cg-cmq5-qjm7 (CVE-2025-54782)', '@nestjs/devtools-integration ≤ 0.2.0: from CSRF to a sandbox escape, running arbitrary code on the developer\'s machine. Fixed in 0.2.1.|||@nestjs/devtools-integration ≤ 0.2.0: CSRF tới thoát sandbox, chạy mã tuỳ ý trên máy lập trình viên. Sửa ở 0.2.1.', 'https://github.com/advisories/GHSA-85cg-cmq5-qjm7'),
+  nguon('🔎', 'Socket — NestJS RCE vulnerability write-up', 'The analysis by the team that found the vulnerability.|||Bài phân tích của nhóm phát hiện lỗ hổng.', 'https://socket.dev/blog/nestjs-rce-vuln'),
+  nguon('📘', 'OWASP API Security Top 10 (2023) — API3: Broken Object Property Level Authorization', 'Mass assignment and excessive data exposure are merged into this item.|||Mass assignment và lộ trường thừa được gộp vào mục này.', 'https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/'),
 ].join('\n');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -182,8 +182,8 @@ export default {
 <li>Even framework tooling has holes (CVE-2025-54782): keep dev tools out of production and update.</li>
 <li>Study one lesson per session, type everything, keep an error notebook, compare with Express and Spring.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Bắt đầu tại đây</span>
@@ -263,8 +263,8 @@ ${NGUON}
 <li>Công cụ của chính framework cũng có lỗ hổng (CVE-2025-54782): để công cụ dev ngoài production và cập nhật thường xuyên.</li>
 <li>Mỗi buổi một bài, tự gõ hết, giữ sổ lỗi, so với Express và Spring.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

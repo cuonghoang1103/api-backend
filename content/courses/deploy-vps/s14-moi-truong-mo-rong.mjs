@@ -785,7 +785,7 @@ $ pgrep -af "^python3"
 <p>One process, and the restart takes about 5 s — the idle timeout. Node, Gunicorn and most servers have the same two settings (<code>server.keepAliveTimeout</code> and closing connections on shutdown in Node; <code>--keep-alive</code> in Gunicorn). The lesson for deploy scripts is broader: after a restart, <strong>check that exactly one process is serving</strong> (<code>pgrep</code>, or the version in <code>/health</code> from several requests), not just that a new one started.</p>
 
 <h3>Rolling deploys: one server at a time</h3>
-${slide('dv-14', 15, 'Rolling: rút từng máy khỏi HAProxy, tráo, kiểm, trả về — 0 lỗi; tráo cả hai cùng lúc — 325 lỗi trong 3,5 giây')}
+${slide('dv-14', 15, 'Rolling: take each machine out of HAProxy, swap, check, put it back — 0 errors; swapping both at once — 325 errors in 3.5 seconds')}
 <p>With two servers you can deploy without users noticing: take one out of the balancer, wait for its requests to finish, swap it, check it, put it back, then do the other. HAProxy's socket makes each step one command:</p>
 <pre><code class="language-bash">#!/bin/bash
 <span class="tok-comment"># rolling.sh &lt;bản&gt; — deploy lần lượt từng máy sau HAProxy: rút khỏi LB → tráo → kiểm → trả về LB</span>
@@ -1317,7 +1317,7 @@ ${slide('dv-14', 19, 'Giá PaaS và serverless 09/2026 kèm bẫy: Vercel Hobby 
 </table>
 
 <h3>One project, four bills</h3>
-${slide('dv-14', 20, 'Cùng đồ án đặt lịch phòng khám: VPS 14,4 $, Render 30 $, Railway ~8 $, Fly ~45 $ mỗi tháng')}
+${slide('dv-14', 20, 'The same clinic-booking project: VPS $14.40, Render $30, Railway ~$8, Fly ~$45 per month')}
 <p>Take the capstone project of Chapter 15 — a clinic booking app: a Next.js frontend, a small API, PostgreSQL, Redis. Before pricing it, measure what it actually uses. The lab stack at rest:</p>
 <div class="out">$ docker stats --no-stream --format "table {{.Name}}\\t{{.MemUsage}}\\t{{.CPUPerc}}" dv14-pgprod dv14-redis dv14-vps1
 NAME          MEM USAGE / LIMIT   CPU %

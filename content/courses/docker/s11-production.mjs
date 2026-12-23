@@ -957,7 +957,7 @@ json-file map[]</div>
 <div class="callout warn"><strong>4.1GB, and <code>map[]</code> means no rotation configured.</strong> That file grows until the disk is full, and it is not counted anywhere obvious — <code>docker system df</code> does not show it, because it is not an image, a container layer or a volume. A server that reports plenty of Docker space can still be out of disk. <code>docker logs</code> reads this file, which is also why <code>docker logs</code> on a busy container can take a very long time.</div>
 
 <h3>Run it step by step: watch a log grow, then cap it</h3>
-${slide('dk-11', 15, '300.000 dòng log = 33 MB; có max-size thì dừng ở 2,6 MB')}
+${slide('dk-11', 15, '300,000 log lines = 33 MB; with max-size it stops at 2.6 MB')}
 <p>Numbers like "4.1G" are easy to shrug off. Make your own: two identical containers print the same 300,000 access-log-style lines; one uses the default, the other caps its log at three files of 1 MB.</p>
 <pre><code class="language-bash">docker run -d --name noisy alpine sh -c 'i=0; while [ $i -lt 300000 ]; do echo "GET /api/v1/posts 200 12ms user=42 req=$i"; i=$((i+1)); done; sleep 600'
 docker run -d --name quiet --log-opt max-size=1m --log-opt max-file=3 \\
@@ -984,7 +984,7 @@ json-file map[max-file:3 max-size:1m]
 <p>With rotation on, <code>docker logs quiet | wc -l</code> counted only <code>22882</code> lines: the oldest lines are gone, which is the price of a capped disk. Keep the window big enough to cover the time between "something broke" and "someone looked" — for a student VPS, <code>10m</code> × <code>3</code> is a common, sane starting point.</p>
 
 <h3>Nothing counts the log files for you</h3>
-${slide('dk-11', 16, 'docker ps -s nói 4,1 kB — file log 33 MB: không bảng nào đếm log')}
+${slide('dk-11', 16, 'docker ps -s says 4.1 kB — the log file is 33 MB: no table counts logs')}
 <pre><code class="language-bash">docker ps -s --filter name=noisy --format '{{.Names}} {{.Size}}'
 docker system df</code></pre>
 <div class="out">noisy 4.1kB (virtual 9.33MB)
@@ -1372,7 +1372,7 @@ log('info', 'request', { method: 'GET', path: '/api/v1/posts', ms: 42, status: 2
 <p class="lead">Deploying is where a working stack meets the one thing containers do not give you for free: continuity. <code>docker compose up -d</code> recreates changed containers, and recreating means stopping one and starting another — a gap. This lesson is about making that gap small, making it safe, and being able to undo it in under a minute.</p>
 
 <h3>What actually happens on an update</h3>
-${slide('dk-11', 19, 'up -d tráo container = một khoảng trống: đo được 2,2 giây lỗi')}
+${slide('dk-11', 19, 'up -d swaps the container = a gap: 2.2 seconds of errors measured')}
 <pre><code class="language-bash">docker compose up -d 2&gt;&amp;1 | tail -4</code></pre>
 <div class="out">[+] Running 3/3
  ✔ Container blog-api-1  Recreated                          10.4s
@@ -1421,7 +1421,7 @@ sleep 2 ; TAG=e76553c docker compose up -d  <span class="tok-comment"># deploy v
 <p>Real output from a Mac (container names shortened from <code>dk11-blog-api-1</code>; <em>lỗi</em> = errors, <em>lỗi đầu/cuối</em> = first/last error; <code>date +%N</code> needs GNU date or a recent macOS). <code>up -d</code> itself returned in 0.34 seconds, and yet 26 requests failed across 2.2 seconds: the old container stopped in about 0.2 s, and the new one then spent its 2 seconds "connecting to the database" while the port refused connections. The gap is not the stop — it is how long the <em>new</em> container needs before it can answer. A real API that runs Prisma migrations or warms a cache on start has a bigger gap, and that is the number to measure before you promise anyone "zero downtime".</p>
 
 <h3>Shut down gracefully, and the gap shrinks</h3>
-${slide('dk-11', 20, 'Bắt SIGTERM + stop_grace_period ⇒ dừng trong 0,2 giây, không rơi request')}
+${slide('dk-11', 20, 'Catch SIGTERM + stop_grace_period ⇒ stops in 0.2 seconds, no request dropped')}
 <pre><code class="language-javascript"><span class="tok-comment">// Handle the signal Docker actually sends</span>
 const server = app.listen(3000);
 const shutdown = async (sig) =&gt; {

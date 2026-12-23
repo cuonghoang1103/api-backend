@@ -149,7 +149,7 @@ export default {
         `<p class="y-chinh">🎯 A LAN is a network you own, inside a space you control: <strong>"usually privately owned and connects some hosts in a single office, building, or campus."</strong> Note the word <em>hosts</em> — remember it, because slide 7 will change exactly that word for the WAN.</p>
 <ul>
 <li><strong>The range of sizes the slide admits</strong> — "as simple as two PCs and a printer in someone's home office" up to "throughout a company, including audio and video devices". So "LAN" is not a size in metres; it is a statement about ownership and scope.</li>
-<li><strong>"Each host in a LAN has an identifier, an address, that uniquely defines the host"</strong> — this is the <strong>MAC address</strong>, 48 bits, written as six hex bytes like <code>3C:22:FB:9A:04:71</code>. 48 bits means 2^48 ≈ 281 nghìn tỉ (281,474,976,710,656) possible values, which is why manufacturers can burn them in at the factory without collisions. The first three bytes identify the manufacturer (the OUI); the last three are that vendor's serial.</li>
+<li><strong>"Each host in a LAN has an identifier, an address, that uniquely defines the host"</strong> — this is the <strong>MAC address</strong>, 48 bits, written as six hex bytes like <code>3C:22:FB:9A:04:71</code>. 48 bits means 2^48 ≈ 281 trillion (281,474,976,710,656) possible values, which is why manufacturers can burn them in at the factory without collisions. The first three bytes identify the manufacturer (the OUI); the last three are that vendor's serial.</li>
 <li><strong>"A packet carries both the source and the destination addresses"</strong> — always both. The destination lets the network deliver it; the source lets the other side answer. On slide 26 you will see those two addresses as the first two fields of an Ethernet frame, 6 bytes each.</li>
 <li><strong>Read the figure and then correct it mentally</strong> — Figure 4.2 draws PC-1 to PC-4 and a laptop all connected to a central box labelled <strong>HUB</strong>. A hub is a layer-1 device: it repeats every incoming bit out of every other port, so every machine hears every conversation and only one may talk at a time. Hubs have not been sold for about twenty years; the same picture today is a <em>switch</em>, which reads the destination MAC address and sends the frame out of one port only.</li>
 <li><strong>What a real LAN looks like now</strong> — a Gigabit Ethernet switch (1 Gb/s per port, cable up to 100 m) plus a Wi-Fi access point; a school lab is one LAN, a home is one LAN, a company floor is one LAN.</li>
@@ -626,7 +626,7 @@ export default {
 <table>
 <tr><th></th><th>IPv4</th><th>IPv6</th></tr>
 <tr><td>Address length</td><td><strong>32 bits</strong></td><td><strong>128 bits</strong></td></tr>
-<tr><td>Number of addresses</td><td>2^32 ≈ 4.3 tỉ</td><td>2^128 ≈ 3.4 × 10^38</td></tr>
+<tr><td>Number of addresses</td><td>2^32 ≈ 4.3 billion</td><td>2^128 ≈ 3.4 × 10^38</td></tr>
 <tr><td>Written as</td><td>4 decimal bytes: <code>129.3.7.30</code></td><td>8 hex groups: <code>2001:0db8:85a3::8a2e:0370:7334</code></td></tr>
 <tr><td>Header</td><td>20–60 bytes, has a checksum</td><td>fixed 40 bytes, no checksum</td></tr>
 <tr><td>Fragmentation</td><td>routers may fragment</td><td>only the source may</td></tr>

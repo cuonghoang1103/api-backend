@@ -70,7 +70,7 @@ const SPEC = {
 </div>
 <a class="link-card dl" href="https://drive.google.com/file/d/1MLvq1RWvAXTsVs8m36yyN4lOaRkJu9L4/view?usp=sharing" target="_blank" rel="noopener">
   <span class="lc-ico">📘</span>
-  <span class="lc-body"><span class="lc-title">Dekiru Nihongo — Sơ cấp (PDF)</span><span class="lc-sub">Giáo trình chính của JPD113 · 67,8 MB</span></span>
+  <span class="lc-body"><span class="lc-title">Dekiru Nihongo — Beginner (PDF)</span><span class="lc-sub">The main JPD113 textbook · 67.8 MB</span></span>
   <span class="lc-cta">TẢI VỀ →</span>
 </a>
 <a class="link-card dl" href="https://quizlet.com/vn/683127375/jpd113-bai-123-flash-cards/" target="_blank" rel="noopener">

@@ -314,7 +314,7 @@ sudo apt clean &amp;&amp; sudo apt autoremove --purge</code></pre>
 <div class="callout warn"><code>docker system prune -a --volumes</code> removes <strong>every</strong> image not used by a running container, and <code>--volumes</code> removes unused volumes — which includes database volumes whose container happens to be stopped. That has destroyed production data. Use <code>docker image prune -a</code> and <code>docker builder prune</code> first; they reclaim most of the space and cannot touch a volume. Only add <code>--volumes</code> when you have confirmed with <code>docker volume ls</code> that nothing there matters.</div>
 
 <h3>A clean-up order that is safe</h3>
-${slide('lx-10', 9, 'Sự cố thật: cache build 7,6 GB và Postgres chung một đĩa; thứ tự dọn')}
+${slide('lx-10', 9, 'A real incident: 7.6 GB of build cache and Postgres on one disk; the order to clean up')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Measure</span><span class="lz-t">df -h · df -i · du --max-depth=1</span><span class="lz-d">Bytes or inodes? Which directory? Never delete before you know — the first guess is usually wrong.</span></div>
   <div class="lz-step"><span class="lz-k">2 · Reclaim caches</span><span class="lz-t">apt clean · docker builder prune · journal vacuum</span><span class="lz-d">Zero risk: all of it regenerates. Often enough on its own, and it buys room to work.</span></div>

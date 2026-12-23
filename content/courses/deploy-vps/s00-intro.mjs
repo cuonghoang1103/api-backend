@@ -467,7 +467,7 @@ tail -n 3 ~/app.log</code></pre>
 <div class="callout ok"><strong>The last line of the log is usually the answer.</strong> Beginners scroll to the top of a log and drown. Programs print the fatal error last, just before they exit. Read from the bottom up.</div>
 
 <h3>A safe place to practise: a "VPS" you can rebuild in 1.6 seconds</h3>
-${slide('dv-00', 16, 'Sân tập an toàn: một “VPS” dựng lại trong 1,6 giây')}
+${slide('dv-00', 16, 'A safe practice ground: a “VPS” rebuilt in 1.6 seconds')}
 <p>You do not need to pay for a server to learn this, and you should not learn it on your group's real one. A container running Ubuntu 24.04 with an SSH server behaves like a fresh VPS: you log in with a key, as a normal user, and nothing you do inside it can touch your laptop. The course calls it the <strong>practice VPS</strong>. Measured on a Mac M1 with Docker Desktop: 59 seconds from nothing to a working SSH login, and — after taking a snapshot of the clean state with <code>docker commit</code> — 1.63 seconds to throw a broken machine away and get a clean one back.</p>
 <div class="pitfall co-tieu-de"><strong>"REMOTE HOST IDENTIFICATION HAS CHANGED" — normal here, alarming anywhere else.</strong> Rebuild the practice VPS from scratch and SSH will refuse to connect with a wall of <code>@</code> signs, because the new machine has a new host key. In the sandbox that is expected: remove the old entry with <code>ssh-keygen -R '[127.0.0.1]:2222' -f ./known_hosts</code>. On a real server, the same message means "this is not the machine you connected to last time" — stop and find out why before typing anything. (Rebuilding from the snapshot keeps the same host key, which is one more reason to take the snapshot.)</div>
 <p>A rhythm that works: 30–45 minutes per session, one lesson at a time; type every command yourself; break something on purpose in each session and use the four questions to find it; keep a notebook of every error message you have seen and what it meant. Milestones you can tick off: <em>first SSH login with a key</em> → <em>first hand deploy returning 200</em> → <em>first rollback under a minute</em> → <em>first deploy script that stops itself on a failed check</em> → <em>first restore of a backup, timed</em>.</p>
@@ -1820,7 +1820,7 @@ ${slide('dv-00', 32, 'Health: “còn sống” khác “sẵn sàng nhận khá
 <p class="lead">The four commands in Lesson 0.3 are a working deploy. They are also a deploy with no way back, an outage as long as your startup time, no protection against half-failing, and nothing that survives a reboot. This lesson measures the first of those, because the measurement explains the shape of everything that follows.</p>
 
 <h3>One decision changes the cost of every rollback</h3>
-${slide('dv-00', 33, 'Lùi bản: đổi symlink 4,8 ms, giải nén lại 590 ms')}
+${slide('dv-00', 33, 'Rolling back: switching the symlink takes 4.8 ms, unpacking again 590 ms')}
 <p>The hand deploy extracted the new version <em>over</em> the old one. There is an alternative: give every release its own directory and point a symlink at the live one. Rolling back is then moving the symlink. Both approaches measured, on two project sizes:</p>
 <div class="out">═══ du an nho: 42 tep, 176 KB ═══
   doi symlink:      6.330 micro giay  (6,3 ms)

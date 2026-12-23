@@ -1285,7 +1285,7 @@ find . -type f \\! -name "*.md"</code></pre>
 <div class="callout">The backslashes exist because <code>(</code>, <code>)</code> and <code>!</code> are shell metacharacters. <code>\\( … \\)</code> and <code>'('</code> … <code>')'</code> are equally valid; pick one and stay consistent. Inside a script (no interactive history), plain <code>!</code> works, but escaping it always is one fewer thing to remember.</div>
 
 <h3>Actions: -exec, and the two terminators</h3>
-${slide('lx-02', 18, '-exec \\; vs + vs xargs -0 — đo thật trên 5.000 file')}
+${slide('lx-02', 18, '-exec \\; vs + vs xargs -0 — measured on 5,000 files')}
 <p><code>-exec</code> runs a command for each match, with <code>{}</code> standing in for the path. How you terminate it changes the performance by orders of magnitude:</p>
 <pre><code class="language-bash"><span class="tok-comment"># one process PER FILE — 5,000 files = 5,000 processes</span>
 find . -name "*.log" -exec gzip {} \\;

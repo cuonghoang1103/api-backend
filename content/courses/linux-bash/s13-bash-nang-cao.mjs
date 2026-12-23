@@ -1356,7 +1356,7 @@ web,db,cache redis</div>
 <p>Lesson 6.5 measured four <code>sleep 1</code> jobs: 4 s one after another, 1 s with <code>&amp;</code> + <code>wait</code>, 2 s through <code>xargs -P 4</code> for eight. That was about <em>waiting</em>. Real scripts are slow for a different reason: a nightly job that processes the day's logs line by line, calling <code>date</code>, <code>basename</code> or <code>sed</code> for each line, and grows from two minutes to forty as the site grows. The fix is rarely a faster machine; it is knowing where the time goes.</p>
 
 <h3>What one fork costs</h3>
-${slide('lx-13', 15, 'Mỗi $(…) là một fork: 10.000 vòng, đo thật')}
+${slide('lx-13', 15, 'Every $(…) is a fork: 10,000 rounds, measured')}
 <p>Every <code>$(…)</code> makes bash <strong>fork</strong> — duplicate the whole shell process — and, if the command is not a builtin, <strong>exec</strong> a new program in the copy. Each loop below runs 10,000 times; the time is taken with <code>$EPOCHREALTIME</code> before and after (explained at the end of the lesson):</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 N=\${1:-10000}

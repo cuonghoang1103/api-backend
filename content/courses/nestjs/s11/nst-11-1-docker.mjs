@@ -4,22 +4,22 @@
  * scratchpad/nst/lab/c11/moc11 (Dockerfile, Dockerfile.ngay-tho, .dockerignore) ⇒ lab/c11/o/111-*.txt, do-stop.sh (SIGTERM).
  * Nguồn đã GET 24/11/2026: NVD CVE-2019-5736 (runc, công bố 11/02/2019, CVSS 8.6). Ghép: gen.mjs rồi ghep.sh 111 nst-11-1-docker.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { ve, nguon, lienKet } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'docker', bai: 'dk-6-1-multi-stage', title: 'Docker 6.1 — Dựng nhiều tầng, cho tử tế', sub: 'Nền multi-stage, không gắn framework — bài này chỉ thêm phần riêng của Nest + Prisma.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-6-4-chay-an-toan', title: 'Docker 6.4 — Chạy một container cho an toàn', sub: 'USER, gốc chỉ đọc, capability — nền của mục "không chạy root".', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-1-3-vong-doi', title: 'Docker 1.3 — Vòng đời container, và PID 1', sub: 'Vì sao PID 1 bỏ qua SIGTERM khi không tự bắt.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-17-1-anh-docker', title: 'Node.js 17.1 — Ảnh Docker: từ 440MB xuống 58,8MB', sub: 'Cùng ý cho một app Node thường; Nest + Prisma có thêm ba bẫy ở bài này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-5-2-bi-mat', title: 'NestJS 5.2 — Bí mật', sub: 'Vì sao JWT_SECRET không nằm trong ảnh mà do môi trường cấp.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-6-1-multi-stage', title: 'Docker 6.1 — Multi-stage builds, properly|||Docker 6.1 — Dựng nhiều tầng, cho tử tế', sub: 'Multi-stage basics, tied to no framework — this lesson only adds what is specific to Nest + Prisma.|||Nền multi-stage, không gắn framework — bài này chỉ thêm phần riêng của Nest + Prisma.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-6-4-chay-an-toan', title: 'Docker 6.4 — Running a container safely|||Docker 6.4 — Chạy một container cho an toàn', sub: 'USER, a read-only root, capabilities — the basis of the "do not run as root" section.|||USER, gốc chỉ đọc, capability — nền của mục "không chạy root".', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-1-3-vong-doi', title: 'Docker 1.3 — The container lifecycle, and PID 1|||Docker 1.3 — Vòng đời container, và PID 1', sub: 'Why PID 1 ignores SIGTERM unless it handles it.|||Vì sao PID 1 bỏ qua SIGTERM khi không tự bắt.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-17-1-anh-docker', title: 'Node.js 17.1 — The image: 440MB down to 58.8MB|||Node.js 17.1 — Ảnh Docker: từ 440MB xuống 58,8MB', sub: 'The same idea for a plain Node app; Nest + Prisma add the three traps in this lesson.|||Cùng ý cho một app Node thường; Nest + Prisma có thêm ba bẫy ở bài này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-5-2-bi-mat', title: 'NestJS 5.2 — Secrets|||NestJS 5.2 — Bí mật', sub: 'Why JWT_SECRET is not in the image but supplied by the environment.|||Vì sao JWT_SECRET không nằm trong ảnh mà do môi trường cấp.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('🛡', 'NVD — CVE-2019-5736 (runc, 11/02/2019, CVSS 8.6)', 'Lệnh chạy bằng root trong container ghi đè được runc của máy chủ ⇒ root máy chủ. Chạy USER không phải root chặn đúng điều kiện này.', 'https://nvd.nist.gov/vuln/detail/CVE-2019-5736'),
-  nguon('📘', 'Docker docs — Multi-stage builds', 'Tầng, --target, COPY --from.', 'https://docs.docker.com/build/building/multi-stage/'),
-  nguon('📘', 'npm docs — npm ci (--omit)', 'Các loại phụ thuộc bị bỏ: dev, optional, peer.', 'https://docs.npmjs.com/cli/commands/npm-ci'),
+  nguon('🛡', 'NVD — CVE-2019-5736 (runc, 11/02/2019, CVSS 8.6)', 'A command running as root in the container could overwrite the host\'s runc ⇒ root on the host. Running as a non-root USER removes exactly this condition.|||Lệnh chạy bằng root trong container ghi đè được runc của máy chủ ⇒ root máy chủ. Chạy USER không phải root chặn đúng điều kiện này.', 'https://nvd.nist.gov/vuln/detail/CVE-2019-5736'),
+  nguon('📘', 'Docker docs — Multi-stage builds', 'Stages, --target, COPY --from.|||Tầng, --target, COPY --from.', 'https://docs.docker.com/build/building/multi-stage/'),
+  nguon('📘', 'npm docs — npm ci (--omit)', 'Which dependency types are omitted: dev, optional, peer.|||Các loại phụ thuộc bị bỏ: dev, optional, peer.', 'https://docs.npmjs.com/cli/commands/npm-ci'),
 ].join('\n');
 const MA_NGAY = "# Dockerfile.ngay-tho — bản \"chạy được trên máy tôi\": một tầng, đủ mọi thứ\nFROM node:22\nWORKDIR /app\nCOPY . .\nRUN npm install\nRUN npm run build\nEXPOSE 3000\nCMD npm run start:prod";
 const MA_DF = "# syntax=docker/dockerfile:1\n# Dockerfile — lab-booking (Nest 12 ESM + Prisma 7). Bốn tầng: deps → build → prod-deps → runtime (+ migrate)\nARG NODE=22-alpine\n\n# 1) cài ĐỦ (cả devDeps: nest CLI, typescript, prisma) — chỉ đổi khi package*.json đổi ⇒ cache trúng khi sửa mã\nFROM node:${NODE} AS deps\nWORKDIR /app\nCOPY package.json package-lock.json ./\nRUN --mount=type=cache,target=/root/.npm npm ci\n\n# 2) sinh Prisma Client + biên dịch TypeScript\nFROM deps AS build\nCOPY prisma.config.ts tsconfig.json tsconfig.build.json nest-cli.json ./\nCOPY prisma ./prisma\nCOPY src ./src\n# prisma.config.ts đòi DATABASE_URL (env()) dù generate KHÔNG kết nối DB ⇒ URL giả, chỉ sống trong lệnh này\nRUN DATABASE_URL=postgresql://build:build@localhost:5432/build npx prisma generate && npm run build\n\n# 3) chỉ dependencies chạy thật\nFROM node:${NODE} AS prod-deps\nWORKDIR /app\nCOPY package.json package-lock.json ./\n# chỉ --omit=dev là CHƯA đủ: prisma CLI + typescript là peer tuỳ chọn của @prisma/client/@nestjs/swagger VÀ là devDependency\n# ⇒ lockfile ghi \"devOptional\" ⇒ npm chỉ bỏ khi bỏ cả dev lẫn optional (đo: 464 MB → xem bài 11.1)\nRUN --mount=type=cache,target=/root/.npm npm ci --omit=dev --omit=optional\n\n# migrate: chạy MỘT lần trước khi tráo bản (job riêng / service compose) — có prisma CLI, không phục vụ request\nFROM deps AS migrate\nCOPY prisma.config.ts ./\nCOPY prisma ./prisma\nUSER node\nCMD [\"npx\", \"prisma\", \"migrate\", \"deploy\"]\n\n# 4) ảnh chạy — đặt CUỐI: `docker build` không --target dựng tầng cuối cùng: không trình biên dịch, không mã nguồn TS, không chạy root\nFROM node:${NODE} AS runtime\nENV NODE_ENV=production\nWORKDIR /app\nCOPY --from=prod-deps --chown=node:node /app/node_modules ./node_modules\nCOPY --from=build --chown=node:node /app/dist ./dist\nCOPY --chown=node:node package.json ./\nUSER node\nEXPOSE 3000\nCMD [\"node\", \"dist/main.js\"]";
@@ -166,8 +166,8 @@ ${BANG_SIG_EN}
 <li>Run as <code>node</code>; keep secrets out of the image; fail at boot when env is missing.</li>
 <li>Exec-form <code>CMD ["node","dist/main.js"]</code> + <code>enableShutdownHooks()</code>: stop in 0.2 s with code 0. Shell form on Debian: 10.4 s and SIGKILL.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -260,8 +260,8 @@ ${BANG_SIG_VI}
 <li>Chạy bằng <code>node</code>; bí mật không nằm trong ảnh; thiếu biến môi trường thì hỏng ngay lúc khởi động.</li>
 <li><code>CMD ["node","dist/main.js"]</code> dạng exec + <code>enableShutdownHooks()</code>: dừng trong 0,2 giây, mã 0. Dạng shell trên Debian: 10,4 giây và SIGKILL.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

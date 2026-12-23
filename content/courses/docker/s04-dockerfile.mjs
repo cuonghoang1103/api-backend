@@ -2474,7 +2474,7 @@ INFO:     Started server process [1]
 <p>The <code>print()</code> line is simply missing in the second container — it is sitting in stdout's buffer, while uvicorn's own log lines (written to stderr) still appear. That half-working state is what makes the bug so confusing.</p>
 
 <h3>4 · Go (or Rust) — a static binary</h3>
-${slide('dk-04', 29, 'Công thức 4 &amp; 5 · Go 13,6 MB và trang tĩnh sau nginx')}
+${slide('dk-04', 29, 'Recipes 4 &amp; 5 · Go at 13.6 MB and a static site behind nginx')}
 <pre><code># syntax=docker/dockerfile:1
 FROM --platform=\$BUILDPLATFORM golang:1.23-alpine AS build
 WORKDIR /src

@@ -464,8 +464,8 @@ ${slide('dv-09', 6, 'Bốn tín hiệu vàng cho một VPS — và cái giá c�
 </div>
 
 <h3>Measured again: 1,000 requests on the lab VPS</h3>
-${slide('dv-09', 7, 'Trung bình 65 ms — không ai chờ 65 ms (1.000 request, VPS thí nghiệm)')}
-${slide('dv-09', 8, 'Hai đám đông, một khe trống ở giữa — histogram 1.000 request')}
+${slide('dv-09', 7, 'The average is 65 ms — and nobody waits 65 ms (1,000 requests, practice VPS)')}
+${slide('dv-09', 8, 'Two crowds with an empty gap between them — histogram of 1,000 requests')}
 <p>The same shape, rebuilt from scratch so you can reproduce it: a tiny Python app behind nginx on the lab VPS, where 95% of <code>/api/don</code> requests take 10–20 ms and 5% take 850–980 ms (a stand-in for a cache miss or a heavy query). One thousand requests, timed by <code>curl</code>:</p>
 <pre><code class="language-bash">for i in $(seq 1000); do
   curl -s -o /dev/null -w "%{time_total}\\n" localhost/api/don
@@ -481,7 +481,7 @@ bash pv.sh &lt; tre.txt</code></pre>
 <p>52 of the 1,000 requests took more than 500 ms. Bucketed by milliseconds, 938 requests sit at 10–29 ms, 52 at 800–999 ms, and the 50–99 ms bucket — where the mean of 65.2 ms lives — contains <strong>zero</strong> requests. That empty bucket is the whole lesson in one picture.</p>
 <p><code>-w "%{time_total}\\n"</code> tells curl to print only the total time in seconds; <code>-o /dev/null</code> throws the body away; <code>-s</code> hides the progress bar. Run from the same machine as the server, this measures the server plus nginx and nothing of the network — keep that in mind before comparing it with what users see.</p>
 <h3>Why the tail matters more than it looks</h3>
-${slide('dv-09', 11, 'Đuôi 5% thành trải nghiệm của đa số: 0,95 mũ số lời gọi')}
+${slide('dv-09', 11, 'The 5% tail becomes what most people feel: 0.95 to the power of the number of calls')}
 <p>Two arguments, and the second is the one people underestimate.</p>
 
 <p>First: a single page view is not one request. If loading a page makes twenty backend calls and each has a 5% chance of being slow, the chance that <em>all twenty</em> are fast is 0.95²⁰ ≈ 36%. Nearly two thirds of page loads hit at least one slow call. A "5% tail" at the request level is a majority experience at the page level.</p>
@@ -525,7 +525,7 @@ END {
 <div class="callout warn"><p><strong>Small samples make p95 jump.</strong> An earlier run of the same app with only 400 requests happened to get 15 slow ones (3.75%) instead of 5% — and its p95 came out as <strong>31.4 ms</strong>, not 857. When the cliff sits right next to the 95% mark, a few requests either way move p95 from one side of it to the other. Always report percentiles with <code>n</code>, and do not compare a p95 from 400 requests with one from 10,000.</p></div>
 
 <h3>Measured: averaging two p95 values</h3>
-${slide('dv-09', 10, 'Không lấy trung bình các p95: 440,6 ms thay cho 25,9 ms thật')}
+${slide('dv-09', 10, 'Do not average p95s: 440.6 ms instead of the real 25.9 ms')}
 <p>The pitfall above, with real numbers. "Server A" is the 1,000 requests with a slow tail; "server B" is 948 fast requests only:</p>
 <div class="out">may A: p95=856.7 ms  (1000 mau)
 may B: p95=24.4 ms  (948 mau)
@@ -879,7 +879,7 @@ $ journalctl -u app -o cat | grep -c '"level": "error"'
 <tr><td><code>-f</code>, <code>-n 50</code>, <code>--no-pager</code></td><td>follow, last 50, do not open <code>less</code> (needed in scripts)</td></tr></table>
 
 <h3>One request id across the proxy and the app</h3>
-${slide('dv-09', 15, 'Một request id nối nginx với ứng dụng: 983 ms ở nginx, 967,8 ms ở app')}
+${slide('dv-09', 15, 'One request id links nginx to the app: 983 ms in nginx, 967.8 ms in the app')}
 <p>The lab nginx logs <code>rid=$request_id</code> and passes the same value to the app with <code>proxy_set_header X-Request-Id $request_id;</code>; the app writes it as <code>req_id</code>. One slow 500, followed through both logs:</p>
 <div class="out">$ grep rid=$R /var/log/nginx/dodo.log | awk '{print $5, $7, $9, $10}'
 /api/don 500 rt=0.983 urt=0.983

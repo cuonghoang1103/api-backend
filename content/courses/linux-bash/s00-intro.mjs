@@ -855,7 +855,7 @@ ${gallery('lx-00', [
 <p class="lead">Every few years someone declares the command line obsolete, and every year it becomes more central — because deployment, containers, CI, servers and half of modern development happen on machines with no screen attached. If you have ever followed a tutorial by pasting commands you did not understand and hoping, this course closes exactly that gap.</p>
 
 <h3>What the terminal is actually better at</h3>
-${slide('lx-00', 15, 'Terminal thắng khi việc lặp lại: 5 hay 4.000 file, một dòng')}
+${slide('lx-00', 15, 'The terminal wins when the work repeats: 5 files or 4,000, still one line')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Repetition</span><span class="v">Renaming 4,000 files by a pattern is one line. In a file manager it is an afternoon, and you will make mistakes.</span></div>
   <div class="kv"><span class="k">Composition</span><span class="v">Small tools joined by pipes solve problems nobody wrote a tool for. No GUI lets you connect two programs you did not plan to connect.</span></div>
@@ -1661,7 +1661,7 @@ Linux 7.0.12-linuxkit aarch64</div>
 <p>That output is from the course container (Ubuntu 24.04 on Docker Desktop, Mac M1). Note the order: <code>/etc/os-release</code> on Ubuntu starts with <code>PRETTY_NAME</code>, then <code>NAME</code>. On an Ubuntu server or laptop the third line shows that machine's own kernel and architecture, for example a <code>-generic</code> kernel on <code>x86_64</code>; inside a container it is the kernel of the host running Docker — here Docker Desktop's <code>linuxkit</code> VM.</p>
 
 <h3>The disposable playground — Docker</h3>
-${slide('lx-00', 29, 'Docker: một Ubuntu để phá, dựng lại trong 1,5 giây')}
+${slide('lx-00', 29, 'Docker: an Ubuntu to break, rebuilt in 1.5 seconds')}
 <p>Even on Linux, a container is the right place to run the destructive parts of this course. It starts in a second and <code>exit</code> throws it away entirely:</p>
 <pre><code class="language-bash"><span class="tok-comment"># A clean Ubuntu shell. --rm deletes the container when you leave.</span>
 docker run --rm -it ubuntu:24.04 bash

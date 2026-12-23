@@ -9,7 +9,7 @@
  * Đăng ký trùng email trả CÙNG câu 202; thời gian 41,2 ms (mới) vs 49,0 ms (trùng) — lệch ~8 ms, ghi thật.
  * Sự cố có nguồn (GET 200, 24/11/2026): LinkedIn 05/06/2012 (Wikipedia "2012 LinkedIn hack").
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { ve, lienKet, spring, nguon } from '../_chung.mjs';
 
 const THU_BAM = `// src/thu-bam.ts — tệp dùng-xong-xoá: đo băm nhanh (SHA-256) và băm chậm (argon2id)
 import argon2 from 'argon2';
@@ -280,19 +280,19 @@ Mật khẩu mẫu: chiase-mau-2026
 🌱  The seed command has been executed.`;
 
 const THE = [
-  lienKet({ khoa: 'authentication', bai: 'auth-2-1-da-co-csdl', title: 'Authentication 2.1 — Kẻ tấn công ĐÃ CÓ cơ sở dữ liệu của bạn', sub: 'Vì sao phải băm chậm, muối, pepper — từ góc nhìn kẻ đã lấy được bảng users.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-2-2-chon-va-chinh', title: 'Authentication 2.2 — Chọn và chỉnh hàm băm, bằng phép đo', sub: 'argon2id / scrypt / bcrypt, đo trên máy của bạn rồi mới chọn tham số.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-2-4-chinh-sach', title: 'Authentication 2.4 — Chính sách mật khẩu theo NIST, không theo thói quen', sub: 'Độ dài, danh sách chặn, bỏ luật "chữ hoa + số + ký tự đặc biệt".', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-6-1-dang-ky', title: 'Authentication 6.1 — Đăng ký, và cái định danh không rút lại được', sub: 'Dò tài khoản qua form đăng ký, và vì sao xác minh email giải được.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-8-1-mat-khau-va-bam', title: 'Node.js 8.1 — Lưu mật khẩu: vì sao gần như mọi cách đều sai', sub: 'Bài khái niệm gốc mà bài này RÁP vào dự án.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-2-1-da-co-csdl', title: 'Authentication 2.1 — The attacker already has your database|||Authentication 2.1 — Kẻ tấn công ĐÃ CÓ cơ sở dữ liệu của bạn', sub: 'Why slow hashing, salt and pepper — seen by someone who already has the users table.|||Vì sao phải băm chậm, muối, pepper — từ góc nhìn kẻ đã lấy được bảng users.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-2-2-chon-va-chinh', title: 'Authentication 2.2 — Choosing and tuning the hash, by measurement|||Authentication 2.2 — Chọn và chỉnh hàm băm, bằng phép đo', sub: 'argon2id / scrypt / bcrypt: measure on your own machine, then pick the parameters.|||argon2id / scrypt / bcrypt, đo trên máy của bạn rồi mới chọn tham số.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-2-4-chinh-sach', title: 'Authentication 2.4 — A password policy from NIST, not from habit|||Authentication 2.4 — Chính sách mật khẩu theo NIST, không theo thói quen', sub: 'Length, blocklists, and no more "uppercase + digit + symbol" rule.|||Độ dài, danh sách chặn, bỏ luật "chữ hoa + số + ký tự đặc biệt".', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-6-1-dang-ky', title: 'Authentication 6.1 — Registration, and the identifier you cannot take back|||Authentication 6.1 — Đăng ký, và cái định danh không rút lại được', sub: 'Account enumeration through the sign-up form, and why email verification solves it.|||Dò tài khoản qua form đăng ký, và vì sao xác minh email giải được.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-8-1-mat-khau-va-bam', title: 'Node.js 8.1 — Storing passwords: why almost every way is wrong|||Node.js 8.1 — Lưu mật khẩu: vì sao gần như mọi cách đều sai', sub: 'The original concept lesson that this lesson plugs into the project.|||Bài khái niệm gốc mà bài này RÁP vào dự án.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'OWASP — Password Storage Cheat Sheet', 'argon2id tối thiểu m=19 MiB, t=2, p=1; bcrypt giới hạn 72 byte.', 'https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html'),
-  nguon('📘', 'NIST SP 800-63B-4 — Passwords', 'Tối thiểu 15 ký tự khi mật khẩu là yếu tố duy nhất; cho phép ≥ 64; mỗi code point là một ký tự; nên chuẩn hoá NFC; cấm luật thành phần và đổi định kỳ.', 'https://pages.nist.gov/800-63-4/sp800-63b.html'),
-  nguon('📰', 'Wikipedia — 2012 LinkedIn hack', '05/06/2012: ~6,5 triệu mật khẩu bị đánh cắp; 05/2016 lộ thêm ~100 triệu email + mật khẩu băm của cùng vụ; không dùng muối nên bị giải nhanh.', 'https://en.wikipedia.org/wiki/2012_LinkedIn_hack'),
-  nguon('📘', 'OWASP — Authentication Cheat Sheet (Account creation)', 'Câu trả lời đúng cho form đăng ký không tiết lộ email đã có tài khoản.', 'https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html'),
-  nguon('📘', 'Unicode UAX #15 — Normalization Forms', 'NFC và NFD: cùng chữ, khác chuỗi byte.', 'https://unicode.org/reports/tr15/'),
+  nguon('📘', 'OWASP — Password Storage Cheat Sheet', 'argon2id at least m=19 MiB, t=2, p=1; bcrypt is limited to 72 bytes.|||argon2id tối thiểu m=19 MiB, t=2, p=1; bcrypt giới hạn 72 byte.', 'https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html'),
+  nguon('📘', 'NIST SP 800-63B-4 — Passwords', 'At least 15 characters when the password is the only factor; allow ≥ 64; each code point counts as one character; normalise to NFC; no composition rules and no periodic changes.|||Tối thiểu 15 ký tự khi mật khẩu là yếu tố duy nhất; cho phép ≥ 64; mỗi code point là một ký tự; nên chuẩn hoá NFC; cấm luật thành phần và đổi định kỳ.', 'https://pages.nist.gov/800-63-4/sp800-63b.html'),
+  nguon('📰', 'Wikipedia — 2012 LinkedIn hack', '5 June 2012: about 6.5 million passwords stolen; in May 2016 about 100 million more emails and password hashes from the same breach surfaced; no salt, so they were cracked quickly.|||05/06/2012: ~6,5 triệu mật khẩu bị đánh cắp; 05/2016 lộ thêm ~100 triệu email + mật khẩu băm của cùng vụ; không dùng muối nên bị giải nhanh.', 'https://en.wikipedia.org/wiki/2012_LinkedIn_hack'),
+  nguon('📘', 'OWASP — Authentication Cheat Sheet (Account creation)', 'The right sign-up response, one that does not reveal that an email already has an account.|||Câu trả lời đúng cho form đăng ký không tiết lộ email đã có tài khoản.', 'https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html'),
+  nguon('📘', 'Unicode UAX #15 — Normalization Forms', 'NFC and NFD: the same text, different bytes.|||NFC và NFD: cùng chữ, khác chuỗi byte.', 'https://unicode.org/reports/tr15/'),
 ].join('\n');
 
 const MERMAID = `flowchart LR
@@ -436,8 +436,8 @@ ${spring(true, 'Spring Security gives you <code>PasswordEncoder</code> (<code>Ar
 <li>NIST 800-63B-4: 15+ characters, no composition rules, no periodic changes.</li>
 <li>Register answers identically (202) for new and existing emails, hashing on both paths.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -565,8 +565,8 @@ ${spring(false, 'Spring Security cho sẵn <code>PasswordEncoder</code> (<code>A
 <li>NIST 800-63B-4: từ 15 ký tự, không luật thành phần, không bắt đổi định kỳ.</li>
 <li>Đăng ký trả lời giống hệt (202) cho email mới và email đã có, băm ở cả hai nhánh.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

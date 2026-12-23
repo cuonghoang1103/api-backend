@@ -27,7 +27,7 @@ const taiLieu = doc('iaa202-0-0-tai-lieu', '📚 Course materials & references||
 <h3>🌐 Vietnam legal framework</h3>
 <ul>
 <li><a href="https://vanban.chinhphu.vn" target="_blank" rel="noopener">Luật An ninh mạng 2018 (Law on Cybersecurity)</a></li>
-<li><a href="https://vanban.chinhphu.vn" target="_blank" rel="noopener">Luật An toàn thông tin mạng 2015 (Law on Cyber-information Security)</a></li>
+<li><a href="https://vanban.chinhphu.vn" target="_blank" rel="noopener">Law on Cyberinformation Security 2015 (Luật An toàn thông tin mạng)</a></li>
 </ul>
 <h3>▶️ Learn more</h3>
 <ul>

@@ -90,7 +90,7 @@ const BUOI_A = [
   ['3', '1.7 Practical investigation &amp; Problems', '1.7 Thực hành khảo sát &amp; Bài tập', 'CLO1', '1.3'],
   ['4', 'Chapter 2: Circuit simulation — 2.1 Types of analysis; 2.2 Netlists and component models', 'Chương 2: Mô phỏng mạch — 2.1 Các loại phân tích; 2.2 Netlist và mô hình linh kiện', 'CLO6', '1.4'],
   ['5', '2.3 Logic simulation; 2.4 Practical Investigation &amp; Problems', '2.3 Mô phỏng logic; 2.4 Thực hành khảo sát &amp; Bài tập', 'CLO6', '1.5'],
-  ['6', 'Introduction to presentation', 'Giới thiệu về thuyết trình', '(trống — trường không công bố)', '1.6'],
+  ['6', 'Introduction to presentation', 'Giới thiệu về thuyết trình', '(blank — not published by the university)|||(trống — trường không công bố)', '1.6'],
   ['7', 'Chapter 3: Test equipment and measurements — 3.1 Multi-range meters; 3.2 Digital multi-range meters', 'Chương 3: Thiết bị đo và phép đo — 3.1 Đồng hồ đa thang đo (kim); 3.2 Đồng hồ đa thang đo số', 'CLO7', '1.7'],
   ['8', '3.3 The oscilloscope', '3.3 Dao động ký (oscilloscope)', 'CLO7', '1.8'],
   ['9', '3.4 Practical investigation &amp; Problems', '3.4 Thực hành khảo sát &amp; Bài tập', 'CLO7', '1.9'],
@@ -281,7 +281,7 @@ const l01 = { ...doc('eei101-0-1-overview',
 <p class="nhan">${NGUON}</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Subject code</span><span class="v">EEI101</span></div>
-  <div class="kv"><span class="k">Syllabus name</span><span class="v">Introduction to Electrical-Electronics Engineering_Nhập môn kỹ thuật điện - điện tử</span></div>
+  <div class="kv"><span class="k">Syllabus name</span><span class="v">Introduction to Electrical-Electronics Engineering (Nhập môn kỹ thuật điện - điện tử)</span></div>
   <div class="kv"><span class="k">Course name (English)</span><span class="v">Introduction to Electrical-Electronics Engineering</span></div>
   <div class="kv"><span class="k">Credits</span><span class="v">3</span></div>
   <div class="kv"><span class="k">Degree level</span><span class="v">Bachelor</span></div>

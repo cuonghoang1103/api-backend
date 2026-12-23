@@ -8,6 +8,7 @@ import { api } from '@/lib/api';
 import type { TiptapDoc, WorkPageDetail } from '@/lib/work-api';
 import { translate as wtr, type WKey } from '@/components/work/i18n/core';
 import { currentWorkLocale } from '@/components/work/i18n/store';
+import { xepHangVe } from '@/lib/soDo/hangDoi';
 import { DEFAULT_WORK_LIMITS, mb, uploadTimeoutMs, workLimits } from '@/lib/work-limits';
 const wt = (k: WKey, v?: Record<string, string | number>) => wtr(currentWorkLocale(), k, v);
 
@@ -75,15 +76,17 @@ async function mermaidLib(dark: boolean) {
 }
 
 /** Vẽ một sơ đồ ⇒ SVG (chuỗi). Lỗi cú pháp ⇒ ném Error có thông điệp của mermaid. */
-export async function renderMermaidSvg(source: string, dark = false): Promise<string> {
-  const mermaid = await mermaidLib(dark);
-  const id = `ctw-mmd-${++seq}-${Math.random().toString(36).slice(2, 7)}`;
-  try {
-    const { svg } = await mermaid.render(id, source.trim());
-    return svg;
-  } finally {
-    document.getElementById(`d${id}`)?.remove();
-  }
+export function renderMermaidSvg(source: string, dark = false): Promise<string> {
+  return xepHangVe(async () => {
+    const mermaid = await mermaidLib(dark);
+    const id = `ctw-mmd-${++seq}-${Math.random().toString(36).slice(2, 7)}`;
+    try {
+      const { svg } = await mermaid.render(id, source.trim());
+      return svg;
+    } finally {
+      document.getElementById(`d${id}`)?.remove();
+    }
+  });
 }
 
 async function svgToPng(svg: string, scale = 2): Promise<string | null> {

@@ -85,6 +85,13 @@
 
 
 
+### 23/12/2026 — Hiệu ứng mùa — dây đèn Noel ăn CPU lúc trang đứng yên, gấu che ô tài khoản ở trang chat (TUYETQUET2312)
+- **Triệu chứng:** trang chat không ai động tới vẫn tốn 13,9% luồng chính; ở góc trái dưới trang chat, gấu tuyết nằm đè lên ô tài khoản và nhận mất cú bấm.
+- **Nguyên nhân:** 40 bóng đèn là 40 hoạt ảnh `opacity` riêng trên `::after`, mỗi khung phải tính lại kiểu; gấu đặt cố định ở góc trái cho mọi trang.
+- **Cách sửa:** một hàng đèn mờ đứng yên cộng ba hàng sáng nháy cả hàng (`muaV2.module.css`), còn 6,8%; ở `/chat` gấu sang phải. Vòng lặp canvas vẽ 30 khung/giây khi đứng yên, 4 khung/giây khi tuyết đã phủ kín.
+- **Ảnh hưởng:** mọi trang có hiệu ứng Noel từ lượt mười lăm.
+- **Bài học:** đo CPU lúc trang ĐỨNG YÊN chứ không chỉ đo khung hình; vật nổi có nút bấm thì phải thử ở trang có thanh bên.
+
 ### 23/12/2026 — Trang nhạc — nhạc nền tải sẵn lẫn vào thư viện của chủ máy (NHACNEN2312)
 - **Triệu chứng:** 56 bài giấy phép mở (mưa, giông, Chopin) nằm giữa "Tất cả bài hát", vào cả số bài, phát ngẫu nhiên, lịch sử và danh sách hay nghe.
 - **Nguyên nhân:** script nhập ghi chúng với `category = NORMAL` như bài thường; không truy vấn nào nhìn `ma_nguon`.

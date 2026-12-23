@@ -1,0 +1,5 @@
+{
+"2520328718f666c6": "Move slow work out to workers; configure sensible retry/backoff; write jobs that are safe to re-run; handle jobs that keep failing; schedule periodic work without duplicate runs; use an outbox so events are not lost; choose the right queue tool; monitor and scale workers.",
+"445974acc383e6fa": "A queues and background jobs course for Node.js developers. Why you should not do everything inside the request; how queues work; BullMQ on Redis from basics to advanced (retry, backoff, priority, delay, repeatable jobs, parent–child flows, rate limiting); designing idempotent jobs; error handling and dead letters; scheduled (cron) jobs that stay safe when running on multiple machines; events and the outbox pattern; comparing RabbitMQ, SQS and Kafka; queue monitoring; running workers in Docker/Compose; and a capstone project that sends email, processes images and sends reminders.",
+"fa083833a1bdd672": "Basic Node.js + TypeScript, basic Redis. Taking the Node.js, Redis and Docker courses first is recommended."
+}

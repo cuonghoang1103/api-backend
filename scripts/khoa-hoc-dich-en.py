@@ -63,7 +63,7 @@ def soat(vi, en):
 def lay(a):
     os.makedirs(a.du_lieu, exist_ok=True)
     def goi(u): return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=90))['data']
-    ks = a.slug.split(',') if a.slug else [k['slug'] for k in goi(API + '?gon=1&size=1000') if not k.get('academyType') or k['academyType'] == 'NONE']
+    ks = a.slug.split(',') if a.slug else [k['slug'] for k in goi(API + '?gon=1&size=1000') if k.get('academyType') != 'FPT']
     for k in ks:
         f = os.path.join(a.du_lieu, k + '.json')
         if os.path.exists(f): continue
@@ -77,8 +77,8 @@ def cau(d):
     t = lambda s: s.split('|||')[-1]
     for x in ('shortDescription', 'description', 'requirements', 'whatYouLearn'): yield 0, x, t(d['title']), d.get(x)
     for s in d['sections']:
-        yield 0, 'chapter', f"{t(d['title'])} / {t(s['title'])}", s['description']
-        for l in s['lessons']: yield 1, 'lesson', f"{t(d['title'])} / {t(l['title'])}", l['description']
+        yield 1, 'chapter', f"{t(d['title'])} / {t(s['title'])}", s['description']
+        for l in s['lessons']: yield 2, 'lesson', f"{t(d['title'])} / {t(l['title'])}", l['description']
 
 def tach(a):
     os.makedirs(a.ra, exist_ok=True)
@@ -91,10 +91,9 @@ def tach(a):
         if not lo: return
         sl += 1; t = os.path.join(a.ra, f'{sl:04d}'); json.dump(lo, open(t + '.lo.json', 'w'), ensure_ascii=False)
         open(t + '.vao.txt', 'w').write(LOI_NHAC + '\n' + '\n\n'.join(f"<<<ARTICLE {i}>>>\n[context: {m['truong']}, {m['cho']}]\n{m['che']}" for i, m in enumerate(lo, 1)) + '\n<<<END>>>\n'); lo = []
-    # khoá đang học: đủ cả khoá trước; các khoá khác: mô tả khoá + chương trước, mô tả bài sau cùng
-    hoc = [k for k in ks if k in UU_TIEN]; con = [k for k in ks if k not in UU_TIEN]
-    for uu, nhom in ((0, hoc), (1, hoc), (0, con), (1, con)):
-        for k in nhom:
+    # thứ người xem thấy trước dịch trước: mô tả khoá + yêu cầu + mục tiêu, rồi chương, rồi từng bài; trong mỗi lớp, khoá đang học đứng đầu
+    for uu in (0, 1, 2):
+        for k in ks:
             f = os.path.join(KHO, k + '.json'); da = json.load(open(f)) if os.path.exists(f) else {}
             for u, truong, cho, s in cau(json.load(open(os.path.join(a.du_lieu, k + '.json')))):
                 if u != uu or not s or '|||' in s or not D.VIET.search(s): continue

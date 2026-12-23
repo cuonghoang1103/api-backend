@@ -1,0 +1,3 @@
+{
+"d4b67518e36483a1": "A Media Processing course for Node.js backends. 11 sections on Sharp (metadata, resize, WebP re-encoding, animated GIF), FFmpeg (video thumbnails, transcoding, audio decode), the pipeline pattern (upload → optimize → variants → CDN), cost management, streaming (HLS/DASH), and diagnosis. It covers fixing a real decompression bomb (100MP guard) and the mpg123 vs ffmpeg tradeoff (1.5MB vs 80MB image) from imageOptimizer.ts + audio.ts."
+}

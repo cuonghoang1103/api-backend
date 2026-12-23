@@ -563,7 +563,8 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Reconstructed here identically to n=22; see n=22&#39;s explanation for the answer reasoning.</p></div><div class=\"ml-vi\"><p>Được ghép lại giống hệt n=22; xem giải thích ở n=22 để biết lý do chọn đáp án.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Reconstructed here identically to n=22; see n=22&#39;s explanation for the answer reasoning.</p></div><div class=\"ml-vi\"><p>Được ghép lại giống hệt n=22; xem giải thích ở n=22 để biết lý do chọn đáp án.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -1364,7 +1365,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>This question spans two source crops. Option A incorrectly closes &amp;lt;/section&amp;gt; before the list, leaving the &amp;lt;ul&amp;gt; outside the section. Option B needlessly wraps the &amp;lt;ul&amp;gt; inside a &amp;lt;p&amp;gt; element, which is invalid (block-level lists cannot be nested inside &amp;lt;p&amp;gt;). Option C uses &amp;lt;ol&amp;gt; (ordered list) when the question asks for an unordered list. Option D correctly nests both the &amp;lt;h2&amp;gt; heading and a plain &amp;lt;ul&amp;gt; unordered list inside the &amp;lt;section&amp;gt;, with no invalid nesting.</p></div><div class=\"ml-vi\"><p>Câu hỏi này trải trên hai ảnh chụp nguồn (q57.png + q58.png của cùng một câu hỏi, được ghép lại đầy đủ ở đây). Đáp án A đóng &amp;lt;/section&amp;gt; sai vị trí trước danh sách, khiến &amp;lt;ul&amp;gt; nằm ngoài section. Đáp án B bọc &amp;lt;ul&amp;gt; trong một phần tử &amp;lt;p&amp;gt; không cần thiết, điều này không hợp lệ (danh sách dạng block không thể lồng trong &amp;lt;p&amp;gt;). Đáp án C dùng &amp;lt;ol&amp;gt; (danh sách có thứ tự) trong khi đề yêu cầu danh sách không thứ tự. Đáp án D lồng đúng cả tiêu đề &amp;lt;h2&amp;gt; và một &amp;lt;ul&amp;gt; thuần bên trong &amp;lt;section&amp;gt;, không có lồng ghép sai nào.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Option A incorrectly closes &amp;lt;/section&amp;gt; before the list, leaving the &amp;lt;ul&amp;gt; outside the section. Option B needlessly wraps the &amp;lt;ul&amp;gt; inside a &amp;lt;p&amp;gt; element, which is invalid (block-level lists cannot be nested inside &amp;lt;p&amp;gt;). Option C uses &amp;lt;ol&amp;gt; (ordered list) when the question asks for an unordered list. Option D correctly nests both the &amp;lt;h2&amp;gt; heading and a plain &amp;lt;ul&amp;gt; unordered list inside the &amp;lt;section&amp;gt;, with no invalid nesting.</p></div><div class=\"ml-vi\"><p>Đáp án A đóng &amp;lt;/section&amp;gt; sai vị trí trước danh sách, khiến &amp;lt;ul&amp;gt; nằm ngoài section. Đáp án B bọc &amp;lt;ul&amp;gt; trong một phần tử &amp;lt;p&amp;gt; không cần thiết, điều này không hợp lệ (danh sách dạng block không thể lồng trong &amp;lt;p&amp;gt;). Đáp án C dùng &amp;lt;ol&amp;gt; (danh sách có thứ tự) trong khi đề yêu cầu danh sách không thứ tự. Đáp án D lồng đúng cả tiêu đề &amp;lt;h2&amp;gt; và một &amp;lt;ul&amp;gt; thuần bên trong &amp;lt;section&amp;gt;, không có lồng ghép sai nào.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1388,7 +1389,8 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Reconstructed here identically to n=57; see n=57&#39;s explanation for the answer reasoning.</p></div><div class=\"ml-vi\"><p>Được ghép lại giống hệt n=57; xem giải thích ở n=57 để biết lý do chọn đáp án.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Reconstructed here identically to n=57; see n=57&#39;s explanation for the answer reasoning.</p></div><div class=\"ml-vi\"><p>Được ghép lại giống hệt n=57; xem giải thích ở n=57 để biết lý do chọn đáp án.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

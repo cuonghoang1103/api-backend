@@ -636,7 +636,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>If $A = \\{1,2,3\\}$ and $B = \\{x \\mid x \\in \\mathbb{R} \\land x^2-5x+6=0\\}$, find $B - A$.</p></div><div class=\"ml-vi\"><p>Nếu $A = \\{1,2,3\\}$ và $B = \\{x \\mid x \\in \\mathbb{R} \\land x^2-5x+6=0\\}$, tìm $B - A$.</p></div>",
+          "prompt": "If $A=\\{1,2,3\\}$ and $B=\\{x\\mid x\\in\\mathbb{R}\\land x^2-5x+6=0\\}$. Find $B-A$.|||Nếu $A=\\{1,2,3\\}$ và $B=\\{x\\mid x\\in\\mathbb{R}\\land x^2-5x+6=0\\}$. Tìm $B-A$.",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D30/q25.png",
           "options": [
             {
@@ -658,7 +658,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The equation shown was cropped at the source (&#39;$x^2-5x+$...&#39;); reconstructed as $x^2-5x+6=0$, whose roots are $x=2,3$, matching the fact that option B literally lists $\\{2,3\\}$ as a plausible value of $B$. So $B=\\{2,3\\}\\subset A$, and $B-A=\\varnothing$.</p></div><div class=\"ml-vi\"><p>Phương trình bị cắt ở ảnh nguồn (&#39;$x^2-5x+$...&#39;); được suy luận lại là $x^2-5x+6=0$, có nghiệm $x=2,3$, khớp với việc đáp án B liệt kê thẳng $\\{2,3\\}$ như một giá trị hợp lý của $B$. Vậy $B=\\{2,3\\}\\subset A$, nên $B-A=\\varnothing$.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The equation $x^2-5x+6=0$ has the roots $x=2$ and $x=3$. So $B=\\{2,3\\}\\subset A$, and $B-A=\\varnothing$.</p><p>The picture of this question is cut off. The missing text comes from paper MAD-D4, question 11, which is the same question.</p></div><div class=\"ml-vi\"><p>Phương trình $x^2-5x+6=0$ có hai nghiệm $x=2$ và $x=3$. Vậy $B=\\{2,3\\}\\subset A$, nên $B-A=\\varnothing$.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề MAD-D4, câu 11, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -558,7 +558,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Given the premises:<br/>If I go to bed early, I can wake up early tomorrow. I can go for a walk if I wake up early. I stay[ed] up late [last night].<br/>Which conclusion can be drawn from these statements?</p></div><div class=\"ml-vi\"><p>Cho các tiền đề:<br/>Nếu tôi đi ngủ sớm, tôi có thể thức dậy sớm vào ngày mai. Tôi có thể đi dạo nếu tôi thức dậy sớm. Tôi [đã] thức khuya [đêm qua].<br/>Kết luận nào có thể rút ra từ các phát biểu này?</p></div>",
+          "prompt": "Given the premises: If I go to bed early, I can wake up early tomorrow. I can go for a walk if I wake up early. I stayed up late tonight. Which conclusion can be drawn from these statements?|||Cho các tiền đề: Nếu tôi đi ngủ sớm, tôi có thể thức dậy sớm vào ngày mai. Tôi có thể đi bộ nếu tôi thức dậy sớm. Tôi đã thức khuya tối nay. Kết luận nào có thể rút ra từ các phát biểu này?",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D24/q22.png",
           "options": [
             {
@@ -580,7 +580,7 @@ export default {
           "correctIndexes": [
             4
           ],
-          "explanation": "<div class=\"ml-en\"><p>Let P = go to bed early, Q = wake up early, R = go for a walk. Premises: P-&gt;Q, Q-&gt;R, and a third categorical premise (image cropped, appears to read &#39;I stayed up late&#39;, i.e. not-P). Denying the antecedent (not-P) does not validly yield not-Q or not-R, nor anything else in A-D, so no valid conclusion follows: answer E.</p></div><div class=\"ml-vi\"><p>Gọi P = đi ngủ sớm, Q = thức dậy sớm, R = đi dạo. Tiền đề: P-&gt;Q, Q-&gt;R, và một tiền đề khẳng định thứ ba (ảnh bị cắt, có vẻ là &#39;tôi đã thức khuya&#39;, tức không-P). Phủ định tiền đề (không-P) không suy ra hợp lệ không-Q hay không-R hay bất kỳ phương án A-D nào, nên không có kết luận hợp lệ: đáp án E.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Let P = go to bed early, Q = wake up early, R = go for a walk. Premises: P-&gt;Q, Q-&gt;R, and &quot;I stayed up late&quot;, i.e. not-P. Denying the antecedent (not-P) does not validly yield not-Q or not-R, nor anything else in A-D, so no valid conclusion follows: answer E.</p><p>The picture of this question is cut off. The missing text comes from paper MAD-D3, question 8, which is the same question.</p></div><div class=\"ml-vi\"><p>Gọi P = đi ngủ sớm, Q = thức dậy sớm, R = đi dạo. Tiền đề: P-&gt;Q, Q-&gt;R, và &quot;tôi đã thức khuya&quot;, tức không-P. Phủ định tiền đề (không-P) không suy ra hợp lệ không-Q hay không-R hay bất kỳ phương án A-D nào, nên không có kết luận hợp lệ: đáp án E.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề MAD-D3, câu 8, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

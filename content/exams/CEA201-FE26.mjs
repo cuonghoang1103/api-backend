@@ -327,7 +327,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2703,
-          "prompt": "<div class=\"ml-en\"><p>The allocation of control information between registers and memory are not considered to be an important design issue.</p></div><div class=\"ml-vi\"><p>Việc phân bổ thông tin điều khiển giữa các thanh ghi và bộ nhớ không được coi là một vấn đề thiết kế quan trọng.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>The allocation of control information between registers and memory are not considered to be a key design issue.</p></div><div class=\"ml-vi\"><p>Việc phân bổ thông tin điều khiển giữa các thanh ghi và bộ nhớ không được coi là một vấn đề thiết kế then chốt.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CEA201/FE26/q21.png",
           "options": [
             {
@@ -340,7 +340,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>How much control/state information is kept in registers versus memory IS a design decision, so the negated statement is False. (Stem right edge was truncated in the scan.)</p></div><div class=\"ml-vi\"><p>Việc giữ bao nhiêu thông tin điều khiển/trạng thái ở thanh ghi so với bộ nhớ LÀ một quyết định thiết kế, nên câu phủ định này Sai. </p></div>"
+          "explanation": "<div class=\"ml-en\"><p>How much control/state information is kept in registers versus memory IS a design decision, so the negated statement is False.</p><p>The picture of this question is cut off. The missing text comes from paper FE-D16, question 24, which is the same question.</p></div><div class=\"ml-vi\"><p>Việc giữ bao nhiêu thông tin điều khiển/trạng thái ở thanh ghi so với bộ nhớ LÀ một quyết định thiết kế, nên câu phủ định này Sai. </p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề FE-D16, câu 24, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -1311,7 +1311,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/FE7/q56.png",
           "options": [
             {
-              "text": "The combination of personnel between monopoly organizations and the state; the formation and development of state ownership|||Sự kết hợp nhân sự giữa tổ chức độc quyền cùng với nhà nước; sự hình thành, phát triển sở hữu nhà nước"
+              "text": "The combination of personnel between monopoly organizations and the state; the formation and development of state ownership|||Sự kết hợp nhân sự giữa tổ chức độc quyền cùng với nhà nước; sự hình thành, phát triển của sở hữu nhà nước"
             },
             {
               "text": "The combination of personnel between monopoly organizations and the state; the formation and development of state ownership; the economic regulation of the bourgeois state|||Sự kết hợp về nhân sự giữa tổ chức độc quyền cùng với nhà nước; sự hình thành, phát triển sở hữu nhà nước; sự điều tiết kinh tế của nhà nước tư sản"
@@ -1326,7 +1326,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The standard textbook lists three manifestations of state monopoly capitalism together: (1) personnel combination between monopoly organizations and the state, (2) the formation and development of state (monopoly) ownership, and (3) the economic regulation of the bourgeois state generally (not narrowed to &#39;foreign&#39; regulation as in option C, and not missing the ownership clause as in option D). All four options are partly cut off at the right edge of the source screenshot, so this is a medium-confidence reconstruction.</p></div><div class=\"ml-vi\"><p>Giáo trình chuẩn nêu ba biểu hiện của độc quyền nhà nước trong CNTB đi cùng nhau: (1) sự kết hợp về nhân sự giữa tổ chức độc quyền và nhà nước, (2) sự hình thành, phát triển sở hữu (độc quyền) nhà nước, và (3) sự điều tiết kinh tế nói chung của nhà nước tư sản (không thu hẹp thành &#39;đối ngoại&#39; như phương án C, và không thiếu vế sở hữu nhà nước như phương án D). Cả bốn phương án đều bị cắt một phần ở lề phải ảnh gốc, nên đây là suy luận tái dựng ở mức độ tin cậy trung bình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The standard textbook lists three manifestations of state monopoly capitalism together: (1) personnel combination between monopoly organizations and the state, (2) the formation and development of state (monopoly) ownership, and (3) the economic regulation of the bourgeois state generally (not narrowed to &#39;foreign&#39; regulation as in option C, and not missing the ownership clause as in option D).</p><p>The picture of this question is cut off. The missing text comes from paper FE25, question 22, which is the same question.</p></div><div class=\"ml-vi\"><p>Giáo trình chuẩn nêu ba biểu hiện của độc quyền nhà nước trong CNTB đi cùng nhau: (1) sự kết hợp về nhân sự giữa tổ chức độc quyền và nhà nước, (2) sự hình thành, phát triển sở hữu (độc quyền) nhà nước, và (3) sự điều tiết kinh tế nói chung của nhà nước tư sản (không thu hẹp thành &#39;đối ngoại&#39; như phương án C, và không thiếu vế sở hữu nhà nước như phương án D).</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề FE25, câu 22, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

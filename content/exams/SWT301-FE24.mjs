@@ -117,7 +117,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>In ________ testing doesn&#39;t know anything about the software being tested; it just clicks or types [randomly] ...</p></div><div class=\"ml-vi\"><p>Trong kiểm thử ________, không biết gì về phần mềm đang được kiểm thử; chỉ nhấp hoặc gõ [ngẫu nhiên] ...</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In ________ testing doesn&#39;t know anything about the software being tested; it just clicks or type[…]</p></div><div class=\"ml-vi\"><p>Trong kiểm thử ________, không biết gì về phần mềm đang được kiểm thử; chỉ nhấp hoặc gõ […]</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE24/q5.png",
           "options": [
             {
@@ -136,7 +136,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>&#39;Dumb monkey&#39; testing has no knowledge of the application and just clicks/types randomly. (Stem right-truncated on the image.)</p></div><div class=\"ml-vi\"><p>Kiểm thử &#39;dumb monkey&#39; không hiểu gì về ứng dụng, chỉ nhấp/gõ ngẫu nhiên. (Đề bị cắt phần cuối trên ảnh.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&#39;Dumb monkey&#39; testing has no knowledge of the application and just clicks/types randomly.</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Kiểm thử &#39;dumb monkey&#39; không hiểu gì về ứng dụng, chỉ nhấp/gõ ngẫu nhiên.</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1026,7 +1026,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>[A performance/load test tool would be used for all of the following EXCEPT] — (stem appears corrupted on the image; displayed text reads &quot;The vendor contractor to write the initial scripts&quot;)</p></div><div class=\"ml-vi\"><p>[Công cụ kiểm thử hiệu năng/tải sẽ được dùng cho tất cả những điều sau NGOẠI TRỪ] — (phần đề bị hỏng trên ảnh; văn bản hiển thị là &quot;The vendor contractor to write the initial scripts&quot;)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>&quot;The vendor contractor to write the initial scripts&quot;<br/>(This broken sentence is all that the original paper shows. The options point to this question: a performance testing tool is used for all of the following EXCEPT…)</p></div><div class=\"ml-vi\"><p>&quot;The vendor contractor to write the initial scripts&quot;<br/>(Đề gốc chỉ in đúng câu bị lỗi này. Nhìn các phương án thì câu hỏi là: công cụ kiểm thử hiệu năng dùng cho mọi việc sau, NGOẠI TRỪ…)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE24/q43.png",
           "options": [
             {
@@ -1048,7 +1048,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Response time, transaction rates, simulating users and generating transactions are all performance/load tool functions; recovery testing is the odd one out. NOTE: stem text on the image is corrupted, inference from options.</p></div><div class=\"ml-vi\"><p>Đo thời gian phản hồi, tốc độ giao dịch, mô phỏng người dùng và sinh giao dịch đều là chức năng công cụ hiệu năng/tải; kiểm thử phục hồi là cái lạc. LƯU Ý: phần đề trên ảnh bị hỏng, suy ra từ các lựa chọn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A performance testing tool simulates many users, generates many transactions, and measures response time and transaction rates. Recovery testing checks whether the system comes back after a failure; that is a different kind of test.</p></div><div class=\"ml-vi\"><p>Công cụ kiểm thử hiệu năng mô phỏng nhiều người dùng, sinh nhiều giao dịch, đo thời gian phản hồi và tốc độ giao dịch. Kiểm thử phục hồi (recovery testing) xem hệ thống có đứng dậy được sau sự cố không, đó là một loại kiểm thử khác.</p></div>"
         },
         {
           "kind": "MCQ",

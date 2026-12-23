@@ -294,7 +294,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1449,
-          "prompt": "<div class=\"ml-en\"><p>In CISC (complex instruction set compute), an instruction in machine language is not executed [directly by the] CPU—the CPU performs only simple operations, that is called ___</p></div><div class=\"ml-vi\"><p>Trong CISC (tập lệnh phức tạp), một lệnh trong ngôn ngữ máy không được [trực tiếp] thực thi bởi CPU—CPU chỉ thực hiện các thao tác đơn giản, đó gọi là ___</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In CISC (complex instruction set compute), an instruction in machine language is not execut[…] CPU—the CPU performs only simple operations, that is called ___</p></div><div class=\"ml-vi\"><p>Trong CISC (tập lệnh phức tạp), một lệnh trong ngôn ngữ máy không được [trực tiếp] thực thi bởi CPU—CPU chỉ thực hiện các thao tác đơn giản, đó gọi là ___</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSI104/FE15/q12.png",
           "options": [
             {
@@ -313,7 +313,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>In CISC a machine instruction is carried out as a series of simple microoperations. (Stem is truncated in the scan.)</p></div><div class=\"ml-vi\"><p>Trong CISC, một lệnh máy được thực hiện qua một chuỗi các vi thao tác (microoperations) đơn giản. </p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In CISC a machine instruction is carried out as a series of simple microoperations.</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Trong CISC, một lệnh máy được thực hiện qua một chuỗi các vi thao tác (microoperations) đơn giản. </p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -568,7 +568,8 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Offset bits = log2(16KB) = 14. Page number bits = 32-14 = 18, giving 2^18 = 262144 entries. Table size = 262144 x 4 bytes = 1,048,576 bytes = 1 MB.</p></div><div class=\"ml-vi\"><p>Số bit offset = log2(16KB) = 14. Số bit số trang = 32-14 = 18, tức 2^18 = 262144 mục. Kích thước bảng = 262144 x 4 byte = 1.048.576 byte = 1 MB.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Offset bits = log2(16KB) = 14. Page number bits = 32-14 = 18, giving 2^18 = 262144 entries. Table size = 262144 x 4 bytes = 1,048,576 bytes = 1 MB.</p></div><div class=\"ml-vi\"><p>Số bit offset = log2(16KB) = 14. Số bit số trang = 32-14 = 18, tức 2^18 = 262144 mục. Kích thước bảng = 262144 x 4 byte = 1.048.576 byte = 1 MB.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

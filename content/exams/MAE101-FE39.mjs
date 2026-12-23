@@ -832,7 +832,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>(i) $(1,0)$ and $(0,2)$ are linearly independent, so they span all of $\\mathbb{R}^2$: TRUE. (ii) All three vectors have $z$-component 0, so their span is only the $xy$-plane, not all of $\\mathbb{R}^3$: FALSE. So only (i) is true. (Confirmed against an identical duplicate question elsewhere in this exam pool, which fills in the cropped third vector as $(1,1,0)$.)</p></div><div class=\"ml-vi\"><p>(i) $(1,0)$ và $(0,2)$ độc lập tuyến tính nên chúng sinh ra toàn bộ $\\mathbb{R}^2$: ĐÚNG. (ii) Cả ba vector đều có thành phần $z$ bằng 0, nên không gian sinh chỉ là mặt phẳng $xy$, không phải toàn bộ $\\mathbb{R}^3$: SAI. Vậy chỉ (i) đúng. (Đã đối chiếu với một câu hỏi giống hệt khác trong bộ đề, cho biết vector thứ ba bị cắt trong ảnh là $(1,1,0)$.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>(i) $(1,0)$ and $(0,2)$ are linearly independent, so they span all of $\\mathbb{R}^2$: TRUE. (ii) All three vectors have $z$-component 0, so their span is only the $xy$-plane, not all of $\\mathbb{R}^3$: FALSE. So only (i) is true.</p></div><div class=\"ml-vi\"><p>(i) $(1,0)$ và $(0,2)$ độc lập tuyến tính nên chúng sinh ra toàn bộ $\\mathbb{R}^2$: ĐÚNG. (ii) Cả ba vector đều có thành phần $z$ bằng 0, nên không gian sinh chỉ là mặt phẳng $xy$, không phải toàn bộ $\\mathbb{R}^3$: SAI. Vậy chỉ (i) đúng.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -964,7 +964,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>By FTC + chain rule: $g'(x)=\\sin(2(-x^3)+3)\\cdot(-3x^2)=-3x^2\\sin(3-2x^3)$, which is (v). (The 5th option (v) was cropped out of the image; recovered from an identical duplicate question elsewhere in this exam pool.)</p></div><div class=\"ml-vi\"><p>Theo định lý cơ bản của giải tích + quy tắc dây chuyền: $g'(x)=\\sin(2(-x^3)+3)\\cdot(-3x^2)=-3x^2\\sin(3-2x^3)$, tức đáp án (v). (Lựa chọn thứ 5 (v) bị cắt khỏi ảnh; được khôi phục từ một câu hỏi giống hệt khác trong bộ đề.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>By FTC + chain rule: $g'(x)=\\sin(2(-x^3)+3)\\cdot(-3x^2)=-3x^2\\sin(3-2x^3)$, which is (v).</p></div><div class=\"ml-vi\"><p>Theo định lý cơ bản của giải tích + quy tắc dây chuyền: $g'(x)=\\sin(2(-x^3)+3)\\cdot(-3x^2)=-3x^2\\sin(3-2x^3)$, tức đáp án (v).</p></div>"
         },
         {
           "kind": "MCQ",

@@ -739,7 +739,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Assuming the equation is $x^2-5x+6=0$, its roots are $x=2,3$, so $B=\\{2,3\\}$. Since both 2 and 3 are already in $A$, $B-A=\\emptyset$. </p></div><div class=\"ml-vi\"><p>Giả sử phương trình là $x^2-5x+6=0$, nghiệm là $x=2,3$, nên $B=\\{2,3\\}$. Vì cả 2 và 3 đều thuộc $A$, nên $B-A=\\emptyset$. </p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Assuming the equation is $x^2-5x+6=0$, its roots are $x=2,3$, so $B=\\{2,3\\}$. Since both 2 and 3 are already in $A$, $B-A=\\emptyset$. </p><p>The picture of this question is cut off. The missing text comes from paper MAD-D4, question 11, which is the same question.</p></div><div class=\"ml-vi\"><p>Giả sử phương trình là $x^2-5x+6=0$, nghiệm là $x=2,3$, nên $B=\\{2,3\\}$. Vì cả 2 và 3 đều thuộc $A$, nên $B-A=\\emptyset$. </p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề MAD-D4, câu 11, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

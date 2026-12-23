@@ -2706,6 +2706,146 @@
    "cu": [1],
    "moi": [2],
    "nguon": "chạy bằng trình dịch C; phương án đúng được dựng lại vì ảnh gốc bị cắt"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CEA201-FE15.mjs",
+   "de": "FE-D15",
+   "cau": 13,
+   "dong": "4-FE-D15#13",
+   "cu": [2],
+   "moi": [3],
+   "nguon": "đổi bộ phương án theo bản đủ chữ (từ CEA201 FE-D16#47); đáp án không đổi nghĩa"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CEA201-FE15.mjs",
+   "de": "FE-D15",
+   "cau": 25,
+   "dong": "4-FE-D15#25",
+   "cu": [0],
+   "moi": [2],
+   "nguon": "đổi bộ phương án theo bản đủ chữ (từ CEA201 FE-D16#30); đáp án không đổi nghĩa"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MAS291-PT6.mjs",
+   "de": "PT6",
+   "cau": 8,
+   "dong": "4-PT6#8",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "đổi bộ phương án theo bản đủ chữ (năm mệnh đề từ MAS291 PT3#6, thứ tự phương án theo ảnh); đáp án không đổi nghĩa"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRO192-FE20.mjs",
+   "de": "D20",
+   "cau": 9,
+   "dong": "4-D20#9",
+   "cu": [1],
+   "moi": [2],
+   "nguon": "đổi bộ phương án theo bản đủ chữ (từ PRO192 D34#28); đáp án không đổi nghĩa"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRO192-FE20.mjs",
+   "de": "D20",
+   "cau": 21,
+   "dong": "4-D20#21",
+   "cu": [0],
+   "moi": [2],
+   "nguon": "đổi bộ phương án theo bản đủ chữ (từ PRO192 D24#25); đáp án không đổi nghĩa"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRO192-FE20.mjs",
+   "de": "D20",
+   "cau": 24,
+   "dong": "4-D20#24",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "đổi bộ phương án theo bản đủ chữ (từ PRO192 D21#1); đáp án không đổi nghĩa"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRO192-FE26.mjs",
+   "de": "D26",
+   "cau": 7,
+   "dong": "4-D26#7",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "đổi bộ phương án theo bản đủ chữ (từ PRO192 D31#34); đáp án không đổi nghĩa"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRO192-FE26.mjs",
+   "de": "D26",
+   "cau": 16,
+   "dong": "4-D26#16",
+   "cu": [0],
+   "moi": [3],
+   "nguon": "đổi bộ phương án theo bản đủ chữ (từ PRO192 D31#2); đáp án không đổi nghĩa"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRO192-FE26.mjs",
+   "de": "D26",
+   "cau": 41,
+   "dong": "4-D26#41",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "đổi bộ phương án theo bản đủ chữ (từ PRO192 D33#4); đáp án không đổi nghĩa"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRO192-FE29.mjs",
+   "de": "D29",
+   "cau": 30,
+   "dong": "4-D29#30",
+   "cu": [2],
+   "moi": [1],
+   "nguon": "đổi bộ phương án theo bản đủ chữ (từ PRO192 D22#1); đáp án không đổi nghĩa"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRO192-FE29.mjs",
+   "de": "D29",
+   "cau": 45,
+   "dong": "4-D29#45",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "đổi bộ phương án theo bản đủ chữ (từ PRO192 D21#26); đáp án không đổi nghĩa"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRO192-FE32.mjs",
+   "de": "D32",
+   "cau": 47,
+   "dong": "4-D32#47",
+   "cu": [0],
+   "moi": [3],
+   "nguon": "đổi bộ phương án theo bản đủ chữ (từ PRO192 D34#45); đáp án không đổi nghĩa"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRO192-FE33.mjs",
+   "de": "D33",
+   "cau": 30,
+   "dong": "4-D33#30",
+   "cu": [1],
+   "moi": [2],
+   "nguon": "đổi bộ phương án theo bản đủ chữ (từ PRO192 D28#19); đáp án không đổi nghĩa"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRO192-FE34.mjs",
+   "de": "D34",
+   "cau": 20,
+   "dong": "4-D34#20",
+   "cu": [1],
+   "moi": [2],
+   "nguon": "đổi bộ phương án theo bản đủ chữ (từ PRO192 D32#25); đáp án không đổi nghĩa"
   }
  ]
 }

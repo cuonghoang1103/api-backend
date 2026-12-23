@@ -304,7 +304,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The stem appears to continue from preceding context not captured in this image (likely a power/leadership scenario, given this exam&#39;s cluster of power-related questions). In leadership/power literature, forced or coercively-imposed directives typically elicit resistance rather than enthusiasm or acceptance, so Resistance is the best general guess.</p></div><div class=\"ml-vi\"><p>Phần đề dường như tiếp nối một ngữ cảnh trước đó không xuất hiện trong ảnh (có thể là một tình huống về quyền lực/lãnh đạo, vì đề thi này có một cụm câu hỏi về quyền lực). Trong các tài liệu về lãnh đạo/quyền lực, các chỉ thị bị áp đặt hoặc cưỡng ép thường gây ra kháng cự hơn là nhiệt tình hay chấp nhận, nên Resistance là phỏng đoán hợp lý nhất.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The situation that this question belongs to is missing in every paper. In leadership/power literature, forced or coercively-imposed directives typically elicit resistance rather than enthusiasm or acceptance, so Resistance is the best general guess.</p></div><div class=\"ml-vi\"><p>Tình huống mà câu này nói tới không có trong đề nào. Trong các tài liệu về lãnh đạo/quyền lực, các chỉ thị bị áp đặt hoặc cưỡng ép thường gây ra kháng cự hơn là nhiệt tình hay chấp nhận, nên Resistance là phỏng đoán hợp lý nhất.</p></div>"
         },
         {
           "kind": "MCQ",

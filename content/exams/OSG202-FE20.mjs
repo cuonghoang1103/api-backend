@@ -136,7 +136,8 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Number of pages = 2^32 / 2^14 (16KB = 2^14) = 2^18 entries. Assuming the standard 4-byte page table entry size, page table size = 2^18 * 4 bytes = 2^20 bytes = 1 MB.</p></div><div class=\"ml-vi\"><p>Số trang = 2^32 / 2^14 (16KB = 2^14) = 2^18 mục. Giả sử kích thước mỗi mục là 4 byte, kích thước bảng trang = 2^18 × 4 byte = 2^20 byte = 1 MB.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Number of pages = 2^32 / 2^14 (16KB = 2^14) = 2^18 entries. Assuming the standard 4-byte page table entry size, page table size = 2^18 * 4 bytes = 2^20 bytes = 1 MB.</p></div><div class=\"ml-vi\"><p>Số trang = 2^32 / 2^14 (16KB = 2^14) = 2^18 mục. Giả sử kích thước mỗi mục là 4 byte, kích thước bảng trang = 2^18 × 4 byte = 2^20 byte = 1 MB.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

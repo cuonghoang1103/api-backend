@@ -670,7 +670,8 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>calc(31,34,&#39;+&#39;) returns 31+34=65 (int). printf(&quot;%c&quot;, 65) prints the character with ASCII code 65, which is &#39;A&#39; — NOT the literal number 65 or 66. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>calc(31,34,&#39;+&#39;) trả về 31+34=65 (int). printf(&quot;%c&quot;, 65) in ra ký tự có mã ASCII 65, tức là &#39;A&#39; — KHÔNG phải số 65 hay 66 dạng chữ số. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>calc(31,34,&#39;+&#39;) returns 31+34=65 (int). printf(&quot;%c&quot;, 65) prints the character with ASCII code 65, which is &#39;A&#39; — NOT the literal number 65 or 66. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>calc(31,34,&#39;+&#39;) trả về 31+34=65 (int). printf(&quot;%c&quot;, 65) in ra ký tự có mã ASCII 65, tức là &#39;A&#39; — KHÔNG phải số 65 hay 66 dạng chữ số. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

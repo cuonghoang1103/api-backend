@@ -690,7 +690,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>HTML uses __________ to annotate documents. This is a way of marking up the content to id[...] HTML elements.</p></div><div class=\"ml-vi\"><p>HTML dùng __________ để chú thích tài liệu. Đây là cách đánh dấu nội dung để [...] các phần tử HTML.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>HTML uses __________ to annotate documents. This is a way of marking up the content to identify specific HTML elements.</p></div><div class=\"ml-vi\"><p>HTML dùng __________ để chú thích tài liệu. Đây là cách đánh dấu nội dung để xác định các phần tử HTML cụ thể.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D20/q29.png",
           "options": [
             {
@@ -709,7 +709,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>HTML uses &quot;tags&quot; to mark up/annotate content and identify HTML elements. on the next line, so the exact wording between &quot;id&quot; and &quot;HTML elements&quot; (likely &quot;...identify different parts of the...&quot;) could not be recovered; the answer itself (&quot;Tags&quot;) is unambiguous regardless.</p></div><div class=\"ml-vi\"><p>HTML dùng &quot;tags&quot; (thẻ) để đánh dấu/chú thích nội dung và nhận diện các phần tử HTML. ở dòng sau, nên không thể khôi phục chính xác đoạn chữ còn thiếu giữa &quot;id&quot; và &quot;HTML elements&quot; (có thể là &quot;...identify different parts of the...&quot;); tuy vậy đáp án (&quot;Tags&quot;) vẫn chắc chắn không đổi.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>HTML uses &quot;tags&quot; to mark up/annotate content and identify HTML elements.</p><p>The picture of this question is cut off. The missing text comes from paper D14, question 43, which is the same question.</p></div><div class=\"ml-vi\"><p>HTML dùng &quot;tags&quot; (thẻ) để đánh dấu/chú thích nội dung và nhận diện các phần tử HTML.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D14, câu 43, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1188,7 +1188,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>HTML uses __________ to annotate documents. This is a way of marking up the content to id[...] HTML elements.</p></div><div class=\"ml-vi\"><p>HTML dùng __________ để chú thích tài liệu. Đây là cách đánh dấu nội dung để [...] các phần tử HTML.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>HTML uses __________ to annotate documents. This is a way of marking up the content to identify specific HTML elements.</p></div><div class=\"ml-vi\"><p>HTML dùng __________ để chú thích tài liệu. Đây là cách đánh dấu nội dung để xác định các phần tử HTML cụ thể.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D20/q50.png",
           "options": [
             {
@@ -1204,12 +1204,12 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same question as Q29. HTML uses &quot;tags&quot; to mark up/annotate content. — the exact missing wording could not be recovered, though the answer is unambiguous.</p></div><div class=\"ml-vi\"><p>Câu hỏi giống câu 29 (lặp lại trong đề này nhưng chỉ có 3 phương án). HTML dùng &quot;tags&quot; (thẻ) để đánh dấu/chú thích nội dung. — không thể khôi phục chính xác đoạn chữ còn thiếu, dù đáp án là chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same question as Q29. HTML uses &quot;tags&quot; to mark up/annotate content.</p><p>The picture of this question is cut off. The missing text comes from paper D14, question 43, which is the same question.</p></div><div class=\"ml-vi\"><p>Câu hỏi giống câu 29 (lặp lại trong đề này nhưng chỉ có 3 phương án). HTML dùng &quot;tags&quot; (thẻ) để đánh dấu/chú thích nội dung.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D14, câu 43, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>Which CSS3 property is used to center text? (Only provide the property name; do not give it [...])</p></div><div class=\"ml-vi\"><p>Thuộc tính CSS3 nào dùng để căn giữa văn bản? (Chỉ cần cho tên thuộc tính; không cần [...])</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which CSS3 property is used to center text? (Only provide the property name; do not give it a value.)</p></div><div class=\"ml-vi\"><p>Thuộc tính CSS3 nào dùng để canh giữa văn bản? (Chỉ nêu tên thuộc tính; không cần giá trị.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D20/q51.png",
           "options": [
             {
@@ -1228,7 +1228,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>text-align is the CSS property name used to center (or otherwise align) text (e.g. text-align: center;). NOTE: the parenthetical instruction in the source is cut off after &quot;do not give it&quot; — the missing words (likely &quot;...its value&quot;) do not affect the answer.</p></div><div class=\"ml-vi\"><p>text-align là tên thuộc tính CSS dùng để căn giữa (hoặc căn chỉnh khác) văn bản (ví dụ text-align: center;). </p></div>"
+          "explanation": "<div class=\"ml-en\"><p>text-align is the CSS property name used to center (or otherwise align) text (e.g. text-align: center;).</p><p>The picture of this question is cut off. The missing text comes from paper D17, question 4, which is the same question.</p></div><div class=\"ml-vi\"><p>text-align là tên thuộc tính CSS dùng để căn giữa (hoặc căn chỉnh khác) văn bản (ví dụ text-align: center;). </p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D17, câu 4, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

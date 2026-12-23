@@ -1207,7 +1207,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>Which of the following is NOT a task of a performance testing tool? (The question sentence is broken in the original picture.)</p></div><div class=\"ml-vi\"><p>Việc nào sau đây KHÔNG phải của công cụ kiểm thử hiệu năng? (Ảnh đề gốc bị lỗi ở câu hỏi.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>&quot;The vendor contractor to write the initial scripts&quot;<br/>(This broken sentence is all that the original paper shows. The options point to this question: a performance testing tool is used for all of the following EXCEPT…)</p></div><div class=\"ml-vi\"><p>&quot;The vendor contractor to write the initial scripts&quot;<br/>(Đề gốc chỉ in đúng câu bị lỗi này. Nhìn các phương án thì câu hỏi là: công cụ kiểm thử hiệu năng dùng cho mọi việc sau, NGOẠI TRỪ…)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE9/q51.png",
           "options": [
             {
@@ -1229,7 +1229,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Performance testing tools measure response time and transaction rates, simulate many users and generate many transactions. Recovery testing is not a function of a performance tool. (Stem partially unreadable on scan.)</p></div><div class=\"ml-vi\"><p>Công cụ kiểm thử hiệu năng đo thời gian phản hồi, tốc độ giao dịch, mô phỏng nhiều người dùng và sinh nhiều giao dịch. Kiểm thử phục hồi không phải chức năng của công cụ hiệu năng. </p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A performance testing tool simulates many users, generates many transactions, and measures response time and transaction rates. Recovery testing checks whether the system comes back after a failure; that is a different kind of test.</p></div><div class=\"ml-vi\"><p>Công cụ kiểm thử hiệu năng mô phỏng nhiều người dùng, sinh nhiều giao dịch, đo thời gian phản hồi và tốc độ giao dịch. Kiểm thử phục hồi (recovery testing) xem hệ thống có đứng dậy được sau sự cố không, đó là một loại kiểm thử khác.</p></div>"
         },
         {
           "kind": "MCQ",

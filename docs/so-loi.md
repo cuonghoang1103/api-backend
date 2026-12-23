@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Đề thi — câu "dựng lại" từ ảnh bị cắt: phương án tự đặt, con số tự đoán, có câu đáp án sai theo (DUNGLAI2312)
+- **Triệu chứng:** 335 câu bị nghi; lời giải tự ghi "reconstructed", "cut off in the screenshot". Ví dụ PRO192 D29#2: lớp Person trong ảnh không có hàm dựng, người soạn tự thêm vào nên đáp án thành `super(name)`.
+- **Nguyên nhân:** lúc chép đề từ ảnh, chỗ bị thanh cuộn che được điền cho đủ thay vì ghi là thiếu, và không tra đề khác cùng môn.
+- **Cách sửa:** 140 câu là báo nhầm. Còn lại: chép nguyên văn từ đề khác có ảnh đủ chữ, ghi `[…]` ở chỗ thiếu mà không đổi đáp án, hoặc `an: true` khi phần thiếu quyết định đáp án. Câu phải đổi đáp án để người khác soát mù trước.
+- **Ảnh hưởng:** 174 câu ở 23 môn; bản đang chạy vẫn còn cho tới khi nạp lại đề.
+- **Bài học:** ảnh thiếu chữ thì tìm câu đó ở đề khác trước (nhiều câu có 2 tới 5 bản). Không tìm được thì ghi là thiếu, không điền cho tròn.
+
 ### 23/12/2026 — Bộ kiểm khoá Python — 63 lỗi giả sau khi gắn slide vào đầu bài (KIEMSLIDE2312)
 - **Triệu chứng:** gộp slide xong, `node content/courses/python/_kiem.mjs` báo 63 lỗi: EN/VI lệch số `<pre>`, `<li>`, `<tr>`, `<h3>`, và gạch ngang dài trong tiêu đề slide.
 - **Nguyên nhân:** bài giờ là slide EN, slide VI, bài EN, bài VI. Bộ kiểm chẻ một lần ở khối `ml-vi` đầu tiên nên đem slide EN so với cả ba phần còn lại. Phần slide lên nhánh mà chỉ chạy `kiem-slide`, không chạy bộ kiểm của khoá.

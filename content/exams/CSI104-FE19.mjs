@@ -243,7 +243,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>There are several methods for handling address collisions and each of them _____ of the hashing (algorithm).</p></div><div class=\"ml-vi\"><p>Có nhiều phương pháp xử lý va chạm địa chỉ và mỗi phương pháp đều _____ thuật toán băm.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>There are several methods for handling address collisions and each of them ____ of the hashing algorithm?</p></div><div class=\"ml-vi\"><p>Có nhiều phương pháp xử lý va chạm địa chỉ và mỗi phương pháp đó ____ với thuật toán băm?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSI104/FE19/q10.png",
           "options": [
             {
@@ -262,7 +262,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Collision-resolution methods are generally described as independent of the particular hashing algorithm used; note: the question stem is truncated on the right in the scan.</p></div><div class=\"ml-vi\"><p>Các phương pháp giải quyết va chạm thường được mô tả là độc lập với thuật toán băm cụ thể; lưu ý: phần đề bị cắt ở mép phải trong ảnh scan.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Collision-resolution methods are generally described as independent of the particular hashing algorithm used.</p><p>The picture of this question is cut off. The missing text comes from paper CSI-D14, question 45, which is the same question.</p></div><div class=\"ml-vi\"><p>Các phương pháp giải quyết va chạm thường được mô tả là độc lập với thuật toán băm cụ thể.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề CSI-D14, câu 45, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

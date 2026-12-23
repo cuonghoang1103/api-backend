@@ -274,7 +274,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>display:inline-block behaves like an inline element (flows inline with surrounding content) but, unlike plain inline, it accepts width and height. Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>display:inline-block hoạt động giống phần tử inline (nằm cùng dòng với nội dung xung quanh) nhưng, khác với inline thuần, nó chấp nhận width và height. </p></div>"
+          "explanation": "<div class=\"ml-en\"><p>display:inline-block behaves like an inline element (flows inline with surrounding content) but, unlike plain inline, it accepts width and height.</p></div><div class=\"ml-vi\"><p>display:inline-block hoạt động giống phần tử inline (nằm cùng dòng với nội dung xung quanh) nhưng, khác với inline thuần, nó chấp nhận width và height. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -487,7 +487,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The browser represents a valid HTML document as a hierarchical tree of nodes called the Document Object Model (DOM). Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>Trình duyệt biểu diễn một tài liệu HTML hợp lệ dưới dạng cây phân cấp các node, gọi là Document Object Model (DOM). </p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The browser represents a valid HTML document as a hierarchical tree of nodes called the Document Object Model (DOM).</p></div><div class=\"ml-vi\"><p>Trình duyệt biểu diễn một tài liệu HTML hợp lệ dưới dạng cây phân cấp các node, gọi là Document Object Model (DOM). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -526,7 +526,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>To get every image in the whole document you call document.getElementsByTagName with the actual HTML tag name, which is &quot;img&quot; — not &quot;image&quot; (option B uses the wrong tag name). getElementById (option A) only returns a single element by its id, not a list of images. Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>Để lấy tất cả ảnh trong toàn bộ document, phải gọi document.getElementsByTagName với đúng tên thẻ HTML là &quot;img&quot; — không phải &quot;image&quot; (đáp án B dùng sai tên thẻ). getElementById (đáp án A) chỉ trả về một phần tử duy nhất theo id, không phải danh sách ảnh. </p></div>"
+          "explanation": "<div class=\"ml-en\"><p>To get every image in the whole document you call document.getElementsByTagName with the actual HTML tag name, which is &quot;img&quot; — not &quot;image&quot; (option B uses the wrong tag name). getElementById (option A) only returns a single element by its id, not a list of images.</p></div><div class=\"ml-vi\"><p>Để lấy tất cả ảnh trong toàn bộ document, phải gọi document.getElementsByTagName với đúng tên thẻ HTML là &quot;img&quot; — không phải &quot;image&quot; (đáp án B dùng sai tên thẻ). getElementById (đáp án A) chỉ trả về một phần tử duy nhất theo id, không phải danh sách ảnh. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -667,7 +667,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Adding maximum-scale=1 alongside initial-scale=1 in the viewport meta tag locks the zoom level so users cannot pinch-zoom in or out. Option B allows normal zooming (no maximum-scale limit), and C is simply false — zoom can be locked this way. Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>Thêm maximum-scale=1 cùng với initial-scale=1 trong thẻ meta viewport sẽ khóa mức zoom, khiến người dùng không thể phóng to/thu nhỏ bằng cử chỉ pinch. Đáp án B vẫn cho phép zoom bình thường (không giới hạn maximum-scale), còn C đơn giản là sai — hoàn toàn có thể khóa zoom theo cách này. </p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Adding maximum-scale=1 alongside initial-scale=1 in the viewport meta tag locks the zoom level so users cannot pinch-zoom in or out. Option B allows normal zooming (no maximum-scale limit), and C is simply false — zoom can be locked this way.</p></div><div class=\"ml-vi\"><p>Thêm maximum-scale=1 cùng với initial-scale=1 trong thẻ meta viewport sẽ khóa mức zoom, khiến người dùng không thể phóng to/thu nhỏ bằng cử chỉ pinch. Đáp án B vẫn cho phép zoom bình thường (không giới hạn maximum-scale), còn C đơn giản là sai — hoàn toàn có thể khóa zoom theo cách này. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -840,7 +840,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>What is the width of any div elements on a 750px screen?</p><pre><code class=\"language-css\"><span class=\"hljs-selector-tag\">div</span>{\n  <span class=\"hljs-attribute\">width</span>: <span class=\"hljs-number\">80%</span>;\n}\n<span class=\"hljs-keyword\">@media</span> all <span class=\"hljs-keyword\">and</span> (<span class=\"hljs-attribute\">min-width</span>: <span class=\"hljs-number\">500px</span>){\n  <span class=\"hljs-selector-tag\">div</span>{\n    <span class=\"hljs-attribute\">width</span>: <span class=\"hljs-number\">25%</span>;\n  }\n}</code></pre></div><div class=\"ml-vi\"><p>Chiều rộng của các phần tử div trên màn hình 750px là bao nhiêu?</p><pre><code class=\"language-css\"><span class=\"hljs-selector-tag\">div</span>{\n  <span class=\"hljs-attribute\">width</span>: <span class=\"hljs-number\">80%</span>;\n}\n<span class=\"hljs-keyword\">@media</span> all <span class=\"hljs-keyword\">and</span> (<span class=\"hljs-attribute\">min-width</span>: <span class=\"hljs-number\">500px</span>){\n  <span class=\"hljs-selector-tag\">div</span>{\n    <span class=\"hljs-attribute\">width</span>: <span class=\"hljs-number\">25%</span>;\n  }\n}</code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>What is the width of any div elements on a 750px screen?</p><pre><code class=\"language-css\"><span class=\"hljs-selector-tag\">div</span>{\n   <span class=\"hljs-attribute\">width</span>: <span class=\"hljs-number\">80%</span>;\n}\n<span class=\"hljs-keyword\">@media</span> all <span class=\"hljs-keyword\">and</span> (<span class=\"hljs-attribute\">min-width</span>: <span class=\"hljs-number\">500px</span>){\n    <span class=\"hljs-selector-tag\">div</span>{\n      <span class=\"hljs-attribute\">width</span>: <span class=\"hljs-number\">25%</span>;\n    }\n}</code></pre></div><div class=\"ml-vi\"><p>Chiều rộng của các phần tử div trên màn hình 750px là bao nhiêu?</p><pre><code class=\"language-css\"><span class=\"hljs-selector-tag\">div</span>{\n   <span class=\"hljs-attribute\">width</span>: <span class=\"hljs-number\">80%</span>;\n}\n<span class=\"hljs-keyword\">@media</span> all <span class=\"hljs-keyword\">and</span> (<span class=\"hljs-attribute\">min-width</span>: <span class=\"hljs-number\">500px</span>){\n    <span class=\"hljs-selector-tag\">div</span>{\n      <span class=\"hljs-attribute\">width</span>: <span class=\"hljs-number\">25%</span>;\n    }\n}</code></pre></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D6/q36.png",
           "options": [
             {
@@ -851,12 +851,15 @@ export default {
             },
             {
               "text": "25%|||25%"
+            },
+            {
+              "text": "75%|||75%"
             }
           ],
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Both rules target the same &#39;div&#39; selector (equal specificity), and a 750px screen satisfies the media query&#39;s min-width:500px condition, so both rules are in play. When specificity ties, the rule that appears later in the source order wins — here the media-query rule (25%) comes after the plain div rule (80%), so 25% applies. Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>Cả hai luật đều nhắm vào cùng bộ chọn &#39;div&#39; (độ đặc hiệu bằng nhau), và màn hình 750px thỏa điều kiện min-width:500px của media query nên cả hai luật đều có hiệu lực. Khi độ đặc hiệu bằng nhau, luật nào xuất hiện sau trong mã nguồn sẽ thắng — ở đây luật trong media query (25%) nằm sau luật div thường (80%), nên 25% được áp dụng. </p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A 750px screen satisfies &quot;min-width: 500px&quot;, so the media query rule applies and overrides the base rule: width becomes 25%.</p><p>The picture of this question is cut off. The missing text comes from paper D15, question 37, which is the same question.</p></div><div class=\"ml-vi\"><p>Màn hình 750px thoả điều kiện &quot;min-width: 500px&quot;, nên luật trong media query có hiệu lực và ghi đè luật gốc: width trở thành 25%.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề D15, câu 37, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1327,7 +1330,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>target=&quot;_blank&quot; is a standard, valid link attribute value that tells the browser to open the linked document in a new browsing context (typically a new tab, sometimes a new window depending on browser settings) — &quot;_blank&quot; is a reserved keyword, not a literal tab name. Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>target=&quot;_blank&quot; là một giá trị thuộc tính liên kết chuẩn, hợp lệ, báo trình duyệt mở tài liệu liên kết trong một ngữ cảnh duyệt web mới (thường là tab mới, đôi khi là cửa sổ mới tùy cấu hình trình duyệt) — &quot;_blank&quot; là từ khóa dành riêng, không phải tên tab theo nghĩa đen. </p></div>"
+          "explanation": "<div class=\"ml-en\"><p>target=&quot;_blank&quot; is a standard, valid link attribute value that tells the browser to open the linked document in a new browsing context (typically a new tab, sometimes a new window depending on browser settings) — &quot;_blank&quot; is a reserved keyword, not a literal tab name.</p></div><div class=\"ml-vi\"><p>target=&quot;_blank&quot; là một giá trị thuộc tính liên kết chuẩn, hợp lệ, báo trình duyệt mở tài liệu liên kết trong một ngữ cảnh duyệt web mới (thường là tab mới, đôi khi là cửa sổ mới tùy cấu hình trình duyệt) — &quot;_blank&quot; là từ khóa dành riêng, không phải tên tab theo nghĩa đen. </p></div>"
         },
         {
           "kind": "MCQ",

@@ -61,7 +61,8 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>For a one-operand instruction, opcode bits = 14 - (operand specifier bits). With the common 6-bit operand specifier: 14-6=8 opcode bits =&gt; 2^8 = 256. Note: the operand-specifier bit count is cut off in the scan, so this assumes 6 bits.</p></div><div class=\"ml-vi\"><p>Với lệnh một toán hạng, số bit mã lệnh = 14 - (số bit chỉ định toán hạng). Nếu bộ chỉ định toán hạng 6 bit (giá trị phổ biến): 14-6=8 bit mã lệnh =&gt; 2^8 = 256. Lưu ý: số bit toán hạng bị cắt trong ảnh nên đây là giả định 6 bit.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>For a one-operand instruction, opcode bits = 14 - (operand specifier bits). With the common 6-bit operand specifier: 14-6=8 opcode bits =&gt; 2^8 = 256. Note: the operand-specifier bit count is cut off in the scan, so this assumes 6 bits.</p></div><div class=\"ml-vi\"><p>Với lệnh một toán hạng, số bit mã lệnh = 14 - (số bit chỉ định toán hạng). Nếu bộ chỉ định toán hạng 6 bit (giá trị phổ biến): 14-6=8 bit mã lệnh =&gt; 2^8 = 256. Lưu ý: số bit toán hạng bị cắt trong ảnh nên đây là giả định 6 bit.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",
@@ -189,7 +190,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>When using graph coloring, nodes that share the same color cannot be assigned to the same [register].</p></div><div class=\"ml-vi\"><p>Khi dùng tô màu đồ thị, các nút chia sẻ cùng màu thì không thể được gán cho cùng một [thanh ghi].</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>When using graph coloring, nodes that share the same color cannot be assigned to the sam[…]</p></div><div class=\"ml-vi\"><p>Khi dùng tô màu đồ thị, các nút chia sẻ cùng màu thì không thể được gán cho cùng một […]</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CEA201/FE21/q9.png",
           "options": [
             {
@@ -202,7 +203,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In register allocation by graph coloring, each color corresponds to one register; nodes with the SAME color are non-interfering and ARE assigned to the same register. Adjacent (edge-connected) nodes are the ones that cannot share. So the statement is false. (End of stem truncated in scan.)</p></div><div class=\"ml-vi\"><p>Trong cấp phát thanh ghi bằng tô màu đồ thị, mỗi màu ứng với một thanh ghi; các nút CÙNG màu không xung đột và ĐƯỢC gán cùng một thanh ghi. Các nút kề nhau (có cạnh) mới không được dùng chung. Nên phát biểu sai. (Cuối câu bị cắt trong ảnh.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In register allocation by graph coloring, each color corresponds to one register; nodes with the SAME color are non-interfering and ARE assigned to the same register. Adjacent (edge-connected) nodes are the ones that cannot share. So the statement is false.</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Trong cấp phát thanh ghi bằng tô màu đồ thị, mỗi màu ứng với một thanh ghi; các nút CÙNG màu không xung đột và ĐƯỢC gán cùng một thanh ghi. Các nút kề nhau (có cạnh) mới không được dùng chung. Nên phát biểu sai.</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -249,7 +250,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>Because data are striped in very small strips, RAID 3 cannot achieve very high data transfer [rates].</p></div><div class=\"ml-vi\"><p>Vì dữ liệu được phân dải thành các dải rất nhỏ, RAID 3 không thể đạt tốc độ truyền dữ liệu rất cao.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Because data are striped in very small strips, RAID 3 cannot achieve very high data transfer […]</p></div><div class=\"ml-vi\"><p>Vì dữ liệu được phân dải thành các dải rất nhỏ, RAID 3 không thể đạt tốc độ truyền dữ liệu rất cao.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CEA201/FE21/q12.png",
           "options": [
             {
@@ -262,7 +263,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Because data are striped in very small strips and all disks are accessed in parallel, RAID 3 CAN achieve very high data transfer rates. The &#39;cannot&#39; makes the statement false.</p></div><div class=\"ml-vi\"><p>Vì dữ liệu phân dải rất nhỏ và mọi đĩa được truy cập song song, RAID 3 CÓ THỂ đạt tốc độ truyền rất cao. Từ &#39;không thể&#39; làm phát biểu sai.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Because data are striped in very small strips and all disks are accessed in parallel, RAID 3 CAN achieve very high data transfer rates. The &#39;cannot&#39; makes the statement false.</p><p>The picture is cut off where you see […]. The missing words do not change the answer.</p></div><div class=\"ml-vi\"><p>Vì dữ liệu phân dải rất nhỏ và mọi đĩa được truy cập song song, RAID 3 CÓ THỂ đạt tốc độ truyền rất cao. Từ &#39;không thể&#39; làm phát biểu sai.</p><p>Ảnh bị cắt ở chỗ […]. Phần chữ thiếu không làm đổi đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -882,7 +883,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>I/O channels are commonly seen on microcomputers, whereas I/O controllers are used on m[ainframes].</p></div><div class=\"ml-vi\"><p>Kênh I/O (I/O channel) thường thấy trên máy vi tính, còn bộ điều khiển I/O (I/O controller) được dùng trên m[áy lớn].</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>I/O channels are commonly seen on microcomputers, whereas I/O controllers are used on mainframes.</p></div><div class=\"ml-vi\"><p>Kênh I/O (I/O channel) thường thấy trên máy vi tính, còn bộ điều khiển I/O (I/O controller) dùng cho máy lớn (mainframe).</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CEA201/FE21/q40.png",
           "options": [
             {
@@ -895,7 +896,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>It is reversed: I/O channels are used on mainframes, while I/O controllers/modules are seen on microcomputers. So the statement is false.</p></div><div class=\"ml-vi\"><p>Bị đảo ngược: kênh I/O dùng trên máy lớn (mainframe), còn bộ điều khiển/mô-đun I/O thấy trên máy vi tính. Nên phát biểu sai.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>It is reversed: I/O channels are used on mainframes, while I/O controllers/modules are seen on microcomputers. So the statement is false.</p><p>The picture of this question is cut off. The missing text comes from paper FE-D16, question 10, which is the same question.</p></div><div class=\"ml-vi\"><p>Bị đảo ngược: kênh I/O dùng trên máy lớn (mainframe), còn bộ điều khiển/mô-đun I/O thấy trên máy vi tính. Nên phát biểu sai.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề FE-D16, câu 10, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

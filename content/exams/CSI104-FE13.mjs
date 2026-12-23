@@ -262,7 +262,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Collision-resolution methods are independent of the hashing algorithm. Stem is partly cropped, so slight uncertainty.</p></div><div class=\"ml-vi\"><p>Các phương pháp giải quyết va chạm độc lập với thuật toán băm. Đề bị cắt một phần nên có chút không chắc.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Collision-resolution methods are independent of the hashing algorithm.</p><p>The picture of this question is cut off. The missing text comes from paper CSI-D14, question 45, which is the same question.</p></div><div class=\"ml-vi\"><p>Các phương pháp giải quyết va chạm độc lập với thuật toán băm.</p><p>Ảnh của câu này bị cắt. Phần chữ thiếu lấy từ đề CSI-D14, câu 45, cùng một câu hỏi.</p></div>"
         },
         {
           "kind": "MCQ",

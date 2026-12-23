@@ -1,6 +1,6 @@
 {
   "khoa": "networking-for-developers",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "netdev-0-9-bat-dau-hoc-xong",
   "caiDat": "netdev-0-1-cai-dat",
   "congCu": [
@@ -34,6 +34,18 @@
       "muc": "toi",
       "bai": "netdev-0-2-go-dia-chi",
       "soBai": 1
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "bai": "netdev-1-0-bit-byte",
+      "soBai": 14
+    },
+    {
+      "id": "openssl",
+      "muc": "toi",
+      "bai": "netdev-6-1-tls-la-gi",
+      "soBai": 14
     }
   ],
   "nhomVideo": [

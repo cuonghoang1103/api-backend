@@ -1,6 +1,6 @@
 {
   "khoa": "spring-boot",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "sb-0-9-bat-dau-khi-khong-co",
   "caiDat": "sb-0-1-cai-dat",
   "congCu": [
@@ -40,35 +40,16 @@
       }
     },
     {
-      "id": "redis",
-      "muc": "toi",
-      "phienBan": "7",
-      "bai": "sb-13-2-redis-cache",
-      "soBai": 6
-    },
-    {
-      "id": "mongodb",
-      "muc": "toi",
-      "bai": "sb-20-2-spring-data-mongo",
-      "soBai": 5
-    },
-    {
       "id": "curl",
       "muc": "toi",
-      "bai": "sb-4-1-restcontroller",
-      "soBai": 4
+      "bai": "sb-0-2-cau-truc-du-an",
+      "soBai": 87
     },
     {
-      "id": "k6",
+      "id": "wsl",
       "muc": "toi",
-      "bai": "sb-16-3-do-tai",
-      "soBai": 6
-    },
-    {
-      "id": "grafana",
-      "muc": "toi",
-      "bai": "sb-15-2-micrometer-prometheus",
-      "soBai": 5
+      "bai": "sb-4-6-lab-4",
+      "soBai": 2
     },
     {
       "id": "maven",
@@ -82,10 +63,29 @@
       "sanCo": true
     },
     {
-      "id": "wsl",
+      "id": "redis",
       "muc": "toi",
-      "bai": "sb-4-6-lab-4",
-      "soBai": 2
+      "phienBan": "7",
+      "bai": "sb-13-2-redis-cache",
+      "soBai": 6
+    },
+    {
+      "id": "grafana",
+      "muc": "toi",
+      "bai": "sb-15-2-micrometer-prometheus",
+      "soBai": 5
+    },
+    {
+      "id": "k6",
+      "muc": "toi",
+      "bai": "sb-16-3-do-tai",
+      "soBai": 6
+    },
+    {
+      "id": "mongodb",
+      "muc": "toi",
+      "bai": "sb-20-2-spring-data-mongo",
+      "soBai": 5
     },
     {
       "id": "vscode",

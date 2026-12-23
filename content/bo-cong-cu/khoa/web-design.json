@@ -1,7 +1,7 @@
 {
   "khoa": "web-design",
   "ma": "WED201c",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "wed201c-dieu-kien-qua-mon",
   "caiDat": "wed201c-cai-dat",
   "congCu": [
@@ -21,22 +21,26 @@
       "soBai": 7
     },
     {
-      "id": "git",
-      "muc": "toi",
-      "bai": "wed201c-d5-3-pha-code",
-      "soBai": 7
-    },
-    {
       "id": "nodejs",
-      "muc": "toi",
-      "bai": "wed201c-d1-9-lab",
-      "soBai": 12
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 42,
+      "ghiChu": {
+        "vi": "Chạy những bộ kiểm nhỏ của khoá: kiểm HTML, đường dẫn, khả năng tiếp cận.",
+        "en": "Runs the small checkers of the course: HTML, paths and accessibility."
+      }
     },
     {
       "id": "curl",
       "muc": "toi",
       "bai": "wed201c-d3-9-validate-form",
       "soBai": 1
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "wed201c-d5-3-pha-code",
+      "soBai": 7
     },
     {
       "id": "github-desktop",

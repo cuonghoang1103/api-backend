@@ -1,6 +1,6 @@
 {
   "khoa": "docker",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "dk-0-6-bat-dau-khi-khong-co",
   "caiDat": "dk-0-2-cai-dat",
   "congCu": [
@@ -26,8 +26,8 @@
     {
       "id": "curl",
       "muc": "toi",
-      "bai": "dk-1-3-vong-doi",
-      "soBai": 21
+      "bai": "dk-0-3-nam-phut",
+      "soBai": 36
     },
     {
       "id": "postgresql",
@@ -37,15 +37,15 @@
       "soBai": 25
     },
     {
+      "id": "nodejs",
+      "muc": "toi",
+      "bai": "dk-4-1-dockerfile-dau-tien",
+      "soBai": 35
+    },
+    {
       "id": "redis",
       "muc": "toi",
       "bai": "dk-10-2-tang-du-lieu",
-      "soBai": 8
-    },
-    {
-      "id": "nodejs",
-      "muc": "toi",
-      "bai": "dk-4-3-cmd-entrypoint",
       "soBai": 8
     },
     {

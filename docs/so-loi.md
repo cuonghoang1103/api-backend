@@ -33,6 +33,20 @@
 - **Ảnh hưởng:** người học xong một trong 143 khoá có bài Bộ công cụ từ 23/12. Không mất dữ liệu: vào trang Chứng nhận bấm nhận là được cấp.
 - **Bài học:** test CSDL không chạy trong `npm test` thường (thiếu CSDL thì tự bỏ qua) nên đỏ mười lượt không ai thấy; gộp hai nhánh cùng đụng một luật thì chạy test CSDL của cả hai.
 
+### 24/12/2026 — Video bài giảng — số khoanh tròn ①②③ và mũi tên ⟷ thành khoảng trống (KYHIEU2412)
+- **Triệu chứng:** video dựng trên phiên Colab hiện "  quên bọc Provider" thay vì "① quên bọc Provider", "Counter   Badge" thay vì "Counter ⟷ Badge". Thấy ở fer-12-ex24, 12-ex25, 10-2, 8-ex12b, 8-ex15a, mas-9-2. Chữ còn lại vẫn đủ.
+- **Nguyên nhân:** phông ký hiệu nhúng ngày 23/12 (MATKYHIEU2312) chỉ gồm mũi tên ngắn, dấu toán, hình khối. Thiếu vùng U+2460–24FF, U+27C0–27FF, chữ Hy Lạp, phân số, chữ nhỏ trên và dưới. Bộ soát ký hiệu cũng chỉ tìm đúng các vùng đã nhúng.
+- **Cách sửa:** quét mọi ký tự có trong `src/bai` của kho video rồi đối chiếu với phông, nhúng phông thứ hai `src/khung/ky-hieu-2.json` (DejaVu Sans, Noto Sans Symbols, Noto Sans Math; dựng bằng `scratchpad/tool/kh2.py`).
+- **Ảnh hưởng:** sáu video, mất số thứ tự đứng trước một câu. Xếp dựng lại xen với tập mới.
+- **Bài học:** vá phông theo vài dấu vừa thấy hỏng là chưa đủ. Liệt kê hết ký tự nguồn đang dùng rồi so với phông, một lần là xong.
+
+### 24/12/2026 — Bộ công cụ — 28 khoá khai công cụ muộn hơn bài đầu tiên cần nó (CONGCUSOM2412)
+- **Triệu chứng:** trang Bộ công cụ xếp Node.js, Python hoặc JDK vào "Dùng tới sau" trong khi bài ở Chương 0 đã bảo chạy `node …`, `python3 …`. Ví dụ CKA, IaC, System Design, MAD101, SWE202c. Khoá Debug thiếu hẳn JDK.
+- **Nguyên nhân:** danh sách lập bằng cách đọc mô tả khoá, không đối chiếu với lệnh trong thân bài.
+- **Cách sửa:** đếm lệnh thật theo từng bài, đọc tay ngữ cảnh 43 chỗ nghi, sửa `content/bo-cong-cu/khoa/*.json` của 28 khoá: đổi mức, đổi bài đầu tiên cần, xếp theo thứ tự bài.
+- **Ảnh hưởng:** người học tới bài thực hành đầu mới biết thiếu công cụ.
+- **Bài học:** danh sách "cần cài" phải suy từ lệnh có trong bài. Khoá soạn thêm bài thì chạy lại phép đối chiếu.
+
 ### 24/12/2026 — Khoá học — khoá nào cũng chiếu cùng một video cài công cụ (VIDEOCONGCU2412)
 - **Triệu chứng:** vào khoá mạng hay DDoS, bài "Bộ công cụ" mở đầu bằng video lấy PostgreSQL làm ví dụ. Mọi khoá đều như vậy, người học tưởng phải cài PostgreSQL.
 - **Nguyên nhân:** `scripts/lib/bo-cong-cu.mjs › dungBai()` gắn video chung `tool-0-1` làm video chính cho mọi khoá, không hỏi khoá cần cài gì. Phần "Một việc, hai cách" hiện video nhóm chỉ vì khoá có dính một công cụ trong nhóm, kể cả công cụ để tới sau.

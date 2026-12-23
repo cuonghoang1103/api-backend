@@ -1,20 +1,25 @@
 {
   "khoa": "swe202c-introduction-to-software-engineering",
   "ma": "SWE202c",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "swe202c-0-0-tai-lieu",
   "congCu": [
     {
-      "id": "vscode",
-      "muc": "toi",
-      "bai": "swe202c-d1-3-sdlc-tu-so-0",
-      "soBai": 29
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 35
     },
     {
-      "id": "nodejs",
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 28
+    },
+    {
+      "id": "excel",
       "muc": "toi",
-      "bai": "swe202c-d1-7-ai-rui-ro-chuyen-doi-so",
-      "soBai": 11
+      "bai": "swe202c-d1-3-sdlc-tu-so-0",
+      "soBai": 5
     },
     {
       "id": "jdk",
@@ -29,12 +34,6 @@
       "soBai": 4
     },
     {
-      "id": "git",
-      "muc": "toi",
-      "bai": "swe202c-d3-5-debug-cau-hinh",
-      "soBai": 2
-    },
-    {
       "id": "visual-paradigm",
       "muc": "toi",
       "bai": "swe202c-d2-4-mo-hinh-hoa-uml",
@@ -47,16 +46,16 @@
       "soBai": 2
     },
     {
+      "id": "git",
+      "muc": "toi",
+      "bai": "swe202c-d3-5-debug-cau-hinh",
+      "soBai": 2
+    },
+    {
       "id": "postman",
       "muc": "toi",
       "bai": "swe202c-d4-1-phan-tich-thiet-ke",
       "soBai": 2
-    },
-    {
-      "id": "excel",
-      "muc": "toi",
-      "bai": "swe202c-d1-3-sdlc-tu-so-0",
-      "soBai": 5
     },
     {
       "id": "k6",

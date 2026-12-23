@@ -1,6 +1,6 @@
 {
   "khoa": "nestjs",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "nst-0-9-bat-dau-khi-khong-co",
   "caiDat": "nst-0-1-moi-truong-lab",
   "congCu": [
@@ -16,10 +16,22 @@
       "soBai": 1
     },
     {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "nst-0-1-moi-truong-lab",
+      "soBai": 28
+    },
+    {
       "id": "docker-desktop",
       "muc": "toi",
       "bai": "nst-2-4-scope-lifecycle",
       "soBai": 7
+    },
+    {
+      "id": "chrome",
+      "muc": "toi",
+      "bai": "nst-3-5-interceptor",
+      "soBai": 1
     },
     {
       "id": "postgresql",
@@ -33,18 +45,6 @@
       "muc": "toi",
       "bai": "nst-9-5-moc-du-an",
       "soBai": 11
-    },
-    {
-      "id": "curl",
-      "muc": "toi",
-      "bai": "nst-1-3-controller",
-      "soBai": 5
-    },
-    {
-      "id": "chrome",
-      "muc": "toi",
-      "bai": "nst-3-5-interceptor",
-      "soBai": 1
     }
   ],
   "nhomVideo": [

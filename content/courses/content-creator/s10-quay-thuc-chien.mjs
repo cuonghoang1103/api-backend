@@ -472,7 +472,7 @@ ${slide('cr-10', 13, 'Filming in public in Vietnam: the right to one\'s image')}
 <li>Article 32 of the 2015 Civil Code: image use needs consent, except from public activities that do not harm someone's dignity — check yourself against it before you point a lens at a stranger.</li>
 </ul>
 
-<div class="link-card"><a href="https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=95942" target="_blank" rel="noopener">Cơ sở dữ liệu quốc gia về văn bản pháp luật — Bộ luật Dân sự số 91/2015/QH13 (Điều 32)</a></div>
+<div class="link-card"><a href="https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=95942" target="_blank" rel="noopener">National database of legal documents — Civil Code No. 91/2015/QH13 (Article 32)</a></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Bài 10.4</span>

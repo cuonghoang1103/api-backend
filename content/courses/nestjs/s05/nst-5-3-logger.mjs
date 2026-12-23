@@ -18,7 +18,7 @@ const THE = [
 
 const NGUON = [
   nguon('📘', 'NestJS Docs — Logger', 'ConsoleLogger, json, log levels, custom loggers, bufferLogs.|||ConsoleLogger, json, mức log, logger riêng, bufferLogs.', 'https://docs.nestjs.com/techniques/logger'),
-  nguon('📘', 'nestjs-pino (GitHub)', 'LoggerModule, pinoHttp, PinoLogger, request id qua AsyncLocalStorage.', 'https://github.com/iamolegga/nestjs-pino'),
+  nguon('📘', 'nestjs-pino (GitHub)', 'LoggerModule, pinoHttp, PinoLogger, request ids through AsyncLocalStorage.|||LoggerModule, pinoHttp, PinoLogger, request id qua AsyncLocalStorage.', 'https://github.com/iamolegga/nestjs-pino'),
   nguon('📘', 'pino — Redaction', 'Syntax of the redact paths and of censor.|||Cú pháp đường dẫn redact và censor.', 'https://getpino.io/#/docs/redaction'),
   nguon('📰', 'TechCrunch — Twitter password bug (03/05/2018)', 'A bug wrote passwords to an internal log before hashing; Twitter advised everyone to change their password.|||Lỗi ghi mật khẩu vào log nội bộ trước khi băm; Twitter khuyên mọi người đổi mật khẩu.', 'https://techcrunch.com/2018/05/03/twitter-password-bug/'),
   nguon('📰', 'KrebsOnSecurity — Facebook stored passwords in plain text (21/03/2019)', 'Hundreds of millions of plain-text passwords in internal systems, searchable by employees.|||Hàng trăm triệu mật khẩu dạng chữ thường trong hệ thống nội bộ, nhân viên tìm được.', 'https://krebsonsecurity.com/2019/03/facebook-stored-hundreds-of-millions-of-user-passwords-in-plain-text-for-years/'),

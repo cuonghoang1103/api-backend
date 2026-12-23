@@ -21,7 +21,7 @@ const taiLieu = doc('ttd202-0-0-tai-lieu', '📚 Course materials & references||
 <h3>📗 Reference books</h3>
 <ul>
 <li><a href="https://www.routledge.com/Tourism-Geography-A-Critical-Introduction-to-Space-Place-and-Environment/Hall-Page/p/book/9781138043631" target="_blank" rel="noopener"><em>Tourism Geography: A Critical Introduction to Space, Place and Environment</em> — C. Michael Hall &amp; Stephen J. Page</a></li>
-<li><em>Địa lý Du lịch Việt Nam</em> — Nguyễn Minh Tuệ (chủ biên) — giáo trình phân vùng du lịch chuẩn theo Quy hoạch tổng thể phát triển du lịch Việt Nam.</li>
+<li><em>Tourism Geography of Vietnam (Địa lý Du lịch Việt Nam)</em> — Nguyễn Minh Tuệ (editor) — the standard textbook on tourism zoning, following Vietnam's master plan for tourism development.</li>
 </ul>
 <h3>🌐 Official / free documentation</h3>
 <ul>

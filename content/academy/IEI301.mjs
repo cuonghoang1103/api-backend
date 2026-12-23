@@ -29,8 +29,8 @@ const taiLieu = doc('iei301-0-0-tai-lieu', '📚 Course materials & references||
 <ul>
 <li><a href="https://iccwbo.org/business-solutions/incoterms-rules/" target="_blank" rel="noopener">ICC — Incoterms rules (official overview)</a></li>
 <li><a href="https://www.trade.gov/" target="_blank" rel="noopener">Trade.gov — US export/import guides</a></li>
-<li><a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">Tổng cục Hải quan Việt Nam (customs.gov.vn)</a></li>
-<li><a href="https://moit.gov.vn/" target="_blank" rel="noopener">Bộ Công Thương — Luật Quản lý ngoại thương 2017</a></li>
+<li><a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">General Department of Vietnam Customs (customs.gov.vn)</a></li>
+<li><a href="https://moit.gov.vn/" target="_blank" rel="noopener">Ministry of Industry and Trade — Law on Foreign Trade Management 2017</a></li>
 </ul>
 <h3>🛠️ Tools</h3>
 <ul>

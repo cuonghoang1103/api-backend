@@ -37,16 +37,16 @@ const taiLieu = doc('edb201-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>🛠️ Tools (thực hành ngay trên trình duyệt)</h3>
 <ul>
-<li><a href="https://www.db-fiddle.com/" target="_blank" rel="noopener">DB Fiddle</a> — chạy SQL trực tiếp (MySQL/PostgreSQL/SQL Server), không cần cài đặt.</li>
-<li><a href="https://sqlzoo.net/" target="_blank" rel="noopener">SQLZoo</a> — luyện SELECT/JOIN theo bài có chấm điểm ngay.</li>
-<li><a href="https://dbdiagram.io/" target="_blank" rel="noopener">dbdiagram.io</a> — vẽ ERD nhanh, xuất ra SQL tạo bảng.</li>
+<li><a href="https://www.db-fiddle.com/" target="_blank" rel="noopener">DB Fiddle</a> — run SQL right in the browser (MySQL/PostgreSQL/SQL Server), nothing to install.</li>
+<li><a href="https://sqlzoo.net/" target="_blank" rel="noopener">SQLZoo</a> — practise SELECT/JOIN with exercises that are graded on the spot.</li>
+<li><a href="https://dbdiagram.io/" target="_blank" rel="noopener">dbdiagram.io</a> — draw an ERD quickly and export the SQL that creates the tables.</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
 <li><strong>Foundation / exam core</strong> — ERD (thực thể, quan hệ, khóa chính/ngoại), SELECT/WHERE/JOIN, INSERT/UPDATE/DELETE.</li>
-<li><strong>Practice</strong> — viết lại mọi ví dụ SQL trong bài trên DB Fiddle, đổi số liệu để chắc mình hiểu, không chỉ chép.</li>
+<li><strong>Practice</strong> — rewrite every SQL example of the lessons on DB Fiddle and change the data, to be sure you understand it instead of copying it.</li>
 <li><strong>Go deeper</strong> — view, stored procedure/function, transaction, phân quyền GRANT/REVOKE, backup/restore.</li>
-<li><strong>Job-ready</strong> — tự thiết kế và cài đặt một CSDL ứng dụng nhỏ (bán hàng/kho) từ ERD đến truy vấn báo cáo.</li>
+<li><strong>Job-ready</strong> — design and build a small application database (sales/warehouse) yourself, from the ERD to the report queries.</li>
 </ol></div>`,
     `<span class="eyebrow">EDB201 · Tài liệu</span>
 <h2>Trung tâm tài liệu tham khảo</h2>

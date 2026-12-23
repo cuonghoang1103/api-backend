@@ -159,7 +159,7 @@ export const b4l19 = [
        <li><span class="nhan">References</span> — bibliography or works cited.</li>
        <li><span class="nhan">Appendix</span> — related supporting materials.</li>
      </ol>
-     <p class="pitfall co-tieu-de"><strong>Phân biệt hai loại tóm tắt:</strong> informational vs descriptive differ by exactly one thing — whether conclusions are included. That distinction is a likely exam question.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Tell the two kinds of summary apart:</strong> informational vs descriptive differ by exactly one thing — whether conclusions are included. That distinction is a likely exam question.</p>`,
     `<p class="y-chinh">🎯 Cấu trúc của một báo cáo chính thức đầy đủ.</p>
      <ol>
        <li><span class="nhan">Bìa</span> — tiêu đề và hình ảnh.</li>
@@ -204,7 +204,7 @@ export const b4l19 = [
        <li>Figures, tables and art are <strong>easily understood without text support</strong>.</li>
        <li>Words are easy to read — font, arrangement, organisation.</li>
      </ol>
-     <p class="pitfall co-tieu-de"><strong>Item 9 là chuẩn cao nhất:</strong> a chart that only makes sense once you have read the paragraph above it has failed. The caption plus the axis labels must carry the point alone.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Item 9 is the highest standard:</strong> a chart that only makes sense once you have read the paragraph above it has failed. The caption plus the axis labels must carry the point alone.</p>`,
     `<p class="y-chinh">🎯 Năm điểm kiểm, bốn trong số đó nói về hình và bảng.</p>
      <ol start="6">
        <li>Thuật ngữ được định nghĩa rõ ràng.</li>
@@ -223,7 +223,7 @@ export const b4l19 = [
        <li>The report represents <strong>your best effort</strong>.</li>
        <li>The report <strong>speaks for itself without your clarification or explanation</strong>.</li>
      </ol>
-     <p class="pitfall co-tieu-de"><strong>Điểm 14 là phép thử thật:</strong> you will not be standing next to the reader. If the document needs you present to make sense, it is not finished — and in the group project the marker reads it without you.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Point 14 is the real test:</strong> you will not be standing next to the reader. If the document needs you present to make sense, it is not finished — and in the group project the marker reads it without you.</p>`,
     `<p class="y-chinh">🎯 Bốn điểm cuối, và hai điểm chót khá đặc biệt.</p>
      <ol start="11">
        <li>Kết quả rõ ràng và cô đọng.</li>
@@ -275,7 +275,7 @@ export const b4l19 = [
 
   books([
     ['bcs', 'chương Report Writing — types, elements, checklist', 'chương Report Writing — các loại, thành phần, bảng kiểm'],
-    ['bc7', 'chương về business reports', 'chương về báo cáo trong doanh nghiệp'],
+    ['bc7', 'the chapter on business reports', 'chương về báo cáo trong doanh nghiệp'],
   ]),
 
   bi(

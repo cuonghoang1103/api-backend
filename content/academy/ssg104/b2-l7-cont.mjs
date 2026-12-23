@@ -105,7 +105,7 @@ export const b2l7c = [
        <li><span class="nhan">Income</span> — users 50,000 → 400,000 → 1,600,000; sales; average price per sale 75 → 80 → 90; revenue at 15%.</li>
        <li><span class="nhan">Expenses</span> — sales & marketing 70% · customer service 10% · product development 5% · research 2%.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Đọc kỹ bảng này:</strong> total expenses exceed gross profit in year 1 (7,593,750 vs 5,625,000). That is normal for a launch year — but only if the proposal says so out loud. An unexplained loss reads as an arithmetic mistake.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Read this table carefully:</strong> total expenses exceed gross profit in year 1 (7,593,750 vs 5,625,000). That is normal for a launch year — but only if the proposal says so out loud. An unexplained loss reads as an arithmetic mistake.</p>`,
     `<p class="y-chinh">🎯 Dự phóng ba năm kèm bóc tách chi phí và một cột phần trăm.</p>
      <ul>
        <li><span class="nhan">Doanh thu</span> — người dùng 50.000 → 400.000 → 1.600.000; doanh số; giá trung bình mỗi đơn 75 → 80 → 90; doanh thu ở mức 15%.</li>
@@ -189,7 +189,7 @@ export const b2l7c = [
        <li><span class="nhan">Solicited</span> — you were asked to submit it. The request may be a direct verbal or written one.</li>
        <li><span class="nhan">Unsolicited</span> — the "cold calls" of business writing. They require a thorough understanding of the market, product and service, and their presentation is typically <strong>general rather than customer-specific</strong>.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Hệ quả khi viết:</strong> a solicited proposal answers the request point by point; an unsolicited one must first prove that a problem exists at all. Mixing the two is why cold proposals get ignored.</p>`,
+     <p class="pitfall co-tieu-de"><strong>What this means when you write:</strong> a solicited proposal answers the request point by point; an unsolicited one must first prove that a problem exists at all. Mixing the two is why cold proposals get ignored.</p>`,
     `<p class="y-chinh">🎯 Hai loại, và chúng đòi hai lối viết khác nhau.</p>
      <ul>
        <li><span class="nhan">Được mời</span> — bạn được yêu cầu nộp. Lời mời có thể bằng miệng hoặc bằng văn bản.</li>
@@ -209,7 +209,7 @@ export const b2l7c = [
        <li>Prepare a draft business proposal in <strong>no more than 2 pages</strong>.</li>
        <li><strong>Do not include actual contact information.</strong> Just as the sample names its employees after colours, your imaginary company should have contact details that do not link to a real business or to you as an individual.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Đọc kỹ:</strong> the two-page limit and the fake-contact rule are not style advice — they are the conditions the work is accepted under.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Read closely:</strong> the two-page limit and the fake-contact rule are not style advice — they are the conditions the work is accepted under.</p>`,
     `<p class="y-chinh">🎯 Quy định nộp bài, và điều thứ hai là một chỉ dẫn về quyền riêng tư.</p>
      <ul>
        <li>Chuẩn bị bản nháp đề xuất <strong>không quá 2 trang</strong>.</li>
@@ -241,7 +241,7 @@ export const b2l7c = [
 
   books([
     ['bcs', 'chương Business Proposals — timeline, budget, conclusion', 'chương Business Proposals — tiến độ, ngân sách, kết luận'],
-    ['bc7', 'chương về solicited và unsolicited proposals', 'chương về đề xuất được mời và đề xuất tự gửi'],
+    ['bc7', 'the chapter on solicited and unsolicited proposals', 'chương về đề xuất được mời và đề xuất tự gửi'],
   ]),
 
   bi(

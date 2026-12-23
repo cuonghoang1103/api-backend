@@ -8,17 +8,18 @@
  * Q3 expected outputs from a reference implementation of the spec that reproduces all 7 rows of the paper's example table.
  * The Q1/Q2 code on the paper is a tiny, very blurry screenshot — the listings are transcriptions and say so.
  */
-import { bi } from './_slides.mjs';
+import { dongChuThich } from '../../courses/_chung/chu-thich-slide.mjs';
+import { bi, nhanHaiThu } from './_slides.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const numbered = (lines) => '<pre><code>' + lines.map((l, i) => String(i + 1).padStart(2, ' ') + '  ' + esc(l)).join('\n') + '</code></pre>';
 const code = (lines) => '<pre><code>' + esc(lines.join('\n')) + '</code></pre>';
 const tbl = (head, rows) => `<div class="table-wrap"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
   rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('') + '</tbody></table></div>';
-const sheet = (label, html) => `<div class="callout ok"><strong>📝 ${label}</strong></div>\n${html}`;
+const sheet = (label, html) => `<div class="callout ok"><strong>📝 ${nhanHaiThu(label)}</strong></div>\n${html}`;
 const IMG = 'https://media.cuongthai.com/images/exam-questions/SWT301/PE24';
 const anh = (q, h, en, vi) => `<div class="anh-slide"><img src="${IMG}/${q}.png" alt="SWT301 PE24 (SU26 Paper 2) — original paper, ${en}" loading="lazy" width="1160" height="${h}" />` +
-  `<p class="chu-thich">📄 <strong>PE24 · SU26 Paper 2</strong> — ${en} · ${vi}</p></div>`;
+  `${dongChuThich('📄 <strong>PE24 · SU26 Paper 2</strong> — ', [en, `${en} · ${vi}`], q)}</div>`;
 const LINK = (slug, t) => `<a href="/courses/software-testing/learn?lessonSlug=${slug}">${t}</a>`;
 const PHONG = (en) => en
   ? '<div class="callout">🧪 <strong>Practise it timed:</strong> <a href="/exam?course=SWT301">Exam room</a> → SWT301 → <strong>"Practical Exam Đề 24 (SU26 - Paper 2)"</strong>. Download the answer template there, set a timer to 85 minutes and only compare with this lesson afterwards.</div>'

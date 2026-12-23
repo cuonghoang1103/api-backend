@@ -11,7 +11,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 
 const THE = [
   lienKet({ khoa: 'typescript', bai: 'typescript-10-1-es-modules', title: 'TypeScript 10.1 — ES modules & the type boundary|||TypeScript 10.1 — ES module & biên giới kiểu', sub: 'import type is erased, and import cycles in ESM: the root of the error at the end of this lesson.|||import type bị xoá, import vòng trong ESM — gốc của lỗi ở cuối bài.', cta: 'Open lesson →|||Mở bài →' }),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-3-2-dependency-injection', title: 'Spring Boot 3.2 — DI qua constructor hay field', sub: 'Spring Boot 2.6+ forbids circular dependencies by default: the same "fix the design, do not patch it" philosophy.|||Spring Boot 2.6+ cấm vòng phụ thuộc mặc định — cùng triết lý "sửa thiết kế, đừng vá".', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-3-2-dependency-injection', title: 'Spring Boot 3.2 — DI through the constructor or a field|||Spring Boot 3.2 — DI qua constructor hay field', sub: 'Spring Boot 2.6+ forbids circular dependencies by default: the same "fix the design, do not patch it" philosophy.|||Spring Boot 2.6+ cấm vòng phụ thuộc mặc định — cùng triết lý "sửa thiết kế, đừng vá".', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [

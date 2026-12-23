@@ -31,7 +31,7 @@ const taiLieu = doc('bfl301-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>🌐 Official legal databases &amp; regulators</h3>
 <ul>
-<li><a href="https://vbpl.vn/" target="_blank" rel="noopener">vbpl.vn</a> — Cơ sở dữ liệu quốc gia về pháp luật (Ministry of Justice's official legal database)</li>
+<li><a href="https://vbpl.vn/" target="_blank" rel="noopener">vbpl.vn</a> — National database of laws (the Ministry of Justice's official legal database)</li>
 <li><a href="https://thuvienphapluat.vn/" target="_blank" rel="noopener">thuvienphapluat.vn</a> — searchable consolidated legislation with English translations</li>
 <li><a href="https://www.sbv.gov.vn/" target="_blank" rel="noopener">sbv.gov.vn</a> — State Bank of Vietnam (NHNN): monetary policy decisions, circulars</li>
 <li><a href="https://www.ssc.gov.vn/" target="_blank" rel="noopener">ssc.gov.vn</a> — State Securities Commission (UBCKNN)</li>

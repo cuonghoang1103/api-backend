@@ -5246,7 +5246,7 @@ void loop() {
 </a>
 <a class="link-card" href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">
   <span class="lc-ico">🔌</span>
-  <span class="lc-body"><span class="lc-title">Wokwi — dự án Arduino UNO mới</span><span class="lc-sub">Paste the sketch from 🔌 and run it right in the browser.</span></span>
+  <span class="lc-body"><span class="lc-title">Wokwi — new Arduino UNO project</span><span class="lc-sub">Paste the sketch from 🔌 and run it right in the browser.</span></span>
 </a>
 <a class="link-card" href="https://www.falstad.com/circuit/" target="_blank" rel="noopener">
   <span class="lc-ico">📈</span>

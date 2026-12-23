@@ -122,11 +122,11 @@ export default {
         'A calculator that estimates parameters, FLOPs and memory for a transformer of a given size in float32, bf16 and int8.',
       ],
       terms: [
-        { k: 'Gradient', v: 'độ dốc / vector gradient' },
-        { k: 'Eigenvector / eigenvalue', v: 'vector riêng / trị riêng' },
-        { k: 'Likelihood / MLE', v: 'hàm hợp lý / ước lượng hợp lý cực đại' },
-        { k: 'Loss function', v: 'hàm mất mát (đo mô hình sai bao nhiêu)' },
-        { k: 'Overflow / underflow', v: 'tràn số trên / tràn số dưới' },
+        { k: 'Gradient', v: 'the slope / the gradient vector' },
+        { k: 'Eigenvector / eigenvalue', v: 'a direction the matrix only stretches / by how much' },
+        { k: 'Likelihood / MLE', v: 'how well parameters explain the data / maximum likelihood estimation' },
+        { k: 'Loss function', v: 'measures how wrong the model is' },
+        { k: 'Overflow / underflow', v: 'a number too large / too small to store' },
       ],
       summary: [
         'After this course you can read ML papers, debug a broken loss, write core models in numpy and handle the maths interview round.',

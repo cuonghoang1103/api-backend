@@ -123,7 +123,7 @@ const c1 = doc('kst401-1-1-skills-criteria', '1.1 — Reading skills & translati
 <li><strong>꼼꼼히 읽기 (kkomkkomhi ilgi — close reading)</strong> — read every sentence carefully; required before translating, since a mistranslation often starts with a misread detail.</li>
 </ul>
 <p>When a word is unknown, infer its meaning from <strong>context (문맥, munmaek)</strong> — surrounding words, Sino-Korean roots, or sentence structure — before reaching for a dictionary.</p>
-<h3>Translation criteria: tín - đạt - nhã</h3>
+<h3>Translation criteria: faithfulness - fluency - elegance (tín - đạt - nhã)</h3>
 <p>Korean-Vietnamese translation is commonly judged by three classic criteria (also used across East Asian translation studies):</p>
 <ul>
 <li><strong>Tín / 충실성 (chungsilseong — faithfulness)</strong> — the translation must carry the source's exact meaning, omitting and adding nothing.</li>

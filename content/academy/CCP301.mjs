@@ -20,10 +20,10 @@ const taiLieu = doc('ccp301-0-0-tai-lieu', '📚 Course materials & references||
 <p>Official giáo trình &amp; lecture slides for CCP301 are on <a href="https://flm.fpt.edu.vn" target="_blank" rel="noopener">FLM (flm.fpt.edu.vn)</a> — sign in with your FPTU account.</p>
 <h3>⚖️ Primary Vietnamese law (must-read)</h3>
 <ul>
-<li><strong>Luật Cạnh tranh 2018</strong> (Law on Competition No. 23/2018/QH14, in force 01/07/2019).</li>
-<li><strong>Luật Bảo vệ quyền lợi người tiêu dùng 2023</strong> (Law No. 19/2023/QH15, in force 01/07/2024).</li>
-<li><strong>Luật Quảng cáo 2012</strong> (Law on Advertising No. 16/2012/QH13) &amp; guiding decrees.</li>
-<li><strong>Decree 13/2023/NĐ-CP</strong> — bảo vệ dữ liệu cá nhân (personal data protection).</li>
+<li><strong>Competition Law 2018</strong> (Law on Competition No. 23/2018/QH14, in force 01/07/2019).</li>
+<li><strong>Law on Protection of Consumer Rights 2023</strong> (Law No. 19/2023/QH15, in force 01/07/2024).</li>
+<li><strong>Law on Advertising 2012</strong> (Law on Advertising No. 16/2012/QH13) &amp; guiding decrees.</li>
+<li><strong>Decree 13/2023/NĐ-CP</strong> — personal data protection.</li>
 </ul>
 <h3>🏛️ Regulators &amp; guidance</h3>
 <ul>
@@ -101,8 +101,8 @@ const c1 = doc('ccp301-1-1-foundations', '1.1 — Foundations & regulators|||1.1
 <p>A market economy works only when competition is <strong>fair</strong> and buyers can <strong>trust</strong> what they're told. Without rules, powerful firms fix prices or crush rivals, and sellers mislead buyers. Two bodies of law answer this: <strong>competition law</strong> (protects the competitive process) and <strong>consumer-protection law</strong> (protects the weaker buyer).</p>
 <h3>Vietnam's two pillars</h3>
 <ul>
-<li><strong>Luật Cạnh tranh 2018</strong> — replaced the 2004 law; covers anti-competitive agreements, abuse of dominance/monopoly, economic concentration (M&amp;A control) and unfair competition. Applies even to firms abroad whose conduct harms competition in Vietnam.</li>
-<li><strong>Luật Bảo vệ quyền lợi người tiêu dùng 2023</strong> — replaced the 2010 law; strengthens rights, seller duties, product recall, standard-form contracts and digital transactions.</li>
+<li><strong>Competition Law 2018</strong> — replaced the 2004 law; covers anti-competitive agreements, abuse of dominance/monopoly, economic concentration (M&amp;A control) and unfair competition. Applies even to firms abroad whose conduct harms competition in Vietnam.</li>
+<li><strong>Law on Protection of Consumer Rights 2023</strong> — replaced the 2010 law; strengthens rights, seller duties, product recall, standard-form contracts and digital transactions.</li>
 </ul>
 <h3>Who enforces it</h3>
 <p>The <strong>Uỷ ban Cạnh tranh Quốc gia (National Competition Commission)</strong>, under the Ministry of Industry and Trade, investigates competition cases and consumer complaints. It merged the roles of the former VCCA and Competition Council.</p>
@@ -132,12 +132,12 @@ const c2 = doc('ccp301-2-1-restrictive', '2.1 — Anti-competitive practices|||2
   [[
     `<span class="eyebrow">CCP301 · Chapter 2 · Lesson 2.1</span>
 <h2>Anti-competitive practices</h2>
-<p>Luật Cạnh tranh 2018 targets three ways firms can damage the market itself:</p>
-<h3>1. Anti-competitive agreements (Điều 11–12)</h3>
+<p>Competition Law 2018 targets three ways firms can damage the market itself:</p>
+<h3>1. Anti-competitive agreements (Articles 11–12)</h3>
 <p>Rivals secretly <strong>agree</strong> instead of competing — fixing prices, sharing markets, limiting output, or rigging bids (a <strong>cartel</strong>). The hard-core ones (price fixing, bid rigging, market allocation) are prohibited outright.</p>
-<h3>2. Abuse of dominance / monopoly (Điều 24–27)</h3>
+<h3>2. Abuse of dominance / monopoly (Articles 24–27)</h3>
 <p>A firm is presumed <strong>dominant</strong> at roughly <strong>30%+ market share</strong> (or with real market power). Being dominant is legal — <em>abusing</em> it is not: predatory below-cost pricing, imposing unfair terms, or refusing to deal to exclude rivals.</p>
-<h3>3. Economic concentration (Điều 28–36)</h3>
+<h3>3. Economic concentration (Articles 28–36)</h3>
 <p>Mergers, acquisitions and joint ventures that would <strong>significantly restrict competition</strong> must be notified and can be blocked or conditioned.</p>
 <pre><code>Rule of thumb:
   Agree with a rival    -> agreement (cartel) risk
@@ -173,7 +173,7 @@ const c3 = doc('ccp301-3-1-unfair', '3.1 — Unfair competition|||3.1 — Cạnh
   [[
     `<span class="eyebrow">CCP301 · Chapter 3 · Lesson 3.1</span>
 <h2>Unfair competition</h2>
-<p>Chapter 2 was about harming the <em>market</em>. <strong>Unfair competition (Điều 45, Luật Cạnh tranh 2018)</strong> is about dishonest tactics that harm a <em>specific rival</em> or mislead customers. Key prohibited acts:</p>
+<p>Chapter 2 was about harming the <em>market</em>. <strong>Unfair competition (Article 45, Competition Law 2018)</strong> is about dishonest tactics that harm a <em>specific rival</em> or mislead customers. Key prohibited acts:</p>
 <ul>
 <li><strong>Misleading indications</strong> — trade dress, packaging or names that make buyers confuse your product with a rival's (free-riding on their reputation).</li>
 <li><strong>Denigration</strong> — spreading untrue information that damages a competitor's reputation or products.</li>
@@ -216,9 +216,9 @@ const c4 = doc('ccp301-4-1-advertising', '4.1 — Advertising & competition|||4.
   [[
     `<span class="eyebrow">CCP301 · Chapter 4 · Lesson 4.1</span>
 <h2>Advertising &amp; competition</h2>
-<p>Advertising is where competition law and consumer law meet marketing head-on. The core rules sit in <strong>Luật Quảng cáo 2012 (Điều 8)</strong> plus the competition and consumer laws.</p>
+<p>Advertising is where competition law and consumer law meet marketing head-on. The core rules sit in <strong>the Law on Advertising 2012 (Article 8)</strong> plus the competition and consumer laws.</p>
 <h3>Comparative advertising</h3>
-<p>Vietnam <strong>prohibits directly comparing</strong> your product with a named competitor's like product (Điều 8, Luật Quảng cáo). You may say your product is good — you may not run "better than Brand X" ads that name or clearly identify a rival.</p>
+<p>Vietnam <strong>prohibits directly comparing</strong> your product with a named competitor's like product (Article 8, Law on Advertising). You may say your product is good — you may not run "better than Brand X" ads that name or clearly identify a rival.</p>
 <h3>False &amp; misleading advertising</h3>
 <p>Ads must not be <strong>untrue or misleading</strong> about origin, quality, features, price or use. Overstated "cures", fake "No. 1" claims and invented statistics are all caught — and also breach the consumer's right to accurate information.</p>
 <h3>Promotions as unfair competition</h3>
@@ -247,7 +247,7 @@ const c5 = doc('ccp301-5-1-consumer-rights', '5.1 — Consumer rights|||5.1 — 
   [[
     `<span class="eyebrow">CCP301 · Chapter 5 · Lesson 5.1</span>
 <h2>Consumer rights</h2>
-<p><strong>Luật Bảo vệ quyền lợi người tiêu dùng 2023 (Điều 4)</strong> guarantees consumers a set of core rights. The eight essentials:</p>
+<p><strong>The Law on Protection of Consumer Rights 2023 (Article 4)</strong> guarantees consumers a set of core rights. The eight essentials:</p>
 <ol>
 <li><strong>Safety</strong> — of life, health, property when using goods/services.</li>
 <li><strong>Accurate information</strong> — truthful, sufficient information about goods, services and the seller.</li>
@@ -258,7 +258,7 @@ const c5 = doc('ccp301-5-1-consumer-rights', '5.1 — Consumer rights|||5.1 — 
 <li><strong>Complaint, denunciation, litigation</strong> — to defend their interests.</li>
 <li><strong>Advice &amp; support</strong> — including protection of their personal information.</li>
 </ol>
-<h3>Consumers also have duties (Điều 5)</h3>
+<h3>Consumers also have duties (Article 5)</h3>
 <p>Check goods, follow usage instructions, and inform authorities of unsafe products or violations — protection is a two-way street.</p>
 <div class="callout"><span class="badge">Marketing lens</span> The right to accurate information is the one marketers touch daily: labels, product pages and ad claims must be truthful and complete, or they breach it directly.</div>`,
     `<span class="eyebrow">CCP301 · Chương 5 · Bài 5.1</span>
@@ -330,7 +330,7 @@ const c7 = doc('ccp301-7-1-digital', '7.1 — Consumer protection in the digital
 <p>For <strong>distance transactions</strong> (online, app, phone), the seller must give clear pre-contract information, the total price, and terms <em>before</em> the buyer commits — and must confirm the order. Dark patterns that hide costs or trap subscriptions breach this.</p>
 <h3>Digital intermediary platforms</h3>
 <p>Marketplaces and platforms carry <strong>their own duties</strong>: publish rules, let consumers rate/report, and cooperate in resolving disputes — they can't hide behind "we're just the platform".</p>
-<h3>Personal data — Nghị định 13/2023/NĐ-CP</h3>
+<h3>Personal data — Decree 13/2023/NĐ-CP</h3>
 <p>Vietnam's <strong>Personal Data Protection Decree</strong> requires a lawful basis and, generally, the data subject's <strong>consent</strong> before processing personal data. Marketing databases, retargeting pixels and email lists all fall under it.</p>
 <div class="callout"><span class="badge">Marketing lens</span> A "free trial" that silently auto-charges, or an email list built without consent, is now a legal violation — not a growth hack.</div>`,
     `<span class="eyebrow">CCP301 · Chương 7 · Bài 7.1</span>

@@ -128,7 +128,7 @@ export const b1l3 = [
        <li><span class="nhan">Social loafing</span> — groups usually outperform individuals ("many hands make light the work", Littlepage 1991; Steiner 1972) <strong>but</strong> individual effort can drop when it is hidden in the total.</li>
      </ul>
      <p><span class="nhan">The remedy the slide gives</span> — recognise that <em>each</em> member has an important part to play in the group's success.</p>
-     <p class="pitfall co-tieu-de"><strong>Áp dụng ngay:</strong> in your 30% group project, loafing is prevented by making each person's part visible and named, not by asking people to try harder.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Use it now:</strong> in your 30% group project, loafing is prevented by making each person's part visible and named, not by asking people to try harder.</p>`,
     `<p class="y-chinh">🎯 Hai hiệu ứng trái ngược của nhóm lên nỗ lực, gói trong một slide.</p>
      <ul>
        <li><span class="nhan">Thúc đẩy xã hội (social facilitation)</span> — một người làm tốt hơn khi ở một mình hay khi ở trong nhóm? Sự có mặt của người khác có thể nâng hiệu suất.</li>

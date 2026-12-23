@@ -141,10 +141,10 @@ ${slide('cr-16', 8, 'Fairlight: free or Studio?')}
 
 <h3>🗂 Terms in this lesson</h3>
 <div class="kv-grid">
-<div class="kv"><span class="k">LUFS</span><span class="v">Loudness Units Full Scale — độ lớn CẢM NHẬN, tích hợp theo thời gian, khác dBFS tức thời.</span></div>
-<div class="kv"><span class="k">True peak / dBTP</span><span class="v">Đỉnh thật, kể cả đỉnh liên-mẫu (inter-sample) — trần sản xuất khuyến nghị −1 dBTP (EBU R128).</span></div>
-<div class="kv"><span class="k">loudnorm hai lượt</span><span class="v">Bộ lọc ffmpeg: lượt 1 chỉ ĐO, lượt 2 ÁP dụng đúng số đo được, &#96;linear=true&#96; giữ dải động.</span></div>
-<div class="kv"><span class="k">Crest factor</span><span class="v">Chênh lệch giữa đỉnh tức thời và mức trung bình — giọng nói/nhạc thật cao hơn nhiều so với tông thử đơn giản.</span></div>
+<div class="kv"><span class="k">LUFS</span><span class="v">Loudness Units Full Scale — PERCEIVED loudness, integrated over time, unlike the instantaneous dBFS.</span></div>
+<div class="kv"><span class="k">True peak / dBTP</span><span class="v">The true peak, inter-sample peaks included — the recommended production ceiling is −1 dBTP (EBU R128).</span></div>
+<div class="kv"><span class="k">Two-pass loudnorm</span><span class="v">An ffmpeg filter: pass 1 only MEASURES, pass 2 APPLIES exactly what was measured; &#96;linear=true&#96; keeps the dynamic range.</span></div>
+<div class="kv"><span class="k">Crest factor</span><span class="v">The gap between the instantaneous peak and the average level — much larger for real speech or music than for a simple test tone.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
@@ -300,10 +300,10 @@ ${slide('cr-16', 10, 'Three fonts with full Vietnamese accents')}
 
 <h3>🗂 Terms in this lesson</h3>
 <div class="kv-grid">
-<div class="kv"><span class="k">Lower third</span><span class="v">Đồ hoạ tên/chức danh ở phần dưới khung hình.</span></div>
-<div class="kv"><span class="k">Callout</span><span class="v">Bất kỳ yếu tố nào dẫn mắt người xem tới một chỗ cụ thể — mũi tên, khoanh vùng, zoom.</span></div>
-<div class="kv"><span class="k">Ease in/out</span><span class="v">Chuyển động bắt đầu chậm, tăng tốc, rồi chậm lại — trái ngược chuyển động đều (linear) trông máy móc.</span></div>
-<div class="kv"><span class="k">Bộ nhận diện</span><span class="v">Font + bảng màu lặp lại nhất quán mỗi video, giúp khán giả nhận ra kênh trong một giây.</span></div>
+<div class="kv"><span class="k">Lower third</span><span class="v">The graphic with a name or job title in the lower part of the frame.</span></div>
+<div class="kv"><span class="k">Callout</span><span class="v">Anything that leads the viewer's eye to one exact place — an arrow, a circle, a zoom.</span></div>
+<div class="kv"><span class="k">Ease in/out</span><span class="v">Motion that starts slowly, speeds up, then slows down again — unlike constant (linear) motion, which looks mechanical.</span></div>
+<div class="kv"><span class="k">Brand kit</span><span class="v">The same fonts and colour palette in every video, so viewers recognise the channel within a second.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
@@ -432,10 +432,10 @@ ${slide('cr-16', 13, 'Captions in the safe area: right and wrong placement')}
 
 <h3>🗂 Terms in this lesson</h3>
 <div class="kv-grid">
-<div class="kv"><span class="k">SRT</span><span class="v">SubRip Text — file phụ đề dạng chữ thuần, 4 phần: số cue, mốc thời gian, văn bản, dòng trống.</span></div>
-<div class="kv"><span class="k">Phụ đề cứng (burn-in)</span><span class="v">In vĩnh viễn vào pixel video — không tắt được, sửa phải render lại cả video.</span></div>
-<div class="kv"><span class="k">Phụ đề mềm</span><span class="v">Track/file riêng, bật/tắt được, sửa không đụng tới video, chứa được nhiều ngôn ngữ.</span></div>
-<div class="kv"><span class="k">Vùng an toàn</span><span class="v">Phần khung hình 9:16 KHÔNG bị UI nền tảng che — đã định nghĩa ở Bài 12.3.</span></div>
+<div class="kv"><span class="k">SRT</span><span class="v">SubRip Text — a plain-text subtitle file with 4 parts: cue number, timestamps, text, blank line.</span></div>
+<div class="kv"><span class="k">Hard subtitles (burn-in)</span><span class="v">Printed permanently into the video's pixels — they cannot be turned off, and any fix means rendering the video again.</span></div>
+<div class="kv"><span class="k">Soft subtitles</span><span class="v">A separate track or file that can be turned on and off, edited without touching the video, and kept in several languages.</span></div>
+<div class="kv"><span class="k">Vùng an toàn</span><span class="v">The part of a 9:16 frame that the platform's UI does NOT cover — defined in Lesson 12.3.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
@@ -588,10 +588,10 @@ for segment in segments:
 
 <h3>🗂 Terms in this lesson</h3>
 <div class="kv-grid">
-<div class="kv"><span class="k">VAD</span><span class="v">Voice Activity Detection — lọc bỏ đoạn không có tiếng nói, chặn Whisper "bịa" chữ trong khoảng lặng/nhạc.</span></div>
-<div class="kv"><span class="k">word_timestamps</span><span class="v">Canh thời gian theo TỪNG TỪ, không chỉ theo từng dòng/câu.</span></div>
-<div class="kv"><span class="k">task=translate</span><span class="v">Whisper dịch thẳng sang tiếng Anh trong cùng một lượt chạy, không phải bước dịch riêng.</span></div>
-<div class="kv"><span class="k">LD_LIBRARY_PATH</span><span class="v">Biến môi trường trỏ tới thư viện cuBLAS/cuDNN — phải đặt TRƯỚC khi Python khởi động.</span></div>
+<div class="kv"><span class="k">VAD</span><span class="v">Voice Activity Detection — filters out stretches with no speech, so Whisper does not "invent" words in silence or music.</span></div>
+<div class="kv"><span class="k">word_timestamps</span><span class="v">Timing for EACH WORD, not only for each line or sentence.</span></div>
+<div class="kv"><span class="k">task=translate</span><span class="v">Whisper translates straight into English in the same run, not in a separate translation step.</span></div>
+<div class="kv"><span class="k">LD_LIBRARY_PATH</span><span class="v">An environment variable that points to the cuBLAS/cuDNN libraries — it must be set BEFORE Python starts.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

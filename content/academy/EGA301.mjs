@@ -24,9 +24,9 @@ const taiLieu = doc('ega301-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>🇻🇳 Vietnam platforms &amp; policy</h3>
 <ul>
-<li><a href="https://dichvucong.gov.vn/" target="_blank" rel="noopener">Cổng Dịch vụ công Quốc gia (dichvucong.gov.vn)</a></li>
-<li><a href="https://vneid.gov.vn/" target="_blank" rel="noopener">VNeID — định danh điện tử quốc gia</a></li>
-<li>Đề án 06 (Quyết định 06/QĐ-TTg 2022) — phát triển dữ liệu dân cư, định danh &amp; xác thực điện tử</li>
+<li><a href="https://dichvucong.gov.vn/" target="_blank" rel="noopener">National Public Service Portal (dichvucong.gov.vn)</a></li>
+<li><a href="https://vneid.gov.vn/" target="_blank" rel="noopener">VNeID — national electronic identification</a></li>
+<li>Project 06 (Decision 06/QĐ-TTg 2022) — developing population data, electronic identification &amp; authentication</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>

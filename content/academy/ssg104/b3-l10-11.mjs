@@ -78,7 +78,7 @@ export const b3l1011 = [
        <li><span class="nhan">Managers</span> are generally <strong>appointed</strong> to their role.</li>
        <li><span class="nhan">Leadership</span> is a relationship that revolves around the followers' <strong>acceptance or rejection</strong> of the leader. Leaders often emerge out of events that unfold among members of a group.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Hệ quả:</strong> appointment can be announced; acceptance cannot. Being named team leader in week 1 does not make you the leader in week 4.</p>`,
+     <p class="pitfall co-tieu-de"><strong>The consequence:</strong> appointment can be announced; acceptance cannot. Being named team leader in week 1 does not make you the leader in week 4.</p>`,
     `<p class="y-chinh">🎯 Họ khác nhau ở con đường đi tới vị trí đó.</p>
      <ul>
        <li><span class="nhan">Người quản lý</span> thường được <strong>bổ nhiệm</strong> vào vai trò.</li>
@@ -137,7 +137,7 @@ export const b3l1011 = [
        <li><span class="nhan">The process</span> — a complex, interactive, dynamic working relationship between leader and followers.</li>
        <li><span class="nhan">The consequences</span> — two outcomes matter: (1) have the group's <strong>maintenance</strong> needs been fulfilled? (2) have the group's <strong>task</strong> needs been met?</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Hai loại nhu cầu này hay ra đề:</strong> task needs = getting the work done; maintenance needs = keeping the group able to keep working. A leader who delivers the product and destroys the team has met one of two.</p>`,
+     <p class="pitfall co-tieu-de"><strong>These two kinds of need come up often in exams:</strong> task needs = getting the work done; maintenance needs = keeping the group able to keep working. A leader who delivers the product and destroys the team has met one of two.</p>`,
     `<p class="y-chinh">🎯 Ba trong năm thành phần được định nghĩa.</p>
      <ul>
        <li><span class="nhan">Bối cảnh</span> — tình huống bao quanh người lãnh đạo và những người theo.</li>
@@ -220,7 +220,7 @@ export const b3l1011 = [
        <li><span class="nhan">Group effectiveness</span> — follower satisfaction, motivation, performance.</li>
      </ul>
      <p><strong>Effective leadership is more likely when the leader's influence flows out of rationality, expertise, moralistic appeal and/or referent power.</strong></p>
-     <p class="pitfall co-tieu-de"><strong>Đọc kỹ thang tuân thủ:</strong> calculative compliance ("I do it because I am counted") gets the task done and nothing more. Internalisation is when the follower holds the goal themselves — the only level that survives the leader leaving the room.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Read the compliance scale carefully:</strong> calculative compliance ("I do it because I am counted") gets the task done and nothing more. Internalisation is when the follower holds the goal themselves — the only level that survives the leader leaving the room.</p>`,
     `<p class="y-chinh">🎯 Mô hình ba cột: người lãnh đạo → mức tuân thủ của người theo → hiệu quả của nhóm.</p>
      <ul>
        <li><span class="nhan">Người lãnh đạo</span> — chiến thuật ảnh hưởng hoặc quyền lực (ví dụ dùng lý lẽ).</li>
@@ -294,7 +294,7 @@ export const b3l1011 = [
        <li><span class="nhan">Low-context communication</span> — more direct and explicit.</li>
        <li><span class="nhan">High-context communication</span> — more indirect; people <em>ask questions</em> rather than pointing out problems.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Bẫy thực tế:</strong> in a mixed team, "Do we have enough time for this?" can be a genuine question or a polite way of saying "this will not work". Missing that is the single most common cross-cultural failure in a student project.</p>`,
+     <p class="pitfall co-tieu-de"><strong>The trap in practice:</strong> in a mixed team, "Do we have enough time for this?" can be a genuine question or a polite way of saying "this will not work". Missing that is the single most common cross-cultural failure in a student project.</p>`,
     `<p class="y-chinh">🎯 Một dải liên tục, không phải hai cái hộp.</p>
      <ul>
        <li><span class="nhan">Giao tiếp ngữ cảnh thấp</span> — trực tiếp và tường minh hơn.</li>
@@ -371,7 +371,7 @@ export const b3l1011 = [
        <li><span class="nhan">High power distance</span> — people are less likely to challenge a decision, propose an alternative or give input. Less powerful people accept decisions without comment <em>even when they know there is a significant problem</em>.</li>
      </ul>
      <p>Chart: Brazil 69 · China 80 · Germany 35 · United States 40.</p>
-     <p class="pitfall co-tieu-de"><strong>Hệ quả cho nhóm:</strong> silence is not agreement. In a high-power-distance setting the leader must ask for objections explicitly, and in private, or the problem simply does not surface.</p>`,
+     <p class="pitfall co-tieu-de"><strong>What it means for a group:</strong> silence is not agreement. In a high-power-distance setting the leader must ask for objections explicitly, and in private, or the problem simply does not surface.</p>`,
     `<p class="y-chinh">🎯 Mức một nền văn hoá chấp nhận sự phân bố quyền lực không đồng đều (Hofstede).</p>
      <ul>
        <li><span class="nhan">Khoảng cách quyền lực thấp</span> — người ta đối đãi nhau như những người ngang hàng nhiều hơn, ít theo vai trên–dưới, bất kể vai trò chính thức thực tế là gì.</li>
@@ -453,7 +453,7 @@ export const b3l1011 = [
        <li><span class="nhan">Polychronic</span> — many things scheduled at once and time treated more fluidly; business and family mix with dinner and dancing. Greece, Italy, Chile and Saudi Arabia are cited — a meeting may be scheduled at a fixed time, but when it actually begins is another story.</li>
      </ul>
      <p>Chart: Brazil 59 · China 24 · Germany 40 · United States 68.</p>
-     <p class="pitfall co-tieu-de"><strong>Trong nhóm sinh viên:</strong> "we start at 7" means two different things to two members, and both believe they are being reasonable. Agree explicitly instead of assuming.</p>`,
+     <p class="pitfall co-tieu-de"><strong>In a student group:</strong> "we start at 7" means two different things to two members, and both believe they are being reasonable. Agree explicitly instead of assuming.</p>`,
     `<p class="y-chinh">🎯 Hall & Hall (1987).</p>
      <ul>
        <li><span class="nhan">Đơn tuyến (monochronic)</span> — làm từng việc một; tránh bị ngắt quãng; mọi thứ có giờ riêng của nó. Mỹ, Đức và Thuỵ Sĩ hay được nêu.</li>

@@ -66,7 +66,7 @@ ${run('c73-server', 'ss -tlnp', 1, { cut: 100 })}
 
 <h3>Reading HTTP/3: mostly from logs</h3>
 <p>On the server side we have real evidence (a UDP listener, an <code>Alt-Svc</code> header). On the client side, QUIC is encrypted almost end to end, and this lab’s <code>curl</code> was built without HTTP/3, so there is no way to generate an HTTP/3 request here. You read the protocol you got from the <strong>endpoints</strong>, not the wire: the browser’s Network panel shows <code>h3</code> / <code>h2</code> / <code>http/1.1</code> per request, and <code>chrome://net-export</code> logs QUIC attempts, fallbacks and migrations. Debugging HTTP/3 shifts from reading packets to reading logs.</p>
-<p><span style="font-size:0.9em;color:#777">⏳ Chưa chạy thật trong lab: lấy một trang bằng <strong>client HTTP/3</strong> và đọc frame — ảnh <code>net-lab</code> dựng curl không kèm HTTP/3; không có client h3 khác. Phía máy chủ (UDP 8443 + Alt-Svc) ở trên là thật; mapping HTTP/3 đọc theo RFC 9114 và Chương 5.</span> <!-- CHAY-O-MAY: HTTP/3 client request — no h3 client in net-lab image --></p>
+<p><span style="font-size:0.9em;color:#777">⏳ Not run for real in the lab: fetching a page with an <strong>HTTP/3 client</strong> and reading the frames — the image <code>net-lab</code> ships curl without HTTP/3; there is no other h3 client. The server side (UDP 8443 + Alt-Svc) above is real; the HTTP/3 mapping is read from RFC 9114 and Chapter 5.</span> <!-- CHAY-O-MAY: HTTP/3 client request — no h3 client in net-lab image --></p>
 
 <h3>🧪 Practice (20 minutes)</h3>
 <div class="callout ok">

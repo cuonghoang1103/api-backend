@@ -78,9 +78,9 @@ ${gallery('cr-21', SLIDES)}
 <p>Lesson 3.2 taught the "but / therefore" rule: a real story connects events with consequence, not with "and then." A day you actually lived already has this shape if you look for it, because days rarely go exactly as planned. You wanted to finish a feature before your 9am class, <strong>but</strong> a migration broke on the CI server, <strong>therefore</strong> you debugged it standing in line for coffee, and by evening the thing that changed is either "it shipped" or "it's still broken and here's the plan for tomorrow." That is a complete three-act structure — context, conflict, payoff — sitting inside an ordinary Tuesday.</p>
 ${slide('cr-21', 3, 'A vlog day in six frames')}
 <div class="kv-grid">
-  <div class="kv"><span class="k">Muốn gì (want)</span><span class="v">What you set out to do that day — finish a bug, get to class on time, hit a deadline for cuongthai.com. State it in one sentence before you leave the house.</span></div>
-  <div class="kv"><span class="k">Vướng gì (obstacle)</span><span class="v">What actually got in the way — this is the part beginners cut because it feels embarrassing. It is also the only part that makes the video worth watching.</span></div>
-  <div class="kv"><span class="k">Thay đổi gì (change)</span><span class="v">What is different by the end — fixed, learned, decided, or honestly still unresolved. A vlog that ends exactly where it started has no payoff.</span></div>
+  <div class="kv"><span class="k">Want</span><span class="v">What you set out to do that day — finish a bug, get to class on time, hit a deadline for cuongthai.com. State it in one sentence before you leave the house.</span></div>
+  <div class="kv"><span class="k">Obstacle</span><span class="v">What actually got in the way — this is the part beginners cut because it feels embarrassing. It is also the only part that makes the video worth watching.</span></div>
+  <div class="kv"><span class="k">Change</span><span class="v">What is different by the end — fixed, learned, decided, or honestly still unresolved. A vlog that ends exactly where it started has no payoff.</span></div>
 </div>
 <p>You do not need to invent any of this. You need to notice it happening in real time and point the camera at it — which is a completely different skill from scripting a video from zero, and it is the one this lesson is actually teaching.</p>
 
@@ -88,11 +88,11 @@ ${slide('cr-21', 3, 'A vlog day in six frames')}
 ${slide('cr-21', 4, 'Four kinds of vlog for your channel')}
 <p>You do not need to invent a format either. Four shapes cover almost everything creators post, and each one gives you a different kind of natural three-act structure for free:</p>
 <table>
-  <tr><th>Kiểu</th><th>Cấu trúc có sẵn</th><th>Hợp khi nào</th></tr>
-  <tr><td>Hằng ngày (daily)</td><td>Một ngày bất kỳ — want/obstacle/change tự nhiên xuất hiện</td><td>Muốn đăng đều, xây thói quen theo dõi</td></tr>
-  <tr><td>Du lịch / sự kiện</td><td>Điểm đầu và điểm cuối đã có sẵn — chuyến đi, hội thảo, cuộc thi</td><td>Có một dịp cụ thể, không cần bịa cấu trúc</td></tr>
-  <tr><td>Học tập</td><td>Mục tiêu học rõ ràng (ôn thi, làm đồ án) làm trục "muốn gì"</td><td>Đúng khán giả SV IT khoá này đang nhắm tới</td></tr>
-  <tr><td>Build in public</td><td>Một mốc kỹ thuật cụ thể — trục "vướng gì" gần như tự viết sẵn</td><td>Muốn gắn thương hiệu cá nhân với cuongthai.com (Bài 21.4)</td></tr>
+  <tr><th>Kiểu</th><th>Structure you already have</th><th>When it fits</th></tr>
+  <tr><td>Daily</td><td>Any day at all — want, obstacle and change appear on their own</td><td>You want to post regularly and build a habit of being followed</td></tr>
+  <tr><td>Travel / event</td><td>The start and the end are given — a trip, a conference, a competition</td><td>There is a specific occasion, so no structure has to be invented</td></tr>
+  <tr><td>Study</td><td>A clear study goal (exam revision, a project) is the "want" axis</td><td>Exactly the audience of IT students this course is aimed at</td></tr>
+  <tr><td>Build in public</td><td>One specific technical milestone — the "obstacle" axis almost writes itself</td><td>You want to tie your personal brand to cuongthai.com (Lesson 21.4)</td></tr>
 </table>
 <p>The daily-vlog format was not invented recently, and one name comes up whenever people trace where it got popular on YouTube: <strong>Casey Neistat</strong>. According to Tubefilter's account of YouTube's history, Neistat started posting a daily vlog on March 25, 2015 — his 34th birthday — and kept the daily run going into 2016, pausing that specific format on November 19, 2016. His videos were known for a distinct style: cheeky establishing shots, handwritten on-screen notes, bold jump-cut editing, and music chosen for mood rather than just as background — and Tubefilter credits him with opening the door for the next generation of daily vloggers who mixed personal footage with a sharp visual style. None of this means you should copy his exact look; it means the "ordinary day, told with intention" format has a real track record, not just a hunch that it might work.</p>
 
@@ -210,9 +210,9 @@ ${slide('cr-21', 5, 'Pocket 3 settings for a vlog session')}
 <p>Pocket 3's touchscreen control menu has a dedicated <strong>FT (Selfie)</strong> icon. DJI's own manual describes it plainly: "When enabled, the camera will automatically recognize and follow your face to ensure the best selfie angle." Turn it on once before you head out and you no longer have to eyeball your own framing every time you pull the camera out mid-walk.</p>
 <p>Two settings make this even faster to reach for. <strong>Gimbal Startup Direction</strong>, set to <strong>Backward</strong>, means the camera physically rotates to face you the instant you power it on — no manual flip needed before your first shot of the day. And <strong>Selfie Flip</strong> mirrors the preview image automatically, the same way a phone's front camera does, so on-screen text and your own movements read naturally while you are looking at yourself instead of the lens.</p>
 <div class="kv-grid">
-  <div class="kv"><span class="k">FT (Selfie)</span><span class="v">Tự nhận diện + bám khuôn mặt để giữ đúng góc selfie — DJI User Manual v1.0.</span></div>
-  <div class="kv"><span class="k">Gimbal Startup Direction = Backward</span><span class="v">Máy xoay về phía bạn ngay lúc bật nguồn — không cần tự xoay tay.</span></div>
-  <div class="kv"><span class="k">Selfie Flip</span><span class="v">Lật ảnh xem trước như gương, cho cử chỉ/chữ trên màn hình nhìn tự nhiên.</span></div>
+  <div class="kv"><span class="k">FT (Selfie)</span><span class="v">Recognises and follows your face to keep the selfie angle — DJI User Manual v1.0.</span></div>
+  <div class="kv"><span class="k">Gimbal Startup Direction = Backward</span><span class="v">The camera turns towards you the moment it is switched on — no turning it by hand.</span></div>
+  <div class="kv"><span class="k">Selfie Flip</span><span class="v">Mirrors the preview, so gestures and text on the screen look natural.</span></div>
 </div>
 <p>One more manual-confirmed feature is built for exactly the "moment already passing" problem: <strong>Screen Rotate & Capture</strong>. DJI describes it as "the quickest way to start shooting and never miss a moment of the action" — enable it, and rotating the touchscreen clockwise both powers the camera on <em>and</em> starts recording in one motion, with the shooting mode you preset (Video, Hyperlapse, Low-Light, or a Custom Mode). For a daily vlog specifically, this is the single most useful setting in this lesson: it collapses "pull out camera → power on → find the record button" into one physical gesture.</p>
 
@@ -250,10 +250,10 @@ ${slide('cr-21', 8, 'Shots & transitions in a vlog')}
 
 <h3>🗂 Terms in this lesson</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">FT (Selfie)</span><span class="v">Nút trên Pocket 3 tự nhận diện và bám khuôn mặt bạn để giữ đúng góc selfie.</span></div>
-  <div class="kv"><span class="k">Gimbal Startup Direction</span><span class="v">Hướng máy xoay tới khi bật nguồn — Backward là quay về phía người dùng.</span></div>
-  <div class="kv"><span class="k">Directional Audio</span><span class="v">Cài đặt hướng thu của mic TÍCH HỢP — Front/Front and Back/All; mất tác dụng khi cắm mic ngoài.</span></div>
-  <div class="kv"><span class="k">POV (point of view)</span><span class="v">Cú máy đặt ở góc nhìn của chính bạn, mặt không lộ trong khung.</span></div>
+  <div class="kv"><span class="k">FT (Selfie)</span><span class="v">A button on the Pocket 3 that recognises and follows your face to keep the selfie angle.</span></div>
+  <div class="kv"><span class="k">Gimbal Startup Direction</span><span class="v">Which way the camera turns when it is switched on — Backward means facing the user.</span></div>
+  <div class="kv"><span class="k">Directional Audio</span><span class="v">The direction setting of the BUILT-IN mic — Front/Front and Back/All; it has no effect once an external mic is plugged in.</span></div>
+  <div class="kv"><span class="k">POV (point of view)</span><span class="v">A shot taken from your own point of view, with your face out of the frame.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
@@ -264,7 +264,7 @@ ${slide('cr-21', 8, 'Shots & transitions in a vlog')}
   <li>Directional Audio "All" (built-in mic only) captures ambient environment sound instead of suppressing it for your voice.</li>
   <li>POV, establishing shots, environment B-roll, and time-compressed transitions round out a vlog day — three of these are already fully taught in Chapters 7, 10 and 17.</li>
 </ul>
-<div class="link-card"><a href="https://www.dji.com/osmo-pocket-3/specs" target="_blank" rel="noopener">DJI Osmo Pocket 3 — trang thông số kỹ thuật chính thức (bảng Video Resolution)</a></div>
+<div class="link-card"><a href="https://www.dji.com/osmo-pocket-3/specs" target="_blank" rel="noopener">DJI Osmo Pocket 3 — official specifications page (Video Resolution table)</a></div>
 <div class="link-card"><a href="https://dl.djicdn.com/downloads/DJI_Osmo_Pocket_3/UM/20250826/DJI_Osmo_Pocket_3_User_Manual_v1.0_en.pdf" target="_blank" rel="noopener">DJI Osmo Pocket 3 — User Manual v1.0 (gimbal modes, FT Selfie, Directional Audio)</a></div>
 </div>
 <div class="ml-vi">
@@ -367,7 +367,7 @@ ${slide('cr-21', 10, 'A montage cut to music')}
 <h3>Three tools you already own, applied to vlog editing</h3>
 ${slide('cr-21', 11, 'Editing a natural vlog with techniques you already know')}
 <table>
-  <tr><th>Kỹ thuật</th><th>Áp dụng vào vlog</th><th>Đã dạy ở đâu</th></tr>
+  <tr><th>Technique</th><th>How to use it in a vlog</th><th>Where it was taught</th></tr>
   <tr><td>J-cut / L-cut</td><td>Let your voiceover from one beat start over the tail of the previous shot, or let a shot's audio continue a beat after the picture has cut — a vlog stitched entirely with hard cuts feels choppy in a way viewers notice even without naming it.</td><td>Lesson 14.2</td></tr>
   <tr><td>Speed ramp</td><td>A brief dip into slow motion at the one genuinely memorable second in a montage — not the whole clip, just the moment that deserves the extra beat of attention.</td><td>Lesson 17.3</td></tr>
   <tr><td>Color matching</td><td>If you shot both Pocket 3 and iPhone the same day (Lesson 10.1's A-cam/B-cam setup works for vlogging too), match them once so cuts between cameras do not read as a color shift.</td><td>Lesson 15.4</td></tr>

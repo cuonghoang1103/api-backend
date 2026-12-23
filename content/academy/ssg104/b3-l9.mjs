@@ -104,7 +104,7 @@ export const b3l9 = [
        <li>All group members communicate <strong>respect and equality</strong> for one another.</li>
        <li>The leader must <strong>not abuse power-with</strong> and try to turn it into power-over.</li>
      </ol>
-     <p class="pitfall co-tieu-de"><strong>Đây là câu dễ ra đề:</strong> power-with is the only one of the three that has stated preconditions. Learn both.</p>`,
+     <p class="pitfall co-tieu-de"><strong>This one is easy to turn into an exam question:</strong> power-with is the only one of the three that has stated preconditions. Learn both.</p>`,
     `<p class="y-chinh">🎯 "Sức mạnh của một cá nhân mạnh mẽ trong một nhóm những người ngang hàng — quyền lực không phải để ra lệnh, mà để đề nghị và được lắng nghe, để khởi xướng một điều gì đó và thấy nó thành hiện thực" (Starhawk, 1987).</p>
      <p><span class="nhan">Để nó vận hành trong một đội, phải có hai phẩm chất</span></p>
      <ol>
@@ -175,7 +175,7 @@ export const b3l9 = [
        <li>Professors have power in the classroom because of mastery of a subject.</li>
        <li>The credibility is in a <strong>particular and narrow area</strong>, earned through experience and expertise, and it gives power <em>in that domain</em>.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Bẫy quen thuộc:</strong> expert power does not transfer. A brilliant programmer's opinion on the budget carries no expert power — though people often grant it anyway, which is worth noticing in your own group.</p>`,
+     <p class="pitfall co-tieu-de"><strong>A familiar trap:</strong> expert power does not transfer. A brilliant programmer's opinion on the budget carries no expert power — though people often grant it anyway, which is worth noticing in your own group.</p>`,
     `<p class="y-chinh">🎯 Người A có quyền lực vì A nắm kiến thức hoặc chuyên môn liên quan tới B.</p>
      <ul>
        <li>Giảng viên có quyền lực trên lớp nhờ làm chủ môn học.</li>
@@ -200,7 +200,7 @@ export const b3l9 = [
   slide(D, 16, 'Coercive power',
     `<p class="y-chinh">🎯 Based primarily on <strong>fear</strong>: A has power over B because A can administer some form of punishment. Also called punishment power.</p>
      <p><span class="nhan">It does not have to rest on violence</span> — Kipnis (1976): individuals exercise coercive power through "physical strength, verbal facility, or the ability to grant or withhold emotional support", giving them the means to "physically harm, bully, humiliate, or deny love to others".</p>
-     <p class="pitfall co-tieu-de"><strong>Đọc kỹ:</strong> "withholding emotional support" counts as coercion. In a student team this is the silent treatment, or excluding someone from the group chat — coercive power without anyone raising their voice.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Read closely:</strong> "withholding emotional support" counts as coercion. In a student team this is the silent treatment, or excluding someone from the group chat — coercive power without anyone raising their voice.</p>`,
     `<p class="y-chinh">🎯 Chủ yếu dựa trên <strong>sợ hãi</strong>: A có quyền lực với B vì A có thể giáng xuống một hình thức trừng phạt nào đó. Còn gọi là quyền lực trừng phạt.</p>
      <p><span class="nhan">Nó không nhất thiết dựa trên bạo lực</span> — Kipnis (1976): người ta thực thi quyền lực cưỡng chế qua "sức mạnh thể chất, tài ăn nói, hoặc khả năng ban phát hay rút lại chỗ dựa tinh thần", tạo ra phương tiện để "làm tổn thương thân thể, bắt nạt, hạ nhục, hoặc chối bỏ tình cảm với người khác".</p>
      <p class="pitfall co-tieu-de"><strong>Đọc kỹ:</strong> "rút lại chỗ dựa tinh thần" cũng được tính là cưỡng chế. Trong nhóm sinh viên, đó là chiêu im lặng phớt lờ, hoặc gạt ai đó khỏi nhóm chat — quyền lực cưỡng chế mà chẳng ai phải to tiếng.</p>`),
@@ -297,7 +297,7 @@ export const b3l9 = [
        <li>Using outside experts</li>
        <li>Coalitions and alliances</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Đáng để ý:</strong> "controlling the agenda" and "selective use of objective criteria" look neutral and are the two most common in student groups — whoever writes the meeting list decides what gets discussed, and whoever picks the criteria has already picked the winner.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Worth noticing:</strong> "controlling the agenda" and "selective use of objective criteria" look neutral and are the two most common in student groups — whoever writes the meeting list decides what gets discussed, and whoever picks the criteria has already picked the winner.</p>`,
     `<p class="y-chinh">🎯 Biểu hiện của quyền lực có thể thấy gần như ở mọi nơi; có rất nhiều cách dựa trên quyền lực để tác động tới người khác. Bài xem xét hai khía cạnh của việc dùng quyền lực: các <strong>chiến thuật quyền lực</strong> thường gặp (slide này) và việc dùng quyền lực <strong>có đạo đức</strong> (slide 25–29).</p>
      <p><span class="nhan">Bảy chiến thuật quyền lực thường gặp trong tổ chức</span></p>
      <ul class="hai-cot">
@@ -412,7 +412,7 @@ export const b3l9 = [
        <li>Fit the punishment to the infraction.</li>
        <li><strong>Punish in private.</strong></li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Ghi nhớ cặp này:</strong> praise in public, punish in private. Public punishment adds humiliation to the penalty, which is the coercion Kipnis warned about on slide 16.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Remember this pair:</strong> praise in public, punish in private. Public punishment adds humiliation to the penalty, which is the coercion Kipnis warned about on slide 16.</p>`,
     `<p class="y-chinh">🎯 Bảy nguyên tắc, và chúng đọc lên giống ràng buộc hơn là kỹ thuật.</p>
      <ul>
        <li>Cho cấp dưới biết rõ quy định và chế tài.</li>
@@ -461,7 +461,7 @@ export const b3l9 = [
 
   books([
     ['wig', 'Chapter 5 — power, status and influence in groups', 'Chương 5 — quyền lực, địa vị và ảnh hưởng trong nhóm'],
-    ['piercy', 'chương về power trong nhóm nhỏ', 'chương về quyền lực trong nhóm nhỏ'],
+    ['piercy', 'the chapter on power in small groups', 'chương về quyền lực trong nhóm nhỏ'],
   ]),
 
   bi(

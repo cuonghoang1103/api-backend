@@ -31,8 +31,8 @@ const taiLieu = doc('ccb401-0-0-materials', 'Course materials|||Tài liệu tham
 </ul>
 <h3>▶️ YouTube</h3>
 <ul>
-<li><a href="https://www.youtube.com/@AsianBossVN" target="_blank" rel="noopener">Asian Boss</a> — phỏng vấn đường phố về văn hoá &amp; xã hội Trung Quốc</li>
-<li><a href="https://www.youtube.com/@ChinaBusinessInsider" target="_blank" rel="noopener">China Business Insider</a> — case study kinh doanh thực tế</li>
+<li><a href="https://www.youtube.com/@AsianBossVN" target="_blank" rel="noopener">Asian Boss</a> — street interviews about Chinese culture &amp; society</li>
+<li><a href="https://www.youtube.com/@ChinaBusinessInsider" target="_blank" rel="noopener">China Business Insider</a> — real business case studies</li>
 </ul>
 <h3>🛠️ Tools</h3>
 <ul>

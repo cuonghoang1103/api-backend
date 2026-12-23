@@ -614,10 +614,10 @@ placeholder:text-text-muted/60     7  &lt;- variant placeholder: chay chuong 6
 </div>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">eslint-plugin-tailwindcss</span><span class="lc-sub">github.com/francoismassart/eslint-plugin-tailwindcss — rule <code>no-custom-classname</code> bắt A/B/D/E ở IDE, cùng vài rule differs from đáng bật như <code>classnames-order</code>.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind — Detecting classes in source files</span><span class="lc-sub">tailwindcss.com/docs/detecting-classes-in-source-files — tài liệu chính thức về khi nào one lớp KHÔNG được phát sinh, kể cả trường hợp template literal chẻ chuỗi ngang mà bài 0.1 đã đo.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">CSS Escapes — CSS Syntax Module Level 3</span><span class="lc-sub">w3.org/TR/css-syntax-3/#escaping — quy tắc thoát chuỗi mà bài này must cài để NOT báo động giả về mọi shadow tuỳ ý.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — CSS variables and the alpha trap</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — nguồn gốc của nhóm A và bản vá hai file cho nó.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">eslint-plugin-tailwindcss</span><span class="lc-sub">github.com/francoismassart/eslint-plugin-tailwindcss — the rule <code>no-custom-classname</code> catches A/B/D/E in the IDE, along with a few other rules worth turning on, such as <code>classnames-order</code>.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind — Detecting classes in source files</span><span class="lc-sub">tailwindcss.com/docs/detecting-classes-in-source-files — the official page on when a class is NOT generated, including the split template-literal case measured in lesson 0.1.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">CSS Escapes — CSS Syntax Module Level 3</span><span class="lc-sub">w3.org/TR/css-syntax-3/#escaping — the escaping rules this lesson has to implement so that it does not raise false alarms on every arbitrary shadow.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — CSS variables and the alpha trap</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — where group A comes from, and the two-file patch for it.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.3</span>
@@ -819,10 +819,10 @@ focus-visible:    211 luot   (chi hien khi vao BANG BAN PHIM)
 </div>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — 2.4.7 Focus Visible</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/focus-visible — mỗi thao tác focus được with bàn phím must để lại one chỉ báo THẤY được. Tiêu chuẩn nói chính xác 72 where trên là trượt.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — <code>:focus-visible</code></span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible — cách nó differs from <code>:focus</code>, và vì sao heuristic của trình duyệt bỏ ring cho click chuột lại là hành vi ĐÚNG.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind — <code>ring</code> utilities</span><span class="lc-sub">tailwindcss.com/docs/ring-width — <code>ring-2</code>, <code>ring-offset-*</code>, <code>ring-inset</code> — mọi thứ cần biết để vẽ lại exactly phần bị <code>outline-none</code> gỡ.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 4 — <code>cn()</code> and shared mixins</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — cấu trúc để chèn <code>inputFocus</code> vào 58 ô nhập mà NOT sao chép chuỗi bảy lần.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — 2.4.7 Focus Visible</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/focus-visible — everything focusable by keyboard must show a VISIBLE indicator. By the exact wording, the 72 places above fail.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — <code>:focus-visible</code></span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible — how it differs from <code>:focus</code>, and why the browser heuristic that skips the ring on a mouse click is the RIGHT behaviour.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind — <code>ring</code> utilities</span><span class="lc-sub">tailwindcss.com/docs/ring-width — <code>ring-2</code>, <code>ring-offset-*</code>, <code>ring-inset</code> — everything you need to redraw exactly the part that <code>outline-none</code> removes.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 4 — <code>cn()</code> and shared mixins</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — the structure for inserting <code>inputFocus</code> into 58 input fields WITHOUT copying the string seven times.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.4</span>
@@ -1024,10 +1024,10 @@ grep -c 'framer-motion' src/**/*.tsx     : 34   (34 file dung, khong ai kiem tra
 </div>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — 2.3.3 Animation from Interactions</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/animation-from-interactions — người dùng must tắt được animation phi thiết yếu. Bảy animation ambient của kho này rơi vào định nghĩa &quot;phi thiết yếu&quot;.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — prefers-reduced-motion</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion — cách trình duyệt phơi sở thích, và cả <code>reduce</code> lẫn <code>no-preference</code> là gì.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Framer Motion — useReducedMotion</span><span class="lc-sub">framer.com/motion/use-reduced-motion — hook cần gọi ở 34 file để đóng lỗ hổng còn lại.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 2 — variants and the Notes region</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — cấu trúc CSS lồng nhau ở vùng Notes, và vì sao nó là where duy nhất mà lưới chắn ambient KHÔNG tự động phủ.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — 2.3.3 Animation from Interactions</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/animation-from-interactions — users must be able to turn off non-essential animation. The seven ambient animations of this repository fall under &quot;non-essential&quot;.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — prefers-reduced-motion</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion — how the browser exposes the preference, and what both <code>reduce</code> and <code>no-preference</code> mean.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Framer Motion — useReducedMotion</span><span class="lc-sub">framer.com/motion/use-reduced-motion — the hook to call in 34 files to close the remaining gap.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 2 — variants and the Notes region</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — the nested CSS structure of the Notes area, and why it is the only place the ambient guard does NOT cover automatically.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.5</span>

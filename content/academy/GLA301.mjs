@@ -38,10 +38,10 @@ const taiLieu = doc('gla301-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
-<li><strong>Foundation / exam core</strong> — vai trò vận tải hàng không, cấu trúc ngành, IATA/ICAO.</li>
-<li><strong>Practice</strong> — đọc mẫu AWB thật, tính trọng lượng tính cước cho vài lô hàng giả định.</li>
-<li><strong>Go deeper</strong> — hàng nguy hiểm (DGR), an ninh hàng không, đại lý giao nhận &amp; đa phương thức.</li>
-<li><strong>Job-ready</strong> — theo dõi xu hướng e-freight, SAF, và thị trường hàng không Việt Nam (Long Thành).</li>
+<li><strong>Foundation / exam core</strong> — the role of air transport, the structure of the industry, IATA/ICAO.</li>
+<li><strong>Practice</strong> — read a real AWB form and work out the chargeable weight of a few made-up shipments.</li>
+<li><strong>Go deeper</strong> — dangerous goods (DGR), aviation security, freight forwarders &amp; multimodal transport.</li>
+<li><strong>Job-ready</strong> — follow the trends in e-freight, SAF and the Vietnamese aviation market (Long Thành).</li>
 </ol></div>`,
     `<span class="eyebrow">GLA301 · Tài liệu</span>
 <h2>Trung tâm tài liệu tham khảo</h2>

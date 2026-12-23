@@ -75,8 +75,8 @@ t=125.02 server -&gt; B: call:end
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">Peer discovery</span><span class="lz-lnote">User A wants to call user B → the server uses the <code>user:B</code> room to find B online</span></div>
 <div class="lz-layer"><span class="lz-lname">Relay SDP + ICE</span><span class="lz-lnote">Relays messages between A and B while they have not yet connected peer-to-peer</span></div>
-<div class="lz-layer"><span class="lz-lname">Ring notification</span><span class="lz-lnote">Emit <code>call:incoming</code>, <code>call:ringing</code> cho UI</span></div>
-<div class="lz-layer"><span class="lz-lname">Cleanup on drop</span><span class="lz-lnote">If A disconnects mid-call, the server emits <code>call:end</code> cho B</span></div>
+<div class="lz-layer"><span class="lz-lname">Ring notification</span><span class="lz-lnote">Emit <code>call:incoming</code>, <code>call:ringing</code> for the UI</span></div>
+<div class="lz-layer"><span class="lz-lname">Cleanup on drop</span><span class="lz-lnote">If A disconnects mid-call, the server emits <code>call:end</code> to B</span></div>
 </div>
 
 <h3>What socket.io does NOT do</h3>
@@ -239,8 +239,8 @@ server.listen(CONG, () =&gt; console.log(&#96;[may] nghe :\${CONG} · call.socke
 <ul><li>A video call is two layers: WebRTC for the media, socket.io for the signalling.</li><li>The media is RTP over UDP, peer-to-peer, ~1-2 Mbps per stream, invisible to the server.</li><li>The signalling is 5-20 SDP/ICE relay packets, ~2 KB total.</li><li>socket.io uses the <code>user:</code> room to let the peers find each other.</li><li>Confusing the two layers is a major architectural mistake.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — WebRTC signalling</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Signaling_and_video_calling — chuẩn Mozilla, có full example.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Lesson 7.2 — what SDP is</span><span class="lc-sub">/courses/socket-io/learn${REF} — nội dung của cái SDP mà socket.io relay.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — WebRTC signalling</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Signaling_and_video_calling — Mozilla's reference guide, with a full example.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Lesson 7.2 — what SDP is</span><span class="lc-sub">/courses/socket-io/learn${REF} — what is inside the SDP that socket.io relays.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 7 · Bài 7.1</span>
@@ -653,8 +653,8 @@ export const suaSdp = ([ev, p]: [string, { sdp?: { sdp: string } }], next: (e?: 
 <ul><li>SDP is 1-3 KB of text describing the codecs and audio/video a peer offers.</li><li>ICE candidates (~50 bytes each) are the network routes a peer will try — host, srflx, relay.</li><li>The socket.io server only RELAYS them; it never parses or modifies.</li><li>Trickle ICE lets candidates arrive one at a time.</li><li>That beats waiting for the whole list before connecting.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — WebRTC connectivity</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Connectivity — cách ICE hoạt động, kèm sơ đồ.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 8829 — JSEP</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc8829 — chuẩn cho JavaScript Session Establishment.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — WebRTC connectivity</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Connectivity — how ICE works, with a diagram.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 8829 — JSEP</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc8829 — the standard for JavaScript Session Establishment.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 7 · Bài 7.2</span>
@@ -915,7 +915,7 @@ useEffect(() =&gt; {
 </code></pre>
 <p><em>Illustration. In this repo the ring timeout lives on the server: <code>HAN_DO_CHUONG_MS = 45_000</code> — measured: 45.1 s, then <code>call:end</code> &quot;khong-tra-loi&quot; to both sides.</em></p>
 
-<h3>Cleanup khi caller disconnect</h3>
+<h3>Clean up when the caller disconnects</h3>
 <pre><code class="language-ts">socket.on('disconnect', () =&gt; {
   // Neu socket nay dang trong call, notify peer
   const activeCalls = getActiveCallsForSocket(socket.id);
@@ -1052,7 +1052,7 @@ await trinh.close(); process.exit(0);</code></pre>
 <ul><li>Room <code>user:</code> routes call notifications to every tab the recipient has open.</li><li>This repo narrows with <code>socket.rooms.has(&quot;thread:X&quot;)</code> so it does not spam them all.</li><li>Three states — busy, ringing, answered/rejected — map onto 3-4 events.</li><li>Cleanup on disconnect matters, or calls turn into ghosts.</li><li>Signalling reuses the room model from Chapter 3.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 3.1 — Rooms</span><span class="lc-sub">/courses/socket-io/learn${REF} — pattern user:${'${uid}'} là căn bản.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 3.1 — Rooms</span><span class="lc-sub">/courses/socket-io/learn${REF} — the user:${'${uid}'} pattern is the foundation.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 7 · Bài 7.3</span>
@@ -1322,7 +1322,7 @@ Cost: TURN server nhan + resend TOAN BO media bytes.
 });
 </code></pre>
 
-<h3>Credential rotation cho TURN</h3>
+<h3>Credential rotation for TURN</h3>
 <pre><code class="language-ts">// Server: sinh credential ngan han truoc moi call
 socket.on('call:request-ice-servers', async (ack) =&gt; {
   const username = &#96;\${socket.data.userId}-\${Date.now()}&#96;;
@@ -1526,8 +1526,8 @@ await b.close(); sv.close(); process.exit(0);</code></pre>
 <ul><li>About 15% of users sit behind symmetric NAT and cannot connect peer-to-peer.</li><li>They need a TURN server to relay their media.</li><li>TURN costs real money — roughly 2 Mbps of bandwidth per call.</li><li>Managed TURN is cheap small, expensive large; self-hosted coturn is cheap but needs setup and monitoring.</li><li>Rotate TURN credentials so the service is not abused.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">coturn — self-hosted TURN</span><span class="lc-sub">github.com/coturn/coturn — open source, cấu hình phổ biến.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 5766 — TURN</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc5766 — spec chính thức.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">coturn — self-hosted TURN</span><span class="lc-sub">github.com/coturn/coturn — open source, the common choice.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 5766 — TURN</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc5766 — the official spec.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 7 · Bài 7.4</span>

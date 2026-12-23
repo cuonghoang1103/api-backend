@@ -437,7 +437,7 @@ const taiLieu = doc('ite304-0-0-tai-lieu', '📚 Course materials & references||
 <h3>🌐 Primary legal texts</h3>
 <ul>
 <li><a href="https://gdpr-info.eu/" target="_blank" rel="noopener">EU GDPR — full text (gdpr-info.eu)</a></li>
-<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Vietnam laws — Luật An ninh mạng, Luật Giao dịch điện tử, Luật SHTT, Nghị định 13/2023 (vanban.chinhphu.vn)</a></li>
+<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Vietnam laws — Law on Cybersecurity, Law on E-Transactions, Law on IP, Decree 13/2023 (vanban.chinhphu.vn)</a></li>
 <li><a href="https://artificialintelligenceact.eu/" target="_blank" rel="noopener">EU AI Act — overview &amp; text</a></li>
 </ul>
 <h3>▶️ Talks &amp; learning</h3>

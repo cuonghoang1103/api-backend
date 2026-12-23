@@ -39,7 +39,7 @@ const l01 = doc('prf193-0-1-overview',
 <p class="nhan">Source: FLM · Syllabus 13190 · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Subject code</span><span class="v">PRF193</span></div>
-  <div class="kv"><span class="k">Syllabus name</span><span class="v">Programming Fundamentals (with C/C++)_Cơ sở lập trình (với C/C++)</span></div>
+  <div class="kv"><span class="k">Syllabus name</span><span class="v">Programming Fundamentals with C/C++ (Cơ sở lập trình với C/C++)</span></div>
   <div class="kv"><span class="k">Credits</span><span class="v">3</span></div>
   <div class="kv"><span class="k">Degree level</span><span class="v">Bachelor</span></div>
   <div class="kv"><span class="k">Scoring scale</span><span class="v">10</span></div>
@@ -10124,7 +10124,7 @@ const l64 = doc('prf193-6-4-lab03',
 <h3>What FLM says about Lab 03</h3>
 <p>These are the published facts, not advice:</p>
 <div class="kv-grid">
-  <div class="kv"><span class="k">Student task</span><span class="v">"Write code for the functions" <span class="badge">nguyên văn FLM</span></span></div>
+  <div class="kv"><span class="k">Student task</span><span class="v">"Write code for the functions" <span class="badge">FLM, verbatim</span></span></div>
   <div class="kv"><span class="k">Outcomes</span><span class="v"><span class="badge">CLO3</span> <span class="badge">CLO6</span></span></div>
   <div class="kv"><span class="k">Weight</span><span class="v">Labs are worth <b>20%</b> of the course total, spread over <b>5</b> labs</span></div>
   <div class="kv"><span class="k">Passing criterion</span><span class="v"><code>&gt; 0</code> — you must hand in something that works</span></div>

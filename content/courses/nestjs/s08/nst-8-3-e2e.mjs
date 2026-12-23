@@ -56,7 +56,7 @@ export default {
 <p>A dress rehearsal is useful only if it uses the real stage, the real costumes and the real lighting plan. Rehearse in jeans and the costume that tears on stage will tear for the first time in front of the audience. <code>main.ts</code> is the lighting plan: forget it in the rehearsal and the test passes a show that production does not run.</p>
 
 <h3>1. What main.ts does that the test does not</h3>
-<p>The mốc 7 <code>main.ts</code> sets a 16 KB body limit (<code>BODY_LIMIT</code>, mốc 5), <code>trust proxy</code> and shutdown hooks. A typical e2e test builds the app from <code>AppModule</code> only:</p>
+<p>Milestone 7's <code>main.ts</code> sets a 16 KB body limit (<code>BODY_LIMIT</code>, milestone 5), <code>trust proxy</code> and shutdown hooks. A typical e2e test builds the app from <code>AppModule</code> only:</p>
 <pre><code class="language-ts">${esc(MA_TRAN)}</code></pre>
 <div class="out">${esc(OUT_TRAN)}</div>
 <p>The same request against the real server, started with <code>node dist/main.js</code>:</p>
@@ -76,7 +76,7 @@ export default {
 <p>Vitest kills its worker processes at the end, so a missing <code>close()</code> rarely shows as a hang (Jest does hang — lesson 8.4). It shows as a slow leak: each forgotten app keeps its Prisma pool. Here each pool held one connection; the bookings test with 20 parallel requests opens up to <code>DB_POOL=10</code>. Ten such files without <code>close()</code> in one worker reach PostgreSQL's default <code>max_connections = 100</code> and the next test fails with "too many clients" — far from the file that caused it. Always <code>afterAll(() =&gt; app.close())</code>.</p>
 
 <h3>4. Parallel files on one database: real flakiness</h3>
-<p>Mốc 6 set <code>fileParallelism: false</code> because all files share one test database. What happens if someone removes it to make the suite faster:</p>
+<p>Milestone 6 set <code>fileParallelism: false</code> because all files share one test database. What happens if someone removes it to make the suite faster:</p>
 <div class="out">${esc(OUT_LOI)}</div>
 <p>Five of seven files fail before running a single test: two files <code>TRUNCATE</code> and insert the same five users at the same time, and the second insert hits <code>users_email_key</code>. Which files fail changes from run to run. The fix is not "run serially forever" — give each Vitest worker its own database. <code>VITEST_POOL_ID</code> is the worker number; PostgreSQL copies a migrated database in milliseconds with <code>TEMPLATE</code>:</p>
 <pre><code class="language-ts">${esc(MA_GS)}</code></pre>

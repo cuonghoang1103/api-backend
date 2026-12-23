@@ -332,7 +332,7 @@ export default {
 <li><strong>Debugging is abduction, and naming it changes how you do it.</strong> The best explanation is provisional: you must list rival explanations and rule them out, not stop at the first story that fits. A bug "explained" by one plausible story and never tested is abduction done badly.</li>
 </ul>
 <p class="dap-an">✅ Classify quickly: (a) "Three classmates who skipped lectures failed, so skipping lectures causes failure" → <strong>inductive</strong>, and weak (tiny sample, plus a causal leap — see slide 9). (b) "Every student with under 80% attendance is barred; Minh has 70%; so Minh is barred" → <strong>deductive</strong>, valid. (c) "The server is slow only when the report job runs, so the job is likely the cause" → <strong>abductive</strong>, and it must beat rival explanations before you act.</p>
-<p class="meo">💡 Three words: deduction <strong>guarantees</strong>, induction <strong>generalises</strong>, abduction <strong>explains</strong>. And the four slide benefits in four words: <strong>ngôn ngữ · sáng tạo · phản tư · khoa học và dân chủ</strong>.</p>`,
+<p class="meo">💡 Three words: deduction <strong>guarantees</strong>, induction <strong>generalises</strong>, abduction <strong>explains</strong>. And the four slide benefits in four words: <strong>language · creativity · reflection · science and democracy</strong>.</p>`,
         `<p class="y-chinh">🎯 Bốn dòng, giãn cách rộng, không có dấu đầu dòng: <strong>Enhances language and presentation skills</strong> (nâng kỹ năng ngôn ngữ và thuyết trình) · <strong>Promotes creativity</strong> (thúc đẩy sáng tạo) · <strong>Crucial for self-reflection</strong> (thiết yếu cho tự phản tư) · <strong>Foundation of science and democracy</strong> (nền tảng của khoa học và dân chủ). BỐN — hãy đếm, vì "slide liệt kê bao nhiêu lợi ích?" đúng là loại câu làm nên một bài thi 60 phút.</p>
 <table>
 <tr><th>Lợi ích</th><th>Cơ chế phía sau</th><th>Bạn thấy nó ở đâu tại FPTU</th></tr>
@@ -434,12 +434,12 @@ export default {
         `<p class="y-chinh">🎯 A full-page cartoon infographic in <strong>Vietnamese</strong>, headed <em>"PHƯƠNG PHÁP 5W1H"</em>, with six orange boxes and blue arrows: <strong>What? (Cái gì?) · When? (Khi nào) · Where? (Ở đâu) · Why? (Tại sao) · Who? (Ai) · How? (Như thế nào)</strong>. No Sydney branding — this one was added by the lecturer, and it is the only Vietnamese slide in the deck.</p>
 <table>
 <tr><th>Box</th><th>The infographic's own sub-questions (Vietnamese original)</th></tr>
-<tr><td><strong>What? (Cái gì?)</strong></td><td>Cái đó là gì? · Nó đề cập đến vấn đề gì?</td></tr>
-<tr><td><strong>When? (Khi nào)</strong></td><td>Khái niệm này có từ khi nào? · Chuyện này bắt đầu từ bao giờ?</td></tr>
-<tr><td><strong>Where? (Ở đâu)</strong></td><td>Sự kiện này diễn ra ở đâu? · Sách này mua ở chỗ nào?</td></tr>
-<tr><td><strong>Why? (Tại sao)</strong></td><td>Tại sao nó thất bại? · Tại sao lại sắp xếp như vậy?</td></tr>
-<tr><td><strong>Who? (Ai)</strong></td><td>Ai đã nghiên cứu vấn đề này? · Ai phụ trách dự án này?</td></tr>
-<tr><td><strong>How? (Như thế nào)</strong></td><td>Dự án này sẽ tiêu tốn bao nhiêu? · Chiến dịch sẽ bắt đầu thế nào?</td></tr>
+<tr><td><strong>What? (Cái gì?)</strong></td><td>What is it? · What issue is it about?</td></tr>
+<tr><td><strong>When? (Khi nào)</strong></td><td>When did this concept first appear? · When did this begin?</td></tr>
+<tr><td><strong>Where? (Ở đâu)</strong></td><td>Where did this event take place? · Where can I buy this book?</td></tr>
+<tr><td><strong>Why? (Tại sao)</strong></td><td>Why did it fail? · Why is it arranged this way?</td></tr>
+<tr><td><strong>Who? (Ai)</strong></td><td>Who has studied this question? · Who is in charge of this project?</td></tr>
+<tr><td><strong>How? (Như thế nào)</strong></td><td>How much will this project cost? · How will the campaign start?</td></tr>
 </table>
 <ul>
 <li><strong>Same six questions as slide 9, different order — and that is the point worth noticing.</strong> Slide 9 runs <em>who · what · where · when · why · how</em>; this one runs <em>What · When · Where · Why · Who · How</em>. Learn the <strong>set of six</strong>, never the sequence, because two slides in the same deck disagree about the sequence.</li>
@@ -460,7 +460,7 @@ export default {
 <li><strong>The countermeasure that works for all four is the same: go looking for what would prove you wrong.</strong> Write down, before you research, what evidence would change your mind. If nothing would, you are not investigating — you are collecting ammunition.</li>
 </ul>
 <p class="dap-an">✅ Name the bias: (a) You only quote the three papers that support your thesis and leave out the two that do not → <strong>confirmation bias</strong>. (b) The whole team plans around the first deadline someone said out loud → <strong>anchoring</strong>. (c) "Every startup in this magazine succeeded without a business plan" → <strong>survivorship bias</strong>. (d) A first-year insists the senior's architecture is "obviously over-engineered" after one course → <strong>Dunning-Kruger</strong>.</p>
-<p class="meo">💡 Memory hook: the six questions are a <strong>set</strong>, not a sequence (slides 9 and 10 order them differently); the four biases are <strong>xác nhận · neo · sống sót · Dunning-Kruger</strong>.</p>`,
+<p class="meo">💡 Memory hook: the six questions are a <strong>set</strong>, not a sequence (slides 9 and 10 order them differently); the four biases are <strong>confirmation · anchoring · survivorship · Dunning-Kruger</strong>.</p>`,
         `<p class="y-chinh">🎯 Một infographic vẽ tay chiếm trọn trang, <strong>TIẾNG VIỆT</strong>, tựa đề <em>"PHƯƠNG PHÁP 5W1H"</em>, sáu ô cam và các mũi tên xanh: <strong>What? (Cái gì?) · When? (Khi nào) · Where? (Ở đâu) · Why? (Tại sao) · Who? (Ai) · How? (Như thế nào)</strong>. Không có nhận diện của Sydney — slide này do giảng viên chèn thêm, và là slide tiếng Việt DUY NHẤT của cả deck.</p>
 <table>
 <tr><th>Ô</th><th>Câu hỏi con đúng theo infographic</th></tr>

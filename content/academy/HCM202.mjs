@@ -201,7 +201,7 @@ FR ≥ 5 ✓ nhưng Thi cuối = 3.5 < 4 → <strong>TRƯỢT</strong> ở cổn
 <h2>Read primary sources, organize with study tools</h2>
 <p class="lead">This is not a coding course — your "tools" are reliable sources and note-taking. Grounding your essay in <em>primary</em> sources (Hồ Chí Minh Toàn tập, Party documents) rather than second-hand summaries is what separates strong work.</p>
 <div class="lz-flow">
-  <div class="lz-step"><div class="lz-k">Primary</div><div class="lz-t">HCM Toàn tập</div><div class="lz-d">the words themselves</div></div>
+  <div class="lz-step"><div class="lz-k">Primary</div><div class="lz-t">Complete Works of Hồ Chí Minh (HCM Toàn tập)</div><div class="lz-d">the words themselves</div></div>
   <div class="lz-step"><div class="lz-k">Official</div><div class="lz-t">Party documents</div><div class="lz-d">tulieuvankien.dangcongsan.vn</div></div>
   <div class="lz-step"><div class="lz-k">Organize</div><div class="lz-t">Mind maps</div><div class="lz-d">connect the six chapters</div></div>
   <div class="lz-step"><div class="lz-k">Cite</div><div class="lz-t">Zotero</div><div class="lz-d">manage quotations & references</div></div>
@@ -1064,7 +1064,7 @@ This is exactly the "học tập và làm theo" (study-and-follow) that CLO10 as
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1 State</div><div class="lz-t">the view</div><div class="lz-d">what Ho Chi Minh held</div></div>
   <div class="lz-step"><div class="lz-k">2 Why</div><div class="lz-t">explain / prove</div><div class="lz-d">the reasoning &amp; context</div></div>
-  <div class="lz-step"><div class="lz-k">3 Evidence</div><div class="lz-t">quote / fact</div><div class="lz-d">HCM Toàn tập, history</div></div>
+  <div class="lz-step"><div class="lz-k">3 Evidence</div><div class="lz-t">quote / fact</div><div class="lz-d">Complete Works of Hồ Chí Minh, history</div></div>
   <div class="lz-step"><div class="lz-k">4 Apply</div><div class="lz-t">today</div><div class="lz-d">connect to a current issue</div></div>
 </div>
 <h3>Self-check question bank (by chapter)</h3>

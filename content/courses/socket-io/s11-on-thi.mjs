@@ -38,7 +38,7 @@ ${G11_1}
 <div class="lz-layer"><span class="lz-lname">An average audience of 30 (friends + thread peers)</span><span class="lz-lnote">Other repos will differ — perhaps 5 (a tight-knit app) or 300 (an open social network). But the principle of emitPresenceTo(audience) over io.emit always holds. Lesson 4.1</span></div>
 <div class="lz-layer"><span class="lz-lname">This repo runs 3 WS servers</span><span class="lz-lnote">socket.io + Hocuspocus + raw ws. Measure it on your own repo — it may be just 1 (enough) or 5 (too many)</span></div>
 <div class="lz-layer"><span class="lz-lname">device.gateway.ts is 1,035 lines</span><span class="lz-lnote">A repo with no devices will differ. If it has them, ~1,000 lines to bridge raw ws and socket.io is a reasonable cost. Lesson 9.1</span></div>
-<div class="lz-layer"><span class="lz-lname">Handshake 26ms + 9ms cho connect</span><span class="lz-lnote">Latency depends on the network. Vietnam → a Singapore data centre is usually 30-100ms. A local sandbox is faster</span></div>
+<div class="lz-layer"><span class="lz-lname">Handshake 26ms + 9ms to connect</span><span class="lz-lnote">Latency depends on the network. Vietnam → a Singapore data centre is usually 30-100ms. A local sandbox is faster</span></div>
 </div>
 
 <h3>Column C — ALWAYS FALSE (intuition against measurement)</h3>
@@ -134,7 +134,7 @@ grep -oE 'ping(Interval|Timeout): [0-9]+' src/socket/*.ts ; wc -l src/socket/*.t
 <ul><li>Column A: eight socket.io rules that apply to any repo.</li><li>Column B: five measurements specific to this repo — re-run them yourself.</li><li>Column C: six intuitions that lost to measurement.</li><li>A measured number is only as portable as the sentence describing how it was taken.</li><li>The 0.2 estimation error, corrected in 2.1, is kept as a lesson in its own right.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO documentation</span><span class="lc-sub">socket.io/docs/v4 — nguồn chính cho cột A.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO documentation</span><span class="lc-sub">socket.io/docs/v4 — the main source for column A.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 11 · Bài 11.1</span>

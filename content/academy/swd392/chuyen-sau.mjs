@@ -47,14 +47,14 @@ const L_cs1_1 = {
 </table>`),
     walkHead('cs1', 1, 12),
     walk('cs1', [
-      [1, 'Lịch sử thiết kế phần mềm và bản đồ đi tiếp',
+      [1, ['The history of software design, and the map ahead', 'Lịch sử thiết kế phần mềm và bản đồ đi tiếp'],
         `<p class="y-chinh">🎯 Cover: the history of software design in 22 slides — from the 1968 "software crisis" to coupling/cohesion, information hiding, UML, GoF, COMET, Agile, diagrams as code, C4 and ADR — and which course to take after SWD392.</p>
 <p>The deck is built like a school deck (one idea per slide) but every slide is tagged ⭐: it is extra material. Slides 1–12 are this lesson, slides 13–22 the next one. Two slides (6 and 8) carry real Java programs; four slides carry diagrams that are re-drawn below in real PlantUML so you can copy and edit them.</p>
 <p class="meo">🧠 Read the deck as a chain of <em>problem → answer</em>: each answer created the next problem. That chain is far easier to remember than a list of dates.</p>`,
         `<p class="y-chinh">🎯 Slide bìa: lịch sử thiết kế phần mềm trong 22 slide — từ “khủng hoảng phần mềm” 1968 tới coupling/cohesion, che giấu thông tin, UML, GoF, COMET, Agile, sơ đồ dạng code, C4 và ADR — và nên học khoá nào sau SWD392.</p>
 <p>Deck dựng theo dáng slide trường (mỗi slide một ý) nhưng slide nào cũng gắn ⭐: đây là phần thêm. Slide 1–12 thuộc bài này, slide 13–22 thuộc bài sau. Hai slide (6 và 8) có chương trình Java chạy thật; bốn slide có sơ đồ được vẽ lại bên dưới bằng PlantUML thật để bạn chép về sửa.</p>
 <p class="meo">🧠 Đọc deck như một chuỗi <em>vấn đề → lời giải</em>: lời giải này lại đẻ ra vấn đề kế tiếp. Nhớ chuỗi đó dễ hơn nhiều so với nhớ một danh sách năm.</p>`],
-      [2, 'Vì sao cần biết lịch sử thiết kế phần mềm?',
+      [2, ['Why learn the history of software design?', 'Vì sao cần biết lịch sử thiết kế phần mềm?'],
         `<p class="y-chinh">🎯 Every SWD392 concept is the answer to a real failure; knowing the failure makes the concept stick, and lets you answer the "why" questions of interviews and thesis defences.</p>
 <p>The slide's table splits about sixty years into five periods, each with its big question and the answers it produced:</p>
 <table>
@@ -83,7 +83,7 @@ const L_cs1_1 = {
 </table>
 <p>Các giai đoạn cố ý chồng lên nhau: ý tưởng cũ không dừng khi ý tưởng mới tới. Che giấu thông tin (1972) vẫn là lõi của một service Spring Boot năm 2026.</p>
 <div class="pitfall">Đừng học theo kiểu “cái cũ bị cái mới thay”. UML không thay coupling/cohesion; C4 không thay class diagram UML. Mỗi lớp đứng trên các lớp trước.</div>`],
-      [3, '1968: hội nghị NATO và khủng hoảng phần mềm',
+      [3, ['1968: the NATO conference and the software crisis', '1968: hội nghị NATO và khủng hoảng phần mềm'],
         `<p class="y-chinh">🎯 7–11 October 1968, Garmisch (West Germany): the NATO Science Committee holds a conference titled "Software Engineering" — the meeting where many participants spoke of a "software crisis".</p>
 <ul>
 <li><strong>The name was a provocation.</strong> Brian Randell, co-editor of the report, wrote fifty years later that the title was chosen (he thinks by Fritz Bauer) "as being provocative, describing a requirement rather than a reality". Nobody yet knew how to <em>engineer</em> software.</li>
@@ -102,7 +102,7 @@ const L_cs1_1 = {
 <p>Hãy coi đây là lúc cả ngành thừa nhận rằng “viết code cẩn thận vào” không dùng được cho một triệu dòng. Mọi thứ còn lại trong deck là các cố gắng trả lời lời thừa nhận đó.</p>
 <p class="meo">🧠 1968 = nhớ ba chữ: <em>Garmisch, software engineering, software crisis</em>.</p>
 <div class="pitfall">Đừng nói “thuật ngữ software crisis do ông X đặt ra tại hội nghị” — nguồn không ghi một người phát minh. Hãy nói “hội nghị 1968 là nơi khủng hoảng phần mềm được bàn công khai”.</div>`],
-      [4, 'Lập trình cấu trúc: lá thư GOTO của Dijkstra (1968)',
+      [4, ['Structured programming: Dijkstra\'s GOTO letter (1968)', 'Lập trình cấu trúc: lá thư GOTO của Dijkstra (1968)'],
         `<p class="y-chinh">🎯 March 1968: Edsger Dijkstra's letter in <em>Communications of the ACM</em> 11(3), pp. 147–148, published under the editor's headline "Go To Statement Considered Harmful" (his own title was "A Case Against the Goto Statement") — the start of structured programming.</p>
 <p><strong>The idea</strong>: a program built only from sequence, selection (if) and iteration (loops) can be read top to bottom, and its state at any line can be reasoned about. Jumping anywhere with <code>goto</code> destroys that. Java simply has no working <code>goto</code> (it is a reserved word that does nothing) — the argument was won.</p>
 <p><strong>From lines to parts</strong>: in the early 1970s top-down design and stepwise refinement became program design methods (Gomaa §1.8). Dijkstra had also designed the T.H.E. operating system (1968) as a hierarchy of layers — Gomaa counts it among the first software design methods, and the first for a concurrent system.</p>
@@ -127,7 +127,7 @@ const L_cs1_1 = {
 </tbody>
 </table>
 <p class="meo">🧠 T.H.E. phân tầng (1968) → kiến trúc phân tầng → các tầng Controller/Service/Repository của LabFlow: cùng một ý, cách nhau 58 năm.</p>`],
-      [5, 'Structured Design 1974: coupling và cohesion ra đời',
+      [5, ['Structured Design 1974: coupling and cohesion are born', 'Structured Design 1974: coupling và cohesion ra đời'],
         `<p class="y-chinh">🎯 Coupling and cohesion come from Structured Design: Stevens, Myers and Constantine, "Structured Design", <em>IBM Systems Journal</em>, 1974; Larry Constantine had developed the two measures in the late 1960s; Yourdon &amp; Constantine's book (1975; Prentice Hall edition 1979) made the terms standard.</p>
 <p><strong>Coupling</strong> (độ phụ thuộc) = how much one module depends on another; <strong>cohesion</strong> (độ kết dính) = how strongly the parts inside one module belong together. Structured Design ranked both:</p>
 <table>
@@ -160,7 +160,7 @@ const L_cs1_1 = {
 <p>Mục tiêu từ 1974 tới nay không đổi: <strong>coupling thấp, cohesion cao</strong>. Gomaa §1.8 ghi công Structured Design đã đưa ra các tiêu chí này “để đánh giá chất lượng một thiết kế”; nguyên tắc SRP trong SOLID chính là cohesion chức năng khoác áo hướng đối tượng.</p>
 <p class="meo">🧠 Coupling là chuyện <em>giữa</em> các hộp (giữ cho mỏng), cohesion là chuyện <em>trong</em> một hộp (giữ cho chặt).</p>
 <div class="pitfall">Bẫy TE: “cohesion cao và coupling cao” không bao giờ là mục tiêu. Bẫy nữa: coupling không thể bằng 0 — các module không nói chuyện với nhau thì không thành hệ thống. Mục tiêu là <em>thấp và rõ ràng</em> (data coupling qua một interface).</div>`],
-      [6, 'Coupling cao vs thấp — đọc bằng Java',
+      [6, ['High vs low coupling, read in Java', 'Coupling cao vs thấp — đọc bằng Java'],
         `<p class="y-chinh">🎯 The same <code>Lab</code> class, two reservation services: the tight one reads and writes Lab's fields itself (content coupling), the loose one only calls <code>lab.tryBook()</code> (data coupling). When a new rule is added to Lab, only the loose one stays correct.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/b42bd6da2eb07ddc260a02dda433dedb1057f861.svg" alt="Coupling — reaching into fields (high) vs calling an operation (low)" loading="lazy" /><p class="chu-thich">🧩 Coupling — reaching into fields (high) vs calling an operation (low)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -333,7 +333,7 @@ rule changed in Lab -&gt; tight service is now WRONG, loose service is still rig
 <p>Đọc output từng dòng: <code>tight</code> in <code>booked</code> và bộ đếm lên 1 — lỗi im lặng; <code>loose</code> in <code>rejected</code> vì nó hỏi Lab, nơi duy nhất biết luật. Đó là nghĩa thực tế của coupling: <strong>phải sửa bao nhiêu chỗ khi một luật đổi</strong>.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): trong Spring Boot, thứ tương đương <code>tryBook()</code> là một phương thức trên entity hoặc domain service (<code>reservationService.reserve(...)</code>); controller tự làm <code>lab.setBooked(lab.getBooked() + 1)</code> chính là bản chặt. Getter/setter cho mọi trường lặng lẽ biến content coupling thành code trông “bình thường”.</div>
 <div class="pitfall">Bẫy phỏng vấn: “getter và setter tạo ra đóng gói (encapsulation)”. Chúng giấu tên trường, không giấu <em>luật</em>; service chặt ở trên viết bằng <code>getBooked()/setBooked()</code> vẫn biên dịch bình thường.</div>`],
-      [7, 'Parnas 1972: che giấu thông tin (information hiding)',
+      [7, ['Parnas 1972: information hiding', 'Parnas 1972: che giấu thông tin (information hiding)'],
         `<p class="y-chinh">🎯 David Parnas, "On the Criteria To Be Used in Decomposing Systems into Modules", <em>CACM</em> 15(12), December 1972, pp. 1053–1058: split modules by the <strong>design decisions likely to change</strong>, each module hiding one — not by the steps of a flowchart.</p>
 <p>Parnas used a small system, a <strong>KWIC index</strong> (key word in context: every line is rotated so that each word comes first once, then all rotations are sorted), and compared two decompositions:</p>
 <table>
@@ -432,7 +432,7 @@ ListStorage ..|&gt; LineStorage
 <p>Lời chính bài báo: “mỗi module trong cách chia thứ hai được đặc trưng bởi việc nó biết một quyết định thiết kế mà nó giấu khỏi mọi module khác”, và tiêu chí đó được gọi là <em>che giấu thông tin</em> (information hiding). Các thay đổi Parnas liệt kê rất cụ thể: định dạng đầu vào, có giữ mọi dòng trong bộ nhớ hay không, có nén bốn ký tự vào một word hay không, lưu sẵn các bản xoay hay tính khi cần, xếp một lần hay xếp khi được hỏi.</p>
 <p class="meo">🧠 Một câu để nhớ: <em>module = một bí mật + một interface</em>.</p>
 <div class="pitfall">Bẫy thi: “che giấu thông tin = để trường private”. Trường private chỉ là một kỹ thuật; nguyên tắc là <em>quyết định nào</em> thuộc về module nào. Một lớp có trường private nhưng getter phơi nguyên cách xếp dữ liệu thì chẳng giấu được gì.</div>`],
-      [8, 'Che giấu thông tin bằng Java: interface giữ bí mật',
+      [8, ['Information hiding in Java: an interface keeps the secret', 'Che giấu thông tin bằng Java: interface giữ bí mật'],
         `<p class="y-chinh">🎯 Parnas's second decomposition in Java: <code>LineStorage</code> is the interface, two classes keep the words in completely different ways, and <code>CircularShifter</code> — which only knows the interface — produces the same sorted index with either.</p>
 <p>The secret and its two implementations:</p>
 <pre class="trich"><code class="language-java">interface LineStorage {                  // the secret: how words are kept
@@ -565,7 +565,7 @@ ListStorage:<br>
 <p>Hai khối giống hệt nhau: đổi cách lưu — đúng quyết định Parnas dự đoán sẽ đổi — không làm thay đổi một dòng nào ngoài các bản cài của <code>LineStorage</code>. Trong Java, “bí mật” được ép bằng trường <code>private</code> và bằng lập trình theo interface.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): <code>ReservationRepository</code> của Spring Data chính là một Line Storage: service gọi <code>findOverlapping(...)</code> mà không biết câu trả lời đến từ truy vấn JPQL, SQL thuần có exclusion constraint hay từ cache. Đổi quyết định đó không được phép đụng tới <code>ReservationService</code>.</div>
 <p class="meo">🧠 Tự kiểm thiết kế của bạn: liệt kê ba quyết định dễ đổi nhất (CSDL, nhà cung cấp email, mô hình AI) và xem mỗi cái có nằm sau đúng một interface không.</p>`],
-      [9, 'Hướng đối tượng: từ Simula 67 tới Java',
+      [9, ['Object orientation: from Simula 67 to Java', 'Hướng đối tượng: từ Simula 67 tới Java'],
         `<p class="y-chinh">🎯 Object orientation came from programming languages: Simula (Dahl &amp; Nygaard, Norwegian Computing Center; Simula I 1962–65, Simula 67) → Smalltalk (Alan Kay and the Learning Research Group at Xerox PARC; Smalltalk-80) → C++ (Stroustrup; first commercial release Cfront 1.0, October 1985) → Java (announced by Sun on 23 May 1995).</p>
 <table>
 <thead><tr><th>Language</th><th>Who, where</th><th>What it gave design</th></tr></thead>
@@ -592,7 +592,7 @@ ListStorage:<br>
 <p>Hai giải Turing đánh dấu tầm quan trọng: Dahl và Nygaard (2001) và Alan Kay (2003, lời trao giải: vì “tiên phong nhiều ý tưởng nằm ở gốc các ngôn ngữ lập trình hướng đối tượng hiện đại, dẫn dắt nhóm phát triển Smalltalk…”).</p>
 <p>Thiết kế đi theo ngôn ngữ. Gomaa §1.9: Booch ban đầu đưa khái niệm đối tượng vào thiết kế qua che giấu thông tin trong các hệ viết bằng Ada, rồi mở rộng sang lớp và kế thừa. Đó là mắt xích then chốt: <strong>hướng đối tượng không thay Parnas — nó cài sẵn ý của Parnas vào ngôn ngữ</strong>: một lớp có trạng thái private là một module có bí mật.</p>
 <div class="pitfall">Đừng nói “Java phát minh ra OOP” hay “C++ là ngôn ngữ hướng đối tượng đầu tiên” — Simula 67 ra đời trước C++ gần hai mươi năm.</div>`],
-      [10, 'Chiến tranh phương pháp đầu thập niên 1990',
+      [10, ['The method wars of the early 1990s', 'Chiến tranh phương pháp đầu thập niên 1990'],
         `<p class="y-chinh">🎯 In the late 1980s and early 1990s there were dozens of object-oriented methods, each with its own notation — the "method wars". Five of them supplied most of what became UML.</p>
 <p>Gomaa §1.9 lists the main ones: Booch; Wirfs-Brock et al. (1990); Rumbaugh et al. (1991); Shlaer and Mellor (1988, 1992); Coad and Yourdon (1991, 1992). A team that chose one method could not read the diagrams of a team that chose another — the same class was a cloud in Booch and a box in OMT.</p>
 <table>
@@ -621,7 +621,7 @@ ListStorage:<br>
 </table>
 <p>Để ý mỗi bên góp gì: góc nhìn <em>cấu trúc</em> (OMT), góc nhìn <em>yêu cầu</em> (Jacobson), góc nhìn <em>hành vi</em> (Harel, qua OMT). Ba loại mô hình của UML trong Chương 2 sách Gomaa chính là ba phần thừa kế đó.</p>
 <p class="meo">🧠 B-O-J: Booch thiết kế, OMT mô hình hoá lớp, Jacobson tìm use case.</p>`],
-      [11, 'UML ra đời tại Rational (1994–1997)',
+      [11, ['UML is born at Rational (1994–1997)', 'UML ra đời tại Rational (1994–1997)'],
         `<p class="y-chinh">🎯 Rumbaugh joined Booch at Rational Software in October 1994; Jacobson and his company Objectory joined in 1995; UML 0.9 appeared in June 1996; the UML 1.0 proposal went to the OMG in January 1997; the OMG adopted UML 1.1 in November 1997.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/012af001a62a1b404cb8f10bcc0256a68cf1334b.svg" alt="From three methods to one standard: how UML was born" loading="lazy" /><p class="chu-thich">🧩 From three methods to one standard: how UML was born</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -678,7 +678,7 @@ U20 --&gt; U25
 <p>Ba tác giả hay được gọi vui là “Three Amigos” (ba người bạn). Gomaa §1.6 nhấn vào nửa sau câu chuyện: UML 0.9 “làm nền cho một nỗ lực chuẩn hoá, có thêm sự tham gia của nhiều hãng phần mềm và nhà tích hợp hệ thống” — nó thành chuẩn vì nhiều công ty đồng ý, không phải vì một công ty sở hữu. Từ đó <strong>OMG</strong> (Object Management Group — một hiệp hội chuẩn công nghiệp) giữ chuẩn này.</p>
 <p>Câu quan trọng nhất của slide: <strong>UML là ký pháp (notation), không phải phương pháp (method)</strong>. Nó chỉ cách vẽ một lớp, một liên kết, một trạng thái; nó không nói vẽ sơ đồ nào trước hay tìm lớp thế nào. <em>Phương pháp</em> (RUP, COMET) mới thêm các bước. Vì vậy sách của Gomaa tên là “Software Modeling and Design: UML, Use Cases, Patterns, and Software Architectures” — UML chỉ là một nguyên liệu.</p>
 <div class="pitfall">Bẫy TE: “UML là một quy trình phát triển phần mềm” — sai. “UML do OMG tạo ra” — không chính xác: nó do Booch, Rumbaugh, Jacobson cùng các công ty đối tác tạo ra, rồi OMG chuẩn hoá và duy trì.</div>`],
-      [12, 'UML 2 và 14 loại sơ đồ',
+      [12, ['UML 2 and its 14 kinds of diagram', 'UML 2 và 14 loại sơ đồ'],
         `<p class="y-chinh">🎯 UML 2.0 was a major revision of the notation (adopted by the OMG in 2003, formally released in 2005); the current version is UML 2.5.1 (December 2017). UML is also an ISO standard (ISO/IEC 19501:2005 for UML 1.x, ISO/IEC 19505:2012 for UML 2). UML 2 has 14 diagram types: 7 structure, 7 behaviour (4 of which are interaction diagrams).</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/4ff301ebd4f2e091bab145295f55276afd354cf3.svg" alt="UML 2 — 14 diagram types (* = used in SWD392 and Report 4)" loading="lazy" /><p class="chu-thich">🧩 UML 2 — 14 diagram types (* = used in SWD392 and Report 4)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -814,7 +814,7 @@ const L_cs1_2 = {
 <div class="callout"><strong>Ghi chú trung thực.</strong> Slide 20 trả lời câu “công ty có thật sự dùng UML không?” bằng một nghiên cứu có thật và nói rõ nó nhỏ tới đâu. Bài này không bịa ra con số thị phần nào.</div>`),
     walkHead('cs1', 13, 22),
     walk('cs1', [
-      [13, 'RUP và Unified Process (1998)',
+      [13, ['RUP and the Unified Process (1998)', 'RUP và Unified Process (1998)'],
         `<p class="y-chinh">🎯 UML needed a process: Objectory (Jacobson) → Rational Objectory Process 4.0 (1996) → Rational Unified Process 5.0 (June 1998), with Philippe Kruchten heading the original RUP team; the book "The Unified Software Development Process" (Jacobson, Booch, Rumbaugh, 1999) describes the USDP that Gomaa builds on.</p>
 <table>
 <thead><tr><th>Item</th><th>Fact</th></tr></thead>
@@ -841,7 +841,7 @@ const L_cs1_2 = {
 <p>Bạn đã gặp tất cả ở slide trường: Unified Process ở bài <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd4-2">1.E</a> và góc nhìn 4+1 ở bài <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd2-1">1.A</a>. Lịch sử thêm vào một điều: RUP từng là <em>sản phẩm thương mại</em> của chính công ty bán Rational Rose, một công cụ vẽ mô hình UML. Đội nào áp nguyên bộ thì đẻ ra rất nhiều tài liệu và sơ đồ — một trong những điều phong trào Agile (slide 16) phản ứng lại.</p>
 <p class="meo">🧠 Vòng đời COMET của Gomaa (Chương 5) là “USDP có cắm thêm các mô hình COMET” — cùng các pha, cùng tinh thần do use case dẫn dắt.</p>
 <div class="pitfall">Số phiên bản: bản đầu mang tên RUP là 5.0, nối mạch số của Rational Objectory Process (4.0 năm 1996). Bị hỏi “RUP ra đời khi nào?” thì trả lời 1998 — không phải 1995 (đó là năm Objectory về Rational).</div>`],
-      [14, 'GoF 1994: 23 mẫu thiết kế',
+      [14, ['GoF 1994: 23 design patterns', 'GoF 1994: 23 mẫu thiết kế'],
         `<p class="y-chinh">🎯 Gamma, Helm, Johnson and Vlissides, "Design Patterns: Elements of Reusable Object-Oriented Software", released on 21 October 1994 at the OOPSLA conference (the book carries a 1995 copyright): 23 patterns in three groups — creational, structural, behavioural.</p>
 <p><strong>Where the idea came from</strong>: the architect Christopher Alexander. Chapter 1 of the GoF book opens its definition of a pattern with his words — "Each pattern describes a problem which occurs over and over again in our environment, and then describes the core of the solution to that problem…" — citing <em>A Pattern Language</em> (Alexander et al., 1977). GoF moved the idea from buildings to objects.</p>
 <p><strong>Recognition</strong>: in 2005 the authors received the ACM SIGPLAN Programming Languages Achievement Award.</p>
@@ -854,7 +854,7 @@ const L_cs1_2 = {
 <p><strong>Vì sao nằm trên dòng thời gian này</strong>: UML cho ngành một bộ từ vựng chung để <em>vẽ</em> (1997); GoF cho một bộ từ vựng chung về <em>lời giải</em> (1994). Nói “chỗ này dùng Observer” thay cho một trang giải thích — cùng kiểu lợi ích với câu “vẽ sequence diagram đi”.</p>
 <p>Không học lại ở đây: Chương 4 đã đi qua từng mẫu với Java chạy thật và chỗ Spring dùng chúng — <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd14-1">4.A (mẫu là gì, danh mục GoF)</a> và <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd15-1">4.F (SOLID)</a>.</p>
 <p class="meo">🧠 GoF = “Gang of Four” (băng nhóm bốn người), biệt danh của bốn tác giả — không phải tên một mẫu.</p>`],
-      [15, 'Gomaa và COMET: phương pháp của môn SWD392',
+      [15, ['Gomaa and COMET: the method of SWD392', 'Gomaa và COMET: phương pháp của môn SWD392'],
         `<p class="y-chinh">🎯 Hassan Gomaa (George Mason University) built the method this course teaches in steps: DARTS (1984) → CODARTS (1993) → COMET on UML 1.3 (book of 2000) → COMET on UML 2 in "Software Modeling and Design" (2011), the course textbook. COMET = Collaborative Object Modeling and Architectural Design Method.</p>
 <table>
 <thead><tr><th>Year</th><th>Method</th><th>What it added (Gomaa §1.8, §1.10)</th></tr></thead>
@@ -881,7 +881,7 @@ const L_cs1_2 = {
 <p>COMET là tổng của các slide trước: use case (Jacobson), mô hình tĩnh (OMT), statechart (Harel), che giấu thông tin (Parnas), vòng đời USDP — xếp thành ba mô hình: <strong>yêu cầu</strong> (use case) → <strong>phân tích</strong> (lớp, tương tác, máy trạng thái) → <strong>thiết kế</strong> (kiến trúc). Vì thế các stereotype của nó trông như module của Parnas: <code>«entity»</code> giấu dữ liệu, <code>«boundary»</code> giấu một giao diện bên ngoài, <code>«control»</code> giấu trình tự điều khiển.</p>
 <p>Ôn lại ở deck trường: <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd6-1">1.H — tổng quan COMET</a>.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): đọc LabFlow theo COMET — <code>«entity»</code> Reservation, Lab, Equipment; <code>«boundary»</code> các màn React và bộ nghe MQTT; <code>«control»</code> bộ điều phối đặt chỗ chạy máy trạng thái Reservation — khớp gần một-một với <code>@Entity</code>, controller/adapter và <code>@Service</code> của Spring. Deck CS.4 đi kỹ phép ánh xạ đó.</div>`],
-      [16, 'Agile 2001 và UML làm bản phác (Fowler)',
+      [16, ['Agile 2001, and UML as a sketch (Fowler)', 'Agile 2001 và UML làm bản phác (Fowler)'],
         `<p class="y-chinh">🎯 11–13 February 2001, The Lodge at Snowbird (Utah): seventeen people wrote the Manifesto for Agile Software Development ("working software over comprehensive documentation"). Martin Fowler, one of the seventeen, described three ways of using UML: as a sketch, as a blueprint, as a programming language.</p>
 <table>
 <thead><tr><th>Mode</th><th>Meaning</th><th>Where you meet it</th></tr></thead>
@@ -908,7 +908,7 @@ const L_cs1_2 = {
 <p>Agile không xoá bỏ thiết kế; nó xoá bỏ <strong>tài liệu không ai đọc</strong>. Vế bên phải của tuyên ngôn (“tài liệu toàn diện”) vẫn có giá trị — chỉ thấp hơn phần mềm chạy được.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): bạn sẽ dùng cả hai chế độ. Report 4 là <em>bản thiết kế</em> (hội đồng đối chiếu nó với code). Còn khi làm việc hằng ngày với nhóm — “đẩy người trong waitlist lên thì chạy thế nào?” — năm phút phác một sequence diagram trên bảng trắng là đúng công cụ.</div>
 <div class="pitfall">Bẫy phỏng vấn: “Agile nghĩa là không dùng UML”. Sai — tuyên ngôn không nhắc gì tới UML; nó xếp hạng giá trị. Trả lời: “chúng em phác những gì giúp ra quyết định, và chỉ giữ lại thứ còn đúng”.</div>`],
-      [17, 'Sơ đồ dạng code: PlantUML và Mermaid',
+      [17, ['Diagrams as code: PlantUML and Mermaid', 'Sơ đồ dạng code: PlantUML và Mermaid'],
         `<p class="y-chinh">🎯 Diagrams as code: PlantUML (Arnaud Roques, 2009, written in Java) and Mermaid (Knut Sveidqvist, JavaScript, renders in the browser) turn text into diagrams; since 14 February 2022 GitHub renders <code>mermaid</code> blocks in Markdown.</p>
 <p>The text on the slide, rendered for real (open the source under the picture — it is the same lines plus a title and the shared style):</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/587c14d83092270bf8d90e970f8f9b9b2ca3a775.svg" alt="Diagrams as code: six lines of text become a sequence diagram" loading="lazy" /><p class="chu-thich">🧩 Diagrams as code: six lines of text become a sequence diagram</p></div>
@@ -957,7 +957,7 @@ ReservationService --&gt; ReservationController : 201 Created
 </table>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): hướng dẫn Report 4 của LabFlow khuyên giữ sơ đồ SDS dạng <code>docs/diagrams/sds/*.puml</code> trong repo, tên lấy từ code ở tag của vòng. Mọi sơ đồ trong các bài SWD392 này cũng là PlantUML thật — mở mã nguồn dưới bất kỳ hình nào. Cài đặt: <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-cai-cong-cu-uml">cài công cụ vẽ UML từng bước</a>.</div>
 <p class="meo">🧠 Draw.io hợp cho hình kiến trúc vẽ tự do; công cụ dạng chữ thắng mỗi khi sơ đồ phải đi khớp với code.</p>`],
-      [18, 'Mô hình C4 (Simon Brown): bốn mức phóng to',
+      [18, ['The C4 model (Simon Brown): four levels of zoom', 'Mô hình C4 (Simon Brown): bốn mức phóng to'],
         `<p class="y-chinh">🎯 The C4 model by Simon Brown describes a software architecture at four zoom levels — system context, containers, components, code — like the zoom levels of a map. Per its official FAQ, its roots go back to about 2006–2009, the diagram types were named in early 2010 and the name "C4" was first used in early 2011.</p>
 <table>
 <thead><tr><th>Level</th><th>Shows</th><th>Who reads it</th></tr></thead>
@@ -1064,7 +1064,7 @@ MQ --&gt; API : MQTT
 @enduml</code></pre></details>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): hai hình này trả lời yêu cầu “Software Architecture Diagram có ghi giao thức” của Report 4 tốt hơn ba ô “FE – BE – DB” mà hướng dẫn cảnh báo. Các container theo đúng hướng dẫn SDS: React SPA, một Spring Boot modular monolith, PostgreSQL có pgvector, cùng Email Service, AI Model Service và MQTT broker bên ngoài.</div>
 <p><strong>Học sâu</strong> (không lặp lại ở đây): <a href="/courses/software-architecture/learn?lessonSlug=swarch-2-1-c4">software-architecture 2.1 — mô hình C4</a>, <a href="/courses/software-architecture/learn?lessonSlug=swarch-2-2-so-do-ma">2.2 — sơ đồ dạng code: Structurizr DSL và C4-PlantUML</a>, và bản LabFlow đầy đủ ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-14-2-kien-truc">14.2 — sơ đồ C4 và các ADR đầu tiên</a>.</p>`],
-      [19, 'ADR (Michael Nygard, 2011): ghi lại vì sao chọn',
+      [19, ['ADR (Michael Nygard, 2011): write down why you chose it', 'ADR (Michael Nygard, 2011): ghi lại vì sao chọn'],
         `<p class="y-chinh">🎯 Michael Nygard's blog post "Documenting Architecture Decisions" (15 November 2011) proposed the Architecture Decision Record: one short file per significant decision, numbered sequentially, kept in the repository, with five parts — Title, Context, Decision, Status, Consequences.</p>
 <p>Nygard's own rules: "ADRs will be numbered sequentially and monotonically. Numbers will not be reused." and "If a decision is reversed, we will keep the old one around, but mark it as superseded." He suggested storing them as <code>doc/arch/adr-NNN.md</code>. Statuses: proposed, accepted, deprecated, superseded.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/1077f67bab2aa9dfb7643162d818c9fde4af02df.svg" alt="Life of an Architecture Decision Record (Nygard 2011)" loading="lazy" /><p class="chu-thich">🧩 Life of an Architecture Decision Record (Nygard 2011)</p></div>
@@ -1119,7 +1119,7 @@ Consequences: (+) transaction đơn giản, triển khai một lần
 <p>Technology Radar của Thoughtworks xếp “lightweight architecture decision records” (ADR gọn nhẹ) ở mức Trial tháng 11/2016 và lên Adopt từ tháng 11/2017.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): các câu hội đồng hay hỏi ghi trong hướng dẫn Report 4 — “vì sao modular monolith?”, “constraint nào chặn đặt trùng?”, “sao không dùng Redis lock?” — mỗi câu là một ADR. Viết ngay lúc quyết định tốn mười phút; dựng lại vào đêm trước buổi bảo vệ tốn hơn nhiều.</div>
 <p><strong>Học sâu</strong>: <a href="/courses/software-architecture/learn?lessonSlug=swarch-2-3-adr">software-architecture 2.3 — ADR chuyên sâu: mẫu, vòng đời và review</a>; arc42 và ISO/IEC/IEEE 42010 ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-2-4-arc42-42010">2.4</a>.</p>`],
-      [20, 'Công ty thật vẽ sơ đồ gì, khi nào?',
+      [20, ['Which diagrams do real companies draw, and when?', 'Công ty thật vẽ sơ đồ gì, khi nào?'],
         `<p class="y-chinh">🎯 The best-known study, Marian Petre's "UML in Practice" (ICSE 2013), interviewed 50 professional software engineers in 50 companies: 35 did not use UML, 11 used it selectively, 3 for automated code generation, 1 retrofitted it after the fact, 0 used it wholeheartedly.</p>
 <table>
 <thead><tr><th>Pattern of use (Petre 2013)</th><th>Engineers</th></tr></thead>
@@ -1170,7 +1170,7 @@ Consequences: (+) transaction đơn giản, triển khai một lần
 </tbody>
 </table>
 <div class="pitfall">Đừng kết luận “UML vô dụng, bỏ SWD392 đi”. 11 người dùng chọn lọc vẽ đúng những sơ đồ môn này luyện — và muốn phác nhanh thì phải thuộc ký pháp.</div>`],
-      [21, 'Bản đồ đi tiếp sau SWD392',
+      [21, ['The map after SWD392', 'Bản đồ đi tiếp sau SWD392'],
         `<p class="y-chinh">🎯 Four courses on this site continue where SWD392 stops; each answers a different question.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/0728d0053826e25b4e514f0bbbe0b7990180f370.svg" alt="After SWD392: four courses, four questions" loading="lazy" /><p class="chu-thich">🧩 After SWD392: four courses, four questions</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -1225,7 +1225,7 @@ SYS --&gt; DS : the theory underneath
 </table>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): thứ tự hợp lý cho người đang làm LabFlow — xong SWD392 → <strong>spring-boot</strong> (code đồ án bằng nó) song song với <strong>software-architecture</strong> Chương 2 (C4 + ADR cho Report 4) → sau đó system-design → distributed-systems. Trong khoá software-architecture, modular monolith mà LabFlow dùng nằm ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-3-2-modular-monolith">3.2</a>, kiến trúc hexagonal ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-5-1-hexagonal">5.1</a>.</div>
 <p class="meo">🧠 Mỗi khoá một câu hỏi: <em>vẽ ra → quyết định → dựng lên → mở rộng → sống sót</em>.</p>`],
-      [22, 'Tổng kết: gần 60 năm trong một trang',
+      [22, ['Wrap-up: nearly 60 years on one page', 'Tổng kết: gần 60 năm trong một trang'],
         `<p class="y-chinh">🎯 The whole deck on one page — twelve milestones from 1967 to 2011 — plus three interview questions you should now be able to answer.</p>
 <table>
 <thead><tr><th>Year</th><th>Milestone</th><th>Year</th><th>Milestone</th></tr></thead>
@@ -2001,7 +2001,7 @@ const L_cs2_1 = {
 <p>Khi bảo vệ đồ án, hội đồng chỉ vào một đường nối trên class diagram Report 4 và hỏi: "cái thoi này trong code của em là gì?", "khoá ngoại này nằm ở bảng nào?", "xoá lab thì mấy dòng này ra sao?". Nếu sơ đồ, các lớp entity, mục Database Design và file migration nói khác nhau, câu hỏi đó lộ ra trong mười giây.</p>
 <p>Ví dụ xuyên suốt dùng các entity LabFlow đã gặp ở bài 2.H: Lab, Equipment, Reservation (+ ReservationItem), WaitlistEntry, User (bảng tên <code>app_user</code> vì <code>user</code> là từ khoá dành riêng của PostgreSQL) và MaintenanceTicket (phiếu bảo trì).</p>
 <p class="meo">🧠 Nhớ chuỗi bốn tầng bằng một câu: <em>"sơ đồ hứa, Java làm, JPA ánh xạ, CSDL giữ luật"</em>.</p>`],
-      [2, 'Một mô hình, bốn tầng',
+      [2, ['One model, four layers', 'Một mô hình, bốn tầng'],
         `<p class="y-chinh">🎯 The deck's map: one LabFlow model that contains all nine kinds of relationship, and the slides where each is taken through Java, JPA and SQL.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/35e755e139c48333b30a4619025d15468bbfe722.svg" alt="The LabFlow core model of this deck: directed and bidirectional associations, aggregation, composition, dependency, generalization, realization, many-to-many and a qualified association" loading="lazy" /><p class="chu-thich">🧩 The LabFlow core model of this deck: directed and bidirectional associations, aggregation, composition, dependency, generalization, realization, many-to-many and a qualified association</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -2351,7 +2351,7 @@ bad time &nbsp;&nbsp;&nbsp;&nbsp;: rejected -&gt; end must be after start<br>
 fields sent to the browser: [id, labCode, start, end, status]</div>
 <div class="pitfall">Trả thẳng entity từ controller là lối tắt phải trả giá về sau: lộ trường (<code>passwordHash</code>), biến liên kết hai chiều thành JSON lặp vô hạn (Lab → reservations → lab → …), và chạm vào tập hợp lười (lazy) ngoài transaction. Hãy map sang DTO ngay ở ranh giới controller.</div>
 <p class="meo">🧠 Hỏi "dạng này dành cho ai?": người phân tích (analysis class), người duyệt thiết kế (design class), CSDL (entity), trình duyệt (DTO).</p>`],
-      [4, 'Liên kết có hướng (directed association)',
+      [4, ['Directed association', 'Liên kết có hướng (directed association)'],
         `<p class="y-chinh">🎯 A directed association Reservation → Lab means: Reservation holds a field <code>lab</code>, Lab knows nothing about reservations. In JPA that field is a <code>@ManyToOne</code>; in the database it is the foreign key <code>reservation.lab_id</code>.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/1cda9f279c3652c884f1360fa8660345f715a333.svg" alt="Directed associations from Reservation: one Lab (1), an optional approver (0..1), up to five pieces of equipment (0..5)" loading="lazy" /><p class="chu-thich">🧩 Directed associations from Reservation: one Lab (1), an optional approver (0..1), up to five pieces of equipment (0..5)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -2488,7 +2488,7 @@ private Lab lab;</code></pre>
   CONSTRAINT ck_reservation_time CHECK (end_at &gt; start_at)
 );</code></pre>
 <div class="pitfall">Jakarta Persistence 3.1 (§11.1, định nghĩa annotation) đặt <code>fetch</code> <strong>mặc định EAGER cho <code>@ManyToOne</code> và <code>@OneToOne</code></strong>, LAZY cho <code>@OneToMany</code>/<code>@ManyToMany</code>. Hibernate 6 User Guide khuyên đánh dấu mọi liên kết là lazy rồi nạp sớm theo từng truy vấn. Để nguyên mặc định trên mọi <code>@ManyToOne</code> là nguyên nhân quen thuộc của "sao tải 50 reservation lại bắn 51 câu truy vấn?".</div>`],
-      [5, 'Bội số (multiplicity) → code → ràng buộc',
+      [5, ['Multiplicity → code → constraints', 'Bội số (multiplicity) → code → ràng buộc'],
         `<p class="y-chinh">🎯 Each multiplicity has a Java form, a JPA form and a SQL form — and some multiplicities (1..*, 0..5) cannot be enforced by a plain table at all, so a trigger or the service has to do it.</p>
 <table>
 <thead><tr><th>Multiplicity</th><th>Java</th><th>JPA</th><th>PostgreSQL</th></tr></thead>
@@ -2691,7 +2691,7 @@ ERROR:  new row for relation "reservation" violates check constraint "ck_reserva
 INSERT INTO reservation_equipment VALUES (1, 6);
 ERROR:  reservation 1 already has 5 items (0..5)</code></pre>
 <div class="pitfall">Trigger đếm kiểu này không an toàn khi hai transaction chạy song song (cả hai đếm được 4, cả hai cùng chèn). Nếu giới hạn thật sự quan trọng, khoá dòng cha trước trong service (<code>SELECT … FROM reservation WHERE id = ? FOR UPDATE</code>). Trong deck này giới hạn 0..5 chỉ để minh hoạ; bài 2.H mô hình dòng đặt thiết bị thành ReservationItem (slide 11).</div>`],
-      [6, 'Liên kết hai chiều: owning side và mappedBy',
+      [6, ['Bidirectional association: the owning side and mappedBy', 'Liên kết hai chiều: owning side và mappedBy'],
         `<p class="y-chinh">🎯 A bidirectional association is two fields — <code>Reservation.lab</code> and <code>Lab.reservations</code> — but only one foreign key. JPA must be told which field owns that key: the <strong>owning side</strong> (<code>@ManyToOne</code>), while the other is the <strong>inverse side</strong> marked <code>mappedBy = "lab"</code>.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/9822d4d5e8643a45da528ad461fb7aeb4bb62324.svg" alt="Bidirectional Lab — Reservation: the owning side becomes reservation.lab_id, the inverse side has no column" loading="lazy" /><p class="chu-thich">🧩 Bidirectional Lab — Reservation: the owning side becomes reservation.lab_id, the inverse side has no column</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -2764,7 +2764,7 @@ private List&lt;Reservation&gt; reservations = new ArrayList&lt;&gt;();</code></
 <p>Thiếu <code>mappedBy</code>, JPA sẽ thấy <em>hai</em> quan hệ độc lập và tạo ánh xạ thứ hai (một bảng nối) cho tập hợp — lý do quen thuộc của một bảng thừa bí ẩn trong lược đồ do Hibernate sinh ra (slide 9).</p>
 <p class="meo">🧠 <code>mappedBy</code> = "được ánh xạ bởi trường tên …, ở bên kia". Nó luôn là tên một trường của lớp <em>kia</em>, không bao giờ là tên cột.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): Lab chỉ cần <code>getReservations()</code> nếu có use case đi từ lab tới các reservation của nó trong bộ nhớ. Với màn hình "lịch của lab", một truy vấn repository (<code>findByLabIdAndStartBetween</code>) thường tốt hơn tải cả tập hợp — nên nhiều liên kết của LabFlow cứ để một chiều.</div>`],
-      [7, 'Hai chiều: ứng dụng phải tự giữ đồng bộ',
+      [7, ['Both directions: the application must keep them in sync', 'Hai chiều: ứng dụng phải tự giữ đồng bộ'],
         `<p class="y-chinh">🎯 Two fields can disagree. Neither Java nor JPA keeps them in sync for you — Jakarta Persistence 3.1 §2.10: "it is the application that bears responsibility for maintaining the consistency of runtime relationships". The fix is one helper method that changes both sides, and a read-only getter so nobody can bypass it.</p>
 <p>Part A of the program uses plain setters and gets two classic bugs: a reservation whose lab does not list it, and two labs that both "own" the same reservation. Part B goes only through <code>addReservation</code>/<code>removeReservation</code>, which also handle moving a reservation from one lab to another:</p>
 <pre><code class="language-java">import java.util.ArrayList;
@@ -2941,7 +2941,7 @@ B. helper methods on the 'one' side<br>
 <p>Fowler nói đúng điều này trong <em>UML Distilled</em> (ch.3, "Bidirectional Associations"): cài liên kết hai chiều "hơi rắc rối vì phải bảo đảm cả hai thuộc tính luôn được đồng bộ". Hibernate 6 User Guide đưa đúng mẫu này (<code>addPhone()</code>/<code>removePhone()</code> "đồng bộ cả hai đầu mỗi khi thêm hoặc bớt một phần tử con").</p>
 <div class="pitfall">Getter/setter tự sinh (Lombok <code>@Data</code>, "generate" của IDE) phơi ra <code>setLab()</code> và danh sách gốc — đó là cách Phần A xảy ra trong dự án thật. Để setter ở mức package-private (ở đây là <code>setLabInternal</code>) và trả <code>Collections.unmodifiableList</code>.</div>
 <p class="meo">🧠 "Một cửa vào": mọi thay đổi của liên kết hai chiều đi qua một hàm ở phía "một".</p>`],
-      [8, 'Chỉ phía làm chủ được ghi xuống CSDL',
+      [8, ['Only the owning side is written to the database', 'Chỉ phía làm chủ được ghi xuống CSDL'],
         `<p class="y-chinh">🎯 At flush time JPA writes the foreign key from the owning side only — §3.2.4: bidirectional relationships "will be persisted based on references held by the owning side". Changing only the inverse collection changes nothing in the database.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/582495fae8a459658e167b28905aa00cf4d79ba2.svg" alt="Who writes the foreign key: the flush reads Reservation.lab (owning side) and ignores Lab.reservations (mappedBy)" loading="lazy" /><p class="chu-thich">🧩 Who writes the foreign key: the flush reads Reservation.lab (owning side) and ignores Lab.reservations (mappedBy)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -3046,7 +3046,7 @@ EM -&gt; DB : UPDATE reservation SET lab_id = 1 WHERE id = 101
 </table>
 <p>Trường hợp 2 là trường hợp khó thấy: CSDL đúng, nhưng chính transaction đó vẫn đọc một tập hợp cũ, nên phép kiểm kiểu "lab này đã có lượt đặt lúc 8:00 chưa?" làm trên tập hợp sẽ trả lời sai cho tới khi entity được tải lại.</p>
 <div class="pitfall">Câu phỏng vấn quen thuộc: "Em thêm con vào danh sách của cha rồi lưu cha, mà khoá ngoại của con vẫn null — vì sao?" Trả lời: danh sách là phía nghịch; chỉ <code>child.setParent(parent)</code> được ghi. Dùng hàm helper.</div>`],
-      [9, '@OneToMany một chiều ⇒ thêm một bảng nối',
+      [9, ['A one-way @OneToMany ⇒ an extra join table', '@OneToMany một chiều ⇒ thêm một bảng nối'],
         `<p class="y-chinh">🎯 If only Lab has <code>List&lt;Reservation&gt;</code> and Reservation has no <code>lab</code> field, JPA's default mapping is a join table, not a foreign key in <code>reservation</code>. A plain 1–* in UML costs you a third table.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/303fb2a788a9597e619c8e62a6f36135064d7e93.svg" alt="Left: unidirectional @OneToMany creates the join table lab_reservations; right: @ManyToOne puts lab_id in reservation" loading="lazy" /><p class="chu-thich">🧩 Left: unidirectional @OneToMany creates the join table lab_reservations; right: @ManyToOne puts lab_id in reservation</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -3139,7 +3139,7 @@ INSERT INTO lab_reservations VALUES (2, 101);   -- UNIQUE keeps "one lab per res
 <pre><code class="language-plaintext">ERROR:  duplicate key value violates unique constraint "lab_reservations_reservations_id_key"</code></pre>
 <p>Đọc lab của một reservation giờ cần hai phép join thay vì một. Hibernate 6 User Guide thêm: khác với bản một chiều, "liên kết hai chiều hiệu quả hơn nhiều khi quản lý trạng thái lưu của tập hợp" (bản một chiều có thể xoá rồi chèn lại các dòng nối khi tập hợp đổi).</p>
 <p class="meo">🧠 Trong JPA, 1–* nghĩa là: luôn có <code>@ManyToOne</code> ở phía nhiều; chỉ thêm <code>@OneToMany(mappedBy)</code> ở phía một khi thật sự cần đi theo hướng đó.</p>`],
-      [10, 'Kết tập (aggregation) — bộ phận sống tiếp',
+      [10, ['Aggregation: the parts live on', 'Kết tập (aggregation) — bộ phận sống tiếp'],
         `<p class="y-chinh">🎯 Aggregation (hollow diamond) Lab ◇— Equipment: a lab groups equipment, but equipment has its own life — it moves between labs or waits in storage. Deleting the lab must <strong>detach</strong> the equipment, never delete it: no cascade REMOVE in JPA, <code>ON DELETE SET NULL</code> in SQL.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/79ef19c31c4fa5e61723274ec4c00ed79a8f1e07.svg" alt="Aggregation Lab o-- Equipment: the part outlives the whole" loading="lazy" /><p class="chu-thich">🧩 Aggregation Lab o-- Equipment: the part outlives the whole</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -3276,7 +3276,7 @@ delete lab B201 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; labs=0 equipment=3 &nbsp;[OS
 delete reservation R -&gt; reservations=0 items=0 equipment=3 (equipment untouched)</div>
 <p>Dáng JPA: <code>@OneToMany(mappedBy = "lab")</code> không có <code>cascade</code>, không có <code>orphanRemoval</code>, và <code>@ManyToOne Lab lab</code> cho phép null. Trước khi xoá Lab bằng JPA, bạn gán <code>equipment.lab = null</code> (hoặc để CSDL làm bằng <code>ON DELETE SET NULL</code>, slide 13).</p>
 <div class="pitfall">Bản thân UML 2 để nghĩa của thoi rỗng khá lỏng (Fowler gọi aggregation là "strictly meaningless" trong <em>UML Distilled</em> ch.5 và khuyên dùng liên kết thường). Trong SWD392 và Report 4, theo Gomaa và luật vòng đời — nhưng sẵn sàng nói khi bảo vệ rằng ◇ được vẽ để thể hiện "bộ phận sống tiếp".</div>`],
-      [11, 'Hợp thành (composition) — bộ phận chết theo',
+      [11, ['Composition: the parts die with the whole', 'Hợp thành (composition) — bộ phận chết theo'],
         `<p class="y-chinh">🎯 Composition (filled diamond) Reservation ◆— ReservationItem: an item exists only inside one reservation, is created by it and dies with it. In JPA: <code>cascade = CascadeType.ALL, orphanRemoval = true</code> on the parent's collection; in SQL: <code>reservation_id NOT NULL … ON DELETE CASCADE</code>.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/86e7c065c4f283468c92daac052a54ddcdbd6f32.svg" alt="Composition Reservation *-- ReservationItem; the item still only refers to shared Equipment" loading="lazy" /><p class="chu-thich">🧩 Composition Reservation *-- ReservationItem; the item still only refers to shared Equipment</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -3498,7 +3498,7 @@ const L_cs2_2 = {
 </table>`),
     walkHead('cs2', 13, 24),
     walk('cs2', [
-      [13, 'Chạy thật trên PostgreSQL: kết tập và hợp thành',
+      [13, ['Really run on PostgreSQL: aggregation and composition', 'Chạy thật trên PostgreSQL: kết tập và hợp thành'],
         `<p class="y-chinh">🎯 In the database ◇ and ◆ become <em>foreign-key actions</em>: the aggregated part gets a nullable key with <code>ON DELETE SET NULL</code>, the composed part a <code>NOT NULL</code> key with <code>ON DELETE CASCADE</code>, and a plain reference that must not disappear gets <code>RESTRICT</code>.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/c05f5669a82b0eb5e14a52a3b007b973f320e854.svg" alt="The whole/part rules as tables: equipment.lab_id SET NULL, reservation_item.reservation_id CASCADE, references to shared rows RESTRICT" loading="lazy" /><p class="chu-thich">🧩 The whole/part rules as tables: equipment.lab_id SET NULL, reservation_item.reservation_id CASCADE, references to shared rows RESTRICT</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -3657,7 +3657,7 @@ ERROR:  update or delete on table "equipment" violates foreign key constraint "r
 (1 row)</code></pre>
 <p>Có hai tầng làm việc xoá. <strong>Cascade của JPA</strong> (<code>cascade = ALL</code>, <code>orphanRemoval</code>): Hibernate tải các con lên và phát một lệnh <code>DELETE</code> cho từng con, có chạy callback của entity. <strong><code>ON DELETE CASCADE</code></strong>: CSDL tự xoá dòng, kể cả khi lệnh xoá không đi qua JPA (một script, một lệnh JPQL <code>DELETE</code> hàng loạt). Hibernate sinh được cái thứ hai từ ánh xạ bằng <code>@OnDelete(action = OnDeleteAction.CASCADE)</code> đặt trên <code>@ManyToOne</code> (User Guide §6.15.8). Dùng cả hai là ổn: CSDL là hàng rào cuối cùng.</p>
 <div class="pitfall">Xoá một lab còn reservation ở đây thất bại là cố ý (<code>RESTRICT</code>). Đừng "sửa" bằng <code>CASCADE</code>: lab có lịch sử thì đóng lại (một trạng thái), không xoá — cũng là lý do MaintenanceTicket không hợp thành vào Equipment.</div>`],
-      [14, 'Phụ thuộc (dependency) — mũi tên nét đứt',
+      [14, ['Dependency: the dashed arrow', 'Phụ thuộc (dependency) — mũi tên nét đứt'],
         `<p class="y-chinh">🎯 A dependency (dashed arrow, often «use») means "uses for a moment": the other class appears as a parameter, a local variable, a return type or a static call — never as a field. No field ⇒ no association ⇒ no column, no foreign key, no JPA annotation.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/87dc338d6af720cc186abb9dad6ddd6c64962573.svg" alt="Dependency: Reservation uses a CancellationPolicy only as a parameter of cancel(); TwoHourRule realizes the policy" loading="lazy" /><p class="chu-thich">🧩 Dependency: Reservation uses a CancellationPolicy only as a parameter of cancel(); TwoHourRule realizes the policy</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -3828,7 +3828,7 @@ Reservation fields: [code:String, start:LocalDateTime, status:String] &nbsp;&lt;
 </table>
 <div class="pitfall">Service của Spring là cái bẫy: <code>ReservationService</code> có một <em>trường</em> <code>private final ReservationRepository repo</code> (tiêm qua constructor). Trên class diagram thiết kế đó là liên kết (hoặc phụ thuộc nếu thầy bạn thích vẽ DI theo cách đó) — nhưng không bao giờ là cột. Chỉ liên kết giữa các entity mới thành khoá.</div>
 <p class="meo">🧠 "Mình giữ nó, hay chỉ mượn?" Giữ = liên kết. Mượn = phụ thuộc.</p>`],
-      [15, 'Tổng quát hoá (generalization) → extends',
+      [15, ['Generalization → extends', 'Tổng quát hoá (generalization) → extends'],
         `<p class="y-chinh">🎯 Generalization (solid line, hollow triangle) is <code>extends</code> in Java: an abstract MaintenanceTicket with two kinds, CorrectiveTicket (repair after a fault) and PreventiveTicket (scheduled service). One loop, no <code>instanceof</code> — each subclass answers <code>dueAt()</code> its own way.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/90efe24a0c942f686708631de87e402d1ad6d0c2.svg" alt="Generalization: abstract MaintenanceTicket, two concrete tickets; BaseEntity is a @MappedSuperclass, not an entity" loading="lazy" /><p class="chu-thich">🧩 Generalization: abstract MaintenanceTicket, two concrete tickets; BaseEntity is a @MappedSuperclass, not an entity</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -4049,7 +4049,7 @@ MaintenanceTicket is abstract -&gt; cannot be created alone: true</div>
 </tbody>
 </table>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): hai loại phiếu là ví dụ dựng cho deck này để tổng quát hoá có một trường hợp LabFlow — SDS thật có thể chỉ cần một MaintenanceTicket với cột <code>type</code>. Quyết định theo hành vi và theo số trường bắt buộc riêng của từng loại.</div>`],
-      [16, '@Inheritance: ba chiến lược',
+      [16, ['@Inheritance: three strategies', '@Inheritance: ba chiến lược'],
         `<p class="y-chinh">🎯 JPA offers three ways to store a hierarchy — SINGLE_TABLE (the default), JOINED and TABLE_PER_CLASS — and each one trades something away.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/f3e2d625cb934d57e97a80cffc15017ee70d3503.svg" alt="SINGLE_TABLE: one table, discriminator ticket_type, subclass columns nullable" loading="lazy" /><p class="chu-thich">🧩 SINGLE_TABLE: one table, discriminator ticket_type, subclass columns nullable</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -4256,7 +4256,7 @@ class PreventiveTicket extends MaintenanceTicket {
 }</code></pre>
 <p>Đã kiểm trong Jakarta Persistence 3.1: <code>InheritanceType strategy() default SINGLE_TABLE</code> và <code>String name() default "DTYPE"</code>, <code>DiscriminatorType discriminatorType() default STRING</code> (§11.1); bỏ <code>@DiscriminatorValue</code> với cột phân loại kiểu STRING thì "giá trị mặc định là tên entity". §2.13: nhà cung cấp bắt buộc hỗ trợ single table và joined; "hỗ trợ chiến lược table per concrete class là tuỳ chọn trong bản này. Ứng dụng dùng chiến lược này sẽ không portable." Hibernate có hỗ trợ và dựng truy vấn đa hình bằng <code>UNION ALL</code> (User Guide, mục "Table per class").</p>
 <p class="meo">🧠 SINGLE = nhanh, JOINED = sạch, TABLE_PER_CLASS = hiếm dùng. Bắt đầu bằng SINGLE_TABLE cộng ràng buộc CHECK (slide sau), chuyển sang JOINED khi lớp con có nhiều cột bắt buộc.</p>`],
-      [17, 'Ba chiến lược chạy thật trên PostgreSQL',
+      [17, ['The three strategies really run on PostgreSQL', 'Ba chiến lược chạy thật trên PostgreSQL'],
         `<p class="y-chinh">🎯 The three strategies, created and queried for real: SINGLE_TABLE needs a CHECK to get back the NOT NULL rules it lost, JOINED needs one join per subclass, TABLE_PER_CLASS needs UNION and lets the same id appear in two tables.</p>
 <pre><code class="language-sql">-- 1) SINGLE_TABLE: one table + discriminator
 CREATE TABLE maintenance_ticket (
@@ -4373,7 +4373,7 @@ GROUP BY id HAVING count(*) &gt; 1;</code></pre>
 (1 row)</code></pre>
 <p>Trong bản JOINED, lớp con được nhận ra nhờ bảng nào chứa id — Hibernate guide tả đúng điều này: với kế thừa joined "phải left join mọi bảng lớp con để xác định kiểu cụ thể" (trừ khi thêm cột phân loại tường minh). Trong TABLE_PER_CLASS hai bảng không có ràng buộc chung, nên tìm theo id kiểu đa hình sẽ mơ hồ nếu các lớp không lấy id từ <strong>một sequence dùng chung</strong>.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): hai loại phiếu, hai ba cột riêng ⇒ SINGLE_TABLE với CHECK <code>ck_ticket_shape</code> — đúng cách migration V1 ở slide 21 dùng.</div>`],
-      [18, 'Hiện thực hoá (realization) — interface',
+      [18, ['Realization: an interface', 'Hiện thực hoá (realization) — interface'],
         `<p class="y-chinh">🎯 Realization (dashed line, hollow triangle) is <code>implements</code>: Lab and Equipment both realize Bookable. Interfaces are contracts of behaviour — they never become tables. And in Spring Data you write only the repository interface; the implementing class is generated at runtime.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/e8888281dbe0a78198b2d2ddfe6c73297d35d739.svg" alt="Realization: Lab and Equipment implement Bookable; a runtime-generated proxy implements ReservationRepository" loading="lazy" /><p class="chu-thich">🧩 Realization: Lab and Equipment implement Bookable; a runtime-generated proxy implements ReservationRepository</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -4504,7 +4504,7 @@ repo is a generated proxy class: true<br>
 it implements ReservationRepository: true</div>
 <p>Trên class diagram, chỉ vẽ interface repository với đường hiện thực từ "generated proxy" khi thầy yêu cầu tầng lưu trữ; thường thì liên kết service → repository là đủ. Spring Data thật phân tích nhiều từ khoá hơn (<code>And</code>, <code>Between</code>, <code>OrderBy</code>…) — factory 10 dòng chỉ cho thấy ý tưởng.</p>
 <div class="pitfall">"Lab và Equipment cùng cài Bookable nên gộp chung một bảng" — sai. Hiện thực hoá chia sẻ hành vi, không chia sẻ chỗ lưu; hai entity vẫn là hai bảng. Nếu thật sự cần "một bảng cho mọi thứ đặt được", đó là tổng quát hoá với một chiến lược <code>@Inheritance</code> (slide 16) — một quyết định khác.</div>`],
-      [19, 'Nhiều–nhiều: ba cách đúng',
+      [19, ['Many-to-many: three correct ways', 'Nhiều–nhiều: ba cách đúng'],
         `<p class="y-chinh">🎯 Three correct mappings for many-to-many: a plain link with no data → <code>@ManyToMany</code> + join table (User–Role); a link that carries data, one per pair → association class = its own entity with <code>UNIQUE(user_id, module_id)</code> (Competency); a pair that may repeat → a promoted entity with its own id (WaitlistEntry).</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/35fcf191ceaf932ee6812175a5d4ceb2dba1f739.svg" alt="Many-to-many three ways: User–Role plain, Competency as association class of User–SafetyModule, WaitlistEntry as a promoted entity" loading="lazy" /><p class="chu-thich">🧩 Many-to-many three ways: User–Role plain, Competency as association class of User–SafetyModule, WaitlistEntry as a promoted entity</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -4821,7 +4821,7 @@ WHERE w.lab_id = 1 AND w.slot_start = '2026-10-19 08:00+07';</code></pre>
 (2 rows)</code></pre>
 <p>(Dòng competency đầu tiên có điểm 72; lệnh INSERT thường thứ hai đụng cặp UNIQUE, rồi lệnh upsert nâng lên 91.) Trong JPA, association class là một <code>@Entity</code> có hai <code>@ManyToOne</code> và <code>@Table(uniqueConstraints = …)</code>; trường hợp thuần là <code>@ManyToMany @JoinTable(name = "user_role")</code>.</p>
 <div class="pitfall">Đừng bao giờ mô hình link có dữ liệu bằng <code>@ManyToMany</code>: bảng nối của nó chỉ có hai khoá, nên <code>score</code> hay <code>quantity</code> không có chỗ ở và bị đặt nhầm vào một trong hai lớp (lỗi số 7 ở slide 23).</div>`],
-      [20, 'Liên kết có định danh (qualifier)',
+      [20, ['Qualified association (qualifier)', 'Liên kết có định danh (qualifier)'],
         `<p class="y-chinh">🎯 A qualified association Building [roomCode] → 0..1 Lab says: within one building, a room code identifies at most one lab. In Java the qualifier is the key of a <code>Map</code>; in JPA it is <code>@MapKey(name = "roomCode")</code>; in SQL it is <code>UNIQUE (building_id, room_code)</code>.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/9885cf41189877621a3a22f73427b4d2ae18be96.svg" alt="Qualified association: Building [roomCode] to at most one Lab" loading="lazy" /><p class="chu-thich">🧩 Qualified association: Building [roomCode] to at most one Lab</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -5391,7 +5391,7 @@ lab ||--o{ waitlist_entry
 equipment ||--o{ maintenance_ticket
 @enduml</code></pre></details>
 <div class="pitfall">"Successfully validated 3 migrations" đếm cả dòng đánh dấu tạo schema. Và "run repair" trong thông báo lỗi không phải cách sửa một migration đã bị chỉnh trên CSDL dùng chung: các bản khác (máy bạn cùng nhóm, máy chủ) đã chạy V1 cũ rồi. Trả file về như cũ và tiến lên bằng V2. Để ý cả chú thích <code>Building 1 *-- 1..* Lab</code> trong V1: phần "ít nhất một lab" là luật thiết kế mà bảng không giữ được (slide 5).</div>`],
-      [22, 'Vẽ ngược: từ code ra class diagram',
+      [22, ['Reverse engineering: from code to a class diagram', 'Vẽ ngược: từ code ra class diagram'],
         `<p class="y-chinh">🎯 Reverse engineering turns entity code back into a class diagram — IntelliJ IDEA (Diagrams → Show Diagram), or PlantUML text generated from the code. It is a good start for Report 4, never the final drawing: code cannot tell you everything the diagram should say.</p>
 <p><strong>IntelliJ IDEA</strong>: in the Project tool window right-click the <code>entity</code> package → <strong>Diagrams → Show Diagram</strong> (<code>Ctrl+Alt+Shift+U</code>) → <em>Java Class Diagram</em>. The IntelliJ help page says the feature "relies on the Diagrams plugin, which is bundled and enabled in IntelliJ IDEA by default"; if the menu is missing in your edition, use the PlantUML route. <strong>PlantUML</strong>: plugins can generate the text, or you can do it yourself — the program below reads the entity classes by reflection and prints PlantUML with the rules in the table:</p>
 <pre class="trich"><code class="language-java">static List&lt;String&gt; toPlantUml(Class&lt;?&gt;... classes) {
@@ -5598,7 +5598,7 @@ ReservationItem "0..*" --&gt; "1" Equipment
 </table>
 <p>Những gì sơ đồ sinh ra <em>sai hoặc không thể biết</em>: Lab–Equipment in ra thành đường trơn — code không có từ khoá "aggregation", nên ◇ phải tự thêm từ quyết định về vòng đời; thiếu tên liên kết và ý đồ của vai; id bị bỏ cố ý (sơ đồ thiết kế thể hiện liên kết, không thể hiện khoá); và sơ đồ thô của IntelliJ còn hiện getter, setter, constructor không tham số của JPA — thứ Report 4 không cần.</p>
 <div class="pitfall">Dán thẳng sơ đồ tự sinh vào Report 4 là bị nhận ra ngay: hàng chục <code>getX()/setX()</code>, <code>id : Long</code> ở mọi lớp, không có bội số. Sinh ra rồi sửa: bỏ getter/setter, thêm ◇/◆, tên và bội số, rồi đối chiếu với migration.</div>`],
-      [23, 'Lỗi hay gặp trong class diagram Report 4',
+      [23, ['Common mistakes in the Report 4 class diagram', 'Lỗi hay gặp trong class diagram Report 4'],
         `<p class="y-chinh">🎯 Seven mistakes that lecturers mark down in a Report 4 class diagram — each one is a disagreement between the diagram and the code or the database.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/b63cd026ecd9ab23d1dbf12fd5f58e9d4993033c.svg" alt="A Report 4 class diagram with seven usual mistakes (do not copy)" loading="lazy" /><p class="chu-thich">🧩 A Report 4 class diagram with seven usual mistakes (do not copy)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -5755,7 +5755,7 @@ ReservationItem "0..*" --&gt; "equipment\\n1" Equipment
 <p>Hội đồng đọc song song các mục của template Report 4 (Detailed Design + Class Specifications + Database Design). Hướng dẫn SDS của LabFlow (docs/sep490/04-Report4-SDS.md) ghi đúng những lỗi này: chép mọi getter/setter, tên phương thức khác code, bảng lớp cho lớp không còn tồn tại.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): trước khi nộp Report 4, kiểm bốn chiều cho từng liên kết — đường trên sơ đồ ⇔ trường và annotation trong entity ⇔ bảng và khoá ngoại ở Database Design ⇔ file <code>V…__*.sql</code>. Chỗ nào lệch là một câu hội đồng có thể hỏi.</div>
 <p class="meo">🧠 "Đã là cột thì không nằm trên class diagram; đã là đường trên sơ đồ thì là một trường trong code."</p>`],
-      [24, 'Bảng tra một trang',
+      [24, ['A one-page reference table', 'Bảng tra một trang'],
         `<p class="y-chinh">🎯 The whole deck on one page: for each UML relationship, its Java form, its JPA mapping and what PostgreSQL gets.</p>
 <table>
 <thead><tr><th>UML</th><th>Java</th><th>JPA</th><th>PostgreSQL</th></tr></thead>
@@ -6871,7 +6871,7 @@ const L_cs3_1 = {
 <p>Không lặp lại ở đây: bản thân ký pháp (lifeline, đánh số, các khung UML 2) ở <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd11-1">2.N</a> và <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd11-2">2.O</a>; statechart ở <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd12-1">2.P–2.S</a>; tương tác phụ thuộc trạng thái ở <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd13-1">2.T–2.U</a>.</p>`),
     walkHead('cs3', 1, 15),
     walk('cs3', [
-      [1, 'Sequence và State machine → code → test',
+      [1, ['Sequence and State machine → code → test', 'Sequence và State machine → code → test'],
         `<p class="y-chinh">🎯 Cover: from a sequence diagram or a statechart to Java/Spring Boot code for LabFlow — and to a test that proves the code does what the diagram says.</p>
 <p>A diagram in your SDS is a promise: "when a member reserves, the service checks every item, then creates the reservation, then saves it". Code can break that promise silently — a refactor that checks after saving, a listener that sends an email before the commit. This deck closes the loop: diagram → code → a program that prints its own trace → a test that fails when the trace no longer matches.</p>
 <p>Two halves: slides 1–15 are about sequence diagrams (this lesson), slides 16–24 about the Reservation state machine (next lesson).</p>
@@ -6880,7 +6880,7 @@ const L_cs3_1 = {
 <p>Một sơ đồ trong SDS là một lời hứa: "khi thành viên đặt chỗ, service kiểm từng món, rồi tạo lượt đặt, rồi lưu". Code có thể phá lời hứa đó mà không ai hay — một lần tái cấu trúc kiểm chỗ <em>sau</em> khi lưu, một listener gửi email <em>trước</em> khi commit. Deck này khép vòng: sơ đồ → code → chương trình tự in vết chạy (trace) → bài test báo đỏ khi vết không còn khớp.</p>
 <p>Hai nửa: slide 1–15 về sequence diagram (bài này), slide 16–24 về máy trạng thái (state machine) Reservation (bài sau).</p>
 <p class="meo">🧠 Giữ một hình trong đầu: <em>sơ đồ, code và test là ba góc nhìn của cùng một hành vi; đổi một cái thì soát hai cái còn lại</em>.</p>`],
-      [2, 'Deck này nối tiếp Chương 2 như thế nào',
+      [2, ['How this deck continues Chapter 2', 'Deck này nối tiếp Chương 2 như thế nào'],
         `<p class="y-chinh">🎯 What you already have in Chapter 2 and Chapter 4, and what this deck adds on top: code, Spring events, three implementations and tests.</p>
 <table>
 <thead><tr><th>Already in</th><th>What you learned</th><th>What this ⭐ deck adds</th></tr></thead>
@@ -6905,7 +6905,7 @@ const L_cs3_1 = {
 </table>
 <p>Luật của deck: chủ đề nào đã giảng ở các bài trên thì slide chỉ dẫn link rồi đi thẳng vào code.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): Report 4 (SDS) đòi sequence mức thiết kế và state machine. Thứ deck này cho bạn là lập luận hội đồng muốn nghe: "mũi tên này là <code>ReservationService.create</code>, đây là bài test kiểm nó".</div>`],
-      [3, 'Mỗi phần tử sequence là một thứ trong code',
+      [3, ['Every sequence element is something in the code', 'Mỗi phần tử sequence là một thứ trong code'],
         `<p class="y-chinh">🎯 A dictionary from diagram to code: lifeline = object, synchronous message = method call, return = return value or exception, activation = stack frame, self message = own method, «create» = <code>new</code>/factory, X = deliberate end of life, asynchronous message = work handed to another thread or system.</p>
 <p>Read the table on the slide row by row and say the code aloud. Three rows deserve attention because they are where diagrams and Spring code disagree most often:</p>
 <ul>
@@ -6922,7 +6922,7 @@ const L_cs3_1 = {
 <li><strong>Huỷ ≠ thu gom rác.</strong> Dấu X đánh dấu vòng đời bạn chủ động kết thúc — <code>close()</code>, hết khối <code>try</code>, đóng phiên. Bộ thu gom rác (garbage collector) của Java chạy lúc nào nó muốn, nên không bao giờ là dấu X (slide 12).</li>
 </ul>
 <div class="pitfall">Trong sơ đồ mức thiết kế, tên lifeline phải là một lớp có thật trong class diagram. Vẽ "PaymentManager" trên sequence mà không có lớp đó ở đâu cả là lỗi không nhất quán hội đồng hay bắt nhất.</div>`],
-      [4, 'Sơ đồ mức thiết kế: Create Reservation',
+      [4, ['A design-level diagram: Create Reservation', 'Sơ đồ mức thiết kế: Create Reservation'],
         `<p class="y-chinh">🎯 One design-level sequence for UC-12 Create Reservation that uses four frames at once: loop over the requested items, break when one is taken, alt on the approval rule BR-08, opt for the note.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/0497f7e08823cb2f6e64cd9f8fabae7ed5056ced.svg" alt="Create Reservation — design level: loop, break, &gt;, alt, opt (ReserveFlowTrace.java)" loading="lazy" /><p class="chu-thich">🧩 Create Reservation — design level: loop, break, &gt;, alt, opt (ReserveFlowTrace.java)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -7009,7 +7009,7 @@ deactivate C
 <p><strong>Cách đọc.</strong> Lifeline là các lớp Spring thật (<code>ReservationController</code>, <code>ReservationService</code>, hai repository) cộng một entity được tạo trong lúc gọi. Vòng loop hỏi <code>isFree</code> một lần cho mỗi món — dấu sao trong <code>1.2*</code> nghĩa là "lặp lại". Khung break nằm <em>bên trong</em> loop: hễ có món bị chiếm thì toàn bộ phần còn lại của tương tác bị bỏ qua và lời đáp là 409 (thông báo hệ thống SM-12). Chỉ khi loop chạy hết, service mới tạo lượt đặt, chọn trạng thái đầu trong khung alt, gắn ghi chú trong khung opt rồi lưu.</p>
 <p><strong>Vì sao chọn các khung này.</strong> Luật sức chứa có hai kết cục, cả hai đều làm một việc gì đó ⇒ alt có else. Ghi chú là tuỳ chọn và không có "ngược lại" ⇒ opt. "Dừng mọi thứ khi có món bị chiếm" ⇒ break, không phải alt: dùng alt thì bạn phải nhét cả luồng chính vào toán hạng else của nó.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): BR-08 trong SRS (lab trên 40 chỗ phải duyệt) là guard của alt; SM-12 là thông báo của 409. Ghi mã luật lên guard là cách nối sơ đồ với Report 3 mà hội đồng thích.</div>`],
-      [5, 'Code: mỗi khung là một câu lệnh',
+      [5, ['Code: each frame is a statement', 'Code: mỗi khung là một câu lệnh'],
         `<p class="y-chinh">🎯 The diagram of slide 4 written as <code>ReservationService.create</code>: loop → <code>for</code>, break → <code>throw</code>, «create» → <code>new</code>, alt → <code>if/else</code>, opt → <code>if</code>, and every arrow is exactly one call.</p>
 <pre class="trich"><code class="language-java">class ReservationService {
     private final EquipmentRepository equipmentRepo;
@@ -7098,7 +7098,7 @@ deactivate C
 </tbody>
 </table>
 <p class="meo">🧠 Luật đếm: một mũi tên đi ra từ service = một lời gọi trong thân hàm service. Code có lời gọi mà sơ đồ không vẽ thì hoặc sơ đồ thiếu, hoặc code đang làm quá phần việc.</p>`],
-      [6, 'Chạy thật: log khớp từng mũi tên',
+      [6, ['Really run: the log matches every arrow', 'Chạy thật: log khớp từng mũi tên'],
         `<p class="y-chinh">🎯 The program runs three scenarios through the same code; each scenario takes exactly one path through the frames, and its log reproduces the arrows of that path in order.</p>
 <div class="out">== A: LAB-1 (60 seats), OSC-1 + PSU-2, with a note<br>
 Client -&gt; ReservationController : 1: POST /api/v1/reservations<br>
@@ -7189,7 +7189,7 @@ Client &lt;-- ReservationController : 201 Created</div>
 <p><strong>A</strong> đi qua loop hai lần, nhánh alt (60 chỗ &gt; 40) và khung opt. <strong>B</strong> dừng ở break: món thứ hai đã bị chiếm, không tạo gì, controller trả 409. <strong>C</strong> đi nhánh else và bỏ qua opt — hoàn toàn không có dòng <code>attachNote</code>. Đó chính là nghĩa của sequence diagram <em>tổng quát</em> (generic): một hình vẽ, nhiều kịch bản; mỗi lần chạy là một <em>thể hiện</em> (instance) của nó.</p>
 <p>Thụt lề cho thấy thanh kích hoạt: <code>isFree</code> được in sâu hơn <code>create</code> một mức vì nó chạy bên trong <code>create</code>. Đó cũng là lý do số của nó là 1.2*, con của thông điệp 1 theo cách đánh số lồng của UML.</p>
 <p class="meo">🧠 Để soát sơ đồ của chính bạn, liệt kê các kịch bản của nó (mỗi tổ hợp nhánh khung có thể xảy ra thật) và bảo đảm mỗi kịch bản có một bài test, hoặc ít nhất một log bạn đã đọc qua.</p>`],
-      [7, 'par và critical: song song thật trong Java',
+      [7, ['par and critical: real parallelism in Java', 'par và critical: song song thật trong Java'],
         `<p class="y-chinh">🎯 A par frame is two or more operands that may interleave in any order; in Java that is <code>CompletableFuture.supplyAsync</code> per operand and <code>allOf(...).join()</code> where the frame ends. critical means one at a time — in LabFlow that is a database constraint, not a Java lock.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/986e28a24d90c7f5072f7100a3df62bc7d6651b5.svg" alt="Check In — par: unlock the door and start the usage session at the same time (CheckInParallel.java)" loading="lazy" /><p class="chu-thich">🧩 Check In — par: unlock the door and start the usage session at the same time (CheckInParallel.java)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -7324,7 +7324,7 @@ Student &lt;-- CheckInController : 200 OK</div>
 <p>Sau một lần quét QR thành công, LabFlow làm hai việc độc lập: mở khoá cửa lab (qua cổng IoT) và mở phiên sử dụng. Việc này không cần kết quả việc kia, nên chạy cùng lúc được — đó là par. Các toán hạng đánh số 1.3a và 1.3b: cùng mức, khác nhánh. Trong một toán hạng thứ tự là cố định; <em>giữa</em> các toán hạng thì không, vì vậy chương trình gom dòng log của mỗi nhánh vào bộ đệm riêng rồi in sau join. In thẳng thì mỗi lần chạy ra một thứ tự khác — chính output sẽ cho bạn thấy par không phải là tuần tự.</p>
 <p><strong>critical</strong>: "trong vùng này mỗi lúc chỉ một bên". Hai sinh viên đặt cùng ca cuối cùng trong cùng một khoảnh khắc là ca kinh điển. Khối <code>synchronized</code> chỉ bảo vệ trong một JVM; LabFlow có thể chạy nhiều máy chủ, nên chốt chặn thật là CSDL (ràng buộc loại trừ trên khoảng thời gian), như đã chạy thử một cuộc đua thật ở <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd11-2">bài 2.O</a>.</p>
 <div class="pitfall">Đừng vẽ par chỉ vì hai lời gọi "độc lập" trong khi code gọi chúng lần lượt. Sơ đồ phải tả đúng việc code làm; vẽ par mà code tuần tự là nói dối, người review sẽ phát hiện.</div>`],
-      [8, 'Đồng bộ hay bất đồng bộ trong Spring?',
+      [8, ['Synchronous or asynchronous in Spring?', 'Đồng bộ hay bất đồng bộ trong Spring?'],
         `<p class="y-chinh">🎯 Five mechanisms, three kinds of arrow: a method call and the default <code>publishEvent</code> are synchronous; <code>@TransactionalEventListener</code> runs after the commit; <code>@Async</code> and a message broker are asynchronous.</p>
 <p>The most common mistake is the second row. Spring's reference documentation says it plainly: "by default, event listeners receive events synchronously. This means that the <code>publishEvent()</code> method blocks until all listeners have finished processing the event", and the listener "operates inside the transaction context of the publisher". So <code>publishEvent</code> is drawn with a <strong>solid filled</strong> arrow, and whatever the listener does is part of the caller's transaction and the caller's waiting time.</p>
 <ul>
@@ -7341,7 +7341,7 @@ Student &lt;-- CheckInController : 200 OK</div>
 <li>Broker (Kafka, RabbitMQ) đi qua ranh giới tiến trình; muốn "lưu + phát tin" đáng tin cậy thì cần outbox — xem <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-3-outbox-inbox">Kiến trúc phần mềm 9.3</a>, và hướng dẫn chọn ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-10-1-dong-bo-bat-dong-bo">10.1</a>.</li>
 </ul>
 <div class="pitfall">Vẽ <code>publishEvent</code> bằng đầu mũi tên mở trong SDS là nói với người đọc rằng bên gọi không chờ — điều này sai với mặc định. Hãy vẽ nét liền, hoặc ghi rõ <code>@Async</code> nếu bạn thật sự cấu hình như vậy.</div>`],
-      [9, 'Duyệt lượt đặt: sự kiện chạy ở đâu, lúc nào',
+      [9, ['Approving a reservation: where and when the event runs', 'Duyệt lượt đặt: sự kiện chạy ở đâu, lúc nào'],
         `<p class="y-chinh">🎯 UC-20 Approve Reservation with events: the audit listener runs inside <code>publishEvent</code> in the same transaction; the email listener is only registered and runs after the commit, on thread <code>task-1</code>; the HTTP response does not wait for the email.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/bf24b48cb60d29e30dda324bda0d6cf39b7003a4.svg" alt="Approve Reservation — sync @EventListener, @TransactionalEventListener after commit, @Async (ApprovalEvents.java, scenario A)" loading="lazy" /><p class="chu-thich">🧩 Approve Reservation — sync @EventListener, @TransactionalEventListener after commit, @Async (ApprovalEvents.java, scenario A)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -7506,7 +7506,7 @@ class NaiveEmailListener {                             // lỗi: tác dụng ph�
 <p>File khai các annotation giả trùng tên với của Spring và một "container" bắt chước khoảng 60 dòng đọc chúng bằng reflection: phương thức <code>@EventListener</code> được gọi ngay; phương thức <code>@TransactionalEventListener</code> được đăng ký làm việc chạy sau commit; <code>@Async</code> giao lời gọi cho một executor một luồng tên <code>task-1</code>. Trong dự án thật bạn chỉ viết hai lớp listener và service — annotation đến từ Spring và Spring làm phần còn lại.</p>
 <p>So log của kịch bản A ở output bên dưới với sơ đồ: thông điệp 1.4 và 1.4.1 xảy ra <em>bên trong</em> lời gọi service; thông điệp 2 xảy ra sau "COMMIT"; dòng <code>[task-1]</code> đứng sau "200 OK". (Chương trình in dòng của <code>task-1</code> sau request để output lần nào cũng giống nhau; ngoài đời dòng đó có thể xuất hiện vào bất kỳ lúc nào sau commit.)</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): bước 8 của UC-20 trong SRS ghi "queues a notification email". Viết việc đó thành listener sau commit (hoặc một dòng outbox) nghĩa là không bao giờ gửi email cho một lần duyệt chưa commit.</div>`],
-      [10, 'Khi giao dịch rollback: ai đã lỡ làm?',
+      [10, ['When the transaction rolls back: who already did something?', 'Khi giao dịch rollback: ai đã lỡ làm?'],
         `<p class="y-chinh">🎯 When the save fails and the transaction rolls back, database work done by synchronous listeners is undone with it, after-commit listeners never run — but a side effect outside the database done by a plain <code>@EventListener</code> has already happened.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/62b570d8103913dc8b3a07c19fd9e1890ad7912b.svg" alt="Approve Reservation — the transaction rolls back: who already acted? (ApprovalEvents.java, scenarios B and C)" loading="lazy" /><p class="chu-thich">🧩 Approve Reservation — the transaction rolls back: who already acted? (ApprovalEvents.java, scenarios B and C)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -7697,7 +7697,7 @@ deactivate C
 <p>Kịch bản B là thiết kế đúng: <code>save</code> ném lỗi (một Lab Manager khác đã sửa dòng đó trước — khoá lạc quan (optimistic locking), ngoại lệ 6E2 trong SRS), proxy rollback, dòng audit vừa <code>INSERT</code> biến mất, còn listener email — vốn chỉ được đăng ký cho <code>AFTER_COMMIT</code> — bị bỏ luôn. Kịch bản C thay nó bằng một <code>@EventListener</code> thường gọi dịch vụ email: tới lúc save thất bại thì sinh viên đã nhận email báo #7 được xác nhận — cho một lượt đặt vẫn đang chờ duyệt.</p>
 <p>Luật rút ra: <strong>việc trong CSDL</strong> (dòng audit, bảng đọc) được dùng <code>@EventListener</code> vì đi chung giao dịch; <strong>việc ra khỏi hệ thống</strong> (email, SMS, gọi API khác) phải đặt sau commit. Thêm một chi tiết từ Javadoc của <code>TransactionSynchronization.afterCommit</code>: code chạy ở đó vẫn thấy tài nguyên của giao dịch cũ nhưng sẽ không còn commit nào nữa, nên nếu listener sau commit cần ghi CSDL thì phải chạy trong giao dịch mới ("Use PROPAGATION_REQUIRES_NEW").</p>
 <div class="pitfall">Sau commit vẫn chưa phải "chắc chắn tới nơi": nếu máy chủ chết giữa lúc commit và lúc gửi email, email mất. Khi không chấp nhận mất, hãy ghi một dòng outbox trong cùng giao dịch và gửi nó bằng một job (<a href="/courses/software-architecture/learn?lessonSlug=swarch-9-3-outbox-inbox">Kiến trúc phần mềm 9.3</a>).</div>`],
-      [11, 'Bẫy tự gọi (self-invocation)',
+      [11, ['The self-invocation trap', 'Bẫy tự gọi (self-invocation)'],
         `<p class="y-chinh">🎯 Spring applies <code>@Async</code> and <code>@Transactional</code> through a proxy in front of the bean; a call from another bean goes through the proxy, a call through <code>this</code> does not, so the annotation silently does nothing.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/58ea9882de2780ce1760a698a71aa49898568fa1.svg" alt="Self-invocation: the @Async proxy sees the call from outside, never this.sendReminder() (SelfInvocation.java)" loading="lazy" /><p class="chu-thich">🧩 Self-invocation: the @Async proxy sees the call from outside, never this.sendReminder() (SelfInvocation.java)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -7980,7 +7980,7 @@ public class SelfInvocation {
 <p>Chương trình dựng proxy bằng <code>java.lang.reflect.Proxy</code>: khi phương thức của đối tượng đích mang <code>@Async</code>, proxy giao lời gọi cho executor <code>task-1</code>; nếu không thì gọi thẳng đối tượng đích. Phần 1 đi qua proxy và chạy trên <code>task-1</code>. Ở phần 2, controller gọi <code>remindAll</code> (không async) qua proxy; bên trong, <code>this.sendReminder(id)</code> là lời gọi Java thường trên chính đối tượng đích — proxy không hề thấy — nên cả hai lần nhắc chạy trên luồng của request. Phần 3 là cách sửa thường dùng: đặt phương thức <code>@Async</code> ở một bean khác và gọi qua tham chiếu được tiêm vào.</p>
 <p>Tài liệu Spring ghi rõ giới hạn của chế độ advice mặc định "proxy": "Local calls within the same class cannot get intercepted that way" (lời gọi cục bộ trong cùng lớp không chặn được theo cách đó); cách khác là dệt AspectJ. Spring Boot mặc định tạo proxy dựa trên lớp (CGLIB) thay vì proxy theo interface như ở đây, nhưng giới hạn tự gọi y hệt.</p>
 <div class="pitfall">Bẫy này cũng dính <code>@Transactional</code>: một hàm public không có annotation gọi <code>this.saveAll()</code> có annotation thì chạy mà không có giao dịch nào cả. Người phỏng vấn rất thích câu này; vẽ proxy thành một lifeline riêng là cách trả lời rõ nhất.</div>`],
-      [12, '«create» và huỷ đối tượng (X)',
+      [12, ['«create» and destroying an object (X)', '«create» và huỷ đối tượng (X)'],
         `<p class="y-chinh">🎯 «create» is a constructor or a factory call and the new lifeline starts at that arrow; the X is a deliberate end of life — here <code>close()</code> at the end of try-with-resources, which runs on the normal path and on the exception path.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/1cecfe332049bcdd9a573bac0b63d78b71e318d7.svg" alt="Check In by QR — &gt; and &gt; of a short-lived QrScan object (QrTokenLifecycle.java)" loading="lazy" /><p class="chu-thich">🧩 Check In by QR — &gt; and &gt; of a short-lived QrScan object (QrTokenLifecycle.java)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -8175,7 +8175,7 @@ Student &lt;-- CheckInController : 409 Conflict — QR already used</div>
 <p><code>QrScan</code> chỉ sống trong một lượt check-in: được mở, kiểm chữ ký của token, tiêu thụ token bằng một lệnh <code>UPDATE … WHERE used_at IS NULL</code> có điều kiện, rồi đóng. Lần quét thứ hai cùng mã cập nhật 0 dòng, nên <code>consume</code> ném lỗi — và log cho thấy <code>close()</code> vẫn chạy trước khi controller trả 409. Vì vậy try-with-resources là code trung thực cho một dấu X: việc huỷ được bảo đảm, dù ở giữa có chuyện gì.</p>
 <p>Hai luật cho bài thi và báo cáo: chỉ vẽ «create» cho đối tượng được tạo trong chính tương tác đó (một <code>Reservation</code> do repository nạp lên là đã tồn tại — nó có lifeline thường ở trên cùng); và đừng vẽ dấu X chỉ vì một biến ra khỏi phạm vi — thu gom rác không phải thứ thiết kế của bạn điều khiển.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): SRS đòi QR check-in dùng một lần. Lệnh cập nhật có điều kiện trả "0 dòng" ở lần quét thứ hai chính là thứ làm "dùng một lần" đúng thật, kể cả khi hai lần quét tới cùng lúc.</div>`],
-      [13, 'Vẽ sequence TỪ code (dịch ngược)',
+      [13, ['Drawing a sequence FROM code (reverse engineering)', 'Vẽ sequence TỪ code (dịch ngược)'],
         `<p class="y-chinh">🎯 Reverse direction: wrap every bean in a recording proxy, run one real request, and print PlantUML — a sequence diagram of what the code actually did, with its limits: one scenario, no frames, private calls invisible.</p>
 <pre class="trich"><code class="language-java">final class Recorder {
     private final List&lt;String&gt; lines = new ArrayList&lt;&gt;();
@@ -8376,7 +8376,7 @@ deactivate ReservationController
 <p>Bộ ghi giữ một ngăn xếp "ai đang chạy lúc này". Mỗi lời gọi bị chặn thêm dòng <code>caller -&gt; callee : method(args)</code>, đẩy bên được gọi vào ngăn xếp, gọi đối tượng thật, thêm mũi tên trả về rồi lấy ra. Đây đúng là cơ chế Spring AOP dùng cho <code>@Transactional</code> — proxy thấy mọi lời gọi đi qua ranh giới bean. Sơ đồ phía trên là output của chương trình dán vào file <code>.puml</code>, chỉ thêm dòng kiểu chung và dòng tiêu đề.</p>
 <p>Thứ sơ đồ sinh tự động không thể hiện được: câu <code>if</code> kiểm trạng thái trong <code>cancel</code> (chỉ nhánh đã chạy hiện ra — sơ đồ <em>thể hiện</em>, không phải tổng quát), và lời gọi private <code>log()</code> (tự gọi, proxy không bao giờ thấy). Nên sơ đồ sinh ra là điểm khởi đầu hoặc một phép đối chiếu với thực tế; khung và guard bạn tự thêm. Công cụ ngoài đời: plugin IDE vẽ sequence từ mã nguồn, và truy vết phân tán (distributed tracing, ví dụ OpenTelemetry) ghi lại các lời gọi của một request qua nhiều dịch vụ.</p>
 <p class="meo">🧠 Khi code và sơ đồ lệch nhau, sinh lại vết chạy trước, rồi mới quyết cái nào sai — đừng "sửa" sơ đồ theo trí nhớ.</p>`],
-      [14, 'Viết test TỪ sequence: kiểm thứ tự thông điệp',
+      [14, ['Writing tests FROM a sequence: check the order of messages', 'Viết test TỪ sequence: kiểm thứ tự thông điệp'],
         `<p class="y-chinh">🎯 Turn the arrows leaving the service into an expected list, record the real calls with spies, and compare in order — the idea behind Mockito's <code>InOrder</code>, written by hand.</p>
 <pre class="trich"><code class="language-java">final class Spy {                                      // one shared, ordered log of outgoing messages
     final List&lt;String&gt; calls = new ArrayList&lt;&gt;();
@@ -8489,7 +8489,7 @@ ServiceV1 (the 'small refactor')<br>
 <p>Mọi spy ghi vào một danh sách chung, nên bài test thấy thứ tự toàn cục, không chỉ thứ tự trong từng đối tượng cộng tác. <code>new</code> không chặn được, vì vậy việc tạo đi qua một factory nhỏ — một lý do hay gặp để thêm factory vào code muốn test được. Danh sách mong đợi là các mũi tên của seq-fragments, từng kịch bản, từ trên xuống.</p>
 <p><code>ServiceV1</code> là một lần "tái cấu trúc nhỏ" rất hợp lý: gom hết các món bị chiếm rồi quyết ở cuối. Nó vẫn trả 409 ở kịch bản B, nhưng vẫn hỏi PSU-2 sau khi 3D-PRN-1 đã bị chiếm — trong khi sơ đồ nói break. Bài test chỉ đúng thông điệp lệch (số 3). Đó có phải lỗi không là câu hỏi thiết kế: nếu truy vấn thừa vô hại thì cập nhật sơ đồ; nếu thứ tự quan trọng thì giữ bài test.</p>
 <div class="pitfall">Test thứ tự rất giòn: đổi vô hại cũng báo đỏ. Chỉ dùng nó ở chỗ thứ tự <em>chính là</em> yêu cầu — "kiểm chỗ trống trước khi lưu", "trả ca trước khi mời người trong danh sách chờ" — còn lại thì test kết quả (trạng thái, số dòng, mã HTTP).</div>`],
-      [15, 'Quy trình hai chiều sơ đồ ⇄ code',
+      [15, ['The two-way process diagram ⇄ code', 'Quy trình hai chiều sơ đồ ⇄ code'],
         `<p class="y-chinh">🎯 Six steps that keep a sequence diagram and its code in step: one use-case flow → design classes → one method signature per arrow → statements per frame → run and compare the trace → regenerate when the code changes.</p>
 <p>Steps 1–2 are Chapter 2 (<a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd11-2">2.O</a>): pick the main sequence and its alternatives from the use-case description and replace analysis objects by design classes. Step 3 is where the sequence and the class diagram meet: every arrow becomes a method, with parameters and return type (or exception), and that method must appear in the class diagram — the check committees run first. Step 4 is slide 5. Steps 5–6 are slides 6, 13 and 14: the trace is how you know the code still does what the picture says.</p>
 <table>
@@ -8580,7 +8580,7 @@ const L_cs3_2 = {
 </table>`),
     walkHead('cs3', 16, 24),
     walk('cs3', [
-      [16, 'Máy trạng thái Reservation đầy đủ',
+      [16, ['The complete Reservation state machine', 'Máy trạng thái Reservation đầy đủ'],
         `<p class="y-chinh">🎯 The whole machine: a choice at creation, two nested superstates — Holding Slot (the slot is blocked) containing Awaiting Use (cancellable) — entry/exit actions on four states, guards on three transitions, five final states, one of them (EXPIRED) a proposal.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/36b40b95045f5061e806bae8fe50fd2fb54a5ed0.svg" alt="Reservation (LabFlow) — the machine that ReservationMachines.java implements three ways" loading="lazy" /><p class="chu-thich">🧩 Reservation (LabFlow) — the machine that ReservationMachines.java implements three ways</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -8667,7 +8667,7 @@ EXPIRED --&gt; [*]
 <p><strong>Vì sao có hai trạng thái cha.</strong> Holding Slot gom ba trạng thái mà trong đó khoảng thời gian bị chặn với người khác; hành động exit <code>Release Slot</code> của nó vì thế chạy trên <em>mọi</em> lối ra — từ chối, huỷ, vắng mặt, hết hạn, check-out — mà không phải lặp lại trên năm mũi tên. Awaiting Use gom hai trạng thái mà chủ lượt đặt còn huỷ được; chuyển tiếp CANCEL chỉ vẽ một lần, đi ra từ trạng thái cha (chuyển tiếp gộp — aggregated transition, bài <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd12-3">2.R</a>). CHECKED_IN nằm trong Holding Slot nhưng ngoài Awaiting Use: ca vẫn bị giữ, nhưng không huỷ được nữa.</p>
 <p><strong>Entry và exit.</strong> CONFIRMED phát QR token khi vào và vô hiệu nó khi ra, nên không lối ra nào khỏi CONFIRMED để sót lại một token còn dùng được. CHECKED_IN mở và đóng phiên sử dụng theo cùng cách.</p>
 <p><strong>EXPIRED ⭐ là đề xuất</strong>: SRS liệt kê bảy trạng thái và không nói một yêu cầu còn chờ duyệt khi tới giờ bắt đầu thì sao. Thêm EXPIRED (sự kiện hẹn giờ <code>START_REACHED</code>) bịt lỗ hổng đó; nếu dùng, hãy thêm một luật nghiệp vụ và giá trị enum mới vào Report 3/4.</p>`],
-      [17, 'Thứ tự hành động: exit → effect → entry',
+      [17, ['The order of actions: exit → effect → entry', 'Thứ tự hành động: exit → effect → entry'],
         `<p class="y-chinh">🎯 When a transition fires: exit actions from the innermost active state outwards, up to (not including) the superstate shared by source and target; then the transition's own effect; then entry actions from the outside in, down to the target.</p>
 <div class="out">== A: big lab -&gt; approved -&gt; used<br>
 &nbsp;&nbsp;create [approval required] -&gt; PENDING_APPROVAL [entry Holding Slot/Hold Slot, entry PENDING_APPROVAL/Notify Lab Managers]<br>
@@ -8730,7 +8730,7 @@ EXPIRED --&gt; [*]
 <p>Đọc ba khối đầu của output. Ở kịch bản A, APPROVE ở yên trong Awaiting Use, nên không có gì của Holding Slot chạy: chỉ effect <code>Record Approver</code> và entry của CONFIRMED. SCAN_QR rời Awaiting Use nhưng vẫn trong Holding Slot: exit CONFIRMED, entry CHECKED_IN. CHECK_OUT rời Holding Slot: exit CHECKED_IN, exit Holding Slot, entry COMPLETED. Kịch bản B cho thấy guard sai (huỷ sau giờ bắt đầu ⇒ 409, không gì chạy) và một sự kiện bị cấm ở trạng thái kết thúc.</p>
 <p>Thứ tự không phải chi tiết vặt. Với CANCEL từ CONFIRMED, danh sách là <code>Invalidate QR Token</code>, <code>Release Slot</code>, rồi <code>Promote Waitlist</code>: lúc người kế tiếp trong danh sách chờ được mời, ca đã trống. Đảo lại thì lời mời gửi đi cho một ca vẫn đang bị giữ — đúng lỗi mà bộ test bắt được ở slide 23.</p>
 <p class="meo">🧠 Nói thành một câu: "ra thì cởi từ trong ra, làm việc, vào thì mặc từ ngoài vào" — như cởi áo khoác trước khi ra khỏi nhà, và mang dép sau khi bước vào.</p>`],
-      [18, 'Cách 1: enum + bảng chuyển (transition table)',
+      [18, ['Way 1: an enum + a transition table', 'Cách 1: enum + bảng chuyển (transition table)'],
         `<p class="y-chinh">🎯 Implementation 1: an <code>enum</code> of nodes that knows each state's parent, entry and exit; a list of rows, one per arrow; a 30-line engine that searches the current state and then its superstates, checks the guard and runs exit → effect → entry.</p>
 <pre class="trich"><code class="language-java">enum Status { PENDING_APPROVAL, CONFIRMED, CHECKED_IN, COMPLETED, CANCELLED, REJECTED, NO_SHOW, EXPIRED }
 enum Ev { APPROVE, REJECT, CANCEL, SCAN_QR, WINDOW_CLOSED, START_REACHED, CHECK_OUT }
@@ -8919,7 +8919,7 @@ final class Table {
 <p>Phần đặc tả dùng chung cho cả ba bản cài: các trạng thái như lưu trong CSDL, các sự kiện, các dữ kiện (facts) mà guard nhìn vào, và một ngoại lệ mà controller đổi thành 409. Bảng là dữ liệu: đọc bảng là đọc statechart, từng dòng. Bộ máy là đoạn code "khéo" duy nhất — tìm trạng thái cha chung (<code>common</code>) và đi hai đường theo đúng chiều.</p>
 <p>Trong entity JPA, cột trạng thái ánh xạ bằng <code>@Enumerated(EnumType.STRING)</code> để CSDL lưu tên chứ không lưu vị trí — sau này sắp lại enum cũng không âm thầm đổi nghĩa các dòng đã lưu. Khôi phục máy từ CSDL chỉ là <code>Node.valueOf(status.name())</code>; chú ý khôi phục <em>không</em> chạy hành động entry: QR token được phát khi lượt đặt thật sự vào CONFIRMED, không phải mỗi lần nạp lên.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): đây là cách cài khuyên dùng cho LabFlow (slide 21). Cùng các dòng đó in được statechart PlantUML cho Report 4 và làm dữ liệu cho test tham số hoá — bài tập 5 làm việc thứ nhất.</div>`],
-      [19, 'Cách 2: State pattern có trạng thái cha',
+      [19, ['Way 2: the State pattern with a parent state', 'Cách 2: State pattern có trạng thái cha'],
         `<p class="y-chinh">🎯 Implementation 2: one class per state; a superstate becomes an abstract superclass; an aggregated transition is written once in the superclass; entry chains call <code>super</code> first, exit chains call <code>super</code> last.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/fbdb5380611376d8ca3182514519c2c884a42cdc.svg" alt="State pattern for Reservation — superstates become abstract superclasses (ReservationMachines.java, part 2)" loading="lazy" /><p class="chu-thich">🧩 State pattern for Reservation — superstates become abstract superclasses (ReservationMachines.java, part 2)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -9236,7 +9236,7 @@ class StateMachineCtx implements ReservationMachine {                       // "
 <p>Mọi phương thức sự kiện trong <code>RState</code> mặc định ném lỗi, nên một trạng thái chỉ nhận đúng các sự kiện nó ghi đè — các cặp bị cấm có sẵn mà không tốn dòng nào. <code>AwaitingUse.cancel</code> là chuyển tiếp gộp: <code>PendingApproval</code> và <code>Confirmed</code> thừa kế nó. Hàm <code>go</code> của context tính <code>keep</code>, số tầng cha mà nguồn và đích cùng nằm trong (hai với APPROVE, một với SCAN_QR, không với CANCEL), và truyền cho <code>onExit</code>/<code>onEntry</code> để các tầng chung không bị rời ra rồi vào lại.</p>
 <p>Luật thứ tự thành luật viết code: trong <code>onEntry</code> gọi <code>super.onEntry</code> trước (ngoài trước trong), trong <code>onExit</code> gọi <code>super.onExit</code> sau cùng (trong trước ngoài). Ngược một chỗ thì chương trình vẫn biên dịch, vẫn chạy; chỉ một bài test trên danh sách hành động mới phát hiện — bài tập 6 cài sẵn đúng lỗi đó. Bản pattern theo sách (không có trạng thái cha) ở <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd14-5">bài 4.E</a>.</p>
 <div class="pitfall">Chọn sai lớp cha là lỗi kinh điển còn lại: nếu <code>CheckedIn extends AwaitingUse</code> thì nó thừa kế <code>cancel()</code> và một lượt đặt đã check-in lại huỷ được — một "lối lẻn" (sneak path) chỉ test "các cặp bị cấm" mới tìm ra.</div>`],
-      [20, 'Cách 3: Spring Statemachine (giới thiệu)',
+      [20, ['Way 3: Spring Statemachine (an introduction)', 'Cách 3: Spring Statemachine (giới thiệu)'],
         `<p class="y-chinh">🎯 Implementation 3, introduced only: Spring Statemachine configures the same machine with a DSL — states with <code>parent()</code>, entry/exit actions, <code>withExternal().source().target().event().guard().action()</code> — and reports a refused event as a result instead of throwing.</p>
 <pre class="trich"><code class="language-java">@Configuration
 @EnableStateMachine
@@ -9419,7 +9419,7 @@ class ReservationStateMachineConfig extends EnumStateMachineConfigurerAdapter&lt
 <p>Cấu hình trên theo đúng dáng API thật như tài liệu tham khảo Spring Statemachine 4.0 mô tả: một lớp <code>@Configuration @EnableStateMachine</code> kế thừa <code>EnumStateMachineConfigurerAdapter</code>, <code>withStates().initial(…).state(S, entryAction, exitAction)</code>, vùng lồng bằng <code>.and().withStates().parent(…)</code>, chuyển tiếp bằng <code>withExternal()</code>, và <code>Guard</code>/<code>Action</code> là interface hàm. Trong file này các kiểu đó là bản bắt chước tí hon để chương trình biên dịch và chạy được; trong dự án chúng đến từ <code>org.springframework.statemachine.*</code>.</p>
 <p>Hai sự thật quan trọng khi chọn nó. Một: sự kiện không được nhận thì không ném lỗi — kết quả mang một <code>ResultType</code> — <code>ACCEPTED</code>, <code>DENIED</code> hoặc <code>DEFERRED</code> — nên service phải tự kiểm nó (và trạng thái) rồi tự đổi lời từ chối thành 409, như hàm <code>fire</code> ở đây. Ở bản 4.x <code>sendEvent</code> là reactive; tài liệu ghi các hàm chặn (blocking) đã bị deprecate từ 3.0. Hai: tình trạng dự án — bài blog Spring ngày 21/04/2025 thông báo "Spring Statemachine 4.0.x will be the last open-source lines" (4.0.x là dòng mã nguồn mở cuối cùng), các bản sau chỉ dành cho khách trả phí Tanzu Spring, và kho GitHub đã được lưu trữ (archived) ngày 05/07/2026 với ghi chú "no longer maintained".</p>
 <div class="pitfall">Đừng đưa một thư viện không còn cập nhật mã nguồn mở vào đồ án mới chỉ để slide có "một framework". Nếu hội đồng hỏi, "một bảng chuyển 7 dòng và bộ test phủ đủ 56 cặp" là câu trả lời mạnh hơn.</div>`],
-      [21, 'So sánh ba cách cài',
+      [21, ['The three implementations compared', 'So sánh ba cách cài'],
         `<p class="y-chinh">🎯 The table reads best as data, the State pattern fits when each state carries a lot of its own logic, the DSL gives hierarchy for free but brings a dependency that is no longer maintained in open source — for LabFlow, choose the table.</p>
 <table>
 <thead><tr><th>Criterion</th><th>enum + table</th><th>State pattern</th><th>Spring Statemachine</th></tr></thead>
@@ -9450,7 +9450,7 @@ class ReservationStateMachineConfig extends EnumStateMachineConfigurerAdapter&lt
 </table>
 <p>Cuốn UML Distilled của Fowler (Chương 10) bàn đúng lựa chọn này với ba cách cài kinh điển — switch lồng nhau, State pattern và bảng trạng thái — và đánh đổi cũng y vậy: bảng dễ đối chiếu với sơ đồ nhất, pattern dễ thêm hành vi theo từng trạng thái nhất.</p>
 <p>Có những quy trình vượt quá mọi lựa chọn trên slide: kéo dài nhiều ngày, chờ nhiều người, cần hẹn giờ bền và lịch sử từng bước. Đó là địa hạt của workflow engine như Temporal hay Camunda — xem <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-6-workflow-engine">Kiến trúc phần mềm 9.6</a>. Một lượt đặt với bảy sự kiện không thuộc loại đó.</p>`],
-      [22, 'Kiểm thử máy trạng thái: phải phủ những gì',
+      [22, ['Testing a state machine: what must be covered', 'Kiểm thử máy trạng thái: phải phủ những gì'],
         `<p class="y-chinh">🎯 Coverage levels from weak to strong: every state, every transition, every false guard, every forbidden (state, event) pair, and the exact order of actions; for Reservation that is 8 × 7 = 56 pairs, 8 legal and 48 forbidden.</p>
 <p>The grid on the slide is the whole input space of the machine: rows are states, columns are events. Green cells are the 8 legal transitions; four of them have a guard, so each also needs a "guard false" case. The 48 red cells must all be refused. Most bugs in real state code are not in the green cells — those are what developers test by hand — but in the red ones: an event accepted where the diagram forbids it, a "sneak path".</p>
 <table>
@@ -9477,7 +9477,7 @@ class ReservationStateMachineConfig extends EnumStateMachineConfigurerAdapter&lt
 </tbody>
 </table>
 <div class="pitfall">Kết quả mong đợi phải viết tay từ statechart. Nếu sinh nó từ chính cái bảng đang test, một dòng sai sẽ tạo ra một kết quả mong đợi sai và test vẫn xanh — bạn đang test cái bảng với chính nó.</div>`],
-      [23, 'Bộ test tự viết, chạy thật trên cả ba cách',
+      [23, ['A hand-written test suite, really run on all three', 'Bộ test tự viết, chạy thật trên cả ba cách'],
         `<p class="y-chinh">🎯 A 40-line runner finds <code>@Test</code> methods by reflection; one contract test class checks creation, the 8 legal transitions, the 4 false guards and the 48 forbidden pairs on any implementation — 76 checks each, all green on the three, and it catches a seeded order bug.</p>
 <pre class="trich"><code class="language-java">@Retention(RetentionPolicy.RUNTIME) @Target(ElementType.METHOD) @interface Test {}
 
@@ -9678,7 +9678,7 @@ final class Runner {                                                       // t�
 <p>Đây là việc JUnit làm bên dưới: <code>@Test</code> là một annotation giữ tới lúc chạy, bộ chạy liệt kê các phương thức, sắp xếp chúng (thứ tự reflection không xác định), gọi từng cái và đếm lỗi. Contract test nhận hai factory — "khôi phục máy ở trạng thái S" và "tạo máy mới" — nên cùng một bài test chạy nguyên vẹn trên bộ máy bảng, State pattern và DSL kiểu Spring. Trong dự án thật các vòng lặp thành <code>@ParameterizedTest</code> của JUnit 5 với <code>@MethodSource</code>, báo cáo từng ca riêng.</p>
 <p>Output ở slide 17 kết thúc bằng kết quả: mỗi bản cài 76 đạt, và bộ máy bảng có lỗi cài sẵn (chạy effect trước các exit) trượt đúng 5 chuyển tiếp có cả exit lẫn effect. Chính dự án Spring Statemachine cũng có <code>StateMachineTestPlanBuilder</code> với các bước như <code>sendEvent(…)</code>, <code>expectStateChanged(…)</code>, <code>expectStates(…)</code> cho cùng mục đích.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): Report 5.1 (unit test) đòi ca kiểm thử cho từng chức năng. Lưới 56 cặp là danh sách có sẵn: mỗi cặp một dòng, kết quả mong đợi "chuyển sang X với các hành động …" hoặc "409", và contract test là phần tự động hoá đứng sau nó.</div>`],
-      [24, 'Lỗi mất điểm và checklist trước khi nộp',
+      [24, ['Mistakes that cost marks, and a checklist before you submit', 'Lỗi mất điểm và checklist trước khi nộp'],
         `<p class="y-chinh">🎯 Twelve mistakes, six per diagram type, that cost marks in PE answers and SDS reviews — and the lessons to go back to.</p>
 <p><strong>Sequence</strong>: a lifeline or method that is not in the class diagram; an actor talking directly to an entity, skipping the boundary/controller; a frame without a guard, or a guard that cannot become an expression; a missing return arrow when the value is used in a later step; <code>publishEvent</code> drawn as asynchronous, or the after-commit part not drawn at all; numbering that does not follow nesting (the children of 1.1 are 1.1.x).</p>
 <p><strong>State machine</strong>: a state named with a verb ("Approve" is an event); no initial state, or a final state with arrows going out; a guard without brackets or an action without a slash; the same exit action repeated on four arrows instead of a superstate; code that allows a transition the diagram forbids; and an event name on the statechart that does not match the message name on the sequence diagram.</p>
@@ -10995,7 +10995,7 @@ const L_cs4_1 = {
 <p>Không lặp lại ở đây: SOLID và các pattern GoF (Chương 4, <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd15-1">4.F SOLID</a>), clean/hexagonal architecture và DDD (<a href="/courses/software-architecture/learn?lessonSlug=swarch-5-1-hexagonal">khoá Kiến trúc phần mềm, Chương 5</a>).</p>`),
     walkHead('cs4', 1, 14),
     walk('cs4', [
-      [1, 'Từ COMET tới Spring Boot',
+      [1, ['From COMET to Spring Boot', 'Từ COMET tới Spring Boot'],
         `<p class="y-chinh">🎯 Cover: from boundary/control/entity to <code>@RestController</code>/<code>@Service</code>/<code>@Entity</code>, through robustness analysis, layers, packages and a hand-written DI container, ending with coupling and cohesion as measured numbers and layer rules checked automatically.</p>
 <p>The committee of a capstone defence rarely asks "what is a control object?". They ask "your SDS shows a <code>ReservationCoordinator</code>; where is it in the code?", "why does this controller call the repository directly?", "why are your packages organised like this?". Those are questions about the <em>bridge</em> between analysis and code, and this deck is about that bridge.</p>
 <p>The running example is the LabFlow reservation module (Lab, Reservation, Waitlist), the same one your Report 3/4 describe.</p>
@@ -11004,7 +11004,7 @@ const L_cs4_1 = {
 <p>Hội đồng bảo vệ đồ án ít khi hỏi "đối tượng control là gì?". Họ hỏi "SDS của em có <code>ReservationCoordinator</code>, nó nằm đâu trong code?", "sao controller này gọi thẳng repository?", "sao gói của em chia thế này?". Đó là câu hỏi về <em>cây cầu</em> giữa phân tích và code, và deck này nói đúng về cây cầu đó.</p>
 <p>Ví dụ xuyên suốt là module đặt phòng của LabFlow (Lab, Reservation, Waitlist) — đúng phần Report 3/4 của bạn mô tả.</p>
 <p class="meo">🧠 Một câu để nhớ: stereotype COMET là <em>vai</em>; lớp Spring là <em>chỗ cài vai đó</em>. Một vai có thể nằm trong hai lớp, và có lớp không đóng vai nào.</p>`],
-      [2, 'Deck này nối gì với gì',
+      [2, ['What this deck connects', 'Deck này nối gì với gì'],
         `<p class="y-chinh">🎯 The deck continues the COMET path — use case → analysis classes → interaction and state models → architecture — one step further, into Spring Boot code.</p>
 <p>The five boxes on the slide are lessons you already have: use cases (<a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd7-1">2.A–2.C</a>), object structuring into boundary/control/entity (<a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd10-1">2.I–2.M</a>), sequence and statecharts (2.N–2.U), architecture and subsystems (Chapter 3). The red box is new: the code.</p>
 <table>
@@ -11033,7 +11033,7 @@ const L_cs4_1 = {
 </table>
 <p>Phần <strong>không</strong> dạy lại: SOLID và GoF (Chương 4), clean/hexagonal và DDD (khoá Kiến trúc phần mềm, Chương 5–7). Chỗ nào cần, bài dẫn link sang đó.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): Report 3 (SRS) chứa use case; Report 4 (SDS) chứa package diagram (mục 1.2), class diagram và sequence (mục 2.x). Deck này là phần lập luận nối hai tài liệu đó với repository code.</div>`],
-      [3, 'Ánh xạ stereotype COMET → Spring Boot',
+      [3, ['Mapping COMET stereotypes → Spring Boot', 'Ánh xạ stereotype COMET → Spring Boot'],
         `<p class="y-chinh">🎯 Each COMET object category (Gomaa §8.3) has a usual home in a Spring Boot back-end; the table is a starting point, not a law.</p>
 <p>Gomaa structures analysis objects into four groups: boundary (user interaction, proxy, device I/O), entity, control (coordinator, state dependent control, timer) and application logic (business logic, algorithm, service). The slide puts a LabFlow example and the usual Spring part next to each one:</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/552ce2cb46dd75cdf7b6bfcb6e4513e51a253083.svg" alt="COMET roles mapped to Spring Boot parts (slide 3)" loading="lazy" /><p class="chu-thich">🧩 COMET roles mapped to Spring Boot parts (slide 3)</p></div>
@@ -11114,7 +11114,7 @@ EN ..&gt; C7 : &lt;&lt;implemented by&gt;&gt;
 <li><strong>Entity</strong> → lớp <code>@Entity</code> (JPA) cộng một <code>Repository</code>, đóng đúng vai Gomaa gọi là <em>database wrapper</em> (lớp bọc CSDL, §15.6, bài <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd19-2">3.I</a>).</li>
 </ul>
 <p class="meo">🧠 Đọc bảng từ trái sang phải khi đang phân tích ("đối tượng này sẽ thành…") và từ phải sang trái khi đọc ngược một repo có sẵn để viết Report 4.</p>`],
-      [4, 'Chỗ KHÔNG khớp 1-1',
+      [4, ['Where it does NOT match 1-to-1', 'Chỗ KHÔNG khớp 1-1'],
         `<p class="y-chinh">🎯 Six places where analysis roles and Spring classes do not match one-to-one — knowing them is what makes your mapping defensible.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/94fbc971199ab9ccf077304c7cdfdde0851a74b8.svg" alt="Where the mapping is not one-to-one (slide 4)" loading="lazy" /><p class="chu-thich">🧩 Where the mapping is not one-to-one (slide 4)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -11175,7 +11175,7 @@ note bottom of GlobalExceptionHandler : no COMET stereotype
 <li><strong>Timer bị nhân bản</strong> khi chạy hai bản ứng dụng: <code>@Scheduled</code> chạy ở cả hai, nên việc chỉ được chạy một lần cần khoá (thư viện kiểu ShedLock, hoặc khoá dòng trong CSDL).</li>
 </ol>
 <div class="pitfall">Vẽ <code>«control» ReservationController</code> trong class diagram phân tích là trộn hai mô hình. Giữ stereotype COMET ở mô hình phân tích, tên lớp Spring thật ở mô hình thiết kế.</div>`],
-      [5, 'Robustness analysis: bốn luật nối',
+      [5, ['Robustness analysis: four connection rules', 'Robustness analysis: bốn luật nối'],
         `<p class="y-chinh">🎯 A robustness diagram is the object picture of ONE use case drawn with actor, boundary, control and entity, and four connection rules decide which links are legal.</p>
 <p>The boundary/control/entity idea comes from Ivar Jacobson (the Objectory process, later the book <em>Object-Oriented Software Engineering</em>); Doug Rosenberg's ICONIX process made the diagram popular and recommends drawing it <em>before</em> the sequence diagram. It is not one of the standard UML diagrams — it is a communication-style diagram that uses three stereotypes.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/f2be44e92a79ed8832ba8e18510bdc35af355734.svg" alt="Robustness connection rules (slide 5)" loading="lazy" /><p class="chu-thich">🧩 Robustness connection rules (slide 5)</p></div>
@@ -11236,7 +11236,7 @@ note bottom of Entity : entity talks only to controls
 </table>
 <p>Boundary và entity là <strong>danh từ</strong>, control là <strong>động từ</strong>; danh từ không bao giờ nói thẳng với danh từ. Gomaa không dùng chữ "robustness", nhưng các bước Ch.8–9 của ông (tìm đối tượng B/C/E từ use case rồi vẽ communication diagram) chính là cùng một việc.</p>
 <p class="meo">🧠 "Actor–Boundary–Control–Entity" là một chuỗi: được bước một nấc hoặc đi lại giữa các control, không bao giờ nhảy hai nấc.</p>`],
-      [6, 'Robustness diagram — use case Đặt phòng lab',
+      [6, ['The robustness diagram of the Book a lab room use case', 'Robustness diagram — use case Đặt phòng lab'],
         `<p class="y-chinh">🎯 The robustness diagram of "Reserve Lab": every path from the student to Lab or Reservation passes through a control, and the external mail server only touches its proxy.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/16b66c4d7d019e7a8c89007a53ad366db980e1b9.svg" alt="Robustness diagram — Reserve Lab (slide 6)" loading="lazy" /><p class="chu-thich">🧩 Robustness diagram — Reserve Lab (slide 6)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -11311,7 +11311,7 @@ EP -- MS
 <p>Đường đỏ nét đứt trên slide, Wizard → Reservation, phạm luật "boundary không bao giờ nói với entity". Trong code, đó là màn hình tự ghi CSDL — không kiểm luật, không kiểm trùng giờ, không báo ai. Đúng loại lỗi mà các luật này sinh ra để bắt, vào lúc sửa chỉ tốn một lần tẩy.</p>
 <div class="pitfall">Robustness diagram chỉ có một control ("ReservationManager") là dấu hiệu use case chưa được phân tích: mỗi động từ trong chuỗi chính thường thành một control riêng.</div>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): bốn control này ở slide 22 trở thành <code>ReservationPolicy</code> (kiểm luật), <code>existsActiveOverlap</code> + ràng buộc CSDL (kiểm trống), <code>ReservationService.create</code> (tạo) và một lời gọi gửi thông báo.</div>`],
-      [7, 'Từ robustness tới phân tầng',
+      [7, ['From robustness to layers', 'Từ robustness tới phân tầng'],
         `<p class="y-chinh">🎯 Gomaa's own server design (§15.5.2) already has the shape of a Spring Boot back-end: coordinator on top, business logic in the middle, database wrappers at the bottom.</p>
 <p>In the Banking System case study, the Banking Service "is designed using the layers of abstraction pattern": database wrapper objects at the lowest level, business logic objects above them, and on top a coordinator that offers one façade to clients and delegates each request. Put Spring names on the same boxes and you get the familiar stack:</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/1a89004966262e8386c10ca91bda93f1e6f13e17.svg" alt="Layers of abstraction: Gomaa 15.5.2 vs Spring Boot (slide 7)" loading="lazy" /><p class="chu-thich">🧩 Layers of abstraction: Gomaa 15.5.2 vs Spring Boot (slide 7)</p></div>
@@ -11382,7 +11382,7 @@ S3 -down-&gt; S4
 </table>
 <p>Gomaa §12.3.1 phân biệt phân cấp <strong>chặt</strong> (strict — mỗi tầng chỉ gọi tầng ngay dưới) và phân cấp <strong>lỏng</strong> (flexible — được nhảy tầng). Dự án Spring thường chọn: lỏng giữa service và entity, nhưng chặt giữa controller và repository.</p>
 <p class="meo">🧠 Robustness diagram đã chứa sẵn các tầng: boundary bên trái, control ở giữa, entity bên phải. Xoay hình 90° là ra chồng tầng.</p>`],
-      [8, 'Luật phụ thuộc giữa các tầng',
+      [8, ['The dependency rule between layers', 'Luật phụ thuộc giữa các tầng'],
         `<p class="y-chinh">🎯 Write the layer rules as a short list of allowed and forbidden dependencies, each with its reason — the reason is what you say at the defence.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/3547e90860a6bb308d0e1eb992d847bd3ca27f49.svg" alt="Dependency rules between layers (slide 8)" loading="lazy" /><p class="chu-thich">🧩 Dependency rules between layers (slide 8)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -11604,7 +11604,7 @@ CA ..&gt; CM
 <li><strong>Theo tính năng</strong> (by feature): mỗi gói là một module. Mũi tên giờ nói điều có thật: waitlist dựa vào reservation, reservation dựa vào catalog, ai cũng dùng common.</li>
 </ul>
 <p class="meo">🧠 Hỏi "nếu bỏ tính năng waitlist thì phải sửa mấy gói?" — theo tầng: bốn, theo tính năng: một.</p>`],
-      [10, 'Chia gói cho LabFlow',
+      [10, ['Splitting LabFlow into packages', 'Chia gói cho LabFlow'],
         `<p class="y-chinh">🎯 LabFlow uses package-by-feature (SDS 1.2): one package per module, controller/service/repository/entity/dto inside, and modules talk only through each other's services.</p>
 <table>
 <thead><tr><th>Criterion</th><th>By layer</th><th>By feature</th></tr></thead>
@@ -11713,7 +11713,7 @@ reservation ..&gt; common
 <p>Luật nối module là bản "liên gói" của slide 8: <code>waitlist</code> gọi <code>ReservationService</code>, không bao giờ gọi <code>ReservationRepository</code>. Một ứng dụng triển khai một khối, có các module giữ ranh giới như vậy, chính là thứ khoá kiến trúc gọi là <a href="/courses/software-architecture/learn?lessonSlug=swarch-3-2-modular-monolith">modular monolith (3.2)</a> — đúng câu SDS dùng để tả LabFlow.</p>
 <div class="pitfall">Chia theo tính năng mà lớp nào cũng <code>public</code> thì chỉ được cái thư mục, không được ranh giới. Lợi ích đến từ việc để repository và entity ở phạm vi gói (package-private) khi được, và kiểm luật tự động.</div>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): ở Report 4 §1.2.1, vẽ sơ đồ này bằng tên gói thật, rồi bảng "No · Package · Description" — và thêm một câu nêu luật "các module chỉ gọi nhau qua service".</div>`],
-      [11, 'IoC và DI: ai gọi new?',
+      [11, ['IoC and DI: who calls new?', 'IoC và DI: ai gọi new?'],
         `<p class="y-chinh">🎯 Inversion of Control: a class no longer creates its collaborators; Dependency Injection: it receives them, usually through its constructor, and one place — the composition root — wires everything.</p>
 <p>The program below shows both versions. The hard-wired service builds a <code>PostgresReservationRepository</code> and reads the real clock, so on a machine without a database it cannot even run, and the opening-hours rule cannot be tested at 23h without waiting until 23h. The injected service depends on two interfaces; <code>main</code> gives it an in-memory repository and a fixed clock.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/9cbf20b1557b4df6a2bb68ea8256cc98b6b9bdf7.svg" alt="Before and after dependency injection (slide 11)" loading="lazy" /><p class="chu-thich">🧩 Before and after dependency injection (slide 11)</p></div>
@@ -11914,7 +11914,7 @@ rows in repository: [LAB-A1 @ 9h]</div>
 <p>Dòng thứ hai và thứ ba là thành quả: cùng một service, hai đồng hồ cố định, cả hai nhánh của luật giờ mở cửa được test trong một mili-giây. Thuật ngữ "Dependency Injection" do Martin Fowler đặt trong bài viết tháng 1/2004 về các container IoC.</p>
 <p class="meo">🧠 Tìm chữ <code>new</code> một cộng sự bên trong service: mỗi chỗ là một nơi bài test không với tới.</p>
 <p>Đây là DIP trong SOLID khi đem ra dùng (Chương 4, <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd15-1">4.F</a>); ở đây ta xem cơ chế, không học lại nguyên tắc.</p>`],
-      [12, 'Container tí hon: bốn việc phải làm',
+      [12, ['A tiny container: four jobs to do', 'Container tí hon: bốn việc phải làm'],
         `<p class="y-chinh">🎯 An IoC container needs only four ideas: a binding table, a singleton cache, a "being created" path to catch cycles, and reflection to read and call the constructor.</p>
 <p>Writing <code>new ReservationController(new ReservationService(new JpaReservationRepository(), new ReservationPolicy()))</code> by hand works for five classes and becomes painful at fifty. A container does that wiring for you: you ask for the controller, it figures out the rest. Here is a complete one, about 50 lines of plain Java:</p>
 <pre class="trich"><code class="language-java">static class Container {
@@ -12081,7 +12081,7 @@ stop
 <li><strong>Reflection</strong>: <code>getDeclaredConstructors()</code> và <code>getParameterTypes()</code> cho biết constructor cần gì; mỗi tham số được giải bằng một lời gọi <code>get</code> đệ quy, rồi <code>newInstance(args)</code> gọi constructor.</li>
 </ol>
 <p class="meo">🧠 Container là một phép duyệt sâu (depth-first) trên đồ thị phụ thuộc, dựng lá trước.</p>`],
-      [13, 'Container tí hon chạy thật',
+      [13, ['The tiny container really running', 'Container tí hon chạy thật'],
         `<p class="y-chinh">🎯 Four real runs: wiring the reservation module (leaves first, one shared service), a missing binding, a constructor cycle, and the cycle broken by extracting a class.</p>
 <p>The LabFlow classes it builds — no annotation, no framework, just constructors:</p>
 <pre class="trich"><code class="language-java">interface ReservationRepository { int count(); }
@@ -12272,7 +12272,7 @@ note right of S : created once (singleton)\\nrc.service == rp.service is true
 <li>Lần 3–4: vòng constructor không bao giờ dựng được. Cách sửa là đổi thiết kế — waitlist chỉ cần biết "khung giờ còn trống không?", nên câu hỏi đó thành lớp <code>SlotAvailability</code>.</li>
 </ul>
 <div class="pitfall">Gỡ vòng bằng cách đổi một bên sang tiêm qua field hay setter thì lỗi biến mất nhưng vòng vẫn nằm trong thiết kế. Sửa phụ thuộc, đừng sửa kiểu tiêm.</div>`],
-      [14, 'Spring container làm gì thêm',
+      [14, ['What the Spring container does on top', 'Spring container làm gì thêm'],
         `<p class="y-chinh">🎯 Spring's container does the same four things plus discovery, qualifiers, more scopes, life-cycle callbacks, proxies and configuration — and since Spring Boot 2.6 it refuses circular references by default.</p>
 <table>
 <thead><tr><th>Job</th><th>Tiny container</th><th>Spring</th></tr></thead>
@@ -12402,7 +12402,7 @@ const L_cs4_2 = {
 </table>`),
     walkHead('cs4', 15, 24),
     walk('cs4', [
-      [15, 'Đo coupling: fan-in, fan-out, Ca, Ce, I',
+      [15, ['Measuring coupling: fan-in, fan-out, Ca, Ce, I', 'Đo coupling: fan-in, fan-out, Ca, Ce, I'],
         `<p class="y-chinh">🎯 Coupling can be counted: fan-in/fan-out per class, and per package Martin's Ca (incoming), Ce (outgoing) and instability I = Ce / (Ca + Ce).</p>
 <ul>
 <li><strong>Class level</strong>: fan-out = how many other classes this class uses; fan-in = how many classes use it. The terms go back to Henry &amp; Kafura (1981), who measured information flow between procedures.</li>
@@ -12497,7 +12497,7 @@ note bottom of catalog : Ca = 4 (Reservation, ReservationPolicy,\\nReservationSe
 }</code></pre>
 <div class="pitfall">Công cụ không đếm giống nhau: có công cụ đếm Ce là số lớp bên ngoài <em>bị dùng</em> thay vì số lớp bên trong <em>đi dùng</em>. Hai công cụ có thể in Ce khác nhau cho cùng một code. Khi báo một con số, nói rõ cách đếm.</div>
 <p class="meo">🧠 "Ca = ai đến với tôi (Come), Ce = tôi đi ra với ai (Exit)."</p>`],
-      [16, 'Đo cohesion: LCOM của CK và Henderson-Sellers',
+      [16, ['Measuring cohesion: LCOM by CK and by Henderson-Sellers', 'Đo cohesion: LCOM của CK và Henderson-Sellers'],
         `<p class="y-chinh">🎯 Lack of Cohesion of Methods (LCOM) looks at which methods share which fields: Chidamber &amp; Kemerer count disjoint vs sharing method pairs; Henderson-Sellers' LCOM* averages how many methods use each field.</p>
 <ul>
 <li><strong>CK 1994</strong>: take every pair of methods. P = pairs that use no field in common; Q = pairs that share at least one. <strong>LCOM = P − Q if P &gt; Q, otherwise 0</strong>. An integer with no upper bound; 0 means "cohesive enough".</li>
@@ -12596,7 +12596,7 @@ static void lcom(String cls, List&lt;String&gt; fields, List&lt;Method&gt; ms) {
         cls, mCount, fields.size(), p, q, ck, f2(hs), groups(ms));
 }</code></pre>
 <div class="pitfall">Quy ước làm đổi con số: có tính constructor, getter, setter là method hay không. Deck này loại chúng ra (getter chạm đúng một trường, tính vào thì entity nào cũng trông rời rạc). Ghi quy ước ngay cạnh con số.</div>`],
-      [17, 'Mô hình LabFlow để đo',
+      [17, ['The LabFlow model used for the measurements', 'Mô hình LabFlow để đo'],
         `<p class="y-chinh">🎯 The model is a class diagram written as data: 19 classes in 5 packages, each with its package, an abstract flag and the classes it depends on.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/21eb2173d7b74ceb83e5fc36cc060831e518abd1.svg" alt="The measured LabFlow model: package dependencies (slide 17)" loading="lazy" /><p class="chu-thich">🧩 The measured LabFlow model: package dependencies (slide 17)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -12765,7 +12765,7 @@ static void sdp(Map&lt;String, Double&gt; inst) {
     }
 }</code></pre>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): mô hình bám SDS 1.2 (gói reservation, waitlist, catalog, notification, common). Khi đã có repository, các công cụ như phân tích phụ thuộc của IntelliJ hay ArchUnit có thể lấy danh sách phụ thuộc từ lớp thật.</div>`],
-      [18, 'Kết quả đo gói và nguyên tắc phụ thuộc ổn định',
+      [18, ['Package results and the stable dependencies principle', 'Kết quả đo gói và nguyên tắc phụ thuộc ổn định'],
         `<p class="y-chinh">🎯 Measured: common and notification are stable (I = 0), waitlist is fully unstable (I = 1), every dependency goes towards stability — until one change makes catalog depend on reservation.</p>
 <p>The experiment: the lab detail page wants to show upcoming bookings, so someone adds a call from <code>CatalogService</code> to <code>ReservationService</code>:</p>
 <pre class="trich"><code class="language-java">find("CatalogService").deps().add("ReservationService");</code></pre>
@@ -12902,7 +12902,7 @@ C ..&gt; M
 <li>Sau thay đổi, catalog (I = 0.20) phụ thuộc reservation (I = 0.67): chương trình in <strong>VIOLATES SDP</strong>, và catalog ⇄ reservation giờ là một vòng giữa gói. Cách sửa: đảo phụ thuộc (catalog khai một interface, reservation cài nó), hoặc để front-end gọi API reservation cho trang đó.</li>
 </ul>
 <p class="meo">🧠 SDP trong một hình: mũi tên đi xuống dốc, từ I cao về I thấp.</p>`],
-      [19, 'Kết quả LCOM: ba lớp, ba câu chuyện',
+      [19, ['LCOM results: three classes, three stories', 'Kết quả LCOM: ba lớp, ba câu chuyện'],
         `<p class="y-chinh">🎯 Three classes, three readings: the Reservation entity has CK = 0 but LCOM* = 0.80; ReservationService is one block; LabFlowManager hides three classes (CK = 9, 3 groups).</p>
 <pre class="trich"><code class="language-java">lcom("Reservation", List.of("status", "timeRange", "rejectReason", "approvedBy", "purpose"), List.of(
     m("confirm", "status"), m("reject", "status", "rejectReason", "approvedBy"), m("cancel", "status"),
@@ -13019,7 +13019,7 @@ LabFlowManager ..&gt; EmailClient : split
 @enduml</code></pre></details>
 <p>"groups" là số nhóm method nối với nhau qua trường dùng chung — ý tưởng của LCOM4 (Hitz &amp; Montazeri), ở đây là bản rút gọn chỉ xét trường chung. Khi số nhóm &gt; 1, mỗi nhóm là một ứng viên thành lớp riêng.</p>
 <div class="pitfall">Chỉ nhìn LCOM* thì entity kết dính (0.80) và god class (0.85) đứng sát nhau. Đừng bao giờ tách lớp vì một con số: đọc CK, LCOM* và số nhóm cùng lúc, rồi mở code ra xem.</div>`],
-      [20, 'Kiểm luật tầng tự động — ArchUnit tí hon',
+      [20, ['Checking the layer rule automatically: a tiny ArchUnit', 'Kiểm luật tầng tự động — ArchUnit tí hon'],
         `<p class="y-chinh">🎯 A tiny ArchUnit-style checker: import the classes, find each class's dependencies by reflection, check four layer rules — it catches the deliberate violation and the build goes red, then green after the fix.</p>
 <p>The code under test, with the deliberate violation (<code>ReservationStatsController</code> injects the repository "to save time"). In a real project these annotations come from Spring (<code>org.springframework.stereotype</code>, <code>org.springframework.web.bind.annotation</code>) and JPA (<code>jakarta.persistence</code>); here they are stand-ins declared in the same file:</p>
 <pre class="trich"><code class="language-java">@Entity static class Reservation { String status; }
@@ -13214,7 +13214,7 @@ ReservationStatsController -[#DC2626]-&gt; ReservationRepository : violation
 <li>Giới hạn, nói thật: bộ kiểm này chỉ thấy chữ ký (trường, tham số constructor và method, kiểu trả về). ArchUnit thật nạp <strong>bytecode</strong> nên thấy cả lời gọi trong thân method; khoá kiến trúc dùng nó ở bài <a href="/courses/software-architecture/learn?lessonSlug=swarch-5-4-archunit">5.4</a>.</li>
 </ul>
 <p class="meo">🧠 Luật không được chạy chỉ là mong ước. Đưa nó vào bộ test và để CI nói "không".</p>`],
-      [21, 'Lát cắt Reservation (1): UC → robustness → sequence',
+      [21, ['The Reservation slice (1): UC → robustness → sequence', 'Lát cắt Reservation (1): UC → robustness → sequence'],
         `<p class="y-chinh">🎯 One feature, cut vertically: the use case Reserve Lab, its robustness diagram (slide 6), and the sequence diagram where the robustness roles get their Spring class names.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/a2b0ed132b6e9ef21794b2a08abd646431de3773.svg" alt="Slice step 1 — use case Reserve Lab (slide 21)" loading="lazy" /><p class="chu-thich">🧩 Slice step 1 — use case Reserve Lab (slide 21)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -13327,7 +13327,7 @@ W --&gt; Student : show result / offer waitlist
 @enduml</code></pre></details>
 <p>Mỗi lifeline là một vai trong robustness diagram: wizard và controller là boundary, service là coordinator, <code>Reservation</code> là entity (và tự giữ việc đổi trạng thái <code>submit</code>), repository là database wrapper. Fragment <code>alt</code> chính là nhánh thay thế 3a.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): sequence Create Reservation trong SDS còn có idempotency key, policy validator, kiểm năng lực (competency), audit và sự kiện outbox; lát cắt này chỉ giữ bộ xương để bước nào cũng lần về được use case.</div>`],
-      [22, 'Lát cắt Reservation (2): package → code',
+      [22, ['The Reservation slice (2): package → code', 'Lát cắt Reservation (2): package → code'],
         `<p class="y-chinh">🎯 The end of the slice: every analysis role becomes a class in <code>com.labflow.reservation</code>, and the code runs the main sequence, the 3a alternative and the approval guard.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/c8090c1afc196eac7782f4c7a7a02305105ce494.svg" alt="Slice step 4–5 — classes in com.labflow.reservation (slide 22)" loading="lazy" /><p class="chu-thich">🧩 Slice step 4–5 — classes in com.labflow.reservation (slide 22)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -13616,7 +13616,7 @@ manager re-approves #1 &nbsp;: HTTP 409 {error:"cannot approve a CONFIRMED reser
 <li>Lần duyệt thứ hai bị điều kiện canh trong <code>Reservation.approve()</code> từ chối — máy trạng thái của deck CS3 / bài <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd12-1">2.P</a> nằm cạnh trạng thái.</li>
 </ul>
 <div class="pitfall">Kiểm trùng bằng Java chỉ là gợi ý: hai request cùng lúc có thể cùng lọt qua. Chốt cuối là CSDL — ràng buộc <code>EXCLUDE USING gist</code> trong SDS từ chối lần chèn thứ hai và service đổi lỗi đó thành 409.</div>`],
-      [23, 'Clean / hexagonal: một slide rồi sang khoá kiến trúc',
+      [23, ['Clean / hexagonal: one slide, then on to the architecture course', 'Clean / hexagonal: một slide rồi sang khoá kiến trúc'],
         `<p class="y-chinh">🎯 Hexagonal (Alistair Cockburn), Onion (Jeffrey Palermo, 2008) and Clean Architecture (Robert C. Martin, 2012) share one rule: dependencies point inwards, so the business core knows nothing about Spring, JPA or HTTP.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/8a05455ed4a93cf9f551c801349de07c9a3d3b1e.svg" alt="Ports and adapters in one picture (slide 23)" loading="lazy" /><p class="chu-thich">🧩 Ports and adapters in one picture (slide 23)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -13667,7 +13667,7 @@ JpaReservationStore ..|&gt; ReservationStore
 <p>Khác biệt với phân tầng ở slide 7 nằm ở một mũi tên. Khi phân tầng, service phụ thuộc <code>ReservationRepository</code>, một interface của Spring Data. Với hexagonal, lõi <em>tự khai</em> cổng (port) <code>ReservationStore</code> nó cần, và một adapter JPA bên ngoài lõi cài cổng đó — phụ thuộc bị đảo chiều.</p>
 <p>Deck này cố ý dừng ở đây. Phần đầy đủ, có code Spring Boot, nằm ở khoá Kiến trúc phần mềm: <a href="/courses/software-architecture/learn?lessonSlug=swarch-5-1-hexagonal">5.1 Ports and adapters</a> · <a href="/courses/software-architecture/learn?lessonSlug=swarch-5-2-onion-clean">5.2 Onion và Clean</a> · <a href="/courses/software-architecture/learn?lessonSlug=swarch-5-3-spring-hexagonal">5.3 Hexagonal trong Spring Boot</a> · <a href="/courses/software-architecture/learn?lessonSlug=swarch-5-4-archunit">5.4 ArchUnit</a> · <a href="/courses/software-architecture/learn?lessonSlug=swarch-5-5-khi-nao-qua-tay">5.5 Khi nào là quá tay</a>.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): với SEP490, phân tầng + chia gói theo tính năng + luật tầng tự động là đủ và bảo vệ được. Hexagonal chỉ đáng khi lõi nghiệp vụ dày; nói đúng câu đó nếu hội đồng hỏi "sao không dùng clean architecture?".</div>`],
-      [24, 'Tóm tắt và checklist cho Report 4',
+      [24, ['Summary and a checklist for Report 4', 'Tóm tắt và checklist cho Report 4'],
         `<p class="y-chinh">🎯 Six ideas to keep, and six boxes to tick before you submit Report 4.</p>
 <ul>
 <li>Stereotypes are roles, Spring classes are where the roles live — one role may become two classes.</li>
@@ -14674,14 +14674,14 @@ const L_cs5_1 = {
 <p>Không lặp lại ở đây: lịch sử, C4 và ADR (⭐ CS.1), class diagram ↔ JPA (⭐ CS.2), sequence/state → code → test (⭐ CS.3), COMET → Spring và DI (⭐ CS.4), GoF + SOLID (<a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd14-1">Chương 4</a>).</p>`),
     walkHead('cs5', 1, 11),
     walk('cs5', [
-      [1, 'SWD392 trong đồ án SEP490 và phỏng vấn',
+      [1, ['SWD392 in the SEP490 capstone and in interviews', 'SWD392 trong đồ án SEP490 và phỏng vấn'],
         `<p class="y-chinh">🎯 Cover: SWD392 seen from two places where it is actually used — the SEP490 capstone documents and the job interview.</p>
 <p>The deck has 24 slides in three parts: where each diagram belongs in the reports (slides 3–11), a 15-minute design method worked end to end (12–18), and a bank of 36 interview questions (19–24). Everything is tagged ⭐ because it is extra material; the PlantUML diagrams and Java programs in these notes are real and runnable.</p>
 <p class="meo">🧠 Read the deck with your own capstone open next to it: every table here should end up as a tick or a fix in your Report 3 or Report 4.</p>`,
         `<p class="y-chinh">🎯 Slide bìa: nhìn SWD392 từ hai chỗ nó thật sự được dùng — hồ sơ đồ án SEP490 và buổi phỏng vấn xin việc.</p>
 <p>Deck có 24 slide chia ba phần: mỗi sơ đồ nằm ở đâu trong báo cáo (slide 3–11), phương pháp thiết kế trong 15 phút làm trọn một đề (12–18), và ngân hàng 36 câu phỏng vấn (19–24). Slide nào cũng gắn ⭐ vì là phần thêm; sơ đồ PlantUML và chương trình Java trong bài đều dựng/chạy thật.</p>
 <p class="meo">🧠 Đọc deck với hồ sơ đồ án của chính bạn mở bên cạnh: mỗi bảng ở đây nên biến thành một dấu tích hoặc một chỗ cần sửa trong Report 3 hay Report 4.</p>`],
-      [2, 'Deck này gồm ba phần',
+      [2, ['This deck has three parts', 'Deck này gồm ba phần'],
         `<p class="y-chinh">🎯 Three parts — documents, a design method, interview questions — and an explicit list of what is NOT taught again because other ⭐ decks already cover it.</p>
 <table>
 <thead><tr><th>Part</th><th>Slides</th><th>Outcome</th></tr></thead>
@@ -14704,7 +14704,7 @@ const L_cs5_1 = {
 </table>
 <p>Chỗ deck này chỉ dẫn chiếu: ⭐ CS.1 (lịch sử, C4, ADR), ⭐ CS.2 (class ↔ Java ↔ JPA ↔ CSDL), ⭐ CS.3 (sequence và máy trạng thái → code → test), ⭐ CS.4 (COMET → Spring, DI, đo coupling), và Chương 4 cho từng pattern GoF và nguyên tắc SOLID (<a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd15-1">4.F SOLID</a>).</p>
 <div class="pitfall">Câu trả lời phỏng vấn chép từ danh sách nghe như học thuộc ngay sau một câu hỏi vặn. Vì vậy mỗi câu ở phần C đều kèm "câu đào sâu" và một ví dụ LabFlow — điểm nằm ở đó.</div>`],
-      [3, 'Bộ hồ sơ SEP490 và chỗ của SWD392',
+      [3, ['The SEP490 dossier, and where SWD392 fits', 'Bộ hồ sơ SEP490 và chỗ của SWD392'],
         `<p class="y-chinh">🎯 Of the seven SEP490 reports, two are pure SWD392: Report 3 (requirements) and Report 4 (design). Report 5 (tests) and Report 7 (final report) reuse them.</p>
 <table>
 <thead><tr><th>Report</th><th>Name</th><th>Contains</th><th>SWD392</th></tr></thead>
@@ -14735,7 +14735,7 @@ const L_cs5_1 = {
 </table>
 <p>Tên theo bộ SEP490 mà hồ sơ LabFlow dùng. Hai slide sau chép mục lục của chính hai file mẫu của môn <code>Report3_Software_Requirement_Specification</code> và <code>Report4_Software_Design_Document</code> (thư mục Report_Templates-20250104).</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): Report 3 có nhiều phiên bản theo iteration (v0.9 yêu cầu tổng thể, rồi mỗi iteration thêm đặc tả UC và màn hình); Report 4 đi cùng nhịp đó, nên mỗi iteration thêm class + sequence cho các tính năng đã code trong iteration ấy.</div>`],
-      [4, 'Report 3 (SRS): sơ đồ nằm ở mục nào',
+      [4, ['Report 3 (SRS): which section holds the diagrams', 'Report 3 (SRS): sơ đồ nằm ở mục nào'],
         `<p class="y-chinh">🎯 Report 3 holds five pictures: 1.1 context diagram, 1.2 swim-lane workflows, 1.3.2 use case diagrams, 1.4.1 screens flow and 1.5 ERD. Everything else is a table or text.</p>
 <table>
 <thead><tr><th>Section (exact name in the template)</th><th>What you put there</th><th>SWD392 lesson</th></tr></thead>
@@ -14921,7 +14921,7 @@ UC12 --&gt; Mail
 UC14 --&gt; Mail
 @enduml</code></pre></details>
 <div class="pitfall">Mẫu tự mâu thuẫn hai chỗ: mục con của "4. Non-Functional Requirements" đánh số 3.1 External Interfaces và 3.2 Quality Attributes (hãy viết 4.1, 4.2), và bản SEP490 mới mà LabFlow dùng tách UC diagram thành mục riêng 1.3.3. Theo đúng bản giảng viên hướng dẫn phát.</div>`],
-      [5, 'Report 4 (SDD): sơ đồ nằm ở mục nào',
+      [5, ['Report 4 (SDD): which section holds the diagrams', 'Report 4 (SDD): sơ đồ nằm ở mục nào'],
         `<p class="y-chinh">🎯 Report 4 has three levels: 1. System Design (1.1 System Architecture, 1.2 Package Diagram), 2. Database Design, 3. Detailed Design — one sub-section per feature, each with 3.x.1 Class Diagram and 3.x.2… Sequence Diagrams.</p>
 <table>
 <thead><tr><th>Section (exact name)</th><th>What you put there</th><th>Lesson</th></tr></thead>
@@ -15063,7 +15063,7 @@ end note
 @enduml</code></pre></details>
 <p>Chính mẫu ghi: tính năng nào có <em>cùng cấu trúc</em> class &amp; sequence thì chỉ vẽ một lần cho một tính năng, các tính năng kia tham chiếu tới. Hai mươi màn CRUD không cần hai mươi sequence giống hệt nhau.</p>
 <div class="pitfall">Có hai phiên bản mẫu thiết kế SEP490. Bản trong thư mục môn là bảng trên; bản mới hơn mà LabFlow dùng là "1. High Level Design (1.1 Software Architecture, 1.2 Package Diagram, 1.3 Database Design) · 2. Detailed Design · 3. Class Specifications · 4. Other Design Specifications". Cùng các sơ đồ, khác số mục — đừng trộn hai bản trong một tài liệu.</div>`],
-      [6, 'Assignment 01–03 là bản tập của Report 3/4',
+      [6, ['Assignments 01–03 are the practice run for Reports 3/4', 'Assignment 01–03 là bản tập của Report 3/4'],
         `<p class="y-chinh">🎯 The three SWD392 Assignment templates are small versions of Report 3 and Report 4 — finish them carefully and you already hold a draft of your capstone documents.</p>
 <table>
 <thead><tr><th>Template (file name)</th><th>Sections with diagrams</th><th>Goes to</th></tr></thead>
@@ -15087,7 +15087,7 @@ end note
 <p>Hai chi tiết trong chữ của Assignment02 đáng nhớ: phần động đòi thông điệp "đủ thuộc tính — số thứ tự, lặp, tên, danh sách tham số", và mục V đòi "đặc tả và vẽ ít nhất 3 state chart (một cho User, một cho Product, một cho Order)" có sự kiện, hành động, entry và exit.</p>
 <p class="meo">🧠 A01 = <em>ai dùng, làm gì</em> · A02 = <em>bên trong có gì, nói chuyện thế nào</em> · A03 = <em>dựng ra sao</em>. Đúng thứ tự Report 3 → Report 4.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): nếu giảng viên đồng ý, làm cả ba Assignment trên workflow đặt lab của LabFlow — state chart Reservation ở Assignment02 mục V sẽ thành mục con "Reservation State Diagram" của Report 4.</div>`],
-      [7, 'Sơ đồ SWD392 không có mục riêng: đặt ở đâu?',
+      [7, ['SWD392 diagrams with no section of their own: where to put them?', 'Sơ đồ SWD392 không có mục riêng: đặt ở đâu?'],
         `<p class="y-chinh">🎯 Report 3/4 have no section for state machines, communication diagrams, per-UC activity diagrams or deployment — but the other templates do, and the council still asks about lifecycles.</p>
 <table>
 <thead><tr><th>Diagram</th><th>Template that has a place</th><th>Suggestion for the SEP490 reports</th></tr></thead>
@@ -15149,7 +15149,7 @@ COMPLETED --&gt; [*]
 <p>Hình rút gọn trên là cỡ vừa một mục con; máy đầy đủ với trạng thái hợp (composite state), hành động entry/exit và ba cách cài nằm ở ⭐ CS.3, ký pháp ở <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd12-1">2.P–2.S</a>.</p>
 <div class="pitfall">"Context diagram" là hai hình khác nhau. Report 3 §1.1 là hình kiểu yêu cầu (một khối + luồng dữ liệu). Assignment02 II.1 "Context Modeling" là <em>class</em> diagram ngữ cảnh hệ thống phần mềm của Gomaa với stereotype «external input device», «external user». Đừng dán hình này vào chỗ đòi hình kia.</div>
 <p class="meo">🧠 Không có mục ≠ không cần vẽ. Thêm làm mục con, ghi vào Record of Changes, và hỏi giảng viên hướng dẫn trước khi đổi khung.</p>`],
-      [8, 'Checklist: sơ đồ yêu cầu (Report 3)',
+      [8, ['Checklist: requirements diagrams (Report 3)', 'Checklist: sơ đồ yêu cầu (Report 3)'],
         `<p class="y-chinh">🎯 Four checklists for the requirement pictures and tables of Report 3: context, swim-lane, UC diagram, UC specification.</p>
 <p><strong>Context (1.1)</strong>: the system is one box, no functions inside; every human actor and external system is present; every arrow is labelled with data, not with a function. <strong>Swim-lanes (1.2)</strong>: a lane for the system itself; one process per picture with an end; the main error branches (slot taken, rejected) are drawn.</p>
 <p><strong>UC diagram (1.3.2)</strong>: the boundary carries the system name; every name is verb + object and equals the UC table and WBS; secondary actors are connected to the use cases that use them; «include» = always happens, «extend» = conditional and points from the extension to the base; Login is a precondition. <strong>UC specification (2.x)</strong>: every row of the template; numbered steps; alternative flows refer to existing step numbers; postconditions describe data state only; rules and messages carry codes BR-xx / MSGxx.</p>
@@ -15246,7 +15246,7 @@ end note
 @enduml</code></pre></details>
 <p class="meo">🧠 Đọc to từng đường nối thành một câu: "Student tạo đặt chỗ", "Create Reservation gửi tới Email Service". Câu nào nghe sai là đường đó sai.</p>
 <div class="pitfall">Vẽ «include» cho Join Waitlist là sai nghĩa: vào hàng chờ chỉ xảy ra khi slot đã có người ⇒ đó là «extend» có điều kiện. Và vẽ Login thành «include» của mọi UC làm sơ đồ rối mà không thêm thông tin.</div>`],
-      [9, 'Checklist: sơ đồ thiết kế (Report 4)',
+      [9, ['Checklist: design diagrams (Report 4)', 'Checklist: sơ đồ thiết kế (Report 4)'],
         `<p class="y-chinh">🎯 Four checklists for Report 4: architecture and packages, database design, class diagrams, sequences and state machines — plus one cross-check across all of them.</p>
 <ul>
 <li><strong>1.1 / 1.2</strong>: all blocks (client, back-end, database, external systems) with protocol labels; the package diagram matches the real folders and has its description table; dependencies follow the layer rule (⭐ CS.4).</li>
@@ -15415,7 +15415,7 @@ deactivate ReservationService
 @enduml</code></pre></details>
 <div class="pitfall">Sequence chỉ có luồng thành công là điểm yếu hay gặp nhất của báo cáo thiết kế. Hội đồng mở code, thấy <code>if (!owner) throw</code>, và hỏi vì sao sơ đồ không có nó.</div>
 <p class="meo">🧠 Soát chéo trước khi nộp: lifeline nào cũng có lớp trong class diagram · entity nào cũng có bảng · bảng nào cũng có migration · chức năng nào cũng có sequence.</p>`],
-      [10, 'Lỗi hay gặp khi nộp và khi bảo vệ',
+      [10, ['Common mistakes at submission and at the defence', 'Lỗi hay gặp khi nộp và khi bảo vệ'],
         `<p class="y-chinh">🎯 The mistakes that cost the most are not notation errors but inconsistencies — between diagram and code, between Report 3 and Report 4, between names.</p>
 <table>
 <thead><tr><th>Common mistake (general experience)</th><th>Why it hurts</th><th>Fix</th></tr></thead>
@@ -15445,7 +15445,7 @@ deactivate ReservationService
 <p>Câu hội đồng hay hỏi về thiết kế: UC nào phức tạp nhất, luồng thay thế ra sao? Hai người đặt cùng một slot cùng lúc thì sao? Vì sao chọn kiến trúc này mà không microservice? Lớp/bảng này nằm ở đâu trong code? Vòng đời của reservation thế nào, chuyển trạng thái sai bị chặn ở đâu?</p>
 <div class="callout"><strong>Khuôn trả lời:</strong> một câu khẳng định → lý do → "em xin mở cho thầy/cô xem" (sơ đồ, code, test). Checklist project và ngân hàng câu vấn đáp của môn ở bài <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-6-1-defense">6.1</a>.</div>
 <div class="pitfall">Phần này tổng hợp từ hướng dẫn viết hồ sơ LabFlow và kinh nghiệm chung khi bảo vệ — không phải lời của một giảng viên cụ thể. Hội đồng của bạn có thể nhấn chỗ khác; hỏi giảng viên hướng dẫn về barem thật.</div>`],
-      [11, 'Truy vết: một use case xuyên suốt hồ sơ',
+      [11, ['Traceability: one use case through the whole dossier', 'Truy vết: một use case xuyên suốt hồ sơ'],
         `<p class="y-chinh">🎯 One use case, one name, six documents: UC table → UC specification → class + sequence → database table → code → test case. A requirements traceability matrix (RTM) is that chain written as a table.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/b24ed29e8c64ee869bd03513395202f4516c5442.svg" alt="Tracing UC-12 Create Reservation end to end" loading="lazy" /><p class="chu-thich">🧩 Tracing UC-12 Create Reservation end to end</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -15580,7 +15580,7 @@ const L_cs5_2 = {
 <div class="callout"><strong>Cách kiểm thông tin.</strong> Mọi điều về Spring (luật rollback, propagation, isolation, proxy, scope, tiêm qua constructor, phụ thuộc vòng, thuật ngữ AOP) đã đối chiếu với tài liệu tham khảo chính thức của Spring Framework và Spring Boot ngày 14/10/2026 — danh sách ở cuối bài. Hành vi in ra là output của chương trình thật biên dịch bằng <code>javac --release 17</code>, không có thư viện nào trên classpath; chỗ code trông giống Spring thì annotation là đồ giả khai trong cùng file (trong dự án thật nó đến từ <code>org.springframework.transaction.annotation</code>).</div>`),
     walkHead('cs5', 12, 24),
     walk('cs5', [
-      [12, 'Thiết kế một hệ thống trong 15 phút',
+      [12, ['Designing a system in 15 minutes', 'Thiết kế một hệ thống trong 15 phút'],
         `<p class="y-chinh">🎯 Six steps with a time box each — requirements (2'), actors and use cases (2'), entities (3'), architecture (3'), main-flow sequence (3'), states and trade-offs (2') — always from the outside in.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/9869ec91279116404b1a7f5a35ca0ea91dfbdadb.svg" alt="Design a system in 15 minutes — six steps" loading="lazy" /><p class="chu-thich">🧩 Design a system in 15 minutes — six steps</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -15617,7 +15617,7 @@ stop
 <p class="meo">🧠 Nói to từng quyết định trong lúc vẽ. Trong 15 phút người chấm cho điểm lập luận; hình chỉ là bằng chứng.</p>
 <div class="pitfall">Vẽ mọi thứ là cái bẫy thời gian kinh điển. Mỗi bước một sơ đồ, mỗi sơ đồ trả lời một câu hỏi; năm use case vẽ đúng hơn mười lăm cái vẽ ẩu.</div>
 <p>Luyện dài hơn cùng ý tưởng: architecture kata trong khoá Kiến trúc phần mềm (<a href="/courses/software-architecture/learn?lessonSlug=swarch-11-5-kata">11.5</a>).</p>`],
-      [13, 'Bước ①: làm rõ yêu cầu — đề đặt sân',
+      [13, ['Step ①: clarify the requirements, the court booking topic', 'Bước ①: làm rõ yêu cầu — đề đặt sân'],
         `<p class="y-chinh">🎯 Step 1 (2 minutes): ask a few clarifying questions, then write the assumptions down — functional, non-functional, and explicitly out of scope.</p>
 <p>The problem: "Design a system for a group of badminton / five-a-side football courts: customers book by the hour, pay online, the owner manages courts and prices." Five questions change the design: several venues per owner? fixed hourly slots or free times? pay before or at the court, refund on cancel? how many courts and bookings at peak? recurring bookings?</p>
 <table>
@@ -15644,7 +15644,7 @@ stop
 </table>
 <p class="meo">🧠 Dòng phi chức năng "không bao giờ đặt trùng" là thứ quyết định kiến trúc ở bước 4 và đánh đổi ở bước 6 — gạch chân nó.</p>
 <div class="pitfall">Không có danh sách ngoài phạm vi thì thiết kế cứ phình ra trong lúc vẽ. Viết "đặt định kỳ: ngoài phạm vi" mất ba giây, tiết kiệm ba phút.</div>`],
-      [14, 'Bước ②: actor và use case',
+      [14, ['Step ②: actors and use cases', 'Bước ②: actor và use case'],
         `<p class="y-chinh">🎯 Step 2 (2 minutes): four primary actors — including a Timer — one secondary actor (the payment gateway), eight use cases named verb + object.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/a66fa3eff2d611cac3a27ed1b1343a4593b02531.svg" alt="Step 2 — Use case diagram: Court Booking System" loading="lazy" /><p class="chu-thich">🧩 Step 2 — Use case diagram: Court Booking System</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -15722,7 +15722,7 @@ Timer --&gt; UC8
 </ul>
 <div class="pitfall">Venue Staff và Venue Owner là hai actor (hai vai với các use case khác nhau), nhưng không có nghĩa là hai bảng CSDL — xem bước 3.</div>
 <p class="meo">🧠 Tìm actor bằng ba câu của mẫu Report 3: ai được báo khi có chuyện xảy ra? ai cung cấp thông tin/dịch vụ cho hệ thống? ai giúp hệ thống hoàn tất một việc?</p>`],
-      [15, 'Bước ③: thực thể và quan hệ',
+      [15, ['Step ③: entities and relationships', 'Bước ③: thực thể và quan hệ'],
         `<p class="y-chinh">🎯 Step 3 (3 minutes): six entities with multiplicities, taken from the nouns of the use cases; two modelling decisions worth saying out loud.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/9790787e54b23df358fcf1139ddd5621de11bbce.svg" alt="Step 3 — Entity class diagram: Court Booking System" loading="lazy" /><p class="chu-thich">🧩 Step 3 — Entity class diagram: Court Booking System</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -15824,7 +15824,7 @@ Booking "1" -- "0..*" Payment : paid by &gt;
 </ul>
 <p class="meo">🧠 Gạch chân danh từ trong câu "khách đặt một sân của cụm sân cho một khung giờ và trả tiền": khách, sân, cụm sân, lượt đặt (khung giờ → start/end của nó), thanh toán. Đó là danh sách lớp đầu tiên.</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): cùng khuôn với Lab — Equipment — Reservation của LabFlow; cách biến sơ đồ này thành <code>@Entity</code>, khoá ngoại và migration là nội dung ⭐ CS.2.</div>`],
-      [16, 'Bước ④: kiến trúc',
+      [16, ['Step ④: architecture', 'Bước ④: kiến trúc'],
         `<p class="y-chinh">🎯 Step 4 (3 minutes): one Spring Boot application split into feature modules (a modular monolith), one PostgreSQL database, a payment gateway that answers by webhook.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/4b4d57ca81e4056f664f67f16e3fbc5b1cc22101.svg" alt="Step 4 — Architecture: Court Booking System" loading="lazy" /><p class="chu-thich">🧩 Step 4 — Architecture: Court Booking System</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -15901,7 +15901,7 @@ N --&gt; SMS
 </table>
 <p>Đây cũng là đúng khuôn câu 4 đề PE: tên (modular monolith phân tầng), vì sao (đội nhỏ, đặt chỗ phải nguyên tử), một ưu điểm (transaction và deploy đơn giản), một nhược điểm (không scale riêng module đặt sân được). Thêm về phong cách này: <a href="/courses/software-architecture/learn?lessonSlug=swarch-3-2-modular-monolith">modular monolith (swarch 3.2)</a>, cách chọn phong cách: <a href="/courses/software-architecture/learn?lessonSlug=swarch-4-5-chon-phong-cach">4.5</a>.</p>
 <div class="pitfall">"Microservices vì nó scale được" mà không có con số là câu người phỏng vấn vặn mạnh nhất. Hãy nói cái gì sẽ khiến bạn tách (một module cần scale riêng hoặc có đội riêng), đừng nói từ thời thượng.</div>`],
-      [17, 'Bước ⑤: sequence luồng chính — Book Court',
+      [17, ['Step ⑤: the main-flow sequence, Book Court', 'Bước ⑤: sequence luồng chính — Book Court'],
         `<p class="y-chinh">🎯 Step 5 (3 minutes): the main flow Book Court with its error branch (slot taken → 409) and the asynchronous second half (webhook → CONFIRMED).</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/e0002a03471fb0fd616c75aba8876a55ff9198a5.svg" alt="Step 5 — Sequence: Book Court (main flow)" loading="lazy" /><p class="chu-thich">🧩 Step 5 — Sequence: Book Court (main flow)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -16291,7 +16291,7 @@ public class CourtBookingFlow {
 <p>Ba hành vi đáng chỉ ra: 18:30–19:30 bị từ chối vì chồng lên 18:00–19:00; 19:00–20:00 được nhận vì khung giờ nửa mở; và tiền về sau khi giữ chỗ đã hết hạn thì bị bỏ qua và phải hoàn tiền.</p>
 <div class="pitfall">Kiểm <code>existsActiveOverlap</code> rồi mới <code>insert</code> thì đúng trong mô hình một luồng nhưng sai khi chạy đồng thời thật: hai request cùng thấy "còn trống". Bước 6 đặt chốt cuối trong CSDL.</div>
 <p class="meo">🧠 Một sequence tốt cho phỏng vấn: luồng chính + đúng một nhánh lỗi quan trọng + phần bất đồng bộ tách bằng một vạch ngang. Hơn nữa là thừa trong 3 phút.</p>`],
-      [18, 'Bước ⑥: trạng thái và đánh đổi',
+      [18, ['Step ⑥: states and trade-offs', 'Bước ⑥: trạng thái và đánh đổi'],
         `<p class="y-chinh">🎯 Step 6 (2 minutes): the Booking state machine, and two or three decisions stated with their cost. The decisive one: double booking is prevented by a database constraint, not by application code alone.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/c8eff61062df42a70ff3b81ce5b22519645c9df4.svg" alt="Step 6 — Booking state machine" loading="lazy" /><p class="chu-thich">🧩 Step 6 — Booking state machine</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -16389,7 +16389,7 @@ INSERT INTO booking(court_id, slot) VALUES (1, '[2026-10-20 18:30+07, 2026-10-20
 </table>
 <div class="pitfall">Đánh đổi mà không nói cái giá thì không phải đánh đổi. "Bọn em dùng constraint CSDL" được ít điểm; "dùng constraint CSDL, nên bên thua nhận 409 và bọn em phải đề nghị vào hàng chờ" mới ăn điểm.</div>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): LabFlow dùng đúng ràng buộc loại trừ này cho bảng <code>reservation</code> (lab_id thay cho court_id) — câu hội đồng "hai người bấm đặt cùng slot?" trả lời bằng chính khối SQL trên.</div>`],
-      [19, 'Phỏng vấn ①: UML và phân tích – thiết kế',
+      [19, ['Interview ①: UML and analysis – design', 'Phỏng vấn ①: UML và phân tích – thiết kế'],
         `<p class="y-chinh">🎯 Seven UML and analysis questions. Each row: a model answer you can say in 20 seconds, and the follow-up an interviewer is likely to ask next.</p>
 <table>
 <thead><tr><th>#</th><th>Question</th><th>Model answer</th><th>Follow-up → hint</th></tr></thead>
@@ -16467,7 +16467,7 @@ note over T : this.other() called inside your object\\ndoes NOT go through the p
 @enduml</code></pre></details>
 <p class="meo">🧠 Câu UML nào cũng chuẩn bị sẵn một ví dụ LabFlow. "Composition — Venue và Court" là được; "composition — còn trong đồ án em, Lab và Equipment là aggregation vì thiết bị chuyển giữa các lab" thì tốt hơn.</p>
 <p>Ôn ký pháp: <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd9-2">2.E</a> (toàn thể/bộ phận), <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd7-3">2.C</a> (include/extend), <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd11-1">2.N</a> (sequence/communication).</p>`],
-      [20, 'Phỏng vấn ②: GoF và SOLID',
+      [20, ['Interview ②: GoF and SOLID', 'Phỏng vấn ②: GoF và SOLID'],
         `<p class="y-chinh">🎯 Eight pattern and SOLID questions. The patterns themselves are in Chapter 4 — here is how to answer about them in an interview.</p>
 <table>
 <thead><tr><th>#</th><th>Question</th><th>Model answer</th><th>Follow-up → hint</th></tr></thead>
@@ -16500,7 +16500,7 @@ note over T : this.other() called inside your object\\ndoes NOT go through the p
 </table>
 <p>Bài liên quan: <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd14-2">4.B</a> (Singleton, factory), <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd14-4">4.D</a> (Decorator, Proxy), <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd14-5">4.E</a> (nhóm hành vi), <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd15-1">4.F</a> (SOLID).</p>
 <div class="pitfall">Đọc một lèo "Singleton, Factory, Observer…" mà không nói đã dùng ở <em>đâu</em> là câu trả lời yếu nhất. Chọn một pattern bạn thật sự viết trong LabFlow và kể vấn đề nó giải.</div>`],
-      [21, 'Phỏng vấn ③: kiến trúc',
+      [21, ['Interview ③: architecture', 'Phỏng vấn ③: kiến trúc'],
         `<p class="y-chinh">🎯 Seven architecture questions a fresher gets. The answers reuse the court-booking design of slides 12–18, which is the point: one worked example answers half the round.</p>
 <table>
 <thead><tr><th>#</th><th>Question</th><th>Model answer</th><th>Follow-up → hint</th></tr></thead>
@@ -16531,7 +16531,7 @@ note over T : this.other() called inside your object\\ndoes NOT go through the p
 </table>
 <p>Câu khó hơn và vòng kata: <a href="/courses/software-architecture/learn?lessonSlug=swarch-13-3-cau-hoi">swarch 13.3</a>, <a href="/courses/software-architecture/learn?lessonSlug=swarch-13-4-kata-phong-van">13.4</a>; kịch bản chất lượng: <a href="/courses/software-architecture/learn?lessonSlug=swarch-1-3-kich-ban-chat-luong">1.3</a>; outbox: <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-3-outbox-inbox">9.3</a>.</p>
 <div class="pitfall">Câu 20 là câu fresher hay trả lời "dùng synchronized". Cách đó chỉ đúng trong một JVM; hai instance ứng dụng sau load balancer là vô dụng. CSDL là chỗ duy nhất hai request gặp nhau.</div>`],
-      [22, 'Phỏng vấn ④: Spring IoC, DI và bean',
+      [22, ['Interview ④: Spring IoC, DI and beans', 'Phỏng vấn ④: Spring IoC, DI và bean'],
         `<p class="y-chinh">🎯 Seven questions on the container. Mechanics (how a container resolves constructors, detects cycles) are built by hand in ⭐ CS.4; here are the interview answers, checked against the Spring reference.</p>
 <table>
 <thead><tr><th>#</th><th>Question</th><th>Model answer</th><th>Follow-up → hint</th></tr></thead>
@@ -16636,7 +16636,7 @@ fixed 1: &nbsp;Court A booked for An<br>
 fixed 2: &nbsp;Court B booked for Binh</div>
 <p>Chương trình trên là câu 26 hiện ra mắt: hai request đan xen trên một instance dùng chung và cả hai lượt đặt đều thành "for Binh". Bản sửa giữ service không trạng thái (stateless).</p>
 <div class="pitfall">"Bean Spring thread-safe vì nó là singleton" là nói ngược. Singleton nghĩa là dùng chung, mà trạng thái thay đổi được lại dùng chung chính là thứ KHÔNG thread-safe.</div>`],
-      [23, 'Phỏng vấn ⑤: Spring AOP và transaction',
+      [23, ['Interview ⑤: Spring AOP and transactions', 'Phỏng vấn ⑤: Spring AOP và transaction'],
         `<p class="y-chinh">🎯 Seven questions on AOP and @Transactional — the round where most fresher answers fall apart, because they describe the annotation and not the proxy behind it.</p>
 <table>
 <thead><tr><th>#</th><th>Question</th><th>Model answer</th><th>Follow-up → hint</th></tr></thead>
@@ -16927,7 +16927,7 @@ proxy is a BookingService? &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;true<br>
 proxy is a DefaultBookingService? false</div>
 <p>Proxy dựng lại bằng <code>java.lang.reflect.Proxy</code> cho thấy ba đáp án cùng lúc: exception unchecked thì rollback, checked thì commit, <code>rollbackFor</code> đổi điều đó; và hai dòng cuối cho thấy vì sao JDK proxy cần interface — proxy là một <code>BookingService</code>, không phải <code>DefaultBookingService</code>.</p>
 <div class="pitfall">"@Transactional của em không rollback" trong dự án thật, mười lần thì chín là: checked exception, exception đã bị bắt, hoặc tự gọi chính mình. Soát ba thứ đó trước khi đổ cho CSDL.</div>`],
-      [24, 'Cách trả lời và lộ trình học tiếp',
+      [24, ['How to answer, and what to study next', 'Cách trả lời và lộ trình học tiếp'],
         `<p class="y-chinh">🎯 One answer frame for every question — definition, your own example, the trade-off — and the courses that continue from here.</p>
 <ol>
 <li><strong>Definition</strong> in one sentence, with the right term.</li>

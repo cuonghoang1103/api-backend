@@ -201,10 +201,10 @@ that compared the OUTPUT to the intent.
 <ul><li>Ten chapters reduce to a handful of numbers and rules that survived checking.</li><li>Keep the wrap-up page open while building a real pipeline.</li><li>Distinguish measured figures from reasoned ones — the course is honest about which.</li><li>Reproduce at least one number yourself to trust the rest.</li><li>Your own baseline matters more than any copied table.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp</span><span class="lc-sub">sharp.pixelplumbing.com — API, performance, và mọi option encoder.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp</span><span class="lc-sub">sharp.pixelplumbing.com — the API, performance, and every encoder option.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">FFmpeg documentation</span><span class="lc-sub">ffmpeg.org/documentation.html — filter, muxer, protocol, ffprobe.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/imageOptimizer.ts + uploadService.ts + keys.ts</span><span class="lc-sub">Đường ảnh đầy đủ, từ chốt chặn pixel tới dựng key.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/services/video.service.ts + ffmpeg.service.ts + makerlab/audio.ts</span><span class="lc-sub">Đường video và âm thanh, kèm cả hai bug đã vá trong phiên viết khoá này.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/imageOptimizer.ts + uploadService.ts + keys.ts</span><span class="lc-sub">The full image path, from the pixel gate to building the key.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/services/video.service.ts + ffmpeg.service.ts + makerlab/audio.ts</span><span class="lc-sub">The video and audio paths, with both bugs that were fixed while this course was being written.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Bài 10.1</span>

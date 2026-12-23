@@ -1242,7 +1242,7 @@ app.get('/health/queues', async (req, res) =&gt; {
   <a href="/code-lab/nodejs-express${REF}#module-617"><span class="lc-t">Code Lab · Message Queues and Event-Driven Architecture</span><span class="lc-d">Operating a queue: stuck jobs, graceful shutdown, cleanup</span></a>
 </div>
 <div class="link-card codelab">
-  <a href="/code-lab/observability-monitoring${REF}#module-990"><span class="lc-t">Code Lab · Metrics &amp; Dashboards</span><span class="lc-d">Đo và cảnh báo cho hàng đợi — nối tiếp chương 15</span></a>
+  <a href="/code-lab/observability-monitoring${REF}#module-990"><span class="lc-t">Code Lab · Metrics &amp; Dashboards</span><span class="lc-d">Measuring and alerting for the queue — follows on from chapter 15</span></a>
 </div>
 
 <a class="link-card lien-ket-cheo" href="/courses/api-design/learn?lessonSlug=api-10-1-worker" target="_blank" rel="noopener">

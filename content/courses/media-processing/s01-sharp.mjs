@@ -562,7 +562,7 @@ exif            header only     Timestamps, GPS, camera model
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — metadata()</span><span class="lc-sub">sharp.pixelplumbing.com/api-input#metadata — every returned field.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — limitInputPixels</span><span class="lc-sub">sharp.pixelplumbing.com/api-constructor — the option and its default of 0x3FFF².</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">CWE-409 — Decompression bomb</span><span class="lc-sub">cwe.mitre.org/data/definitions/409.html — the vulnerability class.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/imageOptimizer.ts</span><span class="lc-sub">MAX_INPUT_PIXELS = 100_000_000 và MAX_CONCURRENT_DECODES = 4, kèm số đo 758 KB → 99 MB RSS.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/imageOptimizer.ts</span><span class="lc-sub">MAX_INPUT_PIXELS = 100_000_000 and MAX_CONCURRENT_DECODES = 4, with the measurement 758 KB → 99 MB RSS.</span></span></div>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-10-3-kiem-file-that" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
   <span class="lc-body"><span class="lc-title">Applied in Node.js — lesson 10.3: Never trust the file</span><span class="lc-sub">The Node.js course runs the same bomb on sharp 0.35.5 in a fresh process per measurement: +190 MB for one, +889 MB for eight at once versus +112 MB for eight real 6.5 MB photos, and limitInputPixels: 50e6 refuses it in 1.4 ms. Numbers differ from this lesson because the machine and sharp version differ — the shape of the problem does not.</span></span>
@@ -1010,7 +1010,7 @@ Input: 600×450 web-sourced JPEG (81 KB)
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — resize()</span><span class="lc-sub">sharp.pixelplumbing.com/api-resize — every fit, position, and kernel option.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">libvips — Smart crop</span><span class="lc-sub">libvips.github.io/libvips/API/current/libvips-conversion.html — how attention/entropy strategies score regions.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/imageOptimizer.ts</span><span class="lc-sub">MAX_WIDTH = 1200 với resize có điều kiện + <code>withoutEnlargement</code>.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/imageOptimizer.ts</span><span class="lc-sub">MAX_WIDTH = 1200 with a conditional resize + <code>withoutEnlargement</code>.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Bài 1.3</span>
@@ -1407,7 +1407,7 @@ Assert on OUTPUT dimensions, not on the absence of an error:
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — rotate()</span><span class="lc-sub">sharp.pixelplumbing.com/api-operation#rotate — the no-argument EXIF form vs explicit angles.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">CIPA — Exif 2.32 specification</span><span class="lc-sub">cipa.jp/std/documents/e/DC-008-Translation-2019-E.pdf — tag 0x0112 and all eight values.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — image-orientation</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/image-orientation — the CSS side, and why <code>from-image</code> is the default.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/imageOptimizer.ts</span><span class="lc-sub"><code>pipeline.rotate()</code> đặt sau resize và trước encode WebP, kèm comment giải thích thứ tự.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/imageOptimizer.ts</span><span class="lc-sub"><code>pipeline.rotate()</code> placed after the resize and before the WebP encode, with a comment explaining the order.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Bài 1.4</span>

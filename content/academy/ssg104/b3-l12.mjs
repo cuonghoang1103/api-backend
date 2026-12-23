@@ -46,7 +46,7 @@ export const b3l12 = [
        <li><span class="nhan">Second</span> — it happens between parties who are <strong>interdependent</strong>, who need each other to accomplish something.</li>
        <li><span class="nhan">Third</span> — it involves clashes over <strong>what people want</strong>, or over the means of achieving it.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Đọc kỹ chữ "perceive":</strong> goals only have to be <em>seen</em> as incompatible. Many group conflicts dissolve the moment someone checks whether the goals really do clash.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Read the word "perceive" carefully:</strong> goals only have to be <em>seen</em> as incompatible. Many group conflicts dissolve the moment someone checks whether the goals really do clash.</p>`,
     `<p class="y-chinh">🎯 Xung đột là <strong>cuộc giằng co được bộc lộ giữa các bên phụ thuộc lẫn nhau</strong> về những mục tiêu họ cho là không tương thích, hoặc những nguồn lực họ cho là không đủ (Hocker & Wilmot, 2001).</p>
      <ul>
        <li><span class="nhan">Thứ nhất</span> — xung đột phải được <strong>bộc lộ</strong>. Bất đồng trong im lặng chưa phải xung đột.</li>
@@ -98,7 +98,7 @@ export const b3l12 = [
        <li><span class="nhan">Conflicts of misperceived differences</span> — the parties actually agree but believe they do not.</li>
        <li><span class="nhan">Relationship conflicts</span> — about the people, not the work.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Bẫy lớn nhất của làm việc nhóm:</strong> a process conflict left unresolved turns into a relationship conflict. Once it does, no amount of evidence settles it — which is why you fix process disputes early, in writing.</p>`,
+     <p class="pitfall co-tieu-de"><strong>The biggest trap of group work:</strong> a process conflict left unresolved turns into a relationship conflict. Once it does, no amount of evidence settles it — which is why you fix process disputes early, in writing.</p>`,
     `<p class="y-chinh">🎯 Năm loại, và phân biệt được chúng mới biết chiến lược nào có tác dụng.</p>
      <ul>
        <li><span class="nhan">Xung đột về nội dung</span> — về dữ kiện, về nội dung, về cái gì là đúng.</li>
@@ -144,7 +144,7 @@ export const b3l12 = [
        <li>The strategies each side may employ.</li>
      </ul>
      <p>This stage is really the <strong>problem-solving and strategy phase</strong>.</p>
-     <p class="pitfall co-tieu-de"><strong>Chỗ hỏng hay gặp:</strong> the third item is guessed, never asked. A wrong guess about what the other side wants turns a conflict of substance into a conflict of misperceived differences.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Where it usually breaks:</strong> the third item is guessed, never asked. A wrong guess about what the other side wants turns a conflict of substance into a conflict of misperceived differences.</p>`,
     `<p class="y-chinh">🎯 Các bên cùng lúc cố hiểu bốn thứ.</p>
      <ul>
        <li>Bản chất của vấn đề.</li>
@@ -194,7 +194,7 @@ export const b3l12 = [
        <li><span class="nhan">Avoiding</span> — low on both. Right when the issue is trivial, or emotions must cool first.</li>
        <li><span class="nhan">Accommodating</span> — low for self, high for the other. Right when you are wrong, or the relationship matters more than this issue.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Không có ô "tốt nhất":</strong> the mistake is having only one mode. A person who always accommodates and a person who always competes both damage the group, in opposite directions.</p>`,
+     <p class="pitfall co-tieu-de"><strong>There is no "best" box:</strong> the mistake is having only one mode. A person who always accommodates and a person who always competes both damage the group, in opposite directions.</p>`,
     `<p class="y-chinh">🎯 Năm cách, kèm lúc nào chọn cái nào là đúng.</p>
      <ul>
        <li><span class="nhan">Cạnh tranh</span> — quan tâm mình cao, quan tâm bên kia thấp. Hợp khi quyết định gấp hoặc có nguyên tắc không thể đem ra đổi chác.</li>
@@ -351,7 +351,7 @@ export const b3l12 = [
 
   books([
     ['wig', 'Chapter 7 — conflict and cohesion in groups', 'Chương 7 — xung đột và gắn kết trong nhóm'],
-    ['piercy', 'chương về conflict management', 'chương về quản lý xung đột'],
+    ['piercy', 'the chapter on conflict management', 'chương về quản lý xung đột'],
   ]),
 
   bi(

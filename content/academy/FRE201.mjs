@@ -24,9 +24,9 @@ const taiLieu = doc('fre201-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>🇻🇳 Official Vietnam documentation</h3>
 <ul>
-<li><a href="https://sbv.gov.vn/" target="_blank" rel="noopener">Ngân hàng Nhà nước Việt Nam (SBV) — official site</a></li>
-<li><a href="https://thuvienphapluat.vn/van-ban/Tien-te-Ngan-hang/Nghi-dinh-13-2023-ND-CP-bao-ve-du-lieu-ca-nhan-543619.aspx" target="_blank" rel="noopener">Nghị định 13/2023/NĐ-CP — bảo vệ dữ liệu cá nhân</a></li>
-<li><a href="https://thuvienphapluat.vn/" target="_blank" rel="noopener">Thư viện Pháp luật — văn bản pháp luật Việt Nam</a></li>
+<li><a href="https://sbv.gov.vn/" target="_blank" rel="noopener">State Bank of Vietnam (SBV) — official site</a></li>
+<li><a href="https://thuvienphapluat.vn/van-ban/Tien-te-Ngan-hang/Nghi-dinh-13-2023-ND-CP-bao-ve-du-lieu-ca-nhan-543619.aspx" target="_blank" rel="noopener">Decree 13/2023/NĐ-CP — personal data protection</a></li>
+<li><a href="https://thuvienphapluat.vn/" target="_blank" rel="noopener">thuvienphapluat.vn — Vietnamese legal documents</a></li>
 </ul>
 <h3>🌐 International / official documentation</h3>
 <ul>

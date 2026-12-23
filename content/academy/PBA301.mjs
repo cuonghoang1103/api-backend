@@ -35,8 +35,8 @@ const taiLieu = doc('pba301-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>🛠️ Tools</h3>
 <ul>
-<li><a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a> — chạy Python/pandas miễn phí trên trình duyệt, không cần cài đặt</li>
-<li><a href="https://jupyter.org/" target="_blank" rel="noopener">Jupyter Notebook</a> — môi trường chuẩn để phân tích dữ liệu từng bước</li>
+<li><a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a> — run Python/pandas free in the browser, nothing to install</li>
+<li><a href="https://jupyter.org/" target="_blank" rel="noopener">Jupyter Notebook</a> — the standard environment for step-by-step data analysis</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>

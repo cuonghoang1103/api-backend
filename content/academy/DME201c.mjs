@@ -422,7 +422,7 @@ Also: traffic, CTR, CAC (cost to acquire a customer), ROAS</code></pre>
 <h3>A/B testing</h3>
 <p>Show version A to half your visitors and version B to the other half; keep the one that converts better. Test one thing at a time (a headline, a button, a price display) and decide by data, not opinion.</p>
 <h3>Data ethics &amp; privacy</h3>
-<p>Collecting behavior data brings responsibility: get consent (cookie banners), be transparent, and follow privacy law — <strong>GDPR</strong> in the EU and Vietnam's <strong>Nghị định 13/2023 (PDPD)</strong> on personal data protection.</p>
+<p>Collecting behavior data brings responsibility: get consent (cookie banners), be transparent, and follow privacy law — <strong>GDPR</strong> in the EU and Vietnam's <strong>Decree 13/2023 (PDPD)</strong> on personal data protection.</p>
 <div class="callout"><span class="badge">Close the loop</span> Analytics feeds back into RACE: measure each stage, A/B-test the weak step, and optimize — that is the whole job of a digital marketer.</div>`,
     `<span class="eyebrow">DME201c · Chương 8 · Bài 8.1</span>
 <h2>Phân tích &amp; tối ưu</h2>

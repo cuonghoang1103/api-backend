@@ -179,10 +179,10 @@ The repo already logs the savings part of this in uploadImage(). &#96;ms&#96; ma
 <ul><li>Media adds a cost axis clouds do not invoice: CPU-seconds.</li><li>On a fixed VPS, CPU runs out as a growing queue, not as a bill.</li><li>Measure encodes or transcodes per second, then compare to peak arrival rate.</li><li>If demand exceeds cores, the levers are concurrency, preset/effort, or going background.</li><li>Budget headroom; average load that equals capacity means spikes always queue.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Object Storage course — Chapter 7</span><span class="lc-sub">Năm line item chi phí, và vì sao Class A từ LIST là kẻ gây spike nham hiểm nhất.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Cloudflare R2 pricing</span><span class="lc-sub">developers.cloudflare.com/r2/pricing — $0.015/GB-tháng, egress bằng 0.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">AWS Lambda pricing</span><span class="lc-sub">aws.amazon.com/lambda/pricing — GB-giây, và trần 15 phút mỗi lần chạy.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/uploadService.ts</span><span class="lc-sub">Dòng log <code>savings</code> vốn đã có — thêm <code>ms</code> là thành mô hình dung lượng.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Object Storage course — Chapter 7</span><span class="lc-sub">The five cost line items, and why Class A from LIST is the sneakiest cause of a spike.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Cloudflare R2 pricing</span><span class="lc-sub">developers.cloudflare.com/r2/pricing — $0.015/GB-month, zero egress.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">AWS Lambda pricing</span><span class="lc-sub">aws.amazon.com/lambda/pricing — GB-seconds, and the 15-minute ceiling per run.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/uploadService.ts</span><span class="lc-sub">The log line <code>savings</code> already exists — add <code>ms</code> and it becomes a capacity model.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 6 · Bài 6.1</span>
@@ -575,9 +575,9 @@ group by op, look at p50 vs p99, and the tail IS your capacity limit.
 <ul><li>Every tuning table in this course is a measurement, not a citation — the numbers move.</li><li>Build a harness so tables become regenerated, not inherited.</li><li>Different image classes have different quality and effort curves.</li><li>A global setting optimal for one class wastes bytes or CPU on another.</li><li>Re-measure after any encoder or version change; treat it as a regression check.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — Performance</span><span class="lc-sub">sharp.pixelplumbing.com/performance — phương pháp benchmark của chính Sharp.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Node.js — process.hrtime.bigint()</span><span class="lc-sub">nodejs.org/api/process.html — đồng hồ đơn điệu, không bị chỉnh giờ hệ thống làm lệch.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Brendan Gregg — Latency percentiles</span><span class="lc-sub">brendangregg.com — vì sao p99 mới là giới hạn dung lượng, không phải trung vị.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — Performance</span><span class="lc-sub">sharp.pixelplumbing.com/performance — Sharp's own benchmark method.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Node.js — process.hrtime.bigint()</span><span class="lc-sub">nodejs.org/api/process.html — a monotonic clock, not skewed when the system time is adjusted.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Brendan Gregg — Latency percentiles</span><span class="lc-sub">brendangregg.com — why p99, not the median, is the capacity limit.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 6 · Bài 6.2</span>

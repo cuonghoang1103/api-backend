@@ -81,7 +81,7 @@ export const b2l8 = [
        <li><strong>Group thinking</strong></li>
        <li>Blind acceptance of authority</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Nối với Bài 3:</strong> "group thinking" here is the groupthink of Lesson 3 slide 17. This subject teaches you to work in groups <em>and</em> warns you that agreement is not evidence.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Link to Lesson 3:</strong> "group thinking" here is the groupthink of Lesson 3 slide 17. This subject teaches you to work in groups <em>and</em> warns you that agreement is not evidence.</p>`,
     `<p class="y-chinh">🎯 Bảng đối chiếu bốn-ba — tấm thẻ ôn nhanh nhất của bài này.</p>
      <p><span class="nhan">LÀ</span></p>
      <ul>
@@ -200,7 +200,7 @@ export const b2l8 = [
      <ul>
        <li>Use gathered facts and relevant evidence · support and defend solutions considered valid · defend your solution.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Bẫy quen thuộc:</strong> groups jump to step 3 in the first ten minutes. The step that decides quality is step 1 — a problem stated vaguely can be "solved" by anything.</p>`,
+     <p class="pitfall co-tieu-de"><strong>A familiar trap:</strong> groups jump to step 3 in the first ten minutes. The step that decides quality is step 1 — a problem stated vaguely can be "solved" by anything.</p>`,
     `<p class="y-chinh">🎯 Ba chiến lược, mỗi cái kèm hành động cụ thể. Hãy để bảng này cạnh sổ ghi dự án.</p>
      <p><span class="nhan">1. Xác định vấn đề</span></p>
      <ul>
@@ -414,7 +414,7 @@ export const b2l8 = [
 
   books([
     ['lumen', 'chương Critical Thinking Skills', 'chương Critical Thinking Skills'],
-    ['piercy', 'chương về đánh giá lập luận trong nhóm', 'chương về đánh giá lập luận trong nhóm'],
+    ['piercy', 'the chapter on evaluating arguments in groups', 'chương về đánh giá lập luận trong nhóm'],
   ]),
 
   bi(

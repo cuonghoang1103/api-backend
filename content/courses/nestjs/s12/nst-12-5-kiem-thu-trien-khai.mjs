@@ -9,7 +9,7 @@ import { nguon, lienKet, ve } from '../_chung.mjs';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-11-3-ci', title: 'NestJS 11.3 — CI ba job', sub: 'A local CI runner and three real failures; this chapter adds the grading step.|||Bộ chạy CI cục bộ và ba lần đỏ thật — chương này nối thêm bước chấm.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-11-3-ci', title: 'NestJS 11.3 — CI with three jobs|||NestJS 11.3 — CI ba job', sub: 'A local CI runner and three real failures; this chapter adds the grading step.|||Bộ chạy CI cục bộ và ba lần đỏ thật — chương này nối thêm bước chấm.', cta: 'Open lesson →|||Mở bài →' }),
   lienKet({ khoa: 'nestjs', bai: 'nst-8-3-e2e', title: 'NestJS 8.3 — E2E tests: supertest, the same global setup as main.ts, a real PostgreSQL|||NestJS 8.3 — Test e2e với cơ sở dữ liệu thật', sub: 'One DB per worker, an injected clock: the base of the 70 tests.|||Mỗi worker một DB, đồng hồ tiêm vào — nền của 70 test.', cta: 'Open lesson →|||Mở bài →' }),
   lienKet({ khoa: 'testing', bai: 'tst-0-8-bat-dau-tai-day', title: 'Testing — Start here|||Testing — Bắt đầu tại đây', sub: 'Testing in general: the pyramid, acceptance tests.|||Tư duy test chung: kim tự tháp, test nghiệm thu.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');

@@ -38,15 +38,15 @@ const taiLieu = doc('iom201-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>🛠️ Tools</h3>
 <ul>
-<li>Excel/Google Sheets — dự báo (moving average, exponential smoothing), tính EOQ, biểu đồ kiểm soát</li>
-<li><a href="https://www.tulip.co/resources/" target="_blank" rel="noopener">Process/layout diagram templates</a> — vẽ sơ đồ bố trí, sơ đồ chuỗi cung ứng</li>
+<li>Excel/Google Sheets — forecasting (moving average, exponential smoothing), EOQ, control charts</li>
+<li><a href="https://www.tulip.co/resources/" target="_blank" rel="noopener">Process/layout diagram templates</a> — draw layouts and supply chain diagrams</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
-<li><strong>Foundation / exam core</strong> — 10 quyết định vận hành, chiến lược cạnh tranh, thiết kế sản phẩm/quy trình/bố trí.</li>
-<li><strong>Practice</strong> — bài tập EOQ, dự báo, hoạch định năng lực; đọc case chuỗi cung ứng toàn cầu.</li>
+<li><strong>Foundation / exam core</strong> — the 10 operations decisions, competitive strategy, product/process/layout design.</li>
+<li><strong>Practice</strong> — exercises on EOQ, forecasting and capacity planning; read a global supply chain case.</li>
 <li><strong>Go deeper</strong> — TQM/Six Sigma/ISO, lean/JIT, Industry 4.0.</li>
-<li><strong>Job-ready</strong> — phân tích một chuỗi cung ứng thật (ví dụ hãng đa quốc gia) theo khung 8 chương.</li>
+<li><strong>Job-ready</strong> — analyse a real supply chain (a multinational, for example) through the 8 chapters.</li>
 </ol></div>`,
     `<span class="eyebrow">IOM201 · Tài liệu</span>
 <h2>Trung tâm tài liệu tham khảo</h2>

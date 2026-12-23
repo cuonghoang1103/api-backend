@@ -35,8 +35,8 @@ const taiLieu = doc('cci401-0-0-materials', 'Course materials|||Tài liệu tham
 </ul>
 <h3>▶️ YouTube</h3>
 <ul>
-<li><a href="https://www.youtube.com/@AsianBossVN" target="_blank" rel="noopener">Asian Boss</a> — phỏng vấn đường phố về nhận thức văn hoá châu Á</li>
-<li><a href="https://www.youtube.com/@geerthofstede" target="_blank" rel="noopener">Hofstede Insights channel</a> — giải thích trực quan các chiều văn hoá</li>
+<li><a href="https://www.youtube.com/@AsianBossVN" target="_blank" rel="noopener">Asian Boss</a> — street interviews about cultural awareness in Asia</li>
+<li><a href="https://www.youtube.com/@geerthofstede" target="_blank" rel="noopener">Hofstede Insights channel</a> — visual explanations of the cultural dimensions</li>
 </ul>
 <div class="callout"><span class="badge">Study path</span>
 <ol>

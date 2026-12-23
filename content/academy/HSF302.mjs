@@ -23,7 +23,7 @@ const intro = doc('hsf302-0-1-overview', 'Course overview: Working with Spring F
 <li><strong>CLO5</strong> — cross-platform CRUD apps (incl. JavaFX)</li>
 <li><strong>CLO6</strong> — teamwork &amp; communication (presentation) skills</li>
 </ul>
-<div class="callout"><span class="badge">★ Nền</span> Cần Java (PRO192/CSD201) và SQL (DBI202). Spring giấu rất nhiều "ống nước" (boilerplate) để bạn tập trung vào nghiệp vụ.</div>`,
+<div class="callout"><span class="badge">★ Background</span> You need Java (PRO192/CSD201) and SQL (DBI202). Spring hides a lot of "plumbing" (boilerplate) so you can focus on the business logic.</div>`,
     `<span class="eyebrow">HSF302 · Bài 0.1 · Tổng quan</span>
 <h2>Làm việc với Spring Framework</h2>
 <p class="lead">Spring là framework thống trị để xây back-end Java. Môn này đi từ <strong>JPA/ORM</strong> (ánh xạ đối tượng ↔ bảng) → lõi <strong>Spring Framework</strong> (IoC/DI) → <strong>Spring Boot</strong> (quy ước hơn cấu hình) → <strong>Spring Data JPA</strong> (repository) → <strong>Spring MVC &amp; Thymeleaf</strong> (web) — kết bằng một ứng dụng hướng dữ liệu chạy được.</p>

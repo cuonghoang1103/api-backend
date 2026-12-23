@@ -191,9 +191,9 @@ const result = await uploadImage(input, 'images/thumbnails', { userId })
 <ul><li>Guards only help if no route can skip them — funnel every upload through one module.</li><li>Scattered Sharp calls each forget a different guard; centralize them.</li><li>The module is the choke point for pixel budget, EXIF, SVG, and typing.</li><li>Enforce the discipline with a check that fails on a new bypass.</li><li>One door makes future hardening a one-file change, not a repo-wide hunt.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/uploadService.ts</span><span class="lc-sub">Ba mối quan tâm, sáu hàm công khai, và thứ tự chốt chặn rẻ-trước.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/StorageProvider.ts</span><span class="lc-sub">Lớp trừu tượng khiến R2 và local dùng chung một API.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">multer — limits</span><span class="lc-sub">github.com/expressjs/multer#limits — chốt chặn ở tầng HTTP, và vì sao nó chưa đủ.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/uploadService.ts</span><span class="lc-sub">Three concerns, six public functions, and the cheapest-check-first order.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/StorageProvider.ts</span><span class="lc-sub">The abstraction that lets R2 and local storage share one API.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">multer — limits</span><span class="lc-sub">github.com/expressjs/multer#limits — the gate at the HTTP layer, and why it is not enough on its own.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Bài 5.1</span>
@@ -574,10 +574,10 @@ category first and you must scan every category to find one tenant.
 <ul><li>A key is closer to a composite index than a filename.</li><li>Encode what you must query: owner, variant, and a uniqueness component.</li><li>A random segment prevents concurrent-upload collisions.</li><li>Prefixes drive listing and lifecycle — design them deliberately.</li><li>You cannot ALTER a key scheme; changing it rewrites every URL you have shared.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/keys.ts</span><span class="lc-sub">Năm luật key, <code>buildKey()</code>, và comment SECURITY về đoạn <code>u&lt;id&gt;</code>.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 5987 — Content-Disposition filename*</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc5987 — cách tên file non-ASCII sống sót.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">AWS — Object key naming guidelines</span><span class="lc-sub">docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html — ký tự an toàn và ký tự nên tránh.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">OWASP — Insecure Direct Object Reference</span><span class="lc-sub">owasp.org — vì sao thiếu phép kiểm quyền sở hữu là một lỗ hổng, không phải một thiếu sót nhỏ.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/keys.ts</span><span class="lc-sub">Five key rules, <code>buildKey()</code>, and the SECURITY comment about the segment <code>u&lt;id&gt;</code>.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 5987 — Content-Disposition filename*</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc5987 — how a non-ASCII file name survives.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">AWS — Object key naming guidelines</span><span class="lc-sub">docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html — safe characters and characters to avoid.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">OWASP — Insecure Direct Object Reference</span><span class="lc-sub">owasp.org — why a missing ownership check is a vulnerability, not a small oversight.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Bài 5.2</span>
@@ -981,10 +981,10 @@ wrong — pass -threads explicitly and size it as cores ÷ workers.
 <ul><li>Moving work to a background job owes three things: progress, idempotent retries, and cleanup.</li><li>Store status so the client can poll or subscribe to progress.</li><li>Retries are inevitable; make the worker idempotent with deterministic output keys.</li><li>Abandoned or half-done uploads become orphans — sweep them on a schedule.</li><li>Return a placeholder immediately; fill in the real URL when the job completes.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/routes/upload.routes.ts</span><span class="lc-sub">Bảng <code>pending_uploads</code> với hạn 24 giờ và cron dọn mồ côi.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">BullMQ — retries and backoff</span><span class="lc-sub">docs.bullmq.io/guide/retrying-failing-jobs — chính sách retry và job chết.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Server-Sent Events</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/Server-sent_events — thay cho polling khi lượng poll thành vấn đề.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Object Storage course — Chapter 6.3</span><span class="lc-sub">Reconciliation hai chiều cho object mồ côi, và vì sao cần hai lượt trước khi xoá.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/routes/upload.routes.ts</span><span class="lc-sub">The table <code>pending_uploads</code> with a 24-hour expiry and the orphan clean-up cron.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">BullMQ — retries and backoff</span><span class="lc-sub">docs.bullmq.io/guide/retrying-failing-jobs — the retry policy and dead jobs.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Server-Sent Events</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/Server-sent_events — a replacement for polling once the number of polls becomes a problem.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Object Storage course — Chapter 6.3</span><span class="lc-sub">Two-way reconciliation for orphan objects, and why two passes are needed before deleting.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Bài 5.3</span>

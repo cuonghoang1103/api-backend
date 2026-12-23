@@ -1100,7 +1100,7 @@ const L04 = {
 <p><strong>Hệ quả:</strong> trong ví dụ ở bài 0.2, cùng 180 LOC cho điểm 10,0 theo Subject Guides nhưng chỉ 7,5 theo Student Guides ở iteration 1.</p>`],
     ]),
     walk(T, [
-      [8, 'Git Guides — Thiết lập môi trường (setting up)',
+      [8, ['Git Guides — Setting up the environment', 'Git Guides — Thiết lập môi trường (setting up)'],
         `<p class="y-chinh">🎯 Seven steps to get a working copy of the team repository on your machine.</p>
 <ol>
 <li><strong>Leader invites</strong> the members to the GitLab project.</li>
@@ -1131,7 +1131,7 @@ const L04 = {
 <li><strong>Danh tính</strong> — <code>git config --global user.name</code> và <code>user.email</code> bằng email FPT, để commit được tính là của bạn.</li>
 <li><strong>Đường tắt</strong> — <code>git clone &lt;url&gt;</code> làm bước 4–7 trong một lệnh.</li>
 </ul>`],
-      [9, 'Git Guides — Cập nhật, thêm mới (the daily update cycle)',
+      [9, ['Git Guides — Updating and adding files (the daily update cycle)', 'Git Guides — Cập nhật, thêm mới (the daily update cycle)'],
         `<p class="y-chinh">🎯 The daily loop: pull → code → build and run → add → commit → push.</p>
 <ol>
 <li><code>git pull origin main</code> — get the latest code first.</li>
@@ -1152,7 +1152,7 @@ const L04 = {
 <li><code>git push --set-upstream origin main</code> — lần đầu; các lần sau chỉ cần <code>git push</code>.</li>
 </ol>
 <div class="pitfall"><code>git add .</code> đưa <em>mọi thứ</em> vào, kể cả file build của NetBeans và cấu hình cá nhân. Hãy thêm <code>.gitignore</code> trước, và chạy <code>git status</code> trước khi commit.</div>`],
-      [10, 'Git Guides — Xử lý xung đột 1/2 (how a conflict happens)',
+      [10, ['Git Guides — Resolving conflicts 1/2 (how a conflict happens)', 'Git Guides — Xử lý xung đột 1/2 (how a conflict happens)'],
         `<p class="y-chinh">🎯 A conflict happens when two developers change the same lines of the same file and push at different times.</p>
 <p class="nhan">The 12 steps in the sequence diagram</p>
 <ol>
@@ -1185,7 +1185,7 @@ const L04 = {
 <li><code>=======</code> … <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; 09cbbdd</code> — phiên bản từ remote (<code>file7_line2</code>).</li>
 </ul>
 <p class="ghi-chu">Ghi chú của giảng viên: một người thêm "file7_line2" và push trước; người kia thêm "file7_line3", push sau và phải xử lý xung đột.</p>`],
-      [11, 'Git Guides — Xử lý xung đột 2/2 (resolving it)',
+      [11, ['Git Guides — Resolving conflicts 2/2 (resolving it)', 'Git Guides — Xử lý xung đột 2/2 (resolving it)'],
         `<p class="y-chinh">🎯 Five commands resolve a conflict — the thinking happens in step 2.</p>
 <ol>
 <li><code>git pull origin main</code></li>

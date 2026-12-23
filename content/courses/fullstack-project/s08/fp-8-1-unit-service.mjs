@@ -593,12 +593,12 @@ export default {
 <p>Caught — but look at <em>why</em>: the test compares the exact Prisma arguments. It would also go red for a harmless rewrite that keeps the behaviour, and it says nothing about whether two real requests can both win. A test that repeats the implementation is a second copy of the code, not a check on it. Both rules belong to the next lesson, against a real Postgres.</p>
 
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">env</span><span class="lz-d">test có môi trường riêng, không bao giờ đọc .env dev</span></div>
-<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">thuần</span><span class="lz-d">hàm không I/O: gọi và khẳng định, ưu tiên ca tấn công</span></div>
-<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">giả CSDL</span><span class="lz-d">vi.mock + vi.hoisted cho prisma; reset mỗi test</span></div>
-<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">cắm</span><span class="lz-d">mã của mình có chỗ cắm ⇒ cắm người nghe thật, đừng mock</span></div>
-<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">đồng hồ</span><span class="lz-d">fake timers + xả hẹn giờ còn treo sau mỗi test</span></div>
-<div class="lz-step"><span class="lz-k">6</span><span class="lz-t">giới hạn</span><span class="lz-d">luật nằm trong SQL ⇒ unit test không thấy ⇒ 8.2</span></div>
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">env</span><span class="lz-d">tests have their own environment and never read the dev .env</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">pure</span><span class="lz-d">functions with no I/O: call and assert, attack cases first</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">fake database</span><span class="lz-d">vi.mock + vi.hoisted for prisma; reset before every test</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">plug in</span><span class="lz-d">your own code has a plug-in point ⇒ plug in a real listener, do not mock</span></div>
+<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">clock</span><span class="lz-d">fake timers + flush the timers still pending after each test</span></div>
+<div class="lz-step"><span class="lz-k">6</span><span class="lz-t">limits</span><span class="lz-d">a rule that lives in SQL ⇒ unit tests cannot see it ⇒ 8.2</span></div>
 </div>
 
 <p>One last gap: <code>tsconfig.json</code> includes only <code>src</code>, and Vitest strips types without checking them — a test with a type error still runs. A second config checks tests without putting them in the build:</p>

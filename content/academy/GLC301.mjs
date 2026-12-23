@@ -19,16 +19,16 @@ const taiLieu = doc('glc301-0-0-tai-lieu', '📚 Course materials & references||
 <p>The official FPTU giáo trình &amp; lecture slides for GLC301 are on <a href="https://flm.fpt.edu.vn" target="_blank" rel="noopener">FLM (flm.fpt.edu.vn)</a> — sign in with your FPTU account.</p>
 <h3>📗 Legal texts &amp; official portals</h3>
 <ul>
-<li><a href="https://www.customs.gov.vn" target="_blank" rel="noopener">Tổng cục Hải quan (General Department of Vietnam Customs)</a> — Customs Law, circulars, statistics</li>
+<li><a href="https://www.customs.gov.vn" target="_blank" rel="noopener">General Department of Vietnam Customs (Tổng cục Hải quan)</a> — Customs Law, circulars, statistics</li>
 <li><a href="https://vnaccs.customs.gov.vn" target="_blank" rel="noopener">VNACCS/VCIS portal</a> — the electronic declaration system used in this course</li>
 <li><a href="https://www.wcoomd.org" target="_blank" rel="noopener">World Customs Organization (WCO)</a> — HS Convention, Revised Kyoto Convention, SAFE Framework</li>
 <li><a href="https://www.wto.org/english/tratop_e/cusval_e/cusval_info_e.htm" target="_blank" rel="noopener">WTO — Customs Valuation Agreement</a></li>
 </ul>
 <h3>🌐 Tariff &amp; origin lookup</h3>
 <ul>
-<li><a href="https://www.customs.gov.vn/index.jsp?pageId=3&amp;cid=45" target="_blank" rel="noopener">Biểu thuế xuất nhập khẩu (import/export tariff schedule)</a></li>
+<li><a href="https://www.customs.gov.vn/index.jsp?pageId=3&amp;cid=45" target="_blank" rel="noopener">Import/export tariff schedule (Biểu thuế xuất nhập khẩu)</a></li>
 <li><a href="https://asean.org/asean-trade-in-goods-agreement/" target="_blank" rel="noopener">ATIGA — ASEAN Trade in Goods Agreement (C/O form D)</a></li>
-<li><a href="https://trungtamwto.vn" target="_blank" rel="noopener">Trung tâm WTO &amp; Hội nhập (VCCI)</a> — tóm tắt các FTA Việt Nam tham gia</li>
+<li><a href="https://trungtamwto.vn" target="_blank" rel="noopener">WTO &amp; International Trade Center (VCCI)</a> — summaries of the FTAs Vietnam has joined</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>

@@ -270,7 +270,7 @@ ${slide('cr-05', 10, 'Reading exposure: zebra · histogram · false color')}
 <div class="kv"><span class="k">Exposure</span><span class="v">Phơi sáng — the total amount of light the sensor collects for one frame.</span></div>
 <div class="kv"><span class="k">Aperture / f-number</span><span class="v">Khẩu độ — the size of the lens opening; a SMALLER f-number means a WIDER opening.</span></div>
 <div class="kv"><span class="k">Depth of field</span><span class="v">Độ sâu trường ảnh — how much of the scene, front to back, appears in focus.</span></div>
-<div class="kv"><span class="k">Shutter speed</span><span class="v">Tốc độ màn trập — how long the sensor collects light for each frame.</span></div>
+<div class="kv"><span class="k">Shutter speed</span><span class="v">— how long the sensor collects light for each frame.</span></div>
 <div class="kv"><span class="k">180° rule</span><span class="v">Set shutter speed to roughly double your frame rate for natural-looking motion blur.</span></div>
 <div class="kv"><span class="k">ISO</span><span class="v">How strongly the camera electronically amplifies the signal it received.</span></div>
 <div class="kv"><span class="k">Noise / grain</span><span class="v">Nhiễu hạt — a speckled texture that appears at high ISO, worst in shadows.</span></div>

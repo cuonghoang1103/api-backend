@@ -20,8 +20,9 @@ import s07 from './interview-prep/s07-coding-sd.mjs';
 import s08 from './interview-prep/s08-tieng-anh.mjs';
 import s09 from './interview-prep/s09-offer.mjs';
 import s10 from './interview-prep/s10-du-an-cuoi.mjs';
+import { veKhoa } from './_chung/hai-thu-tieng.mjs';
 
-export default {
+export default veKhoa({
   category: { slug: 'career', name: 'Nghề nghiệp', icon: 'Briefcase', sortOrder: 7 },
   course: {
     slug: 'interview-prep',
@@ -40,4 +41,4 @@ export default {
   },
   // Chương chưa soạn trọn vẫn lấy từ khung (giữ đúng chỉ số chương ⇒ đúng slug); chương đã soạn thay vào theo vị trí.
   sections: [s00, s01, s02, s03, s04, s05, s06, s07, s08, s09, s10],
-};
+});

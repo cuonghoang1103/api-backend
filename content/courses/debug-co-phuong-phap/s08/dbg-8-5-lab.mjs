@@ -65,9 +65,9 @@ ${TEP}
 
 <h3>The three tickets (as QA wrote them)</h3>
 <div class="callout">
-<p><strong>#801 — Hai bạn cùng giữ được Lab 401 ca 2.</strong> "Dev nói đã bọc transaction rồi. Em test tay 10 lần không bị, nhưng sáng thứ Hai lúc mở đăng ký thì có 3 ca bị hai người cùng giữ." Priority: High.</p>
-<p><strong>#802 — Khách Nhật đặt lịch ngày 1/12, màn hình lịch ngày 1/12 không thấy.</strong> "Đối tác Tokyo xem lịch theo tz=Asia/Tokyo. Lịch 8 giờ sáng ngày 1/12 của họ lại hiện ở ngày 30/11. Bên mình xem theo giờ VN thì ca 6 giờ 30 sáng cũng biến mất." Priority: High.</p>
-<p><strong>#803 — Service báo giá chạy hai ngày là bị restart.</strong> "Grafana: bộ nhớ tăng đều, tới ngưỡng thì pod restart, sau đó lại tăng. Không có lỗi trong log." Priority: Medium.</p>
+<p><strong>#801 — Two people both managed to hold Lab 401, slot 2.</strong> "The dev says it is already wrapped in a transaction. I tested by hand 10 times and it never happened, but on Monday morning, when registration opened, 3 slots were held by two people each." Priority: High.</p>
+<p><strong>#802 — A Japanese client booked for 1/12; the calendar screen for 1/12 does not show it.</strong> "The Tokyo partner views the calendar with tz=Asia/Tokyo. Their booking for 8 a.m. on 1/12 shows up on 30/11. When we view it in Vietnam time, the 6:30 a.m. slot disappears too." Priority: High.</p>
+<p><strong>#803 — The quotation service gets restarted after running for two days.</strong> "Grafana: memory climbs steadily, the pod restarts when it reaches the limit, then it climbs again. No errors in the log." Priority: Medium.</p>
 </div>
 
 <h3>Hints (open one level at a time)</h3>

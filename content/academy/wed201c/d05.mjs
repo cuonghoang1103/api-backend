@@ -826,19 +826,19 @@ for (const f of readdirSync(dir).filter((x) =&gt; /^&#92;d&#92;d.*&#92;.html$/.t
 
 <a class="link-card" href="https://www.coursera.org/learn/web-design-project" target="_blank" rel="noopener">
   <span class="lc-ico">🎓</span>
-  <span class="lc-body"><span class="lc-title">MOOC 5 — Web Design for Everybody Capstone</span><span class="lc-sub">Đọc đề và rubric chính thức ở trang MOOC trước khi thiết kế.</span></span>
+  <span class="lc-body"><span class="lc-title">MOOC 5 — Web Design for Everybody Capstone</span><span class="lc-sub">Read the official brief and rubric on the MOOC page before you design.</span></span>
 </a>
 <a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
-  <span class="lc-body"><span class="lc-title">MDN — Color contrast</span><span class="lc-sub">Ngưỡng tương phản WCAG và cách đo, để chắc tay khi chọn bảng màu.</span></span>
+  <span class="lc-body"><span class="lc-title">MDN — Color contrast</span><span class="lc-sub">The WCAG contrast thresholds and how to measure them, so you can choose a palette with confidence.</span></span>
 </a>
 <a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
-  <span class="lc-body"><span class="lc-title">MDN — Using CSS custom properties</span><span class="lc-sub">Biến CSS và var(): nền để viết style guide thành mã.</span></span>
+  <span class="lc-body"><span class="lc-title">MDN — Using CSS custom properties</span><span class="lc-sub">CSS variables and var(): the basis for turning a style guide into code.</span></span>
 </a>
 <a class="link-card" href="https://web.dev/learn/accessibility" target="_blank" rel="noopener">
   <span class="lc-ico">♿</span>
-  <span class="lc-body"><span class="lc-title">web.dev — Learn Accessibility</span><span class="lc-sub">Khoá ngắn về trợ năng: nghĩ tới người dùng đa dạng ngay từ thiết kế.</span></span>
+  <span class="lc-body"><span class="lc-title">web.dev — Learn Accessibility</span><span class="lc-sub">A short accessibility course: think about diverse users from the design stage.</span></span>
 </a>
 </div>
 <div class="ml-vi">

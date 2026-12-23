@@ -201,8 +201,8 @@ IO=0 TRE_AUTH=1500 node ba.mjs &amp;      <span class="tok-comment">  # bỏ soc
 <ul><li>This repo runs three WebSocket servers side by side on one HTTP server.</li><li>Their paths are <code>/socket.io/</code>, <code>/notes-collaboration</code>, <code>/device-ws</code>.</li><li>socket.io is good at events and rooms but not binary CRDT sync.</li><li>Nor is it suited to device firmware (raw WS plus JSON).</li><li>Each tool is used for its proper use case.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Yjs — CRDT framework</span><span class="lc-sub">yjs.dev — docs + examples. Đọc &quot;What are CRDTs?&quot; trước.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Hocuspocus — production Yjs server</span><span class="lc-sub">hocuspocus.dev — server phù hợp với Yjs, có auth + persistence + Redis.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Yjs — CRDT framework</span><span class="lc-sub">yjs.dev — docs + examples. Read &quot;What are CRDTs?&quot; first.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Hocuspocus — production Yjs server</span><span class="lc-sub">hocuspocus.dev — a server that fits Yjs, with auth + persistence + Redis.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Bài 8.1</span>
@@ -564,8 +564,8 @@ node crdt82.mjs json                 <span class="tok-comment">  # bẫy JSON.st
 <ul><li>CRDT updates commute — every apply order gives the same result.</li><li>So concurrent edits need neither locks nor conflict resolution.</li><li>The trade is 2-3× the memory plus tombstones (a delete never truly deletes).</li><li>That is why snapshot compaction is needed.</li><li>Awareness (cursors, presence) is a separate ephemeral feature, like lesson 4.1.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Yjs — introduction to CRDTs</span><span class="lc-sub">docs.yjs.dev/getting-started/a-collaborative-editor — bài dẫn nhập, kèm ví dụ collaborative editor.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">CRDT — Wikipedia</span><span class="lc-sub">en.wikipedia.org/wiki/Conflict-free_replicated_data_type — nền tảng lý thuyết cho commutative merge.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Yjs — introduction to CRDTs</span><span class="lc-sub">docs.yjs.dev/getting-started/a-collaborative-editor — an introduction with a collaborative editor example.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">CRDT — Wikipedia</span><span class="lc-sub">en.wikipedia.org/wiki/Conflict-free_replicated_data_type — the theory behind commutative merges.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Bài 8.2</span>
@@ -954,8 +954,8 @@ node do83.mjs khoa       <span class="tok-comment">  # server không onAuthentic
 <ul><li>The Yjs sync protocol uses four binary message types.</li><li>SyncStep1 is a ~50-byte state vector; SyncStep2 is the missing updates (~10 KB-1 MB).</li><li>Update is ~10-100 bytes per edit; AwarenessUpdate is ~150 bytes per cursor move.</li><li>Total bandwidth is lower than a socket.io chat-style protocol.</li><li>It is binary-optimised and carries no ping keepalive.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">y-protocols/sync</span><span class="lc-sub">github.com/yjs/y-protocols/blob/master/sync.md — spec chính thức.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Hocuspocus extensions</span><span class="lc-sub">hocuspocus.dev/docs/extensions/introduction — Redis, Database, Auth, và các built-in extensions.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">y-protocols/sync</span><span class="lc-sub">github.com/yjs/y-protocols/blob/master/sync.md — the official spec.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Hocuspocus extensions</span><span class="lc-sub">hocuspocus.dev/docs/extensions/introduction — Redis, Database, Auth, and the other built-in extensions.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Bài 8.3</span>
@@ -1207,7 +1207,7 @@ const doc = new Y.Doc();
 Y.applyUpdate(doc, note.yjsState);
 </code></pre>
 
-<h3>HTML snapshot cho search</h3>
+<h3>HTML snapshot for search</h3>
 <pre><code class="language-ts">// Yjs state la binary, khong searchable trong SQL.
 // Luu them HTML snapshot khi persist:
 const html = generateHTML(TiptapTransformer.fromYdoc(doc, 'default'), extensions);
@@ -1233,7 +1233,7 @@ const compactState = Y.encodeStateAsUpdate(doc);
 // Chay dinh ky (dem, khi user khong online)
 </code></pre>
 
-<h3>Redis pub/sub cho multi-worker sync</h3>
+<h3>Redis pub/sub for multi-worker sync</h3>
 <pre><code class="language-ts">// Hocuspocus Redis extension tu dong xu ly
 new Redis({ host: config.redis.host, port: 6379, prefix: 'notes:' });   // repo: prefix 'cuongthai:notes-collaboration'
 
@@ -1388,7 +1388,7 @@ REDIS=1 TEN=wA CONG=19906 node hp84.mjs &amp; REDIS=1 TEN=wB CONG=19907 node hp8
 <ul><li>Y.Doc persistence is a 5s idle-debounced save plus a save on disconnect.</li><li>Plus a separate HTML snapshot for search.</li><li>Plus Redis pub/sub for multiple workers.</li><li>Plus an async queue so the sync hot path never blocks.</li><li>This repo applies all five patterns in <code>notes-collaboration.gateway.ts</code>.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Hocuspocus — Database extension</span><span class="lc-sub">hocuspocus.dev/docs/extensions/database — pattern chuẩn cho persistence.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Hocuspocus — Database extension</span><span class="lc-sub">hocuspocus.dev/docs/extensions/database — the standard pattern for persistence.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Bài 8.4</span>
@@ -1841,7 +1841,7 @@ node do85.mjs thu | xoa   <span class="tok-comment">  # hạ quyền / gỡ chia
 <ul><li>Hocuspocus auth is two-stage: <code>onAuthenticate</code> on connect, then per-document checks.</li><li><code>onLoadDocument</code> + <code>beforeHandleMessage</code> check permissions with a 5s TTL cache.</li><li>Read and write are distinct — canRead to join, canEdit to filter updates.</li><li>Revoking access means invalidating the cache AND actively calling <code>closeConnections</code>.</li><li>Invalidating the cache alone leaves a live connection with stale access.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Hocuspocus — Authentication hooks</span><span class="lc-sub">hocuspocus.dev/docs/hooks/on-authenticate — hooks cho auth + authorize.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Hocuspocus — Authentication hooks</span><span class="lc-sub">hocuspocus.dev/docs/hooks/on-authenticate — hooks for auth + authorize.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Bài 8.5</span>

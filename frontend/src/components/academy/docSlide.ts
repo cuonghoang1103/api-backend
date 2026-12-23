@@ -85,6 +85,13 @@ export function docSlide(html: string | null | undefined): Slide[] {
     }
   }
 
+  /* Chú thích hai thứ tiếng (hai khối ml-vi / ml-en cạnh nhau): bản tiếng Việt đứng trước nên vòng trên luôn lấy tên tiếng Việt.
+     `alt` thì đã theo ngôn ngữ đang đọc (altAnhSlide) ⇒ slide nào có cặp thì lấy tên ở alt. */
+  if (s.includes('<div class="ml-en"><p class="chu-thich">')) {
+    const tenAlt = new Map([...s.matchAll(ALT)].map((m) => [`${donTen(m[1] ?? '')}#${Number(m[2])}`, donTen(m[3] ?? '')]));
+    for (const x of ra) x.ten = tenAlt.get(`${x.bo}#${x.so}`) || x.ten;
+  }
+
   // Xếp theo bộ rồi theo số — đúng thứ tự người học gặp chúng khi đọc bài.
   ra.sort((a, b) => (a.bo === b.bo ? a.so - b.so : a.bo.localeCompare(b.bo)));
   return ra;

@@ -221,10 +221,10 @@ watching rather than talking, Tier 1 or 2 is dramatically cheaper.
 <ul><li>Live is three unrelated systems separated by their latency budget.</li><li>Pick the latency the product needs first; the technology is then nearly fixed.</li><li>HLS scales cheaply but is tens of seconds behind.</li><li>Sub-second interaction means WebRTC and a different server and cost model.</li><li>Choosing a technology before latency is the classic, expensive mistake.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Apple — Low-Latency HLS</span><span class="lc-sub">developer.apple.com/documentation/http-live-streaming — partial segment và blocking playlist reload.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WebRTC for the Curious</span><span class="lc-sub">webrtcforthecurious.com — sách mở, giải thích SFU và ICE rõ hơn mọi tài liệu chính thức.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">FFmpeg — tune zerolatency</span><span class="lc-sub">trac.ffmpeg.org/wiki/StreamingGuide — B-frame, lookahead, và cái giá của việc tắt chúng.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO course — Chapter 7</span><span class="lc-sub">Phía signalling của WebRTC: trao đổi SDP và ICE candidate trước khi media chảy.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Apple — Low-Latency HLS</span><span class="lc-sub">developer.apple.com/documentation/http-live-streaming — partial segments and blocking playlist reload.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WebRTC for the Curious</span><span class="lc-sub">webrtcforthecurious.com — an open book that explains SFU and ICE more clearly than any official document.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">FFmpeg — tune zerolatency</span><span class="lc-sub">trac.ffmpeg.org/wiki/StreamingGuide — B-frames, lookahead, and what turning them off costs.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO course — Chapter 7</span><span class="lc-sub">The signalling side of WebRTC: exchanging SDP and ICE candidates before media flows.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Bài 8.1</span>

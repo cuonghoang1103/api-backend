@@ -161,7 +161,7 @@ export const b1l4 = [
        <li><span class="nhan">Task = intelligence (self-relevant)</span> — participants gave <strong>harder</strong> clues to a friend than to a stranger. A competitive uptick tied to closeness.</li>
        <li><span class="nhan">Task = irrelevant to the self</span> — participants gave <strong>easier</strong> clues to friends than to strangers.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Cốt lõi:</strong> we help friends more — except exactly where their success would outshine us on something we have staked ourselves on.</p>`,
+     <p class="pitfall co-tieu-de"><strong>The core idea:</strong> we help friends more — except exactly where their success would outshine us on something we have staked ourselves on.</p>`,
     `<p class="y-chinh">🎯 Kết quả đảo chiều tuỳ theo nhiệm vụ có "dính" tới bản thân hay không.</p>
      <ul>
        <li><span class="nhan">Nhiệm vụ = trí thông minh (dính tới bản thân)</span> — người tham gia đưa gợi ý <strong>khó hơn</strong> cho bạn thân so với người lạ. Một nhịp ganh đua gắn với sự thân thiết.</li>
@@ -322,7 +322,7 @@ export const b1l4 = [
      </ol>`),
 
   books([
-    ['piercy', 'chương về social comparison và self-evaluation', 'chương về so sánh xã hội và tự đánh giá'],
+    ['piercy', 'the chapter on social comparison and self-evaluation', 'chương về so sánh xã hội và tự đánh giá'],
     ['lumen', 'phần self-concept & motivation', 'phần hình ảnh bản thân & động lực'],
   ]),
 

@@ -29,7 +29,7 @@ const taiLieu = doc('dpy391-0-0-tai-lieu', '📚 Course materials & references||
 <li><a href="https://gdpr-info.eu/" target="_blank" rel="noopener">GDPR — full text (EU Regulation 2016/679)</a></li>
 <li><a href="https://www.nist.gov/privacy-framework" target="_blank" rel="noopener">NIST Privacy Framework</a> — Identify, Govern, Control, Communicate, Protect.</li>
 <li><a href="https://www.iso.org/standard/71670.html" target="_blank" rel="noopener">ISO/IEC 27701</a> — Privacy Information Management System (PIMS).</li>
-<li>Nghị định 13/2023/NĐ-CP — Bảo vệ dữ liệu cá nhân (Việt Nam).</li>
+<li>Decree 13/2023/NĐ-CP — Personal Data Protection (Vietnam).</li>
 </ul>
 <h3>▶️ YouTube channels</h3>
 <ul>
@@ -350,7 +350,7 @@ const c5 = doc('dpy391-5-1-privacy-principles', '5.1 — Privacy principles & GD
   Sign-up form asks: email, password        (needed)
   NOT: date of birth, gender, phone         (not needed -> do not collect)
 </code></pre>
-<div class="callout"><span class="badge">Vietnam</span> NĐ 13/2023 mirrors these ideas: it requires consent (sự đồng ý) for most processing and defines the rights of the data subject (chủ thể dữ liệu).</div>`,
+<div class="callout"><span class="badge">Vietnam</span> Decree 13/2023 mirrors these ideas: it requires consent (sự đồng ý) for most processing and defines the rights of the data subject (chủ thể dữ liệu).</div>`,
     `<span class="eyebrow">DPY391 · Chương 5 · Bài 5.1</span>
 <h2>Nguyên tắc quyền riêng tư &amp; GDPR</h2>
 <h3>Nguyên tắc cốt lõi (GDPR Điều 5)</h3>
@@ -432,7 +432,7 @@ const c7 = doc('dpy391-7-1-compliance-law', '7.1 — Compliance & law|||7.1 — 
 <ul>
 <li><strong>GDPR</strong> (EU) — the global benchmark; fines up to 4% of worldwide turnover.</li>
 <li><strong>CCPA/CPRA</strong> (California) — rights to know, delete and opt out of sale.</li>
-<li><strong>NĐ 13/2023/NĐ-CP</strong> (Việt Nam) — Nghị định Bảo vệ dữ liệu cá nhân: requires consent, defines sensitive personal data, data-subject rights, and cross-border transfer rules (hồ sơ đánh giá tác động chuyển dữ liệu ra nước ngoài).</li>
+<li><strong>NĐ 13/2023/NĐ-CP</strong> (Vietnam) — the Personal Data Protection Decree: requires consent, defines sensitive personal data, data-subject rights, and cross-border transfer rules (an impact assessment file for sending data abroad).</li>
 </ul>
 <h3>Data-subject rights</h3>
 <p>Modern laws give people rights over their data: <strong>access</strong> (see it), <strong>rectification</strong> (fix it), <strong>erasure</strong> ("right to be forgotten"), <strong>portability</strong> (take it elsewhere), and <strong>objection</strong>. Your system must be able to find and act on one person's data on request.</p>

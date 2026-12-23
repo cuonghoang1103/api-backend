@@ -35,14 +35,14 @@ const L_cs1_1 = {
 <div class="callout">Mọi mốc năm và sự kiện dưới đây đều được đối chiếu với nguồn gốc hoặc nguồn chính thức (trang "A Brief History of PostgreSQL" của chính PostgreSQL, bài báo gốc năm 1970 của Codd trên <em>Communications of the ACM</em>, bài "History of Microsoft SQL Server" có trích dẫn của Wikipedia). Chỗ nào nguồn không thống nhất hoặc chưa chắc chắn, bài học nói rõ thay vì đoán.</div>`),
     walkHead('cs1', 1, 13),
     walk('cs1', [
-      [1, 'Lịch sử và hệ sinh thái CSDL',
+      [1, ['History and ecosystem of databases', 'Lịch sử và hệ sinh thái CSDL'],
         `<p class="y-chinh">🎯 The cover slide of this deck: a 60-year timeline from paper filing cabinets to PostgreSQL, SQL Server and NoSQL.</p>
 <p>Every real system you will build — the FAP-like app at school, an e-commerce backend, a bank's core system — sits on top of decisions made decades ago. Knowing why those decisions were made is what turns "I memorised SQL syntax" into "I understand databases".</p>
 <p class="meo">🧠 Read this deck once end-to-end before jumping into indexes/transactions/design (decks CS.2–CS.6) — the vocabulary here (relational model, ACID, NoSQL) is reused everywhere after.</p>`,
         `<p class="y-chinh">🎯 Slide bìa của deck này: dòng thời gian 60 năm từ tủ hồ sơ giấy tới PostgreSQL, SQL Server và NoSQL.</p>
 <p>Mọi hệ thống thật bạn sẽ xây — app kiểu FAP ở trường, backend thương mại điện tử, hệ lõi của một ngân hàng — đều đứng trên những quyết định được đưa ra từ hàng chục năm trước. Biết vì sao những quyết định đó được đưa ra chính là thứ biến "tôi học thuộc cú pháp SQL" thành "tôi hiểu CSDL".</p>
 <p class="meo">🧠 Đọc trọn deck này một lượt trước khi vào chỉ mục/giao dịch/thiết kế (deck CS.2–CS.6) — từ vựng ở đây (mô hình quan hệ, ACID, NoSQL) được dùng lại ở khắp nơi sau đó.</p>`],
-      [2, 'Trước 1970: dữ liệu nằm trong file, không có CSDL',
+      [2, ['Before 1970: data lived in files, with no database', 'Trước 1970: dữ liệu nằm trong file, không có CSDL'],
         `<p class="y-chinh">🎯 Before there was a "database", programs read and wrote their own separate files — this is called file processing.</p>
 <ul>
 <li>1950s–60s: each program (often COBOL, on punched cards) owned its own file. A payroll program and an HR program could each store "employee name" in two different files.</li>
@@ -57,7 +57,7 @@ const L_cs1_1 = {
 </ul>
 <p>Hình dung tủ hồ sơ giấy của một công ty: mỗi phòng ban giữ một bộ hồ sơ riêng về cùng những con người đó, muốn đối chiếu phải đi photocopy qua lại.</p>
 <p class="dap-an">✅ Đây chính là lý do trả lời câu hỏi kinh điển "vì sao cần CSDL": cơ sở dữ liệu (và DBMS) tập trung dữ liệu về một chỗ để mọi chương trình đọc/ghi cùng một bản, theo cùng một quy tắc.</p>`],
-      [3, 'Mô hình phân cấp (hierarchical) — IBM IMS, 1966–68',
+      [3, ['The hierarchical model: IBM IMS, 1966–68', 'Mô hình phân cấp (hierarchical) — IBM IMS, 1966–68'],
         `<p class="y-chinh">🎯 The first widely used database model: data organised as a tree, where every child record has exactly one parent.</p>
 <ul>
 <li>1966: IBM, together with North American Rockwell and Caterpillar, built a system to track the bill of materials for the Saturn V rocket of the Apollo program.</li>
@@ -74,7 +74,7 @@ const L_cs1_1 = {
 </ul>
 <div class="callout">🐘 <strong>Trên PostgreSQL</strong> — chưa có gì để chạy ở đây (1966 chưa có SQL), nhưng hình dạng cây quay lại trong PostgreSQL hiện đại qua CTE đệ quy và tài liệu JSON; xem bài CTE ở phần sau của môn. <a href="/courses/postgresql/learn?lessonSlug=postgresql-1-1-mo-hinh-quan-he">bài mô hình quan hệ của khoá PostgreSQL</a></div>
 <p class="pitfall">⚠️ Bẫy: nghĩ "phân cấp = cũ và vô dụng" là sai. IMS vẫn chạy production ở nhiều ngân hàng, hãng hàng không lớn vì cực nhanh với dữ liệu đúng hình cây.</p>`],
-      [4, 'Mô hình mạng (network) — CODASYL / IDMS',
+      [4, ['The network model: CODASYL / IDMS', 'Mô hình mạng (network) — CODASYL / IDMS'],
         `<p class="y-chinh">🎯 1969: CODASYL's DBTG report standardised the network model, where a record is allowed to have more than one parent.</p>
 <ul>
 <li>CODASYL (Conference on Data Systems Languages — the same group behind COBOL) published the <strong>DBTG</strong> (Database Task Group) report in 1969, standardising the network model.</li>
@@ -89,7 +89,7 @@ const L_cs1_1 = {
 <li>Cài đặt nổi tiếng: <strong>IDMS</strong> (Integrated Database Management System, hãng Cullinane, đầu thập niên 1970).</li>
 <li>Truy vấn nghĩa là đi từng bước theo con trỏ (navigational) — lập trình viên tự viết vòng lặp; chưa có kiểu "hỏi một câu, DBMS tự tìm đường".</li>
 </ul>`],
-      [5, 'Edgar F. Codd, 1970 — ý tưởng đổi cả ngành',
+      [5, ['Edgar F. Codd, 1970: an idea that changed the whole field', 'Edgar F. Codd, 1970 — ý tưởng đổi cả ngành'],
         `<p class="y-chinh">🎯 In June 1970, Codd (an IBM researcher) published "A Relational Model of Data for Large Shared Data Banks" in Communications of the ACM, volume 13, issue 6, pages 377–387.</p>
 <ul>
 <li>Core idea: data is a set of <strong>relations</strong> — essentially tables — with no pointers, and no need to know where data physically sits.</li>
@@ -104,7 +104,7 @@ const L_cs1_1 = {
 <li>Bản thân IBM ban đầu chậm thương mại hoá (sợ ảnh hưởng doanh thu IMS) — chính điều đó mở đường cho các nhóm khác (System R ngay trong IBM, và Ingres ở Berkeley) đi trước.</li>
 </ul>
 <p class="dap-an">✅ Câu trả lời chuẩn cho "vì sao mô hình quan hệ ra đời": để tách cách người dùng nghĩ về dữ liệu (dạng bảng, khai báo) khỏi cách máy lưu trữ vật lý.</p>`],
-      [6, 'System R và sự ra đời của SQL (IBM, 1974–79)',
+      [6, ['System R and the birth of SQL (IBM, 1974–79)', 'System R và sự ra đời của SQL (IBM, 1974–79)'],
         `<p class="y-chinh">🎯 IBM's System R project (from 1974) tested whether Codd's idea could become a real, fast DBMS — and along the way invented the language that became SQL.</p>
 <ul>
 <li>IBM San Jose Research started <strong>System R</strong> in 1974 specifically to prove the relational model could be built as working software.</li>
@@ -119,7 +119,7 @@ const L_cs1_1 = {
 <li>System R chứng minh được: hệ quan hệ có thể nhanh, có thể hỗ trợ giao dịch (transaction) — mở đường cho cả ngành đi theo.</li>
 </ul>
 <p class="meo">🧠 SQL không phải "tên khác của mô hình quan hệ" — nó chỉ là một ngôn ngữ hiện thực hoá mô hình đó (và là ngôn ngữ thắng thế).</p>`],
-      [7, 'Ingres — đối thủ song song ở Berkeley',
+      [7, ['Ingres: the parallel rival at Berkeley', 'Ingres — đối thủ song song ở Berkeley'],
         `<p class="y-chinh">🎯 At the same time as System R, Michael Stonebraker and Eugene Wong at UC Berkeley built Ingres — the direct ancestor of Postgres/PostgreSQL.</p>
 <ul>
 <li>Ingres (Interactive Graphics and Retrieval System) started in 1973, using its own query language <strong>QUEL</strong> before SQL became the industry's shared standard.</li>
@@ -132,7 +132,7 @@ const L_cs1_1 = {
 <li>Về sau được thương mại hoá (Relational Technology Inc. → Ingres Corp., nay là Actian).</li>
 <li>Ingres là <strong>tổ tiên trực tiếp</strong> của Postgres rồi PostgreSQL — hai slide sau.</li>
 </ul>`],
-      [8, 'Oracle — bản thương mại SQL đầu tiên, 1979',
+      [8, ['Oracle: the first commercial SQL product, 1979', 'Oracle — bản thương mại SQL đầu tiên, 1979'],
         `<p class="y-chinh">🎯 In 1979, the company that became Oracle shipped Oracle version 2 — the first commercially sold SQL relational DBMS.</p>
 <ul>
 <li>Larry Ellison, Bob Miner and Ed Oates founded Software Development Laboratories in 1977, after reading Codd's paper and IBM's publicly released System R design documents.</li>
@@ -147,7 +147,7 @@ const L_cs1_1 = {
 <li>Đặt tên "version 2" (bỏ qua v1) vì họ tin khách hàng sẽ ngại mua sản phẩm "phiên bản 1".</li>
 </ul>
 <p class="dap-an">✅ Oracle đi trước cả IBM trong việc thương mại hoá SQL — khi đó IBM vẫn ưu tiên IMS — một lợi thế lịch sử Oracle vẫn giữ tới hôm nay.</p>`],
-      [9, 'Sybase → SQL Server — khởi đầu 1988–1989',
+      [9, ['Sybase → SQL Server: the beginning, 1988–1989', 'Sybase → SQL Server — khởi đầu 1988–1989'],
         `<p class="y-chinh">🎯 SQL Server's story starts with Sybase (1984) and a three-way partnership with Microsoft and Ashton-Tate that shipped SQL Server 1.0 in 1989.</p>
 <ul>
 <li>1984: Mark Hoffman and Bob Epstein founded <strong>Sybase</strong>, building a SQL Server DBMS for Unix.</li>
@@ -162,7 +162,7 @@ const L_cs1_1 = {
 <li>1989: <strong>Ashton-Tate/Microsoft SQL Server 1.0</strong> phát hành — đây là gốc gác trực tiếp của SQL Server ngày nay; Ashton-Tate rút khỏi hợp tác ngay sau đó.</li>
 <li>1990: SQL Server 1.1 hỗ trợ thêm <strong>máy khách Windows 3.0</strong> — bản thân máy chủ vẫn chạy trên OS/2. (Dòng ngắn trên slide “hỗ trợ thêm Windows” là nói phía máy khách; SQL Server chạy <em>trên</em> Windows NT phải tới bản 4.2, năm 1993.)</li>
 </ul>`],
-      [10, 'SQL Server tách hẳn khỏi Sybase',
+      [10, ['SQL Server separates completely from Sybase', 'SQL Server tách hẳn khỏi Sybase'],
         `<p class="y-chinh">🎯 Microsoft and Sybase kept co-developing SQL Server until 1994; SQL Server 7.0 (1998), a near-total storage-engine rewrite, is treated as the point it fully split from the old Sybase code.</p>
 <ul>
 <li>Microsoft and Sybase continued the partnership until <strong>1994</strong>; after that Microsoft took sole ownership of SQL Server development on Windows, while Sybase went its own way (renaming its line <strong>Adaptive Server Enterprise</strong>).</li>
@@ -177,7 +177,7 @@ const L_cs1_1 = {
 <li>Từ đó hai sản phẩm phát triển độc lập: SQL Server (Microsoft) và Adaptive Server Enterprise / SAP ASE (Sybase, sau này SAP mua lại).</li>
 </ul>
 <p class="pitfall">⚠️ Vì vậy một vài góc T-SQL cổ (cú pháp cursor, vài hàm hệ thống) vẫn còn dấu vết di sản Sybase.</p>`],
-      [11, 'Postgres — hậu duệ của Ingres tại Berkeley, 1986',
+      [11, ['Postgres: the descendant of Ingres at Berkeley, 1986', 'Postgres — hậu duệ của Ingres tại Berkeley, 1986'],
         `<p class="y-chinh">🎯 After Ingres, Stonebraker's next Berkeley project — POSTGRES ("post-Ingres") — began implementation in 1986; this is where PostgreSQL's lineage starts.</p>
 <ul>
 <li>After leaving the Ingres project, Stonebraker returned to Berkeley and started the follow-up project: <strong>POSTGRES</strong>, with implementation beginning in <strong>1986</strong>.</li>
@@ -192,7 +192,7 @@ const L_cs1_1 = {
 <li>Được DARPA, Army Research Office, NSF và ESL Inc. tài trợ; dự án ở Berkeley kết thúc ở bản 4.2.</li>
 <li>POSTGRES ban đầu dùng ngôn ngữ truy vấn riêng (PostQuel) — <strong>chưa có SQL</strong>.</li>
 </ul>`],
-      [12, 'PostgreSQL — đổi tên khi có SQL, 1996',
+      [12, ['PostgreSQL: renamed when it gained SQL, 1996', 'PostgreSQL — đổi tên khi có SQL, 1996'],
         `<p class="y-chinh">🎯 1994: Andrew Yu and Jolly Chen added a SQL interpreter, releasing Postgres95; in 1996 the project renamed itself PostgreSQL, the name and lineage this course's PostgreSQL comes from.</p>
 <ul>
 <li>1994: two students, Andrew Yu and Jolly Chen, added a <strong>SQL</strong> interpreter to POSTGRES and released it publicly as <strong>Postgres95</strong> — fully open source, written in ANSI C.</li>
@@ -207,7 +207,7 @@ const L_cs1_1 = {
 <li>Từ đó PostgreSQL là dự án mã nguồn mở cộng đồng, không công ty nào sở hữu riêng — đây là lý do license PostgreSQL rất thoáng (không như MySQL, sau này bị Oracle mua).</li>
 </ul>
 <p class="dap-an">✅ Vì sao đồ án (và công việc) của bạn hay dựa vào PostgreSQL: mã nguồn mở thật sự, miễn phí kể cả dùng thương mại, cộng đồng lớn, tuân thủ chuẩn SQL tốt.</p>`],
-      [13, 'MySQL — 1995, hướng web',
+      [13, ['MySQL: 1995, aimed at the web', 'MySQL — 1995, hướng web'],
         `<p class="y-chinh">🎯 1995: MySQL was released by a Swedish trio, optimised for simplicity and speed on the web — it later passed through Sun and ended up owned by Oracle.</p>
 <ul>
 <li>1995: Michael "Monty" Widenius, David Axmark and Allan Larsson (Sweden) released <strong>MySQL</strong>, named after Monty's daughter ("My").</li>
@@ -242,7 +242,7 @@ const L_cs1_2 = {
 <p class="lead">Bài CS.1.1 dừng ở năm 1996 khi PostgreSQL nhận tên. Bài này khép lại dòng thời gian: chuẩn SQL viết tay tiếp tục tiến hoá thế nào, vì sao thập niên 2000 phải sinh ra hẳn một họ CSDL khác (NoSQL), và vì sao mô hình quan hệ bạn đang học trong DBI202 vẫn là lựa chọn mặc định của phần lớn hệ thống. Bài kết thúc bằng phần thực hành: hai câu SELECT thật bạn tự chạy, trên cả SQL Server lẫn PostgreSQL, cộng một bản đồ sự nghiệp.</p>`),
     walkHead('cs1', 14, 25),
     walk('cs1', [
-      [14, 'Một ngôn ngữ, nhiều chuẩn: SQL-86 → SQL:2023',
+      [14, ['One language, many standards: SQL-86 → SQL:2023', 'Một ngôn ngữ, nhiều chuẩn: SQL-86 → SQL:2023'],
         `<p class="y-chinh">🎯 SQL became an ANSI/ISO standard, updated roughly every few years, from SQL-86 up to SQL:2023.</p>
 <table>
 <thead><tr><th>Standard</th><th>Year</th><th>Main new feature</th></tr></thead>
@@ -273,7 +273,7 @@ const L_cs1_2 = {
 </tbody>
 </table>
 <p>Không hãng nào tuân thủ chuẩn 100% — mỗi DBMS thêm phần mở rộng riêng (T-SQL của SQL Server, PL/pgSQL của PostgreSQL).</p>`],
-      [15, 'Vì sao NoSQL ra đời (2000s)',
+      [15, ['Why NoSQL appeared (2000s)', 'Vì sao NoSQL ra đời (2000s)'],
         `<p class="y-chinh">🎯 Web-scale companies hit a wall with traditional relational systems on one strong server — NoSQL traded some guarantees for easy horizontal scale.</p>
 <ul>
 <li>Companies like Google, Amazon, Facebook faced billions of rows, constant writes, and needed to run on <strong>thousands of cheap machines</strong> instead of one powerful server.</li>
@@ -288,7 +288,7 @@ const L_cs1_2 = {
 <li>NoSQL đánh đổi: <strong>bớt ràng buộc</strong> (không JOIN phức tạp, đôi khi chỉ "nhất quán cuối cùng") để đổi lấy <strong>mở rộng ngang</strong> dễ dàng và tốc độ ghi rất nhanh.</li>
 </ul>
 <p class="pitfall">⚠️ NoSQL <strong>không thay thế</strong> mô hình quan hệ — nó giải một lớp bài toán khác (dữ liệu khổng lồ, ít ràng buộc, đọc/ghi cực nhanh).</p>`],
-      [16, 'NoSQL — bốn họ chính',
+      [16, ['NoSQL: the four main families', 'NoSQL — bốn họ chính'],
         `<p class="y-chinh">🎯 NoSQL is not one thing — it is four different families, each solving a different shape of problem.</p>
 <table>
 <thead><tr><th>Family</th><th>Example</th><th>Good for</th></tr></thead>
@@ -311,7 +311,7 @@ const L_cs1_2 = {
 </tbody>
 </table>
 <p>Thuật ngữ "NoSQL" (thường hiểu là "not only SQL") trở nên phổ biến khoảng năm 2009, gắn với một loạt buổi gặp mặt (meetup) ở San Francisco bàn về các hệ phi quan hệ mới nổi lúc đó.</p>`],
-      [17, 'NewSQL — muốn cả hai thế giới',
+      [17, ['NewSQL: wanting both worlds', 'NewSQL — muốn cả hai thế giới'],
         `<p class="y-chinh">🎯 NewSQL systems (early 2010s onward) try to keep SQL and ACID guarantees while still scaling horizontally like NoSQL.</p>
 <ul>
 <li>The term appeared roughly in the early 2010s: systems that keep <strong>SQL + ACID</strong> (like traditional RDBMSs) but still scale <strong>horizontally</strong> like NoSQL.</li>
@@ -324,7 +324,7 @@ const L_cs1_2 = {
 <li>Ví dụ: Google Spanner, CockroachDB, TiDB — dữ liệu trải trên nhiều máy nhưng vẫn giữ giao dịch nhất quán mạnh và cú pháp gần chuẩn SQL.</li>
 <li>Đánh đổi: kiến trúc phức tạp hơn nhiều, độ trễ mạng giữa các node ảnh hưởng tốc độ giao dịch.</li>
 </ul>`],
-      [18, 'Vì sao mô hình quan hệ vẫn thắng thế',
+      [18, ['Why the relational model still wins', 'Vì sao mô hình quan hệ vẫn thắng thế'],
         `<p class="y-chinh">🎯 Fifty-plus years later, the relational model is still the default choice for most business systems — for reasons that have nothing to do with age.</p>
 <ul>
 <li><strong>Solid mathematics</strong>: relational algebra lets the DBMS <strong>optimise queries automatically</strong> — you declare what you want, you never hand-write the traversal loop.</li>
@@ -341,7 +341,7 @@ const L_cs1_2 = {
 <li>Phần lớn ứng dụng nghiệp vụ có <strong>quan hệ rõ ràng</strong> giữa các thực thể (khách hàng – đơn hàng – sản phẩm) — đúng bài toán JOIN sinh ra để giải.</li>
 </ul>
 <p class="meo">🧠 Thực tế đa số hệ thống lớn dùng <strong>cả hai</strong>: RDBMS cho dữ liệu lõi (giao dịch, tiền), NoSQL cho phần phụ trợ (cache, log, tìm kiếm).</p>`],
-      [19, 'CSDL trong đời thật',
+      [19, ['Databases in real life', 'CSDL trong đời thật'],
         `<p class="y-chinh">🎯 Three everyday examples of why a database needs to be exactly the kind of system this course teaches.</p>
 <ul>
 <li><strong>Banking</strong>: every transfer needs full <strong>ACID</strong> — debiting account A and crediting account B must both succeed or both fail, never half-way.</li>
@@ -354,7 +354,7 @@ const L_cs1_2 = {
 <li><strong>Thương mại điện tử</strong>: đơn hàng, tồn kho, thanh toán nằm trong RDBMS; gợi ý sản phẩm, log hành vi, tìm kiếm thường dùng thêm NoSQL/search engine bên cạnh.</li>
 <li><strong>Ứng dụng trường học (như FAP)</strong>: Sinh viên – Lớp – Môn học – Điểm là các bảng nối nhau bằng <strong>khoá ngoại</strong> — không thể có điểm của một sinh viên không tồn tại. Đúng bài toán CSDL quan hệ.</li>
 </ul>`],
-      [20, 'Bảng so sánh 4 hệ CSDL phổ biến',
+      [20, ['Four popular database systems compared', 'Bảng so sánh 4 hệ CSDL phổ biến'],
         `<p class="y-chinh">🎯 A practical comparison of the four systems you are most likely to touch as a student or junior developer.</p>
 <table>
 <thead><tr><th></th><th>SQL Server</th><th>PostgreSQL</th><th>MySQL</th><th>Oracle</th></tr></thead>
@@ -377,7 +377,7 @@ const L_cs1_2 = {
 </tbody>
 </table>
 <p>Đây là bức tranh chung — mỗi hãng đều có ngoại lệ và bản miễn phí/giới hạn riêng.</p>`],
-      [21, 'Sự cố thật: GitLab xoá nhầm CSDL production (31/01/2017)',
+      [21, ['A real incident: GitLab deletes its production database by mistake (31/01/2017)', 'Sự cố thật: GitLab xoá nhầm CSDL production (31/01/2017)'],
         `<p class="y-chinh">🎯 A real, publicly documented incident: on 31 January 2017 a GitLab engineer ran a delete command on the wrong PostgreSQL server, and all five backup mechanisms turned out not to work.</p>
 <ul>
 <li>An engineer intended to clear data on a <strong>replica</strong> server that was failing to sync, but instead ran the delete on the PostgreSQL data directory of the <strong>primary</strong> server serving production.</li>
@@ -394,7 +394,7 @@ const L_cs1_2 = {
 <li>GitLab công khai toàn bộ quá trình khôi phục (bài postmortem + livestream) — trở thành ví dụ kinh điển ngành về việc phải <strong>thử khôi phục (restore)</strong> backup, không chỉ tạo backup.</li>
 </ul>
 <p class="dap-an">✅ Bài học cho môn này: sao lưu (backup) không có ý nghĩa gì nếu chưa từng <strong>phục hồi (restore) thành công</strong> ít nhất một lần.</p>`],
-      [22, 'SQL chạy thật — cùng một câu hỏi, hai hệ khác nhau',
+      [22, ['SQL really run: one question, two different systems', 'SQL chạy thật — cùng một câu hỏi, hai hệ khác nhau'],
         `<p class="y-chinh">🎯 Both engines answer "what version am I running" — but each has its own syntax for asking.</p>
 <pre><code class="language-sql">SELECT @@VERSION AS phien_ban;   -- ask SQL Server which engine and version is answering</code></pre>
 <table>
@@ -435,7 +435,7 @@ const L_cs1_2 = {
 </table>
 <p>Để ý kết quả SQL Server ghi thẳng là <strong>"Microsoft Azure SQL Edge"</strong>, không phải "Microsoft SQL Server 2022" — container SQL Server cục bộ của môn này chạy Azure SQL Edge, bản ARM mang lõi engine SQL Server 2019. Tính năng nào khác SQL Server 2022 thật sẽ được nói rõ khi nó quan trọng; cú pháp SELECT/JOIN/hàm tổng hợp thông thường không bị ảnh hưởng. Microsoft đã ngừng hỗ trợ Azure SQL Edge từ 30/09/2025: đây chỉ là máy đã đo các con số trong bài. Máy mới hãy chạy <code>mcr.microsoft.com/mssql/server:2022-latest</code> (bài 0.2).</p>
 <p class="meo">🧠 Đây chính là ý "khai báo cái gì, không nói làm thế nào": bạn không cần biết SQL Server lưu chuỗi phiên bản ở đâu trong bộ nhớ — chỉ cần gọi đúng biến/hàm hệ thống của từng DBMS.</p>`],
-      [23, 'Vài khác biệt cú pháp tiêu biểu SQL Server ↔ PostgreSQL',
+      [23, ['Some typical syntax differences SQL Server ↔ PostgreSQL', 'Vài khác biệt cú pháp tiêu biểu SQL Server ↔ PostgreSQL'],
         `<p class="y-chinh">🎯 Same underlying SQL standard, different extensions — four of the most common differences, demonstrated on one small live table: TOP vs LIMIT, IDENTITY, ISNULL vs COALESCE, string concatenation, and the current timestamp.</p>
 <p>T-SQL, on the same three rows of products:</p>
 <pre><code class="language-sql">CREATE TABLE Product (
@@ -622,7 +622,7 @@ SELECT pg_typeof(now()) AS kieu_cua_now;   -- kiểu của thời điểm hiện
 <a href="/courses/postgresql/learn?lessonSlug=postgresql-4-3-order-limit-distinct">bài LIMIT/ORDER BY/DISTINCT của khoá PostgreSQL</a></div>
 <p>Đọc kế hoạch thực thi cũng vậy: SQL Server hiện Execution Plan dạng đồ hoạ trong SSMS, PostgreSQL dùng kết quả dạng chữ/JSON của <code>EXPLAIN ANALYZE</code> — deck CS.3 (chỉ mục) sẽ chạy song song cả hai.</p>
 <p class="pitfall">⚠️ Bẫy hay gặp: chép nguyên câu T-SQL sang PostgreSQL rồi báo lỗi "cú pháp sai" — hai hệ cùng chuẩn SQL nền nhưng phần mở rộng (TOP, IDENTITY, hàm ngày giờ/chuỗi…) luôn khác nhau, phải tra riêng từng hệ.</p>`],
-      [24, 'Lộ trình sự nghiệp liên quan tới CSDL',
+      [24, ['Career paths around databases', 'Lộ trình sự nghiệp liên quan tới CSDL'],
         `<p class="y-chinh">🎯 Three careers, all built directly on what DBI202 teaches.</p>
 <ul>
 <li><strong>Backend developer</strong>: designs tables, writes queries, tunes indexes for an API — database skill is part of the daily job, not a separate subject.</li>
@@ -637,7 +637,7 @@ SELECT pg_typeof(now()) AS kieu_cua_now;   -- kiểu của thời điểm hiện
 <li><strong>Data engineer</strong>: xây pipeline chuyển dữ liệu giữa nhiều hệ (RDBMS → kho dữ liệu → công cụ phân tích), thường làm việc với cả SQL lẫn NoSQL cùng lúc.</li>
 </ul>
 <p>Cả ba nghề đều bắt đầu từ đúng những gì môn này dạy: mô hình quan hệ, SQL, chuẩn hoá, chỉ mục, giao dịch.</p>`],
-      [25, 'Tổng kết — dòng thời gian 60 năm',
+      [25, ['Wrap-up: a 60-year timeline', 'Tổng kết — dòng thời gian 60 năm'],
         `<p class="y-chinh">🎯 One picture, sixty years: no system here "won" outright — each one solved the problem it was built for.</p>
 <table>
 <thead><tr><th>Year</th><th>Milestone</th></tr></thead>
@@ -1128,14 +1128,14 @@ const L_cs2_1 = {
 </table>`),
     walkHead('cs2', 1, 14),
     walk('cs2', [
-      [1, 'Bên trong một DBMS',
+      [1, ['Inside a DBMS', 'Bên trong một DBMS'],
         `<p class="y-chinh">🎯 Cover: this deck looks inside the database engine — pages, the buffer pool, the transaction log, the optimizer — and proves each claim with a command you can run.</p>
 <p>DBMS = Database Management System, the program (SQL Server, PostgreSQL, MySQL, Oracle…) that stores your tables and answers your SQL. You have used it for eight chapters; now you learn how it works inside.</p>
 <p class="meo">🧠 Keep one picture in mind for the whole deck: <strong>disk is slow, RAM is fast, and the engine moves data between them in fixed 8 KB blocks</strong>. Almost everything else follows from that.</p>`,
         `<p class="y-chinh">🎯 Slide bìa: deck này nhìn vào bên trong bộ máy CSDL — trang, buffer pool, nhật ký giao dịch, optimizer — và chứng minh từng khẳng định bằng một câu lệnh bạn tự chạy được.</p>
 <p>DBMS = Database Management System (hệ quản trị CSDL), chương trình (SQL Server, PostgreSQL, MySQL, Oracle…) cất các bảng của bạn và trả lời câu SQL. Bạn đã dùng nó suốt tám chương; giờ học xem bên trong nó chạy thế nào.</p>
 <p class="meo">🧠 Giữ một hình ảnh trong đầu cho cả deck: <strong>đĩa chậm, RAM nhanh, và bộ máy chuyển dữ liệu giữa hai nơi theo từng khối cố định 8 KB</strong>. Gần như mọi thứ khác đều suy ra từ đó.</p>`],
-      [2, 'Vì sao phải mở hộp đen DBMS',
+      [2, ['Why open the DBMS black box', 'Vì sao phải mở hộp đen DBMS'],
         `<p class="y-chinh">🎯 Why bother? Because the questions you get at work are about the inside: why is this query slow, why is the second run faster, do we lose data if the power goes out?</p>
 <p>A beginner can write a correct SELECT. A developer people trust can also explain <em>what it costs</em>: how many pages it reads, whether they come from RAM or disk, and what the engine writes before it says "committed".</p>
 <p>The deck goes in the same order a query travels: architecture → pages and rows → long values → buffer pool → transaction log (WAL) → statistics → the full journey of one SELECT → the plan cache.</p>
@@ -1144,7 +1144,7 @@ const L_cs2_1 = {
 <p>Người mới viết được câu SELECT đúng. Lập trình viên đáng tin còn giải thích được <em>nó tốn gì</em>: đọc bao nhiêu trang, trang đến từ RAM hay từ đĩa, và bộ máy ghi gì xuống trước khi nói "đã commit".</p>
 <p>Deck đi theo đúng đường một câu truy vấn đi: kiến trúc → trang và dòng → giá trị dài → buffer pool (vùng đệm) → nhật ký giao dịch (WAL) → thống kê → hành trình trọn vẹn của một câu SELECT → cache kế hoạch (plan cache).</p>
 <p class="meo">🧠 Người phỏng vấn thích hỏi "vì sao": "vì sao COMMIT nhanh?", "logical read là gì?". Hết deck này, mỗi câu bạn có câu trả lời một dòng.</p>`],
-      [3, 'Kiến trúc tổng thể',
+      [3, ['The overall architecture', 'Kiến trúc tổng thể'],
         `<p class="y-chinh">🎯 Every relational DBMS has the same two halves: a <strong>query processor</strong> that turns SQL text into a plan, and a <strong>storage engine</strong> that reads and writes pages on disk.</p>
 <table>
 <thead><tr><th>Part</th><th>Job</th><th>Everyday picture</th></tr></thead>
@@ -1175,7 +1175,7 @@ const L_cs2_1 = {
 </tbody>
 </table>
 <p class="meo">🧠 Nửa trên quyết định <em>làm gì</em>; nửa dưới làm việc tay chân. Câu truy vấn chậm = quyết định sai ở trên, hoặc đọc quá nhiều trang ở dưới.</p>`],
-      [4, 'Cùng một kiến trúc, khác tên gọi',
+      [4, ['The same architecture under different names', 'Cùng một kiến trúc, khác tên gọi'],
         `<p class="y-chinh">🎯 SQL Server and PostgreSQL follow the same architecture, but name and build the parts differently — six differences worth remembering.</p>
 <ul>
 <li><strong>Processes</strong>: SQL Server is one process with many threads; PostgreSQL starts one operating-system process per connection (that is why PostgreSQL apps use a connection pool such as PgBouncer).</li>
@@ -1194,7 +1194,7 @@ const L_cs2_1 = {
 <li><strong>Phiên bản cũ của dòng</strong>: SQL Server cất trong <code>tempdb</code> (chỉ khi bật snapshot isolation); PostgreSQL cất ngay trong bảng.</li>
 </ul>
 <p class="meo">🧠 "Mỗi kết nối một tiến trình" là gốc của một sự cố production kinh điển: 2.000 kết nối từ app = 2.000 tiến trình PostgreSQL. Hãy gom kết nối (pool).</p>`],
-      [5, 'Trang 8 KB — đơn vị đọc ghi nhỏ nhất',
+      [5, ['The 8 KB page: the smallest unit of reading and writing', 'Trang 8 KB — đơn vị đọc ghi nhỏ nhất'],
         `<p class="y-chinh">🎯 The engine never reads one row from disk: it reads and writes whole <strong>pages</strong> of 8 KB = 8192 bytes. Both SQL Server and PostgreSQL use 8 KB pages.</p>
 <p>PostgreSQL states its page size directly (it can only be changed when PostgreSQL itself is compiled — practically nobody does):</p>
 <div class="callout">🐘 <strong>On PostgreSQL</strong>
@@ -1251,7 +1251,7 @@ ORDER BY file_id;</code></pre>
 </table>
 <p>1024 trang × 8 KB = 8192 KB = 8 MB: kích thước ban đầu của file dữ liệu và file nhật ký của một CSDL mới ở máy này.</p>
 <div class="pitfall">Cần một dòng 200 byte? Bộ máy vẫn đọc cả trang 8 KB chứa nó. Vì thế chi phí một câu truy vấn được đo bằng <strong>số trang đọc</strong>, không phải số dòng trả về — nhớ điều này mỗi khi gặp câu hỏi "sao nó chậm".</div>`],
-      [6, 'SQL Server — extent, IAM và heap',
+      [6, ['SQL Server: extents, IAM and the heap', 'SQL Server — extent, IAM và heap'],
         `<p class="y-chinh">🎯 SQL Server hands out space in <strong>extents</strong> (8 contiguous pages = 64 KB), records which extents a table owns in an <strong>IAM page</strong>, and a table without a clustered index is a <strong>heap</strong>.</p>
 <p>The table below has 1,000 students, each row exactly 215 bytes, and no primary key — so it is a heap: rows sit wherever there is room, in no particular order.</p>
 <pre><code class="language-sql">-- 1,000 students; no PRIMARY KEY/clustered index ⇒ the table is a HEAP
@@ -1392,7 +1392,7 @@ SELECT PageType, COUNT(*) AS so_trang FROM #ind GROUP BY PageType ORDER BY PageT
 </ul>
 <div class="pitfall"><code>sys.dm_db_database_page_allocations</code>, <code>DBCC IND</code> và <code>%%physloc%%</code> là công cụ <strong>không có tài liệu chính thức</strong> (undocumented): dùng để học và chẩn đoán thì được, tuyệt đối không đưa vào code ứng dụng — Microsoft có thể đổi chúng không báo trước. <code>sys.dm_db_index_physical_stats</code> và <code>sys.dm_db_page_info</code> mới là loại có tài liệu.</div>
 <p class="meo">🧠 Azure SQL Edge ở đây có đủ các lệnh này. Trên SQL Server 2022 chúng chạy y hệt; số trang (305, 312) trên máy bạn có thể khác — còn số lượng thì không.</p>`],
-      [7, 'Mỗi dòng nằm ở đâu — địa chỉ vật lý',
+      [7, ['Where each row lives: its physical address', 'Mỗi dòng nằm ở đâu — địa chỉ vật lý'],
         `<p class="y-chinh">🎯 Every row has a physical address: SQL Server writes it as (file : page : slot), PostgreSQL as <code>ctid</code> = (page, line pointer).</p>
 <pre><code class="language-sql">CREATE TABLE dbo.SinhVien (id INT NOT NULL, ten CHAR(200) NOT NULL, diem INT NOT NULL);
 GO
@@ -1505,7 +1505,7 @@ SELECT ctid, id, diem FROM sinh_vien WHERE id = 1;</code></pre>
 </table>
 Dòng 1 dời từ (0,1) sang (30,11): UPDATE của PostgreSQL ghi một <strong>phiên bản mới</strong> của dòng và để bản cũ lại cho VACUUM dọn — đó chính là MVCC (đa phiên bản). Xem thêm: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-2-mvcc">PostgreSQL 11.2 — MVCC</a>.</div>
 <div class="pitfall">Đừng bao giờ lưu <code>ctid</code> (hay physloc) để sau này tìm lại dòng: UPDATE, VACUUM FULL, CLUSTER hay dựng lại chỉ mục đều có thể dời dòng đi. Chỉ <strong>khoá</strong> (key) mới định danh một dòng mãi mãi.</div>`],
-      [8, 'PostgreSQL — mỗi bảng là một file',
+      [8, ['PostgreSQL: each table is a file', 'PostgreSQL — mỗi bảng là một file'],
         `<p class="y-chinh">🎯 PostgreSQL stores each table (and each index) as its own file, split into 1 GB segments, with no extents — the file simply grows page by page.</p>
 <div class="callout">🐘 <strong>On PostgreSQL</strong>
 <pre><code class="language-sql">CREATE TABLE sinh_vien (id int NOT NULL, ten char(200) NOT NULL, diem int NOT NULL);
@@ -1542,7 +1542,7 @@ SELECT pg_relation_size('sinh_vien')            AS bytes,
 Đường dẫn có dạng <code>base/&lt;oid của CSDL&gt;/&lt;relfilenode&gt;</code> trong thư mục dữ liệu (các con số khác nhau trên mỗi máy, nên ở đây chỉ kiểm phần đầu). Cạnh nó có thể có hai file phụ ("fork"): <strong>FSM</strong> (free space map — bản đồ chỗ trống: trang nào còn chỗ) và <strong>VM</strong> (visibility map — bản đồ hiển thị: trang nào mà mọi giao dịch đều thấy mọi dòng, dùng cho VACUUM và index-only scan).</div>
 <p>Cùng 1.000 dòng, cùng các cột: PostgreSQL cần <strong>31</strong> trang, SQL Server <strong>28</strong>. Chênh nhau ở phần đầu dòng — 24 byte mỗi dòng ở PostgreSQL so với 7 byte ở SQL Server (slide 12).</p>
 <p class="meo">🧠 <code>pg_size_pretty(pg_total_relation_size('bang'))</code> là lệnh hằng ngày để xem một bảng thật sự to bao nhiêu — nó cộng cả chỉ mục và TOAST (slide 14).</p>`],
-      [9, 'Bên trong một trang — slotted page',
+      [9, ['Inside a page: the slotted page', 'Bên trong một trang — slotted page'],
         `<p class="y-chinh">🎯 Both engines use a <strong>slotted page</strong>: a header, the rows, free space, and an array of small pointers that says where each row starts.</p>
 <table>
 <thead><tr><th></th><th>SQL Server</th><th>PostgreSQL</th></tr></thead>
@@ -1567,7 +1567,7 @@ SELECT pg_relation_size('sinh_vien')            AS bytes,
 </table>
 <p>Vì sao phải qua con trỏ? Nếu một dòng dời chỗ trong trang (nó dài ra, hoặc trang được dồn lại), chỉ con trỏ 2 hay 4 byte của nó đổi. Địa chỉ (trang, slot) mà chỉ mục và các dòng khác đang giữ vẫn đúng.</p>
 <p class="meo">🧠 Hình dung một cuốn vở: mục lục (con trỏ) ở một đầu, các chương (dòng) viết từ đầu kia, hai bên gặp nhau ở giữa là trang đầy.</p>`],
-      [10, 'Đo thật một trang SQL Server',
+      [10, ['A SQL Server page, measured', 'Đo thật một trang SQL Server'],
         `<p class="y-chinh">🎯 <code>sys.dm_db_page_info</code> (documented, SQL Server 2019 and later — present on Azure SQL Edge) reads a page header: page 312 holds 37 rows and has 67 bytes left.</p>
 <pre><code class="language-sql">CREATE TABLE dbo.SinhVien (id INT NOT NULL, ten CHAR(200) NOT NULL, diem INT NOT NULL);
 GO
@@ -1654,7 +1654,7 @@ SELECT 8192 - 96 AS cho_du_lieu,
 </tbody>
 </table>
 <p class="meo">🧠 "Số dòng mỗi trang" = phần nguyên của 8096 / (cỡ dòng + 2). Dòng càng rộng ⇒ mỗi trang càng ít dòng ⇒ cùng câu truy vấn phải đọc càng nhiều trang. Đó là lý do <code>SELECT *</code> trên bảng rộng và cột <code>CHAR(n)</code> khai quá dài tốn I/O thật.</p>`],
-      [11, 'Đo thật một trang PostgreSQL bằng pageinspect',
+      [11, ['A PostgreSQL page, measured with pageinspect', 'Đo thật một trang PostgreSQL bằng pageinspect'],
         `<p class="y-chinh">🎯 The <code>pageinspect</code> extension (shipped with PostgreSQL, needs superuser) shows the raw page: lower = 156, upper = 272, 33 rows of 236 bytes.</p>
 <div class="callout">🐘 <strong>On PostgreSQL</strong>
 <pre><code class="language-sql">CREATE TABLE sinh_vien (id int NOT NULL, ten char(200) NOT NULL, diem int NOT NULL);
@@ -1747,7 +1747,7 @@ Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-2-m
 </tbody>
 </table>
 <div class="pitfall"><code>pageinspect</code> đọc byte thô và cần quyền superuser — dùng trên máy mình để học, không dùng trên máy chủ production. Trên PostgreSQL dịch vụ đám mây nó thường bị cấm hẳn.</div>`],
-      [12, 'Định dạng một dòng',
+      [12, ['The format of a row', 'Định dạng một dòng'],
         `<p class="y-chinh">🎯 A row = a small header + the column values. SQL Server's header is tiny (a few bytes); PostgreSQL's is 23 bytes (24 after alignment) because it stores MVCC information in every row.</p>
 <p>Measured on a table with a single <code>INT</code> column, 10,000 rows:</p>
 <pre><code class="language-sql">-- A table with ONE int column: how big is a row, really?
@@ -1820,7 +1820,7 @@ SELECT (SELECT lp_len FROM heap_page_items(get_raw_page('mot_cot', 0)) WHERE lp 
 28 byte = header 24 byte + int 4 byte; cộng con trỏ dòng 4 byte và căn lề, một trang chứa 226 dòng so với 588 ở SQL Server. Header chứa <code>xmin</code> (giao dịch tạo ra dòng) và <code>xmax</code> (giao dịch xoá nó) — cách PostgreSQL quyết định giao dịch nào được thấy dòng nào: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-2-mvcc">PostgreSQL 11.2 — MVCC</a>.</div>
 <p>Các phần khác của dòng SQL Server: cột độ dài cố định đứng trước, rồi số cột và bitmap NULL, rồi bảng vị trí (offset) và giá trị các cột độ dài thay đổi (<code>VARCHAR</code>, <code>NVARCHAR</code>). PostgreSQL cất cột theo đúng thứ tự khai báo và chèn byte đệm cho đúng căn lề (alignment).</p>
 <p class="meo">🧠 Trên PostgreSQL, thứ tự cột có thể phí byte: đặt cột 8 byte (<code>bigint</code>, <code>timestamp</code>) lên trước, cột 1–2 byte xuống cuối để giảm byte đệm trên các bảng rất lớn.</p>`],
-      [13, 'Dòng quá dài — SQL Server',
+      [13, ['Rows that are too long: SQL Server', 'Dòng quá dài — SQL Server'],
         `<p class="y-chinh">🎯 A SQL Server row must fit in one page: at most <strong>8060 bytes</strong> in-row. Fixed columns that can never fit are refused at CREATE TABLE; variable ones overflow to other pages.</p>
 <pre><code class="language-sql">-- Two CHAR(5000) columns: every row would need 10,000+ bytes
 CREATE TABLE dbo.Qua (a CHAR(5000), b CHAR(5000));</code></pre>
@@ -1907,7 +1907,7 @@ SELECT LEN(a) AS len_a, LEN(b) AS len_b, LEN(c) AS len_c FROM dbo.Dai;   -- SELE
 <li>SELECT vẫn thấy nguyên giá trị — bộ máy tự đi theo con trỏ giúp bạn.</li>
 </ul>
 <div class="pitfall">Cột bị tràn tốn thêm lượt đọc trang mỗi lần bạn đọc nó. Đừng khai <code>NVARCHAR(4000)</code> "cho chắc" rồi nhét đầy — khai kích thước cột theo dữ liệu thật.</div>`],
-      [14, 'Dòng quá dài — TOAST của PostgreSQL',
+      [14, ['Rows that are too long: TOAST in PostgreSQL', 'Dòng quá dài — TOAST của PostgreSQL'],
         `<p class="y-chinh">🎯 PostgreSQL's answer is <strong>TOAST</strong> (The Oversized-Attribute Storage Technique): when a row would pass about 2 KB, long values are compressed and, if still too long, cut into ~2 KB chunks stored in a hidden side table.</p>
 <div class="callout">🐘 <strong>On PostgreSQL</strong>
 <pre><code class="language-sql">CREATE TABLE bai_viet (id int PRIMARY KEY, noi_dung text NOT NULL);
@@ -1997,7 +1997,7 @@ const L_cs2_2 = {
 <div class="callout"><strong>Về Azure SQL Edge.</strong> SQL Server dùng ở đây là Azure SQL Edge (lõi SQL Server 2019, chip ARM). Mọi thứ trong phần này chạy được trên nó. Có hai điểm khác bản SQL Server 2022 cài bình thường cần biết: CSDL mới trên máy Edge này dùng mô hình phục hồi (recovery model) <strong>SIMPLE</strong> (bản Developer/Enterprise thường chép <strong>FULL</strong> từ CSDL <code>model</code> — kiểm bằng lệnh ở slide 20), và tính năng <strong>Parameter Sensitive Plan optimization</strong> của SQL Server 2022 (slide 23) không có trên lõi 2019. Microsoft đã ngừng hỗ trợ Azure SQL Edge từ 30/09/2025: đây chỉ là máy đã đo các con số trong bài. Máy mới hãy chạy <code>mcr.microsoft.com/mssql/server:2022-latest</code> (bài 0.2).</div>`),
     walkHead('cs2', 15, 24),
     walk('cs2', [
-      [15, 'Buffer pool và shared buffers',
+      [15, ['The buffer pool and shared buffers', 'Buffer pool và shared buffers'],
         `<p class="y-chinh">🎯 The engine never works on disk pages directly: it copies them into a big RAM area (SQL Server: <strong>buffer pool</strong>; PostgreSQL: <strong>shared_buffers</strong>) and works there.</p>
 <ul>
 <li>The executor asks the buffer manager for page (1:312). Already in RAM ⇒ a <strong>logical read</strong> (SQL Server) / <strong>shared hit</strong> (PostgreSQL), costing microseconds.</li>
@@ -2358,7 +2358,7 @@ Hướng dẫn đọc EXPLAIN: <a href="/courses/postgresql/learn?lessonSlug=pos
 <li>"read" nghĩa là "không có trong shared_buffers": trang vẫn có thể đến từ bộ đệm file của hệ điều hành, không phải từ đĩa. Bật <code>track_io_timing = on</code> thì EXPLAIN còn cho biết các lượt đọc đó mất bao lâu.</li>
 </ul>
 <div class="pitfall">Đừng kết luận "PostgreSQL không cache bảng lớn" từ đây: chúng thường được phục vụ từ cache của hệ điều hành. Bài học thật giống bên SQL Server — so <strong>số trang</strong> (hit + read), đừng so mili giây.</div>`],
-      [18, 'Nhật ký giao dịch và ghi nhật ký trước',
+      [18, ['The transaction log and write-ahead logging', 'Nhật ký giao dịch và ghi nhật ký trước'],
         `<p class="y-chinh">🎯 Every change is first described in the <strong>transaction log</strong> (SQL Server) / <strong>WAL</strong> (Write-Ahead Log, PostgreSQL), and the rule is: the log record must reach disk <strong>before</strong> the data page it describes.</p>
 <ol>
 <li>An UPDATE changes the page in RAM — the page is now "dirty" — and at the same time a log record describing the change goes into the in-memory log buffer.</li>
@@ -2375,7 +2375,7 @@ Hướng dẫn đọc EXPLAIN: <a href="/courses/postgresql/learn?lessonSlug=pos
 </ol>
 <p>Vì sao cách này nhanh? Nhật ký được ghi <strong>tuần tự</strong>, nối vào cuối một file — kiểu ghi đĩa rẻ nhất. Còn ghi từng trang dữ liệu bị đổi thì mỗi lần COMMIT là ghi rải rác khắp các file dữ liệu.</p>
 <p class="meo">🧠 Cửa hàng có cuốn sổ bán hàng: ghi đơn vào sổ trước (nhật ký), bỏ tiền vào đúng ngăn kéo sau (trang dữ liệu). Nếu mất điện, cuốn sổ cho biết chuyện gì đã thật sự xảy ra.</p>`],
-      [19, 'Sập máy thì sao — khôi phục',
+      [19, ['What if the machine crashes: recovery', 'Sập máy thì sao — khôi phục'],
         `<p class="y-chinh">🎯 After a crash, the engine replays the log from the last checkpoint: committed changes are redone, uncommitted ones disappear — which is exactly Durability and Atomicity from ACID.</p>
 <table>
 <thead><tr><th></th><th>SQL Server</th><th>PostgreSQL</th></tr></thead>
@@ -2400,7 +2400,7 @@ Hướng dẫn đọc EXPLAIN: <a href="/courses/postgresql/learn?lessonSlug=pos
 </table>
 <p><strong>Checkpoint</strong> định kỳ ghi các trang bẩn xuống file dữ liệu và đánh dấu vị trí trong nhật ký, để lần khôi phục sau chỉ phải bắt đầu từ đó chứ không phải từ đầu.</p>
 <p class="meo">🧠 Ghi chú chuyên gia: từ SQL Server 2019 có <strong>Accelerated Database Recovery</strong> (ADR — khôi phục tăng tốc, trên SQL Server mặc định tắt), cất phiên bản dòng ngay trong CSDL, làm pha undo gần như tức thì — một bước xích lại gần cách PostgreSQL làm.</p>`],
-      [20, 'Nhìn tận mắt nhật ký',
+      [20, ['Seeing the log with your own eyes', 'Nhìn tận mắt nhật ký'],
         `<p class="y-chinh">🎯 You can read the log: <code>fn_dblog</code> on SQL Server, the <code>pg_walinspect</code> extension (PostgreSQL 15+) on PostgreSQL. One transaction — INSERT 3 rows, UPDATE 1 row, COMMIT — leaves exactly these records.</p>
 <pre><code class="language-sql">CREATE TABLE dbo.SinhVien (id INT NOT NULL, ten NVARCHAR(50) NOT NULL, diem INT NOT NULL);
 GO
@@ -2585,7 +2585,7 @@ UPDATE 1</div>
 </table>
 Heap INSERT+INIT (dòng đầu, kiêm khởi tạo một trang mới) + 2 Heap INSERT = 3 dòng; B-tree của khoá chính thêm một NEWROOT và 3 INSERT_LEAF; câu UPDATE là HOT_UPDATE ("heap-only tuple": phiên bản mới vừa trong cùng trang và không cột nào có chỉ mục bị đổi, nên không phải đụng tới chỉ mục); rồi 1 COMMIT. Giao dịch trên PostgreSQL: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-1-giao-dich">PostgreSQL 11.1 — giao dịch</a>.</div>
 <div class="pitfall"><code>fn_dblog</code> không có tài liệu và nặng khi nhật ký lớn; <code>pg_walinspect</code> cần quyền cỡ superuser. Cả hai là công cụ học và điều tra sự cố, không phải thứ ứng dụng nên gọi.</div>`],
-      [21, 'Thống kê — optimizer đoán số dòng',
+      [21, ['Statistics: the optimizer estimates the number of rows', 'Thống kê — optimizer đoán số dòng'],
         `<p class="y-chinh">🎯 The optimizer picks the cheapest plan by <strong>estimating</strong> how many rows each step produces; it estimates from <strong>statistics</strong> — row counts, distinct values, a histogram, the most common values.</p>
 <p>10,000 orders: 9,950 delivered (<code>GIAO_XONG</code>), only 50 failed (<code>LOI</code>). Same query, two values:</p>
 <pre><code class="language-sql">-- 10,000 orders: 9,950 delivered, only 50 failed — a very uneven (skewed) column
@@ -2836,7 +2836,7 @@ EXPLAIN (ANALYZE, TIMING OFF, SUMMARY OFF) SELECT ma_don, tong_tien FROM don_han
 </table>
 Cùng quyết định: <code>rows=50</code> ⇒ Index Scan, <code>rows=9950</code> ⇒ Seq Scan. Ở đây cố ý giữ <code>cost=…</code> trong kế hoạch để bạn thấy số dòng ước lượng đứng cạnh số dòng thật. Xem thêm: <a href="/courses/postgresql/learn?lessonSlug=postgresql-9-3-khong-dung-selectivity-partial">PostgreSQL 9.3 — độ chọn lọc (selectivity)</a>.</div>
 <div class="pitfall">Thống kê cũ = ước lượng sai = kế hoạch sai. Sau khi nạp hoặc xoá một phần lớn của bảng, hãy cập nhật chúng (<code>UPDATE STATISTICS</code> / <code>ANALYZE</code>). Cả hai hệ đều tự cập nhật, nhưng chỉ sau khi số thay đổi vượt một ngưỡng.</div>`],
-      [22, 'Hành trình một câu SELECT',
+      [22, ['The journey of a SELECT', 'Hành trình một câu SELECT'],
         `<p class="y-chinh">🎯 From the moment you press Execute: send → parse → bind → (plan cache) → optimize → execute → return rows. Errors tell you which step failed.</p>
 <pre><code class="language-sql">CREATE TABLE dbo.SinhVien (id INT NOT NULL, ten NVARCHAR(50) NOT NULL);
 GO
@@ -2891,7 +2891,7 @@ SELECT ho_ten FROM sinh_vien;</code></pre>
 <div class="out"><b>ERROR:  column "ho_ten" does not exist</b></div>
 </div>
 <p class="meo">🧠 Lỗi cú pháp ⇒ soát chính tả. "Does not exist / invalid name" ⇒ soát lược đồ (nhầm bảng, nhầm CSDL, sai hoa-thường trong tên có ngoặc kép).</p>`],
-      [23, 'Cache kế hoạch — plan cache',
+      [23, ['The plan cache', 'Cache kế hoạch — plan cache'],
         `<p class="y-chinh">🎯 Optimizing costs CPU, so SQL Server keeps compiled plans in a <strong>plan cache</strong> shared by all sessions and reuses them when the same text arrives again. <code>sys.dm_exec_cached_plans</code> shows what is cached and how often it was reused.</p>
 <pre><code class="language-sql">CREATE TABLE dbo.SinhVien (id INT NOT NULL CONSTRAINT pk_sinhvien PRIMARY KEY, ten NVARCHAR(50) NOT NULL);
 GO
@@ -3134,7 +3134,7 @@ SELECT name, generic_plans, custom_plans FROM pg_prepared_statements;</code></pr
 </table>
 5 lần chạy đầu luôn được lập kế hoạch <strong>riêng</strong> (custom) cho đúng giá trị; sau đó PostgreSQL so với một kế hoạch <strong>chung</strong> (generic) và dùng nó nếu không đắt hơn — ở đây là lần 6 và 7 (tuỳ chọn <code>plan_cache_mode</code> đổi được hành vi này).</div>
 <div class="pitfall">Dán giá trị vào chuỗi SQL (<code>"… WHERE ten = '" + ten + "'"</code>) vừa làm đầy cache bằng kế hoạch dùng-một-lần VỪA mở cửa cho SQL injection. Luôn gửi tham số. (SQL Server 2022 có thêm "Parameter Sensitive Plan optimization" — nhiều kế hoạch cache cho một câu có tham số khi dữ liệu rất lệch; lõi 2019 của Azure SQL Edge không có tính năng này.)</div>`],
-      [24, 'Tóm tắt và câu hỏi phỏng vấn',
+      [24, ['Summary and interview questions', 'Tóm tắt và câu hỏi phỏng vấn'],
         `<p class="y-chinh">🎯 Six ideas to keep, and four interview questions you can now answer in one sentence each.</p>
 <table>
 <thead><tr><th>Interview question</th><th>One-sentence answer</th></tr></thead>
@@ -4255,14 +4255,14 @@ const L_cs3_1 = {
 </table>`),
     walkHead('cs3', 1, 12),
     walk('cs3', [
-      [1, 'Chỉ mục chuyên sâu',
+      [1, ['Indexes in depth', 'Chỉ mục chuyên sâu'],
         `<p class="y-chinh">🎯 Cover slide: B+tree, clustered and heap storage, composite indexes, SARGable conditions and reading execution plans — on SQL Server and PostgreSQL, with every number measured.</p>
 <p>An index is the single biggest lever you have on database speed: the same query can read 661 pages or 2 pages depending on one <code>CREATE INDEX</code> line. But an index is also a data structure with rules — get the rules wrong and the index is silently ignored, or it slows every write for nothing. This deck teaches the rules by measuring them.</p>
 <p class="meo">🧠 Read the deck CS.2 (inside a DBMS: 8 KB pages, buffer pool) first if you can — "page" is the unit of cost everywhere in this deck.</p>`,
         `<p class="y-chinh">🎯 Slide bìa: B+tree, lưu trữ clustered và heap, index ghép, điều kiện SARGable và cách đọc kế hoạch thực thi — trên SQL Server và PostgreSQL, mọi con số đều đo thật.</p>
 <p>Chỉ mục là đòn bẩy lớn nhất bạn có đối với tốc độ CSDL: cùng một truy vấn có thể đọc 661 trang hoặc 2 trang chỉ vì một dòng <code>CREATE INDEX</code>. Nhưng index cũng là một cấu trúc dữ liệu có luật — sai luật thì index bị lặng lẽ bỏ qua, hoặc làm chậm mọi lần ghi mà chẳng được gì. Deck này dạy các luật đó bằng cách đo.</p>
 <p class="meo">🧠 Nếu được, đọc deck CS.2 (bên trong một DBMS: trang 8 KB, buffer pool) trước — "trang" (page) là đơn vị chi phí xuyên suốt deck này.</p>`],
-      [2, 'Vì sao quét toàn bảng chậm',
+      [2, ['Why scanning a whole table is slow', 'Vì sao quét toàn bảng chậm'],
         `<p class="y-chinh">🎯 A table is stored in 8 KB pages; without a usable index the engine must read every page and test every row — the cost grows linearly with the table.</p>
 <p>Our test table <code>DonHang</code> (orders) has 50,000 rows. The first query below asks SQL Server how many pages the table occupies; the next two read the table with <code>SET STATISTICS IO ON</code>, which prints <strong>logical reads</strong> = the number of 8 KB pages touched.</p>
 <pre><code class="language-sql">-- How many 8 KB pages does the table occupy?
@@ -4403,7 +4403,7 @@ SELECT ma_don FROM donhang WHERE id = 777;</code></pre>
 </tbody>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-9-1-chi-muc-la-gi">PostgreSQL 9.1 — chỉ mục là gì</a>.</div>`],
-      [3, 'Từ cây nhị phân tới B-tree',
+      [3, ['From binary trees to the B-tree', 'Từ cây nhị phân tới B-tree'],
         `<p class="y-chinh">🎯 A binary tree is too tall for disk; the B-tree (Bayer and McCreight, 1970–72) makes each node a whole page with hundreds of keys, so the tree stays very short and always balanced.</p>
 <p>A balanced binary search tree over 1,000,000 keys is about 20 levels deep (2^20 ≈ 1,000,000). If every level is a separate disk read, that is ~20 reads per lookup — far too many when a disk read was milliseconds.</p>
 <p>Rudolf Bayer and Edward McCreight, working at Boeing's research labs, described the B-tree in a 1970 report and published it in 1972 ("Organization and Maintenance of Large Ordered Indices", <em>Acta Informatica</em>). Their idea: size a node to one disk page and pack hundreds of keys into it. With a fan-out (number of children per node) of several hundred, three or four levels reach hundreds of millions of keys.</p>
@@ -4414,7 +4414,7 @@ Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-9-1-ch
 <p>Rudolf Bayer và Edward McCreight, làm ở phòng nghiên cứu của Boeing, mô tả B-tree trong một báo cáo năm 1970 và công bố năm 1972 ("Organization and Maintenance of Large Ordered Indices", tạp chí <em>Acta Informatica</em>). Ý tưởng: cho mỗi nút đúng bằng một trang đĩa và nhét hàng trăm khoá vào đó. Với độ rẽ nhánh (fan-out — số con mỗi nút) vài trăm, ba bốn tầng đã chứa tới hàng trăm triệu khoá.</p>
 <p>Biến thể <strong>B+tree</strong> giữ mọi khoá thật ở tầng lá và nối các lá với nhau; các tầng trên chỉ giữ khoá phân cách. Đó là cấu trúc đứng sau index mặc định của SQL Server, PostgreSQL, MySQL/InnoDB và Oracle.</p>
 <p class="meo">🧠 Không ai chắc chữ "B" nghĩa là gì — bài tổng quan kinh điển "The Ubiquitous B-Tree" của Douglas Comer (1979) ghi rằng tác giả chưa từng giải thích (Boeing? Bayer? balanced — cân bằng?).</p>`],
-      [4, 'Cấu trúc một cây B+',
+      [4, ['The structure of a B+ tree', 'Cấu trúc một cây B+'],
         `<p class="y-chinh">🎯 A B+tree has a root, internal nodes that hold only separator keys and child pointers, and a leaf level that holds every key, in order, each with a pointer to its row — and the leaves are chained left to right.</p>
 <ul>
 <li><strong>Root [40]</strong>: everything smaller than 40 lives in the left subtree, 40 and above in the right. A root is just the topmost internal node.</li>
@@ -4433,7 +4433,7 @@ Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-9-1-ch
 </ul>
 <p>Trên hệ thật, mỗi ô chữ nhật trong hình là một trang 8 KB, và mỗi nút chứa hàng trăm khoá chứ không phải hai ba khoá — hình dáng thì y hệt.</p>
 <p class="meo">🧠 Khoá phân cách là bản sao: 40 xuất hiện ở gốc VÀ ở một lá. Tầng trên là biển chỉ đường, tầng lá mới là cái index.</p>`],
-      [5, 'Tìm một khoá bằng 44',
+      [5, ['Searching for the key 44', 'Tìm một khoá bằng 44'],
         `<p class="y-chinh">🎯 A point search walks from the root to one leaf, comparing against separator keys: one page per level — here 3 pages.</p>
 <table>
 <thead><tr><th>Step</th><th>Page read</th><th>Comparison</th><th>Go to</th></tr></thead>
@@ -4458,7 +4458,7 @@ Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-9-1-ch
 <p>Bên trong mỗi trang, engine tìm nhị phân trên các khoá đã sắp (rẻ, trang đã nằm trong bộ nhớ); thứ tốn kém là lấy trang về. Vì vậy chi phí một lần tìm khoá = độ cao của cây. Kế hoạch của SQL Server gọi việc này là <strong>Index Seek</strong>, còn của PostgreSQL gọi là <strong>Index Scan</strong> có dòng <code>Index Cond</code>.</p>
 <p class="meo">🧠 "Seek" = đi xuống cây tới một điểm bắt đầu. "Scan" = đọc hết trang này tới trang khác. Một lần seek sau đó có thể quét thêm một đoạn (một khoảng) — xem slide sau.</p>
 <div class="pitfall">Chữ "Index Scan" của PostgreSQL KHÔNG có nghĩa "đọc cả index" — nó nghĩa là "dùng index để tìm dòng". Kiểu đọc-cả-index nhận ra được nhờ thiếu dòng <code>Index Cond</code> hoặc số trang đọc rất lớn (slide 13).</div>`],
-      [6, 'Tìm một khoảng từ 20 tới 45',
+      [6, ['Searching for a range, 20 to 45', 'Tìm một khoảng từ 20 tới 45'],
         `<p class="y-chinh">🎯 A range search descends once to the first matching key, then walks sideways along the leaf chain until it passes the upper bound.</p>
 <ol>
 <li>Descend as for a point search with the lower bound 20: root (20 &lt; 40 → left), internal [15|28] (15 ≤ 20 &lt; 28 → middle), leaf [15 20 24].</li>
@@ -4475,7 +4475,7 @@ Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-9-1-ch
 </ol>
 <p>Đó là lý do <code>BETWEEN</code>, <code>&gt;</code>, <code>&lt;</code>, <code>LIKE 'DH42%'</code> (biết trước tiền tố tức là một khoảng) và <code>ORDER BY</code> theo khoá index đều rẻ với B+tree: chi phí = độ cao cây + số trang lá đi qua. Cũng vì thế mà bảng băm (hash), rất giỏi với <code>=</code>, lại hoàn toàn không làm được khoảng (slide 21).</p>
 <p class="meo">🧠 Vì các lá đã sắp xếp, index trên <code>ngayDat</code> còn trao cho bạn các dòng đã theo thứ tự <code>ngayDat</code> — kế hoạch bỏ được bước <code>Sort</code> (trang bài tập cho thấy <code>ORDERED BACKWARD</code> với <code>ORDER BY … DESC</code>).</p>`],
-      [7, 'Chèn 47 vào lá đã đầy — tách nút',
+      [7, ['Inserting 47 into a full leaf: a node split', 'Chèn 47 vào lá đã đầy — tách nút'],
         `<p class="y-chinh">🎯 When a key must go into a full leaf, the leaf splits into two half-full pages and a separator key is copied up; splits can climb, and only a root split makes the tree taller.</p>
 <p>In the picture a leaf holds at most 3 keys (a real 8 KB page holds hundreds). 47 belongs between 44 and 50, but [40 44 50] is full:</p>
 <ol>
@@ -4494,7 +4494,7 @@ Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-9-1-ch
 </ol>
 <p>Tách trang (page split) là cái giá ngầm của việc chèn khoá theo thứ tự ngẫu nhiên: ghi thêm trang, hai trang chỉ đầy khoảng một nửa, và thứ tự vật lý của trang không còn khớp thứ tự khoá — gọi là <strong>phân mảnh</strong> (fragmentation), đo thật ở slide 20.</p>
 <p class="meo">🧠 Chèn vào CUỐI thứ tự khoá (IDENTITY, thời điểm tạo) không làm tách trang giữa — cả hai hệ chỉ mở một trang cuối mới. Đó là một lý do người ta nói khoá clustered "nên tăng dần".</p>`],
-      [8, 'Độ cao cây — vì sao 3 đến 4 lần đọc là đủ',
+      [8, ['The height of the tree: why 3 to 4 reads are enough', 'Độ cao cây — vì sao 3 đến 4 lần đọc là đủ'],
         `<p class="y-chinh">🎯 Measured: an index on 1,000,000 INT keys is 3 levels deep on both systems, and finding one key reads exactly 3 pages.</p>
 <pre><code class="language-sql">SELECT i.name, s.index_level, s.page_count, s.record_count
 FROM sys.dm_db_index_physical_stats(DB_ID(), OBJECT_ID('dbo.So'), NULL, NULL, 'DETAILED') AS s
@@ -4728,7 +4728,7 @@ GO</code></pre>
 </ul>
 <p class="meo">🧠 Vì khoá clustered bị chép vào mọi index nonclustered, hãy chọn nó nhỏ, tăng dần và ít đổi — <code>INT IDENTITY</code> là lựa chọn kinh điển; GUID ngẫu nhiên là lỗi kinh điển.</p>
 <div class="pitfall">"Clustered index = khoá chính" là thói quen, không phải luật: đó là hai quyết định riêng mà SQL Server tình cờ gộp làm một theo mặc định.</div>`],
-      [10, 'PostgreSQL — chỉ có heap và index riêng',
+      [10, ['PostgreSQL: only a heap and separate indexes', 'PostgreSQL — chỉ có heap và index riêng'],
         `<p class="y-chinh">🎯 PostgreSQL has no clustered index: every table is a heap, every index (including the primary key) is a separate structure pointing to rows by ctid, and CLUSTER reorders the table only once.</p>
 <pre><code class="language-sql">-- ctid = (page, slot): the physical address of a row in the heap
 CREATE TABLE khach (id INT PRIMARY KEY, ten VARCHAR(30) NOT NULL);
@@ -4818,7 +4818,7 @@ SELECT ctid, id FROM khach ORDER BY id LIMIT 3;   -- 3) ...và nằm CUỐI bả
 <p class="meo">🧠 Trong PostgreSQL, index của khoá chính "chỉ là một index nữa": nó không quyết định dòng nằm ở đâu, và các index khác không chứa khoá chính — chúng trỏ thẳng vào ctid.</p>
 <div class="pitfall">Đừng viết <code>CREATE CLUSTERED INDEX</code> trên PostgreSQL — cú pháp đó không tồn tại. Và đừng tin <code>SELECT … FROM t</code> không có <code>ORDER BY</code> sẽ trả dòng theo thứ tự khoá sau khi <code>CLUSTER</code>: dòng mới phá thứ tự ngay, như bước 3 cho thấy.</div>
 <div class="callout">🐘 Bài liên quan trong khoá PostgreSQL: <a href="/courses/postgresql/learn?lessonSlug=postgresql-9-4-loai-chi-muc">PostgreSQL 9.4 — các loại chỉ mục</a> · <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-2-mvcc">PostgreSQL 11.2 — MVCC</a> (vì sao dòng mới/dòng sửa luôn được ghi vào chỗ trống, không ghi đè tại chỗ).</div>`],
-      [11, 'Key Lookup và RID Lookup',
+      [11, ['Key Lookup and RID Lookup', 'Key Lookup và RID Lookup'],
         `<p class="y-chinh">🎯 When a nonclustered index finds the rows but lacks columns the query needs, the plan goes back to the table once PER ROW (Key Lookup / RID Lookup, formerly "Bookmark Lookup") — cheap for a few rows, expensive for many.</p>
 <pre><code class="language-sql">-- (1) needs columns the index lacks
 -- (2) index has everything
@@ -5043,7 +5043,7 @@ SELECT khach_hang_id FROM donhang WHERE khach_hang_id = 42;</code></pre>
 </tbody>
 </table>
 <code>Heap Fetches: 10</code> nghĩa là quét chỉ-index vẫn phải hỏi heap cho từng dòng, vì bản đồ hiển thị (visibility map) chưa đánh dấu các trang này là "mọi dòng đều thấy được" — script này chạy trong một giao dịch nên <code>VACUUM</code> (thứ đặt bản đồ đó) không chạy được. Đo riêng từng lệnh một: sau <code>VACUUM donhang</code>, cùng kiểu kế hoạch cho <code>Heap Fetches: 0</code>. Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-9-2-to-hop-covering">PostgreSQL 9.2 — chỉ mục tổ hợp &amp; covering</a>.</div>`],
-      [12, 'Độ chọn lọc — khi nào optimizer bỏ index',
+      [12, ['Selectivity: when the optimizer ignores an index', 'Độ chọn lọc — khi nào optimizer bỏ index'],
         `<p class="y-chinh">🎯 Selectivity = the fraction of rows a condition keeps; past a surprisingly low tipping point (here under 1% of the rows) lookups cost more than one sequential scan, and the optimizer abandons the index.</p>
 <pre><code class="language-sql">-- (1) 46 rows
 -- (2) 184 rows
@@ -5287,7 +5287,7 @@ const L_cs3_2 = {
 </table>`),
     walkHead('cs3', 13, 25),
     walk('cs3', [
-      [13, 'Index ghép — quy tắc tiền tố trái',
+      [13, ['Composite indexes: the leftmost-prefix rule', 'Index ghép — quy tắc tiền tố trái'],
         `<p class="y-chinh">🎯 A composite index (khachHangId, ngayDat) is sorted by the first column, then by the second inside each first-column value — so it can be sought only through a leftmost prefix of its columns.</p>
 <pre><code class="language-sql">-- (1) 1st column
 -- (2) 1st + 2nd
@@ -5468,7 +5468,7 @@ SELECT id FROM donhang WHERE ngay_dat = '2024-03-15';   -- chỉ cột 2</code><
 </tbody>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-9-2-to-hop-covering">PostgreSQL 9.2 — chỉ mục tổ hợp &amp; covering</a>.</div>`],
-      [14, 'Thứ tự cột — so bằng trước, so khoảng sau',
+      [14, ['Column order: equality first, ranges after', 'Thứ tự cột — so bằng trước, so khoảng sau'],
         `<p class="y-chinh">🎯 Put equality columns first and the range column after them: both orders "seek", but the wrong order reads 10× the pages because the matching entries are scattered.</p>
 <pre><code class="language-sql">CREATE TABLE dbo.DonHang (
   id          INT           NOT NULL CONSTRAINT pk_donhang PRIMARY KEY,  -- clustered by default
@@ -5733,7 +5733,7 @@ SELECT id, ngay_dat FROM donhang WHERE khach_hang_id = 42 AND ngay_dat BETWEEN '
 </tbody>
 </table>
 </div>`],
-      [15, 'Covering index và INCLUDE',
+      [15, ['Covering indexes and INCLUDE', 'Covering index và INCLUDE'],
         `<p class="y-chinh">🎯 A covering index contains every column the query touches, so no lookup is needed; INCLUDE adds columns to the leaf level only — they cannot be searched or sorted on.</p>
 <pre><code class="language-sql">SET SHOWPLAN_TEXT ON;   -- show the plan, do not run
 GO
@@ -5892,7 +5892,7 @@ SELECT ngay_dat, tong_tien FROM donhang WHERE khach_hang_id = 42;</code></pre>
 </tbody>
 </table>
 </div>`],
-      [16, 'Filtered index và partial index',
+      [16, ['Filtered indexes and partial indexes', 'Filtered index và partial index'],
         `<p class="y-chinh">🎯 A filtered index (SQL Server) / partial index (PostgreSQL) indexes only the rows matching a WHERE condition — tiny and cheap to maintain — but a plan may use it only if the query's condition is guaranteed to match, which a parameter is not.</p>
 <pre><code class="language-sql">SELECT i.name, SUM(ps.row_count) AS so_dong, SUM(ps.used_page_count) AS so_trang
 FROM sys.dm_db_partition_stats ps JOIN sys.indexes i ON i.object_id = ps.object_id AND i.index_id = ps.index_id
@@ -6119,7 +6119,7 @@ EXECUTE tim('CHO');</code></pre>
 </tbody>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-9-3-khong-dung-selectivity-partial">PostgreSQL 9.3 — không dùng, độ chọn lọc &amp; partial</a>.</div>`],
-      [17, 'SARGable và không SARGable',
+      [17, ['SARGable and non-SARGable', 'SARGable và không SARGable'],
         `<p class="y-chinh">🎯 A condition is SARGable (Search ARGument-able) when the indexed column stands alone on one side and a constant on the other; a function on the column, a leading %, or a type mismatch that converts the COLUMN turns the seek into a scan.</p>
 <pre><code class="language-sql">-- (1) function on column
 -- (2) bare column
@@ -6448,7 +6448,7 @@ SELECT id FROM donhang WHERE ma_don LIKE 'DH4242%'; -- có tiền tố, nhưng c
 </tbody>
 </table>
 </div>`],
-      [18, 'Sửa cho SARGable',
+      [18, ['Rewriting a query to be SARGable', 'Sửa cho SARGable'],
         `<p class="y-chinh">🎯 Four fixes: rewrite the condition as a range on the bare column, match the parameter's type to the column, index a computed column (SQL Server), or index the expression itself (PostgreSQL) — plus pattern_ops for prefix LIKE.</p>
 <ol>
 <li><strong>Rewrite</strong>: <code>YEAR(d) = 2024</code> ⇒ <code>d &gt;= '2024-01-01' AND d &lt; '2025-01-01'</code> (half-open range: works for DATE and DATETIME alike).</li>
@@ -6569,7 +6569,7 @@ SELECT id FROM donhang WHERE ma_don LIKE 'DH4242%';</code></pre>
 </tbody>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-9-4-loai-chi-muc">PostgreSQL 9.4 — các loại chỉ mục</a>.</div>`],
-      [19, 'Index cho khoá ngoại và JOIN',
+      [19, ['Indexes for foreign keys and JOIN', 'Index cho khoá ngoại và JOIN'],
         `<p class="y-chinh">🎯 Neither SQL Server nor PostgreSQL creates an index for a foreign key column; without one, every join from the parent and every parent DELETE scans the whole child table.</p>
 <pre><code class="language-sql">-- A) no index on ChiTietDon.donHangId (SQL Server does NOT create one for a FK)
 -- (1) must check no child row points here
@@ -6914,7 +6914,7 @@ INSERT 0 50000</div>
 </tbody>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-3-2-khoa-ngoai">PostgreSQL 3.2 — khoá ngoại</a> · <a href="/courses/postgresql/learn?lessonSlug=postgresql-10-2-chien-luoc-join">PostgreSQL 10.2 — chiến lược join</a>.</div>`],
-      [20, 'Cái giá của index — ghi chậm, tốn chỗ, phân mảnh',
+      [20, ['The price of an index: slower writes, more space, fragmentation', 'Cái giá của index — ghi chậm, tốn chỗ, phân mảnh'],
         `<p class="y-chinh">🎯 Every index is another B+tree that every INSERT/UPDATE/DELETE must maintain: measured here as 5× the page writes, 4× the space, and — with out-of-order keys — 50% more pages and 99.5% fragmentation.</p>
 <pre><code class="language-sql">-- 1) Writing: the same 1-row INSERT into a table with 1 index vs 5 indexes
 CREATE TABLE dbo.GhiA (id INT NOT NULL CONSTRAINT pk_ghia PRIMARY KEY, a INT, b INT, c INT, d INT);
@@ -7129,7 +7129,7 @@ INSERT 0 20000</div>
 </tbody>
 </table>
 </div>`],
-      [21, 'Các loại index khác ở PostgreSQL',
+      [21, ['Other index types in PostgreSQL', 'Các loại index khác ở PostgreSQL'],
         `<p class="y-chinh">🎯 Beyond B-tree, PostgreSQL ships Hash (equality only), GIN (many values per row: arrays, JSONB, full-text, trigrams), GiST (ranges, geometry, nearest-neighbour) and BRIN (tiny min/max summaries for huge, naturally ordered tables).</p>
 <table>
 <thead><tr><th>Type</th><th>Answers</th><th>Use it for</th></tr></thead>
@@ -7304,7 +7304,7 @@ INSERT 0 20000</div>
 <p class="meo">🧠 Thứ tương ứng bên SQL Server là những loài khác hẳn: columnstore (phân tích), full-text index, spatial index và XML index. Không có BRIN hay GIN trigram.</p>
 <div class="pitfall">GIN/GiST/BRIN "trả dư" theo những kiểu khác nhau — chúng có thể trả về ứng viên không khớp, phép kiểm lại trên heap sẽ loại đi. Kết quả vẫn đúng, nhưng khi đánh giá chi phí hãy nhìn các dòng <code>Recheck</code>.</div>
 <div class="callout">🐘 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-9-4-loai-chi-muc">PostgreSQL 9.4 — các loại chỉ mục</a>.</div>`],
-      [22, 'Đọc kế hoạch thực thi — SQL Server',
+      [22, ['Reading an execution plan: SQL Server', 'Đọc kế hoạch thực thi — SQL Server'],
         `<p class="y-chinh">🎯 A SQL Server plan is a tree of operators; read it from the most-indented node outwards, and for Nested Loops remember the lower (inner) input runs once per row of the upper (outer) one.</p>
 <pre><code class="language-sql">SET SHOWPLAN_TEXT ON;   -- show the plan, do not run
 GO
@@ -7407,7 +7407,7 @@ GROUP BY d.khachHangId;</td></tr>
 </table>
 <p class="meo">🧠 Trong kế hoạch đồ hoạ, dữ liệu chảy từ phải sang trái: các biểu tượng ngoài cùng bên phải chính là lá của cây chữ này.</p>
 <div class="pitfall">Kế hoạch ước tính có thể khác cái thật sự chạy (ví dụ khi thống kê cũ hoặc tham số khác). Khi tối ưu, hãy nhìn kế hoạch thật và so số dòng ước tính với số dòng thật — chênh lệch lớn chính là manh mối.</div>`],
-      [23, 'Đọc kế hoạch thực thi — PostgreSQL và bảng đối chiếu',
+      [23, ['Reading an execution plan: PostgreSQL, with a comparison table', 'Đọc kế hoạch thực thi — PostgreSQL và bảng đối chiếu'],
         `<p class="y-chinh">🎯 PostgreSQL prints the plan as an indented tree of arrows; read the deepest line first, multiply "actual rows" by "loops", and map each node to its SQL Server counterpart.</p>
 <pre><code class="language-sql">EXPLAIN (ANALYZE, TIMING OFF, SUMMARY OFF, COSTS OFF)
 SELECT d.khach_hang_id, count(*) AS so_dong, sum(c.so_luong) AS tong_sl
@@ -7498,7 +7498,7 @@ INSERT 0 50000</div>
 </tbody>
 </table>
 <div class="callout">🐘 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-10-1-doc-explain">PostgreSQL 10.1 — đọc EXPLAIN</a> · <a href="/courses/postgresql/learn?lessonSlug=postgresql-10-2-chien-luoc-join">PostgreSQL 10.2 — chiến lược join</a>.</div>`],
-      [24, 'Quy trình chẩn đoán một truy vấn chậm',
+      [24, ['A procedure for diagnosing a slow query', 'Quy trình chẩn đoán một truy vấn chậm'],
         `<p class="y-chinh">🎯 Six steps: measure, read the plan, check the conditions are SARGable, design the index (equality → range/sort → INCLUDE), measure again, and weigh the cost.</p>
 <ol>
 <li><strong>Measure first</strong> — <code>SET STATISTICS IO ON</code> / <code>EXPLAIN (ANALYZE, BUFFERS)</code>. Write the number down; "feels faster" is not a result.</li>
@@ -7521,7 +7521,7 @@ INSERT 0 50000</div>
 </ol>
 <p>Trang bài tập làm trọn quy trình này trên <code>WHERE khachHangId = 42 AND YEAR(ngayDat) = 2025 ORDER BY ngayDat DESC</code>: từ 661 trang + một Sort xuống 2 trang, không còn Sort (<code>ORDERED BACKWARD</code>).</p>
 <p class="meo">🧠 Mỗi lần chỉ đổi một thứ rồi đo lại; nếu không bạn sẽ không biết thay đổi nào có ích (hay thay đổi nào gây hại).</p>`],
-      [25, 'Tóm tắt',
+      [25, ['Summary', 'Tóm tắt'],
         `<p class="y-chinh">🎯 The whole deck in eight lines — each one backed by a measurement above.</p>
 <ul>
 <li>B+tree nodes are 8 KB pages with a fan-out of hundreds ⇒ 3–4 levels for millions to billions of rows; linked leaves make ranges cheap.</li>
@@ -9337,7 +9337,7 @@ const L_cs4_1 = {
 </table>`),
     walkHead('cs4', 1, 12),
     walk('cs4', [
-      [1, 'Giao dịch và đồng thời',
+      [1, ['Transactions and concurrency', 'Giao dịch và đồng thời'],
         `<p class="y-chinh">🎯 Cover: concurrency — many transactions touching the same data at the same time — and every trick a DBMS uses to keep the answer correct.</p>
 <p>A transaction is a group of statements that must succeed or fail together (Chapter 7). Concurrency is the fact that a real database runs hundreds of them <em>at once</em>. The two ideas collide: one transaction can see — or overwrite — another's half-finished work.</p>
 <p>Everything in this deck is shown twice, on SQL Server and on PostgreSQL, because the two engines solve the same problem in two very different ways (locks versus multiple row versions), and that difference decides how your app behaves.</p>
@@ -9346,7 +9346,7 @@ const L_cs4_1 = {
 <p>Giao dịch (transaction) là một nhóm câu lệnh phải cùng thành công hoặc cùng thất bại (Chapter 7). Đồng thời là sự thật rằng một CSDL thật chạy hàng trăm giao dịch <em>cùng lúc</em>. Hai ý va nhau: giao dịch này có thể nhìn thấy — hoặc ghi đè — phần việc dở dang của giao dịch kia.</p>
 <p>Mọi thứ trong deck được cho thấy hai lần, trên SQL Server và trên PostgreSQL, vì hai bộ máy giải cùng một bài toán theo hai cách rất khác nhau (khoá so với nhiều phiên bản dòng), và khác biệt đó quyết định ứng dụng của bạn chạy ra sao.</p>
 <p class="meo">🧠 Giữ một ví dụ tiền bạc trong đầu cho cả deck: tài khoản có 100, A rút 30, B rút 50. Số dư cuối cùng đúng duy nhất là <strong>20</strong>. Mỗi bất thường là một cách để ra con số khác.</p>`],
-      [2, 'Chương 7 đã dạy gì — deck này đi sâu gì',
+      [2, ['What Chapter 7 taught, and where this deck goes deeper', 'Chương 7 đã dạy gì — deck này đi sâu gì'],
         `<p class="y-chinh">🎯 What the school slides already gave you, what this deck adds, and how the "two sessions" in every example are really produced.</p>
 <p>Chapter 7 stops at definitions: ACID, one dirty-read example, the four level names. This deck adds the two anomalies the SQL standard does not even name (lost update, write skew), the isolation matrix, how the two engines implement isolation, deadlocks, and the patterns you write in real code.</p>
 <p>How session B is born on SQL Server: a queue with an <strong>activation procedure</strong>. Sending one message makes SQL Server start <code>phien_b</code> on a background session of its own — so A and B really are two sessions holding their own locks:</p>
@@ -9373,7 +9373,7 @@ GO</code></pre>
 <p>Hai phiên đợi lượt nhau qua hai đối tượng SEQUENCE (<code>NEXT VALUE FOR</code> không bao giờ bị rollback, nên dùng làm tín hiệu được cả khi đang trong giao dịch); A phát hiện "B đang bị mình chặn" bằng <code>sys.dm_exec_requests.blocking_session_id</code>. Mỗi phiên ghi việc đã làm vào một bảng nhật ký, và câu <code>SELECT</code> cuối in nhật ký đó theo thứ tự bước.</p>
 <p>Trên PostgreSQL, <code>dblink</code> mở hai kết nối <code>A</code> và <code>B</code>; ba thủ tục phụ lo phần còn lại: <code>chay(phiên, câu_lệnh)</code> chạy một câu và ghi lại kết quả hoặc mã lỗi, <code>gui(phiên, câu_lệnh)</code> gửi mà không chờ và báo đang bị ai chặn (lấy từ <code>pg_blocking_pids</code>), <code>nhan(phiên)</code> lấy kết quả về sau.</p>
 <div class="pitfall">Linked server trỏ ngược về chính máy chủ là mẹo kinh điển, nhưng <code>sp_addlinkedserver</code> trả lời "not supported in Azure SQL Edge" — nên dùng Service Broker. Trên SQL Server bình thường, bạn chỉ cần mở hai cửa sổ SSMS.</div>`],
-      [3, 'Vì sao đồng thời khó: lịch trình xen kẽ',
+      [3, ['Why concurrency is hard: interleaved schedules', 'Vì sao đồng thời khó: lịch trình xen kẽ'],
         `<p class="y-chinh">🎯 A DBMS interleaves the steps of many transactions for speed; the result is only acceptable if it equals SOME one-after-the-other order — that property is called serializability.</p>
 <p>A <strong>schedule</strong> is the order in which the steps of several transactions actually run. Serial (A fully, then B) is always correct but slow — everyone queues. Interleaved is fast, but look at the second picture: A reads 100, B reads 100, B writes 50, A writes 70. Both "succeeded", and 50 of B's money vanished.</p>
 <table>
@@ -9398,7 +9398,7 @@ GO</code></pre>
 </table>
 <p>Đó là định nghĩa trong một dòng: lịch trình <strong>khả tuần tự</strong> nếu kết quả của nó bằng kết quả của ít nhất một thứ tự lần lượt. Mỗi bất thường ở năm slide sau là một cách cụ thể mà việc xen kẽ phá vỡ điều này.</p>
 <p class="dap-an">✅ Sao không cho chạy lần lượt hết cho xong? Vì một giao dịch chậm sẽ bắt mọi người dùng khác phải chờ. Mức cô lập chính là núm vặn giữa "nhanh nhưng rủi ro" và "đúng nhưng phải chờ".</p>`],
-      [4, 'Bất thường 1 — Đọc bẩn (dirty read)',
+      [4, ['Anomaly 1: dirty read', 'Bất thường 1 — Đọc bẩn (dirty read)'],
         `<p class="y-chinh">🎯 Dirty read: B reads a value A has written but not committed — and A then rolls back, so B saw a number that officially never existed.</p>
 <p>Two real sessions on SQL Server. Session A (the main script):</p>
 <pre><code class="language-sql">BEGIN TRAN;
@@ -9501,7 +9501,7 @@ CALL chay('B', 'COMMIT');</code></pre>
 </table>
 PostgreSQL chấp nhận cái tên READ UNCOMMITTED nhưng chạy nó như READ COMMITTED — người đọc có ảnh chụp (snapshot) riêng. Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-3-muc-co-lap">PostgreSQL 11.3 — mức cô lập</a>.</div>
 <div class="pitfall">Bước 2 chính là thứ <code>WITH (NOLOCK)</code> làm cho một câu truy vấn. Nó không phải "SELECT nhanh hơn" — nó là giấy phép đọc con số 70 lát nữa sẽ biến mất.</div>`],
-      [5, 'Bất thường 2 — Đọc không lặp lại',
+      [5, ['Anomaly 2: non-repeatable read', 'Bất thường 2 — Đọc không lặp lại'],
         `<p class="y-chinh">🎯 Non-repeatable read: the same SELECT, twice inside one transaction, returns different values because someone committed a change in between.</p>
 <p>A customer checks a ticket price twice in one transaction; the airline changes it in the middle. Session A:</p>
 <pre><code class="language-sql">-- READ COMMITTED (default)
@@ -9654,7 +9654,7 @@ CALL chay('A', 'SELECT gia FROM ve');</code></pre>
 </tbody>
 </table>
 Chỉ sau COMMIT, A mới thấy 150 (bước 11). Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-2-mvcc">PostgreSQL 11.2 — MVCC</a>.</div>`],
-      [6, 'Bất thường 3 — Dòng ma (phantom)',
+      [6, ['Anomaly 3: phantom rows', 'Bất thường 3 — Dòng ma (phantom)'],
         `<p class="y-chinh">🎯 Phantom: re-running a query with a WHERE condition returns a NEW row that another transaction inserted — row locks cannot stop a row that did not exist yet.</p>
 <p>Counting free seats on flight VN123 while the airline adds seats. Session A:</p>
 <pre><code class="language-sql">SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
@@ -9783,7 +9783,7 @@ CALL chay('A', 'SELECT count(*) FROM ghe WHERE trong');</code></pre>
 </table>
 Lệnh chèn của B cũng không bị chặn (bước 3). Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-3-muc-co-lap">PostgreSQL 11.3 — mức cô lập</a>.</div>
 <p class="meo">🧠 Đọc không lặp lại = một dòng ĐANG CÓ bị đổi. Dòng ma = TẬP các dòng khớp WHERE bị đổi (có dòng mới hiện ra hoặc biến mất).</p>`],
-      [7, 'Bất thường 4 — Mất cập nhật (lost update)',
+      [7, ['Anomaly 4: lost update', 'Bất thường 4 — Mất cập nhật (lost update)'],
         `<p class="y-chinh">🎯 Lost update: two transactions read the same value, each computes a new value in the application, and the second write silently wipes out the first.</p>
 <p>The account has 100; A withdraws 30, B withdraws 50; the right answer is 20. The application reads, computes, then writes back a constant. Session A:</p>
 <pre><code class="language-sql">BEGIN TRAN;
@@ -9926,7 +9926,7 @@ CALL chay('A', 'ROLLBACK');</code></pre>
 </table>
 Lỗi <code>40001</code> (serialization_failure — lỗi tuần tự hoá) nghĩa là "chạy lại cả giao dịch" — xem slide 23. Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-4-khoa-deadlock">PostgreSQL 11.4 — khoá và deadlock</a>.</div>
 <div class="pitfall">Cách sửa đơn giản nhất không cần mức cô lập nào: <code>UPDATE tk SET so_du = so_du - 30 WHERE id = 1</code> — để CSDL tự làm phép trừ trên giá trị hiện tại trong một câu lệnh (bài tập 2 chạy nó với hai phiên).</div>`],
-      [8, 'Bất thường 5 — Lệch ghi (write skew): trực ca bác sĩ',
+      [8, ['Anomaly 5: write skew, doctors on call', 'Bất thường 5 — Lệch ghi (write skew): trực ca bác sĩ'],
         `<p class="y-chinh">🎯 Write skew: two transactions each read the same set of rows, check a rule, then update DIFFERENT rows — each write is fine alone, together they break the rule.</p>
 <p>Hospital rule: at least one doctor on call. An and Bình both are, both ask to go home, both check "2 on call, fine". Under SNAPSHOT isolation on SQL Server (session A shown; B is the same with Bình):</p>
 <pre><code class="language-sql">SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
@@ -10127,7 +10127,7 @@ CALL chay('A', 'SELECT count(*) FROM truc_ca WHERE dang_truc');</code></pre>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-3-muc-co-lap">PostgreSQL 11.3 — mức cô lập</a>.</div>
 <p class="meo">🧠 Lệch ghi xuất hiện ở mọi chỗ có luật trải trên nhiều dòng: "hai lượt đặt cùng một phòng không được trùng giờ", "tên đăng nhập duy nhất qua hai bảng", "tổng tồn kho các kho luôn ≥ 0".</p>`],
-      [9, 'Ma trận: mức cô lập × bất thường',
+      [9, ['The matrix: isolation level × anomaly', 'Ma trận: mức cô lập × bất thường'],
         `<p class="y-chinh">🎯 One table to memorise: for each isolation level on each engine, which of the five anomalies it blocks — every ✓/✗ you have now seen run.</p>
 <p>Read it row by row. The SQL-92 standard defines its four levels using only the first three columns; "lost update" and "write skew" come from Berenson, Bernstein, Gray, Melton, O'Neil and O'Neil, "A Critique of ANSI SQL Isolation Levels" (SIGMOD 1995), which showed the standard's definitions leave real anomalies unnamed.</p>
 <ul>
@@ -10144,7 +10144,7 @@ Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-3-m
 <li>Chỉ SERIALIZABLE, ở cả hai hệ, chặn đủ cả năm.</li>
 </ul>
 <div class="pitfall">Bẫy phỏng vấn: "REPEATABLE READ có chặn dòng ma không?" — trên SQL Server thì không (slide 6, số đếm đi từ 2 lên 3); trên PostgreSQL thì có. Luôn hỏi lại "trên CSDL nào?".</div>`],
-      [10, 'Hai trường phái cài đặt: khoá vs nhiều phiên bản',
+      [10, ['Two schools of implementation: locks vs multiple versions', 'Hai trường phái cài đặt: khoá vs nhiều phiên bản'],
         `<p class="y-chinh">🎯 Two ways to build isolation: locking (readers and writers wait for each other) and MVCC — multiversion concurrency control (writers create new versions, readers read old committed ones).</p>
 <p><strong>Locking</strong> is pessimistic: before touching data, ask for a lock; if someone holds a conflicting lock, wait. Correct, but a long report can freeze every writer (slide 4, step 3: a plain SELECT waited).</p>
 <p><strong>MVCC</strong> keeps several versions of a row. A writer adds a new version; a reader picks the newest version committed before its snapshot. Readers never wait for writers — but two writers on the same row still queue on a row lock, and the old versions must be cleaned up later (VACUUM in PostgreSQL, the tempdb version store in SQL Server).</p>
@@ -10155,7 +10155,7 @@ Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-3-m
 <p><strong>MVCC</strong> giữ nhiều phiên bản của một dòng. Người ghi thêm một phiên bản mới; người đọc chọn bản mới nhất đã commit trước ảnh chụp của mình. Người đọc không bao giờ chờ người ghi — nhưng hai người ghi cùng một dòng vẫn xếp hàng ở khoá dòng, và các bản cũ phải được dọn sau (VACUUM ở PostgreSQL, version store trong tempdb ở SQL Server).</p>
 <p>SQL Server mặc định dùng khoá, chỉ dùng MVCC khi bạn bật RCSI hoặc SNAPSHOT (slide 15). PostgreSQL dùng MVCC cho mọi bảng từ phiên bản 6.5; Oracle cũng là một bộ máy đa phiên bản.</p>
 <p class="meo">🧠 "Người đọc không chặn người ghi, người ghi không chặn người đọc" — tóm tắt một dòng của MVCC, và chính là hành vi bạn đã thấy trong các ô 🐘 ở slide 4–6.</p>`],
-      [11, 'Khoá S, U, X — và khoá hai pha (2PL)',
+      [11, ['S, U and X locks, and two-phase locking (2PL)', 'Khoá S, U, X — và khoá hai pha (2PL)'],
         `<p class="y-chinh">🎯 The three lock modes you meet in SQL Server — S (shared, read), U (update, "read in order to change"), X (exclusive, write) — how they conflict, and the two-phase rule that makes locking correct.</p>
 <p>Two-phase locking (2PL, Eswaran, Gray, Lorie and Traiger, 1976): a transaction first only acquires locks, then only releases them. Strict 2PL — what real engines do — holds X locks until COMMIT/ROLLBACK, so nobody can read or overwrite uncommitted data. Let's look at the locks one session really holds:</p>
 <pre><code class="language-sql">SET NOCOUNT ON;
@@ -10352,7 +10352,7 @@ CALL chay('A', 'ROLLBACK');</code></pre>
 </tbody>
 </table>
 "No Key Update" là chế độ khoá dòng mà UPDATE lấy khi nó không sửa cột khoá. Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-4-khoa-deadlock">PostgreSQL 11.4 — khoá và deadlock</a>.</div>`],
-      [12, 'Độ hạt khoá và leo thang khoá (lock escalation)',
+      [12, ['Lock granularity and lock escalation', 'Độ hạt khoá và leo thang khoá (lock escalation)'],
         `<p class="y-chinh">🎯 SQL Server locks rows, pages or whole tables; once one statement holds roughly 5,000 locks on a table it escalates them into ONE table lock — measured here at 3,000 vs 8,000 rows.</p>
 <p>Every lock costs memory, so thousands of row locks are expensive. SQL Server's documented rule: when a single statement acquires at least about 5,000 locks on one table (or index), it tries to escalate to a table lock. Measured on a 10,000-row table:</p>
 <pre><code class="language-sql">SET NOCOUNT ON;
@@ -10647,7 +10647,7 @@ CALL chay('B', 'SELECT ctid || '' so_du='' || so_du FROM tk');</code></pre>
 <p>Hai phiên bản của một dòng lô-gic: con trỏ dòng 1 (100, xmax = A) và con trỏ dòng 2 (70, xmin = A). A, người ghi, thấy (0,2) = 70; ảnh chụp của B không tính A, nên B vẫn đọc (0,1) = 100 — không chờ khoá nào. Sau khi A commit, B đọc (0,2). <code>t_ctid</code> của bản cũ trỏ sang bản mới, tạo thành một chuỗi phiên bản.</p>
 <p class="meo">🧠 Luật nhìn thấy trong một dòng: một phiên bản hiện ra với bạn nếu xmin của nó đã commit trước ảnh chụp của bạn và xmax của nó thì chưa.</p>
 <div class="pitfall">Các mã ở đây cố ý in thành "giao dịch A" / "giao dịch nạp dữ liệu" — số xid thật đổi sau mỗi lần chạy. Trên máy của bạn, thử <code>SELECT xmin, xmax, ctid, * FROM tk;</code> để xem số thô.</div>`],
-      [14, 'Mặt trái MVCC: VACUUM và giao dịch ngồi lì',
+      [14, ['The downside of MVCC: VACUUM and idle transactions', 'Mặt trái MVCC: VACUUM và giao dịch ngồi lì'],
         `<p class="y-chinh">🎯 Old versions ("dead tuples") stay in the table until VACUUM removes them — and VACUUM may only remove what no open snapshot can still see, so one idle transaction blocks the clean-up.</p>
 <p>Setup: 10,000 rows, autovacuum switched off for this table so we control timing. Session A opens a REPEATABLE READ transaction and reads once, then just sits there; the main script updates every row; session B runs VACUUM; <code>pgstattuple</code> counts live and dead versions:</p>
 <pre><code class="language-sql">CALL chay('A', 'BEGIN ISOLATION LEVEL REPEATABLE READ');
@@ -10720,7 +10720,7 @@ UPDATE 10000</div>
 <p>Khi A còn mở: 10.000 bản chết sống sót qua VACUUM — ảnh chụp của A có thể vẫn cần chúng. A commit xong thì VACUUM dọn sạch cả 10.000 (vòng DO nhỏ chạy lại VACUUM nếu còn ảnh chụp nào khác — ví dụ một tiến trình nền — che các dòng đó trong chốc lát; BẤT KỲ ảnh chụp nào đang mở cũng tính, không riêng của A). Trên production, "A" thường là một app đã chạy <code>BEGIN</code> rồi ngồi chờ người dùng, hoặc một worker bị treo mà kết nối vẫn ở trạng thái <strong>idle in transaction</strong> (rảnh nhưng đang trong giao dịch).</p>
 <p>Hậu quả: <strong>phình bảng (bloat)</strong> — bảng to dần vì rác, quét phải đọc nhiều trang hơn, mọi thứ chậm đi. Phòng thủ: giao dịch ngắn, <code>idle_in_transaction_session_timeout</code>, và theo dõi <code>pg_stat_activity</code> (slide 24).</p>
 <div class="callout">🐘 Slide này chỉ có ở PostgreSQL; phiên bản tương đương của SQL Server (bản cũ chất đống trong tempdb) ở slide sau. Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-2-mvcc">PostgreSQL 11.2 — MVCC</a>.</div>`],
-      [15, 'MVCC trong SQL Server: RCSI và SNAPSHOT',
+      [15, ['MVCC in SQL Server: RCSI and SNAPSHOT', 'MVCC trong SQL Server: RCSI và SNAPSHOT'],
         `<p class="y-chinh">🎯 SQL Server can also do MVCC, in two flavours you switch on per database: RCSI (every READ COMMITTED statement reads a snapshot) and SNAPSHOT isolation (the whole transaction reads one snapshot); old versions go to the version store in tempdb.</p>
 <p>RCSI first. One <code>ALTER DATABASE</code> and plain READ COMMITTED changes behaviour — the very same SELECT that waited on slide 4 now returns at once:</p>
 <pre><code class="language-sql">ALTER DATABASE CURRENT SET READ_COMMITTED_SNAPSHOT ON WITH ROLLBACK IMMEDIATE;   -- turn on RCSI
@@ -10847,7 +10847,7 @@ INSERT @nk VALUES (6, 'A', N'SELECT so_du (sau cùng)', @v);</code></pre>
 </tbody>
 </table>
 <p><strong>Msg 3960</strong> là phiên bản SQL Server của lỗi 40001 PostgreSQL ở slide 7; giao dịch bị kết án (XACT_STATE() = −1) và phải chạy lại. Từ SQL Server 2019, bật Accelerated Database Recovery (ADR — khôi phục tăng tốc) thì phiên bản chuyển vào chính CSDL; trên bộ máy này ADR đang tắt nên chúng nằm ở tempdb.</p>`],
-      [16, 'Mặc định của mỗi hệ — và hệ quả thật',
+      [16, ['The default of each system, and its real consequences', 'Mặc định của mỗi hệ — và hệ quả thật'],
         `<p class="y-chinh">🎯 The same words "READ COMMITTED" mean locking on a default SQL Server install and snapshots on PostgreSQL — measure it, then design for it.</p>
 <pre><code class="language-sql">SET NOCOUNT ON;
 -- A brand-new database on SQL Server
@@ -10966,7 +10966,7 @@ COMMIT;</code></pre>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-1-giao-dich">PostgreSQL 11.1 — giao dịch</a>.</div>
 <p>Hệ quả thật: một app chuyển từ PostgreSQL sang SQL Server bỗng thấy báo cáo chạy lâu <strong>chặn</strong> người ghi — cân nhắc bật RCSI. Và ngộ nhận ngược lại: MVCC không làm mức mặc định thành "an toàn" — mất cập nhật và lệch ghi vẫn xảy ra ở READ COMMITTED của cả hai.</p>
 <div class="pitfall">Bật RCSI đổi nghĩa của mọi câu READ COMMITTED đang có trong CSDL đó. Code nào dựa vào việc bị chặn (ví dụ "đọc, quyết định, rồi ghi" và trông chờ câu đọc phải chờ) có thể bắt đầu sinh ra mất cập nhật. Thử kỹ trước khi bật trên production.</div>`],
-      [17, 'Deadlock — khi hai giao dịch chờ nhau',
+      [17, ['Deadlock: two transactions waiting for each other', 'Deadlock — khi hai giao dịch chờ nhau'],
         `<p class="y-chinh">🎯 Deadlock: A holds what B needs while B holds what A needs — a cycle nobody can leave, so the DBMS must kill one transaction (the victim).</p>
 <p>Two transfers in opposite directions: A moves money 1 → 2 and locks row 1 first; B moves 2 → 1 and locks row 2 first. Session A (it volunteers as victim with <code>DEADLOCK_PRIORITY LOW</code> so the result is repeatable):</p>
 <pre><code class="language-sql">SET DEADLOCK_PRIORITY LOW;                           -- volunteer to be the victim
@@ -11065,7 +11065,7 @@ INSERT @nk VALUES (6, 'B', N'COMMIT', N'thành công');</code></pre>
 </table>
 <p>A chờ dòng 2, B chờ dòng 1; luồng lock monitor của SQL Server tìm ra vòng chờ, rollback A với <strong>Msg 1205</strong>, và câu UPDATE đang chờ của B chạy tiếp rồi commit (dòng 1 = 110, dòng 2 = 90). Thông báo nói rõ: "Rerun the transaction" — nạn nhân được trông đợi sẽ chạy lại.</p>
 <p class="meo">🧠 Deadlock ≠ bị chặn (blocking). Bị chặn thì tự hết khi người giữ khoá commit; deadlock thì không bao giờ tự hết — phải có người bị giết.</p>`],
-      [18, 'Hệ tự gỡ deadlock thế nào — và cách tránh',
+      [18, ['How the system breaks a deadlock, and how to avoid one', 'Hệ tự gỡ deadlock thế nào — và cách tránh'],
         `<p class="y-chinh">🎯 SQL Server's lock monitor checks for cycles every 5 seconds by default and picks the victim by DEADLOCK_PRIORITY, then by cheapest rollback; PostgreSQL checks after deadlock_timeout (1 s) and does not promise which side dies.</p>
 <p>SQL Server's documentation: the deadlock monitor runs every 5 seconds by default and runs more often (down to about 100 ms) while deadlocks keep being found. Victim choice: the session with the lower <code>DEADLOCK_PRIORITY</code>; if equal, the one cheapest to roll back.</p>
 <div class="callout">🐘 <strong>On PostgreSQL</strong> a session that has waited <code>deadlock_timeout</code> (default 1 s) runs the deadlock check itself; the documentation says exactly which transaction is aborted is hard to predict and should not be relied on. Here A's timeout is 200 ms and B's 5 s, so A always detects it first:
@@ -11140,7 +11140,7 @@ CALL chay('B', 'COMMIT');</code></pre>
 Lỗi <code>40P01</code> (deadlock_detected) — chạy lại, giống 1205. Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-4-khoa-deadlock">PostgreSQL 11.4 — khoá và deadlock</a>.</div>
 <p><strong>Cách tránh</strong>: (1) luôn khoá các dòng theo một thứ tự nhất quán, ví dụ id nhỏ trước — bài tập 4 chạy lại hai lần chuyển tiền theo cách đó và cả hai xong, không deadlock; (2) giữ giao dịch ngắn; (3) đánh chỉ mục cho các cột trong WHERE của UPDATE/DELETE để bộ máy khoá ít dòng; (4) vẫn viết vòng thử lại, vì không thể xoá sạch mọi deadlock.</p>
 <div class="pitfall">Tăng thời gian chờ khoá không sửa được deadlock — vòng chờ không bao giờ tự hết. Sửa thứ tự khoá, đừng sửa timeout.</div>`],
-      [19, 'Khoá chủ động: FOR UPDATE và UPDLOCK',
+      [19, ['Explicit locks: FOR UPDATE and UPDLOCK', 'Khoá chủ động: FOR UPDATE và UPDLOCK'],
         `<p class="y-chinh">🎯 Pessimistic locking: read the row AND lock it in the same statement — PostgreSQL <code>SELECT … FOR UPDATE</code>, SQL Server <code>WITH (UPDLOCK, ROWLOCK)</code> — so the next reader waits and then sees the new value.</p>
 <p>The lost update of slide 7, repaired. Session A reads with UPDLOCK:</p>
 <pre><code class="language-sql">BEGIN TRAN;
@@ -11287,7 +11287,7 @@ CALL chay('A', 'COMMIT');</code></pre>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-4-khoa-deadlock">PostgreSQL 11.4 — khoá và deadlock</a>.</div>
 <div class="pitfall">FOR UPDATE ngoài giao dịch là vô dụng: ở chế độ tự commit (autocommit), khoá được nhả ngay khi câu SELECT kết thúc. Luôn <code>BEGIN</code> … đọc FOR UPDATE … ghi … <code>COMMIT</code>.</div>`],
-      [20, 'Hàng đợi việc: SKIP LOCKED và READPAST',
+      [20, ['A job queue: SKIP LOCKED and READPAST', 'Hàng đợi việc: SKIP LOCKED và READPAST'],
         `<p class="y-chinh">🎯 Many workers taking jobs from one table: skip the rows someone else has locked instead of waiting — PostgreSQL <code>FOR UPDATE SKIP LOCKED</code>, SQL Server <code>WITH (UPDLOCK, READPAST, ROWLOCK)</code>.</p>
 <p>Three jobs waiting. Worker A takes one and keeps its transaction open; worker B asks at the same moment. Session A:</p>
 <pre><code class="language-sql">BEGIN TRAN;
@@ -11442,7 +11442,7 @@ CALL chay('B', 'COMMIT');</code></pre>
 </table>
 </div>
 <p class="meo">🧠 Dùng cho gửi email, xử lý đơn hàng, tác vụ nền — một bảng cộng SKIP LOCKED là một hàng đợi việc hoàn toàn dùng được ở quy mô nhỏ và vừa.</p>`],
-      [21, 'Optimistic concurrency: cột version và rowversion',
+      [21, ['Optimistic concurrency: a version column and rowversion', 'Optimistic concurrency: cột version và rowversion'],
         `<p class="y-chinh">🎯 Optimistic concurrency: lock nothing while the user edits; when saving, update ONLY IF the row still has the version you read — 0 rows updated means someone else saved first.</p>
 <p>SQL Server has a column type made for this, <code>ROWVERSION</code>, which changes automatically on every UPDATE of the row:</p>
 <pre><code class="language-sql">-- 1) The app loads the row and remembers its rowversion
@@ -11589,7 +11589,7 @@ RETURNING gia, phien_ban;</code></pre>
 </table>
 Kết quả rỗng ở giữa chính là xung đột. JPA <code>@Version</code> và concurrency token của Entity Framework làm sẵn việc này; với Prisma bạn tự đưa trường version vào WHERE của <code>updateMany</code> rồi kiểm số dòng trả về.</div>
 <p class="meo">🧠 Bi quan = "khoá rồi mới làm" (slide 19; hợp khi xung đột thường xuyên và ngắn). Lạc quan = "làm rồi mới kiểm" (hợp khi xung đột hiếm và sửa lâu, như form web).</p>`],
-      [22, 'Lỗi giữa giao dịch: SET XACT_ABORT ON',
+      [22, ['An error in the middle of a transaction: SET XACT_ABORT ON', 'Lỗi giữa giao dịch: SET XACT_ABORT ON'],
         `<p class="y-chinh">🎯 On SQL Server a runtime error inside a transaction does NOT roll the transaction back by default — the failing statement is skipped and COMMIT still commits the rest; <code>SET XACT_ABORT ON</code> makes any error roll back everything.</p>
 <pre><code class="language-sql">SET NOCOUNT ON;
 CREATE TABLE tk (id INT PRIMARY KEY, so_du INT);
@@ -11780,7 +11780,7 @@ CALL chay('A', 'SELECT string_agg(id || ''='' || so_du, '', '' ORDER BY id) FROM
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-1-giao-dich">PostgreSQL 11.1 — giao dịch</a>.</div>
 <div class="pitfall">Khối CATCH chỉ PRINT lỗi rồi đi tiếp là tệ nhất: giao dịch có thể mới làm một nửa mà app lại tưởng mọi thứ ổn. Luôn rollback và THROW lại.</div>`],
-      [23, 'Thử lại khi xung đột (retry)',
+      [23, ['Retrying after a conflict', 'Thử lại khi xung đột (retry)'],
         `<p class="y-chinh">🎯 Serialization failures and deadlock victims are normal, expected errors: the correct reaction is to re-run the WHOLE transaction from BEGIN, a limited number of times.</p>
 <p>Which errors to retry: PostgreSQL <code>40001</code> (serialization_failure) and <code>40P01</code> (deadlock_detected); SQL Server <strong>1205</strong> (deadlock victim) and <strong>3960</strong> (snapshot update conflict). Lock timeouts (1222, 55P03) depend on your business rule. A T-SQL retry loop — B cuts in only during the first attempt:</p>
 <pre><code class="language-sql">DECLARE @lan INT = 1, @xong BIT = 0;
@@ -11945,7 +11945,7 @@ CALL chay('A', 'SELECT so_du FROM tk WHERE id = 1');</code></pre>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-3-muc-co-lap">PostgreSQL 11.3 — mức cô lập</a>.</div>
 <div class="pitfall">Thử lại không giới hạn và không nghỉ có thể biến một xung đột thành một cơn bão. Đặt trần (3–5 lần), nghỉ một chút, rồi báo lỗi.</div>`],
-      [24, 'Giao dịch dài — hậu quả và quy tắc',
+      [24, ['Long transactions: consequences and rules', 'Giao dịch dài — hậu quả và quy tắc'],
         `<p class="y-chinh">🎯 A transaction left open holds its locks and its snapshot: everyone behind it queues, versions pile up, and the DBMS views tell you exactly who is blocking whom.</p>
 <p>Session A updates a row and "forgets" to commit; session B only wants to read it. While B waits, A asks SQL Server who is waiting on it:</p>
 <pre><code class="language-sql">-- Who is waiting, on what, and for whom?
@@ -12106,7 +12106,7 @@ ORDER BY 1;</code></pre>
 </table>
 </div>
 <p><strong>Quy tắc</strong>: không bao giờ chờ người dùng bấm nút hay gọi API bên ngoài ở bên trong giao dịch; làm các câu đọc chậm ngoài giao dịch ghi; đặt <code>lock_timeout</code> / <code>SET LOCK_TIMEOUT</code> và <code>idle_in_transaction_session_timeout</code> để một giao dịch bị quên không thể làm đứng cả hệ thống mãi mãi.</p>`],
-      [25, 'Tóm tắt — chọn gì khi nào',
+      [25, ['Summary: what to choose, and when', 'Tóm tắt — chọn gì khi nào'],
         `<p class="y-chinh">🎯 Summary as a decision table: pick the technique by the shape of the problem, not by habit.</p>
 <table>
 <thead><tr><th>Situation</th><th>Technique</th><th>Seen on slide</th></tr></thead>
@@ -13034,14 +13034,14 @@ const L_cs5_1 = {
 </table>`),
     walkHead('cs5', 1, 12),
     walk('cs5', [
-      [1, 'SQL nâng cao',
+      [1, ['Advanced SQL', 'SQL nâng cao'],
         `<p class="y-chinh">🎯 Cover: advanced SQL at the level asked in real jobs and interviews — window functions, recursive CTEs, top-N per group, MERGE / upsert, pagination, JSON.</p>
 <p>None of these is exotic: every serious codebase has a ranking query, a report with running totals, an "insert or update" statement and a paginated list. Knowing them well is the difference between "I can write SELECT" and "I can write the report the business asked for".</p>
 <p class="meo">🧠 One sentence for the whole deck: <strong>first get the rows right, then decide what each row may "see" around it</strong> — that second part is what window functions add.</p>`,
         `<p class="y-chinh">🎯 Slide bìa: SQL nâng cao đúng mức được hỏi khi đi làm và phỏng vấn — hàm cửa sổ, CTE đệ quy, top-N mỗi nhóm, MERGE / upsert, phân trang, JSON.</p>
 <p>Không có thứ nào ở đây là "hiếm": dự án nghiêm túc nào cũng có một câu xếp hạng, một báo cáo luỹ kế, một câu "có rồi thì sửa, chưa có thì thêm" và một danh sách phân trang. Nắm chắc chúng là khác biệt giữa "em viết được SELECT" và "em viết được đúng báo cáo mà bên nghiệp vụ cần".</p>
 <p class="meo">🧠 Một câu cho cả deck: <strong>trước hết lấy đúng các dòng, rồi mới quyết định mỗi dòng được "nhìn thấy" những dòng nào quanh nó</strong> — phần thứ hai chính là thứ hàm cửa sổ mang lại.</p>`],
-      [2, 'Đi tiếp từ Chương 6',
+      [2, ['Going on from Chapter 6', 'Đi tiếp từ Chương 6'],
         `<p class="y-chinh">🎯 This deck starts exactly where the school's Chapter 6 ends, and lists what work still needs.</p>
 <ul>
 <li>Chapter 6 gave you SELECT, WHERE, ORDER BY, joins, subqueries, UNION/EXCEPT/INTERSECT, GROUP BY and HAVING.</li>
@@ -13058,7 +13058,7 @@ const L_cs5_1 = {
 <li>Dữ liệu: FUHCompany (14 nhân viên, 5 phòng, 6 dự án, một cây người giám sát) cộng vài bảng nhỏ dựng ngay trong từng ví dụ.</li>
 </ul>
 <p class="meo">🧠 Mỗi kỹ thuật đi đúng bốn bước: bài toán đời thường → câu SQL chạy trên cả hai hệ → kết quả thật → cái bẫy.</p>`],
-      [3, 'GROUP BY gộp dòng — OVER giữ dòng',
+      [3, ['GROUP BY merges rows, OVER keeps them', 'GROUP BY gộp dòng — OVER giữ dòng'],
         `<p class="y-chinh">🎯 GROUP BY collapses a group into one row; a window function (<code>… OVER (…)</code>) computes over the group but keeps every row.</p>
 <p>Task: show every employee next to their department's average salary, and how far above or below it they are. With GROUP BY alone you get 5 rows — the employees are gone. With <code>AVG(…) OVER (PARTITION BY depNum)</code> you keep all 14 rows, and each row "sees" its own department:</p>
 <pre><code class="language-sql">-- GROUP BY: 14 employees collapse into 5 rows, one per department
@@ -13203,7 +13203,7 @@ ORDER BY depNum, empSalary DESC;</code></pre>
 </table>
 Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-8-1-window-la-gi">PostgreSQL 8.1 — hàm cửa sổ là gì</a>.</div>
 <div class="pitfall"><code>AVG</code> trên cột <code>DECIMAL(10,0)</code> in 6 chữ số thập phân ở SQL Server và nhiều hơn nữa ở PostgreSQL — vì thế ví dụ ép kiểu về <code>DECIMAL(10,1)</code>. Muốn so output giữa hai hệ thì luôn ép kiểu.</div>`],
-      [4, 'Cú pháp OVER và thứ tự thực thi',
+      [4, ['The OVER syntax and the order of execution', 'Cú pháp OVER và thứ tự thực thi'],
         `<p class="y-chinh">🎯 <code>OVER</code> has three optional parts — PARTITION BY, ORDER BY, and a frame — and window functions are computed <em>after</em> WHERE, GROUP BY and HAVING, just before SELECT's output and ORDER BY.</p>
 <ul>
 <li><strong>PARTITION BY</strong>: which group a row belongs to (omit it = the whole result is one group).</li>
@@ -13403,7 +13403,7 @@ ORDER BY w.workHours DESC, w.empSSN, w.proNum;</code></pre>
 <p><small>… còn 8 dòng nữa (tổng 16 dòng)</small></p>
 Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-8-2-ranking">PostgreSQL 8.2 — xếp hạng</a>.</div>
 <p class="meo">🧠 Bảng thi chạy: hai người đồng huy chương vàng ⇒ người kế nhận đồng (RANK: 1, 1, 3). Danh sách giải ghi anh ấy "giải nhì" là DENSE_RANK (1, 1, 2).</p>`],
-      [6, 'Cửa sổ của một dòng',
+      [6, ['The window of a row', 'Cửa sổ của một dòng'],
         `<p class="y-chinh">🎯 The "window" of a row is the set of rows the function looks at when it computes a value <em>for that row</em> — the slide draws three different windows for the same row, Võ Việt Anh in department 1.</p>
 <pre><code class="language-sql">-- Department 1 only: three different windows for the same rows
 SELECT empName, empSalary,
@@ -13506,7 +13506,7 @@ ORDER BY empSalary DESC;</code></pre>
 </table>
 Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-8-4-frame-ntile">PostgreSQL 8.4 — khung và NTILE</a>.</div>
 <p class="meo">🧠 Hình dung đoàn tàu: phân vùng là toa của bạn; ORDER BY xếp ghế theo hàng; khung là bạn với tới được bao nhiêu ghế quanh mình.</p>`],
-      [7, 'LAG và LEAD',
+      [7, ['LAG and LEAD', 'LAG và LEAD'],
         `<p class="y-chinh">🎯 <code>LAG(x)</code> returns x from the previous row, <code>LEAD(x)</code> from the next row, in the order given inside OVER — the standard way to compare "this month with last month".</p>
 <pre><code class="language-sql">-- Monthly revenue of a small shop (million VND)
 CREATE TABLE DoanhThu (thang CHAR(7) NOT NULL CONSTRAINT pk_doanhthu PRIMARY KEY, tien INT NOT NULL);
@@ -13629,7 +13629,7 @@ ORDER BY thang;</code></pre>
 </table>
 Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-8-3-lag-running-total">PostgreSQL 8.3 — LAG và luỹ kế</a>.</div>
 <div class="pitfall">Trước khi có hàm cửa sổ người ta tự nối bảng với chính nó theo "tháng − 1". Cách đó gãy ngay khi thiếu một tháng; LAG thì lấy <em>dòng</em> trước. Nếu cần đúng "tháng lịch liền trước", hãy sinh đủ các tháng trước (slide 12).</div>`],
-      [8, 'Luỹ kế, trung bình trượt và bẫy RANGE mặc định',
+      [8, ['Running totals, moving averages and the default RANGE trap', 'Luỹ kế, trung bình trượt và bẫy RANGE mặc định'],
         `<p class="y-chinh">🎯 A running total is <code>SUM(x) OVER (ORDER BY … ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)</code>; a moving average uses <code>ROWS BETWEEN 2 PRECEDING AND CURRENT ROW</code> — and forgetting to write the frame is a classic bug.</p>
 <pre><code class="language-sql">CREATE TABLE DoanhThu (thang CHAR(7) NOT NULL CONSTRAINT pk_doanhthu PRIMARY KEY, tien INT NOT NULL);
 INSERT INTO DoanhThu VALUES ('2026-01', 120), ('2026-02', 90), ('2026-03', 150),
@@ -13832,7 +13832,7 @@ ORDER BY thang;</code></pre>
 </table>
 Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-8-3-lag-running-total">PostgreSQL 8.3 — luỹ kế</a>.</div>
 <div class="pitfall">Luỹ kế trong phỏng vấn: luôn ghi rõ khung và cho ORDER BY duy nhất. "Chạy đúng trên dữ liệu thử của em" thường nghĩa là dữ liệu thử không có ngày nào trùng.</div>`],
-      [9, 'Khung ROWS RANGE, LAST_VALUE và NTILE',
+      [9, ['ROWS and RANGE frames, LAST_VALUE and NTILE', 'Khung ROWS RANGE, LAST_VALUE và NTILE'],
         `<p class="y-chinh">🎯 Because the default frame stops at the current row, <code>LAST_VALUE</code> silently returns the current row; <code>NTILE(n)</code> splits rows into n nearly equal buckets.</p>
 <pre><code class="language-sql">-- Department 1 and 2: highest and lowest paid of the department, next to each row
 SELECT depNum, empName, empSalary,
@@ -14031,7 +14031,7 @@ ORDER BY nhom;</code></pre>
 </table>
 Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-8-4-frame-ntile">PostgreSQL 8.4 — khung và NTILE</a>.</div>
 <p class="meo">🧠 Muốn "cao nhất và thấp nhất trong nhóm" thì hiếm khi cần LAST_VALUE: <code>FIRST_VALUE(x) OVER (… ORDER BY y DESC)</code> và <code>FIRST_VALUE(x) OVER (… ORDER BY y ASC)</code> né hẳn chuyện khung.</p>`],
-      [10, 'CTE — đặt tên cho từng bước',
+      [10, ['CTE: giving each step a name', 'CTE — đặt tên cho từng bước'],
         `<p class="y-chinh">🎯 A CTE (<code>WITH name AS (…)</code>) is a named subquery that lives for one statement — it lets you write a complex query as a list of readable steps.</p>
 <p>Task: departments whose average salary beats the company average. Step 1 computes per-department averages, step 2 the company average, the final SELECT compares them:</p>
 <pre><code class="language-sql">-- Departments whose average salary is above the company average
@@ -14184,7 +14184,7 @@ ORDER BY p.tb DESC;</code></pre>
 </table>
 Từ PostgreSQL 12, CTE dùng một lần được trải phẳng vào câu chính; <code>WITH x AS MATERIALIZED (…)</code> ép nó tính đúng một lần. Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-7-3-cte">PostgreSQL 7.3 — CTE</a>.</div>
 <p class="meo">🧠 Vì thế bạn hay thấy <code>;WITH</code> trong code T-SQL trên mạng: dấu chấm phẩy đó thuộc về câu trước, viết phòng thủ ở đầu dòng.</p>`],
-      [11, 'CTE đệ quy — cây nhân viên',
+      [11, ['Recursive CTE: the employee tree', 'CTE đệ quy — cây nhân viên'],
         `<p class="y-chinh">🎯 A recursive CTE has an <strong>anchor</strong> (the starting rows) and a <strong>recursive member</strong> that joins back to the CTE itself, repeated until it adds no new rows — the tool for trees such as FUHCompany's supervisor chain.</p>
 <pre><code class="language-sql">-- Org chart: start from the boss (no supervisor), then repeatedly add direct reports
 WITH cay AS (
@@ -14381,7 +14381,7 @@ WITH cay AS (
 SELECT COUNT(*) AS so_dong FROM cay;</code></pre>
 <div class="out"><b>Msg 240, Level 16, State 1<br>
 Types don't match between the anchor and the recursive part in column "chuoi" of recursive query "cay".</b></div>`],
-      [12, 'CTE đệ quy — sinh dãy ngày và giới hạn đệ quy',
+      [12, ['Recursive CTE: generating a series of dates, and the recursion limit', 'CTE đệ quy — sinh dãy ngày và giới hạn đệ quy'],
         `<p class="y-chinh">🎯 A recursive CTE can also generate rows from nothing — here every day of a week, so a report shows days <em>without</em> orders as 0 instead of skipping them.</p>
 <pre><code class="language-sql">-- Orders in the first week of September — some days have no order at all
 CREATE TABLE DonHang (maDon INT NOT NULL CONSTRAINT pk_donhang PRIMARY KEY, ngay DATE NOT NULL, tien INT NOT NULL);
@@ -14641,7 +14641,7 @@ const L_cs5_2 = {
 <div class="callout"><strong>Về Azure SQL Edge.</strong> SQL Server ở đây chạy lõi 2019 (compatibility level 150). Vài tính năng SQL Server 2022 hay gặp trên blog — <code>GREATEST</code>, <code>GENERATE_SERIES</code>, <code>IS DISTINCT FROM</code>, mệnh đề <code>WINDOW</code>, <code>DATETRUNC</code>, <code>JSON_OBJECT</code> — chạy ở đây thật sự báo lỗi; slide 25 chạy tất cả để bạn thấy lỗi. PostgreSQL là bản 16: có MERGE (từ 15) nhưng chưa có MERGE … RETURNING (17). Microsoft đã ngừng hỗ trợ Azure SQL Edge từ 30/09/2025: đây chỉ là máy đã đo các con số trong bài. Máy mới hãy chạy <code>mcr.microsoft.com/mssql/server:2022-latest</code> (bài 0.2).</div>`),
     walkHead('cs5', 13, 25),
     walk('cs5', [
-      [13, 'Top-N mỗi nhóm — 3 cách',
+      [13, ['Top-N per group: 3 ways', 'Top-N mỗi nhóm — 3 cách'],
         `<p class="y-chinh">🎯 "The 2 best-paid employees of every department" can be written three ways: ROW_NUMBER in a CTE, CROSS APPLY with TOP, or a correlated subquery that counts who earns more.</p>
 <pre><code class="language-sql">-- Task: the 2 best-paid employees of every department
 -- Way 1 — ROW_NUMBER in a CTE, keep rn &lt;= 2
@@ -14818,7 +14818,7 @@ ORDER BY d.depNum, x.empSalary DESC;</code></pre>
 </table>
 Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-8-2-ranking">PostgreSQL 8.2 — xếp hạng</a> · <a href="/courses/postgresql/learn?lessonSlug=postgresql-7-2-correlated-exists">PostgreSQL 7.2 — truy vấn con tương quan</a>.</div>
 <p class="meo">🧠 <code>OUTER APPLY</code> / <code>LEFT JOIN LATERAL … ON true</code> giữ lại phòng kể cả khi truy vấn con không trả gì — như Phòng Nghiên cứu trong báo cáo "dự án hàng đầu".</p>`],
-      [14, 'So sánh 3 cách khi có đồng hạng',
+      [14, ['The 3 ways compared when there are ties', 'So sánh 3 cách khi có đồng hạng'],
         `<p class="y-chinh">🎯 The three methods agree until there is a tie — then "top 1" can mean one row or two, and you must choose on purpose.</p>
 <p>Class A: An 9, Bình 9, Chi 8. Five ways to ask "the best student of each class":</p>
 <pre><code class="language-sql">-- Two students tie for first place in class A
@@ -14959,7 +14959,7 @@ ORDER BY cach, lop, ten;</code></pre>
 </table>
 Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-4-3-order-limit-distinct">PostgreSQL 4.3 — ORDER BY, LIMIT</a>.</div>
 <div class="pitfall">Trong phỏng vấn, trả lời "top N mỗi nhóm" bằng một câu hỏi trước: <strong>đồng hạng thì xử lý thế nào?</strong> Rồi mới chọn ROW_NUMBER (đúng N dòng) hay RANK / WITH TIES (mọi người đồng hạng). Nó cho thấy bạn biết cái bẫy.</div>`],
-      [15, 'Gaps and islands — chuỗi ngày liên tiếp',
+      [15, ['Gaps and islands: runs of consecutive days', 'Gaps and islands — chuỗi ngày liên tiếp'],
         `<p class="y-chinh">🎯 "Gaps and islands": find runs of consecutive values (islands) and the holes between them (gaps) — e.g. login streaks. The trick: <strong>date minus its row number</strong> is constant inside a run.</p>
 <pre><code class="language-sql">-- Days on which each user logged in
 CREATE TABLE DangNhap (nguoi VARCHAR(10) NOT NULL, ngay DATE NOT NULL, CONSTRAINT pk_dangnhap PRIMARY KEY (nguoi, ngay));
@@ -15148,7 +15148,7 @@ ORDER BY nguoi, tu_ngay;</code></pre>
 </table>
 Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-8-3-lag-running-total">PostgreSQL 8.3 — LAG/LEAD</a>.</div>
 <div class="pitfall">Mẹo này cần <strong>mỗi ngày một dòng</strong>. Nếu một người đăng nhập hai lần trong cùng ngày, hãy chạy trên <code>SELECT DISTINCT nguoi, ngay</code> trước — không thì dòng trùng làm lệch số thứ tự và cắt đôi hòn đảo.</div>`],
-      [16, 'PIVOT và UNPIVOT so với FILTER và crosstab',
+      [16, ['PIVOT and UNPIVOT against FILTER and crosstab', 'PIVOT và UNPIVOT so với FILTER và crosstab'],
         `<p class="y-chinh">🎯 PIVOT turns the <em>values</em> of one column (F, M) into column <em>names</em>; UNPIVOT does the reverse. They are SQL Server syntax — the portable way is conditional aggregation.</p>
 <pre><code class="language-sql">-- Rows = department, columns = sex: PIVOT (SQL Server)
 SELECT depNum, [F] AS nu, [M] AS nam
@@ -15409,7 +15409,7 @@ ORDER BY b.sv, v.mon;</code></pre>
 </table>
 </div>
 <p class="meo">🧠 Xoay bảng thường là việc <em>hiển thị</em>. Nhiều nhóm trả về dạng "dọc" (mỗi phòng và giới tính một dòng) rồi để ứng dụng hoặc bảng tính xoay.</p>`],
-      [17, 'MERGE và INSERT ON CONFLICT',
+      [17, ['MERGE and INSERT ON CONFLICT', 'MERGE và INSERT ON CONFLICT'],
         `<p class="y-chinh">🎯 "Upsert" = update the row if it exists, insert it if it does not. SQL Server does it with <code>MERGE</code>; PostgreSQL's everyday tool is <code>INSERT … ON CONFLICT</code>.</p>
 <pre><code class="language-sql">-- Stock table and today's delivery note
 CREATE TABLE TonKho (ma VARCHAR(10) NOT NULL CONSTRAINT pk_tonkho PRIMARY KEY, soLuong INT NOT NULL);
@@ -15618,7 +15618,7 @@ INSERT 0 2</div>
 </table>
 Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-4-1-insert">PostgreSQL 4.1 — INSERT (và ON CONFLICT)</a>.</div>
 <p class="meo">🧠 <code>upsert</code> của Prisma và phần lớn ORM sinh ra <code>INSERT … ON CONFLICT</code> trên PostgreSQL — giờ bạn biết chúng gửi đi câu gì.</p>`],
-      [18, 'Bẫy của MERGE và ON CONFLICT',
+      [18, ['Traps of MERGE and ON CONFLICT', 'Bẫy của MERGE và ON CONFLICT'],
         `<p class="y-chinh">🎯 MERGE is powerful and easy to get wrong: duplicate source keys, the mandatory semicolon, <code>NOT MATCHED BY SOURCE THEN DELETE</code>, and concurrency.</p>
 <pre><code class="language-sql">CREATE TABLE TonKho (ma VARCHAR(10) NOT NULL CONSTRAINT pk_tonkho PRIMARY KEY, soLuong INT NOT NULL);
 INSERT INTO TonKho VALUES ('BUT', 10), ('VO', 5), ('THUOC', 0);
@@ -15771,7 +15771,7 @@ RETURNING *;</code></pre>
 <div class="out"><b>ERROR:  syntax error at or near "RETURNING"</b></div>
 <code>INSERT … ON CONFLICT DO UPDATE</code> được tài liệu cam kết là nguyên tử: luôn ra "chèn" hoặc "cập nhật" kể cả khi chạy đồng thời.</div>
 <div class="pitfall">Quy tắc: trên PostgreSQL, upsert thì dùng ON CONFLICT. MERGE (ở hệ nào cũng vậy) dành cho "đồng bộ cả một bảng", và đọc kỹ các mệnh đề WHEN hai lần trước khi chạy trên dữ liệu thật.</div>`],
-      [19, 'OUTPUT và RETURNING',
+      [19, ['OUTPUT and RETURNING', 'OUTPUT và RETURNING'],
         `<p class="y-chinh">🎯 <code>OUTPUT</code> (SQL Server) and <code>RETURNING</code> (PostgreSQL) give back the rows an INSERT/UPDATE/DELETE just touched — new IDs, old and new values — in the same statement, without a second SELECT.</p>
 <pre><code class="language-sql">CREATE TABLE SanPham (id INT IDENTITY(1,1) NOT NULL CONSTRAINT pk_sanpham PRIMARY KEY,
                       ten NVARCHAR(50) NOT NULL, gia INT NOT NULL);
@@ -15994,7 +15994,7 @@ RETURNING id, ten;</code></pre>
 </table>
 Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-4-4-update-delete">PostgreSQL 4.4 — UPDATE, DELETE, RETURNING</a>.</div>
 <p class="meo">🧠 Mẫu hay gặp ở backend: <code>INSERT … RETURNING id</code> là cách API lấy id của dòng vừa tạo trong một lượt gọi — không <code>SELECT MAX(id)</code> (cách đó còn sai khi chạy đồng thời).</p>`],
-      [20, 'Phân trang OFFSET FETCH và keyset',
+      [20, ['Pagination: OFFSET FETCH and keyset', 'Phân trang OFFSET FETCH và keyset'],
         `<p class="y-chinh">🎯 <code>OFFSET n</code> reads and throws away n rows before returning a page, so deep pages get slower and slower; <strong>keyset pagination</strong> (seek method) remembers the last key and jumps straight past it.</p>
 <pre><code class="language-sql">-- 100,000 posts, clustered primary key on id
 CREATE TABLE BaiViet (id INT NOT NULL CONSTRAINT pk_baiviet PRIMARY KEY, tieuDe CHAR(200) NOT NULL);
@@ -16215,7 +16215,7 @@ ORDER BY ngay, id;</code></pre>
 </tbody>
 </table>
 <div class="pitfall">Keyset cần khoá sắp xếp <strong>duy nhất</strong> và có chỉ mục (thêm id làm cột phá hoà), và không nhảy thẳng tới "trang 5000" được — hợp với "tải thêm" / cuộn vô hạn. OFFSET vẫn ổn cho vài trang đầu; ORDER BY không duy nhất thì có thể lặp hoặc sót dòng giữa các trang.</div>`],
-      [21, 'JSON trên SQL Server',
+      [21, ['JSON in SQL Server', 'JSON trên SQL Server'],
         `<p class="y-chinh">🎯 SQL Server (up to 2022, and Azure SQL Edge) has no JSON data type: JSON is stored as <code>NVARCHAR(MAX)</code>, checked with <code>ISJSON</code>, read with <code>JSON_VALUE</code> / <code>JSON_QUERY</code> / <code>OPENJSON</code>, and produced with <code>FOR JSON</code>.</p>
 <pre><code class="language-sql">-- SQL Server has no JSON type (before SQL Server 2025): JSON lives in NVARCHAR(MAX) + an ISJSON check
 CREATE TABLE DonHang (
@@ -16350,7 +16350,7 @@ Incorrect syntax near ':'.</b><br>
 <b>Msg 13608, Level 16, State 1<br>
 Property cannot be found on the specified JSON path.</b></div>
 <div class="pitfall">JSON trong cột chữ không được kiểm trừ khi bạn tự thêm ràng buộc <code>CHECK (ISJSON(…) = 1)</code> — thiếu nó, tài liệu hỏng vẫn được lưu vui vẻ và chỉ lỗi về sau, lúc đọc. Microsoft đã đưa kiểu <code>json</code> gốc vào Azure SQL và SQL Server 2025; lõi dùng ở đây chưa có.</div>`],
-      [22, 'JSON trên PostgreSQL — jsonb',
+      [22, ['JSON in PostgreSQL: jsonb', 'JSON trên PostgreSQL — jsonb'],
         `<p class="y-chinh">🎯 PostgreSQL has a real binary JSON type, <code>jsonb</code>: invalid JSON is rejected on INSERT, <code>-&gt;</code> / <code>-&gt;&gt;</code> read values, <code>jsonb_to_recordset</code> turns arrays into rows, and <code>@&gt;</code> ("contains") can use a GIN index.</p>
 <div class="callout">🐘 <strong>On PostgreSQL</strong>
 <pre><code class="language-sql">-- PostgreSQL: a real binary JSON type, jsonb (invalid JSON is rejected on INSERT)
@@ -16786,7 +16786,7 @@ FROM (SELECT depNum, empSex FROM tblEmployee GROUP BY CUBE (depNum, empSex)) AS 
 </tbody>
 </table>
 Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-6-2-group-by">PostgreSQL 6.2 — GROUP BY</a>.</div>`],
-      [24, 'EXISTS, IN và JOIN — khi nào khác kết quả',
+      [24, ['EXISTS, IN and JOIN: when the results differ', 'EXISTS, IN và JOIN — khi nào khác kết quả'],
         `<p class="y-chinh">🎯 EXISTS, IN and JOIN look interchangeable, but <code>NOT IN</code> returns nothing when the subquery contains a NULL, and a JOIN repeats rows when there are several matches.</p>
 <pre><code class="language-sql">-- Who supervises nobody? Three ways that "look the same"
 -- (1) NOT IN — the subquery contains a NULL (the director has no supervisor)
@@ -17015,7 +17015,7 @@ SELECT (SELECT COUNT(*) FROM tblEmployee AS e JOIN tblWorksOn AS w ON w.empSSN =
 </table>
 Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-7-2-correlated-exists">PostgreSQL 7.2 — EXISTS</a>.</div>
 <div class="pitfall">Mặc định dùng <code>EXISTS</code> / <code>NOT EXISTS</code> cho "có / không có". Chỉ dùng <code>NOT IN</code> trên cột NOT NULL (hoặc thêm <code>WHERE cot IS NOT NULL</code> trong truy vấn con). Dùng JOIN khi cần cột của bảng kia — và thêm DISTINCT hoặc gộp nếu không muốn trùng.</div>`],
-      [25, 'Tóm tắt và câu hỏi phỏng vấn',
+      [25, ['Summary and interview questions', 'Tóm tắt và câu hỏi phỏng vấn'],
         `<p class="y-chinh">🎯 Five interview questions with one-line answers, and the list of SQL Server 2022 features that do <em>not</em> exist on Azure SQL Edge — run for real.</p>
 <pre><code class="language-sql">-- Azure SQL Edge runs the SQL Server 2019 engine (compat level 150). Try SQL Server 2022 (compat 160) features:
 SELECT GREATEST(3, 9, 5) AS lon_nhat;
@@ -18282,7 +18282,7 @@ const L_cs6_1 = {
 </table>`),
     walkHead('cs6', 1, 12),
     walk('cs6', [
-      [1, 'Thiết kế CSDL thực chiến',
+      [1, ['Practical database design', 'Thiết kế CSDL thực chiến'],
         `<p class="y-chinh">🎯 Cover slide: from a written brief to <code>CREATE TABLE</code> — keys, types, soft delete, history, constraints, migrations and Prisma, closed by one complete case study, on SQL Server and PostgreSQL.</p>
 <p>A schema outlives the code that uses it: frameworks get rewritten, but the tables and their data stay for years. A bad key, a <code>FLOAT</code> price or a missing constraint is cheap to fix on day one and very expensive after a year of production data. That is why design questions are the ones lecturers always ask at the ERD defence and interviewers always ask for backend jobs.</p>
 <p>The deck follows one running example, a small hair salon booking system called "Salon Mây" (customers, staff, services, bookings, payments), and ends with its full schema running on both systems.</p>
@@ -18291,7 +18291,7 @@ const L_cs6_1 = {
 <p>Lược đồ (schema) sống lâu hơn đoạn code dùng nó: framework bị viết lại, nhưng bảng và dữ liệu thì ở lại nhiều năm. Một khoá tồi, một cột giá kiểu <code>FLOAT</code> hay một ràng buộc bị thiếu thì sửa ngày đầu rất rẻ, còn sau một năm dữ liệu production thì rất đắt. Vì vậy câu hỏi thiết kế là câu thầy luôn hỏi khi bảo vệ ERD và người phỏng vấn luôn hỏi khi tuyển backend.</p>
 <p>Deck đi theo một ví dụ xuyên suốt: hệ thống đặt lịch cho một tiệm tóc nhỏ tên "Salon Mây" (khách hàng, nhân viên, dịch vụ, lịch hẹn, thanh toán), và kết thúc bằng lược đồ đầy đủ chạy thật trên cả hai hệ.</p>
 <p class="meo">🧠 Mỗi quyết định thiết kế, chuẩn bị sẵn một câu "vì": "khoá thay thế <em>vì</em> số điện thoại có thể đổi". Câu đó chính là thứ người chấm muốn nghe.</p>`],
-      [2, 'Bốn tầng thiết kế',
+      [2, ['Four levels of design', 'Bốn tầng thiết kế'],
         `<p class="y-chinh">🎯 Design moves through four levels — requirements, conceptual ERD, logical schema, physical schema — and each level answers different questions.</p>
 <table>
 <thead><tr><th>Level</th><th>Output</th><th>Typical question</th></tr></thead>
@@ -18318,7 +18318,7 @@ const L_cs6_1 = {
 <p>Slide của trường (Chương 3 trên web) và Xưởng ERD luyện tầng 2–3. Deck này tập trung vào các quyết định ở tầng 3–4 mà giáo trình bỏ ngỏ, gom nhóm như bảng trên slide: khoá (slide 4–7), kiểu và tên (8–11), vòng đời dữ liệu (12–14), các quan hệ khó (15–18), luật và thay đổi (19–22).</p>
 <p class="meo">🧠 Quay ngược lên tầng trên là chuyện bình thường: chọn kiểu ở tầng 4 hay lộ ra một quy tắc còn thiếu ở tầng 1 ("9 giờ là 9 giờ ở múi giờ nào?").</p>
 <div class="pitfall">Nhảy thẳng từ yêu cầu sang <code>CREATE TABLE</code> là bỏ qua ERD — và bảng nối N-N bị thiếu sẽ chỉ lộ ra về sau dưới dạng một danh sách cách nhau bằng dấu phẩy nhét trong một cột.</div>`],
-      [3, 'Đọc yêu cầu — case study Salon Mây',
+      [3, ['Reading the requirements: the Salon Mây case study', 'Đọc yêu cầu — case study Salon Mây'],
         `<p class="y-chinh">🎯 Read the brief sentence by sentence: nouns become entities, verbs become relationships, and every "must / must not" becomes a constraint.</p>
 <p>The Salon Mây brief, and what each sentence forces on the design:</p>
 <ul>
@@ -18339,7 +18339,7 @@ const L_cs6_1 = {
 <li>"Khách ở TP.HCM, máy chủ đặt giờ UTC" ⇒ cột thời gian có múi giờ (slide 10). "Khách xin xoá tài khoản nhưng <strong>doanh thu cũ vẫn phải giữ</strong>" ⇒ xoá mềm (slide 12). "Thợ nghỉ việc, lịch cũ vẫn còn" ⇒ <code>ON DELETE SET NULL</code> (slide 20).</li>
 </ul>
 <p class="meo">🧠 Chỗ đề mơ hồ thì ghi câu hỏi ra và hỏi lại: huỷ lịch có mất phí không? Một lịch có hai thợ được không? Mỗi câu trả lời làm đổi một bảng.</p>`],
-      [4, 'Khoá tự nhiên hay khoá thay thế',
+      [4, ['Natural key or surrogate key', 'Khoá tự nhiên hay khoá thay thế'],
         `<p class="y-chinh">🎯 A natural key (phone, email, student ID) has meaning in the real world and therefore can change; a surrogate key (<code>id</code>) means nothing and never changes — use the surrogate as the primary key and keep the natural key as <code>UNIQUE NOT NULL</code>.</p>
 <p>The script makes the phone number the primary key of <code>khach_hang</code> and lets <code>lich_hen</code> reference it. Then the customer changes phone number:</p>
 <pre><code class="language-sql">-- The customer changes phone number
@@ -18738,7 +18738,7 @@ INSERT 0 20000</div>
 </tbody>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-9-1-chi-muc-la-gi">PostgreSQL 9.1 — chỉ mục là gì</a>.</div>`],
-      [7, 'Khoá ghép',
+      [7, ['Composite keys', 'Khoá ghép'],
         `<p class="y-chinh">🎯 A composite primary key makes the pair itself the identity — ideal for link tables and weak entities, because the database then refuses duplicate pairs.</p>
 <pre><code class="language-sql">INSERT INTO dbo.lich_hen_dv_a (lich_hen_id, dich_vu_id) VALUES (1, 7), (1, 7);   -- accepted twice
 SELECT id, lich_hen_id, dich_vu_id FROM dbo.lich_hen_dv_a;
@@ -18811,7 +18811,7 @@ The statement has been terminated.</div>
 INSERT INTO lich_hen_dv VALUES (1, 7);</code></pre>
 <div class="out"><b>ERROR:  duplicate key value violates unique constraint "lich_hen_dv_pkey"</b></div>
 </div>`],
-      [8, 'Quy ước đặt tên',
+      [8, ['Naming conventions', 'Quy ước đặt tên'],
         `<p class="y-chinh">🎯 Pick one naming style and apply it everywhere; on PostgreSQL that style should be lower-case snake_case, and every constraint should get a name, because the name is what appears in error messages.</p>
 <ul>
 <li><strong>Singular or plural</strong> (<code>khach_hang</code> / <code>users</code>): both are common; mixing them is the only wrong answer. This deck uses singular, like entity names.</li>
@@ -18912,7 +18912,7 @@ SELECT conname FROM pg_constraint WHERE conrelid = 'khach_hang'::regclass ORDER 
 <pre><code class="language-sql">SELECT maKH FROM KhachHang;   -- tên không ngoặc bị hạ về chữ thường</code></pre>
 <div class="out"><b>ERROR:  relation "khachhang" does not exist</b></div>
 Tên ràng buộc tự sinh của PostgreSQL dễ đọc (<code>khach_hang_email_key</code>, <code>khach_hang_pkey</code>), vì vậy tên mặc định của Prisma trông như thế. Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-3-3-rang-buoc-cot">PostgreSQL 3.3 — ràng buộc cột</a>.</div>`],
-      [9, 'Tiền — DECIMAL, không bao giờ FLOAT',
+      [9, ['Money: DECIMAL, never FLOAT', 'Tiền — DECIMAL, không bao giờ FLOAT'],
         `<p class="y-chinh">🎯 <code>FLOAT</code> stores binary approximations, so 0.1 cannot be stored exactly and sums drift; money must be <code>DECIMAL</code>/<code>NUMERIC</code>.</p>
 <pre><code class="language-sql">SELECT SUM(tien_float) AS tong_float,
        SUM(tien_dec)   AS tong_decimal,
@@ -19009,7 +19009,7 @@ SELECT 0.1::float8 + 0.2::float8 AS float_01_cong_02,
 </tbody>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-2-1-so">PostgreSQL 2.1 — kiểu số</a>.</div>`],
-      [10, 'Thời gian và múi giờ',
+      [10, ['Dates and time zones', 'Thời gian và múi giờ'],
         `<p class="y-chinh">🎯 An appointment is an instant in time, so store it with its time zone — <code>datetimeoffset</code> on SQL Server, <code>timestamptz</code> on PostgreSQL — or agree that a plain column is always UTC; use <code>DATE</code> for pure dates.</p>
 <pre><code class="language-sql">-- DATETIME (old) rounds to 1/300 s; DATETIME2 keeps 100 ns
 SELECT CAST('2024-12-31 23:59:59.999' AS DATETIME)  AS kieu_datetime,
@@ -19126,7 +19126,7 @@ SELECT bat_dau_ts, bat_dau_tz FROM lich_hen;</code></pre>
 </tbody>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-2-3-ngay-gio">PostgreSQL 2.3 — ngày giờ</a>.</div>`],
-      [11, 'Chuỗi Unicode tiếng Việt',
+      [11, ['Vietnamese Unicode strings', 'Chuỗi Unicode tiếng Việt'],
         `<p class="y-chinh">🎯 On SQL Server Vietnamese text needs <code>NVARCHAR</code> (or a UTF-8 collation) AND the <code>N'…'</code> prefix; miss either one and letters become "?" with no error. PostgreSQL stores everything as UTF-8.</p>
 <pre><code class="language-sql">INSERT INTO dbo.khach_hang VALUES (N'Nguyễn Thị Ánh', N'Nguyễn Thị Ánh', N'Nguyễn Thị Ánh');  -- with N
 INSERT INTO dbo.khach_hang VALUES ('Nguyễn Thị Ánh',  'Nguyễn Thị Ánh',  'Nguyễn Thị Ánh');   -- forgot N
@@ -19209,7 +19209,7 @@ SELECT 'Nguyễn'::varchar(6) AS vua_6_ky_tu;</code></pre>
 </tbody>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-2-2-text">PostgreSQL 2.2 — kiểu chuỗi</a>.</div>`],
-      [12, 'Xoá mềm và cái giá của nó',
+      [12, ['Soft delete and its price', 'Xoá mềm và cái giá của nó'],
         `<p class="y-chinh">🎯 Soft delete = stamp <code>deleted_at</code> instead of running <code>DELETE</code>; it keeps history and foreign keys intact, but every unique rule must then be limited to live rows with a filtered/partial index.</p>
 <pre><code class="language-sql">INSERT INTO dbo.khach_hang (email) VALUES ('an@mail.vn');
 UPDATE dbo.khach_hang SET deleted_at = SYSUTCDATETIME() WHERE id = 1;   -- "delete" = stamp a time
@@ -19383,7 +19383,7 @@ const L_cs6_2 = {
 </table>`),
     walkHead('cs6', 13, 25),
     walk('cs6', [
-      [13, 'created_at và updated_at',
+      [13, ['created_at and updated_at', 'created_at và updated_at'],
         `<p class="y-chinh">🎯 <code>created_at</code> is a column DEFAULT; <code>updated_at</code> needs a trigger (or the ORM) because a DEFAULT only fires on INSERT.</p>
 <pre><code class="language-sql">-- DEFAULT fills created_at; only a trigger can refresh updated_at
 CREATE TRIGGER trg_dich_vu_updated_at ON dbo.dich_vu AFTER UPDATE AS
@@ -19484,7 +19484,7 @@ UPDATE 1</div>
 </tbody>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-12-2-trigger">PostgreSQL 12.2 — trigger</a>.</div>`],
-      [14, 'Lịch sử thay đổi — temporal table và bảng lịch sử',
+      [14, ['Change history: temporal tables and history tables', 'Lịch sử thay đổi — temporal table và bảng lịch sử'],
         `<p class="y-chinh">🎯 To answer "what was the price on day X?" you must keep old versions; SQL Server's temporal tables (SQL:2011 system versioning) do it automatically, PostgreSQL does it with a trigger and a history table.</p>
 <pre><code class="language-sql">CREATE TABLE dbo.dich_vu (
   id           INT           NOT NULL CONSTRAINT pk_dich_vu PRIMARY KEY,
@@ -19663,7 +19663,7 @@ DELETE 1</div>
 </tbody>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-12-2-trigger">PostgreSQL 12.2 — trigger</a>.</div>`],
-      [15, 'Quan hệ N-N có thuộc tính',
+      [15, ['Many-to-many relationships with attributes', 'Quan hệ N-N có thuộc tính'],
         `<p class="y-chinh">🎯 In an N-N relationship, facts that belong to the <em>pair</em> (quantity, price at booking time) live in the link table — and a price copied at booking time is not redundancy, it is a different fact.</p>
 <pre><code class="language-sql">-- the M-N link carries its own facts
 CREATE TABLE dbo.lich_hen_dich_vu (
@@ -19778,7 +19778,7 @@ UPDATE 2</div>
 </tbody>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-16-2-luoc-do-that">PostgreSQL 16.2 — lược đồ thật</a>.</div>`],
-      [16, 'Quan hệ đa hình — vì sao nên tránh',
+      [16, ['Polymorphic relationships: why to avoid them', 'Quan hệ đa hình — vì sao nên tránh'],
         `<p class="y-chinh">🎯 A polymorphic link (<code>type</code> + <code>id</code> pointing at "some table") cannot have a foreign key, so orphans and typos go straight in; use an exclusive arc, separate tables or a common parent instead.</p>
 <pre><code class="language-sql">-- Polymorphic: (type, id) pointing "somewhere" — no FK is possible
 CREATE TABLE dbo.binh_luan (
@@ -19899,7 +19899,7 @@ INSERT INTO binh_luan (bai_viet_id) VALUES (1);
 INSERT INTO binh_luan (bai_viet_id, san_pham_id) VALUES (1, 1);</code></pre>
 <div class="out"><b>ERROR:  new row for relation "binh_luan" violates check constraint "binh_luan_check"</b></div>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-3-2-khoa-ngoai">PostgreSQL 3.2 — khoá ngoại</a>.</div>`],
-      [17, 'EAV và cột JSON',
+      [17, ['EAV and JSON columns', 'EAV và cột JSON'],
         `<p class="y-chinh">🎯 Real columns for anything you filter, join, constrain or compute with; a JSON column for attributes that vary by item and are read as a whole; EAV almost never.</p>
 <pre><code class="language-sql">-- EAV: one row per (entity, attribute, value) — every value is text
 CREATE TABLE dbo.san_pham_thuoc_tinh (
@@ -20054,7 +20054,7 @@ SELECT ten FROM san_pham WHERE thong_so @&gt; '{"mau": "đen"}';   -- phép "ch�
 </tbody>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-13-1-jsonb">PostgreSQL 13.1 — JSONB</a>.</div>`],
-      [18, 'Phi chuẩn hoá có chủ đích',
+      [18, ['Deliberate denormalisation', 'Phi chuẩn hoá có chủ đích'],
         `<p class="y-chinh">🎯 Storing a derived value (a counter, a total, a summary table) is a deliberate trade: faster reads for the duty to keep it in sync — inside the same transaction, plus a reconciliation query.</p>
 <pre><code class="language-sql">CREATE TRIGGER trg_lich_hen_dem ON dbo.lich_hen AFTER INSERT, DELETE AS
 BEGIN
@@ -20247,7 +20247,7 @@ DELETE 1</div>
 </tbody>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-12-4-materialized-view">PostgreSQL 12.4 — materialized view</a>.</div>`],
-      [19, 'Ràng buộc là tài liệu sống',
+      [19, ['Constraints are living documentation', 'Ràng buộc là tài liệu sống'],
         `<p class="y-chinh">🎯 Every "must / must not" in the brief should become a constraint: it is checked on every write path (app, script, manual fix), and reading <code>CREATE TABLE</code> tells the next developer the business rules.</p>
 <pre><code class="language-sql">INSERT INTO dbo.lich_hen (nhan_vien_id, bat_dau, ket_thuc)
 VALUES (1, '2024-10-01 10:00 +07:00', '2024-10-01 09:00 +07:00');       -- ends before it starts
@@ -20376,7 +20376,7 @@ INSERT INTO lich_hen (nhan_vien_id, bat_dau, ket_thuc)
 VALUES (1, '2024-10-01 09:30+07', '2024-10-01 10:30+07');</code></pre>
 <div class="out"><b>ERROR:  conflicting key value violates exclusion constraint "ex_lich_hen_khong_trung"</b></div>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-3-3-rang-buoc-cot">PostgreSQL 3.3 — ràng buộc</a>, <a href="/courses/postgresql/learn?lessonSlug=postgresql-9-4-loai-chi-muc">PostgreSQL 9.4 — các loại chỉ mục (GiST)</a>.</div>`],
-      [20, 'Khoá ngoại — CASCADE, RESTRICT, SET NULL',
+      [20, ['Foreign keys: CASCADE, RESTRICT, SET NULL', 'Khoá ngoại — CASCADE, RESTRICT, SET NULL'],
         `<p class="y-chinh">🎯 <code>ON DELETE</code> says what happens to children when a parent row is deleted: refuse (NO ACTION/RESTRICT), delete them too (CASCADE) or keep them and clear the link (SET NULL) — choose per relationship, with a reason.</p>
 <pre><code class="language-sql">CREATE TABLE dbo.lich_hen (
   id            INT CONSTRAINT pk_lich_hen PRIMARY KEY,
@@ -20613,7 +20613,7 @@ DELETE 1</div>
 </tbody>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-3-2-khoa-ngoai">PostgreSQL 3.2 — khoá ngoại</a>.</div>`],
-      [21, 'Migration không gián đoạn',
+      [21, ['Zero-downtime migration', 'Migration không gián đoạn'],
         `<p class="y-chinh">🎯 Change a live schema in backward-compatible steps — expand (add), migrate (backfill, switch), contract (tighten, drop) — so the old code keeps working while the new code rolls out.</p>
 <pre><code class="language-sql">-- ✗ one step: a NOT NULL column without a default on a table that has rows
 ALTER TABLE dbo.khach_hang ADD so_dien_thoai VARCHAR(15) NOT NULL;
@@ -20750,7 +20750,7 @@ UPDATE 3</div>
 <pre><code class="language-sql">ALTER TABLE khach_hang ADD COLUMN so_dien_thoai VARCHAR(15) NOT NULL;   -- một bước</code></pre>
 <div class="out"><b>ERROR:  column "so_dien_thoai" of relation "khach_hang" contains null values</b></div>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-3-4-alter-chuan-hoa">PostgreSQL 3.4 — ALTER</a>, <a href="/courses/postgresql/learn?lessonSlug=postgresql-16-1-prisma-migration">PostgreSQL 16.1 — migration với Prisma</a>.</div>`],
-      [22, 'Prisma — schema.prisma và bảng SQL',
+      [22, ['Prisma: schema.prisma and the SQL tables', 'Prisma — schema.prisma và bảng SQL'],
         `<p class="y-chinh">🎯 <code>schema.prisma</code> is compiled into ordinary SQL; read the generated <code>migration.sql</code> before applying it, because some things you need are missing and some defaults may surprise you.</p>
 <p>The Salon Mây schema written in Prisma (excerpt; the full file has four models and an enum):</p>
 <pre><code class="language-plaintext">model LichHen {
@@ -20949,7 +20949,7 @@ WHERE indexname IN ('khach_hang_so_dien_thoai_con_key', 'lich_hen_dich_vu_dich_v
 <p class="meo">🧠 Với <code>@map</code>/<code>@@map</code>, phía TypeScript giữ camelCase (<code>khachHangId</code>) còn CSDL giữ snake_case (<code>khach_hang_id</code>) — đúng quy ước đặt tên ở slide 8.</p>
 <div class="pitfall">Sửa một file migration đã được áp dụng ở CSDL khác sẽ làm hỏng phép kiểm lịch sử migration của Prisma. Hãy tạo một migration mới.</div>
 <p>Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-16-1-prisma-migration">PostgreSQL 16.1 — migration với Prisma</a>.</p>`],
-      [23, 'Case study — ERD Salon Mây',
+      [23, ['Case study: the Salon Mây ERD', 'Case study — ERD Salon Mây'],
         `<p class="y-chinh">🎯 The whole Salon Mây design on one page: six tables, <code>lich_hen</code> in the centre, every decision from slides 3–22 visible in the diagram.</p>
 <table>
 <thead><tr><th>Relationship</th><th>Cardinality</th><th>Implemented as</th></tr></thead>
@@ -20980,7 +20980,7 @@ WHERE indexname IN ('khach_hang_so_dien_thoai_con_key', 'lich_hen_dich_vu_dich_v
 <li><code>lich_hen</code> mang các luật: <code>CHECK (ket_thuc &gt; bat_dau)</code>, CHECK trạng thái, và "một thợ không trùng lịch" (EXCLUDE trên PostgreSQL, trigger trên SQL Server).</li>
 </ul>
 <p class="meo">🧠 Khi bảo vệ, đi sơ đồ từ trung tâm ra ngoài và nói một câu "vì" cho mỗi đường nối — chính là ngân hàng câu hỏi vấn đáp của Xưởng ERD, sâu thêm một tầng.</p>`],
-      [24, 'Case study — index và truy vấn nghiệp vụ',
+      [24, ['Case study: indexes and business queries', 'Case study — index và truy vấn nghiệp vụ'],
         `<p class="y-chinh">🎯 The complete schema runs on both systems; each index exists because a named business query or foreign key needs it, and the queries prove the design choices (frozen prices, time zones, soft delete).</p>
 <pre><code class="language-sql">CREATE TABLE dbo.khach_hang (
   id            INT IDENTITY      CONSTRAINT pk_khach_hang PRIMARY KEY,
@@ -21491,7 +21491,7 @@ INSERT 0 7</div>
 </tbody>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-16-2-luoc-do-that">PostgreSQL 16.2 — lược đồ thật</a>, <a href="/courses/postgresql/learn?lessonSlug=postgresql-6-2-group-by">PostgreSQL 6.2 — GROUP BY</a>.</div>`],
-      [25, 'Checklist trước khi viết migration',
+      [25, ['A checklist before writing a migration', 'Checklist trước khi viết migration'],
         `<p class="y-chinh">🎯 The slide's ten questions, grouped here into six lines, to run through before any <code>CREATE TABLE</code> or Prisma migration — each points back to a slide of this deck.</p>
 <ol>
 <li>Has every "must / must not" become a constraint (NOT NULL, UNIQUE, CHECK, FK, EXCLUDE)? (19)</li>
@@ -22829,14 +22829,14 @@ const L_cs7_1 = {
 </table>`),
     walkHead('cs7', 1, 13),
     walk('cs7', [
-      [1, 'Bảo mật và vận hành CSDL',
+      [1, ['Database security and operations', 'Bảo mật và vận hành CSDL'],
         `<p class="y-chinh">🎯 Cover: database security and operations at the level a real job needs — SQL injection, least-privilege accounts, Row-Level Security, encryption, backup/restore, replication, partitioning/sharding, monitoring.</p>
 <p>A database course usually stops at "write a correct query". A real system also needs: that query cannot be turned against you, only the right accounts can run it, a deleted table can be brought back, and a system getting slower has somewhere to look for why.</p>
 <p class="meo">🧠 One sentence for the whole deck: <strong>correct is not the same as safe, and safe is not the same as recoverable</strong> — this deck adds the second and third.</p>`,
         `<p class="y-chinh">🎯 Slide bìa: bảo mật và vận hành CSDL đúng mức một công việc thật cần — SQL injection, tài khoản quyền tối thiểu, Row-Level Security, mã hoá, backup/restore, nhân bản, partitioning/sharding, giám sát.</p>
 <p>Một khoá CSDL thường dừng ở "viết đúng câu truy vấn". Một hệ thống thật còn cần: câu truy vấn đó không bị quay ngược lại hại chính mình, chỉ đúng tài khoản mới được chạy nó, một bảng bị xoá nhầm có thể lấy lại được, và một hệ thống chậm dần đi thì có chỗ để tìm nguyên nhân.</p>
 <p class="meo">🧠 Một câu cho cả deck: <strong>đúng không đồng nghĩa với an toàn, và an toàn không đồng nghĩa với khôi phục được</strong> — deck này thêm hai ý sau.</p>`],
-      [2, 'Vì sao chương này quan trọng hơn nó nghe có vẻ',
+      [2, ['Why this chapter matters more than it sounds', 'Vì sao chương này quan trọng hơn nó nghe có vẻ'],
         `<p class="y-chinh">🎯 This chapter is what turns "a query that works" into "a system that survives in production".</p>
 <ul>
 <li>School teaches <strong>writing a correct query</strong>. A job also asks: can that query be abused to steal data? Who is allowed to run it? If data is lost, how is it restored? If the system slows down, where do you even look?</li>
@@ -22851,7 +22851,7 @@ const L_cs7_1 = {
 <li>Phần 1 (slide 3–13): SQL injection và quyền truy cập. Phần 2 (slide 14–25): Row-Level Security, mã hoá, backup, nhân bản, partitioning, giám sát.</li>
 </ul>
 <div class="callout">Mọi lệnh đánh dấu <strong>chạy thật</strong> đều đã chạy thật, trên SQL Server (Azure SQL Edge) và PostgreSQL 16. Lệnh không chạy được trong môi trường bài học (sao lưu ra file, nhân bản giữa hai máy, cấu hình PgBouncer) được đánh dấu là <strong>lệnh tham khảo</strong> — không bao giờ bịa kết quả cho chúng.</div>`],
-      [3, 'SQL injection — vì sao xảy ra',
+      [3, ['SQL injection: why it happens', 'SQL injection — vì sao xảy ra'],
         `<p class="y-chinh">🎯 SQL injection happens when an application <em>concatenates</em> user-typed text directly into a SQL statement and sends the whole thing to the database to run.</p>
 <p>The database cannot tell "the developer's command" apart from "text the user just typed" — it only ever sees one string. A search box that looks completely harmless — just matching one row in an accounts table — becomes an opening the moment its input is pasted straight into the query text.</p>
 <p>The classic attacker input is <code>' OR 1=1 --</code>: the leading quote closes the string the developer wrote, <code>OR 1=1</code> is always true, and <code>--</code> turns the rest of the original line into a comment.</p>
@@ -22860,7 +22860,7 @@ const L_cs7_1 = {
 <p>CSDL không phân biệt được "câu lệnh của lập trình viên" và "chữ người dùng vừa gõ" — nó chỉ thấy MỘT chuỗi văn bản. Một ô tìm kiếm trông hoàn toàn vô hại — chỉ để so khớp một dòng trong bảng tài khoản — trở thành một lỗ hổng ngay khi input của nó được dán thẳng vào văn bản câu truy vấn.</p>
 <p>Đầu vào kinh điển của kẻ tấn công là <code>' OR 1=1 --</code>: dấu nháy đầu đóng chuỗi mà lập trình viên đã viết, <code>OR 1=1</code> luôn đúng, và <code>--</code> biến phần còn lại của dòng gốc thành chú thích.</p>
 <p class="meo">🧠 Đây là nhóm "Injection" trong <strong>OWASP Top 10</strong> (danh sách 10 lỗ hổng web phổ biến nhất): hạng 1 ở các bản 2010, 2013, 2017, và vẫn hạng 3 ở bản 2021 (khi được gộp chung với XSS). Chữ "đứng đầu nhiều năm liền" trên slide là nói các bản trước đó — dù sao đây cũng không phải bài tập lý thuyết.</p>`],
-      [4, 'Demo thật: EXEC ghép chuỗi',
+      [4, ['A real demo: EXEC with concatenated strings', 'Demo thật: EXEC ghép chuỗi'],
         `<p class="y-chinh">🎯 A statement that concatenates a user's raw input and runs it with <code>EXEC</code> really returns rows it should never return.</p>
 <p>Table <code>TaiKhoan(taiKhoan, matKhau)</code> has two rows: <code>admin</code> and <code>cuong</code>. The app builds its login-check query by concatenation:</p>
 <pre><code class="language-sql">CREATE TABLE dbo.TaiKhoan (taiKhoan NVARCHAR(50) NOT NULL PRIMARY KEY, matKhau NVARCHAR(50) NOT NULL);
@@ -22949,7 +22949,7 @@ SELECT * FROM timTaiKhoan_loi('''  OR 1=1 --');   -- người dùng gõ vào ô 
 </table>
 Kết quả giống hệt — cả hai tài khoản, từ một input được cố tình dựng sẵn.</div>
 <p class="meo">🧠 Để ý <code>PRINT</code>/<code>RAISE</code> ở trên cho thấy <em>văn bản THẬT SỰ</em> mà CSDL nhận được — đó chính là toàn bộ lỗi trong một dòng: chữ của kẻ tấn công trở thành MỘT PHẦN CÂU LỆNH, chứ không phải một giá trị được so sánh.</p>`],
-      [5, 'Sửa bằng tham số hoá — sp_executesql',
+      [5, ['Fixing it with parameters: sp_executesql', 'Sửa bằng tham số hoá — sp_executesql'],
         `<p class="y-chinh">🎯 The fix is not "escape the quotes better" — it is to send the user's text as a <em>parameter</em>, never as part of the command text.</p>
 <pre><code class="language-sql">CREATE TABLE dbo.TaiKhoan (taiKhoan NVARCHAR(50) NOT NULL PRIMARY KEY, matKhau NVARCHAR(50) NOT NULL);
 INSERT INTO dbo.TaiKhoan VALUES (N'admin', N'Abc123'), (N'cuong', N'MatKhau1');
@@ -23071,7 +23071,7 @@ SELECT * FROM timTaiKhoan_format('''  OR 1=1 --');</code></pre>
 </ul>
 <div class="callout">🐘 So với bản dễ bị khai thác ở slide trước: cùng input cố tình dựng sẵn, ghép chuỗi cho 2 dòng, cả <code>USING</code> lẫn <code>format(%L)</code> đều cho 0 dòng. Ôn lại: <a href="/courses/postgresql/learn?lessonSlug=postgresql-lab-9-capstone-node-prisma-ct-shop">PostgreSQL Lab 9 — tham số hoá từ app Node (Prisma $queryRaw vs $queryRawUnsafe)</a>.</div>
 <p class="meo">🧠 Đừng dùng <code>format('…%s', value)</code> trơn cho giá trị nằm trong dấu nháy — <code>%s</code> không thêm dấu nháy/thoát ký tự; chỉ <code>%L</code> (literal) và <code>%I</code> (identifier) mới làm việc đó.</p>`],
-      [7, 'Tầng ứng dụng: tham số hoá ở mọi driver',
+      [7, ['The application layer: parameters in every driver', 'Tầng ứng dụng: tham số hoá ở mọi driver'],
         `<p class="y-chinh">🎯 Every mainstream driver supports parameters — the fix from slides 5–6 has a direct equivalent in Node.js, Java, and Prisma.</p>
 <p>Node.js (<code>pg</code>), Java (JDBC <code>PreparedStatement</code>), and Prisma all send the user's value as a separate parameter, never spliced into the query text:</p>
 <p><code>await pool.query('SELECT * FROM tk WHERE ten = $1', [dauVao])</code> · <code>PreparedStatement ps = conn.prepareStatement("SELECT * FROM tk WHERE ten = ?"); ps.setString(1, dauVao);</code> · <code>await prisma.tk.findMany({ where: { ten: dauVao } })</code>.</p>
@@ -23095,7 +23095,7 @@ SELECT * FROM timTaiKhoan_format('''  OR 1=1 --');</code></pre>
 <li><strong>PostgreSQL</strong>: chỉ có <strong>ROLE</strong> — cùng một khái niệm dùng cho cả "đăng nhập được" (<code>LOGIN</code>) lẫn "nhóm quyền" (<code>NOLOGIN</code>). Role sống ở mức <em>cụm</em> (cluster), không riêng từng CSDL.</li>
 </ul>
 <p class="nho">Các ví dụ tiếp theo dùng <code>CREATE USER … WITHOUT LOGIN</code> (SQL Server) / <code>CREATE ROLE … NOLOGIN</code> (PostgreSQL) — đóng vai một tài khoản ứng dụng mà không cần mật khẩu thật cho ví dụ.</p>`],
-      [9, 'GRANT / REVOKE / DENY — nguyên tắc quyền tối thiểu',
+      [9, ['GRANT / REVOKE / DENY: the principle of least privilege', 'GRANT / REVOKE / DENY — nguyên tắc quyền tối thiểu'],
         `<p class="y-chinh">🎯 GRANT adds a permission, REVOKE takes back what was granted (SQL Server also lets you DENY it outright), and least privilege means giving each account only what it needs.</p>
 <p><code>GRANT SELECT ON dbo.DonHang TO app_readonly;</code> adds a permission. <code>REVOKE SELECT ON dbo.DonHang FROM app_readonly;</code> removes it (back to "not stated"). <code>DENY SELECT ON dbo.DonHang TO app_readonly;</code> forbids it outright.</p>
 <div class="callout"><strong>DENY beats GRANT.</strong> A user who gets SELECT through a role (or through a GRANT on the whole schema) but is DENYed SELECT on the table itself is still denied — that is what makes DENY an absolute block against grants arriving by other routes. One catch, verified on SQL Server 2022: on the <em>same</em> object for the <em>same</em> user there is only one permission row, so a later <code>GRANT SELECT ON dbo.DonHang TO app_x</code> <strong>replaces</strong> an earlier DENY (and vice versa) — the newest statement wins at that exact spot.</div>
@@ -23104,7 +23104,7 @@ SELECT * FROM timTaiKhoan_format('''  OR 1=1 --');</code></pre>
 <p><code>GRANT SELECT ON dbo.DonHang TO app_readonly;</code> cấp thêm một quyền. <code>REVOKE SELECT ON dbo.DonHang FROM app_readonly;</code> gỡ quyền đã cấp (về "chưa nói gì"). <code>DENY SELECT ON dbo.DonHang TO app_readonly;</code> cấm tuyệt đối.</p>
 <div class="callout"><strong>DENY thắng GRANT.</strong> Một user có SELECT nhờ một role (hoặc nhờ GRANT trên cả schema) nhưng bị DENY SELECT ngay trên bảng vẫn bị cấm — đó là lý do DENY là lệnh chặn tuyệt đối trước các quyền đến từ đường khác. Một chỗ cần biết, đã chạy thật trên SQL Server 2022: trên <em>cùng</em> một đối tượng cho <em>cùng</em> một user chỉ có một dòng quyền, nên một lệnh <code>GRANT SELECT ON dbo.DonHang TO app_x</code> chạy SAU sẽ <strong>thay</strong> dòng DENY trước đó (và ngược lại) — tại đúng chỗ đó, câu lệnh mới nhất thắng.</div>
 <p class="nho">PostgreSQL không có DENY — chỉ GRANT/REVOKE; muốn "cấm tuyệt đối" thì đơn giản là không bao giờ cấp quyền đó, và cẩn thận với việc role kế thừa quyền qua membership.</p>`],
-      [10, 'Demo thật: tài khoản có quyền → chạy được',
+      [10, ['A real demo: the account has the right → it runs', 'Demo thật: tài khoản có quyền → chạy được'],
         `<p class="y-chinh">🎯 An account granted exactly one permission on exactly one table can do exactly that — nothing more, nothing less.</p>
 <pre><code class="language-sql">CREATE TABLE dbo.DonHang (id INT PRIMARY KEY, tien INT);
 INSERT INTO dbo.DonHang VALUES (1, 100), (2, 200);
@@ -23207,7 +23207,7 @@ RESET ROLE;                          -- quay lại quyền của phiên gốc</c
 </tbody>
 </table>
 Kết quả giống hệt — chỉ đọc được đúng bảng đã cấp, không hơn.</div>`],
-      [11, 'Demo thật: thiếu quyền → LỖI thật',
+      [11, ['A real demo: the right is missing → a real ERROR', 'Demo thật: thiếu quyền → LỖI thật'],
         `<p class="y-chinh">🎯 Missing a permission produces a real, catchable error — not an empty result set.</p>
 <pre><code class="language-sql">CREATE TABLE dbo.DonHang (id INT PRIMARY KEY, tien INT);
 INSERT INTO dbo.DonHang VALUES (1, 100), (2, 200);
@@ -23258,7 +23258,7 @@ RESET ROLE;</code></pre>
 <b>ERROR:  permission denied for table donhang</b></div>
 </div>
 <div class="pitfall">Lỗi của SQL Server mang một <em>số lỗi</em> (229) mà ứng dụng có thể rẽ nhánh theo; SQLSTATE của PostgreSQL cho trường hợp này là <code>42501</code>. Đừng bao giờ viết mã nuốt một trong hai lỗi này thành "không tìm thấy" chung chung.</div>`],
-      [12, 'Tài khoản riêng cho ứng dụng + schema tách quyền',
+      [12, ['A separate account for the application + schemas that split permissions', 'Tài khoản riêng cho ứng dụng + schema tách quyền'],
         `<p class="y-chinh">🎯 Applications should never connect as the database owner (<code>sa</code> / <code>postgres</code>) — a leaked connection string must only expose a limited, deliberately scoped account.</p>
 <ul>
 <li><strong>Never use <code>sa</code> / <code>postgres</code> for an application.</strong> Those two accounts own the database — leaking one connection string means losing the ENTIRE system, including dropping tables and changing other people's permissions.</li>
@@ -23273,7 +23273,7 @@ RESET ROLE;</code></pre>
 <li><strong>Schema</strong> (SQL Server: <code>dbo</code> cộng schema tuỳ chỉnh; PostgreSQL: <code>public</code> cộng schema tuỳ chỉnh) gom bảng theo module — cấp quyền theo <em>schema</em> gọn hơn cấp từng bảng khi hệ thống lớn: <code>GRANT SELECT ON SCHEMA::baocao TO app_baocao;</code> (SQL Server) / <code>GRANT USAGE ON SCHEMA baocao TO app_baocao;</code> + <code>GRANT SELECT ON ALL TABLES IN SCHEMA baocao TO app_baocao;</code> (PostgreSQL — hai câu: đã chạy thật, viết gộp một dòng <code>GRANT USAGE, SELECT ON ALL TABLES …</code> báo <code>ERROR: invalid privilege type USAGE for table</code>). Khác biệt hay vấp: GRANT theo schema của SQL Server phủ cả bảng tạo SAU; <code>ON ALL TABLES</code> của PostgreSQL chỉ phủ bảng ĐANG CÓ — bảng tạo sau cần <code>ALTER DEFAULT PRIVILEGES IN SCHEMA baocao GRANT SELECT ON TABLES TO app_baocao;</code>.</li>
 </ul>
 <p class="nho">Một quy tắc vận hành phổ biến ở các đội production thật: production luôn có tài khoản ứng dụng riêng, không bao giờ chạy bằng tài khoản chủ CSDL.</p>`],
-      [13, 'Tóm tắt phần 1',
+      [13, ['Summary of part 1', 'Tóm tắt phần 1'],
         `<p class="y-chinh">🎯 Wrap-up of part 1 before moving to Row-Level Security, encryption, and operations in part 2.</p>
 <table>
 <thead><tr><th>Question</th><th>Short answer</th></tr></thead>
@@ -23487,7 +23487,7 @@ SELECT * FROM dbo.DoanhSo ORDER BY id;   -- chủ CSDL (ở đây là sa) đi qu
 <p><code>fn_locHN</code> trả về một dòng (nghĩa là "cho qua") chỉ khi miền là <code>HN</code>, hoặc khi người gọi là chủ CSDL. <code>CREATE SECURITY POLICY … ADD FILTER PREDICATE … ON dbo.DoanhSo</code> gắn hàm đó vào mọi lượt đọc bảng.</p>
 <div class="callout">🐘 Cùng bảng, cùng ý tưởng policy, so với <code>CREATE POLICY … USING (…)</code> của PostgreSQL ở slide trước: PostgreSQL đọc điều kiện trực tiếp; SQL Server cần một hàm bọc nhỏ trước.</div>
 <div class="pitfall">Tính năng này (Row-Level Security qua Security Policy) đã được xác nhận chạy được trên bản Azure SQL Edge này — nhưng Edge lại thiếu vài tính năng SQL Server 2022 ở chỗ khác trong khoá (xem tóm tắt CS.5). Luôn kiểm tra tính năng trên đúng phiên bản engine mình sẽ triển khai, đừng giả định.</div>`],
-      [16, 'Mã hoá khi kết nối và Transparent Data Encryption',
+      [16, ['Encryption in transit and Transparent Data Encryption', 'Mã hoá khi kết nối và Transparent Data Encryption'],
         `<p class="y-chinh">🎯 TLS protects data <em>in transit</em>; Transparent Data Encryption (TDE) protects data <em>at rest</em> — you need both, and neither replaces the other.</p>
 <ul>
 <li><strong>TLS on the connection</strong>: a connection string with <code>Encrypt=true</code> (SQL Server) / <code>sslmode=require</code> (PostgreSQL) stops someone eavesdropping between the app and the database — for example on public Wi-Fi.</li>
@@ -23502,7 +23502,7 @@ SELECT * FROM dbo.DoanhSo ORDER BY id;   -- chủ CSDL (ở đây là sa) đi qu
 </ul>
 <p><code>SELECT * FROM sys.dm_database_encryption_keys;</code> kiểm CSDL nào đang bật TDE — đã xác nhận view này tồn tại trên Azure SQL Edge (trả 0 dòng khi chưa CSDL nào bật TDE).</p>
 <div class="pitfall">PostgreSQL cộng đồng KHÔNG có TDE dựng sẵn — mã hoá đĩa thường làm ở tầng hệ điều hành/ổ đĩa (LUKS, mã hoá đĩa của nhà cung cấp cloud) hoặc bằng bản trả phí.</div>`],
-      [17, 'KHÔNG lưu mật khẩu thô — băm đúng cách',
+      [17, ['NEVER store raw passwords: hash them properly', 'KHÔNG lưu mật khẩu thô — băm đúng cách'],
         `<p class="y-chinh">🎯 A fast hash (SHA-256, MD5) with no salt gives the SAME password the SAME hash every time — that is exactly why it is unsafe for passwords, and bcrypt/argon2 fix it with a per-hash salt.</p>
 <pre><code class="language-sql">-- SQL Server has NO built-in bcrypt/argon2 — only fast hashes (SHA-2, MD5)
 SELECT CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', N'MatKhau1'), 2) AS bam_sha256_1,
@@ -23670,7 +23670,7 @@ SELECT * FROM khachhang;       -- postgres: xem bảng gốc, dữ liệu thật
 </table>
 Cùng kiểu che, tự dựng bằng tay.</div>
 <div class="pitfall">DDM che ở tầng <strong>hiển thị</strong>, không phải tầng lưu trữ — ai có <code>UNMASK</code>, hoặc ai viết được truy vấn khéo (<code>WHERE email LIKE 'a%'</code> để dò từng ký tự) vẫn moi được giá trị thật. Nó không thay thế cho GRANT đúng và mã hoá đúng.</div>`],
-      [19, 'Sao lưu và khôi phục — SQL Server',
+      [19, ['Backup and restore: SQL Server', 'Sao lưu và khôi phục — SQL Server'],
         `<p class="y-chinh">🎯 SQL Server has three backup types — Full, Differential, and transaction Log — and restoring in the right order rebuilds the database up to (nearly) the moment of failure.</p>
 <table>
 <thead><tr><th>Type</th><th>Contains</th><th>Needs which Recovery Model</th></tr></thead>
@@ -23705,7 +23705,7 @@ RESTORE DATABASE DBI202 FROM DISK = 'D:\\bak\\full.bak' WITH NORECOVERY;
 RESTORE DATABASE DBI202 FROM DISK = 'D:\\bak\\diff.bak' WITH NORECOVERY;
 RESTORE LOG      DBI202 FROM DISK = 'D:\\bak\\log.trn'  WITH RECOVERY;</code></pre>
 <div class="pitfall"><strong>Lệnh tham khảo — không chạy trong bài học này</strong> (ghi ra ổ đĩa của máy chạy CSDL, ngoài phạm vi bộ chạy SQL tự động của bài học). Đừng cho rằng chúng chạy được mà không tự thử trên một instance thật.</div>`],
-      [20, 'Sao lưu và khôi phục — PostgreSQL',
+      [20, ['Backup and restore: PostgreSQL', 'Sao lưu và khôi phục — PostgreSQL'],
         `<p class="y-chinh">🎯 PostgreSQL separates logical backup (<code>pg_dump</code>/<code>pg_restore</code>, one database) from physical backup (<code>pg_basebackup</code> plus continuous WAL archiving, the whole cluster, enabling point-in-time recovery).</p>
 <pre><code class="language-bash"># logical backup — one file, readable by any PostgreSQL version
 pg_dump -Fc -d dbi202 -f dbi202.dump
@@ -23746,7 +23746,7 @@ pg_basebackup -D /backup/base -Fp -Xs -P
 </tbody>
 </table>
 <div class="pitfall"><strong>Lệnh tham khảo — không chạy trong bài học này</strong> (ghi file ra đĩa, ngoài phạm vi bộ chạy SQL tự động).</div>`],
-      [21, 'Quy tắc 3-2-1 và sao lưu chưa thử khôi phục = chưa có sao lưu',
+      [21, ['The 3-2-1 rule, and a backup never restored = no backup', 'Quy tắc 3-2-1 và sao lưu chưa thử khôi phục = chưa có sao lưu'],
         `<p class="y-chinh">🎯 The 3-2-1 rule (3 copies, 2 media types, 1 offsite) reduces the chance of losing everything at once — but GitLab's 2017 incident shows that having backups is not the same as having a working restore.</p>
 <p><strong>3-2-1 rule</strong>: 3 copies of the data (1 original + 2 backups) · on 2 different kinds of media · with 1 copy offsite — one fire/flood/disk failure cannot wipe out all 3 at once.</p>
 <div class="callout"><strong>GitLab, 2017-01-31</strong> — an engineer deleted the production PostgreSQL data directory by mistake, believing they were on a secondary machine. All five backup/replication mechanisms in place turned out unusable exactly when needed: a backup script had been silently failing for months, a disk snapshot setting was wrong, and replication had already drifted out of sync earlier. About 6 hours of user data was lost, recovered from a backup that happened to exist because someone had run one by hand 6 hours before the incident.</div>
@@ -23757,7 +23757,7 @@ pg_basebackup -D /backup/base -Fp -Xs -P
 <div class="callout"><strong>GitLab, 31/01/2017</strong> — một kỹ sư xoá NHẦM thư mục dữ liệu PostgreSQL production, tưởng đang ở máy phụ. Cả 5 cơ chế sao lưu/nhân bản đang có đều KHÔNG dùng được đúng lúc cần: một script backup đã lỗi âm thầm nhiều tháng, một cấu hình snapshot đĩa sai, và nhân bản đã lệch dữ liệu từ trước đó. Mất khoảng 6 giờ dữ liệu người dùng, khôi phục được nhờ một bản sao tồn tại một cách tình cờ — do có người chạy tay 6 tiếng trước sự cố.</div>
 <p>Bài học không phải "sao lưu thường xuyên hơn" — mà là: <strong>một quy trình sao lưu chưa từng được THỬ KHÔI PHỤC thì không được tính là có sao lưu.</strong> Lịch định kỳ khôi phục thử quan trọng ngang lịch sao lưu.</p>
 <p class="nho">(Sự cố này đã được nhắc ở CS.1 — Lịch sử &amp; hệ sinh thái CSDL, phần "sự cố thật".)</p>`],
-      [22, 'Nhân bản và sẵn sàng cao (replication)',
+      [22, ['Replication and high availability', 'Nhân bản và sẵn sàng cao (replication)'],
         `<p class="y-chinh">🎯 PostgreSQL's streaming replication and SQL Server's Always On Availability Groups solve the same problem — a standby copy that can serve reads and take over on failure — with different names.</p>
 <ul>
 <li><strong>PostgreSQL — streaming replication</strong>: a standby continuously receives WAL from the primary over the network and replays it almost immediately; readable on the standby (<code>hot_standby = on</code>) to offload the primary.</li>
@@ -23772,7 +23772,7 @@ pg_basebackup -D /backup/base -Fp -Xs -P
 </ul>
 <p><strong>Đồng bộ (sync)</strong>: máy chính đợi bản sao xác nhận trước khi báo "đã commit" — không mất dữ liệu nhưng chậm hơn. <strong>Bất đồng bộ (async)</strong>: nhanh hơn, nhưng có thể mất vài giao dịch cuối nếu máy chính hỏng đúng lúc. Đọc từ bản sao giảm tải cho máy chính, nhưng dữ liệu đọc được có thể trễ vài mili-giây tới vài giây (replication lag) — không dùng cho việc cần đọc ngay sau khi ghi.</p>
 <div class="pitfall">Nhân bản KHÔNG thay thế cho backup: xoá nhầm dữ liệu ở máy chính thì lệnh xoá đó cũng được nhân bản trung thực sang máy phụ.</div>`],
-      [23, 'Mở rộng: partitioning — chạy thật',
+      [23, ['Scaling: partitioning, really run', 'Mở rộng: partitioning — chạy thật'],
         `<p class="y-chinh">🎯 Range partitioning splits one big table into smaller physical pieces by a key like a date, and a good query plan touches only the piece it needs — this really happens, not just in theory.</p>
 <pre><code class="language-sql">CREATE TABLE donhang (id int, ngay date, tien int) PARTITION BY RANGE (ngay);
 CREATE TABLE donhang_2026_09 PARTITION OF donhang FOR VALUES FROM ('2026-09-01') TO ('2026-10-01');
@@ -23883,7 +23883,7 @@ SELECT $PARTITION.pf_theoThang('2026-10-12') AS phan_vung_thang10;</code></pre>
 </tbody>
 </table>
 </div>`],
-      [24, 'Mở rộng: sharding và connection pooling',
+      [24, ['Scaling: sharding and connection pooling', 'Mở rộng: sharding và connection pooling'],
         `<p class="y-chinh">🎯 Sharding splits data across multiple database machines (partitioning splits it within one), and connection pooling reuses a fixed set of connections instead of opening a new one per request.</p>
 <ul>
 <li><strong>Partitioning</strong> (slide 23): splits a table into pieces <strong>inside the SAME database</strong>. <strong>Sharding</strong>: splits data across <strong>MULTIPLE database machines</strong> (e.g. by <code>id % 4</code>) — needed once one machine can no longer hold or serve the load.</li>
@@ -23910,7 +23910,7 @@ pool_mode = transaction
 max_client_conn = 500
 default_pool_size = 20</code></pre>
 <p class="nho">Driver Prisma/<code>pg</code> cũng có pool ngay trong ứng dụng; PgBouncer là pool ở tầng hạ tầng, hữu ích khi nhiều tiến trình ứng dụng cùng chia sẻ một số kết nối giới hạn tới CSDL. Chỉ tham khảo — không chạy trong bài học này (cần nhiều máy/tiến trình thật).</p>`],
-      [25, 'Giám sát vận hành và checklist đồ án',
+      [25, ['Monitoring in operation, and a checklist for your project', 'Giám sát vận hành và checklist đồ án'],
         `<p class="y-chinh">🎯 Finding a slow query, a blocked row, and the space a table uses needs no special tooling on either engine — and even a real extension can be installed without actually working yet.</p>
 <pre><code class="language-sql">CREATE TABLE dbo.SanPham (id INT PRIMARY KEY, ten NVARCHAR(50));
 INSERT INTO dbo.SanPham VALUES (1, N'Bút'), (2, N'Vở');
@@ -25172,14 +25172,14 @@ const L_cs8_1 = {
 </table>`),
     walkHead('cs8', 1, 12),
     walk('cs8', [
-      [1, 'Phỏng vấn database',
+      [1, ['Database interviews', 'Phỏng vấn database'],
         `<p class="y-chinh">🎯 Cover: the review deck for the whole course — 66 theory questions, 33 SQL problems that really run, a 15-minute database design, and a checklist for the day before.</p>
 <p>Everything you studied in DBI202 — the relational model, ER design, normalisation, SQL, T-SQL programming, transactions and indexes — plus the seven ⭐ Advanced decks comes back here in the form interviewers use: a short question, and a follow-up "why?".</p>
 <p class="meo">🧠 The goal is not to know everything. It is to answer what you know <strong>clearly</strong>, and to reason out loud about what you do not.</p>`,
         `<p class="y-chinh">🎯 Slide bìa: deck ôn tổng cả môn — 66 câu lý thuyết, 33 bài SQL chạy thật, thiết kế một CSDL trong 15 phút, và checklist cho ngày trước buổi phỏng vấn.</p>
 <p>Mọi thứ đã học ở DBI202 — mô hình quan hệ, thiết kế ER, chuẩn hoá, SQL, lập trình T-SQL, giao dịch và chỉ mục — cùng bảy deck ⭐ Chuyên sâu, quay lại đây dưới dạng người phỏng vấn hay dùng: một câu hỏi ngắn, rồi một câu vặn "vì sao?".</p>
 <p class="meo">🧠 Mục tiêu không phải biết hết. Mục tiêu là trả lời <strong>rõ ràng</strong> điều mình biết, và lập luận thành tiếng với điều mình chưa biết.</p>`],
-      [2, 'Phỏng vấn fresher backend hỏi gì về CSDL?',
+      [2, ['What do backend fresher interviews ask about databases?', 'Phỏng vấn fresher backend hỏi gì về CSDL?'],
         `<p class="y-chinh">🎯 Four kinds of database questions show up in almost every backend interview: theory, live SQL, design, and "tell me about your project".</p>
 <ul>
 <li><strong>Theory</strong>: ACID, indexes, joins, normal forms, isolation levels. Slides 3 and 5–12 (66 questions).</li>
@@ -25198,7 +25198,7 @@ const L_cs8_1 = {
 </ul>
 <p>Số vòng và thứ tự khác nhau nhiều giữa các công ty; bốn loại câu hỏi này là phần ổn định. Người phỏng vấn chấm <strong>cách nghĩ</strong> nhiều hơn câu trả lời học thuộc: em có hỏi lại yêu cầu nghĩa là gì không, có nói ra đánh đổi (trade-off) không, có tự phát hiện lỗi của mình không?</p>
 <p class="meo">🧠 Mỗi câu trả lời trong deck đều dẫn về một bài đã học (Ch.1–Ch.8 của giáo trình, ⭐ CS.1–CS.7). Thấy câu trả lời còn mỏng thì mở lại bài đó — deck ôn tập để làm đúng việc ấy.</p>`],
-      [3, 'Khung trả lời lý thuyết: 3 bước',
+      [3, ['A frame for theory answers: 3 steps', 'Khung trả lời lý thuyết: 3 bước'],
         `<p class="y-chinh">🎯 Answer every theory question in three steps: <strong>definition</strong> (one sentence) → <strong>example</strong> (from your project or daily life, with a number) → <strong>trade-off</strong> (the cost, and when NOT to use it).</p>
 <p>"An index makes queries faster" is true and earns almost nothing: it is what everyone says. The three-step version shows you understand the mechanism (a separate B+ tree), that you have used it (an example with a size), and that you know its price (slower writes, extra space, useless on a column with few distinct values).</p>
 <ul>
@@ -25215,7 +25215,7 @@ const L_cs8_1 = {
 </ul>
 <p class="meo">🧠 Bước ③ là chỗ người mới mất điểm và người có kinh nghiệm ghi điểm: tính năng nào của CSDL cũng là một đánh đổi, nên luôn có "khi nào không nên".</p>
 <div class="pitfall">Con số trong ví dụ phải là số thật hoặc nói rõ là minh hoạ ("giả sử 200 nghìn dòng"). Người phỏng vấn hay hỏi "em đo bằng cách nào?" — cần có câu trả lời (EXPLAIN, execution plan, bấm giờ).</div>`],
-      [4, 'Viết SQL trước mặt người phỏng vấn',
+      [4, ['Writing SQL in front of the interviewer', 'Viết SQL trước mặt người phỏng vấn'],
         `<p class="y-chinh">🎯 Live SQL is graded on process: clarify → plan out loud → write in named steps → run it by hand on edge cases → offer a second approach and the index it needs.</p>
 <ol>
 <li><strong>Clarify first.</strong> "Second-highest salary" — by salary level or by person? What if two people tie? What if there is no second one — NULL or no rows? Can the column be NULL? What order should the output have? How big is the table?</li>
@@ -25234,7 +25234,7 @@ const L_cs8_1 = {
 <li><strong>Đưa cách giải thứ hai</strong> (hàm cửa sổ hay truy vấn con, NOT EXISTS hay LEFT JOIN) và chỉ mục làm nó nhanh.</li>
 </ol>
 <p class="meo">🧠 Gần như mọi bài SQL kinh điển đều giấu một cái bẫy đúng ở những chỗ bước 1 hỏi: đồng hạng, NULL, trùng lặp, kết quả rỗng. Hỏi ra được là cho thấy em đã biết bẫy nằm đâu.</p>`],
-      [5, 'Câu 1–6 · Khái niệm và DBMS',
+      [5, ['Questions 1–6 · Concepts and the DBMS', 'Câu 1–6 · Khái niệm và DBMS'],
         `<p class="y-chinh">🎯 Q1–6: what a DBMS is and why it exists, the four families of SQL statements, OLTP vs. OLAP, the logical order of SELECT, and NULL.</p>
 <p><strong>Q1. What is the difference between a database, a DBMS and an RDBMS?</strong> A database is the organised data itself; a DBMS is the software that stores it, answers queries, enforces rules and handles concurrent users. An RDBMS is a DBMS based on the relational model: data in tables, relationships through keys, queried with SQL (SQL Server, PostgreSQL, MySQL, Oracle). <em>Bonus:</em> say which one your project uses and its version. <small>📚 Ch.1 Databases &amp; DBMS · ⭐ CS.1</small></p>
 <p><strong>Q2. Why not just store data in files or Excel?</strong> Files cannot safely take many writers at once, cannot enforce "this email is unique" or "this order belongs to an existing customer", and have no transactions — a crash in the middle of a transfer leaves half the change. A DBMS adds constraints, transactions, permissions, indexes and a query language. <em>Bonus:</em> this is the historical reason DBMSs appeared (⭐ CS.1). <small>📚 Ch.1 · ⭐ CS.1 History</small></p>
@@ -25323,7 +25323,7 @@ WHERE luong_nam &gt; 1500000;</code></pre>
 <div class="out"><b>ERROR:  column "luong_nam" does not exist</b></div>
 Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-1-4-dong-chay-truy-van">PostgreSQL 1.4 — dòng chảy một truy vấn</a>.</div>
 <p><strong>Câu 6. NULL là gì? NULL = NULL ra gì?</strong> NULL nghĩa là "chưa biết / không áp dụng", không phải số 0 hay chuỗi rỗng. So sánh gì với NULL cũng ra UNKNOWN (logic ba trị), mà WHERE chỉ giữ dòng TRUE — nên <code>= NULL</code> không tìm thấy gì, phải viết <code>IS NULL</code> (output trên: 0 so với 1). <em>Điểm cộng:</em> hàm gộp bỏ qua NULL, và <code>NOT IN</code> với danh sách có NULL ra rỗng (slide 16). <small>📚 Ch.6 · ⭐ CS.5</small></p>`],
-      [6, 'Câu 7–12 · Khoá và ràng buộc',
+      [6, ['Questions 7–12 · Keys and constraints', 'Câu 7–12 · Khoá và ràng buộc'],
         `<p class="y-chinh">🎯 Q7–12: primary vs. unique keys (and how each system treats NULL), candidate keys, foreign keys and ON DELETE, natural vs. surrogate keys, constraints, and how to generate ids.</p>
 <p><strong>Q7. PRIMARY KEY vs. UNIQUE?</strong> A table has at most one primary key, and its columns are NOT NULL; it identifies the row and is what foreign keys usually point to. A table can have many UNIQUE constraints, and they allow NULL. <em>Bonus:</em> how many NULLs a UNIQUE column accepts differs between systems — SQL Server treats the second NULL as a duplicate, PostgreSQL (following the standard) accepts many:</p>
 <pre><code class="language-sql">-- Q7: a UNIQUE column that allows NULL — how many NULLs may it hold?
@@ -25422,7 +25422,7 @@ Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-3-3-r
 <p><strong>Câu 10. Khoá tự nhiên hay khoá thay thế?</strong> Khoá tự nhiên (natural key) lấy từ nghiệp vụ (email, số CCCD); khoá thay thế (surrogate key) là id sinh ra, không mang nghĩa. Giá trị tự nhiên thay đổi được (người ta đổi email) và thường dài, nên đa số hệ thống dùng khoá chính thay thế cộng ràng buộc UNIQUE cho khoá tự nhiên. <em>Điểm cộng:</em> khoá tự nhiên vẫn hợp với bảng mã nhỏ, ổn định (mã quốc gia, mã tiền tệ). <small>📚 ⭐ CS.6 slide 4</small></p>
 <p><strong>Câu 11. App đã kiểm tra rồi, cần CHECK, DEFAULT, NOT NULL làm gì?</strong> Vì app không phải kẻ ghi duy nhất: script, công cụ admin, dịch vụ khác và cả mã sau này đều chạm tới bảng. Ràng buộc chặn dữ liệu sai cho tất cả họ và ghi luật ngay nơi dữ liệu sống. <em>Điểm cộng:</em> kiểm ở cả hai nơi — app để báo lỗi thân thiện, CSDL là tuyến phòng thủ cuối. <small>📚 Ch.5 · ⭐ CS.6 slide 19</small></p>
 <p><strong>Câu 12. IDENTITY, SEQUENCE hay UUID?</strong> IDENTITY/SEQUENCE cho số nguyên nhỏ, có thứ tự, nhưng lộ số lượng và có lỗ (giá trị không được trả lại khi ROLLBACK — bài 21 phần bài tập cho ra id 1, 3). UUID sinh được ở bất cứ đâu, không cần hỏi CSDL; UUID v4 ngẫu nhiên rơi rải rác khắp chỉ mục, còn UUID v7 có thứ tự thời gian nên dòng mới luôn chèn vào cuối. <em>Điểm cộng:</em> đừng bao giờ dùng IDENTITY làm số hoá đơn "liên tục theo luật". <small>📚 ⭐ CS.6 slide 5–6</small></p>`],
-      [7, 'Câu 13–22 · Chuẩn hoá và thiết kế ERD',
+      [7, ['Questions 13–22 · Normalisation and ERD design', 'Câu 13–22 · Chuẩn hoá và thiết kế ERD'],
         `<p class="y-chinh">🎯 Q13–22: why normalise, the normal forms, functional dependencies, when to denormalise, and the ER-design questions (cardinality, N-N, weak entities, types for money and time, soft delete).</p>
 <p><strong>Q13. Why normalise?</strong> To store each fact once, so that inserting, updating and deleting cannot create contradictions (insert, update and delete anomalies). Example: a table order(orderId, customerName, customerPhone, …) repeats the phone on every order — change it in one row and the data now disagrees with itself. <em>Bonus:</em> normalisation is about correctness; speed is a separate question (Q17). <small>📚 Ch.4 Functional dependencies &amp; normalisation</small></p>
 <p><strong>Q14. 1NF, 2NF, 3NF?</strong> 1NF: every cell holds one atomic value (no lists like "sql,index" — exercise 32). 2NF: no non-key column depends on only part of a composite key. 3NF: no non-key column depends on another non-key column (no transitive dependency). <em>Bonus:</em> show one table and decompose it live — that beats reciting definitions. <small>📚 Ch.4</small></p>
@@ -25447,7 +25447,7 @@ Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-3-3-r
 <p><strong>Câu 21. Tiền và thời gian dùng kiểu gì?</strong> Tiền: DECIMAL/NUMERIC với số chữ số lẻ cố định, không bao giờ FLOAT (số thực nhị phân không lưu đúng được 0.1). Thời gian: lưu một thời điểm không mơ hồ — <code>timestamptz</code> ở PostgreSQL, <code>datetimeoffset</code> hoặc giờ UTC trong <code>datetime2</code> ở SQL Server — rồi đổi sang múi giờ người dùng khi hiển thị. <em>Điểm cộng:</em> lưu kèm mã tiền tệ nếu có thể có hơn một loại tiền. <small>📚 ⭐ CS.6 slide 9–10</small></p>
 <p><strong>Câu 22. Xoá mềm và lịch sử thay đổi?</strong> Xoá mềm (soft delete) đánh dấu dòng đã xoá (<code>deleted_at</code>) thay vì xoá thật, nên lịch sử và các tham chiếu còn nguyên; cái giá là mọi truy vấn và mọi luật UNIQUE giờ phải bỏ qua dòng đã xoá (chỉ mục có lọc / một phần). Lịch sử: bảng audit do trigger ghi, hoặc temporal table của SQL Server. <em>Điểm cộng:</em> luật về dữ liệu cá nhân có thể bắt xoá thật — không phải lúc nào xoá mềm cũng được phép. <small>📚 ⭐ CS.6 slide 12–14</small></p>
 <p class="meo">🧠 Với câu thiết kế, người phỏng vấn ít quan tâm tên dạng chuẩn hơn là việc em có nhìn ra sự thật bị lặp và tách nó sang bảng riêng hay không.</p>`],
-      [8, 'Câu 23–30 · JOIN và truy vấn',
+      [8, ['Questions 23–30 · JOINs and queries', 'Câu 23–30 · JOIN và truy vấn'],
         `<p class="y-chinh">🎯 Q23–30: join types, WHERE vs. HAVING, UNION vs. UNION ALL, DELETE vs. TRUNCATE vs. DROP, the three COUNTs, IN/EXISTS/JOIN, CTE vs. temp table vs. view, window functions.</p>
 <p><strong>Q23. What kinds of JOIN are there?</strong> INNER keeps matching pairs; LEFT/RIGHT also keep unmatched rows of one side padded with NULL; FULL keeps unmatched rows of both; CROSS makes every pair; a self-join joins a table to itself (employee–supervisor). <em>Bonus:</em> a filter on the right table of a LEFT JOIN belongs in ON — in WHERE it turns the join back into an INNER join (exercise 13). <small>📚 Ch.2 · Ch.6</small></p>
 <p><strong>Q24. WHERE vs. HAVING?</strong> WHERE filters rows before grouping and cannot use aggregates; HAVING filters groups after GROUP BY and can. Below: WHERE keeps salaries above 60,000, HAVING keeps departments with at least two such people. <em>Bonus:</em> put every condition that does not need an aggregate in WHERE — fewer rows reach the grouping.</p>
@@ -25660,7 +25660,7 @@ Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-4-4-u
 <p><strong>Câu 28. IN, EXISTS hay JOIN?</strong> Hỏi "có / không có dòng liên quan" thì dùng EXISTS / NOT EXISTS; cần cột của bảng kia thì JOIN (coi chừng nhân bản dòng). IN ổn với danh sách nhỏ, không có NULL; NOT IN với truy vấn con có trả NULL thì ra rỗng. <em>Điểm cộng:</em> truy vấn con tương quan (correlated subquery) tham chiếu dòng bên ngoài và về logic chạy lại cho từng dòng — bộ tối ưu thường viết lại nó thành phép nối. <small>📚 Ch.6 · ⭐ CS.5 slide 24</small></p>
 <p><strong>Câu 29. CTE, bảng tạm hay view?</strong> CTE đặt tên cho một bước trong một câu lệnh; bảng tạm (temporary table) sống trong phiên, lưu dòng thật và tạo được chỉ mục (hợp khi dùng lại một kết quả trung gian tốn kém); view là câu truy vấn có tên được lưu lại, dùng chung cho mọi người. <em>Điểm cộng:</em> ở SQL Server một CTE được gọi hai lần thường bị tính hai lần; PostgreSQL 12+ gộp CTE dùng một lần vào câu chính, còn CTE dùng nhiều lần thì chỉ tính một lần — <code>MATERIALIZED</code> / <code>NOT MATERIALIZED</code> để ép khác đi. <small>📚 Ch.7 · ⭐ CS.5 slide 10</small></p>
 <p><strong>Câu 30. Hàm cửa sổ khác GROUP BY?</strong> GROUP BY gộp mỗi nhóm thành một dòng; hàm cửa sổ (<code>OVER (PARTITION BY …)</code>) tính trên nhóm nhưng giữ nguyên từng dòng, nên so được từng người với phòng của họ. <em>Điểm cộng:</em> hàm cửa sổ chạy sau WHERE/HAVING, muốn lọc theo nó phải dùng câu bên ngoài. <small>📚 ⭐ CS.5 slide 3–4</small></p>`],
-      [9, 'Câu 31–37 · Chỉ mục (index)',
+      [9, ['Questions 31–37 · Indexes', 'Câu 31–37 · Chỉ mục (index)'],
         `<p class="y-chinh">🎯 Q31–37: what an index is, clustered vs. nonclustered, when an index is ignored, column order, covering indexes, the cost of indexes, and what to do with a slow query.</p>
 <p><strong>Q31. What is an index and how does it work?</strong> A separate sorted structure — almost always a B+ tree — that maps key values to rows, so the database finds a key in a few page reads (O(log n)) instead of scanning the table. Like the index at the back of a book. <em>Bonus:</em> the tree is shallow: a few levels cover millions of rows, because each 8 KB page holds hundreds of keys. <small>📚 Ch.8 Indexing &amp; optimisation · ⭐ CS.3</small></p>
 <p><strong>Q32. Clustered vs. nonclustered?</strong> In SQL Server a clustered index <em>is</em> the table — the rows are stored in its leaf pages in key order, so there can be only one; a nonclustered index is a separate tree whose leaves point back to the row. The PRIMARY KEY becomes clustered by default; a table without a clustered index is a heap. <em>Bonus:</em> PostgreSQL has no clustered index at all — every table is a heap and the primary key is just another B-tree:</p>
@@ -25741,7 +25741,7 @@ Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-9-1-c
 <p><strong>Câu 35. Chỉ mục bao phủ (covering index) là gì?</strong> Chỉ mục chứa đủ mọi cột câu truy vấn cần, nên CSDL không phải quay về bảng (không key lookup ở SQL Server, index-only scan ở PostgreSQL). <code>INCLUDE (cột)</code> thêm cột vào tầng lá mà không đưa vào khoá — cả hai hệ đều có (PostgreSQL từ bản 11). <em>Điểm cộng:</em> ở PostgreSQL index-only scan vẫn phải xem visibility map, nên nhanh nhất trên bảng vừa được VACUUM. <small>📚 ⭐ CS.3 · <a href="/courses/postgresql/learn?lessonSlug=postgresql-9-2-to-hop-covering">PostgreSQL 9.2</a></small></p>
 <p><strong>Câu 36. Chỉ mục tốn gì?</strong> Mỗi INSERT, UPDATE cột có chỉ mục và DELETE đều phải sửa thêm từng chỉ mục; chỉ mục chiếm đĩa và bộ nhớ; và thống kê phải được cập nhật để bộ tối ưu dùng chúng cho đúng. <em>Điểm cộng:</em> đi tìm chỉ mục không ai dùng và chỉ mục trùng (SQL Server <code>sys.dm_db_index_usage_stats</code>, PostgreSQL <code>pg_stat_user_indexes</code>). <small>📚 Ch.8 · ⭐ CS.3</small></p>
 <p><strong>Câu 37. Một truy vấn chậm — em làm gì?</strong> Đo trước (thời gian, logical reads); đọc execution plan / EXPLAIN ANALYZE; tìm chỗ quét bảng lớn, key lookup lặp hàng nghìn lần, ước lượng số dòng lệch xa; sửa (chỉ mục, viết lại câu, cập nhật thống kê); đo lại. <em>Điểm cộng:</em> nói luôn em tìm ra truy vấn chậm bằng gì — Query Store ở SQL Server, <code>pg_stat_statements</code> ở PostgreSQL. <small>📚 Ch.8 · ⭐ CS.2 · ⭐ CS.3</small></p>`],
-      [10, 'Câu 38–47 · Giao dịch, cô lập, khoá, deadlock',
+      [10, ['Questions 38–47 · Transactions, isolation, locks, deadlock', 'Câu 38–47 · Giao dịch, cô lập, khoá, deadlock'],
         `<p class="y-chinh">🎯 Q38–47: transactions and ACID, the read anomalies, the four isolation levels, the defaults of each system, MVCC, durability, locks, deadlocks, optimistic vs. pessimistic locking, long transactions.</p>
 <p><strong>Q38. What is a transaction? What is ACID?</strong> A group of statements that succeeds or fails as one unit. Atomicity: all or nothing; Consistency: constraints hold before and after; Isolation: concurrent transactions do not see each other's half-done work (to a chosen degree); Durability: once committed, it survives a crash. <em>Bonus:</em> give the money-transfer example and the XACT_ABORT trap (exercise 33: B ends with 400). <small>📚 Ch.8 · ⭐ CS.4</small></p>
 <p><strong>Q39. Dirty read, non-repeatable read, phantom, lost update?</strong> Dirty: reading another transaction's uncommitted change. Non-repeatable: reading the same row twice and getting different values. Phantom: re-running a range query and getting new rows. Lost update: two transactions read, both write, one overwrites the other. <em>Bonus:</em> also name write skew — two transactions each check a rule, both pass, together they break it. <small>📚 ⭐ CS.4 (demos with two sessions)</small></p>
@@ -25828,7 +25828,7 @@ Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-3-
 <p><strong>Câu 45. Deadlock là gì, xử lý ra sao?</strong> Hai giao dịch, mỗi bên giữ khoá mà bên kia cần — một vòng chờ. DBMS phát hiện và huỷ một bên (nạn nhân; SQL Server lỗi 1205, PostgreSQL "deadlock detected"); ứng dụng nên thử lại. Phòng bằng cách chạm bảng và dòng theo cùng một thứ tự và giữ giao dịch ngắn. <em>Điểm cộng:</em> phần việc của nạn nhân bị rollback, nên lần thử lại phải làm lại cả giao dịch. <small>📚 ⭐ CS.4 · <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-4-khoa-deadlock">PostgreSQL 11.4</a></small></p>
 <p><strong>Câu 46. Khoá lạc quan hay bi quan?</strong> Bi quan (pessimistic): khoá dòng trong lúc làm (<code>SELECT … FOR UPDATE</code> ở PostgreSQL, <code>WITH (UPDLOCK)</code> ở SQL Server) — an toàn khi xung đột xảy ra thường xuyên. Lạc quan (optimistic): không khoá; giữ một cột version và cập nhật <code>WHERE id = @id AND version = @v</code>; cập nhật 0 dòng nghĩa là người khác đã sửa trước. <em>Điểm cộng:</em> lạc quan hợp với form web, nơi người dùng có thể mở trang cả mấy phút. <small>📚 ⭐ CS.4</small></p>
 <p><strong>Câu 47. Giao dịch dài có hại gì?</strong> Giữ khoá lâu hơn (nhiều blocking và deadlock hơn), giữ phiên bản dòng cũ và nhật ký không dọn được (PostgreSQL không VACUUM được, log của SQL Server không cắt được), và rollback thì mất nhiều việc hơn. <em>Điểm cộng:</em> không bao giờ chờ người dùng nhập hay gọi API bên ngoài chậm chạp trong một giao dịch. <small>📚 ⭐ CS.4 · ⭐ CS.7</small></p>`],
-      [11, 'Câu 48–56 · View, procedure, trigger · SQL vs NoSQL',
+      [11, ['Questions 48–56 · Views, procedures, triggers · SQL vs NoSQL', 'Câu 48–56 · View, procedure, trigger · SQL vs NoSQL'],
         `<p class="y-chinh">🎯 Q48–56: views, procedures vs. functions, triggers, where business logic belongs, cursors vs. set-based SQL, and the NoSQL questions (SQL vs. NoSQL, CAP, MongoDB vs. jsonb, Redis as a cache).</p>
 <p><strong>Q48. What is a view? Can you update through it?</strong> A view is a named, stored SELECT; it hides complexity and can restrict which columns users see. A simple view over one table, without aggregates or DISTINCT, is usually updatable (FUHCompany: inserting through a view with a computed column failed with Msg 4406). A materialized view (PostgreSQL) or indexed view (SQL Server) stores the result and must be refreshed/maintained. <em>Bonus:</em> WITH CHECK OPTION stops inserts that the view itself would not show. <small>📚 Ch.7 Programmability · <a href="/courses/postgresql/learn?lessonSlug=postgresql-12-4-materialized-view">PostgreSQL 12.4</a></small></p>
 <p><strong>Q49. Stored procedure vs. function?</strong> A procedure performs work: it can change data, manage transactions, return several result sets, and is called with EXEC / CALL. A function returns a value or a table and can be used inside SELECT; in SQL Server it may not change data. <em>Bonus:</em> in PostgreSQL both are written in PL/pgSQL; before version 11 there were only functions. <small>📚 Ch.7 · <a href="/courses/postgresql/learn?lessonSlug=postgresql-12-1-ham">PostgreSQL 12.1</a></small></p>
@@ -25849,7 +25849,7 @@ Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-11-3-
 <p><strong>Câu 54. Định lý CAP nói gì?</strong> Với một kho dữ liệu phân tán, khi mạng bị chia cắt (partition) thì phải chọn giữa nhất quán (mọi lần đọc thấy lần ghi mới nhất) và sẵn sàng (mọi yêu cầu đều được trả lời). Nó không nói về CSDL chạy trên một máy. <em>Điểm cộng:</em> khi không có chia cắt, đánh đổi thật là độ trễ với nhất quán (mở rộng PACELC). <small>📚 ⭐ CS.1</small></p>
 <p><strong>Câu 55. MongoDB hay jsonb của PostgreSQL?</strong> CSDL tài liệu lưu mỗi bản ghi thành một tài liệu dạng JSON linh hoạt, tiện khi hình dạng dữ liệu thay đổi. <code>jsonb</code> của PostgreSQL lưu JSON nhị phân đã kiểm tra ngay trong bảng quan hệ, tạo chỉ mục GIN được, nên phần dữ liệu còn lại vẫn có phép nối và giao dịch. <em>Điểm cộng:</em> trường nào hay lọc thì để thành cột thật; thuộc tính thay đổi, ít truy vấn thì để trong jsonb. <small>📚 ⭐ CS.5 JSON · <a href="/courses/postgresql/learn?lessonSlug=postgresql-13-1-jsonb">PostgreSQL 13.1</a></small></p>
 <p><strong>Câu 56. Dùng Redis làm cache thì dễ sai gì?</strong> Cache có thể trả dữ liệu cũ sau khi CSDL đã đổi. Mẫu hay dùng là cache-aside: đọc cache, trượt thì đọc CSDL rồi lưu kèm TTL; khi ghi thì cập nhật CSDL rồi xoá khoá cache. <em>Điểm cộng:</em> nhắc hiện tượng dồn dập (stampede) khi một khoá nóng hết hạn và hàng loạt yêu cầu cùng đập vào CSDL. <small>📚 ⭐ CS.7 Vận hành</small></p>`],
-      [12, 'Câu 57–66 · Bảo mật · sao lưu · mở rộng',
+      [12, ['Questions 57–66 · Security · backup · scaling', 'Câu 57–66 · Bảo mật · sao lưu · mở rộng'],
         `<p class="y-chinh">🎯 Q57–66: SQL injection, permissions, storing passwords, protecting personal data, backups and RPO/RTO, replication, scaling up vs. out, partitioning vs. sharding, connection pools, and the N+1 problem.</p>
 <p><strong>Q57. What is SQL injection and how do you stop it?</strong> Building SQL by concatenating user input lets the input become code: <code>' OR 1=1 --</code> turns a login check into "true". The fix is parameterised queries (prepared statements, or an ORM that uses them), never string concatenation; add least privilege so a hole does less damage. <em>Bonus:</em> escaping by hand is not a fix, and identifiers (column names in ORDER BY) cannot be parameters — whitelist them. <small>📚 ⭐ CS.7 Security &amp; operations</small></p>
 <p><strong>Q58. How should permissions be set up?</strong> Least privilege: the application connects with its own login that can only do what the app needs (no DDL, no access to other databases); people get roles, not individual grants; nobody uses sa / postgres for daily work. <em>Bonus:</em> separate read-only credentials for reporting. <small>📚 ⭐ CS.7</small></p>
@@ -25925,7 +25925,7 @@ const L_cs8_2 = {
 </table>`),
     walkHead('cs8', 13, 25),
     walk('cs8', [
-      [13, '33 bài SQL phỏng vấn — 9 khuôn mẫu',
+      [13, ['33 SQL interview problems: 9 patterns', '33 bài SQL phỏng vấn — 9 khuôn mẫu'],
         `<p class="y-chinh">🎯 The 33 classic interview problems fall into 9 patterns; recognising the pattern is half of the answer, and each pattern has one typical trap.</p>
 <ul>
 <li><strong>Ranking / N-th</strong> (exercises 1, 2, 8, 27) — trap: ties. <strong>Duplicates</strong> (3, 4, 30) — trap: NULLs and case.</li>
@@ -25946,7 +25946,7 @@ const L_cs8_2 = {
 </ul>
 <p>Các chủ đề trùng với ⭐ CS.5 (SQL nâng cao) — top-N, gaps &amp; islands, pivot, upsert, đệ quy — ở đây dùng dữ liệu mới hoặc biến thể mới, không bài nào chép lại.</p>
 <p class="meo">🧠 Đọc đề xong, nói to khuôn mẫu trước: "đây là bài gaps &amp; islands" — người phỏng vấn nghe ra em có một hộp công cụ, không phải một đáp án học thuộc.</p>`],
-      [14, 'Lương cao thứ N — và bẫy đồng hạng',
+      [14, ['The N-th highest salary, and the trap of ties', 'Lương cao thứ N — và bẫy đồng hạng'],
         `<p class="y-chinh">🎯 "N-th highest salary" means the N-th salary <em>level</em>: use DENSE_RANK (or DISTINCT before OFFSET); plain OFFSET skips rows, not levels, and returns the wrong answer as soon as there is a tie.</p>
 <p>The demo asks for N = 1…4 at once on the salaries 300, 300, 250, 250, 200. DENSE_RANK gives 300, 250, 200 and then NULL — there is no fourth level, and wrapping it in <code>MAX(…)</code> guarantees one row with NULL instead of "no rows". OFFSET N−1 without DISTINCT returns 300 for N = 2, because the second <em>row</em> is the second 300:</p>
 <pre><code class="language-sql">-- Salaries 300, 300, 250, 250, 200 — ask for N = 1…4 at once
@@ -26031,7 +26031,7 @@ ORDER BY N.n;</code></pre>
 Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-4-3-order-limit-distinct">PostgreSQL 4.3 — ORDER BY, LIMIT, DISTINCT</a>.</div>
 <p>Các cách đúng khác: <code>MAX(luong) WHERE luong &lt; (SELECT MAX(luong) …)</code> (chỉ cho N = 2), hoặc "có đúng N − 1 mức lương lớn hơn" bằng COUNT(DISTINCT) tương quan. Bài 1 và 2 chạy cả bốn cách, và bản theo từng phòng.</p>
 <div class="pitfall">Hỏi trước: "lương cao thứ hai hay người thứ hai?" và "không có thì trả NULL hay rỗng?". Cả hai đều làm đổi câu truy vấn, và hỏi ra được đáng giá ngang câu SQL.</div>`],
-      [15, 'Trùng lặp: tìm, xem trước, rồi mới xoá',
+      [15, ['Duplicates: find them, preview, then delete', 'Trùng lặp: tìm, xem trước, rồi mới xoá'],
         `<p class="y-chinh">🎯 Duplicates: find them by grouping on the <em>normalised</em> business key, look at exactly which rows would go (ROW_NUMBER, rn &gt; 1), and only then delete — keeping the newest with a tie-breaker.</p>
 <p>The pattern for "keep the newest sign-up per (email, course)" is <code>ROW_NUMBER() OVER (PARTITION BY email, khoa ORDER BY tao_luc DESC, id DESC)</code>: row 1 stays, rows 2+ go. The <code>id DESC</code> matters — two rows can share the same timestamp. Exercises 3 and 4 run that. The harder variant interviewers like: a table <strong>without any key</strong>, where two rows are identical in every column — there is no id to point at:</p>
 <pre><code class="language-sql">-- A table WITHOUT a primary key: rows 1 and 2 are identical in every column
@@ -26138,7 +26138,7 @@ DELETE 3</div>
 Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-4-4-update-delete">PostgreSQL 4.4 — UPDATE và DELETE</a>.</div>
 <div class="pitfall"><code>GROUP BY email</code> thô cho hai kết quả khác nhau trên hai hệ: collation mặc định của SQL Server bỏ qua hoa thường và dấu cách cuối, nên 'an@mail.com' và 'AN@mail.com ' rơi vào cùng nhóm; PostgreSQL tách riêng. Và email NULL tự thành một nhóm "trùng" trên cả hai hệ (bài 3). Chuẩn hoá bằng <code>LOWER(TRIM(email))</code> và loại NULL.</div>
 <p class="meo">🧠 Dọn xong thì chặn: thêm ràng buộc UNIQUE (hoặc chỉ mục duy nhất trên giá trị đã chuẩn hoá) để trùng lặp không quay lại được.</p>`],
-      [16, 'Tự nối và phép nối loại trừ',
+      [16, ['Self joins and anti-joins', 'Tự nối và phép nối loại trừ'],
         `<p class="y-chinh">🎯 Self-joins compare a row with a related row of the same table (employee vs. supervisor); anti-joins find rows with no partner (NOT EXISTS / LEFT JOIN … IS NULL) — and three traps live here.</p>
 <p>Department 2 of FUHCompany with each person's supervisor; LEFT JOIN keeps the director (no supervisor) if he were in it, and the CASE flags who out-earns the boss. Then the anti-join: employees on no project.</p>
 <pre><code class="language-sql">-- Department 2 with the supervisor's name; LEFT JOIN keeps anyone without a supervisor
@@ -26213,7 +26213,7 @@ ORDER BY e.empName;</code></pre>
 <li><strong>"Mua đủ mọi cuốn sách"</strong> (phép chia quan hệ, phép ÷ ở Ch.2): COUNT(*) bị lừa bởi lần mua lặp (An, Bình, Chi); COUNT(DISTINCT) hoặc hai lần NOT EXISTS ra An, Chi (bài 20).</li>
 </ul>
 <div class="pitfall">Đặt phòng chồng nhau (bài 24): <code>b.tu BETWEEN a.tu AND a.den</code> báo cả hai lượt chỉ chạm nhau. Hai khoảng giao nhau đúng khi <strong>mỗi khoảng bắt đầu trước khi khoảng kia kết thúc</strong>: <code>a.tu &lt; b.den AND b.tu &lt; a.den</code>.</div>`],
-      [17, 'Hàm cửa sổ: luỹ kế, tỷ trọng, trung vị',
+      [17, ['Window functions: running totals, shares, the median', 'Hàm cửa sổ: luỹ kế, tỷ trọng, trung vị'],
         `<p class="y-chinh">🎯 One pass of window functions gives rank, share of the group and a running total per row — as long as you avoid three traps: the default frame, integer division, and confusing median with mean.</p>
 <pre><code class="language-sql">-- Project 3: each person's hours, rank, share of the project and running total — one pass
 SELECT w.proNum, e.empName, w.workHours,
@@ -26268,7 +26268,7 @@ ORDER BY w.workHours DESC, w.empSSN;</code></pre>
 <li><strong>Trung vị</strong> (bài 16): phòng 1 có trung vị 75.000 nhưng trung bình 86.250 — một mức lương cao kéo trung bình lên. <code>PERCENTILE_CONT(0.5)</code> là hàm cửa sổ ở SQL Server (cần OVER) và hàm gộp ở PostgreSQL (cần GROUP BY).</li>
 </ul>
 <p class="meo">🧠 Gặp luỹ kế khi phỏng vấn: luôn nói "ROWS, và ORDER BY duy nhất" — chi tiết đó cho thấy em từng gỡ lỗi nó rồi.</p>`],
-      [18, 'Chuỗi thời gian: ngày 0, cùng kỳ, liên tiếp',
+      [18, ['Time series: days with 0, same period last year, streaks', 'Chuỗi thời gian: ngày 0, cùng kỳ, liên tiếp'],
         `<p class="y-chinh">🎯 Time-series questions need rows for days or months with <em>no</em> data: build a calendar, LEFT JOIN the facts, COALESCE to 0 — then LAG, LEAD and "date minus row number" do the rest.</p>
 <p>Revenue for one week; Wednesday and Saturday have no orders, yet they must appear with 0 and the "vs. the day before" column must see them:</p>
 <pre><code class="language-sql">-- Orders of one week; Wednesday and Saturday have none
@@ -26405,7 +26405,7 @@ Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-8-3-l
 <li><strong>Ngày / tháng liên tiếp</strong> (bài 11, 12): DISTINCT ngày trước, khi đó <code>ngày − ROW_NUMBER()</code> không đổi trong một chuỗi; với tháng dùng năm × 12 + tháng để tháng 11, 12, 1 là liên tiếp.</li>
 <li><strong>Phiên truy cập</strong> (bài 28): LAG cho lần bấm trước; cách hơn 30 phút thì cờ = 1; SUM luỹ kế các cờ đánh số phiên.</li>
 </ul>`],
-      [19, 'Bẫy fan-out: JOIN hai bảng con rồi SUM',
+      [19, ['The fan-out trap: JOIN two child tables, then SUM', 'Bẫy fan-out: JOIN hai bảng con rồi SUM'],
         `<p class="y-chinh">🎯 Joining a parent to <strong>two</strong> independent child tables multiplies rows (2 orders × 3 payments = 6), so every SUM is inflated; aggregate each child to one row per parent first, then join.</p>
 <p>Exercise 19 shows it with customers, orders and payments: An's true totals are 400 ordered and 400 paid, but after joining both children the query reports 1,200 and 800. <code>SUM(DISTINCT …)</code> is not a fix — two orders of 200 collapse into 200. The same thing happens on real data, FUHCompany: joining dependents to project hours doubles the hours of Trần Minh Quang, who has two dependents:</p>
 <pre><code class="language-sql">-- Total project hours per employee — ✗ after also joining dependents, ✓ before
@@ -26458,7 +26458,7 @@ ORDER BY e.empName;</code></pre>
 <p>Trên PostgreSQL câu lệnh giống hệt. Khuôn đúng: <code>LEFT JOIN (SELECT ma_khach, SUM(tien) … GROUP BY ma_khach)</code> cho từng bảng con, hoặc truy vấn con vô hướng tương quan khi chỉ lấy một trang nhỏ bảng cha.</p>
 <div class="pitfall">Fan-out im lặng: không báo lỗi, con số trông hợp lý. Khi báo cáo "có vẻ hơi cao", đếm số dòng mỗi cha trước GROUP BY — thấy lớn hơn 1 trên một nhánh nối không ngờ tới là đã tìm ra.</div>
 <p class="meo">🧠 Quy tắc nhớ: <strong>mỗi phép gộp chỉ một đường nối</strong>. Hai nhánh một-nhiều không liên quan trong cùng một GROUP BY luôn là lỗi.</p>`],
-      [20, 'Ghi dữ liệu an toàn',
+      [20, ['Writing data safely', 'Ghi dữ liệu an toàn'],
         `<p class="y-chinh">🎯 Write questions test correctness under failure and concurrency: an upsert that survives duplicates in the input, a swap done in one statement, a transfer that is all-or-nothing, and knowing that auto-increment ids have holes.</p>
 <p>The smallest upsert is a view counter: +1 if the page exists, insert 1 if not. SQL Server uses MERGE with HOLDLOCK (without it two sessions can both see "not matched" and both insert):</p>
 <pre><code class="language-sql">-- View counter: +1 if the page exists, create it with 1 otherwise
@@ -26549,7 +26549,7 @@ Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-4-1-i
 <li><strong>Chuyển tiền</strong> (bài 33): không có <code>SET XACT_ABORT ON</code>, lệnh trừ bị lỗi (CHECK, Msg 547) không dừng giao dịch, lệnh cộng vẫn commit và B thành 400 — tiền tự sinh ra từ hư không.</li>
 <li><strong>Id có lỗ</strong> (bài 21): chèn A1, chèn A2 rồi rollback, chèn A3 ⇒ id 1 và 3 trên cả hai hệ.</li>
 </ul>`],
-      [21, 'Câu hỏi thiết kế: vẽ CSDL trong 15 phút',
+      [21, ['A design question: draw a database in 15 minutes', 'Câu hỏi thiết kế: vẽ CSDL trong 15 phút'],
         `<p class="y-chinh">🎯 "Design the database for X" in 15 minutes: ① ask requirements (2′) → ② entities (3′) → ③ relationships and cardinality (3′) → ④ keys and constraints (3′) → ⑤ indexes for the main queries (2′) → ⑥ how it scales (2′).</p>
 <ol>
 <li><strong>Requirements</strong>: who uses it and what can they do? Can one order contain several shops? Cancellations, refunds? If a price changes, what happens to old orders? How many users, mostly reads or writes?</li>
@@ -26572,7 +26572,7 @@ Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-4-1-i
 </ol>
 <p class="meo">🧠 Vừa nói vừa vẽ lên bảng, và nhớ đồng hồ: một lõi gọn với ràng buộc đúng thắng một sơ đồ khổng lồ mà em không bảo vệ nổi.</p>
 <div class="pitfall">Đừng nhảy tới bước 6 ("em sẽ dùng sharding và Kafka") khi bảng còn chưa đúng — nghe như đang đọc thuộc, không phải đang thiết kế.</div>`],
-      [22, 'Bài mẫu: đặt vé xem phim — ERD',
+      [22, ['A worked example: cinema ticket booking, the ERD', 'Bài mẫu: đặt vé xem phim — ERD'],
         `<p class="y-chinh">🎯 The worked example: a cinema-booking database with 7 tables — Phim, PhongChieu, Ghe, SuatChieu, KhachHang, DonDatVe, Ve — created and tested on both systems.</p>
 <p>Requirements assumed: a cinema has rooms, a room has seats (row + number, normal or VIP); a show is one film in one room at one time; a customer places an order that holds one or more tickets; each ticket is one seat of one show; a customer may cancel, freeing the seat. Relationships: Phim 1–N SuatChieu, PhongChieu 1–N SuatChieu and 1–N Ghe, KhachHang 1–N DonDatVe, DonDatVe 1–N Ve, SuatChieu 1–N Ve, Ghe 1–N Ve. The full schema:</p>
 <pre><code class="language-sql">CREATE TABLE Phim (
@@ -26703,7 +26703,7 @@ CREATE INDEX ix_don_khach ON DonDatVe (khach_id, tao_luc);</code></pre>
 <li>Chỉ mục theo các truy vấn chính: các suất của một phim theo giờ, các đơn của một khách theo thời gian.</li>
 </ul>
 <p class="meo">🧠 Vừa vẽ vừa đọc to câu 1–N: "một suất có nhiều vé, một vé thuộc một suất" — người phỏng vấn đối chiếu chân quạ trên hình với câu em nói.</p>`],
-      [23, 'Đặt vé: để CSDL chặn đặt trùng ghế',
+      [23, ['Ticket booking: let the database block double-booked seats', 'Đặt vé: để CSDL chặn đặt trùng ghế'],
         `<p class="y-chinh">🎯 The rules that matter — one live ticket per seat per show, the seat belongs to the show's room, no overlapping shows in a room — are enforced by the database, and each violation below is a real error.</p>
 <p>Test script: An books A1 and A2; Bình tries A2 (refused by the filtered unique index), then a seat of room P2 for a show in room P1 (refused by the composite FK); An cancels A2 and Bình gets it. Last, the seat map of the show:</p>
 <pre><code class="language-sql">INSERT INTO Phim (ten, thoi_luong) VALUES (N'Mắt Biếc', 117);
@@ -26974,7 +26974,7 @@ INSERT INTO suat_chieu (phong_id, bat_dau, ket_thuc) VALUES (1, '2026-10-01 20:3
 <div class="out"><b>ERROR:  conflicting key value violates exclusion constraint "ex_suat_chong_gio"</b></div>
 Ở SQL Server luật đó cần một trigger hoặc một bước kiểm trong procedure đặt suất. Bài trong khoá: <a href="/courses/postgresql/learn?lessonSlug=postgresql-16-2-luoc-do-that">PostgreSQL 16.2 — lược đồ thật</a>.</div>
 <div class="pitfall">Câu vặn hay gặp: "giữ ghế 10 phút trong lúc thanh toán". Thêm thời điểm <code>giu_den</code> vào vé và coi vé giữ quá hạn là ghế trống — khi đó cần một job đánh dấu các vé giữ quá hạn là đã huỷ để chỉ mục duy nhất nhả ghế ra.</div>`],
-      [24, 'Shopee · Grab · Facebook mini: thực thể và chỗ hiểm',
+      [24, ['Shopee · Grab · a mini Facebook: entities and danger points', 'Shopee · Grab · Facebook mini: thực thể và chỗ hiểm'],
         `<p class="y-chinh">🎯 Three more classic design prompts — Shopee, Grab and Facebook "mini" — with their core entities and the follow-up questions interviewers use to probe them.</p>
 <ul>
 <li><strong>Shopee mini</strong>: NguoiDung, Shop, SanPham, <strong>BienThe</strong> (the variant — size/colour — carries SKU, price and stock), GioHang, DonHang (one per shop per checkout), ChiTietDon (with the price at purchase). Probes: splitting a checkout by shop, freezing the price, decrementing stock without going negative when two people buy the last item. The exercise lesson runs this schema (7 tables) and the atomic stock decrement on PostgreSQL.</li>
@@ -26989,7 +26989,7 @@ INSERT INTO suat_chieu (phong_id, bat_dau, ket_thuc) VALUES (1, '2026-10-01 20:3
 <li><strong>Facebook mini</strong>: người dùng, quan hệ bạn bè (N-N của bảng người dùng với chính nó), bài viết, bình luận (cây: parent_id), cảm xúc. Câu vặn: lưu một cặp bạn bè một lần (a &lt; b) hay hai lần; đếm like trực tiếp hay giữ cột đếm; phân trang bảng tin bằng keyset chứ không OFFSET (⭐ CS.5).</li>
 </ul>
 <p class="meo">🧠 Cả ba đều là bài rạp phim đội lốt: một đơn có các dòng chi tiết, một luật duy nhất chặn dùng hai lần, và một giá hay trạng thái được chụp lại đúng lúc.</p>`],
-      [25, 'Checklist trước buổi phỏng vấn · 10 câu hỏi ngược',
+      [25, ['A checklist before the interview · 10 questions to ask back', 'Checklist trước buổi phỏng vấn · 10 câu hỏi ngược'],
         `<p class="y-chinh">🎯 The day before: a short checklist; at the end of the interview: good questions back to the employer about <em>their</em> database, which show you know what matters in production.</p>
 <ul>
 <li>Say the 66 questions out loud, record yourself, listen; retype 10 SQL problems without the solution.</li>

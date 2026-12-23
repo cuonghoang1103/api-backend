@@ -236,7 +236,7 @@ ${slide('cr-15', 6, 'Vectorscope: white balance right and off')}
 
 <h3>🗂 Terms in this lesson</h3>
 <div class="kv-grid">
-<div class="kv"><span class="k">Waveform</span><span class="v">Dạng sóng độ sáng — brightness (luma) 0–100 plotted across the frame's horizontal position.</span></div>
+<div class="kv"><span class="k">Waveform</span><span class="v">Brightness (luma) 0–100 plotted across the frame's horizontal position.</span></div>
 <div class="kv"><span class="k">Vectorscope</span><span class="v">A colour-only scope: hue as direction, saturation as distance from centre, no brightness information.</span></div>
 <div class="kv"><span class="k">Skin tone line</span><span class="v">Đường màu da — a reference line near 123° that human skin tones of essentially all ethnicities cluster around in hue.</span></div>
 <div class="kv"><span class="k">RGB Parade</span><span class="v">Three waveforms side by side, one per colour channel, each still tied to horizontal position in the frame.</span></div>

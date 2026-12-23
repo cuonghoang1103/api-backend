@@ -20,8 +20,8 @@ const taiLieu = doc('ipr102-0-0-tai-lieu', '📚 Course materials & references||
 <p>The official FPTU giáo trình &amp; lecture slides for IPR102 are on <a href="https://flm.fpt.edu.vn" target="_blank" rel="noopener">FLM (flm.fpt.edu.vn)</a> — sign in with your FPTU account.</p>
 <h3>⚖️ Primary law (Vietnam)</h3>
 <ul>
-<li><strong>Luật Sở hữu trí tuệ 2005</strong>, amended <strong>2009, 2019, 2022</strong> — the master statute for copyright, industrial property and plant varieties.</li>
-<li><a href="https://ipvietnam.gov.vn" target="_blank" rel="noopener">Cục Sở hữu trí tuệ Việt Nam (IP Vietnam)</a> — the national IP office: filing, search, official notices.</li>
+<li><strong>Law on Intellectual Property 2005 (Luật Sở hữu trí tuệ)</strong>, amended <strong>2009, 2019, 2022</strong> — the master statute for copyright, industrial property and plant varieties.</li>
+<li><a href="https://ipvietnam.gov.vn" target="_blank" rel="noopener">Intellectual Property Office of Vietnam (IP Vietnam)</a> — the national IP office: filing, search, official notices.</li>
 </ul>
 <h3>🌐 WIPO &amp; international</h3>
 <ul>

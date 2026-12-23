@@ -147,11 +147,11 @@ số dư sau   : 900  ← tiền đã đi rồi</div>
 
 <a class="link-card codelab" href="/code-lab/nodejs-express${REF}#module-323" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 323 — Authentication, Authorization, and Security</span><span class="lc-sub">10 bài tập: header bảo mật, CORS, và các lớp phòng thủ của một API Express.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 323 — Authentication, Authorization, and Security</span><span class="lc-sub">10 exercises: security headers, CORS, and the layers of defence of an Express API.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/nginx${REF}#module-915" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 915 — Nginx Security Hardening</span><span class="lc-sub">10 bài tập: đặt header ở tầng proxy, TLS, và chặn ở vòng ngoài.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 915 — Nginx Security Hardening</span><span class="lc-sub">10 exercises: setting headers at the proxy, TLS, and blocking at the outer ring.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-5-2-jwt-cors" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -471,11 +471,11 @@ DOMPurify    12.245ms cho 12.1KB  →    82 lần/giây</div>
 
 <a class="link-card codelab" href="/code-lab/authentication${REF}#module-957" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 957 — CSRF, XSS &amp; Session Security</span><span class="lc-sub">10 bài tập: payload, sanitize, CSP và cookie an toàn.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 957 — CSRF, XSS &amp; Session Security</span><span class="lc-sub">10 exercises: payloads, sanitising, CSP and safe cookies.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/javascript${REF}#module-561" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 561 — Security, Error Handling, and Debugging Mastery</span><span class="lc-sub">10 bài tập: xử lý dữ liệu không tin cậy ngay trong JavaScript.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 561 — Security, Error Handling, and Debugging Mastery</span><span class="lc-sub">10 exercises: handling untrusted data right inside JavaScript.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/authentication/learn?lessonSlug=auth-4-5-cat-token-o-dau" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -778,11 +778,11 @@ RSS sau 1.5 giây      : 213 MB</div>
 
 <a class="link-card codelab" href="/code-lab/typescript${REF}#module-570" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 570 — Runtime Type Systems and Validation Libraries</span><span class="lc-sub">10 bài tập: zod, chặn khoá lạ, giới hạn độ dài trước khi xử lý.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 570 — Runtime Type Systems and Validation Libraries</span><span class="lc-sub">10 exercises: zod, rejecting unknown keys, limiting length before processing.</span></span>
 </a>
 <a class="link-card exphub" href="/exp-hub${REF}" target="_blank" rel="noopener">
   <span class="lc-ico">🧰</span>
-  <span class="lc-body"><span class="lc-title">Exp Hub — tips and frequently used snippets</span><span class="lc-sub">Tra nhanh cú pháp zod, helmet, cors khi đang code.</span></span>
+  <span class="lc-body"><span class="lc-title">Exp Hub — tips and frequently used snippets</span><span class="lc-sub">Look up zod, helmet and cors syntax while coding.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/api-design/learn?lessonSlug=api-6-3-owasp-api" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -1091,11 +1091,11 @@ file kẻ tấn công ghi ra: [["DATABASE_URL","postgres://prod:sieu-mat@db:5432
 
 <a class="link-card codelab" href="/code-lab/nodejs-express${REF}#module-323" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 323 — Authentication, Authorization, and Security</span><span class="lc-sub">10 bài tập: quản lý bí mật, so sánh an toàn, và xử lý lỗi không rò rỉ.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 323 — Authentication, Authorization, and Security</span><span class="lc-sub">10 exercises: managing secrets, safe comparison, and error handling that does not leak.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/deploy-vps${REF}#module-1005" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 1005 — Securing the Server (users, firewall, keys)</span><span class="lc-sub">10 bài tập: khoá SSH, tường lửa, và quyền tối thiểu trên VPS.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 1005 — Securing the Server (users, firewall, keys)</span><span class="lc-sub">10 exercises: SSH keys, a firewall, and least privilege on a VPS.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/authentication/learn?lessonSlug=auth-1-3-so-sanh-hang-thoi-gian" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>

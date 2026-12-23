@@ -398,7 +398,7 @@ export const b2l56 = [
        <li>There are many successful techniques for generating ideas, and one important technique is to <strong>include structure</strong>.</li>
        <li>Create guidelines, limiting parameters and concrete goals for yourself that stimulate and shape your creativity.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Ghi nhớ cho đề thi:</strong> limitations do not kill creativity — they focus it. "Design anything" produces less than "design something a first-year student can use in five minutes".</p>`,
+     <p class="pitfall co-tieu-de"><strong>Remember for the exam:</strong> limitations do not kill creativity — they focus it. "Design anything" produces less than "design something a first-year student can use in five minutes".</p>`,
     `<p class="y-chinh">🎯 Cặp thứ tư — và đây chính là mục tiêu 5 của bài đang được trả lời thẳng.</p>
      <p><span class="nhan">Sự thật</span></p>
      <ul>
@@ -441,7 +441,7 @@ export const b2l56 = [
        <li><span class="nhan">Creative thinking</span> generates alternative ideas, practices and solutions that are unique and effective.</li>
        <li>It means facing muddy, unclear problems and seeing how things could be done differently.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Bẫy thi:</strong> creative ≠ critical. Creative <em>generates</em>; critical <em>judges</em>. Lesson 8 covers the critical half, and a good group uses them in that order.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Exam trap:</strong> creative ≠ critical. Creative <em>generates</em>; critical <em>judges</em>. Lesson 8 covers the critical half, and a good group uses them in that order.</p>`,
     `<p class="y-chinh">🎯 Ranh giới rành mạch giữa hai lối tư duy mà buổi này dạy.</p>
      <ul>
        <li>Giải quyết vấn đề sáng tạo là đi tìm lời giải <strong>mới và khác lạ</strong>.</li>
@@ -521,7 +521,7 @@ export const b2l56 = [
 
   books([
     ['lumen', 'chương Thinking — Bloom\'s taxonomy, creative thinking', 'chương Thinking — thang Bloom, tư duy sáng tạo'],
-    ['piercy', 'chương về problem solving trong nhóm', 'chương về giải quyết vấn đề trong nhóm'],
+    ['piercy', 'the chapter on problem solving in groups', 'chương về giải quyết vấn đề trong nhóm'],
   ]),
 
   bi(

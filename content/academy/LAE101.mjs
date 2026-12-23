@@ -26,8 +26,8 @@ const taiLieu = doc('lae101-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>⚖️ Vietnamese law (official text)</h3>
 <ul>
-<li><a href="https://vanban.chinhphu.vn" target="_blank" rel="noopener">Cổng thông tin văn bản QPPL Chính phủ</a> — Luật Báo chí 2016, Luật An ninh mạng 2018, Luật Sở hữu trí tuệ, Nghị định 13/2023.</li>
-<li><a href="https://mic.gov.vn" target="_blank" rel="noopener">Bộ Thông tin &amp; Truyền thông</a> — quy định quản lý báo chí, truyền thông.</li>
+<li><a href="https://vanban.chinhphu.vn" target="_blank" rel="noopener">Government portal of legal documents (Cổng thông tin văn bản QPPL Chính phủ)</a> — Press Law 2016, Law on Cybersecurity 2018, Law on Intellectual Property, Decree 13/2023.</li>
+<li><a href="https://mic.gov.vn" target="_blank" rel="noopener">Ministry of Information &amp; Communications</a> — rules on managing the press and media.</li>
 </ul>
 <h3>🧭 Codes of ethics</h3>
 <ul>
@@ -120,7 +120,7 @@ const c1 = doc('lae101-1-1-law-vs-ethics', '1.1 — What are media law & ethics?
 <li><strong>Ethics</strong> is enforced by conscience, colleagues and reputation. It is what you do when the law is silent — the <em>ceiling</em> you aim for. Something can be perfectly legal yet clearly unethical (e.g. secretly recording a grieving family), and rarely the reverse.</li>
 </ul>
 <h3>Free speech and its limits</h3>
-<p>Free expression is a foundational right — Vietnam's Constitution 2013 (Điều 25) guarantees freedom of speech, press and information; the US First Amendment bars government from abridging it. But no system treats it as absolute. Common, lawful limits include <strong>defamation, incitement to violence, obscenity affecting minors, state security, and privacy</strong>.</p>
+<p>Free expression is a foundational right — Vietnam's Constitution 2013 (Article 25) guarantees freedom of speech, press and information; the US First Amendment bars government from abridging it. But no system treats it as absolute. Common, lawful limits include <strong>defamation, incitement to violence, obscenity affecting minors, state security, and privacy</strong>.</p>
 <pre><code>Test yourself before publishing:
   Is it TRUE?            (or clearly labelled opinion)
   Does it HARM anyone?   (reputation, privacy, safety)
@@ -155,11 +155,11 @@ const c2 = doc('lae101-2-1-vn-framework', '2.1 — Vietnam\'s press & media lega
   [[
     `<span class="eyebrow">LAE101 · Chapter 2 · Lesson 2.1</span>
 <h2>Vietnam's press &amp; media legal framework</h2>
-<h3>The Press Law 2016 (Luật Báo chí 2016)</h3>
+<h3>The Press Law 2016 (Press Law 2016)</h3>
 <p>The 2016 Press Law is the backbone statute. It affirms citizens' right to <strong>freedom of the press and freedom of speech in the press</strong>, and it structures the whole sector: who may operate a press outlet, what a journalist may and must do, and how the state supervises it.</p>
 <h3>Rights &amp; duties of a journalist</h3>
 <ul>
-<li><strong>Rights</strong> (Điều 25) — to gather and report information, access documents, attend and cover events, and be protected in lawful professional activity.</li>
+<li><strong>Rights</strong> (Article 25) — to gather and report information, access documents, attend and cover events, and be protected in lawful professional activity.</li>
 <li><strong>Duties</strong> — report truthfully and accurately, protect sources, correct errors, and not abuse press freedom to harm the State's or others' lawful interests.</li>
 <li>A <strong>press card (thẻ nhà báo)</strong> is issued by the state authority and evidences professional standing.</li>
 </ul>
@@ -196,9 +196,9 @@ const c3 = doc('lae101-3-1-defamation', '3.1 — Defamation & protecting reputat
 <p><strong>Defamation</strong> is a false statement of fact, communicated to others, that harms a person's reputation. Traditionally split into <strong>libel</strong> (written/published/permanent form) and <strong>slander</strong> (spoken/transient). A true statement, or a clearly-flagged opinion, is generally <em>not</em> defamation.</p>
 <h3>In Vietnamese law</h3>
 <ul>
-<li>The right to have one's <strong>honour, dignity and reputation</strong> protected is a civil right (Điều 34, Bộ luật Dân sự 2015) — a victim can demand correction, apology and damages.</li>
-<li><strong>Vu khống</strong> — fabricating and spreading falsehoods to defame — is a crime under <strong>Điều 156, Bộ luật Hình sự 2015</strong>.</li>
-<li>Press law (Điều 42, Luật Báo chí 2016) requires the outlet to publish a <strong>correction (cải chính)</strong> when it reports something false.</li>
+<li>The right to have one's <strong>honour, dignity and reputation</strong> protected is a civil right (Article 34, Civil Code 2015) — a victim can demand correction, apology and damages.</li>
+<li><strong>Slander (vu khống)</strong> — fabricating and spreading falsehoods to defame — is a crime under <strong>Article 156, Penal Code 2015 (Bộ luật Hình sự)</strong>.</li>
+<li>Press law (Article 42, Press Law 2016) requires the outlet to publish a <strong>correction (cải chính)</strong> when it reports something false.</li>
 </ul>
 <h3>The public-figure standard</h3>
 <p>US law sets a higher bar for public officials: <em>New York Times v. Sullivan</em> (1964) requires proof of <strong>"actual malice"</strong> — the publisher knew it was false or acted with reckless disregard for the truth — protecting robust criticism of those in power.</p>
@@ -230,9 +230,9 @@ const c4 = doc('lae101-4-1-privacy-image', '4.1 — Privacy & the right to one\'
     `<span class="eyebrow">LAE101 · Chapter 4 · Lesson 4.1</span>
 <h2>Privacy &amp; the right to one's image</h2>
 <h3>Privacy as a right</h3>
-<p>Privacy protects a person's private life, secrets, correspondence and personal space. Vietnam's Constitution 2013 (Điều 21) and the Civil Code 2015 (Điều 38) protect <strong>private life, personal &amp; family secrets</strong>. Collecting, storing or publishing such information generally needs the person's <strong>consent</strong>.</p>
+<p>Privacy protects a person's private life, secrets, correspondence and personal space. Vietnam's Constitution 2013 (Article 21) and the Civil Code 2015 (Article 38) protect <strong>private life, personal &amp; family secrets</strong>. Collecting, storing or publishing such information generally needs the person's <strong>consent</strong>.</p>
 <h3>The right to your own image</h3>
-<p>Under <strong>Điều 32, Bộ luật Dân sự 2015</strong>, an individual holds the right to their own image — using someone's photo <em>requires their consent</em>. Exceptions exist for images taken at public events or in the national/community interest, but the default is: ask first.</p>
+<p>Under <strong>Article 32, Civil Code 2015 (Bộ luật Dân sự)</strong>, an individual holds the right to their own image — using someone's photo <em>requires their consent</em>. Exceptions exist for images taken at public events or in the national/community interest, but the default is: ask first.</p>
 <h3>Personal data protection — Decree 13/2023</h3>
 <p><strong>Decree 13/2023/NĐ-CP</strong> (Vietnam's first comprehensive personal-data-protection decree) requires a <strong>lawful basis and consent</strong> to process personal data, gives data subjects rights (access, correction, deletion), and obliges controllers to secure the data and report breaches.</p>
 <pre><code>Before using a person's photo or data, ask:
@@ -271,7 +271,7 @@ const c5 = doc('lae101-5-1-intellectual-property', '5.1 — Intellectual propert
 <h3>Copyright basics</h3>
 <p><strong>Copyright (quyền tác giả)</strong> protects original works — articles, photos, music, video, design. Under Vietnam's <strong>Law on Intellectual Property 2005</strong> (amended 2009, 2019, 2022), copyright arises <em>automatically on creation</em>; you do not have to register it to own it. Using someone else's work without permission or a legal exception is infringement.</p>
 <h3>Fair quotation (not open season)</h3>
-<p><strong>Điều 25</strong> of the IP Law allows limited uses without permission or payment — e.g. <strong>quoting a reasonable portion</strong> for commentary, teaching or news, <em>with attribution</em> and without harming normal exploitation of the work. This is narrower than US "fair use"; a whole photo or song is not a "quotation".</p>
+<p><strong>Article 25</strong> of the IP Law allows limited uses without permission or payment — e.g. <strong>quoting a reasonable portion</strong> for commentary, teaching or news, <em>with attribution</em> and without harming normal exploitation of the work. This is narrower than US "fair use"; a whole photo or song is not a "quotation".</p>
 <h3>Music &amp; images</h3>
 <ul>
 <li>Background music in a video needs a <strong>licence</strong> (or use royalty-free / Creative Commons with correct attribution).</li>
@@ -319,7 +319,7 @@ const c6 = doc('lae101-6-1-professional-ethics', '6.1 — Professional ethics|||
 <p>Accepting gifts, paid trips, or covering a company you own shares in all corrupt independence. The <strong>PRSA Code</strong> makes the same demand of communicators: honesty, disclosure, and loyalty that does not deceive the public.</p>
 <h3>Protecting sources</h3>
 <p>A promise of confidentiality to a source is a serious ethical (and often legal) commitment — Vietnam's Press Law also recognises a journalist's duty to protect sources. Breaking it dries up the flow of important information.</p>
-<div class="callout"><span class="badge">Vietnam</span> Vietnam's Journalists' Association publishes a professional-ethics code (<strong>10 quy định đạo đức nghề nghiệp người làm báo</strong>) — truthfulness, responsibility to society, and integrity on social media are core to it.</div>`,
+<div class="callout"><span class="badge">Vietnam</span> Vietnam's Journalists' Association publishes a professional-ethics code (<strong>10 rules of professional ethics for journalists</strong>) — truthfulness, responsibility to society, and integrity on social media are core to it.</div>`,
     `<span class="eyebrow">LAE101 · Chương 6 · Bài 6.1</span>
 <h2>Đạo đức nghề nghiệp</h2>
 <h3>Bốn nguyên tắc SPJ</h3>
@@ -349,12 +349,12 @@ const c7 = doc('lae101-7-1-sensitive-content', '7.1 — Sensitive content & resp
     `<span class="eyebrow">LAE101 · Chapter 7 · Lesson 7.1</span>
 <h2>Sensitive content &amp; responsibility</h2>
 <h3>Fake news &amp; misinformation</h3>
-<p>Spreading false information on social media is not just unethical — it is penalised. In Vietnam, <strong>Nghị định 15/2020/NĐ-CP</strong> sets administrative fines for posting or sharing false, fabricated information that causes public alarm. Verify before you amplify.</p>
+<p>Spreading false information on social media is not just unethical — it is penalised. In Vietnam, <strong>Decree 15/2020/NĐ-CP</strong> sets administrative fines for posting or sharing false, fabricated information that causes public alarm. Verify before you amplify.</p>
 <h3>Hate speech</h3>
 <p>Content that incites hatred or violence against a group (by ethnicity, religion, gender) is unlawful and unethical. Reach amplifies harm — a professional never uses a platform to dehumanise.</p>
 <h3>Advertising &amp; children</h3>
 <ul>
-<li><strong>Advertising Law 2012 (Luật Quảng cáo)</strong> bans false or misleading ads and restricts ads for certain products; native ads must be identifiable as ads.</li>
+<li><strong>Advertising Law 2012 (Law on Advertising)</strong> bans false or misleading ads and restricts ads for certain products; native ads must be identifiable as ads.</li>
 <li><strong>Children's Law 2016 (Luật Trẻ em)</strong> protects children's privacy and image and bans content harmful to them; publishing a child's information needs special care and consent.</li>
 </ul>
 <h3>Cybersecurity</h3>

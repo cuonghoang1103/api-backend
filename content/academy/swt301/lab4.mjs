@@ -340,8 +340,8 @@ const L42 = {
 <p>Case <code>&lt;IM1&gt;</code> (receptionist creates an intake for an existing patient) is the best model in the file:</p>
 <ul>
 <li><strong>Description</strong> — "Verify that the receptionist can create intake successfully for an existing patient with valid information." One goal, one actor.</li>
-<li><strong>Procedure</strong> — 11 numbered steps, each with the exact control and data: tab <em>Existing Patient</em>, search "0903333001", doctor "BS. Nguyễn Văn An", reason "đau bụng", date 08/04/2026, slot 09:30, button <em>Tiếp nhận &amp; Gửi bác sĩ</em>.</li>
-<li><strong>Expected</strong> — 4 numbered, observable results: the success modal titled <em>Tiếp nhận thành công</em>, the date / time / doctor shown in it, and what must <em>not</em> appear.</li>
+<li><strong>Procedure</strong> — 11 numbered steps, each with the exact control and data: tab <em>Existing Patient</em>, search "0903333001", doctor "BS. Nguyễn Văn An", reason "đau bụng", date 08/04/2026, slot 09:30, button <em>Register &amp; send to the doctor (Tiếp nhận &amp; Gửi bác sĩ)</em>.</li>
+<li><strong>Expected</strong> — 4 numbered, observable results: the success modal titled <em>Registered successfully (Tiếp nhận thành công)</em>, the date / time / doctor shown in it, and what must <em>not</em> appear.</li>
 <li><strong>Pre-conditions</strong> — data states: the patient exists, the doctor is active, slot 09:30 is free.</li>
 </ul>
 <p>TicketFlow is the most "system" sheet of the file: one ticket travels <strong>patient → receptionist → doctor → patient</strong> across four roles. That is the pattern our five workflows follow.</p>

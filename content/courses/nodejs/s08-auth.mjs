@@ -216,7 +216,7 @@ loginAnToan  : email KHÔNG tồn tại = 34.73ms | email CÓ tồn tại = 36.6
 
 <a class="link-card codelab" href="/code-lab/authentication${REF}#module-949" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 949 — Password Hashing (bcrypt)</span><span class="lc-sub">10 bài tập: băm, so khớp, cost factor, nâng cấp hash.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 949 — Password Hashing (bcrypt)</span><span class="lc-sub">10 exercises: hashing, comparing, cost factor, upgrading a hash.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-5-1-passwords-sessions" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -755,11 +755,11 @@ thử lại với token mới: HTTP 200  {"items":[{"id":1,"title":"Ghi chu cua 
 
 <a class="link-card codelab" href="/code-lab/authentication${REF}#module-951" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 951 — JSON Web Tokens (JWT)</span><span class="lc-sub">10 bài tập: ký, kiểm, claim, hết hạn, chốt thuật toán.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 951 — JSON Web Tokens (JWT)</span><span class="lc-sub">10 exercises: signing, verifying, claims, expiry, pinning the algorithm.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/authentication${REF}#module-952" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 952 — Refresh Tokens &amp; Rotation</span><span class="lc-sub">10 bài tập: xoay vòng, phát hiện tái sử dụng, thu hồi cả họ.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 952 — Refresh Tokens &amp; Rotation</span><span class="lc-sub">10 exercises: rotation, detecting reuse, revoking the whole family.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-5-2-jwt-cors" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -1266,7 +1266,7 @@ authorId sau PATCH = 2 (vẫn là Bình id=2)</div>
 
 <a class="link-card codelab" href="/code-lab/authentication${REF}#module-955" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 955 — Role- &amp; Permission-Based Access</span><span class="lc-sub">10 bài tập: middleware vai trò, quyền chi tiết, kiểm sở hữu.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 955 — Role- &amp; Permission-Based Access</span><span class="lc-sub">10 exercises: role middleware, fine-grained permissions, ownership checks.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/api-design/learn?lessonSlug=api-6-2-phan-quyen" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -1669,11 +1669,11 @@ email KHÁC từ cùng IP        : HTTP 200</div>
 </div>
 <a class="link-card codelab" href="/code-lab/authentication${REF}#module-957" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 957 — CSRF, XSS &amp; Session Security</span><span class="lc-sub">10 bài tập: cờ cookie, double-submit, chặn kịch bản chèn.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 957 — CSRF, XSS &amp; Session Security</span><span class="lc-sub">10 exercises: cookie flags, double-submit, blocking injected scripts.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/authentication${REF}#module-958" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 958 — Rate Limiting &amp; Account Protection</span><span class="lc-sub">10 bài tập: cửa sổ trượt, khoá tài khoản, 429 và Retry-After.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 958 — Rate Limiting &amp; Account Protection</span><span class="lc-sub">10 exercises: sliding windows, account lockout, 429 and Retry-After.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/authentication/learn?lessonSlug=auth-3-4-csrf" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>

@@ -59,7 +59,7 @@ ${lenh('s03-4-p2', 9)}
 ${nguon('📘', 'Schema Versioning — MongoDB Docs', 'schemaVersion field, application handles both versions', 'https://www.mongodb.com/docs/manual/data-modeling/design-patterns/data-versioning/schema-versioning/')}
 
 <h3>Trees: four ways to store a category hierarchy</h3>
-<p>CT Shop's menu: Điện tử › Máy tính › Laptop › Laptop gaming, Điện tử › Phụ kiện › Chuột, Sách › Sách cơ sở dữ liệu. Each node below stores three representations at once, to compare them: <code>cha</code> (parent reference), <code>toTien</code> (array of ancestors) and <code>duong</code> (materialised path).</p>
+<p>CT Shop's menu: Electronics › Computers › Laptops › Gaming laptops, Electronics › Accessories › Mice, Books › Database books (in the data: Điện tử › Máy tính › Laptop › Laptop gaming, Điện tử › Phụ kiện › Chuột, Sách › Sách cơ sở dữ liệu). Each node below stores three representations at once, to compare them: <code>cha</code> (parent reference), <code>toTien</code> (array of ancestors) and <code>duong</code> (materialised path).</p>
 ${lenh('s03-4-p2', 10)}
 ${lenh('s03-4-p2', 11)}
 ${lenh('s03-4-p2', 12)}

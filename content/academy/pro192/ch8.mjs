@@ -4866,7 +4866,7 @@ const L_lab8 = {
 <tr><td>List, Set, Map — which question each answers; ArrayList vs LinkedList</td><td>8.A (pro13 slides 1–11)</td></tr>
 <tr><td>HashSet, bucket = hashCode, equals inside the bucket; TreeSet + Comparator</td><td>8.B (pro13 slides 12–21)</td></tr>
 <tr><td>HashMap, TreeMap, keySet / entrySet, iterating a Map</td><td>8.B (pro13 slides 22–27)</td></tr>
-<tr><td>equals without hashCode, keys that change, counting with a Map</td><td>8.2 🧪 (Bài 3, Bài 5)</td></tr>
+<tr><td>equals without hashCode, keys that change, counting with a Map</td><td>8.2 🧪 (exercises 3 and 5)</td></tr>
 </tbody>
 </table>`,
     `<h2>1. Ticket</h2>

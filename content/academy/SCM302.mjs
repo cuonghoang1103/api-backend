@@ -29,7 +29,7 @@ const taiLieu = doc('scm302-0-0-tai-lieu', '📚 Course materials & references||
 <ul>
 <li><a href="https://www.trade.gov/" target="_blank" rel="noopener">International Trade Administration (trade.gov)</a> — U.S. export/import guides</li>
 <li><a href="https://www.wto.org/" target="_blank" rel="noopener">World Trade Organization (wto.org)</a> — trade rules &amp; agreements</li>
-<li><a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">Tổng cục Hải quan Việt Nam (customs.gov.vn)</a> — thủ tục hải quan trong nước</li>
+<li><a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">General Department of Vietnam Customs (customs.gov.vn)</a> — domestic customs procedures</li>
 </ul>
 <h3>▶️ YouTube channels</h3>
 <ul>

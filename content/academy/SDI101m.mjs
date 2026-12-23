@@ -288,7 +288,7 @@ const l01 = { ...doc('sdi101m-0-1-overview',
 <div class="callout"><span class="badge">Read this first</span> <strong>SDI101m is two courses in one coat.</strong> Sessions <strong>1–21</strong> are classical <strong>electromagnetism</strong> — charge, field, potential, capacitance, current, circuits, magnetism, waves — tagged <strong>CLO1</strong> and <strong>CLO2</strong>. Sessions <strong>22–60</strong> are <strong>semiconductor physics and devices</strong> — crystals, bands, carriers, the p-n junction, MOSFET, BJT, CMOS, memory, AI chips — tagged <strong>CLO3</strong> and <strong>CLO4</strong>. This is the entry course of the <strong>semiconductor IC design</strong> major, and the first half exists because none of the second half can be understood without it.</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">Subject code</span><span class="v">SDI101m</span></div>
-  <div class="kv"><span class="k">Syllabus name</span><span class="v">Introduction to Semiconductor Devices_Nhập môn thiết bị bán dẫn</span></div>
+  <div class="kv"><span class="k">Syllabus name</span><span class="v">Introduction to Semiconductor Devices (Nhập môn thiết bị bán dẫn)</span></div>
   <div class="kv"><span class="k">Course name (English)</span><span class="v">Introduction to Semiconductor Devices</span></div>
   <div class="kv"><span class="k">Credits</span><span class="v">3</span></div>
   <div class="kv"><span class="k">Degree level</span><span class="v">Bachelor</span></div>

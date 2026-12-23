@@ -117,10 +117,10 @@ app.get('/notes', (req, res) =&gt; { res.type('json'); res.send(BODY); });</code
 <p>This is the single most reliable optimisation in web development and it is almost never listed as one: <strong>the cheapest byte is the one you do not send.</strong> It helps the server (less serialisation, less writev), the network (less bandwidth), and the client (less parsing) at the same time.</p>
 
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-n">1</span><span class="lz-t">Đo mốc</span><span class="lz-d">autocannon, recording req/s and p97.5. Without a baseline you can prove nothing</span></div>
+  <div class="lz-step"><span class="lz-n">1</span><span class="lz-t">Measure the baseline</span><span class="lz-d">autocannon, recording req/s and p97.5. Without a baseline you can prove nothing</span></div>
   <div class="lz-step"><span class="lz-n">2</span><span class="lz-t">Take a profile</span><span class="lz-d"><code>--cpu-prof</code> UNDER LOAD, not at rest. An idle profile is nothing but (idle)</span></div>
   <div class="lz-step"><span class="lz-n">3</span><span class="lz-t">Fix EXACTLY ONE thing</span><span class="lz-d">whatever sits at the top of the table. Fix two at once and you cannot tell which one worked</span></div>
-  <div class="lz-step"><span class="lz-n">4</span><span class="lz-t">Đo lại</span><span class="lz-d">if nothing moves, REVERT. More complex code that is no faster is a net loss</span></div>
+  <div class="lz-step"><span class="lz-n">4</span><span class="lz-t">Measure again</span><span class="lz-d">if nothing moves, REVERT. More complex code that is no faster is a net loss</span></div>
   <div class="lz-step"><span class="lz-n">5</span><span class="lz-t">Repeat</span><span class="lz-d">profile again — the bottleneck has MOVED. The old table no longer holds</span></div>
 </div>
 
@@ -129,7 +129,7 @@ app.get('/notes', (req, res) =&gt; { res.type('json'); res.send(BODY); });</code
 
 <div class="kv-grid">
   <div class="kv"><span>Warm it up first</span><b>V8 interprets before it JIT-compiles. The first few hundred requests are 5-10× slower — discard them</b></div>
-  <div class="kv"><span>Đo p97.5, đừng đo trung bình</span><b>An average is skewed by one 8-second request without anyone noticing; a percentile is not</b></div>
+  <div class="kv"><span>Measure p97.5, not the average</span><b>An average is skewed by one 8-second request without anyone noticing; a percentile is not</b></div>
   <div class="kv"><span>Client and server on DIFFERENT machines</span><b>autocannon consumes real CPU. On the same box the two fight over cores and every number comes out low</b></div>
   <div class="kv"><span>Change EXACTLY ONE variable</span><b>Same data, same connection count, same duration. Change two and the result means nothing</b></div>
 </div>
@@ -910,7 +910,7 @@ keepAlive maxSockets:2 (quá chật)          46ms   10.814/giây</div>
   <div class="lz-step"><span class="lz-n">2</span><span class="lz-t">idle CAO (&gt;60%)</span><span class="lz-d">You are I/O-bound. Clustering does NOTHING. Go fix the database or the external API</span></div>
   <div class="lz-step"><span class="lz-n">3</span><span class="lz-t">LOW idle (&lt;30%)</span><span class="lz-d">You are CPU-bound. Clustering helps almost linearly up to roughly the core count</span></div>
   <div class="lz-step"><span class="lz-n">4</span><span class="lz-t">A single function eating all the CPU</span><span class="lz-d">Use a <code>worker_threads</code> for just that (chapter 2) — cheaper than multiplying the whole process</span></div>
-  <div class="lz-step"><span class="lz-n">5</span><span class="lz-t">Đo lại ở 2, 4, 6, 8 worker</span><span class="lz-d">Pick the REAL peak, not the core count</span></div>
+  <div class="lz-step"><span class="lz-n">5</span><span class="lz-t">Measure again with 2, 4, 6 and 8 workers</span><span class="lz-d">Pick the REAL peak, not the core count</span></div>
 </div>
 
 <h3>What breaks when you fork</h3>

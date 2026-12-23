@@ -275,9 +275,9 @@ process.exit(0);</code></pre>
 <ul><li>Without the Redis adapter, a cluster broadcast reaches only 1/N of your users (worker-local).</li><li>With it, every <code>io.to(room).emit</code> goes through Redis pub/sub and reaches everyone.</li><li>The cost is ~100-400μs of added latency per broadcast.</li><li>This repo attaches it best-effort.</li><li>If Redis is down it falls back to the in-memory single-instance adapter.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">@socket.io/redis-adapter</span><span class="lc-sub">github.com/socketio/socket.io-redis-adapter — API, protocol, và caveats.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Redis — PUBSUB</span><span class="lc-sub">redis.io/docs/manual/pubsub — fire-and-forget, không persist — nếu subscriber down, message MẤT.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Lesson 2.3 — sticky sessions</span><span class="lc-sub">/courses/socket-io/learn${REF} — cả hai đều cần cho cluster.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">@socket.io/redis-adapter</span><span class="lc-sub">github.com/socketio/socket.io-redis-adapter — API, protocol, and caveats.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Redis — PUBSUB</span><span class="lc-sub">redis.io/docs/manual/pubsub — fire-and-forget, nothing is persisted — if the subscriber is down, the message is LOST.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Lesson 2.3 — sticky sessions</span><span class="lc-sub">/courses/socket-io/learn${REF} — a cluster needs both.</span></span></div>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-11-4-scale-adapter-backpressure" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
   <span class="lc-body"><span class="lc-title">Applied in Node.js — lesson 11.4: the bug that produces no error, reproduced</span><span class="lc-sub">The Node.js course runs two Socket.IO processes: without the adapter, process B emits in 0.34 ms to an empty room and the client on A gets nothing; with @socket.io/redis-adapter it arrives in 2.23 ms and fetchSockets() on B sees the socket on A. It also shows one shared Redis connection failing for pub + sub (ioredis and node-redis 4 both refuse GET after SUBSCRIBE).</span></span>
@@ -926,9 +926,9 @@ process.exit(0);</code></pre>
 <ul><li>The adapter adds four cluster-wide methods: <code>fetchSockets</code>, <code>socketsJoin</code>/<code>socketsLeave</code>, <code>serverSideEmit</code>, <code>disconnectSockets</code>.</li><li><code>fetchSockets</code> returns command-only <code>RemoteSocket</code>s because listeners cannot cross processes.</li><li>The danger is the LOCAL counterparts — in a cluster they answer for one worker out of N, with no error.</li><li>A presence count from <code>io.sockets.size</code> is the classic silent bug.</li><li>Anything that must see every user goes through the adapter or a Redis-kept count.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Server API</span><span class="lc-sub">socket.io/docs/v4/server-api#serverfetchsockets — bảng đầy đủ, kèm phần RemoteSocket.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Adapter</span><span class="lc-sub">socket.io/docs/v4/adapter — method nào đi qua adapter và method nào không.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Server-side emit</span><span class="lc-sub">socket.io/docs/v4/server-api#serverserversideemiteventname-args — ngữ nghĩa timeout và callback.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Server API</span><span class="lc-sub">socket.io/docs/v4/server-api#serverfetchsockets — the full table, with the RemoteSocket part.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Adapter</span><span class="lc-sub">socket.io/docs/v4/adapter — which methods go through the adapter and which do not.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Server-side emit</span><span class="lc-sub">socket.io/docs/v4/server-api#serverserversideemiteventname-args — the timeout and callback semantics.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Bài 5.2</span>
@@ -1323,7 +1323,7 @@ ${G05_3}
 
 <h3>Three failure modes</h3>
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">a</span><span class="lz-t">Redis restart nhanh (&lt;5s)</span><span class="lz-d">Pub/sub subscriptions are lost during the restart. Afterwards the adapter re-subscribes on its own (ioredis auto-reconnect). While it is down, cross-worker broadcasts are DROPPED — the message reaches worker A but not B/C/D. After the reconnect, nothing is replayed.</span></div>
+<div class="lz-step"><span class="lz-k">a</span><span class="lz-t">Quick Redis restart (&lt;5s)</span><span class="lz-d">Pub/sub subscriptions are lost during the restart. Afterwards the adapter re-subscribes on its own (ioredis auto-reconnect). While it is down, cross-worker broadcasts are DROPPED — the message reaches worker A but not B/C/D. After the reconnect, nothing is replayed.</span></div>
 <div class="lz-step"><span class="lz-k">b</span><span class="lz-t">Redis slow / a latency spike</span><span class="lz-d">PUBLISH latency climbs from 1ms to 500ms. The socket.io emit still does not throw — it fires and forgets into the Redis client&#39;s TCP send buffer. If that buffer fills, the PUBLISH queues in Node's memory — and the message quietly never arrives.</span></div>
 <div class="lz-step"><span class="lz-k">c</span><span class="lz-t">Redis completely unreachable</span><span class="lz-d">A connection error. ioredis retries in the background. The adapter emits a warning; the broadcast is ATTEMPTED but goes nowhere. Cluster fanout is entirely lost. Within a single worker things still work.</span></div>
 </div>
@@ -1549,8 +1549,8 @@ process.exit(0);</code></pre>
 <ul><li>All three Redis failure modes (quick restart, slowness, total death) cost you cluster broadcast for a while.</li><li>This repo chooses a best-effort fallback — the in-memory adapter, fine while single-instance.</li><li>Cluster mode must monitor the adapter's status to notice degradation.</li><li>The Postgres adapter is an alternative: 5-10ms slower, 8KB payloads.</li><li>The Node cluster adapter is another, but it does not scale across VMs.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">@socket.io/redis-adapter — Reliability</span><span class="lc-sub">github.com/socketio/socket.io-redis-adapter#reliability — chính thức nói về failure modes.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">@socket.io/postgres-adapter</span><span class="lc-sub">github.com/socketio/socket.io-postgres-adapter — alternative dùng LISTEN/NOTIFY.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">@socket.io/redis-adapter — Reliability</span><span class="lc-sub">github.com/socketio/socket.io-redis-adapter#reliability — the official word on failure modes.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">@socket.io/postgres-adapter</span><span class="lc-sub">github.com/socketio/socket.io-postgres-adapter — an alternative built on LISTEN/NOTIFY.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Bài 5.3</span>
@@ -1965,8 +1965,8 @@ if (vai === 'con') {
 <ul><li>Before going from 1 worker to N, five things must be done in order.</li><li>Sticky sessions, then the Redis adapter attached.</li><li>Then state keyed by userId, then per-worker metrics, then graceful shutdown.</li><li>Order matters — each depends on the ones before it.</li><li>Miss any one and you get silent bugs at medium scale and a crisis at large scale.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Using multiple nodes</span><span class="lc-sub">socket.io/docs/v4/using-multiple-nodes — checklist chính thức, phần này diễn giải cho use case kho này.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 10 — Observability</span><span class="lc-sub">/courses/observability-monitoring/learn${REF} — cách monitor metrics ở trên.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Using multiple nodes</span><span class="lc-sub">socket.io/docs/v4/using-multiple-nodes — the official checklist; this part explains it for this repository's use case.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 10 — Observability</span><span class="lc-sub">/courses/observability-monitoring/learn${REF} — how to monitor the metrics above.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Bài 5.4</span>
@@ -2437,10 +2437,10 @@ process.exit(0);</code></pre>
 <ul><li>Four adapters exist, each selected by one condition.</li><li>in-memory for a single real process (dangerous only as the silent default).</li><li>cluster-adapter when every worker is on one machine under <code>node:cluster</code>.</li><li>redis-adapter once there is a second machine; postgres-adapter when simplicity beats milliseconds.</li><li>Swapping is a one-line change, so the real decision is only &quot;what is true today&quot;.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Adapter</span><span class="lc-sub">socket.io/docs/v4/adapter — danh sách adapter chính thức và giao diện chung.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">@socket.io/cluster-adapter</span><span class="lc-sub">github.com/socketio/socket.io-cluster-adapter — IPC giữa worker, dùng với setupPrimary.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">@socket.io/postgres-adapter</span><span class="lc-sub">github.com/socketio/socket.io-postgres-adapter — LISTEN/NOTIFY và giới hạn 8000 byte.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">PostgreSQL — NOTIFY</span><span class="lc-sub">postgresql.org/docs/current/sql-notify.html — trần payload và ngữ nghĩa hàng đợi.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Adapter</span><span class="lc-sub">socket.io/docs/v4/adapter — the list of official adapters and their shared interface.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">@socket.io/cluster-adapter</span><span class="lc-sub">github.com/socketio/socket.io-cluster-adapter — IPC between workers, used with setupPrimary.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">@socket.io/postgres-adapter</span><span class="lc-sub">github.com/socketio/socket.io-postgres-adapter — LISTEN/NOTIFY and the 8000-byte limit.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">PostgreSQL — NOTIFY</span><span class="lc-sub">postgresql.org/docs/current/sql-notify.html — the payload limit and the queue semantics.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Bài 5.5</span>

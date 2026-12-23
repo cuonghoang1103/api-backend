@@ -26,7 +26,7 @@ const taiLieu = doc('glh301-0-0-tai-lieu', '📚 Course materials & references||
 <ul>
 <li><a href="https://iccwbo.org/business-solutions/incoterms-rules/" target="_blank" rel="noopener">ICC — Incoterms® rules overview</a></li>
 <li><a href="https://www.lmalloyds.com/LMA/Underwriting/Non-Marine/Cargo/Clauses.aspx" target="_blank" rel="noopener">LMA — Institute Cargo Clauses (market wordings)</a></li>
-<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Cổng thông tin văn bản pháp luật — Luật Kinh doanh bảo hiểm</a></li>
+<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Government portal of legal documents — Law on Insurance Business (Luật Kinh doanh bảo hiểm)</a></li>
 </ul>
 <h3>▶️ YouTube channels</h3>
 <ul>

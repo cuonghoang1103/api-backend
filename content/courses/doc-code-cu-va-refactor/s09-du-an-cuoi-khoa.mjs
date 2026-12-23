@@ -170,64 +170,64 @@ ${lk(bai('thuc-tap-cung-claude', 'thuc-tap-cung-claude-6-1-planning'), '🧑‍�
 `);
 
 /* ═══════════════════ 9.4 — Phỏng vấn ═══════════════════ */
-// [câu hỏi EN, câu hỏi VI, ý chính EN, ý chính VI, bằng chứng trong khoá]
+// [câu hỏi EN, câu hỏi VI, ý chính EN, ý chính VI, bằng chứng trong khoá 'EN|||VI']
 const PV = [
   ['How do you approach an unfamiliar codebase?', 'Em tiếp cận một codebase lạ thế nào?',
     'Run it first (Chapter 1), then find entry points (web.xml, @Controller, Express routes), trace one real request end to end, read the schema and the git history for the “why”, and draw a one-page map. I do not read every file; I read with a question.',
     'Chạy được nó trước (Chương 1), rồi tìm điểm vào (web.xml, @Controller, route Express), lần một request thật từ đầu tới cuối, đọc schema và lịch sử git để hiểu "vì sao", rồi vẽ bản đồ một trang. Em không đọc từng tệp; em đọc với một câu hỏi.',
-    'Bài 2.1–2.6; bản đồ một trang ở lab 2.6 và docs/ban-do.md (9.3).'],
+    'Lessons 2.1–2.6; the one-page map in lab 2.6 and docs/ban-do.md (9.3).|||Bài 2.1–2.6; bản đồ một trang ở lab 2.6 và docs/ban-do.md (9.3).'],
   ['What is legacy code?', 'Legacy code là gì?',
     'Michael Feathers’ working definition: code without tests. Age is not the point; the point is that you cannot change it and know whether you broke something.',
     'Định nghĩa làm việc của Michael Feathers: code không có test. Tuổi không phải vấn đề; vấn đề là sửa nó mà không biết mình có làm vỡ gì không.',
-    'Mục 0; Feathers 2004.'],
+    'Section 0; Feathers 2004.|||Mục 0; Feathers 2004.'],
   ['How do you change code that has no tests?', 'Sửa code không có test thế nào?',
     'Pin current behaviour first with characterization tests — including bugs, named _BUG with a ticket — then change. If nothing can be isolated, test through HTTP with a real database (Testcontainers), or golden-master the output. Break dependencies with seams only as much as needed.',
     'Khoá hành vi hiện tại trước bằng characterization test — kể cả bug, đặt tên _BUG kèm mã ticket — rồi mới sửa. Không tách được gì thì test qua HTTP với CSDL thật (Testcontainers), hoặc golden master cho output. Cắt phụ thuộc bằng seam vừa đủ dùng.',
-    'Ch3: 8 → 21 test; TV-122 ở 9.2 viết 4 test đặc tả xanh trên code cũ trước khi tách DAO.'],
+    'Ch3: 8 → 21 tests; TV-122 in 9.2 writes 4 characterization tests that pass on the old code before the DAO is split out.|||Ch3: 8 → 21 test; TV-122 ở 9.2 viết 4 test đặc tả xanh trên code cũ trước khi tách DAO.'],
   ['Refactoring vs rewriting — where is the line?', 'Refactor khác viết lại ở đâu?',
     'Refactoring changes structure in small steps that keep behaviour, tests green after each step; it can stop any day and still ship. A rewrite replaces behaviour wholesale and only pays off at the end — and the old system’s undocumented rules (like the flat 2,000 VND fee in the stored procedure) get lost.',
     'Refactor đổi cấu trúc bằng bước nhỏ giữ nguyên hành vi, test xanh sau mỗi bước; dừng ngày nào cũng giao được. Viết lại thay toàn bộ hành vi và chỉ có lợi ở cuối — và các luật không ai ghi của hệ cũ (như phí đồng giá 2.000 đ trong stored procedure) bị mất.',
-    'Ch5: 18 commit, commit nào cũng xanh; ADR 0001 (8.4).'],
+    'Ch5: 18 commits, every one green; ADR 0001 (8.4).|||Ch5: 18 commit, commit nào cũng xanh; ADR 0001 (8.4).'],
   ['Name a code smell and how you fixed it.', 'Kể một code smell và cách em sửa.',
     'A God Servlet: BookServlet did SQL, HTML and business rules, doPost cyclomatic 20 / cognitive 36 (PMD). Extract Class into a service and a DAO, guard clauses, enum with polymorphism for reader types: 7/7 after, every commit green.',
     'God Servlet: BookServlet làm cả SQL, HTML lẫn nghiệp vụ, doPost cyclomatic 20 / cognitive 36 (PMD). Extract Class thành service và DAO, guard clause, enum đa hình cho loại độc giả: còn 7/7, commit nào cũng xanh.',
-    'Bài 4.2, 5.2, 5.3.'],
+    'Lessons 4.2, 5.2, 5.3.|||Bài 4.2, 5.2, 5.3.'],
   ['How do you keep a refactoring safe?', 'Làm sao refactor an toàn?',
     'Tests first; automated IDE refactorings where possible; one kind of change per commit; never mix refactoring with behaviour change; run tests after every step (or TCR). If a step goes red, revert instead of debugging.',
     'Test trước; dùng refactor tự động của IDE khi có thể; mỗi commit một loại thay đổi; không trộn refactor với đổi hành vi; chạy test sau mỗi bước (hoặc TCR). Bước nào đỏ thì quay lại thay vì ngồi gỡ.',
-    'Bài 5.5; vòng kiểm từng commit ở 5.6.'],
+    'Lesson 5.5; the per-commit check loop in 5.6.|||Bài 5.5; vòng kiểm từng commit ở 5.6.'],
   ['How do you upgrade Java or Spring Boot on an old project?', 'Nâng Java hay Spring Boot cho dự án cũ thế nào?',
     'One LTS step at a time with green tests at each step; build plugins first; jdeps for removed APIs; Boot 2.7 before 3; javax → jakarta with OpenRewrite but read the diff — in the lab the recipe left the servlet API in compile scope and missed JSTL, which only the golden master caught.',
     'Mỗi lần một mốc LTS, test xanh ở mỗi mốc; plugin build trước; jdeps tìm API bị gỡ; Boot 2.7 trước rồi mới 3; javax → jakarta bằng OpenRewrite nhưng phải đọc diff — ở lab recipe để servlet API scope compile và bỏ sót JSTL, chỉ golden master bắt được.',
-    'Ch7; TV-121 (17 → 21) ở 9.2.'],
+    'Ch7; TV-121 (17 → 21) in 9.2.|||Ch7; TV-121 (17 → 21) ở 9.2.'],
   ['You find a serious security problem outside your ticket. What do you do?', 'Em thấy một lỗ hổng nghiêm trọng ngoài phạm vi ticket. Em làm gì?',
     'Prove it on the lab or staging copy, write a separate ticket with severity and the evidence, tell the lead the same day. I do not quietly fix it inside an unrelated PR — it needs its own review, its own deployment notes (TV-110 needed a key on the server and logged everyone out).',
     'Chứng minh trên bản lab hoặc staging, viết ticket riêng có mức độ và bằng chứng, báo trưởng nhóm ngay trong ngày. Em không lặng lẽ sửa nó trong một PR không liên quan — nó cần review riêng, ghi chú triển khai riêng (TV-110 cần khoá trên máy chủ và làm mọi người phải đăng nhập lại).',
-    'Bài 8.5 (giả cookie admin) → TV-110 ở 9.2.'],
+    'Lesson 8.5 (forging the admin cookie) → TV-110 in 9.2.|||Bài 8.5 (giả cookie admin) → TV-110 ở 9.2.'],
   ['What goes into a good maintenance PR description?', 'Mô tả PR bảo trì tốt gồm gì?',
     'Root cause (a line and a condition), impact (code, data already stored, other systems, users), how it was tested (red before, green after, numbers), risks and the way back. Out-of-scope findings listed with new ticket IDs.',
     'Nguyên nhân gốc (một dòng và một điều kiện), phạm vi ảnh hưởng (code, dữ liệu đã lưu, hệ thống khác, người dùng), cách kiểm (đỏ trước, xanh sau, có số), rủi ro và đường lùi. Phát hiện ngoài phạm vi liệt kê kèm mã ticket mới.',
-    'Bài 8.3; mẫu .github/pull_request_template.md.'],
+    'Lesson 8.3; the template .github/pull_request_template.md.|||Bài 8.3; mẫu .github/pull_request_template.md.'],
   ['The original author has left. How do you find out why the code does X?', 'Người viết đã nghỉ. Làm sao biết vì sao code làm X?',
     'git log -S / blame for when and with which ticket; the ticket and PR if they exist; then ask the people who know what it should do — BA/PO, tester, users, operations — with a concrete question and a proposed default; write the answer down (Q&A list, comment, ADR).',
     'git log -S / blame để biết lúc nào và ticket nào; đọc ticket và PR nếu còn; rồi hỏi người biết nó phải làm gì — BA/PO, tester, người dùng, vận hành — bằng câu hỏi cụ thể kèm phương án mặc định; ghi câu trả lời lại (Q&A list, comment, ADR).',
-    'Bài 8.4: 14/16 tệp hệ số xe buýt 1.'],
+    'Lesson 8.4: 14/16 files have a bus factor of 1.|||Bài 8.4: 14/16 tệp hệ số xe buýt 1.'],
   ['How do you estimate a maintenance ticket?', 'Em ước lượng ticket bảo trì thế nào?',
     'Thirty minutes of read-only impact analysis, then three points. The pessimistic number carries the risks I found — two repositories, missing tests, a deployment step for operations — and I say them at planning.',
     'Ba mươi phút phân tích ảnh hưởng chỉ đọc, rồi ước lượng ba điểm. Con số bi quan mang theo rủi ro em tìm thấy — hai repo, thiếu test, một bước triển khai cho vận hành — và em nói chúng ở buổi planning.',
-    'Bài 9.1.'],
+    'Lesson 9.1.|||Bài 9.1.'],
   ['A test you wrote fails before your fix. Is that enough?', 'Test em viết đỏ trước khi sửa. Vậy đủ chưa?',
     'Only if it fails for the right reason. In my sprint the transaction test first failed with a NullPointerException from the test harness — before and after the fix. Read the failure message; a red that does not show the bug proves nothing.',
     'Chỉ đủ nếu nó đỏ đúng lý do. Trong sprint của em, test giao dịch lúc đầu đỏ vì NullPointerException của chính bộ khung test — cả trước lẫn sau khi sửa. Phải đọc câu báo lỗi; một lượt đỏ không cho thấy bug thì không chứng minh gì.',
-    'TV-113 ở 9.2.'],
+    'TV-113 in 9.2.|||TV-113 ở 9.2.'],
   ['How would you remove dead code safely?', 'Xoá code chết an toàn thế nào?',
     'Evidence from several sources — static (unused declarations, grep including JSP and config), runtime (access logs, coverage agent on a running server, a counter for a while), history — then delete in a small PR that can be reverted. Knight Capital (2012) shows why old code paths and flags must not linger.',
     'Bằng chứng từ nhiều nguồn — tĩnh (khai báo không dùng, grep cả JSP và cấu hình), lúc chạy (access log, agent đo độ phủ trên máy chủ đang chạy, đếm lượt gọi một thời gian), lịch sử — rồi xoá trong một PR nhỏ revert được. Knight Capital (2012) cho thấy vì sao nhánh code cũ và cờ không được nằm lại.',
-    'Bài 6.1.'],
+    'Lesson 6.1.|||Bài 6.1.'],
   ['What would you do in your first week on a legacy project?', 'Tuần đầu ở một dự án cũ em sẽ làm gì?',
     'Get it running and fix the README as I go (my first PR), map it, measure the test baseline, ask for the ticket history, take one small bug end to end. I would not propose a rewrite or a big refactoring before I understand it.',
     'Chạy được nó và sửa README trong lúc làm (PR đầu tiên của em), vẽ bản đồ, đo mốc test, xin lịch sử ticket, làm trọn một lỗi nhỏ từ đầu tới cuối. Em sẽ không đề xuất viết lại hay refactor lớn trước khi hiểu nó.',
-    'Bài 1.5, 2.6, 8.2.'],
+    'Lessons 1.5, 2.6, 8.2.|||Bài 1.5, 2.6, 8.2.'],
 ];
 const L94 = ml((en) => `
 <span class="eyebrow">${en ? 'Chapter 9 · Interview' : 'Chương 9 · Phỏng vấn'}</span>
@@ -244,7 +244,7 @@ const L94 = ml((en) => `
 </ol>
 
 ${PV.map(([qe, qv, ae, av, bc], i) => `<h3>${i + 1}. ${en ? qe : qv}</h3>
-${giai(en ? 'Key points' : 'Ý chính', `<p>${en ? ae : av}</p><p><em>${en ? 'Evidence in this course: ' : 'Bằng chứng trong khoá: '}${bc}</em></p>`)}`).join('\n')}
+${giai(en ? 'Key points' : 'Ý chính', `<p>${en ? ae : av}</p><p><em>${en ? 'Evidence in this course: ' : 'Bằng chứng trong khoá: '}${bc.split('|||')[en ? 0 : 1]}</em></p>`)}`).join('\n')}
 
 <h3>${en ? 'The capstone as a STAR story (two minutes)' : 'Dự án cuối khoá thành câu chuyện STAR (hai phút)'}</h3>
 <p>${en

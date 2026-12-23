@@ -6610,7 +6610,7 @@ const L_lab9 = {
 <tbody>
 <tr><td>streams, characters vs bytes, UTF-8 takes 1–4 bytes</td><td>9.A (pro14 slides 1–11)</td></tr>
 <tr><td>reading and writing text files, BufferedReader / PrintWriter, case studies</td><td>9.B (pro14 slides 12–34)</td></tr>
-<tr><td>try-with-resources, IOException, end of file = readLine() returns null</td><td>9.B, 9.2 🧪 (Bài 2 students.csv)</td></tr>
+<tr><td>try-with-resources, IOException, end of file = readLine() returns null</td><td>9.B, 9.2 🧪 (exercise 2, students.csv)</td></tr>
 <tr><td>the interface seam IBookRepository</td><td>Lab 5</td></tr>
 </tbody>
 </table>`,

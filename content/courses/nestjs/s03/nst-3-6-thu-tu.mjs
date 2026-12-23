@@ -14,7 +14,7 @@ const THE = '';
 
 const NGUON = [
   nguon('📘', 'NestJS Docs — Request lifecycle (FAQ)', 'The official order: middleware → guard → interceptor → pipe → handler → interceptor → filter.|||Thứ tự chính thức: middleware → guard → interceptor → pipe → handler → interceptor → filter.', 'https://docs.nestjs.com/faq/request-lifecycle'),
-  nguon('📘', 'NestJS Docs — Custom decorators', 'createParamDecorator, applyDecorators, decorator cho pipe.', 'https://docs.nestjs.com/custom-decorators'),
+  nguon('📘', 'NestJS Docs — Custom decorators', 'createParamDecorator, applyDecorators, decorators for pipes.|||createParamDecorator, applyDecorators, decorator cho pipe.', 'https://docs.nestjs.com/custom-decorators'),
 ].join('\n');
 
 const BANG = `Lớp          Gắn toàn cục (nên dùng)              Gắn ở controller/route

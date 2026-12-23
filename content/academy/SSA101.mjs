@@ -415,9 +415,9 @@ const m06 = doc('ssa101-0-6-nhiem-vu-sinh-vien', '0.6 — Student tasks (4 items
 const c1 = doc('ssa101-1-1-transition-mindset', '1.1 — Exploring College (buổi 1-3, LO1)|||1.1 — Khám phá đại học (buổi 1-3, LO1)',
   'Buổi 1-3, LO1. Khác biệt phổ thông ↔ đại học; văn hoá &amp; kỳ vọng ở đại học; tư duy phát triển (Dweck, bổ sung) giúp vượt qua cú sốc năm nhất.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 1 · Lesson 1.1 · Buổi 1-3 · LO1</span>
+    `<span class="eyebrow">SSA101 · Chapter 1 · Lesson 1.1 · Sessions 1-3 · LO1</span>
 <h2>Exploring College</h2>
-<p class="lead">FLM topic (buổi 1-3): <em>"Exploring College: Introduction; Why College?; The First Year of College Will Be an Experience"</em> and <em>"College culture and expectations"</em>.</p>
+<p class="lead">FLM topic (sessions 1-3): <em>"Exploring College: Introduction; Why College?; The First Year of College Will Be an Experience"</em> and <em>"College culture and expectations"</em>.</p>
 ` + sachCollegeSuccess + `
 <h3>School vs university</h3>
 <pre><code>School                     University
@@ -478,9 +478,9 @@ thời khoá biểu có sẵn       bạn tự dựng lịch của mình
 const c2note = doc('ssa101-3-1-note-taking', '1.2 — Studying: Note-taking with Cornell (buổi 5, LO2/LO11)|||1.2 — Cách học: Ghi chép Cornell (buổi 5, LO2/LO11)',
   'Buổi 5, LO2/LO11. Vì sao chép nguyên văn kém hiệu quả; phương pháp Cornell; sơ đồ tư duy.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 1 · Lesson 1.2 · Buổi 5 · LO2, LO11</span>
+    `<span class="eyebrow">SSA101 · Chapter 1 · Lesson 1.2 · Session 5 · LO2, LO11</span>
 <h2>Studying: note-taking with the Cornell method</h2>
-<p class="lead">FLM topic (buổi 5): <em>"Studying, memory and Test taking: Introduction; Studying. Discussion and Practice"</em>.</p>
+<p class="lead">FLM topic (session 5): <em>"Studying, memory and Test taking: Introduction; Studying. Discussion and Practice"</em>.</p>
 ` + sachCollegeSuccess + `
 <p>Copying the lecturer word-for-word feels productive but teaches you little — you're transcribing, not thinking. Good notes <strong>process</strong> ideas in your own words.</p>
 <h3>The Cornell method (Walter Pauk)</h3>
@@ -538,9 +538,9 @@ const c2note = doc('ssa101-3-1-note-taking', '1.2 — Studying: Note-taking with
 const c3memory = doc('ssa101-5-1-memory-learning', '1.3 — Memory & Test-taking Strategies (buổi 4, 6, LO1/LO2/LO11)|||1.3 — Ghi nhớ & Chiến lược làm bài thi (buổi 4, 6, LO1/LO2/LO11)',
   'Buổi 4 &amp; 6, LO1/LO2/LO11. Ghi nhớ chủ động, lặp lại ngắt quãng; chiến lược làm bài thi (đọc đề, quản lý thời gian phòng thi, loại trừ đáp án).',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 1 · Lesson 1.3 · Buổi 4 &amp; 6 · LO1, LO2, LO11</span>
+    `<span class="eyebrow">SSA101 · Chapter 1 · Lesson 1.3 · Session 4 &amp; 6 · LO1, LO2, LO11</span>
 <h2>Memory &amp; test-taking strategies</h2>
-<p class="lead">FLM topics: buổi 4 <em>"Studying, memory and Test taking: Introduction; Memory"</em>; buổi 6 <em>"Studying, memory and Test taking (cont): Test taking"</em>.</p>
+<p class="lead">FLM topics: session 4 <em>"Studying, memory and Test taking: Introduction; Memory"</em>; session 6 <em>"Studying, memory and Test taking (cont): Test taking"</em>.</p>
 ` + sachCollegeSuccess + `
 <h3>Active recall beats re-reading</h3>
 <p>Re-reading and highlighting <em>feel</em> like learning but are among the weakest methods. The strongest is <strong>active recall</strong>: close the book and try to <em>retrieve</em> the answer.</p>
@@ -549,7 +549,7 @@ const c3memory = doc('ssa101-5-1-memory-learning', '1.3 — Memory & Test-taking
 <pre><code>Cramming:  1 huge session -> forget most within a week
 Spacing:   same total time, spread out -> remember for months
 </code></pre>
-<h3>Test-taking strategies (LO3, mở rộng cho buổi 6)</h3>
+<h3>Test-taking strategies (LO3, extended for session 6)</h3>
 <ul>
 <li><strong>Before:</strong> skim the whole test first; note the point value of each section so you spend time where it counts.</li>
 <li><strong>Multiple choice:</strong> eliminate obviously wrong options first; watch for absolute words ("always", "never") — they're often wrong.</li>
@@ -587,9 +587,9 @@ Ngắt quãng: cùng tổng thời gian, trải ra -> nhớ nhiều tháng
 const c4time = doc('ssa101-2-1-time-goals', '1.4 — Time Management & Managing Stress (buổi 7-12, LO3-6/LO11)|||1.4 — Quản lý thời gian & Căng thẳng (buổi 7-12, LO3-6/LO11)',
   'Buổi 7-12, LO3/LO4/LO5/LO6/LO11. SMART, Eisenhower, Pomodoro, chống trì hoãn, và nhận diện/quản lý căng thẳng.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 1 · Lesson 1.4 · Buổi 7-12 · LO3, LO4, LO5, LO6, LO11</span>
+    `<span class="eyebrow">SSA101 · Chapter 1 · Lesson 1.4 · Sessions 7-12 · LO3, LO4, LO5, LO6, LO11</span>
 <h2>Time management &amp; managing stress</h2>
-<p class="lead">FLM topics, buổi 7-12: benefits of time management, time management in college, procrastination, prioritization &amp; goal setting, enhanced strategies, and <em>"Identifying and Managing Stress"</em> (buổi 12).</p>
+<p class="lead">FLM topics, sessions 7-12: benefits of time management, time management in college, procrastination, prioritization &amp; goal setting, enhanced strategies, and <em>"Identifying and Managing Stress"</em> (session 12).</p>
 ` + sachCollegeSuccess + `
 <h3>SMART goals</h3>
 <pre><code>S  Specific    what exactly? ("finish Ch.3 problem set")
@@ -605,7 +605,7 @@ NOT IMPORTANT delegate/trim     drop it
 </code></pre>
 <h3>Pomodoro technique</h3>
 <p>Work in focused blocks: <strong>25 minutes on one task, 5-minute break</strong>; after four blocks take a longer 15-30 min break.</p>
-<h3>Managing academic stress (buổi 12, LO6)</h3>
+<h3>Managing academic stress (session 12, LO6)</h3>
 <ul>
 <li>Some pressure sharpens you; too much blocks memory. The basics beat any trick: <strong>sleep, food, exercise, breaks</strong>.</li>
 <li>Slow breathing calms the body in minutes. Talk to someone if stress becomes overwhelming — that's a strength, not a weakness.</li>
@@ -664,14 +664,14 @@ const c1quiz = quiz('ssa101-1-5-quiz-chuong-1', 'Quiz — Chapter 1 (buổi 1-12
 const k21 = doc('ssa101-2-1-du-an-p1-chon-de-tai', '2.1 — Project Part 1: Topic selection & planning (khung)|||2.1 — Đồ án Phần 1: Chọn đề tài & lên kế hoạch (khung)',
   'Buổi 13, LO6/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 2 · Lesson 2.1 · Buổi 13 · LO6, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 2 · Lesson 2.1 · Session 13 · LO6, LO11 · Khung</span>
 <h2>Project Part 1 — Topic selection &amp; planning</h2>
 <ul>
-<li><strong>Buổi:</strong> 13.</li>
+<li><strong>Sessions:</strong> 13.</li>
 <li><strong>CLO/LO:</strong> LO6, LO11.</li>
-<li><strong>Nội dung FLM:</strong> "Part1 Project - Topic selection and planning" — đọc, hiểu, thảo luận và hợp tác nhóm dựa trên Project Guidelines.</li>
+<li><strong>FLM content:</strong> "Part1 Project - Topic selection and planning" — reading, understanding, discussing and working as a group, based on the Project Guidelines.</li>
 <li><strong>Related grade item:</strong> Project Part 1 - Proposal & Presentation (10%, tuần 3-4).</li>
-<li><strong>Ghi chú:</strong> Đây là khung — chi tiết Project Guidelines do giảng viên phát; bài giảng đầy đủ sẽ bổ sung sau.</li>
+<li><strong>Note:</strong> This is an outline — the lecturer hands out the detailed Project Guidelines; the full lecture will be added later.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 2 · Bài 2.1 · Buổi 13 · LO6, LO11 · Khung</span>
@@ -689,14 +689,14 @@ const k21 = doc('ssa101-2-1-du-an-p1-chon-de-tai', '2.1 — Project Part 1: Topi
 const k22 = doc('ssa101-2-2-du-an-p1-nghien-cuu', '2.2 — Project Part 1: Research & preparation (khung)|||2.2 — Đồ án Phần 1: Nghiên cứu & chuẩn bị (khung)',
   'Buổi 14-15, LO6/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 2 · Lesson 2.2 · Buổi 14-15 · LO6, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 2 · Lesson 2.2 · Sessions 14-15 · LO6, LO11 · Khung</span>
 <h2>Project Part 1 — Research &amp; preparation</h2>
 <ul>
-<li><strong>Buổi:</strong> 14-15.</li>
-<li><strong>CLO/LO:</strong> LO6, LO11 (buổi 14); LO6 (buổi 15).</li>
-<li><strong>Nội dung FLM:</strong> "Part1 Project - Research and preparation" — tiếp tục nghiên cứu và chuẩn bị theo Project Guidelines.</li>
+<li><strong>Sessions:</strong> 14-15.</li>
+<li><strong>CLO/LO:</strong> LO6, LO11 (session 14); LO6 (session 15).</li>
+<li><strong>FLM content:</strong> "Part1 Project - Research and preparation" — continue researching and preparing, following the Project Guidelines.</li>
 <li><strong>Related grade item:</strong> Project Part 1 - Proposal & Presentation (10%, tuần 3-4).</li>
-<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
+<li><strong>Note:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 2 · Bài 2.2 · Buổi 14-15 · LO6, LO11 · Khung</span>
@@ -714,14 +714,14 @@ const k22 = doc('ssa101-2-2-du-an-p1-nghien-cuu', '2.2 — Project Part 1: Resea
 const k31 = doc('ssa101-3-1-giao-tiep-tong-quan', '3.1 — Communication: overview & technology (khung)|||3.1 — Giao tiếp: tổng quan & công nghệ (khung)',
   'Buổi 16-17, LO6/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 3 · Lesson 3.1 · Buổi 16-17 · LO6, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 3 · Lesson 3.1 · Sessions 16-17 · LO6, LO11 · Khung</span>
 <h2>Communication Skills — overview &amp; technology</h2>
 ` + sachCollegeSuccess + `
 <ul>
-<li><strong>Buổi:</strong> 16-17.</li>
+<li><strong>Sessions:</strong> 16-17.</li>
 <li><strong>CLO/LO:</strong> LO6, LO11.</li>
-<li><strong>Nội dung FLM:</strong> Nhập môn giao tiếp; tổng quan &amp; mục đích giao tiếp; giao tiếp &amp; công nghệ. Tài liệu: College Success, Chapter 8 "Communicating".</li>
-<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
+<li><strong>FLM content:</strong> Introduction to communication; overview &amp; purposes of communication; communication &amp; technology. Material: College Success, Chapter 8 "Communicating".</li>
+<li><strong>Note:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 3 · Bài 3.1 · Buổi 16-17 · LO6, LO11 · Khung</span>
@@ -739,13 +739,13 @@ const k31 = doc('ssa101-3-1-giao-tiep-tong-quan', '3.1 — Communication: overvi
 const k32 = doc('ssa101-3-2-giao-tiep-boi-canh-rao-can', '3.2 — Communication: context & barriers (khung)|||3.2 — Giao tiếp: bối cảnh & rào cản (khung)',
   'Buổi 18, LO6/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 3 · Lesson 3.2 · Buổi 18 · LO6, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 3 · Lesson 3.2 · Session 18 · LO6, LO11 · Khung</span>
 <h2>Communication Skills — context &amp; barriers</h2>
 <ul>
-<li><strong>Buổi:</strong> 18.</li>
+<li><strong>Sessions:</strong> 18.</li>
 <li><strong>CLO/LO:</strong> LO6, LO11.</li>
-<li><strong>Nội dung FLM:</strong> "The Context of Communication; Barriers to Effective Communication." Tài liệu: College Success, Chapter 8.</li>
-<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
+<li><strong>FLM content:</strong> "The Context of Communication; Barriers to Effective Communication." Material: College Success, Chapter 8.</li>
+<li><strong>Note:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 3 · Bài 3.2 · Buổi 18 · LO6, LO11 · Khung</span>
@@ -762,15 +762,15 @@ const k32 = doc('ssa101-3-2-giao-tiep-boi-canh-rao-can', '3.2 — Communication:
 const k41 = doc('ssa101-4-1-hoc-truc-tuyen', '4.1 — Learning to Learn Online (khung)|||4.1 — Học trực tuyến hiệu quả (khung)',
   'Buổi 19-21, LO6/LO7/LO11. Khung — bắt buộc hoàn thành trước buổi 21, là nguồn đề Quiz 5%.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 4 · Lesson 4.1 · Buổi 19-21 · LO6, LO7, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 4 · Lesson 4.1 · Sessions 19-21 · LO6, LO7, LO11 · Khung</span>
 <h2>Learning to Learn Online</h2>
 ` + sachHocTrucTuyen + `
 <ul>
-<li><strong>Buổi:</strong> 19-21.</li>
-<li><strong>CLO/LO:</strong> LO6, LO11 (buổi 19-20); LO7, LO11 (buổi 21).</li>
-<li><strong>Nội dung FLM:</strong> "Who am I as an online learner? Who am I on my learning journey with? Who are my instructors?" — Parts 1-7 của khoá "Learning to Learn Online".</li>
-<li><strong>Related grade item:</strong> Quiz (5%, tuần 4-5) ra đề trực tiếp từ khoá này.</li>
-<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
+<li><strong>Sessions:</strong> 19-21.</li>
+<li><strong>CLO/LO:</strong> LO6, LO11 (sessions 19-20); LO7, LO11 (session 21).</li>
+<li><strong>FLM content:</strong> "Who am I as an online learner? Who am I on my learning journey with? Who are my instructors?" — Parts 1-7 of the course "Learning to Learn Online".</li>
+<li><strong>Related grade item:</strong> The quiz (5%, weeks 4-5) is taken directly from this course.</li>
+<li><strong>Note:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 4 · Bài 4.1 · Buổi 19-21 · LO6, LO7, LO11 · Khung</span>
@@ -789,14 +789,14 @@ const k41 = doc('ssa101-4-1-hoc-truc-tuyen', '4.1 — Learning to Learn Online (
 const k51 = doc('ssa101-5-1-thong-tin-hoc-lieu', '5.1 — Information Literacy (khung)|||5.1 — Năng lực thông tin (khung)',
   'Buổi 22-23, LO1-7/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 5 · Lesson 5.1 · Buổi 22-23 · LO7, LO11, LO1-LO7 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 5 · Lesson 5.1 · Sessions 22-23 · LO7, LO11, LO1-LO7 · Khung</span>
 <h2>Information Literacy</h2>
 ` + sachCollegeSuccess + `
 <ul>
-<li><strong>Buổi:</strong> 22-23.</li>
-<li><strong>CLO/LO:</strong> LO7, LO11 (buổi 22); LO1-LO7 (buổi 23, ôn tập tổng hợp).</li>
-<li><strong>Nội dung FLM:</strong> "Information Literacy. Discussion and Practice." Tài liệu: College Success, mục 7.7 "Information Literacy" của Chapter 7.</li>
-<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
+<li><strong>Sessions:</strong> 22-23.</li>
+<li><strong>CLO/LO:</strong> LO7, LO11 (session 22); LO1-LO7 (session 23, general review).</li>
+<li><strong>FLM content:</strong> "Information Literacy. Discussion and Practice." Material: College Success, section 7.7 "Information Literacy" of Chapter 7.</li>
+<li><strong>Note:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 5 · Bài 5.1 · Buổi 22-23 · LO7, LO11, LO1-LO7 · Khung</span>
@@ -814,13 +814,13 @@ const k51 = doc('ssa101-5-1-thong-tin-hoc-lieu', '5.1 — Information Literacy (
 const k52 = doc('ssa101-5-2-on-tap-quiz1', '5.2 — Review Session I & Quiz 1 (khung)|||5.2 — Ôn tập buổi I & Quiz 1 (khung)',
   'Buổi 24, LO8/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 5 · Lesson 5.2 · Buổi 24 · LO8, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 5 · Lesson 5.2 · Session 24 · LO8, LO11 · Khung</span>
 <h2>Review session I. Quiz 1</h2>
 <ul>
-<li><strong>Buổi:</strong> 24.</li>
+<li><strong>Sessions:</strong> 24.</li>
 <li><strong>CLO/LO:</strong> LO8, LO11.</li>
-<li><strong>Nội dung FLM:</strong> "Review session I. Quiz 1" — ôn tập College Success Chapter 1, 6, 3, 8 &amp; "Learning to Learn Online" Part 1-7.</li>
-<li><strong>Ghi chú:</strong> "Quiz 1" ở đây là hoạt động trong buổi học theo kế hoạch giảng dạy của FLM — khác với đầu điểm "Quiz (5%)" ở Mục 0.2 (cùng tên nhưng không chắc là cùng một bài kiểm tra; FLM không nói rõ, không đoán).</li>
+<li><strong>FLM content:</strong> "Review session I. Quiz 1" — review of College Success Chapters 1, 6, 3, 8 &amp; "Learning to Learn Online" Parts 1-7.</li>
+<li><strong>Note:</strong> "Quiz 1" here is an in-class activity in FLM's teaching plan — not the same as the grade item "Quiz (5%)" in Section 0.2 (same name, but it may not be the same test; FLM does not say, and we do not guess).</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 5 · Bài 5.2 · Buổi 24 · LO8, LO11 · Khung</span>
@@ -837,14 +837,14 @@ const k52 = doc('ssa101-5-2-on-tap-quiz1', '5.2 — Review Session I & Quiz 1 (k
 const k61 = doc('ssa101-6-1-ai-va-tri-thuc-so', '6.1 — AI & Digital Literacy (khung)|||6.1 — AI & Năng lực số (khung)',
   'Buổi 25-27, LO8/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 6 · Lesson 6.1 · Buổi 25-27 · LO8, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 6 · Lesson 6.1 · Sessions 25-27 · LO8, LO11 · Khung</span>
 <h2>AI and Digital Literacy</h2>
 ` + sachAiEthics + `
 <ul>
-<li><strong>Buổi:</strong> 25-27.</li>
+<li><strong>Sessions:</strong> 25-27.</li>
 <li><strong>CLO/LO:</strong> LO8, LO11.</li>
-<li><strong>Nội dung FLM:</strong> Nhập môn "AI and Ethics in Higher Education"; Digital Literacy là gì; AI Literacy; lợi ích &amp; hạn chế của AI; quyền riêng tư; AI hallucination; trách nhiệm giải trình của AI.</li>
-<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
+<li><strong>FLM content:</strong> Introduction to "AI and Ethics in Higher Education"; what Digital Literacy is; AI Literacy; benefits &amp; limits of AI; privacy; AI hallucination; accountability of AI.</li>
+<li><strong>Note:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 6 · Bài 6.1 · Buổi 25-27 · LO8, LO11 · Khung</span>
@@ -862,14 +862,14 @@ const k61 = doc('ssa101-6-1-ai-va-tri-thuc-so', '6.1 — AI & Digital Literacy (
 const k62 = doc('ssa101-6-2-dao-duc-dung-ai', '6.2 — Ethics of Using AI & Academic Integrity (khung)|||6.2 — Đạo đức dùng AI & Liêm chính học thuật (khung)',
   'Buổi 28-30, LO8/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 6 · Lesson 6.2 · Buổi 28-30 · LO8, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 6 · Lesson 6.2 · Sessions 28-30 · LO8, LO11 · Khung</span>
 <h2>Ethics of Using AI &amp; Academic Integrity</h2>
 ` + sachAiEthics + `
 <ul>
-<li><strong>Buổi:</strong> 28-30.</li>
+<li><strong>Sessions:</strong> 28-30.</li>
 <li><strong>CLO/LO:</strong> LO8, LO11.</li>
-<li><strong>Nội dung FLM:</strong> Hệ luỵ dùng AI; thách thức đạo đức; thiên lệch &amp; giám sát trong thuật toán AI; liêm chính học thuật dưới góc nhìn AI; đạo văn do công cụ AI; hiệu quả công cụ phát hiện AI.</li>
-<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
+<li><strong>FLM content:</strong> Consequences of using AI; ethical challenges; bias &amp; surveillance in AI algorithms; academic integrity from the AI perspective; plagiarism caused by AI tools; how well AI-detection tools work.</li>
+<li><strong>Note:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 6 · Bài 6.2 · Buổi 28-30 · LO8, LO11 · Khung</span>
@@ -887,14 +887,14 @@ const k62 = doc('ssa101-6-2-dao-duc-dung-ai', '6.2 — Ethics of Using AI & Acad
 const k63 = doc('ssa101-6-3-dung-ai-dung-cach-on-tap', '6.3 — Using AI to Help Your Learning & Review (khung)|||6.3 — Dùng AI hỗ trợ học tập & Ôn tập (khung)',
   'Buổi 31-33, LO9/LO11/LO8-9. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 6 · Lesson 6.3 · Buổi 31-33 · LO9, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 6 · Lesson 6.3 · Sessions 31-33 · LO9, LO11 · Khung</span>
 <h2>How to use AI to Help, Not Hinder, Your Learning — Review session II</h2>
 ` + sachAiEthics + `
 <ul>
-<li><strong>Buổi:</strong> 31-33.</li>
-<li><strong>CLO/LO:</strong> LO9, LO11 (buổi 31-32); LO8-LO9 (buổi 33, ôn tập).</li>
-<li><strong>Nội dung FLM:</strong> "How to use AI to Help, Not Hinder, Your Learning"; buổi 33 là "Review session II" ôn lại "AI and Ethics in Higher Education: Session I".</li>
-<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
+<li><strong>Sessions:</strong> 31-33.</li>
+<li><strong>CLO/LO:</strong> LO9, LO11 (sessions 31-32); LO8-LO9 (session 33, review).</li>
+<li><strong>FLM content:</strong> "How to use AI to Help, Not Hinder, Your Learning"; session 33 is "Review session II", a review of "AI and Ethics in Higher Education: Session I".</li>
+<li><strong>Note:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 6 · Bài 6.3 · Buổi 31-33 · LO9, LO11 · Khung</span>
@@ -912,14 +912,14 @@ const k63 = doc('ssa101-6-3-dung-ai-dung-cach-on-tap', '6.3 — Using AI to Help
 const k71 = doc('ssa101-7-1-du-an-p2', '7.1 — Project Part 2: Application to practice (khung)|||7.1 — Đồ án Phần 2: Áp dụng vào thực tiễn (khung)',
   'Buổi 34-36, LO6/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 7 · Lesson 7.1 · Buổi 34-36 · LO6, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 7 · Lesson 7.1 · Sessions 34-36 · LO6, LO11 · Khung</span>
 <h2>Project Part 2 — Application of knowledge to practice</h2>
 <ul>
-<li><strong>Buổi:</strong> 34-36.</li>
+<li><strong>Sessions:</strong> 34-36.</li>
 <li><strong>CLO/LO:</strong> LO6, LO11.</li>
-<li><strong>Nội dung FLM:</strong> "Part2 Project - Application of knowledge to practice" — soát tiến độ giữa đồ án &amp; chuẩn bị cho giai đoạn cuối, theo Project Guidelines.</li>
+<li><strong>FLM content:</strong> "Part2 Project - Application of knowledge to practice" — mid-project progress check &amp; preparation for the final stage, following the Project Guidelines.</li>
 <li><strong>Related grade item:</strong> Project Part 2 - Project Execution (20%, tuần 7).</li>
-<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
+<li><strong>Note:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 7 · Bài 7.1 · Buổi 34-36 · LO6, LO11 · Khung</span>
@@ -937,14 +937,14 @@ const k71 = doc('ssa101-7-1-du-an-p2', '7.1 — Project Part 2: Application to p
 const k81 = doc('ssa101-8-1-tu-duy-phan-tich', '8.1 — Analytical Thinking (khung)|||8.1 — Tư duy phân tích (khung)',
   'Buổi 37-39, LO10/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.1 · Buổi 37-39 · LO10, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.1 · Sessions 37-39 · LO10, LO11 · Khung</span>
 <h2>Thinking Skills for the Digital Age — Analytical Thinking</h2>
 ` + sachCollegeSuccess + `
 <ul>
-<li><strong>Buổi:</strong> 37-39.</li>
+<li><strong>Sessions:</strong> 37-39.</li>
 <li><strong>CLO/LO:</strong> LO10, LO11.</li>
-<li><strong>Nội dung FLM:</strong> "What thinking means; Analytical Thinking. Discussion and Practice." Tài liệu: College Success, Chapter 7.</li>
-<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
+<li><strong>FLM content:</strong> "What thinking means; Analytical Thinking. Discussion and Practice." Material: College Success, Chapter 7.</li>
+<li><strong>Note:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 8 · Bài 8.1 · Buổi 37-39 · LO10, LO11 · Khung</span>
@@ -962,14 +962,14 @@ const k81 = doc('ssa101-8-1-tu-duy-phan-tich', '8.1 — Analytical Thinking (khu
 const k82 = doc('ssa101-8-2-tu-duy-sang-tao', '8.2 — Creative Thinking (khung)|||8.2 — Tư duy sáng tạo (khung)',
   'Buổi 40-42, LO10/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.2 · Buổi 40-42 · LO10, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.2 · Sessions 40-42 · LO10, LO11 · Khung</span>
 <h2>Creative thinking</h2>
 ` + sachCollegeSuccess + `
 <ul>
-<li><strong>Buổi:</strong> 40-42.</li>
+<li><strong>Sessions:</strong> 40-42.</li>
 <li><strong>CLO/LO:</strong> LO10, LO11.</li>
-<li><strong>Nội dung FLM:</strong> "Creative thinking. Discussion and Practice." Tài liệu: College Success, Chapter 7.</li>
-<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
+<li><strong>FLM content:</strong> "Creative thinking. Discussion and Practice." Material: College Success, Chapter 7.</li>
+<li><strong>Note:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 8 · Bài 8.2 · Buổi 40-42 · LO10, LO11 · Khung</span>
@@ -987,14 +987,14 @@ const k82 = doc('ssa101-8-2-tu-duy-sang-tao', '8.2 — Creative Thinking (khung)
 const k83 = doc('ssa101-8-3-tu-duy-phan-bien', '8.3 — Critical Thinking (khung)|||8.3 — Tư duy phản biện (khung)',
   'Buổi 43-45, LO10/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.3 · Buổi 43-45 · LO10, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.3 · Sessions 43-45 · LO10, LO11 · Khung</span>
 <h2>Critical thinking</h2>
 ` + sachCollegeSuccess + `
 <ul>
-<li><strong>Buổi:</strong> 43-45.</li>
+<li><strong>Sessions:</strong> 43-45.</li>
 <li><strong>CLO/LO:</strong> LO10, LO11.</li>
-<li><strong>Nội dung FLM:</strong> "Critical thinking. Discussion and Practice." Tài liệu: College Success, Chapter 7.</li>
-<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
+<li><strong>FLM content:</strong> "Critical thinking. Discussion and Practice." Material: College Success, Chapter 7.</li>
+<li><strong>Note:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 8 · Bài 8.3 · Buổi 43-45 · LO10, LO11 · Khung</span>
@@ -1012,14 +1012,14 @@ const k83 = doc('ssa101-8-3-tu-duy-phan-bien', '8.3 — Critical Thinking (khung
 const k84 = doc('ssa101-8-4-giai-quyet-van-de', '8.4 — Problem-Solving (khung)|||8.4 — Giải quyết vấn đề (khung)',
   'Buổi 46-48, LO10/LO11. Khung. ⚠️ Buổi 48: FLM ghi tài liệu "chapter 5" khác cụm buổi 37-51 còn lại (chapter 7).',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.4 · Buổi 46-48 · LO10, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.4 · Sessions 46-48 · LO10, LO11 · Khung</span>
 <h2>Problem-Solving</h2>
 ` + sachCollegeSuccess + `
 <ul>
-<li><strong>Buổi:</strong> 46-48.</li>
+<li><strong>Sessions:</strong> 46-48.</li>
 <li><strong>CLO/LO:</strong> LO10, LO11.</li>
-<li><strong>Nội dung FLM:</strong> "Problem - Solving. Discussion and Practice." Tài liệu: College Success, Chapter 7 (buổi 46-47).</li>
-<li><strong>⚠️ Buổi 48:</strong> FLM ghi tài liệu là <strong>"College Success, chapter 5"</strong> — khác các buổi 37-51 còn lại đều là chapter 7. Nhiều khả năng FLM gõ nhầm; chúng tôi giữ nguyên như FLM công bố, KHÔNG tự sửa.</li>
+<li><strong>FLM content:</strong> "Problem - Solving. Discussion and Practice." Material: College Success, Chapter 7 (sessions 46-47).</li>
+<li><strong>⚠️ Session 48:</strong> FLM gives the material as <strong>"College Success, chapter 5"</strong> — unlike the other sessions from 37 to 51, which are all chapter 7. This is most likely a typo by FLM; we keep it as FLM publishes it and do NOT correct it ourselves.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 8 · Bài 8.4 · Buổi 46-48 · LO10, LO11 · Khung</span>
@@ -1037,14 +1037,14 @@ const k84 = doc('ssa101-8-4-giai-quyet-van-de', '8.4 — Problem-Solving (khung)
 const k85 = doc('ssa101-8-5-metacognition-on-tap', '8.5 — Metacognition & Review Session III (khung)|||8.5 — Siêu nhận thức & Ôn tập buổi III (khung)',
   'Buổi 49-51, LO10/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.5 · Buổi 49-51 · LO10, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.5 · Sessions 49-51 · LO10, LO11 · Khung</span>
 <h2>Metacognition — Review session III</h2>
 ` + sachCollegeSuccess + `
 <ul>
-<li><strong>Buổi:</strong> 49-51.</li>
+<li><strong>Sessions:</strong> 49-51.</li>
 <li><strong>CLO/LO:</strong> LO10, LO11.</li>
-<li><strong>Nội dung FLM:</strong> "Metacognition. Discussion and Practice"; buổi 51 là "Discussion and Practice. Review session III" — ôn lại Chapter 7. Tài liệu: College Success, Chapter 7.</li>
-<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
+<li><strong>FLM content:</strong> "Metacognition. Discussion and Practice"; session 51 is "Discussion and Practice. Review session III" — a review of Chapter 7. Material: College Success, Chapter 7.</li>
+<li><strong>Note:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 8 · Bài 8.5 · Buổi 49-51 · LO10, LO11 · Khung</span>
@@ -1062,14 +1062,14 @@ const k85 = doc('ssa101-8-5-metacognition-on-tap', '8.5 — Metacognition & Revi
 const k91 = doc('ssa101-9-1-progress-test', '9.1 — Individual Progress Test (khung)|||9.1 — Kiểm tra tiến độ cá nhân (khung)',
   'Buổi 52-54, LO1-10/LO1-11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 9 · Lesson 9.1 · Buổi 52-54 · LO1-10, LO1-11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 9 · Lesson 9.1 · Sessions 52-54 · LO1-10, LO1-11 · Khung</span>
 <h2>Individual Progress Test</h2>
 <ul>
-<li><strong>Buổi:</strong> 52-54.</li>
-<li><strong>CLO/LO:</strong> LO1-10 (buổi 52-53); LO1-11 (buổi 54).</li>
-<li><strong>Nội dung FLM:</strong> "Individual Progress Test" — ôn lại toàn bộ tài liệu đã học; viết bài phản tư (learning reflection).</li>
+<li><strong>Sessions:</strong> 52-54.</li>
+<li><strong>CLO/LO:</strong> LO1-10 (sessions 52-53); LO1-11 (session 54).</li>
+<li><strong>FLM content:</strong> "Individual Progress Test" — review everything studied so far; write a learning reflection.</li>
 <li><strong>Related grade item:</strong> Individual Progress Test (10%, tuần 9, 60-90').</li>
-<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
+<li><strong>Note:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 9 · Bài 9.1 · Buổi 52-54 · LO1-10, LO1-11 · Khung</span>
@@ -1087,14 +1087,14 @@ const k91 = doc('ssa101-9-1-progress-test', '9.1 — Individual Progress Test (k
 const k101 = doc('ssa101-10-1-du-an-p3', '10.1 — Project Part 3: Presentation & Final Report (khung)|||10.1 — Đồ án Phần 3: Thuyết trình & báo cáo cuối (khung)',
   'Buổi 55-58, LO1-11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 10 · Lesson 10.1 · Buổi 55-58 · LO1-11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 10 · Lesson 10.1 · Sessions 55-58 · LO1-11 · Khung</span>
 <h2>Group Project Part 3 — Presentation &amp; Final report</h2>
 <ul>
-<li><strong>Buổi:</strong> 55-58.</li>
+<li><strong>Sessions:</strong> 55-58.</li>
 <li><strong>CLO/LO:</strong> LO1-11.</li>
-<li><strong>Nội dung FLM:</strong> "Group Project Part 3: Presentation &amp; Final report of group project" — chuẩn bị &amp; thuyết trình báo cáo nhóm cuối kỳ.</li>
+<li><strong>FLM content:</strong> "Group Project Part 3: Presentation &amp; Final report of group project" — prepare &amp; present the final group report.</li>
 <li><strong>Related grade item:</strong> Project Part 3 - Final Report & Presentation (20%, tuần 10).</li>
-<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
+<li><strong>Note:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 10 · Bài 10.1 · Buổi 55-58 · LO1-11 · Khung</span>
@@ -1112,14 +1112,14 @@ const k101 = doc('ssa101-10-1-du-an-p3', '10.1 — Project Part 3: Presentation 
 const k102 = doc('ssa101-10-2-on-thi-cuoi-ky', '10.2 — Final exam revision (khung)|||10.2 — Ôn tập & chuẩn bị thi cuối kỳ (khung)',
   'Buổi 59-60, LO1-10. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 10 · Lesson 10.2 · Buổi 59-60 · LO1-10 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 10 · Lesson 10.2 · Sessions 59-60 · LO1-10 · Khung</span>
 <h2>Revise course content and prepare for the final examination</h2>
 <ul>
-<li><strong>Buổi:</strong> 59-60.</li>
+<li><strong>Sessions:</strong> 59-60.</li>
 <li><strong>CLO/LO:</strong> LO1-10.</li>
-<li><strong>Nội dung FLM:</strong> Buổi 59 tiếp tục "Group Project Part 3 (cont)" + phản tư; buổi 60 "Revise course content and prepare for the final examination."</li>
+<li><strong>FLM content:</strong> Session 59 continues "Group Project Part 3 (cont)" + reflection; session 60 "Revise course content and prepare for the final examination."</li>
 <li><strong>Related grade item:</strong> Final Exam (25%, 60', 50 câu trắc nghiệm, LO1-LO10).</li>
-<li><strong>Ghi chú:</strong> Outline only; the full lesson will be added later.</li>
+<li><strong>Note:</strong> Outline only; the full lesson will be added later.</li>
 </ul>
 <p><em>Source: FLM · Syllabus 13785.</em></p>`,
     `<span class="eyebrow">SSA101 · Chương 10 · Bài 10.2 · Buổi 59-60 · LO1-10 · Khung</span>

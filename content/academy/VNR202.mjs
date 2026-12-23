@@ -61,7 +61,7 @@ export default {
 <table>
 <thead><tr><th>Syllabus</th><th>Era</th><th>This course</th></tr></thead>
 <tbody>
-<tr><td><strong>Chương nhập môn</strong></td><td>object, purpose, method</td><td>Chapter 1</td></tr>
+<tr><td><strong>Introductory chapter</strong></td><td>object, purpose, method</td><td>Chapter 1</td></tr>
 <tr><td><strong>Chương 1</strong></td><td>1930-1945 · founding &amp; rise to power</td><td>Chapter 2</td></tr>
 <tr><td><strong>Chương 2</strong></td><td>1945-1975 · two resistance wars</td><td>Chapter 3</td></tr>
 <tr><td><strong>Chương 3</strong></td><td>1975-2018 · transition to socialism &amp; Doi Moi</td><td>Chapter 4</td></tr>
@@ -215,7 +215,7 @@ FR ≥ 5 ✓ nhưng Thi cuối = 3.5 < 4 → <strong>TRƯỢT</strong> ở cổn
 <h2>Read primary sources, organize with a timeline</h2>
 <p class="lead">Not a coding course — your "tools" are reliable sources and a way to organize dates. A <em>timeline</em> is the single most useful study aid: it turns a jumble of events into a clear sequence of causes and results.</p>
 <div class="lz-flow">
-  <div class="lz-step"><div class="lz-k">Primary</div><div class="lz-t">Party documents</div><div class="lz-d">Văn kiện Đảng toàn tập</div></div>
+  <div class="lz-step"><div class="lz-k">Primary</div><div class="lz-t">Party documents</div><div class="lz-d">Complete Collection of Party Documents (Văn kiện Đảng toàn tập)</div></div>
   <div class="lz-step"><div class="lz-k">Official</div><div class="lz-t">History portals</div><div class="lz-d">tulieuvankien.dangcongsan.vn</div></div>
   <div class="lz-step"><div class="lz-k">Organize</div><div class="lz-t">Timeline / mind map</div><div class="lz-d">sequence the three eras</div></div>
   <div class="lz-step"><div class="lz-k">Cite</div><div class="lz-t">Zotero</div><div class="lz-d">manage references</div></div>

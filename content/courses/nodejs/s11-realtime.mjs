@@ -117,11 +117,11 @@ server.listen(<span class="tok-num">3001</span>);</code></pre>
 
 <a class="link-card codelab" href="/code-lab/socket-io${REF}#module-936" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 936 — WebSockets &amp; Realtime Fundamentals</span><span class="lc-sub">10 bài tập: bắt tay, khung tin, và vòng đời một kết nối.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 936 — WebSockets &amp; Realtime Fundamentals</span><span class="lc-sub">10 exercises: the handshake, message frames, and the life of a connection.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/nodejs-express${REF}#module-614" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 614 — WebSocket and Real-Time Communication</span><span class="lc-sub">10 bài tập: WebSocket trong một API Express thật.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 614 — WebSocket and Real-Time Communication</span><span class="lc-sub">10 exercises: WebSocket inside a real Express API.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/api-design/learn?lessonSlug=api-10-3-realtime" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -372,11 +372,11 @@ socket.on(<span class="tok-str">'thread:join'</span>, (id, ack) =&gt; {
 
 <a class="link-card codelab" href="/code-lab/socket-io${REF}#module-939" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 939 — Rooms &amp; Namespaces</span><span class="lc-sub">10 bài tập: mô hình địa chỉ của realtime.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 939 — Rooms &amp; Namespaces</span><span class="lc-sub">10 exercises: the addressing model of realtime.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/socket-io${REF}#module-940" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 940 — Broadcasting &amp; Acknowledgements</span><span class="lc-sub">10 bài tập: phát tin đúng phạm vi và chờ xác nhận.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 940 — Broadcasting &amp; Acknowledgements</span><span class="lc-sub">10 exercises: broadcasting to the right scope and waiting for acknowledgements.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/socket-io/learn?lessonSlug=io-3-4-broadcast" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -615,11 +615,11 @@ tự kết nối lại sau 1.053ms | id MỚI: eUE1ya (cũ: JBrWhg)
 
 <a class="link-card codelab" href="/code-lab/socket-io${REF}#module-941" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 941 — Authentication &amp; Middleware</span><span class="lc-sub">10 bài tập: xác thực lúc bắt tay và kiểm quyền mỗi sự kiện.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 941 — Authentication &amp; Middleware</span><span class="lc-sub">10 exercises: authenticating at the handshake and checking permission on every event.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/socket-io${REF}#module-944" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 944 — Reconnection &amp; Reliability</span><span class="lc-sub">10 bài tập: mất mạng, kết nối lại, và bù phần đã lỡ.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 944 — Reconnection &amp; Reliability</span><span class="lc-sub">10 exercises: losing the network, reconnecting, and recovering what was missed.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/socket-io/learn?lessonSlug=io-1-3-reconnect" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -857,11 +857,11 @@ ws.send(payload);</code></pre>
 
 <a class="link-card codelab" href="/code-lab/socket-io${REF}#module-942" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 942 — Scaling with the Redis Adapter</span><span class="lc-sub">10 bài tập: phát tin xuyên tiến trình và bài toán sticky session.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 942 — Scaling with the Redis Adapter</span><span class="lc-sub">10 exercises: broadcasting across processes and the sticky-session problem.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/socket-io${REF}#module-947" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 947 — Production Patterns &amp; Security</span><span class="lc-sub">10 bài tập: chạy realtime thật trên nhiều tiến trình.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 947 — Production Patterns &amp; Security</span><span class="lc-sub">10 exercises: running realtime for real on several processes.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/socket-io/learn?lessonSlug=io-5-1-vi-sao" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>

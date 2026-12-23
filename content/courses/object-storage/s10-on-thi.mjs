@@ -30,7 +30,7 @@ export default {
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">This repo: 331 lines of r2.ts + 291 lines of upload.service.ts</span><span class="lz-lnote">Your numbers will differ. The lazy-init and wrapper patterns still hold</span></div>
 <div class="lz-layer"><span class="lz-lname">R2 versus S3 differs by 46× at 10 TB/month of egress</span><span class="lz-lnote">The exact figure depends on the scenario. Measure it on your own repo</span></div>
-<div class="lz-layer"><span class="lz-lname">Cache hit ratio ~95% cho immutable assets</span><span class="lz-lnote">Your number depends on your traffic pattern</span></div>
+<div class="lz-layer"><span class="lz-lname">Cache hit ratio ~95% for immutable assets</span><span class="lz-lnote">Your number depends on your traffic pattern</span></div>
 </div>
 
 <h3>Column C — ALWAYS WRONG</h3>

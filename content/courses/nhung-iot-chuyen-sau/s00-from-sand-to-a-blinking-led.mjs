@@ -4760,39 +4760,39 @@ void loop() {}</code></pre>
 </ul>
 <a class="link-card" href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">
   <span class="lc-ico">🔌</span>
-  <span class="lc-body"><span class="lc-title">Wokwi — new Arduino UNO project</span><span class="lc-sub">Dán sketch thanh ghi PORTB và đọc sizeof(int) = 2 ngay trên trình duyệt, không cần đăng nhập.</span></span>
+  <span class="lc-body"><span class="lc-title">Wokwi — new Arduino UNO project</span><span class="lc-sub">Paste the PORTB register sketch and read sizeof(int) = 2 right in the browser, no login needed.</span></span>
 </a>
 <a class="link-card" href="https://wokwi.com/projects/new/esp32" target="_blank" rel="noopener">
   <span class="lc-ico">📡</span>
-  <span class="lc-body"><span class="lc-title">Wokwi — new ESP32 project</span><span class="lc-sub">Chạy sketch in thông tin chip và nối Wi-Fi giả Wokwi-GUEST để thấy ESP32 khác UNO thế nào.</span></span>
+  <span class="lc-body"><span class="lc-title">Wokwi — new ESP32 project</span><span class="lc-sub">Run the sketch that prints chip information and joins the simulated Wokwi-GUEST Wi-Fi to see how the ESP32 differs from the UNO.</span></span>
 </a>
 <a class="link-card" href="https://docs.wokwi.com/guides/esp32-wifi" target="_blank" rel="noopener">
   <span class="lc-ico">📘</span>
-  <span class="lc-body"><span class="lc-title">Wokwi — Wi-Fi guide for the ESP32</span><span class="lc-sub">Giải thích mạng Wi-Fi mô phỏng, cách nối và giới hạn của nó.</span></span>
+  <span class="lc-body"><span class="lc-title">Wokwi — Wi-Fi guide for the ESP32</span><span class="lc-sub">Explains the simulated Wi-Fi network, how to connect, and its limits.</span></span>
 </a>
 <a class="link-card" href="https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf" target="_blank" rel="noopener">
   <span class="lc-ico">📄</span>
-  <span class="lc-body"><span class="lc-title">ATmega328P datasheet (Microchip)</span><span class="lc-sub">Tài liệu gốc của chip UNO: bộ nhớ, địa chỉ thanh ghi như PORTB, Timer0, thời gian đáp ứng ngắt.</span></span>
+  <span class="lc-body"><span class="lc-title">ATmega328P datasheet (Microchip)</span><span class="lc-sub">The original document of the UNO's chip: memories, register addresses such as PORTB, Timer0, interrupt response time.</span></span>
 </a>
 <a class="link-card" href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32/" target="_blank" rel="noopener">
   <span class="lc-ico">📗</span>
-  <span class="lc-body"><span class="lc-title">ESP-IDF Programming Guide for the ESP32 (Espressif)</span><span class="lc-sub">Tài liệu chính thức: lõi, bộ nhớ, FreeRTOS, Wi-Fi của ESP32.</span></span>
+  <span class="lc-body"><span class="lc-title">ESP-IDF Programming Guide for the ESP32 (Espressif)</span><span class="lc-sub">Official documentation: cores, memory, FreeRTOS and Wi-Fi of the ESP32.</span></span>
 </a>
 <a class="link-card" href="https://docs.arduino.cc/hardware/uno-rev3/" target="_blank" rel="noopener">
   <span class="lc-ico">🧰</span>
-  <span class="lc-body"><span class="lc-title">Arduino UNO R3 — hardware documentation</span><span class="lc-sub">Sơ đồ chân và thông số bo UNO R3 trên trang chính thức của Arduino.</span></span>
+  <span class="lc-body"><span class="lc-title">Arduino UNO R3 — hardware documentation</span><span class="lc-sub">Pinout and specifications of the UNO R3 board on Arduino's official page.</span></span>
 </a>
 <a class="link-card" href="/courses/computer-organization-and-architecture">
   <span class="lc-ico">🏛️</span>
-  <span class="lc-body"><span class="lc-title">CEA201 — Computer Organization and Architecture (Academy)</span><span class="lc-sub">Đọc thêm về CPU, bộ nhớ, cache và MMU để đào sâu phần "MCU khác MPU".</span></span>
+  <span class="lc-body"><span class="lc-title">CEA201 — Computer Organization and Architecture (Academy)</span><span class="lc-sub">Further reading on the CPU, memory, cache and MMU, to go deeper into "how an MCU differs from an MPU".</span></span>
 </a>
 <a class="link-card" href="/courses/internet-of-things/learn?lessonSlug=iot102-nang-cao">
   <span class="lc-ico">🚀</span>
-  <span class="lc-body"><span class="lc-title">IOT102 A.1 — Where to go next: ESP32, power and edge AI</span><span class="lc-sub">Gợi ý nâng cấp từ UNO sang ESP32 mà bài này đã đặt vào bản đồ chip.</span></span>
+  <span class="lc-body"><span class="lc-title">IOT102 A.1 — Where to go next: ESP32, power and edge AI</span><span class="lc-sub">Advice on upgrading from the UNO to the ESP32, which this lesson has already placed on the chip map.</span></span>
 </a>
 <a class="link-card" href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-0-4-lab">
   <span class="lc-ico">➡️</span>
-  <span class="lc-body"><span class="lc-title">Next: Lab chapter 0 and Project milestone 0</span><span class="lc-sub">Tự tay áp dụng bản đồ chip vào đề tài dự án của bạn.</span></span>
+  <span class="lc-body"><span class="lc-title">Next: Lab chapter 0 and Project milestone 0</span><span class="lc-sub">Apply the chip map to your own project topic.</span></span>
 </a>
 </div>
 <div class="ml-vi">

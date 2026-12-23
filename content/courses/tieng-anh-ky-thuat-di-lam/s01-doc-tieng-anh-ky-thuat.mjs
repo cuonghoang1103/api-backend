@@ -24,7 +24,7 @@ idempotent (e.g. POST) are never retried, even when retries are enabled.
 
 Deprecated: the "timeout" option (in seconds) is deprecated since 2.0 and will be
 removed in 3.0. Use timeoutMs.
-`, 'Mẫu dựng lại theo văn phong tài liệu thật — thư viện "labflow-client" là hư cấu.');
+`, 'A sample rebuilt in the style of real documentation — the library "labflow-client" is fictional.|||Mẫu dựng lại theo văn phong tài liệu thật — thư viện "labflow-client" là hư cấu.');
 
 const L11 = (en) => `
 <div class="${en ? 'ml-en' : 'ml-vi'}">
@@ -150,7 +150,7 @@ Web server failed to start. Port 8080 was already in use.
 Action:
 
 Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
-`, 'Spring Boot — câu chữ thật của FailureAnalyzer.');
+`, 'Spring Boot — the real wording of FailureAnalyzer.|||Spring Boot — câu chữ thật của FailureAnalyzer.');
 
 const MAU_STACK = mau(`
 org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' ...
@@ -160,7 +160,7 @@ Caused by: org.hibernate.exception.JDBCConnectionException: Unable to open JDBC 
     ... 40 more
 Caused by: org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname
 and port are correct and that the postmaster is accepting TCP/IP connections.
-`, 'Stack trace Spring Boot + PostgreSQL, đã rút gọn các dòng "at …".');
+`, 'A Spring Boot + PostgreSQL stack trace, with the "at …" lines shortened.|||Stack trace Spring Boot + PostgreSQL, đã rút gọn các dòng "at …".');
 
 const MAU_ISSUE = mau(`
 #1482  Requests time out after upgrading to 2.3.0          [bug] [regression] [status: confirmed]
@@ -183,7 +183,7 @@ const MAU_ISSUE = mau(`
   Fixed in #1490. The fix will be backported to 2.3.x and released in 2.3.1.
 
   -- maint-li closed this as completed in #1490
-`, 'Luồng issue mẫu dựng lại theo GitHub — thư viện hư cấu.');
+`, 'A sample issue thread rebuilt in GitHub style — the library is fictional.|||Luồng issue mẫu dựng lại theo GitHub — thư viện hư cấu.');
 
 const MAU_RELEASE = mau(`
 labflow-client 3.0.0
@@ -204,7 +204,7 @@ labflow-client 3.0.0
 
 ⬆ Dependency upgrades
 - Upgrade to undici 7.2.0
-`, 'Release notes mẫu dựng lại theo cấu trúc thật (Spring Boot, Node, React đều chia mục gần như vậy).');
+`, 'Sample release notes rebuilt with the real structure (Spring Boot, Node and React all use nearly these sections).|||Release notes mẫu dựng lại theo cấu trúc thật (Spring Boot, Node, React đều chia mục gần như vậy).');
 
 const L12 = (en) => `
 <div class="${en ? 'ml-en' : 'ml-vi'}">
@@ -315,7 +315,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted
 as described in BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all capitals,
 as shown here.
-`, 'Câu khai báo chuẩn theo RFC 8174 — nhiều đặc tả, API và tài liệu giao tiếp hệ thống mở đầu bằng đúng câu này.');
+`, 'The standard statement from RFC 8174 — many specifications, APIs and system-interface documents open with exactly this sentence.|||Câu khai báo chuẩn theo RFC 8174 — nhiều đặc tả, API và tài liệu giao tiếp hệ thống mở đầu bằng đúng câu này.');
 
 const MAU_SPEC = mau(`
 LabFlow — Software Requirements Specification
@@ -332,7 +332,7 @@ LabFlow — Software Requirements Specification
 4.3.7 The reservation list MAY be exported (CSV, Excel, etc.).
 4.3.8 The search must be fast and user-friendly.
 4.3.9 Please be noted that cancelled reservations are handled as same as before.
-`, 'Spec mẫu dựng cho bài (dự án LabFlow), cố ý cài chỗ mơ hồ — giống bản nháp thật khách hay gửi.');
+`, 'A sample spec made for this lesson (the LabFlow project), with vague spots planted on purpose — like the real drafts clients send.|||Spec mẫu dựng cho bài (dự án LabFlow), cố ý cài chỗ mơ hồ — giống bản nháp thật khách hay gửi.');
 
 const L13 = (en) => `
 <div class="${en ? 'ml-en' : 'ml-vi'}">

@@ -15,6 +15,7 @@
  * content/academy, so the deploy seed loop (content/academy/*.mjs) never
  * mistakes these modules for course specs.
  */
+import { altCuaChuThich, dongChuThich } from '../../courses/_chung/chu-thich-slide.mjs';
 export const CDN = 'https://media.cuongthai.com/images/academy/SWR302/v1';
 
 const W = 1500, H = 1125; // every deck is 4:3 rendered at 150 dpi
@@ -69,8 +70,8 @@ export function slide(deck, n, title, en, vi) {
   const d = DECKS[deck];
   if (!d) throw new Error(`unknown deck ${deck}`);
   if (n < 1 || n > d.total) throw new Error(`${deck} has ${d.total} slides, got ${n}`);
-  return `<div class="anh-slide"><img src="${img(deck, n)}" alt="${attr(`${d.code} slide ${n}: ${title}`)}" loading="lazy" width="${d.w}" height="${d.h}" />` +
-    `<p class="chu-thich">📖 <strong>${d.code}</strong> · slide ${n}/${d.total} — ${title}</p></div>\n` +
+  return `<div class="anh-slide"><img src="${img(deck, n)}" alt="${attr(`${d.code} slide ${n}: ${altCuaChuThich(title, `${deck} ${n}`)}`)}" loading="lazy" width="${d.w}" height="${d.h}" />` +
+    `${dongChuThich(`📖 <strong>${d.code}</strong> · slide ${n}/${d.total} — `, title, `${deck} ${n}`)}</div>\n` +
     `<div class="ml-en">${en}</div>\n<div class="ml-vi">${vi}</div>`;
 }
 

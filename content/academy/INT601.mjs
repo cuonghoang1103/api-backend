@@ -46,7 +46,7 @@ export default {
 
 <h3>The system in one picture — client / server / database</h3>
 <div class="lz-flow">
-  <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">React SPA (browser)</div><div class="lz-d">Vite · axios · UI đặt lịch</div></div>
+  <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">React SPA (browser)</div><div class="lz-d">Vite · axios · booking UI</div></div>
   <div class="lz-step"><div class="lz-k">2</div><div class="lz-t">Spring Boot REST API</div><div class="lz-d">Controller→Service→Repository · JWT</div></div>
   <div class="lz-step"><div class="lz-k">3</div><div class="lz-t">PostgreSQL</div><div class="lz-d">users · doctors · slots · appointments</div></div>
 </div>

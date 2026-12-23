@@ -82,7 +82,7 @@ const sachIllustratorPdf =
   '<span class="sach-phu">Adobe &middot; 2019</span>' +
   '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Reference|||Tham khảo</span><span class="sach-nhan mien-phi">Free|||Miễn phí</span></span>' +
   '</span>' +
-  '<span class="sach-nut">Tải PDF →</span>' +
+  '<span class="sach-nut">Download PDF →|||Tải PDF →</span>' +
   '</a></div>';
 
 const sachInDesignPdf =
@@ -94,7 +94,7 @@ const sachInDesignPdf =
   '<span class="sach-phu">Adobe &middot; 2019</span>' +
   '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Reference|||Tham khảo</span><span class="sach-nhan mien-phi">Free|||Miễn phí</span></span>' +
   '</span>' +
-  '<span class="sach-nut">Tải PDF →</span>' +
+  '<span class="sach-nut">Download PDF →|||Tải PDF →</span>' +
   '</a></div>';
 
 const sachPhotoshopPdf =
@@ -106,7 +106,7 @@ const sachPhotoshopPdf =
   '<span class="sach-phu">Adobe &middot; 2019</span>' +
   '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Reference|||Tham khảo</span><span class="sach-nhan mien-phi">Free|||Miễn phí</span></span>' +
   '</span>' +
-  '<span class="sach-nut">Tải PDF →</span>' +
+  '<span class="sach-nut">Download PDF →|||Tải PDF →</span>' +
   '</a></div>';
 
 // ─────────────────────────────────────────────────────────────────────────

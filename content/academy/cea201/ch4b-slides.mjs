@@ -468,7 +468,7 @@ export default {
 <tr><td><code>0x00018000</code></td><td>00000000000000011 · 000000000 · 000000</td><td>0x03</td><td><strong>0</strong></td></tr>
 </table>
 <p class="dap-an">✅ Answer: the two addresses differ by 0x8000 = 32768 = exactly the cache size, so their <em>line</em> fields are identical (both 0) while their <em>tags</em> differ (0x02 versus 0x03). Alternating between them produces a miss <strong>every single access</strong>, on a cache that has 511 empty lines. Verified with python3 by splitting each address and rebuilding it from (tag, line, offset).</p>
-<p class="nhan">Đo THẬT bằng C · Measured, not asserted</p>
+<p class="nhan">Measured in C, not asserted</p>
 <pre>/* 24 luồng đọc, cách nhau STRIDE byte. Dữ liệu thật chỉ 24 × 4 byte. */
 for (long it = 0; it &lt; ITER; it++) {
     long off = (it &amp; 15) * 4;

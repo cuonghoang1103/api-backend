@@ -315,7 +315,7 @@ const c5 = doc('pru213-5-1-build-debug', '5.1 — Animation, building a game & d
 <li><strong>Nothing happens on collision</strong> — missing Rigidbody, or a Collider is/ isn't a trigger, or tags don't match.</li>
 <li><strong>Read the Console</strong> — <code>Debug.Log</code> your values; the error's stack trace names the line.</li>
 </ul>
-<div class="callout"><span class="badge">★ Đồ án</span> Ghép tất cả: player di chuyển (Ch2) + physics/nhặt đồ (Ch3) + input/UI điểm &amp; restart (Ch4) + animation &amp; GameManager (Ch5) = một game nhỏ hoàn chỉnh. Bắt đầu nhỏ, chơi thử liên tục.</div>`,
+<div class="callout"><span class="badge">★ Project</span> Put it all together: player movement (Ch2) + physics/picking up items (Ch3) + input/score UI &amp; restart (Ch4) + animation &amp; GameManager (Ch5) = one small complete game. Start small, playtest all the time.</div>`,
     `<span class="eyebrow">PRU213 · Chương 5 · Bài 5.1</span>
 <h2>Animation, dựng game &amp; debug</h2>
 <h3>Animation</h3>

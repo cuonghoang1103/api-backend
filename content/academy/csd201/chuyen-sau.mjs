@@ -58,14 +58,14 @@ const L_cs1_1 = {
 </table>`),
     walkHead('cs1', 1, 12),
     walk('cs1', [
-      [1, 'Tìm kiếm nhị phân và các biến thể',
+      [1, ['Binary search and its variants', 'Tìm kiếm nhị phân và các biến thể'],
         `<p class="y-chinh">🎯 Cover slide: binary search as an interview tool — the invariant, lower/upper bound, rotated arrays, peaks, matrices, searching on the answer, real numbers and TreeMap.</p>
 <p>Binary search is the most frequently asked "easy" algorithm in interviews and the most frequently written wrong: Jon Bentley reported that most professional programmers he tested could not write a correct one in two hours. The ideas are simple; the details (where <code>lo</code> and <code>hi</code> stop, how <code>mid</code> is rounded) are where the bugs live. This deck is about the details.</p>
 <p class="meo">🧠 Keep one sentence in mind for the whole deck: binary search finds the <strong>boundary</strong> where a yes/no question switches from "no" to "yes".</p>`,
         `<p class="y-chinh">🎯 Slide bìa: tìm kiếm nhị phân như một công cụ phỏng vấn — bất biến (invariant), lower/upper bound, mảng xoay, đỉnh, ma trận, tìm trên đáp án, số thực và TreeMap.</p>
 <p>Tìm kiếm nhị phân là thuật toán "dễ" bị hỏi nhiều nhất khi phỏng vấn và cũng bị viết sai nhiều nhất: Jon Bentley kể rằng phần lớn lập trình viên chuyên nghiệp ông thử không viết được một bản đúng trong hai giờ. Ý tưởng thì đơn giản; chi tiết (lo và hi dừng ở đâu, mid làm tròn thế nào) mới là chỗ lỗi nằm. Deck này nói về chi tiết.</p>
 <p class="meo">🧠 Giữ một câu trong đầu suốt deck: tìm nhị phân đi tìm <strong>ranh giới</strong> (boundary) nơi một câu hỏi có/không đổi từ "không" sang "có".</p>`],
-      [2, 'Vì sao tìm nhị phân là O(log n)',
+      [2, ['Why binary search is O(log n)', 'Vì sao tìm nhị phân là O(log n)'],
         `<p class="y-chinh">🎯 Each loop throws away at least half of the candidates, so n elements need at most ⌊log₂ n⌋ + 1 loops — 10 for a thousand, 30 for a billion.</p>
 <p>The program below runs the standard search for every key (present and absent) on arrays of size 1…2000, records the largest number of loops, and checks it equals ⌊log₂ n⌋ + 1. It then computes the bound for huge n without building an array: after one loop at most n/2 candidates remain.</p>
 <pre><code class="language-java">public class HalvingSteps {
@@ -178,7 +178,7 @@ n = 4,000,000,000 &nbsp;-&gt; &nbsp;at most 32 loops</div>
 </ul>
 <p class="meo">🧠 2¹⁰ ≈ 1.000, nên n lớn gấp 1.000 lần chỉ thêm 10 vòng.</p>
 <div class="pitfall">"4 tỉ phần tử ⇒ 32 vòng" là đúng, nhưng mảng Java không chứa nổi chừng đó (chỉ số là <code>int</code>, tối đa 2³¹ − 1). Con số này vẫn có ích khi bạn tìm trên một khoảng số thay vì một mảng (slide 15–19).</div>`],
-      [3, 'Cài đặt chuẩn trên đoạn đóng',
+      [3, ['The standard version on a closed interval', 'Cài đặt chuẩn trên đoạn đóng'],
         `<p class="y-chinh">🎯 The standard version keeps the key, if present, inside the closed interval [lo, hi]; every branch removes <code>mid</code>, so the interval always shrinks and the loop ends when it is empty.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -347,7 +347,7 @@ PASS 2000 random arrays with duplicates and negatives</div>
 <p>Khi khoá không có, vòng lặp dừng với <strong>lo = hi + 1</strong>, và <code>lo</code> đúng là chỗ lẽ ra phải chèn khoá (ở đây là 4). Phép thử ngẫu nhiên dùng mảng <em>có phần tử trùng</em>, nên nó chỉ kiểm <code>a[kết quả] == key</code> — giữa các giá trị bằng nhau, trả về chỉ số nào là không xác định.</p>
 <p class="meo">🧠 Khi phỏng vấn, hãy nói to bất biến (invariant): "nếu khoá có mặt thì nó nằm giữa lo và hi". Mọi dòng trong vòng lặp phải giữ câu đó luôn đúng.</p>
 <div class="pitfall">Trả về <code>lo</code> thay vì −1 khi không thấy là một hàm khác (vị trí chèn) — quyết định đề hỏi cái nào trước khi viết code.</div>`],
-      [4, 'Bẫy 1 tràn số khi tính mid',
+      [4, ['Trap 1: overflow when computing mid', 'Bẫy 1 tràn số khi tính mid'],
         `<p class="y-chinh">🎯 <code>(lo + hi) / 2</code> overflows when lo + hi exceeds 2,147,483,647; <code>lo + (hi - lo) / 2</code> or <code>(lo + hi) &gt;&gt;&gt; 1</code> never does.</p>
 <p>An <code>int</code> holds at most 2³¹ − 1. With lo = 1,500,000,000 and hi = 2,000,000,000 the true sum is 3.5 billion, which wraps around to a negative number. The program also searches a "virtual" sorted array a[i] = i of length 2³¹ − 1 (computed, not stored):</p>
 <pre><code class="language-java">public class MidOverflow {
@@ -446,7 +446,7 @@ fixed search 2000000000: found at 2000000000 after 31 loops</div>
 <p>Đây không phải lý thuyết: năm 2006 Joshua Bloch viết rằng chính <code>Arrays.binarySearch</code> ông viết cho JDK đã mang đúng lỗi này khoảng chín năm, tới khi chương trình của một người bị hỏng. JDK nay dùng <code>(low + high) &gt;&gt;&gt; 1</code>.</p>
 <p class="meo">🧠 Viết <code>lo + (hi - lo) / 2</code> thành phản xạ, kể cả với mảng nhỏ — người phỏng vấn để ý chỗ này.</p>
 <div class="pitfall">Cùng kiểu tràn số còn trốn ở chỗ khác: <code>mid * mid</code> (slide 16), <code>p + k - 1</code> (slide 18), <code>m * k</code> (bài tập 5). Tích hay tổng của hai số int lớn đều cần <code>long</code>.</div>`],
-      [5, 'Bẫy 2 vòng lặp vô hạn khi cập nhật sai biên',
+      [5, ['Trap 2: an infinite loop from a wrong boundary update', 'Bẫy 2 vòng lặp vô hạn khi cập nhật sai biên'],
         `<p class="y-chinh">🎯 If a branch sets <code>lo = mid</code>, <code>mid</code> must be rounded UP; otherwise, when hi = lo + 1, mid equals lo, nothing moves, and the loop never ends.</p>
 <p>The task: the last index with a[i] ≤ key. When a[mid] ≤ key, <code>mid</code> itself may be the answer, so the code keeps it with <code>lo = mid</code>. With <code>mid</code> rounded down that is a trap:</p>
 <pre><code class="language-java">import java.util.*;
@@ -577,7 +577,7 @@ PASS round-up version on 3000 random arrays (duplicates, negatives, size 1)</div
 <p>Luật: <code>lo = mid</code> ⇒ <code>mid = lo + (hi - lo + 1) / 2</code>; <code>hi = mid</code> ⇒ <code>mid = lo + (hi - lo) / 2</code>. Khi đó <code>mid</code> luôn khác đúng cái biên được gán, nên đoạn co lại sau mỗi vòng.</p>
 <p class="meo">🧠 Thử nhẩm mọi phép tìm nhị phân trên một đoạn 2 phần tử — lặp vô hạn xuất hiện đúng ở đó.</p>
 <div class="pitfall">Lặp vô hạn không in lỗi nào; trên hệ chấm bài trực tuyến nó hiện ra là "Time Limit Exceeded" (quá giờ), khiến bạn đi tìm thuật toán chậm thay vì một lỗi một ký tự.</div>`],
-      [6, 'Bẫy 3: nhỏ hơn hay nhỏ hơn bằng — ghép đúng kiểu đoạn',
+      [6, ['Trap 3: less than or less than or equal, matched to the kind of interval', 'Bẫy 3: nhỏ hơn hay nhỏ hơn bằng — ghép đúng kiểu đoạn'],
         `<p class="y-chinh">🎯 Choose the interval type first — closed [lo, hi] or half-open [lo, hi) — then the start value of hi, the loop condition and the update of hi all follow; mixing them breaks the search.</p>
 <p>The program runs four versions on every present and absent key of the arrays 0, 2, 4, … of size 0…8 (90 searches) and counts wrong answers, hangs (more than 64 loops) and crashes:</p>
 <pre><code class="language-java">public class LtVsLe {
@@ -678,7 +678,7 @@ V4 [lo,hi) &nbsp;while lo &lt; &nbsp;hi &nbsp;hi = mid &nbsp;&nbsp;&nbsp;&nbsp;:
 </ul>
 <p class="meo">🧠 Đoạn đóng: <code>lo == hi</code> vẫn còn một phần tử ⇒ <code>&lt;=</code>, và mid đã bị loại ⇒ <code>hi = mid - 1</code>. Nửa mở: <code>lo == hi</code> là rỗng ⇒ <code>&lt;</code>, và hi vốn đã "ở ngoài" ⇒ <code>hi = mid</code>.</p>
 <div class="pitfall">"Sửa" một test đang trượt bằng cách đổi một dấu <code>&lt;</code> thành <code>&lt;=</code> thường chỉ đổi lỗi này lấy lỗi khác (kiểu V2 → V3). Hãy suy lại cả ba chỗ từ kiểu đoạn.</div>`],
-      [7, 'Khuôn bất biến tìm T đầu tiên',
+      [7, ['The invariant template: find the first T', 'Khuôn bất biến tìm T đầu tiên'],
         `<p class="y-chinh">🎯 Almost every binary search is "find the first index where a yes/no question ok(i) becomes true", with ok() shaped F…F T…T; one template with a clear invariant solves them all.</p>
 <pre><code class="language-java">public class FirstTrue {
     interface Pred { boolean ok(int i); }
@@ -793,7 +793,7 @@ invariant checked after every loop: PASS</div>
 <p>Dòng output cuối là cùng khuôn đó chạy trên số thay vì mảng: k nhỏ nhất có k² ≥ 50 là 8. Đó là cây cầu sang "tìm kiếm trên đáp án" (slide 15).</p>
 <p class="meo">🧠 Trước khi code, viết hàng F/T của bài ra giấy. Không vẽ được F…F T…T thì tìm nhị phân không phải công cụ đúng.</p>
 <div class="pitfall">Viết <code>lo = mid</code> cho nhánh T thay vì <code>hi = mid</code> là đi tìm F CUỐI CÙNG — một ranh giới khác, và cần mid làm tròn lên như slide 5.</div>`],
-      [8, 'Lower bound phần tử đầu tiên lớn hơn hoặc bằng x',
+      [8, ['Lower bound: the first element greater than or equal to x', 'Lower bound phần tử đầu tiên lớn hơn hoặc bằng x'],
         `<p class="y-chinh">🎯 lowerBound(x) = first index with a[i] ≥ x (n if none) — the template with ok(i) = a[i] ≥ x; it is also the position where x can be inserted before its equal copies.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -962,7 +962,7 @@ PASS 5000 random arrays (empty, duplicates, negatives)</div>
 </ul>
 <p class="meo">🧠 Gọi nó theo câu hỏi: "có bao nhiêu phần tử &lt; x?" — con số đó chính là lowerBound(x).</p>
 <div class="pitfall">lowerBound trả n khi mọi phần tử đều nhỏ hơn: kiểm <code>L &lt; n</code> trước khi đọc <code>a[L]</code>.</div>`],
-      [9, 'Upper bound đếm số lần vị trí đầu và cuối',
+      [9, ['Upper bound: counting occurrences, first and last position', 'Upper bound đếm số lần vị trí đầu và cuối'],
         `<p class="y-chinh">🎯 upperBound(x) = first index with a[i] &gt; x — the same code with <code>&gt;=</code> changed to <code>&gt;</code>; together the two bounds answer count, first, last and range questions in O(log n).</p>
 <table>
 <thead><tr><th>lo</th><th>hi</th><th>mid</th><th>a[mid]</th><th>upperBound(3)</th></tr></thead>
@@ -1009,7 +1009,7 @@ PASS 5000 random arrays (empty, duplicates, negatives)</div>
 <p>Lần chạy ở slide 8 đã in sẵn: <code>count(3) = 3, first = 1, last = 3</code>, và với x = 4 không có mặt thì cả hai cận đều là 4, nên số lần là 0. Phép thử ngẫu nhiên so hai cận với phép đếm tuần tự trên 5.000 mảng, kể cả mảng rỗng.</p>
 <p class="meo">🧠 lower = "đầu tiên ≥", upper = "đầu tiên &gt;". Mọi thứ còn lại chỉ là phép trừ.</p>
 <div class="pitfall">Tìm một bản bằng bản cổ điển rồi đi trái/phải tới hai đầu tốn O(k) với k bản trùng — xấu nhất O(n). Người phỏng vấn muốn hai lần tìm cận.</div>`],
-      [10, 'Arrays.binarySearch và Collections.binarySearch',
+      [10, ['Arrays.binarySearch and Collections.binarySearch', 'Arrays.binarySearch và Collections.binarySearch'],
         `<p class="y-chinh">🎯 Java's built-in searches return the index when found and −(insertion point) − 1 when not; with duplicates or an unsorted array their answer is not what you might expect.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -1106,7 +1106,7 @@ descending, reverseOrder() -&gt; 3</div>
 </ul>
 <p class="meo">🧠 Slide trường (bài 6.B) đã cho công thức; bẫy phỏng vấn là phép kiểm <code>r == -1</code> và phần tử trùng.</p>
 <div class="pitfall"><code>Collections.binarySearch</code> trên <code>LinkedList</code> vẫn chạy nhưng không còn O(log n) số lần đi qua phần tử — nó phải đi dọc danh sách; tìm nhị phân cần truy cập ngẫu nhiên (random access).</div>`],
-      [11, 'Mảng đã sắp bị xoay',
+      [11, ['A sorted array that was rotated', 'Mảng đã sắp bị xoay'],
         `<p class="y-chinh">🎯 A sorted array rotated at an unknown point is two increasing runs; whichever <code>mid</code> you pick, at least one half [lo..mid] or [mid..hi] is sorted, and a range check on that half tells you where the key can be.</p>
 <pre><code class="language-java">public class RotatedSearch {
     static boolean trace;
@@ -1245,7 +1245,7 @@ PASS 1085 cases: sizes 0..9, every rotation, negatives, absent keys</div>
 </ul>
 <p class="meo">🧠 Nhận ra nó qua các chữ "đã sắp rồi bị xoay/dịch", "vòng tròn", hoặc một mảng "đi lên, tụt một lần, lại đi lên".</p>
 <div class="pitfall">Dùng <code>a[lo] &lt;= a[mid]</code>, đừng dùng <code>&lt;</code>: khi lo = mid (còn hai phần tử) nửa trái chỉ có một phần tử và vẫn là đã sắp. Dùng <code>&lt;</code> thì code chọn nhầm nửa trên đoạn 2 phần tử. Và bản này giả sử giá trị khác nhau — có trùng là bài tập 3.</div>`],
-      [12, 'Mảng xoay tìm phần tử nhỏ nhất',
+      [12, ['Rotated array: find the smallest element', 'Mảng xoay tìm phần tử nhỏ nhất'],
         `<p class="y-chinh">🎯 The minimum of a rotated array is the first element of the second run; compare a[mid] with a[hi] to know which side the drop is on — O(log n) with distinct values, O(n) in the worst case with duplicates.</p>
 <pre><code class="language-java">public class RotatedMin {
     static int loops;
@@ -1443,7 +1443,7 @@ const L_cs1_2 = {
 </table>`),
     walkHead('cs1', 13, 24),
     walk('cs1', [
-      [13, 'Tìm đỉnh',
+      [13, ['Finding a peak', 'Tìm đỉnh'],
         `<p class="y-chinh">🎯 A peak is larger than both neighbours (outside the array counts as −∞); following the uphill direction from mid always leads to a peak, so an UNSORTED array can be binary-searched in O(log n).</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -1576,7 +1576,7 @@ PASS 5000 random arrays: the index returned is always a peak</div>
 </ul>
 <p class="meo">🧠 Hình dung bạn đi đường núi trong sương mù: cứ bước lên dốc là sẽ đứng trên một đỉnh.</p>
 <div class="pitfall">Mẹo này cần hai phần tử kề nhau khác nhau (a[i] ≠ a[i+1]). Gặp một dải bằng phẳng các giá trị bằng nhau thì độ dốc không nói gì, và xấu nhất thành O(n).</div>`],
-      [14, 'Tìm trong ma trận đã sắp',
+      [14, ['Searching a sorted matrix', 'Tìm trong ma trận đã sắp'],
         `<p class="y-chinh">🎯 Two kinds of "sorted matrix": if each row starts after the previous row ends, it is one sorted array of m·n cells (O(log mn)); if only rows and columns are sorted, walk a staircase from the top-right corner (O(m + n)).</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -1721,7 +1721,7 @@ flat on empty matrix -&gt; false</div>
 <p>Key 15 đi 11 → 12 → 16 → 9 → 14 rồi rơi khỏi đáy: không có. Phép đi bậc thang được thử trên 2.000 ma trận ngẫu nhiên mà mỗi ô ≥ ô phía trên và ô bên trái, kể cả 0 hàng, giá trị bằng nhau và số âm.</p>
 <p class="meo">🧠 Bắt đầu ở góc mà một hướng tăng còn hướng kia giảm — trên phải hoặc dưới trái. Góc trên trái không được: cả hai hướng đều tăng.</p>
 <div class="pitfall">Tìm nhị phân từng hàng của ma trận kiểu B là O(m log n) — đúng nhưng chậm hơn bậc thang khi m ≈ n, và người phỏng vấn chờ phép đi O(m + n).</div>`],
-      [15, 'Tìm kiếm trên đáp án',
+      [15, ['Binary search on the answer', 'Tìm kiếm trên đáp án'],
         `<p class="y-chinh">🎯 When the question is "the smallest (or largest) x such that something is possible", binary search over the range of x itself, using a check(x) that is monotone: once x works, every larger x works too.</p>
 <pre><code class="language-plaintext">capacity:  8   9  10  11  12  13 | 14  15 ... 35
 check   :  F   F   F   F   F   F |  T   T ...  T
@@ -1764,7 +1764,7 @@ check    : F   F   F   F   F   F |  T   T ...  T
 </table>
 <p class="meo">🧠 Hỏi hai câu: "nếu đoán được đáp án, mình kiểm nó nhanh được không?" và "một lần đoán đã đúng thì đoán lớn hơn có còn đúng không?" Hai lần "có" ⇒ tìm kiếm trên đáp án.</p>
 <div class="pitfall">Chọn lo và hi sao cho đáp án chắc chắn nằm trong: lo quá cao thì bỏ qua đáp án, hi quá thấp thì vòng lặp trả về hi dù check(hi) sai. Với bài "chở hàng": lo = kiện nặng nhất, hi = tổng khối lượng.</div>`],
-      [16, 'Căn bậc hai nguyên',
+      [16, ['Integer square root', 'Căn bậc hai nguyên'],
         `<p class="y-chinh">🎯 isqrt(x) = the largest r with r² ≤ x: a "last T" search, so <code>lo = mid</code> with mid rounded up, and the square computed in <code>long</code> to avoid overflow.</p>
 <pre><code class="language-java">public class IntSqrt {
     // largest r with r*r &lt;= x, for 0 &lt;= x &lt;= Integer.MAX_VALUE
@@ -1899,7 +1899,7 @@ isqrtBuggy(2147395599) = 2147395599 &nbsp;&nbsp;&lt;- int overflow</div>
 </ul>
 <p class="meo">🧠 Cách khác không tràn: ép sang long, hoặc so <code>mid &lt;= x / mid</code> (với mid &gt; 0).</p>
 <div class="pitfall"><code>(int) Math.sqrt(x)</code> ổn với x kiểu int, nhưng với giá trị <code>long</code> lớn thì kết quả <code>double</code> có thể lệch một — đó là lý do người phỏng vấn đòi bản số nguyên.</div>`],
-      [17, 'Chở hàng trong D ngày',
+      [17, ['Shipping packages within D days', 'Chở hàng trong D ngày'],
         `<p class="y-chinh">🎯 Idea of LeetCode 1011: packages must ship in order, one trip per day; the smallest capacity that finishes within D days is the first T of "daysNeeded(capacity) ≤ D" on [max weight, total weight].</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -2028,7 +2028,7 @@ PASS 1000 random cases vs trying every capacity</div>
 <p>Thời gian O(n · log(tổng)), bộ nhớ O(1). Phép thử ngẫu nhiên so với cách thử mọi tải trọng từ 1 trở lên trên 1.000 ca; một kiện, và D ≥ n (đáp án = kiện nặng nhất), được kiểm riêng.</p>
 <p class="meo">🧠 Cứ thấy "theo thứ tự", "liên tiếp", "các ngày/nhóm liền nhau" cùng "cực tiểu cái lớn nhất" là lấy đúng đoạn code này.</p>
 <div class="pitfall">Cho lo bắt đầu từ 1 thay vì max(w) làm hỏng <code>daysNeeded</code>: kiện nặng hơn tải trọng không bao giờ vừa, vậy mà vòng tham lam ở trên vẫn đếm nó thành một ngày — cho ra "làm được" sai.</div>`],
-      [18, 'Ăn chuối Koko',
+      [18, ['Koko eating bananas', 'Ăn chuối Koko'],
         `<p class="y-chinh">🎯 Idea of LeetCode 875: at speed k a pile of p bananas takes ⌈p / k⌉ hours; the smallest k that finishes within H hours is the first T of "hours(k) ≤ H" on [1, biggest pile].</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -2149,7 +2149,7 @@ PASS 1000 random cases vs trying every speed</div>
 <p>Thời gian O(n · log(đống to nhất)), bộ nhớ O(1); so với cách thử mọi tốc độ trên 1.000 ca ngẫu nhiên.</p>
 <p class="meo">🧠 Chở hàng và Koko là cùng một bài với hai hàm check khác nhau — học khuôn một lần, chỉ thay check().</p>
 <div class="pitfall">Viết <code>Math.ceil(p / k)</code> với hai số int thì <code>p / k</code> được chia nguyên TRƯỚC, rồi mới ceil một số nguyên — tức là làm tròn xuống. Hãy viết <code>(p + k - 1) / k</code>.</div>`],
-      [19, 'Chia mảng cực tiểu tổng lớn nhất',
+      [19, ['Splitting an array to minimise the largest sum', 'Chia mảng cực tiểu tổng lớn nhất'],
         `<p class="y-chinh">🎯 Idea of LeetCode 410: cut an array into k contiguous non-empty parts minimising the largest part sum; binary search the limit L with check "greedy pieces(L) ≤ k" on [max element, total sum].</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -2314,7 +2314,7 @@ PASS 1000 random cases vs dynamic programming</div>
 </table>
 <p class="meo">🧠 "Cực tiểu cái lớn nhất" / "cực đại cái nhỏ nhất" là tín hiệu mạnh nhất của tìm kiếm trên đáp án (bài tập 6 là bài anh em "cực đại cái nhỏ nhất").</p>
 <div class="pitfall">Số 0 trong mảng là hợp lệ và vô hại với phép tham lam, nhưng chúng làm điều kiện "mỗi đoạn khác rỗng" trở nên quan trọng: vì thế lập luận nói về việc cắt thêm một đoạn, chứ không nói về tổng các đoạn.</div>`],
-      [20, 'Tìm nhị phân trên số thực',
+      [20, ['Binary search on real numbers', 'Tìm nhị phân trên số thực'],
         `<p class="y-chinh">🎯 On real numbers there is no "next element": set <code>lo = mid</code> or <code>hi = mid</code> and stop after a fixed number of halvings (about 100) — stopping on <code>hi - lo &gt; eps</code> can run forever.</p>
 <pre><code class="language-java">public class RealBinarySearch {
     // x &gt;= 0: find s with s*s = x on the real line
@@ -2435,7 +2435,7 @@ eps 1e-12, x = 1e10 : still running after 100000 loops (lo = 99999.99999999999, 
 <p>Thời gian O(số vòng · chi phí tính f), bộ nhớ O(1). 100 vòng luôn đủ cho <code>double</code> (phần định trị 52 bit).</p>
 <p class="meo">🧠 Số nguyên: <code>lo = mid + 1</code>. Số thực: <code>lo = mid</code>. Trộn lẫn thì hoặc mất độ chính xác, hoặc không bao giờ dừng.</p>
 <div class="pitfall">Nếu buộc phải dừng theo sai số, hãy dùng sai số tương đối (<code>hi - lo &gt; eps * Math.max(1, Math.abs(lo))</code>) — một eps tuyệt đối ổn với x = 2 lại treo với x = 10¹⁰.</div>`],
-      [21, 'TreeSet và TreeMap floor ceiling',
+      [21, ['TreeSet and TreeMap: floor and ceiling', 'TreeSet và TreeMap floor ceiling'],
         `<p class="y-chinh">🎯 <code>TreeSet</code>/<code>TreeMap</code> keep keys sorted in a red-black tree and answer floor/ceiling/lower/higher in O(log n) — ready-made binary search that also survives inserts and deletes.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -2546,7 +2546,7 @@ t=300 -&gt; v2, t=50 -&gt; none yet</div>
 </ul>
 <p class="meo">🧠 Dữ liệu tĩnh ⇒ sắp một lần + cận (nhẹ hơn, không bọc đối tượng). Dữ liệu đổi giữa các lần hỏi ⇒ TreeMap.</p>
 <div class="pitfall"><code>TreeSet</code> bỏ phần tử trùng. Nếu khoá bằng nhau có ý nghĩa (multiset), dùng <code>TreeMap&lt;khoá, số lần&gt;</code>.</div>`],
-      [22, 'Nhận dạng dạng bài',
+      [22, ['Recognising the problem type', 'Nhận dạng dạng bài'],
         `<p class="y-chinh">🎯 Recognition table: the wording of a problem usually tells you which binary search it wants — read for "sorted", "first/last", "rotated", "minimum such that", "maximise the minimum".</p>
 <table>
 <thead><tr><th>You see</th><th>Think of</th><th>Slide</th></tr></thead>
@@ -2581,7 +2581,7 @@ t=300 -&gt; v2, t=50 -&gt; none yet</div>
 </table>
 <p class="meo">🧠 Khi phỏng vấn, nói to hàng F/T ("tải trọng dưới 14 thì trượt, từ 14 trở đi thì được") — nó chứng tỏ bạn hiểu vì sao phương pháp đúng, chứ không chỉ thuộc code.</p>
 <div class="pitfall">Chữ "đã sắp" trong đề không bắt buộc cũng chẳng đủ: tìm đỉnh và tìm trên đáp án không cần dữ liệu đã sắp, còn danh sách liên kết đã sắp thì không cho O(log n).</div>`],
-      [23, 'Bảng độ phức tạp',
+      [23, ['Complexity table', 'Bảng độ phức tạp'],
         `<p class="y-chinh">🎯 Every variant costs O(log of the search range) steps times the cost of one step; the exceptions are duplicates in rotated arrays (O(n)) and the staircase (O(m + n)).</p>
 <table>
 <thead><tr><th>Algorithm</th><th>Time</th><th>Memory</th><th>Why</th></tr></thead>
@@ -2616,7 +2616,7 @@ t=300 -&gt; v2, t=50 -&gt; none yet</div>
 </table>
 <p class="meo">🧠 log₂ của mọi thứ bạn sẽ gặp chỉ tới cỡ 64 — "log R" vẫn nhỏ kể cả khi R là 10¹⁸.</p>
 <div class="pitfall">Bản đệ quy của tìm nhị phân tốn O(log n) khung ngăn xếp (stack frame); bản vòng lặp chỉ O(1) bộ nhớ — khi bị hỏi độ phức tạp bộ nhớ hãy nói rõ mình viết bản nào.</div>`],
-      [24, 'Tóm tắt',
+      [24, ['Summary', 'Tóm tắt'],
         `<p class="y-chinh">🎯 Eight rules: halving, safe mid, consistent interval, round up for lo = mid, the first-T template, Java's negative return, hidden monotonicity, and search on the answer.</p>
 <ol>
 <li>Each loop removes half ⇒ ⌊log₂ n⌋ + 1 loops; needs sorted data and O(1) access.</li>
@@ -3808,14 +3808,14 @@ const L_cs2_1 = {
 </table>`),
     walkHead('cs2', 1, 13),
     walk('cs2', [
-      [1, 'Kỹ thuật mảng',
+      [1, ['Array techniques', 'Kỹ thuật mảng'],
         `<p class="y-chinh">🎯 Cover slide: two pointers, sliding windows, prefix sums, a difference array, monotonic stacks/deques, and Kadane's algorithm — six ways to replace an O(n²) nested loop with one O(n) pass.</p>
 <p>Interviewers love array problems because they look small but hide a real algorithmic idea. Almost every "easy/medium" array question on an interview list belongs to one of these six families. Learning the six templates is far more useful than memorising individual solutions — once you see the shape of the problem, the code almost writes itself.</p>
 <p class="meo">🧠 The question to ask first is always: "can I answer this by looking at each element a constant number of times?" If yes, one of these six techniques applies.</p>`,
         `<p class="y-chinh">🎯 Slide bìa: hai con trỏ, cửa sổ trượt, tổng tiền tố, mảng hiệu, ngăn xếp/hàng đợi đơn điệu, và thuật toán Kadane — sáu cách thay một vòng lặp lồng O(n²) bằng một lượt O(n).</p>
 <p>Người phỏng vấn rất thích bài toán mảng vì trông nhỏ nhưng ẩn một ý thuật toán thật. Gần như mọi câu hỏi mảng mức "dễ/trung bình" trong danh sách phỏng vấn đều thuộc một trong sáu nhóm này. Học thuộc sáu khuôn có ích hơn nhiều so với học thuộc từng lời giải riêng lẻ — một khi thấy đúng dáng bài, code gần như tự viết ra.</p>
 <p class="meo">🧠 Câu hỏi cần đặt ra đầu tiên luôn là: "mình có thể trả lời bằng cách nhìn mỗi phần tử một số lần không đổi không?" Nếu có, một trong sáu kỹ thuật này áp dụng được.</p>`],
-      [2, 'Sáu nhóm kỹ thuật mảng hay gặp khi phỏng vấn',
+      [2, ['Six groups of array techniques common in interviews', 'Sáu nhóm kỹ thuật mảng hay gặp khi phỏng vấn'],
         `<p class="y-chinh">🎯 Six families cover almost every "easy/medium" array interview question: two pointers (converging or fast/slow), sliding windows, prefix sums / a difference array, monotonic stacks/deques, and Kadane's algorithm.</p>
 <p>Every one of them is O(n) or close to it — they replace an O(n²) nested loop by touching each element a fixed, small number of times (entering/leaving a window, being pushed/popped from a stack). Recognising which family a problem belongs to is worth more than memorising any single solution; the rest of this deck gives one template per family plus several applications.</p>
 <ul>
@@ -3828,7 +3828,7 @@ const L_cs2_1 = {
 <li>Chương 1 (danh sách liên kết) và chương 2 (ngăn xếp, hàng đợi, deque — kể cả bài đào sâu 2.4 về cực đại cửa sổ trượt) đã dạy cấu trúc dữ liệu liên quan; deck này dùng lại chúng để giải một lớp bài toán mảng cụ thể, nên không lặp lại gì từ các chương đó.</li>
 </ul>
 <p class="meo">🧠 Trước khi viết code, hãy hỏi: "cái này giống nhóm nào trong sáu nhóm?" — câu trả lời thường quyết định cả cách làm.</p>`],
-      [3, 'Hai con trỏ hội tụ: two-sum trên mảng đã sắp',
+      [3, ['Converging two pointers: two-sum on a sorted array', 'Hai con trỏ hội tụ: two-sum trên mảng đã sắp'],
         `<p class="y-chinh">🎯 On a SORTED array, two pointers starting at both ends and moving inward find a pair with a target sum in O(n) — each step eliminates one element that can never be part of the answer.</p>
 <pre><code class="language-java">import java.util.Random;
 
@@ -3957,7 +3957,7 @@ random vs brute force (20000 cases, n = 0..11): PASS</div>
 </ul>
 <p class="meo">🧠 "Mảng đã sắp, tìm một cặp" gần như luôn nghĩa là: sắp trước nếu chưa sắp, rồi hai con trỏ.</p>
 <div class="pitfall">Cách này chỉ tìm MỘT cặp (hoặc báo không có). Nếu đề muốn TẤT CẢ các cặp (bỏ trùng), cần khuôn ở slide 6 (3-sum) áp một tầng thấp hơn.</div>`],
-      [4, 'Hai con trỏ hội tụ: đảo mảng tại chỗ, kiểm palindrome',
+      [4, ['Converging two pointers: reverse an array in place, check a palindrome', 'Hai con trỏ hội tụ: đảo mảng tại chỗ, kiểm palindrome'],
         `<p class="y-chinh">🎯 The same converging pointers reverse an array in place in O(1) extra memory, and check whether a string reads the same forwards and backwards.</p>
 <pre><code class="language-java">import java.util.Random;
 
@@ -4096,7 +4096,7 @@ random reverse vs expected (5000 cases, n = 0..14): PASS</div>
 </ul>
 <p class="meo">🧠 Mọi câu hỏi "kiểm đối xứng" hay "đảo tại chỗ" đều là hai con trỏ hội tụ — không cần cấu trúc dữ liệu phụ.</p>
 <div class="pitfall">Quên <code>lo++; hi--;</code> bên trong vòng bỏ qua ký tự (hoặc bỏ hẳn chúng) sẽ lặp vô hạn với chuỗi nhiều dấu câu, hoặc so sánh nhầm ký tự.</div>`],
-      [5, 'Hai con trỏ hội tụ: container chứa nước nhiều nhất',
+      [5, ['Converging two pointers: container with most water', 'Hai con trỏ hội tụ: container chứa nước nhiều nhất'],
         `<p class="y-chinh">🎯 Given wall heights, the largest container between two walls is min(heights) × distance; two pointers from both ends, always moving the SHORTER wall, find the maximum in O(n).</p>
 <pre><code class="language-java">import java.util.Random;
 
@@ -4205,7 +4205,7 @@ random vs brute force O(n^2) (20000 cases, n = 0..13): PASS</div>
 </ul>
 <p class="meo">🧠 "Hai bức tường, diện tích = min × khoảng cách, cực đại nó" là dấu hiệu của hai con trỏ hội tụ — nước đi tham lam (dịch bên thấp hơn) là cả cái mẹo.</p>
 <div class="pitfall">Dịch cột CAO hơn thay vì thấp là lỗi hay gặp: vẫn biên dịch, vẫn chạy, nhưng sai đáp án trên đầu vào mà giá trị lớn nhất thật nằm ở sau, vì đã vứt mất cột còn tiềm năng.</div>`],
-      [6, 'Hai con trỏ + đệ quy cố định: 3-sum, loại trùng',
+      [6, ['Two pointers + one fixed element: 3-sum without duplicates', 'Hai con trỏ + đệ quy cố định: 3-sum, loại trùng'],
         `<p class="y-chinh">🎯 Sort the array, fix one index in an outer loop, then run converging two pointers on the rest to find pairs summing to its negation — with three separate duplicate-skips to avoid repeated triplets.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -4360,7 +4360,7 @@ random vs brute force (4000 cases, n = 0..9, small range so duplicates are commo
 </ul>
 <p class="meo">🧠 Bài "k-sum" giảm dần từng bậc: 3-sum = cố định một số + 2-sum; 4-sum = cố định một số + 3-sum, cứ thế.</p>
 <div class="pitfall">Chỉ bỏ trùng ở chỉ số cố định (quên bỏ trùng ở <code>lo</code>/<code>hi</code>) là lỗi hay gặp nhất trong 3-sum — ra đúng GIÁ TRỊ nhưng lặp bộ ba.</div>`],
-      [7, 'Hai con trỏ nhanh/chậm: xoá phần tử trùng tại chỗ',
+      [7, ['Fast/slow pointers: remove duplicates in place', 'Hai con trỏ nhanh/chậm: xoá phần tử trùng tại chỗ'],
         `<p class="y-chinh">🎯 On a SORTED array, <code>slow</code> marks the boundary of the unique part seen so far while <code>fast</code> scans ahead; a write only happens when <code>fast</code> finds a genuinely new value.</p>
 <pre><code class="language-java">import java.util.Random;
 import java.util.Arrays;
@@ -4493,7 +4493,7 @@ random sorted arrays vs distinct().sorted() (20000 cases, n = 0..14): PASS</div>
 </ul>
 <p class="meo">🧠 "Dồn dữ liệu tại chỗ trên mảng đã sắp" là nhanh/chậm, không phải hội tụ — cả hai con trỏ đi cùng một hướng.</p>
 <div class="pitfall">Ghi ở MỌI bước của <code>fast</code> thay vì chỉ khi tìm thấy giá trị mới sẽ ghi đè dữ liệu chưa kịp đọc.</div>`],
-      [8, 'Hai con trỏ nhanh/chậm: dồn số 0 về cuối, giữ thứ tự',
+      [8, ['Fast/slow pointers: move the zeros to the end, keep the order', 'Hai con trỏ nhanh/chậm: dồn số 0 về cuối, giữ thứ tự'],
         `<p class="y-chinh">🎯 <code>slow</code> is the next free slot for a non-zero value; SWAPPING (not just writing) lets the displaced zero "drift" toward the end while the relative order of non-zero elements is preserved.</p>
 <pre><code class="language-java">import java.util.Random;
 import java.util.Arrays;
@@ -4612,7 +4612,7 @@ random vs expected (20000 cases, n = 0..14): PASS</div>
 </ul>
 <p class="meo">🧠 Nhanh/chậm với ghi đè thường là loại bỏ dữ liệu (xoá trùng); nhanh/chậm với đổi chỗ là sắp xếp lại dữ liệu (dồn số 0, phân loại màu).</p>
 <div class="pitfall">Tăng <code>slow++</code> vô điều kiện (thay vì chỉ khi gặp số khác 0) phá vỡ bất biến "chỗ trống kế tiếp" và làm xáo trộn mảng.</div>`],
-      [9, 'Hai con trỏ nhanh/chậm: phát hiện chu trình Floyd (nối chương 1)',
+      [9, ['Fast/slow pointers: Floyd\'s cycle detection (links to chapter 1)', 'Hai con trỏ nhanh/chậm: phát hiện chu trình Floyd (nối chương 1)'],
         `<p class="y-chinh">🎯 On a linked list, a slow pointer moving one step and a fast pointer moving two steps are GUARANTEED to meet if a cycle exists — this reuses the singly-linked-list <code>Node</code> from chapter 1.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -4787,7 +4787,7 @@ random lists n = 1..20, with and without a cycle (3000 cases): PASS</div>
 </ul>
 <p class="meo">🧠 "Phát hiện chu trình không dùng bộ nhớ phụ" trên danh sách liên kết luôn là rùa và thỏ — đây là khuôn nhanh/chậm áp cho con trỏ thay vì chỉ số mảng.</p>
 <div class="pitfall">Kiểm <code>slow == fast</code> TRƯỚC bước đi đầu tiên (khi cả hai vẫn bằng <code>head</code>) sẽ báo có chu trình sai trên mọi danh sách, vì chúng hiển nhiên bằng nhau lúc bắt đầu.</div>`],
-      [10, 'Cửa sổ trượt kích thước cố định: tổng lớn nhất của k phần tử liên tiếp',
+      [10, ['Fixed-size sliding window: largest sum of k consecutive elements', 'Cửa sổ trượt kích thước cố định: tổng lớn nhất của k phần tử liên tiếp'],
         `<p class="y-chinh">🎯 A fixed-size window updates its sum in O(1) per step — add the element entering, subtract the one leaving — instead of recomputing the sum of every window from scratch.</p>
 <pre><code class="language-java">import java.util.Random;
 
@@ -4922,7 +4922,7 @@ random vs brute force (20000 cases, n = 0..14): PASS</div>
 </ul>
 <p class="meo">🧠 "Đúng k phần tử liên tiếp" là cửa sổ cố định; "dài/ngắn nhất có thể" (hai slide sau) là cửa sổ co giãn.</p>
 <div class="pitfall">Tính lại tổng bằng vòng lặp mới bên trong vòng <code>for</code> thứ hai phá hỏng cả ý nghĩa — nó âm thầm biến O(n) trở lại O(n·k) mà vẫn ra đúng đáp án, khiến lỗi khó nhận ra cho tới khi n lớn.</div>`],
-      [11, 'Cửa sổ trượt co giãn: khuôn "mở phải, co trái khi vi phạm"',
+      [11, ['Variable sliding window: the "expand right, shrink left on a violation" template', 'Cửa sổ trượt co giãn: khuôn "mở phải, co trái khi vi phạm"'],
         `<p class="y-chinh">🎯 <code>right</code> only ever moves forward, adding elements; <code>left</code> only ever moves forward too, removing elements while the window is "invalid" — so together they take at most 2n steps, giving O(n) despite looking like two nested loops.</p>
 <table>
 <thead><tr><th>Step</th><th>What happens</th></tr></thead>
@@ -4955,7 +4955,7 @@ random vs brute force (20000 cases, n = 0..14): PASS</div>
 </ul>
 <p class="meo">🧠 Nói to trước khi viết code: "<code>right</code> đưa gì vào, cái gì làm cửa sổ vi phạm, co <code>left</code> sửa được gì?" Trả lời ba câu đó là code theo đúng khuôn.</p>
 <div class="pitfall">Dùng <code>if</code> thay vì <code>while</code> cho bước co chỉ bỏ ĐÚNG MỘT phần tử mỗi vòng ngoài — với đầu vào cần co nhiều lần liên tiếp (xem bảng bước slide 13), cửa sổ vẫn vi phạm và đáp án sai.</div>`],
-      [12, 'Cửa sổ co giãn: xâu con dài nhất không lặp ký tự',
+      [12, ['Variable window: longest substring without repeating characters', 'Cửa sổ co giãn: xâu con dài nhất không lặp ký tự'],
         `<p class="y-chinh">🎯 Tracking the LAST SEEN position of each character lets <code>left</code> jump straight past the previous occurrence — no inner <code>while</code> loop is even needed here, a rare shortcut on top of the general template.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -5090,7 +5090,7 @@ random strings over {a,b,c} vs brute force O(n^2) (20000 cases, n = 0..15): PASS
 </ul>
 <p class="meo">🧠 "Xâu con dài/ngắn nhất với điều kiện ký tự duy nhất" chính là khuôn này — ghi vị trí xuất hiện gần nhất, nhảy <code>left</code>.</p>
 <div class="pitfall">Quên chốt <code>last[c] &gt;= left</code> là lỗi kinh điển: với <code>"abba"</code>, thiếu nó thì chữ <code>a</code> thứ hai sẽ đặt sai <code>left</code> vượt qua chữ <code>b</code> thứ hai, dựa trên vị trí CŨ của chữ <code>a</code> đầu tiên.</div>`],
-      [13, 'Cửa sổ co giãn: mảng con NGẮN NHẤT có tổng ≥ S',
+      [13, ['Variable window: SHORTEST subarray with sum ≥ S', 'Cửa sổ co giãn: mảng con NGẮN NHẤT có tổng ≥ S'],
         `<p class="y-chinh">🎯 Here the violation ("not enough yet") depends on the running sum, which is not known in advance — so this uses a real <code>while</code> loop, unlike slide 12's O(1) jump.</p>
 <pre><code class="language-java">import java.util.Random;
 
@@ -5280,7 +5280,7 @@ const L_cs2_2 = {
 </table>`),
     walkHead('cs2', 14, 25),
     walk('cs2', [
-      [14, 'Cửa sổ co giãn: cửa sổ nhỏ nhất chứa đủ ký tự',
+      [14, ['Variable window: smallest window containing all characters', 'Cửa sổ co giãn: cửa sổ nhỏ nhất chứa đủ ký tự'],
         `<p class="y-chinh">🎯 A window with a character-count map answers "does it contain at least as many of each required character as t?" — <code>satisfied</code> counts how many DISTINCT required characters currently have enough copies.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -5439,7 +5439,7 @@ random strings over {A,B} vs brute force, compared by length (8000 cases): PASS<
 </ul>
 <p class="meo">🧠 "Cửa sổ nhỏ nhất chứa đủ một tập ký tự cần" chính là khuôn này — mẹo nằm ở <code>satisfied</code>, không phải ở bản thân số đếm ký tự.</p>
 <div class="pitfall">Tăng <code>satisfied</code> mỗi lần số lượng một ký tự cần tăng lên (thay vì chỉ khi nó LẦN ĐẦU đạt <code>need[c]</code>) đếm thừa và báo cửa sổ hợp lệ quá sớm.</div>`],
-      [15, 'Tổng tiền tố 1D: trả lời truy vấn tổng đoạn trong O(1)',
+      [15, ['1D prefix sums: answer range-sum queries in O(1)', 'Tổng tiền tố 1D: trả lời truy vấn tổng đoạn trong O(1)'],
         `<p class="y-chinh">🎯 A prefix-sum array, built once in O(n), turns every future "sum of a[l..r]" query into a single subtraction — O(1) no matter how many queries follow.</p>
 <pre><code class="language-java">import java.util.Random;
 
@@ -5544,7 +5544,7 @@ cost per query: O(1) after one O(n) pass to build prefix; naive per-query sum is
 </ul>
 <p class="meo">🧠 "Nhiều truy vấn trên mảng cố định" là tổng tiền tố; "nhiều lệnh CẬP NHẬT đoạn rồi đọc một lần ở cuối" là hình ảnh soi gương, mảng hiệu (slide 18).</p>
 <div class="pitfall">Cấp <code>prefix</code> độ dài n thay vì n + 1 (hoặc quên <code>prefix[0] = 0</code>) làm sai mọi truy vấn bắt đầu từ chỉ số 0 — lỗi rất dễ bỏ sót nếu test chỉ bắt đầu đoạn ở giữa.</div>`],
-      [16, 'Tổng tiền tố + HashMap: đếm mảng con có tổng = k',
+      [16, ['Prefix sums + HashMap: count subarrays with sum = k', 'Tổng tiền tố + HashMap: đếm mảng con có tổng = k'],
         `<p class="y-chinh">🎯 A subarray <code>(l+1..r)</code> sums to k exactly when <code>prefix[r] - prefix[l] = k</code>; for each r, count how many earlier prefixes equal <code>prefix[r] - k</code> using a HashMap in O(1) instead of rescanning.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -5683,7 +5683,7 @@ random arrays with negatives/zeros vs brute force O(n^2) (20000 cases, n = 0..13
 </ul>
 <p class="meo">🧠 "Đếm/tìm một đoạn có tổng đúng bằng đích, cho phép số âm" là tổng tiền tố + HashMap — cửa sổ trượt (slide 10–14) không xử lý được số âm.</p>
 <div class="pitfall">Quên <code>seen.put(0L, 1)</code> là lỗi hay gặp nhất trong khuôn này — trông vẫn đúng trên phần lớn test và chỉ sai trên đầu vào có một đoạn hợp lệ bắt đầu từ chỉ số 0.</div>`],
-      [17, 'Tổng tiền tố 2D: tổng một hình chữ nhật trong O(1)',
+      [17, ['2D prefix sums: the sum of a rectangle in O(1)', 'Tổng tiền tố 2D: tổng một hình chữ nhật trong O(1)'],
         `<p class="y-chinh">🎯 The 2D prefix table extends the same idea with inclusion-exclusion: subtracting two overlapping strips double-subtracts their shared corner, which must be added back exactly once.</p>
 <pre><code class="language-java">import java.util.Random;
 
@@ -5798,7 +5798,7 @@ cost per query: O(1) after one O(R*C) pass to build the 2D prefix table</div>
 </ul>
 <p class="meo">🧠 Bao hàm–loại trừ trong một câu: trừ cái đã đếm thừa, cộng lại cái đã trừ hai lần.</p>
 <div class="pitfall">Lệch một trong biên của <code>rectSum</code> (quên <code>+1</code> với <code>r2</code>/<code>c2</code> khi truy cập <code>P</code>) là lỗi hay gặp nhất — luôn lần vết một lần trên lưới nhỏ trước khi tin nó.</div>`],
-      [18, 'Mảng hiệu (difference array): cập nhật khoảng O(1)',
+      [18, ['Difference array: range updates in O(1)', 'Mảng hiệu (difference array): cập nhật khoảng O(1)'],
         `<p class="y-chinh">🎯 "+v at l, -v right after r" in a difference array, when prefix-summed, automatically adds v to every element from l to r and nothing after — the mirror image of a prefix sum.</p>
 <pre><code class="language-java">import java.util.Random;
 import java.util.Arrays;
@@ -5919,7 +5919,7 @@ cost: m updates at O(1) each + one O(n) rebuild, vs naive O(m * average range le
 </ul>
 <p class="meo">🧠 Mảng hiệu là tổng tiền tố "ngược lại": tổng tiền tố trả lời TRUY VẤN đoạn nhanh, mảng hiệu áp CẬP NHẬT đoạn nhanh — chọn theo cái nào lặp lại nhiều lần.</p>
 <div class="pitfall">Dựng lại mảng thật (lượt tổng tiền tố O(n)) sau MỖI lệnh cập nhật thay vì một lần ở cuối vứt bỏ toàn bộ lợi ích — nó biến O(m + n) trở lại O(m · n).</div>`],
-      [19, 'Ngăn xếp đơn điệu: phần tử lớn hơn kế tiếp',
+      [19, ['Monotonic stack: next greater element', 'Ngăn xếp đơn điệu: phần tử lớn hơn kế tiếp'],
         `<p class="y-chinh">🎯 A monotonic DECREASING stack of indices pops whenever the new value is bigger — the popping value IS the answer for the popped index; each index is pushed once and popped at most once, giving O(n) despite the inner <code>while</code>.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -6058,7 +6058,7 @@ random arrays with ties vs brute force O(n^2) (20000 cases, n = 0..13): PASS</di
 </ul>
 <p class="meo">🧠 "Phần tử lớn hơn kế tiếp" dùng ngăn xếp GIẢM dần; "phần tử nhỏ hơn kế tiếp" dùng ngăn xếp TĂNG dần — cùng code, chỉ đổi <code>&lt;</code> thành <code>&gt;</code>.</p>
 <div class="pitfall">Dùng <code>&lt;=</code> thay vì <code>&lt;</code> trong điều kiện while coi giá trị bằng nhau là "lớn hơn", âm thầm đổi đáp án trên đầu vào có phần tử trùng.</div>`],
-      [20, 'Ngăn xếp đơn điệu: số ngày chờ đến khi ấm hơn',
+      [20, ['Monotonic stack: days to wait for a warmer day', 'Ngăn xếp đơn điệu: số ngày chờ đến khi ấm hơn'],
         `<p class="y-chinh">🎯 Same skeleton as slide 19, but the answer recorded on pop is a DISTANCE (<code>i - j</code>), not a value — the data structure and the while condition stay identical, only what gets written changes.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -6177,7 +6177,7 @@ complexity: O(n) time — each index is pushed once and popped at most once</div
 </ul>
 <p class="meo">🧠 Nhận ra biến thể này qua cách hỏi: "bao nhiêu bước/ngày tới khi X xảy ra" là anh em sinh đôi của phần tử lớn hơn kế tiếp — cùng ngăn xếp, chỉ đổi nội dung ghi từ giá trị sang khoảng cách.</p>
 <div class="pitfall">Ghi <code>t[i] - t[j]</code> (chênh lệch nhiệt độ) thay vì <code>i - j</code> (số ngày) trả lời một câu hỏi khác, sai — đọc kỹ đề để biết đang hỏi cái nào.</div>`],
-      [21, 'Ngăn xếp đơn điệu: hình chữ nhật lớn nhất trong histogram',
+      [21, ['Monotonic stack: largest rectangle in a histogram', 'Ngăn xếp đơn điệu: hình chữ nhật lớn nhất trong histogram'],
         `<p class="y-chinh">🎯 When a shorter bar arrives, the popped bar can never extend further right — pop it and compute its rectangle, bounded by the new stack top (exclusive) and the position just before the current index.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -6312,7 +6312,7 @@ complexity: O(n) time, O(n) stack — each bar pushed once and popped at most on
 </ul>
 <p class="meo">🧠 "Hình chữ nhật/diện tích lớn nhất dưới một dãy cột" là khuôn này — ngăn xếp đơn điệu tìm, với mỗi cột, nó kéo rộng được tới đâu trước khi gặp cột thấp hơn.</p>
 <div class="pitfall">Quên cột "lính canh" cao 0 ở cuối là lỗi hay gặp nhất — các cột không bao giờ bị pop (ví dụ một histogram tăng dần hẳn) sẽ âm thầm bị bỏ sót.</div>`],
-      [22, 'Hàng đợi hai đầu đơn điệu (deque): max trong cửa sổ trượt',
+      [22, ['Monotonic deque: maximum of a sliding window', 'Hàng đợi hai đầu đơn điệu (deque): max trong cửa sổ trượt'],
         `<p class="y-chinh">🎯 A monotonic decreasing deque of indices keeps the current window's maximum at the FRONT at all times — smaller values entering from the back are popped immediately because they can never win while the bigger one is still in the window.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -6457,7 +6457,7 @@ complexity: O(n) time total — each index pushed once, popped at most once from
 </ul>
 <p class="meo">🧠 "Max/min trong MỌI cửa sổ trượt cùng lúc" cần deque (cả hai đầu đều quan trọng); "lớn hơn kế tiếp cho mỗi phần tử một lần" chỉ cần ngăn xếp (một đầu quan trọng).</p>
 <div class="pitfall">Pop khỏi ĐẦU dựa theo giá trị (thay vì chỉ dựa vào chỉ số rơi khỏi cửa sổ) phá vỡ cấu trúc — đầu chỉ được bỏ vì biên cửa sổ, không bao giờ vì có giá trị nhỏ hơn xuất hiện.</div>`],
-      [23, 'Kadane: mảng con có tổng lớn nhất — và vì sao nó đúng',
+      [23, ['Kadane: the subarray with the largest sum, and why it is correct', 'Kadane: mảng con có tổng lớn nhất — và vì sao nó đúng'],
         `<p class="y-chinh">🎯 At every index, the best subarray ENDING exactly there is either just <code>a[i]</code> alone, or the best-ending-at-(i-1) extended by one — a running total that has gone negative can only hurt what follows, so it is dropped.</p>
 <pre><code class="language-java">import java.util.Random;
 
@@ -6622,7 +6622,7 @@ complexity: O(n) time, O(1) memory — one pass, no extra structure</div>
 </ul>
 <p class="meo">🧠 "Mảng con có tổng lớn nhất, độ dài bất kỳ" là Kadane; kết hợp với "mảng nối vòng" trở thành bài tập mảng con vòng tròn cực đại (bài tập 7).</p>
 <div class="pitfall">Khởi tạo <code>best = 0</code> thay vì <code>best = a[0]</code> âm thầm ra đáp án sai (quá lạc quan) khi mọi phần tử đều âm — thuật toán sẽ báo 0, thứ không đoạn thật nào đạt được.</div>`],
-      [24, 'Nhận dạng dạng bài',
+      [24, ['Recognising the problem type', 'Nhận dạng dạng bài'],
         `<p class="y-chinh">🎯 A quick lookup table: match the wording of a problem to the technique that solves it.</p>
 <table>
 <thead><tr><th>Seen in the problem</th><th>Think of</th></tr></thead>
@@ -6657,7 +6657,7 @@ complexity: O(n) time, O(1) memory — one pass, no extra structure</div>
 <tr><td>"Mảng con có tổng lớn nhất", không ràng buộc độ dài</td><td>Kadane</td></tr>
 </tbody>
 </table>`],
-      [25, 'Bảng độ phức tạp · Tóm tắt',
+      [25, ['Complexity table · Summary', 'Bảng độ phức tạp · Tóm tắt'],
         `<p class="y-chinh">🎯 Every technique in this deck is O(n) or close to it; the table below is the one-glance reference to justify that in an interview — and one habit sums up the whole deck: before writing code, name which of the six families the problem belongs to.</p>
 <table>
 <thead><tr><th>Technique</th><th>Time</th><th>Memory</th></tr></thead>
@@ -8002,14 +8002,14 @@ const L_cs3_1 = {
 </table>`),
     walkHead('cs3', 1, 12),
     walk('cs3', [
-      [1, 'Quy hoạch động phần 1',
+      [1, ['Dynamic programming, part 1', 'Quy hoạch động phần 1'],
         `<p class="y-chinh">🎯 Cover slide: dynamic programming, part 1 — recursion → memo → table → two variables, the 4-step recipe, and the classic one-dimensional interview problems.</p>
 <p>"Dynamic programming" is an old name (Richard Bellman, 1950s) that says very little: "programming" meant planning, and "dynamic" was chosen partly because it sounded impressive. The idea behind it is simple — never solve the same subproblem twice. Part 1 stays with one-dimensional tables (one index i); part 2 (deck ⭐ CS4) moves to two-dimensional tables such as knapsack and edit distance.</p>
 <p class="meo">🧠 One sentence for the whole deck: <strong>DP = recursion that remembers</strong>.</p>`,
         `<p class="y-chinh">🎯 Slide bìa: quy hoạch động, phần 1 — đệ quy → nhớ → bảng → hai biến, công thức 4 bước, và các bài phỏng vấn một chiều kinh điển.</p>
 <p>"Quy hoạch động" (dynamic programming) là một cái tên cũ (Richard Bellman, thập niên 1950) nói rất ít về nội dung: "programming" khi đó nghĩa là lập kế hoạch, còn "dynamic" được chọn một phần vì nghe ấn tượng. Ý tưởng bên trong thì đơn giản — không bao giờ giải cùng một bài toán con hai lần. Phần 1 chỉ dùng bảng một chiều (một chỉ số i); phần 2 (deck ⭐ CS4) chuyển sang bảng hai chiều như cái túi (knapsack) và khoảng cách sửa (edit distance).</p>
 <p class="meo">🧠 Một câu cho cả deck: <strong>DP = đệ quy biết nhớ</strong>.</p>`],
-      [2, 'Quy hoạch động là gì',
+      [2, ['What dynamic programming is', 'Quy hoạch động là gì'],
         `<p class="y-chinh">🎯 DP solves each subproblem once, stores the answer and reuses it; a problem needs two signs — overlapping subproblems and optimal substructure.</p>
 <p>The everyday example: someone writes 1+1+1+1+1+1+1+1 on the board and asks for the total — you count, 8. They add "+1" and ask again — you answer 9 immediately. You did not recount; you <em>remembered</em> 8. That is all DP is.</p>
 <p class="nhan">The call tree of plain recursive fib(5)</p>
@@ -8048,7 +8048,7 @@ f1    f0</code></pre>
 </ul>
 <p class="meo">🧠 Vẽ cây lời gọi cho một đầu vào nhỏ. Thấy cùng một nhãn xuất hiện hai lần là DP sẽ giúp được.</p>
 <div class="pitfall">"DP" không phải một cấu trúc dữ liệu hay một hàm thư viện — nó là cách thiết kế công thức truy hồi. Người phỏng vấn muốn nghe trạng thái và công thức trước khi thấy code.</div>`],
-      [3, 'Bước 0 đệ quy thuần đếm lời gọi thật',
+      [3, ['Step 0: plain recursion, counting the real calls', 'Bước 0 đệ quy thuần đếm lời gọi thật'],
         `<p class="y-chinh">🎯 Plain recursion makes 2·fib(n+1) − 1 calls — 331,160,281 for n = 40 — while the memo version makes 2n − 1 = 79 calls for the same answer.</p>
 <p>Lesson 3.A measured n = 10, 20, 30. The program below goes to n = 40 and checks both formulas for every n from 0 to 38:</p>
 <pre><code class="language-java">public class FibCalls {
@@ -8205,7 +8205,7 @@ PASS n = 0..38: plain calls = 2*fib(n+1)-1, memo calls = 2n-1, same values</div>
 </ul>
 <p class="meo">🧠 Thời gian của một bài DP = (số trạng thái khác nhau) × (công việc mỗi trạng thái). Ở đây là 41 × O(1).</p>
 <div class="pitfall">Độ sâu đệ quy chỉ là n (40), nên đệ quy thuần không sập — nó chỉ chậm khủng khiếp. Khi phỏng vấn/chấm bài, lỗi bạn gặp là quá thời gian (timeout), không phải ngoại lệ.</div>`],
-      [4, 'Cách 1 nhớ từ trên xuống',
+      [4, ['Way 1: top-down memoisation', 'Cách 1 nhớ từ trên xuống'],
         `<p class="y-chinh">🎯 Memoization (top-down): write the recursion as it is, add one lookup and one store; the table fills from the bottom up as calls return.</p>
 <pre><code class="language-java">static long[] memo;                                        // -1 = not computed yet
 static StringBuilder order = new StringBuilder();
@@ -8248,7 +8248,7 @@ static long top(int n) {
 </ul>
 <p class="meo">🧠 Top-down là đường nhanh nhất tới một đáp án đúng khi phỏng vấn: viết đệ quy vét cạn trước, rồi thêm memo — nó chỉ tính những trạng thái thật sự cần.</p>
 <div class="pitfall">Đánh dấu "chưa tính" bằng −1 (hoặc một mảng <code>boolean[]</code> riêng), đừng dùng 0, mỗi khi 0 có thể là đáp án thật — trong đổi tiền dp[0] = 0, trong bài đếm nhiều ô bằng 0. Dùng 0 làm dấu thì các ô đó bị tính lại mỗi lần và tốc độ âm thầm biến mất.</div>`],
-      [5, 'Cách 2 bảng từ dưới lên',
+      [5, ['Way 2: bottom-up table', 'Cách 2 bảng từ dưới lên'],
         `<p class="y-chinh">🎯 Tabulation (bottom-up): no recursion — fill dp[0], dp[1], then every cell from left to right, so the cells each step needs are always ready.</p>
 <pre><code class="language-java">public class FibFourWays {
     // 1) bottom-up table: dp[i] = dp[i-1] + dp[i-2]
@@ -8395,7 +8395,7 @@ PASS base cases n = 0, 1, 2</div>
 </ul>
 <p class="meo">🧠 Top-down = "hỏi rồi nhớ". Bottom-up = "tính hết cái nhỏ trước". Cùng trạng thái, cùng công thức truy hồi.</p>
 <div class="pitfall">Chương trình còn in fib(47) kiểu <code>int</code>: −1.323.752.223. Java không bao giờ báo tràn số nguyên (integer overflow) — xem slide sau.</div>`],
-      [6, 'Cách 3 tối ưu bộ nhớ và bẫy tràn số',
+      [6, ['Way 3: saving memory, and the overflow trap', 'Cách 3 tối ưu bộ nhớ và bẫy tràn số'],
         `<p class="y-chinh">🎯 When dp[i] only reads the last two cells, keep two variables: O(1) memory — but choose the type carefully, because int overflows at fib(47) and long at fib(93).</p>
 <pre><code class="language-java">static long rolling(int n) {
     long prev = 0, cur = 1;                                // fib(0), fib(1)
@@ -8450,7 +8450,7 @@ PASS base cases n = 0, 1, 2</div>
 </ul>
 <p class="meo">🧠 Trước khi tối ưu bộ nhớ, hỏi "dp[i] đọc những ô nào trước nó?". Hai ô → hai biến; một hàng → một hàng (phần 2).</p>
 <div class="pitfall">Giữ hai biến thì mất bảng, nên không đi ngược lại để lấy lời giải được nữa (slide 11). Giữ nguyên bảng khi đề hỏi "chọn những gì", không chỉ "được bao nhiêu".</div>`],
-      [7, 'Công thức 4 bước cho mọi bài DP',
+      [7, ['A 4-step recipe for every DP problem', 'Công thức 4 bước cho mọi bài DP'],
         `<p class="y-chinh">🎯 Every DP solution is four decisions — state, recurrence, base cases, order — plus, when asked, walking back through the table to recover the choices.</p>
 <table>
 <thead><tr><th>Step</th><th>Question to ask yourself</th><th>Climbing stairs (1 or 2 steps)</th></tr></thead>
@@ -8487,7 +8487,7 @@ PASS base cases n = 0, 1, 2</div>
 </ul>
 <p class="meo">🧠 Khi phỏng vấn, nói to bốn bước theo đúng thứ tự trước khi viết code — nó cho thấy bạn có phương pháp, kể cả khi sau đó bị kẹt.</p>
 <div class="pitfall">Trạng thái mơ hồ ("dp[i] = đáp án của i") giấu lỗi lệch một (off-by-one): i là số phần tử hay là chỉ số? dp[i] có tính phần tử i không? Viết ra thật chính xác.</div>`],
-      [8, 'Leo cầu thang mỗi lần 1 hoặc 2 bậc',
+      [8, ['Climbing stairs, 1 or 2 steps at a time', 'Leo cầu thang mỗi lần 1 hoặc 2 bậc'],
         `<p class="y-chinh">🎯 Ways to reach step n with steps of 1 or 2: dp[i] = dp[i−1] + dp[i−2] with dp[0] = dp[1] = 1 — Fibonacci shifted by one.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -8620,7 +8620,7 @@ PASS n = 0..20, k = 1..6 vs brute force (n = 0 -&gt; 1, k = 1 -&gt; 1)</div>
 </ul>
 <p class="meo">🧠 "Cộng" khi các trường hợp rời nhau và bạn đang đếm; "min/max" khi bạn đang tối ưu.</p>
 <div class="pitfall">dp[0] = 1, không phải 0: có đúng một cách đứng ở chỗ mình đang đứng (không làm gì). Với dp[0] = 0 bảng thành 0, 1, 1, 2, … và dp[2] = 1 là sai.</div>`],
-      [9, 'Leo cầu thang mỗi lần 1 tới k bậc',
+      [9, ['Climbing stairs, 1 to k steps at a time', 'Leo cầu thang mỗi lần 1 tới k bậc'],
         `<p class="y-chinh">🎯 With steps of 1…k the recurrence sums the previous k cells; a running window sum makes it O(n) instead of O(n·k).</p>
 <pre><code class="language-java">static long waysK(int n, int k, boolean print) {
     long[] dp = new long[n + 1];
@@ -8685,7 +8685,7 @@ PASS n = 0..20, k = 1..6 vs brute force (n = 0 -&gt; 1, k = 1 -&gt; 1)</div>
 </ul>
 <p class="meo">🧠 Công thức mà cộng một đoạn liên tiếp các ô trước đó thì nghĩ tới "tổng tiền tố" (prefix sum) hoặc "cửa sổ trượt".</p>
 <div class="pitfall">Chỉ trừ dp[i−k] khi i − k ≥ 0. Quên điều kiện đó là <code>ArrayIndexOutOfBoundsException</code> ở k bước đầu.</div>`],
-      [10, 'Leo cầu thang tốn phí ít nhất',
+      [10, ['Climbing stairs at minimum cost', 'Leo cầu thang tốn phí ít nhất'],
         `<p class="y-chinh">🎯 Min cost climbing stairs (idea of LeetCode 746): dp[i] = cheapest cost to STAND on step i, dp[i] = min(dp[i−1] + cost[i−1], dp[i−2] + cost[i−2]), the top is step n.</p>
 <p>Standing on step j you pay cost[j] and climb 1 or 2 steps; you may start on step 0 or 1 for free; the top is just past the last step.</p>
 <pre><code class="language-java">import java.util.*;
@@ -8816,7 +8816,7 @@ PASS 3000 random cases vs brute force (n = 0, 1, zero costs)</div>
 </ul>
 <p class="meo">🧠 Khi đích là "qua khỏi cuối mảng", thêm một ô cho nó thay vì viết các trường hợp đặc biệt.</p>
 <div class="pitfall">Trả dp[n − 1] (bậc cuối) thay vì dp[n] (đỉnh) là lỗi lệch một kinh điển ở bài này — nó quên rằng bạn vẫn phải rời bậc cuối.</div>`],
-      [11, 'Cướp nhà',
+      [11, ['House robber', 'Cướp nhà'],
         `<p class="y-chinh">🎯 House robber (idea of LeetCode 198): dp[i] = best total from the first i houses = max(skip house i−1: dp[i−1], take it: dp[i−2] + a[i−1]); walk back to see which houses were taken.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -8977,7 +8977,7 @@ PASS 3000 random streets vs all subsets (empty, 1 house, zeros)</div>
 </ul>
 <p class="meo">🧠 "Chọn các phần tử, không hai cái nào kề nhau" = cướp nhà, dù câu chuyện là gì (ghế ngồi, cuộc họp, bài đăng).</p>
 <div class="pitfall">dp[1] = a[0] chỉ khi n &gt; 0 — chương trình có kiểm điều này để dãy nhà rỗng trả 0 thay vì văng lỗi.</div>`],
-      [12, 'Cướp nhà trên vòng tròn',
+      [12, ['House robber on a circle', 'Cướp nhà trên vòng tròn'],
         `<p class="y-chinh">🎯 House robber in a circle (idea of LeetCode 213): the first and last houses are neighbours, so solve the line twice — without the last house and without the first — and take the max.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -9157,7 +9157,7 @@ const L_cs3_2 = {
 </table>`),
     walkHead('cs3', 13, 24),
     walk('cs3', [
-      [13, 'Khi nào tham lam sai mà phải DP',
+      [13, ['When greedy is wrong and you need DP', 'Khi nào tham lam sai mà phải DP'],
         `<p class="y-chinh">🎯 With coins {1, 3, 4} and amount 6, greedy (largest coin first) takes 4 + 1 + 1 = 3 coins while the best is 3 + 3 = 2 coins — greedy is only safe for specially designed coin systems.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -9274,7 +9274,7 @@ coins {3,4}, amount 6: greedy takes 4, 2 left -&gt; stuck, DP = 2 (3 + 3)</div>
 </ul>
 <p class="meo">🧠 Trước khi tin tham lam, bỏ một phút tìm một phản ví dụ nhỏ. Tìm ra là phải DP.</p>
 <div class="pitfall">"Nó đúng với các ví dụ trong đề" chẳng chứng minh gì — đề phỏng vấn thường cho mệnh giá tuỳ ý chính là để tham lam sai ở một test ẩn.</div>`],
-      [14, 'Đổi tiền số đồng ít nhất',
+      [14, ['Coin change: fewest coins', 'Đổi tiền số đồng ít nhất'],
         `<p class="y-chinh">🎯 Coin change, fewest coins (idea of LeetCode 322): dp[x] = min over coins c ≤ x of dp[x − c] + 1, with dp[0] = 0, "infinity" = amount + 1, and −1 when x cannot be made.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -9445,7 +9445,7 @@ PASS 3000 random cases, both loop orders, vs brute force (impossible, amount 0, 
 </ul>
 <p class="meo">🧠 amount + 1 là "vô cực" an toàn: không đáp án thật nào dùng quá <code>amount</code> đồng (toàn đồng 1), và cộng 1 vào nó không thể tràn.</p>
 <div class="pitfall">Dùng <code>Integer.MAX_VALUE</code> làm vô cực rồi tính <code>dp[x - c] + 1</code> sẽ tràn thành số int âm nhỏ nhất, và nó thắng mọi phép min — slide 21 có output thật.</div>`],
-      [15, 'Đổi tiền đếm số cách',
+      [15, ['Coin change: counting the ways', 'Đổi tiền đếm số cách'],
         `<p class="y-chinh">🎯 Coin change, number of ways (idea of LeetCode 518): with the coin loop OUTSIDE, dp[x] += dp[x − c] counts each combination once; dp[0] = 1.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -9628,7 +9628,7 @@ PASS 2000 random cases, both counts vs brute force (amount 0 -&gt; 1)</div>
 </ul>
 <p class="meo">🧠 Vòng trong chạy x = c → amount (đi lên) vì mỗi đồng xu dùng được nhiều lần; đi xuống thì mỗi đồng chỉ dùng tối đa một lần (bài cái túi 0/1 của phần 2).</p>
 <div class="pitfall">Cùng chương trình còn in thứ tự vòng lặp kia, cho ra 9 với cùng đầu vào — đó không phải lỗi tính toán, mà là một câu hỏi khác. Slide sau.</div>`],
-      [16, 'Vì sao vòng lặp ngoài khác nhau',
+      [16, ['Why the order of the loops matters', 'Vì sao vòng lặp ngoài khác nhau'],
         `<p class="y-chinh">🎯 Coins outside = each multiset counted once (combinations: 1+2 = 2+1); amount outside = every order counted (sequences: 1+2 ≠ 2+1). For fewest coins the order does not matter.</p>
 <pre><code class="language-java">static long sequences(int[] coins, int amount, boolean print) {
     long[] dp = new long[amount + 1];
@@ -9667,7 +9667,7 @@ số tiền ở ngoài (dãy thứ tự)   : 1+1+1   1+2   2+1        -&gt; 3</c
 </ul>
 <p class="meo">🧠 Đọc đề: "bao nhiêu <strong>tổ hợp</strong>" → xu ở ngoài (LC 518). "Bao nhiêu <strong>dãy</strong>, thứ tự khác là khác" → số tiền ở ngoài (LC 377, bài tập 4).</p>
 <div class="pitfall">Đảo hai vòng lặp là lỗi hay gặp nhất ở hai bài này — code vẫn biên dịch, vẫn chạy và vẫn ra một con số trông hợp lý.</div>`],
-      [17, 'Giải mã chuỗi số',
+      [17, ['Decoding a string of digits', 'Giải mã chuỗi số'],
         `<p class="y-chinh">🎯 Decode ways (idea of LeetCode 91): dp[i] = ways to decode the first i digits = (last letter uses 1 digit 1–9: dp[i−1]) + (last letter uses 2 digits 10–26: dp[i−2]); a lone '0' is not a letter.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -9808,7 +9808,7 @@ PASS 3000 random digit strings vs trying every cut (many 0, 1, 2)</div>
 </ul>
 <p class="meo">🧠 DP trên chuỗi gần như luôn làm trên <strong>tiền tố</strong> (prefix — dp[i] = i ký tự đầu) với dp[0] cho tiền tố rỗng.</p>
 <div class="pitfall">"06" không phải 6: mã hai chữ số phải nằm trong 10…26, nên số 0 đứng đầu không bao giờ thành chữ. Chỉ kiểm <code>two &lt;= 26</code> là đếm "06" hợp lệ — phép thử ngẫu nhiên (nhiều số 0) bắt đúng lỗi này.</div>`],
-      [18, 'Tách từ',
+      [18, ['Word break', 'Tách từ'],
         `<p class="y-chinh">🎯 Word break (idea of LeetCode 139): dp[i] = can the prefix s[0..i) be split into dictionary words? dp[i] is true if some j has dp[j] true and s[j..i) in the dictionary.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -9985,7 +9985,7 @@ PASS 3000 random strings over {a,b} vs plain recursion (empty dict, empty string
 </ul>
 <p class="meo">🧠 Tăng tốc khi các từ ngắn: chỉ thử j ≥ i − (độ dài từ dài nhất).</p>
 <div class="pitfall">dp[0] phải là true (tiền tố rỗng hiển nhiên tách được). Để dp[0] = false thì không ô nào có thể thành true và mọi đáp án đều false.</div>`],
-      [19, 'Dãy con tăng dài nhất O(n bình phương)',
+      [19, ['Longest increasing subsequence in O(n squared)', 'Dãy con tăng dài nhất O(n bình phương)'],
         `<p class="y-chinh">🎯 Longest increasing subsequence (LIS, idea of LeetCode 300): dp[i] = length of the longest strictly increasing subsequence that ENDS at a[i] = 1 + max dp[j] over j &lt; i with a[j] &lt; a[i]; the answer is the max over all i.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -10132,7 +10132,7 @@ PASS 3000 random arrays vs all subsets (duplicates, negatives, empty)</div>
 </ul>
 <p class="meo">🧠 "Dãy con" (subsequence) = giữ thứ tự, được bỏ phần tử. "Mảng con/chuỗi con" (subarray/substring) = liên tiếp. Bài khác nhau, DP khác nhau.</p>
 <div class="pitfall">Trả dp[n − 1] thay vì max: dp[n − 1] chỉ là dãy tốt nhất kết thúc ở phần tử cuối (ở đây cũng là 4, nhưng với {1, 2, 3, 0} nó ra 1 thay vì 3).</div>`],
-      [20, 'LIS O(n log n) mảng tails và tìm nhị phân',
+      [20, ['LIS in O(n log n): the tails array and binary search', 'LIS O(n log n) mảng tails và tìm nhị phân'],
         `<p class="y-chinh">🎯 tails[k] = the smallest possible last value of an increasing subsequence of length k + 1; tails is sorted, so each element costs one lower-bound search — O(n log n) in total.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -10281,7 +10281,7 @@ PASS 3000 random arrays, strict and non-decreasing, vs O(n^2)</div>
 </ul>
 <p class="meo">🧠 Vì sao tails luôn đã sắp: một dãy dài k+1 chứa một dãy dài k có phần tử cuối nhỏ hơn, nên tails[k−1] &lt; tails[k].</p>
 <div class="pitfall">tails <strong>không phải</strong> một LIS: với {2, 5, 1} nó kết thúc là [1, 5], nhưng trong mảng 1 đứng sau 5. Chỉ độ dài của nó có nghĩa; muốn dựng lại dãy con thì cất thêm, cho mỗi phần tử, chỉ số của phần tử đứng trước nó.</div>`],
-      [21, 'Ba bẫy hay mất điểm',
+      [21, ['Three traps that cost marks', 'Ba bẫy hay mất điểm'],
         `<p class="y-chinh">🎯 Three traps cause most wrong DP answers: the initial value (infinity that overflows, dp[0] = 0 when counting), int overflow, and off-by-one between "i elements" and "index i".</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -10364,7 +10364,7 @@ coins {2}, amount 4 (fine): 2 and 2</div>
 </table>
 <p class="meo">🧠 Luôn chạy tay n = 0, 1, 2 trước khi nộp — bẫy nào ở trên cũng lộ ra ở đó.</p>
 <div class="pitfall">Không bẫy nào ở đây bị trình biên dịch bắt, và phần lớn vẫn qua các test mẫu. Chỉ ca biên và so ngẫu nhiên với vét cạn mới bắt được — vì thế mọi chương trình trong deck này đều làm cả hai.</div>`],
-      [22, 'Nhận dạng dạng bài',
+      [22, ['Recognising the problem type', 'Nhận dạng dạng bài'],
         `<p class="y-chinh">🎯 The wording of a problem usually tells you it is DP: "how many ways", "minimum/maximum" with choices that affect later choices, "no two adjacent", "split the string", "subsequence".</p>
 <table>
 <thead><tr><th>You see in the statement</th><th>Think of</th></tr></thead>
@@ -10397,7 +10397,7 @@ coins {2}, amount 4 (fine): 2 and 2</div>
 </table>
 <p class="meo">🧠 Ràng buộc là gợi ý: n tới 10³–10⁴ gợi ý DP O(n²); n tới 10⁵–10⁶ gợi ý O(n) hoặc O(n log n).</p>
 <div class="pitfall">Bài "mảng con" (subarray — liên tiếp, như mảng con tổng lớn nhất ở deck ⭐ CS2) trông giống bài "dãy con" (subsequence) nhưng giải khác hẳn; đọc kỹ chữ đó hai lần.</div>`],
-      [23, 'Bảng độ phức tạp',
+      [23, ['Complexity table', 'Bảng độ phức tạp'],
         `<p class="y-chinh">🎯 DP time = number of states × work per state; memory = the cells you must keep at the same time.</p>
 <table>
 <thead><tr><th>Problem</th><th>Time</th><th>Memory</th><th>Why</th></tr></thead>
@@ -10430,7 +10430,7 @@ coins {2}, amount 4 (fine): 2 and 2</div>
 </table>
 <p class="meo">🧠 Đếm số trạng thái trước (n, A, n²…), rồi tới vòng lặp bên trong mỗi trạng thái — tích của chúng là thời gian.</p>
 <div class="pitfall">Memo từ trên xuống tốn thêm O(độ sâu) bộ nhớ ngăn xếp ngoài bảng — với đệ quy sâu (n ≈ 10⁵) hãy dùng bảng từ dưới lên.</div>`],
-      [24, 'Tóm tắt',
+      [24, ['Summary', 'Tóm tắt'],
         `<p class="y-chinh">🎯 Eight points: the two signs, the four versions of Fibonacci, the 4 steps, the 2-cell problems, greedy vs DP and loop order, string DP on prefixes, LIS, and the traps.</p>
 <ol>
 <li>DP = overlapping subproblems + optimal substructure: solve each subproblem once and store it.</li>
@@ -11807,14 +11807,14 @@ const L_cs4_1 = {
 </table>`),
     walkHead('cs4', 1, 11),
     walk('cs4', [
-      [1, 'Quy hoạch động phần 2',
+      [1, ['Dynamic programming, part 2', 'Quy hoạch động phần 2'],
         `<p class="y-chinh">🎯 Cover slide: dynamic programming, part 2 — two-dimensional tables and the classic families (knapsack, subset sum, LCS, edit distance, grids, palindromes, intervals, state machines, bitmasks).</p>
 <p>Part 1 (deck ⭐ CS3) answered "what is DP and how do I write one". Part 2 answers "which DP is this problem?": most interview DP questions are one of about eight families, and each family has a standard state and a standard order. Learn the families and a new problem becomes "which family, and what is different this time".</p>
 <p class="meo">🧠 One sentence for the whole deck: <strong>the state is whatever you must know to finish the job — here, two numbers</strong>.</p>`,
         `<p class="y-chinh">🎯 Slide bìa: quy hoạch động phần 2 — bảng hai chiều và các họ bài kinh điển (cái túi, tổng tập con, LCS, khoảng cách sửa, lưới, xâu đối xứng, đoạn, máy trạng thái, bitmask).</p>
 <p>Phần 1 (deck ⭐ CS3) trả lời "DP là gì và viết thế nào". Phần 2 trả lời "bài này là DP loại nào?": phần lớn câu hỏi DP khi phỏng vấn thuộc về khoảng tám họ bài, và mỗi họ có một trạng thái chuẩn và một thứ tự tính chuẩn. Học thuộc các họ thì một bài mới chỉ còn là "họ nào, và lần này khác ở đâu".</p>
 <p class="meo">🧠 Một câu cho cả deck: <strong>trạng thái là những gì bạn phải biết để làm nốt phần còn lại — ở đây là hai con số</strong>.</p>`],
-      [2, 'Từ bảng 1 chiều sang bảng 2 chiều',
+      [2, ['From a 1-dimensional table to a 2-dimensional one', 'Từ bảng 1 chiều sang bảng 2 chiều'],
         `<p class="y-chinh">🎯 The 4 steps are unchanged; the state gets two indices, and the order of computation comes from looking at which cells a cell reads.</p>
 <table>
 <thead><tr><th>The problem has…</th><th>State</th><th>Example</th></tr></thead>
@@ -11855,7 +11855,7 @@ const L_cs4_1 = {
 </ul>
 <p class="meo">🧠 Bạn đã gặp một DP hai chiều trong môn học: Floyd–Warshall (chương 5) — "đường ngắn nhất i→j chỉ được ghé các đỉnh 1..k". Bảng của nó n × n, được điền k lần.</p>
 <div class="pitfall">Chọn vòng lặp trước khi vẽ mũi tên là lỗi hay gặp nhất của DP hai chiều: code biên dịch được, chạy được, và âm thầm đọc những ô chưa tính (vẫn là 0 hoặc false).</div>`],
-      [3, 'Cái túi 0/1 đề và 4 bước',
+      [3, ['The 0/1 knapsack: the problem and the 4 steps', 'Cái túi 0/1 đề và 4 bước'],
         `<p class="y-chinh">🎯 0/1 knapsack: dp[i][c] = best value from the first i items with capacity c = max(skip item i−1, take it once from the row above).</p>
 <p>n items; item k weighs w[k] and is worth v[k]; the bag holds at most W. Each item is taken <strong>0 or 1 times</strong>. Maximise the total value.</p>
 <pre><code class="language-java">static int[][] table(int[] w, int[] v, int W) {
@@ -11898,7 +11898,7 @@ const L_cs4_1 = {
 </ul>
 <p class="meo">🧠 Tham lam theo tỉ lệ chỉ đúng với cái túi <em>phân số</em> (fractional knapsack), nơi được cắt đồ vật — khi đó cứ đổ đầy bằng tỉ lệ tốt nhất trước là tối ưu.</p>
 <div class="pitfall"><code>dp[i - 1][c - w[i - 1]]</code>: chỉ số món là i − 1 vì hàng i nghĩa là "i món đầu". Lẫn w[i] với hàng i là lỗi lệch một kinh điển ở bài này.</div>`],
-      [4, 'Cái túi 0/1 điền bảng từng ô và lấy lại đồ vật',
+      [4, ['The 0/1 knapsack: fill the table cell by cell and recover the items', 'Cái túi 0/1 điền bảng từng ô và lấy lại đồ vật'],
         `<p class="y-chinh">🎯 Fill the table row by row; then walk back from the bottom-right corner: a cell different from the one above means that item was taken.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -12091,7 +12091,7 @@ PASS 3000 random cases vs all subsets (0 items, capacity 0, value 0)</div>
 </ul>
 <p class="meo">🧠 "Khác ô trên" dùng được vì bằng nhau nghĩa là "bỏ món này vẫn đạt cùng giá trị tốt nhất" — vậy được phép bỏ.</p>
 <div class="pitfall">Lấy lại lời giải cần cả bảng hai chiều. Bản một hàng ở slide sau cho ra giá trị nhưng không cho biết đã chọn những món nào.</div>`],
-      [5, 'Rút về 1 hàng vì sao phải duyệt dung lượng ngược',
+      [5, ['Down to 1 row: why the capacity must be scanned backwards', 'Rút về 1 hàng vì sao phải duyệt dung lượng ngược'],
         `<p class="y-chinh">🎯 One row is enough if the capacity loop goes DOWN: then dp[c − w] still holds the previous row. Going UP silently turns the problem into unbounded knapsack.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -12264,7 +12264,7 @@ forward gave a different answer from 0/1 in 1834 of 3000 cases</div>
 </ul>
 <p class="meo">🧠 Ngược = "mỗi món một lần" (0/1). Xuôi = "bao nhiêu cũng được" (không giới hạn). Chiều vòng lặp <em>chính là</em> luật của đề.</p>
 <div class="pitfall">Lỗi này không bao giờ làm sập chương trình và thường vẫn đúng với test mẫu (khi không món nào vừa hai lần). Nó chỉ lộ ở test ẩn — hãy viết vét cạn rồi so.</div>`],
-      [6, 'Cái túi không giới hạn',
+      [6, ['The unbounded knapsack', 'Cái túi không giới hạn'],
         `<p class="y-chinh">🎯 Unbounded knapsack: each item may be used any number of times, so "take" reads the SAME row — in one row, the capacity loop goes UP.</p>
 <p>Example: rod cutting. A rod of length 8; a piece of length L sells for price[L]. Cut it to earn the most.</p>
 <pre><code class="language-java">import java.util.*;
@@ -12395,7 +12395,7 @@ PASS 300 random price lists (length 0..12) vs trying every cut</div>
 </ul>
 <p class="meo">🧠 Nhìn bảng 2D: 0/1 lấy từ hàng <strong>i−1</strong>, không giới hạn lấy từ hàng <strong>i</strong> (món có thể xuất hiện lại). Nhìn bản 1D: ngược và xuôi.</p>
 <div class="pitfall">"Mỗi đồng/mẩu dùng lại được" và "mỗi món là duy nhất" thường chỉ khác nhau một cụm từ trong đề ("unlimited supply", "each at most once"). Đọc đề hai lần.</div>`],
-      [7, 'Tổng tập con và chia hai tập tổng bằng nhau',
+      [7, ['Subset sum, and splitting into two sets of equal sum', 'Tổng tập con và chia hai tập tổng bằng nhau'],
         `<p class="y-chinh">🎯 Subset sum is 0/1 knapsack with true/false values; "split into two equal halves" is subset sum with S = total / 2 — and an odd total is an instant false.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -12540,7 +12540,7 @@ PASS 3000 random (array, target) vs all subsets (empty array, target 0)</div>
 </ul>
 <p class="meo">🧠 Đổi "đúng/sai" thành "bao nhiêu" (can[s] += can[s − x]) là đếm số tập con — bài tập 1 dùng đúng điều này cho bài "đặt dấu +/−".</p>
 <div class="pitfall">Vòng xuôi ở đây nghĩa là "số được dùng lại": [6] với S = 12 sẽ báo true (6 + 6). Và hãy kiểm S &gt;= 0 và tổng lẻ trước khi cấp phát mảng.</div>`],
-      [8, 'Dãy con chung dài nhất LCS',
+      [8, ['Longest common subsequence (LCS)', 'Dãy con chung dài nhất LCS'],
         `<p class="y-chinh">🎯 LCS: dp[i][j] = LCS length of a[0..i) and b[0..j); equal last characters ⇒ diagonal + 1, otherwise the larger of up and left.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -12715,7 +12715,7 @@ PASS 3000 random pairs over {A,B,C}: length vs brute force, rebuilt string valid
 </ul>
 <p class="meo">🧠 <strong>Dãy con</strong> (subsequence) giữ thứ tự nhưng được bỏ ký tự (O, N, E nằm rải trong LONGEST); <strong>xâu con</strong> (substring) phải liên tiếp — DP của nó về 0 khi ký tự khác nhau (bài tập 3).</p>
 <div class="pitfall">Khi ký tự bằng nhau đừng lấy thêm max với trên/trái "cho chắc" — không sai, nhưng cho thấy bạn chưa hiểu vì sao ô chéo luôn tốt ít nhất bằng. Khi phỏng vấn, hãy nói ra lập luận.</div>`],
-      [9, 'LCS truy vết in ra dãy và tối ưu bộ nhớ',
+      [9, ['LCS: trace back to print it, and save memory', 'LCS truy vết in ra dãy và tối ưu bộ nhớ'],
         `<p class="y-chinh">🎯 Walk back from (n, m): on a match take the character and go diagonally, otherwise move to the larger neighbour; reverse at the end.</p>
 <pre><code class="language-java">static int[][] table(String a, String b) {
     int n = a.length(), m = b.length();
@@ -12798,7 +12798,7 @@ static String rebuild(String a, String b, int[][] dp) {   // đi ngược từ g
 </ul>
 <p class="meo">🧠 Công cụ so sánh file (diff) giải một bài họ hàng gần của LCS: những dòng không thuộc phần chung là những dòng được in ra là thêm hoặc xoá.</p>
 <div class="pitfall">Quên <code>reverse()</code> sẽ in "ENO". Và vòng lặp dừng ngay khi i hoặc j về 0 — đừng đi tiếp dọc hàng 0.</div>`],
-      [10, 'Khoảng cách chỉnh sửa edit distance',
+      [10, ['Edit distance', 'Khoảng cách chỉnh sửa edit distance'],
         `<p class="y-chinh">🎯 Edit distance: dp[i][j] = fewest insertions, deletions and replacements turning a[0..i) into b[0..j); base cases are i and j, not 0.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -12965,7 +12965,7 @@ PASS 2000 random pairs (empty strings too) vs plain recursion; edit list has tha
 </ul>
 <p class="meo">🧠 Nói ba phép như ba mũi tên đi vào ô (i, j): từ ô chéo (giữ/thay), từ trên (xoá), từ trái (chèn).</p>
 <div class="pitfall">Khởi tạo hàng 0 và cột 0 bằng 0 (chép từ LCS) làm mọi đáp án bị nhỏ đi — ví dụ "" và "ABC" sẽ ra 0.</div>`],
-      [11, 'Edit distance truy vết ra các thao tác',
+      [11, ['Edit distance: trace back the operations', 'Edit distance truy vết ra các thao tác'],
         `<p class="y-chinh">🎯 Walk back from (n, m) asking "which arrow did this cell come from?" — diagonal with equal characters = keep, diagonal + 1 = replace, above + 1 = delete, left + 1 = insert.</p>
 <table>
 <thead><tr><th>Cell (i, j)</th><th>Why</th><th>Operation</th><th>dp</th></tr></thead>
@@ -13049,7 +13049,7 @@ const L_cs4_2 = {
 </table>`),
     walkHead('cs4', 12, 25),
     walk('cs4', [
-      [12, 'DP trên lưới số đường đi có vật cản',
+      [12, ['Grid DP: number of paths with obstacles', 'DP trên lưới số đường đi có vật cản'],
         `<p class="y-chinh">🎯 Moving only right or down, the ways to reach a cell = ways to the cell above + ways to the cell on the left; a rock cell has 0 ways.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -13176,7 +13176,7 @@ PASS 2000 random grids (1 x 1, rock on start/end) vs walking every path</div>
 </ul>
 <p class="meo">🧠 Vật cản chỉ ép ô của nó về 0 — không cần trường hợp đặc biệt nào cho các ô hàng xóm.</p>
 <div class="pitfall">Hai lỗi kinh điển: gán cả hàng/cột đầu bằng 1 (sai sau vật cản — các ô đó phải là 0), và đếm bằng <code>int</code> — lưới trống 18 × 18 đã có 2.333.606.220 đường, lớn hơn <code>Integer.MAX_VALUE</code>.</div>`],
-      [13, 'DP trên lưới đường đi có tổng nhỏ nhất',
+      [13, ['Grid DP: the path with the smallest sum', 'DP trên lưới đường đi có tổng nhỏ nhất'],
         `<p class="y-chinh">🎯 Minimum path sum: dp[r][c] = g[r][c] + min(dp above, dp left); the first row and column only have one way in, so they are running sums.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -13345,7 +13345,7 @@ PASS 2000 random grids (1 row, 1 column, zeros) vs every path</div>
 </ul>
 <p class="meo">🧠 DP trên lưới = "đáp án của một ô chỉ phụ thuộc các ô mà bạn có thể đã đi từ đó tới". Nếu được đi cả lên hoặc sang trái thì không còn là DP theo thứ tự này — nó thành bài đường đi ngắn nhất (Dijkstra, chương 5 của trường).</p>
 <div class="pitfall">Lấy min với một ô ngoài lưới (coi như 0) làm hàng đầu thành miễn phí. Chương trình xử lý riêng r == 0 và c == 0.</div>`],
-      [14, 'Hình vuông lớn nhất toàn số 1',
+      [14, ['The largest square of 1s', 'Hình vuông lớn nhất toàn số 1'],
         `<p class="y-chinh">🎯 Largest square of 1s: dp[r][c] = side of the largest all-1 square whose bottom-right corner is (r, c) = 1 + min(diagonal, up, left); the answer is the max over all cells.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -13464,7 +13464,7 @@ PASS 2000 random 0/1 grids (all 0, all 1, 1 x n) vs checking every square</div>
 </ul>
 <p class="meo">🧠 Các trạng thái kiểu "X lớn nhất kết thúc tại đây" (LIS ở CS3, hình vuông này, mảng con chung ở bài tập 3) cùng một dáng: đáp án = max cả bảng, không phải ô cuối.</p>
 <div class="pitfall">Đề thường hỏi <strong>diện tích</strong> (cạnh²), không phải cạnh — chương trình in cả hai. Và trả về dp[R−1][C−1] thay vì max là sai ở đây: ô đó bằng 0.</div>`],
-      [15, 'Xâu con đối xứng dài nhất',
+      [15, ['Longest palindromic substring', 'Xâu con đối xứng dài nhất'],
         `<p class="y-chinh">🎯 Longest palindromic substring: pal[i][j] = (s[i] == s[j]) and (length ≤ 2 or pal[i+1][j−1]) — fill by increasing length; or expand around each of the 2n − 1 centres with O(1) memory.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -13599,7 +13599,7 @@ PASS 3000 random strings over {a,b} (empty too): both ways vs every substring</d
 </ul>
 <p class="meo">🧠 Khi phỏng vấn, viết nở từ tâm: ngắn hơn, không cần bảng, dễ giải thích.</p>
 <div class="pitfall">Quên tâm chẵn thì sai với "abba" (đáp án sẽ là "a"). Điền bảng với i tăng và j tăng sẽ đọc pal[i+1][j−1] trước khi nó được tính.</div>`],
-      [16, 'Dãy con đối xứng dài nhất',
+      [16, ['Longest palindromic subsequence', 'Dãy con đối xứng dài nhất'],
         `<p class="y-chinh">🎯 Longest palindromic subsequence: dp[i][j] = dp[i+1][j−1] + 2 when the ends match, else max(dp[i+1][j], dp[i][j−1]); i goes down so row i+1 is ready. It also equals LCS(s, reverse(s)).</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -13754,7 +13754,7 @@ PASS 2000 random strings (length 1..12) vs every subsequence, both ways</div>
 </ul>
 <p class="meo">🧠 Xâu con (slide 15) → bảng đúng/sai, đáp án = đoạn true dài nhất. Dãy con (slide này) → bảng độ dài, đáp án = dp[0][n−1].</p>
 <div class="pitfall">Với j = i + 1 và hai đầu bằng nhau, công thức đọc dp[i+1][i], một ô dưới đường chéo. Nó phải bằng 0 (mặc định của Java) — đừng điền nửa đó bằng giá trị khác.</div>`],
-      [17, 'DP khoảng nhân chuỗi ma trận và bắn bóng',
+      [17, ['Interval DP: matrix-chain multiplication and burst balloons', 'DP khoảng nhân chuỗi ma trận và bắn bóng'],
         `<p class="y-chinh">🎯 Interval DP: dp[i][j] for a segment, computed from shorter segments by trying the LAST operation (the last multiplication, the last balloon) at every split point — O(n³).</p>
 <p class="nhan">Matrix chain multiplication</p>
 <pre><code class="language-java">import java.util.*;
@@ -14035,7 +14035,7 @@ PASS 500 random rows (0..6 balloons, zeros) vs trying every order</div>
 </ul>
 <p class="meo">🧠 Khi "lựa chọn đầu tiên" làm các mảnh phụ thuộc nhau, thử "lựa chọn cuối cùng" — đó là ý chính của DP khoảng.</p>
 <div class="pitfall">Tích kiểu d[i]·d[k+1]·d[j+1] tràn <code>int</code> rất nhanh với kích thước thật — chương trình ép sang <code>long</code> trước khi nhân.</div>`],
-      [18, 'DP có trạng thái mua bán cổ phiếu có thời gian chờ',
+      [18, ['DP with states: buying and selling stock with a cooldown', 'DP có trạng thái mua bán cổ phiếu có thời gian chờ'],
         `<p class="y-chinh">🎯 Stocks with a one-day cooldown: at the end of each day you are in one of three states — HOLD, just SOLD, REST — and each arrow of the state machine becomes one term of a max.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -14196,7 +14196,7 @@ PASS 2000 random price lists (0..10 days) vs trying every buy/sell/wait</div>
 </ul>
 <p class="meo">🧠 Vẽ trạng thái và mũi tên trước, rồi mỗi trạng thái viết một dòng. Code chính là hình vẽ.</p>
 <div class="pitfall">Cập nhật cả ba từ giá trị CŨ (chương trình dùng biến tạm h, s, r). Cập nhật hold trước rồi tính sold từ hold mới là cho phép mua và bán trong cùng một ngày.</div>`],
-      [19, 'Họ bài cổ phiếu cùng một máy trạng thái',
+      [19, ['The stock family: one state machine', 'Họ bài cổ phiếu cùng một máy trạng thái'],
         `<p class="y-chinh">🎯 All the classic stock problems are the same state machine with small changes: one transaction, unlimited, cooldown, fee, at most k transactions.</p>
 <pre><code class="language-java">static int withFee(int[] p, int fee) {                     // two states, pay the fee when selling
     int cash = 0, hold = NEG;
@@ -14249,7 +14249,7 @@ PASS 2000 random price lists (0..10 days) vs trying every buy/sell/wait</div>
 </ul>
 <p class="meo">🧠 Luật mới = trạng thái mới hoặc mũi tên đổi. "Tối đa k lần" thêm một bộ đếm vào trạng thái; "chờ" thêm một trạng thái; "phí" đổi một mũi tên.</p>
 <div class="pitfall"><code>Integer.MIN_VALUE + price</code> tràn thành số dương lớn và "thắng" mọi max. Dùng <code>MIN_VALUE / 2</code> hoặc một cờ.</div>`],
-      [20, 'Bitmask DP người du lịch cỡ nhỏ',
+      [20, ['Bitmask DP: a small travelling salesman', 'Bitmask DP người du lịch cỡ nhỏ'],
         `<p class="y-chinh">🎯 Travelling salesman for small n: dp[mask][v] = shortest path from city 0 that has visited exactly the cities in mask and stands at v — O(2ⁿ·n²) instead of (n−1)! orders.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -14386,7 +14386,7 @@ PASS 300 random distance tables (1..7 cities, not symmetric) vs every order</div
 </ul>
 <p class="meo">🧠 Thấy "n ≤ 20" trong đề là gợi ý mạnh cho bitmask trên các tập con.</p>
 <div class="pitfall"><code>mask &amp; 1 &lt;&lt; u</code> được hiểu là <code>mask &amp; (1 &lt;&lt; u)</code> (phép dịch ưu tiên cao hơn), nhưng <code>(mask &amp; (1 &lt;&lt; u)) == 0</code> bắt buộc có ngoặc ngoài: trong Java <code>==</code> ưu tiên cao hơn <code>&amp;</code>.</div>`],
-      [21, 'Tối ưu bộ nhớ giữ bao nhiêu hàng duyệt chiều nào',
+      [21, ['Saving memory: how many rows to keep, and which way to scan', 'Tối ưu bộ nhớ giữ bao nhiêu hàng duyệt chiều nào'],
         `<p class="y-chinh">🎯 Keep only the rows the recurrence still reads, and loop in the direction that leaves the needed cells unwritten — at the cost of losing the reconstruction.</p>
 <table>
 <thead><tr><th>Problem</th><th>Cell reads</th><th>Reduced to</th><th>Memory</th></tr></thead>
@@ -14425,7 +14425,7 @@ PASS 300 random distance tables (1..7 cities, not symmetric) vs every order</div
 </ul>
 <p class="meo">🧠 Viết bảng đầy đủ và kiểm trước; chỉ thu gọn bộ nhớ sau khi đã đúng — rồi so hai bản trên dữ liệu ngẫu nhiên.</p>
 <div class="pitfall">Nếu đề hỏi chọn những món nào / in ra dãy / liệt kê phép sửa thì giữ cả bảng: thu gọn xong thì không còn gì để đi ngược.</div>`],
-      [22, 'Bẫy hay mất điểm',
+      [22, ['Traps that cost marks', 'Bẫy hay mất điểm'],
         `<p class="y-chinh">🎯 Six traps of 2D DP: 1D loop direction, off-by-one with base cases, the first row of a grid, the order for segments, substring vs subsequence, and overflow.</p>
 <ol>
 <li><strong>1D loop direction</strong>: 0/1 knapsack with a forward loop silently becomes unbounded — 1834 of 3000 random cases wrong (slide 5). No exception, just wrong numbers.</li>
@@ -14448,7 +14448,7 @@ PASS 300 random distance tables (1..7 cities, not symmetric) vs every order</div
 </ol>
 <p class="meo">🧠 Một thói quen bắt được hầu hết các bẫy: một hàm vét cạn 20 dòng và một vòng thử ngẫu nhiên, đúng như mọi chương trình trong deck này.</p>
 <div class="pitfall">Test mẫu trong đề thường nhỏ và "hiền"; mọi bẫy ở trên đều qua được chúng. Tự kiểm các ca biên: rỗng, một phần tử, toàn bằng nhau, vật cản ở ô xuất phát, tổng lẻ.</div>`],
-      [23, 'Nhận dạng đây là dạng DP nào',
+      [23, ['Recognising which kind of DP this is', 'Nhận dạng đây là dạng DP nào'],
         `<p class="y-chinh">🎯 A decision table: the wording of the statement points to the family, and the family gives the state and the order.</p>
 <table>
 <thead><tr><th>The statement says…</th><th>Think of</th><th>LeetCode ideas</th></tr></thead>
@@ -14487,7 +14487,7 @@ PASS 300 random distance tables (1..7 cities, not symmetric) vs every order</div
 </ul>
 <p class="meo">🧠 Nói to họ bài khi phỏng vấn ("đây là cái túi 0/1 trên tổng") trước khi code — cho người phỏng vấn thấy bạn biết công thức truy hồi từ đâu ra.</p>
 <div class="pitfall">Sức chứa lớn (10⁹) loại bảng cái túi kể cả khi cách viết đề khớp; hãy tìm hướng khác (tham lam có chứng minh, gặp nhau ở giữa — meet in the middle, bảng theo giá trị thay vì theo cân nặng).</div>`],
-      [24, 'Bảng độ phức tạp',
+      [24, ['Complexity table', 'Bảng độ phức tạp'],
         `<p class="y-chinh">🎯 Every DP of the deck costs (number of states) × (work per state); memory is the cells kept at the same time.</p>
 <table>
 <thead><tr><th>Problem</th><th>Time</th><th>Memory</th><th>Why</th></tr></thead>
@@ -14524,7 +14524,7 @@ PASS 300 random distance tables (1..7 cities, not symmetric) vs every order</div
 </table>
 <p class="meo">🧠 Đếm số trạng thái, rồi vòng lặp bên trong một trạng thái; tích là thời gian. Khi phỏng vấn hãy nói đúng như vậy.</p>
 <div class="pitfall">O(n·W) trông như đa thức nhưng W là một giá trị, không phải kích thước đầu vào — bài cái túi tổng quát vẫn là NP-khó (NP-hard). Nhắc "giả đa thức" nếu W có thể rất lớn.</div>`],
-      [25, 'Tóm tắt',
+      [25, ['Summary', 'Tóm tắt'],
         `<p class="y-chinh">🎯 Eight points: 2D states and orders, 0/1 knapsack and its one-row loop, subset sum, LCS and edit distance, grids, interval DP, state machines and bitmasks, memory vs reconstruction.</p>
 <ol>
 <li>2D DP = the same 4 steps with a two-index state; the loop order follows the dependency arrows (up/left/diagonal, the row above, shorter segments).</li>
@@ -15783,14 +15783,14 @@ const L_cs5_1 = {
 </table>`),
     walkHead('cs5', 1, 13),
     walk('cs5', [
-      [1, 'Tham lam và chia để trị',
+      [1, ['Greedy and divide and conquer', 'Tham lam và chia để trị'],
         `<p class="y-chinh">🎯 Cover slide: two design strategies — greedy (commit to the best choice now) and divide and conquer (split, solve the halves, combine) — with the interview problems built on each.</p>
 <p>The first half (slides 2–13) is about greedy algorithms: when they are right, how to prove it, and the classic interval problems. The second half (slides 14–24) is divide and conquer: the Master theorem you met in lesson 3.3, counting inversions, quickselect, top-k, fast exponentiation and the closest pair of points.</p>
 <p class="meo">🧠 One question to carry through the whole deck: "does the choice I make now ever need to be undone?" If never — greedy. If the problem splits into independent halves — divide and conquer. If choices interact — dynamic programming.</p>`,
         `<p class="y-chinh">🎯 Slide bìa: hai chiến lược thiết kế — tham lam (greedy: chốt lựa chọn tốt nhất ngay bây giờ) và chia để trị (divide and conquer: chia, giải từng nửa, gộp) — cùng các bài phỏng vấn xây trên mỗi chiến lược.</p>
 <p>Nửa đầu (slide 2–13) nói về thuật toán tham lam: khi nào đúng, chứng minh thế nào, và các bài khoảng (interval) kinh điển. Nửa sau (slide 14–24) là chia để trị: định lý Thợ (Master theorem) bạn đã gặp ở bài 3.3, đếm nghịch thế (inversions), quickselect, top-k, luỹ thừa nhanh và cặp điểm gần nhất.</p>
 <p class="meo">🧠 Một câu hỏi mang theo suốt deck: "lựa chọn mình làm bây giờ có bao giờ phải huỷ không?" Không bao giờ — tham lam. Bài tách được thành các nửa độc lập — chia để trị. Các lựa chọn ảnh hưởng lẫn nhau — quy hoạch động.</p>`],
-      [2, 'Ba chiến lược thiết kế thuật toán',
+      [2, ['Three strategies for designing algorithms', 'Ba chiến lược thiết kế thuật toán'],
         `<p class="y-chinh">🎯 Greedy considers ONE choice per step and never looks back; divide and conquer solves ALL the (independent) halves; dynamic programming tries ALL choices but remembers overlapping subproblems.</p>
 <ul>
 <li><strong>Greedy</strong>: sort by some key, walk once, commit. Usually O(n log n) because of the sort. Its risk is being wrong — it must be proved.</li>
@@ -15823,7 +15823,7 @@ const L_cs5_1 = {
 </table>
 <p class="meo">🧠 Tham lam là DP mà chỉ cần thử đúng một phương án — chứng minh được điều đó là bạn tiết kiệm được cả cái bảng.</p>
 <div class="pitfall">Merge sort và quicksort là chia để trị dù được gọi là "thuật toán sắp xếp"; tìm nhị phân cũng vậy (slide 21). Đừng nghĩ thuật ngữ này chỉ dành cho thuật toán lạ.</div>`],
-      [3, 'Tham lam chọn cái tốt nhất lúc này',
+      [3, ['Greedy: take the best choice right now', 'Tham lam chọn cái tốt nhất lúc này'],
         `<p class="y-chinh">🎯 A greedy algorithm sorts by a key and commits to one choice per step; the code is easy — the hard part is picking the key and proving it. Coins {1, 3, 4} for amount 6 is the classic counter-example.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -15964,7 +15964,7 @@ coins {3,4}, amount 6: greedy = -1 (stuck at 2), optimum = 2<br>
 </ul>
 <p class="meo">🧠 Tham lam "vô tội" chỉ khi bạn có chứng minh, hoặc đã đối chiếu vét cạn trên thật nhiều đầu vào nhỏ.</p>
 <div class="pitfall">Chỉ thử tham lam trên ví dụ "tiền thật" thì chẳng chứng minh được gì — đề phỏng vấn cho mệnh giá tuỳ ý chính là để bắt lỗi này.</div>`],
-      [4, 'Khi nào tham lam đúng Knapsack phân số và 0/1',
+      [4, ['When greedy is right: fractional knapsack against 0/1', 'Khi nào tham lam đúng Knapsack phân số và 0/1'],
         `<p class="y-chinh">🎯 Greedy is correct when the problem has the greedy-choice property and optimal substructure; fractional knapsack has both (take the best value/weight first), 0/1 knapsack does not.</p>
 <ul>
 <li><strong>Greedy-choice property</strong>: some optimal solution contains the greedy first choice. <strong>Optimal substructure</strong>: after that choice, what is left is the same problem, smaller.</li>
@@ -16133,7 +16133,7 @@ PASS fractional greedy = brute force on 2000 cases<br>
 <p>Độ phức tạp của bản tham lam phân số: O(n log n) cho bước sắp, bộ nhớ O(n) cho mảng chỉ số. Tỉ số được so bằng nhân chéo kiểu <code>long</code> — <code>v[b] * w[a]</code> với <code>v[a] * w[b]</code> — nên không có sai số làm tròn của <code>double</code> và không tràn số.</p>
 <p class="meo">🧠 "Có được lấy một phần món không?" — có ⇒ tham lam theo tỉ số; không ⇒ DP (deck ⭐ CS.4).</p>
 <div class="pitfall">Tham lam theo tỉ số sai ở 203 trên 2000 bộ 0/1 ngẫu nhiên — khoảng một phần mười. Vài ví dụ tự nghĩ ra rất dễ đều "đúng".</div>`],
-      [5, 'Chọn hoạt động sắp theo thời điểm kết thúc',
+      [5, ['Activity selection: sort by finishing time', 'Chọn hoạt động sắp theo thời điểm kết thúc'],
         `<p class="y-chinh">🎯 Activity selection (most non-overlapping intervals): sort by END time, take every interval that starts at or after the end of the last one taken — O(n log n), provably optimal.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -16274,7 +16274,7 @@ PASS 3000 random cases vs brute force</div>
 <p>Độ phức tạp: O(n log n) cho bước sắp + O(n) cho một lượt; bộ nhớ thêm O(1) ngoài bản sao đã sắp.</p>
 <p class="meo">🧠 "Nhiều nhất bao nhiêu … không chồng nhau" ⇒ sắp theo kết thúc. Nói câu đó trước khi viết dòng code nào.</p>
 <div class="pitfall">Sắp bằng <code>(x, y) -&gt; x[1] - y[1]</code> bị tràn số khi thời gian gần ±2³¹ (bài tập 2 cho thấy một đáp án sai). Dùng <code>Integer.compare</code>.</div>`],
-      [6, 'Sắp theo khoá khác thì sai chạy thật',
+      [6, ['Sorting by another key is wrong: really run', 'Sắp theo khoá khác thì sai chạy thật'],
         `<p class="y-chinh">🎯 Three other "reasonable" keys — earliest start, shortest first, fewest overlaps first — all lose to the optimum on real inputs; the last one fails only 17 times in 20,000, which is why hand testing does not catch it.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -16421,7 +16421,7 @@ smallest failure of fewest overlaps (8 intervals): [0,7) [22,28) [17,20) [1,4) [
 </table>
 <p class="meo">🧠 Cách rẻ nhất để thử một ý tham lam: viết bản vét cạn (2ⁿ tập con với n ≤ 12) rồi so trên hàng nghìn đầu vào nhỏ ngẫu nhiên. Mười phút viết code, và bạn biết chắc.</p>
 <div class="pitfall">"Chạy đúng ba ví dụ trong đề" không phải là bằng chứng. Ví dụ trong đề thường được chọn sao cho vài khoá tham lam sai cũng qua.</div>`],
-      [7, 'Chứng minh tham lam lập luận đổi chỗ',
+      [7, ['Proving greedy with an exchange argument', 'Chứng minh tham lam lập luận đổi chỗ'],
         `<p class="y-chinh">🎯 Exchange argument: take ANY optimal solution, swap its first element for the greedy choice, show it is still valid and no worse, repeat — so greedy is optimal too.</p>
 <ol>
 <li>Let O = o₁, o₂, … be an optimal set, sorted by end; G = g₁, g₂, … the greedy set.</li>
@@ -16576,7 +16576,7 @@ PASS every swap stays valid in 2000 random cases</div>
 <p>Chương trình lấy một đáp án tối ưu <em>khác</em> do vét cạn tìm ra rồi đổi từng chỗ một; mọi tập trung gian đều vẫn hợp lệ. Lần đổi #2 và #4 không thay đổi gì vì ở đó O và G đã trùng nhau. Nó lặp lại việc này trên 2000 đầu vào ngẫu nhiên: PASS.</p>
 <p class="meo">🧠 Câu nói khi phỏng vấn: "Giả sử một lời giải tối ưu khác lời giải của tôi ở bước đầu. Tôi đổi lựa chọn của tôi vào; nó vẫn hợp lệ và không tệ hơn. Lặp lại — nên lời giải của tôi tối ưu."</p>
 <div class="pitfall">Lập luận chỉ cần "không tệ hơn", không cần "tốt hơn". Quên kiểm tính hợp lệ sau khi đổi (g₁ có chồng o₂ không?) là lỗ hổng thường gặp của một chứng minh qua loa.</div>`],
-      [8, 'Số phòng họp tối thiểu PriorityQueue',
+      [8, ['Minimum number of meeting rooms: PriorityQueue', 'Số phòng họp tối thiểu PriorityQueue'],
         `<p class="y-chinh">🎯 Minimum meeting rooms: sort by START, keep a min-heap of the end times of busy rooms; reuse the room that frees up earliest if it is free in time, otherwise open a new one — the answer is the largest heap size.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -16731,7 +16731,7 @@ PASS 5000 random cases vs max overlap</div>
 </ul>
 <p class="meo">🧠 "Cần bao nhiêu phòng / máy / sân ga cùng lúc" ⇒ sắp theo bắt đầu + min-heap giờ kết thúc.</p>
 <div class="pitfall">Dùng <code>&lt;=</code> trong <code>peek() &lt;= start</code>: cuộc họp kết thúc lúc 10 trả phòng cho cuộc họp bắt đầu lúc 10. Viết <code>&lt;</code> thì cặp chạm nhau [1,5) [5,8) sẽ cần 2 phòng thay vì 1.</div>`],
-      [9, 'Gộp khoảng',
+      [9, ['Merging intervals', 'Gộp khoảng'],
         `<p class="y-chinh">🎯 Merge intervals: sort by START, then each interval either extends the last merged block (if it starts inside it) or opens a new block — and the extension must use max, because an interval can lie completely inside the block.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -16870,7 +16870,7 @@ PASS 5000 random cases (empty, points, negatives, nested)</div>
 <p>Độ phức tạp: O(n log n) sắp + O(n) một lượt; bộ nhớ O(n) cho kết quả.</p>
 <p class="meo">🧠 "Gộp / chèn / tổng độ dài được phủ" ⇒ sắp theo điểm đầu và chỉ giữ khối cuối.</p>
 <div class="pitfall">Viết <code>last[1] = x[1]</code> thay cho <code>Math.max(...)</code> biến [8,10] + [9,9] thành [8,9] — lỗi khoảng lồng nhau. Ngoài ra hãy chép khoảng vào kết quả (<code>new int[]{...}</code>) thay vì cất chính mảng đầu vào, nếu không phép gộp sẽ sửa dữ liệu của người gọi.</div>`],
-      [10, 'Jump game với xa nhất có thể',
+      [10, ['Jump game: the farthest reachable position', 'Jump game với xa nhất có thể'],
         `<p class="y-chinh">🎯 Jump game: a[i] is the longest jump from i; keep <code>far</code>, the farthest index reachable so far — if some i is beyond <code>far</code> you are stuck (LeetCode 55); counting levels of reach gives the fewest jumps (LeetCode 45).</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -17009,7 +17009,7 @@ PASS 5000 random arrays (zeros, length 1) vs O(n^2) DP</div>
 </ul>
 <p class="meo">🧠 "Tới được … không" với độ dài bước nhảy ⇒ theo dõi tầm xa nhất; đừng mô phỏng mọi đường đi.</p>
 <div class="pitfall">Vòng lặp của phần II dừng ở <code>a.length - 1</code>: nếu xét cả chỉ số cuối, nó sẽ đếm thừa một bước khi <code>end</code> rơi đúng vào đó. Mảng {0} phải cho true và 0 bước.</div>`],
-      [11, 'Gas station một lượt đổi điểm xuất phát',
+      [11, ['Gas station: one pass, moving the starting point', 'Gas station một lượt đổi điểm xuất phát'],
         `<p class="y-chinh">🎯 Gas station (LeetCode 134): walk once, keeping the tank since the current start; when it goes negative at i, no station from start to i can work, so restart at i + 1 — and a full lap exists exactly when the total gain is ≥ 0.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -17132,7 +17132,7 @@ PASS 5000 random cases vs trying every start</div>
 </ul>
 <p class="meo">🧠 "Đường vòng, xuất phát ở đâu" ⇒ một lượt, âm thì đặt lại, đáp án hợp lệ khi và chỉ khi tổng ≥ 0.</p>
 <div class="pitfall">Trả về <code>start</code> mà không kiểm <code>total &gt;= 0</code> cho ra một chỉ số sai khi không thể đi hết vòng — {2,3,4}/{3,4,3} phải trả về −1.</div>`],
-      [12, 'Việc có hạn chót lợi nhuận cao trước ô muộn nhất',
+      [12, ['Jobs with deadlines: highest profit first, latest free slot', 'Việc có hạn chót lợi nhuận cao trước ô muộn nhất'],
         `<p class="y-chinh">🎯 Job sequencing with deadlines: each job takes one time unit and pays p if finished by its deadline d; take jobs in decreasing profit and put each into the LATEST free slot before its deadline.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -17285,7 +17285,7 @@ PASS 3000 random cases (empty, equal profits) vs brute force<br>
 </ul>
 <p class="meo">🧠 Bài họ hàng: mọi việc đều phải làm và cần cực tiểu độ trễ lớn nhất ⇒ sắp theo HẠN (earliest deadline first — hạn sớm nhất trước), không có lợi nhuận.</p>
 <div class="pitfall">Đặt mỗi việc vào ô trống SỚM nhất trông tự nhiên nhưng sai: với hai việc (d = 2, p = 10) và (d = 1, p = 5), việc đầu chiếm ô 1 và việc sau không còn chỗ — 10 thay vì 15, như dòng cuối của output. Luôn lấp từ hạn chót lùi về.</div>`],
-      [13, 'Tham lam bạn đã học trong môn',
+      [13, ['Greedy algorithms you already met in this subject', 'Tham lam bạn đã học trong môn'],
         `<p class="y-chinh">🎯 Four algorithms of the school course are greedy — Huffman, Prim, Kruskal, Dijkstra — and each is correct for a specific reason; greedy graph colouring is the one that is only an approximation.</p>
 <table>
 <thead><tr><th>Algorithm</th><th>Lesson</th><th>Greedy choice</th><th>Why it is correct</th><th>When it breaks</th></tr></thead>
@@ -17361,7 +17361,7 @@ const L_cs5_2 = {
 </table>`),
     walkHead('cs5', 14, 24),
     walk('cs5', [
-      [14, 'Chia để trị chia trị gộp và định lý Master',
+      [14, ['Divide and conquer: divide, conquer, combine, and the Master theorem', 'Chia để trị chia trị gộp và định lý Master'],
         `<p class="y-chinh">🎯 Divide and conquer = split into a parts of size n/b, solve them recursively, combine in f(n): T(n) = a·T(n/b) + f(n), solved by the Master theorem of lesson 3.3 — and the numbers below were counted, not assumed.</p>
 <pre><code class="language-java">public class RecurrenceCount {
     // T(n) = a * T(n / b) + f(n), T(1) = 1: add up the work of every call
@@ -17468,7 +17468,7 @@ n = 2^20 = 1048576<br>
 </ul>
 <p class="meo">🧠 Đọc a = số lời gọi đệ quy thực sự chạy, b = mỗi lời gọi nhỏ đi bao nhiêu lần, f(n) = việc làm ngoài các lời gọi. Rồi so f(n) với n^(log_b a).</p>
 <div class="pitfall">Định lý Master cần cỡ n/b. Hệ thức kiểu n − 1 (T(n−1) + n, trường hợp xấu nhất của quicksort) nằm ngoài nó — hãy vẽ cây đệ quy (bài 3.3).</div>`],
-      [15, 'Merge sort đếm số nghịch thế',
+      [15, ['Merge sort counts inversions', 'Merge sort đếm số nghịch thế'],
         `<p class="y-chinh">🎯 An inversion is a pair i &lt; j with a[i] &gt; a[j]; merge sort counts them in O(n log n): when an element of the right half is taken first, it jumps over every element still waiting in the left half — add <code>mid - i + 1</code>.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -17611,7 +17611,7 @@ reversed n = 100000: 4999950000 = n(n-1)/2, as int: 704982704</div>
 </ul>
 <p class="meo">🧠 "Đếm cặp i &lt; j thoả một điều kiện thứ tự" và n ≈ 10⁵ ⇒ merge sort có bộ đếm (bài tập 7 cùng ý với a[i] &gt; 2·a[j]).</p>
 <div class="pitfall">Mảng 100.000 phần tử sắp ngược có 4.999.950.000 nghịch thế — lớn hơn sức chứa của int; ép về int thì in ra 704.982.704. Biến đếm phải là <code>long</code>.</div>`],
-      [16, 'Quickselect phần tử nhỏ thứ k',
+      [16, ['Quickselect: the k-th smallest element', 'Quickselect phần tử nhỏ thứ k'],
         `<p class="y-chinh">🎯 Quickselect finds the k-th smallest element: partition as in quicksort, the pivot lands at its final index p, then continue on the ONE side that contains k — the other side is thrown away.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -17740,7 +17740,7 @@ PASS 5000 random arrays (1 element, duplicates, negatives) vs sorting</div>
 </ul>
 <p class="meo">🧠 Quickselect = quicksort quên đi một bên. Cùng code phân hoạch, chỉ một nhánh đệ quy.</p>
 <div class="pitfall">Lẫn k đếm từ 0 với "thứ k" đếm từ 1 là lỗi lệch một (off-by-one) hay gặp nhất của bài này; quyết định một lần và đổi ở ranh giới.</div>`],
-      [17, 'Quickselect vì sao trung bình O(n) khi nào O(n²)',
+      [17, ['Quickselect: why O(n) on average, and when O(n²)', 'Quickselect vì sao trung bình O(n) khi nào O(n²)'],
         `<p class="y-chinh">🎯 With a random pivot, quickselect makes about 2n–3.5n comparisons on average (measured), because the range shrinks geometrically; a pivot that is always the min or max costs n(n−1)/2.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -17843,7 +17843,7 @@ random pivot on the same input: 24259 comparisons</div>
 </ul>
 <p class="meo">🧠 Cùng luật với quicksort ở bài 6.3: đừng bao giờ dùng chốt cố định trên dữ liệu có thể đã sắp.</p>
 <div class="pitfall">Chốt ngẫu nhiên không cứu được khi có nhiều giá trị BẰNG nhau: Lomuto hai ngả vẫn dồn mọi khoá bằng nhau về một bên và xuống O(n²). Bài tập 6 đo điều đó và sửa bằng phân hoạch ba ngả.</div>`],
-      [18, 'Top-k sắp xếp heap hay quickselect',
+      [18, ['Top-k: sorting, a heap or quickselect', 'Top-k sắp xếp heap hay quickselect'],
         `<p class="y-chinh">🎯 For the k largest of n numbers: sorting costs O(n log n), a min-heap of size k costs O(n log k) with O(k) memory, quickselect costs O(n) on average — and the real comparison counts show when each one wins.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -17976,7 +17976,7 @@ public class TopK {
 </ul>
 <p class="meo">🧠 Muốn giữ k số LỚN nhất thì dùng MIN-heap: gốc của nó là số yếu nhất trong top k hiện tại, số cần loại.</p>
 <div class="pitfall">Dựng max-heap cả n phần tử rồi poll k lần cũng đúng nhưng tốn O(n + k log n) và bộ nhớ O(n) — và không chạy được với một dòng dữ liệu không bao giờ kết thúc.</div>`],
-      [19, 'Luỹ thừa nhanh',
+      [19, ['Fast exponentiation', 'Luỹ thừa nhanh'],
         `<p class="y-chinh">🎯 Fast exponentiation: bᵉ = (b^(e/2))², times b if e is odd; the loop reads e bit by bit, squaring b each time — O(log e) multiplications instead of e − 1.</p>
 <pre><code class="language-java">import java.math.BigInteger;
 import java.util.*;
@@ -18127,7 +18127,7 @@ myPow(1.0000001, MIN_VALUE): fixed 5.444710059167897E-94, buggy 1.0, Math.pow 5.
 </ul>
 <p class="meo">🧠 "e tới 10¹⁸", "mod 10⁹ + 7", "tính số hạng thứ n của một dãy truy hồi tuyến tính" ⇒ luỹ thừa nhanh (của số hoặc của ma trận).</p>
 <div class="pitfall">Kiểu LeetCode 50 với <code>int n</code>: <code>n = -n</code> để Integer.MIN_VALUE vẫn âm, vòng lặp không chạy và đáp án là 1.0 thay vì 5,44·10⁻⁹⁴. Chép sang <code>long N = n</code> trước. Kết quả đã sửa lệch <code>Math.pow</code> từ chữ số có nghĩa thứ 8 — sai số làm tròn tích luỹ qua 32 lần bình phương một số double.</div>`],
-      [20, 'Cặp điểm gần nhất',
+      [20, ['The closest pair of points', 'Cặp điểm gần nhất'],
         `<p class="y-chinh">🎯 Closest pair of points: sort by x, split by a vertical line, solve both halves (δ = the smaller answer), then only points within δ of the line can form a closer pair — and each of them needs to be compared with at most 7 neighbours sorted by y.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -18276,7 +18276,7 @@ n = 20000: divide &amp; conquer 26160 distance checks, brute force 199990000 &nb
 </ul>
 <p class="meo">🧠 So BÌNH PHƯƠNG khoảng cách bằng <code>long</code>: không khai căn, không làm tròn, so bằng nhau chính xác.</p>
 <div class="pitfall">Sắp dải theo y ngay trong mỗi lời gọi (thay vì trộn) làm bước gộp thành O(n log n) và cả thuật toán O(n log² n) — thực tế vẫn ổn, nhưng hãy nói rõ mình viết bản nào.</div>`],
-      [21, 'Tìm nhị phân chia để trị chỉ đi một nhánh',
+      [21, ['Binary search: divide and conquer that follows only one branch', 'Tìm nhị phân chia để trị chỉ đi một nhánh'],
         `<p class="y-chinh">🎯 Binary search is divide and conquer with a = 1: split in half, solve only ONE half, nothing to combine — T(n) = T(n/2) + 1 = O(log n). Quickselect and fast power belong to the same "decrease and conquer" family.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -18389,7 +18389,7 @@ n = 10^6: at most 21 calls (recursion depth), PASS vs Arrays.binarySearch</div>
 </ul>
 <p class="meo">🧠 a = 1 ⇒ viết vòng lặp; a ≥ 2 ⇒ đệ quy là tự nhiên (hoặc tự quản lý ngăn xếp).</p>
 <div class="pitfall">Code có HAI lời gọi đệ quy, nhưng mỗi lần chỉ một cái chạy ⇒ a = 1, không phải 2. Đọc thành a = 2 sẽ ra O(n) — đúng cái bẫy bài 3.3 đã cảnh báo.</div>`],
-      [22, 'Nhận dạng dạng bài',
+      [22, ['Recognising the problem type', 'Nhận dạng dạng bài'],
         `<p class="y-chinh">🎯 Recognition table: the wording of a problem usually names the technique — "non-overlapping" ⇒ sort by end, "at the same time" ⇒ heap, "k-th" ⇒ quickselect/heap, "count pairs i &lt; j" ⇒ merge sort.</p>
 <table>
 <thead><tr><th>You see</th><th>Think of</th><th>Slide</th></tr></thead>
@@ -18426,7 +18426,7 @@ n = 10^6: at most 21 calls (recursion depth), PASS vs Arrays.binarySearch</div>
 </table>
 <p class="meo">🧠 Với một ứng viên tham lam, nói khoá VÀ lý do trong một câu: "sắp theo kết thúc, vì xong sớm nhất để lại nhiều chỗ nhất".</p>
 <div class="pitfall">Chỉ chữ "khoảng" chưa quyết định được khoá: chọn khoảng không chồng thì sắp theo kết thúc, gộp khoảng và đếm phòng thì sắp theo bắt đầu. Đọc xem đề cần cực đại hay đếm cái gì.</div>`],
-      [23, 'Bảng độ phức tạp',
+      [23, ['Complexity table', 'Bảng độ phức tạp'],
         `<p class="y-chinh">🎯 Greedy algorithms cost O(n log n) because of the sort (the pass itself is O(n)); divide-and-conquer costs follow from T(n) = a·T(n/b) + f(n).</p>
 <table>
 <thead><tr><th>Algorithm</th><th>Time</th><th>Memory</th><th>Why</th></tr></thead>
@@ -18465,7 +18465,7 @@ n = 10^6: at most 21 calls (recursion depth), PASS vs Arrays.binarySearch</div>
 </table>
 <p class="meo">🧠 Khi người phỏng vấn hỏi "làm tốt hơn O(n log n) được không?" với một bài tham lam, thật ra họ hỏi "có tránh được bước sắp không?" — đôi khi được (counting sort khi thời gian nhỏ), thường thì không.</p>
 <div class="pitfall">Bộ nhớ O(1) của quickselect là cho bản vòng lặp làm tại chỗ; nếu mảng của người gọi không được thay đổi thì bản sao tốn O(n).</div>`],
-      [24, 'Tóm tắt',
+      [24, ['Summary', 'Tóm tắt'],
         `<p class="y-chinh">🎯 Eight points: greedy can be wrong, the two properties, the exchange argument, end vs start, test against brute force, the D&amp;C recurrence, work in the combine step, quickselect/top-k/fast power traps.</p>
 <ol>
 <li>Greedy commits to the best choice now and never looks back — fast, but can be wrong (coins {1, 3, 4} for 6, 0/1 knapsack).</li>
@@ -19701,14 +19701,14 @@ const L_cs6_1 = {
 </table>`),
     walkHead('cs6', 1, 12),
     walk('cs6', [
-      [1, 'Quay lui và chia để trị',
+      [1, ['Backtracking and divide and conquer', 'Quay lui và chia để trị'],
         `<p class="y-chinh">🎯 Cover slide: backtracking systematically tries every choice at every step, undoing a choice the moment it leads nowhere — the technique behind subsets, permutations, N-Queens, Sudoku, and "list every way to..." interview questions.</p>
 <p>The deck runs in two halves: slides 2–12 build the template and the four classic building blocks (subsets, permutations, combinations, combination sum). Slides 13–23 apply the same template to boards and grids (N-Queens, Sudoku, word search), to strings (palindrome partitioning, generating parentheses), and finish with when backtracking is unavoidable versus when dynamic programming is faster.</p>
 <p class="meo">🧠 One sentence to keep for the whole deck: backtracking is depth-first search over a tree of choices, and "un-choosing" is what lets the search come back up and try a different branch.</p>`,
         `<p class="y-chinh">🎯 Slide bìa: quay lui (backtracking) thử có hệ thống mọi lựa chọn ở mọi bước, huỷ một lựa chọn ngay khi nó dẫn tới ngõ cụt — kỹ thuật đứng sau tập con, hoán vị, N-Queens, Sudoku, và các câu hỏi phỏng vấn kiểu "liệt kê mọi cách...".</p>
 <p>Deck chạy hai nửa: slide 2–12 dựng khuôn và bốn viên gạch kinh điển (tập con, hoán vị, tổ hợp, combination sum). Slide 13–23 áp khuôn đó vào bàn cờ/lưới (N-Queens, Sudoku, tìm từ), vào chuỗi (phân tách đối xứng, sinh ngoặc hợp lệ), và kết bằng khi nào quay lui là bắt buộc, khi nào quy hoạch động (DP) nhanh hơn.</p>
 <p class="meo">🧠 Một câu mang theo cả deck: quay lui là duyệt theo chiều sâu (depth-first search) trên cây lựa chọn, và "bỏ chọn" là thứ cho phép việc duyệt lùi lên và thử nhánh khác.</p>`],
-      [2, 'Ý tưởng: đi trong mê cung',
+      [2, ['The idea: walking through a maze', 'Ý tưởng: đi trong mê cung'],
         `<p class="y-chinh">🎯 A real 5x5 maze solved by trying a direction, going deeper, and undoing the move (both the path and the "visited" mark) the instant a direction dead-ends.</p>
 <pre><code class="language-java">// Backtracking on a real maze: try a direction, go deeper, undo if stuck.
 public class MazeDemo {
@@ -19817,7 +19817,7 @@ calls = 32, backtracks = 21</div>
 <p>Trong 32 lời gọi, 21 phải quay lui — việc tìm kiếm thử rất nhiều ngõ cụt trước khi tìm ra đường 10 bước DDRDDRRURDE. Tỉ lệ đó là bình thường, không phải dấu hiệu lời giải tệ: cả điểm của quay lui là thử rồi bỏ, không phải đoán đúng ngay lần đầu.</p>
 <p class="meo">🧠 Để ý dòng <code>visited[r][c] = false</code> chạy lúc lùi ra, không chỉ mỗi chuỗi đường đi — mọi phần trạng thái mà lựa chọn đã đụng vào đều phải được trả lại, nếu không một đường đi khác sau này sẽ tưởng nhầm ô này vẫn đang bị chiếm.</p>
 <div class="pitfall">Quên bỏ đánh dấu <code>visited</code> là lỗi quay lui phổ biến nhất: trạng thái vẫn "nhiễm độc" từ một lần thử đã bỏ dở, và những ô lẽ ra tới được lại âm thầm thành không tới được.</div>`],
-      [3, 'Khuôn quay lui: chọn → đệ quy → bỏ chọn',
+      [3, ['The backtracking template: choose → recurse → un-choose', 'Khuôn quay lui: chọn → đệ quy → bỏ chọn'],
         `<p class="y-chinh">🎯 Every backtracking problem in this deck is the same four blanks filled in: what is the state, what are the choices, when is a choice valid, and when is the state a finished answer.</p>
 <pre><code class="language-plaintext">void backtrack(State state) {
     if (state.isAnAnswer()) { record(state); return; }
@@ -19844,7 +19844,7 @@ calls = 32, backtracks = 21</div>
 <p>Bước 3 là trái tim của quay lui: nếu bỏ qua, một lời gọi anh em ở tầng sau vẫn "nhớ" lựa chọn cũ, và việc tìm kiếm âm thầm đi lạc sang cây sai.</p>
 <p class="meo">🧠 Đọc cả deck qua lăng kính này: trạng thái của MazeDemo là (hàng, cột); lựa chọn là một hướng. Trạng thái của tập con là "đang ở chỉ số nào"; lựa chọn là lấy-hay-bỏ.</p>
 <div class="pitfall">"Cắt sớm" (dòng <code>continue</code> trước khi chọn) không phải trang trí tuỳ chọn — bỏ qua bước kiểm hợp lệ mà chỉ kiểm ở lá (xem so sánh "không cắt nhánh" ở slide 13) có thể làm việc tìm kiếm chậm hơn hàng nghìn lần cho cùng một đáp án.</div>`],
-      [4, 'Cây trạng thái (state tree)',
+      [4, ['The state tree', 'Cây trạng thái (state tree)'],
         `<p class="y-chinh">🎯 Backtracking IS depth-first traversal of a state tree: every node is a partial choice, every edge is one decision, and every leaf is a finished (or dead) attempt.</p>
 <table>
 <thead><tr><th>Subsets of {1,2,3}</th><th>branches per level</th><th>leaves</th></tr></thead>
@@ -19865,7 +19865,7 @@ calls = 32, backtracks = 21</div>
 <p>Cây của tập con {1, 2, 3}: gốc là lựa chọn rỗng, mỗi tầng quyết định một phần tử, và mỗi lá trong 8 lá là một tập con — {}, {3}, {2}, {2,3}, {1}, {1,3}, {1,2}, {1,2,3}.</p>
 <p>Kích thước cây này quyết định trực tiếp độ phức tạp thời gian: cây tập con có O(2ⁿ) nút, cây hoán vị có O(n!) nút (slide 19 tính cho mọi thuật toán trong deck). Quay lui không làm việc duyệt "nhanh hơn" cây — nó CHÍNH LÀ việc duyệt; cắt nhánh (slide 14) mới là thứ bỏ hẳn cả nhánh trước khi nó được dựng.</p>
 <p class="meo">🧠 Vẽ cây này ra giấy cho mọi bài quay lui mới trước khi viết code: nếu không nói được nút, cạnh, lá là gì thì code sẽ chỉ là đoán mò.</p>`],
-      [5, 'Đã gặp đệ quy ở chương 3 — quay lui không mới',
+      [5, ['You met recursion in chapter 3: backtracking is nothing new', 'Đã gặp đệ quy ở chương 3 — quay lui không mới'],
         `<p class="y-chinh">🎯 Chapter 3 already covered recursion (Fibonacci's call tree, Tower of Hanoi); backtracking adds exactly one new ingredient: shared state that is mutated and then must be restored.</p>
 <table>
 <thead><tr><th>Compared to</th><th>What it does</th><th>Different from backtracking how</th></tr></thead>
@@ -19888,7 +19888,7 @@ calls = 32, backtracks = 21</div>
 </table>
 <p>Điểm chung của cả ba: hàm gọi lại chính nó, có ca dừng (base case), có ngăn xếp lời gọi (call stack) — chương 3 đã dạy đủ máy móc đó. Cái quay lui thêm vào: một mảng như <code>used[]</code>, một chuỗi đang xây, hay một bàn cờ đang điền — bị sửa lúc đi xuống, được trả lại lúc lùi lên.</p>
 <p class="meo">🧠 Nếu một hàm đệ quy không có gì phải huỷ sau lời gọi đệ quy, nó "chỉ" là đệ quy (địa hạt chương 3); nếu có, nó là quay lui.</p>`],
-      [6, 'Tập con (subsets) bằng quay lui',
+      [6, ['Subsets by backtracking', 'Tập con (subsets) bằng quay lui'],
         `<p class="y-chinh">🎯 At every index there are exactly two choices — take it or skip it — with no validity condition to prune, so the tree always has the full 2^n leaves.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -19983,7 +19983,7 @@ count = 8 = 2^3</div>
 </table>
 <p>Code gọi <code>go(i+1)</code> hai lần: một lần trước khi thêm <code>a[i]</code> (nhánh "bỏ") và một lần sau khi thêm nó, trước khi xoá nó (nhánh "lấy", với <code>removeLast()</code> — bỏ chọn — ngay sau đó).</p>
 <p class="meo">🧠 Tập con không quan tâm thứ tự — kết quả là một TẬP, không phải một DÃY — đúng điều làm hoán vị (slide 8) thành bài khác dù cả hai đều xuất phát từ cùng một khuôn.</p>`],
-      [7, 'Tập con bằng bitmask — không đệ quy',
+      [7, ['Subsets by bitmask, without recursion', 'Tập con bằng bitmask — không đệ quy'],
         `<p class="y-chinh">🎯 Every integer 0..2^n-1 is one way to switch n bits on/off — which is exactly one way to take/skip n elements — so the same 8 subsets come out of a single loop, no recursion at all.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -20122,7 +20122,7 @@ PASS bitmask == backtracking for n = 0..16</div>
 </table>
 <p>PASS: cách bitmask và cách quay lui được so sánh với n = 0..16 và luôn ra cùng tập các tập con — bit i bật trong <code>mask</code> nghĩa là "lấy a[i]".</p>
 <div class="pitfall">Chỉ dùng được khi n đủ nhỏ để <code>1 &lt;&lt; n</code> vừa kiểu int và 2ⁿ vòng lặp còn nhanh — n khoảng 20 (2²⁰ ≈ 1 triệu) đã là trần thực tế; n lớn hơn phải quay lại quay lui (slide 6), thứ không bao giờ dựng hết tập 2ⁿ trong bộ nhớ cùng lúc trừ khi bị yêu cầu.</div>`],
-      [8, 'Hoán vị (permutations)',
+      [8, ['Permutations', 'Hoán vị (permutations)'],
         `<p class="y-chinh">🎯 Order matters now, so at every level the search retries every value not yet used (not just "the current index") — the tree branches n, then n-1, then n-2...</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -20279,7 +20279,7 @@ PASS count == n! and all distinct, n = 0..8</div>
 </table>
 <p>6 = 3! nhánh: tầng 1 có 3 lựa chọn, tầng 2 còn 2, tầng 3 còn đúng 1 — PASS xác nhận đếm == n! và cả n! kết quả khác nhau, với n = 0..8.</p>
 <p class="meo">🧠 Mảng <code>used[]</code> là trạng thái dùng chung lần này (tập con dùng chính chỉ số <code>i</code>); nó phải trở lại <code>false</code> ở bước bỏ chọn, nếu không nhánh anh em kế sẽ tưởng giá trị đó mất vĩnh viễn.</p>`],
-      [9, 'Hoán vị có phần tử trùng — sắp rồi bỏ qua',
+      [9, ['Permutations with duplicates: sort, then skip', 'Hoán vị có phần tử trùng — sắp rồi bỏ qua'],
         `<p class="y-chinh">🎯 Without deduplication, {1, 1, 2} produces 6 permutations with two identical-looking "112" (the two 1's just swapped); SORT first, then at each level skip a repeated value whose earlier copy is still free.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -20442,7 +20442,7 @@ PASS distinct-count matches n!/(duplicate factorials) on 6 multisets</div>
 </table>
 <p>Điều kiện bỏ qua là <code>a[i] == a[i-1] &amp;&amp; !used[i-1]</code> — chỉ kích hoạt khi bản sao giống hệt trước đó CHƯA được đặt, nghĩa là nó sẽ được thử đúng vị trí này ở một nhánh khác, nên thử luôn ở đây chỉ tạo ra bản sao của kết quả nhánh đó.</p>
 <p class="meo">🧠 Công thức tổng quát: n! chia cho giai thừa số lần lặp của mỗi giá trị. PASS kiểm đúng công thức này so với số đếm quay lui trên sáu bộ, kể cả toàn giống nhau và toàn khác nhau.</p>`],
-      [10, 'Tổ hợp chọn k (combinations)',
+      [10, ['Combinations: choose k', 'Tổ hợp chọn k (combinations)'],
         `<p class="y-chinh">🎯 Order does not matter and nothing is reused, so each call only looks FORWARD from <code>start</code> — that one change from permutations is what stops [2,1] appearing after [1,2] already did.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -20585,7 +20585,7 @@ PASS |result| == C(n,k) for n = 0..10, all k</div>
 </table>
 <p>PASS: số kết quả đúng bằng C(n,k), kiểm với n = 0..10 và mọi k từ 0 tới n.</p>
 <p class="meo">🧠 Đây là khác biệt đúng một dòng so với hoán vị (slide 8): mảng <code>boolean[] used</code> nhìn cả hai phía (giá trị bất kỳ chưa dùng, vị trí bất kỳ); một <code>int start</code> chỉ nhìn về phía trước. Đúng khuôn này được dùng lại nguyên vẹn ở combination sum (slide 11–12).</p>`],
-      [11, 'Combination sum — được dùng lại một số',
+      [11, ['Combination sum: a number may be reused', 'Combination sum — được dùng lại một số'],
         `<p class="y-chinh">🎯 Candidates {2, 3, 6, 7}, target 7, each number reusable any number of times (idea of LeetCode 39): the recursion calls itself with the SAME index to allow reuse, or index+1 to move past a number for good.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -20732,7 +20732,7 @@ PASS every combination sums to target and none repeats, 5 cases</div>
 </table>
 <p>PASS: mọi tổ hợp tìm được cộng đúng đích và không tổ hợp nào lặp lại, kiểm trên 5 bộ dữ liệu kể cả đích = 0 (tổ hợp rỗng).</p>
 <div class="pitfall">Khác combinations (slide 10) đúng một lời gọi: <code>go(a, i, remain - a[i])</code> giữ nguyên <code>i</code> (dùng lại), trong khi combinations luôn gọi <code>go(n, k, i + 1)</code>. Viết quen tay <code>i + 1</code> ở đây sẽ âm thầm biến thành "mỗi số dùng tối đa một lần" — một bài khác (xem slide 12).</div>`],
-      [12, 'Combination sum II — không dùng lại, có số trùng',
+      [12, ['Combination sum II: no reuse, with duplicates', 'Combination sum II — không dùng lại, có số trùng'],
         `<p class="y-chinh">🎯 Candidates {10,1,2,7,6,1,5}, target 8, each INDEX used at most once, and duplicate values in the input must not create duplicate output combinations (idea of LeetCode 40).</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -20942,7 +20942,7 @@ const L_cs6_2 = {
 </table>`),
     walkHead('cs6', 13, 23),
     walk('cs6', [
-      [13, 'N-Queens: cắt nhánh theo cột/đường chéo',
+      [13, ['N-Queens: pruning by column and diagonal', 'N-Queens: cắt nhánh theo cột/đường chéo'],
         `<p class="y-chinh">🎯 One queen per row, so the state needs only three boolean arrays (used columns, and both diagonal directions) instead of re-scanning the whole board on every placement attempt.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -21133,7 +21133,7 @@ Q.......<br>
 </table>
 <p>Mọi giá trị khớp dãy đã biết (OEIS A000170). Hai chỉ số đường chéo là <code>d1 = row + c</code> (một hướng chéo) và <code>d2 = row - c + n</code> (hướng kia, dịch thêm n để không bao giờ âm) — cả hai kiểm và cập nhật trong thời gian hằng số.</p>
 <p class="meo">🧠 n = 2 và n = 3 ra 0: bàn cờ quá nhỏ để có bất kỳ cách sắp không tấn công nhau nào — một ca biên hữu ích để kiểm mọi bài quay lui đặt-lên-bàn-cờ.</p>`],
-      [14, 'Cắt nhánh (pruning) — đo thật số nút',
+      [14, ['Pruning: the number of nodes, measured', 'Cắt nhánh (pruning) — đo thật số nút'],
         `<p class="y-chinh">🎯 Pruning means checking validity BEFORE recursing, not after — measured here as the real number of tree nodes visited, with and without it, on the exact same N-Queens search.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -21260,7 +21260,7 @@ public class NQueensPruning {
 </table>
 <p>"Không cắt" ở đây vẫn không phải vét cạn mọi bàn cờ trong số nⁿ — mà là thử mọi cột ở mọi hàng và chỉ kiểm hợp lệ khi đủ n hàng, thay vì kiểm ngay. Cắt ở hàng 1 thay vì hàng n bỏ hẳn cả một cây con, không chỉ một nút.</p>
 <p class="meo">🧠 Quy tắc chung: nhánh bị cắt càng SỚM (càng gần gốc) tiết kiệm càng nhiều — một nhát cắt gần gốc bỏ cả một cây con lớn phía dưới nó, trong khi cùng nhát cắt đó gần lá gần như không tiết kiệm gì.</p>`],
-      [15, 'Sudoku: điền ô trống đầu tiên, thử 1..9',
+      [15, ['Sudoku: fill the first empty cell, try 1..9', 'Sudoku: điền ô trống đầu tiên, thử 1..9'],
         `<p class="y-chinh">🎯 Always take the FIRST empty cell in scan order (never "any" empty cell), try digits 1..9, prune immediately with a row/column/3x3-box check before recursing.</p>
 <pre><code class="language-java">// Fill the first empty cell with every digit 1..9 that breaks no rule (row/col/3x3 box); recurse;
 // undo if every digit fails.
@@ -21417,7 +21417,7 @@ PASS every row, column and 3x3 box has digits 1-9 exactly once</div>
 </table>
 <p>37.652 chữ số đã được THỬ (không phải 37.652 lần quay lui) trước khi giải xong — mỗi ô trống thử tối đa 9 chữ số, và phần lớn bị cắt ngay bởi <code>ok()</code> trước khi có bất kỳ lời gọi đệ quy nào.</p>
 <div class="pitfall">Luôn duyệt tìm "ô trống ĐẦU TIÊN" (không phải ô ngẫu nhiên hay "thông minh nhất") giữ mọi lời gọi đệ quy nhất quán với nhau — chọn ô trống khác nhau mỗi lần có thể làm đệ quy lặp vô hạn hoặc đếm trùng nếu không quản lý cẩn thận.</div>`],
-      [16, 'Tìm từ trong lưới (word search)',
+      [16, ['Word search in a grid', 'Tìm từ trong lưới (word search)'],
         `<p class="y-chinh">🎯 A depth-first search over grid cells where the state is "which cells are on the current path" — marked visited going in, un-marked coming out so a DIFFERENT path can reuse the same cell.</p>
 <pre><code class="language-java">// Is "word" traceable in the grid, moving to an adjacent unvisited cell each step? Mark visited
 // on the way in, unmark on the way out (backtrack) so another path can reuse the cell.
@@ -21540,7 +21540,7 @@ PASS all 5 cases match expected</div>
 </table>
 <p>"ABCB" sai vì ô B(0,1) đã dùng cho chữ B đầu tiên của từ — một từ không được dùng lại cùng một ô hai lần trong một đường đi, đúng là lý do <code>seen[r][c]</code> phải là <code>true</code> lúc vào và trở lại <code>false</code> lúc ra.</p>
 <p class="meo">🧠 Nếu bỏ dòng <code>seen[r][c] = false</code> (không bao giờ bỏ đánh dấu), việc tìm kiếm vẫn dừng và thậm chí vẫn tìm ra vài từ — nhưng nó sẽ âm thầm bỏ sót những đáp án đúng cần thăm lại một ô từ điểm xuất phát khác.</p>`],
-      [17, 'Phân tách xâu đối xứng (palindrome partitioning)',
+      [17, ['Palindrome partitioning', 'Phân tách xâu đối xứng (palindrome partitioning)'],
         `<p class="y-chinh">🎯 The "choice" here is not an element to take — it is WHERE to cut next; only a cut whose piece is a palindrome is worth recursing on.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -21701,7 +21701,7 @@ PASS count matches expected and every piece is a palindrome, 7 cases</div>
 </table>
 <p>PASS: với mọi kết quả, ghép lại các mảnh cho đúng chuỗi gốc và mảnh nào cũng đối xứng — kiểm trên 7 chuỗi kể cả chuỗi rỗng (1 cách: phân tách rỗng).</p>
 <p class="meo">🧠 So với combination sum (slide 11): ở đó lựa chọn là "số nào", ở đây là "mảnh này dài tới đâu" — cùng khuôn chọn/đệ quy/bỏ chọn, khác nghĩa của "lựa chọn".</p>`],
-      [18, 'Sinh ngoặc hợp lệ (generate parentheses)',
+      [18, ['Generating valid parentheses', 'Sinh ngoặc hợp lệ (generate parentheses)'],
         `<p class="y-chinh">🎯 Instead of generating every string and filtering the valid ones, add a character ONLY when it can never break the rule — <code>close &gt; open</code> is the validity check, applied before the choice, not after.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -21866,7 +21866,7 @@ PASS count == Catalan(n), all balanced and distinct, n = 0..8</div>
 </table>
 <p>PASS: đếm khớp số Catalan, và mọi chuỗi sinh ra đều cân bằng và khác nhau, với n = 0..8. Catalan(n) = C(2n, n) / (n + 1) — một cách kiểm bằng công thức đóng so với đếm thật của việc tìm kiếm.</p>
 <p class="meo">🧠 Đây là ý tưởng cắt nhánh (slide 14) đẩy tới cực hạn: thay vì cắt một nhánh sai sau khi đã dựng nó, điều kiện <code>close &gt; open</code> làm cho việc dựng nhánh sai KHÔNG BAO GIỜ xảy ra ngay từ đầu.</p>`],
-      [19, 'Vì sao O(2ⁿ), O(n!) — và khi nào quay lui là lựa chọn duy nhất',
+      [19, ['Why O(2ⁿ) and O(n!), and when backtracking is the only choice', 'Vì sao O(2ⁿ), O(n!) — và khi nào quay lui là lựa chọn duy nhất'],
         `<p class="y-chinh">🎯 Node count roughly equals (branches per level)^(number of levels); backtracking cannot change this formula, it only decides whether the full tree is walked or trimmed (slide 14).</p>
 <table>
 <thead><tr><th>Problem</th><th>Branches per level</th><th>Levels (depth)</th><th>Tree size is about</th></tr></thead>
@@ -21891,7 +21891,7 @@ PASS count == Catalan(n), all balanced and distinct, n = 0..8</div>
 </table>
 <p>Quay lui là lựa chọn DUY NHẤT đã biết khi đề bài hỏi LIỆT KÊ mọi đáp án (mọi tập con, mọi cách sắp, mọi lời giải Sudoku) — không thuật toán nào nhanh hơn O(số đáp án), vì phải in ra hết. Khi đề chỉ hỏi đáp án có TỒN TẠI hay có BAO NHIÊU (không cần liệt kê), tìm DP hoặc công thức đóng trước (slide sau).</p>
 <p class="meo">🧠 Đa số đề phỏng vấn N-Queens hỏi ĐẾM hoặc tìm MỘT lời giải, không hỏi liệt kê 92 bàn cờ của n=8 — nhưng chưa ai biết công thức đóng cho "số lời giải với n bất kỳ", nên quay lui vẫn là cách duy nhất đã biết kể cả để đếm.</p>`],
-      [20, 'Quay lui vs DP — chỉ đếm thì DP thường nhanh hơn',
+      [20, ['Backtracking vs DP: if you only count, DP is usually faster', 'Quay lui vs DP — chỉ đếm thì DP thường nhanh hơn'],
         `<p class="y-chinh">🎯 When subproblems genuinely overlap (dp[i] depends on a fixed few dp[j], not on 2^n different choices), dynamic programming (⭐ CS.3–CS.4) is usually far faster than backtracking for counting or existence questions.</p>
 <table>
 <thead><tr><th>Problem</th><th>Backtracking</th><th>DP (if one exists)</th></tr></thead>
@@ -21916,7 +21916,7 @@ PASS count == Catalan(n), all balanced and distinct, n = 0..8</div>
 </table>
 <p>Vì sao combination sum không chuyển được sang DP thuần: đề hỏi liệt kê TỪNG tổ hợp cụ thể; DP chỉ trả lời "có bao nhiêu / có tồn tại không" bằng một con số trong bảng — muốn in ra hết vẫn phải quay lui trên bảng đó. Vì sao N-Queens không có DP: không tách được thành "đáp án của n-1 hàng đầu" độc lập — hàng cuối phụ thuộc TOÀN BỘ cách đặt n-1 hàng trước, không chỉ một con số tổng hợp như dp[i-1].</p>
 <p class="meo">🧠 Quy tắc thực dụng: thấy "đếm / có tồn tại" cộng bài con thật sự lặp lại → thử DP trước (⭐ CS.3–CS.4). Thấy "liệt kê hết" hoặc bài con không độc lập → quay lui.</p>`],
-      [21, 'Nhận dạng dạng bài',
+      [21, ['Recognising the problem type', 'Nhận dạng dạng bài'],
         `<p class="y-chinh">🎯 A lookup table from "what the problem says" to "which slide's technique to reach for" — the single most useful slide to review right before an interview.</p>
 <table>
 <thead><tr><th>Seen in the problem</th><th>Think of</th><th>Slide</th></tr></thead>
@@ -21947,7 +21947,7 @@ PASS count == Catalan(n), all balanced and distinct, n = 0..8</div>
 <tr><td>Chỉ hỏi ĐẾM/có TỒN TẠI, bài con trùng nhau thật sự</td><td>không phải quay lui — thử DP trước (⭐ CS.3–CS.4)</td><td>20</td></tr>
 </tbody>
 </table>`],
-      [22, 'Bảng độ phức tạp',
+      [22, ['Complexity table', 'Bảng độ phức tạp'],
         `<p class="y-chinh">🎯 A reference table of every algorithm in this deck: time, memory beyond the output, and why — useful to memorize the "why" column more than the exact O() itself.</p>
 <table>
 <thead><tr><th>Algorithm</th><th>Time</th><th>Memory (besides output)</th><th>Why</th></tr></thead>
@@ -21982,7 +21982,7 @@ PASS count == Catalan(n), all balanced and distinct, n = 0..8</div>
 </tbody>
 </table>
 <p>Mọi độ phức tạp ở đây giả định "chưa cắt thêm gì" — cắt nhánh tốt (slide 14) không đổi Big-O trường hợp xấu nhất, nhưng đổi hẳn số nút thực tế phải đi qua.</p>`],
-      [23, 'Tóm tắt',
+      [23, ['Summary', 'Tóm tắt'],
         `<p class="y-chinh">🎯 Eight points: the template, how it differs from chapter 3's recursion, the four list building blocks, the duplicate-value rule, combination sum's one-index trick, pruning measured for real, same template on grids/strings, and when to reach for DP instead.</p>
 <ul>
 <li>Backtracking = depth-first traversal of a <strong>state tree</strong> using the choose → recurse → un-choose template; forgetting "un-choose" is bug number one</li>
@@ -23369,14 +23369,14 @@ const L_cs7_1 = {
 </table>`),
     walkHead('cs7', 1, 12),
     walk('cs7', [
-      [1, 'Cây nâng cao',
+      [1, ['Advanced trees', 'Cây nâng cao'],
         `<p class="y-chinh">🎯 Cover slide: advanced trees — the interview tree problems first, then four structures for fast queries (Trie, segment tree, Fenwick tree, binary lifting) and Java's TreeMap.</p>
 <p>Part 1 (slides 1–12) covers level-order traversal, six classic interview problems and the Trie. Part 2 (slides 13–25) covers range queries with the segment tree and the Fenwick tree, ancestors with binary lifting, and TreeMap/TreeSet, then a recognition table and a complexity table.</p>
 <p class="meo">🧠 One question to carry through the deck: "what does each node need to remember so that the question can be answered without visiting everything?" — the level, the bounds, the sum of a range, the words passing through, the ancestor 2^k steps up.</p>`,
         `<p class="y-chinh">🎯 Slide bìa: cây nâng cao — trước là các bài cây hay gặp khi phỏng vấn, sau là bốn cấu trúc trả lời truy vấn nhanh (Trie, cây phân đoạn, cây Fenwick, nhảy nhị phân) và TreeMap của Java.</p>
 <p>Phần 1 (slide 1–12) gồm duyệt theo tầng, sáu bài phỏng vấn kinh điển và Trie. Phần 2 (slide 13–25) gồm truy vấn trên đoạn bằng cây phân đoạn và cây Fenwick, tìm tổ tiên bằng nhảy nhị phân, TreeMap/TreeSet, rồi bảng nhận dạng và bảng độ phức tạp.</p>
 <p class="meo">🧠 Một câu hỏi mang theo suốt deck: "mỗi nút cần nhớ thêm gì để trả lời câu hỏi mà không phải thăm hết mọi thứ?" — tầng, cận trên/dưới, tổng của một đoạn, số từ đi qua, tổ tiên cách 2^k bước.</p>`],
-      [2, 'Bản đồ cây nào trả lời câu hỏi nào',
+      [2, ['The map: which tree answers which question', 'Bản đồ cây nào trả lời câu hỏi nào'],
         `<p class="y-chinh">🎯 Each structure in this deck exists to answer one kind of question fast; recognising the question is half of the interview.</p>
 <table>
 <thead><tr><th>Structure</th><th>Question it answers</th><th>Cost per operation</th></tr></thead>
@@ -23415,7 +23415,7 @@ const L_cs7_1 = {
 </ul>
 <p class="meo">🧠 "Đoạn + có sửa" ⇒ cây phân đoạn hoặc Fenwick; "tiền tố của chuỗi" ⇒ Trie; "tổ tiên" ⇒ nhảy nhị phân; "khoá gần nhất" ⇒ TreeMap.</p>
 <div class="pitfall">Mảng tổng tiền tố (prefix sum, deck ⭐ CS.2) trả lời tổng đoạn trong O(1) — nhưng chỉ khi mảng không bao giờ đổi. Một lần sửa tốn O(n) để dựng lại; đó chính là khoảng trống mà cây phân đoạn và cây Fenwick lấp vào.</div>`],
-      [3, 'Duyệt theo tầng chụp cỡ hàng đợi',
+      [3, ['Level-order traversal: snapshot the queue size', 'Duyệt theo tầng chụp cỡ hàng đợi'],
         `<p class="y-chinh">🎯 To get the nodes level by level, read <code>q.size()</code> at the start of each level: at that moment the queue holds exactly that level, so a loop of <code>size</code> polls finishes one level.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -23650,7 +23650,7 @@ PASS 3000 random trees (0..30 nodes, negatives, duplicates) vs DFS by depth</div
 </ul>
 <p class="meo">🧠 "Chụp cỡ, rồi lấy ra đúng chừng ấy" — cùng mẹo này đếm số bước BFS trên lưới hay đồ thị (deck ⭐ CS.8).</p>
 <div class="pitfall">Viết <code>for (int i = 0; i &lt; q.size(); i++)</code> thì cỡ hàng đợi bị đọc lại mỗi vòng trong khi con đang được thêm vào — vòng lặp chạy quá hết tầng và trộn hai tầng vào một hàng.</div>`],
-      [4, 'Biến thể BFS zigzag nhìn từ phải độ rộng',
+      [4, ['BFS variants: zigzag, right-side view, width', 'Biến thể BFS zigzag nhìn từ phải độ rộng'],
         `<p class="y-chinh">🎯 Zigzag, right side view and maximum width are the level-order loop plus one line each: reverse odd rows, keep the last node of each row, or number the positions like a heap.</p>
 <table>
 <thead><tr><th>Problem (LeetCode idea)</th><th>Change to the loop</th><th>On the tree of slide 3</th></tr></thead>
@@ -23725,7 +23725,7 @@ PASS 3000 random trees (0..30 nodes, negatives, duplicates) vs DFS by depth</div
 <p>Nhìn từ bên trái là nút đầu của mỗi hàng. Cả ba vẫn O(n) thời gian.</p>
 <p class="meo">🧠 Độ rộng tính cả chỗ trống: coi mỗi tầng như một hàng của mảng heap và đo từ ô có nút đầu tiên tới ô có nút cuối cùng.</p>
 <div class="pitfall">Trả lời 3 cho tầng 2 là sai — ô trống dưới nút 3 cũng tính. Và nếu không đánh số lại, một cây dây 64 tầng cho vị trí 2⁶³, tràn <code>long</code>; trừ <code>first</code> ở đầu mỗi tầng giữ các con số luôn nhỏ.</div>`],
-      [5, 'Kiểm BST hợp lệ bẫy chỉ so với con',
+      [5, ['Validating a BST: the trap of comparing only with the children', 'Kiểm BST hợp lệ bẫy chỉ so với con'],
         `<p class="y-chinh">🎯 A binary tree is a BST only if every node lies strictly between bounds inherited from ALL its ancestors; comparing a node with its two children is not enough.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -23918,7 +23918,7 @@ child-only check wrong on 3281 trees</div>
 </ul>
 <p class="meo">🧠 Rẽ trái thì hạ trần, rẽ phải thì nâng sàn — truyền <code>(lo, x.val)</code> cho con trái và <code>(x.val, hi)</code> cho con phải.</p>
 <div class="pitfall">Dùng cận kiểu <code>int</code> với Integer.MIN_VALUE/MAX_VALUE sẽ từ chối oan cây có chứa đúng các giá trị đó (phép thử MAX(MIN,-)). Dùng cận <code>long</code> hoặc <code>null</code> cho "không có cận". Và giá trị trùng: ở LeetCode 98 BST là ngặt, nên 2 có con trái 2 là không hợp lệ.</div>`],
-      [6, 'Tổ tiên chung gần nhất LCA trên BST và cây thường',
+      [6, ['Lowest common ancestor (LCA) in a BST and in an ordinary tree', 'Tổ tiên chung gần nhất LCA trên BST và cây thường'],
         `<p class="y-chinh">🎯 The lowest common ancestor (LCA) of p and q is the deepest node having both below it (a node counts as its own ancestor); on a BST it is where the search paths of p and q split, on any tree it is the node where both sides report a find.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -24091,7 +24091,7 @@ PASS 3000 random BSTs + 3000 random trees (p == q, p ancestor of q) vs brute for
 </ul>
 <p class="meo">🧠 BST ⇒ so giá trị rồi đi xuống; cây thường ⇒ đệ quy "báo lên"; nhiều truy vấn trên cùng cây ⇒ nhảy nhị phân (slide 19–20).</p>
 <div class="pitfall">Trên cây thường phải so NÚT (<code>x == p</code>), không so giá trị — có giá trị trùng thì <code>x.val == p.val</code> có thể dừng nhầm nút. Và cách đi xuống của BST sai trên cây không phải BST.</div>`],
-      [7, 'Đường kính và đường đi có tổng lớn nhất',
+      [7, ['Diameter, and the path with the largest sum', 'Đường kính và đường đi có tổng lớn nhất'],
         `<p class="y-chinh">🎯 Both problems use one pattern: the recursive function RETURNS the best path going down one side (so the parent can extend it) and UPDATES a global answer with the path that bends at the current node using both sides.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -24272,7 +24272,7 @@ PASS 2000 random trees vs every pair of nodes</div>
 </ul>
 <p class="meo">🧠 "Đường dài nhất / tốt nhất giữa HAI NÚT BẤT KỲ" ⇒ trả về một nhánh, ghi nhận đường gập.</p>
 <div class="pitfall">Khởi tạo <code>best = 0</code> làm cây toàn số âm trả về 0 — một đường không có nút nào. Một nút −3 phải cho −3: khởi tạo bằng Long.MIN_VALUE. Kẹp gain của con bằng <code>max(0, …)</code> là đúng; kẹp giá trị của chính nút thì sai.</div>`],
-      [8, 'Đảo ngược cây và dựng cây từ preorder và inorder',
+      [8, ['Inverting a tree, and building one from preorder and inorder', 'Đảo ngược cây và dựng cây từ preorder và inorder'],
         `<p class="y-chinh">🎯 Inverting (mirroring) a tree swaps the two children of every node; rebuilding from preorder + inorder takes the next preorder value as the root and splits the inorder range at its position — O(n) with a HashMap of positions.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -24449,7 +24449,7 @@ PASS 3000 random trees: build(pre, in) == tree, inorder(invert) == reversed inor
 </ul>
 <p class="meo">🧠 Preorder cho biết AI là gốc, inorder cho biết AI ở bên nào.</p>
 <div class="pitfall">Cách này cần giá trị phân biệt: có giá trị trùng thì HashMap không biết vị trí nào là gốc, và nhiều cây khác nhau có thể có cùng cặp dãy duyệt.</div>`],
-      [9, 'Serialize deserialize cây nhị phân',
+      [9, ['Serialising and deserialising a binary tree', 'Serialize deserialize cây nhị phân'],
         `<p class="y-chinh">🎯 Write the preorder WITH a marker "#" for every missing child; the markers pin the shape down, so reading the tokens back in the same order rebuilds the exact tree.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -24602,7 +24602,7 @@ PASS round trip on 5000 random trees + MIN/MAX values</div>
 </ul>
 <p class="meo">🧠 Deserialize là ảnh gương của serialize: cùng một đệ quy, đọc thay vì ghi.</p>
 <div class="pitfall">Vị trí đang đọc phải nằm trong một trường (field) hoặc một ô mảng dùng chung cho mọi lời gọi đệ quy — một biến <code>int i</code> cục bộ truyền theo giá trị bị sao chép, và cây con phải sẽ đọc lại token của cây con trái.</div>`],
-      [10, 'Trie cây tiền tố mỗi cạnh là một chữ',
+      [10, ['Trie (prefix tree): each edge is a letter', 'Trie cây tiền tố mỗi cạnh là một chữ'],
         `<p class="y-chinh">🎯 A Trie (prefix tree) stores words letter by letter: each edge is a letter, words with a common prefix share its nodes, and a flag <code>end</code> marks where a word finishes.</p>
 <pre><code class="language-java">void insert(String w) {
     TrieNode x = root; x.pass++;
@@ -24657,7 +24657,7 @@ PASS round trip on 5000 random trees + MIN/MAX values</div>
 </ul>
 <p class="meo">🧠 Trie là cây mà nhãn trên các cạnh ghép lại thành khoá — bản thân nút không lưu chuỗi nào.</p>
 <div class="pitfall"><code>c - 'a'</code> ngầm cho rằng chỉ có chữ thường a–z; chữ hoa hay chữ số cho chỉ số âm hoặc quá lớn và ném ArrayIndexOutOfBoundsException. Chuẩn hoá đầu vào hoặc dùng <code>HashMap&lt;Character, Node&gt;</code>.</div>`],
-      [11, 'Trie tìm từ tìm theo tiền tố đếm',
+      [11, ['Trie: find a word, find by prefix, count', 'Trie tìm từ tìm theo tiền tố đếm'],
         `<p class="y-chinh">🎯 search, startsWith and countPrefix all walk the same path letter by letter; they differ only in what they check at the last node: <code>end</code>, existence, or <code>pass</code>.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -24830,7 +24830,7 @@ PASS 15000 queries vs scanning a word list</div>
 </ul>
 <p class="meo">🧠 Một hàm phụ <code>walk(s)</code> trả về nút hoặc null, rồi mỗi thao tác một dòng — người phỏng vấn thích thấy hàm dùng chung này.</p>
 <div class="pitfall">Hai bẫy mà bộ thử ngẫu nhiên đã bắt được: search trả về <code>walk(w) != null</code> (khi đó "ca" bị tính là một từ), và <code>startsWith("")</code> trên trie RỖNG — gốc luôn tồn tại, nên phải kiểm <code>pass &gt; 0</code>.</div>`],
-      [12, 'Trie gợi ý tự hoàn thành và khi nào hơn HashSet',
+      [12, ['Trie: autocomplete, and when it beats a HashSet', 'Trie gợi ý tự hoàn thành và khi nào hơn HashSet'],
         `<p class="y-chinh">🎯 Autocomplete = walk to the prefix node, then DFS below it trying letters a..z in order, so the words come out in dictionary order and you can stop after k; a HashSet cannot do that without scanning every word.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -24992,7 +24992,7 @@ const L_cs7_2 = {
 </table>`),
     walkHead('cs7', 13, 25),
     walk('cs7', [
-      [13, 'Cây phân đoạn segment tree cây nằm trong mảng',
+      [13, ['Segment tree: a tree stored in an array', 'Cây phân đoạn segment tree cây nằm trong mảng'],
         `<p class="y-chinh">🎯 A segment tree stores, for each node, the sum (or min) of one segment [l..r] of the array: the root covers everything, each node splits its segment in half, and the leaves are the single elements — kept in an array where node v has children 2v and 2v+1.</p>
 <pre><code class="language-java">void build(int v, int l, int r, int[] a) {
     if (l == r) { sum[v] = min[v] = a[l]; return; }
@@ -25055,7 +25055,7 @@ void update(int v, int l, int r, int i, int x) {      // chỉ đường gốc -
 </ul>
 <p class="meo">🧠 "Mỗi nút = đáp án cho đoạn của nó; cha = gộp(con trái, con phải)". Phép gộp nào có tính kết hợp cũng được: tổng, min, max, ước chung lớn nhất.</p>
 <div class="pitfall">Cấp <code>2 * n</code> ô chỉ đúng khi n là luỹ thừa của 2; với n = 5 các chỉ số đệ quy vượt quá 2n. Dùng <code>4 * n</code>, và tổng kiểu <code>long</code> nếu giá trị có thể lớn.</div>`],
-      [14, 'Segment tree truy vấn tổng a[2..6] và cập nhật điểm',
+      [14, ['Segment tree: query the sum a[2..6] and update a point', 'Segment tree truy vấn tổng a[2..6] và cập nhật điểm'],
         `<p class="y-chinh">🎯 A range query visits the tree from the root: a node fully inside the range returns its stored sum, a node outside returns 0, a node cut by the range asks its two children — at most 4 nodes per level, so O(log n); a point update changes only the leaf-to-root path.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -25246,7 +25246,7 @@ most nodes visited by one sum query at n = 1000: 39 (4 log2 n ~ 40)</div>
 <p>16 + 10 + 1 = 27 sau khi thăm 9 nút. Trên mảng 1000 phần tử, truy vấn thăm nhiều nhất là 39 nút (4 log₂ n ≈ 40), so với tới 1000 phép cộng của một vòng lặp thường. Đặt a[3] = 0 thì viết lại lá và 3 tổ tiên của nó: [2..3] = 7, [0..3] = 15, [0..7] = 28, và cùng truy vấn giờ cho 18.</p>
 <p class="meo">🧠 Nằm trọn ⇒ lấy luôn, ngoài ⇒ bỏ qua, cắt ngang ⇒ hỏi cả hai con.</p>
 <div class="pitfall">Kiểm <code>qr &lt; l || r &lt; ql</code> (nằm ngoài) TRƯỚC khi kiểm "nằm trọn", và dùng cùng một điểm giữa <code>(l + r) / 2</code> trong build, query và update — chia khác nhau ở một hàm là âm thầm đọc nhầm nút.</div>`],
-      [15, 'Lazy propagation cộng cả đoạn trong O(log n)',
+      [15, ['Lazy propagation: add to a whole range in O(log n)', 'Lazy propagation cộng cả đoạn trong O(log n)'],
         `<p class="y-chinh">🎯 To add x to a whole range, stop at every node fully inside it: add x · (length) to its sum and write a debt <code>tag += x</code> for its children instead of visiting them; the debt is pushed down only when a later operation must go below that node.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -25395,7 +25395,7 @@ PASS 90000 random range adds/sums (negatives, 1 element) vs a loop</div>
 </ul>
 <p class="meo">🧠 "Trả ngay cho nút, nợ lại các con" — như trưởng nhóm ghi "cả nhóm được +3" mà chưa báo từng người, tới khi có ai hỏi.</p>
 <div class="pitfall">Quên <code>push</code> trong query là đọc các con chưa nhận nợ — tổng ra nhỏ hơn thật. Và <code>x * (r - l + 1)</code> phải tính bằng <code>long</code>.</div>`],
-      [16, 'Fenwick BIT lowbit i và −i',
+      [16, ['Fenwick (BIT): lowbit of i and −i', 'Fenwick BIT lowbit i và −i'],
         `<p class="y-chinh">🎯 In a Fenwick tree (binary indexed tree, BIT), t[i] stores the sum of a over (i − lowbit(i), i], where lowbit(i) = <code>i &amp; -i</code> is the value of the lowest 1-bit of i.</p>
 <pre><code class="language-plaintext">i = 12       0000 1100
 ~i           1111 0011
@@ -25442,7 +25442,7 @@ i &amp; -i       0000 0100  =  4</code></pre>
 </ul>
 <p class="meo">🧠 Số chữ số 0 ở cuối của i quyết định t[i] giữ đoạn dài bao nhiêu: 12 = 1100 có hai số 0 ⇒ 2² = 4 phần tử.</p>
 <div class="pitfall">Chỉ số Fenwick bắt đầu từ 1: lowbit(0) = 0, nên vòng <code>i += i &amp; -i</code> bắt đầu từ 0 không bao giờ nhúc nhích — lặp vô hạn. Dời chỉ số mảng 0-based thêm +1.</div>`],
-      [17, 'Fenwick tổng tiền tố và cập nhật trong O(log n)',
+      [17, ['Fenwick: prefix sums and updates in O(log n)', 'Fenwick tổng tiền tố và cập nhật trong O(log n)'],
         `<p class="y-chinh">🎯 prefix(i) adds t[i] and removes the lowest bit until 0; add(i, x) adds x to t[i] and adds the lowest bit until past n — both touch at most log₂ n + 1 cells.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -25585,7 +25585,7 @@ PASS 90000 random adds/range sums vs a loop</div>
 </ul>
 <p class="meo">🧠 Truy vấn đi XUỐNG bằng cách bỏ bit thấp nhất, cập nhật đi LÊN bằng cách cộng bit đó.</p>
 <div class="pitfall">Cây Fenwick lưu phần cộng thêm. "Đặt a[3] = 0" khi nó đang là 9 là <code>add(4, -9)</code> (đếm từ 1), không phải <code>add(4, 0)</code> — giữ một bản sao mảng để tính phần chênh (kiểu bài LeetCode 307).</div>`],
-      [18, 'Đếm nghịch thế bằng Fenwick nối CS.5',
+      [18, ['Counting inversions with a Fenwick tree (links to CS.5)', 'Đếm nghịch thế bằng Fenwick nối CS.5'],
         `<p class="y-chinh">🎯 Walk the array once; a Fenwick tree indexed by VALUE counts the values already seen, so the earlier elements bigger than a[j] are j − prefix(rank of a[j]); values are first compressed to ranks 1..m.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -25716,7 +25716,7 @@ PASS 3000 random arrays vs O(n^2)</div>
 </ul>
 <p class="meo">🧠 "Với mỗi phần tử, đếm số phần tử trước/sau nhỏ hơn/lớn hơn nó" ⇒ Fenwick trên hạng.</p>
 <div class="pitfall">Mảng 100.000 phần tử sắp ngược cho 4.999.950.000 — dùng <code>long</code>. Và khi có giá trị trùng, <code>prefix(r)</code> tính giá trị bằng nhau là "không lớn hơn", đúng như định nghĩa: hai giá trị bằng nhau không phải nghịch thế.</div>`],
-      [19, 'LCA bằng nhảy nhị phân binary lifting bảng up',
+      [19, ['LCA by binary lifting: the up table', 'LCA bằng nhảy nhị phân binary lifting bảng up'],
         `<p class="y-chinh">🎯 Binary lifting precomputes up[k][v] = the ancestor 2^k steps above v, using up[k][v] = up[k−1][up[k−1][v]]; any jump of length d is then the sum of the powers of two in d's binary form.</p>
 <pre><code class="language-java">static void build(int[] parent, int root) {
     int n = parent.length; LOG = 1; while ((1 &lt;&lt; LOG) &lt; n) LOG++;
@@ -25905,7 +25905,7 @@ PASS 40000 random queries (chains up to 3000 deep, u == v) vs climbing one step 
 </ul>
 <p class="meo">🧠 Giống đọc số nhị phân: 13 bước = 8 + 4 + 1 bước, ba cú nhảy thay vì mười ba.</p>
 <div class="pitfall">Điền các hàng theo thứ tự k (xong cả hàng k−1 rồi mới tới hàng k), và tính độ sâu bằng BFS/DFS từ gốc trước — tính up[k] cho một nút khi hàng của cha chưa xong là ra rác.</div>`],
-      [20, 'Binary lifting truy vấn LCA từng bước',
+      [20, ['Binary lifting: an LCA query step by step', 'Binary lifting truy vấn LCA từng bước'],
         `<p class="y-chinh">🎯 LCA(u, v): lift the deeper node to the same depth; if they meet, done; otherwise try jumps from the largest 2^k down and take a jump only when it lands both on DIFFERENT nodes; finally the parent is the LCA.</p>
 <table>
 <thead><tr><th>Query</th><th>After lifting</th><th>Jumps tried (k = 3, 2, 1, 0)</th><th>Answer</th></tr></thead>
@@ -25936,7 +25936,7 @@ PASS 40000 random queries (chains up to 3000 deep, u == v) vs climbing one step 
 </ul>
 <p class="meo">🧠 Hai pha: "cân độ sâu", rồi "nhảy lớn khi còn khác nhau".</p>
 <div class="pitfall">Cuối cùng trả về u thay vì <code>up[0][u]</code> là ra một con của LCA; và quên kiểm <code>if (u == v) return u</code> sau khi nâng là hỏng trường hợp một nút là tổ tiên của nút kia.</div>`],
-      [21, 'TreeMap TreeSet cây đỏ-đen có sẵn trong Java',
+      [21, ['TreeMap and TreeSet: the red-black tree built into Java', 'TreeMap TreeSet cây đỏ-đen có sẵn trong Java'],
         `<p class="y-chinh">🎯 TreeMap and TreeSet are red-black trees (lesson A.1) ready in the JDK: besides get/put in O(log n) they answer "nearest key" questions — floor, ceiling, lower, higher — and give sorted views of key ranges.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -26095,7 +26095,7 @@ PASS 80000 random bookings vs checking all</div>
 </ul>
 <p class="meo">🧠 floor/ceiling tính cả bằng (≤, ≥); lower/higher là ngặt (&lt;, &gt;).</p>
 <div class="pitfall">Khi không có khoá nào phù hợp, hàm trả <code>null</code>. Gán vào <code>int</code> là tự mở hộp (auto-unboxing) và ném NullPointerException — chương trình cho thấy điều đó. Nhận bằng <code>Integer</code> rồi kiểm null.</div>`],
-      [22, 'TreeMap giải bài đặt lịch và chọn cấu trúc nào',
+      [22, ['TreeMap solves a booking problem, and which structure to choose', 'TreeMap giải bài đặt lịch và chọn cấu trúc nào'],
         `<p class="y-chinh">🎯 Booking half-open intervals without overlap (LeetCode 729 idea): keep start → end in a TreeMap; a new [s, e) can only clash with its two neighbours in key order — floorEntry(s) and ceilingKey(s) — so each booking is O(log n).</p>
 <pre><code class="language-java">static TreeMap&lt;Integer, Integer&gt; cal = new TreeMap&lt;&gt;();   // start -&gt; end, half-open [start, end)
 static boolean book(int s, int e) {
@@ -26142,7 +26142,7 @@ static boolean book(int s, int e) {
 <p>80.000 lần đặt ngẫu nhiên đều khớp với cách so với mọi lịch đã lưu. Chọn cấu trúc: khoá gần nhất trong một tập thay đổi ⇒ TreeMap/TreeSet; tổng trên mảng cố định vị trí có sửa ⇒ Fenwick; min/max hoặc cộng cả đoạn ⇒ cây phân đoạn; mảng không bao giờ đổi ⇒ tổng tiền tố; tiền tố của chuỗi ⇒ Trie.</p>
 <p class="meo">🧠 Phỏng vấn Java đừng tự viết cây cân bằng — TreeMap được phép và người ta chờ bạn dùng nó. Cây phân đoạn, Fenwick và Trie không có trong JDK: những cái đó bạn tự viết.</p>
 <div class="pitfall">Chỉ kiểm <code>floorEntry</code> sẽ bỏ sót lịch bắt đầu bên trong khoảng mới ([8,12) so với một lịch [10,20) đã lưu); phải kiểm cả hai hàng xóm.</div>`],
-      [23, 'Nhận dạng dạng bài',
+      [23, ['Recognising the problem type', 'Nhận dạng dạng bài'],
         `<p class="y-chinh">🎯 The wording of the problem points to the structure: levels ⇒ BFS, any two nodes ⇒ return-one-branch DFS, prefixes ⇒ Trie, ranges with updates ⇒ segment tree/Fenwick, ancestors ⇒ binary lifting, nearest key ⇒ TreeMap.</p>
 <table>
 <thead><tr><th>Seen in the problem</th><th>Think of</th><th>Slides</th></tr></thead>
@@ -26179,7 +26179,7 @@ static boolean book(int s, int e) {
 </table>
 <p class="meo">🧠 Nói to cả cấu trúc LẪN chi phí khi phỏng vấn: "cây phân đoạn, O(log n) mỗi truy vấn, O(n) bộ nhớ".</p>
 <div class="pitfall">Đừng dùng cây phân đoạn khi không có gì thay đổi — mảng tổng tiền tố là O(1) mỗi truy vấn và năm dòng code.</div>`],
-      [24, 'Bảng độ phức tạp',
+      [24, ['Complexity table', 'Bảng độ phức tạp'],
         `<p class="y-chinh">🎯 One-pass tree problems are O(n); the query structures pay a setup (O(n) or O(n log n)) so that each query or update is O(log n) — or O(L) for a Trie.</p>
 <table>
 <thead><tr><th>Algorithm</th><th>Time</th><th>Memory</th><th>Why</th></tr></thead>
@@ -26218,7 +26218,7 @@ static boolean book(int s, int e) {
 </table>
 <p class="meo">🧠 h là log n với cây cân bằng nhưng là n với cây dây — nói rõ mình đang giả định cái nào.</p>
 <div class="pitfall">DFS đệ quy trên cây dây 10⁵ nút có thể ném StackOverflowError trong Java; người phỏng vấn chấp nhận đệ quy, nhưng hãy nhắc tới bản lặp (ngăn xếp tự quản, bài tập 1).</div>`],
-      [25, 'Tóm tắt',
+      [25, ['Summary', 'Tóm tắt'],
         `<p class="y-chinh">🎯 Eight points: level snapshot, bounds for BST, return-one-branch, rebuild/serialize, Trie for prefixes, segment tree + lazy, Fenwick's lowest bit, binary lifting and TreeMap.</p>
 <ol>
 <li>Level-order: snapshot <code>q.size()</code> at the start of each level ⇒ zigzag, right view, width (renumber each level).</li>
@@ -27446,14 +27446,14 @@ const L_cs8_1 = {
 </table>`),
     walkHead('cs8', 1, 12),
     walk('cs8', [
-      [1, 'Đồ thị nâng cao',
+      [1, ['Advanced graphs', 'Đồ thị nâng cao'],
         `<p class="y-chinh">🎯 Cover slide: advanced graphs — ordering by dependencies, shortest paths with negative edges, special BFS, groups that reach each other, critical edges, A* and BFS over states.</p>
 <p>Part 1 (slides 1–12) covers hidden graphs, topological sort, Bellman-Ford, negative cycles, Floyd path reconstruction, 0-1 BFS and multi-source BFS. Part 2 (slides 13–24) covers bipartite graphs, strongly connected components, bridges and articulation points, A*, BFS over states, then a table for choosing a shortest-path algorithm, a recognition table and a complexity table.</p>
 <p class="meo">🧠 One question to carry through the deck: "what exactly is a vertex here, and what is an edge?" — once that is answered, the algorithm usually follows.</p>`,
         `<p class="y-chinh">🎯 Slide bìa: đồ thị nâng cao — sắp thứ tự theo phụ thuộc, đường đi ngắn nhất khi có cạnh âm, các biến thể BFS, nhóm đỉnh đi tới nhau được, cạnh sống còn, A* và BFS trên trạng thái.</p>
 <p>Phần 1 (slide 1–12) gồm đồ thị ẩn, sắp xếp tô-pô (topological sort), Bellman-Ford, chu trình âm, truy vết đường đi của Floyd, 0-1 BFS và BFS nhiều nguồn. Phần 2 (slide 13–24) gồm đồ thị hai phía (bipartite), thành phần liên thông mạnh, cầu và khớp, A*, BFS trên trạng thái, rồi bảng chọn thuật toán đường đi ngắn nhất, bảng nhận dạng và bảng độ phức tạp.</p>
 <p class="meo">🧠 Một câu hỏi mang theo suốt deck: "ở đây đỉnh chính xác là gì, cạnh là gì?" — trả lời xong câu đó thì thuật toán thường tự lộ ra.</p>`],
-      [2, 'Bản đồ câu hỏi nào dùng thuật toán nào',
+      [2, ['The map: which question uses which algorithm', 'Bản đồ câu hỏi nào dùng thuật toán nào'],
         `<p class="y-chinh">🎯 Each algorithm in this deck answers one kind of question fast; naming the question is half of the interview.</p>
 <table>
 <thead><tr><th>Algorithm</th><th>Question it answers</th><th>Cost</th></tr></thead>
@@ -27496,7 +27496,7 @@ const L_cs8_1 = {
 </ul>
 <p class="meo">🧠 Phần lớn các hàng tốn O(V + E): một lần BFS hay DFS kèm một mảng phụ khéo léo. Chỉ cạnh âm (Bellman-Ford) và mọi cặp (Floyd) mới đắt hơn.</p>
 <div class="pitfall">Theo phản xạ lôi Dijkstra ra là lỗi phỏng vấn hay gặp nhất của chương này: lưới không trọng số chỉ cần BFS thường, trọng số 0/1 cần deque, còn cạnh âm làm Dijkstra sai (slide 8).</div>`],
-      [3, 'Nhận dạng đề không nói chữ đồ thị',
+      [3, ['Recognising a graph when the problem never says graph', 'Nhận dạng đề không nói chữ đồ thị'],
         `<p class="y-chinh">🎯 Interview tasks rarely say "graph": a grid, a list of "A before B" rules, or a puzzle with moves are all graphs once you name the vertices and the edges.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -27619,7 +27619,7 @@ word cold links to any word matching [*old, c*ld, co*d, col*]</div>
 <li>Bốn câu hỏi quyết định thuật toán: đỉnh là gì, cạnh là gì, có hướng không, có trọng số không (và trọng số có âm được không)?</li>
 </ul>
 <p class="meo">🧠 "Ít bước nhất / ít nước đi nhất" + không có trọng số ⇒ gần như luôn là BFS.</p>`],
-      [4, 'Sắp xếp tô-pô bằng Kahn bóc đỉnh bậc vào 0',
+      [4, ['Topological sort with Kahn: peel off vertices of in-degree 0', 'Sắp xếp tô-pô bằng Kahn bóc đỉnh bậc vào 0'],
         `<p class="y-chinh">🎯 Kahn's algorithm repeatedly takes a vertex whose in-degree (number of unfinished prerequisites) is 0, outputs it, and lowers the in-degree of its successors; the output is a topological order.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -27810,7 +27810,7 @@ PASS 20000 random graphs (12230 with a cycle) vs DFS reachability</div>
 </ul>
 <p class="meo">🧠 Nghĩ tới trường đại học: chỉ được đăng ký một môn khi đã qua hết môn tiên quyết của nó — Kahn mô phỏng đúng việc đó.</p>
 <div class="pitfall">Đếm bậc vào bằng danh sách kề của chính đỉnh đó (tức bậc ra — out-degree) thay vì các cạnh đi vào sẽ cho tập bắt đầu sai; <code>indeg[e[1]]++</code> là đếm ở đầu mũi tên.</div>`],
-      [5, 'Kahn phát hiện chu trình và so với cách DFS',
+      [5, ['Kahn detects cycles, compared with the DFS way', 'Kahn phát hiện chu trình và so với cách DFS'],
         `<p class="y-chinh">🎯 If the graph has a cycle, the vertices on it never reach in-degree 0, so Kahn outputs fewer than V vertices; the DFS method instead reverses the finishing order and reports a cycle when it meets a gray vertex.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -27981,7 +27981,7 @@ PASS 20000 random graphs (7770 DAGs) vs Kahn</div>
 </ul>
 <p class="meo">🧠 Nếu đề cần một đáp án cố định (ví dụ nhỏ nhất theo thứ tự từ điển), dùng Kahn với <code>PriorityQueue</code> — bài tập 1 làm đúng như vậy.</p>
 <div class="pitfall">DFS chỉ có một mảng boolean <code>visited</code> thì không phân biệt được xám với đen: một cạnh tới đỉnh đã xong (vô hại) sẽ bị báo nhầm là chu trình.</div>`],
-      [6, 'Xếp lịch môn học có điều kiện tiên quyết',
+      [6, ['Scheduling courses with prerequisites', 'Xếp lịch môn học có điều kiện tiên quyết'],
         `<p class="y-chinh">🎯 Running Kahn level by level — take the whole queue at once as one semester — gives the minimum number of semesters, which equals the number of courses on the longest prerequisite chain.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -28144,7 +28144,7 @@ PASS 20000 random graphs (7753 DAGs) vs longest chain by brute force</div>
 </ul>
 <p class="meo">🧠 Số học kỳ = độ dài chuỗi dài nhất, không phải số môn: các môn học song song không tốn thêm kỳ nào.</p>
 <div class="pitfall">Cho môn vừa được mở khoá vào ngay học kỳ hiện tại thay vì kỳ sau sẽ để PRO và CSD chung học kỳ 2 — thứ tự vẫn là tô-pô, nhưng số học kỳ sai.</div>`],
-      [7, 'Bellman-Ford nới mọi cạnh lặp V − 1 vòng',
+      [7, ['Bellman-Ford: relax every edge, V − 1 rounds', 'Bellman-Ford nới mọi cạnh lặp V − 1 vòng'],
         `<p class="y-chinh">🎯 Bellman-Ford relaxes every edge in every round; after V − 1 rounds every shortest path (which has at most V − 1 edges) is correct, even with negative weights.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -28321,7 +28321,7 @@ PASS 4000 random graphs with negative edges (1471 with a negative cycle) vs all 
 </ul>
 <p class="meo">🧠 Bellman-Ford = "nới hết, V − 1 lần". Chậm, đơn giản, và chịu được cạnh âm.</p>
 <div class="pitfall">Phải bỏ qua đỉnh có <code>d[u] == INF</code>: INF + (−3) nhỏ hơn INF, nên một đỉnh chưa tới được sẽ "nới" hàng xóm thành giá trị lớn và sai (còn <code>Integer.MAX_VALUE + 1</code> thì tràn thành số âm).</div>`],
-      [8, 'Chạy thật Dijkstra SAI khi có cạnh âm',
+      [8, ['Really run: Dijkstra is WRONG with negative edges', 'Chạy thật Dijkstra SAI khi có cạnh âm'],
         `<p class="y-chinh">🎯 On the same graph, textbook Dijkstra finalises A = 5 at step 2, but the path S → B → C → A costs 8 − 4 − 2 = 2; measured on 10 000 random acyclic graphs with weights −5..10, Dijkstra is wrong 1577 times.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -28480,7 +28480,7 @@ weights -5..10: Dijkstra wrong on 1577 of 10000 graphs</div>
 </ul>
 <p class="meo">🧠 Đề có cạnh âm ⇒ Bellman-Ford (hoặc, nếu là DAG, nới theo thứ tự tô-pô).</p>
 <div class="pitfall">Một biến thể Dijkstra bỏ phép kiểm "đã xong" và cứ cho đỉnh vừa tốt hơn vào lại hàng đợi có thể ra đáp án đúng với cạnh âm — nhưng thời gian chạy có thể phình theo cấp số mũ. Đừng trình bày nó như cách sửa.</div>`],
-      [9, 'Chu trình âm vòng thứ V vẫn còn nới được',
+      [9, ['Negative cycle: round V can still relax', 'Chu trình âm vòng thứ V vẫn còn nới được'],
         `<p class="y-chinh">🎯 If a V-th round still relaxes some edge, a negative cycle is reachable; every vertex reachable from such an edge has distance −∞ and must be marked by a BFS from it.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -28663,7 +28663,7 @@ PASS 4000 random graphs (1872 vertices at -inf) vs cycle enumeration</div>
 </ul>
 <p class="meo">🧠 Vòng thứ V là chuông báo miễn phí: còn gì thay đổi là thôi tin các khoảng cách.</p>
 <div class="pitfall">Chu trình âm mà nguồn không tới được thì không ảnh hưởng nguồn này — Bellman-Ford không đụng tới nó, và khoảng cách của các đỉnh tới được vẫn đúng.</div>`],
-      [10, 'Floyd-Warshall truy vết đường đi bằng next',
+      [10, ['Floyd-Warshall: tracing the path with next', 'Floyd-Warshall truy vết đường đi bằng next'],
         `<p class="y-chinh">🎯 Keep <code>next[i][j]</code> = the first vertex after i on the best path to j; whenever k improves i → j, the first hop becomes <code>next[i][k]</code>, and a path is printed by following first hops.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -28860,7 +28860,7 @@ PASS 3000 random graphs (277 with a negative cycle) vs Bellman-Ford, paths re-su
 </ul>
 <p class="meo">🧠 "next = bước đầu tiên" giống bảng định tuyến (routing table): mỗi router chỉ biết gửi gói tin tiếp cho ai.</p>
 <div class="pitfall">Chỉ khởi tạo <code>next[i][j] = j</code> khi có cạnh (ngược lại −1); đi theo next khi không có đường sẽ lặp mãi, và khi có chu trình âm thì đường đi không xác định.</div>`],
-      [11, '0-1 BFS trọng số chỉ 0 hoặc 1 dùng deque',
+      [11, ['0-1 BFS: weights 0 or 1 only, with a deque', '0-1 BFS trọng số chỉ 0 hoặc 1 dùng deque'],
         `<p class="y-chinh">🎯 When every edge weighs 0 or 1, a deque replaces Dijkstra's heap: push the neighbour to the FRONT for weight 0 and to the BACK for weight 1; each operation is O(1).</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -29041,7 +29041,7 @@ PASS 3000 random grids vs Dijkstra</div>
 </ul>
 <p class="meo">🧠 Trọng số 0/1 ⇒ deque; mọi cạnh đều 1 ⇒ hàng đợi thường; trọng số khác ⇒ heap.</p>
 <div class="pitfall">Một đỉnh có thể được cải thiện sau khi đã vào deque (lần đầu ở cuối với d + 1, sau đó ở đầu với d); giữ phép kiểm <code>nd &lt; d[v]</code> và đừng đánh dấu "đã thăm" ngay lúc đỉnh vừa được đẩy vào.</div>`],
-      [12, 'BFS nhiều nguồn cam thối và ô gần nhất',
+      [12, ['Multi-source BFS: rotting oranges and the nearest cell', 'BFS nhiều nguồn cam thối và ô gần nhất'],
         `<p class="y-chinh">🎯 Put ALL sources into the queue at distance 0 and run one BFS: each cell gets the distance to its nearest source, in O(R · C) instead of one BFS per source.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -29313,7 +29313,7 @@ const L_cs8_2 = {
 </table>`),
     walkHead('cs8', 13, 24),
     walk('cs8', [
-      [13, 'Đồ thị hai phía tô 2 màu bằng BFS',
+      [13, ['Bipartite graphs: 2-colouring with BFS', 'Đồ thị hai phía tô 2 màu bằng BFS'],
         `<p class="y-chinh">🎯 A graph is bipartite when its vertices split into two groups with every edge going between the groups; BFS colours each neighbour with the other colour and fails exactly when an edge joins two vertices of the same colour — an odd cycle.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -29464,7 +29464,7 @@ PASS 5000 random graphs (2367 bipartite, self-loops included) vs 2^n colourings<
 </ul>
 <p class="meo">🧠 "Chia hai đội sao cho không hai kẻ thù chung đội" (ý bài LeetCode 886), "is graph bipartite" (785) ⇒ tô 2 màu.</p>
 <div class="pitfall">Chỉ BFS từ đỉnh 0 sẽ trả "true" cho đồ thị có vòng lẻ nằm ở một thành phần liên thông khác.</div>`],
-      [14, 'Thành phần liên thông mạnh SCC Kosaraju',
+      [14, ['Strongly connected components (SCC): Kosaraju', 'Thành phần liên thông mạnh SCC Kosaraju'],
         `<p class="y-chinh">🎯 A strongly connected component (SCC) is a maximal group of vertices that all reach each other; Kosaraju finds them with a DFS that records finishing order, then DFS on the reversed graph starting from the latest finisher.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -29621,7 +29621,7 @@ PASS 5000 random digraphs vs mutual reachability</div>
 </ul>
 <p class="meo">🧠 Kosaraju trong một câu: "thứ tự xong trên G, rồi DFS trên G đảo từ cuối thứ tự đó".</p>
 <div class="pitfall">Chạy lượt 2 trên đồ thị gốc thay vì đồ thị đảo: từ A, DFS tới hết 8 đỉnh và gộp nhầm tất cả thành một nhóm.</div>`],
-      [15, 'SCC bằng Tarjan low-link một lượt DFS',
+      [15, ['SCC with Tarjan: low-link in one DFS', 'SCC bằng Tarjan low-link một lượt DFS'],
         `<p class="y-chinh">🎯 Tarjan finds SCCs in a single DFS: <code>disc[u]</code> is the visit number, <code>low[u]</code> the smallest visit number u can reach through its DFS subtree plus one edge to a vertex still on the stack; when <code>low[u] == disc[u]</code>, u is the root of an SCC and everything above it on the stack is popped.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -29794,7 +29794,7 @@ PASS 5000 random digraphs vs mutual reachability</div>
 </ul>
 <p class="meo">🧠 low = "mình leo ngược lên được cao tới đâu?"; low == disc = "không leo qua được chính mình, vậy mình là đỉnh cao nhất của nhóm".</p>
 <div class="pitfall">Quên phép kiểm <code>onStack</code>: cạnh E → H sẽ kéo low[E] xuống 6 dù H thuộc một SCC đã xong, và D, E bị gộp nhầm vào ABC.</div>`],
-      [16, 'Cầu và khớp cùng ý low-link trên đồ thị vô hướng',
+      [16, ['Bridges and articulation points: the same low-link idea on an undirected graph', 'Cầu và khớp cùng ý low-link trên đồ thị vô hướng'],
         `<p class="y-chinh">🎯 On an undirected graph the same low-link finds, in one DFS, every bridge (tree edge u–w with <code>low[w] &gt; disc[u]</code>) and every articulation point (non-root u with a child <code>low[w] &gt;= disc[u]</code>, or a root with 2+ DFS children).</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -29971,7 +29971,7 @@ skipping the parent VERTEX instead: wrong bridges on 1464 of them</div>
 </ul>
 <p class="meo">🧠 "Kết nối quan trọng trong mạng" (ý bài LeetCode 1192) ⇒ cầu; "điểm hỏng duy nhất" (single point of failure) ⇒ khớp.</p>
 <div class="pitfall">Bỏ qua ĐỈNH cha thay vì cạnh vừa đi: với hai cạnh song song u–w, cạnh thứ hai là cạnh ngược thật, nhưng phép kiểm theo đỉnh bỏ qua nó và báo là cầu — chương trình thấy sai trên 1464 trên 5000 đồ thị.</div>`],
-      [17, 'A* f = g + h với h là khoảng cách Manhattan',
+      [17, ['A*: f = g + h, with h the Manhattan distance', 'A* f = g + h với h là khoảng cách Manhattan'],
         `<p class="y-chinh">🎯 A* is Dijkstra that orders the queue by f = g + h, where g is the distance travelled and h an estimate of the distance left; on the grid it found the same 18-step path while expanding 53 cells instead of 121.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -30176,7 +30176,7 @@ h = 5 x Manhattan (too big): wrong length on 302 grids</div>
 </ul>
 <p class="meo">🧠 Dijkstra hỏi "mình đã đi bao xa?"; A* hỏi thêm "còn phải đi bao xa nữa?".</p>
 <div class="pitfall">A* chỉ có lợi khi có một đích cố định và ước lượng tốt; muốn tính khoảng cách tới mọi đỉnh thì nó không có gì để nhắm, và chỉ là Dijkstra.</div>`],
-      [18, 'A* khi nào vẫn cho đường NGẮN NHẤT',
+      [18, ['A*: when it still gives the SHORTEST path', 'A* khi nào vẫn cho đường NGẮN NHẤT'],
         `<p class="y-chinh">🎯 A* returns a shortest path when h is admissible (never more than the true remaining distance); if h is also consistent, each cell is expanded at most once — Manhattan on a 4-direction grid is both, while 5 × Manhattan gave wrong lengths on 302 of 3000 grids.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -30353,7 +30353,7 @@ public class AStar {
 </ul>
 <p class="meo">🧠 Ước lượng bi quan (quá lớn) làm A* tham lam, nhanh mà sai; ước lượng lạc quan (nhỏ hơn thật) giữ cho nó đúng.</p>
 <div class="pitfall">Dừng khi đích vừa được ĐẨY vào hàng đợi thay vì khi nó được LẤY RA có thể trả về đường dài hơn; chương trình chỉ trả kết quả khi đích rời hàng đợi.</div>`],
-      [19, 'BFS trên trạng thái bậc thang chữ word ladder',
+      [19, ['BFS over states: word ladder', 'BFS trên trạng thái bậc thang chữ word ladder'],
         `<p class="y-chinh">🎯 In the word ladder each word is a vertex and two words are joined when they differ in exactly one letter; BFS gives the fewest words from cold to warm, and bucketing by patterns like "c*ld" finds neighbours without comparing all pairs.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -30532,7 +30532,7 @@ PASS 3000 random dictionaries vs comparing all pairs</div>
 </ul>
 <p class="meo">🧠 "Mỗi lần đổi một thứ, ít bước nhất" = BFS trên trạng thái; phần khó là sinh hàng xóm cho rẻ.</p>
 <div class="pitfall">Đánh dấu một từ đã thăm lúc ĐẨY vào hàng đợi, không phải lúc lấy ra; nếu không cùng một từ vào hàng đợi nhiều lần và việc tìm chậm đi rất nhiều.</div>`],
-      [20, 'BFS trên trạng thái mở khoá 4 bánh xe',
+      [20, ['BFS over states: opening a 4-wheel lock', 'BFS trên trạng thái mở khoá 4 bánh xe'],
         `<p class="y-chinh">🎯 A 4-wheel lock is a graph of 10 000 states (0000–9999) with 8 moves each; BFS from 0000 that skips dead-end states gives the fewest turns, and encoding a state as an int lets a plain array replace a HashMap.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -30705,7 +30705,7 @@ PASS 100 targets vs sum of min(x, 10-x), 300 with dead ends vs two-ended BFS</di
 </ul>
 <p class="meo">🧠 Khi trạng thái là số hoặc chuỗi ngắn, mã hoá gọn: chỉ số int vào mảng nhanh và đơn giản hơn HashMap của chuỗi.</p>
 <div class="pitfall">Nếu chính 0000 bị cấm thì trả −1 ngay. Chỉ sinh nước xoay tới thì 0909 tốn 18 nước thay vì 2.</div>`],
-      [21, 'Chọn thuật toán đường đi ngắn nhất',
+      [21, ['Choosing a shortest-path algorithm', 'Chọn thuật toán đường đi ngắn nhất'],
         `<p class="y-chinh">🎯 Choose the weakest algorithm that is still correct: ask whether there are weights, whether they can be negative, and whether you need one source or all pairs.</p>
 <table>
 <thead><tr><th>Condition</th><th>Use</th><th>Cost</th></tr></thead>
@@ -30748,7 +30748,7 @@ PASS 100 targets vs sum of min(x, 10-x), 300 with dead ends vs two-ended BFS</di
 </ul>
 <p class="meo">🧠 BFS chạy được ⇒ đừng dùng Dijkstra; Dijkstra chạy được ⇒ đừng dùng Bellman-Ford. Thuật toán mạnh hơn thì chậm hơn, không phải "an toàn hơn".</p>
 <div class="pitfall">"Chạy Dijkstra từ mọi đỉnh" để lấy mọi cặp chỉ đúng khi không có cạnh âm; có cạnh âm thì phải Floyd (hoặc Bellman-Ford).</div>`],
-      [22, 'Nhận dạng dạng bài',
+      [22, ['Recognising the problem type', 'Nhận dạng dạng bài'],
         `<p class="y-chinh">🎯 Key phrases in the task point to the technique before any code is written.</p>
 <table>
 <thead><tr><th>You see in the task</th><th>Think of</th><th>Slide</th></tr></thead>
@@ -30787,7 +30787,7 @@ PASS 100 targets vs sum of min(x, 10-x), 300 with dead ends vs two-ended BFS</di
 </table>
 <p class="meo">🧠 Trước khi code, nói to đỉnh là gì, cạnh là gì, thuật toán gì — người phỏng vấn chấm chính câu đó.</p>
 <div class="pitfall">"Ngắn nhất" trên lưới không trọng số là BFS, không phải DFS: DFS tìm được một đường, không phải đường ngắn nhất.</div>`],
-      [23, 'Bảng độ phức tạp',
+      [23, ['Complexity table', 'Bảng độ phức tạp'],
         `<p class="y-chinh">🎯 Almost everything here is O(V + E) because it is one BFS or DFS plus an array; the exceptions are Bellman-Ford O(V · E), Floyd O(V³) and heap-based searches O(E log V).</p>
 <table>
 <thead><tr><th>Algorithm</th><th>Time</th><th>Memory</th><th>Why</th></tr></thead>
@@ -30822,7 +30822,7 @@ PASS 100 targets vs sum of min(x, 10-x), 300 with dead ends vs two-ended BFS</di
 </table>
 <p class="meo">🧠 Trên lưới R × C: V = R · C và E ≤ 2 · R · C, nên O(V + E) = O(R · C).</p>
 <div class="pitfall">DFS đệ quy trên dây 10⁵ đỉnh có thể ném StackOverflowError trong Java; nhắc tới bản lặp (ngăn xếp tự quản) hoặc Kahn khi đồ thị có thể sâu.</div>`],
-      [24, 'Tóm tắt',
+      [24, ['Summary', 'Tóm tắt'],
         `<p class="y-chinh">🎯 Eight points: name vertices and edges, Kahn, negative edges, Floyd paths, special BFS, two colours, low-link, A* and states.</p>
 <ol>
 <li>The task does not say "graph": ask what a vertex is and what an edge is — a grid cell, a before/after rule, a whole configuration.</li>
@@ -32240,14 +32240,14 @@ const L_cs9_1 = {
 </table>`),
     walkHead('cs9', 1, 15),
     walk('cs9', [
-      [1, 'Chuỗi, thao tác bit và băm trong phỏng vấn',
+      [1, ['Strings, bit operations and hashing in interviews', 'Chuỗi, thao tác bit và băm trong phỏng vấn'],
         `<p class="y-chinh">🎯 Cover slide: three toolkits interviews reuse constantly — hashing (HashMap/HashSet), a handful of string techniques beyond what lesson 8 taught, and bit manipulation — plus the interview questions built on each.</p>
 <p>Part 1 (slides 2–15) is hashing and strings: the interview patterns for HashMap/HashSet, then Rabin–Karp, Z-function, StringBuilder, and two classic string problems. Part 2 (slides 16–24) is bit manipulation: two's complement, the four bit operators, bit tricks, XOR, and bitmask enumeration.</p>
 <p class="meo">🧠 None of this is examined at school — but "explain a HashMap lookup", "reverse the bits of an int" and "find the pair that sums to a target" are among the most common opening interview questions in the industry.</p>`,
         `<p class="y-chinh">🎯 Slide bìa: ba bộ công cụ phỏng vấn dùng đi dùng lại — băm (HashMap/HashSet), vài kỹ thuật chuỗi ngoài những gì bài 8 đã dạy, và thao tác bit — cùng các bài phỏng vấn xây trên mỗi bộ.</p>
 <p>Phần 1 (slide 2–15) là băm và chuỗi: các mẫu phỏng vấn dùng HashMap/HashSet, rồi Rabin–Karp, Z-function, StringBuilder, và hai bài chuỗi kinh điển. Phần 2 (slide 16–24) là thao tác bit: bù hai, bốn phép toán bit, mẹo bit, XOR, và liệt kê bằng bitmask.</p>
 <p class="meo">🧠 Không có gì ở đây thi ở trường — nhưng "giải thích một lượt tra HashMap", "đảo bit của một số nguyên" và "tìm cặp số cộng lại bằng mục tiêu" nằm trong số câu hỏi mở đầu phỏng vấn phổ biến nhất của ngành.</p>`],
-      [2, 'Bốn mẫu băm hay gặp khi phỏng vấn',
+      [2, ['Four hashing patterns common in interviews', 'Bốn mẫu băm hay gặp khi phỏng vấn'],
         `<p class="y-chinh">🎯 Almost every "use a HashMap" interview question is one of four shapes: count/lookup, group by a normalized key, sliding window remembering positions, or hash content to compare quickly.</p>
 <ul>
 <li>Lesson 7 (Hashing) already built a hand-made hash table — open addressing, chaining, hash functions. Here we <em>use</em> Java's <code>HashMap</code>/<code>HashSet</code> to solve interview problems, not rebuild the table.</li>
@@ -32278,7 +32278,7 @@ const L_cs9_1 = {
 </tbody>
 </table>
 <p class="meo">🧠 Trước khi viết code, gọi tên đúng một trong bốn mẫu này — nó quyết định khoá và giá trị của map là gì.</p>`],
-      [3, 'Two-sum: một lượt bằng HashMap',
+      [3, ['Two-sum: one pass with a HashMap', 'Two-sum: một lượt bằng HashMap'],
         `<p class="y-chinh">🎯 Two-sum: for each number, look up whether its complement was already seen BEFORE inserting the current number — one pass, O(n) time.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -32431,7 +32431,7 @@ edge: duplicates {3,3}, target 6 -&gt; [0, 1]</div>
 </table>
 <p class="meo">🧠 "Tìm một cặp/bộ ba cộng lại bằng X" ⇒ HashMap (giá trị đã thấy → chỉ số), tra phần bù trước.</p>
 <div class="pitfall">Chèn <code>a[i]</code> trước khi kiểm <code>need</code> làm vỡ yêu cầu "hai chỉ số khác nhau" với đầu vào như {3,3} target 6 — luôn tra trước, chèn sau.</div>`],
-      [4, 'Nhóm anagram: khoá là chuỗi đã chuẩn hoá',
+      [4, ['Group anagrams: the key is the normalised string', 'Nhóm anagram: khoá là chuỗi đã chuẩn hoá'],
         `<p class="y-chinh">🎯 Group anagrams: two words are anagrams iff they normalize to the same key — sorted characters, or a 26-letter count string (no sort needed).</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -32626,7 +32626,7 @@ cost for n=6 words of length up to L=3: sorted key O(n * L log L), count key O(n
 <p>500 bộ từ ngẫu nhiên (bảng chữ nhỏ 4 ký tự để ép nhiều trùng): cách chia nhóm theo khoá-sắp và khoá-đếm luôn khớp nhau — <b>PASS</b>.</p>
 <p class="meo">🧠 "Gộp các từ/bản ghi giống nhau sau khi sắp xếp lại/đổi nhãn" ⇒ tìm một khoá chuẩn (canonical key), bỏ vào HashMap&lt;khoá, List&gt;.</p>
 <div class="pitfall">Danh sách từ rỗng cho 0 nhóm, không phải một nhóm với khoá rỗng — dùng <code>computeIfAbsent</code>, đừng giả định luôn có ít nhất một mục.</div>`],
-      [5, 'Đếm tần suất: merge() gộp getOrDefault + put',
+      [5, ['Counting frequencies: merge() combines getOrDefault + put', 'Đếm tần suất: merge() gộp getOrDefault + put'],
         `<p class="y-chinh">🎯 Frequency counting: <code>merge(key, 1, Integer::sum)</code> reads as "if absent put 1, if present add 1" in a single call, replacing a getOrDefault+put pair.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -32747,7 +32747,7 @@ getOrDefault("cat",0) returns: 0</div>
 <p>Đối chiếu với đếm lại O(n²) trên mảng từ thô của cùng văn bản — <b>PASS</b>.</p>
 <p class="meo">🧠 <code>get()</code> trên khoá không có trả <code>null</code> (chờ sẵn một NullPointerException nếu auto-unbox); <code>getOrDefault(k, 0)</code> là thói quen an toàn.</p>
 <div class="pitfall"><code>freq.get("cat") + 1</code> ném NullPointerException khi "cat" chưa từng được đếm — luôn đặt giá trị mặc định trước khi tính toán.</div>`],
-      [6, 'Dãy liên tiếp dài nhất: chỉ đếm từ ĐIỂM BẮT ĐẦU',
+      [6, ['Longest consecutive sequence: count only from a STARTING POINT', 'Dãy liên tiếp dài nhất: chỉ đếm từ ĐIỂM BẮT ĐẦU'],
         `<p class="y-chinh">🎯 Longest consecutive sequence in O(n): put everything in a HashSet, then only start counting a run from a number whose predecessor is absent — the inner loop visits every element at most once in TOTAL.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -32886,7 +32886,7 @@ total inner-while steps for this array (n=6): 3 -- each element visited once tot
 <p>3000 mảng ngẫu nhiên, HashSet O(n) so với sắp-rồi-quét: <b>PASS</b>. Ca biên: rỗng → 0, toàn giống nhau {5,5,5} → 1 (trùng không tính hai lần), số âm cũng chạy đúng.</p>
 <p class="meo">🧠 "Dãy số nguyên liên tiếp dài nhất" trong mảng CHƯA SẮP mà không có ngân sách O(n log n) ⇒ HashSet + "chỉ bắt đầu từ điểm mở đầu dãy".</p>
 <div class="pitfall">Quên chốt <code>set.contains(x-1)</code> biến bài này thành O(n²): mỗi số sẽ tự quét lại từ đầu.</div>`],
-      [7, 'hashCode/equals của khoá tự định nghĩa',
+      [7, ['hashCode/equals for a key class of your own', 'hashCode/equals của khoá tự định nghĩa'],
         `<p class="y-chinh">🎯 A custom key class MUST override both <code>equals()</code> and <code>hashCode()</code>, consistently: equal objects (by <code>equals</code>) must produce equal <code>hashCode</code>, or HashMap looks in the wrong bucket and lookups silently fail.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -33045,7 +33045,7 @@ half-broken map: put h1, containsKey(h2) [equal by equals()] = false -- HashMap 
 <p>2000 cặp PointFixed ngẫu nhiên qua HashMap: <b>PASS</b>. Nối bài 7.29 (Hash Code) — <code>Objects.hash(...)</code> là cách viết tay đúng gọn nhất.</p>
 <p class="meo">🧠 Hợp đồng chỉ có một chiều: hai đối tượng bằng nhau phải cùng hashCode, nhưng cùng hashCode KHÔNG cần bằng nhau (đó chỉ là va chạm, và <code>equals</code> giải quyết nó).</p>
 <div class="pitfall">Viết đè <code>equals</code> mà quên <code>hashCode</code> (hoặc ngược lại) làm vỡ hợp đồng một cách âm thầm — không có lỗi biên dịch, chỉ có tra cứu sai bucket "đôi khi vẫn đúng" tuỳ may rủi của hash.</div>`],
-      [8, 'Bẫy: dùng mảng làm khoá HashMap',
+      [8, ['A trap: using an array as a HashMap key', 'Bẫy: dùng mảng làm khoá HashMap'],
         `<p class="y-chinh">🎯 <code>int[]</code> (and every array type) never overrides <code>equals</code>/<code>hashCode</code> — it inherits Object's identity comparison, so two arrays with the same content are DIFFERENT keys.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -33164,7 +33164,7 @@ lesson: never use a mutable object as a HashMap key unless you promise not to ch
 <p><code>Arrays.equals(k1, k2)</code> là true (so nội dung) nhưng <code>k1.equals(k2)</code> là false (so danh tính) — hai phương thức khác nhau, rất dễ nhầm.</p>
 <p class="meo">🧠 "Cần dùng mảng/danh sách làm khoá map" ⇒ bọc bằng <code>List&lt;Integer&gt;</code> (hoặc <code>Arrays.toString</code>/<code>Arrays.hashCode</code> làm khoá <code>String</code>/tự tay), không bao giờ dùng nguyên mảng.</p>
 <div class="pitfall">Bẫy thứ hai: sửa nội dung khoá SAU khi <code>put()</code> — tra bằng chính đối tượng cũ cũng có thể trả null, vì mục đó giờ nằm sai bucket so với hash hiện tại của nó.</div>`],
-      [9, 'Rabin–Karp: so khớp chuỗi bằng băm lăn',
+      [9, ['Rabin–Karp: string matching with a rolling hash', 'Rabin–Karp: so khớp chuỗi bằng băm lăn'],
         `<p class="y-chinh">🎯 Rabin–Karp: a rolling hash turns the hash of window [i, i+m) into the hash of [i+1, i+m+1) in O(1) — no need to re-hash the whole window from scratch.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -33349,7 +33349,7 @@ edge: pattern == text -&gt; [0]</div>
 <p>2000 cặp (text, mẫu) ngẫu nhiên trên bảng chữ 3 ký tự, so với vét cạn: <b>PASS</b>.</p>
 <p class="meo">🧠 Băm trùng chỉ là một GỢI Ý, không phải chắc chắn — thuật toán vẫn phải xác minh bằng so ký tự thật (<code>regionMatches</code>) trước khi nhận là khớp.</p>
 <div class="pitfall">Bỏ qua bước xác minh "vì băm đã trùng" là lỗi Rabin–Karp phổ biến nhất — xem slide sau để biết vì sao.</div>`],
-      [10, 'Rabin–Karp: va chạm băm và so với KMP',
+      [10, ['Rabin–Karp: hash collisions, compared with KMP', 'Rabin–Karp: va chạm băm và so với KMP'],
         `<p class="y-chinh">🎯 With a small modulus, a real collision is easy to force: the hash matches but the characters differ — the verification step catches it every time.</p>
 <pre><code class="language-java">public class RabinKarpCollision {
     public static void main(String[] args) {
@@ -33426,7 +33426,7 @@ lesson: a hash match is a HINT, not proof -- always verify with regionMatches</d
 </table>
 <p>KMP không bao giờ nói sai vì nó so ký tự thật (qua bảng thất bại); Rabin–Karp có thể "nghe nhầm" nếu bỏ bước xác minh.</p>
 <p class="meo">🧠 Thế mạnh thật sự của Rabin–Karp so với KMP không phải tốc độ — mà là cách nó mở rộng tự nhiên sang lưới 2D và bài "tìm chuỗi con trùng lặp bất kỳ".</p>`],
-      [11, 'Z-function: tiền tố chung với chính mình',
+      [11, ['The Z-function: the common prefix with itself', 'Z-function: tiền tố chung với chính mình'],
         `<p class="y-chinh">🎯 Z-function: <code>z[i]</code> is the length of the longest common prefix of <code>s</code> and <code>s[i..]</code>, computed in O(n) by reusing the rightmost window <code>[l, r)</code> already matched.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -33569,7 +33569,7 @@ edge: no repeat "abcd" -&gt; z = [0, 0, 0, 0]</div>
 <p>3000 chuỗi nhị phân ngẫu nhiên, Z-function O(n) so với vét cạn O(n²): <b>PASS</b>. Ca biên: rỗng → [], "aaaa" → [0,3,2,1], "abcd" (không lặp) → toàn 0.</p>
 <p class="meo">🧠 Z-function và bảng thất bại của KMP (bài 8) giải các bài chồng lấn nhau từ góc khác nhau — Z thường dễ lập luận hơn cho câu hỏi "chuỗi này có tiền tố lặp lại không".</p>
 <div class="pitfall">Quên cập nhật cửa sổ [l, r) khi <code>z[i]</code> tính được vượt quá r làm các vị trí sau dùng lại một cửa sổ không còn đúng — luôn cập nhật l, r cùng nhau.</div>`],
-      [12, 'String.indexOf và độ phức tạp thực tế',
+      [12, ['String.indexOf and its real complexity', 'String.indexOf và độ phức tạp thực tế'],
         `<p class="y-chinh">🎯 <code>String.indexOf</code> and a hand-written brute force are the SAME complexity class (O(n·m) worst case) — the JDK is just a tuned constant, not a smarter algorithm.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -33702,7 +33702,7 @@ edge: empty pattern -&gt; 0</div>
 <p>2000 ca ngẫu nhiên, <code>indexOf</code> khớp bản vét cạn của tôi: <b>PASS</b>. Đề phỏng vấn "cài strStr()" muốn thấy KMP hoặc Rabin–Karp, không phải "vì Java đã có sẵn indexOf()".</p>
 <p class="meo">🧠 Trên input đối kháng (nhiều chữ a, rồi lệch đúng ở cuối), cả quét ngây thơ lẫn <code>indexOf</code> đều tụt về O(n·m) — đo được hơn 2 giây ở n=200.001, m=50.001.</p>
 <div class="pitfall">"Chạy nhanh trong thực tế" không phải cùng một khẳng định với "nó là O(n+m)" — luôn nói độ phức tạp xấu nhất riêng với hằng số đo được.</div>`],
-      [13, 'StringBuilder và nối chuỗi "+" trong vòng lặp',
+      [13, ['StringBuilder, and joining strings with "+" in a loop', 'StringBuilder và nối chuỗi "+" trong vòng lặp'],
         `<p class="y-chinh">🎯 <code>String</code> is immutable: <code>s += x</code> inside a loop allocates a NEW String every iteration, making the total cost O(n^2); <code>StringBuilder</code> keeps one growable buffer, amortized O(n).</p>
 <pre><code class="language-java">public class StringBuilderVsConcat {
     // WRONG for a loop: String is immutable, so s += x allocates a NEW String each time
@@ -33827,7 +33827,7 @@ edge: n=0 -&gt; concat="", builder=""</div>
 <p>n tăng 20 lần (5.000→100.000) làm "+" chậm đi ~48 lần (bậc hai, O(n²)), trong khi StringBuilder gần như không đổi (amortized O(n)). Với n=4, <code>+=</code> cấp 5 đối tượng String (n+1, kể cả "" ban đầu).</p>
 <p class="meo">🧠 Mọi vòng lặp dựng chuỗi ⇒ <code>StringBuilder</code>, không bao giờ <code>+=</code> — đây là luật không có ngoại lệ bên trong vòng lặp.</p>
 <div class="pitfall">"+" vẫn ổn NGOÀI vòng lặp (<code>a + b + c</code> trên chuỗi cố định) — vấn đề nằm cụ thể ở việc nối lại nhiều lần bên trong các lượt lặp.</div>`],
-      [14, 'Palindrome: mở rộng từ tâm',
+      [14, ['Palindromes: expand from the centre', 'Palindrome: mở rộng từ tâm'],
         `<p class="y-chinh">🎯 Longest palindromic substring: try all 2n−1 centers (n single-character centers for odd length, n−1 boundary centers for even length) and expand outward while characters match — O(n²) total, O(1) memory.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -33972,7 +33972,7 @@ edge: all same "aaaa" -&gt; "aaaa"</div>
 <p>Nối deck ⭐ CS.4 (dãy con): đây KHÔNG phải quy hoạch động — mỗi tâm chỉ cần O(1) bộ nhớ thêm, không có bảng DP.</p>
 <p class="meo">🧠 "Chuỗi con đối xứng dài nhất" ⇒ mở rộng từ mọi tâm là cách O(n²) đúng và đơn giản nhất; thuật toán Manacher đạt O(n) nhưng hiếm khi bị đòi hỏi khi phỏng vấn.</p>
 <div class="pitfall">Quên tâm độ dài chẵn (ranh giới giữa hai ký tự) làm bỏ sót đáp án như "bb" trong "cbbd" — luôn thử CẢ tâm lẻ lẫn tâm chẵn.</div>`],
-      [15, 'Đảo thứ tự từ trong câu',
+      [15, ['Reversing the words of a sentence', 'Đảo thứ tự từ trong câu'],
         `<p class="y-chinh">🎯 Reversing the words in a sentence: split on runs of whitespace, walk the word list backward, join with single spaces — handles leading/trailing/repeated spaces correctly.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -34160,7 +34160,7 @@ const L_cs9_2 = {
 </table>`),
     walkHead('cs9', 16, 24),
     walk('cs9', [
-      [16, 'Biểu diễn nhị phân và bù hai',
+      [16, ['Binary representation and two\'s complement', 'Biểu diễn nhị phân và bù hai'],
         `<p class="y-chinh">🎯 Java's int uses two's complement: <code>-x = ~x + 1</code> (flip every bit, then add 1); <code>&gt;&gt;</code> sign-extends (keeps the sign), <code>&gt;&gt;&gt;</code> fills with 0 (always non-negative result).</p>
 <pre><code class="language-java">public class BinaryRepr {
     public static void main(String[] args) {
@@ -34271,7 +34271,7 @@ Math.abs(Integer.MIN_VALUE) = -2147483648 -- classic bit-trick trap</div>
 </ul>
 <p class="meo">🧠 <code>&gt;&gt;</code> = dịch số học (giữ dấu, giống chia có dấu); <code>&gt;&gt;&gt;</code> = dịch logic (điền 0, coi các bit như không dấu) — lẫn lộn hai cái trên số âm là lỗi kinh điển.</p>
 <div class="pitfall"><code>Math.abs(Integer.MIN_VALUE)</code> trả về chính <code>Integer.MIN_VALUE</code> (vẫn âm!) do tràn số — một giá trị người phỏng vấn mong bạn BIẾT sẵn, không phải suy ra tại chỗ.</div>`],
-      [17, 'AND · OR · XOR · NOT · dịch bit',
+      [17, ['AND · OR · XOR · NOT · bit shifts', 'AND · OR · XOR · NOT · dịch bit'],
         `<p class="y-chinh">🎯 Four bitwise operators and two shifts cover almost every bit trick: AND (both 1), OR (either 1), XOR (differ), NOT (flip all), <code>&lt;&lt;</code>/<code>&gt;&gt;</code> (fast multiply/divide by a power of two).</p>
 <pre><code class="language-java">public class BitOps {
     public static void main(String[] args) {
@@ -34386,7 +34386,7 @@ shift by 32 on int wraps (only low 5 bits of the shift amount count): 1 &lt;&lt;
 <p><code>a &amp; 1</code> kiểm chẵn/lẻ (7&amp;1=1 lẻ, 8&amp;1=0 chẵn); lượng dịch trên một <code>int</code> chỉ dùng 5 bit thấp của nó — <code>1 &lt;&lt; 32</code> bằng <code>1 &lt;&lt; 0</code>, không phải 0.</p>
 <p class="meo">🧠 Dịch trái k = nhân 2ᵏ (nhanh); dịch phải k = chia 2ᵏ, nhưng LÀM TRÒN VỀ −∞ — khác với <code>/</code> nguyên trên số âm.</p>
 <div class="pitfall"><code>1 &lt;&lt; 32</code> không dịch hết bit ra thành 0 — Java chỉ lấy 5 bit thấp của lượng dịch cho <code>int</code> (6 bit cho <code>long</code>), nên nó âm thầm thành <code>1 &lt;&lt; 0 = 1</code>.</div>`],
-      [18, 'Kiểm tra · bật · tắt · đảo bit thứ k',
+      [18, ['Test · set · clear · flip bit k', 'Kiểm tra · bật · tắt · đảo bit thứ k'],
         `<p class="y-chinh">🎯 Four one-line building blocks for every bitmask problem: <code>isSet</code>, <code>set</code>, <code>clear</code>, <code>toggle</code> — all built from <code>1 &lt;&lt; k</code> and one of AND/OR/XOR.</p>
 <pre><code class="language-java">public class KthBitOps {
     static boolean isSet(int n, int k) { return ((n &gt;&gt; k) &amp; 1) == 1; }
@@ -34495,7 +34495,7 @@ edge: clear a bit that is already 0 -&gt; clear(0b100,0)=4 (unchanged)</div>
 <p>5000 cặp (n, k) ngẫu nhiên, so với cách đọc từ chuỗi bit tham chiếu: <b>PASS</b>.</p>
 <p class="meo">🧠 Thuộc lòng bốn dòng này — mọi bài bitmask-DP, liệt kê tập con, hay cờ trạng thái trong deck này (và deck ⭐ CS.6) đều dựng từ chúng.</p>
 <div class="pitfall"><code>clear(n, k)</code> mà quên dấu <code>~</code> (viết <code>n &amp; (1 &lt;&lt; k)</code>) làm ngược lại việc xoá — nó CÔ LẬP bit đó thay vì xoá đi.</div>`],
-      [19, 'n AND (n−1): xoá bit 1 thấp nhất',
+      [19, ['n AND (n−1): clear the lowest 1 bit', 'n AND (n−1): xoá bit 1 thấp nhất'],
         `<p class="y-chinh">🎯 <code>n &amp; (n-1)</code> clears exactly the lowest set bit of <code>n</code> — the single most useful bit identity, used to test powers of two and to count set bits.</p>
 <pre><code class="language-java">public class LowestBit {
     static int clearLowestSetBit(int n) { return n &amp; (n - 1); }
@@ -34626,7 +34626,7 @@ n=101101: clearing lowest bit repeatedly took 4 steps to reach 0 == number of 1-
 <p>n có ĐÚNG MỘT bit 1 ⇔ <code>n &amp; (n-1)</code> xoá bit đó và còn lại 0 ⇔ n là luỹ thừa của 2 (với n &gt; 0). 5000 số ngẫu nhiên so với <code>bitCount == 1</code>: <b>PASS</b>.</p>
 <p class="meo">🧠 Lặp "xoá bit thấp nhất" tới khi về 0 tốn đúng <code>bitCount(n)</code> bước — đây chính là hạt giống của thuật toán Kernighan (slide sau).</p>
 <div class="pitfall"><code>isPowerOfTwo</code> phải kiểm <code>n &gt; 0</code> trước: <code>n &amp; (n-1) == 0</code> cũng đúng với <code>n == 0</code>, mà 0 không phải luỹ thừa của 2.</div>`],
-      [20, 'Đếm bit 1: Integer.bitCount và Kernighan',
+      [20, ['Counting 1 bits: Integer.bitCount and Kernighan', 'Đếm bit 1: Integer.bitCount và Kernighan'],
         `<p class="y-chinh">🎯 The naive way always loops 32 times per number; Kernighan's trick (<code>n &amp;= n-1</code> repeatedly) loops exactly once per SET bit, and <code>Integer.bitCount</code> (a CPU instruction) beats both.</p>
 <pre><code class="language-java">public class CountBits {
     // naive: shift and test each of 32 bits
@@ -34713,7 +34713,7 @@ n=1000000000000000000000000000001 (only 2 bits set): naive always loops 32 times
 <p>20.000 số nguyên ngẫu nhiên, cả ba cách luôn ra cùng kết quả: <b>PASS</b>. Với số chỉ có 2 bit 1, vòng lặp ngây thơ vẫn chạy 32 lần, nhưng Kernighan chỉ chạy <b>2</b>.</p>
 <p class="meo">🧠 Dùng <code>Integer.bitCount</code> khi chỉ cần kết quả; viết vòng lặp Kernighan khi người phỏng vấn cụ thể yêu cầu tự cài, không dùng hàm có sẵn.</p>
 <div class="pitfall">Chi phí của vòng lặp ngây thơ KHÔNG phụ thuộc số bit 1 — luôn là O(32); chỉ bản Kernighan mới có chi phí tỉ lệ với số bit 1.</div>`],
-      [21, 'Mẹo XOR: số lẻ, hoán đổi, số thiếu',
+      [21, ['XOR tricks: the odd one out, swapping, the missing number', 'Mẹo XOR: số lẻ, hoán đổi, số thiếu'],
         `<p class="y-chinh">🎯 Every XOR trick relies on two identities: <code>x ^ x = 0</code> and <code>x ^ 0 = x</code> — matching pairs cancel out, leaving only the odd one, the missing one, or the swapped values.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -34862,7 +34862,7 @@ missingNumber([0,1]) (range 0..2) &nbsp;&nbsp;&nbsp;= 2<br>
 <p>3000 ca ngẫu nhiên mỗi loại (số xuất hiện một lần, số thiếu): cả hai <b>PASS</b>.</p>
 <p class="meo">🧠 "Mọi phần tử xuất hiện hai lần/số chẵn lần trừ một" là dấu hiệu phỏng vấn của XOR — luôn thử nó trước khi nghĩ tới HashMap.</p>
 <div class="pitfall">Mẹo XOR-swap BẮT BUỘC phải chốt <code>i == j</code> — thiếu chốt này, hoán đổi một phần tử với chính nó sẽ xoá nó về 0.</div>`],
-      [22, 'Bitmask liệt kê tất cả tập con',
+      [22, ['A bitmask lists all subsets', 'Bitmask liệt kê tất cả tập con'],
         `<p class="y-chinh">🎯 Every mask from 0 to 2ⁿ−1 represents exactly one subset: bit i set means "include a[i]" — the same 2ⁿ leaves as backtracking (deck ⭐ CS.6), written without recursion.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -35009,7 +35009,7 @@ complexity: O(2^n * n) to build all subsets and read their bits; n=20 -&gt; 1048
 <p>Liệt kê bằng bitmask và bằng quay lui cho ra ĐÚNG CÙNG một tập các tập con (so như tập hợp của tập hợp): <b>PASS</b>.</p>
 <p class="meo">🧠 O(2ⁿ·n): n=20 cho hơn một triệu mask (còn ổn); n=30 cho hơn một tỉ (quá chậm) — liệt kê bằng bitmask chỉ dùng khi n nhỏ (khoảng ≤ 20).</p>
 <div class="pitfall">Liệt kê bằng bitmask và quay lui (deck ⭐ CS.6) duyệt CÙNG một không gian tìm kiếm — chọn cái nào chỉ là chuyện hình dạng code (lặp so với đệ quy), không phải độ phức tạp khác nhau.</div>`],
-      [23, 'Cờ trạng thái bằng bit: quyền đọc/ghi/thực thi',
+      [23, ['Status flags as bits: read/write/execute permissions', 'Cờ trạng thái bằng bit: quyền đọc/ghi/thực thi'],
         `<p class="y-chinh">🎯 Several independent booleans can be packed into one int, each as a separate bit — grant/revoke/check are all O(1) bitwise operations, the same idea Unix file permissions use.</p>
 <pre><code class="language-java">public class PermissionFlags {
     static final int READ = 1, WRITE = 2, EXECUTE = 4; // 001, 010, 100 -- independent bits
@@ -35120,7 +35120,7 @@ files with READ set: 3 out of 4</div>
 <p>Đây đúng là cách Unix lưu quyền file (chmod 754 = rwxr-xr--, mỗi nhóm 3 bit) và cách nhiều thư viện Java gộp cờ cấu hình (ví dụ <code>Pattern.CASE_INSENSITIVE | Pattern.MULTILINE</code>).</p>
 <p class="meo">🧠 "Nhiều cài đặt bật/tắt độc lập" ⇒ một int với mỗi cài đặt là một bit luỹ thừa 2, gộp bằng OR, kiểm bằng AND, thu hồi bằng <code>AND NOT</code>.</p>
 <div class="pitfall">Các hằng số cờ phải là luỹ thừa 2 KHÁC NHAU (1, 2, 4, 8…) — dùng 1, 2, 3 thay vì 1, 2, 4 làm tổ hợp mơ hồ (3 có thể là "giá trị cờ 3" hoặc "cờ 1 và 2 gộp lại").</div>`],
-      [24, 'Nhận dạng bài và tổng kết độ phức tạp',
+      [24, ['Recognising the problem type, and a complexity summary', 'Nhận dạng bài và tổng kết độ phức tạp'],
         `<p class="y-chinh">🎯 Eight recognition cues collected from this whole deck: what a question's wording tells you about which technique to reach for.</p>
 <table>
 <thead><tr><th>Question wording</th><th>Reach for</th><th>Example</th></tr></thead>
@@ -36253,14 +36253,14 @@ const L_cs10_1 = {
 </table>`),
     walkHead('cs10', 1, 11),
     walk('cs10', [
-      [1, 'Thiết kế cấu trúc dữ liệu và phỏng vấn thuật toán',
+      [1, ['Data structure design and algorithm interviews', 'Thiết kế cấu trúc dữ liệu và phỏng vấn thuật toán'],
         `<p class="y-chinh">🎯 Cover slide: the closing deck — designing data structures, how the Java Collections work inside, the 14 interview patterns, how to present an answer, and a practice plan.</p>
 <p>Part 1 (slides 1–11) is the design questions. Part 2 (slides 12–25) opens the Java Collections you use every day, then turns everything learned in ⭐ CS.1–CS.9 into a checklist for interviews.</p>
 <p class="meo">🧠 One sentence to remember: "each operation has a cost — pick the structure that makes the expensive one cheap, and add a second structure when one is not enough".</p>`,
         `<p class="y-chinh">🎯 Slide bìa: deck tổng kết — thiết kế cấu trúc dữ liệu, Java Collections bên trong hoạt động thế nào, 14 mẫu (pattern) phỏng vấn, cách trình bày lời giải, và lộ trình luyện.</p>
 <p>Phần 1 (slide 1–11) là các câu thiết kế. Phần 2 (slide 12–25) mở các lớp Java Collections bạn dùng hằng ngày, rồi biến mọi thứ đã học ở ⭐ CS.1–CS.9 thành một danh sách kiểm cho buổi phỏng vấn.</p>
 <p class="meo">🧠 Một câu cần nhớ: "mỗi thao tác có một cái giá — chọn cấu trúc làm cho thao tác đắt trở nên rẻ, và thêm cấu trúc thứ hai khi một cái là chưa đủ".</p>`],
-      [2, 'Bản đồ deck tổng kết',
+      [2, ['The map of this summary deck', 'Bản đồ deck tổng kết'],
         `<p class="y-chinh">🎯 The deck has five parts: design (3–11), Java Collections internals (12–17), the 14 patterns (18–20), presenting in an interview (21–23) and practice (24–25).</p>
 <table>
 <thead><tr><th>Part</th><th>Slides</th><th>Question it answers</th></tr></thead>
@@ -36293,7 +36293,7 @@ const L_cs10_1 = {
 <li>Mỗi mẫu đều chỉ về deck đã giảng nó, nên deck này cũng là mục lục của ⭐ CS.1–CS.9.</li>
 </ul>
 <p class="meo">🧠 Thấy chữ "thiết kế …" thì viết các thao tác thành một cột và chi phí yêu cầu bên cạnh — cấu trúc còn thiếu sẽ lộ ra.</p>`],
-      [3, 'LRU cache HashMap và danh sách liên kết đôi',
+      [3, ['LRU cache: a HashMap and a doubly linked list', 'LRU cache HashMap và danh sách liên kết đôi'],
         `<p class="y-chinh">🎯 An LRU (least recently used) cache evicts the entry unused for the longest time; to make both get and put O(1) you need a HashMap (find a key) AND a doubly linked list (keep the recency order).</p>
 <table>
 <thead><tr><th>Only …</th><th>Gives</th><th>Fails at</th></tr></thead>
@@ -36330,7 +36330,7 @@ const L_cs10_1 = {
 </ul>
 <p class="meo">🧠 "Tra O(1) + thứ tự O(1)" ⇒ HashMap trỏ VÀO một danh sách liên kết. Cùng ý này cho ra LFU, sổ lệnh, cấu trúc "mọi thao tác O(1)".</p>
 <div class="pitfall">Lưu khoá → giá trị trong map rồi đi tìm nút trong danh sách là quay về O(n) — cả cái hay nằm ở chỗ map trỏ thẳng tới nút.</div>`],
-      [4, 'LRU tự cài code và vết chạy',
+      [4, ['Writing LRU yourself, with a trace', 'LRU tự cài code và vết chạy'],
         `<p class="y-chinh">🎯 get = look up, move the node to the front; put = update-and-move if the key exists, otherwise evict the tail when full and insert at the front — four pointer changes per move, all O(1).</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -36491,7 +36491,7 @@ PASS 2000 random runs (capacity 1..4, 60 ops) vs a recency list</div>
 </ul>
 <p class="meo">🧠 Viết <code>unlink</code> và <code>addFront</code> trước; get và put khi đó mỗi hàm chỉ ba dòng.</p>
 <div class="pitfall">Hai lỗi kinh điển: put một khoá ĐÃ CÓ mà vẫn đuổi người khác (cỡ đâu có tăng), và quên <code>map.remove(old.key)</code> sau khi gỡ nút đuôi (map còn trỏ vào một nút đã chết).</div>`],
-      [5, 'LRU bằng LinkedHashMap accessOrder true',
+      [5, ['LRU with LinkedHashMap, accessOrder true', 'LRU bằng LinkedHashMap accessOrder true'],
         `<p class="y-chinh">🎯 Java already has HashMap + doubly linked list: LinkedHashMap. With <code>accessOrder = true</code> every get/put moves the entry to the end, and overriding <code>removeEldestEntry</code> evicts the eldest — an LRU cache in ten lines.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -36622,7 +36622,7 @@ PASS 2000 random runs vs a recency list (order checked after every op)</div>
 </ul>
 <p class="meo">🧠 Ba tham số: <code>(16, 0.75f, true)</code> — dung lượng, hệ số tải, thứ tự theo TRUY CẬP.</p>
 <div class="pitfall">Quên tham số thứ ba là âm thầm thành cache FIFO: không lỗi gì, chỉ đuổi nhầm khoá.</div>`],
-      [6, 'LFU cache đuổi phần tử ít dùng nhất',
+      [6, ['LFU cache: evict the least frequently used element', 'LFU cache đuổi phần tử ít dùng nhất'],
         `<p class="y-chinh">🎯 An LFU (least frequently used) cache evicts the key used the fewest times, breaking ties by least recent use; three maps and one integer <code>minFreq</code> make every operation O(1).</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -36805,7 +36805,7 @@ PASS 2000 random runs (capacity 0..3) vs scanning for (min freq, oldest use)</di
 </ul>
 <p class="meo">🧠 LFU = "LRU bên trong mỗi nhóm tần suất" + minFreq. LinkedHashSet chính là danh sách LRU nhỏ của từng nhóm.</p>
 <div class="pitfall">Sức chứa 0 phải bỏ qua mọi put (chương trình có kiểm). Và put vào khoá đã có cũng tính là một lần dùng — phải tăng tần suất.</div>`],
-      [7, 'Min-stack và hàng đợi bằng hai ngăn xếp',
+      [7, ['Min-stack, and a queue made of two stacks', 'Min-stack và hàng đợi bằng hai ngăn xếp'],
         `<p class="y-chinh">🎯 A min-stack keeps a second stack with the minimum at each depth, so min() is O(1); a queue made of two stacks is O(1) amortized because each element is poured from "in" to "out" at most once.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -36958,7 +36958,7 @@ queue: 100000 ops, 66729 adds, total pours 43400, worst single poll poured 21712
 </ul>
 <p class="meo">🧠 "Chỉ đổ khi out rỗng" — một luật duy nhất mà cho cả thứ tự đúng lẫn chi phí khấu hao O(1).</p>
 <div class="pitfall">Đổ khi out còn phần tử là đặt phần tử mới đè lên phần tử cũ — hàng đợi trả ra sai thứ tự.</div>`],
-      [8, 'RandomizedSet insert remove getRandom đều O(1)',
+      [8, ['RandomizedSet: insert, remove and getRandom all O(1)', 'RandomizedSet insert remove getRandom đều O(1)'],
         `<p class="y-chinh">🎯 Keep the values in an ArrayList (random pick by index) and a HashMap value → index; to delete in O(1), move the LAST element into the hole and remove the last slot.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -37095,7 +37095,7 @@ PASS 1000 random runs vs HashSet (index map checked after every op)</div>
 </ul>
 <p class="meo">🧠 "Xoá khỏi mảng trong O(1) khi không cần giữ thứ tự" = đổi với phần tử cuối, bỏ phần tử cuối.</p>
 <div class="pitfall">Thứ tự hai lần sửa map: <code>pos.put(last, i)</code> RỒI MỚI <code>pos.remove(x)</code>. Làm ngược lại thì khi x chính là phần tử cuối, x bị thêm lại vào map và tập bị hỏng.</div>`],
-      [9, 'Trung vị của luồng dữ liệu bằng hai heap',
+      [9, ['The median of a data stream with two heaps', 'Trung vị của luồng dữ liệu bằng hai heap'],
         `<p class="y-chinh">🎯 Split the numbers seen so far into a max-heap <code>lo</code> (smaller half) and a min-heap <code>hi</code> (larger half), keeping |lo| = |hi| or |hi| + 1; the median is then read from the tops in O(1), and each add is O(log n).</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -37232,7 +37232,7 @@ PASS 500 streams x 60 numbers (duplicates, negatives, any int) vs sorting</div>
 </ul>
 <p class="meo">🧠 "Trung vị / phần tử giữa của một tập đang thay đổi" ⇒ hai heap quay mặt vào nhau. Cùng mẹo này giải "trung vị cửa sổ trượt" với xoá lười.</p>
 <div class="pitfall"><code>(lo.peek() + hi.peek()) / 2</code> bằng int sẽ tràn (MAX và MAX − 2 ra số âm) và mất phần .5. Ép sang long rồi chia cho 2.0.</div>`],
-      [10, 'Iterator phẳng hoá danh sách lồng nhau',
+      [10, ['An iterator that flattens nested lists', 'Iterator phẳng hoá danh sách lồng nhau'],
         `<p class="y-chinh">🎯 To iterate the integers of a nested list lazily, keep a stack of iterators (one per open level) and let hasNext() do the work: skip finished levels, open sub-lists, stop at the next integer.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -37361,7 +37361,7 @@ ngăn xếp iterator khi đi tìm từng số:
 </ul>
 <p class="meo">🧠 Cùng dáng: iterator BST (ngăn xếp nhánh trái, ⭐ CS.7), iterator vector 2D, peeking iterator. Câu "iterator" = chuyển trạng thái của vòng lặp thành các trường (field).</p>
 <div class="pitfall">hasNext chỉ hỏi <code>it.hasNext()</code> sẽ trả true với <code>[[[]]]</code> dù không còn số nào — next() khi đó sập. hasNext phải thật sự tìm ra số kế tiếp.</div>`],
-      [11, 'Hit counter và rate limiter cửa sổ trượt',
+      [11, ['Hit counter and sliding-window rate limiter', 'Hit counter và rate limiter cửa sổ trượt'],
         `<p class="y-chinh">🎯 A sliding-window log keeps the timestamps of the last w seconds in a deque; each call drops the old ones from the front, so "at most limit requests in any window (t − w, t]" is enforced exactly, in O(1) amortized.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -37547,7 +37547,7 @@ const L_cs10_2 = {
 </table>`),
     walkHead('cs10', 12, 25),
     walk('cs10', [
-      [12, 'HashMap bên trong bucket hệ số tải 0,75 resize ×2',
+      [12, ['Inside HashMap: buckets, load factor 0.75, resize ×2', 'HashMap bên trong bucket hệ số tải 0,75 resize ×2'],
         `<p class="y-chinh">🎯 HashMap is an array of buckets whose length is a power of two; the bucket is <code>(h ^ (h &gt;&gt;&gt; 16)) &amp; (length − 1)</code>, and when size exceeds length × 0.75 the array doubles — which you can see as a change in iteration order.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -37650,7 +37650,7 @@ map {Aa=1, BB=2} &nbsp;size 2</div>
 </ul>
 <p class="meo">🧠 Thứ tự duyệt HashMap = thứ tự bucket, và có thể đổi sau bất kỳ lần put nào. Cần thứ tự? LinkedHashMap (thứ tự chèn) hoặc TreeMap (đã sắp).</p>
 <div class="pitfall">Viết test hay in kết quả phụ thuộc thứ tự HashMap: hôm nay qua, mai bảng nới ra hoặc đổi JDK là hỏng.</div>`],
-      [13, 'Treeify bucket ≥ 8 và bảng ≥ 64 thành cây đỏ-đen',
+      [13, ['Treeify: a bucket ≥ 8 and a table ≥ 64 become a red-black tree', 'Treeify bucket ≥ 8 và bảng ≥ 64 thành cây đỏ-đen'],
         `<p class="y-chinh">🎯 Since Java 8 a bucket that reaches 8 nodes becomes a red-black tree — but only if the table has at least 64 buckets; a smaller table is resized instead. With Comparable keys that turns a worst-case O(n) lookup into O(log n).</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -37767,7 +37767,7 @@ keys 0,16,..,128 (9 keys) iteration [0, 32, 64, 96, 128, 16, 48, 80, 112]<br>
 </ul>
 <p class="meo">🧠 Treeify là lưới an toàn trước hashCode tệ và tấn công va chạm băm, không phải lý do để viết hashCode tệ.</p>
 <div class="pitfall">Nói "bucket quá 8 phần tử là luôn thành cây" là sai: bảng còn phải ≥ 64, output cho thấy điều đó trực tiếp.</div>`],
-      [14, 'ArrayList tăng ×1,5 ArrayDeque so với LinkedList',
+      [14, ['ArrayList grows ×1.5; ArrayDeque against LinkedList', 'ArrayList tăng ×1,5 ArrayDeque so với LinkedList'],
         `<p class="y-chinh">🎯 ArrayList grows its array by ×1.5 when full, which makes add-at-end O(1) amortized; for stacks and queues use ArrayDeque, not Stack or LinkedList, and never index into a LinkedList in a loop.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -37862,7 +37862,7 @@ get(3): LinkedList 9 (walks the nodes) &nbsp;&nbsp;ArrayList 9 (index into array
 </table>
 <p class="meo">🧠 "Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;();" là ngăn xếp VÀ hàng đợi mặc định khi phỏng vấn Java.</p>
 <div class="pitfall"><code>for (int i = 0; i &lt; list.size(); i++) list.get(i)</code> trên LinkedList là O(n²). Dùng for-each hoặc iterator.</div>`],
-      [15, 'PriorityQueue và TreeMap bên trong',
+      [15, ['Inside PriorityQueue and TreeMap', 'PriorityQueue và TreeMap bên trong'],
         `<p class="y-chinh">🎯 PriorityQueue is a binary heap stored in an array (children of i at 2i + 1, 2i + 2), so printing or iterating it shows the heap array, not sorted order; TreeMap is the red-black tree of lesson A.1 and iterates in key order.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -37957,7 +37957,7 @@ TreeMap (red-black tree) iterates sorted: [1, 2, 3, 5, 8, 9] &nbsp;first 1 last 
 </ul>
 <p class="meo">🧠 In PriorityQueue ra thấy "chưa sắp"? Đúng rồi — chỉ đỉnh là được bảo đảm.</p>
 <div class="pitfall">Sửa trường của một đối tượng đang nằm trong PriorityQueue không làm heap tự sắp lại — phải lấy ra, sửa, rồi thêm lại.</div>`],
-      [16, 'Bảng độ phức tạp Java Collections',
+      [16, ['The complexity table of Java Collections', 'Bảng độ phức tạp Java Collections'],
         `<p class="y-chinh">🎯 Know the cost of every collection call you write: when an interviewer asks for the complexity of your code, library calls count too.</p>
 <table>
 <thead><tr><th>Structure</th><th>get(i) / top</th><th>Add</th><th>Remove</th><th>contains</th><th>Inside</th></tr></thead>
@@ -37998,7 +37998,7 @@ TreeMap (red-black tree) iterates sorted: [1, 2, 3, 5, 8, 9] &nbsp;first 1 last 
 </ul>
 <p class="meo">🧠 Trước khi nói to "O(n)", đọc lại thân vòng lặp và hỏi từng lời gọi: "cái này có O(1) không?".</p>
 <div class="pitfall">"HashMap là O(1)" mà không kèm "trung bình" là câu trả lời sẽ bị hỏi vặn — nói trung bình và nêu trường hợp xấu nhất.</div>`],
-      [17, 'Comparator và bẫy tràn số khi so bằng phép trừ',
+      [17, ['Comparator, and the overflow trap of comparing by subtraction', 'Comparator và bẫy tràn số khi so bằng phép trừ'],
         `<p class="y-chinh">🎯 Never write a comparator as <code>x - y</code>: for large values of opposite signs the subtraction overflows and the sign flips; use <code>Integer.compare</code>, <code>Long.compare</code>, <code>Double.compare</code> or <code>Comparator.comparing…</code>.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -38067,7 +38067,7 @@ by length, then Z..A: [fig, pear, kiwi, date, apple, banana]<br>
 </ul>
 <p class="meo">🧠 Comparator: không bao giờ trừ. Đối tượng Integer: không bao giờ ==.</p>
 <div class="pitfall"><code>Integer a = 128, b = 128; a == b</code> là false: == so tham chiếu và chỉ −128..127 được cache (127 == 127 là true trong output). Dùng <code>equals</code> hoặc mở hộp về int.</div>`],
-      [18, '14 mẫu phỏng vấn 1/2 mảng chuỗi tìm kiếm đồ thị',
+      [18, ['14 interview patterns 1/2: arrays, strings, searching, graphs', '14 mẫu phỏng vấn 1/2 mảng chuỗi tìm kiếm đồ thị'],
         `<p class="y-chinh">🎯 Patterns 1–7 cover arrays, strings, searching and graphs; each has recognisable words in the problem statement and a deck where it was taught.</p>
 <table>
 <thead><tr><th>#</th><th>Pattern</th><th>Signal in the problem</th><th>Taught in</th></tr></thead>
@@ -38106,7 +38106,7 @@ by length, then Z..A: [fig, pear, kiwi, date, apple, banana]<br>
 </ul>
 <p class="meo">🧠 Liên tiếp ⇒ cửa sổ hoặc tổng tiền tố. "Với giá trị x có làm được không?" đơn điệu theo x ⇒ tìm nhị phân trên x.</p>
 <div class="pitfall">Cửa sổ trượt cần điều kiện vẫn đúng khi co cửa sổ lại — có số âm thì "tổng ≤ k" mất tính chất đó, phải dùng tổng tiền tố.</div>`],
-      [19, '14 mẫu phỏng vấn 2/2 heap quay lui DP trie bit',
+      [19, ['14 interview patterns 2/2: heaps, backtracking, DP, tries, bits', '14 mẫu phỏng vấn 2/2 heap quay lui DP trie bit'],
         `<p class="y-chinh">🎯 Patterns 8–14: heap / top-k, monotonic stack, backtracking, dynamic programming, greedy, Trie and bit manipulation — plus two helpers that appear everywhere: a HashMap "seen / count" and fast-slow pointers.</p>
 <table>
 <thead><tr><th>#</th><th>Pattern</th><th>Signal in the problem</th><th>Taught in</th></tr></thead>
@@ -38145,7 +38145,7 @@ by length, then Z..A: [fig, pear, kiwi, date, apple, banana]<br>
 </ul>
 <p class="meo">🧠 "Mọi" ⇒ quay lui; "bao nhiêu / tốt nhất" ⇒ DP; "tốt nhất, và có vẻ một luật đơn giản là đủ" ⇒ thử tham lam nhưng tìm phản ví dụ (⭐ CS.5).</p>
 <div class="pitfall">Chọn tham lam vì nó qua ví dụ mẫu — tham lam cần một lập luận (đổi chỗ) hoặc so với vét cạn; không có thì dùng DP.</div>`],
-      [20, 'Đọc đề nghĩ tới gì ràng buộc n và từ khoá',
+      [20, ['Reading the problem: what the limit on n and the keywords suggest', 'Đọc đề nghĩ tới gì ràng buộc n và từ khoá'],
         `<p class="y-chinh">🎯 The size limit of n tells you the complexity the author expects, and the key words tell you the pattern — read both before thinking about code.</p>
 <table>
 <thead><tr><th>Limit</th><th>Allowed</th><th>Usually</th></tr></thead>
@@ -38182,7 +38182,7 @@ by length, then Z..A: [fig, pear, kiwi, date, apple, banana]<br>
 </ul>
 <p class="meo">🧠 n ≤ 20 gần như là lời thú nhận: lời giải dự định là hàm mũ.</p>
 <div class="pitfall">Đề xuất O(n²) cho n = 10⁵ (10¹⁰ phép tính) — hỏi ràng buộc trước; người phỏng vấn không nói thì hỏi "n lớn cỡ nào ạ?".</div>`],
-      [21, 'Cách trình bày khi phỏng vấn 7 bước',
+      [21, ['Presenting in an interview: 7 steps', 'Cách trình bày khi phỏng vấn 7 bước'],
         `<p class="y-chinh">🎯 Present every problem in 7 steps: clarify, brute force with its cost, optimise, code cleanly, run an example by hand, test edge cases, analyse time and memory — out loud.</p>
 <table>
 <thead><tr><th>Step</th><th>What you say / do</th><th>Why it matters</th></tr></thead>
@@ -38213,7 +38213,7 @@ by length, then Z..A: [fig, pear, kiwi, date, apple, banana]<br>
 </table>
 <p class="meo">🧠 Hai ô đỏ trên slide — bước 2 và 5 — là hai bước ứng viên hay bỏ nhất, và cũng cứu họ nhiều nhất.</p>
 <div class="pitfall">Im lặng mười phút rồi nộp code đúng vẫn có thể trượt: người phỏng vấn chấm cách nghĩ và giao tiếp, không chỉ chương trình cuối cùng.</div>`],
-      [22, 'Ví dụ trọn 7 bước Two Sum',
+      [22, ['All 7 steps on one example: Two Sum', 'Ví dụ trọn 7 bước Two Sum'],
         `<p class="y-chinh">🎯 Two Sum through the 7 steps: clarify (indices, one element used once), brute force O(n²), optimise with a HashMap "have I seen target − a[j]?" to O(n), then dry-run and edge cases catch two real bugs.</p>
 <pre><code class="language-java">import java.util.*;
 
@@ -38348,7 +38348,7 @@ PASS 20000 random arrays (duplicates, negatives, empty) vs brute force</div>
 </ul>
 <p class="meo">🧠 Sắp xếp + hai con trỏ là bước giữa (O(n log n), thêm O(1) bộ nhớ) nhưng mất chỉ số gốc — nêu ra như một phương án khác.</p>
 <div class="pitfall">Thêm vào map trước khi tra, và tính target − a[j] bằng int: cả hai đều qua ví dụ mẫu và trượt ca biên.</div>`],
-      [23, 'Lỗi hay gặp và cách nói khi bí',
+      [23, ['Common mistakes, and what to say when you are stuck', 'Lỗi hay gặp và cách nói khi bí'],
         `<p class="y-chinh">🎯 Most failed interviews come from a handful of habits — coding at once, silence, forgotten edge cases — and being stuck is fine if you keep talking and use the hints.</p>
 <table>
 <thead><tr><th>Mistake</th><th>Replace with</th></tr></thead>
@@ -38391,7 +38391,7 @@ PASS 20000 random arrays (duplicates, negatives, empty) vs brute force</div>
 </ul>
 <p class="meo">🧠 Người phỏng vấn muốn tuyển bạn: mỗi câu bạn nói là thêm cho họ một lý do.</p>
 <div class="pitfall">Giả vờ biết: nói tự tin một độ phức tạp sai thì mất điểm hơn là nói "để em kiểm lại" rồi đếm.</div>`],
-      [24, 'Bộ đề luyện 22 bài và lộ trình 4 tuần',
+      [24, ['A practice set of 22 problems and a 4-week plan', 'Bộ đề luyện 22 bài và lộ trình 4 tuần'],
         `<p class="y-chinh">🎯 The exercises of this deck hold 22 selected LeetCode-style problems covering all patterns, each with a tested Java solution; practise them in four weekly blocks.</p>
 <table>
 <thead><tr><th>Week</th><th>Topics</th><th>Work</th></tr></thead>
@@ -38424,7 +38424,7 @@ PASS 20000 random arrays (duplicates, negatives, empty) vs brute force</div>
 </ul>
 <p class="meo">🧠 Làm lại một bài sau ba ngày dạy nhiều hơn đọc ba lời giải mới.</p>
 <div class="pitfall">Đọc lời giải mà không tự làm trước thì cảm giác rất năng suất nhưng gần như không đọng lại gì — luôn tự viết bản vét cạn trước khi xem.</div>`],
-      [25, 'Tóm tắt',
+      [25, ['Summary', 'Tóm tắt'],
         `<p class="y-chinh">🎯 Design = combine two structures; know what each collection costs inside; recognise the 14 patterns from the words and the limits; present in 7 steps, out loud.</p>
 <ul>
 <li>LRU = HashMap + doubly linked list (or LinkedHashMap with accessOrder); LFU adds frequency groups and minFreq.</li>

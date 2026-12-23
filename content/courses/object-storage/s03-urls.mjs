@@ -91,7 +91,7 @@ Signed URL:
 </div>
 
 <div class="pitfall">
-<p><strong>Trap — hardcode API endpoint URL trong DB.</strong> You store <code>https://xxx.r2.cloudflarestorage.com/...</code> in a URL column (illustrative — this repo has no <code>MediaFile</code> model; see "Measured" below for what it really stores). Later you change the custom domain or the R2 endpoint, and every stored URL breaks. The fix: store <em>key</em> only, build URL runtime.</p>
+<p><strong>Trap — hardcoding the API endpoint URL in the DB.</strong> You store <code>https://xxx.r2.cloudflarestorage.com/...</code> in a URL column (illustrative — this repo has no <code>MediaFile</code> model; see "Measured" below for what it really stores). Later you change the custom domain or the R2 endpoint, and every stored URL breaks. The fix: store <em>key</em> only, build URL runtime.</p>
 </div>
 
 <div class="callout">
@@ -468,7 +468,7 @@ Combo cho private user data:
 </code></pre>
 
 <div class="pitfall">
-<p><strong>Trap — set aggressive cache-control cho mutable content.</strong> An avatar cached for a year. The user changes it. A year later their friends still see the old one. The fix: either use a versioned URL, or cache briefly with a hash appended as a query string.</p>
+<p><strong>Trap — setting aggressive cache-control on mutable content.</strong> An avatar cached for a year. The user changes it. A year later their friends still see the old one. The fix: either use a versioned URL, or cache briefly with a hash appended as a query string.</p>
 </div>
 
 <div class="callout">
@@ -875,7 +875,7 @@ async function downloadLesson(req, res) {
 <div class="lz-step"><span class="lz-k">Long (7 days)</span><span class="lz-t">Share link with expiry</span><span class="lz-d">The SigV4 ceiling is 7 days (604,800 s — the SDK refuses 604,801, measured below). For &quot;share this file until Friday&quot; UX.</span></div>
 </div>
 
-<h3>Signed URL cho UPLOAD (presigned PUT)</h3>
+<h3>Signed URL for UPLOAD (presigned PUT)</h3>
 <pre><code class="language-ts">// Client can upload DIRECTLY to R2, bypassing your server
 import { PutObjectCommand } from '@aws-sdk/client-s3';
 
@@ -894,7 +894,7 @@ const url = await getSignedUrl(client, cmd, {
 </div>
 
 <div class="pitfall">
-<p><strong>Trap — cache signed URL trong DB.</strong> The signature expires. Cache it for 24 hours in the database and the URL is dead before the user clicks. Regenerate it per request.</p>
+<p><strong>Trap — caching a signed URL in the DB.</strong> The signature expires. Cache it for 24 hours in the database and the URL is dead before the user clicks. Regenerate it per request.</p>
 </div>
 
 <div class="callout">

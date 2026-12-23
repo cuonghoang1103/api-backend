@@ -7,6 +7,7 @@
  * Seed: node scripts/academy-seed-course.mjs --file ./content/academy/JPD113.mjs --apply
  */
 import { ganBoSung } from './jpd113/boSung.mjs';
+import { veKhoa } from '../courses/_chung/hai-thu-tieng.mjs';
 // Bổ sung 22/11/2026 (lộ trình Block 5, bản đồ tài nguyên, thẻ dẫn sang khoá Dekiru, đính chính syllabus 14469) — xem jpd113/boSung.mjs.
 const SPEC = {
   semester: { code: 'FPTU_Hola3', name: 'Kỳ 3', ordinal: 5 },
@@ -71,32 +72,32 @@ const SPEC = {
 <a class="link-card dl" href="https://drive.google.com/file/d/1MLvq1RWvAXTsVs8m36yyN4lOaRkJu9L4/view?usp=sharing" target="_blank" rel="noopener">
   <span class="lc-ico">📘</span>
   <span class="lc-body"><span class="lc-title">Dekiru Nihongo — Beginner (PDF)</span><span class="lc-sub">The main JPD113 textbook · 67.8 MB</span></span>
-  <span class="lc-cta">TẢI VỀ →</span>
+  <span class="lc-cta">DOWNLOAD →</span>
 </a>
 <a class="link-card dl" href="https://quizlet.com/vn/683127375/jpd113-bai-123-flash-cards/" target="_blank" rel="noopener">
   <span class="lc-ico">🃏</span>
   <span class="lc-body"><span class="lc-title">Quizlet — JPD113 vocabulary (lessons 1-2-3)</span><span class="lc-sub">The full vocabulary card set</span></span>
-  <span class="lc-cta">MỞ QUIZLET →</span>
+  <span class="lc-cta">OPEN QUIZLET →</span>
 </a>
 <a class="link-card dl" href="https://quizlet.com/vn/815088820/dekiru1_jpd113_v-flash-cards/" target="_blank" rel="noopener">
   <span class="lc-ico">🃏</span>
   <span class="lc-body"><span class="lc-title">Quizlet — Dekiru 1 verbs</span><span class="lc-sub">Verb conjugation cards</span></span>
-  <span class="lc-cta">MỞ QUIZLET →</span>
+  <span class="lc-cta">OPEN QUIZLET →</span>
 </a>
 <a class="link-card dl" href="https://quizlet.com/vn/815088142/dekiru1_jpd113_tro-tu-flash-cards/" target="_blank" rel="noopener">
   <span class="lc-ico">🃏</span>
-  <span class="lc-body"><span class="lc-title">Quizlet — Dekiru 1 particles</span><span class="lc-sub">Bộ thẻ は・が・を・に・で・へ…</span></span>
-  <span class="lc-cta">MỞ QUIZLET →</span>
+  <span class="lc-body"><span class="lc-title">Quizlet — Dekiru 1 particles</span><span class="lc-sub">Card set for は・が・を・に・で・へ…</span></span>
+  <span class="lc-cta">OPEN QUIZLET →</span>
 </a>
 <a class="link-card dl" href="https://thepkz.github.io/minthep-portfolio/blog/textblog-1.html" target="_blank" rel="noopener">
   <span class="lc-ico">📝</span>
   <span class="lc-body"><span class="lc-title">Blog tham khảo — Min Thep, JPD113</span><span class="lc-sub">A one-page reference for counters & grammar</span></span>
-  <span class="lc-cta">ĐỌC BLOG →</span>
+  <span class="lc-cta">READ THE BLOG →</span>
 </a>
 <a class="link-card dl" href="https://www.duolingo.com/learn" target="_blank" rel="noopener">
   <span class="lc-ico">🦉</span>
   <span class="lc-body"><span class="lc-title">Duolingo — Japanese</span><span class="lc-sub">Practise 10 minutes a day</span></span>
-  <span class="lc-cta">HỌC →</span>
+  <span class="lc-cta">STUDY →</span>
 </a>
 </div>
 <div class="ml-vi">
@@ -314,17 +315,17 @@ const SPEC = {
 <a class="link-card dl" href="https://www.realkana.com/hiragana" target="_blank" rel="noopener">
   <span class="lc-ico">✍️</span>
   <span class="lc-body"><span class="lc-title">RealKana — Hiragana recognition practice</span><span class="lc-sub">Choose rows, type romaji, instant feedback</span></span>
-  <span class="lc-cta">LUYỆN →</span>
+  <span class="lc-cta">PRACTISE →</span>
 </a>
 <a class="link-card dl" href="https://tudienjp.com/alphabet" target="_blank" rel="noopener">
   <span class="lc-ico">🔤</span>
   <span class="lc-body"><span class="lc-title">Tudienjp — kana chart with audio</span><span class="lc-sub">Hear each character</span></span>
-  <span class="lc-cta">MỞ →</span>
+  <span class="lc-cta">OPEN →</span>
 </a>
 <a class="link-card dl" href="https://thepkz.github.io/minthep-portfolio/blog/textblog-0.html" target="_blank" rel="noopener">
   <span class="lc-ico">📝</span>
   <span class="lc-body"><span class="lc-title">Reference blog — how to remember Hiragana/Katakana/Kanji</span><span class="lc-sub">An article by Min Thep</span></span>
-  <span class="lc-cta">ĐỌC BLOG →</span>
+  <span class="lc-cta">READ THE BLOG →</span>
 </a>
 </div>
 <div class="ml-vi">
@@ -548,17 +549,17 @@ const SPEC = {
 <a class="link-card dl" href="https://www.realkana.com/katakana" target="_blank" rel="noopener">
   <span class="lc-ico">✍️</span>
   <span class="lc-body"><span class="lc-title">RealKana — Katakana</span><span class="lc-sub">Practise the 4 easily confused characters シ ツ ソ ン</span></span>
-  <span class="lc-cta">LUYỆN →</span>
+  <span class="lc-cta">PRACTISE →</span>
 </a>
 <a class="link-card dl" href="https://www.realkana.com/katakana/extended" target="_blank" rel="noopener">
   <span class="lc-ico">➕</span>
   <span class="lc-body"><span class="lc-title">RealKana — extended Katakana</span><span class="lc-sub">ファ・ティ・ウィ… used for loanwords</span></span>
-  <span class="lc-cta">LUYỆN →</span>
+  <span class="lc-cta">PRACTISE →</span>
 </a>
 <a class="link-card dl" href="https://www.realkana.com/katakana/double" target="_blank" rel="noopener">
   <span class="lc-ico">⏸️</span>
-  <span class="lc-body"><span class="lc-title">RealKana — small tsu & long vowels</span><span class="lc-sub">ッ và ー trong katakana</span></span>
-  <span class="lc-cta">LUYỆN →</span>
+  <span class="lc-body"><span class="lc-title">RealKana — small tsu & long vowels</span><span class="lc-sub">ッ and ー in katakana</span></span>
+  <span class="lc-cta">PRACTISE →</span>
 </a>
 </div>
 <div class="ml-vi">
@@ -778,12 +779,12 @@ Others are regular: 400 = よんひゃく, 500 = ごひゃく, 2,000 = にせん
 <a class="link-card dl" href="https://thepkz.github.io/minthep-portfolio/blog/textblog-1.html" target="_blank" rel="noopener">
   <span class="lc-ico">📝</span>
   <span class="lc-body"><span class="lc-title">Reference blog — numbers from 1 to 10 million</span><span class="lc-sub">Kèm rendaku 300 さんびゃく, 600 ろっぴゃく…</span></span>
-  <span class="lc-cta">TRA BẢNG →</span>
+  <span class="lc-cta">LOOK UP THE TABLE →</span>
 </a>
 <a class="link-card dl" href="https://quizlet.com/vn/683127375/jpd113-bai-123-flash-cards/" target="_blank" rel="noopener">
   <span class="lc-ico">🃏</span>
   <span class="lc-body"><span class="lc-title">Quizlet — JPD113 vocabulary</span><span class="lc-sub">Learn numbers with the card set</span></span>
-  <span class="lc-cta">MỞ QUIZLET →</span>
+  <span class="lc-cta">OPEN QUIZLET →</span>
 </a>
 </div>
 <div class="ml-vi">
@@ -971,12 +972,12 @@ From 11 on it is mostly regular + にち: 11日 = じゅういち<b>にち</b>. 
 <a class="link-card dl" href="https://www.tofugu.com/japanese-grammar/date-and-time/" target="_blank" rel="noopener">
   <span class="lc-ico">🕐</span>
   <span class="lc-body"><span class="lc-title">Tofugu — Date and time in Japanese</span><span class="lc-sub">よじ・しちじ・くじ and 分 explained in full</span></span>
-  <span class="lc-cta">ĐỌC →</span>
+  <span class="lc-cta">READ →</span>
 </a>
 <a class="link-card dl" href="https://thepkz.github.io/minthep-portfolio/blog/textblog-1.html" target="_blank" rel="noopener">
   <span class="lc-ico">📝</span>
   <span class="lc-body"><span class="lc-title">Reference blog — counting months/days/weekdays/hours/minutes/ages/floors</span><span class="lc-sub">A complete one-page table</span></span>
-  <span class="lc-cta">TRA BẢNG →</span>
+  <span class="lc-cta">LOOK UP THE TABLE →</span>
 </a>
 </div>
 <div class="ml-vi">
@@ -1290,7 +1291,7 @@ watashi wa An desu.
 </a>
 <a class="link-card codelab" href="/language/ja/vocab?level=JPD113&categoryId=994&ref=%2Fcourses%2Felementary-japanese-1-a11%2Flearn&reflabel=JPD113%20%E2%80%94%20Elementary%20Japanese" target="_blank" rel="noopener">
   <span class="lc-ico">🌍</span>
-  <span class="lc-body"><span class="lc-title">Bài 1 vocabulary: self & country</span><span class="lc-sub">JPD113 word list on My Language.</span></span>
+  <span class="lc-body"><span class="lc-title">Lesson 1 vocabulary: self & country</span><span class="lc-sub">JPD113 word list on My Language.</span></span>
   <span class="lc-cta">MY LANGUAGE →</span>
 </a>
 </div>
@@ -1570,7 +1571,7 @@ Filled in: はじめまして。わたしはアンです。ベトナムじんで
 </a>
 <a class="link-card codelab" href="/language/ja/vocab?level=JPD113&ref=%2Fcourses%2Felementary-japanese-1-a11%2Flearn&reflabel=JPD113%20%E2%80%94%20Elementary%20Japanese" target="_blank" rel="noopener">
   <span class="lc-ico">📚</span>
-  <span class="lc-body"><span class="lc-title">Browse all Bài 1 vocabulary</span><span class="lc-sub">Full JPD113 word list on My Language.</span></span>
+  <span class="lc-body"><span class="lc-title">Browse all Lesson 1 vocabulary</span><span class="lc-sub">Full JPD113 word list on My Language.</span></span>
   <span class="lc-cta">MY LANGUAGE →</span>
 </a>
 </div>
@@ -1650,7 +1651,7 @@ Filled in: はじめまして。わたしはアンです。ベトナムじんで
 </a>
 <a class="link-card codelab" href="/language/ja/vocab?level=JPD113&categoryId=999&ref=%2Fcourses%2Felementary-japanese-1-a11%2Flearn&reflabel=JPD113%20%E2%80%94%20Elementary%20Japanese" target="_blank" rel="noopener">
   <span class="lc-ico">❓</span>
-  <span class="lc-body"><span class="lc-title">Bài 2-3 vocabulary: pointing & places</span><span class="lc-sub">JPD113 word list on My Language.</span></span>
+  <span class="lc-body"><span class="lc-title">Lessons 2-3 vocabulary: pointing & places</span><span class="lc-sub">JPD113 word list on My Language.</span></span>
   <span class="lc-cta">MY LANGUAGE →</span>
 </a>
 </div>
@@ -1884,12 +1885,12 @@ Filled in: はじめまして。わたしはアンです。ベトナムじんで
 <a class="link-card dl" href="https://quizlet.com/vn/815088142/dekiru1_jpd113_tro-tu-flash-cards/" target="_blank" rel="noopener">
   <span class="lc-ico">🃏</span>
   <span class="lc-body"><span class="lc-title">Quizlet — Dekiru 1 particles</span><span class="lc-sub">を・に・で・へ・と・から・まで</span></span>
-  <span class="lc-cta">MỞ QUIZLET →</span>
+  <span class="lc-cta">OPEN QUIZLET →</span>
 </a>
 <a class="link-card dl" href="https://thepkz.github.io/minthep-portfolio/blog/textblog-1.html" target="_blank" rel="noopener">
   <span class="lc-ico">📝</span>
   <span class="lc-body"><span class="lc-title">Reference blog — JPD113 grammar</span><span class="lc-sub">Mục "Đi đâu đó / bằng phương tiện / cùng ai"</span></span>
-  <span class="lc-cta">ĐỌC BLOG →</span>
+  <span class="lc-cta">READ THE BLOG →</span>
 </a>
 </div>
 <div class="ml-vi">
@@ -2110,7 +2111,7 @@ Trả lời chỉ bằng danh từ: ノートです。(Đó là vở.) — khôn
 </a>
 <a class="link-card codelab" href="/language/ja/vocab?level=JPD113&ref=%2Fcourses%2Felementary-japanese-1-a11%2Flearn&reflabel=JPD113%20%E2%80%94%20Elementary%20Japanese" target="_blank" rel="noopener">
   <span class="lc-ico">📚</span>
-  <span class="lc-body"><span class="lc-title">Browse all Bài 2-3 vocabulary</span><span class="lc-sub">Full JPD113 word list on My Language.</span></span>
+  <span class="lc-body"><span class="lc-title">Browse all Lessons 2-3 vocabulary</span><span class="lc-sub">Full JPD113 word list on My Language.</span></span>
   <span class="lc-cta">MY LANGUAGE →</span>
 </a>
 </div>
@@ -2832,7 +2833,7 @@ Quy tắc: どこ + も luôn đi cùng động từ PHỦ ĐỊNH (ません/�
 <div class="ml-en">
 <span class="eyebrow">Speaking · Lesson S.1</span>
 <h2>What the JPD113 speaking exam actually is</h2>
-<p class="lead">First, get its place in the grading right. <strong>JPD113 has no Practical Exam.</strong> The syllabus lists speaking as <em>&ldquo;Thi cuối kỳ: Nói&rdquo;</em> &mdash; the second <strong>part of the final exam</strong>, worth <strong>30% of the whole subject</strong> (against 15% for the written vocabulary/grammar/kanji part), with its own completion criterion of &gt; 0 and sitting under the final exam&#39;s overall <strong>4/10</strong> gate. It is the single heaviest thing you are graded on. It is a face-to-face speaking test with an examiner.</p>
+<p class="lead">First, get its place in the grading right. <strong>JPD113 has no Practical Exam.</strong> The syllabus lists speaking as <em>&ldquo;Final exam: Speaking&rdquo; (Thi cuối kỳ: Nói)</em> &mdash; the second <strong>part of the final exam</strong>, worth <strong>30% of the whole subject</strong> (against 15% for the written vocabulary/grammar/kanji part), with its own completion criterion of &gt; 0 and sitting under the final exam&#39;s overall <strong>4/10</strong> gate. It is the single heaviest thing you are graded on. It is a face-to-face speaking test with an examiner.</p>
 <div class="callout warn"><span class="badge">Where these numbers come from</span> The 100-point split below (READING 30 / TALKING 60 / PRESENTING 10), the 30-second preparation and the question counts are the <strong>working format of the real papers</strong>, matching the passage and question banks in S.2&ndash;S.5. <strong>The syllabus itself publishes none of them</strong> &mdash; it gives only the 30% weight and the &ldquo;&gt; 0&rdquo; criterion. Treat this page as an accurate rehearsal of the exam as it is run, and confirm the rubric with your teacher.</div>
 <h3>The score breakdown (as the papers are marked, not from the syllabus)</h3>
 <table>
@@ -3647,14 +3648,14 @@ B1 (地下一階): スーパー · Tầng 1: ケーキや, トイレ · Tầng 2
           "slug": "jpd113-final-exam-pe",
           "type": "article",
           "description": "Syllabus JPD113 không có kỳ thi thực hành. Phần nói là MỘT PHẦN của thi cuối kỳ, 30% điểm môn — bài này chỉnh lại sự thật và dẫn sang mục luyện S.1–S.6.",
-          "content": "\n<div class=\"ml-en\">\n<span class=\"eyebrow\">Final exam · Speaking part (30%)</span>\n<h2>There is no Practical Exam in JPD113 — speaking is part of the final</h2>\n<p class=\"lead\">If you are looking for a separate practical exam: <strong>JPD113 does not have one</strong>. The syllabus (ID 14232) lists five assessment rows, and none of them is a practical exam. Speaking appears as <em>&ldquo;Thi cuối kỳ: Nói&rdquo;</em> &mdash; the second <strong>part of the final exam</strong>.</p>\n<table>\n<thead><tr><th>Row in the syllabus</th><th>Type</th><th>Parts</th><th>Weight</th><th>Completion</th></tr></thead>\n<tbody>\n<tr><td>Kiểm tra nhỏ (small test)</td><td>on-going</td><td>2</td><td>40%</td><td>&gt; 0</td></tr>\n<tr><td>Class participation</td><td>on-going</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>\n<tr><td><strong>Final exam (total)</strong></td><td>final exam</td><td>2</td><td><strong>45%</strong></td><td><strong>&ge; 4</strong></td></tr>\n<tr><td>&mdash; Từ vựng, ngữ pháp, chữ Hán</td><td>final-exam part</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>\n<tr><td>&mdash; <strong>Nói (speaking)</strong></td><td>final-exam part</td><td>1</td><td><strong>30%</strong></td><td>&gt; 0</td></tr>\n</tbody>\n</table>\n<div class=\"callout warn\"><span class=\"badge\">Correction</span> This page used to describe a standalone &ldquo;Practical Exam&rdquo; with its own preparation advice (&ldquo;prepare 3&ndash;5 common topics, speak ~1 minute on each&rdquo;) that did not match the real format. Speaking is a <em>part of the final exam</em>, it is <strong>30% of the whole subject</strong> &mdash; double the written part &mdash; and the actual format is: <strong>read a given passage aloud, then answer 4 questions</strong> (1 without a picture + 3 about one picture), with manner and pronunciation also marked.</div>\n<h3>Where the real preparation is</h3>\n<p>This course has a whole section for it &mdash; <strong>&ldquo;Final exam · Speaking part (30%)&rdquo;</strong>, lessons S.1&ndash;S.6:</p>\n<ul>\n<li><b>S.1</b> &mdash; the format and score breakdown, step by step, and what to do with the 30 preparation seconds.</li>\n<li><b>S.2&ndash;S.3</b> &mdash; all <strong>13 real reading passages</strong>, with readings and traps.</li>\n<li><b>S.4</b> &mdash; the <strong>22 questions without a picture</strong>, with model answers.</li>\n<li><b>S.5</b> &mdash; the <strong>6 picture sets</strong> and their three questions each.</li>\n<li><b>S.6</b> &mdash; a four-week plan and the in-room tips (never go silent for five seconds; say ええと rather than freezing).</li>\n</ul>\n<p>Go there. Do not revise for a practical exam that does not exist &mdash; revise for the speaking part that is worth 30%.</p>\n</div>\n<div class=\"ml-vi\">\n<span class=\"eyebrow\">Thi cuối kỳ · Phần NÓI (30%)</span>\n<h2>JPD113 không có kỳ thi thực hành — phần nói nằm TRONG bài thi cuối kỳ</h2>\n<p class=\"lead\">Nếu bạn tìm một kỳ thi thực hành riêng: <strong>JPD113 không có</strong>. Syllabus (ID 14232) liệt kê năm dòng đánh giá, không dòng nào là thi thực hành. Phần nói xuất hiện dưới tên <em>&ldquo;Thi cuối kỳ: Nói&rdquo;</em> &mdash; <strong>phần thứ hai của bài thi cuối kỳ</strong>.</p>\n<table>\n<thead><tr><th>Dòng trong syllabus</th><th>Loại</th><th>Số phần</th><th>Trọng số</th><th>Điều kiện</th></tr></thead>\n<tbody>\n<tr><td>Kiểm tra nhỏ</td><td>on-going</td><td>2</td><td>40%</td><td>&gt; 0</td></tr>\n<tr><td>Tham gia giờ học</td><td>on-going</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>\n<tr><td><strong>Thi cuối kỳ (tổng)</strong></td><td>final exam</td><td>2</td><td><strong>45%</strong></td><td><strong>&ge; 4</strong></td></tr>\n<tr><td>&mdash; Từ vựng, ngữ pháp, chữ Hán</td><td>phần của thi cuối kỳ</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>\n<tr><td>&mdash; <strong>Nói</strong></td><td>phần của thi cuối kỳ</td><td>1</td><td><strong>30%</strong></td><td>&gt; 0</td></tr>\n</tbody>\n</table>\n<div class=\"callout warn\"><span class=\"badge\">Đính chính</span> Trang này trước đây mô tả một &ldquo;kỳ thi thực hành&rdquo; riêng kèm lời khuyên ôn tập (&ldquo;chuẩn bị 3&ndash;5 chủ đề, nói khoảng 1 phút mỗi chủ đề&rdquo;) không khớp với format thật. Phần nói là <em>một phần của bài thi cuối kỳ</em>, chiếm <strong>30% toàn môn</strong> &mdash; gấp đôi phần viết &mdash; và format thật là: <strong>đọc to một bài đọc được giao, rồi trả lời 4 câu hỏi</strong> (1 câu không tranh + 3 câu về một bức tranh), kèm chấm cả thái độ và phát âm.</div>\n<h3>Chỗ luyện thật nằm ở đâu</h3>\n<p>Khóa học có hẳn một mục cho nó &mdash; <strong>&ldquo;Thi cuối kỳ · Phần NÓI (30%)&rdquo;</strong>, bài S.1&ndash;S.6:</p>\n<ul>\n<li><b>S.1</b> &mdash; cấu trúc đề và cơ cấu điểm, quy trình từng bước, và dùng 30 giây chuẩn bị vào việc gì.</li>\n<li><b>S.2&ndash;S.3</b> &mdash; toàn bộ <strong>13 bài đọc thật</strong>, kèm cách đọc và các bẫy.</li>\n<li><b>S.4</b> &mdash; <strong>22 câu hỏi không tranh</strong>, kèm câu trả lời mẫu.</li>\n<li><b>S.5</b> &mdash; <strong>6 bộ tranh</strong> và ba câu hỏi của mỗi bộ.</li>\n<li><b>S.6</b> &mdash; lộ trình bốn tuần và mẹo phòng thi (đừng im quá năm giây; hãy nói ええと thay vì đơ ra).</li>\n</ul>\n<p>Hãy sang đó. Đừng ôn cho một kỳ thi thực hành không tồn tại &mdash; hãy ôn cho phần NÓI đáng 30% điểm.</p>\n</div>"
+          "content": "\n<div class=\"ml-en\">\n<span class=\"eyebrow\">Final exam · Speaking part (30%)</span>\n<h2>There is no Practical Exam in JPD113 — speaking is part of the final</h2>\n<p class=\"lead\">If you are looking for a separate practical exam: <strong>JPD113 does not have one</strong>. The syllabus (ID 14232) lists five assessment rows, and none of them is a practical exam. Speaking appears as <em>&ldquo;Final exam: Speaking&rdquo; (Thi cuối kỳ: Nói)</em> &mdash; the second <strong>part of the final exam</strong>.</p>\n<table>\n<thead><tr><th>Row in the syllabus</th><th>Type</th><th>Parts</th><th>Weight</th><th>Completion</th></tr></thead>\n<tbody>\n<tr><td>Kiểm tra nhỏ (small test)</td><td>on-going</td><td>2</td><td>40%</td><td>&gt; 0</td></tr>\n<tr><td>Class participation</td><td>on-going</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>\n<tr><td><strong>Final exam (total)</strong></td><td>final exam</td><td>2</td><td><strong>45%</strong></td><td><strong>&ge; 4</strong></td></tr>\n<tr><td>&mdash; Vocabulary, grammar, kanji</td><td>final-exam part</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>\n<tr><td>&mdash; <strong>Nói (speaking)</strong></td><td>final-exam part</td><td>1</td><td><strong>30%</strong></td><td>&gt; 0</td></tr>\n</tbody>\n</table>\n<div class=\"callout warn\"><span class=\"badge\">Correction</span> This page used to describe a standalone &ldquo;Practical Exam&rdquo; with its own preparation advice (&ldquo;prepare 3&ndash;5 common topics, speak ~1 minute on each&rdquo;) that did not match the real format. Speaking is a <em>part of the final exam</em>, it is <strong>30% of the whole subject</strong> &mdash; double the written part &mdash; and the actual format is: <strong>read a given passage aloud, then answer 4 questions</strong> (1 without a picture + 3 about one picture), with manner and pronunciation also marked.</div>\n<h3>Where the real preparation is</h3>\n<p>This course has a whole section for it &mdash; <strong>&ldquo;Final exam · Speaking part (30%)&rdquo;</strong>, lessons S.1&ndash;S.6:</p>\n<ul>\n<li><b>S.1</b> &mdash; the format and score breakdown, step by step, and what to do with the 30 preparation seconds.</li>\n<li><b>S.2&ndash;S.3</b> &mdash; all <strong>13 real reading passages</strong>, with readings and traps.</li>\n<li><b>S.4</b> &mdash; the <strong>22 questions without a picture</strong>, with model answers.</li>\n<li><b>S.5</b> &mdash; the <strong>6 picture sets</strong> and their three questions each.</li>\n<li><b>S.6</b> &mdash; a four-week plan and the in-room tips (never go silent for five seconds; say ええと rather than freezing).</li>\n</ul>\n<p>Go there. Do not revise for a practical exam that does not exist &mdash; revise for the speaking part that is worth 30%.</p>\n</div>\n<div class=\"ml-vi\">\n<span class=\"eyebrow\">Thi cuối kỳ · Phần NÓI (30%)</span>\n<h2>JPD113 không có kỳ thi thực hành — phần nói nằm TRONG bài thi cuối kỳ</h2>\n<p class=\"lead\">Nếu bạn tìm một kỳ thi thực hành riêng: <strong>JPD113 không có</strong>. Syllabus (ID 14232) liệt kê năm dòng đánh giá, không dòng nào là thi thực hành. Phần nói xuất hiện dưới tên <em>&ldquo;Thi cuối kỳ: Nói&rdquo;</em> &mdash; <strong>phần thứ hai của bài thi cuối kỳ</strong>.</p>\n<table>\n<thead><tr><th>Dòng trong syllabus</th><th>Loại</th><th>Số phần</th><th>Trọng số</th><th>Điều kiện</th></tr></thead>\n<tbody>\n<tr><td>Kiểm tra nhỏ</td><td>on-going</td><td>2</td><td>40%</td><td>&gt; 0</td></tr>\n<tr><td>Tham gia giờ học</td><td>on-going</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>\n<tr><td><strong>Thi cuối kỳ (tổng)</strong></td><td>final exam</td><td>2</td><td><strong>45%</strong></td><td><strong>&ge; 4</strong></td></tr>\n<tr><td>&mdash; Từ vựng, ngữ pháp, chữ Hán</td><td>phần của thi cuối kỳ</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>\n<tr><td>&mdash; <strong>Nói</strong></td><td>phần của thi cuối kỳ</td><td>1</td><td><strong>30%</strong></td><td>&gt; 0</td></tr>\n</tbody>\n</table>\n<div class=\"callout warn\"><span class=\"badge\">Đính chính</span> Trang này trước đây mô tả một &ldquo;kỳ thi thực hành&rdquo; riêng kèm lời khuyên ôn tập (&ldquo;chuẩn bị 3&ndash;5 chủ đề, nói khoảng 1 phút mỗi chủ đề&rdquo;) không khớp với format thật. Phần nói là <em>một phần của bài thi cuối kỳ</em>, chiếm <strong>30% toàn môn</strong> &mdash; gấp đôi phần viết &mdash; và format thật là: <strong>đọc to một bài đọc được giao, rồi trả lời 4 câu hỏi</strong> (1 câu không tranh + 3 câu về một bức tranh), kèm chấm cả thái độ và phát âm.</div>\n<h3>Chỗ luyện thật nằm ở đâu</h3>\n<p>Khóa học có hẳn một mục cho nó &mdash; <strong>&ldquo;Thi cuối kỳ · Phần NÓI (30%)&rdquo;</strong>, bài S.1&ndash;S.6:</p>\n<ul>\n<li><b>S.1</b> &mdash; cấu trúc đề và cơ cấu điểm, quy trình từng bước, và dùng 30 giây chuẩn bị vào việc gì.</li>\n<li><b>S.2&ndash;S.3</b> &mdash; toàn bộ <strong>13 bài đọc thật</strong>, kèm cách đọc và các bẫy.</li>\n<li><b>S.4</b> &mdash; <strong>22 câu hỏi không tranh</strong>, kèm câu trả lời mẫu.</li>\n<li><b>S.5</b> &mdash; <strong>6 bộ tranh</strong> và ba câu hỏi của mỗi bộ.</li>\n<li><b>S.6</b> &mdash; lộ trình bốn tuần và mẹo phòng thi (đừng im quá năm giây; hãy nói ええと thay vì đơ ra).</li>\n</ul>\n<p>Hãy sang đó. Đừng ôn cho một kỳ thi thực hành không tồn tại &mdash; hãy ôn cho phần NÓI đáng 30% điểm.</p>\n</div>"
         },
         {
           "title": "FE — written part: vocabulary, grammar & kanji (15%)|||FE — phần viết: từ vựng, ngữ pháp & chữ Hán (15%)",
           "slug": "jpd113-final-exam-fe",
           "type": "article",
           "description": "Thi cuối kỳ có HAI phần: viết 15% + nói 30%, tổng 45%, phải đạt ≥4/10. Syllabus không nêu format, số câu hay thời lượng. Phạm vi CLO2 (200 từ · 23 ngữ pháp · 35 kanji) + câu mẫu.",
-          "content": "\n<div class=\"ml-en\">\n<span class=\"eyebrow\">Final exam · Written part (15%)</span>\n<h2>FE — the written part: vocabulary, grammar &amp; kanji (15%)</h2>\n<p class=\"lead\">The JPD113 final exam has <strong>two parts</strong>, and this page is about the first one. What the syllabus (ID 14232) actually states:</p>\n<table>\n<thead><tr><th>Field</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Final exam, total</td><td>2 parts, <strong>45%</strong> of the subject, completion criterion <strong>&ge; 4</strong>/10</td></tr>\n<tr><td>&mdash; Part 1: Từ vựng, ngữ pháp, chữ Hán (vocabulary, grammar, kanji)</td><td>1 part, <strong>15%</strong>, completion &gt; 0</td></tr>\n<tr><td>&mdash; Part 2: Nói (speaking)</td><td>1 part, <strong>30%</strong>, completion &gt; 0 &mdash; see the Speaking section, lessons S.1&ndash;S.6</td></tr>\n<tr><td>Question type</td><td><strong>Not stated in the syllabus</strong></td></tr>\n<tr><td>Number of questions</td><td><strong>Not stated in the syllabus</strong></td></tr>\n<tr><td>Duration</td><td><strong>Cut off in the official export</strong> &mdash; only the first digit survives; do not trust any figure you read elsewhere</td></tr>\n</tbody>\n</table>\n<div class=\"callout warn\"><span class=\"badge\">Correction</span> This page used to say the final is &ldquo;a computer-graded multiple-choice test&rdquo; and told you to &ldquo;time yourself: 45 minutes / 30 questions&rdquo;. None of that is in the syllabus, and the written part is only <strong>15%</strong> of the subject &mdash; half the weight of the speaking part. Get the real length and format from your teacher, and put your hours where the marks are.</div>\n<h3>What the written part covers — CLO2, in exact numbers</h3>\n<p>CLO2 is the only outcome with published targets, and they are the scope of this part: <strong>200 words, 23 grammar structures, 35 kanji</strong>, over lessons 第1&ndash;3課 of できる日本語 plus kana.</p>\n<ul>\n<li><b>Kana (CLO1).</b> Both charts, plus dakuon/handakuon, yōon, long vowels, sokuon and ん. Chapters 1&ndash;2.</li>\n<li><b>Lesson 1 grammar.</b> 私は[名前]です · お国はどちらですか · お仕事は · ～ですか / はい・いいえ、～じゃありません · NのN · ～歳です · いつ・～月～日 · 何ですか · NとN · Nも. Chapter 4 and the Chapter 4 grammar summary.</li>\n<li><b>Lesson 2 grammar.</b> 何階ですか · ～はどこですか / ここ・そこ・あそこ · こちら・そちら・あちら · ～はいくらですか / これ・それ・あれ · このN · Nをください · 何のN · [言語]で · どこのN · だれのN. Chapter 5 and its summary.</li>\n<li><b>Lesson 3 grammar.</b> 今何時ですか · [時間]から[時間]まで · 何曜日 · Vます (予定) · [場所]へ · Vません · [場所]で · Vます (習慣) · NやNなど · 何もVません · [時間]に · どこへも行きません. Chapter 6 and its summary.</li>\n<li><b>Kanji (35).</b> Chapters 7.1&ndash;7.3 &mdash; numbers, time, people, school; on- and kun-readings.</li>\n</ul>\n<div class=\"callout\"><span class=\"badge\">Note on the negative form</span> The syllabus writes lesson 1&#39;s negative as <strong>～じゃありません</strong> (the spoken form in できる日本語). This course teaches ではありません, the written form. Both are correct; recognise and be able to produce the じゃ form, because that is the one the textbook and the paper use.</div>\n<h3>Two small tests come first &mdash; and they are worth more</h3>\n<p>Before the final, you sit <strong>two small tests worth 40% together</strong>, more than the whole final exam. Their scope is fixed by the syllabus: <strong>test 1 = kana + lesson 1</strong> (session 31), <strong>test 2 = lessons 2&ndash;3</strong> (session 58). Revising for them <em>is</em> revising for this written part &mdash; same material, earlier.</p>\n<div class=\"callout\"><span class=\"badge\">Sample</span> The questions below are <strong>sample questions</strong> drawn from this course, for content practice, not a prediction of the paper's format. Real past papers &mdash; 14 of them &mdash; are in the Exam Room.</div>\n</div>\n<div class=\"ml-vi\">\n<span class=\"eyebrow\">Thi cuối kỳ · Phần VIẾT (15%)</span>\n<h2>FE — phần viết: từ vựng, ngữ pháp &amp; chữ Hán (15%)</h2>\n<p class=\"lead\">Bài thi cuối kỳ JPD113 có <strong>hai phần</strong>, và trang này nói về phần thứ nhất. Syllabus (ID 14232) thực sự ghi:</p>\n<table>\n<thead><tr><th>Mục</th><th>Giá trị</th></tr></thead>\n<tbody>\n<tr><td>Thi cuối kỳ, tổng</td><td>2 phần, <strong>45%</strong> điểm môn, điều kiện hoàn thành <strong>&ge; 4</strong>/10</td></tr>\n<tr><td>&mdash; Phần 1: Từ vựng, ngữ pháp, chữ Hán</td><td>1 phần, <strong>15%</strong>, điều kiện &gt; 0</td></tr>\n<tr><td>&mdash; Phần 2: Nói</td><td>1 phần, <strong>30%</strong>, điều kiện &gt; 0 &mdash; xem mục Thi nói, bài S.1&ndash;S.6</td></tr>\n<tr><td>Dạng câu hỏi</td><td><strong>Syllabus không nêu</strong></td></tr>\n<tr><td>Số câu</td><td><strong>Syllabus không nêu</strong></td></tr>\n<tr><td>Thời lượng</td><td><strong>Bị cắt trong bản xuất chính thức</strong> &mdash; chỉ còn chữ số đầu; đừng tin con số nào bạn đọc ở chỗ khác</td></tr>\n</tbody>\n</table>\n<div class=\"callout warn\"><span class=\"badge\">Đính chính</span> Trang này trước đây nói bài thi cuối là &ldquo;trắc nghiệm máy chấm&rdquo; và bảo bạn &ldquo;bấm giờ: 45 phút / 30 câu&rdquo;. Không điều nào có trong syllabus, và phần viết chỉ chiếm <strong>15%</strong> điểm môn &mdash; bằng một nửa phần nói. Hãy hỏi giáo viên về độ dài và format thật, và dồn giờ vào chỗ có điểm.</div>\n<h3>Phần viết thi những gì — CLO2, bằng con số chính xác</h3>\n<p>CLO2 là chuẩn đầu ra duy nhất có mục tiêu được công bố, và đó chính là phạm vi của phần này: <strong>200 từ, 23 cấu trúc ngữ pháp, 35 chữ Hán</strong>, trải trên 第1&ndash;3課 của できる日本語 cộng kana.</p>\n<ul>\n<li><b>Kana (CLO1).</b> Cả hai bảng, cộng âm đục/bán đục, âm ghép, trường âm, âm ngắt và ん. Chương 1&ndash;2.</li>\n<li><b>Ngữ pháp 第1課.</b> 私は[名前]です · お国はどちらですか · お仕事は · ～ですか / はい・いいえ、～じゃありません · NのN · ～歳です · いつ・～月～日 · 何ですか · NとN · Nも. Chương 4 và bảng tổng kết ngữ pháp chương 4.</li>\n<li><b>Ngữ pháp 第2課.</b> 何階ですか · ～はどこですか / ここ・そこ・あそこ · こちら・そちら・あちら · ～はいくらですか / これ・それ・あれ · このN · Nをください · 何のN · [言語]で · どこのN · だれのN. Chương 5 và bảng tổng kết.</li>\n<li><b>Ngữ pháp 第3課.</b> 今何時ですか · [時間]から[時間]まで · 何曜日 · Vます (dự định) · [場所]へ · Vません · [場所]で · Vます (thói quen) · NやNなど · 何もVません · [時間]に · どこへも行きません. Chương 6 và bảng tổng kết.</li>\n<li><b>Chữ Hán (35).</b> Bài 7.1&ndash;7.3 &mdash; số, thời gian, người, trường học; âm on và âm kun.</li>\n</ul>\n<div class=\"callout\"><span class=\"badge\">Lưu ý về thể phủ định</span> Syllabus viết thể phủ định của 第1課 là <strong>～じゃありません</strong> (dạng nói của できる日本語). Khóa học này dạy ではありません, dạng viết. Cả hai đều đúng; hãy nhận ra và nói/viết được dạng じゃ, vì đó mới là dạng giáo trình và đề thi dùng.</div>\n<h3>Hai bài kiểm tra nhỏ đến trước &mdash; và chúng nặng hơn</h3>\n<p>Trước bài thi cuối, bạn làm <strong>hai bài kiểm tra nhỏ, cộng lại 40%</strong>, nhiều hơn cả bài thi cuối kỳ. Phạm vi do syllabus ấn định: <strong>bài 1 = kana + 第1課</strong> (session 31), <strong>bài 2 = 第2&ndash;3課</strong> (session 58). Ôn cho chúng <em>chính là</em> ôn cho phần viết này &mdash; cùng nội dung, chỉ sớm hơn.</p>\n<div class=\"callout\"><span class=\"badge\">Câu mẫu</span> Các câu dưới đây là <strong>câu mẫu</strong> lấy từ chính khóa học, để luyện nội dung, không phải dự đoán format đề. Đề thi thật &mdash; 14 đề &mdash; nằm ở trang phòng thi.</div>\n</div>",
+          "content": "\n<div class=\"ml-en\">\n<span class=\"eyebrow\">Final exam · Written part (15%)</span>\n<h2>FE — the written part: vocabulary, grammar &amp; kanji (15%)</h2>\n<p class=\"lead\">The JPD113 final exam has <strong>two parts</strong>, and this page is about the first one. What the syllabus (ID 14232) actually states:</p>\n<table>\n<thead><tr><th>Field</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Final exam, total</td><td>2 parts, <strong>45%</strong> of the subject, completion criterion <strong>&ge; 4</strong>/10</td></tr>\n<tr><td>&mdash; Part 1: vocabulary, grammar, kanji</td><td>1 part, <strong>15%</strong>, completion &gt; 0</td></tr>\n<tr><td>&mdash; Part 2: Nói (speaking)</td><td>1 part, <strong>30%</strong>, completion &gt; 0 &mdash; see the Speaking section, lessons S.1&ndash;S.6</td></tr>\n<tr><td>Question type</td><td><strong>Not stated in the syllabus</strong></td></tr>\n<tr><td>Number of questions</td><td><strong>Not stated in the syllabus</strong></td></tr>\n<tr><td>Duration</td><td><strong>Cut off in the official export</strong> &mdash; only the first digit survives; do not trust any figure you read elsewhere</td></tr>\n</tbody>\n</table>\n<div class=\"callout warn\"><span class=\"badge\">Correction</span> This page used to say the final is &ldquo;a computer-graded multiple-choice test&rdquo; and told you to &ldquo;time yourself: 45 minutes / 30 questions&rdquo;. None of that is in the syllabus, and the written part is only <strong>15%</strong> of the subject &mdash; half the weight of the speaking part. Get the real length and format from your teacher, and put your hours where the marks are.</div>\n<h3>What the written part covers — CLO2, in exact numbers</h3>\n<p>CLO2 is the only outcome with published targets, and they are the scope of this part: <strong>200 words, 23 grammar structures, 35 kanji</strong>, over lessons 第1&ndash;3課 of できる日本語 plus kana.</p>\n<ul>\n<li><b>Kana (CLO1).</b> Both charts, plus dakuon/handakuon, yōon, long vowels, sokuon and ん. Chapters 1&ndash;2.</li>\n<li><b>Lesson 1 grammar.</b> 私は[名前]です · お国はどちらですか · お仕事は · ～ですか / はい・いいえ、～じゃありません · NのN · ～歳です · いつ・～月～日 · 何ですか · NとN · Nも. Chapter 4 and the Chapter 4 grammar summary.</li>\n<li><b>Lesson 2 grammar.</b> 何階ですか · ～はどこですか / ここ・そこ・あそこ · こちら・そちら・あちら · ～はいくらですか / これ・それ・あれ · このN · Nをください · 何のN · [言語]で · どこのN · だれのN. Chapter 5 and its summary.</li>\n<li><b>Lesson 3 grammar.</b> 今何時ですか · [時間]から[時間]まで · 何曜日 · Vます (予定) · [場所]へ · Vません · [場所]で · Vます (習慣) · NやNなど · 何もVません · [時間]に · どこへも行きません. Chapter 6 and its summary.</li>\n<li><b>Kanji (35).</b> Chapters 7.1&ndash;7.3 &mdash; numbers, time, people, school; on- and kun-readings.</li>\n</ul>\n<div class=\"callout\"><span class=\"badge\">Note on the negative form</span> The syllabus writes lesson 1&#39;s negative as <strong>～じゃありません</strong> (the spoken form in できる日本語). This course teaches ではありません, the written form. Both are correct; recognise and be able to produce the じゃ form, because that is the one the textbook and the paper use.</div>\n<h3>Two small tests come first &mdash; and they are worth more</h3>\n<p>Before the final, you sit <strong>two small tests worth 40% together</strong>, more than the whole final exam. Their scope is fixed by the syllabus: <strong>test 1 = kana + lesson 1</strong> (session 31), <strong>test 2 = lessons 2&ndash;3</strong> (session 58). Revising for them <em>is</em> revising for this written part &mdash; same material, earlier.</p>\n<div class=\"callout\"><span class=\"badge\">Sample</span> The questions below are <strong>sample questions</strong> drawn from this course, for content practice, not a prediction of the paper's format. Real past papers &mdash; 14 of them &mdash; are in the Exam Room.</div>\n</div>\n<div class=\"ml-vi\">\n<span class=\"eyebrow\">Thi cuối kỳ · Phần VIẾT (15%)</span>\n<h2>FE — phần viết: từ vựng, ngữ pháp &amp; chữ Hán (15%)</h2>\n<p class=\"lead\">Bài thi cuối kỳ JPD113 có <strong>hai phần</strong>, và trang này nói về phần thứ nhất. Syllabus (ID 14232) thực sự ghi:</p>\n<table>\n<thead><tr><th>Mục</th><th>Giá trị</th></tr></thead>\n<tbody>\n<tr><td>Thi cuối kỳ, tổng</td><td>2 phần, <strong>45%</strong> điểm môn, điều kiện hoàn thành <strong>&ge; 4</strong>/10</td></tr>\n<tr><td>&mdash; Phần 1: Từ vựng, ngữ pháp, chữ Hán</td><td>1 phần, <strong>15%</strong>, điều kiện &gt; 0</td></tr>\n<tr><td>&mdash; Phần 2: Nói</td><td>1 phần, <strong>30%</strong>, điều kiện &gt; 0 &mdash; xem mục Thi nói, bài S.1&ndash;S.6</td></tr>\n<tr><td>Dạng câu hỏi</td><td><strong>Syllabus không nêu</strong></td></tr>\n<tr><td>Số câu</td><td><strong>Syllabus không nêu</strong></td></tr>\n<tr><td>Thời lượng</td><td><strong>Bị cắt trong bản xuất chính thức</strong> &mdash; chỉ còn chữ số đầu; đừng tin con số nào bạn đọc ở chỗ khác</td></tr>\n</tbody>\n</table>\n<div class=\"callout warn\"><span class=\"badge\">Đính chính</span> Trang này trước đây nói bài thi cuối là &ldquo;trắc nghiệm máy chấm&rdquo; và bảo bạn &ldquo;bấm giờ: 45 phút / 30 câu&rdquo;. Không điều nào có trong syllabus, và phần viết chỉ chiếm <strong>15%</strong> điểm môn &mdash; bằng một nửa phần nói. Hãy hỏi giáo viên về độ dài và format thật, và dồn giờ vào chỗ có điểm.</div>\n<h3>Phần viết thi những gì — CLO2, bằng con số chính xác</h3>\n<p>CLO2 là chuẩn đầu ra duy nhất có mục tiêu được công bố, và đó chính là phạm vi của phần này: <strong>200 từ, 23 cấu trúc ngữ pháp, 35 chữ Hán</strong>, trải trên 第1&ndash;3課 của できる日本語 cộng kana.</p>\n<ul>\n<li><b>Kana (CLO1).</b> Cả hai bảng, cộng âm đục/bán đục, âm ghép, trường âm, âm ngắt và ん. Chương 1&ndash;2.</li>\n<li><b>Ngữ pháp 第1課.</b> 私は[名前]です · お国はどちらですか · お仕事は · ～ですか / はい・いいえ、～じゃありません · NのN · ～歳です · いつ・～月～日 · 何ですか · NとN · Nも. Chương 4 và bảng tổng kết ngữ pháp chương 4.</li>\n<li><b>Ngữ pháp 第2課.</b> 何階ですか · ～はどこですか / ここ・そこ・あそこ · こちら・そちら・あちら · ～はいくらですか / これ・それ・あれ · このN · Nをください · 何のN · [言語]で · どこのN · だれのN. Chương 5 và bảng tổng kết.</li>\n<li><b>Ngữ pháp 第3課.</b> 今何時ですか · [時間]から[時間]まで · 何曜日 · Vます (dự định) · [場所]へ · Vません · [場所]で · Vます (thói quen) · NやNなど · 何もVません · [時間]に · どこへも行きません. Chương 6 và bảng tổng kết.</li>\n<li><b>Chữ Hán (35).</b> Bài 7.1&ndash;7.3 &mdash; số, thời gian, người, trường học; âm on và âm kun.</li>\n</ul>\n<div class=\"callout\"><span class=\"badge\">Lưu ý về thể phủ định</span> Syllabus viết thể phủ định của 第1課 là <strong>～じゃありません</strong> (dạng nói của できる日本語). Khóa học này dạy ではありません, dạng viết. Cả hai đều đúng; hãy nhận ra và nói/viết được dạng じゃ, vì đó mới là dạng giáo trình và đề thi dùng.</div>\n<h3>Hai bài kiểm tra nhỏ đến trước &mdash; và chúng nặng hơn</h3>\n<p>Trước bài thi cuối, bạn làm <strong>hai bài kiểm tra nhỏ, cộng lại 40%</strong>, nhiều hơn cả bài thi cuối kỳ. Phạm vi do syllabus ấn định: <strong>bài 1 = kana + 第1課</strong> (session 31), <strong>bài 2 = 第2&ndash;3課</strong> (session 58). Ôn cho chúng <em>chính là</em> ôn cho phần viết này &mdash; cùng nội dung, chỉ sớm hơn.</p>\n<div class=\"callout\"><span class=\"badge\">Câu mẫu</span> Các câu dưới đây là <strong>câu mẫu</strong> lấy từ chính khóa học, để luyện nội dung, không phải dự đoán format đề. Đề thi thật &mdash; 14 đề &mdash; nằm ở trang phòng thi.</div>\n</div>",
           "quiz": {
             "timeLimitSeconds": 360,
             "questions": [
@@ -3738,4 +3739,4 @@ B1 (地下一階): スーパー · Tầng 1: ケーキや, トイレ · Tầng 2
   ],
 };
 
-export default ganBoSung(SPEC);
+export default veKhoa(ganBoSung(SPEC));

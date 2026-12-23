@@ -4680,3 +4680,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** chỉ xét 2.000 ký tự đầu, bỏ dấu ở cuối bằng vòng lặp; test đo thời gian với chuỗi 300.000 ký tự.
 - **Ảnh hưởng:** mọi lượt hỏi gia sư bài học; chưa thấy sự cố thật.
 - **Bài học:** chữ do client gửi phải bị cắt trần TRƯỚC regex đầu tiên. Regex dạng `[x]+$` trên chữ dài là bẫy.
+
+## 23/12/2026 — Ký tự ẩn sau câu mẫu đi vào prompt của câu trả lời dùng chung (KYTUAN2312)
+- **Triệu chứng:** câu hỏi nhìn giống hệt câu mẫu nhưng kèm ký tự mắt không thấy vẫn được nhận là câu mẫu, câu trả lời được lưu cho mọi người.
+- **Nguyên nhân:** `courseTutor.cauMau.ts` bỏ ký tự ẩn khi SO câu, còn thứ gửi AI là chuỗi gốc của client.
+- **Cách sửa:** trúng câu mẫu thì gửi AI câu của máy chủ; `src/utils/cauHoiAi.ts › docCauHoi` bỏ ký tự ẩn ngay ở route của gia sư, phòng thi, Code Lab, và "Câu hỏi thường gặp" lưu đúng chuỗi đã gửi AI.
+- **Ảnh hưởng:** emoji ghép có thể tách thành các emoji rời trong câu hỏi.
+- **Bài học:** so sánh trên bản đã chuẩn hoá thì cũng phải dùng bản đã chuẩn hoá.

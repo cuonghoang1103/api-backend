@@ -30,6 +30,7 @@
  *  - POST /admin/ai/exercises/commit    — persist reviewed exercises
  *  - POST /bulk-import                  — import an array of exercises
  */
+import { docCauHoi } from '../utils/cauHoiAi.js';
 import { luuLuotHoiCodeLab, mucLuuFaq } from '../services/courseTutor.luu.js';
 import { Router, type Request, type Response } from 'express';
 import multer from 'multer';
@@ -326,7 +327,7 @@ router.post('/exercises/:id(\\d+)/ai/ask', authenticate, async (req, res: Respon
   try {
     const out = await explainService.askFollowUp(Number(req.params.id), {
       userId: req.user!.userId,
-      question: String(req.body?.question || ''),
+      question: docCauHoi(req.body?.question),
       history: Array.isArray(req.body?.history) ? req.body.history : [],
     });
     res.json({ success: true, data: out });
@@ -335,7 +336,7 @@ router.post('/exercises/:id(\\d+)/ai/ask', authenticate, async (req, res: Respon
        app desktop dùng chung component nhưng đi hai đường mạng khác nhau. */
     await luuLuotHoiCodeLab(
       Number(req.params.id), req.user!.userId,
-      String(req.body?.question || ''),
+      docCauHoi(req.body?.question),
       { answer: out.answer, mucLuu: mucLuuFaq({ history: Array.isArray(req.body?.history) ? req.body.history : [] }) },
     );
   } catch (e) { next(e); }
@@ -422,7 +423,7 @@ router.post('/exercises/:id(\\d+)/coach/grade', authenticate, async (req, res: R
   try {
     const out = await coachService.gradeViva(Number(req.params.id), {
       userId: req.user!.userId,
-      question: String(req.body?.question || ''),
+      question: docCauHoi(req.body?.question),
       answer: String(req.body?.answer || ''),
       mode: req.body?.mode === 'change' ? 'change' : 'explain',
     });
@@ -580,7 +581,7 @@ router.get('/lab-rooms/:id(\\d+)/items/:itemId(\\d+)/chat', authenticate, async 
 
 router.post('/lab-rooms/:id(\\d+)/items/:itemId(\\d+)/chat', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
-    const out = await phongLab.chat(req.user!.userId, Number(req.params.id), Number(req.params.itemId), String(req.body?.question || ''));
+    const out = await phongLab.chat(req.user!.userId, Number(req.params.id), Number(req.params.itemId), docCauHoi(req.body?.question));
     res.json({ success: true, data: out });
   } catch (e) { next(e); }
 });
@@ -732,7 +733,7 @@ router.post('/modules/:id(\\d+)/lesson/ask', authenticate, async (req, res: Resp
   try {
     res.json({ success: true, data: await hoiBaiGiang(parseInt(req.params.id), {
       userId: req.user!.userId,
-      question: String(req.body?.question || ''),
+      question: docCauHoi(req.body?.question),
       muc: req.body?.muc ? String(req.body.muc) : undefined,
       history: Array.isArray(req.body?.history) ? req.body.history : undefined,
     }) });

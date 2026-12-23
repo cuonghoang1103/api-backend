@@ -9,6 +9,7 @@ import { authenticate, optionalAuth, optionalAuthConHan, requireAdmin } from '..
 import { AppError } from '../middleware/errorHandler.js';
 import { askCourseTutor, streamCourseTutor } from '../services/courseTutor.service.js';
 import { luuLuotHoi } from '../services/courseTutor.luu.js';
+import { docCauHoi } from '../utils/cauHoiAi.js';
 import { capNeuDu } from '../services/chungNhan/dichVu.js';
 import { batDauQuiz, duocXemDapAnTheoBai, nopQuiz } from '../services/course/nopQuiz.js';
 import { chuanTrack, docDoanHoi } from '../services/video/phuDeRieng.js';
@@ -3259,7 +3260,7 @@ router.post('/lessons/:id(\\d+)/ai/ask', authenticate, async (req, res: Response
     await chanBaiKhongQuyen(req.userId, Number(req.params.id)); // gia sư đọc nội dung bài ⇒ cùng cửa quyền
     const out = await askCourseTutor(Number(req.params.id), {
       userId: req.userId!,
-      question: String(req.body?.question || ''),
+      question: docCauHoi(req.body?.question),
       history: Array.isArray(req.body?.history) ? req.body.history : [],
       english: req.body?.english === true,
       ngonNguWeb: req.body?.ngonNguWeb === 'en' ? 'en' : 'vi',
@@ -3286,10 +3287,7 @@ router.post('/lessons/:id(\\d+)/ai/ask', authenticate, async (req, res: Response
     // Cả đường LÙI (không stream) cũng phải lưu. Chỉ gắn ở đường stream thì
     // mọi lượt hỏi lúc SSE hỏng sẽ biến mất khỏi "Câu hỏi thường gặp" — và
     // đó đúng là lúc người dùng ít để ý nhất.
-    await luuLuotHoi(
-      Number(req.params.id), req.userId!,
-      String(req.body?.question || ''), out,
-    );
+    await luuLuotHoi(Number(req.params.id), req.userId!, out);
   } catch (e) { next(e); }
 });
 
@@ -3315,7 +3313,7 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) =
       Number(req.params.id),
       {
         userId: req.userId!,
-        question: String(req.body?.question || ''),
+        question: docCauHoi(req.body?.question),
         history: Array.isArray(req.body?.history) ? req.body.history : [],
         english: req.body?.english === true,
         ngonNguWeb: req.body?.ngonNguWeb === 'en' ? 'en' : 'vi',
@@ -3346,10 +3344,7 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) =
     /* Lưu SAU khi đã gửi xong cho người dùng: ghi vào DB không được nằm giữa
        họ và câu trả lời. Lưu cả lượt lấy từ cache — mục "Câu hỏi thường gặp"
        là lịch sử AI ĐÃ TRẢ LỜI AI, không phải nhật ký gọi model. */
-    await luuLuotHoi(
-      Number(req.params.id), req.userId!,
-      String(req.body?.question || ''), out,
-    );
+    await luuLuotHoi(Number(req.params.id), req.userId!, out);
   } catch (e) {
     send({ type: 'error', error: (e as Error)?.message || 'AI chưa trả lời được. Thử lại nhé.' });
   } finally {

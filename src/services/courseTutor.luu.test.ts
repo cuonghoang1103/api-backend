@@ -53,7 +53,7 @@ test('mucLuuFaq: có chữ hay ảnh client gửi kèm ⇒ không lưu; chỉ k�
 });
 
 test('Câu hỏi thường gặp: lượt có lịch sử không ghi và không đè câu đang có', async () => {
-  const k = khoGia(() => 0); const luu = (answer: string, mucLuu: 'khong' | 'them' | 'de', english = false) => luuLuotHoi(1, 7, ' Bài này nói gì? ', { answer, english, mucLuu }, k.db);
+  const k = khoGia(() => 0); const luu = (answer: string, mucLuu: 'khong' | 'them' | 'de', english = false) => luuLuotHoi(1, 7, { cauHoi: ' Bài này nói gì? ', answer, english, mucLuu }, k.db);
   await luu('bị cài', 'khong'); assert.equal(k.faq().length, 0);
   await luu('đúng', 'de'); await luu('bị cài', 'khong'); await luu('theo mốc', 'them');
   assert.deepEqual(k.faq().map((x) => [x.question, x.answer]), [['Bài này nói gì?', 'đúng']]);

@@ -355,7 +355,7 @@ export function khongDungCache(opts: TutorAskOpts): boolean {
  * Chuẩn bị một lượt hỏi TRƯỚC khi đụng cache: đối chiếu slide với bài, rồi xem đây có đúng là câu mẫu không.
  *
  * Là câu mẫu ⇒ câu trả lời sẽ được phát cho mọi người học, nên mọi thứ client có thể cài vào prompt bị bỏ (lịch sử, đề quiz, mốc đang xem)
- * hoặc thay bằng bản lấy từ bài (tên slide, tên đoạn). Chip vốn là câu hỏi đứng một mình nên bỏ lịch sử không làm câu trả lời kém đi.
+ * hoặc thay bằng bản của máy chủ (chính câu hỏi, tên slide, tên đoạn). Chip vốn là câu hỏi đứng một mình nên bỏ lịch sử không làm câu trả lời kém đi.
  * Không phải câu mẫu ⇒ `ck` rỗng, hỏi như thường.
  */
 export async function chuanBiHoi(lessonId: number, nen: NenBai, opts: TutorAskOpts): Promise<{ opts: TutorAskOpts; ck?: string; phuDe?: 'co' | 'khong' }> {
@@ -376,7 +376,7 @@ export async function chuanBiHoi(lessonId: number, nen: NenBai, opts: TutorAskOp
   const mau = nhanCauMau({ ...o, coAnh: khongDungCache(opts) }, that, phan);
   if (!mau) return { opts: o };
   return {
-    opts: { ...o, history: [], quizContext: undefined, phuDeGiay: undefined, ...(mau.doan ? { doan: mau.doan } : {}) },
+    opts: { ...o, question: mau.cau, history: [], quizContext: undefined, phuDeGiay: undefined, ...(mau.doan ? { doan: mau.doan } : {}) },
     ck: khoaCache(nen, mau.khoa), phuDe: mau.phuDe,
   };
 }
@@ -729,8 +729,11 @@ export async function buildTutorCall(
   return { system, messages, coPhuDe: !!phuDe };
 }
 
+/** `mucLuu` + `cauHoi`: để route ghi "Câu hỏi thường gặp" đúng câu đã thật sự gửi AI. */
+export interface KetQuaHoi { answer: string; cached: boolean; english: boolean; mucLuu: MucLuu; cauHoi: string }
+
 /** Trả lời một câu (không stream) — đường lùi khi SSE hỏng. Có cache cho chip. */
-export async function askCourseTutor(lessonId: number, goc: TutorAskOpts): Promise<{ answer: string; cached: boolean; english: boolean; mucLuu: MucLuu }> {
+export async function askCourseTutor(lessonId: number, goc: TutorAskOpts): Promise<KetQuaHoi> {
   await assertPro(goc.userId); // luôn: phải là Pro
   const nen = await napNen(lessonId, goc);
   const { english } = nen;
@@ -741,7 +744,7 @@ export async function askCourseTutor(lessonId: number, goc: TutorAskOpts): Promi
   const { opts, ck, phuDe } = await chuanBiHoi(lessonId, nen, goc);
   if (ck && !opts.refresh) {
     const hit = await getCachedAnswer(lessonId, ck, lang);
-    if (hit) return { answer: hit, cached: true, english, mucLuu: 'de' };
+    if (hit) return { answer: hit, cached: true, english, mucLuu: 'de', cauHoi: opts.question };
   }
 
   await assertAiReady(opts.userId); // MISS mới cần cầu dao + quota
@@ -765,7 +768,7 @@ export async function askCourseTutor(lessonId: number, goc: TutorAskOpts): Promi
   if (ck && (!phuDe || (phuDe === 'co') === coPhuDe) && nenLuuCache(answer, english, lessonId, ck)) {
     void ghiCache(lessonId, ck, lang, answer);
   }
-  return { answer, cached: false, english, mucLuu: ck ? 'de' : mucLuuFaq(opts) };
+  return { answer, cached: false, english, mucLuu: ck ? 'de' : mucLuuFaq(opts), cauHoi: opts.question };
 }
 
 /**
@@ -778,7 +781,7 @@ export async function streamCourseTutor(
   lessonId: number,
   goc: TutorAskOpts,
   onToken: (delta: string) => void,
-): Promise<{ answer: string; cached: boolean; english: boolean; mucLuu: MucLuu }> {
+): Promise<KetQuaHoi> {
   await assertPro(goc.userId);
   const nen = await napNen(lessonId, goc);
   const { english } = nen;
@@ -790,7 +793,7 @@ export async function streamCourseTutor(
   const { opts, ck, phuDe } = await chuanBiHoi(lessonId, nen, goc);
   if (ck && !opts.refresh) {
     const hit = await getCachedAnswer(lessonId, ck, lang);
-    if (hit) return { answer: hit, cached: true, english, mucLuu: 'de' };
+    if (hit) return { answer: hit, cached: true, english, mucLuu: 'de', cauHoi: opts.question };
   }
 
   await assertAiReady(opts.userId);
@@ -815,5 +818,5 @@ export async function streamCourseTutor(
   if (ck && (!phuDe || (phuDe === 'co') === coPhuDe) && nenLuuCache(answer, english, lessonId, ck)) {
     void ghiCache(lessonId, ck, lang, answer);
   }
-  return { answer, cached: false, english, mucLuu: ck ? 'de' : mucLuuFaq(opts) };
+  return { answer, cached: false, english, mucLuu: ck ? 'de' : mucLuuFaq(opts), cauHoi: opts.question };
 }

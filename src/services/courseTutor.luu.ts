@@ -51,9 +51,9 @@ export function mucLuuFaq(o: Pick<TutorAskOpts, 'history' | 'images' | 'quizCont
  * vừa nhận. Họ đã có câu trả lời trên màn hình rồi.
  */
 export async function luuLuotHoi(
-  lessonId: number, userId: number, question: string, kq: { answer: string; english: boolean; mucLuu: MucLuu }, db: Db = prisma,
+  lessonId: number, userId: number, kq: { cauHoi: string; answer: string; english: boolean; mucLuu: MucLuu }, db: Db = prisma,
 ): Promise<void> {
-  const q = question.trim();
+  const q = kq.cauHoi.trim();
   const a = (kq.answer ?? '').trim();
   if (!q || !a || kq.mucLuu === 'khong') return;
   const lang = kq.english ? 'en' : 'vi';

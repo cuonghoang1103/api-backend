@@ -80,7 +80,7 @@ ${gallery('cr-07', SLIDES)}
 <p class="lead">Before a viewer processes a single word you say, they already read something from HOW MUCH of you is in frame. A wide shot says "here is the place." A close-up says "look at this feeling." Chapter 4 gave you the words scene/shot/take/setup; this lesson gives you the seven sizes those shots actually come in, and which one to reach for without having to think about it mid-shoot.</p>
 
 <h3>Seven sizes, one ladder</h3>
-${slide('cr-07', 3, 'Bảy cỡ cảnh — từ đặc tả tới đại cảnh')}
+${slide('cr-07', 3, 'Seven shot sizes, from extreme close-up to extreme wide')}
 <div class="kv-grid">
   <div class="kv"><span class="k">ECU — Extreme close-up</span><span class="v">Đặc tả. One detail fills the frame: an eye, a fingertip on a key, a single line of code. No room for anything else.</span></div>
   <div class="kv"><span class="k">CU — Close-up</span><span class="v">Cận cảnh. The whole face, or a whole hand on an object. Reads emotion clearly; still too tight for a full talking-head lesson.</span></div>
@@ -219,7 +219,7 @@ ${slide('cr-07', 3, 'Bảy cỡ cảnh — từ đặc tả tới đại cảnh'
 <p class="lead">Lesson 7.1 picked how much of the subject is in frame. This lesson picks two things that change everything else about that shot: where you point the camera FROM (angle), and how "far" the lens itself reaches (focal length) — including a beginner mistake that makes almost every close-up selfie-style talking head look slightly wrong, and why it has nothing to do with the lens being "bad."</p>
 
 <h3>Five angles, five different relationships with your subject</h3>
-${slide('cr-07', 4, 'Góc máy — cùng một người, năm cách nhìn')}
+${slide('cr-07', 4, 'Camera angles: one person, five ways of seeing')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Eye level (ngang tầm mắt)</span><span class="v">Camera at the subject's own eye height. Neutral, relatable — the default for almost everything in this course, including every talking-head lesson.</span></div>
   <div class="kv"><span class="k">High angle (góc cao)</span><span class="v">Camera above, looking down. Makes the subject read as smaller, more vulnerable, less in control — use it on purpose, not by accident because your tripod happened to be tall.</span></div>
@@ -230,7 +230,7 @@ ${slide('cr-07', 4, 'Góc máy — cùng một người, năm cách nhìn')}
 <p>Tie this back to the interview example from Lesson 7.1: the main MCU of your classmate answering questions should be eye level — you are equals in a conversation, not interrogating them from above. A single top-down cutaway of their notes being written is a practical B-roll choice, not a power statement. A low-angle shot of the same person would feel strange and out of place in a friendly campus interview — save low angle for when you actually want someone to look imposing.</p>
 
 <h3>Focal length: the real millimeter numbers on your gear</h3>
-${slide('cr-07', 5, 'Tiêu cự tương đương — đồ nghề của bạn')}
+${slide('cr-07', 5, 'Equivalent focal length: your own gear')}
 <p><strong>Focal length</strong> (tiêu cự) — given here as its 35mm-equivalent number, the standard way to compare lenses of different physical sizes — controls how wide or narrow the camera's field of view is. A smaller mm number sees a wider slice of the world; a bigger number "reaches" further into a narrower slice. Your own kit spans a huge range:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">iPhone 16 Pro Max — Ultra Wide</span><span class="v">13mm, f/2.2. Widest angle you own — a full room, a whole desk setup, a establishing shot in a small space.</span></div>
@@ -240,7 +240,7 @@ ${slide('cr-07', 5, 'Tiêu cự tương đương — đồ nghề của bạn')}
 </div>
 
 <h3>The distortion myth: it is the DISTANCE, not the lens</h3>
-${slide('cr-07', 6, 'Méo mặt là do KHOẢNG CÁCH, không phải ống rộng')}
+${slide('cr-07', 6, 'Face distortion comes from DISTANCE, not from the wide lens')}
 <p>Here is the beginner mistake this lesson exists to fix: you mount your phone on the Ultra Wide 13mm lens close to your face — maybe 25 to 30cm away — because it "fits everything in." The result: your nose looks noticeably larger than the rest of your face, your face itself looks subtly warped near the edges. The common explanation — "wide lenses distort faces" — is not quite right, and getting it right matters because the fix is completely different depending on which explanation you believe.</p>
 <p>What is actually happening: your nose is much closer to the lens than your ears are. At 30cm to the nose and roughly 42cm to the ears (a head is roughly 12cm deep), the ratio between those two distances is large — the nose ends up rendered about 40% bigger than the ears, because closer things always appear bigger, for ANY lens, at ANY focal length. Step back to 2 metres and use the 120mm telephoto to reframe the same close shot, and the nose-to-ear distance ratio shrinks to about 200cm vs 212cm — only a 6% difference, which reads as completely normal. The wide lens did not cause the distortion; standing close enough that a wide lens was NEEDED to fit the shot is what caused it. A telephoto lens used from close range would distort a face exactly the same way — you simply cannot get a telephoto lens close enough to a face to prove it, which is why this misconception persists.</p>
 <div class="callout warn"><p><strong>The same physics explains telephoto "compression":</strong> a 120mm shot from far away does not literally squeeze the background — it is showing you a narrow slice of a scene where foreground and background objects are, proportionally, closer in distance to each other than they were to a wide lens standing right next to the subject. The visual effect ("compression") is real; the cause is still distance, not a lens doing something magical.</p></div>
@@ -360,22 +360,22 @@ ${slide('cr-07', 6, 'Méo mặt là do KHOẢNG CÁCH, không phải ống rộn
 <p class="lead">Composition is simply deciding WHERE inside the rectangle things go. Get exposure and focus right and a badly composed shot still feels off to a viewer who could not tell you why. This lesson gives you the four placement rules that fix almost every "something feels off" shot, plus the one number in this whole chapter you should NOT trust blindly: the vertical safe zone.</p>
 
 <h3>The rule of thirds and headroom</h3>
-${slide('cr-07', 7, 'Quy tắc 1/3 & khoảng trống đầu')}
+${slide('cr-07', 7, 'The rule of thirds & headroom')}
 <p>Imagine the frame divided into a 3×3 grid. The <strong>rule of thirds</strong> says: put your subject's eyes near one of the four points where the lines cross, not dead center and not randomly placed. For a talking head, that usually means the eyes sit close to the UPPER third line. <strong>Headroom</strong> (khoảng trống đầu) is the space between the top of the subject's head and the top edge of the frame — too much and the person looks like they are sinking; too little and the top of their head feels cramped or even clipped. Getting the eyes on the upper-third line and getting headroom right are, in practice, the same adjustment — which is why the illustration above shows both problems side by side with the same fix.</p>
 
 <h3>Lead room (looking room)</h3>
-${slide('cr-07', 8, 'Khoảng nhìn & đặt giữa')}
+${slide('cr-07', 8, 'Lead room & centre framing')}
 <p><strong>Lead room</strong> (khoảng nhìn), sometimes called looking room, is the empty space left in the direction a subject is looking or facing. If someone is angled slightly toward the right side of the frame, leave more room on their right than their left — cramming them against the edge they are facing feels claustrophobic, like the frame itself is pushing them out.</p>
 
 <h3>When centering is actually correct</h3>
 <p>Every rule above has an exception, and this is the big one: a huge share of YouTube tutorials and talking-head channels place the subject dead center, symmetrically, with a plain background. That is not a mistake — for a SOLO subject with nothing else competing for attention in the frame, centering reads as confident and clean, and it means the subject stays framed correctly even if a platform crops the edges slightly differently on different devices. Centering becomes wrong only when it happens BY ACCIDENT — when there was no reason for it, and it leaves the frame lopsided or wastes space that should have gone to a second subject or an on-screen graphic.</p>
 
 <h3>Depth: making a flat rectangle feel like a real space</h3>
-${slide('cr-07', 9, 'Thêm chiều sâu cho khung hình phẳng')}
+${slide('cr-07', 9, 'Adding depth to a flat frame')}
 <p>A camera captures a flat image, but you can still suggest depth inside it. Put something soft and out-of-focus in the FOREGROUND (a plant, a keyboard edge, a cup), keep your subject sharp in the MIDGROUND, and let something small move gently in the BACKGROUND — that alone turns a flat frame into a layered one. <strong>Frame-in-frame</strong> means shooting through a natural edge — a doorway, a bookshelf gap, an open laptop screen — which draws the eye straight to your subject. Chapter 8 covers lighting setups in depth, but the short version here: a clean background with two or three meaningful objects and one small decorative light behind you does more for depth than any filter.</p>
 
 <h3>The vertical 9:16 safe zone — the one number in this chapter you should NOT trust blindly</h3>
-${slide('cr-07', 10, 'Vùng an toàn cho video dọc 9:16')}
+${slide('cr-07', 10, 'Safe areas for vertical 9:16 video')}
 <p>TikTok, Reels and YouTube Shorts all stack their own interface on top of your video: a caption/account block in the bottom-left, an engagement rail (like, comment, share) on the right, and sometimes a bar at the top. Text or a call-to-action placed where that interface sits gets covered.</p>
 <div class="callout warn"><p><strong>Be honest about what is verified here:</strong> unlike the focal-length numbers earlier in this chapter, none of these three platforms publishes an official pixel spec for their safe zone, and their interfaces change over time. Treat any specific percentage — including the illustration above — as an ESTIMATE, not a guaranteed number.</p></div>
 <p>The only way to actually know is to check yourself: export a short test clip with a grid overlay marking your intended safe area (CapCut and DaVinci Resolve can both add a simple guide grid), post it unlisted or as a draft, and open it in the real app on an actual phone to see exactly what gets covered on the device your audience will actually use.</p>
@@ -487,7 +487,7 @@ ${slide('cr-07', 10, 'Vùng an toàn cho video dọc 9:16')}
 <p class="lead">Everything so far in this chapter composed one frame. This lesson does two things: moves the camera on purpose, and makes sure that when you CUT between shots of the same scene, the viewer's mental map of who is where never breaks. Both matter for the exact same reason — Chapter 4's coverage only pays off in the edit if the shots you cut between actually cut together cleanly.</p>
 
 <h3>Six moves, one question before each: what is this FOR?</h3>
-${slide('cr-07', 11, 'Chuyển động máy — phải có động cơ')}
+${slide('cr-07', 11, 'Camera movement needs a motive')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Pan</span><span class="v">Camera stays in place, rotates left-right. Follows a subject moving sideways, or reveals something outside the original frame.</span></div>
   <div class="kv"><span class="k">Tilt</span><span class="v">Camera stays in place, rotates up-down. Follows a subject standing up or sitting down, or reveals height (a tall building, a tall shelf).</span></div>
@@ -507,13 +507,13 @@ ${slide('cr-07', 11, 'Chuyển động máy — phải có động cơ')}
 </div>
 
 <h3>The 180° rule — not the same "180°" from Lesson 5.2</h3>
-${slide('cr-07', 12, 'Quy tắc 180° — trục hành động khi DỰNG PHIM')}
+${slide('cr-07', 12, 'The 180° rule: the line of action when EDITING')}
 <div class="callout danger"><p><strong>Do not confuse this with the shutter rule from Lesson 5.2.</strong> That 180° is about shutter speed (double your frame rate). This 180° is about camera placement during editing — same two words, completely unrelated ideas.</p></div>
 <p>Draw an imaginary line — the <strong>axis of action</strong> — through the scene: between two people talking, or between you and whatever you are filming. The rule: keep every camera on the SAME side of that line for the whole scene. Cross it mid-scene without meaning to, and two people who were facing each other suddenly both seem to face the same direction, or appear to have swapped sides of the frame — genuinely disorienting to a viewer, even if they cannot say exactly why the cut feels wrong.</p>
 <p>Tie this to the lecture-hall interview from Lesson 7.1: if you are filming with two cameras at once (an A-cam on your classmate, a B-cam wider on both of you — Chapter 10 covers this setup), both cameras need to sit on the same side of the imaginary line between the two of you before you press record. Decide the axis once, out loud if it helps ("the line runs along the row of seats"), and do not move a camera to the other side mid-conversation.</p>
 
 <h3>The 30° rule — the fix for a same-subject jump cut</h3>
-${slide('cr-07', 13, 'Quy tắc 30° & liên tục giữa các cú cắt')}
+${slide('cr-07', 13, 'The 30° rule & continuity between cuts')}
 <p>The <strong>30° rule</strong> says: when you cut between two shots of the same subject, change the camera angle by at least 30 degrees. Cut between two shots that are too similar in angle and size, and the subject appears to visibly "pop" or jump in place — the same jump cut problem Chapter 4 warned about, caused this time by camera position instead of missing B-roll.</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Eyeline match</span><span class="v">If a subject looks screen-left in one shot, they must keep looking screen-left in every following shot of the same moment — flip it and the viewer loses track of who is looking at what.</span></div>

@@ -58,7 +58,7 @@ ${gallery('cr-01', SLIDES)}
 <p class="lead">A tutorial that gets steady views on YouTube for two years can vanish on TikTok in a day, and a 20-second clip that explodes on TikTok means little on YouTube search. That is not luck; each platform is built for a different kind of viewing. This lesson maps the four platforms you plan to use, with numbers for Vietnam, and ends with a job for each one.</p>
 
 <h3>The four platforms at a glance</h3>
-${slide('cr-01', 3, 'Bốn nền tảng, bốn luật chơi')}
+${slide('cr-01', 3, 'Four platforms, four sets of rules')}
 <div class="kv-grid">
   <div class="kv"><span class="k">YouTube</span><span class="v">Two doors in: <strong>search</strong> (people type a problem) and <strong>recommendations</strong> (home page, "up next"). Long videos keep getting found for years; Shorts bring in strangers. <small>Best home for your coding tutorials.</small></span></div>
   <div class="kv"><span class="k">TikTok</span><span class="v">The <strong>For You</strong> feed shows videos to people who do not follow you, based on their interests. Very fast feedback: within hours you know whether a hook works. <small>Best for discovery and testing ideas.</small></span></div>
@@ -67,7 +67,7 @@ ${slide('cr-01', 3, 'Bốn nền tảng, bốn luật chơi')}
 </div>
 
 <h3>Formats and lengths (as of 09/2026)</h3>
-${slide('cr-01', 4, 'Định dạng & độ dài')}
+${slide('cr-01', 4, 'Format & length')}
 <table>
   <tr><th>Platform</th><th>Aspect ratio</th><th>Length</th><th>Source &amp; note</th></tr>
   <tr><td>YouTube video</td><td>16:9</td><td>Up to 15 minutes by default; verified accounts up to 12 hours or 256 GB</td><td>YouTube Help</td></tr>
@@ -80,7 +80,7 @@ ${slide('cr-01', 4, 'Định dạng & độ dài')}
 <p>Two practical consequences: <strong>vertical 9:16 is the language of three of the four platforms</strong>, so learn to shoot vertically (Chapter 20), and <strong>verify your YouTube account early</strong> — a coding tutorial longer than 15 minutes cannot be uploaded without it.</p>
 
 <h3>Where Vietnamese viewers are</h3>
-${slide('cr-01', 5, 'Người Việt đang ở đâu')}
+${slide('cr-01', 5, 'Where Vietnamese viewers are')}
 <p>DataReportal's <em>Digital 2026: Vietnam</em> (data from October 2025) gives the advertising reach of each platform: Facebook 79.0 million, TikTok 76.1 million (aged 18+), YouTube 62.1 million, Instagram 11.7 million. As Section 0 explained, these count accounts, not unique people — use them to compare, not as head-counts. The message is clear anyway: your Vietnamese audience is overwhelmingly on Facebook, TikTok and YouTube; Instagram matters mainly for the English side.</p>
 
 <h3>One job for each platform</h3>
@@ -208,7 +208,7 @@ ${slide('cr-01', 5, 'Người Việt đang ở đâu')}
 <p class="lead">Beginners talk about the algorithm like weather: mysterious, moody, out of their control. The platforms themselves have described what their systems look at, and it is less mysterious than it sounds. This lesson uses only what YouTube and TikTok have published, separates it from the myths, and turns it into the few things you actually control.</p>
 
 <h3>What YouTube says its system uses</h3>
-${slide('cr-01', 6, 'YouTube đề xuất video dựa vào gì')}
+${slide('cr-01', 6, 'What YouTube bases its recommendations on')}
 <p>In a post on YouTube's official blog (15 September 2021), Cristos Goodrow, YouTube's VP of Engineering, listed the signals the recommendation system relies on:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Clicks</span><span class="v">Choosing to watch is a signal of interest — but a click alone is not trusted, because misleading titles also get clicks.</span></div>
@@ -221,7 +221,7 @@ ${slide('cr-01', 6, 'YouTube đề xuất video dựa vào gì')}
 <p class="note-ct"><strong>Why this matters for the rest of the course:</strong> the title and thumbnail win the click (Chapter 25), the hook and editing earn the watch time (Chapters 3 and 14), and keeping the promise earns satisfaction. Every chapter of this course pushes one of these levers.</p>
 
 <h3>What TikTok says about its For You feed</h3>
-${slide('cr-01', 7, 'TikTok "Dành cho bạn" dựa vào gì')}
+${slide('cr-01', 7, 'What TikTok\'s "For You" is based on')}
 <p>TikTok's newsroom post "How TikTok recommends videos #ForYou" (18 June 2020) groups its factors into three families:</p>
 <ul>
   <li><strong>User interactions</strong> — likes, shares, follows, comments, and what someone watches. Finishing a longer video from beginning to end is described as a strong signal.</li>
@@ -231,7 +231,7 @@ ${slide('cr-01', 7, 'TikTok "Dành cho bạn" dựa vào gì')}
 <p>One sentence in that post is worth remembering: <strong>follower count and a history of high-performing videos are not direct factors</strong> in the recommendation system. A new account with a good video is not locked out. That is exactly why short-form platforms are the fastest way for a new creator to be discovered.</p>
 
 <h3>Myths and what the platforms actually say</h3>
-${slide('cr-01', 8, 'Lời đồn và điều nền tảng thật sự nói')}
+${slide('cr-01', 8, 'The rumours, and what the platforms really say')}
 <table>
   <tr><th>Myth</th><th>What the sources say</th></tr>
   <tr><td>"Small channels never get recommended."</td><td>TikTok states follower count is not a direct factor. On YouTube, recommendations follow viewer satisfaction, which a small channel can earn.</td></tr>
@@ -371,7 +371,7 @@ ${slide('cr-01', 8, 'Lời đồn và điều nền tảng thật sự nói')}
 <p class="lead">"I make videos about technology" gives nobody a reason to subscribe. "I build real web apps step by step for Vietnamese IT students" does. A niche (ngách) is the specific topic and the specific people you serve. This lesson finds yours where three circles overlap, checks that people actually want it, and turns "the audience" into one real person you write every video for.</p>
 
 <h3>Three circles</h3>
-${slide('cr-01', 9, 'Chọn ngách: giao của ba vòng tròn')}
+${slide('cr-01', 9, 'Choosing a niche: where three circles meet')}
 <div class="kv-grid">
   <div class="kv"><span class="k">What you are good at — or learning in public</span><span class="v">Things you can explain without looking up every sentence. You do not need to be an expert; being two steps ahead of your viewer is enough, as long as you are honest about it.</span></div>
   <div class="kv"><span class="k">What other people need</span><span class="v">Problems people search for, ask about in groups and struggle with in class.</span></div>
@@ -396,7 +396,7 @@ ${slide('cr-01', 9, 'Chọn ngách: giao của ba vòng tròn')}
 </div>
 
 <h3>Write for ONE person</h3>
-${slide('cr-01', 10, 'Viết cho MỘT người cụ thể')}
+${slide('cr-01', 10, 'Write for ONE specific person')}
 <p>An <strong>audience persona</strong> (chân dung khán giả) is a short description of one imaginary but realistic viewer. It keeps every decision concrete: which words to explain, how fast to go, what to show first. For example:</p>
 <div class="callout ok"><p><strong>Minh, 20, second-year IT student.</strong> Passed the web programming course but has never built a product alone. Watches YouTube on his phone in the evening, searches things like "how to deploy a website" and "CORS error". Afraid of English documentation. Wants a real project for his internship CV. <em>Pain: finishes tutorials but still cannot build anything alone.</em></p></div>
 <ul>
@@ -528,7 +528,7 @@ ${slide('cr-01', 10, 'Viết cho MỘT người cụ thể')}
 <p class="lead">You do not need a logo to have a brand. Your brand is what viewers expect when they see your name: the topics, the tone, the quality. This lesson turns your niche into three or four content pillars, makes your identity consistent across platforms, and connects everything to the one place you own — cuongthai.com.</p>
 
 <h3>Content pillars</h3>
-${slide('cr-01', 11, 'Trụ cột nội dung — 3 đến 4 cột')}
+${slide('cr-01', 11, 'Content pillars: 3 to 4 of them')}
 <p><strong>Content pillars</strong> (trụ cột nội dung) are the three or four recurring kinds of video your channel makes. They give viewers a clear expectation and give you an endless source of ideas. For your niche:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Teach</span><span class="v">Step-by-step tutorials, real bug fixes, concepts explained with diagrams.</span></div>
@@ -539,7 +539,7 @@ ${slide('cr-01', 11, 'Trụ cột nội dung — 3 đến 4 cột')}
 <p>Every video belongs to exactly one pillar. If an idea fits none of them, it is either a new pillar you are deliberately adding — or a distraction.</p>
 
 <h3>One identity everywhere</h3>
-${slide('cr-01', 12, 'Nhận diện đồng nhất trên mọi nền tảng')}
+${slide('cr-01', 12, 'One identity across every platform')}
 <table>
   <tr><th>Element</th><th>What to do</th></tr>
   <tr><td>Name / handle</td><td>The same @handle everywhere if it is free; if not, the same suffix on every platform. People search for you by name.</td></tr>
@@ -551,7 +551,7 @@ ${slide('cr-01', 12, 'Nhận diện đồng nhất trên mọi nền tảng')}
 <p>A bio example in Vietnamese and English: <em>"Mình dựng web thật và dạy lại từng bước cho sinh viên IT — khoá học miễn phí tại cuongthai.com"</em> / <em>"I build real web apps and teach them step by step — free courses at cuongthai.com"</em>.</p>
 
 <h3>Your website at the centre</h3>
-${slide('cr-01', 13, 'Website là trung tâm — mọi kênh dẫn về')}
+${slide('cr-01', 13, 'The website is the centre; every channel leads to it')}
 <p>Platforms are rented land. They change features, rules and reach every year, and none of them lets you take your audience with you. Your website is the only place you own. The <strong>hub-and-spoke</strong> model (mô hình trung tâm – nan hoa) makes every platform a road that leads home:</p>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">Spokes</span><span class="lz-t">TikTok · Reels · Shorts</span><span class="lz-d">Strangers discover you. Link in bio.</span></div>

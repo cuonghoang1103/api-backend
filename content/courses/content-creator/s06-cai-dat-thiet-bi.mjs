@@ -67,21 +67,21 @@ ${gallery('cr-06', [
 <h3>Resolution, fps, and the one fact that changes everything in Vietnam</h3>
 <p>Pocket 3's 1-inch sensor shoots Normal video at 4K, 2.7K and 1080p, each at 24/25/30/48/50/60 fps, plus Slow Motion at 4K120, 2.7K120, and 1080p up to 240fps. Rotate the touchscreen 90° and it reframes to 9:16 for TikTok/Reels without cropping later.</p>
 <div class="callout warn"><p><strong>The one number that matters more than any other in Vietnam:</strong> mains power here runs at <strong>50 Hz</strong>. Fluorescent and LED lights flicker at twice that, 100 times a second. If your shutter speed (tốc độ màn trập — how long the sensor collects light per frame) does not line up with that rhythm, you get rolling dark bands across indoor footage. The fix is boring but absolute: shoot <strong>25 or 50 fps</strong>, not 24/30/60, and set shutter to <strong>1/50</strong> (or 1/100 if 1/50 still shows a faint band).</p></div>
-${slide('cr-06', 4, 'Đọc màn hình cài đặt Pocket 3')}
+${slide('cr-06', 4, 'Reading the Pocket 3 settings screen')}
 <p>Swipe left on the touchscreen to open image settings, tap <strong>PRO</strong>, and you get manual control over Exposure (Auto/M), White Balance (AWB/M), Focus Mode, and — in Video mode only — Image Adjustment and Glamour Effects. Everything on the HUD above reads left to right: resolution+fps, color mode, shutter, ISO, white balance.</p>
 
 <h3>Five presets — pick one, stop re-deciding every time</h3>
 <p>You do not need to reason through the exposure triangle before every clip. Save these as your five presets (Pocket 3 keeps up to five in Custom Mode) and just pick the situation:</p>
-${slide('cr-06', 5, 'Bảng preset Pocket 3 theo tình huống')}
+${slide('cr-06', 5, 'Pocket 3 presets by situation')}
 <div class="callout ok"><p><strong>When to use D-Log M (and when not to):</strong> D-Log M is Pocket 3's 10-bit flat color profile — wider dynamic range, designed for color grading afterward. Only shoot it if you are actually going to grade in Chapter 15. Straight out of the camera, D-Log M footage looks washed out and grey; if you post it without grading, Normal color mode looks better to every viewer who is not you. (Pocket 3 also offers a third mode, <strong>HLG</strong> — wider dynamic range than Normal but, unlike D-Log M, meant to look acceptable straight out of camera on an HLG-compatible screen. Treat it as a middle ground you will rarely need in this course; default to Normal or D-Log M.)</p></div>
 
 <h3>Three gimbal modes — the camera moves differently in each</h3>
 <p>Pocket 3's three-axis mechanical gimbal is the whole reason it beats a phone on a stick for walking shots. Swipe down → tap the gimbal icon to switch modes:</p>
-${slide('cr-06', 6, 'Ba chế độ gimbal của Pocket 3')}
+${slide('cr-06', 6, 'The Pocket 3\'s three gimbal modes')}
 <p>Follow is the right default for nearly everything, including this course's talking-head lessons. Save FPV for a specific creative reason — it is the mode with the least stabilization, not the "advanced" mode.</p>
 
 <h3>Sound: the built-in mics, and when to plug in more</h3>
-${slide('cr-06', 7, 'Mic tích hợp và mic rời của Pocket 3')}
+${slide('cr-06', 7, 'The Pocket 3\'s built-in mic and external mics')}
 <p>The three-mic array on the body is enough for casual vlogging in a quiet room. Two things worth knowing: <strong>Wind Noise Reduction</strong> only touches the built-in mics — it does nothing once an external mic is connected. And Pocket 3 links to a <strong>DJI Mic 2 or Mic 3</strong> transmitter directly over Bluetooth with no receiver needed (DJI calls this OsmoAudio) — Control Center → Wireless Microphone → TX1/TX2. The original DJI Mic (no number) instead plugs into the USB-C port through the bundled adapter as a wired receiver, not Bluetooth.</p>
 
 <h3>Two apps, two jobs</h3>
@@ -195,11 +195,11 @@ ${slide('cr-06', 7, 'Mic tích hợp và mic rời của Pocket 3')}
 
 <h3>The three lenses, and why the number "24mm" matters more than "48MP"</h3>
 <p>iPhone 16 Pro Max has three rear cameras: the 48MP Fusion main camera (24mm equivalent, ƒ/1.78), a 48MP Ultra Wide (13mm, ƒ/2.2), and a 12MP 5x Telephoto (120mm, ƒ/2.8). The megapixel count only matters for stills — for video, what changes your shot is the equivalent focal length, because that decides how much of the room is in frame.</p>
-${slide('cr-06', 9, 'So sánh góc nhìn Pocket 3 và ba ống kính iPhone')}
+${slide('cr-06', 9, 'Field of view: the Pocket 3 against the iPhone\'s three lenses')}
 <p>Compare that to Pocket 3's fixed 20mm — the Ultra Wide (13mm) is the closest match for a wide establishing shot, the main 1x (24mm) is close to Pocket 3's own field of view, and the 5x tele (120mm) is what you reach for from across a room without walking closer.</p>
 
 <h3>Settings › Camera › Record Video — six things to change today</h3>
-${slide('cr-06', 8, 'Bảng cài đặt Settings > Camera của iPhone')}
+${slide('cr-06', 8, 'The iPhone\'s Settings > Camera table')}
 <p>Turn on <strong>PAL formats</strong> first — without it, 25 fps is hidden from the picker and you are stuck with 24/30/60, none of which line up cleanly with 50 Hz mains. <strong>Lock Camera</strong> stops the phone from silently swapping lenses mid-shot when you drift closer or farther from your subject — exactly the kind of jump cut you do not want in the middle of a take. <strong>Lock White Balance</strong> keeps skin tone from drifting between takes of the same scene.</p>
 <div class="callout warn"><p><strong>Should you turn off HDR Video (Dolby Vision)?</strong> Apple's own documentation says supported iPhones "record video in Dolby Vision HDR," and non-HDR devices automatically receive "an SDR version of the same video" when you share it — so the raw file itself is not broken either way. The reason to turn it <strong>off by default in this course</strong> is the edit, not the export: you will be cutting iPhone clips against Pocket 3 clips, which only ever shoot standard SDR/Rec.709. Starting both cameras in SDR means one less color-space conversion to get wrong in DaVinci Resolve or CapCut later. Turn HDR Video back on only for a single-camera, phone-only piece where you understand the HDR pipeline end to end — that is not this course's default workflow.</p></div>
 
@@ -314,7 +314,7 @@ ${slide('cr-06', 10, 'Wireframe app Blackmagic Camera')}
 <h2>iPad, Mac, and the Linux machine: three roles, not three copies of the same job</h2>
 <p class="lead">You do not need to decide which of your three non-camera devices is "the edit machine" — they each already do a different job well, and fighting that (trying to color-grade on the iPad, or trusting the Linux machine to just open an iPhone clip) is where people lose time. This lesson is short on purpose: it tells you what each machine is for now, and points to exactly where the deep version of that job is taught later.</p>
 
-${slide('cr-06', 11, 'Luồng dữ liệu từ máy quay tới bản dựng cuối')}
+${slide('cr-06', 11, 'The data flow from camera to final edit')}
 
 <h3>iPad Pro M5 — the device you hold, not the device you edit color on</h3>
 <p>Before a shoot, the iPad is where you sketch the storyboard with Apple Pencil Pro (Chapter 4) and where you run the Teleprompter in this site's own <strong>/creator</strong> tool — Space to start/stop, R and F to change speed, the arrow keys to nudge position, so you can read a script while looking near the lens instead of down at a phone. During a shoot it doubles as a second screen for framing or a monitor a friend can watch. Apple's own ProRes support page lists the 11-inch and 13-inch iPad Pro (M5) among the devices that can play back and edit ProRes footage — so light edits, reviewing footage, and quick CapCut or DaVinci Resolve for iPad cuts are all realistic on it. What it is not: your primary color-grading machine. Save that for the Mac.</p>
@@ -330,7 +330,7 @@ ${slide('cr-06', 11, 'Luồng dữ liệu từ máy quay tới bản dựng cu�
 → sau lệnh trên: DNxHR HQ + PCM, cùng 5 giây = 115MB (nặng gấp ~10 lần)</div>
 <p>That size jump is the real reason a Linux edit machine needs generous free disk space — a proxy file is not a convenience, it is the only way free Resolve can open the clip at all.</p>
 
-${slide('cr-06', 12, 'Bảng phần mềm dựng theo từng máy')}
+${slide('cr-06', 12, 'Editing software for each machine')}
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — dragging an iPhone or Pocket 3 clip straight into DaVinci Resolve on the Linux machine:</strong> free Resolve will not show a helpful "please transcode this" message — the clip often just fails to import, or imports with no video track, which looks like a broken install rather than a missing codec. If a clip refuses to load only on the Linux machine and opens fine on the Mac, this codec gap is almost always why — transcode it first with the command above.</p></div>
 
@@ -451,7 +451,7 @@ ${slide('cr-06', 13, 'Storage table, in GB per hour')}
 <p>Pocket 3 requires a microSD rated <strong>UHS-I Speed Grade 3</strong> (also written U3 — guaranteed minimum 30 MB/s sustained write) and supports cards up to 1 TB. DJI's own recommended list includes Kingston Canvas Go! Plus and Canvas React Plus, Lexar Pro (1066x) and Lexar Silver Plus, and SanDisk Extreme Pro — a card without that U3/V30 rating can drop frames or corrupt a 4K recording mid-shot even if it has plenty of free space, because the rating is about sustained write speed, not capacity.</p>
 <div class="callout ok"><p><strong>Run two cards, not one:</strong> keep a second card so one is always recording while the other has already been offloaded from yesterday. If a card is lost, damaged, or corrupts, you lose one day, not your whole backlog.</p></div>
 
-${slide('cr-06', 14, 'Checklist thẻ nhớ, pin, nhiệt')}
+${slide('cr-06', 14, 'Checklist: card, battery, heat')}
 
 <h3>Battery and heat in a Vietnamese summer</h3>
 <p>Pocket 3's built-in battery is 1300 mAh, rated for about 166 minutes of 1080p/24fps recording with Wi-Fi off — real-world runtime with the gimbal actively moving and 4K recording is noticeably shorter. The optional Battery Handle adds 950 mAh when you need a full day out. DJI's own usage notice is explicit: do not cover the ventilation area, and if the camera overheats, <strong>it stops recording</strong> to protect itself — in Vietnam's summer heat, that is a real risk with 4K120 or ProRes-heavy sessions specifically, not a hypothetical one. Build in a break between demanding clips rather than discovering the shutdown mid-take.</p>
@@ -461,7 +461,7 @@ ${slide('cr-06', 14, 'Checklist thẻ nhớ, pin, nhiệt')}
 <p class="note-ct"><strong>Connects to next:</strong> Chapter 10's shoot-day checklist covers offloading cards the same day, and Chapter 11 turns "offload" into a full 3-2-1 backup routine with checksums.</p>
 
 <h3>🎬 Practice (10 minutes)</h3>
-${slide('cr-06', 15, 'Checklist thực hành cuối chương')}
+${slide('cr-06', 15, 'End-of-chapter practice checklist')}
 <div class="callout ok"><ol>
 <li>Format one microSD card inside Pocket 3 itself (not on a computer), and rename it with today's date.</li>
 <li>Record exactly 1 minute at your "indoors" preset, then check the actual file size on the card.</li>

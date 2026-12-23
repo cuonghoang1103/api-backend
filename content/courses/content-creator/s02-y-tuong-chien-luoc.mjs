@@ -60,13 +60,13 @@ ${gallery('cr-02', SLIDES)}
 <p class="lead">You already know who you are filming for: Minh, the second-year student from Lesson 1.3, who finishes tutorials but still cannot build anything alone. The question that shows up every week from here on is smaller and more annoying: what, specifically, do you film next Monday? This lesson gives you eight places that question answers itself, and one habit that stops the answers from evaporating.</p>
 
 <h3>The real problem is capture, not inspiration</h3>
-${slide('cr-02', 3, 'Ý tưởng không thiếu — thiếu là hệ thống')}
+${slide('cr-02', 3, 'Ideas are not scarce; a system is')}
 <p>A good idea occurs to you in the shower, on the bus, mid-debugging session — never at a desk with a blank "new video" form open. If the only place that idea can go is your memory, it is gone by dinner. The fix is not becoming more creative; it is having a landing spot fast enough that the idea survives contact with the rest of your day. That landing spot is <code>/creator/ideas</code> — the Idea Bank.</p>
 <p>The capture box at the top takes a title (up to 140 characters) and an optional hook (up to 280 characters) — nothing else, on purpose. Press Enter, it is saved. From there, every idea sits in exactly one of four states, shown as filter tabs with live counts: <strong>Đã ghi</strong> (Captured — what every new idea starts as), <strong>Đã gọt</strong> (Refined — once you have come back and sharpened it with a real hook and notes), <strong>Đã nâng</strong> (Promoted — you pressed "Nâng thành dự án" and it became a real project), and <strong>Đã cất</strong> (Archived — not now, but not deleted; "Cất đi" keeps it, it never disappears). Each card also takes a private 1–5 star rating, which Lesson 2.2 turns into a real filter.</p>
 <p class="note-ct"><strong>The rule that makes this work:</strong> capture first, judge later. A half-formed idea typed in ten seconds is worth infinitely more than a brilliant one you meant to write down.</p>
 
 <h3>Eight places that never run dry</h3>
-${slide('cr-02', 4, '8 nguồn ý tưởng không bao giờ cạn')}
+${slide('cr-02', 4, '8 sources of ideas that never run dry')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Viewer questions</span><span class="v">Comments, DMs, questions asked in class or in a group chat. If one person asked, ten more had the same question and said nothing.</span></div>
   <div class="kv"><span class="k">Your own learning log</span><span class="v">Every bug you personally fixed this week is a video someone else will hit next month. This is the fastest-refilling source you have, because it needs no research — you already lived it.</span></div>
@@ -83,7 +83,7 @@ ${slide('cr-02', 4, '8 nguồn ý tưởng không bao giờ cạn')}
 <p>Google Trends is a different, complementary tool — not YouTube-specific, and not tied to your channel. Its Explore view lets you compare how interest in two or three topics has moved over months or years, and break it down by country or city. Use it to decide which of two similarly-scored ideas to film first, not to invent ideas from nothing.</p>
 
 <h3>Outlier videos: demand, already proven by someone else's numbers</h3>
-${slide('cr-02', 5, 'Video "vượt trội" — tín hiệu mạnh nhất về nhu cầu')}
+${slide('cr-02', 5, '"Outlier" videos: the strongest signal of demand')}
 <p>An <strong>outlier</strong> (video vượt trội) is not a named feature on any platform — it is a method you run yourself, in under two minutes. Open a channel that shares your niche, go to its Videos tab, sort by <strong>most popular</strong>, and look at the top few against the channel's normal range. A channel that usually sits at 7,000–10,000 views but has one video at 48,000 is telling you something specific: that topic pulled in far more people than the channel's own subscriber base explains, which means the topic itself has pull beyond that one creator's audience.</p>
 <p>An outlier is a lead, not a script to copy. Before touching the topic, ask why it worked: was it the topic, the title, a specific angle, or timing? Copying the thumbnail style while missing the reason it worked gives you a worse version of someone else's video instead of your own answer to the same demand.</p>
 
@@ -197,7 +197,7 @@ ${slide('cr-02', 5, 'Video "vượt trội" — tín hiệu mạnh nhất về n
 <p class="lead">Twenty ideas from last lesson is a good problem to have, and also a new one: you cannot film all twenty this week. This lesson gives you a fast way to sort them, a rule that catches weak ideas before you ever pick up a camera, and the cheapest possible way to test one you are still unsure about.</p>
 
 <h3>Four questions, one number</h3>
-${slide('cr-02', 6, 'Chấm điểm trước khi quay')}
+${slide('cr-02', 6, 'Score an idea before you film it')}
 <p>The single 1–5 star field on an idea card in <code>/creator/ideas</code> is deliberately just one number — but arriving at it honestly means weighing four things first, on paper or in your head, before you touch the star widget:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Demand</span><span class="v">Does anyone actually search for or ask this? An idea with no evidence of demand from Lesson 2.1's sources starts weak, however interesting it is to you.</span></div>
@@ -208,12 +208,12 @@ ${slide('cr-02', 6, 'Chấm điểm trước khi quay')}
 <p>A worked example from the slide: "Deploy Next.js to a VPS, start to finish" scores 5/5/2/5 — high demand, a real edge (you have done this on your own site), low effort this week (it is a long shoot), strong packaging — total 17. "A history of JavaScript" scores 2/2/3/3 for a total of 10: nobody is asking, you have no special angle, and it is not obviously packageable either. The number is not a law — it is a fast way to notice when an idea you like on instinct is actually thin on the things that make a video work.</p>
 
 <h3>Packaging comes before filming, not after</h3>
-${slide('cr-02', 7, 'Đóng gói TRƯỚC khi quay')}
+${slide('cr-02', 7, 'Package it BEFORE you film')}
 <p><strong>Packaging</strong> (đóng gói) means writing the title and sketching the thumbnail before you shoot a single frame — the opposite of the common order, where the title gets bolted on afterward because something has to go in the box. Filming first and packaging later produces exactly what you would expect: a vague title like "Learning Next.js, part 3" that promises nothing, because nothing was promised when the plan was made.</p>
 <p>The test is simple and a little uncomfortable: if you cannot write a title that would make <em>you</em> click, on a normal day, scrolling past it — do not film yet. That is not a failure, it is useful information: the idea needs one more pass of refining (back to Đã gọt in the Idea Bank) before it earns a shoot day. Chapter 25 goes deep on writing titles and designing thumbnails; this lesson only asks you to attempt the title early enough that it can steer the shoot, not just describe it afterward.</p>
 
 <h3>Test cheap before you build big</h3>
-${slide('cr-02', 8, 'Thử rẻ trước, làm lớn sau')}
+${slide('cr-02', 8, 'Test cheaply first, go big later')}
 <p>Some ideas score well on paper and you are still not sure. For those, there is a cheaper move than committing to a full long video: film a 45-second short the same evening, post it, and read what comes back — did people watch to the end, share it, or comment asking for more? A weak short costs you one evening. A weak long video, scripted and shot properly, costs you the better part of a week. When the short performs, the long version already has proof of demand behind it; when it does not, you have lost almost nothing. "Performs" does not require Studio-level analytics here — a short people watch to the end, share, or comment on asking "when's the full video?" is a clear enough signal to commit; one that gets scrolled past in silence is a clear enough signal to let the idea sit in Đã cất a little longer.</p>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — scoring by how excited you feel.</strong> Excitement is real but it is not one of the four criteria. An idea that thrills you and scores low on demand and packaging is a diary entry, not necessarily a video — at least not yet.</p></div>
@@ -310,7 +310,7 @@ ${slide('cr-02', 8, 'Thử rẻ trước, làm lớn sau')}
 <p class="lead">Lesson 1.4 gave your channel 3–4 content pillars. On their own, pillars are still abstract — "teaching" is not a plan for next Tuesday. This lesson turns each pillar into a named series with its own rhythm, picks a cadence a student can actually sustain, and shows you exactly what <code>/creator/calendar</code> does and does not track.</p>
 
 <h3>Turn a pillar into a series people come back for</h3>
-${slide('cr-02', 9, 'Trụ cột → series có tên')}
+${slide('cr-02', 9, 'A pillar → a named series')}
 <p>A <strong>series</strong> is a pillar with a name and a rhythm: not "I make teaching videos" but <em>"Real web from zero"</em>, one feature per episode, every week. A name gives a viewer a reason to come back for the next one specifically, instead of hoping you post something good eventually. It also gives you a smaller decision each week — not "what do I film", but "what's the next episode of this".</p>
 <table>
   <tr><th>Pillar</th><th>Series</th><th>Cadence</th></tr>
@@ -322,13 +322,13 @@ ${slide('cr-02', 9, 'Trụ cột → series có tên')}
 <p>This is not just a naming trick — it is a real field. Open a project's <strong>Tổng quan</strong> (Overview) tab in <code>/creator/projects/[id]</code> and you will find <code>seriesName</code> and an episode number. Fill them in and the series name and episode show up on the project's card in the pipeline board, so a glance at the board tells you which series is falling behind.</p>
 
 <h3>A cadence you can keep beats one that looks impressive for two weeks</h3>
-${slide('cr-02', 10, 'Nhịp đăng thực tế cho sinh viên (ví dụ)')}
+${slide('cr-02', 10, 'A realistic posting rhythm for students (example)')}
 <p>A workable starting cadence for a student with classes: <strong>1 long video a week, 2–3 shorts a week, 1 batching session a week</strong> to shoot all of it, and <strong>2 finished videos always sitting in reserve</strong> — a buffer so a bad week (exams, a sick day, a broken hard drive) does not mean an empty channel. Consistency beats volume: pick a rhythm you can hold <em>through exam week</em>, not just during a calm one, then raise it once that rhythm feels automatic rather than effortful.</p>
 
 <h3>Planning four weeks — and what the real calendar actually stores</h3>
-${slide('cr-02', 11, 'Nhịp 4 tuần — kế hoạch của bạn')}
+${slide('cr-02', 11, 'A 4-week rhythm: your plan')}
 <p>A four-week plan you sketch yourself — on paper, in notes, or in a table like this one — is not a screenshot of any page on the site; it is your own working rhythm. A realistic one is not perfectly even: in the example above, the long video lands exactly once a week all four weeks, while shorts land unevenly — one in week 1, two in week 2, one plus a vlog in week 3, none in week 4 (a deliberate Sunday off, replaced by a data-review session). That unevenness is normal. The cadence numbers above are a ceiling to aim for, not a quota you must hit every single week without exception.</p>
-${slide('cr-02', 12, '/creator/calendar thật: chỉ hai mốc mỗi dự án')}
+${slide('cr-02', 12, 'The real /creator/calendar: only two dates per project')}
 <p>The real <code>/creator/calendar</code> is narrower than a weekly planning table, on purpose. It has two view modes — <strong>Tháng</strong> (Month, a grid with a coloured dot per event) and <strong>Lịch trình</strong> (Agenda, a list grouped by week) — and every project can carry exactly <strong>two</strong> dates: a filming date (amber dot, "Quay") and a publish date (emerald dot, "Đăng"). Click an empty day and two buttons appear, <strong>"Lên lịch quay"</strong> and <strong>"Lên lịch đăng"</strong>, which open the new-project form with that date already filled in; for an existing project, the same two dates live in its Tổng quan tab, right next to the series name. A "Sắp tới" (Up next) panel lists your next three dates, and a footer link opens the full project list.</p>
 <p class="note-ct"><strong>What the calendar does not do:</strong> it has no idea of "scripting" or "editing" as calendar events — those are production <em>stages</em>, not dates. To see a project move through Ý tưởng → Viết kịch bản → Đang quay → Đang dựng → Đã lên lịch → Đã đăng, that is <code>/creator/pipeline</code>, a Kanban board where you drag a card across columns to change its stage. The calendar answers "when"; the pipeline answers "how far along".</p>
 
@@ -431,11 +431,11 @@ ${slide('cr-02', 12, '/creator/calendar thật: chỉ hai mốc mỗi dự án')
 <p class="lead">Lesson 2.3 ended with a batching session — several videos shot in one sitting because setting up lights and audio is the expensive part, not the recording itself. This lesson finishes the thought: that same footage, and the thinking behind it, can become far more than the videos you planned to cut from it, if you deliberately reuse it instead of moving straight to the next idea.</p>
 
 <h3>What one batching session actually buys you</h3>
-${slide('cr-02', 13, 'Quay dồn một buổi — nhiều video')}
+${slide('cr-02', 13, 'Batch filming: one session, many videos')}
 <p>A concrete six-hour session: <strong>9:00–9:30</strong> setting up lights, audio and framing, <strong>9:30–12:00</strong> filming the A-roll of the long video from your two-column script (Chapter 3), <strong>12:00–13:30</strong> filming three short videos in the same setup, changing only your shirt so they do not look identical to the long video's audience, <strong>13:30–14:30</strong> B-roll (hands typing, screen close-ups, cutaways), <strong>14:30–15:00</strong> a thumbnail photo shoot with the iPhone's 48MP camera. Setup happens once; everything after it is close to free. That is the actual argument for batching — not that it saves time on any single video, but that it turns fixed setup cost into output for four or five pieces at once.</p>
 
 <h3>The repurposing pyramid</h3>
-${slide('cr-02', 14, 'Kim tự tháp tái sử dụng')}
+${slide('cr-02', 14, 'The reuse pyramid')}
 <p>One long YouTube video is the base of research, scripting and careful filming — the most expensive thing you make. Everything below it in the pyramid is cheaper to produce precisely because the thinking is already done:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">3–5 shorts</span><span class="v">The single best moment, insight or punchline from the long video, each recut as its own Short / Reel / TikTok with its own hook.</span></div>
@@ -446,7 +446,7 @@ ${slide('cr-02', 14, 'Kim tự tháp tái sử dụng')}
 <p>The order matters less than the habit: before starting the next idea from your list, spend twenty minutes asking what this one shoot can still become. A long video that only ever becomes one YouTube upload wasted most of what the batching session paid for.</p>
 
 <h3>Cross-posting without wrecking either platform</h3>
-${slide('cr-02', 15, 'Đăng chéo đúng cách')}
+${slide('cr-02', 15, 'Cross-posting done right')}
 <p>Reusing content across platforms only works if each version looks like it belongs there. Export one clean master with <strong>no watermark</strong>, cut a proper vertical version for short-form instead of dropping the 16:9 file into a 9:16 feed, and rewrite the caption for each destination rather than pasting the same hashtags everywhere.</p>
 <p>This is not just a taste preference — Instagram said so directly. In a February 2021 post from its official Creators account, Instagram stated that low-quality or <em>visibly recycled</em> Reels — specifically content carrying logos or watermarks from other apps — would become less discoverable in places like the Reels tab. Re-uploading a watermarked TikTok clip straight to Reels still reaches your existing followers normally; it is the broader discovery placement that gets throttled. Re-exporting your own clean file instead costs a few extra minutes and avoids the penalty entirely.</p>
 

@@ -96,7 +96,7 @@ ${gallery('cr-11', SLIDES)}
 
 <h3>One folder per shoot, named so the filesystem sorts it for you</h3>
 <p>The structure this course uses is <code>YYYY-MM-DD_slug</code> — a date first (so Finder/Explorer's default alphabetical sort is also a chronological sort, with zero extra clicks), then a short slug describing the shoot. Under it, five fixed subfolders: <code>01_footage</code> (camera-original files, never edited in place), <code>02_audio</code> (any separately-recorded sound, e.g. a DJI Mic), <code>03_project</code> (your editing-software project file), <code>04_export</code> (finished renders), <code>05_thumbnail</code> (the cover image). <code>01_footage</code> itself splits by camera — <code>A-cam</code> for your primary angle, <code>B-cam</code> for your second — which matters the moment you shoot Pocket 3 and iPhone at once for a multicam edit (Chapter 13.3).</p>
-${slide('cr-11', 3, 'Cấu trúc thư mục dự án')}
+${slide('cr-11', 3, 'The project folder structure')}
 <p>Why this exact shape and not something simpler? Because every part of it answers a real question you will ask yourself weeks later: "which shoot was this from" (the date), "what was this about" (the slug), "is this the camera original or something I already touched" (01_footage stays untouched, forever — anything you derive from it, like a proxy, lives in a different, disposable place you will meet in Lesson 11.4).</p>
 
 <h3>A script that builds the tree in one command</h3>
@@ -127,7 +127,7 @@ find 2026-09-22_vlog-thu-vien-fptu | sort</code></pre>
 <p>That is <code>set -euo pipefail</code> plus a parameter default doing real work: a script that fails loudly on bad input beats one that silently creates a folder called an empty string.</p>
 
 <h3>Copying with integrity checking — the step almost everyone skips</h3>
-${slide('cr-11', 4, 'Sao chép có kiểm toàn vẹn')}
+${slide('cr-11', 4, 'Copying with an integrity check')}
 <p>A progress bar reaching the end tells you the copy <em>finished</em>. It does not tell you the copy is <em>correct</em> — a flaky USB cable, a failing card reader, or a drive with a bad sector can all flip a bit silently, with the file's size and modified-time left completely unchanged. So instead of trusting the finish, you check content:</p>
 <pre><code class="language-bash">rsync -av --checksum "$PROJ/" "$BACKUP/"
 ( cd "$PROJ" && find . -type f | sort | xargs shasum -a 256 ) > checksum-goc.txt
@@ -286,7 +286,7 @@ total size is 3080867  speedup is 3865.57</div>
 <p class="lead">A verified copy from Lesson 11.1 protects you from one failure: a bad transfer. It does nothing for a stolen laptop, a dropped SSD, a dead drive, or a burglary. The 3-2-1 rule exists because storage fails in a small number of distinct ways, and each part of the rule blocks exactly one of them. Mapped onto the gear you already own, it costs you almost nothing extra to follow.</p>
 
 <h3>Three numbers, three different failures</h3>
-${slide('cr-11', 6, 'Sao lưu 3-2-1')}
+${slide('cr-11', 6, '3-2-1 backup')}
 <p><strong>3 copies</strong> means the original is never the only copy — one working copy plus at least two backups. <strong>2 different media types</strong> means not two SSDs from the same batch, because a manufacturing defect or a firmware bug can take out an entire model line at once; pairing an SSD with a spinning HDD (or a different brand/generation entirely) means a single flaw cannot kill both. <strong>1 copy offsite</strong> — physically somewhere else — is the one people skip, and the one that actually matters most: a fire, flood, or theft at your desk takes out every drive sitting next to each other, no matter how many of them there are.</p>
 <p>Mapped onto your own kit: <strong>copy 1</strong> is your working SSD (fast, plugged into the Mac while you edit). <strong>Copy 2</strong> is a second drive of a different type — an HDD is the classic choice specifically because it is cheap per terabyte and a different failure profile than flash storage. <strong>Copy 3</strong> is the one that has to leave your desk: your home Linux machine, if it is not sitting on the exact same desk as the other two, or genuinely offsite cloud storage.</p>
 
@@ -297,7 +297,7 @@ ${slide('cr-11', 6, 'Sao lưu 3-2-1')}
 <p>Drop the <code>n</code> only once you have read the dry-run output and confirmed it lists exactly the files you expect — and only when you are actually on your home network with that machine actually reachable, not by habit.</p>
 
 <h3>Keep or delete — a decision you make once per project, not per file</h3>
-${slide('cr-11', 7, 'Giữ gì, xoá gì sau khi đăng')}
+${slide('cr-11', 7, 'What to keep and what to delete after posting')}
 <p>Storage fills up, and "keep everything forever" is not a real plan on any of your drives. Once a video is published: keep the edit project file, the selected clips actually used in the final cut, the final export, any purchased music/SFX, and your own color LUTs/presets — these are small and hard to recreate. Reconsider deleting failed/duplicate/shaky takes, spent proxy files, and eventually the camera originals themselves — but only once you are certain at least one other verified copy exists; "I think it's backed up" is not certainty, a diffed <code>shasum</code> output like Lesson 11.1's is.</p>
 
 <p class="note-ct"><strong>Connects to next:</strong> Lesson 11.3 assumes you now have safely-stored footage and asks the next real question — which software actually opens it and turns it into a finished video.</p>
@@ -389,7 +389,7 @@ ${slide('cr-11', 7, 'Giữ gì, xoá gì sau khi đăng')}
 <p class="lead">"Which editing software should I use" has a different answer for a student with your exact kit than for a generic YouTube tutorial. This lesson is a decision, not a tutorial — pricing and platforms checked directly against official pages this month, then one clear recommendation. Chapter 12 teaches CapCut end to end; Chapter 13 teaches DaVinci Resolve end to end, including your iPad and your Linux machine. This lesson only tells you which one to open first.</p>
 
 <h3>Five tools, checked against their own pricing pages (09/2026)</h3>
-${slide('cr-11', 8, 'Bảng so sánh 5 phần mềm dựng')}
+${slide('cr-11', 8, 'Comparing 5 editing programs')}
 <p><strong>CapCut</strong> is free to edit and export in; CapCut Pro adds features like one-click filler-word removal and unlimited watermark-free exports, but CapCut's own help page is explicit that pricing "can vary depending on your region, device, and available promotions" — it does not publish one fixed number, and neither does this lesson. Check the price inside the app before assuming a figure you saw somewhere else is still current.</p>
 <p><strong>DaVinci Resolve</strong> Free is, checked directly on Blackmagic's own product page, genuinely free — up to Ultra HD, up to 60fps, 8-bit, no watermark on ordinary exports (Chapter 13.1 covers exactly where its ceiling is). Studio is a one-time <strong>295 USD</strong> license, no subscription.</p>
 <p><strong>Final Cut Pro</strong> for Mac is a one-time <strong>299.99 USD</strong> purchase on the Mac App Store — Apple's own page also now offers it bundled into a subscription called <strong>Apple Creator Studio</strong> (12.99 USD/month or 129 USD/year) alongside Logic Pro and Motion. Final Cut Pro for iPad, checked on Apple's own iPad page, is <strong>no longer sold as a separate app purchase</strong> — it is Apple Creator Studio only now (with a cheaper 2.99 USD/month student rate). If you see an older one-time iPad price mentioned anywhere, that page is out of date — re-check apple.com directly before trusting it.</p>
@@ -398,7 +398,7 @@ ${slide('cr-11', 8, 'Bảng so sánh 5 phần mềm dựng')}
 <div class="callout warn"><p><strong>Every price above has a "checked 09/2026" stamp on purpose.</strong> Software pricing moves — bundles get introduced (Apple Creator Studio did not exist a year before this was written), subscriptions replace one-time purchases, and regional pricing means the number you see may not match someone else's screenshot. Re-verify on the vendor's own page before you commit money, not from a course written months ago.</p></div>
 
 <h3>The recommendation for your exact kit</h3>
-${slide('cr-11', 9, 'Khuyến nghị theo đồ nghề của bạn')}
+${slide('cr-11', 9, 'A recommendation for your gear')}
 <p>You do not need to master five tools. Use <strong>CapCut</strong> when speed matters more than deep color control — short-form content for TikTok/Reels/Shorts, a quick same-day cut. Use <strong>DaVinci Resolve</strong> when a video is long-form and you actually want to grade color (Chapter 15) and mix audio properly (Chapter 16) — and because it is the one editor here that genuinely runs on all three of your non-phone machines: Mac, iPad (with real limits — Chapter 13.4), and your home Linux box (also with real limits — this lesson's Lesson 11.4 and Chapter 13.4 both cover them). Final Cut Pro and Premiere Pro are legitimate, industry-standard tools — worth knowing they exist and what they cost, in case a client or a future job uses them — but neither is required anywhere in this course's own path.</p>
 
 <p class="note-ct"><strong>Connects to next:</strong> Lesson 11.4 covers the one thing that applies no matter which of these five you pick — why your camera-original footage can feel heavy to scrub through, and how a proxy file fixes that.</p>
@@ -490,16 +490,16 @@ ${slide('cr-11', 9, 'Khuyến nghị theo đồ nghề của bạn')}
 <p class="lead">Your Pocket 3 footage plays back fine on the camera's own screen and stutters the moment you drop it on an editing timeline. That is not a broken app or a weak computer — it is a genuine mismatch between a codec built to be small on a memory card and a codec built to be fast to scrub through. This lesson measures the difference for real, with ffmpeg, on this machine — including one result that surprised even the numbers this course expected going in.</p>
 
 <h3>Why Long-GOP footage fights your timeline</h3>
-${slide('cr-11', 10, 'Vì sao Long-GOP nặng khi dựng')}
+${slide('cr-11', 10, 'Why Long-GOP is heavy to edit')}
 <p>H.264 and H.265/HEVC — what Pocket 3 and iPhone both record by default — use what is called <strong>Long-GOP</strong> compression (Group of Pictures): most frames are not complete pictures at all. A P-frame stores only what changed since the previous frame; a B-frame stores changes relative to frames both before and after it. This is exactly why the files from Chapter 5 measured so small — it is a genuinely efficient way to store video. The cost shows up only when you try to <em>edit</em>: jump the playhead to a frame in the middle of a GOP, and the software cannot just decode that one frame — it has to decode the nearest full frame before it and replay every frame in between to reconstruct the one you asked for. Scrub the timeline rapidly, the way editing actually works, and your CPU is repeating that chain constantly.</p>
 <p><strong>All-intra</strong> codecs — ProRes and DNxHR, the two this lesson measures — solve this by making every single frame a complete, independently decodable picture. Jump anywhere, and the software decodes exactly one frame. This is not a claim to take on faith — it is measured below.</p>
 
 <h3>Proxy and Optimized Media are not the same thing</h3>
-${slide('cr-11', 11, 'Proxy khác Optimized Media')}
+${slide('cr-11', 11, 'Proxies are not Optimized Media')}
 <p>Both terms describe "a lighter stand-in for editing," but they behave differently, and this is the real button name in each app, not a paraphrase. In DaVinci Resolve, <strong>Generate Proxy Media</strong> creates a separate, named file at a resolution/codec you choose — portable, shareable, something you can hand to a collaborator or move between machines (including the iPad, via Blackmagic Cloud project sync, per Chapter 13.4). <strong>Generate Optimized Media</strong> instead builds an internal cache file (<code>.dvcc</code>) tied to that exact project — faster to generate, but it does not travel with the project if you copy it to another machine; you would regenerate it there. CapCut on desktop has something similar but much lighter: a <strong>Proxy</strong> toggle under Settings → Performance that only lowers your <em>preview</em> resolution temporarily when the timeline gets heavy — your actual export still renders from the full-quality original, always.</p>
 
 <h3>Measuring it for real: ProRes Proxy and DNxHR LB against an HEVC original</h3>
-${slide('cr-11', 12, 'Dung lượng & tốc độ giải mã — đo thật')}
+${slide('cr-11', 12, 'File size & decoding speed, measured')}
 <p>To make this concrete, I generated a synthetic 5-second, 3840×2160, 25fps test clip encoded as H.265 at roughly 100 Mbps — deliberately below Pocket 3's official 130 Mbps ceiling (Chapter 5), to represent an ordinary shoot rather than the absolute maximum — then converted it to both ProRes Proxy and DNxHR LB:</p>
 <pre><code class="language-bash">ffmpeg -f lavfi -i "testsrc2=size=3840x2160:rate=25" \\
   -f lavfi -i "sine=frequency=440:sample_rate=48000" \\

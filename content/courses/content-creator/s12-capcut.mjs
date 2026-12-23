@@ -66,7 +66,7 @@ ${gallery('cr-12', [
 
 <h3>Create the project with the RIGHT settings — you cannot fix this later for free</h3>
 <p>Open CapCut → <strong>New project</strong>. Before you drag in a single clip, two settings decide how much rework you will do afterward: <strong>aspect ratio</strong> and <strong>frame rate</strong>.</p>
-${slide('cr-12', 4, 'Cài đặt project: 16:9 vs 9:16, fps khớp footage')}
+${slide('cr-12', 4, 'Project settings: 16:9 vs 9:16, fps that matches the footage')}
 <p>Pick <strong>16:9 (1920×1080)</strong> for anything going to YouTube or a lecture; pick <strong>9:16 (1080×1920)</strong> for TikTok, Reels, or Shorts. If you are not sure yet, match the platform you will post to FIRST — reframing later (Chapter 12.2) works, but it always crops something.</p>
 <p>Frame rate has to match your footage, not a habit. Vietnam runs on 50Hz mains power, which is why Chapter 5 had you shoot the Pocket 3 and iPhone at <strong>25fps</strong> (or 50fps for slow motion) instead of the American-default 24/30fps — indoor lights would otherwise flicker on camera. If you forget what a clip was shot at, ask ffprobe instead of guessing:</p>
 <pre><code class="language-bash">ffprobe -v error -select_streams v:0 \\
@@ -83,7 +83,7 @@ r_frame_rate=25/1</div>
 <p>Drag the whole memory card folder into the <strong>Media</strong> panel — CapCut does not need you to convert anything first. Keep the original filenames from Chapter 11's naming scheme; renaming inside CapCut only renames the reference in the project, not the file on disk, so it is not worth doing. If playback stutters because you are editing 4K/ProRes footage on battery power, turn on <strong>File proxy</strong> (right-click a clip, or Settings): it creates a lower-resolution stand-in for smooth scrubbing and editing, and — confirmed in the app itself — <strong>"the exported video resolution won't be affected"</strong>. This is the same proxy idea from Chapter 11, just one click instead of a manual ffmpeg pass.</p>
 
 <h3>A tour of the five regions</h3>
-${slide('cr-12', 3, 'Giao diện CapCut desktop — 5 vùng đánh số')}
+${slide('cr-12', 3, 'The CapCut desktop interface: 5 numbered areas')}
 <p>Every CapCut screen you will ever look at is one of these five regions:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">① Toolbar (9 tabs)</span><span class="v">Media · Audio · Text · Stickers · Effects · Transitions · Filters · Adjustment · Templates — confirmed exact tab names</span></div>
@@ -94,7 +94,7 @@ ${slide('cr-12', 3, 'Giao diện CapCut desktop — 5 vùng đánh số')}
 </div>
 
 <h3>Main track magnet — the setting that keeps your cuts from leaving gaps</h3>
-${slide('cr-12', 5, 'Main track magnet — xoá xong tự khít')}
+${slide('cr-12', 5, 'Main track magnet: delete, and the gap closes')}
 <p>The bottom-most video track is your <strong>main track</strong>. Turn on <strong>Main track magnet</strong> (a magnet icon near the timeline) and deleting part of a clip automatically closes the gap — every clip after it slides left to stay connected. This is the single most important toggle for talking-head editing, which Lesson 12.2 uses constantly.</p>
 <p>Do not confuse it with <strong>Linkage</strong>, a separate setting: Linkage controls whether OTHER things near a main-track clip — text, stickers, sound effects, an overlay video — move or get deleted together with that clip. Magnet is about gaps on the main track; Linkage is about what else rides along with a clip.</p>
 
@@ -232,7 +232,7 @@ ${slide('cr-12', 5, 'Main track magnet — xoá xong tự khít')}
 <p>Move the playhead to where you want to cut and press <strong>⌘B</strong> to split the clip in two. To trim without splitting, drag either edge of a clip. To delete a chunk and close the resulting gap in one motion, position the playhead and press <strong>Q</strong> (deletes everything to the left of the playhead within the clip) or <strong>W</strong> (deletes everything to the right) — with Main track magnet on, the gap closes automatically, which is the "ripple delete" behavior editors in Premiere or Resolve would recognize, just under a different name here.</p>
 
 <h3>Jump cuts: cutting a talking head down to the good parts</h3>
-${slide('cr-12', 6, 'Jump cut bằng sóng âm: im lặng, "ờ", câu hỏng')}
+${slide('cr-12', 6, 'Jump cuts by waveform: silence, "um", failed lines')}
 <p>This is the single most useful skill in this lesson, and it directly fixes the "I shoot 20 minutes and don't know where to start cutting" habit from Chapter 4. Zoom the timeline in (<strong>⌘=</strong>, or ⌘ + scroll) until you can actually see the waveform, then look — do not just listen — for three shapes:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Silence</span><span class="v">A flat, low stretch of waveform — a pause, a breath, dead air before you start talking</span></div>
@@ -255,14 +255,14 @@ ${slide('cr-12', 6, 'Jump cut bằng sóng âm: im lặng, "ờ", câu hỏng')}
 <p>If you shot landscape and need vertical (or the reverse), select the clip → <strong>Crop</strong> to reposition/resize by hand, or use <strong>Auto reframe</strong> — CapCut's own description is that it changes the aspect ratio automatically while trying to keep "the main object in the video... always included in the frame." It is genuinely good for a single subject standing still; for a webcam-and-slides recording (Chapter 22 material) it will guess wrong and you should crop by hand instead.</p>
 
 <h3>Keyframe zoom: the punch-in that adds energy for free</h3>
-${slide('cr-12', 7, 'Keyframe — zoom punch-in giữa 2 điểm')}
+${slide('cr-12', 7, 'Keyframes: a zoom punch-in between 2 points')}
 <p>A "punch-in" is a small, quick zoom on a key word or moment — editors use it constantly on talking-head cuts because it is nearly free energy. In the Properties panel, place the playhead, add a keyframe (the diamond icon) at 100% scale, move forward 0.3–0.8 seconds, add a second keyframe at 120–140% scale. CapCut eases between them automatically. Two keyframes is enough — do not animate every sentence or it stops reading as emphasis and starts reading as a tic.</p>
 
 <h3>Masks</h3>
 <p>A <strong>Mask</strong> (Properties panel, on a clip or text layer) hides part of a layer inside a shape — a circle to spotlight part of the frame, a rectangle to hide a logo, or combined with a second video track for simple split-screen. It is a menu you will not need often in this course, but it is the button to remember when "I need to hide/reveal just part of the frame" comes up.</p>
 
 <h3>Verified keyboard shortcuts</h3>
-${slide('cr-12', 12, 'Phím tắt đã kiểm trên Mac')}
+${slide('cr-12', 12, 'Shortcuts tested on a Mac')}
 <p>These are worth memorizing in this order: ⌘B (split), Q/W (delete left/right), ⌘= / ⌘− (zoom timeline). Everything else you will pick up by using it.</p>
 
 <div class="pitfall"><strong>Trap:</strong> editing with the timeline zoomed all the way out. Every cut looks "close enough" at that zoom level, and every one of them is actually off by several frames. Zoom in until the waveform is readable before you trust a cut.</div>
@@ -389,7 +389,7 @@ ${slide('cr-12', 12, 'Phím tắt đã kiểm trên Mac')}
 <p class="lead">The cut is locked from Lesson 12.2. Now you add the layer most viewers actually interact with: captions (most people watch with sound off first), a title that earns the first three seconds, restrained motion, and music that will not get your video muted or claimed after you upload it.</p>
 
 <h3>Auto captions — fast, but read every line</h3>
-${slide('cr-12', 8, 'Phụ đề tự động trong vùng an toàn')}
+${slide('cr-12', 8, 'Auto captions inside the safe area')}
 <p>Select your clip(s) → <strong>Captions → Auto captions</strong>. CapCut runs speech recognition and drops in timed captions automatically, with a <strong>Bilingual captions</strong> option that can translate alongside the original — Vietnamese is one of the available languages there. Two honest limits, both confirmed directly in the app: signed-in free accounts get a limited number of free auto-caption/auto-lyrics uses <strong>per month</strong> (the exact count is shown live in the app under "About free uses" — it resets monthly, and is not worth memorizing since it can change), and CapCut Pro removes that limit.</p>
 <div class="callout warn"><p><strong>Always proofread.</strong> Speech recognition mishears proper nouns, programming terms, and punctuation constantly — "closure" becomes "closer", a variable name becomes gibberish. Read the whole caption track before you export; do not trust it blind.</p></div>
 <p>Style captions for a phone screen: a readable size (test it by holding your phone at arm's length, not by staring at your Mac display up close), a stroke or background behind the text for contrast against any footage, and short lines — two lines maximum. Keep the caption text inside the <strong>safe zone</strong>: platform UI (like/comment buttons, captions, username) covers the bottom ~20% and a strip on the right of a 9:16 video, so anything placed there gets covered on a real phone even if it looks fine in CapCut's own preview.</p>
@@ -398,11 +398,11 @@ ${slide('cr-12', 8, 'Phụ đề tự động trong vùng an toàn')}
 <p>A text hook in the first second (before your voice even starts) is often what stops a scroll — add it from the <strong>Text</strong> tab, keep it to a handful of words, and place it well clear of the safe-zone edges above. <strong>Stickers</strong> (their own tab) are fine for a small accent — an arrow pointing at something, a reaction emoji — but they read as amateur fast if there are more than one or two on screen at once.</p>
 
 <h3>Effects and transitions — restraint is the professional move</h3>
-${slide('cr-12', 10, 'Hiệu ứng & chuyển cảnh: nên và không nên')}
+${slide('cr-12', 10, 'Effects & transitions: do and don\'t')}
 <p>The single fastest way to make a video look like a first project is stacking a different flashy transition on every cut. The default should be a plain hard cut — no transition at all. Reserve one gentle transition (a fade or dip to black) for a real change of topic, and use one consistent filter or color look across the whole video rather than a different one per clip. Effects exist to emphasize a specific moment, not to decorate every second of the timeline.</p>
 
 <h3>Music and sound effects — read this before you post to YouTube</h3>
-${slide('cr-12', 9, 'Nhạc nền ducking dưới giọng nói')}
+${slide('cr-12', 9, 'Background music ducking under the voice')}
 <p>CapCut's built-in <strong>Commercial Music</strong> library — over 500,000 tracks, per CapCut's own description — is explicitly <strong>"pre-cleared for commercial use on the CapCut and TikTok platforms"</strong>. Read that scope carefully: it names CapCut and TikTok specifically, not YouTube, Instagram, or Facebook. For any other regular (non-"Commercial Music") track in the library, CapCut says outright: <strong>"CapCut has not cleared this music to use for commercial purposes... consult your legal team."</strong> CapCut even has a built-in copyright checker, but it is framed specifically as a pre-TikTok-upload check, not a general one. Practical takeaway for this course, which posts to YouTube too: treat "Commercial Music" as safe for TikTok but not automatically safe for YouTube — for YouTube, prefer the YouTube Audio Library, or music you separately confirm is licensed, since a Content ID claim there usually means an ads/revenue split rather than a takedown, but it is still worth avoiding on purpose.</p>
 
 <h3>Ducking: lowering music under your voice</h3>
@@ -412,7 +412,7 @@ ${slide('cr-12', 9, 'Nhạc nền ducking dưới giọng nói')}
 <p>Both are one-click AI tools in the Audio panel. <strong>Reduce noise</strong> removes background sound (AC hum, traffic, wind); <strong>Enhance voice</strong> removes "echoes, popping sounds, and other noises" per CapCut's own description. Reduce noise is confirmed to be a CapCut Pro feature; treat Enhance voice the same way until you check your own account, since both live in the same paid AI toolkit. Neither replaces good sound recording from Chapter 9 — they clean up a recording, they do not save a bad one.</p>
 
 <h3>Basic color in Adjust</h3>
-${slide('cr-12', 11, 'Màu cơ bản trong Adjust')}
+${slide('cr-12', 11, 'Basic colour in Adjust')}
 <p>Adjust gives you simple sliders — Brightness, Contrast, Saturation, Temperature/Tint, Highlight/Shadow — plus one-tap Filter presets. That is genuinely enough for a short video: fix exposure first, nudge contrast and saturation gently (oversaturated color is the clearest "just started editing" tell), and apply the SAME adjustment across every clip from the same shoot so the video looks like one continuous piece. Multi-layer grading with nodes, monitored on a waveform/vectorscope, is DaVinci Resolve territory — Chapter 15.</p>
 
 <div class="pitfall"><strong>Trap:</strong> adding captions or titles before the cut is fully locked. Every time you re-cut afterward, every caption after that point drifts out of sync with the new timing, and you end up re-timing all of them by hand.</div>
@@ -524,7 +524,7 @@ ${slide('cr-12', 11, 'Màu cơ bản trong Adjust')}
 <p class="lead">Everything up to this point lives inside CapCut's timeline. This lesson turns it into an actual file — the right resolution and bitrate for where it is going, no CapCut branding stuck on the end, a filename you can find again in six months — and then the full 10-step path from raw Pocket 3 footage to a posted 60-second video.</p>
 
 <h3>Export settings per platform</h3>
-${slide('cr-12', 13, 'Thông số xuất cho từng nền tảng')}
+${slide('cr-12', 13, 'Export settings for each platform')}
 <p>Open <strong>Export</strong> (⌘E). The dialog gives you Resolution, Frame rate, and Bitrate (with a <strong>Custom</strong> option where you can type an exact Kbps value instead of trusting a generic "Recommended" setting), plus a codec choice: <strong>H.264</strong> for universal compatibility, or <strong>HEVC</strong> — currently labeled <strong>"(Alpha)"</strong> in this CapCut build, meaning it is still experimental, so H.264 is the safer default for now. On Mac, CapCut also offers the <strong>Apple ProRes</strong> family (422, 422 LT, 422 HQ, 4444, 4444 XQ, Proxy) for a high-quality intermediate file — useful if you plan to hand a project off to DaVinci Resolve for grading (Chapter 13/15) instead of finishing color in CapCut.</p>
 <table>
 <tr><th>Platform</th><th>Frame</th><th>fps</th><th>Recommended bitrate</th><th>Codec/format</th></tr>
@@ -543,7 +543,7 @@ ${slide('cr-12', 13, 'Thông số xuất cho từng nền tảng')}
 <p>Reuse the same convention from Chapter 11's raw-footage naming, applied to the finished export: date, short description, platform, version — e.g. <code>2026-09-22_pocket3-vlog-da-nang_tiktok_v1.mp4</code>. Six months from now, "Video xuất.mp4" tells you nothing; a name like that tells you everything without opening the file.</p>
 
 <h3>The full 10-step path: raw footage to a posted 60-second video</h3>
-${slide('cr-12', 14, 'Quy trình 10 bước dựng video ngắn')}
+${slide('cr-12', 14, 'A 10-step process for a short video')}
 <p>This is Lessons 12.1 through 12.4, in the order you actually do them:</p>
 <ol>
 <li>Create the project with the aspect ratio and frame rate that match your footage.</li>

@@ -90,13 +90,13 @@ ${gallery('cr-23', [
 
 <h3>Why you do not need two channels to go bilingual</h3>
 <p>The first instinct for many creators is to open a separate Vietnamese channel and a separate English channel — it sounds tidy, professional even. In practice it doubles the work behind a single video: double the ideation, double the shoot schedule, double the edit, double the upload. Chapter 2.3 already showed the cost of an inconsistent posting schedule on ONE channel; two channels doubles that risk. Worse, each new channel starts from zero subscribers with an algorithm that knows nothing about you — while your existing channel already has data and a returning audience.</p>
-${slide('cr-23', 3, 'Một kênh hay tách hai kênh riêng?')}
+${slide('cr-23', 3, 'One channel or two separate ones?')}
 <p>YouTube does not force that choice. The platform has several mechanisms that let ONE video serve multiple languages at once — translated subtitles, translated titles/descriptions, even a separate dubbed audio track. Lesson 23.3 builds out each mechanism in detail; for now, the point is: they all live inside ONE channel's Studio. None of them require a second channel.</p>
 
 <div class="callout warn"><p><strong>When two channels genuinely make sense:</strong> the channel is already large, and the two audiences need meaningfully different style or posting rhythm (say, a Vietnamese lifestyle vlog channel and a separate English technical channel aimed at recruiters) — or a contract/brand deal forces a split. That is a decision for an ALREADY mature channel, not a starting point.</p></div>
 
 <h3>Which content fits which language</h3>
-${slide('cr-23', 4, 'Nội dung nào hợp tiếng nào')}
+${slide('cr-23', 4, 'Which content suits which language')}
 <p>Not every video deserves equal bilingual effort. The course's four main content types (Section 0.1) split naturally:</p>
 <div class="kv-grid">
 <div class="kv"><span class="k">Deep programming lessons</span><span class="v">Code terminology (function, loop, API…) is already in English — make the Vietnamese version first for your core audience, add English subtitles once a video has proven its value.</span></div>
@@ -206,7 +206,7 @@ ${slide('cr-23', 4, 'Nội dung nào hợp tiếng nào')}
 <p class="lead">Do not wait to "get good at English" before you film — the realistic path runs the other way: write a simple script you can say fluently, and let your vocabulary grow one video at a time. This lesson gives you a 5-step process and a table of 30+ creator terms you will keep reusing.</p>
 
 <h3>Write the idea in Vietnamese first — always</h3>
-${slide('cr-23', 7, 'Viết kịch bản tiếng Anh khi chưa giỏi')}
+${slide('cr-23', 7, 'Writing an English script when your English is not strong')}
 <p>Do not try to think directly in English while your vocabulary is still thin — you will waste time and end up with a disjointed script. Write your main points in Vietnamese first (using the two-column frame and hook you already learned in Ch3.1/3.3), then translate sentence by sentence into English. Clear ideas first, wording second.</p>
 
 <h3>Short sentences, B1 vocabulary, lean on the present simple</h3>
@@ -224,7 +224,7 @@ ${slide('cr-23', 7, 'Viết kịch bản tiếng Anh khi chưa giỏi')}
 <div class="callout warn"><p><strong>Self-check after the AI pass:</strong> read the whole thing aloud once before filming. Whichever word makes you stumble or re-read — that is the word to change, no matter how grammatically correct it is.</p></div>
 
 <h3>Pronunciation practice: shadowing + YouGlish</h3>
-${slide('cr-23', 8, 'Luyện phát âm: 2 công cụ + 1 thói quen')}
+${slide('cr-23', 8, 'Practising pronunciation: 2 tools + 1 habit')}
 <p><strong>Shadowing</strong> means listening to a piece of English and repeating it back immediately, trying to match the intonation, stress, and rhythm — not repeating after the whole sentence has finished. The technique was originally developed to train interpreters to listen and speak at the same time; a 2025 systematic review synthesizing multiple studies confirms it improves pronunciation, intonation, and fluency — but it is not a good way to learn new vocabulary or grammar, only to practice producing sounds for words you already know the meaning of.</p>
 <p><strong>YouGlish</strong> solves a different problem: you know what a word means but are not sure you are pronouncing it correctly. Type the word into youglish.com, pick an accent (US/UK/AUS…), and the tool finds hundreds of real YouTube clips of native speakers saying that exact word, cued to the right moment in the sentence — hearing the word in real context instead of a single, lifeless pronunciation file.</p>
 
@@ -421,7 +421,7 @@ ${slide('cr-23', 8, 'Luyện phát âm: 2 công cụ + 1 thói quen')}
 <p class="lead">Lesson 16.3 promised to come back to this: the exact ADD LANGUAGE mechanism in YouTube Studio backs both translated titles/descriptions and translated subtitles. This lesson builds out all four of YouTube's multi-language mechanisms — which ones are free and usable right now, which need eligibility, and when AI dubbing needs disclosure under the policy you already learned in Ch18.4.</p>
 
 <h3>Mechanisms 1 & 2: translated titles/descriptions and subtitles — same screen, every channel can use them</h3>
-${slide('cr-23', 5, '4 cơ chế đa ngôn ngữ của YouTube')}
+${slide('cr-23', 5, '4 multi-language mechanisms on YouTube')}
 <p>Checked directly against YouTube's own help documentation (support.google.com/youtube/answer/6289575): go to <strong>YouTube Studio → Subtitles</strong>, select a video, click <strong>ADD LANGUAGE</strong> and choose the target language. The same screen handles two jobs:</p>
 <ul>
 <li><strong>Title & description:</strong> under "Title and description," click <strong>Add</strong>, type the translation, click <strong>PUBLISH</strong>. YouTube states the benefit directly: the video becomes easier to find when viewers search using the translated title/description, outside your home region.</li>
@@ -438,7 +438,7 @@ ${slide('cr-23', 5, '4 cơ chế đa ngôn ngữ của YouTube')}
 <p>The most important limitation: <strong>you cannot directly edit an automatic dub.</strong> If a line is mistranslated or a proper name is mispronounced, your only options are unpublishing that dub, or replacing it with your own recorded track (Mechanism 3). Per blog.youtube (published 02/2026, data from 12/2025): more than 6 million people per day watched at least 10 minutes of auto-dubbed YouTube content — real, meaningful adoption scale, even though translation quality can still slip on proper names and programming-specific terms.</p>
 
 <div class="callout danger"><p><strong>The number of supported languages keeps changing</strong> — YouTube's help page and its blog give two different figures at different points in time (as of 09/2026). Do not lock a plan to one specific number — open the actual Settings → Content → Automatic dubbing screen in your own Studio to see the current language list.</p></div>
-${slide('cr-23', 11, 'Công cụ & nối chương')}
+${slide('cr-23', 11, 'Tools & how chapters connect')}
 <p>All four mechanisms above are tools you already have access to — alongside Whisper from Ch16.4 for translating your own subtitles, and CapCut/Resolve from Ch11–14 for building the files before upload. The last card is exactly the boundary the next section covers.</p>
 
 <h3>When AI dubbing needs disclosure</h3>
@@ -560,7 +560,7 @@ ${slide('cr-23', 11, 'Công cụ & nối chương')}
 <p>A practical rule: for <strong>close talking-head shots (MCU/CU)</strong> — prefer shooting twice if you have time, because lip mismatch is very noticeable at this shot size (Ch7.2 already taught shot sizes). For shots with heavy <strong>B-roll covering your face</strong> (screen-recorded lessons, tutorials) — shoot once and dub is almost always fine, since viewers rarely see your mouth talking.</p>
 
 <h3>The six-step process</h3>
-${slide('cr-23', 10, 'Quy trình hai phiên bản')}
+${slide('cr-23', 10, 'The two-version process')}
 <p>For a video already chosen per Lesson 23.1, this process repeats cleanly:</p>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Shared script, translated before shooting</span><span class="lz-d">The two-column script from Ch3.3, written in Vietnamese first, translated to English following Lesson 23.2's exact process — never translate on the spot while filming.</span></div>
@@ -572,7 +572,7 @@ ${slide('cr-23', 10, 'Quy trình hai phiên bản')}
 </div>
 
 <h3>Project structure: language tracks in Resolve/CapCut</h3>
-${slide('cr-23', 9, 'Track VI/EN trong một dự án')}
+${slide('cr-23', 9, 'VI/EN tracks in one project')}
 <p>Nothing new compared to what Ch11–14 already taught — just one added naming convention: one video track (shared B-roll), one audio track per language (<code>A-VI</code>, <code>A-EN</code>), and one subtitle track per language if you burn subtitles in per version (<code>CC-VI</code>, <code>CC-EN</code>). When you need the Vietnamese version, hide the <code>A-EN</code>/<code>CC-EN</code> tracks and export; flip it for the English version. Graphics, background music, and the B-roll video track stay unchanged between both exports.</p>
 <p>If you use soft subtitles instead (recommended back in Ch16.3) rather than burn-in, you do not even need two separate subtitle tracks inside the edit project — just two exported .srt files, uploaded through the ADD LANGUAGE mechanism from Lesson 23.3. Less editing work, less risk of mixing up tracks.</p>
 

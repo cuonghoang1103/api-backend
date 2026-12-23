@@ -65,7 +65,7 @@ ${gallery('cr-10', [
 </div>
 
 <h3>Where each camera goes</h3>
-${slide('cr-10', 3, 'Sơ đồ 2 máy A-cam/B-cam nhìn từ trên — lệch trục 30–45°')}
+${slide('cr-10', 3, 'A two-camera A-cam/B-cam plan from above, 30–45° off axis')}
 <p>Your gear maps onto two roles cleanly. The <strong>iPhone is A-cam</strong>: it sits dead center, lens at eye height (composition itself — where "eye height" and headroom come from — is Chapter 7's job, not repeated here), with the iPad propped directly beneath it running the Teleprompter tab from Lesson 3.4. This is the camera you actually look at; it carries the main, straight-on performance. The <strong>Pocket 3 is B-cam</strong>, placed off to one side at roughly a <strong>30–45° angle</strong> from A-cam's axis. That range is not arbitrary: much less than 30° and the two shots look almost identical, so cutting between them still risks a jump cut; much more than 45° and B-cam starts seeing your ear instead of your face. Somewhere in between gives you a genuinely different angle without losing you as the subject.</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">A-cam</span><span class="v">iPhone, 0° (dead center), teleprompter iPad directly under the lens</span></div>
@@ -74,7 +74,7 @@ ${slide('cr-10', 3, 'Sơ đồ 2 máy A-cam/B-cam nhìn từ trên — lệch tr
 </div>
 
 <h3>Two different framings, on purpose</h3>
-${slide('cr-10', 4, 'Khung hình A-cam đối chiếu B-cam')}
+${slide('cr-10', 4, 'The A-cam frame against the B-cam frame')}
 <p>It is not enough for the two cameras to point at different angles — Lesson 4.2's jump-cut logic still applies. If both cameras frame you at the exact same size, cutting between them at the same moment can still read as a small, distracting jump. Give them different jobs: A-cam a closer medium close-up (MCU) for the main delivery, B-cam a slightly wider medium-wide shot (MWS) that also shows your hands, your desk, the room. Now a cut between them is a real size change — clean by Lesson 4.2's own rule, not just a different angle of the same tight frame.</p>
 
 <h3>Background, light and sound — reused, not retaught</h3>
@@ -193,11 +193,11 @@ ${slide('cr-10', 4, 'Khung hình A-cam đối chiếu B-cam')}
 <p class="lead">Lesson 4.2 already gave you the core idea: A-roll carries the story, B-roll covers cuts and adds variety, and shooting only A-roll is the most common beginner mistake. This lesson turns that idea into a working vocabulary and a habit — six named kinds of B-roll, a five-shot sequence you can run for almost any action, and the two mistakes that quietly waste a whole shoot day.</p>
 
 <h3>Six kinds of B-roll worth knowing by name</h3>
-${slide('cr-10', 6, 'Sáu loại B-roll')}
+${slide('cr-10', 6, 'Six kinds of B-roll')}
 <p>You already know two of these words from Lesson 4.2: <strong>cutaway</strong> (a shot AWAY from the main action, chemmed in between two A-roll moments) still means exactly that, and what this chapter calls "detail" is the same idea as Lesson 4.2's <strong>insert</strong> (a close-up of something that IS part of the main action). The other four give you the rest of the palette: <strong>process</strong> shots follow a step-by-step action as it happens (typing, opening an app), <strong>establishing</strong> shots set the scene with a wide view of the whole space, <strong>reaction</strong> shots show emotion on your face rather than an action, and <strong>environment</strong> shots capture the atmosphere around you — light through a window, steam off a cup, the FPTU campus outside. Six words, but really four new ones layered onto two you already had.</p>
 
 <h3>A five-shot sequence for one action</h3>
-${slide('cr-10', 7, 'Chuỗi 5 shot B-roll cho một hành động')}
+${slide('cr-10', 7, 'A 5-shot B-roll sequence for one action')}
 <p>This is the same five-shot-sequence idea from Lesson 4.2, applied specifically to B-roll: for one action — say, debugging some code — you can walk through the same five slots and land on a genuinely different B-roll type each time. Hands on the keyboard is a <em>process</em> shot. A close insert of the actual error message on screen is a <em>detail</em> shot. Pulling back to the whole desk is <em>establishing</em>. Your face when the fix finally works is a <em>reaction</em> shot. And the sunlight moving across the room while you worked is <em>environment</em>. Five shots, five different jobs, all from one real fifteen-minute debugging session.</p>
 
 <h3>"Shoot three times as much B-roll as you think you need"</h3>
@@ -207,7 +207,7 @@ ${slide('cr-10', 7, 'Chuỗi 5 shot B-roll cho một hành động')}
 <p>Chapter 6 already covered the Pocket 3's three gimbal modes; for B-roll specifically, lean toward a small amount of motion rather than locking the gimbal completely still. A slow push toward a detail, or Follow mode picking up the tiny natural sway of your hand as you type, reads as alive on screen. A perfectly static tripod shot is not wrong, but stack five of them in a row and the video starts to feel like a slideshow rather than footage. You do not need dramatic movement — the point is that something in the frame is quietly still happening.</p>
 
 <h3>B-roll for programming content, specifically</h3>
-${slide('cr-10', 8, 'B-roll cho nội dung lập trình')}
+${slide('cr-10', 8, 'B-roll for programming content')}
 <p>Four shots come up constantly for coding videos. <strong>Hands on the keyboard</strong> is your most reliable process shot — real action, no need to show your face. <strong>A close-up of the screen</strong> needs one specific caution: your monitor has its own refresh rate, a completely different number from the 50Hz mains flicker Lesson 5.1 taught you to fix with fps. Matching your shutter to Vietnam's electricity does nothing for a screen refreshing at a different rate — so before you commit to a take, shoot a few test seconds of the screen and look for rolling bands; if you see them, try a different shutter speed or check your monitor's refresh-rate setting and shoot again. <strong>A diagram sketched on the iPad</strong> with the Pencil turns an abstract concept into something visual, often clearer than explaining it out loud. And <strong>real-life footage tied to the content</strong> — walking to class, sitting in the library, a cup of coffee going cold next to the keyboard — grounds a coding video in an actual person instead of just a screen.</p>
 <div class="callout tip"><p><strong>Tip:</strong> shoot some B-roll deliberately generic — typing with no readable code on screen, walking with no landmark that dates the shot, a coffee cup with no text visible. That footage goes into a reusable B-roll folder you can pull from for months, instead of a one-video-only clip you will never use again (Chapter 11 covers folder structure in full — one sentence here is enough).</p></div>
 
@@ -316,18 +316,18 @@ ${slide('cr-10', 9, 'ActiveTrack 6.0 · Face Auto-Detect · Dynamic Framing')}
 <div class="callout warn"><p><strong>DJI states ActiveTrack is not available in every mode:</strong> Panorama, Low-Light Video, Slow Motion (1080P@8x / 4K@4x), Timelapse, Motionlapse and SpinShot are all excluded. If you have stacked one of those modes on top of ActiveTrack expecting it to keep tracking, it will not — switch back to a normal recording mode first.</p></div>
 
 <h3>Locking exposure and focus before you say a word</h3>
-${slide('cr-10', 5, 'Khoá trước khi quay — AE/AF Lock, cân bằng trắng')}
+${slide('cr-10', 5, 'Lock before filming: AE/AF Lock, white balance')}
 <p>Lesson 5.3 already introduced focus lock and warned that auto white balance or autofocus drifting mid-shot is especially dangerous when shooting alone, because no one is watching the screen to catch it. Here is the exact iPhone mechanic Apple documents for it: touch and hold the focus area on screen until you see <strong>"AE/AF Lock"</strong> (Auto Exposure / Auto Focus Lock — khoá phơi sáng và lấy nét tự động) appear above the frame, and it stays locked until you tap the screen again to release it. Combine that with <strong>Lock White Balance</strong> from Chapter 6's Settings › Camera table, and your iPhone will not silently re-expose, re-focus or shift color the moment you lean forward or a shadow crosses the frame.</p>
 
 <h3>Marking exactly where to stand</h3>
-${slide('cr-10', 11, 'Đánh dấu vị trí · chân máy mini · gậy nối')}
+${slide('cr-10', 11, 'Marks on the floor · mini tripod · extension pole')}
 <p>Once you have framed a shot, a strip of tape on the floor in an X marks the exact spot your feet were standing on. Glance down for one second to reset your position instead of eyeballing it and re-shooting because you drifted six inches to the left. It costs nothing and it is the single fastest fix for "the framing looked right in take one and wrong in take four."</p>
 
 <h3>Mini tripod and extension pole</h3>
 <p>Both the Pocket 3's handle and its battery grip have a standard <strong>1/4-inch screw hole</strong> at the bottom (DJI's own guide confirms this), which is what lets you attach the official Mini Tripod accessory to set the camera down on a flat surface instead of holding it. An extension pole does the opposite job — pushing the camera farther than your own arm reaches, useful for a wider establishing shot or a higher angle you cannot get standing still.</p>
 
 <h3>iPad as a monitor — which method is actually real</h3>
-${slide('cr-10', 10, 'Ba cách dùng iPad làm màn hình xem mình')}
+${slide('cr-10', 10, 'Three ways to use an iPad as a monitor')}
 <p>This is where it is easy to waste twenty minutes trying something that was never going to work, so here is what is confirmed and what is not. If Pocket 3 is your camera, run <strong>DJI Mimo</strong> on the iPad (it is built for iPad, requires iPadOS 15.0 or later) and connect over Bluetooth and Wi-Fi — you get genuine HD live view, no cable. If the iPhone is your camera, <strong>Blackmagic Camera</strong>'s own remote-control feature does the job: set the iPad to be the "controller" on the same Wi-Fi network as an iPhone running the same app, and you get a live multiview plus the ability to adjust exposure and focus from the iPad. What does NOT work is Continuity Camera — that feature only turns an iPhone into a webcam FOR A MAC, it has nothing to do with watching yourself back while you shoot, and reaching for it here is a dead end.</p>
 <div class="callout ok"><p><strong>Tip:</strong> pick the monitoring method that matches whichever camera is your A-cam that day — DJI Mimo when Pocket 3 leads, Blackmagic Camera's remote view when iPhone leads. You do not need both running at once.</p></div>
 
@@ -437,11 +437,11 @@ ${slide('cr-10', 10, 'Ba cách dùng iPad làm màn hình xem mình')}
 <p class="lead">Every habit in this chapter — two cameras rolling together, locked exposure, automatic tracking — only pays off if the basics are already handled: charged batteries, a formatted card, settings you do not have to think about. This lesson closes the chapter with a three-column checklist that ties the whole book together, and something just as practical: what your actual rights are when you point a camera at strangers in a public place in Vietnam.</p>
 
 <h3>Before · During · After</h3>
-${slide('cr-10', 12, 'Checklist 3 cột: Trước · Trong · Sau')}
+${slide('cr-10', 12, 'A 3-column checklist: Before · During · After')}
 <p>Nothing on this checklist is new — every item points back to a lesson you already had — but writing it as one list is what makes it usable on an actual morning when you are rushing. <strong>Before</strong> you leave the house: batteries charged plus a spare battery/grip, a card formatted INSIDE the camera rather than on a computer (Chapter 6), lenses and sensors wiped clean, fps/resolution/white balance/profile set from your saved preset (Chapters 5–6), and audio levels checked with a 30-second room tone recorded (Chapter 9). <strong>During</strong> the shoot: clap once the instant both cameras are rolling (this chapter's own lesson 10.1, feeding into Chapter 9.4 and 13.3's sync workflow), say the clip name or number out loud before each shot as a verbal slate, review a take immediately if you suspect it failed rather than waiting until the edit to find out, and swap batteries or cards at a natural pause, never mid-action. <strong>After</strong> the shoot: offload both cameras' cards the same day — Chapter 11 covers the full backup process, one sentence is enough here — recharge everything for next time, and only delete a card once you have confirmed the backup exists.</p>
 
 <h3>Shooting in public in Vietnam — the right to your own image</h3>
-${slide('cr-10', 13, 'Quay nơi công cộng ở Việt Nam — quyền hình ảnh')}
+${slide('cr-10', 13, 'Filming in public in Vietnam: the right to one\'s image')}
 <p><strong>Article 32 of Vietnam's 2015 Civil Code</strong> (Bộ luật Dân sự 2015) states that an individual has the right to their own image, and that using another person's image requires that person's consent. The law also spells out an exception: images used from PUBLIC activities — conferences, seminars, sports competitions, artistic performances and similar public events — do not require asking each individual, as long as the use does not harm the dignity, honor or reputation of the person shown. Practically: a vlog shot at a crowded tech fair, where people pass through the background without being singled out, sits comfortably inside that exception. Deliberately filming one identifiable stranger up close, for a video about them specifically, is a different situation — that is exactly the consent the law is describing.</p>
 <div class="callout warn"><p><strong>Children — Article 21 of the 2016 Law on Children (Luật Trẻ em 2016)</strong> states that children have the right to inviolable privacy and personal secrecy, protected by law. This course is not a legal advisor, so the practical takeaway stays simple and conservative: do not film a child close-up, and do not post identifiable footage of someone else's child, without asking a parent or guardian first.</p></div>
 <p>Two more things worth saying plainly. First, none of this is legal advice — it is reference information to make you a more careful shooter, not a substitute for asking a lawyer about a specific situation. Second, on restricted locations (military zones, security-sensitive sites and similar): the honest, useful guidance is the PRINCIPLE, not a list — such places exist, rules vary by site, and the only reliable move is to ask on the spot or look for posted signage, rather than trusting any list a video course could hand you.</p>

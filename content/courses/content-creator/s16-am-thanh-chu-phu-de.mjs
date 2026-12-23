@@ -69,18 +69,18 @@ ${gallery('cr-16', [
 <h2>Your peaks are clean. Is the video actually the right loudness?</h2>
 <p class="lead">Chapter 9.3 taught you to read peaks with &#96;ffmpeg -af volumedetect&#96; and keep them at −12…−6 dBFS while recording. That number tells you whether a single moment clips — it says almost nothing about how LOUD the whole video feels next to every other video on the platform. That is a different measurement, LUFS, and this lesson is about mixing to it on purpose instead of exporting whatever level you happened to record at.</p>
 
-${slide('cr-16', 3, 'Vì sao mix hậu kỳ khác lúc quay')}
+${slide('cr-16', 3, 'Why mixing in post differs from recording')}
 
 <h3>dBFS tells you "did it clip." LUFS tells you "how loud does it feel."</h3>
 <p>dBFS (decibels Full Scale, from Chapter 9.1) is an <strong>instantaneous</strong> reading — it jumps with every sample, spiking on a loud word and dropping in the silence right after. <strong>LUFS</strong> (Loudness Units Full Scale) integrates level over time using a model closer to human hearing, so it stays comparatively stable even while the raw waveform is jumping around underneath it. A video can have perfectly clean −8 dBFS peaks and still measure far too quiet or too loud in LUFS, because LUFS is answering a different question: not "did any single instant clip" but "how loud does a viewer feel this whole video is."</p>
-${slide('cr-16', 4, 'dBFS tức thời vs LUFS cảm nhận (minh hoạ)')}
+${slide('cr-16', 4, 'Momentary dBFS vs perceived LUFS (illustration)')}
 
 <h3>The target: roughly −14 LUFS — and where that number actually comes from</h3>
 <div class="callout warn"><p><strong>Checked directly, not assumed:</strong> YouTube's own Help Center does not publish an exact LUFS figure for video loudness normalization (checked support.google.com, as of 09/2026 no page states one — YouTube Music's separate community threads about a −7 LKFS-style song target are a different system). <strong>−14 LUFS</strong> circulates everywhere because it is the default target in mixing tools and matches independent community measurement, not because YouTube wrote it down. Treat it as a well-supported reference point, not a written promise.</p></div>
 <p>What matters practically: platforms that loudness-normalize on playback only ever turn your audio <strong>down</strong> if it is louder than their target — they do not turn quiet audio up for you. Mixing to roughly −14 LUFS integrated keeps your video close to its intended level everywhere, instead of getting turned down after the fact or sitting oddly louder/quieter than everyone else's video in the same feed.</p>
 
 <h3>Measuring and normalizing for real, with ffmpeg — two passes</h3>
-${slide('cr-16', 5, 'Đo & chuẩn hoá thật bằng ffmpeg — 2 lượt')}
+${slide('cr-16', 5, 'Measuring & normalising with ffmpeg in 2 passes')}
 <p>Every number here came from actually running these commands on a real test file, not from a spec sheet. First, measure a deliberately under-mixed test clip with &#96;ebur128&#96; (the same filter Lesson 9.3 introduced):</p>
 <pre><code class="language-bash">ffmpeg -i truoc-chuan-hoa.wav -af ebur128=peak=true -f null -</code></pre>
 <div class="out">Integrated loudness:
@@ -107,12 +107,12 @@ True peak:
 <p>−14.0 LUFS, right on target, confirmed by a second, independent tool rather than taking loudnorm's word for its own work.</p>
 
 <h3>True peak: the hard ceiling loudness alone will not protect you from</h3>
-${slide('cr-16', 6, 'True peak — trần −1 dBTP (EBU R128)')}
+${slide('cr-16', 6, 'True peak: a −1 dBTP ceiling (EBU R128)')}
 <p>Notice the true peak above landed at −13.1 dBTP, nowhere near a ceiling — the test tone has very little difference between its average level and its instantaneous peaks (a low <strong>crest factor</strong>). Real speech and music have sharper peaks relative to their average loudness, so hitting −14 LUFS on real content pushes peaks much closer to the ceiling than this clean test suggests. The ceiling itself is not a guess: <strong>EBU R128</strong> sets the maximum permitted true peak in production at <strong>−1 dBTP</strong> (decibels True Peak — catches inter-sample peaks a simple dBFS reading can miss).</p>
 <p><strong>True peak</strong> and LUFS solve different problems and both matter: LUFS is about how loud the whole video feels; true peak is a hard ceiling that, if crossed, causes the same harsh distortion Lesson 9.1 called clipping — except now it can happen invisibly, introduced by a platform's own re-encoding, even if your original file never touched 0 dBFS. Leave real margin under −1 dBTP (many mixers target −2 or −3 dBTP) rather than mixing right up against the line.</p>
 
 <h3>The vocal processing chain</h3>
-${slide('cr-16', 7, 'Chuỗi xử lý giọng')}
+${slide('cr-16', 7, 'The voice processing chain')}
 <p>A clean recording (Chapter 9) still usually benefits from a standard chain of processing before it is loud enough and polished enough to sit under a title sequence or over B-roll:</p>
 <ul>
 <li><strong>Denoise:</strong> DaVinci Resolve's one-click <strong>Voice Isolation</strong> AI tool, or CapCut's <strong>Reduce noise</strong> — both already covered in Lesson 12.3, and both gated behind a paid tier (Resolve Studio; CapCut Pro).</li>
@@ -124,7 +124,7 @@ ${slide('cr-16', 7, 'Chuỗi xử lý giọng')}
 </ul>
 
 <h3>Fairlight: what is free, what needs Studio</h3>
-${slide('cr-16', 8, 'Fairlight: miễn phí hay Studio?')}
+${slide('cr-16', 8, 'Fairlight: free or Studio?')}
 <p>Chapter 13.1 already introduced <strong>Fairlight</strong> as Resolve's dedicated audio page. The split that matters here: the traditional, hands-on tools — 6-band parametric EQ, compressor, gate/expander, de-esser, limiter — ship in the <strong>free</strong> version, full channel-strip dynamics included. What needs <strong>Studio</strong> is the one-click <strong>AI</strong> layer: Voice Isolation and AI-assisted noise reduction (matching Chapter 13's free-vs-Studio table), plus automatic subtitle generation (Lesson 16.3). You can build this whole five-step chain by hand in free Resolve — Studio just buys a faster AI shortcut for the noisiest recordings.</p>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — mixing by ear on laptop speakers, then it sounds wrong on a phone:</strong> laptop speakers are usually much more forgiving of thin, bass-light mixes than a phone speaker (where most of your audience actually watches). After ducking and compressing, listen back on your phone's own speaker, not just headphones — a mix that sounds full on studio-ish monitors can disappear entirely on a tiny phone driver if the low end was never addressed.</p></div>
@@ -269,7 +269,7 @@ ${slide('cr-16', 8, 'Fairlight: miễn phí hay Studio?')}
 <p class="lead">Most viewers watch with sound off first — Lesson 12.3 already told you that when it introduced captions. The same rule applies to every other piece of text you put on screen: a lower third with your name, a callout pointing at a line of code, a chapter label. If it takes longer than a glance to read, or disappears under a platform's own UI, it does not exist for that viewer. This lesson is about designing text and graphics that survive contact with a real phone screen.</p>
 
 <h3>Readable text: four non-negotiables</h3>
-${slide('cr-16', 9, 'Chữ & đồ hoạ cho video')}
+${slide('cr-16', 9, 'Text & graphics for video')}
 <p>Four things decide whether text on a video gets read at all: <strong>no serifs</strong> (the small decorative feet on letters in fonts like Times New Roman blur away at small sizes and low bitrates — sans-serif fonts stay crisp), <strong>large enough</strong> to read at arm's length on a phone (test it the same way Lesson 12.3 told you to test captions — hold your phone away from your face, not your Mac display up close), <strong>contrast</strong> against whatever footage sits behind it (a stroke or a semi-transparent background box protects legibility over busy or bright footage the same text color would vanish into), and staying inside the <strong>safe zone</strong> — the same platform-UI-free area Lesson 12.3 defined for captions applies to every other on-screen text element too.</p>
 
 <h3>Lower thirds: earn the name, then get out of the way</h3>
@@ -282,7 +282,7 @@ ${slide('cr-16', 9, 'Chữ & đồ hoạ cho video')}
 <p>Your <strong>identity</strong> (bộ nhận diện) is the repeated visual decisions — one font family, one small color palette — that show up in every video's lower thirds, callouts, and titles. This is a recognition shortcut: a viewer scrolling a feed should be able to tell it is your channel within about a second, from the graphics alone, before they even process what the video is about. Changing font or color scheme every video throws that shortcut away.</p>
 
 <h3>Three Vietnamese-ready fonts, checked on Google Fonts</h3>
-${slide('cr-16', 10, 'Ba font tiếng Việt đủ dấu')}
+${slide('cr-16', 10, 'Three fonts with full Vietnamese accents')}
 <p>A font that looks fine in English can silently drop or misrender Vietnamese diacritics — checked directly on fonts.google.com (22/09/2026), these three carry the "Vietnamese" language subset: <strong>Be Vietnam Pro</strong> (designed specifically with Vietnamese letterforms in mind, 18 weights — a strong pick for titles and lower thirds), <strong>Inter</strong> (a neutral workhorse with a huge weight range — solid for longer on-screen text and captions), and <strong>Roboto</strong> (Android/Material's default — familiar for short UI-style callouts). Any of the three is a safe choice; picking ONE and reusing it everywhere is what actually builds the identity above.</p>
 
 <div class="callout warn"><p><strong>Check before you commit to a font you found elsewhere:</strong> not every free font supports Vietnamese, even popular ones. Before locking a title font into your template, type a sentence with the trickiest Vietnamese diacritic stacks you actually use ("nghiêng", "khuỷu", "ngoằn") and look for missing marks, wrong stacking height, or a fallback font silently substituting in — catching this once, in your template, beats catching it on video 40.</p></div>
@@ -388,7 +388,7 @@ ${slide('cr-16', 10, 'Ba font tiếng Việt đủ dấu')}
 <p class="lead">Lesson 12.3 already had you run CapCut's Auto captions on a short-form edit. This lesson goes one level deeper: the actual file format underneath every subtitle track, the real difference between "burning" text into the picture versus keeping it as a separate switchable track, how to upload your own file to YouTube correctly, and where each of your tools' automatic-caption features actually lives — including which one costs a paid tier and which does not.</p>
 
 <h3>SRT: a plain text file, four parts, nothing more</h3>
-${slide('cr-16', 12, 'Cấu trúc file SRT thật')}
+${slide('cr-16', 12, 'The structure of a real SRT file')}
 <p><strong>SRT</strong> (SubRip Text) is the subtitle format almost every platform accepts. It is just a plain text file — no special software required to write or read one — built from repeating blocks with exactly four parts: a sequence number, a start/end timestamp (&#96;hours:minutes:seconds,milliseconds&#96;), the text (up to two lines), and a blank line separating each block from the next. Here is a real, valid three-cue file, written by hand:</p>
 <pre><code class="language-plaintext">1
 00:00:00,000 --> 00:00:02,500
@@ -404,14 +404,14 @@ Welcome back to the channel.</code></pre>
 <p>YouTube's own list of supported caption/subtitle file types confirms &#96;.srt&#96; directly — alongside &#96;.sbv&#96;, &#96;.vtt&#96;, and several broadcast formats — so a hand-written or Whisper-generated &#96;.srt&#96; needs no conversion before upload.</p>
 
 <h3>Hard (burn-in) vs soft (closed caption) — a real tradeoff, not a "better" option</h3>
-${slide('cr-16', 11, 'Phụ đề cứng (burn-in) và phụ đề mềm')}
+${slide('cr-16', 11, 'Burned-in captions and soft subtitles')}
 <p><strong>Hard subtitles (burn-in)</strong> are rendered permanently into the video's pixels — a viewer cannot turn them off, and fixing a typo means re-exporting the whole video. <strong>Soft subtitles</strong> stay a separate track (or separate &#96;.srt&#96; file) the player switches on and off, editable without touching the video file at all, and — critically for Chapter 23's bilingual plan — a single video can carry multiple language tracks at once instead of needing a separate export per language. For anywhere that supports a real subtitle track, default to soft; YouTube is exactly that place.</p>
 
 <h3>Uploading your own .srt to YouTube — the real steps</h3>
 <p>Confirmed directly against YouTube Help: in <strong>YouTube Studio → Subtitles</strong>, select the video, click <strong>ADD LANGUAGE</strong> and pick the language, then under "Subtitles" click <strong>ADD → Upload file</strong>, choose <strong>With timing</strong> (for a timed &#96;.srt&#96;) or <strong>Without timing</strong> (for a plain transcript YouTube times itself), pick your file, and <strong>Save</strong>. Repeat "ADD LANGUAGE" for a second language — this is how a single upload ends up carrying both a Vietnamese and an English subtitle track (Chapter 23 builds the full bilingual workflow on top of this).</p>
 
 <h3>Style for a phone screen and a safe zone, not a cinema screen</h3>
-${slide('cr-16', 13, 'Phụ đề trong vùng an toàn — đặt đúng/sai')}
+${slide('cr-16', 13, 'Captions in the safe area: right and wrong placement')}
 <p>Lesson 12.3 already defined the <strong>safe zone</strong> for short-form: platform UI (like/comment buttons, the caption line, username) covers roughly the bottom ~20% and a strip on the right of a 9:16 frame. A caption positioned "correctly" in your editor's own preview can still land directly under a real phone's UI once published — always check against the actual safe zone, not just how it looks in the editing window. General captioning convention beyond any one platform's rule: short lines (two maximum), a stroke or background box for contrast against any footage, and a size legible at arm's length.</p>
 
 <h3>Automatic subtitles: three tools, three different deals</h3>
@@ -533,7 +533,7 @@ ${slide('cr-16', 13, 'Phụ đề trong vùng an toàn — đặt đúng/sai')}
 <p class="lead">Your Linux machine at home — Chapter 11 already used it for backups and transcoding — has a GPU sitting idle most of the day. <strong>Whisper</strong>, OpenAI's speech-recognition model, turns raw audio into a timed transcript, and a GPU-accelerated implementation runs it fast enough to caption a whole video in well under a minute. This lesson covers the one ffmpeg step that runs the same everywhere (tested for real on this course's own machine), and the GPU-specific steps that were measured for real on your own Linux box.</p>
 
 <h3>Step one — extract 16kHz mono audio (runs anywhere, tested for real)</h3>
-${slide('cr-16', 14, 'Whisper trên máy Linux → SRT VI/EN → Mac')}
+${slide('cr-16', 14, 'Whisper on a Linux machine → VI/EN SRT → Mac')}
 <p>Whisper models expect 16kHz mono audio, not your camera's 48kHz stereo. This command was actually run while writing this course, on a synthetic 6-second test clip with picture and sound:</p>
 <pre><code class="language-bash">ffmpeg -i clip.mp4 -vn -ac 1 -ar 16000 audio.wav</code></pre>
 <div class="out">Stream #0:0: Audio: pcm_s16le, 16000 Hz, mono, s16, 256 kb/s

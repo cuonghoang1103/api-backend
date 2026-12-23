@@ -62,7 +62,7 @@ ${gallery('cr-24', SLIDES)}
 <p>Every file you upload gets transcoded into several versions (different resolutions, different codecs for different devices) — your original upload is never what most viewers actually watch. So why match YouTube's encoding preferences at all? Because that first transcode is a translation, and a translation is only as good as the source: a source encoded the way YouTube's pipeline expects to read it wastes fewer decisions doing so. A file that violates the spec still uploads and still plays — nothing blocks it — but you are handing over a source that needs more guessing.</p>
 
 <h3>The full spec, not just the bitrate number</h3>
-${slide('cr-24', 3, 'Khuyến nghị xuất của YouTube — container & video')}
+${slide('cr-24', 3, 'YouTube\'s export recommendations: container & video')}
 <p>Here is YouTube's own <strong>"Recommended upload encoding settings"</strong> page in full, not just the one number most guides quote:</p>
 <div class="kv-grid">
 <div class="kv"><span class="k">Container</span><span class="v">MP4, with the &#96;moov&#96; atom at the FRONT of the file — YouTube's own term for this is <strong>"Fast Start"</strong> — and no Edit Lists.</span></div>
@@ -76,7 +76,7 @@ ${slide('cr-24', 3, 'Khuyến nghị xuất của YouTube — container & video'
 <p>Two things on that list should already feel familiar. <strong>Variable bitrate</strong> is exactly the idea Lesson 5.4 measured on your Pocket 3's own footage — a camera does not spend the same number of bits on a static talking-head shot as it does on moving leaves, and neither should your export. <strong>Closed GOP with a fixed length</strong> is what lets a platform cut a video into clean segments for adaptive streaming (different quality levels switching mid-playback) without any segment landing mid-way through a frame that depends on frames outside it.</p>
 
 <h3>Bitrate — the half you have not seen yet</h3>
-${slide('cr-24', 4, 'Bitrate khuyến nghị — SDR & HDR')}
+${slide('cr-24', 4, 'Recommended bitrates: SDR & HDR')}
 <p>You already saw the SDR row of this table in Lesson 12.4. Here is the other half — <strong>HDR</strong>, the thing Lesson 5.4 explicitly promised to cover here:</p>
 <table>
 <tr><th>Resolution</th><th>SDR standard fps</th><th>SDR high fps</th><th>HDR standard fps</th><th>HDR high fps</th></tr>
@@ -87,7 +87,7 @@ ${slide('cr-24', 4, 'Bitrate khuyến nghị — SDR & HDR')}
 <p>Should you actually export HDR? For this course's default gear, almost never. Pocket 3 has no Dolby Vision mode at all, and Lesson 6's course default turns HDR Video OFF on the iPhone whenever it is cutting next to Pocket 3 footage — Lesson 5.4 covered exactly why (an un-graded colour mismatch between two cameras nobody warned you about). The HDR row above exists for the rare project you deliberately shoot end-to-end in HLG on a single camera and grade for it — not a default you reach for out of habit.</p>
 
 <h3>Real &#96;ffmpeg&#96;, checked with real &#96;ffprobe&#96; — and a trap I actually hit</h3>
-${slide('cr-24', 5, 'Chạy thật — xuất bằng ffmpeg đúng khuyến nghị, kiểm bằng ffprobe')}
+${slide('cr-24', 5, 'A real run: exporting with ffmpeg as recommended, checked with ffprobe')}
 <p>A command that touches every item on the spec above, at the 25fps this course defaults to — run exactly as printed on this machine's Homebrew ffmpeg 8.1.2 to produce the &#96;ffprobe&#96; output below. A synthetic 1080p25 test picture stands in for real footage and a 440Hz tone stands in for real audio, the same honest substitution Chapter 18 used for its own synthetic test clips — swap both for a real clip and a real voice track and every flag still applies:</p>
 <pre><code class="language-bash">ffmpeg -f lavfi -i "testsrc2=size=1920x1080:rate=25:duration=6" \\
   -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=6" \\
@@ -250,16 +250,16 @@ mdat offset: 5545</div>
 <p class="lead">Lesson 24.1 got the bytes right. This lesson is everything typed and toggled around those bytes on the upload screen — most of it mechanical, three of it legally required when they apply to you. Writing a genuinely good TITLE is its own skill with its own chapter (Chapter 25) — this lesson covers the mechanics: length limits, where the algorithm cuts, and the switches most creators never open.</p>
 
 <h3>The upload screen, region by region</h3>
-${slide('cr-24', 6, 'Màn hình tải video lên YouTube Studio (minh hoạ)')}
+${slide('cr-24', 6, 'The YouTube Studio upload screen (illustration)')}
 <p>This is a wireframe — a diagram of WHERE things live, not a screenshot of the real interface, since Studio's exact layout shifts between updates. Title stays under roughly 100 characters, with whatever matters most in the first 60 (many devices truncate past that in search results). The description box does three separate jobs at once, covered below. Thumbnail, playlist and subtitles sit in their own panel — subtitles in particular need nothing new here: you already uploaded your VI/EN &#96;.srt&#96; files in Lesson 16.3's YouTube Studio → Subtitles flow, and they simply show up attached to this same video.</p>
 
 <h3>The description's three jobs</h3>
-${slide('cr-24', 7, 'Mô tả & khám phá — quy tắc đã kiểm')}
+${slide('cr-24', 7, 'Descriptions & discovery: rules that were checked')}
 <p>The first two lines are what a search results page actually shows before a viewer clicks "more" — write them as if nothing after line two exists. Put your cuongthai.com link early, not buried at the bottom under five paragraphs. Then, if the video genuinely has distinct sections, add <strong>chapters</strong>: a list of timestamps and titles, one per line. YouTube's own rules are specific, not a suggestion: the FIRST timestamp must be &#96;00:00&#96;, you need AT LEAST three timestamps in ascending order, and each chapter must be AT LEAST 10 seconds long. Miss any one of those three conditions and YouTube silently ignores the whole list — no error, just no chapter bar under the player.</p>
 <p><strong>Tags</strong>, confirmed directly on YouTube's own help page, play a genuinely minor role: "title, thumbnail and description are more important pieces of metadata," and tags mainly help when your content covers something commonly misspelled. Piling on dozens of tags is not a harmless habit either — YouTube's own policy classes excessive tagging as spam. <strong>Hashtags</strong> you already know from Lesson 1.2: put a &#96;#&#96; in the title or description, up to three of the most relevant ones show near your title, and more than 60 hashtags on one video means YouTube ignores every single one.</p>
 
 <h3>Three switches that are legal disclosures, not SEO settings</h3>
-${slide('cr-24', 8, 'Đối tượng, minh bạch & lịch đăng')}
+${slide('cr-24', 8, 'Audience, disclosure & scheduling')}
 <p><strong>Made for kids</strong> is not optional styling — YouTube states plainly that setting it accurately is the creator's legal responsibility under COPPA and similar laws, at the channel level or per video. Get it right and a whole set of features gets disabled on that content: comments, autoplay on home, live chat, personalized advertising, channel memberships, Super Chat/Stickers, cards, end screens, the notification bell, and the donate button. That is not a bug list — it is what compliance with children's-privacy law actually costs in features, and it is worth knowing BEFORE you are surprised by a disabled comment section.</p>
 <p><strong>Paid promotion</strong>: if a video includes branded content, a sponsorship, or any other paid commercial relationship, YouTube's upload flow has a dedicated toggle — Studio's own path is Upload → Show more → Paid Promotion → "Yes, my video includes branded content." Turning it on adds a disclosure label at the very start of the video. This is a returning topic: Lesson 24.4 covers what actually counts as a "paid relationship" worth disclosing in the first place.</p>
 <p><strong>Altered or synthetic content</strong> you have already learned properly, in Lesson 19.1 — the policy targets AI-generated or altered content realistic enough to mislead a viewer about something real, and YouTube's own listed example of something that does NOT need this disclosure is ordinary green-screen VFX ("someone floating in space"). Nothing new to relearn here; the toggle for it simply lives on this same upload screen, next to Paid Promotion and Made for Kids.</p>
@@ -371,7 +371,7 @@ ${slide('cr-24', 8, 'Đối tượng, minh bạch & lịch đăng')}
 <p class="lead">Lesson 20.4 already taught the mechanics of a clean cross-post: Watermark set to Remove on every single export, a separate description per destination instead of one caption copy-pasted everywhere, and the "Related video" link that bridges a Shorts clip back to a long-form video. That still stands. This lesson covers what Lesson 20.4 did not: the account-level choices on Facebook and Instagram, how to actually schedule a post instead of publishing live every time, and a link format that tells you — in numbers, not guessing — which platform is actually sending people to cuongthai.com.</p>
 
 <h3>The clean cross-post, once more, as one picture</h3>
-${slide('cr-24', 9, 'Quy trình đăng chéo sạch')}
+${slide('cr-24', 9, 'A clean cross-posting process')}
 <p>Five steps, in order: a genuinely clean master export (Watermark → Remove is a PER-EXPORT setting, not a saved preference — Lesson 12.4's pitfall about this applies every single time), a description rewritten per platform, a cover image checked against each platform's own safe area, a real scheduling tool instead of manually opening four apps at the right minute, and a link with tracking attached. The first two are already yours from Lesson 20.4 — the rest is new.</p>
 
 <h3>Facebook: Professional mode, or a Page?</h3>
@@ -383,11 +383,11 @@ ${slide('cr-24', 9, 'Quy trình đăng chéo sạch')}
 <p>The <strong>Reels cover photo</strong> has an official recommended size, confirmed directly: <strong>420×654 pixels</strong> (roughly a 1:1.55 ratio) — and Instagram states you cannot edit the cover once it is uploaded, so get it right before you post, not after. Beyond that exact upload size, treat your profile as a real device to check, not a guess: your profile grid displays a CROPPED thumbnail of that cover, narrower than the full vertical frame, so keep any face or text you care about centred rather than pinned to the edges — open your own profile after posting and look, since exactly how tight that crop runs has shifted between Instagram updates over the years.</p>
 
 <h3>Scheduling for real: two different tools</h3>
-${slide('cr-24', 10, 'TikTok · Facebook · Instagram — so sánh nhanh')}
+${slide('cr-24', 10, 'TikTok · Facebook · Instagram: a quick comparison')}
 <p><strong>Meta Business Suite</strong> covers both Facebook and Instagram from one screen, confirmed step by step on Meta's own help page: Create post → choose the destination (a Page, an Instagram account, or both at once) → add your media → write platform-specific text, hashtags and location → set a privacy audience → under Scheduling options, pick a date and time (or let it suggest times based on when your followers were actually active the past week) → Publish, Schedule, or Finish later. <strong>TikTok Studio</strong> (tiktok.com/tiktokstudio) is TikTok's own desktop creator dashboard, built for upload, scheduling and analytics together — it needs a Creator or Business account, and how many days ahead it lets you queue a post has shifted across updates, so check the live limit inside the app itself rather than trusting a number printed anywhere, including this lesson.</p>
 
 <h3>UTM: proof instead of a guess</h3>
-${slide('cr-24', 11, 'UTM — đo đúng nền tảng nào kéo người về web')}
+${slide('cr-24', 11, 'UTM: measuring exactly which platform brings people to the site')}
 <p>A <strong>UTM parameter</strong> is just a tagged query string appended to a URL, read by Google Analytics: &#96;utm_source&#96; (which platform sent the click — youtube, tiktok, instagram), &#96;utm_medium&#96; (what kind of placement — video, bio, reels), and &#96;utm_campaign&#96; (a name tying a batch of links together, so you can compare one launch against another later). Three real examples, one per platform:</p>
 <pre><code class="language-plaintext">https://cuongthai.com/courses/content-creator?utm_source=youtube&utm_medium=video&utm_campaign=ch24-xuat-dang
 
@@ -508,17 +508,17 @@ https://cuongthai.com/courses/content-creator?utm_source=instagram&utm_medium=re
 <p class="lead">Everything up to now has been about getting the video seen. This lesson is about what happens if the video contains something you did not have full rights to use — a music track, a clip, someone else's face — and how the consequences actually differ depending on what exactly went wrong. None of this is legal advice; it is the set of facts worth knowing before you need a lawyer, not instead of one.</p>
 
 <h3>Four licensed-music sources, four different deals</h3>
-${slide('cr-24', 12, 'Nhạc có phép — bốn nguồn, bốn kiểu giấy phép')}
+${slide('cr-24', 12, 'Licensed music: four sources, four kinds of licence')}
 <p>You have already met two of these four. <strong>YouTube Audio Library</strong> is free and monetizable — the one condition, confirmed directly: tracks carrying a Creative Commons license require crediting the artist in your description. <strong>CapCut Commercial Music</strong> you already covered in Lesson 12.3 — confirmed usable ON CapCut specifically, with no guarantee it clears anywhere else. The two genuinely new ones both turned out to work the same way, confirmed directly on each service's own help pages: <strong>Epidemic Sound</strong> — a video published while your subscription is active (and your channel is safelisted, meaning it's connected to your account to prove the license) stays cleared FOREVER, even after you cancel; using the same music in a NEW video made after cancelling is not covered. <strong>Artlist</strong> works on the same logic despite different wording — the license is PER-PROJECT and perpetual for anything published while paying, explicitly not a traditional "lifetime license," and cancelling blocks using assets in new projects, not old ones.</p>
 <p>The pattern across all four: <strong>the moment of publishing, not the moment you subscribe, is what gets locked in.</strong> Publish while covered and that specific video stays covered indefinitely; the coverage does not travel forward into your next project once you stop paying.</p>
 
 <h3>Content ID claim vs. copyright strike — genuinely different systems</h3>
-${slide('cr-24', 13, 'Content ID claim khác Copyright strike thế nào')}
+${slide('cr-24', 13, 'How a Content ID claim differs from a copyright strike')}
 <p>These two get confused constantly, and the difference actually matters for how worried to be. A <strong>Content ID claim</strong> is fully automated: YouTube's system matches your video's audio or video against a database of registered content, and the rights holder picks one of three responses — block the video, monetize it (running ads, sometimes sharing the revenue with you), or just track view counts — and confirmed directly, this can vary by country: a video can be monetized in one region and blocked in another. Critically: a Content ID claim does NOT count as a strike against your channel.</p>
 <p>A <strong>copyright strike</strong> is a different, human-driven process entirely: a copyright owner submits a legal removal request, YouTube takes the video down to comply, and that is a strike on your account. One video can only carry one active strike at a time. Get three strikes within 90 days and the channel is terminated. A strike expires after 90 days if you complete Copyright School, and in the meantime you can contact the claimant to ask them to retract it, or file a counter notification if you believe the takedown was a mistake or covered by fair use.</p>
 
 <h3>"Fair use" is American law — Vietnam has its own</h3>
-${slide('cr-24', 14, '"Fair use" vs Luật Sở hữu trí tuệ Việt Nam')}
+${slide('cr-24', 14, '"Fair use" vs Vietnam\'s Intellectual Property Law')}
 <p>"Fair use" is a specific legal doctrine inside United States copyright law — it does not automatically transfer to a creator working from, or an audience watching from, Vietnam. Vietnam has its own codified framework: the <strong>Law on Intellectual Property</strong> (Law No. 50/2005/QH11, dated 29 November 2005, since amended by Law No. 36/2009/QH12, Law No. 42/2019/QH14 and Law No. 07/2022/QH15 — the most recent in force from 1 January 2023), which governs copyright domestically. This lesson states that principle and stops there deliberately — it is not legal advice, and a specific situation (using a news clip in a reaction video, quoting another creator's footage for commentary) deserves an actual official source or a lawyer, not a paragraph in a video course.</p>
 <p>Practically, three habits cover most of what a student creator runs into day to day: get real permission (or a proper license) before using someone else's footage rather than assuming a short clip is automatically fine; respect people's privacy when filming in public — Lesson 10.4 already covered asking permission and never filming children without consent; and disclose a brand collaboration honestly (this lesson's Paid Promotion toggle from Lesson 24.2 is the mechanical half of that same obligation).</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — assuming a Content ID claim means you did something wrong.</strong> It usually just means the system found a match and the rights holder chose to monetize or track instead of block — extremely common, not a violation report, and not a strike. Panicking and deleting a monetized-claim video over nothing is a bigger mistake than the claim itself.</p></div>

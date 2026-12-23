@@ -28,7 +28,7 @@
  *   - even if user closes browser, IPN still processes the order
  */
 import { hieuLucKhoa } from '../services/course/cheDoQuyen.js';
-import { coQuyenHocKhoa } from '../services/course/quyenNoiDung.js';
+import { coQuyenHocKhoa, laRiengAdmin } from '../services/course/quyenNoiDung.js';
 import { Router, Request, Response, NextFunction } from 'express';
 import rateLimit from 'express-rate-limit';
 import { Prisma } from '@prisma/client';
@@ -354,10 +354,8 @@ router.post('/course', orderCreateLimiter, authenticate, async (req: Request, re
 
     const course = await prisma.course.findUnique({ where: { id: courseId } });
     if (!course) throw new AppError('Khoa hoc khong ton tai', 404);
-    if (course.isPublished !== true) {
-      throw new AppError('Khoa hoc chua duoc xuat ban', 400);
-    }
     chanSapRaMat(course); // khoá "Sắp ra mắt" không bán
+    if (!course.isPublished || laRiengAdmin(course)) throw new AppError('Khoa hoc khong ton tai', 404);
     // Chế độ đang hiệu lực (admin đặt ở /admin/quyen-khoa-hoc), không đọc thẳng cột access_type.
     const isPaid = (await hieuLucKhoa(course)).kieu === 'PAID' && Number(course.price) > 0;
     if (!isPaid) {
@@ -570,7 +568,7 @@ router.post('/create-qr', orderCreateLimiter, authenticate, async (req: Request,
     if (orderType === 'COURSE') {
       const order = await prisma.courseOrder.findUnique({
         where: { id: orderId },
-        include: { course: { select: { title: true } } },
+        include: { course: { select: { title: true, isPublished: true } } },
       });
       if (!order) throw new AppError('Don hang khoa hoc khong ton tai', 404);
       if (order.userId !== req.userId!) {
@@ -579,6 +577,7 @@ router.post('/create-qr', orderCreateLimiter, authenticate, async (req: Request,
       if (order.status !== 'PENDING') {
         throw new AppError(`Don hang da o trang thai ${order.status}, khong the tao ma QR`, 409);
       }
+      if (!order.course.isPublished) throw new AppError('Khoa hoc khong ton tai', 404); // gỡ khoá sau khi tạo đơn ⇒ không thu tiền nữa
 
       // Reuse the existing COURSE_-prefixed orderCode as the txnRef so the
       // unchanged course IPN branch (lookup-by-orderCode) resolves it.
@@ -725,10 +724,11 @@ router.post('/payos/create', orderCreateLimiter, authenticate, async (req: Reque
   try {
     if (!isPayosConfigured()) throw new AppError('PayOS chua duoc cau hinh', 503, 'PAYOS_NOT_CONFIGURED');
     const orderCode = String((req.body as { orderCode?: unknown })?.orderCode || '');
-    const order = await prisma.courseOrder.findUnique({ where: { orderCode }, include: { course: { select: { title: true } } } });
+    const order = await prisma.courseOrder.findUnique({ where: { orderCode }, include: { course: { select: { title: true, isPublished: true } } } });
     if (!order) throw new AppError('Don hang khong ton tai', 404);
     if (order.userId !== req.userId!) throw new AppError('Ban khong co quyen thanh toan don hang nay', 403);
     if (order.status !== 'PENDING') throw new AppError(`Don hang da o trang thai ${order.status}`, 409);
+    if (!order.course.isPublished) throw new AppError('Khoa hoc khong ton tai', 404);
 
     const returnUrl = `${config.frontendUrl}/payment/return?orderCode=${encodeURIComponent(order.orderCode)}`;
     const cancelUrl = `${config.frontendUrl}/payment/return?orderCode=${encodeURIComponent(order.orderCode)}&cancel=1`;

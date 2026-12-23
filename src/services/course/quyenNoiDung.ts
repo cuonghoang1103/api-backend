@@ -33,6 +33,17 @@ export async function laAdminNguoiDung(userId: number): Promise<boolean> {
   return (u?.roles ?? []).some((ur) => /^(role_)?(admin|superadmin)$/i.test(ur.role.name));
 }
 
+/** Khoá chưa xuất bản (nháp, riêng admin): chỉ admin / giảng viên của khoá thấy. Người khác nhận 404 như khoá không tồn tại. */
+export async function chanKhoaNhap(userId: number | null | undefined, c: { isPublished: boolean; status?: string | null; instructorId?: number | null }): Promise<void> {
+  if (c.isPublished && !laRiengAdmin(c)) return;
+  if (userId && (c.instructorId === userId || await laAdminNguoiDung(userId))) return;
+  throw new AppError('Course not found', 404);
+}
+
+/** Dòng ghi danh bị ngưng / hết hạn: câu báo dùng chung cho mã kích hoạt và chứng nhận. */
+export const loiGhiDanhNgung = (them = ''): AppError =>
+  new AppError(`Quyền học khoá này của bạn đang bị tạm ngưng hoặc đã hết hạn.${them} Nhắn cho CuongThai để được mở lại. / Your access to this course is suspended or has expired. Contact support.`, 403, 'ENROLLMENT_INACTIVE');
+
 export async function assertCanAccessCourseContent(
   userId: number | null | undefined,
   courseId: number,

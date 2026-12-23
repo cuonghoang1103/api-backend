@@ -188,7 +188,7 @@ export async function themMon(userId: number, b: { hocKyId?: number; maMon: stri
 
   // Gắn khoá Academy cùng mã nếu có — AI soạn kế hoạch từ mục lục của nó.
   const course = await prisma.course.findFirst({
-    where: { courseCode: { equals: maMon, mode: 'insensitive' }, semesterId: { not: null } },
+    where: { courseCode: { equals: maMon, mode: 'insensitive' }, semesterId: { not: null }, isPublished: true },
     select: { id: true, slug: true, title: true },
   });
   const dem = await prisma.monHocKy.count({ where: { hocKyId: hocKy.id } });

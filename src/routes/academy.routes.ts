@@ -3,6 +3,7 @@ import { Router, Response } from 'express';
 import { prisma } from '../config/database.js';
 import { authenticate, requireAdmin } from '../middleware/auth.js';
 import { chanSapRaMat } from '../services/khoaSapRaMat.js';
+import { ghiDanhConHieuLuc, laRiengAdmin, loiGhiDanhNgung } from '../services/course/quyenNoiDung.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { saveUserCode } from './savedCodes.routes.js';
 import { llmComplete, checkTokenQuota, isAiAvailable, aiOffReason } from '../services/interview/llm/index.js';
@@ -384,7 +385,7 @@ router.post('/activate-code', authenticate, async (req, res: Response<ApiRespons
     });
     if (!course) throw new AppError('Course not found', 404);
     chanSapRaMat(course); // khoá "Sắp ra mắt" chưa nhận mã kích hoạt
-    if (!course.isPublished) throw new AppError('Khoa hoc chua duoc xuat ban', 400);
+    if (!course.isPublished || laRiengAdmin(course)) throw new AppError('Course not found', 404);
     if ((await hieuLucKhoa(course)).kieu === 'FREE') { // khoá miễn phí không cần mã; Pro / trả phí / mã đều nhận
       throw new AppError('Khoa hoc nay khong chap nhan ma kich hoat', 400);
     }
@@ -408,16 +409,20 @@ router.post('/activate-code', authenticate, async (req, res: Response<ApiRespons
       where: { userId_courseId: { userId, courseId } },
     });
     if (existingEnrollment) {
+      // Mã không mở lại được ghi danh bị ngưng / hết hạn ⇒ báo thẳng và KHÔNG trừ lượt của mã.
+      if (!ghiDanhConHieuLuc(existingEnrollment)) throw loiGhiDanhNgung(' Mã của bạn chưa bị dùng.');
       // If upgrading from FREE/PAID enrollment to CODE, update the source
       if (existingEnrollment.source !== 'CODE') {
-        await prisma.enrollment.update({
-          where: { id: existingEnrollment.id },
-          data: { source: 'CODE', courseCodeId: courseCode.id },
-        });
-        await prisma.courseCode.update({
-          where: { id: courseCode.id },
-          data: { usedCount: { increment: 1 } },
-        });
+        await prisma.$transaction([
+          prisma.enrollment.update({
+            where: { id: existingEnrollment.id },
+            data: { source: 'CODE', courseCodeId: courseCode.id },
+          }),
+          prisma.courseCode.update({
+            where: { id: courseCode.id },
+            data: { usedCount: { increment: 1 } },
+          }),
+        ]);
         await saveUserCode(userId, {
           label: `Mã kích hoạt: ${course.title}`,
           code,

@@ -14,8 +14,10 @@ export interface TuyChon {
   le: Le | null; toi: boolean;
   /** không quét, không mọc: giảm chuyển động, công tắc của web, hoặc máy yếu */ tinh: boolean;
   duongDan: () => string; nhacPhat: () => boolean; am: () => AmMua | null;
-  baoBien: (thanhTren: number, day: number) => void; baoCuon: (xuong: boolean) => void; baoBac: (them: number) => void;
+  baoBien: (thanhTren: number) => void; /** chỗ CuongMini đứng, null = không có chỗ nào trống */ baoCho: (c: ChoDung | null) => void; baoBac: (them: number) => void;
 }
+/** Chỗ đứng của CuongMini: góc trái dưới khung 108×60, đặt trong lớp cuộn cùng trang hoặc lớp đứng theo màn. */
+export interface ChoDung { host: HTMLElement; x: number; y: number }
 interface Tim { el: HTMLElement; x: number; y: number; w: number; bo: number; tran: number; lon: boolean }
 
 export const matThanh = () => { const b = document.querySelector('.app-top-nav')?.getBoundingClientRect(); return b ? Math.max(0, Math.min(b.bottom, 120)) : 0; };
@@ -55,10 +57,10 @@ export function timXa(w: number, h: number, co: (e: HTMLElement) => boolean): Ti
 }
 
 /** Khoảng trống phía trên một đoạn ngang (toạ độ màn), theo từng cột DX: đi lên tới khi gặp chữ, ảnh hay nút. */
-export function doTrong(x0: number, w: number, y: number, cao: number): Float32Array {
+export function doTrong(x0: number, w: number, y: number, cao: number, le = 12): Float32Array {
   const n = Math.max(4, Math.floor(w / DX)), ra = new Float32Array(n).fill(cao), B = 20, D = 9, hop = new Map<Element, DOMRect[]>(), DAC = /^(IMG|SVG|PATH|VIDEO|CANVAS|BUTTON|A|INPUT|TEXTAREA|SELECT|IFRAME)$/i;
   const chu = (e: Element) => { let r = hop.get(e); if (r) return r; r = []; for (const k of e.childNodes) if (k.nodeType === 3 && k.textContent?.trim()) { const g = document.createRange(); g.selectNodeContents(k); r.push(...g.getClientRects()); } hop.set(e, r); return r; };
-  for (let x = x0 + B / 2; x < x0 + w; x += B) for (let d = 5; d <= cao + 6; d += D) { const py = y - d; if (py < 0) break; const e = document.elementFromPoint(Math.max(1, Math.min(window.innerWidth - 2, x)), py); if (!e || e.closest('[data-lop-mua]')) continue; if (DAC.test(e.tagName) || chu(e).some((b) => x > b.left - 12 && x < b.right + 12 && py > b.top - 3 && py < b.bottom + 5)) { const i0 = Math.max(0, Math.floor((x - B / 2 - x0) / DX)), i1 = Math.min(n - 1, Math.ceil((x + B / 2 - x0) / DX)); for (let i = i0; i <= i1; i++) ra[i] = Math.min(ra[i], Math.max(0, d - 9)); break; } }
+  for (let x = x0 + B / 2; x < x0 + w; x += B) for (let d = 5; d <= cao + 6; d += D) { const py = y - d; if (py < 0) break; const e = document.elementFromPoint(Math.max(1, Math.min(window.innerWidth - 2, x)), py); if (!e || e.closest('[data-lop-mua]')) continue; if (DAC.test(e.tagName) || chu(e).some((b) => x > b.left - le && x < b.right + le && py > b.top - 3 && py < b.bottom + 5)) { const i0 = Math.max(0, Math.floor((x - B / 2 - x0) / DX)), i1 = Math.min(n - 1, Math.ceil((x + B / 2 - x0) / DX)); for (let i = i0; i <= i1; i++) ra[i] = Math.min(ra[i], Math.max(0, d - 9)); break; } }
   return ra;
 }
 
@@ -71,7 +73,7 @@ function canhBao(o: TuyChon) {
 }
 
 /** Một đống tuyết: thanh + canvas tĩnh vừa khít + (chỉ khi cần) canvas cho phần đang lăn. */
-interface Dong { el: HTMLElement | null; t: Thanh; ks: KhongGian; lon: boolean; cuon: HTMLElement | null; tren: number; duoi: number; cv: HTMLCanvasElement; c: CanvasRenderingContext2D; daVe: Float32Array; thay: boolean; song: { cv: HTMLCanvasElement; c: CanvasRenderingContext2D; x: number; y: number; ban: [number, number, number, number] | null; roi: number } | null }
+interface Dong { el: HTMLElement | null; t: Thanh; ks: KhongGian; lon: boolean; /** các cột robot đang đứng */ cam: [number, number] | null; cuon: HTMLElement | null; tren: number; duoi: number; cv: HTMLCanvasElement; c: CanvasRenderingContext2D; daVe: Float32Array; thay: boolean; song: { cv: HTMLCanvasElement; c: CanvasRenderingContext2D; x: number; y: number; ban: [number, number, number, number] | null; roi: number } | null }
 /** 'trang': toạ độ tài liệu, cuộn cùng trang. 'man': toạ độ màn, cho phần tử cố định và lớp tuyết ở đáy. */
 interface KhongGian { trang: boolean; host: HTMLDivElement; bo: BoTuyet }
 
@@ -101,7 +103,7 @@ export function chayTuyetDong(o: TuyChon): () => void {
   const datBo = () => { for (const k of [TR, MAN]) k.bo.datThanh([...ds].filter((d) => d.ks === k).map((d) => d.t)); };
   const taoDong = (el: HTMLElement | null, ks: KhongGian, r: { x: number; y: number; w: number; bo: number; tran: number }, lon: boolean, cuon: HTMLElement | null, dayBan: number): Dong | null => {
     const cv = document.createElement('canvas'), c = cv.getContext('2d'); if (!c) return null; cv.style.cssText = 'position:absolute;left:0;top:0';
-    const t = taoThanh({ ...r, hat: (Math.round(r.x * 7 + r.w) % 900) + ds.size }, dayBan), d: Dong = { el, t, ks, lon, cuon, tren: el ? (lon ? 98 : Math.ceil(r.tran * 2.4 + 10)) : Math.ceil(caoDay() + 24), duoi: el ? 6 + Math.ceil(Math.min(20, r.bo * 0.7)) : 4, cv, c, daVe: new Float32Array(t.h.length).fill(-1), thay: true, song: null };
+    const t = taoThanh({ ...r, hat: (Math.round(r.x * 7 + r.w) % 900) + ds.size }, dayBan), d: Dong = { el, t, ks, lon, cam: null, cuon, tren: el ? (lon ? 98 : Math.ceil(r.tran * 2.4 + 10)) : Math.ceil(caoDay() + 24), duoi: el ? 6 + Math.ceil(Math.min(20, r.bo * 0.7)) : 4, cv, c, daVe: new Float32Array(t.h.length).fill(-1), thay: true, song: null };
     const cu = el && matCu.get(el); if (cu && cu.length === t.h.length) t.h.set(cu);
     datCv(d); ks.host.appendChild(cv); ds.add(d); if (el) { nhoEl.set(el, d); theoCv.set(cv, d); io.observe(cv); } return d;
   };
@@ -110,7 +112,7 @@ export function chayTuyetDong(o: TuyChon): () => void {
   /** Phần tử cuộn theo trang hay đứng theo màn? */
   const thuoc = (el: HTMLElement): [KhongGian, HTMLElement | null] => { let cuon: HTMLElement | null = null; for (let n: HTMLElement | null = el; n && n !== document.body; n = n.parentElement) { const g = getComputedStyle(n); if (g.position === 'fixed' || g.position === 'sticky') return [MAN, cuon]; if (!cuon && n !== el && /(auto|scroll)/.test(g.overflowY) && n.scrollHeight > n.clientHeight + 4) cuon = n; } return cuon ? [MAN, cuon] : [TR, null]; };
   /** Khung đã dời chỗ (nội dung vừa tải, đổi cỡ, cuộn trong khung con) ⇒ dời canvas, giữ nguyên mặt tuyết. */
-  const capNhat = (chi?: (d: Dong) => boolean) => { let doi = false; for (const d of [...ds]) { if (!d.el || (chi && !chi(d))) continue; const b = d.el.getBoundingClientRect(); if (!d.el.isConnected || b.width < 40 || Math.abs(b.width - d.t.w) > 3) { nhoEl.delete(d.el); bao(d); doi = ban = true; continue; } const x = b.left + (d.ks.trang ? window.scrollX : 0), y = b.top + (d.ks.trang ? window.scrollY : 0); if (Math.abs(x - d.t.x) > 0.5 || Math.abs(y - d.t.y) > 0.5) { d.t.x = x; d.t.y = y; datCv(d); if (d.song) { boSong(d); goi(); } } if (d.cuon) { const k = d.cuon.getBoundingClientRect(); d.cv.style.visibility = b.top > k.top + 4 && b.top < k.bottom ? '' : 'hidden'; } } if (doi) datBo(); };
+  const capNhat = (chi?: (d: Dong) => boolean) => { let doi = false; for (const d of [...ds]) { if (!d.el || (chi && !chi(d))) continue; const b = d.el.getBoundingClientRect(); if (!d.el.isConnected || b.width < 40 || Math.abs(b.width - d.t.w) > 3) { nhoEl.delete(d.el); bao(d); doi = ban = true; continue; } const x = b.left + (d.ks.trang ? window.scrollX : 0), y = b.top + (d.ks.trang ? window.scrollY : 0); if (Math.abs(x - d.t.x) > 0.5 || Math.abs(y - d.t.y) > 0.5) { d.t.x = x; d.t.y = y; datCv(d); if (d.song) { boSong(d); goi(); } } if (d.cuon) { const k = d.cuon.getBoundingClientRect(); d.cv.style.visibility = b.top > k.top + 4 && b.top < k.bottom ? '' : 'hidden'; } } if (doi) datBo(); if (choCu?.d && (choCu.y !== choCu.d.t.y)) timCho(); };
   const tiaBot = () => { if (ds.size > 44) { const xa = [...ds].filter((d) => d.el && d.ks.trang).sort((a, b) => Math.abs(b.t.y - window.scrollY) - Math.abs(a.t.y - window.scrollY)); for (const d of xa.slice(0, ds.size - 44)) { nhoEl.delete(d.el!); bao(d); } } };
   const quetMan = () => {
     ban = false; mat = matThanh(); capNhat(); for (const d of ds) d.t.trong = null;
@@ -120,15 +122,32 @@ export function chayTuyetDong(o: TuyChon): () => void {
     tiaBot(); chuanBi();
     let dd = 0; for (const x of [0.12, 0.5, 0.88]) for (const n of document.elementsFromPoint(w * x, h - 6)) { for (let p: Element | null = n; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).position === 'fixed') { const b = p.getBoundingClientRect(); if (b.width > w * 0.6 && b.height < h * 0.4) dd = Math.max(dd, h - b.top); break; } }
     if (!dayTuyet || Math.abs(dd - day) > 1 || Math.abs(dayTuyet.t.w - w - 40) > 1) { if (dayTuyet) bao(dayTuyet); day = Math.round(dd); dayTuyet = taoDong(null, MAN, { x: -20, y: h - day, w: w + 40, bo: 0, tran: nho() ? 5 : 8 }, false, null, o.tinh ? 0.7 : 0.2); }
-    o.baoBien(mat, day); datBo(); dau = false; goDo = false; for (const d of ds) veDong(d);
+    o.baoBien(mat); datBo(); dau = false; goDo = false; timCho(); for (const d of ds) veDong(d);
   };
   let dayTuyet: Dong | null = null;
+  /**
+   * Tìm chỗ cho CuongMini: mép ô chat hoặc ô tìm, dò từ phải sang; không được thì các góc dưới màn. Chỗ nào có chữ, ảnh, nút trong vùng
+   * 108×62 thì bỏ. Đang đứng yên ổn thì giữ nguyên, khỏi nhảy qua nhảy lại.
+   */
+  let choCu: { d: Dong | null; ks: KhongGian; x: number; y: number } | null = null; const RC = 108, CC = 62;
+  const trongVung = (x: number, y: number) => { if (x < 2 || x + RC > w - 2 || y - CC < mat + 6 || y > h) return false; const t = doTrong(x + 8, RC - 16, y, CC, 4); for (const v of t) if (v < CC - 8) return false; return true; };
+  const timCho = () => {
+    const sx = (k: KhongGian) => (k.trang ? window.scrollX : 0), sy = (k: KhongGian) => (k.trang ? window.scrollY : 0); let moi: typeof choCu = null;
+    const thanh = [...ds].filter((d) => d.el && d.t.w >= 250).sort((a, b) => Number(b.lon) - Number(a.lon) || b.t.tran - a.t.tran || a.t.y - b.t.y); // ô chat, ô tìm, rồi mới tới thẻ
+    if (choCu?.d && ds.has(choCu.d)) { const y = choCu.d.t.y, x = choCu.d.t.x + choCu.d.t.w - (choCu.d.t.w - (choCu.x - choCu.d.t.x)), my = y - sy(choCu.ks); if (my < -80 || my > h + 80 || trongVung(x - sx(choCu.ks), my)) moi = { ...choCu, x, y }; }
+    for (const d of thanh) { if (moi) break; const y = d.t.y - sy(d.ks); if (y < 60 || y > h) continue; for (let x = d.t.x + d.t.w - RC - 4; x > d.t.x + d.t.w * 0.3; x -= 12) if (trongVung(x - sx(d.ks), y)) { moi = { d, ks: d.ks, x, y: d.t.y }; break; } }
+    if (!moi) for (const [x, y] of [[14, h - day - 6], [2, h - day - 6], [w - RC - 14, h - day - 6], [14, h - day - 92], [w - RC - 86, h - day - 6]]) if (trongVung(x, y)) { moi = { d: null, ks: MAN, x, y }; break; }
+    if (moi?.d !== choCu?.d || moi?.x !== choCu?.x || moi?.y !== choCu?.y || !moi !== !choCu) { choCu = moi; o.baoCho(moi && { host: moi.ks.host, x: moi.x, y: moi.y }); }
+    // Tuyết chừa chỗ cho robot: dưới chân chỉ còn lớp mỏng, gò và quả cầu không đè lên
+    for (const d of ds) { const cam = moi?.d === d ? [(moi.x - d.t.x) / DX, (moi.x + RC - d.t.x) / DX] : moi && !moi.d && !d.el ? [(moi.x - d.t.x) / DX, (moi.x + RC - d.t.x) / DX] : null; d.cam = cam as [number, number] | null; }
+  };
   /** Lúc rảnh: đặt sẵn tuyết cho các thẻ sắp cuộn tới. */
   let ranh = 0; const ric = window as unknown as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (n: number) => void };
   const chuanBi = () => { if (!ric.requestIdleCallback) return; ric.cancelIdleCallback?.(ranh); ranh = ric.requestIdleCallback(() => { if (raf) return; let co = false; for (const f of timXa(w, h, (e) => nhoEl.has(e))) { const [ks, cuon] = thuoc(f.el); if (!ks.trang) continue; taoDong(f.el, ks, { ...f, x: f.x + window.scrollX, y: f.y + window.scrollY }, false, cuon, o.tinh ? 0.55 : 0.75); co = true; } if (co) { datBo(); tiaBot(); for (const d of ds) veDong(d, true); } }, { timeout: 2500 }); };
 
+  const chua = (d: Dong, t: Float32Array) => { if (d.cam) for (let i = Math.max(0, Math.floor(d.cam[0])); i < Math.min(t.length, d.cam[1]); i++) t[i] = 0; return t; };
   /** Dựng gò theo chỗ trống thật, một lần cho mỗi vị trí cuộn. */
-  const dungCacGo = () => { goDo = true; for (const d of ds) { if (d.el && !d.lon) continue; const y = d.t.y - (d.ks.trang ? window.scrollY : 0), x = d.t.x - (d.ks.trang ? window.scrollX : 0); if (y < 60 || y > h + 4) continue; const cao = d.el ? (nho() ? 52 : 88) : caoDay(); dungGo(d.t, cao, doTrong(x, d.t.w, y, cao)); } };
+  const dungCacGo = () => { goDo = true; for (const d of ds) { if (d.el && !d.lon) continue; const y = d.t.y - (d.ks.trang ? window.scrollY : 0), x = d.t.x - (d.ks.trang ? window.scrollX : 0); if (y < 60 || y > h + 4) continue; const cao = d.el ? (nho() ? 52 : 88) : caoDay(); dungGo(d.t, cao, chua(d, doTrong(x, d.t.w, y, cao))); } };
   /** Trang vừa đổi chỗ: lớp ở đáy lún xuống chỗ trống mới, không bao giờ nằm lại trên chữ. */
   let lun = false; const lunXuong = () => { muc = 0; for (const d of ds) if (d.t.go) { datMuc(d.t, 0); if (!d.el) { lun = true; d.t.go = null; } } goDo = false; if (lun) goi(); };
 
@@ -143,7 +162,7 @@ export function chayTuyetDong(o: TuyChon): () => void {
   const tro = { x: 0, y: 0, x0: 0, y0: 0, luc: -1e9, moi: false, cham: false }; let tay: HTMLElement | null = null;
   const vong = (luc: number) => {
     raf = 0; const dt = Math.min(0.05, truoc ? (luc - truoc) / 1000 : 0.016); if (truoc) { khung.push(luc - truoc); if (khung.length > 90) { const b = haBac(giuaDay(khung)); khung.length = 0; if (b) o.baoBac(b); } } truoc = luc; let con = false;
-    if (tro.moi) { tro.moi = false; let v = 0; for (const d of ds) if (d.lon && !d.t.trong) d.t.trong = doTrong(d.t.x - (d.ks.trang ? window.scrollX : 0), d.t.w, d.t.y - (d.ks.trang ? window.scrollY : 0), 96); for (const k of [TR, MAN]) { const sx = k.trang ? window.scrollX : 0, sy = k.trang ? window.scrollY : 0; v += k.bo.quet(tro.x0 + sx, tro.y0 + sy, tro.x + sx, tro.y + sy, Math.max(dt, 0.008), tro.cham ? 15 : 11); } if (v > 6) o.am()?.laoXao(Math.min(1, v / 160)); tro.x0 = tro.x; tro.y0 = tro.y; con = true; }
+    if (tro.moi) { tro.moi = false; let v = 0; for (const d of ds) if (d.lon && !d.t.trong) d.t.trong = chua(d, doTrong(d.t.x - (d.ks.trang ? window.scrollX : 0), d.t.w, d.t.y - (d.ks.trang ? window.scrollY : 0), 96)); for (const k of [TR, MAN]) { const sx = k.trang ? window.scrollX : 0, sy = k.trang ? window.scrollY : 0; v += k.bo.quet(tro.x0 + sx, tro.y0 + sy, tro.x + sx, tro.y + sy, Math.max(dt, 0.008), tro.cham ? 15 : 11); } if (v > 6) o.am()?.laoXao(Math.min(1, v / 160)); tro.x0 = tro.x; tro.y0 = tro.y; con = true; }
     if (lun && dayTuyet) { const t = dayTuyet.t; let cao = 0; for (let i = 0; i < t.h.length; i++) { const d = t.h[i] - t.goc[i]; if (d > 0.4) { t.h[i] -= d * Math.min(1, dt * 9); cao = Math.max(cao, d); } } lun = cao > 0.6; con = con || lun; }
     for (const k of [TR, MAN]) if (k.bo.dangDong()) { k.bo.buoc(dt); con = true; }
     for (const d of ds) { veDong(d); if (d.song || d.ks.bo.cau.length || d.ks.bo.manh.length) { veChay(d, luc); if (d.song?.roi) con = true; } }
@@ -162,7 +181,7 @@ export function chayTuyetDong(o: TuyChon): () => void {
   const khiCham = (e: TouchEvent) => { const t = e.touches[0]; if (t) diChuyen(t.clientX, t.clientY, true, null); };
   const khiLam = () => { hoat = performance.now(); if (muc > 0) lunXuong(); };
   const khiBam = (e: MouseEvent) => { for (const k of [TR, MAN]) if (k.bo.vayTay(e.clientX + (k.trang ? window.scrollX : 0), e.clientY + (k.trang ? window.scrollY : 0))) goi(); };
-  let cho = 0; const khiCuon = (e: Event) => { hoat = performance.now(); if (muc > 0) lunXuong(); const g = e.target; if (g instanceof HTMLElement && [...ds].some((d) => d.cuon === g) && !cho) cho = requestAnimationFrame(() => { cho = 0; capNhat((d) => !!d.cuon); }); clearTimeout(hen); hen = setTimeout(() => { o.baoCuon(window.scrollY > 260); if (!raf) quetMan(); else ban = true; }, 180); };
+  let cho = 0; const khiCuon = (e: Event) => { hoat = performance.now(); if (muc > 0) lunXuong(); const g = e.target; if (g instanceof HTMLElement && [...ds].some((d) => d.cuon === g) && !cho) cho = requestAnimationFrame(() => { cho = 0; capNhat((d) => !!d.cuon); }); clearTimeout(hen); hen = setTimeout(() => { if (!raf) quetMan(); else ban = true; }, 180); };
   const khiCo = () => { w = window.innerWidth; h = window.innerHeight; MAN.bo.day = h + 20; khiCuon(new Event('scroll')); };
   const khiAn = () => { if (document.visibilityState === 'hidden') { cancelAnimationFrame(raf); raf = 0; truoc = 0; } else nhip(); };
   const ro_ = new ResizeObserver(() => { clearTimeout(hen); hen = setTimeout(() => { if (!raf) quetMan(); else ban = true; }, 160); }), mo = new MutationObserver(() => { ban = true; });

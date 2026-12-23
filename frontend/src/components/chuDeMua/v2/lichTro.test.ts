@@ -1,0 +1,11 @@
+/** npx tsx --test frontend/src/components/chuDeMua/v2/lichTro.test.ts */
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { it } from 'node:test';
+import { BUOC, DS_TRO, doiTro } from './lichTro';
+
+const KHUNG = { dapTuyet: [0, 1, 3], truot: [0, 1, 2], ngoi: [0, 1], hungTuyet: [0, 1, 2, 3] };
+it('mọi bước dùng đúng khung robot có, robot không ra ngoài cảnh, không bước nào nhanh hơn 150 ms', () => { for (const t of DS_TRO) { assert.ok(BUOC[t].length >= 4); for (const b of BUOC[t]) { assert.ok((KHUNG[b.dang] as number[]).includes(b.khung), `${t} ${b.dang} ${b.khung}`); assert.ok(b.x >= 0 && b.x + 52 <= 108, `${t} x ${b.x}`); assert.ok(b.ms >= 150); assert.ok((b.truot ?? 0) <= Math.max(b.ms, 180)); } } });
+it('người tuyết chỉ cao dần rồi tan; mỗi giây không quá ba lần dựng lại trên trung bình', () => { let m = 0; for (const b of BUOC.tuyet) if (b.muc !== undefined) { assert.ok(b.muc >= m && b.muc <= 5); m = b.muc; } assert.equal(m, 5); assert.equal(BUOC.tuyet.at(-1)!.muc, undefined); for (const t of DS_TRO) assert.ok(BUOC[t].length / (BUOC[t].reduce((a, b) => a + b.ms, 0) / 1000) < 3, t); });
+it('đổi trò không lặp trò vừa chơi', () => { for (const t of DS_TRO) for (const r of [0, 0.34, 0.67, 0.999]) assert.notEqual(doiTro(t, r), t); });
+it('robot không đặt hoạt ảnh lên svg, không vòng lặp', () => { const css = readFileSync(new URL('./cuongMini.module.css', import.meta.url), 'utf8'); assert.doesNotMatch(css, /svg[^{,]*\{[^}]*animation/); assert.doesNotMatch(readFileSync(new URL('./CuongMiniDong.tsx', import.meta.url), 'utf8'), /requestAnimationFrame|setInterval/); });

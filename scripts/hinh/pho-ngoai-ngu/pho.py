@@ -1,6 +1,8 @@
 import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *; import lib
 a=sys.argv[sys.argv.index('--')+1:]; tiem,luot,px,sam=a[0],a[1],int(a[2]),int(a[3])
+TRONG=len(a)>4   # nhà ga, tham số thứ năm: bỏ cánh chắn ở cổng soát vé, ra tệp <tiệm>-<lượt>-trong.png
+MO=luot=='mo'   # lượt "mo": cửa đã mở (không cánh cửa, không cánh chắn, không rèm), đèn trong tiệm sáng ⇒ phần nhìn thấy qua khung cửa
 xoa(); via_he()
 den_sat=mat('sat','#1b1a19',.45,.6); 
 def khung_cua(x,z,w,h,m,day=.09,y=-.02,sau=.12):
@@ -64,7 +66,15 @@ if tiem=='anh':
     # loa
     hop(.22,.5,.68,.26,.3,.52,go,.015); tru(.22,.49,.84,.09,.03,den_,'y'); tru(.22,.49,1.05,.05,.03,den_,'y')
     # cửa ra vào
-    khung_cua(1.21,.0,1.18,2.36,sond,.07,-.04); hop(1.21,.05,.06,1.02,.07,.62,son,.012); hop(1.21,.03,.16,.8,.05,.42,sond,.01); khung_cua(1.21,.68,1.02,1.62,son,.085,.05,.07); o_kinh(1.21,.74,.88,1.5,.08); hop(.80,-.03,1.0,.03,.05,.34,mat('dong','#c99a45',.3,.9),.008)
+    khung_cua(1.21,.0,1.18,2.36,sond,.07,-.04)
+    if not MO: hop(1.21,.05,.06,1.02,.07,.62,son,.012); hop(1.21,.03,.16,.8,.05,.42,sond,.01); khung_cua(1.21,.68,1.02,1.62,son,.085,.05,.07); o_kinh(1.21,.74,.88,1.5,.08); hop(.80,-.03,1.0,.03,.05,.34,mat('dong','#c99a45',.3,.9),.008)
+    else: # nhìn qua cửa mở: kệ đĩa sát tường trong, thảm, đèn treo
+        for h,z in enumerate((.92,1.36,1.80)):
+            hop(1.21,1.42,z-.03,1.3,.26,.03,go)
+            for i in range(3):
+                x=.83+i*.373; hop(x,1.40,z,.335,.012,.335,bia[(i*3+h)%8],.002,(math.radians(-9),0,0)); tru(x,1.375,z+.17,.09,.012,bia[(i+h*3+2)%8],'y',40,0)
+        hop(1.21,1.42,0,1.3,.26,.80,go,.01); hop(1.21,.30,.022,1.02,1.1,.012,mat('sanan','#a9693a',.55,0,.3,14,.3,ax='x'),0); hop(1.21,.45,.036,.78,.8,.012,mat('tham','#9e2213',.95,0,.5,60,.2),.004)
+        tru(1.21,.8,2.12,.012,.3,den_); tru(1.21,.8,1.98,.13,.1,vang,r2=.05); den(1.21,.7,1.85,12); den(1.21,.5,.75,16)
     hop(1.21,-.32,-.0,1.3,.34,.09,mat('da','#a79f93',.85,0,.3,30,.15),.012)
     for x in (-1.2,-.1,1.2): den_co_ngong(x,3.12,den_sat,9)
     # thùng đĩa ngoài vỉa hè + chậu cây
@@ -103,7 +113,7 @@ if tiem=='nhat':
     # hai máy soát vé
     for x in(-1.35,-.62,.10):
         hop(x,-.06,.04,.17,.75,.80,mat('may','#dfe5de',.35,.3),.03); hop(x,-.075,.60,.12,.02,.09,phat('hientk','#58d68a',3),.004); hop(x,.05,.835,.12,.3,.012,xanh,.002)
-    for x in(-1.14,-.44): hop(x,.32,.40,.22,.02,.26,vang,.01); hop(x+.0,.32,.40,.02,.03,.26,toi_,0)
+    for x in(() if MO or TRONG else (-1.14,-.44)): hop(x,.32,.40,.22,.02,.26,vang,.01); hop(x+.0,.32,.40,.02,.03,.26,toi_,0)
     # máy bán nước tự động
     hop(1.32,-.18,.0,.92,.62,1.86,mat('mbn','#c9302a',.3,.1),.035); hop(1.32,-.195,.78,.78,.03,.92,mat('trongmbn','#e9f2ee',.4),.01)
     dem=phat('denmbn','#f3fbff',2.6); hop(1.32,-.20,1.60,.78,.03,.1,dem,.004)
@@ -143,20 +153,32 @@ if tiem=='trung':
     for q in(-1,1):
         for i in range(4): hop(q*(1.62-i*.12),-.36,2.36-0*i,.03,.06,.14-.03*i+.02,vangk,.004)
     # tủ trăm chữ trong cùng
-    hop(0,1.02,0,3.7,.5,2.45,goD,.01)
+    CX,CW,CH=-1.30,.74,1.72   # ô cửa: tâm x, rộng, cao
+    hop(.465,1.02,0,2.77,.5,2.45,goD,.01); hop(-1.30,1.02,CH,.78,.5,2.45-CH,goD,.01); hop(-1.77,1.02,0,.18,.5,2.45,goD,.01)
     n,m_=9,6; w=3.36/n; h=1.40/m_
     for i in range(n):
         for j in range(m_):
-            x=-1.68+w*(i+.5); z=.98+h*j; hop(x,.965,z+.012,w-.022,.08,h-.024,goT,.008); hop(x,.952,z+h*.46,w*.42,.02,h*.40,giay,.002); tru(x,.94,z+h*.24,.017,.035,dong,'y',16,.003)
+            x=-1.68+w*(i+.5); z=.98+h*j
+            if i<2 and z<CH+.02: continue
+            hop(x,.965,z+.012,w-.022,.08,h-.024,goT,.008); hop(x,.952,z+h*.46,w*.42,.02,h*.40,giay,.002); tru(x,.94,z+h*.24,.017,.035,dong,'y',16,.003)
     hop(0,.9,2.40,3.7,.66,.08,goT,.015); hop(0,.3,-.02,3.9,1.4,.05,goD,0); hop(0,.3,2.46,3.9,1.3,.04,goD,0); [hop(q*1.92,-.1,0,.12,1.6,2.72,tuong,0) for q in(-1,1)]
+    khung_cua(CX,0,CW+.10,CH+.05,do,.055,.93,.10); hop(CX,.90,CH+.02,CW+.22,.10,.05,vangk,.01)
+    if MO: # phòng trong: tường ấm, tủ thuốc nhỏ, đèn lồng
+        hop(CX,2.5,0,1.6,.05,2.2,mat('phongtrong','#c98a4e',.9,0,.2,20,.12),0); hop(CX,.98,.034,1.6,1.6,.012,mat('santrong','#a9693a',.55,0,.3,14,.3,ax='x'),0); hop(CX+.52,2.1,0,.5,.3,1.1,goT,.01); [tru(CX+.36+q*.16,2.05,1.2,.06,.18,mat('su','#eef0ea',.18)) for q in range(3)]
+        cau(CX-.12,1.9,1.42,.14,phat('longdo','#c8201a',1.15),(1,1,.86)); den(CX,1.5,1.5,20,'#ffbe78'); den(CX,1.4,.6,12,'#ffbe78'); hop(CX-.10,2.42,.95,.34,.03,.5,vangk,.01); hop(CX-.10,2.40,.98,.28,.03,.44,mat('tranh','#f2e6d2',.8),.004); cau(CX-.10,2.39,1.20,.09,do,(1,.2,1))
+    else: # rèm vải hai cánh, xếp nếp
+        hop(CX,1.04,0,CW+.16,.03,CH+.12,goD,0); rem=mat('rem','#a8241c',.85,0,.25,60,.12); tru(CX,.88,CH-.06,.016,CW+.02,vangk,'x',b=0)
+        for i in range(18):
+            x=CX-CW/2+.03+i*(CW-.06)/17; tru(x,.90+.012*(i%2),CH/2-.02,.0245,CH-.14,rem,b=.004)
+        for q in(-1,1): hop(CX+q*CW/4,.868,.10,CW/2-.05,.008,.05,vangk,.002); hop(CX+q*CW/4,.866,.95,.17,.008,.17,vangk,.002,(0,math.radians(45),0)); hop(CX+q*CW/4,.862,.965,.13,.008,.13,rem,.002,(0,math.radians(45),0))
     # quầy + cân + bình sứ + gói thuốc
-    hop(0,.02,0,2.66,.46,.86,goT,.012); hop(0,-.05,.84,2.86,.6,.07,goD,.015); [hop(x,.0,.12,.74,.04,.6,goD,.012) for x in(-.86,0,.86)]; [hop(x,-.012,.18,.6,.04,.48,goT,.01) for x in(-.86,0,.86)]
-    tru(0,.2,1.18,.018,.56,dong); tru(0,.2,.93,.10,.03,dong); tru(0,.2,1.44,.014,.72,dong,'x')
+    QX=.42; hop(QX,.02,0,2.02,.46,.86,goT,.012); hop(QX,-.05,.84,2.18,.6,.07,goD,.015); [hop(QX+x,.0,.12,.86,.04,.6,goD,.012) for x in(-.49,.49)]; [hop(QX+x,-.012,.18,.72,.04,.48,goT,.01) for x in(-.49,.49)]
+    tru(QX-.12,.2,1.18,.018,.56,dong); tru(QX-.12,.2,.93,.10,.03,dong); tru(QX-.12,.2,1.44,.014,.72,dong,'x')
     for q in(-1,1): 
-        tru(q*.34,.2,1.14,.13,.025,dong,'z',40,.004); [day_cong([(q*.34+d,.2,1.15),(q*.34,.2,1.43)],.004,dong) for d in(-.11,.11)]
+        tru(QX-.12+q*.34,.2,1.14,.13,.025,dong,'z',40,.004); [day_cong([(QX-.12+q*.34+d,.2,1.15),(QX-.12+q*.34,.2,1.43)],.004,dong) for d in(-.11,.11)]
     su=mat('su','#eef0ea',.18); lam=mat('lam','#2b5c8a',.25)
-    for x in(-1.16,-.86,.98): tru(x,.18,1.05,.11,.28,su,'z',40,.02); xuyen(x,.18,1.0,.112,.012,lam); xuyen(x,.18,1.12,.112,.008,lam); cau(x,.18,1.2,.085,su,(1,1,.55)); cau(x,.18,1.26,.025,su)
-    for i,(x,z) in enumerate(((.62,.91),(.74,.91),(.68,1.02))): hop(x,.06,z,.17,.14,.1,giay,.012); hop(x,.055,z,.012,.15,.105,do,0)
+    for x in(-.50,-.24,1.36): tru(x,.18,1.05,.11,.28,su,'z',40,.02); xuyen(x,.18,1.0,.112,.012,lam); xuyen(x,.18,1.12,.112,.008,lam); cau(x,.18,1.2,.085,su,(1,1,.55)); cau(x,.18,1.26,.025,su)
+    for i,(x,z) in enumerate(((.90,.91),(1.06,.91),(.98,1.02))): hop(x,.06,z,.17,.14,.1,giay,.012); hop(x,.055,z,.012,.15,.105,do,0)
     # đèn lồng đỏ
     for x in(-1.42,1.42):
         z=2.02; cau(x,-.62,z,.235,phat('longdo','#c8201a',1.15),(1,1,.86)); [xuyen(x,-.62,z+q*.19,.10,.016,vangk) for q in(-1,1)]; tru(x,-.62,z+.32,.008,.3,den_); tru(x,-.62,z-.34,.02,.26,vangk,r2=.035,b=0); den(x,-.95,z,6,'#ff9a6a',.2)
@@ -164,7 +186,7 @@ if tiem=='trung':
     for x in(-1.84,1.84): hop(x,-.475,.75,.17,.02,1.3,mat('lien','#b3261c',.7),.004)
     # thềm đá, bao tải thảo dược, chậu trúc
     hop(0,-.58,0,3.0,.4,.09,mat('daT','#a79f93',.85,0,.3,30,.15),.012)
-    for i,(x,c) in enumerate(((-1.36,'#b3643a'),(-1.0,'#7d8a45'))):
+    for i,(x,c) in enumerate(((.12,'#b3643a'),(.48,'#7d8a45'))):
         tru(x,-.86,.17,.17,.34,mat('bao','#cdb68c',.95,0,.6,50,.15),r2=.19,b=.02); cau(x,-.86,.34,.165,mat('thuoc%d'%i,c,.95,0,.9,70,.4),(1,1,.35))
     tru(1.42,-.8,.2,.17,.4,lam,r2=.2,b=.015)
     for i in range(7):
@@ -173,4 +195,4 @@ if tiem=='trung':
             o=cau(x+R.uniform(-.16,.16),y+R.uniform(-.08,.08),.5+hh*R.random(),.09,mat('latruc','#4f7f3b',.7),(1,.25,.16)); o.rotation_euler=(0,R.uniform(-.6,.9),R.uniform(0,3))
     den(-.8,.35,2.1,24,'#ffbe78'); den(.8,.35,2.1,24,'#ffbe78'); den(0,.6,2.2,14,'#ffbe78')
 
-may_anh(px=px); nang(luot); xuat(f'{os.path.dirname(os.path.abspath(__file__))}/{tiem}-{luot}.png',sam)
+may_anh(px=px); nang(luot); xuat(f'{os.path.dirname(os.path.abspath(__file__))}/{tiem}-{luot}{"-trong" if TRONG else ""}.png',sam)

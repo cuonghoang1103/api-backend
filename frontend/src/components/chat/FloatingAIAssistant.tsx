@@ -221,7 +221,7 @@ export default function FloatingAIAssistant() {
   };
 
   /* Bấm robot ở chỗ đứng của trang chủ ⇒ mở khung. */
-  const moLan = useNutNoiStore((s) => s.moLan); const daMoLan = useRef(moLan); const choTrang = useNutNoiStore((s) => s.choTrang) && isLanding;
+  const moLan = useNutNoiStore((s) => s.moLan); const daMoLan = useRef(moLan); const choTrang = useNutNoiStore((s) => s.choTrang) && (isLanding || pathname === '/language');
   useEffect(() => { if (moLan === daMoLan.current) return; daMoLan.current = moLan; setIsOpen(true); }, [moLan]);
 
   /* "Hỏi phần này" / "Hỏi slide này" / phím tắt ⇒ mở khung (ChatModal tự chuyển về chế độ gia sư). */

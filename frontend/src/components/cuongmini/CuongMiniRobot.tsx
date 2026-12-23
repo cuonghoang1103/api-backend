@@ -10,7 +10,7 @@
  * Hoạt hình chỉ dùng transform và opacity, đặt trên thẻ span xếp lớp (không bao giờ trên phần tử trong svg), dừng khi khuất màn hình hoặc đổi tab, tắt hẳn khi máy đặt giảm chuyển động.
  * SVG nội tuyến, không ảnh, không Lottie: không có khoảnh khắc nào trống (so-loi.md 17/11).
  */
-import { useId } from 'react';
+import { memo, useId } from 'react';
 import './cuongMiniRobot.css';
 import { useRobot } from './dieuKhienRobot';
 import { Bao, Chan, Hinh, Kem, LapLanh, Lop, Mat, Mieng, MuNoel, Nguc, Phang, TaiNghe, TayVaDo, TuyetVai, type DangRobot, type ViecRobot } from './hinhRobot';
@@ -23,7 +23,7 @@ export type CamXucCuongMini = 'thuong' | 'nghi' | 'noi' | 'vui' | 'vay' | 'mung'
 
 const CHOC = new Set<ViecRobot>(['nhot', 'nhay', 'doi', 'chong']);
 
-export function CuongMiniRobot({ mood: mood0 = 'thuong', size = 64, hover = false, chopMat = true, className = '', title, tinh = false, choi, viecEp, dang, khung = 0, mu = false }: {
+export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuong', size = 64, hover = false, chopMat = true, className = '', title, tinh = false, choi, viecEp, dang, khung = 0, mu = false }: {
   mood?: CamXucCuongMini;
   /** Bề ngang (px). Cao ≈ 0,98 × ngang. */
   size?: number;
@@ -88,6 +88,6 @@ export function CuongMiniRobot({ mood: mood0 = 'thuong', size = 64, hover = fals
       {phang ? <Phang.Provider value><svg viewBox="0 0 168 165" focusable="false" aria-hidden>{than}</svg></Phang.Provider> : than}
     </span>
   );
-}
+});
 
 export default CuongMiniRobot;

@@ -1,6 +1,6 @@
 {
   "khoa": "devsecops",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "dso-0-9-bat-dau-hoc-xong",
   "caiDat": "dso-0-1-lab",
   "congCu": [
@@ -41,17 +41,16 @@
       "soBai": 15
     },
     {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "dso-0-1-lab",
+      "soBai": 30
+    },
+    {
       "id": "gh",
       "muc": "toi",
       "bai": "dso-2-1-neu-da-hoc",
       "soBai": 10
-    },
-    {
-      "id": "postgresql",
-      "muc": "toi",
-      "phienBan": "17",
-      "bai": "dso-6-2-moi-truong",
-      "soBai": 7
     },
     {
       "id": "redis",
@@ -61,10 +60,10 @@
       "soBai": 3
     },
     {
-      "id": "curl",
+      "id": "maven",
       "muc": "toi",
-      "bai": "dso-5-4-dockerfile",
-      "soBai": 8
+      "bai": "dso-3-4-java",
+      "soBai": 3
     },
     {
       "id": "terraform",
@@ -73,22 +72,23 @@
       "soBai": 3
     },
     {
-      "id": "kubectl",
-      "muc": "toi",
-      "bai": "dso-7-5-kiem-khi-deploy",
-      "soBai": 1
-    },
-    {
       "id": "helm",
       "muc": "toi",
       "bai": "dso-5-3-iac",
       "soBai": 1
     },
     {
-      "id": "maven",
+      "id": "postgresql",
       "muc": "toi",
-      "bai": "dso-3-4-java",
-      "soBai": 3
+      "phienBan": "17",
+      "bai": "dso-6-2-moi-truong",
+      "soBai": 7
+    },
+    {
+      "id": "kubectl",
+      "muc": "toi",
+      "bai": "dso-7-5-kiem-khi-deploy",
+      "soBai": 1
     }
   ],
   "nhomVideo": [

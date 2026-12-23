@@ -30,7 +30,7 @@ import { damBaoMfaAdmin } from '../services/mfa/adminMfa.js';
 import { kyHopLe, nhomSapRaMat, xepChuongTrinh } from '../config/chuongTrinhKhoaHoc.js';
 import { SAP_RA_MAT, chanSapRaMat, laSapRaMat } from '../services/khoaSapRaMat.js';
 import {
-  GHI_DANH_CON_HIEU_LUC, ghiDanhConHieuLuc, RIENG_ADMIN, assertCanAccessCourseContent, chanBaiKhongQuyen, chanTaiLieu, coQuyenHocKhoa, laAdminNguoiDung, laRiengAdmin, loiBaiKhoa, quyenXemBai,
+  GHI_DANH_CON_HIEU_LUC, chanKhoaNhap, ghiDanhConHieuLuc, RIENG_ADMIN, assertCanAccessCourseContent, chanBaiKhongQuyen, chanTaiLieu, coQuyenHocKhoa, laAdminNguoiDung, laRiengAdmin, loiBaiKhoa, quyenXemBai,
 } from '../services/course/quyenNoiDung.js';
 import { baiHocThuCuaKhoa } from '../services/course/hocThu.js';
 import { toMauBai } from '../services/course/toMau/index.js';
@@ -1806,6 +1806,9 @@ router.post('/assignments/submit', authenticate, async (req, res: Response<ApiRe
     const assignmentId = Number(req.body.assignmentId);
     const submissionUrl = String(req.body.submissionUrl || '').trim();
     if (!assignmentId || !submissionUrl) throw new AppError('assignmentId and submissionUrl are required', 400);
+    const de = await prisma.assignment.findUnique({ where: { id: assignmentId }, select: { lessonId: true, isPublished: true } });
+    if (!de || (!de.isPublished && !await laAdminNguoiDung(req.userId!))) throw new AppError('Assignment not found', 404);
+    await chanBaiKhongQuyen(req.userId, de.lessonId); // cùng cửa quyền với tuyến đọc đề
 
     const saved = await prisma.assignmentSubmission.upsert({
       where: { assignmentId_userId: { assignmentId, userId: req.userId! } },
@@ -1851,6 +1854,9 @@ router.get('/:id/reviews', optionalAuth, async (req, res: Response<ApiResponse>,
   try {
     const courseId = parseInt(req.params.id, 10);
     if (isNaN(courseId)) throw new AppError('Invalid course ID', 400);
+    const khoa = await prisma.course.findUnique({ where: { id: courseId }, select: { isPublished: true, status: true, instructorId: true } });
+    if (!khoa) throw new AppError('Course not found', 404);
+    if (!laSapRaMat(khoa)) await chanKhoaNhap(req.userId, khoa); // "Sắp ra mắt" có trang giới thiệu công khai
     const reviews = await prisma.courseReview.findMany({
       where: { courseId, isApproved: true },
       include: { user: { select: { id: true, username: true, fullName: true, avatarUrl: true } } },
@@ -1873,6 +1879,7 @@ router.post('/reviews', authenticate, async (req, res: Response<ApiResponse>, ne
     // 'admin-or-enrolled' mode does NOT take the free-course bypass, so a
     // free course still requires an actual enrollment here.
     await assertCanAccessCourseContent(req.userId, courseId, 'admin-or-enrolled');
+    await chanKhoaNhap(req.userId, await prisma.course.findUniqueOrThrow({ where: { id: courseId }, select: { isPublished: true, status: true, instructorId: true } }));
 
     const title = toNullableString(req.body.title);
     const content = toNullableString(req.body.content);
@@ -2256,6 +2263,7 @@ router.post('/:id/enroll', authenticate, async (req, res: Response<ApiResponse>,
     const course = await prisma.course.findUnique({ where: { id: courseId } });
     if (!course) throw new AppError('Course not found', 404);
     chanSapRaMat(course); // khoá "Sắp ra mắt" chưa mở ghi danh
+    await chanKhoaNhap(req.userId, course);
 
     // Only courses with accessType='FREE' (or legacy isFree=true with price=0)
     // can be enrolled via this endpoint. Paid/code courses must go through

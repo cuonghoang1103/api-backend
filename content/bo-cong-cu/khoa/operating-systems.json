@@ -1,7 +1,7 @@
 {
   "khoa": "operating-systems",
   "ma": "OSG202",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "osg202-hoc-the-nao",
   "caiDat": "osg202-cai-moi-truong",
   "congCu": [
@@ -31,17 +31,17 @@
       "soBai": 1
     },
     {
+      "id": "nodejs",
+      "muc": "toi",
+      "bai": "osg202-slide-osg1-1",
+      "soBai": 57
+    },
+    {
       "id": "jdk",
       "muc": "toi",
       "phienBan": "21",
       "bai": "osg202-slide-cs5-2",
       "soBai": 65
-    },
-    {
-      "id": "nodejs",
-      "muc": "toi",
-      "bai": "osg202-slide-cs8-3",
-      "soBai": 2
     },
     {
       "id": "postgresql",

@@ -957,7 +957,7 @@
         {"t":602.59,"vi":"Push được rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện các lệnh Git từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "fer202-10-1-lazy-suspense": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/10-code-splitting/10-01-lazy-suspense-61878f01.mp4","durationSec":641.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8a92897c3cef8907","etag":"d7c37dcc3a67787d4c8af3c6024dadd7","kichThuoc":48619461,"giay":647,"goc":1795187729517,"noiDung":"4954d62a15a6a96d"},
+    "fer202-10-1-lazy-suspense": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/10-code-splitting/10-01-lazy-suspense-b2399ab3.mp4","durationSec":641.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8a92897c3cef8907","etag":"73f702f476cbc4095b16ca84a33b9961","kichThuoc":44949286,"giay":647,"goc":1798054816862,"noiDung":"770830760d0c4d82"},
       "parts": [
         {"t":0,"den":86.72,"ten":"Chào bạn · ôn nhanh Chương 9 · Đi chợ khiêng cả kho hàng"},
         {"t":86.72,"den":188.3,"ten":"Bundle: một tệp gánh tất cả"},
@@ -1043,7 +1043,7 @@
         {"t":630.68,"vi":"Học xong lazy và Suspense rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện chia một route từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-10-2-slot15-lazy-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/10-code-splitting/10-02-slide-slot15-lazy-b5d561dd.mp4","durationSec":876.53,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e0f58ab62473d22b","etag":"d4963f1a863e317b99ff18086a05fb7b","kichThuoc":145729633,"giay":882,"goc":1795196506163,"noiDung":"480e6237e2fb60a8"},
+    "fer202-10-2-slot15-lazy-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/10-code-splitting/10-02-slide-slot15-lazy-87963b7f.mp4","durationSec":876.53,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e0f58ab62473d22b","etag":"73a642f6697ac4a234381d78253e92ad","kichThuoc":209758311,"giay":882,"goc":1798059173000,"noiDung":"80b4865f6df26a6d"},
       "parts": [
         {"t":0,"den":113.28,"ten":"Chào bạn · ôn nhanh bài 10.1 · Slide bìa"},
         {"t":113.28,"den":196.38,"ten":"What is lazy API? · How to use React.lazy"},
@@ -2098,7 +2098,7 @@
         {"t":572.59,"vi":"Học xong async thunk rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện thunk và middleware từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-12-3-slot16-redux-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-03-slide-slot16-17-redux-5893dfb7.mp4","durationSec":1546.36,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6b7c4cc101ce8087","etag":"98765dcbdb2060d0f4658775b02972ff","kichThuoc":222303388,"giay":1552,"goc":1795195426694,"noiDung":"f0757ae120530f32"},
+    "fer202-12-3-slot16-redux-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-03-slide-slot16-17-redux-78554bb9.mp4","durationSec":1546.36,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6b7c4cc101ce8087","etag":"fb2a1657060026a1ccb0f317b6dce20b","kichThuoc":315271878,"giay":1552,"goc":1798059326219,"noiDung":"bd1c801fa0752ebc"},
       "parts": [
         {"t":0,"den":91.91,"ten":"Chào bạn · ôn nhanh bài 12.2"},
         {"t":91.91,"den":172.47,"ten":"Model-View-Controller Framework · Design Patterns"},
@@ -2261,7 +2261,7 @@
         {"t":1533.63,"vi":"Xem hết slide rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện slice, selector, dispatch và thunk từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-12-ex24-intro-redux": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-04-ex24-gioi-thieu-redux-433044bf.mp4","durationSec":522.68,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c1aa53c7a5fee8c9","etag":"341b7a49f945970f50d5f4f2eb1b0917","kichThuoc":40490269,"giay":528,"goc":1795187979502,"noiDung":"35b580680434f4da"},
+    "fer202-12-ex24-intro-redux": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-04-ex24-gioi-thieu-redux-a9f41677.mp4","durationSec":522.68,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c1aa53c7a5fee8c9","etag":"e45b28daf05e9820580d8fdaac2d603e","kichThuoc":36163277,"giay":528,"goc":1798056640000,"noiDung":"2a7e9b4edd257fc5"},
       "parts": [
         {"t":0,"den":115.56,"ten":"Chào bạn · ôn nhanh Chương 12 · Kết quả cuối bài"},
         {"t":115.56,"den":191.69,"ten":"Tổng quan: sáu tệp, một luồng · Bước 1 — Khởi tạo dự án"},
@@ -2331,7 +2331,7 @@
         {"t":510.25,"vi":"Làm xong bộ đếm Redux rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện slice, selector và dispatch từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-12-ex25-redux-thunk": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-05-ex25-redux-thunk-52d0bd7c.mp4","durationSec":597.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d43baba09fd07592","etag":"c62ea75f65f591144c888cb4bf29c8f0","kichThuoc":46546677,"giay":603,"goc":1795188960173,"noiDung":"056a290b3126a0d4"},
+    "fer202-12-ex25-redux-thunk": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-05-ex25-redux-thunk-5cfa1b4b.mp4","durationSec":597.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d43baba09fd07592","etag":"68d9d092992d80cfabf3afb12b78b46e","kichThuoc":41771375,"giay":603,"goc":1798057942000,"noiDung":"d21ad27d72532ed6"},
       "parts": [
         {"t":0,"den":81.41,"ten":"Chào bạn · ôn nhanh Exercise 24 · Kết quả cuối bài"},
         {"t":81.41,"den":181.44,"ten":"Đọc đề: thunk + logger · Tổng quan: đường đi của một thunk"},
@@ -6649,7 +6649,7 @@
         {"t":997.32,"vi":"Làm xong Exercise 12 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện useState từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-8-ex13-useeffect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-08-ex13-useeffect-tron-d1d4d931.mp4","durationSec":1077.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c1a2afc9e8772685","etag":"30357fb85148f47db660a686b9a4f60b","kichThuoc":88092602,"giay":1078,"goc":1796137152639,"tron":true,"noiDung":"ad50bf7860d7efd8"},
+    "fer202-8-ex13-useeffect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-08-ex13-useeffect-tron-32b0c908.mp4","durationSec":1077.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c1a2afc9e8772685","etag":"92c8170190fc490e62aa10bd93285327","kichThuoc":75723701,"giay":1078,"goc":1798058215431,"tron":true,"noiDung":"55797072d9aafdde"},
       "parts": [
         {"t":5.1,"den":121.68,"ten":"Phần 1 · Chào bạn · ôn nhanh useEffect · Đọc đề Exercise 13"},
         {"t":121.68,"den":216.17,"ten":"Phần 1 · Bài 1 — UserPosts từng dòng · Chạy thật: lấy dữ liệu"},

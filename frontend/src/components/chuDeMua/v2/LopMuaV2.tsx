@@ -132,9 +132,15 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
     {!coNut && !anRobot && <CuongMiniDong key={le ?? mua} cho={cho} en={en} yen={tinh || bac >= 2} dsTro={bo.tro} cau={CAU_CHUC[le ?? mua] ?? []} />}
     {bo.phong && createPortal(<PhongCanh loai={bo.phong} toi={toi} duong={duong} />, document.body)}{createPortal(
     <div className={s.goc} data-lop-mua={muaVe} data-le={le ?? ''} data-che-do={cheDo} style={{ '--thanh': `${thanh}px` } as React.CSSProperties}>
+<<<<<<< HEAD
       {tuyet && roi && <TuyetRoi toi={toi} lop={bac >= 1 || giam ? 1 : 2} cham={giam ? 2 : 1} />}
       {roi && bo.roi && bo.roi !== 'tuyet' && <RoiBay hinh={bo.roi} co={bo.coRoi} it={bac >= 1 || giam} cham={giam ? 2 : 1} len={bo.len} />}
       {phao && roi && !giam && bac < 1 && <CanvasMua mua={muaVe} toi={toi} phaoHoa it />}
       {bo.bay && !tinh && bac < 1 && <BayNgang loai={bo.bay} mat={thanh} />}
+=======
+      {dong && roi && <TuyetRoi toi={toi} lop={1 /* hai lớp trôi cùng lúc tốn gấp ba một lớp (đo 24/12/2026: 0,83% so với 0,28% luồng chính), nên gộp bông to vào một lớp */} cham={giam ? 2 : 1} />}
+      {roi && (!dong || (le === 'namMoi' && !giam)) && <CanvasMua mua={muaVe} toi={toi} phaoHoa={le === 'namMoi'} it={giam || bac >= 1} />}
+            {xe > 0 && <div key={xe} className={s.xe} aria-hidden="true" onAnimationEnd={(e) => { if (e.target === e.currentTarget) setXe(0); }}><div className={s.xeHinh}><XeTuanLoc /></div></div>}
+>>>>>>> 7a4d99203
     </div>, document.body)}</>;
 }

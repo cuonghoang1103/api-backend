@@ -1,6 +1,6 @@
 {
   "khoa": "cloud-aws",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "aws-0-9-bat-dau-khi-khong-co",
   "caiDat": "aws-0-4-cong-cu",
   "congCu": [
@@ -22,8 +22,8 @@
     {
       "id": "curl",
       "muc": "toi",
-      "bai": "aws-2-3-quyen",
-      "soBai": 11
+      "bai": "aws-0-4-cong-cu",
+      "soBai": 30
     },
     {
       "id": "python",

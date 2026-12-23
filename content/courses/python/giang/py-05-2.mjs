@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/py-05-2.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('py-05-2', 'Context managers and the with statement', 'Context manager và câu lệnh with', [
+  [1, 'Context managers and the with statement', 'Context manager và câu lệnh with',
+    '<p>A file, a network connection, a lock, a transaction: all of them must be given back. <code>with</code> guarantees it. Writing your own takes six lines, and one of them protects reports from being half written.</p>',
+    '<p>Tệp, kết nối mạng, ổ khoá, giao dịch: cái nào cũng phải trả lại. <code>with</code> bảo đảm chuyện đó. Tự viết một cái chỉ mất sáu dòng, và có một cái giữ cho báo cáo không bao giờ bị ghi dở.</p>'],
+  [2, 'What with promises', 'with hứa điều gì',
+    '<p>The block was left by an error, and the file is closed all the same. The same holds for <code>return</code> and <code>break</code>. On Windows a file that stays open cannot even be renamed by anybody else.</p>',
+    '<p>Khối bị rời đi vì lỗi, vậy mà tệp vẫn được đóng. Với <code>return</code> và <code>break</code> cũng vậy. Trên Windows, tệp còn mở thì người khác không đổi tên nổi.</p>'],
+  [3, 'Write your own: one yield', 'Tự viết một cái: đúng một yield',
+    '<p>The second block divides by zero, and still the time is printed. The error is thrown in exactly at the <code>yield</code>.</p>',
+    '<p>Khối thứ hai chia cho không, mà thời gian vẫn được in ra. Lỗi được ném vào đúng chỗ <code>yield</code>.</p>'],
+  [4, 'Half a report is worse than none', 'Báo cáo ghi dở tệ hơn không có báo cáo',
+    '<p>Nobody rings you up about a report that looks normal. Two weeks later somebody has ordered goods with these numbers.</p>',
+    '<p>Chẳng ai gọi điện cho bạn về một báo cáo trông bình thường. Hai tuần sau có người đã nhập hàng theo những con số đó.</p>'],
+  [5, 'Write to a neighbour, then take the name', 'Ghi vào tệp bên cạnh, rồi mới nhận tên',
+    '<p>Here there is no <code>finally</code> around the <code>yield</code>, on purpose: after an error the replacing must not happen. The <code>.part</code> file stays there and shows what went wrong.</p>',
+    '<p>Ở đây cố ý không có <code>finally</code> quanh <code>yield</code>: có lỗi thì không được thay tệp. Tệp <code>.part</code> nằm lại và cho thấy chuyện gì đã xảy ra.</p>'],
+  [6, 'Ready-made ones', 'Những cái có sẵn',
+    '<p>Coming up in later chapters: <code>with</code> for database transactions and HTTP clients. In libraries you will read classes with <code>__enter__</code> and <code>__exit__</code>. It is the same idea in a longer form.</p>',
+    '<p>Các chương sau còn gặp <code>with</code> cho giao dịch cơ sở dữ liệu và HTTP client. Trong thư viện, bạn sẽ gặp class có <code>__enter__</code> và <code>__exit__</code>. Cùng một ý, viết dài hơn.</p>'],
+  [7, 'From JavaScript, and a trap', 'Từ JavaScript sang, và một cái bẫy',
+    '<p>If you see this message, look for a <code>return</code> inside a <code>with</code>.</p>',
+    '<p>Thấy lời báo này thì đi tìm chữ <code>return</code> nằm trong một khối <code>with</code>.</p>'],
+  [8, 'Practice: two managers', 'Thực hành: hai context manager',
+    '<p>For the first one the standard library has <code>contextlib.chdir</code> since Python 3.11. Use that in real programs; you write your own to see how it works.</p>',
+    '<p>Cái thứ nhất thì thư viện chuẩn đã có <code>contextlib.chdir</code> từ Python 3.11. Chương trình thật hãy dùng nó; tự viết là để hiểu cách nó chạy.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next, Lesson 5.3: paths, letters and structures, the three things a file can get wrong.</p>',
+    '<p>Tiếp theo, Bài 5.3: đường dẫn, chữ và cấu trúc, ba thứ một cái tệp có thể sai.</p>'],
+]);

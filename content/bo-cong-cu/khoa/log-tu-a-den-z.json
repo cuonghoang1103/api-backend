@@ -1,6 +1,6 @@
 {
   "khoa": "log-tu-a-den-z",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "log-0-9-bat-dau-hoc-xong",
   "caiDat": "log-0-1-moi-truong-lab",
   "congCu": [
@@ -15,35 +15,16 @@
       "soBai": 5
     },
     {
-      "id": "docker-desktop",
-      "muc": "toi",
-      "bai": "log-10-6-java-slf4j-cau-hinh",
-      "soBai": 4
-    },
-    {
-      "id": "grafana",
-      "muc": "toi",
-      "bai": "log-15-2-loki-grafana",
-      "soBai": 21
-    },
-    {
       "id": "lnav",
       "muc": "toi",
       "bai": "log-2-6-cong-cu-khac",
       "soBai": 2
     },
     {
-      "id": "postgresql",
+      "id": "excel",
       "muc": "toi",
-      "phienBan": "17",
-      "bai": "log-12-3-kiem-toan-db",
-      "soBai": 2
-    },
-    {
-      "id": "nmap",
-      "muc": "toi",
-      "bai": "log-11-4-ufw-iptables",
-      "soBai": 3
+      "bai": "log-2-6-cong-cu-khac",
+      "soBai": 5
     },
     {
       "id": "python",
@@ -58,10 +39,35 @@
       "soBai": 8
     },
     {
-      "id": "excel",
+      "id": "curl",
       "muc": "toi",
-      "bai": "log-2-6-cong-cu-khac",
-      "soBai": 5
+      "bai": "log-9-1-console",
+      "soBai": 27
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "log-10-6-java-slf4j-cau-hinh",
+      "soBai": 4
+    },
+    {
+      "id": "nmap",
+      "muc": "toi",
+      "bai": "log-11-4-ufw-iptables",
+      "soBai": 3
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "phienBan": "17",
+      "bai": "log-12-3-kiem-toan-db",
+      "soBai": 2
+    },
+    {
+      "id": "grafana",
+      "muc": "toi",
+      "bai": "log-15-2-loki-grafana",
+      "soBai": 21
     },
     {
       "id": "sql-server",

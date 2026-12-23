@@ -1,6 +1,6 @@
 {
   "khoa": "github-actions",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "ga-0-6-bat-dau-khi-khong-co-ci",
   "congCu": [
     {
@@ -12,6 +12,12 @@
       "id": "vscode",
       "muc": "ngay",
       "soBai": 2
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "ga-0-3-doc-mot-workflow",
+      "soBai": 29
     },
     {
       "id": "gh",
@@ -26,9 +32,9 @@
       "soBai": 4
     },
     {
-      "id": "docker-desktop",
+      "id": "curl",
       "muc": "toi",
-      "bai": "ga-4-1-action-la-gi",
+      "bai": "ga-10-1-build-cu",
       "soBai": 3
     },
     {
@@ -36,12 +42,6 @@
       "muc": "toi",
       "phienBan": "17",
       "bai": "ga-10-2-seed-vo",
-      "soBai": 3
-    },
-    {
-      "id": "curl",
-      "muc": "toi",
-      "bai": "ga-10-1-build-cu",
       "soBai": 3
     },
     {

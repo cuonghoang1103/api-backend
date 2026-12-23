@@ -1,6 +1,6 @@
 {
   "khoa": "kubernetes-admin-cka",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "cka-0-9-bat-dau-khi-khong-co",
   "caiDat": "cka-0-1-lab",
   "congCu": [
@@ -26,28 +26,16 @@
       "soBai": 8
     },
     {
-      "id": "helm",
-      "muc": "toi",
-      "bai": "cka-6-5-ingress-gateway-van-hanh",
-      "soBai": 6
-    },
-    {
       "id": "nodejs",
-      "muc": "toi",
-      "bai": "cka-1-6-lab",
-      "soBai": 27
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 80
     },
     {
       "id": "openssl",
       "muc": "toi",
-      "bai": "cka-1-6-lab",
-      "soBai": 14
-    },
-    {
-      "id": "curl",
-      "muc": "toi",
-      "bai": "cka-6-4-service-endpoint",
-      "soBai": 13
+      "bai": "cka-0-2-lab",
+      "soBai": 31
     },
     {
       "id": "git",
@@ -60,6 +48,18 @@
       "muc": "toi",
       "bai": "cka-4-2-snapshot",
       "soBai": 1
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "cka-6-4-service-endpoint",
+      "soBai": 13
+    },
+    {
+      "id": "helm",
+      "muc": "toi",
+      "bai": "cka-6-5-ingress-gateway-van-hanh",
+      "soBai": 6
     },
     {
       "id": "virtualbox",

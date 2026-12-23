@@ -33,6 +33,13 @@
 - **Ảnh hưởng:** mọi trang ở chủ đề Noel.
 - **Bài học:** thứ phải đi cùng nhau thì đặt làm con của nhau, đừng đo toạ độ rồi đuổi theo.
 
+### 24/12/2026 — Khoá học — vài tuyến không xét khoá đã xuất bản hay ghi danh đang bị ngưng (KHOANHAP2412)
+- **Triệu chứng:** thấy khi rà mã sau TIENDOQUYEN2412. Người bị ngưng nhập mã thấy báo thành công, mất một lượt mã mà vẫn không vào được.
+- **Nguyên nhân:** `course.routes.ts` (ghi danh, đánh giá, nộp bài tập), `ghiNhanh.service.ts` và `hocTap` tự tra khoá thay vì hỏi chốt chung; `academy.routes.ts` và `chungNhan/dichVu.ts` không xét trạng thái ghi danh.
+- **Cách sửa:** `chanKhoaNhap` và `chanBaiKhongQuyen` cho các tuyến đó, khoá chưa xuất bản trả 404 thống nhất; ghi danh bị ngưng hoặc quá ngày thì nhập mã nhận 403 `ENROLLMENT_INACTIVE`, mã giữ nguyên lượt; ghi danh bị ngưng không được cấp chứng nhận mới. 14 ca ở `course.khoaNhap.db.test.ts`.
+- **Ảnh hưởng:** người học bình thường không thấy khác. Tờ chứng nhận đã cấp giữ nguyên.
+- **Bài học:** tuyến mới nhận mã khoá hay mã bài thì gọi chốt ở `quyenNoiDung.ts`, không tự tra bảng rồi tự kiểm.
+
 ### 24/12/2026 — Khoá học — lưu tiến độ có thể đổi trạng thái ghi danh ngoài ý muốn (TIENDOQUYEN2412)
 - **Triệu chứng:** thấy khi đọc lại mã, chưa có ai báo: trạng thái ghi danh do admin hoặc hệ thống đặt có thể bị việc lưu tiến độ ghi đè.
 - **Nguyên nhân:** `POST /:id/progress` (`course.routes.ts`) chỉ hỏi chốt quyền khi chưa có ghi danh, và ghi trạng thái mà không xét trạng thái đang có; cũng không kiểm bài có thuộc khoá.
@@ -53,6 +60,20 @@
 - **Cách sửa:** một định nghĩa chung `baiTinhCuaKhoa` (`services/course/baiKhongTinh.ts`) cho phần trăm, "xong khoá" và chứng nhận; test tách "xong khoá" khỏi "được cấp tờ" (khoá có quiz vẫn cần quiz từ 80%).
 - **Ảnh hưởng:** người học xong một trong 143 khoá có bài Bộ công cụ từ 23/12. Không mất dữ liệu: vào trang Chứng nhận bấm nhận là được cấp.
 - **Bài học:** test CSDL không chạy trong `npm test` thường (thiếu CSDL thì tự bỏ qua) nên đỏ mười lượt không ai thấy; gộp hai nhánh cùng đụng một luật thì chạy test CSDL của cả hai.
+
+### 24/12/2026 — Video bài giảng — số khoanh tròn ①②③ và mũi tên ⟷ thành khoảng trống (KYHIEU2412)
+- **Triệu chứng:** video dựng trên phiên Colab hiện "  quên bọc Provider" thay vì "① quên bọc Provider", "Counter   Badge" thay vì "Counter ⟷ Badge". Thấy ở fer-12-ex24, 12-ex25, 10-2, 8-ex12b, 8-ex15a, mas-9-2. Chữ còn lại vẫn đủ.
+- **Nguyên nhân:** phông ký hiệu nhúng ngày 23/12 (MATKYHIEU2312) chỉ gồm mũi tên ngắn, dấu toán, hình khối. Thiếu vùng U+2460–24FF, U+27C0–27FF, chữ Hy Lạp, phân số, chữ nhỏ trên và dưới. Bộ soát ký hiệu cũng chỉ tìm đúng các vùng đã nhúng.
+- **Cách sửa:** quét mọi ký tự có trong `src/bai` của kho video rồi đối chiếu với phông, nhúng phông thứ hai `src/khung/ky-hieu-2.json` (DejaVu Sans, Noto Sans Symbols, Noto Sans Math; dựng bằng `scratchpad/tool/kh2.py`).
+- **Ảnh hưởng:** sáu video, mất số thứ tự đứng trước một câu. Xếp dựng lại xen với tập mới.
+- **Bài học:** vá phông theo vài dấu vừa thấy hỏng là chưa đủ. Liệt kê hết ký tự nguồn đang dùng rồi so với phông, một lần là xong.
+
+### 24/12/2026 — Bộ công cụ — 28 khoá khai công cụ muộn hơn bài đầu tiên cần nó (CONGCUSOM2412)
+- **Triệu chứng:** trang Bộ công cụ xếp Node.js, Python hoặc JDK vào "Dùng tới sau" trong khi bài ở Chương 0 đã bảo chạy `node …`, `python3 …`. Ví dụ CKA, IaC, System Design, MAD101, SWE202c. Khoá Debug thiếu hẳn JDK.
+- **Nguyên nhân:** danh sách lập bằng cách đọc mô tả khoá, không đối chiếu với lệnh trong thân bài.
+- **Cách sửa:** đếm lệnh thật theo từng bài, đọc tay ngữ cảnh 43 chỗ nghi, sửa `content/bo-cong-cu/khoa/*.json` của 28 khoá: đổi mức, đổi bài đầu tiên cần, xếp theo thứ tự bài.
+- **Ảnh hưởng:** người học tới bài thực hành đầu mới biết thiếu công cụ.
+- **Bài học:** danh sách "cần cài" phải suy từ lệnh có trong bài. Khoá soạn thêm bài thì chạy lại phép đối chiếu.
 
 ### 24/12/2026 — Khoá học — khoá nào cũng chiếu cùng một video cài công cụ (VIDEOCONGCU2412)
 - **Triệu chứng:** vào khoá mạng hay DDoS, bài "Bộ công cụ" mở đầu bằng video lấy PostgreSQL làm ví dụ. Mọi khoá đều như vậy, người học tưởng phải cài PostgreSQL.
@@ -214,6 +235,20 @@
 - **Cách sửa:** `_fde-chung.mjs` (khuôn của ba khoá) bỏ viết hoa; dựng lại `py-00-2`, `py-01-1`. Lượt đẩy đầu dùng nhầm đường v2 vốn đã có, nên phần ảnh khác cỡ ở v2 bị ghi đè; đã đẩy lại sang v3 và trỏ `VER` tới v3.
 - **Ảnh hưởng:** hai bộ slide Python trên nhánh; số slide và thứ tự ở v2 không đổi nên trang đang trỏ v2 không vỡ.
 - **Bài học:** soát slide phải đọc cả mã trong tiêu đề. Trước khi đẩy R2, tra `scripts/so-slide.json` xem đường đó đã có chưa; có rồi thì tăng phiên bản.
+
+### 24/12/2026 — Khoá RAG Chương 9 — xoá rồi mà chữ còn trên đĩa, tệp chép dở làm mất nửa quy định, đổi mô hình làm mất quy định vừa sửa (RAGCH92412)
+- **Triệu chứng:** Bài 9.2 kết luận `VACUUM` là đủ, trong khi chỉ mục và chỗ trống vẫn còn chữ, và phép dò không thấy chữ bị nén. Bài 9.1: tệp mới chép 60% làm mất năm trên mười quy định mà vẫn báo thành công; đổi mô hình theo bài thì quy định sửa trong lúc chuyển bị trống vector. Ca đêm gặp thợ đang làm là bỏ cả đêm. `morning.py` không chạy trông y như ngày yên ổn. Bài 8.1 lộ đáp án của bốn câu trong bài tự chấm ở 8.3.
+- **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (JOBS, MORNING), `s09-van-hanh.mjs`, `s08-do-luong.mjs`: chốt xoá đặt ở mức "hơn một nửa"; phép dò chỉ nhìn tệp của bảng; quy trình hai cột quên lượt lưu xen giữa.
+- **Cách sửa:** thợ không bao giờ xoá, chỉ ca đêm xoá; `VACUUM FULL` và dò cả chỉ mục, nói rõ "không tìm thấy chưa phải là chứng minh"; thêm `change_model.py` (điền sau mỗi lần lưu, `SET NOT NULL` trước khi tráo, đường lùi cũng điền) và `night.py` (đợi thợ, dọn việc đã đọc tốt, để lại dấu đã chạy); bản tin luôn có dòng ngày giờ; phần tự chấm chuyển lên 8.1. Lượt soát thứ hai thấy hai lỗi quay lại qua ca đêm, đã chặn trong mã: `check_model` từ chối chương trình còn ghi bằng mô hình cũ; tệp còn mà thiếu quy định thì `night.py` coi là tệp hỏng, chỉ xoá khi có người cho phép; `runs` ghi tệp không dùng được và số quy định đã xoá, bản tin in cả hai. 25 test, có hạn chờ khoá nên không treo.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** muốn nói "đã xoá" thì phép dò phải từng tìm thấy thứ cần xoá ở mọi chỗ trước khi xoá; quy trình chuyển đổi phải tính cả những gì được ghi trong lúc đang chuyển; chặn một lối xoá thì phải hỏi còn lối nào khác xoá được không.
+
+### 24/12/2026 — Khoá RAG Chương 4 — `sync.py` ghi vector theo vị trí cột, đổi tên cột là vector rơi vào chỗ khác mà không báo (RAGCH42412B)
+- **Triệu chứng:** làm theo Bài 9.1 (thêm cột cho mô hình embedding mới rồi đổi tên), tệp nào lưu sau đó thì quy định của nó biến mất khỏi khâu tìm; không lỗi, chạy lại ban đêm cũng không chữa.
+- **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (SYNC, hàm `save`): `INSERT INTO pieces VALUES (%s, %s, %s, %s)` không ghi tên cột.
+- **Cách sửa:** ghi rõ `(passage_id, part, text, embedding)`; thêm test đổi tên cột ở Lab 4.5 (16 test). Bài 3.6 còn gọi mô hình AI bằng "anh ấy", đã sửa.
+- **Ảnh hưởng:** chỉ người học nào thêm hoặc đổi cột mới gặp; dữ liệu của khoá và các con số không đổi.
+- **Bài học:** INSERT trong mã dạy và mã thật luôn ghi tên cột.
 
 ### 24/12/2026 — Khoá RAG — bài viết để người đọc hiểu là có người thật kiểm, trong khi đều do AI làm (RAGAICHAM2412)
 - **Triệu chứng:** Bài 8.3 ghi "điểm do chúng tôi tự chấm", "vì đã tự đọc"; các bài 0.4, 2.5, 3.6, 4.3, 5.5, 6.5, 7.5, 8.1 kể "người thứ hai", "người soát"; bản đọc trước trong gói tải về ghi "so bằng mắt". Cả hai lượt chấm và mọi lượt soát đều do mô hình AI làm, chưa có người nào đọc 52 câu trả lời.

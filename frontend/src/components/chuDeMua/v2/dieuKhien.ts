@@ -145,8 +145,9 @@ export function chayTuyetDong(o: TuyChon): () => void {
     for (const d of ds) { const cam = moi?.d === d ? [(moi.x - d.t.x) / DX, (moi.x + RC - d.t.x) / DX] : moi && !moi.d && !d.el ? [(moi.x - d.t.x) / DX, (moi.x + RC - d.t.x) / DX] : null; d.cam = cam as [number, number] | null; }
   };
   /** Lúc rảnh: đặt sẵn tuyết cho các thẻ sắp cuộn tới. */
+  let lucCuon = -1e9; const vuaCuon = () => performance.now() - lucCuon < 400; // đang cuộn thì không dò, không vẽ gì: việc nào cũng đợi được nửa giây
   let ranh = 0; const ric = window as unknown as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (n: number) => void };
-  const chuanBi = () => { if (!ric.requestIdleCallback) return; ric.cancelIdleCallback?.(ranh); ranh = ric.requestIdleCallback(() => { if (raf) return; let co = false; for (const f of timXa(w, h, (e) => nhoEl.has(e))) { const [ks, cuon] = thuoc(f.el); if (!ks.trang) continue; taoDong(f.el, ks, { ...f, x: f.x + window.scrollX, y: f.y + window.scrollY }, false, cuon, o.tinh ? 0.55 : 0.75); co = true; } if (co) { datBo(); tiaBot(); for (const d of ds) veDong(d, true); } }, { timeout: 2500 }); };
+  const chuanBi = () => { if (!ric.requestIdleCallback) return; ric.cancelIdleCallback?.(ranh); ranh = ric.requestIdleCallback(() => { if (raf) return; if (vuaCuon()) { setTimeout(chuanBi, 500); return; } let co = false; for (const f of timXa(w, h, (e) => nhoEl.has(e))) { const [ks, cuon] = thuoc(f.el); if (!ks.trang) continue; taoDong(f.el, ks, { ...f, x: f.x + window.scrollX, y: f.y + window.scrollY }, false, cuon, o.tinh ? 0.55 : 0.75); co = true; } if (co) { datBo(); tiaBot(); for (const d of ds) veDong(d, true); } }, { timeout: 2500 }); };
 
   const chua = (d: Dong, t: Float32Array) => { if (d.cam) for (let i = Math.max(0, Math.floor(d.cam[0])); i < Math.min(t.length, d.cam[1]); i++) t[i] = 0; return t; };
   /** Dựng gò theo chỗ trống thật, một lần cho mỗi vị trí cuộn. */
@@ -155,7 +156,7 @@ export function chayTuyetDong(o: TuyChon): () => void {
   let lun = false; const lunXuong = () => { muc = 0; for (const d of ds) if (d.t.go) { datMuc(d.t, 0); if (!d.el) { lun = true; d.t.go = null; } } goDo = false; if (lun) goi(); };
 
   const nhip = () => {
-    if (document.visibilityState === 'hidden') return; const luc = performance.now(), dt = (luc - mua) / 1000; mua = luc;
+    if (document.visibilityState === 'hidden' || vuaCuon()) return; const luc = performance.now(), dt = (luc - mua) / 1000; mua = luc;
     if (o.duongDan() !== trang) { trang = o.duongDan(); hoat = luc; lunXuong(); ban = true; }
     if (ban && !raf) quetMan(); if (o.tinh) return;
     const yen = (luc - hoat) / 1000; if (yen > PHU_TU - 2 && muc < 1) { const cam = canhBao(o), tu = cam.duongDan === '/chat' && !document.querySelector('.ctc-home') ? PHU_TU_HOI_THOAI : PHU_TU; if (duocPhu(cam)) { if (!goDo) dungCacGo(); muc = mucPhu(yen, tu, tu + PHU_KIN - PHU_TU); for (const d of ds) if (d.t.go) datMuc(d.t, muc); } else hoat = luc - (PHU_TU - 6) * 1000; }
@@ -184,8 +185,8 @@ export function chayTuyetDong(o: TuyChon): () => void {
   const khiCham = (e: TouchEvent) => { const t = e.touches[0]; if (t) diChuyen(t.clientX, t.clientY, true, null); };
   const khiLam = () => { hoat = performance.now(); if (muc > 0) lunXuong(); };
   const khiBam = (e: MouseEvent) => { for (const k of [TR, MAN]) if (k.bo.vayTay(e.clientX + (k.trang ? window.scrollX : 0), e.clientY + (k.trang ? window.scrollY : 0))) goi(); };
-  let cho = 0; const khiCuon = (e: Event) => { hoat = performance.now(); if (muc > 0) lunXuong(); const g = e.target; if (g instanceof HTMLElement && [...ds].some((d) => d.cuon === g) && !cho) cho = requestAnimationFrame(() => { cho = 0; capNhat((d) => !!d.cuon); }); clearTimeout(hen); hen = setTimeout(() => { if (!raf) quetMan(); else ban = true; }, 180); };
-  const khiCo = () => { w = window.innerWidth; h = window.innerHeight; MAN.bo.day = h + 20; khiCuon(new Event('scroll')); };
+  let cho = 0; const khiCuon = (e: Event) => { hoat = lucCuon = performance.now(); if (muc > 0) lunXuong(); const g = e.target; if (g instanceof HTMLElement && [...ds].some((d) => d.cuon === g) && !cho) cho = requestAnimationFrame(() => { cho = 0; capNhat((d) => !!d.cuon); }); clearTimeout(hen); hen = setTimeout(() => { if (!raf) quetMan(); else ban = true; }, 180); };
+  const khiCo = () => { w = window.innerWidth; h = window.innerHeight; MAN.bo.day = h + 20; khiCuon(new Event('scroll')); lucCuon = -1e9; };
   const khiAn = () => { if (document.visibilityState === 'hidden') { cancelAnimationFrame(raf); raf = 0; truoc = 0; } else nhip(); };
   const ro_ = new ResizeObserver(() => { clearTimeout(hen); hen = setTimeout(() => { if (!raf) quetMan(); else ban = true; }, 160); }), mo = new MutationObserver(() => { ban = true; });
   // Đo máy vài giây đầu, lúc trang đã tải xong, rồi thôi.

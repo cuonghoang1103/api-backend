@@ -33,7 +33,7 @@
 .hoi i { position: absolute; left: 80px; bottom: 24px; width: 4px; height: 9px; border-radius: 4px; background: rgba(214, 226, 250, 0.85); opacity: 0; animation: hoi 2.8s steps(9) infinite; } .hoi i:nth-child(2) { left: 85px; animation-delay: 1.3s; }
 @keyframes hoi { 0% { opacity: 0; transform: translate(0, 4px); } 30% { opacity: 0.8; } 100% { opacity: 0; transform: translate(4px, -20px); } }
 /* Câu chào khi bấm vào: hiện hơn ba giây trên đầu robot */
-.loi { position: absolute; left: 54px; bottom: 62px; width: max-content; max-width: 210px; padding: 5px 10px; border-radius: 10px; font-size: 13px; line-height: 1.4; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-color); translate: -50% 0; animation: loi 3.2s ease both; }
+.loi { position: absolute; left: 54px; bottom: 62px; width: max-content; max-width: 210px; padding: 5px 10px; border-radius: 10px; font-size: 13px; line-height: 1.4; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-color); translate: -50% 0; animation: loi 3.2s ease both; } .loi[data-mep='phai'] { left: auto; right: 6px; translate: none; } .loi[data-mep='trai'] { left: 6px; translate: none; }
 @keyframes loi { 0% { opacity: 0; transform: translateY(5px); } 7%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 /* Vùng bấm chỉ ôm robot */
 .nut { position: absolute; left: 26px; bottom: 0; width: 58px; height: 54px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; border-radius: 14px; }

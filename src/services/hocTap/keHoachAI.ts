@@ -63,8 +63,8 @@ async function dungNguCanh(userId: number, monId: number, ghiChu: string | undef
   let mucLuc = '(Môn này chưa có khoá trên Academy của web — tự dựa vào kiến thức về đề cương FPT của môn.)';
   const baiHopLe = new Map<number, string>();
   if (mon.courseId) {
-    const course = await prisma.course.findUnique({
-      where: { id: mon.courseId },
+    const course = await prisma.course.findFirst({
+      where: { id: mon.courseId, isPublished: true },
       select: { slug: true, title: true, sections: { orderBy: { sortOrder: 'asc' }, select: { title: true, lessons: { orderBy: { sortOrder: 'asc' }, where: { isPublished: true }, select: { id: true, title: true, lessonType: true } } } } },
     });
     if (course) {

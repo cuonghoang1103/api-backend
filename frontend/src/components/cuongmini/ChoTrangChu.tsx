@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { CuongMiniRobot } from './CuongMiniRobot';
+import { khiNgungCuon } from './giacQuan';
 import { useNutNoiStore } from './nutNoiStore';
 
 const KHOA = 'cm.daChao';
@@ -14,8 +15,8 @@ export default function ChoTrangChu({ en }: { en: boolean }) {
   const bat = usePreferencesStore((s) => s.hienTroLy) !== false; const ref = useRef<HTMLButtonElement>(null); const datChoTrang = useNutNoiStore((s) => s.datChoTrang); const mo = useNutNoiStore((s) => s.mo); const ban = useNutNoiStore((s) => s.ban);
   const [re, datRe] = useState(false); const [chao, datChao] = useState(false);
   useEffect(() => {
-    const el = ref.current; if (!bat || !el) return undefined; const io = new IntersectionObserver(([x]) => datChoTrang(x.isIntersecting), { rootMargin: '-64px 0px 0px 0px', threshold: 0.35 }); io.observe(el);
-    return () => { io.disconnect(); datChoTrang(false); };
+    const el = ref.current; if (!bat || !el) return undefined; const io = new IntersectionObserver(([x]) => { const thay = x.isIntersecting; khiNgungCuon(el, () => datChoTrang(thay)); }, { rootMargin: '-64px 0px 0px 0px', threshold: 0.35 }); io.observe(el);
+    return () => { io.disconnect(); khiNgungCuon(el, () => undefined); datChoTrang(false); };
   }, [bat, datChoTrang]);
   useEffect(() => {
     if (!bat) return undefined; try { if (localStorage.getItem(KHOA)) return undefined; } catch { return undefined; }

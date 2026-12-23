@@ -1,6 +1,6 @@
 {
   "khoa": "agile-teamwork",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "agl-0-9-bat-dau-khi-khong-co",
   "caiDat": "agl-0-2-cong-cu",
   "congCu": [
@@ -8,6 +8,12 @@
       "id": "git",
       "muc": "ngay",
       "soBai": 4
+    },
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 58
     },
     {
       "id": "excel",
@@ -22,24 +28,17 @@
       "soBai": 6
     },
     {
-      "id": "nodejs",
+      "id": "postgresql",
       "muc": "toi",
-      "phienBan": "22",
-      "bai": "agl-4-5-lab",
-      "soBai": 10
+      "phienBan": "16",
+      "bai": "agl-3-3-ci",
+      "soBai": 1
     },
     {
       "id": "docker-desktop",
       "muc": "toi",
       "bai": "agl-3-5-lab",
       "soBai": 3
-    },
-    {
-      "id": "postgresql",
-      "muc": "toi",
-      "phienBan": "16",
-      "bai": "agl-3-3-ci",
-      "soBai": 1
     }
   ],
   "nhomVideo": [

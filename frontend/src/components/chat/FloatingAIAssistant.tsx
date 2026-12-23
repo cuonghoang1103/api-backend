@@ -269,12 +269,12 @@ export default function FloatingAIAssistant() {
    */
   return (
     <>
-{!choTrang && (
       <div
         className={`ai-robot-fab fixed bottom-6 right-6 z-[100] ${lanDau && !reduceAnim ? 'cmr-fab-vao' : ''}`}
         onAnimationEnd={(e) => { if (e.target === e.currentTarget) setLanDau(false); }}
         data-dt={dangHocBai ? undefined : ''}
-        style={{ ['--music-offset' as string]: musicActive ? '84px' : '0px' } as React.CSSProperties}
+        /* Chỗ đứng ở trang chủ đang thấy ⇒ ẩn chứ không gỡ: dựng lại cả robot giữa lúc cuộn làm khựng khung hình. */
+        style={{ ['--music-offset' as string]: musicActive ? '84px' : '0px', display: choTrang ? 'none' : undefined } as React.CSSProperties}
       >
         {/* Tooltip bubble */}
         <AnimatePresence>
@@ -318,7 +318,6 @@ export default function FloatingAIAssistant() {
 
         </div>
       </div>
-      )}
 
       {/* Chat Modal */}
       <AnimatePresence>

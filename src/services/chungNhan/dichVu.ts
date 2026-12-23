@@ -3,6 +3,7 @@ import { randomInt } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { prisma } from '../../config/database.js';
 import { AppError } from '../../middleware/errorHandler.js';
+import { GHI_DANH_CON_HIEU_LUC, loiGhiDanhNgung } from '../course/quyenNoiDung.js';
 import { laNN, phan, tenHienThi, type Loai, type NN, type ToGiay } from './chu.js';
 import { NGUONG_QUIZ, tinhTinhTrang } from './dieuKien.js';
 
@@ -79,9 +80,9 @@ export async function capNeuDu(userId: number, courseId: number, nn: NN = 'vi'):
   const [u, c, e] = await Promise.all([
     prisma.user.findUnique({ where: { id: userId }, select: { fullName: true, displayName: true } }),
     prisma.course.findUnique({ where: { id: courseId }, select: { title: true, semesterId: true, isPublished: true } }),
-    prisma.enrollment.findUnique({ where: uk, select: { id: true } }),
+    prisma.enrollment.findUnique({ where: uk, select: { id: true, status: true } }),
   ]);
-  if (!c?.isPublished || !e) return null;
+  if (!c?.isPublished || !e || !GHI_DANH_CON_HIEU_LUC.includes(e.status)) return null; // ghi danh bị ngưng thì không cấp tờ mới; tờ đã cấp giữ nguyên
   for (let lan = 0; lan < 4; lan++) {
     try {
       const moi = await prisma.certificate.create({
@@ -103,6 +104,8 @@ export async function xinCap(userId: number, courseId: number, nn: NN) {
   const ma = await capNeuDu(userId, courseId, nn); if (ma) return { certificateNumber: ma };
   const thuHoi = await prisma.certificate.findUnique({ where: { userId_courseId: { userId, courseId } }, select: { thuHoiLuc: true } });
   if (thuHoi?.thuHoiLuc) throw new AppError('Tờ của khoá này đã bị thu hồi. / The certificate for this course was revoked.', 409, 'CERT_REVOKED');
+  const e = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId, courseId } }, select: { status: true } });
+  if (e && !GHI_DANH_CON_HIEU_LUC.includes(e.status)) throw loiGhiDanhNgung();
   const tt = await tinhTinhTrang(userId, courseId);
   throw new AppError('Chưa đủ điều kiện nhận chứng nhận. / You have not met the requirements yet.', 409, 'CERT_NOT_READY', { tinhTrang: { ...tt } });
 }

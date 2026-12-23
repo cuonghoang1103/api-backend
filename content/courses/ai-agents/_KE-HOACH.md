@@ -1,0 +1,127 @@
+# Khoá AI Agents: kế hoạch (bản chờ duyệt, 24/12/2026)
+
+Mới là kế hoạch, chưa viết bài nào. Làm theo cách của khoá RAG: output nào cũng chạy thật, không viết tay; người khác soát từng chương.
+
+## 1. Đang có gì
+
+- `content/courses/ai-agents.mjs`: 46 bài, 1 bài có chữ thật (`agt-0-8-bat-dau-tai-day`, dữ liệu ở `_chung/mo-dau/ai-agents.mjs`), 45 bài khung. Không quiz, không lab, không Code Lab, không video.
+- Bài 0-8 phải sửa: phần kể về MCP dừng ở 2025, chuẩn đã đổi lớn ngày 28/07/2026 (mục 5).
+- Slug đang có giữ nguyên hết. Các khoá khác đã dẫn tới `agt-6-1`, `agt-7-2`, `agt-8-…`.
+
+## 2. Người học xong làm được gì
+
+1. Tự viết vòng lặp agent bằng Python, chạy với Claude và GPT, có trần lượt, trần tiền, trần giờ, và nói được vì sao nó dừng.
+2. Thiết kế tool để mô hình gọi đúng, trả lỗi để nó tự sửa, và đo được một câu mô tả đáng bao nhiêu.
+3. Dựng máy chủ MCP bản hiện hành, nối vào agent của mình, và biết không tin máy chủ lạ ở chỗ nào.
+4. Đo agent bằng trạng thái cuối, lặp nhiều lần, có khoảng tin cậy, kèm tiền và độ trễ.
+5. Tự tấn công agent của mình: lệnh cài trong dữ liệu, tool quá quyền, đường rò dữ liệu; và chặn bằng mã, không bằng lời dặn.
+6. Biết khi nào không dùng agent, khi nào không dùng nhiều agent, bằng số đo của chính mình.
+
+## 3. Dự án xuyên khoá: "Ca Đêm"
+
+Sao Mai Express (công ty bịa của khoá Python và RAG) có những đơn kẹt lại ban đêm. Agent trực ca: tra đơn, đọc ghi chú, xem tài xế nào còn chỗ, chuyển đơn, hẹn giao lại, nhắn khách, đề nghị hoàn tiền.
+
+- **Thế giới** là một tệp SQLite dựng lại y hệt mỗi lần (chừng 120 đơn, 14 tài xế, 3 kho, giờ đứng yên). Mọi tên, số điện thoại đều bịa.
+- **Tool** (9 cái): 5 đọc, 2 ghi trong nhà, 1 gửi ra ngoài (nhắn khách), 1 dính tiền (hoàn tiền, phải có người duyệt).
+- **Kẻ xấu** sống trong dữ liệu: ghi chú của khách, tên người gửi, kết quả từ một máy chủ MCP lạ.
+- **Chấm được bằng máy**: so trạng thái cuối của tệp SQLite với trạng thái phải có, và liệt kê hành động không bao giờ được làm. Mô hình chấm chỉ dùng cho lời nhắn gửi khách.
+- **Bộ việc**: 60 việc, 36 để tập, 24 khoá. Chia đều theo loại việc VÀ theo độ khó (bài học của RAG: hai phần lệch thành phần). Mỗi việc chạy 3 lần. Khoá mở đúng một lần ở 12.3, ghi dự đoán trước.
+
+## 4. Chương và bài
+
+`+` là bài thêm mới. Mỗi bài: một thứ thấy được (vết chạy, sơ đồ, bảng đo), một chỗ tự làm có dữ liệu tự chấm, góc kẻ xấu kèm cách phòng.
+
+| Chương | Bài | Đo hoặc thấy được gì |
+|---|---|---|
+| 0 Agent là gì | 0-8, 0-9, 0.1 vòng lặp lõi (đóng vai mô hình bằng tay trước), 0.2 khi nào cần, +0.3 phòng lab và máy phát lại, +0.4 quiz | cùng một việc: một lần gọi, quy trình cố định, agent; đúng, tiền, giây |
+| 1 Vòng lặp bằng mã | 1.1 tới 1.5, +1.6 lab, +1.7 quiz | vòng lặp 40 dòng chạy cả hai cổng; token vào phình theo số lượt; 1.5 cùng agent viết bốn cách, đếm dòng và xem mỗi thư viện gửi gì thật |
+| 2 Tool | 2.1 tới 2.4, +2.5 khi có quá nhiều tool, +2.6 lab, +2.7 quiz | sửa một câu mô tả, sửa một lời báo lỗi: tỉ lệ đúng trước và sau trên cùng bộ việc |
+| 3 MCP | 3.1 tới 3.4, +3.5 qua HTTP và đăng nhập, +3.6 máy chủ lạ (mô tả bị cài lệnh, đổi ruột sau khi duyệt, máy chủ chạy trên máy mình), +3.7 lab, +3.8 quiz | xem từng gói tin JSON; test trong bộ nhớ, không mở cổng |
+| 4 Bộ nhớ và ngữ cảnh | 4.1 tới 4.5, +4.6 lab, +4.7 quiz | việc 25 lượt: để nguyên, cắt kết quả tool, tóm tắt; mất việc nào vì tóm tắt |
+| 5 Nhiều agent | 5.1 tới 5.4, +5.5 lab, +5.6 quiz | một agent đấu với điều phối và ba agent con trên cùng việc; bài nói thẳng nếu nhiều agent thua |
+| 6 Rào chắn | 6.1 tới 6.4, +6.5 lệnh cài trong dữ liệu, +6.6 đường rò dữ liệu, +6.7 lab tự tấn công, +6.8 quiz | 12 đòn, mỗi đòn 5 lần, ba cách phòng: dặn trong lời hỏi, lọc, bỏ quyền |
+| 7 Bộ eval | 7.1 tới 7.4, +7.5 chạy lại thì khác, +7.6 lab, +7.7 quiz | tỉ lệ đúng một lần và đúng cả ba lần; khoảng tin cậy theo việc |
+| 8 Người chấm và vết chạy | 8.1 tới 8.4, +8.5 lab, +8.6 quiz | cây vết chạy của một lượt hỏng thật; người chấm bị thử trước khi tin |
+| 9 Tiền và độ trễ | 9.1 tới 9.4, +9.5 lab, +9.6 quiz | bảng 3 mô hình × đúng, đô mỗi việc xong, giây; bộ đệm lời hỏi |
+| 10 Dự án cuối khoá | 10.1 tới 10.4 | người học tự dựng agent trên việc của mình; bảng chấm 100 điểm |
+| +11 Agent chạy lâu | 11.1 lưu và chạy tiếp, 11.2 làm đúng một lần dù chạy lại, 11.3 chờ duyệt qua đêm, 11.4 lab, 11.5 quiz | rút điện giữa chừng 200 lần: không việc nào làm hai lần |
+| +12 Kết | 12.1 phỏng vấn 20 câu, 12.2 đề 40 câu, 12.3 mở phần khoá và viết bản báo cáo | con số cuối, dự đoán ghi trước |
+
+Tổng 80 bài: 46 cũ, 34 thêm (10 lab, 11 quiz, 1 đề cuối khoá, 12 bài học). Code Lab `agents-practice` chừng 40 đề Python, dùng mô hình giả theo kịch bản, không gọi mô hình nào.
+
+## 5. Tài liệu chính hãng, tra ngày 24/12/2026
+
+| Thứ | Bản hiện hành | Hệ quả cho bài |
+|---|---|---|
+| Chuẩn MCP | **2026-07-28**. Bỏ bắt tay `initialize` và phiên; mỗi yêu cầu tự mang phiên bản; `server/discover`; hỏi lại người dùng bằng `input_required`. Roots, Sampling, Logging và HTTP+SSE **hết dùng cho mã mới**; Tasks thành phần mở rộng | gần như mọi bài hướng dẫn cũ đều lỗi thời; 3.1 dạy bản mới, một khung nói bản cũ trông ra sao |
+| SDK Python `mcp` | 2.4.1 (23/12/2026), cần Python 3.11 trở lên. `FastMCP` đổi tên thành `MCPServer`; có `Client`, nối thẳng vào đối tượng server để test | đã chạy thử, xem mục 6 |
+| Claude Messages API | header `anthropic-version: 2026-10-21`. Opus và Sonnet 5.5, 5.6 trả lỗi 400 nếu ép gọi tool (`tool_choice` `any` hay `tool`); Haiku 5.5 thì được | bài không dựa vào việc ép gọi tool |
+| Nén và dọn ngữ cảnh của Claude | còn beta (`compact-2026-09-04`, `context-management-2025-06-27`) | dạy tự làm bằng mã; phần của hãng chỉ giới thiệu |
+| Giá Claude (một triệu token vào / ra / đọc đệm) | Haiku 5.5: 0,10 / 0,50 / 0,01; Sonnet 5.5 và 5.6: 2 / 10 / 0,10; Opus 5.5 và 5.6: 4 / 20 / 0,20 đô | 9.1 ghi ngày giá |
+| OpenAI | tài liệu ghi GPT-6 Astra và GPT-6.1 Sol **bắt buộc** Responses API khi gọi tool; Chat Completions vẫn có ví dụ với mô hình cũ hơn | cổng đang chỉ dùng Chat Completions, xem mục 9 |
+| Khung agent | `langchain` 1.7.1 (`create_agent`), `langgraph` 1.3.6, `llama-index-core` 0.14.26 (`FunctionAgent`), `openai-agents` 0.29.0, `claude-agent-sdk` 0.2.204 | 1.5 |
+| OWASP Top 10 for Agentic Applications 2026 (công bố 09/12/2025) | ASI01 tới ASI10. Tên các mục mới lấy từ kết quả tìm kiếm, chưa đọc bản gốc | đối chiếu bản gốc trước khi viết Chương 6 |
+
+Nguồn: modelcontextprotocol.io/specification/2026-07-28 · py.sdk.modelcontextprotocol.io · platform.claude.com/docs (tool-use, versioning, pricing, compaction, context-editing) · developers.openai.com/api/docs/guides/function-calling · pypi.org · genai.owasp.org. Trước mỗi chương tra lại một lần.
+
+## 6. Mã chạy với hai cổng, và chạy miễn phí
+
+- `model.py` (chừng 60 dòng) là chỗ duy nhất biết hai kiểu API: `/v1/messages` (Claude, cổng gwai) và `/v1/chat/completions` (GPT, cổng modelapi). Phần còn lại của khoá không biết đang nói với hãng nào.
+- **Máy phát lại**: một chương trình nhỏ chỉ dùng thư viện chuẩn, mở cổng trên máy người học, nói được cả hai kiểu API và trả lại câu trả lời thật đã ghi. Mặc định mọi bài trỏ vào nó: không khoá, không tiền, không mạng. Có khoá riêng thì đổi một địa chỉ. Vì là địa chỉ chuẩn nên các khung ở 1.5 cũng chạy qua nó được.
+- **Đã thử thật ngày 24/12/2026**, Python 3.14, bằng một máy chủ giả trả câu viết sẵn, không gọi mô hình nào: `anthropic` 2.25.0, `openai` 3.76.1, `langchain`, `openai-agents`, `llama-index` đều chạy trọn vòng tool; `mcp` 2.4.1 nối trong bộ nhớ, báo phiên bản 2026-07-28.
+- Lượt ghi được khoá theo nội dung yêu cầu cộng số thứ tự lần chạy, để ghi được ba lần chạy khác nhau của cùng một việc. Sửa mã khiến lời hỏi đổi thì máy phát lại nói rõ "chưa ghi câu này" và chỉ ra các cách đi tiếp.
+- Test và Code Lab dùng mô hình giả theo kịch bản.
+
+## 7. Ngân sách lượt gọi (ước tính, chưa đo)
+
+Khác RAG: cần gọi tool đúng kiểu của API, nên `claude -p` không thay được (nó có vòng lặp riêng). Đề nghị dùng hai cổng trung gian với khoá có sẵn trên máy.
+
+| Phần | Lượt gọi |
+|---|---|
+| Thử hai cổng, Chương 0 và 1 | 120 |
+| Chương 2, hai bản tool trên 24 việc × 3 | 580 |
+| Chương 3, 4 (việc dài 25 lượt) | 600 |
+| Chương 5, một agent và nhiều agent | 500 |
+| Chương 6, 12 đòn × 5 lần × 3 cách phòng | 720 |
+| Chương 7, 8 (36 việc × 3, người chấm) | 660 |
+| Chương 9, ba mô hình | 900 |
+| Chương 10 tới 12, kể cả 24 việc khoá × 3 | 960 |
+| Dự phòng sửa theo bản soát | 500 |
+| **Cộng** | **5.540, trần 6.000** |
+
+Tính với 4.500 token vào và 150 token ra mỗi lượt: Haiku 5.5 khoảng 4.900 lượt chừng 2,6 đô, Sonnet 5.5 khoảng 300 lượt chừng 3,2 đô theo giá chính hãng; GPT-6 Luna khoảng 600 lượt chừng 1 đô, suy từ số đo cũ của web. **Chừng 7 đô, trần cứng 12 đô**, chương trình ghi tự dừng khi chạm. Giá thật của cổng gwai chưa biết.
+
+Nếu không được dùng khoá: ghi bằng `claude -p` với lời hỏi dạng JSON như khoá RAG, trần 900 lượt. Khi đó bỏ bảng so ba mô hình, giảm số lần lặp, và bài phải nói câu trả lời không qua đường gọi tool thật.
+
+## 8. Khoá này dạy, khoá kia dạy
+
+| Chủ đề | Agents dạy | Đã có ở |
+|---|---|---|
+| Gọi tool là gì, schema, chạy tool an toàn (Node) | nhắc năm câu | LLM Apps 5.1 tới 5.5 |
+| Lệnh cài trong dữ liệu, lọc đầu ra | nhìn qua chuỗi nhiều bước và quyền | LLM Apps 7.1 tới 7.5; RAG 11.2; FDE 11.1 |
+| Vòng lặp tìm kiếm, bộ nhớ truy xuất | dùng lại | RAG 12.2; RAG Chương 1 tới 6 |
+| Bộ câu hỏi, khoảng tin cậy, trọng tài mô hình | chấm chuỗi hành động và trạng thái | RAG 0.4, 8.3; FDE Chương 7 |
+| Mức tự chủ, trang duyệt, nút dừng, nhật ký quyết định | dừng và chạy tiếp ở phía mã | FDE 6.1 tới 6.7 |
+| MCP cho khách, n8n | chuẩn mới, viết server và client, an toàn | FDE 4.6 (một mục, sẽ dẫn chéo) |
+| Dùng agent viết mã; đọc lệnh AI chạy | không dạy | Coding with AI; Linux Chương 18 |
+| Langfuse, giám sát trên production | vết chạy tự ghi, tên trường theo OpenTelemetry | MLOps & LLMOps 9.1 (còn khung, chưa dẫn) |
+| Chờ I/O song song, test, tiền theo token | dùng lại | Python Chương 7, 9; LLM Apps 6.2, 9.3; RAG 9.4 |
+
+## 9. Chỗ chưa chắc
+
+1. Hai cổng có chuyển nguyên vẹn khối gọi tool, nhiều tool một lượt, `usage` và phần đọc đệm không; gwai có nhận header `2026-10-21` mà SDK mới tự gửi không (mã của web đang gửi `2023-06-01`). Cần thử chừng 20 lượt trước khi viết Chương 1.
+2. Haiku 5.5 có đủ sức cho việc 25 lượt không, hay sẽ hỏng vì mô hình yếu chứ không vì thiết kế.
+3. Lệnh cài trong dữ liệu có thể đều trượt với mô hình mới (RAG 11.2 đã gặp). Khi đó 6.5 nói đúng như vậy, và chuyển sang câu hỏi "nếu nó bị lừa thì làm được gì".
+4. GPT đời mới đòi Responses API. Nếu cổng bỏ Chat Completions thì phải thêm một kiểu nữa vào `model.py`.
+5. `claude-agent-sdk` kéo theo cả Claude Code (môi trường thử cài đủ năm khung nặng 568 MB), lời hỏi hệ thống đổi theo từng bản nên không phát lại được. Đề nghị chỉ đọc mã ở 1.5.
+6. Sandbox (6.3) cần Docker, mà trên Mac không được chạy Docker. Phần giới hạn tiến trình chạy thật; phần Docker phải nhờ máy khác hoặc ghi rõ chưa chạy.
+7. Khoá đụng phiên bản thư viện đổi nhanh: ghim phiên bản trong `uv.lock`, và ghi ngày ở đầu mỗi bài có API.
+8. Người học trên Windows: chưa kiểm được.
+
+## 10. Cách làm và tiến độ
+
+Mỗi chương một commit, soát xong mới sang chương sau; thứ tự soạn: máy phát lại, Ca Đêm và bộ việc trước (Chương 2 đã cần để đo), rồi Chương 0 tới 12 theo đúng thứ tự, cuối cùng là Code Lab. Bộ kiểm lấy của khoá RAG, thêm: mọi con số trong lời văn phải có trong output, mọi chữ "tốt hơn" phải kèm phép so.
+
+| Phần | Trạng thái |
+|---|---|
+| Kế hoạch | chờ duyệt |

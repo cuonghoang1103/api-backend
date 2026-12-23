@@ -123,13 +123,13 @@ ${ra(OUT['12-4/contrast'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">custom property</span><span class="v">thuộc tính tuỳ biến (biến CSS) — <code>--tên</code>, đọc bằng <code>var()</code>.</span></div>
-  <div class="kv"><span class="k">design token</span><span class="v">token thiết kế — một quyết định thiết kế có tên (màu, khoảng cách…).</span></div>
-  <div class="kv"><span class="k">primitive / semantic token</span><span class="v">token nguyên thuỷ / ngữ nghĩa — bảng màu thô / vai trò của màu.</span></div>
-  <div class="kv"><span class="k">prefers-color-scheme</span><span class="v">media query cho biết hệ điều hành đang sáng hay tối.</span></div>
-  <div class="kv"><span class="k">FOUC / theme flash</span><span class="v">loé sai giao diện — vẽ theme mặc định trước rồi mới đổi.</span></div>
-  <div class="kv"><span class="k">invalid at computed-value time</span><span class="v">không hợp lệ lúc tính giá trị — dùng giá trị khởi đầu, không báo lỗi.</span></div>
-  <div class="kv"><span class="k">fallback</span><span class="v">giá trị dự phòng — đối số thứ hai của <code>var()</code>.</span></div>
+  <div class="kv"><span class="k">custom property</span><span class="v">thuộc tính tuỳ biến (biến CSS) — <code>--name</code>, read with <code>var()</code>.</span></div>
+  <div class="kv"><span class="k">design token</span><span class="v">token thiết kế — a design decision with a name (colour, spacing…).</span></div>
+  <div class="kv"><span class="k">primitive / semantic token</span><span class="v">token nguyên thuỷ / ngữ nghĩa — the raw palette / the role of a colour.</span></div>
+  <div class="kv"><span class="k">prefers-color-scheme</span><span class="v">A media query telling whether the operating system is light or dark.</span></div>
+  <div class="kv"><span class="k">FOUC / theme flash</span><span class="v">loé sai giao diện — draws the default theme first, then switches.</span></div>
+  <div class="kv"><span class="k">invalid at computed-value time</span><span class="v">không hợp lệ lúc tính giá trị — uses the initial value and reports no error.</span></div>
+  <div class="kv"><span class="k">fallback</span><span class="v">giá trị dự phòng — the second argument of <code>var()</code>.</span></div>
   <div class="kv"><span class="k">contrast ratio (WCAG AA)</span><span class="v">the brightness ratio between text and background — normal text needs ≥ 4.5:1.</span></div>
 </div>
 

@@ -136,16 +136,16 @@ ${ra(OUT['_t1/npm/out/ci'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">runtime</span><span class="v">môi trường chạy — Node chạy JS ngoài trình duyệt.</span></div>
-  <div class="kv"><span class="k">package / registry</span><span class="v">gói / kho gói (npmjs.org).</span></div>
-  <div class="kv"><span class="k">package.json</span><span class="v">tệp mô tả dự án.</span></div>
-  <div class="kv"><span class="k">dependency / devDependency</span><span class="v">gói cần khi chạy / gói cần khi phát triển.</span></div>
-  <div class="kv"><span class="k">transitive dependency</span><span class="v">phụ thuộc bắc cầu.</span></div>
-  <div class="kv"><span class="k">node_modules</span><span class="v">thư mục chứa các gói đã cài.</span></div>
-  <div class="kv"><span class="k">lock file</span><span class="v">tệp khoá phiên bản — package-lock.json.</span></div>
-  <div class="kv"><span class="k">semver ^ ~</span><span class="v">đánh số phiên bản ngữ nghĩa; mũ / ngã.</span></div>
-  <div class="kv"><span class="k">npm script</span><span class="v">lệnh đặt tên trong package.json.</span></div>
-  <div class="kv"><span class="k">npm ci</span><span class="v">cài chính xác theo tệp lock.</span></div>
+  <div class="kv"><span class="k">runtime</span><span class="v">môi trường chạy — Node runs JS outside the browser.</span></div>
+  <div class="kv"><span class="k">package / registry</span><span class="v">gói / kho gói (npmjs.org) — a published library / the place that stores them (npmjs.org).</span></div>
+  <div class="kv"><span class="k">package.json</span><span class="v">tệp mô tả dự án — describes the project.</span></div>
+  <div class="kv"><span class="k">dependency / devDependency</span><span class="v">gói cần khi chạy / gói cần khi phát triển — needed at run time / needed only while developing.</span></div>
+  <div class="kv"><span class="k">transitive dependency</span><span class="v">phụ thuộc bắc cầu — a package that your packages need.</span></div>
+  <div class="kv"><span class="k">node_modules</span><span class="v">thư mục chứa các gói đã cài — the folder holding the installed packages.</span></div>
+  <div class="kv"><span class="k">lock file</span><span class="v">tệp khoá phiên bản — package-lock.json pins exact versions.</span></div>
+  <div class="kv"><span class="k">semver ^ ~</span><span class="v">đánh số phiên bản ngữ nghĩa; mũ / ngã — which newer versions are allowed: caret for minor, tilde for patch.</span></div>
+  <div class="kv"><span class="k">npm script</span><span class="v">lệnh đặt tên trong package.json — a named command in package.json.</span></div>
+  <div class="kv"><span class="k">npm ci</span><span class="v">cài chính xác theo tệp lock — installs exactly what the lock file says.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

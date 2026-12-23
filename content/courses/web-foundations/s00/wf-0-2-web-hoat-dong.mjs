@@ -151,21 +151,21 @@ ${ra(OUT['0-2/mot-trang-nhieu-request'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">URL</span><span class="v">địa chỉ tài nguyên — giao thức, tên máy, đường dẫn, truy vấn, phần băm.</span></div>
-  <div class="kv"><span class="k">query string</span><span class="v">chuỗi truy vấn — phần sau dấu ?, gửi cho máy chủ.</span></div>
-  <div class="kv"><span class="k">fragment / hash</span><span class="v">phần băm — phần sau dấu #, không gửi đi.</span></div>
-  <div class="kv"><span class="k">IP address</span><span class="v">địa chỉ IP — con số định danh một máy trên mạng.</span></div>
-  <div class="kv"><span class="k">DNS</span><span class="v">hệ thống tên miền — "danh bạ" đổi tên thành địa chỉ IP.</span></div>
-  <div class="kv"><span class="k">TTL</span><span class="v">thời gian sống — bản ghi DNS được nhớ bao lâu.</span></div>
-  <div class="kv"><span class="k">port</span><span class="v">cổng — "cửa" trên một máy (443 = https, 80 = http).</span></div>
-  <div class="kv"><span class="k">TLS / HTTPS</span><span class="v">lớp mã hoá / HTTP chạy trên TLS — ổ khoá trên thanh địa chỉ.</span></div>
-  <div class="kv"><span class="k">request / response</span><span class="v">yêu cầu / phản hồi — hai nửa của một lượt HTTP.</span></div>
-  <div class="kv"><span class="k">method</span><span class="v">phương thức — GET, POST… (Chương 6).</span></div>
-  <div class="kv"><span class="k">header</span><span class="v">tiêu đề — dòng name: value mô tả request/response.</span></div>
+  <div class="kv"><span class="k">URL</span><span class="v">địa chỉ tài nguyên — protocol, host name, path, query, fragment.</span></div>
+  <div class="kv"><span class="k">query string</span><span class="v">chuỗi truy vấn — the part after ?, sent to the server.</span></div>
+  <div class="kv"><span class="k">fragment / hash</span><span class="v">phần băm — the part after #, never sent.</span></div>
+  <div class="kv"><span class="k">IP address</span><span class="v">địa chỉ IP — the number that identifies a machine on the network.</span></div>
+  <div class="kv"><span class="k">DNS</span><span class="v">hệ thống tên miền — the "phone book" that turns names into IP addresses.</span></div>
+  <div class="kv"><span class="k">TTL</span><span class="v">thời gian sống — how long a DNS record is remembered.</span></div>
+  <div class="kv"><span class="k">port</span><span class="v">cổng — a "door" on a machine (443 = https, 80 = http).</span></div>
+  <div class="kv"><span class="k">TLS / HTTPS</span><span class="v">lớp mã hoá / HTTP chạy trên TLS — the encryption layer / HTTP on top of TLS, the padlock in the address bar.</span></div>
+  <div class="kv"><span class="k">request / response</span><span class="v">yêu cầu / phản hồi — the two halves of one HTTP exchange.</span></div>
+  <div class="kv"><span class="k">method</span><span class="v">phương thức — GET, POST… (Chapter 6).</span></div>
+  <div class="kv"><span class="k">header</span><span class="v">tiêu đề — a name: value line describing the request/response.</span></div>
   <div class="kv"><span class="k">status code</span><span class="v">mã trạng thái — 200, 404, 500…</span></div>
-  <div class="kv"><span class="k">body</span><span class="v">phần thân — nội dung thật (HTML, JSON…).</span></div>
-  <div class="kv"><span class="k">localhost</span><span class="v">"chính máy này" — không ai khác truy cập được.</span></div>
-  <div class="kv"><span class="k">cache</span><span class="v">bộ nhớ đệm — bản sao giữ lại để khỏi tải lại.</span></div>
+  <div class="kv"><span class="k">body</span><span class="v">phần thân — the actual content (HTML, JSON…).</span></div>
+  <div class="kv"><span class="k">localhost</span><span class="v">"chính máy này" — nobody else can reach it.</span></div>
+  <div class="kv"><span class="k">cache</span><span class="v">bộ nhớ đệm — a copy kept so it need not be downloaded again.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

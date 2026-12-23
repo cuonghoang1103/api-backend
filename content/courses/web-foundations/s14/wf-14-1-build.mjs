@@ -103,14 +103,14 @@ ${ra(OUT['_t14/out/bundle-grep'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">build / production build</span><span class="v">bản dựng — biến mã nguồn thành file để phát hành.</span></div>
-  <div class="kv"><span class="k">dev server</span><span class="v">máy chủ phát triển — phục vụ code khi đang làm, có nạp lại nóng.</span></div>
-  <div class="kv"><span class="k">bundle / bundler</span><span class="v">gói / công cụ đóng gói (Vite, webpack, esbuild…).</span></div>
-  <div class="kv"><span class="k">minify</span><span class="v">thu gọn — bỏ khoảng trắng, rút tên biến.</span></div>
-  <div class="kv"><span class="k">tree-shaking</span><span class="v">rung cây — bỏ phần export không ai dùng.</span></div>
-  <div class="kv"><span class="k">content hash</span><span class="v">mã băm nội dung — dấu vân tay trong tên file.</span></div>
-  <div class="kv"><span class="k">gzip</span><span class="v">nén — máy chủ nén chữ trước khi gửi.</span></div>
-  <div class="kv"><span class="k">preview</span><span class="v">xem trước — phục vụ dist/ như máy chủ thật trên máy bạn.</span></div>
+  <div class="kv"><span class="k">build / production build</span><span class="v">bản dựng — turns source code into files for release.</span></div>
+  <div class="kv"><span class="k">dev server</span><span class="v">máy chủ phát triển — serves the code while you work, with hot reload.</span></div>
+  <div class="kv"><span class="k">bundle / bundler</span><span class="v">The combined file / the tool that makes it (Vite, webpack, esbuild…).</span></div>
+  <div class="kv"><span class="k">minify</span><span class="v">thu gọn — removes whitespace and shortens variable names.</span></div>
+  <div class="kv"><span class="k">tree-shaking</span><span class="v">rung cây — drops exports nobody uses.</span></div>
+  <div class="kv"><span class="k">content hash</span><span class="v">mã băm nội dung — a fingerprint in the file name.</span></div>
+  <div class="kv"><span class="k">gzip</span><span class="v">nén — the server compresses text before sending it.</span></div>
+  <div class="kv"><span class="k">preview</span><span class="v">xem trước — serves dist/ on your machine like a real server.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

@@ -133,17 +133,17 @@ ${ra(OUT['4-4/json'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">array / index</span><span class="v">mảng / chỉ số — bắt đầu từ 0.</span></div>
-  <div class="kv"><span class="k">object / key / value</span><span class="v">đối tượng / khoá / giá trị.</span></div>
-  <div class="kv"><span class="k">mutate</span><span class="v">sửa tại chỗ.</span></div>
-  <div class="kv"><span class="k">map / filter / reduce</span><span class="v">biến đổi / lọc / gộp.</span></div>
-  <div class="kv"><span class="k">accumulator</span><span class="v">biến tích luỹ — kết quả tới lúc này.</span></div>
-  <div class="kv"><span class="k">compare function</span><span class="v">hàm so sánh cho sort.</span></div>
-  <div class="kv"><span class="k">destructuring</span><span class="v">phân rã — lấy trường ra biến.</span></div>
-  <div class="kv"><span class="k">spread</span><span class="v">trải — <code>...</code> sao chép phần tử/trường.</span></div>
-  <div class="kv"><span class="k">shallow / deep copy</span><span class="v">sao chép nông / sâu.</span></div>
-  <div class="kv"><span class="k">immutable update</span><span class="v">cập nhật bất biến — tạo bản mới thay vì sửa.</span></div>
-  <div class="kv"><span class="k">JSON</span><span class="v">định dạng chữ để trao đổi dữ liệu.</span></div>
+  <div class="kv"><span class="k">array / index</span><span class="v">mảng / chỉ số — a list / a position, starting at 0.</span></div>
+  <div class="kv"><span class="k">object / key / value</span><span class="v">đối tượng / khoá / giá trị — the container / the name / the data.</span></div>
+  <div class="kv"><span class="k">mutate</span><span class="v">sửa tại chỗ — changes the original in place.</span></div>
+  <div class="kv"><span class="k">map / filter / reduce</span><span class="v">biến đổi / lọc / gộp — transform / keep some / combine.</span></div>
+  <div class="kv"><span class="k">accumulator</span><span class="v">biến tích luỹ — the result so far.</span></div>
+  <div class="kv"><span class="k">compare function</span><span class="v">hàm so sánh cho sort — tells sort which item comes first.</span></div>
+  <div class="kv"><span class="k">destructuring</span><span class="v">phân rã — takes fields out into variables.</span></div>
+  <div class="kv"><span class="k">spread</span><span class="v">trải — <code>...</code> copies elements/fields.</span></div>
+  <div class="kv"><span class="k">shallow / deep copy</span><span class="v">sao chép nông / sâu — only the top level / every level.</span></div>
+  <div class="kv"><span class="k">immutable update</span><span class="v">cập nhật bất biến — makes a new version instead of editing.</span></div>
+  <div class="kv"><span class="k">JSON</span><span class="v">định dạng chữ để trao đổi dữ liệu — a text format for exchanging data.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

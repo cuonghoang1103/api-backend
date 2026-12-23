@@ -116,15 +116,15 @@ ${ra(OUT['_t9/out/any-unknown'])}
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">primitive type</span><span class="v">kiểu nguyên thuỷ — string, number, boolean…</span></div>
-  <div class="kv"><span class="k">type inference</span><span class="v">suy luận kiểu — TypeScript tự tính.</span></div>
+  <div class="kv"><span class="k">type inference</span><span class="v">suy luận kiểu — TypeScript works it out.</span></div>
   <div class="kv"><span class="k">union type</span><span class="v">kiểu hợp — A | B.</span></div>
-  <div class="kv"><span class="k">narrowing</span><span class="v">thu hẹp kiểu — sau phép kiểm, kiểu cụ thể hơn.</span></div>
+  <div class="kv"><span class="k">narrowing</span><span class="v">thu hẹp kiểu — after a check, the type is more specific.</span></div>
   <div class="kv"><span class="k">type guard</span><span class="v">phép kiểm thu hẹp — typeof, ===, in…</span></div>
-  <div class="kv"><span class="k">literal type</span><span class="v">kiểu literal — đúng một giá trị, 'asc'.</span></div>
-  <div class="kv"><span class="k">widening</span><span class="v">nới kiểu — 'asc' thành string.</span></div>
-  <div class="kv"><span class="k">as const</span><span class="v">giữ giá trị chính xác, chỉ đọc.</span></div>
-  <div class="kv"><span class="k">any</span><span class="v">tắt kiểm tra — lây lan.</span></div>
-  <div class="kv"><span class="k">unknown</span><span class="v">kiểu an toàn — phải kiểm trước khi dùng.</span></div>
+  <div class="kv"><span class="k">literal type</span><span class="v">kiểu literal — exactly one value, 'asc'.</span></div>
+  <div class="kv"><span class="k">widening</span><span class="v">nới kiểu — 'asc' becomes string.</span></div>
+  <div class="kv"><span class="k">as const</span><span class="v">giữ giá trị chính xác, chỉ đọc — keeps the exact value, read-only.</span></div>
+  <div class="kv"><span class="k">any</span><span class="v">tắt kiểm tra — turns checking off, and it spreads.</span></div>
+  <div class="kv"><span class="k">unknown</span><span class="v">kiểu an toàn — a safe type: must be checked before use.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

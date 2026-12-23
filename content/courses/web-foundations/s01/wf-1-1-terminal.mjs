@@ -150,16 +150,16 @@ ${ra(OUT['_t1/terminal/out/errors'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">terminal / shell</span><span class="v">cửa sổ dòng lệnh / chương trình đọc lệnh (bash, zsh).</span></div>
-  <div class="kv"><span class="k">working directory</span><span class="v">thư mục làm việc hiện tại — <code>pwd</code>.</span></div>
-  <div class="kv"><span class="k">absolute path</span><span class="v">đường dẫn tuyệt đối — bắt đầu từ <code>/</code>.</span></div>
-  <div class="kv"><span class="k">relative path</span><span class="v">đường dẫn tương đối — tính từ chỗ đang đứng.</span></div>
-  <div class="kv"><span class="k">parent folder (..)</span><span class="v">thư mục cha.</span></div>
+  <div class="kv"><span class="k">terminal / shell</span><span class="v">The command-line window / the program that reads the commands.</span></div>
+  <div class="kv"><span class="k">working directory</span><span class="v">thư mục làm việc hiện tại — the folder you are in now, <code>pwd</code>.</span></div>
+  <div class="kv"><span class="k">absolute path</span><span class="v">đường dẫn tuyệt đối — starts from <code>/</code>.</span></div>
+  <div class="kv"><span class="k">relative path</span><span class="v">đường dẫn tương đối — counted from where you are.</span></div>
+  <div class="kv"><span class="k">parent folder (..)</span><span class="v">thư mục cha — the folder one level up.</span></div>
   <div class="kv"><span class="k">argument / flag</span><span class="v">đối số / cờ — <code>ls -a projects</code>.</span></div>
-  <div class="kv"><span class="k">hidden file</span><span class="v">tệp ẩn — tên bắt đầu bằng dấu chấm.</span></div>
+  <div class="kv"><span class="k">hidden file</span><span class="v">tệp ẩn — its name starts with a dot.</span></div>
   <div class="kv"><span class="k">wildcard (glob)</span><span class="v">ký tự đại diện — <code>*.js</code>.</span></div>
-  <div class="kv"><span class="k">pipe / redirect</span><span class="v">ống <code>|</code> / chuyển hướng <code>&gt;</code> <code>&gt;&gt;</code>.</span></div>
-  <div class="kv"><span class="k">exit code</span><span class="v">mã thoát — 0 là thành công.</span></div>
+  <div class="kv"><span class="k">pipe / redirect</span><span class="v">ống <code>|</code> / chuyển hướng <code>&gt;</code> <code>&gt;&gt;</code> — feed one command into the next / send output to a file.</span></div>
+  <div class="kv"><span class="k">exit code</span><span class="v">mã thoát — 0 means success.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

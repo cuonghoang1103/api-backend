@@ -135,16 +135,16 @@ ${ra(OUT['_t8/out/constraints'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">database</span><span class="v">cơ sở dữ liệu (CSDL).</span></div>
-  <div class="kv"><span class="k">table / row / column</span><span class="v">bảng / dòng (bản ghi) / cột (trường).</span></div>
-  <div class="kv"><span class="k">schema</span><span class="v">lược đồ — định nghĩa các bảng và luật.</span></div>
-  <div class="kv"><span class="k">primary key</span><span class="v">khoá chính — id duy nhất của dòng.</span></div>
-  <div class="kv"><span class="k">foreign key</span><span class="v">khoá ngoại — trỏ tới dòng của bảng khác.</span></div>
+  <div class="kv"><span class="k">database</span><span class="v">cơ sở dữ liệu (CSDL) — stores data long term.</span></div>
+  <div class="kv"><span class="k">table / row / column</span><span class="v">bảng / dòng (bản ghi) / cột (trường) — a grid / one record / one field.</span></div>
+  <div class="kv"><span class="k">schema</span><span class="v">lược đồ — the definition of the tables and rules.</span></div>
+  <div class="kv"><span class="k">primary key</span><span class="v">khoá chính — the unique id of a row.</span></div>
+  <div class="kv"><span class="k">foreign key</span><span class="v">khoá ngoại — points to a row of another table.</span></div>
   <div class="kv"><span class="k">constraint</span><span class="v">ràng buộc — NOT NULL, UNIQUE, CHECK…</span></div>
-  <div class="kv"><span class="k">lost update</span><span class="v">mất cập nhật — hai lần ghi chồng nhau.</span></div>
-  <div class="kv"><span class="k">atomic</span><span class="v">nguyên tử — xảy ra trọn vẹn hoặc không.</span></div>
-  <div class="kv"><span class="k">relational vs document</span><span class="v">quan hệ (bảng) và tài liệu (JSON).</span></div>
-  <div class="kv"><span class="k">declarative</span><span class="v">khai báo — nói muốn gì, không nói làm thế nào.</span></div>
+  <div class="kv"><span class="k">lost update</span><span class="v">mất cập nhật — two writes overwrite each other.</span></div>
+  <div class="kv"><span class="k">atomic</span><span class="v">nguyên tử — happens completely or not at all.</span></div>
+  <div class="kv"><span class="k">relational vs document</span><span class="v">quan hệ (bảng) và tài liệu (JSON) — tables / JSON documents.</span></div>
+  <div class="kv"><span class="k">declarative</span><span class="v">khai báo — say what you want, not how to do it.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

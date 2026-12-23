@@ -154,16 +154,16 @@ ${ma('javascript', CODE['_t6/server.mjs'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">HTTP</span><span class="v">giao thức truyền siêu văn bản — cách trình duyệt và máy chủ nói chuyện.</span></div>
-  <div class="kv"><span class="k">request line</span><span class="v">dòng request — method, đường dẫn, phiên bản.</span></div>
-  <div class="kv"><span class="k">status line</span><span class="v">dòng trạng thái — phiên bản, mã, lý do.</span></div>
-  <div class="kv"><span class="k">header</span><span class="v">tiêu đề — Tên: giá trị, thông tin thêm.</span></div>
-  <div class="kv"><span class="k">body</span><span class="v">phần thân — dữ liệu thật.</span></div>
-  <div class="kv"><span class="k">TCP connection</span><span class="v">kết nối TCP — "đường ống" chở chữ.</span></div>
-  <div class="kv"><span class="k">curl</span><span class="v">công cụ dòng lệnh gửi request.</span></div>
-  <div class="kv"><span class="k">verbose</span><span class="v">chi tiết — in cả hai chiều.</span></div>
-  <div class="kv"><span class="k">stateless</span><span class="v">phi trạng thái — máy chủ không nhớ request trước.</span></div>
-  <div class="kv"><span class="k">chunked encoding</span><span class="v">mã hoá theo khúc — phần thân gửi từng mẩu có kích thước.</span></div>
+  <div class="kv"><span class="k">HTTP</span><span class="v">giao thức truyền siêu văn bản — how browser and server talk.</span></div>
+  <div class="kv"><span class="k">request line</span><span class="v">dòng request — method, path, version.</span></div>
+  <div class="kv"><span class="k">status line</span><span class="v">dòng trạng thái — version, code, reason.</span></div>
+  <div class="kv"><span class="k">header</span><span class="v">tiêu đề — Name: value, extra information.</span></div>
+  <div class="kv"><span class="k">body</span><span class="v">phần thân — the actual data.</span></div>
+  <div class="kv"><span class="k">TCP connection</span><span class="v">kết nối TCP — the "pipe" that carries the text.</span></div>
+  <div class="kv"><span class="k">curl</span><span class="v">công cụ dòng lệnh gửi request — a command-line tool that sends requests.</span></div>
+  <div class="kv"><span class="k">verbose</span><span class="v">chi tiết — prints both directions.</span></div>
+  <div class="kv"><span class="k">stateless</span><span class="v">phi trạng thái — the server does not remember earlier requests.</span></div>
+  <div class="kv"><span class="k">chunked encoding</span><span class="v">mã hoá theo khúc — the body is sent in pieces, each with its size.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

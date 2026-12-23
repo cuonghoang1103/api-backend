@@ -140,14 +140,14 @@ document.body.onclick = sw.reset;   // click the page to reset</code></pre>
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">this</span><span class="v">đối tượng ngữ cảnh của lời gọi hiện tại — do cách gọi quyết định.</span></div>
-  <div class="kv"><span class="k">method call</span><span class="v">gọi kiểu method — <code>obj.f()</code>, <code>this</code> là object trước dấu chấm.</span></div>
-  <div class="kv"><span class="k">strict mode</span><span class="v">chế độ nghiêm ngặt — gọi trơn cho <code>this = undefined</code>; luôn bật trong module và class.</span></div>
-  <div class="kv"><span class="k">sloppy mode</span><span class="v">chế độ "lỏng" (không strict) — gọi trơn cho <code>this = window</code>.</span></div>
-  <div class="kv"><span class="k">bind / call / apply</span><span class="v">gắn / gọi / áp — ba cách tự chọn <code>this</code>.</span></div>
-  <div class="kv"><span class="k">arrow function</span><span class="v">hàm mũi tên — không có <code>this</code> riêng, mượn của bên ngoài.</span></div>
-  <div class="kv"><span class="k">callback</span><span class="v">hàm gọi lại — hàm bạn đưa cho người khác gọi sau.</span></div>
-  <div class="kv"><span class="k">currentTarget</span><span class="v">phần tử đang gắn listener (khác <code>target</code> = phần tử bị bấm thật).</span></div>
+  <div class="kv"><span class="k">this</span><span class="v">đối tượng ngữ cảnh của lời gọi hiện tại — decided by how the function is called.</span></div>
+  <div class="kv"><span class="k">method call</span><span class="v">gọi kiểu method — <code>obj.f()</code>: <code>this</code> is the object before the dot.</span></div>
+  <div class="kv"><span class="k">strict mode</span><span class="v">chế độ nghiêm ngặt — a plain call gives <code>this = undefined</code>; always on in modules and classes.</span></div>
+  <div class="kv"><span class="k">sloppy mode</span><span class="v">chế độ "lỏng" (không strict) — not strict: a plain call gives <code>this = window</code>.</span></div>
+  <div class="kv"><span class="k">bind / call / apply</span><span class="v">gắn / gọi / áp — three ways to choose <code>this</code> yourself.</span></div>
+  <div class="kv"><span class="k">arrow function</span><span class="v">hàm mũi tên — has no <code>this</code> of its own and borrows the outer one.</span></div>
+  <div class="kv"><span class="k">callback</span><span class="v">hàm gọi lại — a function you hand over for others to call later.</span></div>
+  <div class="kv"><span class="k">currentTarget</span><span class="v">The element with the listener (unlike <code>target</code>, the element actually clicked).</span></div>
 </div>
 
 <h3>📌 Summary</h3>

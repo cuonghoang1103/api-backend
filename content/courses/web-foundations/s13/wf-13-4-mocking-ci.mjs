@@ -129,15 +129,15 @@ ${ra(OUT['_t13/out/actionlint-broken'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">test double / fake / mock</span><span class="v">đồ đóng thế / đồ giả / mock — thứ thay cho phụ thuộc thật khi test.</span></div>
-  <div class="kv"><span class="k">dependency injection</span><span class="v">tiêm phụ thuộc — đưa phụ thuộc vào qua tham số thay vì gọi cứng bên trong.</span></div>
-  <div class="kv"><span class="k">vi.fn()</span><span class="v">hàm giả của Vitest — ghi lại mọi lần gọi.</span></div>
-  <div class="kv"><span class="k">happy path / sad path</span><span class="v">đường suôn sẻ / đường lỗi.</span></div>
-  <div class="kv"><span class="k">fake timers</span><span class="v">đồng hồ giả — điều khiển setTimeout và ngày giờ trong test.</span></div>
-  <div class="kv"><span class="k">debounce</span><span class="v">chờ ngừng gõ — chỉ chạy sau khi hết thay đổi một khoảng thời gian.</span></div>
-  <div class="kv"><span class="k">exit code</span><span class="v">mã thoát — 0 thành công, khác 0 thất bại.</span></div>
-  <div class="kv"><span class="k">CI (continuous integration)</span><span class="v">tích hợp liên tục — tự động chạy kiểm tra ở mỗi lần push.</span></div>
-  <div class="kv"><span class="k">workflow / runner</span><span class="v">quy trình (file YAML) / máy chạy quy trình.</span></div>
+  <div class="kv"><span class="k">test double / fake / mock</span><span class="v">đồ đóng thế / đồ giả / mock — a replacement for a real dependency during tests.</span></div>
+  <div class="kv"><span class="k">dependency injection</span><span class="v">tiêm phụ thuộc — passes a dependency in as a parameter instead of hard-coding it inside.</span></div>
+  <div class="kv"><span class="k">vi.fn()</span><span class="v">hàm giả của Vitest — Vitest's fake function; records every call.</span></div>
+  <div class="kv"><span class="k">happy path / sad path</span><span class="v">đường suôn sẻ / đường lỗi — everything goes well / something fails.</span></div>
+  <div class="kv"><span class="k">fake timers</span><span class="v">đồng hồ giả — control setTimeout and dates in tests.</span></div>
+  <div class="kv"><span class="k">debounce</span><span class="v">chờ ngừng gõ — runs only after changes have stopped for a while.</span></div>
+  <div class="kv"><span class="k">exit code</span><span class="v">mã thoát — 0 is success, anything else is failure.</span></div>
+  <div class="kv"><span class="k">CI (continuous integration)</span><span class="v">tích hợp liên tục — runs the checks automatically on every push.</span></div>
+  <div class="kv"><span class="k">workflow / runner</span><span class="v">quy trình (file YAML) / máy chạy quy trình — the process (a YAML file) / the machine that runs it.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

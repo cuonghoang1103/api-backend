@@ -122,16 +122,16 @@ ${ra(OUT['_t8/out/index'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">query</span><span class="v">truy vấn — một câu hỏi gửi CSDL.</span></div>
+  <div class="kv"><span class="k">query</span><span class="v">truy vấn — a question sent to the database.</span></div>
   <div class="kv"><span class="k">clause</span><span class="v">mệnh đề — SELECT, FROM, WHERE…</span></div>
-  <div class="kv"><span class="k">predicate</span><span class="v">điều kiện lọc trong WHERE.</span></div>
-  <div class="kv"><span class="k">NULL</span><span class="v">giá trị chưa biết — kiểm bằng IS NULL.</span></div>
+  <div class="kv"><span class="k">predicate</span><span class="v">điều kiện lọc trong WHERE — the filter condition in WHERE.</span></div>
+  <div class="kv"><span class="k">NULL</span><span class="v">giá trị chưa biết — an unknown value; test it with IS NULL.</span></div>
   <div class="kv"><span class="k">aggregate function</span><span class="v">hàm tổng hợp — count, sum, avg, min, max.</span></div>
-  <div class="kv"><span class="k">GROUP BY / HAVING</span><span class="v">gom nhóm / lọc nhóm.</span></div>
+  <div class="kv"><span class="k">GROUP BY / HAVING</span><span class="v">gom nhóm / lọc nhóm — group rows / filter groups.</span></div>
   <div class="kv"><span class="k">pagination</span><span class="v">phân trang — LIMIT + OFFSET.</span></div>
-  <div class="kv"><span class="k">index</span><span class="v">chỉ mục — tìm dòng không cần quét cả bảng.</span></div>
-  <div class="kv"><span class="k">full table scan</span><span class="v">quét toàn bảng — SCAN.</span></div>
-  <div class="kv"><span class="k">query plan</span><span class="v">kế hoạch truy vấn — CSDL định làm thế nào.</span></div>
+  <div class="kv"><span class="k">index</span><span class="v">chỉ mục — finds rows without scanning the whole table.</span></div>
+  <div class="kv"><span class="k">full table scan</span><span class="v">quét toàn bảng — SCAN: reads every row.</span></div>
+  <div class="kv"><span class="k">query plan</span><span class="v">kế hoạch truy vấn — how the database intends to do it.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

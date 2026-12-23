@@ -131,16 +131,16 @@ ${ra(OUT['_t8/out/injection'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">INSERT / UPDATE / DELETE</span><span class="v">chèn / cập nhật / xoá dòng.</span></div>
-  <div class="kv"><span class="k">RETURNING</span><span class="v">trả lại các dòng bị tác động.</span></div>
+  <div class="kv"><span class="k">INSERT / UPDATE / DELETE</span><span class="v">chèn / cập nhật / xoá dòng — add / change / remove rows.</span></div>
+  <div class="kv"><span class="k">RETURNING</span><span class="v">trả lại các dòng bị tác động — gives back the rows that were touched.</span></div>
   <div class="kv"><span class="k">affected rows</span><span class="v">số dòng bị tác động — changes, rowCount.</span></div>
-  <div class="kv"><span class="k">transaction</span><span class="v">giao dịch — nhóm lệnh tất cả hoặc không.</span></div>
-  <div class="kv"><span class="k">commit / rollback</span><span class="v">xác nhận / hoàn tác.</span></div>
-  <div class="kv"><span class="k">atomicity</span><span class="v">tính nguyên tử — chữ A trong ACID.</span></div>
-  <div class="kv"><span class="k">SQL injection</span><span class="v">chèn mã SQL qua dữ liệu người dùng.</span></div>
-  <div class="kv"><span class="k">parameterized query</span><span class="v">truy vấn tham số hoá — giá trị đi riêng.</span></div>
+  <div class="kv"><span class="k">transaction</span><span class="v">giao dịch — a group of statements, all or nothing.</span></div>
+  <div class="kv"><span class="k">commit / rollback</span><span class="v">xác nhận / hoàn tác — confirm / undo.</span></div>
+  <div class="kv"><span class="k">atomicity</span><span class="v">tính nguyên tử — the letter A in ACID.</span></div>
+  <div class="kv"><span class="k">SQL injection</span><span class="v">chèn mã SQL qua dữ liệu người dùng — SQL code injected through user data.</span></div>
+  <div class="kv"><span class="k">parameterized query</span><span class="v">truy vấn tham số hoá — the values travel separately.</span></div>
   <div class="kv"><span class="k">placeholder</span><span class="v">chỗ giữ chỗ — ?, $1.</span></div>
-  <div class="kv"><span class="k">allow-list</span><span class="v">danh sách cho phép — cho tên cột/bảng.</span></div>
+  <div class="kv"><span class="k">allow-list</span><span class="v">danh sách cho phép — for column/table names.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

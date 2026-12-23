@@ -133,16 +133,16 @@ ${ra(dong('_t7/out/jwt-tay', 18, 21))}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">JWT</span><span class="v">JSON Web Token — token tự mang thông tin và chữ ký.</span></div>
+  <div class="kv"><span class="k">JWT</span><span class="v">JSON Web Token — a token that carries its own data and signature.</span></div>
   <div class="kv"><span class="k">claim</span><span class="v">khẳng định trong payload — sub, role, exp…</span></div>
-  <div class="kv"><span class="k">Base64URL</span><span class="v">Base64 an toàn cho URL — không phải mã hoá.</span></div>
-  <div class="kv"><span class="k">HMAC / HS256</span><span class="v">chữ ký bằng khoá bí mật chung.</span></div>
-  <div class="kv"><span class="k">signed vs encrypted</span><span class="v">đã ký (không sửa được) và đã mã hoá (không đọc được).</span></div>
-  <div class="kv"><span class="k">exp / iat</span><span class="v">thời điểm hết hạn / thời điểm cấp.</span></div>
-  <div class="kv"><span class="k">bearer</span><span class="v">người mang — ai cầm token là người đó.</span></div>
-  <div class="kv"><span class="k">access / refresh token</span><span class="v">token truy cập ngắn hạn / token làm mới dài hạn.</span></div>
-  <div class="kv"><span class="k">revocation</span><span class="v">thu hồi — làm token mất hiệu lực sớm.</span></div>
-  <div class="kv"><span class="k">alg none attack</span><span class="v">đòn bỏ chữ ký bằng cách khai thuật toán none.</span></div>
+  <div class="kv"><span class="k">Base64URL</span><span class="v">Base64 an toàn cho URL — it is not encryption.</span></div>
+  <div class="kv"><span class="k">HMAC / HS256</span><span class="v">chữ ký bằng khoá bí mật chung — a signature made with one shared secret key.</span></div>
+  <div class="kv"><span class="k">signed vs encrypted</span><span class="v">Cannot be altered / cannot be read.</span></div>
+  <div class="kv"><span class="k">exp / iat</span><span class="v">thời điểm hết hạn / thời điểm cấp — when it expires / when it was issued.</span></div>
+  <div class="kv"><span class="k">bearer</span><span class="v">người mang — whoever holds the token is that person.</span></div>
+  <div class="kv"><span class="k">access / refresh token</span><span class="v">Short-lived, for access / long-lived, to get a new one.</span></div>
+  <div class="kv"><span class="k">revocation</span><span class="v">thu hồi — makes a token invalid early.</span></div>
+  <div class="kv"><span class="k">alg none attack</span><span class="v">đòn bỏ chữ ký bằng cách khai thuật toán none — removes the signature by declaring the algorithm "none".</span></div>
 </div>
 
 <h3>📌 Summary</h3>

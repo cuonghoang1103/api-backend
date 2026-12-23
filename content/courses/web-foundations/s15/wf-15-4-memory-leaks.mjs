@@ -93,14 +93,14 @@ ${ra(OUT['_t15/out/15-4-lab-toasts'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">garbage collector (GC)</span><span class="v">bộ thu gom rác — tự giải phóng bộ nhớ không còn với tới được.</span></div>
-  <div class="kv"><span class="k">root</span><span class="v">gốc — điểm xuất phát khi dò: window, code đang chạy, listener và timer đã đăng ký.</span></div>
-  <div class="kv"><span class="k">reachable</span><span class="v">với tới được — đi theo tham chiếu từ một gốc mà tới được.</span></div>
-  <div class="kv"><span class="k">memory leak</span><span class="v">rò rỉ bộ nhớ — thứ không còn dùng nhưng vẫn với tới được, nên không bị gom.</span></div>
-  <div class="kv"><span class="k">detached DOM element</span><span class="v">phần tử DOM tách rời — đã gỡ khỏi trang nhưng JS vẫn giữ tham chiếu.</span></div>
-  <div class="kv"><span class="k">WeakMap</span><span class="v">Map giữ khoá "yếu" — không giữ khoá sống; khoá mất thì mục cũng mất.</span></div>
-  <div class="kv"><span class="k">heap snapshot</span><span class="v">ảnh chụp heap — danh sách mọi đối tượng trong bộ nhớ ở một thời điểm.</span></div>
-  <div class="kv"><span class="k">retainer</span><span class="v">kẻ giữ — đối tượng đang trỏ tới (và giữ sống) một đối tượng khác.</span></div>
+  <div class="kv"><span class="k">garbage collector (GC)</span><span class="v">bộ thu gom rác — frees memory that can no longer be reached.</span></div>
+  <div class="kv"><span class="k">root</span><span class="v">gốc — where the search starts: window, running code, registered listeners and timers.</span></div>
+  <div class="kv"><span class="k">reachable</span><span class="v">với tới được — can be reached by following references from a root.</span></div>
+  <div class="kv"><span class="k">memory leak</span><span class="v">rò rỉ bộ nhớ — something unused that is still reachable, so it is never collected.</span></div>
+  <div class="kv"><span class="k">detached DOM element</span><span class="v">phần tử DOM tách rời — removed from the page while JS still holds a reference.</span></div>
+  <div class="kv"><span class="k">WeakMap</span><span class="v">Map giữ khoá "yếu" — does not keep its keys alive; when the key goes, the entry goes.</span></div>
+  <div class="kv"><span class="k">heap snapshot</span><span class="v">ảnh chụp heap — a list of every object in memory at one moment.</span></div>
+  <div class="kv"><span class="k">retainer</span><span class="v">kẻ giữ — the object pointing to another one and keeping it alive.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

@@ -135,16 +135,16 @@ ${ra(khoi('_t7/out/cors', 5, 6))}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">TLS / HTTPS</span><span class="v">lớp mã hoá / HTTP chạy bên trong TLS.</span></div>
-  <div class="kv"><span class="k">certificate</span><span class="v">chứng chỉ — chứng minh máy chủ sở hữu tên miền.</span></div>
-  <div class="kv"><span class="k">certificate authority (CA)</span><span class="v">tổ chức cấp chứng chỉ được hệ thống tin.</span></div>
-  <div class="kv"><span class="k">handshake</span><span class="v">bắt tay — thoả thuận phiên bản, khoá, chứng chỉ.</span></div>
-  <div class="kv"><span class="k">HSTS</span><span class="v">luôn dùng HTTPS cho tên miền này.</span></div>
-  <div class="kv"><span class="k">origin</span><span class="v">giao thức + host + cổng.</span></div>
-  <div class="kv"><span class="k">same-origin policy</span><span class="v">chính sách cùng origin — không đọc response khác origin.</span></div>
-  <div class="kv"><span class="k">CORS</span><span class="v">header cho phép origin khác đọc response.</span></div>
-  <div class="kv"><span class="k">preflight</span><span class="v">request OPTIONS xin phép trước.</span></div>
-  <div class="kv"><span class="k">credentials mode</span><span class="v">chế độ gửi kèm cookie/thông tin xác thực.</span></div>
+  <div class="kv"><span class="k">TLS / HTTPS</span><span class="v">lớp mã hoá / HTTP chạy bên trong TLS — the encryption layer / HTTP running inside TLS.</span></div>
+  <div class="kv"><span class="k">certificate</span><span class="v">chứng chỉ — proves the server owns the domain name.</span></div>
+  <div class="kv"><span class="k">certificate authority (CA)</span><span class="v">tổ chức cấp chứng chỉ được hệ thống tin — an organisation the system trusts to issue certificates.</span></div>
+  <div class="kv"><span class="k">handshake</span><span class="v">bắt tay — agrees on version, keys and certificate.</span></div>
+  <div class="kv"><span class="k">HSTS</span><span class="v">luôn dùng HTTPS cho tên miền này — always use HTTPS for this domain.</span></div>
+  <div class="kv"><span class="k">origin</span><span class="v">giao thức + host + cổng — scheme + host + port.</span></div>
+  <div class="kv"><span class="k">same-origin policy</span><span class="v">chính sách cùng origin — a page cannot read a response from another origin.</span></div>
+  <div class="kv"><span class="k">CORS</span><span class="v">header cho phép origin khác đọc response — headers that let another origin read the response.</span></div>
+  <div class="kv"><span class="k">preflight</span><span class="v">request OPTIONS xin phép trước — an OPTIONS request that asks for permission first.</span></div>
+  <div class="kv"><span class="k">credentials mode</span><span class="v">chế độ gửi kèm cookie/thông tin xác thực — whether cookies/credentials are sent along.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

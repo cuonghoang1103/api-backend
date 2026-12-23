@@ -123,13 +123,13 @@ ${ma('javascript', CODE['_t14/perf/tracking-chunked.js'])}
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">Core Web Vitals</span><span class="v">các chỉ số trải nghiệm cốt lõi — LCP, CLS, INP.</span></div>
-  <div class="kv"><span class="k">LCP</span><span class="v">lần vẽ nội dung lớn nhất — nội dung chính hiện ra lúc nào.</span></div>
-  <div class="kv"><span class="k">CLS</span><span class="v">tổng xô lệch bố cục — trang nhảy nhiều cỡ nào.</span></div>
-  <div class="kv"><span class="k">INP / TBT</span><span class="v">độ trễ phản hồi tương tác / tổng thời gian bị chặn (đo trong lab).</span></div>
-  <div class="kv"><span class="k">long task</span><span class="v">tác vụ dài — JavaScript giữ luồng chính quá 50&nbsp;ms.</span></div>
-  <div class="kv"><span class="k">throttling</span><span class="v">bóp băng thông/CPU — giả lập điện thoại và mạng chậm.</span></div>
-  <div class="kv"><span class="k">lab data / field data</span><span class="v">số đo phòng lab / số đo từ người dùng thật.</span></div>
-  <div class="kv"><span class="k">preload / fetchpriority</span><span class="v">tải trước / độ ưu tiên tải — báo trình duyệt tài nguyên quan trọng.</span></div>
+  <div class="kv"><span class="k">LCP</span><span class="v">lần vẽ nội dung lớn nhất — when the main content appears.</span></div>
+  <div class="kv"><span class="k">CLS</span><span class="v">tổng xô lệch bố cục — how much the page jumps.</span></div>
+  <div class="kv"><span class="k">INP / TBT</span><span class="v">How fast the page reacts to input / total blocked time (measured in the lab).</span></div>
+  <div class="kv"><span class="k">long task</span><span class="v">tác vụ dài — JavaScript holds the main thread for more than 50&nbsp;ms.</span></div>
+  <div class="kv"><span class="k">throttling</span><span class="v">bóp băng thông/CPU — imitates a phone and a slow network.</span></div>
+  <div class="kv"><span class="k">lab data / field data</span><span class="v">số đo phòng lab / số đo từ người dùng thật — measured on your machine / measured from real users.</span></div>
+  <div class="kv"><span class="k">preload / fetchpriority</span><span class="v">tải trước / độ ưu tiên tải — tell the browser which resources matter.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

@@ -101,14 +101,14 @@ ${ra(OUT['15-2/swallow'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">throw / catch</span><span class="v">ném lỗi / bắt lỗi.</span></div>
-  <div class="kv"><span class="k">stack trace</span><span class="v">dấu vết ngăn xếp — chuỗi lời gọi dẫn tới lỗi, kèm tệp:dòng:cột.</span></div>
-  <div class="kv"><span class="k">custom error class</span><span class="v">lớp lỗi riêng — <code>class X extends Error</code> để phân loại lỗi.</span></div>
-  <div class="kv"><span class="k">cause</span><span class="v">nguyên nhân gốc — lỗi ban đầu được giữ khi bọc lỗi.</span></div>
-  <div class="kv"><span class="k">finally</span><span class="v">khối luôn chạy — dùng để dọn dẹp, dù thành công hay thất bại.</span></div>
-  <div class="kv"><span class="k">unhandled rejection</span><span class="v">promise bị từ chối mà không ai bắt.</span></div>
-  <div class="kv"><span class="k">swallowing an error</span><span class="v">nuốt lỗi — bắt rồi im lặng, không xử lý, không báo.</span></div>
-  <div class="kv"><span class="k">information disclosure</span><span class="v">lộ thông tin — lỗi kể cho kẻ tấn công cấu trúc hệ thống.</span></div>
+  <div class="kv"><span class="k">throw / catch</span><span class="v">ném lỗi / bắt lỗi — raise an error / catch it.</span></div>
+  <div class="kv"><span class="k">stack trace</span><span class="v">dấu vết ngăn xếp — the chain of calls leading to the error, with file:line:column.</span></div>
+  <div class="kv"><span class="k">custom error class</span><span class="v">lớp lỗi riêng — <code>class X extends Error</code>, to tell errors apart.</span></div>
+  <div class="kv"><span class="k">cause</span><span class="v">nguyên nhân gốc — the original error, kept when it is wrapped.</span></div>
+  <div class="kv"><span class="k">finally</span><span class="v">khối luôn chạy — used for clean-up, whether it succeeded or failed.</span></div>
+  <div class="kv"><span class="k">unhandled rejection</span><span class="v">promise bị từ chối mà không ai bắt — a rejected promise nobody catches.</span></div>
+  <div class="kv"><span class="k">swallowing an error</span><span class="v">nuốt lỗi — catches it and stays silent: no handling, no report.</span></div>
+  <div class="kv"><span class="k">information disclosure</span><span class="v">lộ thông tin — the error tells an attacker how the system is built.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

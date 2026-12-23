@@ -117,14 +117,14 @@ ${ra(OUT_RM)}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">transition</span><span class="v">chuyển cảnh — đi mượt từ giá trị cũ sang giá trị mới khi thuộc tính đổi.</span></div>
-  <div class="kv"><span class="k">timing function / easing</span><span class="v">hàm thời gian — đường cong tốc độ (ease, linear, ease-out…).</span></div>
-  <div class="kv"><span class="k">keyframes</span><span class="v">khung hình chính — các mốc của một animation có tên.</span></div>
-  <div class="kv"><span class="k">fill-mode</span><span class="v">chế độ giữ — giữ trạng thái đầu/cuối trước và sau animation.</span></div>
-  <div class="kv"><span class="k">interpolate</span><span class="v">nội suy — tính các giá trị ở giữa hai số.</span></div>
-  <div class="kv"><span class="k">layout / paint / composite</span><span class="v">bố cục / vẽ / ghép lớp — ba giai đoạn dựng mỗi khung hình.</span></div>
-  <div class="kv"><span class="k">jank</span><span class="v">giật — animation rớt khung hình, không mượt.</span></div>
-  <div class="kv"><span class="k">reduced motion</span><span class="v">giảm chuyển động — cài đặt hệ điều hành cho người nhạy cảm với chuyển động.</span></div>
+  <div class="kv"><span class="k">transition</span><span class="v">chuyển cảnh — moves smoothly from the old value to the new one when a property changes.</span></div>
+  <div class="kv"><span class="k">timing function / easing</span><span class="v">hàm thời gian — the speed curve (ease, linear, ease-out…).</span></div>
+  <div class="kv"><span class="k">keyframes</span><span class="v">khung hình chính — the stages of a named animation.</span></div>
+  <div class="kv"><span class="k">fill-mode</span><span class="v">chế độ giữ — keeps the first/last state before and after the animation.</span></div>
+  <div class="kv"><span class="k">interpolate</span><span class="v">nội suy — computes the values between two numbers.</span></div>
+  <div class="kv"><span class="k">layout / paint / composite</span><span class="v">bố cục / vẽ / ghép lớp — the three stages of building each frame.</span></div>
+  <div class="kv"><span class="k">jank</span><span class="v">giật — the animation drops frames and is not smooth.</span></div>
+  <div class="kv"><span class="k">reduced motion</span><span class="v">giảm chuyển động — an operating system setting for people sensitive to motion.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

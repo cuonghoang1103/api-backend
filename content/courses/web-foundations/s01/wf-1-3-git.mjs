@@ -139,16 +139,16 @@ ${ra(OUT['_t1/git/out/branch'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">repository (repo)</span><span class="v">kho mã — thư mục có <code>.git</code>.</span></div>
-  <div class="kv"><span class="k">commit</span><span class="v">ảnh chụp có thông điệp và mã định danh.</span></div>
-  <div class="kv"><span class="k">working tree</span><span class="v">thư mục làm việc.</span></div>
-  <div class="kv"><span class="k">staging area (index)</span><span class="v">vùng stage — commit kế tiếp đang chuẩn bị.</span></div>
-  <div class="kv"><span class="k">untracked / tracked</span><span class="v">chưa theo dõi / đang theo dõi.</span></div>
-  <div class="kv"><span class="k">diff</span><span class="v">phần khác biệt.</span></div>
-  <div class="kv"><span class="k">HEAD</span><span class="v">commit hiện tại.</span></div>
-  <div class="kv"><span class="k">revert</span><span class="v">đảo ngược bằng một commit mới.</span></div>
-  <div class="kv"><span class="k">.gitignore</span><span class="v">danh sách tệp Git bỏ qua.</span></div>
-  <div class="kv"><span class="k">branch / merge / fast-forward</span><span class="v">nhánh / gộp / tiến thẳng.</span></div>
+  <div class="kv"><span class="k">repository (repo)</span><span class="v">kho mã — a folder with <code>.git</code>.</span></div>
+  <div class="kv"><span class="k">commit</span><span class="v">ảnh chụp có thông điệp và mã định danh — a snapshot with a message and an id.</span></div>
+  <div class="kv"><span class="k">working tree</span><span class="v">thư mục làm việc — the files you are editing.</span></div>
+  <div class="kv"><span class="k">staging area (index)</span><span class="v">vùng stage — the next commit, being prepared.</span></div>
+  <div class="kv"><span class="k">untracked / tracked</span><span class="v">chưa theo dõi / đang theo dõi — not yet known to Git / followed by Git.</span></div>
+  <div class="kv"><span class="k">diff</span><span class="v">phần khác biệt — what changed between two versions.</span></div>
+  <div class="kv"><span class="k">HEAD</span><span class="v">commit hiện tại — the commit you are on.</span></div>
+  <div class="kv"><span class="k">revert</span><span class="v">đảo ngược bằng một commit mới — undoes a change with a new commit.</span></div>
+  <div class="kv"><span class="k">.gitignore</span><span class="v">danh sách tệp Git bỏ qua — the files Git should ignore.</span></div>
+  <div class="kv"><span class="k">branch / merge / fast-forward</span><span class="v">nhánh / gộp / tiến thẳng — a separate line of work / joining two lines / moving the pointer straight ahead.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

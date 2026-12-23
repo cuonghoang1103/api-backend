@@ -103,16 +103,16 @@ ${ra(OUT['15-1/lab-equal-cards'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">critical rendering path</span><span class="v">đường hiển thị then chốt — chuỗi bước từ HTML/CSS tới điểm ảnh đầu tiên.</span></div>
-  <div class="kv"><span class="k">CSSOM</span><span class="v">cây quy tắc CSS mà trình duyệt dựng ra, song song với DOM.</span></div>
-  <div class="kv"><span class="k">render tree</span><span class="v">cây hiển thị — DOM + kiểu đã tính, chỉ gồm thứ được vẽ.</span></div>
-  <div class="kv"><span class="k">layout (reflow)</span><span class="v">dàn trang — tính vị trí và kích thước mọi hộp.</span></div>
-  <div class="kv"><span class="k">paint / composite</span><span class="v">tô điểm ảnh / ghép các lớp lại (trên GPU).</span></div>
-  <div class="kv"><span class="k">render-blocking</span><span class="v">chặn hiển thị — tài nguyên mà chưa có thì trình duyệt không vẽ.</span></div>
-  <div class="kv"><span class="k">first contentful paint</span><span class="v">lần vẽ nội dung đầu tiên — lúc chữ/ảnh đầu tiên hiện ra.</span></div>
-  <div class="kv"><span class="k">forced synchronous layout</span><span class="v">dàn trang bị ép đồng bộ — đọc kích thước khi bố cục đang "bẩn".</span></div>
-  <div class="kv"><span class="k">layout thrashing</span><span class="v">dàn trang dồn dập — ghi/đọc xen kẽ trong vòng lặp, ép dàn trang mỗi vòng.</span></div>
-  <div class="kv"><span class="k">Subresource Integrity (SRI)</span><span class="v">kiểm tính toàn vẹn tài nguyên — trình duyệt so mã băm trước khi chạy tệp.</span></div>
+  <div class="kv"><span class="k">critical rendering path</span><span class="v">đường hiển thị then chốt — the steps from HTML/CSS to the first pixels.</span></div>
+  <div class="kv"><span class="k">CSSOM</span><span class="v">The tree of CSS rules the browser builds alongside the DOM.</span></div>
+  <div class="kv"><span class="k">render tree</span><span class="v">cây hiển thị — DOM + computed styles, only what is drawn.</span></div>
+  <div class="kv"><span class="k">layout (reflow)</span><span class="v">dàn trang — computes the position and size of every box.</span></div>
+  <div class="kv"><span class="k">paint / composite</span><span class="v">tô điểm ảnh / ghép các lớp lại (trên GPU) — draws the pixels / puts the layers together (on the GPU).</span></div>
+  <div class="kv"><span class="k">render-blocking</span><span class="v">chặn hiển thị — a resource without which the browser does not draw.</span></div>
+  <div class="kv"><span class="k">first contentful paint</span><span class="v">lần vẽ nội dung đầu tiên — when the first text/image appears.</span></div>
+  <div class="kv"><span class="k">forced synchronous layout</span><span class="v">dàn trang bị ép đồng bộ — reading a size while the layout is "dirty".</span></div>
+  <div class="kv"><span class="k">layout thrashing</span><span class="v">dàn trang dồn dập — alternating writes and reads in a loop force a layout every round.</span></div>
+  <div class="kv"><span class="k">Subresource Integrity (SRI)</span><span class="v">kiểm tính toàn vẹn tài nguyên — the browser compares the hash before running the file.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

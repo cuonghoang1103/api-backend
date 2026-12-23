@@ -181,17 +181,17 @@ button, input, select, textarea { font: inherit; }</code></pre>
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">rule</span><span class="v">luật — bộ chọn + khai báo.</span></div>
-  <div class="kv"><span class="k">selector</span><span class="v">bộ chọn — chọn phần tử.</span></div>
-  <div class="kv"><span class="k">declaration</span><span class="v">khai báo — thuộc tính: giá trị;</span></div>
-  <div class="kv"><span class="k">cascade</span><span class="v">thuật toán chọn luật thắng.</span></div>
-  <div class="kv"><span class="k">specificity</span><span class="v">độ cụ thể — điểm (id, class, thẻ).</span></div>
-  <div class="kv"><span class="k">inheritance</span><span class="v">kế thừa — con nhận giá trị từ cha.</span></div>
-  <div class="kv"><span class="k">pseudo-class</span><span class="v">lớp giả — trạng thái, vd :hover.</span></div>
-  <div class="kv"><span class="k">pseudo-element</span><span class="v">phần tử giả — một phần, vd ::first-line.</span></div>
-  <div class="kv"><span class="k">computed value</span><span class="v">giá trị đã tính — kết quả cuối cùng.</span></div>
-  <div class="kv"><span class="k">rem / em</span><span class="v">theo cỡ chữ gốc / theo cỡ chữ hiện tại.</span></div>
-  <div class="kv"><span class="k">reset</span><span class="v">vài luật đầu tệp để đưa mặc định về chuẩn.</span></div>
+  <div class="kv"><span class="k">rule</span><span class="v">luật — selector + declarations.</span></div>
+  <div class="kv"><span class="k">selector</span><span class="v">bộ chọn — picks elements.</span></div>
+  <div class="kv"><span class="k">declaration</span><span class="v">khai báo — property: value;</span></div>
+  <div class="kv"><span class="k">cascade</span><span class="v">thuật toán chọn luật thắng — the algorithm that decides which rule wins.</span></div>
+  <div class="kv"><span class="k">specificity</span><span class="v">độ cụ thể — the score (id, class, tag).</span></div>
+  <div class="kv"><span class="k">inheritance</span><span class="v">kế thừa — children take values from their parent.</span></div>
+  <div class="kv"><span class="k">pseudo-class</span><span class="v">lớp giả — a state, e.g. :hover.</span></div>
+  <div class="kv"><span class="k">pseudo-element</span><span class="v">phần tử giả — one part, e.g. ::first-line.</span></div>
+  <div class="kv"><span class="k">computed value</span><span class="v">giá trị đã tính — the final result.</span></div>
+  <div class="kv"><span class="k">rem / em</span><span class="v">theo cỡ chữ gốc / theo cỡ chữ hiện tại — relative to the root font size / to the current font size.</span></div>
+  <div class="kv"><span class="k">reset</span><span class="v">vài luật đầu tệp để đưa mặc định về chuẩn — a few rules at the top that bring the defaults to a known state.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

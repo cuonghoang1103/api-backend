@@ -154,15 +154,15 @@ ${ra(OUT['3-2/an-di'])}
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">box model</span><span class="v">mô hình hộp — content, padding, border, margin.</span></div>
-  <div class="kv"><span class="k">content box</span><span class="v">vùng nội dung.</span></div>
-  <div class="kv"><span class="k">padding</span><span class="v">đệm trong — nhận màu nền.</span></div>
-  <div class="kv"><span class="k">border</span><span class="v">viền.</span></div>
-  <div class="kv"><span class="k">margin</span><span class="v">lề ngoài — trong suốt.</span></div>
-  <div class="kv"><span class="k">box-sizing</span><span class="v">cách tính bề rộng; border-box gồm cả viền và đệm.</span></div>
-  <div class="kv"><span class="k">margin collapse</span><span class="v">gộp lề — hai lề dọc thành lề lớn hơn.</span></div>
-  <div class="kv"><span class="k">block / inline</span><span class="v">khối — chiếm dòng / trong dòng — theo chữ.</span></div>
-  <div class="kv"><span class="k">overflow</span><span class="v">tràn — nội dung lớn hơn hộp.</span></div>
-  <div class="kv"><span class="k">flow root</span><span class="v">gốc luồng — hộp chặn lề thoát ra.</span></div>
+  <div class="kv"><span class="k">content box</span><span class="v">vùng nội dung — where the content goes.</span></div>
+  <div class="kv"><span class="k">padding</span><span class="v">đệm trong — space inside the box; takes the background colour.</span></div>
+  <div class="kv"><span class="k">border</span><span class="v">viền — the line around the box.</span></div>
+  <div class="kv"><span class="k">margin</span><span class="v">lề ngoài — space outside the box; transparent.</span></div>
+  <div class="kv"><span class="k">box-sizing</span><span class="v">How the width is counted; border-box includes border and padding.</span></div>
+  <div class="kv"><span class="k">margin collapse</span><span class="v">gộp lề — two vertical margins become the larger one.</span></div>
+  <div class="kv"><span class="k">block / inline</span><span class="v">khối / trong dòng — takes a whole line / flows with the text.</span></div>
+  <div class="kv"><span class="k">overflow</span><span class="v">tràn — content larger than its box.</span></div>
+  <div class="kv"><span class="k">flow root</span><span class="v">gốc luồng — a box that keeps margins from escaping.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

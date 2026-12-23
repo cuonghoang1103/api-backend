@@ -162,16 +162,16 @@ ${ra(OUT['2-3/mo-rong'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">semantic HTML</span><span class="v">HTML ngữ nghĩa — thẻ nói được nội dung là gì.</span></div>
-  <div class="kv"><span class="k">div soup</span><span class="v">"súp div" — trang toàn thẻ chung chung.</span></div>
-  <div class="kv"><span class="k">accessibility (a11y)</span><span class="v">khả năng tiếp cận — ai cũng dùng được.</span></div>
-  <div class="kv"><span class="k">accessibility tree</span><span class="v">cây trợ năng — cây vai trò và tên cho công nghệ hỗ trợ.</span></div>
-  <div class="kv"><span class="k">screen reader</span><span class="v">trình đọc màn hình — đọc to trang cho người khiếm thị.</span></div>
-  <div class="kv"><span class="k">landmark</span><span class="v">mốc trang — vùng lớn có thể nhảy tới.</span></div>
+  <div class="kv"><span class="k">semantic HTML</span><span class="v">HTML ngữ nghĩa — tags that say what the content is.</span></div>
+  <div class="kv"><span class="k">div soup</span><span class="v">"súp div" — a page made only of generic tags.</span></div>
+  <div class="kv"><span class="k">accessibility (a11y)</span><span class="v">khả năng tiếp cận — everyone can use it.</span></div>
+  <div class="kv"><span class="k">accessibility tree</span><span class="v">cây trợ năng — the tree of roles and names for assistive technology.</span></div>
+  <div class="kv"><span class="k">screen reader</span><span class="v">trình đọc màn hình — reads the page aloud to blind users.</span></div>
+  <div class="kv"><span class="k">landmark</span><span class="v">mốc trang — a large region you can jump to.</span></div>
   <div class="kv"><span class="k">role</span><span class="v">vai trò — button, link, heading…</span></div>
-  <div class="kv"><span class="k">focus</span><span class="v">tiêu điểm — phần tử đang nhận phím.</span></div>
-  <div class="kv"><span class="k">ARIA</span><span class="v">thuộc tính bổ sung thông tin trợ năng.</span></div>
-  <div class="kv"><span class="k">native element</span><span class="v">phần tử gốc — thẻ HTML sẵn có hành vi.</span></div>
+  <div class="kv"><span class="k">focus</span><span class="v">tiêu điểm — the element receiving the keys.</span></div>
+  <div class="kv"><span class="k">ARIA</span><span class="v">thuộc tính bổ sung thông tin trợ năng — attributes that add accessibility information.</span></div>
+  <div class="kv"><span class="k">native element</span><span class="v">phần tử gốc — an HTML tag with built-in behaviour.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

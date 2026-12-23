@@ -154,16 +154,16 @@ await api('/api/todos', { method: 'POST', body: { title: 'Ship it' } });</code><
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">API</span><span class="v">giao diện lập trình — các URL máy chủ trả dữ liệu.</span></div>
-  <div class="kv"><span class="k">endpoint</span><span class="v">một địa chỉ cụ thể của API.</span></div>
-  <div class="kv"><span class="k">fetch / Response</span><span class="v">gửi request / đối tượng phản hồi.</span></div>
-  <div class="kv"><span class="k">res.ok</span><span class="v">true khi mã trạng thái 200–299.</span></div>
-  <div class="kv"><span class="k">body / payload</span><span class="v">phần thân — dữ liệu gửi hoặc nhận.</span></div>
-  <div class="kv"><span class="k">Content-Type</span><span class="v">header cho biết phần thân là gì.</span></div>
-  <div class="kv"><span class="k">201 / 400 / 404</span><span class="v">đã tạo / request sai / không thấy.</span></div>
-  <div class="kv"><span class="k">loading state</span><span class="v">trạng thái đang tải.</span></div>
-  <div class="kv"><span class="k">timeout / AbortSignal</span><span class="v">giới hạn thời gian / tín hiệu huỷ.</span></div>
-  <div class="kv"><span class="k">CORS</span><span class="v">luật cho phép trang gọi máy chủ khác (Bài 7.5).</span></div>
+  <div class="kv"><span class="k">API</span><span class="v">giao diện lập trình — the server URLs that return data.</span></div>
+  <div class="kv"><span class="k">endpoint</span><span class="v">một địa chỉ cụ thể của API — one specific address of the API.</span></div>
+  <div class="kv"><span class="k">fetch / Response</span><span class="v">gửi request / đối tượng phản hồi — sends the request / the object that holds the answer.</span></div>
+  <div class="kv"><span class="k">res.ok</span><span class="v">true khi mã trạng thái 200–299 — true when the status code is 200–299.</span></div>
+  <div class="kv"><span class="k">body / payload</span><span class="v">phần thân — the data sent or received.</span></div>
+  <div class="kv"><span class="k">Content-Type</span><span class="v">header cho biết phần thân là gì — says what the body is.</span></div>
+  <div class="kv"><span class="k">201 / 400 / 404</span><span class="v">đã tạo / request sai / không thấy — created / bad request / not found.</span></div>
+  <div class="kv"><span class="k">loading state</span><span class="v">trạng thái đang tải — what the page shows while waiting.</span></div>
+  <div class="kv"><span class="k">timeout / AbortSignal</span><span class="v">giới hạn thời gian / tín hiệu huỷ — a time limit / a signal to cancel.</span></div>
+  <div class="kv"><span class="k">CORS</span><span class="v">The rules that let a page call another server (Lesson 7.5).</span></div>
 </div>
 
 <h3>📌 Summary</h3>

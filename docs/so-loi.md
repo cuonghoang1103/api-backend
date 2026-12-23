@@ -4757,3 +4757,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** gỡ hai dấu; `scripts/khoa-done-du-chu.test.mjs` trong `npm test` báo đỏ khi khoá có dấu còn bài đề cương.
 - **Ảnh hưởng:** người học tưởng khoá đủ bài.
 - **Bài học:** luật có hai vế thì máy đếm phải đo đủ hai vế.
+
+## 23/12/2026 — deploy-nha.sh báo "GitHub đã có commit" trong khi main còn thiếu 339 commit (DAYMAIN2312)
+- **Triệu chứng:** deploy từ worktree nhánh `web/luot13-2312` xong, log nói không cần push, GitHub vẫn ở bản cũ.
+- **Nguyên nhân:** bước 8 so và đẩy theo tên nhánh đang đứng; origin không có nhánh đó nên `git rev-list` lỗi và `|| echo 0` biến lỗi thành "0 commit".
+- **Cách sửa:** luôn so và đẩy lên `main`; đếm lỗi thì ghi "?" chứ không ghi 0.
+- **Ảnh hưởng:** GitHub chậm hơn production; đã đẩy tay ngay sau deploy.
+- **Bài học:** đừng đổi lỗi lệnh thành con số có nghĩa.
